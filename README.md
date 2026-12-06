@@ -20,6 +20,8 @@ The positive-characteristic statement has no dimension bound and no infinite-fie
 
 The adapter takes two explicit hypotheses: the submitted resolution statement and the standard regular-local-to-formally-smooth lemma. Both corresponding theorem names from the source are documented in that file. This verifies the translation of statements; specializing it to the submitted proofs still requires those proofs and their dependencies to finish the independent build.
 
+[`Comparator/ResolutionComparison.lean`](Comparator/ResolutionComparison.lean) now preserves Riccardo Brasca's comparison file from the FC fork at revision `c548c181d33843fe8ba67c0f439d1024b7b331ce`. It proves the regularity-to-smoothness step internally, so its implication to the actual FC statement takes only the resolution hypothesis. [`Comparator/README.md`](Comparator/README.md) provides the pinned reference project, axiom-check commands, and the remaining integration steps. This new reference has not yet been compiled locally; the full comparator run against the submitted proof is also pending.
+
 ## Source provenance
 
 The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files and Lake configuration are unchanged.
