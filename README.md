@@ -47,4 +47,6 @@ python3 tools/build.py
 
 The wrapper records output in `build-logs/build.log` and progress metadata in `build-logs/status.json`. These files and all dependency/build outputs are excluded from Git. It does not download a cache automatically.
 
+The wrapper also removes reproducible `.setup.json` metadata after a module has finished successfully. In this development those files are about 8 MB each, so retaining all of them would consume hundreds of gigabytes. The cleanup preserves all Lean sources, compiled proof artifacts and traces, and leaves active builds alone. It can also be run separately with `python3 tools/cleanup_setups.py --once` or attached to a running Lake process with `python3 tools/cleanup_setups.py --watch --pid PID`. The separate cleaner reports progress in `build-logs/cleanup-status.json`; it does not stop the build when disk space is low.
+
 Compilation and statement verification are separate checks. In particular, an independent verification should inspect the definitions, all hypotheses, and the axiom dependencies of the final theorems, and then prove any adapter to an independently specified statement.

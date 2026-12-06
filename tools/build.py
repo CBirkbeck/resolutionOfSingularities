@@ -8,6 +8,7 @@ import shutil
 import signal
 import subprocess
 import time
+from cleanup_setups import cleanup_once
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "build-logs"
@@ -42,6 +43,7 @@ with (LOGS / "build.log").open("a", buffering=1) as log:
     save()
     try:
         while proc.poll() is None:
+            status["last_setup_cleanup"] = cleanup_once()
             if shutil.disk_usage(ROOT).free < RESERVE:
                 status["state"] = "stopped_low_disk"
                 log.write("Stopping: free disk space fell below 5 GiB.\n")
