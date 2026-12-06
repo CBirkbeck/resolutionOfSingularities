@@ -6,6 +6,20 @@ The announcement attributes this Lean development to an anonymous sender. It rep
 
 This repository preserves the supplied Lean sources. It is a mirror for inspection and independent compilation, not a claim that the mathematical statements or their foundations have been independently verified. No authorship or new licence is asserted for the imported material.
 
+## Where to start
+
+| Result | Statement | Proof |
+| --- | --- | --- |
+| Resolution over perfect fields of positive characteristic | [`Desingularization.ResolutionOverPerfectField`](Desingularization/ResolutionOverPerfectFields.lean#L14) | [`Desingularization.resolutionOverPerfectField`](Desingularization/SemistableReduction/LocalRefinement/ResolutionOverPerfectFields.lean#L134) |
+| Characteristic-zero resolution | [`Hironaka.WeakResolutionOfSingularitiesCharZero`](ResolutionCharZero/StatementExtra.lean#L156) | [`Hironaka.weakResolutionOfSingularitiesCharZero_holds`](ResolutionCharZero/MainTheorem.lean#L80) |
+| Strong characteristic-zero resolution, with the stated relative-dimension functoriality | [`Hironaka.StrongResolutionOfSingularitiesCharZeroRelDim`](ResolutionCharZero/StatementExtra.lean#L152) | [`Hironaka.strongResolutionOfSingularitiesCharZeroRelDim_holds`](ResolutionCharZero/MainTheorem.lean#L70) |
+
+The positive-characteristic statement has no dimension bound and no infinite-field hypothesis. It supplies a proper map from an integral scheme with regular stalks, which is an isomorphism over the entire regular locus of the original scheme.
+
+[`Verification/ResolutionComparison.lean`](Verification/ResolutionComparison.lean) compares that statement with the positive-characteristic conjecture in [Formal Conjectures at revision e1528c8](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean). It reproduces the endpoint definition without importing conjectural proofs. The adapter compiled successfully with Lean 4.33.1; its reported axioms are only `propext`, `Classical.choice`, and `Quot.sound`.
+
+The adapter takes two explicit hypotheses: the submitted resolution statement and the standard regular-local-to-formally-smooth lemma. Both corresponding theorem names from the source are documented in that file. This verifies the translation of statements; specializing it to the submitted proofs still requires those proofs and their dependencies to finish the independent build.
+
 ## Source provenance
 
 The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files and Lake configuration are unchanged.
