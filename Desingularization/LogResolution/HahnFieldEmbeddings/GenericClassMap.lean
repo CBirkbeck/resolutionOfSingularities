@@ -1,5 +1,6 @@
 import Desingularization.LogResolution.HahnFieldEmbeddings.ClassMapAtBasePoint
 open Set MvPolynomial
+attribute [local simp] MvPolynomial.bind₁_X_right
 
 namespace Desingularization.LogResolution.AdditiveWords.LetterSetup
 

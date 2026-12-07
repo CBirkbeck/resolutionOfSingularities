@@ -34,7 +34,7 @@ include hs
 lemma basisCoeffComponent_C_mul_map (B : Module.Basis ι κ R) (b : ι) (r : R) (H : MvPolynomial σ κ) :
     basisCoeffComponent B b (C r * map φ H) = B.repr r b • H := by
   ext β
-  rw [coeff_basisCoeffComponent, coeff_C_mul, coeff_map, coeff_smul, mul_comm, ← hs, map_smul,
+  rw [coeff_basisCoeffComponent, coeff_C_mul, coeff_map, AddMonoidAlgebra.coeff_smul_apply, mul_comm, ← hs, map_smul,
     Finsupp.smul_apply, smul_eq_mul, smul_eq_mul, mul_comm]
 
 lemma basisCoeffComponent_mem_of_mem_span (B : Module.Basis ι κ R) (b : ι) (S : Submodule κ (MvPolynomial σ κ))

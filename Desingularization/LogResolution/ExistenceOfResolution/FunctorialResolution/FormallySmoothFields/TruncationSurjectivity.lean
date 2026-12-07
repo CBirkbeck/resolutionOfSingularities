@@ -45,7 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [← hγ]
     apply _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.eval_mem_span_pow
     intro β hβ
-    rw [coeff_sub, hH, coeff_homogeneousComponent] at hβ
+    rw [AddMonoidAlgebra.coeff_sub_apply, hH, coeff_homogeneousComponent] at hβ
     by_cases hb : β.degree = j
     · simp [hb] at hβ
     · rw [if_neg hb, sub_zero, hGc] at hβ

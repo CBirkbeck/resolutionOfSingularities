@@ -79,7 +79,7 @@ theorem exists_lift_of_norm_lt {K R E : Type u} [Field K] [CommRing R] [CommRing
     map ψ W = ∑ γ ∈ W.support, (map ψ W).coeff γ • map (ψ.comp c) (pr γ) := by
   ext β
   rw [coeff_sum]
-  simp only [coeff_smul, smul_eq_mul]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   by_cases hβ : β ∈ W.support ∪ W.support.biUnion (fun γ => (pr γ).support)
   · have hq := h β hβ
     rw [eval_padic, sub_eq_zero] at hq
@@ -101,7 +101,7 @@ theorem exists_lift_of_bounded {K R E : Type u} [Field K] [CommRing R] [CommRing
   rw [eval_padic, sub_eq_zero]
   conv_lhs => rw [h]
   rw [coeff_sum]
-  simp only [coeff_smul, smul_eq_mul, coeff_map]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_map]
 
 theorem sum_support_map {R E : Type u} [CommRing R] [CommRing E] (W : MvPolynomial (Fin m) R)
     (ψ : R →+* E) :

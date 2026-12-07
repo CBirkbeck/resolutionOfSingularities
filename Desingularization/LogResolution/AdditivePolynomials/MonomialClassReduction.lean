@@ -55,7 +55,7 @@ theorem exists_coeffs_of_monomialClass_mem_span {ι : Type*} [Fintype ι] (e : �
       fun i _ => by rw [coeff_monomial]; split_ifs; exacts [hc1 i, by simp]
     have hm : ‖(monomial β (1 : U.K')).coeff γ‖ ≤ 1 := by rw [coeff_monomial]; split_ifs <;> simp
     have hsum := norm_sum_le_one _ _ hs
-    simp only [Gp, Gb, coeff_sub, coeff_sum] at hsum ⊢
+    simp only [Gp, Gb, AddMonoidAlgebra.coeff_sub_apply, coeff_sum] at hsum ⊢
     refine ⟨?_, ?_⟩
     · rw [sub_eq_add_neg]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hm (by rw [norm_neg]; exact hsum))
@@ -72,7 +72,7 @@ theorem exists_coeffs_of_monomialClass_mem_span {ι : Type*} [Fintype ι] (e : �
     rw [MvPolynomial.coeff_coe] at ha1 hb1
     have hab : IsLocalRing.residue _ (a - b) = 0 := by rw [map_sub, ha2, hb2, sub_self]
     rw [isLocalRing_residue_eq_zero_iff] at hab
-    rw [coeff_sub, ← ha1, ← hb1]
+    rw [AddMonoidAlgebra.coeff_sub_apply, ← ha1, ← hb1]
     exact hab
   have hsub : evalCoeffField U.K' U.x (Gp - G₁) = evalCoeffField U.K' U.x Gp - evalCoeffField U.K' U.x G₁ := by
     simp only [evalCoeffField]; exact map_sub (eval₂Hom U.K'.subtype U.x) Gp G₁

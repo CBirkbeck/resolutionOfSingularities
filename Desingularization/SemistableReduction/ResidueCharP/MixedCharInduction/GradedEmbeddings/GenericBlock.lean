@@ -33,6 +33,7 @@ import Desingularization.SemistableReduction.ResidueCharP.MixedCharInduction.Gra
 open Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpansion
 open Set
 open MvPolynomial
+attribute [local simp] MvPolynomial.bind₁_X_right
 namespace Desingularization.SemistableReduction.MixedCharacteristicReduction.LetterWord.ClosureEvaluation
 open Desingularization.SemistableReduction.TerminalPresentations
 open Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords hiding RealHahnSeriesField IsAttachedSystem CoeffsInBaseField GradedEmbedding PointClass pointClass

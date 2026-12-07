@@ -98,14 +98,14 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
   have hG'1 : ∀ t, (G' t).coeff (mo.degree (G' t)) = 1 := fun t => hmon t
   have hfd : f.coeff (mo.degree (G' t0)) = a t0 := by
     rw [← ha, coeff_sum, Finset.sum_eq_single t0]
-    · rw [coeff_smul, hG'1, smul_eq_mul, mul_one]
+    · rw [AddMonoidAlgebra.coeff_smul_apply, hG'1, smul_eq_mul, mul_one]
     · intro t _ htt
       by_cases hat : a t = 0
       · rw [hat, zero_smul, MvPolynomial.coeff_zero_apply]
       · have hle := hmax t (Finset.mem_filter.2 ⟨Finset.mem_univ t, hat⟩)
         have hlt : mo.toSyn (mo.degree (G' t)) < mo.toSyn (mo.degree (G' t0)) :=
           lt_of_le_of_ne hle fun he => htt (hinj (mo.toSyn.injective he))
-        rw [coeff_smul, coeff_eq_zero_of_mem_supportedLT (mem_supportedLT_of_mem_supportedLE_of_lt hlt (hG'le t)) le_rfl, smul_zero]
+        rw [AddMonoidAlgebra.coeff_smul_apply, coeff_eq_zero_of_mem_supportedLT (mem_supportedLT_of_mem_supportedLE_of_lt hlt (hG'le t)) le_rfl, smul_zero]
     · intro hn; exact absurd (Finset.mem_univ t0) hn
   have hfLe : f ∈ supportedLE mo R (mo.toSyn (mo.degree (G' t0))) := by
     rw [← ha]
@@ -145,9 +145,9 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
   have hW : reducedSubstitution G π R g s0 = q (G' t0) := by
     rw [hv', map_sub, sub_eq_zero] at hqv
     exact hqv.symm
-  rw [hW, reductionMap_apply, coeff_sub, coeff_sum]
+  rw [hW, reductionMap_apply, AddMonoidAlgebra.coeff_sub_apply, coeff_sum]
   refine O.sub_mem (hO' t0 β) (O.sum_mem fun s _ => ?_)
-  rw [coeff_smul, smul_eq_mul, coeff_map]
+  rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_map]
   exact O.mul_mem (hO' t0 _) (hO _)
 
 end Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution

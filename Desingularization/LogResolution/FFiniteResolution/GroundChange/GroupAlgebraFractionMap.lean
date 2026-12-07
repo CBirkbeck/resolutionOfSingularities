@@ -312,7 +312,7 @@ private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomia
 private lemma basisComponent_smul_map (i : ι) (r : (Polynomial (SeparableClosure κ))) (w : MvPolynomial (Fin m) κ) :
     coeffwiseBasisCoord e i (r • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) w) = e.repr r i • w := by
   ext μ
-  rw [coeff_basisComponent, coeff_smul, coeff_map, polynomialC_comp_algebraMap_eq, coeff_smul, smul_eq_mul, smul_eq_mul, mul_comm r,
+  rw [coeff_basisComponent, AddMonoidAlgebra.coeff_smul_apply, coeff_map, polynomialC_comp_algebraMap_eq, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, smul_eq_mul, mul_comm r,
     ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_comm _ _
 
@@ -330,7 +330,7 @@ private lemma eq_sum_basis_smul_map_basisComponent (H : MvPolynomial (Fin m) (Po
       e i • map (Polynomial.C.comp (algebraMap κ (SeparableClosure κ))) (coeffwiseBasisCoord e i H) := by
   refine MvPolynomial.ext _ _ fun μ => ?_
   rw [coeff_sum]
-  simp only [coeff_smul, coeff_map, coeff_basisComponent, polynomialC_comp_algebraMap_eq, smul_eq_mul]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, coeff_map, coeff_basisComponent, polynomialC_comp_algebraMap_eq, smul_eq_mul]
   have hc : ∀ i, e i * algebraMap κ (Polynomial (SeparableClosure κ)) (e.repr (coeff μ H) i) = e.repr (coeff μ H) i • e i := fun i => by
     rw [Algebra.smul_def, mul_comm]
   simp only [hc]

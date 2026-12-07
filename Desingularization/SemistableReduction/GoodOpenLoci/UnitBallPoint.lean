@@ -83,7 +83,7 @@ theorem valuation_eval_sub_eval_lt_one {Ω : Type*} [Field Ω] (w : Valuation Ω
   classical
   rw [← map_sub, MvPolynomial.eval_eq]
   refine w.map_sum_lt one_ne_zero fun d _ => ?_
-  rw [map_mul, coeff_sub]
+  rw [map_mul, AddMonoidAlgebra.coeff_sub_apply]
   refine lt_of_le_of_lt (mul_le_of_le_one_right' ?_) (h d)
   rw [map_prod]
   exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by

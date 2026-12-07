@@ -58,7 +58,7 @@ theorem exists_span_eq_monic_injective_degree : ∀ (k : ℕ) (W : Submodule κ 
   have hsupp : f₁.support = f₀.support := support_smul_eq hc f₀
   have hdeg1 : mo.degree f₁ = δ := by unfold MonomialOrder.degree; rw [hsupp]; rfl
   have hcoef1 : coeff δ f₁ = 1 := by
-    rw [hf₁, coeff_smul, smul_eq_mul]
+    rw [hf₁, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
     exact inv_mul_cancel₀ (mo.leadingCoeff_ne_zero_iff.mpr hf₀)
   have hmon1 : mo.Monic f₁ := by
     unfold MonomialOrder.Monic MonomialOrder.leadingCoeff; rw [hdeg1]; exact hcoef1
@@ -74,7 +74,7 @@ theorem exists_span_eq_monic_injective_degree : ∀ (k : ℕ) (W : Submodule κ 
         by abel⟩
       rw [memW']
       refine ⟨W.sub_mem hw (W.smul_mem _ hf₁W), ?_⟩
-      rw [coeff_sub, coeff_smul, smul_eq_mul, hcoef1, mul_one, sub_self]
+      rw [AddMonoidAlgebra.coeff_sub_apply, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, hcoef1, mul_one, sub_self]
   · intro s
     refine Fin.cases ?_ (fun s => ?_) s
     · simpa using hmon1

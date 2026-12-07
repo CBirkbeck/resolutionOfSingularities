@@ -557,7 +557,7 @@ lemma mem_support_blockLetters (r : ℕ) (i j : Fin (r + 2)) :
   · have h' : i.val < j.val := h
     simp only [h, h.ne, not_lt.mpr h.le, if_false, true_and, false_and]
     constructor
-    · intro hc; split_ifs at hc with h2 <;> [exact Or.inr ⟨by omega, h2⟩; simp at hc]
+    · intro hc; split_ifs at hc with h2 <;> first | exact Or.inr ⟨by omega, h2⟩ | simp at hc
     · rintro (h1 | ⟨_, h2⟩)
       · exact h1.elim
       · simp [h2]
@@ -565,7 +565,7 @@ lemma mem_support_blockLetters (r : ℕ) (i j : Fin (r + 2)) :
   · have h' : j.val < i.val := h
     simp only [h, h.ne', not_lt.mpr h.le, if_false, true_and, false_and]
     constructor
-    · intro hc; split_ifs at hc with h2 <;> [exact Or.inr ⟨h2, by omega⟩; simp at hc]
+    · intro hc; split_ifs at hc with h2 <;> first | exact Or.inr ⟨h2, by omega⟩ | simp at hc
     · rintro (h1 | ⟨h2, _⟩)
       · exact h1.elim
       · simp [h2]

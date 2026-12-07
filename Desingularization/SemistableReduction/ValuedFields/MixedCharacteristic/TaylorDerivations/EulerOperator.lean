@@ -26,7 +26,7 @@ theorem coeff_eulerOperator (i : Fin n) (P : MvPolynomial (Fin n) k) (a : Fin n 
     coeff a (X i * pderiv i P) = (a i : k) * coeff a P := by
   induction P using MvPolynomial.induction_on' with
   | monomial m r =>
-    rw [X_mul_pderiv_monomial, coeff_smul, coeff_monomial]
+    rw [X_mul_pderiv_monomial, AddMonoidAlgebra.coeff_smul_apply, coeff_monomial]
     split_ifs with h
     · rw [h, nsmul_eq_mul]
     · simp
@@ -44,7 +44,7 @@ theorem algebraicIndependent_of_dual [CharZero k]
     obtain ⟨a0, ha0⟩ := Finset.nonempty_iff_ne_empty.2 (fun h => hne (support_eq_empty.1 h))
     have hco : ∀ i a, coeff a (C (a0 i : k) * P - X i * pderiv i P) =
         ((a0 i : k) - (a i : k)) * coeff a P := fun i a => by
-      rw [coeff_sub, coeff_C_mul, coeff_eulerOperator]; ring
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul, coeff_eulerOperator]; ring
     have hQ : ∀ i, C (a0 i : k) * P - X i * pderiv i P = 0 := fun i => by
       refine ih _ ?_ _ rfl ?_
       · rw [← hN]

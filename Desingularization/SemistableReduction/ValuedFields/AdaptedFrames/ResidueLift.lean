@@ -87,7 +87,7 @@ lemma linearIndependent (c : Fin U.M → residue U.K') (h : ∑ l, C (c l) * X l
     intro β; rw [coeff_sum]; simp [L, coeff_C_mul, coeff_X]
   have hR : ∀ β, ‖((coeff β (G - L) : U.K') : P)‖ < 1 := by
     intro β
-    rw [coeff_sub, hLc]
+    rw [AddMonoidAlgebra.coeff_sub_apply, hLc]
     by_cases hβ : ∃ l, Finsupp.single l 1 = β
     · obtain ⟨l, rfl⟩ := hβ
       rw [Finset.sum_eq_single l]

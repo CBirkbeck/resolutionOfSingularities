@@ -15,7 +15,7 @@ noncomputable def presOfNearDiagonal {A : Type u} [CommRing A] (I : Ideal A) {m 
   y₀ := 0
   hG := fun i => by
     have := hH i 0
-    simpa [aeval_zero, constantCoeff_eq, coeff_sub] using this
+    simpa [aeval_zero, constantCoeff_eq, AddMonoidAlgebra.coeff_sub_apply] using this
   hJ := by
     refine ⟨u ^ m, ?_⟩
     have h := det_sub_det_mem I (Matrix.diagonal fun _ : Fin m => c) (jacobian H (0 : Fin m → A)) fun i j => by

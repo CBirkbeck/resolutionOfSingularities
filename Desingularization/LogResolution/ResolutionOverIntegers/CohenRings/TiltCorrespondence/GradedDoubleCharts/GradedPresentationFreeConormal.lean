@@ -23,7 +23,7 @@ lemma isWeightedHomogeneous_sub {σ M R : Type*} [CommRing R] [AddCommMonoid M] 
   intro c hc
   by_contra hne
   apply hc
-  rw [coeff_sub, ha.coeff_eq_zero c hne, hb.coeff_eq_zero c hne, sub_zero]
+  rw [AddMonoidAlgebra.coeff_sub_apply, ha.coeff_eq_zero c hne, hb.coeff_eq_zero c hne, sub_zero]
 
 lemma comap_span_image_eq_ker_sup_span {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (hf : Function.Surjective f) (S : Set A) :
     (Ideal.span (f '' S)).comap f = RingHom.ker f ⊔ Ideal.span S := by

@@ -35,7 +35,7 @@ def weightPolynomials (G : TorusGrading Λ K jj) (d : Fin M → Fin jj → ℤ) 
     exact Submodule.zero_mem _
   smul_mem' := by
     intro c p hp n
-    rw [coeff_smul]
+    rw [AddMonoidAlgebra.coeff_smul_apply]
     exact Submodule.smul_mem _ c (hp n)
 
 variable (G : TorusGrading Λ K jj) (d : Fin M → Fin jj → ℤ)

@@ -27,7 +27,7 @@ noncomputable def coeffCauchySeq (s : AdicCauchySequence (I₀.map (C : A →+* 
     (d : Fin e →₀ ℕ) : AdicCauchySequence I₀ A :=
   ⟨fun n => (s n).coeff d, fun {m n} hmn => by
     apply smodEq_of_sub_mem_pow
-    rw [← coeff_sub]
+    rw [← AddMonoidAlgebra.coeff_sub_apply]
     exact TateExpansion.coeff_mem_pow_of_mem_map_C_pow I₀ m _ (sub_mem_pow_of_smodEq _ m _ _ (s.property hmn)) d⟩
 
 noncomputable def coeffCompletion (x : AdicCompletion (I₀.map (C : A →+* MvPolynomial (Fin e) A)) (MvPolynomial (Fin e) A))
@@ -51,7 +51,7 @@ theorem coeffCompletion_mk (s : AdicCauchySequence (I₀.map (C : A →+* MvPoly
   simp only [AdicCompletion.mk_apply_coe, Submodule.mkQ_apply]
   rw [Submodule.Quotient.eq]
   have := TateExpansion.coeff_mem_pow_of_mem_map_C_pow I₀ n _ (hdiff n) d
-  rw [coeff_sub] at this
+  rw [AddMonoidAlgebra.coeff_sub_apply] at this
   simpa [coeffCauchySeq] using this
 
 noncomputable def evalAddHom {R : Type u} [CommRing R] (J : Ideal R) (n : ℕ) : AdicCauchySequence J R →+ R :=
@@ -316,7 +316,7 @@ theorem exists_tateExpansion_eq_extendToCompletion (A : Type u) [CommRing A] [Al
   obtain ⟨θ, h0, h1, hb⟩ := ExtensionToCompletion.exists_norm_le_pow_of_mem_pow I₀ hfg₀ π hπ₀
   have hstep : ∀ n d, ‖π ((s n).coeff d) - π ((s (n + 1)).coeff d)‖ ≤ θ ^ n := by
     intro n d
-    rw [← map_sub, ← coeff_sub]
+    rw [← map_sub, ← AddMonoidAlgebra.coeff_sub_apply]
     exact hb n _ (coeff_mem_pow_of_mem_map_C_pow I₀ n _ (ExtensionToCompletion.sub_succ_mem_pow J₀ s n) d)
   have hlim : ∀ d, Tendsto (fun n => π ((s n).coeff d)) atTop
       (𝓝 (limUnder atTop fun n => π ((s n).coeff d))) := fun d =>

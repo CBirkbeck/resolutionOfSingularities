@@ -138,7 +138,8 @@ theorem comap_aeval_eq_span_uniformizerAndVariables (ϖ : O) (W : Fin d → A) (
     simp
   have h8 := Ideal.add_mem _ h1 (h7 h6)
   rw [aeval_inl_zero_eq_rename] at h8
-  simpa using h8
+  convert h8 using 1
+  exact (sub_add_cancel P _).symm
 
 theorem height_span_uniformizerAndVariables_le [IsNoetherianRing O] (ϖ : O) (q : Ideal (MvPolynomial (Fin d ⊕ Fin h) O)) [hq : q.IsPrime]
     (hqe : q = Ideal.span (uniformizerAndVariables d h ϖ)) : q.height ≤ (h : ℕ∞) + 1 := by

@@ -38,9 +38,9 @@ theorem exists_isReducedEchelon_span_insert {r : ℕ} {G : Fin r → MvPolynomia
   set lc := (echelonReduce G π f).coeff δ with hlc
   have hlc0 : lc ≠ 0 := mo.coeff_degree_ne_zero_iff.2 hz
   set Gn := lc⁻¹ • echelonReduce G π f with hGn
-  have hGnδ : Gn.coeff δ = 1 := by rw [hGn, coeff_smul, smul_eq_mul, ← hlc, inv_mul_cancel₀ hlc0]
+  have hGnδ : Gn.coeff δ = 1 := by rw [hGn, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, ← hlc, inv_mul_cancel₀ hlc0]
   have hGnπ : ∀ t, Gn.coeff (π t) = 0 := fun t => by
-    rw [hGn, coeff_smul, coeff_echelonReduce_eq_zero h, smul_zero]
+    rw [hGn, AddMonoidAlgebra.coeff_smul_apply, coeff_echelonReduce_eq_zero h, smul_zero]
   have hGnle : Gn ∈ supportedLE mo κ (mo.toSyn δ) :=
     Submodule.smul_mem _ _ (mem_supportedLE_iff.2 fun α hα => mo.le_degree hα)
   have hδπ : ∀ t, δ ≠ π t := fun t he => by rw [he, hGnπ t] at hGnδ; exact zero_ne_one hGnδ

@@ -55,7 +55,7 @@ theorem coeff_mvPolynomialRetraction (ρ : K →ₗ[κ] κ) (G : MvPolynomial (F
 theorem mvPolynomialRetraction_smul_map (ρ : K →ₗ[κ] κ) (h : Polynomial K) (g : MvPolynomial (Fin m) κ) :
     mvPolynomialRetraction ρ (h • map (Polynomial.C.comp (algebraMap κ K)) g) = polynomialRetraction ρ h • map Polynomial.C g := by
   apply MvPolynomial.ext; intro α
-  rw [coeff_mvPolynomialRetraction, coeff_smul, coeff_smul, coeff_map, coeff_map]
+  rw [coeff_mvPolynomialRetraction, AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply, coeff_map, coeff_map]
   apply Polynomial.ext; intro n
   simp only [smul_eq_mul, RingHom.coe_comp, Function.comp_apply, coeff_polynomialRetraction, Polynomial.coeff_mul_C]
   rw [mul_comm, ← Algebra.smul_def, ρ.map_smul, smul_eq_mul, mul_comm]

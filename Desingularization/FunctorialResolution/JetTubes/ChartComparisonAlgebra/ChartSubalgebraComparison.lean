@@ -225,7 +225,7 @@ private theorem ChartComparison.psi_parameter_eq_chart [IsDomain (S.FrameChartAl
     unfold JetSetup.coordinateFieldMap JetSetup.tCoordinate JetSetup.ambientCoordinate
     exact IsFractionRing.liftAlgHom_apply _ _ |>.trans (IsFractionRing.lift_algebraMap _ _)
   rw [e1]
-  simp only [JetSetup.coordinatePolyMap, JetSetup.coordinateImage, MvPolynomial.aeval_X, Sum.elim_inr, Sum.elim_inl]
+  simp only [JetSetup.coordinatePolyMap, JetSetup.coordinateImage.eq_def, MvPolynomial.aeval_X, Sum.elim_inr, Sum.elim_inl]
   rfl
 
 theorem ChartComparison.psi_parameter_property [IsDomain (S.FrameChartAlgebra TA g Jm)] (hu : S.FrameDenominatorIsUnit TA g Jm)

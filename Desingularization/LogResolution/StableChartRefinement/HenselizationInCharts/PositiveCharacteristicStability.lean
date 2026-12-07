@@ -62,7 +62,7 @@ theorem dvd_coeff_of_hasSum_of_gaussNorm [IsNoetherianRing R] [IsLocalRing R] {N
     have h2 : (C b * B).coeff d ∈ I := by
       rw [coeff_C_mul]; exact Ideal.mem_sup_left (Ideal.mem_span_singleton.2 (dvd_mul_right _ _))
     have := I.add_mem h1 h2
-    rwa [coeff_sub, sub_add_cancel] at this
+    rwa [AddMonoidAlgebra.coeff_sub_apply, sub_add_cancel] at this
   have h := hP (Finsupp.single j e₀)
   have he : P.coeff (Finsupp.single j e₀) = c e₀ := by
     simp only [P, coeff_sum, coeff_monomial]

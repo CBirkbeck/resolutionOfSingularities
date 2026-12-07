@@ -110,7 +110,7 @@ theorem exists_mem_maximalIdeal_eq_smul_of_coeff_mem_maximalIdeal {O : Type*} [C
 theorem isHomogeneous_of_smul_isHomogeneous {O : Type*} [CommRing O] [IsDomain O] {σ : Type*} {a : O} (ha : a ≠ 0) {p : MvPolynomial σ O} {d : ℕ}
     (h : (a • p).IsHomogeneous d) : p.IsHomogeneous d := by
   intro m hm
-  exact h (by rw [coeff_smul, smul_eq_mul]; exact mul_ne_zero ha hm)
+  exact h (by rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]; exact mul_ne_zero ha hm)
 
 theorem homogeneousComponent_mul_of_isHomogeneous {R σ : Type*} [CommSemiring R] (d n : ℕ) (c g : MvPolynomial σ R) (hg : g.IsHomogeneous n) :
     homogeneousComponent d (c * g) = if n ≤ d then homogeneousComponent (d - n) c * g else 0 := by

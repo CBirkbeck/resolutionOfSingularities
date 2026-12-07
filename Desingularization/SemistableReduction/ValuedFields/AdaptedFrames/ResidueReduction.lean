@@ -55,7 +55,7 @@ theorem coeff_mvPolynomialReduce (ρ : K →ₗ[κ] κ) (G : MvPolynomial (Fin m
 theorem mvPolynomialReduce_smul (ρ : K →ₗ[κ] κ) (h : Polynomial K) (g : MvPolynomial (Fin m) κ) :
     mvPolynomialResidue ρ (h • map (Polynomial.C.comp (algebraMap κ K)) g) = polynomialResidue ρ h • map Polynomial.C g := by
   apply MvPolynomial.ext; intro α
-  rw [coeff_mvPolynomialReduce, coeff_smul, coeff_smul, coeff_map, coeff_map]
+  rw [coeff_mvPolynomialReduce, AddMonoidAlgebra.coeff_smul_apply, AddMonoidAlgebra.coeff_smul_apply, coeff_map, coeff_map]
   apply Polynomial.ext; intro n
   simp only [smul_eq_mul, RingHom.coe_comp, Function.comp_apply, coeff_polynomialReduce, Polynomial.coeff_mul_C]
   rw [mul_comm, ← Algebra.smul_def, ρ.map_smul, smul_eq_mul, mul_comm]

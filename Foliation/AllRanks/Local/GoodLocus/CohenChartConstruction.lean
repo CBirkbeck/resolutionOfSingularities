@@ -113,7 +113,7 @@ theorem cohenTaylorSeries_sub_mem (z : R) (P : MvPolynomial (Fin n) k) (N : ℕ)
     have := sub_mem hQ (Ideal.pow_le_pow_right (show α.degree + 1 ≤ N by omega) hP)
     rw [map_sub]; convert this using 1; ring
   have := low_coeff_eq_zero_of_aeval_mem_pow hspan hdim _ _ hdiff α (Nat.lt_succ_self _)
-  rw [coeff_sub, sub_eq_zero] at this
+  rw [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at this
   exact this.symm
 
 include hdim in

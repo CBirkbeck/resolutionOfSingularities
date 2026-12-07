@@ -22,7 +22,7 @@ theorem coeff_coeffDerivative {σ : Type*} (D : Derivation ℤ Λ Λ) (g : MvPol
 noncomputable def coeffDerivation {σ : Type*} (D : Derivation ℤ Λ Λ) : Derivation ℤ (MvPolynomial σ Λ) (MvPolynomial σ Λ) where
   toFun := coeffDerivative D
   map_add' f g := by ext n; simp only [coeff_coeffDerivative, MvPolynomial.coeff_add_apply, map_add]
-  map_smul' z f := by ext n; simp only [coeff_coeffDerivative, coeff_smul, map_zsmul, RingHom.id_apply]
+  map_smul' z f := by ext n; simp only [coeff_coeffDerivative, AddMonoidAlgebra.coeff_smul_apply, map_zsmul, RingHom.id_apply]
   map_one_eq_zero' := by
     ext n
     classical

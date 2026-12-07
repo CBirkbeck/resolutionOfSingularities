@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have h2 := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.polynomialToTruncated_truncatedPreimage p R γ hγ α.degree r
   have h3 : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.polynomialToTruncated p R γ α.degree (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.truncatedPreimage p R γ hγ α.degree r - P) = 0 := by rw [map_sub, h1, h2, sub_self]
   have h4 := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.low_coeff_eq_zero_of_polynomialToTruncated_eq_zero p R γ hγ hQR _ _ h3 α le_rfl
-  rw [coeff_sub, sub_eq_zero] at h4
+  rw [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at h4
   exact h4
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.degree_le_of_mem_antidiagonal {α : Fin d →₀ ℕ} {x : (Fin d →₀ ℕ) × (Fin d →₀ ℕ)}

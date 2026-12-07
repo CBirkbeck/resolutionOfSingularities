@@ -1,5 +1,6 @@
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.EvalShape
 open Set MvPolynomial
+attribute [local simp] MvPolynomial.bind₁_X_right
 
 namespace Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.EvalOnClosure
 universe uk

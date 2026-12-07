@@ -39,7 +39,7 @@ theorem isHenselianFunctionWithResidue_limUnder_coeff (I I₀ : Ideal A)
     have : q.y₀ ∘ eq = y₀w := funext hq0
     rw [this]
     simp only [zw, y₀w]
-    rw [aeval_coeff_substTruncatedPoint N hN y₀ z d hdN, ← coeff_sub]
+    rw [aeval_coeff_substTruncatedPoint N hN y₀ z d hdN, ← AddMonoidAlgebra.coeff_sub_apply]
     exact mem_map_C_iff.1 hz d
   · intro π hπ y hy
     show (limUnder atTop fun n => π (coeff d (aeval (Y n) z))) = _
@@ -69,7 +69,7 @@ theorem isHenselianFunctionWithResidue_limUnder_coeff (I I₀ : Ideal A)
       have h2 := norm_coeff_le_pow_of_mem_pow π hπ.1 I₀ θ h0 hb 1 _ (by rw [pow_one]; exact (hY 0).2.1 k.1) (k.2 : Fin e →₀ ℕ)
       have hsplit : X k - π (y₀w k) = (X k - π (coeff (k.2 : Fin e →₀ ℕ) (Y 0 k.1))) +
           π (coeff (k.2 : Fin e →₀ ℕ) (Y 0 k.1 - y₀ k.1)) := by
-        rw [coeff_sub, map_sub]; simp only [y₀w]; ring
+        rw [AddMonoidAlgebra.coeff_sub_apply, map_sub]; simp only [y₀w]; ring
       rw [hsplit]
       refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
       · exact lt_of_le_of_lt h1 (by rw [zero_add, pow_one]; exact hθ1)

@@ -73,7 +73,7 @@ theorem sub_mem_filtrationLt_of_mem_filtrationLe {δ : mo.syn} {x y : MvPolynomi
     rcases Finset.mem_of_subset (support_sub (Fin m) x y) hα |> Finset.mem_union.1 with h | h
     · exact mem_filtrationLe.1 hx α h
     · exact mem_filtrationLe.1 hy α h
-  · rw [mem_support_iff, coeff_sub, hc α he, sub_self] at hα
+  · rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, hc α he, sub_self] at hα
     exact hα rfl
 
 def IsTriangular (mo : MonomialOrder (Fin m)) (g : Matrix (Fin m) (Fin m) R) (δ : mo.syn) (x : MvPolynomial (Fin m) R) : Prop :=
@@ -143,7 +143,7 @@ theorem coeff_substitution_of_mem_le {g : Matrix (Fin m) (Fin m) R} (hg : IsUppe
     {β : Fin m →₀ ℕ} {x : MvPolynomial (Fin m) R} (hx : x ∈ le mo R (mo.toSyn β)) :
     (substitution g x).coeff β = x.coeff β := by
   have h := coeff_eq_zero_of_mem_filtrationLt (substitution_sub_self_mem_lt hg hmo hx) (le_refl (mo.toSyn β))
-  rwa [coeff_sub, sub_eq_zero] at h
+  rwa [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at h
 
 theorem substitution_mul (g g' : Matrix (Fin m) (Fin m) R) :
     substitution (g * g') = (substitution g').comp (substitution g) := by

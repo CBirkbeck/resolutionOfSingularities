@@ -28,7 +28,7 @@ theorem exists_root_approximation {P E : Type u} [NormedField P] [IsUltrametricD
   let b₂ : MvPolynomial (Fin m) P := b - b₁
   have hbb : b = b₁ + b₂ := by simp [b₂]
   have hb₂ : ∀ I, ‖b₂.coeff I‖ < 1 := fun I => by
-    simp only [b₂, coeff_sub, hc1]
+    simp only [b₂, AddMonoidAlgebra.coeff_sub_apply, hc1]
     split_ifs with h
     · simp
     · simpa using lt_of_le_of_ne (hb I) h
@@ -88,7 +88,7 @@ theorem exists_root_approximation {P E : Type u} [NormedField P] [IsUltrametricD
     exact ⟨I, le_antisymm (hNG ▸ hG G I) (hNG ▸ hI)⟩
   obtain ⟨K', hK'μ, hK'⟩ := combination_bound mo hb hμb hμmax hρ0 (fun I => hNG ▸ hG G I) hGe
   have hR0 : Rr.coeff K' = 0 := notMem_support_iff.1 (fun h => hRr K' h hK'μ)
-  have : ‖(Rr - G * b).coeff K'‖ = ‖X'‖ := by rw [coeff_sub, hR0, zero_sub, norm_neg, hK']
+  have : ‖(Rr - G * b).coeff K'‖ = ‖X'‖ := by rw [AddMonoidAlgebra.coeff_sub_apply, hR0, zero_sub, norm_neg, hK']
   exact lt_irrefl _ ((this.symm.trans_le (hG _ K')).trans_lt key2)
 
 end Desingularization.SemistableReduction.RegularModels.HullDynamics.PolynomialRootApproximation

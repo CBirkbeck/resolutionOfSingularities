@@ -9,7 +9,7 @@ theorem exists_cols_det_ne_zero_of_linearIndependent_rows {K : Type u} [Field K]
   have hrow : Module.finrank K (Submodule.span K (Set.range Q.row)) = m := by
     rw [finrank_span_eq_card h, Fintype.card_fin]
   have hcol : Module.finrank K (Submodule.span K (Set.range Q.col)) = m := by
-    rw [← Matrix.rank_eq_finrank_span_cols, Matrix.rank_eq_finrank_span_row, hrow]
+    rw [Matrix.finrank_span_range_col, Matrix.rank_eq_finrank_span_row, hrow]
   obtain ⟨κ', a, ha, hsp, hli⟩ := exists_linearIndependent' K Q.col
   have : Finite κ' := Finite.of_injective a ha
   have : Fintype κ' := Fintype.ofFinite κ'

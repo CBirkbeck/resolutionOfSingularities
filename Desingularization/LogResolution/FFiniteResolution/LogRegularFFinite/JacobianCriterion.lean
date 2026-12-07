@@ -554,7 +554,8 @@ theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule 
     | add x y _ _ hx hy => simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib, hx, hy, add_zero]
     | smul t x _ hx => simp only [Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum, hx, mul_zero]
   have hrn := LinearMap.finrank_range_add_finrank_ker Mb.mulVecLin
-  have h1 : Module.finrank κ (LinearMap.range Mb.mulVecLin) ≤ Fintype.card b := Matrix.rank_le_card_height Mb
+  have h1 : Module.finrank κ (LinearMap.range Mb.mulVecLin) ≤ Fintype.card b :=
+    (Matrix.finrank_range_mulVecLin Mb).trans_le (Matrix.rank_le_card_height Mb)
   have h2 : Module.finrank κ (LinearMap.ker Mb.mulVecLin) ≤ D := (Submodule.finrank_mono hker).trans hV
   rw [Module.finrank_fintype_fun_eq_card] at hrn
   have hle : Fintype.card (Fin (Fintype.card ι - D)) ≤ Fintype.card b := by rw [Fintype.card_fin]; omega

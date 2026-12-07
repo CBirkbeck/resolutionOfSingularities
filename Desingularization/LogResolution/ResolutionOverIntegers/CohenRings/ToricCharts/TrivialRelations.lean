@@ -185,7 +185,7 @@ theorem exists_ne_zero_pow_smul_mem_trivialRelations {A C : Type u} [CommRing A]
             exact add_le_add (m.degree_monomial_le _) le_rfl)) (by
           have : coeff β (b ⟨β, hm⟩) = m.leadingCoeff (b ⟨β, hm⟩) := by
             rw [MonomialOrder.leadingCoeff, hb3]
-          rw [coeff_sub, coeff_C_mul]
+          rw [AddMonoidAlgebra.coeff_sub_apply, coeff_C_mul]
           have hmul := coeff_monomial_mul β (d - β) (g.coeff d * w) (b ⟨β, hm⟩)
           rw [e] at hmul
           rw [hmul, this, hw]

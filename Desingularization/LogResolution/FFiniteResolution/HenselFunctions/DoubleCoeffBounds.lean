@@ -391,7 +391,7 @@ theorem doubleCoeffSmall_add {τ σ : Type*} {p q : MvPolynomial τ (MvPolynomia
 
 theorem doubleCoeffSmall_neg {τ σ : Type*} {p : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) :
     DoubleCoeffSmall v (-p) := fun d d' => by
-  rw [coeff_neg, coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
+  rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
 
 theorem doubleCoeffSmall_zero {τ σ : Type*} : DoubleCoeffSmall v (0 : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by simp
 

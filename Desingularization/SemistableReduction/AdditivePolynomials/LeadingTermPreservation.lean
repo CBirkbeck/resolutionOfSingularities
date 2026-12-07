@@ -141,7 +141,7 @@ theorem supportLtDegree_linearSubst_monomial_sub (hmo : IsIncreasingOnVariables 
   have hdeg : mo.degree (monomial β (1 : R)) = β := by simp [mo.degree_monomial]
   have hlc : mo.leadingCoeff (monomial β (1 : R)) = 1 := mo.leadingCoeff_monomial 1
   intro d hd
-  rw [mem_support_iff, coeff_sub, coeff_monomial] at hd
+  rw [mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, coeff_monomial] at hd
   by_cases hdb : d = β
   · subst hdb
     exfalso; apply hd
@@ -187,7 +187,7 @@ def coeffSubring (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     · exact O.zero_mem
   add_mem' hf hq β := by rw [MvPolynomial.coeff_add_apply]; exact O.add_mem (hf β) (hq β)
   zero_mem' β := by rw [MvPolynomial.coeff_zero_apply]; exact O.zero_mem
-  neg_mem' hf β := by rw [coeff_neg]; exact O.neg_mem (hf β)
+  neg_mem' hf β := by rw [MvPolynomial.coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_coeffSubring {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ coeffSubring O ↔ ∀ β, f.coeff β ∈ O :=
   Iff.rfl

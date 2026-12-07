@@ -52,9 +52,9 @@ theorem coeff_mem_piece_of_mul_eq (u v : Fin j → ℤ) : ∀ (n : ℕ) (p q r :
     set p' := p - monomial dp c with hp'
     have hcoef : ∀ m', m' ≠ dp → p'.coeff m' = p.coeff m' := by
       intro m' hm'
-      rw [hp', coeff_sub, coeff_monomial, if_neg (Ne.symm hm'), sub_zero]
+      rw [hp', AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_neg (Ne.symm hm'), sub_zero]
     have hcdp : p'.coeff dp = 0 := by
-      rw [hp', coeff_sub, coeff_monomial, if_pos rfl, sub_self]
+      rw [hp', AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, if_pos rfl, sub_self]
     have hsupp : p'.support ⊆ p.support.erase dp := by
       intro b hb
       have hb' := (MvPolynomial.mem_support_iff).1 hb
@@ -69,7 +69,7 @@ theorem coeff_mem_piece_of_mul_eq (u v : Fin j → ℤ) : ∀ (n : ℕ) (p q r :
       omega
     have hr' : ∀ m', (r - monomial dp c * q).coeff m' ∈ G.pc (expToDegree m' + v) := by
       intro m'
-      rw [coeff_sub, coeff_monomial_mul']
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial_mul']
       refine (G.pc _).sub_mem (hrc m') ?_
       split_ifs with hle
       · refine mem_piece_of_eq G ?_ (G.mul _ _ _ _ hlc (hqc (m' - dp)))

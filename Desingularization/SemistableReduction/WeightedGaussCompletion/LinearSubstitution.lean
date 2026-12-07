@@ -80,7 +80,7 @@ theorem map_eq_sum_of_coeffSubProjection_eq_zero {K R E : Type u} [Field K] [Com
     map ψ W = ∑ γ ∈ W.support, (map ψ W).coeff γ • map (ψ.comp c) (pr γ) := by
   ext β
   rw [coeff_sum]
-  simp only [coeff_smul, smul_eq_mul]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
   by_cases hβ : β ∈ W.support ∪ W.support.biUnion (fun γ => (pr γ).support)
   · have h0 := h β hβ
     rw [map_coeffSubProjection, sub_eq_zero] at h0
@@ -102,7 +102,7 @@ theorem coeffSubProjection_eq_zero_of_map_eq_sum {K R E : Type u} [Field K] [Com
   rw [map_coeffSubProjection, sub_eq_zero]
   conv_lhs => rw [h]
   rw [coeff_sum]
-  simp only [coeff_smul, smul_eq_mul, coeff_map]
+  simp only [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, coeff_map]
 
 theorem map_eq_sum_monomial_coeff {R E : Type u} [CommRing R] [CommRing E] (W : MvPolynomial (Fin m) R)
     (ψ : R →+* E) :

@@ -66,7 +66,8 @@ def chartSectionsEquiv (c : ↥I) :
 
 theorem chartSectionsIso_hom_chartSectionsEquiv (c : ↥I) (t) :
     (Desingularization.Blowup.chartSectionsIso I c).hom (chartSectionsEquiv ιY c t) = (ιY.appIso (Desingularization.Blowup.affineBlowupChart I c ''ᵁ ⊤)).hom t := by
-  simp only [chartSectionsEquiv, RingEquiv.trans_apply]
+  delta chartSectionsEquiv
+  rw [RingEquiv.trans_apply]
   exact (Desingularization.Blowup.chartSectionsIso I c).commRingCatIsoToRingEquiv.apply_symm_apply _
 
 variable {ιY}
