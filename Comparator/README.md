@@ -19,9 +19,9 @@ The file imports the actual Formal Conjectures resolution statement. It proves:
   the corresponding implication with an infinite-field hypothesis.
 
 The regularity-to-smoothness argument is proved in this file. Thus the first
-implication takes only the resolution hypothesis, whereas the earlier
-[`Verification/ResolutionComparison.lean`](../Verification/ResolutionComparison.lean)
-also took a local algebra lemma as a hypothesis.
+implication takes only the resolution hypothesis. For an unconditional proof
+of the FC statement against the submitted source, see
+[`Verification/FormalConjecturesResolution.lean`](../Verification/FormalConjecturesResolution.lean).
 
 This is a conditional implication. Adding the file does not yet certify the
 anonymous resolution proof or complete its comparison with FC.
