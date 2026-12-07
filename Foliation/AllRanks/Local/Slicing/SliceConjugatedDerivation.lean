@@ -145,8 +145,8 @@ theorem conj_restrictedDerivation_slicePsi (θ : Derivation k E E) (hθ : θ ∈
   set q : Polynomial P.chart.R := ∑ i ∈ Finset.range (N + 1), Polynomial.monomial i (o i) with hq
   have hqc : ∀ i, q.coeff i = if i ∈ Finset.range (N + 1) then o i else 0 := by
     intro i
-    rw [hq, Polynomial.finset_sum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    rw [hq, Polynomial.finsetSum_coeff]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hmap : q.map (jH : P.chart.R →+* EH) = Polynomial.C d * p.map (algebraMap (P.sliceField jH) EH) := by
     ext i

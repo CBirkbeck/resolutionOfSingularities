@@ -21,7 +21,7 @@ private lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x x' : ι → 
     have e : x j * ∏ i ∈ s, x i - x' j * ∏ i ∈ s, x' i =
         x j * (∏ i ∈ s, x i - ∏ i ∈ s, x' i) + (x j - x' j) * ∏ i ∈ s, x' i := by ring
     have hp : ‖∏ i ∈ s, x' i‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hx' i
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hx' i
     rw [e]
     refine Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.norm_add_le_of_le ?_ ?_
     · simpa using Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.norm_mul_le_of_le (hx j) ih zero_le_one
@@ -324,7 +324,9 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 def normLtOneIdeal (A : Subring Ω) (hA1 : ∀ a ∈ A, ‖a‖ ≤ 1) : Ideal A where
   carrier := {a | ‖(a : Ω)‖ < 1}
   zero_mem' := by simp
-  add_mem' {a b} ha hb := lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
+  add_mem' {a b} ha hb := by
+    change ‖(a : Ω) + (b : Ω)‖ < 1
+    exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
   smul_mem' c a ha := by
     show ‖((c * a : A) : Ω)‖ < 1
     rw [Subring.coe_mul, norm_mul]

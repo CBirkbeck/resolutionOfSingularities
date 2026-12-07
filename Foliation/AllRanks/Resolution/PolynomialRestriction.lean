@@ -78,7 +78,7 @@ theorem polynomialDatum_derivation_commutator (hΔ : Δ.IsLieDatum) (i j : Fin (
       rw [polynomialDatum_sum_fin_rank, polynomialDatum_structureConst_castSucc_castSucc_last, zero_mul, add_zero]
       simp only [polynomialDatum_derivation_castSucc, polynomialDatum_structureConst_castSucc]
       ext n
-      simp only [coeff_sub, derivationCoeffwise_coeff, finset_sum_coeff, coeff_C_mul]
+      simp only [coeff_sub, derivationCoeffwise_coeff, finsetSum_coeff, coeff_C_mul]
       exact hc i j _
 
 theorem polynomialDatum_isLieDatum (hΔ : Δ.IsLieDatum) : (polynomialDatum Δ g).IsLieDatum := by

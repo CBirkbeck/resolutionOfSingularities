@@ -23,7 +23,7 @@ theorem inv_coordinate_mem_laurentSubalgebra {p : ℕ} {π : IdealSheaf k K} {U 
     (algebraMap K K' ((c.xA i : c.A) : K))⁻¹ ∈ Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (boundaryMonomial c) v := by
   set X : Fin c.n → K' := fun j => algebraMap K K' ((c.xA j : c.A) : K) with hXd
   have hPi : algebraMap K K' ((boundaryMonomial c : c.A) : K) = ∏ j, X j ^ c.C.α j := by
-    simp only [boundaryMonomial, map_prod, map_pow, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, hXd]
+    simp only [boundaryMonomial, map_prod, map_pow, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, hXd]
   have hπ' : algebraMap K K' ((boundaryMonomial c : c.A) : K) ≠ 0 :=
     (map_ne_zero_iff _ (algebraMap K K').injective).mpr hπ
   rw [hPi] at hπ'

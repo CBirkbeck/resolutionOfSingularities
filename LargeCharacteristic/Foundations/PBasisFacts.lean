@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.PBasis
 
 namespace LargeCharacteristic
@@ -28,7 +29,7 @@ private theorem PBasis.isRestricted_mapDomain (hp : 0 < p) {f : ι' → ι} (hf 
   intro i
   by_cases hi : i ∈ Set.range f
   · obtain ⟨j, rfl⟩ := hi
-    rw [Finsupp.mapDomain_apply hf]
+    rw [Finsupp.mapDomain_apply_of_injective hf]
     exact hμ j
   · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
     exact hp
@@ -339,7 +340,7 @@ private theorem PBasis.eq_zero_of_support_subset {R : Type*} [CommRing R] {ι ι
       simpa [a', Finsupp.comapDomain_apply] using hν
     intro i
     have := ha _ hν' (f i)
-    rwa [Finsupp.mapDomain_apply hf] at this
+    rwa [Finsupp.mapDomain_apply_of_injective hf] at this
   rw [← ha', h', Finsupp.mapDomain_zero]
 
 private theorem PBasis.mem_subring_closure_of_mem_subfield_closure [Fact p.Prime] [CharP k p]
@@ -871,11 +872,11 @@ theorem PBasis.isPBasis_mvPolynomial {k : Type*} [Field k] [Fact p.Prime] [CharP
     ext x
     cases x with
     | inl i =>
-      rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+      rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
         Finsupp.mapDomain_of_notMem_range _ _ (by simp), add_zero]
       rfl
     | inr t =>
-      rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective,
+      rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
         Finsupp.mapDomain_of_notMem_range _ _ (by simp), zero_add]
       rfl
   have hmono : ∀ (μ : ι →₀ ℕ) (ν : τ →₀ ℕ), PBasis.monomial fam (Finsupp.sumElim μ ν) =
@@ -947,7 +948,7 @@ theorem PBasis.isPBasis_mvPolynomial {k : Type*} [Field k] [Fact p.Prime] [CharP
           rw [h]
       have hc := congrArg (MvPolynomial.coeff (p • γ0 + ν0)) hrel
       simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial,
-        MvPolynomial.coeff_zero] at hc
+        MvPolynomial.coeff_zero_apply] at hc
       have hc' : ∑ l ∈ A.support.filter (fun l => νf l = ν0),
           MvPolynomial.coeff γ0 (A l) ^ p * PBasis.monomial b (μf l) = 0 := by
         rw [← hc, Finset.sum_filter]

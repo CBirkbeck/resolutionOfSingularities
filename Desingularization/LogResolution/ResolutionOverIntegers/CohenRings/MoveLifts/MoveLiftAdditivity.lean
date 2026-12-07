@@ -31,7 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ext n
     cases n with
     | zero => rw [verschiebung_coeff_zero, hy0]
-    | succ n => rw [verschiebung_coeff_succ]; rfl
+    | succ n => rw [verschiebung_coeff_succ]
   obtain ⟨w, hw⟩ := (frobenius_bijective p O).surjective y'
   refine ⟨w, ?_⟩
   have h2 := verschiebung_frobenius w

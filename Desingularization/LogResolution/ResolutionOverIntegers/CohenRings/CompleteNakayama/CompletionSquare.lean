@@ -98,7 +98,7 @@ theorem localCompletionMap_algebraMap {R R' : Type u} [CommRing R] [IsLocalRing 
 
 theorem isLocalHom_localCompletionMap {R R' : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [CommRing R']
     [IsLocalRing R'] [IsNoetherianRing R'] (f : R →+* R') [IsLocalHom f] : IsLocalHom (localCompletionMap f) := by
-  refine ((IsLocalRing.local_hom_TFAE (localCompletionMap f)).out 0 2).mpr ?_
+  refine ((IsLocalRing.local_hom_TFAE (localCompletionMap f)).out 1 3).mpr ?_
   have hc : (localCompletionMap f).comp (algebraMap R (CohenStructureAndGRings.LocalCompletion R)) = (algebraMap R' (CohenStructureAndGRings.LocalCompletion R')).comp f :=
     RingHom.ext fun a => localCompletionMap_algebraMap f a
   rw [AdicCompletion.maximalIdeal_eq_map (R := R), Ideal.map_map, hc, ← Ideal.map_map,

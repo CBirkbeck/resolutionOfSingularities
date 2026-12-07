@@ -33,7 +33,7 @@ lemma monomial_sub_le {z b : Fin j → P} (hε : 0 ≤ ε) (hz : ∀ m, ‖z m�
   have hle : ∀ (a : Fin j → P), (∀ m, ‖a m‖ ≤ 1) → ∀ s : Finset (Fin j), ‖∏ m ∈ s, a m ^ I m‖ ≤ 1 :=
     fun a ha s => by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
         rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha m)
   induction (Finset.univ : Finset (Fin j)) using Finset.induction_on with
   | empty => simpa using hε

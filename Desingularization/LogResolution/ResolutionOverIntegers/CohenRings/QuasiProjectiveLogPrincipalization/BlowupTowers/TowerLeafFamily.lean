@@ -113,7 +113,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.RadiusTorsorTower.RadiusTorsorFrame T i r₀) (V : PerfectCompleteValuation p O)
   {nb : ℕ} {tb : Fin nb → k} {κ : Type u} [Field κ] [CharP κ p]
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.towerLeafFamily {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) : Fin (n + 1 + 1) → PointSpace k D.K₂ :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.towerLeafFamily {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) : Fin (n + 1 + 1) → PointSpace k D.K₂ :=
   Fin.cons Y0 (Fin.cons Yb (fun l => if (Yl l).Nonempty then Yl l else Y0))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.family_zero {n : ℕ} (Y0 Yb : PointSpace k D.K₂) (Yl : Fin n → PointSpace k D.K₂) : towerLeafFamily D Y0 Yb Yl 0 = Y0 := rfl

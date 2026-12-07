@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.RestrictedSubstitutionApproximation
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
 

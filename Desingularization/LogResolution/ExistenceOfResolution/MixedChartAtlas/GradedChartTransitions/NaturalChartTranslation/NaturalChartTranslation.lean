@@ -260,6 +260,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartA
   rw [h, map_pow, B.L.hπ]
   exact dvd_pow (dvd_mul_right _ _) (by omega)
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.fixesTorsorCoords_toLocalTranslation (G : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.DeformationData p B N S₁) (r' : ℕ) (hN : 1 ≤ N) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.FixesTorsorCoordsAndBase B (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.toLocalTranslation G r') := by
   refine ⟨fun i hi => ?_, fun e => ?_, fun sB => ?_⟩
   · show _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.expansionMap G r' (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ofChartRing (p := p) (r' := r') C (C.coord i) * _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.lambdaVar (p := p) C r' (Sum.inl i)) =
@@ -280,7 +281,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartA
       rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.comp_apply, map_mul, map_mul, hT, zero_mul]
     have h3 := hle (G.hψΦ sB)
-    rw [RingHom.mem_ker, RingHom.comp_apply, map_sub, map_sub, sub_eq_zero] at h3
+    rw [RingHom.mem_ker, RingHom.comp_apply, (structureMap G).map_sub,
+      (reductionToAway G r').map_sub, sub_eq_zero] at h3
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.expansionMap_ofChartRing, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.liftMap_apply, h', h3, _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.reductionToAway_chartMap]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.fixesUnusedVars_toLocalTranslation (G : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.DeformationData p B N S₁) (r' : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.FixesUnusedVars (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.NaturalChartTranslation.toLocalTranslation G r') := by

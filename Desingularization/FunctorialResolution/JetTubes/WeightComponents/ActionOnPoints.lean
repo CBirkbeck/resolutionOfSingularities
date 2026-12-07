@@ -17,6 +17,7 @@ variable {k : Type u} [Field k] {r L1 : ℕ}
 def polynomialSubalgebra (k : Type u) [Field k] (L1 r : ℕ) : Subalgebra k (ExtendedFunctionField k L1 r) :=
   (IsScalarTower.toAlgHom k (MvPolynomial (ExtendedVariables L1 r) k) (ExtendedFunctionField k L1 r)).range
 
+set_option maxHeartbeats 1000000 in
 def actionOnPoints (ρ1 : Matrix (Fin L1) (Fin L1) (MvPolynomial (GeneralLinearVariables r) k)) (M : ℕ) {Λ : Type u} [CommRing Λ] [Algebra k Λ]
     (g₀ : GL (Fin r) Λ) (u v : Λˣ) (t₁ : Fin L1 → Λ) (tx : Fin r → Λ) (P : ExtendedVariables L1 r → Λ) : ExtendedVariables L1 r → Λ :=
   Sum.elim ((representationEval ρ1 g₀ u v).mulVec (P ∘ Sum.inl) + ((u : Λ) * P (Sum.inr (Sum.inl ()))) ^ M • t₁)
@@ -87,17 +88,23 @@ theorem coe_firstUnitInRing : ((firstUnitInRing hR : R) : _root_.Desingularizati
 
 variable (ρ1 : Matrix (Fin L1) (Fin L1) (MvPolynomial (GeneralLinearVariables r) k)) (hρ1 : IsRepresentation ρ1) (M : ℕ)
 
-def coactionCoordinate : ExtendedVariables L1 r → R
-  | .inl i => ∑ i', valueMatrix ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) i i' * coordinateInRing hR (Sum.inl i') +
+local instance : CommRing R := R.toCommRing
+local instance : AddCommMonoid R := R.toCommRing.toAddCommMonoid
+
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxHeartbeats 1500000 in
+noncomputable def coactionCoordinate : ExtendedVariables L1 r → R
+  | .inl i => (∑ i' : Fin L1, valueMatrix (B := R) ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) i i' * coordinateInRing hR (Sum.inl i')) +
       (coordinateInRing hR tVar * firstUnitInRing hR) ^ M * translationInRing hR (Fin.castAdd r i)
   | .inr (.inl _) => coordinateInRing hR tVar * firstUnitInRing hR
-  | .inr (.inr j) => ∑ j', coordinateInRing hR (Sum.inr (Sum.inr j')) *
-      (((groupElement (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR))⁻¹ : GL (Fin r) R) : Matrix (Fin r) (Fin r) R) j' j +
+  | .inr (.inr j) => (∑ j' : Fin r, coordinateInRing hR (Sum.inr (Sum.inr j')) *
+      (((groupElement (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR))⁻¹ : GL (Fin r) R) : Matrix (Fin r) (Fin r) R) j' j) +
       (coordinateInRing hR tVar * firstUnitInRing hR) ^ M * translationInRing hR (Fin.natAdd L1 j)
 
+set_option maxHeartbeats 1000000 in
 theorem coe_representationValue (i i' : Fin L1) :
     ((valueMatrix ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) i i' : R) : _root_.Desingularization.FunctorialResolution.VectorExtensionGroup.FunctionField r (L1 + r) (ExtendedFunctionField k L1 r)) = representationEval ρ1 genericGroupMatrix genericGroupUnit genericGroupSecondUnit i i' := by
-  have e := congrFun (congrFun (valueMatrix_map ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) R.val) i) i'
+  have e := congrFun (congrFun (valueMatrix_map (B := R) ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) R.val) i) i'
   rw [Matrix.map_apply] at e
   refine e.trans ?_
   rw [valueMatrix_congr ρ1 (val_comp_groupCoordinateMap hR) _ isUnit_genericGroupPoint]
@@ -112,6 +119,7 @@ theorem coe_groupInverse_entry (a b : Fin r) :
   refine (generalLinear_inv_map R.val (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) h' a b).trans ?_
   rw [generalLinear_congr (val_comp_groupCoordinateMap hR) h' isUnit_genericGroupPoint]
 
+set_option maxHeartbeats 1000000 in
 theorem coe_coactionCoordinate (w : ExtendedVariables L1 r) : ((coactionCoordinate hR ρ1 M w : R) : _root_.Desingularization.FunctorialResolution.VectorExtensionGroup.FunctionField r (L1 + r) (ExtendedFunctionField k L1 r)) = extendedCoaction ρ1 hρ1 M (extendedCoord k w) := by
   rcases w with i | ⟨⟩ | j
   · rw [ambientCoaction_constant_coordinate]
@@ -164,7 +172,7 @@ theorem coordinatePoint_apply (w : ExtendedVariables L1 r) : coordinatePoint hR 
 
 theorem map_representationValue (i i' : Fin L1) :
     ψ (valueMatrix ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) i i') = representationEval ρ1 (groupPoint hR ψ) (firstUnitPoint hR ψ) (secondUnitPoint hR ψ) i i' := by
-  have e := congrFun (congrFun (valueMatrix_map ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) ψ) i) i'
+  have e := congrFun (congrFun (valueMatrix_map (B := R) ρ1 (groupCoordinateMap hR) (isUnit_groupCoordinateMap_det hR) ψ) i) i'
   rw [Matrix.map_apply] at e
   exact e
 
@@ -176,6 +184,7 @@ theorem map_groupInverse_entry (a b : Fin r) :
       (((groupPoint hR ψ)⁻¹ : GL (Fin r) Λ) : Matrix (Fin r) (Fin r) Λ) a b := by
   exact generalLinear_inv_map ψ _ _ (isUnit_groupDet_at_point hR ψ) a b
 
+set_option maxHeartbeats 1000000 in
 theorem map_coactionCoordinate (w : ExtendedVariables L1 r) :
     ψ (coactionCoordinate hR ρ1 M w) = actionOnPoints ρ1 M (groupPoint hR ψ) (firstUnitPoint hR ψ) (secondUnitPoint hR ψ) (firstTranslationPoint hR ψ) (secondTranslationPoint hR ψ) (coordinatePoint hR ψ) w := by
   rcases w with i | ⟨⟩ | j
@@ -192,7 +201,7 @@ theorem map_coactionCoordinate (w : ExtendedVariables L1 r) :
     rw [mul_comm (ψ (coordinateInRing hR tVar))]
     rfl
 
-def coactionInRing : MvPolynomial (ExtendedVariables L1 r) k →ₐ[k] R := aeval (coactionCoordinate hR ρ1 M)
+noncomputable def coactionInRing : MvPolynomial (ExtendedVariables L1 r) k →ₐ[k] R := aeval (coactionCoordinate hR ρ1 M)
 
 theorem coe_coactionInRing (f : MvPolynomial (ExtendedVariables L1 r) k) :
     ((coactionInRing hR ρ1 M f : R) : _root_.Desingularization.FunctorialResolution.VectorExtensionGroup.FunctionField r (L1 + r) (ExtendedFunctionField k L1 r)) = extendedCoaction ρ1 hρ1 M (algebraMap _ (ExtendedFunctionField k L1 r) f) := by

@@ -79,7 +79,7 @@ theorem isNormalVariety_normalizedResidueSpace (hBk : Desingularization.Semistab
     rw [hU] at this
     simp only [Set.mem_iUnion, exists_prop] at this
     exact this
-  refine ⟨⟨(fun i : ι => Desingularization.LogRegularModels.normalization (imageSubalgebra ρ i.1)) '' {i | i ∈ s ∧ i.1 ≤ ξ}, (hs.subset fun i hi => hi.1).image _, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨(fun i : ι => Desingularization.LogRegularModels.normalization (imageSubalgebra ρ i.1)) '' {i | i ∈ s ∧ i.1 ≤ ξ}, (hs.subset (t := {i | i ∈ s ∧ i.1 ≤ ξ}) (by intro i hi; exact hi.1)).image _, ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨i, his, hξi⟩ := hcov ξ hξ
     exact ⟨_, i, ⟨his, (hBL.spec_iff.1 hξi).2.1⟩, rfl⟩
   · rintro _ ⟨i, ⟨-, hiξ⟩, rfl⟩

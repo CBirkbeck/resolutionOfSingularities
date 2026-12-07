@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.GroundFrameFlagMatrix
 import Desingularization.LogResolution.OrthonormalFrames.OrthonormalFrame
 import Desingularization.LogResolution.OrthonormalFrames.UnitBallPBasis

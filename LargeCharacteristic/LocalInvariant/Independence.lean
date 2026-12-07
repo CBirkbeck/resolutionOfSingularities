@@ -41,6 +41,7 @@ private theorem independence_span_sub_sup_map_eq {V : Type*} [CommRing V] {ι : 
   rw [← neg_sub]
   exact I.neg_mem (h i)
 
+set_option maxHeartbeats 1000000 in
 theorem ClassDD.inv_eq_inv (hD : IsClassDD D) (g : Gauge N) (hg : g.Good p)
     (hdim : ringKrullDim D < N) {σ : Type*} [Fintype σ]
     {φ : MvPowerSeries σ (ResidueField D) →+* D} (hφ : IsReductionProjection D φ) {ι : Type*}

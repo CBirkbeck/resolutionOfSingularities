@@ -236,10 +236,10 @@ private theorem primeFactor_factor [IsNoetherianRing V₂] [IsAdicComplete (maxi
     rw [mem_maximalIdeal, mem_nonunits_iff, mem_maximalIdeal, mem_nonunits_iff]
     exact ⟨fun h hu => h (hu.map β), fun h hu => h (isUnit_of_map_unit β v hu)⟩
   have hmax : n₀.IsMaximal := by
-    have hc : n₀.comap (algebraMap V₂ (V₂ ⊗[V] D)) = maximalIdeal V₂ := by
+    have hc : Ideal.under V₂ n₀ = maximalIdeal V₂ := by
       ext v
-      rw [Ideal.mem_comap, hmem, hpsiV, hβmax]
-    exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := V₂) n₀
+      rw [Ideal.mem_under, hmem, hpsiV, hβmax]
+    exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := V₂) n₀
       (by rw [hc]; infer_instance)
   refine ⟨hmax, ?_⟩
   let mE : MaximalSpectrum (V₂ ⊗[V] D) := ⟨n₀, hmax⟩

@@ -23,7 +23,7 @@ lemma norm_le_one_of_isOrthonormalPBasis {p : ℕ} (hp : 0 < p) {z : σ → E} (
 lemma norm_basisMonomial_le_one {B : ℕ} {z : σ → E} (hz : ∀ m, ‖z m‖ ≤ 1) (I : σ → Fin B) : ‖basisMonomial z I‖ ≤ 1 := by
   unfold basisMonomial
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz m)
 
 variable [IsUltrametricDist E]

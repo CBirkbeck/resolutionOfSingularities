@@ -26,7 +26,7 @@ theorem _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusI
   refine ⟨fun R hR => hR.1, fun R hR => ?_⟩
   by_cases hRξ : R ≤ ξ
   · obtain ⟨affineChart, hA0, hRA0, hA0U⟩ := hU.2 R hR.1
-    obtain ⟨h, hhA, hhU, f, D, hf, hall⟩ := exists_away_jacobian_isUnitIn hA0 hRA0 (fun f hf => hf.1) (hR.2 hRξ)
+    obtain ⟨h, hhA, hhU, f, D, hf, hall⟩ := exists_away_jacobian_isUnitIn hA0 hRA0 (by intro f hf; exact hf.1) (hR.2 hRξ)
     obtain ⟨hch, hsp⟩ := hB.away_chart hA0 hhA hhU.2.1
     refine ⟨away affineChart h, hch, by rw [hsp]; exact ⟨hRA0, hhU⟩, fun R' hR' => ?_⟩
     have hmem : R' ∈ Desingularization.LogRegularModels.spec affineChart ∧ Desingularization.LogRegularModels.IsUnitIn R' h := by rw [hsp] at hR'; exact hR'

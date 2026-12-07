@@ -448,7 +448,7 @@ theorem logSpecialCone_map [IsNoetherianRing D] (hD : IsLogGerm D e p₀ N₀) (
     have hloc : ((logConeKer x Y e N nY (logExtendByZeroNat e y n)).map
         (algebraMap D (Localization.AtPrime y))).comap (algebraMap D (Localization.AtPrime y)) =
         logConeKer x Y e N nY (logExtendByZeroNat e y n) :=
-      IsLocalization.comap_map_of_isPrime_disjoint y.primeCompl (Localization.AtPrime y) hPprime
+      IsLocalization.under_map_of_isPrime_disjoint y.primeCompl (Localization.AtPrime y) hPprime
         (by
           rw [Set.disjoint_left]
           intro d hd hdP

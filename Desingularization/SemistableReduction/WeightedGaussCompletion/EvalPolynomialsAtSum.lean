@@ -57,7 +57,7 @@ theorem norm_coeff_le_norm_eval₂_polynomials (hO : T.OrthonormalPreserved) (hb
     rw [hy]; push_cast
     exact (adjoinImageSubring T).prod_mem fun i _ => (adjoinImageSubring T).pow_mem (evalPolynomialsAtSum_mem_adjoinImageSubring T F Δ d i) _
   · rw [hy, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_evalPolynomialsAtSum_le_one T F Δ d i)
   · intro c hc s hs
     let c' : (Fin d.i →₀ ℕ) → T.K' := fun b => if h : b ∈ G₁.support then ⟨c b, hc b h⟩ else 0

@@ -70,7 +70,7 @@ lemma prod_X_pow (e : Fin j → ℕ) :
 
 lemma toField_eq (K : Fin j → Fin p) : toField K = ∑ m, Finsupp.single m (K m : ℕ) := by
   classical
-  ext m'; simp [toField, Finsupp.finset_sum_apply, Finsupp.single_apply]
+  ext m'; simp [toField, Finsupp.finsetSum_apply, Finsupp.single_apply]
 
 end
 
@@ -80,7 +80,7 @@ variable {k : Type u} [Field k] {p j : ℕ} [Fact p.Prime] {P : Type u} [NormedF
   [IsUltrametricDist P] [CharP P p] [PerfectRing P p] (G : GlobalFrame p j P)
 
 lemma bddAbove_pderiv {f : MvPowerSeries (Fin j) P} (hf : IsBounded f) (m : Fin j) :
-    IsBounded (pderiv P m f) := by
+    IsBounded (MvPowerSeries.pderiv (R := P) m f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun n => ?_⟩
   rw [coeff_pderiv, norm_mul]
@@ -90,7 +90,7 @@ lemma bddAbove_pderiv {f : MvPowerSeries (Fin j) P} (hf : IsBounded f) (m : Fin 
     _ = C0 := mul_one _
 
 noncomputable def partialDerivative (m : Fin j) (f : G.O) : G.O :=
-  ⟨pderiv P m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (bddAbove_pderiv ((G.O_eq _).mp f.2) m)⟩
+  ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin j) P), (G.O_eq _).mpr (bddAbove_pderiv ((G.O_eq _).mp f.2) m)⟩
 
 lemma valuation_coeff_bounded {f : MvPowerSeries (Fin j) P} (hf : IsBounded f) (K : Fin j → Fin p) : IsBounded (fieldGenerator f K) := by
   obtain ⟨C0, hC⟩ := hf
@@ -123,8 +123,8 @@ lemma exists_decomposition_integral (f : G.O) : f = ∑ K : Fin j → Fin p, (�
       (G.O_eq _).mpr (valuation_coeff_bounded ((G.O_eq _).mp f.2) K)⟩ : G.O) ^ p := by
   apply Subtype.ext
   conv_lhs => rw [exists_decomposition (f : MvPowerSeries (Fin j) P)]
-  simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-    SubmonoidClass.coe_finset_prod, G.u_eq]
+  simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
+    SubmonoidClass.coe_finsetProd, G.u_eq]
   refine Finset.sum_congr rfl fun K _ => ?_
   rw [prod_X_pow, toField_eq]
 
@@ -155,7 +155,7 @@ lemma iteratedDerivative_eval (m : Fin j) (f : G.O) : monomialDerivative G.taylo
   exact sub_eq_zero.mp h0
 
 lemma pderiv_eq {R : Type u} [CommRing R] (m : Fin j) (f : MvPowerSeries (Fin j) R) :
-    pairing m f = pderiv R m f := by
+    pairing m f = MvPowerSeries.pderiv (R := R) m f := by
   ext n
   rw [coeff_pderiv, show coeff n (pairing m f) = ((n m + 1 : ℕ) : R) * coeff (n + Finsupp.single m 1) f
     from rfl]

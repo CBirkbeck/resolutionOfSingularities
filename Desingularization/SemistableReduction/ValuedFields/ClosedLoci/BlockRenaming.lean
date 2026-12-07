@@ -14,7 +14,7 @@ lemma embDomain_fstBlock {K : Fin n →₀ ℕ} (hK : IsInBall (j := j) K) :
   ext x
   by_cases h : (x : ℕ) < j
   · have : x = embedding hj ⟨x, h⟩ := rfl
-    rw [this, Finsupp.embDomain_eq_mapDomain, Finsupp.mapDomain_apply (embedding hj).injective, fstBlock_apply]; rfl
+    rw [this, Finsupp.embDomain_eq_mapDomain, Finsupp.mapDomain_apply_of_injective (embedding hj).injective, fstBlock_apply]; rfl
   · rw [Finsupp.embDomain_of_notMem_range, hK x (not_lt.1 h)]
     rintro ⟨m, hm⟩
     apply h; rw [← hm]; exact m.2

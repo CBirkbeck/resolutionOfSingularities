@@ -36,8 +36,8 @@ def BoundaryAtLocalizationOfChart (p : Desingularization.LogResolution.Existence
           (∏ l, blowupStalkImage (c.fractionChart_le_blowupChart e) P (x l) ^ b i l) * Y ∧
         Y - η * blowupStalkImage (c.fractionChart_le_blowupChart e) P (y i) ∈ Ideal.span {algebraMap _ (Localization.AtPrime P) (c.quotientCoordinate e)}) →
       Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback h.F.X h.F.π) h.D (localizationAt (c.blowupChart e) P) =
-          spanIn (localizationAt (c.blowupChart e) P) {c.π₀ * (c.f / c.g ^ e) *
-            ∏ j : Fin s, (c.fs (σ j) / ∏ l, ((x l : c.fractionChart) : K) ^ b (σ j) l)} ∧
+          spanIn (localizationAt (c.blowupChart e) P) (Set.singleton (c.π₀ * (c.f / c.g ^ e) *
+            ∏ j : Fin s, (c.fs (σ j) / ∏ l, ((x l : c.fractionChart) : K) ^ b (σ j) l))) ∧
         ∀ i, {O | O ∈ h.D i ∧ localizationAt (c.blowupChart e) P ≤ O}.Subsingleton
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.BlowupChartHypotheses

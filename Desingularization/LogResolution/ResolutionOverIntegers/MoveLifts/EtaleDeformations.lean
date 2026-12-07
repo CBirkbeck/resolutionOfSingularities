@@ -54,8 +54,8 @@ structure DeformationData {C : LogChart n S} {CB : LogChart nB SB} (B : BaseChar
   h₀ : MvPolynomial (Fin nB) (SpecialFiberRing p C)
   h₀0 : MvPolynomial.constantCoeff h₀ = 1
   modπ : Localization.Away (Ideal.Quotient.mk (Ideal.span {FFn}) g) ⧸
-      Ideal.span {algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {FFn}) g))
-        (Ideal.Quotient.mk (Ideal.span {FFn}) (ι₁ (∏ k, C.coord k ^ C.α k)))} ≃+* Localization.Away h₀
+      Ideal.span {(algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {FFn}) g))
+        (Ideal.Quotient.mk (Ideal.span {FFn}) (ι₁ (∏ k, C.coord k ^ C.α k))))} ≃+* Localization.Away h₀
   hmod_s : ∀ s, modπ (Ideal.Quotient.mk _ (algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {FFn}) (ι₁ s)))) =
     algebraMap (MvPolynomial (Fin nB) (SpecialFiberRing p C)) _ (MvPolynomial.C (Ideal.Quotient.mk _ s : SpecialFiberRing p C))
   hmod_b : ∀ i, modπ (Ideal.Quotient.mk _ (algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {FFn}) (bv i)))) =

@@ -15,7 +15,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have := V.lft
   exact LocallyOfFiniteType.isLocallyNoetherian V.s
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AssociatedPoints.associatedPointsOfSum {X : Scheme.{u}} (J1 J2 : X.IdealSheafData) (U : X.affineOpens) : Set X :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AssociatedPoints.associatedPointsOfSum {X : Scheme.{u}} (J1 J2 : X.IdealSheafData) (U : X.affineOpens) : Set X :=
   U.2.fromSpec '' {p : PrimeSpectrum Γ(X, U.1) |
     p.asIdeal ∈ associatedPrimes Γ(X, U.1) (Γ(X, U.1) ⧸ (J1.ideal U ⊔ J2.ideal U))}
 

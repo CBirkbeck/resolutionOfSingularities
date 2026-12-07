@@ -126,6 +126,9 @@ theorem isIntegrallyClosed_localizedAdjoinNormOne [CharZero k] (A : Subalgebra k
     rw [ψL.commutes, ψL.commutes] at this
     exact Subtype.ext this
   haveI : FaithfulSMul A L := (faithfulSMul_iff_algebraMap_injective A L).mpr hinjAL
+  letI : Module.IsTorsionFree A L := ⟨fun a ha u v huv => by
+    have ha' : algebraMap A L a ≠ 0 := fun h => (isRegular_iff_ne_zero.mp ha) (hinjAL (h.trans (map_zero _).symm))
+    exact mul_left_cancel₀ ha' (by simpa only [Algebra.smul_def] using huv)⟩
   have hdvd : mA ∣ G := by
     apply minpoly.isIntegrallyClosed_dvd hAx0
     apply hψinj; rw [haevalψ, hGη, _root_.map_zero]

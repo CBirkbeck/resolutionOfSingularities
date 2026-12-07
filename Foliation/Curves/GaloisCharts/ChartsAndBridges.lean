@@ -11,7 +11,7 @@ namespace Foliation.Curves.GaloisCharts
 
 open Statement CompleteModels
 
-def stalkImage {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (x : X) : Set X.functionField :=
+noncomputable def stalkImage {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (x : X) : Set X.functionField :=
   Set.range (algebraMap (X.presheaf.stalk x) X.functionField)
 
 def HasLogCanonicalOrbifoldCharts {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsIntegral X]

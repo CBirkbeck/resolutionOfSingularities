@@ -41,7 +41,6 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
     have hg := g.2
     change (g : Ω) ∈ closure (L : Set Ω) at hg
     convert hg using 2
-    exact h1
   have hlip : ∀ a b : L, ‖D a - D b‖₊ ≤ M * ‖(a : Ω) - b‖₊ := by
     intro a b; rw [← map_sub]; exact hD (a - b)
   have huc : UniformContinuous fun f : L => D f := by
@@ -126,7 +125,7 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
     · rw [hδ j ⟨x, hx⟩]; exact hb j ⟨x, hx⟩
     obtain ⟨l, hl0, hl⟩ := Matrix.exists_vecMul_eq_zero_iff.2 hdet
     let Δ : topologicalClosure L → Ω := fun g => ∑ j, l j * D' j g
-    have hcont : Continuous Δ := continuous_finset_sum _ fun j _ => continuous_const.mul
+    have hcont : Continuous Δ := continuous_finsetSum _ fun j _ => continuous_const.mul
       (AddMonoidHomClass.continuous_of_bound (D' j) C fun g => by exact_mod_cast hb j g)
     let Zs : Subring (topologicalClosure L) :=
       { carrier := {g | Δ g = 0}

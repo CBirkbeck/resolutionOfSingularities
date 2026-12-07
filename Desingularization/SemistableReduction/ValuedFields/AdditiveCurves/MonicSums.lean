@@ -10,7 +10,7 @@ theorem coeff_monicSum {R : Type*} [CommRing R] (n : ℕ) (c : Fin n → R) (k :
     (X ^ n + ∑ i : Fin n, C (c i) * X ^ (i : ℕ) : R[X]).coeff k =
       (if k = n then 1 else 0) + (if h : k < n then c ⟨k, h⟩ else 0) := by
   classical
-  rw [coeff_add, coeff_X_pow, finset_sum_coeff]
+  rw [coeff_add, coeff_X_pow, finsetSum_coeff]
   congr 1
   simp only [coeff_C_mul_X_pow]
   split_ifs with h

@@ -9,7 +9,7 @@ variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.S
 theorem radical_span (S : Subalgebra vk.integer K) (T : Set K) :
     Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.radical S (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S T) = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.radical S T := by
   unfold Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.radical Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span
-  rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  rw [Submodule.span_eq]
 
 end
 

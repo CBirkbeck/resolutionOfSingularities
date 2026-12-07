@@ -287,7 +287,7 @@ theorem flat_chartMap (k : Type u) [Field k] (A K B KB : Type u) [CommRing A] [C
       | add y₁ y₂ hy₁ hy₂ ih₁ ih₂ =>
         intro hz
         have e1 : (⟨y₁ + y₂, hz⟩ : ↥Q.bigradedAlgebra) = ⟨y₁, hy₁⟩ + ⟨y₂, hy₂⟩ := rfl
-        rw [e1, map_add, map_add, map_add, map_add, ih₁ hy₁, ih₂ hy₂]
+        rw [e1, RingHom.map_add, RingHom.map_add, RingHom.map_add, RingHom.map_add, ih₁ hy₁, ih₂ hy₂]
       | mul y₁ y₂ hy₁ hy₂ ih₁ ih₂ =>
         intro hz
         have e1 : (⟨y₁ * y₂, hz⟩ : ↥Q.bigradedAlgebra) = ⟨y₁, hy₁⟩ * ⟨y₂, hy₂⟩ := rfl

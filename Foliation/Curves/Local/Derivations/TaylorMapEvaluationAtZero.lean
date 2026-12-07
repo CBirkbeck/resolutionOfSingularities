@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.Local.Derivations.TaylorMapPartialDerivative
 import Foliation.Curves.Local.Derivations.IteratedLevelEvaluation
 
@@ -83,7 +84,7 @@ theorem coeff_partFreeOfBlocksFrom (Q : MvPolynomial (RegularParameterIndex F T)
   classical
   unfold partFreeOfBlocksFrom
   rw [MvPolynomial.coeff_sum]
-  simp only [apply_ite (MvPolynomial.coeff m), MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero]
+  simp only [apply_ite (MvPolynomial.coeff m), MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply]
   by_cases hm : m ∈ Q.support
   · rw [Finset.sum_eq_single m]
     · simp

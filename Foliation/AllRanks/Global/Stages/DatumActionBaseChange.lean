@@ -160,7 +160,7 @@ theorem exists_eq_sum_pow_adjoinedRoot (n : ℕ) (F : A) (hn : 1 ≤ n) (m : Roo
   · have hmon : (X ^ n - Polynomial.C F : A[X]).Monic := monic_X_pow_sub_C F (by omega)
     have hne : (X ^ n - Polynomial.C F : A[X]) ≠ 1 := by
       intro h
-      have h' := natDegree_X_pow_sub_C (n := n) (r := F)
+      have h' := natDegree_X_pow_sub_C (n := n) F
       rw [h, natDegree_one] at h'
       omega
     obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective m

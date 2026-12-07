@@ -178,6 +178,6 @@ theorem locLift_baseMap (z : A ⊗[O] O') : β H (α H z) = algebraMap (A ⊗[O]
   | tmul a o =>
     rw [Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.baseMap_tmul, map_mul, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.locLift_adjoinInclusion, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.locLift_toricInclusion, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.adjoinLift_of, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.toricLift_algebraMap, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.leftLocMap_apply, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.rightLocMap_apply, ← map_mul,
       Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  | add z w hz hw => rw [map_add, map_add, hz, hw, map_add]
+  | add z w hz hw => rw [RingHom.map_add, RingHom.map_add, hz, hw, RingHom.map_add]
 
 end Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts

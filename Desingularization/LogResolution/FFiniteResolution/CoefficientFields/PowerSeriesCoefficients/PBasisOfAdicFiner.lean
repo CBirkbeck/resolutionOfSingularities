@@ -75,7 +75,7 @@ theorem valuation_sum_pMonomial_mul_pow_le (w : Valuation Ω ℝ≥0) (ht : ∀ 
   have h1 : w (PBasisAndFrobeniusFiniteness.pMonomial p t I) ≤ 1 := by
     unfold PBasisAndFrobeniusFiniteness.pMonomial
     rw [map_prod]
-    exact Finset.prod_le_one (fun i _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (ht i))
+    exact Finset.prod_le_one₀ (fun i _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (ht i))
   have h2 : w (d I) ^ p ≤ w (d I) :=
     pow_le_of_le_one zero_le ((hd I).trans hb1) (Fact.out : p.Prime).ne_zero
   rw [map_mul, map_pow]

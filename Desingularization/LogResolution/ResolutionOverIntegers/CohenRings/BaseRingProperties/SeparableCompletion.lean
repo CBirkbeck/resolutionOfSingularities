@@ -43,7 +43,7 @@ theorem chartMapsAreRegularLocalIso_of_completionIsSeparable {Λ : Type u} [Comm
   let ρz : Ro →+* O' := IsLocalization.lift hu
   have hρ : ∀ r, ρz (algebraMap rd.R₁ Ro r) = algebraMap _ O' (rd.ρ r) := IsLocalization.lift_eq hu
   have hρl : IsLocalHom ρz := by
-    refine ((IsLocalRing.local_hom_TFAE ρz).out 0 2).2 ?_
+    refine ((IsLocalRing.local_hom_TFAE ρz).out 1 3).2 ?_
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal ((quotientPrime (sc.twistedChart Co) sc.z).comap rd.ρ) Ro, Ideal.map_map]
     exact Ideal.map_le_iff_le_comap.2 fun a ha => by
       rw [Ideal.mem_comap, RingHom.comp_apply, hρ]

@@ -84,7 +84,7 @@ theorem coeff_mul_pow_le_eval_of_apply_eq_mul_one_add (hw : ∀ c : k, c ≠ 0 �
   have hG'c : ∀ i, G'.coeff i = if i ∈ Finset.range (n + 1) then G.coeff i * t ^ i else 0 := by
     intro i
     rw [hG', finsetSum_coeff]
-    simp only [coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hG'L : CoeffsIn L.toSubalgebra G' := fun i => by
     rw [hG'c]

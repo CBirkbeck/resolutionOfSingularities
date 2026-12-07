@@ -154,7 +154,7 @@ theorem exists_common_isBoundedOnPolydisc {ι : Type} [Fintype ι] (F : ι → M
     · calc ∏ j, min 1 (r j) ≤ min 1 (r i) := by
             rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
             exact mul_le_of_le_one_right (hm i).le
-              (Finset.prod_le_one (fun j _ => (hm j).le) fun j _ => min_le_left _ _)
+              (Finset.prod_le_one₀ (fun j _ => (hm j).le) fun j _ => min_le_left _ _)
         _ ≤ r i := min_le_right _ _
     · have := Finset.single_le_sum (f := M) (fun j _ => (hWeightedBoundProperties.nonneg (hB j)).2) (Finset.mem_univ i)
       linarith

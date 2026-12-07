@@ -48,7 +48,7 @@ theorem isOverResidualLocus_of_generators (ff : FrameData K F X π) {R : Subalge
     intro s hs
     have : s ∈ pullback ff.model ff.β R := by rw [hpull]; exact Submodule.subset_span hs
     rw [Seeing.pull_eq_spanIn ff.isNormalVariety ff.β hR₀ hRl hd₀] at this
-    exact Seeing.spanIn_subset_of_subset (fun x hx => hd₀.1 hx.1) this
+    exact Seeing.spanIn_subset_of_subset (S := ff.β R₀) (fun x hx => hd₀.1 hx.1) this
   have hsub : Sβ ⊆ nonUnits R := by
     intro s hs
     have hpow : s ^ m₁ ∈ nonUnits R := by

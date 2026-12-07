@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.LaurentChartEvalCoords
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LaurentChartExtendedIdeal
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension MvPolynomial
@@ -94,7 +95,7 @@ theorem extendedIdeal_le (hz : AlgebraicIndependent K z) (p : Ideal Ach) {P : Id
   obtain ⟨n, F, hF, hF0⟩ := hc
   have hcoef : ∀ m, F.coeff m ∈ p := fun m => by
     have := congrArg (coeff m) hF0
-    rwa [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+    rwa [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
   have hFP : evalCoordsInChart Ach z F ∈ P := by
     rw [evalCoordsInChart, coe_eval₂Hom, eval₂_eq]
     exact Ideal.sum_mem _ (fun m _ => Ideal.mul_mem_right _ _ (h _ (hcoef m)))

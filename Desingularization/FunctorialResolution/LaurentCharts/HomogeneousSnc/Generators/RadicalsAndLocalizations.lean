@@ -36,7 +36,15 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousS
   apply le_antisymm
   · intro y hy
     have hy' : IsIntegral (integralClosure B0 K) y := hy
-    exact isIntegral_trans (R := B0) (A := integralClosure B0 K) y hy'
+    let C := integralClosure B0 K
+    letI aBC : Algebra B0 C := C.algebra
+    letI aCK : Algebra C K := C.toAlgebra
+    letI aBK : Algebra B0 K := B0.toAlgebra
+    letI : @IsScalarTower B0 C K aBC.toSMul aCK.toSMul aBK.toSMul :=
+      @IsScalarTower.of_algebraMap_eq B0 C K B0.toCommSemiring C.toCommSemiring inferInstance
+        aBC aCK aBK (fun _ => rfl)
+    letI : Algebra.IsIntegral B0 C := integralClosure.algebraIsIntegral
+    exact isIntegral_trans (R := B0) (A := C) y hy'
   · intro y hy
     exact (isIntegral_algebraMap : IsIntegral ((integralClosure B0 K).restrictScalars A)
       (algebraMap ((integralClosure B0 K).restrictScalars A) K ⟨y, hy⟩))

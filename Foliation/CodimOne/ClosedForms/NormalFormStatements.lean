@@ -17,7 +17,7 @@ variable (K : Type u) [Field K] {σ : Type v} [Fintype σ] [DecidableEq σ]
 theorem logFrameDerivation_mem_coeffFieldLogDerivations (B : Finset σ) (j : σ) : logFrameDerivation K B j ∈ coeffFieldLogDerivations K B := by
   intro i
   by_cases hj : j ∈ B
-  · have h : logFrameDerivation K B j = (X j : MvPowerSeries σ K) • pderiv K j := if_pos hj
+  · have h : logFrameDerivation K B j = (X j : MvPowerSeries σ K) • MvPowerSeries.pderiv (R := K) j := if_pos hj
     rw [h, Derivation.smul_apply, smul_eq_mul]
     by_cases hji : (i : σ) = j
     · rw [Ideal.mem_span_singleton]
@@ -26,7 +26,7 @@ theorem logFrameDerivation_mem_coeffFieldLogDerivations (B : Finset σ) (j : σ)
       exact dvd_mul_right _ _
     · rw [pderiv_X_of_ne hji, MulZeroClass.mul_zero]
       exact Ideal.zero_mem _
-  · have h : logFrameDerivation K B j = pderiv K j := if_neg hj
+  · have h : logFrameDerivation K B j = MvPowerSeries.pderiv (R := K) j := if_neg hj
     rw [h]
     have hji : (i : σ) ≠ j := fun e => hj (e ▸ i.2)
     rw [pderiv_X_of_ne hji]
@@ -181,7 +181,7 @@ section Linear
 variable (K : Type u) [Field K] {σ : Type v} [Fintype σ] [DecidableEq σ]
 
 def linearPartMatrix (D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) : Matrix σ σ K :=
-  fun i j => constantCoeff (pderiv K j (D (X i)))
+  fun i j => constantCoeff (MvPowerSeries.pderiv (R := K) j (D (X i)))
 
 def IsSemisimplePartMatrix (M S : Matrix σ σ K) : Prop :=
   Module.End.IsSemisimple (Matrix.toLin' S) ∧ IsNilpotent (M - S) ∧ Commute M S

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PthRootSeries.DivisionQuotientVanishing
 open MvPowerSeries Filter Polynomial
 open scoped Topology

@@ -162,7 +162,7 @@ theorem taylorMap_transfers_free_involutive_isStronglyGood (hH : CodimOne.Local.
   have hSG' := (extendedDerivations_free_involutive_isStronglyGood hreg0 hcot TT hinv hext hCH).2 hSG
   have hspanEq : extendedDerivations TT ext = (Submodule.span O' (Set.range δh)).map (restrictScalarsDerivation k) := by
     rw [← extendedDerivations_eq_span hext Z, Submodule.map_span, ← Set.range_comp]
-    congr 1
+    apply congrArg (Submodule.span O' ∘ Set.range)
     funext i
     simp only [Function.comp_apply, hZ, ext]
     rfl

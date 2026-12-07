@@ -12,7 +12,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
 theorem monomialSubalgebra_fg {r c d : ℕ} (e : Fin r → Kˣ) {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) (y : Fin c → K)
     (W : Fin d → K) : (monomialSubalgebra (k := k) e Q y W).FG := by
-  obtain ⟨G, hG⟩ := hQ
+  obtain ⟨G, hG, -⟩ := hQ.exists_minimal_closure_eq
   rw [Subalgebra.fg_def]
   refine ⟨laurentMonomial e '' (G : Set (Fin r → ℤ)) ∪ Set.range y ∪ Set.range W,
     ((G.finite_toSet.image _).union (Set.finite_range _)).union (Set.finite_range _), ?_⟩

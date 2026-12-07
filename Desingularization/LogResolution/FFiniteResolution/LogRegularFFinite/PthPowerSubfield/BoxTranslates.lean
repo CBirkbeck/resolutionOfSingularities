@@ -105,7 +105,7 @@ theorem exists_pow_forall_mem_of_smul_add_mem {r : ℕ} (Q : AddSubmonoid (Fin r
     (hsat : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q → a ∈ Q) {b : Fin r → ℤ} (hb : b ∈ Q) (p : ℕ) (hp : 1 < p) :
     ∃ n : ℕ, ∀ x : Fin r → ℤ, (p ^ n) • x + b ∈ Q → x ∈ Q := by
   classical
-  obtain ⟨S, hS⟩ := hfg
+  obtain ⟨S, hS, -⟩ := hfg.exists_minimal_closure_eq
   have hp0 : 0 < p := by omega
   have hex : ∀ x' : Fin r → ℤ, x' ∉ Q → ∃ n : ℕ, p ^ n • x' + b ∉ Q := fun x' hx' => by
     by_contra hne

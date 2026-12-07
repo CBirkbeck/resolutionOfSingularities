@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.PointCorrespondence
 universe u
 
@@ -22,12 +23,12 @@ def coeffSubring (R : Subalgebra k K) (σ : Type) : Subring (MvPolynomial σ K) 
   add_mem' := by
     classical
     intro P Q hP hQ d
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact R.add_mem (hP d) (hQ d)
   zero_mem' := by
     classical
     intro d
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     exact R.zero_mem
   neg_mem' := by
     classical

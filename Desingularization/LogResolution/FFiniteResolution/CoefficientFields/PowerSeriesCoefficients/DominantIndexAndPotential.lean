@@ -462,7 +462,7 @@ theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (hq 
     (hi : i < q) :
     (∑ k' ∈ Finset.range (K + 1), A k' * X ^ (q * k')).coeff (q * k + i) =
       if k ≤ K then (A k).coeff i else 0 := by
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   have hterm : ∀ k', (A k' * X ^ (q * k')).coeff (q * k + i) = if k' = k then (A k).coeff i else 0 := by
     intro k'
     rw [coeff_mul_X_pow']

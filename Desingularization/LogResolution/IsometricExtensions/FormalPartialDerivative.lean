@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems.GenericTaylorFiberSystem
 section
 variable {σ : Type} {R : Type u} [NormedField R]
 
-lemma formalPartialDeriv_eq_pderiv (b : σ) (f : MvPowerSeries σ R) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f = pderiv R b f := by
+lemma formalPartialDeriv_eq_pderiv (b : σ) (f : MvPowerSeries σ R) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f = MvPowerSeries.pderiv (R := R) b f := by
   ext n
   rw [coeff_formalPartialDeriv, coeff_pderiv]
   push_cast; ring

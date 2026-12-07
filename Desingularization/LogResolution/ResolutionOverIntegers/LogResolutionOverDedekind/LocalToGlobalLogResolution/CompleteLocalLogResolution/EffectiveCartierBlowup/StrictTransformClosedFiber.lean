@@ -94,7 +94,7 @@ theorem strictTransform_diff_preimage {X' X : Scheme.{u}} (b : X' ⟶ X) (Z D : 
   ext w
   constructor
   · rintro ⟨h1, h2⟩
-    exact ⟨closure_minimal (fun y hy => hy.1) (hD.preimage b.base.hom.continuous) h1, h2⟩
+    exact ⟨closure_minimal (by intro y hy; exact hy.1) (hD.preimage b.base.hom.continuous) h1, h2⟩
   · rintro ⟨h1, h2⟩
     exact ⟨subset_closure ⟨h1, h2⟩, h2⟩
 

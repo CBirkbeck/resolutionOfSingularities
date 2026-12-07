@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.AffineReductionProperties
 open scoped NNReal Cardinal
 open Set
@@ -223,7 +224,7 @@ lemma isAlgebraic_of_mem_span (L : Subfield P) {D : ℕ} (θ : Fin D → P) (s :
   refine ⟨∑ i : Fin (D + 1), Polynomial.monomial (i : ℕ) (g i), ?_, ?_⟩
   · intro h0
     have := congrArg (Polynomial.coeff · (i0 : ℕ)) h0
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at this
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single i0 (fun j _ hj => if_neg (fun h => hj (Fin.ext h)))
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
     exact hi0 this

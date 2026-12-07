@@ -35,6 +35,7 @@ theorem distToBoxBoundary_le_iff {i} {lo hi : ℕ → ℝ} {r : Desingularizatio
     Desingularization.Patching.PointwiseModelSystem.BoxBoundary.distToBoxBoundary lo hi r ≤ x ↔ ∃ v, r v - lo (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.varIndex v.1) ≤ x ∨ hi (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.varIndex v.1) - r v ≤ x := by
   simp [Desingularization.Patching.PointwiseModelSystem.BoxBoundary.distToBoxBoundary, Finset.inf'_le_iff]
 
+set_option maxHeartbeats 1600000 in
 theorem exists_gauge_of_boxBoundaryCubePoints_subset (w : G.L ∅) (B : Desingularization.Patching.UniformizationData.LogBox) (i) {N : Set (G.L (Desingularization.Patching.cubeVariables (i+1)))} (hN : IsOpen N)
     (h : Desingularization.Patching.PointwiseModelSystem.BoxBoundary.boxBoundaryCubePoints w B (i+1) ⊆ N) : ∃ γ : (Desingularization.Patching.cubeVariables (i+1) → ℝ) → ℝ, Continuous γ ∧
       Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction (G.one _) (fun z => γ (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.radii z)) ∧ (∀ r, Desingularization.Patching.PointwiseModelSystem.BoxBoundary.RadiiOnBoxBoundary B r → γ r < 1) ∧
@@ -48,7 +49,7 @@ theorem exists_gauge_of_boxBoundaryCubePoints_subset (w : G.L ∅) (B : Desingul
   choose lo hlo using fun l => exists_rat_btwn (show B.lo l < B.lo l + e by linarith)
   choose hi hhi using fun l => exists_rat_btwn (show B.hi l - e < B.hi l by linarith)
   refine ⟨fun r => ((e⁻¹ : ℚ) : ℝ) * Desingularization.Patching.PointwiseModelSystem.BoxBoundary.distToBoxBoundary (fun l => lo l) (fun l => hi l) r,
-    continuous_const.mul (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.continuous_distToBoxBoundary _ _), Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.const_mul (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
+    continuous_const.mul (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.continuous_distToBoxBoundary (fun l => lo l) (fun l => hi l)), Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.const_mul (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
     fun z hz h3 => H z hz ?_⟩
   · exact ((Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.logAbs (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.qIdealDominates_coordinate v.2)).sub (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.const _)).min ((Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.const _).sub (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.IsLogQFunction.logAbs (Desingularization.Patching.PointwiseModelSystem.BoxBoundary.qIdealDominates_coordinate v.2)))
   · have : Desingularization.Patching.PointwiseModelSystem.BoxBoundary.distToBoxBoundary (fun l => lo l) (fun l => hi l) r ≤ 0 := Desingularization.Patching.PointwiseModelSystem.BoxBoundary.distToBoxBoundary_le_iff.2 ⟨v, hv.imp

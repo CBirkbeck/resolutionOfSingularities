@@ -16,7 +16,7 @@ lemma coeff_hasseDeriv (I J : σ →₀ ℕ) (f : MvPowerSeries σ F) :
 lemma norm_prod_choose_le [IsUltrametricDist F] (I J : σ →₀ ℕ) :
     ‖(∏ s, ((J s + I s).choose (I s) : F))‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => _root_.norm_nonneg _) fun s _ =>
+  exact Finset.prod_le_one₀ (fun _ _ => _root_.norm_nonneg _) fun s _ =>
     IsUltrametricDist.norm_natCast_le_one F _
 
 lemma isBounded_hasseDeriv [IsUltrametricDist F] (I : σ →₀ ℕ) {f : MvPowerSeries σ F} (hf : IsBounded f) :
@@ -114,8 +114,8 @@ lemma valuationCoeff_hasseDeriv (g : series n P) (I J : valuationVector n j →�
       have h2 := t.2
       rw [← hm, Fin.val_castLE] at h2
       exact absurd m.isLt (by omega)
-    rw [Finsupp.add_apply, h1, zero_add, Finsupp.mapDomain_apply Subtype.val_injective,
-      Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.add_apply, h1, zero_add, Finsupp.mapDomain_apply_of_injective Subtype.val_injective,
+      Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · intro s _ hs
     by_contra hjs
     apply hs

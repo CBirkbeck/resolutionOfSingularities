@@ -34,8 +34,8 @@ theorem frameVector_mem (a : Fin F.m) : F.frameVector a ∈ S.compositumClosureA
 theorem apply_frameVector_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (a : Fin F.m) :
     (σ ⟨F.frameVector a, F.frameVector_mem a⟩ : K) = ∑ l, (σ ⟨F.M a l, F.coeffMatrix_mem a l⟩ : K) * F.h l := by
   have e : (⟨F.frameVector a, F.frameVector_mem a⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨F.M a l, F.coeffMatrix_mem a l⟩ : S.compositumClosureAdjoinRoot) * ⟨F.h l, F.gen_mem l⟩ :=
-    Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [frameVector])
-  rw [e, map_sum, AddSubmonoidClass.coe_finset_sum]
+    Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [frameVector])
+  rw [e, map_sum, AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨F.h l, F.gen_mem l⟩ (F.hL l)]
 

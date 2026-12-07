@@ -32,14 +32,15 @@ theorem mem_monomialSpan_iff {E : Set (Fin C.r → ℤ)} (hE : E ⊆ C.Q) (x : R
   · intro h
     exact ⟨x, h, rfl⟩
 
+set_option maxHeartbeats 600000 in
 theorem finite_monomial_not_mem_maximalIdeal_pow [IsLocalRing R] (N : ℕ) :
     {a | ∃ ha : a ∈ C.Q, (⟨C.monomial a, monomial_mem C ha⟩ : R) ∉ IsLocalRing.maximalIdeal R ^ N}.Finite := by
   classical
   rcases Nat.eq_zero_or_pos N with rfl | hN
-  · convert Set.finite_empty
+  · convert Set.finite_empty using 1
     ext a
     simp
-  obtain ⟨s, hs⟩ := C.fg
+  obtain ⟨s, hs, -⟩ := C.fg.exists_minimal_closure_eq
   let g : (s → Fin N) → (Fin C.r → ℤ) := fun n => ∑ i, ((n i : ℕ)) • (i : Fin C.r → ℤ)
   refine (Set.finite_range g).subset ?_
   rintro a ⟨ha, hlow⟩

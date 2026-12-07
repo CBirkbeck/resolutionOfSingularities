@@ -38,7 +38,7 @@ theorem mapSubalgebra_mem_normalizedBlowup (hB : SubalgebraSpecProperties k) {W 
   convert hsp using 2
   rw [mapSubalgebra_normalization κ hB, mapSubalgebra_adjoin, Set.image_union, Set.image_image, ← coe_mapSubalgebra, mapIdeal_mapSubalgebra, Set.image_image]
   congr 3
-  funext f; simp [map_div₀]
+  exact Set.image_congr (fun f _ => (map_div₀ κ f j).symm)
 
 theorem image_spanIn (R : Subalgebra k K) (S : Set K) :
     (κ : K → K') '' spanIn R S = spanIn (mapSubalgebra κ R) ((κ : K → K') '' S) := by

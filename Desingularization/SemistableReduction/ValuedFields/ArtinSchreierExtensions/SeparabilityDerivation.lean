@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierExtensions.TranscendentalDerivation
 open IntermediateField Polynomial
 open scoped NNReal
@@ -98,7 +99,7 @@ theorem derivation_zero_pow (p : ℕ) [Fact p.Prime] [CharP k p] [IsAlgClosed C]
             P * (Polynomial.C ((m : C) + 1) * Q ^ m * derivative Q)) := by
             simp only [R, derivative_mul, derivative_pow_succ]
         _ = Q ^ (m + 1) * (derivative P * Q - P * derivative Q) := by
-            rw [hcast, map_neg, map_one]; ring
+            rw [hcast, Polynomial.C_neg, Polynomial.C_1]; ring
         _ = 0 := by rw [hzero, mul_zero]
     exact (mul_eq_zero.1 this).resolve_left hQ0
   have hexp : expand C (m + 2) (contract (m + 2) R) = R := expand_contract (m + 2) hR hp0
@@ -157,7 +158,8 @@ theorem isSeparable_iff_derivation (p : ℕ) [Fact p.Prime] [CharP k p] (C F : I
   have hqa : aeval (T : Ω) q = 0 := by
     simp only [q, map_sum, aeval_monomial, IntermediateField.algebraMap_apply]; exact hrsum
   have hqc : ∀ j, q.coeff j = if j < N then r j else 0 := by
-    intro j; simp [q, coeff_monomial, Finset.mem_range]
+    intro j
+    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hqdeg : q.degree < N := (degree_lt_iff_coeff_zero q N).2 fun j hj => by
     rw [hqc, if_neg (by omega)]
   have hq0 : q = 0 := by

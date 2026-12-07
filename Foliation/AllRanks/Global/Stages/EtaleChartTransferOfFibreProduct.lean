@@ -93,7 +93,7 @@ theorem tangentGeneratedAlongEtale_of_fibreProductEtale (Good : CoverGoodness k 
   have s2 := foliationLogDerivationExtensions_etale_eq_span K hKE F (autImage K σ (CS.chart c)) (awayE (fibreProductNormalization K B (CS.chart c) σ) (g1 * g2))
     (σ '' idealOnChart K X π (CS.chart c)) (hBcfg.map _) hKBc hPsub eC'
   have hθ1 : θ ∈ foliationLogDerivationExtensions K F B (idealOnChart K X π B) := (mem_TB_iff_mem_foliationLogDerivationExtensions K F X π B θ).1 hθ
-  have hθ2 := foliationLogDerivationExtensions_subset_of_isEtaleOver K F B (awayE (fibreProductNormalization K B (CS.chart c) σ) (g1 * g2)) _ (fun x hx => hx.1) eC θ hθ1
+  have hθ2 := foliationLogDerivationExtensions_subset_of_isEtaleOver K F B (awayE (fibreProductNormalization K B (CS.chart c) σ) (g1 * g2)) _ (fun x (hx : x ∈ idealOnChart K X π B) => hx.1) eC θ hθ1
   rw [foliationLogDerivationExtensions_congr_spanIn K F hcong, s2] at hθ2
   obtain ⟨m, f, δ, hf, hδ, hθeq⟩ := hθ2
   refine ⟨g1 * g2, (fibreProductNormalization K B (CS.chart c) σ).mul_mem hg1 hg2, InitialZigzag.mul_not_mem_idealSet hP hg1 hg2 hg1P hg2P, m, f,

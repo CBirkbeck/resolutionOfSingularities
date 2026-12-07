@@ -63,6 +63,7 @@ theorem map_mem_spanMap_comp {κ R S : Type u} [CommRing κ] [CommRing R] [CommR
 theorem spanMap_image_map {κ κ' R : Type u} [CommRing κ] [CommRing κ'] [CommRing R] (φ : κ' →+* R)
     (ψ : κ →+* κ') (J : Set (MvPolynomial (Fin m) κ)) :
     spanMap φ (map ψ '' J) = spanMap (φ.comp ψ) J := by
-  unfold UnipotentFrames.spanMap; rw [Set.image_image]; congr 1; funext G; simp only [map_map]
+  unfold UnipotentFrames.spanMap
+  simp only [Set.image_image, Function.comp_def, map_map]
 
 end Desingularization.SemistableReduction.AnalyticFrames.CoefficientRetraction

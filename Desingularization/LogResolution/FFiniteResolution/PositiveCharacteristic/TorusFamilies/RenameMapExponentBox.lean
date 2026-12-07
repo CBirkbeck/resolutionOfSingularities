@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RatiosAlgebraicIndependence
 open scoped BigOperators
 open MvPowerSeries
@@ -186,7 +187,7 @@ theorem ratiosAlgebraicallyIndependent_renameMap {t : ℕ} {A B : Fin t → MvPo
     by_contra hno
     simp only [not_exists, not_not] at hno
     obtain ⟨a, ha⟩ := hc
-    apply h.2 D (polynomialOnBox D c) (fun h0 => ha (by rw [← coeff_polynomialOnBox_coe c a, h0, MvPolynomial.coeff_zero])) (degreeOf_polynomialOnBox_le c)
+    apply h.2 D (polynomialOnBox D c) (fun h0 => ha (by rw [← coeff_polynomialOnBox_coe c a, h0, MvPolynomial.coeff_zero_apply])) (degreeOf_polynomialOnBox_le c)
     ext d
     rw [coeff_homogenizedSum (support_polynomialOnBox_subset c), map_zero]
     simp only [coeff_polynomialOnBox_coe]
@@ -198,7 +199,7 @@ theorem ratiosAlgebraicallyIndependent_renameMap {t : ℕ} {A B : Fin t → MvPo
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [monomialProduct_renameMap, coeff_renameMap_embDomain])
   ext β
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_cases hβ : β ∈ exponentBox t D
   · exact hk ⟨β, hβ⟩
   · by_contra hne

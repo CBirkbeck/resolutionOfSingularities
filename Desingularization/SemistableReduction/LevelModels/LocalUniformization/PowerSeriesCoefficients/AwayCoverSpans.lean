@@ -20,7 +20,7 @@ theorem mem_span_singleton {R : Subalgebra vk.integer K} {t x : K} : x ∈ span 
 
 theorem span_span (R : Subalgebra vk.integer K) (S : Set K) : span R (span R S) = span R S := by
   unfold span
-  rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  exact congrArg SetLike.coe (Submodule.span_eq _)
 
 theorem subset_span (R : Subalgebra vk.integer K) (S : Set K) : S ⊆ span R S :=
   fun _ hx => Submodule.subset_span hx

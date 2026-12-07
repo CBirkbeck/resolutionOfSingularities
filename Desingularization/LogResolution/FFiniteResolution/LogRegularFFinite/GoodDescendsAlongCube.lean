@@ -54,7 +54,7 @@ theorem cubeChartOfGenerator_le_normalizedAdjoinUnit (hB : SubalgebraSpecPropert
 theorem self_mem_normalizedBlowup_torificIdeal (hB : SubalgebraSpecProperties k) {i : K →ₐ[k] K'} {μ : K'} {R' : Subalgebra k K'} (hl : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R')
     (hn : IsNormal R') : R' ∈ normalizedBlowup {R'} (torificIdeal i μ 1) := by
   have hwt : ∀ l, Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.weightIdeal i μ l R' ⊆ R' := fun l x hx =>
-    WeightGenerators.mem_of_mem_span_of_subset (fun y hy => hy.1) hx
+    WeightGenerators.mem_of_mem_span_of_subset (by intro y hy; exact hy.1) hx
   have htor : torificIdeal i μ 1 R' ⊆ R' := fun x hx => by
     refine WeightGenerators.mem_of_mem_span_of_subset ?_ hx
     rintro y ⟨a, ha, rfl⟩

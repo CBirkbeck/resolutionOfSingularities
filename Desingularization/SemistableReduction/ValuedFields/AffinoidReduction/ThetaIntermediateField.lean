@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.ThetaBaseField
 open scoped NNReal
 open MvPowerSeries

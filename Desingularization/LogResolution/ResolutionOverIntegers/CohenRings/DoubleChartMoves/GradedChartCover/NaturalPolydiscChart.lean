@@ -89,8 +89,8 @@ theorem exists_homogeneous_sub_mem_pow_of_chartLift (H : AwayPullbackData D G₀
 theorem exists_quotient_monomial_ringEquiv_away (hN : 1 ≤ N) (g : S₁) {O' : Type u} [CommRing O']
     (jj : Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g) →+* O')
     (hO : IsAdicCompletedAway (adicIdeal p G₀) (Ideal.Quotient.mk _ g) (jj.comp (algebraMap _ _))) :
-    ∃ e : (O' ⧸ Ideal.span {(jj.comp (algebraMap (S₁ ⧸ Ideal.span {G₀.FFn}) _))
-        (Ideal.Quotient.mk _ (G₀.ι₁ (∏ k, D.c.C.coord k ^ D.c.C.α k)))}) ≃+* Localization.Away (ZeroSection.toReducedPoly G₀ hN g),
+    ∃ e : (O' ⧸ Ideal.span {((jj.comp (algebraMap (S₁ ⧸ Ideal.span {G₀.FFn}) _))
+        (Ideal.Quotient.mk _ (G₀.ι₁ (∏ k, D.c.C.coord k ^ D.c.C.α k))))}) ≃+* Localization.Away (ZeroSection.toReducedPoly G₀ hN g),
       ∀ z, e (Ideal.Quotient.mk _ ((jj.comp (algebraMap (S₁ ⧸ Ideal.span {G₀.FFn}) _)) (Ideal.Quotient.mk _ z))) =
         algebraMap _ _ (ZeroSection.toReducedPoly G₀ hN z) := by
   rw [adicIdeal_eq_span_monomial] at hO

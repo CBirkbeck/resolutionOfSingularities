@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ValuationCharts.CenterSubalgebra
 import Desingularization.LocalUniformization.ResolutionAndUniformization
 import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial

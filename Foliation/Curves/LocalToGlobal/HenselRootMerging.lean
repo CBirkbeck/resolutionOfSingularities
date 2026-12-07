@@ -404,6 +404,15 @@ theorem StrictHenselisationInClosure.exists_isHenselRoot_add_mul [CharZero k] (h
         (aeval_mem_adjoin_singleton S η1)
     obtain ⟨q, hq, -, hqm⟩ := lifts_and_natDegree_eq_and_monic hl (hB.map _)
     have hA : IsIntegral A η2 := ⟨q, hqm, by rw [← eval_map, hq]; exact hroot⟩
+    letI : CommRing S := S.toCommRing
+    letI : CommRing A := A.toCommRing
+    letI aRC : Algebra S A := A.algebra
+    letI aCF : Algebra A E := A.toAlgebra
+    letI aRF : Algebra S E := S.toAlgebra
+    letI : @IsScalarTower S A E aRC.toSMul aCF.toSMul aRF.toSMul :=
+      @IsScalarTower.of_algebraMap_eq S A E S.toCommSemiring A.toCommSemiring
+        inferInstance aRC aCF aRF (fun _ => rfl)
+    letI : Algebra.IsIntegral S A := integralClosure.algebraIsIntegral
     exact isIntegral_trans (R := S) _ hA
   have hcS : IsIntegral S (algebraMap k E c) := by
     rw [IsScalarTower.algebraMap_apply k S E c]; exact isIntegral_algebraMap

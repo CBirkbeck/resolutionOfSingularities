@@ -236,11 +236,11 @@ def BlowupChartRestriction : Prop :=
             ∃ ρ1 : (Fin D1.rank → ci.chartRing) → (Fin D1M.rank → ciM.chartRing),
               (∀ η', ∃ η ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ρ1 η = η') ∧
               (∀ η ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ∀ ζ ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ∀ f : ci.chartRing,
-                ρ1 (f • η + ζ) = τ f • ρ1 η + ρ1 ζ) ∧
+                ρ1 (fun i => f * η i + ζ i) = fun i => τ f * ρ1 η i + ρ1 ζ i) ∧
               (∀ η ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ∀ f : ci.chartRing, D1M.action (ρ1 η) (τ f) = τ (D1.action η f)) ∧
               (∀ η ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ρ1 η = 0 ↔
                 ∃ n : ℕ, ∃ ζ ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩],
-                  ci.radicalInChart ^ n • η = (⟨ci.chartContact ⟨0, h0⟩, hx⟩ : ci.chartRing) • ζ) ∧
+                  ∀ i, ci.radicalInChart ^ n * η i = (⟨ci.chartContact ⟨0, h0⟩, hx⟩ : ci.chartRing) * ζ i) ∧
               (∀ η ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩], ∀ ζ ∈ D1.fieldsVanishingOn [⟨ci.chartContact ⟨0, h0⟩, hx⟩],
                 ρ1 (D1.bracket η ζ) = D1M.bracket (ρ1 η) (ρ1 ζ))
 

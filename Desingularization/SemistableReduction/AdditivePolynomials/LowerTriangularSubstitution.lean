@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.PivotBasis
 
 open scoped NNReal

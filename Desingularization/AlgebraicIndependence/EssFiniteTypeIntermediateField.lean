@@ -41,6 +41,7 @@ theorem intermediateField_fg_of_essFiniteType [Algebra.EssFiniteType k K] (K₀ 
       exact forall_eq_zero_of_mem_fieldAdjoin_of_algebraicIndependent (ι := s) (a := fun i : s => ((i : K₀') : K)) hEK hy.1 (fun i => (i : K₀').2) hli (fun i => (g i : K)) (fun i => hLE (g i).2)
         (by simpa [Algebra.smul_def] using hg) i
     simpa using hLI.fintype_card_le_finrank
+  have : Module.Free E K₀' := Module.Free.of_divisionRing E K₀'
   have hfd : Module.Finite E K₀' :=
     Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank Cardinal.natCast_lt_aleph0)
   obtain ⟨S, hS⟩ := Module.Finite.fg_top (R := E) (M := K₀')

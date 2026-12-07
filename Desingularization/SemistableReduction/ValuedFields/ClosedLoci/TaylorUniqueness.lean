@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.DerivationMapDecomposition
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SupNormOfEvaluation
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves
@@ -16,12 +17,12 @@ lemma pderiv_decomposition (N : ℕ) (f : GlobalFrames.series j P) (i : Fin j) :
   haveI := charP_mvPowerSeries (σ := Fin j) (R := P) p
   conv_lhs => rw [← (decomposition_eq_quotientDecomposition (p := p) (N + 1) f).2]
   rw [AdditiveCurves.SeriesComposition.pderiv_eq, derivation_aeval]
-  have h0 : derivedMap (MvPowerSeries.pderiv P i).toLinearMap.toAddMonoidHom (decompositionMap p (N + 1) f) = 0 := by
+  have h0 : derivedMap (MvPowerSeries.pderiv (R := P) i).toLinearMap.toAddMonoidHom (decompositionMap p (N + 1) f) = 0 := by
     refine MvPolynomial.ext _ _ fun K => ?_
-    rw [coeff_derivationMap, MvPolynomial.coeff_zero]
+    rw [coeff_derivationMap, MvPolynomial.coeff_zero_apply]
     obtain ⟨b, hb⟩ := (decomposition_eq_quotientDecomposition (p := p) (N + 1) f).1 K
     rw [hb]
-    have hz : MvPowerSeries.pderiv P i (b ^ p ^ (N + 1)) = 0 := by
+    have hz : MvPowerSeries.pderiv (R := P) i (b ^ p ^ (N + 1)) = 0 := by
       rw [Derivation.leibniz_pow, nsmul_eq_mul,
         (CharP.cast_eq_zero_iff (GlobalFrames.series j P) p _).2 (dvd_pow_self p (Nat.succ_ne_zero N)), zero_mul]
     exact hz

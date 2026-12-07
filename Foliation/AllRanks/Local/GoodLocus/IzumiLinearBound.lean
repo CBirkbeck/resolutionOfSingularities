@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Local.GoodLocus.IzumiLinearBoundCounting
 import Foliation.Algebra.WeakIzumi
 
@@ -187,7 +188,7 @@ theorem izumiLinear_of_trdeg {R : Type u} [CommRing R] [IsDomain R] [IsRegularLo
         exact fun h' => hβ (hev h')
       · intro h'
         exact absurd (Finset.mem_univ _) h'
-    rw [hp0, MvPolynomial.coeff_zero] at hcoef
+    rw [hp0, MvPolynomial.coeff_zero_apply] at hcoef
     exact (residue_eq_zero_iff _).1 hcoef.symm
   obtain ⟨y, hy⟩ := exists_maximalIdeal_gens_of_finrank_cotangent_le t hemb
   have hlin := izumiLinear_counting t y hy (valuationLevelIdeal v h1) (valuationLevelIdeal_antitone v h1) (valuationLevelIdeal_mul_le v h1)

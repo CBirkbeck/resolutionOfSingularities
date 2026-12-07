@@ -122,7 +122,7 @@ lemma norm_evalLift_le_one {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω]
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun d _ => ?_
   rw [norm_mul, hι, norm_prod]
   refine mul_le_one₀ (norm_residueLift_le_one K1 himm _) (Finset.prod_nonneg fun i _ => norm_nonneg _) ?_
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy i)
 
 variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDist (H n)]

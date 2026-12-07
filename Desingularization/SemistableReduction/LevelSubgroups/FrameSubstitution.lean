@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelSubgroups.ReductionHomomorphism
 open scoped NNReal
 open MvPolynomial
@@ -58,13 +59,13 @@ variable {E : Type u} [Field E] {red : U.O → E} (hred : IsReductionHom U red) 
 lemma map_reductionHom_eq_of_residue_coeffLift (hcc : ∀ a, red (cc a) = φ₂ (IsLocalRing.residue _ a)) (G : MvPolynomial (Fin U.M) (valuationSubring U.K')) :
     map (reductionHom hred) (substitutedPolynomial Θ cc G) =
       linearSubst (Matrix.of fun a l => red (Θ a l)) (map φ₂ (reduceIntegral U.K' G)) := by
-  rw [linearSubst, reduceIntegral, map_map, aeval_def, eval₂_map, eval₂_eq, substitutedPolynomial, map_sum]
+  rw [linearSubst, reduceIntegral, map_map, aeval_def, eval₂_map, eval₂_eq, substitutedPolynomial, RingHom.map_finsetSum]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [map_mul, map_C, map_prod, RingHom.comp_apply, RingHom.comp_apply, reductionHom_apply, hcc,
     MvPolynomial.algebraMap_eq]
   congr 1
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [map_pow, linearSubstitution, map_sum]
+  rw [map_pow, linearSubstitution, RingHom.map_finsetSum]
   congr 1
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, map_C, map_X, reductionHom_apply, Matrix.of_apply]

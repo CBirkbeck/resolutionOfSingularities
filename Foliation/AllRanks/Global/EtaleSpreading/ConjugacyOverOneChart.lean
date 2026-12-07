@@ -92,7 +92,7 @@ theorem comap_eq_contraction_of_height_one (K : IntermediateField k E) (A : Suba
     have hq''p : (q'.map (algebraMap A (localizationAt A q))).IsPrime :=
       IsLocalization.isPrime_of_isPrime_disjoint q.primeCompl (localizationAt A q) q' hq' hdisj
     have hcm : (q'.map (algebraMap A (localizationAt A q))).comap (algebraMap A (localizationAt A q)) = q' :=
-      IsLocalization.comap_map_of_isPrime_disjoint q.primeCompl (localizationAt A q) hq' hdisj
+      IsLocalization.under_map_of_isPrime_disjoint q.primeCompl (localizationAt A q) hq' hdisj
     have hG'' : (⟨G i, hAO (hG i)⟩ : (localizationAt A q)) ∈ q'.map (algebraMap A (localizationAt A q)) := Ideal.mem_map_of_mem _ hGq'
     have hle'' : q'.map (algebraMap A (localizationAt A q)) ≤ P.comap (Subalgebra.inclusion hOO) := by
       rw [Ideal.map_le_iff_le_comap]

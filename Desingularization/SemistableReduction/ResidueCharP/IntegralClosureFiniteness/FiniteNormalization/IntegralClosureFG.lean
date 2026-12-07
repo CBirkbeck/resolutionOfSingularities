@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.IntegralClosureFinitenessCharZero
 
@@ -58,7 +59,7 @@ theorem fg_integralClosure_of_algebraicIndependent (P K : Type u) [CommRing P] [
   have hQ0 : Q = 0 := hyN (by rw [hQ, map_zero])
   have h0 := congrArg (fun p => ((MvPolynomial.coeff 0 p : _root_.integralClosure P K) : K)) hQ0
   simp only [Q, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_C,
-    if_true, MvPolynomial.coeff_zero, AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at h0
+    if_true, MvPolynomial.coeff_zero_apply, AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at h0
   rw [sub_eq_zero, hn x hx] at h0
   rw [← h0]
   refine Submodule.sum_mem _ fun a ha => ?_

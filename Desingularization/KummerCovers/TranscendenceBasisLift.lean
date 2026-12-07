@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open MvPolynomial IsLocalRing
@@ -66,7 +67,7 @@ theorem exists_transcendence_lift {O B : Type u} [CommRing O] [IsLocalRing O] [C
     have h1 : p.map (Ideal.Quotient.mk (maximalIdeal O)) = 0 :=
       (algebraicIndependent_iff_injective_aeval.1 hind') (h0.trans (map_zero _).symm)
     have := congrArg (MvPolynomial.coeff c) h1
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
     exact Ideal.Quotient.eq_zero_iff_mem.1 this
   · have halgT := ht.isAlgebraic
     rw [← hrange] at halgT

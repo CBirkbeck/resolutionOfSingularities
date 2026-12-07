@@ -98,7 +98,7 @@ lemma coeff_hasseDeriv {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f : MvPow
 lemma norm_prod_choose_le_one {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) :
     ‖(∏ s, ((J s + I s).choose (I s) : P))‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
 
 lemma norm_coeff_hasseDeriv_le {σ : Type} [Fintype σ] (I J : σ →₀ ℕ) (f : MvPowerSeries σ P) :
     ‖coeff J (hasseDeriv I f)‖ ≤ ‖coeff (J + I) f‖ := by
@@ -117,7 +117,7 @@ lemma hasseDeriv_baseToAll_eq_zero (hj : j ≤ n) (g : Desingularization.Nonarch
   intro hR
   obtain ⟨a, ha⟩ := Finsupp.ne_iff.1 hI
   have h1 : (J + Finsupp.mapDomain Subtype.val I) a.1 ≠ 0 := by
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
     simp only [Finsupp.coe_zero, Pi.zero_apply] at ha
     omega
   have h2 := hR a.1 (Finsupp.mem_support_iff.2 h1)

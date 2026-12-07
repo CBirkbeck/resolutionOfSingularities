@@ -17,9 +17,10 @@ private theorem logDropExt_ringHom_extend {R S Ω : Type*} [CommRing R] [CommRin
   have : Algebra.IsIntegral R S := ⟨hf⟩
   have : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
   obtain ⟨Q, -, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (RingHom.ker φ)
-    (⊥ : Ideal S) (by rw [← RingHom.ker_eq_comap_bot]; exact hker)
-  set p := Q.comap (algebraMap R S) with hp
-  have : p.IsPrime := Ideal.comap_isPrime _ Q
+    (⊥ : Ideal S) (show RingHom.ker f ≤ RingHom.ker φ from hker)
+  let p := Q.under R
+  change p = RingHom.ker φ at hQp
+  have : p.IsPrime := Ideal.IsPrime.under R Q
   let φ' : R ⧸ p →+* Ω := Ideal.Quotient.lift p φ (fun a ha => by
     rw [hQp] at ha; exact ha)
   have hφ' : Function.Injective φ' := by

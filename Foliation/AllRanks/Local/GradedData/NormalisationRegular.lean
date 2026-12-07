@@ -115,7 +115,13 @@ theorem ringKrullDim_normalLocalRing_le_osh [IsLocalRing O] [IsNoetherianRing O]
          map_zero' := rfl, map_add' := fun _ _ => rfl } : OL →+* Os) (RingHom.id L) (by ext z; rfl) w.2
     let v : IC →ₐ[Os] L := { IC.val.toRingHom with commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff v Subtype.val_injective).mp h1
-  haveI : FaithfulSMul Os IC := (faithfulSMul_iff_algebraMap_injective _ _).mpr (fun a b hab =>
+  letI : CommRing Os := Os.toCommRing
+  letI : CommRing IC := IC.toCommRing
+  let aOI : Algebra Os IC := inferInstance
+  letI : Algebra Os IC := aOI
+  letI : SMul Os IC := aOI.toSMul
+  letI : Module Os IC := aOI.toModule
+  haveI : FaithfulSMul Os IC := (faithfulSMul_iff_algebraMap_injective Os IC).mpr (fun a b hab =>
     Subtype.val_injective (congrArg (fun z : IC => (z : L)) hab))
   rw [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.ringKrullDim_eq_of_isIntegral Os IC] at h1
   exact h1

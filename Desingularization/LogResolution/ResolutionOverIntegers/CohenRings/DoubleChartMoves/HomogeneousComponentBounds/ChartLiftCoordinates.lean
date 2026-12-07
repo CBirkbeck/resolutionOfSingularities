@@ -208,7 +208,7 @@ theorem v_prod_tiltCoord_pow_exponent_lt_one (V : PerfectCompleteValuation p O) 
   obtain ⟨l₀, hl₀, hlt⟩ := hex
   rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ l₀)]
   have h1 : ∏ l ∈ Finset.univ.erase l₀, V.v (tiltCoord ix τD l ^ c.C.α l) ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => zero_le) (fun _ _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _))
+    Finset.prod_le_one₀ (fun _ _ => zero_le) (fun _ _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _))
   have h2 : V.v (tiltCoord ix τD l₀ ^ c.C.α l₀) < 1 := by
     unfold tiltCoord
     rw [if_pos hl₀, map_pow]

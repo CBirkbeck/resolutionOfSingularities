@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.EquivariantFamilies.ThetaActions
 import Desingularization.SemistableReduction.EquivariantFamilies.LegalMoveSystem
 import Desingularization.HahnEmbedding.FixingPairSubgroup

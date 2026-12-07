@@ -33,6 +33,6 @@ theorem exists_monomialIdealGenerators_of_coherentStable [Desingularization.Perf
     exact Submodule.span_mono (show H x ∩ monomialMultipleIdeal X.L X.ξ x R ⊆ (⋃ x ∈ {x | x ∈ D.monomialList}, H x) ∩ monomialMultipleIdeal X.L X.ξ x R from
       fun y hy => ⟨Set.mem_biUnion (show x ∈ {x | x ∈ D.monomialList} from hx) hy.1, hy.2⟩) (a1 hf)
   · intro f hf
-    exact a2 (Submodule.span_mono (fun y hy => hy.2) hf)
+    exact a2 (Submodule.span_mono (by intro y hy; exact hy.2) hf)
 
 end Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.Dilatation

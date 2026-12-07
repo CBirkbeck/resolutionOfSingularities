@@ -37,8 +37,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     have := congrArg (Ideal.map (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittVectorPointMoving.quotientEval ψ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg ρ (C.equation p)))) hspan
     simp only [Ideal.map_span, Set.image_singleton] at this
     rw [hu, this, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittVectorPointMoving.quotientEval_mk]
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 (hs2 ▸ Ideal.subset_span rfl : u ∈ Ideal.span {Ideal.Quotient.mk
-    (Ideal.span {ψ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg ρ (C.equation p))}) w})
+  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 (hs2 ▸ Ideal.subset_span rfl : u ∈ Ideal.span {(Ideal.Quotient.mk
+    (Ideal.span {ψ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg ρ (C.equation p))}) w)})
   obtain ⟨d, hd'⟩ := Ideal.mem_span_singleton'.1 (hs2.symm ▸ Ideal.subset_span rfl : Ideal.Quotient.mk
     (Ideal.span {ψ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg ρ (C.equation p))}) w ∈ Ideal.span {u})
   obtain ⟨c', rfl⟩ := Ideal.Quotient.mk_surjective c

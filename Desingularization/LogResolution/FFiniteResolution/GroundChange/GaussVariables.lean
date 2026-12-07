@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.CompletedCompositum
 import Desingularization.LogResolution.IsometricExtensions.TrivialOnGradedIsometry
 import Desingularization.LogResolution.IsometricExtensions.SpanRangeBoundedCoeffs
@@ -875,7 +876,7 @@ private theorem norm_eval_lt_one_of_norm_coeff_lt_one {E : Type u} [NormedField 
   refine norm_sum_lt_one _ _ fun I _ => ?_
   rw [norm_mul, norm_prod]
   refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans_lt (hc I)
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw i)
 
 omit [IsUltrametricDist P] in
@@ -886,7 +887,7 @@ private theorem norm_eval_le_one_of_norm_coeff_le_one {E : Type u} [NormedField 
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun I _ => ?_
   rw [norm_mul, norm_prod]
   refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans (hc I)
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw i)
 
 end
@@ -1012,7 +1013,7 @@ theorem exists_bound_of_linearIndependentOverPolynomials {k : Type u} [Field k] 
       show ‖(((∑ j, Λ j * P0 j i).coeff I : normValuationSubring P) : P)‖ < 1
       rw [← residue_eq_zero_iff_norm_lt_one]
       have h2 := congrArg (MvPolynomial.coeff I) (hS i)
-      rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h2
+      rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h2
   have hsupT : ∀ I, ‖coeff I (TO : MvPowerSeries (Fin m) P)‖ < 1 := fun I =>
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm ((G.O_eq _).1 TO.2) I).trans_lt (by rw [← G.iso]; exact hnT)
   have hredT := (reduction_eq_zero_iff (by rw [hTcoe]; exact (reduction_sum Finset.univ _ hTint).1)).2 hsupT
@@ -1028,7 +1029,7 @@ theorem exists_bound_of_linearIndependentOverPolynomials {k : Type u} [Field k] 
     obtain ⟨I, hI⟩ := hQu j0
     intro h
     have h1 := congrArg (MvPolynomial.coeff I) h
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, residue_eq_zero_iff_norm_lt_one] at h1
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff_norm_lt_one] at h1
     have h2 := congrArg (MvPolynomial.coeff I) (hQ0 j0)
     rw [MvPolynomial.coeff_map, RingHom.comp_apply] at h2
     rw [← h2, norm_hullBaseEmbedding] at hI
@@ -1224,7 +1225,7 @@ private theorem norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (g g' : ι �
     rw [Finset.prod_insert hj, Finset.prod_insert hj]
     have hgs : ‖∏ i ∈ s, g' i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i hi => hg' i (Finset.mem_insert_of_mem hi))
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i hi => hg' i (Finset.mem_insert_of_mem hi))
     exact norm_mul_sub_mul_le (hg j (Finset.mem_insert_self j s)) hgs (hgg j (Finset.mem_insert_self j s))
       (ih (fun i hi => hg i (Finset.mem_insert_of_mem hi)) (fun i hi => hg' i (Finset.mem_insert_of_mem hi))
         (fun i hi => hgg i (Finset.mem_insert_of_mem hi)))

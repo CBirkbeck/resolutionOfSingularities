@@ -83,7 +83,7 @@ theorem normalizedTubePointsCompact_of_modelProperties (hv : NormalVarietyProper
   have hXX := isOpenIn_self_of_isVariety hv F.isVariety
   refine ⟨?_, ?_, ?_⟩
   · have := isCompact_inter_tube_of_isModel hv hi hp hm hX hXX
-    rwa [Set.inter_eq_left.2 (fun w hw => hw.1)] at this
+    rwa [Set.inter_eq_left.2 (by intro w hw; exact hw.1)] at this
   · intro w hw w' hw' h
     exact eq_of_cosupportedIdealNorms_eq hv hi hm hsep hw hw' (h.map (continuous_cosupportedIdealNorms F)).eq
   · intro W V hM hVW

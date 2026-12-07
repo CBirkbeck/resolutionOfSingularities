@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.DimensionInequality
 import LargeCharacteristic.Stage.Localisation
 
@@ -610,7 +611,7 @@ theorem ringKrullDim_localization_le [IsNoetherianRing R]
         rw [← hcomap, Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem]
         exact e
       ext β
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
       have hc := localisation_coeff_mem_of_aeval_mem q hhom u v hu huq hv p' hp' β
       rw [← hcomap, Ideal.mem_comap, ← IsScalarTower.algebraMap_apply R st.algebra
         (Localization.Away h)] at hc

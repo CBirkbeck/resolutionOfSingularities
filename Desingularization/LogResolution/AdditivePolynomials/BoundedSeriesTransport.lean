@@ -26,7 +26,7 @@ lemma coe_ofBoundedBaseSeries {g : Desingularization.NonarchimedeanAnalysis.Poly
 
 lemma eq_of_boundedEval_eq {f f' : Y.O} (h : Y.ξ f = Y.ξ f') : f = f' := by
   have h1 := Y.ξ_iso (f - f')
-  rw [map_sub, h, sub_self, norm_zero] at h1
+  rw [Y.ξ.map_sub, h, sub_self, norm_zero] at h1
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs ((f - f' : Y.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) := (Y.O_eq _).1 (f - f').2
   exact sub_eq_zero.1 (Subtype.ext (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hb h1.symm))
 

@@ -122,7 +122,7 @@ theorem exists_baseChange_sub_mem_span (T : ToricAdicChartPair p Q c S) (f : Q â
       (s - algebraMap _ _ b) + algebraMap (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S)
         (AdicCompletion (primeAndMonomialIdeal p T.toToricFPair f (f T.Î±)) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S))
         (b - algebraMap (ToricCompletedBaseChange.BaseChange Q Q' S) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) x) := by
-    rw [map_sub]; ring
+    rw [RingHom.map_sub]; ring
   rw [e]
   exact Ideal.add_mem _ hb hx2
 

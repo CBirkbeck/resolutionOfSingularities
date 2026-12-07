@@ -115,7 +115,7 @@ theorem mem_disjointedDivisors_zero {m : ℕ} {D : Fin (m + 1) → Set (Subalgeb
   rw [disjointedDivisors_zero]
   exact hO
 
-def withDisjointedDivisors (h : ComponentSetting p K) : ComponentSetting p K :=
+noncomputable def withDisjointedDivisors (h : ComponentSetting p K) : ComponentSetting p K :=
   { h with D := disjointedDivisors h.D, dd := isDivisorData_disjointedDivisors h.dd, sat := isFiberSaturated_disjointedDivisors h.sat, hO := mem_disjointedDivisors_zero h.hO }
 
 theorem withDisjointedDivisors_divisors (h : ComponentSetting p K) : (withDisjointedDivisors h).D = disjointedDivisors h.D := rfl

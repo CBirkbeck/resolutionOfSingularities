@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ParameterFamilies
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Charts.GaussExtensionResidues
 open IntermediateField Polynomial

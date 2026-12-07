@@ -7,7 +7,7 @@ universe u
 namespace RadicalSpan
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
-def germGenerators (I : S.IdealSheafData) (x : S) : Set K :=
+noncomputable def germGenerators (I : S.IdealSheafData) (x : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U))
 

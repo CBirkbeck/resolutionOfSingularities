@@ -27,7 +27,7 @@ namespace FunctionFieldModel
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 noncomputable def stalkSubalgebra (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a))
-def space : BirationalSpace k K := Set.range M.stalkSubalgebra
+noncomputable def space : BirationalSpace k K := Set.range M.stalkSubalgebra
 def idealOfSheaf (I : S.IdealSheafData) : IdealSheaf k K := fun R =>
   {f | ∃ x, M.stalkSubalgebra x = R ∧ f ∈ spanIn R (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U)))}

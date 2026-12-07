@@ -385,13 +385,13 @@ theorem listedStructuresGlue_of_stages [CharZero k] (RC : IdealResolutionRel K F
         by_contra hn
         have := G₄.first.ψ_neg w ⟨hw, hn⟩
         linarith
-      refine Filter.mem_of_superset ((isOpen_interior.inter (isOpen_lt continuous_const hψc)).mem_nhds ⟨hI, h10⟩) ?_
+      refine Filter.mem_of_superset ((isOpen_interior.inter (isOpen_lt continuous_const hψc)).mem_nhds ⟨hI, (show w ∈ {v | 10 < G₄.first.ψ v} from h10)⟩) ?_
       rintro v ⟨hv, hv1⟩
       have hv1' : 10 < G₄.first.ψ v := hv1
       exact nnC v (interior_subset hv) (by linarith)
     · push_neg at h1 h10
       have hc := G₄.first.χ_pos w ⟨hw, by linarith, by linarith⟩
-      refine Filter.mem_of_superset ((isOpen_lt continuous_const hχc).mem_nhds hc) ?_
+      refine Filter.mem_of_superset ((isOpen_lt continuous_const hχc).mem_nhds (show w ∈ {v | 0 < G₄.first.χ v} from hc)) ?_
       intro v hv
       exact nnB v (le_of_lt hv)
 

@@ -129,11 +129,11 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
       simp only [Function.comp_apply]
       rw [subst_comp_subst_apply hsL hsT, show (fun s => subst T (L s)) = F from funext hTL]
     rw [this]; exact hTbij.comp hLbij
-  have hder : ∀ g, v (subst F g) = subst F (pderiv O i g) := by
+  have hder : ∀ g, v (subst F g) = subst F (MvPowerSeries.pderiv (R := O) i g) := by
     let Φ := substAlgHom (R := O) hsF
     let E : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O :=
       (v : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O) ∘ₗ Φ.toLinearMap -
-        Φ.toLinearMap ∘ₗ (pderiv O i : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O)
+        Φ.toLinearMap ∘ₗ (MvPowerSeries.pderiv (R := O) i : MvPowerSeries σ O →ₗ[O] MvPowerSeries σ O)
     have hE : ∀ f g, E (f * g) = Φ f * E g + Φ g * E f := by
       intro f g
       simp only [E, LinearMap.sub_apply, LinearMap.coe_comp, Function.comp_apply,
@@ -174,9 +174,9 @@ theorem exists_kernel_eq_range_subst_of_iterate_eq_zero (hnil : ∀ f, (⇑v)^[p
   · intro f; constructor
     · intro hf
       obtain ⟨g0, rfl⟩ := hFbij.2 f
-      have h1 : subst F (pderiv O i g0) = subst F (0 : MvPowerSeries σ O) := by
+      have h1 : subst F (MvPowerSeries.pderiv (R := O) i g0) = subst F (0 : MvPowerSeries σ O) := by
         rw [← hder, subst_zero_of_hasSubst hsF]; exact hf
-      have h2 : pderiv O i g0 = 0 := hFbij.1 h1
+      have h2 : MvPowerSeries.pderiv (R := O) i g0 = 0 := hFbij.1 h1
       obtain ⟨g, hg⟩ := exists_eq_subst_expandSubst_of_pderiv_eq_zero p i g0 h2
       exact ⟨g, by rw [hSubstExpandComp, ← hg]⟩
     · rintro ⟨g, rfl⟩

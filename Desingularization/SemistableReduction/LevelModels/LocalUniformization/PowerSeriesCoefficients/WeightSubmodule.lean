@@ -29,14 +29,11 @@ theorem exists_isUnitIn_weight_generator (hμ : μ ≠ 0) (R' : Subalgebra vk.in
       zero_mem' := ⟨1, isUnitIn_one R', hasWeight_one i⟩
       add_mem' := fun ⟨a, ha, hwa⟩ ⟨b, hb, hwb⟩ => ⟨a * b, isUnitIn_mul ha hb, hasWeight_mul i hμ hwa hwb⟩
       neg_mem' := fun ⟨a, ha, hwa⟩ => ⟨a⁻¹, isUnitIn_inv ha, hasWeight_inv i hwa⟩ }
-  obtain ⟨lam, hL⟩ := Int.subgroup_cyclic L
-  have hlam : lam ∈ L := by rw [hL]; exact AddSubgroup.subset_closure rfl
-  obtain ⟨ν, hν, hνw⟩ := hlam
+  obtain ⟨lam, hL⟩ := L.isAddCyclic.exists_zsmul_surjective
+  obtain ⟨ν, hν, hνw⟩ := lam.2
   refine ⟨lam, ν, hν, hνw, fun a w ha hw => ?_⟩
-  have : w ∈ L := ⟨a, ha, hw⟩
-  rw [hL, AddSubgroup.mem_closure_singleton] at this
-  obtain ⟨n, rfl⟩ := this
-  exact ⟨n, by simp⟩
+  obtain ⟨n, hn⟩ := hL ⟨w, a, ha, hw⟩
+  exact ⟨n, (congrArg Subtype.val hn).symm⟩
 
 theorem exists_weightZero_mul_zpow_of_isUnitIn {R' : Subalgebra vk.integer K'} {lam : ℤ} {ν : K'} (hμ : μ ≠ 0) (hν : IsUnitIn R' ν) (hνw : HasWeight i μ lam ν)
     (hL : ∀ a w, IsUnitIn R' a → HasWeight i μ w a → ∃ n : ℤ, w = n * lam) {a : K'} {w : ℤ} (ha : IsUnitIn R' a)

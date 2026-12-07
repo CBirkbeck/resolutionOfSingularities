@@ -37,7 +37,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smoo
   constructor
   · intro h; simpa using h i
   · intro h j
-    rw [coeff_monomial]
+    rw [Polynomial.coeff_monomial_apply]
     split_ifs with hij
     · subst hij; exact h
     · exact zero_mem _

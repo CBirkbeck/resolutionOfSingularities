@@ -37,11 +37,12 @@ theorem lastVarToPolynomialAway_X_castSucc {m : ℕ} (s : MvPolynomial (Fin m) A
     lastVarToPolynomialAway s (X j.castSucc) = Polynomial.C (algebraMap _ (Localization.Away s) (X j : MvPolynomial (Fin m) A₂)) := by
   simp [lastVarToPolynomialAway]
 
+set_option maxHeartbeats 900000 in
 theorem lastVarToPolynomialAway_rename_castSucc {m : ℕ} (s : MvPolynomial (Fin m) A₂) (p : MvPolynomial (Fin m) A₂) :
     lastVarToPolynomialAway s (rename Fin.castSucc p) = Polynomial.C (algebraMap _ (Localization.Away s) p) := by
   induction p using MvPolynomial.induction_on with
   | C a => rw [rename_C, lastVarToPolynomialAway_C]
-  | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, map_add]
+  | add p q hp hq => rw [map_add, RingHom.map_add, hp, hq, RingHom.map_add, RingHom.map_add]
   | mul_X p j hp => rw [map_mul, map_mul, hp, rename_X, lastVarToPolynomialAway_X_castSucc, map_mul, map_mul]
 
 theorem localizedPresentationDatum_D_eq_extendDerivationFormallyEtale {m : ℕ} {s : MvPolynomial (Fin m) A₂} (R : Ideal (Localization.Away s)) (i : Fin (ρ + m)) :
@@ -180,6 +181,7 @@ theorem localizedPresentationPolynomialPointedDatum_ok (hN : IsNoetherianRing A�
     rw [SetLike.mem_coe, RingHom.mem_ker]
     simp
 
+set_option maxHeartbeats 1000000 in
 theorem isBaseChangeMove_snoc_localizedPresentationPolynomialPointedDatum {m : ℕ} (v : Fin m → S) (s : MvPolynomial (Fin m) A₂) (hu : IsUnit (aeval v s))
     (G : Localization.Away s) (w : S) (hw : localizedPresentationEval v s hu G = w)
     (hu1 : IsUnit (aeval (Fin.snoc v w : Fin (m + 1) → S) (rename Fin.castSucc s))) :
@@ -248,10 +250,10 @@ theorem isBaseChangeMove_snoc_localizedPresentationPolynomialPointedDatum {m : �
         have e : Polynomial.X - Polynomial.C G =
             σ (algebraMap (MvPolynomial (Fin (m + 1)) A₂) (Localization.Away (rename Fin.castSucc s))
               (X (Fin.last m)) - localizedPresentationRename Fin.castSucc s G) := by
-          rw [map_sub, hσ, lastVarToPolynomialAway_X_last, ← RingHom.comp_apply σ, hσι]
+          rw [RingHom.map_sub, hσ, lastVarToPolynomialAway_X_last, ← RingHom.comp_apply σ, hσι]
         rw [SetLike.mem_coe, e]
         apply Ideal.mem_map_of_mem
-        rw [RingHom.mem_ker, map_sub, localizedPresentationEval_algebraMap, aeval_X, Fin.snoc_last, ← RingHom.comp_apply, hiota, hw,
+        rw [RingHom.mem_ker, RingHom.map_sub, localizedPresentationEval_algebraMap, aeval_X, Fin.snoc_last, ← RingHom.comp_apply, hiota, hw,
           sub_self]
     · rw [Ideal.map_le_iff_le_comap]
       intro x hx

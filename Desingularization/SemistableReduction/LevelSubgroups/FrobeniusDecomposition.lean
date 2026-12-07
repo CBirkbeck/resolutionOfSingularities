@@ -23,7 +23,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
       rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, X_pow_eq, monomial_mul_monomial, mul_one]
   have hs : (∑ m, Finsupp.single m (e m)) = Finsupp.equivFunOnFinite.symm e := by
     ext i
-    rw [Finsupp.finset_sum_apply, Finset.sum_eq_single i]
+    rw [Finsupp.finsetSum_apply, Finset.sum_eq_single i]
     · simp
     · intro b _ hb; simp [Finsupp.single_apply, hb]
     · intro hi; exact absurd (Finset.mem_univ i) hi

@@ -18,7 +18,7 @@ theorem exists_mul_pow_mem_of_not_hasCoeffsIn [Finite σ] (O : Subring K) {D F :
   classical
   letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
-    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ)).wf
+    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let F' : MvPowerSeries σ K := fun d => if coeff d F ∈ O then 0 else coeff d F
   have hF'd : ∀ d, coeff d F' = if coeff d F ∈ O then 0 else coeff d F := fun d => rfl
   let G := F - F'

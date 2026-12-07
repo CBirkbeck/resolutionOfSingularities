@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SecondOrderPerturbation
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Desingularization.SemistableReduction.RegularModels.AdditiveCurves.PrimeOrderQuotient
 
@@ -112,7 +113,7 @@ lemma norm_evalFun_tail {f : GlobalFrames.series j P} (hf : IsBounded f) (J : Fi
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hA (pow_nonneg hρ0 _))
       (fun c _ => ?_)
     have hc : filtration ρ 1 0 (coefficientVector τ π c) := mem_filtration_of_hasBoundedCoeffs (isIntegral_constVec τ π hπ0 (fun m => (hτ m).1) hd c)
-    have hp : filtration ρ (supNorm f) N (MvPowerSeries.pderiv P c t) := by
+    have hp : filtration ρ (supNorm f) N (MvPowerSeries.pderiv (R := P) c t) := by
       rw [← pderiv_eq]; exact filtration.pderiv (by simpa using hFt) c
     have h := (hc.mul hp hρ0 hρ1.le zero_le_one hA) J
     rw [one_mul, zero_add, show N - J.degree = K by omega] at h

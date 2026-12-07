@@ -117,7 +117,7 @@ theorem flat_iff_flat_quotientNatCast (T : ToricFPair p Q c S) (N : ℕ) (φ : T
 theorem isSMulRegular_natCast_uLiftInt {p : ℕ} (hp : p ≠ 0) : IsSMulRegular ULiftInt.{w} ((p : ℕ) : ULiftInt.{w}) := by
   intro a b h
   have h' : (p : ℤ) * a.down = (p : ℤ) * b.down := by simpa using congrArg ULift.down h
-  exact ULift.ext _ _ (mul_left_cancel₀ (by exact_mod_cast hp) h')
+  exact ULift.ext (mul_left_cancel₀ (by exact_mod_cast hp) h')
 
 theorem flat_toricPolynomialRing (hL : FlatOfFlatModRegularElement.{w}) (hp : p ≠ 0) (T : ToricFPair p Q c S) :
     letI := (toricPolynomialEval T).toAlgebra

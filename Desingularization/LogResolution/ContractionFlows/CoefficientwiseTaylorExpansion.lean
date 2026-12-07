@@ -13,7 +13,7 @@ lemma single_none_add_mapDomain_some_eq_optionElim {σ : Type*} (m : ℕ) (I : �
       Finsupp.mapDomain_of_notMem_range _ _ (by simp), Finsupp.optionElim_apply_none, add_zero]
   | some x =>
     rw [Finsupp.add_apply, Finsupp.single_eq_of_ne (by simp),
-      Finsupp.mapDomain_apply (Option.some_injective _), Finsupp.optionElim_apply_some, zero_add]
+      Finsupp.mapDomain_apply_of_injective (Option.some_injective _), Finsupp.optionElim_apply_some, zero_add]
 
 lemma optionEquivLeft_rename_some {σ : Type*} {R : Type*} [CommRing R] (f : MvPowerSeries σ R) :
     optionEquivLeft σ R (rename (Function.Embedding.some : σ ↪ Option σ) f) = PowerSeries.C f := by

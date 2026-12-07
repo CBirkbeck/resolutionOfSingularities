@@ -28,7 +28,7 @@ theorem isIntegralOverIdeal_of_mem_idealIntegralClosure (I : Ideal A) (x : A) (h
     intro k hk
     rw [monomial_pow, one_mul]
     exact coeff_mul_monomial_of_le _ hk _
-  rw [hterm n le_rfl, hlast, Nat.sub_self, coeff_one_zero, one_mul] at h1
+  rw [hterm n le_rfl, hlast, Nat.sub_self, Polynomial.coeff_one_zero, one_mul] at h1
   rw [← h1, add_comm]
   congr 1
   refine Finset.sum_congr rfl fun i hi => ?_

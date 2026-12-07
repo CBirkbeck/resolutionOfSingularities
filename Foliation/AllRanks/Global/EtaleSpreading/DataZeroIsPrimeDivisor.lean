@@ -79,7 +79,7 @@ theorem mem_of_mem_locAt_onor_of_ringKrullDim_eq_one [Desingularization.PerfectB
   letI : Algebra (Statement.mapToExtension K E₀) (kummerNormalization K (Statement.mapToExtension K E₀) n m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   haveI : Algebra.IsIntegral (Statement.mapToExtension K E₀) (kummerNormalization K (Statement.mapToExtension K E₀) n m) := Local.Uniformization.onor_isIntegral K _ n m hle
   haveI : IsLocalRing (Statement.mapToExtension K E₀) := (Local.Assembly.toE_localNoetherianNormal_of_isPoint K E₀ hpt).1
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := Statement.mapToExtension K E₀) M
+  have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := Statement.mapToExtension K E₀) M
   have he := IsLocalRing.eq_maximalIdeal hmax
   have hyE : ((x⁻¹ : K) : E) ∈ Statement.mapToExtension K E₀ := Subalgebra.mem_map.mpr ⟨x⁻¹, hinv, rfl⟩
   have hy : (⟨_, hyE⟩ : Statement.mapToExtension K E₀) ∈ maximalIdeal (Statement.mapToExtension K E₀) := by

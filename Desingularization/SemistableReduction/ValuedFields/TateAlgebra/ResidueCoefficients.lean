@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.IntegralSubringReduction
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.RecenteredEvaluation
 open scoped NNReal
@@ -121,7 +122,7 @@ theorem norm_eval_generator {f : MvPowerSeries (Fin m) E} (hf : Desingularizatio
   have hrd : reduction f' ≠ 0 := by
     intro h
     have := congrArg (MvPolynomial.coeff I₀) h
-    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero, coeff_smul, inv_mul_cancel₀ hI₀] at this
+    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero_apply, coeff_smul, inv_mul_cancel₀ hI₀] at this
     exact residueCoeff_ne_zero (norm_one) this
   have hQ : map i f' ∈ integerRing (Fin m) F := map_mem_integralSubring i hi hf'
   obtain ⟨hle, hrc⟩ := residueCoeff_eval hQ hz.1

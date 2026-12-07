@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.JacobianParametersAtPrimesOverIntegers
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.FiniteTypeDimensionFormula
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.JacobianParametersAtPrime
@@ -94,7 +95,7 @@ theorem mem_span_C_of_map_eq_zero {σ : Type*} (q : Ideal (MvPolynomial σ O)) (
   have h1 : monomial n (coeff n r) = monomial n 1 * C (coeff n r) := by
     rw [mul_comm, C_mul_monomial, mul_one]
   rw [h1]
-  exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨hq _ (by rw [← coeff_map, hr, coeff_zero]), _, rfl⟩)
+  exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨hq _ (by rw [← coeff_map, hr, MvPolynomial.coeff_zero_apply]), _, rfl⟩)
 end
 
 variable {k : Type u} [Field k] {vk : Valuation k NNReal}
@@ -166,7 +167,7 @@ theorem exists_jacobianParameters_of_isPrime_map {F : Type u} [Field F] (φ : vk
       rw [← scaleVariables_scaleVariables_of_mul_eq_one (fun i => (φ (b i))⁻¹) (fun i => φ (b i)) (fun i => mul_inv_cancel₀ (hb i)) (map φ P), h0,
         _root_.map_zero]
     have h2 := congrArg (coeff n) h1
-    rw [coeff_map, coeff_zero] at h2
+    rw [coeff_map, MvPolynomial.coeff_zero_apply] at h2
     exact map_ne_zero_of_valuation_eq_one φ hn h2
   · intro G
     obtain ⟨PF, h1, h2⟩ := p4 (map φ G)
@@ -231,7 +232,9 @@ theorem existsJacobianParametersAtPrimeOverIntegers_of_residueField (κ : Type u
         exact Subtype.ext (mul_div_cancel₀ _ ha0').symm
       exact hq.mem_of_pow_mem n (by rw [← C_pow, h1]; exact q.mul_mem_right _ haq)
     have hker' : RingHom.ker (map ρ : MvPolynomial σ vk.integer →+* MvPolynomial σ κ) ≤ q := fun r hr =>
-      (Ideal.span_le.2 fun x hx => hx.1) (mem_span_C_of_map_eq_zero ρ q (fun x h0 => hm x ((hker x).1 h0)) r hr)
+      by
+        have hsub : {x | x ∈ q ∧ ∃ a : vk.integer, x = C a} ⊆ (q : Set (MvPolynomial σ vk.integer)) := fun x hx => hx.1
+        exact (Ideal.span_le.2 hsub) (mem_span_C_of_map_eq_zero ρ q (fun x h0 => hm x ((hker x).1 h0)) r hr)
     have hsurj : Function.Surjective (map ρ : MvPolynomial σ vk.integer →+* MvPolynomial σ κ) := map_surjective ρ hρ
     refine exists_jacobianParameters_of_isPrime_map ρ (fun x => ?_) hκ σ q (Ideal.map (map ρ) q) (Ideal.map_isPrime_of_surjective hsurj hker')
       (fun x => ⟨Ideal.mem_map_of_mem _, fun hx => ?_⟩)
@@ -260,7 +263,7 @@ theorem existsJacobianParametersAtPrimeOverIntegers_of_residueField (κ : Type u
       Set.disjoint_left.2 (by
         rintro _ ⟨a, ha, rfl⟩ hq'
         exact nonZeroDivisors.ne_zero ha (hv' a hq'))
-    have hcm := IsLocalization.comap_map_of_isPrime_disjoint
+    have hcm := IsLocalization.under_map_of_isPrime_disjoint
       (Submonoid.map (C : vk.integer →+* MvPolynomial σ vk.integer) (nonZeroDivisors vk.integer)) (MvPolynomial σ k) hq hdis
     refine exists_jacobianParameters_of_isPrime_map (algebraMap vk.integer k) hfr hk σ q
       (Ideal.map (algebraMap (MvPolynomial σ vk.integer) (MvPolynomial σ k)) q)

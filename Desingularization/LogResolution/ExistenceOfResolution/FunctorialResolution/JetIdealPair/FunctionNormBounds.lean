@@ -75,11 +75,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [← hys, ← ha0, ← hT]
     have hmul := map_mul (Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom a0
       (χ.c.appTop g)
-    have key := Ideal.mul_mem_left (Ideal.span {(Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom
-      (χ.c.appTop g)}) ((Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom a0)
+    have key := Ideal.mul_mem_left (Ideal.span {((Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom
+      (χ.c.appTop g))}) ((Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom a0)
       (Ideal.subset_span rfl)
-    exact (congrArg (fun z => z ∈ Ideal.span {(Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom
-      (χ.c.appTop g)}) hmul).mpr key
+    exact (congrArg (fun z => z ∈ Ideal.span {((Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).hom.hom
+      (χ.c.appTop g))}) hmul).mpr key
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp hs'
   obtain ⟨a1, rfl⟩ := Ideal.Quotient.mk_surjective a
   rw [← map_mul, Ideal.Quotient.eq] at ha

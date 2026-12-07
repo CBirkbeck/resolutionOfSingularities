@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.UniformizationStates.SeparableRootInAdjoin
 open Polynomial IntermediateField
 open scoped Matrix
@@ -51,7 +52,7 @@ theorem norm_coeff_le_norm_sum_mul_aeval_of_isResidueMvPolyIndependent {f : ℕ}
   have hred0 : coeffReduction K₀ (a' i0) ≠ 0 := by
     intro h0
     have := congrArg (fun P => MvPolynomial.coeff I0 P) h0
-    simp only [coeff_coeffReduction, MvPolynomial.coeff_zero] at this
+    simp only [coeff_coeffReduction, MvPolynomial.coeff_zero_apply] at this
     have h1 : (((a' i0).coeff I0 : K₀) : Ω) = 1 := by rw [hcoef]; exact inv_mul_cancel₀ hcΩ
     have := congrArg Subtype.val this
     rw [coe_subfieldResidue K₀ (by rw [h1]; simp), h1, residue_one] at this

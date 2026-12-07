@@ -66,8 +66,8 @@ theorem isAlgebraicOn_of_isLevelFormPresentation (p : Desingularization.Semistab
       s₁ t₁ hs₁ ht₁ hlev (qf.comap e.toRingHom) hq hTq (e.symm bf)
     refine ⟨⟨n1, d1, h1, ?_⟩, ⟨n2, d2, h2, ?_⟩⟩
     · have : e (s₁ d1 * e.symm bf - s₁ n1) ∈ qf := h1'
-      rwa [map_sub, map_mul, e.apply_symm_apply] at this
+      rwa [RingEquiv.map_sub, map_mul, e.apply_symm_apply] at this
     · have : e (t₁ d2 * e.symm bf - t₁ n2) ∈ qf := h2'
-      rwa [map_sub, map_mul, e.apply_symm_apply] at this
+      rwa [RingEquiv.map_sub, map_mul, e.apply_symm_apply] at this
 
 end Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EtaleChartLift

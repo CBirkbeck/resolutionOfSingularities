@@ -92,11 +92,13 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.childChart_c
     refine l1.elim fun M1 hM1 => l2.elim fun M2 hM2 => ⟨a ^ (M1 + M2), ?_, ?_, ?_⟩
     · exact fun h => ha (‹P'.IsPrime›.mem_of_pow_mem _ h)
     · intro x hx
-      have h1 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.pow_mul_mem_span_of_forall a _ _ M1 (fun y hy => hy.elim fun g hg => hg.2 ▸ hM1 g hg.1) x hx
+      have h1 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.pow_mul_mem_span_of_forall a _ _ M1 (fun y (hy : y ∈ φ₁ '' {g | g ∈ _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.squareNormList N.coordinateScales L}) =>
+        hy.elim fun g hg => hg.2 ▸ hM1 g hg.1) x hx
       rw [Submodule.restrictScalars_mem, Algebra.smul_def, map_pow, pow_add, mul_comm (_ ^ M1), mul_assoc]
       exact _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.subalgebra_coe_mul_mem (⟨_, _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.algebraMap_pow_mem _ a M2⟩ : Algebra.adjoin A' _) h1
     · intro x hx
-      have h1 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.pow_mul_mem_span_of_forall a _ _ M2 (fun y hy => hy.elim fun g hg => hg.2 ▸ hM2 g hg.1) x hx
+      have h1 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.pow_mul_mem_span_of_forall a _ _ M2 (fun y (hy : y ∈ φ₂ '' {g | g ∈ _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.squareNormList N'.coordinateScales L'}) =>
+        hy.elim fun g hg => hg.2 ▸ hM2 g hg.1) x hx
       rw [Submodule.restrictScalars_mem, Algebra.smul_def, map_pow, pow_add, mul_assoc]
       exact _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.subalgebra_coe_mul_mem (⟨_, _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.SquareListBaseChange.algebraMap_pow_mem _ a M1⟩ : Algebra.adjoin A' _) h1
   · have hX1 := (_root_.Desingularization.FunctorialResolution.LaurentCharts.centreBlowupChart_step k A r hkA Sj IW pw CI (fun _ => True) cidx b N (fun _ _ _ _ _ _ => trivial) hb

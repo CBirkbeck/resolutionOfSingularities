@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LogChartAlgebra.GradedDegreeZeroField
 namespace Desingularization.SemistableReduction.BirationalAlgebra.DegreeZeroField
 open Desingularization.LogRegularModels

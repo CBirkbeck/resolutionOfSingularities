@@ -6,7 +6,7 @@ namespace Desingularization.SemistableReduction.LevelIdeals
 section
 variable {kk : Type u} [Field kk] {g : RankOneBase kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
-def stratumDescentGenerators (L : FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) : Set K :=
+noncomputable def stratumDescentGenerators (L : FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) : Set K :=
   (fun y : L.restrictSubalgebra R => L.incl (y : L.FormField)) '' (levelStratumIdeal L R : Set (L.restrictSubalgebra R)) ∪
     {z | ∃ c : g.Eb, g.vE c < 1 ∧ z = algebraMap g.Eb K c}
 

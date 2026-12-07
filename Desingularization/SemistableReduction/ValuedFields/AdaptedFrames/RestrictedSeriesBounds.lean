@@ -36,7 +36,7 @@ lemma isBounded_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingularization
 
 lemma isRestricted_zero : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
-  convert Set.finite_empty
+  convert Set.finite_empty using 1
   ext I
   simp
   linarith

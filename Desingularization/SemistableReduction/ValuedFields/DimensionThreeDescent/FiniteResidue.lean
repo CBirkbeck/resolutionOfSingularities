@@ -26,7 +26,7 @@ theorem residue_finite (hfin : ∀ i, {r : residue K | ∃ σ ∈ galoisSubgroup
   have hσ' : GaloisData S σ := hσ
   refine ⟨fun k => Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation.restriction (σ ⟨W.w k, W.w_mem k⟩ : K), fun k _ => ⟨σ, hσ, rfl⟩, ?_⟩
   have hyH : (⟨y, W.span_eq_cohomology hy⟩ : S.subgroup) = ∑ k, (⟨(e k : K), S.p_le_subgroup (e k).2⟩ : S.subgroup) *
-      ⟨W.w k, W.w_mem k⟩ := Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [hye])
+      ⟨W.w k, W.w_mem k⟩ := Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [hye])
   have hres : ∀ k, Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation.restriction (σ ⟨(e k : K), S.p_le_subgroup (e k).2⟩ : K) = Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation.restriction (e k : K) := fun k => by
     by_cases h0 : (e k : K) = 0
     · have : (⟨(e k : K), S.p_le_subgroup (e k).2⟩ : S.subgroup) = 0 := Subtype.ext (by
@@ -41,7 +41,7 @@ theorem residue_finite (hfin : ∀ i, {r : residue K | ∃ σ ∈ galoisSubgroup
       exact (residue_eq_residue_iff (by rw [hσ'.iso]; exact he1 k) (he1 k)).2
         (lt_of_lt_of_le (hσ'.pfix _ (e k).2 hne) (he1 k))
   simp only
-  rw [hyH, map_sum, AddSubmonoidClass.coe_finset_sum,
+  rw [hyH, map_sum, AddSubmonoidClass.coe_finsetSum,
     residue_sum _ _ fun k _ => by
       rw [map_mul, Subfield.coe_mul, norm_mul, hσ'.iso, hσ'.iso]
       exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.w_one k)]

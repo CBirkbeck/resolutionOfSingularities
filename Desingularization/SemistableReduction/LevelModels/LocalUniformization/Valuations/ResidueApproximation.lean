@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LocalUniformization.PosCharLocalUniformization
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Valuations.ValuationResidueField
 open IntermediateField Polynomial

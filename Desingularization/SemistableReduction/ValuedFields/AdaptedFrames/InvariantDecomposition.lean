@@ -26,7 +26,7 @@ lemma coe_toIntegers {g : series j Y.P₀} (hg : IsBounded g) : (invariantOrbit 
 
 lemma generator_injective {f f' : Y.O} (h : Y.ξ f = Y.ξ f') : f = f' := by
   have h1 := Y.ξ_iso (f - f')
-  rw [map_sub, h, sub_self, norm_zero] at h1
+  rw [RingHom.map_sub, h, sub_self, norm_zero] at h1
   have hb : IsBounded ((f - f' : Y.O) : series n Y.P₀) := (Y.O_eq _).1 (f - f').2
   exact sub_eq_zero.1 (Subtype.ext (eq_zero_of_supNorm_eq_zero hb h1.symm))
 

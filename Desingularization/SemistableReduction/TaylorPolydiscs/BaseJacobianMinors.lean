@@ -14,7 +14,7 @@ lemma norm_det_le_one {σ : Type} [Fintype σ] [DecidableEq σ] (M : Matrix σ �
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
   refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one Q _) (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 variable {n j : ℕ} (hj : j ≤ n)
 

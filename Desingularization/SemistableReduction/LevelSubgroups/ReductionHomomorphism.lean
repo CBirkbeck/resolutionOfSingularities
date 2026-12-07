@@ -136,7 +136,7 @@ lemma reductionHom_eq_zero_iff (c : integralSubring U) : reductionHom hred c = 0
   (hred c c c.2 c.2).2.2
 
 lemma constantCoeffResidue_eq_of_reductionHom_eq {a b : integralSubring U} (h : reductionHom hred a = reductionHom hred b) : constantCoeffResidue U a = constantCoeffResidue U b := by
-  have h0 : reductionHom hred (a - b) = 0 := by rw [map_sub, h, sub_self]
+  have h0 : reductionHom hred (a - b) = 0 := by rw [(reductionHom hred).map_sub, h, sub_self]
   have h1 := (reductionHom_eq_zero_iff hred _).1 h0
   have h2 : ‖MvPowerSeries.constantCoeff (((a - b : integralSubring U) : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ < 1 :=
     lt_of_le_of_lt (by

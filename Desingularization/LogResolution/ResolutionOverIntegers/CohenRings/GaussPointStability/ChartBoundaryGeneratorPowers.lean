@@ -63,7 +63,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine ⟨by rw [Subalgebra.smul_def]; exact mul_mem a.2 hxA, ?_⟩
     have := Ideal.mul_mem_left _ a hxI
     convert this using 1
-    exact Subtype.ext (Subalgebra.smul_def a x)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.mem_spanIn_of_mem_ideal_span {A : Subalgebra k K'} {T : Set K'} {z : A}
     (hz : z ∈ Ideal.span {t : A | (t : K') ∈ T}) : (z : K') ∈ spanIn A T := by
@@ -108,7 +107,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hmem : (⟨b, hbA⟩ : A) * (⟨chartBoundaryGenerator (K' := K') c, hpA⟩ : A) ^ n ∈ P := by
       apply hIP
       convert hzI using 1
-      exact Subtype.ext (by simp)
     exact hP.mem_of_pow_mem n ((hP.mem_or_mem hmem).resolve_left hbP)
   obtain ⟨M, hMI⟩ := hrad
   refine ⟨M, ?_⟩

@@ -41,7 +41,7 @@ theorem isLocalization_quotientToLocalizationQuotient [q0.IsPrime] [hq : q.IsPri
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
     change quotientToLocalizationQuotient q0 q (Ideal.Quotient.mk q0 a) = quotientToLocalizationQuotient q0 q (Ideal.Quotient.mk q0 b) at h
     rw [quotientToLocalizationQuotient_mk, quotientToLocalizationQuotient_mk, Ideal.Quotient.eq, ← map_sub] at h
-    have e := IsLocalization.comap_map_of_isPrime_disjoint q.primeCompl (localizationAt B q) (I := q0) ‹_› hdq
+    have e := IsLocalization.under_map_of_isPrime_disjoint q.primeCompl (localizationAt B q) (I := q0) ‹_› hdq
     have hab : a - b ∈ q0 := by rw [← e]; exact h
     refine ⟨1, ?_⟩
     rw [Ideal.Quotient.eq.2 hab]

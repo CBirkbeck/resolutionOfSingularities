@@ -48,7 +48,7 @@ theorem ringKrullDim_le : ringKrullDim (coordRing k) ≤ 1 := by
     mem_nonZeroDivisors_of_ne_zero (mul_ne_zero (X_ne_zero _) (X_ne_zero _))
   have h := ringKrullDim_quotient_succ_le_of_nonZeroDivisor hr
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
-    Nat.card_fin] at h
+    ENat.card_eq_coe_fintype_card, Fintype.card_fin] at h
   generalize ringKrullDim (coordRing k) = a at h ⊢
   induction a using WithBot.recBotCoe with
   | bot => exact bot_le

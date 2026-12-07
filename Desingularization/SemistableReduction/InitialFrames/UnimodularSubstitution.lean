@@ -16,7 +16,7 @@ noncomputable def exponentRestrictInl (J : Fin n ⊕ Fin 0 →₀ ℕ) : Fin n �
 lemma mapDomain_inl_exponentRestrictInl (J : Fin n ⊕ Fin 0 →₀ ℕ) : Finsupp.mapDomain Sum.inl (exponentRestrictInl J) = J := by
   ext x
   rcases x with m | z
-  · rw [Finsupp.mapDomain_apply Sum.inl_injective]; rfl
+  · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]; rfl
   · exact z.elim0
 
 lemma coeff_subst_X_inl (f : MvPowerSeries (Fin n) R) (J : Fin n ⊕ Fin 0 →₀ ℕ) :

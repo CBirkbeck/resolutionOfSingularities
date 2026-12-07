@@ -84,8 +84,8 @@ theorem artinReesHIdealProducts_of_coherent [Desingularization.PerfectBaseField 
         obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 this
         exact ⟨n, c, c.2, by rw [← hc, Subalgebra.smul_def, smul_eq_mul]⟩
       obtain ⟨hs1, hs2⟩ := hmf _ (hsm k)
-      exact ⟨Submodule.mem_sup_left (forall_mem_of_generator_mem_of_isCut hcut (fun y hy => hy.1) hs1 hs2 (hPlus_mem_monomialMultipleIdeal hD hh k) (isUnitIn_hPlus_div_monomial hD hu k) (hPlus_dvd_pow_uniformizerForm hdv k) _ (hPlus_mem_hPlusIdeal hh k) f hf),
-        Submodule.mem_sup_left (forall_mem_of_generator_mem_of_isCut hcut (fun y hy => hy.1) hs1 hs2 (hMinus_mem_monomialMultipleIdeal hD hh k) (isUnitIn_hMinus_div_monomial hD hu k) (hMinus_dvd_pow_uniformizerForm hdv k) _ (hMinus_mem_hMinusIdeal hh k) f hf)⟩
+      exact ⟨Submodule.mem_sup_left (forall_mem_of_generator_mem_of_isCut hcut (by intro y hy; exact hy.1) hs1 hs2 (hPlus_mem_monomialMultipleIdeal hD hh k) (isUnitIn_hPlus_div_monomial hD hu k) (hPlus_dvd_pow_uniformizerForm hdv k) _ (hPlus_mem_hPlusIdeal hh k) f hf),
+        Submodule.mem_sup_left (forall_mem_of_generator_mem_of_isCut hcut (by intro y hy; exact hy.1) hs1 hs2 (hMinus_mem_monomialMultipleIdeal hD hh k) (isUnitIn_hMinus_div_monomial hD hu k) (hMinus_dvd_pow_uniformizerForm hdv k) _ (hMinus_mem_hMinusIdeal hh k) f hf)⟩
     · have h1I : (1 : X.L.FormField) ∈ Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal X.ξ R := ⟨one_mem _, fun h => absurd h hRξ⟩
       have := Submodule.mul_mem_mul (subset_span (s := Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal X.ξ R) (R := R) h1I) (subset_span (s := monomialMultipleIdeal X.L X.ξ (D.monomial (D.dominatingGenerator k)) R) (R := R) hf)
       rw [one_mul] at this

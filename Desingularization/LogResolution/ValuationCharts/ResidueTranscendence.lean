@@ -74,9 +74,9 @@ theorem exists_mul_coeff_mem_adjoin {κ : Type*} [Field κ] [Algebra k κ] (S : 
     by_cases hs0 : s = 0
     · refine ⟨1, one_mem _, one_ne_zero, fun j => ?_⟩
       have : (c : κ) = 0 := by rw [hc, hs0, div_zero]
-      rw [coeff_monomial]; split_ifs <;> simp [this]
+      rw [Polynomial.coeff_monomial_apply]; split_ifs <;> simp [this]
     · refine ⟨s, hs, hs0, fun j => ?_⟩
-      rw [coeff_monomial]; split_ifs
+      rw [Polynomial.coeff_monomial_apply]; split_ifs
       · rw [hc, mul_div_cancel₀ _ hs0]; exact hr
       · simp
 theorem isSeparable_of_aeval_derivative_ne_zero {F E : Type*} [Field F] [Field E] [Algebra F E] (q : F[X]) (a : E)

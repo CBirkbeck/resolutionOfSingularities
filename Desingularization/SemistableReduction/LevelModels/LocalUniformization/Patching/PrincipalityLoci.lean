@@ -61,7 +61,7 @@ theorem isOpenSubspace_setOf_dominates (L : AlgebraicLemmas vk) : ∀ {K : Type 
   by_cases hne : ({R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} : Set (Subalgebra vk.integer K)).Nonempty
   · have hvU := L.standing_hypotheses.ov K _ _ hv' hUo hne
     have hOU : CommutativeAlgebra.IsOver {R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} (normalizedBlowup F.X s) :=
-      (L.nbl2.over_iff F.var hs.1 (fun R hR => hpt R hR.1) (hover _ (fun R hR => hR.1))).1 (fun R hR => hR.2)
+      (L.nbl2.over_iff F.var hs.1 (by intro R hR; exact hpt R hR.1) (hover _ (by intro R hR; exact hR.1))).1 (fun R hR => hR.2)
     obtain ⟨h1, h2⟩ := L.var.preim hvU hv hOU hV
     have e : {R ∈ {R ∈ normalizedBlowup F.X s' | IsPrincipalAt (pullback F.X s) R} | ∃ y ∈ V, Dominates R y} =
         {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} := by

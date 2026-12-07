@@ -68,6 +68,9 @@ theorem smallExtensionEmbeds (hA : Desingularization.NonarchimedeanAnalysis.Exis
       IntermediateField.algebraMap_mem Ea (⟨s x, x, rfl⟩ : F₀))
   have hcard : #F < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
     haveI : Algebra.IsAlgebraic F₀ Ea := algebraicClosure.isAlgebraic F₀ S
+    letI : Module.IsTorsionFree F₀ Ea := Module.IsTorsionFree.of_smul_eq_zero fun r x hx =>
+      (mul_eq_zero.mp (show algebraMap F₀ Ea r * x = 0 from hx)).imp
+        (fun hr => (algebraMap F₀ Ea).injective (hr.trans (map_zero _).symm)) id
     have h1 : #Ea ≤ max #F₀ ℵ₀ := Algebra.IsAlgebraic.cardinalMk_le_max F₀ Ea
     have h2 : #F₀ ≤ #E := Cardinal.mk_range_le
     exact lt_of_le_of_lt h1 (max_lt (h2.trans_lt hE) h0)

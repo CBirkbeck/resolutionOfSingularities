@@ -72,7 +72,7 @@ theorem eq_on_adjoin_of_eq_on (ψ₁ ψ₂ : axisSubalgebra A →+* Ω) (hk : �
   induction hx using Algebra.adjoin_induction with
   | mem x h => exact hs x h
   | algebraMap c => exact hk c
-  | add x y _ _ h1 h2 => rw [map_add, map_add, h1, h2]
+  | add x y _ _ h1 h2 => rw [RingHom.map_add, RingHom.map_add, h1, h2]
   | mul x y _ _ h1 h2 => rw [map_mul, map_mul, h1, h2]
 
 theorem ringHom_eq_of_eq_on_generators (ψ₁ ψ₂ : axisSubalgebra A →+* Ω) (hk : ∀ c : Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (normValuation Ω), ψ₁ (algebraMap _ _ c) = ψ₂ (algebraMap _ _ c))

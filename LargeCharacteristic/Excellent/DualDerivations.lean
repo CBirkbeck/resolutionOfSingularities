@@ -320,14 +320,14 @@ theorem dualDerivations_of_independent {S : Type u} [CommRing S] [IsRegularLocal
       ∑ l : {j // j ∉ Set.range g}, (MvPowerSeries.C ((if (l : ι) = i then 1 else 0) -
         δ' i (residue S (b l))) : MvPowerSeries (Fin (Module.finrank (ResidueField S)
           (CotangentSpace S))) (ResidueField S)) •
-        dualDerivations_toInt (MvPowerSeries.pderiv (ResidueField S) (k l))
+        dualDerivations_toInt (MvPowerSeries.pderiv (R := (ResidueField S)) (k l))
   have hdPC : ∀ i c, dP i (MvPowerSeries.C c) = MvPowerSeries.C (δ' i c) := by
     intro i c
     simp only [dP, Derivation.add_apply, dualDerivations_sum_apply, Derivation.smul_apply]
     rw [Finset.sum_eq_zero, add_zero]
     · exact dualDerivations_coeffDerivation_C _ _
     intro l _
-    show _ • MvPowerSeries.pderiv (ResidueField S) (k l) (MvPowerSeries.C c) = 0
+    show _ • MvPowerSeries.pderiv (R := (ResidueField S)) (k l) (MvPowerSeries.C c) = 0
     rw [MvPowerSeries.pderiv_C, smul_zero]
   have hdPX : ∀ i (l : {j // j ∉ Set.range g}), dP i (MvPowerSeries.X (k l)) =
       MvPowerSeries.C ((if (l : ι) = i then 1 else 0) - δ' i (residue S (b l))) := by
@@ -335,10 +335,10 @@ theorem dualDerivations_of_independent {S : Type u} [CommRing S] [IsRegularLocal
     simp only [dP, Derivation.add_apply, dualDerivations_sum_apply, Derivation.smul_apply]
     rw [show dualDerivations_coeffDerivation (δ' i) (MvPowerSeries.X (k l)) = 0 from
       dualDerivations_coeffDerivation_X _ _, zero_add, Finset.sum_eq_single l]
-    · show _ • MvPowerSeries.pderiv (ResidueField S) (k l) (MvPowerSeries.X (k l)) = _
+    · show _ • MvPowerSeries.pderiv (R := (ResidueField S)) (k l) (MvPowerSeries.X (k l)) = _
       rw [MvPowerSeries.pderiv_X_self, smul_eq_mul, mul_one]
     · intro l' _ hl'
-      show _ • MvPowerSeries.pderiv (ResidueField S) (k l') (MvPowerSeries.X (k l)) = 0
+      show _ • MvPowerSeries.pderiv (R := (ResidueField S)) (k l') (MvPowerSeries.X (k l)) = 0
       rw [MvPowerSeries.pderiv_X_of_ne (hk.ne (Ne.symm hl')), smul_zero]
     · intro h
       exact absurd (Finset.mem_univ l) h
@@ -449,12 +449,12 @@ theorem dualDerivations_exists_quotient {S : Type*} [CommRing S] {τ : Type*} (b
     rw [hL]
     induction P using MvPolynomial.induction_on with
     | C a => rw [hGC, hG]
-    | add P Q hP hQ => rw [map_add, TrivSqZeroExt.fst_add, hP, hQ, map_add, map_add]
+    | add P Q hP hQ => rw [RingHom.map_add, TrivSqZeroExt.fst_add, hP, hQ, RingHom.map_add, RingHom.map_add]
     | mul_X P i hP =>
       rw [map_mul, TrivSqZeroExt.fst_mul, hP, hGX, TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_inl,
         TrivSqZeroExt.fst_inr, add_zero, map_mul, map_mul]
   refine ⟨AddMonoidHom.mk' (fun x => (L x).snd) (fun x y => by
-    rw [map_add, TrivSqZeroExt.snd_add]), fun x y => ?_, fun a => ?_, fun i => ?_⟩
+    rw [RingHom.map_add, TrivSqZeroExt.snd_add]), fun x y => ?_, fun a => ?_, fun i => ?_⟩
   · show (L (x * y)).snd = _ * (L y).snd + _ * (L x).snd
     rw [map_mul, TrivSqZeroExt.snd_mul, hfst, hfst, smul_eq_mul, op_smul_eq_mul]
     ring
@@ -568,7 +568,7 @@ theorem dualDerivations_independent_of_regular {S : Type u} [CommRing S] [IsRegu
       rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, hz, sub_self]⟩
   have hmR : ∀ a ∈ maximalIdeal S, algebraMap S (MvPolynomial (Fin s) S ⧸ J) a ∈
       maximalIdeal (MvPolynomial (Fin s) S ⧸ J) := by
-    have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := S)
+    have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := S)
       (maximalIdeal (MvPolynomial (Fin s) S ⧸ J))
     have heq := IsLocalRing.eq_maximalIdeal hmax
     intro a ha
@@ -658,7 +658,7 @@ theorem dualDerivations_independent_of_regular {S : Type u} [CommRing S] [IsRegu
   let yy : {j // j ∉ Set.range g} → MvPolynomial (Fin s) S ⧸ J := fun j =>
     Ideal.Quotient.mk J (MvPolynomial.X j) - hh j
   have hyy : ∀ j, yy j ∈ maximalIdeal (MvPolynomial (Fin s) S ⧸ J) := fun j =>
-    (residue_eq_zero_iff _).mp (by rw [map_sub, hhres, sub_self])
+    (residue_eq_zero_iff _).mp (by rw [RingHom.map_sub, hhres, sub_self])
   have hkill : ∀ (E : (MvPolynomial (Fin s) S ⧸ J) →+ ResidueField (MvPolynomial (Fin s) S ⧸ J))
       (hE : ∀ x y, E (x * y) = residue _ x * E y + residue _ y * E x),
       (∀ c, E (Ideal.Quotient.mk J (MvPolynomial.C (σ c))) = 0) →

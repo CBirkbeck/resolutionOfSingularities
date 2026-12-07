@@ -37,7 +37,7 @@ theorem isDVR_localizationAt_of_isChart_height_le_one {k K : Type u} [Field k] [
   have key : IsIntegrallyClosed (localizationAt A P) ∧ ∃! Q : Ideal (localizationAt A P), Q ≠ ⊥ ∧ Q.IsPrime := by
     refine ⟨hIC, IsLocalRing.maximalIdeal _, ⟨hm0, inferInstance⟩, fun Q hQ => ?_⟩
     exact IsLocalRing.eq_maximalIdeal (Ring.krullDimLE_one_iff_of_isPrime_bot.1 inferInstance Q hQ.1 hQ.2)
-  exact ((IsDiscreteValuationRing.TFAE (localizationAt A P) hnf).out 0 3).2 key
+  exact ((IsDiscreteValuationRing.TFAE (localizationAt A P) hnf).out 1 4).2 key
 
 section Closure
 variable {k K L : Type u} [Field k] [CharZero k] [Field K] [Algebra k K] [Field L] [Algebra K L] [Algebra k L]
@@ -94,7 +94,15 @@ theorem isChart_integralClosure_of_finite (A : Subalgebra k K) (hA : IsAffineCha
       have h1 : IsIntegral (integralClosure A L) x := by
         refine isIntegral_of_ringHom_compatible (⟨⟨⟨fun b => ⟨(b : L), (hmem _).1 (hB₀A' b.2)⟩, rfl⟩, fun _ _ => rfl⟩,
           rfl, fun _ _ => rfl⟩ : B₀ →+* integralClosure A L) (fun _ => rfl) hx
-      exact isIntegral_trans x h1
+      let C := integralClosure A L
+      letI aAC : Algebra A C := C.algebra
+      letI aCL : Algebra C L := C.toAlgebra
+      let aAL : Algebra A L := inferInstance
+      letI : @IsScalarTower A C L aAC.toSMul aCL.toSMul aAL.toSMul :=
+        @IsScalarTower.of_algebraMap_eq A C L A.toCommSemiring C.toCommSemiring inferInstance
+          aAC aCL aAL (fun _ => rfl)
+      letI : Algebra.IsIntegral A C := integralClosure.algebraIsIntegral
+      exact isIntegral_trans (R := A) (A := C) x h1
     · intro hx
       exact isIntegral_of_ringHom_compatible (RingHom.codRestrict ((algebraMap K L).comp (algebraMap A K)) B₀
         (fun a => hAB₀ a)) (fun _ => rfl) hx

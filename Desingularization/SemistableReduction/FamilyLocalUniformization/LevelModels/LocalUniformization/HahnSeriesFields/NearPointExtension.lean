@@ -74,7 +74,7 @@ theorem exists_point_extending_near (C : Desingularization.SemistableReduction.T
       simp only [RingHom.coe_coe, RingHom.coe_comp, Function.comp_apply]; ring
     rw [e]
     have hV : ‖∏ i, v i ^ d i‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
         rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hv1 i)
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) hV).trans_lt (hP _)

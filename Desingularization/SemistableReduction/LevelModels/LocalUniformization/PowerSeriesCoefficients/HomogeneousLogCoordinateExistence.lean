@@ -84,7 +84,7 @@ theorem existsHomogeneousLogCoordinates_of_existsHomogeneousLogCoord (hb : SpecL
         {z | ∃ a ∈ smallConstants vk K', ∃ b ∈ weightSubmodule i μ R' l, z = a * b}) :=
     fun l f hf hfU hw => mem_span_term_mul_of_not_isUnitIn hb hG ht htop hinv hR hp hpU C hν hwe hwy hνw hGs2 hf hfU hw
   have hstep : ∀ l f, f ∈ weightSubmodule i μ R' l →
-      f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitIdeal (i := i) hb hlocR' • weightSubmodule i μ R' l) ⊔
+      f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitWeightSubmodule (i := i) (μ := μ) hb hlocR' l) ⊔
         Submodule.span (weightZeroSubalgebra i R')
           {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - linearWeight we wy lam x.2), z = term (laurentCharacter C.e C.y ν) x * b} := by
     intro l f hf

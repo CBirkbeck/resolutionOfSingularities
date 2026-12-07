@@ -15,6 +15,7 @@ theorem localizationAtCenter_subset_of_isAffineModel {K : IntermediateField k Ω
   exact (hB.2.2 _).mpr ⟨g, hg, h, hh, rfl⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 2400000 in
 theorem algebraicIndependentChartCoord_of_allChartsHaveStandardForm (hP : ChartDescent.AllChartsHaveStandardForm k Ω w) : AlgebraicIndependentChartCoord k Ω w := by
   intro K S
   obtain ⟨θ, G, hmon, hcoef, hev, -, hRc⟩ := hP K S
@@ -27,7 +28,11 @@ theorem algebraicIndependentChartCoord_of_allChartsHaveStandardForm (hP : ChartD
     · exact hRK (S.W_mem i)
   let tK : S.CoordinateIndex → K := fun i => ⟨S.coord i, htK i⟩
   let A₀ : Subalgebra k K := Algebra.adjoin k (Set.range tK)
+  letI : Algebra A₀ K := A₀.toAlgebra
   let Al : Subalgebra A₀ K := Subalgebra.algebraicClosure A₀ K
+  letI : CommRing Al := Al.toCommRing
+  letI : Algebra A₀ Al := Al.algebra
+  letI : Algebra Al K := Al.toAlgebra
   have hA0 : ∀ a : K, a ∈ A₀ → a ∈ Al := fun a h => Al.algebraMap_mem (⟨a, h⟩ : A₀)
   have hof : ∀ u (hu : u ∈ K) v (hv : v ∈ K), v ≠ 0 → (⟨v, hv⟩ : K) ∈ Al →
       (⟨v * u, K.mul_mem hv hu⟩ : K) ∈ Al → (⟨u, hu⟩ : K) ∈ Al := fun u hu v hv h0 h1 h2 =>

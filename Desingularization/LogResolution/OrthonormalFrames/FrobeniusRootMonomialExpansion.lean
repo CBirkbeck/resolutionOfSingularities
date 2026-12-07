@@ -24,7 +24,7 @@ theorem exists_frobeniusRootHom_eq_sum_mul {d : ℕ} (bas : Fin d → O)
   refine ⟨a', ?_⟩
   have : f = ∑ i, substCoord hO hc (a' i) * bas i := by
     apply Subtype.ext
-    rw [hf, AddSubmonoidClass.coe_finset_sum]
+    rw [hf, AddSubmonoidClass.coe_finsetSum]
     rfl
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -38,7 +38,7 @@ lemma apply_sumMonomialMulPow {q : ℕ} (h : (Fin n → Fin q) → O) (hF : sumM
     ξ ⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ = ∑ K, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => ξ (boundedCoeffsX hO m)) K * ξ (h K) ^ q := by
   have : (⟨sumMonomialMulPow q (fun K => (h K : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)), hF⟩ : O) = ∑ K, (∏ m, boundedCoeffsX hO m ^ (K m : ℕ)) * h K ^ q := by
     apply Subtype.ext
-    simp [sumMonomialMulPow, monomialOfFin, boundedCoeffsX, AddSubmonoidClass.coe_finset_sum, SubmonoidClass.coe_finset_prod]
+    simp [sumMonomialMulPow, monomialOfFin, boundedCoeffsX, AddSubmonoidClass.coe_finsetSum, SubmonoidClass.coe_finsetProd]
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun K _ => ?_
   simp [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval, map_prod]

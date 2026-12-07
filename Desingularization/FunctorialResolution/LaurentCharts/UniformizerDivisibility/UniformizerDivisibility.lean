@@ -88,8 +88,6 @@ private theorem dvdPow_of_mem_radical_of_le {Y Rc : Subalgebra k (_root_.Desingu
       refine ⟨by rw [Subalgebra.smul_def]; exact hm, ?_⟩
       have := Ideal.mul_mem_left _ (⟨c, hYR c.2⟩ : Rc) h2
       convert this using 1
-      apply Subtype.ext
-      simp [Subalgebra.smul_def]
   obtain ⟨h1, h2⟩ := key _ hdiv _ hN
   obtain ⟨M, hM⟩ := h2
   obtain ⟨h, he⟩ := Ideal.mem_span_singleton'.mp hM

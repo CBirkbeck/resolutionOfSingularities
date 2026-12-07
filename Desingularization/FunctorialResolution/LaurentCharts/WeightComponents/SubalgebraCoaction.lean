@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
 import Desingularization.FunctorialResolution.LaurentCharts.FractionFieldEmbedding.MonomialFractionField
 import Desingularization.FunctorialResolution.LaurentCharts.TorusCoaction
@@ -82,7 +83,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
     AddMonoidAlgebra.mapRingHom (Fin r → ℤ) (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.subalgebraToLaurent X fun y hy => (hX y hy).1) (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.subalgebraCoactionFun X hX x) =
       _root_.Desingularization.FunctorialResolution.LaurentCharts.torusCoaction (FractionRing A) r (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.subalgebraToLaurent X (fun y hy => (hX y hy).1) x) := by
   classical
-  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.subalgebraCoactionFun, map_sum]
+  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.subalgebraCoactionFun, RingHom.map_finsetSum]
   refine coeff_injective (Finsupp.ext fun m => ?_)
   rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.coeff_torusCoaction, coeff_sum, Finsupp.finsetSum_apply]
   simp only [mapRingHom_single, coeff_single]
@@ -124,7 +125,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
   have hx : x = ∑ n ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights (x : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r), (⟨_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component n x, (hX x x.2).2 n⟩ : X) :=
     Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; exact (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.sum_component (hX x x.2).1).symm)
   conv_lhs => rw [hx]
-  rw [map_sum]
+  rw [RingHom.map_finsetSum]
   exact Finset.sum_congr rfl fun n _ => _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistSubalgebraHom_of_homogeneous X hX φ χ (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.isHomogeneousOfWeight_component n _)
 
 end

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LocalInvariant.Defs
 import LargeCharacteristic.Mixed.RegularMixed
 
@@ -208,7 +209,7 @@ theorem genericLogInv1PolyCompletion_exists {A : Type u} [CommRing A] (𝔭 : Id
   have hcoeff : ∀ b f, MvPowerSeries.coeff b (θ₀ f) = φ (MvPolynomial.coeff b f) := fun b f => by
     rw [hθ₀, MvPolynomial.coeff_coe, MvPolynomial.coeff_map]
   have hcc : ∀ f : MvPolynomial (Fin a) A, MvPolynomial.constantCoeff f = MvPolynomial.coeff 0 f :=
-    fun f => congrFun MvPolynomial.constantCoeff_eq f
+    MvPolynomial.constantCoeff_eq
   have hle : P ≤ Ideal.comap MvPolynomial.constantCoeff 𝔭 := by
     refine sup_le ?_ ?_
     · rw [Ideal.map_le_iff_le_comap]

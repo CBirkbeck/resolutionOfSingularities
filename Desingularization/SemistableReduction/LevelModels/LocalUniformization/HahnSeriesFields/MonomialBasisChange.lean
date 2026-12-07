@@ -87,7 +87,7 @@ theorem valuation_complementaryVar_lt_one : w D.complementaryVar < 1 := by
   exact D.hπlt
 
 theorem valuation_refinedPi_lt_one : w (algebraMap k Ω D.π') < 1 :=
-  D.hπlt.trans_le (Finset.prod_le_one (fun _ _ => zero_le) fun j _ => (D.hlt j).le)
+  D.hπlt.trans_le (Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => (D.hlt j).le)
 
 theorem laurentMonomial_eq (a : Fin r₀ ⊕ Fin jT → ℤ) :
     Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.laurentMonomial (Sum.elim x T) a = algebraMap k Ω (D.monomialConstant a) * Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.laurentMonomial D.boundaryVar (D.boundaryExponents a) * Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.laurentMonomial D.unitVar (D.unitExponents a) := by

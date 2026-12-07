@@ -110,7 +110,7 @@ theorem isResidueAlgebraic_residueOrZero_of_mem_algCl (C : RationalChart D) (hc 
     mem_algebraicClosure_iff.2 ((isResidueAlgebraic_iff_isAlgebraic C hc _).1 (isResidueAlgebraic_residueOrZero_of_mem_KT C hc (q i) (hqT i) (hq1 i)))
   let Pb : Polynomial A := ∑ i ∈ Finset.range N, Polynomial.C (⟨residueOrZero (q i), hqA i⟩ : A) * X ^ i
   have hPcoeff : Pb.coeff i0 = ⟨residueOrZero (q i0), hqA i0⟩ := by
-    simp only [Pb, finset_sum_coeff, coeff_C_mul_X_pow]
+    simp only [Pb, finsetSum_coeff, coeff_C_mul_X_pow]
     rw [Finset.sum_eq_single i0 (fun b _ hb => if_neg (Ne.symm hb)) (fun h => absurd hi0 h), if_pos rfl]
   have hP0 : Pb ≠ 0 := by
     intro h

@@ -57,7 +57,7 @@ theorem exists_mem_support_norm_eval_le_norm_coeff {e : ℕ} {s' : Fin e → Ω}
   rw [eval_eq']
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun d' hd' => ?_
   rw [norm_mul, norm_prod]
-  calc _ ≤ ‖Φ.coeff d'‖ * 1 := mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun i _ => norm_nonneg _)
+  calc _ ≤ ‖Φ.coeff d'‖ * 1 := mul_le_mul_of_nonneg_left (Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
         fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)) (norm_nonneg _)
     _ ≤ _ := by rw [mul_one]; exact hmax d' hd'
 

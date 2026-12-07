@@ -9,7 +9,7 @@ namespace PullbackIdeal
 open Desingularization.SemistableReduction.TerminalPresentations.Basics.Domination
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : SeparatedModel S vk K)
 
-def idealGermSet (I : S.IdealSheafData) (x : S) : Set K :=
+noncomputable def idealGermSet (I : S.IdealSheafData) (x : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U))
 

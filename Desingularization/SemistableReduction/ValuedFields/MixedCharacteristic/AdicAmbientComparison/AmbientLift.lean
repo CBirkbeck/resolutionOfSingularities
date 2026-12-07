@@ -80,7 +80,7 @@ theorem exists_ambient_lift (hLift : NewtonLifting.lift.{u, u, u, u}) (hc : Posi
         · rw [map_mul]; exact (mul_le_of_le_one_right zero_le (hval₁' y)).trans (hg x)
         · rw [map_mul]; exact (mul_le_of_le_one_left zero_le (g x).2.2).trans (hg y)
       map_add' := fun x y => by
-        rw [← map_add]
+        rw [← RingHom.map_add]
         refine key (x + y) (g x + g y) ?_
         rw [map_add]
         change w (val₁ x + val₁ y - ((g x : Ω) + (g y : Ω))) ≤ _

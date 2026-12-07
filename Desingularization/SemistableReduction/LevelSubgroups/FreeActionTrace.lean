@@ -31,7 +31,7 @@ lemma one_mem_span_residueRingMap_sub_of_isFree {δ : U.AA ≃+* U.AA} (hiso : I
     rw [← map_one (reduction U), reduction_eq_reduction_iff]
     have e2 : ((1 : unitBall U) : P) - ((∑ i, a' i * (unitBallMap U δ hiso (b' i) - b' i) : unitBall U) : P) =
         -(∑ i, (a i : P) * ((δ (b i) : P) - b i) - 1) := by
-      simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
+      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
         OneMemClass.coe_one, coe_unitBallMap, a', b']
       ring
     rw [e2, norm_neg]; exact hlt

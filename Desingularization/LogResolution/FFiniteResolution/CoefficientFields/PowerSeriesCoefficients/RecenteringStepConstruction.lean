@@ -14,6 +14,9 @@ variable (p : ℕ) [Fact p.Prime]
 
 def ThickInvariantsOfAdjoinNearestRoot : Prop :=
   ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
+    letI : Algebra σ.κ (adjoinRootField p σ rc.c) := (adjoinRootField p σ rc.c).toSubalgebra.algebra
+    letI : Algebra σ.κ ↥(adjoinRootField p σ rc.c ⊔ σ.κ⟮σ.U - rc.c⟯) :=
+      (adjoinRootField p σ rc.c ⊔ σ.κ⟮σ.U - rc.c⟯).toSubalgebra.algebra
     RecentreStepData p w σ rc →
     Desingularization.IsRankOneFunctionFieldValuation σ.κ (Desingularization.restrict w (adjoinRootField p σ rc.c)) ∧ ThickLocalUniformization.IsThick p (Desingularization.restrict w (adjoinRootField p σ rc.c)) ∧
     Algebra.trdeg σ.κ (adjoinRootField p σ rc.c) = n ∧ ThickLocalUniformization.InValuationClosure w (adjoinRootField p σ rc.c : Set Ω) K₀ ∧

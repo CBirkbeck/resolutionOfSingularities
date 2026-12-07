@@ -53,7 +53,7 @@ lemma coeff_residueAction (hD : IsLiftOfGaAction K' C D) (yb : unitBall C ⧸ op
     (residueAction hD yb).coeff m = residueActionCoeff hD m yb := by
   classical
   rw [residueAction, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

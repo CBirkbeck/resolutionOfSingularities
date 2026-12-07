@@ -122,9 +122,9 @@ theorem psiLeLowPart_psiGeHighPart_over_Wst_centres_eq : ∀ (k K : Type u) [Fie
   have ht := tube_psiLeLowPart_psiGeHighPart_eq k K D X W β hX hF E
   have hi := gluedModel_dominates_sides k K D X W β hX hF E
   obtain ⟨o0, e0⟩ := over_blowup_and_centre_eq_of_principal hW hJst.1 E.side.secondBlowupOpenInModel.1.1
-    (fun R hR => E.side.secondBlowupOpenInModel.2.1.1 hR.1) (principal_pull_Jst_on_psiLeLowPart hX hF E)
+    (by intro R hR; exact E.side.secondBlowupOpenInModel.2.1.1 hR.1) (principal_pull_Jst_on_psiLeLowPart hX hF E)
   obtain ⟨o1, e1⟩ := over_blowup_and_centre_eq_of_principal hW hJst.1 E.mirrorSide.secondBlowupOpenInModel.1.1
-    (fun R hR => E.mirrorSide.secondBlowupOpenInModel.2.1.1 hR.1) (principal_pull_Jst_on_psiGeHighPart hX hF E)
+    (by intro R hR; exact E.mirrorSide.secondBlowupOpenInModel.2.1.1 hR.1) (principal_pull_Jst_on_psiGeHighPart hX hF E)
   refine ⟨⟨o0, fun w hw R hR R' hR' hc hc' => e0 w.pt R R' hR hR' hc hc' ?_⟩,
     ⟨o1, fun w hw R hR R' hR' hc hc' => e1 w.pt R R' hR hR' hc hc' ?_⟩⟩
   · have hw' := hw

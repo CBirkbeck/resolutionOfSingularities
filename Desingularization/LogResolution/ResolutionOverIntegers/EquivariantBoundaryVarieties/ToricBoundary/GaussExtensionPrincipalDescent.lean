@@ -54,7 +54,7 @@ theorem exists_eq_C_mul_reduction_ne_zero_of_mul_eq_C_mul (R : Subalgebra k K) [
       exact ((mul_eq_zero.1 e).resolve_left ha0).symm
   refine ⟨a.coeff α0, a', fun h0 => ?_, ?_⟩
   · have e := congrArg (fun P => P.coeff α0) h0
-    simp only [reduction, coeff_map, hcoef, hq1, map_one, coeff_zero] at e
+    simp only [reduction, coeff_map, hcoef, hq1, map_one, MvPolynomial.coeff_zero_apply] at e
     exact one_ne_zero e
   · ext α
     rw [coeff_C_mul, hcoef, key]

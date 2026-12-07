@@ -49,8 +49,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hm₁U := himp hTr
   have hdown : ∀ a : XT.KT j, algebraMap (XT.KT j) (XT.KT (j + 1)) a ∈ w'.R → a ∈ w''.R := by
     intro a ha; rw [hres.1]; exact ha
-  have hAw : A ≤ w''.R := fun a ha => hdown a (algebraMap_mem_of_mem_spec_normalization (S := {algebraMap (XT.KT j) (XT.KT (j + 1)) (m₂ / m₁) *
-    XT.T j ^ S.radiusExponent, (algebraMap (XT.KT j) (XT.KT (j + 1)) (m₂ / m₁) * XT.T j ^ S.radiusExponent)⁻¹}) rfl hspec ha)
+  have hAw : A ≤ w''.R := fun a ha => hdown a (algebraMap_mem_of_mem_spec_normalization (S := {(algebraMap (XT.KT j) (XT.KT (j + 1)) (m₂ / m₁) *
+    XT.T j ^ S.radiusExponent), (algebraMap (XT.KT j) (XT.KT (j + 1)) (m₂ / m₁) * XT.T j ^ S.radiusExponent)⁻¹}) rfl hspec ha)
   have h12 : m₁ / m₂ ∈ w''.R := hdown _ (by rw [map_div₀, div_eq_mul_inv]; exact mul_mem hm₁U.1 hm₂U.2.2)
   have h21 : m₂ / m₁ ∈ w''.R := hdown _ (by rw [map_div₀, div_eq_mul_inv]; exact mul_mem hm₂U.1 hm₁U.2.2)
   have hψ : ∀ P : (w''.R)[X], evalAtT w'' (XT.T j) P ∈ w'.R := by

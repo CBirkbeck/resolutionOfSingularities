@@ -106,7 +106,7 @@ theorem exists_pow_smul_mem_tangent_of_etale_offZ [IsAlgClosed k] [CharZero k] [
         ∑ i, (⟨h ^ (∑ j, Mi j) * o i, hoC i⟩ : C) • δi i := by
       apply Derivation.ext; intro c; apply Subtype.ext
       rw [derivation_finsetSum_apply_subalgebra]
-      simp only [Derivation.smul_apply, smul_eq_mul, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul,
+      simp only [Derivation.smul_apply, smul_eq_mul, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul,
         SubmonoidClass.coe_pow]
       rw [← hδagree c, hδeq, InvariantIdeals.derivation_finsetSum_apply]
       simp only [Derivation.smul_apply, smul_eq_mul, Finset.mul_sum]

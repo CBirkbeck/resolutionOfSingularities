@@ -119,8 +119,10 @@ theorem abs_root_eq_of_residue_degree [Finite (M ≃ₐ[K] M)] {p : ℕ} (hp : p
   have hin : ∀ σ : M ≃ₐ[K] M, σ ∈ T → σ θ = θ := by
     intro σ hσ
     rw [hσθ, hθ]
-    congr 1
-    exact Fintype.prod_equiv (Equiv.mulLeft (⟨σ, hσ⟩ : T)) _ _ fun τ => rfl
+    apply congrArg (fun P : M[X] => P.coeff (t - q))
+    exact Fintype.prod_equiv (Equiv.mulLeft (⟨σ, hσ⟩ : T))
+      (fun τ : T => X - C (σ ((τ : M ≃ₐ[K] M) x)))
+      (fun τ : T => X - C ((τ : M ≃ₐ[K] M) x)) fun τ => rfl
   have hout : ∀ σ : M ≃ₐ[K] M, σ ∉ T → v (σ θ - θ) = 1 := by
     intro σ hσ
     have h1 : v (σ x - x) = 1 := by

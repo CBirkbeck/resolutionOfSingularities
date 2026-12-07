@@ -49,7 +49,7 @@ theorem exists_norm_eq_one_norm_sub_eq_one [IsAlgClosed Ω] (S : Finset Ω) (hS 
     have hlt : ‖c - s‖ < 1 := lt_of_le_of_ne (hle s hs) hne
     rw [← Finset.mul_prod_erase T _ hs] at hprod
     have h2 : ∏ x ∈ T.erase s, ‖c - x‖ ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun x hx => hle x (Finset.mem_of_mem_erase hx))
     have : ‖c - s‖ * ∏ x ∈ T.erase s, ‖c - x‖ < 1 :=
       mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
     exact absurd hprod this.ne

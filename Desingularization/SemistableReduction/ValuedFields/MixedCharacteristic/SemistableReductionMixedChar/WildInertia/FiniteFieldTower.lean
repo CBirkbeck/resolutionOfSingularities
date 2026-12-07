@@ -105,6 +105,8 @@ theorem tower_finite [CharZero k] [IsAlgClosed Ω] {p : ℕ} (hUS : ExistsSimple
 
 theorem of_tower [CharZero k] [IsAlgClosed Ω] (hHS : ExistsSimpleGeneratorOfHenselization (k := k) w) (hFiniteFieldTower : IsFiniteFieldTower (k := k) w)
     (hB : HenselizationUniversalProperty k Ω w) (hIso : HenselizationHasIsomorphicValueGroup k Ω w) (L : IntermediateField k Ω) : towerUnion w L := by
+  letI : Algebra L Ω := L.toAlgebra
+  letI : Module.IsTorsionFree L Ω := DivisionSemiring.to_moduleIsTorsionFree
   obtain ⟨E, hE⟩ := (hB L).1
   have hLE : L ≤ E := fun x hx => by rw [← SetLike.mem_coe, hE]; exact (hB L).2.1 hx
   have hEa : E ≤ algClosure L := fun x hx => by

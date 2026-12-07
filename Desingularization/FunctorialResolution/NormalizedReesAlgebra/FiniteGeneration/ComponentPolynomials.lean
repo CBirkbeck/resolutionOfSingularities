@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.FiniteNormalization.FinitenessOverFiniteType
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FiniteGenerationOfNormalBirees
@@ -157,9 +158,9 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   constructor
   · intro h m
     have := congrArg (MvPolynomial.coeff m) h
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
     exact (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.algebraMap_componentFractionField_eq_zero_iff P _).1 this
-  · intro h; ext m; rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]; exact (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.algebraMap_componentFractionField_eq_zero_iff P _).2 (h m)
+  · intro h; ext m; rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]; exact (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.algebraMap_componentFractionField_eq_zero_iff P _).2 (h m)
 
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.exists_annihilator_not_mem_minimalPrime [IsReduced A] [Finite (minimalPrimes A)] (P : minimalPrimes A) :
     ∃ t : A, t ∉ (P : Ideal A) ∧ ∀ a ∈ (P : Ideal A), t * a = 0 := by
@@ -201,7 +202,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   refine isUnit_iff_ne_zero.2 fun h => ?_
   obtain ⟨t, htP, ht⟩ := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.exists_annihilator_not_mem_minimalPrime P
   have h0 : MvPolynomial.C t * (s : MvPolynomial (Fin r) A) = 0 := by
-    ext m; rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero]; exact ht _ ((_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.componentPolynomialMap_eq_zero_iff P _).1 h m)
+    ext m; rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply]; exact ht _ ((_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.componentPolynomialMap_eq_zero_iff P _).1 h m)
   have h1 : MvPolynomial.C t = (0 : MvPolynomial (Fin r) A) := (mem_nonZeroDivisors_iff_right.1 s.2) _ h0
   rw [MvPolynomial.C_eq_zero] at h1
   exact htP (h1 ▸ Submodule.zero_mem _)
@@ -221,7 +222,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   obtain ⟨⟨f, s⟩, hs⟩ := IsLocalization.surj (MvPolynomial (Fin r) A)⁰ x
   have hf : f = 0 := by
     ext m
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     have hmem : f.coeff m ∈ sInf (⊥ : Ideal A).minimalPrimes := by
       refine Ideal.mem_sInf.2 fun P hP => ?_
       have := congrArg (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.toComponentRationalFunctions ⟨P, hP⟩ r) hs

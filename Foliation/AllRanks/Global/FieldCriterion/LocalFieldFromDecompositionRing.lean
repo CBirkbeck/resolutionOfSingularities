@@ -70,7 +70,7 @@ theorem exists_const_sub_mem_nonUnits_of_isClosedPointIn [IsAlgClosed k] {K : In
     (Ideal.Quotient.mk m ⟨b, hb⟩)
   refine ⟨c, ?_⟩
   have hmem : (⟨b, hb⟩ : A₀) - algebraMap k A₀ c ∈ m := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, ← hc, Ideal.Quotient.mk_algebraMap, sub_self]
+    rw [← Ideal.Quotient.eq_zero_iff_mem, RingHom.map_sub, ← hc, Ideal.Quotient.mk_algebraMap, sub_self]
   have h1 : (1 : A₀) ∉ m := fun h => hm.ne_top ((Ideal.eq_top_iff_one m).2 h)
   have := div_mem_nonUnits_localizationAt' hm.isPrime hmem h1
   simpa using this

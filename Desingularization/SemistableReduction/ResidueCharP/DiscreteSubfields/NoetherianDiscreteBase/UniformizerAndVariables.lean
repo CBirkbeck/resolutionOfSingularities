@@ -66,7 +66,7 @@ theorem trdeg_eq_of_quasiFiniteAt_of_height_le (O B A F K : Type u) [CommRing O]
 section
 variable {O A : Type*} [CommRing O] [CommRing A] [Algebra O A] {d h : ℕ}
 
-def uniformizerAndVariables (d h : ℕ) (ϖ : O) : Set (MvPolynomial (Fin d ⊕ Fin h) O) :=
+noncomputable def uniformizerAndVariables (d h : ℕ) (ϖ : O) : Set (MvPolynomial (Fin d ⊕ Fin h) O) :=
   insert (C ϖ) (Set.range fun i : Fin h => X (Sum.inr i))
 
 theorem sub_aeval_inl_zero_mem_span (ϖ : O) (P : MvPolynomial (Fin d ⊕ Fin h) O) :

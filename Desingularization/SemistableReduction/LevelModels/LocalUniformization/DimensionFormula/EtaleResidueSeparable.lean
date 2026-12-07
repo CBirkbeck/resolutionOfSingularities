@@ -39,6 +39,7 @@ theorem exists_common_denominator_coeff {κ : Type*} [Field κ] (M : Subring κ)
 section
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K]
 
+set_option maxHeartbeats 600000 in
 theorem exists_separable_polynomial_residueField_of_isEtaleInclusion (hB : SpecLocalizationProperties vk) {P A R : Subalgebra vk.integer K} (hPA : P ≤ A) (hAR : A ≤ R)
     (hEt : IsEtaleInclusion P A hPA) (hA : IsAffineChart A) (hR : R ∈ spec A) [IsLocalRing R]
     (T : Subfield (ResidueField R))

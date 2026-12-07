@@ -60,7 +60,7 @@ lemma identityComponent_mono (h : H ≤ K) : identityComponent Γ M H ≤ identi
   sSup_le_sSup fun _ h' => ⟨h'.1, h'.2.trans h⟩
 
 theorem isConnectedSubgroup_identityComponent (hG : IsHomogeneousMatroidAction Γ M) (hF : HasBoundedSupport Γ M G n) (S : Subgroup G) :
-    IsConnectedSubgroup Γ M (identityComponent Γ M S) := (connectedSubgroupSupClosed κ Γ M hG G n hF _ fun _ h => h.1).1
+    IsConnectedSubgroup Γ M (identityComponent Γ M S) := (connectedSubgroupSupClosed κ Γ M hG G n hF _ fun H (h : H ∈ {H : Subgroup G | IsConnectedSubgroup Γ M H ∧ H ≤ S}) => h.1).1
 
 lemma connectedSubgroup_le_of_stable (hK : ∀ σ ∈ fixingSubgroup Γ B, ∀ x ∈ K, σ • x ∈ K) {g : G} (hg : g ∈ K) :
     connectedSubgroup Γ B g ≤ K := by

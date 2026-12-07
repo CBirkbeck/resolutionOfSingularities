@@ -24,7 +24,7 @@ theorem extendedResidueMap_unique {ξ : Subalgebra L.valuation.integer L.FormFie
       rw [e, h.const, h'.const]
     | add x y hx hy e1 e2 =>
       have e : (⟨x + y, baseChangeSubalgebra_le_baseChangePoint L ξ ((L.baseChangeSubalgebra ξ).add_mem hx hy)⟩ : L.baseChangePoint ξ) = ⟨x, baseChangeSubalgebra_le_baseChangePoint L ξ hx⟩ + ⟨y, baseChangeSubalgebra_le_baseChangePoint L ξ hy⟩ := rfl
-      rw [e, map_add, map_add, e1, e2]
+      rw [e, RingHom.map_add, RingHom.map_add, e1, e2]
     | mul x y hx hy e1 e2 =>
       have e : (⟨x * y, baseChangeSubalgebra_le_baseChangePoint L ξ ((L.baseChangeSubalgebra ξ).mul_mem hx hy)⟩ : L.baseChangePoint ξ) = ⟨x, baseChangeSubalgebra_le_baseChangePoint L ξ hx⟩ * ⟨y, baseChangeSubalgebra_le_baseChangePoint L ξ hy⟩ := rfl
       rw [e, map_mul, map_mul, e1, e2]
@@ -54,7 +54,7 @@ theorem extendedResidueMap_unique {ξ : Subalgebra L.valuation.integer L.FormFie
     have hx1 : x ∈ L.baseChangePoint ξ := hx
     have hy1 : y ∈ L.baseChangePoint ξ := hy
     have e : (⟨x + y, hx0⟩ : L.baseChangePoint ξ) = ⟨x, hx1⟩ + ⟨y, hy1⟩ := rfl
-    rw [e, map_add, map_add, e1 hx1, e2 hy1]
+    rw [e, RingHom.map_add, RingHom.map_add, e1 hx1, e2 hy1]
   | mul x y hx hy e1 e2 =>
     intro hx0
     have hx1 : x ∈ L.baseChangePoint ξ := hx
@@ -77,7 +77,7 @@ theorem exists_residueMap_mem_of_dominates (hBo : Desingularization.SemistableRe
     have hsm : L.incl s ∈ L.baseChangePoint ξ := hup (Algebra.subset_adjoin ⟨s, hs, rfl⟩)
     refine ⟨s, hs, hup hb, ?_, e⟩
     calc ρo ⟨b, hup hb⟩ = ρo (toBaseChangePoint L ξ ⟨s, hSξ hs⟩) + ρo ⟨b - L.incl s, (L.baseChangePoint ξ).sub_mem (hup hb) hsm⟩ := by
-          rw [← map_add]
+          rw [← RingHom.map_add]
           congr 1
           exact Subtype.ext (by show b = L.incl s + (b - L.incl s); ring)
       _ = ρ ⟨s, hSξ hs⟩ := by
@@ -145,7 +145,7 @@ theorem exists_residueMap_mem_of_dominates (hBo : Desingularization.SemistableRe
     obtain ⟨hy', e2⟩ := h2
     refine ⟨(L.baseChangePoint ξ).add_mem hx' hy', ?_⟩
     have : (⟨x + y, (L.baseChangePoint ξ).add_mem hx' hy'⟩ : L.baseChangePoint ξ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ := rfl
-    rw [this, map_add]
+    rw [this, RingHom.map_add]
     exact R'.add_mem e1 e2
   | mul x y hx hy h1 h2 =>
     obtain ⟨hx', e1⟩ := h1

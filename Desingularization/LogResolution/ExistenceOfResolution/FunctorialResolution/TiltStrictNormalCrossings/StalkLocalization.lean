@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltStrictNormalCrossings.comap_map_algebraMap_stalk {y y' : PrimeSpectrum A} (hle : y'.asIdeal ≤ y.asIdeal) :
     (y'.asIdeal.map (algebraMap A ((Spec (CommRingCat.of A)).presheaf.stalk y))).comap
       (algebraMap A ((Spec (CommRingCat.of A)).presheaf.stalk y)) = y'.asIdeal :=
-  IsLocalization.comap_map_of_isPrime_disjoint y.asIdeal.primeCompl _ y'.2
+  IsLocalization.under_map_of_isPrime_disjoint y.asIdeal.primeCompl _ y'.2
     (Set.disjoint_left.2 fun a ha ha' => ha (hle ha'))
 
 end

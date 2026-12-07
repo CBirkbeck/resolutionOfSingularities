@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.TiltNormComparison
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.FrobeniusLiftSetting.StrictLogChart
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularDescent.PBasisPairAdicCompletion
@@ -71,7 +72,7 @@ theorem ker_map_mk_span_natCast_eq_span : RingHom.ker (MvPolynomial.map (σ := F
       MvPolynomial.C_dvd_iff_dvd_coeff]
     intro e
     have := congrArg (MvPolynomial.coeff e) h1
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem,
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem,
       Ideal.mem_span_singleton] at this
     exact this
   · intro h

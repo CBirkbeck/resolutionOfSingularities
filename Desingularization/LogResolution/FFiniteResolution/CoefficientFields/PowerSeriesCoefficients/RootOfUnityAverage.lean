@@ -68,7 +68,7 @@ theorem exists_rootOfUnityAverage_sub_partialSum_lt {N k : ℕ} {ζ : Ω} (hN : 
   refine ⟨(Finset.range N).sup n, fun M hM => ?_⟩
   rw [rootOfUnityAverage_sub]
   refine valuation_rootOfUnityAverage_lt w hN hζ hε fun t ht => ?_
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   exact hn t M ((Finset.le_sup (f := n) (Finset.mem_range.2 ht)).trans hM)
 
 theorem valuation_eval_le_one (H : Subring Ω) (hH : ∀ x ∈ H, w x ≤ 1) {P : Polynomial Ω} (hP : P ∈ Polynomial.lifts H.subtype)
@@ -156,7 +156,7 @@ theorem mem_of_valuationHasSum_eq_mul_eval_monic (p : ℕ) [Fact p.Prime] [CharP
 theorem monic_sum_mul_X_pow_sub_C_pow (q K : ℕ) (Pk : ℕ → Polynomial Ω) (a : Ω) (hq : 0 < q) (hd : ∀ k, (Pk k).natDegree < q)
     (hm : (Pk K).Monic) : (∑ k ∈ Finset.range (K + 1), Pk k * (X ^ q - C a) ^ k).Monic := by
   have hG : (X ^ q - C a : Polynomial Ω).Monic := monic_X_pow_sub_C a hq.ne'
-  have hGd : (X ^ q - C a : Polynomial Ω).natDegree = q := natDegree_X_pow_sub_C
+  have hGd : (X ^ q - C a : Polynomial Ω).natDegree = q := natDegree_X_pow_sub_C _
   rw [Finset.sum_range_succ]
   refine (hm.mul (hG.pow K)).add_of_right ?_
   rw [degree_eq_natDegree (hm.mul (hG.pow K)).ne_zero, hm.natDegree_mul (hG.pow K), hG.natDegree_pow, hGd]
@@ -215,6 +215,6 @@ theorem monomialFactorMemCompletion : CoeffBoundedSeries.MonomialFactorMemComple
     exact Subsemiring.add_mem _ (X_pow_mem_lifts _ _) hneg
   · obtain ⟨s, h1, h2⟩ := hsum z hz
     refine ⟨s, h1, ?_⟩
-    simpa only [eval_mul, eval_C, eval_pow, eval_add, eval_X, eval_finset_sum, eval_sub] using h2
+    simpa only [eval_mul, eval_C, eval_pow, eval_add, eval_X, eval_finsetSum, eval_sub] using h2
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.RootOfUnityAverage

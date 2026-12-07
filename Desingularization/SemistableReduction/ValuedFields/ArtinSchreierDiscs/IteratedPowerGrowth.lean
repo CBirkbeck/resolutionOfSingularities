@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.ValuationFiberCriteria
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.SemilinearPowerSpan
 open scoped NNReal
@@ -23,7 +24,7 @@ lemma coeff_pow_pow [DecidableEq σ] (F : MvPowerSeries σ R) (N : ℕ) (I : σ 
     (hI : ¬ ∀ m, p ^ N ∣ I m) : coeff I (F ^ p ^ N) = 0 := by
   have h1 : coeff I (F ^ p ^ N) = MvPolynomial.coeff I (trunc' R I (F ^ p ^ N)) := by
     rw [coeff_trunc', if_pos le_rfl]
-  rw [h1, ← trunc'_trunc'_pow (Nat.one_le_pow _ _ hp.out.pos), coeff_trunc', if_pos le_rfl]
+  rw [h1, ← trunc'_trunc'_pow (n := I) (k := p ^ N) F, coeff_trunc', if_pos le_rfl]
   rw [← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
   exact mvPolynomial_coeff_pow_pow (p := p) (trunc' R I F) N I hI
 end

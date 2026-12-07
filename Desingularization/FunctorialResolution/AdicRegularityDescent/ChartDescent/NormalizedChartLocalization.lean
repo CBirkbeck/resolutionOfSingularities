@@ -33,7 +33,7 @@ private theorem normalizedChartPolynomialEval_map_aux (p : MvPolynomial σZ k) :
     show extendedChartMap c σZ s j (algebraMap A₁ (Localization.Away j) (algebraMap k A₁ a)) = _
     rw [extendedChartMap_algebraMap]
     rfl
-  | add p q hp hq => simp only [map_add, hp, hq]
+  | add p q hp hq => simp only [RingHom.map_add, hp, hq]
   | mul_X p z hp =>
     have hX : normalizedChartPolynomialEval c σZ s J j (X z) =
         algebraMap (AwayMvPolynomial k (MvPolynomial (Fin c) A₁) σZ s) (ExtendedNormalizedChart c σZ s J j)

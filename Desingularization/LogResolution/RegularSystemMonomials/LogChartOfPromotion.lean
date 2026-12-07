@@ -75,9 +75,10 @@ lemma promotedMonoid_fg {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG)
       · rw [AddSubmonoid.closure_le, Set.singleton_subset_iff]
         exact single_last_mem_promotedMonoid Q
   rw [heq]
-  obtain ⟨S, hS⟩ := AddSubmonoid.FG.map hQ (promoteExponent r)
-  refine ⟨S ∪ {(Pi.single (Fin.last r) 1 : Fin (r + 1) → ℤ)}, ?_⟩
-  rw [Finset.coe_union, AddSubmonoid.closure_union, hS, Finset.coe_singleton]
+  obtain ⟨S, hS, hfin⟩ := (AddSubmonoid.fg_iff _).1 (AddSubmonoid.FG.map hQ (promoteExponent r))
+  refine (AddSubmonoid.fg_iff _).2 ⟨S ∪ {(Pi.single (Fin.last r) 1 : Fin (r + 1) → ℤ)}, ?_,
+    hfin.union (Set.finite_singleton _)⟩
+  rw [AddSubmonoid.closure_union, hS]
 
 lemma promotedMonoid_saturated {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (hs : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q → a ∈ Q) :
     ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Desingularization.LogResolution.RegularSystemMonomials.promotedMonoid Q → a ∈ Desingularization.LogResolution.RegularSystemMonomials.promotedMonoid Q := by

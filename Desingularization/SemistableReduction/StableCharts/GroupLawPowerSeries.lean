@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.SeriesExtension
 open IntermediateField
 open scoped NNReal

@@ -50,13 +50,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.affineSpaceProdNode.coord p R 0 * _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.affineSpaceProdNode.coord p R 1 = ((p : ℕ) : Γ(_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.affineSpaceProdNode.{u} p R, ⊤)) := by
   unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.affineSpaceProdNode.coord
   rw [← map_mul, ← map_mul]
-  have h : Ideal.Quotient.mk (Ideal.span {MvPolynomial.X (Sum.inr 0) * MvPolynomial.X (Sum.inr 1) -
-      MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)}) (MvPolynomial.X (Sum.inr (0 : Fin 2)) *
+  have h : Ideal.Quotient.mk (Ideal.span {(MvPolynomial.X (Sum.inr 0) * MvPolynomial.X (Sum.inr 1) -
+      MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p))}) (MvPolynomial.X (Sum.inr (0 : Fin 2)) *
         MvPolynomial.X (Sum.inr (1 : Fin 2)) : MvPolynomial (Fin R ⊕ Fin 2) (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)) =
       Ideal.Quotient.mk _ (MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)) := by
     rw [Ideal.Quotient.eq]; exact Ideal.subset_span rfl
-  have h2 : Ideal.Quotient.mk (Ideal.span {MvPolynomial.X (Sum.inr 0) * MvPolynomial.X (Sum.inr 1) -
-      MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)}) (MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) :
+  have h2 : Ideal.Quotient.mk (Ideal.span {(MvPolynomial.X (Sum.inr 0) * MvPolynomial.X (Sum.inr 1) -
+      MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p))}) (MvPolynomial.C ((p : ℕ) : _root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) :
         MvPolynomial (Fin R ⊕ Fin 2) (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)) = ((p : ℕ) : _) := by
     rw [← map_natCast (Ideal.Quotient.mk _) p]
     congr 1

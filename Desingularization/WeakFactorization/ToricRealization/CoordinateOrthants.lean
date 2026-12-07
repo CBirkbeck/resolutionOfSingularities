@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.RegularSchemesAndFans
 import Desingularization.CommutativeAlgebra.FarkasWeylDefs
 import Desingularization.StatementDefinitionsSupplement
@@ -422,7 +423,7 @@ private theorem exists_good_time (Δ : RegularFan m) (S : Finset (Fin m)) :
   choose! H hH0 hHfin using key
   have hfin : (⋃ ρ ∈ {ρ | ρ ∈ Δ.cones ∧ rationalCone ρ ⊆ coordOrthant S ∧ ρ.card < S.card},
       {t : ℕ | H ρ (momentCurve S t) = 0}).Finite :=
-    Set.Finite.biUnion (Δ.cones.finite_toSet.subset (fun ρ hρ => hρ.1)) (fun ρ hρ => hHfin ρ hρ)
+    Set.Finite.biUnion (Δ.cones.finite_toSet.subset (t := {ρ | ρ ∈ Δ.cones ∧ rationalCone ρ ⊆ coordOrthant S ∧ ρ.card < S.card}) (by intro ρ hρ; exact hρ.1)) (fun ρ hρ => hHfin ρ hρ)
   obtain ⟨t, ht⟩ := hfin.infinite_compl.nonempty
   refine ⟨t, fun ρ hρ hρS hlt => ⟨H ρ, hH0 ρ ⟨hρ, hρS, hlt⟩, fun h0 => ht ?_⟩⟩
   exact Set.mem_biUnion (show ρ ∈ {ρ | ρ ∈ Δ.cones ∧ rationalCone ρ ⊆ coordOrthant S ∧ ρ.card < S.card}

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.CentreLemma
 import LargeCharacteristic.Foundations.PBasisLifting
 import LargeCharacteristic.LimitLemma.TauGauss
@@ -148,7 +149,7 @@ private theorem insepStep_coeff_pderiv {σ k : Type*} [Field k] [DecidableEq σ]
           · subst hj; simp; omega
           · simp [Ne.symm hj]
       · rw [if_neg h2]
-  | add f g hf hg => rw [map_add, MvPolynomial.coeff_add, hf, hg, MvPolynomial.coeff_add, add_mul]
+  | add f g hf hg => rw [map_add, MvPolynomial.coeff_add_apply, hf, hg, MvPolynomial.coeff_add_apply, add_mul]
 
 private theorem insepStep_dvd_of_pderiv {σ k : Type*} [Field k] {p : ℕ} [CharP k p] [DecidableEq σ]
     (F : MvPolynomial σ k) (hF : ∀ i, MvPolynomial.pderiv i F = 0) :
@@ -162,7 +163,7 @@ private theorem insepStep_dvd_of_pderiv {σ k : Type*} [Field k] {p : ℕ} [Char
     by_cases hj : j = i
     · subst hj; simp; omega
     · simp [Ne.symm hj]
-  rw [hF i, hs', MvPolynomial.coeff_zero] at h1
+  rw [hF i, hs', MvPolynomial.coeff_zero_apply] at h1
   have h2 : ((((s - Finsupp.single i 1 : σ →₀ ℕ)) i : ℕ) : k) + 1 = ((s i : ℕ) : k) := by
     have : (s - Finsupp.single i 1 : σ →₀ ℕ) i + 1 = s i := by simp; omega
     rw [← this]
@@ -313,7 +314,7 @@ theorem inseparable_exists_tauDerivation {k : Type u} [Field k] {p : ℕ} [Fact 
     have h' := (mul_eq_zero.1 (MvPolynomial.coe_injective (Fin m) k
       (by rw [MvPolynomial.coe_zero]; exact h))).resolve_right hB1
     have h'' := congrArg (MvPolynomial.coeff s) h'
-    rw [insepStep_coeff_coeffMap, MvPolynomial.coeff_zero] at h''
+    rw [insepStep_coeff_coeffMap, MvPolynomial.coeff_zero_apply] at h''
     exact h''
   have hroot : ∀ s, ∃ y : k, y ^ p = MvPolynomial.coeff s F := fun s =>
     insepStep_pow_of_derivation (Subtype.val : B → k) hB Dv hDb hDp _ (hcoef s)

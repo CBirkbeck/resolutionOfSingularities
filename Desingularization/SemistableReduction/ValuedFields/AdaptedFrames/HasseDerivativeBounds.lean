@@ -17,7 +17,7 @@ lemma hasBoundedCoeffs_hasseDeriv {σ : Type} [Fintype σ] {Q : Type u} [NormedF
   rw [norm_mul]
   have hprod : ‖∏ s, ((J s + I s).choose (I s) : Q)‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       fun s _ => IsUltrametricDist.norm_natCast_le_one Q _
   exact (mul_le_of_le_one_left (norm_nonneg _) hprod).trans (hC _)
 

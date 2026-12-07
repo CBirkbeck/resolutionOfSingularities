@@ -65,7 +65,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.SpanProducts
   have hsum : ∀ z : s, ((z : O) : K) = ∑ a, t z a := by
     intro z
     have h := congrArg (fun v : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r => v.coeff 0) (hFe z)
-    simp only [coeff_single, Finsupp.single_eq_same, coeff_sum, Finsupp.coe_finset_sum, Finset.sum_apply] at h
+    simp only [coeff_single, Finsupp.single_eq_same, coeff_sum, Finsupp.coe_finsetSum, Finset.sum_apply] at h
     rw [h]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [(hca a).2, coeff_single_mul_apply, add_zero]

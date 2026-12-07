@@ -20,7 +20,7 @@ theorem norm_eval_monomial_le {e : ℕ} {x : Fin e → Ω} (hx : ∀ i, ‖x i�
   rw [eval_monomial, norm_mul]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_
   rw [Finsupp.prod, norm_prod]
-  refine Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => ?_
+  refine Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hx i)
 

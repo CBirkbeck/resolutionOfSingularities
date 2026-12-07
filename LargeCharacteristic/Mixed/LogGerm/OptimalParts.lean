@@ -2712,7 +2712,7 @@ private theorem logPartsNp4_transport {N : ℕ} {nY : Fin a → ℕ} {nE : Fin s
           MvPolynomial.map_X, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, logPartsNp4Sub,
           MvPolynomial.aeval_X]
         rcases v with j | j
-        · simp only [Sum.elim_inl, map_add]
+        · simp only [Sum.elim_inl, RingHom.map_add]
           simp only [logConeMap, MvPolynomial.eval₂Hom_X'] at hGl ⊢
           exact hGl j
         · simp only [Sum.elim_inr]

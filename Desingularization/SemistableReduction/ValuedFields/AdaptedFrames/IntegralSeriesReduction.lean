@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.RestrictedSeriesEvaluation
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition
 
@@ -42,7 +43,7 @@ lemma isIntegral_iff_supNorm_le_one {f : MvPowerSeries (Fin m) P} (hf : IsBounde
 lemma seriesReduction_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted f) (hg : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted g) (hf1 : IsIntegralElement f)
     (hg1 : IsIntegralElement g) : reducedSeries (f + g) = reducedSeries f + reducedSeries g := by
   ext I
-  rw [MvPolynomial.coeff_add, coeff_seriesReduction (isRestricted_add hf hg), coeff_seriesReduction hf, coeff_seriesReduction hg, map_add,
+  rw [MvPolynomial.coeff_add_apply, coeff_seriesReduction (isRestricted_add hf hg), coeff_seriesReduction hf, coeff_seriesReduction hg, map_add,
     reduction_add (hf1 I) (hg1 I)]
 
 lemma seriesReduction_smul {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsRestricted f) (hf1 : IsIntegralElement f) :
@@ -99,9 +100,9 @@ lemma seriesReduction_eq_zero_iff {f : MvPowerSeries (Fin m) P} (hf : Desingular
   constructor
   · intro h I
     have := coeff_seriesReduction hf I
-    rw [h, MvPolynomial.coeff_zero, eq_comm, reduction_eq_zero_iff (hf1 I)] at this
+    rw [h, MvPolynomial.coeff_zero_apply, eq_comm, reduction_eq_zero_iff (hf1 I)] at this
     exact this
-  · intro h; ext I; rw [coeff_seriesReduction hf, MvPolynomial.coeff_zero]; exact reduction_eq_zero_of_norm_lt (h I)
+  · intro h; ext I; rw [coeff_seriesReduction hf, MvPolynomial.coeff_zero_apply]; exact reduction_eq_zero_of_norm_lt (h I)
 
 lemma reduction_monomial {a : Fin m → P} (ha : ∀ l, ‖a l‖ ≤ 1) (I : Fin m →₀ ℕ) :
     residueElement (Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial a I) = ∏ l, residueElement (a l) ^ I l := by

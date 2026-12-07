@@ -35,7 +35,7 @@ theorem pointSection_apply (s : Finset N) (p : (fiberFamily C s ⊗[C] N' → �
   rw [inclusions_injective s h.choose_spec]
 
 variable (C N') in
-def zeroLocusFamily (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
+noncomputable def zeroLocusFamily (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
   fiberMorphism C N' s '' (specPair C (fiberFamily C s) N' ×ˢ Set.univ)
 
 theorem isConnected_approxSets (s : Finset N) (h : _root_.IsConnected (specPair C (fiberFamily C s) N')) :

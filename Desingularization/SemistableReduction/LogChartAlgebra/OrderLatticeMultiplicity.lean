@@ -6,7 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-def orderLattice (π : Desingularization.LogRegularModels.IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
+noncomputable def orderLattice (π : Desingularization.LogRegularModels.IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
   AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
 
 theorem monomialLattice_eq_orderLattice (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) : monomialLattice V π R = orderLattice π (components V π R) (Desingularization.LogRegularModels.monomials π R) := rfl

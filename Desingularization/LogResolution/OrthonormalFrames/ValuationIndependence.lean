@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PDegreeTranscendenceDegree
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFieldRange
@@ -90,6 +91,7 @@ theorem eq_of_valuation_monomial_eq {m : ℕ} {x : Fin m → K} (hx : Desingular
   simp only [Pi.zero_apply, sub_eq_zero] at this
   exact_mod_cast this
 
+set_option maxHeartbeats 600000 in
 theorem valuation_sum_value_monomials_eq_sup {m : ℕ} {x : Fin m → K} (hx : Desingularization.MultiplicativelyIndependentValues v x) (S : Finset (Fin m →₀ ℕ)) (hS : S.Nonempty)
     (y : (Fin m →₀ ℕ) → K) (hy : ∀ β ∈ S, v (y β) = 1) :
     v (∑ β ∈ S, y β * ∏ i, x i ^ β i) = S.sup' hS fun β => v (∏ i, x i ^ β i) := by
@@ -98,7 +100,9 @@ theorem valuation_sum_value_monomials_eq_sup {m : ℕ} {x : Fin m → K} (hx : D
   have hval : ∀ β ∈ S, v (y β * ∏ i, x i ^ β i) = v (∏ i, x i ^ β i) := fun β hβ => by
     rw [map_mul, hy β hβ, one_mul]
   rw [Valuation.map_sum_eq_of_lt v hβ0, hval β0 hβ0]
-  · exact le_antisymm (Finset.le_sup' (fun β => v (∏ i, x i ^ β i)) hβ0) (Finset.sup'_le _ _ hmax)
+  · apply le_antisymm
+    · exact Finset.le_sup' (s := S) (fun β => v (∏ i, x i ^ β i)) hβ0
+    · exact Finset.sup'_le hS (fun β => v (∏ i, x i ^ β i)) hmax
   · intro β hβ
     rw [Finset.mem_sdiff, Finset.mem_singleton] at hβ
     rw [hval β hβ.1, hval β0 hβ0]
@@ -162,7 +166,7 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
     intro β hβ h0
     obtain ⟨ab0, hab0, rfl⟩ := Finset.mem_image.1 hβ
     have h1 := congrArg (MvPolynomial.coeff ab0.1) h0
-    rw [MvPolynomial.coeff_zero, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
+    rw [MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
     · rw [MvPolynomial.coeff_monomial, if_pos rfl] at h1
       have h2 : c ab0 = 0 := congrArg Subtype.val h1
       exact (Finsupp.mem_support_iff.1 hab0) h2

@@ -37,7 +37,7 @@ theorem radical_subset_of_subset_span {R : Subalgebra vk.integer K} {I I' : Set 
   exact hle hn
 
 theorem span_span (R : Subalgebra vk.integer K) (I : Set K) : span R (span R I) = span R I := by
-  simp [span, Submodule.span_span]
+  exact congrArg SetLike.coe (Submodule.span_eq _)
 end
 
 theorem exists_of_forall₂_of_mem_right {α β : Type*} {P : α → β → Prop} {l₁ : List α} {l₂ : List β} (h : List.Forall₂ P l₁ l₂)

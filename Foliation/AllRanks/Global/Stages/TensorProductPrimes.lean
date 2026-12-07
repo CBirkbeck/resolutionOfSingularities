@@ -84,7 +84,7 @@ theorem exists_twist_of_comap_eq {B N C M : Type*} [CommRing B] [CommRing N] [Co
   obtain ⟨𝔭, h𝔭, hL, hR⟩ := exists_prime_tensorProduct P Q h
   have halgN : ∀ n : N, algebraMap N (N ⊗[B] C) n = n ⊗ₜ 1 := fun n => rfl
   haveI : 𝔭.LiesOver P := ⟨by ext n; rw [Ideal.under_def, Ideal.mem_comap, halgN, hL]⟩
-  haveI : (⊥ : Ideal N).IsPrime := Ideal.bot_prime
+  haveI : (⊥ : Ideal N).IsPrime := Ideal.isPrime_bot
   obtain ⟨𝔭₁, h1le, h1p, h1lo⟩ :=
     Ideal.exists_ideal_le_liesOver_of_le (p := (⊥ : Ideal N)) (q := P) 𝔭 bot_le
   have h1N : ∀ n : N, n ⊗ₜ[B] (1 : C) ∈ 𝔭₁ ↔ n = 0 := by

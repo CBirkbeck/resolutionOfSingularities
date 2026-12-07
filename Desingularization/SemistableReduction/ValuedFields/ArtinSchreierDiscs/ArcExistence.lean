@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.ValuedFieldExtensions.SeparatingElement
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.PolynomialApproximation
 open MvPowerSeries Filter Polynomial

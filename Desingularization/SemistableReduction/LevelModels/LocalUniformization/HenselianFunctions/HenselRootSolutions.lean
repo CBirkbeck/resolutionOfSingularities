@@ -56,7 +56,7 @@ theorem exists_monic_root_solutions_eq_div_aeval {A₀ : Type u} [CommRing A₀]
   let Q : Ideal (localizationAwayJacobian H) :=
     { carrier := {e | ‖χ e‖ < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_ofPred_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, RingHom.map_add] at *
         exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
       zero_mem' := by simp
       smul_mem' := fun c x hx => by

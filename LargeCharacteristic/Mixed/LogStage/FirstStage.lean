@@ -708,8 +708,8 @@ section Scheme2
 
 theorem logFirstStage_component_eq (U : X.affineOpens) (x : X) (hxU : x ∈ U.1)
     [IsDomain (X.presheaf.stalk x)] {Z : Set X} (hZ : Z ∈ irreducibleComponents X) (hxZ : x ∈ Z) :
-    Z = closure {U.2.fromSpec
-      ⟨RingHom.ker (X.presheaf.germ U.1 x hxU).hom, RingHom.ker_isPrime _⟩} := by
+    Z = closure {(U.2.fromSpec
+      ⟨RingHom.ker (X.presheaf.germ U.1 x hxU).hom, RingHom.ker_isPrime _⟩)} := by
   have : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
   set K : PrimeSpectrum Γ(X, U) :=
     ⟨RingHom.ker (X.presheaf.germ U.1 x hxU).hom, RingHom.ker_isPrime _⟩ with hK
@@ -953,7 +953,7 @@ theorem logFirstStage_infinite_residueField {R : Type*} [CommRing R] {r : ℕ}
   have hmem : g ^ n - g ^ k ∈ q := by
     rw [← IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime q) q,
       ← IsLocalRing.residue_eq_zero_iff]
-    simp only [map_sub, map_pow]
+    simp only [RingHom.map_sub, RingHom.map_pow]
     simp only at hnk
     rw [hnk, sub_self]
   have hcoef : (g : Laurent R r) = Laurent.monomial st.lam ((g : Laurent R r).coeff st.lam) :=

@@ -52,7 +52,7 @@ theorem etaleCarrierEventuallyDefinedOverForm : EtaleCarrierEventuallyDefinedOve
           split_ifs
           · exact ⟨b i, rfl⟩
           · exact ⟨0, map_zero _⟩
-      | add p q hp hq => rw [map_add]; exact D.add_mem hp hq
+      | add p q hp hq => rw [RingHom.map_add]; exact D.add_mem hp hq
       | mul_X p j hp =>
         rw [map_mul]
         refine D.mul_mem hp (Algebra.subset_adjoin ⟨(s _).2, fun d => ?_⟩)

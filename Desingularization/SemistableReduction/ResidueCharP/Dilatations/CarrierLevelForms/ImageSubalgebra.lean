@@ -45,7 +45,7 @@ theorem mem_imageSubalgebra_iff (hρ : IsResidueMap L ξ ρ) {R : Subalgebra L.v
           exact ⟨f * f', R.mul_mem hf hf', map_mul _ _ _⟩
         add_mem' := by
           rintro _ _ ⟨f, hf, rfl⟩ ⟨f', hf', rfl⟩
-          exact ⟨f + f', R.add_mem hf hf', map_add _ _ _⟩
+          exact ⟨f + f', R.add_mem hf hf', RingHom.map_add _ _ _⟩
         algebraMap_mem' := fun c => by
           obtain ⟨u, hu⟩ := exists_residueMap_levelIntegerToInteger_eq L.toDiscreteSubfieldOver c
           exact ⟨algebraMap L.valuation.integer ξ u, R.algebraMap_mem u, by rw [hρ.compat, hu]⟩ }
@@ -77,7 +77,7 @@ theorem imageSubalgebra_fg (hρ : IsResidueMap L ξ ρ) {R : Subalgebra L.valuat
     | add x y hx hy ihx ihy =>
       have hx' : x ∈ ξ := hRξ (hs ▸ hx)
       have hy' : y ∈ ξ := hRξ (hs ▸ hy)
-      rw [show (⟨x + y, hfξ⟩ : ξ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ from rfl, map_add]
+      rw [show (⟨x + y, hfξ⟩ : ξ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ from rfl, RingHom.map_add]
       exact Subalgebra.add_mem _ (ihx hx') (ihy hy')
     | mul x y hx hy ihx ihy =>
       have hx' : x ∈ ξ := hRξ (hs ▸ hx)

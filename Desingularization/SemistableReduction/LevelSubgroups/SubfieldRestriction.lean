@@ -66,7 +66,7 @@ lemma levelCoord_eq_seriesEvaluation_X (i : Fin j) : (Y.uj i : P) = Y.ξ (ofBoun
 lemma norm_apply_levelCoord_sub_of_isInducedBy (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA} {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀}
     (hδ₀ : IsDeckTransformation Y.S₀ hj δ₀) (hi : IsInducedBy Y U δ₀ δ) (i : Fin j) :
     ‖(δ ⟨Y.uj i, mem_affinoidRing_of_mem_coeffField U (baseCoordinateInSubfield hK i).2⟩ : P) - Y.uj i‖ = Desingularization.NonarchimedeanAnalysis.supNorm (δ₀ i - X i) := by
-  rw [apply_levelCoord_of_isInducedBy hK hδ₀ hi, levelCoord_eq_seriesEvaluation_X, ← map_sub, Y.ξ_iso]
+  rw [apply_levelCoord_of_isInducedBy hK hδ₀ hi, levelCoord_eq_seriesEvaluation_X, ← RingHom.map_sub, Y.ξ_iso]
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (δ₀ i) := (hδ₀.1.1 i).1.hasBoundedCoeffs
   show Desingularization.NonarchimedeanAnalysis.supNorm (extendVars hj (δ₀ i) - extendVars hj (X i)) = _
   rw [← extendVars_sub, supNorm_extendVars hj (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X i))]

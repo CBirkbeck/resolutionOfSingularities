@@ -13,7 +13,7 @@ lemma CoeffsMem.mono {A B : Set κ} (h : CoeffsMem A a) (hAB : A ⊆ B) : Coeffs
 lemma coeffsMem_zero : CoeffsMem (E : Set κ) 0 := fun _ => by simp
 
 lemma coeffsMem_monomial (i : ℕ) {c : κ} (h : c ∈ E) : CoeffsMem (E : Set κ) (monomial i c) :=
-  fun j => by rw [coeff_monomial]; split_ifs <;> simp [h]
+  fun j => by rw [Polynomial.coeff_monomial_apply]; split_ifs <;> simp [h]
 
 lemma coeffsMem_C {c : κ} (h : c ∈ E) : CoeffsMem (E : Set κ) (C c) := coeffsMem_monomial 0 h
 

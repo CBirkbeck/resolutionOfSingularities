@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.LogChartDefs
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.VerticalPointDimensionFormula
@@ -45,7 +46,7 @@ variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.S
 theorem ne_zero_of_isPrimitive {σ : Type} {q : MvPolynomial σ k} (h : IsPrimitive vk q) : q ≠ 0 := by
   rintro rfl
   obtain ⟨-, m, hm⟩ := h
-  rw [MvPolynomial.coeff_zero, map_zero] at hm
+  rw [MvPolynomial.coeff_zero_apply, map_zero] at hm
   exact zero_ne_one hm
 
 theorem exists_C_mul_isPrimitive {σ : Type} (q : MvPolynomial σ k) (hq : q ≠ 0) :

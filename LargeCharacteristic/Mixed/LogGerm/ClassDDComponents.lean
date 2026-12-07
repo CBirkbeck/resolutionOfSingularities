@@ -54,9 +54,9 @@ private theorem classDDComp_comap_eq_bot_iff (hT : IsClassDD T) {n : ℕ}
     have : Module.Finite (MvPowerSeries (Fin n) (ResidueField T)) T := hχ.finite
     rcases eq_or_lt_of_le hQW with h | h
     · exact h ▸ hQ'
-    · have hlt := Ideal.IsIntegral.comap_lt_comap (R := MvPowerSeries (Fin n) (ResidueField T)) h
-      have e1 : Q.comap (algebraMap (MvPowerSeries (Fin n) (ResidueField T)) T) = ⊥ := hmin Q hQ'
-      have e2 : W.comap (algebraMap (MvPowerSeries (Fin n) (ResidueField T)) T) = ⊥ := hW
+    · have hlt := Ideal.IsIntegral.under_lt_under (R := MvPowerSeries (Fin n) (ResidueField T)) h
+      have e1 : Q.under (MvPowerSeries (Fin n) (ResidueField T)) = ⊥ := hmin Q hQ'
+      have e2 : W.under (MvPowerSeries (Fin n) (ResidueField T)) = ⊥ := hW
       rw [e1, e2] at hlt
       exact absurd hlt (lt_irrefl _)
   · intro hW

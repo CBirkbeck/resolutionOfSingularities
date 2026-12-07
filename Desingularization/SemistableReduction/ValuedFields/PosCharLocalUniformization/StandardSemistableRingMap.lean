@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LocalUniformization.PosCharLocalUniformization
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.SemistableChartExamples
 open scoped NNReal
@@ -64,11 +65,11 @@ theorem isRegular_of_isMonomial {O : Type*} [CommRing O] [IsDomain O] {σ : Type
   rw [MvPolynomial.monomial_one_dvd_iff_modMonomial_eq_zero] at h ⊢
   ext d
   by_cases hd : s ≤ d
-  · rw [MvPolynomial.coeff_modMonomial_of_le _ hd, MvPolynomial.coeff_zero]
+  · rw [MvPolynomial.coeff_modMonomial_of_le _ hd, MvPolynomial.coeff_zero_apply]
   · have h1 := congrArg (MvPolynomial.coeff d) h
     rw [MvPolynomial.coeff_modMonomial_of_not_le _ hd, mul_comm a (MvPolynomial.C π),
-      MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at h1
-    rw [MvPolynomial.coeff_modMonomial_of_not_le _ hd, MvPolynomial.coeff_zero]
+      MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at h1
+    rw [MvPolynomial.coeff_modMonomial_of_not_le _ hd, MvPolynomial.coeff_zero_apply]
     exact (mul_eq_zero.1 h1).resolve_left hπ
 
 section

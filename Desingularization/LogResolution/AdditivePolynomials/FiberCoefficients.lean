@@ -50,7 +50,7 @@ lemma fiberCoeff_baseToAll_mul (hj : j ≤ n) (f : Desingularization.Nonarchimed
     have hJ : restrictBase hj x + restrictBase hj y = J := by
       ext m
       have e := DFunLike.congr_fun hxy (Fin.castLE hj m)
-      rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.mapDomain_apply (castLE_injective hj), mapDomain_subtypeVal_apply,
+      rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj), mapDomain_subtypeVal_apply,
         dif_neg (by simp)] at e
       rw [Finsupp.add_apply, restrictBase_apply, restrictBase_apply, e, add_zero]
     refine ⟨(restrictBase hj x, restrictBase hj y), ?_, ?_, ?_⟩

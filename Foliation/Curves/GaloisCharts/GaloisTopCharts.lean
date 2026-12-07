@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.Curves.GaloisCharts.GoodnessSaturationCoarseModel
 import Foliation.Curves.GaloisCharts.MonicSeparablePresentationEtale
 import Foliation.Curves.GaloisCharts.TopChartGaloisFieldFacts
@@ -99,7 +100,7 @@ theorem existsAbelianEtaleQuotientChart : ExistsAbelianEtaleQuotientChart.{u} :=
     obtain ⟨t, htB, hts⟩ := exists_expansion_in_primitiveRoot_powers k m ζ hm hζ B hζB hB ((s : B) : L) (s : B).2 hsfix
     have hs : s = ∑ j ∈ Finset.range m, algebraMap R S ⟨t j, htB j⟩ * x ^ j := by
       apply hι
-      rw [_root_.map_sum]
+      rw [RingHom.map_finsetSum]
       change ((s : B) : L) = _
       rw [hts]
       refine Finset.sum_congr rfl (fun j _ => ?_)

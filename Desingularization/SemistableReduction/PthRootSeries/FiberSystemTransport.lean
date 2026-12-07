@@ -15,7 +15,11 @@ lemma aeval_map_equivMap {σ : Type} (B : IntermediateField k L) (e : L ≃ₐ[k
       e (MvPolynomial.aeval y P) := by
   induction P using MvPolynomial.induction_on with
   | C b => simp
-  | add P Q hP hQ => simp only [map_add, hP, hQ]
+  | add P Q hP hQ =>
+    rw [RingHom.map_add, map_add (MvPolynomial.aeval (fun i => e (y i)) :
+      MvPolynomial σ (B.map (e : L →ₐ[k] L')) →ₐ[↥(B.map (e : L →ₐ[k] L'))] L'), hP, hQ,
+      map_add (MvPolynomial.aeval y : MvPolynomial σ B →ₐ[B] L)]
+    exact (e.toRingEquiv.map_add _ _).symm
   | mul_X P i hP => simp only [map_mul, hP, MvPolynomial.map_X, MvPolynomial.aeval_X]
 
 theorem isSeparatingTranscendenceBasisOver_map {σ : Type} {B : IntermediateField k L} {y : σ → L} (e : L ≃ₐ[k] L')

@@ -77,12 +77,21 @@ def frameChartRingLift (hu : S.FrameDenominatorIsUnit TA g Jm) : MatrixCoordinat
   IsLocalization.Away.lift _ hu
 
 def coordinateImage (hu : S.FrameDenominatorIsUnit TA g Jm) : Fin S.L ⊕ Unit ⊕ Fin S.jetData.rank → S.FrameChartField TA g Jm :=
+  letI : CommRing (MvPolynomial S.FrameVariables (S.TubeChartAlgebra TA g Jm)) := inferInstance
+  letI frameRing : CommRing (S.FrameChartAlgebra TA g Jm) := inferInstance
+  letI : AddCommMonoid (S.FrameChartAlgebra TA g Jm) := frameRing.toAddCommMonoid
+  letI fieldRing : CommRing (S.FrameChartField TA g Jm) := inferInstance
+  letI : AddCommMonoid (S.FrameChartField TA g Jm) := fieldRing.toAddCommMonoid
+  let toField : S.FrameChartAlgebra TA g Jm →+* S.FrameChartField TA g Jm := algebraMap _ _
+  let lift : MatrixCoordinateLocalization (powerSubalgebra k Q.baseIdeal q) S.jetData.rank S.f
+      →+* S.FrameChartField TA g Jm := S.frameChartRingLift TA g Jm hu
   Sum.elim
-    (fun l => S.frameChartRingLift TA g Jm hu (S.coefficientMap (MvPolynomial.X l)) +
-      algebraMap (S.FrameChartAlgebra TA g Jm) (S.FrameChartField TA g Jm) (S.tubeParameter TA g Jm ^ S.M * S.frameVariable TA g Jm (Sum.inr (Sum.inr l))))
-    (Sum.elim (fun _ => algebraMap (S.FrameChartAlgebra TA g Jm) (S.FrameChartField TA g Jm) (S.tubeParameter TA g Jm))
-      (fun j' => algebraMap (S.FrameChartAlgebra TA g Jm) (S.FrameChartField TA g Jm)
-        (∑ l, S.tubeCoordinate TA g Jm l * S.frameVariable TA g Jm (Sum.inl (l, j')))))
+    (fun l : Fin S.L => fieldRing.add (lift.toFun (S.coefficientMap (MvPolynomial.X l)))
+      (toField.toFun (S.tubeParameter TA g Jm ^ S.M * S.frameVariable TA g Jm (Sum.inr (Sum.inr l)))))
+    (Sum.elim (fun _ : Unit => toField.toFun (S.tubeParameter TA g Jm))
+      (fun j' : Fin S.jetData.rank => toField.toFun
+        (∑ l : Fin S.jetData.rank, S.tubeCoordinate TA g Jm l *
+          S.frameVariable TA g Jm (Sum.inl (l, j')))))
 
 def coordinatePolyMap (hu : S.FrameDenominatorIsUnit TA g Jm) : MvPolynomial (Fin S.L ⊕ Unit ⊕ Fin S.jetData.rank) k →ₐ[k] S.FrameChartField TA g Jm :=
   MvPolynomial.aeval (S.coordinateImage TA g Jm hu)

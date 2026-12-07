@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.TorusCoaction.UntiltCenterPredicates
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LaurentExponentShift
 namespace Desingularization.LogResolution.ExistenceOfResolution.Denominators end Desingularization.LogResolution.ExistenceOfResolution.Denominators
@@ -27,7 +28,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hGb : MvPolynomial.map f G ≠ 0 := by
     intro h
     have h1 := congrArg (MvPolynomial.coeff d0) h
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff,
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff,
       hd0] at h1
     exact lt_irrefl _ h1
   have hW : (∏ i ∈ S, (X i : MvPolynomial σ (O ⧸ valLtOneIdeal Vp))) * MvPolynomial.map f G ≠ 0 :=

@@ -97,10 +97,11 @@ theorem zsmul_lattice_generator_mem_coneSubmonoid {M : Type*} [AddCommGroup M] (
 theorem coneSubmonoid_fg {M : Type*} [AddCommGroup M] [DecidableEq M] (q : Fin s → M) (w : Fin k → M) :
     (coneSubmonoid q w).FG := by
   classical
-  refine ⟨Finset.univ.image q ∪ Finset.univ.image w ∪ Finset.univ.image (fun m => -w m), le_antisymm ?_ ?_⟩
+  let G := Finset.univ.image q ∪ Finset.univ.image w ∪ Finset.univ.image (fun m => -w m)
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑G, le_antisymm ?_ ?_, G.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro y hy
-    simp only [Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_union,
+    simp only [G, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_union,
       Set.mem_range] at hy
     rcases hy with (⟨l, rfl⟩ | ⟨m, rfl⟩) | ⟨m, rfl⟩
     · exact cone_generator_mem_coneSubmonoid q w l
@@ -109,14 +110,14 @@ theorem coneSubmonoid_fg {M : Type*} [AddCommGroup M] [DecidableEq M] (q : Fin s
   · rintro _ ⟨uv, h0, rfl⟩
     refine AddSubmonoid.add_mem _ (AddSubmonoid.sum_mem _ fun l _ => ?_) (AddSubmonoid.sum_mem _ fun m _ => ?_)
     · rw [← Int.toNat_of_nonneg (h0 l), natCast_zsmul]
-      exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp)) _
+      exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp [G])) _
     · rcases le_or_gt 0 (uv.2 m) with h | h
       · rw [← Int.toNat_of_nonneg h, natCast_zsmul]
-        exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp)) _
+        exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp [G])) _
       · have e : uv.2 m • w m = ((-uv.2 m).toNat : ℤ) • (-w m) := by
           rw [Int.toNat_of_nonneg (by linarith), neg_smul_neg]
         rw [e, natCast_zsmul]
-        exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp)) _
+        exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp [G])) _
 
 theorem restrictExponent_single_logCoord (j : Fin xs.card) :
     restrictExponent xs (Pi.single (logCoord xs j) 1, 0) = Fin.append (Pi.single j 1 : Fin xs.card → ℤ) 0 := by

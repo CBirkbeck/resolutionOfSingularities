@@ -48,7 +48,7 @@ attribute [instance] NormalizedResidueFrame.instFieldResidueField NormalizedResi
 abbrev NormalizedResidueFrame.toFrame {kk : Type u} [Field kk] {g : RankOneBase kk} {A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE} {ξ : Subalgebra g.vE.integer A.K} {c : ℕ} (D : NormalizedResidueFrame A ξ c) :
     Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE := ⟨D.K', A.j, D.F', D.c', D.pp⟩
 
-abbrev NormalizedResidueFrame.jacobianIdeal {kk : Type u} [Field kk] {g : RankOneBase kk} {A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE} {ξ : Subalgebra g.vE.integer A.K} {c : ℕ} (D : NormalizedResidueFrame A ξ c) :
+noncomputable abbrev NormalizedResidueFrame.jacobianIdeal {kk : Type u} [Field kk] {g : RankOneBase kk} {A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE} {ξ : Subalgebra g.vE.integer A.K} {c : ℕ} (D : NormalizedResidueFrame A ξ c) :
     Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE D.K' := Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.minorsIdeal A.variety D.ρ D.y
 
 def ExistsStableIdealBlowupGoodPrincipal {kk : Type u} [Field kk] (g : RankOneBase kk) [Desingularization.SemistableReduction.TerminalPresentations.PerfectBaseField g.Eb] : Prop :=
@@ -59,7 +59,7 @@ def ExistsStableIdealBlowupGoodPrincipal {kk : Type u} [Field kk] (g : RankOneBa
 section
 variable {kk : Type u} [Field kk] {g : RankOneBase kk} {B : Subfield g.Eb}
 
-def uniformizerIdeal (L₀ : DiscreteSubfieldOver g B) (Ks : Type u) [Field Ks] [Algebra L₀.E Ks] : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation Ks :=
+noncomputable def uniformizerIdeal (L₀ : DiscreteSubfieldOver g B) (Ks : Type u) [Field Ks] [Algebra L₀.E Ks] : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation Ks :=
   fun S => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {algebraMap L₀.E Ks L₀.subfieldUniformizer}
 
 def IsLogSmoothAt (L₀ : DiscreteSubfieldOver g B) {Ks : Type u} [Field Ks] [Algebra L₀.E Ks] (X' : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L₀.valuation Ks) (S : Subalgebra L₀.valuation.integer Ks) : Prop :=
@@ -70,11 +70,11 @@ def IsLogSmoothAt (L₀ : DiscreteSubfieldOver g B) {Ks : Type u} [Field Ks] [Al
       Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.LogMonomialsLinearIndependent (k := L₀.E) e (polytopeMonoid L₀ t) z (Fin.elim0 : Fin 0 → Ks)) ∧
     S ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.spec A' ∧ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.spec A' ⊆ X'
 
-def pullbackIntegralClosureIdeal (L₀ : DiscreteSubfieldOver g B) {Ks KT : Type u} [Field Ks] [Algebra L₀.E Ks] [Field KT] [Algebra L₀.E KT] (Y : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L₀.valuation Ks)
+noncomputable def pullbackIntegralClosureIdeal (L₀ : DiscreteSubfieldOver g B) {Ks KT : Type u} [Field Ks] [Algebra L₀.E Ks] [Field KT] [Algebra L₀.E KT] (Y : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L₀.valuation Ks)
     {ξ : Subalgebra L₀.valuation.integer Ks} (ρ : ξ →ₐ[L₀.valuation.integer] KT) (𝔞 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation KT) (s₀ d : ℕ) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation Ks :=
   Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.preimageIdeal Y ρ (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealMul (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealPow (_root_.Desingularization.SemistableReduction.LevelIdeals.ResidueCharP.uniformizerIdeal L₀ KT) s₀) (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.integralClosureIdeal (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealPow 𝔞 d)))
 
-def dilatationIdeal (L₀ : DiscreteSubfieldOver g B) {Ks KT : Type u} [Field Ks] [Algebra L₀.E Ks] [Field KT] [Algebra L₀.E KT] (Y : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L₀.valuation Ks)
+noncomputable def dilatationIdeal (L₀ : DiscreteSubfieldOver g B) {Ks KT : Type u} [Field Ks] [Algebra L₀.E Ks] [Field KT] [Algebra L₀.E KT] (Y : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L₀.valuation Ks)
     {ξ : Subalgebra L₀.valuation.integer Ks} (ρ : ξ →ₐ[L₀.valuation.integer] KT) (𝔞 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation KT) (s₀ d e : ℕ) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L₀.valuation Ks :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealMul (pullbackIntegralClosureIdeal L₀ Y ρ 𝔞 s₀ d)
     (Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.idealAdd (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealMul (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealPow (pullbackIntegralClosureIdeal L₀ Y ρ 𝔞 s₀ d) e) (Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal ξ)) (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealPow (pullbackIntegralClosureIdeal L₀ Y ρ 𝔞 s₀ d) (3 * e)))

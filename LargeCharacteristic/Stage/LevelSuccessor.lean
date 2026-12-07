@@ -51,7 +51,7 @@ theorem levelShift_coeff (e : Fin r → ℕ) (i : ℤ) (x : Laurent R r) (l : Fi
   · have : (Fin.snoc l (c + i) : Fin (r + 1) → ℤ) = levelEmbed e l := by
       rw [hc, sub_add_cancel]
       rfl
-    rw [this, Finsupp.mapDomain_apply (levelEmbed_injective e)]
+    rw [this, Finsupp.mapDomain_apply_of_injective (levelEmbed_injective e)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨m, hm⟩
     have h1 := congrArg Fin.init hm

@@ -33,7 +33,7 @@ theorem map_mem_span_imageSet {R : Subalgebra L.valuation.integer L.FormField} {
     obtain ⟨hy1, hy2⟩ := hy
     refine ⟨ξ.add_mem hx1 hy1, ?_⟩
     have : (⟨x + y, ξ.add_mem hx1 hy1⟩ : ξ) = ⟨x, hx1⟩ + ⟨y, hy1⟩ := rfl
-    rw [this, map_add]
+    rw [this, RingHom.map_add]
     exact Submodule.add_mem _ hx2 hy2
   | smul a x _ hx =>
     obtain ⟨hx1, hx2⟩ := hx

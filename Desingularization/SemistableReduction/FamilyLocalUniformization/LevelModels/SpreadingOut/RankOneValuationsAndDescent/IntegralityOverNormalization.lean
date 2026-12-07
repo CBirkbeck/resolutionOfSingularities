@@ -22,7 +22,7 @@ theorem isIntegral_iff_of_le_of_isIntegral {k : Type u} [Field k] {vk : Valuatio
   let _ : Algebra A A₁ := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   have : IsScalarTower A A₁ K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have : Algebra.IsIntegral A A₁ :=
-    ⟨fun z => (isIntegral_algebraMap_iff (A := A₁) (B := K) Subtype.val_injective).1 (hint z z.2)⟩
+    ⟨fun z => (isIntegral_algebraMap_iff (A := A₁) (B := K)).1 (hint z z.2)⟩
   exact ⟨fun h => isIntegral_trans x h, fun h => h.tower_top⟩
 
 theorem exists_fg_uniformizer_pow_mul_mem_of_isIntegral {kk : Type u} [Field kk] (g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk) (hN : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite g.Eb) (K : Type u) [Field K]

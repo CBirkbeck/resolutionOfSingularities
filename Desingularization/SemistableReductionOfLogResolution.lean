@@ -7,7 +7,7 @@ universe u
 
 namespace Desingularization.ResidueCharZero
 
-def specialFibre {O : Type u} [CommRing O] [IsLocalRing O] {W : Scheme.{u}} (h : W ⟶ Spec (CommRingCat.of O)) :
+noncomputable def specialFibre {O : Type u} [CommRing O] [IsLocalRing O] {W : Scheme.{u}} (h : W ⟶ Spec (CommRingCat.of O)) :
     TopologicalSpace.Closeds W :=
   ⟨h.base ⁻¹' {IsLocalRing.closedPoint O},
     (IsLocalRing.isClosed_singleton_closedPoint O).preimage h.base.hom.continuous⟩

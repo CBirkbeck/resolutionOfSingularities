@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.JetTubes.GroupRepresentations
 open MvPolynomial Desingularization.FunctorialResolution.VectorExtensionGroup Desingularization.FunctorialResolution.GroupoidQuotient
 
@@ -92,7 +93,7 @@ theorem variableImage_mul_detPoly_pow (w : ExtendedVariables L1 r) :
   exact div_mul_cancel₀ _ (pow_ne_zero _ toFractionField_detPolyExtended_ne_zero)
 
 theorem eval_identity_yNumerator (l : Fin (L1 + r)) : eval identityValue (yNumerator ρ M l) = extendedCoord k (yVar l) := by
-  simp only [yNumerator, map_add, map_mul, map_pow, map_sum, eval_identity_map, ρ.eval_identity]
+  simp only [yNumerator, RingHom.map_add, map_mul, map_pow, RingHom.map_finsetSum, eval_identity_map, ρ.eval_identity]
   simp [detPolyExtended, eval_identity_detPoly, identityValue, apply_ite, ite_mul, Finset.sum_ite_eq]
 
 theorem eval_identity_variableNumerator (w : ExtendedVariables L1 r) : eval identityValue (variableNumerator ρ M w) = extendedCoord k w := by
@@ -120,7 +121,9 @@ theorem polynomialCoaction_exists_numerator (a : MvPolynomial (ExtendedVariables
     obtain ⟨A, N, h1, h2⟩ := hp
     obtain ⟨B, N', h3, h4⟩ := hq
     refine ⟨A * detPolyExtended k L1 r ^ N' + B * detPolyExtended k L1 r ^ N, N + N', ?_, ?_⟩
-    · simp only [map_add, map_mul, map_pow]
+    · have hadd : polynomialCoaction ρ M (p + q) = polynomialCoaction ρ M p + polynomialCoaction ρ M q :=
+        (polynomialCoaction ρ M).toRingHom.map_add p q
+      simp only [hadd, RingHom.map_add, map_mul, map_pow]
       rw [pow_add]
       linear_combination (toFractionField k L1 r (detPolyExtended k L1 r)) ^ N' * h1 +
         (toFractionField k L1 r (detPolyExtended k L1 r)) ^ N * h3
@@ -167,7 +170,7 @@ theorem coaction_yVar (l : Fin (L1 + r)) : coaction ρ M (extendedCoord k (yVar 
   rw [coaction_extendedCoord]
   unfold variableImage
   rw [variableNumerator_yVar, variableDegree_yVar]
-  simp only [yNumerator, map_add, map_mul, map_pow, map_sum, toFractionField_C]
+  simp only [yNumerator, RingHom.map_add, map_mul, map_pow, RingHom.map_finsetSum, toFractionField_C]
   simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
   field_simp
   ring

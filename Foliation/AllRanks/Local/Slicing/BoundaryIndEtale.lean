@@ -104,8 +104,8 @@ theorem isFreeStronglyGoodAt_kummerNormalization_of_regular_cover (K : Intermedi
       (isIntegral_algHom_iff (IsScalarTower.toAlgHom O (normalizationIn K O F0) E) Subtype.val_injective).1
         ((mem_normalizationIn_iff K O F0).1 z.2).1⟩
     haveI := hq0
-    refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := O) q0 ?_
-    have : q0.comap (algebraMap O (normalizationIn K O F0)) = maximalIdeal O := by
+    refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := O) q0 ?_
+    have : Ideal.under O q0 = maximalIdeal O := by
       refine le_antisymm (le_maximalIdeal (Ideal.comap_isPrime _ q0).ne_top) fun z hz hu => hz ?_
       obtain ⟨h0, hi⟩ := ne_zero_and_inv_mem_of_isUnit (A := B0) hu
       exact isUnit_of_inv_mem z h0 (hc z z.2 hi)
@@ -128,7 +128,7 @@ theorem isFreeStronglyGoodAt_kummerNormalization_of_regular_cover (K : Intermedi
   have hM1 : M1.IsMaximal := by
     letI : Algebra (normalizationIn K O F1) (normalizationIn K O K3) := (Subalgebra.inclusion (normalizationIn_mono K O hF13)).toRingHom.toAlgebra
     haveI : Algebra.IsIntegral (normalizationIn K O F1) (normalizationIn K O K3) := isIntegral_normalizationIn_of_le K O hOK hF13
-    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := normalizationIn K O F1) M3
+    exact Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := normalizationIn K O F1) M3
   set T := localizationAt (normalizationIn K O K3) M3 with hT
   set S1 := localizationAt (normalizationIn K O F1) M1 with hS1
   haveI : IsLocalRing T := isLocalRing_localizationAt _ M3 hM3.isPrime

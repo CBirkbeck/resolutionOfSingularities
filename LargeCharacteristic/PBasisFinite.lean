@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.PBasisResidue
 
 namespace LargeCharacteristic
@@ -16,7 +17,7 @@ theorem PBasisFinite.isRestricted_mapDomain (hp : 0 < p) {f : ι → ι'} (hf : 
   intro i
   by_cases hi : i ∈ Set.range f
   · obtain ⟨j, rfl⟩ := hi
-    rw [Finsupp.mapDomain_apply hf]
+    rw [Finsupp.mapDomain_apply_of_injective hf]
     exact hμ j
   · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
     exact hp
@@ -56,7 +57,7 @@ theorem PBasisFinite.mem_combinations_comp {f : ι → ι'} (hf : Injective f) (
       rw [Finsupp.mem_support_iff] at hμ ⊢
       simpa [ha', Finsupp.comapDomain_apply] using hμ
     have := hr _ hμ' (f i)
-    rwa [Finsupp.mapDomain_apply hf] at this
+    rwa [Finsupp.mapDomain_apply_of_injective hf] at this
   refine ⟨a', hr', ?_⟩
   rw [← PBasis.combination_mapDomain hf, ha]
 
@@ -131,12 +132,12 @@ theorem PBasisFinite.isPIndependent_C {b : ι → k} (hb : IsPIndependent p b) :
   have hp := (Fact.out : p.Prime)
   intro a hr h0
   ext μ ν
-  let a' : (ι →₀ ℕ) →₀ k := a.mapRange (MvPolynomial.coeff ν) (MvPolynomial.coeff_zero ν)
+  let a' : (ι →₀ ℕ) →₀ k := a.mapRange (MvPolynomial.coeff ν) (MvPolynomial.coeff_zero_apply ν)
   have hr' : ∀ μ ∈ a'.support, PBasis.IsRestricted p μ := fun μ hμ =>
     hr μ (Finsupp.support_mapRange hμ)
   have hc : PBasis.combination p b a' = 0 := by
     have h1 := congrArg (MvPolynomial.coeff (p • ν)) h0
-    rw [MvPolynomial.coeff_zero] at h1
+    rw [MvPolynomial.coeff_zero_apply] at h1
     rw [← h1]
     unfold PBasis.combination
     rw [Finsupp.sum_mapRange_index (fun μ => by rw [zero_pow hp.ne_zero, zero_mul]),

@@ -19,11 +19,11 @@ def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerEx
     (m : ℕ) : Set Bl :=
   closure (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.exceptionalColorImage R J V π m)
 
-def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.residualColor (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (J : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalCenterChoice R) (V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) {Bl : Scheme.{u}} (π : Bl ⟶ (R.tower V).Y j) :
+noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.residualColor (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (J : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalCenterChoice R) (V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) {Bl : Scheme.{u}} (π : Bl ⟶ (R.tower V).Y j) :
     Set Bl :=
   closure (π ⁻¹' ((_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.globalCenter R J V).support : Set ((R.tower V).Y j)) \ ⋃ m, _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.exceptionalColor R J V π m)
 
-def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.extendedColors (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (J : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalCenterChoice R) (V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) {Bl : Scheme.{u}} (π : Bl ⟶ (R.tower V).Y j)
+noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.extendedColors (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (J : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalCenterChoice R) (V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) {Bl : Scheme.{u}} (π : Bl ⟶ (R.tower V).Y j)
     (n : ℕ) : Set Bl :=
   if s ≤ n ∧ (Nat.unpair (n - s)).1 = j then
     (if (Nat.unpair (n - s)).2 = 0 then _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.residualColor R J V π else _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerExtension.exceptionalColor R J V π ((Nat.unpair (n - s)).2 - 1))

@@ -51,7 +51,10 @@ theorem constantCoeff_binomialSeries (o : Option S.Index) :
     PowerSeries.constantCoeff (powerSeries S i w₀ θ₀ o) = constantCoeff S i w₀ θ₀ o := by
   cases o with
   | none => by_cases hi : i.isLeft <;> simp [powerSeries, hi]
-  | some j => by_cases hj : j = i <;> simp [powerSeries, hj]
+  | some j =>
+    by_cases hj : j = i <;>
+      simp only [powerSeries, Option.elim, hj, if_true, if_false, RingHom.map_add, map_mul, map_zero,
+        PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, mul_zero, add_zero]
 
 theorem one_add_X_mul_geometricSeries {R : Type*} [CommRing R] :
     (1 + PowerSeries.X) * PowerSeries.mk (fun n => (-1 : R) ^ n) = 1 := by

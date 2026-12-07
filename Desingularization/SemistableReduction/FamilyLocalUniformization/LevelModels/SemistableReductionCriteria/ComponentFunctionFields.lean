@@ -14,7 +14,7 @@ noncomputable def ModelOfFunctionField.stalkSubalgebra {S : Scheme.{u}} [IsInteg
     (M : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ModelOfFunctionField S k K) (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((Desingularization.SemistableReduction.SchemeModels.stalkToFunctionField x).hom a))
 
-def ModelOfFunctionField.toModelSpace {S : Scheme.{u}} [IsIntegral S] {k K : Type u} [Field k] [Field K] [Algebra k K]
+noncomputable def ModelOfFunctionField.toModelSpace {S : Scheme.{u}} [IsIntegral S] {k K : Type u} [Field k] [Field K] [Algebra k K]
     (M : Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.ModelOfFunctionField S k K) : Desingularization.LogRegularModels.Model k K := Set.range M.stalkSubalgebra
 
 noncomputable def ModelOfFunctionField.baseFunction {Z : Scheme.{u}} [IsIntegral Z] {k K : Type u} [Field k] [Field K] [Algebra k K]

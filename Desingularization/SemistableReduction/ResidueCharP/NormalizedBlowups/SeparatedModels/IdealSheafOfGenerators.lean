@@ -9,7 +9,7 @@ universe u
 namespace SectionsImage
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : SeparatedModel S vk K)
 
-def idealGenerators (I : S.IdealSheafData) (y : S) : Set K :=
+noncomputable def idealGenerators (I : S.IdealSheafData) (y : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : y ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField y).hom ((S.presheaf.germ (U : S.Opens) y h).hom a))) '' (I.ideal U : Set Γ(S, U))
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.LiftedPolynomial
 open IntermediateField Filter Topology
 open scoped NNReal
@@ -26,7 +27,7 @@ theorem evalPoint_truncRatioSeries (H : RadiusHypotheses A z') {f : L} (hf : (f 
     evalPoint (restrictPoint P (restrictValuation (normValuation Ω) L).integer) s (truncRatioSeries H hf N) =
       (∑ e ∈ Finset.range (N + 1), seriesTerm A P (P z' * s 0) f e) / P f := by
   rw [Finset.sum_div]
-  simp only [truncRatioSeries, map_sum, map_mul, map_pow]
+  simp only [truncRatioSeries, RingHom.map_finsetSum, map_mul, map_pow]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [evalPoint, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, restrictPoint,
     RingHom.coe_comp, Function.comp_apply, Subring.coe_subtype, seriesTerm]

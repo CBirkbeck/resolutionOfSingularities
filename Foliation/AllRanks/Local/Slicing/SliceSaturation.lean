@@ -231,7 +231,7 @@ theorem sliceTangentSaturated {k Ω : Type u} [Field k] [CharZero k] [NormedFiel
   have hdiff0 : ∀ x : scaledBoundaryNormalization P.chart P.boundaryScale, sharpSliceProjection P jH hP ⟨_, hdiffΛ.1 x x.2⟩ = 0 := by
     intro x
     have e1 : (⟨_, hdiffΛ.1 x x.2⟩ : scaledBoundaryNormalization P.chart P.boundaryScale) = c * d x - ⟨θ x, hθ.1.2.1 _ x.2⟩ :=
-      Subtype.ext (by push_cast; rw [Derivation.sub_apply, Derivation.smul_apply, hdE, smul_eq_mul])
+      Subtype.ext (by push_cast; rw [Pi.sub_apply, Pi.smul_apply, hdE, smul_eq_mul])
     rw [e1, map_sub, map_mul, hd, sub_eq_zero]
     apply Subtype.ext
     push_cast
@@ -282,9 +282,9 @@ theorem sliceTangentSaturated {k Ω : Type u} [Field k] [CharZero k] [NormedFiel
       rw [e1, ← smul_sub]; congr 1; abel
     rw [e2]
     exact Submodule.smul_mem _ _ (add_mem hφ (Submodule.smul_mem _ _ hV.1))
-  · simp [Derivation.sub_apply, Derivation.smul_apply, hdEu, hVu]
+  · simp [Pi.sub_apply, Pi.smul_apply, hdEu, hVu]
   · have e1 : (⟨_, hθ0Λ.1 z hz⟩ : scaledBoundaryNormalization P.chart P.boundaryScale) = d ⟨z, hz⟩ - ⟨P.sliceElement, huO⟩ * ⟨_, hl'.1 z hz⟩ :=
-      Subtype.ext (by push_cast; rw [Derivation.sub_apply, Derivation.smul_apply, hdE ⟨z, hz⟩, smul_eq_mul])
+      Subtype.ext (by push_cast; rw [Pi.sub_apply, Pi.smul_apply, hdE ⟨z, hz⟩, smul_eq_mul])
     have e2 := sharpSliceProjection_coe P jH hP ⟨_, hθ0Λ.1 z hz⟩
     have e3 : sharpSliceProjection P jH hP ⟨P.sliceElement, huO⟩ = 0 :=
       (sharpSliceProjection_eq_zero_iff P jH hP hj _).2 (by rw [inv_mul_cancel₀ hu0]; exact one_mem _)

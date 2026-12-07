@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PushedValuations.ClosedUnitBallIdeal
 open MvPolynomial
 open scoped NNReal
@@ -57,13 +58,13 @@ theorem bind₁_rowLinearForm_coeff_mem_and_primitive {e : ℕ} (A : Subring Ω)
   push Not at hne
   have hz : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) (bind₁ (rowLinearForm N₀) P₀) = 0 := by
     ext d
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal_iff]
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal_iff]
     have := hne d
     rwa [coeff_map] at this
   have hz2 : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) P₀ = 0 := by
     rw [← hinv, map_bind₁, hz, map_zero]
   have : P₀.coeff d₀ ∈ normLtOneIdeal A hA := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, hz2, coeff_zero]
+    rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, hz2, MvPolynomial.coeff_zero_apply]
   rw [coeff_map] at hd₀
   exact absurd hd₀ (not_le.2 this)
 

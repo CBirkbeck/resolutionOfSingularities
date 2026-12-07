@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.Definitions
 namespace Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.MinimalPrimeComponents
 universe u
@@ -61,11 +62,11 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   constructor
   · intro h0 n
     have := congrArg (coeff n) h0
-    rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, coeff_map, coeff_zero] at this
+    rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, coeff_map, MvPolynomial.coeff_zero_apply] at this
     exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toFractionRingQuotient_eq_zero_iff.mp this
   · intro hc
     ext n
-    rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, coeff_map, coeff_zero]
+    rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, coeff_map, MvPolynomial.coeff_zero_apply]
     exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toFractionRingQuotient_eq_zero_iff.mpr (hc n)
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient_ne_zero_of_mem_nonZeroDivisors [IsNoetherianRing A] [IsReduced A] {p : Ideal A} (hp : p ∈ minimalPrimes A)
@@ -76,7 +77,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   refine (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.exists_separating_element_of_minimalPrime hp).elim fun s hs => ?_
   have h1 : C s * y = 0 := by
     ext n
-    rw [coeff_C_mul, coeff_zero]
+    rw [coeff_C_mul, MvPolynomial.coeff_zero_apply]
     exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mul_eq_zero_of_mem_other_minimalPrimes hs.2 (hc n)
   have h2 := mem_nonZeroDivisors_iff_right.mp hy _ h1
   rw [C_eq_zero] at h2
@@ -103,7 +104,10 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   have : p.IsPrime := hp.1.1
   have h1 : IsIntegral (MvPolynomial (Fin r) (FractionRing (A ⧸ p))) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField hp x) :=
     IsIntegral.map_of_comp_eq (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient r p) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField hp) (IsLocalization.lift_comp _).symm hx
-  refine (IsIntegrallyClosed.isIntegral_iff.mp h1).elim fun g hg => ?_
+  let B := MvPolynomial (Fin r) (FractionRing (A ⧸ p))
+  letI : IsDomain B := inferInstanceAs (IsDomain (MvPolynomial (Fin r) (FractionRing (A ⧸ p))))
+  letI : IsIntegrallyClosed B := inferInstanceAs (IsIntegrallyClosed (MvPolynomial (Fin r) (FractionRing (A ⧸ p))))
+  obtain ⟨g, hg⟩ := (IsIntegrallyClosed.isIntegral_iff (R := B) (K := FractionRing B)).mp h1
   refine (IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors (A ⧸ p)) g.coeffs).elim
     fun b hb => ?_
   have hint : ∀ n, IsLocalization.IsInteger (A ⧸ p) ((b : A ⧸ p) • coeff n g) := by
@@ -130,7 +134,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
       rw [← hg', ← hf, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toFractionRingQuotient, map_map]
     have h3 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient r p (C e) = C (algebraMap (A ⧸ p) (FractionRing (A ⧸ p)) b) := by
       rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.mapFractionRingQuotient, map_C, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toFractionRingQuotient, RingHom.comp_apply, he]
-    rw [map_sub, map_mul, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField_algebraMap, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField_algebraMap, ← hg, ← map_mul, ← map_sub, h2, h3, sub_self, map_zero]
+    rw [RingHom.map_sub, map_mul, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField_algebraMap, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField_algebraMap, ← hg, ← map_mul, ← RingHom.map_sub, h2, h3, sub_self, map_zero]
 
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.exists_nonZeroDivisor_mul_eq_polynomial_of_isIntegral [IsNoetherianRing A] [IsReduced A] {x : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r}
     (hx : IsIntegral (MvPolynomial (Fin r) A) x) :
@@ -171,7 +175,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homo
     refine (IsLocalization.surj (nonZeroDivisors (MvPolynomial (Fin r) A)) z).elim fun hy hzy => ?_
     have hh : hy.1 = 0 := by
       ext n
-      rw [coeff_zero]
+      rw [MvPolynomial.coeff_zero_apply]
       refine _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.eq_zero_of_mem_all_minimalPrimes fun q hq => ?_
       have : q.IsPrime := hq.1.1
       have h2 := congrArg (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.toMinimalPrimeFractionField hq) hzy

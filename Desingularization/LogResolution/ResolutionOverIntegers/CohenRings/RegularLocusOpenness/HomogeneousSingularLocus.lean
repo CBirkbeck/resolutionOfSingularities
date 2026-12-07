@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.TiltCorrespondence.GradedDoubleCharts.HomogeneousSingularLocusIdeal
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularFormalFibers.FrobeniusPushforward.PBasisRegularity
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.RegularFormalFibers.FiberLocalizationQuotient
@@ -145,7 +146,7 @@ theorem weightedHomogeneousComponent_mem_of_not_isRegularLocalRing {κ : Type u}
       have : Finsupp.weight w' m + Finsupp.weight w m = 0 := by
         rw [eq_neg_of_add_eq_zero_right hw]; simp [Finsupp.weight_apply, Finsupp.sum]
       rw [this, T_zero, mul_one]
-    | add x y hx hy => simp only [map_add, hx, hy]
+    | add x y hx hy => simp only [RingHom.map_add, hx, hy]
   let θ := LaurentPolynomial.eval₂ (LaurentPolynomial.C.comp (Ideal.Quotient.mk q))
     (unitT ((MvPolynomial σ κ ⧸ I) ⧸ q))
   have : (RingHom.ker θ).IsPrime := RingHom.ker_isPrime θ

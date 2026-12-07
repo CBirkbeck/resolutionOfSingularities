@@ -87,7 +87,8 @@ theorem existsRegularLogBlowupPairWithCommonCenter_of_sncResolution (hB : Desing
     have p3 := hI.pull_pull (J := r1) hV1 hR0Av hR0AV1 hRl ⟨Rr, hRrA, dRr⟩
     obtain ⟨g, hg⟩ := hY0p R hR
     exact ⟨g, by rw [← p3, p2, ← hceq Rr hRrA, ← p1]; exact hg⟩
-  have hOv := (hN2.over_iff hV1 hr1.1 (fun R hR => isChartPoint_of_mem hVa hY0v hR.1) hY0AV1).1 hprin
+  have hOv := (hN2.over_iff hV1 hr1.1 (fun R (hR : R ∈ {R ∈ Y0 | ∃ Ra ∈ normalizedBlowup V₀ a ∩ normalizedBlowup V₁ b, Dominates R Ra}) =>
+    isChartPoint_of_mem hVa hY0v hR.1) hY0AV1).1 hprin
   have claim : ∀ R ∈ {R ∈ Y0 | ∃ Ra ∈ normalizedBlowup V₀ a ∩ normalizedBlowup V₁ b, Dominates R Ra},
       ∃ R1' ∈ {R ∈ normalizedBlowup V₁ r1 | ∃ Ra ∈ normalizedBlowup V₀ a ∩ normalizedBlowup V₁ b, Dominates R Ra}, Dominates R R1' := by
     intro R hR

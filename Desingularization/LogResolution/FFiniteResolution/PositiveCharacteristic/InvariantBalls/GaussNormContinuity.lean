@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.LocalHypothesesAndConclusions
 open scoped BigOperators
 open MvPowerSeries
@@ -62,7 +63,7 @@ section
 variable {ι : Type} {S : Subalgebra k K}
 
 theorem coeffsMem_add {P Q : MvPolynomial ι K} (hP : CoeffsMem S P) (hQ : CoeffsMem S Q) : CoeffsMem S (P + Q) :=
-  fun d => by rw [MvPolynomial.coeff_add]; exact S.add_mem (hP d) (hQ d)
+  fun d => by rw [MvPolynomial.coeff_add_apply]; exact S.add_mem (hP d) (hQ d)
 
 theorem coeffsMem_mul {P Q : MvPolynomial ι K} (hP : CoeffsMem S P) (hQ : CoeffsMem S Q) : CoeffsMem S (P * Q) := fun d => by
   classical

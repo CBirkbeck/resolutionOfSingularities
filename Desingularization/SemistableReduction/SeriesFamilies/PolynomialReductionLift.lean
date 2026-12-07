@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.SeriesFamilies.MapRenameBox
 open scoped BigOperators
 open MvPowerSeries
@@ -132,7 +133,7 @@ theorem ratiosAlgIndependentAt_of_reduction {ρ : ℕ} {F G : Fin ρ → MvPower
   · obtain ⟨α, hα⟩ := hu
     intro h0
     have := coeff_reducePolynomial z q hq α
-    rw [h0, MvPolynomial.coeff_zero] at this
+    rw [h0, MvPolynomial.coeff_zero_apply] at this
     exact ((isUnitIn_iff_residue_ne_zero z ⟨_, hq α⟩).mp hα) this.symm
   · exact fun i => MvPolynomial.degreeOf_le_iff.mpr fun α hα => (mem_box α).mp (hs2 hα) i
 

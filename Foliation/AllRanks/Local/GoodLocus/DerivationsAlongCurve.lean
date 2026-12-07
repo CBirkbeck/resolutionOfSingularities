@@ -13,7 +13,7 @@ section Der
 
 variable {K : Type u} [Field K] {n : ℕ}
 
-theorem pderiv_some_embedTVariable (i : Fin n) (g : PowerSeries K) : pderiv K (some i) (embedTVariable K n g) = 0 := by
+theorem pderiv_some_embedTVariable (i : Fin n) (g : PowerSeries K) : MvPowerSeries.pderiv (R := K) (some i) (embedTVariable K n g) = 0 := by
   classical
   ext m
   rw [coeff_pderiv, coeff_embedTVariable, if_neg, MulZeroClass.zero_mul, map_zero]

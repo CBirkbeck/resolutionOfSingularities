@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.TorusCoaction
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentExtension
 open scoped BigOperators
@@ -31,7 +32,7 @@ theorem coaction_homogeneousDirectSum_injective : Function.Injective (coaction G
   · have hn : ∀ i, 0 ≤ (l + (constDegree (negDegreeBound G r) : Fin j → ℤ)) i := fun i => by
       have := neg_negDegreeBound_le G r hl i; simp only [Pi.add_apply, constDegree]; omega
     have := h2 (degreeToExp (l + constDegree (negDegreeBound G r)))
-    rw [hp, coeff_zero, expToDegree_degreeToExp hn, add_sub_cancel_right] at this
+    rw [hp, MvPolynomial.coeff_zero_apply, expToDegree_degreeToExp hn, add_sub_cancel_right] at this
     exact Subtype.ext this.symm
   · rw [DFinsupp.notMem_support_iff] at hl; rw [hl]; rfl
 

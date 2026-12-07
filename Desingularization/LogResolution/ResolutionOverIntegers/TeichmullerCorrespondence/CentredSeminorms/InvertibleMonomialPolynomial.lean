@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.ProductOverZariskiChart
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.TiltPairsWithGenerators
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.UntiltFieldNormLaurent
@@ -55,7 +56,7 @@ theorem coeff_mul_eq_of_algebraicIndependent {K : Type*} [Field K] (ιK : K →+
   have h0 := hind (map jA F * C y - map jA G) (by
     rw [eval₂_sub, eval₂_mul, eval₂_C, eval₂_map, eval₂_map, ← hA, h, sub_self])
   have := congrArg (coeff μ) h0
-  rw [coeff_sub, mul_comm, coeff_C_mul, coeff_map, coeff_map, coeff_zero, sub_eq_zero,
+  rw [coeff_sub, mul_comm, coeff_C_mul, coeff_map, coeff_map, MvPolynomial.coeff_zero_apply, sub_eq_zero,
     mul_comm] at this
   exact this
 

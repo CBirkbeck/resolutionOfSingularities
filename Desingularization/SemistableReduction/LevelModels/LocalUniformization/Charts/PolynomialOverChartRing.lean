@@ -38,9 +38,9 @@ noncomputable def polyOverChartRing (h : C.IsStandardEtalePresentation θ G) : C
 theorem coeff_polyOverChartRing (h : C.IsStandardEtalePresentation θ G) (n : ℕ) : (((polyOverChartRing h).coeff n : C.R) : Ω) = G.coeff n := by
   classical
   rw [polyOverChartRing, finsetSum_coeff, Finset.sum_eq_single n]
-  · rw [coeff_monomial, if_pos rfl]
-  · intro b _ hb; rw [coeff_monomial, if_neg hb]
-  · intro hn; rw [coeff_monomial, if_pos rfl]; exact Subtype.ext (by simpa using hn)
+  · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
+  · intro b _ hb; rw [Polynomial.coeff_monomial_apply, if_neg hb]
+  · intro hn; rw [Polynomial.coeff_monomial_apply, if_pos rfl]; exact Subtype.ext (by simpa using hn)
 
 variable (C) in
 theorem mem_adjoin_of_val_mem_adjoin_image {S : Set C.R} {f : C.R}

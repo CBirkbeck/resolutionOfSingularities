@@ -55,7 +55,7 @@ theorem minpoly_coeff_mem_fractionFieldTate {s : ℕ} (hP : IsClosed (P : Set H)
   have hcoeff : ∀ k, μ.coeff k = if k < n + 1 then (l (ν.coeff k) : Pc) else 0 := by
     intro k
     rw [hμ, finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq' (Finset.range (n + 1)) k]
     simp only [Finset.mem_range]
   have hdeg : μ.natDegree ≤ n := by

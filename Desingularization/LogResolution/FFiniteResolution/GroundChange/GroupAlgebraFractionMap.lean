@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedFrameDistance
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
 universe u
@@ -301,8 +302,8 @@ private noncomputable def coeffwiseBasisCoord (i : ι) : MvPolynomial (Fin m) (P
   map_zero' := by simp
   map_add' H₁ H₂ := by
     ext μ
-    rw [coeff_add, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
-      coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_add, map_add, Finsupp.add_apply]
+    rw [MvPolynomial.coeff_add_apply, coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp),
+      coeff_sum_monomial_coeff (fun c => e.repr c i) (by simp), MvPolynomial.coeff_add_apply, map_add, Finsupp.add_apply]
 
 private lemma coeff_basisComponent (i : ι) (H : MvPolynomial (Fin m) (Polynomial (SeparableClosure κ))) (μ : Fin m →₀ ℕ) :
     coeff μ (coeffwiseBasisCoord e i H) = e.repr (coeff μ H) i := by
@@ -424,7 +425,7 @@ theorem mem_frameReduction_of_mem_span (M : Matrix (Fin m) (Fin m) E) (I : Set (
     obtain ⟨a₂, ha₂, hr₂⟩ := hR₂ J
     refine ⟨a₁ + a₂, ?_, ?_⟩
     · rw [MvPolynomial.coe_add, map_add, ← ha₁, ← ha₂]; rfl
-    · rw [map_add, hr₁, hr₂, MvPolynomial.coeff_add]
+    · rw [map_add, hr₁, hr₂, MvPolynomial.coeff_add_apply]
   | smul c x _ hx =>
     obtain ⟨G, hG, hR⟩ := hx
     obtain ⟨c', rfl⟩ := IsLocalRing.residue_surjective c

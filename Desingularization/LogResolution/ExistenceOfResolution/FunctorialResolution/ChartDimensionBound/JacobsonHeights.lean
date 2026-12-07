@@ -89,7 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     have hi2 : ψ.IsIntegral := RingHom.IsIntegral.tower_top (Int.castRingHom _) ψ (by
       rw [show ψ.comp (Int.castRingHom _) = algebraMap ℤ (S ⧸ m) from RingHom.ext_int _ _]; exact hi)
     have : Algebra.IsIntegral (MvPolynomial (Fin n) ℤ) (S ⧸ m) := ⟨fun x => hi2 x⟩
-    have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := MvPolynomial (Fin n) ℤ) (⊥ : Ideal (S ⧸ m))
+    have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := MvPolynomial (Fin n) ℤ) (⊥ : Ideal (S ⧸ m))
     have e : m.comap (algebraMap (MvPolynomial (Fin n) ℤ) S) =
         (⊥ : Ideal (S ⧸ m)).comap (algebraMap (MvPolynomial (Fin n) ℤ) (S ⧸ m)) := by
       ext x

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.StatementMixed
 import LargeCharacteristic.Excellent.StageChain
 import LargeCharacteristic.CharZero.Excellent
@@ -66,7 +67,7 @@ private theorem genericFibre_qgf_isLocalization :
     have h' := congrArg ULift.down h
     change ((x.down : ℤ) : ℚ) = ((y.down : ℤ) : ℚ) at h'
     rw [Int.cast_inj] at h'
-    rw [ULift.ext x y h']
+    rw [ULift.ext h']
 
 private def genericFibre_qgf_q :
     Spec (CommRingCat.of (ULift.{u} ℚ)) ⟶ Spec (CommRingCat.of (ULift.{u} ℤ)) :=
@@ -1493,21 +1494,21 @@ private theorem genericFibre_g2_boundary_chart {Y W : Scheme.{u}} {π : W ⟶ Y}
         C j ↔ st.tauElem j ∈ q := fun j => (hC j P).trans (genericFibre_g2_tau_mem_iff st hS2 c hc1 hc
           hg q hq hg' (hfree q hq) P.asIdeal hqP j).symm
     obtain ⟨hregq, hindq⟩ := hS6 q hq
-    have hprime : ∀ j, st.tauElem j ∈ q → (Ideal.span {algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
-        (Localization.AtPrime P.asIdeal) (zc j)}).IsPrime := by
+    have hprime : ∀ j, st.tauElem j ∈ q → (Ideal.span {(algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
+        (Localization.AtPrime P.asIdeal) (zc j))}).IsPrime := by
       intro j hτ
       let := φ.toAlgebra
       have : Module.Flat (Localization.AtPrime P.asIdeal) (Localization.AtPrime q) := hφf
       have : IsLocalHom (algebraMap (Localization.AtPrime P.asIdeal) (Localization.AtPrime q)) := hφl
       have : Module.FaithfullyFlat (Localization.AtPrime P.asIdeal) (Localization.AtPrime q) :=
         Module.FaithfullyFlat.of_flat_of_isLocalHom
-      have h1 : Ideal.map φ (Ideal.span {algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
-          (Localization.AtPrime P.asIdeal) (zc j)}) =
+      have h1 : Ideal.map φ (Ideal.span {(algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
+          (Localization.AtPrime P.asIdeal) (zc j))}) =
           Ideal.span {algebraMap st.algebra (Localization.AtPrime q) (st.tauElem j)} := by
         rw [Ideal.map_span, Set.image_singleton, hzu j, Ideal.span_singleton_mul_right_unit (u j).isUnit]
       have h2 := Ideal.comap_map_eq_self_of_faithfullyFlat (B := Localization.AtPrime q)
-        (Ideal.span {algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
-          (Localization.AtPrime P.asIdeal) (zc j)})
+        (Ideal.span {(algebraMap (BlowUp.blowUpChart (st.J (c • st.lam)) g)
+          (Localization.AtPrime P.asIdeal) (zc j))})
       have hτm : algebraMap st.algebra (Localization.AtPrime q) (st.tauElem j) ∈
           maximalIdeal (Localization.AtPrime q) :=
         (IsLocalization.AtPrime.to_map_mem_maximal_iff _ q _).mpr hτ

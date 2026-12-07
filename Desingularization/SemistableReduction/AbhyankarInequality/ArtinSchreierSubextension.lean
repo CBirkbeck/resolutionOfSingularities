@@ -24,7 +24,7 @@ theorem artinSchreierSubextensionExists_of_isTrivialOnBase {k : Type u} [Field k
   haveI : FiniteDimensional E M := IsSplittingField.finiteDimensional M f
   haveI : IsGalois E M := IsGalois.of_separable_splitting_field (p := f) has
   have haM : a ∈ M := hM ▸ IntermediateField.subset_adjoin _ _
-    ((mem_rootSet).mpr ⟨minpoly.ne_zero hai, minpoly.aeval E a⟩)
+    ((mem_rootSet_of_injective (algebraMap E Ω).injective (minpoly.ne_zero hai)).mpr (minpoly.aeval E a))
   set a' : M := ⟨a, haM⟩ with ha'
   obtain ⟨K, hK⟩ : ∃ K : IntermediateField E M, K = IntermediateField.adjoin E {a'} := ⟨_, rfl⟩
   have hPG : IsPGroup p (M ≃ₐ[E] M) := isPGroup_algEquiv hw E hG hdiv hres M

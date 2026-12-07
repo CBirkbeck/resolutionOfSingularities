@@ -32,7 +32,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hpS : monomial (j + 1) e ∈ reesAlgebra I := by
     rw [mem_reesAlgebra_iff]
     intro i
-    rw [coeff_monomial]
+    rw [Polynomial.coeff_monomial_apply]
     split_ifs with h
     · subst h; exact hE _ he
     · exact zero_mem _
@@ -40,7 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hp : p ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCompositionPowers.reesFiltrationIdeal I E hmul := by
     intro k
     show (monomial (j + 1) e).coeff k ∈ E k
-    rw [coeff_monomial]
+    rw [Polynomial.coeff_monomial_apply]
     split_ifs with h
     · subst h; exact he
     · exact zero_mem _

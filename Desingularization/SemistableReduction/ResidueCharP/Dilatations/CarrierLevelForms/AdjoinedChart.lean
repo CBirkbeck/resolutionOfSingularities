@@ -13,7 +13,7 @@ noncomputable def adjoinTermsChart (L : FunctionFieldFormOver g B K) (A' : Subal
     Subalgebra g.vE.integer K :=
   Algebra.adjoin g.vE.integer (L.incl '' (A' : Set L.FormField) ∪ {f | ∃ q ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.polytopeMonoid g.vE t, f = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm (inclUnits L e) q})
 
-def principalBoundary (K : Type u) [Field K] [Algebra g.Eb K] (ϖ : g.Eb) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K := fun R => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R {algebraMap g.Eb K ϖ}
+noncomputable def principalBoundary (K : Type u) [Field K] [Algebra g.Eb K] (ϖ : g.Eb) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K := fun R => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R {algebraMap g.Eb K ϖ}
 end
 
 variable {kk : Type u} [Field kk]

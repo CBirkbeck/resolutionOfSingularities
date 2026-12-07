@@ -14,9 +14,10 @@ section
 
 open Resolution
 
+set_option synthInstance.maxHeartbeats 150000 in
 lemma blowupFieldOfCoords_sum_smul {N : Type*} [CommRing N] {E : DerivationDatum N} (c : BlowupChartData N E.rank) (D : DerivationDatum c.chartRing)
     (h : D.rank = c.numContacts + c.complementRank) {ι : Type*} (s : Finset ι) (u : ι → c.chartRing) (η : ι → Fin D.rank → c.chartRing) :
-    blowupFieldOfCoords c D h (∑ i ∈ s, u i • η i) = ∑ i ∈ s, (u i : c.AdjoinRadicalAway) • blowupFieldOfCoords c D h (η i) := by
+    blowupFieldOfCoords c D h (∑ i ∈ s, (u i • η i : Fin D.rank → c.chartRing)) = ∑ i ∈ s, (u i : c.AdjoinRadicalAway) • blowupFieldOfCoords c D h (η i) := by
   classical
   induction s using Finset.induction_on with
   | empty => simp [blowupFieldOfCoords_zero]

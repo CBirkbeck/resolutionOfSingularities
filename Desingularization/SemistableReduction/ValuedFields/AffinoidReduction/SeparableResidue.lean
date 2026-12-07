@@ -29,7 +29,7 @@ lemma separable_mem_residueSubfield {K' L : Subfield P}
   let gO : Polynomial (stalk P) := ∑ i ∈ Finset.range (f.natDegree + 1), Polynomial.monomial i (a i)
   have hcoef : ∀ i, gO.coeff i = if i ∈ Finset.range (f.natDegree + 1) then a i else 0 := by
     intro i
-    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hgO : gO.map (IsLocalRing.residue (stalk P)) =
       f.map (algebraMap (restrictedSubring K') (IsLocalRing.ResidueField (stalk P))) := by

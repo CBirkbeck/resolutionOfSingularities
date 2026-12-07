@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.AlgebraicIndependenceOfReduction
 open MvPowerSeries
 
@@ -67,7 +68,7 @@ theorem isAlgebraic_of_relation (hR1 : ∀ (a : N) I, ‖coeff I (R a)‖ ≤ �
   refine ⟨P, ?_, ?_⟩
   · intro h
     have := congrArg (fun P => Polynomial.coeff P n₀) h
-    simp only [P, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at this
+    simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single n₀ (fun b _ hb => if_neg hb)
       (fun h' => absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hn₀)) h'), if_pos rfl] at this
     exact reduction_algebraMap_ne_zero R hR1 hR2 (qN n₀) hq1 (congrArg Subtype.val this)

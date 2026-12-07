@@ -60,7 +60,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hU := hG.1 p hp
   have : Monoid.FG M := hM.2.2.1
   obtain ⟨s, hsK, hs⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FinitelyGeneratedMonoids.exists_finite_generators_of_fg (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.superlevelSet μ q)
-  obtain ⟨t, ht⟩ := hM.2.2.1.fg_top
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
   let S : Finset (GrothendieckGroup M) :=
     t.image GrothendieckGroup.of ∪ s.image fun i => GrothendieckGroup.of i / GrothendieckGroup.of k
   have hS : ∀ m, GrothendieckGroup.of m ∈ Submonoid.closure (S : Set (GrothendieckGroup M)) := by

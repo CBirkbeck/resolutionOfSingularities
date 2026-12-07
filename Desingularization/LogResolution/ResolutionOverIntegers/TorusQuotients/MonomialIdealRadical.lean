@@ -35,7 +35,7 @@ theorem spanIn_subset_radicalIn_singleton {R : Subalgebra k K} {m : K} (hm : m �
   clear hx
   induction hx' using Submodule.span_induction with
   | mem y hy => exact hS hy
-  | zero => exact (mem_radicalIn_singleton_iff hm).2 ⟨R.zero_mem, by convert (Ideal.span {(⟨m, hm⟩ : R)}).radical.zero_mem; simp⟩
+  | zero => exact (mem_radicalIn_singleton_iff hm).2 ⟨R.zero_mem, by convert (Ideal.span {(⟨m, hm⟩ : R)}).radical.zero_mem⟩
   | add a b _ _ ha hb =>
       obtain ⟨ha1, ha2⟩ := (mem_radicalIn_singleton_iff hm).1 ha
       obtain ⟨hb1, hb2⟩ := (mem_radicalIn_singleton_iff hm).1 hb
@@ -48,8 +48,6 @@ theorem spanIn_subset_radicalIn_singleton {R : Subalgebra k K} {m : K} (hm : m �
       · rw [Subalgebra.smul_def, smul_eq_mul]; exact R.mul_mem r.2 ha1
       · have := Ideal.mul_mem_left _ r ha2
         convert this using 1
-        apply Subtype.ext
-        simp [Subalgebra.smul_def]
 
 theorem mul_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} {a b : K} (ha : a ∈ boundaryMonoid π R) (hb : b ∈ boundaryMonoid π R) :
     a * b ∈ boundaryMonoid π R := by

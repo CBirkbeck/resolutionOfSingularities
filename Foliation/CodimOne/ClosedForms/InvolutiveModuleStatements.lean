@@ -73,7 +73,7 @@ def StraightenModuleAlongTransverse : Prop :=
           ∃ e : MvPowerSeries σ K, IsUnit e ∧ taylorProjection K D w (X (b : σ)) = e * X (b : σ)) ∧
         (∃ v : Fin c → MvPowerSeries σ K, ∀ t, Ψ (taylorProjection K D w (v t)) = X (Sum.inl (Sum.inr t))) ∧
         (∀ f, D f = 0 ↔ ∃ g, f = straighteningInclusion Ψ g) ∧
-        (∀ f, Ψ (D f) = pderiv K (Sum.inr 0) (Ψ f)) ∧
+        (∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f)) ∧
 
         IsFreeInvolutiveLogModule K (standardBoundary B c) TT1 (ρ - 1) ∧
         (∀ Y1 ∈ TT1, ∀ Y, IsCoeffwiseExtension Ψ Y1 Y → Y ∈ TT) ∧
@@ -95,7 +95,7 @@ def StraighteningOfModuleExists : Prop :=
       IsFreeInvolutiveLogModule K (standardBoundary B c) TT' (ρ - a) ∧
       (∀ Y ∈ TT', ∀ f, Y f ∈ IsLocalRing.maximalIdeal (MvPowerSeries (B ⊕ Fin c) K)) ∧
       ∃ Ds : Fin a → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K),
-        (∀ t f, Ψ (Ds t f) = pderiv K (Sum.inr t) (Ψ f)) ∧ (∀ t, Ds t ∈ TT) ∧
+        (∀ t f, Ψ (Ds t f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) ∧ (∀ t, Ds t ∈ TT) ∧
         (∀ Y1 ∈ TT', ∀ Y, IsCoeffwiseExtension Ψ Y1 Y → Y ∈ TT) ∧
         {Y | Y ∈ TT ∧ ∀ t, Y (adjoinedVariable Ψ t) = 0} =
           (Submodule.span (MvPowerSeries σ K) {Y | ∃ Y1 ∈ TT', IsCoeffwiseExtension Ψ Y1 Y} : Set _) ∧

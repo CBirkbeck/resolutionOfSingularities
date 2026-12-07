@@ -31,7 +31,7 @@ theorem exists_chart_monomialHullGenerators_of_logCoordinates [FaithfulSMul k K]
   have hface0 : ∀ q ∈ C.Q, IsUnitIn R (unitMonomial C.e q) → q = 0 := fun q hq hU =>
     C.inj q hq 0 C.Q.zero_mem (unitMonomial C.e q) hU
       (by show unitMonomial C.e q = unitMonomial C.e q * unitMonomial C.e 0; rw [ToricChart.ConvexFaceDuality.unitMonomial_zero, mul_one])
-  obtain ⟨Sg, hSg⟩ := C.fg
+  obtain ⟨Sg, hSg, -⟩ := C.fg.exists_minimal_closure_eq
   have hmin : ∀ f : SI, ∃ Tf : Set K, Tf.Finite ∧ Tf ⊆ boundaryMonoid (pullback X π₀) R ∧ (f : K) ∈ spanIn R Tf ∧
       ∀ M ⊆ boundaryMonoid (pullback X π₀) R, (f : K) ∈ spanIn R M → Tf ⊆ spanIn R M := fun f =>
     hMin K X π₀ V p Fact.out hpu hpX htX hG R hR (Or.inl ⟨_, hprin R hRA1⟩) f (hA1R (hA₀A1 (hSIA f.2)))

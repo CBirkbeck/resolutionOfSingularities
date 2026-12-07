@@ -78,7 +78,8 @@ theorem algebraicIndependent_option_of_mul_mem_ideal {k : Type u} [Field k] {K :
       apply ih
       rw [hQ] at hsplit
       exact (mul_eq_zero.mp hsplit.symm).resolve_right hW0
-  ext j : 1
+  apply Polynomial.ext
+  intro j
   rw [key j Q hQ, Polynomial.coeff_zero]
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.CoefficientFields

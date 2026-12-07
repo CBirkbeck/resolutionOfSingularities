@@ -743,7 +743,7 @@ lemma isChartDerivation_of_point (ψ : Q.Chart h₁ h₂ →+* Λ) (σ : powerSu
     (hT : Φ (Q.chartParameter h₁ h₂) = TrivSqZeroExt.inl t) : IsChartDerivation k Q h₁ h₂ ψ (fun c => (Φ c).snd) := by
   refine ⟨fun a b => by
     show (Φ (a + b)).snd = (Φ a).snd + (Φ b).snd
-    rw [map_add, TrivSqZeroExt.snd_add], fun a b => ?_, fun c => ?_, ?_⟩
+    rw [RingHom.map_add, TrivSqZeroExt.snd_add], fun a b => ?_, fun c => ?_, ?_⟩
   · show (Φ (a * b)).snd = ψ a • (Φ b).snd + ψ b • (Φ a).snd
     rw [map_mul, TrivSqZeroExt.snd_mul, hfst a, hfst b, op_smul_eq_smul]
   · have hab : algebraMap k A c - quotientLift _ (κ' (algebraMap k _ c)) ∈ Q.baseIdeal ^ m := by
@@ -755,10 +755,10 @@ lemma isChartDerivation_of_point (ψ : Q.Chart h₁ h₂ →+* Λ) (σ : powerSu
         algebraMap Q.bigradedAlgebra _ (algebraMap A Q.bigradedAlgebra (quotientLift _ (κ' (algebraMap k _ c)))) +
         algebraMap Q.bigradedAlgebra _ (algebraMap A Q.bigradedAlgebra
           (algebraMap k A c - quotientLift _ (κ' (algebraMap k _ c)))) := by
-      rw [← map_add, ← map_add, add_sub_cancel]
+      rw [← RingHom.map_add, ← RingHom.map_add, add_sub_cancel]
       rfl
     show (Φ (algebraMap A (Q.Chart h₁ h₂) (algebraMap k A c))).snd = 0
-    rw [e1, map_add, hov, hlev _ hab, add_zero, TrivSqZeroExt.snd_inl]
+    rw [e1, RingHom.map_add, hov, hlev _ hab, add_zero, TrivSqZeroExt.snd_inl]
   · show (Φ (Q.chartParameter h₁ h₂)).snd = 0
     rw [hT, TrivSqZeroExt.snd_inl]
 

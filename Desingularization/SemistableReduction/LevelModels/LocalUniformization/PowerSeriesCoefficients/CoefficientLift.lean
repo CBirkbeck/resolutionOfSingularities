@@ -116,7 +116,7 @@ noncomputable def mapCoeffs (A : Subalgebra vk.integer K) (B : Subalgebra vk.int
     rw [liftCoeffs_eq A ((0 : B) : MvPowerSeries σ K) _ 0 (by simp), map_zero]
   map_add' b c := by
     rw [liftCoeffs_eq A ((b + c : B) : MvPowerSeries σ K) _ (liftCoeffs A b (hB _ b.2) + liftCoeffs A c (hB _ c.2))
-      (by rw [map_add, map_liftCoeffs, map_liftCoeffs]; rfl), map_add]
+      (by rw [RingHom.map_add, map_liftCoeffs, map_liftCoeffs]; rfl), RingHom.map_add]
 
 lemma coeff_mapCoeffs (A : Subalgebra vk.integer K) (B : Subalgebra vk.integer (MvPowerSeries σ K)) (hB : ∀ b ∈ B, HasCoeffsIn (A : Set K) b)
     (φ : A →ₐ[vk.integer] K') (b : B) (d : σ →₀ ℕ) : coeff d (mapCoeffs A B hB φ b) = φ ⟨coeff d (b : MvPowerSeries σ K), hB _ b.2 d⟩ := by

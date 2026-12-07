@@ -15,11 +15,9 @@ theorem lift_injective_comp {B B' B'' M N N' : Type*} [CommRing B] [CommRing B']
       = g.liftBaseChange B'' (LinearMap.lTensor B'' (f.liftBaseChange B') x) := by
     intro x
     induction x with
-    | zero => simp
     | add a b ha hb => simp only [map_add, ha, hb]
     | tmul c y =>
       induction y with
-      | zero => simp
       | add a b ha hb => simp only [TensorProduct.tmul_add, map_add, ha, hb]
       | tmul b m =>
         simp only [e, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.liftBaseChange_tmul,

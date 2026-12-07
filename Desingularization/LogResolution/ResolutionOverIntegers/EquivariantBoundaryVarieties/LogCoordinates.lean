@@ -92,9 +92,12 @@ theorem nonempty_logCoordinates_of_isRegularLocalRing (hB : ChartAxioms k) {R : 
     rintro _ ⟨a, -, ha, -⟩; exact absurd (Subsingleton.elim _ _) ha
   refine ⟨⟨0, c, (fun i => i.elim0), ⊤, y, ?_, (fun _ _ _ _ => trivial), ?_, ?_, hyR, ?_, ?_, ?_, ?_,
     (fun a _ b _ _ _ _ => Subsingleton.elim a b), ⟨0, trivial, (fun _ _ => ⟨0, trivial⟩), ?_⟩⟩⟩
-  · exact ⟨∅, by ext a; simp [Subsingleton.elim a 0]⟩
+  · refine (AddSubmonoid.fg_iff _).2 ⟨∅, eq_top_iff.2 ?_, Set.finite_empty⟩
+    intro a _
+    rw [Subsingleton.elim a 0]
+    exact zero_mem _
   · simp
-  · intro a _; simp
+  · intro a _; simp <;> exact zero_mem _
   · rw [hempty, Set.empty_union]; exact hmax
   · rw [hmono, ringKrullDim_eq_of_ringEquiv (RingEquiv.quotientBot R)]; exact hdim
   · rw [zero_add]; exact hdim

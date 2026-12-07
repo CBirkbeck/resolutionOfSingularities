@@ -127,7 +127,7 @@ theorem exists_compRescale_root_eq_add_derivative_mul (q : SeriesAlgHom k K σ) 
   have hQc : ∀ m, Q.coeff m = Polynomial.X.coeff m - C (δ ^ m * δ⁻¹ ^ 2) * T.coeff m := by
     intro m
     rw [hQdef, Polynomial.coeff_sub, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     by_cases hm : m ∈ Finset.range (T.natDegree + 1)
     · rw [if_pos hm]

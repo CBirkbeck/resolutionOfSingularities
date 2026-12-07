@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Stage.GradedLocal
 import LargeCharacteristic.Stage.Points
 import LargeCharacteristic.Foundations.Dimension
@@ -576,7 +577,7 @@ private theorem ringKrullDimLocalization_eq_zero_of_aeval_mem (k : Type*) [Field
     simp [Algebra.smul_def, w]
   ext β
   by_contra hne
-  simp only [MvPolynomial.coeff_zero] at hne
+  simp only [MvPolynomial.coeff_zero_apply] at hne
   have hβ : β ∈ P.support := MvPolynomial.mem_support_iff.2 hne
   have hcoeff : ((MvPolynomial.aeval u P : S) : Laurent R r).coeff (deg β) =
       P.coeff β • (w β : Laurent R r).coeff (deg β) := by

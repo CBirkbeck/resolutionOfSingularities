@@ -23,7 +23,7 @@ theorem exists_algebraMap_sub_mem_maximal_of_fg [IsAlgClosed k] {A : Subalgebra 
   have : Algebra.FiniteType k (A ⧸ m) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k m) (Ideal.Quotient.mkₐ_surjective k m)
   have : Module.Finite k (A ⧸ m) := finite_of_finite_type_of_isJacobsonRing k (A ⧸ m)
-  have : Algebra.IsIntegral k (A ⧸ m) := inferInstance
+  have : Algebra.IsIntegral k (A ⧸ m) := Algebra.IsIntegral.of_finite k (A ⧸ m)
   obtain ⟨c, hc⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := A ⧸ m)).2 (Ideal.Quotient.mk m a)
   refine ⟨c, ?_⟩
   rw [← Ideal.Quotient.eq, ← hc]

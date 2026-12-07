@@ -54,7 +54,7 @@ theorem DescentHypotheses.radical_eq_radical_singleton (hB : BirationalAlgebra.S
         refine mul_mem_span (pow_mem ?_ N) hN
         have := (isUnit_inv hmx).1; rwa [inv_div] at this
       have hI := hK.krad τ H.keep H.sub H.hrad
-      have := hK.ff τ H.move H.pt H.keep H.gen (fun f hf => hf.1)
+      have := hK.ff τ H.move H.pt H.keep H.gen (by intro f hf; exact hf.1)
         (span_subset_subalgebra (Set.singleton_subset_iff.mpr (pow_mem hx.1 N))) span_radical (span_idem _ _) hI
         (H.preservesCoeffs_span_singleton hK (pow_mem_monomials H.sub hx N)) (by
           rw [span_span_of_le (H.le hB)]

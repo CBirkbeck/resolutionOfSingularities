@@ -81,7 +81,7 @@ theorem exists_finset_le_of_X_mem {A : Subalgebra vk.integer K} {N : ℕ} [Algeb
       intro r
       induction r using MvPolynomial.induction_on with
       | C a => rw [hC]; exact hA a
-      | add p q hp hq => rw [map_add, Subalgebra.coe_add]; exact Q.add_mem hp hq
+      | add p q hp hq => rw [RingHom.map_add, Subalgebra.coe_add]; exact Q.add_mem hp hq
       | mul_X p i hp => rw [map_mul, Subalgebra.coe_mul, hX]; exact Q.mul_mem hp (hQX i)
     have hall : ∀ y : B, y ∈ Algebra.adjoin (MvPolynomial (Fin N) A) (G : Set B) →
         (y : MvPowerSeries (Fin N) K) ∈ Q := by

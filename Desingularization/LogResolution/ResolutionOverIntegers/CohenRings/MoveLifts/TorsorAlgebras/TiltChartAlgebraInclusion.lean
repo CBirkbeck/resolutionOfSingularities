@@ -131,7 +131,7 @@ theorem exists_homogeneous_numerator (CD : TiltChart TD ek) {wa : Fin (j + TD.r)
         = LocalizedDoubleChart.ringToTiltQuotient H (ψ * (⟨a, LocalizedDoubleChart.le_of_eq_away H.affineRing_eq_away a.2⟩ : CD.D.R) ^ n) := by rw [map_mul, map_pow]
       _ = LocalizedDoubleChart.ringToTiltQuotient H (⟨(A' : TD.Kh), LocalizedDoubleChart.le_of_eq_away H.affineRing_eq_away A'.2⟩ +
           ⟨∏ i, TD.coord i ^ TD.α i, prod_coord_pow_mem_affineRing H⟩ * ⟨_, hz'R⟩) := by rw [eR]
-      _ = _ := by rw [map_add, map_mul, hX0, zero_mul, add_zero]
+      _ = _ := by rw [RingHom.map_add, map_mul, hX0, zero_mul, add_zero]
     rw [ha', hA''] at key
     rw [hq]; exact key
   · intro Q hQ hgQ hXQ hU

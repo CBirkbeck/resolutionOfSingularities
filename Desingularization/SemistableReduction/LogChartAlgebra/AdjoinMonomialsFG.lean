@@ -11,7 +11,7 @@ theorem adjoinMonomials_fg (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSub
     (adjoinMonomials A e Q').FG := by
   classical
   obtain ⟨TA, hTA⟩ := hA
-  obtain ⟨G, hG⟩ := hQ'
+  obtain ⟨G, hG, -⟩ := hQ'.exists_minimal_closure_eq
   refine ⟨TA ∪ G.image (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e), le_antisymm ?_ ?_⟩
   · refine Algebra.adjoin_le ?_
     intro x hx
@@ -34,7 +34,7 @@ theorem exists_adjoinMonomials_le_away (A : Subalgebra k K) (e : Fin r → Kˣ) 
     (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤) (hQ' : Q'.FG) (hmA : ∀ b ∈ Q, Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e b ∈ A) :
     ∃ b₀ ∈ Q, adjoinMonomials A e Q' ≤ away A (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e b₀) := by
   classical
-  obtain ⟨G, hG⟩ := hQ'
+  obtain ⟨G, hG, -⟩ := hQ'.exists_minimal_closure_eq
   obtain ⟨b₀, hb₀, hGb⟩ := exists_mem_forall_add_mem_of_closure_eq_top hQ G
   refine ⟨b₀, hb₀, Algebra.adjoin_le ?_⟩
   have hinv : (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e b₀)⁻¹ ∈ away A (Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e b₀) := Algebra.subset_adjoin (Or.inr rfl)

@@ -16,7 +16,7 @@ theorem mem_interior_of_hasNormalizedTubeNeighborhood (P : A.Point → Prop) (S 
 
 theorem hasNormalizedTubeNeighborhood_of_mem_interior (P : A.Point → Prop) (S : Set (NormalizedTubeSpace A)) (hSatisfiesP : ∀ u ∈ S, P u.1) (u : NormalizedTubeSpace A)
     (h : u ∈ interior S) : HasNormalizedTubeNeighborhood A.F P u.1 :=
-  (hasNormalizedTubeNeighborhood_iff_mem_interior P u).2 (interior_mono hSatisfiesP h)
+  (hasNormalizedTubeNeighborhood_iff_mem_interior P u).2 (interior_mono (by intro u hu; exact hSatisfiesP u hu) h)
 
 theorem logNorm_idealPow_sub_le_mul_iff (L : AlgebraicLemmas vk) (a b : StableRationalIdeal A) (w : NormalizedTubeSpace A) (y : ℝ) :
     A.logNorm (idealPow a.1.1 b.1.2) w.1 - A.logNorm (idealPow b.1.1 a.1.2) w.1 ≤ y * ((a.1.2 * b.1.2 : ℕ) : ℝ) ↔

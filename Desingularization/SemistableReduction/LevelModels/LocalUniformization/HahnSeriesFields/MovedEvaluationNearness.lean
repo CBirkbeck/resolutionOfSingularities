@@ -59,7 +59,7 @@ theorem norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (x y : ι → Ω)
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hx j (Finset.mem_insert_self _ _))) ih'
     · rw [norm_mul, norm_prod]
       refine lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) ?_) (h j (Finset.mem_insert_self _ _))
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i hi => hy i (Finset.mem_insert_of_mem hi)
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i hi => hy i (Finset.mem_insert_of_mem hi)
 
 theorem norm_evalMovedHom_sub_evalAlgHom_lt_one {B : Subalgebra (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (normValuation Ω)) Ω} {a a' : Fin N → Ω} (ha1 : ∀ i, ‖a i‖ = 1) (haa : ∀ i, ‖a' i - a i‖ < 1)
     (hB1 : ∀ f ∈ B, ‖f‖ ≤ 1) (φ : B →ₐ[Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (normValuation Ω)] Ω) (hφ : ∀ f : B, ‖φ f - f‖ < 1)

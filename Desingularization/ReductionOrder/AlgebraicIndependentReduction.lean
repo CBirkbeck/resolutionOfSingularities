@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.ReductionOrder.UnitBallReduction
 import Desingularization.ReductionOrder.AlgebraicIndependentAlgHom
 
@@ -133,7 +134,7 @@ theorem exists_norm_coeff_le_of_algebraicIndependent {ι : Type*} (hall : ∀ ρ
   have hne : MvPolynomial.map (IsLocalRing.residue (unitBall Q)) G' ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff J₀) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
     have h1 : ‖((MvPolynomial.coeff J₀ G' : unitBall Q) : Q)‖ = 1 := by
       have e := congrArg (MvPolynomial.coeff J₀) hG'
       rw [MvPolynomial.coeff_map] at e

@@ -31,7 +31,8 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.exist_
       · exact (h17 i hi).elim fun hm hQ => ⟨⟨_, hm⟩, rfl, hQ⟩
       · intro D Q _ hQ
         rw [if_pos (Finset.mem_univ D)]
-        exact (h18 i hi D Q hQ).trans Ideal.span_le.symm
+        rw [_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.constantContraction, Ideal.span_le]
+        exact h18 i hi D Q hQ
       · intro D hD
         exact absurd (Finset.mem_univ D) hD
     · have h' := (h21 i' hi' i hi).1

@@ -16,7 +16,7 @@ theorem map_quotientFaceEquiv_map_mk (k : Type u) [CommRing k] {r : ℕ} (Q : Ad
     refine ⟨fun hy => ?_, Ideal.mem_map_of_mem _⟩
     obtain ⟨y', hy', he⟩ := (Ideal.mem_map_iff_of_surjective _ (facePolyProjection_surjective k Q p G c hG)).1 hy
     have hk : y' - y ∈ RingHom.ker (facePolyProjection k Q p G c hG) := by
-      rw [RingHom.mem_ker, map_sub, he, sub_self]
+      rw [RingHom.mem_ker, RingHom.map_sub, he, sub_self]
     rw [ker_facePolyProjection] at hk
     simpa using w.sub_mem hy' (hw hk)
   ext x
@@ -27,7 +27,7 @@ theorem map_quotientFaceEquiv_map_mk (k : Type u) [CommRing k] {r : ℕ} (Q : Ad
     obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective x'
     rw [quotientFaceEquiv_mk] at he
     have hk : y' - y ∈ RingHom.ker (facePolyProjection k Q p G c hG) := by
-      rw [RingHom.mem_ker, map_sub, he, sub_self]
+      rw [RingHom.mem_ker, RingHom.map_sub, he, sub_self]
     rw [ker_facePolyProjection] at hk
     have hy' := (mk_mem_map_quotient_mk_iff w _ hw y').1 hx'
     simpa using w.sub_mem hy' (hw hk)

@@ -152,7 +152,7 @@ theorem exists_eq_X_pow_sub_C_mul_add_of_coeff_mem_le_one {l : IntermediateField
       rw [natDegree_X_pow_sub_C, natDegree_one] at this; exact hq this
     calc _ ≤ (hO %ₘ GO).natDegree := natDegree_map_le
       _ < GO.natDegree := natDegree_modByMonic_lt _ hGm hG1
-      _ = q := natDegree_X_pow_sub_C
+      _ = q := natDegree_X_pow_sub_C _
 
 theorem infDist_le {E : IntermediateField k Ω} (T : Ω) {b : Ω} (hb : b ∈ E) : LocalMonomialization.infDist w T E ≤ w (T - b) :=
   ciInf_le (OrderBot.bddBelow _) (⟨b, hb⟩ : E)

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.HomogeneousComponents
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization
@@ -27,11 +28,11 @@ theorem coeff_mem_piece_of_mul_eq (u v : Fin j → ℤ) : ∀ (n : ℕ) (p q r :
     intro p q r hp _ _ _ _ m
     have : p = 0 := by
       rw [← MvPolynomial.support_eq_empty]; exact Finset.card_eq_zero.1 (Nat.le_zero.1 hp)
-    rw [this, coeff_zero]; exact (G.pc _).zero_mem
+    rw [this, MvPolynomial.coeff_zero_apply]; exact (G.pc _).zero_mem
   | succ n ih =>
     intro p q r hp hq hpqr hqc hrc m
     by_cases hp0 : p = 0
-    · rw [hp0, coeff_zero]; exact (G.pc _).zero_mem
+    · rw [hp0, MvPolynomial.coeff_zero_apply]; exact (G.pc _).zero_mem
     let o : MonomialOrder (Fin j) := MonomialOrder.lex
     set dp := o.degree p with hdp
     set dq := o.degree q with hdq

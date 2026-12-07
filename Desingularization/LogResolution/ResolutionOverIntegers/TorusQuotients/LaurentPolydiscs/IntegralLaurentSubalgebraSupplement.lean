@@ -24,7 +24,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDesce
     (algebraMap K K' ((c.σ (c.C.coord i) : c.A) : K))⁻¹ ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSubalgebraEvaluation.laurentSubalgebra c.A (c.σ (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.boundaryMonomial c)) v := by
   set X : Fin c.n → K' := fun j => algebraMap K K' ((c.σ (c.C.coord j) : c.A) : K) with hXd
   have hPi : algebraMap K K' ((c.σ (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.boundaryMonomial c) : c.A) : K) = ∏ j, X j ^ c.C.α j := by
-    simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.boundaryMonomial, map_prod, map_pow, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, hXd]
+    simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.boundaryMonomial, map_prod, map_pow, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, hXd]
   have hπ' : algebraMap K K' ((c.σ (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.boundaryMonomial c) : c.A) : K) ≠ 0 :=
     (map_ne_zero_iff _ (algebraMap K K').injective).mpr hπ
   rw [hPi] at hπ'

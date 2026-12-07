@@ -155,10 +155,10 @@ lemma restrictYZero_rename {m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin M1 �
         rcases i with l | r
         · exact hk ⟨l, by simpa using hi⟩
         · simp at hi)
-      rwa [Finsupp.mapDomain_apply Sum.inl_injective] at this
+      rwa [Finsupp.mapDomain_apply_of_injective Sum.inl_injective] at this
     · intro h t ht
       rcases t with k | r
-      · rw [Finsupp.mapDomain_apply Sum.inl_injective]
+      · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
         exact h k (by rintro ⟨l, rfl⟩; exact ht ⟨Sum.inl l, rfl⟩)
       · exact Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)
   by_cases hc : ∀ k ∉ Set.range e, J k = 0
@@ -166,9 +166,9 @@ lemma restrictYZero_rename {m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin M1 �
     change _ = coeff (Finsupp.mapDomain Sum.inl _) G
     refine congrArg (fun K => coeff K G) (Finsupp.ext fun i => ?_)
     rcases i with l | r
-    · rw [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply Sum.inl_injective, Finsupp.comapDomain_apply]
+    · rw [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.comapDomain_apply]
       change (Finsupp.mapDomain Sum.inl J : Fin m' ⊕ Fin M1' →₀ ℕ) (Sum.inl (e l)) = _
-      rw [Finsupp.mapDomain_apply Sum.inl_injective]
+      rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
     · rw [Finsupp.comapDomain_apply, Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
       exact (Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)).symm
   · rw [if_neg (fun h => hc (hcond.1 h)), if_neg hc]

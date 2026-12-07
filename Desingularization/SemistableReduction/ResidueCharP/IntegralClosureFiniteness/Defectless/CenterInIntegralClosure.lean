@@ -33,7 +33,7 @@ theorem centerInIntegralClosure_isPrime {O : Subring K} {V : ValuationSubring K}
 
 theorem centerInIntegralClosure_isMaximal {O : Subring K} {V : ValuationSubring K} (hV : Dominates O V) : (centerInIntegralClosure O V hV).IsMaximal := by
   haveI := centerInIntegralClosure_isPrime hV
-  apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := O)
+  apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := O)
   rw [Ideal.isMaximal_iff]
   refine ⟨?_, ?_⟩
   · intro h

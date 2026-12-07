@@ -73,7 +73,7 @@ theorem isSeparable_adjoin_residue (i : K →ₐ[k] K') (R₀ : Subalgebra vk.in
       exact SC.algebraMap_mem _
     | add x y hx hy ihx ihy =>
       have : (⟨x + y, hTA (add_mem hx hy)⟩ : S) = ⟨x, hTA hx⟩ + ⟨y, hTA hy⟩ := rfl
-      rw [this, map_add]; exact SC.add_mem ihx ihy
+      rw [this, RingHom.map_add]; exact SC.add_mem ihx ihy
     | mul x y hx hy ihx ihy =>
       have : (⟨x * y, hTA (mul_mem hx hy)⟩ : S) = ⟨x, hTA hx⟩ * ⟨y, hTA hy⟩ := rfl
       rw [this, map_mul]; exact SC.mul_mem ihx ihy
@@ -83,7 +83,7 @@ theorem isSeparable_adjoin_residue (i : K →ₐ[k] K') (R₀ : Subalgebra vk.in
   have he0 : residue S ⟨e, hTA he⟩ ≠ 0 := (ExistsHomogeneousLogCoord.isUnitIn_iff_residue_ne_zero S ⟨e, hTA he⟩).1 heu
   have hz : residue S (g * ⟨e, hTA he⟩ - ⟨n, hTA hn⟩) = 0 :=
     (ExistsHomogeneousLogCoord.mem_nonunitsIn_iff_residue_eq_zero S _).1 hfe
-  rw [map_sub, map_mul, sub_eq_zero] at hz
+  rw [RingHom.map_sub, map_mul, sub_eq_zero] at hz
   have : residue S g = residue S ⟨n, hTA hn⟩ / residue S ⟨e, hTA he⟩ := by
     rw [← hz, mul_div_cancel_right₀ _ he0]
   rw [← mem_separableClosure_iff, this]

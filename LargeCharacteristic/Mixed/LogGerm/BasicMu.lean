@@ -1253,8 +1253,7 @@ theorem logBasicMu_exists_quot_equiv (a b : D) :
       ∀ (d : D) m, g (Ideal.Quotient.mk (Ideal.span {a}) d • m) =
         Ideal.Quotient.mk (Ideal.span {b}) d • g m := by
   classical
-  have key : ∀ a b : D, ∃ E : ((D ⧸ Ideal.span {a}) ⧸ (Ideal.span {Ideal.Quotient.mk
-      (Ideal.span {a}) b} • ⊤ : Submodule (D ⧸ Ideal.span {a}) (D ⧸ Ideal.span {a}))) ≃ₗ[D]
+  have key : ∀ a b : D, ∃ E : ((D ⧸ Ideal.span {a}) ⧸ (Ideal.span {(Ideal.Quotient.mk (Ideal.span {a}) b)} • ⊤ : Submodule (D ⧸ Ideal.span {a}) (D ⧸ Ideal.span {a}))) ≃ₗ[D]
       (D ⧸ (Ideal.span {a} ⊔ Ideal.span {b})), True := by
     intro a b
     let L : D →ₗ[D] ((D ⧸ Ideal.span {a}) ⧸ (Ideal.span {Ideal.Quotient.mk (Ideal.span {a}) b} • ⊤ :

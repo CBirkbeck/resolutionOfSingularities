@@ -20,7 +20,7 @@ theorem orthonormal_le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ]
 theorem le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {u : σ → E}
     (hu : ∀ s, ‖u s‖ ≤ 1) (I : σ → Fin p) : ‖monomialOrder u I‖ ≤ 1 := by
   rw [monomialOrder, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu s)
 
 theorem orthonormal_unique {E : Type u} [NormedField E] [CharP E p] {σ : Type} [Fintype σ] [DecidableEq σ]

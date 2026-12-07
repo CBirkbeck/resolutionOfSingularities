@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Invariant.ReductionSteps
 import LargeCharacteristic.Invariant.Admissible
 import LargeCharacteristic.Foundations.GaugeACC

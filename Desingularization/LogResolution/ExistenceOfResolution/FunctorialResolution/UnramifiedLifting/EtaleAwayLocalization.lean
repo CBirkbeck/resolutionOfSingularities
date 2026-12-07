@@ -51,7 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   haveI hP : P.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers s) Bs q
     inferInstance hdisj
   have hcomap : P.comap (algebraMap A Bs) = q :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers s) Bs inferInstance hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers s) Bs inferInstance hdisj
   let Lp := Localization.AtPrime P
   haveI hLp0 := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
     (Submonoid.powers s) Lp P

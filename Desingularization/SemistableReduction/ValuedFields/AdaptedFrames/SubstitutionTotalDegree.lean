@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.ResidueMapProperties
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.ChartData
 open MvPolynomial
@@ -133,7 +134,7 @@ theorem span_reduction {T : Desingularization.SemistableReduction.RegularModels.
         simp only [_root_.map_sub, _root_.map_sum, map_mul, hRO, hHO]
       rw [e1]
       ext I
-      rw [coeff_map, coeff_zero, residue_eq_zero_iff_norm_lt_one]
+      rw [coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff_norm_lt_one]
       have h3 := hsub I
       rw [← e2, coeff_map] at h3
       exact h3

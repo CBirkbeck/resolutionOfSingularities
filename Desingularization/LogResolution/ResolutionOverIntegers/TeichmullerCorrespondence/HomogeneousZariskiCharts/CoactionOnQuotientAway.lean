@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.GradedRingOfCoaction
 import Mathlib.RingTheory.RingHom.Unramified
 import Mathlib.RingTheory.RingHom.Etale

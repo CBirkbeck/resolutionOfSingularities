@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.JetTubes.JetSetup.ChartImagesInFunctionField
 import Desingularization.Statements
 import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
@@ -175,8 +176,8 @@ theorem eq_zero_of_toFunctionField_eq_zero {h : MvPolynomial (Fin S.L) k} (hh : 
     exact ((IsLocalization.Away.algebraMap_isUnit _).map _).mul (IsLocalization.Away.algebraMap_isUnit _)
   ext mo
   have h3 := congrArg (MvPolynomial.coeff mo) hZ
-  rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at h3
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at h3
+  rw [MvPolynomial.coeff_zero_apply]
   have h4 := congrArg Subtype.val h3
   rw [Subalgebra.coe_mul] at h4
   exact (hu.mul_right_eq_zero).1 h4

@@ -75,7 +75,7 @@ lemma composeExpansions_eq_rename_inl_of_eq_C {σ₁ σ₂ : Type} (t₁ : K →
   · obtain ⟨d₀, rfl⟩ := hd
     rw [coeff_mapDomain_rename Sum.inl_injective]
     have : Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.mapDomain (Sum.inl : σ₁ → σ₁ ⊕ σ₂) d₀) = (d₀, 0) := by
-      ext x <;> simp [Finsupp.mapDomain_apply Sum.inl_injective, Finsupp.mapDomain_of_notMem_range]
+      ext x <;> simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.mapDomain_of_notMem_range]
     show coeff (Finsupp.sumFinsuppEquivProdFinsupp _).1 (t₁ (coeff (Finsupp.sumFinsuppEquivProdFinsupp _).2 (t₂ y))) = _
     rw [this, h₂]
     simp
@@ -87,7 +87,7 @@ lemma composeExpansions_eq_rename_inl_of_eq_C {σ₁ σ₂ : Type} (t₁ : K →
     refine ⟨(Finsupp.sumFinsuppEquivProdFinsupp d).1, ?_⟩
     apply Finsupp.sumFinsuppEquivProdFinsupp.injective
     ext x
-    · simp [Finsupp.mapDomain_apply Sum.inl_injective]
+    · simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
     · have := congrArg (fun p => p x) h0
       simp only [Finsupp.snd_sumFinsuppEquivProdFinsupp, Finsupp.coe_zero, Pi.zero_apply] at this
       simp [Finsupp.mapDomain_of_notMem_range, this]

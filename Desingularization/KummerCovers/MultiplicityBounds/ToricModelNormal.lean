@@ -42,16 +42,16 @@ theorem isNormal_of_isToric : NormalOfLocallyToric.{u} := by
     have hq0 : q₀ = 0 := hsh q₀ (fun i => i.elim0)
     subst hq0
     have hu : IsUnit (1 - ϖ) := IsLocalRing.isUnit_one_sub_self_of_mem_nonunits ϖ hirr.not_isUnit
-    have hI : Ideal.span {AddMonoidAlgebra.single (⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') -
-        algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ} = ⊤ := by
+    have hI : Ideal.span {(AddMonoidAlgebra.single (⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') -
+        algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ)} = ⊤ := by
       rw [Ideal.span_singleton_eq_top]
       have h1 : AddMonoidAlgebra.single (⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') =
           algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) 1 := by
         rw [map_one, AddMonoidAlgebra.one_def]; rfl
       rw [h1, ← map_sub]
       exact hu.map _
-    have hR : Subsingleton (AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {AddMonoidAlgebra.single
-        (⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ}) :=
+    have hR : Subsingleton (AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {(AddMonoidAlgebra.single
+        (⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ)}) :=
       Ideal.Quotient.subsingleton_iff.2 hI
     have h01 : (0 : ToricModel O' (monomialCone nr) ⟨0, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ s ϖ) = 1 := by
       rw [← map_one MvPolynomial.C, ← map_zero MvPolynomial.C]

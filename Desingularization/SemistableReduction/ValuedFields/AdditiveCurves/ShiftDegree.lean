@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.AdditivePolynomial
 namespace Desingularization.SemistableReduction.RegularModels.AdditiveCurves.AdditiveCurves
 open Polynomial

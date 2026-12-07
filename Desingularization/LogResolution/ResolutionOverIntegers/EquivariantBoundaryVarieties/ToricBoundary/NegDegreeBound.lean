@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.CoactionInclusion
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointCoaction
@@ -43,7 +44,7 @@ theorem eq_zero_of_eval₂_coaction_homogeneousDirectSum (q0 : MvPolynomial (Fin
       have := hb m0 l hl i; simp only [Pi.add_apply, constDegree]; omega
     set n := degreeToExp (l + constDegree M) + m0 with hn'
     have hcoef := congrArg (coeff n) hP
-    rw [coeff_zero, coeff_sum] at hcoef
+    rw [MvPolynomial.coeff_zero_apply, coeff_sum] at hcoef
     simp only [coeff_mul_monomial', mul_one] at hcoef
     rw [← Finset.sum_filter] at hcoef
     simp only [hp2] at hcoef
@@ -61,6 +62,6 @@ theorem eq_zero_of_eval₂_coaction_homogeneousDirectSum (q0 : MvPolynomial (Fin
     rw [e] at this
     exact this
   ext m l
-  rw [coeff_zero, hc m l]; rfl
+  rw [MvPolynomial.coeff_zero_apply, hc m l]; rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointCoaction

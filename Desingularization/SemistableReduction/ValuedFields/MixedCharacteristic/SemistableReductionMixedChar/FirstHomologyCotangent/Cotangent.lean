@@ -31,12 +31,14 @@ theorem image_tmul (P : Extension.{w} A B) {z : B'} {g : B[X]} (h : IsMonomorphi
   change toExtension P h (X ^ i) * toExtension P h (C (y : P.Ring)) = _
   rw [← map_mul, mul_comm]
 
+set_option maxHeartbeats 1600000 in
 theorem mem_ker_term (P : Extension.{w} A B) {z : B'} {g : B[X]} (h : IsMonomorphism B B' z g) (i : ℕ) (y : P.ker) :
     toExtension P h (C (y : P.Ring) * X ^ i) ∈ (extension P h).ker := by
-  change algebraMap (extension P h).Ring B' _ = 0
-  refine (ext_algebraMap P h (C (y : P.Ring) * X ^ i)).trans ?_
-  have hy0 : algebraMap P.Ring B (y : P.Ring) = 0 := y.2
-  rw [Polynomial.map_mul, Polynomial.map_C, hy0, C_0, zero_mul, map_zero]
+  have hF : evalHom P z (C (y : P.Ring) * X ^ i) = 0 := by
+    rw [evalHom_apply]
+    have hy0 : algebraMap P.Ring B (y : P.Ring) = 0 := y.2
+    rw [Polynomial.map_mul, Polynomial.map_C, hy0, C_0, zero_mul, map_zero]
+  exact hF
 
 theorem cotangent_injective (P : Extension.{w} A B) {z : B'} {g : B[X]} (h : IsMonomorphism B B' z g) :
     Function.Injective ((Extension.Cotangent.map (extensionHom P h)).liftBaseChange B') := by

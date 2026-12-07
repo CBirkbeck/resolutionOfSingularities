@@ -237,7 +237,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (L : Subfield κ) (w : κ) (hw
   open Polynomial in
   have hcoeff : ∀ k : Fin p, f.coeff k = ⟨A k, hA k⟩ := by
     intro k
-    simp only [f, finsetSum_coeff, coeff_monomial]
+    simp only [f, finsetSum_coeff, coeff_monomial_apply]
     rw [Finset.sum_eq_single k]
     · simp
     · intro j _ hj; rw [if_neg (fun e => hj (Fin.ext e))]

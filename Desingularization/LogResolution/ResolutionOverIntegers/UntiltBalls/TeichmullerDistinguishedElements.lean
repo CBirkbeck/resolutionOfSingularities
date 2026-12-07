@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPoint
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltLocalRing
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PointOfMultiplicativeSeminorm

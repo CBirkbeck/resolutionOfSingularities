@@ -61,7 +61,7 @@ lemma eq_zero_of_linearPartMatrix_mulVec_eq_zero (hp : 2 ≤ p) (i : Fin n) {c0 
   have hex0 : ∀ m, constantCoeff (substPowVar (R := P) p i m) = 0 := constantCoeff_substPowVar (by omega)
   have hL : linearPartMatrix (fun l => subst (substPowVar p i) (c0 l)) = linearPartMatrix c0 * linearPartMatrix (substPowVar (R := P) p i) := by
     ext l m
-    simp only [linearPartMatrix, of_apply, mul_apply]
+    simp only [linearPartMatrix, Matrix.of_apply, Matrix.mul_apply]
     rw [coeff_single_one_subst hex0]
   rw [hL, ← mulVec_mulVec] at hu
   have hU : IsUnit (linearPartMatrix c0).det := isUnit_iff_ne_zero.2 hdet

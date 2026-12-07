@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.DerivationExtension
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.SpecialFiberResidueCoordinates
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.GoodOfHorizontalPoint
@@ -251,6 +252,8 @@ theorem goodOfHorizontalPoint_of_invariantChartComapIsChart (hb : SpecLocalizati
       rw [← h1]
       exact Finset.sum_congr rfl fun j _ => by show _ = gg (some j) * Δ j (inclusionAlgHom R₀ hle a); rw [hΔi]
     letI : Algebra κ (ResidueField R') := ι.toAlgebra
+    letI : Module.Free κ (ResidueField R') := Module.Free.of_divisionRing (K := κ) (V := ResidueField R')
+    letI : Module.Projective κ (ResidueField R') := Module.Projective.of_free
     have hzero : ∀ j, gg (some j) = 0 := by
       intro j
       rw [← Module.forall_dual_apply_eq_zero_iff κ]
@@ -282,7 +285,7 @@ theorem goodOfHorizontalPoint_of_invariantChartComapIsChart (hb : SpecLocalizati
     intro σ q hq
     by_contra hcon
     exact hq (MvPolynomial.ext _ _ fun m => by
-      rw [MvPolynomial.coeff_zero]; by_contra h; exact hcon ⟨m, fun h' => h ((Ideal.mem_bot).1 h')⟩)
+      rw [MvPolynomial.coeff_zero_apply]; by_contra h; exact hcon ⟨m, fun h' => h ((Ideal.mem_bot).1 h')⟩)
   have helim : ∀ f : R₀, (fun o : Option (Fin d) => Option.elim o (f : K) fun j => (w j : K)) =
       fun o => ((Option.elim o f w : R₀) : K) := fun f => by
     funext o; cases o <;> rfl

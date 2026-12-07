@@ -41,6 +41,13 @@ private lemma isUnit_scale_det {R B : Type u} [CommRing R] [CommRing B] (ψ : Mv
   rw [map_mul, RingHom.map_det, hM, mul_comm] at h
   exact h
 
+private lemma frameDeterminant_isUnit :
+    IsUnit (algebraMap (MvPolynomial S.FrameVariables (S.TubeChartAlgebra TA g Jm))
+      (S.FrameChartAlgebra TA g Jm) (S.frameDeterminant (S.TubeChartAlgebra TA g Jm))) := by
+  let R := MvPolynomial S.FrameVariables (S.TubeChartAlgebra TA g Jm)
+  let D : R := S.frameDeterminant (S.TubeChartAlgebra TA g Jm)
+  exact IsLocalization.Away.algebraMap_isUnit (R := R) (S := Localization.Away D) D
+
 private lemma tubeIdeal_map_mem_span {B : Type u} [CommRing B] (c : S.TubeChartAlgebra TA g Jm →+* B) {x : S.TubeRing i j} (hx : x ∈ TA.embeddingData.vanishingIdeal S.innerBound) :
     c (algebraMap (S.TubeRing i j) (S.TubeChartAlgebra TA g Jm) x) ∈
       Ideal.span {c (algebraMap (S.TubeRing i j) (S.TubeChartAlgebra TA g Jm) TA.embeddingData.parameter) ^ S.innerBound} := by
@@ -56,8 +63,7 @@ def chartDataOfBlowup : ChartData S TA (S.FrameChartAlgebra TA g Jm) where
   frame := Matrix.of fun a b => S.frameVariable TA g Jm (Sum.inl (a, b))
   scale := S.frameVariable TA g Jm (Sum.inr (Sum.inl ()))
   isUnit_scale_mul_det := isUnit_scale_det S (algebraMap (MvPolynomial S.FrameVariables (S.TubeChartAlgebra TA g Jm)) (S.FrameChartAlgebra TA g Jm))
-    (IsLocalization.map_units (M := Submonoid.powers (S.frameDeterminant (S.TubeChartAlgebra TA g Jm))) (S.FrameChartAlgebra TA g Jm)
-      ⟨S.frameDeterminant (S.TubeChartAlgebra TA g Jm), 1, pow_one _⟩)
+    (frameDeterminant_isUnit S TA g Jm)
   shift := fun l => S.frameVariable TA g Jm (Sum.inr (Sum.inr l))
 
 variable [IsDomain (S.FrameChartAlgebra TA g Jm)] (hu : S.FrameDenominatorIsUnit TA g Jm) (hinj : Function.Injective (S.coordinatePolyMap TA g Jm hu))
@@ -71,9 +77,11 @@ private lemma fractionCompatibility_of_blowup : FractionCompatibility (chartData
 private lemma psi_coordinate_eq (v : Fin S.L ⊕ Unit ⊕ Fin S.jetData.rank) : S.coordinateFieldMap TA g Jm hu hinj (S.ambientCoordinate v) = S.coordinateImage TA g Jm hu v := by
   exact (IsFractionRing.lift_algebraMap (K := S.AmbientFunctionField) hinj _).trans (MvPolynomial.aeval_X _ _)
 
-private lemma coordinateCompatibility_of_blowup : CoordinateCompatibility (chartDataOfBlowup S TA g Jm) (S.frameChartToField TA g Jm) (S.frameChartRingLift TA g Jm hu) (S.coordinateFieldMap TA g Jm hu hinj) :=
-  ⟨fun l => psi_coordinate_eq S TA g Jm hu hinj (Sum.inl l), psi_coordinate_eq S TA g Jm hu hinj (Sum.inr (Sum.inl ())),
-    fun j' => psi_coordinate_eq S TA g Jm hu hinj (Sum.inr (Sum.inr j'))⟩
+private lemma coordinateCompatibility_of_blowup : CoordinateCompatibility (chartDataOfBlowup S TA g Jm) (S.frameChartToField TA g Jm) (S.frameChartRingLift TA g Jm hu) (S.coordinateFieldMap TA g Jm hu hinj) := by
+  refine ⟨fun l => ?_, ?_, fun j' => ?_⟩
+  · exact psi_coordinate_eq S TA g Jm hu hinj (Sum.inl l)
+  · exact psi_coordinate_eq S TA g Jm hu hinj (Sum.inr (Sum.inl ()))
+  · exact psi_coordinate_eq S TA g Jm hu hinj (Sum.inr (Sum.inr j'))
 
 omit [IsDomain (S.FrameChartAlgebra TA g Jm)] in
 private theorem unitElement_ne_zero [IsDomain (S.FrameChartAlgebra TA g Jm)] : S.frameFactor TA g Jm ≠ 0 := by

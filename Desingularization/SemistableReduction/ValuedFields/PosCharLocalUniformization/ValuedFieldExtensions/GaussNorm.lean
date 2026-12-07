@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.TensorCokernel
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.ValuedExtension
@@ -30,7 +31,7 @@ theorem gaussNorm_le {κ₀ κ₁ T : Type u} [Field κ₀] [Field κ₁] [Algeb
       rw [hF', MvPolynomial.coeff_sum]
       simp only [MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq' F.support e₀ (fun e => (F.coeff e).coeff γ), if_pos he₀]
-    rw [h, MvPolynomial.coeff_zero, hγ] at h1
+    rw [h, MvPolynomial.coeff_zero_apply, hγ] at h1
     exact HahnSeriesField.coeff_order_ne_zero (MvPolynomial.mem_support_iff.1 he₀) h1.symm
   have hval : (MvPolynomial.eval₂ (HahnSeriesField.map (algebraMap κ₀ κ₁)) (fun t => HahnSeriesField.CoefficientField (y t)) F).coeff γ =
       MvPolynomial.aeval y F' := by

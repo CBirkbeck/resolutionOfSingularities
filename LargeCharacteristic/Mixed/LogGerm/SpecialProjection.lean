@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Defs
 import LargeCharacteristic.Mixed.LogGerm.SpecialBase
 import LargeCharacteristic.Mixed.LogGerm.MuDecomposition
@@ -307,7 +308,7 @@ theorem logSpecialProj_exists [IsNoetherianRing D] (hD : IsLogGerm D e p₀ N₀
       · rw [← hrad]
         exact (Ideal.IsPrime.radical_le_iff hq.1).mpr hq.2
     have h1 := Ideal.height_le_spanRank_toENat_of_mem_minimalPrimes _ _ hmin
-    have hfg : (Ideal.span (Set.range t)).FG := ⟨(Set.finite_range t).toFinset, by simp⟩
+    have hfg : (Ideal.span (Set.range t)).FG := Submodule.fg_span (Set.finite_range t)
     have h2 : (Ideal.span (Set.range t)).spanRank.toENat =
         ((Ideal.span (Set.range t)).spanFinrank : ℕ∞) := by
       rw [Submodule.fg_iff_spanRank_eq_spanFinrank.mpr hfg, map_natCast]

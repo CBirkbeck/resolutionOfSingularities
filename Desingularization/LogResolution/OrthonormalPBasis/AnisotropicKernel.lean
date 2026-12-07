@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.CoeffPowRoot
 open MvPolynomial Desingularization.LogResolution.AdditivePolynomials.AdditiveNormalForm
 
@@ -28,7 +29,7 @@ theorem polyMapToAnisotropicKernelEqZero {p : ℕ} [hp : Fact p.Prime] : PolyMap
   obtain ⟨n, hn, hdeg⟩ := exists_mem_support_degree_eq_totalDegree (f l₁) hf1
   have hm : (p ^ d l₁ • n).degree = N := by rw [map_nsmul, hdeg, hN1, smul_eq_mul]
   have key := coeff_evalAdditivePolynomial_of_le_degree d α f h0 N hN (p ^ d l₁ • n) hm.ge
-  rw [hf, coeff_zero] at key
+  rw [hf, MvPolynomial.coeff_zero_apply] at key
   have hx := congrFun (hA _ key.symm) l₁
   rw [coeffPowRoot_prime_pow_smul] at hx
   exact (mem_support_iff.1 hn) hx

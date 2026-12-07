@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.MaximalIdealGeneratorsModulo
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.GaussPrimeKrullDim
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.LocalizationAtPoint
@@ -67,7 +68,7 @@ theorem le_card_of_nonUnitsIn_gaussPoint_subset_spanIn (I : Ideal R) {d c : ℕ}
     refine add_mem (Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (hSPm le_sup_left (hu k))) ?_
     refine Submodule.sum_mem _ fun i _ => ?_
     have hs : (∑ k, b k * a k i) ∈ maximalIdeal (gaussPoint (j := j) R) := by
-      rw [← residue_eq_zero_iff, map_sum]
+      rw [← residue_eq_zero_iff, (residue (gaussPoint (j := j) R)).map_finsetSum]
       have := congrFun hg i
       simpa [w, hb, Finset.sum_apply] using this
     have hsN : ((∑ k, b k * a k i : gaussPoint (j := j) R) : RationalFunctionField K j) ∈ nonUnitsIn (gaussPoint (j := j) R) :=
@@ -101,7 +102,7 @@ theorem le_card_of_nonUnitsIn_gaussPoint_subset_spanIn (I : Ideal R) {d c : ℕ}
       exact Finset.sum_congr rfl fun k _ => mul_comm _ _
     rw [e]; exact coeff_mem_of_evalPolynomial_mem_spanIn R J F hF α
   have hred : reduction R (γ k0) = 0 := by
-    ext α; rw [reduction, coeff_map, coeff_zero, residue_eq_zero_iff]; exact hco α k0
+    ext α; rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff]; exact hco α k0
   have hbk : (b k0 : RationalFunctionField K j) = evalPolynomial R (γ k0) / evalPolynomial R Δ := by
     rw [← heq k0, mul_div_cancel_right₀ _ (evalPolynomial_ne_zero_of_reduction_ne_zero R hΔ)]
   have hnu := div_mem_nonUnitsIn_gaussPoint R hred hΔ

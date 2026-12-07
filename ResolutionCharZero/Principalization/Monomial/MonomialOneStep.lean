@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Lex
 import Mathlib
 import Foliation.Compat.Blowups.BlowupExistence
 import Foliation.Compat.Blowups.BlowupOpenCover
@@ -864,7 +865,7 @@ private theorem minLevel_lt_or_maxOrder_lt_of_blowup (hGeom : MonomialGeomInputs
       conv_lhs => rw [← himgc]
       exact sortedPositions_image_oldIndex_eq π (centerIdeal T.ideal T.mult T.boundary)
         T.boundary _
-    rcases trichotomous_of (List.Lex (· < ·))
+    rcases trichotomous_of (List.Lex (fun a b : ℕ => a < b))
         (MonomialStep.sortedPositions (chosenIndices T.ideal T.mult T.boundary))
         (MonomialStep.sortedPositions
           (oldPart π (centerIdeal T.ideal T.mult T.boundary) T.boundary

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.GradedChartCover.GradedRingAway
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ZariskiChartOverMixedLaurentExtension.WeightedLimitGrading
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.GradedAdicCompletion MvPolynomial
@@ -30,7 +31,7 @@ def weightedLimitSubgroup (l : Fin J → ℤ) : AddSubgroup S₁ where
   add_mem' := fun {a b} ha hb M => by
     obtain ⟨y, hy, e⟩ := ha M
     obtain ⟨y', hy', e'⟩ := hb M
-    refine ⟨y + y', fun d => by rw [coeff_add]; exact add_mem (hy d) (hy' d), ?_⟩
+    refine ⟨y + y', fun d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hy d) (hy' d), ?_⟩
     rw [map_add, add_sub_add_comm]; exact add_mem e e'
   neg_mem' := fun {a} ha M => by
     obtain ⟨y, hy, e⟩ := ha M

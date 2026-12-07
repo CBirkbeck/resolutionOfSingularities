@@ -197,21 +197,16 @@ theorem logDropBridge_terms (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w 
       nlinarith
     have hmain : (l : ℝ) * K ≤ (K : ℝ) * R + S := by
       rw [hR, hSdef]
-      nlinarith [hreal, h1, h2, h3]
-    have hS0 : 0 ≤ S := by
-      rw [hSdef]
-      positivity
+      nlinarith only [hreal, h1, h2, h3]
     have hq' : S < (N : ℝ) * ((l : ℝ) - R) * q := by
       rw [div_lt_iff₀ (mul_pos hNr hlR)] at hq
-      linarith
-    have hq0 : (0 : ℝ) ≤ q := Nat.cast_nonneg _
+      linarith only [hq]
     have hKl : (K : ℝ) * ((l : ℝ) - R) ≤ S := by
-      rw [mul_sub]
-      linarith [hmain, mul_comm (l : ℝ) (K : ℝ)]
+      rwa [mul_sub, sub_le_iff_le_add, mul_comm (K : ℝ) (l : ℝ), add_comm S]
     rw [hKr] at hKl
     have e2 : (N : ℝ) * ((q : ℝ) + 1) * ((l : ℝ) - R) =
         (N : ℝ) * ((l : ℝ) - R) * q + (N : ℝ) * ((l : ℝ) - R) := by ring
-    linarith [mul_pos hNr hlR]
+    linarith only [hKl, hq', e2, mul_pos hNr hlR]
 
 end DropBridgeTerms
 

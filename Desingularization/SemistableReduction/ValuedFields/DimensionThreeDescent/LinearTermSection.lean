@@ -19,7 +19,7 @@ lemma norm_monomial_le {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {w 
     (hw : ∀ m, ‖w m‖ ≤ 1) (I : σ → Fin p) : ‖monicPart p w I‖ ≤ 1 := by
   unfold monicPart
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw m)
 

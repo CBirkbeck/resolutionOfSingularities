@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Mixed.LogStage.PhaseOne
 import LargeCharacteristic.Stage.GeneralStepScheme
 import LargeCharacteristic.Stage.PhaseTwoLocal
@@ -1540,7 +1541,6 @@ private theorem logPhaseOneQs2_basis [IsNoetherianRing R] (hS1 : st.S1) (hS5 : s
     · exact Submodule.subset_span (Or.inl ⟨c, z, le_rfl, ⟨hzh, hev⟩, hz, rfl⟩)
     · push Not at hev
       obtain ⟨l, hl, j, hj, hodd⟩ := hev
-      rw [Int.not_even_iff_odd] at hodd
       obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.1 (hS5 q hpt j hj l z hl hodd)
       rw [← hy, cotClass_mul (phaseOneGen_tau_mem_maximalIdeal st q j hj)]
       by_cases hym : y ∈ maximalIdeal (Localization.AtPrime q)
@@ -2669,11 +2669,11 @@ private theorem logPhaseOneQs5s_parity (h : LogPhaseOneSetting LI st vert io₀)
         exact zero_mem _
       | add y y' _ _ h1 h2 =>
         refine ⟨add_mem h1.1 h2.1, fun ν hν => ?_⟩
-        rw [stageComponent_add, map_add]
+        rw [stageComponent_add, RingHom.map_add]
         exact add_mem (h1.2 ν hν) (h2.2 ν hν)
       | smul a y _ h1 =>
         refine ⟨Ideal.mul_mem_left _ _ h1.1, fun ν hν => ?_⟩
-        rw [smul_eq_mul, stageComponent_mul, map_sum]
+        rw [smul_eq_mul, stageComponent_mul, RingHom.map_finsetSum]
         refine Ideal.sum_mem _ fun ρ _ => ?_
         by_cases hρ : Odd ((ν - ρ) j)
         · rw [map_mul]

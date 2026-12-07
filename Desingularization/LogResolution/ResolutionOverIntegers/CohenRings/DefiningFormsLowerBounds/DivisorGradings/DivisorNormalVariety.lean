@@ -55,7 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   choose! T' hT'T hT'f hT' using hqc
   let fam : Set (Subalgebra Λ P.K') := ⋃ A ∈ sA, (fun f => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away (Bi A) f) '' T' A
   have hfamf : fam.Finite :=
-    (hsf.subset (fun A hA => hA.1)).biUnion fun A hA => (hT'f A hA).image _
+    (hsf.subset (fun A (hA : A ∈ sA) => hA.1)).biUnion fun A hA => (hT'f A hA).image _
   have hfam : ∀ C ∈ fam, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart C ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec C ⊆ P.divisorSpace := by
     intro C hC
     obtain ⟨A, hA, f, hf, rfl⟩ := by simpa [fam] using hC

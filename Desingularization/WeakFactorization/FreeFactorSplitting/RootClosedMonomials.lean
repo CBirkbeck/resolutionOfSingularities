@@ -65,15 +65,15 @@ theorem monomial_mem_of_root_closed (R' : Subalgebra k K) (hroot : ∀ y : K, �
       (∀ a₀ ∈ Q0, (∀ a ∈ Q0, ∃ N : ℕ, N • a₀ - a ∈ Q0) → ∀ a ∈ Q0', ∃ N : ℕ, N • a₀ - a ∈ Q0') ∧
       (∀ q ∈ Q0', _root_.Desingularization.LogRegularModels.IsUnitIn R' (C.monomial q) → -q ∈ Q0') ∧ (∀ q ∈ Q0', C.monomial q ∈ R') ∧ (∀ s ∈ S, s - s₀ ∈ Q0') := by
   classical
-  obtain ⟨G, hG⟩ := hfg
+  obtain ⟨G, hG, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq hfg
   set T : Set (Fin C.dim → ℤ) := (↑G : Set (Fin C.dim → ℤ)) ∪ (fun s => s - s₀) '' S with hTdef
   set U : Set (Fin C.dim → ℤ) := {t | t ∈ T ∧ _root_.Desingularization.LogRegularModels.IsUnitIn R' (C.monomial t)} with hUdef
   set T' : Set (Fin C.dim → ℤ) := T ∪ (fun t => -t) '' U with hT'def
   have hGQ : ∀ g ∈ (↑G : Set (Fin C.dim → ℤ)), g ∈ Q0 := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
   have hTT' : T ⊆ T' := Set.subset_union_left
-  have hT'fin : T'.Finite :=
-    ((G.finite_toSet.union (hSf.image _))).union (((G.finite_toSet.union (hSf.image _)).subset
-      (fun t ht => ht.1)).image _)
+  have hTfin : T.Finite := G.finite_toSet.union (hSf.image _)
+  have hUfin : U.Finite := hTfin.subset (by intro t ht; exact ht.1)
+  have hT'fin : T'.Finite := hTfin.union (hUfin.image _)
   
   have hTprop : ∀ t ∈ T, C.monomial t ∈ R' ∧ C.weight t = 0 ∧ ∀ j ∈ Fs, t j = 0 := by
     rintro t (ht | ⟨s, hs, rfl⟩)
@@ -135,7 +135,7 @@ theorem monomial_mem_of_root_closed (R' : Subalgebra k K) (hroot : ∀ y : K, �
   refine ⟨Q0', hQ0le, ?_, hsat, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · 
     apply Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.fg_saturation
-    exact ⟨hT'fin.toFinset, by rw [Set.Finite.coe_toFinset]⟩
+    exact (AddSubmonoid.fg_iff _).2 ⟨T', rfl, hT'fin⟩
   · 
     intro q hq
     exact Desingularization.WeakFactorization.FreeFactorSplitting.eq_zero_on_saturation_of_eq_zero C.weightHom

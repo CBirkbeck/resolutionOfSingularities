@@ -75,7 +75,7 @@ noncomputable def inclusion : SeriesComposition.bounded (Fin j) Y.P₀ →+* Y.K
   map_add' a b := by
     apply Subtype.ext
     show Y.ξ (liftIntegers Y (a + b)) = Y.ξ (liftIntegers Y a) + Y.ξ (liftIntegers Y b)
-    rw [show liftIntegers Y (a + b) = liftIntegers Y a + liftIntegers Y b from Subtype.ext (lift_add hj _ _), map_add]
+    rw [show liftIntegers Y (a + b) = liftIntegers Y a + liftIntegers Y b from Subtype.ext (lift_add hj _ _), RingHom.map_add]
 
 lemma embedding_val (g : SeriesComposition.bounded (Fin j) Y.P₀) : (inclusion Y g : P) = Y.ξ (liftIntegers Y g) := rfl
 

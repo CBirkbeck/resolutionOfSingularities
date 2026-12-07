@@ -23,7 +23,7 @@ theorem norm_aeval_le (hs1 : ∀ i, ‖s i‖ ≤ 1) {C : ℝ} (hC : 0 ≤ C) (a
   rw [norm_mul]
   have hp : ‖∏ i ∈ d.support, s i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)
   calc ‖(algebraMap K' M) (a.coeff d)‖ * ‖∏ i ∈ d.support, s i ^ d i‖ ≤ C * 1 :=
         mul_le_mul (h d) hp (norm_nonneg _) hC

@@ -63,12 +63,13 @@ theorem dvrPointIsLogRegular (k : Type u) [CommRing k] : DVRPointIsLogRegular k 
       · rw [hprod]
         simp
   refine ⟨LogCoordinates.mk 1 0 e natMonoid Fin.elim0 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
-  · refine ⟨{fun _ => (1 : ℤ)}, le_antisymm ?_ ?_⟩
+  · let s : Set (Fin 1 → ℤ) := {fun _ => 1}
+    refine (AddSubmonoid.fg_iff natMonoid).2 ⟨s, le_antisymm ?_ ?_, Set.finite_singleton _⟩
     · rw [AddSubmonoid.closure_le]
-      simpa using hone
+      exact Set.singleton_subset_iff.mpr hone
     · intro a ha
       rw [eq_apply_zero_smul_one a, ← Int.toNat_of_nonneg (mem_natMonoid_iff.1 ha), natCast_zsmul]
-      exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp)) _
+      exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (Set.mem_singleton _)) _
   · intro a n hn h
     rw [mem_natMonoid_iff] at h ⊢
     simp only [Pi.smul_apply, nsmul_eq_mul] at h

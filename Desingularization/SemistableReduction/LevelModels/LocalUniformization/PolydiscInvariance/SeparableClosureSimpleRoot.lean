@@ -53,6 +53,7 @@ theorem algebraMap_mem_separableClosure_of_simple_root (θ : A) (G : A[X]) (hG :
   · rw [derivative_map, aeval_algebraMap_map_fractionRing, ← derivative_map]
     exact fun h => h1 ((IsFractionRing.injective A (FractionRing A)) (by rw [h, map_zero]))
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem exists_simple_root_of_mem_separableClosure (x : A) (hx : algebraMap A (FractionRing A) x ∈ separableClosure (FractionRing B) (FractionRing A)) :
     ∃ G : A[X], (∀ i, G.coeff i ∈ B) ∧ G.eval x = 0 ∧ (derivative G).eval x ≠ 0 := by
   set y := algebraMap A (FractionRing A) x
@@ -62,7 +63,7 @@ theorem exists_simple_root_of_mem_separableClosure (x : A) (hx : algebraMap A (F
   set N := IsLocalization.integerNormalization (nonZeroDivisors B) m
   have hb0 : algebraMap B (FractionRing A) b ≠ 0 :=
     fun h => nonZeroDivisors.ne_zero hb ((algebraMap_fractionRing_injective B) (by rw [h, map_zero]))
-  have key : ∀ (P : B[X]) (q : (FractionRing B)[X]), P.map (algebraMap B (FractionRing B)) = b • q →
+  have key : ∀ (P : B[X]) (q : (FractionRing B)[X]), P.map (algebraMap B (FractionRing B)) = (b • q : (FractionRing B)[X]) →
       algebraMap A (FractionRing A) ((P.map (algebraMap B A)).eval x) =
         algebraMap B (FractionRing A) b * Polynomial.aeval y q := by
     intro P q hP

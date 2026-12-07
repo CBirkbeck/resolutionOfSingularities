@@ -62,9 +62,9 @@ theorem norm_det_le_one_of_isIntegralMatrix {A : Matrix n n Ω} (hA : Statement.
   rw [Matrix.det_apply]
   refine norm_sum_le_one_of_forall_le_one _ _ fun σ _ => ?_
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
-  · rw [one_smul, norm_prod]; exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _
+  · rw [one_smul, norm_prod]; exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _
   · rw [Units.neg_smul, one_smul, norm_neg, norm_prod]
-    exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _
 
 theorem norm_prod_sub_one_lt_one {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, ‖f i - 1‖ < 1) :
     ‖∏ i ∈ s, f i - 1‖ < 1 := by
@@ -108,7 +108,7 @@ theorem norm_det_sub_one_lt_one {A : Matrix n n Ω} (hA : Statement.IsSmallMatri
     have hp : ‖∏ i, A (σ i) i‖ < 1 := by
       rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀)]
       calc ‖A (σ i₀) i₀‖ * ∏ x ∈ Finset.univ.erase i₀, ‖A (σ x) x‖ ≤ ‖A (σ i₀) i₀‖ * 1 :=
-            mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hAi _ _)
+            mul_le_mul_of_nonneg_left (Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hAi _ _)
               (norm_nonneg _)
         _ < 1 := by rw [_root_.mul_one]; exact hoff _ _ hi₀
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]

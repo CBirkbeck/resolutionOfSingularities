@@ -14,7 +14,7 @@ theorem existsFiniteChartCover_of_existsLocalChartDatum (p : Desingularization.L
   intro K _ _ _ h _ j0 MM JJ H
   obtain ⟨C0, hC0f, hC0P, hC0cov⟩ := exists_finite_chartDatum_cover_of_existsLocalChartDatum hL H
   refine ⟨⋃ c ∈ C0, (fun g => withGenerator c g) '' {g | g ∈ c.S ∧ g ≠ 0 ∧ IsUnitIn h.O g},
-    hC0f.biUnion fun c hc => ((hC0P c hc).sfin.subset fun g hg => hg.1).image _, ?_, ?_⟩
+    hC0f.biUnion fun c hc => ((hC0P c hc).sfin.subset (by intro g hg; exact hg.1)).image _, ?_, ?_⟩
   · intro c' hc'
     simp only [Set.mem_iUnion, Set.mem_image] at hc'
     obtain ⟨c, hc, g, ⟨hgS, hg0, hgU⟩, rfl⟩ := hc'

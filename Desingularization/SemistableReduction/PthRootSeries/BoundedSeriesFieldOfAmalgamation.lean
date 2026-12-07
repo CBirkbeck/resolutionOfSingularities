@@ -63,7 +63,7 @@ theorem existsBoundedSeriesField_of_amalgamationProperty {k : Type u} [Field k] 
     exact Subfield.le_topologicalClosure _ ⟨_, rfl⟩
   · intro f g h hh
     show j (toNormedFractions N₀ _) = j (toNormedFractions N₀ _) + j (toNormedFractions N₀ _)
-    rw [← map_add, ← map_add]
+    rw [← RingHom.map_add, ← RingHom.map_add]
     congr 2
     apply Subtype.ext
     simp only [Subring.coe_add]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open IsLocalRing Polynomial
@@ -16,7 +17,7 @@ theorem isAlgebraic_residueField_of_poly {a : S} {n : ℕ} (c : Fin (n + 1) → 
     IsAlgebraic p.ResidueField (algebraMap S Q.ResidueField a) := by
   refine ⟨∑ k : Fin (n + 1), C (algebraMap R p.ResidueField (c k)) * X ^ (k : ℕ), ?_, ?_⟩
   · intro h
-    have h1 := congrArg (fun f => coeff f n) h
+    have h1 := congrArg (fun f => AddMonoidAlgebra.coeff f n) h
     simp only [finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at h1
     rw [Finset.sum_eq_single (Fin.last n)] at h1
     · simp only [Fin.val_last, if_true] at h1

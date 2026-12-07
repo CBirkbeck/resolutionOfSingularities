@@ -686,7 +686,10 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 
 theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickLocalUniformization.IsCompleteValuation w) (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (j : ℕ) (a : Ω)
     (rc : StepRecord p w σ.toUniformizationState) (hH : StepHypotheses σ j a rc) (hf : rc.fold = true)
-    (φ : σ.κ ≃+* nextGround σ.toUniformizationState rc) (hess : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc)) :
+    (φ : σ.κ ≃+* nextGround σ.toUniformizationState rc)
+    (hess : letI : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
+       (nextField σ.toUniformizationState rc).toSubalgebra.algebra
+     Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc)) :
     ∀ F : Subfield Ω, (F : Set Ω) = K₀ → ∃ n m : ℕ, PBasisAndFrobeniusFiniteness.HasPDegree p (valuationClosure w F) n ∧
       PBasisAndFrobeniusFiniteness.HasPDegree p (nextField σ.toUniformizationState rc).toSubfield m ∧ m + 1 ≤ n := by
   classical
@@ -700,6 +703,9 @@ theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickL
   have : CharP (nextField σ.toUniformizationState rc) p :=
     (algebraMap (nextField σ.toUniformizationState rc) Ω).charP (algebraMap (nextField σ.toUniformizationState rc) Ω).injective p
   have hke : PBasisAndFrobeniusFiniteness.HasPDegree p (nextGround σ.toUniformizationState rc) e0 := AbsoluteCoordinatePBasis.hasPDegree_of_ringEquiv φ he
+  letI : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
+    (nextField σ.toUniformizationState rc).toSubalgebra.algebra
+  letI : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) := hess
   obtain ⟨d', hd'⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat (nextField σ.toUniformizationState rc)
   have h1 : PBasisAndFrobeniusFiniteness.HasPDegree p (nextField σ.toUniformizationState rc) (e0 + d') :=
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisProperties.pDegreeAddTrdeg p _ _ e0 d' hke hd'

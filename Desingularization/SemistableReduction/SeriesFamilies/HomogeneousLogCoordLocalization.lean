@@ -37,7 +37,7 @@ theorem nonUnits_localization_eq_span_homogeneous : Desingularization.LogRegular
     exact mul_mem_spanIn hbu.2.2 (h4 h3)
   · intro f hf
     rw [← hb.nonU_add hloc]
-    exact Submodule.span_mono (fun f hf => hf.2.1) hf
+    exact Submodule.span_mono (by intro f hf; exact hf.2.1) hf
 
 include hR hpU in
 theorem good_localization_of_good (hGC : LogCharts.ExistsLogChartNearPoint k) (hCG : LogCharts.LogChartPointHasLogCoord k) (hE : Desingularization.LogRegularModels.IsAffineChart E) {g : K} (hg : i g ∈ E)

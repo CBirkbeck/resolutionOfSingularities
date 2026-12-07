@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.CoefficientsInLastVariables
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Charts.ValuationResidueField
 open IntermediateField MvPolynomial
@@ -55,7 +56,7 @@ theorem norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (A B : ι → Ω)
         (A a - B a) * ∏ i ∈ s, A i + B a * (∏ i ∈ s, A i - ∏ i ∈ s, B i) := by ring
     have hPA : ‖∏ i ∈ s, A i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
         (fun i hi => hA i (Finset.mem_insert_of_mem hi))
     rw [e]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)

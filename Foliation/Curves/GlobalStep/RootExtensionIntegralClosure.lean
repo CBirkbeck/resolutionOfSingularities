@@ -62,6 +62,12 @@ theorem derivation_preserves_integralClosure_kummer : DerivationPreservesIntegra
   have : IsFractionRing C L := IsFractionRing.of_field C L (fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hfrac z
     exact ⟨⟨a, hsub a ha⟩, ⟨b, hsub b hb⟩, rfl⟩)
+  letI aOC : Algebra O C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  letI aOL : Algebra O L := O.toAlgebra
+  letI : @IsScalarTower O C L aOC.toSMul aCL.toSMul aOL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq O C L O.toCommSemiring C.toCommSemiring inferInstance
+      aOC aCL aOL (fun _ => rfl)
   have hxC : x ∈ integralClosure C L := IsIntegral.tower_top hx
   have hθx := Algebra.seidenbergDerivationIntegralClosure.{u, u, u}.1 k C L θ (fun a => ⟨⟨θ a, hθC a a.2⟩, rfl⟩) x hxC
   have : Algebra.IsIntegral O C := Algebra.IsIntegral.adjoin (by

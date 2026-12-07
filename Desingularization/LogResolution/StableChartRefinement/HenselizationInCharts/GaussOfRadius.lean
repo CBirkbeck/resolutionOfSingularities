@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.TranslationFamily
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.MonomialProperties
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.LocalUniformizationCriterion
@@ -79,7 +80,7 @@ theorem exists_polynomial_approx_of_isCenterRingShift (N : ℕ) (f : C.R) : ∃ 
     · have hT : ∀ i, (T i).eval 0 = Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i := fun i => by simp only [T]; split_ifs <;> simp
       have hF' : ∀ I, (F I).eval 0 = a I := fun I => by rw [← coeff_zero_eq_eval_zero, hF0]
       rw [coeff_zero_eq_eval_zero, ha]
-      simp [eval_finset_sum, eval_prod, hT, hF', pMonomial]
+      simp [eval_finsetSum, eval_prod, hT, hF', pMonomial]
     · have hβ0 : 0 ≤ β := (norm_nonneg _).trans (h.1 0)
       have hQ : ∀ f, ‖Q f‖ ≤ 1 := fun f => by
         have := IsUltrametricDist.norm_add_le_max (Q f - P f) (P f)
@@ -146,7 +147,7 @@ theorem isGaussOfRadius_of_isGaussTuple {P : K →ₐ[k] Ω} {b : Ω} {r : ℝ�
   refine ⟨congrArg NNReal.toReal (h.1 0), fun F e => ?_⟩
   have e1 : (F.toMvPolynomial (0 : Fin 1)).coeff (Finsupp.single 0 e) = F.coeff e := by
     induction F using Polynomial.induction_on' with
-    | add F G hF hG => rw [map_add, MvPolynomial.coeff_add, hF, hG, coeff_add]
+    | add F G hF hG => rw [map_add, MvPolynomial.coeff_add_apply, hF, hG, coeff_add]
     | monomial n c =>
       rw [← C_mul_X_pow_eq_monomial]
       simp [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, coeff_X_pow, Finsupp.single_left_inj, eq_comm]

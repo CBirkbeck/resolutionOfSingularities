@@ -11,7 +11,8 @@ section
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K]
 
 theorem span_span (R : Subalgebra vk.integer K) (X : Set K) : span R (span R X) = span R X := by
-  simp only [span, Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  unfold span
+  rw [Submodule.span_eq]
 
 theorem radical_span (R : Subalgebra vk.integer K) (X : Set K) : radical R (span R X) = radical R X := by
   simp only [radical, span_span]

@@ -116,7 +116,7 @@ theorem hasLogCoordinates_residueIdeal_of_one_mem (hρ : IsResidueMap L ξ ρ) (
   obtain ⟨f', hf'R, hf'e⟩ := exists_eq_residue_of_mem_residueImage hρ hb.2.1 hUi.2.2
   set x : ξ := 1 - f * f' with hx
   have hρ1 : ρ x = 0 := by
-    rw [hx, map_sub, map_one, map_mul, hf'e, mul_inv_cancel₀ hUi.2.1, sub_self]
+    rw [hx, RingHom.map_sub, map_one, map_mul, hf'e, mul_inv_cancel₀ hUi.2.1, sub_self]
   have hm : (x : L.FormField) ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.nonunitsIn ξ := (hρ.ker x).1 hρ1
   have hxc : (x : L.FormField) = 1 - (f : L.FormField) * f' := by rw [hx]; push_cast; ring
   have hxR : (x : L.FormField) ∈ R := by

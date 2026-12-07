@@ -516,7 +516,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 variable {Z Zn : Scheme.{u}} [IsIntegral Z] [IsIntegral Zn] {M : Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.SeparatedModel Z k K} {Mn : Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.SeparatedModel Zn k K} {ν : Zn ⟶ Z}
   {g : K} {J : Desingularization.LogRegularModels.IdealSheaf k K} {e : Z.IdealSheafData}
 
-def PrincipalCenterChart.centerPowMulIntegralClosurePow (ch : Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.NormalizedBlowupChart.PrincipalCenter.PrincipalCenterChart M Mn ν g J e) (s d : ℕ) : Set K :=
+noncomputable def PrincipalCenterChart.centerPowMulIntegralClosurePow (ch : Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.NormalizedBlowupChart.PrincipalCenter.PrincipalCenterChart M Mn ν g J e) (s d : ℕ) : Set K :=
   Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.powSpanMulIntegralClosure (Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.SectionsSubalgebra.sectionsSubalgebra M ch.U ch.hη) (Desingularization.LogRegularModels.normalization (Desingularization.SemistableReduction.FamilyLocalUniformization.NormalizationModels.SectionsSubalgebra.sectionsSubalgebra M ch.U ch.hη)) {g} ch.S s d
 
 theorem isNormal_normalization (A : Subalgebra k K) : Desingularization.SemistableReduction.BirationalAlgebra.IsNormal (Desingularization.LogRegularModels.normalization A) := fun z hz => Desingularization.SemistableReduction.SchemeModels.Normalization.mem_normalize_of_isIntegral A z hz

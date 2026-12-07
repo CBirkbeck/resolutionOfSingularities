@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ResidueReduction
 open scoped NNReal
 open MvPolynomial
@@ -27,9 +28,9 @@ lemma GeneratorSystem.reduction_eq_zero_iff (H : GeneratorSystem K' s) {a : MvPo
     reduction K' a = 0 ↔ ‖aeval s a‖ < 1 := by
   constructor
   · intro h; apply eval_lt_one K' s H.hs1; intro I
-    have := congrArg (fun q => q.coeff I) h; simp only [coeff_residueMap, coeff_zero] at this
+    have := congrArg (fun q => q.coeff I) h; simp only [coeff_residueMap, MvPolynomial.coeff_zero_apply] at this
     exact (Desingularization.SemistableReduction.RegularModels.AdditiveCurves.NearFibers.reduction_eq_zero_iff K' _ (ha I)).1 this
-  · intro h; ext I; rw [coeff_residueMap, coeff_zero]
+  · intro h; ext I; rw [coeff_residueMap, MvPolynomial.coeff_zero_apply]
     exact (Desingularization.SemistableReduction.RegularModels.AdditiveCurves.NearFibers.reduction_eq_zero_iff K' _ (ha I)).2 (lt_of_le_of_lt (coeff_le_eval K' s H.hs a I) h)
 
 lemma GeneratorSystem.norm_eq_one_iff (H : GeneratorSystem K' s) (a : MvPolynomial (Fin e) K') :
@@ -47,7 +48,7 @@ lemma GeneratorSystem.eq_zero_of_eval_eq_zero (H : GeneratorSystem K' s) (a : Mv
   have := coeff_le_eval K' s H.hs a I
   rw [h, norm_zero] at this
   have h0 : ((a.coeff I : K') : M) = 0 := norm_le_zero_iff.1 this
-  rw [coeff_zero]; exact_mod_cast h0
+  rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h0
 
 variable (K' e) in
 noncomputable abbrev fractionalPart : MvPolynomial (Fin e) (localField K') →+* FunctionField K' e := algebraMap _ _

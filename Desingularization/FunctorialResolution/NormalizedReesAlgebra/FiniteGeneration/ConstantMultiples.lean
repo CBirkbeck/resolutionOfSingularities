@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.FiniteNormalization.FinitenessOverFiniteType
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FiniteGenerationOfNormalBirees
@@ -32,7 +33,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
     exact ⟨c * c', by rw [map_mul, hc, hc', map_mul]; ring⟩
   · obtain ⟨c, hc⟩ := hx
     obtain ⟨c', hc'⟩ := hy
-    exact ⟨c + c', by rw [map_add, hc, hc', RingHom.map_add]; ring⟩
+    exact ⟨c + c', by rw [RingHom.map_add, hc, hc', RingHom.map_add]; ring⟩
 
 variable (P) in
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.constantMultiples_one : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ConstantMultiples P (1 : Submodule A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)) 1 := by
@@ -50,7 +51,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hh
   obtain ⟨c, hc⟩ := hX a ha
   obtain ⟨c', hc'⟩ := hY b hb
-  exact ⟨c + c', by rw [map_add, hc, hc', RingHom.map_add]; ring⟩
+  exact ⟨c + c', by rw [RingHom.map_add, hc, hc', RingHom.map_add]; ring⟩
 
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.constantMultiples_of_vanishesOnComponent {X : Submodule A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)} (hX : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.VanishesOnComponent P X) (m : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ComponentRationalFunctions P r) : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ConstantMultiples P X m :=
   fun a ha => ⟨0, by rw [hX a ha, map_zero, zero_mul]⟩
@@ -59,7 +60,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   intro h hh
   refine Submodule.mul_induction_on hh (fun a ha b _ => ?_) (fun x y hx hy => ?_)
   · rw [map_mul, hX a ha, zero_mul]
-  · rw [map_add, hx, hy, add_zero]
+  · rw [RingHom.map_add, hx, hy, add_zero]
 
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.vanishesOnComponent_mul_left (X : Submodule A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)) {Y : Submodule A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)} (hY : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.VanishesOnComponent P Y) : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.VanishesOnComponent P (X * Y) := by
   rw [mul_comm]; exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.vanishesOnComponent_mul_right hY X
@@ -107,7 +108,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
   have hz : z ^ (n + 1) + ∑ i ∈ Finset.range (n + 1),
       algebraMap (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ComponentPolynomials P r) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ComponentRationalFunctions P r) (MvPolynomial.C (c i)) * z ^ (n - i) = 0 := by
     have h1 := congrArg (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.toComponentRationalFunctions P r) heq
-    rw [map_add, map_sum, map_pow, map_zero] at h1
+    rw [RingHom.map_add, RingHom.map_finsetSum, map_pow, map_zero] at h1
     have hmn : m ^ (n + 1) ≠ 0 := pow_ne_zero _ hm
     have e : m ^ (n + 1) * (z ^ (n + 1) + ∑ i ∈ Finset.range (n + 1),
         algebraMap (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ComponentPolynomials P r) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.ComponentRationalFunctions P r) (MvPolynomial.C (c i)) * z ^ (n - i)) = 0 := by
@@ -138,7 +139,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
     intro i _; rw [map_mul, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.vanishesOnComponent_pow_succ hZ i _ (ha (i + 1)), zero_mul]
   have h1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.toComponentRationalFunctions P r (y ^ (n' + 1) + ∑ i ∈ Finset.range (n' + 1), a (i + 1) * y ^ (n' - i)) = 0 := by
     rw [heq, map_zero]
-  rw [map_add, map_sum, Finset.sum_eq_zero h0, add_zero, map_pow] at h1
+  rw [RingHom.map_add, RingHom.map_finsetSum, Finset.sum_eq_zero h0, add_zero, map_pow] at h1
   exact (pow_eq_zero_iff (Nat.succ_ne_zero n')).1 h1
 
 end
@@ -182,7 +183,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Fini
     intro f
     induction f using MvPolynomial.induction_on with
     | C a => rw [← MvPolynomial.algebraMap_eq, ← IsScalarTower.algebraMap_apply]; exact hAF a
-    | add p q hp hq => rw [map_add, map_add, RingHom.map_add]; exact F.add_mem hp hq
+    | add p q hp hq => rw [RingHom.map_add, RingHom.map_add, RingHom.map_add]; exact F.add_mem hp hq
     | mul_X p D hp => rw [map_mul, map_mul, RingHom.map_mul]; exact F.mul_mem hp (hμ D)
   obtain ⟨⟨f, s⟩, hs⟩ := IsLocalization.surj (MvPolynomial (Fin r) A)⁰ x
   have hsne : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.rationalFunctionsToBigraded P r (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.FiniteGeneration.toComponentRationalFunctions P r (algebraMap _ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) (s : MvPolynomial (Fin r) A))) ≠ 0 :=

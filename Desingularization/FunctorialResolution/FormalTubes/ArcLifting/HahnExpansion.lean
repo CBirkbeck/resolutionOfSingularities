@@ -68,7 +68,7 @@ lemma isExpansion_unique (hw : Irreducible w) {v : V} {f g : PowerSeries κ} (h 
       set c := PowerSeries.coeff i (f - g)
       have ht : PowerSeries.trunc (i + 1) (f - g) = monomial i c := by
         ext d
-        rw [PowerSeries.coeff_trunc, coeff_monomial]
+        rw [PowerSeries.coeff_trunc, Polynomial.coeff_monomial_apply]
         by_cases hdi : d = i
         · subst hdi; simp [c]
         · rw [if_neg (Ne.symm hdi)]

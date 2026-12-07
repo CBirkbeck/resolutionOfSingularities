@@ -18,7 +18,7 @@ noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.Sq
 
 noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.homogeneousGenerators {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Fin m → _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r := fun a => single (w a) (c a)
 
-def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.generatorProducts {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
+noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.generatorProducts {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
   Set.image2 (· * ·) (Set.range (_root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.homogeneousGenerators w c)) (Set.range (_root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.homogeneousGenerators w c))
 
 end

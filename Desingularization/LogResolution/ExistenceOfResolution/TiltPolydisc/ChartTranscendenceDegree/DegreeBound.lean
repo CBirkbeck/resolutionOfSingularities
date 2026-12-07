@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartTranscendenceDegree.QuasiFiniteCoordinates
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.LogChart
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis

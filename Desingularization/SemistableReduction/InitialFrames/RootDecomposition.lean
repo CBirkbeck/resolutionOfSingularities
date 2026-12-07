@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.FieldHull
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.SemistableReduction.TaylorPolydiscs.TangentFiberInverseSubstitution

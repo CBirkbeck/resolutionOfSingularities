@@ -174,6 +174,14 @@ theorem essentiallyEtale_Ot_over_kummerIntegralClosure [IsLocalRing O] [IsNoethe
   haveI hEt : Algebra.Etale Os (Algebra.adjoin Os ({P.ζ} : Set L)) :=
     etale_adjoin_root_of_unity P.one_le_exponent c hc P.ζ P.hζ.pow_eq_one
   let Bz := Algebra.adjoin Os ({P.ζ} : Set L)
+  letI : CommRing Os := Os.toCommRing
+  letI : CommRing Bz := Bz.toCommRing
+  letI aOB : Algebra Os Bz := Bz.algebra
+  letI aBL : Algebra Bz L := Bz.toAlgebra
+  letI aOL : Algebra Os L := Os.toAlgebra
+  letI : @IsScalarTower Os Bz L aOB.toSMul aBL.toSMul aOL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq Os Bz L Os.toCommSemiring Bz.toCommSemiring inferInstance
+      aOB aBL aOL (fun _ => rfl)
 
   have hOsBz : ∀ x ∈ Os, x ∈ Bz := fun x hx => Bz.algebraMap_mem (⟨x, hx⟩ : Os)
   have hgenB : ∀ x : L, ∃ a b : Bz, algebraMap Bz L b ≠ 0 ∧ x = algebraMap Bz L a / algebraMap Bz L b := by
@@ -192,7 +200,7 @@ theorem essentiallyEtale_Ot_over_kummerIntegralClosure [IsLocalRing O] [IsNoethe
     have h1 : IsIntegral Bz x := IsIntegral.map_of_comp_eq
       ({ toFun := fun z => ⟨z, hOsBz _ (hOLOs _ z.2)⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
          map_zero' := rfl, map_add' := fun _ _ => rfl } : OL →+* Bz) (RingHom.id L) (by ext z; rfl) hx
-    obtain ⟨b, hb⟩ := Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood.exists_eq_algebraMap_of_isIntegral_of_etale (P := Os) (B := Bz) hinj hgenB x h1
+    obtain ⟨b, hb⟩ := Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood.exists_eq_algebraMap_of_isIntegral_of_etale (P := Os) (B := Bz) (K := L) hinj hgenB x h1
     rw [hb]; exact b.2
   have hζint : IsIntegral OL P.ζ := by
     refine IsIntegral.of_pow (by have := P.one_le_exponent; omega : 0 < P.exponent) ?_
@@ -216,7 +224,7 @@ theorem essentiallyEtale_Ot_over_kummerIntegralClosure [IsLocalRing O] [IsNoethe
   let jBO : Bz →+* P.normalization :=
     { toFun := fun b => ⟨b, hBzOt b b.2⟩
       map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl, map_add' := fun _ _ => rfl }
-  letI : Algebra Bz P.normalization := jBO.toAlgebra
+  letI aBN : Algebra Bz P.normalization := jBO.toAlgebra
   have hMne : ∀ b : IC, b ∉ M → (b : L) ≠ 0 := fun b hb h0 => hb (by
     have : b = 0 := Subtype.ext h0
     rw [this]; exact M.zero_mem)
@@ -245,8 +253,10 @@ theorem essentiallyEtale_Ot_over_kummerIntegralClosure [IsLocalRing O] [IsNoethe
       have : x = y := Subtype.ext (congrArg (fun w : P.normalization => (w : L)) hxy)
       rw [this]
   let e : Localization.AtPrime q ≃ₐ[Bz] P.normalization := IsLocalization.algEquiv q.primeCompl _ _
-  letI : Algebra Os P.normalization := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower Os Bz P.normalization := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI aON : Algebra Os P.normalization := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  letI : @IsScalarTower Os Bz P.normalization aOB.toSMul aBN.toSMul aON.toSMul :=
+    @IsScalarTower.of_algebraMap_eq Os Bz P.normalization Os.toCommSemiring Bz.toCommSemiring
+      P.normalization.toSemiring aOB aBN aON (fun _ => rfl)
   let e' : Localization.AtPrime q ≃ₐ[Os] P.normalization := e.restrictScalars Os
   refine ⟨hle, ?_, ⟨Bz, inferInstance, inferInstance, hEt, q, inferInstance, ⟨e'⟩⟩⟩
 
@@ -262,7 +272,7 @@ theorem essentiallyEtale_Ot_over_kummerIntegralClosure [IsLocalRing O] [IsNoethe
          map_zero' := rfl, map_add' := fun _ _ => rfl } : OL →+* Os) (RingHom.id L) (by ext z; rfl) w.2
     let v : IC →ₐ[Os] L := { IC.val.toRingHom with commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff v Subtype.val_injective).mp h1
-  have hJ : (M.comap (algebraMap Os IC)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+  have hJ : (M.comap (algebraMap Os IC)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
   have hJeq : M.comap (algebraMap Os IC) = maximalIdeal Os := IsLocalRing.eq_maximalIdeal hJ
   constructor
   intro x hx

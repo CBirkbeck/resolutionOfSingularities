@@ -81,8 +81,9 @@ theorem spanIn_subset_rad {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : Desi
 theorem spanIn_rad {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : Desingularization.LogRegularModels.spanIn A (Desingularization.LogRegularModels.radical A T) = Desingularization.LogRegularModels.radical A T := by
   apply Set.Subset.antisymm _ (subset_spanIn _ _)
   intro x hx
-  have hx' : x ∈ A := spanIn_subset_of_subset (fun y hy => hy.1) hx
-  have : (⟨x, hx'⟩ : A) ∈ idealSpan A (Desingularization.LogRegularModels.radical A T) := (mem_spanIn_iff_mem_idealSpan (fun y hy => hy.1)).1 hx
+  have hrad : Desingularization.LogRegularModels.radical A T ⊆ A := fun _ h ↦ h.1
+  have hx' : x ∈ A := spanIn_subset_of_subset hrad hx
+  have : (⟨x, hx'⟩ : A) ∈ idealSpan A (Desingularization.LogRegularModels.radical A T) := (mem_spanIn_iff_mem_idealSpan hrad).1 hx
   have h2 : idealSpan A (Desingularization.LogRegularModels.radical A T) ≤ (idealSpan A T).radical := by
     unfold idealSpan
     rw [Ideal.span_le]

@@ -150,7 +150,7 @@ theorem exists_finite_subset_forall_prime_uniformizer_mem {A : Subalgebra vk.int
       rw [this]; exact Subalgebra.algebraMap_mem _ _
     | add x y hx' hy' hx hy =>
       have : Ideal.Quotient.mk I ⟨x + y, hsA ▸ add_mem hx' hy'⟩ =
-          Ideal.Quotient.mk I ⟨x, hsA ▸ hx'⟩ + Ideal.Quotient.mk I ⟨y, hsA ▸ hy'⟩ := by rw [← map_add]; rfl
+          Ideal.Quotient.mk I ⟨x, hsA ▸ hx'⟩ + Ideal.Quotient.mk I ⟨y, hsA ▸ hy'⟩ := by rw [← RingHom.map_add]; rfl
       rw [this]; exact add_mem hx hy
     | mul x y hx' hy' hx hy =>
       have : Ideal.Quotient.mk I ⟨x * y, hsA ▸ mul_mem hx' hy'⟩ =

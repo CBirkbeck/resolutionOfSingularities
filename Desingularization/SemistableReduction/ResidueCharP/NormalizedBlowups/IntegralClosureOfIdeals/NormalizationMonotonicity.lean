@@ -63,7 +63,7 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra vk.integer K) (x : K) (h
       (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))).toRingHom.toAlgebra
   haveI : IsScalarTower A (GlobalPrincipalization.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsIntegral A (GlobalPrincipalization.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1
       (Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.mem_normalization_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 

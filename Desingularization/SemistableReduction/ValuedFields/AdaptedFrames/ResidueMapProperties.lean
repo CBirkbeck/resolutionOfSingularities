@@ -100,7 +100,7 @@ lemma norm_sum_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈
 lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) h
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) h
 
 lemma map_sum {ι : Type*} (s : Finset ι) (f : ι → F) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     restrictScalars (∑ i ∈ s, f i) = ∑ i ∈ s, restrictScalars (f i) := by

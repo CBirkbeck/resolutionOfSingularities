@@ -59,7 +59,7 @@ theorem weightedOrder_arcWeights_add_le_derivation (Z : Derivation K (MvPowerSer
       have : (i.val : ℕ) < n := i.isLt
       exact_mod_cast (by nlinarith : N + (i.val + 1) * L + L ≤ 2 * (N + L))
   have hterm : ∀ (g h : MvPowerSeries (Option (Fin n)) K) (v : Option (Fin n)),
-      ((w v + L : ℕ) : ℕ∞) ≤ g.weightedOrder w → h.weightedOrder w + L ≤ (g * pderiv K v h).weightedOrder w := by
+      ((w v + L : ℕ) : ℕ∞) ≤ g.weightedOrder w → h.weightedOrder w + L ≤ (g * MvPowerSeries.pderiv (R := K) v h).weightedOrder w := by
     intro g h v hg
     refine le_trans ?_ (le_weightedOrder_mul w)
     induction hh : h.weightedOrder w using ENat.recTopCoe with

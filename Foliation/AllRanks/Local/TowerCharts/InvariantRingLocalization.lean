@@ -196,8 +196,8 @@ theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.m
   haveI : Algebra.IsIntegral O₁ (integralClosureKummerField C O₁) :=
     ⟨fun b => (isIntegral_algHom_iff f hf).1 (mem_integralClosureKummerField.1 b.2).1⟩
   haveI : (maximalIdealContractionKummer h).IsPrime := Ideal.comap_isPrime _ _
-  apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := O₁)
-  have : Ideal.comap (algebraMap O₁ (integralClosureKummerField C O₁)) (maximalIdealContractionKummer h) = maximalIdeal O₁ := by
+  apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := O₁)
+  have : Ideal.under O₁ (maximalIdealContractionKummer h) = maximalIdeal O₁ := by
     ext o
     rw [Ideal.mem_comap, mem_maximalIdealContractionKummer, mem_maximalIdeal, mem_nonunits_iff]
     show (o : E) ∈ C.maximalIdealSet ↔ _

@@ -9,7 +9,7 @@ section
 variable {E : Type u} [NormedField E] {j p : ℕ} [Fact p.Prime] [CharP E p]
   (tay : E →+* MvPowerSeries (Fin j) E)
 
-noncomputable def firstHasseDeriv (m : Fin j) (x : E) : E := constantCoeff (pderiv E m (tay x))
+noncomputable def firstHasseDeriv (m : Fin j) (x : E) : E := constantCoeff (MvPowerSeries.pderiv (R := E) m (tay x))
 
 lemma firstHasseDeriv_eq_coeff (m : Fin j) (x : E) : firstHasseDeriv tay m x = coeff (Finsupp.single m 1) (tay x) := by
   simp [firstHasseDeriv, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
@@ -25,10 +25,10 @@ lemma isDerivationOver_firstHasseDeriv (m : Fin j) : IsDerivationOver (RingHom.i
   mul x y := by simp [firstHasseDeriv, Derivation.leibniz, htc]
 
 lemma pderiv_taylor_eq_taylor_firstHasseDeriv (hu : IsOrthonormalPBasis p u) (m : Fin j) (x : E) :
-    pderiv E m (tay x) = tay (firstHasseDeriv tay m x) := by
+    MvPowerSeries.pderiv (R := E) m (tay x) = tay (firstHasseDeriv tay m x) := by
   have : CharP (MvPowerSeries (Fin j) E) p :=
     charP_of_injective_ringHom (MvPowerSeries.C_injective (σ := Fin j) (R := E)) p
-  set δ : E → MvPowerSeries (Fin j) E := fun x => pderiv E m (tay x) - tay (firstHasseDeriv tay m x)
+  set δ : E → MvPowerSeries (Fin j) E := fun x => MvPowerSeries.pderiv (R := E) m (tay x) - tay (firstHasseDeriv tay m x)
   have hδ : IsDerivationOver tay δ := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [δ, map_add, firstHasseDeriv_add]; abel

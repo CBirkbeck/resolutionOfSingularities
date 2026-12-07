@@ -35,8 +35,6 @@ lemma spanIn_subset_rad_of_subset {R : Subalgebra k K} {S J : Set K} (h : S ⊆ 
     · rw [Subalgebra.smul_def]; exact mul_mem a.2 hx1
     · have := Ideal.mul_mem_left _ a hx2
       convert this using 1
-      apply Subtype.ext
-      simp [Subalgebra.smul_def]
 
 lemma spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : Desingularization.LogRegularModels.spanIn R S ⊆ Desingularization.LogRegularModels.spanIn R' S := by
   intro x hx
@@ -49,7 +47,6 @@ lemma spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set
   | smul a x _ hx =>
     have := Submodule.smul_mem _ (⟨(a : K), h a.2⟩ : R') hx
     convert this using 1
-    simp [Subalgebra.smul_def]
 
 lemma radical_subset_radical_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : Desingularization.LogRegularModels.radical R S ⊆ Desingularization.LogRegularModels.radical R' S := by
   rintro f ⟨hf, n, hn⟩

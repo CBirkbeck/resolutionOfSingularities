@@ -121,14 +121,14 @@ theorem eval_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d)
 private theorem norm_prod_pow_le_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1) (m : ι →₀ ℕ) :
     ‖∏ i, z i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
 private theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1)
     (m : ι →₀ ℕ) (j : ι) : ‖∏ i, z i ^ m i‖ ≤ ‖z j‖ ^ m j := by
   rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), norm_pow]
   refine mul_le_of_le_one_right (pow_nonneg (norm_nonneg _) _) ?_
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
 private theorem tendsto_prod_pow_cofinite_zero {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :
@@ -531,7 +531,7 @@ theorem exists_isMaximal_sub_mem_of_minpoly_eval₂_eq_zero {R S K : Type*} [Com
   obtain ⟨Q, -, hQ, hQP⟩ := Ideal.exists_ideal_over_prime_of_isIntegral P (⊥ : Ideal S)
     (Ideal.comap_bot_le_of_injective _ Subtype.val_injective)
   have := hQ
-  have hQm : Q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap Q (by rw [hQP]; exact hPm)
+  have hQm : Q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under Q (by rw [hQP]; exact hPm)
   refine ⟨Q, hQm, ?_⟩
   let t : Algebra.adjoin R ({s} : Set S) :=
     algebraMap R _ r - ⟨s, Algebra.self_mem_adjoin_singleton R s⟩

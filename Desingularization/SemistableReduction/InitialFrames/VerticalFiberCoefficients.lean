@@ -18,7 +18,7 @@ noncomputable def combinedExponent (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : De
 
 lemma combinedExponent_apply_castLE (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (m : Fin j) :
     combinedExponent hj J I (Fin.castLE hj m) = J m := by
-  rw [combinedExponent, Finsupp.add_apply, Finsupp.mapDomain_apply (castLE_injective hj), Finsupp.mapDomain_of_notMem_range,
+  rw [combinedExponent, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj), Finsupp.mapDomain_of_notMem_range,
     add_zero]
   rintro ⟨v, hv⟩
   have h1 := v.2
@@ -28,7 +28,7 @@ lemma combinedExponent_apply_castLE (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : D
 
 lemma combinedExponent_apply_vertical (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) :
     combinedExponent hj J I v.1 = I v := by
-  rw [combinedExponent, Finsupp.add_apply, Finsupp.mapDomain_apply Subtype.val_injective, Finsupp.mapDomain_of_notMem_range,
+  rw [combinedExponent, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Subtype.val_injective, Finsupp.mapDomain_of_notMem_range,
     zero_add]
   rintro ⟨m, hm⟩
   have h1 := v.2

@@ -13,7 +13,7 @@ theorem algHom_unique (φ ψ : MvPowerSeries (Fin j) P →ₐ[P] MvPowerSeries �
     (hφ1 : ∀ l, φ (X l) ∈ F 1)
     (hc : ∀ l, constantCoeff (φ (X l)) = constantCoeff (ψ (X l)))
     (β : Fin j → MvPowerSeries (Fin j) P) (hβ : ∀ m, φ (β m) = ψ (β m))
-    (hA : IsUnit (Matrix.of fun m l => constantCoeff (ψ (pderiv P l (β m)))).det) : φ = ψ := by
+    (hA : IsUnit (Matrix.of fun m l => constantCoeff (ψ (MvPowerSeries.pderiv (R := P) l (β m)))).det) : φ = ψ := by
   classical
   have hΔ : ∀ n l, φ (X l) - ψ (X l) ∈ orderInY n := by
     intro n
@@ -29,9 +29,9 @@ theorem algHom_unique (φ ψ : MvPowerSeries (Fin j) P →ₐ[P] MvPowerSeries �
         · exact ih l K hlt
         have hKn : K.degree = n := by omega
         have hinj : Function.Injective
-            (Matrix.of fun m l => constantCoeff (ψ (pderiv P l (β m)))).mulVec :=
+            (Matrix.of fun m l => constantCoeff (ψ (MvPowerSeries.pderiv (R := P) l (β m)))).mulVec :=
           Matrix.mulVec_injective_of_isUnit ((Matrix.isUnit_iff_isUnit_det _).2 hA)
-        have hv : (Matrix.of fun m l => constantCoeff (ψ (pderiv P l (β m)))).mulVec
+        have hv : (Matrix.of fun m l => constantCoeff (ψ (MvPowerSeries.pderiv (R := P) l (β m)))).mulVec
             (fun l => coeff K (φ (X l) - ψ (X l))) = 0 := by
           funext m
           have := hD m K (by omega)

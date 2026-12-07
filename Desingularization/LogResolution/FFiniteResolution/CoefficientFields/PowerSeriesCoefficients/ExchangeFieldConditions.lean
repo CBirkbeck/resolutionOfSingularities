@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ExchangeNextChart
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ValuationClosure
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NewtonUniqueRootOnDisc
@@ -877,7 +878,7 @@ theorem taylorExpansionHasse_of_isCoordPBasis (hΩ : ThickLocalUniformization.Is
       have hm : w (PBasisAndFrobeniusFiniteness.pMonomial p (rc.Sp.absoluteCoords p w) I) ≤ 1 := by
         unfold PBasisAndFrobeniusFiniteness.pMonomial
         rw [map_prod]
-        exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by
           rw [map_pow]; exact pow_le_one₀ zero_le (valuation_le_one_of_mem_ambientSubring rc.Sp (hcoord i).1))
       have hb : w (τf ⟨A I, hA I⟩ - A I) ^ p ≤ r ^ (p ^ (n + 1)) := by
         rw [pow_succ, pow_mul]

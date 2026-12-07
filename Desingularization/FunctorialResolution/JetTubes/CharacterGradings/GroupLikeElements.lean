@@ -125,7 +125,7 @@ theorem coeff_mapDomain_diagonal {G : Type} [AddCommGroup G] [DecidableEq G] (F 
   show Finsupp.mapDomain (⇑((AddMonoidHom.id G).prod (AddMonoidHom.id G))) F.coeff (x, y) = _
   split_ifs with h
   · subst h
-    exact Finsupp.mapDomain_apply (f := (AddMonoidHom.id G).prod (AddMonoidHom.id G))
+    exact Finsupp.mapDomain_apply_of_injective (f := (AddMonoidHom.id G).prod (AddMonoidHom.id G))
       (fun a b hab => congrArg Prod.fst hab) F.coeff x
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨a, ha⟩

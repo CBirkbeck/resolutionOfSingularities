@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.JacobianSeriesAlgebra
 import LargeCharacteristic.Excellent.DimensionInequality
 import LargeCharacteristic.Foundations.Cohen
@@ -110,7 +111,7 @@ theorem jacobianSeriesNormal_map_sub {p : ℕ} [Fact p.Prime] [CharP κ p] (F : 
     have hu := (hgc u).2 h
     by_cases hj : j ∈ Set.range ξ
     · obtain ⟨i, rfl⟩ := hj
-      rw [Finsupp.mapDomain_apply hξ]
+      rw [Finsupp.mapDomain_apply_of_injective hξ]
       exact hu i
     · rw [Finsupp.mapDomain_of_notMem_range _ _ hj]
       exact dvd_zero p

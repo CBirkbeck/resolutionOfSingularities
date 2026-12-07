@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.ResidueAlgebraicIndependence
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -223,7 +224,7 @@ theorem eq_zero_of_aeval_residue_eq_zero (hp : 0 < p) (hTP : TaylorPointsDetermi
   have hsmall : ∀ I ∈ s, Desingularization.NonarchimedeanAnalysis.supNorm (c I) < 1 := fun I hI =>
     lt_of_le_of_lt (supNorm_le_supNorm_sum_mul_prod_taylor_pow hp hTP hRF T y hyS hyI hind Y hY E s c hc I hI) key
   refine MvPolynomial.ext _ _ fun I => ?_
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_cases hI : I ∈ s
   · obtain ⟨hf, he⟩ := hce I hI
     have hz : reduction _ _ ⟨subst (extendedSubstSeries T.toUltrametricSetting E) (c I), isIntegralSeries_subst_extendedSubstSeries _ _ hp hf⟩ = 0 := by

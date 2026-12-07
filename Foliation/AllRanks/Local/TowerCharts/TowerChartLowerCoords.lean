@@ -135,6 +135,10 @@ theorem exists_up_conj_eq_root_map (hS : S.IsStandardRings) (h1 : CoefficientFie
   obtain ⟨hmp0, hmpβ⟩ := aeval_minpoly_eq_zero_of_irreducible (lowerTowerSet S q) (algebraicIndependent_lowerTowerSet hS q) Q hQ hQa hQβ
   refine ⟨?_, hup, hβK⟩
   show S.residueEval a' ∈ (minpoly (IntermediateField.adjoin k (lowerTowerSet S q)) (c.center q)).rootSet Ω
+  letI : Algebra (IntermediateField.adjoin k (lowerTowerSet S q)) Ω :=
+    (IntermediateField.adjoin k (lowerTowerSet S q)).toAlgebra
+  letI : Module.IsTorsionFree (IntermediateField.adjoin k (lowerTowerSet S q)) Ω :=
+    DivisionSemiring.to_moduleIsTorsionFree
   exact (Polynomial.mem_rootSet).2 ⟨hmp0, hmpβ⟩
 
 theorem laurentMonomial_eq_X_of_eq_sum (hS : S.IsStandardRings) (hP : HasSettingValuationFacts S) (hc : c.IsTowerChart) {eps : S.chartScaledHenselization c M →ₐ[k] Ω} {mp : ℕ}

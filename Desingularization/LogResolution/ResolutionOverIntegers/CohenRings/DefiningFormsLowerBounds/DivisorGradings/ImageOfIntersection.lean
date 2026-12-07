@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (Subalgebra.inclusion fun y hy => mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨y, hy⟩))).toRingHom.toAlgebra
   haveI : IsScalarTower A (normalization A) L := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsIntegral A (normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := L) Subtype.val_injective).1 (mem_normalization.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := L)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.le_of_mem_spec_of_isUnitIn {N R S : Subalgebra k L} (hR : R ∈ spec N) (hNS : N ≤ S)

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.PartialDerivativeKernel
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.TotalOrder
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames
@@ -70,7 +71,7 @@ theorem subst_eq_zero {j : ℕ} {P : Type u} [NormedField P] (T : series j P →
 theorem derivative_subst {j : ℕ} {P : Type u} [NormedField P] (T : series j P →ₐ[P] MvPowerSeries (Fin j) (series j P))
     (hT : ∀ f, constantCoeff (T f) = f) (i : Fin j) (q : ℕ) (hq : 0 < q) (e : Fin j → series j P)
     (he0 : ∀ m, constantCoeff (e m) = 0) (he : ∀ m, Desingularization.SemistableReduction.RegularModels.UniversalSplitting.Annihilates T i q (e m)) (G : series j P) :
-    divisor T i q (subst e G) = ∑ m, subst e (pderiv P m G) * divisor T i q (e m) := by
+    divisor T i q (subst e G) = ∑ m, subst e (MvPowerSeries.pderiv (R := P) m G) * divisor T i q (e m) := by
   ext I
   have hL : coeff I (divisor T i q (subst e G)) =
       coeff I (divisor T i q (MvPolynomial.aeval e (truncTotal (I.degree + q + 2) G))) :=
@@ -87,7 +88,7 @@ theorem derivative_subst {j : ℕ} {P : Type u} [NormedField P] (T : series j P 
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [← hx, map_add]; omega
   rw [show MvPolynomial.aeval e (MvPolynomial.pderiv m (truncTotal (I.degree + q + 2) G)) =
-      subst e (pderiv P m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : series j P)) by
+      subst e (MvPowerSeries.pderiv (R := P) m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : series j P)) by
     rw [pderiv_coe, subst_coe]]
   rw [coeff_subst_trunc e he0 _ (I.degree + 1) x.1 (by omega),
     coeff_subst_trunc e he0 _ (I.degree + 1) x.1 (by omega)]

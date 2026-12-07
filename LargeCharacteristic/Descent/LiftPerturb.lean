@@ -612,14 +612,14 @@ theorem liftPerturb_monic_main {p : ℕ} [Fact p.Prime] [CharP D p] [CharP (Resi
       have h1 := hXR (Fin.natAdd e k)
       rwa [Fin.append_right, liftPerturb_wt_right] at h1
     have hP0 : 0 ≤ ∏ j, W j := Finset.prod_nonneg fun j _ => hW0 j
-    have hP1 : ∏ j, W j ≤ 1 := Finset.prod_le_one (fun j _ => hW0 j) fun j _ => hWle j
+    have hP1 : ∏ j, W j ≤ 1 := Finset.prod_le_one₀ (fun j _ => hW0 j) fun j _ => hWle j
     have hκ₀ : 0 < η * ∏ j, W j := mul_pos hη (Finset.prod_pos fun j _ => hWpos j)
     have hκη : η * ∏ j, W j ≤ η := mul_le_of_le_one_right hη.le hP1
     have hκW : ∀ j, η * ∏ k, W k ≤ W j := fun j => by
       have h1 : ∏ k, W k ≤ W j := by
         rw [← Finset.mul_prod_erase Finset.univ W (Finset.mem_univ j)]
         exact mul_le_of_le_one_right (hW0 j)
-          (Finset.prod_le_one (fun k _ => hW0 k) fun k _ => hWle k)
+          (Finset.prod_le_one₀ (fun k _ => hW0 k) fun k _ => hWle k)
       calc η * ∏ k, W k ≤ 1 * ∏ k, W k := mul_le_mul_of_nonneg_right hη1 hP0
         _ ≤ W j := by rw [one_mul]; exact h1
     have hTR : Ideal.span (Set.range (Fin.append Y u)) ≤ rootIdeal hΦ C (η * ∏ j, W j) := by

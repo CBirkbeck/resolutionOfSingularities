@@ -62,7 +62,7 @@ theorem tensorMaximal_unique {V V₂ D : Type*} [CommRing V] [CommRing V₂] [Is
   have hover : ∀ M : Ideal (V₂ ⊗[V] D), M.IsMaximal →
       (IsLocalRing.maximalIdeal V₂).map iL ≤ M ∧ M.comap iR = y := by
     intro M hM
-    have hcm : (M.comap iL).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+    have hcm : (M.comap iL).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
     have hc : M.comap iL = IsLocalRing.maximalIdeal V₂ := IsLocalRing.eq_maximalIdeal hcm
     refine ⟨Ideal.map_le_iff_le_comap.mpr hc.ge, huniq _ (Ideal.comap_isPrime iR M) ?_⟩
     ext a

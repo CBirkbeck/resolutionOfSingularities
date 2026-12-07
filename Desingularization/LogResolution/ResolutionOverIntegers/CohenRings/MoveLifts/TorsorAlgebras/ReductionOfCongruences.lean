@@ -58,7 +58,7 @@ theorem congrMod_of_mem_range (H : TwoChartsAtPoint C₁ C₂ R T) (ut : Localiz
     | add f g hf hg =>
       obtain ⟨a₁, e₁, m₁⟩ := hf
       obtain ⟨a₂, e₂, m₂⟩ := hg
-      exact ⟨a₁ + a₂, by rw [map_add, map_add, map_add, e₁, e₂],
+      exact ⟨a₁ + a₂, by rw [RingHom.map_add, RingHom.map_add, RingHom.map_add, e₁, e₂],
         by rw [AddMemClass.coe_add, map_add]; exact congrMod_add R _ m₁ m₂⟩
     | mul_X f v hf =>
       obtain ⟨a₁, e₁, m₁⟩ := hf

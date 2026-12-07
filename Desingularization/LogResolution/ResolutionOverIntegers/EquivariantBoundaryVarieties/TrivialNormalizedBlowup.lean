@@ -152,7 +152,7 @@ theorem isLocalSubalgebra_of_mem_normalizedBlowup (hB : ChartAxioms k) {V : Poin
   obtain ⟨R, -, -, -, -, A, -, hA, -⟩ := h
   exact (hB.spec_iff.mp hA).1
 
-def orderLatticeOfComponents (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
+noncomputable def orderLatticeOfComponents (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
   AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
 
 theorem monomialLattice_eq_orderLatticeOfComponents (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) :

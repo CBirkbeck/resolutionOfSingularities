@@ -95,7 +95,7 @@ theorem exists_functional_exposing_face {r : ℕ} (Q : AddSubmonoid (Fin r → �
     (hF : ∀ a ∈ Q, ∀ b ∈ Q, (a + b ∈ F ↔ a ∈ F ∧ b ∈ F)) :
     ∃ lam : (Fin r → ℤ) →+ ℤ, ∀ q ∈ Q, 0 ≤ lam q ∧ (lam q = 0 ↔ q ∈ F) := by
   classical
-  obtain ⟨s, hs⟩ := hQ
+  obtain ⟨s, hs, -⟩ := hQ.exists_minimal_closure_eq
   have hsQ : ↑s ⊆ (Q : Set (Fin r → ℤ)) := hs ▸ AddSubmonoid.subset_closure
   let L : (Fin r → ℤ) → (Fin r → ℤ) →+ ℤ := fun g =>
     if h : g ∈ Q ∧ g ∉ F then (exists_functional_pos_of_not_mem_face Q F h0 hF s hsQ g h.1 h.2).choose else 0

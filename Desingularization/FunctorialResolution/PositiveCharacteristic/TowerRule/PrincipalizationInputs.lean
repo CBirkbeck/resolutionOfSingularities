@@ -102,7 +102,7 @@ structure _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.T
   isBlowup : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IsBlowupAlong proj center
   exceptional : ℕ → Set blowupScheme
 
-def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule.localColors {V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s} {ξ : V.variety.X} (D : R.LocalBlowupDatum V ξ) : ℕ ⊕ ℕ → Set D.blowupScheme :=
+noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule.localColors {V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s} {ξ : V.variety.X} (D : R.LocalBlowupDatum V ξ) : ℕ ⊕ ℕ → Set D.blowupScheme :=
   Sum.elim (fun n => _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.strictTransformSet D.proj (D.center.support : Set (R.localStage V ξ)) (R.localStageToStage V ξ ⁻¹' (R.tower V).B j n)) D.exceptional
 
 def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule.IsGoodLocalBlowup {V : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s} {ξ : V.variety.X} (D : R.LocalBlowupDatum V ξ) : Prop :=

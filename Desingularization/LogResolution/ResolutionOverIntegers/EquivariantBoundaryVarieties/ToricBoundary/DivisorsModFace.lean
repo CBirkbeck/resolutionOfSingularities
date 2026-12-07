@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LocalizationQuotient
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.FaceSaturation
@@ -85,14 +86,15 @@ theorem sum_mul_sum_not_mem_monomialIdeal_union (hA : QuotientMonomialIdealPrope
   rw [sum_mul_sum_monomialOrZero _ hAQ hBQ] at hP
   have hq0 : Ideal.Quotient.mk (monomialIdeal k Q (LocalizationQuotient z FF) E) (monomialOrZero k Q (LocalizationQuotient z FF) c * (h a0 * h' b0)) = 0 := by
     have h0 := Ideal.Quotient.eq_zero_iff_mem.mpr hP
-    rw [map_sum, Finset.sum_eq_single a0] at h0
-    · rw [map_sum, Finset.sum_eq_single b0] at h0
+    let qmk := (Ideal.Quotient.mk (monomialIdeal k Q (LocalizationQuotient z FF) E))
+    rw [qmk.map_finsetSum, Finset.sum_eq_single a0] at h0
+    · rw [qmk.map_finsetSum, Finset.sum_eq_single b0] at h0
       · exact h0
       · intro q' hq' hne
         exact Ideal.Quotient.eq_zero_iff_mem.mpr (hterm a0 ha0 q' hq' (fun h2 => hne h2.2))
       · intro hn; exact absurd hb0 hn
     · intro q hq hne
-      rw [map_sum]
+      rw [qmk.map_finsetSum]
       exact Finset.sum_eq_zero (fun q' hq' =>
         Ideal.Quotient.eq_zero_iff_mem.mpr (hterm q hq q' hq' (fun h2 => hne h2.1)))
     · intro hn; exact absurd ha0 hn

@@ -76,7 +76,7 @@ lemma norm_monomialEval_le_pow_degree {a : σ → P} {ρ : ℝ} (hρ : 0 ≤ ρ)
     ‖monomialEval a I‖ ≤ ρ ^ I.degree := by
   classical
   rw [monomialEval, Finsupp.prod, norm_prod, Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (ha m) _
 
 lemma exists_lt_one_forall_norm_le [Finite σ] {a : σ → P} (ha : ∀ m, ‖a m‖ < 1) :

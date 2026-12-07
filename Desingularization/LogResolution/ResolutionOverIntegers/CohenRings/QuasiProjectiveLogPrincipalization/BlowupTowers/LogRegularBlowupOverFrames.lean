@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EquivariantNormalizedBlowup.stableOn_blowupLogRegularLocus {s : IdealSheaf k K'} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t (some N) X X.F.X X.F.X s) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t (some N) X X.F.X (blowupLogRegularLocus X.F s) s :=
   ⟨h.1, h.2.1, h.2.2.1, fun P hP Q hQ =>
-    h.2.2.2 P (StableExtensionAtLevel.untiltTube_normalizedBlowup_subset _ _ _ (StableExtensionAtLevel.untiltTube_mono X.F (fun _ hR => hR.1) hP)) Q hQ⟩
+    h.2.2.2 P (StableExtensionAtLevel.untiltTube_normalizedBlowup_subset _ _ _ (StableExtensionAtLevel.untiltTube_mono X.F (by intro _ hR; exact hR.1) hP)) Q hQ⟩
 
 end
 

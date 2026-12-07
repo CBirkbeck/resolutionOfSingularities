@@ -32,8 +32,8 @@ theorem isMaximal_of_isIntegral_liesOver_maximal {D DB : Subalgebra k E} (h : D 
   let φ : DB →ₐ[D] E := { DB.val.toRingHom with commutes' := fun _ => rfl }
   haveI : Algebra.IsIntegral D DB := ⟨fun y => (isIntegral_algHom_iff φ Subtype.val_injective).1 (hint y y.2)⟩
   haveI := hN
-  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := D) N ?_
-  have : N.comap (algebraMap D DB) = M := by
+  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := D) N ?_
+  have : Ideal.under D N = M := by
     ext d; exact hc d
   rw [this]; exact hM
 

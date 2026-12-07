@@ -120,6 +120,8 @@ theorem isAlgebraic_rankOneBase_over_discreteSubfield (L : DiscreteSubfield g) :
 theorem charZero_discreteSubfield [CharZero g.Eb] (L : DiscreteSubfield g) : CharZero L.E :=
   ⟨fun a b h => Nat.cast_injective (R := g.Eb) (by simpa using congrArg L.E.subtype h)⟩
 
+set_option synthInstance.maxHeartbeats 150000 in
+set_option maxHeartbeats 800000 in
 theorem mem_span_image_maximalIdeal_restrictSubalgebra (hS : IntegersSplitOverLevelIntegers.{u}) [CharZero g.Eb] (L : FunctionFieldForm g K) (A R : Subalgebra g.vE.integer K) (hlev : IsChartDefinedOverForm L A)
     (hR : R ∈ spec A) (hk : ∀ c : g.Eb, algebraMap g.Eb K c ∈ R) [IsLocalRing R] [IsLocalRing (L.restrictSubalgebra R)] (z : R)
     (hz : z ∈ maximalIdeal R) : z ∈ Ideal.span (L.restrictSubalgebraHom R '' (maximalIdeal (L.restrictSubalgebra R) : Set (L.restrictSubalgebra R))) := by
@@ -129,10 +131,12 @@ theorem mem_span_image_maximalIdeal_restrictSubalgebra (hS : IntegersSplitOverLe
   obtain ⟨m, e, α, -, -, hα, hexp⟩ := exists_sum_expansion_of_mem_baseChangeSubalgebra hS L (L.restrictSubalgebra A) (fun _ : Fin 1 => a₁) (fun _ => hlev'.le ha₁)
   have hαS : ∀ j, α 0 j ∈ L.restrictSubalgebra R := fun j => hAR (hα 0 j)
   have hkS := algebraMap_mem_restrictSubalgebra L hk
-  let _ : Algebra (L.restrictSubalgebra R) R := (L.restrictSubalgebraHom R).toAlgebra
-  let _ : Algebra L.E (L.restrictSubalgebra R) := (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.constantsHom (L.restrictSubalgebra R) hkS).toAlgebra
-  let _ : Algebra L.E R := ((L.restrictSubalgebraHom R).comp (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.constantsHom (L.restrictSubalgebra R) hkS)).toAlgebra
-  have : IsScalarTower L.E (L.restrictSubalgebra R) R := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI aSR : Algebra (L.restrictSubalgebra R) R := (L.restrictSubalgebraHom R).toAlgebra
+  letI aES : Algebra L.E (L.restrictSubalgebra R) := (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.constantsHom (L.restrictSubalgebra R) hkS).toAlgebra
+  letI aER : Algebra L.E R := ((L.restrictSubalgebraHom R).comp (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.constantsHom (L.restrictSubalgebra R) hkS)).toAlgebra
+  letI : @IsScalarTower L.E (L.restrictSubalgebra R) R aES.toSMul aSR.toSMul aER.toSMul :=
+    @IsScalarTower.of_algebraMap_eq L.E (L.restrictSubalgebra R) R
+      inferInstance (L.restrictSubalgebra R).toCommSemiring R.toSemiring aES aSR aER (fun _ => rfl)
   have : IsLocalHom (algebraMap (L.restrictSubalgebra R) R) := isLocalHom_restrictSubalgebraHom L R
   have : CharZero L.E := charZero_discreteSubfield L.toDiscreteSubfieldOver
   have halg : Algebra.IsAlgebraic L.E g.Eb := isAlgebraic_rankOneBase_over_discreteSubfield L.toDiscreteSubfieldOver

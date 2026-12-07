@@ -55,6 +55,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames.ChartGluingConditions.AgreeOnTiltChart (L L' : _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames.ChartGluingConditions.LinkedChart TD ek F₀ N X' V) (φ : L.doubleChart.doubleChart.Rb →+* O) (φ' : L'.doubleChart.doubleChart.Rb →+* O) : Prop :=
   ∀ (y : TD.AAb) (x : L.doubleChart.doubleChart.Rb) (x' : L'.doubleChart.doubleChart.Rb), (x : TD.Kb) = y → (x' : TD.Kb) = y → φ x = φ' x'
 
+set_option synthInstance.maxHeartbeats 150000 in
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames.ChartGluingConditions.IsTransitionMatrixFamily {m : ℕ} (L : Fin m → _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames.ChartGluingConditions.LinkedChart TD ek F₀ N X' V)
     (r : ∀ a' a, Matrix (Fin (L a').tauData.cB.n) (Fin (L a).tauData.cB.n) (L a').doubleChart.doubleChart.Rb) (M'' : ℕ) : Prop :=
   (∀ a (x : (L a).doubleChart.doubleChart.Rb), (x : TD.Kb) = (L a).doubleChart.tiltDenominator → r a a = x ^ M'' • (1 : Matrix _ _ (L a).doubleChart.doubleChart.Rb)) ∧

@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P]
 lemma coeff_partialDeriv {σ : Type} (b : σ) (f : MvPowerSeries σ P) (I : σ →₀ ℕ) :
     coeff I (pairing b f) = ((I b + 1 : ℕ) : P) * coeff (I + Finsupp.single b 1) f := rfl
 
-lemma partialDeriv_eq {σ : Type} (b : σ) (f : MvPowerSeries σ P) : pairing b f = MvPowerSeries.pderiv P b f := by
+lemma partialDeriv_eq {σ : Type} (b : σ) (f : MvPowerSeries σ P) : pairing b f = MvPowerSeries.pderiv (R := P) b f := by
   ext I; rw [coeff_partialDeriv, MvPowerSeries.coeff_pderiv, mul_comm]; push_cast; rfl
 
 lemma constantCoeff_partialDeriv {σ : Type} (b : σ) (f : MvPowerSeries σ P) :

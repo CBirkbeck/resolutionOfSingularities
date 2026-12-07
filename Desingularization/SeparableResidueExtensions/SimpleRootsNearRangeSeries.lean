@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SeparableResidueExtensions.ResidueSubfieldSurjective
 open scoped NNReal
 open Polynomial

@@ -21,7 +21,7 @@ lemma norm_pBasis_apply_le_one (u : Fin j → K') (hO : Desingularization.Nonarc
 lemma norm_subfieldMonomial_le_one (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (I : Fin j → Fin p) : ‖(subfieldMonomial u I : E)‖ ≤ 1 := by
   unfold subfieldMonomial
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro i _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_pBasis_apply_le_one u hO i)
@@ -31,7 +31,7 @@ lemma norm_mixedMonomial_le_one (u : Fin j → K') (hO : Desingularization.Nonar
   unfold mixedMonomial
   rw [norm_mul, norm_prod]
   refine mul_le_one₀ (norm_subfieldMonomial_le_one u hO _) (by positivity) ?_
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro k _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw k)

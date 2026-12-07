@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.ReductionCoordinates
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -197,7 +198,7 @@ lemma degree_le_of_reduction [Algebra.EssFiniteType k K] (wb : Fin m → MvPolyn
   have h4 : MvPolynomial.aeval wb (A₀ q1.1) = 0 := congrArg Subtype.val h3
   have h5 : A₀ q1.1 = 0 := (injective_iff_map_eq_zero _).1 hind _ h4
   have h6 := congrArg (MvPolynomial.coeff q1.2) (hA''r q1.1)
-  rw [h5, map_zero, MvPolynomial.coeff_zero, MvPolynomial.coeff_map] at h6
+  rw [h5, map_zero, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_map] at h6
   have h7 : ‖(((A'' q1.1).coeff q1.2 : valuationSubring P) : P)‖ = 1 := by
     have := congrArg (MvPolynomial.coeff q1.2) (hA''m q1.1)
     rw [MvPolynomial.coeff_map] at this
@@ -236,7 +237,7 @@ lemma finiteDimensional_residueField [hp : Fact p.Prime] [CharP P p] : FiniteFib
   let e := Fintype.equivFin (Fin j → Fin p)
   have hmono : ∀ I : Fin j → Fin p, ‖∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ)‖ ≤ 1 := fun I => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ((hopb.2 (fun _ => 0) I).2 i)
   have hmK : ∀ I : Fin j → Fin p, ∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ) ∈ T.K' := fun I =>
     Subfield.prod_mem _ fun i _ => Subfield.pow_mem _ (T.u i).2 _

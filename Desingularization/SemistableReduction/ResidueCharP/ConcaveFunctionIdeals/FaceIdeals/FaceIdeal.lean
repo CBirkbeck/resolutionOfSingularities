@@ -109,7 +109,7 @@ theorem faceIdeal_le_span_termsOutsideFace (h : IsNonzeroFace vk Q F) : faceIdea
   have hx : x = ∑ t ∈ ξ.coeff.support, ((⟨monomialTerm e (ξ.coeff t, t.1), monomialTerm_mem_monoidTermAlgebra (g1 t).1⟩ : monoidTermAlgebra (vk := vk) e Q y W) *
       ⟨_, prod_pow_mem_monoidTermAlgebra t.2⟩) := by
     apply Subtype.ext
-    rw [← g2, monomialAlgHom_eq_sum, AddSubmonoidClass.coe_finset_sum]
+    rw [← g2, monomialAlgHom_eq_sum, AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [MulMemClass.coe_mul, monomial, ← mul_assoc]; rfl
   rw [hx]

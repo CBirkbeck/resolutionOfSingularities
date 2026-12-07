@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Local.GoodLocus.StronglyGoodIndependentOfBasis
 import Foliation.AllRanks.Local.GoodLocus.StronglyGoodBasisChange
 
@@ -52,7 +53,7 @@ theorem exists_nonvanishing_of_only_trivial_zero {B κ L : Type u} [CommRing B] 
   have hz : eval₂ φ cv (C (d j) * X j ^ N j - ∑ i, H j i * G i) = 0 := by
     rw [eval₂_eq]
     refine Finset.sum_eq_zero fun m _ => ?_
-    rw [hφ _ (by rw [← coeff_map, hH, coeff_zero]), zero_mul]
+    rw [hφ _ (by rw [← coeff_map, hH, MvPolynomial.coeff_zero_apply]), zero_mul]
   rw [eval₂_sub, eval₂_mul, eval₂_C, eval₂_pow, eval₂_X, eval₂_sum] at hz
   simp only [eval₂_mul, hcv, mul_zero, Finset.sum_const_zero, sub_zero] at hz
   rw [map_prod] at h0

@@ -28,7 +28,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.pol
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.coeff_polynomialToLaurent_natExponentsToInt {R : Type u} [CommRing R] {r : ℕ} (p : MvPolynomial (Fin r) R) (m : Fin r →₀ ℕ) :
     (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.polynomialToLaurent R r p).coeff (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.natExponentsToInt r m) = p.coeff m :=
-  Finsupp.mapDomain_apply (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.natExponentsToInt_injective r) _ _
+  Finsupp.mapDomain_apply_of_injective (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.natExponentsToInt_injective r) _ _
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.coeff_polynomialToLaurent_of_not_mem_range {R : Type u} [CommRing R] {r : ℕ} (p : MvPolynomial (Fin r) R) (n : Fin r → ℤ)
     (hn : n ∉ Set.range (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.natExponentsToInt r)) : (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.polynomialToLaurent R r p).coeff n = 0 :=

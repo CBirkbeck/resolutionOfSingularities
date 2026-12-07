@@ -28,7 +28,7 @@ noncomputable def monomialValue (w : Fin m → H) (I : Fin m →₀ ℕ) : H := 
 lemma norm_monomialValue_le_one {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖monomialValue w I‖ ≤ 1 := by
   unfold monomialValue Finsupp.prod
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw j)
 
 lemma evalTsum_eq_tsum (w : Fin m → H) (c : MvPowerSeries (Fin m) H) :

@@ -57,7 +57,8 @@ variable {F₁}
 
 def SubstSeriesNoetherian (hS : SubstSeriesIsSubring F₁) : Prop := ∀ a : ℕ, IsNoetherianRing (substSeries F₁ hS a)
 
-def idealZeroLocus (hS : SubstSeriesIsSubring F₁) {a : ℕ} (I : Ideal (substSeries F₁ hS a)) : Set (Fin a → Ω) :=
+noncomputable def idealZeroLocus (hS : SubstSeriesIsSubring F₁) {a : ℕ}
+    (I : Ideal (substSeries F₁ hS a)) : Set (Fin a → Ω) :=
   zeroLocus (Subtype.val '' (I : Set (substSeries F₁ hS a)))
 
 def MaximalIdealsEvalKernels (hS : SubstSeriesIsSubring F₁) : Prop :=

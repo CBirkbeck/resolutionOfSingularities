@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubePullbackMonomials

@@ -71,7 +71,7 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
     intro s' hs'
     obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (eQ (Ideal.Quotient.mk _ s'))
     have h1 : Ideal.Quotient.mk (Ideal.span {gA}) (a ^ 2 - a) = eQ (Ideal.Quotient.mk _ (s' ^ 2 - s')) := by
-      simp only [map_sub, map_pow, ha]
+      simp only [RingEquiv.map_sub, RingHom.map_sub, map_pow, ha]
     have h2 : a ^ 2 - a ∈ Ideal.span {gA} := (hiffA _).2 (h1.trans ((hiff _).1 hs'))
     rcases hconn a ⟨1, by simpa using h2⟩ with ⟨m', hm⟩ | ⟨m', hm⟩
     · left
@@ -82,7 +82,7 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
     · right
       refine ⟨m', (hiff _).2 ?_⟩
       have : eQ (Ideal.Quotient.mk _ ((1 - s') ^ m')) = Ideal.Quotient.mk (Ideal.span {gA}) ((1 - a) ^ m') := by
-        simp only [map_pow, map_sub, map_one, ha]
+        simp only [map_pow, RingEquiv.map_sub, RingHom.map_sub, map_one, ha]
       rw [this]; exact (hiffA _).1 hm
   obtain ⟨ε, hε2, hε1, hcut⟩ := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.existsPrimitiveIdempotentModIdeal (LocalizedQuotientRing fb dd) (Ideal.span {((p : ℕ) : LocalizedQuotientRing fb dd)})
     (Ideal.span {((p : ℕ) : LocalizedQuotientRing fb dd), toQuotientAway fb dd xa}) (Ideal.span_mono (by simp)) hconnS
@@ -93,14 +93,19 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
     intro e' he
     obtain ⟨s', rfl⟩ := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_surjective fb dd p ε e'
     have h0 : idempotentComponentMk fb dd p ε (s' ^ 2 - s') = 0 := by
-      rw [map_sub, map_pow, sq, he.eq, sub_self]
+      let q := idempotentComponentMk fb dd p ε
+      calc
+        q (s' ^ 2 - s') = q (s' ^ 2) - q s' := map_sub q _ _
+        _ = 0 := by rw [q.map_pow, sq, he.eq, sub_self]
     rw [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_eq_zero_iff, hspan] at h0
     rcases hcut s' h0 with h3 | h3
     · left; rw [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_eq_zero_iff, hspan]; exact h3
     · right
       have h' : idempotentComponentMk fb dd p ε (1 - s') = 0 := by rw [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_eq_zero_iff, hspan]; exact h3
-      rw [map_sub, map_one, sub_eq_zero] at h'
-      exact h'.symm
+      let q := idempotentComponentMk fb dd p ε
+      have hq : q (1 - s') = q 1 - q s' := map_sub q 1 s'
+      rw [h', q.map_one] at hq
+      exact (sub_eq_zero.mp hq.symm).symm
   obtain ⟨θκ, hθκ⟩ : ∃ θκ : PresentationRing κ r N →+* IdempotentComponentModP fb dd p ε, θκ = (idempotentComponentMk fb dd p ε).comp (toQuotientAway fb dd) := ⟨_, rfl⟩
   have hθ : ∀ y, θκ y = idempotentComponentMk fb dd p ε (toQuotientAway fb dd y) := fun y => by rw [hθκ]; rfl
   obtain ⟨x, hxdef⟩ : ∃ x : Fin r → IdempotentComponentModP fb dd p ε, x = fun i => θκ (MvPolynomial.X (Sum.inl i)) := ⟨_, rfl⟩
@@ -115,7 +120,10 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
     rintro ⟨u, hu⟩
     obtain ⟨s', hs'⟩ := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_surjective fb dd p ε (↑u⁻¹)
     have h1 : idempotentComponentMk fb dd p ε (toQuotientAway fb dd xa * s' - 1) = 0 := by
-      rw [map_sub, map_mul, map_one, hs']
+      let q := idempotentComponentMk fb dd p ε
+      have hq : q (toQuotientAway fb dd xa * s' - 1) = q (toQuotientAway fb dd xa * s') - q 1 :=
+        map_sub q _ _
+      rw [hq, q.map_mul, q.map_one, hs']
       have : idempotentComponentMk fb dd p ε (toQuotientAway fb dd xa) = ↑u := by rw [← hθ]; exact hu.symm
       rw [this, Units.mul_inv, sub_self]
     rw [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_eq_zero_iff] at h1

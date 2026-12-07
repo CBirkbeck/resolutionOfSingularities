@@ -19,7 +19,7 @@ theorem special_link : ToricChartsOverClosedPointOfLocalCharts.{u} := by
     rw [h1, h2]
     have : Algebra.IsIntegral O O' := Algebra.IsIntegral.of_finite O O'
     apply PrimeSpectrum.ext
-    exact IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (maximalIdeal O'))
+    exact IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (maximalIdeal O'))
   obtain ⟨U, hwU, r, s, d, a', u, x, y, v', hCD⟩ := hLC O h0 X f hf B hB J W π hπ ϖ hϖ m hm w hw (hmono w hw)
   letI : Algebra O Γ(W, U.1) := (sectionOver (π ≫ f) U.1).toAlgebra
   obtain ⟨C, _, _, _, _, hCfin, hCint, n, k, s', nr, q₀, hq, ψ, hsharp, hψet, hψc⟩ :=

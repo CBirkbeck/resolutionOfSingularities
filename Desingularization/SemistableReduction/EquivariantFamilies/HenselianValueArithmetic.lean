@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.EquivariantFamilies.HenselianValues
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 open MvPolynomial

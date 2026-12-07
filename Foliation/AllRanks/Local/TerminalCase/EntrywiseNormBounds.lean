@@ -48,6 +48,9 @@ def normLtOneIdeal : Ideal (normLeOneSubring Ω) where
   carrier := {x | ‖(x : Ω)‖ < 1}
   add_mem' := by
     intro a b ha hb
+    change ‖(a : Ω)‖ < 1 at ha
+    change ‖(b : Ω)‖ < 1 at hb
+    change ‖(a : Ω) + (b : Ω)‖ < 1
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' := by

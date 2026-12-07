@@ -82,6 +82,7 @@ private theorem algebraMap_baseInclusion_eq_polynomialEval {k : Type u} [Field k
   rw [IsLocalization.map_eq]
   rfl
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem _root_.Desingularization.FunctorialResolution.AdicRegularityDescent.normalized_regularity_descends : Desingularization.FunctorialResolution.AdicRegularityDescent.NormalizedRegularityDescends.{u} := by
   classical
   intro k _ _ A₁ _ _ _ _ _ c σZ _ s hz TA JFF H j hj Qp hTA
@@ -101,8 +102,8 @@ theorem _root_.Desingularization.FunctorialResolution.AdicRegularityDescent.norm
     exact FormalTubes.NoetherianCharts.isNoetherianRing_integralClosure_restrictScalars
       FiniteNormalization.finite_integralClosure_of_finiteType k j (blowupChart JFF j) (blowupChart_fg JFF j)
   let f : k →+* normalizedBlowupChart JFF j := ChartDescent.fieldToNormalizedChart JFF j
-  let i1 : CommRing (MvPolynomial (Fin c) (normalizedBlowupChart JFF j)) := inferInstance
-  let iP : CommRing (MvPolynomial σZ (MvPolynomial (Fin c) (normalizedBlowupChart JFF j))) := inferInstance
+  letI i1 : CommRing (MvPolynomial (Fin c) (normalizedBlowupChart JFF j)) := inferInstance
+  letI iP : CommRing (MvPolynomial σZ (MvPolynomial (Fin c) (normalizedBlowupChart JFF j))) := inferInstance
   let b : σZ → MvPolynomial (Fin c) (normalizedBlowupChart JFF j) := fun z => C (f (z₀ z))
   let ev : MvPolynomial σZ (MvPolynomial (Fin c) (normalizedBlowupChart JFF j)) →+* normalizedBlowupChart JFF j :=
     (constantCoeff.comp constantCoeff).comp (ChartDescent.shiftUp b)

@@ -40,7 +40,7 @@ theorem exists_map_eq_C_inv_mul_map_residue_ne_zero (V : ValuationSubring K) (A 
     rw [coeff_C_mul, inv_mul_eq_div]; exact ⟨⟨_, hq α⟩, rfl⟩)
   refine ⟨A.coeff α0, ha0, hq, A2, hA2, fun h0 => ?_⟩
   have h1 := congrArg (fun P => P.coeff α0) h0
-  simp only [coeff_map, coeff_zero] at h1
+  simp only [coeff_map, MvPolynomial.coeff_zero_apply] at h1
   have hu : IsUnit (A2.coeff α0) := by
     rw [V.valuation_eq_one_iff]
     have h2 := congrArg (fun P => P.coeff α0) hA2
@@ -65,7 +65,7 @@ theorem coeff_mul_coeff_div_mem_of_coeff_mul_div_mem (V : ValuationSubring K) (A
     push Not at hn
     apply hr
     ext γ
-    rw [coeff_map, coeff_zero]
+    rw [coeff_map, MvPolynomial.coeff_zero_apply]
     exact (IsLocalRing.residue_eq_zero_iff _).2 (hn γ)
   have hu : IsUnit ((A2 * B2).coeff γ) := by
     by_contra hn; exact hγ ((IsLocalRing.mem_maximalIdeal _).2 hn)

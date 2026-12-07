@@ -300,8 +300,8 @@ variable {X : Scheme.{u}} {p : X ⟶ Spec (CommRingCat.of k)} {U : X.Opens} {n :
 
 theorem coordIdeal_singleton_top [IsAffine U.toScheme] (c : EtaleChart p U n) (s : Fin n) :
     (c.coordIdeal {s}).ideal ⟨⊤, isAffineOpen_top _⟩ =
-      Ideal.span {(c.map.appLE ⊤ ⊤ le_top).hom
-        (AffineSpace.coord (Spec (CommRingCat.of k)) (ULift.up s))} := by
+      Ideal.span {((c.map.appLE ⊤ ⊤ le_top).hom
+        (AffineSpace.coord (Spec (CommRingCat.of k)) (ULift.up s)))} := by
   rw [EtaleChart.coordIdeal_eq, Scheme.IdealSheafData.comap_ideal_eq_map_appLE _ c.map
     ⟨⊤, isAffineOpen_top _⟩ ⟨⊤, isAffineOpen_top _⟩ le_top, coordSubspaceIdeal_eq,
     Scheme.IdealSheafData.ofIdealTop_ideal_top, Ideal.map_span]

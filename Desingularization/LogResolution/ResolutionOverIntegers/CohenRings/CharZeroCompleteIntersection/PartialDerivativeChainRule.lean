@@ -35,25 +35,25 @@ theorem derivation_aeval {K : Type u} [CommRing K] {σ τ : Type*} [Fintype σ]
 
 theorem pderiv_subst {K : Type u} [CommRing K] {n : ℕ} (a : Fin n → MvPowerSeries (Fin n) K)
     (ha : ∀ l, MvPowerSeries.constantCoeff (a l) = 0) (j : Fin n) (f : MvPowerSeries (Fin n) K) :
-    MvPowerSeries.pderiv K j (MvPowerSeries.subst a f) =
-      ∑ l, MvPowerSeries.pderiv K j (a l) * MvPowerSeries.subst a (MvPowerSeries.pderiv K l f) := by
+    MvPowerSeries.pderiv (R := K) j (MvPowerSeries.subst a f) =
+      ∑ l, MvPowerSeries.pderiv (R := K) j (a l) * MvPowerSeries.subst a (MvPowerSeries.pderiv (R := K) l f) := by
   classical
   ext e
   set m := e.degree + 1 with hm
   set p := MvPowerSeries.truncTotal (m + 1) f with hp
-  have h1 : coeff e (pderiv K j (subst a f)) =
-      coeff e (pderiv K j (subst a (p : MvPowerSeries (Fin n) K))) := by
+  have h1 : coeff e (MvPowerSeries.pderiv (R := K) j (subst a f)) =
+      coeff e (MvPowerSeries.pderiv (R := K) j (subst a (p : MvPowerSeries (Fin n) K))) := by
     rw [coeff_pderiv, coeff_pderiv]
     congr 1
     have hd : (e + Finsupp.single j 1).degree < m + 1 := by
       simp [hm, map_add]
     rw [← MvPowerSeries.coeff_truncTotal _ hd, truncTotal_subst_eq_truncTotal_truncTotal_subst ha,
       MvPowerSeries.coeff_truncTotal _ hd]
-  have h2 : ∀ l, truncTotal m (subst a (pderiv K l f)) =
-      truncTotal m (subst a (pderiv K l (p : MvPowerSeries (Fin n) K))) := by
+  have h2 : ∀ l, truncTotal m (subst a (MvPowerSeries.pderiv (R := K) l f)) =
+      truncTotal m (subst a (MvPowerSeries.pderiv (R := K) l (p : MvPowerSeries (Fin n) K))) := by
     intro l
     rw [truncTotal_subst_eq_truncTotal_truncTotal_subst ha,
-      truncTotal_subst_eq_truncTotal_truncTotal_subst ha (f := pderiv K l (p : MvPowerSeries (Fin n) K))]
+      truncTotal_subst_eq_truncTotal_truncTotal_subst ha (f := MvPowerSeries.pderiv (R := K) l (p : MvPowerSeries (Fin n) K))]
     congr 3
     ext d
     simp only [coeff_truncTotal_eq_ite]
@@ -77,10 +77,10 @@ theorem pderiv_subst {K : Type u} [CommRing K] {n : ℕ} (a : Fin n → MvPowerS
 theorem pderiv_subst_shearSubst {κ : Type u} [Field κ] {n : ℕ} (w : Fin (n+1) → ℕ) (hw : ∀ i, 1 ≤ w i)
     (l : Fin (n+1)) :
     ∃ c : Fin (n+1) → MvPowerSeries (Fin (n+1)) κ, ∀ f : MvPowerSeries (Fin (n+1)) κ,
-      MvPowerSeries.pderiv κ l (MvPowerSeries.subst (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst (R := κ) w) f) =
+      MvPowerSeries.pderiv (R := κ) l (MvPowerSeries.subst (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst (R := κ) w) f) =
         ∑ k, c k * MvPowerSeries.subst (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst (R := κ) w)
-          (MvPowerSeries.pderiv κ k f) := by
-  refine ⟨fun k => MvPowerSeries.pderiv κ l (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst (R := κ) w k),
+          (MvPowerSeries.pderiv (R := κ) k f) := by
+  refine ⟨fun k => MvPowerSeries.pderiv (R := κ) l (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst (R := κ) w k),
     fun f => pderiv_subst _ (fun i => ?_) l f⟩
   have : w i ≠ 0 := by have := hw i; omega
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.NoetherNormalizationComplete.shearSubst

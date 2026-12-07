@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.AdditivityDefectFrobeniusRoots
 import Desingularization.SemistableReduction.AdditivePolynomials.AnisotropicKernelConstancy
 open MvPolynomial

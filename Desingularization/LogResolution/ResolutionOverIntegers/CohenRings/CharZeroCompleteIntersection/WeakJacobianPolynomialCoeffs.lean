@@ -13,7 +13,7 @@ variable {R : Type u} [CommRing R]
 theorem sum_fin_C_coeff_mul_X_pow_eq (p : R[X]) (N : ℕ) (hN : ∀ n, N ≤ n → p.coeff n = 0) :
     ∑ i : Fin N, C (p.coeff i) * X ^ (i : ℕ) = p := by
   ext n
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   simp only [coeff_C_mul_X_pow]
   by_cases hn : n < N
   · rw [Finset.sum_eq_single ⟨n, hn⟩]

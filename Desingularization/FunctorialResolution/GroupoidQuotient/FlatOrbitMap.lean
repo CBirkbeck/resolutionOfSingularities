@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.GeneralLinearTorsor.FurtherLocalization
 universe u
 
@@ -158,7 +159,7 @@ theorem flat_orbit_map_over_dense_open : FlatOrbitMapOverDenseOpen.{u} := by
     have h2 := IsFractionRing.injective (QuotientByPrime q) (FractionRing (QuotientByPrime q))
       (h1.symm.trans (map_zero _).symm)
     have h3 := congrArg (MvPolynomial.coeff d) h2
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, ha, RingHom.comp_apply,
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, ha, RingHom.comp_apply,
       Ideal.Quotient.eq_zero_iff_mem, RingHom.comp_apply] at h3
     letI : Algebra (MatrixCoordinateLocalization R r f) (MatrixCoordinateLocalization R r (f * a)) := (localizeFurther (k := k) a).toRingHom.toAlgebra
     haveI := localizeFurther_isLocalization (k := k) (r := r) a hf hfa

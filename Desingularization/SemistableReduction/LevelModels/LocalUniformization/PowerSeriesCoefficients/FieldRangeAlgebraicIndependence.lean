@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.IntegrallyClosedSupAdjoin
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section

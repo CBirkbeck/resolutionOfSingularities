@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Resolution.EtaleRestrictionDatum
 
 universe u
@@ -91,10 +92,11 @@ theorem act_standardEtaleRestrict_etaleQuotientMap (hl : ∀ p : M[X], Db (Fin.l
   have hlast := standardEtaleDatum_last_eq_of_mem_G hl η hη
   show ∑ i : Fin Δ.rank, etaleQuotientMap h (η i.castSucc) * Dq i (etaleQuotientMap h f) = _
   rw [standardEtaleDatum_act, hlast]
-  simp only [etaleQuotient_derivation_formula hl hc hq, _root_.map_add, _root_.map_mul, _root_.map_neg, _root_.map_sum, mul_sub, Finset.sum_sub_distrib,
+  simp only [etaleQuotient_derivation_formula hl hc hq, RingHom.map_add, _root_.map_mul, RingHom.map_neg, RingHom.map_finsetSum, mul_sub, Finset.sum_sub_distrib,
     neg_mul, Finset.sum_mul, mul_assoc]
   ring
 
+set_option maxHeartbeats 1600000 in
 theorem standardEtaleDatum_isRestriction (hl : ∀ p : M[X], Db (Fin.last Δ.rank) (awayDerivativeMap h p) = awayDerivativeMap h (derivative p))
     (hc : ∀ (i : Fin Δ.rank) (p : M[X]), Db i.castSucc (awayDerivativeMap h p) = awayDerivativeMap h (derivationCoeffwise (Δ.derivation i) p))
     (hq : Δ.CompatibleDerivations (algebraMap M (StandardEtaleQuotient h)) Dq) :
@@ -123,7 +125,7 @@ theorem standardEtaleDatum_isRestriction (hl : ∀ p : M[X], Db (Fin.last Δ.ran
     funext i
     show etaleQuotientMap h (f * η i.castSucc + ζ i.castSucc) =
       etaleQuotientMap h f * etaleQuotientMap h (η i.castSucc) + etaleQuotientMap h (ζ i.castSucc)
-    rw [_root_.map_add, _root_.map_mul]
+    rw [RingHom.map_add, _root_.map_mul]
   · intro η hη
     constructor
     · intro h0
@@ -165,12 +167,12 @@ theorem standardEtaleDatum_isRestriction (hl : ∀ p : M[X], Db (Fin.last Δ.ran
         algebraMap M (StandardEtaleQuotient h) (Δ.structConst i j k)) +
       (Δ.baseChange (algebraMap M (StandardEtaleQuotient h)) Dq).action (standardEtaleRestrict Δ h η) (standardEtaleRestrict Δ h ζ k) -
       (Δ.baseChange (algebraMap M (StandardEtaleQuotient h)) Dq).action (standardEtaleRestrict Δ h ζ) (standardEtaleRestrict Δ h η k)
-    rw [_root_.map_sub, _root_.map_add, ← e1, ← e2]
+    rw [RingHom.map_sub, RingHom.map_add, ← e1, ← e2]
     congr 2
-    rw [_root_.map_sum, standardEtaleDatum_sum_fin_rank]
+    rw [RingHom.map_finsetSum, standardEtaleDatum_sum_fin_rank]
     simp only [standardEtaleDatum_structureConst, polynomialDatum_structureConst_last, _root_.map_zero, mul_zero, Finset.sum_const_zero, add_zero]
     refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [_root_.map_sum, standardEtaleDatum_sum_fin_rank]
+    rw [RingHom.map_finsetSum, standardEtaleDatum_sum_fin_rank]
     simp only [polynomialDatum_structureConst_castSucc_last, polynomialDatum_structureConst_castSucc, _root_.map_zero, mul_zero, add_zero, _root_.map_mul, algebraMap_etaleQuotient_eq]
     rfl
   · show Δ.ideal.map (algebraMap M (StandardEtaleQuotient h)) =

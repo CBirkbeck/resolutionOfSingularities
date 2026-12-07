@@ -11,7 +11,7 @@ lemma coeff_single_mul (F G : MvPowerSeries (Fin n) P) (l : Fin n) :
     coeff (Finsupp.single l 1) (F * G) =
       constantCoeff F * coeff (Finsupp.single l 1) G + constantCoeff G * coeff (Finsupp.single l 1) F := by
   have h : ∀ H : MvPowerSeries (Fin n) P,
-      coeff (Finsupp.single l 1) H = constantCoeff (pderiv P l H) := by
+      coeff (Finsupp.single l 1) H = constantCoeff (MvPowerSeries.pderiv (R := P) l H) := by
     intro H; rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]; simp
   rw [h, h, h, Derivation.leibniz, map_add, smul_eq_mul, smul_eq_mul, map_mul, map_mul]
 

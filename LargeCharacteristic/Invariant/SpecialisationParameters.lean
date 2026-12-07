@@ -233,7 +233,7 @@ theorem specParams_mem_of_mul_sum_mem_sq {Y : σ → MvPowerSeries σ k} (hY : I
   classical
   obtain ⟨φ, hφ⟩ := (isParameters_iff_isStraightenable Y).1 hY
   let D : MvPowerSeries σ k →+ MvPowerSeries σ k :=
-    { toFun := fun x => φ.symm (pderiv k (i : σ) (φ x))
+    { toFun := fun x => φ.symm (pderiv (R := k) (i : σ) (φ x))
       map_zero' := by simp
       map_add' := fun x y => by simp }
   have hD : ∀ x y, D (x * y) = x * D y + y * D x := by

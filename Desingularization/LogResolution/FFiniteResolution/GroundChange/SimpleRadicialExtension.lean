@@ -19,7 +19,7 @@ lemma coeff_single_one_mul (F G : MvPowerSeries (Fin n) P) (l : Fin n) :
     coeff (Finsupp.single l 1) (F * G) =
       constantCoeff F * coeff (Finsupp.single l 1) G + constantCoeff G * coeff (Finsupp.single l 1) F := by
   have h : ∀ H : MvPowerSeries (Fin n) P,
-      coeff (Finsupp.single l 1) H = constantCoeff (pderiv P l H) := by
+      coeff (Finsupp.single l 1) H = constantCoeff (MvPowerSeries.pderiv (R := P) l H) := by
     intro H; rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]; simp
   rw [h, h, h, Derivation.leibniz, map_add, smul_eq_mul, smul_eq_mul, map_mul, map_mul]
 
@@ -174,7 +174,7 @@ lemma eq_zero_of_linearPartMatrix_substPowVar_mulVec (hp : 2 ≤ p) (i : Fin n) 
   classical
   have hex0 : ∀ m, constantCoeff (substPowVar (R := P) p i m) = 0 := constantCoeff_substPowVar (by omega)
   have hL : linearPartMatrix (fun l => subst (substPowVar p i) (c0 l)) = linearPartMatrix c0 * linearPartMatrix (substPowVar (R := P) p i) := by
-    ext l m; simp only [linearPartMatrix, of_apply, mul_apply]; rw [coeff_single_one_subst hex0]
+    ext l m; simp only [linearPartMatrix, Matrix.of_apply, Matrix.mul_apply]; rw [coeff_single_one_subst hex0]
   rw [hL, ← mulVec_mulVec] at hu
   have hU : IsUnit (linearPartMatrix c0).det := isUnit_iff_ne_zero.2 hdet
   have h2 : linearPartMatrix (substPowVar (R := P) p i) *ᵥ u = 0 := by

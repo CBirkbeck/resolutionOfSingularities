@@ -21,7 +21,7 @@ private abbrev laurentCompletion_exp (x : σ →₀ ℕ) (n : ℕ) : Option σ �
 private theorem laurentCompletion_exp_some (x : σ →₀ ℕ) (n : ℕ) :
     (laurentCompletion_exp x n).some = x := by
   ext a
-  simp [laurentCompletion_exp, Finsupp.mapDomain_apply (Option.some_injective σ)]
+  simp [laurentCompletion_exp, Finsupp.mapDomain_apply_of_injective (Option.some_injective σ)]
 
 private theorem laurentCompletion_exp_none (x : σ →₀ ℕ) (n : ℕ) :
     laurentCompletion_exp x n none = n := by
@@ -32,7 +32,7 @@ private theorem laurentCompletion_exp_decomp (e : Option σ →₀ ℕ) :
   ext o
   cases o with
   | none => exact laurentCompletion_exp_none _ _
-  | some a => simp [laurentCompletion_exp, Finsupp.mapDomain_apply (Option.some_injective σ)]
+  | some a => simp [laurentCompletion_exp, Finsupp.mapDomain_apply_of_injective (Option.some_injective σ)]
 
 private theorem laurentCompletion_exp_add (x y : σ →₀ ℕ) (m n : ℕ) :
     laurentCompletion_exp (x + y) (m + n) = laurentCompletion_exp x m + laurentCompletion_exp y n := by

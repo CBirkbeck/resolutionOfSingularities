@@ -92,9 +92,16 @@ theorem adjoinUnitRootEtaleNormal : AdjoinUnitRootEtaleNormal.{u} := by
   obtain ⟨a, ha, b, hb, _, hzab⟩ := hz
   have hzT := isIntegral_of_same_elements _ _ hiff z hzi
   have hint := isIntegral_of_pow_succ_mem R uu l n hu hl
-  haveI : Algebra.IsIntegral R (Algebra.adjoin R ({l} : Set E)) :=
+  let T := Algebra.adjoin R ({l} : Set E)
+  letI aRT : Algebra R T := T.algebra
+  letI aTE : Algebra T E := T.toAlgebra
+  letI aRE : Algebra R E := R.toAlgebra
+  letI : @IsScalarTower R T E aRT.toSMul aTE.toSMul aRE.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R T E R.toCommSemiring T.toCommSemiring inferInstance
+      aRT aTE aRE (fun _ => rfl)
+  haveI : Algebra.IsIntegral R T :=
     Algebra.IsIntegral.adjoin (fun x hx => (Set.mem_singleton_iff.mp hx) ▸ hint)
-  have hzR : IsIntegral R z := isIntegral_trans (R := R) (A := Algebra.adjoin R ({l} : Set E)) z hzT
+  have hzR : IsIntegral R z := isIntegral_trans (R := R) (A := T) z hzT
   exact (hiff z).mpr (mem_adjoin_root_unit_of_isIntegral R hR uu l n hu hu' hl z a b
     ((hiff a).mp ha) ((hiff b).mp hb) hzab hzR)
 

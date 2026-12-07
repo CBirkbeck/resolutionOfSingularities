@@ -11,7 +11,7 @@ theorem exists_ringKrullDim_le_of_fg [IsNoetherianRing k] {e : ℕ} (hk : ringKr
   have hft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hA
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 hft
   refine ⟨e + n, (ringKrullDim_le_of_surjective f.toRingHom hf).trans ?_⟩
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, Nat.card_eq_fintype_card, Fintype.card_fin]
+  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ENat.card_eq_coe_fintype_card, Fintype.card_fin]
   push_cast
   gcongr
 

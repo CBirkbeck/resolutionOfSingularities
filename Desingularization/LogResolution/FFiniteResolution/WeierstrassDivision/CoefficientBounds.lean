@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.RestrictedSystems
 namespace Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.KoszulTateAlgebra
 open MvPolynomial
@@ -228,7 +229,7 @@ theorem basisCoordPoly_sum {ι : Type*} (β : Module.Basis ι K F) (l : ι) (f :
   exact Finset.sum_congr rfl fun i _ => (coeff_basisCoordPoly _ _ _ _).symm
 
 theorem basisCoordPoly_zero {ι : Type*} (β : Module.Basis ι K F) (l : ι) : basisCoordPoly β l (0 : MvPolynomial (Fin e) F) = 0 := by
-  ext n; rw [coeff_basisCoordPoly, coeff_zero, coeff_zero, map_zero]
+  ext n; rw [coeff_basisCoordPoly, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply, map_zero]
 
 theorem eq_sum_C_mul_map_basisCoordPoly {ι : Type*} (β : Module.Basis ι K F) (p : MvPolynomial (Fin e) F) (S : Finset ι)
     (hS : ∀ m, (β.repr (coeff m p)).support ⊆ S) :
@@ -431,7 +432,7 @@ theorem one_notMem_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin
   have hg : ∀ j, map (algebraMap (FractionRing (MvPolynomial (Fin e) k0)) F) (polySubVarFractionRing P0 j) = P j - C (ybar j) :=
     fun j => map_fractionRingLift_polySubVarFractionRing k0 P ybar P0 hP0 hι j
   let β := Module.Basis.ofVectorSpace (FractionRing (MvPolynomial (Fin e) k0)) F
-  have hr : β.repr 1 ≠ 0 := fun h => one_ne_zero (β.repr.injective (h.trans (map_zero _).symm))
+  have hr : β.repr 1 ≠ 0 := fun h => one_ne_zero (β.repr.injective (h.trans β.repr.map_zero.symm))
   obtain ⟨l, hl⟩ : ∃ l, β.repr 1 l ≠ 0 := by
     by_contra hcon; push_neg at hcon; exact hr (Finsupp.ext hcon)
   have hK : ∑ i, basisCoordPoly β l (c i) * polySubVarFractionRing P0 i = C (β.coord l 1) := by
@@ -441,7 +442,11 @@ theorem one_notMem_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin
     rw [basisCoordPoly_sum] at this
     simp only [basisCoordPoly_mul_map_algebraMap] at this
     rw [this]
-    ext n; rw [coeff_basisCoordPoly, coeff_one, coeff_C]; split_ifs <;> simp
+    ext n
+    rw [coeff_basisCoordPoly, coeff_one, coeff_C]
+    split_ifs
+    · rfl
+    · exact (β.coord l).map_zero
   obtain ⟨Q, c0, hc0, hQ⟩ := exists_sum_mul_polySubVar_eq_C_of_fractionRing P0 _ _ (by rwa [Module.Basis.coord_apply]) hK
   have := congrArg (evalSubstPoly P0) hQ
   rw [map_sum] at this
@@ -498,7 +503,7 @@ theorem finite_quotient_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial
     refine IsAlgebraic.isIntegral ⟨p', ?_, ?_⟩
     · intro h0
       have hd := congrArg (fun r => Polynomial.coeff r p.natDegree) h0
-      simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq',
+      simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
         Finset.mem_range, Nat.lt_succ_self, if_true, Polynomial.coeff_zero] at hd
       have h1 : cc p.natDegree = 0 := hι (by rw [hd, map_zero])
       have h2 : (p.coeff p.natDegree : MvPolynomial (Fin e) k0) = 0 := by rw [← hcc, h1, map_zero]
@@ -697,7 +702,7 @@ lemma coeffBoundedPoly_iff_coeffBoundedSeries {p : MvPolynomial (Fin e) Ω} : Co
 
 lemma CoeffBoundedPoly.mono {p : MvPolynomial (Fin e) Ω} (h : CoeffBoundedPoly r p) (hrs : r ≤ s) : CoeffBoundedPoly s p := fun m => (h m).trans hrs
 lemma CoeffBoundedPoly.add {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p + q) := fun m => by
-  rw [coeff_add]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
+  rw [MvPolynomial.coeff_add_apply]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
 lemma CoeffBoundedPoly.neg {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) : CoeffBoundedPoly r (-p) := fun m => by
   rw [coeff_neg, norm_neg]; exact hp m
 lemma CoeffBoundedPoly.sub {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p - q) := by
@@ -1180,7 +1185,7 @@ lemma exists_eq_sum_mul_add_sum_smul_of_coeffTendsToZero (Fo : Fin e → MvPolyn
       ∀ i m, MvPowerSeries.coeff m (q i) = ∑' n, coeff m ((xs n).1 i) :=
     ⟨fun i m => ∑' n, coeff m ((xs n).1 i), fun i m => rfl⟩
   refine ⟨q, fun j => ∑' n, (xs n).2 j, fun i => ?_, ?_⟩
-  · rw [CoeffTendsToZero, NormedAddCommGroup.tendsto_nhds_zero]
+  · rw [CoeffTendsToZero, NormedAddGroup.tendsto_nhds_zero]
     intro δ hδ
     obtain ⟨n0, hn0⟩ := exists_pow_lt_of_lt_one (show 0 < δ / b by positivity) hε1
     refine eventually_cofinite.mpr
@@ -1240,6 +1245,7 @@ lemma mvPolynomial_coe_sub {e : ℕ} (p q : MvPolynomial (Fin e) Ω) :
 lemma mvPolynomial_coe_one {e : ℕ} : ((1 : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = 1 :=
   map_one MvPolynomial.coeToMvPowerSeries.ringHom
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfield Ω) (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) {e : ℕ}
     (Φ : Fin e → MvPowerSeries (Fin e) Ω) (P : Fin e → MvPolynomial (Fin e) F₁) (y : Fin e → Ω) (ybar : Fin e → F₁)
     (hΦ : ∀ i, IsIntegralRestricted (Φ i)) (hred : ∀ i, ReducesToPolynomial F₁ (Φ i) (P i)) (hy : ∀ i, ‖y i - (ybar i : Ω)‖ < 1)
@@ -1484,7 +1490,7 @@ theorem exists_inv_one_sub_of_norm_coeff_lt_one {g : MvPowerSeries (Fin e) Ω} (
 
 theorem norm_prod_pow_le_one {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) (m : Fin e →₀ ℕ) : ‖∏ i, Y i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hY i)
 
 theorem summable_coeff_mul_prod_pow {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) {Y : Fin e → Ω} (hY : ∀ i, ‖Y i‖ ≤ 1) :

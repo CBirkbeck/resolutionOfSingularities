@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.IntegralClosureFiniteness
 import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.Defectless.IntegralityCriterion
 open scoped NNReal

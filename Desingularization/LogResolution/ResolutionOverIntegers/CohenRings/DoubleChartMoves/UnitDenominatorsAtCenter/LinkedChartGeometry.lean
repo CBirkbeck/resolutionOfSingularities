@@ -33,7 +33,7 @@ theorem exists_linkedChartGeometry : Desingularization.LogResolution.ExistenceOf
         · subst h; simp
         · have h' : ¬ (⟨a2, c⟩ : Σ a, Fin (n a)) = ⟨a2, k⟩ :=
             fun e => h (eq_of_heq (Sigma.mk.inj_iff.mp e).2)
-          simp only [h, h', if_false, smul_zero]
+          simp only [h, h', if_false, Matrix.one_apply_ne h, smul_zero]
     rcases Int.units_eq_one_or (Equiv.Perm.sign (swapBlocks n hn a0 a)) with h | h
     · rw [h]; simpa using hM
     · rw [h]; simpa using hM

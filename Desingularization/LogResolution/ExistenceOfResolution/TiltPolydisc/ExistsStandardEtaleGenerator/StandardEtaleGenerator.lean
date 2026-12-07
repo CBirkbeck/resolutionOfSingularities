@@ -148,7 +148,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
   have : FiniteDimensional K L := .of_isLocalization O B (nonZeroDivisors O)
   have hloc := _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmbeddings.valuation_lt_one_iff_mem_maximalIdeal (O := O) (K := K) VC hV hm
   have hqc : qq.comap (algebraMap O B) = IsLocalRing.maximalIdeal O :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal qq)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal qq)
   obtain ⟨a, ha, hother⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmbeddings.exists_mem_sub_one_mem_of_ne (O := O) qq
   obtain ⟨ε₀, h₀⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmbeddings.exists_isCenteredAt (L := L) VC hV hloc qq hqc a ha hother
   have huniq : ∀ ε₁ ε₂ : L →ₐ[K] C, _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmbeddings.IsCenteredAt VC qq ε₁ → _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmbeddings.IsCenteredAt VC qq ε₂ → ε₁ = ε₂ :=

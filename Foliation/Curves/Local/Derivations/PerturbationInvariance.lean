@@ -359,8 +359,7 @@ theorem chartGoodPerturbationInvariance_of_isMonomialFrame_of_monomialsOfMaxIdea
       intro s
       rw [hPdef, derivation_finsetSum_apply]
       push_cast
-      simp only [Derivation.smul_apply, smul_eq_mul]
-      push_cast; rfl
+      rfl
     have hPU : ∀ s : T.stageField F T.numBlocks, (s : Ω) ∈ c.stageRing T.numBlocks → ((P s : T.stageField F T.numBlocks) : Ω) ∈ coordIdealAddMaxSq c := by
       intro s hs
       refine ⟨fun l => ∑ i, hh i l * (W i s : Ω), 0, fun l => (c.stageRing T.numBlocks).sum_mem fun i _ =>

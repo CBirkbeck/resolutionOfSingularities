@@ -94,7 +94,7 @@ theorem prod_zpow_eq_div_prod_pow {β : Type} (s : Finset β) (w : β → K) (e 
 
 theorem integralClosureIdeal_span (R : Subalgebra vk.integer K) (I : Set K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.integralClosureIdeal R (span R I) = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.integralClosureIdeal R I := by
   unfold Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.integralClosureIdeal span
-  simp only [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  simp only [Submodule.span_eq]
 
 theorem span_pullback (W : ModelSpace vk K) (J : IdealSheaf vk K) (S : Subalgebra vk.integer K) : span S (pullback W J S) = pullback W J S := by
   unfold pullback

@@ -6,10 +6,10 @@ open scoped NNReal
 universe u
 namespace Desingularization.SemistableReduction.LevelSubrings
 
-def FunctionFieldForm.uniformizerIdeal {kk : Type u} [Field kk] {g : ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K) :
+noncomputable def FunctionFieldForm.uniformizerIdeal {kk : Type u} [Field kk] {g : ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K) :
     Desingularization.LogRegularModels.IdealSheaf kk L.formField := fun R => Desingularization.LogRegularModels.spanIn R {L.formUniformizer}
 
-def uniformizerIdeal {kk : Type u} [Field kk] (g : ValuedGround kk) (K : Type u) [Field K] [Algebra g.Eb K] :
+noncomputable def uniformizerIdeal {kk : Type u} [Field kk] (g : ValuedGround kk) (K : Type u) [Field K] [Algebra g.Eb K] :
     Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K := fun R => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R {algebraMap g.Eb K g.π}
 
 def SpaceIsOfLevel {kk : Type u} [Field kk] {g : ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K)

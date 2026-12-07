@@ -44,7 +44,7 @@ theorem exists_aeval_eq_of_monic_eval_eq_zero {K K' : Type u} [Field K] [Field K
         (MvPolynomial.aeval x).toRingHom := by
       exact RingHom.ext (fun p => hψalg p)
     rw [hcomp]
-    simp only [Q, Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum,
+    simp only [Q, Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
       Polynomial.eval₂_mul, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hpc]
     have h0 := hPz
     rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ, hPm.coeff_natDegree, one_mul] at h0

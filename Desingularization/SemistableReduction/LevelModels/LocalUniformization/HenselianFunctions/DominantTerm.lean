@@ -64,7 +64,7 @@ theorem isClose_act_zero_of_dominant_constant_coeff (D : PushedEmbeddingData X L
     rw [norm_mul, norm_prod]
     have hp : ∏ i, ‖(((X.ν₄ : K) : Ω) * s i) ^ d i‖ ≤ ((fourthScaleRadius D : ℝ) * D.Y.ru) ^ d.degree := by
       rw [← prod_pow_eq_pow_degree]
-      refine Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_
+      refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => ?_
       rw [norm_pow, ← hν]
       refine pow_le_pow_left₀ (norm_nonneg _) ?_ _
       rw [norm_mul]

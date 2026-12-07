@@ -130,17 +130,16 @@ theorem exists_regular_system_of_isTransverseCut (hTR : Desingularization.LogRes
         rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← isUnitIn_coe_iff_isUnit]
         exact hall i hi
       | zero =>
-        exact ⟨zero_mem _, by convert (IsLocalRing.maximalIdeal (M₂.stalkSubalgebra w')).zero_mem; simp⟩
+        exact ⟨zero_mem _, by convert (IsLocalRing.maximalIdeal (M₂.stalkSubalgebra w')).zero_mem⟩
       | add x y _ _ hx hy =>
         obtain ⟨hx1, hx2⟩ := hx
         obtain ⟨hy1, hy2⟩ := hy
-        exact ⟨add_mem hx1 hy1, by convert add_mem hx2 hy2; simp⟩
+        exact ⟨add_mem hx1 hy1, by convert add_mem hx2 hy2⟩
       | smul a x _ hx =>
         obtain ⟨hx1, hx2⟩ := hx
         have hax : a • x = (a : K) * x := rfl
         refine ⟨by rw [hax]; exact mul_mem (hle a.2) hx1, ?_⟩
         convert Ideal.mul_mem_left _ (⟨a, hle a.2⟩ : M₂.stalkSubalgebra w') hx2 using 1
-        exact Subtype.ext hax
     simp only [hmem]
     constructor
     · intro hR' i hi hu

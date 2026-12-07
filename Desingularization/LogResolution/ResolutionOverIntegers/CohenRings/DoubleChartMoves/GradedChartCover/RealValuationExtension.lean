@@ -35,10 +35,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   let w := (IsDiscreteValuationRing.maximalIdeal W).valuation L
   have he : (2 : ℝ≥0) ≠ 0 := two_ne_zero
   have hm : StrictMono (WithZeroMulInt.toNNReal he) := WithZeroMulInt.toNNReal_strictMono (by norm_num)
-  refine ⟨w.map (WithZeroMulInt.toNNReal he) hm.monotone, ?_⟩
+  refine ⟨w.map ⟨WithZeroMulInt.toNNReal he, hm.monotone⟩, ?_⟩
   rw [Valuation.isEquiv_iff_val_le_one]
   intro x
-  rw [Valuation.map_apply, ← map_one (WithZeroMulInt.toNNReal he), hm.le_iff_le,
+  change WithZeroMulInt.toNNReal he (w x) ≤ 1 ↔ _
+  rw [← map_one (WithZeroMulInt.toNNReal he), hm.le_iff_le,
     ValuationSubring.valuation_le_one_iff]
   constructor
   · intro h

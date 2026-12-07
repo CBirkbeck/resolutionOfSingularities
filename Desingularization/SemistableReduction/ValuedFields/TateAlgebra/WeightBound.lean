@@ -68,7 +68,7 @@ theorem weightBound_of_mul {N : ℕ} {Q Q' : (MvPolynomial σ κ)[X]} (hQ : Q.Mo
     totalDegree_mul_of_isDomain (Polynomial.mem_support_iff.1 hi0)
       (Polynomial.mem_support_iff.1 hj0)
   have hrest : rest.totalDegree < T := by
-    refine lt_of_le_of_lt (totalDegree_finset_sum _ _) ?_
+    refine lt_of_le_of_lt (totalDegree_finsetSum _ _) ?_
     have hT : 0 < T := by
       have := Nat.mul_le_mul_right N hi0r
       have := Nat.mul_le_mul_right N hj0r

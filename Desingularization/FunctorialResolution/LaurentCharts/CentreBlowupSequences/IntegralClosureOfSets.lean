@@ -52,7 +52,14 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowup
     exact this
   have hyT : IsIntegral T y := by
     refine (_root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.isIntegral_iff_exists_monic T y).2 (((_root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.isIntegral_iff_exists_monic _ y).1 hy).elim fun p hp => ⟨p, hp.1, hp.2.1, fun i => hT (hp.2.2 i)⟩)
-  exact isIntegral_trans (A := T) y hyT
+  letI aRC : Algebra B' T := T.algebra
+  letI aCL : Algebra T L := T.toAlgebra
+  let aRL : Algebra B' L := B'.toAlgebra
+  letI : @IsScalarTower B' T L aRC.toSMul aCL.toSMul aRL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq B' T L B'.toCommSemiring T.toCommSemiring inferInstance
+      aRC aCL aRL (fun _ => rfl)
+  letI : Algebra.IsIntegral B' T := integralClosure.algebraIsIntegral
+  exact isIntegral_trans (R := B') (A := T) y hyT
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet_congr {S S' : Set L} (h : S ⊆ _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet S') (h' : S' ⊆ _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet S) : _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet S = _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet S' :=
   le_antisymm (_root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet_subset_of_subset h) (_root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupSequences.integralClosureOfSet_subset_of_subset h')

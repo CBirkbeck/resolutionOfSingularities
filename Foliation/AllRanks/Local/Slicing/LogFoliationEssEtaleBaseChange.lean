@@ -154,14 +154,14 @@ theorem logFoliationOn_essentiallyEtale_eq_span (K : IntermediateField k E) [Alg
     rintro _ ⟨V, hV, rfl⟩
     obtain ⟨θ, hθ, hθV, hθS⟩ := hlift V hV
     have hres : derivationRestrict S θ hθS = V := Derivation.ext fun s => Subtype.ext (hθV s)
-    have hsp : ∀ s : S', ((extendDerivation V s : S') : E) = θ s := fun s => by
+    have hsp : ∀ s : S', ((extendDerivation (B := S') V s : S') : E) = θ s := fun s => by
       rw [derivation_apply_eq_extendDerivation_restrict (A := S) (B := S') θ hθS s, hres]
     refine ⟨fun i => ?_, θ, hθ, fun s => (hsp s).symm⟩
     obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.1 (hV.1 i)
     rw [Ideal.mem_span_singleton']
     refine ⟨Subalgebra.inclusion hle w, ?_⟩
-    have h1 : extendDerivation V (algebraMap S S' (x i)) = algebraMap S S' (V (x i)) := extendDerivation_algebraMap V (x i)
-    show Subalgebra.inclusion hle w * Subalgebra.inclusion hle (x i) = extendDerivation V (algebraMap S S' (x i))
+    have h1 : extendDerivation (B := S') V (algebraMap S S' (x i)) = algebraMap S S' (V (x i)) := extendDerivation_algebraMap (B := S') V (x i)
+    show Subalgebra.inclusion hle w * Subalgebra.inclusion hle (x i) = extendDerivation (B := S') V (algebraMap S S' (x i))
     rw [h1, ← hw, map_mul]
     rfl
 

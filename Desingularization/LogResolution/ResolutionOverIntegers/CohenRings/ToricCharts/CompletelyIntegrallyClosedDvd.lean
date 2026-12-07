@@ -82,7 +82,7 @@ theorem mem_of_forall_add_nsmul_mem {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
     (hsat : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q → a ∈ Q) {m w : Fin r → ℤ}
     (h : ∀ n : ℕ, m + n • w ∈ Q) : w ∈ Q := by
   classical
-  obtain ⟨G, hG⟩ := hQ
+  obtain ⟨G, hG, -⟩ := hQ.exists_minimal_closure_eq
   have hGQ : ∀ g ∈ G, g ∈ Q := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
   have hmem : ∀ n : ℕ, m + n • w ∈ AddSubmonoid.closure (G : Set (Fin r → ℤ)) := fun n => by
     rw [hG]; exact h n
@@ -103,7 +103,7 @@ theorem mem_of_forall_add_nsmul_mem {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
 theorem setOf_apply_eq_finite {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) (lam : Q →+ ℕ)
     (hlam : ∀ q, lam q = 0 → q = 0) (N : ℕ) : {q : Q | lam q = N}.Finite := by
   classical
-  obtain ⟨G, hG⟩ := hQ
+  obtain ⟨G, hG, -⟩ := hQ.exists_minimal_closure_eq
   have hGQ : ∀ g ∈ G, g ∈ Q := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
   let f : (G → Fin (N + 1)) → (Fin r → ℤ) := fun d => ∑ g : G, (d g : ℕ) • (g : Fin r → ℤ)
   refine ((Set.finite_range f).preimage Subtype.val_injective.injOn).subset ?_

@@ -430,7 +430,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       show ρ'' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p _ _ _ (m + m')) = Ideal.Quotient.mk _ (WittVector.constantCoeff (j'' (m + m')))
       rw [show Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (Y.L a).doubleChart.zc.C (Y.L a).doubleChart.P.J (Y.L a).doubleChart.P.numUnmatched (m + m') =
         Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (Y.L a).doubleChart.zc.C (Y.L a).doubleChart.P.J (Y.L a).doubleChart.P.numUnmatched m +
-          Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (Y.L a).doubleChart.zc.C (Y.L a).doubleChart.P.J (Y.L a).doubleChart.P.numUnmatched m' by simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing], map_add, hm, hm',
+          Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (Y.L a).doubleChart.zc.C (Y.L a).doubleChart.P.J (Y.L a).doubleChart.P.numUnmatched m' by simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing, RingHom.map_add], RingHom.map_add, hm, hm',
         map_add, map_add, map_add]
   have hRedL : ∀ i : ↥(Y.L a).doubleChart.P.J, ∃ l'' : O,
       l'' * WittVector.constantCoeff (j'' ((Y.L a).doubleChart.zc.C.coord i.1)) = ξ i.1 ∧

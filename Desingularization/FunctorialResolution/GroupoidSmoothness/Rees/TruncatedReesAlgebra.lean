@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.JetValues
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.PresentedAlgebra
 universe u
@@ -132,9 +133,9 @@ lemma jetValue_mul {Λ : Type u} [CommRing Λ] (σ : powerSubalgebra k Q.baseIde
         σ (Dx i) * σ (Dy j) * (σ (J.mulCoeff i j l) * lam l) else 0 := by
     intro l
     by_cases hl : J.degree l = ν + ν'
-    · rw [if_pos hl, map_sum, Finset.sum_mul]
+    · rw [if_pos hl, RingHom.map_finsetSum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_sum, Finset.sum_mul]
+      rw [RingHom.map_finsetSum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       by_cases hP : J.degree i = ν ∧ J.degree j = ν'
       · rw [if_pos hP, if_pos hP, map_mul, map_mul]

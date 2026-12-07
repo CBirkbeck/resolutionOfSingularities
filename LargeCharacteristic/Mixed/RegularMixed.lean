@@ -489,6 +489,8 @@ private lemma regularMixed_eq_of_monic {A : Type*} [CommRing A] (W : Polynomial 
       P.comap (algebraMap A (Polynomial A)) := by
     rw [halg, ← Ideal.comap_comap, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.mpr hQP]
+  change (⊥ : Ideal (Polynomial A ⧸ Q)).comap (algebraMap A (Polynomial A ⧸ Q)) <
+    (P.map (Ideal.Quotient.mk Q)).comap (algebraMap A (Polynomial A ⧸ Q)) at hlt
   rw [h1, h2] at hlt
   exact absurd hc (not_le_of_gt hlt)
 

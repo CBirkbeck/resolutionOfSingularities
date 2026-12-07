@@ -6,7 +6,7 @@ namespace Desingularization.SemistableReduction.FamilyLocalUniformization.LevelS
 section
 variable {kk : Type u} [Field kk] {g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
-def stratumSpanGenerators (L : Desingularization.SemistableReduction.LevelSubrings.FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) : Set K :=
+noncomputable def stratumSpanGenerators (L : Desingularization.SemistableReduction.LevelSubrings.FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) : Set K :=
   (fun y : L.comapSubalgebra R => L.incl (y : L.formField)) '' (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.levelStratumIdeal L R : Set (L.comapSubalgebra R)) ∪
     {z | ∃ c : g.Eb, g.vE c < 1 ∧ z = algebraMap g.Eb K c}
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -32,7 +33,7 @@ private lemma coeff_linearSubst_diagonal {R : Type u} [CommRing R] {m : ℕ} (w 
     rw [this, MvPolynomial.algebraMap_eq, MvPolynomial.C_mul_monomial, MvPolynomial.coeff_monomial,
       MvPolynomial.coeff_monomial]
     split_ifs with h1 <;> simp_all [mul_comm]
-  | add a b ha hb => rw [map_add, MvPolynomial.coeff_add, ha, hb, MvPolynomial.coeff_add, mul_add]
+  | add a b ha hb => rw [map_add, MvPolynomial.coeff_add_apply, ha, hb, MvPolynomial.coeff_add_apply, mul_add]
 
 private lemma linearSubst_mul {R : Type u} [CommRing R] {m : ℕ} (A B : Matrix (Fin m) (Fin m) R) (G : MvPolynomial (Fin m) R) :
     linearSubst (A * B) G = linearSubst B (linearSubst A G) := by
@@ -526,7 +527,7 @@ lemma pow_orthogonal_normalizedCoord_evalAlongSection (hπ : ∀ a, ‖((π a : 
     simp only [Fs, Finsupp.finsetSum_apply]
     push_cast
     refine Finset.sum_congr rfl fun I _ => ?_
-    have h1 := Finsupp.mapDomain_apply (hginj I)
+    have h1 := Finsupp.mapDomain_apply_of_injective (hginj I)
       (Finsupp.mapRange (fun c : N => mt I * c ^ p) (by simp [zero_pow hp0]) (f I)) ((δ + logNormMonomial p t I) / p)
     have h2 : g I ((δ + logNormMonomial p t I) / p) = δ := by simp only [g]; field_simp; ring
     rw [h2, Finsupp.mapRange_apply] at h1

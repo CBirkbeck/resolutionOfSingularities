@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.FrobeniusTruncationAndPresentation
 universe u
 
@@ -377,7 +378,7 @@ lemma jetValue_add {Λ : Type u} [CommRing Λ] (σ : powerSubalgebra k Q.baseIde
   unfold jetValue
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  split_ifs <;> simp [add_mul]
+  split_ifs <;> simp only [Pi.add_apply, RingHom.map_add, add_mul, add_zero]
 
 lemma jetValue_single {Λ : Type u} [CommRing Λ] (σ : powerSubalgebra k Q.baseIdeal q →+* Λ) (i : Fin J.rank) (lam : Fin J.rank → Λ) :
     jetValue J σ (J.degree i) (fun l => if l = i then 1 else 0) lam = lam i := by
@@ -478,9 +479,9 @@ lemma jetValue_mul_of_low_degree {Λ : Type u} [CommRing Λ] (σ : powerSubalgeb
         σ (Dx i) * σ (Dy j) * (σ (J.mulCoeff i j l) * lam.coords l) else 0) else 0 := by
     intro l
     split_ifs
-    · rw [map_sum, Finset.sum_mul]
+    · rw [RingHom.map_finsetSum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_sum, Finset.sum_mul]
+      rw [RingHom.map_finsetSum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       split_ifs
       · simp only [map_mul]; ring

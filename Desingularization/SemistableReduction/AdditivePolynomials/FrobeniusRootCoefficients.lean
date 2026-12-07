@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.UnipotentTowers
 
 open MvPolynomial
@@ -54,7 +55,7 @@ lemma coeff_pow_prime_pow_eq_zero_of_lt {σ : Type} {κ : Type u} [Field κ] (g 
     (h0 : constantCoeff g = 0) (i k N : ℕ) (hik : i < k) (hN : p ^ k * g.totalDegree ≤ N)
     (m : σ →₀ ℕ) (hm : N ≤ m.degree) : coeff m (g ^ p ^ i) = 0 := by
   by_cases hg : g = 0
-  · rw [hg, zero_pow (pow_ne_zero _ hp.out.ne_zero), coeff_zero]
+  · rw [hg, zero_pow (pow_ne_zero _ hp.out.ne_zero), MvPolynomial.coeff_zero_apply]
   apply coeff_eq_zero_of_totalDegree_lt
   have h1 := totalDegree_pow g (p ^ i)
   have h2 := totalDegree_pos_of_constantCoeff_eq_zero g h0 hg

@@ -122,12 +122,12 @@ theorem ringHom_apply_coord_mem_of_pow_mem {κ : Subfield Ω} {l : IntermediateF
   let kL : _ → L := fun I => ⟨sig (kS I), hkL I⟩
   let Q : Polynomial L := ∑ I, Polynomial.C (kL I) * Polynomial.X ^ eI I - Polynomial.C ⟨_, haL⟩
   have hQ : Q.eval₂ L.subtype x = 0 := by
-    simp only [Q, Polynomial.eval₂_sub, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+    simp only [Q, Polynomial.eval₂_sub, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       Polynomial.eval₂_X_pow, Subring.coe_subtype, kL]
     rw [hsa]; ring
   have hdQ : (Polynomial.derivative Q).eval₂ L.subtype x = ∑ I, sig (kS I) * ((eI I : Ω) * x ^ (eI I - 1)) := by
     simp only [Q, Polynomial.derivative_sub, Polynomial.derivative_C, sub_zero, Polynomial.derivative_sum,
-      Polynomial.derivative_C_mul_X_pow, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+      Polynomial.derivative_C_mul_X_pow, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       Polynomial.eval₂_X_pow, Subring.coe_subtype, map_mul, map_natCast, kL]
     refine Finset.sum_congr rfl fun I _ => ?_
     rw [Polynomial.eval₂_natCast]; ring

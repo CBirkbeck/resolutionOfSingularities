@@ -54,7 +54,7 @@ theorem essFiniteType_residueSubfield (hw : IsTrivialOnBase k Ω w) {R S : ℕ} 
     exact hres _ hi0 (congrArg Subtype.val this)
   haveI : Module.Free E₀ κ₁ := Module.Free.of_divisionRing _ _
   haveI : FiniteDimensional E₀ κ₁ := Module.rank_lt_aleph0_iff.1
-    (lt_of_le_of_lt hrank (Cardinal.nat_lt_aleph0 D))
+    (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0 (n := D)))
   set b := Module.finBasis E₀ κ₁
   set t : Finset (ResidueField hw) := Finset.univ.image Wb ∪ Finset.univ.image (fun i => ((b i : κ₁) : ResidueField hw))
   have ht : (t : Set (ResidueField hw)) = Set.range Wb ∪ Set.range (fun i => ((b i : κ₁) : ResidueField hw)) := by

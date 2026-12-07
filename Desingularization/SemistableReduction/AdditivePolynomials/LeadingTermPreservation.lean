@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.UnipotentTowers
 open MvPolynomial Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames
 
@@ -184,8 +185,8 @@ def coeffSubring (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     rw [coeff_one]; split_ifs
     · exact O.one_mem
     · exact O.zero_mem
-  add_mem' hf hq β := by rw [coeff_add]; exact O.add_mem (hf β) (hq β)
-  zero_mem' β := by rw [coeff_zero]; exact O.zero_mem
+  add_mem' hf hq β := by rw [MvPolynomial.coeff_add_apply]; exact O.add_mem (hf β) (hq β)
+  zero_mem' β := by rw [MvPolynomial.coeff_zero_apply]; exact O.zero_mem
   neg_mem' hf β := by rw [coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_coeffSubring {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ coeffSubring O ↔ ∀ β, f.coeff β ∈ O :=

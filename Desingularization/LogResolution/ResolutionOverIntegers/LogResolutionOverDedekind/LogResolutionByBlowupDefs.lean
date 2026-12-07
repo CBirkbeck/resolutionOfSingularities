@@ -10,7 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution Desingularization.Log
 def IsIrreducibleComponentList {X : Scheme.{u}} (B : Set X) {q : ℕ} (V : Fin q → TopologicalSpace.Closeds X) : Prop :=
   (∀ j, IsIrreducible (V j : Set X)) ∧ (⋃ j, (V j : Set X)) = B ∧ ∀ i j, (V i : Set X) ⊆ V j → i = j
 
-def closedFiber {S : Scheme.{u}} {A : Type u} [CommRing A] [IsLocalRing A] (b : S ⟶ Spec (CommRingCat.of A)) : Set S :=
+noncomputable def closedFiber {S : Scheme.{u}} {A : Type u} [CommRing A] [IsLocalRing A] (b : S ⟶ Spec (CommRingCat.of A)) : Set S :=
   b.base ⁻¹' {IsLocalRing.closedPoint A}
 
 def LocalLogResolution (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=

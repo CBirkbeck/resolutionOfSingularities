@@ -33,7 +33,7 @@ theorem inv_eq_inv_comap_of_radical_notMem (h3 : AnyUniverse.InvariantBaseChange
   have hQ : (q1.map (algebraMap ci.chartRing ci.AdjoinRadicalAway)).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers ci.radicalInChart) ci.AdjoinRadicalAway q1 hq1 hdisj
   have hQc : (q1.map (algebraMap ci.chartRing ci.AdjoinRadicalAway)).comap (algebraMap ci.chartRing ci.AdjoinRadicalAway) = q1 :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers ci.radicalInChart) ci.AdjoinRadicalAway hq1 hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers ci.radicalInChart) ci.AdjoinRadicalAway hq1 hdisj
   have hD1 := ChartDatum.isLieDatum_of_isChartDatum Dt D1 ⟨h, hDD, hbr, hR⟩ hD hw hN hext'
   have e1 := (h3 D1 (algebraMap ci.chartRing ci.AdjoinRadicalAway) (ChartDatum.chartBasisDer Dt D1 h) q1 (q1.map (algebraMap ci.chartRing ci.AdjoinRadicalAway))
     hD1 (ChartDatum.isLieDatum_chartDatumLocalized Dt D1 hD hw hN hext' h hbr) (ChartDatum.compat_chartBasisDer Dt D1 h hDD) hq1 hR1 hQ hQc).2.1

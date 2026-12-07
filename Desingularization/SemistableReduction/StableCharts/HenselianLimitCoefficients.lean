@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.AdmissibleEvaluationConvergence
 open MvPolynomial Filter Topology
 universe u

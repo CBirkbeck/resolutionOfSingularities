@@ -13,7 +13,7 @@ lemma norm_det_le_one (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) : �
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
   refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one K _) (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inverse_le (M : Matrix σ σ K) (h : ∀ i j, ‖M i j‖ ≤ 1) (i j : σ) :
     ‖M⁻¹ i j‖ ≤ ‖M.det‖⁻¹ := by

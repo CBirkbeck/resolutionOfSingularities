@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinateChart.FamilyData
 import Desingularization.FunctorialResolution.GoodSetups.Definitions
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
@@ -32,7 +33,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
   refine (hO.2 f).elim fun ν h => h.elim fun xa h => h.elim fun xb h => h.elim fun ha h =>
     h.elim fun hb h => ?_
   have hs : P.eval (Q.generator hb) = ∑ c ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights xb, P.eval (Q.generator ((hQ ν xb hb).2 c)) := by
-    rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_eq_sum_components Q hQ hb, map_sum]
+    rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_eq_sum_components Q hQ hb, RingHom.map_finsetSum]
   rw [hs] at h
   refine (Finset.exists_ne_zero_of_sum_ne_zero h.2).elim fun c hc => ?_
   have hm : (f : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) * _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component c xb = _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component (c + m) xa := by
@@ -88,7 +89,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
       Submodule.sum_mem _ fun m _ => hmem m
     have hfZ : (f : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) * Z ∈ Q.piece ν := hsum ▸ hS
     refine ⟨ν, Z, hZ, b, h.1, h.2.1, hfZ, ?_⟩
-    rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_congr Q hfZ hS hsum, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_sum Q _ _ hmem, map_sum, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistSubalgebraHom_apply, Finset.sum_mul]
+    rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_congr Q hfZ hS hsum, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_sum Q _ _ hmem, RingHom.map_finsetSum, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistSubalgebraHom_apply, Finset.sum_mul]
     refine Finset.sum_congr rfl fun m hm => ?_
     have hW : _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.IsHomogeneousOfWeight (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component m (f : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) * Z) (m + b) := _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.isHomogeneousOfWeight_mul (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.isHomogeneousOfWeight_component m _) h.1
     rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistPoint_eval_of_homogeneous Q hQ P l _ hW, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistPoint_eval_of_homogeneous Q hQ P l hZ h.1]

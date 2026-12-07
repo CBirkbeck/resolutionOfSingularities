@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
@@ -51,7 +52,7 @@ theorem doubleCoeffBounded_mono {τ σ : Type*} {θ θ' : ℝ≥0} (h : θ ≤ �
 
 theorem doubleCoeffBounded_add {τ σ : Type*} {θ : ℝ≥0} {p q : MvPolynomial τ (MvPolynomial σ v.integer)}
     (hp : DoubleCoeffBounded v θ p) (hq : DoubleCoeffBounded v θ q) : DoubleCoeffBounded v θ (p + q) := fun d d' => by
-  rw [coeff_add, coeff_add, Subring.coe_add]
+  rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, Subring.coe_add]
   exact (v.map_add _ _).trans (max_le (hp d d') (hq d d'))
 
 theorem doubleCoeffBounded_zero {τ σ : Type*} (θ : ℝ≥0) : DoubleCoeffBounded v θ (0 : MvPolynomial τ (MvPolynomial σ v.integer)) :=
@@ -385,7 +386,7 @@ def DoubleCoeffSmall {τ σ : Type*} (q : MvPolynomial τ (MvPolynomial σ v.int
 
 theorem doubleCoeffSmall_add {τ σ : Type*} {p q : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) (hq : DoubleCoeffSmall v q) :
     DoubleCoeffSmall v (p + q) := fun d d' => by
-  rw [coeff_add, coeff_add, Subring.coe_add]
+  rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, Subring.coe_add]
   exact (v.map_add _ _).trans_lt (max_lt (hp d d') (hq d d'))
 
 theorem doubleCoeffSmall_neg {τ σ : Type*} {p : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) :
@@ -464,6 +465,7 @@ theorem coeff_coeff_mem_of_doubleCoeffValues_subset {τ σ : Type*} (q : MvPolyn
 
 end
 
+set_option maxHeartbeats 600000 in
 theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
   intro K _ v κ hκ F _ _ _ _ e f hf μ hμ0 hμ1
   classical

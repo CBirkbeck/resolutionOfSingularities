@@ -100,7 +100,11 @@ theorem framesCorrespond_of_isCube (hL : CubeTowers.AlgebraicLemmas vk) (hCubeGr
   have hX : B'.F.X = mapSpace κ B.F.X := by
     ext R'
     rw [hcube'.X_eq, hcube.X_eq]
-    unfold mapSpace; rw [Set.mem_setOf_eq, ← mapSubalgebra_mem_cubeModelSpace_iff κ e hL.base hi hv, mapSubalgebra_mapSubalgebra_symm]
+    change R' ∈ cubeModelSpace i' A.F.X A.F.π v' (fun a => N (e.symm a)) ↔
+      mapSubalgebra κ.symm R' ∈ cubeModelSpace i A.F.X A.F.π v N
+    simpa only [mapSubalgebra_mapSubalgebra_symm] using
+      (mapSubalgebra_mem_cubeModelSpace_iff κ e hL.base hi hv A.F.X A.F.π N
+        (R' := mapSubalgebra κ.symm R'))
   refine ⟨hX, fun R hR => ?_, fun x => ⟨fun h => isHomogeneous_apply_of_isCube hCubeGradingDetermined hcube hcube' κ e hi hv h, fun h => ?_⟩⟩
   · have hR' : mapSubalgebra κ R ∈ B'.F.X := by rw [hX]; exact (mapSubalgebra_mem_mapSpace_iff κ).2 hR
     rw [hcube'.π_eq _ hR', hcube.π_eq _ hR, pullbackIdeal_mapSubalgebra κ hi]

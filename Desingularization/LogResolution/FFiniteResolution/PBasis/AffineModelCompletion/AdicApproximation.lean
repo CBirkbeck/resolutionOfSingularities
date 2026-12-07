@@ -215,7 +215,7 @@ lemma valuation_prod_sub_prod_le {ι : Type} (s : Finset ι) (f g : ι → Ω) {
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     refine valuation_mul_sub_mul_le w (hf a) ?_ ih (h a)
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => (zero_le)) (fun i _ => hg i)
+    exact Finset.prod_le_one₀ (fun _ _ => (zero_le)) (fun i _ => hg i)
 
 end
 
@@ -256,7 +256,7 @@ theorem ringHomCloseOfCloseOnPBasis : RingHomCloseOfCloseOnPBasis.{u} p := by
       calc w (∏ i, ψ (t i) ^ (I i : ℕ)) * w (φ (a I) - ψ (a I)) ^ p ≤ 1 * ε ^ p := by
             refine mul_le_mul' ?_ (pow_le_pow_left₀ (zero_le) (hle _) _)
             rw [map_prod]
-            exact Finset.prod_le_one (fun _ _ => (zero_le)) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (zero_le) (hψ _))
+            exact Finset.prod_le_one₀ (fun _ _ => (zero_le)) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (zero_le) (hψ _))
         _ = ε ^ p := one_mul _
   have hεmax : ε ≤ max δ (ε ^ p) := ciSup_le' key
   have hεδ : ε ≤ δ := by

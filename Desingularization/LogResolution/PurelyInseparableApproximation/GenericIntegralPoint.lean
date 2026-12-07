@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.IntegralRestrictedSeries
 import Desingularization.CompleteValuedFields.TranslateSubst
 open scoped NNReal
@@ -121,7 +122,7 @@ theorem norm_evalTsum_map_eq_supNorm {f : MvPowerSeries (Fin m) E} (hf : Desingu
   have hrd : reduction f' ≠ 0 := by
     intro h
     have := congrArg (MvPolynomial.coeff I₀) h
-    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero, coeff_smul, inv_mul_cancel₀ hI₀] at this
+    rw [coeff_reduction hf'.2, MvPolynomial.coeff_zero_apply, coeff_smul, inv_mul_cancel₀ hI₀] at this
     exact residueOrZero_ne_zero_of_norm_eq_one (norm_one) this
   have hQ : map i f' ∈ integralRestrictedSeries (Fin m) F := map_mem_integralRestrictedSeries i hi hf'
   obtain ⟨hle, hrc⟩ := residueOrZero_evalTsum hQ hz.1

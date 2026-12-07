@@ -7,7 +7,8 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 theorem convexDualityForFaces : ConvexDualityForFaces := by
   intro r Q U hT h0 hF a ha
   classical
-  obtain ⟨⟨s, hs⟩, hsat, hgp⟩ := hT
+  obtain ⟨hfg, hsat, hgp⟩ := hT
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   have hsQ : ↑s ⊆ (Q : Set (Fin r → ℤ)) := hs ▸ AddSubmonoid.subset_closure
   by_contra hno
   have hex : ∃ lam, IsSeparatingFunctional s U a lam := by

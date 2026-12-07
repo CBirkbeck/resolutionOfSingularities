@@ -23,11 +23,11 @@ lemma residue_mem_range (y : residueSeriesRing U) : ∃ Gb, residueOfElement U G
   refine ⟨map (IsLocalRing.residue _) G', ?_⟩
   rw [map_residueElement, residue_eq_iff]
   have hev : ((seriesEvaluation U G' : residueSeriesRing U) : P) = ∑ I ∈ F, MvPowerSeries.coeff I c * I.prod fun m e => U.x m ^ e := by
-    simp only [G', map_sum, seriesEvaluation, eval₂Hom_monomial, AddSubmonoidClass.coe_finset_sum,
+    simp only [G', map_sum, seriesEvaluation, eval₂Hom_monomial, AddSubmonoidClass.coe_finsetSum,
       MulMemClass.coe_mul]
     refine Finset.sum_congr rfl fun I _ => ?_
     congr 1
-    simp only [Finsupp.prod, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [Finsupp.prod, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
     rfl
   have hmono : ∀ I : Fin U.M →₀ ℕ, ‖I.prod fun m e => U.x m ^ e‖ ≤ 1 := fun I =>
     norm_le_of_le U.x (X_le U) I

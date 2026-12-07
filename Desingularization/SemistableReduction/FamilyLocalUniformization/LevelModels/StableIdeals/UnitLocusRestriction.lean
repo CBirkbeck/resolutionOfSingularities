@@ -126,7 +126,7 @@ theorem levelFrameRestrictsToUnitLocus (hB : Desingularization.SemistableReducti
     have e1 : F'.X = spr'.𝒳 := by
       show Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.UnitLocus.unitLocus D.F.X h = Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.UnitLocus.unitLocus D.spr.𝒳 h
       rw [hX]
-    rw [e1, Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.normalizedBlowup_congr (fun R hR => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.UnitLocus.centerIdeal_eq_oneIdeal D hB hV R hR.1)]
+    rw [e1, Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.normalizedBlowup_congr (by intro R hR; exact Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.UnitLocus.centerIdeal_eq_oneIdeal D hB hV R hR.1)]
     exact (Desingularization.SemistableReduction.BlowupFamilies.StableClosureSnc.UnitIdealBlowup.normalizedBlowup_oneIdeal hB hV hI hN spr'.var hid').symm
   exact ⟨⟨F', D.hπ, D.gr, D.t, D.isTor, D.tor, spr', D.𝔰,
     ⟨fun S hS hu => hHor S hS.1 hu, hid', fun R hR => hcs R hR.1, ⟨hdn.1, fun S hS hu => hdn.2 S hS.1 hu⟩, hXe⟩⟩, rfl⟩

@@ -36,7 +36,7 @@ noncomputable def totalScale : k := D.γ₀ * ∏ i, D.γ i
 
 theorem valuation_totalScale_le_one : w (algebraMap k Ω D.totalScale) ≤ 1 := by
   rw [totalScale, map_mul, map_prod, map_mul, map_prod]
-  exact mul_le_one' D.hle0 (Finset.prod_le_one (fun _ _ => zero_le) fun i _ => D.hle i)
+  exact mul_le_one' D.hle0 (Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => D.hle i)
 
 theorem totalScale_ne_zero : D.totalScale ≠ 0 := mul_ne_zero D.h0 (Finset.prod_ne_zero_iff.2 fun i _ => D.hγ i)
 

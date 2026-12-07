@@ -12,7 +12,8 @@ section
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetBoundsUnderPointChange.det_mul_eq_sum_submatrix {R : Type*} [CommRing R] {c n' : ℕ} (Z : Matrix (Fin c) (Fin n') R)
     (Cm : Matrix (Fin n') (Fin c) R) :
     (Z * Cm).det = ∑ σ : Fin c → Fin n', (∏ k, Cm (σ k) k) * (Z.submatrix id σ).det := by
-  simp only [det_apply', mul_apply, Finset.prod_univ_sum, Finset.mul_sum, Fintype.piFinset_univ,
+  classical
+  simp only [det_apply', Matrix.mul_apply, Finset.prod_univ_sum, Finset.mul_sum, Fintype.piFinset_univ,
     submatrix_apply, id]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun σ _ => Finset.sum_congr rfl fun π _ => ?_

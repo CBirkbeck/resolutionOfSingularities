@@ -27,7 +27,7 @@ theorem norm_prod_sub_prod_le {ι : Type*} (S : Finset ι) (x y : ι → Ω) (δ
       calc ‖x j‖ * _ ≤ 1 * δ := mul_le_mul (hx j) ih (norm_nonneg _) zero_le_one
         _ = δ := one_mul δ
     · rw [norm_mul, norm_prod]
-      have : ∏ i ∈ S, ‖y i‖ ≤ 1 := Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i _ => hy i)
+      have : ∏ i ∈ S, ‖y i‖ ≤ 1 := Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i _ => hy i)
       calc ‖x j - y j‖ * _ ≤ δ * 1 :=
             mul_le_mul (hxy j) this (Finset.prod_nonneg fun i _ => norm_nonneg _) hδ
         _ = δ := mul_one δ

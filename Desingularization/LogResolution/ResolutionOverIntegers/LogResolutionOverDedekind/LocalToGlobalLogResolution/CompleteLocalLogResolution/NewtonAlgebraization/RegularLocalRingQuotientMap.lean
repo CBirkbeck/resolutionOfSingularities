@@ -116,7 +116,7 @@ theorem isLocalization_quotient_map_atPrime {O O' : Type u} [CommRing O] [CommRi
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
     change quotientToQuotientMap (O' := O') I (Ideal.Quotient.mk I a) = quotientToQuotientMap I (Ideal.Quotient.mk I b) at h
     rw [quotientToQuotientMap_mk, quotientToQuotientMap_mk, Ideal.Quotient.eq, ← map_sub] at h
-    have e := IsLocalization.comap_map_of_isPrime_disjoint q.primeCompl O' (I := I) ‹_› hdq
+    have e := IsLocalization.under_map_of_isPrime_disjoint q.primeCompl O' (I := I) ‹_› hdq
     have hab : a - b ∈ I := by rw [← e]; exact h
     refine ⟨1, ?_⟩
     rw [Ideal.Quotient.eq.2 hab]

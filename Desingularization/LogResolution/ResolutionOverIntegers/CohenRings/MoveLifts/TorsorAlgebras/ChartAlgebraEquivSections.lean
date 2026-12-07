@@ -177,6 +177,7 @@ theorem exists_lift_tMap_eq_comp_tau (i : At.ι) : ∃ ev : Localization.Away (Y
     fun c => by rw [RingHom.comp_apply, Y.sb_b, quotientMap_mk]; rfl, by rw [RingHom.comp_assoc, Y.sb_t]; rfl⟩
 
 set_option synthInstance.maxHeartbeats 400000 in
+set_option maxHeartbeats 600000 in
 theorem exists_lift_of_tMap_neg (i : At.ι) : ∃ ev' : Localization.Away (Y.τ (lk.e i)).h →+*
     (atlasChartPairData At).A i ⧸ Ideal.span {uniformizerOnChart (atlasChartPairData At) i},
     ev'.comp (Y.τ (lk.e i)).baseMap = secondSectionModUniformizer Y At lk i ∧

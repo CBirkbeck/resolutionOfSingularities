@@ -7,9 +7,9 @@ open Desingularization.FunctorialResolution.NormalizedBlowupCharts
 
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K]
 
-def adjoinInverse (R : Subalgebra A K) (t : K) : Subalgebra A K := Algebra.adjoin A ((R : Set K) ∪ {Ring.inverse t})
+noncomputable def adjoinInverse (R : Subalgebra A K) (t : K) : Subalgebra A K := Algebra.adjoin A ((R : Set K) ∪ {Ring.inverse t})
 
-abbrev adjoinRatios (X G : Set K) (g : K) : Subalgebra A K := Algebra.adjoin A (X ∪ (fun n => n * Ring.inverse g) '' G)
+noncomputable abbrev adjoinRatios (X G : Set K) (g : K) : Subalgebra A K := Algebra.adjoin A (X ∪ (fun n => n * Ring.inverse g) '' G)
 
 lemma subset_integralClosure_adjoinRatios {X G : Set K} {g : K} : X ⊆ (relIntegralClosure (adjoinRatios X G g) : Subalgebra A K) := by
   intro x hx

@@ -37,7 +37,7 @@ theorem taylorMap_X (i : σ) : taylorMap hWeightedBound η hR A (algebraMap (bou
     simp only [taylorCoeff]
     rw [taylorShift_X, coeffInSecond_add, coeffInSecond_X_inl, coeffInSecond_X_inr]
     split_ifs <;> simp
-  rw [this, map_add]
+  rw [this, RingHom.map_add]
   congr 1
   · split_ifs <;> simp [variableImage]
   · split_ifs <;> simp

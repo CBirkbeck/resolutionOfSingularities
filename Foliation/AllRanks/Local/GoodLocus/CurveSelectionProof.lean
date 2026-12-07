@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Foliation.AllRanks.Local.GoodLocus.StronglyGoodGeneralizationStatements
 
@@ -48,7 +49,7 @@ theorem exists_height_eq_of_isMaximal (k : Type*) [Field k] (D : Type*) [CommRin
   haveI : IsNoetherianRing D := Algebra.FiniteType.isNoetherianRing k D
   refine ⟨s, fun m hm => ?_⟩
   let n := m.under (MvPolynomial (Fin s) k)
-  haveI : n.IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal m
+  haveI : n.IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal m
   haveI : m.LiesOver n := ⟨rfl⟩
   rw [Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown n m, Foliation.AllRanks.Local.GoodLocus.IdealHeight.height_eq_of_isMaximal_mvPolynomial k s n ‹_›]
   suffices hf : (Ideal.map (Ideal.Quotient.mk (Ideal.map (algebraMap (MvPolynomial (Fin s) k) D) n)) m).height = 0 by
@@ -70,7 +71,7 @@ theorem exists_height_eq_of_isMaximal (k : Type*) [Field k] (D : Type*) [CommRin
   have hun : q'.under (MvPolynomial (Fin s) k) = n := by
     apply (‹n.IsMaximal›.eq_of_le (Ideal.IsPrime.ne_top inferInstance) ?_).symm
     exact (Ideal.map_le_iff_le_comap.1 hIq')
-  have hq'max : q'.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap q' (by
+  have hq'max : q'.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under q' (by
     change (q'.under (MvPolynomial (Fin s) k)).IsMaximal; rw [hun]; infer_instance)
   have hq'eq : q' = m := hq'max.eq_of_le hm.ne_top hq'm
   have : q = m.map (Ideal.Quotient.mk I) := by

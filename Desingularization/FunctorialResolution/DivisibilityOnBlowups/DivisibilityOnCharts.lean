@@ -239,8 +239,7 @@ theorem dvd_of_dvd_on_charts [IsNoetherianRing A]
         rw [← hzt]
         congr 1
         · rw [mul_pow]
-        · rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun i hi => ?_
+        · refine Finset.sum_congr rfl fun i hi => ?_
           rw [Finset.mem_range] at hi
           have hm : algebraMap A K t ^ m = algebraMap A K t ^ (m - i) * algebraMap A K t ^ i := by
             rw [← pow_add, Nat.sub_add_cancel hi.le]

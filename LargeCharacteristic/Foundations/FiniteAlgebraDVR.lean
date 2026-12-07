@@ -26,7 +26,7 @@ private theorem finiteAlgebraDVR_isDVR {T : R} (hT : T ≠ 0) [(Ideal.span {T}).
     IsLocalization.isNoetherianRing (Ideal.span {T}).primeCompl _ inferInstance
   have hpr : (IsLocalRing.maximalIdeal (Localization.AtPrime (Ideal.span {T}))).IsPrincipal :=
     ⟨⟨_, hmax⟩⟩
-  exact ((IsDiscreteValuationRing.TFAE _ hnf).out 0 4).mpr hpr
+  exact ((IsDiscreteValuationRing.TFAE _ hnf).out 1 5).mpr hpr
 
 private theorem finiteAlgebraDVR_free {T : R} (hT : T ≠ 0) [(Ideal.span {T}).IsPrime]
     (hE : ∀ e : E, T • e = 0 → e = 0) :

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.AdmissibleEvaluationLimits
 open MvPolynomial Filter Topology
 universe u
@@ -26,7 +27,7 @@ theorem hasSum_coeff_mul_prod_pow (π : A →+* F) (σ : Fin e → F) (P : MvPol
 
 theorem norm_prod_pow_le_one (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖∏ i, σ i ^ d i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i))
 
 theorem hasSum_of_tendsto_eval₂Hom [CompleteSpace F] (π : A →+* F) (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1)

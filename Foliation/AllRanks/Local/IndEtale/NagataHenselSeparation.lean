@@ -137,7 +137,7 @@ theorem mem_of_embeddingIdempotent [IsIntegrallyClosed A] [IsIntegrallyClosed R]
   have hf : ∀ τ : L →ₐ[K] Ω, τ ≠ ι → ∃ f : integralClosure A L, normalisationEmbedding R τ f ∈ 𝔐 ∧ normalisationEmbedding R ι f - 1 ∈ 𝔐 := by
     intro τ hτ
     have hmax : (𝔐.comap (normalisationEmbedding R τ : integralClosure A L →+* _)).IsMaximal := by
-      refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := A) _ ?_
+      refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) _ ?_
       convert hmA using 1
       ext x
       rw [Ideal.mem_comap, Ideal.mem_comap, normalisationEmbedding_algebraMap, hmem, Ideal.mem_comap]

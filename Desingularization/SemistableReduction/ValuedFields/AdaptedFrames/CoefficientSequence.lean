@@ -30,7 +30,7 @@ lemma mapBlock_apply (hj : j ≤ n) (d : Fin j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = Fin.castLE hj ⟨x, h⟩ := Fin.ext rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply (castLE_injective hj)]
+    rw [Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -39,7 +39,7 @@ lemma mapVector_apply (e : valuationVector n j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = (⟨x, h⟩ : valuationVector n j).1 := rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -58,7 +58,7 @@ lemma map_restrict (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : MemSubring j I) :
   exact ⟨⟨m, hI m hm⟩, rfl⟩
 
 lemma restrict_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : restrict hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
-  ext m; rw [restrict_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  ext m; rw [restrict_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma mem_subring_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : MemSubring j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical
@@ -157,7 +157,7 @@ variable {P : Type u} [NormedField P] {n j : ℕ}
 
 lemma mapBlock_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain (Fin.castLE hj) d (Fin.castLE hj m) = d m :=
-  Finsupp.mapDomain_apply (castLE_injective hj) d m
+  Finsupp.mapDomain_apply_of_injective (castLE_injective hj) d m
 
 lemma mapVector_castLE (hj : j ≤ n) (e : valuationVector n j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain Subtype.val e (Fin.castLE hj m) = 0 := by
@@ -168,7 +168,7 @@ lemma mapBlock_variable (hj : j ≤ n) (d : Fin j →₀ ℕ) (y : valuationVect
   rw [mapBlock_apply, dif_neg]; have := y.2; omega
 
 lemma mapVector_variable (e : valuationVector n j →₀ ℕ) (y : valuationVector n j) : Finsupp.mapDomain Subtype.val e y.1 = e y :=
-  Finsupp.mapDomain_apply Subtype.val_injective e y
+  Finsupp.mapDomain_apply_of_injective Subtype.val_injective e y
 
 lemma ext_of_split (hj : j ≤ n) {F G : Fin n →₀ ℕ} (h1 : ∀ m : Fin j, F (Fin.castLE hj m) = G (Fin.castLE hj m))
     (h2 : ∀ y : valuationVector n j, F y.1 = G y.1) : F = G := by

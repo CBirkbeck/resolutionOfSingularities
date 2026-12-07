@@ -112,7 +112,7 @@ theorem mk_comp_shiftedCoordEvalHom (e : AbsorbingWords.RealHahnSeriesField κ) 
   · rcases l with _ | l
     · simp [shiftedCoordEvalHom, coordEvalHom]
     simp only [shiftedCoordEvalHom, coordEvalHom, RingHom.coe_comp, Function.comp_apply, eval₂Hom_X', shiftedCoord, Option.elim_some]
-    rw [map_add]
+    rw [RingHom.map_add]
     split_ifs
     · have : (C (toValuationRing (e * u) he he'.le) * X 0 : ParamPolyRing K u) ∈ maxIdealExtension K u :=
         Ideal.mul_mem_right _ _ (C_mem_maxIdealExtension_of_norm_lt_one u _ he')
@@ -195,7 +195,7 @@ theorem exists_mul_derivative_eval_sub_one_mem_maxIdealExtension (e : AbsorbingW
     exact_mod_cast h2
   obtain ⟨du, hdu⟩ := hd
   refine ⟨C (↑du⁻¹ : (adjoinValuation K u).integer), ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, Polynomial.derivative_map,
+  rw [← Ideal.Quotient.eq_zero_iff_mem, RingHom.map_sub, map_mul, Polynomial.derivative_map,
     mk_eval_map_shiftedCoordEvalHom Ch j u e he he', ← map_mul, ← map_mul, ← hdu, Units.inv_mul, map_one, map_one,
     sub_self]
 

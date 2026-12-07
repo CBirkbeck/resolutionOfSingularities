@@ -93,7 +93,7 @@ theorem embeddingIdempotent_trace_expansion [IsNoetherianRing A] [IsIntegrallyCl
     apply mul_left_cancel₀ hdK
     have e3 : d * h₂ y i = ∑ j, c j * h₂ ⟨b j, hbN j⟩ i := by
       have := congrArg (fun z => h₂ z i) e1
-      simpa only [_root_.map_smul, _root_.map_sum, Finsupp.smul_apply, Finsupp.finset_sum_apply, smul_eq_mul] using this
+      simpa only [_root_.map_smul, _root_.map_sum, Finsupp.smul_apply, Finsupp.finsetSum_apply, smul_eq_mul] using this
     rw [← _root_.map_mul, e3, ← smul_eq_mul, ← _root_.map_smul, ← mul_smul_comm, e2, Finset.mul_sum, _root_.map_sum, _root_.map_sum]
     exact Finset.sum_congr rfl fun j _ => by rw [mul_smul_comm, _root_.map_smul, hsb, _root_.map_mul, smul_eq_mul]
   have hne : traceDualOfNormalisation A K L ≠ ⊥ := fun h => one_ne_zero ((Submodule.eq_bot_iff _).1 h 1 (mem_traceDualOfNormalisation_of_isIntegral isIntegral_one))

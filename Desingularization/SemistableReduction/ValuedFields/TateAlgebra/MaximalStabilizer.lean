@@ -13,16 +13,16 @@ variable {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 lemma norm_monomial_le (hu : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.IsOrthogonalBasis p u) {a : ℕ} (D : Fin a → Fin j → Fin p) :
     ‖monomialDegree u D‖ ≤ 1 := by
   rw [monomialDegree, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun t _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun t _ => ?_
   rw [norm_pow, monomialPower, norm_prod]
   refine pow_le_one₀ (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_basis_le_one hu i)
 
 lemma norm_power_le (hw : ∀ i, ‖w i‖ ≤ 1) {a : ℕ} (J : Fin m → Fin (p ^ a)) : ‖idealWeight w J‖ ≤ 1 := by
   rw [idealWeight, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw i)
 

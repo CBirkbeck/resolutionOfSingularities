@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.PowDivByMonomial
 noncomputable section
 open IntermediateField
@@ -51,7 +52,7 @@ theorem eq_zero_of_aeval_eq_zero_of_isGaussTuple (C : ValuationChart (normValuat
   ext d
   have h := normValuation_coeff_le_aeval C hGa F d
   rw [hF, map_zero, le_zero_iff, Valuation.zero_iff] at h
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   exact h
 
 theorem exists_normValuation_coeff_eq_one (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hGa : IsGaussTuple (normValuation Ω) L.val a 1)
@@ -116,7 +117,7 @@ theorem gaussNormDividesCoeffs_of_mcCoyTheoremUnitCoeff (hM : McCoyTheoremUnitCo
   have hce : φ (c e) = 0 := by
     have h3 := congrArg (fun q => Polynomial.coeff q e) hP0
     rw [hPq] at h3
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at h3
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at h3
     rwa [Finset.sum_ite_eq', if_pos (Finset.mem_range.2 he)] at h3
   rw [hφ] at hce
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 (Ideal.Quotient.eq_zero_iff_mem.1 hce)

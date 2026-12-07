@@ -48,6 +48,7 @@ lemma norm_generator (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ c ∈ K', ‖c‖ = r
       rw [smul_mul_smul_comm, inv_mul_cancel₀ hlne, one_smul]
     rw [e, evalRestricted_mul hφ h1R hz (isRestricted_smul _ hc) hgnR, evalRestricted_mul hφ h1R hz (isRestricted_smul _ hc) hg'R, hg'z]
 
+set_option maxHeartbeats 850000 in
 lemma exists_reduced_form (hT : tateAlgebra.{u}) [CompleteSpace K'] (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ c ∈ K', ‖c‖ = r)
     (hx : ∀ a, ‖x a‖ ≤ 1) (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (hz : ∀ a, ‖z a‖ ≤ 1)
     (hrel : relationOverField K' x)
@@ -83,7 +84,8 @@ lemma exists_reduced_form (hT : tateAlgebra.{u}) [CompleteSpace K'] (hnorm : ∀
   refine ⟨∑ l, (μ l • c l) * g' l, isRestricted_sum _ _ fun l _ => hR l, ?_, fun I => ?_, ?_⟩
   · rw [evalRestricted_sum map_sub h1P hx _ _ fun l _ => hR l]
     refine Finset.sum_eq_zero fun l _ => ?_
-    rw [evalRestricted_mul map_sub h1P hx (isRestricted_smul _ (hcR l)) (hg'R l), hg'0 l, mul_zero]
+    rw [evalRestricted_mul map_sub h1P hx
+      (a := μ l • c l) (b := g' l) (isRestricted_smul _ (hcR l)) (hg'R l), hg'0 l, mul_zero]
   · rw [_root_.map_sum]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
       (mul_nonneg hθ0' (supNorm_nonneg D)) fun l _ => ?_

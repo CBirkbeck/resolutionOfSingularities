@@ -121,6 +121,7 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
   · intro k
     rw [← hc, hcoef, hm, if_pos (by omega), Nat.add_sub_cancel]
 
+set_option maxHeartbeats 600000 in
 theorem valuation_pow_mul_hasseDeriv_le_derivative [IsAlgClosed Ω] (f : Polynomial Ω) (a t : Ω) (r : ℝ≥0) (hfa : f.eval a = 0)
     (hd : (derivative f).eval a ≠ 0) (hroots : ∀ z, f.eval z = 0 → z ≠ a → r ≤ w (a - z)) (ht : w t ≤ r)
     (j : ℕ) (hj : 1 ≤ j) : w (t ^ (j - 1) * (hasseDeriv j f).eval a) ≤ w ((derivative f).eval a) := by
@@ -139,6 +140,7 @@ theorem valuation_pow_mul_hasseDeriv_le_derivative [IsAlgClosed Ω] (f : Polynom
     _ ≤ w L * 1 := by gcongr
     _ = w L := mul_one _
 
+set_option maxHeartbeats 600000 in
 theorem valuation_pow_mul_hasseDeriv_lt_derivative [IsAlgClosed Ω] (f : Polynomial Ω) (a t : Ω) (r : ℝ≥0) (hfa : f.eval a = 0)
     (hd : (derivative f).eval a ≠ 0) (hroots : ∀ z, f.eval z = 0 → z ≠ a → r ≤ w (a - z)) (ht : w t < r)
     (j : ℕ) (hj : 2 ≤ j) : w (t ^ (j - 1) * (hasseDeriv j f).eval a) < w ((derivative f).eval a) := by

@@ -162,6 +162,6 @@ theorem invariantIdealHomogeneous (k : Type u) [Field k] [Desingularization.Perf
   · intro x hx
     have hx' : x ∈ ((Submodule.span (↥A) {f | f ∈ I ∧ IsHomogeneous G f} : Submodule (↥A) K) : Set K) := hx
     rw [← hspan']
-    exact Submodule.span_mono (fun y hy => hy.1) hx'
+    exact Submodule.span_mono (by intro y hy; exact hy.1) hx'
 
 end Foliation.Compat.Algebra

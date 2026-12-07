@@ -23,7 +23,7 @@ theorem exists_formField_subalgebra_equiv {σ : Type} (L : Desingularization.Sem
   let Bf : Subalgebra kk (MvPowerSeries σ L.formField) :=
     { carrier := Set.range ρ
       mul_mem' := by rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩; exact ⟨a * b, map_mul ρ a b⟩
-      add_mem' := by rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩; exact ⟨a + b, map_add ρ a b⟩
+      add_mem' := by rintro _ _ ⟨a, rfl⟩ ⟨b, rfl⟩; exact ⟨a + b, ρ.map_add a b⟩
       algebraMap_mem' := fun c => by
         obtain ⟨w, hw⟩ := hk c
         refine ⟨w, hinj ?_⟩

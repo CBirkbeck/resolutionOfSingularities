@@ -66,7 +66,7 @@ theorem isGaussVariable_head_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     rw [hFc, Fin.prod_univ_succ] at this
     refine le_of_eq_of_le ?_ this
     rw [show w (evt (Pt i)) = _ from hm]
-    simp [monomialTerm, valuation_laurentMonomial, Fin.tail, mul_comm, mul_left_comm]
+    simp [monomialTerm, valuation_laurentMonomial, Fin.tail, mul_comm, mul_left_comm, mul_assoc]
   have hw0 : w (evt (∏ j ∈ T, Q j)) ≠ 0 := (map_ne_zero w).2 hQt
   refine le_of_mul_le_mul_right ?_ (pos_iff_ne_zero.2 hw0)
   rw [mul_right_comm, ← map_mul, hcoef i hiT, ← map_mul, mul_comm (G.eval _), ← hFev]; exact hP

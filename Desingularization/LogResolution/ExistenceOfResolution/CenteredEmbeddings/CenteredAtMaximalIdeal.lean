@@ -51,7 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmb
       have : (Q.comap (algebraMap O B)).IsMaximal := by
         rw [← Ideal.under_def, ← Ideal.over_def Q (IsLocalRing.maximalIdeal O)]
         infer_instance
-      exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap Q this
+      exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under Q this
     by_contra hc
     have h1 : q ≤ q ⊔ Q := le_sup_left
     have h2 := hq.eq_of_le hc h1
@@ -121,6 +121,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CenteredEmb
   let φ := (algHomAdjoinIntegralEquiv K hintK).symm ⟨r, hra⟩
   let F := K⟮algebraMap B L a⟯
   let _ : Algebra F C := (φ : F →+* C).toAlgebra
+  letI : Module.IsTorsionFree F C := DivisionSemiring.to_moduleIsTorsionFree
   let g : L →ₐ[F] C := IsAlgClosed.lift
   let g' : L →ₐ[K] C :=
     { (g : L →+* C) with

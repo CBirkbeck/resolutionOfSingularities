@@ -94,7 +94,7 @@ theorem exists_nonZeroDivisor_of_dense_complement {X : Scheme.{u}} [IsAffine X] 
   have hpp : p.IsPrime := Ideal.IsMinimalPrime.isPrime hp
   let O : Set (PrimeSpectrum Γ(X, ⊤)) :=
     ⋂ q ∈ {q | q ∈ minimalPrimes Γ(X, ⊤) ∧ q ≠ p}, (PrimeSpectrum.zeroLocus (q : Set Γ(X, ⊤)))ᶜ
-  have hOo : IsOpen O := (hfin.subset (fun q hq => hq.1)).isOpen_biInter
+  have hOo : IsOpen O := (hfin.subset (t := {q | q ∈ minimalPrimes Γ(X, ⊤) ∧ q ≠ p}) (by intro q hq; exact hq.1)).isOpen_biInter
     (fun q _ => (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl)
   have hpO : (⟨p, hpp⟩ : PrimeSpectrum Γ(X, ⊤)) ∈ O := by
     simp only [O, Set.mem_iInter, Set.mem_compl_iff, PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe]

@@ -87,7 +87,6 @@ theorem pullToExtensionIsAdmissible_of_isCoherentHomogeneous (hCoherentHomogeneo
         refine ⟨by rw [Subalgebra.smul_def, smul_eq_mul]; exact R.mul_mem hr ha1, ?_⟩
         have := 𝔯.mul_mem_left ⟨r, hr⟩ ha2
         convert this using 1
-        exact Subtype.ext (by simp [Subalgebra.smul_def, smul_eq_mul])
     | zero => exact ⟨R.zero_mem, 𝔯.zero_mem⟩
     | add a b _ _ ha hb =>
       obtain ⟨ha1, ha2⟩ := ha
@@ -98,7 +97,6 @@ theorem pullToExtensionIsAdmissible_of_isCoherentHomogeneous (hCoherentHomogeneo
       refine ⟨by rw [Subalgebra.smul_def, smul_eq_mul]; exact R.mul_mem r.2 ha1, ?_⟩
       have := 𝔯.mul_mem_left r ha2
       convert this using 1
-      exact Subtype.ext (by simp [Subalgebra.smul_def, smul_eq_mul])
   obtain ⟨h1, h2⟩ := hPr f hf
   exact mem_radicalIn_of_mem_radical h1 h2
 

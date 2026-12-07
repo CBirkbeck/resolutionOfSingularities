@@ -438,8 +438,7 @@ theorem exists_pow_mul_sum_pow_eq_sum_cons (S : Subring K) {e : ℕ} (t : Fin e 
   rw [Finset.sum_ite_eq' Finset.univ (rj j), if_pos (Finset.mem_univ _), Fin.prod_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ]
   have hj : T' ^ j = T' ^ (j % p) * T' ^ (p * (j / p)) := by rw [← pow_add, Nat.mod_add_div]
-  rw [hj, show Fin.tail ((Fin.consEquiv fun _ : Fin (e + 1) => Fin p) (rj j, I)) = I from Fin.tail_cons _ _,
-    show ((rj j : Fin p) : ℕ) = j % p from rfl]
+  rw [hj, show ((rj j : Fin p) : ℕ) = j % p from rfl]
   ring
 
 end
@@ -700,18 +699,19 @@ theorem coeff_X_pow_mul_C_mul_pow_char {L : Type*} [Field L] [CharP L p] (m : L)
     · simp [frobenius_def, zero_pow hp.out.ne_zero]
     · simp
 
+set_option maxHeartbeats 600000 in
 theorem transcendental_of_sup_adjoin_eq {Ω : Type u} [Field Ω] {κ : Subfield Ω} (l : IntermediateField κ Ω) (T : Ω)
     (hT : Transcendental l T) (T' : (l ⊔ κ⟮T⟯ : IntermediateField κ Ω))
     (hsup : (l ⊔ κ⟮(T' : Ω)⟯ : IntermediateField κ Ω) = l ⊔ κ⟮T⟯) : Transcendental l (T' : Ω) := by
   intro halg
   have hi : IsIntegral l (T' : Ω) := halg.isIntegral
-  have : FiniteDimensional l (IntermediateField.adjoin l {(T' : Ω)}) := IntermediateField.adjoin.finiteDimensional hi
   have hTK : T ∈ (l ⊔ κ⟮(T' : Ω)⟯ : IntermediateField κ Ω) := by
     rw [hsup]
     exact (le_sup_right : κ⟮T⟯ ≤ l ⊔ κ⟮T⟯) (IntermediateField.mem_adjoin_simple_self κ T)
   have hTmem : T ∈ IntermediateField.adjoin l {(T' : Ω)} := mem_adjoin_simple_of_mem_sup l (T' : Ω) hTK
   apply hT
-  have : IsAlgebraic l (⟨T, hTmem⟩ : IntermediateField.adjoin l {(T' : Ω)}) := Algebra.IsAlgebraic.isAlgebraic _
+  have hAlg := IntermediateField.isAlgebraic_adjoin_simple hi
+  have := hAlg.isAlgebraic (⟨T, hTmem⟩ : IntermediateField.adjoin l {(T' : Ω)})
   exact this.algHom (IntermediateField.val _)
 
 end
@@ -768,8 +768,7 @@ theorem pIndependentConsTranscendental (p : ℕ) [hp : Fact p.Prime] : PIndepend
       refine Finset.sum_congr rfl fun I _ => ?_
       simp only [Fin.consEquiv_apply, Fin.cons_zero, Fin.tail_cons]
       simp_rw [coeff_X_pow_mul_C_mul_pow_char _ _ (Fin.isLt _) r0.isLt k, Fin.val_inj]
-      rw [Finset.sum_ite_eq' Finset.univ r0, if_pos (Finset.mem_univ _),
-        show (Fin.consEquiv fun _ : Fin (e + 1) => Fin p) (r0, I) = Fin.cons r0 I from rfl, Fin.tail_cons]
+      rw [Finset.sum_ite_eq' Finset.univ r0, if_pos (Finset.mem_univ _)]
     rw [hH0, coeff_zero] at hk
     have hzero := hind (fun I => ⟨(((P (Fin.cons r0 I)).coeff k : l) : Ω),
       (le_sup_left : l ≤ l ⊔ κ⟮T⟯) ((P (Fin.cons r0 I)).coeff k).2⟩) (fun I => ((P (Fin.cons r0 I)).coeff k).2) (by

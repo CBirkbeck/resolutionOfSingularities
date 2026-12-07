@@ -135,7 +135,7 @@ lemma coeff_flatten (f : fiberCoeffSubring hj R) (K : Fin n →₀ ℕ) :
 lemma fiberCoeff_mul (f g : fiberCoeffSubring hj R) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     fiberCoeff hj (f * g) I = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal I, fiberCoeff hj f x.1 * fiberCoeff hj g x.2 := by
   apply Subtype.ext
-  rw [AddSubmonoidClass.coe_finset_sum]
+  rw [AddSubmonoidClass.coe_finsetSum]
   simp only [fiberCoeff, Subring.coe_mul]
   rw [fiberCoeff_mul_eq_sum_antidiagonal]
 

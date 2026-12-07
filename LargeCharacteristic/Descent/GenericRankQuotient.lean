@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Descent.GenericRankRees
 
 noncomputable section
@@ -28,7 +29,7 @@ theorem genericRankRees_mem_map_of_sum_tmul [Module.Flat B O] {Λ : Type*} [Fint
     d μ ∈ D.P.map (algebraMap B O) := by
   let L : (Λ → D.A) →ₗ[B] D.gr :=
     { toFun := fun a => ∑ l, D.grMapA (a l) * h l
-      map_add' := fun a b => by simp [add_mul, Finset.sum_add_distrib]
+      map_add' := fun a b => by simp only [Pi.add_apply, RingHom.map_add, add_mul, Finset.sum_add_distrib]
       map_smul' := fun b a => by
         simp only [Pi.smul_apply, RingHom.id_apply]
         rw [Algebra.smul_def (A := D.gr), Finset.mul_sum]
@@ -124,9 +125,7 @@ theorem genericRankRees_pi0_coeff (w : MvPowerSeries (Fin D.e ⊕ Fin f) κ) (n 
   rw [if_pos (by simp)] at hspec
   simp only [genericRankRees_pi0, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
     RingEquiv.coe_toRingHom]
-  rw [show ∀ p : MvPolynomial (Fin D.e) (MvPowerSeries (Fin f) κ),
-    MvPolynomial.constantCoeff p = MvPolynomial.coeff 0 p from
-      fun p => congrFun MvPolynomial.constantCoeff_eq p, hspec]
+  rw [MvPolynomial.constantCoeff_eq, hspec]
   show MvPowerSeries.coeff (Finsupp.mapDomain Sum.inl 0 + Finsupp.mapDomain Sum.inr n) w = _
   rw [Finsupp.mapDomain_zero, zero_add]
 
@@ -177,14 +176,13 @@ theorem exists_prime :
       exact zero_mem _)
   have hmem : ∀ w, Z.ψ w ∈ Q → genericRankRees_pi0 D κ f w = 0 := by
     intro w hw
-    have : w ∈ Q.comap (algebraMap (MvPowerSeries (Fin D.e ⊕ Fin f) κ) O) := hw
+    have : w ∈ Q.under (MvPowerSeries (Fin D.e ⊕ Fin f) κ) := hw
     rw [hQc] at this
     exact this
   refine ⟨Q, hQ, ?_, hmem⟩
   have hYQ : ∀ j, algebraMap B O (D.Y j) ∈ Q := fun j => by
     rw [← Z.map_X]
-    have : MvPowerSeries.X (Sum.inl j) ∈ Q.comap
-        (algebraMap (MvPowerSeries (Fin D.e ⊕ Fin f) κ) O) := by
+    have : MvPowerSeries.X (Sum.inl j) ∈ Q.under (MvPowerSeries (Fin D.e ⊕ Fin f) κ) := by
       rw [hQc]
       exact genericRankRees_pi0_X j
     exact this
@@ -243,7 +241,7 @@ theorem sub_mem (w : MvPowerSeries (Fin D.e ⊕ Fin f) κ) :
       ext x
       rcases x with s | t
       · rw [hall s, Finsupp.mapDomain_of_notMem_range _ _ (by simp)]
-      · rw [Finsupp.mapDomain_apply Sum.inr_injective, Finsupp.comapDomain_apply]
+      · rw [Finsupp.mapDomain_apply_of_injective Sum.inr_injective, Finsupp.comapDomain_apply]
     rw [hdef, map_sub, hcn, genericRankRees_ren_coeff, genericRankRees_pi0_coeff, sub_self]
   have hT := weightedRees_algebraMap_mem_span_T D.n_pos hh
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hT

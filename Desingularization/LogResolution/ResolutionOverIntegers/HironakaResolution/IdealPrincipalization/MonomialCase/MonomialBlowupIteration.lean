@@ -193,7 +193,8 @@ theorem isStationaryAt_monomialStallIndex (hinv : ComapIsoInvariance.{u}) (p : X
     (I : X.IdealSheafData) (m : ℕ) (E : List X.IdealSheafData)
     (hex : ∃ n : ℕ, MarkedBlowupSequenceData.IsStationaryAt hinv (emptyMarkedBlowupSequenceData p I m E) n) :
     MarkedBlowupSequenceData.IsStationaryAt hinv (emptyMarkedBlowupSequenceData p I m E) (monomialStallIndex hinv p I m E) := by
-  exact Nat.sInf_mem hex
+  exact Nat.sInf_mem (s := {n | MarkedBlowupSequenceData.IsStationaryAt hinv
+    (emptyMarkedBlowupSequenceData p I m E) n}) hex
 
 theorem isAdmissibleCenter_of_lt_monomialStallIndex (hinv : ComapIsoInvariance.{u})
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
@@ -223,7 +224,7 @@ theorem monomialStallIndex_eq_of_isStationaryAt (hinv : ComapIsoInvariance.{u})
   by_contra hlt
   have hlt' : monomialStallIndex hinv p I m E < n := lt_of_not_ge hlt
   have hmem : MarkedBlowupSequenceData.IsStationaryAt hinv (emptyMarkedBlowupSequenceData p I m E)
-      (monomialStallIndex hinv p I m E) := Nat.sInf_mem hne
+      (monomialStallIndex hinv p I m E) := isStationaryAt_monomialStallIndex hinv p I m E hne
   exact ((MarkedBlowupSequenceData.isStationaryAt_iff_not_isAdmissibleCenter hinv _ _).mp hmem) (hstep _ hlt')
 
 theorem monomialBlowupSeq_eq_monomialBlowupIterate (hinv : ComapIsoInvariance.{u}) (p : X ⟶ Spec (CommRingCat.of k))

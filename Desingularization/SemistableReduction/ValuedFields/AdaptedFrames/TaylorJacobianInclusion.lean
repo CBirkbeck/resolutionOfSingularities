@@ -69,7 +69,7 @@ theorem norm_bound (ψ0 : U.O →+* P) (hψ0 : IsContracting (O := U.O) ψ0) (x 
   set A : Fin s → Fin t → U.K' := fun i l => ⟨a i l, ha i l⟩
   have hmi : ∀ i, m i = ∑ l, inclusion U (A i l) * B l := fun i => by
     apply Subtype.ext
-    rw [AddSubmonoidClass.coe_finset_sum]
+    rw [AddSubmonoidClass.coe_finsetSum]
     exact hm i
   set d : Fin t → U.O := fun l => ∑ i, c i * U.taylorExpansion (A i l)
   have hv : ∑ i, U.jO (c i) * U.jA (m i) = ∑ l, U.jO (d l) * U.jA (B l) := by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.EchelonBasesAndCanonicalSubgroups
 
 open MvPolynomial
@@ -13,9 +14,9 @@ noncomputable def basisCoeffComponent (B : Module.Basis ι κ R) (b : ι) : MvPo
   map_zero' := by ext m; exact (coeff_addMonoidAlgebraMap _ _ m).trans (by simp)
   map_add' := by
     intro x y; ext m
-    rw [coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     refine (coeff_addMonoidAlgebraMap _ _ m).trans ?_
-    rw [coeff_addMonoidAlgebraMap, coeff_addMonoidAlgebraMap, coeff_add, map_add]
+    rw [coeff_addMonoidAlgebraMap, coeff_addMonoidAlgebraMap, MvPolynomial.coeff_add_apply, map_add]
 
 lemma coeff_basisCoeffComponent (B : Module.Basis ι κ R) (b : ι) (G : MvPolynomial σ R) (β : σ →₀ ℕ) :
     coeff β (basisCoeffComponent B b G) = B.repr (coeff β G) b := rfl

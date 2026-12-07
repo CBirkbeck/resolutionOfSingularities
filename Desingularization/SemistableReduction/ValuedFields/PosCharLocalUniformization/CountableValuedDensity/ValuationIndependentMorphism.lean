@@ -107,7 +107,7 @@ theorem mem_of_isAlgClosedNontrivialCountableValued {r : ℕ} {π' : k} {x0' : �
     simp only [map_pow]
     rw [← Finset.prod_pow_eq_pow_sum]
     exact mul_le_mul (pow_le_pow_left₀ zero_le hs0 _)
-      (Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => pow_le_pow_left₀ zero_le (hs i) _) zero_le zero_le
+      (Finset.prod_le_prod₀ (fun _ _ => zero_le) fun i _ => pow_le_pow_left₀ zero_le (hs i) _) zero_le zero_le
   have hc1 : w (algebraMap k Ω c) ≤ 1 := by
     by_contra hcon
     rw [not_le] at hcon

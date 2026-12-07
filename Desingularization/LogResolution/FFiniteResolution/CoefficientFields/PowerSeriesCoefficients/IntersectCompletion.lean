@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.RegularLocalCharts
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
 import Desingularization.LogResolution.ValuationCharts.MinpolyDescent
@@ -218,7 +219,7 @@ theorem valuation_aeval_eq_one_of_subfield_residues_approx (κ κ'' : Subfield �
     intro h0
     have hs' : s ∈ P.support := MvPolynomial.mem_support_iff.mpr hs
     have h1 := hg'1 _ hs
-    rw [← hcoef s hs', h0, MvPolynomial.coeff_zero] at h1
+    rw [← hcoef s hs', h0, MvPolynomial.coeff_zero_apply] at h1
     simp at h1
   have eP : MvPolynomial.aeval W P =
       ∑ s ∈ P.support, ((MvPolynomial.coeff s P : κ) : Ω) * s.prod fun n e => W n ^ e := by

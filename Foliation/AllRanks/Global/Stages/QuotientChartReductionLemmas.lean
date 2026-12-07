@@ -48,8 +48,8 @@ theorem _root_.Foliation.AllRanks.Global.Stages.QuotientChartReduction.existsUni
     exact ⟨fun h => ⟨h, y.2⟩, fun h => h.1⟩
   letI := (Subalgebra.inclusion (subalgebra_le_awayE B h)).toRingHom.toAlgebra
   haveI := awayE_isLocalization_away B h hhB hh0
-  have e1 := IsLocalization.map_comap (Submonoid.powers (⟨h, hhB⟩ : B)) (awayE B h) Q''
-  have e2 := IsLocalization.map_comap (Submonoid.powers (⟨h, hhB⟩ : B)) (awayE B h) Q3
+  have e1 := IsLocalization.map_under (Submonoid.powers (⟨h, hhB⟩ : B)) (awayE B h) Q''
+  have e2 := IsLocalization.map_under (Submonoid.powers (⟨h, hhB⟩ : B)) (awayE B h) Q3
   rw [← e1, ← e2]
   congr 1
   exact hq'eq.trans hQ3c.symm

@@ -250,12 +250,12 @@ theorem semicontinuityFacts_rankResidueDegree {D₂ : Type*} [CommRing D₂] [Is
     have : Module.Finite (MvPowerSeries (Fin m) κ) D₂ := hfin
     have : Algebra.IsIntegral (MvPowerSeries (Fin m) κ) D₂ := Algebra.IsIntegral.of_finite _ _
     have hcomap : maximalIdeal (MvPowerSeries (Fin m) κ) =
-        P.comap (algebraMap (MvPowerSeries (Fin m) κ) D₂) := by
+        Ideal.under (MvPowerSeries (Fin m) κ) P := by
       refine (IsLocalRing.maximalIdeal.isMaximal _).eq_of_le (Ideal.comap_ne_top _ hP.ne_top) ?_
       rw [lengthBounds_maximalIdeal_eq_span, Ideal.span_le]
       rintro _ ⟨i, rfl⟩
       exact hPmem.1 (Ideal.subset_span ⟨i, rfl⟩)
-    have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap P
+    have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under P
       (by rw [← hcomap]; exact IsLocalRing.maximalIdeal.isMaximal _)
     rw [IsLocalRing.eq_maximalIdeal hPmax]
   obtain ⟨hΦfin, hΦinj⟩ :=
@@ -345,7 +345,7 @@ private theorem semicontinuityFacts_decomp {σ : Type*} (D : Option σ →₀ �
     · rintro ⟨s, hs⟩
       exact Option.some_ne_none s hs
   | some s =>
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply (Option.some_injective σ),
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Option.some_injective σ),
       Finsupp.single_eq_of_ne (Option.some_ne_none s), Finsupp.some_apply, add_zero]
 
 private theorem semicontinuityFacts_exp_eq_single_iff {σ : Type*} (d : σ →₀ ℕ) (j : ℕ) (s : σ) :
@@ -410,7 +410,7 @@ private theorem semicontinuityFacts_theta_coeff {k : Type*} [Field k] {ε τ : T
     intro j
     apply h
     intro t
-    rw [Finsupp.add_apply, Finsupp.mapDomain_apply (Option.some_injective _),
+    rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Option.some_injective _),
       Finsupp.single_eq_of_ne (Option.some_ne_none _), hd t, add_zero]
   · intro h D hD
     have h1 := h D.some (fun t => by rw [Finsupp.some_apply]; exact hD t)

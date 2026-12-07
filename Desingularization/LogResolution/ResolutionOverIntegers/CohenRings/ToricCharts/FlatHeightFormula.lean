@@ -32,7 +32,7 @@ theorem ringKrullDim_eq_height_add_of_flat (hD : RingKrullDimEqAddClosedFiberOfF
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map]
     exact congrArg (fun φ : P →+* B => w.map φ) hgf
   haveI : IsLocalHom (algebraMap A B) := by
-    refine ((local_hom_TFAE (algebraMap A B)).out 0 2).mpr ?_
+    refine ((local_hom_TFAE (algebraMap A B)).out 1 3).mpr ?_
     rw [hmax, Ideal.map_le_iff_le_comap, hw]
   have h := hD A B
   rw [hmax, IsLocalization.AtPrime.ringKrullDim_eq_height w A] at h

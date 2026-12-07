@@ -29,7 +29,7 @@ lemma residue_mem_residueSubfield_of_isSeparable {K' L : Subfield P}
   let gO : Polynomial (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) := ∑ i ∈ Finset.range (f.natDegree + 1), Polynomial.monomial i (a i)
   have hcoef : ∀ i, gO.coeff i = if i ∈ Finset.range (f.natDegree + 1) then a i else 0 := by
     intro i
-    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [gO, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
   have hgO : gO.map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)) =
       f.map (algebraMap (residueSubfield K') (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))) := by

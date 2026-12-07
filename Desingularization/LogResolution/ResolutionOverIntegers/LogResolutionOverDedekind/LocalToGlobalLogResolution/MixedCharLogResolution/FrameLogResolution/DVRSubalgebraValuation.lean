@@ -44,7 +44,7 @@ theorem isDiscreteValuationRing {O : Subalgebra k K} (hO : Desingularization.Log
   have : IsNoetherianRing O := hO.2.1
   have : ValuationRing O := valuationRing hO.1
   have : IsLocalRing O := ValuationRing.isLocalRing O
-  exact ((IsDiscreteValuationRing.TFAE O (not_isField hO)).out 0 1).2 (valuationRing hO.1)
+  exact ((IsDiscreteValuationRing.TFAE O (not_isField hO)).out 1 2).2 (valuationRing hO.1)
 
 theorem isUnitIn_pow {O : Subalgebra k K} {x : K} (hx : IsUnitIn O x) (n : ℕ) : IsUnitIn O (x ^ n) := by
   induction n with

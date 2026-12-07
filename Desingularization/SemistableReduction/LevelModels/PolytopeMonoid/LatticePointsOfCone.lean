@@ -26,7 +26,7 @@ theorem gordan_cone_lattice_points_fg {r J : ℕ} (w : Fin J → Fin r → ℤ) 
       ∀ a : Fin r → ℤ, (∀ j, 0 ≤ ∑ i, w j i * a i) → ∃ n : (Fin r → ℤ) → ℕ, ∑ g ∈ G, n g • g = a := by
   classical
   have hE := AddSubmonoid.fg_eqLocusM (weightedDifferenceMap w) (extraCoordinateMap (r := r) (J := J))
-  obtain ⟨G, hG⟩ := (hE.map (differenceMap (r := r) (J := J)))
+  obtain ⟨G, hG, -⟩ := (hE.map (differenceMap (r := r) (J := J))).exists_minimal_closure_eq
   refine ⟨G, fun g hg j => ?_, fun a ha => ?_⟩
   · have hgD : g ∈ ((weightedDifferenceMap w).eqLocusM extraCoordinateMap).map differenceMap := hG ▸ AddSubmonoid.subset_closure hg
     obtain ⟨z, hz, rfl⟩ := AddSubmonoid.mem_map.1 hgD

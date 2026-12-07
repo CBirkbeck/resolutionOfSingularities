@@ -81,7 +81,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   simp_rw [map_smul, modByMonicHom_apply]
   ext i
   rw [finsetSum_coeff, coeff_zero]
-  simp only [coeff_smul, smul_eq_mul]
+  simp only [Polynomial.coeff_smul, smul_eq_mul]
   by_cases hi : i < n
   · have := congrFun hv ⟨i, hi⟩
     simp only [Matrix.mulVec, dotProduct, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootsViaWeierstrass.multiplicationMatrix, Pi.zero_apply] at this

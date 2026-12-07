@@ -104,7 +104,7 @@ lemma norm_prod_le [IsUltrametricDist E] (c : α → E) {r : ℝ} (hr : 0 ≤ r)
     (I : α →₀ ℕ) : ‖I.prod (fun l k => c l ^ k)‖ ≤ r ^ I.degree := by
   rw [Finsupp.prod, norm_prod]
   calc ∏ l ∈ I.support, ‖c l ^ I l‖ ≤ ∏ l ∈ I.support, r ^ I l :=
-        Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun l _ => by
+        Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun l _ => by
           rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hc l) _
     _ = r ^ I.degree := by rw [Finset.prod_pow_eq_pow_sum]; rfl
 

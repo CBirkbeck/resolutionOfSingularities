@@ -180,14 +180,15 @@ theorem sliceExtensionContinuous (k Ω : Type u) [Field k] [CharZero k] [NormedF
   let φ0 : P.chart.R →+* localizedCompletion P.chart epsh := (toPowerSeriesLocalization (k := k) (RingHom.ker epsh)).comp ((phiLRingHom P hP hc hVh hu).comp cmp)
   have hφ0 : ∀ z, φ0 z = toPowerSeriesLocalization (k := k) (RingHom.ker epsh) (completionFlow Vh uth (cmp z)) := fun z => rfl
   let δ : P.chart.R →+ localizedCompletion P.chart epsh ⧸ J := AddMonoidHom.mk' (fun z => Ideal.Quotient.mk J (ext X (φ0 z)))
-    (fun x y => by rw [map_add, map_add, map_add])
+    (fun x y => by rw [φ0.map_add, map_add (ext X), (Ideal.Quotient.mk J).map_add])
   have hE : ∀ z : P.chart.R, ext X (φ0 z) ∈ J := by
     intro z
     have h := leibniz_eq_zero_of_localIndEtale hind ((Ideal.Quotient.mk J).comp φ0) δ ?_ ?_ z
     · exact Ideal.Quotient.eq_zero_iff_mem.1 h
     · intro x y
       simp only [δ, AddMonoidHom.mk'_apply, RingHom.comp_apply]
-      rw [map_mul φ0, Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul]
+      rw [φ0.map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, (Ideal.Quotient.mk J).map_add,
+        (Ideal.Quotient.mk J).map_mul, (Ideal.Quotient.mk J).map_mul]
     · intro a
       simp only [δ, AddMonoidHom.mk'_apply]
       rw [Ideal.Quotient.eq_zero_iff_mem]

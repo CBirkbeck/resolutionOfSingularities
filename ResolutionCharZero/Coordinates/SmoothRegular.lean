@@ -537,7 +537,8 @@ theorem height_maximalIdeal_mvPolynomial (k : Type u) [Field k] (n : Type u) [Fi
   have := hm.isPrime
   have hdim : ringKrullDim (MvPolynomial n k) = (Nat.card n : WithBot ℕ∞) := by
     rw [MvPolynomial.ringKrullDim_of_isNoetherianRing,
-      ringKrullDim_eq_zero_of_isField (Field.toIsField k), zero_add]
+      ringKrullDim_eq_zero_of_isField (Field.toIsField k), zero_add, ENat.card_eq_coe_natCard,
+      WithBot.coe_natCast]
   obtain ⟨p, hpl, hplast⟩ := exists_ltSeries_mvPolynomial k n m hm
   have h1 : ((m.height : ℕ∞) : WithBot ℕ∞) = ringKrullDim (Localization.AtPrime m) :=
     (IsLocalization.AtPrime.ringKrullDim_eq_height m (Localization.AtPrime m)).symm

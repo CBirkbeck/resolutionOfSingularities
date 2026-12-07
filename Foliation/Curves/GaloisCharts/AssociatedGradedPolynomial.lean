@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.GaloisCharts.WeightedOrderStatements
 
 namespace Foliation.Curves.GaloisCharts
@@ -49,7 +50,7 @@ theorem associatedGradedIsPolynomial : AssociatedGradedIsPolynomial.{u} := by
     intro h0
     apply hs
     have := congrArg (coeff s) h0
-    rwa [hPb, coeff_map, coeff_zero, hq, Ideal.Quotient.eq_zero_iff_mem] at this
+    rwa [hPb, coeff_map, MvPolynomial.coeff_zero_apply, hq, Ideal.Quotient.eq_zero_iff_mem] at this
   have hPbh : Pb.IsHomogeneous d := hP.map q
   rcases Nat.eq_zero_or_pos d with hd | hd
   ·

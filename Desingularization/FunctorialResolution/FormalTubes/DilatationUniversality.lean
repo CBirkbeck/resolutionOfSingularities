@@ -120,7 +120,7 @@ theorem dilatationUniversalProperty : DilatationUniversalProperty.{u} := by
     | add x y hxa hya h1 h2 =>
       intro hx
       change v (⟨x, hxa⟩ + ⟨y, hya⟩) = v' (⟨x, hxa⟩ + ⟨y, hya⟩)
-      rw [map_add, map_add, h1 hxa, h2 hya]
+      rw [RingHom.map_add, RingHom.map_add, h1 hxa, h2 hya]
     | mul x y hxa hya h1 h2 =>
       intro hx
       change v (⟨x, hxa⟩ * ⟨y, hya⟩) = v' (⟨x, hxa⟩ * ⟨y, hya⟩)

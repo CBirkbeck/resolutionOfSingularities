@@ -95,7 +95,7 @@ theorem exists_div_mem_map_span {ξ R : Subalgebra L.valuation.integer L.FormFie
     have hab : (a + b) / x ∈ ξ := by rw [add_div]; exact ξ.add_mem ha1 hb1
     refine ⟨hab, ?_⟩
     have : (⟨(a + b) / x, hab⟩ : ξ) = ⟨a / x, ha1⟩ + ⟨b / x, hb1⟩ := Subtype.ext (add_div a b x)
-    rw [this, map_add]; exact Submodule.add_mem _ ha2 hb2
+    rw [this, RingHom.map_add]; exact Submodule.add_mem _ ha2 hb2
   | smul c a _ ha =>
     obtain ⟨ha1, ha2⟩ := ha
     have hc : (c : L.FormField) ∈ ξ := hRξ c.2

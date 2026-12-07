@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LocalUniformization.PosCharLocalUniformization
 import Mathlib
 open scoped NNReal
@@ -36,7 +37,7 @@ theorem weightedGaussNorm_zero : weightedGaussNorm vC wt (0 : MvPolynomial σ C)
 theorem weightedGaussNorm_add_le_max (f g : MvPolynomial σ C) : weightedGaussNorm vC wt (f + g) ≤ max (weightedGaussNorm vC wt f) (weightedGaussNorm vC wt g) := by
   rw [weightedGaussNorm_le_iff]
   intro a
-  rw [coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   calc vC (f.coeff a + g.coeff a) * wt a ≤ max (vC (f.coeff a)) (vC (g.coeff a)) * wt a :=
         mul_le_mul_of_nonneg_right (vC.map_add _ _) (by positivity)
     _ = max (vC (f.coeff a) * wt a) (vC (g.coeff a) * wt a) := max_mul_of_nonneg _ _ (by positivity)

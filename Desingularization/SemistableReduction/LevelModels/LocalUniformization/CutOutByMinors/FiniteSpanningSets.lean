@@ -150,7 +150,7 @@ theorem exists_finite_span_eq_mulInvSpan {N : Subalgebra vk.integer K'} (hcoh : 
         exact T.add_mem hu hv
       | smul r u _ hu =>
         have e : ((r • u : N) : K') / (b * δ₀) * δ' = r • ((u : K') / (b * δ₀) * δ') := by
-          rw [Subalgebra.smul_def, smul_eq_mul, smul_eq_mul]; push_cast; ring
+          change (r : K') * (u : K') / (b * δ₀) * δ' = (r : K') * ((u : K') / (b * δ₀) * δ'); ring
         rw [e]
         exact T.smul_mem r hu
     have h1 : δ ∈ Submodule.span N D := hD hδ

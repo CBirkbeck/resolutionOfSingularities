@@ -404,7 +404,7 @@ theorem dilatation_isRegularSystemOfParameters [IsNoetherianRing R] (g : Fin m �
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hn
     obtain ⟨b, hb⟩ := hφ (↑hn.unit⁻¹)
     have h1 : a * b - 1 ∈ RingHom.ker φ := by
-      rw [RingHom.mem_ker, map_sub, map_mul, hb, map_one, IsUnit.mul_val_inv, sub_self]
+      rw [RingHom.mem_ker, RingHom.map_sub, map_mul, hb, map_one, IsUnit.mul_val_inv, sub_self]
     have h2 : a * b ∈ maximalIdeal (Localization.AtPrime q') := Ideal.mul_mem_right _ _ ha
     have h3 : (1 : Localization.AtPrime q') ∈ maximalIdeal (Localization.AtPrime q') := by
       simpa using sub_mem h2 (hker_le h1)
@@ -603,7 +603,7 @@ theorem dilatation_local [IsNoetherianRing R] (g : Fin m → R) (i₀ : Fin m) (
   have hxB : IsRegularSystemOfParameters B e (fun i => φ (x' i)) := by
     have : (fun i => φ (x' i)) = (fun i => φ (algebraMap R (Localization.AtPrime q') (x i))) := by
       funext i
-      rw [← sub_eq_zero, ← map_sub, ← RingHom.mem_ker, hφker, ← hX]
+      rw [← sub_eq_zero, ← RingHom.map_sub, ← RingHom.mem_ker, hφker, ← hX]
       exact hx'P i
     rw [this]
     exact hx

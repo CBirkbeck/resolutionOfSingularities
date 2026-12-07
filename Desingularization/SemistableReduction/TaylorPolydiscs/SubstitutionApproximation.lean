@@ -137,7 +137,7 @@ lemma norm_jacobianAtOrigin_le_one (hτ : ∀ l, CoeffsNormLeOne (τ l)) : ‖ja
   have h1 : ‖((Equiv.Perm.sign σ : ℤ) : P)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   have h2 : ∏ i, ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (τ a)) (σ i) i‖ ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by simpa using hτ (σ i) _
+    Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by simpa using hτ (σ i) _
   calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (Finset.prod_nonneg fun _ _ => norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 

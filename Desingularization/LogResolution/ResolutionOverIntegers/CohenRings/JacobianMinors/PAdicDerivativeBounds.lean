@@ -11,7 +11,7 @@ variable {N : Submodule (S ⧸ Ideal.span {FF}) (Fin n → S ⧸ Ideal.span {FF}
 theorem iInf_pow_smul_eq_bot_of_mem_jacobson [IsNoetherianRing (S ⧸ Ideal.span {FF})] (x : S ⧸ Ideal.span {FF})
     (hx : x ∈ (⊥ : Ideal (S ⧸ Ideal.span {FF})).jacobson) :
     (⨅ k : ℕ, (Ideal.span {x}) ^ k • (⊤ : Submodule (S ⧸ Ideal.span {FF}) ((Fin n → S ⧸ Ideal.span {FF}) ⧸ N))) = ⊥ :=
-  Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _ ((Ideal.span_singleton_le_iff_mem _).2 hx)
+  Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _ ((Ideal.span_singleton_le_iff_mem _).2 (by simpa only [Ideal.jacobson_bot] using hx))
 
 noncomputable def quotientSurjInv : S ⧸ Ideal.span {FF} → S := Function.surjInv Ideal.Quotient.mk_surjective
 

@@ -106,7 +106,7 @@ lemma eq_constant_add_remainder_integral (f : O) : f = algebraMap P O (constantC
       ⟨geometricPart (f : series j P) l, (hO _).2 (hasBoundedCoeffs_remainder ((hO _).1 f.2) l)⟩ := by
   apply Subtype.ext
   simp only [Subalgebra.coe_add, Subalgebra.coe_algebraMap]
-  rw [SeriesComposition.algebraMap_powerSeries, AddSubmonoidClass.coe_finset_sum]
+  rw [SeriesComposition.algebraMap_powerSeries, AddSubmonoidClass.coe_finsetSum]
   simp only [Subalgebra.coe_mul]
   exact eq_constant_add_remainder _
 

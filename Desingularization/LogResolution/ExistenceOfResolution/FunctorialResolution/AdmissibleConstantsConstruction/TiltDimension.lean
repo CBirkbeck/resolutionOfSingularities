@@ -34,7 +34,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     infer_instance
   rw [hX, hSpec]
   refine hQuot.trans (hSurj.trans ?_)
-  rw [hPoly, Nat.card_eq_fintype_card]
+  rw [hPoly, ENat.card_eq_coe_fintype_card]
   calc ringKrullDim (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) + (Fintype.card ι : WithBot ℕ∞) ≤ 1 + (Fintype.card ι : WithBot ℕ∞) := by
         gcongr
     _ = ((1 + Fintype.card ι : ℕ) : WithBot ℕ∞) := by push_cast; rfl

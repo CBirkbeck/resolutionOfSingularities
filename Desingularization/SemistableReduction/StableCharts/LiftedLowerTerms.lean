@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.StableCharts.ChartInclusions
 open MvPolynomial IntermediateField
 open scoped NNReal
@@ -38,7 +39,7 @@ theorem inclusion_coeffInChartRing (t : Fin n) (l : Fin e) (jj : Fin e ⊕ Fin e
 
 theorem map_map_lowerTermInChartRing (t : Fin n) (l : Fin e) :
     MvPolynomial.map (MvPolynomial.map (Subring.inclusion (S.𝒜.R_le (D.j 5)))) (D.liftedFamilyLowerTerms t l) = familyLowerTerms TH t l := by
-  simp only [liftedFamilyLowerTerms, familyLowerTerms, map_sum, map_add, map_mul, map_pow, map_C, map_X, inclusion_coeffInChartRing, apply_ite, map_zero]
+  simp only [liftedFamilyLowerTerms, familyLowerTerms, RingHom.map_finsetSum, RingHom.map_add, map_mul, map_pow, map_C, map_X, inclusion_coeffInChartRing, apply_ite, map_zero]
 
 theorem map_map_inclusion_injective : Function.Injective (MvPolynomial.map (σ := Fin e)
     (MvPolynomial.map (σ := Fin (e + e)) (Subring.inclusion (S.𝒜.R_le (D.j 5))))) :=

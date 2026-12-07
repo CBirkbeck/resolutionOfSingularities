@@ -133,7 +133,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       (AddMonoidAlgebra.basis ℤ (Polynomial (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p))).repr
   · refine RingHom.faithfullyFlat_algebraMap_iff.mpr ?_
     have hm : (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorConstruction.rootEquation.{u} p r0).Monic := Polynomial.monic_X_pow_sub_C _ (by omega)
-    have hd : (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorConstruction.rootEquation.{u} p r0).natDegree = r0 := Polynomial.natDegree_X_pow_sub_C
+    have hd : (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorConstruction.rootEquation.{u} p r0).natDegree = r0 := Polynomial.natDegree_X_pow_sub_C _
     have : Nonempty (Fin (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorConstruction.rootEquation.{u} p r0).natDegree) := ⟨⟨0, by omega⟩⟩
     exact Module.FaithfullyFlat.of_linearEquiv _ (Fin (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorConstruction.rootEquation.{u} p r0).natDegree →₀ LaurentPolynomial (Polynomial (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p)))
       (AdjoinRoot.powerBasisAux' hm).repr

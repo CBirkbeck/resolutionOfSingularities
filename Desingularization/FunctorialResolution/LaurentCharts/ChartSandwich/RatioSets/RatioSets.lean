@@ -21,7 +21,14 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.ChartSandwic
     (RingHom.id L).restrict T₁ (integralClosure T L) (fun x hx => hT x hx)
   have h2 : IsIntegral (integralClosure T L) z :=
     IsIntegral.map_of_comp_eq f (RingHom.id L) (by ext x; rfl) hz
-  exact isIntegral_trans (R := T) (A := integralClosure T L) z h2
+  let C := integralClosure T L
+  letI aRC : Algebra T C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  letI aRL : Algebra T L := T.toAlgebra
+  letI : @IsScalarTower T C L aRC.toSMul aCL.toSMul aRL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq T C L T.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCL aRL (fun _ => rfl)
+  exact isIntegral_trans (R := T) (A := C) z h2
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.ChartSandwich.RatioSets.exists_mul_pow_mem_of_mem_adjoin_inv (S : Subalgebra R₀ L) {t : L} (ht : t ∈ S) (ht0 : t ≠ 0) {y : L}
     (hy : y ∈ Algebra.adjoin R₀ ((S : Set L) ∪ {t⁻¹})) : ∃ N : ℕ, y * t ^ N ∈ S := by

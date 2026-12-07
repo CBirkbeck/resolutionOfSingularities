@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisResidueExpansion
 import Desingularization.LogResolution.PurelyInseparableApproximation.UnitBallResidueRing
 import Desingularization.LogResolution.PurelyInseparableApproximation.PBasisDescentData
@@ -106,7 +107,7 @@ theorem isAlgebraic_residue_of_algebraicIndependent [Fact p.Prime] [CharP P p] (
       (fun h => absurd hI₁s h), MvPolynomial.coeff_monomial, if_pos rfl]
   have hFbne : Fb ≠ 0 := by
     intro h
-    rw [h, MvPolynomial.coeff_zero] at hcoef
+    rw [h, MvPolynomial.coeff_zero_apply] at hcoef
     have h3 : (0 : ResidueFractionField (Fin n ⊕ Fin n') E.Q) = residue T.toUltrametricSetting E (cK I₁) := congrArg Subtype.val hcoef
     have h4 := (residue_eq_zero_iff T.toUltrametricSetting E (hc1 I₁)).1 h3.symm
     have h5 : ‖(cK I₁ : P)‖ = 1 := hI₁

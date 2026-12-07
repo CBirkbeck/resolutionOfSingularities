@@ -33,7 +33,7 @@ lemma restrictSubfield_baseCoordinateInSubfield (hK : Y.Kj = U.K') {δ : U.AA �
   apply Subtype.ext
   rw [coe_restrictSubfield]
   show (δ ⟨Y.uj i, _⟩ : P) = Y.uj i + Y.ξ _
-  rw [apply_levelCoord_of_isInducedBy hK hδ₀ hi, levelCoord_eq_seriesEvaluation_X, ← map_add]
+  rw [apply_levelCoord_of_isInducedBy hK hδ₀ hi, levelCoord_eq_seriesEvaluation_X, ← RingHom.map_add]
   congr 1
   apply Subtype.ext
   show extendVars hj (δ₀ i) = extendVars hj (X i) + extendVars hj (δ₀ i - X i)

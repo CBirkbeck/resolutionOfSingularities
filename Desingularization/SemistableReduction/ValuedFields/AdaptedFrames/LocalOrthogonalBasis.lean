@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.ResidueFieldMonomials
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame
@@ -58,6 +59,5 @@ theorem isLocalOrthogonalBasis_of_isGaussOrthogonalBasis {p : ℕ} [Fact p.Prime
     simp only [← hz0, ← hc0] at he
     rw [mk_sum_monomial, ← map_pow, ← map_mul, mk_eq_iff, coe_sum_monomial] at he
     convert he using 2
-    push_cast; rfl
 
 end Desingularization.SemistableReduction.RegularModels.AnalyticFrame

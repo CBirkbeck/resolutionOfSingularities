@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.CurveGeneration
 open MvPolynomial
 
@@ -44,7 +45,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] (K' : Subfield P) {M
 
 lemma norm_le_of_le (hx : ∀ a, ‖x a‖ ≤ 1) (d : Fin M →₀ ℕ) : ‖∏ i ∈ d.support, x i ^ d i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx i)
 
 lemma evaluation_lt (hx : ∀ a, ‖x a‖ ≤ 1) (G : MvPolynomial (Fin M) K') (hG : ∀ β, ‖((coeff β G : K') : P)‖ < 1) :

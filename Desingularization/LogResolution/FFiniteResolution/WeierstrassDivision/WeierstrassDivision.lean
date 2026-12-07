@@ -20,7 +20,7 @@ lemma evalMonomial_add {k : ℕ} (y : Fin k → Ω) (n n' : Fin k →₀ ℕ) :
 lemma norm_evalMonomial_le_pow_degree {k : ℕ} (y : Fin k → Ω) {ρ : ℝ} (hρ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
     (n : Fin k →₀ ℕ) : ‖evalMonomial y n‖ ≤ ρ ^ Finsupp.degree n := by
   rw [evalMonomial, norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ => by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ => by positivity)
     (fun i _ => by rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hy i) _)
 
 lemma exists_norm_le_lt_one {k : ℕ} (y : Fin k → Ω) (hy : ∀ i, ‖y i‖ < 1) :

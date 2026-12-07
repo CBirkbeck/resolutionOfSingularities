@@ -92,6 +92,18 @@ theorem injective_of_trdeg_eq {k R T : Type u} [Field k] [CommRing R] [IsDomain 
   classical
   set S := f.range with hSdef
   let A := Subalgebra.algebraicClosure S T
+  letI : CommRing A := A.toCommRing
+  let aSA : Algebra S A := A.algebra
+  letI : Algebra S A := aSA
+  letI : SMul S A := aSA.toSMul
+  let aKS : Algebra k S := S.algebra
+  let aKA : Algebra k A := (A.restrictScalars k).algebra
+  letI : Algebra k A := aKA
+  letI : @IsScalarTower k S A aKS.toSMul aSA.toSMul aKA.toSMul :=
+    @IsScalarTower.of_algebraMap_eq k S A inferInstance S.toCommSemiring A.toSemiring
+      aKS aSA aKA (fun _ => rfl)
+  let aAT : Algebra A T := A.toAlgebra
+  letI : Algebra A T := aAT
   haveI : FaithfulSMul k S := (faithfulSMul_iff_algebraMap_injective k S).2 (algebraMap k S).injective
   haveI : FaithfulSMul S A := by
     rw [faithfulSMul_iff_algebraMap_injective]
@@ -100,7 +112,9 @@ theorem injective_of_trdeg_eq {k R T : Type u} [Field k] [CommRing R] [IsDomain 
   have h1 := trdeg_add_eq (R := k) (S := S) (A := A)
   rw [trdeg_eq_zero (R := S) (A := A), add_zero] at h1
   let F' : ι → A := fun i => ⟨F i, halg i⟩
-  let valk : A →ₐ[k] T := A.val.restrictScalars k
+  let valk : A →ₐ[k] T :=
+    { toRingHom := A.val.toRingHom
+      commutes' := fun _ => rfl }
   have hF' : AlgebraicIndependent k F' := by
     apply AlgebraicIndependent.of_comp valk
     exact hF

@@ -80,7 +80,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.Ho
     intro j
     have h1 : ((x - x'' : R) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) = (x : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) - ∑ i ∈ F, _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.HomogeneousComponents.component (x : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) i := by
       rw [← hx'']; rfl
-    rw [h1, coeff_sub, Finsupp.sub_apply, coeff_sum, Finsupp.finset_sum_apply]
+    rw [h1, coeff_sub, Finsupp.sub_apply, coeff_sum, Finsupp.finsetSum_apply]
     simp only [_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.HomogeneousComponents.component, coeff_single, Finsupp.single_apply]
     rw [Finset.sum_ite_eq']
     split_ifs <;> simp

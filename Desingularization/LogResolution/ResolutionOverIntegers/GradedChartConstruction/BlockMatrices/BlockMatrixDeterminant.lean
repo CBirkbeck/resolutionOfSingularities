@@ -13,13 +13,13 @@ theorem isUnit_det_of_rows_single_of_block_scalar {ι R : Type*} [Fintype ι] [D
     rw [h1 i hi j, if_neg]; rintro rfl; exact hi hj)]
   have e1 : toSquareBlockProp M p = x • (1 : Matrix _ _ R) := by
     ext i j
-    rw [toSquareBlockProp_def, of_apply, h2 i j i.2 j.2, Matrix.smul_apply, one_apply]
+    rw [toSquareBlockProp_def, of_apply, h2 i j i.2 j.2, Matrix.smul_apply, Matrix.one_apply]
     by_cases h : i = j
     · subst h; simp
     · rw [if_neg (fun e => h (Subtype.ext e)), if_neg h, smul_zero]
   have e2 : toSquareBlockProp M (fun i => ¬ p i) = 1 := by
     ext i j
-    rw [toSquareBlockProp_def, of_apply, h1 i i.2 j, one_apply]
+    rw [toSquareBlockProp_def, of_apply, h1 i i.2 j, Matrix.one_apply]
     by_cases h : i = j
     · subst h; simp
     · rw [if_neg (fun e => h (Subtype.ext e.symm)), if_neg h]

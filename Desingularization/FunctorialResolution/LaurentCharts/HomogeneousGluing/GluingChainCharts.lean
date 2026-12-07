@@ -54,7 +54,7 @@ structure _root_.Desingularization.FunctorialResolution.LaurentCharts.Homogeneou
   span_generators_eq : ∀ i i', Submodule.span (Algebra.adjoin A ((C.chartAlgebra i : Set L) ∪ C.chartAlgebra i')) (Set.range (C.centerGenerator i)) =
     Submodule.span (Algebra.adjoin A ((C.chartAlgebra i : Set L) ∪ C.chartAlgebra i')) (Set.range (C.centerGenerator i'))
 
-def _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousGluing.chartWithBase (C : _root_.Desingularization.FunctorialResolution.FiberPointConstruction.ChainData A L) (Rt : Set L) (j : Fin C.chartCount) : Subalgebra A L := Algebra.adjoin A (Rt ∪ (C.chartAlgebra j : Set L))
+noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousGluing.chartWithBase (C : _root_.Desingularization.FunctorialResolution.FiberPointConstruction.ChainData A L) (Rt : Set L) (j : Fin C.chartCount) : Subalgebra A L := Algebra.adjoin A (Rt ∪ (C.chartAlgebra j : Set L))
 
 def _root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousGluing.gluedModule (C : _root_.Desingularization.FunctorialResolution.FiberPointConstruction.ChainData A L) (Rt : Set L) : Set L :=
   {y | y ∈ Rt ∧ ∀ i, y ∈ Submodule.span (_root_.Desingularization.FunctorialResolution.LaurentCharts.HomogeneousGluing.chartWithBase C Rt i) (Set.range (C.centerGenerator i))}

@@ -51,12 +51,13 @@ theorem exists_isResidueMap_residueMapsCompatible {ResField : Type u} [Field Res
         algebraMap g.vE.integer ξ (⟨algebraMap kk g.Eb c, g.valuation_algebraMap_le_one c⟩ : g.vE.integer) :=
       Subtype.ext (L.compat c)
     rw [h1, ρ.commutes]; rfl)
+  have hρadd (a b : ξ) : ρ (a + b) = ρ a + ρ b := ρ.toRingHom.map_add a b
   let ρs : L.comapSubalgebra ξ →ₐ[kk] LT.formField :=
     { toFun := f
       map_one' := inj (by rw [hf, map_one, map_one, map_one])
       map_mul' := fun x y => inj (by rw [hf, map_mul, map_mul, map_mul, hf, hf])
       map_zero' := inj (by rw [hf, map_zero, map_zero, map_zero])
-      map_add' := fun x y => inj (by rw [hf, map_add, map_add, map_add, hf, hf])
+      map_add' := fun x y => inj (by simp only [hf, RingHom.map_add, hρadd])
       commutes' := hcomm }
   refine ⟨ρs, ⟨fun z => ?_, fun x => ?_⟩, hf⟩
   · obtain ⟨y, hy⟩ := (hmat.2.2 (LT.incl z)).1 ⟨z, rfl⟩

@@ -116,7 +116,7 @@ private theorem excellentInt_isField_tensor (O : Type u) [CommRing O] [IsDomain 
     exact AdicCompletion.maximalIdeal_eq_map
   have hinj : Function.Injective (algebraMap O Oc) := AdicCompletion.of_injective (maximalIdeal O) O
   have hpow : ∀ I : Ideal Oc, I ≠ ⊥ → ∃ n : ℕ, I = maximalIdeal Oc ^ n :=
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (R := Oc)).out 4 6).1
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (R := Oc)).out 5 7).1
       (show (maximalIdeal Oc).IsPrincipal from ⟨⟨_, hm⟩⟩)
   let _ := Algebra.TensorProduct.rightAlgebra (R := O) (A := (⊥ : Ideal O).ResidueField) (B := Oc)
   let M : Submonoid Oc := Algebra.algebraMapSubmonoid Oc (nonZeroDivisors O)
@@ -563,8 +563,7 @@ private theorem excellentInt_exists_jacobian_minor {R0 : Type*} [CommRing R0] {n
   have h3 := (hκ _).mpr hdet
   rw [RingHom.map_det] at h3
   convert h3 using 2
-  · rfl
-  · ext i j; rfl
+  ext i j; rfl
 
 private theorem excellentInt_toCotangent_sum {R : Type*} [CommRing R] [IsLocalRing R] {h : ℕ}
     (a : Fin h → R) (x : Fin h → R) (hx : ∀ j, x j ∈ maximalIdeal R)
@@ -1352,8 +1351,7 @@ theorem excellentInt_regular_near_of_mem (B : Type u) [CommRing B] [Algebra.Fini
     have hΔ : (Matrix.of fun k j => MvPolynomial.pderiv (ρ k) (g j)).det ∉ q.comap ψ := by
       refine hminor _ ?_
       convert hρ using 2
-      · rfl
-      · ext i j; rfl
+      ext i j; rfl
     refine tail g (fun k x => (MvPolynomial.pderiv (ρ k) x) ^ p) hgI hspan
       (fun Z _ hpZ => ⟨(hrowsD (m2 := 0) ρ Z hpZ).1, fun k e hg => (hrowsD ρ Z hpZ).2 k g e hg⟩) ?_
     intro h1
@@ -1497,8 +1495,7 @@ theorem excellentInt_regular_near_of_mem (B : Type u) [CommRing B] [Algebra.Fini
         q.comap ψ := by
       refine hminor _ ?_
       convert hρ using 2
-      · rfl
-      · ext i j; rfl
+      ext i j; rfl
 
     obtain ⟨⟨y0, ⟨s1, hs1⟩⟩, hy0⟩ := IsLocalization.mk'_surjective (q.comap ψ).primeCompl y
     have hs1P : algebraMap _ (Localization.AtPrime (q.comap ψ)) s1 * y =

@@ -108,7 +108,7 @@ theorem setOf_mem_nonU_eq_spanIn_not_isU (hB : SubalgebraSpectrumProperties k) {
       rw [e] at hm
       exact hm
   · intro x hx
-    refine ⟨spanIn_subset_of_subset (fun a ha => hAR ha.1) hx, fun hRξ => ?_⟩
+    refine ⟨spanIn_subset_of_subset (fun a (ha : a ∈ {a : K | a ∈ A ∧ ¬ Desingularization.LogRegularModels.IsUnitIn ξ a}) => hAR ha.1) hx, fun hRξ => ?_⟩
     rw [← hB.nonU_add hlocξ]
     exact spanIn_subset_spanIn_of_le hRξ (hPξ.trans (subset_spanIn _ _)) hx
 

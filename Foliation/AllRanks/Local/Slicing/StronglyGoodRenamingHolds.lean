@@ -79,7 +79,7 @@ theorem kummerRootChangeHasEssEtaleCover : KummerRootChangeHasEssEtaleCover.{u} 
     (Subalgebra.inclusion (normalizationIn_mono K (localizationAt A q) hF23)).toRingHom.toAlgebra
   haveI : Algebra.IsIntegral (normalizationIn K (localizationAt A q) F2) (normalizationIn K (localizationAt A q) K3) := isIntegral_normalizationIn_of_le K (localizationAt A q) hOK hF23
   have hMmax : (M3.comap (Subalgebra.inclusion (normalizationIn_mono K (localizationAt A q) hF23))).IsMaximal :=
-    Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := normalizationIn K (localizationAt A q) F2) M3
+    Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := normalizationIn K (localizationAt A q) F2) M3
 
   obtain ⟨hregP, -⟩ := hW'.2.2.2 _ hM'
   have hM3p : M3.IsPrime := hM3.isPrime

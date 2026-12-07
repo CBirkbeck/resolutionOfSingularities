@@ -11,7 +11,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 variable (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
-noncomputable def jacobianMatrix : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Matrix.of fun m l => pderiv P l (β m)
+noncomputable def jacobianMatrix : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := Matrix.of fun m l => MvPowerSeries.pderiv (R := P) l (β m)
 
 lemma det_jacobianMatrix : (jacobianMatrix β).det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β := by
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian jacobianMatrix
@@ -81,7 +81,7 @@ theorem eq_taylorMap_of_isTaylorExpansionInCoords (hJ : Desingularization.Nonarc
     rw [hK, hJ0, coeff_zero_eq_constantCoeff_apply (T (X l)), hT.1, coeff_zero_eq_constantCoeff_apply,
       constantCoeff_X]
   · intro l; rw [hT.1, hT'.1]
-  · have : (Matrix.of fun m l => constantCoeff (taylorMap hJ (pderiv P l (β m)))) = jacobianMatrix β := by
+  · have : (Matrix.of fun m l => constantCoeff (taylorMap hJ (MvPowerSeries.pderiv (R := P) l (β m)))) = jacobianMatrix β := by
       ext m l; rw [Matrix.of_apply, hT'.1]; rfl
     rw [this, det_jacobianMatrix]; exact Desingularization.NilpotentDerivations.OrderIdeals.isUnit_of_hasConstantNorm hJ
 
@@ -90,7 +90,7 @@ noncomputable abbrev boundedSubring (j : ℕ) (P : Type u) [NormedField P] [IsUl
 
 lemma norm_taylorCoeff_le_one (J I : Fin j →₀ ℕ) : ‖(Desingularization.NilpotentDerivations.OrderIdeals.prodChoose J I : P)‖ ≤ 1 := by
   rw [Desingularization.NilpotentDerivations.OrderIdeals.prodChoose, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ => IsUltrametricDist.norm_natCast_le_one _ _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => IsUltrametricDist.norm_natCast_le_one _ _
 
 lemma coeffIn_boundedSubring_taylorCoeffs {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NilpotentDerivations.OrderIdeals.CoeffsMem (boundedSubring j P) (Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried f) := fun I => by
   show Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs _

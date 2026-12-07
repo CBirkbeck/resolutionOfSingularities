@@ -42,7 +42,8 @@ theorem exists_refine_chartOfAffine_away (C : StrictLogChart p n S) {A : Type u}
         ι1 (algebraMap A A1 r * IsLocalization.Away.invSelf f ^ k) =
         Ideal.Quotient.mk _ (s - algebraMap _ _ s0) + (Ideal.Quotient.mk _ (algebraMap _ _ s0) -
           ι1 (algebraMap A A1 r * IsLocalization.Away.invSelf f ^ k)) := by
-      rw [map_sub]; ring
+      rw [(Ideal.Quotient.mk (Ideal.span {(FrobeniusIdealRefinement.refine hp hCN C h).definingEquation p})).map_sub]
+      ring
     rw [hsplit]
     refine Ideal.add_mem _ ((mk_mem_span_mk_pow_iff _ _ _ m).2 h1) ?_
     have hU : IsUnit ((Ideal.Quotient.mk (Ideal.span {(FrobeniusIdealRefinement.refine hp hCN C h).definingEquation p}) (refinementMap C h h)) ^ k) :=

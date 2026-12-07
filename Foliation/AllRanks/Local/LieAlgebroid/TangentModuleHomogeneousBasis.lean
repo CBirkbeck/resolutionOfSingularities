@@ -91,7 +91,7 @@ theorem exists_isHomogeneousBasis_of_frame_of_isFreeStronglyGoodAt [CharZero k] 
     simp only [Submodule.coe_sum, Submodule.coe_smul] at h1
     rw [Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, ← restrictToLocalRing_apply Y hY.2.1 ⟨z, hz⟩]
     change ((V : Derivation k D.boundaryNormalization D.boundaryNormalization) ⟨z, hz⟩ : E) = _
-    rw [← h1, Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, AddSubmonoidClass.coe_finset_sum]
+    rw [← h1, Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [MulMemClass.coe_mul, hbv]
 
@@ -102,7 +102,7 @@ theorem exists_isHomogeneousBasis_of_frame_of_isFreeStronglyGoodAt [CharZero k] 
       refine Derivation.ext fun z => Subtype.ext ?_
       rw [Submodule.coe_sum]
       simp only [Submodule.coe_smul]
-      rw [Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, AddSubmonoidClass.coe_finset_sum, Submodule.coe_zero, Derivation.zero_apply, Subalgebra.coe_zero]
+      rw [Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, AddSubmonoidClass.coe_finsetSum, Submodule.coe_zero, Derivation.zero_apply, Subalgebra.coe_zero]
       have h1 := congrArg (fun θ : Derivation k E E => θ (z : E)) h0
       simp only [Foliation.AllRanks.Local.LieAlgebroid.finset_sum_smul_derivation_apply, Derivation.zero_apply] at h1
       rw [← h1]

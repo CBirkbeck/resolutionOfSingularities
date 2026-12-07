@@ -174,7 +174,7 @@ theorem ringHom_eq_of_close_of_eq_on_logCoordinates : ∀ (p : ℕ) [Fact p.Prim
     by_cases h0 : a = 0
     · subst h0; rw [laurentMonomial_zero]; exact R.one_mem
     · exact hSR (Or.inl ⟨a, ha, h0, rfl⟩)
-  obtain ⟨G, hG⟩ := C.fg
+  obtain ⟨G, hG, -⟩ := C.fg.exists_minimal_closure_eq
   let μ : ℝ≥0 := (G.filter (· ≠ 0)).sup (fun a => normOfMemOrZero Vp φ₁ (laurentMonomial C.e a)) ⊔
     Finset.univ.sup (fun i => normOfMemOrZero Vp φ₁ (C.y i))
   have hlt : ∀ g ∈ S, normOfMemOrZero Vp φ₁ g < 1 := fun g hg => by

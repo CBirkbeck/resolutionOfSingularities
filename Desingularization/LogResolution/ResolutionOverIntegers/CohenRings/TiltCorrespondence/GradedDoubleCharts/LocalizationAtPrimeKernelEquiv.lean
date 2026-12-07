@@ -209,7 +209,7 @@ theorem decompose_map_eq_weightedHomogeneousComponent {σ R D ι κ' : Type*} [C
     simp only [Finset.coe_insert, Set.Finite.coe_toFinset]
     exact Set.mem_insert_of_mem _ hd
   conv_lhs => rw [hsum, map_sum, DirectSum.decompose_sum]
-  rw [DFinsupp.finset_sum_apply, AddSubmonoidClass.coe_finset_sum, Finset.sum_eq_single l]
+  rw [DFinsupp.finsetSum_apply, AddSubmonoidClass.coe_finsetSum, Finset.sum_eq_single l]
   · exact DirectSum.decompose_of_mem_same 𝒟 (hθ _ _ (weightedHomogeneousComponent_isWeightedHomogeneous l y))
   · intro d _ hd
     exact DirectSum.decompose_of_mem_ne 𝒟 (hθ _ _ (weightedHomogeneousComponent_isWeightedHomogeneous d y)) hd

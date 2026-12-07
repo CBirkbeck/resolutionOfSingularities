@@ -68,7 +68,7 @@ theorem boundedToAmbient_mem_adjoin_variableImage (F : MvPowerSeries σ K) (hF :
     have hx' := polynomialSubalgebra_le_boundedSeries hWeightedBoundProperties η hR hx
     have hy' := polynomialSubalgebra_le_boundedSeries hWeightedBoundProperties η hR hy
     have : (⟨x + y, h⟩ : boundedSeries hWeightedBoundProperties η hR σ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ := rfl
-    rw [this, map_add]
+    rw [this, RingHom.map_add]
     exact add_mem (ihx hx') (ihy hy')
   | mul x y hx hy ihx ihy =>
     have hx' := polynomialSubalgebra_le_boundedSeries hWeightedBoundProperties η hR hx

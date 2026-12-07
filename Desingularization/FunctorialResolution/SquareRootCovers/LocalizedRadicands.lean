@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GradedLaurentCharts.IteratedInversionData
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
 import Desingularization.FunctorialResolution.LaurentCharts.Definitions
@@ -57,7 +58,7 @@ attribute [local instance] _root_.Desingularization.FunctorialResolution.SquareR
 theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.isFractionRing_localization (O : Subalgebra k K) (𝔭 : Ideal O) [𝔭.IsPrime] (hF : _root_.Desingularization.FunctorialResolution.LaurentCharts.GradedCharts.IsFractionSubalgebra O) :
     IsFractionRing (Localization.AtPrime 𝔭) K := by
   have hinj : Function.Injective (_root_.Desingularization.FunctorialResolution.SquareRootCovers.localizationToFractionField O 𝔭) := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro z hz
     obtain ⟨⟨a, s⟩, hz'⟩ := IsLocalization.mk'_surjective 𝔭.primeCompl z
     change IsLocalization.mk' _ a s = z at hz'
@@ -152,7 +153,7 @@ theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.chartLoca
 
 theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.chartLocalizationToFractionRing_injective {O : Subalgebra k K} {l : Fin r → K} (P : Ideal (_root_.Desingularization.FunctorialResolution.LaurentCharts.normalizedLaurentChart O l)) [P.IsPrime] :
     Function.Injective (_root_.Desingularization.FunctorialResolution.SquareRootCovers.chartLocalizationToFractionRing P) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨⟨y, t⟩, hz'⟩ := IsLocalization.mk'_surjective P.primeCompl z
   change IsLocalization.mk' _ y t = z at hz'

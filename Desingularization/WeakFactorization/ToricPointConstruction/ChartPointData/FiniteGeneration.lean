@@ -31,7 +31,7 @@ theorem closure_generatorSet_fg : (AddSubmonoid.closure D.generatorSet).FG := by
     intro m
     rw [hslice]
     rfl
-  obtain ⟨S0, hS0⟩ := weightZeroMonoid_fg J D.chart.weightHom
+  obtain ⟨S0, hS0, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq (weightZeroMonoid_fg J D.chart.weightHom)
   choose T hT using fun l => exists_finite_basis_of_weight_slice J D.chart.weightHom l
   let F : Finset (Fin D.chart.dim → ℤ) := D.levels.biUnion fun l => (T l).image fun t => t - D.generator l
   have hF : ∀ l ∈ D.levels, ∀ t ∈ T l, t - D.generator l ∈ F := fun l hl t ht =>
@@ -41,7 +41,9 @@ theorem closure_generatorSet_fg : (AddSubmonoid.closure D.generatorSet).FG := by
     apply AddSubmonoid.closure_mono
     intro y hy
     exact Finset.mem_coe.2 (Finset.mem_union_left _ (Finset.mem_coe.1 hy))
-  refine ⟨S0 ∪ F, le_antisymm ?_ ?_⟩
+  let G := S0 ∪ F
+  refine (AddSubmonoid.fg_iff _).2 ⟨(G : Set (Fin D.chart.dim → ℤ)), le_antisymm ?_ ?_, G.finite_toSet⟩ <;>
+    dsimp only [G]
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with hx | hx
@@ -108,12 +110,14 @@ theorem exists_face_decomposition (H : D.Hypotheses) (B : Finset (Fin D.chart.di
 
 theorem localizedMonoid_fg (H : D.Hypotheses) : D.localizedMonoid.FG := by
   classical
-  obtain ⟨B, hB⟩ := generatedMonoid_fg H
+  obtain ⟨B, hB, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq (generatedMonoid_fg H)
   have hBG : ∀ c ∈ B, c ∈ D.generatedMonoid := by
     intro c hc
     rw [← hB]
     exact AddSubmonoid.subset_closure (Finset.mem_coe.2 hc)
-  refine ⟨B ∪ (B.filter (· ∈ D.unitExponents)).image Neg.neg, le_antisymm ?_ ?_⟩
+  let G := B ∪ (B.filter (· ∈ D.unitExponents)).image Neg.neg
+  refine (AddSubmonoid.fg_iff _).2 ⟨(G : Set (Fin D.chart.dim → ℤ)), le_antisymm ?_ ?_, G.finite_toSet⟩ <;>
+    dsimp only [G]
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with hx | hx
@@ -140,8 +144,10 @@ theorem localizedMonoid_fg (H : D.Hypotheses) : D.localizedMonoid.FG := by
 
 theorem reducedMonoid_fg (H : D.Hypotheses) : D.reducedMonoid.FG := by
   classical
-  obtain ⟨S, hS⟩ := localizedMonoid_fg H
-  refine ⟨S.image D.projection, le_antisymm ?_ ?_⟩
+  obtain ⟨S, hS, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq (localizedMonoid_fg H)
+  let G := S.image D.projection
+  refine (AddSubmonoid.fg_iff _).2 ⟨(G : Set (Fin D.chart.dim → ℤ)), le_antisymm ?_ ?_, G.finite_toSet⟩ <;>
+    dsimp only [G]
   · rw [AddSubmonoid.closure_le]
     intro y hy
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hy)

@@ -75,7 +75,6 @@ theorem isNormal_localization_of_etale {P E : Type u} [CommRing P] [CommRing E] 
         algebraMap D (D ⊗[P] K) d = (TensorProduct.toIntegralClosure P D K y : D ⊗[P] K) := by
       intro y
       induction y with
-      | zero => exact ⟨0, by simp⟩
       | add a b ha hb =>
         obtain ⟨a', ha'⟩ := ha
         obtain ⟨b', hb'⟩ := hb

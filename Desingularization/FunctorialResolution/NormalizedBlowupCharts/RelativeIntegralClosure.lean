@@ -42,7 +42,14 @@ lemma mem_relIntegralClosure_of_isIntegral {D : Subalgebra A K} {R' : Type*} [Co
     (hE : (E : Set K) ⊆ relIntegralClosure D) {x : K} (hx : IsIntegral E x) : x ∈ relIntegralClosure D := by
   rw [mem_relIntegralClosure]
   have h' : IsIntegral (integralClosure D K) x := isIntegral_of_subset (F := integralClosure D K) hE hx
-  exact isIntegral_trans x h'
+  let C := integralClosure D K
+  letI aRC : Algebra D C := C.algebra
+  letI aCG : Algebra C K := C.toAlgebra
+  letI aRG : Algebra D K := D.toAlgebra
+  letI : @IsScalarTower D C K aRC.toSMul aCG.toSMul aRG.toSMul :=
+    @IsScalarTower.of_algebraMap_eq D C K D.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCG aRG (fun _ => rfl)
+  exact isIntegral_trans (A := C) x h'
 
 def awaySubalgebra (R₀ : Subalgebra A K) {d : K} (hd : d ∈ R₀) : Subalgebra A K where
   carrier := {y | ∃ n : ℕ, d ^ n * y ∈ R₀}

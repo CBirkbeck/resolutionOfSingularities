@@ -61,7 +61,7 @@ theorem _root_.Desingularization.FunctorialResolution.FiberPointConstruction.Nor
           ← IsScalarTower.algebraMap_apply B QB.bigradedAlgebra ChB]
       | add x y hx hy ihx ihy =>
         have e1 : (⟨x + y, Subalgebra.add_mem _ hx hy⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-        rw [e1, map_add, map_add, map_add, map_add, ihx, ihy]
+        rw [e1, RingHom.map_add, RingHom.map_add, RingHom.map_add, RingHom.map_add, ihx, ihy]
       | mul x y hx hy ihx ihy =>
         have e1 : (⟨x * y, Subalgebra.mul_mem _ hx hy⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
         rw [e1, map_mul, map_mul, map_mul, map_mul, ihx, ihy]

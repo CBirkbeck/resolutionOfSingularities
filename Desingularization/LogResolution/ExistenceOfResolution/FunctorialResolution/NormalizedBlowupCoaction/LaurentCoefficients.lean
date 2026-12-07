@@ -18,7 +18,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupCoaction.coeff_toLaurent_natCast {R : Type u} [CommRing R] (f : R[X]) (n : ℕ) :
     (toLaurent f).coeff (n : ℤ) = f.coeff n := by
   rw [LaurentPolynomial.coeff_toLaurent]
-  exact Finsupp.mapDomain_apply Nat.castEmbedding.injective _ n
+  exact Finsupp.mapDomain_apply_of_injective Nat.castEmbedding.injective _ n
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupCoaction.coeff_toLaurent_neg {R : Type u} [CommRing R] (f : R[X]) (m : ℤ) (hm : m < 0) :
     (toLaurent f).coeff m = 0 := by

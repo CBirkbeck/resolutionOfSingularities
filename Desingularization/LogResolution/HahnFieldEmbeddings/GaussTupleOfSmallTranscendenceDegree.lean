@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.HahnFieldEmbeddings.LargeHahnField
 import Desingularization.LogResolution.HahnFieldEmbeddings.SystemOfFamilies
 import Desingularization.HahnEmbedding.FixingPairSubgroup

@@ -56,8 +56,8 @@ lemma decompose_bigO [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (g : G.O)
   obtain ⟨a, ha, hdec⟩ := decompose_eq (p := p) (hasBoundedCoeffs_of_isBigO G g)
   refine ⟨fun I => ⟨a I, mem_bigO G (ha I).1⟩, fun I => (ha I).2, ?_⟩
   apply Subtype.ext
-  simp only [ringVariable, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
-      SubmonoidClass.coe_finset_prod, G.u_eq]
+  simp only [ringVariable, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finsetProd, G.u_eq]
   exact hdec
 
 lemma eq_at_basepoint {R : Type*} [CommRing R] (φ₁ φ₂ : G.O →+* R) (h : ∀ m, φ₁ (G.u m) = φ₂ (G.u m))
@@ -112,7 +112,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 
 lemma basepoint_hasIntegralCoeffs (I : Fin j → Fin p) : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral (ringVariable G I : series j P) := by
   classical
-  simp only [ringVariable, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, G.u_eq]
+  simp only [ringVariable, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, G.u_eq]
   induction (Finset.univ : Finset (Fin j)) using Finset.induction_on with
   | empty => rw [Finset.prod_empty]; exact hasIntegralCoeffs_one
   | insert m s hm ih => rw [Finset.prod_insert hm]; exact hasIntegralCoeffs_mul (hasIntegralCoeffs_pow (hasIntegralCoeffs_X m) _) ih

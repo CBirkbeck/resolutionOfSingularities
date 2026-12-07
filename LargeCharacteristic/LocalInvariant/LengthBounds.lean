@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Foundations.FiniteAlgebraRank
 
 noncomputable section
@@ -806,7 +807,7 @@ theorem lengthBounds_count_tendsto :
   have hdeg : (ascPochhammer ℝ n).degree = ((X : ℝ[X]) ^ n).degree := by
     rw [degree_X_pow, Polynomial.degree_eq_natDegree (monic_ascPochhammer ℝ n).ne_zero,
       ascPochhammer_natDegree]
-  have h1 := (Polynomial.div_tendsto_atTop_leadingCoeff_div_of_degree_eq _ _ hdeg).comp
+  have h1 := (Polynomial.div_tendsto_atTop_leadingCoeff_div_of_degree_eq hdeg).comp
     tendsto_natCast_atTop_atTop
   rw [(monic_ascPochhammer ℝ n).leadingCoeff, leadingCoeff_X_pow, div_one] at h1
   have h2 := h1.div_const (n.factorial : ℝ)

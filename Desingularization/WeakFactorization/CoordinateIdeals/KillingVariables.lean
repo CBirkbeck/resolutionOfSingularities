@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.WeakFactorization.CoordinateIdeals
 universe u
@@ -36,10 +37,10 @@ lemma coeff_killVariables_of {W : Finset (Fin n)} {β : Fin n →₀ ℕ} (h : �
   refine MvPolynomial.induction_on' f (fun γ c => ?_) (fun p q hp hq => ?_)
   · by_cases hγ : ∀ i ∉ W, γ i = 0
     · rw [killVariables_monomial_of hγ]
-    · rw [killVariables_monomial_of_not hγ, coeff_zero, coeff_monomial, if_neg]
+    · rw [killVariables_monomial_of_not hγ, MvPolynomial.coeff_zero_apply, coeff_monomial, if_neg]
       rintro rfl
       exact hγ h
-  · rw [map_add, coeff_add, coeff_add, hp, hq]
+  · rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq]
 
 lemma coeff_killVariables_of_not {W : Finset (Fin n)} {β : Fin n →₀ ℕ} (h : ¬ ∀ i ∉ W, β i = 0)
     (f : MvPolynomial (Fin n) R) : coeff β (killVariables W f) = 0 := by
@@ -48,8 +49,8 @@ lemma coeff_killVariables_of_not {W : Finset (Fin n)} {β : Fin n →₀ ℕ} (h
     · rw [killVariables_monomial_of hγ, coeff_monomial, if_neg]
       rintro rfl
       exact h hγ
-    · rw [killVariables_monomial_of_not hγ, coeff_zero]
-  · rw [map_add, coeff_add, hp, hq, add_zero]
+    · rw [killVariables_monomial_of_not hγ, MvPolynomial.coeff_zero_apply]
+  · rw [map_add, MvPolynomial.coeff_add_apply, hp, hq, add_zero]
 
 end
 
@@ -189,11 +190,11 @@ theorem fiber_coordinate_ideal {R B : Type u} [CommRing R] [CommRing B] [Algebra
     constructor
     · intro h β hβ
       have := congrArg (coeff β) h
-      rw [coeff_zero, coeff_map, coeff_killVariables_of hβ] at this
+      rw [MvPolynomial.coeff_zero_apply, coeff_map, coeff_killVariables_of hβ] at this
       exact Ideal.Quotient.eq_zero_iff_mem.1 this
     · intro h
       ext β
-      rw [coeff_zero, coeff_map]
+      rw [MvPolynomial.coeff_zero_apply, coeff_map]
       by_cases hβ : ∀ i ∉ W, β i = 0
       · rw [coeff_killVariables_of hβ]
         exact Ideal.Quotient.eq_zero_iff_mem.2 (h β hβ)

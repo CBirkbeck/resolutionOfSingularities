@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExceptionalGenerator
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
@@ -91,7 +92,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.mul_ch
     have : Q.generator (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.mem_piece_zero_of_mem hQ (hsub (add_mem hx hy))) = Q.generator (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.mem_piece_zero_of_mem hQ (hsub hx)) + Q.generator (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.mem_piece_zero_of_mem hQ (hsub hy)) := by
       apply Subtype.ext
       simp only [Subalgebra.coe_add, _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.coe_reesMonomial, single_add]
-    rw [this, map_add, add_mul]
+    rw [this, RingHom.map_add, add_mul]
     exact add_mem ihx ihy
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.map_ideal_le_span_chartGenerator (hQ : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.IsIntegralClosureReesData Q 𝔈 IS) :
@@ -154,7 +155,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.chartG
       ← single_add, heq, single_zero]
   have hR : algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₂) ^ (N + 1) + ∑ i ∈ Finset.range (N + 1),
       algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.mem_piece_zero_of_mem hQ (hck i))) * algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₂) ^ (N - i) = 0 := by
-    simpa only [map_add, map_sum, map_mul, map_pow, map_zero] using congrArg (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂)) hSS
+    simpa only [RingHom.map_add, RingHom.map_finsetSum, map_mul, map_pow, map_zero] using congrArg (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂)) hSS
   have hεδ : algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₂) *
       (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₁) * IsLocalization.Away.invSelf (Q.generator h₁ * Q.generator h₂)) = 1 := by
     rw [← hw, map_mul]; ring

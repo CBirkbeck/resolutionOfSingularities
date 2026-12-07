@@ -291,9 +291,9 @@ theorem exists_zariskiChart_logLift_of_embedding (Λ : Type u) [CommRing Λ] (K 
     apply isUnit_of_isUnit_mk_of_le_jacobson (completionIdeal_le_jacobson_bot C2)
     rw [Ideal.Quotient.eq.2 h2']
     exact hh2U.map _
-  have hspanE : Ideal.span {algebraMap (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa' : K'))
-      (algebraMap c'.A (adjoinInv c'.A f) (∏ l, c'.xA l ^ c'.C.α l))} =
-      Ideal.span {∏ l, algebraMap (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa' : K')) (yA l) ^ C2.α l} := by
+  have hspanE : Ideal.span {(algebraMap (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa' : K'))
+      (algebraMap c'.A (adjoinInv c'.A f) (∏ l, c'.xA l ^ c'.C.α l)))} =
+      Ideal.span {(∏ l, algebraMap (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa' : K')) (yA l) ^ C2.α l)} := by
     rw [hX2', map_prod]; simp only [map_pow, hC2α]
   let c'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F'.X F'.π) U' :=
     { n := c'.n

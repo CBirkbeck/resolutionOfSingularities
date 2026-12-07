@@ -135,7 +135,7 @@ theorem scaledFrameAnchor_eq_and_B_eq_nablaMatrix (TS : Statement.TerminalSettin
     rw [derivation_finset_sum_apply]
     push_cast
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul]
+    change (c a : Ω) * TS.anchor a (h : Ω) = _
     congr 1
     exact hexta a h
   intro l q

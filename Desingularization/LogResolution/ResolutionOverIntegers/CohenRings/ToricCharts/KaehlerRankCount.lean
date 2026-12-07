@@ -191,7 +191,6 @@ theorem finrank_residueField_kaehler_eq_rank_add (T : ToricFPair p Q c S) (E : T
       refine Subtype.ext (Prod.ext (LinearMap.ext fun v => ?_) rfl)
       show l v = 0
       induction v with
-      | zero => exact map_zero l
       | add u v hu hv => rw [map_add, hu, hv, add_zero]
       | tmul a ω =>
         have hω : ω ∈ Submodule.span E (Set.range (D ℤ E)) := by rw [span_range_derivation]; trivial

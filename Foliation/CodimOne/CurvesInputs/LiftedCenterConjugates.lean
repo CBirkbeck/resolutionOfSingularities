@@ -237,7 +237,9 @@ theorem mem_liftFieldAlgClosure_and_residueEval_mem_conjugates_of_aeval_minpoly_
   refine ⟨hvF, ?_, up_ev_of_mem_liftFieldAlgClosure_of_coefficientFieldLifts_of_isStdRg h1 hS hvF⟩
   have he := Foliation.Curves.LocalToGlobal.StrictHenselianSetting.residueEval_aeval_map_lowerTowerResidueEvalInvHom_of_isStandardRings hS h1 _ (minpoly (S.lowerTowerField p.1.val) (c.center p)) hvF
   rw [← Foliation.Curves.LocalToGlobal.StrictHenselianSetting.liftedCenterMinpoly, hg, ev_zero_of_isStdRg' hS] at he
-  exact (Polynomial.mem_rootSet).2 ⟨minpoly.ne_zero (Foliation.Curves.LocalToGlobal.StrictHenselianSetting.isIntegral_center_of_isTowerChart_of_isStandardRings hS hc p), he.symm⟩
+  letI : Algebra (S.lowerTowerField p.1.val) Ω := (S.lowerTowerField p.1.val).toAlgebra
+  letI : Module.IsTorsionFree (S.lowerTowerField p.1.val) Ω := DivisionSemiring.to_moduleIsTorsionFree
+  exact Polynomial.mem_rootSet.2 ⟨minpoly.ne_zero (Foliation.Curves.LocalToGlobal.StrictHenselianSetting.isIntegral_center_of_isTowerChart_of_isStandardRings hS hc p), he.symm⟩
 
 end StrictHenselianSetting
 

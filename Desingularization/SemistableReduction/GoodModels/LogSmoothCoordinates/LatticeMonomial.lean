@@ -194,7 +194,7 @@ theorem toricMonomial_sum_notMem {ι : Type*} (t : Finset ι) (f : ι → Desing
 omit hp in
 theorem linearForm_coe_sum {ι : Type*} (t : Finset ι) (f : ι → Desingularization.SemistableModelConstruction.ToricModels.monomialCone nr) (i : Fin k') :
     nr i ((∑ j ∈ t, f j : Desingularization.SemistableModelConstruction.ToricModels.monomialCone nr) : Fin n → ℤ) = ∑ j ∈ t, nr i (f j) := by
-  rw [AddSubmonoid.coe_finset_sum, map_sum]
+  rw [AddSubmonoid.coe_finsetSum, map_sum]
 
 theorem exists_toricMonomial_notMem_pos_off_faceIndices : ∃ f₀ : Desingularization.SemistableModelConstruction.ToricModels.monomialCone nr, φ (chi hq ϖ s f₀) ∉ p ∧ ∀ i ∉ faceIndices hq φ p, 0 < nr i f₀ := by
   classical

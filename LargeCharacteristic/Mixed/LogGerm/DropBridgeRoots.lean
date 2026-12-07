@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Compare
 import LargeCharacteristic.LocalInvariant.RootIdeal
 import LargeCharacteristic.CentreIdealFacts
@@ -104,7 +105,7 @@ theorem logDropRootsIo_coeff {τ V κ R : Type*} [Fintype τ] [CommRing κ] [Com
       · rfl
       · rintro ⟨z, hz⟩; cases hz
   · rename_i p q hp hq
-    rw [map_add, map_add, hp, hq, MvPolynomial.coeff_add, map_add, map_add]
+    rw [map_add, map_add, hp, hq, MvPolynomial.coeff_add_apply, map_add, map_add]
   · rename_i p v hp
     have hXv : logDropRootsIo (V := V) Ψ (MvPolynomial.X v) = MvPowerSeries.X (Sum.inr v) := by
       simp only [logDropRootsIo, MvPolynomial.eval₂Hom_X']
@@ -263,7 +264,7 @@ theorem logDropRoots_weight (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w 
     rw [injective_iff_map_eq_zero]
     intro P hP
     ext b'
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     apply Φ.symm.injective
     rw [map_zero]
     ext γ'

@@ -14,7 +14,7 @@ theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.
 
 theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.hasNeighborhoodOnLink_of_mem_interior (P : A.Point → Prop) (S : Set (_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.LocusPoint A)) (hSP : ∀ u ∈ S, P u.1) (u : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.LocusPoint A)
     (h : u ∈ interior S) : HasNeighborhoodOnLink A.F P u.1 :=
-  (_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.hasNeighborhoodOnLink_iff_mem_interior P u).2 (interior_mono hSP h)
+  (_root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.hasNeighborhoodOnLink_iff_mem_interior P u).2 (interior_mono (by intro z hz; exact hSP z hz) h)
 
 theorem _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.logNorm_powIdeal_sub_le_iff (L : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LocalAlgebraInputs k) (a b : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.StableQIdeal A) (w : _root_.Desingularization.FunctorialResolution.BlockChains.Cubes.LogNorm.LocusPoint A) (y : ℝ) :
     A.logNorm (powIdeal a.1.1 b.1.2) w.1 - A.logNorm (powIdeal b.1.1 a.1.2) w.1 ≤ y * ((a.1.2 * b.1.2 : ℕ) : ℝ) ↔

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.GenericPoint
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.NonzeroMinor
 universe u
@@ -8,7 +9,7 @@ theorem apply_of_notMem {K L : Type u} [Field K] [Field L] [Algebra K L] {Z : Ty
     (eK : Module.Basis ι K L) (H : MvPolynomial Z L) (b : ι) (hb : b ∉ seriesCoeff eK H) : polynomialCoeff eK H b = 0 := by
   classical
   ext β
-  rw [coeff_charpoly, coeff_zero]
+  rw [coeff_charpoly, MvPolynomial.coeff_zero_apply]
   by_cases hβ : β ∈ H.support
   · by_contra h
     exact hb (Finset.mem_biUnion.mpr ⟨β, hβ, Finsupp.mem_support_iff.mpr h⟩)

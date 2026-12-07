@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 lemma norm_finsuppProd_pow_le_one {M : ℕ} {x : Fin M → P} (hx : ∀ a, ‖x a‖ ≤ 1) (I : Fin M →₀ ℕ) :
     ‖I.prod fun a e => x a ^ e‖ ≤ 1 := by
   rw [Finsupp.prod, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hx a)
 

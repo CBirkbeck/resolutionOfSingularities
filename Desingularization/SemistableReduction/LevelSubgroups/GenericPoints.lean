@@ -40,7 +40,7 @@ lemma card_adjoin_range_le (F : Subfield κ) {m : ℕ} (u : Fin m → κ) :
       (AlgHom.rangeRestrict_surjective _)
   refine h1.trans ((MvPolynomial.cardinalMk_le_max_lift).trans ?_)
   rw [Cardinal.lift_uzero, Cardinal.mk_fin, Cardinal.lift_natCast]
-  exact max_le (max_le (le_max_left _ _) ((Cardinal.nat_lt_aleph0 m).le.trans (le_max_right _ _)))
+  exact max_le (max_le (le_max_left _ _) ((Cardinal.natCast_lt_aleph0 (n := m)).le.trans (le_max_right _ _)))
     (le_max_right _ _)
 
 lemma exists_transcendental_adjoin (F : Subfield κ) {m : ℕ} (u : Fin m → κ) (hF : max #F ℵ₀ < #κ) :

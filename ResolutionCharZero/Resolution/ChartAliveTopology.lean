@@ -236,8 +236,8 @@ theorem exists_specializes_aliveMap_eq [AlgebraicGeometry.IsReduced Y]
     obtain ⟨w₂, hw₂⟩ := he''
     have hsp2 : (Scheme.Opens.ι (S.offCenterOpen i)).base
           ((S.blowdown i ∣_ S.offCenterOpen i).base w₂)
-        ∈ closure ({(Scheme.Opens.ι (S.offCenterOpen i)).base
-          ((S.blowdown i ∣_ S.offCenterOpen i).base w₁)} : Set ↥(S.level i)) := by
+        ∈ closure ({((Scheme.Opens.ι (S.offCenterOpen i)).base
+          ((S.blowdown i ∣_ S.offCenterOpen i).base w₁))} : Set ↥(S.level i)) := by
       rw [hgcomm w₂, hgcomm w₁, hw₁, hw₂]
       exact hsp
     have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2
@@ -401,8 +401,8 @@ theorem exists_component_aliveMap [AlgebraicGeometry.IsReduced Y]
     obtain ⟨w, hw⟩ := he''
     have hsp2 : (Scheme.Opens.ι (S.offCenterOpen i)).base
           ((S.blowdown i ∣_ S.offCenterOpen i).base w)
-        ∈ closure ({(Scheme.Opens.ι (S.offCenterOpen i)).base
-          ((S.blowdown i ∣_ S.offCenterOpen i).base x)} : Set ↥(S.level i)) := by
+        ∈ closure ({((Scheme.Opens.ι (S.offCenterOpen i)).base
+          ((S.blowdown i ∣_ S.offCenterOpen i).base x))} : Set ↥(S.level i)) := by
       rw [hgcomm w, hgcomm x, hx, hw]
       exact hsp
     have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2

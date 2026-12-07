@@ -15,7 +15,11 @@ theorem isIntegral_of_isIntegral_normalization {C : Subalgebra k K'} {x : K'} (h
   have hx' : IsIntegral (integralClosure C K') x := by
     obtain ⟨p, hm, hp⟩ := hx
     exact ⟨p.map φ, hm.map φ, by rw [eval₂_map]; exact hp⟩
-  exact isIntegral_trans x hx'
+  have hm : x ∈ (⊥ : Subalgebra (integralClosure C K') K') := by
+    rw [← integralClosure_idem (R := C) (A := K')]
+    exact hx'
+  obtain ⟨y, rfl⟩ := Algebra.mem_bot.mp hm
+  exact y.2
 
 theorem isIntegral_of_le {C C' : Subalgebra k K'} (h : C ≤ C') {x : K'} (hx : IsIntegral C x) : IsIntegral C' x := by
   obtain ⟨p, hm, hp⟩ := hx

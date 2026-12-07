@@ -193,7 +193,15 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialRes
     obtain ⟨p, hp, he⟩ := hy
     refine ⟨p.map ι, hp.map ι, ?_⟩
     rw [eval₂_map]; exact he
-  exact isIntegral_trans y hyC
+  let C := integralClosure R G
+  letI aRC : Algebra R C := C.algebra
+  letI aCG : Algebra C G := C.toAlgebra
+  let aRG : Algebra R G := R.toAlgebra
+  letI : @IsScalarTower R C G aRC.toSMul aCG.toSMul aRG.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R C G R.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCG aRG (fun _ => rfl)
+  letI : Algebra.IsIntegral R C := integralClosure.algebraIsIntegral
+  exact isIntegral_trans (R := R) (A := C) y hyC
 
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K]
 

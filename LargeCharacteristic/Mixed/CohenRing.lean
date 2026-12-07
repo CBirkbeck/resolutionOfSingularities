@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Mathlib
 import LargeCharacteristic.PBasis
 import LargeCharacteristic.Foundations.PBasisFacts
@@ -188,9 +189,9 @@ theorem cohenLevel_residue_surjective (hb : IsPBasis p b) (n : ℕ) :
   let xb : ι → cohenLevel ka b p n := fun i => ⟨_, cohenLevel_X_mem n i⟩
   refine ⟨c.sum fun μ e => (⟨Function.surjInv hsurj e ^ (p ^ n), cohenLevel_pow_mem n _⟩ :
     cohenLevel ka b p n) * PBasis.monomial xb μ, ?_⟩
-  rw [← hca, map_finsuppSum]
+  rw [← hca, Finsupp.sum, RingHom.map_finsetSum]
   unfold PBasis.combination
-  refine Finsupp.sum_congr fun μ _ => ?_
+  refine Finset.sum_congr rfl fun μ _ => ?_
   rw [map_mul, cohenRing_map_monomial]
   congr 1
   · show cohenTruncResidue ka n (Function.surjInv hsurj _ ^ (p ^ n)) = _
@@ -260,7 +261,7 @@ private theorem cohen_transition_surj_of_ker (hb : IsPBasis p b) (n : ℕ)
       obtain ⟨e, he, c, hc, rfl⟩ := ih y hy
       obtain ⟨x, hxr⟩ := cohenLevel_residue_surjective hb (n + 1) (cohenTruncResidue ka n c)
       have hres : cohenTruncResidue ka n (c - cohenTransition ka n x) = 0 := by
-        rw [map_sub, cohenTruncResidue_transition]
+        rw [RingHom.map_sub, cohenTruncResidue_transition]
         exact sub_eq_zero.2 hxr.symm
       obtain ⟨c', hc', hcc'⟩ := hk _ (sub_mem hc (cohenTransition_mem_cohenLevel n x.2)) hres
       refine ⟨e + (p : cohenTrunc ka n) ^ k * cohenTransition ka n x,
@@ -316,6 +317,7 @@ private theorem cohen_add_pow_sub {R : Type*} [CommRing R] (q : ℕ) (y z : R) :
     Finset.sum_ite_eq']
   simp [Finset.mem_range]
 
+set_option maxHeartbeats 900000 in
 private theorem cohen_ker_step (hb : IsPBasis p b) (n : ℕ) (ih : ∀ k < n, cohenKerProp b p k) :
     cohenKerProp b p n := by
   classical
@@ -405,7 +407,7 @@ private theorem cohen_ker_step (hb : IsPBasis p b) (n : ℕ) (ih : ∀ k < n, co
     Subtype.ext (cohenTrunc_pow_eq_of_residue_eq n (Function.surjInv_eq hsurj _))
   have hg0add : ∀ y z, π (g0 (y + z)) = π (g0 y) + π (g0 z) := by
     intro y z
-    rw [← map_add, Ideal.Quotient.eq]
+    rw [← RingHom.map_add, Ideal.Quotient.eq]
     apply hTI
     have h4 := hadd y z
     rw [sub_sub] at h4
@@ -427,7 +429,7 @@ private theorem cohen_ker_step (hb : IsPBasis p b) (n : ℕ) (ih : ∀ k < n, co
           show g0 0 = 0 from Subtype.ext (zero_pow (pow_ne_zero _ hp.ne_zero)), map_zero]
       map_add' := fun a c => by
         show π (g0 (σ (a + c))) = π (g0 (σ a)) + π (g0 (σ c))
-        rw [← Function.surjInv_eq hsurj a, ← Function.surjInv_eq hsurj c, ← map_add, hσ, hσ, hσ,
+        rw [← Function.surjInv_eq hsurj a, ← Function.surjInv_eq hsurj c, ← RingHom.map_add, hσ, hσ, hσ,
           hg0add] }
   have hφ : ∀ y, φ (cohenTruncResidue ka n y) = π (g0 y) := fun y => by
     show π (g0 (σ _)) = _
@@ -514,10 +516,10 @@ private theorem cohen_ker_step (hb : IsPBasis p b) (n : ℕ) (ih : ∀ k < n, co
       obtain ⟨ν, -, rfl⟩ := hμ
       exact ν.2
     have hcomb : PBasis.combination (p ^ n) b a = 0 := by
-      rw [← hr, map_finsuppSum]
+      rw [← hr, Finsupp.sum, RingHom.map_finsetSum]
       unfold PBasis.combination
       rw [Finsupp.sum_embDomain]
-      refine Finsupp.sum_congr fun ν _ => ?_
+      refine Finset.sum_congr rfl fun ν _ => ?_
       rw [Algebra.smul_def, map_mul, halg, hψφ]
       show _ = _ * ψ (PBasis.monomial xR ν.1)
       rw [cohenRing_map_monomial]
@@ -632,7 +634,7 @@ private theorem cohenLevel_exists_inv (hb : IsPBasis p b) (n : ℕ) {x : cohenTr
   obtain ⟨v, hv⟩ := cohenLevel_residue_surjective hb n (cohenTruncResidue ka n x)⁻¹
   have hv' : cohenTruncResidue ka n v = (cohenTruncResidue ka n x)⁻¹ := hv
   have hres : cohenTruncResidue ka n (1 - x * v) = 0 := by
-    rw [map_sub, map_one, map_mul, hv', mul_inv_cancel₀ h0, sub_self]
+    rw [RingHom.map_sub, map_one, map_mul, hv', mul_inv_cancel₀ h0, sub_self]
   obtain ⟨c, hc, hcx⟩ := cohenLevel_ker_residue hb n (sub_mem (one_mem _) (mul_mem hx v.2)) hres
   refine ⟨v * ∑ i ∈ Finset.range (n + 1), ((p : cohenTrunc ka n) * c) ^ i,
     mul_mem v.2 (sum_mem fun i _ => pow_mem (mul_mem (natCast_mem _ _) hc) _), ?_⟩
@@ -706,7 +708,7 @@ private theorem cohenLimit_dvd_of_res (hb : IsPBasis p b) {x : cohenLimit ka b p
       apply cohenLevel_transition_eq_zero_of_mul hb n
         (sub_mem (cohenTransition_mem_cohenLevel (n + 1) (hcC (n + 1))) (hcC n))
       rw [mul_sub, hpy (n + 1), hcx n, sub_self]
-    rw [map_sub, sub_eq_zero] at hd
+    rw [RingHom.map_sub, sub_eq_zero] at hd
     exact hd
   refine ⟨⟨y, hy⟩, Subtype.ext (funext fun n => ?_)⟩
   have e := cohenLimit_apply_pow_mul (ka := ka) (b := b) (p := p) 1 ⟨y, hy⟩ n

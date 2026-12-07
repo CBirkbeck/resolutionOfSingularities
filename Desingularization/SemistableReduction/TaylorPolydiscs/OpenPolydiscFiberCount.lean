@@ -114,7 +114,7 @@ theorem encard_fiberInOpenPolydisc_le {p : ℕ} (hp : 2 ≤ p) (hι : IsIsometri
     have hπ' : ‖ι π‖ < 1 := by rw [hι]; exact hπ1
     have hT : {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}.encard ≤ ((1 * p : ℕ) : ℕ∞) := by
       refine encard_le_mul_of_mapsTo (artinSchreierMap p a (ι π)) (T := openPolydiscFiber ι v z)
-        (fun y hy => ⟨inOpenPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (by intro y hy; exact ⟨inOpenPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
       · exact (Set.encard_le_encard (fiberInOpenPolydisc_subset_singleton hι (integralWithZeroConstantCoeff_of_isAutFixingOrigin hv) hv'A h1 z)).trans (by simp)
       · intro t _
         refine le_trans (Set.encard_le_encard ?_) (encard_preimage_artinSchreierMap_le hp a (ι π) t)
@@ -146,7 +146,7 @@ theorem encard_fiberInOpenPolydisc_eq_of_isAlgClosed {p : ℕ} [Fact p.Prime] [C
     have hπ0' : ι π ≠ 0 := by rw [← norm_ne_zero_iff, hι]; exact norm_ne_zero_iff.2 hπ0
     have hT : {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}.encard = ((1 * p : ℕ) : ℕ∞) := by
       refine encard_eq_mul_of_mapsTo (artinSchreierMap p a (ι π)) (T := openPolydiscFiber ι v z)
-        (fun y hy => ⟨inOpenPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (by intro y hy; exact ⟨inOpenPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
       · rw [fiberInOpenPolydisc_eq_singleton_of_inverse hι (integralWithZeroConstantCoeff_of_isAutFixingOrigin hv) hv'A h1 h2 hz]; simp
       · intro t ht
         have : {y ∈ {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z} | artinSchreierMap p a (ι π) y = t} =

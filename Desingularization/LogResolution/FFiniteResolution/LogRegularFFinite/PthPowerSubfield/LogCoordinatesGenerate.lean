@@ -472,7 +472,7 @@ theorem homogeneousLogChartOfHomogeneousGenerators_of_logCoordinatesGenerate (k 
     have := (congrArg (fun X => laurentMonomial C.e a₀ ^ N ∈ Desingularization.LogRegularModels.spanIn R X) hπR).mp hN
     rwa [LogChartNearPoint.spanIn_spanIn] at this
   obtain ⟨h1, h1A, h1H, h1U, h1m⟩ := hGr.denom hGA hR hSh (Desingularization.LogResolution.BirationalAlgebra.GradingProperties.isHomogeneous_pow (hQh a₀ ha₀) N) hN2
-  obtain ⟨Gf, hGf⟩ := C.fg
+  obtain ⟨Gf, hGf, -⟩ := C.fg.exists_minimal_closure_eq
   let T1 : Set K := (laurentMonomial C.e '' (Gf : Set (Fin C.r → ℤ))) ∪ Set.range C.y ∪ Set.range C.W ∪
     (fun x => x ^ nn x / laurentMonomial C.e a₀) '' S
   have hT1f : T1.Finite :=
@@ -514,7 +514,7 @@ theorem homogeneousLogChartOfHomogeneousGenerators_of_logCoordinatesGenerate (k 
     rw [this]; exact (away A _).mul_mem (hAs (hf1 x hx)) hf1i
   have hQs : ∀ a ∈ C.Q, laurentMonomial C.e a ∈ away A (f1 * h1 * h) :=
     LogChartNearPoint.laurentMonomial_mem_of_closure_eq _ _ hGf fun g hg => hT1s _ (Or.inl (Or.inl (Or.inl ⟨g, hg, rfl⟩)))
-  refine ⟨f1 * h1 * h, hsA, Desingularization.LogResolution.BirationalAlgebra.GradingProperties.isHomogeneous_mul (Desingularization.LogResolution.BirationalAlgebra.GradingProperties.isHomogeneous_mul f1H h1H) hhH, hsU, a₀, hBc.1, ⟨Gf, hGf⟩,
+  refine ⟨f1 * h1 * h, hsA, Desingularization.LogResolution.BirationalAlgebra.GradingProperties.isHomogeneous_mul (Desingularization.LogResolution.BirationalAlgebra.GradingProperties.isHomogeneous_mul f1H h1H) hhH, hsU, a₀, hBc.1, C.fg,
     C.sat, C.gen, ⟨?_, ?_⟩, C.dim, ha₀, hord, ?_⟩
   · exact LogChartNearPoint.monomialSubalgebra_le _ _ _ _ _ hQs (fun i => hT1s _ (Or.inl (Or.inl (Or.inr ⟨i, rfl⟩))))
       (fun i => hT1s _ (Or.inl (Or.inr ⟨i, rfl⟩)))

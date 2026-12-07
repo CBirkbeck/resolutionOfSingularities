@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.Local.Derivations.ChartPowerSeriesCoordinates
 import Foliation.Curves.Local.Derivations.ChartCoordinates
 
@@ -63,7 +64,7 @@ theorem norm_aeval_coords_sub_constantCoeff_lt_one (hF : F.IsMonomialFrame) (hc 
     calc ‖c.coords i0 ^ v i0‖ * ∏ x ∈ v.support.erase i0, ‖c.coords x ^ v x‖
         ≤ ‖c.coords i0 ^ v i0‖ * 1 := by
           refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-          exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i _ => by
+          exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i _ => by
             rw [norm_pow]; exact hle1 i)
       _ ≤ ‖c.coords i0‖ := by
           rw [_root_.mul_one, norm_pow]

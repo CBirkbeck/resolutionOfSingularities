@@ -36,7 +36,7 @@ lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ E} (hf : Desingular
 
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
-  convert Set.finite_empty
+  convert Set.finite_empty using 1
   ext I
   simp
   linarith

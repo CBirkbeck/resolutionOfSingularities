@@ -50,7 +50,7 @@ theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Algebra A 
   refine ⟨∑ j ∈ Finset.range n, Polynomial.monomial j (a j), ?_, ?_⟩
   · intro h
     have := congrArg (fun q => q.coeff j₀) h
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq', Finset.mem_range,
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
       if_pos hj₀, Polynomial.coeff_zero] at this
     have h2 := ha j₀
     rw [this, map_zero] at h2

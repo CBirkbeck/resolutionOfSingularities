@@ -17,7 +17,7 @@ theorem norm_evalAlongAlgHom_lt_one {B : Subalgebra k Ω} {a : Fin N → Ω} (ha
   refine norm_sum_lt_of_forall_lt _ _ one_pos fun d _ => ?_
   rw [norm_mul, norm_prod]
   refine lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) ?_) (h d)
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
 
 theorem norm_evalAlongAlgHom_le_one {B : Subalgebra k Ω} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1) (φ : B →ₐ[k] Ω)
@@ -26,7 +26,7 @@ theorem norm_evalAlongAlgHom_le_one {B : Subalgebra k Ω} {a : Fin N → Ω} (ha
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
   refine le_trans (mul_le_of_le_one_right (norm_nonneg _) ?_) (h d)
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
 
 theorem aevalOverSubalgebra_eq_evalAlongAlgHom (B : Subalgebra k Ω) (a : Fin N → Ω) (p : MvPolynomial (Fin N) B) :

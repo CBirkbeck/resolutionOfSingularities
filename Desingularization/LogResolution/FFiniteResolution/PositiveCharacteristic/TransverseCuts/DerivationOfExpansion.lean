@@ -31,11 +31,9 @@ noncomputable def toFreeCoord {R : Subalgebra k K} {πR : Set K} (C : LogCoordin
   Q := ⊤
   y := Fin.append (fun i => (C.e i : K)) C.y
   W := C.W
-  fg := ⟨∅, by
-    ext a
-    simp only [Finset.coe_empty, AddSubmonoid.closure_empty, AddSubmonoid.mem_bot, AddSubmonoid.mem_top,
-      iff_true]
-    exact Subsingleton.elim _ _⟩
+  fg := (AddSubmonoid.fg_iff _).2 ⟨∅, by
+    rw [AddSubmonoid.closure_empty]
+    exact Subsingleton.elim _ _, Set.finite_empty⟩
   sat := fun _ _ _ _ => AddSubmonoid.mem_top _
   gen := by
     ext a

@@ -114,7 +114,7 @@ theorem encard_fiberInOpenPolydisc_le_of_isArtinSchreierTower {p : ℕ} (hp : 2 
     have hπ' : ‖ι π‖ < 1 := by rw [hι]; exact hπ1
     have hT : {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}.encard ≤ ((1 * p : ℕ) : ℕ∞) := by
       refine encard_le_mul (artinSchreierMap p a (ι π)) (T := fiberInOpenPolydisc ι v z)
-        (fun y hy => ⟨inOpenUnitPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (fun y (hy : y ∈ {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}) => ⟨inOpenUnitPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
       · exact (Set.encard_le_encard (fiberInOpenPolydisc_subset_singleton hι (isIntegralNoConstant_of_isAutFixingOrigin hv) hv'A h1 z)).trans (by simp)
       · intro t _
         refine le_trans (Set.encard_le_encard ?_) (encard_artinSchreierMap_fiber_le hp a (ι π) t)
@@ -146,7 +146,7 @@ theorem encard_fiberInOpenPolydisc_eq_of_isArtinSchreierTower {p : ℕ} [Fact p.
     have hπ0' : ι π ≠ 0 := by rw [← norm_ne_zero_iff, hι]; exact norm_ne_zero_iff.2 hπ0
     have hT : {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}.encard = ((1 * p : ℕ) : ℕ∞) := by
       refine encard_eq_mul (artinSchreierMap p a (ι π)) (T := fiberInOpenPolydisc ι v z)
-        (fun y hy => ⟨inOpenUnitPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (fun y (hy : y ∈ {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z}) => ⟨inOpenUnitPolydisc_artinSchreierMap hp hπ' hy.1, hy.2⟩) ?_ ?_
       · rw [fiberInOpenPolydisc_eq_singleton_of_inverse hι (isIntegralNoConstant_of_isAutFixingOrigin hv) hv'A h1 h2 hz]; simp
       · intro t ht
         have : {y ∈ {y : Fin j → H | InOpenUnitPolydisc y ∧ evalMapped ι v (artinSchreierMap p a (ι π) y) = z} | artinSchreierMap p a (ι π) y = t} =

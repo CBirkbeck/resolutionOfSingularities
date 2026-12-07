@@ -15,7 +15,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIntegralClosure.coeff_toLaurent_nat (f : S[X]) (k : ℕ) : (toLaurent f).coeff (k : ℤ) = f.coeff k := by
   rw [coeff_toLaurent, ← toFinsupp_apply]
-  exact Finsupp.mapDomain_apply (Nat.castEmbedding (R := ℤ)).injective _ k
+  exact Finsupp.mapDomain_apply_of_injective (Nat.castEmbedding (R := ℤ)).injective _ k
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HomogeneousIntegralClosure.coeff_toLaurent_neg (f : S[X]) (m : ℤ) (hm : m < 0) : (toLaurent f).coeff m = 0 := by
   rw [coeff_toLaurent]

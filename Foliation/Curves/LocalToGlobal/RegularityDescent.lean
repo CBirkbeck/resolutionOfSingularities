@@ -72,7 +72,7 @@ theorem regularity_descends_along_flatLocalMap [Module.Flat A B] [IsRegularLocal
     (hm : (maximalIdeal A).map (algebraMap A B) = maximalIdeal B) : IsRegularLocalRing A := by
   classical
   have hloc : IsLocalHom (algebraMap A B) :=
-    ((local_hom_TFAE (algebraMap A B)).out 0 2).mpr hm.le
+    ((local_hom_TFAE (algebraMap A B)).out 1 3).mpr hm.le
   have : Module.FaithfullyFlat A B := Module.FaithfullyFlat.of_flat_of_isLocalHom
   have : IsNoetherianRing A := isNoetherianRing_of_faithfullyFlat (B := B)
 

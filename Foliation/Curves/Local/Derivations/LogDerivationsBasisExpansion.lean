@@ -67,7 +67,7 @@ theorem DerivationLatticeBasisHypotheses.sum_smul_basisDerivation_mem_Lam (g : F
   · rw [finsetSum_derivation_apply]
     push_cast
     refine Subalgebra.sum_mem _ fun e _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul]
+    change ((g e * c.basisDerivation e s : T.stageField F T.numBlocks) : Ω) ∈ _
     push_cast
     exact Subalgebra.mul_mem _ (hg e) (H.basisDerivation_mem_R e s hs)
   · have : s = ⟨c.coord (Sum.inl i), H.coord_mem _⟩ := Subtype.ext hs

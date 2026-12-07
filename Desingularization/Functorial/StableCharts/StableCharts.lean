@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.EquivariantResolution.Defs
 import Desingularization.SemistableReduction.LogChartAlgebra.LocalizationAndDomination
 import Desingularization.Statements

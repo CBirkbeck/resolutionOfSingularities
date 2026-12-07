@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CompleteValuedFields.RingOfIntegersResidue
 import Desingularization.SemistableReduction.ImmediateRadicialExtensions.PowerSeriesModels
 import Desingularization.SemistableReduction.LevelSubgroups.SubstitutionAdditivity
@@ -145,7 +146,7 @@ lemma coeff_reduction {f : MvPowerSeries σ E} (hf : Desingularization.Nonarchim
 lemma reduction_add {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSubring σ E) (hg : g ∈ integralRestrictedSubring σ E) :
     reduction (f + g) = reduction f + reduction g := by
   ext I
-  rw [MvPolynomial.coeff_add, coeff_reduction ((integralRestrictedSubring σ E).add_mem hf hg).2, coeff_reduction hf.2, coeff_reduction hg.2,
+  rw [MvPolynomial.coeff_add_apply, coeff_reduction ((integralRestrictedSubring σ E).add_mem hf hg).2, coeff_reduction hf.2, coeff_reduction hg.2,
     map_add, residueOrZero_add (hf.1 I) (hg.1 I)]
 
 lemma reduction_neg {f : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSubring σ E) : reduction (-f) = - reduction f := by
@@ -208,7 +209,7 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integralRestric
   · intro h0
     have hlt : ∀ I, ‖coeff I f‖ < 1 := fun I => by
       have := congrArg (MvPolynomial.coeff I) h0
-      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero] at this
+      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero_apply] at this
       exact (residueOrZero_eq_zero_iff (hf.1 I)).1 this
     set F := (hf.2 (1 / 2) (by norm_num)).toFinset
     set t : ℝ≥0 := F.sup fun I => ‖coeff I f‖₊
@@ -225,7 +226,7 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integralRestric
       exact le_max_of_le_right (not_le.1 this).le
   · intro h
     ext I
-    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero]
+    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero_apply]
     exact residueOrZero_eq_zero_of_norm_lt_one ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBdd_of_isRestr hf.2) I).trans_lt h)
 
 lemma reduction_congr_of_supNorm_sub_lt_one {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSubring σ E) (hg : g ∈ integralRestrictedSubring σ E) (h : Desingularization.NonarchimedeanAnalysis.supNorm (f - g) < 1) :

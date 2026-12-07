@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.PBasisResidue
 import LargeCharacteristic.PBasisExistence
 import LargeCharacteristic.TaylorExistence

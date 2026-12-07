@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     intro P hP
     have hle : P ≤ maximalIdeal Rl := IsLocalRing.le_maximalIdeal hP.ne_top
     calc P.comap (algebraMap A Rl) ≤ (maximalIdeal Rl).comap (algebraMap A Rl) := Ideal.comap_mono hle
-      _ = q := IsLocalization.AtPrime.comap_maximalIdeal Rl q
+      _ = q := IsLocalization.AtPrime.under_maximalIdeal Rl q
   have hg0 : algebraMap A Rl f ≠ 0 := by
     intro h0
     obtain ⟨⟨s, hs⟩, hsf⟩ := (IsLocalization.map_eq_zero_iff q.primeCompl Rl f).1 h0
@@ -94,7 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     have h1 : y (σ n) ∣ algebraMap A Rl f := Ideal.mem_span_singleton.1 hfq'
     rw [hfα] at h1
     exact (Units.dvd_mul_left).1 h1
-  obtain ⟨j, -, hj⟩ := ((hpr (σ n)).dvd_finset_prod_iff _).1 hdvd
+  obtain ⟨j, -, hj⟩ := ((hpr (σ n)).dvd_finsetProd_iff _).1 hdvd
   by_cases hαj : α j = 0
   · rw [hαj, pow_zero] at hj
     exact (hpr (σ n)).not_unit (isUnit_of_dvd_one hj)

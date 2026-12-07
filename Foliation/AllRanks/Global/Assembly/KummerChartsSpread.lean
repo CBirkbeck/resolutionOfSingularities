@@ -130,8 +130,8 @@ theorem formallyEtale_localization_of_square {S T SR TR : Subalgebra k E} (hST :
   haveI hQ' : (Q.map (algebraMap T TR)).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint MT TR Q hQ hdisj
   have hcomap : (Q.map (algebraMap T TR)).comap (algebraMap T TR) = Q := by
     first
-    | exact IsLocalization.comap_map_of_isPrime_disjoint MT TR Q hQ hdisj
-    | exact IsLocalization.comap_map_of_isPrime_disjoint MT TR hQ hdisj
+    | exact IsLocalization.under_map_of_isPrime_disjoint MT TR Q hQ hdisj
+    | exact IsLocalization.under_map_of_isPrime_disjoint MT TR hQ hdisj
   haveI : Algebra.FormallyEtale TR (Localization.AtPrime (Q.map (algebraMap T TR))) :=
     Algebra.FormallyEtale.of_isLocalization (Q.map (algebraMap T TR)).primeCompl
   haveI : Algebra.FormallyEtale S (Localization.AtPrime (Q.map (algebraMap T TR))) :=

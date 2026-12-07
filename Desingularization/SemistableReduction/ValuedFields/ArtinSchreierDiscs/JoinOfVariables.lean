@@ -29,7 +29,7 @@ theorem mapBasis_apply (hj : j ≤ n) (d : Fin j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = Fin.castLE hj ⟨x, h⟩ := Fin.ext rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply (Fin.castLE_injective hj)]
+    rw [Finsupp.mapDomain_apply_of_injective (Fin.castLE_injective hj)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩
     exact h y.2
@@ -39,13 +39,13 @@ theorem mapVars_apply (e : valuationVector n j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = (⟨x, h⟩ : valuationVector n j).1 := rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩
     exact h y.2
 
 theorem mapVars_val (e : valuationVector n j →₀ ℕ) (y : valuationVector n j) : Finsupp.mapDomain Subtype.val e y.1 = e y :=
-  Finsupp.mapDomain_apply Subtype.val_injective e y
+  Finsupp.mapDomain_apply_of_injective Subtype.val_injective e y
 
 theorem mapVars_castLE (hj : j ≤ n) (e : valuationVector n j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain Subtype.val e (Fin.castLE hj m) = 0 := by

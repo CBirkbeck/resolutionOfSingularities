@@ -96,6 +96,7 @@ theorem totalDegreeCoeffSup_zero (v : Valuation K ℝ≥0) (f : PowerSeries (Pow
     totalDegreeCoeffSup v f 0 = v (PowerSeries.coeff 0 (PowerSeries.coeff 0 f)) := by
   simp [totalDegreeCoeffSup]
 
+set_option maxHeartbeats 600000 in
 theorem isTotalDegreeCoeffBound_totalDegreeCoeffSup (p : ℕ) [Fact p.Prime] [CharP K p] (v : Valuation K ℝ≥0)
     (Φ : K →+* PowerSeries (PowerSeries K)) : IsTotalDegreeCoeffBound p (fun x n => totalDegreeCoeffSup v (Φ x) n) := by
   have : CharP (PowerSeries K) p :=
@@ -131,7 +132,8 @@ theorem isTotalDegreeCoeffBound_totalDegreeCoeffSup (p : ℕ) [Fact p.Prime] [Ch
       Finset.HasAntidiagonal.mem_antidiagonal.2 (by simp only; omega)
     calc v (PowerSeries.coeff t.1 (PowerSeries.coeff r.1 (Φ x))) * v (PowerSeries.coeff t.2 (PowerSeries.coeff r.2 (Φ y)))
         ≤ totalDegreeCoeffSup v (Φ x) (t.1 + r.1) * totalDegreeCoeffSup v (Φ y) (t.2 + r.2) := mul_le_mul' (coeff_coeff_le_totalDegreeCoeffSup v _ _ _) (coeff_coeff_le_totalDegreeCoeffSup v _ _ _)
-      _ ≤ _ := Finset.le_sup (f := fun q => totalDegreeCoeffSup v (Φ x) q.1 * totalDegreeCoeffSup v (Φ y) q.2) hmem
+      _ ≤ _ := Finset.le_sup (s := Finset.HasAntidiagonal.antidiagonal n)
+          (f := fun q => totalDegreeCoeffSup v (Φ x) q.1 * totalDegreeCoeffSup v (Φ y) q.2) hmem
   · rw [map_pow]
     split_ifs with hd
     · refine Finset.sup_le fun q hq => ?_

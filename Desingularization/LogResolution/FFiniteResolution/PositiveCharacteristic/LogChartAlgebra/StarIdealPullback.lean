@@ -44,7 +44,7 @@ theorem subset_spanIn_of_isUnitIn {R : Subalgebra k K} {S : Set K} {t : K} (ht :
   exact Submodule.smul_mem _ _ ht
 
 theorem spanIn_monomials_eq_self {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : spanIn R (monomials π R) = R := by
-  apply Set.Subset.antisymm (spanIn_subset_self fun m hm => hm.1)
+  apply Set.Subset.antisymm (spanIn_subset_self fun m (hm : m ∈ monomials π R) => hm.1)
   exact subset_spanIn_of_isUnitIn (Submodule.subset_span (one_mem_monomials hπ)) (LocalSubalgebras.isUnitIn_one R)
 
 theorem starIdeal_eq_self_of_not_le {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ} (hπ : π R ⊆ R)

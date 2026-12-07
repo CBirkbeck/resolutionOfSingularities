@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Global.Stages.KummerStepEtale
 import Foliation.AllRanks.Resolution.InvariantChartTheoremsAnyUniverse
 
@@ -23,7 +24,7 @@ theorem stepOnTrivialChart : StepOnTrivialChart.{u, v} := by
   have hπmk : ∀ p : D.M[X], AdjoinRoot.lift D.π 1 heval (AdjoinRoot.mk _ p) = D.π (p.eval 1) := by
     intro p
     rw [AdjoinRoot.lift_mk]
-    conv_lhs => rw [show (1 : E) = D.π 1 from (_root_.map_one _).symm]
+    conv_lhs => rw [show (1 : E) = D.π 1 from (RingHom.map_one _).symm]
     exact Polynomial.eval₂_hom _ _
   have heu : IsUnit ((e : ℕ) : D.M) := hdat.2.1 e (by omega)
   haveI hEt : Algebra.Etale D.M (RootAdjoinedRing e (1 : D.M)) := etale_adjoinRoot_X_pow_sub_one e he heu
@@ -36,8 +37,8 @@ theorem stepOnTrivialChart : StepOnTrivialChart.{u, v} := by
   · rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]; exact hg.map _
   · intro i f
     have e1 := congrArg (Localization.awayMap (algebraMap D.M (RootAdjoinedRing e (1 : D.M))) D.rootProduct) (hgeq i f)
-    rw [_root_.map_sum] at e1
-    simp only [_root_.map_mul] at e1
+    rw [RingHom.map_finsetSum] at e1
+    simp only [RingHom.map_mul] at e1
     have hm : ∀ y : D.M, Localization.awayMap (algebraMap D.M (RootAdjoinedRing e (1 : D.M))) D.rootProduct
         (algebraMap D.M (Localization.Away D.rootProduct) y) =
         algebraMap (RootAdjoinedRing e (1 : D.M)) (Localization.Away (algebraMap D.M (RootAdjoinedRing e (1 : D.M)) D.rootProduct))
@@ -88,7 +89,7 @@ theorem stepOnTrivialChart : StepOnTrivialChart.{u, v} := by
     have hdec := (Polynomial.mul_divByMonic_eq_iff_isRoot (a := (1 : D.M))).mpr hroot
     have hse : s ^ e = 1 := by
       have h0 := AdjoinRoot.eval₂_root (X ^ e - Polynomial.C (1 : D.M))
-      simp only [eval₂_sub, eval₂_X_pow, _root_.map_one, eval₂_one] at h0
+      simp only [eval₂_sub, eval₂_X_pow, RingHom.map_one, eval₂_one] at h0
       exact sub_eq_zero.mp h0
     have hU : (∑ i ∈ Finset.range e, s ^ i) * (s - 1) = 0 := by
       rw [geom_sum_mul, hse, sub_self]
@@ -98,12 +99,12 @@ theorem stepOnTrivialChart : StepOnTrivialChart.{u, v} := by
       have hp : p = Polynomial.C c + (X - Polynomial.C 1) * ((p - Polynomial.C c) /ₘ (X - Polynomial.C 1)) := by
         rw [hdec]; ring
       conv_lhs => rw [hp]
-      rw [_root_.map_add, _root_.map_mul, _root_.map_sub, AdjoinRoot.mk_X, AdjoinRoot.mk_C, AdjoinRoot.mk_C,
+      rw [RingHom.map_add, RingHom.map_mul, RingHom.map_sub, AdjoinRoot.mk_X, AdjoinRoot.mk_C, AdjoinRoot.mk_C,
         RingHom.map_one (AdjoinRoot.of _)]
       rfl
     refine ⟨algebraMap D.M (RootAdjoinedRing e (1 : D.M)) u' * ∑ i ∈ Finset.range e, s ^ i, ?_, ?_⟩
-    · rw [RingHom.mem_ker, _root_.map_mul, hπι, _root_.map_sum]
-      simp only [_root_.map_pow, s, hπs, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+    · rw [RingHom.mem_ker, RingHom.map_mul, hπι, RingHom.map_finsetSum]
+      simp only [RingHom.map_pow, s, hπs, one_pow, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
       refine mul_ne_zero (fun h => hu' (RingHom.mem_ker.mpr h)) ?_
       have := (heu.map D.π).ne_zero
       rwa [_root_.map_natCast] at this
@@ -113,7 +114,7 @@ theorem stepOnTrivialChart : StepOnTrivialChart.{u, v} := by
           algebraMap D.M (RootAdjoinedRing e (1 : D.M)) (u' * c) * (∑ i ∈ Finset.range e, s ^ i) +
           algebraMap D.M (RootAdjoinedRing e (1 : D.M)) u' * ((∑ i ∈ Finset.range e, s ^ i) * (s - 1)) *
             AdjoinRoot.mk _ ((p - Polynomial.C c) /ₘ (X - Polynomial.C 1)) := by
-        rw [_root_.map_mul]; ring
+        rw [RingHom.map_mul]; ring
       rw [e2, hU, mul_zero, zero_mul, add_zero]
       exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ hu'R)
   · intro q1 hq1 hq1R

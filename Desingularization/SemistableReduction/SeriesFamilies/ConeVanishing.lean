@@ -37,7 +37,7 @@ theorem eq_add_sum_nsmul_regularBasisVector (x : ExponentLattice r c) (h : ∀ j
 
 theorem coneVanishingOn_fg {Q : AddSubmonoid (Fin r → ℤ)} (hfg : Q.FG) (F : Set (Fin c)) : (coneVanishingOn Q c F).FG := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   rw [AddSubmonoid.fg_iff]
   let emb : (Fin r → ℤ) → ExponentLattice r c := fun a => (a, 0, 0)
   let G : Set (ExponentLattice r c) := emb '' (s : Set (Fin r → ℤ)) ∪ (regularBasisVector r '' {j | j ∉ F}) ∪ {nu r c, -nu r c}

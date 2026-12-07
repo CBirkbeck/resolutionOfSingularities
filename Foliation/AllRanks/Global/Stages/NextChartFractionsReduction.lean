@@ -83,9 +83,9 @@ theorem exists_maximal_locE_eq_locE_integralClosure (B : Subalgebra k E) (hB : I
     exact (isIntegral_algHom_iff _ hinj).1 y.2.1⟩
   have : M.IsPrime := Ideal.comap_isPrime _ _
   have hMmax : M.IsMaximal := by
-    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := R1)
+    apply Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R1)
     refine ⟨⟨fun htop => ?_, fun J hJ => ?_⟩⟩
-    · have h1 : (1 : R1) ∈ M.comap (algebraMap R1 S1) := htop ▸ Submodule.mem_top
+    · have h1 : (1 : R1) ∈ M.under R1 := htop ▸ Submodule.mem_top
       have h2 : (algebraMap R1 S1 1) ∉ M := by
         rw [map_one, hnotM]
         exact ⟨one_ne_zero, by rw [Subalgebra.coe_one, inv_one]; exact O.one_mem⟩

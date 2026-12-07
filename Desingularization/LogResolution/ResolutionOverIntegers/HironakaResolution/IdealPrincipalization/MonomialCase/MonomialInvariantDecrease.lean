@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Lex
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.BlowupExistence
 import Desingularization.HironakaResolution.Blowup.BlowupOpenCover
@@ -863,7 +864,7 @@ private theorem minIndexCard_lt_or_maxCandidateOrder_lt_of_isBlowupAlongIdealShe
       conv_lhs => rw [← himgc]
       exact sortedIndices_image_strictTransformIndex π (monomialCenter T.ideal T.mult T.boundary)
         T.boundary _
-    rcases trichotomous_of (List.Lex (· < ·))
+    rcases trichotomous_of (List.Lex (fun x y : ℕ => x < y))
         (MonomialCenter.sortedIndices (lexMaxIndices T.ideal T.mult T.boundary))
         (MonomialCenter.sortedIndices
           (preimageStrictTransformIndex π (monomialCenter T.ideal T.mult T.boundary) T.boundary

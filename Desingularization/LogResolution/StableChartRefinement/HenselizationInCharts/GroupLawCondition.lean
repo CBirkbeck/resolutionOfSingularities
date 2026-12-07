@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.RegularLogChart
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.AdditiveLawExpansion
 open IntermediateField
@@ -197,7 +198,7 @@ theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
   have hX01 : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) Ω) =
       MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 1) 1 := by
     simp [MvPolynomial.X, MvPolynomial.monomial_mul]
-  simp only [groupLawCoeff, pow_one, mul_assoc, MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul]
+  simp only [groupLawCoeff, pow_one, mul_assoc, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C_mul]
   rw [hX01, hX0, hX1]
   simp only [MvPolynomial.coeff_monomial, single_add_single_eq_iff_fin_two]
   congr 1

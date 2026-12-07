@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.JacobianAlgebraization.JacobianCriterionDefs
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisFractionRing
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
@@ -50,7 +51,7 @@ theorem pMonomial_mvPowerSeries_eq_monomial (t : ι → A) (K : ι ⊕ σ → Fi
   simp only [Sum.elim_inl, Sum.elim_inr, X_pow_eq, prod_monomial, Finset.prod_const_one, ← map_pow, ← map_prod]
   rw [← monomial_zero_eq_C_apply, monomial_mul_monomial, zero_add, mul_one]
   congr 2
-  ext j; simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
+  ext j; simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
 
 open MvPowerSeries in
 theorem coeff_exponent_add_smul_sum_pMonomial_mul_pow (t : ι → A) (a : (ι ⊕ σ → Fin p) → MvPowerSeries σ A) (J : σ → Fin p) (d : σ →₀ ℕ) :
@@ -147,7 +148,7 @@ theorem isPBasis_mvPolynomial {t : ι → A} (h : IsPBasis p t) : IsPBasis p (Su
           intro h3
           apply h1
           rw [show exponentMod (p := p) e' = exponentMod e from h2, ← h3]; exact exponent_exponentMod_add_smul_exponentDiv e
-        · rw [if_neg (fun h => h2 ((hs I).symm.trans h)), coeff_zero, zero_pow hp.out.ne_zero, mul_zero]
+        · rw [if_neg (fun h => h2 ((hs I).symm.trans h)), MvPolynomial.coeff_zero_apply, zero_pow hp.out.ne_zero, mul_zero]
     | add f g hf hg =>
       obtain ⟨a, ha⟩ := hf
       obtain ⟨b, hb⟩ := hg

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.CobordismExistence.TorusStableChainsAndFrames
 import Desingularization.SemistableReduction.SeriesFamilies.LargestHomogeneousLocalization
 import Desingularization.SemistableReduction.SeriesFamilies.AdjoinVarsPolynomial

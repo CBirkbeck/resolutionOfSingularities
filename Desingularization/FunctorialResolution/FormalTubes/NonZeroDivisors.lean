@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinateChart.FamilyData
 import Desingularization.FunctorialResolution.FormalTubes.RegularityConditions
 import Desingularization.FunctorialResolution.FormalTubes.TaylorLifts
@@ -29,8 +30,8 @@ lemma mvPolynomial_C_mem_nonZeroDivisors {R : Type u} [CommRing R] {σ : Type*} 
   intro p hp
   ext m
   have hm := congrArg (MvPolynomial.coeff m) hp
-  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at hm
-  rw [MvPolynomial.coeff_zero]
+  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at hm
+  rw [MvPolynomial.coeff_zero_apply]
   exact (mem_nonZeroDivisors_iff_left.mp hr) _ hm
 
 lemma algebraMap_mem_nonZeroDivisors_adicCompletion (S : Type u) [CommRing S] [IsNoetherianRing S] (t : S) (ht : t ∈ nonZeroDivisors S) :
@@ -169,7 +170,7 @@ theorem eq_of_isTheta (E : EtaleCoordinateChart F A) (N M₄ M : ℕ) (g : Fin E
       ((Ideal.Quotient.mkₐ k _).comp φ₁) ((Ideal.Quotient.mkₐ k _).comp φ₂)
       (fun i => rfl) (fun i => by simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, hf i])
       (fun x => by
-        simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, ← map_sub]
+        simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, ← RingHom.map_sub]
         apply Ideal.mem_map_of_mem
         have e : φ₁ x - φ₂ x = (θ.comp (algebraMap A _) x - (algebraMap _ _).comp (E.constantMap g J) x) -
             (θ'.comp (algebraMap A _) x - (algebraMap _ _).comp (E.constantMap g J) x) := by

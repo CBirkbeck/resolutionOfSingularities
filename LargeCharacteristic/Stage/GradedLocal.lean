@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.Basic
 import LargeCharacteristic.Stage.LocalNakayama
 
@@ -581,7 +582,7 @@ theorem mem_maximalIdeal_sq_of_sum_mem {S : Subalgebra R (Laurent R r)} (hS : Is
     intro c hc
     rw [hUu, ← Finset.mul_prod_erase F u hc, map_mul, ← mul_assoc, hyu c hc, ← map_mul]
   have hsumw : algebraMap S (Localization.AtPrime q) (∑ c ∈ F, w c) ∈ IsLocalRing.maximalIdeal (Localization.AtPrime q) ^ 2 := by
-    rw [map_sum, ← Finset.sum_congr rfl hyw, ← Finset.sum_mul]
+    rw [RingHom.map_finsetSum, ← Finset.sum_congr rfl hyw, ← Finset.sum_mul]
     exact Ideal.mul_mem_right _ _ hsum
   obtain ⟨t, -, htq, htw⟩ := crit _ hsumw
   have hz' : ∀ c ∈ F, ∃ z' : S, (∀ d, (QuotientAddGroup.mk d : (Fin r → ℤ) ⧸ L) ≠ c →

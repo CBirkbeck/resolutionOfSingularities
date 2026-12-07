@@ -28,7 +28,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCompositionPowers.monomial_one_mem_reesAlgebra (I : Ideal A) {b : A} (hb : b ∈ I) : monomial 1 b ∈ reesAlgebra I := by
   rw [mem_reesAlgebra_iff]
   intro i
-  rw [coeff_monomial]
+  rw [Polynomial.coeff_monomial_apply]
   split_ifs with h
   · subst h; simpa using hb
   · exact zero_mem _
@@ -58,7 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rintro s ⟨b, hb, hs⟩
     refine ⟨N, fun k => ?_⟩
     show ((s ^ N : S) : A[X]).coeff k ∈ E k
-    rw [SubmonoidClass.coe_pow, hs, monomial_pow, coeff_monomial]
+    rw [SubmonoidClass.coe_pow, hs, monomial_pow, Polynomial.coeff_monomial_apply]
     split_ifs with hk
     · subst hk
       rw [one_mul]
@@ -101,7 +101,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   refine ⟨M, fun y hy => ?_⟩
   obtain ⟨s, hs, e⟩ := h2 M y hy
   have h3 := hM hs M
-  rw [e, coeff_monomial, if_pos rfl] at h3
+  rw [e, Polynomial.coeff_monomial_apply, if_pos rfl] at h3
   have h5 := Submodule.mem_colon_singleton.1 h3.2
   rwa [smul_eq_mul] at h5
 

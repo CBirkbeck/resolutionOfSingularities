@@ -75,8 +75,8 @@ theorem span_subset_radical {A : Subalgebra vk.integer K} {T : Set K} (hT : T �
 theorem span_radical {A : Subalgebra vk.integer K} {T : Set K} (hT : T ⊆ A) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span A (radical A T) = radical A T := by
   apply Set.Subset.antisymm _ (subset_span _ _)
   intro x hx
-  have hx' : x ∈ A := span_subset_of_subset (fun y hy => hy.1) hx
-  have : (⟨x, hx'⟩ : A) ∈ spanIdeal A (radical A T) := (coe_mem_span_iff_mem_spanIdeal (fun y hy => hy.1)).1 hx
+  have hx' : x ∈ A := span_subset_of_subset (radical_subset (A := A) (T := T)) hx
+  have : (⟨x, hx'⟩ : A) ∈ spanIdeal A (radical A T) := (coe_mem_span_iff_mem_spanIdeal (radical_subset (A := A) (T := T))).1 hx
   have h2 : spanIdeal A (radical A T) ≤ (spanIdeal A T).radical := by
     unfold spanIdeal; rw [Ideal.span_le]
     intro y hy; exact (coe_mem_radical_iff_mem_radical_spanIdeal hT).1 hy

@@ -184,10 +184,10 @@ theorem toricSpecialFiber_reduced : ToricSpecialFiberReduced.{u} := by
 
 theorem isReduced_toricSpecialFiber {O' : Type*} [CommRing O'] [IsDomain O'] [IsDiscreteValuationRing O'] {n k : ℕ}
     (nr : Fin k → (Fin n → ℤ) →+ ℤ) {q₀ : Fin n → ℤ} (hq : ∀ i, nr i q₀ = 1) {ϖ : O'} (hϖ : Irreducible ϖ) :
-    _root_.IsReduced ((AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {AddMonoidAlgebra.single
-      (⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ}) ⧸
-      Ideal.span {algebraMap O' (AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {AddMonoidAlgebra.single
-        (⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ}) ϖ}) := by
+    _root_.IsReduced ((AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {(AddMonoidAlgebra.single
+      (⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ)}) ⧸
+      Ideal.span {(algebraMap O' (AddMonoidAlgebra O' (monomialCone nr) ⧸ Ideal.span {(AddMonoidAlgebra.single
+        (⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone nr)) ϖ)}) ϖ)}) := by
   set A := AddMonoidAlgebra O' (monomialCone nr)
   set t : A := AddMonoidAlgebra.single (⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ : monomialCone nr) (1 : O')
   set I : Ideal A := Ideal.span {t - algebraMap O' A ϖ}

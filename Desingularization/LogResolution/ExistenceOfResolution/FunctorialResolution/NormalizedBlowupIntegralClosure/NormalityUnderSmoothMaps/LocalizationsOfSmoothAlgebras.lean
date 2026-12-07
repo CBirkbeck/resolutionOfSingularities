@@ -69,7 +69,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [← hy']
     clear hy hy'
     induction y with
-    | zero => exact ⟨0, by simp⟩
     | add a b ha hb =>
       obtain ⟨c1, h1⟩ := ha
       obtain ⟨c2, h2⟩ := hb

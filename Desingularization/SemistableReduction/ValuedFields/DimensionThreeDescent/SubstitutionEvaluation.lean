@@ -19,7 +19,7 @@ lemma norm_eval₂_le {E : Type u} [NormedField E] [IsUltrametricDist E] (f : R 
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
   have h2 : ∏ l ∈ d.support, ‖g l ^ d l‖ ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => norm_nonneg _) fun l _ => by
+    Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun l _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hg l)
   have h3 : 0 ≤ ∏ l ∈ d.support, ‖g l ^ d l‖ := Finset.prod_nonneg fun _ _ => norm_nonneg _
   nlinarith [hf d, norm_nonneg (f (Q.coeff d))]

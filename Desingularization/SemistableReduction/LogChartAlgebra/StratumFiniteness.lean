@@ -77,7 +77,7 @@ theorem finite_stratumPoints_of_isEtaleLogChart (hB : SubalgebraSpectrumProperti
     {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ} (hL : LogCharts.IsEtaleLogChart π A e Q y W a₀) :
     {η | η ∈ Desingularization.LogRegularModels.spec A ∧ IsStratumPoint π η}.Finite := by
   classical
-  obtain ⟨Gs, hGs⟩ := hL.2.1
+  obtain ⟨Gs, hGs, -⟩ := hL.2.1.exists_minimal_closure_eq
   have : IsNoetherianRing A := (hB.chart hL.1).1
   have hmemQ : ∀ a ∈ Q, LogCharts.laurentMonomial e a ∈ A := fun a ha => laurentMonomial_mem hL ha
   have hcl : ∀ {a}, a ∈ Q → a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ)) := by
@@ -118,7 +118,7 @@ theorem finite_stratumPoints_of_isEtaleLogChart (hB : SubalgebraSpectrumProperti
     have step2 : ∀ x ∈ Desingularization.LogRegularModels.nonUnits η, ∃ n : ℕ, x ^ n ∈ Desingularization.LogRegularModels.spanIn η Mset := by
       intro x hx
       obtain ⟨-, n, hn⟩ := hst.2 hx
-      exact ⟨n, (Submodule.span_le.mpr (fun m hm => step1 m hm.1 hm.2)) hn⟩
+      exact ⟨n, (Submodule.span_le (s := Desingularization.LogRegularModels.nonUnits η ∩ Desingularization.LogRegularModels.monomials π η)).mpr (fun m hm => step1 m hm.1 hm.2) hn⟩
     let T := Gs.filter (fun g => ¬ Desingularization.LogRegularModels.IsUnitIn η (LogCharts.laurentMonomial e g))
     simp only [Set.mem_iUnion, Set.mem_image]
     refine ⟨T, Finset.mem_coe.mpr (Finset.mem_powerset.mpr (Finset.filter_subset _ _)), p, ?_, hpη.symm⟩

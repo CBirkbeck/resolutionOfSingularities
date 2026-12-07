@@ -41,7 +41,7 @@ theorem generatedMonoidFree_fg (hM : 0 < M) (hfg : Q.FG) (hq : q * wt (nu r c) =
   obtain ⟨G, -, hG, hS⟩ :=
     exists_finite_residues_mod_closure_weight_zero (coneVanishingOn Q c (zeroDirections g)) (coneVanishingOn_fg hfg _) wt (nu r c) (nu_mem_coneVanishingOn Q _) (neg_nu_mem_coneVanishingOn Q _) q M hq hM
   choose S hSf hSP hSm using fun l : Fin M => hS ((l : ℕ) : ℤ)
-  obtain ⟨s0, hs0⟩ := coneVanishingOn_fg (c := c) hfg (zeroDirections g : Set (Fin c))
+  obtain ⟨s0, hs0, -⟩ := (coneVanishingOn_fg (c := c) hfg (zeroDirections g : Set (Fin c))).exists_minimal_closure_eq
   rw [AddSubmonoid.fg_iff]
   have hcl : (coneVanishingOn Q c (zeroDirections g) : Set (ExponentLattice r c)) ⊆
       AddSubmonoid.closure ((s0 : Set (ExponentLattice r c)) ∪ ⋃ l, (fun s => s - g l) '' S l) := by

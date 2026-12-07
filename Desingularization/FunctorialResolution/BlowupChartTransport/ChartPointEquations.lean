@@ -30,7 +30,6 @@ lemma pow_mem_diagonal_piece (Q : BigradedData A K) {x : K} {i : ℕ} (hx : x �
     rw [pow_succ]
     have h := Q.mul_mem_piece _ _ _ _ ih hx
     convert h using 2
-    refine Prod.ext ?_ ?_ <;> simp [Nat.mul_succ]
 
 lemma mem_gradedPiece_cast (Q : BigradedData A K) {x : K} {ν ν' : ℕ × ℕ} (hx : x ∈ Q.piece ν) (h : ν = ν') : x ∈ Q.piece ν' := by
   subst h

@@ -126,7 +126,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n m' : ℕ}
   (hX : ∀ l, X l ∈ O) {E : Type u} [NormedField E] (ψ : O →+* E)
 
 lemma isBdd_pderiv {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : Fin n) :
-    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pderiv P m f) := by
+    Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPowerSeries.pderiv (R := P) m f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun n => ?_⟩
   rw [coeff_pderiv, norm_mul]
@@ -153,7 +153,7 @@ lemma isBdd_pthRootComponent {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P
 
 include hO in
 noncomputable def pderivBounded (m : Fin n) (f : O) : O :=
-  ⟨pderiv P m (f : MvPowerSeries (Fin n) P), (hO _).mpr (isBdd_pderiv ((hO _).mp f.2) m)⟩
+  ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (isBdd_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
 lemma eq_sum_prod_X_pow_mul_pthRootComponent_pow {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *
@@ -172,7 +172,7 @@ lemma coeff_single_taylor_psi_eq_psi_pderiv (p : ℕ) [Fact p.Prime] [CharP P p]
       C (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z' i) + X i) (l : Fin n) (f : O) :
     coeff (Finsupp.single (Sum.inl l) 1) (T (ψ f)) = ψ (pderivBounded hO l f) := by
   classical
-  set Dm : E → E := fun x => constantCoeff (pderiv E (Sum.inl l) (T x)) with hDm
+  set Dm : E → E := fun x => constantCoeff (MvPowerSeries.pderiv (R := E) (Sum.inl l) (T x)) with hDm
   have hDm_eq : ∀ x, Dm x = coeff (Finsupp.single (Sum.inl l) 1) (T x) := fun x => by
     simp [hDm, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
   have hDer : IsDerivationOver (RingHom.id E) Dm := by

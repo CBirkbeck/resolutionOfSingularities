@@ -49,7 +49,7 @@ theorem inertiaInvariants_localization_essentiallyEtale (hE29 : UnramifiedOverNo
     exact hinjN (congrArg Subtype.val hxy)
 
   have hmax : (NN.comap (algebraMap P (integralClosure P N))) = maximalIdeal P :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal NN)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal NN)
   have hlocal : IsLocalHom (algebraMap P (Localization.AtPrime q)) := by
     refine ⟨fun p hp => ?_⟩
     rw [IsScalarTower.algebraMap_apply P (integralClosureIn P F')] at hp

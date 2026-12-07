@@ -100,7 +100,7 @@ theorem isGaussVariable_zero_of_isGaussTuple {N : ℕ} {a : Fin (N + 1) → Ω} 
     intro m
     rw [← MvPolynomial.finSuccEquiv_coeff_coeff]
     simp only [F, map_sum, map_mul, map_pow, finSuccEquiv_rename_succ, MvPolynomial.finSuccEquiv_X_zero,
-      Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow]
+      Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
     rw [Finset.sum_eq_single i (fun j _ hji => if_neg (Ne.symm hji)) (fun h => absurd hiT h), if_pos rfl]
   have hP : w (evt (Pt i)) ≤ w (evalTuple K a F) := by
     refine evalTuple_le_of_coeff_le hta _ _ fun m => ?_

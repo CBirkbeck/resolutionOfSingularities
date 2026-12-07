@@ -41,7 +41,7 @@ theorem e_of_join_zero (hB : G.ExistsBump) (hG : G.CanGlue) (hC : G.HasLocalChar
       obtain ⟨r', g1, g2⟩ := hG 0 K' (β v) _ _ s' r hsat.1 h1 h4 h5 h6
       exact ⟨r', Desingularization.Patching.UniformizationData.SeeingModels.subset_seenLocus_of_sublevel_superlevel h1 (fun w hw => (Desingularization.Patching.UniformizationData.mem_seenLocus_mul_iff.1 (hs' ⟨hw.1, hw.2.trans h2.le⟩)).1) h3 g1 g2⟩
   obtain ⟨t, -, ht⟩ := hK.1.elim_nhds_subcover (fun v => {w | (β v).logAbs w < (β v).logAbs v / 2}) fun v _ =>
-    (isOpen_lt (β v).continuous_logAbs continuous_const).mem_nhds (by have := hneg v; show (β v).logAbs v < _; linarith)
+    (isOpen_lt (β v).continuous_logAbs continuous_const).mem_nhds (show (β v).logAbs v < (β v).logAbs v / 2 by linarith only [hneg v])
   intro J
   obtain ⟨r, hr⟩ := key t J
   refine ⟨r, fun w hw => hr ?_⟩

@@ -27,7 +27,7 @@ lemma map_restrict (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : IsInRange j I) :
   exact ⟨⟨m, hI m hm⟩, rfl⟩
 
 lemma restriction_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : residue hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
-  ext m; rw [restriction_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  ext m; rw [restriction_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma mem_range_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : IsInRange j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical

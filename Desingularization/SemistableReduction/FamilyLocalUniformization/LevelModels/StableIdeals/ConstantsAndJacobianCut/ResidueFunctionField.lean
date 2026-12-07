@@ -33,7 +33,9 @@ theorem functionField_of_isResidueMap {ResField : Type u} [Field ResField] [Alge
       rw [Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.extendByZero_eq_of_mem ρ (hAR y hy)] at ihy
       rw [Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.extendByZero_eq_of_mem ρ (add_mem (hAR x hx) (hAR y hy)),
         show (⟨x + y, add_mem (hAR x hx) (hAR y hy)⟩ : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)
-          = ⟨x, hAR x hx⟩ + ⟨y, hAR y hy⟩ from rfl, map_add]
+          = ⟨x, hAR x hx⟩ + ⟨y, hAR y hy⟩ from rfl]
+      change ρ.toRingHom (_ + _) ∈ F
+      rw [RingHom.map_add]
       exact add_mem ihx ihy
     | mul x y hx hy ihx ihy =>
       rw [Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.extendByZero_eq_of_mem ρ (hAR x hx)] at ihx

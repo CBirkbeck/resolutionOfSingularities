@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.Defs
 import LargeCharacteristic.PBasis
 
@@ -93,7 +94,7 @@ def jacobianSeries_sub (p : ℕ) (F : Subfield κ) (n m : ℕ) : Subring (MvPoly
     intro f g hf hg
     simp only [Set.mem_ofPred_eq] at hf hg ⊢
     intro β
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     refine ⟨fun h j => ?_, jacobianSeries_mem_psSub.mp
       (Subring.add_mem _ (jacobianSeries_mem_psSub.mpr (hf β).2) (jacobianSeries_mem_psSub.mpr (hg β).2))⟩
     by_cases h1 : MvPolynomial.coeff β f = 0
@@ -103,7 +104,7 @@ def jacobianSeries_sub (p : ℕ) (F : Subfield κ) (n m : ℕ) : Subring (MvPoly
   zero_mem' := by
     simp only [Set.mem_ofPred_eq]
     intro β
-    exact ⟨by simp, jacobianSeries_mem_psSub.mp (by simp only [MvPolynomial.coeff_zero]; exact Subring.zero_mem _)⟩
+    exact ⟨by simp, jacobianSeries_mem_psSub.mp (by simp only [MvPolynomial.coeff_zero_apply]; exact Subring.zero_mem _)⟩
   neg_mem' := by
     intro f hf
     simp only [Set.mem_ofPred_eq] at hf ⊢
@@ -242,9 +243,9 @@ private def jacobianSeries_polyMap {R : Type*} [CommRing R] {σ : Type*} (δ : R
     rw [MvPolynomial.coeff_addMonoidAlgebraMap]
     simp
   map_add' f g := MvPolynomial.ext _ _ fun β => by
-    rw [MvPolynomial.coeff_add, MvPolynomial.coeff_addMonoidAlgebraMap,
+    rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_addMonoidAlgebraMap,
       MvPolynomial.coeff_addMonoidAlgebraMap, MvPolynomial.coeff_addMonoidAlgebraMap,
-      MvPolynomial.coeff_add, map_add]
+      MvPolynomial.coeff_add_apply, map_add]
 
 private theorem jacobianSeries_coeff_polyMap {R : Type*} [CommRing R] {σ : Type*} (δ : R →+ R)
     (f : MvPolynomial σ R) (β : σ →₀ ℕ) :
@@ -257,7 +258,7 @@ private theorem jacobianSeries_polyMap_mul {R : Type*} [CommRing R] {σ : Type*}
       f * jacobianSeries_polyMap δ g + g * jacobianSeries_polyMap δ f := by
   classical
   refine MvPolynomial.ext _ _ fun β => ?_
-  rw [jacobianSeries_coeff_polyMap, MvPolynomial.coeff_add, mul_comm g, MvPolynomial.coeff_mul,
+  rw [jacobianSeries_coeff_polyMap, MvPolynomial.coeff_add_apply, mul_comm g, MvPolynomial.coeff_mul,
     MvPolynomial.coeff_mul, MvPolynomial.coeff_mul, map_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun x _ => ?_
   simp only [jacobianSeries_coeff_polyMap, hδ]
@@ -278,9 +279,9 @@ theorem jacobianSeries_exists_derivation_t (n m : ℕ) (i : Fin n) :
       MvPowerSeries.coeff α (MvPolynomial.coeff β (D f)) =
         ((α i : κ) + 1) * MvPowerSeries.coeff (α + Finsupp.single i 1) (MvPolynomial.coeff β f) := by
   have hl : ∀ a b : MvPowerSeries (Fin n) κ,
-      (MvPowerSeries.pderiv κ i).toLinearMap.toAddMonoidHom (a * b) =
-        a * (MvPowerSeries.pderiv κ i).toLinearMap.toAddMonoidHom b +
-          b * (MvPowerSeries.pderiv κ i).toLinearMap.toAddMonoidHom a := fun a b => by
+      (MvPowerSeries.pderiv (R := κ) i).toLinearMap.toAddMonoidHom (a * b) =
+        a * (MvPowerSeries.pderiv (R := κ) i).toLinearMap.toAddMonoidHom b +
+          b * (MvPowerSeries.pderiv (R := κ) i).toLinearMap.toAddMonoidHom a := fun a b => by
     simp only [LinearMap.toAddMonoidHom_coe, Derivation.coeFn_coe, Derivation.leibniz, smul_eq_mul]
   refine ⟨Derivation.mk' (jacobianSeries_polyMap _).toIntLinearMap fun a b => by
       simp only [smul_eq_mul]

@@ -122,10 +122,10 @@ theorem MonicSystem.specZeroAsm_setup [NeZero N] [Finite ι] (g : Gauge N) (hg :
   have hred : F''.map S'.red = MonicSystem.specTranslate ((F.map (MvPowerSeries.map j₀)).map
       (renameEquiv S.k (Fintype.equivFin σ)).toRingEquiv.toRingHom) (fun i => S.red (κc i)) := by
     rw [MonicSystem.specTranslate_map]
-    congr 1
+    change MonicSystem.specTranslate (F'.map S.red) (fun i => S.red (κc i)) = _
+    apply congrArg (fun G => MonicSystem.specTranslate G (fun i => S.red (κc i)))
     simp only [F', MonicSystem.map_map]
     rw [← hred₀]
-    rfl
   have hinv : (F''.map S'.red).inv g = F.inv g := by
     rw [hred, MonicSystem.specTranslate_inv, LargeCharacteristic.MonicSystem.inv_map_ringEquiv _ _ (Fintype.equivFin σ),
       CharZero.MonicSystem.inv_map_of_ringHom F g hg (by omega) j₀]

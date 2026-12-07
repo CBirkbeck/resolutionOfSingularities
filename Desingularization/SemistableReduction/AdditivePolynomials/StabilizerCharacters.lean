@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.WoundStabilizerReduction
 open MvPolynomial Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames Desingularization.SemistableReduction.AdditivePolynomials.TriangularEchelonReduction
 
@@ -32,7 +33,7 @@ theorem exists_character_vanishing_on_stabilizer : ExistsCharacterVanishingOnSta
     exact mo.coeff_degree_ne_zero_iff.2 hWS0
   · intro R _ _ g hg hst
     obtain ⟨x, rfl⟩ := hg
-    rw [aeval_candidateCharacter, (stabilizesSpan_iff_reducedSubs_eq_zero h hs (isUnitriangular_unipotentTower_matrix_map T x)).1 hst s0, coeff_zero]
+    rw [aeval_candidateCharacter, (stabilizesSpan_iff_reducedSubs_eq_zero h hs (isUnitriangular_unipotentTower_matrix_map T x)).1 hst s0, MvPolynomial.coeff_zero_apply]
   · intro R _ _ O hO g hg hI
     obtain ⟨x, rfl⟩ := hg
     rw [aeval_candidateCharacter]

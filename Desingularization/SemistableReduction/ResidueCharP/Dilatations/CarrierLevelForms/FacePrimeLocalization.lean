@@ -169,12 +169,21 @@ theorem isFace_unitFace (hB : Desingularization.SemistableReduction.TerminalPres
   · refine ⟨MonomialIdealExponents.mul_mem_polytopeMonoidNonzero hq hq', ?_⟩
     rw [Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.monomialTerm_mul]; exact VerticalResolutionHypotheses.valuationRing_isUnitIn_mul h.1.2 h.2.2
 
-def facePrimeIdeal (L : FunctionFieldFormOver g B K) (t : Fin m → Fin r → g.Ebˣ) (e : Fin r → L.FormFieldˣ) (S : Subalgebra L.valuation.integer L.FormField) (F : Set (L.E × (Fin r → ℤ))) :
+noncomputable def facePrimeIdeal (L : FunctionFieldFormOver g B K) (t : Fin m → Fin r → g.Ebˣ) (e : Fin r → L.FormFieldˣ) (S : Subalgebra L.valuation.integer L.FormField) (F : Set (L.E × (Fin r → ℤ))) :
     Ideal S where
   carrier := {a | (a : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S}
-  add_mem' := fun ha hb => Submodule.add_mem _ ha hb
-  zero_mem' := Submodule.zero_mem _
-  smul_mem' := fun c _ ha => Submodule.smul_mem _ c ha
+  add_mem' {a b} ha hb := by
+    change (a : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at ha
+    change (b : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at hb
+    change (a : L.FormField) + b ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S
+    exact Submodule.add_mem _ ha hb
+  zero_mem' := by
+    change (0 : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S
+    exact Submodule.zero_mem _
+  smul_mem' c x hx := by
+    change (x : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at hx
+    change c • (x : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S
+    exact Submodule.smul_mem _ c hx
 
 noncomputable def localizationAtFacePrime (L : FunctionFieldFormOver g B K) (t : Fin m → Fin r → g.Ebˣ) (e : Fin r → L.FormFieldˣ) (S : Subalgebra L.valuation.integer L.FormField) (F : Set (L.E × (Fin r → ℤ))) :
     Subalgebra L.valuation.integer L.FormField :=
@@ -183,7 +192,12 @@ noncomputable def localizationAtFacePrime (L : FunctionFieldFormOver g B K) (t :
 theorem facePrimeIdeal_isPrime (hA' : IsLogChartWith L A' t e z) {S : Subalgebra L.valuation.integer L.FormField} (hS : S ∈ spec A') {F : Set (L.E × (Fin r → ℤ))}
     (hF : IsFace L.toDiscreteSubfieldOver t F) (hUF : unitFace L t e S ⊆ F) : (facePrimeIdeal L t e S F).IsPrime := by
   obtain ⟨h1, h2⟩ := logChartFaceIdealPrime _ g B K L A' r s m t e z hA' S hS F hF hUF
-  exact ⟨fun h => h1 ((Ideal.eq_top_iff_one _).1 h), fun {a b} hab => h2 a a.2 b b.2 hab⟩
+  refine ⟨fun h => h1 ?_, fun {a b} hab => ?_⟩
+  · have hm := (Ideal.eq_top_iff_one _).1 h
+    change (1 : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at hm
+    exact hm
+  · change (a : L.FormField) * b ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at hab
+    exact h2 a a.2 b b.2 hab
 
 theorem self_le_localizationAtFacePrime {S : Subalgebra L.valuation.integer L.FormField} {F : Set (L.E × (Fin r → ℤ))} : S ≤ localizationAtFacePrime L t e S F :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
@@ -212,6 +226,7 @@ theorem le_localizationAtFacePrime_of_unitFace_subset (hB : Desingularization.Se
     have hsub : {x | ∃ q ∈ polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F, x = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm e q} ⊆ nonunitsIn R' := by
       rintro _ ⟨q, hq, rfl⟩
       exact ⟨hPR (MonomialIdealExponents.monomialTerm_mem_logChartAlgebra hq.1.1), fun hu => hq.2 (hUF ⟨hq.1, hu⟩)⟩
+    change (a : L.FormField) ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S at ha
     have h1 : (a : L.FormField) ∈ span R' (nonunitsIn R') := Submodule.span_mono hsub (EtaleInclusionFlatness.mem_span_of_le hSR ha)
     rwa [hB.nonU_add hloc.1] at h1
   intro w hw
@@ -225,7 +240,9 @@ theorem unitFace_localizationAtFacePrime_subset {S : Subalgebra L.valuation.inte
   intro q hq
   by_contra hqF
   have hmem : (⟨_, hPS (MonomialIdealExponents.monomialTerm_mem_logChartAlgebra (z := z) hq.1.1)⟩ : S) ∈ facePrimeIdeal L t e S F :=
-    Submodule.subset_span ⟨q, ⟨hq.1, hqF⟩, rfl⟩
+    by
+      change monomialTerm e q ∈ monomialIdeal L e (polytopeMonoidNonzero L.toDiscreteSubfieldOver t \ F) S
+      exact Submodule.subset_span ⟨q, ⟨hq.1, hqF⟩, rfl⟩
   exact ((isUnitIn_localizationAtFacePrime_iff hP _).1 hq.2) hmem
 
 theorem termExponents_eq_localizationAtFacePrime_unitFace (hLM : LogChartMonomialsUnitTimesTerm.{u}) (hB : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties L.valuation) (hVr : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.VarietyProperties L.valuation) (hA' : IsLogChartWith L A' t e z)

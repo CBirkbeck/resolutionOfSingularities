@@ -8,10 +8,13 @@ variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 def HasOpNormLe (v : Valuation K ℝ≥0) (S : Module.End k K) (M : ℝ≥0) : Prop := ∀ h, v (S h) ≤ M * v h
 
+open scoped IsMulCommutative in
 noncomputable def eval {n : ℕ} (T : Fin n → Module.End k K) (hc : ∀ i j, T i * T j = T j * T i) :
     MvPolynomial (Fin n) k →ₐ[k] Module.End k K :=
-  letI : CommRing (Algebra.adjoin k (Set.range T)) := Algebra.adjoinCommRingOfComm k (by
-    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩; exact hc i j)
+  have : IsMulCommutative (Algebra.adjoin k (Set.range T)) :=
+    Algebra.isMulCommutative_adjoin k (by
+      rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ _
+      exact hc i j)
   (Algebra.adjoin k (Set.range T)).val.comp
     (MvPolynomial.aeval fun i => ⟨T i, Algebra.subset_adjoin ⟨i, rfl⟩⟩)
 

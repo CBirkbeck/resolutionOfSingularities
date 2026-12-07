@@ -163,7 +163,7 @@ end
 section
 variable {k K L : Type u} [Field k] [Field K] [Algebra k K] [Field L] [Algebra k L]
 
-def chamberDivisorIdeal (F : GradedExtension k K L) (C : Chamber F) : _root_.Desingularization.LogRegularModels.IdealSheaf k K := fun R => _root_.Desingularization.LogRegularModels.radical R (_root_.Desingularization.LogRegularModels.pullback C.space (chamberIdeal F C) R)
+noncomputable def chamberDivisorIdeal (F : GradedExtension k K L) (C : Chamber F) : _root_.Desingularization.LogRegularModels.IdealSheaf k K := fun R => _root_.Desingularization.LogRegularModels.radical R (_root_.Desingularization.LogRegularModels.pullback C.space (chamberIdeal F C) R)
 
 variable {F : GradedExtension k K L} {C : Chamber F}
 

@@ -80,7 +80,9 @@ theorem exists_algEquiv_specializes_over_intermediateField (κ₀ : Intermediate
   classical
   let A := MvPolynomial ι L
   let S := MvPolynomial ι κ₀
+  have : Module.Free L κ₀ := Module.Free.of_divisionRing L κ₀
   have : Module.Flat A S := Module.Flat.isBaseChange L A κ₀ S (Algebra.IsPushout.out)
+  have : Algebra.HasGoingDown A S := Algebra.HasGoingDown.of_flat
   let p : Ideal A := RingHom.ker (MvPolynomial.aeval x : A →ₐ[L] κ)
   let Q : Ideal S := RingHom.ker (MvPolynomial.aeval x' : S →ₐ[κ₀] κ)
   have : p.IsPrime := RingHom.ker_isPrime _

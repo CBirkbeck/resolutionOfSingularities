@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesDefs
 import Desingularization.LogResolution.UniformizationStates.ClopenDiagonalNeighborhood
 universe u

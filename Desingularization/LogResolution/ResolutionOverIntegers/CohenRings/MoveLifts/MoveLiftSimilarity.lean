@@ -64,7 +64,7 @@ theorem exists_isLift_isSimilar_of_isMoveLift (V : PerfectCompleteValuation p O)
       exact (RingHom.congr_fun hcong e).symm
     · intro b
       simp only [RingHom.comp_apply, hrC]
-      rw [hOB'.2 b, hιX b, map_neg, hE₁aM, hq, Ideal.Quotient.factor_mk]
+      rw [hOB'.2 b, hιX b, RingHom.map_neg, hE₁aM, hq, Ideal.Quotient.factor_mk]
       simp
   have hback : q.comp ρP = q.comp (ρB'.comp τL.tau) := by
     ext e

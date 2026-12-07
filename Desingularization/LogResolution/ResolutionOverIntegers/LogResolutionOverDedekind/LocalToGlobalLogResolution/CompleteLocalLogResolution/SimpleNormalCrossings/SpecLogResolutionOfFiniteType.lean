@@ -56,8 +56,8 @@ theorem isSncAt_comap_of_isIso_stalkMap {W Y : Scheme.{u}} (ρ : W ⟶ Y) (w : W
 variable {B : Type u} [CommRing B]
 
 theorem stalkIdeal_idealSheafSpanSingleton (r : B) (x : Spec (CommRingCat.of B)) :
-    stalkIdeal (idealSheafSpanSingleton r) x = Ideal.span {(Spec (CommRingCat.of B)).presheaf.germ ⊤ x trivial
-      ((Scheme.ΓSpecIso (CommRingCat.of B)).inv r)} := by
+    stalkIdeal (idealSheafSpanSingleton r) x = Ideal.span {((Spec (CommRingCat.of B)).presheaf.germ ⊤ x trivial
+      ((Scheme.ΓSpecIso (CommRingCat.of B)).inv r))} := by
   rw [stalkIdeal_eq_map_germ (idealSheafSpanSingleton r) x ⟨⊤, isAffineOpen_top _⟩ trivial, idealSheafSpanSingleton, Desingularization.Blowup.specIdealSheaf_ideal_top, Ideal.map_map,
     Ideal.map_span, Set.image_singleton]
   rfl

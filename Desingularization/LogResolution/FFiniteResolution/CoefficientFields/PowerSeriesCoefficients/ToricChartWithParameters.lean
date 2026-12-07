@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartExistence
 open scoped NNReal IntermediateField
 
@@ -153,9 +154,13 @@ theorem existsToricChartWithParams : ExistsToricChartWithParams.{u} p := by
       obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 h1
       refine (Submodule.mem_span_range_iff_exists_fun _).2 ⟨fun j => e.symm (a j), ?_⟩
       apply e.injective
-      rw [← ha, map_sum]
+      rw [← ha]
+      change e.toRingHom (∑ j, _) = _
+      rw [e.toRingHom.map_finsetSum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [smul_eq_mul, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply]
+      rw [smul_eq_mul, smul_eq_mul, map_mul]
+      change e (e.symm (a j)) * e (zR j) = _
+      rw [RingEquiv.apply_symm_apply]
       rfl
   have hdim' : ringKrullDim R' = ((Desingularization.rationalRank (Desingularization.restrict w l1) + c : ℕ) : WithBot ℕ∞) := by
     rw [ringKrullDim_eq_of_ringEquiv e, hdim1]

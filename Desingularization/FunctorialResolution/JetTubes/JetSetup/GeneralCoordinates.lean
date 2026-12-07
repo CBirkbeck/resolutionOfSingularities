@@ -64,6 +64,7 @@ lemma canonical_general_coordinates (hu : S.FrameDenominatorIsUnit TA g Jm) (hin
     simp only [AlgHom.id_apply]
   · refine (coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).trans ?_
     simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl, AlgHom.id_apply]
+    rfl
   · refine (coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).trans
       ((coordinate_image_on_coordinates S TA g Jm hu b).trans ?_)
     simp only [AlgHom.id_apply]
@@ -93,7 +94,7 @@ private theorem canonicalPoint_parameterSubstitution (hu : S.FrameDenominatorIsU
       have hs : S.parameterSubstitution (MvPolynomial.X (Sum.inr ())) = MvPolynomial.X none := by
         simp [parameterSubstitution]
       have hci : S.coordinateImage TA g Jm hu (Sum.inr (Sum.inl ())) = S.canonicalParameter TA g Jm := by
-        simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl]
+        rfl
       exact (congrArg (S.canonicalPoint TA g Jm hu) hs).trans ((canonical_point_on_parameter S TA g Jm hu).trans
         (hci.symm.trans ((coordinateFieldMap_algebraMap_X S TA g Jm hu hinj _).symm.trans
           (congrArg (S.coordinateFieldMap TA g Jm hu hinj) e.symm))))

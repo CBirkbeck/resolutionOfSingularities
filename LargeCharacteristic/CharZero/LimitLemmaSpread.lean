@@ -107,7 +107,7 @@ theorem limitLemmaSpread_coeff_sum_monomial {A : Type*} [CommRing A] (NN : ℕ) 
       if h : j < NN then x ⟨j, h⟩ else 0 := by
   classical
   rw [Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   split_ifs with h
   · rw [Finset.sum_eq_single ⟨j, h⟩]
     · simp

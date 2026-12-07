@@ -90,7 +90,7 @@ theorem coveredSet_mem_nhdsSet_Kc : ∀ (k K : Type u) [Field k] [CharZero k] [F
       by_contra hn
       have := A.ψ_neg w ⟨hw, hn⟩
       linarith
-    refine Filter.mem_of_superset ((isOpen_interior.inter (isOpen_lt continuous_const hψc)).mem_nhds ⟨hI, h6⟩) ?_
+    refine Filter.mem_of_superset ((isOpen_interior.inter (isOpen_lt continuous_const hψc)).mem_nhds ⟨hI, (show w ∈ {v | 6 < A.ψ v} from h6)⟩) ?_
     rintro v ⟨hv, hv6⟩
     have hv6' : 6 < A.ψ v := hv6
     refine Or.inr ⟨sub1 (Or.inr ?_), ?_⟩
@@ -100,7 +100,7 @@ theorem coveredSet_mem_nhdsSet_Kc : ∀ (k K : Type u) [Field k] [CharZero k] [F
   ·
     rw [not_lt] at h1 h6
     have hc := A.χ_pos w hw (by linarith) (by linarith)
-    refine Filter.mem_of_superset ((isOpen_lt continuous_const hχc).mem_nhds hc) ?_
+    refine Filter.mem_of_superset ((isOpen_lt continuous_const hχc).mem_nhds (show w ∈ {v | 0 < A.χ v} from hc)) ?_
     intro v hv
     have hv' : 0 ≤ A.χ v := le_of_lt hv
     by_cases a : A.ψ v ≤ 16/5

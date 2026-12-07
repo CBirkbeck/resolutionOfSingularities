@@ -78,6 +78,8 @@ theorem maximalIdeal_eq_spanIn_homogeneous (hB : SubalgebraSpecProperties k) (hT
     exact haI
   · intro hf
     rw [← hnon]
-    exact Submodule.span_mono (fun g hg => hg.2.1) hf
+    refine Submodule.span_mono ?_ hf
+    rintro g ⟨_, h, _⟩
+    exact h
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.HomogeneousCells

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.SubfieldReduction
 open Cardinal
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
@@ -131,7 +132,7 @@ theorem exists_uncountable_set_norm_coeff_le_norm_eval (F : Subfield P) (hF : #F
       rfl
     have hne : MvPolynomial.map ρ0 G2 ≠ 0 := fun h => by
       have := congrArg (MvPolynomial.coeff I0) h
-      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero] at this
+      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero_apply] at this
       exact one_ne_zero this
     have hind : AlgebraicIndependent R0 (fun s => ((bs s : B) : Desingularization.NonarchimedeanAnalysis.NormResidueField P)) := hB.1.comp bs hbsinj
     unfold AlgebraicIndependent at hind

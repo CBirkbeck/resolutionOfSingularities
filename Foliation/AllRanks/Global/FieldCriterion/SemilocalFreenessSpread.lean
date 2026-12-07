@@ -65,7 +65,7 @@ theorem exists_free_away_of_primesOver {A B : Type*} [CommRing A] [CommRing B] [
     obtain ⟨P', hPP', hP', hP'p⟩ := exists_le_isPrime_comap_eq p _ hle
     have hd := hdisj P' hP'p
     refine ⟨P'.map (algebraMap B BS), ?_, IsLocalization.isPrime_of_isPrime_disjoint S BS P' hP' hd, ?_⟩
-    · calc Q = (Q.comap (algebraMap B BS)).map (algebraMap B BS) := (IsLocalization.map_comap S BS Q).symm
+    · calc Q = (Q.comap (algebraMap B BS)).map (algebraMap B BS) := (IsLocalization.map_under S BS Q).symm
         _ ≤ P'.map (algebraMap B BS) := Ideal.map_mono hPP'
     · rw [show Ideal.comap (algebraMap B BS) (Ideal.map (algebraMap B BS) P') = P' from
         IsLocalization.under_map_of_isPrime_disjoint S BS hP' hd, hP'p]
@@ -92,7 +92,7 @@ theorem exists_free_away_of_primesOver {A B : Type*} [CommRing A] [CommRing B] [
     have h' : Q₁.asIdeal.comap (algebraMap B BS) = Q₂.asIdeal.comap (algebraMap B BS) :=
       congrArg Subtype.val h
     apply MaximalSpectrum.ext
-    rw [← IsLocalization.map_comap S BS Q₁.asIdeal, ← IsLocalization.map_comap S BS Q₂.asIdeal]
+    rw [← IsLocalization.map_under S BS Q₁.asIdeal, ← IsLocalization.map_under S BS Q₂.asIdeal]
     exact congrArg (Ideal.map (algebraMap B BS)) h'
   have hSle : S ≤ nonZeroDivisors B := by
     rintro _ ⟨a, ha, rfl⟩

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.LiftingData
 open scoped NNReal
 open MvPolynomial
@@ -27,7 +28,7 @@ include hred hL hφ
 
 lemma integralReduction_theta (hY : ∀ i, reduceIntegral U.K' (Yx i) = F.y i) (i i' : Fin F.m) :
     reduceIntegralSubring hred (transitionSeries Dh F l Yx i i') = pairing φ₁ (l i') (substitution Dh.generator (map φ₂ (F.y i))) := by
-  rw [transitionSeries, pairing, map_finsuppSum, ← hY i, ← Dh.reduction_secondDerivative hred φ₁ hL]
+  rw [transitionSeries, pairing, Finsupp.sum, RingHom.map_finsetSum, ← hY i, ← Dh.reduction_secondDerivative hred φ₁ hL]
   refine Finset.sum_congr rfl fun β _ => ?_
   simp only []
   rw [map_mul, coeff_map, integralReduction_apply, taylorExpansion_coe, ← hφ, ringLift_spec]
@@ -40,7 +41,7 @@ theorem basic_identity (hI : descendedIdeal U.K' U.x U.I) (hY : ∀ i, reduceInt
   let T : MvPolynomial (Fin U.M) (integralSubring U) :=
     twistedSeries Dh.Θ Dh.cc (Yx i) - ∑ i', C (transitionSeries Dh F l Yx i i') * map (taylorExpansionIntegral U) (Yx i')
   have hmem : map (reduceIntegralSubring hred) T ∈ U.I.map (map φ₁) := by
-    simp only [T, map_sub, map_sum, map_mul, map_C, Dh.reduction_secondDerivative hred φ₁ hL, map_taylorExpansion hred φ₁ hφ, hY,
+    simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.reduction_secondDerivative hred φ₁ hL, map_taylorExpansion hred φ₁ hφ, hY,
       integralReduction_theta Dh hred φ₁ hL hφ F l Yx hY, ← hΘ']
     exact h3 i
   have hT := (last_mem_ideal hred φ₁ hL T).2 hmem

@@ -68,7 +68,7 @@ theorem residue_sum {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → Ω
 theorem le_prod {ι : Type*} (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, w (f i) ≤ 1) :
     w (∏ i ∈ s, f i) ≤ 1 := by
   rw [map_prod]
-  exact Finset.prod_le_one (fun _ _ => zero_le) h
+  exact Finset.prod_le_one₀ (fun _ _ => zero_le) h
 
 theorem residue_prod {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → Ω) (h : ∀ i ∈ s, w (f i) ≤ 1) :
     residueMap w (∏ i ∈ s, f i) = ∏ i ∈ s, residueMap w (f i) := by

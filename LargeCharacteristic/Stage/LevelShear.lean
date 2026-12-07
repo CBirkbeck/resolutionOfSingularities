@@ -45,7 +45,7 @@ theorem levelShearIncl_injective : Function.Injective (levelShearIncl st) := by
 def levelShearMapFun (hst' : IsLevelSuccessor st FF e st') (x : st'.algebra) : Laurent st.algebra 1 :=
   AddMonoidAlgebra.ofCoeff (Finsupp.ofSupportFinite
     (fun k => (⟨_, levelShearMap_coeff_mem st FF e st' hst' x k⟩ : st.algebra))
-    ((laurentShear e (x : Laurent R (r + 1))).coeff.finite_support.subset fun k hk => by
+    ((laurentShear e (x : Laurent R (r + 1))).coeff.hasFiniteSupport.subset fun k hk => by
       simp only [Function.mem_support, ne_eq] at hk ⊢
       intro h0
       exact hk (Subtype.ext h0)))

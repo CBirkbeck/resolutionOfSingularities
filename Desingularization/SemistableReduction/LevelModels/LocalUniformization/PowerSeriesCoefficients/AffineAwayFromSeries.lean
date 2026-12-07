@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.CongruentToOne
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -56,7 +57,7 @@ theorem exists_constantCoeff_eq_one_expansion_sub_C_mem (B : Subalgebra vk.integ
         linear_combination -e
       rw [e']
       exact q.mul_mem_right _ (hT _ rfl)
-    · simp only [RingHom.comp_apply, ← map_mul, ← map_sum]
+    · simp only [RingHom.comp_apply, ← map_mul, ← (Ideal.Quotient.mk q).map_finsetSum]
       rw [Ne, Ideal.Quotient.eq_zero_iff_mem]
       exact hh
 

@@ -152,10 +152,10 @@ theorem exists_mul_pow_mem_of_mem_normalize (R1 : Subalgebra Λ K) (hR1 : ∀ x 
 section
 variable (R1 : Subalgebra Λ K) [IsFractionRing R1 K] {l : ℕ} (f : Fin (l + 1) → R1)
 
-abbrev adjoinQuotients : Subalgebra R1 (FractionRing R1) :=
+noncomputable abbrev adjoinQuotients : Subalgebra R1 (FractionRing R1) :=
   Algebra.adjoin R1 (Set.range fun i => algebraMap R1 (FractionRing R1) (f i) / algebraMap R1 (FractionRing R1) (f 0))
 
-abbrev integralClosureAdjoin : Subalgebra (adjoinQuotients R1 f) (FractionRing R1) := integralClosure (adjoinQuotients R1 f) (FractionRing R1)
+noncomputable abbrev integralClosureAdjoin : Subalgebra (adjoinQuotients R1 f) (FractionRing R1) := integralClosure (adjoinQuotients R1 f) (FractionRing R1)
 
 abbrev adjoinQuotientsInField : Subalgebra R1 K := Algebra.adjoin R1 (Set.range fun i => (f i : K) / (f 0 : K))
 

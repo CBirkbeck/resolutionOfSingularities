@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.PowerSeriesOnUnitBall
 open IntermediateField
 open scoped NNReal
@@ -65,12 +66,16 @@ noncomputable def axisSeriesRingHom [CompleteSpace Ω] : axisSubalgebra A →+* 
     simp [axisCoeff_zero]
   map_add' f g := by
     unfold seriesValue
-    simp only [axisCoeff_add, map_add]
-    exact tsum_add_mul_pow (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [axisCoeff_add, RingHom.map_add]
+    exact tsum_add_mul_pow
+      (a := fun e => π₂ (axisCoeff A C hS f e)) (b := fun e => π₂ (axisCoeff A C hS g e))
+      (fun e => hπ _) (fun e => hπ _) hζ
   map_mul' f g := by
     unfold seriesValue
-    simp only [axisCoeff_mul, map_sum, map_mul]
-    exact tsum_sum_antidiagonal_mul_pow_eq_mul (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [axisCoeff_mul, RingHom.map_finsetSum, map_mul]
+    exact tsum_sum_antidiagonal_mul_pow_eq_mul
+      (a := fun e => π₂ (axisCoeff A C hS f e)) (b := fun e => π₂ (axisCoeff A C hS g e))
+      (fun e => hπ _) (fun e => hπ _) hζ
 
 theorem axisSeriesRingHom_apply [CompleteSpace Ω] (f : axisSubalgebra A) : axisSeriesRingHom A C hS hπ hζ f = ∑' e, π₂ (axisCoeff A C hS f e) * ζ ^ e := rfl
 

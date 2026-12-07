@@ -108,7 +108,8 @@ theorem exists_toricAdicChart_of_adicComplete_lift {Λ K : Type u} [CommRing Λ]
     rw [Ideal.mem_jacobson_bot] at hj
     have := (hj y').map (Ideal.Quotient.mk (Ideal.span {T.boundaryEquation}))
     simpa [map_add, map_mul, map_one] using this
-  have : IsHausdorff (Ideal.span {t}) (S ⧸ Ideal.span {T.boundaryEquation}) := IsHausdorff.of_le_jacobson _ _ hjac
+  have : IsHausdorff (Ideal.span {t}) (S ⧸ Ideal.span {T.boundaryEquation}) := IsHausdorff.of_le_jacobson _ _ (by
+    simpa only [Ideal.jacobson_bot] using hjac)
   have hf0 : f ≠ 0 := fun h => unitMonomial_ne_zero e α (congrArg Subtype.val h)
   have hinj : Function.Injective ψ := by
     refine injective_of_injective_mod_span ψ t (fun m hm => ?_) (fun d hd => ?_)

@@ -25,7 +25,7 @@ lemma coe_expOneNonneg_zpow (n : ℤ) : ((expOneNonneg ^ n : ℝ≥0) : ℝ) = R
 
 lemma withZeroExp_toReal_eq_exp (n : ℤ) : ((toNNReal expOneNonneg_ne_zero (WithZero.exp n) : ℝ≥0) : ℝ) = Real.exp n := by
   rw [toNNReal_neg_apply expOneNonneg_ne_zero (WithZero.exp_ne_zero), coe_expOneNonneg_zpow]
-  simp [WithZero.exp]
+  rw [WithZero.log_exp]
 
 def ratFuncAlgHomLaurentSeries : RatFunc kk →ₐ[kk] LaurentSeries kk :=
   { algebraMap (RatFunc kk) (LaurentSeries kk) with

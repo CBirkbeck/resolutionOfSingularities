@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Foliation.CodimOne.ClosedForms.TorusAndWeightStatements
 
@@ -168,13 +169,13 @@ theorem PowerSeriesDerivations.derivation_sum_apply {R A M ι : Type*} [CommSemi
   rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]; rfl
 
 theorem PowerSeriesDerivations.sum_smul_pderiv_apply_X [DecidableEq σ] (c : σ → MvPowerSeries σ K) (i : σ) :
-    (∑ j, c j • pderiv K j) (X i) = c i := by
+    (∑ j, c j • MvPowerSeries.pderiv (R := K) j) (X i) = c i := by
   rw [derivation_sum_apply]
   simp [Derivation.smul_apply, pderiv_X, Pi.single_apply]
 
 theorem PowerSeriesDerivations.derivation_eq_sum_smul_pderiv [DecidableEq σ] (D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) :
-    D = ∑ j, D (X j) • pderiv K j := by
-  have := derivation_eq_zero_of_apply_X (D - ∑ j, D (X j) • pderiv K j)
+    D = ∑ j, D (X j) • MvPowerSeries.pderiv (R := K) j := by
+  have := derivation_eq_zero_of_apply_X (D - ∑ j, D (X j) • MvPowerSeries.pderiv (R := K) j)
     (fun i => by rw [Derivation.sub_apply, sum_smul_pderiv_apply_X, sub_self])
   exact sub_eq_zero.mp this
 

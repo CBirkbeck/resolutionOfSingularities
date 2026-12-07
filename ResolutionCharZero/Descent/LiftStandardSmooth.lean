@@ -141,7 +141,7 @@ private theorem toBaseChange_map (f : MvPolynomial ι S) :
       Algebra.algebraMap_eq_smul_one a, Algebra.algebraMap_eq_smul_one a,
       Algebra.TensorProduct.one_def, TensorProduct.tmul_smul]
   next p q hp hq =>
-    simp [hp, hq, TensorProduct.tmul_add]
+    simp [hp, hq, TensorProduct.tmul_add, RingHom.map_add]
   next p i hp =>
     have hX : toBaseChange hsurj P (MvPolynomial.X i)
         = (1 : R) ⊗ₜ[S] (algebraMap (LiftQuot hsurj P) (LiftAlgebra hsurj P)
@@ -156,8 +156,8 @@ private theorem toBaseChange_relation_eq_zero (j : σ) :
       (liftRelation hsurj P j) = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self j))
   have h := toBaseChange_map hsurj P (liftRelation hsurj P j)
-  rw [map_liftRelation hsurj P j, hz] at h
-  simpa using h
+  rw [map_liftRelation hsurj P j, hz, map_zero, TensorProduct.tmul_zero] at h
+  exact h
 
 private theorem toBaseChange_eq_zero_of_aeval_eq_zero (q : MvPolynomial ι R)
     (hq : (MvPolynomial.aeval P.val : MvPolynomial ι R →ₐ[R] B) q = 0) :
@@ -448,9 +448,8 @@ theorem baseChangeHom_bijective : Function.Bijective (baseChangeHom hsurj P) := 
   constructor
   · have hleft : Function.LeftInverse (fromB hsurj P) (baseChangeHom hsurj P) := by
       intro t
-      refine TensorProduct.induction_on t ?_ ?_ ?_
-      · simp
-      · intro r x
+      induction t using TensorProduct.inductionOn with
+      | tmul r x =>
         have h1 : baseChangeHom hsurj P (r ⊗ₜ[S] x)
             = algebraMap R B r * liftChart hsurj P x := by
           simp only [baseChangeHom, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
@@ -458,8 +457,8 @@ theorem baseChangeHom_bijective : Function.Bijective (baseChangeHom hsurj P) := 
             = r ⊗ₜ[S] (1 : LiftAlgebra hsurj P) := (fromB hsurj P).commutes r
         rw [h1, _root_.map_mul, h2, fromB_liftChart,
           Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-      · intro a b ha hb
-        rw [map_add, map_add, ha, hb]
+      | add a b ha hb =>
+        rw [map_add (baseChangeHom hsurj P), map_add (fromB hsurj P), ha, hb]
     exact hleft.injective
   · intro b
     obtain ⟨x, hx⟩ := liftChart_surjective hsurj P b

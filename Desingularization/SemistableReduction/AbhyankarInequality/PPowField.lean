@@ -56,7 +56,7 @@ lemma exists_polynomial_natDegree_lt_aeval_eq (K : IntermediateField k Ω) (z : 
     ∃ P : K[X], P.natDegree < p ∧ aeval z P = s := by
   obtain ⟨P₀, rfl⟩ := (mem_adjoin_simple_iff_exists_aeval (p := p) K z hz hzp s).1 hs
   have hm : (X ^ p - C (⟨z ^ p, hzp⟩ : K) : K[X]).Monic := monic_X_pow_sub_C _ hp.out.ne_zero
-  have hd : (X ^ p - C (⟨z ^ p, hzp⟩ : K) : K[X]).natDegree = p := natDegree_X_pow_sub_C
+  have hd : (X ^ p - C (⟨z ^ p, hzp⟩ : K) : K[X]).natDegree = p := natDegree_X_pow_sub_C _
   refine ⟨P₀ %ₘ (X ^ p - C (⟨z ^ p, hzp⟩ : K)), ?_, ?_⟩
   · refine lt_of_lt_of_eq (natDegree_modByMonic_lt _ hm (by
       intro h1; have := congrArg natDegree h1; rw [hd, natDegree_one] at this

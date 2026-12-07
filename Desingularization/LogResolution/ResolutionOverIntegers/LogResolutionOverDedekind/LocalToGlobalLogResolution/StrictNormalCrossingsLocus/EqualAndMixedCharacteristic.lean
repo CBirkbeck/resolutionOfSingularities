@@ -15,7 +15,7 @@ theorem isAdicComplete_quotient_map {T : Type u} [CommRing T] [IsNoetherianRing 
     (hI : IsAdicComplete I T) (K : Ideal T) : IsAdicComplete (I.map (Ideal.Quotient.mk K)) (T ⧸ K) := by
   have e : Ideal.Quotient.mk K = algebraMap T (T ⧸ K) := rfl
   rw [e, IsAdicComplete.map_algebraMap_iff]
-  have hH : IsHausdorff I (T ⧸ K) := IsHausdorff.of_le_jacobson I (T ⧸ K) hI.le_jacobson_bot
+  have hH : IsHausdorff I (T ⧸ K) := IsHausdorff.of_le_jacobson I (T ⧸ K) hI.le_jacobson
   have hP : IsPrecomplete I (T ⧸ K) := by
     rw [← AdicCompletion.of_surjective_iff]
     intro y

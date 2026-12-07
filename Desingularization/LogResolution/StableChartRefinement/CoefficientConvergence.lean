@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.JacobianNormalizedSystem
 open MvPolynomial Filter Topology
 universe u

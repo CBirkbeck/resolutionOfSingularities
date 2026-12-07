@@ -81,7 +81,7 @@ theorem exists_specializes_isDVRSubalgebra_of_prime [IsNoetherianRing k] (hB : C
       push_cast
       ring
     · exact (Ideal.span_singleton_le_iff_mem _).2 hzm
-  have hval : ValuationRing RQ := ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain RQ).out 4 1).1 hmax
+  have hval : ValuationRing RQ := ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain RQ).out 5 2).1 hmax
   haveI : IsFractionRing RQ K := by rw [← hy]; exact isFractionRing_point M U.2 hyU
   refine ⟨fun t => ?_, inferInstance, ⟨(z : K)⁻¹, fun h => hznu ⟨hRle z.2, hz0, h⟩⟩⟩
   rcases ValuationRing.isInteger_or_isInteger RQ t with ⟨r, hr⟩ | ⟨r, hr⟩

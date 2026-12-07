@@ -155,7 +155,7 @@ theorem exists_pow_mul_le_span_nonunits_mul_of_forall_spec [hN : IsNoetherianRin
   obtain ⟨e₂, he⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hrad (IsNoetherian.noetherian _)
   refine ⟨e₂, ?_⟩
   rw [← comapIdeal_pow_smul h𝔧]
-  refine Submodule.smul_le.2 fun r hr f hf => ?_
+  refine (Submodule.smul_le (R := A) (A := A) (M := K)).2 fun r hr f hf => ?_
   have := (Submodule.mem_colon.1 (he hr)) f hf
   exact this
 

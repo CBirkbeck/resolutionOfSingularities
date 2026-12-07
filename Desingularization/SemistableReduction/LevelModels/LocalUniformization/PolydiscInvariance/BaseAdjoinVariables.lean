@@ -53,13 +53,13 @@ lemma mem_baseAdjoinVariables_iff_exists_evalVariables (x : K') : x ∈ baseAdjo
     | algebraMap c => exact ⟨MvPolynomial.C (algebraMap vk.integer A₀ c), by
         simp only [evalVariables, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact i.commutes (c : k)⟩
     | add x y _ _ hx hy =>
-      obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p + q, map_add _ _ _⟩
+      obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p + q, RingHom.map_add _ _ _⟩
     | mul x y _ _ hx hy =>
       obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p * q, map_mul _ _ _⟩
   · rintro ⟨p, rfl⟩
     induction p using MvPolynomial.induction_on with
     | C a => simpa [evalVariables] using map_mem_baseAdjoinVariables A₀ i v a.2
-    | add p q hp hq => rw [map_add]; exact Subalgebra.add_mem _ hp hq
+    | add p q hp hq => rw [RingHom.map_add]; exact Subalgebra.add_mem _ hp hq
     | mul_X p j hp =>
       rw [map_mul]
       refine Subalgebra.mul_mem _ hp ?_

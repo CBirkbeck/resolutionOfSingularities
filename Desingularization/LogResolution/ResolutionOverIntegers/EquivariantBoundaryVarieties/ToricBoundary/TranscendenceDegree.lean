@@ -71,7 +71,7 @@ theorem monoidPolyDomainKrullDim : MonoidPolyDomainKrullDim.{u} := by
     rw [MvPolynomial.ringKrullDim_of_isNoetherianRing]
     have : ringKrullDim (AddMonoidAlgebra κ (Fin n →₀ ℕ)) = n :=
       Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.ringKrullDim_mvPolynomial_fin κ n
-    rw [this, Nat.card_eq_fintype_card, Fintype.card_fin]
+    rw [this, ENat.card_eq_coe_fintype_card, Fintype.card_fin]
     norm_cast
   rw [hs1, hss, ← hs1', hd0]
 

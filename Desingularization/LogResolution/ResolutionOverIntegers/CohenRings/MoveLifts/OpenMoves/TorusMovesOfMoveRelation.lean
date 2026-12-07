@@ -163,7 +163,7 @@ theorem existsTorusMovesOfMoveRel (Vp : PerfectCompleteValuation p O) (Λ kb : T
       _ = (evQ.comp ev).comp (I.τ i).tau := (RingHom.comp_assoc _ _ _).symm
   have h3b : ∀ c, (ev0.comp ev') ((I.τ i).fiberCoord c) =
       -(evQ (Ideal.Quotient.mk _ (I.bY i c)) + Ideal.Quotient.mk _ (β c)) := fun c => by
-    rw [RingHom.comp_apply, hev'2, map_neg, hb0]
+    rw [RingHom.comp_apply, hev'2, ev0.map_neg, hb0]
   have hs0' : (ev0.comp ev').comp (I.τ i).tau = ρ :=
     comp_map_eq_of_isPointOfBasicOpen_of_isNilpotent (I.τ i) (I.t0 i) (I.add i) ρ (fun c => Ideal.Quotient.mk _ (β c)) ρB hOm hnil
       (fun c => evQ (Ideal.Quotient.mk _ (I.bY i c))) (evQ.comp ev) (ev0.comp ev') h1 h1b h3 h3b

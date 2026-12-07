@@ -52,7 +52,6 @@ theorem isUnitIn_iff_not_mem_span {A R S : Subalgebra k K} (hR : R ∈ spec A) (
     have hprod : (⟨b, le_of_mem_spec hR hb⟩ : R) * (⟨x, le_of_mem_spec hR x.2⟩ : R) ^ n ∈
         Ideal.span {x : R | (x : K) ∈ G} := by
       convert hI' using 1
-      exact Subtype.ext (by simp)
     rcases hI.mem_or_mem hprod with h | h
     · exact hnon _ h hbu
     · exact hx (hI.mem_of_pow_mem n h)

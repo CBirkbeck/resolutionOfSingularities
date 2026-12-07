@@ -128,9 +128,7 @@ lemma isRestricted_of_isRestrictedMod {g : MvPowerSeries (Fin n) (WittVector p O
   have := UntiltDomain.isDomain V
   intro ϖ hϖ hv m
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · convert Set.finite_empty
-    ext I
-    simp [Ideal.one_eq_top]
+  · simp [Ideal.one_eq_top]
   · have h1 : ϖ ^ m ≠ 0 := pow_ne_zero _ hϖ
     have h2 : V.v (ϖ ^ m) < 1 := by
       rw [map_pow]

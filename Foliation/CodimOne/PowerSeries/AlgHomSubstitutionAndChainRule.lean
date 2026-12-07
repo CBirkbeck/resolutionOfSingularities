@@ -127,7 +127,7 @@ theorem partialDerivChainRule : PartialDerivChainRule.{u, v, w} := by
   have hψa : ∀ g, MvPowerSeries.subst a g = ψ g := fun g => (substAlgHom_apply ha g).symm
   simp_rw [hψa]
   let Δ : MvPowerSeries σ K →+ MvPowerSeries τ K :=
-    { toFun := fun g => pderiv K j (ψ g) - ∑ i, ψ (pderiv K i g) * pderiv K j (a i)
+    { toFun := fun g => MvPowerSeries.pderiv (R := K) j (ψ g) - ∑ i, ψ (MvPowerSeries.pderiv (R := K) i g) * MvPowerSeries.pderiv (R := K) j (a i)
       map_zero' := by simp
       map_add' := fun g h => by
         simp only [map_add, _root_.add_mul, Finset.sum_add_distrib]; ring }
@@ -146,8 +146,8 @@ theorem partialDerivChainRule : PartialDerivChainRule.{u, v, w} := by
     (fun c => by
       simp only [Δ, AddMonoidHom.coe_mk, ZeroHom.coe_mk, pderiv_C, map_zero, MulZeroClass.zero_mul, Finset.sum_const_zero,
         sub_zero]
-      show pderiv K j (ψ (algebraMap K _ c)) = 0
-      rw [AlgHom.commutes]; exact (pderiv K j).map_algebraMap c) f
+      show MvPowerSeries.pderiv (R := K) j (ψ (algebraMap K _ c)) = 0
+      rw [AlgHom.commutes]; exact (MvPowerSeries.pderiv (R := K) j).map_algebraMap c) f
   simpa [Δ, sub_eq_zero] using key
 
 end Foliation.CodimOne.PowerSeries

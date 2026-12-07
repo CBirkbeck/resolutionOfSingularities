@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open MvPolynomial
 
@@ -161,8 +162,8 @@ theorem eq_zero_of_Q (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) (h : P.totalD
     (hq : quotientHeight N P = 0) : P = 0 := by
   ext d
   by_cases hd : d ∈ P.support
-  · rw [← coeff_Q N P h d hd, hq, coeff_zero, coeff_zero]
-  · rw [notMem_support_iff.1 hd, coeff_zero]
+  · rw [← coeff_Q N P h d hd, hq, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply]
+  · rw [notMem_support_iff.1 hd, MvPolynomial.coeff_zero_apply]
 
 theorem psi_injective : Function.Injective (psi e κ F) := by
   rw [injective_iff_map_eq_zero]

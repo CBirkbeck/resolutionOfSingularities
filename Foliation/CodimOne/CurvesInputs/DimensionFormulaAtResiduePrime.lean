@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.CodimOne.CurvesInputs.ResidueFieldTranscendenceDegree
 import Foliation.CodimOne.CurvesInputs.StandardRingHypotheses
 import Foliation.CodimOne.CurvesInputs.SettingBasicLemmas
@@ -99,7 +100,7 @@ noncomputable def _root_.Foliation.CodimOne.CurvesInputs.residueRingHomOfQuotien
   Ideal.Quotient.lift S.centrePrime (CodimOne.CurvesInputs.residueRingHomOfA hS) (fun a ha => (CodimOne.CurvesInputs.residueRingHomOfA_eq_zero_iff_mem_centrePrime_of_isStdRg hS a).2 ha)
 
 theorem _root_.Foliation.CodimOne.CurvesInputs.residueRingHomOfQuotient_injective_of_isStdRg (hS : S.IsStandardRings) : Function.Injective (CodimOne.CurvesInputs.residueRingHomOfQuotient hS) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   rw [CodimOne.CurvesInputs.residueRingHomOfQuotient, Ideal.Quotient.lift_mk] at hx

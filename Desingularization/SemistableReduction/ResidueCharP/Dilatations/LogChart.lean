@@ -28,7 +28,7 @@ def IsLogChartPoint (L : FunctionFieldFormOver g B K) (X' : Desingularization.Se
 
 def IsInClosedFiber (L : FunctionFieldFormOver g B K) (S : Subalgebra L.valuation.integer L.FormField) : Prop := L.uniformizerForm ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.nonunitsIn S
 
-abbrev monomialsAtPoint (L : FunctionFieldFormOver g B K) (S : Subalgebra L.valuation.integer L.FormField) : Set L.FormField := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomials L.uniformizerIdeal S
+noncomputable abbrev monomialsAtPoint (L : FunctionFieldFormOver g B K) (S : Subalgebra L.valuation.integer L.FormField) : Set L.FormField := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomials L.uniformizerIdeal S
 
 abbrev IsMonomialAt (L : FunctionFieldFormOver g B K) (J : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField) (S : Subalgebra L.valuation.integer L.FormField) : Prop :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsMonomialIdeal L.uniformizerIdeal J S

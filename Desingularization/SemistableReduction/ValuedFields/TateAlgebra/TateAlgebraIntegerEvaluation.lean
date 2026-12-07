@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.TateAlgebraPowerBounded
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -120,7 +121,7 @@ lemma evalInteger_lt_iff (hG : GaussLemma P w) (G : MvPolynomial (Fin m) (stalk 
   constructor
   · intro h
     ext I
-    rw [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     by_contra hne
     have h1 := (residue_ne_zero_iff _).1 hne
     have h2 := gaussNorm_polynomial hG (MvPolynomial.map (stalk P).subtype G) I
@@ -133,7 +134,7 @@ lemma evalInteger_lt_iff (hG : GaussLemma P w) (G : MvPolynomial (Fin m) (stalk 
     rw [MvPolynomial.coeff_map]
     have h0 : IsLocalRing.residue (stalk P) (G.coeff I) = 0 := by
       have := congrArg (MvPolynomial.coeff I) h
-      rwa [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+      rwa [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
     have h1 : ¬ ‖((G.coeff I : stalk P) : P)‖ = 1 := fun h1 => (residue_ne_zero_iff _).2 h1 h0
     exact lt_of_le_of_ne (norm_algebraMap_integers_le _) h1
 

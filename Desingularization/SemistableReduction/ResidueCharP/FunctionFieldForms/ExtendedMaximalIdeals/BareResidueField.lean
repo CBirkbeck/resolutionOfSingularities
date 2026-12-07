@@ -84,14 +84,18 @@ theorem exists_surjective_residueField_of_isUnitIn_uniformizer (hp : p.IsPrime) 
   exact ⟨BareResidueField (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p), inferInstance, iA,
     { (bareResidue (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) with commutes' := fun c => rfl }, bareResidue_surjective _⟩
 
+set_option maxHeartbeats 2000000 in
 theorem exists_inv_one_add_sum_mem_baseChangeSubalgebra (L : FunctionFieldForm g K) (hp : p.IsPrime) (hc : ∀ c : g.Eb, algebraMap g.Eb K c ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)
     {m : ℕ} (e : Fin m → g.Eb) (he : ∀ j, g.vE (e j) ≤ 1) (z : Fin m → L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p))
     (hz : ∀ j, ¬ IsUnit (z j)) :
     ∃ v ∈ L.baseChangeSubalgebra (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)),
       (1 + ∑ j, algebraMap g.Eb K (e j) * L.incl (z j : L.FormField)) * v = 1 := by
-  haveI := isLocalRing_restrictSubalgebra_localizationAt (A := A) (p := p) L hp
-  letI : Algebra (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) K :=
-    (L.incl.comp (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)).val.toRingHom).toAlgebra
+  let R := L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)
+  letI : IsLocalRing R := isLocalRing_restrictSubalgebra_localizationAt (A := A) (p := p) L hp
+  letI : CommRing R := R.toCommRing
+  letI : Algebra R K :=
+    (L.incl.comp R.val.toRingHom).toAlgebra
+  letI : IsScalarTower R R K := IsScalarTower.left R
   have hsm : ∀ (r : L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) (x : K), r • x = L.incl (r : L.FormField) * x := fun r x => by
     rw [Algebra.smul_def]; rfl
   let f₀ : g.E₀ →+* L.incl.fieldRange :=
@@ -100,37 +104,47 @@ theorem exists_inv_one_add_sum_mem_baseChangeSubalgebra (L : FunctionFieldForm g
   let f₁ : g.E₀ →+* L.FormField := (L.incl.rangeRestrictFieldEquiv.symm : L.incl.fieldRange →+* L.FormField).comp f₀
   have hf₁ : ∀ x : g.E₀, L.incl (f₁ x) = algebraMap g.Eb K x := fun x =>
     congrArg Subtype.val (L.incl.rangeRestrictFieldEquiv.apply_symm_apply (f₀ x))
-  let ι₀ : g.E₀ →+* L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := f₁.codRestrict (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p))
+  let ι₀ : g.E₀ →+* L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := f₁.codRestrict R
     (fun x => show L.incl (f₁ x) ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p by rw [hf₁]; exact hc _)
   have hint : ∀ x ∈ Set.range (fun j => algebraMap g.Eb K (e j)),
-      IsIntegral (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) x := by
+      IsIntegral R x := by
     rintro _ ⟨j, rfl⟩
     obtain ⟨P, hPm, hP⟩ := (g.isAlgebraic_discreteSubfield (e j)).isIntegral
     refine ⟨P.map ι₀, hPm.map _, ?_⟩
     rw [Polynomial.eval₂_map]
-    have hcomp : (algebraMap (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) K).comp ι₀ =
+    have hcomp : (algebraMap R K).comp ι₀ =
         (algebraMap g.Eb K).comp (algebraMap g.E₀ g.Eb) :=
       RingHom.ext fun x => hf₁ x
     rw [hcomp, ← Polynomial.hom_eval₂, hP, map_zero]
-  set T : Subalgebra (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) K :=
-    Algebra.adjoin (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) (Set.range fun j => algebraMap g.Eb K (e j)) with hT
+  set T : Subalgebra R K :=
+    Algebra.adjoin R (Set.range fun j => algebraMap g.Eb K (e j)) with hT
   have hfg : (Subalgebra.toSubmodule T).FG := fg_adjoin_of_finite (Set.finite_range _) hint
   set mm : K := ∑ j, algebraMap g.Eb K (e j) * L.incl (z j : L.FormField) with hmm
+  let mT : Submodule R K :=
+    SMul.smul (M := Submodule R R) (α := Submodule R K) (IsLocalRing.maximalIdeal R) (Subalgebra.toSubmodule T)
+  let μ : K →ₗ[R] K :=
+    { toFun := fun x => (1 + mm) * x
+      map_add' := mul_add _
+      map_smul' := fun r x => by
+        change (1 + mm) * (r • x) = r • ((1 + mm) * x)
+        rw [hsm, hsm]
+        ring }
   have hNN : Subalgebra.toSubmodule T ≤
-      (Subalgebra.toSubmodule T).map (LinearMap.mulLeft (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) (1 + mm)) ⊔
-        IsLocalRing.maximalIdeal (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) • Subalgebra.toSubmodule T := by
+      (Subalgebra.toSubmodule T).map μ ⊔
+        mT := by
     intro x hx
     have hx' : x ∈ T := hx
     have h1 : (1 + mm) * x ∈
-        (Subalgebra.toSubmodule T).map (LinearMap.mulLeft (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) (1 + mm)) :=
+        (Subalgebra.toSubmodule T).map μ :=
       Submodule.mem_map.mpr ⟨x, hx, rfl⟩
-    have h2 : mm * x ∈ IsLocalRing.maximalIdeal (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) • Subalgebra.toSubmodule T := by
+    have h2 : mm * x ∈ mT := by
       rw [hmm, Finset.sum_mul]
       refine Submodule.sum_mem _ fun j _ => ?_
       have h3 : algebraMap g.Eb K (e j) * L.incl (z j : L.FormField) * x = (z j) • (algebraMap g.Eb K (e j) * x) := by
         rw [hsm]; ring
       rw [h3]
-      exact Submodule.smul_mem_smul ((IsLocalRing.mem_maximalIdeal _).mpr (hz j))
+      exact Submodule.smul_mem_smul (I := IsLocalRing.maximalIdeal R) (N := Subalgebra.toSubmodule T)
+        ((IsLocalRing.mem_maximalIdeal _).mpr (hz j))
         (T.mul_mem (Algebra.subset_adjoin ⟨j, rfl⟩) hx')
     have h4 : x = (1 + mm) * x + -(mm * x) := by ring
     rw [h4]
@@ -139,7 +153,7 @@ theorem exists_inv_one_add_sum_mem_baseChangeSubalgebra (L : FunctionFieldForm g
   obtain ⟨v, hv, huv⟩ :=
     Submodule.mem_map.mp (hle (show (1 : K) ∈ Subalgebra.toSubmodule T from T.one_mem))
   refine ⟨v, ?_, huv⟩
-  have hTS : ∀ v ∈ T, v ∈ L.baseChangeSubalgebra (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) := by
+  have hTS : ∀ v ∈ T, v ∈ L.baseChangeSubalgebra R := by
     intro v hv
     induction hv using Algebra.adjoin_induction with
     | mem x hx => obtain ⟨j, rfl⟩ := hx; exact L.algebraMap_mem_baseChangeSubalgebra _ (he j)

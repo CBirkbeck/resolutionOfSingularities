@@ -320,7 +320,7 @@ theorem localizedNormalization_inter_field_subset [IsLocalRing O] [mt.IsMaximal]
   have : Module.Flat O (localizedInertiaInvariants K O hOK mt) := flat_of_essentiallyEtale hEt
   have : IsLocalRing (localizedInertiaInvariants K O hOK mt) := Local.Uniformization.isLocalRing_of_essentiallyEtale hEt
   have hmax : mt.comap (algebraMap O (integralClosure O L)) = maximalIdeal O :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal mt)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal mt)
   have hloc : IsLocalHom (algebraMap O (localizedInertiaInvariants K O hOK mt)) := by
     refine ⟨fun p hp => ?_⟩
     by_contra hnu

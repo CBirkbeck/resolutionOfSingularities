@@ -59,7 +59,6 @@ theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.i
 
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 2000000 in
-
 theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.essentiallyEtale_Sn_S_of_formallyUnramified [Algebra C.Sn C.chartGaloisExtension] (T : Subalgebra C.Sn C.chartGaloisExtension) (q : Ideal T) (hqP : q.IsPrime)
     (hq : ∀ t : T, t ∈ q ↔ ((t : C.chartGaloisExtension) : E) ∈ C.maximalIdealSet)
     (hTS : ∀ t : T, ((t : C.chartGaloisExtension) : E) ∈ C.S)
@@ -109,6 +108,7 @@ theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.e
   have hE := unramifiedOverNormalIsEssentiallyEtale C.Sn (Localization.AtPrime q) hinjL hlocalL inferInstance inferInstance
   exact Curves.Local.Uniformization.essentiallyEtale_of_algEquiv hE e
 
+set_option maxHeartbeats 1000000 in
 theorem _root_.Foliation.AllRanks.Local.TowerCharts.IsLocalizedIntegralClosure.essentiallyEtale_Sn_S :
     @EssentiallyEtale C.Sn C.S _ _ (Subalgebra.inclusion (IsLocalizedIntegralClosure.sn_le_S h)).toRingHom.toAlgebra := by
   classical

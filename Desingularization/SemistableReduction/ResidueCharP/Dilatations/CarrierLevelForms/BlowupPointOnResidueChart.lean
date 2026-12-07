@@ -118,7 +118,7 @@ theorem blowupPointOnChart_of_residueChartSpec [Desingularization.PerfectBaseFie
       have hxO := h𝒥O ihx
       have hyO := h𝒥O ihy
       refine (h𝒥iff _ (O.add_mem hxO hyO)).2 ?_
-      have : X.ρ ⟨x + y, hP.le (O.add_mem hxO hyO)⟩ = X.ρ ⟨x, hP.le hxO⟩ + X.ρ ⟨y, hP.le hyO⟩ := by rw [← map_add]; rfl
+      have : X.ρ ⟨x + y, hP.le (O.add_mem hxO hyO)⟩ = X.ρ ⟨x, hP.le hxO⟩ + X.ρ ⟨y, hP.le hyO⟩ := by rw [← RingHom.map_add]; rfl
       rw [this, add_div]
       exact hMadd _ ((h𝒥iff x hxO).1 ihx) _ ((h𝒥iff y hyO).1 ihy)
     | smul r x hx ihx =>
@@ -173,7 +173,7 @@ theorem blowupPointOnChart_of_residueChartSpec [Desingularization.PerfectBaseFie
     · left; exact VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hA'ξ h
     · right
       have h1 := VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hA'ξ h
-      have e : X.ρ ⟨1 - (w : X.L.FormField), hA'ξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← map_sub]; rfl
+      have e : X.ρ ⟨1 - (w : X.L.FormField), hA'ξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← RingHom.map_sub]; rfl
       rw [e] at h1; exact h1
   set E : Subalgebra kk X.K' := Algebra.adjoin kk (((imageSubalgebra X.ρ O : Subalgebra kk X.K') : Set X.K') ∪ (fun h => fb ^ s₀ * h / z₁) '' M) with hEdef
   have hOE : imageSubalgebra X.ρ O ≤ E := fun x hx => Algebra.subset_adjoin (Or.inl hx)

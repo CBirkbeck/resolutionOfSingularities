@@ -1234,8 +1234,8 @@ private theorem isEmpty_or_isIntegral_or_split_isOpen {X : Scheme.{u}} (hreg : I
           fun e => hyC ((Set.mem_singleton_iff.mp e) ▸ mem_irreducibleComponent)⟩,
         mem_irreducibleComponent⟩)
   rw [hcompl]
-  exact ((hfin.subset fun t ht => ht.1).isClosed_biUnion
-    fun D hD => isClosed_of_mem_irreducibleComponents D hD.1).isOpen_compl
+  have hfinite := hfin.subset (Set.sdiff_subset (s := irreducibleComponents X) (t := {C}))
+  exact (hfinite.isClosed_biUnion (by intro D hD; exact isClosed_of_mem_irreducibleComponents D hD.1)).isOpen_compl
 
 private theorem isEmpty_or_isIntegral_or_split_ncard {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : Y → X} (hf : Topology.IsOpenEmbedding f)

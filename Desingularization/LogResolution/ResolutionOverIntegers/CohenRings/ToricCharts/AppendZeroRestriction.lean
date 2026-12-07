@@ -42,9 +42,7 @@ theorem mem_map_appendZeroAddHom_iff (v : Fin (r + 0) → ℤ) : v ∈ Q'.map (L
 
 theorem isToric_map_appendZeroAddHom (hQ'T : IsToric Q') : IsToric (Q'.map (LaurentLocalization.appendZeroAddHom r 0)) := by
   refine ⟨?_, ?_, ?_⟩
-  · obtain ⟨s0, hs0⟩ := hQ'T.1
-    refine ⟨s0.image (LaurentLocalization.appendZeroAddHom r 0), ?_⟩
-    rw [Finset.coe_image, ← AddMonoidHom.map_mclosure, hs0]
+  · exact hQ'T.1.map (LaurentLocalization.appendZeroAddHom r 0)
   · intro a n hn ha
     rw [mem_map_appendZeroAddHom_iff] at ha ⊢
     rw [restrictAddZero_nsmul] at ha

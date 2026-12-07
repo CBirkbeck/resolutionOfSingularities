@@ -118,7 +118,7 @@ theorem seminorm_le_untiltIdealNorm_weightIdeal_of_mem {j : ℕ} (G : TorusGradi
     P.seminorm f ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm W (weightIdeal G lw) P := by
   refine le_csSup ⟨1, ?_⟩ ⟨R, hR, hc, f, hf, rfl⟩
   rintro r ⟨R', _, hc', f', hf', rfl⟩
-  exact (hc'.2 f' (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLiftUniqueness.WeightIdealNormBound.mem_of_mem_spanIn (fun y hy => hy.1) hf')).1
+  exact (hc'.2 f' (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TorsorLiftUniqueness.WeightIdealNormBound.mem_of_mem_spanIn (by intro y hy; exact hy.1) hf')).1
 
 theorem seminorm_div_of_isUnitIn (hCy : UntiltFieldIsValued Vp) {P : UntiltPoint Vp Λ K' t} {R : Subalgebra Λ K'} (hc : IsCenter P R) {x s : K'}
     (hx : x ∈ R) (hs : IsUnitIn R s) : P.seminorm (x / s) = P.seminorm x := by

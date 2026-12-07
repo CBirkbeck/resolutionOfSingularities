@@ -24,8 +24,10 @@ def weightZeroLattice (J : Fin n → Prop) (wt : (Fin n → ℤ) →+ ℤ) : Add
 theorem weightZeroLattice_fg (J : Fin n → Prop) (wt : (Fin n → ℤ) →+ ℤ) :
     ∃ s : Finset (Fin n → ℤ), AddSubgroup.closure (s : Set (Fin n → ℤ)) = weightZeroLattice J wt := by
   have h : (AddSubgroup.toIntSubmodule (weightZeroLattice J wt)).FG := IsNoetherian.noetherian _
-  rw [Submodule.fg_iff_addSubgroup_fg] at h
-  exact h
+  obtain ⟨S, hS⟩ := h
+  refine ⟨S, ?_⟩
+  apply_fun Submodule.toAddSubgroup at hS
+  simpa only [Submodule.span_int_eq_addSubgroupClosure, AddSubgroup.toIntSubmodule_toAddSubgroup] using hS
 
 theorem natCoordsOn_sub {J : Fin n → Prop} {m t : Fin n → ℤ} (hm : m ∈ nonnegOn J) (ht : t ∈ nonnegOn J)
     (hle : natCoordsOn J t ≤ natCoordsOn J m) : natCoordsOn J (m - t) = natCoordsOn J m - natCoordsOn J t := by
@@ -59,7 +61,9 @@ theorem weightZeroMonoid_fg (J : Fin n → Prop) (wt : (Fin n → ℤ) →+ ℤ)
     intro x hx
     rw [mem_weightZeroLattice_iff'] at hx
     exact mem_weightZeroMonoid_iff'.mpr ⟨fun j hj => (hx.1 j hj).ge, hx.2⟩
-  refine ⟨T.image g ∪ S ∪ S.image Neg.neg, le_antisymm ?_ ?_⟩
+  let U := T.image g ∪ S ∪ S.image Neg.neg
+  refine (AddSubmonoid.fg_iff _).2 ⟨(U : Set (Fin n → ℤ)), le_antisymm ?_ ?_, U.finite_toSet⟩ <;>
+    dsimp only [U]
   · rw [AddSubmonoid.closure_le]
     intro x hx
     simp only [Finset.coe_union, Finset.coe_image] at hx

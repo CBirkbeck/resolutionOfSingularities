@@ -124,7 +124,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       exact RingHom.congr_fun (RingHom.ext_int ((g0.comp C.τ).comp MvPolynomial.C)
         (((Ideal.Quotient.mk I).comp φ).comp MvPolynomial.C)) r
     · intro k
-      simp only [g0, φ, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', map_add]
+      simp only [g0, φ, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', RingHom.map_add]
       have he : Ideal.Quotient.mk I (if k = i then DualNumber.eps else 0) = 0 := by
         split_ifs
         · exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span rfl)

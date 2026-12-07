@@ -30,7 +30,7 @@ theorem forall_coeff_div_mem_of_mul_eq_C_mul (m : MonomialOrder σ) {R : Subalge
   classical
   by_contra hne
   push Not at hne
-  have wf := m.wellFoundedLT_syn.wf
+  have wf := m.wellFoundedLT_syn
   obtain ⟨s₀, hs₀, hmin₀⟩ := wf.has_min {s | coeff (m.toSyn.symm s) F / x ∉ R}
     (let ⟨d, hd⟩ := hne; ⟨m.toSyn d, by simpa using hd⟩)
   obtain ⟨t₀, ht₀, hmint₀⟩ := wf.has_min {s | coeff (m.toSyn.symm s) H / x ∉ R}

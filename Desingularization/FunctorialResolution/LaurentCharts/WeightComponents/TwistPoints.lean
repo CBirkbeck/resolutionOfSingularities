@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinateChart.FamilyData
 import Desingularization.FunctorialResolution.FormalTubes.HahnNorm.Basic
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
@@ -47,7 +48,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
 include hQ in
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.exists_isUnit_eval_component (P : Q.FibrePoint (_root_.Desingularization.FunctorialResolution.FormalTubes.HahnRing κ)) {ν : ℕ × ℕ} {x : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r} (hx : x ∈ Q.piece ν) (hu : IsUnit (P.eval (Q.generator hx))) :
     ∃ n, IsUnit (P.eval (Q.generator ((hQ ν x hx).2 n))) := by
-  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_eq_sum_components Q hQ hx, map_sum] at hu
+  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_eq_sum_components Q hQ hx, RingHom.map_finsetSum] at hu
   refine (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.exists_isUnit_of_isUnit_sum _ _ hu).elim fun n hn => ⟨n, hn.2⟩
 
 def _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.twistPoint (P : Q.FibrePoint (_root_.Desingularization.FunctorialResolution.FormalTubes.HahnRing κ)) (l : Fin r → (_root_.Desingularization.FunctorialResolution.FormalTubes.HahnRing κ)ˣ) : Q.FibrePoint (_root_.Desingularization.FunctorialResolution.FormalTubes.HahnRing κ) where

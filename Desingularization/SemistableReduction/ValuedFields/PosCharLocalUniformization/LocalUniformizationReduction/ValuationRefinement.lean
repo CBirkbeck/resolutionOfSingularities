@@ -173,7 +173,7 @@ theorem exists_refinement (p : ℕ) {Ω : Type u} [Field Ω] (w : Valuation Ω �
     have hwg0 : η ^ (k m + ∑ i, nn m i) ≤ w g0 := by
       rw [hg0, map_mul, map_pow, map_prod, pow_add, ← Finset.prod_pow_eq_pow_sum]
       exact mul_le_mul (pow_le_pow_left₀ zero_le hxzη _)
-        (Finset.prod_le_prod (fun i _ => zero_le) fun i _ => by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hx'η i).le _)
+        (Finset.prod_le_prod₀ (fun i _ => zero_le) fun i _ => by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hx'η i).le _)
         zero_le zero_le
     refine ⟨ϖ, ?_, g0, mem_center_of_mem hg0B, heq⟩
     by_contra h

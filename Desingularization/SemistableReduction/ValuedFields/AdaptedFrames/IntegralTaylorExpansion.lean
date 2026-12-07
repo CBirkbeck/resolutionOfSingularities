@@ -136,7 +136,7 @@ lemma integralReduction_eq_zero (c : integralSubring U) : reduceIntegralSubring 
   (hred c c c.2 c.2).2.2
 
 lemma differential_eq {a b : integralSubring U} (h : reduceIntegralSubring hred a = reduceIntegralSubring hred b) : differential U a = differential U b := by
-  have h0 : reduceIntegralSubring hred (a - b) = 0 := by rw [map_sub, h, sub_self]
+  have h0 : reduceIntegralSubring hred (a - b) = 0 := by rw [RingHom.map_sub, h, sub_self]
   have h1 := (integralReduction_eq_zero hred _).1 h0
   have h2 : ‖MvPowerSeries.constantCoeff (((a - b : integralSubring U) : U.O) : series j P)‖ < 1 :=
     lt_of_le_of_lt (by

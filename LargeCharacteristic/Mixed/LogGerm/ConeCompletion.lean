@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 noncomputable section
@@ -789,7 +790,7 @@ theorem coneCompletion_psi_torsionFree [IsNoetherianRing A] (h𝒜 : IsConeCompl
     rw [coneComponent_psi]
     convert map_zero φ
     ext x
-    rw [coneCompletion_coeff_comp h𝒜, MvPolynomial.coeff_zero]
+    rw [coneCompletion_coeff_comp h𝒜, MvPolynomial.coeff_zero_apply]
     split_ifs with hx
     · have := Nat.find_min hexr hb
       simp only [not_exists, not_and, not_not] at this
@@ -802,7 +803,7 @@ theorem coneCompletion_psi_torsionFree [IsNoetherianRing A] (h𝒜 : IsConeCompl
     obtain ⟨x, hxw, hxr⟩ := Nat.find_spec hexr
     intro h0
     have := congrArg (MvPolynomial.coeff x) h0
-    rw [coneCompletion_coeff_comp h𝒜, if_pos hxw, MvPolynomial.coeff_zero] at this
+    rw [coneCompletion_coeff_comp h𝒜, if_pos hxw, MvPolynomial.coeff_zero_apply] at this
     exact hxr this
   exact Nat.find_spec hex (coneCompletion_map_nonzerodivisor h𝒜 hP key.symm)
 
@@ -1294,7 +1295,7 @@ theorem coneComponent_mem_of_stable_aux [IsLocalRing A] [IsNoetherianRing A]
   have hK := coneCompletion_le_jacobson (𝒜 := 𝒜)
   have hHaus : IsHausdorff ((HomogeneousIdeal.irrelevant 𝒜).toIdeal.map
       (algebraMap H (coneCompletion 𝒜))) (coneCompletion 𝒜 ⧸ J) :=
-    IsHausdorff.of_le_jacobson _ _ hK
+    IsHausdorff.of_le_jacobson _ _ (by simpa only [Ideal.jacobson_bot] using hK)
   have h0 : (Submodule.Quotient.mk (algebraMap H (coneCompletion 𝒜) (coneComponent 𝒜 a h)) :
       coneCompletion 𝒜 ⧸ J) = 0 := by
     refine hHaus.haus _ fun n => ?_

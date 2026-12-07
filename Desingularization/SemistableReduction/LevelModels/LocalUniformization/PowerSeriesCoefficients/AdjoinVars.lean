@@ -51,7 +51,7 @@ theorem range_evalVars (i : K →ₐ[k] K') (S : Subalgebra vk.integer K) {m : �
   · rintro _ ⟨p, rfl⟩
     induction p using MvPolynomial.induction_on with
     | C s => rw [evalVars_C]; exact Algebra.subset_adjoin (Or.inl ⟨s, s.2, rfl⟩)
-    | add p q hp hq => rw [map_add]; exact (adjoinVars i S v).add_mem hp hq
+    | add p q hp hq => rw [RingHom.map_add]; exact (adjoinVars i S v).add_mem hp hq
     | mul_X p b hp => rw [map_mul, evalVars_X]; exact (adjoinVars i S v).mul_mem hp (Algebra.subset_adjoin (Or.inr ⟨b, rfl⟩))
   · intro x hx
     induction hx using Algebra.adjoin_induction with
@@ -62,7 +62,7 @@ theorem range_evalVars (i : K →ₐ[k] K') (S : Subalgebra vk.integer K) {m : �
     | algebraMap c =>
       exact ⟨MvPolynomial.C (algebraMap vk.integer S c), by rw [evalVars_C]; exact i.commutes (c : k)⟩
     | add x y _ _ hx hy =>
-      obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p + q, map_add _ _ _⟩
+      obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p + q, RingHom.map_add _ _ _⟩
     | mul x y _ _ hx hy =>
       obtain ⟨p, rfl⟩ := hx; obtain ⟨q, rfl⟩ := hy; exact ⟨p * q, map_mul _ _ _⟩
 

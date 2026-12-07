@@ -122,7 +122,7 @@ theorem mk_comp_shiftedEvalHom (e : OfResidueField κ) (he : e * u ∈ K ⊔ k�
   · rcases l with _ | l
     · simp [shiftedEvalHom, coordinateHom]
     simp only [shiftedEvalHom, coordinateHom, RingHom.coe_comp, Function.comp_apply, eval₂Hom_X', shiftedCoordinate, Option.elim_some]
-    rw [map_add]
+    rw [RingHom.map_add]
     split_ifs
     · have : (C (toValuationRing (e * u) he he'.le) * X 0 : ValuationRingPoly K u) ∈ maximalExtendedIdeal K u :=
         Ideal.mul_mem_right _ _ (C_mem_of_norm_lt_one u _ he')
@@ -201,7 +201,7 @@ theorem exists_mul_derivative_eval_sub_one_mem (e : OfResidueField κ) (he : e *
     exact_mod_cast h2
   obtain ⟨du, hdu⟩ := hd
   refine ⟨C (↑du⁻¹ : (adjoinValuation K u).integer), ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, Polynomial.derivative_map,
+  rw [← Ideal.Quotient.eq_zero_iff_mem, RingHom.map_sub, map_mul, Polynomial.derivative_map,
     mk_eval_map_shiftedEvalHom Ch j u e he he', ← map_mul, ← map_mul, ← hdu, Units.inv_mul, map_one, map_one,
     sub_self]
 

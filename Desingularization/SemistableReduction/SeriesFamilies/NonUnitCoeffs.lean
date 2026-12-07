@@ -79,7 +79,7 @@ theorem not_pow_eq_of_coeffs_nonUnits (hB : SubalgebraSpectrumProperties k) [Fin
   classical
   letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
-    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ)).wf
+    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let NS := Submodule.span O (Desingularization.LogRegularModels.nonUnits O)
   let M : AddSubmonoid K := NS.toAddSubmonoid
   have hMm : ∀ y, y ∈ M ↔ y ∈ Desingularization.LogRegularModels.nonUnits O := mem_span_nonUnits_iff hB hO

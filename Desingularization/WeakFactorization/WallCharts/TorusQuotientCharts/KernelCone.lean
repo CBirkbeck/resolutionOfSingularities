@@ -80,7 +80,8 @@ theorem kernelCone_fg : (kernelCone C ψ).FG := by
     intro t ht
     simp only [pick, dif_pos ht]
     exact Classical.choose_spec ht
-  refine ⟨T.image pick, le_antisymm ?_ ?_⟩
+  let G := T.image pick
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑G, le_antisymm ?_ ?_, G.finite_toSet⟩ <;> dsimp only [G]
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rw [Finset.coe_image] at hx

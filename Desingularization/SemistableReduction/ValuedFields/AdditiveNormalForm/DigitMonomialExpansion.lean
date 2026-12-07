@@ -22,7 +22,7 @@ lemma norm_expansion_le {p : ℕ} (hp : 0 < p) {z : σ → E} (h : IsOrthogonalB
 lemma norm_monomial_le {B : ℕ} {z : σ → E} (hz : ∀ m, ‖z m‖ ≤ 1) (I : σ → Fin B) : ‖monomial z I‖ ≤ 1 := by
   unfold monomial
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz m)
 
 variable [IsUltrametricDist E]

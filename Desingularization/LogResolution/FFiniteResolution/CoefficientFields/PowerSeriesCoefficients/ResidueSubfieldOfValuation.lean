@@ -884,7 +884,7 @@ theorem exists_valuation_one_residue_pIndependent (p : ℕ) [Fact p.Prime] [Char
     have := card_le_finrank_of_linearIndependent K0 hK (fun i : t => (i : ResidueField v)) ht
     simpa using this
   haveI : Module.Finite E (ResidueField v) :=
-    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.nat_lt_aleph0 _))
+    Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0 (n := _)))
   haveI : Algebra.EssFiniteType k E :=
     IntermediateField.essFiniteType_iff.2 (IntermediateField.fg_adjoin_of_finite (Set.finite_range _))
   haveI : Algebra.EssFiniteType k (ResidueField v) := Algebra.EssFiniteType.comp k E (ResidueField v)

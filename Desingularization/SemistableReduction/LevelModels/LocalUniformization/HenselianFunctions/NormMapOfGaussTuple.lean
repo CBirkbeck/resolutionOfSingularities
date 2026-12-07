@@ -41,7 +41,10 @@ theorem norm_sub_le_mul_of_mem_closure {j : Ω →+* Ω} (hj : ∀ z, ‖j z‖ 
   have hc : Continuous j := AddMonoidHomClass.continuous_of_bound j 1 fun x => by rw [hj, one_mul]
   have hcl : IsClosed {x | ‖j x - x‖ ≤ θ * ‖x‖} :=
     isClosed_le ((hc.sub continuous_id).norm) (continuous_const.mul continuous_norm)
-  exact fun x hx => closure_minimal hS hcl hx
+  have hsub : S ⊆ {x | ‖j x - x‖ ≤ θ * ‖x‖} := by
+    intro x hx
+    exact hS x hx
+  exact fun x hx => closure_minimal hsub hcl hx
 
 end PushedEmbedding
 end Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases

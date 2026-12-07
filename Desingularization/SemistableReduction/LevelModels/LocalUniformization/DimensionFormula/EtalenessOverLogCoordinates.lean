@@ -53,6 +53,7 @@ theorem monoidTermAlgebra_fg {k K : Type u} [Field k] {vk : Valuation k NNReal} 
     · exact Algebra.subset_adjoin (Or.inl (Or.inr hx))
     · exact Algebra.subset_adjoin (Or.inr hx)
 
+set_option maxHeartbeats 850000 in
 theorem chartEtaleOverLogCoordinates_of_isIntegrallyClosed (k : Type u) [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] (hB : SpecLocalizationProperties vk) (hU : EtaleOfFormallyUnramifiedInjective vk) (hN : MonoidTermAlgebraIsIntegrallyClosed vk)
     (hM1 : Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.PolytopeMonoidFinitelyGenerated.{u}) : ChartEtaleOverLogCoordinates vk := by
   intro K _ _ A R πR hA hR C h hind

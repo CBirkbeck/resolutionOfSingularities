@@ -59,7 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
   · rw [hpiR]
     congr 2
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltSncDataOfUntiltJacobianChart.prod_pow_eq_prod_over_support C'.xs C'.coord C'.α C'.α_zero, map_prod]
-    simp only [map_pow, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [map_pow, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
   · rw [hpiRb]
     exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltSncDataOfUntiltJacobianChart.spanIn_eq_of_span_eq Rb _ _ hx0π
 

@@ -74,7 +74,7 @@ theorem exists_nonZeroDivisor_basicOpen_le {S : Scheme.{u}} [IsNoetherian S] [Is
   have hfin := minimalPrimes.finite_of_isNoetherianRing Γ(S, U.1)
   have hnot : ¬ ((I : Set Γ(S, U.1)) ⊆ ⋃ q ∈ (hfin.toFinset : Set (Ideal Γ(S, U.1))), ((id q : Ideal Γ(S, U.1)) : Set Γ(S, U.1))) := by
     rw [Ideal.subset_union_prime (f := id) ⊥ ⊥
-      (fun q hq _ _ => ((Set.Finite.mem_toFinset _).mp hq).1.1)]
+      (fun q hq _ _ => ((Set.Finite.mem_toFinset hfin).mp hq).1.1)]
     rintro ⟨q, hq, hIq⟩
     rw [Set.Finite.mem_toFinset] at hq
     have hmem := mem_of_dense_of_mem_minimalPrimes hTo hTd ⟨q, hq.1.1⟩ hq

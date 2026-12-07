@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.PowerSeriesCoeffSpan
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
 open MvPowerSeries
@@ -17,7 +18,7 @@ theorem CoeffsMem.mul {R : Subalgebra k K} {P Q : MvPolynomial σ K} (hP : Coeff
   classical
   intro d; rw [MvPolynomial.coeff_mul]; exact sum_mem fun x _ => mul_mem (hP _) (hQ _)
 theorem CoeffsMem.add {R : Subalgebra k K} {P Q : MvPolynomial σ K} (hP : CoeffsMem R P) (hQ : CoeffsMem R Q) : CoeffsMem R (P + Q) := by
-  intro d; rw [MvPolynomial.coeff_add]; exact add_mem (hP _) (hQ _)
+  intro d; rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP _) (hQ _)
 theorem CoeffsMem.c_of_mem {R : Subalgebra k K} {r : K} (hr : r ∈ R) : CoeffsMem R (MvPolynomial.C r : MvPolynomial σ K) := by
   classical
   intro d; rw [MvPolynomial.coeff_C]; split_ifs; exacts [hr, zero_mem _]
@@ -140,7 +141,11 @@ theorem isRationalAt_of_mem_powExpCharClosure (hp : 1 < ringExpChar K) (τ : Pow
 
 theorem isRationalAt_of_isMonomialLocalizationOver (τ : PowerSeriesHom k K σ) (hτ : IsConstantCoeffSection τ) {π π' : IdealSheaf k K} {R₀ : Subalgebra k K} (hle : R₀ ≤ R)
     (h : IsRationalAt π R₀ τ) (hM : IsMonomialLocalizationOver π R₀ R) (hπ : monomials π' R ⊆ monomials π R) : IsRationalAt π' R τ :=
-  isRationalAt_of_mem_powExpCharClosure h.1.1 τ hτ hle (fun x hx => powExpCharClosure_mono hle (fun y hy => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (hle hy.1) (mono hle hy.2)))) (h.1.2.2 x hx))
+  isRationalAt_of_mem_powExpCharClosure h.1.1 τ hτ hle
+    (fun x hx => powExpCharClosure_mono hle
+      (fun y (hy : y ∈ {f | f ∈ R₀ ∧ IsRationalModulo (R₀ : Set K) 0 (τ f)}) =>
+        mem_powExpCharClosure_of_mem (show y ∈ {f | f ∈ R ∧ IsRationalModulo (R : Set K) 0 (τ f)}
+          from ⟨hle hy.1, mono hle hy.2⟩)) (h.1.2.2 x hx))
     (fun m hm => by obtain ⟨m', a, b⟩ := h.2 m hm; exact ⟨m', a, mono hle b⟩) hM hπ
 
 theorem isRationalAt_of_monomials_subset {π π' : IdealSheaf k K} {τ : K → MvPowerSeries σ K} (h : IsRationalAt π R τ) (hπ : monomials π' R ⊆ monomials π R) :

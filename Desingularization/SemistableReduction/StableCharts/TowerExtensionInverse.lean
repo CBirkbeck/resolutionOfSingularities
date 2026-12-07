@@ -13,6 +13,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA} {Y : PushedValuation X}
 
+set_option maxHeartbeats 850000 in
 theorem of_towerExtensionInverse (hTowerExtensionInverse : TowerExtensionInverse (X := X)) : ProductChartMemLocalHenselization (X := X) (Y := Y) := by
   classical
   intro Z j₀ hj hZ hV hGa A₂ C₂' A₂' hA₂ hC₂ hP hIF hH1 hH2 H₀ hG
@@ -37,14 +38,14 @@ theorem of_towerExtensionInverse (hTowerExtensionInverse : TowerExtensionInverse
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8, fun c ϑ hϑ hK C' hR hX => ?_⟩
   have sub : ∀ H' : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b), H' ⊆ H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8 → PreservesNorms Z H' ϑ :=
     fun H' hs h hh => hK h (hs hh)
-  have K1 := sub H1 (fun x hx => by simp [hx])
-  have K2 := sub H2 (fun x hx => by simp [hx])
-  have K3 := sub H3 (fun x hx => by simp [hx])
-  have K4 := sub H4 (fun x hx => by simp [hx])
-  have K5 := sub H5 (fun x hx => by simp [hx])
-  have K6 := sub H6 (fun x hx => by simp [hx])
-  have K7 := sub H7 (fun x hx => by simp [hx])
-  have K8 := sub H8 (fun x hx => by simp [hx])
+  have K1 := sub H1 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K2 := sub H2 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K3 := sub H3 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K4 := sub H4 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K5 := sub H5 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K6 := sub H6 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K7 := sub H7 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K8 := sub H8 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   obtain ⟨S, hS, hRS, hS1, hSinv⟩ := exists_subalgebra_eq_localHenselization hB hc hΩ hk C'
   have hChartImageMem := k1 c ϑ hϑ K1 C' hR
   have h2 := k2 ϑ K2 C' hR hX

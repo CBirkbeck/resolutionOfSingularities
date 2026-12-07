@@ -24,13 +24,13 @@ noncomputable def powerSeriesCoeffDer (d : IntDerivation A) : IntDerivation (Pow
      simp only [PowerSeries.coeff_mk, d.2]
      ring⟩
 
-noncomputable def powerSeriesDerivative : IntDerivation (PowerSeries A) := derOfDerivation (PowerSeries.derivative A)
+noncomputable def powerSeriesDerivative : IntDerivation (PowerSeries A) := derOfDerivation (PowerSeries.derivative (R := A))
 
 theorem coeff_powerSeriesCoeffDer (d : IntDerivation A) (f : PowerSeries A) (k : ℕ) :
     PowerSeries.coeff k ((powerSeriesCoeffDer d).1 f) = d.1 (PowerSeries.coeff k f) := by
   simp [powerSeriesCoeffDer]
 
-theorem powerSeriesDerivative_apply (f : PowerSeries A) : (powerSeriesDerivative (A := A)).1 f = PowerSeries.derivative A f := rfl
+theorem powerSeriesDerivative_apply (f : PowerSeries A) : (powerSeriesDerivative (A := A)).1 f = PowerSeries.derivative (R := A) f := rfl
 
 theorem powerSeriesCoeffDer_coe (d : IntDerivation A) (p : Polynomial A) :
     (powerSeriesCoeffDer d).1 (p : PowerSeries A) = ((polynomialCoeffDer d).1 p : PowerSeries A) := by
@@ -46,7 +46,7 @@ end
 section
 variable (κ : Type u) [Field κ]
 
-theorem mvPowerSeriesPDeriv_apply {m : ℕ} (i : Fin m) (g : FormalPowerSeriesRing κ m) : (mvPowerSeriesPDeriv κ i).1 g = MvPowerSeries.pderiv κ i g := rfl
+theorem mvPowerSeriesPDeriv_apply {m : ℕ} (i : Fin m) (g : FormalPowerSeriesRing κ m) : (mvPowerSeriesPDeriv κ i).1 g = MvPowerSeries.pderiv (R := κ) i g := rfl
 
 theorem cons_add_single_zero {m : ℕ} (k : ℕ) (x : Fin m →₀ ℕ) :
     Finsupp.cons k x + Finsupp.single 0 1 = Finsupp.cons (k + 1) x := by

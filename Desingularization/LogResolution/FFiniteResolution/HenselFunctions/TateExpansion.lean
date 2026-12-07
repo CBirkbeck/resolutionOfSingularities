@@ -37,7 +37,7 @@ noncomputable def monomialValue {e : ℕ} (σ : Fin e → F) (d : Fin e →₀ �
 theorem norm_monomialValue_le_one {e : ℕ} (σ : Fin e → F) (hσ : ∀ i, ‖σ i‖ ≤ 1) (d : Fin e →₀ ℕ) : ‖monomialValue σ d‖ ≤ 1 := by
   unfold monomialValue
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i)
 
 variable [CompleteSpace F]
@@ -92,7 +92,7 @@ theorem norm_eval₂Hom_le_of_norm_coeff_le {A : Type u} [CommRing A] {e : ℕ} 
   rw [norm_mul]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_ |>.trans (hb d)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hσ i)
 
 theorem coeff_mem_pow_of_mem_map_C_pow {A : Type u} [CommRing A] {e : ℕ} (I₀ : Ideal A) (n : ℕ) (b : MvPolynomial (Fin e) A)

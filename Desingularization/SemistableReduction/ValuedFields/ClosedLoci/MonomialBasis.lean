@@ -51,7 +51,7 @@ lemma eq_on_base {u : σ → E} (hu : IsOrthogonalBasis p u) : OrthonormalSystem
   have hle : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun _ => trivial, fun x => ?_, fun a J => ?_, fun _ _ _ _ _ => trivial⟩
   · simp only [basis, monomial, norm_prod, norm_pow]
-    exact Finset.prod_le_one (fun _ _ => by positivity) fun m _ => pow_le_one₀ (norm_nonneg _) (hle m)
+    exact Finset.prod_le_one₀ (fun _ _ => by positivity) fun m _ => pow_le_one₀ (norm_nonneg _) (hle m)
   · obtain ⟨a, ha⟩ := hu.1 x
     exact ⟨a, by simpa [basis, monomial] using ha⟩
   · simpa [basis, monomial] using (hu.2 a J).1

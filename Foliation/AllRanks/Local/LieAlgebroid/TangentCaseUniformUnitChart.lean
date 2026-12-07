@@ -267,6 +267,8 @@ theorem existsUniformUnitChartOfTangent : ExistsUniformUnitChartOfTangent (k := 
   refine ⟨Cq, hCq, c, Mv, hMΓ, hR, γ, hγL, hLam, S'.residueEvalInv (c.normalizedCoord p0), Or.inr ⟨p0, rfl, fun _ a' ha' hne => ?_⟩,
     hUnit _ hu (by have := hu1; rwa [← hθu] at this) (by have := hu2; rwa [← hθu] at this)
       (by have := hu3; rwa [← hθu] at this)⟩
+  letI : Algebra (S'.lowerTowerField p0.1) Ω := (S'.lowerTowerField p0.1).toAlgebra
+  letI : Module.IsTorsionFree (S'.lowerTowerField p0.1) Ω := DivisionSemiring.to_moduleIsTorsionFree
   have h := (hcent t0).2 a' (Polynomial.mem_rootSet.1 ha').2 hne
   rw [(hcent t0).1]
   rw [nu_eq_coe_addValReal_of_ne_zero (sub_ne_zero.2 (Ne.symm hne))] at h

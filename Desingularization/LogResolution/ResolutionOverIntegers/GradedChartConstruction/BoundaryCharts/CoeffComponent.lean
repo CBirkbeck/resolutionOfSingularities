@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.GradedChartConstruction.BoundaryCharts.BoundaryQuotientEquiv
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction
 
@@ -32,7 +33,7 @@ theorem coeff_coeffComponent (𝒜 : ι → AddSubgroup S) [GradedRing 𝒜] (i 
 theorem coeffComponent_add (𝒜 : ι → AddSubgroup S) [GradedRing 𝒜] (i : ι) (a b : MvPolynomial (Fin nB) S) :
     coeffComponent 𝒜 i (a + b) = coeffComponent 𝒜 i a + coeffComponent 𝒜 i b := by
   ext d
-  simp only [MvPolynomial.coeff_add, coeff_coeffComponent, decompose_add, DirectSum.add_apply, AddMemClass.coe_add]
+  simp only [MvPolynomial.coeff_add_apply, coeff_coeffComponent, decompose_add, DirectSum.add_apply, AddMemClass.coe_add]
 
 theorem coeffComponent_monomial (𝒜 : ι → AddSubgroup S) [GradedRing 𝒜] (i : ι) (d : Fin nB →₀ ℕ) (c : S) :
     coeffComponent 𝒜 i (MvPolynomial.monomial d c) = MvPolynomial.monomial d (decompose 𝒜 c i : S) := by

@@ -81,7 +81,7 @@ theorem mem_idealSpan_of_mem_nonUnits [IsLocalRing (Desingularization.Semistable
     have hh0 : ((Θ h : S) : Ks) ≠ 0 := hhU.2.1
     have : ((Θ (h * G - ∑ i, cf i * Gt i) : S) : Ks) =
         ((Θ h : S) : Ks) * ((Θ G : S) : Ks) - ∑ i, ((Θ (cf i) : S) : Ks) * ((Θ (Gt i) : S) : Ks) := by
-      simp only [map_sub, map_mul, map_sum, Subalgebra.coe_sub, Subalgebra.coe_mul, AddSubmonoidClass.coe_finset_sum]
+      simp only [map_sub, map_mul, map_sum, Subalgebra.coe_sub, Subalgebra.coe_mul, AddSubmonoidClass.coe_finsetSum]
     rw [this, hdif, inv_pow]
     field_simp
     ring

@@ -81,8 +81,8 @@ theorem snc_subdivision : SncOfRadicalEqMonomial.{u} := by
       exact Submodule.subset_span (Or.inr ⟨Fin.natAdd c j, by simp [y', τ, j]⟩)
   refine ⟨⟨S.card, c + Sᶜ.card, d, e', Q', y', W, ?_, ?_, ?_, ?_, hres, hsep, ?_, ?_⟩, hQ'⟩
   · 
-    refine ⟨Finset.univ.image fun i => (Pi.single i (1 : ℤ) : Fin S.card → ℤ), ?_⟩
-    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
+    refine (AddSubmonoid.fg_iff Q').2 ⟨Set.range (fun i => (Pi.single i (1 : ℤ) : Fin S.card → ℤ)), ?_,
+      Set.finite_range _⟩
     refine le_antisymm (AddSubmonoid.closure_le.2 ?_) fun a ha => ?_
     · rintro _ ⟨i, rfl⟩
       refine (hQ' _).2 fun l => ?_

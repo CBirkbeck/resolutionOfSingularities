@@ -88,7 +88,7 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
   classical
   haveI := T.noeth
   letI : Algebra A (TensorSubalgebra T hQ) := (tensorIncludeRight T hQ).toAlgebra
-  obtain ⟨s, hs⟩ := hQ'fg
+  obtain ⟨s, hs, -⟩ := hQ'fg.exists_minimal_closure_eq
   set gens : Set (TensorSubalgebra T hQ) := (fun v => if h : v ∈ Q' then tensorIncludeLeft T hQ (AddMonoidAlgebra.single ⟨v, h⟩ 1) else 0) '' ↑s
   have hgf : gens.Finite := s.finite_toSet.image _
   have hsing : ∀ v (hv : v ∈ AddSubmonoid.closure (↑s : Set (Fin (r + l) → ℤ))),

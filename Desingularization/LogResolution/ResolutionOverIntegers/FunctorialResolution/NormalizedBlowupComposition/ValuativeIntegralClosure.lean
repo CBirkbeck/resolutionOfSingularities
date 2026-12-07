@@ -10,8 +10,8 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolu
 noncomputable def realValuation {K : Type u} [Field K] (V : ValuationSubring K) [IsDiscreteValuationRing V] :
     Valuation K ℝ≥0 :=
   ((IsDiscreteValuationRing.maximalIdeal V).valuation K).map
-    (WithZeroMulInt.toNNReal (ne_zero_of_lt ValuativeCriterion.nnreal_one_lt_two))
-    (WithZeroMulInt.toNNReal_strictMono ValuativeCriterion.nnreal_one_lt_two).monotone
+    ⟨WithZeroMulInt.toNNReal (ne_zero_of_lt ValuativeCriterion.nnreal_one_lt_two),
+      (WithZeroMulInt.toNNReal_strictMono ValuativeCriterion.nnreal_one_lt_two).monotone⟩
 
 theorem realValuation_le_one_iff {K : Type u} [Field K] (V : ValuationSubring K) [IsDiscreteValuationRing V] (x : K) :
     realValuation V x ≤ 1 ↔ x ∈ V := by

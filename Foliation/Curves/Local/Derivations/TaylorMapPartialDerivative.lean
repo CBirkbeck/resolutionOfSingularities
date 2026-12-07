@@ -127,7 +127,7 @@ theorem towerParamPartialDerivFun_mem_R {g : Ω} (hg : g ∈ c.stageRing T.numBl
 noncomputable def towerParamPartialDeriv (g : c.stageRing T.numBlocks) : c.stageRing T.numBlocks := ⟨towerParamPartialDerivFun c p g, towerParamPartialDerivFun_mem_R H p g.2⟩
 
 noncomputable def taylorPartialDerivDefect (g : c.stageRing T.numBlocks) : c.PowerSeriesRing :=
-  chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses (towerParamPartialDeriv H p g) - MvPowerSeries.pderiv c.residueField (Sum.inr p) (chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses g)
+  chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses (towerParamPartialDeriv H p g) - MvPowerSeries.pderiv (R := c.residueField) (Sum.inr p) (chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses g)
 
 theorem towerParamPartialDeriv_add (a b : c.stageRing T.numBlocks) : towerParamPartialDeriv H p (a + b) = towerParamPartialDeriv H p a + towerParamPartialDeriv H p b :=
   Subtype.ext (derivationToFun_add _ (R_top_subset_L_top H.toPowerSeriesEmbeddingHypotheses a.2) (R_top_subset_L_top H.toPowerSeriesEmbeddingHypotheses b.2))
@@ -168,7 +168,7 @@ theorem taylorPartialDerivDefect_mem_span_X_pow (n : ℕ) : ∀ h ∈ regularPar
       rw [taylorPartialDerivDefect_add]; exact Ideal.add_mem _ hx hy
 
 theorem iota_towerParamPartialDeriv (g : c.stageRing T.numBlocks) :
-    chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses (towerParamPartialDeriv H p g) = MvPowerSeries.pderiv c.residueField (Sum.inr p) (chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses g) := by
+    chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses (towerParamPartialDeriv H p g) = MvPowerSeries.pderiv (R := c.residueField) (Sum.inr p) (chartRingToPowerSeries H.toPowerSeriesEmbeddingHypotheses g) := by
   rw [← sub_eq_zero]
   change taylorPartialDerivDefect H p g = 0
   refine MvPowerSeries.ext fun m => ?_

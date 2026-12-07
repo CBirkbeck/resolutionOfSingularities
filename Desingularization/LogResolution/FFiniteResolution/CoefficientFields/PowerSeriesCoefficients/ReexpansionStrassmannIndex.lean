@@ -50,7 +50,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     · obtain ⟨s, h1, h2⟩ := hval z hz
       refine ⟨s, h1, ?_⟩
       simpa only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X,
-        Polynomial.eval_finset_sum, Polynomial.eval_sub] using h2
+        Polynomial.eval_finsetSum, Polynomial.eval_sub] using h2
   obtain ⟨sU, hsU, hΨ⟩ := hval T1 hT1le
   have hψeq := ValuationSummation.valuationHasSum_unique w hψs hΨ
   let uH : ℕ → H := fun i => ⟨uu i, hu i⟩

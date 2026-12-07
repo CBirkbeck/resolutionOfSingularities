@@ -90,7 +90,7 @@ lemma isFFinite_residueSubfield [hp : Fact p.Prime] [CharP P p] : IsFFinite p (r
   let e := Fintype.equivFin (Fin j → Fin p)
   have hmono : ∀ I : Fin j → Fin p, ‖∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ)‖ ≤ 1 := fun I => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ((hopb.2 (fun _ => 0) I).2 i)
   have hmK : ∀ I : Fin j → Fin p, ∏ i, ((T.u i : T.K') : P) ^ (I i : ℕ) ∈ T.K' := fun I =>
     Subfield.prod_mem _ fun i _ => Subfield.pow_mem _ (T.u i).2 _

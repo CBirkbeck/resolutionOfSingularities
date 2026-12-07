@@ -38,7 +38,7 @@ theorem algEquiv_eq_of_eqOn_chartGaloisRing (hstd : IsStandardFramedSetup K F) {
   have hF := hstd.2
   have hc := h.isChart
   let E0 : IntermediateField K (chartGaloisField c) :=
-    (AlgHom.equalizer (σ : chartGaloisField c →ₐ[K] chartGaloisField c) (τ : chartGaloisField c →ₐ[K] chartGaloisField c)).toIntermediateField
+    (AlgHom.equalizer σ.toAlgHom τ.toAlgHom).toIntermediateField
       (fun x hx => by
         show σ x⁻¹ = τ x⁻¹
         rw [map_inv₀, map_inv₀]

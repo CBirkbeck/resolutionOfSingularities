@@ -45,7 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.finite_kernel_faces (hM : Monoid.FG M) : {F : Submonoid M | _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.IsKernelFace F}.Finite := by
   classical
-  obtain ⟨S, hS⟩ := hM.fg_top
+  obtain ⟨S, hS⟩ := Monoid.isMulFG_iff.1 hM
   have : {F : Submonoid M | _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.IsKernelFace F} ⊆
       (fun T : Finset M => Submonoid.closure (T : Set M)) '' (S.powerset : Set _) := by
     rintro F ⟨u, rfl⟩

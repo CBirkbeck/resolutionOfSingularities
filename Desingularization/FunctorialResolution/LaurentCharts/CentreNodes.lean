@@ -41,7 +41,7 @@ noncomputable instance _root_.Desingularization.FunctorialResolution.LaurentChar
     Inhabited (_root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupNode k A r) :=
   ⟨{ baseSubalgebra := ⊥, chart := ⊥, depth := 0, exceptionalGenerators := Fin.elim0, residual := 1, piCoefficient := 1, piExponent := 0, coordinateScales := fun _ => 1 }⟩
 
-def _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupNode.toInversionNode (N : _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupNode k A r) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.ChartNode k A r :=
+noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupNode.toInversionNode (N : _root_.Desingularization.FunctorialResolution.LaurentCharts.CentreBlowupNode k A r) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.ChartNode k A r :=
   { constants := N.baseSubalgebra, chart := N.chart, numGeneratorSets := N.depth + 1, generatorSets := _root_.Desingularization.FunctorialResolution.LaurentCharts.exceptionalGeneratorSets N.exceptionalGenerators N.residual, piCoefficient := N.piCoefficient, piExponent := N.piExponent, weightTwoCoefficients := N.coordinateScales, divisorGenerators := fun _ => ∅ }
 
 def _root_.Desingularization.FunctorialResolution.LaurentCharts.IsCentreList {K : Type u} [Field K] [Algebra k K] (R : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (ρ : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) (b : ℕ)

@@ -8,7 +8,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : Desingularization.LogRegularModels.IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : Desingularization.LogRegularModels.IdealSheaf k B.K} {d : ℕ}
 
 theorem weightIdeal_subset (R : Subalgebra k B.K) (l : ℕ) : weightIdeal i μ l R ⊆ R :=
-  fun f hf => mem_of_mem_span_of_subset (fun _ h => h.1) f hf
+  fun f hf => mem_of_mem_span_of_subset (by intro _ h; exact h.1) f hf
 
 theorem torificIdeal_subset (R : Subalgebra k B.K) : torificIdeal i μ M R ⊆ R := fun f hf =>
   mem_of_mem_span_of_subset (by rintro _ ⟨a, ha, rfl⟩; exact prod_mem fun l _ => weightIdeal_subset R _ (ha l)) f hf

@@ -86,7 +86,7 @@ theorem chart_prod_eq : D.x0' * ∏ i, D.x' i = algebraMap k Ω D.refinedUniform
 
 theorem chart_valuation_uniformizer_lt : w (algebraMap k Ω D.refinedUniformizer) < 1 := by
   rw [← D.chart_prod_eq, map_mul, map_prod]
-  exact (mul_le_of_le_one_right zero_le (Finset.prod_le_one (fun _ _ => zero_le)
+  exact (mul_le_of_le_one_right zero_le (Finset.prod_le_one₀ (fun _ _ => zero_le)
     fun i _ => (D.hlt i).le)).trans_lt D.hlt0
 
 theorem chart_uniformizer_ne_zero : D.refinedUniformizer ≠ 0 :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.CoeffCompletion
 open MvPolynomial Filter Topology
@@ -185,7 +186,7 @@ theorem coeffCompletion_eval₂_eq_expansionHom {V : Type*} (Q : MvPolynomial V 
     exact coeffCompletion_of I₀ c d'
   | add p q hp hq =>
     intro d' hd'
-    rw [eval₂_add, coeffCompletion_add, hp d' hd', hq d' hd', map_add, coeff_add, eval₂_add]
+    rw [eval₂_add, coeffCompletion_add, hp d' hd', hq d' hd', map_add, MvPolynomial.coeff_add_apply, eval₂_add]
   | mul_X p v hp =>
     intro d' hd'
     rw [eval₂_mul, eval₂_X, coeffCompletion_mul, map_mul, coeff_mul, eval₂_sum]
@@ -451,7 +452,7 @@ theorem coeff_eval₂_eq_eval₂_coeff_expansionHom {V : Type*} {B : Type*} [Com
     rw [eval₂_C, expansionHom, eval₂Hom_C, coeff_map, coeff_map, eval₂_C]
   | add p q hp hq =>
     intro d' hd'
-    rw [eval₂_add, coeff_add, hp d' hd', hq d' hd', map_add, coeff_add, eval₂_add]
+    rw [eval₂_add, MvPolynomial.coeff_add_apply, hp d' hd', hq d' hd', map_add, MvPolynomial.coeff_add_apply, eval₂_add]
   | mul_X p v hp =>
     intro d' hd'
     rw [eval₂_mul, eval₂_X, coeff_mul, map_mul, coeff_mul, eval₂_sum]
@@ -539,7 +540,7 @@ theorem dualNumberPolynomialHom_comp_algebraMap : (dualNumberPolynomialHom (e :=
 theorem coeff_dualNumberPolynomialHom (z : DualNumber (MvPolynomial (Fin e) A)) (t : Fin e →₀ ℕ) :
     (dualNumberPolynomialHom z).coeff t = TrivSqZeroExt.inl (z.fst.coeff t) + TrivSqZeroExt.inr (z.snd.coeff t) := by
   show (MvPolynomial.map (algebraMap A (DualNumber A)) z.fst + C DualNumber.eps * MvPolynomial.map (algebraMap A (DualNumber A)) z.snd).coeff t = _
-  rw [coeff_add, coeff_C_mul, coeff_map, coeff_map, TrivSqZeroExt.algebraMap_eq_inl]
+  rw [MvPolynomial.coeff_add_apply, coeff_C_mul, coeff_map, coeff_map, TrivSqZeroExt.algebraMap_eq_inl]
   congr 1
   rw [DualNumber.eps, TrivSqZeroExt.inr_mul_inl, op_smul_eq_mul, one_mul]
 

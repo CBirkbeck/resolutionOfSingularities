@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PthRootSeries.CoeffsNormLeOne
 import Desingularization.SemistableReduction.PthRootSeries.RadicialFiberPredicates
 open Polynomial Matrix

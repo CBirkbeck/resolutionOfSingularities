@@ -101,7 +101,7 @@ theorem norm_seriesValue_le_one_and_sub_lt_one (P : ImplicitPresentation κ I) {
   have htb : ∀ d, ‖t d‖ ≤ c ^ d.degree := fun d => by
     simp only [ht, norm_mul, norm_prod, norm_pow]
     rw [Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
-    exact (mul_le_of_le_one_left (by positivity) (hπ.1 _)).trans (Finset.prod_le_prod (fun i _ => by positivity)
+    exact (mul_le_of_le_one_left (by positivity) (hπ.1 _)).trans (Finset.prod_le_prod₀ (fun i _ => by positivity)
       (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hle i) _))
   have hsum : Summable t := by
     apply NonarchimedeanAddGroup.summable_of_tendsto_cofinite_zero

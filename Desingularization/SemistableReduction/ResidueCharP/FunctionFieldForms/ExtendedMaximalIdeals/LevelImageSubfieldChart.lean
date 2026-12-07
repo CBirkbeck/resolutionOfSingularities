@@ -61,7 +61,9 @@ theorem levelImageSubfield_le (L : FunctionFieldForm g K) (σ : Finset K) (hσ :
       refine ⟨hm, ?_⟩
       have : (⟨L.incl (x + y), hm⟩ : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) = ⟨_, h1⟩ + ⟨_, h2⟩ :=
         Subtype.ext (map_add _ _ _)
-      rw [this, map_add]
+      rw [this]
+      change ρ.toRingHom (_ + _) ∈ T
+      rw [RingHom.map_add]
       exact add_mem h1' h2'
     | mul x y _ _ hx hy =>
       obtain ⟨h1, h1'⟩ := hx

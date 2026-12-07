@@ -52,7 +52,7 @@ theorem mapRingHom_torusCoaction_eq_single_zero_of_sq_sub_mem (p : ℕ) (ε : Lo
     gradedRingOfCoaction _ (quotientCoaction_counit hI (torusCoaction_counit w f δ hf hδ)) (quotientCoaction_coassoc hI (torusCoaction_coassoc w f δ hf hδ))
   have hid : IsIdempotentElem (Ideal.Quotient.mk (Ideal.span {(p : LocalizedQuotientRing f δ)}) ε) := by
     show _ * _ = _
-    rw [← map_mul, ← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem, ← pow_two]
+    rw [← map_mul, ← sub_eq_zero, ← RingHom.map_sub, Ideal.Quotient.eq_zero_iff_mem, ← pow_two]
     exact hε
   have h0 := IdempotentsUnderCoaction.idempotentMemDegreeZero.{u} (LocalizedQuotientRing f δ ⧸ Ideal.span {(p : LocalizedQuotientRing f δ)}) n
     (AddSubgroup (LocalizedQuotientRing f δ ⧸ Ideal.span {(p : LocalizedQuotientRing f δ)})) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.GradedQuotientCoaction.coactionComponent (quotientCoaction _ (torusCoaction w f δ hf hδ) hI)) _ hid
@@ -74,7 +74,7 @@ theorem span_natCast_one_sub_le_ker_torusCoaction (p : ℕ) (ε : LocalizedQuoti
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hg
   rcases hg with rfl | rfl
   · exact mapRingHom_torusCoaction_natCast_eq_zero w f δ hf hδ p _ (Ideal.subset_span (by simp))
-  · rw [map_sub, map_one, map_sub, map_one, hfac, RingHom.comp_apply, mapRingHom_torusCoaction_eq_single_zero_of_sq_sub_mem w f δ hf hδ p ε hε,
+  · rw [RingHom.map_sub, map_one, RingHom.map_sub, map_one, hfac, RingHom.comp_apply, mapRingHom_torusCoaction_eq_single_zero_of_sq_sub_mem w f δ hf hδ p ε hε,
       mapRingHom_single, Ideal.Quotient.factor_mk, h1, ← AddMonoidAlgebra.one_def, sub_self]
 
 noncomputable def componentCoaction (p : ℕ) (ε : LocalizedQuotientRing f δ) (hε : ε ^ 2 - ε ∈ Ideal.span {((p : ℕ) : LocalizedQuotientRing f δ)}) :

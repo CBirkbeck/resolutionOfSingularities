@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussTupleOfNear
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Charts.ChartRefinementMonomial
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.ImmediateExtensions
@@ -81,7 +82,7 @@ def chartPolynomialValues (C : ValuationChart (normValuation Ω) K) (a : Fin N �
   add_mem' := by
     rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
     refine ⟨p + q, fun d => ?_, by rw [eval₂_add]⟩
-    rw [coeff_add, IntermediateField.coe_add]
+    rw [MvPolynomial.coeff_add_apply, IntermediateField.coe_add]
     exact add_mem (hp _) (hq _)
   algebraMap_mem' c := by
     refine ⟨MvPolynomial.C (algebraMap k K c), fun d => ?_, by simp; rfl⟩

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.ValuationRingMap
 open MvPolynomial
 
@@ -36,7 +37,7 @@ lemma algebraMonomial_coe (β : Fin U.M →₀ ℕ) : (variableMod U β : P) = �
 
 lemma norm_algebraMonomial (β : Fin U.M →₀ ℕ) : ‖(variableMod U β : P)‖ ≤ 1 := by
   rw [algebraMonomial_coe, Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (U.aff.1 a).2
 
 lemma eval_monomial (β : Fin U.M →₀ ℕ) (c : U.K') :

@@ -76,9 +76,9 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceB
       (fun D₀ => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.strictTransformSet (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) c n (dG D₀.1))
   have hval : ∀ b, (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealOfSet (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (S b)).map
       (algebraMap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (Localization.AtPrime Q)) =
-      Ideal.span {_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.replacedParameters (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.chartLocalizationMap _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.le_idealBlowupChart Q) (fun j => algebraMap R _ (y j)) (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.oddIndices D y)
+      Ideal.span {(_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.replacedParameters (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.chartLocalizationMap _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.le_idealBlowupChart Q) (fun j => algebraMap R _ (y j)) (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.oddIndices D y)
         (algebraMap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (Localization.AtPrime Q) ⟨single n c, _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.le_idealBlowupChart hzR⟩)
-        (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.transformedParameter D R _ c n Q y hOJ) (kk b)} := by
+        (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.transformedParameter D R _ c n Q y hOJ) (kk b))} := by
     rintro (i | D₀)
     · by_cases h : i.1 = Fin.last s
       · simp only [S, kk, Sum.elim_inl, dif_pos h]
@@ -203,8 +203,8 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceB
         fun a => hyC _⟩
   have hfin : ∀ b, (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealOfSet (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (S b)).map
       (algebraMap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (Localization.AtPrime Q)) =
-      Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (Localization.AtPrime Q)
-        (y'' (σ'' (eqv b)))} := by
+      Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceIdeal D R) c n) (Localization.AtPrime Q)
+        (y'' (σ'' (eqv b))))} := by
     intro b
     rw [heq'' (eqv b), Equiv.symm_apply_apply, hmemval, hval]
   refine ⟨hregU, d', y'', hhom'', hrsp'', fun b => σ'' (eqv b), fun a b h => eqv.injective (hσ''i h),

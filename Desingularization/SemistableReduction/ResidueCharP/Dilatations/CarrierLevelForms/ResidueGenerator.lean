@@ -57,7 +57,7 @@ def residuePreimage (hρ : IsResidueMap X.L X.ξ X.ρ) (T : Subalgebra kk X.K') 
     exact ⟨mul_mem ha hb, by rw [show (⟨a * b, mul_mem ha hb⟩ : X.ξ) = ⟨a, ha⟩ * ⟨b, hb⟩ from rfl, map_mul]; exact mul_mem ha' hb'⟩
   add_mem' := by
     rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
-    exact ⟨add_mem ha hb, by rw [show (⟨a + b, add_mem ha hb⟩ : X.ξ) = ⟨a, ha⟩ + ⟨b, hb⟩ from rfl, map_add]; exact add_mem ha' hb'⟩
+    exact ⟨add_mem ha hb, by rw [show (⟨a + b, add_mem ha hb⟩ : X.ξ) = ⟨a, ha⟩ + ⟨b, hb⟩ from rfl, RingHom.map_add]; exact add_mem ha' hb'⟩
   algebraMap_mem' := fun c => ⟨Subalgebra.algebraMap_mem _ c, by
     show X.ρ (algebraMap _ X.ξ c) ∈ T
     rw [hρ.compat c]; exact T.algebraMap_mem _⟩

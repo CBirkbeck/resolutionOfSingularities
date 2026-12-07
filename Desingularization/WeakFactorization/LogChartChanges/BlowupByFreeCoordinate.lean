@@ -80,9 +80,7 @@ private theorem orthant_eq_closure (n : ℕ) :
     exact single_mem_orthant i
 
 private theorem orthant_fg (n : ℕ) : (orthant n).FG := by
-  unfold AddSubmonoid.FG
-  exact ⟨Finset.univ.image fun i : Fin n => (Pi.single i 1 : Fin n → ℤ), by
-    rw [orthant_eq_closure, Finset.coe_image, Finset.coe_univ, Set.image_univ]⟩
+  exact (AddSubmonoid.fg_iff _).2 ⟨_, (orthant_eq_closure n).symm, Set.finite_range _⟩
 
 private theorem closure_orthant (n : ℕ) : AddSubgroup.closure (orthant n : Set (Fin n → ℤ)) = ⊤ := by
   rw [eq_top_iff]

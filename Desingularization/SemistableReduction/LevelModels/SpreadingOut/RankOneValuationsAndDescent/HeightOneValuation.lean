@@ -25,7 +25,7 @@ theorem isDiscreteValuationRing_of_height_eq_one {B : Type u} [CommRing B] [IsDo
   have key : IsIntegrallyClosed R ∧ ∃! Q : Ideal R, Q ≠ ⊥ ∧ Q.IsPrime := by
     refine ⟨inferInstance, maximalIdeal _, ⟨hm0, inferInstance⟩, fun Q hQ => ?_⟩
     exact eq_maximalIdeal (Ring.krullDimLE_one_iff_of_isPrime_bot.1 inferInstance Q hQ.1 hQ.2)
-  exact ((IsDiscreteValuationRing.TFAE R hnf).out 0 3).2 key
+  exact ((IsDiscreteValuationRing.TFAE R hnf).out 1 4).2 key
 
 theorem exists_one_lt_zpow_eq (r : ℝ≥0) (h0 : 0 < r) (h1 : r < 1) (m : ℤ) (hm : m < 0) :
     ∃ e : ℝ≥0, 1 < e ∧ e ^ m = r := by
@@ -63,15 +63,15 @@ theorem exists_valuation_of_height_eq_one {B F : Type u} [CommRing B] [IsDomain 
     exact hvt1
   obtain ⟨e, he1, he⟩ := exists_one_lt_zpow_eq r h0 h1 _ hm
   have hmono := WithZeroMulInt.toNNReal_strictMono he1
-  refine ⟨v₀.map (WithZeroMulInt.toNNReal (ne_zero_of_lt he1)) hmono.monotone, fun b => ?_,
+  refine ⟨v₀.map ⟨WithZeroMulInt.toNNReal (ne_zero_of_lt he1), hmono.monotone⟩, fun b => ?_,
     fun b => ?_, ?_, fun x hx => ?_⟩
   · have := hmono.monotone (hle b)
     rwa [map_one] at this
   · rw [← hmem b]
     show WithZeroMulInt.toNNReal (ne_zero_of_lt he1) _ < 1 ↔ _
     exact WithZeroMulInt.toNNReal_lt_one_iff he1
-  · show WithZeroMulInt.toNNReal (ne_zero_of_lt he1) _ = r
-    rw [WithZeroMulInt.toNNReal_neg_apply _ hvt0, he]
+  · change WithZeroMulInt.toNNReal (ne_zero_of_lt he1) (v₀ (algebraMap B F t)) = r
+    simpa only [← WithZero.toAdd_unzero_eq_log hvt0, he] using (WithZeroMulInt.toNNReal_neg_apply (ne_zero_of_lt he1) hvt0)
   · have hx' : v₀ x ≤ 1 := by
       have h : WithZeroMulInt.toNNReal (ne_zero_of_lt he1) (v₀ x) ≤
           WithZeroMulInt.toNNReal (ne_zero_of_lt he1) 1 := by

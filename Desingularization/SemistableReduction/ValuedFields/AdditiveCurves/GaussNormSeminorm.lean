@@ -91,7 +91,7 @@ theorem le_gaussNorm_mul (hv : SeminormData v) (hr : 0 ≤ r) (f g : R[X]) :
   · rw [← hg0, mul_zero]
     exact gaussNorm_nonneg hv hr _
   refine le_trans (le_of_eq ?_) (le_gaussNorm hv hr (f * g) (i + j))
-  rw [coeff_mul, IsNonarchimedean.apply_sum_eq_of_lt (k := (i, j)) hv.na (fun a => (hv.neg a).symm)
+  rw [coeff_mul, IsNonarchimedean.apply_sum_eq_of_lt (k := (i, j)) _ hv.na hv.neg
     (Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl), hi, hj, hv.mul, pow_add]
   · ring
   intro x hx hne

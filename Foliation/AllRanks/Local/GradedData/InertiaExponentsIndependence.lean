@@ -144,7 +144,7 @@ theorem isMaximal_comap_normalizationMapOfEmbedding {E : Type u} [Field E] [Alge
   haveI : Algebra.IsIntegral (normalizationInExtension (L := E) y) (integralClosure y N) := ⟨fun z => by
     obtain ⟨p, hp, hpz⟩ := integralClosure.isIntegral z
     exact ⟨p.map χ, hp.map χ, by rw [Polynomial.eval₂_map, RingHom.algebraMap_toAlgebra, hφχ]; exact hpz⟩⟩
-  exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal NN
+  exact Ideal.isMaximal_under_of_isIntegral_of_isMaximal NN
 
 variable [FiniteDimensional K N] [IsGalois K N] [IsIntegrallyClosed y] [IsFractionRing y K]
 

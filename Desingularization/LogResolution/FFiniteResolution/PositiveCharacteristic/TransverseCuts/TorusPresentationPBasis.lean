@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPowerSeries
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.PGeneratingSets
 open scoped BigOperators
@@ -34,7 +35,7 @@ theorem exists_mvPolynomial_of_mem_polynomialSubalgebra {S : Subalgebra k K} {σ
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy
     refine ⟨P + Q, fun d => ?_, MvPolynomial.coe_add P Q⟩
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact S.add_mem (hP d) (hQ d)
   | mul x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx

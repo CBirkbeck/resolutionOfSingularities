@@ -110,28 +110,39 @@ theorem logSmoothChartInGenericFiber_of_etaleOfFormallyUnramified {kk : Type u} 
     simpa [laurentMonomial, Units.coe_prod, hE, Finset.prod_inv_distrib] using this
   have hP₂A' : P₂ ≤ A' := Algebra.adjoin_le (by rintro x (hx | rfl); exacts [hP'A' hx, hEinvA'])
   have hP₀A' : P₀ ≤ A' := hPA.trans (le_away A₀ π)
-  let _ : Algebra P₀ A₀ := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
-  let _ : Algebra A₀ A' := (Subalgebra.inclusion (le_away A₀ π)).toRingHom.toAlgebra
-  let _ : Algebra P₀ A' := (Subalgebra.inclusion hP₀A').toRingHom.toAlgebra
-  let _ : Algebra P₀ P₂ := (Subalgebra.inclusion hP₀P₂).toRingHom.toAlgebra
-  let _ : Algebra P₂ A' := (Subalgebra.inclusion hP₂A').toRingHom.toAlgebra
-  let _ : Algebra P' P₂ := (Subalgebra.inclusion (le_away P' E)).toRingHom.toAlgebra
-  let _ : Algebra P' A' := (Subalgebra.inclusion hP'A').toRingHom.toAlgebra
+  letI p0a0 : Algebra P₀ A₀ := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
+  letI a0a : Algebra A₀ A' := (Subalgebra.inclusion (le_away A₀ π)).toRingHom.toAlgebra
+  letI p0a : Algebra P₀ A' := (Subalgebra.inclusion hP₀A').toRingHom.toAlgebra
+  letI p0p2 : Algebra P₀ P₂ := (Subalgebra.inclusion hP₀P₂).toRingHom.toAlgebra
+  letI p2a : Algebra P₂ A' := (Subalgebra.inclusion hP₂A').toRingHom.toAlgebra
+  letI pp2 : Algebra P' P₂ := (Subalgebra.inclusion (le_away P' E)).toRingHom.toAlgebra
+  letI pa : Algebra P' A' := (Subalgebra.inclusion hP'A').toRingHom.toAlgebra
   have : Algebra.Etale P₀ A₀ := hEt
   have : Algebra.FormallyUnramified P₀ A₀ := inferInstance
   have : IsLocalization.Away (⟨π, hπA⟩ : A₀) A' := isLocalization_away hb (⟨π, hπA⟩ : A₀) hπ0
   have : Algebra.FormallyUnramified A₀ A' := Algebra.FormallyUnramified.of_isLocalization (Submonoid.powers (⟨π, hπA⟩ : A₀))
-  have : IsScalarTower P₀ A₀ A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI : @IsScalarTower P₀ A₀ A' p0a0.toSMul a0a.toSMul p0a.toSMul :=
+    @IsScalarTower.of_algebraMap_eq P₀ A₀ A' P₀.toCommSemiring A₀.toCommSemiring
+      A'.toSemiring p0a0 a0a p0a (fun _ => rfl)
   have : Algebra.FormallyUnramified P₀ A' := Algebra.FormallyUnramified.comp P₀ A₀ A'
-  have : IsScalarTower P₀ P₂ A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI : @IsScalarTower P₀ P₂ A' p0p2.toSMul p2a.toSMul p0a.toSMul :=
+    @IsScalarTower.of_algebraMap_eq P₀ P₂ A' P₀.toCommSemiring P₂.toCommSemiring
+      A'.toSemiring p0p2 p2a p0a (fun _ => rfl)
   have : Algebra.FormallyUnramified P₂ A' := Algebra.FormallyUnramified.of_restrictScalars P₀ P₂ A'
   have : IsLocalization.Away (⟨E, hEP'⟩ : P') P₂ := isLocalization_away hb (⟨E, hEP'⟩ : P') hE0
   have : Algebra.FormallyUnramified P' P₂ := Algebra.FormallyUnramified.of_isLocalization (Submonoid.powers (⟨E, hEP'⟩ : P'))
-  have : IsScalarTower P' P₂ A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  letI : @IsScalarTower P' P₂ A' pp2.toSMul p2a.toSMul pa.toSMul :=
+    @IsScalarTower.of_algebraMap_eq P' P₂ A' P'.toCommSemiring P₂.toCommSemiring
+      A'.toSemiring pp2 p2a pa (fun _ => rfl)
   have hFU : Algebra.FormallyUnramified P' A' := Algebra.FormallyUnramified.comp P' P₂ A'
   have : Algebra.FiniteType L₀.valuation.integer P' := (Subalgebra.fg_iff_finiteType P').1 hP'fg
   have : Algebra.FiniteType L₀.valuation.integer A' := (Subalgebra.fg_iff_finiteType A').1 hA'c.1
-  have : IsScalarTower L₀.valuation.integer P' A' := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let R := L₀.valuation.integer
+  let rp : Algebra R P' := P'.algebra
+  let ra : Algebra R A' := A'.algebra
+  letI : @IsScalarTower R P' A' rp.toSMul pa.toSMul ra.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R P' A' inferInstance P'.toCommSemiring A'.toSemiring
+      rp pa ra (fun _ => rfl)
   have : Algebra.FiniteType P' A' := Algebra.FiniteType.of_restrictScalars_finiteType L₀.valuation.integer P' A'
   have hinj : Function.Injective (algebraMap P' A') := Subalgebra.inclusion_injective _
   have hEt' : Algebra.Etale P' A' := hU L₀ P' A' hinj hFU

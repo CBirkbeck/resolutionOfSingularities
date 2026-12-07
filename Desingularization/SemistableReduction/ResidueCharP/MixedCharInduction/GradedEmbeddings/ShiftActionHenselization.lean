@@ -37,7 +37,7 @@ theorem evalPoint_mem_adjoinParams (b : OfResidueField κ) (hb : b ∈ adjoinPar
       adjoinParams (K ⊔ k⟮u⟯) a := by
   induction q using MvPolynomial.induction_on with
   | C v => rw [evalPoint_C]; exact sup_adjoin_le_adjoinParams K u a v.1.2
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
+  | add p q hp hq => rw [RingHom.map_add]; exact add_mem hp hq
   | mul_X p i hp =>
     rw [map_mul, Subsingleton.elim i 0, evalPoint_X]; exact mul_mem hp hb
 
@@ -77,7 +77,7 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateField : He
     obtain ⟨c, hc⟩ := exists_mul_derivative_eval_sub_one_mem Ch j u hstd e (mul_generator_mem_sup_adjoin H he) (norm_mul_generator_lt_one H he)
     rw [Polynomial.derivative_map, ← hθπ, hev]
     have h2 := hAdm.2 _ hc
-    rw [map_sub, map_mul, map_one] at h2
+    rw [RingHom.map_sub, map_mul, map_one] at h2
     have h3 : ‖π c * π ((Polynomial.derivative Gp).eval (C (thetaInValuationRing Ch u hstd)))‖ = 1 := by
       have := norm_eq_of_norm_sub_lt (a := π c * π ((Polynomial.derivative Gp).eval (C (thetaInValuationRing Ch u hstd))))
         (b := 1) (by rw [norm_one]; exact h2)

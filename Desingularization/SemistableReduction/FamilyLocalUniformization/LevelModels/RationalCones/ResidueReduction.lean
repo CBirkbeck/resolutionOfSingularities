@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.RationalCones.LevelCoordinates
 open scoped NNReal
 universe u
@@ -43,7 +44,7 @@ theorem reduceMvPolynomial_ne_zero {σ : Type} (q : MvPolynomial σ g.Eb) (hq : 
   intro h0
   obtain ⟨m, hm⟩ := hq.2
   have := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.valuation_sub_residueRep_lt_one g (hq.1 m)
-  rw [← Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.coeff_reduceMvPolynomial, h0, MvPolynomial.coeff_zero, map_zero, sub_zero, hm] at this
+  rw [← Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.coeff_reduceMvPolynomial, h0, MvPolynomial.coeff_zero_apply, map_zero, sub_zero, hm] at this
   exact lt_irrefl _ this
 
 theorem mem_of_isResidueTranscendenceBasis (R : Subalgebra g.vE.integer K) {d : ℕ} (W : Fin d → K) (hR : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsResidueTranscendenceBasis R W) (i : Fin d) :

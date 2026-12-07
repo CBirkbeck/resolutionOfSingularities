@@ -108,7 +108,7 @@ theorem isNormalSeparatedVariety_restrictSpace (hB : SubalgebraSpecProperties k)
   have hmem : ∀ R ∈ X, ∃ A ∈ s, R ∈ spec A := fun R hR => by
     rw [hXe] at hR
     simpa using hR
-  refine ⟨⟨(fun A => GlobalPresentations.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A h => h.1)).image _,
+  refine ⟨⟨(fun A => GlobalPresentations.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A (h : A ∈ {A | A ∈ s ∧ A ≤ ξ}) => h.1)).image _,
     ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨A, hA, hξA⟩ := hmem ξ hξX
     exact ⟨_, A, ⟨hA, Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.le_of_mem_spec hξA⟩, rfl⟩

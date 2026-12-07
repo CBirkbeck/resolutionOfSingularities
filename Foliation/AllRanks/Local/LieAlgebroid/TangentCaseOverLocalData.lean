@@ -127,6 +127,8 @@ theorem exists_isResidueDerivation_of_frameVector_mem_boundedFrameVectors {n ρ 
 
 theorem mem_Ka_of_mem_conjugates (hS : S.IsStandardRings) (h1 : CoefficientFieldLifts S) (j : ℕ) {a b : Ω} (hb : b ∈ conjugates (S.lowerTowerField j) a) :
     b ∈ algClosureInCompletion S.residueField := by
+  letI : Algebra (S.lowerTowerField j) Ω := (S.lowerTowerField j).toAlgebra
+  letI : Module.IsTorsionFree (S.lowerTowerField j) Ω := DivisionSemiring.to_moduleIsTorsionFree
   have hint : IsIntegral (S.lowerTowerField j) b := by
     by_cases h0 : minpoly (S.lowerTowerField j) a = 0
     · simp [conjugates, h0] at hb
@@ -140,6 +142,8 @@ theorem mem_Ka_of_mem_conjugates (hS : S.IsStandardRings) (h1 : CoefficientField
   exact isIntegral_of_intermediateField_le (Foliation.Curves.LocalToGlobal.StrictHenselianSetting.lowerTowerField_le_residueField_of_isStandardRings hS h1 j) hint
 
 theorem self_mem_conjugates {F : IntermediateField k Ω} {a : Ω} (ha : IsAlgebraic F a) : a ∈ conjugates F a := by
+  letI : Algebra F Ω := F.toAlgebra
+  letI : Module.IsTorsionFree F Ω := DivisionSemiring.to_moduleIsTorsionFree
   have hi : IsIntegral F a := ha.isIntegral
   exact Polynomial.mem_rootSet.2 ⟨minpoly.ne_zero hi, minpoly.aeval F a⟩
 

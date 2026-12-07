@@ -36,6 +36,7 @@ theorem derivative_lift (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) (x : (uni
   rw [eval_map]
   exact (Polynomial.eval₂_at_apply (unitBall : Subring K).subtype x).symm
 
+set_option maxHeartbeats 850000 in
 theorem eval_add_eq_taylor (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) {x y : K} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     ‖f.eval (x + y) - f.eval x - f.derivative.eval x * y‖ ≤ ‖y‖ ^ 2 := by
   set g := initialLift f hf

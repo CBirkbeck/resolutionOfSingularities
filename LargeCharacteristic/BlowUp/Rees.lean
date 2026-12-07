@@ -23,7 +23,7 @@ theorem mem_reesGrading_iff (J : Ideal R) (n : ℕ) (f : reesAlgebra J) :
 private theorem reesGrading_coeff_eq_zero {J : Ideal R} {n i : ℕ} {f : reesAlgebra J}
     (hf : f ∈ reesGrading J n) (h : i ≠ n) : (f : R[X]).coeff i = 0 := by
   obtain ⟨a, ha⟩ := (mem_reesGrading_iff J n f).1 hf
-  rw [← ha, coeff_monomial, if_neg (Ne.symm h)]
+  rw [← ha, Polynomial.coeff_monomial_apply, if_neg (Ne.symm h)]
 
 private theorem reesGrading_gradedMonoid (J : Ideal R) :
     SetLike.GradedMonoid (reesGrading J) where

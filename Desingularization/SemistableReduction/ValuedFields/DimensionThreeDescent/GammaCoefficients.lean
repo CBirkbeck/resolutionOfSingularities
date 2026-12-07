@@ -60,7 +60,7 @@ variable {n p : ℕ} [hp : Fact p.Prime] {H : Type u} [NormedField H] [IsUltrame
 
 lemma norm_gammaCoeff_le {β : Fin n → H} (hβ : ∀ s, ‖β s‖ ≤ 1) (I K : Fin n → Fin p) : ‖valueGroup β I K‖ ≤ 1 := by
   rw [valueGroup, norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => ?_
   rw [norm_mul, norm_pow]
   exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
     (pow_le_one₀ (norm_nonneg _) (hβ s))

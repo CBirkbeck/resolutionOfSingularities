@@ -49,7 +49,7 @@ theorem sumMonomialsSatisfying_degree_eq_le {K₀ : IntermediateField k Ω} {j :
     · rw [mul_zero]
   set G : Polynomial Ω := ∑ e' ∈ Finset.range (D + 1), monomial e' (h e') with hG
   have hGc : ∀ e', G.coeff e' = if e' ∈ Finset.range (D + 1) then h e' else 0 := by
-    intro e'; rw [hG, finsetSum_coeff]; simp only [coeff_monomial]; rw [Finset.sum_ite_eq']
+    intro e'; rw [hG, finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]; rw [Finset.sum_ite_eq']
   have hCoeffMem : ∀ e', G.coeff e' ∈ F := fun e' => by
     rw [hGc]; split_ifs
     · exact hhF e'

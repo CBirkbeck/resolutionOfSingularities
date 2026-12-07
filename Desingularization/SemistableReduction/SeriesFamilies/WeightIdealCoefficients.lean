@@ -79,7 +79,8 @@ lemma hasCoeffsIn_weightIdeal_expand {i : K →ₐ[k] K'} {μ : K'} {τ : K' →
 lemma preservesCoeffs_weightIdeal (hK : CoeffPreservationProperties k) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[k] MvPowerSeries σ K'} (hA : IsAdmissible i μ τ)
     {R : Subalgebra k K'} (hR : PreservesCoeffs τ (R : Set K')) (l : ℕ) : PreservesCoeffs τ (Desingularization.SemistableReduction.Cubes.weightIdeal i μ l R) := by
   intro f hf
-  exact hK.kspan τ hR (fun f hf => hasCoeffsIn_weightIdeal_expand hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
+  exact hK.kspan τ hR (fun f (hf : f ∈ {x : K' | x ∈ R ∧ ∃ g, x = i g * μ ^ l}) =>
+    hasCoeffsIn_weightIdeal_expand hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
 
 lemma preservesCoeffs_torificIdeal (hK : CoeffPreservationProperties k) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[k] MvPowerSeries σ K'} (hA : IsAdmissible i μ τ)
     {R : Subalgebra k K'} (hR : PreservesCoeffs τ (R : Set K')) (M : ℕ) : PreservesCoeffs τ (torificIdeal i μ M R) := by

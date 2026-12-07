@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.DimensionFormulaOverDVR
 
@@ -62,7 +63,7 @@ theorem exists_residue_transcendence_basis {O A : Type*} [CommRing O] [IsDomain 
   refine ⟨d, W, ?_, ?_, ?_⟩
   · intro P hP m
     have := congrArg (MvPolynomial.coeff m) (hi P hP)
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
     exact this
   · intro f
     have halg : IsAlgebraic (Algebra.adjoin (O ⧸ 𝔪) (Set.range fun i : Fin d => Ideal.Quotient.mk 𝔭 (W i)))

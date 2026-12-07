@@ -44,7 +44,7 @@ theorem comparisonOfApproxAndCompletion : ComparisonOfApproxAndCompletion.{u} p 
     have j0 : Fin (Desingularization.rationalRank (Desingularization.restrict w L₂)) := ⟨0, hr1⟩
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j0)]
     exact mul_lt_one_of_nonneg_of_lt_one_left zero_le (hz1 j0)
-      (Finset.prod_le_one (fun _ _ => zero_le) (fun j _ => (hz1 j).le))
+      (Finset.prod_le_one₀ (fun _ _ => zero_le) (fun j _ => (hz1 j).le))
   obtain ⟨hr2, z₂, hz₂L, hz₂1, hz₂v⟩ := exists_multiplicativelyIndependentValues_lt_one w κ₂ L₂ hV2
   set ζ₂ : Ω := z₂ ⟨0, hr2⟩
   have hζ₂0 : ζ₂ ≠ 0 := hz₂v.1 _

@@ -20,7 +20,7 @@ theorem logResolutionOfLogRegularLocus_of_toricResolution {k : Type u} [Field k]
     obtain ⟨R, h, -⟩ := existsUnique_isCenterInBlowup H C.tube hI.1
     exact (no R h.1 (C.isLogRegular_of_modelControlsIdealAt H hI.1 h see)).elim
   obtain ⟨V', ⟨m, hmI, hmM, rfl⟩, sV', incl⟩ := hT A.K A.j A.F _ _ hW oG (fun R h => h.2)
-  have si := isStrictlyStable_of_isMonomialIdeal H hC hK A hI (fun R h => h.1) hmI hmM
+  have si := isStrictlyStable_of_isMonomialIdeal H hC hK A hI (fun R (h : R ∈ {R ∈ normalizedBlowup A.space I | IsLogRegular A.boundaryIdeal R}) => h.1) hmI hmM
   have co := isCosupportedIn_of_isMonomialIdeal oG hmI hmM
   obtain ⟨I', d, sI', eN, eP⟩ := hE A I _ m hI oG hne si co
   have qM : A.F.IsAdmissibleIdeal {R ∈ normalizedBlowup A.space I | IsLogRegular A.boundaryIdeal R} m :=

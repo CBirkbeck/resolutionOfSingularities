@@ -588,8 +588,7 @@ theorem exists_sum_monomial_mul_of_mem_span_pow_add (R : Subring Ω) {m : ℕ} (
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hbe j, Finset.sum_mul]
     refine Finset.sum_congr rfl fun α _ => ?_
-    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ]
-    rw [show Fin.tail ((Fin.consEquiv fun _ : Fin (N + 1) => Fin m) (j, α)) = α from rfl]
+    simp only [Fin.consEquiv_apply, Fin.prod_univ_succ, Fin.cons_zero, Fin.cons_succ, Fin.tail_cons]
     ring
 
 end

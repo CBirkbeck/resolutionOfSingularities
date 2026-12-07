@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.SymmetricAlgebraCharts
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.ScaledSchurComplement
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SymmetricAlgebraIsVectorBundle
@@ -41,7 +42,7 @@ theorem symmetricAlgebraIdeal_le_ker (hidem : ∀ i j, (E * E - E) i j ∈ II) :
     refine Finset.sum_congr rfl fun k _ => ?_
     have hk : Ideal.Quotient.mk II ((E * E) k i) = Ideal.Quotient.mk II (E k i) :=
       Ideal.Quotient.eq.2 (by simpa [Matrix.sub_apply] using hidem k i)
-    rw [← hk, Matrix.mul_apply, map_sum, map_sum, Finset.sum_mul]
+    rw [← hk, Matrix.mul_apply, RingHom.map_finsetSum, RingHom.map_finsetSum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp only [map_mul]
     ring
@@ -59,7 +60,7 @@ theorem polynomialToBundle_comp_bundleToPolynomial : (polynomialToBundle II E).c
     · simp [polynomialToBundle, bundleToPolynomial, symInclusion]
     · refine Fin.addCases (fun y => ?_) (fun i => ?_) y
       · simp [polynomialToBundle, bundleToPolynomial, symInclusion]
-      · simp only [RingHom.comp_apply, bundleToPolynomial, eval₂Hom_X', Sum.elim_inr, Fin.addCases_right, map_sum, map_mul,
+      · simp only [RingHom.comp_apply, bundleToPolynomial, eval₂Hom_X', Sum.elim_inr, Fin.addCases_right, RingHom.map_finsetSum, map_mul,
           polynomialToBundle, eval₂Hom_C, eval₂Hom_X', Ideal.Quotient.lift_mk, RingHom.comp_apply]
         have hz : Ideal.Quotient.mk (symmetricAlgebraIdeal II E) (symVar i) =
             Ideal.Quotient.mk (symmetricAlgebraIdeal II E) (∑ k, symInclusion (m' := m') (E k i) * symVar k) :=
@@ -205,7 +206,7 @@ theorem exists_localFrame_of_le [II.IsPrime] (hidem : ∀ i j, (E * E - E) i j �
         (C (Ideal.Quotient.mk II (E l j)) * (X l : MvPolynomial (Fin m') (PresentationRing Λ r N₀ ⧸ II))) =
         ∑ j : J, C (c j * Eb l j) * X l from Finset.sum_congr rfl fun j _ => by
           rw [dif_pos j.2, hlift, ← mul_assoc, ← map_mul]; rfl]
-    rw [← Finset.sum_mul, ← map_sum, ← hc l, hdetmap]
+    rw [← Finset.sum_mul, ← (MvPolynomial.C).map_finsetSum, ← hc l, hdetmap]
     rfl
   · exact matrixSubstitution_injective Eb J (fun h0 => hJ (h0 ▸ Ideal.zero_mem _))
 

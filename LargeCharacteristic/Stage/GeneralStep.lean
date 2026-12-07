@@ -246,7 +246,7 @@ theorem mapDomain_degreeMap_mem_plus (x : (D.next 1 0 le_rfl).algebra) :
   change (AddMonoidAlgebra.mapDomain D.degreeMap (x : Laurent R (r + 1))).coeff w ∈ D.plusIdeal w
   by_cases hw : w ∈ Set.range D.degreeMap
   · obtain ⟨v, rfl⟩ := hw
-    rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply D.degreeMap_injective]
+    rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective D.degreeMap_injective]
     exact x.2 v
   · rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_of_notMem_range _ _ hw]
     exact Ideal.zero_mem _
@@ -267,7 +267,7 @@ theorem mapDomain_baseDegree_mem_plus (x : st.algebra) :
   change (AddMonoidAlgebra.mapDomain baseDegree (x : Laurent R r)).coeff w ∈ D.plusIdeal w
   by_cases hw : w ∈ Set.range (baseDegree : (Fin r → ℤ) → (Fin (r + 1) → ℤ))
   · obtain ⟨l, rfl⟩ := hw
-    rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply baseDegree_injective]
+    rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective baseDegree_injective]
     have hinit : Fin.init (baseDegree l : Fin (r + 1) → ℤ) = l := by simp [baseDegree]
     have hlast : -(baseDegree l : Fin (r + 1) → ℤ) (Fin.last r) = 0 := by simp [baseDegree]
     have ha : (x : Laurent R r).coeff l ∈ st.J (Fin.init (baseDegree l : Fin (r + 1) → ℤ)) := by

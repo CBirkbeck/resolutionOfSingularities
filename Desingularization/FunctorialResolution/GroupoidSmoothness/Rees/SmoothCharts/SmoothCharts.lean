@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
 universe u
 
@@ -294,7 +295,6 @@ lemma degreeEval_mul {j l : ℕ} {x y : A} (hx : algebraMap A K x ∈ Q.piece (0
     have := Q.mul_mem_piece (0, j) (0, l) _ _ hx hy
     rw [map_mul]
     convert this using 2
-    simp
   rw [degreeEval_eq hxy, degreeEval_eq hx, degreeEval_eq hy, ← map_mul]
   congr 1
   apply Subtype.ext
@@ -441,6 +441,7 @@ end
 section
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K]
 
+set_option synthInstance.maxHeartbeats 200000 in
 theorem span_chartGenerators_eq_top (𝔞 IS : Ideal A) (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) (Q : BigradedData A K)
     (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) {n n' : ℕ} {m₁ m₂ : K} (h₁ : m₁ ∈ Q.piece (n + 1, 0))
     (h₂ : m₂ ∈ Q.piece (0, n' + 1)) :
@@ -489,7 +490,7 @@ theorem span_chartGenerators_eq_top (𝔞 IS : Ideal A) (a b : ℕ) (ha : 1 ≤ 
       AddMonoidAlgebra.single_zero]
   have hφid : φ (Q.generator h₂) ^ (N + 1) + ∑ i ∈ Finset.range (N + 1), φ (Q.generator (hmc i)) * φ (Q.generator h₂) ^ (N - i) = 0 := by
     have h0 := congrArg φ hid
-    rw [φ.map_add, map_sum φ, φ.map_zero, φ.map_pow] at h0
+    rw [φ.map_add, φ.map_finsetSum, φ.map_zero, φ.map_pow] at h0
     rw [← h0]
     congr 1
     refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -500,7 +501,7 @@ theorem span_chartGenerators_eq_top (𝔞 IS : Ideal A) (a b : ℕ) (ha : 1 ≤ 
     have hsum : ∑ i ∈ Finset.range (N + 1), φ (Q.generator (hmc i)) * φ (Q.generator h₂) ^ (N - i) ∈ P :=
       Ideal.sum_mem _ (fun i hi => P.mul_mem_right _ (hall i hi))
     have : φ (Q.generator h₂) ^ (N + 1) ∈ P := by
-      rw [eq_neg_of_add_eq_zero_left hφid]; exact P.neg_mem hsum
+      rw [eq_neg_of_add_eq_zero_left (G := ChartRing Q h₁ h₂) hφid]; exact P.neg_mem hsum
     exact hnP (hP.mem_of_pow_mem _ this)
   obtain ⟨i, -, hi⟩ := hex
   have hj : (n' + 1) * (i + 1) = ((n' + 1) * i + n') + 1 := by ring
@@ -1029,7 +1030,7 @@ lemma chartBaseToAway_chartBaseElement (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS
     (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a) (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1))
     {ν : ℕ × ℕ} {x : K} (hx : x ∈ Q.piece ν) :
     chartBaseToAway hQ h₁ h₂ ha hy (chartBaseElement hQ h₁ h₂ hy hx) =
-      algebraMap K _ x * ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ (ν.1 + ν.2) :=
+      algebraMap K _ x * ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ (ν.1 + ν.2) :=
   eq_mul_inv_pow_of_mul_pow _ _ _ _ a b _ (chartBaseRingToAway_chartBaseElementOfFraction ..)
 
 noncomputable def laurentBaseEmbedding (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (h₁ : m₁ ∈ Q.piece (n + 1, 0))
@@ -1037,6 +1038,23 @@ noncomputable def laurentBaseEmbedding (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS
     AddMonoidAlgebra (ChartBaseRing 𝔞 f s (chartDenominator 𝔞 IS a b Q hQ h₁ h₂ hy f)) (ℤ × ℤ) →+*
       LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))) :=
   AddMonoidAlgebra.mapRingHom (ℤ × ℤ) (chartBaseToAway hQ h₁ h₂ ha hy)
+
+private noncomputable abbrev localizedChartImage (h₁ : m₁ ∈ Q.piece (n + 1, 0))
+    (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
+    (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) :
+    Subring (LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))) :=
+  RingHom.range (R := LocalizedChartRing Q h₁ h₂ hy)
+    (S := LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))
+    (localizedChartEmbedding h₁ h₂ ha hy)
+
+private noncomputable abbrev laurentBaseImage (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS)
+    (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
+    (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) :
+    Subring (LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))) :=
+  RingHom.range
+    (R := AddMonoidAlgebra (ChartBaseRing 𝔞 f s (chartDenominator 𝔞 IS a b Q hQ h₁ h₂ hy f)) (ℤ × ℤ))
+    (S := LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))
+    (laurentBaseEmbedding hQ h₁ h₂ ha hy)
 
 lemma laurentBaseEmbedding_single (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (h₁ : m₁ ∈ Q.piece (n + 1, 0))
     (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a) (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1))
@@ -1058,7 +1076,7 @@ lemma laurentBaseEmbedding_injective (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) 
 lemma laurentTwist_mem_range_laurentBaseEmbedding (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (h₁ : m₁ ∈ Q.piece (n + 1, 0))
     (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a) (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1))
     {p : AddMonoidAlgebra K (ℕ × ℕ)} (hp : p ∈ Q.bigradedAlgebra) :
-    laurentTwist (chartUnit a b ha m₁ m₂ f s : Localization.Away _) p ∈ (laurentBaseEmbedding hQ h₁ h₂ ha hy).range := by
+    laurentTwist (↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) p ∈ (laurentBaseImage hQ h₁ h₂ ha hy) := by
   induction hp using Algebra.adjoin_induction with
   | mem p hp =>
     obtain ⟨ν, x, hx, rfl⟩ := hp
@@ -1116,8 +1134,8 @@ lemma localizedChartEmbedding_chartVariable (h₁ : m₁ ∈ Q.piece (n + 1, 0))
   simp only [laurentEmbedding_bigradedGenerator] at h
   rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single] at h
   have hu : IsUnit (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
-      m₁ * ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ (n + 1 + 0) *
-      (algebraMap K _ m₂ * ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ (0 + (n' + 1)))) := by
+      m₁ * ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ (n + 1 + 0) *
+      (algebraMap K _ m₂ * ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ (0 + (n' + 1)))) := by
     have hP : ∀ x : K, x ∣ chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))) →
         IsUnit (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) x) :=
       fun x hx => IsLocalization.Away.isUnit_of_dvd _ hx
@@ -1155,7 +1173,7 @@ lemma algebraMap_pow_mul_pow_mem_gradedPiece (hQ : IsReesData Q (𝔞 ^ a * IS ^
 lemma algebraMap_mul_chartUnit_eq_one (ha : 1 ≤ a) :
     algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
       (algebraMap A K (f ^ a * s ^ b)) *
-      ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) = 1 := by
+      ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) = 1 := by
   have e : algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
       (algebraMap A K (f ^ a * s ^ b)) =
       (((awayUnitOfDvd (algebraMap_dvd_chartProduct_left (b := b) ha m₁ m₂ f s)) ^ a *
@@ -1200,9 +1218,9 @@ lemma localizedChartEmbedding_degreeOneElem (h₁ : m₁ ∈ Q.piece (n + 1, 0))
   have k : algebraMap A K (f ^ a * s ^ (b + 1)) = algebraMap A K (f ^ a * s ^ b) * algebraMap A K s := by
     rw [← map_mul, pow_succ, mul_assoc]
   calc _ = algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
-        (algebraMap A K (f ^ a * s ^ b) * algebraMap A K s) * (chartUnit a b ha m₁ m₂ f s : Localization.Away _) :=
+        (algebraMap A K (f ^ a * s ^ b) * algebraMap A K s) * (↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) :=
         congrArg (fun t => algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
-          t * (chartUnit a b ha m₁ m₂ f s : Localization.Away _)) k
+          t * (↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) k
     _ = _ := by
       rw [map_mul (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))),
         mul_comm _ (algebraMap K _ (algebraMap A K s)), mul_assoc, algebraMap_mul_chartUnit_eq_one ha, mul_one]
@@ -1262,7 +1280,7 @@ lemma isUnit_algebraMap_base_and_homogeneous (hQ : IsReesData Q (𝔞 ^ a * IS ^
 lemma single_one_mem_range_localizedChartEmbedding (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (hf : f ∈ 𝔞) (hs : s ∈ IS)
     (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
     (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) (g : ℤ × ℤ) :
-    AddMonoidAlgebra.single g 1 ∈ (localizedChartEmbedding h₁ h₂ ha hy).range := by
+    (AddMonoidAlgebra.single g (1 : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) : LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))) ∈ (localizedChartImage h₁ h₂ ha hy) := by
   set Tu := (isUnit_chartVariable h₁ h₂ hy).unit
   set Xu := (isUnit_algebraMap_base_and_homogeneous hQ hf hs h₁ h₂ ha hy).2.unit
   have hT : ((Units.map (localizedChartEmbedding h₁ h₂ ha hy).toMonoidHom Tu : (LaurentTarget m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))ˣ) :
@@ -1356,12 +1374,12 @@ lemma scaled_mem_gradedPiece_of_integralOverIdeal (hQ : IsReesData Q (𝔞 ^ a *
 lemma normalizedChart_image_mem_range (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (hf : f ∈ 𝔞) (hs : s ∈ IS)
     (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
     (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) (r : _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.normalizedBlowupChart (K := K) 𝔞 f) :
-    AddMonoidAlgebra.single 0 (normalizedChartToAway 𝔞 f (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) r) ∈ (localizedChartEmbedding h₁ h₂ ha hy).range := by
+    AddMonoidAlgebra.single (0 : ℤ × ℤ) (normalizedChartToAway 𝔞 f (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) r) ∈ (localizedChartImage h₁ h₂ ha hy) := by
   obtain ⟨L, w, hw, hr⟩ := exists_of_mem_normalizedBlowupChart 𝔞 hf r.2
   have hm := scaled_mem_gradedPiece_of_integralOverIdeal hQ ha hf hs hw
   have hval : algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
       (algebraMap A K (f ^ ((a - 1) * L) * s ^ (b * L)) * w) *
-      ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ (((L, 0) : ℕ × ℕ).1 + ((L, 0) : ℕ × ℕ).2) =
+      ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ (((L, 0) : ℕ × ℕ).1 + ((L, 0) : ℕ × ℕ).2) =
       normalizedChartToAway 𝔞 f (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) r := by
     have hφ : IsUnit (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
         (algebraMap A K f) ^ L) := (IsLocalization.Away.isUnit_of_dvd _ (algebraMap_dvd_chartProduct_left (b := b) ha m₁ m₂ f s)).pow L
@@ -1376,12 +1394,12 @@ lemma normalizedChart_image_mem_range (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS)
     calc _ = (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
             (algebraMap A K (f ^ ((a - 1) * L) * s ^ (b * L))) *
           algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
-            (algebraMap A K f) ^ L) * ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ L *
+            (algebraMap A K f) ^ L) * ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ L *
           algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) w := by
           rw [map_mul (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))))]
           ring
       _ = (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
-            (algebraMap A K (f ^ a * s ^ b)) * ((chartUnit a b ha m₁ m₂ f s : Localization.Away _))) ^ L *
+            (algebraMap A K (f ^ a * s ^ b)) * ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))))) ^ L *
           algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1))))) w := by
           rw [← map_pow (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))),
             ← map_mul (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))), k,
@@ -1390,10 +1408,10 @@ lemma normalizedChart_image_mem_range (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS)
   have hX : localizedChartEmbedding h₁ h₂ ha hy (algebraMap Q.bigradedAlgebra _ (Q.generator hm)) = AddMonoidAlgebra.single (laurentDegree (L, 0))
       (algebraMap K (Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))
       (algebraMap A K (f ^ ((a - 1) * L) * s ^ (b * L)) * w) *
-      ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) ^ (((L, 0) : ℕ × ℕ).1 + ((L, 0) : ℕ × ℕ).2)) := by
+      ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) ^ (((L, 0) : ℕ × ℕ).1 + ((L, 0) : ℕ × ℕ).2)) := by
     rw [localizedChartEmbedding, localizedChartToLaurent_algebraMap, laurentEmbedding_bigradedGenerator]
   rw [hval] at hX
-  have e : AddMonoidAlgebra.single 0 (normalizedChartToAway 𝔞 f (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) r) =
+  have e : AddMonoidAlgebra.single (0 : ℤ × ℤ) (normalizedChartToAway 𝔞 f (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) r) =
       localizedChartEmbedding h₁ h₂ ha hy (algebraMap Q.bigradedAlgebra _ (Q.generator hm)) * AddMonoidAlgebra.single (-(laurentDegree (L, 0))) 1 := by
     rw [hX, AddMonoidAlgebra.single_mul_single, add_neg_cancel, mul_one]
   rw [e]
@@ -1568,13 +1586,14 @@ set_option synthInstance.maxHeartbeats 400000
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K] {𝔞 IS : Ideal A} {a b : ℕ}
   {Q : BigradedData A K} {n n' : ℕ} {m₁ m₂ : K} {f s : A}
 
+set_option backward.isDefEq.respectTransparency false in
 lemma single_zero_mem_range_localizedChartEmbedding (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (hf : f ∈ 𝔞) (hs : s ∈ IS)
     (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
     (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1))
     (e : ChartBaseRing 𝔞 f s (chartDenominator 𝔞 IS a b Q hQ h₁ h₂ hy f)) :
-    AddMonoidAlgebra.single (0 : ℤ × ℤ) (chartBaseToAway hQ h₁ h₂ ha hy e) ∈ (localizedChartEmbedding h₁ h₂ ha hy).range := by
+    AddMonoidAlgebra.single (0 : ℤ × ℤ) (chartBaseToAway hQ h₁ h₂ ha hy e) ∈ (localizedChartImage h₁ h₂ ha hy) := by
   refine laurent_subring_contains_of_generators 𝔞 f s (algebraMap_dvd_chartProduct_left ha m₁ m₂ f s) (algebraMap_dvd_chartProduct_right m₁ m₂ f s) (chartDenominator 𝔞 IS a b Q hQ h₁ h₂ hy f) _
-    (localizedChartEmbedding h₁ h₂ ha hy).range (fun r => normalizedChart_image_mem_range hQ hf hs h₁ h₂ ha hy r) ?_ ?_ e
+    (localizedChartImage h₁ h₂ ha hy) (fun r => normalizedChart_image_mem_range hQ hf hs h₁ h₂ ha hy r) ?_ ?_ e
   · obtain ⟨Su, hSu⟩ := (isUnit_algebraMap_base_and_homogeneous hQ hf hs h₁ h₂ ha hy).1
     have hS := localizedChartEmbedding_algebraMap h₁ h₂ ha hy s
     rw [← hSu] at hS
@@ -1600,7 +1619,7 @@ lemma single_zero_mem_range_localizedChartEmbedding (hQ : IsReesData Q (𝔞 ^ a
           AddMonoidAlgebra.single (0 : ℤ × ℤ) ((chartBaseToAway hQ h₁ h₂ ha hy) (chartBaseElement hQ h₁ h₂ hy (chartProduct_mem Q h₁ h₂ hy))) = 1 := by
         rw [mul_assoc, AddMonoidAlgebra.single_mul_single, add_zero, one_mul, ← hF, ← map_mul (localizedChartEmbedding h₁ h₂ ha hy), Units.inv_mul,
           map_one]
-      exact (congrArg (· ∈ (localizedChartEmbedding h₁ h₂ ha hy).range) (inv_unique_of_mul_eq_one h1 h2)).mpr
+      exact (congrArg (· ∈ (localizedChartImage h₁ h₂ ha hy)) (inv_unique_of_mul_eq_one h1 h2)).mpr
         (Subring.mul_mem _ ⟨_, rfl⟩ (single_one_mem_range_localizedChartEmbedding hQ hf hs h₁ h₂ ha hy _))
     · exact chartBase_generator_eq 𝔞 f s _ _ _ _ hinv _ (chartBaseElement_chartProduct_mul hQ h₁ h₂ hy)
 
@@ -1620,9 +1639,10 @@ set_option synthInstance.maxHeartbeats 400000
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K] {𝔞 IS : Ideal A} {a b : ℕ}
   {Q : BigradedData A K} {n n' : ℕ} {m₁ m₂ : K} {f s : A}
 
+set_option backward.isDefEq.respectTransparency false in
 lemma range_localizedChartEmbedding_le (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (h₁ : m₁ ∈ Q.piece (n + 1, 0))
     (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a) (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) :
-    (localizedChartEmbedding h₁ h₂ ha hy).range ≤ (laurentBaseEmbedding hQ h₁ h₂ ha hy).range := by
+    (localizedChartImage h₁ h₂ ha hy) ≤ (laurentBaseImage hQ h₁ h₂ ha hy) := by
   rintro _ ⟨z, rfl⟩
   obtain ⟨σ, t, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers (chartProductElement Q h₁ h₂ hy)) z
   obtain ⟨k, hk⟩ := t.2
@@ -1637,20 +1657,21 @@ lemma range_localizedChartEmbedding_le (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS
       ((congrArg (localizedChartEmbedding h₁ h₂ ha hy) (map_pow (algebraMap Q.bigradedAlgebra (LocalizedChartRing Q h₁ h₂ hy)) _ k)).trans
         ((map_pow (localizedChartEmbedding h₁ h₂ ha hy) _ k).trans (congrArg (· ^ k) hF)))
   have hv : (localizedChartEmbedding h₁ h₂ ha hy) (algebraMap Q.bigradedAlgebra (LocalizedChartRing Q h₁ h₂ hy) σ) =
-      laurentTwist ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) (σ : AddMonoidAlgebra K (ℕ × ℕ)) := by
+      laurentTwist ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) (σ : AddMonoidAlgebra K (ℕ × ℕ)) := by
     rw [localizedChartEmbedding, localizedChartToLaurent_algebraMap, laurentEmbedding_apply]
   have hab : (localizedChartEmbedding h₁ h₂ ha hy) (IsLocalization.mk' (LocalizedChartRing Q h₁ h₂ hy) σ t) * (localizedChartEmbedding h₁ h₂ ha hy) (algebraMap Q.bigradedAlgebra (LocalizedChartRing Q h₁ h₂ hy) ↑t) =
-      laurentTwist ((chartUnit a b ha m₁ m₂ f s : Localization.Away _)) (σ : AddMonoidAlgebra K (ℕ × ℕ)) :=
+      laurentTwist ((↑(chartUnit a b ha m₁ m₂ f s) : Localization.Away (chartProduct m₁ m₂ (algebraMap A K (f ^ a * s ^ (b + 1)))))) (σ : AddMonoidAlgebra K (ℕ × ℕ)) :=
     (map_mul (localizedChartEmbedding h₁ h₂ ha hy) _ _).symm.trans ((congrArg (localizedChartEmbedding h₁ h₂ ha hy) hsp).trans hv)
   have key := eq_mul_pow_of_mul_eq hδ e1 hab
   rw [← map_pow (laurentBaseEmbedding hQ h₁ h₂ ha hy)] at key
   rw [key]
   exact Subring.mul_mem _ (laurentTwist_mem_range_laurentBaseEmbedding hQ h₁ h₂ ha hy σ.2) ⟨_, rfl⟩
 
+set_option backward.isDefEq.respectTransparency false in
 lemma range_laurentBaseEmbedding_le (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (hf : f ∈ 𝔞) (hs : s ∈ IS)
     (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
     (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) :
-    (laurentBaseEmbedding hQ h₁ h₂ ha hy).range ≤ (localizedChartEmbedding h₁ h₂ ha hy).range := by
+    (laurentBaseImage hQ h₁ h₂ ha hy) ≤ (localizedChartImage h₁ h₂ ha hy) := by
   rintro _ ⟨p, rfl⟩
   induction p using AddMonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; exact Subring.zero_mem _
@@ -1663,6 +1684,7 @@ lemma range_laurentBaseEmbedding_le (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (
     rw [this]
     exact Subring.mul_mem _ (single_zero_mem_range_localizedChartEmbedding hQ hf hs h₁ h₂ ha hy e) (single_one_mem_range_localizedChartEmbedding hQ hf hs h₁ h₂ ha hy g)
 
+set_option maxHeartbeats 1500000 in
 noncomputable def localizedChartEquivLaurent (hQ : IsReesData Q (𝔞 ^ a * IS ^ b) IS) (hf : f ∈ 𝔞) (hs : s ∈ IS)
     (h₁ : m₁ ∈ Q.piece (n + 1, 0)) (h₂ : m₂ ∈ Q.piece (0, n' + 1)) (ha : 1 ≤ a)
     (hy : algebraMap A K (f ^ a * s ^ (b + 1)) ∈ Q.piece (0, 1)) :
@@ -1745,7 +1767,9 @@ namespace Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
 
 open Desingularization.FunctorialResolution.GroupoidSmoothness Desingularization.FunctorialResolution.GroupoidSmoothness.Rees Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts
 
+set_option maxHeartbeats 1400000 in
 set_option synthInstance.maxHeartbeats 400000 in
+set_option backward.isDefEq.respectTransparency false in
 theorem normalBirees_smooth_away_from_chartVariable : Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesSmoothAwayFromParameter := by
   intro k _ _ A K _ _ _ _ _ _ _ 𝔞 IS a b ha hb hsm Q hQ n n' m₁ m₂ h₁ h₂
   let _ : Algebra k (Q.Chart h₁ h₂) := ((algebraMap A (Q.Chart h₁ h₂)).comp (algebraMap k A)).toAlgebra
@@ -1781,7 +1805,7 @@ theorem normalBirees_smooth_away_from_chartVariable : Desingularization.Functori
     rw [← key, ← RingHom.comp_assoc]
     refine RingHom.ext fun x => ?_
     exact (e.symm_apply_apply _).symm
-  show RingHom.Smooth ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (Localization.Away (toChartRing Q h₁ h₂ (Q.generator h)))).comp
+  show RingHom.Smooth (R := Polynomial k) (S := Localization.Away (toChartRing Q h₁ h₂ (Q.generator h))) ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (Localization.Away (toChartRing Q h₁ h₂ (Q.generator h)))).comp
       (Polynomial.aeval (R := k) ((algebraMap (Q.Chart h₁ h₂) (Localization.Away (Q.chartParameter h₁ h₂))) (Q.chartParameter h₁ h₂))).toRingHom)
   rw [e2]
   exact hL.comp (RingHom.Smooth.of_bijective e.symm.bijective)

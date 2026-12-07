@@ -126,7 +126,7 @@ theorem exists_extendedPoint (V : PerfectCompleteValuation p O) (hCN : AdicCompl
     rw [hP, polynomialEval, MvPolynomial.eval₂Hom_X']
   · obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.mp (shift_sub_mem_span_gammaMonomial hCN C γ s)
     have e : τ1 (shiftMap hCN C γ s) - τ s = τ1 d * τ (logMonomial C γ) := by
-      rw [← hk s, ← map_sub, ← hd, map_mul, hk]
+      rw [← hk s, ← τ1.map_sub, ← hd, map_mul, hk]
     rw [e]; exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
   · have h2 := hM M x hx
     rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton'] at h2

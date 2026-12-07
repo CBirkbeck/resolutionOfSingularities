@@ -71,7 +71,7 @@ lemma evalAt_none_eq_zero {α : Type} {c : Option α → Q} (hc : c none = 0) (f
       ext o
       cases o with
       | none => rw [h0, Finsupp.mapDomain_of_notMem_range]; simp
-      | some l => rw [Finsupp.mapDomain_apply (Option.some_injective α), Finsupp.comapDomain_apply]
+      | some l => rw [Finsupp.mapDomain_apply_of_injective (Option.some_injective α), Finsupp.comapDomain_apply]
     · exfalso; apply hd
       show coeff d f * d.prod (fun m e => c m ^ e) = 0
       rw [Finsupp.prod, Finset.prod_eq_zero (i := none) (Finsupp.mem_support_iff.2 h0)

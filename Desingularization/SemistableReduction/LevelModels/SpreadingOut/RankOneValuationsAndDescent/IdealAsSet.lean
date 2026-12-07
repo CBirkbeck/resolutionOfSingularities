@@ -6,7 +6,7 @@ namespace Desingularization.SemistableReduction.LevelSubrings
 section
 variable {kk : Type u} [Field kk] {g : ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
-def idealAsSet (R : Subalgebra g.vE.integer K) (I : Ideal R) : Set K := Subtype.val '' (I : Set R)
+noncomputable def idealAsSet (R : Subalgebra g.vE.integer K) (I : Ideal R) : Set K := Subtype.val '' (I : Set R)
 
 theorem coe_mem_idealAsSet_iff {R : Subalgebra g.vE.integer K} {I : Ideal R} (x : R) : (x : K) ∈ idealAsSet R I ↔ x ∈ I :=
   Subtype.val_injective.mem_set_image

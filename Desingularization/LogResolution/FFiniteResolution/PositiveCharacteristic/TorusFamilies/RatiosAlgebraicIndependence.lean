@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.SubalgebraResidueSeries
 open scoped BigOperators
 open MvPowerSeries
@@ -56,7 +57,7 @@ theorem isAlgebraicallyIndependentEval_laurentMonomials {L : Type*} [Field L] (�
     intro hQ0
     have := congrArg (MvPolynomial.coeff (E β₀)) hQ0
     rw [hQdef, MvPolynomial.coeff_sum, Finset.sum_eq_single β₀] at this
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl, MvPolynomial.coeff_zero] at this
+    · rw [MvPolynomial.coeff_monomial, if_pos rfl, MvPolynomial.coeff_zero_apply] at this
       exact (MvPolynomial.mem_support_iff.mp hβ₀) this
     · intro b hb hne
       rw [MvPolynomial.coeff_monomial, if_neg]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.JetsOfSummableSeries
 open IntermediateField Polynomial
 open scoped NNReal
@@ -79,7 +80,7 @@ theorem tailsMem_complementCoord (A : FormalFlow L) (g : Ω ≃ₐ[k] Ω) (hg : 
           rw [hWps, e2, map_mul, mul_assoc, hCP, mul_one]
   set U : Ω := Wp.eval₂ (algebraMap L Ω) (z * aj) with hU
   have hUe : U * (P : Ω) = g P := by
-    rw [hU, hWp, Polynomial.eval₂_finset_prod, hP]
+    rw [hU, hWp, Polynomial.eval₂_finsetProd, hP]
     push_cast
     rw [map_prod, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun i _ => ?_

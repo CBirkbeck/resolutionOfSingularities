@@ -247,6 +247,7 @@ theorem dominatedBySubring_of_isDominatedBy (c : TowerChart F T) {ν' : AddValua
 
 end Work2
 
+set_option maxHeartbeats 1200000 in
 theorem forallGaloisStableNormalModel_of_integralClosureLocalization (hnn : ForallChartGaloisRingLeIntegralClosureLocalization.{u}) : ForallGaloisStableNormalModel.{u} := by
   intro k Ω _ _ _ _ K F T K₀ _ _ ι D₀ ν₀ c G D γ Φ₀ h5 hL2 hL3 mX yX hX hd2
   classical
@@ -279,6 +280,7 @@ theorem forallGaloisStableNormalModel_of_integralClosureLocalization (hnn : Fora
     Finite.of_injective toKK (fun σ τ h => AlgEquiv.ext fun x => by
       have := congrArg (fun f : chartGaloisField c ≃ₐ[K] chartGaloisField c => f x) h
       exact this)
+  letI := Fintype.ofFinite (chartGaloisField c ≃ₐ[K₀] chartGaloisField c)
   let Γfin : Finset (chartGaloisField c ≃ₐ[k] chartGaloisField c) := (Set.finite_range toKAlg).toFinset
   have hΓ : ∀ τ, τ ∈ Γfin ↔ ∃ σ, toKAlg σ = τ := fun τ => by simp [Γfin]
   have h1Γ : (1 : chartGaloisField c ≃ₐ[k] chartGaloisField c) ∈ Γfin := (hΓ 1).2 ⟨1, AlgEquiv.ext fun x => rfl⟩

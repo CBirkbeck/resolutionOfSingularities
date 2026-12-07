@@ -154,7 +154,7 @@ theorem reduction_algebraMap (hint : ∀ d : D, IsIntegral C d → d ∈ C) (H :
   let γ : ℕ → C := fun i => ⟨ρ (k i), hH (k i) (c⁻¹ * q.coeff i).2⟩
   let r : Polynomial C := ∑ i ∈ Finset.range (q.natDegree + 1), Polynomial.monomial i (γ i)
   have hr : r.coeff i0 = 1 := by
-    simp only [r, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [r, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single i0]
     · rw [if_pos rfl]; apply Subtype.ext; show ρ (k i0) = 1; rw [hk0, map_one]
     · intro b _ hb; rw [if_neg hb]

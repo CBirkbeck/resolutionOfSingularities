@@ -76,7 +76,7 @@ theorem logRegularLocusEquivariant_of_logRegularLocusHomogeneous (hGI : Desingul
   refine ⟨hinv, fun R hR => hR.2, fun P hP Q hQ => ?_⟩
   have hPX : P ∈ untiltTube (V := V) (t := t) X'.F X'.F.X :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.WeightIdealValueSet.untiltTube_normalizedBlowup_subset (V := V) X'.F X'.F.X s
-      (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogBlowupEquivariance.UntiltTubeInclusion.untiltTube_subset_untiltTube (fun R hR => hR.1) hP)
+      (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogBlowupEquivariance.UntiltTubeInclusion.untiltTube_subset_untiltTube (by intro R hR; exact hR.1) hP)
   obtain ⟨-, -, ⟨R, hR, hc⟩, -⟩ := hP
   obtain ⟨h1, h2⟩ := hA K K' p O V κ red e mt sb t φ hBW hAC hCy F₀ (some N) l X' hBo X'.F.X s (Or.inl rfl) hs.1 P R
     hPX hR.1 hc (fun Q' hQ' => hs.2.2.2.2 P hPX Q' hQ') Q hQ

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.SeparablyGeneratedInvariants
 open scoped BigOperators
 open MvPowerSeries
@@ -105,7 +106,7 @@ theorem exists_composeList_algebraicIndependent (hA : CoeffSpanProperties k) (P 
     funext n
     have := congrArg (MvPolynomial.coeff n) hG0
     simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Subtype.val_inj,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, MvPolynomial.coeff_zero] at this
+      Finset.sum_ite_eq', Finset.mem_univ, if_true, MvPolynomial.coeff_zero_apply] at this
     exact congrArg Subtype.val this) (fun n => F.coeff n) (by
     rintro g ⟨l, ⟨l', hl', rfl⟩, d, rfl⟩
     have h1 : F ∈ evalKernel v (l' ++ l0) := by rw [heq l' hl']; exact hFJ

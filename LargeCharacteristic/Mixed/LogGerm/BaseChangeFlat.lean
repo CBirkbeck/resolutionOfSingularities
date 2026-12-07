@@ -107,7 +107,7 @@ theorem logBaseChangeSteps_flat_of_lift {R S : Type*} [CommRing R] [CommRing S] 
     exact Submodule.add_mem_sup hw (logBaseChangeSteps_mem_smul_top _ _ hv)
 
   have step2 : s ∈ NS := by
-    have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := (Fin k → S) ⧸ NS) J hI
+    have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := (Fin k → S) ⧸ NS) J (by simpa only [J, Ideal.jacobson_bot] using hI)
     rw [← Submodule.Quotient.mk_eq_zero, ← Submodule.mem_bot S, ← hK, Submodule.mem_iInf]
     intro n
     obtain ⟨w, hw, v, hv, rfl⟩ := Submodule.mem_sup.mp (step1 n)

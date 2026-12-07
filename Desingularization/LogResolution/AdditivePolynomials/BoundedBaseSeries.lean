@@ -75,7 +75,7 @@ noncomputable def ofBoundedBaseSeries : Desingularization.NonarchimedeanAnalysis
   map_add' a b := by
     apply Subtype.ext
     show Y.ξ (extendBoundedSeries Y (a + b)) = Y.ξ (extendBoundedSeries Y a) + Y.ξ (extendBoundedSeries Y b)
-    rw [show extendBoundedSeries Y (a + b) = extendBoundedSeries Y a + extendBoundedSeries Y b from Subtype.ext (baseToAll_add hj _ _), map_add]
+    rw [show extendBoundedSeries Y (a + b) = extendBoundedSeries Y a + extendBoundedSeries Y b from Subtype.ext (baseToAll_add hj _ _), Y.ξ.map_add]
 
 lemma ofBoundedBaseSeries_val (g : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) Y.P₀) : (ofBoundedBaseSeries Y g : P) = Y.ξ (extendBoundedSeries Y g) := rfl
 

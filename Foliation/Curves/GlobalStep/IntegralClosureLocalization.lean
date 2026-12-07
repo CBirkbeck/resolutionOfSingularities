@@ -95,7 +95,7 @@ theorem isMaximal_iff_comap_baseToIntegralClosure_eq_maximalIdeal [IsLocalRing y
     have : (P.comap (algebraMap y Ot)).IsMaximal := by
       show (P.comap (baseToIntegralClosure y Ot hOt)).IsMaximal
       rw [h]; exact IsLocalRing.maximalIdeal.isMaximal y
-    exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap P this
+    exact Ideal.isMaximal_of_isIntegral_of_isMaximal_under P this
 
 end Max
 

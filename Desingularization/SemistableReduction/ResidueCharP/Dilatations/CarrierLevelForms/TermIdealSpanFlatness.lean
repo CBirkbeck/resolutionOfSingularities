@@ -8,7 +8,7 @@ open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipal
 
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K] {r s : ℕ}
 
-def termIdealSpan (e : Fin r → Kˣ) (𝔞 : Set (k × (Fin r → ℤ))) (S : Subalgebra vk.integer K) : Set K := span S {x | ∃ q ∈ 𝔞, x = monomialTerm e q}
+noncomputable def termIdealSpan (e : Fin r → Kˣ) (𝔞 : Set (k × (Fin r → ℤ))) (S : Subalgebra vk.integer K) : Set K := span S {x | ∃ q ∈ 𝔞, x = monomialTerm e q}
 
 def unitFace (Q : Set (k × (Fin r → ℤ))) (e : Fin r → Kˣ) (S : Subalgebra vk.integer K) : Set (k × (Fin r → ℤ)) := {q | q ∈ nonzeroPairs Q ∧ IsUnitIn S (monomialTerm e q)}
 
@@ -31,7 +31,8 @@ theorem flat_of_isEtaleInclusion {P A S : Subalgebra vk.integer K} (hPA : P ≤ 
   exact Module.Flat.trans P A _
 
 theorem flatEquational_of_isEtaleInclusion {P A S : Subalgebra vk.integer K} (hPA : P ≤ A) (hEt : IsEtaleInclusion P A hPA) (hS : S ∈ spec A) (hle : P ≤ S) : FlatEquational P S := by
-  let i3 : Algebra P S := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  letI i3 : Algebra P S := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  letI : SMul P S := i3.toSMul
   have f3 : Module.Flat P S := flat_of_isEtaleInclusion hPA hEt hS hle
   intro ι _ f x hf hx h
   have hsm : ∀ i, (((⟨f i, hf i⟩ : P) • (⟨x i, hx i⟩ : S) : S) : K) = f i * x i := fun i => rfl
@@ -173,7 +174,7 @@ theorem exists_unitFace_pairMul_mem_of_monomialTerm_mem (hQ : IsValuedMonoid vk 
     (hPS : monoidTermAlgebra (vk := vk) e Q z (Fin.elim0 : Fin 0 → K) ≤ S) (hF : FlatEquational (monoidTermAlgebra (vk := vk) e Q z (Fin.elim0 : Fin 0 → K)) S)
     (hloc : span S (nonunitsIn S) = nonunitsIn S) {q : k × (Fin r → ℤ)} (hq : q ∈ nonzeroPairs Q) (h : monomialTerm e q ∈ termIdealSpan e 𝔟 S) : ∃ u ∈ unitFace Q e S, pairMul q u ∈ 𝔟 := by
   have h1 : (1 : K) ∈ termIdealSpan e (colon Q 𝔟 q) S := mem_termIdealSpan_colon_of_monomialTerm_mul_mem hQ hI h𝔟 hPS hF hq S.one_mem (by rwa [mul_one])
-  obtain ⟨u, hu, hU⟩ := exists_isUnitIn_monomialTerm_of_one_mem_termIdealSpan hPS hloc (fun _ h => h.1) h1
+  obtain ⟨u, hu, hU⟩ := exists_isUnitIn_monomialTerm_of_one_mem_termIdealSpan hPS hloc (by intro _ h; exact h.1) h1
   exact ⟨u, ⟨hu.1, hU⟩, hu.2⟩
 
 end Desingularization.SemistableReduction.LevelIdeals.EtaleInclusionFlatness

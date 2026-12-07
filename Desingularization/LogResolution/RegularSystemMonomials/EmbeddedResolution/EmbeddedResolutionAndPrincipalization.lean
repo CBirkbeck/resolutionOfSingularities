@@ -27,7 +27,7 @@ def ExistsPrincipalization : Prop :=
       IsIntegral W ∧ (∀ w : W, IsRegularLocalRing (W.presheaf.stalk w)) ∧ IsProper π ∧
       IsIso (π ∣_ I.support.compl) ∧ Desingularization.LogResolution.RegularSystemMonomials.EmbeddedResolution.IsMonomialIdeal W (I.comap π)
 
-def singularLocus {Y : Scheme.{u}} (I : Y.IdealSheafData) : Set Y :=
+noncomputable def singularLocus {Y : Scheme.{u}} (I : Y.IdealSheafData) : Set Y :=
   I.subschemeι.base '' Desingularization.SingleBlowup.BlowupResolutions.nonRegularLocus I.subscheme
 
 def ExistsEmbeddedResolution : Prop :=

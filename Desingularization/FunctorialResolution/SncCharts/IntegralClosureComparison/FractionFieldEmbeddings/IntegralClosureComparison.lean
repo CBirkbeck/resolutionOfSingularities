@@ -183,7 +183,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.IntegralClosureC
       map_one' := hgi (by rw [hψf, map_one, map_one])
       map_mul' := fun a b => hgi (by rw [map_mul, hψf, hψf, hψf, map_mul])
       map_zero' := hgi (by rw [hψf, map_zero, map_zero])
-      map_add' := fun a b => hgi (by rw [map_add, hψf, hψf, hψf, map_add]) }
+      map_add' := fun a b => hgi (by rw [RingHom.map_add, hψf, hψf, hψf, RingHom.map_add]) }
   have hgψ : ∀ a', g (ψ a') = φ' a' := hψf
   have hψt : ψ (algebraMap R _ t) = algebraMap _ (Localization.AtPrime Q.asIdeal) (algebraMap R (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart I j) t) :=
     hgi (by rw [hgψ, _root_.Desingularization.FunctorialResolution.SncCharts.IntegralClosureComparison.FractionFieldEmbeddings.atPrimeToFractionRing_algebraMap, hφR, hφR'])

@@ -41,6 +41,7 @@ theorem norm_eval_derivative_le_one (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 
   have := norm_eval_derivative_lift_eq_one f hf ⟨x, hx⟩
   rw [← this]; exact ((liftToIntegers f hf).derivative.eval _).2
 
+set_option maxHeartbeats 600000 in
 theorem eval_add_taylor_order_two (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) {x y : K} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     ‖f.eval (x + y) - f.eval x - f.derivative.eval x * y‖ ≤ ‖y‖ ^ 2 := by
   set g := liftToIntegers f hf

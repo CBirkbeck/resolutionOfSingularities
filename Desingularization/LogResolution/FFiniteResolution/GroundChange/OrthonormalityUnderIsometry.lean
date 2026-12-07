@@ -70,7 +70,7 @@ private lemma hasBoundedCoeffs_of_isRestricted {f : MvPowerSeries σ E} (hf : De
 
 private lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro ε hε
-  convert Set.finite_empty
+  convert Set.finite_empty using 1
   ext I; simp only [map_zero, norm_zero, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
   exact hε
 

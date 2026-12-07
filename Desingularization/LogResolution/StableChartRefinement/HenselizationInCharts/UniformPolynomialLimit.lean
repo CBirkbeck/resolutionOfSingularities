@@ -96,7 +96,7 @@ theorem mk_adjoinTuple_lt {c : Cardinal.{u}} (hc : ℵ₀ < c) (hK : #K < c) (hL
   have h2 : #(MvPolynomial (Fin m) K) < c := by
     refine (MvPolynomial.cardinalMk_le_max_lift (σ := Fin m) (R := K)).trans_lt ?_
     simp only [lift_uzero, max_lt_iff]
-    exact ⟨⟨hK, by simpa using (nat_lt_aleph0 m).trans hc⟩, hc⟩
+    exact ⟨⟨hK, by simpa using (Cardinal.natCast_lt_aleph0 (n := m)).trans hc⟩, hc⟩
   refine h1.trans_lt ?_
   rw [mk_prod, lift_id]
   exact mul_lt_of_lt hc.le h2 h2

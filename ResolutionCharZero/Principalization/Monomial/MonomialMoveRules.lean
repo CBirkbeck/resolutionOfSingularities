@@ -198,7 +198,7 @@ theorem stalls_monomialStopIndex (hinv : IsoInvariance.{u}) (p : X ⟶ Spec (Com
     (I : X.IdealSheafData) (m : ℕ) (E : List X.IdealSheafData)
     (hex : ∃ n : ℕ, MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E) n) :
     MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E) (monomialStopIndex hinv p I m E) := by
-  exact Nat.sInf_mem hex
+  exact Nat.sInf_mem (s := {n | MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E) n}) hex
 
 theorem stepOK_of_lt_monomialStopIndex (hinv : IsoInvariance.{u})
     (p : X ⟶ Spec (CommRingCat.of k)) (I : X.IdealSheafData) (m : ℕ)
@@ -228,7 +228,7 @@ theorem monomialStopIndex_eq_of_stalls (hinv : IsoInvariance.{u})
   by_contra hlt
   push Not at hlt
   have hmem : MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E)
-      (monomialStopIndex hinv p I m E) := Nat.sInf_mem hne
+      (monomialStopIndex hinv p I m E) := Nat.sInf_mem (s := {n | MarkedBlowupData.Stalls hinv (emptyMarkedData p I m E) n}) hne
   exact ((MarkedBlowupData.stalls_iff_not_stepOK hinv _ _).mp hmem) (hstep _ hlt)
 
 theorem monomialSeq_eq_iterate (hinv : IsoInvariance.{u}) (p : X ⟶ Spec (CommRingCat.of k))
@@ -776,7 +776,7 @@ private theorem stalls_monomialStep_iff_stalls_succ (hinv : IsoInvariance.{u})
 theorem monomialRun_eq_run_step (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
     (h : StepOK s) (hex : ∃ n : ℕ, Stalls hinv s n) :
     monomialRun hinv s = monomialRun hinv (monomialStep hinv s) := by
-  have hmem : Stalls hinv s (monomialStopAt hinv s) := Nat.sInf_mem hex
+  have hmem : Stalls hinv s (monomialStopAt hinv s) := Nat.sInf_mem (s := {n | Stalls hinv s n}) hex
   have hne : monomialStopAt hinv s ≠ 0 := by
     intro h0
     have h1 : ¬ StepOK (monomialIterate hinv s (monomialStopAt hinv s)) :=
@@ -794,7 +794,7 @@ theorem monomialRun_eq_run_step (hinv : IsoInvariance.{u}) (s : MarkedBlowupData
   have hex2 : ∃ j : ℕ, Stalls hinv (monomialStep hinv s) j :=
     ⟨monomialStopAt hinv s - 1, hst1⟩
   have hmem2 : Stalls hinv (monomialStep hinv s) (monomialStopAt hinv (monomialStep hinv s)) :=
-    Nat.sInf_mem hex2
+    Nat.sInf_mem (s := {n | Stalls hinv (monomialStep hinv s) n}) hex2
   have hst2 : Stalls hinv s (monomialStopAt hinv (monomialStep hinv s) + 1) :=
     (stalls_monomialStep_iff_stalls_succ hinv s (monomialStopAt hinv (monomialStep hinv s))).mp
       hmem2

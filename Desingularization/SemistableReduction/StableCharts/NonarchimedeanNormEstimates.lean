@@ -68,7 +68,7 @@ theorem norm_eval₂_le {e : ℕ} {x : Fin e → F} {r : ℝ} (hr : 0 ≤ r) (hx
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hM0 fun d _ => ?_
   rw [norm_mul, norm_prod]
   refine le_trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)) (hM d)
-  exact Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hx i) _
 
 theorem norm_eval₂_add_eq_of_gaussBound {e : ℕ} {y δ : Fin e → F} {r : ℝ} (hr : 0 < r) (hy : ∀ i, ‖y i‖ = r)

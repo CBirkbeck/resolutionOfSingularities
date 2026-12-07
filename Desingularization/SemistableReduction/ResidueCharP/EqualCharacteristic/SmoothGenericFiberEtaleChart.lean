@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.HorizontalEtaleLevelChartDefs
 import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.EtaleChartOverPolynomial
 import Desingularization.SemistableReduction.ResidueCharP.FunctionFieldForms.ExtendedMaximalIdeals.LogChartNearGoodPoint
@@ -57,7 +58,7 @@ theorem evalCoordinates_injective {c d : ℕ} {y : Fin c → K} {W : Fin d → K
     refine Finset.sum_congr rfl fun μ _ => ?_
     rw [MvPolynomial.aeval_monomial, Algebra.smul_def]
   ext μ
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_cases hμ : μ ∈ p.support
   · exact linearIndependent_iff'.1 ind p.support (fun μ => MvPolynomial.coeff μ p) hsum μ hμ
   · simpa [MvPolynomial.mem_support_iff] using hμ

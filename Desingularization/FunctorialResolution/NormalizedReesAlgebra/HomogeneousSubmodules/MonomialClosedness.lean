@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.CoefficientModules.CoefficientSubmodules
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.Definitions
 namespace Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.MonomialClosedness
@@ -31,7 +32,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [← hx, ← monomial_mul]
     exact Submodule.mul_mem_mul (hP _ h₁ _) (hP' _ h₂ _)
-  · rw [coeff_add, map_add]; exact Submodule.add_mem _ (hx a) (hy a)
+  · rw [MvPolynomial.coeff_add_apply, (monomial a).map_add]; exact Submodule.add_mem _ (hx a) (hy a)
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.isMonomialClosed_pow {P : Submodule A (MvPolynomial (Fin r) A)} (hP : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.IsMonomialClosed P) : ∀ n : ℕ, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.IsMonomialClosed (P ^ n)
   | 0 => by rw [pow_zero]; exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.isMonomialClosed_one
@@ -77,8 +78,8 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   induction z using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add f g hf hg =>
-    rw [map_add, coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg, AddMonoidAlgebra.coeff_add,
-      Finsupp.add_apply, coeff_add, map_add]
+    rw [RingHom.map_add, MvPolynomial.coeff_add_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hf, hg, AddMonoidAlgebra.coeff_add,
+      Finsupp.add_apply, MvPolynomial.coeff_add_apply, (monomial a).map_add]
   | single μ g =>
     induction g using MvPolynomial.induction_on' with
     | monomial b c =>
@@ -90,8 +91,8 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
       · rw [if_neg hb, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
         split_ifs <;> simp [coeff_monomial, hb]
     | add p q hp hq =>
-      rw [AddMonoidAlgebra.single_add, map_add, coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq,
-        AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_add, map_add]
+      rw [AddMonoidAlgebra.single_add, RingHom.map_add, MvPolynomial.coeff_add_apply, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq,
+        AddMonoidAlgebra.coeff_add, Finsupp.add_apply, MvPolynomial.coeff_add_apply, (monomial a).map_add]
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.coeff_monomialExpansion_single (a : Fin r →₀ ℕ) (ν : ℕ × ℕ) (F : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.Polynomials A r) :
     coeff a (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion (AddMonoidAlgebra.single ν F)) = AddMonoidAlgebra.single ν (monomial a (coeff a F)) := by
@@ -136,8 +137,8 @@ noncomputable def _root_.Desingularization.FunctorialResolution.NormalizedReesAl
   map_zero' := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.map_bigradedReesAlgebra_injective N' (by
     rw [(_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN 0).choose_spec, map_zero, ZeroMemClass.coe_zero, map_zero])
   map_add' z w := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.map_bigradedReesAlgebra_injective N' (by
-    rw [(_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN (z + w)).choose_spec, map_add, (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN z).choose_spec,
-      (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN w).choose_spec, AddMemClass.coe_add, map_add])
+    rw [(_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN (z + w)).choose_spec, RingHom.map_add, (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN z).choose_spec,
+      (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion_mem_range N' hN w).choose_spec, AddMemClass.coe_add, RingHom.map_add])
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.map_reesMonomialExpansion (hN : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.IsMonomialClosed N') (z : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.CoefficientModules.bigradedReesAlgebra (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.Polynomials A r) N' N') :
     MvPolynomial.map (algebraMap (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.CoefficientModules.bigradedReesAlgebra (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.Polynomials A r) N' N') (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.BigradedPolynomials A r)) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.reesMonomialExpansion N' hN z) = _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.monomialExpansion (z : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.BigradedPolynomials A r) :=

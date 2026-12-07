@@ -109,7 +109,9 @@ theorem snc_criterion_field : Desingularization.SemistableReduction.SingularLocu
 
 private theorem nonneg_orthant_fg (n : ℕ) : (AddSubmonoid.nonneg (Fin n → ℤ)).FG := by
   classical
-  refine ⟨Finset.univ.image (fun j => (Pi.single j 1 : Fin n → ℤ)), le_antisymm ?_ ?_⟩
+  let G := Finset.univ.image (fun j => (Pi.single j 1 : Fin n → ℤ))
+  refine (AddSubmonoid.fg_iff _).2 ⟨(G : Set (Fin n → ℤ)), le_antisymm ?_ ?_, G.finite_toSet⟩ <;>
+    dsimp only [G]
   · rw [AddSubmonoid.closure_le]
     intro x hx
     simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx

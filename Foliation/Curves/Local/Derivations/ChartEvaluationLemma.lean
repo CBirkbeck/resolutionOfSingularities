@@ -31,7 +31,7 @@ theorem norm_monomialProd_lt (hs : IsStandardFramedSetup K F) (hc : c.IsTowerCha
   set i0 : Fin F.valueRank := ⟨0, hr⟩
   rw [monomialProd, norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i0)]
   calc ‖c.monomial i0‖ * ∏ x ∈ Finset.univ.erase i0, ‖c.monomial x‖ ≤ ‖c.monomial i0‖ * 1 :=
-        mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+        mul_le_mul_of_nonneg_left (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
           fun i _ => (c.norm_xp_lt hs.2 hc.isBaseChart i).le) (norm_nonneg _)
     _ < 1 := by rw [mul_one]; exact c.norm_xp_lt hs.2 hc.isBaseChart i0
 

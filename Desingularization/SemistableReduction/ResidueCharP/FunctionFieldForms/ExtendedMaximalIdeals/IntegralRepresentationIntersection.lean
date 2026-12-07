@@ -107,8 +107,8 @@ theorem FunctionFieldForm.isIdealDefinedOverForm_inter (hS : IntegersSplitOverLe
     rw [this]
     have := Submodule.smul_mem _ (⟨b1⁻¹ * b2⁻¹, R.mul_mem hb1i hb2i⟩ : R) k
     simpa [Subalgebra.smul_def] using this
-  · rw [hI]; exact Submodule.span_mono (Set.image_mono fun y hy => hy.1) hx
-  · rw [hJ]; exact Submodule.span_mono (Set.image_mono fun y hy => hy.2) hx
+  · rw [hI]; exact Submodule.span_mono (Set.image_mono (by intro y hy; exact hy.1)) hx
+  · rw [hJ]; exact Submodule.span_mono (Set.image_mono (by intro y hy; exact hy.2)) hx
 end
 
 end Desingularization.SemistableReduction.LevelIdeals

@@ -106,7 +106,7 @@ variable [Algebra.FormallyEtale A B]
 noncomputable def extendDerivation (X : Derivation k A A) : Derivation k B B :=
   Classical.choose (Curves.GaloisCharts.derivation_extend_of_formallyEtale (R := k) (S := A) (T := B) (M := B) ((Algebra.linearMap A B).compDer X))
 
-theorem extendDerivation_algebraMap (X : Derivation k A A) (a : A) : extendDerivation X (algebraMap A B a) = algebraMap A B (X a) := by
+theorem extendDerivation_algebraMap (X : Derivation k A A) (a : A) : extendDerivation (B := B) X (algebraMap A B a) = algebraMap A B (X a) := by
   have := Classical.choose_spec
     (Curves.GaloisCharts.derivation_extend_of_formallyEtale (R := k) (S := A) (T := B) (M := B) ((Algebra.linearMap A B).compDer X)) a
   rw [extendDerivation, this]; rfl
@@ -120,7 +120,7 @@ theorem derivation_ext_of_formallyEtale (D₁ D₂ : Derivation k B B) (h : ∀ 
   Curves.GaloisCharts.derivation_ext_of_formallyUnramified (R := k) (S := A) (T := B) (M := B) D₁ D₂ h
 
 theorem isDerivationExtension_extendDerivation (TT : Submodule A (Derivation k A A)) : GoodLocus.IsDerivationExtension TT (extendDerivation (A := A) (B := B)) := by
-  refine ⟨fun X _ Y _ => ?_, fun c X _ => ?_, fun X _ f => extendDerivation_algebraMap X f, fun X _ Y _ => ?_⟩
+  refine ⟨fun X _ Y _ => ?_, fun c X _ => ?_, fun X _ f => extendDerivation_algebraMap (B := B) X f, fun X _ Y _ => ?_⟩
   · apply derivation_ext_of_formallyEtale (A := A); intro a
     rw [Derivation.add_apply, extendDerivation_algebraMap, extendDerivation_algebraMap, extendDerivation_algebraMap, Derivation.add_apply, map_add]
   · apply derivation_ext_of_formallyEtale (A := A); intro a
@@ -138,11 +138,11 @@ theorem derivation_eq_zero_on_extension_of_eq_zero (θ : Derivation k E E) (h : 
   simpa [Derivation.compAlgebraMap_apply] using h2
 
 theorem derivation_apply_eq_extendDerivation_restrict (θ : Derivation k E E) (h : ∀ a ∈ A, θ a ∈ A) (b : B) :
-    θ b = ((extendDerivation (derivationRestrict A θ h) b : B) : E) := by
+    θ b = ((extendDerivation (B := B) (derivationRestrict A θ h) b : B) : E) := by
   have := derivationToField_ext_of_formallyEtale (A := A) (B := B) (θ.compAlgebraMap B)
-    ((Algebra.linearMap B E).compDer (extendDerivation (derivationRestrict A θ h))) (fun a => by
+    ((Algebra.linearMap B E).compDer (extendDerivation (B := B) (derivationRestrict A θ h))) (fun a => by
       rw [Derivation.compAlgebraMap_apply, ← IsScalarTower.algebraMap_apply]
-      show θ (algebraMap A E a) = ((extendDerivation _ (algebraMap A B a) : B) : E)
+      show θ (algebraMap A E a) = ((extendDerivation (B := B) _ (algebraMap A B a) : B) : E)
       rw [extendDerivation_algebraMap, coe_algebraMap_inclusion]
       rfl)
   have h2 := congrArg (fun D : Derivation k B E => D b) this

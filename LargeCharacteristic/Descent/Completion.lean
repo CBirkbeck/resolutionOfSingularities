@@ -170,7 +170,7 @@ private theorem completionFacts_surjective_of_rank_one {D : Type*} [CommRing D] 
     rw [← Polynomial.natDegree_map_eq_of_injective hinjK, hP, genericCharpoly_natDegree, hrank]
   have hlead : P.coeff 1 = 1 := by
     apply hinjK
-    rw [map_one, ← Polynomial.coeff_map, hP]
+    rw [← Polynomial.coeff_map, hP, RingHom.map_one]
     have hm := genericCharpoly_monic (R := MvPowerSeries (Fin n) (ResidueField D)) y
     have hd := genericCharpoly_natDegree (R := MvPowerSeries (Fin n) (ResidueField D)) y
     rw [hrank] at hd
@@ -262,7 +262,7 @@ private theorem completionFacts_isPIndependent_comp {R : Type*} [CommRing R] {p 
     intro i
     by_cases hi : i ∈ Set.range f
     · obtain ⟨j, rfl⟩ := hi
-      rw [Finsupp.mapDomain_apply hf]
+      rw [Finsupp.mapDomain_apply_of_injective hf]
       exact ha ν hν j
     · rw [Finsupp.mapDomain_notin_range _ _ hi]
       exact hp
@@ -354,14 +354,14 @@ private theorem completionFacts_polynomial_isPSeparable (p : ℕ) [Fact p.Prime]
     exact hsub
   let g0 : Polynomial O →+* F :=
     (algebraMap (MvPolynomial Unit (ResidueField O)) F).comp
-      (((MvPolynomial.pUnitAlgEquiv (ResidueField O)).symm : Polynomial (ResidueField O) →+*
+      (((MvPolynomial.uniqueAlgEquiv (ResidueField O) Unit).symm : Polynomial (ResidueField O) →+*
         MvPolynomial Unit (ResidueField O)).comp (Polynomial.mapRingHom (residue O)))
   have hker : ∀ s, g0 s = 0 → s ∈ P := by
     intro s hs
     have h1 : Polynomial.mapRingHom (residue O) s = 0 := by
       have h2 := IsFractionRing.injective (MvPolynomial Unit (ResidueField O)) F
         (hs.trans (map_zero _).symm)
-      exact (MvPolynomial.pUnitAlgEquiv (ResidueField O)).symm.injective
+      exact (MvPolynomial.uniqueAlgEquiv (ResidueField O) Unit).symm.injective
         (h2.trans (map_zero _).symm)
     have h3 : s ∈ RingHom.ker (Polynomial.mapRingHom (residue O)) := h1
     rwa [Polynomial.ker_mapRingHom, IsLocalRing.ker_residue, ← hP] at h3
@@ -535,7 +535,7 @@ theorem centre_eq_bot_of_mu_eq_one (g : Gauge (d + 2)) (hg : g.Good p) (hO : EFT
     rwa [Ideal.map_bot] at h
   refine ⟨hinj _ ?_, fun a ha => hinj _ ?_⟩
   · rw [ClassDD.pStar, hd 1 one_pos le_rfl]
-    exact Ideal.bot_prime.radical
+    exact (inferInstance : (⊥ : Ideal (Completion O)).IsPrime).radical
   · rcases le_total a 1 with ha1 | ha1
     · exact hd a ha ha1
     · exact le_bot_iff.mp ((hmono a ha1).trans (hd 1 one_pos le_rfl).le)

@@ -20,15 +20,15 @@ theorem hasCoeffsIn_span_mul_of_mem (τ : K →ₐ[k] MvPowerSeries σ K) (R : S
 
 theorem span_span (R : Subalgebra vk.integer K) (S : Set K) : span R (span R S) = span R S := by
   unfold span
-  rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  rw [Submodule.span_eq]
 
 theorem span_submodule_eq (R : Subalgebra vk.integer K) (N : Submodule R K) : span R (N : Set K) = N := by
   unfold span
-  rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  rw [Submodule.span_eq]
 
 theorem fg_span_span_of_finite (R : Subalgebra vk.integer K) {S : Set K} (hS : S.Finite) : (Submodule.span R (span R S)).FG := by
   unfold span
-  rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+  rw [Submodule.span_eq]
   exact ⟨hS.toFinset, by rw [Set.Finite.coe_toFinset]⟩
 
 theorem exists_finite_span_eq_of_fg (R : Subalgebra vk.integer K) (N : Submodule R K) (hN : N.FG) :

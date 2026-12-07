@@ -109,7 +109,7 @@ theorem isGradedInjectiveOn_quotient_span_monomial (χ : Multiplicative M →* O
         rwa [← add_assoc] at this
       have hco := hgr (d + k) _ (fun q hq => ⟨apply_eq_add_of_mem_support_mapDomain_add lam α e he q hq, trivial⟩) hsh
       have he' : ∀ q, e q ∈ nonzeroMonomialIdeal χ := fun q => by
-        have := hco (α + q); rwa [Finsupp.mapDomain_apply (add_right_injective α)] at this
+        have := hco (α + q); rwa [Finsupp.mapDomain_apply_of_injective (add_right_injective α)] at this
       have hce : monomialSum χ e ∈ degreeGeIdeal χ lam (k + 1) :=
         Ideal.sum_mem _ fun q hq => nonzeroMonomialIdeal_mul_degreeGeIdeal_le_succ χ lam hlam k
           (Ideal.mul_mem_mul (he' q) (monomial_mem_degreeGeIdeal χ lam (he q hq).ge))

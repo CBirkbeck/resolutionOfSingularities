@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.IsometricFamilies
 import Desingularization.SemistableReduction.ChartsOfValuations.GaussExtensionResidue
 open IntermediateField Polynomial

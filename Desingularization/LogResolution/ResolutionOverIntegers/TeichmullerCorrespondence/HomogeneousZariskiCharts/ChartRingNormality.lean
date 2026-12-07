@@ -45,7 +45,7 @@ theorem isNormalAffineChart_chartRing (hft : Algebra.FiniteType kb D) (hic : IsI
 theorem isNormalVariety_spec_chartRing (hc : ToricExtension.IsNormalAffineChart (chartRing kb D)) : IsNormalVariety (spec (chartRing kb D)) :=
   (varietyProperties_of_gradingProperties kb (chartAxioms_of_isNoetherianRing kb) (gradingProperties_of_chartAxioms kb (chartAxioms_of_isNoetherianRing kb))).spec_var hc
 
-def principalIdealSheaf (g : D) : IdealSheaf kb (FractionRing D) := fun R => spanIn R {algebraMap D (FractionRing D) g}
+noncomputable def principalIdealSheaf (g : D) : IdealSheaf kb (FractionRing D) := fun R => spanIn R {algebraMap D (FractionRing D) g}
 
 theorem isCoherentIdeal_principalIdealSheaf (g : D) (hg : g ≠ 0) (hc : ToricExtension.IsNormalAffineChart (chartRing kb D)) : IsCoherentIdeal (spec (chartRing kb D)) (principalIdealSheaf g) :=
   CoherentIdeal.isCoherentIdeal_of_locally_generated (chartAxioms_of_isNoetherianRing kb) (gradingProperties_of_chartAxioms kb (chartAxioms_of_isNoetherianRing kb)) (varietyProperties_of_gradingProperties kb (chartAxioms_of_isNoetherianRing kb) (gradingProperties_of_chartAxioms kb (chartAxioms_of_isNoetherianRing kb)))

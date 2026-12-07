@@ -69,7 +69,7 @@ lemma isWound_image_map {p : ℕ} [Fact p.Prime] (hUnitriangularTowers : Unitria
         simpa [entries] using this
       rw [this]
       exact aeval_entries_one_eq_zero_of_isCharacter T _ (hchar l) F
-    let eq := MvPolynomial.pUnitAlgEquiv.{u, 0} F
+    let eq := MvPolynomial.uniqueAlgEquiv F (PUnit : Type)
     let α' : Fin r → ℕ → F := fun l i => (ψ.comp φ) (α l i)
     have ha' : IsAnisotropic p d α' := fun x hx => eq_zero_of_isAnisotropic_of_sum_eq_zero (ψ.comp φ) hu (fun s => ψ (b s)) hF d α ha x hx
     let f : Fin r → MvPolynomial PUnit F := fun l => eq.symm (y l)
@@ -82,7 +82,7 @@ lemma isWound_image_map {p : ℕ} [Fact p.Prime] (hUnitriangularTowers : Unitria
       intro l
       rw [← MvPolynomial.eval_zero]
       show MvPolynomial.eval₂ (RingHom.id F) (0 : PUnit.{1} → F) (eq.symm (y l)) = 0
-      rw [MvPolynomial.eval₂_pUnitAlgEquiv_symm, Pi.zero_apply, Polynomial.eval₂_id,
+      rw [MvPolynomial.eval₂_uniqueAlgEquiv_symm, Pi.zero_apply, Polynomial.eval₂_id,
         ← Polynomial.coeff_zero_eq_eval_zero, ← Polynomial.constantCoeff_apply, hy0 l]
     have hf0 := hPA F r d α' ha' PUnit f hf hcc
     have hyz : ∀ l, y l = 0 := by

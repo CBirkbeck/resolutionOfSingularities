@@ -89,7 +89,16 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.image_normal
           fun b => hB b b.2
       have h1 : IsIntegral (integralClosure S2 (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)) (_root_.Desingularization.FunctorialResolution.LaurentCharts.FractionFieldEmbedding.fractionRingToMonomialFractionField A r o) :=
         IsIntegral.map_of_comp_eq φ (_root_.Desingularization.FunctorialResolution.LaurentCharts.FractionFieldEmbedding.fractionRingToMonomialFractionField A r) (RingHom.ext fun _ => rfl) (hlow o ho)
-      exact isIntegral_trans _ h1
+      let L := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r
+      let T : Subalgebra S2 L := integralClosure S2 L
+      letI aRT : Algebra S2 T := T.algebra
+      letI aTL : Algebra T (L) := T.toAlgebra
+      let aRL : Algebra S2 (L) := inferInstance
+      letI : @IsScalarTower S2 T (L) aRT.toSMul aTL.toSMul aRL.toSMul :=
+        @IsScalarTower.of_algebraMap_eq S2 T (L) inferInstance T.toCommSemiring inferInstance
+          aRT aTL aRL (fun _ => rfl)
+      letI : Algebra.IsIntegral S2 T := integralClosure.algebraIsIntegral
+      exact isIntegral_trans (R := S2) (A := T) _ h1
     have gen : ∀ z ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.adjoinLaurentChart O (fun D => algebraMap A (FractionRing A) (δ D) / algebraMap A (FractionRing A) α),
         IsIntegral S2 (_root_.Desingularization.FunctorialResolution.LaurentCharts.FractionFieldEmbedding.laurentToMonomialFractionField A r z) := fun z hz => by
       unfold _root_.Desingularization.FunctorialResolution.LaurentCharts.adjoinLaurentChart at hz

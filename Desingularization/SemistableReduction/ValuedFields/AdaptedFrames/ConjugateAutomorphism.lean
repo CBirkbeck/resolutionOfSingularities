@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.RestrictionRepresentation
 open MvPolynomial
 
@@ -61,7 +62,7 @@ theorem mem_extension_of_fixes [Infinite (residue U.K')] {θ : U.AA ≃+* U.AA} 
     rw [hy t, ht'] at e
     simp only [r, map_sum, map_mul, map_pow, action_algebraMap U (A.grp.iso θ hθ) hmθ,
       action_algebraMap U (nonempty_algEquiv U A n ε₀ ε₀.2) hmε] at e
-    rw [Polynomial.IsRoot, Polynomial.eval_finset_sum]
+    rw [Polynomial.IsRoot, Polynomial.eval_finsetSum]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, d]
     rw [← sub_eq_zero, ← Finset.sum_sub_distrib] at e
     rw [← e]

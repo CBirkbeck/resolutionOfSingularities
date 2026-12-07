@@ -14,7 +14,7 @@ noncomputable def reduction (w : Valuation Ω ℝ≥0) (G : Polynomial Ω) : Pol
 theorem coeff_reduction (G : Polynomial Ω) (i : ℕ) : (reduction w G).coeff i = residueMap w (G.coeff i) := by
   classical
   rw [reduction, finsetSum_coeff]
-  simp only [coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

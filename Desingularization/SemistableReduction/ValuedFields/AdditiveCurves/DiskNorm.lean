@@ -10,19 +10,22 @@ noncomputable def targetSpace (f : R[X]) : R[X][X] :=
 
 theorem coeff_taylor (f : R[X]) (k : ℕ) : (targetSpace f).coeff k = hasseDeriv k f := by
   rw [targetSpace, finsetSum_coeff]
-  simp only [coeff_monomial]
+  simp only [coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
   · rw [hasseDeriv_eq_zero_of_lt_natDegree]; simp at h; omega
 
 theorem taylor_mul (f g : R[X]) : targetSpace (f * g) = targetSpace f * targetSpace g := by
-  ext1 k
+  apply Polynomial.ext
+  intro k
   rw [coeff_taylor, coeff_mul, hasseDeriv_mul]
   simp only [coeff_taylor]
 
 theorem taylor_add (f g : R[X]) : targetSpace (f + g) = targetSpace f + targetSpace g := by
-  ext1 k; simp [coeff_taylor, coeff_add]
+  apply Polynomial.ext
+  intro k
+  simp [coeff_taylor, coeff_add]
 
 end
 

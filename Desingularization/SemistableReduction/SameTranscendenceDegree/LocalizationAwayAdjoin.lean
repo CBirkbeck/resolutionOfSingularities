@@ -77,7 +77,7 @@ theorem valuation_prod_lt_one {w : Valuation Ω ℝ≥0} {r : ℕ} (hr : 0 < r) 
   let i₀ : Fin r := ⟨0, hr⟩
   rw [map_prod, ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ i₀)]
   have h1 : ∏ i ∈ Finset.univ.erase i₀, w (x' i) ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => zero_le) fun i _ => (hx i).le
+    Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => (hx i).le
   calc w (x' i₀) * ∏ i ∈ Finset.univ.erase i₀, w (x' i) ≤ w (x' i₀) * 1 := by gcongr
     _ < 1 := by rw [mul_one]; exact hx i₀
 

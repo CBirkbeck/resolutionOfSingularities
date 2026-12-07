@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.LastCoordinate
 open scoped NNReal
 open MvPolynomial
@@ -75,7 +76,7 @@ theorem LiftingData.representation_eq (hI : descendedIdeal U.K' U.x U.I) (W : Mv
     · push_cast; rw [evaluation_coe, norm_sub_rev]; exact hy
     · push_cast; rw [evaluation_coe, norm_sub_rev]; exact hYk1 i
   have hmem := (last_mem_ideal hred φ₁ hL T).1 hT
-  simp only [T, map_sub, map_sum, map_mul, map_C, Dh.reduction_secondDerivative hred φ₁ hL, map_taylorExpansion hred φ₁ hφ] at hmem
+  simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.reduction_secondDerivative hred φ₁ hL, map_taylorExpansion hred φ₁ hφ] at hmem
   have e : substitution Dh.generator (map φ₂ (reduceIntegral U.K' Y)) =
       (substitution Dh.generator (map φ₂ (reduceIntegral U.K' Y)) - ∑ i, C (reduceIntegralSubring hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i))) +
         ∑ i, C (reduceIntegralSubring hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i)) := by ring

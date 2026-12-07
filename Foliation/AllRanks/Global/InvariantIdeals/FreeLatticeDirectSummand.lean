@@ -273,7 +273,7 @@ theorem lmu_free_directSummand : LatticeFreeDirectSummand.{u} := by
         rw [← LinearMap.comp_apply, hg, LinearMap.id_apply]
       show B.repr θ (σ j) = _
       conv_lhs => rw [h1, pi_eq_sum_univ (ev θ)]
-      simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul, w]
+      simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul, w]
     choose nw hnw using fun p : Fin (nJ + Module.finrank K F) × t => exists_le_val μ (w p.1 p.2)
     obtain ⟨M0, -, hM0⟩ := exists_common_lower_bound nw
     refine ⟨M0, ?_⟩

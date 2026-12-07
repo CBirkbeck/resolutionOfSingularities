@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.GaussExtensionDescentProperties
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussDescent
@@ -57,7 +58,7 @@ theorem exists_isUnit_coeff_of_reduction_ne_zero {b : MvPolynomial (Fin j) R} (h
   push_neg at h
   apply hb
   ext α
-  rw [reduction, coeff_map, coeff_zero]
+  rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply]
   exact (residue_eq_zero_iff _).2 (h α)
 
 theorem algebraMap_mem_gaussPoint {x : K} (hx : x ∈ R) : algebraMap K (RationalFunctionField K j) x ∈ gaussPoint (j := j) R := by

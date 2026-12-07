@@ -103,7 +103,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   | add x y hx hy ihx ihy =>
     intro h
     have e : (⟨x + y, h⟩ : D.R) = ⟨x, hle x hx⟩ + ⟨y, hle y hy⟩ := rfl
-    rw [e, map_add]
+    rw [e, RingHom.map_add]
     exact add_mem (ihx _) (ihy _)
   | mul x y hx hy ihx ihy =>
     intro h

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Local.Slicing.PowerSeriesSubstitution
 import Foliation.CodimOne.Local.SlicingStatements
 
@@ -26,7 +27,7 @@ theorem norm_mvPolynomialEval_le (hce : ∀ c, ‖ce c‖ ≤ 1) {r : ℝ} (hr0 
   have hdeg : (∑ i ∈ m.support, m i) = m.degree := by rw [← finsupp_sum_id_eq_degree]; rfl
   have h1 : ‖∏ i ∈ m.support, y i ^ m i‖ ≤ r ^ (m.degree) := by
     rw [norm_prod, ← hdeg, ← Finset.prod_pow_eq_pow_sum]
-    refine Finset.prod_le_prod (fun i _ => norm_nonneg _) (fun i _ => ?_)
+    refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) (fun i _ => ?_)
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hy i) _
   calc ‖ce (MvPolynomial.coeff m P)‖ * ‖∏ i ∈ m.support, y i ^ m i‖ ≤ 1 * r ^ (m.degree) :=
         mul_le_mul (hce _) h1 (norm_nonneg _) zero_le_one

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.StabilizerAction
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SupNormOfEvaluation
 namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.StabilizerSubstitution

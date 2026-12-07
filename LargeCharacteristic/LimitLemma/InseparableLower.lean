@@ -17,6 +17,7 @@ variable {p n : ℕ} {g : Gauge (n + 2)} {S : Setting.{u} p (n + 2)} [Fact p.Pri
   {P : ProjectedData g S} {sc : P.ScaleData} {pr : P.ScalePair sc} {ep0 : ℝ}
   {D : WeierstrassData P sc pr ep0}
 
+set_option maxHeartbeats 850000 in
 theorem RootCluster.insepLower_G0_ge (h : HypZ P sc pr ep0) (RC : RootCluster D)
     (a0 : Fin D.W.natDegree) (ha0 : a0 ∈ RC.Kl) (c : MvPowerSeries (Fin (n + 1)) S.k)
     (tstar : ℝ) (hc : constantCoeff c = 0)
@@ -92,7 +93,8 @@ theorem RootCluster.insepLower_G0_ge (h : HypZ P sc pr ep0) (RC : RootCluster D)
     rcases Nat.eq_zero_or_pos l with rfl | hl
     · have e : (((PowerSeries.coeff 0 (PowerSeries.C (insepRoots_thAdj RC a0 c)) : RC.adj)) :
           RootClosure (MvPowerSeries (Fin (n + 1)) S.k)) = RC.th a0 - algebraMap _ _ c := by
-        simp [insepRoots_thAdj]
+        simp only [PowerSeries.coeff_C, if_pos rfl, ite_true, insepRoots_thAdj, Subalgebra.coe_sub]
+        rfl
       rw [e, hbest]
       simp
     · rw [PowerSeries.coeff_C, if_neg (by omega)]
@@ -107,7 +109,7 @@ theorem RootCluster.insepLower_G0_ge (h : HypZ P sc pr ep0) (RC : RootCluster D)
     intro a ha
     have e : x - ψ (insepRoots_thField RC a c) = (x - ψ (insepRoots_thField RC a0 c)) +
         ψ (insepRoots_thField RC a0 c - insepRoots_thField RC a c) := by
-      exact (sub_add_sub_cancel _ _ _).symm.trans (congrArg _ (map_sub ψ _ _).symm)
+      exact (sub_add_sub_cancel _ _ _).symm.trans (congrArg _ (RingHom.map_sub ψ _ _).symm)
     rw [e]
     refine AddValuation.map_le_add V hs1 ?_
     rw [hψ2]

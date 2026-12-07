@@ -46,7 +46,7 @@ lemma apply_coeffCoords_of_isIsometricExtensionOfDeck {δ₀ : Fin j → Desingu
     apply Subtype.ext
     show baseToAll hj (δ₀ m) = baseToAll hj (δ₀ m - X m) + X (Fin.castLE hj m)
     rw [baseToAll_sub, baseToAll_X]; ring
-  rw [e, map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
+  rw [e, Y.ξ.map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
 
 variable [CompleteSpace P] [CharP P p]
 

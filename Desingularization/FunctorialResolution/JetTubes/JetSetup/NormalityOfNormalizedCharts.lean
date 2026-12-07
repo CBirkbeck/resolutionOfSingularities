@@ -198,7 +198,14 @@ theorem normalization_finiteType (h : MvPolynomial (Fin S.L) k) (𝔞 : Ideal (S
         nonZeroDivisors (S.adjoinedChart h 𝔞 b) :=
       powers_le_nonZeroDivisors_of_noZeroDivisors hT0
     have hD : IsDomain (S.adjoinedChart h 𝔞 b) := inferInstance
-    have hTw : IsScalarTower k (S.adjoinedChart h 𝔞 b) (S.ParameterAwayLocalization h b) := inferInstance
+    let R := S.adjoinedChart h 𝔞 b
+    let B := S.ParameterAwayLocalization h b
+    let aKR : Algebra k R := (R.restrictScalars k).algebra
+    let aRB : Algebra R B := R.toAlgebra
+    let aKB : Algebra k B := inferInstance
+    letI hTw : @IsScalarTower k R B aKR.toSMul aRB.toSMul aKB.toSMul :=
+      @IsScalarTower.of_algebraMap_eq k R B inferInstance R.toCommSemiring inferInstance
+        aKR aRB aKB (fun _ => rfl)
     have h2 : Algebra.FiniteType k (integralClosure (S.adjoinedChart h 𝔞 b) (S.ParameterAwayLocalization h b)) :=
       @SmoothCoverDescent.integralClosure_finiteType k _ _ (S.adjoinedChart h 𝔞 b) (S.ParameterAwayLocalization h b) _ hD _ hft _ _ _ hTw _ hle hloc
     exact h2.equiv (S.normalizationAlgEquiv h 𝔞 b)

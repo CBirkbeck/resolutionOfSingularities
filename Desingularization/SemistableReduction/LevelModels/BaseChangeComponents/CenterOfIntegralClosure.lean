@@ -38,11 +38,11 @@ instance instIsPrimeCenterIntegralClosure (hv : ∀ a : O, v (algebraMap O L a) 
 theorem centerIntegralClosure_isMaximal [IsLocalRing O] (hv : ∀ a : O, v (algebraMap O L a) ≤ 1)
     (hm : ∀ a : O, v (algebraMap O L a) < 1 ↔ a ∈ IsLocalRing.maximalIdeal O) :
     (centerIntegralClosure v hv).IsMaximal := by
-  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := O) (centerIntegralClosure v hv) ?_
+  refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := O) (centerIntegralClosure v hv) ?_
   have : (centerIntegralClosure v hv).comap (algebraMap O (integralClosure O L)) = IsLocalRing.maximalIdeal O := by
     ext a
     exact hm a
-  rw [this]
+  rw [Ideal.under, this]
   infer_instance
 
 theorem isUnit_val_of_mem_primeCompl (hv : ∀ a : O, v (algebraMap O L a) ≤ 1) (y : (centerIntegralClosure v hv).primeCompl) :

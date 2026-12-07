@@ -109,7 +109,7 @@ section GenA
 variable {K : Type u} [Field K] [CharZero K]
 
 theorem pderiv_inr_extendVariables {τ : Type v} {α : Type w} [DecidableEq α] (g : MvPowerSeries τ K) (t : α) :
-    pderiv K (Sum.inr t) (extendVariables K (α := α) g) = 0 := by
+    MvPowerSeries.pderiv (R := K) (Sum.inr t) (extendVariables K (α := α) g) = 0 := by
   ext n
   rw [coeff_pderiv, map_zero, ← sumElim_sumFinsuppEquivProdFinsupp n]
   have hs : Finsupp.sumElim (Finsupp.sumFinsuppEquivProdFinsupp n).1 (Finsupp.sumFinsuppEquivProdFinsupp n).2 +
@@ -127,8 +127,8 @@ variable {σ : Type v} [Fintype σ] [DecidableEq σ] {B : Finset σ} {c a : ℕ}
 theorem eq_pderiv_of_apply_adjoinedVariable_of_kills_straighteningInclusion (Ψ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries ((B ⊕ Fin c) ⊕ Fin a) K)
     (E : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) (s : Fin a)
     (h1 : ∀ s', E (adjoinedVariable Ψ s') = if s' = s then 1 else 0) (h2 : ∀ j, E (straighteningInclusion Ψ (X j)) = 0) :
-    ∀ f, Ψ (E f) = pderiv K (Sum.inr s) (Ψ f) := by
-  have h : transportDerivation Ψ E - pderiv K (Sum.inr s) = 0 := by
+    ∀ f, Ψ (E f) = MvPowerSeries.pderiv (R := K) (Sum.inr s) (Ψ f) := by
+  have h : transportDerivation Ψ E - MvPowerSeries.pderiv (R := K) (Sum.inr s) = 0 := by
     apply derivation_eq_zero_of_X
     intro t
     rw [Derivation.sub_apply, transportDerivation_apply]

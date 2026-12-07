@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PCombinations
 namespace Desingularization.LogResolution.PBasisDegree.PDegree
 
@@ -30,7 +31,7 @@ theorem C_mem_pCombinations_xConsC (h : ∀ f, f ∈ pCombinations p t) (c : K) 
   exact Subring.prod_mem _ fun i _ => Subring.pow_mem _ (apply_mem_pCombinations p (xConsC t) (some i)) _
 
 theorem coeff_X_pow_mul_expand (r r0 m : ℕ) (hr : r < p) (hr0 : r0 < p) (H : K[X]) :
-    coeff (X ^ r * expand K p H) (p * m + r0) = if r = r0 then coeff H m else 0 := by
+    AddMonoidAlgebra.coeff (X ^ r * expand K p H) (p * m + r0) = if r = r0 then AddMonoidAlgebra.coeff H m else 0 := by
   rw [coeff_X_pow_mul', coeff_expand hp.out.pos]
   by_cases hrr : r = r0
   · subst hrr
@@ -63,9 +64,9 @@ theorem isPBasis_xConsC (h : IsPBasis p t) : IsPBasis p (xConsC t) := by
       rw [pMonomial_xConsC, ← map_frobenius_expand p (a J), map_mul, expand_C, ← map_expand]
       ring
     have hcoef : ∀ (r0 : Fin p) (m : ℕ) (I : ι → Fin p),
-        coeff (a (Equiv.piOptionEquivProd.symm (r0, I))) m = 0 := by
+        AddMonoidAlgebra.coeff (a (Equiv.piOptionEquivProd.symm (r0, I))) m = 0 := by
       intro r0 m
-      have h0 := congrArg (fun f => coeff f (p * m + r0)) ha
+      have h0 := congrArg (fun f => AddMonoidAlgebra.coeff f (p * m + r0)) ha
       simp only [finsetSum_coeff, coeff_zero, hterm] at h0
       rw [Finset.sum_congr rfl (fun J _ => coeff_X_pow_mul_expand p _ _ m (J none).isLt r0.isLt _)] at h0
       simp only [coeff_C_mul, coeff_map, frobenius_def, Fin.val_inj] at h0

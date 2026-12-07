@@ -131,7 +131,7 @@ theorem existsBallPresentationFamily_of_carrierOfBall (hB : SpecLocalizationProp
   obtain ⟨CH, -, hCH⟩ := exists_isFieldOfDefinition_adjoin_constants_and_mem hL₀ Hs
   let Cs : Finset k := Finset.univ.biUnion Cl ∪ CT ∪ CH
   refine ⟨Subfield.closure ((L₀ : Set B.K) ∪ algebraMap k B.K '' (Cs : Set k)), isFieldOfDefinition_adjoin_finset_constants hL₀ Cs, ?_, ?_, ?_⟩
-  · exact closure_union_image_mono L₀ (by intro a ha; simp [Cs, ha]) (hCT T (Finset.mem_singleton_self T))
+  · exact closure_union_image_mono L₀ (by intro a ha; exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr ha)))) (hCT T (Finset.mem_singleton_self T))
   · intro l
     rw [closure_union_image_eq_of_subset (hCl l) (fun a ha => by simp only [Cs, Finset.mem_union, Finset.mem_biUnion]; exact Or.inl (Or.inl ⟨l, Finset.mem_univ _, ha⟩))]
     exact coeff_mem_adjoin_constants_of_coeff_mem (m.p l).τ (m.p l).id0 (hLk l) _
@@ -144,7 +144,7 @@ theorem existsBallPresentationFamily_of_carrierOfBall (hB : SpecLocalizationProp
     refine ⟨cc, hcc, ?_, hcceq⟩
     letI := hσ l
     exact coeff_changeOfParameters_mem_of_mem i T hv A.boundaryIdeal (y l) (x l) (ε l) (τ₀ l) (m.p l) (m.p l') (e l) (hLS l) (hBl l) cc
-      (fun a => (hcc.1 a).2.1) hcceq _ (closure_union_image_mono L₀ (by intro a ha; simp [Cs, ha]) (hCT T (Finset.mem_singleton_self T)))
-      (fun a => closure_union_image_mono L₀ (by intro b hb; simp [Cs, hb]) (hCH _ (Finset.mem_biUnion.2 ⟨l, Finset.mem_univ _,
+      (fun a => (hcc.1 a).2.1) hcceq _ (closure_union_image_mono L₀ (by intro a ha; exact Finset.mem_union.mpr (Or.inl (Finset.mem_union.mpr (Or.inr ha)))) (hCT T (Finset.mem_singleton_self T)))
+      (fun a => closure_union_image_mono L₀ (by intro b hb; exact Finset.mem_union.mpr (Or.inr hb)) (hCH _ (Finset.mem_biUnion.2 ⟨l, Finset.mem_univ _,
         Finset.mem_image.2 ⟨a, Finset.mem_univ _, rfl⟩⟩))) hkeep'
 end Desingularization.SemistableReduction.TerminalPresentations.BallFamilies

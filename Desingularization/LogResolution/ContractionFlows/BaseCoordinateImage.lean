@@ -24,8 +24,8 @@ theorem exists_eq_sum_evalMonomial_baseCoordImage_mul_pow [Fact p.Prime] [CharP 
     (hβ : ∀ m, Y.tay' (baseCoordImage Y m) = Y.β' m) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian Y.β')) :
     ∀ x : Y.T.K', ∃ c : (Fin (j + 1) → Fin p) → Y.T.K', x = ∑ I, evalMonomial (baseCoordImage Y) I * c I ^ p := by
   have : CharP Y.T.K' p := Subfield.charP Y.T.K' p
-  have hdet : IsUnit (Matrix.of fun a l => pderiv P l (Y.tay' (baseCoordImage Y a))).det := by
-    have e : (Matrix.of fun a l => pderiv P l (Y.tay' (baseCoordImage Y a))).det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian Y.β' := by
+  have hdet : IsUnit (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (Y.tay' (baseCoordImage Y a))).det := by
+    have e : (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (Y.tay' (baseCoordImage Y a))).det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian Y.β' := by
       simp only [hβ, Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, ← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]
     rw [e, MvPowerSeries.isUnit_iff_constantCoeff, isUnit_iff_ne_zero]
     exact hJ.1

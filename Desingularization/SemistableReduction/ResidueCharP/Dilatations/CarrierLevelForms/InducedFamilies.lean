@@ -91,7 +91,7 @@ private theorem imageSubalgebra_fg {ρ : ξ →+* K'} (hρ : IsResidueMap L ξ �
       | add x y hx hy h1 h2 =>
         intro hξ
         have : (⟨x + y, hξ⟩ : ξ) = ⟨x, hle (hs ▸ hx)⟩ + ⟨y, hle (hs ▸ hy)⟩ := rfl
-        rw [this, map_add]
+        rw [this, RingHom.map_add]
         exact Subalgebra.add_mem _ (h1 _) (h2 _)
       | mul x y hx hy h1 h2 =>
         intro hξ

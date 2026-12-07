@@ -20,7 +20,7 @@ theorem norm_det_le_pow {n : Type*} [Fintype n] [DecidableEq n] (A : Matrix n n 
   have hp : ‖∏ i, A (σ i) i‖ ≤ M ^ Fintype.card n := by
     rw [norm_prod]
     calc ∏ i, ‖A (σ i) i‖ ≤ ∏ _i : n, M :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => h _ _
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
       _ = M ^ Fintype.card n := by rw [Finset.prod_const, Finset.card_univ]
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> rw [hs]
   · rw [one_smul]; exact hp

@@ -24,7 +24,7 @@ theorem first_estimate {d : ℕ} (bas : Fin d → O)
   refine ⟨a', ?_⟩
   have : f = ∑ i, subringOfStalk hO hc (a' i) * bas i := by
     apply Subtype.ext
-    rw [hf, AddSubmonoidClass.coe_finset_sum]
+    rw [hf, AddSubmonoidClass.coe_finsetSum]
     rfl
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -38,7 +38,7 @@ lemma map_series {q : ℕ} (h : (Fin n → Fin q) → O) (hF : FrobeniusPowerFie
     ξ ⟨FrobeniusPowerField q (fun K => (h K : series n P)), hF⟩ = ∑ K, DerivationExpansions.monomial (fun m => ξ (stalk hO m)) K * ξ (h K) ^ q := by
   have : (⟨FrobeniusPowerField q (fun K => (h K : series n P)), hF⟩ : O) = ∑ K, (∏ m, stalk hO m ^ (K m : ℕ)) * h K ^ q := by
     apply Subtype.ext
-    simp [FrobeniusPowerField, mulXPow, stalk, AddSubmonoidClass.coe_finset_sum, SubmonoidClass.coe_finset_prod]
+    simp [FrobeniusPowerField, mulXPow, stalk, AddSubmonoidClass.coe_finsetSum, SubmonoidClass.coe_finsetProd]
   rw [this, map_sum]
   refine Finset.sum_congr rfl fun K _ => ?_
   simp [DerivationExpansions.monomial, map_prod]

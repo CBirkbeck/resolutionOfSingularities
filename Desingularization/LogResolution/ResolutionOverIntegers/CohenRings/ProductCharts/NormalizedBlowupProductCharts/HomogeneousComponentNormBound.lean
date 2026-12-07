@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ProductCharts.NormalizedBlowupProductCharts.IdealNormOnGenerators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase
@@ -75,7 +76,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [h0, ← map_zero (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom yy.ib yy.prod.β (yy.prod.tiltChart i).Rb)] at hP0r
     have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom_injective yy.ib yy.prod.β yy.prod.indep _ hP0r
     rw [this] at hw0
-    simp only [MvPolynomial.coeff_zero, ZeroMemClass.coe_zero] at hw0
+    simp only [MvPolynomial.coeff_zero_apply, ZeroMemClass.coe_zero] at hw0
     rw [TorusGaussPoint.toFun_zero w] at hw0
     exact zero_ne_one hw0
   have hhA : yy.prod.hh i ∈ yy.D.A i := hP0r ▸ hmemA P0r

@@ -33,6 +33,7 @@ theorem linearCoordChange_includeTVariable (M : Matrix (Fin n) (Fin n) (PowerSer
   funext u
   rw [← linearCoordChange_apply, linearCoordChange_X]; rfl
 
+set_option maxHeartbeats 850000 in
 theorem linearCoordChange_comp (M M' : Matrix (Fin n) (Fin n) (PowerSeries K)) (g : MvPowerSeries (Option (Fin n)) K) :
     linearCoordChange M (linearCoordChange M' g) = linearCoordChange (M' * M) g := by
   rw [linearCoordChange_apply M' g, linearCoordChange_apply, linearCoordChange_apply, subst_comp_subst_apply (hasSubst_linearCoordChangeFamily M') (hasSubst_linearCoordChangeFamily M)]

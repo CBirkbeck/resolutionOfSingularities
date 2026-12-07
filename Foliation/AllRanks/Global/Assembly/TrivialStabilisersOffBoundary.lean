@@ -70,7 +70,8 @@ theorem aut_fixes_chart_of_maps_maximal (k E : Type u) [Field k] [CharZero k] [I
     letI : Field (Bq ⧸ p) := Ideal.Quotient.field p
     have : Module.Finite k (Bq ⧸ p) := finite_of_finite_type_of_isJacobsonRing k (Bq ⧸ p)
     have hsurj : Function.Surjective (algebraMap k (Bq ⧸ p)) :=
-      (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := k) (K := Bq ⧸ p)).2
+      (@IsAlgClosed.algebraMap_bijective_of_isIntegral k (Bq ⧸ p) _ _ _ _ _
+        (Algebra.IsIntegral.of_finite (R := k) (B := Bq ⧸ p))).2
     obtain ⟨c, hc⟩ := hsurj (Ideal.Quotient.mk p b)
     refine ⟨c, ?_⟩
     rw [← Ideal.Quotient.eq]

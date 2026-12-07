@@ -122,8 +122,6 @@ theorem smul_mem_foliationOverFractionField (O : Subalgebra k L) {r : L} (hr : r
   have hr' : r ∈ fractionFieldIn O := IntermediateField.subset_adjoin k _ hr
   have := Submodule.smul_mem (foliationOverFractionField K F O) (⟨r, hr'⟩ : fractionFieldIn O) hD
   convert this using 1
-  ext x
-  rfl
 
 def logarithmicFields (O : Subalgebra k L) {ι : Type*} (b : ι → L) : Submodule O (Derivation k O O) where
   carrier := {X | ∃ D ∈ logarithmicFieldSet K F O b, ∀ x : O, ((X x : O) : L) = D x}

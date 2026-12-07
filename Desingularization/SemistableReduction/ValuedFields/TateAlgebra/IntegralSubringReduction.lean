@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.InfiniteResidueField
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.RootCharts
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.RestrictedSeriesBounds
@@ -163,7 +164,7 @@ lemma coeff_reduction {f : MvPowerSeries σ E} (hf : Desingularization.Semistabl
 lemma reduction_add {f g : MvPowerSeries σ E} (hf : f ∈ integerRing σ E) (hg : g ∈ integerRing σ E) :
     reduction (f + g) = reduction f + reduction g := by
   ext I
-  rw [MvPolynomial.coeff_add, coeff_reduction ((integerRing σ E).add_mem hf hg).2, coeff_reduction hf.2, coeff_reduction hg.2,
+  rw [MvPolynomial.coeff_add_apply, coeff_reduction ((integerRing σ E).add_mem hf hg).2, coeff_reduction hf.2, coeff_reduction hg.2,
     _root_.map_add, residueCoeff_add (hf.1 I) (hg.1 I)]
 
 lemma reduction_neg {f : MvPowerSeries σ E} (hf : f ∈ integerRing σ E) : reduction (-f) = - reduction f := by
@@ -229,7 +230,7 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integerRing σ 
   · intro h0
     have hlt : ∀ I, ‖coeff I f‖ < 1 := fun I => by
       have := congrArg (MvPolynomial.coeff I) h0
-      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero] at this
+      rw [coeff_reduction hf.2, MvPolynomial.coeff_zero_apply] at this
       exact (residueCoeff_eq_zero_iff (hf.1 I)).1 this
     set F := (hf.2 (1 / 2) (by norm_num)).toFinset
     set t : ℝ≥0 := F.sup fun I => ‖coeff I f‖₊
@@ -248,7 +249,7 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries σ E} (hf : f ∈ integerRing σ 
       exact le_max_of_le_right (not_le.1 this).le
   · intro h
     ext I
-    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero]
+    rw [coeff_reduction hf.2, MvPolynomial.coeff_zero_apply]
     exact residueCoeff_eq_zero_of_lt ((norm_coeff_le_supNorm (isBounded_of_isRestricted hf.2) I).trans_lt h)
 
 lemma reduction_congr {f g : MvPowerSeries σ E} (hf : f ∈ integerRing σ E) (hg : g ∈ integerRing σ E) (h : supNorm (f - g) < 1) :

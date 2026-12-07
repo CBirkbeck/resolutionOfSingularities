@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.UniversalAmbientField
 import Desingularization.LogResolution.ThickLocalUniformization.SharpFamilyRepresentation
 import Desingularization.LogResolution.ThickLocalUniformization.ThickOfEtaleBallInvariance
@@ -34,7 +35,7 @@ theorem norm_eval₂_le_of_coeff_le {η : SeminormPoint k K} {P : K →ₐ[k] Ω
   rw [MvPolynomial.eval₂_eq]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hε fun d _ => ?_
   rw [norm_mul, norm_prod]
-  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans ?_
+  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans ?_
   · rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
   · exact (hP.2 _).trans_le (h d)
 

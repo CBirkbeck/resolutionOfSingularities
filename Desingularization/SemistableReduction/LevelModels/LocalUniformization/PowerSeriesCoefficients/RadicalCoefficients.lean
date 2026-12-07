@@ -30,7 +30,7 @@ noncomputable def liftRingHom (τ : PowerSeriesHom vk K σ) {R : Subalgebra vk.i
   map_one' := eq_of_map_val_eq (by rw [map_val_liftFun, map_one, OneMemClass.coe_one, map_one])
   map_mul' f g := eq_of_map_val_eq (by rw [map_val_liftFun, map_mul, map_val_liftFun, map_val_liftFun, MulMemClass.coe_mul, map_mul])
   map_zero' := eq_of_map_val_eq (by rw [map_val_liftFun, map_zero, ZeroMemClass.coe_zero, map_zero])
-  map_add' f g := eq_of_map_val_eq (by rw [map_val_liftFun, map_add, map_val_liftFun, map_val_liftFun, AddMemClass.coe_add, map_add])
+  map_add' f g := eq_of_map_val_eq (by rw [map_val_liftFun, RingHom.map_add, map_val_liftFun, map_val_liftFun, AddMemClass.coe_add]; exact map_add τ _ _)
 
 theorem coe_coeff_liftHom (τ : PowerSeriesHom vk K σ) {R : Subalgebra vk.integer K} (hR : MapsCoeffsInto τ R) (f : R) (d : σ →₀ ℕ) :
     ((coeff d (liftRingHom τ hR f) : R) : K) = coeff d (τ f) := rfl

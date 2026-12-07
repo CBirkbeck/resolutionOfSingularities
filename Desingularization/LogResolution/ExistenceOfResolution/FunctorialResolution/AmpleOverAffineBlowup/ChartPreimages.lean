@@ -27,8 +27,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleOverAffineBlowup.ideal_preimage_chart_eq_span {R : Type u} [CommRing R] (J : Ideal R) {P : Scheme.{u}} (h : P ⟶ _root_.Desingularization.Blowup.affineBlowup J)
     [IsAffineHom h] (a : ↥J) :
     ((_root_.Desingularization.Blowup.specIdealSheaf J).comap (h ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec J)).ideal ⟨_, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleOverAffineBlowup.isAffineOpen_preimage_chart J h a⟩ =
-      Ideal.span {P.presheaf.map (homOfLE (le_top : h ⁻¹ᵁ (_root_.Desingularization.Blowup.affineBlowupChart J a ''ᵁ ⊤) ≤ ⊤)).op
-        (_root_.Desingularization.Blowup.sectionsRingHom (h ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec J) ⊤ (a : R))} := by
+      Ideal.span {(P.presheaf.map (homOfLE (le_top : h ⁻¹ᵁ (_root_.Desingularization.Blowup.affineBlowupChart J a ''ᵁ ⊤) ≤ ⊤)).op
+        (_root_.Desingularization.Blowup.sectionsRingHom (h ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec J) ⊤ (a : R)))} := by
   rw [_root_.Desingularization.Blowup.comap_specIdealSheaf_ideal_eq_span J h a ⟨_, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleOverAffineBlowup.isAffineOpen_preimage_chart J h a⟩ le_rfl]
   congr 2
   exact _root_.Desingularization.Blowup.sectionsRingHom_restrict _ _ _

@@ -93,8 +93,8 @@ lemma lineEvalAlgHom_apply_coord {T : Desingularization.NonarchimedeanAnalysis.P
       simp
 
 lemma det_constantCoeff_pderiv_eq_constantCoeff_jacobian (β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
-    (Matrix.of fun m l => constantCoeff (pderiv P l (β' m))).det = constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β') := by
-  have : (Matrix.of fun m l => constantCoeff (pderiv P l (β' m))) =
+    (Matrix.of fun m l => constantCoeff (MvPowerSeries.pderiv (R := P) l (β' m))).det = constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β') := by
+  have : (Matrix.of fun m l => constantCoeff (MvPowerSeries.pderiv (R := P) l (β' m))) =
       (constantCoeff : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* P).mapMatrix (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β' a)) := by
     ext m l; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]
   rw [this, ← RingHom.map_det]; rfl

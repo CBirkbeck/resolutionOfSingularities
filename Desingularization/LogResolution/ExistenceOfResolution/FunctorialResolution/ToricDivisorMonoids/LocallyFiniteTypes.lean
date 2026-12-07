@@ -40,7 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     intro a ha b hb hab
     refine ⟨ha, ((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricDivisorMonoids.isUnitIn_mul_iff _ (hmem a ha) (hmem b hb)).1 ?_).1⟩
     rw [← _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricDivisorMonoids.monomial_add]; exact hab.2
-  · obtain ⟨G, hG⟩ := hT.toric.1
+  · obtain ⟨G, hG⟩ := AddSubmonoid.isAddFG_iff.1 hT.toric.1
     refine _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricDivisorMonoids.exists_finset_reps_of_generator_iff V f (U.1 : Set V) G (fun y g => ∃ hy : y ∈ U.1, g ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricDivisorMonoids.unitExponents (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.localizationAt A (Pf y hy)) Q e) ?_
     intro y hy z hz hyz
     obtain ⟨hm1, φ1, hs1, hk1⟩ := hphi y hy

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
 
 universe u
@@ -19,7 +20,7 @@ theorem norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (u v : ι → Ω) (δ
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     have hQ : ‖∏ i ∈ s, v i‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i _ => hv i)
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i _ => hv i)
     have e : u a * ∏ i ∈ s, u i - v a * ∏ i ∈ s, v i =
         u a * (∏ i ∈ s, u i - ∏ i ∈ s, v i) + (u a - v a) * ∏ i ∈ s, v i := by ring
     rw [e]
@@ -42,14 +43,14 @@ theorem norm_pow_sub_pow_le (x w : Ω) (n : ℕ) (δ : ℝ) (hδ : 0 ≤ δ) (hx
 theorem norm_prod_pow_le_one {ι : Type*} [Fintype ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1) (m : ι →₀ ℕ) :
     ‖∏ i, z i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
 theorem norm_prod_pow_le_norm_pow {ι : Type*} [Fintype ι] [DecidableEq ι] (z : ι → Ω) (hz : ∀ i, ‖z i‖ ≤ 1)
     (m : ι →₀ ℕ) (j : ι) : ‖∏ i, z i ^ m i‖ ≤ ‖z j‖ ^ m j := by
   rw [norm_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), norm_pow]
   refine mul_le_of_le_one_right (pow_nonneg (norm_nonneg _) _) ?_
-  exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
 theorem norm_prod_pow_sub_prod_pow_le {a : ℕ} (z z' : Fin a → Ω) (m : Fin a →₀ ℕ) (δ : ℝ) (hδ : 0 ≤ δ)
@@ -344,7 +345,7 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
   have hP0 : P ≠ 0 := by
     intro h
     have h6 := congrArg (MvPolynomial.coeff m₀) h
-    simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero,
+    simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
       Finset.sum_ite_eq'] at h6
     rw [if_pos ((hS m₀).2 hm₀d)] at h6
     exact hm₀ h6

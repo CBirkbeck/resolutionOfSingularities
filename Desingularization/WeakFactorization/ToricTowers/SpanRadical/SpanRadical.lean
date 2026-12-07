@@ -64,8 +64,6 @@ lemma span_subset_radical {R : Subalgebra k K} {m : K} (hm : m ∈ R) {S : Set K
     refine (mem_radical_iff hm hax).mpr ?_
     have := Ideal.mul_mem_left _ a h1
     convert this using 1
-    apply Subtype.ext
-    simp [Subalgebra.smul_def]
 
 lemma radical_mono {R R' : Subalgebra k K} (h : R ≤ R') {m : K} {x : K} (hx : x ∈ _root_.Desingularization.LogRegularModels.radical R {m}) : x ∈ _root_.Desingularization.LogRegularModels.radical R' {m} := by
   obtain ⟨hxR, n, hn⟩ := hx

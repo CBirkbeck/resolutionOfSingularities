@@ -181,7 +181,15 @@ theorem exists_etale_awaySubalgebra_integralClosureIn_of_unit_ratio [FiniteDimen
         (algebraMap E L'').codRestrict (integralClosure A₀ L'') hEint''
       have h1 : IsIntegral (integralClosure A₀ L'') x :=
         hx.map_of_comp_eq θ (RingHom.id L'') (RingHom.ext fun _ => rfl)
-      exact isIntegral_trans (R := A₀) (A := integralClosure A₀ L'') x h1
+      let C := integralClosure A₀ L''
+      letI aAC : Algebra A₀ C := C.algebra
+      letI aCL : Algebra C L'' := C.toAlgebra
+      let aAL : Algebra A₀ L'' := inferInstance
+      letI : @IsScalarTower A₀ C L'' aAC.toSMul aCL.toSMul aAL.toSMul :=
+        @IsScalarTower.of_algebraMap_eq A₀ C L'' A₀.toCommSemiring C.toCommSemiring inferInstance
+          aAC aCL aAL (fun _ => rfl)
+      letI : Algebra.IsIntegral A₀ C := integralClosure.algebraIsIntegral
+      exact isIntegral_trans (R := A₀) (A := C) x h1
     · intro hx
       let θ : A₀ →+* E :=
         ((algebraMap K L).comp (algebraMap A₀ K)).codRestrict E.toSubsemiring (fun a => hA₀E a a.2)

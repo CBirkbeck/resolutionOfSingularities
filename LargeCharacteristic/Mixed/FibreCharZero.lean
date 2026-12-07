@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.Foundations.Dimension
 import LargeCharacteristic.Foundations.PowerSeriesRing
@@ -32,12 +33,12 @@ def fibreCharZero_seriesDeriv (i : Fin n) :
     MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ) →+
       MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ) :=
   (AddMonoidAlgebra.coeffAddEquiv (R := MvPowerSeries (Fin n) κ) (M := Fin m →₀ ℕ)).symm.toAddMonoidHom.comp
-    ((Finsupp.mapRange.addMonoidHom (MvPowerSeries.pderiv κ i).toLinearMap.toAddMonoidHom).comp
+    ((Finsupp.mapRange.addMonoidHom (MvPowerSeries.pderiv (R := κ) i).toLinearMap.toAddMonoidHom).comp
       (AddMonoidAlgebra.coeffAddEquiv (R := MvPowerSeries (Fin n) κ) (M := Fin m →₀ ℕ)).toAddMonoidHom)
 
 theorem fibreCharZero_coeff_seriesDeriv (i : Fin n)
     (f : MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ)) (μ : Fin m →₀ ℕ) :
-    coeff μ (fibreCharZero_seriesDeriv i f) = MvPowerSeries.pderiv κ i (coeff μ f) := rfl
+    coeff μ (fibreCharZero_seriesDeriv i f) = MvPowerSeries.pderiv (R := κ) i (coeff μ f) := rfl
 
 theorem fibreCharZero_seriesDeriv_mul (i : Fin n)
     (a b : MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ)) :
@@ -45,13 +46,13 @@ theorem fibreCharZero_seriesDeriv_mul (i : Fin n)
       a * fibreCharZero_seriesDeriv i b + b * fibreCharZero_seriesDeriv i a := by
   ext μ
   rw [mul_comm b]
-  simp only [coeff_add, fibreCharZero_coeff_seriesDeriv, coeff_mul, map_sum, Derivation.leibniz,
+  simp only [MvPolynomial.coeff_add_apply, fibreCharZero_coeff_seriesDeriv, coeff_mul, map_sum, Derivation.leibniz,
     smul_eq_mul, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun x _ => ?_
   ring_nf
 
 theorem fibreCharZero_seriesDeriv_C (i : Fin n) (c : MvPowerSeries (Fin n) κ) :
-    fibreCharZero_seriesDeriv (m := m) i (C c) = C (MvPowerSeries.pderiv κ i c) := by
+    fibreCharZero_seriesDeriv (m := m) i (C c) = C (MvPowerSeries.pderiv (R := κ) i c) := by
   ext μ
   rw [fibreCharZero_coeff_seriesDeriv, coeff_C, coeff_C]
   split_ifs <;> simp
@@ -59,12 +60,12 @@ theorem fibreCharZero_seriesDeriv_C (i : Fin n) (c : MvPowerSeries (Fin n) κ) :
 theorem fibreCharZero_seriesDeriv_X (i : Fin n) (j : Fin m) :
     fibreCharZero_seriesDeriv (κ := κ) i (X j) = 0 := by
   ext μ
-  rw [fibreCharZero_coeff_seriesDeriv, coeff_X, coeff_zero]
+  rw [fibreCharZero_coeff_seriesDeriv, coeff_X, MvPolynomial.coeff_zero_apply]
   split_ifs <;> simp
 
 theorem fibreCharZero_pderiv_rename {n' : ℕ} (hn : n' ≤ n) (i : Fin n) (hi : n' ≤ (i : ℕ))
     (f : MvPowerSeries (Fin n') κ) :
-    MvPowerSeries.pderiv κ i (MvPowerSeries.rename (Fin.castLEEmb hn) f) = 0 := by
+    MvPowerSeries.pderiv (R := κ) i (MvPowerSeries.rename (Fin.castLEEmb hn) f) = 0 := by
   ext μ
   rw [MvPowerSeries.coeff_pderiv, MvPowerSeries.coeff_rename_eq_zero, zero_mul, map_zero]
   rintro ⟨y, hy⟩

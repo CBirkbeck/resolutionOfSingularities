@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.PowerSeriesComplete
 import LargeCharacteristic.ClassDD
 import LargeCharacteristic.PBasisRegular
@@ -217,7 +218,7 @@ theorem genericPsi_coeff_eval₂ {e : ℕ} {τ : Type*} (h : MvPolynomial (Fin e
     rw [MvPolynomial.eval₂_monomial, genericPsi_prod_X_pow, coeff_mul_monomial, mul_one,
       MvPolynomial.coeff_monomial]
     have hval : ∀ i, (Finsupp.mapDomain Sum.inl γ : Fin e ⊕ τ →₀ ℕ) (Sum.inl i) = γ i :=
-      fun i => Finsupp.mapDomain_apply Sum.inl_injective _ _
+      fun i => Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
     have hval' : ∀ t, (Finsupp.mapDomain Sum.inl γ : Fin e ⊕ τ →₀ ℕ) (Sum.inr t) = 0 := fun t => by
       rw [Finsupp.mapDomain_of_notMem_range]
       rintro ⟨i, hi⟩
@@ -258,7 +259,7 @@ theorem genericPsi_coeff_eval₂ {e : ℕ} {τ : Type*} (h : MvPolynomial (Fin e
         omega
       · rfl
   | add p q hp hq =>
-    rw [MvPolynomial.eval₂_add, map_add, hp, hq, MvPolynomial.coeff_add, map_add]
+    rw [MvPolynomial.eval₂_add, map_add, hp, hq, MvPolynomial.coeff_add_apply, map_add]
 
 theorem genericPsi_degree_sumElim {e : ℕ} {τ : Type*} [Fintype τ] (β : Fin e →₀ ℕ) (ν : τ →₀ ℕ) :
     (Finsupp.sumElim β ν).degree = β.degree + ν.degree := by

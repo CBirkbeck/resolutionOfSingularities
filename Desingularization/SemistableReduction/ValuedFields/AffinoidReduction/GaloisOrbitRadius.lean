@@ -69,7 +69,7 @@ theorem exists_radius (hξ : ∀ f : O, ‖ξ f‖ = Desingularization.Semistabl
     · rw [← eval_point_eq hO hc e hroot ξ bas J i]
       have hsum : galoisOrbit hO bas J i = ∑ i', subringOfStalk hO hc (αO i') * bas i' := by
         apply Subtype.ext
-        rw [hgα, AddSubmonoidClass.coe_finset_sum]
+        rw [hgα, AddSubmonoidClass.coe_finsetSum]
         rfl
       rw [hsum, map_sum]
       refine Finset.sum_congr rfl fun i' _ => ?_

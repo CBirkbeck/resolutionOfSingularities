@@ -103,7 +103,7 @@ theorem isClosed_spanSet [CompleteSpace Q] (hN : IsClosed (N : Set Q))
   choose cl hcl using fun i => cauchySeq_tendsto_of_complete (hcau i)
   refine ⟨cl, fun i => hN.mem_of_tendsto (hcl i) (Filter.Eventually.of_forall fun k => hc k i), ?_⟩
   have ht : Filter.Tendsto (fun k => ∑ i, c k i * b i) Filter.atTop (nhds (∑ i, cl i * b i)) :=
-    tendsto_finset_sum _ fun i _ => (hcl i).mul_const _
+    tendsto_finsetSum _ fun i _ => (hcl i).mul_const _
   have : (fun k => ∑ i, c k i * b i) = xs := funext fun k => (hxc k).symm
   rw [this] at ht
   exact tendsto_nhds_unique hx ht

@@ -73,6 +73,7 @@ lemma isRepresentative_of_isClose {x x' : M} {y : Fin r → FunctionField K' e} 
 lemma GeneratorSystem.isRepresentative_of_norm_lt (H : GeneratorSystem K' s) {x : M} (hx : ‖x‖ < 1) : representative K' s β x 0 :=
   ⟨0, fun _ => ⟨H.mem_unitBall_zero.1, H.mem_unitBall_zero.2⟩, by simpa using hx⟩
 
+set_option maxHeartbeats 600000 in
 lemma GeneratorSystem.isRepresentative_add (H : GeneratorSystem K' s) {x x' : M} {y y' : Fin r → FunctionField K' e} (hx : representative K' s β x y)
     (hx' : representative K' s β x' y') : representative K' s β (x + x') (y + y') := by
   obtain ⟨σ, hσ, hn⟩ := hx; obtain ⟨σ', hσ', hn'⟩ := hx'

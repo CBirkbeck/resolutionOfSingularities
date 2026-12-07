@@ -112,14 +112,15 @@ lemma eq_bot_of_le_commutator_top {K : Type*} [Group K] [hK : Group.IsSolvable K
     (hexp : ∀ q : K, q ^ p ^ m = 1) (N : Subgroup K) [N.Normal] (hN : N ≤ ⁅N, ⊤⁆)
     (hfin : ∀ D : Subgroup K, ∃ s : Set K, s.Finite ∧ s ⊆ D ∧
       ⁅N, D⁆ ≤ Subgroup.closure {z | ∃ a ∈ N, ∃ b ∈ s, z = ⁅a, b⁆}) : N = ⊥ := by
-  have key : ∀ i, N ≤ ⁅N, derivedSeries K i⁆ ⊔ ⁅N, N⁆ := by
+  have key : ∀ i, N ≤ ⁅N, Subgroup.derivedSeries K i⁆ ⊔ ⁅N, N⁆ := by
     intro i
     induction i with
     | zero => exact hN.trans le_sup_left
     | succ i ih =>
-      set M := ⁅N, derivedSeries K (i + 1)⁆ ⊔ ⁅N, N⁆ with hM
+      have : (Subgroup.derivedSeries K (i + 1)).Normal := Subgroup.derivedSeries_normal K _
+      set M := ⁅N, Subgroup.derivedSeries K (i + 1)⁆ ⊔ ⁅N, N⁆ with hM
       haveI : M.Normal := by rw [hM]; infer_instance
-      obtain ⟨s, fs, hs, hle⟩ := hfin (derivedSeries K i)
+      obtain ⟨s, fs, hs, hle⟩ := hfin (Subgroup.derivedSeries K i)
       let f := QuotientGroup.mk' M
       have hf : Function.Surjective f := QuotientGroup.mk'_surjective M
       have hk : f.ker = M := QuotientGroup.ker_mk' M

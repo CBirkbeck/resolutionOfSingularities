@@ -28,16 +28,17 @@ theorem eq_sum_toNat_smul_single_of_mem_nonnegOrthant {t : ℕ} (a : Fin t → �
 
 theorem nonnegOrthant_fg (t : ℕ) : (nonnegOrthant t).FG := by
   classical
-  refine ⟨Finset.univ.image (fun i => (Pi.single i 1 : Fin t → ℤ)), le_antisymm ?_ ?_⟩
+  let s := Finset.univ.image (fun i => (Pi.single i 1 : Fin t → ℤ))
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑s, le_antisymm ?_ ?_, s.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro a ha
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
+    simp only [s, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
     obtain ⟨i, rfl⟩ := ha
     exact single_mem_nonnegOrthant i
   · intro a ha
     rw [eq_sum_toNat_smul_single_of_mem_nonnegOrthant a ha]
     exact AddSubmonoid.sum_mem _ fun i _ =>
-      AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp)) _
+      AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (by simp [s])) _
 
 theorem mem_nonnegOrthant_of_nsmul_mem (t : ℕ) : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ nonnegOrthant t → a ∈ nonnegOrthant t := by
   intro a n hn h i

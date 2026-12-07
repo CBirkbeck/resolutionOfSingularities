@@ -71,7 +71,7 @@ def IsSimpleSingularityAt {k : Type u} [Field k] {X W : Scheme.{u}} [AlgebraicGe
   ∃ φ : Fin m → (Ω[X.functionField⁄k] →ₗ[X.functionField] FormalMeromorphic k m),
     (∀ j (a : X.presheaf.stalk (π p)), φ j (KaehlerDifferential.D k X.functionField (algebraMap _ _ a)) =
       algebraMap (MvPowerSeries (Fin m) k) (FormalMeromorphic k m)
-        (MvPowerSeries.pderiv k j (ι ((π.stalkMap p).hom a)))) ∧
+        (MvPowerSeries.pderiv (R := k) j (ι ((π.stalkMap p).hom a)))) ∧
   ∃ (I : Finset (Fin m)) (lam : Fin m → k) (c : FormalMeromorphic k m),
     I.Nonempty ∧ {j | j ∈ I ∧ ∀ i, E i ⤳ p → J i ≠ j}.Subsingleton ∧ c ≠ 0 ∧
     (IsLogarithmicNormalForm I lam (fun j => c * φ j ω₀) ∨ ∃ n, IsPoleNormalForm I lam n (fun j => c * φ j ω₀))

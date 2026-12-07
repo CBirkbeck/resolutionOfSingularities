@@ -117,7 +117,6 @@ def h1CotangentBaseChangeEquiv [Module.Flat R T] :
       Algebra.tensorH1CotangentOfFlat R S T z := by
     intro z
     induction z with
-    | zero => simp
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul t h =>
       rw [Algebra.tensorH1CotangentOfFlat_tmul]

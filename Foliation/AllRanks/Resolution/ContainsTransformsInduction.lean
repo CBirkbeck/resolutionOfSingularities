@@ -132,7 +132,10 @@ theorem containsTransforms_succ (h1a : AnyUniverse.ReesClosureIsLeastStable.{u})
   set L : ci.chartRing := ⟨_, hl⟩
   obtain ⟨ηT, hηT⟩ := exists_act_eq_actionLocal_of_mem_chartFields (Dt := Dt) D1 h hDD hT
   obtain ⟨u0, hu0, Y, -, hYz, -⟩ := hb4 D1 q1 hD1 hq1 hR1 Z hZc
-  set θ2 : Fin D1.rank → ci.chartRing := u0 • ηT - ∑ i, D1.action ηT (Z.get i) • Y i with hθ2
+  letI : SMul ci.chartRing (Fin D1.rank → ci.chartRing) := ⟨fun a f i => a * f i⟩
+  set θ2 : Fin D1.rank → ci.chartRing :=
+    (u0 • ηT : Fin D1.rank → ci.chartRing) -
+      ∑ i, (D1.action ηT (Z.get i) • Y i : Fin D1.rank → ci.chartRing) with hθ2
   have hθ2G : θ2 ∈ D1.fieldsVanishingOn Z := by
     intro x hx
     obtain ⟨l, rfl⟩ := List.get_of_mem hx

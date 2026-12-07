@@ -50,7 +50,7 @@ theorem residueImage_baseChangeSubalgebra (ht : Desingularization.SemistableRedu
     obtain ⟨n, c, b, hcb, e⟩ := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.exists_sum_repr_of_mem_baseChangeSubalgebra L _ _ hf
     have hfe : f = ∑ i, (algebraMap g.vE.integer ξ ⟨c i, (hcb i).1⟩) * L.comapSubalgebraHom ξ ⟨b i, hO' (hcb i).2⟩ := by
       apply Subtype.ext
-      rw [e, AddSubmonoidClass.coe_finset_sum]
+      rw [e, AddSubmonoidClass.coe_finsetSum]
       rfl
     rw [hfe, map_sum]
     refine Subalgebra.sum_mem _ fun i _ => ?_

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.InitialFrames.PointEvaluation
 open MvPowerSeries Filter
 open scoped Topology

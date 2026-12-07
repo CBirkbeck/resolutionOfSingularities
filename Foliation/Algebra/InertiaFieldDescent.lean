@@ -64,6 +64,7 @@ lemma formallyUnramified_localization_of_algEquiv {R A B : Type*} [CommRing R] [
 
 end Aux
 
+set_option maxHeartbeats 1200000 in
 set_option synthInstance.maxHeartbeats 400000 in
 theorem unramifiedDescendsIntegralClosure_of_unramifiedIffLeInertiaField (hE30 : UnramifiedIffLeInertiaField.{u}) : UnramifiedDescendsIntegralClosure.{u} := by
   intro P K L _ _ _ _ _ _ _ _ _ _ _ _ F₁ F₂ _ h q₂ _ q₁ _ hq hU

@@ -76,7 +76,7 @@ theorem exists_valuation_sub_lt_and_prod_lt (R : Subring Ω) (hw : ∀ x : R, w 
     exact lt_of_le_of_lt (w.map_add _ _) (max_lt h1 (lt_of_le_of_lt h2 hj))
   · rw [map_prod]
     calc ∏ t, w (z (f t) : Ω) ≤ ∏ _t : Fin j, c :=
-          Finset.prod_le_prod (fun _ _ => zero_le) (fun t _ => hzc (f t))
+          Finset.prod_le_prod₀ (fun _ _ => zero_le) (fun t _ => hzc (f t))
       _ = c ^ j := by simp
       _ < w g := hj
 

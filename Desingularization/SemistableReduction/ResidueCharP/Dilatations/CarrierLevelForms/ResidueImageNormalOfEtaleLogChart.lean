@@ -38,7 +38,7 @@ theorem residueImageNormal_of_residueChartIsEtaleLogChart [Desingularization.Per
     · right
       have hx : ((1 - f : ξ) : L.FormField) = 1 - (f : L.FormField) := by push_cast; ring
       have hu' : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsUnitIn R ((1 - f : ξ) : L.FormField) := by rw [hx]; exact hu
-      have hz' : 1 - ρ f = ρ (1 - f) := by rw [map_sub, map_one]
+      have hz' : 1 - ρ f = ρ (1 - f) := by rw [RingHom.map_sub, map_one]
       rw [hz']
       refine ⟨mem_imageSubalgebra _ (by rw [hx]; exact hu.1), fun h0 => ((hρ.ker _).1 h0).2 ⟨(1 - f).2, hu'.2.1, hRξ hu'.2.2⟩, ?_⟩
       have hfi : ρ ⟨((1 - f : ξ) : L.FormField)⁻¹, hRξ hu'.2.2⟩ * ρ (1 - f) = 1 := by

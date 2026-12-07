@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.LocalToGlobal.StrictHenselEvaluation
 import Foliation.Curves.Local.NormalModule.RelativeAlgebraicClosure
 namespace Foliation.Curves.LocalToGlobal end Foliation.Curves.LocalToGlobal

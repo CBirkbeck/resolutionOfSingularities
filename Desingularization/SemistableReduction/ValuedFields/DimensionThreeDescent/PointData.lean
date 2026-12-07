@@ -82,7 +82,7 @@ theorem residue_algebraMap {S : Type u} [NormedField S] [IsUltrametricDist S] (f
     exact lt_irrefl _ this
   set R : κ[X] := ∑ k ∈ Finset.range (P.natDegree + 1), Polynomial.monomial k (c k)
   have hRk0 : R.coeff k0 = c k0 := by
-    simp only [R, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [R, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single k0]
     · simp
     · intro b _ hb; simp [hb]

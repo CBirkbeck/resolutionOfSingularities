@@ -21,7 +21,7 @@ lemma norm_sum_lt_of_forall_lt {ι : Type*} [Fintype ι] [Nonempty ι] (t : ι �
 lemma norm_evalMonomial_le_one {s N : ℕ} (z : Fin s → P) (hz : ∀ i, ‖z i‖ ≤ 1) (I : Fin s → Fin N) :
     ‖evalMonomial z I‖ ≤ 1 := by
   rw [evalMonomial, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     (fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz i))
 
 def localizationSubring (C : Subring P) (f : C) (hf : (f : P) ≠ 0) : Subring P where

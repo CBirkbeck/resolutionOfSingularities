@@ -103,7 +103,7 @@ theorem support_transport_subset_support {X : Scheme.{u}} (d : BlowupData X)
   have := Hironaka.quasiCompact_strictTransformMorphism (d.map i) (d.center i) A
   have := Hironaka.quasiCompact_strictTransformMorphism (d.map i) (d.center i) B
   rw [support_strictTransform, support_strictTransform]
-  exact closure_mono (Set.sdiff_subset_sdiff_left (Set.preimage_mono hAB))
+  exact closure_mono (Set.preimage_mono (Set.sdiff_subset_sdiff_left hAB))
 
 end BlowupData
 

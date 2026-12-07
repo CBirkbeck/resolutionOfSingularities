@@ -28,7 +28,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hPL : (P.map (algebraMap A L)).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint _ L P hP hd
   refine ⟨(P.map (algebraMap A L)).comap σ, Ideal.comap_isPrime σ _, ?_⟩
   rw [Ideal.comap_comap, hσ]
-  exact IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers a) L hP hd
+  exact IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers a) L hP hd
 
 variable (𝒜 : ℤ → AddSubgroup A) [GradedRing 𝒜]
 

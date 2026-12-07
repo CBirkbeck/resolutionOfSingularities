@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.UniformizationStates.IntegralCoeffReduction
 open scoped NNReal
 open MvPolynomial
@@ -27,9 +28,9 @@ lemma IsGaussGenerators.reducePolynomial_eq_zero_iff (H : IsGaussGenerators K' s
     reducePolynomial K' a = 0 ↔ ‖aeval s a‖ < 1 := by
   constructor
   · intro h; apply norm_aeval_lt_one_of_norm_coeff_lt_one K' s H.hs1; intro I
-    have := congrArg (fun q => q.coeff I) h; simp only [coeff_reducePolynomial, coeff_zero] at this
+    have := congrArg (fun q => q.coeff I) h; simp only [coeff_reducePolynomial, MvPolynomial.coeff_zero_apply] at this
     exact (reduce_eq_zero_iff K' _ (ha I)).1 this
-  · intro h; ext I; rw [coeff_reducePolynomial, coeff_zero]
+  · intro h; ext I; rw [coeff_reducePolynomial, MvPolynomial.coeff_zero_apply]
     exact (reduce_eq_zero_iff K' _ (ha I)).2 (lt_of_le_of_lt (norm_coeff_le_norm_aeval K' s H.hs a I) h)
 
 lemma IsGaussGenerators.norm_aeval_eq_one_iff (H : IsGaussGenerators K' s) (a : MvPolynomial (Fin e) K') :
@@ -47,7 +48,7 @@ lemma IsGaussGenerators.eq_zero_of_aeval_eq_zero (H : IsGaussGenerators K' s) (a
   have := norm_coeff_le_norm_aeval K' s H.hs a I
   rw [h, norm_zero] at this
   have h0 : ((a.coeff I : K') : M) = 0 := norm_le_zero_iff.1 this
-  rw [coeff_zero]; exact_mod_cast h0
+  rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h0
 
 variable (K' e) in
 noncomputable abbrev toReducedFractionField : MvPolynomial (Fin e) (residueField K') →+* ReducedFractionField K' e := algebraMap _ _

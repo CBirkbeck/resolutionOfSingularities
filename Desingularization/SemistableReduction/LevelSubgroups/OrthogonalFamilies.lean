@@ -62,7 +62,7 @@ lemma exists_eq_sum_mul_of_forall_approx (hF : IsComplete (F : Set E)) {θ : ℝ
     cauchySeq_tendsto_of_isComplete hF (fun n => hl'F n k) (hcauchy k)
   refine ⟨μ, hμF, ?_⟩
   have h1 : Tendsto (fun n => ∑ k, π k * l' n k) atTop (𝓝 (∑ k, π k * μ k)) :=
-    tendsto_finset_sum _ fun k _ => (hμ k).const_mul (π k)
+    tendsto_finsetSum _ fun k _ => (hμ k).const_mul (π k)
   have h2 : Tendsto (fun n => ∑ k, π k * l' n k) atTop (𝓝 v) := by
     simp only [hsum]
     rw [tendsto_iff_norm_sub_tendsto_zero]

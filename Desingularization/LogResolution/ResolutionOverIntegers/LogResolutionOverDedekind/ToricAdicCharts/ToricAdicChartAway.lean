@@ -92,7 +92,7 @@ theorem nonempty_toricAdicChart_away (C : ToricAdicChart p A Q e α β) {f : K} 
     have hk : Ideal.Quotient.mk (Ideal.span {T''.boundaryEquation}) (toAdicCompletionAway C.T ft ft) ^ k * ι' ⟨f⁻¹, inv_mem_away A f⟩ ^ k = 1 := by
       rw [← mul_pow, mul_comm, hUu, one_pow]
     rw [mul_comm (T''.uniformizerCharacter ^ m) z, map_mul (Ideal.Quotient.mk _) z, hw, map_mul ι', map_pow ι', hx0']
-    simp only [map_add, map_sub, map_mul, map_pow]
+    simp only [RingHom.map_add, RingHom.map_sub, map_mul, map_pow]
     linear_combination (-(Ideal.Quotient.mk (Ideal.span {T''.boundaryEquation}) s')) * hk
   have modB : ∀ m : ℕ, ∀ x : away A f, (∃ z, ι' x = Ideal.Quotient.mk (Ideal.span {T''.boundaryEquation}) (T''.uniformizerCharacter ^ m * z)) →
       x ∈ (Ideal.span {(⟨unitMonomial e α, hle (C.emem α C.αmem)⟩ : away A f)}) ^ m := by

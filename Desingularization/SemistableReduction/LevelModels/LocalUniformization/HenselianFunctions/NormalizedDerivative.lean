@@ -27,7 +27,7 @@ theorem derivationMatrix_eq_mul_normalizedDerivative (hD : DualDerivationsExist 
       (of fun i i' => Dr i ⟨P (coordInField C'' (indexEquiv C₁ C'' i')), hPE _⟩ / P (logScaleInField C'' (indexEquiv C₁ C'' i'))) *
       (of fun i' j => P (normalizedDerivative hD C'' hd (indexEquiv C₁ C'' i') (coordInField C₁ j) / logScaleInField C₁ j * logScaleInField C'' (indexEquiv C₁ C'' i'))) := by
   ext i j
-  simp only [of_apply, mul_apply]
+  simp only [of_apply, Matrix.mul_apply]
   rw [derivation_comp_eq_sum_mul_coordInField hD C'' hd (normalizedDerivative hD C'' hd) (fun l f => coe_normalizedDerivative hD C'' hd l f) P hPE (Dr i) (coordInField C₁ j),
     Finset.sum_div]
   refine (Fintype.sum_equiv (indexEquiv C₁ C'') _ _ fun i' => ?_).symm

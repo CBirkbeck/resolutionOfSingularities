@@ -183,8 +183,8 @@ theorem exists_affineOpen_derivIdealSheafIter_le_biSup_logDerivIdealSheafIter
       rw [B.chart.ideal_eq_span_coord hBaff _ {s} (B.restrictIdeal_exceptionalIdeal Z hs hZU')]
       simp
     have hL' : ∀ i ≤ m,
-        Ideal.span {EtaleCoordinates.coord k (ULift.{u, 0} (Fin mm)) Γ(X₁, B.domain)
-            (⟨s⟩ : ULift.{u, 0} (Fin mm)) ^ (m - i)} * (L i).ideal ⟨B.domain, hBaff⟩ =
+        Ideal.span {(EtaleCoordinates.coord k (ULift.{u, 0} (Fin mm)) Γ(X₁, B.domain)
+            (⟨s⟩ : ULift.{u, 0} (Fin mm)) ^ (m - i))} * (L i).ideal ⟨B.domain, hBaff⟩ =
           Ideal.map φ (derivIdealIter k i (A.ideal ⟨U', hU'aff⟩)) := by
       intro i hi
       have hmul : (Desingularization.Blowup.exceptionalIdeal π Z ^ (m - i) * L i).ideal ⟨B.domain, hBaff⟩ =
@@ -198,8 +198,8 @@ theorem exists_affineOpen_derivIdealSheafIter_le_biSup_logDerivIdealSheafIter
       rfl
     have key : derivIdealIter k n ((L 0).ideal ⟨B.domain, hBaff⟩) ≤
         ⨆ i, ⨆ _ : i ≤ n, logDerivIdealIter k
-          (Ideal.span {EtaleCoordinates.coord k (ULift.{u, 0} (Fin mm)) Γ(X₁, B.domain)
-            (⟨t⟩ : ULift.{u, 0} (Fin mm))}) (n - i) ((L i).ideal ⟨B.domain, hBaff⟩) :=
+          (Ideal.span {(EtaleCoordinates.coord k (ULift.{u, 0} (Fin mm)) Γ(X₁, B.domain)
+            (⟨t⟩ : ULift.{u, 0} (Fin mm)))}) (n - i) ((L i).ideal ⟨B.domain, hBaff⟩) :=
       EtaleCoordinates.derivIdealIter_le_biSup_logDerivIdealIter_controlledTransform
         k (ULift.{u, 0} (Fin mm)) Γ(X, U') Γ(X₁, B.domain) φ T ⟨s⟩ ⟨t⟩
         hsT hin hsc hout hnzd hhT hhs (A.ideal ⟨U', hU'aff⟩)

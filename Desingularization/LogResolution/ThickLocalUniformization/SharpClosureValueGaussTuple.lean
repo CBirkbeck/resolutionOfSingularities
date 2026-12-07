@@ -76,7 +76,7 @@ theorem exists_finset_mem_localizationAtNormOne (K : Subfield Ω) {N : ℕ} (a :
     · rw [eval₂_eq]
       refine norm_sum_le_of_forall_norm_le _ _ zero_le_one fun d _ => ?_
       have : ‖∏ i ∈ d.support, a i ^ d i‖ ≤ 1 := by
-        rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+        rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
       simpa using norm_mul_le_mul_of_norm_le (hQ'c d) this
     · have := hG Q' d₀

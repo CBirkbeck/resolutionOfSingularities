@@ -56,7 +56,7 @@ theorem isAlgebraic_algebraMap (x : boundedAlgebraicSeriesAlgebra η σ) : IsAlg
     exact S.algebraMap_mem _
   | add x y hx hy ihx ihy =>
     have : (⟨x + y, (boundedAlgebraicSeriesAlgebra η σ).add_mem hx hy⟩ : boundedAlgebraicSeriesAlgebra η σ) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-    rw [this, map_add]; exact S.add_mem ihx ihy
+    rw [this, RingHom.map_add]; exact S.add_mem ihx ihy
   | mul x y hx hy ihx ihy =>
     have : (⟨x * y, (boundedAlgebraicSeriesAlgebra η σ).mul_mem hx hy⟩ : boundedAlgebraicSeriesAlgebra η σ) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
     rw [this, map_mul]; exact S.mul_mem ihx ihy

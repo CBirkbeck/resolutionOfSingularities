@@ -17,7 +17,11 @@ lemma aeval_extension {k K P : Type u} [Field k] [Field K] [Algebra k K] [Normed
     rw [MvPolynomial.aeval_C, MvPolynomial.map_C, MvPolynomial.aeval_C]
     rw [hbase ((algebraMap _ M) b) b.2, MvPowerSeries.algebraMap_apply]
     rfl
-  | add p q hp hq => simp only [map_add, hp, hq]
+  | add p q hp hq =>
+    rw [RingHom.map_add, map_add (MvPolynomial.aeval (fun a => Ψ (y a)) :
+      MvPolynomial (Fin m) P →ₐ[P] MvPowerSeries (Fin m) P),
+      map_add (MvPolynomial.aeval y : MvPolynomial (Fin m) (IntermediateField.comap M.val B₀) →ₐ[↥(IntermediateField.comap M.val B₀)] M)]
+    exact (Ψ.toRingHom.map_add _ _).trans (congrArg₂ (· + ·) hp hq)
   | mul_X p i hp => simp only [map_mul, hp, MvPolynomial.aeval_X, MvPolynomial.map_X]
 
 lemma algebraicIndependent_extension {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]

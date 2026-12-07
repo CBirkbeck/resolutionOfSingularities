@@ -11,7 +11,7 @@ section
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCharacterization.map_mem_nonZeroDivisors_on_nonvanishingLocus : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCharacterization.SectionIsNonZeroDivisorOnNonvanishingLocus.{u} := by
   intro W I hI V s hs O hV hO
-  have hP : I.ideal O = Ideal.span {W.presheaf.map (homOfLE hV).op s} :=
+  have hP : I.ideal O = Ideal.span {(W.presheaf.map (homOfLE hV).op s)} :=
     _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCharacterization.ideal_eq_span_on_nonvanishingLocus W I V s hs O hV hO
   have key : ∀ x : Γ(W, O.1), x * W.presheaf.map (homOfLE hV).op s = 0 → x = 0 := by
     intro x hx
@@ -19,8 +19,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     intro y hy
     obtain ⟨r, hyr, h, hh, hIr⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCharacterization.NonvanishingLocus.exists_basicOpen_nonZeroDivisor_generator hI O y hy
     refine ⟨r, hyr, ?_⟩
-    have e : Ideal.span {W.presheaf.map (homOfLE (W.basicOpen_le r)).op
-        (W.presheaf.map (homOfLE hV).op s)} = Ideal.span {h} := by
+    have e : Ideal.span {(W.presheaf.map (homOfLE (W.basicOpen_le r)).op
+        (W.presheaf.map (homOfLE hV).op s))} = Ideal.span {h} := by
       rw [← hIr, ← I.map_ideal_basicOpen O r, hP, Ideal.map_span, Set.image_singleton]
     have hn := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupCharacterization.NonvanishingLocus.mem_nonZeroDivisors_of_span_eq e hh
     apply (mem_nonZeroDivisors_iff.mp hn).2

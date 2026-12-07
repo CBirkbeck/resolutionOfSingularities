@@ -35,7 +35,7 @@ structure ModelPropertiesOverValuation {kk : Type u} [Field kk] (g : RankOneBase
   locEx : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.ExistsLocalization g.vE
   localizationProperties : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizationProperties g.vE
 
-abbrev localizationIdeal {kk : Type u} [Field kk] {g : RankOneBase kk} (A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE) (J b : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE A.K) (M : ℕ) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE A.K :=
+noncomputable abbrev localizationIdeal {kk : Type u} [Field kk] {g : RankOneBase kk} (A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE) (J b : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE A.K) (M : ℕ) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE A.K :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealMul J (Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.idealAdd b (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.idealPow A.F.π M))
 
 structure LocalizationModel {kk : Type u} [Field kk] {g : RankOneBase kk} (A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE) (J b : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE A.K) (M : ℕ) where

@@ -35,7 +35,7 @@ theorem gradedZariskiChartOverMixedLaurentExtension (Λ : Type u) [CommRing Λ] 
     rw [h'x0, h0x]
   have h'F : C'.definingEquation p = CompletedChartLocalization.toCompletedLocalization C₀ (invertedElement zc.C e₁ e₂ hs) (toCompletion zc.C (e₁ + e₂) (MvPolynomial.C (zc.C.definingEquation p))) := by
     rw [StrictLogChart.definingEquation, StrictLogChart.definingEquation, h'x, hg', hg]
-    simp only [map_sub, map_mul, map_natCast]
+    simp only [RingHom.map_sub, map_mul, map_natCast]
   have ht' : ∀ i, C'.coord (Fin.castAdd _ i) =
       CompletedChartLocalization.toCompletedLocalization C₀ (invertedElement zc.C e₁ e₂ hs) (toCompletion zc.C _ (MvPolynomial.C (zc.C.coord i))) := fun i => by rw [htC', ht]
   have hz' : ∀ k, C'.coord (Fin.natAdd zc.n k) = CompletedChartLocalization.toCompletedLocalization C₀ (invertedElement zc.C e₁ e₂ hs) (toCompletion zc.C _ (X k)) := fun k => by

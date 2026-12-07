@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.RegularModelsInCompletion.LocalizationRegularModelOfPExpansion
 open scoped NNReal IntermediateField
 open IsLocalRing
@@ -214,7 +216,9 @@ theorem localizationIsRegularModelOfPExpansion : LocalizationIsRegularModelOfPEx
       intro a ha I
       choose b hb using fun I => residue_surjective (R := SF) (a I)
       have h0 : residue SF (∑ I, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p WS I * b I ^ p) = 0 := by
-        rw [← ha]; simp [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial, map_prod, hb]
+        rw [(residue SF).map_finsetSum, ← ha]
+        congr 1 with I
+        simp [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial, map_prod, hb]
       have hlt := (hmaxF _).1 ((residue_eq_zero_iff _).1 h0)
       have hlt' : w (∑ I, (∏ i, (W0 i : Ω) ^ (I i : ℕ)) * ((b I : F) : Ω) ^ p) < 1 := by
         convert hlt using 2
@@ -235,8 +239,6 @@ theorem localizationIsRegularModelOfPExpansion : LocalizationIsRegularModelOfPEx
     refine ⟨⟨φ (a / b), hdivhat a b (hAS a ha) (hAS b hb) hb1⟩, ⟨a, hAA'' ha, b, hAA'' hb, hb1, map_div₀ φ a b⟩, ?_⟩
     rw [hmaxF]
     convert hlt using 2
-    show ((s : F) : Ω) - ((a / b : K) : Ω) = _
-    rw [IntermediateField.coe_div]
   have hcompSF : IsAdicComplete (maximalIdeal SF) SF := by
     have := (IsAdicComplete.congr_ringEquiv (maximalIdeal _) e).2 hcomp
     rwa [map_ringEquiv_maximalIdeal] at this
@@ -787,7 +789,7 @@ theorem exists_aeval_sub_lt_one_of_coeff_approx {κ κ'' : Subfield Ω} (φ : κ
   have hprod : w (v.prod fun i k => g i ^ k) ≤ 1 := by
     unfold Finsupp.prod
     rw [map_prod]
-    exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hg i))
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hg i))
   calc w (algebraMap κ Ω (φ (MvPolynomial.coeff v P'')) - algebraMap κ'' Ω (MvPolynomial.coeff v P'')) *
         w (v.prod fun i k => g i ^ k) ≤ w (algebraMap κ Ω (φ (MvPolynomial.coeff v P'')) -
         algebraMap κ'' Ω (MvPolynomial.coeff v P'')) * 1 := by gcongr

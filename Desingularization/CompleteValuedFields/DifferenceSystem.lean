@@ -15,7 +15,7 @@ lemma coeff_rescale (π : E) (g : MvPowerSeries (Fin j) E) (I : Fin j →₀ ℕ
     coeff I (rescale π g) = π ^ I.degree * coeff I g := rfl
 
 lemma pderiv_rescale (π : E) (g : MvPowerSeries (Fin j) E) (m : Fin j) :
-    pderiv E m (rescale π g) = C π * rescale π (pderiv E m g) := by
+    MvPowerSeries.pderiv (R := E) m (rescale π g) = C π * rescale π (MvPowerSeries.pderiv (R := E) m g) := by
   ext n
   rw [coeff_pderiv, coeff_C_mul, coeff_rescale, coeff_rescale, coeff_pderiv, map_add]
   have : Finsupp.degree (Finsupp.single m 1) = 1 := by

@@ -269,7 +269,7 @@ theorem IsPBasis.of_subsingleton {A : Type*} [CommRing A] [Subsingleton A] {p : 
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type w} [CommRing S]
 
-def primeCoordinateIdeal (C : StrictLogChart p n S) (I : Finset (Fin n)) : Ideal S :=
+noncomputable def primeCoordinateIdeal (C : StrictLogChart p n S) (I : Finset (Fin n)) : Ideal S :=
   Ideal.span {(p : S)} ⊔ Ideal.span (C.coord '' (I : Set (Fin n)))
 
 theorem isPBasisOfRing_quotient_primeCoordinateIdeal (C : StrictLogChart p n S) (I : Finset (Fin n)) {m : ℕ} (e : Fin m ≃ {i // i ∉ I}) :

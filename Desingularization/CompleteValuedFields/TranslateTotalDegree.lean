@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CompleteValuedFields.AdditivePolynomial
 
 namespace Desingularization.NonarchimedeanAnalysis.AdditiveCurves

@@ -82,7 +82,7 @@ theorem exponentProjection_smul (S : Set (Fin r → ℤ)) (a : k) {x : K} (hx : 
   rw [exponentProjection, exponentProjection, dif_pos hx, dif_pos (Submodule.smul_mem _ a hx), ← map_smul]; rfl
 
 theorem exponentProjection_zero (S : Set (Fin r → ℤ)) : exponentProjection hL S (0 : K) = 0 := by
-  rw [exponentProjection, dif_pos (zero_mem _)]; convert map_zero (exponentProjectionLinear hL S); simp
+  rw [exponentProjection, dif_pos (zero_mem _)]; convert map_zero (exponentProjectionLinear hL S)
 
 theorem exponentProjection_eq_zero_of_forall_not_mem (S : Set (Fin r → ℤ)) (hS : ∀ t : Q × ((Fin c ⊕ Fin d) →₀ ℕ), (t.1 : Fin r → ℤ) ∉ S)
     {x : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) : exponentProjection hL S x = 0 := by

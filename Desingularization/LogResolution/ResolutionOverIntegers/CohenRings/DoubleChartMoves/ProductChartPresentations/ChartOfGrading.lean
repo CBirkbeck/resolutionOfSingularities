@@ -90,7 +90,7 @@ theorem existsChartPackageData_of_existsGradingOfChartAlgebra (Vp : PerfectCompl
       congr 1
       exact Subtype.ext (by rw [hΨ₁, hy]; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ProductChartStructure.GeneratorEvaluation.evalGenerators_linear ib β _))
     (RingHom.ext fun x => congrArg Φ₁ (RingHom.congr_fun hsb't x))
-    (fun c => by show Φ₁ (sb₁' _) = -Φ₁ (sb₁ _); rw [hsb'b c, map_neg])
+    (fun c => by show Φ₁ (sb₁' _) = -Φ₁ (sb₁ _); rw [hsb'b c, Φ₁.map_neg])
     (RingHom.ext fun x => congrArg Φ₁ (RingHom.congr_fun hsb'τ x))
     (fun i => by show _ = Φ₁ (sb₁ _); rw [← (hθB₁ i).1]; exact (hΦ₁ _).symm)
     (fun i => by
@@ -165,7 +165,7 @@ theorem existsChartPackageData_of_existsGradingOfChartAlgebra (Vp : PerfectCompl
     sb_s := RingHom.ext fun x => congrArg Φ (RingHom.congr_fun hsb.1 x)
     sb_b := fun c => by show Φ (sb _) = _; rw [hsb.2.1 c]; exact hΦ _
     sb'_t := RingHom.ext fun x => congrArg Φ (RingHom.congr_fun hsb.2.2.2.1 x)
-    sb'_b := fun c => by show Φ (sb' _) = _; rw [hsb.2.2.2.2.1 c, map_neg, hsb.2.1 c]; exact congrArg Neg.neg (hΦ _)
+    sb'_b := fun c => by show Φ (sb' _) = _; rw [hsb.2.2.2.2.1 c, Φ.map_neg, hsb.2.1 c]; exact congrArg Neg.neg (hΦ _)
     θB := fun i => Ψ (θB i)
     hθB := fun i => by show _ = Φ (sb _); rw [← (hθB i).1]; exact (hΦ _).symm
     θBwt := fun i => by

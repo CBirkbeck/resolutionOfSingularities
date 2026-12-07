@@ -18,7 +18,7 @@ theorem exists_norm_eq_one_norm_tsum_eq_one [Desingularization.PerfectBaseField 
   have hGc : ∀ i, G.coeff i = if i < N + 1 then β i else 0 := by
     intro i
     simp only [G]
-    rw [finset_sum_coeff]
+    rw [finsetSum_coeff]
     simp only [coeff_C_mul_X_pow]
     rw [Finset.sum_ite_eq]
     simp [Finset.mem_range]
@@ -38,7 +38,7 @@ theorem exists_norm_eq_one_norm_tsum_eq_one [Desingularization.PerfectBaseField 
   have hGe : G.eval γ = ∑' e, f2 e := by
     rw [tsum_eq_sum (s := Finset.range (N + 1))
       (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])]
-    simp only [G, eval_finset_sum, eval_mul, eval_C, eval_pow, eval_X]
+    simp only [G, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X]
     exact Finset.sum_congr rfl (fun e he => by simp only [f2, if_pos (Finset.mem_range.1 he)])
   have hdiff : ‖∑' e, β e * γ ^ e - G.eval γ‖ ≤ max θ 0 := by
     rw [hGe, ← (hs γ hγ).tsum_sub hf2s]

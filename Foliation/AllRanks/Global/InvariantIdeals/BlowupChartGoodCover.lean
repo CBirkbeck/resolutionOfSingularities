@@ -148,7 +148,7 @@ theorem normalizedBlowupChart_normalization_isGoodAdmissibleCover [CharZero k] [
       push_cast
       rw [← hηδ x, hsum, derivation_finsetSum_apply, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Derivation.smul_apply, Derivation.smul_apply, smul_eq_mul, smul_eq_mul, hδsη i x]
+      simp only [Derivation.smul_apply, Pi.smul_apply, smul_eq_mul, hδsη i x]
       push_cast
       ring
     rw [heq]
@@ -180,7 +180,7 @@ theorem normalizedBlowupChart_normalization_isGoodAdmissibleCover [CharZero k] [
       rw [hηδ ⟨x, hx⟩, ← hcc, derivation_finsetSum_apply, derivation_finsetSum_apply]
       push_cast
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Derivation.smul_apply, Derivation.smul_apply, smul_eq_mul, smul_eq_mul]
+      simp only [Derivation.smul_apply, Pi.smul_apply, smul_eq_mul]
       rfl
     · rintro η ⟨r, cc, ηs, hcc, hηs, rfl⟩
       exact sum_smul_mem_foliationLogDerivationExtensions K F C P cc ηs hcc (fun i => hup _ (hηs i))

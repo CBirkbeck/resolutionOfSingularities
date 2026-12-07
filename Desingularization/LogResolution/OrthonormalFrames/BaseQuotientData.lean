@@ -23,11 +23,11 @@ lemma boundedEvalExt_coe (f : Y.O) : boundedEvalExt Y f = Y.ξ f := by
 
 lemma boundedEvalExt_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : boundedEvalExt Y (f + g) = boundedEvalExt Y f + boundedEvalExt Y g := by
   classical
-  rw [boundedEvalExt, boundedEvalExt, boundedEvalExt, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← map_add]; rfl
+  rw [boundedEvalExt, boundedEvalExt, boundedEvalExt, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_add]; rfl
 
 lemma boundedEvalExt_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : boundedEvalExt Y (f - g) = boundedEvalExt Y f - boundedEvalExt Y g := by
   classical
-  rw [boundedEvalExt, boundedEvalExt, boundedEvalExt, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← map_sub]; rfl
+  rw [boundedEvalExt, boundedEvalExt, boundedEvalExt, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_sub]; rfl
 
 lemma boundedEvalExt_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : boundedEvalExt Y (f * g) = boundedEvalExt Y f * boundedEvalExt Y g := by
   classical

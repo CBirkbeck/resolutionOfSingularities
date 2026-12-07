@@ -49,7 +49,7 @@ theorem of_coeff_eq_pow_degree_mul_ringHom {R₀ R₁ : Subalgebra k K} {R' : Su
     rw [coeff_mul, MvPolynomial.coeff_coe] at this
     rw [coeff_mul, MvPolynomial.coeff_coe, hP, ← this]
     push_cast
-    exact Finset.sum_congr rfl fun x _ => by rw [hh]; rfl
+    exact Finset.sum_congr rfl fun x _ => by rw [MvPolynomial.coeff_coe, hh]; rfl
   let Ψ : MvPowerSeries σ R₀ →+* MvPowerSeries σ' K' :=
     (rescale fun _ => t).comp ((rename e.symm.toEmbedding).toRingHom.comp (MvPowerSeries.map ρ))
   have hΨ : ∀ G d, coeff d (Ψ G) = t ^ Finsupp.degree d * ρ (coeff (Finsupp.equivMapDomain e d) G) := by
@@ -137,7 +137,7 @@ theorem isRationalAt_of_monomialOverCube (i : K →ₐ[k] K') {ι : Type} [Finty
   have hp : 1 < ringExpChar K' := by
     rw [Desingularization.LogResolution.ringExpChar_eq_of_algebra k K', ← Desingularization.LogResolution.ringExpChar_eq_of_algebra k K]; exact h.1.1
   have h1 : ∀ x ∈ R, i x ∈ powExpCharClosure R' {f | f ∈ R' ∧ IsRationalModulo (R' : Set K') 0 (τ' f)} := fun x hx =>
-    map_mem_powExpCharClosure i hi (fun z hz => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (hi z hz.1) (of_coeff_eq_pow_degree_mul_algHom i hi e ht hz.2 (hτ z)))))
+    map_mem_powExpCharClosure i hi (fun z (hz : z ∈ {f : K | f ∈ R ∧ IsRationalModulo R 0 (τ f)}) => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (hi z hz.1) (of_coeff_eq_pow_degree_mul_algHom i hi e ht hz.2 (hτ z)))))
       (h.1.2.2 x hx)
   have hu : ∀ {a}, IsUnitIn R a → IsUnitIn R' (i a) := fun ha =>
     ⟨hi _ ha.1, (map_ne_zero i).2 ha.2.1, by rw [← map_inv₀]; exact hi _ ha.2.2⟩

@@ -138,7 +138,7 @@ theorem tendsto_matrix_mul_apply {X Y : ℕ → Matrix n n Ω} {L M : Matrix n n
     (hY : ∀ i j, Tendsto (fun k => Y k i j) atTop (𝓝 (M i j))) (i j : n) :
     Tendsto (fun k => (X k * Y k) i j) atTop (𝓝 ((L * M) i j)) := by
   simp only [Matrix.mul_apply]
-  exact tendsto_finset_sum _ fun l _ => (hX i l).mul (hY l j)
+  exact tendsto_finsetSum _ fun l _ => (hX i l).mul (hY l j)
 
 theorem exists_idempotent_lift [CompleteSpace Ω] (E : Matrix n n Ω) (hE : Statement.IsIntegralMatrix E) (hN : Statement.IsSmallMatrix (E * E - E)) :
     ∃ Pi : Matrix n n Ω, Statement.IsIntegralMatrix Pi ∧ Pi * Pi = Pi ∧ Statement.IsSmallMatrix (Pi - E) ∧

@@ -76,6 +76,8 @@ theorem finite_kummerRoots (K : IntermediateField k E) {t : ℕ} (h : Fin t → 
     Set.Finite {z : E | ∃ a, z ^ e a = ((h a : K) : E)} ∧
       ∀ z ∈ {z : E | ∃ a, z ^ e a = ((h a : K) : E)}, _root_.IsIntegral K z := by
   classical
+  letI : Algebra K E := K.toAlgebra
+  letI : Module.IsTorsionFree K E := DivisionSemiring.to_moduleIsTorsionFree
   have hmon : ∀ a, (Polynomial.X ^ e a - Polynomial.C (h a) : Polynomial K).Monic := fun a =>
     Polynomial.monic_X_pow_sub_C _ (he a).ne'
   constructor

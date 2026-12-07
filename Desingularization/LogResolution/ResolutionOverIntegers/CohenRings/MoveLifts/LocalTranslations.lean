@@ -97,6 +97,7 @@ def AdditivityRing {C : Desingularization.LogResolution.ExistenceOfResolution.Co
       e₃ (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r')))) →
     e₃.comp τL.tau = e₂.comp τL.tau
 
+set_option synthInstance.maxHeartbeats 80000 in
 def ExistsNegInvolution {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} (τL : LocalTranslation p C r' nB) : Prop :=
   ∃ h₁ : MvPolynomial (Fin nB) (TorsorCoordRing p C r'), τL.h ∣ h₁ ∧ MvPolynomial.constantCoeff h₁ = 1 ∧
     ∃ (r : Localization.Away τL.h →+* Localization.Away h₁) (ι : Localization.Away h₁ →+* Localization.Away h₁),
@@ -104,7 +105,7 @@ def ExistsNegInvolution {C : Desingularization.LogResolution.ExistenceOfResoluti
         algebraMap (MvPolynomial (Fin nB) (TorsorCoordRing p C r')) (Localization.Away h₁) ∧
       (∀ e, ι (algebraMap _ _ (MvPolynomial.C e : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) = r (τL.tau e)) ∧
       (∀ b, ι (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) =
-        -algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) ∧
+        -algebraMap _ (Localization.Away h₁) (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) ∧
       ι.comp ι = RingHom.id _
 
 def InvolutionOfAdditivity (p : ℕ) [Fact p.Prime] (n nB r' : ℕ) (S : Type w) [CommRing S] : Prop :=

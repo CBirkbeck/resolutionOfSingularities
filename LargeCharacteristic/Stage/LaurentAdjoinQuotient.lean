@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Stage.WeightedMonomialIdeal
 
 noncomputable section
@@ -115,6 +117,7 @@ theorem laurentAdjoin_coeff_aeval (H : MvPolynomial (Fin e) O) (i : ℕ) :
   | add p q hp hq =>
     rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, map_add, map_add]
 
+set_option maxHeartbeats 900000 in
 theorem laurentAdjoinQuotient_equiv [IsRegularLocalRing O]
     (ht : Ideal.span (Set.range t) = maximalIdeal O)
     (hdim : ringKrullDim O = ((e : ℕ∞) : WithBot ℕ∞)) (S : Subalgebra O (LaurentPolynomial O))
@@ -188,14 +191,14 @@ theorem laurentAdjoinQuotient_equiv [IsRegularLocalRing O]
       intro hxyS
       obtain ⟨F, hF⟩ := ihx (hS ▸ hx)
       obtain ⟨G, hG⟩ := ihy (hS ▸ hy)
-      exact ⟨F + G, by rw [map_add, hF, hG]; rfl⟩
+      exact ⟨F + G, by rw [RingHom.map_add, hF, hG]; rfl⟩
     | mul x y hx hy ihx ihy =>
       intro hxyS
       obtain ⟨F, hF⟩ := ihx (hS ▸ hx)
       obtain ⟨G, hG⟩ := ihy (hS ▸ hy)
       exact ⟨F * G, by rw [map_mul, hF, hG]; rfl⟩
   have hinj : Function.Injective ψ := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro F hF
     obtain ⟨F', rfl⟩ := MvPolynomial.map_surjective _ (Ideal.Quotient.mk_surjective (I := J)) F
     have hcomp : ∀ G : MvPolynomial {i // 0 < a i} O,
@@ -204,7 +207,7 @@ theorem laurentAdjoinQuotient_equiv [IsRegularLocalRing O]
       intro G
       induction G using MvPolynomial.induction_on with
       | C r => simp [hC]
-      | add p q hp hq => simp only [map_add, hp, hq]
+      | add p q hp hq => simp only [RingHom.map_add, hp, hq, map_add (MvPolynomial.aeval (fun i : {i // 0 < a i} => gen i.1))]
       | mul_X p i hp => simp only [map_mul, hp, hX, MvPolynomial.map_X, MvPolynomial.aeval_X]
     rw [hcomp, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton'] at hF
     obtain ⟨h, hh⟩ := hF
@@ -265,7 +268,7 @@ theorem laurentAdjoinQuotient_equiv [IsRegularLocalRing O]
       rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos rfl, hset] at key
       exact key
     ext b'
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem]
     have := hJcoeff (Finsupp.mapDomain Subtype.val b')
     rwa [MvPolynomial.coeff_rename_mapDomain _ Subtype.val_injective] at this
   exact ⟨RingEquiv.ofBijective ψ ⟨hinj, hsurj⟩, hC, hX⟩

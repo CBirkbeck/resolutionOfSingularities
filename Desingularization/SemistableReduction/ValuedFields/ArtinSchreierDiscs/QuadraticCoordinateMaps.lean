@@ -93,8 +93,8 @@ lemma evalLeft_beta {T : series j P →ₐ[P] MvPowerSeries (Fin j) (series j P)
       simp
 
 lemma det_constantCoeff_jacobian (β' : Fin j → series j P) :
-    (Matrix.of fun m l => constantCoeff (pderiv P l (β' m))).det = constantCoeff (jacobian β') := by
-  have : (Matrix.of fun m l => constantCoeff (pderiv P l (β' m))) =
+    (Matrix.of fun m l => constantCoeff (MvPowerSeries.pderiv (R := P) l (β' m))).det = constantCoeff (jacobian β') := by
+  have : (Matrix.of fun m l => constantCoeff (MvPowerSeries.pderiv (R := P) l (β' m))) =
       (constantCoeff : series j P →+* P).mapMatrix (Matrix.of fun a b => pairing b (β' a)) := by
     ext m l; simp [Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.pderiv_eq]
   rw [this, ← RingHom.map_det]; rfl

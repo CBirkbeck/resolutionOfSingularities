@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierExtensions.IntegralExtension
 open IntermediateField Polynomial
 open scoped NNReal
@@ -66,7 +67,7 @@ theorem exists_valuation_extension (hB : HenselizationUniversalProperty k Ω w) 
       intro h
       rcases comp_eq_zero_iff.1 h with h | ⟨-, h⟩
       · exact minpoly.ne_zero hint h
-      · have := congrArg (coeff · 1) h
+      · have := congrArg (fun Q => Q.coeff 1) h
         simp only [coeff_sub, coeff_C, coeff_C_mul, coeff_X_one] at this
         simp at this
         exact ha0 (congrArg Subtype.val this)

@@ -50,7 +50,7 @@ lemma coeffValuation_restrict_lift_mul (hj : j ≤ n) (f : series j P) (G : seri
     have hJ : restrict hj x + restrict hj y = J := by
       ext m
       have e := DFunLike.congr_fun hxy (Fin.castLE hj m)
-      rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.mapDomain_apply (castLE_injective hj), mapValuation_apply,
+      rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj), mapValuation_apply,
         dif_neg (by simp)] at e
       rw [Finsupp.add_apply, restrict_apply, restrict_apply, e, add_zero]
     refine ⟨(restrict hj x, restrict hj y), ?_, ?_, ?_⟩

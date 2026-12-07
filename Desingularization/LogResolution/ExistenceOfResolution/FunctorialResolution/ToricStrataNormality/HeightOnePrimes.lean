@@ -91,8 +91,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricStrataNormality.faceOfPrime_fg (hfg : Q.FG) : (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricStrataNormality.faceOfPrime R e Q hQR P).FG := by
   classical
-  obtain ⟨s, hs⟩ := hfg
-  refine ⟨s.filter (fun x => x ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricStrataNormality.faceOfPrime R e Q hQR P), le_antisymm ?_ ?_⟩
+  obtain ⟨s, hs⟩ := AddSubmonoid.isAddFG_iff.1 hfg
+  refine AddSubmonoid.isAddFG_iff.2 ⟨s.filter (fun x => x ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.ToricStrataNormality.faceOfPrime R e Q hQR P), le_antisymm ?_ ?_⟩
   · rw [AddSubmonoid.closure_le]
     intro x hx
     exact (Finset.mem_filter.1 hx).2

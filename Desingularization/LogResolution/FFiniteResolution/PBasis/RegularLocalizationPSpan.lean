@@ -129,7 +129,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
     have hx1 : x = ∑ I, pMonomial p (Fin.append uR WR) I * aR I ^ p := by
       apply Subtype.ext
       simp only [hxa, aR, pMonomial, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul,
-        SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, htR]
+        SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, htR]
     let g : (Fin d → Fin p) → R := fun A => ∑ B, pMonomial p uR A * pMonomial p WR B * aR (Fin.append A B) ^ p
     have hx2 : x = ∑ A, g A := by
       rw [hx1, ← (Fin.appendEquiv d m).sum_comp, Fintype.sum_prod_type]

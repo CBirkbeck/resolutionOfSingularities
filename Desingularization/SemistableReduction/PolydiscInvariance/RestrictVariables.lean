@@ -147,7 +147,7 @@ theorem exists_seriesAlgHom_coeff_eq_coeff_mapDomain {k K K' : Type u} [Field k]
       rintro ⟨d₀, hd₀⟩
       obtain ⟨a, ha⟩ := Finsupp.ne_iff.mp hn
       have := congrArg (fun F => F (e' a)) hd₀
-      simp only [Finsupp.mapDomain_apply he'] at this
+      simp only [Finsupp.mapDomain_apply_of_injective he'] at this
       rw [Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨x, hx⟩; exact hdisj x a hx)] at this
       exact ha (by simpa using this.symm)
   · intro a

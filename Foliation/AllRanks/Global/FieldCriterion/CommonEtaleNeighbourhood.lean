@@ -101,6 +101,7 @@ theorem commonEtaleRefinement : CommonEtaleRefinement K F X π := by
     Algebra.adjoin_le (Set.union_subset hN₁O (Set.singleton_subset_iff.2 hf₁O))
   have hA₂V : ∀ y ∈ N₂.etaleRing, y ∈ V :=
     normE_subset_valuationSubring V (fun c hc => adjoin_subset_valuationSubring V (B₀ := O) hOV
+      (T := (InvariantIdeals.awayIn N.etaleRing (f : E) : Set E) ∪ InvariantIdeals.awayIn N₁.etaleRing (f₁ : E))
       (fun t ht => ht.elim (fun h => hOV _ (hCO h)) (fun h => hOV _ (hDO h))) c hc)
   have hk : ∀ c : k, algebraMap k E c ∈ V := fun c => hOV _ (O.algebraMap_mem c)
   have hV'l : IsLocalSubalgebra (valuationSubalgebra V hk) := isFrameLocalization_valuationSubalgebra V hk

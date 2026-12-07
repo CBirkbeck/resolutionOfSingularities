@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.GoodModels.LogSmoothCoordinates.LatticeMonomial
 import Desingularization.LogSmoothReduction.LogSmoothCharts.ConeAlgebraDomain
 
@@ -20,7 +21,7 @@ theorem phi_injective (hk : 0 < k') (hϖ : Irreducible ϖ) (het : φ.Etale) :
   letI : Algebra (Desingularization.SemistableModelConstruction.ToricModels.ToricModel O' (Desingularization.SemistableModelConstruction.ToricModels.monomialCone nr) ⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ s ϖ) A := φ.toAlgebra
   haveI : Algebra.Etale (Desingularization.SemistableModelConstruction.ToricModels.ToricModel O' (Desingularization.SemistableModelConstruction.ToricModels.monomialCone nr) ⟨q₀, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one hq⟩ s ϖ) A := het
   change Function.Injective (A.val.toRingHom.comp φ)
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro t ht
   by_contra h0
   have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := A) (mem_nonZeroDivisors_of_ne_zero h0)

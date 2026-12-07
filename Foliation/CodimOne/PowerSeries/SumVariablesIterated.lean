@@ -131,7 +131,7 @@ theorem mvPowerSeriesSumVariablesSplit : MvPowerSeriesSumVariablesSplit.{u, v, w
     by_cases he : e = Finsupp.single t 1
     · simp [he, coeff_one]
     · simp [he]
-  · show splitVariables (pderiv K (Sum.inr t) f) = pderiv (MvPowerSeries σ K) t (splitVariables f)
+  · show splitVariables (MvPowerSeries.pderiv (R := K) (Sum.inr t) f) = MvPowerSeries.pderiv (R := MvPowerSeries σ K) t (splitVariables f)
     ext e d
     rw [coeff_coeff_splitVariables, coeff_pderiv, coeff_pderiv]
     have hC : ((e t : MvPowerSeries σ K) + 1) = C ((e t : K) + 1) := by simp

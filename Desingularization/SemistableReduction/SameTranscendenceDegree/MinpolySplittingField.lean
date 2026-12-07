@@ -130,8 +130,7 @@ theorem minpolySplittingField_isGalois [IsAlgClosed Ω] (E : IntermediateField k
 
 theorem mem_minpolySplittingField (E : IntermediateField k Ω) (t : Ω) (ht : IsSeparable E t) : t ∈ minpolySplittingField E t := by
   apply subset_adjoin
-  rw [mem_rootSet]
-  exact ⟨minpoly.ne_zero ht.isIntegral, minpoly.aeval _ _⟩
+  exact (mem_rootSet_of_injective (algebraMap E Ω).injective (minpoly.ne_zero ht.isIntegral)).2 (minpoly.aeval E t)
 
 end RootDistance
 end Desingularization.SemistableReduction.GoodCharts

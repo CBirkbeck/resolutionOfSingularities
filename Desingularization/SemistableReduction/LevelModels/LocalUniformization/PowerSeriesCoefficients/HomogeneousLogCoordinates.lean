@@ -37,7 +37,7 @@ theorem nonunitsIn_eq_span_isHomogeneous : nonunitsIn (localizationAtLargestHomo
       exact (isUnitIn_localizationAtLargestHomogeneousIdeal_iff ht hinv hp y).1 h (mem_largestHomogeneousIdealIn ht hinv hyh hyp)
     rw [div_eq_mul_inv, mul_comm]
     exact mul_mem_span hbu.2.2 (h4 h3)
-  · intro f hf; rw [← hb.nonU_add hloc]; exact Submodule.span_mono (fun f hf => hf.2.1) hf
+  · intro f hf; rw [← hb.nonU_add hloc]; exact Submodule.span_mono (by intro f hf; exact hf.2.1) hf
 
 include hR hpU in
 theorem hasLogCoordinates_localizationAtLargestHomogeneousIdeal (hGC : LogCharts.LogChartNearGoodPoint vk) (hCG : LogCharts.PointsOfLogChartGood vk) (hE : GlobalPrincipalization.IsAffineChart E) {g : K} (hg : i g ∈ E)

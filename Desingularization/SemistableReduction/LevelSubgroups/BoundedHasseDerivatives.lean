@@ -15,7 +15,7 @@ lemma isBdd_hasseDeriv {σ : Type} [Fintype σ] {R : Type u} [NormedField R] [Is
   rw [coeff_hasseDeriv, norm_mul]
   have h1 : ‖∏ s, (((J s + I s).choose (I s) : ℕ) : R)‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       (fun _ _ => IsUltrametricDist.norm_natCast_le_one R _)
   calc _ ≤ 1 * C := mul_le_mul h1 (hC _) (norm_nonneg _) zero_le_one
     _ = C := one_mul C

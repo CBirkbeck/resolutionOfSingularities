@@ -6,7 +6,7 @@ open Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSatur
 theorem fg_comap_subtype {Λ : Type} [AddCommGroup Λ] (T : AddSubgroup Λ) (P : AddSubmonoid Λ)
     (hPT : ∀ x ∈ P, x ∈ T) (hfg : P.FG) : (P.comap T.subtype).FG := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   rw [AddSubmonoid.fg_iff]
   refine ⟨T.subtype ⁻¹' (s : Set Λ), le_antisymm ?_ ?_,
     s.finite_toSet.preimage (fun a _ b _ h => Subtype.ext h)⟩

@@ -54,7 +54,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.Normal
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NormalityUnderInversion.coeff_toLaurent_natCast {S : Type*} [Semiring S] (f : Polynomial S) (n : ℕ) :
     (Polynomial.toLaurent f).coeff (n : ℤ) = f.coeff n := by
   rw [LaurentPolynomial.coeff_toLaurent]
-  exact Finsupp.mapDomain_apply Nat.castEmbedding.injective _ n
+  exact Finsupp.mapDomain_apply_of_injective Nat.castEmbedding.injective _ n
 
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NormalityUnderInversion.exists_polynomial_shift {S : Type*} [Semiring S] (f : LaurentPolynomial S) :
     ∃ n : ℕ, ∀ m : ℕ, n ≤ m → ∃ g : Polynomial S, Polynomial.toLaurent g = f * LaurentPolynomial.T m := by

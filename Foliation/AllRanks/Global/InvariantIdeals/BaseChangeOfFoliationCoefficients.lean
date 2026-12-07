@@ -12,6 +12,7 @@ section KF
 
 variable {k E : Type u} [Field k] [CharZero k] [Field E] [Algebra k E]
 
+set_option maxHeartbeats 1000000 in
 theorem exists_extension_basis (K : IntermediateField k E) (hK : Algebra.IsAlgebraic K E)
     (F : Submodule K (Derivation k K K)) [Module.Finite K F] :
     ∃ (D : Fin (Module.finrank K F) → Derivation k K K) (θ : Fin (Module.finrank K F) → Derivation k E E),
@@ -41,8 +42,7 @@ theorem exists_extension_basis (K : IntermediateField k E) (hK : Algebra.IsAlgeb
       rw [this, derivation_finsetSum_apply, derivation_finsetSum_apply]
       push_cast
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Derivation.smul_apply, Derivation.smul_apply, hθ, smul_eq_mul, smul_eq_mul]
-      rfl
+      simp only [Pi.smul_apply, smul_eq_mul, hθ, MulMemClass.coe_mul]
     rw [heq]
     exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩))
   · apply Submodule.span_le.2
@@ -88,7 +88,7 @@ theorem coeffs_mem_of_derivationsPreserving (K K' : IntermediateField k E) (hK :
         rfl
       rw [this, map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_apply, if_neg (Ne.symm hb),
         smul_zero]
-    simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul] at hrep
+    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul] at hrep
     have := congrArg (fun x : K' => (x : E)) hrep
     simp only [IntermediateField.coe_sum, IntermediateField.coe_mul, IntermediateField.coe_zero] at this
     rw [← this]

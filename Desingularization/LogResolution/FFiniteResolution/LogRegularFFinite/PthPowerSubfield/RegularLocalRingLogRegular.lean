@@ -342,8 +342,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
     · simp [Pi.single_apply, h]
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG :=
-  ⟨Finset.univ.image fun i : Fin r => Pi.single i (1 : ℤ), by
-    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, nonnegOrthant_eq_closure_single]⟩
+  (AddSubmonoid.fg_iff _).2 ⟨_, (nonnegOrthant_eq_closure_single r).symm, Set.finite_range _⟩
 
 theorem mem_nonnegOrthant_of_nsmul_mem (r : ℕ) : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ nonnegOrthant r → a ∈ nonnegOrthant r := by
   intro a n hn ha i
@@ -474,7 +473,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
     omega
   · rw [hrad]
     congr 2
-    rw [SubmonoidClass.coe_finset_prod, Units.coe_prod]
+    rw [SubmonoidClass.coe_finsetProd, Units.coe_prod]
     rw [← Finset.prod_coe_sort S, ← Equiv.prod_comp S.equivFin.symm]
     refine Finset.prod_congr rfl fun i _ => ?_
     simp [he, sS]

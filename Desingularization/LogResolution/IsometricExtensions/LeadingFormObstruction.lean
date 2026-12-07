@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.ApproximateDivision
 universe u
 namespace Desingularization.LogResolution.FiberSystems.PolynomialDivisionNorm
@@ -38,7 +39,7 @@ theorem false_of_norm_mul_aeval_sub_lt {P E : Type u} [NormedField P] [IsUltrame
     · simp
   have hb₁0 : b₁ ≠ 0 := fun h => by
     have := hc1 K
-    rw [h, coeff_zero, if_pos hK] at this
+    rw [h, MvPolynomial.coeff_zero_apply, if_pos hK] at this
     rw [← this, norm_zero] at hK; exact zero_ne_one hK
   have hμb : ‖b.coeff (mo.degree b₁)‖ = 1 := by
     by_contra h

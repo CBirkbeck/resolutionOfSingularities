@@ -45,7 +45,14 @@ theorem normalizationIsFG_of_normalizationFiniteOverDVRCharZero (h : Normalizati
   have hfin : Module.Finite A (integralClosure A K) := h vk.integer K A hA hF
   obtain ⟨t, ht⟩ := hfin.fg_top
   obtain ⟨c, hc, hc0, hct⟩ := exists_ne_zero_mul_mem_of_finset A hF (t.image fun y : integralClosure A K => (y : K))
-  have hall : ∀ y : integralClosure A K, c * (y : K) ∈ A := fun y => by
+  let C := integralClosure A K
+  letI : CommRing A := A.toCommRing
+  letI : CommRing C := C.toCommRing
+  let aAC : Algebra A C := C.algebra
+  letI : Algebra A C := aAC
+  letI : SMul A C := aAC.toSMul
+  letI : Module A C := aAC.toModule
+  have hall : ∀ y : C, c * (y : K) ∈ A := fun y => by
     have hy : y ∈ Submodule.span A (t : Set (integralClosure A K)) := ht ▸ Submodule.mem_top
     induction hy using Submodule.span_induction with
     | mem z hz => exact hct _ (Finset.mem_image.2 ⟨z, hz, rfl⟩)
@@ -55,8 +62,8 @@ theorem normalizationIsFG_of_normalizationFiniteOverDVRCharZero (h : Normalizati
         push_cast; ring
       rw [this]; exact add_mem hu hw
     | smul a w _ hw =>
-      have : c * ((a • w : integralClosure A K) : K) = (a : K) * (c * (w : K)) := by
-        have h1 : ((a • w : integralClosure A K) : K) = (a : K) * (w : K) := rfl
+      have : c * ((a • w : C) : K) = (a : K) * (c * (w : K)) := by
+        have h1 : ((a • w : C) : K) = (a : K) * (w : K) := rfl
         rw [h1]; ring
       rw [this]; exact A.mul_mem a.2 hw
   exact normalization_fg_of_common_denominator A hA (hD.isNoetherianRing_of_fg A hA) c hc0 fun y hy =>

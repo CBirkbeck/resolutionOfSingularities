@@ -103,12 +103,12 @@ lemma boundedEvalBaseToAll_mul {g g' : Desingularization.NonarchimedeanAnalysis.
   exact Subtype.ext (baseToAll_mul hj g g')
 
 lemma boundedEvalBaseToAll_add {g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (hg' : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g') : boundedEvalBaseToAll Y (g + g') = boundedEvalBaseToAll Y g + boundedEvalBaseToAll Y g' := by
-  rw [boundedEvalBaseToAll_eq_boundedEval Y hg, boundedEvalBaseToAll_eq_boundedEval Y hg', boundedEvalBaseToAll_eq_boundedEval Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hg hg'), ← map_add]
+  rw [boundedEvalBaseToAll_eq_boundedEval Y hg, boundedEvalBaseToAll_eq_boundedEval Y hg', boundedEvalBaseToAll_eq_boundedEval Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hg hg'), ← RingHom.map_add]
   congr 1
   exact Subtype.ext (baseToAll_add hj g g')
 
 lemma boundedEvalBaseToAll_sub {g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (hg' : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g') : boundedEvalBaseToAll Y (g - g') = boundedEvalBaseToAll Y g - boundedEvalBaseToAll Y g' := by
-  rw [boundedEvalBaseToAll_eq_boundedEval Y hg, boundedEvalBaseToAll_eq_boundedEval Y hg', boundedEvalBaseToAll_eq_boundedEval Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hg'), ← map_sub]
+  rw [boundedEvalBaseToAll_eq_boundedEval Y hg, boundedEvalBaseToAll_eq_boundedEval Y hg', boundedEvalBaseToAll_eq_boundedEval Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hg'), ← RingHom.map_sub]
   congr 1
   exact Subtype.ext (baseToAll_sub hj g g')
 

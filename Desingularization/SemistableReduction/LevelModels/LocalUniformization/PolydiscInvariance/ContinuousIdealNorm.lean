@@ -53,7 +53,7 @@ theorem exists_isClosed_continuousOn_idealNorm_of_isAffineChart (hB : SpecLocali
     exact hS.inter (isClosed_biInter fun g _ => isClosed_setOf_mem_support_toFun_le_one hS hpos hG g)
   · have hF : ContinuousOn (fun c => hTfin.toFinset.fold max 0 fun g => (ζ c).v g) S :=
       continuousOn_finset_fold_max _ _ 0 fun g _ => continuousOn_toFun_of_isGaussExtension hpos hG g
-    refine (hF.mono fun c hc => hc.1).congr fun c hc => ?_
+    refine (hF.mono (by intro c hc; exact hc.1)).congr fun c hc => ?_
     have hle : ∀ x ∈ A, x ∈ (ζ c).R ∧ (ζ c).v x ≤ 1 := by
       intro x hx; rw [← hGA] at hx; exact mem_support_and_le_one_of_mem_adjoin (ζ c) hc.2 hx
     obtain ⟨R, hR, hcen⟩ := hPF.cen_ex (w := ζ c) (fun x hx => (hle x hx).1) (fun x hx => (hle x hx).2)

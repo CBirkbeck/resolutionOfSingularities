@@ -55,7 +55,17 @@ theorem integralClosure_restrictScalars_fg_of_isAffineChart [Desingularization.P
     [FiniteDimensional K L] [CharZero K] {A : Subalgebra k K} (hA : IsAffineChart A) :
     ((integralClosure A L).restrictScalars k).FG := by
   obtain ⟨hnoe, hfr, hic, hft⟩ := (ChartProperties.subalgebraSpectrumProperties k).chart hA
-  have : Module.Finite A (integralClosure A L) := IsIntegralClosure.finite A K L (integralClosure A L)
+  let C := integralClosure A L
+  letI : CommRing A := A.toCommRing
+  letI : CommRing C := C.toCommRing
+  letI aAC : Algebra A C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  let aAL : Algebra A L := inferInstance
+  letI : @IsScalarTower A C L aAC.toSMul aCL.toSMul aAL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A C L A.toCommSemiring C.toCommSemiring inferInstance
+      aAC aCL aAL (fun _ => rfl)
+  letI : IsIntegralClosure C A L := integralClosure.isIntegralClosure A L
+  have : Module.Finite A C := IsIntegralClosure.finite A K L C
   have h2 : Algebra.FiniteType k (integralClosure A L) := Algebra.FiniteType.trans hft inferInstance
   let eq : (integralClosure A L) ≃ₐ[k] ((integralClosure A L).restrictScalars k) :=
     { toFun := fun x => ⟨x.1, x.2⟩, invFun := fun x => ⟨x.1, x.2⟩, left_inv := fun _ => rfl,

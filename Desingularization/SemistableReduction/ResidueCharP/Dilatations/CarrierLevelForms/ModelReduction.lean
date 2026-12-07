@@ -14,7 +14,7 @@ variable {k : Type*} [Field k] {r c d : ℕ}
 theorem embedAlgHom_coeff_embedExponents (x : AddMonoidAlgebra k ((⊤ : AddSubmonoid (Fin r → ℤ)) × ((Fin c ⊕ Fin d) →₀ ℕ))) (p) :
     (embedAlgHom (k := k) (c := c) (d := d) ⊤ x).coeff (embedExponents ⊤ p) = x.coeff p := by
   change (mapDomain (embedExponents ⊤) x).coeff (embedExponents ⊤ p) = _
-  rw [coeff_mapDomain, Finsupp.mapDomain_apply (embedExponents_injective ⊤)]
+  rw [coeff_mapDomain, Finsupp.mapDomain_apply_of_injective (embedExponents_injective ⊤)]
 
 theorem exists_embedExponents_eq_of_coeff_embedAlgHom_ne_zero (x : AddMonoidAlgebra k ((⊤ : AddSubmonoid (Fin r → ℤ)) × ((Fin c ⊕ Fin d) →₀ ℕ))) (a : CoordIndex r c d → ℤ)
     (h : (embedAlgHom (k := k) (c := c) (d := d) ⊤ x).coeff a ≠ 0) : ∃ p, embedExponents (c := c) (d := d) (⊤ : AddSubmonoid (Fin r → ℤ)) p = a := by
@@ -204,7 +204,7 @@ theorem ker_modelReduction (h1 : ∀ q ∈ polytopeMonoid L t, twistedNorm L τ 
     have hsum : x = ∑ p ∈ x.1.coeff.support,
         (⟨single p (x.1.coeff p), single_mem_levelMonoidAlgebra L t p _ (coeff_mem_polytopeMonoid_of_mem_levelMonoidAlgebra L t x.1 x.2 p)⟩ : levelMonoidAlgebra L c d t) := by
       refine Subtype.ext ?_
-      rw [AddSubmonoidClass.coe_finset_sum]
+      rw [AddSubmonoidClass.coe_finsetSum]
       exact (sum_coeff_single x.1).symm
     rw [hsum]
     refine Ideal.sum_mem _ fun p hp => ?_

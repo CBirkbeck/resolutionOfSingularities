@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationAtForms.VerticalMonomialMaximalIdeal
 open scoped BigOperators NNReal
 open MvPowerSeries IsLocalRing
@@ -172,7 +173,7 @@ theorem residue_hasse_yMonomial [IsLocalRing Q.R] {β : Q.TaylorIndex →₀ ℕ
 theorem residue_hasse_mul_yMonomial [IsLocalRing Q.R] {n : ℕ} (a : Q.R) {β β' : Q.TaylorIndex →₀ ℕ} (hY' : Q.IsYSupported β')
     (hd : β.degree = n) (hd' : β'.degree = n) :
     residue Q.R (Q.hasse β (a * Q.yMonomial β')) = if β' = β then residue Q.R a else 0 := by
-  rw [Q.hasse_mul, map_sum]
+  rw [Q.hasse_mul, RingHom.map_finsetSum]
   simp_rw [map_mul, Q.residue_hasse_yMonomial hY']
   rw [Finset.sum_eq_single (0, β)]
   · simp only [Q.hasse_zero]
@@ -309,7 +310,7 @@ theorem stableIdealIsMonomialHorizontal_of_isDiscreteBase {k : Type u} [Field k]
     have hDf : residue Q.R (Q.hasse β.1 fR) = residue Q.R (c β) := by
       rw [← hc]
       unfold Finsupp.sum
-      rw [map_sum, map_sum, Finset.sum_eq_single β]
+      rw [map_sum (Q.hasse β.1), RingHom.map_finsetSum, Finset.sum_eq_single β]
       · rw [Q.residue_hasse_mul_yMonomial _ β.2.1 β.2.2 β.2.2, if_pos rfl]
       · intro β' _ hne
         rw [Q.residue_hasse_mul_yMonomial _ β'.2.1 β.2.2 β'.2.2, if_neg (fun h => hne (Subtype.ext h))]

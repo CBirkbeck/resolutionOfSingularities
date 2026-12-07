@@ -26,8 +26,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     rintro ⟨d, a, rfl⟩
     exact hpoly a
   let f : D →+* E := RingHom.codRestrict (algebraMap D K) E.toSubsemiring (fun d => hmem d)
-  letI : Algebra D E := f.toAlgebra
-  have : IsScalarTower D E K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI aDE : Algebra D E := f.toAlgebra
+  let aEK : Algebra E K := E.toAlgebra
+  let aDK : Algebra D K := D.toAlgebra
+  letI : @IsScalarTower D E K aDE.toSMul aEK.toSMul aDK.toSMul :=
+    @IsScalarTower.of_algebraMap_eq D E K D.toCommSemiring E.toCommSemiring inferInstance
+      aDE aEK aDK (fun _ => rfl)
   have hinj : Function.Injective (algebraMap D E) := by
     intro x y hxy
     have h2 := congrArg Subtype.val hxy

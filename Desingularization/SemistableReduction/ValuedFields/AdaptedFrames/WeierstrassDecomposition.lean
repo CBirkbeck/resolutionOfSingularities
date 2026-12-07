@@ -20,7 +20,7 @@ lemma weierstrass_mem {M D : ℕ} (S : Subring P) (x : Fin M → P) (hx : ∀ a,
 lemma norm_weierstrass_le {M D : ℕ} (x : Fin M → P) (hx : ∀ a, ‖x a‖ ≤ 1) (J : Fin M → Fin D) :
     ‖weightSpace D x J‖ ≤ 1 := by
   rw [weightSpace, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun b _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun b _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx b)
 
 noncomputable def weightVector {M : ℕ} (D : ℕ) (x : Fin M → P) (j : Fin (D ^ M)) : P :=

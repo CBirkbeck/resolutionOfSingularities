@@ -51,7 +51,7 @@ private theorem jacobianSeriesField_relfinrank_insert {K : Type*} [Field K] {p :
     Polynomial.monic_X_pow_sub_C _ hp.out.ne_zero
   rw [IntermediateField.adjoin.finrank (jacobianSeriesField_isIntegral E hxp),
     ← minpoly.eq_of_irreducible_of_monic hirr hroot hmon]
-  exact Polynomial.natDegree_X_pow_sub_C
+  exact Polynomial.natDegree_X_pow_sub_C _
 
 private theorem jacobianSeriesField_closure_insert {K : Type*} [Field K] (E : Subfield K) {N : ℕ}
     (b : Fin N → K) (T : Finset (Fin N)) (j : Fin N) :

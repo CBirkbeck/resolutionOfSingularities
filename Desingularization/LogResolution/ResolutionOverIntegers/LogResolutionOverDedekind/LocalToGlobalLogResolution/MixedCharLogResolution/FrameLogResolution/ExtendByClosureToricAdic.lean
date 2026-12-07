@@ -50,7 +50,7 @@ theorem isMonomialIdealAt_extendByClosure_of_toricAdicChart (hB : ChartAxioms k)
     (hcos : IsCosupportedIn V' J π)
     (hicl : ∀ R' ∈ V', idealIntegralClosure R' (J R') = J R') :
     IsMonomialIdealAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) (extendByClosure V' J) R := by
-  obtain ⟨S0, hS0⟩ := T.toric.1
+  obtain ⟨S0, hS0, -⟩ := T.toric.1.exists_minimal_closure_eq
   have hsat := T.toric.2.1
   obtain ⟨g0, hg0⟩ : ∃ (m : ℕ) (g : Fin m → Fin r → ℤ), AddSubmonoid.closure (Set.range g) = Q := by
     refine ⟨S0.card, fun i => (S0.equivFin.symm i : Fin r → ℤ), ?_⟩

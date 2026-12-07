@@ -22,7 +22,7 @@ lemma subst_X (a : Fin m) : comparisonMap γ (X a) =
   rw [comparisonMap, aeval_X]
 
 lemma coeff_subst_X (a : Fin m) (n : ℕ) : (comparisonMap γ (X a)).coeff n = ∑ l, C ((γ a l).coeff n) * X l := by
-  rw [subst_X, Polynomial.finset_sum_coeff]
+  rw [subst_X, Polynomial.finsetSum_coeff]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [Polynomial.coeff_mul_C, Polynomial.coeff_map]
 
@@ -129,7 +129,7 @@ lemma coeff_shift (f : Polynomial B) (k l : ℕ) :
     simp only [shift, RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_monomial,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Polynomial.taylorAlgHom_apply]
     rw [Polynomial.taylor_monomial, Polynomial.coeff_C_mul, Polynomial.coeff_X_add_C_pow,
-      Polynomial.coeff_monomial, ← Polynomial.C_eq_natCast, Polynomial.coeff_C_mul]
+      Polynomial.coeff_monomial_apply, ← Polynomial.C_eq_natCast, Polynomial.coeff_C_mul]
     rw [Polynomial.coeff_mul_C, Polynomial.coeff_X_pow]
     by_cases h : n = l + k
     · subst h; simp [mul_comm]
@@ -160,7 +160,10 @@ theorem subst_iterate {γ : Matrix (Fin m) (Fin m) (Polynomial κ)} (hγ : OnePa
     · intro c
       simp [subst_C, shift]
     · intro a
-      ext k l : 2
+      apply Polynomial.ext
+      intro k
+      apply Polynomial.ext
+      intro l
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         Polynomial.coe_mapRingHom, Polynomial.coeff_map]
       rw [coeff_shift, subst_X_eq_add, subst_X_eq_add, map_sum, Polynomial.finsetSum_coeff, Finset.mul_sum]

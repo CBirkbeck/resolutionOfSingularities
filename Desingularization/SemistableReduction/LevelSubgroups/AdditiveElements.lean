@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.BoundedPowerSeries.CoordinateFunctions
 import Desingularization.SemistableReduction.ImmediateRadicialExtensions.ArcSettings
 open Module Submodule

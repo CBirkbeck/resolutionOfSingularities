@@ -276,7 +276,7 @@ theorem exists_eq_sum_mul_of_mem_adicCompletion_of_lt_one [IsAlgClosed Ω] (hc :
   obtain ⟨cf, hcf⟩ := (Ideal.mem_span_range_iff_exists_fun).1 (memI ⟨h, hh⟩ hlt)
   refine ⟨fun k => (cf k : Ω), fun k => (cf k).2, ?_⟩
   have := congrArg (fun a : A => (a : Ω)) hcf
-  simp only [AddSubmonoidClass.coe_finset_sum, Subring.coe_mul] at this
+  simp only [AddSubmonoidClass.coe_finsetSum, Subring.coe_mul] at this
   rw [← coords_eq_append, ← this]
   exact Finset.sum_congr rfl fun k _ => mul_comm _ _
 

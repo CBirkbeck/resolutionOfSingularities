@@ -30,6 +30,7 @@ theorem hasSum_groupLawCoeff_mul_pow {Ω : Type u} [NormedField Ω] [IsUltrametr
       rw [eq_single_zero_add_single_one d₁, eq_single_zero_add_single_one d₂, h.1, h.2]
   exact heq ▸ hasSum_sum_of_ne_finset_zero hzero
 
+set_option maxHeartbeats 600000 in
 theorem summable_geometric_triple {μ : ℝ≥0} (hμ : μ < 1) :
     Summable (fun x : ℕ × (ℕ × ℕ) => (μ : ℝ) ^ x.1 * ((μ : ℝ) ^ x.2.1 * (μ : ℝ) ^ x.2.2)) := by
   have hgeo : Summable (fun n : ℕ => ‖((μ : ℝ) ^ n)‖) := by

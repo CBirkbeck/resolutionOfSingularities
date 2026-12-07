@@ -97,11 +97,10 @@ theorem DoubleChartSide.uniformizer_dvd_algebraMap_of_not_isUnit (sd : DoubleCha
   exact ⟨y, Subtype.ext (by rw [mul_comm]; exact hy.symm)⟩
 
 theorem LogLiftChart.exists_surjective_map_chartQuotient_monomial (g : sc.S') : ∃ f : sc.A' →+* (ChartQuotient ({ sc.C' with g := g } : StrictLogChart p n sc.S') ⧸
-      Ideal.span {Ideal.Quotient.mk (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) sc.C'.monomial}),
+      Ideal.span {(Ideal.Quotient.mk (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) sc.C'.monomial)}),
     Function.Surjective f ∧ f (Subalgebra.inclusion sc.le sd.π) = 0 ∧ ∀ (a : sc.A') (s : sc.S'),
       Ideal.Quotient.mk _ s = sc.familyProperties.ι a → f a = Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s) := by
-  let ψ := (Ideal.Quotient.mk (Ideal.span {Ideal.Quotient.mk
-    (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) sc.C'.monomial})).comp (Ideal.Quotient.mk _)
+  let ψ := (Ideal.Quotient.mk (Ideal.span {(Ideal.Quotient.mk (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) sc.C'.monomial)})).comp (Ideal.Quotient.mk _)
   have hx : ψ sc.C'.monomial = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
   have hp : ψ ((p : sc.S') - sc.C'.monomial * g) = 0 := by
     have : Ideal.Quotient.mk (Ideal.span {({ sc.C' with g := g } : StrictLogChart p n sc.S').definingEquation p}) ((p : sc.S') - sc.C'.monomial * g) = 0 :=

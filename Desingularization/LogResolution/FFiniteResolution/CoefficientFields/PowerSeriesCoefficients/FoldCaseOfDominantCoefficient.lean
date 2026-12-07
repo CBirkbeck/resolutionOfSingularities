@@ -126,7 +126,7 @@ theorem exists_weierstrassExpansion_of_dominantCoeff [IsAlgClosed Ω] (hc : Thic
   have hq : p ^ j1 ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
   let GA : Polynomial A := X ^ p ^ j1 - C ⟨a1, ha1A⟩
   have hGm : GA.Monic := monic_X_pow_sub_C _ hq
-  have hGd : GA.natDegree = p ^ j1 := natDegree_X_pow_sub_C
+  have hGd : GA.natDegree = p ^ j1 := natDegree_X_pow_sub_C _
   obtain ⟨K, PkA, hd, hz, hKm, hsum⟩ :=
     AdicExpansion.exists_adicExpansion_of_monic GA hGm (by rw [hGd]; exact Nat.one_le_iff_ne_zero.2 hq) _ PiA rfl hPim
   refine ⟨uu, K, fun k => (PkA k).map A.subtype, huA, hu0, hu1, huT, ?_, ?_, ?_, hKm.map _, ?_⟩

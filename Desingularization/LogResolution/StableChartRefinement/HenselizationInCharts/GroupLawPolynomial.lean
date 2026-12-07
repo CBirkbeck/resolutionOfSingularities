@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.SpecializationGaussPoint
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.Specialization
 open IntermediateField MvPolynomial
@@ -57,7 +58,7 @@ theorem coeffNormLeOne_mul {p q : MvPolynomial (Fin 2) Ω} (hp : CoeffNormLeOne 
     _ = 1 := one_mul 1
 
 theorem coeffNormLeOne_add {p q : MvPolynomial (Fin 2) Ω} (hp : CoeffNormLeOne p) (hq : CoeffNormLeOne q) : CoeffNormLeOne (p + q) := fun d => by
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le (hp d) (hq d))
 
 theorem coeffNormLeOne_X (i : Fin 2) : CoeffNormLeOne (X i : MvPolynomial (Fin 2) Ω) := fun d => by

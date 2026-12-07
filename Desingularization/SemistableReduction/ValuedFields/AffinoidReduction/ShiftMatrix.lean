@@ -94,7 +94,7 @@ lemma representative_unique {ρ : ℝ} (hρ : 0 < ρ) (hsmall : ∀ ε : ℝ, 0 
 lemma norm_shiftMatrix_le (e : σ → H) (he : ∀ m, ‖e m‖ ≤ 1) (J I : σ → Fin p) : ‖shiftedModule p e J I‖ ≤ 1 := by
   unfold shiftedModule
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
   exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one H _) (pow_nonneg (norm_nonneg _) _)
     (pow_le_one₀ (norm_nonneg _) (he m))

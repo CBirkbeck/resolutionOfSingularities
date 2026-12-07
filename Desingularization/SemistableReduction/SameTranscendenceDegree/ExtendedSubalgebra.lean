@@ -11,7 +11,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Val
 variable {l : IntermediateField k Ω} {S : MonomialChart w l} {θ : Ω} {G : (MvPolynomial S.CoordinateIndex k)[X]} {i : S.CoordinateIndex}
   {w₀ θ₀ U' : Ω}
 
-def extendedSubalgebra (S : MonomialChart w l) (i : S.CoordinateIndex) (θ w₀ θ₀ U' : Ω) : Subalgebra k Ω :=
+noncomputable def extendedSubalgebra (S : MonomialChart w l) (i : S.CoordinateIndex) (θ w₀ θ₀ U' : Ω) : Subalgebra k Ω :=
   localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (insert θ₀ (insert U' (Set.range (updateCoord S i w₀))))))
 
 theorem root_mem_extendedSubalgebra : θ ∈ extendedSubalgebra S i θ w₀ θ₀ U' :=

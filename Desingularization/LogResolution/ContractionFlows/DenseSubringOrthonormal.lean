@@ -110,7 +110,7 @@ theorem isOrthonormalPBasis_of_dense_subring (R : Subring Q) (F : Subfield Q) [C
     refine ⟨b, fun I => hFc.mem_of_tendsto (hb I) (Filter.Eventually.of_forall fun k => hDF _ (haD k I)), ?_⟩
     have ht : Filter.Tendsto (fun k => ∑ I, evalMonomialField W I * a k I ^ p) Filter.atTop
         (nhds (∑ I, evalMonomialField W I * b I ^ p)) :=
-      tendsto_finset_sum _ fun I _ => ((hb I).pow p).const_mul _
+      tendsto_finsetSum _ fun I _ => ((hb I).pow p).const_mul _
     have ht' : Filter.Tendsto d Filter.atTop (nhds (∑ I, evalMonomialField W I * b I ^ p)) := by
       refine ht.congr fun k => ?_; rw [had k]
     exact tendsto_nhds_unique hdx ht'

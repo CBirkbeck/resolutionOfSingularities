@@ -59,9 +59,10 @@ theorem rank_eq_finrank_foliation [CharZero k] (K : IntermediateField k E) (hK :
       rfl
     have h2 : ξ j = ∑ l, (((if j = l then 1 else 0 : A)) : E) • ξ l := by
       rw [Finset.sum_eq_single j]
-      · simp
-      · intro b _ hb; simp [Ne.symm hb]
-      · simp
+      · simp only [if_true, Subalgebra.coe_one, one_smul]
+      · intro b _ hb
+        simp only [if_neg (Ne.symm hb), Subalgebra.coe_zero, zero_smul]
+      · exact fun h => (h (Finset.mem_univ _)).elim
     have h3 := derivation_coeffs_eq_of_linearIndependent hξind (h1.symm.trans h2)
     intro l
     exact Subtype.ext (congrFun h3 l)
@@ -80,15 +81,16 @@ theorem rank_eq_finrank_foliation [CharZero k] (K : IntermediateField k E) (hK :
         exact Finset.sum_congr rfl fun j _ => by ring
       have e2 : θ a x = ∑ b, (((if a = b then 1 else 0 : A)) : E) * θ b x := by
         rw [Finset.sum_eq_single a]
-        · simp
-        · intro b _ hb; simp [Ne.symm hb]
-        · simp
+        · simp only [if_true, Subalgebra.coe_one, one_mul]
+        · intro b _ hb
+          simp only [if_neg (Ne.symm hb), Subalgebra.coe_zero, zero_mul]
+        · exact fun h => (h (Finset.mem_univ _)).elim
       simp only [Subalgebra.coe_sub, sub_mul, Finset.sum_sub_distrib]
       rw [← e1, ← e2, sub_self]
     have := hind _ key
     intro b
     have hb := congrFun this b
-    simpa [sub_eq_zero] using hb
+    exact sub_eq_zero.mp hb
   let α' : Matrix (Fin ρ) (Fin (Module.finrank K F)) A := Matrix.of α
   let β' : Matrix (Fin (Module.finrank K F)) (Fin ρ) A := Matrix.of β
   have h1 : α' * β' = 1 := by

@@ -22,10 +22,10 @@ theorem eq_mapDomain_inl_add_mapDomain_inr (d : σ₁ ⊕ σ₂ →₀ ℕ) : d 
     Finsupp.mapDomain Sum.inr (Finsupp.sumFinsuppEquivProdFinsupp d).2 := by
   ext x
   rcases x with a | b
-  · rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective, Finsupp.mapDomain_of_notMem_range,
+  · rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.mapDomain_of_notMem_range,
       Finsupp.fst_sumFinsuppEquivProdFinsupp, add_zero]
     rintro ⟨b, hb⟩; cases hb
-  · rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective, Finsupp.mapDomain_of_notMem_range,
+  · rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective, Finsupp.mapDomain_of_notMem_range,
       Finsupp.snd_sumFinsuppEquivProdFinsupp, zero_add]
     rintro ⟨a, ha⟩; cases ha
 

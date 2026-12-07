@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.LogChartDefs
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -266,7 +267,7 @@ theorem isTranscendenceBasis_residue_of_isResidueTranscendenceBasis {d : ℕ} (W
     obtain ⟨n, hn⟩ := hq0.2
     rw [coeff_map] at hn
     apply (toResidueConstants_ne_zero_iff R (q₀.coeff n)).2 (isUnitIn_algebraMap_of_valuation_eq_one R hn)
-    rw [← coeff_map, h0, coeff_zero]
+    rw [← coeff_map, h0, MvPolynomial.coeff_zero_apply]
   exact hind.isTranscendenceBasis_iff_isAlgebraic.2 halg
 
 theorem trdeg_residueField_eq {d : ℕ} (W : Fin d → K) (hR : IsResidueTranscendenceBasis R W) :
@@ -327,7 +328,7 @@ theorem exists_isResidueTranscendenceBasis_of_perfectField [Algebra.EssFiniteTyp
       by_contra hno
       have hz : map (toResidueConstants R) q₀ = 0 := by
         refine MvPolynomial.ext _ _ fun n => ?_
-        rw [coeff_map, coeff_zero]; by_contra h; exact hno ⟨n, h⟩
+        rw [coeff_map, MvPolynomial.coeff_zero_apply]; by_contra h; exact hno ⟨n, h⟩
       apply e1; rw [← aeval_map_toResidueConstants, ← pderiv_map, hz, map_zero, map_zero]
     obtain ⟨n, hn⟩ := hex
     rw [toResidueConstants_ne_zero_iff] at hn
@@ -346,7 +347,7 @@ theorem exists_isResidueTranscendenceBasis_of_perfectField [Algebra.EssFiniteTyp
     have h0 := algebraicIndependent_iff.1 hind _ h
     obtain ⟨n, hn⟩ := hp.2
     rw [coeff_map] at hn
-    have h1 : algebraMap vk.integer F (p₀.coeff n) = 0 := by rw [← coeff_map, h0, coeff_zero]
+    have h1 : algebraMap vk.integer F (p₀.coeff n) = 0 := by rw [← coeff_map, h0, MvPolynomial.coeff_zero_apply]
     have h2 : toResidueConstants R (p₀.coeff n) = 0 := by
       apply Subtype.ext
       show algebraMap vk.integer (ResidueField R) _ = 0

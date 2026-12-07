@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EquivariantBlowups.EquivariantVarietiesWithBoundary
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.SeparatingTranscendenceBasis
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.DimensionFormula.MonomialsOverResidueConstants
@@ -202,7 +203,7 @@ theorem isResidueTranscendenceBasis_of_algebraicIndependent_residue (F : Type u)
       by_contra hno
       have hz : map (CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.toResidueConstants R) q₀ = 0 := by
         refine MvPolynomial.ext _ _ fun n => ?_
-        rw [coeff_map, coeff_zero]; by_contra h; exact hno ⟨n, h⟩
+        rw [coeff_map, MvPolynomial.coeff_zero_apply]; by_contra h; exact hno ⟨n, h⟩
       apply e1; rw [← CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.aeval_map_toResidueConstants, ← pderiv_map, hz, map_zero, map_zero]
     obtain ⟨n, hn⟩ := hex
     rw [CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.toResidueConstants_ne_zero_iff] at hn
@@ -221,7 +222,7 @@ theorem isResidueTranscendenceBasis_of_algebraicIndependent_residue (F : Type u)
     have h0 := algebraicIndependent_iff.1 hind _ h
     obtain ⟨n, hn⟩ := hp.2
     rw [coeff_map] at hn
-    have h1 : algebraMap vk.integer F (p₀.coeff n) = 0 := by rw [← coeff_map, h0, coeff_zero]
+    have h1 : algebraMap vk.integer F (p₀.coeff n) = 0 := by rw [← coeff_map, h0, MvPolynomial.coeff_zero_apply]
     have h2 : CommutativeAlgebra.LogCharts.RegularityOfSemistableCharts.toResidueConstants R (p₀.coeff n) = 0 := by
       apply Subtype.ext
       show algebraMap vk.integer (ResidueField R) _ = 0
@@ -288,7 +289,7 @@ theorem adjoin_residue_generators_eq_top (F : Type u) [Field F]
       exact L.algebraMap_mem _
     | add x y hx hy ihx ihy =>
       have : (⟨x + y, hTA (add_mem hx hy)⟩ : R) = ⟨x, hTA hx⟩ + ⟨y, hTA hy⟩ := rfl
-      rw [this, map_add]; exact L.add_mem ihx ihy
+      rw [this, (residue R).map_add]; exact L.add_mem ihx ihy
     | mul x y hx hy ihx ihy =>
       have : (⟨x * y, hTA (mul_mem hx hy)⟩ : R) = ⟨x, hTA hx⟩ * ⟨y, hTA hy⟩ := rfl
       rw [this, map_mul]; exact L.mul_mem ihx ihy

@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     intro i
     have hm : algebraMap Γ(V, W.1) (V.presheaf.stalk z) (x i) ∈ maximalIdeal (V.presheaf.stalk z) :=
       hspan ▸ Ideal.subset_span ⟨i, rfl⟩
-    have hc := IsLocalization.AtPrime.comap_maximalIdeal (V.presheaf.stalk z) y0.asIdeal
+    have hc := IsLocalization.AtPrime.under_maximalIdeal (V.presheaf.stalk z) y0.asIdeal
     rw [← hc]
     exact hm
   set fW : Γ(V, W.1) := (V.presheaf.map (homOfLE hWU0).op).hom f with hfW

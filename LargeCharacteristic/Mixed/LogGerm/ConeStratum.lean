@@ -103,6 +103,7 @@ private theorem coneStratumMain_admissible [IsDomain (logConeBase x Y e N nY nE)
   have := C.familyMonomial_mem_ideal hwt
   rwa [hfam] at this
 
+set_option maxHeartbeats 1000000 in
 theorem logCone_restrict_inv_of_supp (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w N nY nE)
     [NeZero Ng] (hNg : Ng = N₀) (hg : g.Good (ringChar (ResidueField D)))
     [IsDomain (logConeBase x Y e N nY nE)]
@@ -174,15 +175,18 @@ theorem logCone_restrict_inv_of_supp (hS : IsLogConeSetting (e := e) g p₀ N₀
       F.map (coneStratumRestrict a α) := by
     rw [MonicSystem.map_map, hΦ₀, coneStratumSeriesEquiv_comp_logConeRestrict]
 
+  have hroots := coneStratum_roots_initial_subset (F := F) (φ := φ) (α := α)
+    hSd hw1 hF hφ htf hY hu he hsurj hα hF₀
   have hlow : ENNReal.ofReal (g.psi fun j => (w j : ℝ)) ≤
       (F.map (coneStratumRestrict a α)).inv g := by
     refine le_iInf₂ fun c C => le_iInf fun hC => ?_
     have hP : (F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)).Admissible c C :=
-      coneStratum_admissible_of_roots (fun i θ hθ => coneStratum_roots_initial_subset hSd hw1 hF
-        hφ htf hY hu he hsurj hα hF₀ i θ hθ) hC
+      coneStratum_admissible_of_roots
+        (P := F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY))
+        (Q := F.map (coneStratumRestrict a α)) hroots hC
     calc ENNReal.ofReal (g.psi fun j => (w j : ℝ))
-        = (F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)).inv g := by
-          rw [hinit, ← hinvF₀, hinvS]
+        = (F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)).inv g :=
+          hinvS.symm.trans (hinvF₀.trans hinit.symm)
       _ ≤ ENNReal.ofReal (g.psi C.w) := MonicSystem.inv_le _ g hP
   apply le_antisymm
   ·

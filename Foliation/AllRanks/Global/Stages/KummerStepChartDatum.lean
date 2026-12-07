@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Global.Stages.KummerStepUnramified
 
 noncomputable section
@@ -118,18 +119,18 @@ theorem chartDatum_basis_change_unit {M0 : Type v} [CommRing M0] {N0 : ℕ} (hr0
           intro h'; exact hk (Fin.cast_injective _ h'.symm)
       rw [e3] at e1
       have e4 := congrArg (fun m => αL (algebraMap M ci.chartRing m)) e1
-      simp only [_root_.map_sum, _root_.map_mul] at e4
+      simp only [RingHom.map_finsetSum, _root_.map_mul] at e4
       rw [← e4]
       split_ifs <;> simp
     · rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]; exact hg.map _
   · intro i f
     have hexp := chartDatum_D_algebraMap Dt hE D1 h hD (Fin.cast hr1.symm i) (σ0 f)
     show αL (D1.derivation (Fin.cast hr1.symm i) (algebraMap M ci.chartRing (σ0 f))) = _
-    rw [hexp, hsumk, _root_.map_sum]
+    rw [hexp, hsumk, RingHom.map_finsetSum]
     have hk : ∀ k : Fin N0, αL (algebraMap M ci.chartRing (Δ.derivation (kx k) (σ0 f))) =
         ∑ j, κ (g k j) * αL (algebraMap M ci.chartRing (σ0 (D0 j f))) := by
       intro k
-      rw [← hκ, hgeq k f, _root_.map_sum]
+      rw [← hκ, hgeq k f, RingHom.map_finsetSum]
       simp only [_root_.map_mul, hκ]
     simp only [_root_.map_mul, _root_.map_pow, hk, Finset.mul_sum]
     rw [Finset.sum_comm]

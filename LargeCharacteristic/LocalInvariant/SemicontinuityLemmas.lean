@@ -250,8 +250,8 @@ theorem comap_sub_sup_plusIdeal {D : Type*} [CommRing D] [IsLocalRing D] {σ : T
     have : Algebra.IsIntegral (MvPowerSeries σ (ResidueField D)) D := inferInstance
     obtain ⟨Q, -, hQ, hQc⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (S := D) C.plusIdeal ⊥
       (by
+        change Ideal.comap φ ⊥ ≤ _
         rw [← RingHom.ker_eq_comap_bot]
-        show RingHom.ker φ ≤ _
         rw [(RingHom.injective_iff_ker_eq_bot _).mp hφ.injective]
         exact bot_le)
     have hQc' : Q.comap φ = C.plusIdeal := hQc

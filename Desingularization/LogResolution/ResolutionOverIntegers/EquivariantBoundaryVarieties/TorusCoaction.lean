@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ExponentDegree
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization
@@ -88,7 +89,7 @@ theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ))
     refine ⟨monomial (degreeToExp (a + constDegree M)) ((c a : G.pc a) : K) + p, ?_, fun m => ?_, ?_⟩
     · rw [map_add, h1, Finset.sum_insert has, map_add, mul_add, algebraMap_monomial, expToDegree_degreeToExp ha, coaction_of, laurentMonomial_add]
       ring
-    · rw [coeff_add, h2, Finset.sum_insert has, DirectSum.add_apply, Submodule.coe_add, coeff_monomial,
+    · rw [MvPolynomial.coeff_add_apply, h2, Finset.sum_insert has, DirectSum.add_apply, Submodule.coe_add, coeff_monomial,
         of_apply_coe]
       congr 1
       by_cases h : a = expToDegree m - constDegree M

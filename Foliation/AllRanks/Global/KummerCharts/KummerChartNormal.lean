@@ -55,7 +55,15 @@ theorem isIntegral_trans_subalgebra {k E : Type*} [Field k] [Field E] [Algebra k
     refine ⟨p.map ι, hpm.map ι, ?_⟩
     rw [eval₂_map]
     exact hp
-  exact isIntegral_trans x hx'
+  let B := integralClosure A E
+  letI aAB : Algebra A B := B.algebra
+  letI aBE : Algebra B E := B.toAlgebra
+  letI aAE : Algebra A E := A.toAlgebra
+  letI : @IsScalarTower A B E aAB.toSMul aBE.toSMul aAE.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A B E A.toCommSemiring B.toCommSemiring inferInstance
+      aAB aBE aAE (fun _ => rfl)
+  letI : Algebra.IsIntegral A B := integralClosure.algebraIsIntegral
+  exact isIntegral_trans (R := A) (A := B) x hx'
 
 def fracSubfield {E : Type*} [Field E] (B : Subring E) : Subfield E where
   carrier := {x | ∃ a ∈ B, ∃ b ∈ B, b ≠ 0 ∧ x = a / b}

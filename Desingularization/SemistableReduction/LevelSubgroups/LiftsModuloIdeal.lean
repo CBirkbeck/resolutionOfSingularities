@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.ResidueAndPolynomialEvaluation
 import Desingularization.CompleteValuedFields.EvalTsum
 open scoped NNReal
@@ -96,7 +97,7 @@ theorem reduceIntegral_mem_iff (hI : DescribesIdeal K' x I) (G : MvPolynomial (F
       refine norm_evalIntegral_lt_one K' hI.1 _ fun d => ?_
       have h0 : reduceIntegral K' (G - Gi) = 0 := by rw [reduceIntegral_sub, hGi, sub_self]
       have := congrArg (MvPolynomial.coeff d) h0
-      rw [reduceIntegral, coeff_map, coeff_zero] at this
+      rw [reduceIntegral, coeff_map, MvPolynomial.coeff_zero_apply] at this
       exact (residue_valuationSubring_eq_zero_iff _).1 this
     have : evalIntegral K' x G = evalIntegral K' x Gi + evalIntegral K' x (G - Gi) := by rw [evalIntegral_sub]; ring
     rw [this]; exact norm_add_lt_one h1 h2

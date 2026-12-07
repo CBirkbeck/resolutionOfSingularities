@@ -16,7 +16,7 @@ def IsFace (L : DiscreteSubfieldOver g B) {r m : ℕ} (t : Fin m → Fin r → g
 def unitFace (L : FunctionFieldFormOver g B K) {r m : ℕ} (t : Fin m → Fin r → g.Ebˣ) (e : Fin r → L.FormFieldˣ) (S : Subalgebra L.valuation.integer L.FormField) :
     Set (L.E × (Fin r → ℤ)) := {q | q ∈ polytopeMonoidNonzero L.toDiscreteSubfieldOver t ∧ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsUnitIn S (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm e q)}
 
-def monomialIdeal (L : FunctionFieldFormOver g B K) {r : ℕ} (e : Fin r → L.FormFieldˣ) (𝔞 : Set (L.E × (Fin r → ℤ))) (S : Subalgebra L.valuation.integer L.FormField) : Set L.FormField :=
+noncomputable def monomialIdeal (L : FunctionFieldFormOver g B K) {r : ℕ} (e : Fin r → L.FormFieldˣ) (𝔞 : Set (L.E × (Fin r → ℤ))) (S : Subalgebra L.valuation.integer L.FormField) : Set L.FormField :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {x | ∃ q ∈ 𝔞, x = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm e q}
 end
 

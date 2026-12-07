@@ -98,8 +98,15 @@ theorem kummerCover_etale_offCentre : NormalizationEtaleOffZ K F X π := by
       · exact Subalgebra.mul_mem _ hy hz
     · intro hx
       have hint : IsIntegral (Statement.mapToExtension K R) x := hx.1
-      refine (KummerCharts.isIntegrallyClosed_subalgebra_iff (Algebra.adjoin (Statement.mapToExtension K R) (S : Set E))).1 hic x
-        hint.tower_top ?_
+      let A := Statement.mapToExtension K R
+      let T := Algebra.adjoin A (S : Set E)
+      letI aAT : Algebra A T := T.algebra
+      letI aTE : Algebra T E := T.toAlgebra
+      let aAE : Algebra A E := A.toAlgebra
+      letI : @IsScalarTower A T E aAT.toSMul aTE.toSMul aAE.toSMul :=
+        @IsScalarTower.of_algebraMap_eq A T E A.toCommSemiring T.toCommSemiring inferInstance
+          aAT aTE aAE (fun _ => rfl)
+      refine (KummerCharts.isIntegrallyClosed_subalgebra_iff T).1 hic x hint.tower_top ?_
       let B : Subring E := (Algebra.adjoin (Statement.mapToExtension K R) (S : Set E)).toSubring
       have hKB : ∀ z ∈ K, z ∈ KummerCharts.fracSubfield B := by
         intro z hz

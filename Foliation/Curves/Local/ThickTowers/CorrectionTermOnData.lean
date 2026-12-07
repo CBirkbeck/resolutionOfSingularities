@@ -149,19 +149,25 @@ variable (Ω) in
 def nuGtAddSubgroup (c : ℝ) : AddSubgroup Ω where
   carrier := {z | ‖z‖ < Real.exp (-c)}
   zero_mem' := by simp [Real.exp_pos]
-  add_mem' := fun ha hb => lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
+  add_mem' {a b} ha hb := by
+    change ‖a‖ < Real.exp (-c) at ha
+    change ‖b‖ < Real.exp (-c) at hb
+    change ‖a + b‖ < Real.exp (-c)
+    exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
   neg_mem' := fun {z} ha => by
     show ‖-z‖ < Real.exp (-c)
     rw [norm_neg]; exact ha
 
-theorem mem_nuGtAddSubgroup {c : ℝ} {z : Ω} : z ∈ nuGtAddSubgroup Ω c ↔ ((c : ℝ) : EReal) < addVal z := coe_lt_nu_iff_norm_lt.symm
+theorem mem_nuGtAddSubgroup {c : ℝ} {z : Ω} : z ∈ nuGtAddSubgroup Ω c ↔ ((c : ℝ) : EReal) < addVal z := by
+  change (‖z‖ < Real.exp (-c)) ↔ _
+  exact coe_lt_nu_iff_norm_lt.symm
 
 theorem mem_nuGtAddSubgroup_of_mem_monomialMulSet (hF : F.IsMonomialFrame) (hC : ChartFacts K F) {T : BlockTower Ω} (hT : T.IsBlockTower F)
     (R : TowerChart F T) (hR : R.IsTowerChart) {N c : ℝ} (hN : N ∈ divisibleValueGroup K) (hcN : c < N) {z : Ω}
     (hz : z ∈ monomialMulSet F.valuePow (R.stageRing T.numBlocks).toSubring N) : z ∈ nuGtAddSubgroup Ω c := by
   obtain ⟨r, hr, rfl⟩ := hz
   have hr1 : ‖r‖ ≤ 1 := (mem_L_and_norm_le_one_of_mem_chart_R hC.truncations_regularLocal hT R hR le_rfl hr).2
-  show ‖F.valuePow N * r‖ < Real.exp (-c)
+  change ‖F.valuePow N * r‖ < Real.exp (-c)
   rw [norm_mul, norm_xpow hF hN]
   calc Real.exp (-N) * ‖r‖ ≤ Real.exp (-N) * 1 := mul_le_mul_of_nonneg_left hr1 (Real.exp_pos _).le
     _ = Real.exp (-N) := mul_one _
@@ -169,7 +175,7 @@ theorem mem_nuGtAddSubgroup_of_mem_monomialMulSet (hF : F.IsMonomialFrame) (hC :
 
 theorem xpow_mul_mem_nuGtAddSubgroup (hF : F.IsMonomialFrame) {e c : ℝ} (he : e ∈ divisibleValueGroup K) (hce : c ≤ e) {u : Ω}
     (hu : ‖u‖ < 1) : F.valuePow e * u ∈ nuGtAddSubgroup Ω c := by
-  show ‖F.valuePow e * u‖ < Real.exp (-c)
+  change ‖F.valuePow e * u‖ < Real.exp (-c)
   rw [norm_mul, norm_xpow hF he]
   calc Real.exp (-e) * ‖u‖ < Real.exp (-e) * 1 := mul_lt_mul_of_pos_left hu (Real.exp_pos _)
     _ = Real.exp (-e) := mul_one _
@@ -256,8 +262,9 @@ theorem lt_nu_chartBlockData_C (hStd : IsStandardFramedSetup K F) (hO : Differen
         sub_mem (add_mem (hexp h0) (hρ s)) (hρ t)
       have hm := xpow_mul_mem_nuGtAddSubgroup hF hexpG (hpat2 s t h h0) (norm_chart_u_lt_one hF R hR ⟨b, s⟩)
       rw [mul_assoc]
-      show ‖A.blockConst ⟨b, s⟩ * _‖ < _
+      change ‖A.blockConst ⟨b, s⟩ * _‖ < _
       rw [norm_mul, hn1, one_mul]
+      change ‖_‖ < Real.exp (-A.φ') at hm
       exact hm
 
 theorem lt_nu_mul_chart_u (hF : F.IsMonomialFrame) {T : BlockTower Ω} (R : TowerChart F T) (hR : R.IsTowerChart) (p : T.Index)
@@ -265,7 +272,7 @@ theorem lt_nu_mul_chart_u (hF : F.IsMonomialFrame) {T : BlockTower Ω} (R : Towe
   apply mem_nuGtAddSubgroup.mp
   rcases hκ with h | ⟨h1, h2⟩
   · rw [h, zero_mul]; exact zero_mem _
-  · show ‖κ * R.normalizedCoord p‖ < Real.exp (-φ')
+  · change ‖κ * R.normalizedCoord p‖ < Real.exp (-φ')
     rw [h1, neg_zero, Real.exp_zero, norm_mul]
     calc ‖κ‖ * ‖R.normalizedCoord p‖ ≤ 1 * ‖R.normalizedCoord p‖ := mul_le_mul_of_nonneg_right h2 (norm_nonneg _)
       _ = ‖R.normalizedCoord p‖ := one_mul _

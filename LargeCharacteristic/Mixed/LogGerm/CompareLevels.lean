@@ -878,7 +878,7 @@ theorem compareLevels_class_mem {w : Fin a → ℚ} (hN : 0 < N) (hw : ∀ j, w 
     rintro y₁ y₂ ⟨b₁, hb₁, h₁⟩ ⟨b₂, hb₂, h₂⟩
     refine ⟨b₁ + b₂, ?_, ?_⟩
     · rw [Subalgebra.coe_add, hb₁, hb₂, AddMonoidAlgebra.single_add]
-    · rw [map_add, map_add]; exact Ideal.add_mem _ h₁ h₂
+    · rw [RingHom.map_add, RingHom.map_add]; exact Ideal.add_mem _ h₁ h₂
   have hsmul : ∀ (d y₁ : D), (∃ b' : logVertexAlgebra x Y e N nY nE,
       (b' : Laurent D 1) = AddMonoidAlgebra.single (fun _ => -(k : ℤ)) y₁ ∧
         logGrRedMk x Y e N nY nE (Ideal.Quotient.mk _ b') ∈ logGrRedLevelIdeal x Y e N nY nE w c) →
@@ -1180,7 +1180,12 @@ theorem compareLevels_key {D : Type u} [CommRing D] [IsLocalRing D] {s : ℕ} {e
       (logGrRedMk x Y e M nY nE (Ideal.Quotient.mk _ (bz - by'))) ∈
       (logGrRedLevelIdeal x Y e M nY nE w c).map
         (algebraMap (logGrRed x Y e M nY nE) (coneCompletion (logGrRedGrading x Y e M nY nE))) := by
-    rw [map_sub, map_sub, map_sub]; exact sub_mem h2' h4
+    let χ : logVertexAlgebra x Y e M nY nE →+* coneCompletion (logGrRedGrading x Y e M nY nE) :=
+      (algebraMap (logGrRed x Y e M nY nE) _).comp
+        ((logGrRedMk x Y e M nY nE).comp (Ideal.Quotient.mk _))
+    change χ (bz - by') ∈ _
+    rw [χ.map_sub]
+    exact sub_mem h2' h4
 
   have hJhom : (logGrRedLevelIdeal x Y e M nY nE w c).IsHomogeneous (logGrRedGrading x Y e M nY nE) := by
     refine Ideal.IsHomogeneous.sup (Ideal.homogeneous_span _ _ ?_) (Ideal.homogeneous_span _ _ ?_)

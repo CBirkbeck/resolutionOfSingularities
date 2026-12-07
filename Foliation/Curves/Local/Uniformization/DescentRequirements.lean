@@ -115,7 +115,7 @@ noncomputable def descentRequirements (F : MonomialFrame K) (T : BlockTower Ω) 
     (gam : (T.Index → Ω × ℝ) → ℝ) (ast : Ω) (Φ : Finset Ω) : ChartRequirements T :=
   ((centreDiffRequirements F T).union (generatorRequirements T G)).union ((latticeAndMonomialRequirements F T gam ast).union (descentUnitRequirements F T Φ))
 
-def coordValueSubgroup (F : MonomialFrame K) : AddSubgroup ℝ := AddSubgroup.closure (Set.range fun i => addValReal (F.valueCoord i))
+noncomputable def coordValueSubgroup (F : MonomialFrame K) : AddSubgroup ℝ := AddSubgroup.closure (Set.range fun i => addValReal (F.valueCoord i))
 
 noncomputable def coordLatticeIndex {F : MonomialFrame K} (c : TowerChart F T) : ℕ := (coordValueSubgroup F).relIndex c.lattice
 
@@ -615,7 +615,7 @@ theorem coordLatticeIndex_pos (hstd : IsStandardFramedSetup K F) {c : TowerChart
   have hfg : AddGroup.FG c.lattice := by
     rw [AddGroup.fg_iff_addSubgroup_fg]
     classical
-    exact ⟨Finset.univ.image c.exponent, by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; rfl⟩
+    exact (AddSubgroup.fg_iff _).2 ⟨Set.range c.exponent, rfl, Set.finite_range _⟩
   have htor : IsAddTorsion (c.lattice ⧸ (coordValueSubgroup F).addSubgroupOf c.lattice) := by
     intro q
     induction q using QuotientAddGroup.induction_on with

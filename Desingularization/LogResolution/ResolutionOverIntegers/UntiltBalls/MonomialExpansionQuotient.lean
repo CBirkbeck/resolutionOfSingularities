@@ -42,7 +42,8 @@ theorem nonZeroDivisorCondition_mk_span_singleton :
   have hp := isPrime_span_image_of_isRegularLocalRing _ hf hli inferInstance (insert 0 (Fin.succ '' (S' : Set (Fin k))))
   rcases hp.mem_or_mem hg with h | h
   · exfalso
-    refine notMem_span_image_of_notMem _ hf hli (i := i.succ) ?_ (by simpa using h)
+    refine notMem_span_image_of_notMem _ hf hli (S := insert 0 (Fin.succ '' (S' : Set (Fin k))))
+      (i := i.succ) ?_ (by simpa using h)
     simp [Fin.succ_ne_zero, hiS]
   · exact h
 

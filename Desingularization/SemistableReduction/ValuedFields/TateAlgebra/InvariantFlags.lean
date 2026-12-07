@@ -89,8 +89,10 @@ lemma span_flag {κ : Type u} [Field κ] {N : ℕ} {A : Type u} [CommRing A] [Al
     have h1 : φ (a j) = (φ (a j) - a j) + a j := by abel
     rw [h1]
     refine Submodule.add_mem _ ?_ (Submodule.subset_span ⟨j, hj, rfl⟩)
-    refine Submodule.span_mono (Set.image_mono fun j' (hj' : j' < j) => ?_) (hφ j)
-    exact lt_trans hj' hj
+    have hlt : {j' : Fin N | j' < j} ⊆ {j' | j' < s} := by
+      intro j' hj'
+      exact lt_trans (show j' < j from hj') (show j < s from hj)
+    exact Submodule.span_mono (Set.image_mono hlt) (hφ j)
   exact this hy
 
 include hr in

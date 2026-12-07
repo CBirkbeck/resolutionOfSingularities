@@ -21,7 +21,7 @@ theorem exists_monomial_characterizing_generization (hB : SubalgebraSpectrumProp
   obtain ⟨C⟩ := h.2.2.2.2 R hR
   have hMQ' := fun a (ha : a ∈ C.Q) => hMonoidMonomialsAreMonomial K (Desingularization.LogRegularModels.pullback X π₀) R hpt hπR C a ha
   have hmemR : ∀ a ∈ C.Q, LogCharts.laurentMonomial C.e a ∈ R := fun a ha => (hMQ' a ha).1.1
-  obtain ⟨T, hT⟩ := C.fg
+  obtain ⟨T, hT, -⟩ := C.fg.exists_minimal_closure_eq
   have hTQ : ∀ t ∈ T, t ∈ C.Q := fun t ht => by
     rw [← hT]; exact AddSubmonoid.subset_closure (Finset.mem_coe.2 ht)
   set T' := T.filter (fun t => Desingularization.LogRegularModels.IsUnitIn R' (LogCharts.laurentMonomial C.e t)) with hT'

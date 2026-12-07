@@ -102,7 +102,7 @@ variable {k : Type u} [Field k] {n : ℕ} {O : Type*} [CommRing O] [IsLocalRing 
 
 noncomputable def pushDerivation (J : O →ₐ[k] MvPowerSeries (Option (Fin n)) k) (x : Fin n → O) (D : Derivation k O O) :
     Derivation k (MvPowerSeries (Option (Fin n)) k) (MvPowerSeries (Option (Fin n)) k) :=
-  ∑ i, J (D (x i)) • MvPowerSeries.pderiv k (some i)
+  ∑ i, J (D (x i)) • MvPowerSeries.pderiv (R := k) (some i)
 
 theorem pushDerivation_X_none (J : O →ₐ[k] MvPowerSeries (Option (Fin n)) k) (x : Fin n → O) (D : Derivation k O O) :
     pushDerivation J x D (X none) = 0 := by

@@ -104,7 +104,7 @@ instance lamIdeal_isAdicComplete : IsAdicComplete S.lamIdeal S.Oint := by
     exact this
 
 theorem lamIdeal_le_jacobson : S.lamIdeal ≤ Ideal.jacobson ⊥ :=
-  HenselianRing.jac
+  by simpa only [Ideal.jacobson_bot] using (HenselianRing.jac (I := S.lamIdeal))
 
 theorem lamIdeal_eq_map :
     S.lamIdeal = Ideal.map (algebraMap (PowerSeries S.k) S.Oint)
@@ -247,7 +247,7 @@ theorem Oint_not_isField : ¬ IsField S.Oint := by
   exact (IsLocalRing.mem_maximalIdeal _).1 S.lam_mem_maximalIdeal hu
 
 instance Oint_isDiscreteValuationRing : IsDiscreteValuationRing S.Oint :=
-  ((IsDiscreteValuationRing.TFAE (R := S.Oint) S.Oint_not_isField).out 0 2).2
+  ((IsDiscreteValuationRing.TFAE (R := S.Oint) S.Oint_not_isField).out 1 3).2
     S.Oint_isDedekindDomain
 
 def xiO (i : Fin n) : S.Oint :=

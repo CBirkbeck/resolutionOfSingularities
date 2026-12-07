@@ -40,7 +40,9 @@ theorem mapSubalgebra_mem_normalizedBlowup (hB : SpecLocalizationProperties vk) 
   convert hsp using 2
   rw [mapSubalgebra_normalization κ hB, mapSubalgebra_adjoin, Set.image_union, Set.image_image, ← coe_mapSubalgebra, mapIdeal_apply_mapSubalgebra, Set.image_image]
   congr 3
-  funext f; simp [map_div₀]
+  have hmap : (fun x : K => κ x / κ j) = (fun x => κ (x / j)) :=
+    funext fun _ => (map_div₀ κ _ _).symm
+  rw [hmap]
 
 theorem image_span (R : Subalgebra vk.integer K) (S : Set K) :
     (κ : K → K') '' span R S = span (mapSubalgebra κ R) ((κ : K → K') '' S) := by

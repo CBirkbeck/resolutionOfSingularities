@@ -111,7 +111,7 @@ theorem norm_sum_le_one {ι : Type*} (t : Finset ι) (f : ι → Ω) (h : ∀ i 
 
 theorem norm_prod_le_one {ι : Type*} (t : Finset ι) (f : ι → Ω) (h : ∀ i ∈ t, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ t, f i‖ ≤ 1 := by
-  rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) h
+  rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h
 
 theorem residue_sum {ι : Type*} (t : Finset ι) (f : ι → Ω) (h : ∀ i ∈ t, ‖f i‖ ≤ 1) :
     residue (∑ i ∈ t, f i) = ∑ i ∈ t, residue (f i) := by

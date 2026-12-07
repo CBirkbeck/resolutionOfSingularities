@@ -249,9 +249,9 @@ theorem exists_scaleData (heta : 0 < P.eta) : Nonempty P.ScaleData := by
     ext t
     constructor
     · rintro ⟨l, hl, rfl⟩
-      exact ⟨⟨l, hl⟩, by simp only [U, P.scale_om1_low hl]⟩
+      exact ⟨⟨l, hl⟩, (P.scale_om1_low (Xs := 0) hl).trans (P.scale_om1_low (Xs := Xs) hl).symm⟩
     · rintro ⟨⟨l, hl⟩, rfl⟩
-      exact ⟨l, hl, by simp only [U, P.scale_om1_low hl]⟩
+      exact ⟨l, hl, (P.scale_om1_low (Xs := Xs) hl).trans (P.scale_om1_low (Xs := 0) hl).symm⟩
   have hX0 : 0 ≤ Xs := le_trans (by positivity) hXs1
   have hXZ : Xs ≤ Z1 := hXs2.trans (div_le_self hZ1pos.le hM1)
   have hXM : Xs * P.constM ≤ Z1 := (le_div_iff₀ hMpos).1 hXs2

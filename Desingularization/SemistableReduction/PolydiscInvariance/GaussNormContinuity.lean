@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.CubeDecompositionDefs
 open scoped BigOperators
 open MvPowerSeries
@@ -62,7 +63,7 @@ section
 variable {ι : Type} {S : Subalgebra k K}
 
 theorem coeffsIn_add {P Q : MvPolynomial ι K} (hP : CoeffsIn S P) (hQ : CoeffsIn S Q) : CoeffsIn S (P + Q) :=
-  fun d => by rw [MvPolynomial.coeff_add]; exact S.add_mem (hP d) (hQ d)
+  fun d => by rw [MvPolynomial.coeff_add_apply]; exact S.add_mem (hP d) (hQ d)
 
 theorem coeffsIn_mul {P Q : MvPolynomial ι K} (hP : CoeffsIn S P) (hQ : CoeffsIn S Q) : CoeffsIn S (P * Q) := fun d => by
   classical

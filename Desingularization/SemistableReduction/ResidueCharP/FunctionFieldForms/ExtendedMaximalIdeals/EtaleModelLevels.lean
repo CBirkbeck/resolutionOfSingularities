@@ -104,7 +104,7 @@ theorem eventually_exists_etale_model {σ : Type} [Finite σ] (τ : K →ₐ[g.E
       rw [mem_coeffSubring_iff]; intro d
       show coeff d (φ (t' (MvPolynomial.C a)) : MvPowerSeries σ K) ∈ _
       rw [hC']; exact ((mem_range_levelInclusion_iff L A _).mp (hτio a d)).2
-    | add p q hp hq => rw [map_add, map_add]; exact add_mem hp hq
+    | add p q hp hq => rw [RingHom.map_add, RingHom.map_add]; exact add_mem hp hq
     | mul_X p j hp =>
       rw [map_mul, map_mul]
       refine mul_mem hp ?_

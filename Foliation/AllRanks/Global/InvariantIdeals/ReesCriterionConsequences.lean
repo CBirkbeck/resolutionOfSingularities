@@ -75,7 +75,7 @@ theorem isIdealSpanStable_integralClosureIdeal [Desingularization.PerfectBaseFie
     have : z ∈ spanIn C (Desingularization.LogRegularModels.integralClosureIdeal C I) := by
       change z ∈ Submodule.span C (integralClosureIdeal C I) at hz
       show z ∈ Submodule.span C (Desingularization.LogRegularModels.integralClosureIdeal C I)
-      exact Submodule.span_mono (fun y hy => hy.2) hz
+      exact Submodule.span_mono (by intro y hy; exact hy.2) hz
     rw [hIcl.span.1] at this
     exact this
   intro θ hθ z hz

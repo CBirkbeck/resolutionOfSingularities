@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.RegularQuotientToricModel
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.AssociatedGradedDomain
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.ExposedFaces
@@ -25,9 +26,9 @@ theorem isGradedInjectiveOn_univ_of_injective (χ : Multiplicative M →* O) (la
   set x : AddMonoidAlgebra (O ⧸ (LogRegularToricCharts.WeightFiltrationGraded.weightFiltration χ lam).F 1) M :=
     ∑ q ∈ c.support, AddMonoidAlgebra.single q (Ideal.Quotient.mk _ (c q)) with hx
   have key : LogRegularToricCharts.WeightFiltrationGraded.monoidAlgebraToAssociatedGraded χ lam x = LogRegularToricCharts.WeightFiltrationGraded.reesToAssociatedGraded χ lam (LogRegularToricCharts.WeightFiltrationGraded.reesMonomial χ lam s _ hF) := by
-    rw [hx, map_sum]
+    rw [hx, (LogRegularToricCharts.WeightFiltrationGraded.monoidAlgebraToAssociatedGraded χ lam).map_finsetSum]
     simp only [LogRegularToricCharts.WeightFiltrationGraded.monoidAlgebraToAssociatedGraded_single]
-    rw [← map_sum]
+    rw [← (LogRegularToricCharts.WeightFiltrationGraded.reesToAssociatedGraded χ lam).map_finsetSum]
     congr 1
     apply Subtype.ext
     simp only [LogRegularToricCharts.WeightFiltrationGraded.reesMonomial, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul,

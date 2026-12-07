@@ -45,7 +45,7 @@ theorem Hypotheses.radical_ideal_eq_of_radical_larger_eq (hB : CommutativeAlgebr
         refine mul_mem_span (pow_mem ?_ N) hN
         have := (isUnitIn_inv hmx).1; rwa [inv_div] at this
       have hI := hK.krad τ H.keep H.sub H.hrad
-      have := hK.ff τ H.move H.pt H.keep H.gen H.lev ⟨{x ^ N}, Set.finite_singleton _, rfl⟩ (fun f hf => hf.1)
+      have := hK.ff τ H.move H.pt H.keep H.gen H.lev ⟨{x ^ N}, Set.finite_singleton _, rfl⟩ (by intro f hf; exact hf.1)
         (span_subset_subalgebra_of_subset (Set.singleton_subset_iff.mpr (pow_mem hx.1 N))) span_radical (span_span_self _ _) hI
         (H.mapsCoeffsInto_span_singleton_of_mem_monomials hK (pow_mem_monomials H.sub hx N)) (by
           rw [span_span_of_le (H.le hB)]

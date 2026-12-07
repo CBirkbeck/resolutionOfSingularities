@@ -39,6 +39,7 @@ theorem isLocalHom_inclusion_of_isDominatedLocalSubring {S S' : Subalgebra k Ω}
 theorem mem_localizationAtContraction_of_mem_kap {c : TowerChart F T} {x : Ω} (hx : x ∈ c.residueField) : x ∈ localizationAtContraction (chartResiduePolyRing c) :=
   mem_localizationAtContraction_of_mem _ (Algebra.subset_adjoin (Or.inl (Or.inl hx)))
 
+set_option maxHeartbeats 850000 in
 theorem essentiallyEtale_localizationAtContraction_chartResiduePolyRing (hE29 : UnramifiedOverNormalIsEssentiallyEtale.{u}) (hstd : IsStandardFramedSetup K F) (hC7 : ChartRingsRegularHenselisation K F)
     (hT : T.IsBlockTower F) {c : TowerChart F T} (hc : c.IsTowerChart)
     [IsRegularLocalRing (chartLocalRing c)] [IsIntegrallyClosed (chartLocalRing c)] :
@@ -92,6 +93,15 @@ theorem essentiallyEtale_localizationAtContraction_chartResiduePolyRing (hE29 : 
     | mul x y hx hy ihx ihy => exact φ.range.mul_mem ihx ihy
 
   let B := φ.range
+  let R := chartLocalRing c
+  letI : CommRing B := B.toCommRing
+  letI : CommRing C := C.toCommRing
+  let aRB : Algebra R B := B.algebra
+  let aBC : Algebra B C := B.toAlgebra
+  let aRC : Algebra R C := inferInstance
+  letI : @IsScalarTower R B C aRB.toSMul aBC.toSMul aRC.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R B C R.toCommSemiring B.toCommSemiring C.toSemiring
+      aRB aBC aRC (fun _ => rfl)
   let M : Submonoid B :=
     { carrier := {b | ‖(((b : C) : Ω))‖ = 1}
       one_mem' := by simp

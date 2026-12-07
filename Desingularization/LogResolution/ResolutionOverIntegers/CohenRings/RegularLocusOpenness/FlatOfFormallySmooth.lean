@@ -79,7 +79,6 @@ theorem sum_tmul_eq_zero_of_sum_smul_eq_zero {A : Type u} {B : Type v} [CommRing
     refine Submodule.smul_induction_on hw (fun q hq z _ => ?_) fun x y hx hy => by rw [map_add]; exact add_mem hx hy
     have e : ψ.toLinearMap.rTensor _ (q • z) = ψ q • ψ.toLinearMap.rTensor _ z := by
       induction z with
-      | zero => simp
       | tmul x c => simp [smul_tmul']
       | add x y hx hy => simp only [smul_add, map_add, hx trivial, hy trivial]
     rw [e]

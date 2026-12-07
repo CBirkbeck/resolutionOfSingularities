@@ -24,7 +24,7 @@ theorem residueField_algebraic_of_localIndEtale (P St R : Subalgebra k E) (hPS :
   haveI := hlocSR
   haveI hlocPS : IsLocalHom (algebraMap P St) := ⟨fun a ha => by
     have : IsUnit (algebraMap P R a) := by
-      rw [IsScalarTower.algebraMap_apply P St R]; exact ha.map _
+      rw [IsScalarTower.algebraMap_apply P St R]; exact ha.map (algebraMap St R)
     exact IsLocalHom.map_nonunit a this⟩
 
   haveI hPR : Algebra.IsAlgebraic (ResidueField P) (ResidueField R) := by
@@ -36,9 +36,15 @@ theorem residueField_algebraic_of_localIndEtale (P St R : Subalgebra k E) (hPS :
     haveI : IsLocalRing (Rα i) := by
       obtain ⟨E', _, _, -, q, _, ⟨e⟩⟩ := hess
       exact IsLocalRing.of_surjective' e.toRingEquiv.toRingHom e.surjective
+    letI : CommRing (Rα i) := (Rα i).toCommRing
+    letI aPα : Algebra P (Rα i) := (Rα i).algebra
+    letI aαR : Algebra (Rα i) R := (Rα i).toAlgebra
+    letI : @IsScalarTower P (Rα i) R aPα.toSMul aαR.toSMul iPR.toSMul :=
+      @IsScalarTower.of_algebraMap_eq P (Rα i) R P.toCommSemiring
+        (Rα i).toCommSemiring R.toCommSemiring.toSemiring aPα aαR iPR (fun _ => rfl)
     haveI : IsLocalHom (algebraMap P (Rα i)) := ⟨fun a ha => by
       have : IsUnit (algebraMap P R a) := by
-        rw [IsScalarTower.algebraMap_apply P (Rα i) R]; exact ha.map _
+        rw [IsScalarTower.algebraMap_apply P (Rα i) R]; exact ha.map (Rα i).val
       exact IsLocalHom.map_nonunit a this⟩
     obtain ⟨-, -, halg⟩ := flatUnramifiedOfEssEtaleLocal P (Rα i) hess
     have h1 : IsAlgebraic (ResidueField P) (residue (Rα i) ⟨r, hri⟩) :=

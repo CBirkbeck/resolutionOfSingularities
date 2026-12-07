@@ -142,9 +142,14 @@ theorem formallySmooth_subfieldToSubalgebra (kk : Type u) [Field kk] (g : RankOn
     | add x y _ _ hx hy => exact S.add_mem hx hy
     | mul x y _ _ hx hy => exact S.mul_mem hx hy
   let φB : B →+* S := (B.val.toRingHom).codRestrict S fun b => hBS _ b.2
-  let _ : Algebra B S := φB.toAlgebra
-  let _ : Algebra L.E S := (subfieldToSubalgebra L S hE).toAlgebra
-  have : IsScalarTower L.E B S := IsScalarTower.of_algebraMap_eq fun e => Subtype.ext rfl
+  letI : CommRing S := S.toCommRing
+  letI : CommRing B := B.toCommRing
+  letI aBS : Algebra B S := φB.toAlgebra
+  letI aES : Algebra L.E S := (subfieldToSubalgebra L S hE).toAlgebra
+  let aEB : Algebra L.E B := B.algebra
+  letI : @IsScalarTower L.E B S aEB.toSMul aBS.toSMul aES.toSMul :=
+    @IsScalarTower.of_algebraMap_eq L.E B S inferInstance B.toCommSemiring S.toSemiring
+      aEB aBS aES (fun _ => Subtype.ext rfl)
   let M : Submonoid B := (IsUnit.submonoid S).comap φB
   have : IsLocalization M S :=
     { map_units := fun y => y.2

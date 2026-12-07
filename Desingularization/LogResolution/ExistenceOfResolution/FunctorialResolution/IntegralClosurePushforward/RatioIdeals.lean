@@ -15,10 +15,10 @@ variable {D : Type u} [CommRing D] [IsDomain D]
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.idealSpanInFractions (J : Ideal D) : Submodule D (FractionRing D) :=
   Submodule.span D (algebraMap D (FractionRing D) '' (J : Set D))
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioSpan (J : Ideal D) (y : FractionRing D) : Submodule D (FractionRing D) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioSpan (J : Ideal D) (y : FractionRing D) : Submodule D (FractionRing D) :=
   Submodule.span D ((fun j => algebraMap D (FractionRing D) j / y) '' (J : Set D))
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioPowers (J : Ideal D) (y : FractionRing D) : Submodule D (FractionRing D) := ⨆ i : ℕ, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioSpan J y ^ (i + 1)
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioPowers (J : Ideal D) (y : FractionRing D) : Submodule D (FractionRing D) := ⨆ i : ℕ, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioSpan J y ^ (i + 1)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.exists_mem_pow_of_mem_idealSpanInFractions_pow (J : Ideal D) : ∀ m : ℕ, ∀ z ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.idealSpanInFractions J ^ m, ∃ c ∈ J ^ m, algebraMap D (FractionRing D) c = z := by
   intro m
@@ -84,7 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   rw [Submodule.sup_mul, Submodule.mul_sup, Submodule.mul_sup, one_mul, one_mul, mul_one]
   exact sup_le le_rfl (sup_le le_sup_right ((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioPowers_mul_self_le J y).trans le_sup_right))
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra (J : Ideal D) (y : FractionRing D) : Subalgebra D (FractionRing D) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra (J : Ideal D) (y : FractionRing D) : Subalgebra D (FractionRing D) :=
   Algebra.adjoin D ((fun j => algebraMap D (FractionRing D) j / y) '' (J : Set D))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra_le_one_sup_ratioPowers (J : Ideal D) (y : FractionRing D) {z : FractionRing D} (hz : z ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra J y) :
@@ -95,7 +95,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
   | mul a b _ _ ha hb => exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.one_sup_ratioPowers_mul_self_le J y (Submodule.mul_mem_mul ha hb)
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioIdeal (J : Ideal D) (y : FractionRing D) : Ideal (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra J y) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioIdeal (J : Ideal D) (y : FractionRing D) : Ideal (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra J y) :=
   Ideal.span {z : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra J y | (z : FractionRing D) ∈ (fun j => algebraMap D (FractionRing D) j / y) '' (J : Set D)}
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.mem_ratioPowers_of_mem_ratioIdeal (J : Ideal D) (y : FractionRing D) {z : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioAlgebra J y} (hz : z ∈ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntegralClosurePushforward.ratioIdeal J y) :

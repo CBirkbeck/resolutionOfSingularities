@@ -39,7 +39,7 @@ lemma norm_hasseDeriv_le [IsUltrametricDist R] (f : series n R) (I J : Fin n →
     ‖coeff J (hasseDeriv I f)‖ ≤ ‖coeff (J + I) f‖ := by
   show ‖(∏ s, ((J s + I s).choose (I s) : R)) * coeff (J + I) f‖ ≤ _
   rw [norm_mul, norm_prod]
-  refine (mul_le_mul_of_nonneg_right (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  refine (mul_le_mul_of_nonneg_right (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun s _ => IsUltrametricDist.norm_natCast_le_one R _) (norm_nonneg _)).trans (by rw [one_mul])
 
 lemma hasBoundedCoeffs_hasseDeriv [IsUltrametricDist R] {f : series n R} (hf : IsBounded f) (I : Fin n →₀ ℕ) :

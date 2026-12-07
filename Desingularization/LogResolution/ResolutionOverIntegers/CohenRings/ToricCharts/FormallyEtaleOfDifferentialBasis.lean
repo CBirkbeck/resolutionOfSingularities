@@ -139,7 +139,7 @@ theorem exists_formallyEtale_isToricPolynomialCompatible_modPow [Fact p.Prime] (
       induction r using AddMonoidAlgebra.induction_linear with
       | zero => simp
       | add f g hf hg =>
-        rw [map_add, map_add, map_add, map_add, hf, hg, add_zero]
+        rw [MvPolynomial.C.map_add, φ.map_add, π.map_add, (D Rp Bp).map_add, hf, hg, add_zero]
       | single q a =>
         have e1 : (AddMonoidAlgebra.single q a : R) = AddMonoidAlgebra.single 0 a * AddMonoidAlgebra.single q 1 := by
           rw [AddMonoidAlgebra.single_mul_single, zero_add, mul_one]

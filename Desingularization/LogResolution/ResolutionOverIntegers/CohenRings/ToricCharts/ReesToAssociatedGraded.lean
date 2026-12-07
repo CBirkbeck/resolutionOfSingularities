@@ -18,7 +18,7 @@ theorem reesToAssociatedGraded_reesMonomial_congr {k k' : ℕ} {y y' : O} (hy : 
 theorem reesToAssociatedGraded_reesMonomial_sub {k : ℕ} {y y' : O} (hy : y ∈ (weightFiltration χ lam).F k) (hy' : y' ∈ (weightFiltration χ lam).F k) :
     reesToAssociatedGraded χ lam (reesMonomial χ lam k (y - y') (sub_mem hy hy')) =
       reesToAssociatedGraded χ lam (reesMonomial χ lam k y hy) - reesToAssociatedGraded χ lam (reesMonomial χ lam k y' hy') := by
-  rw [← map_sub]; congr 1; apply Subtype.ext; simp [reesMonomial, sub_mul]
+  rw [← (reesToAssociatedGraded χ lam).map_sub]; congr 1; apply Subtype.ext; simp [reesMonomial, sub_mul]
 
 theorem pow_mem_weightFiltration {k : ℕ} {y : O} (hy : y ∈ (weightFiltration χ lam).F k) (n : ℕ) : y ^ n ∈ (weightFiltration χ lam).F (n * k) := by
   induction n with
@@ -58,7 +58,7 @@ theorem exists_homogeneous_monoidAlgebraToAssociatedGraded_eq (N : ℕ) (x : O) 
     · rw [coeff_add] at hq
       rcases Finset.mem_union.1 (Finsupp.support_add hq) with h | h
       exacts [hA q h, hB q h]
-    · rw [map_add, hA', hB', ← map_add]; congr 1; apply Subtype.ext; simp [reesMonomial, add_mul]
+    · rw [RingHom.map_add, hA', hB', ← RingHom.map_add]; congr 1; apply Subtype.ext; simp [reesMonomial, add_mul]
   · rintro c x hx ⟨A, hA, hA'⟩
     refine ⟨single 0 (Ideal.Quotient.mk _ c) * A, fun q hq => ?_, ?_⟩
     · obtain ⟨q', hq', rfl⟩ := Finset.mem_image.1 (support_coeff_single_mul_subset A _ 0 hq)
@@ -86,7 +86,7 @@ theorem exists_reesToAssociatedGraded_eq_sum_single (k : ℕ) (f : Q → O ⧸ (
       rw [hq] at this
       exact Ideal.mul_mem_right _ _ this
     refine ⟨χ (Multiplicative.ofAdd q) * c0 + c, add_mem hmem hc, ?_⟩
-    rw [Finset.sum_insert hqs, map_add, hc', ← hc0, monoidAlgebraToAssociatedGraded_single, ← map_add]
+    rw [Finset.sum_insert hqs, RingHom.map_add, hc', ← hc0, monoidAlgebraToAssociatedGraded_single, ← RingHom.map_add]
     congr 1; apply Subtype.ext
     simp only [reesMonomial, hq, Subalgebra.coe_add, Subalgebra.coe_mul, Subalgebra.coe_algebraMap,
       LaurentPolynomial.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_add, map_mul]

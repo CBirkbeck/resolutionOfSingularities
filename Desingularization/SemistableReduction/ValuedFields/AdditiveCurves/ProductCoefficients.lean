@@ -44,7 +44,7 @@ theorem coeff_le_of_ge (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) (hs : ∀ i, δ
   calc (∏ i ∈ t, ‖s i‖) * δ ^ k = (∏ i ∈ t, ‖s i‖) * ∏ i ∈ tᶜ, δ := by
         rw [prod_const, hc]
     _ ≤ (∏ i ∈ t, ‖s i‖) * ∏ i ∈ tᶜ, ‖s i‖ :=
-        mul_le_mul_of_nonneg_left (prod_le_prod (fun _ _ => hδ.le) fun i _ => hs i)
+        mul_le_mul_of_nonneg_left (prod_le_prod₀ (fun _ _ => hδ.le) fun i _ => hs i)
           (prod_nonneg fun i _ => norm_nonneg _)
     _ = ∏ i, ‖s i‖ := prod_mul_prod_compl t _
 
@@ -66,7 +66,7 @@ theorem prod_lt_of_ne (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) {T₀ t : Finset
         prod_lt_pow hne' fun i hi => ⟨norm_nonneg _, by
           have := (mem_sdiff.1 hi).2; rw [hT] at this; exact not_le.1 this⟩
     _ = ∏ i ∈ T₀ \ t, δ := by rw [prod_const, hcard]
-    _ ≤ ∏ i ∈ T₀ \ t, ‖s i‖ := prod_le_prod (fun _ _ => hδ.le) fun i hi => (hT i).1 (mem_sdiff.1 hi).1
+    _ ≤ ∏ i ∈ T₀ \ t, ‖s i‖ := prod_le_prod₀ (fun _ _ => hδ.le) fun i hi => (hT i).1 (mem_sdiff.1 hi).1
 
 theorem exists_coeff_gt (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) (h : ∃ i, ‖s i‖ < δ) :
     ∃ k, 0 < k ∧ k ≤ Fintype.card ι ∧ ‖(∏ i, (X + Polynomial.C (s i))).coeff 0‖ <

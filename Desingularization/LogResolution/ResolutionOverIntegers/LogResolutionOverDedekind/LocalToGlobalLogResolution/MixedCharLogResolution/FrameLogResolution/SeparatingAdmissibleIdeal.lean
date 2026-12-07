@@ -117,9 +117,9 @@ theorem exists_separating_admissibleIdeal (p : Desingularization.LogResolution.E
       exists_separating_element_of_ne hV hWs hR2 hOWs hO'Ws hdO.2.1 hdO'.2.1 hne (h21.trans h1O) (h21.trans h1O')
     obtain ⟨e', he'R, he'O, he'O'⟩ :=
       exists_separating_element_of_ne hV hWs hR2 hO'Ws hOWs hdO'.2.1 hdO.2.1 (Ne.symm hne) (h21.trans h1O') (h21.trans h1O)
-    refine spanIn_union_ne_spanIn_singleton hLR1 hdO.2.1.1 hdO'.2.1.1 h1O h1O' (fun x hx => h21 hx.1)
-      (fun x hx => hx.2 O (Set.mem_singleton O) (h21.trans h1O)) (fun x hx => h21 hx.1)
-      (fun x hx => hx.2 O' (Set.mem_singleton O') (h21.trans h1O')) hg1' (e := e) (e' := e') ?_ heO ?_ he'O'
+    refine spanIn_union_ne_spanIn_singleton hLR1 hdO.2.1.1 hdO'.2.1.1 h1O h1O' (by intro x hx; exact h21 hx.1)
+      (by intro x hx; exact hx.2 O (Set.mem_singleton O) (h21.trans h1O)) (by intro x hx; exact h21 hx.1)
+      (by intro x hx; exact hx.2 O' (Set.mem_singleton O') (h21.trans h1O')) hg1' (e := e) (e' := e') ?_ heO ?_ he'O'
     · refine ⟨heR, fun O2 h2 _ => ?_⟩
       rw [Set.mem_singleton_iff] at h2; subst h2; exact heO'
     · refine ⟨he'R, fun O2 h2 _ => ?_⟩

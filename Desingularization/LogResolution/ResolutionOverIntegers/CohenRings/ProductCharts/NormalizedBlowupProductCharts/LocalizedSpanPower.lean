@@ -14,14 +14,14 @@ theorem exists_mem_ideal_span_of_mem_span {A : Subalgebra k K} {S : Set K} (hSA 
     ∃ h : y ∈ A, (⟨y, h⟩ : A) ∈ Ideal.span {a : A | (a : K) ∈ S} := by
   induction hy using Submodule.span_induction with
   | mem s hs => exact ⟨hSA hs, Ideal.subset_span hs⟩
-  | zero => exact ⟨zero_mem _, by convert (Ideal.span {a : A | (a : K) ∈ S}).zero_mem; rfl⟩
+  | zero => exact ⟨zero_mem _, by convert (Ideal.span {a : A | (a : K) ∈ S}).zero_mem⟩
   | add x y _ _ a b =>
     obtain ⟨h1, m1⟩ := a
     obtain ⟨h2, m2⟩ := b
-    exact ⟨add_mem h1 h2, by convert Ideal.add_mem _ m1 m2; rfl⟩
+    exact ⟨add_mem h1 h2, by convert Ideal.add_mem _ m1 m2⟩
   | smul r x _ a =>
     obtain ⟨h1, m1⟩ := a
-    exact ⟨mul_mem r.2 h1, by convert Ideal.mul_mem_left _ r m1; rfl⟩
+    exact ⟨mul_mem r.2 h1, by convert Ideal.mul_mem_left _ r m1⟩
 
 theorem coe_mem_span_of_mem_ideal_span {A : Subalgebra k K} {S : Set K} {a : A}
     (ha : a ∈ Ideal.span {a : A | (a : K) ∈ S}) : (a : K) ∈ Submodule.span A S := by

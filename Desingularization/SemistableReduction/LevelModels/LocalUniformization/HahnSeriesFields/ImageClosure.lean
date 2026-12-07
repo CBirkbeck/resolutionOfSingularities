@@ -12,7 +12,7 @@ variable {h : (Fin N → κ) → κ → G} {u : MvPolynomial (Fin N) L}
 
 omit [IsAlgClosed κ] in
 variable (h) in
-def imageClosure {m : ℕ} (β : Fin m → Fin N → κ) : Subgroup G := Subgroup.closure (range (thetaProduct h β))
+noncomputable def imageClosure {m : ℕ} (β : Fin m → Fin N → κ) : Subgroup G := Subgroup.closure (range (thetaProduct h β))
 
 omit [IsAlgClosed κ] in
 lemma imageClosure_eq_range {m : ℕ} {β : Fin m → Fin N → κ} (hadd : IsAdditive (thetaProduct h β)) :

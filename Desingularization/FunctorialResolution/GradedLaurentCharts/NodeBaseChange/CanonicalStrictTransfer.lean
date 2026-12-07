@@ -29,11 +29,11 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBa
     exact _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.coefficientMap_mem_baseChange hf
   obtain ⟨N, hN⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeChildren.AwayFromPi.exists_pow_mul_mem_span_of_strictTransformSet hf' _ _ hzI
   have h1 : z * (single μ (φ a)) ^ N ∈ Submodule.span (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.baseChangeChart φ B X) (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.CoefficientBaseChange.coefficientMap φ '' G) :=
-    Submodule.span_mono (fun w hw => hw.1) hN
+    Submodule.span_mono (by intro w hw; exact hw.1) hN
   have h2 := hsat z hzX N h1
   have h3 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_span_zeroPart_of_mem_span D (fun x hx s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mul_mem_strictTransformSet hx hs) (fun s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.directionProjection_mem_strictTransformSet hRX hX hR hGR hG D hs) h2
     ((_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.OddQuotient.mem_zeroPart_iff D _ _).1 hz0).2
-  exact Submodule.span_mono (Set.image_mono fun s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_contraction_strictTransform hs.1 hs.2) h3
+  exact Submodule.span_mono (Set.image_mono (by intro s hs; exact _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_contraction_strictTransform hs.1 hs.2)) h3
 
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.boundary_descent {X : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} (hX : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.IsGradedSubalgebra X) {φ : K →+* K'} {B : Set K'} {D : Fin r} {a : K}
     {μ : Fin r → ℤ} (hf : single μ a ∈ X) {z : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K' r} (hz : z ∈ _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.contraction D (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.baseChangeChart φ B X) {single μ (φ a)}) :
@@ -46,7 +46,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBa
     have := Submodule.smul_mem _ (⟨β, hβ⟩ : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.baseChangeChart φ B X) (Submodule.subset_span hm)
     rwa [Subalgebra.smul_def, smul_eq_mul] at this
   have h3 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_span_zeroPart_of_mem_span D (fun x hx s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mul_mem_multiples hx hs) (fun s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.directionProjection_mem_multiples hX D hs) h2 hz0
-  exact Submodule.span_mono (Set.image_mono fun s hs => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_contraction_of_mem_multiples hf hs.1 hs.2) h3
+  exact Submodule.span_mono (Set.image_mono (by intro s hs; exact _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.mem_contraction_of_mem_multiples hf hs.1 hs.2)) h3
 
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.image_coefficientMap_subset {X' : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} {φ : K →+* K'} {B : Set K'} {D : Fin r} {U V : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K' r)}
     {Q : K'} (hS : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOverlaps.TraceTransport.IsZeroPartInversion D (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.baseChangeChart φ B X') U V Q) (T : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r))
@@ -79,7 +79,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBa
   have h1 := hS.mem_idealOfSet_contraction_strictTransformSet hXV hf₁ hf₂ ha hff hGG hG2 hyU (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.coefficientMap_mem_contraction_strictTransform hf hy)
   refine _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.idealOfSet_le_of_mem (fun z hzU hz => ?_) h1
   have h2 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.strictTransform_descent hR'X' hX' hR' hG'R hG' hf' hsat hz
-  obtain ⟨_, h4⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.exists_mem_idealOfSet_of_mem_span hS.zeroPart_le (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.image_coefficientMap_subset hS _ fun s hs => hs.1) h2
+  obtain ⟨_, h4⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.exists_mem_idealOfSet_of_mem_span hS.zeroPart_le (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.image_coefficientMap_subset hS _ (by intro s hs; exact hs.1)) h2
   exact h4
 
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.boundary_transfer {X X' : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} (hX' : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.IsGradedSubalgebra X') {φ₁ φ₂ : K →+* K'} {B : Set K'}
@@ -95,7 +95,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBa
   have h1 := hS.mem_idealOfSet_contraction_singleton hXV hf₂ ha' hff hyU (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.coefficientMap_mem_contraction_single (B := B) hf hy)
   refine _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.idealOfSet_le_of_mem (fun z hzU hz => ?_) h1
   have h2 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.boundary_descent hX' hf' hz
-  obtain ⟨_, h4⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.exists_mem_idealOfSet_of_mem_span hS.zeroPart_le (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.image_coefficientMap_subset hS _ fun s hs => hs.1) h2
+  obtain ⟨_, h4⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.exists_mem_idealOfSet_of_mem_span hS.zeroPart_le (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.image_coefficientMap_subset hS _ (by intro s hs; exact hs.1)) h2
   exact h4
 
 end

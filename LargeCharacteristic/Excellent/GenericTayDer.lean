@@ -411,7 +411,7 @@ theorem genericTayDer_isRegularLocalRing [IsDomain D]
       obtain ⟨w2, h2⟩ := hG
       refine ⟨w1 + w2, ?_⟩
       convert Ideal.add_mem _ h1 h2 using 1
-      rw [map_add, map_add]
+      rw [RingHom.map_add, RingHom.map_add]
       ring
   have hmE : maximalIdeal E = (maximalIdeal BP).map Φ := by
     refine le_antisymm ?_ hle1

@@ -26,7 +26,14 @@ theorem exists_monic_simple_root_localRingHom_bijective (R₀ S : Type u) [CommR
     Algebra.IsUnramifiedAt.exists_primesOver_under_adjoin_eq_singleton_and_residueField_bijective (R := R₀) Q'
   let S'' := R₀[x]
   let Q'' := Q'.under S''
-  let := Localization.AtPrime.algebraOfLiesOver Q'' Q'
+  let f := Localization.localRingHom Q'' Q' S''.val rfl
+  letI : Algebra (Localization.AtPrime Q'') (Localization.AtPrime Q') := f.toAlgebra
+  haveI : IsScalarTower R₀ (Localization.AtPrime Q'') (Localization.AtPrime Q') := by
+    refine IsScalarTower.of_algebraMap_eq fun r => ?_
+    change algebraMap R₀ (Localization.AtPrime Q') r = f (algebraMap R₀ (Localization.AtPrime Q'') r)
+    rw [IsScalarTower.algebraMap_apply R₀ S'' (Localization.AtPrime Q''),
+      IsScalarTower.algebraMap_apply R₀ S (Localization.AtPrime Q')]
+    exact (Localization.localRingHom_to_map Q'' Q' S''.val rfl (algebraMap R₀ S'' r)).symm
   have : Module.Finite S'' S := .of_restrictScalars_finite R₀ _ _
   have : IsUnramifiedAt S'' Q' := .of_restrictScalars R₀ _
   have hφ : Function.Bijective (Localization.localRingHom Q'' Q' S''.val rfl) :=

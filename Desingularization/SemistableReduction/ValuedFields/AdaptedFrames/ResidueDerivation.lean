@@ -64,7 +64,7 @@ lemma evaluationMap_eval (γ : Matrix (Fin m) (Fin m) (Polynomial κ)) (ε : κ 
     · intro a
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, subst_X,
         Polynomial.coe_eval₂RingHom, coe_eval₂Hom, eval₂_X]
-      rw [Polynomial.eval₂_finset_sum]
+      rw [Polynomial.eval₂_finsetSum]
       refine Finset.sum_congr rfl fun l _ => ?_
       rw [Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_map, coe_eval₂Hom, eval₂_X]
       congr 2

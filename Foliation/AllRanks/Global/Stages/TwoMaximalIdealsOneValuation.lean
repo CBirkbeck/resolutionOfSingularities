@@ -20,7 +20,7 @@ theorem exists_valuationSubring_and_algEquiv_centred_at_two_maximal {R K N E : T
   classical
   haveI := isInvariant_integralClosure_galois (R := R) (K := K) (N := N)
   have hu : ∀ (P : Ideal (integralClosure R N)) [P.IsMaximal], P.under R = IsLocalRing.maximalIdeal R := fun P _ =>
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal P)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal P)
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq R (integralClosure R N) (N ≃ₐ[K] N) Mt' Mt
     ((hu Mt').trans (hu Mt).symm)
   obtain ⟨W, hW1, hW2⟩ := exists_valuationSubring_extension_centred_at_maximal (R := R) (K := K) (N := N) (E := E) V hVR hVm Mt

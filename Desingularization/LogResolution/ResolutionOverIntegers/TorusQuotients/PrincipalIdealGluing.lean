@@ -32,7 +32,8 @@ theorem isMonomialIdealAt_self_of_isPrincipalAt {J : IdealSheaf k K} {R : Subalg
       rw [hg] at hx
       exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.spanIn_subset_spanIn_of_subset (Set.singleton_subset_iff.2 (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.subset_spanIn R (J R ∩ boundaryMonoid J R) ⟨hgJ, hgM⟩)) hx
   · intro x hx
-    have : x ∈ spanIn R (J R) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.spanIn_subset_spanIn_of_subset (fun y hy => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.subset_spanIn R _ hy.1) hx
+    have : x ∈ spanIn R (J R) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.spanIn_subset_spanIn_of_subset (fun y (hy : y ∈ J R ∩ boundaryMonoid J R) =>
+      Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CoherentIdeal.subset_spanIn R _ hy.1) hx
     have e : spanIn R (J R) = J R := by rw [hg, spanIn_idem]
     rwa [e] at this
 

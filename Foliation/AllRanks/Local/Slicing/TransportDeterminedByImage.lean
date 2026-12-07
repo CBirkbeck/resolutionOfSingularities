@@ -97,19 +97,21 @@ theorem isLiftedChartFractionImage_of_fieldTransport_completion {n ρ : ℕ} (hQ
   set hh : R'E := ⟨h', hh'R⟩
   let D1 : R'E → Q.ExtendedFractionField := fun z => ιb (ι hh) * Th (ι z)
   let D2 : R'E → Q.ExtendedFractionField := fun z => ιb (ι ⟨Δ z, hΔR z z.2⟩)
+  have hιadd (x y : R'E) : ι (x + y) = ι x + ι y := ι.toRingHom.map_add x y
+  have hιmul (x y : R'E) : ι (x * y) = ι x * ι y := ι.toRingHom.map_mul x y
   have hιr : ∀ w, ι.toRingHom w = ι w := fun w => rfl
   have h1 : IsTwistedDerivation φ D1 := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
-    · simp only [D1, map_add, _root_.mul_add]
+    · simp only [D1, hιadd, Derivation.map_add, _root_.mul_add]
     · simp only [D1, map_mul, Derivation.leibniz, Algebra.smul_def, φ, RingHom.comp_apply, hιr, ← hιb]
       ring
   have h2 : IsTwistedDerivation φ D2 := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [D2]
-      rw [← map_add, ← map_add]
+      rw [← ιb.map_add, ← hιadd]
       congr 2
       apply Subtype.ext
-      simp only [Subalgebra.coe_add, map_add]
+      simp only [Subalgebra.coe_add, Derivation.map_add]
     · have e : (⟨Δ (x * y : R'E), hΔR _ (x * y).2⟩ : R'E) = x * ⟨Δ y, hΔR y y.2⟩ + y * ⟨Δ x, hΔR x x.2⟩ := by
         apply Subtype.ext
         simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
@@ -117,7 +119,7 @@ theorem isLiftedChartFractionImage_of_fieldTransport_completion {n ρ : ℕ} (hQ
         ring
       simp only [D2, φ, RingHom.comp_apply, hιr]
       rw [e]
-      simp only [map_add, map_mul]
+      simp only [ιb.map_add, ιb.map_mul, hιadd, hιmul]
 
   have hagR : ∀ z : R'E, (z : E) ∈ P.chart.R → D1 z = D2 z := by
     intro z hz

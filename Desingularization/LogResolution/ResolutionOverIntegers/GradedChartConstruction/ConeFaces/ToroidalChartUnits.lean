@@ -36,8 +36,8 @@ theorem exists_closure_range_eq_addNegBasisSubmonoid {r l : ℕ} (M0 : AddSubmon
       ext q; simp [eq_comm]
     rw [this]; exact (Set.toFinite U).image _
   have h2 : (AddSubmonoid.closure {q : (Fin r → ℤ) × (Fin l → ℤ) |
-      ∃ i ∈ U, q = (-(Pi.single i 1 : Fin r → ℤ), 0)}).FG := ⟨hfin.toFinset, by simp⟩
-  obtain ⟨S, hS⟩ := AddSubmonoid.FG.sup hM h2
+      ∃ i ∈ U, q = (-(Pi.single i 1 : Fin r → ℤ), 0)}).FG := (AddSubmonoid.fg_iff _).2 ⟨_, rfl, hfin⟩
+  obtain ⟨S, hS, -⟩ := (hM.sup h2).exists_minimal_closure_eq
   refine ⟨S.card, fun i => ((S.equivFin.symm i : S) : (Fin r → ℤ) × (Fin l → ℤ)), ?_⟩
   have : Set.range (fun i : Fin S.card => ((S.equivFin.symm i : S) : (Fin r → ℤ) × (Fin l → ℤ))) =
       (S : Set ((Fin r → ℤ) × (Fin l → ℤ))) := by

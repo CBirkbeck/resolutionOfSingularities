@@ -88,6 +88,6 @@ theorem count_nonneg {k : Type u} [Field k] [Desingularization.SemistableReducti
     _ = IsLocalRing.residue _ (∑ n ∈ Finset.range N, cO n * tO ^ n) := by
         rw [← hsumO, residuePolynomial_coe]
     _ = Fb.eval (IsLocalRing.residue _ tO) := by
-        simp [Fb, Polynomial.eval_finset_sum, map_sum, map_mul, map_pow]
+        simp [Fb, Polynomial.eval_finsetSum, map_sum, map_mul, map_pow]
 
 end Desingularization.SemistableReduction.RegularModels.AnalyticFrame

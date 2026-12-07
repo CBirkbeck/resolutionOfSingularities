@@ -5,7 +5,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 
-def adicIdeal {p n : ℕ} {S T : Type*} [CommRing S] [CommRing T] (C : StrictLogChart p n S) (ι : S →+* T) : Ideal T :=
+noncomputable def adicIdeal {p n : ℕ} {S T : Type*} [CommRing S] [CommRing T] (C : StrictLogChart p n S) (ι : S →+* T) : Ideal T :=
   Ideal.span {(p : T), ι C.monomial}
 
 structure IsCompletedLocalization {p n : ℕ} {S : Type*} [CommRing S] (C : StrictLogChart p n S) (h : S) (T : Type*) [CommRing T]
@@ -88,7 +88,7 @@ theorem map_mem_span_pair {a b : S} {s : S} (hs : s ∈ Ideal.span {a, b}) : ι 
 theorem mem_of_forall_mem_sup_adicIdeal_pow (hL : IsCompletedLocalization C h T ι) [IsNoetherianRing T] (J : Ideal T) (a : T)
     (ha : ∀ m : ℕ, a ∈ J ⊔ adicIdeal C ι ^ m) : a ∈ J := by
   haveI := hL.complete
-  have hjac := IsAdicComplete.le_jacobson_bot (adicIdeal C ι)
+  have hjac := IsAdicComplete.le_jacobson (adicIdeal C ι)
   have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := T ⧸ J) (adicIdeal C ι) hjac
   have hmem : (Ideal.Quotient.mk J a : T ⧸ J) ∈ (⨅ i : ℕ, adicIdeal C ι ^ i • ⊤ : Submodule T (T ⧸ J)) := by
     rw [Submodule.mem_iInf]

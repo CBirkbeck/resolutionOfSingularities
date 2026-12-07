@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.AnchorSeries
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.TotalDegreeTruncation
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.FrameChangeMatrix

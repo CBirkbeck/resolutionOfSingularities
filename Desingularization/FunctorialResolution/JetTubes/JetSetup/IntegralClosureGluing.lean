@@ -53,7 +53,7 @@ private def closureToSubalgebra {h : MvPolynomial (Fin S.L) k} (hh : S.baseEmbed
   map_one' := Subtype.ext (map_one _)
   map_mul' x y := Subtype.ext (map_mul _ x y)
   map_zero' := Subtype.ext (map_zero _)
-  map_add' x y := Subtype.ext (map_add _ x y)
+  map_add' x y := Subtype.ext ((blowupRingToField hh 𝔞 b hb).map_add x y)
   commutes' c := Subtype.ext (closureToFunctionField_algebraMap hh 𝔞 b hb c)
 
 private theorem closureToSubalgebra_val {h : MvPolynomial (Fin S.L) k} (hh : S.baseEmbedding h ≠ 0) (𝔞 : Ideal (S.DilatationPolynomialRing h)) (b : S.DilatationPolynomialRing h)

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.ClosedBallIdeal
 import Desingularization.HenselianFunctions.HenselianFunctionRingOps
 open MvPolynomial Filter Topology

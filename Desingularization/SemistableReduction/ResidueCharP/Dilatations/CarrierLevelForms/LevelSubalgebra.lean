@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ChartsDefinedOverForms
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.LinearlyDisjointSquare
 open scoped NNReal

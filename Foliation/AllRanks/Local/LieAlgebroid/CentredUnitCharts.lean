@@ -186,6 +186,9 @@ theorem hasCentredUnitCharts_of_hasUnitCharts {K : IntermediateField k Ω} {F : 
     change a' ∈ Curves.LocalToGlobal.StrictHenselianSetting.conjugates _ (a₀ p (c.dataPairs p)) at ha'
     change a' ≠ a₀ p (c.dataPairs p) at hne
     change addValReal (a₀ p (c.dataPairs p) - a') ≤ c.radius p
+    let Kp := fieldBelowBlock F T' p.1.val
+    letI : Algebra Kp Ω := Kp.toAlgebra
+    letI : Module.IsTorsionFree Kp Ω := DivisionSemiring.to_moduleIsTorsionFree
     have hroot : Polynomial.aeval a' (minpoly (fieldBelowBlock F T' p.1.val) (a₀ p (c.dataPairs p))) = 0 :=
       (Polynomial.mem_rootSet.1 ha').2
     have h := hcen a' hroot hne

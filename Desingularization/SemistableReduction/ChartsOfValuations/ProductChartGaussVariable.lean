@@ -16,7 +16,7 @@ theorem valuation_term_le_sum_of_isGaussVariable {K : IntermediateField k Ω} {a
   classical
   set G : Polynomial Ω := ∑ j ∈ Finset.range (N + 1), Polynomial.C (c j) * X ^ f j with hGdef
   have hcoef : ∀ m, G.coeff m = ∑ j ∈ Finset.range (N + 1), if m = f j then c j else 0 := by
-    intro m; simp [G, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow]
+    intro m; simp [G, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hcoef]; exact sum_mem fun j _ => by split_ifs; exacts [hc j, zero_mem _]
   have hfi : G.coeff (f i) = c i := by
@@ -28,7 +28,7 @@ theorem valuation_term_le_sum_of_isGaussVariable {K : IntermediateField k Ω} {a
       exact hji (hf j (by simp at hj; omega) i hi h.symm)
     · intro h; simp at h; omega
   have hev : G.eval a = ∑ j ∈ Finset.range (N + 1), c j * a ^ f j := by
-    simp [G, Polynomial.eval_finset_sum]
+    simp [G, Polynomial.eval_finsetSum]
   have := hG.2 G hK (f i)
   rwa [hfi, hev] at this
 

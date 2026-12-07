@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 noncomputable section
@@ -63,7 +64,7 @@ theorem limitLemmaTransfer_exists_ringHom {R : Type u} [CommRing R] [Algebra ℤ
     have := finite_of_finite_type_of_isJacobsonRing ℤ (R ⧸ J)
     exact Algebra.IsIntegral.of_finite ℤ (R ⧸ J)
   have hkmax : (RingHom.ker (algebraMap ℤ (R ⧸ J))).IsMaximal :=
-    Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (⊥ : Ideal (R ⧸ J))
+    Ideal.isMaximal_under_of_isIntegral_of_isMaximal (⊥ : Ideal (R ⧸ J))
   set p := ringChar (R ⧸ J) with hpdef
   haveI hcp : CharP (R ⧸ J) p := ringChar.charP _
   have hp0 : p ≠ 0 := by
@@ -188,9 +189,9 @@ theorem limitLemmaTransfer {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {
     simp only [smul_eq_mul]
   have hP' : MvPolynomial.map τ P = 0 := by
     ext m
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     apply hker
-    rw [RingHom.mem_ker, ← MvPolynomial.coeff_map, hP, MvPolynomial.coeff_zero]
+    rw [RingHom.mem_ker, ← MvPolynomial.coeff_map, hP, MvPolynomial.coeff_zero_apply]
   have h2 : MvPolynomial.eval₂Hom τ z P = 0 := by
     rw [MvPolynomial.coe_eval₂Hom, ← MvPolynomial.eval_map, hP', map_zero]
   simp only [P, map_sub, map_sum, map_mul, map_one, MvPolynomial.coe_eval₂Hom,

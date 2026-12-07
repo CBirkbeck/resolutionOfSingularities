@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CommutativeAlgebra.ProdOneAddXZPow
 open scoped BigOperators
 open MvPowerSeries

@@ -31,7 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have h1 := congrArg (fun p : reesAlgebra J => ((p : R[X])).coeff m) hc
   simp only [Subalgebra.coe_mul, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupChartLocalization.reesGenerator_pow_coe, _root_.Desingularization.Blowup.reesDegreeZeroEquiv_coe_coe, ZeroMemClass.coe_zero,
     coeff_zero] at h1
-  rwa [coeff_mul_C, coeff_monomial, if_pos rfl] at h1
+  rwa [coeff_mul_C, Polynomial.coeff_monomial_apply, if_pos rfl] at h1
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupChartLocalization.exists_pow_mul_eq_chart (J : Ideal R) (a : J) (h : HomogeneousLocalization.Away (_root_.Desingularization.Blowup.reesGrading J) (_root_.Desingularization.Blowup.reesGenerator J a)) :
     ∃ (n : ℕ) (r : R), r ∈ J ^ n ∧ _root_.Desingularization.Blowup.chartRingHom J a (a : R) ^ n * h = _root_.Desingularization.Blowup.chartRingHom J a r := by
@@ -49,7 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     ← hm, _root_.Desingularization.Blowup.reesGenerator_coe, one_pow]
   rw [monomial_pow, one_mul]
   ext i
-  rw [← C_pow, coeff_C_mul, coeff_mul_C, coeff_monomial]
+  rw [← C_pow, coeff_C_mul, coeff_mul_C, Polynomial.coeff_monomial_apply]
   by_cases him : m = i
   · subst him
     simp
@@ -57,7 +57,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     by_cases hd : HomogeneousLocalization.deg h = m
     · rw [hnum i (by omega), mul_zero]
     · have h0 := hden m (Ne.symm hd)
-      rw [← hm, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupChartLocalization.reesGenerator_pow_coe, coeff_monomial, if_pos rfl] at h0
+      rw [← hm, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupChartLocalization.reesGenerator_pow_coe, Polynomial.coeff_monomial_apply, if_pos rfl] at h0
       rw [h0, zero_mul]
 
 end

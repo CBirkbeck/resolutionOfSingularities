@@ -49,7 +49,7 @@ theorem exists_mvPolynomial_pderiv_ne_zero_of_isAlgebraic {kk κ : Type*} [Field
   set G : κ[X] := ∑ m ∈ Finset.range N, Polynomial.C (MvPolynomial.aeval w (P m)) * Polynomial.X ^ m with hG
   have hGp : G = Polynomial.C D * p.map (algebraMap E κ) := by
     ext m
-    rw [hG, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_map]
+    rw [hG, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_map]
     simp only [Polynomial.coeff_C_mul_X_pow]
     by_cases hm : m < N
     · rw [Finset.sum_eq_single m (fun b _ hb => if_neg (Ne.symm hb))
@@ -71,7 +71,7 @@ theorem exists_mvPolynomial_pderiv_ne_zero_of_isAlgebraic {kk κ : Type*} [Field
     exact Option.some_ne_none i hi
   refine ⟨Q, ?_, ?_⟩
   · have : MvPolynomial.aeval (fun o => Option.elim o x w) Q = G.eval x := by
-      rw [hQ, hG, map_sum, Polynomial.eval_finset_sum]
+      rw [hQ, hG, map_sum, Polynomial.eval_finsetSum]
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [map_mul, map_pow, MvPolynomial.aeval_X, hwx, Polynomial.eval_mul, Polynomial.eval_C,
         Polynomial.eval_pow, Polynomial.eval_X]
@@ -80,7 +80,7 @@ theorem exists_mvPolynomial_pderiv_ne_zero_of_isAlgebraic {kk κ : Type*} [Field
     rw [this, hGp, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_map_algebraMap, hpx, mul_zero]
   · have : MvPolynomial.aeval (fun o => Option.elim o x w) (MvPolynomial.pderiv none Q) =
         (Polynomial.derivative G).eval x := by
-      rw [hQ, hG, map_sum, map_sum, Polynomial.derivative_sum, Polynomial.eval_finset_sum]
+      rw [hQ, hG, map_sum, map_sum, Polynomial.derivative_sum, Polynomial.eval_finsetSum]
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [Derivation.leibniz, hpd, smul_zero, zero_add, Derivation.leibniz_pow, MvPolynomial.pderiv_X_self,
         Polynomial.derivative_C_mul_X_pow]

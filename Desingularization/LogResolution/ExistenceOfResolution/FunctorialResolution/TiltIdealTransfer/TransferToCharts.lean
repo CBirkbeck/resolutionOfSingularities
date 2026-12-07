@@ -50,7 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ l)]
   calc V.v (τ (C.coord l) ^ C.α l) * ∏ x ∈ Finset.univ.erase l, V.v (τ (C.coord x) ^ C.α x)
       ≤ V.v (τ (C.coord l) ^ C.α l) * 1 :=
-        mul_le_mul' le_rfl (Finset.prod_le_one (fun _ _ => zero_le) fun _ _ => V.le_one _)
+        mul_le_mul' le_rfl (Finset.prod_le_one₀ (fun _ _ => zero_le) fun _ _ => V.le_one _)
     _ = V.v (τ (C.coord l)) ^ C.α l := by rw [mul_one, map_pow]
     _ ≤ V.v (τ (C.coord l)) ^ 1 := pow_le_pow_of_le_one zero_le (V.le_one _) hl
     _ = _ := pow_one _
@@ -130,7 +130,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       _ = (∏ _l ∈ Finset.univ.biUnion L, V.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.tiltUniformizer χ.C τ)) ^ N := by
           rw [Finset.prod_const, ← pow_mul, mul_comm]
       _ ≤ (∏ l ∈ Finset.univ.biUnion L, V.v (τ (χ.C.coord l))) ^ N :=
-          pow_le_pow_left₀ zero_le (Finset.prod_le_prod (fun _ _ => zero_le)
+          pow_le_pow_left₀ zero_le (Finset.prod_le_prod₀ (fun _ _ => zero_le)
             fun l hl => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealTransfer.valuation_tiltUniformizer_le χ.C V τ l (hαL l hl)) N
   obtain ⟨E, T, hE, hTmem, hcore⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealTransfer.exists_uniform_norm_exponent (p := p) χ.C Tb (N * (Finset.univ.biUnion L).card + 1)
   refine ⟨E, hE, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosurePowers.integralClosurePow (_root_.Desingularization.Blowup.specIdealSheaf

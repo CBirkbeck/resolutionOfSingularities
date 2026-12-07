@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.ValuedFieldExtensions.SeparatingElement
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ChainRule
 open scoped NNReal Topology
@@ -76,7 +77,7 @@ lemma exists_norm_evalAt_eq_one {σ : Type} [Infinite (IsLocalRing.ResidueField 
   have hQb : Qb ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I₀) h0
-    rw [MvPolynomial.coeff_map, hcoeff, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, hcoeff, MvPolynomial.coeff_zero_apply] at this
     exact (residue_ne_zero_iff (c I₀)).2 hI₀ this
   obtain ⟨ub, hub⟩ : ∃ ub : σ → κ, MvPolynomial.eval ub Qb ≠ 0 := by
     by_contra h

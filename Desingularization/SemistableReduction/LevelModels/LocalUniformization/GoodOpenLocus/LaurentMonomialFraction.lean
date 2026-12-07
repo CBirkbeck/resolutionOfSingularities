@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.DiagonalScaling
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -82,7 +83,7 @@ theorem exists_algHom_scaling_transcendentals (i : K →ₐ[k] K') (μ : ι → 
     have h0 := toFractionRing_injective hP
     ext c
     have := congrArg (fun G => MvPolynomial.coeff c G) h0
-    simp only [coeff_scaledPolynomial, MvPolynomial.coeff_zero] at this
+    simp only [coeff_scaledPolynomial, MvPolynomial.coeff_zero_apply] at this
     have := (mul_eq_zero.mp this).resolve_right (hμc c)
     simpa using this
   let σ₁ : K' →+* FractionRing (MvPolynomial ι K') := IsFractionRing.lift hinj₀

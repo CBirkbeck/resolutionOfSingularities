@@ -30,7 +30,10 @@ def ExistsDescentPackage : Prop :=
       {ι : Type} [Finite ι]
       (u : ι → SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b) (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h))))
       (_hcov : ∀ qq : Ideal (SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b) (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h)))),
-        qq.IsPrime → algebraMap (S.normalizedChart h 𝔞 b) _ (S.normalizedChartParameter h 𝔞 b) ∈ qq → ∃ α, u α ∉ qq)
+        qq.IsPrime → algebraMap (S.normalizedChart h 𝔞 b)
+          (SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b)
+            (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h))))
+          (S.normalizedChartParameter h 𝔞 b) ∈ qq → ∃ α, u α ∉ qq)
       (n : ℕ) (J1 N1 : Ideal (SmoothCoverDescent.CoverProduct (S.normalizedChartParameter h 𝔞 b) u))
       (_hJ : S.DescentIdeals h φ 𝔞 b (SmoothCoverDescent.CoverProduct (S.normalizedChartParameter h 𝔞 b) u) n J1 N1),
       ∃ (B : Type u) (_ : CommRing B) (_ : Algebra (S.normalizedChart h 𝔞 b) B) (_ : Algebra k B)
@@ -45,7 +48,10 @@ private theorem exists_descent_package_of_cover (h : MvPolynomial (Fin S.L) k)
     {ι : Type} [Finite ι]
     (u : ι → SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b) (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h))))
     (hcov : ∀ qq : Ideal (SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b) (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h)))),
-      qq.IsPrime → algebraMap (S.normalizedChart h 𝔞 b) _ (S.normalizedChartParameter h 𝔞 b) ∈ qq → ∃ α, u α ∉ qq)
+      qq.IsPrime → algebraMap (S.normalizedChart h 𝔞 b)
+          (SmoothCoverDescent.TensorFiber (S.DilatationPolynomialRing h) (S.normalizedChart h 𝔞 b)
+            (Localization.Away (S.parameterSubstitution (MvPolynomial.rename Sum.inl h))))
+          (S.normalizedChartParameter h 𝔞 b) ∈ qq → ∃ α, u α ∉ qq)
     (n : ℕ) (J1 N1 : Ideal (SmoothCoverDescent.CoverProduct (S.normalizedChartParameter h 𝔞 b) u))
     (hJ : S.DescentIdeals h φ 𝔞 b (SmoothCoverDescent.CoverProduct (S.normalizedChartParameter h 𝔞 b) u) n J1 N1) :
     ∃ (B : Type u) (_ : CommRing B) (_ : Algebra (S.normalizedChart h 𝔞 b) B) (_ : Algebra k B)

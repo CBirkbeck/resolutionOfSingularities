@@ -9,7 +9,7 @@ open Curves.LocalToGlobal StrictHenselianSetting Curves.Local.Derivations
 
 variable {k Ω E : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [Field E] [Algebra k E]
 
-abbrev chartResidueField (S : StrictHenselianSetting k Ω E) (c : TowerChart S.frame S.extendedTower) : IntermediateField k E :=
+noncomputable abbrev chartResidueField (S : StrictHenselianSetting k Ω E) (c : TowerChart S.frame S.extendedTower) : IntermediateField k E :=
   IntermediateField.adjoin k (S.residueEvalInv '' (c.residueField : Set Ω))
 
 theorem up_t_mem_chartResidueField {S : StrictHenselianSetting k Ω E} {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) (q : Fin S.frame.residueTrdeg) :

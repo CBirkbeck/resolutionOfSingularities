@@ -66,7 +66,7 @@ end
 section
 variable {k K L : Type u} [Field k] [Field K] [Algebra k K] [Field L] [Algebra k L]
 
-def chamberIdeal (F : GradedExtension k K L) (C : Chamber F) : _root_.Desingularization.LogRegularModels.IdealSheaf k K := Desingularization.SemistableReduction.BallPresentations.mulIdeal (chamberBoundaryIdeal F C) (idealProduct (weightIdeal F C.charts) (puncturedInterval (chamberPeriod F C)))
+noncomputable def chamberIdeal (F : GradedExtension k K L) (C : Chamber F) : _root_.Desingularization.LogRegularModels.IdealSheaf k K := Desingularization.SemistableReduction.BallPresentations.mulIdeal (chamberBoundaryIdeal F C) (idealProduct (weightIdeal F C.charts) (puncturedInterval (chamberPeriod F C)))
 
 variable {F : GradedExtension k K L} {C : Chamber F} {Ch : ToricChart k K} {R1 : Subalgebra k K} {Inv : Finset (Fin Ch.dim)}
 

@@ -9,7 +9,7 @@ theorem regularParameters_monomialFactorization : ExistsUniformizerRootExtension
   intro O _ _ _ _ ϖ hϖ m hm
   set f : O[X] := X ^ m - C ϖ with hf
   have hmon : f.Monic := monic_X_pow_sub_C ϖ hm.ne'
-  have hdeg : f.natDegree = m := natDegree_X_pow_sub_C
+  have hdeg : f.natDegree = m := natDegree_X_pow_sub_C _
   have hϖ0 : ϖ ≠ 0 := hϖ.ne_zero
   have hmaxO : maximalIdeal O = Ideal.span {ϖ} := hϖ.maximalIdeal_eq
   have hE : f.IsEisensteinAt (maximalIdeal O) := by
@@ -34,7 +34,7 @@ theorem regularParameters_monomialFactorization : ExistsUniformizerRootExtension
     rw [hf, eval₂_sub, eval₂_X_pow, eval₂_C, sub_eq_zero] at this
     rw [AdjoinRoot.algebraMap_eq]; exact this.symm
   have hcomap : ∀ M : Ideal (AdjoinRoot f), M.IsMaximal → M.comap (algebraMap O (AdjoinRoot f)) = maximalIdeal O :=
-    fun M hM => eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M)
+    fun M hM => eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal M)
   have hTM : ∀ M : Ideal (AdjoinRoot f), M.IsMaximal → T ∈ M := by
     intro M hM
     have h1 : ϖ ∈ M.comap (algebraMap O (AdjoinRoot f)) := by
@@ -72,7 +72,7 @@ theorem regularParameters_monomialFactorization : ExistsUniformizerRootExtension
     rw [isField_iff_maximalIdeal_eq.mp hF] at hmaxT
     exact hT0 ((Ideal.span_singleton_eq_bot).mp hmaxT.symm)
   have hdvr : IsDiscreteValuationRing (AdjoinRoot f) :=
-    ((IsDiscreteValuationRing.TFAE (AdjoinRoot f) hnf).out 0 4).mpr
+    ((IsDiscreteValuationRing.TFAE (AdjoinRoot f) hnf).out 1 5).mpr
       (show (maximalIdeal (AdjoinRoot f)).IsPrincipal from ⟨⟨T, hmaxT⟩⟩)
   exact ⟨AdjoinRoot f, inferInstance, inferInstance, hdvr, inferInstance, T,
     (IsDiscreteValuationRing.irreducible_iff_uniformizer T).mpr hmaxT, hTm, inferInstance⟩

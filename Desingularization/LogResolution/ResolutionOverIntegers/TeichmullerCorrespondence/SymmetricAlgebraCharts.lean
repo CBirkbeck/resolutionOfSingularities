@@ -69,8 +69,8 @@ def HasEtaleChartsNearBoundary {Λ : Type u} [CommRing Λ] (p r N₀ : ℕ) (α 
     ∃ (e : ℕ) (y : Fin e → PresentationRing Λ r N₀) (h : PresentationRing Λ r N₀) (S : Type u) (_ : CommRing S)
       (τ : MvPolynomial (Fin r ⊕ Fin e) Λ →+* S) (σ : S →+* Localization.Away (Ideal.Quotient.mk II h)) (gS : S),
       h ∉ 𝔮 ∧ τ.FormallyEtale ∧ τ.FinitePresentation ∧ Function.Surjective σ ∧
-      RingHom.ker σ = Ideal.span {τ (p : MvPolynomial (Fin r ⊕ Fin e) Λ) -
-        τ (∏ i, MvPolynomial.X (Sum.inl i) ^ α i) * gS} ∧
+      RingHom.ker σ = Ideal.span {(τ (p : MvPolynomial (Fin r ⊕ Fin e) Λ) -
+        τ (∏ i, MvPolynomial.X (Sum.inl i) ^ α i) * gS)} ∧
       (∀ i, σ (τ (MvPolynomial.X (Sum.inl i))) = algebraMap _ _ (Ideal.Quotient.mk II (MvPolynomial.X (Sum.inl i)))) ∧
       (∀ v, σ (τ (MvPolynomial.X (Sum.inr v))) = algebraMap _ _ (Ideal.Quotient.mk II (y v)))
 

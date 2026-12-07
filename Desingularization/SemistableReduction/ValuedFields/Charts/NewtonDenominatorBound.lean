@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.Charts.NewtonIteration
 open IntermediateField Polynomial
 open scoped NNReal

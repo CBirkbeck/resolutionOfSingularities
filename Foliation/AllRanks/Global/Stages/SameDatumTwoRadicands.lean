@@ -40,7 +40,7 @@ theorem unitRootAlgebra_derivation_eq_zero {L : Type u} [CommRing L] {r : ℕ} (
   intro b
   obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective b
   induction p using Polynomial.induction_on' with
-  | add p q hp hq => rw [_root_.map_add, _root_.map_add, hp, hq, add_zero]
+  | add p q hp hq => rw [RingHom.map_add, _root_.map_add, hp, hq, add_zero]
   | monomial n a =>
     rw [← Polynomial.C_mul_X_pow_eq_monomial, _root_.map_mul, _root_.map_pow, AdjoinRoot.mk_C, AdjoinRoot.mk_X,
       intDerivation_map_mul, intDerivation_map_pow, hroot, hloc]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.Curves.LocalToGlobal.TranscendenceDegreeCount
 
 universe u
@@ -66,7 +67,7 @@ noncomputable def residueMapQuotient (hS : S.IsStandard) : S.affineRing ⧸ S.ce
   Ideal.Quotient.lift S.centrePrime (residueMap hS) (fun a ha => (residueMap_eq_zero_iff hS a).2 ha)
 
 theorem residueMapQuotient_injective (hS : S.IsStandard) : Function.Injective (residueMapQuotient hS) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
   rw [residueMapQuotient, Ideal.Quotient.lift_mk] at hx

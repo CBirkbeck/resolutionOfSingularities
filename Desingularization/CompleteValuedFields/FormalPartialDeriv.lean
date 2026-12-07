@@ -11,7 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P]
 lemma coeff_formalPartialDeriv (m : Fin j) (f : Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) :
     coeff K (formalPartialDeriv m f) = ((K m + 1 : ℕ) : P) * coeff (K + Finsupp.single m 1) f := rfl
 
-lemma formalPartialDeriv_eq_pderiv (m : Fin j) (f : Polydisc.PolydiscSeries j P) : formalPartialDeriv m f = MvPowerSeries.pderiv P m f := by
+lemma formalPartialDeriv_eq_pderiv (m : Fin j) (f : Polydisc.PolydiscSeries j P) : formalPartialDeriv m f = MvPowerSeries.pderiv (R := P) m f := by
   ext K; rw [coeff_formalPartialDeriv, coeff_pderiv]; push_cast; ring
 
 lemma formalPartialDeriv_add (m : Fin j) (f g : Polydisc.PolydiscSeries j P) : formalPartialDeriv m (f + g) = formalPartialDeriv m f + formalPartialDeriv m g := by
@@ -22,25 +22,25 @@ lemma formalPartialDeriv_coe (m : Fin j) (p : MvPolynomial (Fin j) P) :
   rw [formalPartialDeriv_eq_pderiv, pderiv_coe]
 
 lemma pderiv_aeval (τ : Fin j → Polydisc.PolydiscSeries j P) (p : MvPolynomial (Fin j) P) (m : Fin j) :
-    MvPowerSeries.pderiv P m (MvPolynomial.aeval τ p) =
-      ∑ a, MvPolynomial.aeval τ (MvPolynomial.pderiv a p) * MvPowerSeries.pderiv P m (τ a) := by
+    MvPowerSeries.pderiv (R := P) m (MvPolynomial.aeval τ p) =
+      ∑ a, MvPolynomial.aeval τ (MvPolynomial.pderiv a p) * MvPowerSeries.pderiv (R := P) m (τ a) := by
   induction p using MvPolynomial.induction_on with
   | C c => simp
   | add p q hp hq =>
     simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p i hp =>
     have e : ∀ a, MvPolynomial.aeval τ (MvPolynomial.pderiv a (p * MvPolynomial.X i)) *
-        MvPowerSeries.pderiv P m (τ a) =
+        MvPowerSeries.pderiv (R := P) m (τ a) =
         MvPolynomial.aeval τ p * MvPolynomial.aeval τ
           (MvPolynomial.pderiv a (MvPolynomial.X i : MvPolynomial (Fin j) P)) *
-          MvPowerSeries.pderiv P m (τ a) +
-        τ i * (MvPolynomial.aeval τ (MvPolynomial.pderiv a p) * MvPowerSeries.pderiv P m (τ a)) :=
+          MvPowerSeries.pderiv (R := P) m (τ a) +
+        τ i * (MvPolynomial.aeval τ (MvPolynomial.pderiv a p) * MvPowerSeries.pderiv (R := P) m (τ a)) :=
       fun a => by
         rw [Derivation.leibniz, map_add, smul_eq_mul, smul_eq_mul, map_mul, map_mul,
           MvPolynomial.aeval_X]; ring
     have hs : ∑ a, MvPolynomial.aeval τ p * MvPolynomial.aeval τ
           (MvPolynomial.pderiv a (MvPolynomial.X i : MvPolynomial (Fin j) P)) *
-          MvPowerSeries.pderiv P m (τ a) = MvPolynomial.aeval τ p * MvPowerSeries.pderiv P m (τ i) := by
+          MvPowerSeries.pderiv (R := P) m (τ a) = MvPolynomial.aeval τ p * MvPowerSeries.pderiv (R := P) m (τ i) := by
       rw [Finset.sum_eq_single i (fun a _ ha => by
         rw [MvPolynomial.pderiv_X_of_ne (Ne.symm ha), map_zero, mul_zero, zero_mul])
         (fun h => absurd (Finset.mem_univ i) h), MvPolynomial.pderiv_X_self, map_one, mul_one]

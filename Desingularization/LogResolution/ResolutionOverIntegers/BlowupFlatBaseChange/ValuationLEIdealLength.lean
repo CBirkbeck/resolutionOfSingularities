@@ -91,7 +91,7 @@ theorem card_le_card_of_linearIndependent_log (u : Valuation R ℝ≥0) (hu : �
   have hlow : ∀ a, P ^ N ≤ u (mon a) := by
     intro a
     rw [hmon, hPdef, ← Finset.prod_pow]
-    exact Finset.prod_le_prod (fun i _ => zero_le) (fun i _ =>
+    exact Finset.prod_le_prod₀ (fun i _ => zero_le) (fun i _ =>
       pow_le_pow_of_le_one zero_le (hu _) (a i).isLt.le)
   have hγ : ρ ^ n < P ^ N := by
     rw [hndef, pow_mul]; exact pow_lt_pow_left₀ hK zero_le hN

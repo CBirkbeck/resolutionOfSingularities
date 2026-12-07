@@ -32,13 +32,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     linarith
   rw [hd f₁ h₁, hd f₂ h₂, h a, h b]
 
+set_option maxHeartbeats 1000000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularGluing.span_of_expansion (hM : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.IsToricMonoid M) {k : ℕ} (ρ : Fin k → (M →* Multiplicative ℕ))
     (hexp : ∀ u : M →* Multiplicative ℕ, ∃ a : Fin k → ℤ, ∀ g, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.pairing u g = ∑ j, a j * _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.pairing (ρ j) g)
     (L : GrothendieckGroup M →* Multiplicative ℤ) :
     ∃ a : Fin k → ℤ, ∀ g, Multiplicative.toAdd (L g) = ∑ j, a j * _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.pairing (ρ j) g := by
   classical
   have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.isCancelMul_of_torsionFree hM
-  obtain ⟨t, ht⟩ := hM.2.2.1.fg_top
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
   have hpos : ∀ m : M, ∃ w : M →* Multiplicative ℕ, m ≠ 1 → 0 < _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.pairing w (GrothendieckGroup.of m) := by
     intro m
     by_cases hm : m = 1

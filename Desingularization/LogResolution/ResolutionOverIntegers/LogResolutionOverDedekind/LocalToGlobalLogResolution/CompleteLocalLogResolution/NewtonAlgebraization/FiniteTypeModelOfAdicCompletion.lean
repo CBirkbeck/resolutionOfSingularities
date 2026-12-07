@@ -59,7 +59,7 @@ theorem exists_quotient_lift_of_parameterIdeal_approx (hN : ExistsNewtonLiftFixi
         have := dvd_add ((dvd_pow_self _ two_ne_zero).trans (h (polynomialParameter κ N i))) h3
         rwa [sub_add_cancel] at this
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.1 (hle hε)
-    rw [map_sub, map_one, sub_eq_iff_eq_add, add_comm] at hc
+    rw [RingHom.map_sub, map_one, sub_eq_iff_eq_add, add_comm] at hc
     rw [hc]; exact isUnit_one_add_mul hE c
   · obtain ⟨x0, hx⟩ := exists_sub_mapCoeToPowerSeries_mem_pow 1 x
     exact ⟨x0, by have := hφ 1 x x0 hx; rwa [pow_one] at this⟩
@@ -112,6 +112,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 
 open Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ElkikReduction.CotangentIndependence
 
+set_option maxHeartbeats 600000 in
 theorem existsFiniteTypeModelOfAdicCompletion_of_newtonLift (p : ℕ) [Fact p.Prime] (hN : ExistsNewtonLiftFixingVars.{u} p) : ExistsFiniteTypeModelOfAdicCompletion.{u} p := by
   intro κ _ _ hκ m N l F Dr π M ι col hcol hDc ht hM
   classical
@@ -144,7 +145,7 @@ theorem existsFiniteTypeModelOfAdicCompletion_of_newtonLift (p : ℕ) [Fact p.Pr
     rwa [map_mul, hu.dvd_mul_left, map_pow] at this
   have hbε : b (mk π0) ∣ b ε - 1 := by
     obtain ⟨x, hx, y, hy, h⟩ := Submodule.mem_sup.1 hε1
-    rw [← map_one b, ← map_sub, ← h, map_add]
+    rw [← b.map_one, ← b.map_sub, ← h, b.map_add]
     exact dvd_add (map_dvd b (Ideal.mem_span_singleton.1 hx)) (hbt y hy)
   have hft : Algebra.FiniteType κ B :=
     Algebra.FiniteType.trans (S := A) (Algebra.FiniteType.trans (S := PolynomialRingOverPolynomial κ m N)

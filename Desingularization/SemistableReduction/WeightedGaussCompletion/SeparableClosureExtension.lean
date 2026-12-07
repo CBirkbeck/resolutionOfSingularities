@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.WeightedGaussCompletion.ConjugateAutomorphism
 import Desingularization.SemistableReduction.AdditivePolynomials.ReductionSetup
 open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames
@@ -70,7 +71,8 @@ theorem isWound_map_ringEquiv {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂]
       MvPolynomial.algebraMap_eq, MvPolynomial.map_eval₂]
     congr 1
     funext a
-    simp [γ₁, map_sum, MvPolynomial.map_C, MvPolynomial.map_X]
+    simp only [Function.comp_apply, γ₁, Matrix.map_apply, RingHom.map_finsetSum, map_mul, MvPolynomial.map_C,
+      MvPolynomial.map_X, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]
   have hUT : IsUnitriangular γ₁ :=
     ⟨fun a => by simp [γ₁, hst.1.1 a], fun a l h => by simp [γ₁, hst.1.2 a l h]⟩
   have hst1 : StabilizesSpan φ₁ J γ₁ := ⟨hUT, fun G hG => by

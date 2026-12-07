@@ -284,6 +284,8 @@ private lemma exists_norm_mul_pow_eq_of_sum_eq_zero (d : ℕ) (c : ℕ → P) (y
   rw [h0, norm_zero] at this
   exact (ne_of_lt hpos) this
 
+set_option maxHeartbeats 600000 in
+set_option synthInstance.maxHeartbeats 80000 in
 theorem exists_factorial_mul_log_norm_mem_of_isIntegral (K' : Subfield P) (B : Subfield K') (θ : K') (hθ : IsIntegral B θ) (Λ : Submodule ℤ ℝ)
     (hBΛ : ∀ c : K', c ∈ B → c ≠ 0 → Real.log ‖(c : P)‖ ∈ Λ) :
     ∃ m : ℕ, ∀ y ∈ B ⊔ Subfield.closure {θ}, y ≠ 0 → (m.factorial : ℝ) * Real.log ‖(y : P)‖ ∈ Λ := by

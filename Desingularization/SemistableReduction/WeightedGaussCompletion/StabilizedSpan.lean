@@ -129,7 +129,7 @@ theorem norm_le_one_of_root_of_stabilized_span (hUnitriangularNormLeOneOfWound :
     refine ⟨fun a => ?_, fun a l hal => ?_⟩
     · have h := hAb a a
       rw [hUT.1 a] at h
-      have : (1 : k₁) - Ab a a = 0 := eq_zero_of_norm_rightEmbedding_lt_one hR (by rwa [map_sub, map_one])
+      have : (1 : k₁) - Ab a a = 0 := eq_zero_of_norm_rightEmbedding_lt_one hR (by rwa [RingHom.map_sub, map_one])
       exact (sub_eq_zero.mp this).symm
     · have h := hAb a l
       rw [hUT.2 a l hal, zero_sub, norm_neg] at h

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.CharacteristicZeroCase
 import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnramifiedCriterion.AlgebraicClosure
 import Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnramifiedCriterion.AlgebraicIndependence
@@ -82,7 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtens
   have : Module.Flat S (Localization.AtPrime z) := IsLocalization.flat _ z.primeCompl
   have : Module.Flat (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricPolynomialRing k Q c) (Localization.AtPrime z) := Module.Flat.trans (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricPolynomialRing k Q c) S _
   have hinj : Function.Injective (algebraMap (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricPolynomialRing k Q c) (Localization.AtPrime z)) := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro a ha
     by_contra hne
     have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := Localization.AtPrime z)

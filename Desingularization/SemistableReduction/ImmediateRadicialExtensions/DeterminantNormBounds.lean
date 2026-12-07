@@ -14,7 +14,7 @@ lemma norm_det_le_one {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Matrix ι 
   rw [Matrix.det_apply]
   refine Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.norm_sum_le_of_forall_norm_le _ _ zero_le_one fun σ _ => ?_
   rw [Units.smul_def, norm_sign_zsmul, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hM _ _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hM _ _
 
 lemma norm_prod_sub_one_le {ι : Type*} (s : Finset ι) (x : ι → P) {δ : ℝ} (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
     (hx : ∀ i ∈ s, ‖x i - 1‖ ≤ δ) : ‖(∏ i ∈ s, x i) - 1‖ ≤ δ := by
@@ -61,7 +61,7 @@ theorem isUnit_det_and_norm_inv_le_one_of_norm_sub_one_le {ι : Type*} [Fintype 
       have h1 : ‖A (σ i) i‖ ≤ δ := by
         have := hA (σ i) i; rwa [Matrix.one_apply_ne hi, sub_zero] at this
       calc ‖A (σ i) i‖ * ∏ j ∈ Finset.univ.erase i, ‖A (σ j) j‖ ≤ δ * 1 :=
-            mul_le_mul h1 (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => hA1 _ _)
+            mul_le_mul h1 (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => hA1 _ _)
               (Finset.prod_nonneg fun _ _ => norm_nonneg _) hδ0
         _ = δ := mul_one δ
   have hdet1 : ‖A.det‖ = 1 := by

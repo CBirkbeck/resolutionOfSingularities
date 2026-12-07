@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartTranscendenceDegree.IndependenceOfCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartTranscendenceDegree.NoetherianAndFlat
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartTranscendenceDegree.RegularSequence
@@ -127,7 +128,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     obtain ⟨m, hm, hmem⟩ := hker _ h1
     have hz := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartTranscendenceDegree.map_zmod_eq_zero_of_aeval_coords_mem_span M C hft p r hpr l hl1 hlr φ R ⟨m, hm, hmem⟩
     apply hφ
-    rw [← MvPolynomial.coeff_map, hz, MvPolynomial.coeff_zero]
+    rw [← MvPolynomial.coeff_map, hz, MvPolynomial.coeff_zero_apply]
 
 end
 

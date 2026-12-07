@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Foliation.Compat.Blowups.BlowupProperties
 import ResolutionCharZero.Blowup.BlowupPropertiesExtra

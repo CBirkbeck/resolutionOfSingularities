@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.MonomialFractionClosure
@@ -173,27 +174,27 @@ theorem isPBasis_residue_residueCoord {κ : Subfield Ω} {l : IntermediateField 
   · have h1 : f - ∑ I, (∏ k, C.W k ^ (I k : ℕ)) * a I ^ p ∈ IsLocalRing.maximalIdeal C.S := by
       rw [hmax]; push_cast; exact ha
     have h2 := (IsLocalRing.residue_eq_zero_iff _).2 h1
-    simp only [map_sub, map_sum, map_mul, map_prod, map_pow, sub_eq_zero] at h2
+    simp only [RingHom.map_sub, (IsLocalRing.residue C.S).map_finsetSum, map_mul, map_prod, map_pow, sub_eq_zero] at h2
     simp only [pMonomial, Function.comp]
     exact h2
   · intro b hb
     choose b' hb' using fun I => IsLocalRing.residue_surjective (R := C.S) (b I)
     funext I
     rw [← hb']
-    rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, hmax]
+    rw [← sub_eq_zero, ← (IsLocalRing.residue C.S).map_sub, IsLocalRing.residue_eq_zero_iff, hmax]
     by_contra hne
     have hne' : Desingularization.restrict w l ((b' I - a I : C.S) : l) = 1 := le_antisymm (hle _) (not_lt.1 hne)
     have hR := C.resInd (fun J => b' J - a J) ⟨I, hne'⟩
     have hsum : (∑ J, (∏ k, C.W k ^ (J k : ℕ)) * (b' J - a J) ^ p : C.S) ∈ IsLocalRing.maximalIdeal C.S := by
       rw [← IsLocalRing.residue_eq_zero_iff]
-      simp only [map_sum, map_mul, map_prod, map_pow, map_sub, sub_pow_char]
+      simp only [(IsLocalRing.residue C.S).map_finsetSum, map_mul, map_prod, map_pow, RingHom.map_sub, sub_pow_char]
       have e1 : (∑ J, (∏ k, IsLocalRing.residue C.S (C.W k) ^ (J k : ℕ)) * IsLocalRing.residue C.S (b' J) ^ p) =
           IsLocalRing.residue C.S f := by
         rw [hb]; simp only [pMonomial, Function.comp, ← hb']
       have h1 : f - ∑ I, (∏ k, C.W k ^ (I k : ℕ)) * a I ^ p ∈ IsLocalRing.maximalIdeal C.S := by
         rw [hmax]; push_cast; exact ha
       have h2 := (IsLocalRing.residue_eq_zero_iff _).2 h1
-      simp only [map_sub, map_sum, map_mul, map_prod, map_pow, sub_eq_zero] at h2
+      simp only [RingHom.map_sub, (IsLocalRing.residue C.S).map_finsetSum, map_mul, map_prod, map_pow, sub_eq_zero] at h2
       simp only [mul_sub, Finset.sum_sub_distrib, e1, ← h2, sub_self]
     rw [hmax, hcoe] at hsum
     rw [hR] at hsum
@@ -279,6 +280,7 @@ private theorem exists_finset_fieldRange_residueField_eq_adjoin {k R F : Type u}
   rw [hf]
   exact exists_finset_fieldRange_eq_adjoin Θ
 
+set_option maxHeartbeats 600000 in
 theorem existsCoefficientField_of_existsAdicCompletionEval (hEv : ExistsAdicCompletionEval.{u} p) : ExistsCoefficientField.{u} p := by
   intro Ω _ _ w hc κ l S hκ htriv _hcoord
   classical
@@ -313,7 +315,7 @@ theorem existsCoefficientField_of_existsAdicCompletionEval (hEv : ExistsAdicComp
       rw [RingHom.comp_apply] at e
       rw [e]; rfl
     have := hev3 _ hmem
-    rwa [map_sub, hev1] at this
+    rwa [RingHom.map_sub, hev1] at this
   have hwR : ∀ x : S.ambientSubring, w (x : Ω) ≤ 1 := by
     rintro ⟨x, y, hy, rfl⟩; exact hle1 ⟨y, hy⟩
   have hΘhat : ∀ z, Θ z ∈ adicCompletion w S.ambientSubring := fun z => hev2 _
@@ -578,7 +580,7 @@ theorem existsAdicCompletionEval : ExistsAdicCompletionEval.{u} p := by
   refine ⟨ev, hev_of, ?_, ?_⟩
   · intro z
     refine ⟨fun n => e (L z n), fun N => ?_, fun ε hε => ?_⟩
-    · rw [← map_sub]
+    · rw [← e.map_sub]
       have h1 : e (L z (N + 1) - L z N) ∈ (maximalIdeal S.S ^ N).map e := Ideal.mem_map_of_mem e (hcauchy z N)
       rw [Ideal.map_pow] at h1
       exact Ideal.pow_right_mono hIe N h1

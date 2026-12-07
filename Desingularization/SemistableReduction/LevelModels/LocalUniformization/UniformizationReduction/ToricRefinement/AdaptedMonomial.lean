@@ -39,7 +39,7 @@ theorem isGroundMaximalIdealMultiple_of_valuation_lt_pow {s : ℝ≥0} (hs0 : s 
     simp only [map_pow]
     rw [← Finset.prod_pow_eq_pow_sum]
     exact mul_le_mul (pow_le_pow_left₀ zero_le hs0 _)
-      (Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => pow_le_pow_left₀ zero_le (hs i) _) zero_le zero_le
+      (Finset.prod_le_prod₀ (fun _ _ => zero_le) fun i _ => pow_le_pow_left₀ zero_le (hs i) _) zero_le zero_le
   refine ⟨_, ?_, _, hgR, hψg⟩
   by_contra hc
   rw [not_lt] at hc

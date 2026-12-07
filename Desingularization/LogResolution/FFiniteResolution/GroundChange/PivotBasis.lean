@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationIdeal
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.WeightedTateMembership
 import Desingularization.LogResolution.OrthonormalPBasis.FrameDistanceBound
@@ -115,7 +116,7 @@ lemma isReduction_add {σ : Type} {x y : MvPowerSeries σ E} {Gx Gy : MvPolynomi
   obtain ⟨a', ha', hb'⟩ := hy I
   refine ⟨a + a', ?_, ?_⟩
   · simp [ha, ha']
-  · rw [map_add, hb, hb', MvPolynomial.coeff_add]
+  · rw [map_add, hb, hb', MvPolynomial.coeff_add_apply]
 
 lemma isReduction_C_mul {σ : Type} {x : MvPowerSeries σ E} {Gx : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField E)}
     (hx : Desingularization.NonarchimedeanAnalysis.IsReduction x Gx) (c : (NormedField.valuation (K := E)).valuationSubring) :
@@ -374,7 +375,7 @@ theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWith
     · intro r' _ hr'
       rw [MvPolynomial.coeff_monomial, if_neg (fun h => hr' (ha h))]
     · intro h; exact absurd (Finset.mem_univ r1) h
-  rw [hzero, MvPolynomial.coeff_zero] at hone
+  rw [hzero, MvPolynomial.coeff_zero_apply] at hone
   exact zero_ne_one hone
 
 end
@@ -1481,7 +1482,7 @@ theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZe
   have ev2' := hT2.eventually (Iio_mem_nhds hκl)
   have hRem0 : MvPolynomial.map π Rem = 0 := by
     ext α
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     refine eq_zero_of_eventually_norm_le_lt_one hc _ lam (by linarith) hl1 ?_
     filter_upwards [ev1', ev2'] with n hn1 hn2
     have := hlev n α

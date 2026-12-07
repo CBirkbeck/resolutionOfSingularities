@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.HenselianCriteria.IntegralResidueLift
 open IntermediateField Polynomial
 open scoped NNReal

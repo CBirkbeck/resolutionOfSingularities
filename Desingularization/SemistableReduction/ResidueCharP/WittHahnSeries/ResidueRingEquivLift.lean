@@ -8,6 +8,7 @@ namespace TeichmullerSeries
 
 attribute [local instance] valuationResidueField
 
+set_option maxHeartbeats 850000 in
 theorem exists_ringEquiv_comp_residue_eq_of_isAlgebraic {F L k κ : Type u} [Field F] [Field L] [Algebra F L] [Field k] [Field κ] [Algebra k κ] [IsAlgClosed κ]
     (w : Valuation L ℝ≥0) (res₁ res₂ : w.integer →+* κ)
     (hk1 : ∀ x : w.integer, w (x : L) < 1 → res₁ x = 0) (hk2 : ∀ x : w.integer, w (x : L) < 1 → res₂ x = 0)
@@ -48,13 +49,19 @@ theorem exists_ringEquiv_comp_residue_eq_of_isAlgebraic {F L k κ : Type u} [Fie
     exact (hc γ h).trans h1
   let T' : Finset (w.integer ⧸ valuationMaximalIdeal w) :=
     T.attach.image fun τ => Ideal.Quotient.mk _ (⟨τ.1, hT1 τ.1 τ.2⟩ : w.integer)
-  have hAlg : Algebra.IsAlgebraic (Algebra.adjoin k (T' : Set (w.integer ⧸ valuationMaximalIdeal w))) (w.integer ⧸ valuationMaximalIdeal w) :=
-    ⟨fun y => by
-      obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective y
-      obtain ⟨Q, hQc, hQ1, hQu⟩ := hT u u.2
-      exact isAlgebraic_residue_adjoin_of_polynomial (F := F) (k := k) w (Ideal.Quotient.mk _) (fun x => Ideal.Quotient.eq_zero_iff_mem)
-        hmk T hT1 T'
-        (fun τ h => Finset.mem_image.2 ⟨⟨τ, h⟩, Finset.mem_attach _ _, rfl⟩) u Q hQc hQ1 hQu⟩
+  let res : w.integer →+* (w.integer ⧸ valuationMaximalIdeal w) := Ideal.Quotient.mk _
+  have hres (u : w.integer) : res u = 0 ↔ w (u : L) < 1 :=
+    Ideal.Quotient.eq_zero_iff_mem
+  have hT' (τ : L) (hτ : τ ∈ T) : res ⟨τ, hT1 τ hτ⟩ ∈ T' :=
+    Finset.mem_image.2 ⟨⟨τ, hτ⟩, Finset.mem_attach _ _, rfl⟩
+  have hAlg : Algebra.IsAlgebraic (Algebra.adjoin k (T' : Set (w.integer ⧸ valuationMaximalIdeal w))) (w.integer ⧸ valuationMaximalIdeal w) := by
+    constructor
+    intro y
+    obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective y
+    obtain ⟨Q, hQc, hQ1, hQu⟩ := hT u u.2
+    exact isAlgebraic_residue_adjoin_of_polynomial
+      (F := F) (L := L) (k := k) (k' := w.integer ⧸ valuationMaximalIdeal w)
+      w res hres hmk T hT1 T' hT' u Q hQc hQ1 hQu
   obtain ⟨τ, hτ⟩ := exists_ringAut_comp_eq_of_isAlgebraic r₁ r₂ h₁ h₂ T' hAlg hκ
   exact ⟨τ, fun x => hτ (Ideal.Quotient.mk _ x)⟩
 

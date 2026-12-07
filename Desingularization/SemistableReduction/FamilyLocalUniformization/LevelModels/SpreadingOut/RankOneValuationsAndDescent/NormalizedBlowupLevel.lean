@@ -57,7 +57,7 @@ theorem spaceIsOfLevel_normalizedBlowup (hX : Desingularization.SemistableReduct
     Desingularization.SemistableReduction.LevelSubrings.SpaceIsOfLevel L (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalizedBlowup X J) := by
   obtain ⟨𝒟, hfin, h𝒟⟩ := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.NormalizedBlowupCharts.exists_finite_blowupChartData_cover h𝔍 hD
   refine ⟨⋃ d ∈ 𝒟, (fun t => d.baseChangeModelBlowupChart t) '' {t | t ∈ d.T ∧ t ≠ 0},
-    hfin.biUnion fun d _ => (d.fin.subset fun t ht => ht.1).image _, ?_, ?_⟩
+    hfin.biUnion fun d _ => (d.fin.subset (t := {t | t ∈ d.T ∧ t ≠ 0}) (by intro t ht; exact ht.1)).image _, ?_, ?_⟩
   · intro A hA
     obtain ⟨d, -, t, ⟨ht, ht0⟩, rfl⟩ := Set.mem_iUnion₂.1 hA
     exact ⟨d.isAffineChart_baseChangeModelBlowupChart hD hr ht ht0, (d.baseChangeModelBlowupChart_fg_isChartDefinedOver t).2.1⟩

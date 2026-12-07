@@ -82,7 +82,7 @@ theorem false_of_isUnitIn_coeff_of_pow_mem_nonunitsIn (hB : SpecLocalizationProp
   classical
   letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
-    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ)).wf
+    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let NS := Submodule.span O (nonunitsIn O)
   let M : AddSubmonoid K := NS.toAddSubmonoid
   have hMm : ∀ y, y ∈ M ↔ y ∈ nonunitsIn O := mem_span_nonunitsIn_iff hB hO

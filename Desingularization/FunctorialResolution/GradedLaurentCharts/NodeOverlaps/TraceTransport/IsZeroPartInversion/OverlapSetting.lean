@@ -127,7 +127,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOv
   have h1 := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeChildren.AwayFromPi.exists_pow_mul_mem_span_of_strictTransformSet hf G _ hy.2.choose_spec
   refine h1.elim fun n hn => ?_
   have h2 : y * single μ a ^ n ∈ Submodule.span V {w | w ∈ G' ∧ w ∈ V} :=
-    Submodule.span_le.2 (fun w hw => hGG w hw.1 hw.2) (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOverlaps.TraceTransport.mem_span_of_le_of_mem_span hXV hn)
+    Submodule.span_le.2 (by intro w hw; exact hGG w hw.1 hw.2) (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOverlaps.TraceTransport.mem_span_of_le_of_mem_span hXV hn)
   have h3 : y * single μ' a' ^ n ∈ Submodule.span V {w | w ∈ G' ∧ w ∈ V} := by
     have e : y * single μ' a' ^ n = (single μ' a' * _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.monomialInverse a μ) ^ n * (y * single μ a ^ n) := by
       have En : (single μ a * _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.monomialInverse a μ) ^ n = 1 := by rw [_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOverlaps.TraceTransport.single_mul_monomialInverse a μ ha, one_pow]

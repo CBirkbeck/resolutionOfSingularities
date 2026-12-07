@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.SemistableReduction.LevelSubrings
 

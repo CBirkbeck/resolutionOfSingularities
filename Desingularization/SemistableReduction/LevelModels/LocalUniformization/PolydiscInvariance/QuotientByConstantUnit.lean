@@ -71,37 +71,37 @@ theorem scale_mul_mul_inv_pow_eq (m' : ℕ) (hm' : m' ≤ N - 1) :
 theorem mem_adjoinedSubalgebra_of_mem_polynomialSubalgebra {F : MvPowerSeries σ K'}
     (hF : F ∈ Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) :
     F ∈ (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) :=
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) :=
   le_sup_left (a := Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) hF
 
 theorem root_mem_adjoinedSubalgebra : weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
         (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree ∈
     (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) :=
-  le_sup_right (b := Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) :=
+  le_sup_right (b := Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree})
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)})
     (Algebra.subset_adjoin rfl)
 
 theorem C_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.integer K') {a : K'}
     (ha : a ∈ Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) :
     C a ∈ quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) :=
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) :=
   le_quotientByConstUnitSubalgebra R' _ (Cx.mem_adjoinedSubalgebra_of_mem_polynomialSubalgebra (C_mem_polynomialSubalgebra ha))
 
 theorem scaledDisplacement_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.integer K') :
     scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) ∈
     quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) := by
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
   refine ⟨-RescaledExtensionHypotheses.clearedCoeff Cx 0, Cx.mem_adjoinedSubalgebra_of_mem_polynomialSubalgebra (Subalgebra.neg_mem _ (Cx.clearedCoeff_mem_polynomialSubalgebra 0)), _, Cx.root_mem_adjoinedSubalgebra, ?_, ?_⟩
   · rw [Cx.constantCoeff_weightedPowerSum]; exact isUnitIn_one R'
   · rw [mul_comm, Cx.scaledDisplacement_mul_weightedPowerSum]
@@ -109,9 +109,9 @@ theorem scaledDisplacement_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk
 def constAddMulSubalgebra (R' : Subalgebra vk.integer K') : Subalgebra vk.integer K where
   carrier := {a | i a ∈ Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N}) ∧
     ∃ E ∈ quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}),
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}),
       ψ (i a) = C (i a) + C ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g))) * E}
   mul_mem' := by
     rintro a b ⟨ha, Ea, hEa, hψa⟩ ⟨hb, Eb, hEb, hψb⟩
@@ -151,9 +151,9 @@ theorem adjoin_insert_le_constAddMulSubalgebra (R' : Subalgebra vk.integer K') :
 
 theorem inv_mul_map_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.integer K') : C (i h)⁻¹ * ψ (i h) ∈
     quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) := by
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
   obtain ⟨-, E, hE, hψE⟩ := Cx.adjoin_insert_le_constAddMulSubalgebra R' Cx.D.mem_adjoin_insert
   rw [hψE, mul_add, ← mul_assoc, ← map_mul, inv_mul_cancel₀ Cx.map_h_ne_zero, map_one,
     ← map_mul (C : K' →+* MvPowerSeries σ K') (i h)⁻¹
@@ -166,9 +166,9 @@ theorem inv_mul_map_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.intege
 
 theorem map_generator_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.integer K') {z : K} (hz : z ∈ s) : ψ (i z) ∈
     quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree}) := by
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
   obtain ⟨-, E, hE, hψE⟩ := Cx.adjoin_insert_le_constAddMulSubalgebra R' (Cx.hm z hz)
   obtain ⟨hU, hU1⟩ := Cx.inv_mul_map_mem_and_constantCoeff_eq_one
   set U := C (i h)⁻¹ * ψ (i h) with hUdef
@@ -199,15 +199,15 @@ theorem map_generator_mem_quotientByConstUnitSubalgebra (R' : Subalgebra vk.inte
 theorem le_comap_quotientByConstUnitSubalgebra (R' : Subalgebra vk.integer K') :
     Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N}) ≤
     (quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree})).comap
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)})).comap
       (AlgHom.restrictScalars vk.integer ψ) := by
   have hA : Algebra.adjoin vk.integer (s : Set K) ≤
       (quotientByConstUnitSubalgebra R' (Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.polynomialSubalgebra (Algebra.adjoin vk.integer (i '' (Algebra.adjoin vk.integer (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin vk.integer {weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin vk.integer {(weightedPowerSum (RescaledExtensionHypotheses.clearedCoeff Cx) (scaledDisplacement i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree})).comap
+        (taylorMoved q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)})).comap
         (AlgHom.restrictScalars vk.integer (ψ.comp i)) :=
     Algebra.adjoin_le fun z hz => Cx.map_generator_mem_quotientByConstUnitSubalgebra R' hz
   apply Algebra.adjoin_le

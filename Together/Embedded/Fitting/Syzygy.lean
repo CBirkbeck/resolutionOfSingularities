@@ -128,7 +128,7 @@ theorem minorsIdeal_eq_top_of_span_le {m : ℕ} {ι : Type*} [Fintype ι] (g : F
       apply (r a).2
       rw [hk]
       exact k.2
-    rw [submatrix_apply, one_apply]
+    rw [submatrix_apply, Matrix.one_apply]
     show s (r b) (r a) = _
     simp only [s, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, h0, mul_zero,
       Finset.sum_const_zero, sub_zero]

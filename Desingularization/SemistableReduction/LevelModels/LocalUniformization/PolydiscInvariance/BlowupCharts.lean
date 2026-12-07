@@ -180,7 +180,7 @@ theorem exists_blowupCharts_preservesCoordinates (hB : SpecLocalizationPropertie
     rw [Fin.prod_univ_succ, Fin.cons_zero]
     simp only [Fin.cons_succ]
     have h1 : η₁.v p ≤ 1 := (hη₁cen.2 p hpR).1
-    have h2 : ∏ b : Fin s, c b ≤ 1 := Finset.prod_le_one (fun b _ => (hcpos b).le) (fun b _ => (hc b).2.le)
+    have h2 : ∏ b : Fin s, c b ≤ 1 := Finset.prod_le_one₀ (fun b _ => (hcpos b).le) (fun b _ => (hc b).2.le)
     have h3 : 0 ≤ ∏ b : Fin s, c b := Finset.prod_nonneg (fun b _ => (hcpos b).le)
     calc η₁.v p * (m₀ * ∏ b : Fin s, c b) ≤ 1 * (m₀ * 1) := by
           apply mul_le_mul h1 (mul_le_mul_of_nonneg_left h2 hm0.le) (by positivity) zero_le_one

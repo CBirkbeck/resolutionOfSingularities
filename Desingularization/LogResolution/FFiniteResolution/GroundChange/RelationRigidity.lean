@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.TensorSpectrumFrameDistance
 import Desingularization.LogResolution.SphericallyCompleteFields.UnramifiedFrameOfWound
 import Desingularization.LogResolution.IsometricExtensions.FiberFinitenessAndFlatDescent

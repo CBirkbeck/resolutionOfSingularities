@@ -158,7 +158,7 @@ theorem coordSubstIsAutomorphism : CoordSubstIsAutomorphism.{u, v} := by
     rw [← constantCoeff_subst hc0 ha, hw i, constantCoeff_X]
   have hwc : IsFormalCoordinateSystem w := by
     refine (coordSystemIffJacobianInvertible K σ w).mpr ⟨hw0, ?_⟩
-    apply Matrix.isUnit_det_of_right_inverse (B := Matrix.of fun i j => constantCoeff (pderiv K j (z' i)))
+    apply Matrix.isUnit_det_of_right_inverse (B := Matrix.of fun i j => constantCoeff (MvPowerSeries.pderiv (R := K) j (z' i)))
     ext i k
     rw [Matrix.mul_apply, Matrix.one_apply]
     have hch := Foliation.CodimOne.PowerSeries.partialDerivChainRule K σ σ z' hc0 (w i) k
@@ -219,12 +219,12 @@ theorem coordSystemDualDerivations : CoordSystemDualDerivations.{u, v} := by
   intro K _ σ _ _ z' hz
   obtain ⟨e, _, heX⟩ := coordSubstIsAutomorphism K σ z' hz
   have hsymm : ∀ j, e.symm (z' j) = X j := fun j => by rw [AlgEquiv.symm_apply_eq, heX]
-  refine ⟨fun i => conjDerivation e (pderiv K i), fun i j => ?_, fun D => ?_⟩
+  refine ⟨fun i => conjDerivation e (MvPowerSeries.pderiv (R := K) i), fun i j => ?_, fun D => ?_⟩
   · rw [conjDerivation_apply, hsymm]
     by_cases h : i = j
     · subst h; rw [pderiv_X_self, map_one, if_pos rfl]
     · rw [pderiv_X_of_ne (Ne.symm h), map_zero, if_neg h]
-  · set E := D - ∑ j, D (z' j) • conjDerivation e (pderiv K j) with hE
+  · set E := D - ∑ j, D (z' j) • conjDerivation e (MvPowerSeries.pderiv (R := K) j) with hE
     have hEz : ∀ k, E (z' k) = 0 := by
       intro k
       rw [hE, Derivation.sub_apply, derivation_sum_apply, sub_eq_zero, Finset.sum_eq_single k]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.MonomialTowers.TowerComposition.Domination
 import Desingularization.WeakFactorization.MonomialTowers.TowerComposition.LogLaurentMonomials
 import Desingularization.Statements

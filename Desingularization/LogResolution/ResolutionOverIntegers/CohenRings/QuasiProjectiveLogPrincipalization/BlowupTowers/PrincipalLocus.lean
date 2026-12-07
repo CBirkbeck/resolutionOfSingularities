@@ -58,7 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isStableOn_blowupLogRegularLocus {s : IdealSheaf k (T.Kf i)} (h : IsStableOnCube V tb B T i s) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V tb (some B.N) (T.X' i) (T.X' i).F.X (blowupLogRegularLocus (T.X' i).F s) s :=
   ⟨h.1, h.2.1, h.2.2.1, fun P hP Q hQ =>
-    h.2.2.2 P (untiltTube_normalizedBlowup_subset _ _ _ (untiltTube_mono (T.X' i).F (fun _ hR => hR.1) hP)) Q hQ⟩
+    h.2.2.2 P (untiltTube_normalizedBlowup_subset _ _ _ (untiltTube_mono (T.X' i).F (by intro R hR; exact hR.1) hP)) Q hQ⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isEquivariant_normalizedBlowup_blowupLogRegularLocus (hGO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularLocusOpen k tb) (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariantOfStableOnBlowup k) (hBb : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantClosedUnderOpenAndMonomialBlowupOverBase k) (hZ : FrobeniusLiftBase k p κ red sb tb φ)
     (hAC : MonicPolynomialsHaveRoots V) (hCy : UntiltFieldIsValued V) (hp : IsAdmissibleBase k p tb B) {s m : IdealSheaf k (T.Kf i)} (hs : IsStableOnCube V tb B T i s)

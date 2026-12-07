@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CommutativeAlgebra.KrullDimAndTrdeg
 import Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GlobalDimensionFormula.GlobalDimensionFormula
 import Mathlib
@@ -54,7 +56,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
   have hcomap : q'.comap (algebraMap (MvPolynomial (Fin n) ℤ) (MvPolynomial (Fin n) ℚ)) = q :=
     IsLocalization.under_map_of_isPrime_disjoint M _ hqp hdis
   have : FaithfulSMul (MvPolynomial (Fin n) ℤ ⧸ q) (MvPolynomial (Fin n) ℚ ⧸ q') := by
-    rw [faithfulSMul_iff_algebraMap_injective, injective_iff_map_eq_zero]
+    rw [faithfulSMul_iff_algebraMap_injective, RingHom.injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [Ideal.Quotient.algebraMap_quotient_map_quotient, Ideal.Quotient.eq_zero_iff_mem] at hx
@@ -74,7 +76,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
         Ideal.Quotient.algebraMap_quotient_map_quotient, ← map_mul, IsLocalization.mk'_spec']
   have e1 := _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.TrivialChart.trdeg_int_eq_of_isAlgebraic (MvPolynomial (Fin n) ℤ ⧸ q) (MvPolynomial (Fin n) ℚ ⧸ q')
   have : Algebra.IsAlgebraic ℤ ℚ := IsLocalization.isAlgebraic ℚ (nonZeroDivisors ℤ)
-  have e2 := trdeg_add_eq ℤ ℚ (A := MvPolynomial (Fin n) ℚ ⧸ q')
+  let C := MvPolynomial (Fin n) ℚ ⧸ q'
+  letI : FaithfulSMul ℚ C :=
+    (faithfulSMul_iff_algebraMap_injective ℚ C).2 (algebraMap ℚ C).injective
+  have e2 := trdeg_add_eq ℤ ℚ (A := C)
   rw [trdeg_eq_zero (R := ℤ) (A := ℚ), zero_add, hd] at e2
   have : Algebra.IsAlgebraic (MvPolynomial (Fin n) ℤ ⧸ q) q.ResidueField :=
     IsLocalization.isAlgebraic q.ResidueField (nonZeroDivisors (MvPolynomial (Fin n) ℤ ⧸ q))

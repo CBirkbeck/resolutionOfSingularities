@@ -67,7 +67,7 @@ lemma residue_spec {A : Subfield P} {G : Subring (P × E₂)} (hG : graded A G)
     rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
   refine exists_near_root hG hroot u n f hf hfn ?_
   have hev : f.eval₂ (formalSeries G) u = u ^ n + ∑ i : Fin n, formalSeries G (c i) * u ^ (i : ℕ) := by
-    simp [f, eval₂_finset_sum]
+    simp [f, eval₂_finsetSum]
   have hterm : ∀ i : Fin n, ‖formalSeries G (c i) * u ^ (i : ℕ)‖ ≤ 1 := fun i =>
     norm_mul_le_one (hc1 i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu)
   have hun : ‖u ^ n‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu
@@ -78,7 +78,7 @@ lemma residue_spec {A : Subfield P} {G : Subring (P × E₂)} (hG : graded A G)
   simp only [fun i : Fin n => residue_mul (hc1 i) (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu :
     ‖u ^ (i : ℕ)‖ ≤ 1), residue_pow hu, hc2]
   have := hq.as_sum
-  rw [this, eval_add, eval_pow, eval_X, eval_finset_sum] at hqu
+  rw [this, eval_add, eval_pow, eval_X, eval_finsetSum] at hqu
   simp only [eval_mul, eval_C, eval_pow, eval_X] at hqu
   rw [← hqu, Fin.sum_univ_eq_sum_range (fun i => q.coeff i * residuePolynomial u ^ i)]
 

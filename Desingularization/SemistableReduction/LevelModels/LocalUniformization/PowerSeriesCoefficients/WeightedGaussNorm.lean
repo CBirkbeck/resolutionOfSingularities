@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.CubeProperties
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.ExistsCubeGaussExtension
@@ -34,7 +35,7 @@ theorem IsMulUltrametricSeminorm.map_sum_le (h : IsMulUltrametricSeminorm a) {β
 
 theorem IsMulUltrametricSeminorm.map_sum_eq_of_forall_lt (h : IsMulUltrametricSeminorm a) {β : Type*} {s : Finset β} {l : β → S} {k : β} (hk : k ∈ s)
     (hmax : ∀ j ∈ s, j ≠ k → a (l j) < a (l k)) : a (∑ i ∈ s, l i) = a (l k) :=
-  IsNonarchimedean.apply_sum_eq_of_lt h.add (fun x => (h.map_neg x).symm) hk hmax
+  IsNonarchimedean.apply_sum_eq_of_lt _ h.add h.map_neg hk hmax
 end
 
 section
@@ -99,7 +100,7 @@ theorem weightedGaussNorm_add_le (h : IsMulUltrametricSeminorm a) (hr : ∀ j, 0
   have e1 := weightedCoeff_le_weightedGaussNorm h hr p d
   have e2 := weightedCoeff_le_weightedGaussNorm h hr q d
   unfold weightedCoeff at *
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   calc a (MvPolynomial.coeff d p + MvPolynomial.coeff d q) * radiusWeight r d
       ≤ max (a (MvPolynomial.coeff d p)) (a (MvPolynomial.coeff d q)) * radiusWeight r d :=
         mul_le_mul_of_nonneg_right (h.add _ _) hw

@@ -19,8 +19,8 @@ lemma coeff_truncation {P : Type u} [NormedField P] {C : Subring P} (D : ℕ →
     (n : ℕ) : (truncation D M x).coeff n = if n ≤ M then (D n x : P) else 0 := by
   classical
   unfold truncation
-  rw [Polynomial.finset_sum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  rw [Polynomial.finsetSum_coeff]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   simp only [Finset.mem_range, Nat.lt_succ_iff]
 

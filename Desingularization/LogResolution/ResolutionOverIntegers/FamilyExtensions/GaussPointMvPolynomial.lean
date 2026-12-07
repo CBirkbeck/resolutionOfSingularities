@@ -18,7 +18,7 @@ theorem mvPolynomial_eval_le_of_coeff_le (hna : IsNonarchimedean v) {σ : Type*}
     show v (_ * _) ≤ M
     rw [map_mul, map_prod]
     have hP : ∏ i ∈ d.support, v (u i ^ d i) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => v.nonneg _) fun i _ => by
+      Finset.prod_le_one₀ (fun _ _ => v.nonneg _) fun i _ => by
         rw [map_pow]
         exact pow_le_one₀ (v.nonneg _) (hu i)
     refine (mul_le_mul_of_nonneg_left hP (v.nonneg _)).trans ?_

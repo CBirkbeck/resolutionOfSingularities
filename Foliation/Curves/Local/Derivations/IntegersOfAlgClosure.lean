@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.Local.Derivations.LocalDerivationStatements
 import Foliation.Curves.Local.Derivations.AlgebraicIntegersInHenselian
 import Foliation.Algebra.OstrowskiAlgClosedStatement
@@ -97,7 +98,7 @@ theorem integersOfAlgClosureEqHenselizationIn (K : IntermediateField k Ω) (hOst
     let Pv : Polynomial (Algebra.normLeOneValuationSubring C) :=
       ∑ i ∈ Finset.range (p.natDegree + 1), monomial i (g (p.coeff i))
     have hPvc : ∀ i, Pv.coeff i = g (p.coeff i) := fun i => by
-      simp only [Pv, finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
+      simp only [Pv, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
       split_ifs with hi
       · rfl
       · rw [coeff_eq_zero_of_natDegree_lt (by omega), hg0]

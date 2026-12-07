@@ -62,7 +62,7 @@ theorem exists_logCoordinates_boundaryIdealWithDivisors {Λ : Type u} [CommRing 
     rw [mem_maximalIdeal, mem_nonunits_iff, isUnit_quotient_mk_iff _ hFFm]
     exact mem_nonunits_iff.1 ((mem_maximalIdeal _).1 h1)
   obtain ⟨yR, hyR⟩ := exists_sup_span_eq_maximalIdeal_of_flat φ hap hflat _ hJ _ hy'm
-    (by rw [MonomialIdealExpansion.map_monomialIdeal _ e φ hQR hchi (fun q hq => hq.1)]; exact maximalIdeal_le_monomialIdeal_sup_span H y' hmx)
+    (by rw [MonomialIdealExpansion.map_monomialIdeal _ e φ hQR hchi (fun q (hq : q ∈ nonUnitExponents ULiftInt.{u} Q T.S z) => hq.1)]; exact maximalIdeal_le_monomialIdeal_sup_span H y' hmx)
   have hmono := nonUnitMonomialIdeal_pulledMonomials_map_eq (localizationAt A P) φl s hs hker hQR hF
   rw [← hN] at hmono
   have hmem : ∀ a ∈ Q.map φl, unitMonomial (pulledMonomials e s) a ∈ localizationAt A P := by
@@ -89,7 +89,7 @@ theorem exists_logCoordinates_boundaryIdealWithDivisors {Λ : Type u} [CommRing 
     · show nonUnitMonomialIdeal (localizationAt A P) (pulledMonomials e s) (Q.map φl) ⊔ _ = _
       rw [hmono]; exact hyR
   · show ringKrullDim (localizationAt A P ⧸ nonUnitMonomialIdeal (localizationAt A P) (pulledMonomials e s) (Q.map φl)) = _
-    rw [hmono, ringKrullDim_quotient_eq_of_map_maximalIdeal_eq Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.ringKrullDim_eq_add_closedFiber_of_flat φ hflat hmax _ hJ, MonomialIdealExpansion.map_monomialIdeal _ e φ hQR hchi (fun q hq => hq.1),
+    rw [hmono, ringKrullDim_quotient_eq_of_map_maximalIdeal_eq Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.ringKrullDim_eq_add_closedFiber_of_flat φ hflat hmax _ hJ, MonomialIdealExpansion.map_monomialIdeal _ e φ hQR hchi (fun q (hq : q ∈ nonUnitExponents ULiftInt.{u} Q T.S z) => hq.1),
       ringKrullDim_quotient_monomialIdeal_eq H]
     exact hdq
   · rw [ringKrullDim_eq_of_map_maximalIdeal_eq Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.ringKrullDim_eq_add_closedFiber_of_flat φ hflat hmax, hdim, hdq, hU, ← hr']

@@ -114,8 +114,10 @@ theorem excFormalFibreAux_derivations (P : Ideal O) [P.IsPrime]
     have hj : algebraMap S Sh (excFormalFibreAux_rho P y hy ((j : B) : P.ResidueField)) =
         algebraMap S Sh (excFormalFibreAux_rho P y hy (bb (e j))) := by
       simp [bb]
-    rw [hj, hD']
-    simp only [e.injective.eq_iff])
+    rw [hj]
+    dsimp only
+    convert hD' (e i) (e j) using 1
+    simp [e.injective.eq_iff])
   choose δ hδ hδl using fun i => excFormalFibreAux_addHom (d i)
   exact ⟨δ, hδl, fun i j => by rw [hδ, hd]⟩
 

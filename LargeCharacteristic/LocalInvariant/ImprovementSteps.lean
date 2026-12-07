@@ -85,7 +85,7 @@ theorem improvement_maximalIdeal_le_radical {n : ℕ}
     show (q.comap φ).IsMaximal
     rw [← heq]
     exact IsLocalRing.maximalIdeal.isMaximal _
-  have hqmax : q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap q hcmax
+  have hqmax : q.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under q hcmax
   exact (IsLocalRing.eq_maximalIdeal hqmax).ge
 
 theorem improvement_coeff_mem_of_mem_maximalIdeal {n : ℕ}

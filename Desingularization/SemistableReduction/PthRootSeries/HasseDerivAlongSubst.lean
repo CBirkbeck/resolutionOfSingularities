@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PthRootSeries.KilledByHasseDerivs
 import Desingularization.SemistableReduction.PthRootSeries.LeadingVarQuotient
 open MvPowerSeries Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.SeparableLocus Desingularization.NonarchimedeanAnalysis.Polydisc
@@ -70,7 +71,7 @@ theorem isKilledByHasseDerivs_subst {j : ℕ} {P : Type u} [NormedField P] (T : 
 theorem hasseDerivAlong_subst {j : ℕ} {P : Type u} [NormedField P] (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hT : ∀ f, constantCoeff (T f) = f) (i : Fin j) (q : ℕ) (hq : 0 < q) (e : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (he0 : ∀ m, constantCoeff (e m) = 0) (he : ∀ m, Desingularization.SemistableReduction.ArtinSchreierDiscs.IsKilledByHasseDerivs T i q (e m)) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
-    hasseDerivAlong T i q (subst e G) = ∑ m, subst e (pderiv P m G) * hasseDerivAlong T i q (e m) := by
+    hasseDerivAlong T i q (subst e G) = ∑ m, subst e (MvPowerSeries.pderiv (R := P) m G) * hasseDerivAlong T i q (e m) := by
   ext I
   have hL : coeff I (hasseDerivAlong T i q (subst e G)) =
       coeff I (hasseDerivAlong T i q (MvPolynomial.aeval e (truncTotal (I.degree + q + 2) G))) :=
@@ -87,7 +88,7 @@ theorem hasseDerivAlong_subst {j : ℕ} {P : Type u} [NormedField P] (T : Desing
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
     rw [← hx, map_add]; omega
   rw [show MvPolynomial.aeval e (MvPolynomial.pderiv m (truncTotal (I.degree + q + 2) G)) =
-      subst e (pderiv P m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) by
+      subst e (MvPowerSeries.pderiv (R := P) m ((truncTotal (I.degree + q + 2) G : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) by
     rw [pderiv_coe, subst_coe]]
   rw [coeff_subst_eq_coeff_aeval_truncTotal e he0 _ (I.degree + 1) x.1 (by omega),
     coeff_subst_eq_coeff_aeval_truncTotal e he0 _ (I.degree + 1) x.1 (by omega)]

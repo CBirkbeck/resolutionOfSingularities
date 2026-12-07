@@ -45,9 +45,11 @@ theorem sum_smul_basisDerivation_apply_coord (h10 : ChartDerivationLatticeBasis 
   rw [TowerChart.finsetSum_derivation_apply]
   push_cast
   rw [Finset.sum_eq_single e]
-  · rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, CodimOne.Local.basisDerivation_isBasisDerivation h10 hT hc e e s hs, if_pos rfl]
+  · change ((g e * c.basisDerivation e s : T.stageField F T.numBlocks) : Ω) = _
+    rw [IntermediateField.coe_mul, CodimOne.Local.basisDerivation_isBasisDerivation h10 hT hc e e s hs, if_pos rfl]
   · intro e' _ hne
-    rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, CodimOne.Local.basisDerivation_isBasisDerivation h10 hT hc e' e s hs, if_neg hne,
+    change ((g e' * c.basisDerivation e' s : T.stageField F T.numBlocks) : Ω) = _
+    rw [IntermediateField.coe_mul, CodimOne.Local.basisDerivation_isBasisDerivation h10 hT hc e' e s hs, if_neg hne,
       mul_zero]
   · exact fun h => absurd (Finset.mem_univ e) h
 
@@ -86,7 +88,8 @@ theorem not_mapsTo_maximalIdeal_of_small_base_coeffs (hStd : IsStandardFramedSet
     push_cast
     refine Finset.sum_induction _ (fun z : Ω => ‖z‖ < 1) (fun a b ha hb' => lt_of_le_of_lt
       (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb')) (by simp) fun e _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, norm_mul]
+    change ‖((gg e * c.basisDerivation e s : T.stageField F T.numBlocks) : Ω)‖ < 1
+    rw [IntermediateField.coe_mul, norm_mul]
     exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hgg e) (hOL ((hb e).1 s hs)).2
   have hV1 := (h10 T hT c hc).2.2.2.1 g1 fun e => (hg1 e).1
   have hV0 := (h10 T hT c hc).2.2.2.1 g0 fun e => (hg0 e).1
@@ -101,7 +104,8 @@ theorem not_mapsTo_maximalIdeal_of_small_base_coeffs (hStd : IsStandardFramedSet
     rw [TowerChart.finsetSum_derivation_apply]
     push_cast
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun e _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, norm_mul]
+    change ‖((g0 e * c.basisDerivation e h : T.stageField F T.numBlocks) : Ω)‖ ≤ _
+    rw [IntermediateField.coe_mul, norm_mul]
     simp only [g0]
     split_ifs with hu
     · simp
@@ -123,7 +127,7 @@ theorem not_mapsTo_maximalIdeal_of_small_base_coeffs (hStd : IsStandardFramedSet
       have e : (∑ e, g1 e • c.basisDerivation e) h = (∑ e, g e • c.basisDerivation e) h + -((∑ e, g0 e • c.basisDerivation e) h) := by
         rw [hsplit, Derivation.add_apply]; abel
       rw [e, neg_zero, Real.exp_zero, one_mul]
-      push_cast
+      rw [IntermediateField.coe_add, IntermediateField.coe_neg]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hV h) (by rw [norm_neg]; exact hW h)))
     (hsmall g1 fun e => (hg1 e).2)
   rintro (⟨s, hs, hns⟩ | hgood)
@@ -336,7 +340,8 @@ theorem thickTower_exists_unitChart (hStd : IsStandardFramedSetup K F) {Dh : Der
           push_cast
           refine Finset.sum_induction _ (fun z : Ω => ‖z‖ < 1) (fun a b ha hb' => lt_of_le_of_lt
             (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb')) (by simp) fun e _ => ?_
-          rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, norm_mul]
+          change ‖((g e * R.basisDerivation e s : A.tower.stageField F A.tower.numBlocks) : Ω)‖ < 1
+          rw [IntermediateField.coe_mul, norm_mul]
           exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) (hgm e) (hOL (((h10 A.tower hT R hR).2.1 e).1 s hs)).2
     refine not_mapsTo_maximalIdeal_of_small_base_coeffs hStd hT hTh hR heta g hlow hgR hgm (fun h => ?_) (hVe ▸ hVg.2)
     have := hall h

@@ -123,7 +123,7 @@ lemma binomialChangeOfBasisCoeff_self (y : Fin n → E) (J : Fin n → Fin p) : 
 lemma norm_binomialChangeOfBasisCoeff_le_one (y : Fin n → E) (hy : ∀ m, ‖y m‖ ≤ 1) (I J : Fin n → Fin p) : ‖binomialChangeOfBasisCoeff y I J‖ ≤ 1 := by
   unfold binomialChangeOfBasisCoeff
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_mul, norm_pow]
   exact mul_le_one₀ (IsUltrametricDist.norm_natCast_le_one E _) (by positivity)
     (pow_le_one₀ (norm_nonneg _) (hy m))

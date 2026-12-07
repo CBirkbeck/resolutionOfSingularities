@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.TruncatedGenericPoint
 open MvPolynomial
 universe u
@@ -73,7 +74,7 @@ theorem aeval_pderiv_coeff_substTruncatedGenericPoint (N : Finset (Fin e →₀ 
     rw [Algebra.algebraMap_self, RingHom.comp_id] at this
     exact this.symm
   rw [h3, h5, h5] at h4
-  rw [h4, coeff_add, coeff_map, coeff_monomial_mul', coeff_map] at h1
+  rw [h4, MvPolynomial.coeff_add_apply, coeff_map, coeff_monomial_mul', coeff_map] at h1
   have h6 := congrArg TrivSqZeroExt.snd h1
   have htr : ∀ a ∈ N, coeff a (aeval (truncatedPolynomial N x₀) (pderiv l Q)) = coeff a (aeval y₀ (pderiv l Q)) := by
     intro a ha

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.DegreeZeroField
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.GradedTranscendenceDegree
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations

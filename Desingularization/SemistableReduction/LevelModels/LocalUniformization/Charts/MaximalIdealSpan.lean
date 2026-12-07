@@ -381,7 +381,7 @@ theorem exists_monic_memIdealSpanSupMaximalIdealOfBase_eval_sub (hθ : θ ∈ R)
   have hcs : ∀ j, (∑ i ∈ Finset.range G.natDegree, C (e i) * X ^ i : V[X]).coeff j =
       if j < G.natDegree then e j else 0 := by
     intro j
-    simp only [finset_sum_coeff, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
+    simp only [finsetSum_coeff, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
     rw [Finset.sum_ite_eq]; simp only [Finset.mem_range]
   have hdeg : (∑ i ∈ Finset.range G.natDegree, C (e i) * X ^ i : V[X]).degree < (G.natDegree : WithBot ℕ) := by
     rw [degree_lt_iff_coeff_zero]

@@ -39,12 +39,11 @@ theorem mem_radicalIn_of_subset_radicalIn {S : Set K} {m g : K} (hS : S ⊆ Desi
       refine ⟨by rw [Subalgebra.smul_def]; exact mul_mem r.2 hx, ?_⟩
       have := (spanComapIdeal R {m}).radical.mul_mem_left r hx'
       convert this using 1
-      exact Subtype.ext (by simp [Subalgebra.smul_def])
   obtain ⟨hgR, n, hn⟩ := hg
   obtain ⟨_, h2⟩ := key _ hn
   refine (mem_radicalIn_iff g).2 ⟨hgR, ?_⟩
   rw [← Ideal.radical_idem]
-  exact ⟨n, by convert h2 using 1; exact Subtype.ext (by simp)⟩
+  exact ⟨n, by convert h2 using 1⟩
 
 end
 

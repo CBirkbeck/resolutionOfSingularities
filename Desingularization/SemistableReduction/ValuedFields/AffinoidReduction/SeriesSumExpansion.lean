@@ -43,11 +43,11 @@ lemma series_eq_sum {d : ℕ} (bas : Fin d → O) (f : (Fin n → Fin p) × Fin 
     ((∑ r, subringOfStalk hO hc (f r) ^ p * galoisOrbit hO bas r.1 r.2 : O) : series n P) =
       SeriesExpansion.functionFamily (fun J => ∑ i, subst c (f (J, i) : series n P) * (bas i : series n P)) := by
   haveI := charP_powerSeries (n := n) (P := P) (p := p)
-  rw [AddSubmonoidClass.coe_finset_sum, SeriesExpansion.functionFamily, Fintype.sum_prod_type]
+  rw [AddSubmonoidClass.coe_finsetSum, SeriesExpansion.functionFamily, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun J _ => ?_
   rw [sum_pow_char, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [galoisOrbit, subringOfStalk, stalk, MulMemClass.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finset_prod,
+  simp only [galoisOrbit, subringOfStalk, stalk, MulMemClass.coe_mul, SubmonoidClass.coe_pow, SubmonoidClass.coe_finsetProd,
     SeriesExpansion.mulX]
   ring
 

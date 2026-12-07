@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.EchelonBasesAndCanonicalSubgroups
 
 open MvPolynomial

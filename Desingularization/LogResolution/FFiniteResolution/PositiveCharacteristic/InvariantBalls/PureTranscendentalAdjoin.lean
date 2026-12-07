@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.GaussExtensionNorm
 open scoped BigOperators
 open MvPowerSeries
@@ -36,7 +37,7 @@ theorem exists_eval₂_eq_of_mem_adjoin (i : K →ₐ[k] K') (v : Fin s → K') 
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy
     refine ⟨P + Q, fun d => ?_, by rw [MvPolynomial.eval₂_add]⟩
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact R₀.add_mem (hP d) (hQ d)
   | mul x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx

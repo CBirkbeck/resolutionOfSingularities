@@ -53,8 +53,8 @@ lemma exists_eq_sum_unitMonomial_mul_pow [hp : Fact p.Prime] [CharP P p] [Perfec
   obtain ⟨a, ha, hdec⟩ := exists_eq_sum_monomial_mul_pow (p := p) (isBounded_coe G g)
   refine ⟨fun I => ⟨a I, mem_of_isBounded G (ha I).1⟩, fun I => (ha I).2, ?_⟩
   apply Subtype.ext
-  simp only [unitMonomial, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
-      SubmonoidClass.coe_finset_prod, G.u_eq]
+  simp only [unitMonomial, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finsetProd, G.u_eq]
   exact hdec
 
 lemma apply_unitMonomial_eq_of_forall_coordinate {R : Type*} [CommRing R] (φ₁ φ₂ : G.O →+* R) (h : ∀ m, φ₁ (G.u m) = φ₂ (G.u m))
@@ -106,7 +106,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
 
 lemma isIntegral_unitMonomial (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (unitMonomial G I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
-  simp only [unitMonomial, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, G.u_eq]
+  simp only [unitMonomial, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, G.u_eq]
   induction (Finset.univ : Finset (Fin j)) using Finset.induction_on with
   | empty => rw [Finset.prod_empty]; exact isIntegral_one
   | insert m s hm ih => rw [Finset.prod_insert hm]; exact isIntegral_mul (isIntegral_pow (isIntegral_X m) _) ih

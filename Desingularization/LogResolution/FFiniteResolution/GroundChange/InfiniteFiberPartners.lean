@@ -58,7 +58,7 @@ theorem ringHom_eq_of_eq_on_pBasis {p : ℕ} [hp : Fact p.Prime] {K : Type u} [F
   have hr0 : 0 ≤ r := (norm_nonneg _).trans (hfg 0)
   have hmon : ∀ I : ι → Fin p, ‖f (∏ i, t i ^ (I i : ℕ))‖ ≤ 1 := fun I => by
     rw [map_prod, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hb i)
   have hmon' : ∀ I : ι → Fin p, f (∏ i, t i ^ (I i : ℕ)) = g (∏ i, t i ^ (I i : ℕ)) := fun I => by
     simp only [map_prod, map_pow, hft]
@@ -158,7 +158,7 @@ theorem norm_monomial_le {Q : Type u} [NormedField Q] {n : ℕ} {w : Fin n → Q
   classical
   have hd : m.degree = ∑ i ∈ m.support, m i := rfl
   rw [Finsupp.prod, norm_prod, hd, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hw i) _
 
 theorem norm_eval₂_le_of_coeff {K Q : Type u} [Field K] [NormedField Q] [IsUltrametricDist Q] {n : ℕ} (T : K →+* Q)

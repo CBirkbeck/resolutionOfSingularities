@@ -208,7 +208,7 @@ theorem admissibleSequencePrimeDivisorTransform : AdmissibleSequencePrimeDivisor
       rw [(hoff w (Or.inl hw)).1]
     rw [h1, BoundarySupportPreimage.mem_support_comap_iff, hS]
     exact ⟨fun h => ⟨h, hw⟩, fun h => h.1⟩
-  have hSN : S ⊆ ((t.M i₀).support : Set t.W) := fun w hw => (hNS w (hS ▸ hw : _ ∈ _ ⁻¹' _).2).2 hw
+  have hSN : S ⊆ ((t.M i₀).support : Set t.W) := fun w hw => (hNS w (hS ▸ hw : w ∈ t.π.base ⁻¹' (((M i₀).support : Set X) \ Z)).2).2 hw
   have hTN : (T : Set t.W) ⊆ ((t.M i₀).support : Set t.W) := hTS ▸ closure_minimal hSN (t.M i₀).support.isClosed
   obtain ⟨q, V, hV⟩ := existsIrreducibleComponentList t.W ((t.M i₀).support : Set t.W) (t.M i₀).support.isClosed
   obtain ⟨j, hj⟩ : ∃ j, V j = T := by
@@ -224,7 +224,7 @@ theorem admissibleSequencePrimeDivisorTransform : AdmissibleSequencePrimeDivisor
     have hVN : (V j : Set t.W) ⊆ ((t.M i₀).support : Set t.W) := by
       rw [← hV.2.1]; exact Set.subset_iUnion (fun j => (V j : Set t.W)) j
     obtain ⟨s, hs⟩ := hSirr.1
-    have hsZ : t.π.base s ∉ Z := (hS ▸ hs : _ ∈ _ ⁻¹' _).2
+    have hsZ : t.π.base s ∉ Z := (hS ▸ hs : s ∈ t.π.base ⁻¹' (((M i₀).support : Set X) \ Z)).2
     have h2 : (V j : Set t.W) ⊆ closure ((V j : Set t.W) ∩ t.π.base ⁻¹' Zᶜ) :=
       subset_closure_inter_of_isPreirreducible_of_isOpen (hV.1 j).2 (hZ.isOpen_compl.preimage hcont)
         ⟨s, h1 (hTS ▸ subset_closure hs), hsZ⟩
@@ -244,7 +244,7 @@ theorem admissibleSequencePrimeDivisorTransform : AdmissibleSequencePrimeDivisor
   refine ⟨⟨hcart, by rw [hsupp], by rw [hsupp]; exact hTirr⟩, ?_, G, ?_, ?_, hG⟩
   · rw [hsupp]
     obtain ⟨s, hs⟩ := hSirr.1
-    exact fun hc => (hS ▸ hs : _ ∈ _ ⁻¹' _).2 (hc (hTS ▸ subset_closure hs))
+    exact fun hc => (hS ▸ hs : s ∈ t.π.base ⁻¹' (((M i₀).support : Set X) \ Z)).2 (hc (hTS ▸ subset_closure hs))
   · exact (ElkikReduction.isInvertibleAt_iff_isEffectiveCartier t.W G).1 fun w =>
       PrincipalTransformCartier.isInvertibleIdeal_of_eq_mul _ _ _ (PrincipalTransformCartier.isInvertibleAt_of_isLocallyGeneratedByNonZeroDivisor hN w) (Or.inr (PrincipalTransformCartier.isInvertibleAt_of_isLocallyGeneratedByNonZeroDivisor hcart w)) (hst w)
   · intro w hw

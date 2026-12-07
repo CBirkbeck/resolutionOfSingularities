@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.HahnFieldEmbeddings.ExtendAlongGauss
 open IntermediateField MvPolynomial
 open scoped NNReal
@@ -39,7 +40,7 @@ theorem extendAlongGauss_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussTup
     simp only [m, coe_evalTupleHom, eval₂_monomial, Finsupp.prod_pow]; rfl
   have hpsum : evalTupleHom (le_sup_left : K ≤ adjoinTuple K a) (mem_adjoinTuple K a) p = ∑ d ∈ p.support, m d := by
     conv_lhs => rw [p.as_sum]
-    rw [map_sum]
+    rw [RingHom.map_finsetSum]
   have hu1 : ∀ d, ‖((m d / evalTupleHom (le_sup_left : K ≤ adjoinTuple K a) (mem_adjoinTuple K a) p : adjoinTuple K a) : Ω)‖ ≤ 1 :=
     fun d => by
       rw [IntermediateField.coe_div, norm_div, div_le_one (norm_pos_iff.2 hip), hm, norm_mul,
@@ -63,7 +64,7 @@ theorem extendAlongGauss_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussTup
     have e1 : integerToAmbient (adjoinTuple K a) (∑ d ∈ p.support, uV d * integerMapOfLE (le_sup_left : K ≤ adjoinTuple K a) (c d)) - 1 =
         ∑ d ∈ p.support, ((m d : adjoinTuple K a) : Ω) /
           ((evalTupleHom (le_sup_left : K ≤ adjoinTuple K a) (mem_adjoinTuple K a) p : adjoinTuple K a) : Ω) * (((c d : K) : Ω) - 1) := by
-      rw [map_sum]
+      rw [RingHom.map_finsetSum]
       conv_lhs => rw [← hs]
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun d _ => ?_
@@ -79,7 +80,7 @@ theorem extendAlongGauss_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussTup
       (fun d => C (uV d) * MvPolynomial.map (integerMapOfLE (le_sup_left : K ≤ adjoinTuple K a)) (C (c d)))
       (fun d _ => mul (const _) (isPresentedFunctionWithResidue_map_integerMapOfLE (le_sup_left : K ≤ adjoinTuple K a) hL (hg d)))
     convert this using 1
-    simp only [map_sum, map_mul, map_C]
+    simp only [RingHom.map_finsetSum, map_mul, map_C]
   · intro P s h
     obtain ⟨h1, h2, -⟩ := extendAlongGauss_spec hG ℓ hℓ P s h
     have hPK : IsIsometricPoint (Desingularization.restrict (normValuation Ω) K) (P.comp (inclusion (le_sup_left : K ≤ adjoinTuple K a))) :=

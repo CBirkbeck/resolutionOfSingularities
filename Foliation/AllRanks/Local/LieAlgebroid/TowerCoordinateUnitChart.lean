@@ -24,6 +24,8 @@ theorem mem_residueFieldAlgClosure_of_isAlgebraic_lowerTowerField (hS : S.IsStan
 
 theorem conj_mem_residueFieldAlgClosure (hS : S.IsStandardRings) {j : ℕ} {a b : Ω} (ha : IsAlgebraic (S.lowerTowerField j) a)
     (hb : b ∈ conjugates (S.lowerTowerField j) a) : b ∈ algClosureInCompletion S.residueField := by
+  letI : Algebra (S.lowerTowerField j) Ω := (S.lowerTowerField j).toAlgebra
+  letI : Module.IsTorsionFree (S.lowerTowerField j) Ω := DivisionSemiring.to_moduleIsTorsionFree
   have hint := ha.isIntegral
   have hb' : Polynomial.aeval b (minpoly (S.lowerTowerField j) a) = 0 := (Polynomial.mem_rootSet.1 hb).2
   have : IsIntegral (S.lowerTowerField j) b := ⟨minpoly (S.lowerTowerField j) a, minpoly.monic hint, by rwa [Polynomial.aeval_def] at hb'⟩

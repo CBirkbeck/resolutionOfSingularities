@@ -22,8 +22,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EventualUnimodularity.grothendieckGroup_fg (hM : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.IsToricMonoid M) : Group.FG (GrothendieckGroup M) := by
   classical
-  obtain ⟨t, ht⟩ := hM.2.2.1.fg_top
-  refine ⟨⟨t.image GrothendieckGroup.of, ?_⟩⟩
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
+  refine Group.isMulFG_iff.2 ⟨t.image GrothendieckGroup.of, ?_⟩
   rw [_root_.eq_top_iff]; intro g _
   obtain ⟨a, b, rfl⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.exists_eq_of_div_of g
   have hm : ∀ m : M, GrothendieckGroup.of m ∈
@@ -117,7 +117,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     x ∈ Set.range (GrothendieckGroup.of (M := M)) := by
   classical
   obtain ⟨k, C, hC⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.EventualUnimodularity.exists_injective_hom_to_lattice hM
-  obtain ⟨t, ht⟩ := hM.2.2.1.fg_top
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
   have hS : ∀ m, GrothendieckGroup.of m ∈
       Submonoid.closure ((t.image GrothendieckGroup.of : Finset _) : Set (GrothendieckGroup M)) := by
     intro m

@@ -15,13 +15,13 @@ section Lin
 variable {K : Type u} [Field K] [CharZero K] {σ : Type v} [Fintype σ] [DecidableEq σ]
 
 theorem constantCoeff_pderiv_C_mul (x : K) (f : MvPowerSeries σ K) (j : σ) :
-    constantCoeff (pderiv K j (C x * f)) = x * constantCoeff (pderiv K j f) := by
+    constantCoeff (MvPowerSeries.pderiv (R := K) j (C x * f)) = x * constantCoeff (MvPowerSeries.pderiv (R := K) j f) := by
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, mvPowerSeries_C_eq_algebraMap,
     Derivation.map_algebraMap, map_zero, MulZeroClass.mul_zero, add_zero, ← mvPowerSeries_C_eq_algebraMap, constantCoeff_C]
 
 theorem linearPartMatrix_comp_coeff (D E : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K))
     (hD : ∀ f, D f ∈ maximalIdeal (MvPowerSeries σ K)) (hE : ∀ f, E f ∈ maximalIdeal (MvPowerSeries σ K))
-    (i j : σ) : constantCoeff (pderiv K j (D (E (X i)))) = ∑ l, linearPartMatrix K E i l * linearPartMatrix K D l j := by
+    (i j : σ) : constantCoeff (MvPowerSeries.pderiv (R := K) j (D (E (X i)))) = ∑ l, linearPartMatrix K E i l * linearPartMatrix K D l j := by
   have h1 := sub_linearTerm_mem_sq _ (hE (X i))
   have h2 := derivation_apply_mem_maximalIdeal_sq hD _ h1
   have h3 := constantCoeff_pderiv_of_mem_sq j h2
@@ -37,25 +37,25 @@ theorem linearPartMatrix_lie (D E : Derivation K (MvPowerSeries σ K) (MvPowerSe
     linearPartMatrix K ⁅D, E⁆ = linearPartMatrix K E * linearPartMatrix K D - linearPartMatrix K D * linearPartMatrix K E := by
   ext i j
   rw [Matrix.sub_apply, Matrix.mul_apply, Matrix.mul_apply]
-  show constantCoeff (pderiv K j (⁅D, E⁆ (X i))) = _
+  show constantCoeff (MvPowerSeries.pderiv (R := K) j (⁅D, E⁆ (X i))) = _
   rw [Derivation.commutator_apply, map_sub, map_sub, linearPartMatrix_comp_coeff D E hD hE, linearPartMatrix_comp_coeff E D hE hD]
 
 theorem linearPartMatrix_smul (r : MvPowerSeries σ K) (D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K))
     (hD : ∀ f, D f ∈ maximalIdeal (MvPowerSeries σ K)) : linearPartMatrix K (r • D) = constantCoeff r • linearPartMatrix K D := by
   ext i j
-  show constantCoeff (pderiv K j (r * D (X i))) = constantCoeff r * constantCoeff (pderiv K j (D (X i)))
+  show constantCoeff (MvPowerSeries.pderiv (R := K) j (r * D (X i))) = constantCoeff r * constantCoeff (MvPowerSeries.pderiv (R := K) j (D (X i)))
   rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, (mvPowerSeries_mem_maximalIdeal_iff _).1 (hD (X i)),
     MulZeroClass.zero_mul, add_zero]
 
 theorem linearPartMatrix_add (D E : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) :
     linearPartMatrix K (D + E) = linearPartMatrix K D + linearPartMatrix K E := by
   ext i j
-  show constantCoeff (pderiv K j (D (X i) + E (X i))) = _
+  show constantCoeff (MvPowerSeries.pderiv (R := K) j (D (X i) + E (X i))) = _
   rw [map_add, map_add]; rfl
 
 theorem linearPartMatrix_zero : linearPartMatrix K (0 : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) = 0 := by
   ext i j
-  show constantCoeff (pderiv K j (0 : MvPowerSeries σ K)) = 0
+  show constantCoeff (MvPowerSeries.pderiv (R := K) j (0 : MvPowerSeries σ K)) = 0
   simp
 
 theorem linearPartMatrix_sum {q : ℕ} (c : Fin q → MvPowerSeries σ K) (b : Fin q → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K))

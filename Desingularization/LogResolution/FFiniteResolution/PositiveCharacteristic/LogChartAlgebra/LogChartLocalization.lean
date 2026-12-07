@@ -35,13 +35,11 @@ theorem mem_radicalIn_iff {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) {x : K
     have hxn : x ^ n ∈ R := pow_mem hx n
     have := (mem_spanIn_iff hT hxn).1 hn
     convert this using 1
-    exact Subtype.ext (by simp)
   · rintro ⟨n, hn⟩
     refine ⟨hx, n, ?_⟩
     have hxn : x ^ n ∈ R := pow_mem hx n
     rw [mem_spanIn_iff hT hxn]
     convert hn using 1
-    exact Subtype.ext (by simp)
 
 theorem radicalIn_eq_of_mem {R : Subalgebra k K} {T₁ T₂ : Set K} (h₁ : T₁ ⊆ R) (h₂ : T₂ ⊆ R)
     (a : ∀ t ∈ T₁, t ∈ radicalIn R T₂) (b : ∀ t ∈ T₂, t ∈ radicalIn R T₁) : radicalIn R T₁ = radicalIn R T₂ := by

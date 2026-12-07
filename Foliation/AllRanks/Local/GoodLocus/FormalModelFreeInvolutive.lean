@@ -85,7 +85,6 @@ theorem pushDerivation_isBasis_freeInvolutive [IsDomain O] [IsRegularLocalRing O
         simp only [A', Option.elim, id, halg, hJx, hq, _root_.mul_add, Finset.sum_add_distrib, Finset.sum_mul]
         rw [add_comm]
         congr 1
-        rw [Finset.sum_mul]
         exact Finset.sum_congr rfl fun j _ => by ring
       intro j
       have := mem_maximalIdeal_of_linear_sum_mem_sq id (fun a b h => h) A' (e ▸ hA) (some j)
@@ -105,7 +104,7 @@ theorem pushDerivation_isBasis_freeInvolutive [IsDomain O] [IsRegularLocalRing O
   have hSG' := (extendedDerivations_free_involutive_isStronglyGood hreg0 hcot TT hinv hext hCH).2 hSG
   have hspanEq : extendedDerivations TT ext = (Submodule.span O' (Set.range δh)).map (restrictScalarsDerivation k) := by
     rw [← extendedDerivations_eq_span hext Z, Submodule.map_span, ← Set.range_comp]
-    congr 1
+    apply congrArg (Submodule.span O' ∘ Set.range)
     funext i
     simp only [Function.comp_apply, hZ, ext]
     rfl

@@ -24,7 +24,7 @@ theorem exists_bounded_derivation_ext_adjoin_of_isGaussTuple {x : Fin N → Ω} 
   have hinj : Function.Injective (algebraMap (MvPolynomial (Fin N) F) (adjoinParams F x)) := by
     intro p q hpq
     have h1 : ((evalAdjoin x (p - q) : adjoinParams F x) : Ω) = 0 := by
-      rw [map_sub, ← halg, ← halg, hpq, sub_self]; rfl
+      rw [RingHom.map_sub, ← halg, ← halg, hpq, sub_self]; rfl
     rw [coe_evalAdjoin] at h1
     exact sub_eq_zero.1 (hev0 _ h1)
   haveI : FaithfulSMul (MvPolynomial (Fin N) F) (adjoinParams F x) :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.MonicSums
 open Polynomial IntermediateField
 open scoped Matrix
@@ -51,7 +52,7 @@ theorem gaussNorm_orthonormal {f : ℕ} (y : Fin f → Ω) (hy1 : ∀ i, ‖y i�
   have hred0 : reduction K₀ (a' i0) ≠ 0 := by
     intro h0
     have := congrArg (fun P => MvPolynomial.coeff I0 P) h0
-    simp only [coeff_reduction, MvPolynomial.coeff_zero] at this
+    simp only [coeff_reduction, MvPolynomial.coeff_zero_apply] at this
     have h1 : (((a' i0).coeff I0 : K₀) : Ω) = 1 := by rw [hcoef]; exact inv_mul_cancel₀ hcΩ
     have := congrArg Subtype.val this
     rw [residueMap_coe K₀ (by rw [h1]; simp), h1, residue_one] at this

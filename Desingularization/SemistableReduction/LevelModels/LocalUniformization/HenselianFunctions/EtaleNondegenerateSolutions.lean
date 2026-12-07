@@ -93,7 +93,6 @@ theorem exists_isIdempotentElem_pow_mul_one_sub_eq_zero {A E F : Type u} [CommRi
     rw [← hx']
     clear hx hx'
     induction x with
-    | zero => exact ⟨0, by simp⟩
     | add x y hx hy =>
       obtain ⟨a, ha⟩ := hx
       obtain ⟨b, hb⟩ := hy

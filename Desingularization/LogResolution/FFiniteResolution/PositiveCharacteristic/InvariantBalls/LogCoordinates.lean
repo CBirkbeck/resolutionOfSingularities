@@ -79,10 +79,7 @@ theorem nonnegOrthant_eq_closure_single (r : ℕ) :
     exact single_one_nonneg i
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG := by
-  classical
-  unfold AddSubmonoid.FG
-  refine ⟨Finset.univ.image fun i : Fin r => (Pi.single i 1 : Fin r → ℤ), ?_⟩
-  rw [nonnegOrthant_eq_closure_single, Finset.coe_image, Finset.coe_univ, Set.image_univ]
+  exact (AddSubmonoid.fg_iff _).2 ⟨_, (nonnegOrthant_eq_closure_single r).symm, Set.finite_range _⟩
 
 theorem mem_nonnegOrthant_of_nsmul_mem {r : ℕ} : ∀ a : Fin r → ℤ, ∀ n : ℕ, 0 < n → n • a ∈ nonnegOrthant r → a ∈ nonnegOrthant r := by
   intro a n hn ha i

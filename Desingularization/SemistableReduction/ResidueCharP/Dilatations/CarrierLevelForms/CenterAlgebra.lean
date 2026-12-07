@@ -20,7 +20,7 @@ theorem mem_imageSubalgebra_iff {K : Type u} [Field K] [Algebra g.Eb K] {L : Fun
     | add x y _ _ hx hy =>
       obtain ⟨f, hf, rfl⟩ := hx
       obtain ⟨f', hf', rfl⟩ := hy
-      exact ⟨f + f', add_mem hf hf', map_add _ _ _⟩
+      exact ⟨f + f', add_mem hf hf', RingHom.map_add _ _ _⟩
     | mul x y _ _ hx hy =>
       obtain ⟨f, hf, rfl⟩ := hx
       obtain ⟨f', hf', rfl⟩ := hy
@@ -49,7 +49,7 @@ theorem DilatationContext.IsLiftOf.prod {ι : Type} (s : Finset ι) {f : ι → 
 
 theorem DilatationContext.IsLiftOf.sub_mem_nonunits (hρ : IsResidueMap X.L X.ξ X.ρ) {f f' : X.L.FormField} {z : X.K'} (h : X.IsLiftOf f z) (h' : X.IsLiftOf f' z) : f - f' ∈ nonunitsIn X.ξ := by
   obtain ⟨a, ha⟩ := h; obtain ⟨b, hb⟩ := h'
-  have : X.ρ (⟨f, a⟩ - ⟨f', b⟩) = 0 := by rw [map_sub, ha, hb, sub_self]
+  have : X.ρ (⟨f, a⟩ - ⟨f', b⟩) = 0 := by rw [RingHom.map_sub, ha, hb, sub_self]
   exact (hρ.ker _).1 this
 
 theorem DilatationContext.IsLiftOf.of_sub_mem_nonunits (hρ : IsResidueMap X.L X.ξ X.ρ) {f f' : X.L.FormField} {z : X.K'} (h : X.IsLiftOf f z) (hm : f - f' ∈ nonunitsIn X.ξ) : X.IsLiftOf f' z := by
@@ -59,7 +59,7 @@ theorem DilatationContext.IsLiftOf.of_sub_mem_nonunits (hρ : IsResidueMap X.L X
     rwa [sub_sub_cancel] at this
   refine ⟨b, ?_⟩
   have : X.ρ (⟨f, a⟩ - ⟨f', b⟩) = 0 := (hρ.ker _).2 hm
-  rw [map_sub, ha, sub_eq_zero] at this
+  rw [RingHom.map_sub, ha, sub_eq_zero] at this
   exact this.symm
 
 theorem DilatationContext.IsLiftOf.ne_zero {f : X.L.FormField} {z : X.K'} (h : X.IsLiftOf f z) (hz : z ≠ 0) : f ≠ 0 := by

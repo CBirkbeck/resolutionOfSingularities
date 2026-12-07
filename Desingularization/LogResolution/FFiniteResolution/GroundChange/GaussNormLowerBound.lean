@@ -145,6 +145,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
+set_option maxHeartbeats 600000 in
 theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSubground k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hv hF hsj Y _he' hjs _hjn Q hQ I hI
   have : CharP K p := (RingHom.charP_iff_charP (algebraMap k K) p).1 inferInstance
@@ -263,7 +264,6 @@ theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSu
   have hcI : c (ψ I) = ((Q.coeff I : Y.T.an.kst) : K) := by
     simp only [c, Finsupp.mapRange_apply]
     rw [Finsupp.mapDomain_apply' S _ hQS' hψ (hQS hI)]
-    rfl
   have hc0 : c ≠ 0 := by
     intro h
     apply MvPolynomial.mem_support_iff.1 hI
@@ -292,7 +292,8 @@ theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSu
     rw [h1, hG]
     refine Finset.sup'_le _ _ fun b hb => ?_
     rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hb)]
-    exact Finset.le_sup' (fun ab => v (∏ i : Fin r, extendByZero t (e0 + d0 + (i : ℕ)) ^ ab.2 i)) hmemψ
+    exact Finset.le_sup' (s := c.support)
+      (fun ab => v (∏ i : Fin r, extendByZero t (e0 + d0 + (i : ℕ)) ^ ab.2 i)) hmemψ
   have hL : (I.prod fun a e => η (tbj a) ^ e) = η (I.prod fun a e => tbj a ^ e) := by
     simp [Finsupp.prod, map_prod, map_pow]
   have hR : MvPolynomial.eval₂ ((η : K →+* P).comp Y.T.an.kst.subtype) (fun a => η (tbj a)) Q =

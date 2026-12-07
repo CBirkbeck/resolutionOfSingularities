@@ -112,15 +112,15 @@ def InverseLimitSurjective : Prop :=
 
 def WeakJacobianCriterion : Prop :=
   ∀ (K : Type u) [Field K] [IsAlgClosed K] [CharZero K] (σ : Type v) [Fintype σ] (P : Ideal (MvPowerSeries σ K)),
-    P.IsPrime → ∀ g ∈ P, (∀ i, pderiv K i g ∈ P) → ∃ s ∉ P, s * g ∈ P ^ 2
+    P.IsPrime → ∀ g ∈ P, (∀ i, MvPowerSeries.pderiv (R := K) i g ∈ P) → ∃ s ∉ P, s * g ∈ P ^ 2
 
 def NotDvdAllPartialDerivatives : Prop :=
   ∀ (K : Type u) [Field K] [CharZero K] (σ : Type v) [Fintype σ] (f : MvPowerSeries σ K), f ≠ 0 → ¬ IsUnit f →
-    ∃ i, ¬ f ∣ pderiv K i f
+    ∃ i, ¬ f ∣ MvPowerSeries.pderiv (R := K) i f
 
 def FormalImplicitFunction : Prop :=
   ∀ (K : Type u) [Field K] [CharZero K] (F : MvPowerSeries (Fin 2) K), constantCoeff F = 0 →
-    constantCoeff (pderiv K 0 F) ≠ 0 →
+    constantCoeff (MvPowerSeries.pderiv (R := K) 0 F) ≠ 0 →
     ∃! s : PowerSeries K, PowerSeries.constantCoeff s = 0 ∧
       MvPowerSeries.subst (![s, PowerSeries.X] : Fin 2 → MvPowerSeries Unit K) F = 0
 

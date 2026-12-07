@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.GenericIntegralPoint
 open MvPolynomial
 
@@ -124,11 +125,11 @@ lemma coeff_mapCoeffsRetraction (F : MvPolynomial σ κ) (I : σ →₀ ℕ) : (
 
 include hadd in
 lemma mapCoeffsRetraction_add (F G : MvPolynomial σ κ) : mapCoeffsRetraction ρ (F + G) = mapCoeffsRetraction ρ F + mapCoeffsRetraction ρ G := by
-  ext I; rw [coeff_add, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_add, hadd]
+  ext I; rw [MvPolynomial.coeff_add_apply, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, coeff_mapCoeffsRetraction ρ hadd, MvPolynomial.coeff_add_apply, hadd]
 
 include hadd in
 lemma mapCoeffsRetraction_zero : mapCoeffsRetraction ρ (0 : MvPolynomial σ κ) = 0 := by
-  ext I; rw [coeff_mapCoeffsRetraction ρ hadd, coeff_zero, coeff_zero, retraction_apply_zero ρ hadd]
+  ext I; rw [coeff_mapCoeffsRetraction ρ hadd, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply, retraction_apply_zero ρ hadd]
 
 include hadd in
 lemma mapCoeffsRetraction_sum {ι' : Type*} (s : Finset ι') (F : ι' → MvPolynomial σ κ) :
@@ -193,7 +194,7 @@ theorem isIntegral_of_isIntegral_map_adjoin {M : ℕ} (x : Fin M → MvPolynomia
     ∑ i ∈ Finset.range (d + 1), Polynomial.monomial i ⟨_, hmem i⟩
   have hcoeff : ∀ n, p'.coeff n = if n < d + 1 then ⟨_, hmem n⟩ else 0 := by
     intro n
-    simp only [p', Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+    simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hn
     · rw [Finset.sum_eq_single n (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hn) h),
         if_pos rfl]
@@ -203,7 +204,7 @@ theorem isIntegral_of_isIntegral_map_adjoin {M : ℕ} (x : Fin M → MvPolynomia
     · refine Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun n hn => ?_
       rw [hcoeff, if_neg (by omega)]
     · rw [hcoeff, if_pos (by omega)]; exact Subtype.ext hd
-  · rw [Polynomial.eval₂_finset_sum, ← hR']
+  · rw [Polynomial.eval₂_finsetSum, ← hR']
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Polynomial.eval₂_monomial]; rfl
 

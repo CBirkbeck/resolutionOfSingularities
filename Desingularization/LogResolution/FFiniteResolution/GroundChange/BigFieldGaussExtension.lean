@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.RelationGap
 import Desingularization.LogResolution.IsometricExtensions.UniqueTaylorMap
 open scoped NNReal

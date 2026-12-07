@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselianPresentation
 open IntermediateField Filter Topology
 open scoped NNReal
@@ -12,6 +13,7 @@ theorem evalPoint_C (P : L →ₐ[k] Ω) (s : Fin 1 → Ω) (c : (restrictValuat
     evalPoint (restrictPoint P (restrictValuation (normValuation Ω) L).integer) s (MvPolynomial.C c) = P (c : L) :=
   Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.ExtendedAction.evalPoint_C _ _ _
 
+set_option maxHeartbeats 850000 in
 theorem hasHenselianPresentation_of_memSubalgebra (H : RadiusHypotheses A z') {sg : Fin 1 → Ω}
     (hsg : IsGaussTuple (normValuation Ω) L.val sg 1) {f : L} (hfS : MemSubalgebra A f) (hf0 : f ≠ 0) : HasHenselianPresentation H f := by
   classical
@@ -101,7 +103,7 @@ theorem hasHenselianPresentation_of_memSubalgebra (H : RadiusHypotheses A z') {s
     rw [hD1, ← Polynomial.eval₂_at_apply, ← Polynomial.eval_map, ← Polynomial.derivative_map, hGtil,
       liftedPolynomial_map_evalPoint H G p hp hOv0 (hsg1 0), Polynomial.derivative_map, hπα]
   have hv1 : π₀ r1 = (f : Ω) * (((Polynomial.derivative G).map act₀.toRingHom).eval ((f : Ω) * π₀ W)) - δL := by
-    rw [hr1, map_sub, map_mul, hvD, hπ₀, evalPoint_C, evalPoint_C]; rfl
+    rw [hr1, RingHom.map_sub, map_mul, hvD, hπ₀, evalPoint_C, evalPoint_C]; rfl
   have hDact : ((Polynomial.derivative G).map act₀.toRingHom).eval (act₀ f) = act₀ g' := eval_map_axisAction H _ _ _ f
   have hb1 : ‖π₀ r1‖ < ‖(δL : Ω)‖ := by
     rw [hv1]

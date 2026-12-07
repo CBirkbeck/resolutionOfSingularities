@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.UltrametricReductionBound
 open scoped NNReal Topology
 open MvPolynomial

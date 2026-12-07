@@ -102,7 +102,7 @@ theorem sncAtLocalizationOfChart_of_boundaryAtLocalizationOfChart (p : Desingula
     ring
   have hbwd := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SncPrincipalIffRegularMonomial.isStrictNormalCrossingsPrincipal_of_regular_monomial (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback h.F.X h.F.π) h.D) (localizationAt (c.blowupChart e) P) (r + s + 1)
     (fun i => E (z' i)) α' (isPartOfRegularSystemOfParameters_of_independentInCotangent _ hind') hα'
-    (by rw [hbd, hgen, spanIn_singleton_mul_unit _ _ _ ((w.isUnit).map E)])
+    (by rw [hbd, hgen, spanIn_singleton_mul_unit _ _ _ ((w.isUnit).map E)]; rfl)
   exact hbwd.1
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncAtChartLocalization

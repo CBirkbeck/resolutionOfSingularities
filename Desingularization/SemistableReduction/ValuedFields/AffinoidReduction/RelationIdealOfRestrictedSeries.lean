@@ -25,7 +25,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
   {ι : F →+* P} (hι : ∀ c, ‖ι c‖ = ‖c‖)
   {M M' : ℕ} {x : Fin M → P} {x' : Fin M' → P}
 
-def relationPolynomial (ι : F →+* P) (x' : Fin M' → P) : Set (TateCarrier (Fin M') F) :=
+noncomputable def relationPolynomial (ι : F →+* P) (x' : Fin M' → P) : Set (TateCarrier (Fin M') F) :=
   tatePolynomial '' {Q | MvPolynomial.eval₂ ι x' Q = 0}
 
 noncomputable def relationIdeal (ι : F →+* P) (x' : Fin M' → P) : Ideal (TateCarrier (Fin M') F) :=

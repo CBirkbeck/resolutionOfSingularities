@@ -11,7 +11,7 @@ section
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FinitelyGeneratedMonoids.exists_finite_generators_of_fg {M : Type u} [CommMonoid M] [hM : Monoid.FG M] (K : Set M) :
     ∃ s : Finset M, (↑s ⊆ K) ∧ ∀ k ∈ K, ∃ i ∈ s, ∃ p : M, k = i * p := by
   classical
-  obtain ⟨g, hg⟩ := hM.fg_top
+  obtain ⟨g, hg⟩ := Monoid.isMulFG_iff.1 hM
   let π : (g → ℕ) → M := fun a => ∏ i : g, i.1 ^ a i
   have hsurj : Function.Surjective π := by
     intro x

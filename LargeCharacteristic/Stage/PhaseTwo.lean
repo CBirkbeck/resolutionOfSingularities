@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.GeneralStep
 import LargeCharacteristic.Stage.PhaseTwoLocal
 
@@ -536,7 +537,7 @@ private theorem span_core (q : Ideal st.algebra) [q.IsPrime]
         obtain ⟨⟨b, hb⟩, hbint⟩ := IsLocalization.exist_integer_multiples_of_finite q.primeCompl c
         choose a ha using fun k => RingHom.mem_rangeS.1 (hbint k)
         have h1 : algebraMap st.algebra (Localization.AtPrime q) (b * y) = algebraMap st.algebra (Localization.AtPrime q) (∑ k, a k * t k) := by
-          rw [map_mul, map_sum, ← hc, Finset.mul_sum]
+          rw [map_mul, RingHom.map_finsetSum, ← hc, Finset.mul_sum]
           refine Finset.sum_congr rfl fun k _ => ?_
           rw [map_mul, ha k, Algebra.smul_def, mul_assoc]
         obtain ⟨⟨u, hu⟩, hu'⟩ := (IsLocalization.eq_iff_exists q.primeCompl (Localization.AtPrime q)).1 h1
@@ -579,7 +580,7 @@ private theorem span_core (q : Ideal st.algebra) [q.IsPrime]
             rw [← hspan]
             exact Ideal.subset_span ⟨k, rfl⟩
         have hσy : algebraMap st.algebra (Localization.AtPrime q) (st.compB (u * b) m * y) ∈ monoSpan (fun k => algebraMap st.algebra (Localization.AtPrime q) (t k)) (fun k => chiLevel χ (ds k)) (chiLevel χ l) ⊔ IsLocalRing.maximalIdeal (Localization.AtPrime q) ^ (K + 1) := by
-          rw [heq, map_sum]
+          rw [heq, RingHom.map_finsetSum]
           exact Ideal.sum_mem _ fun k _ => hterm k
         rw [map_mul] at hσy
         exact (Ideal.unit_mul_mem_iff_mem _

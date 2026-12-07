@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.DerivationKernel
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 namespace Desingularization.LogResolution.AnalyticFrames.HasseTaylorTransport

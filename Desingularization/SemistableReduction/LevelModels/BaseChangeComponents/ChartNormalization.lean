@@ -24,7 +24,7 @@ theorem isIntegral_of_isIntegral_normalization {A : Subalgebra vk.integer K} {x 
   let _ : Algebra A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) := (Subalgebra.inclusion (Desingularization.SemistableReduction.SemistableCharts.ChartSections.le_normalization A)).toRingHom.toAlgebra
   have : IsScalarTower A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1 (Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.mem_normalization_iff.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (Desingularization.SemistableReduction.TerminalPresentations.ValuationSpaceFamilies.StableBlowupConditions.mem_normalization_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem exists_notMem_isIntegral_mul_of_isIntegral_localizationAt {A : Subalgebra vk.integer K} {p : Ideal A} (hp : p.IsPrime) {x : K} (hx : IsIntegral (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) x) :

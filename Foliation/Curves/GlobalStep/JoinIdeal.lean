@@ -11,7 +11,7 @@ variable {k K : Type u} [Field k] [CharZero k] [Field K] [Algebra k K] (d : Join
 
 noncomputable def joinIdeal (C : ℕ) : IdealSheaf k K := deltaComparisonIdeal d.D d.X d.W d.β d.J₀ d.J₁ d.V₀ d.V₁ d.m C
 
-def joinIdealBlowup (C : ℕ) : Model k K := normalizedBlowup d.joinOpen (d.joinIdeal C)
+noncomputable def joinIdealBlowup (C : ℕ) : Model k K := normalizedBlowup d.joinOpen (d.joinIdeal C)
 
 theorem localEq₀_congr {R R' : Subalgebra k K} (h : d.pointBelow₀ R = d.pointBelow₀ R') : d.localEq₀ R = d.localEq₀ R' := by
   unfold localEq₀; rw [h]

@@ -229,7 +229,7 @@ theorem exists_extend_and_ext_of_isSeparable {K F : IntermediateField k Ω} (h :
   haveI : IsScalarTower k K F := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower K F Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsSeparable K F := ⟨fun x =>
-    IsSeparable.of_algHom (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
+    IsSeparable.of_algHom _ (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
   haveI : Algebra.FormallyEtale K F := Algebra.FormallyEtale.of_isSeparable K F
   refine ⟨fun D => ?_, fun D₁ D₂ hD => ?_⟩
   · obtain ⟨D', hD'⟩ := exists_comp_algebraMap_eq_of_formallyEtale (R := k) (S := K) (T := F) (M := Ω) D

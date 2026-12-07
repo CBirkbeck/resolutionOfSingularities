@@ -79,7 +79,7 @@ theorem SubfieldCompositum.exists_finset_mem_compositum_of_mem (F : FunctionFiel
     rintro op hop a b ⟨t1, h1, h1'⟩ ⟨t2, h2, h2'⟩
     exact ⟨t1 ∪ t2, fun a ha => (Finset.mem_union.1 ha).elim (h1 a) (h2 a), fun E'' h =>
       hop _ _ _ (h1' E'' fun a ha => h a (Finset.mem_union_left _ ha)) (h2' E'' fun a ha => h a (Finset.mem_union_right _ ha))⟩
-  refine Subfield.closure_induction (p := fun x _ => ∃ t : Finset g.Eb, (∀ a ∈ t, a ∈ E') ∧
+  refine Subfield.closure_induction (motive := fun x _ => ∃ t : Finset g.Eb, (∀ a ∈ t, a ∈ E') ∧
     ∀ E'' : Subfield g.Eb, (∀ a ∈ t, a ∈ E'') → x ∈ SubfieldCompositum.compositum F E'') ?_ ?_ ?_ ?_ ?_ ?_ hx
   · rintro _ (⟨y, rfl⟩ | ⟨a, ha, rfl⟩)
     · exact ⟨∅, fun a ha => absurd ha (Finset.notMem_empty a), fun E'' _ => SubfieldCompositum.inclusion_mem_compositum F E'' y⟩

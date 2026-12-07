@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.Complements.NormalizedBlowupCharts.BlowupChartPropositions
 import Mathlib
 namespace Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts
@@ -64,7 +65,7 @@ open MvPolynomial Cardinal
 variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] {KY : Type u} [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {N : ℕ} {s : Fin (N + 1) → KY}
 
-def twoChartSubalgebra (s : Fin (N + 1) → KY) (a : Fin (N + 1)) : Subalgebra Λ KY :=
+noncomputable def twoChartSubalgebra (s : Fin (N + 1) → KY) (a : Fin (N + 1)) : Subalgebra Λ KY :=
   Algebra.adjoin Λ (Set.range (chartZeroCoord s) ∪ Set.range (chartCoord s a))
 
 theorem chartZeroCoord_mem_twoChartSubalgebra (a : Fin (N + 1)) (i : Fin N) : chartZeroCoord s i ∈ twoChartSubalgebra (Λ := Λ) s a :=

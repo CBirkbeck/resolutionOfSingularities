@@ -111,14 +111,14 @@ variable {K : Type u} [Field K] {σ σ' τ : Type}
 theorem mapDomain_add_mapDomain_apply_left {e : σ → σ'} {e' : τ → σ'} (he : Function.Injective e) (hdis : ∀ x a, e x ≠ e' a)
     (d : σ →₀ ℕ) (γ : τ →₀ ℕ) (x : σ) :
     (Finsupp.mapDomain e d + Finsupp.mapDomain e' γ) (e x) = d x := by
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply he, Finsupp.mapDomain_of_notMem_range, add_zero]
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective he, Finsupp.mapDomain_of_notMem_range, add_zero]
   rintro ⟨a, ha⟩
   exact hdis x a ha.symm
 
 theorem mapDomain_add_mapDomain_apply_right {e : σ → σ'} {e' : τ → σ'} (he' : Function.Injective e') (hdis : ∀ x a, e x ≠ e' a)
     (d : σ →₀ ℕ) (γ : τ →₀ ℕ) (a : τ) :
     (Finsupp.mapDomain e d + Finsupp.mapDomain e' γ) (e' a) = γ a := by
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply he', Finsupp.mapDomain_of_notMem_range, zero_add]
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective he', Finsupp.mapDomain_of_notMem_range, zero_add]
   rintro ⟨x, hx⟩
   exact hdis x a hx
 

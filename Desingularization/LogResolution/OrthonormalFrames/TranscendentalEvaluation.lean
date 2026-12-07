@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.LiftToUnitBall
 open scoped NNReal
 open MvPowerSeries Set
@@ -88,7 +89,7 @@ theorem eval₂_ne_zero_of_transcendental (K' : Subfield P) (y : Fin m → MvPow
   have hFt0 : Ft ≠ 0 := by
     intro h
     have := hFt J₁
-    rw [h, MvPolynomial.coeff_zero, ZeroMemClass.coe_zero] at this
+    rw [h, MvPolynomial.coeff_zero_apply, ZeroMemClass.coe_zero] at this
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).2 hF1 this.symm
   have hGb0 : Gb ≠ 0 := by
     rw [hGbFt]

@@ -23,7 +23,7 @@ def residuePreimage (hρ : IsResidueMap L ξ ρ) (R' : Subalgebra kk K') : Subal
     rintro a b ⟨ha, ea⟩ ⟨hb, eb⟩
     exact ⟨ξ.add_mem ha hb, by
       have : (⟨a + b, ξ.add_mem ha hb⟩ : ξ) = ⟨a, ha⟩ + ⟨b, hb⟩ := rfl
-      rw [this, map_add]; exact R'.add_mem ea eb⟩
+      rw [this, RingHom.map_add]; exact R'.add_mem ea eb⟩
   algebraMap_mem' := by
     intro c
     refine ⟨ξ.algebraMap_mem c, ?_⟩
@@ -65,7 +65,7 @@ theorem apply_mem_nonUnits_imageSubalgebra_of_mem_nonunitsIn (hρ : IsResidueMap
   refine ⟨apply_mem_imageSubalgebra ρ f hf.1, fun hu => hf.2 ?_⟩
   obtain ⟨g', hg, hge⟩ := exists_eq_residue_of_mem_residueImage hρ hRξ hu.2.2
   have h1 : ρ (f * g') = 1 := by rw [map_mul, hge]; exact mul_inv_cancel₀ hu.2.1
-  have h0 : ρ (1 - f * g') = 0 := by rw [map_sub, h1, map_one, sub_self]
+  have h0 : ρ (1 - f * g') = 0 := by rw [RingHom.map_sub, h1, map_one, sub_self]
   have hn : ¬ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IsUnitIn ξ ((1 - f * g' : ξ) : L.FormField) := fun hu' => (apply_ne_zero_iff_isUnitIn hρ _).2 hu' h0
   have hfg : (f : L.FormField) * g' ∈ R := R.mul_mem hf.1 hg
   rcases hR _ hfg with h | h
@@ -102,7 +102,7 @@ theorem isLocalSubalgebra_residuePreimage (hρ : IsResidueMap L ξ ρ) {R' : Sub
   rcases hR' _ hx' with hu | hu
   · exact Or.inl (isUnitIn_residuePreimage_of_isUnitIn_apply hρ ⟨x, h⟩ hu)
   · right
-    have e : ρ (1 - ⟨x, h⟩) = 1 - ρ ⟨x, h⟩ := by rw [map_sub, map_one]
+    have e : ρ (1 - ⟨x, h⟩) = 1 - ρ ⟨x, h⟩ := by rw [RingHom.map_sub, map_one]
     rw [← e] at hu
     exact isUnitIn_residuePreimage_of_isUnitIn_apply hρ _ hu
 

@@ -86,7 +86,7 @@ theorem isGeneratedOn_preimageIdeal (hB : SubalgebraSpectrumProperties k) (hV : 
       rintro z ⟨f, hf, rfl⟩
       rw [← hTe R' hR'N]
       exact (hf.2 f.2).2 R' hR'N
-    obtain ⟨h2, hz⟩ := exists_apply_mem_spanIn_of_mem_spanIn hRξ hb.2.2.1 (fun f hf => hOξ hf.1) hsub hx
+    obtain ⟨h2, hz⟩ := exists_apply_mem_spanIn_of_mem_spanIn hRξ hb.2.2.1 (by intro f hf; exact hOξ hf.1) hsub hx
     exact hz
 
 theorem isCoherentIdeal_preimageIdeal (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizationFinite k) (hρ : IsResidueMap ξ ρ)

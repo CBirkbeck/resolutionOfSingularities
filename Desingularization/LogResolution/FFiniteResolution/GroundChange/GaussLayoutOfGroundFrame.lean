@@ -28,6 +28,7 @@ def ClosureEqOfImmediateSeparable : Prop :=
 
 variable {k p}
 
+set_option maxHeartbeats 600000 in
 theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K] [NormedField P] {v : Valuation K ℝ≥0} (G : Ground p K v)
     (η : K →+* P) (hη : ∀ g, ‖η g‖ = v g) {n : ℕ} (t : Fin n → K) (s : ℕ) (hL : GaussAndValueIndependence p G t s 0) :
     ∃ d0 r : ℕ, s = G.e + d0 + r ∧
@@ -116,7 +117,8 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
         · rw [h0, map_zero, norm_zero, zero_mul]; exact NNReal.coe_nonneg _
         · have hmem : key i ∈ c.support := Finsupp.mem_support_iff.mpr (by rw [hcapp i]; exact h0)
           rw [hcfn i h0, one_mul, hxn i, NNReal.coe_le_coe]
-          exact Finset.le_sup' (fun ab => v (∏ i : Fin r, extendByZero t (G.e + d0 + (i : ℕ)) ^ ab.2 i)) hmem
+          exact Finset.le_sup' (s := c.support)
+            (fun ab => v (∏ i : Fin r, extendByZero t (G.e + d0 + (i : ℕ)) ^ ab.2 i)) hmem
   · intro bz hbz
     apply hI bz
     have : ‖η (∏ l : Fin r, extendByZero t (G.e + d0 + (l : ℕ)) ^ bz l)‖ = 1 := by simpa [map_prod, map_zpow₀] using hbz

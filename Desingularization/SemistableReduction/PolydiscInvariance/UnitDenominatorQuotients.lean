@@ -65,12 +65,12 @@ theorem scale_mul_mul_inv_pow (m' : ℕ) (hm' : m' ≤ N - 1) :
 theorem mem_of_mem_polynomialSubalgebra {F : MvPowerSeries σ K'}
     (hF : F ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) :
     F ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)} :=
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))} :=
   le_sup_left (a := polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) hF
 
 theorem weightedPowerSum_mem : weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
@@ -80,35 +80,35 @@ theorem weightedPowerSum_mem : weightedPowerSum (equationCoeff i (i (h ^ (N - 2)
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
         ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree) ∈
     polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)} :=
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))} :=
   le_sup_right (a := polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ)
     (Algebra.subset_adjoin rfl)
 
 theorem C_mem_unitDenominatorQuotients (R' : Subalgebra k K') {a : K'}
     (ha : a ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) :
     C a ∈ unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) :=
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}) :=
   le_unitDenominatorQuotients R' _ (Cx.mem_of_mem_polynomialSubalgebra (C_mem_polynomialSubalgebra ha))
 
 theorem scaledDisplacement_mem_unitDenominatorQuotients (R' : Subalgebra k K') :
     scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) ∈
     unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}) := by
   refine ⟨-(equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
@@ -120,12 +120,12 @@ theorem scaledDisplacement_mem_unitDenominatorQuotients (R' : Subalgebra k K') :
 def affineImageSubalgebra (R' : Subalgebra k K') : Subalgebra k K where
   carrier := {a | i a ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) ∧
     ∃ E ∈ unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}),
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}),
       ψ (i a) = C (i a) + C ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) *
         i (Polynomial.eval θ (Polynomial.derivative g))) * E}
   mul_mem' := by
@@ -162,12 +162,12 @@ theorem adjoin_le_affineImageSubalgebra (R' : Subalgebra k K') : Algebra.adjoin 
 
 theorem C_inv_mul_map_mem_unitDenominatorQuotients (R' : Subalgebra k K') : C (i h)⁻¹ * ψ (i h) ∈
     unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}) := by
   obtain ⟨-, E, hE, hψE⟩ := Cx.adjoin_le_affineImageSubalgebra R' Cx.D.mem_adjoin
   rw [hψE, mul_add, ← mul_assoc, ← map_mul, inv_mul_cancel₀ Cx.map_ne_zero, map_one,
     ← map_mul (C : K' →+* MvPowerSeries σ K') (i h)⁻¹ ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) *
@@ -181,12 +181,12 @@ theorem C_inv_mul_map_mem_unitDenominatorQuotients (R' : Subalgebra k K') : C (i
 
 theorem map_mem_unitDenominatorQuotients_of_mem (R' : Subalgebra k K') {z : K} (hz : z ∈ s) : ψ (i z) ∈
     unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)}) := by
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}) := by
   obtain ⟨-, E, hE, hψE⟩ := Cx.adjoin_le_affineImageSubalgebra R' (Cx.hm z hz)
   obtain ⟨hU, hU1⟩ := Cx.C_inv_mul_mem_and_constantCoeff_eq_one
   set U := C (i h)⁻¹ * ψ (i h) with hUdef
@@ -218,20 +218,20 @@ theorem map_mem_unitDenominatorQuotients_of_mem (R' : Subalgebra k K') {z : K} (
 theorem le_comap_unitDenominatorQuotients (R' : Subalgebra k K') :
     Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) ≤
     (unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)})).comap ψ := by
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))})).comap ψ := by
   have hA : Algebra.adjoin k (s : Set K) ≤
       (unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
-      Algebra.adjoin k {weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
+      Algebra.adjoin k {(weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
-        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree)})).comap (ψ.comp i) :=
+        ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))})).comap (ψ.comp i) :=
     Algebra.adjoin_le fun z hz => Cx.map_mem_unitDenominatorQuotients_of_mem R' hz
   apply Algebra.adjoin_le
   rintro _ (⟨a, ha, rfl⟩ | hu)

@@ -24,8 +24,8 @@ theorem span_pow_variables [Fact p.Prime] [CharP P p] (Y : ChartDatum p η t (j 
     (hβ : ∀ m, Y.tay' (parameter Y m) = Y.β' m) (hJ : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsLocallyConstant (jacobian Y.β')) :
     ∀ x : Y.T.K', ∃ c : (Fin (j + 1) → Fin p) → Y.T.K', x = ∑ I, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.monomial (parameter Y) I * c I ^ p := by
   have : CharP Y.T.K' p := Subfield.charP Y.T.K' p
-  have hdet : IsUnit (Matrix.of fun a l => pderiv P l (Y.tay' (parameter Y a))).det := by
-    have e : (Matrix.of fun a l => pderiv P l (Y.tay' (parameter Y a))).det = jacobian Y.β' := by
+  have hdet : IsUnit (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (Y.tay' (parameter Y a))).det := by
+    have e : (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (Y.tay' (parameter Y a))).det = jacobian Y.β' := by
       simp only [hβ, jacobian, ← SeriesComposition.pderiv_eq]
     rw [e, MvPowerSeries.isUnit_iff_constantCoeff, isUnit_iff_ne_zero]
     exact hJ.1

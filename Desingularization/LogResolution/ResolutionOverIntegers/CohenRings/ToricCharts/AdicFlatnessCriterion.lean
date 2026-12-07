@@ -64,7 +64,7 @@ theorem isAdicComplete_quotient_span_sub_mul {S : Type*} [CommRing S] [IsNoether
   have : IsPrecomplete (Ideal.span {p, c}) (S ⧸ Ideal.span {p - c * g}) :=
     isPrecomplete_quotient (Ideal.span {p, c}) (Ideal.span {p - c * g})
   have : IsHausdorff (Ideal.span {p, c}) (S ⧸ Ideal.span {p - c * g}) :=
-    IsHausdorff.of_le_jacobson _ _ (IsAdicComplete.le_jacobson_bot _)
+    IsHausdorff.of_le_jacobson _ _ (IsAdicComplete.le_jacobson _)
   exact ⟨⟩
 
 theorem flat_of_quotient_pow_equiv_of_isAdicComplete {A B : Type*} [CommRing A] [IsNoetherianRing A] [CommRing B] (ι : A →+* B)

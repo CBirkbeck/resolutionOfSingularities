@@ -100,7 +100,7 @@ theorem exists_monomial_of_one_mem [Desingularization.PerfectBaseField k] (S : S
     exact Submodule.span_mono hst hf
   rw [GradedExtension.degreeIdeal] at h1
   have h1' := Submodule.span_le.mpr hsub h1
-  obtain ⟨f, ⟨hfW, n, hn, hfn⟩, hfu⟩ := exists_isUnitIn_of_one_mem_span hlocA (fun f hf => hWle hf.1) h1'
+  obtain ⟨f, ⟨hfW, n, hn, hfn⟩, hfu⟩ := exists_isUnitIn_of_one_mem_span hlocA (by intro f hf; exact hWle hf.1) h1'
   obtain ⟨g, hg⟩ : ∃ g, f = F.embedding g * F.gradingElement ^ n := (F.mem_grading_iff n f).1 hfn
   have hgI : g ∈ weightIdeal F Wd.charts n R0 := by
     rw [weightIdeal]

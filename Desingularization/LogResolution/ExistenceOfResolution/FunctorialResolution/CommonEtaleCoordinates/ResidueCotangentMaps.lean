@@ -62,7 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hg : Function.Surjective g := KaehlerDifferential.map_surjective ℤ A R
   obtain ⟨l, hl⟩ := Module.projective_lifting_property g LinearMap.id hg
   have h01 : (Function.Injective f ∧ ∃ l, g ∘ₗ l = LinearMap.id) →
-      (Function.Surjective g ∧ ∃ l, l ∘ₗ f = LinearMap.id) := (hex.split_tfae'.out 0 1).mp
+      (Function.Surjective g ∧ ∃ l, l ∘ₗ f = LinearMap.id) := (hex.split_tfae'.out 1 2).mp
   obtain ⟨-, r, hr⟩ := h01 ⟨hf, l, hl⟩
   have hid : (r.baseChange (IsLocalRing.ResidueField R)).comp (f.baseChange _) = LinearMap.id := by
     rw [← LinearMap.baseChange_comp, hr, LinearMap.baseChange_id]

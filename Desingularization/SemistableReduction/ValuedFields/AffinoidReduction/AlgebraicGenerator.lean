@@ -19,7 +19,7 @@ lemma not_algebraicIndependent_of_isAlgebraic {E : Type u} [Field E] (K' : Subfi
   rw [Matroid.eRk_closure_eq] at h1
   have h2 := (AlgebraicIndependent.matroid K' E).eRk_le_encard (range z)
   have h3 : (m : ℕ∞) + 1 ≤ (range W).encard := by
-    have := hind.injective.encard_range; simpa using this
+    have := hind.injective.encard_range; simpa using this.ge
   have h4 : (range z).encard ≤ m := by
     have := Set.encard_image_le z (Set.univ : Set (Fin m))
     rw [Set.image_univ, Set.encard_univ] at this

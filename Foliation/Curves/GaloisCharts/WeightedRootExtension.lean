@@ -48,7 +48,7 @@ theorem existsWeightedRootExtension : ExistsWeightedRootExtension.{u} := by
     exact hQ.mem_of_pow_mem _ hx
   have hMne : M ≠ ⊤ := by
     obtain ⟨N, hN, -⟩ := Ideal.exists_le_maximal (⊥ : Ideal S) bot_ne_top
-    have hNc : (N.comap (algebraMap O S)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal N
+    have hNc : (N.comap (algebraMap O S)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal N
     have hNm : N.comap (algebraMap O S) = maximalIdeal O := IsLocalRing.eq_maximalIdeal hNc
     intro htop
     have := hprime N hN.isPrime (le_of_eq hNm.symm)

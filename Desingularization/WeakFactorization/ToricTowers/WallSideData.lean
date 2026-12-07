@@ -126,7 +126,7 @@ variable {k K L : Type u} [Field k] [Field K] [Algebra k K] [Field L] [Algebra k
 def chamber : Chamber S.fieldMap := if S.sign = 1 then S.wallSpace.plus else S.wallSpace.minus
 def bound : ℕ := S.wallSpace.weightBound
 noncomputable def weights : Finset ℤ := weightRange S.bound'
-def weightedSpace : _root_.Desingularization.LogRegularModels.Model k K := weightedModel S.fieldMap S.wallSpace S.bound'
+noncomputable def weightedSpace : _root_.Desingularization.LogRegularModels.Model k K := weightedModel S.fieldMap S.wallSpace S.bound'
 def _root_.Desingularization.WeakFactorization.ToricTowers.WallSideData.weightIdeal (l : ℤ) : _root_.Desingularization.LogRegularModels.IdealSheaf k K := _root_.Desingularization.LogRegularModels.pullback S.wallSpace.space (_root_.Desingularization.WeakFactorization.weightIdeal S.fieldMap S.wallSpace.charts l)
 def Admissible : Prop := (S.sign = 1 ∨ S.sign = -1) ∧ 0 < S.bound' ∧
   (∀ l ∈ S.weights, ∀ x ∈ S.wallSpace.space, ∃ f ∈ _root_.Desingularization.WeakFactorization.weightIdeal S.fieldMap S.wallSpace.charts l x, f ≠ 0) ∧

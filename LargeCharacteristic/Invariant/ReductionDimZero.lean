@@ -71,7 +71,7 @@ theorem reductionDimZero_exists_const [Fact p.Prime] (S : Setting p 0) (F : Moni
     rwa [natDegree_map, hd1, pow_one, natDegree_X_sub_C] at this
   obtain ⟨z, hz⟩ := hmem
   have hzint : IsIntegral (PowerSeries S.k) z := by
-    rw [← isIntegral_algebraMap_iff (algebraMap K S.K').injective, hz]
+    rw [← isIntegral_algebraMap_iff (B := S.K'), hz]
     exact reductionConst_isIntegral S F c hadm i
   obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.1 hzint
   have hwK : algebraMap (PowerSeries S.k) S.K' w = c₀ := by

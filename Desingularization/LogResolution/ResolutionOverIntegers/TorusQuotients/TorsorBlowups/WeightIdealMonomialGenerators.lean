@@ -57,7 +57,7 @@ theorem weightIdealMonomialOfMonomialsOfLe : WeightIdealMonomialOfMonomialsOfLe 
   refine Set.Subset.antisymm ?_ ?_
   swap
   · intro x hx
-    exact (Submodule.span_le.2 (fun y hy => hy.1)) hx
+    exact (Submodule.span_le.2 (by intro y hy; exact hy.1)) hx
   intro x hx
   refine (Submodule.span_le (p := Submodule.span R' (weightIdeal G' l R' ∩ boundaryMonoid π' R'))).2 ?_ hx
   rintro f ⟨hfR, d, hfd⟩

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.AdicRegularityDescent.AwayPolynomialMap
 import Desingularization.FunctorialResolution.AdicRegularityDescent.ModBijectivity
 import Desingularization.FunctorialResolution.AdicRegularityDescent.PulledBackIdeal
@@ -134,9 +135,9 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
   have hker : ∀ r, φ r = 0 → MvPolynomial.C e * r = 0 := by
     intro r hr
     ext m
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply]
     apply (_root_.Desingularization.FunctorialResolution.FormalTubes.ChartRegularity.away_idempotent_algebraMap_eq_zero_iff he _).1
-    rw [← MvPolynomial.coeff_map, ← hφ, hr, MvPolynomial.coeff_zero]
+    rw [← MvPolynomial.coeff_map, ← hφ, hr, MvPolynomial.coeff_zero_apply]
   obtain ⟨b, hb1⟩ := (hθ 1).1 (algebraMap (MvPolynomial (Fin c) A₁) _ (MvPolynomial.C e))
   obtain ⟨w, hw⟩ := Ideal.mem_span_singleton'.1 hb1
   have hb : algebraMap (MvPolynomial (Fin c) A₁) (_root_.Desingularization.FunctorialResolution.FormalTubes.ParameterCompletion (MvPolynomial (Fin c) A₁) (MvPolynomial.C TA)) (MvPolynomial.C e)

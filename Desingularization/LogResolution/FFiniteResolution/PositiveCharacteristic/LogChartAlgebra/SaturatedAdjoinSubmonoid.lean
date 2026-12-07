@@ -39,7 +39,7 @@ theorem mem_saturatedAdjoinSubmonoid_of_nsmul_mem (Q : AddSubmonoid (Fin r → �
 theorem saturatedAdjoinSubmonoid_fg (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r → ℤ)) (j : Fin r → ℤ)
     (hQ : Q.FG) (hΓ : Γ.Finite) : (saturatedAdjoinSubmonoid Q Γ j).FG := by
   classical
-  obtain ⟨S, hS⟩ := hQ
+  obtain ⟨S, hS, -⟩ := hQ.exists_minimal_closure_eq
   have hT : ((S : Set (Fin r → ℤ)) ∪ (fun g => g - j) '' Γ).Finite := S.finite_toSet.union (hΓ.image _)
   set T := hT.toFinset with hTdef
   have hG : AddSubmonoid.closure ((Q : Set (Fin r → ℤ)) ∪ (fun g => g - j) '' Γ) =
@@ -50,8 +50,7 @@ theorem saturatedAdjoinSubmonoid_fg (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set
   let P : Set (Fin r → ℤ) := {y | y ∈ saturationAdjoin Q Γ j ∧ y ∈ Set.Icc (-Bd) Bd}
   have hP : P.Finite := (Set.finite_Icc (-Bd) Bd).subset fun y hy => hy.2
   have hU : ((T : Set (Fin r → ℤ)) ∪ P).Finite := T.finite_toSet.union hP
-  refine ⟨hU.toFinset, ?_⟩
-  rw [hU.coe_toFinset]
+  refine (AddSubmonoid.fg_iff _).2 ⟨_, ?_, hU⟩
   apply le_antisymm
   · rw [AddSubmonoid.closure_le]
     refine Set.union_subset (fun t ht => ⟨1, one_pos, ?_⟩) (fun y hy => hy.1)

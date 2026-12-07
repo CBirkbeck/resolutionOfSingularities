@@ -20,8 +20,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     [IsDomain (S ⧸ Ideal.span {C.equation p})]
     (hZ : ¬ IsUnit (Ideal.Quotient.mk (Ideal.span {C.equation p}) (∏ i, C.coord i ^ C.α i))) :
     ∀ (q : Ideal S) [q.IsPrime], C.equation p ∈ q → algebraMap S (Localization.AtPrime q) (C.equation p) ≠ 0 := by
-  obtain ⟨M, hM, hxM⟩ := Ideal.exists_le_maximal (Ideal.span {Ideal.Quotient.mk (Ideal.span {C.equation p})
-    (∏ i, C.coord i ^ C.α i)}) (by rw [Ne, Ideal.span_singleton_eq_top]; exact hZ)
+  obtain ⟨M, hM, hxM⟩ := Ideal.exists_le_maximal (Ideal.span {(Ideal.Quotient.mk (Ideal.span {C.equation p})
+    (∏ i, C.coord i ^ C.α i))}) (by rw [Ne, Ideal.span_singleton_eq_top]; exact hZ)
   set z := M.comap (Ideal.Quotient.mk (Ideal.span {C.equation p})) with hz
   haveI hzp : z.IsPrime := Ideal.comap_isPrime _ _
   have hxz : (∏ i, C.coord i ^ C.α i) ∈ z := hxM (Ideal.mem_span_singleton_self _)

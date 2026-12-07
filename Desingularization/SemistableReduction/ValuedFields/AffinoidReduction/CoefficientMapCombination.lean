@@ -18,7 +18,7 @@ noncomputable def combination (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : valuati
 
 lemma combine_lowPart (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : valuationVector n j →₀ ℕ) (m : Fin j) :
     combination hj J I (Fin.castLE hj m) = J m := by
-  rw [combination, Finsupp.add_apply, Finsupp.mapDomain_apply (castLE_injective hj),
+  rw [combination, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj),
     Finsupp.mapDomain_of_notMem_range, add_zero]
   rintro ⟨v, hv⟩
   have h1 := v.2
@@ -28,7 +28,7 @@ lemma combine_lowPart (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : valuationVector
 
 lemma combine_highPart (hj : j ≤ n) (J : Fin j →₀ ℕ) (I : valuationVector n j →₀ ℕ) (v : valuationVector n j) :
     combination hj J I v.1 = I v := by
-  rw [combination, Finsupp.add_apply, Finsupp.mapDomain_apply Subtype.val_injective,
+  rw [combination, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Subtype.val_injective,
     Finsupp.mapDomain_of_notMem_range, zero_add]
   rintro ⟨m, hm⟩
   have h1 := v.2

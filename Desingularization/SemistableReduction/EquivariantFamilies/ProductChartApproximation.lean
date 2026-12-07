@@ -82,7 +82,7 @@ theorem exists_productChartRing_algHom_near (C : MonomialChart (normValuation Ω
     rw [e]
     have hV : ‖∏ i, v i ^ d i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
         rw [norm_pow]
         exact pow_le_one₀ (norm_nonneg _) (hv1 i)
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)

@@ -122,7 +122,7 @@ noncomputable def FunctionFieldFormOver.extendedMaxIdeal (L : FunctionFieldFormO
 noncomputable def FunctionFieldFormOver.baseChangePoint (L : FunctionFieldFormOver g B K) (S : Subalgebra L.valuation.integer L.FormField) : Subalgebra g.vE.integer K :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt (L.baseChangeSubalgebra S) (L.extendedMaxIdeal S)
 
-def FunctionFieldFormOver.extendIdeal (L : FunctionFieldFormOver g B K) (R : Subalgebra g.vE.integer K) (I' : Set L.FormField) : Set K :=
+noncomputable def FunctionFieldFormOver.extendIdeal (L : FunctionFieldFormOver g B K) (R : Subalgebra g.vE.integer K) (I' : Set L.FormField) : Set K :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R (L.incl '' I')
 
 def IsChartDefinedOverForm (L : FunctionFieldFormOver g B K) (A : Subalgebra g.vE.integer K) : Prop := A = L.baseChangeSubalgebra (L.restrictSubalgebra A)
@@ -134,14 +134,14 @@ def IsIdealDefinedOverForm (L : FunctionFieldFormOver g B K) (R : Subalgebra g.v
 def IsVertical (g : RankOneBase kk) {K : Type u} [Field K] [Algebra g.Eb K] (R : Subalgebra g.vE.integer K) : Prop :=
   algebraMap g.Eb K g.π ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.nonunitsIn R
 
-def groundConstantIdealOnBase (g : RankOneBase kk) (K : Type u) [Field K] [Algebra g.Eb K] : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K :=
+noncomputable def groundConstantIdealOnBase (g : RankOneBase kk) (K : Type u) [Field K] [Algebra g.Eb K] : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K :=
   fun R => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R {algebraMap g.Eb K g.π}
 
-def FunctionFieldFormOver.uniformizerIdeal (L : FunctionFieldFormOver g B K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField := fun S => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {L.uniformizerForm}
+noncomputable def FunctionFieldFormOver.uniformizerIdeal (L : FunctionFieldFormOver g B K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField := fun S => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {L.uniformizerForm}
 
 noncomputable def FunctionFieldFormOver.groundConstantForm (L : FunctionFieldFormOver g B K) : L.FormField := algebraMap L.E L.FormField L.groundConstant
 
-def FunctionFieldFormOver.groundConstantIdeal (L : FunctionFieldFormOver g B K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField := fun S => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {L.groundConstantForm}
+noncomputable def FunctionFieldFormOver.groundConstantIdeal (L : FunctionFieldFormOver g B K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField := fun S => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {L.groundConstantForm}
 end
 
 end Desingularization.SemistableReduction.LevelIdeals

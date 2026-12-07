@@ -92,7 +92,7 @@ theorem isAlgClosed [IsAlgClosed L] : IsAlgClosed (indexUltrafilter w) := by
   have hyeq : ∀ k, y k ^ d + ∑ i ∈ Finset.range d, (a i : ℕ → L) k * y k ^ i = 0 := by
     intro k
     have := hy k
-    simpa [q, IsRoot, eval_finset_sum] using this
+    simpa [q, IsRoot, eval_finsetSum] using this
   have hyb : y ∈ bounded w := ⟨R, fun k => by
     exact_mod_cast root_norm_le w (fun i => (a i : ℕ → L) k) (y k) R hR1 (fun i hi => hRa i hi k)
       (hyeq k)⟩
@@ -106,8 +106,12 @@ theorem isAlgClosed [IsAlgClosed L] : IsAlgClosed (indexUltrafilter w) := by
     exact h2
   have e : (equivClass w Y) ^ d + ∑ i ∈ Finset.range d, p.coeff i * (equivClass w Y) ^ i =
       equivClassHom w (Y ^ d + ∑ i ∈ Finset.range d, a i * Y ^ i) := by
-    simp only [map_add, map_sum, map_mul, map_pow, quotientMkHom_eq, ha]
-  rw [hp, eval_add, eval_pow, eval_X, eval_finset_sum]
+    have hsum : equivClassHom w (∑ i ∈ Finset.range d, a i * Y ^ i) =
+        ∑ i ∈ Finset.range d, equivClassHom w (a i * Y ^ i) :=
+      map_sum (equivClassHom w).toAddMonoidHom (fun i => a i * Y ^ i) (Finset.range d)
+    rw [(equivClassHom w).map_add, hsum]
+    simp only [map_mul (equivClassHom w), map_pow (equivClassHom w), quotientMkHom_eq, ha]
+  rw [hp, eval_add, eval_pow, eval_X, eval_finsetSum]
   simp only [eval_mul, eval_C, eval_pow, eval_X]
   rw [e, hz, map_zero]
 

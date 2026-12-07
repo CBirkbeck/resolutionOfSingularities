@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.GaussExtensionsAndInvariantCharts
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 universe rbu
@@ -84,7 +85,7 @@ section
 variable {ι : Type} {S : Subalgebra vk.integer K}
 
 theorem coeffsIn_add {P Q : MvPolynomial ι K} (hP : CoeffsIn S P) (hQ : CoeffsIn S Q) : CoeffsIn S (P + Q) :=
-  fun d => by rw [MvPolynomial.coeff_add]; exact S.add_mem (hP d) (hQ d)
+  fun d => by rw [MvPolynomial.coeff_add_apply]; exact S.add_mem (hP d) (hQ d)
 
 theorem coeffsIn_mul {P Q : MvPolynomial ι K} (hP : CoeffsIn S P) (hQ : CoeffsIn S Q) : CoeffsIn S (P * Q) := fun d => by
   classical

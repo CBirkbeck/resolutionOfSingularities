@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.HorizontalEtaleLevelChartDefs
 import Desingularization.SemistableReduction.ResidueCharP.ChartFormDescent.RegularSemistableLocalRings.SemistableChartCover
 import Desingularization.SemistableReduction.ResidueCharP.ChartFormDescent.RegularSemistableLocalRings.ChartSpecDescent
@@ -40,7 +41,7 @@ private theorem injective_of_etale_of_isDomain {R S : Type u} [CommRing R] [IsDo
   letI : Algebra R S := φ.toAlgebra
   have : Algebra.Etale R S := hφ
   have : Module.Flat R S := inferInstance
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro p hp
   by_contra hp0
   have hreg := Module.Flat.isSMulRegular_of_nonZeroDivisors (M := S) (mem_nonZeroDivisors_of_ne_zero hp0)
@@ -79,7 +80,7 @@ private theorem inv_uniformizerForm_mem_and_away_equiv_localization {kk : Type u
     rw [← this, ← hk]
     simp
   have hjinj : Function.Injective j := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro z hz
     obtain ⟨⟨b, m⟩, hzb⟩ := IsLocalization.surj (Submonoid.powers f) z
     have h1 := congrArg j hzb

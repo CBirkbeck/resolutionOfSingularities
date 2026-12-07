@@ -107,6 +107,7 @@ theorem false_of_le_pow_twelve_of_pow_fourteen_le {t B : ℝ} (ht0 : 0 < t) (ht1
   · have := pow_lt_pow_right_of_lt_one₀ ht0 ht1 (show 14 < 16 by norm_num)
     linarith
 
+set_option maxRecDepth 2048 in
 theorem false_of_pow_ten_le_of_le_pow_six (w : LocalSeminorm k K) {R : Subalgebra k K} (hc : w.IsCentredAt R) {g : K} (hg : g ∈ R) {t : ℝ}
     (ht : w.v g = t) (ht0 : 0 < t) (ht1 : t < 1) (Λ : Submodule R K) (aP bP : Set K) {mb : K} (hmb : mb ∈ bP)
     (ha : ∀ f ∈ aP, w.v f ≤ w.v mb) (haP : ∀ x ∈ Λ, x * g ^ 4 ∈ aP)
@@ -175,6 +176,7 @@ theorem span_idealMul_idealPow_unitIdeal (J : IdealSheaf k K) (n : ℕ) (R : Sub
     rw [show unitIdeal R = (R : Set K) from rfl, span_self_eq_one, one_pow]
     exact Submodule.mem_one.2 ⟨1, map_one _⟩
 
+set_option maxRecDepth 2048 in
 theorem sup_eq_span_singleton_of_eq_spanIn (π lam : IdealSheaf k K) (u : ℕ) (R : Subalgebra k K) (g : K)
     (h : levelIdeal π lam unitIdeal u 16 R = spanIn R {g}) :
     (Submodule.span R (lam R)) ^ 16 ⊔ (Submodule.span R (π R)) ^ u = Submodule.span R {g} := by

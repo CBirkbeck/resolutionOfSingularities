@@ -172,7 +172,7 @@ private theorem exists_mem_subset_of_isIrreducible {α : Type*} [TopologicalSpac
         obtain ⟨t, ht, hzt⟩ := Set.mem_iUnion₂.mp (hsub hz)
         rcases List.mem_cons.mp ht with rfl | ht'
         · exact Or.inl hzt
-        · exact Or.inr (Set.mem_biUnion ht' hzt)
+        · exact Or.inr (Set.mem_iUnion₂.2 ⟨t, ht', hzt⟩)
       have hacl : IsClosed (g a) := hcl a (List.mem_cons.mpr (Or.inl rfl))
       have hUcl : IsClosed (⋃ t ∈ L, g t) :=
         Set.Finite.isClosed_biUnion L.finite_toSet
@@ -419,7 +419,7 @@ private theorem frozen_clopen_of_facts {k : Type u} [Field k] [CharZero k] {Y : 
         support_subset_of_le (princSeqIdeal_vanishes S i hi) _ h1
       rcases hsupp i hi.le _ h2 with hA | ⟨E, hE, hxE⟩
       · exact Or.inl hA
-      · exact Or.inr (Set.mem_biUnion hE hxE)
+      · exact Or.inr (Set.mem_iUnion₂.2 ⟨E, hE, hxE⟩)
     have hFsub : closure (⇑((S.ambientCenter i).subschemeι).base '' s)
         ⊆ Set.range ⇑(S.aliveι i).base ∪
           ⋃ E ∈ S.boundary i,

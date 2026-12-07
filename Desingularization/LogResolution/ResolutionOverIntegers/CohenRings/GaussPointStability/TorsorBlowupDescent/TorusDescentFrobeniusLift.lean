@@ -59,7 +59,7 @@ theorem torusDescentHypothesesOnUnitLocus_of_frobeniusLiftBase [IsLocalRing k] {
   have := DescentUnitLocus.faithfulSMul_field T (i+1)
   obtain ⟨Wp, hWp, hW0p, hinv0, hsnc0, heq0⟩ := hW0
   refine ⟨Wp, ?_⟩
-  let Ξ : SncModelStructure (T.X' (i+1)).F := ⟨Wp, W0, hWp, hW0p, hne.mono (fun R h => h.1), hinv0, hsnc0⟩
+  let Ξ : SncModelStructure (T.X' (i+1)).F := ⟨Wp, W0, hWp, hW0p, hne.mono (by intro R h; exact h.1), hinv0, hsnc0⟩
   obtain ⟨hop, hinv⟩ := hU (T.Kf i) (T.Kf (i+1)) i (T.X' i).F 1 (T.μ i) (T.X' (i+1)).F (DescentUnitLocus.rationalPowerRatio a b) Ξ one_pos
     (T.isCubeOf i)
   have hbase : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.IsBase B.F (some B.N) := ⟨B.N_pos, B.snc⟩

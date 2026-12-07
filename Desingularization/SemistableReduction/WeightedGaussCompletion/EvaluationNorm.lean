@@ -25,7 +25,7 @@ lemma norm_evalAt_le_supNorm {z : Fin m → P} (hz : ∀ l, ‖z l‖ ≤ 1) {f 
   refine mul_le_of_le_one_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f) ?_ |>.trans'
     (mul_le_mul_of_nonneg_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hf I) (norm_nonneg _))
   rw [Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hz l))
 
@@ -79,7 +79,7 @@ theorem norm_coeff_le_norm_evalAt (N : Subfield P) {z : Fin m → P} (hz : ∀ l
     refine mul_le_of_le_one_right (by linarith) ?_ |>.trans'
       (mul_le_mul_of_nonneg_right (htc J) (norm_nonneg _))
     rw [Finsupp.prod, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) (hz l))
   have hsplit : Desingularization.NonarchimedeanAnalysis.evalTsum z f = MvPolynomial.eval z G + Desingularization.NonarchimedeanAnalysis.evalTsum z t := by

@@ -61,7 +61,7 @@ theorem exists_formalPowerSeries_of {k : Type u} [Field k] (hA : AdditiveCurves.
     exact Subfield.le_topologicalClosure _ ⟨_, rfl⟩
   · intro f g h hh
     show j (substitutionMap N₀ _) = j (substitutionMap N₀ _) + j (substitutionMap N₀ _)
-    rw [← map_add, ← map_add]
+    rw [← RingHom.map_add, ← RingHom.map_add]
     congr 2
     apply Subtype.ext
     simp only [Subring.coe_add]

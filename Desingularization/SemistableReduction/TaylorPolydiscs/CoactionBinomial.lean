@@ -19,7 +19,7 @@ theorem sum_coeff_mul_coeff_eq_choose_mul [Infinite κ]
     have e := congrFun (congrFun (hγadd s t) i) r
     simp only [Matrix.map_apply, Matrix.mul_apply] at e
     rw [Polynomial.map_sub, Polynomial.map_comp, Polynomial.map_map, hc, Polynomial.map_id, eval_sub,
-      eval_comp, Polynomial.map_sum, eval_finset_sum]
+      eval_comp, Polynomial.map_sum, eval_finsetSum]
     simp only [Polynomial.map_add, Polynomial.map_X, Polynomial.map_C, coe_evalRingHom, eval_X, eval_add,
       eval_C, Polynomial.map_mul, eval_mul, Polynomial.map_map, hc, Polynomial.map_id]
     rw [e, sub_self]
@@ -48,7 +48,7 @@ theorem coeff_coaction_coeff_eq_choose_mul [Infinite κ] (hgen : Algebra.adjoin 
     rintro _ ⟨i, rfl⟩
     ext m l
     rw [h1, h2, coeff_coaction_apply_basis hgb, map_sum, finsetSum_coeff, coeff_coaction_apply_basis hgb, Finset.mul_sum]
-    simp only [map_smul, coeff_smul, coeff_coaction_apply_basis hgb, Finset.smul_sum, smul_smul]
+    simp only [map_smul, Polynomial.coeff_smul, coeff_coaction_apply_basis hgb, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]
     refine Finset.sum_congr rfl fun r _ => ?_

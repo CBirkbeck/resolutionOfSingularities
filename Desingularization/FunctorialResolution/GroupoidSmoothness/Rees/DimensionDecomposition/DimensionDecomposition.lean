@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.RelativeDimension
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.SmoothCharts
 import Desingularization.CommutativeAlgebra.KrullDimMvPolynomial
@@ -172,7 +174,7 @@ lemma toQuotientField_coeff_eq_zero (f : AddMonoidAlgebra K (ℕ × ℕ)) (h : m
     simp only [monoidAlgebraToTwoVariable, RingHom.comp_apply] at h
     exact (map_eq_zero_iff _ (IsFractionRing.injective _ _)).1 h
   have := congrArg (MvPolynomial.coeff m) h'
-  rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+  rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
 
 omit [p.IsPrime] in
 lemma eq_zero_of_toQuotientField_eq_zero [IsReduced A] (x : K)
@@ -203,7 +205,7 @@ lemma monoidAlgebra_eq_zero_of_forall [IsReduced A] (f : AddMonoidAlgebra K (ℕ
   apply hinj
   rw [map_zero]
   ext m
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   exact eq_zero_of_toQuotientField_eq_zero (A := A) _
     (fun p _ hp => toQuotientField_coeff_eq_zero p hp f (h p hp) m)
 
@@ -427,7 +429,7 @@ lemma isAlgebraic_twoVariableField (hr : GeneratorsNonvanish p hp m₁ m₂) (S 
       rw [algebraMap_C_twoVariable]
       exact hQF c
     | add P₁ P₂ ih₁ ih₂ =>
-      rw [map_add]
+      rw [RingHom.map_add]
       exact F.add_mem ih₁ ih₂
     | mul_X P i ih =>
       rw [map_mul]
@@ -660,7 +662,7 @@ lemma chartRestriction_algebraMap (z : Q.bigradedAlgebra) : chartRestriction Q e
 include he hm₁ hm₂ in
 lemma chartRestriction_bijective (hy : y₁ * e = y₁) : Function.Bijective (chartRestriction Q e Qe hR h₁ h₂ g₁ g₂ hm₁ hm₂) := by
   constructor
-  · rw [injective_iff_map_eq_zero]
+  · rw [RingHom.injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨⟨w, ⟨_, N, rfl⟩⟩, rfl⟩ :=
       IsLocalization.mk'_surjective (Submonoid.powers (Q.generator h₁ * Q.generator h₂)) x

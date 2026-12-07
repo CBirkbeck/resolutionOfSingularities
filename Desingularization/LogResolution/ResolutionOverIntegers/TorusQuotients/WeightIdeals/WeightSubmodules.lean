@@ -52,7 +52,7 @@ theorem eq_zero_of_sum_mul_zpow_eq_zero {T : K''} (ht : Transcendental K' T) (s 
     exact h
   intro l hl
   have := congrArg (fun φ : K'[T;T⁻¹] => φ.coeff l) h0
-  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, AddMonoidAlgebra.coeff_zero,
+  simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, AddMonoidAlgebra.coeff_zero,
     Finsupp.coe_zero, Pi.zero_apply] at this
   rw [Finset.sum_eq_single l] at this
   · rwa [coeff_single_self] at this

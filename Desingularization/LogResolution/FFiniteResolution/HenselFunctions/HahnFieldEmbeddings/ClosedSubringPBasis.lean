@@ -11,7 +11,7 @@ theorem apply_mem_closedSubring_of_pBasis_mem {g F : Type*} [Field g] [NormedFie
   have hθ0 : 0 ≤ θ := (norm_nonneg _).trans (hχπ 0)
   have hs1 : ∀ I : Fin e → Fin p, ‖∏ b, χ (t.s b) ^ (I b : ℕ)‖ ≤ 1 := fun I => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun b _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun b _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hχ1 _)
   have key : ∀ m : ℕ, ∀ c : g, ∃ x ∈ 𝒯, ‖χ c - x‖ ≤ θ ^ (p ^ m) := by
     intro m

@@ -12,7 +12,7 @@ variable (D : HomogeneousLogCoordinates i μ M g R') {r₀ f : ℕ} (ψ : D.wt.k
   (hmem : ∀ x : D.wt.ker, (x : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c ↔ (ψ x).1 ∈ Q'' ∧ ∀ j, 0 ≤ (ψ x).2 j)
 include hmem
 
-def maximalIdealGenerators : Set K :=
+noncomputable def maximalIdealGenerators : Set K :=
   {f | ∃ a ∈ Q'', a ≠ 0 ∧ f = ((∏ l, unitCoord D ψ l ^ a l : Kˣ) : K)} ∪ Set.range (regularCoord D ψ)
 
 theorem maximalIdealGenerators_subset_nonUnits : maximalIdealGenerators D ψ Q'' ⊆ Desingularization.LogRegularModels.nonUnits (R'.comap i) := by

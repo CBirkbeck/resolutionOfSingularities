@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.UniformizationStates.OrthonormalFamily
 open MvPolynomial
 
@@ -125,7 +126,7 @@ theorem eq_zero_of_aeval_residue_eq_zero {s : Fin e → Ω} (hs : ∀ i, ‖s i�
   rw [h2, hP] at hr
   have hlt : ‖aeval s (liftPolynomial K₀ P)‖ < 1 := (residue_eq_zero_iff (norm_aeval_le_one K₀ hs h1)).1 hr
   refine MvPolynomial.ext _ _ fun I => ?_
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_contra hI
   have := h3 I hI
   have := hG (liftPolynomial K₀ P) I

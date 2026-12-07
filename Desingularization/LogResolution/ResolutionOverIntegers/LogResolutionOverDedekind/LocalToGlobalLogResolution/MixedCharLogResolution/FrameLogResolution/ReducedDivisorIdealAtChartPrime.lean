@@ -123,15 +123,17 @@ def ReducedDivisorIdealAtChartPrime (p : Desingularization.LogResolution.Existen
           (∏ l, blowupStalkImage (c.fractionChart_le_blowupChart e) P (x l) ^ b i l) * Y ∧
         Y - η * blowupStalkImage (c.fractionChart_le_blowupChart e) P (y i) ∈ Ideal.span {algebraMap _ (Localization.AtPrime P) (c.quotientCoordinate e)}) →
       Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal h.D (localizationAt (c.blowupChart e) P) =
-        spanIn (localizationAt (c.blowupChart e) P) {(c.f / c.g ^ e) *
-          ∏ j : Fin s, (c.fs (σ j) / ∏ l, ((x l : c.fractionChart) : K) ^ b (σ j) l)}
+        spanIn (localizationAt (c.blowupChart e) P) {((c.f / c.g ^ e) *
+          ∏ j : Fin s, (c.fs (σ j) / ∏ l, ((x l : c.fractionChart) : K) ^ b (σ j) l))}
 
+set_option maxHeartbeats 850000 in
 theorem boundaryAtLocalizationOfChart_of_reducedDivisorIdealAtChartPrime (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] (hD : ReducedDivisorIdealAtChartPrime.{u} p) : BoundaryAtLocalizationOfChart.{u} p := by
   intro K _ _ _ h _ j0 MM JJ hy c hc e P hP hu hπ hW hO hZ r s x y σ γ α b hy1 hα1 hreg hrsp hg hπ' hf
   refine ⟨?_, subsingleton_divisors_le_localizationAt h j0 MM JJ hy c hc e P hO hZ⟩
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   rw [idealMul_eq_spanIn_mul_of_eq_spanIn _ _ _ _ _ (pullback_localizationAt_eq_spanIn_boundaryGenerator h MM c hc e P)
     (hD K h j0 MM JJ hy c hc e P hu hπ hW hO hZ r s x y σ γ α b hy1 hα1 hreg hrsp hg hπ' hf), mul_assoc]
+  rfl
 
 theorem sncAtLocalizationOfChart_of_reducedDivisorIdealAtChartPrime (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] (hD : ReducedDivisorIdealAtChartPrime.{u} p) : SncAtLocalizationOfChart.{u} p :=
   sncAtLocalizationOfChart_of_boundaryAtLocalizationOfChart p (boundaryAtLocalizationOfChart_of_reducedDivisorIdealAtChartPrime p hD)

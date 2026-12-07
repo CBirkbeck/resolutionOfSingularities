@@ -196,7 +196,17 @@ theorem integralFractions_isIntegrallyClosedIn (S : Subalgebra k L) {x : L} (hx 
         rw [← hn, hm.coeff_natDegree, Nat.sub_self, pow_zero, one_mul]; exact isIntegral_one
       · rw [coeff_eq_zero_of_natDegree_lt (by omega), zero_mul]; exact isIntegral_zero
     · rw [scaleRoots_eval_mul, h0, mul_zero]
-  have hq : IsIntegral (intersectionWithBase (K := K) S) (c * x) := isIntegral_trans (A := Cl) (c * x) hcl
+  let R := intersectionWithBase (K := K) S
+  letI : CommRing R := R.toCommRing
+  letI : CommRing Cl := Cl.toCommRing
+  letI aRC : Algebra R Cl := Cl.algebra
+  letI aCF : Algebra Cl L := Cl.toAlgebra
+  letI aRF : Algebra R L := R.toAlgebra
+  letI : @IsScalarTower R Cl L aRC.toSMul aCF.toSMul aRF.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R Cl L R.toCommSemiring Cl.toCommSemiring
+      inferInstance aRC aCF aRF (fun _ => rfl)
+  letI : Algebra.IsIntegral R Cl := integralClosure.algebraIsIntegral
+  have hq : IsIntegral R (c * x) := isIntegral_trans (A := Cl) (c * x) hcl
   exact ⟨c * x, c, hq, hcI, hcU, (mul_div_cancel_left₀ x hcU.2.1).symm⟩
 
 end Loc

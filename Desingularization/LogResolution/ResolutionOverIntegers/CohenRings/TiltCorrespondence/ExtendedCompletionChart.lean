@@ -24,8 +24,8 @@ theorem prod_coordinateMap_pow_exponent {M : Type*} [CommMonoid M] (C : StrictLo
     Finset.prod_const_one, mul_one]
 
 theorem isAdicComplete_span_p_monomial (C : StrictLogChart p n S) (γ : Fin n → ℕ) :
-    IsAdicComplete (Ideal.span {(p : completedBallRing C γ), ∏ k, completionChartMap C γ (MvPolynomial.X k) ^
-      (Fin.append C.α 0 : Fin (n + n) → ℕ) k}) (completedBallRing C γ) := by
+    IsAdicComplete (Ideal.span {(p : completedBallRing C γ), (∏ k, completionChartMap C γ (MvPolynomial.X k) ^
+      (Fin.append C.α 0 : Fin (n + n) → ℕ) k)}) (completedBallRing C γ) := by
   have h := prod_coordinateMap_pow_exponent C γ (MonoidHom.id _)
   simp only [MonoidHom.id_apply] at h
   have e : ∏ i, baseToCompletion C γ (C.coord i) ^ C.α i = baseToCompletion C γ C.monomial := by

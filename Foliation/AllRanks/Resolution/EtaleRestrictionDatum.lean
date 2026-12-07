@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Resolution.PolynomialRestriction
 
 universe u
@@ -84,7 +85,7 @@ theorem IsDerivationAlong.apply_algebraMap_polynomial {M : Type u} [CommRing M] 
     (h0 : ∀ a : M, F (algebraMap M[X] A (C a)) = 0) (p : M[X]) :
     F (algebraMap M[X] A p) = φ (algebraMap M[X] A (derivative p)) * F (algebraMap M[X] A X) := by
   induction p using Polynomial.induction_on' with
-  | add p q hp hq => rw [_root_.map_add, hF.1, hp, hq, derivative_add, _root_.map_add, _root_.map_add]; ring
+  | add p q hp hq => rw [RingHom.map_add, hF.1, hp, hq, derivative_add, RingHom.map_add, RingHom.map_add]; ring
   | monomial n a =>
     rw [← C_mul_X_pow_eq_monomial, _root_.map_mul, hF.2, h0, mul_zero, add_zero, derivative_C_mul_X_pow]
     cases n with
@@ -142,6 +143,7 @@ theorem standardEtaleDatum_derivation_awayDerivativeMap (hl : ∀ p : M[X], Db (
   | last => rw [hl, polynomialDatum_derivation_last]
   | cast k => rw [hc, polynomialDatum_derivation_castSucc]
 
+set_option maxHeartbeats 900000 in
 theorem standardEtaleDatum_isLieDatum (hΔ : Δ.IsLieDatum)
     (hl : ∀ p : M[X], Db (Fin.last Δ.rank) (awayDerivativeMap h p) = awayDerivativeMap h (derivative p))
     (hc : ∀ (i : Fin Δ.rank) (p : M[X]), Db i.castSucc (awayDerivativeMap h p) = awayDerivativeMap h (derivationCoeffwise (Δ.derivation i) p)) :
@@ -160,7 +162,7 @@ theorem standardEtaleDatum_isLieDatum (hΔ : Δ.IsLieDatum)
     have := hE.eq_zero_of_isLocalization (Submonoid.powers (derivative h)) (fun p => by
       show (Db i (Db j (awayDerivativeMap h p)) - Db j (Db i (awayDerivativeMap h p))) -
         ∑ k, (standardEtaleDatum Δ h Db).structConst i j k * Db k (awayDerivativeMap h p) = 0
-      simp only [standardEtaleDatum_derivation_awayDerivativeMap hl hc, standardEtaleDatum_structureConst, ← _root_.map_mul, ← _root_.map_sub, ← _root_.map_sum]
+      simp only [standardEtaleDatum_derivation_awayDerivativeMap hl hc, standardEtaleDatum_structureConst, ← _root_.map_mul, ← RingHom.map_sub, ← RingHom.map_finsetSum]
       rw [polynomialDatum_derivation_commutator Δ 0 hΔ i j p]
       exact (congrArg (awayDerivativeMap h) (sub_eq_zero.mpr rfl)).trans (_root_.map_zero _)) f
     exact sub_eq_zero.mp this
@@ -168,7 +170,7 @@ theorem standardEtaleDatum_isLieDatum (hΔ : Δ.IsLieDatum)
 theorem derivation_etaleQuotient_eq_zero {G : StandardEtaleQuotient h → StandardEtaleQuotient h} (hG : IsDerivationAlong (RingHom.id _) G)
     (h0 : ∀ a : M, G (algebraMap M (StandardEtaleQuotient h) a) = 0) (y : StandardEtaleQuotient h) : G y = 0 := by
   have hF : IsDerivationAlong (etaleQuotientMap h) (fun x => G (etaleQuotientMap h x)) :=
-    ⟨fun x y => by dsimp only; rw [_root_.map_add, hG.1], fun x y => by dsimp only; rw [_root_.map_mul, hG.2]; rfl⟩
+    ⟨fun x y => by dsimp only; rw [RingHom.map_add, hG.1], fun x y => by dsimp only; rw [_root_.map_mul, hG.2]; rfl⟩
   have hC : ∀ a : M, G (etaleQuotientMap h (awayDerivativeMap h (C a))) = 0 := fun a => by rw [← algebraMap_etaleQuotient_eq]; exact h0 a
   have hX : G (etaleQuotientMap h (awayDerivativeMap h X)) = 0 := by
     have e := hF.apply_algebraMap_polynomial hC h
@@ -203,7 +205,7 @@ theorem baseChange_etaleQuotient_isLieDatum (hΔ : Δ.IsLieDatum) (hq : Δ.Compa
     have := derivation_etaleQuotient_eq_zero hE (fun a => by
       show (Dq i (Dq j _) - Dq j (Dq i _)) - ∑ k, algebraMap M (StandardEtaleQuotient h) (Δ.structConst i j k) * Dq k _ = 0
       have hq' : ∀ k f, Dq k (algebraMap M (StandardEtaleQuotient h) f) = algebraMap M (StandardEtaleQuotient h) (Δ.derivation k f) := hq
-      simp only [hq', ← _root_.map_mul, ← _root_.map_sub, ← _root_.map_sum]
+      simp only [hq', ← _root_.map_mul, ← RingHom.map_sub, ← RingHom.map_finsetSum]
       rw [commutators_of_act_brk Δ hΔ.2.2 i j a]
       exact (congrArg _ (sub_eq_zero.mpr rfl)).trans (_root_.map_zero _)) f
     exact sub_eq_zero.mp this

@@ -110,9 +110,11 @@ theorem canGlue_germOfNormSphere (H1 : ExistsModelsWithCommonPrincipalCenter F) 
       (fun w hw hc => hs ⟨hw, hc⟩) (fun w hw hb => ht ⟨hw, hb⟩) (fun w hw hc hb => hst ⟨⟨hw, hc⟩, hb⟩)
     refine ⟨r, fun w hw => ?_, fun w hw => ?_⟩
     · have e := h1 w hw.1 hw.2
-      exact ⟨interior_mono (fun _ hx => hx.1) e, interior_mono (fun _ hx => hx.2) e⟩
+      exact ⟨interior_mono (fun x (hx : x ∈ {x | IsMutuallyBoundedAt r s x}) => hx.1) e,
+        interior_mono (fun x (hx : x ∈ {x | IsMutuallyBoundedAt r s x}) => hx.2) e⟩
     · have e := h2 w hw.1 hw.2
-      exact ⟨interior_mono (fun _ hx => hx.1) e, interior_mono (fun _ hx => hx.2) e⟩
+      exact ⟨interior_mono (fun x (hx : x ∈ {x | IsMutuallyBoundedAt r t x}) => hx.1) e,
+        interior_mono (fun x (hx : x ∈ {x | IsMutuallyBoundedAt r t x}) => hx.2) e⟩
 
 end
 end Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.IdealGluing

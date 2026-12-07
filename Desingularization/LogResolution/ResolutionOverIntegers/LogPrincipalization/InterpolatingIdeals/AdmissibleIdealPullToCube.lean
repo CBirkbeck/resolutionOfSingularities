@@ -47,7 +47,6 @@ theorem spanIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆ ra
   · have haR : a ∈ R := memR a ha
     have := (idealOfSpan R T).radical.mul_mem_left r (ih haR)
     convert this using 1
-    exact Subtype.ext (by simp [Subalgebra.smul_def])
 end
 
 theorem algebraMap_mem_spanIn_image {K K' : Type u} [Field K] [Algebra k K] [Field K'] [Algebra k K'] [Algebra K K']

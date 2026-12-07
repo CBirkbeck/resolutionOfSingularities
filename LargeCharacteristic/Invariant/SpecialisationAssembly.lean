@@ -216,6 +216,7 @@ theorem specAsm_red_comp_lamMap (S : Setting.{u} p (Fintype.card σ)) (j₀ : k 
   rw [← rename_map, ← RingHom.comp_apply (MvPowerSeries.map _) (MvPowerSeries.map _),
     ← MvPowerSeries.map_comp, hc]
 
+set_option maxHeartbeats 1000000 in
 theorem specAsm_setup [NeZero N] [Finite ι] (F : MonicSystem (MvPowerSeries σ k) ι)
     (g : Gauge N) (hg : g.Good p) (hσ : Fintype.card σ + 1 ≤ N)
     (q : Ideal (MvPowerSeries σ k)) [q.IsPrime] (hq : ringKrullDim (MvPowerSeries σ k ⧸ q) = 1)
@@ -314,10 +315,10 @@ theorem specAsm_setup [NeZero N] [Finite ι] (F : MonicSystem (MvPowerSeries σ 
   have hred : F''.map S'.red = specTranslate ((F.map (MvPowerSeries.map j₀)).map
       (renameEquiv S.k (Fintype.equivFin σ)).toRingEquiv.toRingHom) (fun i => S.red (κc i)) := by
     rw [specTranslate_map]
-    congr 1
+    change specTranslate (F'.map S.red) (fun i => S.red (κc i)) = _
+    apply congrArg (fun G => specTranslate G (fun i => S.red (κc i)))
     simp only [F', map_map]
     rw [← specAsm_red_comp_lamMap]
-    rfl
   have hinv : (F''.map S'.red).inv g = F.inv g := by
     rw [hred, specTranslate_inv, inv_map_ringEquiv _ _ (Fintype.equivFin σ),
       F.inv_map_of_isPSeparable g hg (by omega) j₀ hj₀]

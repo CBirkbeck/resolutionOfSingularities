@@ -35,6 +35,7 @@ theorem boxFaceDistance_le_iff {i} {lo hi : ℕ → ℝ} {r : cubeVariables (i+1
     boxBoundaryDist lo hi r ≤ x ↔ ∃ v, r v - lo (variableIndex v.1) ≤ x ∨ hi (variableIndex v.1) - r v ≤ x := by
   simp [boxBoundaryDist, Finset.inf'_le_iff]
 
+set_option maxHeartbeats 1600000 in
 theorem exists_continuous_gauge (w : G.L ∅) (B : ValuationSpaceTower.LogBox) (i) {N : Set (G.L (cubeVariables (i+1)))} (hN : IsOpen N)
     (h : cubeBoundary w B (i+1) ⊆ N) : ∃ γ : (cubeVariables (i+1) → ℝ) → ℝ, Continuous γ ∧
       IsLogOfSeenQuotient (G.one _) (fun z => γ (radii z)) ∧ (∀ r, RadiiOnBoxBoundary B r → γ r < 1) ∧
@@ -48,7 +49,8 @@ theorem exists_continuous_gauge (w : G.L ∅) (B : ValuationSpaceTower.LogBox) (
   choose lo hlo using fun l => exists_rat_btwn (show B.lo l < B.lo l + e by linarith)
   choose hi hhi using fun l => exists_rat_btwn (show B.hi l - e < B.hi l by linarith)
   refine ⟨fun r => ((e⁻¹ : ℚ) : ℝ) * boxBoundaryDist (fun l => lo l) (fun l => hi l) r,
-    continuous_const.mul (continuous_boxFaceDistance _ _), IsLogOfSeenQuotient.const_mul (IsLogOfSeenQuotient.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
+    continuous_const.mul (continuous_boxFaceDistance (i := i) (fun l => (lo l : ℝ)) (fun l => (hi l : ℝ))),
+    IsLogOfSeenQuotient.const_mul (IsLogOfSeenQuotient.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
     fun z hz h3 => H z hz ?_⟩
   · exact ((IsLogOfSeenQuotient.logNorm_of_dom (dom_mu v.2)).sub (IsLogOfSeenQuotient.const _)).min ((IsLogOfSeenQuotient.const _).sub (IsLogOfSeenQuotient.logNorm_of_dom (dom_mu v.2)))
   · have : boxBoundaryDist (fun l => lo l) (fun l => hi l) r ≤ 0 := boxFaceDistance_le_iff.2 ⟨v, hv.imp

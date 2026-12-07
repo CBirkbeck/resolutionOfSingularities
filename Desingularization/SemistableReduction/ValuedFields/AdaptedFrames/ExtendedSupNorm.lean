@@ -50,7 +50,7 @@ theorem exists_degree (hUU : HullDynamics.unitSubgroup.{u} p) (hTay : HullDynami
   have key := defect_le root (φ.comp (inclusion Y)) ((inclusion Y).comp (comparisonResidue hA hρ0 hρ1))
     (fun m => by
       simp only [RingHom.comp_apply, hiu, hφu]
-      rw [← hiu, hz, ← map_add]
+      rw [← hiu, hz, ← RingHom.map_add]
       congr 1
       apply Subtype.ext
       show X m + (δ₀ m - X m) = comparison δ₀ (X m)

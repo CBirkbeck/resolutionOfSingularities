@@ -90,7 +90,7 @@ theorem mem_nonunitFaceSumSet_or_exists_add_unitFace (T : Finset (Fin r → ℤ)
 theorem mem_monomialIdeal_of_mul_mem (H : FlatToricBoundaryHypotheses k Q p S z FF) (E : Set (Fin r → ℤ)) (hE : IsMonoidIdeal Q E) (x : LocalizationAt z)
     (h : algebraMap S (LocalizationAt z) FF * x ∈ monomialIdeal k Q (LocalizationAt z) E) : x ∈ monomialIdeal k Q (LocalizationAt z) E := by
   classical
-  obtain ⟨T, hT⟩ := H.toric.1
+  obtain ⟨T, hT, -⟩ := H.toric.1.exists_minimal_closure_eq
   have hN : ∀ N, x ∈ monomialIdeal k Q (LocalizationAt z) E ⊔ (IsLocalRing.maximalIdeal (LocalizationAt z)) ^ N := by
     intro N
     have hcov : ∀ a ∈ Q, a ∉ E ∪ nonunitFaceSumSet k Q S z N → ∃ y ∈ boundedGeneratorSums T N, y ∈ Q ∧

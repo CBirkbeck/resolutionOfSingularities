@@ -21,7 +21,7 @@ theorem norm_le_one_of_isOrthonormalPBasis {E : Type u} [NormedField E] {σ : Ty
 theorem norm_pBasisMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {u : σ → E}
     (hu : ∀ s, ‖u s‖ ≤ 1) (I : σ → Fin p) : ‖pBasisMonomial u I‖ ≤ 1 := by
   rw [pBasisMonomial, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hu s)
 
 theorem eq_of_sum_pBasisMonomial_mul_pow_eq {E : Type u} [NormedField E] [CharP E p] {σ : Type} [Fintype σ] [DecidableEq σ]

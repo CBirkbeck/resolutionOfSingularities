@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricPBasisChart
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
@@ -82,7 +83,7 @@ theorem eval₂Hom_injective_of_isPBasis {K : Type u} [Field K] [CharP K p] {e :
       rw [hqm]; exact Nat.div_lt_self (Nat.pos_of_ne_zero hi) hp1
   have hg0 : ∀ a, g a = 0 := fun a => ih _ (hn ▸ hdeg a) (g a) (hga a) rfl
   ext m
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_contra hc
   have hmS : m ∈ f.support := mem_support_iff.mpr hc
   have hco : coeff (qm m) (g (rm m)) = coeff m f := by
@@ -102,7 +103,7 @@ theorem eval₂Hom_injective_of_isPBasis {K : Type u} [Field K] [CharP K p] {e :
       apply h
       simp only [Finset.mem_filter]
       exact ⟨hmS, by trivial⟩
-  rw [hg0, coeff_zero] at hco
+  rw [hg0, MvPolynomial.coeff_zero_apply] at hco
   exact hc hco.symm
 
 theorem ringKrullDim_le_of_map_maximalIdeal {B : Type u} {C : Type v} [CommRing B] [CommRing C] [IsLocalRing B]

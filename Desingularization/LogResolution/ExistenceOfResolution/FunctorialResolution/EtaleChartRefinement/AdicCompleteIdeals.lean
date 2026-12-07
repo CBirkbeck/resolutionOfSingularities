@@ -58,7 +58,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     simp [map_pow, WittVector.constantCoeff_apply]
   rw [e, map_prod]
   refine lt_of_le_of_lt ?_ (by rw [map_prod] at hl3; exact hl3)
-  refine Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => zero_le) fun i _ => ?_
   rw [map_pow, map_pow]
   by_cases hi : i ∈ χ.C.xs
   · obtain ⟨w, -, hw⟩ := hl1 i hi

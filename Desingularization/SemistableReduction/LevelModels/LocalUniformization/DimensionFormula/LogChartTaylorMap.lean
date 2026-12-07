@@ -26,7 +26,7 @@ theorem exists_ringHom_lift_of_map_coeff {P : Type*} [CommRing P] {σ : Type} (A
            map_one' := hinj (by rw [hg, map_one, map_one])
            map_mul' := fun a b => hinj (by rw [hg, map_mul, map_mul, hg, hg])
            map_zero' := hinj (by rw [hg, map_zero, map_zero])
-           map_add' := fun a b => hinj (by rw [hg, map_add, map_add, hg, hg]) }, hg⟩
+           map_add' := fun a b => hinj (by rw [hg, RingHom.map_add, RingHom.map_add, hg, hg]) }, hg⟩
 
 theorem exists_map_eq_taylorMapIntegralCoeff_of_generator (hQ : IsPolytopeMonoid vk Q) (hLI : LogMonomialsLinearIndependent (k := k) e Q y W) (A : Subalgebra vk.integer K) (hPA : monoidTermAlgebra (vk := vk) e Q y W ≤ A)
     (T : K) (hT : T ∈ A) (x : K) (hx : x ∈ ({f | ∃ q ∈ Q, f = monomialTerm e q} ∪ Set.range y ∪ Set.range W : Set K)) (h : x ∈ monoidTermAlgebra (vk := vk) e Q y W) :
@@ -34,7 +34,7 @@ theorem exists_map_eq_taylorMapIntegralCoeff_of_generator (hQ : IsPolytopeMonoid
   have hv : ∀ (j : Fin c ⊕ Fin d) (h : Sum.elim y W j ∈ monoidTermAlgebra (vk := vk) e Q y W),
       ∃ F : MvPowerSeries (TaylorVariables r c d) A, MvPowerSeries.map (A.val : A →+* K) F = taylorMapIntegralCoeff hQ hLI T ⟨Sum.elim y W j, h⟩ := fun j h => by
     refine ⟨C ⟨Sum.elim y W j, hPA h⟩ + C ⟨T, hT⟩ * X (Sum.inr j), ?_⟩
-    rw [taylorMapIntegralCoeff_variable hQ hLI T j h, map_add, map_mul, MvPowerSeries.map_C, MvPowerSeries.map_C, MvPowerSeries.map_X]
+    rw [taylorMapIntegralCoeff_variable hQ hLI T j h, RingHom.map_add, map_mul, MvPowerSeries.map_C, MvPowerSeries.map_C, MvPowerSeries.map_X]
     rfl
   rcases hx with (⟨q, hq, rfl⟩ | ⟨i, rfl⟩) | ⟨i, rfl⟩
   · refine ⟨C ⟨monomialTerm e q, hPA h⟩ * Units.val (prodZPowHom (oneAddUnit (c := c) (d := d) (⟨T, hT⟩ : A)) q.2).toMul, ?_⟩

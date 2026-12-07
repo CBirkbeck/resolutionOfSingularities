@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselianFunctions
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.Overconvergence
 open MvPolynomial
@@ -66,7 +67,7 @@ theorem exists_isUnit_hasSmallCoeffs_sub_C {e : ℕ} (D u : MvPolynomial (Fin e)
       HasSmallCoeffs v q ↔ MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) q = 0 := fun q => by
     rw [MvPolynomial.ext_iff]
     exact forall_congr' fun d => by
-      rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem]; rfl
+      rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem]; rfl
   have hu : IsUnit (MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) D) := by
     rw [hz, map_sub, map_mul, map_one, sub_eq_zero] at h
     exact IsUnit.of_mul_eq_one_right _ h

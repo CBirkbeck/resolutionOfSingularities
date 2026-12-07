@@ -12,7 +12,7 @@ variable {kk : Type u} [Field kk] {g : RankOneBase kk}
 section
 variable {K : Type u} [Field K] [Algebra g.Eb K] {L : FunctionFieldForm g K}
 
-def baseChangeMaximalIdealSpan (L : FunctionFieldForm g K) (S : Subalgebra L.valuation.integer L.FormField) : Set K :=
+noncomputable def baseChangeMaximalIdealSpan (L : FunctionFieldForm g K) (S : Subalgebra L.valuation.integer L.FormField) : Set K :=
   (Submodule.span (L.baseChangeSubalgebra S) {x | ∃ c : g.Eb, g.vE c < 1 ∧ x = algebraMap g.Eb K c} : Set K)
 
 theorem algebraMap_mem_baseChangeSubalgebra_of_valuation_le_one (c : g.Eb) (hc : g.vE c ≤ 1) (S : Subalgebra L.valuation.integer L.FormField) : algebraMap g.Eb K c ∈ L.baseChangeSubalgebra S :=
@@ -103,7 +103,7 @@ theorem baseChangePoint_isLocal_and_vertical (hN : IsMaximalIdealOfLocalForm.{u}
     intro a ha b hb
     have ha' := (hρ.ker ⟨a, ha.1⟩).2 ha
     have hb' := (hρ.ker ⟨b, hb.1⟩).2 hb
-    have := (hρ.ker (⟨a, ha.1⟩ + ⟨b, hb.1⟩)).1 (by rw [map_add, ha', hb', add_zero])
+    have := (hρ.ker (⟨a, ha.1⟩ + ⟨b, hb.1⟩)).1 (by rw [RingHom.map_add, ha', hb', add_zero])
     exact this
   obtain ⟨hmax, hdn, hvert, hpt⟩ := hN kk g K L ξ hv hadd
   have hspec : L.baseChangePoint ξ ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.spec (L.baseChangeSubalgebra ξ) := ⟨L.extendedMaxIdeal ξ, hmax.isPrime, rfl⟩
@@ -184,7 +184,7 @@ theorem exists_isResidueMapExtension (hN : IsMaximalIdealOfLocalForm.{u}) (hBo :
       obtain ⟨s₁, e₁⟩ := h1
       obtain ⟨s₂, e₂⟩ := h2
       refine ⟨s₁ + s₂, ?_⟩
-      rw [map_add, e₁, e₂]
+      rw [RingHom.map_add, e₁, e₂]
       rfl
     | mul x y hx hy h1 h2 =>
       obtain ⟨s₁, e₁⟩ := h1
@@ -299,7 +299,7 @@ theorem existsResidueMapAndCenter_of_isMaximalIdeal (hN : IsMaximalIdealOfLocalF
       have hsm : L.incl s ∈ L.baseChangePoint ξ := hup (Algebra.subset_adjoin ⟨s, hs, rfl⟩)
       refine ⟨s, hs, hup hb, ?_, e⟩
       calc ρo ⟨b, hup hb⟩ = ρo (toBaseChangePoint L ξ ⟨s, hSξ hs⟩) + ρo ⟨b - L.incl s, (L.baseChangePoint ξ).sub_mem (hup hb) hsm⟩ := by
-            rw [← map_add]
+            rw [← RingHom.map_add]
             congr 1
             exact Subtype.ext (by show b = L.incl s + (b - L.incl s); ring)
         _ = ρ ⟨s, hSξ hs⟩ := by
@@ -367,7 +367,7 @@ theorem existsResidueMapAndCenter_of_isMaximalIdeal (hN : IsMaximalIdealOfLocalF
       obtain ⟨hy', e2⟩ := h2
       refine ⟨(L.baseChangePoint ξ).add_mem hx' hy', ?_⟩
       have : (⟨x + y, (L.baseChangePoint ξ).add_mem hx' hy'⟩ : L.baseChangePoint ξ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ := rfl
-      rw [this, map_add]
+      rw [this, RingHom.map_add]
       exact R'.add_mem e1 e2
     | mul x y hx hy h1 h2 =>
       obtain ⟨hx', e1⟩ := h1

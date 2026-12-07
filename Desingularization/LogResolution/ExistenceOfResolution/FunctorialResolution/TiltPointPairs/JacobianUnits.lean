@@ -13,7 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {n : ℕ} (xs : Finset (Fin n)) (γ : Fin n �
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.jacobian_entry (i j : Fin n) :
     _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientToPoly xs γ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientMk xs γ (pderiv j (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.perturbationEquation xs γ i))) = (if i = j then 1 else 0) +
       _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientToPoly.{u} (p := p) xs γ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientMk xs γ (pderiv j (MvPolynomial.map (Int.castRingHom _) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.scaledMonomialInt xs γ i)))) * X i := by
-  simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.perturbationEquation, map_sub, map_add, Derivation.leibniz, pderiv_X, pderiv_C, smul_eq_mul, mul_zero, sub_zero,
+  simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.perturbationEquation, Derivation.map_sub, Derivation.map_add, RingHom.map_add, Derivation.leibniz, pderiv_X, pderiv_C, smul_eq_mul, mul_zero, sub_zero,
     Pi.single_apply, map_mul]
   rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientToPoly_mk (x := C (X (ULift.up i))), eval₂_C]
   simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.perturbHomULift, coe_eval₂Hom, eval₂_X]
@@ -29,8 +29,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hM : ((IsLocalRing.residue O).comp f).mapMatrix (((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientToPoly xs γ).comp (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.shiftQuotientMk xs γ)).mapMatrix
       (Matrix.of fun i j => pderiv j (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.perturbationEquation.{u} (p := p) xs γ i))) = 1 := by
     ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, RingHom.comp_apply, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.jacobian_entry, map_add,
-      map_mul, (IsLocalRing.residue_eq_zero_iff _).2 (hf i), mul_zero, add_zero, Matrix.one_apply]
+    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, RingHom.comp_apply, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltPointPairs.jacobian_entry, RingHom.map_add,
+      RingHom.map_mul, (IsLocalRing.residue_eq_zero_iff _).2 (hf i), mul_zero, add_zero, Matrix.one_apply]
     split_ifs <;> simp
   rw [hM, Matrix.det_one]
   exact one_ne_zero

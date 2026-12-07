@@ -7,9 +7,9 @@ universe u
 theorem addSubmonoid_fg_of_mem_iff_nonneg {r : ℕ} (f : (Fin r → ℤ) ≃+ (Fin r → ℤ)) (Q' : AddSubmonoid (Fin r → ℤ))
     (hQ' : ∀ a, a ∈ Q' ↔ ∀ i, 0 ≤ f a i) : Q'.FG := by
   classical
-  refine ⟨(Finset.univ.image fun i => f.symm (Pi.single i 1)), le_antisymm ?_ ?_⟩
+  refine (AddSubmonoid.fg_iff _).2 ⟨Set.range (fun i => f.symm (Pi.single i 1)),
+    le_antisymm ?_ ?_, Set.finite_range _⟩
   · rw [AddSubmonoid.closure_le]; intro x hx
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx
     obtain ⟨i, rfl⟩ := hx
     rw [SetLike.mem_coe, hQ']; intro l; by_cases h : l = i <;> simp [h]
   · intro a ha
@@ -21,7 +21,7 @@ theorem addSubmonoid_fg_of_mem_iff_nonneg {r : ℕ} (f : (Fin r → ℤ) ≃+ (F
       ext l; by_cases h : l = i <;> simp [h, Int.toNat_of_nonneg (ha i)]
     rw [this]
     exact AddSubmonoid.sum_mem _ fun i _ => AddSubmonoid.nsmul_mem _
-      (AddSubmonoid.subset_closure (by simp)) _
+      (AddSubmonoid.subset_closure (Set.mem_range_self i)) _
 
 theorem mem_of_nsmul_mem_of_mem_iff_nonneg {r : ℕ} (f : (Fin r → ℤ) ≃+ (Fin r → ℤ)) (Q' : AddSubmonoid (Fin r → ℤ))
     (hQ' : ∀ a, a ∈ Q' ↔ ∀ i, 0 ≤ f a i) : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q' → a ∈ Q' := by

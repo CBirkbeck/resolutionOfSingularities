@@ -80,7 +80,9 @@ theorem formallyUnramified_of_le_inertiaField [IsNoetherianRing P] [FiniteDimens
     intro τ hne hle
     obtain ⟨x, hxq, hxτ⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hle hne)
     have := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := P) hle ⟨hxq, hxτ⟩ (hB'int x)
-    rw [hcc, hcc, hcomapP] at this
+    change ((τ • NN).comap (algebraMap B' B)).comap (algebraMap P B') <
+      q.comap (algebraMap P B') at this
+    rw [hcc, hcomapP] at this
     exact lt_irrefl _ this
   let S := Finset.univ.filter (fun τ : N ≃ₐ[F] N => (τ • NN).comap (algebraMap B' B) ≠ q)
   have hex : ∀ τ ∈ S, ∃ c : B', c ∈ (τ • NN).comap (algebraMap B' B) ∧ c ∉ q := by

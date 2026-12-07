@@ -26,7 +26,8 @@ include hK'P hKc hy hfc
 lemma twist_trans (g τ : P ≃+* P) (hg : MemGamma P K' g) (hτ : MemGamma P K' τ) :
     ((minpoly Pc y).map (hatEquiv hG Pc hPc g hg).toRingHom).map (hatEquiv hG Pc hPc τ hτ).toRingHom =
       (minpoly Pc y).map (hatEquiv hG Pc hPc (g.trans τ) (galoisRel_trans hg hτ)).toRingHom := by
-  ext i : 1
+  apply Polynomial.ext
+  intro i
   rw [coeff_map, coeff_twist hG hPc y fc hfc, coeff_twist hG hPc y fc hfc]
   apply Subtype.ext
   show ((hat hG Pc hPc τ ⟨_, tateAlgebra_mem_closedSubfield hG Pc hPc _ (isRestricted_twist g hg.1 (fc i) (hfc i).1)⟩ :
@@ -85,7 +86,8 @@ lemma factor_mem_orbit : minpoly Pc y ∈ orbit hG hPc hle y (K' := K') := by
   have h := twist_mem_orbit hG hK'P hKc hPc hle y hy (RingEquiv.refl P) (galoisRel_refl P K')
   have e : (minpoly Pc y).map (hatEquiv hG Pc hPc (RingEquiv.refl P) (galoisRel_refl P K')).toRingHom =
       minpoly Pc y := by
-    ext i : 1
+    apply Polynomial.ext
+    intro i
     rw [coeff_twist hG hPc y fc hfc]
     apply Subtype.ext
     show evalAt w (MvPowerSeries.map P.subtype (MvPowerSeries.map

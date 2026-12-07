@@ -18,7 +18,7 @@ theorem PushedValuationWithFamilies.isGaussTuple_gaussVariable (Y : PushedValuat
   have e1 : (Fin.append ![Y.u] (Fin.append Y.s' Y.c)) ∘ Fin.castAdd (X.e + X.e) = ![Y.u] :=
     funext fun i => Fin.append_left _ _ i
   rw [e1, Fin.prod_univ_add] at h2
-  simpa [Finsupp.mapDomain_apply (Fin.castAdd_injective _ _)] using h2
+  simpa [Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective _ _)] using h2
 
 theorem GaussExtension.isGaussTuple_gaussVars (Z : GaussExtension Y) : IsGaussTuple (normValuation Ω) (adjoinTuple K ![Y.u]).val Z.b Z.r := by
   refine isGaussTuple_of_le (le_trans (sup_le (le_sup_left.trans le_sup_left) ?_) le_sup_left) Z.gauss

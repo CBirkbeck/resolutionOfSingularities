@@ -125,7 +125,7 @@ theorem liftedChart_isChart {n ρ : ℕ} (hn : 2 ≤ n) (hDv : D.IsValidWithoutD
     have hQ1c : ∀ j, Q1.coeff j = red (Q0.coeff j) := by
       intro j
       rw [Polynomial.finsetSum_coeff]
-      simp only [Polynomial.coeff_monomial]
+      simp only [Polynomial.coeff_monomial_apply]
       rw [Finset.sum_eq_single j]
       · simp
       · intro b _ hb; simp [hb]

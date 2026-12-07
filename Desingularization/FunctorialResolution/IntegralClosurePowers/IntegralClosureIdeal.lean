@@ -54,7 +54,7 @@ theorem mem_integralClosureSet_of_integral (I : Ideal A) (x : A) (h : IsIntegral
   let b : ℕ → reesAlgebra I := fun i => ⟨monomial (n - i) (c (n - i)), by
     rw [mem_reesAlgebra_iff]
     intro j
-    rw [coeff_monomial]
+    rw [Polynomial.coeff_monomial_apply]
     split_ifs with hj
     · subst hj
       exact hc _

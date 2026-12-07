@@ -26,7 +26,9 @@ theorem logValue_eq_logValue_iff {x y : Ω} (hx : x ≠ 0) (hy : y ≠ 0) : logV
   unfold logValue
   have px : 0 < ((w x : ℝ≥0) : ℝ) := lt_of_le_of_ne (NNReal.coe_nonneg _) (coe_valuation_ne_zero hx).symm
   have py : 0 < ((w y : ℝ≥0) : ℝ) := lt_of_le_of_ne (NNReal.coe_nonneg _) (coe_valuation_ne_zero hy).symm
-  rw [Real.log_injOn_pos.eq_iff px py, NNReal.coe_inj]
+  refine ⟨fun h => NNReal.coe_injective (Real.log_injOn_pos px py h), ?_⟩
+  intro h
+  rw [h]
 
 theorem logValue_prod_zpow {m : ℕ} {x : Fin m → Ω} (h0 : ∀ i, x i ≠ 0) (a : Fin m → ℤ) :
     logValue w (∏ i, x i ^ a i) = ∑ i, (a i : ℝ) * logValue w (x i) := by

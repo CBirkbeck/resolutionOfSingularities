@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalFormCoefficients
 open IsLocalRing MvPolynomial
 

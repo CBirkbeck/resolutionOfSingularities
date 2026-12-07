@@ -44,7 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [e]
       exact Submodule.smul_mem _ (⟨f * T ^ (-l), mul_mem hfR (hzp _)⟩ : R') (Submodule.subset_span hTl)
     · intro x hx
-      exact (Submodule.span_le.2 (fun y hy => hy.1)) hx
+      exact (Submodule.span_le.2 (by intro y hy; exact hy.1)) hx
   · obtain ⟨R₀, hR₀, hle, hTR, hML⟩ := hTL p κ red ee mt sb t ph hW0 hpu K K' j F W Vt Nn Dd r T F' mp hS R' hR' h1
     have hML' := isLocalToricForm_of_eq_unit_mul (Gh := {h : K | (∃ d, h ∈ F.G.pc d) ∧ h ∈ boundaryMonoid (pullback F.X F.π) R₀}) hle
       (fun m hm => by
@@ -53,7 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
           have : h = w⁻¹ * (w * h) := by rw [← mul_assoc, inv_mul_cancel₀ hw.2.1, one_mul]
           rw [this]; exact mul_mem hw.2.2 hm.1
         exact ⟨w, h, hw, ⟨hd, mem_boundaryMonoid_of_mul_eq hhR hw.1 hm (mul_comm _ _)⟩, rfl⟩) hML
-    exact weightIdealMonomialOfMonomialsOfLe k K K' j F.G F'.G T (pullback F'.X F'.π) R₀ R' _ hTt hTa hup hTd hPt
+    exact weightIdealMonomialOfMonomialsOfLe k K K' j F.G F'.G T (pullback F'.X F'.π) R₀ R' {h : K | (∃ d, h ∈ F.G.pc d) ∧ h ∈ boundaryMonoid (pullback F.X F.π) R₀} hTt hTa hup hTd hPt
       (fun h hh => ⟨hh.1, map_mem_boundaryMonoid_of_mem_normalizedBlowup hVar hIdealSheafProperties hNormalizedBlowupProperties hS hR' hR₀ hle hh.2⟩) (torsorCoordinate_mem_boundaryMonoid hVar hIdealSheafProperties hNormalizedBlowupProperties hS hR' hTR) hle hML' l
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.WeightIdealMonomiality

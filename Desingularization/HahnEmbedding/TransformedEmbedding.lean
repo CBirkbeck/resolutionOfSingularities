@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.HahnEmbedding.GaussPointIsometry
 import Desingularization.HahnEmbedding.CoefficientTwist
 
@@ -48,7 +49,7 @@ theorem isGaussPoint_of_algebraicIndependent {Q : K →ₐ[k] RealHahnSeries κ}
       (∑ n ∈ g.support, monomial n (⟨(Q (g.coeff n)).coeff 0, _, h1 n, rfl⟩ : residueIntermediateField Q))
       ((aeval_sum_monomial _ _ _).trans h4)
     have h6 := congrArg (coeff m) h5
-    simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff, coeff_zero] at h6
+    simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff, MvPolynomial.coeff_zero_apply] at h6
     rw [if_pos (by rw [h2]; exact one_ne_zero)] at h6
     have h7 : (Q (g.coeff m)).coeff 0 = 0 := congrArg Subtype.val h6
     rw [h2, map_one, coeff_zero_one] at h7

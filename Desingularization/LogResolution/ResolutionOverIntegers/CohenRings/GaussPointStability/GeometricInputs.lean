@@ -154,7 +154,7 @@ theorem exists_isRegularInvariantOpenOfModel_of_isStable {V : PerfectCompleteVal
       hm'I hm'M.2.1 hm'mono hJ' hw hwVs hps
     have h2 := H.isMonomiallyBoundedOn_of_normalizedBlowup K' l X'.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase H.base C.boundaryContainsParameters X') (normalizedBlowup X'.F.X s) _ m₁ J' w hWs hGo hGinv (fun R hR => ⟨hR.2, (hπG R hR).1⟩)
       hm₁I (hm₁inv hGinv) hm₁mono hJ' hw hwG h1
-    exact (monomialCondition_iff_on_blowup _ _ _ _).2 (monomialConditionOn_mono (fun R hR => hR.1) h2)
+    exact (monomialCondition_iff_on_blowup _ _ _ _).2 (monomialConditionOn_mono (by intro R hR; exact hR.1) h2)
   · intro w hw R hR c J' hJ' hp
     exact H.isPrincipalAt_of_isSeenMonomially K' l X'.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase H.base C.boundaryContainsParameters X') I1 _ m' J' w R hleafV hm'M hJ' hw hR c hp
 

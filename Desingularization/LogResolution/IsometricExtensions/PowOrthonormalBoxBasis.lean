@@ -57,7 +57,7 @@ lemma isPowOrthonormalBasis_boxBasis {u : σ → E} (hu : Desingularization.Nona
   have hle : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun _ => trivial, fun x => ?_, fun a J => ?_, fun _ _ _ _ _ => trivial⟩
   · simp only [boxBasis, monomial, norm_prod, norm_pow]
-    exact Finset.prod_le_one (fun _ _ => by positivity)
+    exact Finset.prod_le_one₀ (fun _ _ => by positivity)
       fun m _ => pow_le_one₀ (norm_nonneg _) (hle m)
   · obtain ⟨a, ha⟩ := hu.1 x
     exact ⟨a, by simpa [boxBasis, monomial] using ha⟩

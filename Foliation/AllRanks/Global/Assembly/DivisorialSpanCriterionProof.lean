@@ -165,7 +165,7 @@ theorem restrict_mem_span_derivationExtensions_of_free_rank [CharZero k] (hK : A
       intro s
       apply Subtype.ext
       have h1 : (((∑ j, cI j • b j : T) : Derivation k C C) s : E) = ∑ j, ((cI j : C) : E) * η j s := by
-        rw [Submodule.coe_sum, InvariantIdeals.derivation_finsetSum_apply, AddSubmonoidClass.coe_finset_sum]
+        rw [Submodule.coe_sum, InvariantIdeals.derivation_finsetSum_apply, AddSubmonoidClass.coe_finsetSum]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [Submodule.coe_smul, Derivation.smul_apply, smul_eq_mul, Subalgebra.coe_mul, hη j s]
       have h2 : ∑ j, ((cI j : C) : E) * η j s =

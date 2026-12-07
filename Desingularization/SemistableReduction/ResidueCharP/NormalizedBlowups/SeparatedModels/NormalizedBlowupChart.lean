@@ -172,9 +172,9 @@ end
 section
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K]
 
-def principalIdeal (g : K) : IdealSheaf vk K := fun R => span R {g}
+noncomputable def principalIdeal (g : K) : IdealSheaf vk K := fun R => span R {g}
 
-def principalPowMulIntegralClosurePow (g : K) (J : IdealSheaf vk K) (s d : ℕ) : IdealSheaf vk K := idealMul (idealPow (principalIdeal g) s) (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.integralClosureIdeal (idealPow J d))
+noncomputable def principalPowMulIntegralClosurePow (g : K) (J : IdealSheaf vk K) (s d : ℕ) : IdealSheaf vk K := idealMul (idealPow (principalIdeal g) s) (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.integralClosureIdeal (idealPow J d))
 
 theorem span_pow_subset {A : Subalgebra vk.integer K} {S : Set K} (hS : S ⊆ A) (n : ℕ) :
     ((Submodule.span A S ^ n : Submodule A K) : Set K) ⊆ A := by
@@ -421,7 +421,7 @@ variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.S
 variable {Z Zn : Scheme.{u}} [IsIntegral Z] [IsIntegral Zn] {M : SeparatedModel Z vk K} {Mn : SeparatedModel Zn vk K} {ν : Zn ⟶ Z}
   {g : K} {J : IdealSheaf vk K} {e : Z.IdealSheafData}
 
-def Chart.centerPowMulClosurePow (ch : Chart M Mn ν g J e) (s d : ℕ) : Set K :=
+noncomputable def Chart.centerPowMulClosurePow (ch : Chart M Mn ν g J e) (s d : ℕ) : Set K :=
   spanPowMulIntegralClosureSpanPow (SectionsImage.sectionsImage M ch.U ch.hη) (normalization (SectionsImage.sectionsImage M ch.U ch.hη)) {g} ch.S s d
 
 theorem isNormal_normalization (A : Subalgebra vk.integer K) : IsNormal (normalization A) := fun z hz => Desingularization.SemistableReduction.TerminalPresentations.Basics.Normalization.mem_normalization_of_isIntegral A z hz

@@ -21,7 +21,7 @@ theorem norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) {a b : ι → F} {θ 
     rw [e]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_) <;> rw [norm_mul]
     · have : ‖∏ i ∈ s, a i‖ ≤ 1 := by
-        rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ha i
+        rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ha i
       nlinarith [hab j, norm_nonneg (a j - b j), norm_nonneg (∏ i ∈ s, a i)]
     · nlinarith [hb j, norm_nonneg (b j), norm_nonneg (∏ i ∈ s, a i - ∏ i ∈ s, b i)]
 

@@ -98,7 +98,6 @@ theorem exists_isChartLift_under_of_under (L L' : Desingularization.LogResolutio
   have h3' := hU'.2 s₂ x₂ (ReductionModUniformizer.quotient_mk_eq_of_correspond_of_lift L' hs₂ hc2)
   have h4' := hU'.2 s₃ x₃ (ReductionModUniformizer.quotient_mk_eq_of_correspond_of_lift L' hs₃ hc3)
   rw [← hpa] at h3' h4'
-  exact SpanCongruence.sub_mem_of_sub_mem_of_isUnit _ hu h1' h2' h3' (by
-    have := Submodule.neg_mem _ h4'; rwa [neg_sub] at this) hlr
+  exact SpanCongruence.sub_mem_of_sub_mem_of_isUnit _ hu h1' h2' h3' h4' hlr
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.CenterOfChartLift

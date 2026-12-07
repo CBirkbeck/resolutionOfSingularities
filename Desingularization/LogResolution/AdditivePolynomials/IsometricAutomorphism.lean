@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.AdditivePolynomials.SmallEvaluationIdeal
 open scoped NNReal
 open MvPolynomial
@@ -75,7 +76,7 @@ theorem IsometricAutomorphismData.linearSubst_map_mem_span_image (hI : IsReducti
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hy
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hYk1 i
   have hmem := (norm_eval₂_frame_lt_one_iff_mem_map_residueIdeal hred φ₁ hL T).1 hT
-  simp only [T, map_sub, map_sum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL, map_reductionHom_map_integralTaylorHom hred φ₁ hφ] at hmem
+  simp only [T, RingHom.map_sub, (MvPolynomial.map (reductionHom hred)).map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL, map_reductionHom_map_integralTaylorHom hred φ₁ hφ] at hmem
   have e : linearSubst Dh.residueMatrix (map φ₂ (reduceCoeffs U.K' Y)) =
       (linearSubst Dh.residueMatrix (map φ₂ (reduceCoeffs U.K' Y)) - ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceCoeffs U.K' (Yk i))) +
         ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceCoeffs U.K' (Yk i)) := by ring

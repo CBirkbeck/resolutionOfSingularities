@@ -14,14 +14,14 @@ lemma coeff_finitePolynomial {n : ℕ} (f : Fin n → P) (i : Fin n) :
   classical
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; rw [Polynomial.coeff_monomial, if_neg (fun h => hj (Fin.ext h))]
+  · intro j _ hj; rw [Polynomial.coeff_monomial_apply, if_neg (fun h => hj (Fin.ext h))]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 lemma coeff_finitePolynomial_mem {n : ℕ} (f : Fin n → P) (A : Subfield P) (hf : ∀ j, f j ∈ A) (i : ℕ) :
     (∑ j : Fin n, Polynomial.monomial (j : ℕ) (f j)).coeff i ∈ A := by
   rw [Polynomial.finsetSum_coeff]
   refine sum_mem fun j _ => ?_
-  rw [Polynomial.coeff_monomial]; split_ifs
+  rw [Polynomial.coeff_monomial_apply]; split_ifs
   · exact hf j
   · exact zero_mem _
 

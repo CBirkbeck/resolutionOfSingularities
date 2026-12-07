@@ -41,7 +41,6 @@ theorem exists_derivation_extension_topologicalClosure [CompleteSpace Ω] (L : I
     have hg := g.2
     change (g : Ω) ∈ closure (L : Set Ω) at hg
     convert hg using 2
-    exact h1
   have hlip : ∀ a b : L, ‖D a - D b‖₊ ≤ M * ‖(a : Ω) - b‖₊ := by
     intro a b; rw [← map_sub]; exact hD (a - b)
   have huc : UniformContinuous fun f : L => D f := by

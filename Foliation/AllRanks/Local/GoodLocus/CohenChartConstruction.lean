@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Foliation.AllRanks.Local.GoodLocus.InitialFormsIndependent
 import Foliation.AllRanks.Local.GoodLocus.IzumiExtension

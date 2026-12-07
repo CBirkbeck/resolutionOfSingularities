@@ -82,7 +82,7 @@ theorem laurentLocalizationIntegrallyClosed (k : Type u) [CommRing k] : LaurentL
       rw [mvPolynomialEvalHom_eq_aeval_map]; rfl
     show (MvPolynomial.aeval xt).toRingHom (Polynomial.eval₂ _ P Qp) = 0
     rw [Polynomial.hom_eval₂, hcomp]
-    simp only [Qp, Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum,
+    simp only [Qp, Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
       Polynomial.eval₂_mul, Polynomial.eval₂_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hQc]
     have h0 := hP0
     rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, hP0m.coeff_natDegree, map_one,

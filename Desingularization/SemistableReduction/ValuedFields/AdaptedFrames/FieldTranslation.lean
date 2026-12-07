@@ -32,7 +32,7 @@ lemma restrictInvariants_unit (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA} (h : Adm
   apply Subtype.ext
   rw [restrictInvariants_valuation]
   show (δ ⟨Y.uj i, _⟩ : P) = Y.uj i + Y.ξ _
-  rw [isNormalized_unit hK hδ₀ hi, unit_generator, ← map_add]
+  rw [isNormalized_unit hK hδ₀ hi, unit_generator, ← RingHom.map_add]
   congr 1; apply Subtype.ext
   show chartLift hj (δ₀ i) = chartLift hj (X i) + chartLift hj (δ₀ i - X i)
   rw [← lift_add]; congr 1; ring

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.EvaluationReduction
 open Cardinal
 open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition
@@ -126,7 +127,7 @@ theorem gaussNorm_attained (F : Subfield P) (hF : #F < #(residue P)) (h0 : ℵ�
       rfl
     have hne : MvPolynomial.map ρ0 G2 ≠ 0 := fun h => by
       have := congrArg (MvPolynomial.coeff I0) h
-      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero] at this
+      rw [MvPolynomial.coeff_map, hc1, map_one, MvPolynomial.coeff_zero_apply] at this
       exact one_ne_zero this
     have hind : AlgebraicIndependent R0 (fun s => ((bs s : B) : residue P)) := hB.1.comp bs hbsinj
     unfold AlgebraicIndependent at hind

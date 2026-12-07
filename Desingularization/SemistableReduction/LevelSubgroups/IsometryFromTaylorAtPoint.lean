@@ -46,7 +46,7 @@ lemma apply_levelCoord_eq_add {δ₀ : Fin j → Desingularization.Nonarchimedea
     apply Subtype.ext
     show extendVars hj (δ₀ m) = extendVars hj (δ₀ m - X m) + X (Fin.castLE hj m)
     rw [extendVars_sub, extendVars_X]; ring
-  rw [e, map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
+  rw [e, RingHom.map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
 
 variable [CompleteSpace P] [CharP P p]
 

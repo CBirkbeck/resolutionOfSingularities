@@ -135,8 +135,11 @@ theorem rankResidueDegree_exists {p : ℕ} [Fact p.Prime] {D₂ : Type*} [CommRi
       rw [lengthBounds_maximalIdeal_eq_span, Ideal.span_le]
       rintro _ ⟨i, rfl⟩
       exact hPmem.1 (Ideal.subset_span ⟨i, rfl⟩)
-    have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap P
-      (by rw [← hcomap]; exact IsLocalRing.maximalIdeal.isMaximal _)
+    have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under P
+      (by
+        change (P.comap (algebraMap (MvPowerSeries (Fin m) κ) D₂)).IsMaximal
+        rw [← hcomap]
+        exact IsLocalRing.maximalIdeal.isMaximal _)
     rw [IsLocalRing.eq_maximalIdeal hPmax]
   obtain ⟨hΦfin, hΦinj⟩ :=
     cohen_finite_injective ι hι hdim (fun i => β (X i)) hXm hrad Φ hΦC hΦX

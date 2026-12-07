@@ -30,15 +30,16 @@ theorem hasSum_lawCoeff_mul_pow {Ω : Type u} [NormedField Ω] [IsUltrametricDis
       rw [eq_single_zero_add_single_one d₁, eq_single_zero_add_single_one d₂, h.1, h.2]
   exact heq ▸ hasSum_sum_of_ne_finset_zero hzero
 
+set_option maxHeartbeats 850000 in
 theorem summable_pow_mul_pow_mul_pow {μ : ℝ≥0} (hμ : μ < 1) :
     Summable (fun x : ℕ × (ℕ × ℕ) => (μ : ℝ) ^ x.1 * ((μ : ℝ) ^ x.2.1 * (μ : ℝ) ^ x.2.2)) := by
-  have hgeo : Summable (fun n : ℕ => ‖((μ : ℝ) ^ n)‖) := by
-    simpa using summable_geometric_of_lt_one μ.2 (by exact_mod_cast hμ)
-  have hsum2 : Summable (fun ee : ℕ × ℕ => ‖((μ : ℝ) ^ ee.1 * (μ : ℝ) ^ ee.2)‖) := by
-    have := summable_mul_of_summable_norm hgeo hgeo
-    refine this.norm.congr fun ee => ?_
-    simp
-  exact summable_mul_of_summable_norm hgeo hsum2
+  have hμ₀ : (0 : ℝ) ≤ μ := μ.2
+  have hμ₁ : (μ : ℝ) < 1 := hμ
+  have hgeo : Summable (fun n : ℕ => (μ : ℝ) ^ n) := summable_geometric_of_lt_one hμ₀ hμ₁
+  have hnonneg (n : ℕ) : 0 ≤ (μ : ℝ) ^ n := pow_nonneg hμ₀ n
+  have hsum2 : Summable (fun e : ℕ × ℕ => (μ : ℝ) ^ e.1 * (μ : ℝ) ^ e.2) :=
+    hgeo.mul_of_nonneg hgeo hnonneg hnonneg
+  exact hgeo.mul_of_nonneg hsum2 hnonneg (fun e => mul_nonneg (hnonneg e.1) (hnonneg e.2))
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω}

@@ -100,7 +100,7 @@ theorem exists_isUnitIn_isCentredShrunk_away (k : Type u) [CommRing k] [IsNoethe
     [FaithfulSMul k K] (A R : Subalgebra k K) (X : Set K) (C : LogCoordinates R X) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hR : R ∈ spec A) :
     ∃ s ∈ A, IsUnitIn R s ∧ Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.IsCentredShrunk R (away A s) C.Q C.e := by
   classical
-  obtain ⟨G, hG⟩ := C.fg
+  obtain ⟨G, hG, -⟩ := C.fg.exists_minimal_closure_eq
   obtain ⟨u₀, hu₀, hu₀R, hT⟩ := (chartAxioms_of_isNoetherianRing k).spread hR (G.finite_toSet.image (fun g => unitMonomial C.e g))
     (by rintro _ ⟨g, hg, rfl⟩; exact C.mem g (by rw [← hG]; exact AddSubmonoid.subset_closure hg))
   have hB : ∀ q ∈ C.Q, unitMonomial C.e q ∈ away A u₀ :=

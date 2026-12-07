@@ -71,7 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.SmoothBaseChangeOfCenter.isNoetherian_intVariety V
   obtain ⟨S, hSf, hSc, hSi, hS⟩ := TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible hc
   let C : Set V.X := ⋃ t ∈ {t ∈ S | ξ ∉ t}, t
-  have hCc : IsClosed C := (hSf.subset (fun t ht => ht.1)).isClosed_biUnion (fun t ht => hSc t ht.1)
+  have hCc : IsClosed C := (hSf.subset (by intro t ht; exact ht.1)).isClosed_biUnion (by intro t ht; exact hSc t ht.1)
   have hξC : ξ ∉ C := by
     simp only [C, Set.mem_iUnion]
     rintro ⟨t, ⟨_, h⟩, h'⟩

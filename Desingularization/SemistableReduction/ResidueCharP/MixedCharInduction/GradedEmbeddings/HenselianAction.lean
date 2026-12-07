@@ -52,7 +52,7 @@ theorem ActsHenselianly.add {x y : OfResidueField κ} (hx : ActsHenselianly Ch j
   have hv : ‖x + y‖ ≤ 1 := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx2 hy2)
   refine ⟨add_mem hx1 hy1, hv, fun π => f π + g π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toValuationRing (x + y) (add_mem hx1 hy1) hv) : ValuationRingPoly K u) = C (toValuationRing x hx1 hx2) + C (toValuationRing y hy1 hy2) := by
-      rw [← map_add]; rfl
+      rw [← RingHom.map_add]; rfl
     rw [e1]; exact IsHenselianFunction.isHenselianFunctionWithResidue_add hf hg
   · beta_reduce
     rw [← hf' P s hP hs, ← hg' P s hP hs, ← map_add]; rfl
@@ -149,7 +149,7 @@ theorem shiftAction_coord (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : Interm
     refine h1.trans ?_
     have e2 : P (IntermediateField.inclusion (le_sup_adjoin_simple u) ⟨Ch.coord l, ring_subset Ch (t_mem_ring Ch l)⟩) =
         P (coordinateInValuationRing Ch u l).1 := rfl
-    simp only [shiftedCoordinate, map_add]
+    simp only [shiftedCoordinate, RingHom.map_add]
     split_ifs
     · rw [map_mul, evalPoint_C, evalPoint_X, evalPoint_C, toValuationRing_val, apply_mul_generator H he, e2]; ring
     · rw [map_zero, add_zero, add_zero, evalPoint_C, e2]

@@ -212,6 +212,8 @@ theorem apply_mem_span_image_of_mem_span (σ : E ≃ₐ[K] E) {O O' : Subalgebra
 theorem aut_orbit_finite_of_isIntegral {x : E} (hx : IsIntegral K x) : {y : E | ∃ σ : E ≃ₐ[K] E, σ x = y}.Finite := by
   apply ((minpoly K x).rootSet_finite E).subset
   rintro _ ⟨σ, rfl⟩
+  letI : Algebra K E := K.toAlgebra
+  letI : Module.IsTorsionFree K E := DivisionSemiring.to_moduleIsTorsionFree
   rw [mem_rootSet_of_ne (minpoly.ne_zero hx)]
   have h1 : aeval (σ x) (minpoly K x) = σ (aeval x (minpoly K x)) := Polynomial.aeval_algHom_apply σ.toAlgHom x _
   rw [h1, minpoly.aeval, _root_.map_zero]

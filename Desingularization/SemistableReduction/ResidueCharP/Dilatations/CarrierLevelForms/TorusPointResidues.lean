@@ -128,7 +128,7 @@ theorem monomialResidue_of_lattice_character_kernel_induction (g : RankOneBase k
       exact Pb.algebraMap_mem _
     | add x y hx hy ihx ihy =>
       intro h
-      rw [show (⟨x + y, h⟩ : ξ) = ⟨x, hPξ hx⟩ + ⟨y, hPξ hy⟩ from rfl, map_add]
+      rw [show (⟨x + y, h⟩ : ξ) = ⟨x, hPξ hx⟩ + ⟨y, hPξ hy⟩ from rfl, RingHom.map_add]
       exact Pb.add_mem (ihx _) (ihy _)
     | mul x y hx hy ihx ihy =>
       intro h
@@ -230,7 +230,7 @@ theorem monomialResidue_of_lattice_character_kernel_induction (g : RankOneBase k
     · exact Fin.elim0 j
     · simp only [map_pow]
       rfl
-  obtain ⟨S, hS⟩ := hQfg
+  obtain ⟨S, hS, -⟩ := hQfg.exists_minimal_closure_eq
   have hSQ : ∀ x ∈ S, x ∈ Q := fun x hx => hS ▸ AddSubmonoid.subset_closure hx
   have ha₀ : (∑ x ∈ S, x) ∈ Q := Q.sum_mem hSQ
   have hord : ∀ a ∈ Q, ∃ n : ℕ, n • (∑ x ∈ S, x) - a ∈ Q := by
@@ -248,7 +248,7 @@ theorem monomialResidue_of_lattice_character_kernel_induction (g : RankOneBase k
       refine ⟨n + n', ?_⟩
       have : (n + n') • (∑ x ∈ S, x) - (x + y) = (n • (∑ x ∈ S, x) - x) + (n' • (∑ x ∈ S, x) - y) := by rw [add_smul]; abel
       rw [this]; exact Q.add_mem hn hn'
-  refine ⟨r', eb, Q, W, ∑ x ∈ S, x, ⟨hchart, ⟨S, hS⟩, hQsat, hQcl, ⟨hPA', hEtb⟩, hLI, ha₀, hord, fun _ _ => rfl⟩, ?_, ?_⟩
+  refine ⟨r', eb, Q, W, ∑ x ∈ S, x, ⟨hchart, (AddSubmonoid.fg_iff Q).2 ⟨_, hS, S.finite_toSet⟩, hQsat, hQcl, ⟨hPA', hEtb⟩, hLI, ha₀, hord, fun _ _ => rfl⟩, ?_, ?_⟩
   · intro a ha
     obtain ⟨q, hq, hx⟩ := hMonomialResidue a ha
     exact ⟨⟨monomialTerm e q, hmem q hq.1⟩, monomialTerm_mem_monomialsAtPoint hPA hq, hx _ rfl⟩

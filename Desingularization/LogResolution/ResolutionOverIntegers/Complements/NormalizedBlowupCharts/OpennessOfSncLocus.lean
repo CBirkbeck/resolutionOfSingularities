@@ -43,13 +43,11 @@ theorem radicalIn_subset_radicalIn {R : Subalgebra k K} {S T : Set K} (h : S ⊆
       refine ⟨hm ▸ R.mul_mem a.2 hy1, ?_⟩
       have := (spanIdeal R T).radical.mul_mem_left a hy2
       convert this using 1
-      exact Subtype.ext hm
   rintro f ⟨hf, n, hn⟩
   obtain ⟨_, m, hm⟩ := key _ hn
   refine mem_radicalIn_iff.2 ⟨hf, n * m, ?_⟩
   rw [pow_mul]
   convert hm using 2
-  exact Subtype.ext (by simp)
 
 def ofRadicalEq {R : Subalgebra k K} {S S' : Set K} (C : LogCoordinates R S) (hS : S ⊆ R) (he : radicalIn R S = radicalIn R S') :
     LogCoordinates R S' :=

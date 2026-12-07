@@ -50,7 +50,7 @@ lemma norm_coordMonomial_le_one (hA : ∀ a l, A a l ∈ T.K') (hx : ∀ a, ‖�
   unfold coordMonomial
   rw [show ((∏ a, coordElem h A hA a ^ α a : T.KK) : P) = ∏ a, ((coordElem h A hA a : T.KK) : P) ^ α a by
     push_cast; rfl, norm_prod]
-  exact Finset.prod_le_one (fun a _ => norm_nonneg _) fun a _ => by
+  exact Finset.prod_le_one₀ (fun a _ => norm_nonneg _) fun a _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx a)
 
 lemma prod_hullRestriction_pow (hA : ∀ a l, A a l ∈ T.K') (α : Fin M →₀ ℕ) :

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.BaseChange
 import LargeCharacteristic.Foundations.CentreIdeals
 import LargeCharacteristic.LimitLemma.FirstVariableSplit
@@ -224,7 +225,7 @@ private theorem genericChange_pIndep_comp {p : ℕ} [Fact p.Prime] {R ι ι' : T
     obtain ⟨ν, hν, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hμ)
     by_cases hi : i' ∈ Set.range f
     · obtain ⟨i, rfl⟩ := hi
-      rw [Finsupp.mapDomain_apply hf]
+      rw [Finsupp.mapDomain_apply_of_injective hf]
       exact hr ν hν i
     · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
       exact (Fact.out : p.Prime).pos

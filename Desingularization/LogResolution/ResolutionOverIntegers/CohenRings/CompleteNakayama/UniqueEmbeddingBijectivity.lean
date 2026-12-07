@@ -84,7 +84,10 @@ theorem valuation_lt_one_of_mem_maximalIdeal [IsLocalRing A] [IsLocalRing A'] (h
       exact hm a ha
     exact ((maximalIdeal.isMaximal A).eq_of_le (Ideal.IsPrime.ne_top inferInstance) hle).symm
   have hPmax : P.IsMaximal :=
-    Ideal.isMaximal_of_isIntegral_of_isMaximal_comap P (by rw [hPc]; infer_instance)
+    Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := A) P (by
+      change (P.comap (algebraMap A A')).IsMaximal
+      rw [hPc]
+      infer_instance)
   have hP : P = maximalIdeal A' := IsLocalRing.eq_maximalIdeal hPmax
   have hbP : b ∈ P := hP ▸ hb
   rw [Ideal.mem_comap, VC.valuation_lt_one_iff] at hbP

@@ -98,7 +98,7 @@ theorem exists_apply_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : �
       zero_mem' := ⟨0, by simp, by simp⟩
       smul_mem' := by
         rintro c _ ⟨f, hf, rfl⟩
-        exact ⟨c • f, by rw [map_smul]; exact (natDegree_smul_le _ _).trans hf, by rw [map_smul, coeff_smul]⟩ }
+        exact ⟨c • f, by rw [map_smul]; exact (natDegree_smul_le _ _).trans hf, by rw [map_smul, Polynomial.coeff_smul]⟩ }
   have hmap : ∀ g ∈ Γ', ∀ f, γ (g f) = (γ f).map (g : A →+* A) := fun g hg f => by
     ext n; rw [coeff_map, hcomm g hg]; rfl
   have hI : ∀ g ∈ Γ', ∀ x ∈ I, g x ∈ I := by
@@ -120,7 +120,7 @@ theorem exists_apply_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : �
   have hc0 : o u ≠ 0 := fun h => hu0 (by rw [hconst, h, map_zero])
   refine ⟨(o u)⁻¹ • f₁, ?_⟩
   have hcq : (γ ((o u)⁻¹ • f₁)).coeff q = 1 := by
-    rw [map_smul, coeff_smul, Algebra.smul_def]
+    rw [map_smul, Polynomial.coeff_smul, Algebra.smul_def]
     show algebraMap κ A (o u)⁻¹ * u = 1
     rw [hconst, AlgHom.commutes, Algebra.algebraMap_self, RingHom.id_apply, ← map_mul,
       inv_mul_cancel₀ hc0, map_one]

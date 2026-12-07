@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.NormalizedGroundChange
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
 import Desingularization.LogResolution.FFiniteResolution.PBasis.FrobeniusFiniteEquivalences
@@ -149,7 +150,7 @@ theorem valuation_prod_pow_sub_prod_pow_lt_one {m : ℕ} (a a' : Fin m → Ω) (
       refine valuation_mul_sub_mul_lt_one w (by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha j)) ?_
         (valuation_pow_sub_pow_lt_one w (ha j) (ha' j) (h j) _) ih
       rw [map_prod]
-      exact Finset.prod_le_one (fun _ _ => by positivity) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha' i))
+      exact Finset.prod_le_one₀ (fun _ _ => by positivity) (fun i _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (ha' i))
   exact key Finset.univ
 
 theorem exists_algebraicIndependentResidues_of_inValuationClosure {k₁ k₂ : Subfield Ω} {K₁ : IntermediateField k₁ Ω} {K₂ : IntermediateField k₂ Ω}

@@ -40,7 +40,8 @@ theorem le_of_isAlgClosedNontrivialCountableValued (hg : type_of% (Or.resolve_le
   choose a haS ha1 haT using fun i => (hsl i).2
   set G0 : Polynomial Ω := ∑ i ∈ Finset.range (G.natDegree + 1), Polynomial.monomial i (a i) with hG0
   have hG0c : ∀ n, G0.coeff n = if n < G.natDegree + 1 then a n else 0 := by
-    intro n; simp [hG0, coeff_monomial]
+    intro n; simp only [hG0, finsetSum_coeff, Polynomial.coeff_monomial_apply,
+      Finset.sum_ite_eq', Finset.mem_range]
   have hΔ : ∀ n, w ((G - G0).coeff n) ≤ w T := by
     intro n
     rw [coeff_sub, hG0c]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ThickLocalUniformization.PowerSeriesTailBound
 import Desingularization.LogResolution.ThickLocalUniformization.FirstOrderExpansion
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.PowerSeriesSystem
@@ -83,12 +84,12 @@ theorem continuous_truncatedValues (M : ℕ) : Continuous (truncatedValues S M) 
 theorem continuous_truncatedJacobian (M : ℕ) : Continuous (truncatedJacobian S M) := by
   refine continuous_pi fun k => continuous_pi fun a => ?_
   show Continuous fun t => ∑ x, eval (truncatedValues S M t) (pderiv x (mappedEquation S k)) * truncatedLinearTerms S M t x a
-  refine continuous_finset_sum _ fun x _ => (continuous_eval_comp _ (continuous_truncatedValues S M)).mul ?_
+  refine continuous_finsetSum _ fun x _ => (continuous_eval_comp _ (continuous_truncatedValues S M)).mul ?_
   rcases x with i | l
   · exact continuous_const
   · show Continuous fun t : Fin S.m → Ω => ∑ i, eval (t ∘ S.arg l) (pderiv i (truncatedSeries S M l)) *
       (Pi.single (S.arg l i) (1 : Ω) : Fin S.m → Ω) a
-    exact continuous_finset_sum _ fun i _ =>
+    exact continuous_finsetSum _ fun i _ =>
       (continuous_eval_comp _ (continuous_pi fun i => continuous_apply _)).mul continuous_const
 
 theorem eval_truncatedSeries (M : ℕ) (l : Fin S.r) (z : Fin (S.n l) → Ω) :
@@ -122,7 +123,7 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
   simp only [truncatedJacobian, Matrix.of_apply, PowerSeriesSystem.jacobian, mappedEquation]
   conv => arg 1; ext M; rw [chainRuleValue, Fintype.sum_sum_type]
   simp only [pderiv_map, ← eval_map]
-  refine Tendsto.add ?_ (tendsto_finset_sum _ fun l _ => (he _).mul ?_)
+  refine Tendsto.add ?_ (tendsto_finsetSum _ fun l _ => (he _).mul ?_)
   · have : ∀ M, ∑ i : Fin S.m, eval (truncatedValues S M y) (map L.subtype (pderiv (Sum.inl i) (S.G k))) * truncatedLinearTerms S M y (Sum.inl i) a =
         eval (truncatedValues S M y) (map L.subtype (pderiv (Sum.inl a) (S.G k))) := fun M => by
       rw [Finset.sum_eq_single a]
@@ -132,7 +133,7 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
     simp only [this]
     exact he _
   · simp only [truncatedLinearTerms, Sum.elim_inr, chainRuleValue]
-    refine tendsto_finset_sum _ fun i _ => ?_
+    refine tendsto_finsetSum _ fun i _ => ?_
     by_cases h : S.arg l i = a
     · simp only [if_pos h, h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
       exact (summable_coeff_mul_prod_pow_sub_single h0 h1 (fun d => (S.φ l d : Ω)) (fun d => hc _) (y ∘ S.arg l) (hy l) i).hasSum.comp (tendsto_box_atTop _)

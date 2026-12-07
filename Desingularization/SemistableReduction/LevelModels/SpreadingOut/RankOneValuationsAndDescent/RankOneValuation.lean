@@ -63,7 +63,9 @@ theorem mulArchimedean_valueGroup (O : Subalgebra A K) (hV : ∀ x : K, x ∈ O 
   have hbi : b⁻¹ ∈ O := (hV b).resolve_left hbO
   obtain ⟨n, hn⟩ := exists_pow_mul_mem O hV hmax hbi (inv_ne_zero hb0) (by rwa [inv_inv]) a
   refine ⟨n, ?_⟩
-  rw [← map_pow, Valuation.restrict_le_iff]
+  calc
+    v.restrict a ≤ v.restrict (b ^ n) := (v.restrict_le_iff).2 ?_
+    _ = _ := map_pow v.restrict b n
   have h1 : v (b⁻¹ ^ n * a) ≤ 1 := (valuation_le_one_iff O hV _).mpr hn
   have hbn : v (b ^ n) ≠ 0 := (Valuation.ne_zero_iff v).mpr (pow_ne_zero n hb0)
   have : a = b ^ n * (b⁻¹ ^ n * a) := by
@@ -79,8 +81,9 @@ theorem exists_real_valuation_mem_iff_le_one (O : Subalgebra A K) (hV : ∀ x : 
   obtain ⟨hr⟩ := Valuation.nonempty_rankOne_iff_mulArchimedean.mpr (mulArchimedean_valueGroup O hV hmax)
   set v := (toValuationSubring O hV).valuation with hv
   have hs : StrictMono (Valuation.RankOne.hom v) := Valuation.RankOne.strictMono v
-  refine ⟨v.restrict.map (Valuation.RankOne.hom v) hs.monotone, fun x => ?_⟩
-  rw [Valuation.map_apply, ← map_one (Valuation.RankOne.hom v), hs.le_iff_le, Valuation.restrict_le_one_iff]
+  refine ⟨v.restrict.map ⟨Valuation.RankOne.hom v, hs.monotone⟩, fun x => ?_⟩
+  change x ∈ O ↔ Valuation.RankOne.hom v (v.restrict x) ≤ 1
+  rw [← map_one (Valuation.RankOne.hom v), hs.le_iff_le, Valuation.restrict_le_one_iff]
   exact (valuation_le_one_iff O hV x).symm
 
 end Desingularization.SemistableReduction.LevelSubrings.RankOneValuation

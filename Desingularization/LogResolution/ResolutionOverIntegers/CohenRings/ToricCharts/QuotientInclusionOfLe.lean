@@ -90,7 +90,7 @@ theorem exists_surjective_mvPolynomial_away_quotient {κ : Type u} [Field κ] {r
         exact ⟨mul_mem hx hy, a * b, by rw [map_mul, ha, hb, ← map_mul]; rfl⟩
       add_mem' := by
         rintro x y ⟨hx, ⟨a, ha⟩⟩ ⟨hy, ⟨b, hb⟩⟩
-        exact ⟨add_mem hx hy, a + b, by rw [map_add, ha, hb, ← map_add]; rfl⟩
+        exact ⟨add_mem hx hy, a + b, by rw [RingHom.map_add, ha, hb, ← RingHom.map_add]; rfl⟩
       algebraMap_mem' := fun c => ⟨Subalgebra.algebraMap_mem _ c,
         algebraMap (AddMonoidAlgebra κ Q) _ (AddMonoidAlgebra.single (0 : Q) (red c)), by
         rw [hC, AddMonoidAlgebra.liftNCRingHom_single, ofAdd_zero, map_one, mul_one, hfκ]; rfl⟩ }

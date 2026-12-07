@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.CoordinateFrame
 universe u
 
@@ -116,7 +117,7 @@ lemma polynomial_separable {κ E : Type u} [Field κ] [Field E] [CharP κ p] (φ
     · exact hd ⟨n, hn⟩
     · exact Finset.sum_eq_zero fun i _ => by rw [hdeg i n (not_lt.1 hn), mul_zero]
   · intro m
-    have := congrArg (fun f => coeff f ((m : ℕ) * p)) hc
+    have := congrArg (fun f => AddMonoidAlgebra.coeff f ((m : ℕ) * p)) hc
     simp only [finsetSum_coeff, coeff_C_mul, coeff_zero] at this
     have hpow : ∀ i, (P i ^ p).coeff ((m : ℕ) * p) = (P i).coeff m ^ p := fun i => by
       rw [← map_frobenius_expand, coeff_map, coeff_expand_mul (Fact.out : p.Prime).pos,

@@ -103,12 +103,12 @@ lemma evaluationExtendVars_mul {g g' : Desingularization.NonarchimedeanAnalysis.
   exact Subtype.ext (extendVars_mul hj g g')
 
 lemma evaluationExtendVars_add {g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (hg' : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g') : evaluationExtendVars Y (g + g') = evaluationExtendVars Y g + evaluationExtendVars Y g' := by
-  rw [evaluationExtendVars_eq_seriesEvaluation Y hg, evaluationExtendVars_eq_seriesEvaluation Y hg', evaluationExtendVars_eq_seriesEvaluation Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hg hg'), ← map_add]
+  rw [evaluationExtendVars_eq_seriesEvaluation Y hg, evaluationExtendVars_eq_seriesEvaluation Y hg', evaluationExtendVars_eq_seriesEvaluation Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hg hg'), ← RingHom.map_add]
   congr 1
   exact Subtype.ext (extendVars_add hj g g')
 
 lemma evaluationExtendVars_sub {g g' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) (hg' : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g') : evaluationExtendVars Y (g - g') = evaluationExtendVars Y g - evaluationExtendVars Y g' := by
-  rw [evaluationExtendVars_eq_seriesEvaluation Y hg, evaluationExtendVars_eq_seriesEvaluation Y hg', evaluationExtendVars_eq_seriesEvaluation Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hg'), ← map_sub]
+  rw [evaluationExtendVars_eq_seriesEvaluation Y hg, evaluationExtendVars_eq_seriesEvaluation Y hg', evaluationExtendVars_eq_seriesEvaluation Y (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hg hg'), ← RingHom.map_sub]
   congr 1
   exact Subtype.ext (extendVars_sub hj g g')
 

@@ -197,7 +197,7 @@ theorem existsBoundedMonomialResidues_of_artinRees [Desingularization.PerfectBas
     | mem_mul_mem a ha b hb =>
       have h3 : b / h (D.monomial (D.dominatingGenerator k)) ∈ P.centerDilatedAlgebra := div_mem_of_mem_span hRB (c2.gen _ (D.monomial_dominatingGenerator_mem_monomials k)) b hb
       have h4 : a ∈ nonunitsIn X.ξ := mem_nonunitsIn_of_mem_span hξ hP.point_le_centerAlgebra hP.generators_subset_nonunitsIn ha
-      have h5 : a ∈ P.R := mem_subalgebra_of_mem_span_of_subset (fun x hx => hx.1) ha
+      have h5 : a ∈ P.R := mem_subalgebra_of_mem_span_of_subset (by intro x hx; exact hx.1) ha
       rw [mul_div_assoc, mul_comm]
       exact ⟨mul_mem h3 (hRB h5), mul_mem_nonunitsIn hξ (hP.centerDilatedAlgebra_le_centerAlgebra h3) h4⟩
     | add x _ y _ hx hy => rw [add_div]; exact ⟨add_mem hx.1 hy.1, add_mem_nonunitsIn hξ hx.2 hy.2⟩

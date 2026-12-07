@@ -144,7 +144,7 @@ theorem parameterCompletion_ringHom_ext {S Q : Type u} [CommRing S] [CommRing Q]
   have hfs : f₁ (algebraMap S (ParameterCompletion S t) s) = f₂ (algebraMap S (ParameterCompletion S t) s) :=
     RingHom.congr_fun h s
   refine ⟨f₁ c - f₂ c, ?_⟩
-  rw [hx, map_add, map_add, map_mul, map_mul, map_pow, map_pow, hfs, hτ]
+  rw [hx, RingHom.map_add, RingHom.map_add, map_mul, map_mul, map_pow, map_pow, hfs, hτ]
   ring
 
 variable {k B A : Type u} [Field k] [CommRing B] [Algebra k B] [CommRing A] [Algebra k A] {F : GenericallySmoothFamily k B}
@@ -163,7 +163,7 @@ theorem ringHom_eq_of_comp_restriction (E : EtaleCoordinateChart F A) {Q : Type 
       have hb : b = E.restriction a + c * F.parameter := by rw [hc]; ring
       obtain ⟨d, hd⟩ := ih c
       refine ⟨d, ?_⟩
-      rw [hb, map_add, map_add, map_mul, map_mul, h a, ← hT, pow_succ]
+      rw [hb, RingHom.map_add, RingHom.map_add, map_mul, map_mul, h a, ← hT, pow_succ]
       linear_combination (f₁ F.parameter) * hd
   ext b
   exact sub_eq_zero.mp (eq_zero_of_forall_pow_dvd hQ _ fun n => key n b)
@@ -410,14 +410,14 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
       show Ψ (Y (E.coord i)) = yA (E.coord i)
       by_cases hi : i ∈ Set.range J
       · obtain ⟨j, rfl⟩ := hi
-        rw [hYJ, map_add, map_mul, map_pow, hΨcm, hΨt, hΨP, hΨ₀X, hψJ']; ring
+        rw [hYJ, RingHom.map_add, map_mul, map_pow, hΨcm, hΨt, hΨP, hΨ₀X, hψJ']; ring
       · rw [hYo i hi, hΨcm, hψo' i hi]
     · intro a
       show Ψ (Y E.parameter) ∣ Ψ (Y a) - yA a
       rw [hYT, hΨt]
       obtain ⟨w, hw⟩ := hYdvd a
       have h1 : Ψ (Y a) = Ψ ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.constantMap g J a)) + Ψ ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.chartParameter g J)) * Ψ w := by
-        rw [← map_mul, ← hw, ← map_add]; congr 1; ring
+        rw [← map_mul, ← hw, ← RingHom.map_add]; congr 1; ring
       rw [h1, hΨcm, hΨt]
       obtain ⟨w', hw'⟩ := hψa' a
       exact ⟨w' + Ψ w, by linear_combination hw'⟩
@@ -464,17 +464,17 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
     · have h := Ideal.mem_span_singleton.mp (hζe i)
       rw [Ideal.mem_span_singleton, hYT]
       have h2 := map_dvd θh h
-      rw [map_add, map_pow, hθhC, hθhyA, hYT] at h2
+      rw [RingHom.map_add, map_pow, hθhC, hθhyA, hYT] at h2
       exact h2
     · show θh (ψB (E.restriction E.parameter)) = Y E.parameter
       rw [hψT', hθhyA]
     · show θh (ψB (E.restriction (E.coord (J j)))) = Y (E.coord (J j)) + Y E.parameter ^ M * θh (ζ j)
-      rw [hψJ', map_add, map_mul, map_pow, hθhyA, hθhyA]
+      rw [hψJ', RingHom.map_add, map_mul, map_pow, hθhyA, hθhyA]
     · show θh (ψB (E.restriction (E.coord i))) = Y (E.coord i)
       rw [hψo' i hi, hθhyA]
     · show θh (ψB (E.restriction a)) - Y a ∈ Ideal.span {Y E.parameter}
       obtain ⟨w, hw⟩ := hψa' a
-      rw [Ideal.mem_span_singleton, ← hθhyA, ← hθhyA, ← map_sub, hw, map_mul]
+      rw [Ideal.mem_span_singleton, ← hθhyA, ← hθhyA, ← RingHom.map_sub, hw, map_mul]
       exact dvd_mul_right _ _
   have hYnv' : ∀ i, ∃ w, Y (E.newtonVector g J i) =
       Y (E.jacobianDet g J) * ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.chartParameter g J)) ^ M * ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.X i) + ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.chartParameter g J)) ^ (M - F.fittingExponent) * w) := hYnv
@@ -520,7 +520,7 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
       show θh (ψB (E.restriction (E.coord i))) = (algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.constantMap g J (E.coord i))
       by_cases hi : i ∈ Set.range J
       · obtain ⟨j, rfl⟩ := hi
-        rw [hψJ', map_add, map_mul, map_pow, hθhyA, hθhyA, hζθ, hYJ, hYT]; ring
+        rw [hψJ', RingHom.map_add, map_mul, map_pow, hθhyA, hθhyA, hζθ, hYJ, hYT]; ring
       · rw [hψo' i hi, hθhyA, hYo i hi]
     · intro a
       show θh (ψB (E.restriction E.parameter)) ∣ θh (ψB (E.restriction a)) - (algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.constantMap g J a)
@@ -528,7 +528,7 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
       obtain ⟨w, hw⟩ := hψa' a
       obtain ⟨w', hw'⟩ := hYdvd a
       have h1 : θh (ψB (E.restriction a)) = Y a + Y E.parameter * θh w := by
-        rw [← hθhyA, ← hθhyA, ← map_mul, ← map_add, ← hw]; congr 1; ring
+        rw [← hθhyA, ← hθhyA, ← map_mul, ← RingHom.map_add, ← hw]; congr 1; ring
       rw [h1, hYT]
       exact ⟨θh w + w', by linear_combination hw'⟩
   have hparP : (algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.C (algebraMap B ↥(E.fittingChartAt g J) F.parameter)) = ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.chartParameter g J)) :=
@@ -568,7 +568,7 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
       · show θh (Ψ ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.C d))) = (algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.C d)
         rw [hΨP, hΨ₀C]; exact (RingHom.congr_fun hDeq d).symm
       · show θh (Ψ ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.X j))) = (algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (MvPolynomial.X j)
-        rw [hΨP, hΨ₀X, map_neg, hζθ, neg_neg]
+        rw [hΨP, hΨ₀X, RingHom.map_neg, hζθ, neg_neg]
   intro n
   refine ⟨fun x => ?_, fun b hb => ?_⟩
   · obtain ⟨s, w, hw⟩ := hCdense n (Ψ x)
@@ -576,7 +576,7 @@ theorem ambientChartCompletionComparison_of_lemmas (hHat : ParameterCompletionPr
     rw [Ideal.mem_span_singleton]
     have hx : θh (Ψ x) = x := RingHom.congr_fun hB x
     refine ⟨θh w, ?_⟩
-    calc x - θ s = θh (Ψ x - (algebraMap ↥(E.ambientChartAt N M₄ M g J) (ParameterCompletion ↥(E.ambientChartAt N M₄ M g J) ((algebraMap A ↥(E.ambientChartAt N M₄ M g J)) E.parameter))) s) := by rw [map_sub, hθhC, hx]
+    calc x - θ s = θh (Ψ x - (algebraMap ↥(E.ambientChartAt N M₄ M g J) (ParameterCompletion ↥(E.ambientChartAt N M₄ M g J) ((algebraMap A ↥(E.ambientChartAt N M₄ M g J)) E.parameter))) s) := by rw [RingHom.map_sub, hθhC, hx]
       _ = ((algebraMap (E.chartPolynomials g J) (E.completedChartPolynomials g J)) (E.chartParameter g J)) ^ n * θh w := by rw [hw, map_mul, map_pow, hθhC, hθTC]
   · rw [Ideal.mem_span_singleton] at hb ⊢
     apply hCdvd n b

@@ -42,7 +42,7 @@ theorem killCompl_extendVariables (g : MvPowerSeries τ K) :
 theorem mapDomain_inl_eq_sumElim (y : τ →₀ ℕ) :
     Finsupp.mapDomain (Sum.inl : τ → τ ⊕ α) y = Finsupp.sumElim y 0 := by
   ext (i | i)
-  · rw [Finsupp.mapDomain_apply Sum.inl_injective]; simp
+  · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]; simp
   · rw [Finsupp.mapDomain_notin_range]
     · simp
     · rintro ⟨j, hj⟩; cases hj
@@ -65,7 +65,7 @@ theorem coeff_extendVariables (g : MvPowerSeries τ K) (d : τ →₀ ℕ) (e : 
 variable [CharZero K]
 
 theorem pderiv_inr_zero_extendVariables (g : MvPowerSeries τ K) :
-    pderiv K (Sum.inr 0) (extendVariables K (α := Fin 1) g) = 0 := by
+    MvPowerSeries.pderiv (R := K) (Sum.inr 0) (extendVariables K (α := Fin 1) g) = 0 := by
   ext n
   rw [coeff_pderiv, map_zero]
   rw [← sumElim_sumFinsuppEquivProdFinsupp n]
@@ -79,7 +79,7 @@ theorem pderiv_inr_zero_extendVariables (g : MvPowerSeries τ K) :
     have := congrArg (fun e : Fin 1 →₀ ℕ => e 0) h
     simp at this
 
-theorem eq_extendVariables_of_pderiv_inr_zero_eq_zero (h : MvPowerSeries (τ ⊕ Fin 1) K) (hh : pderiv K (Sum.inr 0) h = 0) :
+theorem eq_extendVariables_of_pderiv_inr_zero_eq_zero (h : MvPowerSeries (τ ⊕ Fin 1) K) (hh : MvPowerSeries.pderiv (R := K) (Sum.inr 0) h = 0) :
     h = extendVariables K (α := Fin 1) (killCompl (Function.Embedding.inl : τ ↪ τ ⊕ Fin 1) h) := by
   ext n
   rw [← sumElim_sumFinsuppEquivProdFinsupp n, coeff_extendVariables]
@@ -155,12 +155,12 @@ variable [CharZero K]
 
 theorem apply_eq_zero_iff_exists_straighteningInclusion (Ψ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries ((B ⊕ Fin c) ⊕ Fin 1) K)
     (D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K))
-    (hΨD : ∀ f, Ψ (D f) = pderiv K (Sum.inr 0) (Ψ f)) (f : MvPowerSeries σ K) :
+    (hΨD : ∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f)) (f : MvPowerSeries σ K) :
     D f = 0 ↔ ∃ g, f = straighteningInclusion Ψ g := by
   constructor
   · intro h
     refine ⟨killCompl (Function.Embedding.inl : (B ⊕ Fin c) ↪ (B ⊕ Fin c) ⊕ Fin 1) (Ψ f), ?_⟩
-    have h2 : pderiv K (Sum.inr 0) (Ψ f) = 0 := by rw [← hΨD, h, map_zero]
+    have h2 : MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f) = 0 := by rw [← hΨD, h, map_zero]
     rw [straighteningInclusion, ← eq_extendVariables_of_pderiv_inr_zero_eq_zero _ h2, AlgEquiv.symm_apply_apply]
   · rintro ⟨g, rfl⟩
     have : Ψ (D (straighteningInclusion Ψ g)) = 0 := by rw [hΨD, equiv_apply_straighteningInclusion, pderiv_inr_zero_extendVariables]
@@ -172,7 +172,7 @@ section Construct
 
 variable {K : Type u} [Field K] [CharZero K] {σ : Type v} [Fintype σ] [DecidableEq σ]
 
-def linearCoeff (f : MvPowerSeries σ K) (j : σ) : K := constantCoeff (pderiv K j f)
+def linearCoeff (f : MvPowerSeries σ K) (j : σ) : K := constantCoeff (MvPowerSeries.pderiv (R := K) j f)
 
 theorem sub_sum_linearCoeff_mem_sq (f : MvPowerSeries σ K) (h0 : constantCoeff f = 0) :
     f - ∑ j, C (linearCoeff f j) * X j ∈
@@ -337,7 +337,7 @@ theorem exists_straightening_of_apply_eq_one {B : Finset σ}
       (∀ b : B, Ψ (taylorProjection K D w (X (b : σ))) = X (Sum.inl (Sum.inl b)) ∧
         ∃ e : MvPowerSeries σ K, IsUnit e ∧ taylorProjection K D w (X (b : σ)) = e * X (b : σ)) ∧
       (∃ v : Fin c → MvPowerSeries σ K, ∀ t, Ψ (taylorProjection K D w (v t)) = X (Sum.inl (Sum.inr t))) ∧
-      (∀ f, Ψ (D f) = pderiv K (Sum.inr 0) (Ψ f)) := by
+      (∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f)) := by
   obtain ⟨j0, hj0B, hj0⟩ := exists_linearCoeff_ne_zero_not_mem_boundary hTT hD hw hDw
   obtain ⟨e, _, heX⟩ := coordSubstIsAutomorphism K σ (straighteningCoords D w j0) (isFormalCoordinateSystem_straighteningCoords hw j0 hj0)
   set ε := Equiv.ofBijective _ (straightenedIndexMap_bijective B j0 hj0B)
@@ -357,7 +357,7 @@ theorem exists_straightening_of_apply_eq_one {B : Finset σ}
   · exact phiSeries_X_eq_unit_mul_of_logarithmic hw _ ((hTT.1 hD) b)
   · rw [hsymm]
     simp [straighteningCoords, straightenedIndexMap, (completingIndexEquiv B j0 t).2.2]
-  · have hE : transportDerivation Θ.symm D - pderiv K (Sum.inr 0) = 0 := by
+  · have hE : transportDerivation Θ.symm D - MvPowerSeries.pderiv (R := K) (Sum.inr 0) = 0 := by
       apply derivation_eq_zero_of_X
       intro t
       rw [Derivation.sub_apply, transportDerivation_apply, AlgEquiv.symm_symm, hΘX]

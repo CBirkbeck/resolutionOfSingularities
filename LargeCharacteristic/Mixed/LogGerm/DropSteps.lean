@@ -1304,7 +1304,7 @@ private theorem logDropNd1_residue (hx : ∀ i, x i ∈ maximalIdeal O)
       ⟨RingHom.injective _, fun c => by
         obtain ⟨z, hz⟩ := LocalInvariant.baseChange_residue_surjective_of_isLocalCompletion hL c
         exact ⟨residue _ z, by rw [ResidueField.map_residue]; exact hz⟩⟩
-  exact ⟨(e1.trans e2).trans e3⟩
+  exact ⟨(e1.trans e2.toRingEquiv).trans e3⟩
 
 end Residue
 

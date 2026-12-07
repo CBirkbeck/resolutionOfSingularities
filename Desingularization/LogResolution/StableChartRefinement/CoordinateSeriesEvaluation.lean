@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.StableChartRefinement.ClosedUnitBallSubring
 open IntermediateField
 open scoped NNReal
@@ -44,6 +45,7 @@ noncomputable def evalSeries (f : axisSubalgebra A) : Ω := ∑' e, π₂ (coeff
 variable {π₂ ζ} (hπ : ∀ x, ‖π₂ x‖ ≤ 1) (hζ : ‖ζ‖ < 1)
 include hπ hζ
 
+set_option maxHeartbeats 2400000 in
 noncomputable def evalSeriesRingHom [CompleteSpace Ω] : axisSubalgebra A →+* Ω where
   toFun := evalSeries A C hS π₂ ζ
   map_one' := by
@@ -55,12 +57,16 @@ noncomputable def evalSeriesRingHom [CompleteSpace Ω] : axisSubalgebra A →+* 
     simp [coeffInChartRing_zero]
   map_add' f g := by
     unfold evalSeries
-    simp only [coeffInChartRing_add, map_add]
-    exact tsum_add_mul_pow (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [coeffInChartRing_add, π₂.map_add]
+    exact tsum_add_mul_pow
+      (a := fun e => π₂ (coeffInChartRing A C hS f e)) (b := fun e => π₂ (coeffInChartRing A C hS g e))
+      (fun e => hπ (coeffInChartRing A C hS f e)) (fun e => hπ (coeffInChartRing A C hS g e)) hζ
   map_mul' f g := by
     unfold evalSeries
-    simp only [coeffInChartRing_mul, map_sum, map_mul]
-    exact tsum_antidiagonal_mul_pow_eq_mul (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [coeffInChartRing_mul, π₂.map_finsetSum, π₂.map_mul]
+    exact tsum_antidiagonal_mul_pow_eq_mul
+      (a := fun e => π₂ (coeffInChartRing A C hS f e)) (b := fun e => π₂ (coeffInChartRing A C hS g e))
+      (fun e => hπ (coeffInChartRing A C hS f e)) (fun e => hπ (coeffInChartRing A C hS g e)) hζ
 
 theorem evalSeriesRingHom_apply [CompleteSpace Ω] (f : axisSubalgebra A) : evalSeriesRingHom A C hS hπ hζ f = ∑' e, π₂ (coeffInChartRing A C hS f e) * ζ ^ e := rfl
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.WittHahnSeries.TeichmullerNormDefs
 import Desingularization.SemistableReduction.ResidueCharP.IsometricEmbeddings.CoefficientCalculus
 
@@ -98,7 +99,7 @@ theorem gaussNormBoundOfAlgebraicIndependent_of_singleMulCoeffAdd (hA : CoeffAdd
       rw [hP, MvPolynomial.coeff_sum]
       simp only [MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq' f.support J₀, if_pos hJ₀]
-    rw [h, MvPolynomial.coeff_zero] at h1
+    rw [h, MvPolynomial.coeff_zero_apply] at h1
     have h2 : (F J₀).coeff (l - wt J₀) = 0 := (congrArg Subtype.val h1).symm
     rw [show l - wt J₀ = (F J₀).order by simp only [hl, hlev]; ring] at h2
     exact hne κ (F J₀) hFJ₀ h2

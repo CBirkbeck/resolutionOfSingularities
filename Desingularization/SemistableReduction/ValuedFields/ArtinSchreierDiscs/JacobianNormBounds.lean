@@ -14,7 +14,7 @@ lemma norm_det_le_one (M : Matrix (Fin n) (Fin n) P) (h : ∀ i j, ‖M i j‖ �
   rw [Units.smul_def, zsmul_eq_mul, norm_mul]
   refine mul_le_one₀ (IsUltrametricDist.norm_intCast_le_one P _) (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
 
 lemma norm_inv_le_one (M : Matrix (Fin n) (Fin n) P) (h : ∀ i j, ‖M i j‖ ≤ 1) (hd : ‖M.det‖ = 1)
     (i j : Fin n) : ‖M⁻¹ i j‖ ≤ 1 := by

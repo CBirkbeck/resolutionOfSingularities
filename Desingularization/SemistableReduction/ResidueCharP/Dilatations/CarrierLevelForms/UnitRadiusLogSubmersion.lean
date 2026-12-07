@@ -51,7 +51,7 @@ theorem isUnitIn_of_residue_isUnitIn (hρ : IsResidueMap L ξ ρ) {R : Subalgebr
     exact (hdom.2 ⟨hmem, hn⟩).2 hu
   obtain ⟨w, hwR, hw⟩ := exists_eq_residue_of_mem_residueImage hρ hRξ hU'.2.2
   have h1 : ρ (t * w - 1) = 0 := by
-    rw [map_sub, map_mul, hw, mul_inv_cancel₀ hU'.2.1, map_one, sub_self]
+    rw [RingHom.map_sub, map_mul, hw, mul_inv_cancel₀ hU'.2.1, map_one, sub_self]
   have hker := (hρ.ker _).1 h1
   have hxR : ((t * w : ξ) : L.FormField) ∈ R := by
     rw [Subalgebra.coe_mul]; exact R.mul_mem htR hwR

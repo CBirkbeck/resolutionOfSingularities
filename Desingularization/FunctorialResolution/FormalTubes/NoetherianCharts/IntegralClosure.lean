@@ -12,6 +12,7 @@ namespace Desingularization.FunctorialResolution.FormalTubes.NoetherianCharts
 
 open Desingularization.FunctorialResolution.FormalTubes
 
+set_option maxHeartbeats 850000 in
 theorem isNoetherianRing_integralClosure (hNF : Desingularization.FunctorialResolution.Ingredients.NormalizationFinite.{u}) (k : Type u) {R L : Type u} [Field k] [PerfectField k]
     [CommRing R] [Algebra k R] [Algebra.FiniteType k R] [CommRing L] [IsReduced L] [Algebra R L] (f : R)
     [IsLocalization.Away f L] (S : Subalgebra R L) (hS : S.FG) :
@@ -80,8 +81,25 @@ theorem isNoetherianRing_integralClosure (hNF : Desingularization.FunctorialReso
       map_smul' := fun c x => Subtype.ext (map_smul ψA c (x : L)) }
   have hΦ : Function.Injective Φ := fun x y h =>
     Subtype.ext (hψinj (congrArg Subtype.val h))
-  haveI : Module.Finite S (integralClosure S L) := Module.Finite.of_injective Φ hΦ
-  exact isNoetherian_of_tower S (isNoetherian_of_isNoetherianRing_of_finite S (integralClosure S L))
+  let C := integralClosure S L
+  letI : CommRing C := C.toCommRing
+  let aSC : Algebra S C := C.algebra
+  letI : Algebra S C := aSC
+  letI : Module S C := aSC.toModule
+  letI : Module.Finite S C := Module.Finite.of_injective Φ hΦ
+  let nSC : IsNoetherian S C := isNoetherian_of_isNoetherianRing_of_finite S C
+  let cModule : Module C C := @Semiring.toModule C C.toSemiring
+  letI : SMul S C := aSC.toSMul
+  letI : SMul C C := cModule.toSMul
+  let tower : @IsScalarTower S C C aSC.toSMul cModule.toSMul aSC.toSMul := by
+    constructor
+    intro a b d
+    change (algebraMap S C a * b) * d = algebraMap S C a * (b * d)
+    exact mul_assoc _ _ _
+  have nCC : IsNoetherian C C :=
+    @isNoetherian_of_tower S C C S.toSemiring C.toSemiring C.toAddCommMonoid
+      aSC.toSMul cModule aSC.toModule tower nSC
+  exact isNoetherianRing_iff.mpr nCC
 
 theorem isNoetherianRing_integralClosure_restrictScalars (hNF : Desingularization.FunctorialResolution.Ingredients.NormalizationFinite.{u}) (k : Type u) {R L : Type u} [Field k] [PerfectField k]
     [CommRing R] [Algebra k R] [Algebra.FiniteType k R] [CommRing L] [IsReduced L] [Algebra R L] (f : R)

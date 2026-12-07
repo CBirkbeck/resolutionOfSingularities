@@ -125,7 +125,7 @@ theorem weightScaleRingHom_mem_R1 (Δ : DerivationDatum M) (hc : 1 ≤ c) : ∀ 
     obtain ⟨f, hf, hx⟩ := hx
     exact weightScaleRingHom_gen_mem_R1 ci c Δ hc f hf x hx
   | zero => rw [_root_.map_zero]; exact Ideal.zero_mem _
-  | add x y _ _ hx hy => rw [_root_.map_add]; exact Ideal.add_mem _ hx hy
+  | add x y _ _ hx hy => rw [RingHom.map_add]; exact Ideal.add_mem _ hx hy
   | smul a x _ hx => rw [smul_eq_mul, _root_.map_mul]; exact Ideal.mul_mem_left _ _ hx
 
 theorem r1_scaleWeight_eq_span (Δ : DerivationDatum M) (v : List ℚ) (hr : Δ.rank = r) (hc : 1 ≤ c) (h : ci.ChartHypotheses Δ hr v) :

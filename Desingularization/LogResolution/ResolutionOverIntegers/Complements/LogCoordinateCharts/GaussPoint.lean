@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.Complements.LogCoordinateCharts.GaussSeminorm
 namespace Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.GaussNorm
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Polynomial

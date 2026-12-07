@@ -145,7 +145,7 @@ theorem addSubmonoid_fg_of_face_exponents {B : Subfield g.Eb} (L : DiscreteSubfi
       refine AddSubmonoid.sum_mem _ fun x hx => ?_
       rw [map_nsmul]
       exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (Finset.mem_image_of_mem _ hx)) _
-  exact ⟨G.image av, hMeq⟩
+  exact (AddSubmonoid.fg_iff M).2 ⟨_, hMeq, (G.image av).finite_toSet⟩
 end
 
 end Desingularization.SemistableReduction.LevelIdeals

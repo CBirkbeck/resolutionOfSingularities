@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Foliation.CodimOne.Local.DerivationExponentialFlowOnCompletion
 import Foliation.CodimOne.PowerSeries.FormalInverseFunction
@@ -127,7 +128,7 @@ theorem mem_maximalIdeal_pow_of_map_mem_pow (φ0 : A →ₐ[κ] κ) (hy : ∀ v,
         push Not at hlt
         have h0 := ih d.degree hlt (by omega)
         have hc := congrArg (MvPolynomial.coeff d) h0
-        rw [MvPolynomial.coeff_homogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero] at hc
+        rw [MvPolynomial.coeff_homogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero_apply] at hc
         exact hd hc
       have h1 := map_aeval_sub_lowestDegreePart_mem_pow ι hyι j q hqj
       have h2 : MvPolynomial.eval₂ ((MvPowerSeries.C (σ := W)).comp (coeffResidueHom ι)) (fun v => ι (y v))
@@ -152,7 +153,7 @@ theorem mem_maximalIdeal_pow_of_map_mem_pow (φ0 : A →ₐ[κ] κ) (hy : ∀ v,
         · funext v; exact hSy v
       rw [e3] at h3
       ext d
-      rw [MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_zero_apply]
       by_cases hdeg : d.degree = j
       · apply hrr
         rw [map_zero, ← coeff_mapDomain_eval_X_comp_equiv (coeffResidueHom ι) e]
@@ -162,7 +163,7 @@ theorem mem_maximalIdeal_pow_of_map_mem_pow (φ0 : A →ₐ[κ] κ) (hy : ∀ v,
     apply aeval_mem_maximalIdeal_pow_of_low_coeff_eq_zero hy n q
     intro d hd
     have := congrArg (MvPolynomial.coeff d) (hcomp d.degree hd)
-    rwa [MvPolynomial.coeff_homogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero] at this
+    rwa [MvPolynomial.coeff_homogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero_apply] at this
   have e4 : z = (z - MvPolynomial.aeval y q) + MvPolynomial.aeval y q := by ring
   rw [e4]; exact add_mem hq hqm
 

@@ -126,7 +126,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {n m' : ℕ}
   (hX : ∀ l, X l ∈ O) {E : Type u} [NormedField E] (ψ : O →+* E)
 
 lemma bounded_pderiv {f : MvPowerSeries (Fin n) P} (hf : IsBounded f) (m : Fin n) :
-    IsBounded (pderiv P m f) := by
+    IsBounded (MvPowerSeries.pderiv (R := P) m f) := by
   obtain ⟨C0, hC⟩ := hf
   refine ⟨C0, fun n => ?_⟩
   rw [coeff_pderiv, norm_mul]
@@ -153,7 +153,7 @@ lemma bounded_g {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] {f : MvPo
 
 include hO in
 noncomputable def pairingOnRing (m : Fin n) (f : O) : O :=
-  ⟨pderiv P m (f : MvPowerSeries (Fin n) P), (hO _).mpr (bounded_pderiv ((hO _).mp f.2) m)⟩
+  ⟨MvPowerSeries.pderiv (R := P) m (f : MvPowerSeries (Fin n) P), (hO _).mpr (bounded_pderiv ((hO _).mp f.2) m)⟩
 
 include hO hX in
 lemma decomposition_integers {p : ℕ} [Fact p.Prime] [CharP P p] [PerfectRing P p] (f : O) : f = ∑ K : Fin n → Fin p, (∏ m, (⟨X m, hX m⟩ : O) ^ (K m : ℕ)) *
@@ -172,7 +172,7 @@ lemma derivation_psi (p : ℕ) [Fact p.Prime] [CharP P p] [PerfectRing P p] [Cha
       C (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z' i) + X i) (l : Fin n) (f : O) :
     coeff (Finsupp.single (Sum.inl l) 1) (T (ψ f)) = ψ (pairingOnRing hO l f) := by
   classical
-  set Dm : E → E := fun x => constantCoeff (pderiv E (Sum.inl l) (T x)) with hDm
+  set Dm : E → E := fun x => constantCoeff (MvPowerSeries.pderiv (R := E) (Sum.inl l) (T x)) with hDm
   have hDm_eq : ∀ x, Dm x = coeff (Finsupp.single (Sum.inl l) 1) (T x) := fun x => by
     simp [hDm, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
   have hDer : IsDerivation (RingHom.id E) Dm := by

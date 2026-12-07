@@ -23,7 +23,7 @@ lemma algebraMap_mem_chartRing (b : ci.AdjoinRadical) : algebraMap ci.AdjoinRadi
     induction p using Polynomial.induction_on with
     | C a =>
       rw [AdjoinRoot.mk_C, ← BlowupChartRing.ι_apply]; exact BlowupChartRing.ι_mem ci a
-    | add p q hp hq => rw [_root_.map_add, _root_.map_add]; exact add_mem hp hq
+    | add p q hp hq => rw [RingHom.map_add, RingHom.map_add]; exact add_mem hp hq
     | monomial n a h =>
       rw [pow_succ, ← mul_assoc, _root_.map_mul, AdjoinRoot.mk_X, _root_.map_mul]
       exact mul_mem h ci.radical_mem_chartRing
@@ -159,7 +159,7 @@ lemma of_dvd_of_adjoinRadicalMap_eq_zero (hs : Function.Surjective π) (x : M) (
     obtain ⟨h, hh⟩ := hmem
     refine ⟨AdjoinRoot.mk ci.radicalPolynomial h, ?_⟩
     have e : p = ci.radicalPolynomial * q + Polynomial.C x * h := by rw [mul_comm (C x), hh]; ring
-    rw [e, _root_.map_add, _root_.map_mul, AdjoinRoot.mk_self, zero_mul, zero_add, _root_.map_mul, AdjoinRoot.mk_C]
+    rw [e, RingHom.map_add, _root_.map_mul, AdjoinRoot.mk_self, zero_mul, zero_add, _root_.map_mul, AdjoinRoot.mk_C]
 
 include hw1 in
 lemma adjoinRadicalAwayMap_eq_zero_iff (hs : Function.Surjective π) (h0 : 0 < ci.numContacts) (hker : RingHom.ker π = Ideal.span {ci.contact ⟨0, h0⟩})

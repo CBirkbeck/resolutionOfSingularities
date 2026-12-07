@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.WallRelativeEquivalence
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecPropertiesHold
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CoeffSeries
@@ -194,7 +195,7 @@ theorem eq_zero_of_map_eq_zero_of_aeval_lin_injective [IsNoetherianRing S] (ψ :
       (hQ.map _).aeval L fun i => isHomogeneous_linearPart _
     have hP : MvPolynomial.aeval L (Q.map (IsLocalRing.residue S)) = 0 := by
       ext d
-      rw [MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_zero_apply]
       by_cases hd : d.degree = n
       · rw [← MvPolynomial.coeff_coe]
         refine coeff_of_lt_order (lt_of_lt_of_le ?_ key)
@@ -203,7 +204,7 @@ theorem eq_zero_of_map_eq_zero_of_aeval_lin_injective [IsNoetherianRing S] (ψ :
     have hQ0 : Q.map (IsLocalRing.residue S) = 0 := hinj (by rw [hP, map_zero])
     have hc : ∀ d, Q.coeff d ∈ m := fun d => by
       have := congrArg (MvPolynomial.coeff d) hQ0
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
       exact (IsLocalRing.residue_eq_zero_iff _).1 this
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     refine Ideal.sum_mem _ fun d hd => ?_

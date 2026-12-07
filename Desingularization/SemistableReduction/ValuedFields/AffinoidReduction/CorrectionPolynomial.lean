@@ -17,7 +17,7 @@ lemma isIntegral_subst {B : Fin j → series j P} (hB0 : ∀ a, constantCoeff (B
 lemma isIntegral_hasseDeriv (I : Fin j →₀ ℕ) {f : series j P} (hf : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral f) : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral (hasseDeriv I f) := fun J => by
   rw [coeff_hasseDeriv, norm_mul, norm_prod]
   refine mul_le_one₀ ?_ (norm_nonneg _) (hf _)
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _
 
 lemma isIntegral_X (b : Fin j) : Desingularization.SemistableReduction.RegularModels.AdditiveCurves.GlobalFrames.IsIntegral (X b : series j P) := fun J => by
   rw [coeff_X]; split_ifs <;> simp

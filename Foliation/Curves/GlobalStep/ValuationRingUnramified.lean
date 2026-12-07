@@ -40,10 +40,8 @@ instance essFiniteType_valuationSubalgebra : Algebra.EssFiniteType D.coordinateV
       exact Algebra.subset_adjoin (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hb))
     | zero =>
       convert (Algebra.adjoin D.coordinateValuationRing (σ : Set D.valuationSubalgebra)).zero_mem using 1
-      exact Subtype.ext rfl
     | add a b _ _ ha hb =>
       convert add_mem ha hb using 1
-      exact Subtype.ext rfl
     | smul r b _ hb =>
       convert (Algebra.adjoin D.coordinateValuationRing (σ : Set D.valuationSubalgebra)).smul_mem hb r using 1
       exact Subtype.ext rfl

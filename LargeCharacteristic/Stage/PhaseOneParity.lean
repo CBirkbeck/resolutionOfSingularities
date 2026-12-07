@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.PhaseOneLevels
 import LargeCharacteristic.Stage.StageComponent
 
@@ -220,11 +221,11 @@ theorem phaseOne_parity_step (hS5 : st.S5) {N : ℕ} (hN0 : 0 < N) {e : Fin r �
         exact zero_mem _
       | add y y' _ _ h1 h2 =>
         refine ⟨add_mem h1.1 h2.1, fun ν hν => ?_⟩
-        rw [stageComponent_add, map_add]
+        rw [stageComponent_add, RingHom.map_add]
         exact add_mem (h1.2 ν hν) (h2.2 ν hν)
       | smul a y _ h1 =>
         refine ⟨Ideal.mul_mem_left _ _ h1.1, fun ν hν => ?_⟩
-        rw [smul_eq_mul, stageComponent_mul, map_sum]
+        rw [smul_eq_mul, stageComponent_mul, RingHom.map_finsetSum]
         refine Ideal.sum_mem _ fun ρ _ => ?_
         by_cases hρ : Odd ((ν - ρ) j)
         · rw [map_mul]

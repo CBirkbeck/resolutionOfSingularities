@@ -157,7 +157,7 @@ theorem gaussBound_of_gaussBound_frobenius_pow (ι : R →+* F) {p : ℕ} (hp : 
     refine le_trans ?_ (hmax d' hd')
     rw [norm_mul, norm_prod]
     refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-    refine Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_
+    refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => ?_
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hs i) _
   have h1 := hG (mapCoeffsPow (p ^ D) P) dm
   have e3 : ∏ i, (r ^ p ^ D) ^ dm i = (∏ i, r ^ dm i) ^ p ^ D := by

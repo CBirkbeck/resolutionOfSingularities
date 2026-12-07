@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LogChartAlgebra.LogChartMonomials
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleLogCharts
@@ -68,7 +69,7 @@ theorem monomialsLinearIndependent_of_algebraicIndependent {r c d : ℕ} (e : Fi
     rw [Finset.sum_congr rfl this, ← Finset.mul_sum, hsum, mul_zero]
   have hp0 := h.eq_zero_of_aeval_eq_zero p hp
   have hc := congrArg (MvPolynomial.coeff (ex t0)) hp0
-  simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at hc
+  simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply] at hc
   rw [Finset.sum_eq_single t0] at hc
   · simpa using hc
   · intro t ht hne

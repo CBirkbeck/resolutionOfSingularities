@@ -197,8 +197,8 @@ theorem forallGoodDerivationOnChartGaloisRing : ForallGoodDerivationOnChartGaloi
         conv_lhs => rw [hdec]
         rw [derivation_finsetSum_apply, IntermediateField.coe_sum]
         simp only [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul]
-      rw [Derivation.add_apply, derivation_finsetSum_apply, Subalgebra.coe_add, AddSubmonoidClass.coe_finset_sum]
-      simp only [V', derivation_finsetSum_apply, AddSubmonoidClass.coe_finset_sum, Derivation.smul_apply,
+      rw [Derivation.add_apply, derivation_finsetSum_apply, Subalgebra.coe_add, AddSubmonoidClass.coe_finsetSum]
+      simp only [V', derivation_finsetSum_apply, AddSubmonoidClass.coe_finsetSum, Derivation.smul_apply,
         smul_eq_mul, Subalgebra.coe_mul, Db, cc, restrictFieldDerivationToSubalgebra_apply]
       rw [restrictFieldDerivationToSubalgebra_apply, happ, Fintype.sum_sum_type, add_comm]
     have hcomp : ∀ s, VR (algebraMap (chartGaloisRing c) (c.stageRing T.numBlocks) s) =

@@ -105,7 +105,7 @@ theorem reductionConst_X_mul_ne_one {k K' : Type*} [Field k] [Field K']
     rw [map_inv₀]
     refine eq_inv_of_mul_eq_one_right ?_
     rwa [← IsScalarTower.algebraMap_apply]
-  rw [hv', isIntegral_algebraMap_iff (algebraMap (LaurentSeries k) K').injective] at hv
+  rw [hv', isIntegral_algebraMap_iff] at hv
   obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.1 hv
   have hXw : PowerSeries.X * w = 1 := by
     apply IsFractionRing.injective (PowerSeries k) (LaurentSeries k)

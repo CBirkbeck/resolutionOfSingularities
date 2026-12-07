@@ -51,7 +51,8 @@ theorem mem_of_isIntegral_of_isEtaleInclusion (hB : Desingularization.Semistable
     ⟨a ⊗ₜ u, hint⟩
   have hv' := congrArg Subtype.val hv
   simp only [TensorProduct.toIntegralClosure, AlgHom.coe_codRestrict] at hv'
-  have hmem : ∀ v, μ (Algebra.TensorProduct.map (AlgHom.id A' A') (integralClosure P' L).val v) ∈ A' := by
+  letI : Algebra P' (integralClosure P' L) := (integralClosure P' L).algebra
+  have hmem : ∀ v : A' ⊗[P'] integralClosure P' L, μ (Algebra.TensorProduct.map (AlgHom.id A' A') (integralClosure P' L).val v) ∈ A' := by
     intro v
     induction v using TensorProduct.induction_on with
     | zero => rw [map_zero, map_zero]; exact A'.zero_mem

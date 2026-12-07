@@ -32,6 +32,7 @@ theorem coe_inclusion_apply (A B : Subalgebra vk.integer K) (h : A ≤ B) (p : A
 section
 variable {k K : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] [Field K] [Algebra k K]
 
+set_option maxHeartbeats 1200000 in
 theorem isEtaleInclusion_of_le_of_eq_tmul (P P' L A A' : Subalgebra vk.integer K) (hPP' : P ≤ P') (hP'L : P' ≤ L) (hPL : P ≤ L) (hPA : P ≤ A)
     (hAA' : A ≤ A') (hP'A' : P' ≤ A') (hgen : ∀ x ∈ A', x ∈ Algebra.adjoin vk.integer ((A : Set K) ∪ P'))
     (hnf : letI := (Subalgebra.inclusion hPL).toRingHom.toAlgebra

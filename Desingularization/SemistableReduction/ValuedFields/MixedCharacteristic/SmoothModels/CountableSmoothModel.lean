@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.MixedCharacteristic.SmoothModels.GaussNormBound
 import Desingularization.SemistableReduction.ValuedFields.SemistableModelExistence.CoefficientCount
 import Desingularization.SemistableReduction.ValuedFields.SemistableModelExistence.DescentAndExpansion
@@ -135,7 +136,7 @@ theorem existsSmoothModelOfCountable {k : Type u} [Field k] {Ω : Type u} [Field
   let a' : A := ⟨a, ha⟩
   let G : Polynomial A := X ^ p ^ j - C a'
   have hGm : G.Monic := monic_X_pow_sub_C a' hq.ne'
-  have hGd : G.natDegree = p ^ j := natDegree_X_pow_sub_C
+  have hGd : G.natDegree = p ^ j := natDegree_X_pow_sub_C _
   obtain ⟨Pi, hPideg, hexp⟩ := exists_expansion G hGm (ψA.natDegree + 1) ψA
     (Or.inr (by rw [hGd]; nlinarith))
   let Z := (Finset.range (ψA.natDegree + 1)).filter (fun k => Pi k ≠ 0)
@@ -233,7 +234,7 @@ theorem existsSmoothModelOfCountable {k : Type u} [Field k] {Ω : Type u} [Field
         exact absurd (h1.trans h2) (not_le.2 hσκ')⟩) hm hV hV'
     have hsum : HT ψA = ∑ k ∈ Finset.range (ψA.natDegree + 1), HT (Pi k) * HT G ^ k := by
       conv_lhs => rw [hexp]
-      rw [map_sum]
+      rw [RingHom.map_finsetSum]
       exact Finset.sum_congr rfl fun k _ => by rw [map_mul, map_pow]
     rw [← hsum, hTaylorSeriesEq, hψA'] at htop
     have hc := ((hT s hs).2.2.2.2.2.1 _ _ _ htop).2
@@ -272,7 +273,7 @@ theorem existsSmoothModelOfCountable {k : Type u} [Field k] {Ω : Type u} [Field
         exact h⟩) hm hV hV'
     have hsum : H ψA = ∑ k ∈ Finset.range (ψA.natDegree + 1), H (Pi k) * H G ^ k := by
       conv_lhs => rw [hexp]
-      rw [map_sum]
+      rw [RingHom.map_finsetSum]
       exact Finset.sum_congr rfl fun k _ => by rw [map_mul, map_pow]
     refine ⟨π m * σ ^ m, hγ, ?_⟩
     rw [hφ', ← hHdef, hsum]

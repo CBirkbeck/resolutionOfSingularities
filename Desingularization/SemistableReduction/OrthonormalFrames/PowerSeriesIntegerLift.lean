@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.TotalDegreeTruncation
 import Desingularization.SemistableReduction.TaylorPolydiscs.TateAlgebraComposition
 open scoped NNReal Topology
@@ -108,8 +109,8 @@ lemma aeval_ne_zero_of_linearIndependent {R : Type*} [CommRing R] {m : ℕ} {Y :
   apply hG
   ext I
   by_cases hI : I ∈ G.support
-  · rw [this I hI, MvPolynomial.coeff_zero]
-  · rw [MvPolynomial.notMem_support_iff.1 hI, MvPolynomial.coeff_zero]
+  · rw [this I hI, MvPolynomial.coeff_zero_apply]
+  · rw [MvPolynomial.notMem_support_iff.1 hI, MvPolynomial.coeff_zero_apply]
 
 lemma hasCoeffNormLeOne_add {f g : MvPowerSeries σ F} (hf : HasCoeffNormLeOne f) (hg : HasCoeffNormLeOne g) : HasCoeffNormLeOne (f + g) := fun I => by
   rw [map_add]
@@ -170,7 +171,7 @@ lemma linearIndependent_seriesMonomial_of_aeval_eq_zero {R : Type*} [CommRing R]
     rw [Algebra.smul_def, seriesMonomial, Finsupp.prod_pow]
   have h0 := congrArg (MvPolynomial.coeff I) (h G hG)
   simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-    if_pos hI, MvPolynomial.coeff_zero] at h0
+    if_pos hI, MvPolynomial.coeff_zero_apply] at h0
   exact h0
 
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]
@@ -232,7 +233,7 @@ theorem norm_coeff_le_supN_aeval_map {m : ℕ} (y : Fin m → Desingularization.
       funext I; simp only [seriesMonomial, map_prod, map_pow]
     rwa [e] at h
   by_cases hG0 : G = 0
-  · rw [hG0, MvPolynomial.coeff_zero, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
+  · rw [hG0, MvPolynomial.coeff_zero_apply, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
   obtain ⟨I₁, hI₁s, hI₁⟩ := G.support.exists_max_image (fun J => ‖MvPolynomial.coeff J G‖)
     (Finset.nonempty_of_ne_empty (by rwa [Ne, MvPolynomial.support_eq_empty]))
   set c₁ := MvPolynomial.coeff I₁ G

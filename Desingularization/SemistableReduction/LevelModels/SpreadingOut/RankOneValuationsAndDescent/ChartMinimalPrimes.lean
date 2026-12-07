@@ -27,7 +27,7 @@ theorem minimalPrimes_finite_of_isLocalization_away {R B : Type u} [CommRing R] 
       rintro _ ⟨n, rfl⟩ h
       exact hϖ (hPp.mem_of_pow_mem n h)
     have hc : (P.map (algebraMap R B)).comap (algebraMap R B) = P :=
-      IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers ϖ) B hPp hd
+      IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers ϖ) B hPp hd
     refine ⟨P.map (algebraMap R B), ?_, hc⟩
     rw [IsLocalization.minimalPrimes_map (Submonoid.powers ϖ) B I]
     show (P.map (algebraMap R B)).comap (algebraMap R B) ∈ I.minimalPrimes
@@ -79,7 +79,7 @@ theorem isNoetherianRing_quotient_maximalIdealMap {A : Subalgebra vk.integer K} 
       rw [this]; exact Subalgebra.algebraMap_mem _ _
     | add x y hx' hy' hx hy =>
       have : Ideal.Quotient.mk I ⟨x + y, hsA ▸ add_mem hx' hy'⟩ =
-          Ideal.Quotient.mk I ⟨x, hsA ▸ hx'⟩ + Ideal.Quotient.mk I ⟨y, hsA ▸ hy'⟩ := by rw [← map_add]; rfl
+          Ideal.Quotient.mk I ⟨x, hsA ▸ hx'⟩ + Ideal.Quotient.mk I ⟨y, hsA ▸ hy'⟩ := by rw [← (Ideal.Quotient.mk I).map_add]; rfl
       rw [this]; exact add_mem hx hy
     | mul x y hx' hy' hx hy =>
       have : Ideal.Quotient.mk I ⟨x * y, hsA ▸ mul_mem hx' hy'⟩ =

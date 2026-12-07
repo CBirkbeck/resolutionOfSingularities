@@ -70,7 +70,7 @@ theorem exists_finset_isIntegral_iff_mem_span {O : Subring K} [IsLocalRing O] {N
   have hOB : ∀ a ∈ O, a ∈ B' := fun a ha => B'.algebraMap_mem ⟨a, ha⟩
   have hV : Dominates O V := by
     refine ⟨fun a ha => hAV (hOB a ha), fun a ha hinv => ?_⟩
-    have hcm : (M.comap (algebraMap O B')).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+    have hcm : (M.comap (algebraMap O B')).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
     have heq := IsLocalRing.eq_maximalIdeal hcm
     have hnu : (⟨a, ha⟩ : O) ∈ IsLocalRing.maximalIdeal O := by
       rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]

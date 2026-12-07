@@ -108,7 +108,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.blow
     have hprime : (P (insert i (Subtype.val '' (E : Set ι)))).IsPrime :=
       _root_.Desingularization.FunctorialResolution.SncCharts.CoordinateCharts.isPrime_span_chartCoordinates (k + 1) i hρn hρne hρs hz hdim hi hρi _ (Set.mem_insert i (Subtype.val '' (E : Set ι)))
     have h2 : _root_.Desingularization.FunctorialResolution.SncCharts.CoordinateCharts.chartCoordinate z (k + 1) i j.1 ∈ P (insert i (Subtype.val '' (E : Set ι))) := by
-      rw [← IsLocalization.comap_map_of_isPrime_disjoint Q.asIdeal.primeCompl S hprime (hdisj _ (hEQ _)),
+      rw [← IsLocalization.under_map_of_isPrime_disjoint Q.asIdeal.primeCompl S hprime (hdisj _ (hEQ _)),
         Ideal.mem_comap, ← hF]
       exact h
     refine _root_.Desingularization.FunctorialResolution.SncCharts.CoordinateCharts.chartCoordinate_notMem_span (k + 1) i hρn hρne hρs hz hdim hi hρi _ (Set.mem_insert _ _) j.1 ?_ h2

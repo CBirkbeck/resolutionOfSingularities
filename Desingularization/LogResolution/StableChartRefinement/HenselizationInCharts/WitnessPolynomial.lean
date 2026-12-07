@@ -43,14 +43,14 @@ noncomputable def truncatedPoly (N : ℕ) : Polynomial Ω := ∑ e ∈ Finset.ra
 
 theorem truncatedPoly_coeff (N i : ℕ) : (D.truncatedPoly N).coeff i = if i < N + 1 then (D.witnessPolyCoeff i : Ω) else 0 := by
   unfold truncatedPoly
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   simp only [coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   simp [Finset.mem_range]
 
 theorem truncatedPoly_eval (N : ℕ) (c : Ω) : (D.truncatedPoly N).eval c = ∑ e ∈ Finset.range (N + 1), (D.witnessPolyCoeff e : Ω) * c ^ e := by
   unfold truncatedPoly
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   simp
 
 end NormalizedBetaWitness

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.RegularSequences.CycleRationalEquivalenceDefs
 namespace Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.IdealPowers.IdealPowers
 noncomputable section

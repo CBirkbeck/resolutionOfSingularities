@@ -68,6 +68,12 @@ theorem kummerChart_ext_finEtale_of_isAlgebraic [CharZero k] (K : IntermediateFi
   have hCT : ∀ x ∈ kummerChart K B G m h2 e2, x ∈ T := by
     intro x hx
     have hxR : IsIntegral R x := isIntegral_mono_subalgebra hAR hx.1
+    letI aRT : Algebra R T := T.algebra
+    letI aTE : Algebra T E := T.toAlgebra
+    let aRE : Algebra R E := R.toAlgebra
+    letI : @IsScalarTower R T E aRT.toSMul aTE.toSMul aRE.toSMul :=
+      @IsScalarTower.of_algebraMap_eq R T E R.toCommSemiring T.toCommSemiring inferInstance
+        aRT aTE aRE (fun _ => rfl)
     refine (isIntegrallyClosed_subalgebra_iff T).1 hic x hxR.tower_top ?_
     refine mem_fracSubfield_of_mem_kummerField K G m h2 e2 T.toSubring ?_ ?_ x hx.2
     · intro c hc

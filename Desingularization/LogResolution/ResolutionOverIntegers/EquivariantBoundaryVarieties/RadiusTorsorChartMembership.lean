@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.RadiusTorsorTranscendence
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsor
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Polynomial

@@ -204,7 +204,11 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.coo
   have hall : ∀ w : T ⊗[A] A'', _root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.subalgebraTensorHom φ j hj r RA (T.subtype.rTensor A'' w) ∈ Spn := by
     intro w
     induction w using TensorProduct.induction_on with
-    | zero => exact ⟨0, zero_mem _, by rw [map_zero, map_zero]; rfl⟩
+    | zero =>
+      refine ⟨0, zero_mem _, ?_⟩
+      rw [(T.subtype.rTensor A'').map_zero,
+        RingHom.map_zero (_root_.Desingularization.FunctorialResolution.LaurentIntegralClosure.subalgebraTensorHom φ j hj r RA)]
+      rfl
     | add x y hx hy =>
       obtain ⟨x1, hx1', hx2⟩ := hx
       obtain ⟨y1, hy1, hy2⟩ := hy

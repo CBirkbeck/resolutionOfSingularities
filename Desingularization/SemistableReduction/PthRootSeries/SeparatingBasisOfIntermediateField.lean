@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.PthRootSeries.SeparatingBasisExtension
 import Desingularization.SemistableReduction.PthRootSeries.RadicialFiberPredicates

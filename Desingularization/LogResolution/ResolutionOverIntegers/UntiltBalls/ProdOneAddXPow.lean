@@ -65,7 +65,7 @@ theorem coeff_prod_one_add_X_pow_le_and_eq_one (a : Fin n → ℕ) (s : Finset (
             exact Finset.sum_eq_zero fun j hj => by
               rw [single_apply, if_neg (fun h : j = i => hi (h ▸ hj))]
           have := h1 i
-          rw [tsub_apply, add_apply, single_eq_same, hs0, single_eq_same] at this
+          rw [tsub_apply, Finsupp.add_apply, single_eq_same, hs0, single_eq_same] at this
           omega
         · rfl
       · intro h
@@ -87,6 +87,7 @@ theorem coeff_finsuppOfFun_prodOneAddXPow (a : Fin n → ℕ) : coeff (finsuppOf
   rw [← sum_single_eq_finsuppOfFun]
   exact (coeff_prod_one_add_X_pow_le_and_eq_one a Finset.univ).2
 
+set_option maxHeartbeats 1600000 in
 theorem eq_zero_of_sum_prodOneAddXPow_mul_eq_zero (T : Finset (Fin n)) (F : (Fin n → ℕ) → MvPowerSeries (Fin n) K) :
     ∀ (E : Finset (Fin n → ℕ)), (∀ a ∈ E, ∀ i, a i ≠ 0 → i ∈ T) →
     (∀ a ∈ E, ∀ I : Fin n →₀ ℕ, (∃ i ∈ T, I i ≠ 0) → coeff I (F a) = 0) →
@@ -113,7 +114,7 @@ theorem eq_zero_of_sum_prodOneAddXPow_mul_eq_zero (T : Finset (Fin n)) (F : (Fin
       have hq1 : q.1 = finsuppOfFun a0 := by
         ext i
         have e := DFunLike.congr_fun hq' i
-        simp only [add_apply, finsuppOfFun_apply] at e ⊢
+        simp only [Finsupp.add_apply, finsuppOfFun_apply] at e ⊢
         by_cases hi : i ∈ T
         · rw [h2 i hi, hI i hi] at e
           omega
@@ -126,7 +127,7 @@ theorem eq_zero_of_sum_prodOneAddXPow_mul_eq_zero (T : Finset (Fin n)) (F : (Fin
         ext i
         have e := DFunLike.congr_fun hq' i
         have e1 := DFunLike.congr_fun hq1 i
-        simp only [add_apply, finsuppOfFun_apply] at e e1
+        simp only [Finsupp.add_apply, finsuppOfFun_apply] at e e1
         omega
       refine ⟨hq1, hq2, ?_⟩
       have hle : ∀ i, a0 i ≤ b i := fun i => by
@@ -136,15 +137,21 @@ theorem eq_zero_of_sum_prodOneAddXPow_mul_eq_zero (T : Finset (Fin n)) (F : (Fin
       funext i
       exact ((Finset.sum_eq_sum_iff_of_le (fun i _ => hle i)).mp
         (le_antisymm (Finset.sum_le_sum fun i _ => hle i) hs) i (Finset.mem_univ i)).symm
-    have e := congrArg (coeff (I + finsuppOfFun a0)) h0
-    rw [map_sum, map_zero, Finset.sum_eq_single a0] at e
+    let C : MvPowerSeries (Fin n) K →ₗ[K] K := MvPowerSeries.coeff (I + finsuppOfFun a0)
+    have e := congrArg (fun P => C P) h0
+    rw [map_sum C, C.map_zero] at e
+    dsimp only [C] at e
+    rw [Finset.sum_eq_single a0] at e
     · rw [coeff_mul, Finset.sum_eq_single (finsuppOfFun a0, I)] at e
       · rwa [coeff_finsuppOfFun_prodOneAddXPow, one_mul] at e
       · intro q hq hne
         by_contra hc
         exact hne (Prod.ext (key a0 ha0 q hq hc).1 (key a0 ha0 q hq hc).2.1)
       · intro h
-        exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.mpr (add_comm _ _)) h
+        exfalso
+        apply h
+        rw [Finset.mem_antidiagonal]
+        exact add_comm (finsuppOfFun a0) I
     · intro b hb hba
       rw [coeff_mul]
       refine Finset.sum_eq_zero fun q hq => ?_

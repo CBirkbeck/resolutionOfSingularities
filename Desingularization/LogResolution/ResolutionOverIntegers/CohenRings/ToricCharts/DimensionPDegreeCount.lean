@@ -105,7 +105,7 @@ theorem rankAddNumVarsEqDimAddPDegree (Λ : Type u) [CommRing Λ] [IsLocalRing �
     obtain ⟨o, rfl⟩ := hπ y
     obtain ⟨a, ha⟩ := h2 o
     refine ⟨residue _ a, ?_⟩
-    rw [ResidueField.map_residue, eq_comm, ← sub_eq_zero, ← map_sub, residue_eq_zero_iff, RingHom.comp_apply, ← map_sub]
+    rw [ResidueField.map_residue, eq_comm, ← sub_eq_zero, ← RingHom.map_sub (residue (LocalizationAt z ⧸ J)), residue_eq_zero_iff, RingHom.comp_apply, ← RingHom.map_sub π]
     exact map_nonunit π _ (hm ha)⟩
   have h6 := ringKrullDim_add_eq_finrank_kaehlerDifferential p (LocalizationAt z ⧸ J) _ ((isPBasis_iff_isPBasisOfRing _).2
     ((isPBasisOfRing_map_ringEquiv_iff (RingEquiv.ofBijective _ h5) b).2 ((isPBasis_iff_isPBasisOfRing b).1 hb)))

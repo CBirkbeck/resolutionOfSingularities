@@ -113,7 +113,7 @@ theorem curve_isGenerated (hR : CoordinateRepresentation.{u}) (I : Ideal (MvPoly
     change substitution γ (map φ (X a)) - map φ (X a) ∈ 𝔞 at this
     convert this using 1
     rw [map_X, substitution, aeval_X]
-    simp only [map_X, map_sub, sub_mul, Finset.sum_sub_distrib, e2]
+    simp only [map_X, RingHom.map_sub, sub_mul, Finset.sum_sub_distrib, e2]
   have hb : ∀ b, (fun l => B.repr (γ a l - (1 : Matrix (Fin M) (Fin M) _) a l) b) = 0 := by
     intro b
     apply hlin

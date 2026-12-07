@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.CubeCharts.HomogeneousComponentMaps
 open scoped BigOperators
 open MvPowerSeries

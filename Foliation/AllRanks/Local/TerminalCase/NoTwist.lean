@@ -109,7 +109,7 @@ theorem mem_K_of_mem_Kn_isIntegral [CharZero k] (hV : D.IsValidWithoutGoodOrDens
   have hdiB : IsIntegral D.localRing (τ β - β)⁻¹ := hdk.inv.tower_top
   have hdN : ψ (φ u) - φ u ∈ N := N.sub_mem h2 h1
   have hdE : ((ψ (φ u) - φ u : B) : E) = τ β - β := by
-    simp only [Subalgebra.coe_sub, hψ, hφ, hu, _root_.map_sub, hτa]
+    simp only [Subalgebra.coe_sub, hψ, hφ, hu, RingHom.map_sub, map_sub τ, hτa]
     ring
   have hone : (ψ (φ u) - φ u) * ⟨(τ β - β)⁻¹, hdiB⟩ = 1 := by
     apply Subtype.ext

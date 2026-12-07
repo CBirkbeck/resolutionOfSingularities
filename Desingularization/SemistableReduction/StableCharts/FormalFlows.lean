@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.StableCharts.DescentCharts
 import Desingularization.SemistableReduction.StableCharts.GaussExtensionCriteria

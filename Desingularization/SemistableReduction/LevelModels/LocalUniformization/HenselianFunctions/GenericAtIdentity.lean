@@ -43,7 +43,7 @@ theorem eval₂_variables_mem_adjoinedField (Z : LaterGaussExtension Y) (x : MvP
   | C c =>
     rw [eval₂Hom_C]
     exact (le_sup_left.trans le_sup_left : adjoinParams K a ≤ adjoinedField Z) (mem_adjoinParams_of_mem_productChartRing X.C₁ _ c.2)
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
+  | add p q hp hq => rw [RingHom.map_add]; exact add_mem hp hq
   | mul_X p i hp => rw [map_mul, eval₂Hom_X']; exact mul_mem hp (variables_mem_adjoinedField Z i)
 
 theorem genericAtIdentity : GenericAtIdentity (X := X) (Y := Y) := by

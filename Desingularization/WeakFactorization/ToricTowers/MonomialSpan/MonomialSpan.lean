@@ -127,7 +127,7 @@ theorem span_pow_mul_principal (hB : Desingularization.SemistableReduction.Birat
             exact Submodule.smul_mem _ _ hy
         have := key g0 hsp
         rwa [inv_mul_cancel₀ hg0ne] at this
-      obtain ⟨c, ⟨hcR, hcGM⟩, hcu⟩ := SpanUnit.exists_unit_of_one_mem_span this (fun c hc => hc.1) hone
+      obtain ⟨c, ⟨hcR, hcGM⟩, hcu⟩ := SpanUnit.exists_unit_of_one_mem_span this (by intro c hc; exact hc.1) hone
       obtain ⟨_, hc0, hcinv⟩ := hcu
       obtain ⟨a, ha, rfl⟩ := hmulG g hg
       have hmem : (c * g0) ^ N * b ∈ _root_.Desingularization.LogRegularModels.spanIn R

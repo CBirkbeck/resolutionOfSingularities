@@ -126,9 +126,7 @@ theorem spanIn_subset_radical {R : Subalgebra k K} {m : K} (hm : m ∈ R) {X : S
   | smul r x _ hx =>
     obtain ⟨hx', hx''⟩ := (mem_radical_singleton_iff hm).1 hx
     refine (mem_radical_singleton_iff hm).2 ⟨by rw [Subalgebra.smul_def]; exact R.mul_mem r.2 hx', ?_⟩
-    have := (Ideal.radical _).mul_mem_left r hx''
-    convert this using 1
-    exact Subtype.ext (by simp [Subalgebra.smul_def])
+    exact (Ideal.radical _).mul_mem_left r hx''
 
 theorem mul_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ Desingularization.LogRegularModels.monomials π R) (hm' : m' ∈ Desingularization.LogRegularModels.monomials π R) :
     m * m' ∈ Desingularization.LogRegularModels.monomials π R := by

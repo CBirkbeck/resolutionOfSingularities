@@ -250,7 +250,9 @@ theorem zigzag_chartDatum_of_restriction {T1 : Type u} [CommRing T1] [IsDomain T
     simp only [MulMemClass.coe_mul, ZeroMemClass.coe_zero] at h4
     exact (BlowupChartTransforms.isUnit_radical c').mul_right_eq_zero.mp h4
   obtain ⟨hrr, hdet⟩ := exists_basis_restriction τ hτsurj hr0 (D1c.fieldsVanishingOn [xt]) h0G hclos ρ1 hρon hρsemi xt e cl.radicalInChart
-    (fun η hη h => (hρker η hη).mp h) hτxt hτe hs' (fun i => D1c.derivation i xt) i0 rfl hG hdec
+    (fun η hη h => by
+      obtain ⟨n, ζ, hζ, hEq⟩ := (hρker η hη).mp h
+      exact ⟨n, ζ, hζ, funext fun i => hEq i⟩) hτxt hτe hs' (fun i => D1c.derivation i xt) i0 rfl hG hdec
 
   have hsum : ∀ (η : Fin D1c.rank → cl.chartRing) (b : c'.chartRing),
       ∑ x : Fin ΔW.rank, ρ1 η (Fin.cast hrr.symm x) * D1M.derivation (Fin.cast hrr.symm x) b = D1M.action (ρ1 η) b :=

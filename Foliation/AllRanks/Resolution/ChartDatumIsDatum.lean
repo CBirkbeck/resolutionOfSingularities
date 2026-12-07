@@ -47,7 +47,7 @@ lemma anchor_of_isChartDatum (hC : ci.IsChartDatum Δ rfl Dt D1) (hD : Δ.IsLieD
   apply act_brk_of_commutators D1
   intro i j f
   apply Subtype.ext
-  simp only [AddSubgroupClass.coe_sub, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, hDD]
+  simp only [AddSubgroupClass.coe_sub, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, hDD]
   exact actionLocal_chartBasisField_comm Dt D1 hD hw hN hext h hbr i j f
 
 lemma chartRing_fg : ci.chartRing.FG := by

@@ -116,7 +116,7 @@ theorem isRegularLocalRing_fibre_sharpSliceLocalMap :
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun S).1 hutm
   have hutE : P.sliceElement = ∑ j, (a j : E) * (y j : E) := by
     have := congrArg Subtype.val ha
-    rw [AddSubmonoidClass.coe_finset_sum] at this
+    rw [AddSubmonoidClass.coe_finsetSum] at this
     simp only [smul_eq_mul, Subalgebra.coe_mul] at this
     exact this.symm
 
@@ -129,7 +129,7 @@ theorem isRegularLocalRing_fibre_sharpSliceLocalMap :
     have e1 : (1 : T) = ∑ j, ((⟨P.normalizedDerivation (a j), hVT _ (hST (a j).2)⟩ : T) * ⟨(y j : E), hST (y j).2⟩ +
         ⟨(a j : E), hST (a j).2⟩ * ⟨P.normalizedDerivation (y j), hVT _ (hST (y j).2)⟩) := by
       apply Subtype.ext
-      rw [OneMemClass.coe_one, AddSubmonoidClass.coe_finset_sum]
+      rw [OneMemClass.coe_one, AddSubmonoidClass.coe_finsetSum]
       simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
       rw [← hVu, hutE, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
@@ -148,7 +148,7 @@ theorem isRegularLocalRing_fibre_sharpSliceLocalMap :
     have e2 : (⟨(a i0 : E), hST (a i0).2⟩ : T) = ⟨θ i0 P.sliceElement, hcT⟩ -
         ∑ l, (⟨(y l : E), hST (y l).2⟩ : T) * ⟨θ i0 (a l), hθT i0 _ (hST (a l).2)⟩ := by
       apply Subtype.ext
-      rw [Subalgebra.coe_sub, AddSubmonoidClass.coe_finset_sum]
+      rw [Subalgebra.coe_sub, AddSubmonoidClass.coe_finsetSum]
       simp only [Subalgebra.coe_mul]
       have hl : ∀ l, θ i0 ((a l : E) * (y l : E)) =
           (if i0 = l then (a l : E) else 0) + (y l : E) * θ i0 (a l) := fun l => by
@@ -201,7 +201,7 @@ theorem isRegularLocalRing_fibre_sharpSliceLocalMap :
     have e : (⟨P.sliceElement, chart_le_chartLocalRingAtSlicePrime P hP hc hVh hu epsh hutR⟩ : T) =
         ∑ j, (⟨(a j : E), hST (a j).2⟩ : T) * ⟨(y j : E), hST (y j).2⟩ := by
       apply Subtype.ext
-      rw [AddSubmonoidClass.coe_finset_sum]
+      rw [AddSubmonoidClass.coe_finsetSum]
       simp only [Subalgebra.coe_mul]
       exact hutE
     have h0 := congrArg (chartLocalMap P hP hc hVh hu epsh) e
@@ -265,9 +265,9 @@ theorem isRegularLocalRing_fibre_sharpSliceLocalMap :
             ∑ j, (⟨(cz j : E), hST (cz j).2⟩ : T) * ⟨(y j : E), hST (y j).2⟩ := by
           apply Subtype.ext
           have := congrArg Subtype.val hcz
-          rw [AddSubmonoidClass.coe_finset_sum] at this
+          rw [AddSubmonoidClass.coe_finsetSum] at this
           simp only [smul_eq_mul, Subalgebra.coe_mul] at this
-          rw [AddSubmonoidClass.coe_finset_sum]
+          rw [AddSubmonoidClass.coe_finsetSum]
           simp only [Subalgebra.coe_mul]
           exact this.symm
         rw [ez, map_sum]

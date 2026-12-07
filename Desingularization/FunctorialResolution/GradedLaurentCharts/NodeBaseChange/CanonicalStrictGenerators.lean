@@ -56,7 +56,7 @@ section
 
 variable {R X : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} {cπ a : K} {nπ μ : Fin r → ℤ}
 
-abbrev _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.divisorSet (D : Fin r) (R : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (cπ : K) (nπ : Fin r → ℤ) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
+noncomputable abbrev _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.divisorSet (D : Fin r) (R : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (cπ : K) (nπ : Fin r → ℤ) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
   (fun y : R => (y : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) '' (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.divisorIdeal D R cπ nπ : Set R)
 
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.piInverted_mul_contains (hR : R ≤ X) (hcπ : cπ ≠ 0) (ha : a ≠ 0) (hπR : single nπ cπ ∈ R) (hfR : single μ a ∈ R) :

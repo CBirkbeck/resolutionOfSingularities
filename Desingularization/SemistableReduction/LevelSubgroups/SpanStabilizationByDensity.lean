@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.TorsionUnipotentParametrization
 open MvPolynomial
 
@@ -45,7 +46,7 @@ lemma mem_span_map_C_of_eval_mem_span_dense {m n : ℕ} (J : Set (MvPolynomial (
       rw [this, ← hev y]
       exact hker (hF y hy))
     have hc := congrArg (coeff β) hQ
-    rw [coeff_sum, coeff_zero] at hc
+    rw [coeff_sum, MvPolynomial.coeff_zero_apply] at hc
     by_cases hs : β ∈ G.support
     · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
         (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc

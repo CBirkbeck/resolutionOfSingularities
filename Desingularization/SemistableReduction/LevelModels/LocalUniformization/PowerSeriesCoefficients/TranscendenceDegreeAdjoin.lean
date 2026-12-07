@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.CubeMonomials
 universe u

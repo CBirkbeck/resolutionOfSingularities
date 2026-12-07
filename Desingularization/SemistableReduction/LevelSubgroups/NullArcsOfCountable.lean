@@ -79,6 +79,6 @@ theorem approxSubringNullArcsOfCountable_of_tateDivisionWithBounds {k : Type u} 
         residueOfNormLeOne_eq_of_norm_sub_lt_one hF1 hsum1 (lt_of_le_of_lt htail (by norm_num))
     _ = IsLocalRing.residue _ (∑ n ∈ Finset.range N, cO n * tO ^ n) := by rw [← hsumO, residueOfNormLeOne_coe]
     _ = Fb.eval (IsLocalRing.residue _ tO) := by
-        simp [Fb, Polynomial.eval_finset_sum, map_sum, map_mul, map_pow]
+        simp [Fb, Polynomial.eval_finsetSum, map_sum, map_mul, map_pow]
 
 end Desingularization.SemistableReduction.AnalyticFrames

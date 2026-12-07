@@ -195,7 +195,7 @@ theorem monomialComponentIdealOfMonomialTrace_of_boundaryMonomialLifts (hK : Con
       have hz := hxj hRO
       rw [hmS] at hz
       obtain ⟨x', hx', hx'O, hx'z⟩ := hlift2 _ hz
-      have hx'R : x' ∈ R := spanIn_subset (fun m hm => hm.1.1) hx'
+      have hx'R : x' ∈ R := spanIn_subset (by intro m hm; exact hm.1.1) hx'
       have hd : x - x' ∈ spanIn R {y} := (hker0 (x - x') (R.sub_mem hxR hx'R)).1 (by
         have : h.ρ (⟨x, hRO hxR⟩ - ⟨x', hRO hx'R⟩) = 0 := by rw [map_sub, hx'z, sub_self]
         exact this)

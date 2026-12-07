@@ -115,7 +115,7 @@ theorem specSetting_pow_mem {σ k : Type*} [Fintype σ] [Field k] (q : Ideal (Mv
         (MvPowerSeries σ k ⧸ q))).IsMaximal := by
       rw [hcomap]; exact IsLocalRing.maximalIdeal.isMaximal _
     have hmax : (P.map (Ideal.Quotient.mk q)).IsMaximal :=
-      Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := PowerSeries k) _ inferInstance
+      Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := PowerSeries k) _ inferInstance
     have hPeq : P = (P.map (Ideal.Quotient.mk q)).comap (Ideal.Quotient.mk q) := by
       rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
         Ideal.mk_ker, sup_eq_left.mpr hqP]
@@ -425,7 +425,7 @@ theorem specSetting_X_mem (q : Ideal (MvPowerSeries σ k)) (z : MvPowerSeries σ
   let cl : PowerSeries k →+* S.Lam :=
     (C : PowerSeries S.k →+* S.Lam).comp (PowerSeries.map j₀)
   have hD : ∀ a, cl a - specLamMap S j₀ (specZMap z hz a) ∈
-      Ideal.span {C (PowerSeries.X (R := S.k)) - specLamMap S j₀ z} := by
+      Ideal.span {(C (PowerSeries.X (R := S.k)) - specLamMap S j₀ z)} := by
     intro a
     rw [specSetting_specLamMap_specZMap]
     have h := congrArg (PowerSeries.substAlgHom (R := PowerSeries S.k) hsub)
@@ -434,14 +434,14 @@ theorem specSetting_X_mem (q : Ideal (MvPowerSeries σ k)) (z : MvPowerSeries σ
       PowerSeries.subst_X hsub] at h
     rw [Ideal.mem_span_singleton']
     exact ⟨_, by rw [mul_comm]; exact h.symm⟩
-  have hcomp : (Ideal.Quotient.mk (Ideal.span {C (PowerSeries.X (R := S.k)) -
-      specLamMap S j₀ z})).comp cl = (Ideal.Quotient.mk _).comp
+  have hcomp : (Ideal.Quotient.mk (Ideal.span {(C (PowerSeries.X (R := S.k)) -
+      specLamMap S j₀ z)})).comp cl = (Ideal.Quotient.mk _).comp
         ((specLamMap S j₀).comp (specZMap z hz)) :=
     RingHom.ext fun a => Ideal.Quotient.eq.mpr (hD a)
   have hρX : specLamMap S j₀ (X s) = X i := by
     simp [specLamMap, hs]
   have hkey : (G.map cl).eval (X i) - specLamMap S j₀ ((G.map (specZMap z hz)).eval (X s)) ∈
-      Ideal.span {C (PowerSeries.X (R := S.k)) - specLamMap S j₀ z} := by
+      Ideal.span {(C (PowerSeries.X (R := S.k)) - specLamMap S j₀ z)} := by
     rw [← Ideal.Quotient.eq, Polynomial.eval_map, Polynomial.eval_map, Polynomial.hom_eval₂,
       Polynomial.hom_eval₂, Polynomial.hom_eval₂, hρX, hcomp]
   let φ : PowerSeries k →+* S.K' := (algebraMap (PowerSeries S.k) S.K').comp (PowerSeries.map j₀)

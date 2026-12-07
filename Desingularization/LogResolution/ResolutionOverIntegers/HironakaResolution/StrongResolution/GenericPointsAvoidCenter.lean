@@ -245,8 +245,8 @@ theorem exists_irreducibleComponent_isGenericPoint_strictTransformMap [Algebraic
     obtain ⟨w, hw⟩ := he''
     have hsp2 : (Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base
           ((S.blowdown i ∣_ S.ambientCenterSupportCompl i).base w)
-        ∈ closure ({(Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base
-          ((S.blowdown i ∣_ S.ambientCenterSupportCompl i).base x)} : Set ↥(S.schemeAt i)) := by
+        ∈ closure (Set.singleton ((Scheme.Opens.ι (S.ambientCenterSupportCompl i)).base
+          ((S.blowdown i ∣_ S.ambientCenterSupportCompl i).base x)) : Set ↥(S.schemeAt i)) := by
       rw [hgcomm w, hgcomm x, hx, hw]
       exact hsp
     have hsp3 := IsOpenMap.mem_closure_singleton_of_apply hιopen hιinj hsp2

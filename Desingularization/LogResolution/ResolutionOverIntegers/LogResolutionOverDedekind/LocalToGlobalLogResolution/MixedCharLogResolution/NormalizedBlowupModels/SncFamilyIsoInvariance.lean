@@ -72,7 +72,7 @@ theorem strictTransform_comp_of_isIso_over : StrictTransformCompOfIsIsoOver.{u} 
     ext y
     constructor
     · rintro ⟨h1, h2⟩
-      exact ⟨closure_minimal (fun y hy => hy.1) ((D i).2.preimage b.base.hom.continuous) h1, h2⟩
+      exact ⟨closure_minimal (by intro y hy; exact hy.1) ((D i).2.preimage b.base.hom.continuous) h1, h2⟩
     · rintro ⟨h1, h2⟩
       exact ⟨subset_closure ⟨h1, h2⟩, h2⟩
   rw [h]

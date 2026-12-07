@@ -98,7 +98,8 @@ theorem pointClosure_eq_spanIn_nonUnitsIn (hB : SpecAxioms k) {A R ξ : Subalgeb
       have e : ((⟨f, hfR⟩ : R) • (1 : K) : K) = f := by show f * 1 = f; rw [mul_one]
       rw [e] at this; exact this
   · intro x hx
-    refine ⟨spanIn_subset_of_subset (fun a ha => hAR ha.1) hx, fun hRξ => ?_⟩
+    have hPR : {a | a ∈ A ∧ ¬ IsUnitIn ξ a} ⊆ R := fun a ha => hAR ha.1
+    refine ⟨spanIn_subset_of_subset hPR hx, fun hRξ => ?_⟩
     rw [← hB.nonU_add hlocξ]
     exact spanIn_subset_spanIn_of_le_of_subset hRξ (hPξ.trans (subset_spanIn _ _)) hx
 

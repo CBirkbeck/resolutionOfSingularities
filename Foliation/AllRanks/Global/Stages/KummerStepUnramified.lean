@@ -31,7 +31,7 @@ lemma exists_clear_denominator (x : imageSubfield π) : ∃ a d : M, π d ≠ 0 
   by_cases hd : π d = 0
   · refine ⟨0, 1, by simp, Subtype.ext ?_⟩
     show π 0 = π 1 * (x : E)
-    rw [← hyz, hd, div_zero, _root_.map_zero, mul_zero]
+    rw [← hyz, hd, div_zero, RingHom.map_zero, mul_zero]
   · refine ⟨a, d, hd, Subtype.ext ?_⟩
     show π a = π d * (x : E)
     rw [← hyz]; field_simp
@@ -41,9 +41,9 @@ lemma exists_clear_denominator_polynomial (p : (imageSubfield π)[X]) : ∃ d : 
   | add p q hp hq =>
     obtain ⟨d1, hd1, p1, hp1⟩ := hp
     obtain ⟨d2, hd2, p2, hp2⟩ := hq
-    refine ⟨d1 * d2, by rw [_root_.map_mul]; exact mul_ne_zero hd1 hd2, p1 * C d2 + p2 * C d1, ?_⟩
+    refine ⟨d1 * d2, by rw [RingHom.map_mul]; exact mul_ne_zero hd1 hd2, p1 * C d2 + p2 * C d1, ?_⟩
     rw [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_mul, hp1, hp2, Polynomial.map_C,
-      Polynomial.map_C, _root_.map_mul, C_mul]
+      Polynomial.map_C, RingHom.map_mul, C_mul]
     ring
   | monomial k c =>
     obtain ⟨a, d, hd, had⟩ := exists_clear_denominator π c
@@ -86,7 +86,7 @@ lemma map_mul_mem_map_of_forall {N : Type*} [CommRing N] (φ : M →+* N) {I R :
   intro z hz
   rw [Ideal.map, Ideal.span] at hz
   induction hz using Submodule.span_induction with
-  | mem x hx => obtain ⟨y, hy, rfl⟩ := hx; rw [← _root_.map_mul]; exact Ideal.mem_map_of_mem _ (hU y hy)
+  | mem x hx => obtain ⟨y, hy, rfl⟩ := hx; rw [← RingHom.map_mul]; exact Ideal.mem_map_of_mem _ (hU y hy)
   | zero => simp
   | add x w _ _ hx hw => rw [mul_add]; exact Ideal.add_mem _ hx hw
   | smul c x _ hx => rw [smul_eq_mul, mul_left_comm]; exact Ideal.mul_mem_left _ _ hx
@@ -114,11 +114,11 @@ theorem kummerChartMap_unramified [IsNoetherianRing M] (hu : IsUnit ((ci.denomin
   obtain ⟨U, hU, hUR⟩ := exists_uniform_multiplier π R hloc
   obtain ⟨⟨a, ⟨_, K, rfl⟩⟩, hya⟩ := IsLocalization.surj (Submonoid.powers (AdjoinRoot.root ci.radicalPolynomial)) (y : ci.AdjoinRadicalAway)
   obtain ⟨q, rfl⟩ := AdjoinRoot.mk_surjective a
-  have hsK : algebraMap ci.AdjoinRadical ci.AdjoinRadicalAway (AdjoinRoot.root ci.radicalPolynomial ^ K) = ci.radical ^ K := by rw [_root_.map_pow]; rfl
+  have hsK : algebraMap ci.AdjoinRadical ci.AdjoinRadicalAway (AdjoinRoot.root ci.radicalPolynomial ^ K) = ci.radical ^ K := by rw [RingHom.map_pow]; rfl
   change (y : ci.AdjoinRadicalAway) * algebraMap ci.AdjoinRadical ci.AdjoinRadicalAway (AdjoinRoot.root ci.radicalPolynomial ^ K) = _ at hya
   rw [hsK] at hya
   have hq0 : q.eval₂ π t = 0 := by
-    rw [← rootLift_mk π ci t hF hwN ht, ← hya, _root_.map_mul]
+    rw [← rootLift_mk π ci t hF hwN ht, ← hya, RingHom.map_mul]
     have : rootLift ci π t hF hwN ht (y : ci.AdjoinRadicalAway) = 0 := RingHom.mem_ker.mp hy
     rw [this, zero_mul]
   have hcompK : (algebraMap (imageSubfield π) E).comp (toImageSubfield π) = π := RingHom.ext (fun m => rfl)
@@ -153,7 +153,7 @@ theorem kummerChartMap_unramified [IsNoetherianRing M] (hu : IsUnit ((ci.denomin
     rw [RingHom.mem_ker, ← toImageSubfield_coe, this]; rfl
   have hmkZ : AdjoinRoot.mk ci.radicalPolynomial (q * (ν' * C d2) - ci.radicalPolynomial * (h' * C d1)) =
       AdjoinRoot.mk ci.radicalPolynomial q * AdjoinRoot.mk ci.radicalPolynomial (ν' * C d2) := by
-    rw [_root_.map_sub, _root_.map_mul (AdjoinRoot.mk ci.radicalPolynomial) ci.radicalPolynomial, AdjoinRoot.mk_self, zero_mul, sub_zero, _root_.map_mul]
+    rw [RingHom.map_sub, RingHom.map_mul (AdjoinRoot.mk ci.radicalPolynomial) ci.radicalPolynomial, AdjoinRoot.mk_self, zero_mul, sub_zero, RingHom.map_mul]
   have hmem := adjoinRoot_mk_mem_map ci.radicalPolynomial _ hZc
   have hmem2 := Ideal.mem_map_of_mem (adjoinRootToKummerChartRing ci) hmem
   rw [Ideal.map_map] at hmem2
@@ -163,10 +163,10 @@ theorem kummerChartMap_unramified [IsNoetherianRing M] (hu : IsUnit ((ci.denomin
     rw [adjoinRootToKummerChartRing_coe, Subalgebra.coe_mul, SubmonoidClass.coe_pow]; exact hya)
   have hz : adjoinRootToKummerChartRing ci (AdjoinRoot.mk ci.radicalPolynomial (ν' * C d2)) * (y * ci.radicalInChart ^ K) ∈
       (RingHom.ker π).map (algebraMap M ci.chartRing) := by
-    rw [hyq, ← _root_.map_mul, mul_comm]; exact hmem2
+    rw [hyq, ← RingHom.map_mul, mul_comm]; exact hmem2
   have hfin := map_mul_mem_map_of_forall (algebraMap M ci.chartRing) hUR _ hz
   refine ⟨algebraMap M ci.chartRing U * adjoinRootToKummerChartRing ci (AdjoinRoot.mk ci.radicalPolynomial (ν' * C d2)) * ci.radicalInChart ^ K, ?_, ?_⟩
-  · rw [RingHom.mem_ker, _root_.map_mul, _root_.map_mul, _root_.map_pow, kummerChartMap_algebraMap, kummerChartMap_radicalInChart]
+  · rw [RingHom.mem_ker, RingHom.map_mul, RingHom.map_mul, RingHom.map_pow, kummerChartMap_algebraMap, kummerChartMap_radicalInChart]
     refine mul_ne_zero (mul_ne_zero (fun h => hU (RingHom.mem_ker.mpr h)) ?_)
       (pow_ne_zero _ (root_ne_zero ci π t hF hwN ht))
     rw [kummerChartMap_apply, adjoinRootToKummerChartRing_coe, rootLift_mk]

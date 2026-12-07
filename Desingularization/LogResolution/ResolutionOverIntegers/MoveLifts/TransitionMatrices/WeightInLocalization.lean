@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.GradedLocalTau
 import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.InvolutionOfAdditivity
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions
@@ -38,14 +39,14 @@ theorem hasCoeffsOfWeight_pow {P : MvPolynomial σ A} (h1 : (1 : A) ∈ H 0) (hP
 
 omit hmul in
 theorem hasCoeffsOfWeight_add {w₀ : W} {P Q : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) (hQ : HasCoeffsOfWeight H w₀ Q) : HasCoeffsOfWeight H w₀ (P + Q) :=
-  fun d => by rw [coeff_add]; exact add_mem (hP d) (hQ d)
+  fun d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP d) (hQ d)
 
 omit hmul in
 theorem hasCoeffsOfWeight_neg {w₀ : W} {P : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) : HasCoeffsOfWeight H w₀ (-P) :=
   fun d => by rw [coeff_neg]; exact neg_mem (hP d)
 
 omit hmul in
-theorem hasCoeffsOfWeight_zero (w₀ : W) : HasCoeffsOfWeight H w₀ (0 : MvPolynomial σ A) := fun d => by rw [coeff_zero]; exact zero_mem _
+theorem hasCoeffsOfWeight_zero (w₀ : W) : HasCoeffsOfWeight H w₀ (0 : MvPolynomial σ A) := fun d => by rw [MvPolynomial.coeff_zero_apply]; exact zero_mem _
 
 variable {h : MvPolynomial σ A} (hh : HasCoeffsOfWeight H 0 h) (h0 : constantCoeff h = 1)
 include hh h0

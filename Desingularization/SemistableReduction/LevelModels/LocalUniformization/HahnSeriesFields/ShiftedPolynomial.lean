@@ -22,7 +22,7 @@ theorem shiftedPoint_complementCoord {b : Ω} (hb : ‖b‖ < 1) : shiftedPoint 
     simpa [shiftedCoord, ValuationChart.coord] using this
   have hπ : (⟨C.x0, C.x0_mem.1⟩ : C.R) * ∏ i, (⟨C.x i, (C.x_mem i).1⟩ : C.R) =
       algebraMap (groundValuationRing k (ValuationAtlases.normValuation Ω)) C.R ⟨C.π, C.pi_lt.le⟩ := Subtype.ext (by
-    rw [Subalgebra.coe_mul, SubmonoidClass.coe_finset_prod]
+    rw [Subalgebra.coe_mul, SubmonoidClass.coe_finsetProd]
     exact C.prod_eq)
   have h := congrArg (shiftedPoint C hS j b) hπ
   rw [map_mul, map_prod, AlgHom.commutes] at h

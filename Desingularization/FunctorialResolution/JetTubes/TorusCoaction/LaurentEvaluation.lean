@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 noncomputable section
 
@@ -117,7 +118,7 @@ theorem eq_zero_of_evalUnits_oneAddX_of_nonneg {Λ : Type*} [CommRing Λ] (F : A
     intro h0
     exact hne (by simp [h0])
   have hc := congrArg (MvPolynomial.coeff (toNatFinsupp m0)) hP0
-  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero, Finset.sum_eq_single m0] at hc
+  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply, Finset.sum_eq_single m0] at hc
   · rw [MvPolynomial.coeff_monomial, if_pos rfl] at hc
     exact hne (by simp [hc])
   · intro m hm hne'

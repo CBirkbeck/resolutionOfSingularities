@@ -199,7 +199,7 @@ theorem adicCompletion_subset_monomialFractionClosure {κ : Subfield Ω} {l : In
     show w (∏ i, ((d.x i : d.R) : Ω)) < 1
     rw [map_prod]
     calc ∏ i, w ((d.x i : d.R) : Ω) ≤ ∏ _i : Fin d.r, c :=
-          Finset.prod_le_prod (fun _ _ => zero_le) (fun i _ => hxm i)
+          Finset.prod_le_prod₀ (fun _ _ => zero_le) (fun i _ => hxm i)
       _ = c ^ d.r := by simp
       _ < 1 := pow_lt_one₀ zero_le hc (Nat.pos_iff_ne_zero.mp d.rpos)
   have hμ0 : (∏ i, ((d.x i : d.R) : Ω)) ≠ 0 := Finset.prod_ne_zero_iff.mpr (fun i _ => d.val.1 i)
@@ -527,7 +527,8 @@ theorem boundary_ne_param  {κ : Subfield Ω} {l : IntermediateField κ Ω} (C :
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hspan]
   have hsub : ((Finset.univ.image z : Finset C.S) : Set C.S) ⊆ IsLocalRing.maximalIdeal C.S := by
     rw [← hsp]; exact Ideal.subset_span
-  have h1 := ringKrullDim_le_ringKrullDim_add_card hsub
+  have h1 := ringKrullDim_le_ringKrullDim_quotient_add_card (Finset.univ.image z)
+    (by simpa only [IsLocalRing.ringJacobson_eq_maximalIdeal] using hsub)
   rw [hsp, hdim] at h1
   have h0 : ringKrullDim (C.S ⧸ IsLocalRing.maximalIdeal C.S) = 0 :=
     ringKrullDim_eq_zero_of_isField ((Ideal.Quotient.maximal_ideal_iff_isField_quotient _).mp inferInstance)

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.SeriesFamilies.CodimensionConditions
 import Desingularization.SemistableReduction.SeriesFamilies.DeformationDefs
 open scoped BigOperators
@@ -97,7 +98,7 @@ lemma hasUnitCoeff_homogeneousForm_of_isUnitIn_det (hB : SubalgebraSpectrumPrope
       simp only [qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq' q.support α₀, if_pos hmem]
     have h4 : IsUnit (c α₀) := (hB.isU_iff (c α₀)).1 hα₀
-    rw [h0, MvPolynomial.coeff_zero] at h3
+    rw [h0, MvPolynomial.coeff_zero_apply] at h3
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 h4 h3.symm
   have heval : MvPolynomial.aeval Hb qb =
       ∑ α ∈ q.support, C (IsLocalRing.residue z (c α)) * ∏ i, Hb i ^ α i := by

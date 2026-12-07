@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.AffinoidPresentationApproximation
 open scoped NNReal Cardinal
 

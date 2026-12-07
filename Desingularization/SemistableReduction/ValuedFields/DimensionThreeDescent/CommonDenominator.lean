@@ -55,7 +55,7 @@ theorem norm_aeval_le {e : ℕ} (K : Subfield Kb) (s : Fin e → Kb) (hs : ∀ i
   rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
   refine norm_sum_le _ _ hB fun I _ => ?_
   rw [norm_mul, norm_prod]
-  have h1 : ∏ i, ‖s i ^ I i‖ ≤ 1 := Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  have h1 : ∏ i, ‖s i ^ I i‖ ≤ 1 := Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun i _ => by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) (hs i)

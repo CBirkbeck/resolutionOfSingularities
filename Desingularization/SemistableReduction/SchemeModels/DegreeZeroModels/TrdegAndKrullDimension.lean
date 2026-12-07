@@ -13,13 +13,13 @@ theorem ringKrullDim_le_of_isIntegral (R A : Type*) [CommRing R] [CommRing A] [A
     induction p using RelSeries.inductionOn' with
     | singleton x =>
       obtain ⟨Q, -, hQ, hc⟩ := Ideal.exists_ideal_over_prime_of_isIntegral x.asIdeal (⊥ : Ideal A)
-        (by rw [Ideal.comap_bot_of_injective _ hinj]; exact bot_le)
+        (by change Ideal.comap (algebraMap R A) ⊥ ≤ x.asIdeal; rw [Ideal.comap_bot_of_injective _ hinj]; exact bot_le)
       exact ⟨RelSeries.singleton _ ⟨Q, hQ⟩, rfl, hc⟩
     | snoc p x hx ih =>
       obtain ⟨q, hl, hc⟩ := ih
       have hx' : p.last < x := hx
       obtain ⟨Q, hle, hQ, hc'⟩ := Ideal.exists_ideal_over_prime_of_isIntegral x.asIdeal q.last.asIdeal
-        (by rw [hc]; exact le_of_lt hx')
+        (by change Ideal.comap (algebraMap R A) q.last.asIdeal ≤ x.asIdeal; rw [hc]; exact le_of_lt hx')
       have hlt : q.last < (⟨Q, hQ⟩ : PrimeSpectrum A) := by
         refine lt_of_le_of_ne (show q.last.asIdeal ≤ Q from hle) ?_
         intro heq
@@ -68,7 +68,7 @@ theorem exists_trdeg_eq_le_ringKrullDim (k A : Type u) [Field k] [CommRing A] [I
     simp
   · have h1 := ringKrullDim_le_of_isIntegral (MvPolynomial (Fin s) k) A
     rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
-      Nat.card_eq_fintype_card, Fintype.card_fin, zero_add] at h1
+      ENat.card_eq_coe_fintype_card, Fintype.card_fin, zero_add] at h1
     exact h1
 
 end DegreeZeroModels

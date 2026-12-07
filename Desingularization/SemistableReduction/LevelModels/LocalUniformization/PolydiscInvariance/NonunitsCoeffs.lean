@@ -115,7 +115,7 @@ theorem subst_sub_subst_hasCoeffsIn_nonunitsIn (hB : SpecLocalizationProperties 
   have heq : (fun i => map (IsLocalRing.residue R) (liftCoeffs (c i) (hc i))) =
       (fun i => map (IsLocalRing.residue R) (liftCoeffs (c' i) (hc' i))) := by
     funext i; ext m
-    rw [coeff_map, coeff_map, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
+    rw [coeff_map, coeff_map, ← sub_eq_zero, ← RingHom.map_sub (IsLocalRing.residue R), IsLocalRing.residue_eq_zero_iff,
       IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
     apply not_isUnit_of_mem_nonunitsIn hB
     rw [coeff_liftCoeffs, coeff_liftCoeffs]
@@ -124,9 +124,9 @@ theorem subst_sub_subst_hasCoeffsIn_nonunitsIn (hB : SpecLocalizationProperties 
     exact this
   have hres : map (IsLocalRing.residue R) (subst (fun i => liftCoeffs (c i) (hc i)) (liftCoeffs F hF) -
       subst (fun i => liftCoeffs (c' i) (hc' i)) (liftCoeffs F hF)) = 0 := by
-    rw [map_sub, map_subst ha, map_subst ha', heq, sub_self]
+    rw [RingHom.map_sub, map_subst ha, map_subst ha', heq, sub_self]
   intro n
-  rw [e1, e2, ← map_sub, coeff_map]
+  rw [e1, e2, ← RingHom.map_sub, coeff_map]
   have hn := congrArg (coeff n) hres
   rw [coeff_map, map_zero, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hn
   exact ⟨SetLike.coe_mem _, fun hU => hn ((hB.isU_iff _).mp hU)⟩

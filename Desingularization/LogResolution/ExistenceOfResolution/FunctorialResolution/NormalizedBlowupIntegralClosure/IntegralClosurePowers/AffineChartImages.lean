@@ -90,8 +90,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hcart : _root_.Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor ((_root_.Desingularization.Blowup.specIdealSheaf I).comap (𝟙 (_root_.Desingularization.Blowup.affineBlowup I) ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec I)) := by
     rw [Category.id_comp]; exact _root_.Desingularization.Blowup.isLocallyGeneratedByNonZeroDivisor_comap_toSpec I
   have hideal : ((_root_.Desingularization.Blowup.specIdealSheaf I).comap (𝟙 (_root_.Desingularization.Blowup.affineBlowup I) ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec I)).ideal ⟨W, hWaff⟩ =
-      Ideal.span {_root_.Desingularization.Blowup.sectionsRingHom (𝟙 (_root_.Desingularization.Blowup.affineBlowup I) ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec I) W
-        ((⟨a, ha⟩ : ↥I) : Γ(S, U))} := by
+      Ideal.span {(_root_.Desingularization.Blowup.sectionsRingHom (𝟙 (_root_.Desingularization.Blowup.affineBlowup I) ≫ _root_.Desingularization.Blowup.AffineBlowup.toSpec I) W
+        ((⟨a, ha⟩ : ↥I) : Γ(S, U)))} := by
     rw [Category.id_comp, _root_.Desingularization.Blowup.comap_specIdealSheaf_ideal]
     rw [Ideal.span_singleton_eq_top.mpr hunit]
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ ha) hunit

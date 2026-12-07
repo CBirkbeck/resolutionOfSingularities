@@ -9,7 +9,7 @@ namespace Desingularization.ResidueCharZero
 def IsNormalScheme (V : Scheme.{u}) : Prop :=
   ∀ v : V, IsDomain (V.presheaf.stalk v) ∧ IsIntegrallyClosed (V.presheaf.stalk v)
 
-def genericFibre {A : Type u} [CommRing A] [IsLocalRing A] {Y : Scheme.{u}} (h : Y ⟶ Spec (CommRingCat.of A)) :
+noncomputable def genericFibre {A : Type u} [CommRing A] [IsLocalRing A] {Y : Scheme.{u}} (h : Y ⟶ Spec (CommRingCat.of A)) :
     Y.Opens :=
   ⟨h.base ⁻¹' {IsLocalRing.closedPoint A}ᶜ,
     (IsLocalRing.isClosed_singleton_closedPoint A).isOpen_compl.preimage h.base.hom.continuous⟩

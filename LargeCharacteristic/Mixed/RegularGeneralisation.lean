@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.Mixed.RegularMonomial
 import LargeCharacteristic.Stage.RegularLocalCriteria
@@ -108,8 +109,7 @@ private theorem regularGeneralisation_base {n : ℕ} (z : Fin (n + 1) → R)
         have h' : (((⊤ : ℕ∞) + (n : ℕ∞) : ℕ∞) : WithBot ℕ∞) =
             ((((n + 1 : ℕ) : ℕ∞)) : WithBot ℕ∞) := by
           convert h using 1
-          · exact WithBot.coe_add _ _
-          · norm_cast
+          exact WithBot.coe_add _ _
         rw [WithBot.coe_inj, top_add] at h'
         exact ENat.top_ne_natCast (n + 1) h'
       | coe k =>
@@ -825,7 +825,7 @@ theorem regularGeneralisation_of_curve (R : Type u) [CommRing R] [IsRegularLocal
   have hnfV : ¬ IsField V := fun hf => hnfQ ((Algebra.IsIntegral.isField_iff_isField hinjQV).mpr hf)
   have hicV : IsIntegrallyClosed V := integralClosure.isIntegrallyClosedOfFiniteExtension K
   have hvalV : ValuationRing V := by
-    have h := (IsDiscreteValuationRing.TFAE V hnfV).out 3 1
+    have h := (IsDiscreteValuationRing.TFAE V hnfV).out 4 2
     refine h.mp ⟨hicV, ?_⟩
     refine ⟨maximalIdeal V, ⟨?_, inferInstance⟩, fun P ⟨hP, hPp⟩ => ?_⟩
     · intro h
@@ -864,8 +864,8 @@ theorem regularGeneralisation_of_curve (R : Type u) [CommRing R] [IsRegularLocal
         rwa [sub_sub_cancel] at this
       exact (Ideal.ne_top_iff_one _).mp (maximalIdeal.isMaximal R).ne_top h2
     have h1 : algebraMap Q V (Ideal.Quotient.mk y r) ∈ M' := by
-      rw [← Ideal.mem_comap, hM']
-      exact hrQ
+      change Ideal.Quotient.mk y r ∈ M'.under Q
+      rwa [hM']
     rw [hM'eq] at h1
     exact h1
   have hne : ∃ r ∈ maximalIdeal R, φ r ≠ 0 := by
@@ -1445,8 +1445,8 @@ theorem regularGeneralisation_of_le (B : Type u) [CommRing B] [IsNoetherianRing 
       rw [Ne, Ideal.Quotient.eq_zero_iff_mem, ← Ideal.mem_comap, hcomap]
       exact hay
     have hmin : maximalIdeal (Localization.AtPrime z ⧸ y₀.map (algebraMap B (Localization.AtPrime z)))
-        ∈ (Ideal.span {Ideal.Quotient.mk (y₀.map (algebraMap B (Localization.AtPrime z)))
-          (algebraMap B (Localization.AtPrime z) a)}).minimalPrimes := by
+        ∈ (Ideal.span {(Ideal.Quotient.mk (y₀.map (algebraMap B (Localization.AtPrime z)))
+          (algebraMap B (Localization.AtPrime z) a))}).minimalPrimes := by
       refine ⟨⟨inferInstance, (Ideal.span_singleton_le_iff_mem _).mpr ha'm⟩, fun P hP _ => ?_⟩
       have hPp := hP.1
       have hP1 : (P.comap (Ideal.Quotient.mk (y₀.map (algebraMap B (Localization.AtPrime z))))).IsPrime :=

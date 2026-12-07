@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.BaseChangeLocalization
 import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.BareResidueField
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.SpecialFiberDescent
@@ -46,7 +47,7 @@ theorem mem_baseMaximalIdealSpan_of_eq_sum (R : Subalgebra g.vE.integer K) {ι :
   have h : x = ∑ i ∈ s.attach, (⟨algebraMap g.Eb K (c i) * w i,
       R.mul_mem (R.algebraMap_mem (⟨c i, (hc i i.2).le⟩ : g.vE.integer)) (hw i i.2)⟩ : R) := by
     apply Subtype.ext
-    rw [e, AddSubmonoidClass.coe_finset_sum, ← Finset.sum_attach]
+    rw [e, AddSubmonoidClass.coe_finsetSum, ← Finset.sum_attach]
   rw [h]
   exact Ideal.sum_mem _ fun i _ => Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.DimensionFormula.mem_baseMaximalIdealSpan_of_eq_mul R (hc i i.2) ⟨w i, hw i i.2⟩ _ rfl
 
@@ -89,7 +90,7 @@ theorem exists_sub_map_valuation_coeff_lt_one_of_isPrimitive {σ : Type} (P : Mv
     have hms : m ∈ P.support := MvPolynomial.mem_support_iff.2 fun e0 => by rw [e0, map_zero] at hm; exact zero_ne_one hm
     have h0 : r m = 0 := by
       have := hQ m
-      rw [e, if_pos hms, MvPolynomial.coeff_zero] at this
+      rw [e, if_pos hms, MvPolynomial.coeff_zero_apply] at this
       exact this.symm
     have := hr m
     rw [h0, map_zero, sub_zero, hm] at this

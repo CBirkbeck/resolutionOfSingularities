@@ -51,7 +51,7 @@ theorem logRegularOfDVR (k : Type u) [CommRing k] : LogRegularOfDVR k := by
       · intro h; have := congrFun h 0; norm_num at this
       · rw [hprod]; simp
   refine ⟨LogCoordinates.mk 1 0 e nonnegMonoid Fin.elim0 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩
-  · refine ⟨{fun _ => (1 : ℤ)}, le_antisymm ?_ ?_⟩
+  · refine (AddSubmonoid.fg_iff _).2 ⟨{(fun _ => (1 : ℤ))}, le_antisymm ?_ ?_, Set.finite_singleton _⟩
     · rw [AddSubmonoid.closure_le]; simpa using hone
     · intro a ha
       rw [eq_apply_zero_smul_one a, ← Int.toNat_of_nonneg (mem_nonnegMonoid_iff.1 ha), natCast_zsmul]

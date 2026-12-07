@@ -61,6 +61,7 @@ theorem ringHom_ext_toGroupFunctionField {f g : GroupFunctionField k L1 r →+* 
 theorem shearAut_groupVar (x : Coordinate r (L1 + r)) : shearAut M hρ (toFractionField k L1 r (X x)) = toFractionField k L1 r (X x) := by
   rw [← toGroupFunctionField_coordVar_inl, shearAut_toGroupFunctionField, shearMap_coordVar_inl]
 
+set_option maxRecDepth 1800 in
 theorem shearAut_inversionAut_sq (z : GroupFunctionField k L1 r) : shearAut M hρ (inversionAut M hρ (shearAut M hρ (inversionAut M hρ z))) = z := by
   set θ : GroupFunctionField k L1 r →+* GroupFunctionField k L1 r :=
     ((shearAut M hρ : GroupFunctionField k L1 r →+* GroupFunctionField k L1 r)).comp (inversionAut M hρ : GroupFunctionField k L1 r →+* GroupFunctionField k L1 r) with hθ

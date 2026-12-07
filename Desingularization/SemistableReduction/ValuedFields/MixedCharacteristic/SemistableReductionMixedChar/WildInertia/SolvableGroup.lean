@@ -32,13 +32,13 @@ theorem comm_of_prime_index (A : Type*) [CommGroup A] [Finite A] [Nontrivial A] 
 theorem isSolvable_of_prime_index (G : Type*) [Group G] [Finite G] [Group.IsSolvable G] [Nontrivial G] :
     ∃ N : Subgroup G, N.Normal ∧ N.index.Prime := by
   have hlt := Group.IsSolvable.commutator_lt_top_of_nontrivial G
-  have : Nontrivial (Abelianization G) := by
+  have : Nontrivial (Group.Abelianization G) := by
     rw [← not_subsingleton_iff_nontrivial]
-    unfold Abelianization
+    unfold Group.Abelianization
     rw [QuotientGroup.subsingleton_iff]
     exact hlt.ne
-  obtain ⟨N, hN⟩ := comm_of_prime_index (Abelianization G)
-  refine ⟨N.comap Abelianization.of, inferInstance, ?_⟩
+  obtain ⟨N, hN⟩ := comm_of_prime_index (Group.Abelianization G)
+  refine ⟨N.comap Group.Abelianization.of, inferInstance, ?_⟩
   rw [Subgroup.index_comap_of_surjective]
   · exact hN
   · exact QuotientGroup.mk'_surjective _

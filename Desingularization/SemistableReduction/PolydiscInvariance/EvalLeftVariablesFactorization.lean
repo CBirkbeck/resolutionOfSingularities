@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.GaussExtensionComp
 open scoped BigOperators
 open MvPowerSeries
@@ -53,7 +54,7 @@ theorem exists_evalLeftVariables_eq_mul_C_evalHom (G1 : IsGaussExtension i v (fu
     induction s using Finset.induction_on with
     | empty =>
       refine ⟨1, coeffsIn_one, by rw [map_one]; exact isUnitIn_one, 0, fun _ => ?_, by simp⟩
-      rw [MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_zero_apply]
       exact η.R.zero_mem
     | insert x s hx ih =>
       obtain ⟨Qb, hQb, hub, P, hP, hPe⟩ := ih

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.InitialFrames.SubstTaylor
 open scoped NNReal
 open MvPowerSeries

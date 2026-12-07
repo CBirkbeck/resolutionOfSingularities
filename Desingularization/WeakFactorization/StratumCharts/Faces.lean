@@ -72,7 +72,7 @@ theorem isStratum_and_components_eq_of_face {X : _root_.Desingularization.LogReg
     refine ⟨hG.2.2.2.2 R hR, fun f hf => ?_⟩
     refine _root_.Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialGenerators.spanIn_subset_radical ?_ (hN hf)
     rintro _ ⟨i, -, rfl⟩
-    exact _root_.Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialGenerators.subset_radical (fun x hx => hx.1.1) ⟨hmem.1 i, hemono i⟩
+    exact _root_.Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.MonomialGenerators.subset_radical (by intro x hx; exact hx.1.1) ⟨hmem.1 i, hemono i⟩
   have hallS : ∀ j, j ∈ S := by
     intro j
     by_contra hj

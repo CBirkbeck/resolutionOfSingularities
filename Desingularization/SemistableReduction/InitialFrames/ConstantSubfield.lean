@@ -62,7 +62,7 @@ lemma boundedToCompletion_coe (A : MvPolynomial (Fin m) P) :
     rw [MvPolynomial.eval₂_C]
     exact congrArg (boundedToCompletion m P) (Subtype.ext (MvPolynomial.coe_C a))
   | add a b ha hb =>
-    rw [MvPolynomial.eval₂_add, ← ha, ← hb, ← map_add]
+    rw [MvPolynomial.eval₂_add, ← ha, ← hb, ← RingHom.map_add]
     exact congrArg (boundedToCompletion m P) (Subtype.ext (MvPolynomial.coe_add a b))
   | mul_X a i ha =>
     rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, ← ha, completedVar, ← map_mul]
@@ -107,7 +107,7 @@ lemma boundedToCompletion_mem_tateClosure {f : MvPowerSeries (Fin m) P} (hr : De
   set A : MvPolynomial (Fin m) P := ∑ I ∈ S, MvPolynomial.monomial I (coeff I f) with hA
   obtain ⟨A', hA'⟩ := exists_eval₂_constantSubfield_eq A (completedVar m P)
   refine ⟨_, ⟨A', rfl⟩, ?_⟩
-  rw [MvPolynomial.coe_eval₂Hom, hA', ← boundedToCompletion_coe, dist_eq_norm, ← map_sub, norm_boundedToCompletion]
+  rw [MvPolynomial.coe_eval₂Hom, hA', ← boundedToCompletion_coe, dist_eq_norm, ← RingHom.map_sub, norm_boundedToCompletion]
   refine lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (by positivity) fun J => ?_) (half_lt_self hε)
   show ‖coeff J (f - (A : MvPowerSeries (Fin m) P))‖ ≤ ε / 2
   rw [map_sub, MvPolynomial.coeff_coe, hA, MvPolynomial.coeff_sum]

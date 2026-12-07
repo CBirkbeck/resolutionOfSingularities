@@ -172,7 +172,8 @@ theorem _root_.Foliation.AllRanks.Local.LieAlgebroid.hasUnitChartsInSlopeWindow_
       refine Finset.sum_induction _ (fun z : Ω => ‖z‖ < 1) (fun a b ha hb' => lt_of_le_of_lt
         (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb')) (by simp) fun i _ => ?_
       obtain ⟨hW, N, -, -, hm⟩ := hP i
-      rw [Derivation.smul_apply, smul_eq_mul, IntermediateField.coe_mul, norm_mul]
+      change ‖((g i * W i s' : L') : Ω)‖ < 1
+      rw [IntermediateField.coe_mul, norm_mul]
       exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hm.2 (hOL (hW.1 s' hum)).2
     rw [Derivation.add_apply, IntermediateField.coe_add,
       IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [e1, hs1]; exact e2.ne'), e1, hs1, max_eq_left e2.le]

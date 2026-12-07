@@ -93,7 +93,7 @@ theorem isGaussOfRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime] (
     FrobeniusNorm.norm_eval₂_pow_sub_eval₂_powCoeff_le hp.out D (RingHom.id Ω) θ Q' zero_le_one fun d _ => by
       rw [RingHom.id_apply, norm_mul, norm_prod]
       exact mul_le_one₀ (hA _ (hQ'A d)) (Finset.prod_nonneg fun i _ => norm_nonneg _)
-        (Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+        (Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hθ i))
   rw [one_pow, mul_one] at e1
   replace h4 : 1 ≤ ‖eval θ Q' ^ p ^ D‖ := FrobeniusNorm.le_norm_of_norm_sub_lt h4 (lt_of_le_of_lt e1 hp1)

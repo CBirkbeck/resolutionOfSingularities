@@ -140,7 +140,7 @@ theorem mem_autClosure_iff_exists_pow_mem_adjoin [IsAlgClosed κ] (p : ℕ) [Fac
     have hi := ha.isIntegral
     have hr : ∀ y ∈ (minpoly K x).aroots κ, y = x := by
       intro y hy
-      have hy' := (mem_aroots.1 hy).2
+      have hy' := (mem_aroots'.1 hy).2
       have : Fact (Irreducible (minpoly K x)) := ⟨minpoly.irreducible hi⟩
       have : Module.Finite K (AdjoinRoot (minpoly K x)) :=
         (AdjoinRoot.powerBasis (minpoly.ne_zero hi)).finite

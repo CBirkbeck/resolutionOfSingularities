@@ -79,7 +79,7 @@ theorem ComponentHypersurfaceData.nonempty_of_componentIdealData {c : Normalized
   obtain ⟨KH, _, _, ρ, FH, j0, MM, hs⟩ := h
   exact ⟨⟨KH, ρ, FH, j0, MM, hs⟩⟩
 
-def ComponentHypersurfaceData.toHypersurfaceSetting {c : NormalizedBlowupProperties.LevelExtensionData.{u} p m} {V0a : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K} {Ja : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}
+noncomputable def ComponentHypersurfaceData.toHypersurfaceSetting {c : NormalizedBlowupProperties.LevelExtensionData.{u} p m} {V0a : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K} {Ja : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}
     {O : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K} (d : ComponentHypersurfaceData c V0a Ja O) (hO : O ∈ c.D 0)
     (hmod : c.F.IsBlowupModel (normalizedBlowup c.F.X Ja)) : ComponentSetting p c.K where
   F := c.F

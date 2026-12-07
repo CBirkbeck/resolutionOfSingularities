@@ -149,7 +149,7 @@ theorem exists_laurent_embedding_of_maximal (k : Type u) [Field k] [CharZero k] 
     rfl
   · exact hι1inj.comp (hCR.comp haCinj)
   · have h1 : aC a ∈ m := by
-      have : a ∈ Ideal.comap (algebraMap A C) m := hmc ▸ ha
+      have : a ∈ Ideal.under A m := hmc ▸ ha
       exact this
     exact hι1m _ ((IsLocalization.AtPrime.to_map_mem_maximal_iff R m _).2 h1)
 

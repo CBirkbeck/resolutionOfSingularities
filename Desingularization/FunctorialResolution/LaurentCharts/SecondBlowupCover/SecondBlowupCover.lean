@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GoodSetups.Definitions
 import Desingularization.FunctorialResolution.Ingredients.NormalizedBlowupProperties
 import Desingularization.FunctorialResolution.LaurentCharts.AdjoinInverse.AdjoinInverse
@@ -239,8 +240,11 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.SecondBlowup
     Equiv.sum_comp eq (fun x : (s : Set (_root_.Desingularization.FunctorialResolution.LaurentCharts.SecondBlowupChart.secondBlowupChart La Ls Lb Le N i₁ l₁)) =>
       (μ x : FractionRing A) * ((x : _root_.Desingularization.FunctorialResolution.LaurentCharts.SecondBlowupChart.secondBlowupChart La Ls Lb Le N i₁ l₁) : FractionRing A))
   rw [h2]
-  have h3 := congrArg (fun z : _root_.Desingularization.FunctorialResolution.LaurentCharts.SecondBlowupChart.secondBlowupChart La Ls Lb Le N i₁ l₁ => (z : FractionRing A)) hμ
-  simpa [smul_eq_mul] using h3
+  let ι := (_root_.Desingularization.FunctorialResolution.LaurentCharts.SecondBlowupChart.secondBlowupChart
+    La Ls Lb Le N i₁ l₁).val.toRingHom
+  have h3 := congrArg ι hμ
+  simp only [smul_eq_mul, RingHom.map_finsetSum, RingHom.map_mul, RingHom.map_one] at h3
+  exact h3
 
 end
 

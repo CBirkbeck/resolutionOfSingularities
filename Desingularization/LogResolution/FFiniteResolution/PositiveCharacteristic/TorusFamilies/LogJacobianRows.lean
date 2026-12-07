@@ -78,7 +78,7 @@ theorem exists_isUnitIn_det_logJacobianRows (hBase : SubalgebraSpecProperties k)
     ext n n'
     have h := logJacobianRows_mul_jacobian_eq_ite hPowerSeriesMapProperties C' τ τ₀ hT g (fun j => (hg j).2) hsub n n'
     rw [Matrix.mul_apply, Matrix.one_apply]
-    rw [AddSubmonoidClass.coe_finset_sum]
+    rw [AddSubmonoidClass.coe_finsetSum]
     simp only [Subalgebra.coe_mul, M, G, Matrix.of_apply]
     rw [h]; split_ifs <;> simp
   obtain ⟨a, ha⟩ := exists_isUnit_det_submatrix_of_mul_eq_one M G hMG s hs

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.EtaleIdealMap
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.LogMonomials
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.FunctionFieldForm
@@ -112,7 +113,7 @@ theorem isDomain_and_isIntegrallyClosed_quotient_span (hN : Desingularization.Se
   let φ : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.monoidTermAlgebra (vk := vk) e Q (y ∘ ι) W →+* (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LogCharts.monoidTermAlgebra (vk := vk) e Q y W ⧸ Ideal.span {yP}) :=
     (Ideal.Quotient.mk _).comp (Subalgebra.inclusion hle).toRingHom
   have hinj : Function.Injective φ := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro x hx
     have hx' : Subalgebra.inclusion hle x ∈ Ideal.span {yP} := Ideal.Quotient.eq_zero_iff_mem.1 hx
     obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 hx'

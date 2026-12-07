@@ -5,12 +5,13 @@ universe u
 
 theorem fg_of_isFace {r : ℕ} {Q G : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) (hG : IsFace Q G) : G.FG := by
   classical
-  obtain ⟨s, hs⟩ := hQ
-  refine ⟨s.filter (· ∈ G), ?_⟩
+  obtain ⟨s, hs, -⟩ := hQ.exists_minimal_closure_eq
+  let generators := s.filter (· ∈ G)
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑generators, ?_, generators.finite_toSet⟩
   apply le_antisymm
   · rw [AddSubmonoid.closure_le]
     intro x hx
-    simp only [Finset.coe_filter] at hx
+    simp only [generators, Finset.coe_filter] at hx
     exact hx.2
   · intro x hxG
     have hxQ : x ∈ AddSubmonoid.closure (s : Set (Fin r → ℤ)) := hs ▸ hG.1 hxG
@@ -18,7 +19,7 @@ theorem fg_of_isFace {r : ℕ} {Q G : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) 
     induction hxQ using AddSubmonoid.closure_induction with
     | mem y hy =>
       intro hyG
-      exact AddSubmonoid.subset_closure (by simp only [Finset.coe_filter]; exact ⟨hy, hyG⟩)
+      exact AddSubmonoid.subset_closure (by simp only [generators, Finset.coe_filter]; exact ⟨hy, hyG⟩)
     | zero => intro _; exact AddSubmonoid.zero_mem _
     | add y w hy hw ihy ihw =>
       intro hyw

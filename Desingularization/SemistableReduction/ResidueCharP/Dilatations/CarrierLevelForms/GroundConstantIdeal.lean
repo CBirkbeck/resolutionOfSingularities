@@ -56,7 +56,7 @@ theorem exists_pow_mem_ideal_of_forall_pow_mem_span {W : ModelSpace vk K} (hW : 
       rw [hS R hR] at hn
       refine ⟨n, ?_⟩
       unfold span at hn ⊢
-      rwa [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self] at hn)
+      rwa [Submodule.span_eq] at hn)
     refine ⟨n, fun m hm R hR => ?_⟩
     rw [hS R hR]
     exact LocalSubalgebras.mem_span_of_le (LocalSubalgebras.le_of_mem_spec hR) (hn m hm)

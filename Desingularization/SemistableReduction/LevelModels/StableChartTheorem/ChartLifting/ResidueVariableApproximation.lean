@@ -23,7 +23,8 @@ theorem exists_sub_aeval_residueVar_mem_span (O : Type u) [CommRing O] (r c s : 
       obtain ⟨Q, hQ⟩ := h
       obtain ⟨Q', hQ'⟩ := h'
       refine ⟨Q + Q', ?_⟩
-      rw [map_add, map_add, map_add]
+      simp only [RingHom.map_add,
+        map_add (MvPolynomial.aeval (SemistablePolynomialRing.residueVar O r c s π) : MvPolynomial (Fin s) O →ₐ[O] _)]
       have := J.add_mem hQ hQ'
       convert this using 1; ring
     | mul_X P i _ =>

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.ChartChains.HomogeneousComponentMap
 open scoped BigOperators
 open MvPowerSeries

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.GaloisCharts.ValuationDivisionByRamification
 
 set_option linter.style.haveILetI false
@@ -26,16 +27,23 @@ theorem exists_valueGroup_eq_multiples {K : Type u} [Field K] (ν : AddValuation
     intro x hx
     obtain ⟨z, hz⟩ := WithTop.ne_top_iff_exists.1 ((AddValuation.ne_top_iff ν).2 hx)
     exact ⟨z, ⟨x, hx, hz.symm⟩, hz.symm⟩
-  obtain ⟨a, ha⟩ := Int.subgroup_cyclic H
-  rw [← AddSubgroup.zmultiples_eq_closure] at ha
+  obtain ⟨aH, ha⟩ := isAddCyclic_iff_exists_zmultiples_eq_top.mp H.isAddCyclic
+  let a : ℤ := aH
   have hmem : ∀ z, z ∈ H ↔ ∃ n : ℤ, n • a = z := by
-    intro z; rw [ha, AddSubgroup.mem_zmultiples_iff]
+    intro z
+    constructor
+    · intro hz
+      have h : (⟨z, hz⟩ : H) ∈ AddSubgroup.zmultiples aH := by rw [ha]; exact AddSubgroup.mem_top _
+      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp h
+      exact ⟨n, congrArg Subtype.val hn⟩
+    · rintro ⟨n, rfl⟩
+      exact H.zsmul_mem aH.2 n
   obtain ⟨z₁, hz₁H, hz₁⟩ := hval x₁ hx₁
   have hz₁0 : z₁ ≠ 0 := by rintro rfl; exact hν₁ hz₁
   have ha0 : a ≠ 0 := by
-    rintro rfl
+    intro ha0
     obtain ⟨n, hn⟩ := (hmem z₁).1 hz₁H
-    rw [smul_zero] at hn; exact hz₁0 hn.symm
+    rw [ha0, smul_zero] at hn; exact hz₁0 hn.symm
   refine ⟨a.natAbs, Int.natAbs_pos.2 ha0, ?_, ?_⟩
   · obtain ⟨x, hx, hxa⟩ := ((hmem a).2 ⟨1, one_smul _ _⟩)
     rcases le_or_gt 0 a with h | h

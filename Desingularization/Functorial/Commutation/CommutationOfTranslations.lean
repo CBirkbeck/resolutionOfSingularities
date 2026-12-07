@@ -38,7 +38,7 @@ lemma coeff_subst_inl {P Q : Type} [Finite P] (U : MvPowerSeries P k) (d : (P �
     have he : e = 0 := by
       rw [← hd]
       ext y
-      simp [Finsupp.mapDomain_apply Sum.inl_injective]
+      simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
     simp [he]
 
 noncomputable def matrixLinearForm {P Q : Type} [Fintype Q] (U : Q → Q → MvPowerSeries P k) (l : Q) : MvPowerSeries (P ⊕ Q) k :=

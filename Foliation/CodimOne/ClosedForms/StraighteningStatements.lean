@@ -34,7 +34,7 @@ def GeneratorDescends (L : CoeffFieldLogForms K B) (Ψ : MvPowerSeries σ K ≃�
 def TangentModuleSplits (L : CoeffFieldLogForms K B) (Ψ : MvPowerSeries σ K ≃ₐ[K] MvPowerSeries ((B ⊕ Fin c) ⊕ Fin a) K)
     (L1 : CoeffFieldLogForms K (standardBoundary B c)) : Prop :=
   (∃ D : Fin a → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K),
-    (∀ t f, Ψ (D t f) = pderiv K (Sum.inr t) (Ψ f)) ∧ (∀ t, D t ∈ tangentDerivationSet K B L) ∧
+    (∀ t f, Ψ (D t f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) ∧ (∀ t, D t ∈ tangentDerivationSet K B L) ∧
     ∀ Y ∈ tangentDerivationSet K B L, (Y - ∑ t, Y (adjoinedVariable Ψ t) • D t) ∈ tangentDerivationSet K B L ∧
       ∀ t', (Y - ∑ t, Y (adjoinedVariable Ψ t) • D t) (adjoinedVariable Ψ t') = 0) ∧
   {Y | Y ∈ tangentDerivationSet K B L ∧ ∀ t, Y (adjoinedVariable Ψ t) = 0} =
@@ -91,7 +91,7 @@ def StraightenAlongTransverseDerivation : Prop :=
           ∃ e : MvPowerSeries σ K, IsUnit e ∧ taylorProjection K D w (X (b : σ)) = e * X (b : σ)) ∧
         (∃ v : Fin c → MvPowerSeries σ K, ∀ t, Ψ (taylorProjection K D w (v t)) = X (Sum.inl (Sum.inr t))) ∧
         (∀ f, D f = 0 ↔ ∃ g, f = straighteningInclusion Ψ g) ∧
-        (∀ f, Ψ (D f) = pderiv K (Sum.inr 0) (Ψ f)) ∧
+        (∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f)) ∧
 
         GeneratorDescends L Ψ L1 ∧ TangentModuleSplits L Ψ L1 ∧ InvariantPrimesCorrespond L Ψ L1 ∧ FirstIntegralsCorrespond L Ψ L1
 

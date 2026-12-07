@@ -261,7 +261,9 @@ theorem interSubfield_member_eq_localRing_offCentre : KummerQuotientModelIsoOffZ
       ext a
       show integralClosureIncl K A L hKL a ∈ Q ↔ a ∈ p0
       have e1 : integralClosureIncl K A L hKL a = algebraMap (interSubfield K (integralClosureInField K A L)) (integralClosureInField K A L) (ιe a) := rfl
-      rw [e1, ← Ideal.mem_comap, hQP]
+      rw [e1, ← Ideal.mem_comap]
+      change ιe a ∈ Q.under (interSubfield K (integralClosureInField K A L)) ↔ _
+      rw [hQP]
       show ιe.symm (ιe a) ∈ p0 ↔ a ∈ p0
       rw [RingEquiv.symm_apply_apply]
     have hfQ : (⟨_, hf⟩ : integralClosureInField K A L) ∉ Q := by

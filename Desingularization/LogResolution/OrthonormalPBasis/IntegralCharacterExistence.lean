@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.WoundReducedSubstitution
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames Desingularization.LogResolution.AdditivePolynomials.TriangularSubstitution
 
@@ -32,7 +33,7 @@ theorem existsIntegralCharacterVanishingOnStabilizer : ExistsIntegralCharacterVa
     exact mo.coeff_degree_ne_zero_iff.2 hWS0
   · intro R _ _ g hg hst
     obtain ⟨x, rfl⟩ := hg
-    rw [aeval_entries_candidateCharacter, (memUnitriangularStabilizer_iff_reducedSubstitution_eq_zero h hs (unipotentCoordinateTower_isLowerUnitriangular T x)).1 hst s0, coeff_zero]
+    rw [aeval_entries_candidateCharacter, (memUnitriangularStabilizer_iff_reducedSubstitution_eq_zero h hs (unipotentCoordinateTower_isLowerUnitriangular T x)).1 hst s0, MvPolynomial.coeff_zero_apply]
   · intro R _ _ O hO g hg hI
     obtain ⟨x, rfl⟩ := hg
     rw [aeval_entries_candidateCharacter]

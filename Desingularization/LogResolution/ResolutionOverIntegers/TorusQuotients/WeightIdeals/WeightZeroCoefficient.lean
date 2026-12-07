@@ -147,7 +147,7 @@ theorem isIntegral_comapBase_of_isIntegral {T : K''} (hT : Transcendental K' T) 
   let P0 : Polynomial (comapBase (K := K') C) :=
     ∑ j ∈ Finset.range (P.natDegree + 1), Polynomial.monomial j (f0 (P.coeff j))
   have hc : ∀ n, P0.coeff n = f0 (P.coeff n) := fun n => by
-    simp only [P0, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [P0, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     split_ifs with hn
     · rfl

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.WeierstrassDivision.SubstSeriesProperties
 universe u
 
@@ -21,7 +22,7 @@ lemma monomialValue_add {ι : Type*} [Fintype ι] (y : ι → Ω) (n n' : ι →
 lemma norm_monomialValue_le_pow_degree {ι : Type*} [Fintype ι] (y : ι → Ω) {ρ : ℝ} (_hρ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
     (n : ι →₀ ℕ) : ‖monomialValue y n‖ ≤ ρ ^ Finsupp.degree n := by
   rw [monomialValue, norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun i _ => by positivity)
+  exact Finset.prod_le_prod₀ (fun i _ => by positivity)
     (fun i _ => by rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hy i) _)
 
 lemma exists_norm_le_lt_one {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1) :
@@ -707,7 +708,7 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
       rw [if_pos]
       rw [hS, Finset.mem_filter, mem_degreeLE]
       exact ⟨le_of_eq hm₀d, hm₀d⟩
-    rw [h0, MvPolynomial.coeff_zero] at h1
+    rw [h0, MvPolynomial.coeff_zero_apply] at h1
     exact hm₀ h1.symm
   have hQ : P * MvPolynomial.X (Fin.last a) ≠ 0 := mul_ne_zero hP (MvPolynomial.X_ne_zero _)
   obtain ⟨v, hv⟩ : ∃ v : Fin (a + 1) → K, MvPolynomial.eval v (P * MvPolynomial.X (Fin.last a)) ≠ 0 := by

@@ -150,7 +150,7 @@ lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (a b : ι → E) (ha : 
     · rw [norm_mul]
       refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans (hab k)
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hb i
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hb i
 
 lemma isGaussVariables_of_norm_sub_le (K' : Subfield E) {m : ℕ} (w w' : Fin m → E) (hG : IsGaussVariables K' w)
     (hw' : ∀ i, ‖w' i‖ ≤ 1) {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hd : ∀ i, ‖w i - w' i‖ ≤ θ) :
@@ -285,7 +285,7 @@ lemma norm_basisVarMonomial_le_one (hO : Desingularization.NonarchimedeanAnalysi
   unfold basisVarMonomial; rw [norm_mul]
   refine mul_le_one₀ (norm_basisMonomial_le_one u hO α.1) (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun k _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun k _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw k)
 
 lemma eq_zero_of_sum_basisVarMonomial_mul_pow_eq_zero (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (hG : IsGaussVariables K' w)
@@ -325,7 +325,7 @@ variable (Fs : Subfield E) {j m : ℕ} (u : Fin j → E) (y : Fin m → E)
 
 noncomputable def pBasisMonomial (γ : (Fin j → Fin p) × (Fin m → Fin p)) : E := evalMonomial u γ.1 * evalMonomial y γ.2
 
-abbrev monomialSpan : Submodule (pthPowers p Fs) E := Submodule.span (pthPowers p Fs) (Set.range (pBasisMonomial (p := p) u y))
+noncomputable abbrev monomialSpan : Submodule (pthPowers p Fs) E := Submodule.span (pthPowers p Fs) (Set.range (pBasisMonomial (p := p) u y))
 
 variable {Fs u y}
 
@@ -393,7 +393,7 @@ lemma pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a 
   | zero => rw [pow_zero]; exact one_mem_monomialSpan hu hy
   | succ n ih => rw [pow_succ]; exact mul_mem_monomialSpan hu hy ih ha
 
-def monomialSpanSubfield (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : Subfield E where
+noncomputable def monomialSpanSubfield (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : Subfield E where
   carrier := (monomialSpan (p := p) Fs u y : Set E)
   mul_mem' := fun ha hb => mul_mem_monomialSpan hu hy ha hb
   one_mem' := one_mem_monomialSpan hu hy

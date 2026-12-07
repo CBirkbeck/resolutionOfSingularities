@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.AdaptedBases
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.AdditiveCurves.CoefficientBounds

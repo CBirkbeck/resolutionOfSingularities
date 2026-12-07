@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.UnitPowerSeries
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TransverseCuts.TorusPresentationPBasis
 open scoped BigOperators
@@ -21,7 +22,7 @@ theorem of_isTorusPresentation_of_isLocalSubalgebra {k : Type u} [Field k] [Desi
       · rw [MvPolynomial.coeff_one]; split_ifs
         · exact S.one_mem
         · exact S.zero_mem
-      · rw [MvPolynomial.coeff_zero]; exact S.zero_mem
+      · rw [MvPolynomial.coeff_zero_apply]; exact S.zero_mem
       · simp only [pow_zero, map_one, MvPolynomial.coe_one, MvPolynomial.coe_zero, one_mul, sub_zero]
     | succ n =>
       obtain ⟨M, hM⟩ := exists_unitSeries_mul_mem h hS hf

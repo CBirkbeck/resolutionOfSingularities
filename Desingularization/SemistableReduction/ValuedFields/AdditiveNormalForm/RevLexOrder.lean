@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.WoundGroupStructures
 open MvPolynomial Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.DimensionThree
 
@@ -184,8 +185,8 @@ def polynomialOrder (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     rw [coeff_one]; split_ifs
     · exact O.one_mem
     · exact O.zero_mem
-  add_mem' hf hq β := by rw [coeff_add]; exact O.add_mem (hf β) (hq β)
-  zero_mem' β := by rw [coeff_zero]; exact O.zero_mem
+  add_mem' hf hq β := by rw [MvPolynomial.coeff_add_apply]; exact O.add_mem (hf β) (hq β)
+  zero_mem' β := by rw [MvPolynomial.coeff_zero_apply]; exact O.zero_mem
   neg_mem' hf β := by rw [coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_polynomialSubring {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ polynomialOrder O ↔ ∀ β, f.coeff β ∈ O :=

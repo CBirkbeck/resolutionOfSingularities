@@ -11,7 +11,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     Function.Bijective (g.residueFieldMap x).hom := by
   let _ := (g.residueFieldMap x).hom.toAlgebra
   have hui : UniversallyInjective g := inferInstance
-  have hpi := ((tfae_universallyInjective g).out 0 2).mp hui
+  have hpi := ((tfae_universallyInjective g).out 1 3).mp hui
   have : IsPurelyInseparable (Y.residueField (g x)) (X.residueField x) := hpi.2 x
   exact IsPurelyInseparable.bijective_algebraMap_of_isSeparable _ _
 

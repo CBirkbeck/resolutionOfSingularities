@@ -113,7 +113,10 @@ theorem normalizedBlowup_restrict_eq_normalizedBlowup_pullback (hb : Desingulari
   have pp : ∀ S, IsLocalSubalgebra S → (∃ R' ∈ C, Dominates S R') → pullback C (pullback V mz) S = pullback V mz S :=
     fun S hS h => hI.pull_pull hV hC hCV hS h
   have ha : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver {R' ∈ normalizedBlowup V mz | ∃ R ∈ C, Dominates R' R} (normalizedBlowup C (pullback V mz)) := by
-    apply (hN2.over_iff hC hq (fun R hR => isChartPoint_of_mem hVa hZv hR.1) (fun R hR => hR.2)).1
+    apply (hN2.over_iff hC hq
+      (fun R (hR : R ∈ {R' ∈ normalizedBlowup V mz | ∃ R ∈ C, Dominates R' R}) =>
+        isChartPoint_of_mem hVa hZv hR.1)
+      (fun R (hR : R ∈ {R' ∈ normalizedBlowup V mz | ∃ R ∈ C, Dominates R' R}) => hR.2)).1
     intro R hR
     obtain ⟨g, hg⟩ := hZp R hR.1
     exact ⟨g, by rw [pp R (isLocalSubalgebra_of_mem hb hVa hZv hR.1) hR.2]; exact hg⟩

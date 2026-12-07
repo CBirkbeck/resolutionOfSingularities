@@ -13,6 +13,7 @@ theorem ringKrullDim_eq_of_isIntegral {A B : Type*} [CommRing A] [CommRing B] [A
   · refine iSup_le fun l ↦ ?_
     obtain ⟨P, -, hP, hPl⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (S := B)
       l.head.asIdeal (⊥ : Ideal B) (by
+        change Ideal.comap (algebraMap A B) ⊥ ≤ l.head.asIdeal
         rw [← RingHom.ker_eq_comap_bot, (RingHom.injective_iff_ker_eq_bot _).mp h]; exact bot_le)
     have : P.LiesOver l.head.asIdeal := ⟨hPl.symm⟩
     obtain ⟨L, hL, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P

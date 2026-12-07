@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.MonomialUnits
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.WordsRestrictAlongResidue
@@ -128,7 +130,7 @@ theorem mapRenameCoeffs_prod (e : σ ↪ σ') {ι : Type*} (s : Finset ι) (F : 
 
 theorem mapRenameCoeffs_sum (e : σ ↪ σ') {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ K) (hF : ∀ i ∈ s, HasCoeffsIn (ξ : Set K) (F i)) :
     mapRenameCoeffs ξ ρ e (∑ i ∈ s, F i) = ∑ i ∈ s, mapRenameCoeffs ξ ρ e (F i) := by
-  unfold mapRenameCoeffs; rw [liftToSubalgebra_sum ξ s F hF, map_sum, map_sum]
+  unfold mapRenameCoeffs; rw [liftToSubalgebra_sum ξ s F hF, RingHom.map_finsetSum, map_sum (MvPowerSeries.rename (R := K') e)]
 
 theorem mapRenameCoeffs_sum_mul_prod_pow {r : ℕ} (e : σ ↪ σ') (q : MvPolynomial (Fin r) K) (D : ℕ) (F G : Fin r → MvPowerSeries σ K)
     (hq : ∀ α, q.coeff α ∈ ξ) (hF : ∀ i, HasCoeffsIn (ξ : Set K) (F i)) (hG : ∀ i, HasCoeffsIn (ξ : Set K) (G i)) :

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.SemistableModelProperties
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierDiscs.IntegralReduction
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.InfiniteResidueField
@@ -198,7 +199,7 @@ lemma gaussNorm_eq_of_reduction_ne_zero (K' : Subfield P) (hK' : ∀ r : ℝ, 0 
   have hG0 : G0 ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I0) hred
-    rw [h0, map_zero, MvPolynomial.coeff_zero, MvPolynomial.coeff_map] at this
+    rw [h0, map_zero, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_map] at this
     have h1 : ‖((G'.coeff I0 : valuationSubring P) : P)‖ = 1 := by
       have := congrArg (MvPolynomial.coeff I0) hmap
       rw [MvPolynomial.coeff_map] at this

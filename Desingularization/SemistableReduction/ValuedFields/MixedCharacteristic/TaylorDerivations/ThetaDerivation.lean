@@ -17,12 +17,12 @@ variable {k L : Type*} [Field k] [Field L] [Algebra k L] [CharZero L] {v : Valua
 
 theorem AdmissibleAlgebraData.theta_derivative (G : AdmissibleAlgebraData v t E d) (θ : L →ₐ[k] MvPowerSeries (Fin n) L)
     (hθ : ∀ i, θ (t i) = C (t i) * (1 + X i)) (i : Fin n) (h : L) :
-    θ (d i h) = (1 + X i) * pderiv L i (θ h) := by
+    θ (d i h) = (1 + X i) * MvPowerSeries.pderiv (R := L) i (θ h) := by
   let Δ : L →ₗ[k] MvPowerSeries (Fin n) L :=
     θ.toLinearMap ∘ₗ (d i).toLinearMap -
       (LinearMap.mulLeft k (1 + X i : MvPowerSeries (Fin n) L)) ∘ₗ
-        ((pderiv L i).toLinearMap.restrictScalars k) ∘ₗ θ.toLinearMap
-  have hΔ : ∀ x, Δ x = θ (d i x) - (1 + X i) * pderiv L i (θ x) := fun _ => rfl
+        ((MvPowerSeries.pderiv (R := L) i).toLinearMap.restrictScalars k) ∘ₗ θ.toLinearMap
+  have hΔ : ∀ x, Δ x = θ (d i x) - (1 + X i) * MvPowerSeries.pderiv (R := L) i (θ x) := fun _ => rfl
   have := thetaDerivation_eq_zero t G.alg θ Δ (fun a b => by
     simp only [hΔ, Derivation.leibniz, map_add, map_mul, smul_eq_mul]; ring) (fun j => by
     rw [hΔ, G.dual, hθ, Derivation.leibniz, pderiv_C, map_add, pderiv_one, smul_zero, add_zero,

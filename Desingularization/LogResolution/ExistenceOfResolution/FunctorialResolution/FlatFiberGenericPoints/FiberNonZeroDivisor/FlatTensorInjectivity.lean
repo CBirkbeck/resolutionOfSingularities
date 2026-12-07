@@ -102,7 +102,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialRes
     (x : A' ⊗[A] M) (hx : t • x = 0) : x = 0 := by
   have hloc : IsLocalizedModule p.primeCompl (LinearMap.id : M →ₗ[A] M) :=
     { map_units := fun s => (Module.End.isUnit_iff _).mpr (by
-        convert hS s.1 s.2 using 1; funext m; simp [Module.algebraMap_end_apply])
+        exact hS s.1 s.2)
       surj := fun y => ⟨⟨y, 1⟩, by simp⟩
       exists_of_eq := fun {x₁ x₂} h => ⟨1, by simpa using h⟩ }
   let eM : LocalizedModule p.primeCompl M ≃ₗ[A] M := IsLocalizedModule.iso p.primeCompl LinearMap.id

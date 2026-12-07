@@ -46,6 +46,7 @@ theorem residueMonomial_eq_zero_iff {q : Fin r → ℤ} (hq : q ∈ Q) : residue
   rw [residueMonomial_eq_residue hq, IsLocalRing.residue_eq_zero_iff,
     IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime 𝔭) 𝔭]
 
+set_option maxHeartbeats 600000 in
 theorem exists_ringHom_dualNumber_of_derivation (δ : (Fin r → ℤ) → IsLocalRing.ResidueField (Localization.AtPrime 𝔭))
     (hδ : ∀ a ∈ Q, ∀ b ∈ Q, δ (a + b) = residueMonomial Λ Q c 𝔭 a * δ b + residueMonomial Λ Q c 𝔭 b * δ a) :
     ∃ Φ : Localization.AtPrime 𝔭 →+* DualNumber (IsLocalRing.ResidueField (Localization.AtPrime 𝔭)),
@@ -82,12 +83,12 @@ theorem exists_ringHom_dualNumber_of_derivation (δ : (Fin r → ℤ) → IsLoca
   let ψ : AddMonoidAlgebra Λ Q →+* DualNumber (IsLocalRing.ResidueField (Localization.AtPrime 𝔭)) := AddMonoidAlgebra.liftNCRingHom f g (fun _ _ => Commute.all _ _)
   have hψq : ∀ q : Q, ψ (AddMonoidAlgebra.single q 1) = g (Multiplicative.ofAdd q) := by
     intro q
-    show AddMonoidAlgebra.liftNC (f : Λ →+ DualNumber (IsLocalRing.ResidueField (Localization.AtPrime 𝔭))) g (AddMonoidAlgebra.single q 1) = _
+    show AddMonoidAlgebra.liftNC f.toAddMonoidHom g (AddMonoidAlgebra.single q 1) = _
     rw [AddMonoidAlgebra.liftNC_single]
     simp
   have hψ0 : ∀ b : Λ, ψ (AddMonoidAlgebra.single 0 b) = f b := by
     intro b
-    show AddMonoidAlgebra.liftNC (f : Λ →+ DualNumber (IsLocalRing.ResidueField (Localization.AtPrime 𝔭))) g (AddMonoidAlgebra.single 0 b) = _
+    show AddMonoidAlgebra.liftNC f.toAddMonoidHom g (AddMonoidAlgebra.single 0 b) = _
     rw [AddMonoidAlgebra.liftNC_single]
     simp
   let Φ : ToricPolynomialRing Λ Q c →+* DualNumber (IsLocalRing.ResidueField (Localization.AtPrime 𝔭)) :=

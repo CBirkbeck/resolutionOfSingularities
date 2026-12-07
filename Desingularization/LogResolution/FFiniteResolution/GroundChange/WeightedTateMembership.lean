@@ -36,7 +36,7 @@ lemma norm_finsuppProd_pow_le (h1 : ‖(1:H)‖ ≤ 1) (a : σ → H) (I : σ �
     ‖I.prod fun m e => a m ^ e‖ ≤ I.prod fun m e => ‖a m‖ ^ e := by
   unfold Finsupp.prod
   exact (norm_prod_le_of_norm_one_le h1 _ _).trans
-    (Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => norm_pow_le_of_norm_one_le h1 _ _)
+    (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => norm_pow_le_of_norm_one_le h1 _ _)
 
 lemma finsuppProd_pow_add (a : σ → H) (I J : σ →₀ ℕ) :
     ((I + J).prod fun m e => a m ^ e) = (I.prod fun m e => a m ^ e) * (J.prod fun m e => a m ^ e) :=
@@ -146,7 +146,7 @@ lemma norm_finsuppProd_pow_le_radiusEpsWeight {H : Type u} [NormedCommRing H] [I
   refine (norm_finsuppProd_pow_le h1 z I).trans ?_
   rw [← finsuppProd_sumElim_pow_eq_radiusEpsWeight]
   unfold Finsupp.prod
-  refine Finset.prod_le_prod (fun _ _ => by positivity) fun i _ => pow_le_pow_left₀ (norm_nonneg _) ?_ _
+  refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i _ => pow_le_pow_left₀ (norm_nonneg _) ?_ _
   cases i with
   | inl l => exact hX l
   | inr r => exact hY r
@@ -208,7 +208,7 @@ lemma MemWeightedTate.mul {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : Mv
   have hI' : δ ≤ ‖coeff I (f * g)‖ * radiusEpsWeight R ε I := hI
   rw [MvPowerSeries.coeff_mul] at hI'
   have hne : (Finset.HasAntidiagonal.antidiagonal I).Nonempty := ⟨(0, I), by simp⟩
-  obtain ⟨x, hx, hle⟩ := IsUltrametricDist.exists_norm_finset_sum_le_of_nonempty hne
+  obtain ⟨x, hx, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun x => coeff x.1 f * coeff x.2 g)
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   have hW : radiusEpsWeight R ε I = radiusEpsWeight R ε x.1 * radiusEpsWeight R ε x.2 := by rw [← hx, radiusEpsWeight_add]
@@ -283,7 +283,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
   Finsupp.comapDomain Sum.inl I Sum.inl_injective.injOn
 
 lemma inlMultiIndex_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlMultiIndex (M1 := M1) J (Sum.inl l) = J l :=
-  Finsupp.mapDomain_apply Sum.inl_injective _ _
+  Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlMultiIndex_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlMultiIndex (M1 := M1) J (Sum.inr r) = 0 :=
   Finsupp.mapDomain_notin_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl
@@ -473,7 +473,7 @@ lemma summable_evalTerm_map_of_isRestricted {σ : Type} (T : E →+* H) (h1 : �
   refine (mul_le_mul_of_nonneg_right (hT _) (norm_nonneg _)).trans ?_
   refine mul_le_of_le_one_right (norm_nonneg _) ((norm_finsuppProd_pow_le h1 x I).trans ?_)
   unfold Finsupp.prod
-  exact Finset.prod_le_one (fun _ _ => by positivity) fun i _ => pow_le_one₀ (norm_nonneg _) (hx i)
+  exact Finset.prod_le_one₀ (fun _ _ => by positivity) fun i _ => pow_le_one₀ (norm_nonneg _) (hx i)
 
 end
 

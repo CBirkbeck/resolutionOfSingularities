@@ -82,7 +82,7 @@ lemma sub_decomposition (g : MvPowerSeries (Fin j) P) :
   ring
 
 lemma pderiv_decomposition (l : Fin j) (g : MvPowerSeries (Fin j) P) :
-    pderiv P l g = ∑ m, (pderiv P l (X m) * henselPoint m g + X m * pderiv P l (henselPoint m g)) := by
+    MvPowerSeries.pderiv (R := P) l g = ∑ m, (MvPowerSeries.pderiv (R := P) l (X m) * henselPoint m g + X m * MvPowerSeries.pderiv (R := P) l (henselPoint m g)) := by
   conv_lhs => rw [exists_decomposition g]
   simp only [map_add, map_sum, Derivation.leibniz, pderiv_C, zero_add, smul_eq_mul]
   refine Finset.sum_congr rfl fun m _ => ?_
@@ -95,10 +95,10 @@ variable (F : ℕ → Ideal (MvPowerSeries τ R))
 include hF1 hF0 hsep hφ1
 
 lemma descent_orderY (n : ℕ) (hn : 1 ≤ n) (hΔ : ∀ l, φ (X l) - ψ (X l) ∈ orderInY n) (g : MvPowerSeries (Fin j) P) :
-    φ g - ψ g - ∑ l, ψ (pderiv P l g) * (φ (X l) - ψ (X l)) ∈ orderInY (n + 1) := by
+    φ g - ψ g - ∑ l, ψ (MvPowerSeries.pderiv (R := P) l g) * (φ (X l) - ψ (X l)) ∈ orderInY (n + 1) := by
   classical
   set Δ := fun l => φ (X l) - ψ (X l) with hΔdef
-  set S := fun h : MvPowerSeries (Fin j) P => ∑ l, ψ (pderiv P l h) * Δ l with hS
+  set S := fun h : MvPowerSeries (Fin j) P => ∑ l, ψ (MvPowerSeries.pderiv (R := P) l h) * Δ l with hS
   have hSn : ∀ h, S h ∈ orderInY n := fun h =>
     Ideal.sum_mem _ fun l _ => Ideal.mul_mem_left _ _ (hΔ l)
   have key : ∀ h, φ h - ψ h - S h = ∑ m, (φ (X m) * (φ (henselPoint m h) - ψ (henselPoint m h) - S (henselPoint m h)) +
@@ -107,8 +107,8 @@ lemma descent_orderY (n : ℕ) (hn : 1 ≤ n) (hΔ : ∀ l, φ (X l) - ψ (X l) 
     have h1 := sub_decomposition φ ψ h
     have h2 : S h = ∑ m, (ψ (henselPoint m h) * Δ m + ψ (X m) * S (henselPoint m h)) := by
       simp only [hS]
-      rw [show ∑ l, ψ (pderiv P l h) * Δ l = ∑ l, ∑ m, (ψ (pderiv P l (X m)) * ψ (henselPoint m h) +
-          ψ (X m) * ψ (pderiv P l (henselPoint m h))) * Δ l from Finset.sum_congr rfl fun l _ => by
+      rw [show ∑ l, ψ (MvPowerSeries.pderiv (R := P) l h) * Δ l = ∑ l, ∑ m, (ψ (MvPowerSeries.pderiv (R := P) l (X m)) * ψ (henselPoint m h) +
+          ψ (X m) * ψ (MvPowerSeries.pderiv (R := P) l (henselPoint m h))) * Δ l from Finset.sum_congr rfl fun l _ => by
             rw [pderiv_decomposition _ h, map_sum, Finset.sum_mul]; simp only [map_add, map_mul]]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun m _ => ?_

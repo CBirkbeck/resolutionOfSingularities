@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SeriesExpansion
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -29,7 +30,7 @@ noncomputable def supportSet (a : (Fin j → Fin p) → ExtensionField j P) : Ex
 
 lemma norm_monomial_le (I : Fin j → Fin p) : ‖∏ m, (unitMap m : ExtensionField j P) ^ (I m : ℕ)‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (norm_unit_le m)
 
@@ -42,7 +43,7 @@ lemma psi_series (x : (Fin j → Fin p) → bounded (Fin j) P) :
     simp only [functionFamily, mulX]
     push_cast
     rfl
-  rw [this, supportSet, map_sum]
+  rw [this, supportSet, RingHom.map_finsetSum]
   simp only [map_mul, map_pow, map_prod]
   rfl
 

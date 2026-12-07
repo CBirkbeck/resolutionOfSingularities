@@ -26,7 +26,8 @@ include hK'P hKc hy hfc
 lemma minpoly_map_closureExtensionEquiv_trans (g τ : P ≃+* P) (hg : IsIsometricFixing P K' g) (hτ : IsIsometricFixing P K' τ) :
     ((minpoly Pc y).map (closureExtensionEquiv hG Pc hPc g hg).toRingHom).map (closureExtensionEquiv hG Pc hPc τ hτ).toRingHom =
       (minpoly Pc y).map (closureExtensionEquiv hG Pc hPc (g.trans τ) (isIsometricFixing_trans hg hτ)).toRingHom := by
-  ext i : 1
+  apply Polynomial.ext
+  intro i
   rw [coeff_map, coeff_map_closureExtensionEquiv_minpoly hG hPc y fc hfc, coeff_map_closureExtensionEquiv_minpoly hG hPc y fc hfc]
   apply Subtype.ext
   show ((closureExtension hG Pc hPc τ ⟨_, evalTsum_map_subtype_mem hG Pc hPc _ (isRestricted_map_of_isometric g hg.1 (fc i) (hfc i).1)⟩ :
@@ -85,7 +86,8 @@ lemma minpoly_mem_minpolyOrbit : minpoly Pc y ∈ minpolyOrbit hG hPc hle y (K' 
   have h := minpoly_map_mem_minpolyOrbit hG hK'P hKc hPc hle y hy (RingEquiv.refl P) (isIsometricFixing_refl P K')
   have e : (minpoly Pc y).map (closureExtensionEquiv hG Pc hPc (RingEquiv.refl P) (isIsometricFixing_refl P K')).toRingHom =
       minpoly Pc y := by
-    ext i : 1
+    apply Polynomial.ext
+    intro i
     rw [coeff_map_closureExtensionEquiv_minpoly hG hPc y fc hfc]
     apply Subtype.ext
     show Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype (MvPowerSeries.map

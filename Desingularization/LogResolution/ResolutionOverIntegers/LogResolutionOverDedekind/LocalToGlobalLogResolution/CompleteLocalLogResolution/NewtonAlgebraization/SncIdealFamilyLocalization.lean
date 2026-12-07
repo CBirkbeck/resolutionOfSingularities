@@ -67,7 +67,7 @@ theorem exists_isRegularParameterSystem_append_localization {O O' : Type u} [Com
     refine le_trans ?_ hle
     rw [hr]
     gcongr
-    exact WithBot.coe_le_coe.2 (hJh ▸ hht)
+    exact hJh ▸ hht
   rw [hdimO'] at h4 ⊢
   have h5 : K.card + r ≤ (maximalIdeal O').spanFinrank := by exact_mod_cast h4
   exact_mod_cast (by omega : K.card + r = (maximalIdeal O').spanFinrank)

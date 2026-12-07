@@ -129,7 +129,7 @@ lemma hasGoodReduction_prod {r : ℕ} {X : Fin r → H} (hX : ∀ l, IsAdmissibl
     rw [Finset.prod_insert ha]
     refine hasGoodReduction_mul hδ hb hbb (hasGoodReduction_pow hδ hb hbb (hX a) (hX1 a) h1 _) ih ?_
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) (hX1 i)
 

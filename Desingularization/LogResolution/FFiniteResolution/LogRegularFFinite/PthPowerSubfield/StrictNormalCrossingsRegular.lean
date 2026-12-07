@@ -193,7 +193,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
   have hE : ((∏ i ∈ Finset.univ.image (Fin.castAdd C.c), z i : R) : K) =
       ((∏ i, C.e i ^ (fun _ => (1 : ℤ)) i : Kˣ) : K) := by
     rw [Finset.prod_image (fun x _ y _ hxy => Fin.castAdd_injective _ _ hxy)]
-    rw [SubmonoidClass.coe_finset_prod, Units.coe_prod]
+    rw [SubmonoidClass.coe_finsetProd, Units.coe_prod]
     refine Finset.prod_congr rfl fun i _ => ?_
     simp [z, Fin.append_left]
   rw [hrad, hE]

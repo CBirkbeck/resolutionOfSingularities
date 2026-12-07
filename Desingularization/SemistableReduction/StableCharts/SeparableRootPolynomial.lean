@@ -61,7 +61,7 @@ theorem exists_polynomial_root_derivative_ne_zero (A : FormalFlow L) (f : L) :
   have hcoefL : ∀ n, GLp.coeff n = MvPolynomial.aeval A.tt (p n) := by
     intro n
     rw [hGLp, finsetSum_coeff]
-    simp only [coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     split_ifs with hn
     · rfl

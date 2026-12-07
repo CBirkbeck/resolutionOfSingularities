@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ExistenceOfResolution.Denominators.NormalizedBlowupDenominators.GradedFractionOfBase
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.DeformationPointRegularity.Defs
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LevelZeroValuation.LevelZeroChart.LevelZeroCharts
@@ -109,7 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [← hσe, RingEquiv.symm_apply_apply]
     rfl
   have hginj : Function.Injective g := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro a ha
     obtain ⟨s, rfl⟩ := hσs a
     rw [hgσ] at ha

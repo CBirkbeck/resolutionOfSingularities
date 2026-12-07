@@ -14,7 +14,7 @@ section Defs
 variable {k Ω : Type u} [Field k] [NormedField Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {F : MonomialFrame K} {T : BlockTower Ω}
 
-def centreConjugates (c : TowerChart F T) : Set Ω := ⋃ p : T.Index, (↑(conjugates (fieldOfCoordsBelow F T p.1) (c.center p)) : Set Ω)
+noncomputable def centreConjugates (c : TowerChart F T) : Set Ω := ⋃ p : T.Index, (↑(conjugates (fieldOfCoordsBelow F T p.1) (c.center p)) : Set Ω)
 
 noncomputable def chartGaloisField (c : TowerChart F T) : IntermediateField K Ω :=
   IntermediateField.adjoin K (Set.range c.monomial ∪ {ζ | ζ ^ coordLatticeIndex c = 1} ∪ centreConjugates c)
@@ -161,6 +161,8 @@ theorem finiteDimensional_isGalois_chartGaloisField (hstd : IsStandardFramedSetu
     FiniteDimensional K (chartGaloisField c) ∧ IsGalois K (chartGaloisField c) ∧
       (chartGaloisField c).restrictScalars k ≤ IntermediateField.adjoin k (c.stageRing T.numBlocks : Set Ω) := by
   classical
+  letI : Algebra K Ω := K.toAlgebra
+  letI : Module.IsTorsionFree K Ω := DivisionSemiring.to_moduleIsTorsionFree
   have hF := hstd.2
   have hCZ := hstd.1.1
   have : IsAlgClosed Ω := hstd.1.2.2.isAlgClosed

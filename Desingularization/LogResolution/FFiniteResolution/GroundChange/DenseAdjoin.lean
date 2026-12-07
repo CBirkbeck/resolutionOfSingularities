@@ -1111,7 +1111,7 @@ noncomputable def polyOfCoeffs (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc 
 
 theorem polyOfCoeffs_coeff (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (i : Fin m) :
     ((polyOfCoeffs C c hc).coeff i : N) = c i := by
-  simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+  simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hj; rw [if_neg (fun h => hj (Fin.ext h))]
@@ -1195,7 +1195,8 @@ theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussH
     [FiniteDimensional C F] (hF : ∀ x ∈ F, x ∈ K1) : Module.finrank C F ≤ Module.finrank E K1 := by
   by_contra hlt
   push_neg at hlt
-  set b := Module.finBasis C F
+  letI : Module.Free C F := Module.Free.of_divisionRing C F
+  let b := Module.finBasis C F
   obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (Module.finrank C F) hlt (fun i => ((b i : F) : N)) (fun i => hF _ (b i).2)
   have hb1 : ∀ i, ‖((b i : F) : N)‖ ≤ 1 := fun i => by
     by_cases h0 : ((b i : F) : N) = 0

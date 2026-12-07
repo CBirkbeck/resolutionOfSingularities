@@ -60,7 +60,7 @@ theorem norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (x y : ι → Ω)
       exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hx j (Finset.mem_insert_self _ _))) ih'
     · rw [norm_mul, norm_prod]
       refine lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) ?_) (h j (Finset.mem_insert_self _ _))
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i hi => hy i (Finset.mem_insert_of_mem hi)
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i hi => hy i (Finset.mem_insert_of_mem hi)
 
 theorem norm_evalAlongAlgHom_sub_aeval_lt_one {B : Subalgebra k Ω} {a a' : Fin N → Ω} (ha1 : ∀ i, ‖a i‖ = 1)
     (haa : ∀ i, ‖a' i - a i‖ < 1)

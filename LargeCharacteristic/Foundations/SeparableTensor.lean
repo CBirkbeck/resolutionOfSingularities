@@ -81,7 +81,7 @@ private theorem separableTensor_isRestricted_mapDomain (hp : 0 < p) {ι' : Type*
   intro i
   by_cases hi : i ∈ Set.range f
   · obtain ⟨j, rfl⟩ := hi
-    rw [Finsupp.mapDomain_apply hf]
+    rw [Finsupp.mapDomain_apply_of_injective hf]
     exact hμ j
   · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
     exact hp
@@ -237,7 +237,7 @@ private theorem separableTensor_exists_family [Fact p.Prime] [CharP k p] [CharP 
     Set.disjoint_sdiff_right
   let E : B ⊕ ↥(S \ algebraMap k K '' B) ≃ S :=
     ((Equiv.sumCongr e₀ (Equiv.refl _)).trans (Equiv.Set.union hdisj).symm).trans
-      (Equiv.setCongr (Set.union_sdiff_cancel hsS))
+      (Set.equivOfEq (Set.union_sdiff_cancel hsS))
   have hE : (Subtype.val : S → K) ∘ E =
       Sum.elim (fun i : B => algebraMap k K i) (Subtype.val : ↥(S \ algebraMap k K '' B) → K) := by
     funext i

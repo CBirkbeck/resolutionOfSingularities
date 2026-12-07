@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.TowerApproximationNnnorm
 open MvPolynomial
 open scoped NNReal
@@ -20,7 +21,7 @@ theorem coeff_coeff_mem_of_mem_support {R : Subring K} {M M' : ℕ} (p : MvPolyn
     · rw [MvPolynomial.notMem_support_iff.1 ha]
       exact R.zero_mem
   · rw [MvPolynomial.notMem_support_iff.1 hd]
-    simp only [MvPolynomial.coeff_zero]
+    simp only [MvPolynomial.coeff_zero_apply]
     exact R.zero_mem
 
 theorem isCloseInChart_self (i : 𝒜.ι) (tt : Finset (𝒜.R i)) (θ' : ℝ≥0) (Q : 𝒜.R i →+* F) : IsCloseInChart 𝒜 i tt θ' Q Q :=

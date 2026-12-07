@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ValuationSubalgebraOfPoint
 namespace Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.GaussPoint
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Polynomial

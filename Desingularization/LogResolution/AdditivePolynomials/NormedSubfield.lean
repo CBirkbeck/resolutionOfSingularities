@@ -24,7 +24,8 @@ noncomputable abbrev normedAlgebraSubfield (E : Subfield P) : NormedAlgebra E P 
 open Cardinal in
 lemma card_lt_normResidueField_of_finiteDimensional (E : Subfield P) (hE : #E < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P)) (h0 : ℵ₀ < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P))
     (L : IntermediateField E P) [FiniteDimensional E L] : #L < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
-  set b := Module.finBasis E L
+  letI : Module.Free E L := Module.Free.of_divisionRing E L
+  let b := Module.finBasis E L
   have hinj : Function.Injective fun x : L => List.ofFn (b.equivFun x) := by
     intro x y hxy
     exact b.equivFun.injective (List.ofFn_injective hxy)

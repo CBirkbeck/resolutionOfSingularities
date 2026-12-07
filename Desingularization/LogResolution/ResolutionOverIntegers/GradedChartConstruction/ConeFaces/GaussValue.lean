@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.Denominators.ToricNormality.GaussValue
@@ -47,7 +48,7 @@ theorem gaussValue_one : gaussValue w u (1 : MvPolynomial (Fin l) K) = 0 := by
 theorem min_gaussValue_le_add (p q : MvPolynomial (Fin l) K) : min (gaussValue w u p) (gaussValue w u q) ≤ gaussValue w u (p + q) := by
   rw [le_gaussValue_iff]
   intro m
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   calc min (gaussValue w u p) (gaussValue w u q)
       ≤ min (w (p.coeff m) + ((monomialWeight u m : ℤ) : WithTop ℤ)) (w (q.coeff m) + ((monomialWeight u m : ℤ) : WithTop ℤ)) :=
         min_le_min (gaussValue_le_coeff w u p m) (gaussValue_le_coeff w u q m)

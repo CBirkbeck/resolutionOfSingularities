@@ -140,7 +140,7 @@ theorem inertiaSet_fixes_kummerExtension (hS : S.IsStandard) (h1 : CoefficientFi
     show (σ ^ orderOf σK) s = s
     exact hσn s s.2
   let Γ := Subgroup.zpowers τ
-  haveI : Finite Γ := hτfin.finite_zpowers.to_subtype
+  haveI : Finite Γ := hτfin.finite_zpowers
   have hpick : ∀ g : Γ, ∃ j : ℤ, (g : RingAut (S.chartInterKummer c M)) = ρ (⟨σ, hσH⟩ ^ j) := fun g => by
     obtain ⟨j, hj⟩ := Subgroup.mem_zpowers_iff.1 g.2
     exact ⟨j, by rw [← hj, map_zpow]⟩

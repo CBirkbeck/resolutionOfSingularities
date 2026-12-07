@@ -42,14 +42,20 @@ theorem existsCohenRing : ExistsCohenRing.{u} := by
     have halg := (hs.isAlgebraic).isAlgebraic α
     obtain ⟨q, hq0, hqα⟩ := halg
     let incl : Algebra.adjoin (ZMod p) (Set.range ((↑) : s → κ)) →+* m.residueSubfield :=
-      (Algebra.adjoin (ZMod p) (Set.range ((↑) : s → κ))).val.toRingHom.codRestrict m.residueSubfield
-        (fun z => hle z z.2)
+      { toFun := fun z => ⟨(z : κ), hle z z.2⟩
+        map_one' := rfl
+        map_mul' := fun _ _ => rfl
+        map_zero' := rfl
+        map_add' := fun _ _ => rfl }
     have hincl : Function.Injective incl := fun x y h =>
       Subtype.ext (congrArg (fun z : m.residueSubfield => (z : κ)) h)
     have hk : IsAlgebraic m.residueSubfield α := by
       refine ⟨q.map incl, (Polynomial.map_ne_zero_iff hincl).2 hq0, ?_⟩
       rw [aeval_def, eval₂_map]
       rw [aeval_def] at hqα
+      have hcomp : (algebraMap m.residueSubfield κ).comp incl =
+          algebraMap (Algebra.adjoin (ZMod p) (Set.range ((↑) : s → κ))) κ := RingHom.ext fun _ => rfl
+      rw [hcomp]
       exact hqα
     obtain ⟨b, hmb, x, hx, hxα⟩ := m.exists_ge_residueMap_eq_of_isIntegral α hk.isIntegral
     have hbm : b ≤ m := hm.2 trivial hmb

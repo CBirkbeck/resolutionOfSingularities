@@ -35,7 +35,7 @@ theorem exists_integral_equation_of_isIntegralOverIdeal (I : Ideal M) (f : M) (h
     (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))] at h2
   rw [Finset.sum_range_succ, Nat.sub_self] at h2
   have hlead : ((algebraMap (reesAlgebra I) M[X]) (p.coeff p.natDegree)).coeff 0 = 1 := by
-    rw [hmon.coeff_natDegree, _root_.map_one, coeff_one_zero]
+    rw [hmon.coeff_natDegree, _root_.map_one, Polynomial.coeff_one_zero]
   rw [hlead, one_mul] at h2
   rw [← h2, add_comm]
   congr 1

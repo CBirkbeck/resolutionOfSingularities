@@ -59,7 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtens
   have h1 : TensorProduct.quotTensorEquivQuotSMul M J (Ideal.Quotient.mk J p' ⊗ₜ[B] x) = 0 := by
     rw [TensorProduct.quotTensorEquivQuotSMul_mk_tmul, ← key, Algebra.smul_def]; exact h
   have h2 : Ideal.Quotient.mk J p' ⊗ₜ[B] x = 0 := by
-    rw [← map_zero (TensorProduct.quotTensorEquivQuotSMul M J)] at h1
+    rw [← (TensorProduct.quotTensorEquivQuotSMul M J).map_zero] at h1
     exact (TensorProduct.quotTensorEquivQuotSMul M J).injective h1
   have h3 : (1 : B ⧸ J) ⊗ₜ[B] x = 0 := by
     apply hg
@@ -70,7 +70,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtens
   rw [key]
   have h4 := congrArg (TensorProduct.quotTensorEquivQuotSMul M J) h3
   rw [← map_one (Ideal.Quotient.mk J), TensorProduct.quotTensorEquivQuotSMul_mk_tmul, one_smul,
-    map_zero] at h4
+    (TensorProduct.quotTensorEquivQuotSMul M J).map_zero] at h4
   exact h4
 end
 

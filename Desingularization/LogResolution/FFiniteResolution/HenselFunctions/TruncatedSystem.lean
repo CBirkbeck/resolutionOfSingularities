@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
@@ -86,7 +87,7 @@ theorem mem_spanSmallConstants_iff (R : Subring K) (hR : R ≤ v.integer) {e : �
   | zero => intro d; simp
   | add x y _ _ hx hy =>
     intro d
-    rw [coeff_add, Subring.coe_add]
+    rw [MvPolynomial.coeff_add_apply, Subring.coe_add]
     exact (v.map_add _ _).trans_lt (max_lt (hx d) (hy d))
   | smul a x _ hx =>
     intro d
@@ -317,7 +318,7 @@ theorem exists_isUnit_valuation_coeff_sub_C_lt_one {e : ℕ} (D u : MvPolynomial
       (∀ d, v ((q.coeff d : v.integer) : K) < 1) ↔ MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) q = 0 := fun q => by
     rw [MvPolynomial.ext_iff]
     exact forall_congr' fun d => by
-      rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem]; rfl
+      rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem]; rfl
   have hu : IsUnit (MvPolynomial.map (Ideal.Quotient.mk (integerMaximalIdeal v)) D) := by
     rw [hz, map_sub, map_mul, map_one, sub_eq_zero] at h
     exact IsUnit.of_mul_eq_one_right _ h
@@ -368,7 +369,7 @@ theorem valuation_coeff_le_of_mem_span {σ : Type*} (S : Set (MvPolynomial σ v.
   | zero => intro d; simp
   | add x y _ _ hx hy =>
     intro d
-    rw [coeff_add, Subring.coe_add]
+    rw [MvPolynomial.coeff_add_apply, Subring.coe_add]
     exact (v.map_add _ _).trans (max_le (hx d) (hy d))
   | smul a x _ hx =>
     intro d
@@ -397,13 +398,13 @@ theorem truncatedSystem_valuation_coeff_le {κ' : Type u} [Field κ'] {e : ℕ} 
   · have e1 : aeval P.y₀ (truncatedSystem P M j) = (aeval P.y₀ (truncatedSystem P M j) -
         aeval (Sum.elim P.y₀ fun l => algebraMap κ' _ (P.φ l 0)) (P.G j)) +
         aeval (Sum.elim P.y₀ fun l => algebraMap κ' _ (P.φ l 0)) (P.G j) := by ring
-    rw [e1, coeff_add, Subring.coe_add]
+    rw [e1, MvPolynomial.coeff_add_apply, Subring.coe_add]
     exact (v.map_add _ _).trans (max_le (hJ _ (h1 j) d) (hres j d))
   · rw [← sub_add_sub_cancel _ (Matrix.of fun (j a : Fin P.m) =>
         aeval (Sum.elim P.y₀ fun l => algebraMap κ' _ (P.φ l 0)) (pderiv (Sum.inl a) (P.G j)) +
         ∑ l : Fin P.r, aeval (Sum.elim P.y₀ fun l => algebraMap κ' _ (P.φ l 0)) (pderiv (Sum.inr l) (P.G j)) *
           ∑ i : Fin (P.n l), if P.arg l i = a then algebraMap κ' _ (P.φ l (Finsupp.single i 1)) else 0).det,
-      coeff_add, Subring.coe_add]
+      MvPolynomial.coeff_add_apply, Subring.coe_add]
     exact (v.map_add _ _).trans (max_le (hJ _ h2 d) (hdet d))
 
 end
@@ -662,7 +663,7 @@ theorem exists_newton_solution_truncatedSystem {κ' : Type u} [Field κ'] {e : �
   obtain ⟨y₁, h1, h2, h3⟩ := exists_newton_solution_of_coeff_le v (truncatedSystem P M) P.y₀ c hc l hl hr hdt (μ ^ 4) (pow_ne_zero 4 hμ)
   refine ⟨l, c, M, y₁, hl, hc, by omega, hlM, h1, h2, fun a i d => ?_, h3⟩
   have e1 : y₁ (P.arg a i) = (y₁ (P.arg a i) - P.y₀ (P.arg a i)) + P.y₀ (P.arg a i) := by ring
-  rw [e1, coeff_add, Subring.coe_add]
+  rw [e1, MvPolynomial.coeff_add_apply, Subring.coe_add]
   exact (v.map_add _ _).trans (max_le (h2 _ d) ((hb₁ ⟨a, i⟩ d).trans (le_max_left _ _)))
 
 end
@@ -704,7 +705,7 @@ theorem exists_overconvergent_truncatedSystem {κ' : Type u} [Field κ'] {e : �
   have hθ₀ : θ₀ < 1 := max_lt hl hμ2
   have hQ : ∀ i d d', v (((((Q i).coeff d).coeff d') : v.integer) : K) ≤ θ₀ := by
     intro i d d'
-    simp only [Q, coeff_add, coeff_C_mul, coeff_X, π]
+    simp only [Q, MvPolynomial.coeff_add_apply, coeff_C_mul, coeff_X, π]
     rw [Subring.coe_add]
     refine (v.map_add _ _).trans (max_le ?_ ?_)
     · split_ifs

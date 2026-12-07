@@ -7,7 +7,7 @@ universe u
 variable {k Ω : Type u} [Field k] [NormedField Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {F : MonomialFrame K}
 
-def valueMonomials (F : MonomialFrame K) : Set Ω := F.valuePow '' (divisibleValueGroup K : Set ℝ)
+noncomputable def valueMonomials (F : MonomialFrame K) : Set Ω := F.valuePow '' (divisibleValueGroup K : Set ℝ)
 
 noncomputable def monomialField (F : MonomialFrame K) : IntermediateField k Ω :=
   (IntermediateField.adjoin (residueCoordAlgClosure F) (valueMonomials F)).restrictScalars k

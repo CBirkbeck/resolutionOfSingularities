@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.StatementExcellent
 import LargeCharacteristic.Mixed.CohenRing

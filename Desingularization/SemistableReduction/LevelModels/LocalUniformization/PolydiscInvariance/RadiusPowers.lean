@@ -62,14 +62,14 @@ theorem radiusPow_nonneg {σ : Type} {ρ : σ → ℝ} (h0 : ∀ a, 0 ≤ ρ a) 
   Finset.prod_nonneg fun a _ => pow_nonneg (h0 a) _
 
 theorem radiusPow_le_one {σ : Type} {ρ : σ → ℝ} (h0 : ∀ a, 0 ≤ ρ a) (h1 : ∀ a, ρ a ≤ 1) (d : σ →₀ ℕ) : radiusPow ρ d ≤ 1 :=
-  Finset.prod_le_one (fun a _ => pow_nonneg (h0 a) _) (fun a _ => pow_le_one₀ (h0 a) (h1 a))
+  Finset.prod_le_one₀ (fun a _ => pow_nonneg (h0 a) _) (fun a _ => pow_le_one₀ (h0 a) (h1 a))
 
 theorem radiusPow_le_of_ne_zero {σ : Type} {ρ : σ → ℝ} (h0 : ∀ a, 0 ≤ ρ a) (h1 : ∀ a, ρ a ≤ 1) (d : σ →₀ ℕ) {a : σ}
     (ha : d a ≠ 0) : radiusPow ρ d ≤ ρ a := by
   classical
   rw [radiusPow_eq_prod_support, ← Finset.mul_prod_erase _ _ (Finsupp.mem_support_iff.2 ha)]
   calc ρ a ^ d a * ∏ b ∈ d.support.erase a, ρ b ^ d b ≤ ρ a ^ d a * 1 :=
-        mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun b _ => pow_nonneg (h0 b) _)
+        mul_le_mul_of_nonneg_left (Finset.prod_le_one₀ (fun b _ => pow_nonneg (h0 b) _)
           (fun b _ => pow_le_one₀ (h0 b) (h1 b))) (pow_nonneg (h0 a) _)
     _ ≤ ρ a := by rw [mul_one]; exact pow_le_of_le_one (h0 a) (h1 a) ha
 

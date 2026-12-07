@@ -12,7 +12,7 @@ theorem mem_span_of_eq_sum_unitMonomial_not_mem {R : Subalgebra k K} {r : ℕ} {
     x ∈ Ideal.span {x : R | ∃ a ∈ Q, a ∉ F ∧ (x : K) = unitMonomial e a} := by
   have hx' : x = ∑ q ∈ s.attach, (⟨unitMonomial e q, hQR q (hsQ q.2)⟩ : R) * ⟨h q, hh q q.2⟩ := by
     apply Subtype.ext
-    simp only [hx, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul]
+    simp only [hx, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul]
     exact (Finset.sum_attach s (fun q => unitMonomial e q * h q)).symm
   rw [hx']
   exact Ideal.sum_mem _ fun q _ => Ideal.mul_mem_right _ _

@@ -5,6 +5,7 @@ universe u
 noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 150000
 
 namespace Foliation.AllRanks.Resolution
 

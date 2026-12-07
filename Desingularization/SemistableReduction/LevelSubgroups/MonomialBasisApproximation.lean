@@ -20,7 +20,7 @@ lemma boundedMonomial_mem {M D : ℕ} (S : Subring P) (x : Fin M → P) (hx : �
 lemma norm_boundedMonomial_le_one {M D : ℕ} (x : Fin M → P) (hx : ∀ a, ‖x a‖ ≤ 1) (J : Fin M → Fin D) :
     ‖boundedMonomial D x J‖ ≤ 1 := by
   rw [boundedMonomial, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun b _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun b _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx b)
 
 noncomputable def monomialBasis {M : ℕ} (D : ℕ) (x : Fin M → P) (j : Fin (D ^ M)) : P :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.CubeCharts
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -291,7 +292,7 @@ theorem isFieldOfDefinition_cube {K K' : Type u} [Field K] [Algebra k K] [Field 
       have h1 : QK = 0 := MvPolynomial.map_injective ψ ψ.injective (by rw [h0, map_zero])
       have h2 := congrArg (MvPolynomial.coeff m) h1
       simp only [QK, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map,
-        MvPolynomial.coeff_zero] at h2
+        MvPolynomial.coeff_zero_apply] at h2
       rw [← h2]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Algebra.smul_def]
@@ -307,7 +308,7 @@ theorem isFieldOfDefinition_cube {K K' : Type u} [Field K] [Algebra k K] [Field 
     refine ⟨c', fun j => halg _ (hc'K j), hc'0, ?_⟩
     have hzero : ∑ j, MvPolynomial.C (⟨algebraMap k K (c' j), hc'K j⟩ : K₀) * P' j = 0 := by
       ext m
-      simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero]
+      simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply]
       have := hc'm m
       simpa [Algebra.smul_def] using this
     have hev0 := congrArg ev hzero

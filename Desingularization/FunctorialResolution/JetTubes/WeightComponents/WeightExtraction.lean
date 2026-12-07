@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.JetTubes.JetSetup.CoactionProperties
 import Desingularization.Statements
 import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
@@ -43,10 +44,10 @@ def extractWeight (l : CharacterGradings.CharacterLattice r) : MvPolynomial (Fin
   toFun := extractWeightFun l
   map_zero' := by
     apply MvPolynomial.ext; intro β
-    rw [coeff_extractWeightFun, MvPolynomial.coeff_zero, MvPolynomial.coeff_zero]; rfl
+    rw [coeff_extractWeightFun, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply]; rfl
   map_add' p q := by
     apply MvPolynomial.ext; intro β
-    rw [coeff_extractWeightFun, MvPolynomial.coeff_add, MvPolynomial.coeff_add, coeff_extractWeightFun, coeff_extractWeightFun,
+    rw [coeff_extractWeightFun, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, coeff_extractWeightFun, coeff_extractWeightFun,
       AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
 
 theorem coeff_extractWeight (l : CharacterGradings.CharacterLattice r) (p : MvPolynomial (Fin L) (CharacterAlgebra k r)) (β : Fin L →₀ ℕ) :
@@ -102,7 +103,7 @@ theorem coeff_aeval_weightedVars (p : MvPolynomial (Fin L) k) (β : Fin L →₀
     split_ifs with h
     · rw [h]
     · exact (AddMonoidAlgebra.single_zero _).symm
-  · rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, AddMonoidAlgebra.single_add]
+  · rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq, AddMonoidAlgebra.single_add]
 
 def weightComponent (l : CharacterGradings.CharacterLattice r) (p : MvPolynomial (Fin L) k) : MvPolynomial (Fin L) k :=
   extractWeight l (aeval (weightedVars (k := k) wt) p)
@@ -234,7 +235,7 @@ theorem embed_weightComponent_mem_gradedPiece (l : CharacterGradings.CharacterLa
     exact S.embed_monomial_mem_gradedPiece hρ β _
   · have hm : WeightComponents.weightComponent (S.coordinateWeight hρ) l (monomial β (p.coeff β)) = 0 := by
       apply MvPolynomial.ext; intro γ
-      rw [WeightComponents.coeff_weightComponent, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero]
+      rw [WeightComponents.coeff_weightComponent, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply]
       split_ifs with h1 h2 <;> simp_all
     rw [hm, map_zero]
     exact Submodule.zero_mem _

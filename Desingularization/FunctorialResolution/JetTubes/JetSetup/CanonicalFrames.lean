@@ -45,7 +45,11 @@ lemma psiCoordinate_inl (hu : S.FrameDenominatorIsUnit TA g Jm) (l' : Fin S.L) :
       (S.coefficientMap (MvPolynomial.X l')) + S.canonicalParameter TA g Jm ^ S.M * S.canonicalOffset TA g Jm l' := by
   have e1 := S.canonicalFrame_eq TA g Jm hu (S.coefficientMap (MvPolynomial.X l'))
   have e2 := S.parameter_pow_mul_offset TA g Jm l'
-  simp only [coordinateImage, Sum.elim_inl, e1, e2]
+  change S.frameChartRingLift TA g Jm hu (S.coefficientMap (MvPolynomial.X l')) +
+    algebraMap (S.FrameChartAlgebra TA g Jm) (S.FrameChartField TA g Jm)
+      (S.tubeParameter TA g Jm ^ S.M * S.frameVariable TA g Jm (Sum.inr (Sum.inr l'))) = _
+  exact congrArg₂ (· + ·) e1.symm e2
+
 
 end JetSetup
 

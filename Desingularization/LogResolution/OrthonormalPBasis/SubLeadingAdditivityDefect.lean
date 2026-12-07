@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.PowAdditivityDefect
 import Desingularization.LogResolution.OrthonormalPBasis.AnisotropicKernel
 open MvPolynomial

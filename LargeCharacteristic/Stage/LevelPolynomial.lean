@@ -54,7 +54,8 @@ theorem levelPoly_coeff (f : Polynomial st.algebra) (l : Fin r → ℤ) (n : ℕ
 theorem levelPoly_injective : Function.Injective (levelPoly hst' hhom h0) := by
   rw [injective_iff_map_eq_zero]
   intro f hf
-  ext n : 1
+  apply Polynomial.ext
+  intro n
   apply Subtype.ext
   rw [← AddMonoidAlgebra.coeff_inj]
   ext l

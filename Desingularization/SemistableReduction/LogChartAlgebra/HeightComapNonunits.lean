@@ -49,7 +49,6 @@ theorem height_le_height_comap_of_nonUnits_le_span (hB : SubalgebraSpectrumPrope
       have hprod : (⟨b, hbA⟩ : A) * x ∈ p' := by
         have := hspan hbx
         convert this using 1
-        exact Subtype.ext rfl
       have hbp : (⟨b, hbA⟩ : A) ∉ p' := by
         intro h
         exact ((hp ⟨b, hbA⟩).1 (hle h)) hbU

@@ -61,7 +61,7 @@ theorem isAlgebraic_of_algebraicIndependent_image {κ L R : Type u} [Field κ] [
   have h1 := hInd.encard_le_eRk_of_subset (hY.trans hcl)
   rw [N.eRk_closure_eq] at h1
   have h2 := h1.trans ((N.eRk_le_encard (f '' S)).trans (encard_image_le f S))
-  replace h2 := hV.injective.encard_range.trans h2
+  rw [hV.injective.encard_range] at h2
   have hSfin : S.Finite := (finite_range x).subset hSsub
   have : Finite S := hSfin.to_subtype
   rw [← hSfin.cast_ncard_eq] at h2

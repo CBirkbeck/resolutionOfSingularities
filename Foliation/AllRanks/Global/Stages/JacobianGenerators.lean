@@ -83,6 +83,7 @@ namespace Foliation.AllRanks.Global.Stages
 
 open MvPolynomial JacobianGenerators
 
+set_option maxHeartbeats 900000 in
 theorem existsJacobianGenerators : ExistsJacobianGenerators.{v} := by
   intro A B _ _ _ ρ n δ cT pi b hP
   classical
@@ -233,10 +234,10 @@ theorem existsJacobianGenerators : ExistsJacobianGenerators.{v} := by
       rw [h1, Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective] at h2
       obtain ⟨t, ht, hte⟩ := h2
       have h3 : algebraMap R Rl y - t ∈ m ^ 2 := by
-        rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, hte, sub_eq_zero]; rfl
+        rw [← Ideal.Quotient.eq_zero_iff_mem, RingHom.map_sub, hte, sub_eq_zero]; rfl
       rw [Ideal.smul_eq_mul, ← pow_two]
-      have := Submodule.add_mem_sup ht h3
-      simpa using this
+      have hsum : t + (algebraMap R Rl y - t) ∈ N ⊔ m ^ 2 := Submodule.add_mem_sup ht h3
+      rwa [add_sub_cancel] at hsum
     have hmle : m ≤ N := by
       have hle : P.map (algebraMap R Rl) ≤ N ⊔ m • m :=
         Ideal.map_le_iff_le_comap.mpr (fun y hy => hN y hy)

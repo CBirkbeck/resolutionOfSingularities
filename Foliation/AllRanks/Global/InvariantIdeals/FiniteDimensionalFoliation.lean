@@ -78,7 +78,7 @@ theorem linearIndependent_extensions (K : IntermediateField k E) {ι : Type*} [F
       rw [Algebra.smul_def, mul_comm]
       rfl
     have h2 := congrArg (fun x => β.repr x b) h1
-    simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul,
+    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul,
       map_zero, Finsupp.coe_zero, Pi.zero_apply] at h2
     rw [derivation_finsetSum_apply]
     simp only [Derivation.smul_apply, smul_eq_mul, Derivation.zero_apply]
@@ -90,6 +90,7 @@ theorem linearIndependent_extensions (K : IntermediateField k E) {ι : Type*} [F
     simpa using hcoef b i
   simpa using this
 
+set_option maxHeartbeats 950000 in
 theorem finite_foliation_of_fg (K K' : IntermediateField k E) (hK : Algebra.IsAlgebraic K E) (hKK' : K ≤ K')
     (A : Subalgebra k K') (hfg : A.FG) (hfr : ∀ x : K', ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ x = a / b)
     (F : Submodule K (Derivation k K K)) : Module.Finite K F := by
@@ -105,7 +106,7 @@ theorem finite_foliation_of_fg (K K' : IntermediateField k E) (hK : Algebra.IsAl
     choose θ hθ using hex
     have := (linearIndependent_extensions K D hD θ hθ).fintype_card_le_finrank
     simpa using this
-  exact Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrk (Cardinal.nat_lt_aleph0 _))
+  exact Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hrk (Cardinal.natCast_lt_aleph0))
 
 theorem finite_foliation_of_isDivisorial (K K' : IntermediateField k E) (hK : Algebra.IsAlgebraic K E) (hKK' : K ≤ K')
     (μ : AddValuation K' (WithTop ℤ)) (hdiv : Statement.CompleteModels.IsDivisorial k μ) (F : Submodule K (Derivation k K K)) :

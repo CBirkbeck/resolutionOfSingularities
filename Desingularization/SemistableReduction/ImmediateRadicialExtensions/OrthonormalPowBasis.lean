@@ -59,7 +59,7 @@ theorem isOrthonormalPowBasis_reducedMonomial_adjoin_simple_root (K' K1 : Subfie
   have hwle : ∀ m, ‖w m‖ ≤ 1 := (hw.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun I => ?_, fun x => ?_, fun a J => ?_, fun x hx a ha J => ?_⟩
   · rw [reducedMonomial, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => by positivity)
+    exact Finset.prod_le_one₀ (fun _ _ => by positivity)
       fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hwle m)
   · show _ ∈ (K1 : Set M); rw [hK1]
     exact subset_closure (Subfield.prod_mem _ fun m _ => Subfield.pow_mem _ (hwF0 m) _)

@@ -101,8 +101,8 @@ lemma norm_mul_le_supNorm_mul {f g : MvPowerSeries σ E} (hf : IsBounded f) (hg 
   obtain ⟨J, hJ⟩ := exists_max_weight hg hg0 hr0 hr
   have heq : ‖coeff (I + J) (f * g)‖ = ‖coeff I f * coeff J g‖ := by
     rw [coeff_mul]
-    refine IsNonarchimedean.apply_sum_eq_of_lt IsUltrametricDist.isNonarchimedean_norm
-      (fun a => (norm_neg a).symm) (k := (I, J)) (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl) ?_
+    refine IsNonarchimedean.apply_sum_eq_of_lt _ IsUltrametricDist.isNonarchimedean_norm
+      norm_neg (k := (I, J)) (Finset.HasAntidiagonal.mem_antidiagonal.2 rfl) ?_
     intro p hp hne
     exact weight_mul_lt hr0 hI hJ p (Finset.HasAntidiagonal.mem_antidiagonal.1 hp) hne
   calc ‖coeff I' f‖ * ‖coeff J' g‖ * r ^ (I'.degree + J'.degree) = weight r f I' * weight r g J' := by

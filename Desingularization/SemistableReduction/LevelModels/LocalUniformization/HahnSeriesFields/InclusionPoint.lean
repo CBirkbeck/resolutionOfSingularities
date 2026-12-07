@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.GaussExtensionField
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussTupleSwap
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.GaussTupleAppend
@@ -87,7 +89,7 @@ theorem inclusionPoint_injective (Z : LaterGaussExtension Y) : Function.Injectiv
   Subtype.ext (Subtype.ext h)
 
 theorem evalPoint_radiusVar_mul_letterVar_injective (Z : LaterGaussExtension Y) : Function.Injective (evalPoint (inclusionPoint Z) fun i => Y.u * Y.s' i) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro q hq
   have e1 : evalPoint (inclusionPoint Z) (fun i => Y.u * Y.s' i) q = evalPoint (inclusionPoint Z) Y.s' (scaleVars (pushedVarInteger Z) q) := by
     have := congrArg (fun φ => φ q) (HenselSolutions.evalPoint_comp_scaleVars (inclusionPoint Z) Y.s' (pushedVarInteger Z))
@@ -103,7 +105,7 @@ theorem evalPoint_radiusVar_mul_letterVar_injective (Z : LaterGaussExtension Y) 
   have h2 : ‖inclusionPoint Z (q.coeff d)‖ = 0 :=
     (mul_eq_zero.1 (le_antisymm h (by positivity))).resolve_left h1
   rw [norm_eq_zero] at h2
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   exact inclusionPoint_injective Z (by rw [h2]; exact (map_zero _).symm)
 
 end Desingularization.SemistableReduction.TerminalPresentations.AbsorbingWords.HenselianFunctions

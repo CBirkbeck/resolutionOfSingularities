@@ -13,7 +13,7 @@ theorem laurentMonomial_add {r : ℕ} (e : Fin r → Kˣ) (a b : Fin r → ℤ) 
 
 theorem monomialSubalgebra_fg {r c d : ℕ} (e : Fin r → Kˣ) (Q : AddSubmonoid (Fin r → ℤ)) (y : Fin c → K) (W : Fin d → K)
     (hfg : Q.FG) : (monomialSubalgebra (k := k) e Q y W).FG := by
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   rw [Subalgebra.fg_def]
   refine ⟨laurentMonomial e '' (s : Set (Fin r → ℤ)) ∪ Set.range y ∪ Set.range W,
     ((s.finite_toSet.image _).union (Set.finite_range y)).union (Set.finite_range W), le_antisymm ?_ ?_⟩

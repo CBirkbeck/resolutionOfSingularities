@@ -85,6 +85,6 @@ theorem gaussNorm_subst_le (hA : CoeffSpanProperties vk) (hG : GaussNormProperti
   have h2 := hA.coefIn_subst hg hS
   apply gaussNorm_le_of_forall_coeff_le
   intro d
-  exact (hG.span_le (hG.isBoundedMulSeminorm_toFun_of_hasCenter hw) (fun x hx => hx.1) ht0 (fun x hx => hx.2)).1 _ (h2 d)
+  exact (hG.span_le (hG.isBoundedMulSeminorm_toFun_of_hasCenter hw) (by intro x hx; exact hx.1) ht0 (by intro x hx; exact hx.2)).1 _ (h2 d)
 
 end Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.RhoCharacterization

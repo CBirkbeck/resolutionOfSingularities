@@ -214,7 +214,8 @@ theorem scaling_transport_admissible (F : MonicSystem (MvPowerSeries (Fin n) k) 
           ((F.f i).map ((scalingSi d).comp scalingEmb)).comp
             (Polynomial.C (MvPowerSeries.C (scalingUnif k ^ N)) * Polynomial.X) := by
     intro i
-    ext m : 1
+    apply Polynomial.ext
+    intro m
     rw [hcoeff, Polynomial.coeff_C_mul, Polynomial.comp_C_mul_X_coeff, Polynomial.coeff_map,
       RingHom.comp_apply, map_mul MvPowerSeries.C, map_pow MvPowerSeries.C (scalingUnif k ^ N) m]
     ring

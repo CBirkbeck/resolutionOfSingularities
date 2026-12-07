@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatLocusOpen
@@ -180,13 +181,14 @@ theorem exists_ne_zero_pow_smul_mem_trivialRelations {A C : Type u} [CommRing A]
             rw [m.degree_C, zero_add])
           (by
             refine m.degree_mul_le.trans ?_
-            rw [hb3, map_add, ← e, map_add, e]
+            rw [hb3, map_add m.toSyn, ← e, map_add m.toSyn, e]
             exact add_le_add (m.degree_monomial_le _) le_rfl)) (by
           have : coeff β (b ⟨β, hm⟩) = m.leadingCoeff (b ⟨β, hm⟩) := by
             rw [MonomialOrder.leadingCoeff, hb3]
           rw [coeff_sub, coeff_C_mul]
-          nth_rw 2 [← e]
-          rw [coeff_monomial_mul, this, hw]
+          have hmul := coeff_monomial_mul β (d - β) (g.coeff d * w) (b ⟨β, hm⟩)
+          rw [e] at hmul
+          rw [hmul, this, hw]
           ring))
         refine ⟨n + 1, r, ?_, h2⟩
         rw [← h1]

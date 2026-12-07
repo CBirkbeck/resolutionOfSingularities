@@ -187,7 +187,7 @@ theorem boundaryMonoid_generization_of_logStratifiedSpace (hB : ChartAxioms k) (
   obtain ⟨C⟩ := h.good R hR
   have hMQ' := fun a (ha : a ∈ C.Q) => monomial_mem_boundaryMonoid hπR C ha
   have hmemR : ∀ a ∈ C.Q, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial C.e a ∈ R := fun a ha => (hMQ' a ha).1.1
-  obtain ⟨T, hT⟩ := C.fg
+  obtain ⟨T, hT, -⟩ := C.fg.exists_minimal_closure_eq
   have hTQ : ∀ t ∈ T, t ∈ C.Q := fun t ht => by rw [← hT]; exact AddSubmonoid.subset_closure (Finset.mem_coe.2 ht)
   set T' := T.filter (fun t => IsUnitIn R' (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial C.e t)) with hT'
   have haQ : (∑ t ∈ T', t) ∈ C.Q := AddSubmonoid.sum_mem _ (fun t ht => hTQ t (Finset.mem_filter.1 ht).1)

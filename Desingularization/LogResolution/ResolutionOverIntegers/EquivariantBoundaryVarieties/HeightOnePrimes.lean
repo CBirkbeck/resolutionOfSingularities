@@ -28,7 +28,7 @@ theorem height_eq_one_of_mul_mem_span_singleton (P : Ideal R) [hP : P.IsPrime] (
     rw [isField_iff_maximalIdeal_eq, hmax, Ideal.span_singleton_eq_bot]
     exact (map_ne_zero_iff _ (IsLocalization.injective Rp P.primeCompl_le_nonZeroDivisors)).mpr hg0
   have hdvr : IsDiscreteValuationRing Rp :=
-    ((IsDiscreteValuationRing.TFAE Rp hnf).out 0 4).mpr (⟨⟨_, hmax⟩⟩ : (maximalIdeal Rp).IsPrincipal)
+    ((IsDiscreteValuationRing.TFAE Rp hnf).out 1 5).mpr (⟨⟨_, hmax⟩⟩ : (maximalIdeal Rp).IsPrincipal)
   have h1 := IsLocalization.AtPrime.ringKrullDim_eq_height P Rp
   rw [IsDiscreteValuationRing.ringKrullDim_eq_one] at h1
   exact_mod_cast h1.symm

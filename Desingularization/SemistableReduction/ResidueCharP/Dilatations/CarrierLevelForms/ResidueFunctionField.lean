@@ -27,7 +27,9 @@ theorem funField_residueField_of_fg {TargetResidueField : Type u} [Field TargetR
       rw [extendByZero_apply_of_mem ρ (hAR x hx)] at ihx
       rw [extendByZero_apply_of_mem ρ (hAR y hy)] at ihy
       rw [extendByZero_apply_of_mem ρ (add_mem (hAR x hx) (hAR y hy)),
-        show (⟨x + y, add_mem (hAR x hx) (hAR y hy)⟩ : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) = ⟨x, hAR x hx⟩ + ⟨y, hAR y hy⟩ from rfl, map_add]
+        show (⟨x + y, add_mem (hAR x hx) (hAR y hy)⟩ : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) = ⟨x, hAR x hx⟩ + ⟨y, hAR y hy⟩ from rfl]
+      change ρ.toRingHom (_ + _) ∈ F
+      rw [RingHom.map_add]
       exact add_mem ihx ihy
     | mul x y hx hy ihx ihy =>
       rw [extendByZero_apply_of_mem ρ (hAR x hx)] at ihx

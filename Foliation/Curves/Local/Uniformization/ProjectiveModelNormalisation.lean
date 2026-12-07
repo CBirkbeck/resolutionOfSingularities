@@ -58,7 +58,17 @@ theorem isIntegral_trans_subalgebra {A B : Subalgebra k F} (hB : ∀ b ∈ B, Is
     refine ⟨q', hq'monic, ?_⟩
     rw [← Polynomial.aeval_def, ← Polynomial.aeval_map_algebraMap F, hq'map]
     exact hpx
-  exact isIntegral_trans x hC
+  let C := integralClosure A F
+  letI : CommRing A := A.toCommRing
+  letI : CommRing C := C.toCommRing
+  letI aRC : Algebra A C := C.algebra
+  letI aCF : Algebra C F := C.toAlgebra
+  letI aRF : Algebra A F := A.toAlgebra
+  letI : @IsScalarTower A C F aRC.toSMul aCF.toSMul aRF.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A C F A.toCommSemiring C.toCommSemiring
+      inferInstance aRC aCF aRF (fun _ => rfl)
+  letI : Algebra.IsIntegral A C := integralClosure.algebraIsIntegral
+  exact isIntegral_trans (R := A) (A := C) x hC
 
 theorem mem_valuationSubring_of_isIntegral {A : Subalgebra k F} (V : ValuationSubring F)
     (hAV : ∀ a ∈ A, a ∈ V) {x : F} (hx : IsIntegral A x) : x ∈ V := by

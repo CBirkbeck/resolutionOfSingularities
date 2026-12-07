@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.CoefficientField
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.EvaluationOnSubset
 open scoped NNReal
@@ -98,7 +99,7 @@ theorem linearIndependent_reduction_of_isOrthonormal (F : Subfield Q) {s : ℕ} 
   rw [hGc] at h4
   have h3 : residuePolynomial (L (p.coeff d)) = 0 := (residue_eq_zero_iff_norm_lt_one (hL _).2.1).2 (h4.trans_lt hlt)
   rw [(hL _).2.2] at h3
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   rw [h3]
   rfl
 
@@ -145,7 +146,7 @@ theorem isOrthonormal_of_linearIndependent_reduction (F : Subfield Q) (hv : ∀ 
   have hp0 : p ≠ 0 := by
     intro h
     have h5 := hpc d0
-    rw [h, MvPolynomial.coeff_zero, ZeroMemClass.coe_zero] at h5
+    rw [h, MvPolynomial.coeff_zero_apply, ZeroMemClass.coe_zero] at h5
     have h6 := (residue_eq_zero_iff_norm_lt_one (hG'n d0)).1 h5.symm
     linarith
   have hne : MvPolynomial.aeval (fun l => residuePolynomial (y l)) p ≠ 0 :=

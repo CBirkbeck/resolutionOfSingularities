@@ -128,7 +128,6 @@ theorem spanIn_subset_radicalIn_singleton {R : Subalgebra k K} {m : K} (hm : m �
     refine (mem_radicalIn_singleton_iff hm).2 ⟨by rw [Subalgebra.smul_def]; exact R.mul_mem r.2 hx', ?_⟩
     have := (Ideal.radical _).mul_mem_left r hx''
     convert this using 1
-    exact Subtype.ext (by simp [Subalgebra.smul_def])
 
 theorem mul_mem_monomials {π : IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ monomials π R) (hm' : m' ∈ monomials π R) :
     m * m' ∈ monomials π R := by

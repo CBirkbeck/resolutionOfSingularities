@@ -84,7 +84,7 @@ theorem mem_integralClosureIdeal_iff_isIntegral_reesAlgebraPolynomial (hB : Spec
     have hmem : ∀ i : Fin n, C (c (n - i)) * X ^ (n - (i : ℕ)) ∈ reesAlgebraPolynomial vk t0 S := fun i => C_mul_X_pow_mem_reesAlgebraPolynomial ht _ _ (hc _)
     refine ⟨X ^ n + ∑ i : Fin n, Polynomial.C (⟨_, hmem i⟩ : reesAlgebraPolynomial vk t0 S) * X ^ (i : ℕ),
       Polynomial.monic_X_pow_add (Polynomial.degree_sum_fin_lt _), ?_⟩
-    rw [eval₂_add, eval₂_X_pow, eval₂_finset_sum]
+    rw [eval₂_add, eval₂_X_pow, eval₂_finsetSum]
     simp only [eval₂_mul, eval₂_C, eval₂_X_pow, hcoe]
     have key : ∀ i ∈ Finset.range n, C (c (n - i)) * X ^ (n - i) * (C f * X) ^ i = C (c (n - i) * f ^ i) * X ^ n := by
       intro i hi

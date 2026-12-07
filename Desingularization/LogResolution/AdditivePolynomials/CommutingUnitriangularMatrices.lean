@@ -46,13 +46,15 @@ def subalgebraLevel (A : Subalgebra κ (Matrix (Fin M) (Fin M) κ)) (k : ℕ) : 
   zero_mem' := by simpa using zero_hasLevel (κ := κ) (M := M) k
   smul_mem' := fun c x hx => by simpa using hx.smul c
 
+open scoped IsMulCommutative in
 theorem exists_injective_polynomial_hom_of_commute_unitriangular [NeZero M] (S : Set (Matrix (Fin M) (Fin M) κ)) (hSc : ∀ x ∈ S, ∀ y ∈ S, x * y = y * x)
     (hSut : ∀ x ∈ S, IsLowerUnitriangular x) (hSp : ∀ x ∈ S, x ^ p = 1) :
     ∃ (N : ℕ) (E : (Fin N → κ) → Matrix (Fin M) (Fin M) κ) (P : Fin M → Fin M → MvPolynomial (Fin N) κ),
       (∀ t t', E (t + t') = E t * E t') ∧ E 0 = 1 ∧ Function.Injective E ∧ (∀ g ∈ S, ∃ t, E t = g) ∧
       ∀ t a l, E t a l = eval t (P a l) := by
   classical
-  let _ : CommRing (Algebra.adjoin κ S) := Algebra.adjoinCommRingOfComm κ hSc
+  have : IsMulCommutative (Algebra.adjoin κ S) :=
+    Algebra.isMulCommutative_adjoin κ (fun x hx y hy _ ↦ hSc x hx y hy)
   set L := subalgebraLevel (Algebra.adjoin κ S)
   have hL : IsNilpotentFiltration p L M := by
     refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_⟩

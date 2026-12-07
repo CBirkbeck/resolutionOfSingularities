@@ -56,6 +56,11 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
 theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.FiniteGeneration.restrictScalars_fg_of_finite (R : Subalgebra A K) (hR : R.FG) (S : Subalgebra R K) (hfin : Module.Finite R S) :
     (S.restrictScalars A).FG := by
   classical
+  letI : CommRing R := R.toCommRing
+  letI : CommRing S := S.toCommRing
+  let aRS : Algebra R S := S.algebra
+  letI : SMul R S := aRS.toSMul
+  letI : Module R S := aRS.toModule
   obtain ⟨s, hs⟩ := hR
   obtain ⟨g, hg⟩ := hfin.fg_top
   refine ⟨s ∪ g.image Subtype.val, le_antisymm ?_ ?_⟩

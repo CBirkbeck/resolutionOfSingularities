@@ -87,7 +87,7 @@ theorem rescaledComplementCoord_mul_prod_eq_rescaledPi : D.x0' * ∏ i, D.x' i =
 
 theorem valuation_rescaledPi_lt_one : w (algebraMap k Ω D.rescaledPi) < 1 := by
   rw [← D.rescaledComplementCoord_mul_prod_eq_rescaledPi, map_mul, map_prod]
-  exact (mul_le_of_le_one_right zero_le (Finset.prod_le_one (fun _ _ => zero_le)
+  exact (mul_le_of_le_one_right zero_le (Finset.prod_le_one₀ (fun _ _ => zero_le)
     fun i _ => (D.hlt i).le)).trans_lt D.hlt0
 
 theorem rescaledPi_ne_zero : D.rescaledPi ≠ 0 :=

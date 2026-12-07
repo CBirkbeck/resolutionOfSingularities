@@ -110,7 +110,7 @@ theorem linearlyDisjoint_of_isAlgebraic (A B D : Subalgebra k Î©) [IsDomain (A â
   rw [eq_bot_iff]
   intro r hr
   simp only [Ideal.mem_comap, RingHom.mem_ker] at hr
-  simpa using hR r hr
+  exact Ideal.mem_bot.mpr (hR r hr)
 end
 
 universe uF in

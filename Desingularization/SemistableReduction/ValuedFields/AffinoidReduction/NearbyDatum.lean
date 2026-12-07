@@ -23,11 +23,11 @@ lemma lift_of (f : Y.O) : nearbyComparisonMap Y f = Y.ξ f := by
 
 lemma lift_add {f g : series n Y.P₀} (hf : IsBounded f) (hg : IsBounded g) : nearbyComparisonMap Y (f + g) = nearbyComparisonMap Y f + nearbyComparisonMap Y g := by
   classical
-  rw [nearbyComparisonMap, nearbyComparisonMap, nearbyComparisonMap, dif_pos (hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← map_add]; rfl
+  rw [nearbyComparisonMap, nearbyComparisonMap, nearbyComparisonMap, dif_pos (hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_add]; rfl
 
 lemma lift_sub {f g : series n Y.P₀} (hf : IsBounded f) (hg : IsBounded g) : nearbyComparisonMap Y (f - g) = nearbyComparisonMap Y f - nearbyComparisonMap Y g := by
   classical
-  rw [nearbyComparisonMap, nearbyComparisonMap, nearbyComparisonMap, dif_pos (hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← map_sub]; rfl
+  rw [nearbyComparisonMap, nearbyComparisonMap, nearbyComparisonMap, dif_pos (hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_sub]; rfl
 
 lemma lift_mul {f g : series n Y.P₀} (hf : IsBounded f) (hg : IsBounded g) : nearbyComparisonMap Y (f * g) = nearbyComparisonMap Y f * nearbyComparisonMap Y g := by
   classical

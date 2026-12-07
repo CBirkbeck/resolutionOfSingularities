@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.ProductChartPresentations.TiltChartHypotheses
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.TorusCoaction.RingHomExtensionToProductChart
 universe u
@@ -30,7 +31,7 @@ theorem isWeighted_add {w : Fin j → ℤ} {P Q : MvPolynomial (Fin N1) Rb} (hP 
     HasWeight Rb Gb wβ w (P + Q) := by
   rw [isWeighted_iff] at *
   intro d
-  rw [MvPolynomial.coeff_add, Subalgebra.coe_add]
+  rw [MvPolynomial.coeff_add_apply, Subalgebra.coe_add]
   exact (Gb.pc _).add_mem (hP d) (hQ d)
 
 theorem isWeighted_zero (w : Fin j → ℤ) : HasWeight Rb Gb wβ w (0 : MvPolynomial (Fin N1) Rb) := by

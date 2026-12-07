@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisTheorems
 import Desingularization.LogResolution.FFiniteResolution.PBasis.SmallValuationOfResidueLift
@@ -141,8 +142,8 @@ theorem chartCoordsArePBasis : ChartCoordsArePBasis.{u} p := by
     refine ⟨fun I => residue S.S (a I), ?_, ?_⟩
     · have hm : (g - ∑ I, (∏ k, S.W k ^ (I k : ℕ)) * a I ^ p : S.S) ∈ maximalIdeal S.S := by
         rw [hmax]; push_cast; exact ha
-      rw [← residue_eq_zero_iff, map_sub, sub_eq_zero] at hm
-      rw [hm, map_sum]
+      rw [← residue_eq_zero_iff, (residue S.S).map_sub, sub_eq_zero] at hm
+      rw [hm, (residue S.S).map_finsetSum]
       simp only [map_mul, map_prod, map_pow, pMonomial, Function.comp]
     · intro b hb
       choose β hβ using fun I => residue_surjective (R := S.S) (b I)
@@ -153,11 +154,11 @@ theorem chartCoordsArePBasis : ChartCoordsArePBasis.{u} p := by
       have h1 : Desingularization.restrict w l ((β I - a I : S.S) : l) = 1 := le_antisymm (hle _) (not_lt.1 hne)
       have h2 := S.resInd (fun J => β J - a J) ⟨I, h1⟩
       have hm : (∑ J, (∏ k, S.W k ^ (J k : ℕ)) * (β J - a J) ^ p : S.S) ∈ maximalIdeal S.S := by
-        rw [← residue_eq_zero_iff, map_sum]
-        simp only [map_mul, map_prod, map_pow, map_sub, sub_pow_char, hβ]
+        rw [← residue_eq_zero_iff, (residue S.S).map_finsetSum]
+        simp only [map_mul, map_prod, map_pow, (residue S.S).map_sub, sub_pow_char, hβ]
         have hm0 : (g - ∑ I, (∏ k, S.W k ^ (I k : ℕ)) * a I ^ p : S.S) ∈ maximalIdeal S.S := by
           rw [hmax]; push_cast; exact ha
-        rw [← residue_eq_zero_iff, map_sub, sub_eq_zero, map_sum] at hm0
+        rw [← residue_eq_zero_iff, (residue S.S).map_sub, sub_eq_zero, (residue S.S).map_finsetSum] at hm0
         simp only [map_mul, map_prod, map_pow] at hm0
         simp only [mul_sub, Finset.sum_sub_distrib]
         rw [← hm0]
@@ -187,7 +188,7 @@ theorem chartCoordsArePBasis : ChartCoordsArePBasis.{u} p := by
       ι (∑ I, pMonomial p (Fin.append (Fin.append S.x S.y) S.W) I * a I ^ p) =
         ∑ I, pMonomial p (S.absoluteCoords p w) I * ι (a I) ^ p := by
     intro a
-    simp only [map_sum, map_mul, map_pow, pMonomial, map_prod, hco]
+    simp only [ι.map_finsetSum, map_mul, map_pow, pMonomial, map_prod, hco]
   refine ⟨fun f hf => ?_, fun a ha h0 I => ?_⟩
   · obtain ⟨g, rfl⟩ := hmemR f hf
     obtain ⟨a, ha, -⟩ := hK2 g

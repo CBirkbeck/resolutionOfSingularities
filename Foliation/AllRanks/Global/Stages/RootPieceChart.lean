@@ -57,7 +57,7 @@ theorem rootPiece_map_mem_adjoin {M : Type v} [CommRing M] {r : ℕ} (ci : Blowu
     rw [this, hcomp]; exact hsub _ ⟨m, rfl⟩
   | add x y hx hy ihx ihy =>
     have : (⟨x + y, Subalgebra.add_mem _ hx hy⟩ : ci.chartRing) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-    rw [this, map_add]; exact IntermediateField.add_mem _ ihx ihy
+    rw [this, RingHom.map_add]; exact IntermediateField.add_mem _ ihx ihy
   | mul x y hx hy ihx ihy =>
     have : (⟨x * y, Subalgebra.mul_mem _ hx hy⟩ : ci.chartRing) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
     rw [this, map_mul]; exact IntermediateField.mul_mem _ ihx ihy

@@ -62,7 +62,7 @@ theorem exists_factor (hsh : IsSemistableShape w C x W θ) : ∃ (m : ℕ) (G : 
   set G : Polynomial (MvPolynomial (Fin s) (valuationRing C w)) := ∑ n ∈ Finset.range N, Polynomial.monomial n (q n) with hG
   have hcoef : ∀ k, G.coeff k = if k < N then q k else 0 := by
     intro k
-    simp [hG, Polynomial.coeff_monomial, Finset.mem_range]
+    simp only [hG, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hcf : cf μ.natDegree = 1 := by
     simp only [cf]
     rw [hmonic.coeff_natDegree]

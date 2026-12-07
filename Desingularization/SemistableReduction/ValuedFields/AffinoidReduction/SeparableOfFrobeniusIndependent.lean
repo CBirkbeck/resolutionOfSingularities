@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.SeparableGenerator
 universe u
 
@@ -71,7 +72,7 @@ theorem isSeparable_of_linearIndependent_frobenius (B : Subfield P) {m : ℕ} (y
       intro r
       have hpoly : (∑ i, MvPolynomial.C (⟨d l i, hdE l i⟩ : E) * U (i, r)) = 0 := by
         ext α
-        simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero]
+        simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply]
         by_cases hα : α ∈ Sα
         · have := hd l (r, ⟨α, hα⟩)
           simp only at this

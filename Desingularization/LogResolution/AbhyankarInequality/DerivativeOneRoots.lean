@@ -49,7 +49,7 @@ theorem exists_mem_sub_lt_one_of_derivative_eq_one {D E : IntermediateField k Ω
   have hq : ∀ j, q.coeff j = c j := by
     intro j
     have hs : q.coeff j = if j ∈ G.support then c j else 0 := by
-      simp only [q, finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq']
+      simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq']
     rw [hs]
     split_ifs with hj
     · rfl

@@ -61,10 +61,10 @@ theorem prod_nnnorm_boundaryCoord_le_logScale (C : ValuationChart (normValuation
   rcases i with j | j
   · show _ ≤ ‖C.x j‖₊
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
-    exact mul_le_of_le_one_right zero_le (Finset.prod_le_one (fun _ _ => zero_le) fun i _ => hle i)
+    exact mul_le_of_le_one_right zero_le (Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i)
   · show _ ≤ ‖(1 : Ω)‖₊
     rw [nnnorm_one]
-    exact Finset.prod_le_one (fun _ _ => zero_le) fun i _ => hle i
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i
 
 theorem isContractiveOnDisc_of_isAffineModel (A : FormalFlow L) {B : Subalgebra (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (normValuation Ω)) Ω} (hB : IsAffineModel (normValuation Ω) L B) {s : ℝ≥0}
     (h : ∀ n : L, (n : Ω) ∈ B → CoeffBounded A s ‖(n : Ω)‖₊ n) : A.IsContractiveOnDisc s := by

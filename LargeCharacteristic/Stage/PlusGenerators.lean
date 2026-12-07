@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.GeneralStep
 import LargeCharacteristic.Stage.GradedLocal
 
@@ -95,7 +96,7 @@ theorem isHomogeneousIdealOf_comap {n m : ℕ} {S : Subalgebra R (Laurent R n)}
   show AddMonoidAlgebra.mapDomain f (Laurent.component (x : Laurent R n) l) =
     Laurent.component (φ x : Laurent R m) (f l)
   rw [hφ, Laurent.component, Laurent.component, mapDomain_monomial,
-    AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply hf]
+    AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective hf]
 
 theorem baseDegree_injective :
     Function.Injective (baseDegree : (Fin r → ℤ) → (Fin (r + 1) → ℤ)) := by
@@ -353,7 +354,7 @@ theorem span_eq_maximalIdeal [IsNoetherianRing st.algebra] (M j : ℕ) (hM : 1 �
       algebraMap (D.next M j hM).algebra (Localization.AtPrime (qp.comap (D.toPlus M j hM))) h ∈
         Ideal.span (Set.range fun i => algebraMap (D.next M j hM).algebra
           (Localization.AtPrime (qp.comap (D.toPlus M j hM))) (t' i)) := by
-    rw [← map_mul, heq, map_sum]
+    rw [← map_mul, heq, RingHom.map_finsetSum]
     exact Ideal.sum_mem _ fun i _ => by
       rw [map_mul]
       exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)

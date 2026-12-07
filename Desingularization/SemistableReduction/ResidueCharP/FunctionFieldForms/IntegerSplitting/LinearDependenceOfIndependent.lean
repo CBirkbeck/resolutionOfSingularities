@@ -44,7 +44,7 @@ theorem FiniteUniformizedExtensionInField.exists_linearDependence_over_subfield_
     have := congrFun he k
     have h2 : (∑ i, a i k * (e' i : g.Eb)) = 0 := by
       have := congrArg (fun x : L'.E => (x : g.Eb)) this
-      simpa only [Matrix.mulVec, dotProduct, A, AddSubmonoidClass.coe_finset_sum, Subfield.coe_mul,
+      simpa only [Matrix.mulVec, dotProduct, A, AddSubmonoidClass.coe_finsetSum, Subfield.coe_mul,
         Pi.zero_apply, ZeroMemClass.coe_zero] using this
     rw [h2, zero_smul]
 

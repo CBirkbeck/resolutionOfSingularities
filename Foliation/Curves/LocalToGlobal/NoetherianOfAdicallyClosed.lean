@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 universe u
@@ -188,7 +189,7 @@ theorem isNoetherianRing_of_fg_ideals_adicClosed (hfg : (maximalIdeal R).FG)
     have hK : ∀ d, coeff d K ∈ maximalIdeal R := by
       intro d
       have h := congrArg (coeff d) hπK
-      rw [coeff_map, coeff_zero] at h
+      rw [coeff_map, MvPolynomial.coeff_zero_apply] at h
       exact (residue_eq_zero_iff _).1 h
     have hdec : H = ∑ f ∈ T0, Q f * Lf f + K := by simp [K]
     have hself : eval x (homogeneousComponent n H) = eval x H := by

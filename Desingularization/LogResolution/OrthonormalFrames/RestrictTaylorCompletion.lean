@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.OrthonormalFrames.AlgebraicIndependentSpanOfReduction
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -145,7 +146,7 @@ lemma exists_isBoundedPolynomialCombination_norm_sub_lt_one (f : Fin m → Desin
     have e : (⟨D, hDB⟩ : Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) = ⟨Zs, hasBoundedCoeffs_coe _⟩ - ∑ i, (⟨Gs i, hGsB i⟩ : Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P) *
         ⟨Bs i, hasBoundedCoeffs_coe _⟩ := by
       apply Subtype.ext; simp [hD]
-    rw [e, map_sub, map_sum]
+    rw [e, (boundedSeriesToCompletion m P).map_sub, (boundedSeriesToCompletion m P).map_finsetSum]
     simp only [map_mul]
     rfl
   rw [hΦD, norm_boundedSeriesToCompletion]

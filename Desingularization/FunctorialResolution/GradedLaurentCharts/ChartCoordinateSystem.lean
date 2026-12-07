@@ -105,7 +105,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.replac
     | add x y _ _ hx hy =>
       obtain ⟨x1, N1, h1⟩ := hx; obtain ⟨x2, N2, h2⟩ := hy
       refine ⟨x1 * gz ^ N2 + x2 * gz ^ N1, N1 + N2, ?_⟩
-      rw [map_add, map_mul, map_mul, map_pow, map_pow, ← h1, ← h2]; ring
+      rw [RingHom.map_add, map_mul, map_mul, map_pow, map_pow, ← h1, ← h2]; ring
     | neg x _ hx =>
       obtain ⟨x1, N1, h1⟩ := hx
       exact ⟨-x1, N1, by rw [map_neg, ← h1]; ring⟩

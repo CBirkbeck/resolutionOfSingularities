@@ -48,8 +48,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   let q₁ : S₁ →+* S₁ ⧸ Ideal.span {G.FFn} := Ideal.Quotient.mk _
   let q₂ := algebraMap (S₁ ⧸ Ideal.span {G.FFn}) (Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g))
   let q₃ : Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g) →+* _ := Ideal.Quotient.mk
-    (Ideal.span {algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g))
-        (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k)))})
+    (Ideal.span {(algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g))
+        (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})
   let Gm : S₁ →+* R ⧸ I := F.comp (G.modπ.toRingHom.comp (q₃.comp (q₂.comp q₁)))
   have hGs : ∀ s, Gm (G.ι₁ s) = Ideal.Quotient.mk I (J (G.ι₁ s)) := by
     intro s

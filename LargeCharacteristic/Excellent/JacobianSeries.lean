@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.Defs
 import LargeCharacteristic.Excellent.JacobianSeriesAlgebra
 import LargeCharacteristic.Excellent.JacobianSeriesField
@@ -95,7 +96,7 @@ theorem jacobianSeries_derivT_kills {p : ℕ} [CharP κ p] {n m : ℕ} (F : Subf
     (f : MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ)) (hf : f ∈ jacobianSeries_sub p F n m) :
     D f = 0 := by
   ext β α
-  rw [hD, MvPolynomial.coeff_zero, map_zero]
+  rw [hD, MvPolynomial.coeff_zero_apply, map_zero]
   by_cases h : MvPowerSeries.coeff (α + Finsupp.single i 1) (MvPolynomial.coeff β f) = 0
   · rw [h, mul_zero]
   · have hp := ((jacobianSeriesNormal_mem_sub_iff.1 hf β).2 _).2 h i
@@ -110,7 +111,7 @@ theorem jacobianSeries_derivX_kills {p : ℕ} [CharP κ p] {n m : ℕ} (F : Subf
     (f : MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ)) (hf : f ∈ jacobianSeries_sub p F n m) :
     D f = 0 := by
   ext β α
-  rw [hD, MvPolynomial.coeff_zero, map_zero]
+  rw [hD, MvPolynomial.coeff_zero_apply, map_zero]
   by_cases h : MvPowerSeries.coeff α (MvPolynomial.coeff (β + Finsupp.single j 1) f) = 0
   · rw [h, mul_zero]
   · have h' : MvPolynomial.coeff (β + Finsupp.single j 1) f ≠ 0 := fun h0 => h (by rw [h0, map_zero])
@@ -127,7 +128,7 @@ theorem jacobianSeries_derivC_kills {p : ℕ} {n m : ℕ} (F : Subfield κ) (δ 
     (f : MvPolynomial (Fin m) (MvPowerSeries (Fin n) κ)) (hf : f ∈ jacobianSeries_sub p F n m) :
     D f = 0 := by
   ext β α
-  rw [hD, MvPolynomial.coeff_zero, map_zero]
+  rw [hD, MvPolynomial.coeff_zero_apply, map_zero]
   exact hδ _ ((jacobianSeriesNormal_mem_sub_iff.1 hf β).2 α).1
 
 open scoped Classical in
@@ -216,13 +217,13 @@ theorem jacobianSeries_derivC_gen {n m : ℕ} (δ : κ →+ κ) (hδ1 : δ 1 = 0
       split_ifs <;> simp
     · simp
   · ext β α
-    rw [hD, MvPolynomial.coeff_C, MvPolynomial.coeff_zero, map_zero]
+    rw [hD, MvPolynomial.coeff_C, MvPolynomial.coeff_zero_apply, map_zero]
     split_ifs
     · rw [MvPowerSeries.coeff_X]
       split_ifs <;> simp [hδ1]
     · simp
   · ext β α
-    rw [hD, MvPolynomial.coeff_X, MvPolynomial.coeff_zero, map_zero]
+    rw [hD, MvPolynomial.coeff_X, MvPolynomial.coeff_zero_apply, map_zero]
     split_ifs
     · rw [MvPowerSeries.coeff_one]
       split_ifs <;> simp [hδ1]
@@ -238,7 +239,7 @@ theorem jacobianSeries_derivT_gen {n m : ℕ} (i : Fin n)
   classical
   refine ⟨fun c => ?_, fun i' => ?_, fun j => ?_⟩
   · ext β α
-    rw [hD, MvPolynomial.coeff_C, MvPolynomial.coeff_zero, map_zero]
+    rw [hD, MvPolynomial.coeff_C, MvPolynomial.coeff_zero_apply, map_zero]
     split_ifs
     · rw [MvPowerSeries.coeff_C, if_neg (jacobianSeries_add_single_ne_zero α i), mul_zero]
     · simp
@@ -252,11 +253,11 @@ theorem jacobianSeries_derivT_gen {n m : ℕ} (i : Fin n)
         simp
       · rw [if_neg (fun h => hα ((jacobianSeries_add_single_eq α i' i').1 h).1), if_neg hα, mul_zero]
     · rw [MvPowerSeries.coeff_X, if_neg (fun h => h2 ((jacobianSeries_add_single_eq α i i').1 h).2),
-        mul_zero, MvPolynomial.coeff_zero, map_zero]
+        mul_zero, MvPolynomial.coeff_zero_apply, map_zero]
     · simp only [MvPolynomial.coeff_one, if_neg h1, map_zero, mul_zero]
     · simp
   · ext β α
-    rw [hD, MvPolynomial.coeff_X, MvPolynomial.coeff_zero, map_zero]
+    rw [hD, MvPolynomial.coeff_X, MvPolynomial.coeff_zero_apply, map_zero]
     split_ifs
     · rw [MvPowerSeries.coeff_one, if_neg (jacobianSeries_add_single_ne_zero α i), mul_zero]
     · simp
@@ -271,7 +272,7 @@ theorem jacobianSeries_derivX_gen {n m : ℕ} (j : Fin m)
   refine ⟨fun a => ?_, fun j' => ?_⟩
   · ext β α
     rw [hD, MvPolynomial.coeff_C, if_neg (fun h => jacobianSeries_add_single_ne_zero β j h.symm),
-      map_zero, mul_zero, MvPolynomial.coeff_zero, map_zero]
+      map_zero, mul_zero, MvPolynomial.coeff_zero_apply, map_zero]
   · ext β α
     rw [hD, MvPolynomial.coeff_X]
     by_cases hjj : j' = j
@@ -284,7 +285,7 @@ theorem jacobianSeries_derivX_gen {n m : ℕ} (j : Fin m)
           if_neg (Ne.symm hβ)]
         simp
     · rw [if_neg (fun h => hjj ((jacobianSeries_add_single_eq β j j').1 h.symm).2), if_neg hjj,
-        MvPolynomial.coeff_zero]
+        MvPolynomial.coeff_zero_apply]
       simp
 
 theorem jacobianSeries_adjoin_clear {R K : Type u} [CommRing R] [Field K] (π : R →+* K)

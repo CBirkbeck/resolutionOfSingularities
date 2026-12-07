@@ -42,7 +42,7 @@ theorem norm_sub_le_mul_of_mem_closure {j : Ω →+* Ω} (hj : ∀ z, ‖j z‖ 
   have hcl : IsClosed {x | ‖j x - x‖ ≤ θ * ‖x‖} :=
     isClosed_le ((hc.sub continuous_id).norm) (continuous_const.mul continuous_norm)
   intro x hx
-  exact closure_minimal hS hcl hx
+  exact closure_minimal (by intro y hy; exact hS y hy) hcl hx
 
 end PushedEmbedding
 end Desingularization.SemistableReduction.FormalFlows

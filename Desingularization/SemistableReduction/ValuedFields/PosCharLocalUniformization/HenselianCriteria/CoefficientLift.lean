@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.HenselianCriteria.LiftingContext
 open IntermediateField Polynomial
 open scoped NNReal
@@ -48,7 +49,7 @@ lemma coeff_mvPolynomialLift (q : MvPolynomial (Fin n) (liftingBase w C)) (d : F
   · rw [MvPolynomial.notMem_support_iff.1 h, coeffLift_zero]
 
 lemma mvPolynomialLift_zero : liftMvPolynomial (0 : MvPolynomial (Fin n) (liftingBase w C)) = 0 := by
-  ext d; rw [coeff_mvPolynomialLift, MvPolynomial.coeff_zero, MvPolynomial.coeff_zero, coeffLift_zero]
+  ext d; rw [coeff_mvPolynomialLift, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply, coeffLift_zero]
 
 lemma valuation_mvPolynomialLift_le (q : MvPolynomial (Fin n) (liftingBase w C)) (d : Fin n →₀ ℕ) :
     w (((liftMvPolynomial q).coeff d : C) : Ω) ≤ 1 := by rw [coeff_mvPolynomialLift]; exact (residue_coeffLift _).1
@@ -77,7 +78,7 @@ lemma coeff_polynomialLift (G : Polynomial (MvPolynomial (Fin n) (liftingBase w 
     (liftPolynomial G).coeff i = liftMvPolynomial (G.coeff i) := by
   classical
   rw [liftPolynomial, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

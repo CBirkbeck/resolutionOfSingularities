@@ -48,6 +48,7 @@ lemma exists_scaled_kernel_series_norm_coeff_le_lt_one (hnorm : ∀ r : ℝ, 0 �
       rw [smul_mul_smul_comm, inv_mul_cancel₀ hlne, one_smul]
     rw [e, evalSeries_mul hφ h1R hz (isRestricted_smul _ hc) hgnR, evalSeries_mul hφ h1R hz (isRestricted_smul _ hc) hg'R, hg'z]
 
+set_option maxHeartbeats 850000 in
 lemma exists_kernel_series_norm_coeff_le_mul_supN (hT : TateDivisionWithBounds.{u}) [CompleteSpace K'] (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ c ∈ K', ‖c‖ = r)
     (hx : ∀ a, ‖x a‖ ≤ 1) (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (hz : ∀ a, ‖z a‖ ≤ 1)
     (hrel : ResidueRelationsLift K' x)
@@ -83,7 +84,8 @@ lemma exists_kernel_series_norm_coeff_le_mul_supN (hT : TateDivisionWithBounds.{
   refine ⟨∑ l, (μ l • c l) * g' l, isRestr_sum _ _ fun l _ => hR l, ?_, fun I => ?_, ?_⟩
   · rw [evalSeries_sum norm_subtype_le h1P hx _ _ fun l _ => hR l]
     refine Finset.sum_eq_zero fun l _ => ?_
-    rw [evalSeries_mul norm_subtype_le h1P hx (isRestricted_smul _ (hcR l)) (hg'R l), hg'0 l, mul_zero]
+    rw [evalSeries_mul norm_subtype_le h1P hx
+      (a := μ l • c l) (b := g' l) (isRestricted_smul _ (hcR l)) (hg'R l), hg'0 l, mul_zero]
   · rw [map_sum]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg
       (mul_nonneg hθ0' (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg D)) fun l _ => ?_

@@ -49,7 +49,7 @@ theorem exists_basis_mul_repr_totalDegree_le_of_charP {r : ℕ} (bb : Fin r → 
   have hrow : ∀ (y : Fin (Module.finrank K E) → K) j,
       ∑ l, Am l j * y l ^ p ^ D = fb.repr (∑ l, y l ^ p ^ D • t l) j := by
     intro y j
-    simp [Am, map_sum, Finsupp.coe_finset_sum, Finset.sum_apply, mul_comm]
+    simp [Am, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply, mul_comm]
   have hinj : ∀ y : Fin (Module.finrank K E) → K, (∀ j, ∑ l, Am l j * y l ^ p ^ D = 0) → y = 0 := by
     intro y hy
     have h0 : fb.repr (∑ l, y l ^ p ^ D • t l) = 0 := by

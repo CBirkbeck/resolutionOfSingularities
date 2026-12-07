@@ -43,7 +43,7 @@ theorem height_le_of_natCast_notMem {p : ℕ} [Fact p.Prime] {Λ κ : Type u} [C
     (MvPolynomial (Fin N) (Localization.AtPrime (Q.comap (C : Λ →+* MvPolynomial (Fin N) Λ))))))
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing,
     IsLocalization.AtPrime.ringKrullDim_eq_height (Q.comap (C : Λ →+* MvPolynomial (Fin N) Λ)), e1,
-    Nat.card_eq_fintype_card, Fintype.card_fin] at h3
+    ENat.card_eq_coe_fintype_card, Fintype.card_fin] at h3
   have h4 : Q.height ≤ (Q.comap (C : Λ →+* MvPolynomial (Fin N) Λ)).height + N := by exact_mod_cast h3
   refine h4.trans ?_
   push_cast

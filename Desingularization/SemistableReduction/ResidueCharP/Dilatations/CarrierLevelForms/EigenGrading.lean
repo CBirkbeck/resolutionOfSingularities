@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.GlobalPresentations.StablePresentations
 
 open MvPowerSeries
@@ -137,7 +138,7 @@ theorem eq_zero_of_sum_mem_weightSubmodule_eq_zero (he : Function.Surjective e) 
     omega
   intro l0 hl0
   have hc := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (m l0))) hzero
-  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at hc
+  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at hc
   rw [Finset.sum_eq_single l0 (fun l hl hne => by
       rw [MvPolynomial.coeff_monomial, if_neg (fun h => hne (hinj l hl l0 hl0 h))])
     (fun h => absurd hl0 h), MvPolynomial.coeff_monomial, if_pos rfl] at hc

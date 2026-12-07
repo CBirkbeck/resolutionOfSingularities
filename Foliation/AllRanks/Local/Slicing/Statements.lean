@@ -357,6 +357,7 @@ def LiftedChartIsOfRationalType : Prop :=
       Set.range C'.transcendenceBasis = Set.range (fun j => ((tE j : R'E) : E)) ∧
       ∀ (z : E) (h : z ∈ C'.R) (h' : z ∈ R'E), C'.toAmbient ⟨z, h⟩ = Q.extendedPoint (ι ⟨z, h'⟩)
 
+set_option synthInstance.maxHeartbeats 100000 in
 def VectorFieldTransportToCompletion : Prop :=
   ∀ (n ρ : ℕ) (E : Type u) [Field E] [Algebra k E] (D : UniformizationData k Ω E) (P : SliceChoices D) (Q : SliceLiftChoices P), Q.IsAdmissible n ρ →
   ∀ (xf xg : Fin Q.sliceChart.r → E) (tf tg : Fin Q.sliceChart.d → E) (al' : Fin Q.sliceChart.c → Fin D.numBoundary → ℤ) (yf yg : Fin Q.sliceChart.c → E)

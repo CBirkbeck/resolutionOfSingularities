@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Global.Stages.StageDataStep
 
 noncomputable section
@@ -109,7 +110,7 @@ lemma coeffwiseMap_coeff (d : IntDerivation A) (p : MvPolynomial (Fin n) A) (u :
   · rw [notMem_support_iff.mp h, map_zero]
 
 lemma coeffwiseMap_add (d : IntDerivation A) (p q : MvPolynomial (Fin n) A) : coeffwiseMap d (p + q) = coeffwiseMap d p + coeffwiseMap d q := by
-  ext u; simp only [coeffwiseMap_coeff, coeff_add, map_add]
+  ext u; simp only [coeffwiseMap_coeff, MvPolynomial.coeff_add_apply, map_add]
 
 lemma coeffwiseMap_monomial (d : IntDerivation A) (u : Fin n →₀ ℕ) (a : A) :
     coeffwiseMap d (monomial u a) = monomial u (d a) := by

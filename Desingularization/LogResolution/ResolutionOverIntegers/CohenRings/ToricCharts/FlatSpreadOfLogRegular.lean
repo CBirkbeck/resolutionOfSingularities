@@ -49,7 +49,7 @@ theorem exists_away_containing_logCoordinates {A R : Subalgebra Λ K} (hloc : Is
     (g : ι → K) (hg : ∀ i, g i ∈ spanIn R {e}) : ∃ s ∈ A, IsUnitIn R s ∧ (∀ q ∈ C.Q, unitMonomial C.e q ∈ away A s) ∧
       (∀ i, C.y i ∈ away A s) ∧ ∀ i, ∃ c ∈ away A s, g i = c * e := by
   classical
-  obtain ⟨S, hS⟩ := C.fg
+  obtain ⟨S, hS, -⟩ := C.fg.exists_minimal_closure_eq
   have : ∀ i, ∃ c : R, g i = c * e := fun i => by
     obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 (hg i)
     exact ⟨c, hc.symm⟩

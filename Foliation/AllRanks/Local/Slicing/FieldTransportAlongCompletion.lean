@@ -19,6 +19,7 @@ theorem exists_dU : ∃ dU : Derivation k (SliceCompletionWithVariable Q.sliceCh
 
 set_option maxHeartbeats 4000000 in
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem exists_fieldTransport_completion {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) (h6 : SliceProperties k Ω) (θ : Derivation k E E) (hθ : θ ∈ P.chartFoliationLogDerivations)
     (θh : Derivation k (ChartCompletion P.chart) (ChartCompletion P.chart)) (hθh : IsCompletionDerivationExtension P.chart Q.completionMap θ θh) :
     ∃ Th : Derivation k (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField, Q.IsMeromorphicContinuous Th ∧

@@ -109,7 +109,9 @@ open Classical in
 theorem iUnion_filter_ne_top {Y : Scheme.{u}} (L : List Y.IdealSheafData) :
     ⋃ D ∈ L.filter (fun D => decide (D ≠ ⊤)), (D.support : Set Y) = ⋃ D ∈ L, (D.support : Set Y) := by
   apply Set.Subset.antisymm
-  · exact Set.biUnion_subset_biUnion_left (fun D hD => (List.mem_filter.mp hD).1)
+  · intro x hx
+    obtain ⟨D, hD, hDx⟩ := Set.mem_iUnion₂.mp hx
+    exact Set.mem_iUnion₂.mpr ⟨D, (List.mem_filter.mp hD).1, hDx⟩
   · intro x hx
     rw [Set.mem_iUnion₂] at hx ⊢
     obtain ⟨D, hD, hx⟩ := hx

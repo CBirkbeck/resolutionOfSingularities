@@ -77,7 +77,7 @@ lemma reduceModMaximal_mul {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set
 
 lemma reduceModMaximal_add {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (z : Set K) F) (hG : HasCoeffsIn (z : Set K) G) :
     reduceModMaximal z (F + G) = reduceModMaximal z F + reduceModMaximal z G := by
-  rw [← map_liftToSubalgebra hF, ← map_liftToSubalgebra hG, ← map_add, reduceModMaximal_map, reduceModMaximal_map, reduceModMaximal_map, map_add]
+  rw [← map_liftToSubalgebra hF, ← map_liftToSubalgebra hG, ← RingHom.map_add, reduceModMaximal_map, reduceModMaximal_map, reduceModMaximal_map, RingHom.map_add]
 
 lemma reduceModMaximal_C (x : z) : reduceModMaximal z (C (x : K) : MvPowerSeries σ K) = C (IsLocalRing.residue z x) := by
   have : (C (x : K) : MvPowerSeries σ K) = map (subalgebraVal z) (C x) := by rw [map_C]; rfl

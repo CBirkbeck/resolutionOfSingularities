@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.ExtendedAction
 open IntermediateField MvPolynomial
 open scoped NNReal
@@ -37,7 +38,7 @@ theorem exists_extendedAct_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussT
     simp only [m, coe_evalTupleHom, eval₂_monomial, Finsupp.prod_pow]; rfl
   have hpsum : evalTupleHom (le_sup_left : K ≤ adjoinParams K a) (mem_adjoinParams K a) p = ∑ d ∈ p.support, m d := by
     conv_lhs => rw [p.as_sum]
-    rw [map_sum]
+    rw [RingHom.map_finsetSum]
   have hu1 : ∀ d, ‖((m d / evalTupleHom (le_sup_left : K ≤ adjoinParams K a) (mem_adjoinParams K a) p : adjoinParams K a) : Ω)‖ ≤ 1 :=
     fun d => by
       rw [IntermediateField.coe_div, norm_div, div_le_one (norm_pos_iff.2 hip), hm, norm_mul,
@@ -61,7 +62,7 @@ theorem exists_extendedAct_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussT
     have e1 : valuationRingToField (adjoinParams K a) (∑ d ∈ p.support, uV d * valuationRingInclusion (le_sup_left : K ≤ adjoinParams K a) (c d)) - 1 =
         ∑ d ∈ p.support, ((m d : adjoinParams K a) : Ω) /
           ((evalTupleHom (le_sup_left : K ≤ adjoinParams K a) (mem_adjoinParams K a) p : adjoinParams K a) : Ω) * (((c d : K) : Ω) - 1) := by
-      rw [map_sum]
+      rw [RingHom.map_finsetSum]
       conv_lhs => rw [← hs]
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun d _ => ?_
@@ -77,7 +78,7 @@ theorem exists_extendedAct_evalTupleHom_eq_mul [CompleteSpace Ω] (hG : IsGaussT
       (fun d => C (uV d) * MvPolynomial.map (valuationRingInclusion (le_sup_left : K ≤ adjoinParams K a)) (C (c d)))
       (fun d _ => isHenselianFunctionWithResidue_mul (isHenselianFunctionWithResidue_apply _) (isHenselianFunctionWithResidue_map_valuationRingInclusion (le_sup_left : K ≤ adjoinParams K a) (hg d)))
     convert this using 1
-    simp only [map_sum, map_mul, map_C]
+    simp only [RingHom.map_finsetSum, map_mul, map_C]
   · intro P s h
     obtain ⟨h1, h2, -⟩ := extendedAct_spec hG ℓ hℓ P s h
     have hPK : IsIsometricPoint (restrictValuation (normValuation Ω) K) (P.comp (inclusion (le_sup_left : K ≤ adjoinParams K a))) :=

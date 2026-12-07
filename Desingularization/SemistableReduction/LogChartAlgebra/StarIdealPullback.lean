@@ -40,7 +40,7 @@ theorem subset_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {t : K} (
   rw [this]; exact Submodule.smul_mem _ _ ht
 
 theorem spanIn_monomials_eq_self {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : Desingularization.LogRegularModels.spanIn R (Desingularization.LogRegularModels.monomials π R) = R := by
-  apply Set.Subset.antisymm (spanIn_subset_of_subset fun m hm => hm.1)
+  apply Set.Subset.antisymm (spanIn_subset_of_subset fun m (hm : m ∈ Desingularization.LogRegularModels.monomials π R) => hm.1)
   exact subset_spanIn_of_isUnitIn_mem (Submodule.subset_span (one_mem_mono hπ)) (Localizations.isUnitIn_one R)
 
 theorem starIdeal_eq_self_of_not_le {π : Desingularization.LogRegularModels.IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ} (hπ : π R ⊆ R)

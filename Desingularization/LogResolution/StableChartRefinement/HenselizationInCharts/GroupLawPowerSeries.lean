@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.HenselizationInCharts.ExtendedTaylorMap
 open IntermediateField
 open scoped NNReal

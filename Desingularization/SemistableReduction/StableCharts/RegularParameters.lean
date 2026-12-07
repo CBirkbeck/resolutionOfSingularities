@@ -16,6 +16,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 theorem CenterSubalgebraNormValuation.normValuation_eq_nnnorm (f : Ω) : normValuation Ω f = ‖f‖₊ := rfl
 
+set_option maxHeartbeats 850000 in
 theorem existsRegularParameters_of_regularAtCenterOfStandardEtale (hReg : ExistsRegularParametersOfStandardEtaleAdjoin k Ω (normValuation Ω)) (hRes : ExistsAlgebraicIndependentResiduesEqResidueTrdeg (X := X) (Y := Y)) : ExistsRegularParameters (X := X) (Y := Y) := by
   classical
   intro Z jm hjm hZ A₂ C₂' A₂' hC2 H₀ hGen

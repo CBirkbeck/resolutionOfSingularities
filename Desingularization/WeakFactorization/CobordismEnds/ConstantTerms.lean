@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.CobordismEnds.MaximalWeightQuotients
 import Desingularization.WeakFactorization.InvariantCharts.DegreeZeroParts
 import Desingularization.WeakFactorization.Cobordism.DegreeCharts.RatiosAndLocalization

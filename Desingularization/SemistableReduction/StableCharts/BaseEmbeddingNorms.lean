@@ -88,7 +88,7 @@ theorem isAdmissible_evalPoint_restrictPoint (Y : PushedEmbedding X) (hF : Pushe
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
     rw [norm_mul, norm_prod]
     refine mul_le_one₀ (hR _).1 (Finset.prod_nonneg fun _ _ => norm_nonneg _) ?_
-    refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_
+    refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hσ i)
   refine ⟨hle, fun q hq => ?_⟩
@@ -102,7 +102,7 @@ theorem isAdmissible_evalPoint_restrictPoint (Y : PushedEmbedding X) (hF : Pushe
     simpa [Desingularization.restrict, normValuation, NormedField.valuation_apply] using h
   | zero => simp
   | add x y _ _ hx hy =>
-    rw [map_add]
+    rw [RingHom.map_add]
     exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hx hy)
   | smul x y _ hy =>
     rw [smul_eq_mul, map_mul, norm_mul]

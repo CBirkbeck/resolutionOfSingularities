@@ -69,7 +69,7 @@ theorem exists_coeffs_monomialEval_mul_pow_eq_sum (hξ : ∀ f : O, ‖ξ f‖ =
     · rw [← frobeniusRootHom_monomialMulPowBasis hO hc e hroot ξ bas J i]
       have hsum : monomialMulPowBasis hO bas J i = ∑ i', substCoord hO hc (αO i') * bas i' := by
         apply Subtype.ext
-        rw [hgα, AddSubmonoidClass.coe_finset_sum]
+        rw [hgα, AddSubmonoidClass.coe_finsetSum]
         rfl
       rw [hsum, map_sum]
       refine Finset.sum_congr rfl fun i' _ => ?_

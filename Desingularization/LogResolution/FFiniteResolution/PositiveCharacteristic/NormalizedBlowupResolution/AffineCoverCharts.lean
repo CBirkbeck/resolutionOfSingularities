@@ -91,7 +91,7 @@ structure AffineCoverChart (J : IdealSheaf k K) (I₀ : X₀.IdealSheafData) whe
 
 variable {M₀} {J : IdealSheaf k K} {I₀ : X₀.IdealSheafData}
 
-def AffineCoverChart.blowupCenterGenerators (ch : AffineCoverChart M₀ J I₀) (s d : ℕ) : Set K :=
+noncomputable def AffineCoverChart.blowupCenterGenerators (ch : AffineCoverChart M₀ J I₀) (s d : ℕ) : Set K :=
   spanPowMulIntegralClosurePow (SectionSubalgebras.sectionsSubalgebra M₀ ch.U ch.hη) (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization (SectionSubalgebras.sectionsSubalgebra M₀ ch.U ch.hη)) ch.c ch.S s d
 
 theorem integralClosureSpanPow_subset_normalization [Desingularization.LogResolution.FFiniteCharPos k] (ch : AffineCoverChart M₀ J I₀) (d : ℕ) :
@@ -145,7 +145,7 @@ theorem isCoherentIdeal_pullback_idealOfSheaf [Desingularization.LogResolution.F
     ⟨ch.csub.trans (le_normalization _), fun R hR => ?_⟩, ch.cne⟩
   exact pullback_idealOfSheaf_eq_spanIn M₀ I₀ ch.U.2 ch.hη ch.cgen (LocalSubalgebras.mem_spec_iff.1 hR).1 ((le_normalization _).trans (LocalSubalgebras.le_of_mem_spec hR))
 
-def powMulIntegralClosurePowIdeal (M₀ : FunctionFieldModel X₀ k K) (I₀ : X₀.IdealSheafData) (J : IdealSheaf k K) (s d : ℕ) : IdealSheaf k K :=
+noncomputable def powMulIntegralClosurePowIdeal (M₀ : FunctionFieldModel X₀ k K) (I₀ : X₀.IdealSheafData) (J : IdealSheaf k K) (s d : ℕ) : IdealSheaf k K :=
   mulIdeal (powIdeal (pullback M₀.space (M₀.idealOfSheaf I₀)) s) (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.integralClosureIdeal (powIdeal J d))
 
 theorem isCoherentIdeal_powMulIntegralClosurePowIdeal [Desingularization.LogResolution.FFiniteCharPos k] (hV : IsNormalSeparatedVariety (NormalizationModels.normalizationModel M₀ hNF).space) (hJ : IsCoherentIdeal (NormalizationModels.normalizationModel M₀ hNF).space J)

@@ -94,6 +94,16 @@ theorem essentiallyEtale_localization_adjoin {F0 κ' : IntermediateField k E} (h
     | add x y hx hy ihx ihy => exact φ.range.add_mem ihx ihy
     | mul x y hx hy ihx ihy => exact φ.range.mul_mem ihx ihy
   let B := φ.range
+  let C := localizationAt (Foliation.AllRanks.Local.GradedData.rationalChartPolynomialAlgebra κ' z) Pm
+  letI : CommRing P := P.toCommRing
+  letI : CommRing B := B.toCommRing
+  letI : CommRing C := C.toCommRing
+  let aPB : Algebra P B := B.algebra
+  let aBC : Algebra B C := B.toAlgebra
+  let aPC : Algebra P C := (Subalgebra.inclusion hPC).toRingHom.toAlgebra
+  letI : @IsScalarTower P B C aPB.toSMul aBC.toSMul aPC.toSMul :=
+    @IsScalarTower.of_algebraMap_eq P B C P.toCommSemiring B.toCommSemiring C.toSemiring
+      aPB aBC aPC (fun _ => rfl)
   let M : Submonoid B :=
     { carrier := {b | (((b : localizationAt (Foliation.AllRanks.Local.GradedData.rationalChartPolynomialAlgebra κ' z) Pm)) : E) ∉ Pm}
       one_mem' := one_not_mem_Pm hPm
