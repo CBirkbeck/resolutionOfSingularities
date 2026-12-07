@@ -116,7 +116,7 @@ theorem exists_generators_componentIdeal (L : AlgebraicLemmas vk) (hCubeChartsOv
       rw [e]
       exact mul_mem_span hsb.2.2 (span_subset_span_of_le hA0R1 hm)
     · intro x hx
-      refine ⟨span_subset_of_subset (fun y hy => hA0R1 hy.1) hx, fun R'' hR'' hle => ?_⟩
+      refine ⟨span_subset_of_subset (by intro y hy; exact hA0R1 hy.1) hx, fun R'' hR'' hle => ?_⟩
       have hspec := hCpts R'' hR'' ((Subalgebra.map_mono hA0R1).trans hle)
       have h2 : i x * vd ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R'' ((fun y => y * vd) '' (i '' Mh)) := mul_mem_span_image_mul_right vd (map_mem_span_image i hle hx)
       rw [← (L.idls.at_pt (isOpenSubspace_self L B.F.var) hΦi hR'').2.1]

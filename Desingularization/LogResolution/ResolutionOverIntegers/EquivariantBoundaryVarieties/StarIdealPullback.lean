@@ -46,7 +46,7 @@ theorem subset_spanIn_of_isUnitIn_mem {R : Subalgebra k K} {S : Set K} {t : K} (
   exact Submodule.smul_mem _ _ ht
 
 theorem spanIn_boundaryMonoid_eq {π : IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : spanIn R (boundaryMonoid π R) = R := by
-  apply Set.Subset.antisymm (spanIn_subset_self fun m hm => hm.1)
+  apply Set.Subset.antisymm (spanIn_subset_self fun m (hm : m ∈ boundaryMonoid π R) => hm.1)
   exact subset_spanIn_of_isUnitIn_mem (Submodule.subset_span (one_mem_boundaryMonoid hπ)) (NormalAffineChart.isUnitIn_one R)
 
 theorem starIdeal_of_not_le {π : IdealSheaf k K} {η R : Subalgebra k K} {w : components V π η → ℚ} {N : ℕ} (hπ : π R ⊆ R)

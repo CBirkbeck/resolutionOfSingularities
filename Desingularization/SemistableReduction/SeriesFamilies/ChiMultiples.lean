@@ -44,7 +44,8 @@ end
 
 theorem exists_finite_subset_closure_of_isSplitWithOrderUnit {Λ : Type} [AddCommGroup Λ] {Q' : Set Λ} {a₀ : Λ} (h : IsSplitWithOrderUnit Q' a₀) :
     ∃ G : Set Λ, G.Finite ∧ G ⊆ Q' ∧ Q' ⊆ AddSubmonoid.closure G := by
-  obtain ⟨r, f, ψ, Q'', ⟨G'', hG''⟩, -, -, hmem, -⟩ := h
+  obtain ⟨r, f, ψ, Q'', hfg, -, -, hmem, -⟩ := h
+  obtain ⟨G'', hG'', -⟩ := hfg.exists_minimal_closure_eq
   let φ₁ : (Fin r → ℤ) →+ Λ := ψ.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)
   let φ₂ : (Fin f → ℤ) →+ Λ := ψ.symm.toAddMonoidHom.comp (AddMonoidHom.inr _ _)
   refine ⟨φ₁ '' G'' ∪ Set.range (fun j => φ₂ (Pi.single j 1)),

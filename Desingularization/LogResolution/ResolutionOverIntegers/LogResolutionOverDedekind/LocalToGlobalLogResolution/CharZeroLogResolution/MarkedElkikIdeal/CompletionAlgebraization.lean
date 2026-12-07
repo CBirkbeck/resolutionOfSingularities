@@ -62,7 +62,7 @@ theorem exists_quotientRingHom_eq_var_of_not_mem_range (hN : NewtonLiftFixingOth
         have := dvd_add ((dvd_pow_self _ two_ne_zero).trans (h (tVarOverPolynomial κ N i))) h3
         rwa [sub_add_cancel] at this
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.1 (hle hε)
-    rw [map_sub, map_one, sub_eq_iff_eq_add, add_comm] at hc
+    rw [be0.map_sub, be0.map_one, sub_eq_iff_eq_add, add_comm] at hc
     rw [hc]; exact isUnit_one_add_mul hE c
   · obtain ⟨x0, hx⟩ := exists_sub_mapToPowerSeries_mem_pow 1 x
     refine ⟨x0, ?_⟩
@@ -114,7 +114,7 @@ theorem completionAlgebraization_of_newtonLiftFixingOtherVariables (hN : NewtonL
     rwa [map_mul, hu.dvd_mul_left, map_pow] at this
   have hbε : b (mk π0) ∣ b ε - 1 := by
     obtain ⟨x, hx, y, hy, h⟩ := Submodule.mem_sup.1 hε1
-    rw [← map_one b, ← map_sub, ← h, map_add]
+    rw [← b.map_one, ← b.map_sub, ← h, b.map_add]
     exact dvd_add (map_dvd b (Ideal.mem_span_singleton.1 hx)) (hbt y hy)
   have hft : Algebra.FiniteType κ B :=
     Algebra.FiniteType.trans (S := A) (Algebra.FiniteType.trans (S := MvPolynomialOverPolynomial κ m N)

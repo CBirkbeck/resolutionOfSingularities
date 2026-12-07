@@ -39,7 +39,7 @@ private theorem sepTower_relfinrank_insert {K : Type*} [Field K] {p : ℕ} [hp :
     Polynomial.monic_X_pow_sub_C _ hp.out.ne_zero
   have hint : IsIntegral E x := ⟨_, hmon, by rw [← Polynomial.aeval_def]; exact hroot⟩
   rw [IntermediateField.adjoin.finrank hint, ← minpoly.eq_of_irreducible_of_monic hirr hroot hmon]
-  exact Polynomial.natDegree_X_pow_sub_C
+  exact Polynomial.natDegree_X_pow_sub_C _
 
 private theorem sepTower_exists_not_mem {C K : Type*} [CommRing C] [IsDomain C] [Field K]
     [Algebra C K] [IsFractionRing C K] (m : Ideal C) (hm : m ≠ ⊥) (E : Subfield K) (hE : E ≠ ⊤)

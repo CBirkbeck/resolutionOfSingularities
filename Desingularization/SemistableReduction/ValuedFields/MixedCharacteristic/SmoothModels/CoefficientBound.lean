@@ -27,11 +27,11 @@ theorem eval_trunc_succ (F : PowerSeries Ω) (U : Ω) (N : ℕ) :
   have key : PowerSeries.trunc (N + 1) F =
       ∑ i ∈ Finset.range (N + 1), Polynomial.monomial i (PowerSeries.coeff i F) := by
     ext m
-    rw [PowerSeries.coeff_trunc, Polynomial.finset_sum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    rw [PowerSeries.coeff_trunc, Polynomial.finsetSum_coeff]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq' (Finset.range (N + 1)) m]
     simp only [Finset.mem_range]
-  rw [key, Polynomial.eval_finset_sum, Finset.sum_range_succ', add_comm]
+  rw [key, Polynomial.eval_finsetSum, Finset.sum_range_succ', add_comm]
   simp [Polynomial.eval_monomial]
 
 theorem coeff_zero_close {F : PowerSeries Ω} {g U : Ω} (hg : g ≠ 0) (hU0 : 0 < w U) (hU1 : w U < 1)

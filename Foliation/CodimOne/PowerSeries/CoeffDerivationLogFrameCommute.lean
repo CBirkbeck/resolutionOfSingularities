@@ -30,7 +30,7 @@ theorem coeffwiseDerivation_X (D : Derivation k A A) (i : σ) : coeffwiseDerivat
   split_ifs <;> simp
 
 theorem coeffwiseDerivation_pderiv (D : Derivation k A A) (i : σ) (f : MvPowerSeries σ A) :
-    coeffwiseDerivation D (pderiv A i f) = pderiv A i (coeffwiseDerivation D f) := by
+    coeffwiseDerivation D (MvPowerSeries.pderiv (R := A) i f) = MvPowerSeries.pderiv (R := A) i (coeffwiseDerivation D f) := by
   ext n
   rw [coeff_coeffwiseDerivation, coeff_pderiv, coeff_pderiv, coeff_coeffwiseDerivation, D.leibniz, smul_eq_mul, smul_eq_mul]
   have h : D ((n i : A) + 1) = 0 := by

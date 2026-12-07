@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Local.TowerCharts.IntegralPartLocalNormal
 import Foliation.AllRanks.Local.TowerCharts.ChartConclusionPartsWithoutDensity
 import Foliation.AllRanks.Local.Slicing.BoundaryRegularLocal
@@ -53,8 +54,8 @@ theorem _root_.Foliation.AllRanks.Local.TowerCharts.isHenselizationAtOrigin_vars
   have h0 : ψ (∑ w, c w * y w) = 0 := by
     have := Ideal.mem_map_of_mem ψ hc
     rw [hsq] at this; exact this
-  rw [map_sum] at h0
-  simp only [map_mul, hψy, b, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h0
+  rw [RingHom.map_finsetSum] at h0
+  simp only [RingHom.map_mul, hψy, b, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h0
   by_contra hcv
   have hu : IsUnit (c v) := by
     by_contra hnu; exact hcv ((mem_maximalIdeal _).2 hnu)

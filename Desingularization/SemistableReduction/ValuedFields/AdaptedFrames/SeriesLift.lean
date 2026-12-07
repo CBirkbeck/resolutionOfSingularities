@@ -29,7 +29,7 @@ lemma mapBounded_apply (hj : j ≤ n) (d : Fin j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = Fin.castLE hj ⟨x, h⟩ := Fin.ext rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply (castLE_injective hj)]
+    rw [Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -38,7 +38,7 @@ lemma mapValuation_apply (e : valuationVector n j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = (⟨x, h⟩ : valuationVector n j).1 := rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -57,7 +57,7 @@ lemma map_restrict (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : MemSubring j I) :
   exact ⟨⟨m, hI m hm⟩, rfl⟩
 
 lemma restrict_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : restrict hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
-  ext m; rw [restrict_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  ext m; rw [restrict_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma mem_subring_map (hj : j ≤ n) (d : Fin j →₀ ℕ) : MemSubring j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical

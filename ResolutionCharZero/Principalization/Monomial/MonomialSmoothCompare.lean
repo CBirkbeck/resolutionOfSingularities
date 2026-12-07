@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Lex
 import Mathlib
 import Foliation.Compat.Blowups.BlowupCoproduct
 import Foliation.Compat.Blowups.BlowupProperties
@@ -427,7 +428,7 @@ theorem minLevel_eq_zero_or_key_le (hGeom : MonomialGeomInputs.{u}) (T : MarkedT
       sortedPositions B := by
     rw [← hBim]
     exact sortedPositions_image_genIndex T Y k' q g B
-  rcases trichotomous_of (List.Lex (· < ·))
+  rcases trichotomous_of (List.Lex (fun a b : ℕ => a < b))
       (sortedPositions (chosenIndices T.ideal T.mult T.boundary))
       (sortedPositions (chosenIndices (T.pullbackGen Y k' q g).ideal
         (T.pullbackGen Y k' q g).mult (T.pullbackGen Y k' q g).boundary)) with

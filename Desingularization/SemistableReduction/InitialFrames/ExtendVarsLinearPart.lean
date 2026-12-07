@@ -19,7 +19,7 @@ lemma norm_det_le_one {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι �
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h1 | h1 <;> simp [h1]
   refine mul_le_one₀ hs (norm_nonneg _) ?_
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => h _ _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
 
 variable {n j : ℕ}
 

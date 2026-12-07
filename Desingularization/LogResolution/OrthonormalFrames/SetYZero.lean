@@ -27,7 +27,7 @@ theorem ringHom_ext_of_isPBasis_of_norm_sub_le {R H : Type u} [CommRing R] [Norm
         exact Finset.prod_congr rfl fun i _ => by rw [map_pow, map_pow, heq]
       have hmon : ∀ I : ι → Fin p, ‖ψ₂ (∏ i, b i ^ (I i : ℕ))‖ ≤ 1 := fun I => by
         rw [← hm, map_prod, norm_prod]
-        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
           rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hb1 i)
       rw [ha, map_sum, map_sum, ← Finset.sum_sub_distrib]
       refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (pow_nonneg hr0 _) fun I _ => ?_
@@ -50,7 +50,7 @@ noncomputable def comapInl (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ 
   Finsupp.comapDomain Sum.inl I Sum.inl_injective.injOn
 
 lemma mapDomainInl_inl (J : Fin m →₀ ℕ) (l : Fin m) : mapDomainInl (M1 := M1) J (Sum.inl l) = J l :=
-  Finsupp.mapDomain_apply Sum.inl_injective _ _
+  Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma mapDomainInl_inr (J : Fin m →₀ ℕ) (r : Fin M1) : mapDomainInl (M1 := M1) J (Sum.inr r) = 0 :=
   Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 lemma comapInl_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : comapInl I l = I (Sum.inl l) := rfl

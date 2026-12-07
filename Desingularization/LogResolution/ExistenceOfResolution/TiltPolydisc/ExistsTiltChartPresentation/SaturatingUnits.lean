@@ -43,7 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     rw [key a ha, key b hb]
     exact hP.mem_or_mem (by simpa using hab)
   · rw [key 1 (one_mem R)] at h1
-    exact hP.ne_top ((Ideal.eq_top_iff_one _).2 (by convert h1 using 1; exact Subtype.ext rfl))
+    exact hP.ne_top ((Ideal.eq_top_iff_one _).2 (by convert h1 using 1))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTiltChartPresentation.span_singleton_isPrime_of_saturated {A Af R : Subalgebra kb Kb} (hAAf : A ≤ Af) (hAfR : Af ≤ R)
     (hform : ∀ a ∈ Af, ∃ a₀ ∈ A, ∃ e ∈ A, _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUnitIn Af e ∧ a = a₀ / e) {x : Kb} (hx : x ∈ A) {s₀ : Kb} (hs₀0 : s₀ ≠ 0)

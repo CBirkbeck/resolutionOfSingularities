@@ -11,6 +11,7 @@ variable (k Ω : Type u) [Field k] [CharZero k] [NormedField Ω] [IsUltrametricD
 
 set_option maxHeartbeats 4000000 in
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem restrictedFieldTransportExists : RestrictedFieldTransportExists k Ω := by
   intro n ρ E _ _ D P Q hQ θs hθs δ hδ
   obtain ⟨h, hR, h0, hh⟩ := exists_den_conjDerivation_chart Q hQ θs hθs δ hδ

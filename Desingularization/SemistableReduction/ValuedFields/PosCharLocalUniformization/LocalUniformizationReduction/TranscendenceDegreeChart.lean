@@ -45,6 +45,7 @@ theorem algebraicIndependent_baseField (hsh : IsSemistableShape w C x W θ) : Al
   AbhyankarInequality.algebraicIndependent_union (vC := (restrict w (grothendieckGroup C x W θ)).comap (algebraMap C (grothendieckGroup C x W θ))) (v := restrict w (grothendieckGroup C x W θ))
     (fun _ => rfl) (isValueIndependent_coordinates_baseField hsh) (isResidueAlgIndependent_baseField hsh)
 
+set_option maxHeartbeats 600000 in
 theorem isAlgebraic_top (hsh : IsSemistableShape w C x W θ) :
     Algebra.IsAlgebraic (IntermediateField.adjoin C (Set.range (baseField C x W θ))) (grothendieckGroup C x W θ) := by
   set K := grothendieckGroup C x W θ with hK

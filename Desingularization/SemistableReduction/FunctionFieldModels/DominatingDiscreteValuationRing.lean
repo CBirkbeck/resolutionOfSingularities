@@ -131,7 +131,7 @@ theorem exists_dvr_valuation_lt_one_of_not_isUnit {K : Type*} [Field K] (S : Sub
     rw [e] at hm
     have e' := congrArg Subtype.val (Ideal.mem_bot.1 hm)
     exact hx0 (Subtype.ext e')
-  exact ⟨V, ((IsDiscreteValuationRing.TFAE V hnf).out 1 0).1 (inferInstance : ValuationRing V), hSA.trans hAV,
+  exact ⟨V, ((IsDiscreteValuationRing.TFAE V hnf).out 2 1).1 (inferInstance : ValuationRing V), hSA.trans hAV,
     (V.valuation_lt_one_iff _).1 hm⟩
 
 theorem exists_dvr_of_valuation_lt_one_finset {K : Type*} [Field K] (R : Subring K) [IsNoetherianRing R] (hR : IsFractionFieldOf R)

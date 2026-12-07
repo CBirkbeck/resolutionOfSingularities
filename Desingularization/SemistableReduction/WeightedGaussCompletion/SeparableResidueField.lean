@@ -26,7 +26,7 @@ theorem mem_span_pow_of_orthogonalPBasis (p : ℕ) [Fact p.Prime] {Kc K1 : Subfi
     intro I
     push_cast
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz1 m)
   have hPO : ∀ I : σ → Fin p, ((∏ m, z m ^ (I m : ℕ) : K1) : Kb) ∈ unitBallSubring K1 :=
     fun I => mem_unitBallSubring.2 ⟨(∏ m, z m ^ (I m : ℕ) : K1).2, hP1 I⟩

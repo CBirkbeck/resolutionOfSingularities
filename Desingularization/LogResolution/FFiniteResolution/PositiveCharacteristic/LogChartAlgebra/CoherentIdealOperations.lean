@@ -208,7 +208,8 @@ theorem isCoherentIdeal_of_compl_isOpenIn (hB : SubalgebraSpecProperties k) (hG 
     have hTh : ∀ t ∈ {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (localizationAway A h) ⊆ V}, IsHomogeneous G t := fun x hx => hx.2.1
     refine ⟨{y | y ∈ radicalIn A {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (localizationAway A h) ⊆ V} ∧ IsHomogeneous G y}, fun y hy => hy.1.1,
       fun y hy => hy.2, fun R hR => ?_⟩
-    exact (setOf_mem_nonUnitsIn_compl_eq_radicalIn hB hV hW hA hAW (fun x hx => ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radicalIn_spanIn_of_mem_spec hB hR hTA).trans
+    exact (setOf_mem_nonUnitsIn_compl_eq_radicalIn hB hV hW hA hAW
+      (fun x (hx : x ∈ {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (localizationAway A h) ⊆ V}) => ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radicalIn_spanIn_of_mem_spec hB hR hTA).trans
       ((congrArg (spanIn R) (radicalIn_eq_spanIn_homogeneous hG hGA hTA hTh)).trans (spanIn_spanIn_of_le (le_of_mem_spec hR) _)))
 
 theorem isCoherentIdeal_closure_and_isOpenIn_compl (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {ξ},
@@ -229,7 +230,7 @@ theorem isCoherentIdeal_closure_and_isOpenIn_compl (hB : SubalgebraSpecPropertie
           by_contra hnb; exact hb0 (hc b ⟨hb, hnb⟩)
         rw [div_eq_mul_inv]
         exact mul_mem (hAξ ha) hbU.2.2
-      obtain ⟨S, fS, sS, nzS, eS⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ChartGradings.exists_finite_spanIn_eq hB hA (fun a ha => ha.1) hP
+      obtain ⟨S, fS, sS, nzS, eS⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ChartGradings.exists_finite_spanIn_eq hB hA (fun a (ha : a ∈ {a | a ∈ A ∧ ¬ IsUnitIn ξ a}) => ha.1) hP
       exact ⟨S, fS, sS, nzS, fun R hR => (setOf_mem_nonUnitsIn_eq_spanIn hB hAξ hξA hR).trans (eS R hR)⟩
     · refine ⟨{1}, Set.finite_singleton 1, Set.singleton_subset_iff.2 (one_mem A), ⟨1, rfl, one_ne_zero⟩,
         fun R hR => ?_⟩

@@ -167,12 +167,12 @@ theorem genericBridge_exists_generators {C : Type u} [CommRing C] [IsNoetherianR
     have h1 : algebraMap C (Localization.AtPrime z) (t i) ∈ maximalIdeal (Localization.AtPrime z) := by
       rw [hmax]
       exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, rfl⟩)
-    rwa [← Localization.AtPrime.comap_maximalIdeal (I := z), Ideal.mem_comap]
+    rwa [← Localization.AtPrime.under_maximalIdeal (I := z), Ideal.mem_under]
   have heach : ∀ g ∈ z, ∃ m : C, m ∉ z ∧ m * g ∈ Ideal.span (Set.range t) := by
     intro g hg
     have h1 : algebraMap C (Localization.AtPrime z) g ∈
         (Ideal.span (Set.range t)).map (algebraMap C (Localization.AtPrime z)) := by
-      rw [← hmax, ← Localization.AtPrime.comap_maximalIdeal (I := z)] at *
+      rw [← hmax, ← Localization.AtPrime.under_maximalIdeal (I := z)] at *
       exact hg
     obtain ⟨m, hm, hmg⟩ := (IsLocalization.algebraMap_mem_map_algebraMap_iff z.primeCompl _ _ _).mp h1
     exact ⟨m, hm, hmg⟩

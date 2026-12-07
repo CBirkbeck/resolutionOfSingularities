@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ThickLocalUniformization.UltrametricBoundFamily
 import Desingularization.LogResolution.ThickLocalUniformization.HenselFactorOfActionDefs
 import Desingularization.LogResolution.ThickLocalUniformization.PresentedFunctionValues
@@ -90,7 +91,7 @@ theorem norm_eval₂_le_of_coeffBound {R : Type*} [CommRing R] {N : ℝ≥0 → 
   rw [eval₂_eq]
   refine norm_sum_le_of_forall_norm_le _ _ r.2 fun d _ => ?_
   rw [norm_mul, norm_prod]
-  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans
+  refine (mul_le_of_le_one_right (norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)).trans
     (hπ _ _ (h d))
   rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hy i)
 

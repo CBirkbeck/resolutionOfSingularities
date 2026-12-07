@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.BoundedPointExtension
 open MvPowerSeries Filter
 open scoped Topology

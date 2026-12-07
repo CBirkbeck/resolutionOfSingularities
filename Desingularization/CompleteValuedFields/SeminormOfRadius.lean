@@ -11,19 +11,22 @@ noncomputable def taylorExpansion (f : R[X]) : R[X][X] :=
 
 theorem coeff_taylorExpansion (f : R[X]) (k : ℕ) : (taylorExpansion f).coeff k = hasseDeriv k f := by
   rw [taylorExpansion, finsetSum_coeff]
-  simp only [coeff_monomial]
+  simp only [coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl
   · rw [hasseDeriv_eq_zero_of_lt_natDegree]; simp at h; omega
 
 theorem taylorExpansion_mul (f g : R[X]) : taylorExpansion (f * g) = taylorExpansion f * taylorExpansion g := by
-  ext1 k
+  apply Polynomial.ext
+  intro k
   rw [coeff_taylorExpansion, coeff_mul, hasseDeriv_mul]
   simp only [coeff_taylorExpansion]
 
 theorem taylorExpansion_add (f g : R[X]) : taylorExpansion (f + g) = taylorExpansion f + taylorExpansion g := by
-  ext1 k; simp [coeff_taylorExpansion, coeff_add]
+  apply Polynomial.ext
+  intro k
+  simp [coeff_taylorExpansion, coeff_add]
 
 end
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Local.Slicing.Statements
 
 set_option linter.style.longLine false

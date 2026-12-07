@@ -221,7 +221,9 @@ theorem exists_logCoordinates_at_point_of_chart (k : Type u) [Field k] [Desingul
       add_mem' := fun {a b} ha hb i => add_nonneg (ha i) (hb i)
       zero_mem' := fun i => le_rfl }
   have hfg : Q'.FG := by
-    refine ⟨Finset.univ.image fun i => (Pi.single i 1 : Fin s.card → ℤ), le_antisymm ?_ ?_⟩
+    let G := Finset.univ.image (fun i => (Pi.single i 1 : Fin s.card → ℤ))
+    refine (AddSubmonoid.fg_iff Q').2 ⟨(G : Set (Fin s.card → ℤ)), le_antisymm ?_ ?_, G.finite_toSet⟩ <;>
+      dsimp only [G]
     · rw [AddSubmonoid.closure_le]
       intro x hx
       simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hx

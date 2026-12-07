@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Descent.GenericRankQuotient
 
 noncomputable section
@@ -180,6 +182,7 @@ namespace FiniteProjection
 
 variable (Z : FiniteProjection D O κ f)
 
+set_option maxHeartbeats 850000 in
 theorem theta_linearIndependent [Module.Flat B O] [D.P.IsPrime] {k : ℕ} (g : Fin k → D.gr)
     (hg : letI : Module D.polyRing D.gr := D.grAlgebra.toModule
       LinearIndependent D.polyRing g) :
@@ -207,7 +210,7 @@ theorem theta_linearIndependent [Module.Flat B O] [D.P.IsPrime] {k : ℕ} (g : F
       ∏ j, weightedReesY κ (Fin f) D.n j ^ c j
   have hs' : ∀ i, s i = Ideal.Quotient.mk _ (r i) := by
     intro i
-    rw [← hP i, hPsum i, map_sum, map_sum]
+    rw [← hP i, hPsum i, RingHom.map_finsetSum, RingHom.map_finsetSum]
     simp only [beta_monomial]
   let ξ : D.rees ⊗[B] O := ∑ i, ∑ c ∈ C, ((∏ j, vertexY D.x D.Y D.N D.n j ^ c j) * ρ i) ⊗ₜ
     Z.ψ (genericRankRees_ren D κ f ((P i).coeff c))
@@ -253,14 +256,14 @@ theorem theta_linearIndependent [Module.Flat B O] [D.P.IsPrime] {k : ℕ} (g : F
     have hQ : ∑ i, D.grMap (Q i) * g i = 0 := by
       rw [← ha, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [Q, map_sum, Finset.sum_mul, h]
+      simp only [Q, RingHom.map_finsetSum, Finset.sum_mul, h]
       refine Finset.sum_congr rfl fun c _ => ?_
       rw [hmon, mul_assoc]
     have hQ0 := Fintype.linearIndependent_iff.mp hg Q hQ
     funext ic
     obtain ⟨i, c⟩ := ic
     have := congrArg (MvPolynomial.coeff (c : Fin D.e →₀ ℕ)) (hQ0 i)
-    simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero] at this
+    simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply] at this
     rw [Fintype.sum_eq_single c (fun c' hc' => if_neg (fun h' => hc' (Subtype.ext h'))),
       if_pos rfl] at this
     exact this
@@ -301,7 +304,7 @@ theorem mk_mem_span_theta (y : genericRankRees_E D O) :
     simp only [map_pow, genericRankRees_reesMap_X]
     rfl
   | zero => rw [map_zero]; exact zero_mem _
-  | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
+  | add a b _ _ ha hb => rw [RingHom.map_add]; exact add_mem ha hb
   | smul r x _ hx =>
     rw [Z.smul_eq]
     change Ideal.Quotient.mk _ (algebraMap (weightedReesRing κ (Fin f) D.n) _ r * x) ∈ _
@@ -328,7 +331,7 @@ theorem moduleFinite_quot :
   induction hy using Submodule.span_induction with
   | mem x hx => exact Submodule.subset_span ⟨x, hx, rfl⟩
   | zero => rw [map_zero]; exact zero_mem _
-  | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
+  | add a b _ _ ha hb => rw [RingHom.map_add]; exact add_mem ha hb
   | smul r x _ hx =>
     rw [Z.smul_eq]
     change Ideal.Quotient.mk _ (algebraMap (weightedReesRing κ (Fin f) D.n) _ r * x) ∈ _

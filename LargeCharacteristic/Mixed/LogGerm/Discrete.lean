@@ -526,7 +526,7 @@ private theorem discrete_rees (hA : IsUniversallyCatenaryRing A) (z : Fin k → 
       rfl
     | add y1 y2 hy1 hy2 ih1 ih2 =>
       show eval₂ f u (y1 + y2) = φ (⟨y1, hy1⟩ + ⟨y2, hy2⟩)
-      rw [map_add, map_add, ih1, ih2]
+      rw [map_add, RingHom.map_add, ih1, ih2]
     | mul y1 y2 hy1 hy2 ih1 ih2 =>
       show eval₂ f u (y1 * y2) = φ (⟨y1, hy1⟩ * ⟨y2, hy2⟩)
       rw [map_mul, map_mul, ih1, ih2]

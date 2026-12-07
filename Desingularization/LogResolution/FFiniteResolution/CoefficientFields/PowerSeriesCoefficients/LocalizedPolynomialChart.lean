@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Mathlib.RingTheory.RegularLocalRing.Polynomial
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.ToricChartExistence
@@ -267,7 +268,7 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
     rw [e1]
     exact ((isAlgebraic_algebraMap _).mul hTa).add (isAlgebraic_algebraMap _)
   have hφ : Function.Injective (eval₂RingHom ι T) := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero (eval₂RingHom ι T)]
     intro F hF0
     by_contra hne
     apply hTtr

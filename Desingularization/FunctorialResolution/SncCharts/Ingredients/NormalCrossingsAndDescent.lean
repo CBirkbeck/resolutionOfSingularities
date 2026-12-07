@@ -37,9 +37,9 @@ def _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.LaurentD
   ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (n : ℕ) (t : R),
     _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime ((maximalIdeal R).comap
         (AddMonoidAlgebra.lift R R (Fin n →₀ ℤ) 1 : AddMonoidAlgebra R (Fin n →₀ ℤ) →ₐ[R] R).toRingHom))
-      (Ideal.span {algebraMap (AddMonoidAlgebra R (Fin n →₀ ℤ)) (Localization.AtPrime ((maximalIdeal R).comap
+      (Ideal.span {(algebraMap (AddMonoidAlgebra R (Fin n →₀ ℤ)) (Localization.AtPrime ((maximalIdeal R).comap
         (AddMonoidAlgebra.lift R R (Fin n →₀ ℤ) 1 : AddMonoidAlgebra R (Fin n →₀ ℤ) →ₐ[R] R).toRingHom))
-        (AddMonoidAlgebra.single 0 t)})
+        (AddMonoidAlgebra.single 0 t))})
       Fin.elim0 →
     _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing R (Ideal.span {t}) Fin.elim0
 

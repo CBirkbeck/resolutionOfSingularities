@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.GaussExtensionBallInvariance
 import Desingularization.SemistableReduction.PolydiscInvariance.RescaleInvariance
 open scoped BigOperators
@@ -78,7 +79,7 @@ theorem exists_mvPolynomial_of_mem_adjoin {s : ℕ} (i : K →ₐ[k] K') (v : Fi
   | add x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy
-    exact ⟨P + Q, fun m => by rw [MvPolynomial.coeff_add]; exact R.add_mem (hP m) (hQ m), by simp⟩
+    exact ⟨P + Q, fun m => by rw [MvPolynomial.coeff_add_apply]; exact R.add_mem (hP m) (hQ m), by simp⟩
   | mul x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy

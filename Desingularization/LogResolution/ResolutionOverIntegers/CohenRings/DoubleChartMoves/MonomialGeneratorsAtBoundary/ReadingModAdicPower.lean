@@ -151,7 +151,7 @@ theorem untiltNorm_reading_mod_adicIdeal_pow (F₀ : InvertibleBoundaryVariety �
       _ = _ := by rw [div_mul_cancel₀ _ hb0, WittVectorResidue.prod_zpow_mul_prod_pow_toNat_neg X'.v hv0 w]
   have hA : a * bc * ∏ i, vc i ^ (-w i).toNat = ac * ∏ i, vc i ^ (w i).toNat := by
     apply Subtype.ext
-    simp only [Subalgebra.coe_mul, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, hac, hbc, hvc]
+    simp only [Subalgebra.coe_mul, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, hac, hbc, hvc]
     exact hK
   have hx : s * D.B.L.Φ b'' * ∏ i, D.B.v i ^ (-w i).toNat - D.B.L.Φ a'' * ∏ i, D.B.v i ^ (w i).toNat ∈
       Ideal.span {D.c.C.definingEquation p} := by

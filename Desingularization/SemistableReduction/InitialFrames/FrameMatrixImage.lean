@@ -23,7 +23,7 @@ lemma map_mem_of_mem_baseField (Z : Subfield P) (hk : ∀ c : k, algebraMap k P 
   rw [Y.B₀_eq] at hh
   exact hle hh
 
-def baseAndBetaGenerators (β : Fin j → G.O) : Set G.E :=
+noncomputable def baseAndBetaGenerators (β : Fin j → G.O) : Set G.E :=
   Set.range (fun c : k => G.ψ (algebraMap P G.O (algebraMap k P c))) ∪ Set.range fun m => G.ψ (β m)
 
 lemma taylorEval_mem_closure_of_mem_baseField (h4 : ∀ x : Y.T.K', (x : P) ∈ Y.T.P₀ → Y.tay' x = MvPowerSeries.C (x : P))

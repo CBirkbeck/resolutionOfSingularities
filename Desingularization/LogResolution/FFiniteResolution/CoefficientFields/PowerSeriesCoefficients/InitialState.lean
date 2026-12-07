@@ -36,13 +36,13 @@ theorem existsInitialState_of_initialPowerInvariant {p : ℕ} [Fact p.Prime] (hB
   have hT'tr : Transcendental l (T' : Ω) := by
     intro halg
     have hi : IsIntegral l (T' : Ω) := halg.isIntegral
-    haveI : FiniteDimensional l (IntermediateField.adjoin l {(T' : Ω)}) := IntermediateField.adjoin.finiteDimensional hi
     have hTK : T ∈ (l ⊔ κ⟮(T' : Ω)⟯ : IntermediateField κ Ω) := by
       rw [hsup]
       exact (le_sup_right : κ⟮T⟯ ≤ l ⊔ κ⟮T⟯) (IntermediateField.mem_adjoin_simple_self κ T)
     have hTmem : T ∈ IntermediateField.adjoin l {(T' : Ω)} := mem_adjoin_simple_of_mem_sup l (T' : Ω) hTK
     apply hT
-    have : IsAlgebraic l (⟨T, hTmem⟩ : IntermediateField.adjoin l {(T' : Ω)}) := Algebra.IsAlgebraic.isAlgebraic _
+    have hAlg := IntermediateField.isAlgebraic_adjoin_simple hi
+    have := hAlg.isAlgebraic (⟨T, hTmem⟩ : IntermediateField.adjoin l {(T' : Ω)})
     exact this.algHom (IntermediateField.val _)
   let σ₀ : ThickUniformizationState p w κ ((l ⊔ κ⟮T⟯ : IntermediateField κ Ω) : Set Ω) (n + 1)
       (Desingularization.rationalRank (Desingularization.restrict w (l ⊔ κ⟮T⟯))) (Desingularization.residueTrdeg κ (Desingularization.restrict w (l ⊔ κ⟮T⟯))) (ψ : Ω) :=

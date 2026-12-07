@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ThickLocalUniformization.ImplicitPresentation
 import Desingularization.LogResolution.ThickLocalUniformization.FirstOrderExpansion
 import Desingularization.LogResolution.ThickLocalUniformization.SharpClosureValueDefs

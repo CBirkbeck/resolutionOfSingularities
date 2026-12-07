@@ -33,12 +33,12 @@ theorem exists_sub_mul_orbitUnit_zpow_mem_span (i : ℤ) (c : OrbitRing D M₀) 
         rintro a b ⟨c₀, hc₀, ha⟩ ⟨c₁, hc₁, hb⟩
         refine ⟨c₀ + c₁, add_mem hc₀ hc₁, ?_⟩
         convert add_mem ha hb using 1
-        rw [map_add, map_add]; ring
+        rw [RingHom.map_add, RingHom.map_add]; ring
       neg_mem' := by
         rintro a ⟨c₀, hc₀, ha⟩
         refine ⟨-c₀, neg_mem hc₀, ?_⟩
         convert neg_mem ha using 1
-        rw [map_neg, map_neg]; ring }
+        rw [RingHom.map_neg, RingHom.map_neg]; ring }
   obtain ⟨x, hx, rfl⟩ := (mem_imageGrading_iff _ _).1 hc
   obtain ⟨n, b, hb, hxb⟩ := hx
   simp only [smul_zero, add_zero] at hb

@@ -89,7 +89,6 @@ theorem nonempty_formalFlowData_of_not_isVisible (hV : ¬ W.IsVisible) (hT : Z.I
     show PowerSeries.coeff m (ψ y) = _
     rw [hcoeff]
     rfl
-    rfl
   · intro g
     show PowerSeries.map T.KK.subtype (ambientFlowHom hT ⟨_, T.L_le g⟩) = _
     rw [ambientFlowHom_map_eq_C, PowerSeries.map_C]

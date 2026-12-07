@@ -74,7 +74,7 @@ theorem v_eq_one_of_v_prod_eq_one (V : PerfectCompleteValuation p O) {l : ℕ} (
   classical
   rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ k)] at h
   exact (eq_one_and_eq_one_of_mul_eq_one (V.le_one _)
-    (Finset.prod_le_one (fun _ _ => zero_le) fun j _ => V.le_one _) h).1
+    (Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => V.le_one _) h).1
 
 noncomputable def allOnes (l : ℕ) : Fin l →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => 1
 

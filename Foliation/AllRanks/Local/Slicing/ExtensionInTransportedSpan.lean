@@ -152,7 +152,13 @@ theorem isLiftedChartFractionImage_add {w w' : E} {x x' : Q.ExtendedFractionFiel
   obtain ⟨a', b', hb', rfl, hab'⟩ := h'
   refine ⟨a * b' + a' * b, b * b', by simpa using mul_ne_zero hb hb', ?_, ?_⟩
   · push_cast; rw [div_add_div _ _ hb hb']; ring
-  · simp only [map_add, map_mul, hab, hab']; ring
+  · let ψ : A →+* Q.ExtendedFractionField :=
+      (algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField).comp ι.toRingHom
+    change ψ a = ψ b * x at hab
+    change ψ a' = ψ b' * x' at hab'
+    change ψ (a * b' + a' * b) = ψ (b * b') * (x + x')
+    rw [ψ.map_add, ψ.map_mul, ψ.map_mul, ψ.map_mul, hab, hab']
+    ring
 
 theorem isLiftedChartFractionImage_mul {w w' : E} {x x' : Q.ExtendedFractionField} (h : Q.IsLiftedChartFractionImage ι w x) (h' : Q.IsLiftedChartFractionImage ι w' x') : Q.IsLiftedChartFractionImage ι (w * w') (x * x') := by
   obtain ⟨a, b, hb, rfl, hab⟩ := h
@@ -191,6 +197,7 @@ theorem chartBoundary_ne_zero {D' : UniformizationData k Ω E} (C : RationalChar
 
 set_option maxHeartbeats 8000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem extension_mem_span_transportedFields {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) {newF : Q.LiftedChartVars → Q.ExtendedFractionField} {ttF : Fin Q.sliceChart.d → Q.ExtendedFractionField}
     {κ' : IntermediateField k E} {yv : Q.LiftedChartVars → A} {tE : Fin Q.sliceChart.d → A}
     (hNC : Q.IsLiftedChart newF ttF κ' A ι yv tE)

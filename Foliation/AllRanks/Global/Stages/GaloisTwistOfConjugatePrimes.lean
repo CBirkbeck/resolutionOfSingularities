@@ -89,7 +89,7 @@ theorem primesOverConjugateInIntegralClosure_of_primesOverConjugateOnFiniteSubfi
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI : Algebra T (integralClosure F0 E) := iB.toAlgebra
+  letI aTB : Algebra T (integralClosure F0 E) := iB.toAlgebra
   have hF0T : ∀ a : F0, (a : E) ∈ T := fun a =>
     Subring.mem_inf.2 ⟨hFS a.2, (integralClosure F0 E).algebraMap_mem a⟩
   let jT : F0 →+* T :=
@@ -98,8 +98,11 @@ theorem primesOverConjugateInIntegralClosure_of_primesOverConjugateOnFiniteSubfi
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI : Algebra F0 T := jT.toAlgebra
-  haveI : IsScalarTower F0 T (integralClosure F0 E) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI aFT : Algebra F0 T := jT.toAlgebra
+  let aFB : Algebra F0 (integralClosure F0 E) := (integralClosure F0 E).algebra
+  haveI : @IsScalarTower F0 T (integralClosure F0 E) aFT.toSMul aTB.toSMul aFB.toSMul :=
+    @IsScalarTower.of_algebraMap_eq F0 T (integralClosure F0 E) inferInstance inferInstance
+      (integralClosure F0 E).toCommSemiring.toSemiring aFT aTB aFB (fun _ => rfl)
   haveI : Algebra.IsIntegral T (integralClosure F0 E) :=
     ⟨fun b => (integralClosure.isIntegral b).tower_top⟩
 
@@ -126,7 +129,7 @@ theorem primesOverConjugateInIntegralClosure_of_primesOverConjugateOnFiniteSubfi
     intro x hxS
     let xt : T := ⟨x, Subring.mem_inf.2 ⟨hxS, x.2⟩⟩
     have hx : algebraMap T (integralClosure F0 E) xt = x := rfl
-    rw [← hx, ← Ideal.mem_comap, hP1c, Ideal.mem_comap]
+    rw [← hx, ← Ideal.mem_under, hP1c, Ideal.mem_comap]
     exact (coe_mem_pset_iff Q (iS xt)).symm
   have hP2mem : ∀ y : integralClosure F0 E, y ∈ P2 ↔ (y : E) ∈ idealSet PP := fun y =>
     Ideal.mem_comap.trans (coe_mem_pset_iff PP (e y)).symm

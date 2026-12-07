@@ -42,6 +42,7 @@ theorem norm_eval_derivative_le_one (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 
   have := eval_derivative_liftToClosedUnitBall f hf ⟨x, hx⟩
   rw [← this]; exact ((liftToClosedUnitBall f hf).derivative.eval _).2
 
+set_option maxHeartbeats 600000 in
 theorem norm_eval_add_sub_taylor_le_sq (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) {x y : K} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     ‖f.eval (x + y) - f.eval x - f.derivative.eval x * y‖ ≤ ‖y‖ ^ 2 := by
   set g := liftToClosedUnitBall f hf

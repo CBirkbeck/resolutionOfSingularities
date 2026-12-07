@@ -131,8 +131,8 @@ theorem exists_relations_flat_localization_quotient (hbb : Desingularization.Log
     (ψz : Localization.AtPrime ((maximalIdeal (O ⧸ J)).comap ψ) →+* O ⧸ J)
     (hψz : ∀ t, ψz (algebraMap _ (Localization.AtPrime ((maximalIdeal (O ⧸ J)).comap ψ)) t) = ψ t) :
     ∃ (k : ℕ) (F : Fin k → MvPolynomial (Fin n) (AddMonoidAlgebra κ Q)), (∀ i, ψ (F i) = 0) ∧
-      (∀ t, ψz t = 0 → t ∈ (Ideal.ofList (List.ofFn F) ⊔ Ideal.span {algebraMap (AddMonoidAlgebra κ Q)
-        (MvPolynomial (Fin n) (AddMonoidAlgebra κ Q)) (AddMonoidAlgebra.single α 1)}).map
+      (∀ t, ψz t = 0 → t ∈ (Ideal.ofList (List.ofFn F) ⊔ Ideal.span {(algebraMap (AddMonoidAlgebra κ Q)
+        (MvPolynomial (Fin n) (AddMonoidAlgebra κ Q)) (AddMonoidAlgebra.single α 1))}).map
         (algebraMap _ (Localization.AtPrime ((maximalIdeal (O ⧸ J)).comap ψ)))) ∧
       Module.Flat (AddMonoidAlgebra κ Q) (Localization.AtPrime ((maximalIdeal (O ⧸ J)).comap ψ) ⧸
         (Ideal.ofList (List.ofFn F)).map (algebraMap _ (Localization.AtPrime ((maximalIdeal (O ⧸ J)).comap ψ)))) := by
@@ -229,7 +229,7 @@ theorem exists_relations_flat_localization_quotient (hbb : Desingularization.Log
       rw [RingHom.mem_ker, ← hg0, Ideal.quotientMap_mk, Ideal.Quotient.eq_zero_iff_mem] at hk; exact hk
     obtain ⟨h', hh', hz0⟩ := exists_mem_apply_sub_eq_zero_of_map_eq ψz hsurj aaTz (nonzeroMonomialIdeal χA) hmapaa g0 hg
     refine ⟨g0 - h', hz0, ?_⟩
-    rw [map_sub, hg0, Ideal.Quotient.eq_zero_iff_mem.mpr hh', sub_zero]
+    rw [(Ideal.Quotient.mk aaTz).map_sub, hg0, Ideal.Quotient.eq_zero_iff_mem.mpr hh', sub_zero]
   choose f hf0 hfab using hlift
   set fl := List.ofFn f with hfl
   have hfm : ∀ x ∈ fl, x ∈ maximalIdeal Tz := by

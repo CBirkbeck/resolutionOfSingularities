@@ -19,6 +19,6 @@ theorem isFieldOrDvrOfRegularDimLeOne : Desingularization.SemistableReduction.Fa
       exact hdim
     exact_mod_cast hle
   have h2 : finrank (ResidueField R) (CotangentSpace R) = 1 := by omega
-  exact ((IsDiscreteValuationRing.TFAE R hF).out 0 5).mpr h2
+  exact ((IsDiscreteValuationRing.TFAE R hF).out 1 6).mpr h2
 
 end Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr

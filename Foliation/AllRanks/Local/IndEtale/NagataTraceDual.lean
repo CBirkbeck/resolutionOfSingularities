@@ -112,7 +112,7 @@ theorem traceDual_mem_localizationAtPrimeElement [IsNoetherianRing A] [IsIntegra
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal p Ap, Ideal.map_span, Set.image_singleton]
   haveI : IsDedekindDomain Ap := by
     have hpr : (IsLocalRing.maximalIdeal Ap).IsPrincipal := ⟨_, hmax⟩
-    exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain Ap).out 4 2).1 hpr
+    exact ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain Ap).out 5 3).1 hpr
   haveI : IsScalarTower A Ap L := IsScalarTower.of_algebraMap_eq fun a => IsScalarTower.algebraMap_apply A K L a
   let B := integralClosure Ap L
   haveI : IsDedekindDomain B := IsIntegralClosure.isDedekindDomain Ap K L B

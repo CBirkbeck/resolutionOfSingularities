@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LaurentPolydiscs.ClosedPolydisc
 import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LaurentPolydiscs.LaurentSubalgebraPresentation
 import Desingularization.LogResolution.ResolutionOverIntegers.TorusQuotients.LaurentPolydiscs.EvaluationToField
@@ -147,7 +148,7 @@ theorem apply_eq_mul_twistFactor_of_mem_piece (A : Subalgebra k K) (πB : A) {l 
     rw [← map_sum] at hoff
     have h0 := LaurentSubalgebraEvaluation.evalToField_injective_of_algebraicIndependent A hv (hoff.trans (map_zero _).symm)
     have := congrArg (MvPolynomial.coeff d) h0
-    rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at this
     rw [Finset.sum_eq_single d (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
       (fun h => absurd (Finset.mem_filter.2 ⟨hd, hne⟩) h), MvPolynomial.coeff_monomial, if_pos rfl] at this
     exact this

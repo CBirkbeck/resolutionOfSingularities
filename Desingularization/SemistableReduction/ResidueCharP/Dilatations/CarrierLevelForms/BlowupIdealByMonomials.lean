@@ -32,10 +32,13 @@ theorem fg_span_image_div_of_fg {R B : Subalgebra vk.integer K} (hRB : R ≤ B) 
     have : f ∈ Submodule.span R (T : Set K) := by rw [hT]; exact subset_span hf
     exact mem_span_of_le hRB (div_mem_span_image_div d this)
 
+set_option maxHeartbeats 650000 in
 theorem span_le_span_of_forall_mem_add_nonunits_mul {B : Subalgebra vk.integer K} (hB : IsLocalSubalgebra B) {T S : Set K} (hfg : (Submodule.span B T).FG)
     (h : ∀ y ∈ T, ∃ t ∈ Submodule.span B S, ∃ w ∈ Submodule.span B {z | ∃ p ∈ nonunitsIn B, ∃ y' ∈ Submodule.span B T, z = p * y'}, y = t + w) : Submodule.span B T ≤ Submodule.span B S := by
   have : IsLocalRing B := isLocalSubalgebra_iff_isLocalRing.1 hB
-  have hNN : Submodule.span B T ≤ Submodule.span B S ⊔ IsLocalRing.maximalIdeal B • Submodule.span B T := by
+  let mT : Submodule B K :=
+    SMul.smul (M := Submodule B B) (α := Submodule B K) (IsLocalRing.maximalIdeal B) (Submodule.span B T)
+  have hNN : Submodule.span B T ≤ Submodule.span B S ⊔ mT := by
     refine span_le.2 fun y hy => ?_
     obtain ⟨t, ht, w, hw, rfl⟩ := h y hy
     refine Submodule.add_mem _ (Submodule.mem_sup_left ht) (Submodule.mem_sup_right ?_)
@@ -44,10 +47,10 @@ theorem span_le_span_of_forall_mem_add_nonunits_mul {B : Subalgebra vk.integer K
     have : p * y' = (⟨p, hp.1⟩ : B) • y' := by rw [Subalgebra.smul_def, smul_eq_mul]
     show p * y' ∈ _
     rw [this]
-    refine Submodule.smul_mem_smul ?_ hy'
+    refine Submodule.smul_mem_smul (I := IsLocalRing.maximalIdeal B) (N := Submodule.span B T) ?_ hy'
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← isUnitIn_coe_iff_isUnit]
     exact hp.2
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot hfg (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) hNN
+  exact Submodule.le_of_le_smul_of_le_jacobson_bot (I := IsLocalRing.maximalIdeal B) hfg (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) hNN
 end
 
 theorem div_pow_eq_of_three_mul_eq_add {F : Type u} [Field F] (eN u v E Eν hk j : F) (t n m : ℕ) (hu : u ≠ 0) (hv : v ≠ 0) (hE : E ≠ 0) (hEν : Eν ≠ 0) (h1 : hk = u * (eN * Eν)) (h2 : j = v * E)

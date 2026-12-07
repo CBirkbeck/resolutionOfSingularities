@@ -42,7 +42,7 @@ theorem coeff_det {σ : Type*} [DecidableEq σ] {S : Type*} [CommRing S] {c : �
 
 theorem multilinearMap_eq_zero_of_mem_span {F : Type*} [CommRing F] {ι : Type*} [Fintype ι] [DecidableEq ι] {M N : Type*}
     [AddCommGroup M] [Module F M] [AddCommGroup N] [Module F N]
-    (f : MultilinearMap F (fun _ : ι => M) N) (G : Set M) (h0 : ∀ x : ι → M, (∀ i, x i ∈ G) → f x = 0)
+    (f : MultilinearMap (RingHom.id F) (fun _ : ι => M) N) (G : Set M) (h0 : ∀ x : ι → M, (∀ i, x i ∈ G) → f x = 0)
     (x : ι → M) (hx : ∀ i, x i ∈ Submodule.span F G) : f x = 0 := by
   suffices H : ∀ s : Finset ι, ∀ x : ι → M, (∀ i, x i ∈ Submodule.span F G) → (∀ i ∉ s, x i ∈ G) → f x = 0 from
     H univ x hx (by simp)

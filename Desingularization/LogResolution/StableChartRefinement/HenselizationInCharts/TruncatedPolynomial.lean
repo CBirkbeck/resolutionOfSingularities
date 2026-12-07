@@ -63,10 +63,10 @@ theorem prod_nnnorm_monomialCoords_le_logNormalizer (C : ValuationChart (normVal
   rcases i with j | j
   · show _ ≤ ‖C.x j‖₊
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
-    exact mul_le_of_le_one_right zero_le (Finset.prod_le_one (fun _ _ => zero_le) fun i _ => hle i)
+    exact mul_le_of_le_one_right zero_le (Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i)
   · show _ ≤ ‖(1 : Ω)‖₊
     rw [nnnorm_one]
-    exact Finset.prod_le_one (fun _ _ => zero_le) fun i _ => hle i
+    exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i
 
 theorem isNormNonincreasingOnDisc_of_isAffineModel (A : PowerSeriesFlow L) {κ : Subfield Ω} {B : Subalgebra k Ω} (hB : IsAffineModel κ (normValuation Ω) L B) {s : ℝ≥0}
     (h : ∀ n : L, (n : Ω) ∈ B → CoeffBounded A s ‖(n : Ω)‖₊ n) : A.IsNormNonincreasingOnDisc s := by

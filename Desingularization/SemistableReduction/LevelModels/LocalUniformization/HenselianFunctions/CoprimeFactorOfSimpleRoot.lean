@@ -14,7 +14,7 @@ theorem exists_ne_zero_map_eq_C_mul (f : (FractionRing R)[X]) : ∃ (d : R) (f�
   refine ⟨b, IsLocalization.integerNormalization (nonZeroDivisors R) f, nonZeroDivisors.ne_zero hbM, ?_⟩
   rw [hb]
   ext i
-  rw [coeff_smul, coeff_C_mul, Algebra.smul_def]
+  rw [Polynomial.coeff_smul, coeff_C_mul, Algebra.smul_def]
 
 theorem exists_mul_add_mul_eq_C_of_not_dvd [IsIntegrallyClosed R] {g u : R[X]} (hg : g.Monic) (hi : Irreducible g) (hu : ¬ g ∣ u) :
     ∃ (a b : R[X]) (η : R), η ≠ 0 ∧ a * g + b * u = C η := by

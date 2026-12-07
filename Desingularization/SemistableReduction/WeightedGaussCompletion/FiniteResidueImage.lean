@@ -24,7 +24,7 @@ theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.N
   have hσ' : IsImageFixingIsometry S σ := hσ
   refine ⟨fun k => residue (σ ⟨W.w k, W.basis_mem k⟩ : K), fun k _ => ⟨σ, hσ, rfl⟩, ?_⟩
   have hyH : (⟨y, W.mem_compositumClosureAdjoinRoot_of_mem_span hy⟩ : S.compositumClosureAdjoinRoot) = ∑ k, (⟨(e k : K), S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2⟩ : S.compositumClosureAdjoinRoot) *
-      ⟨W.w k, W.basis_mem k⟩ := Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [hye])
+      ⟨W.w k, W.basis_mem k⟩ := Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [hye])
   have hres : ∀ k, residue (σ ⟨(e k : K), S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2⟩ : K) = residue (e k : K) := fun k => by
     by_cases h0 : (e k : K) = 0
     · have : (⟨(e k : K), S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2⟩ : S.compositumClosureAdjoinRoot) = 0 := Subtype.ext (by
@@ -35,7 +35,7 @@ theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.N
       exact (residue_eq_residue_iff (by rw [hσ'.iso]; exact he1 k) (he1 k)).2
         (lt_of_lt_of_le (hσ'.pfix _ (e k).2 hne) (he1 k))
   simp only
-  rw [hyH, map_sum, AddSubmonoidClass.coe_finset_sum,
+  rw [hyH, map_sum, AddSubmonoidClass.coe_finsetSum,
     residue_sum _ _ fun k _ => by
       rw [map_mul, Subfield.coe_mul, norm_mul, hσ'.iso, hσ'.iso]
       exact mul_le_one₀ (he1 k) (norm_nonneg _) (W.norm_basis_le_one k)]

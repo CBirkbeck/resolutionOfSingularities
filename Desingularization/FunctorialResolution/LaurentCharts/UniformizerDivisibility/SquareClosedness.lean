@@ -270,8 +270,6 @@ private theorem mem_prime_of_uniformizer_square {Y : Subalgebra k (_root_.Desing
   obtain ⟨h1, h2⟩ := mem_prime_of_mem_span hS P hP hc'
   have h3 : (⟨_, hc⟩ : O) ^ N ∈ P := by
     convert h2 using 1
-    apply Subtype.ext
-    simp
   exact ‹P.IsPrime›.mem_of_pow_mem N h3
 
 private theorem exists_pow_mul_mem_of_mem_localization {Y : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} {O : Subalgebra k K} {τ : Fin r → K}

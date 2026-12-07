@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Compare
 import LargeCharacteristic.Mixed.LogGerm.ConeCompletion
 import LargeCharacteristic.Mixed.LogGerm.Nil
@@ -247,7 +249,7 @@ private theorem coneDcPartsNdcp2_linearIndependent (h𝒜 : IsConeCompletionData
   rw [if_pos (by omega), show b - d j₀ = c by omega] at hp
   have hcoeff := congrArg (MvPolynomial.coeff t) hp
   rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos rfl, coneDcPartsNdcp2_coeff_trunc,
-    if_pos, MvPolynomial.coeff_zero] at hcoeff
+    if_pos, MvPolynomial.coeff_zero_apply] at hcoeff
   · exact hcoeff
   · intro i
     have := coneDcPartsNdcp2_le_weight h𝒜.deg_pos t i
@@ -849,7 +851,7 @@ private theorem coneDcPartsDcp1_mem_iff (k : ℕ) (z : logGrRed x Y e N nY nE) :
     | add z₁ z₂ _ _ h₁ h₂ =>
       obtain ⟨b₁, hb₁, rfl⟩ := h₁
       obtain ⟨b₂, hb₂, rfl⟩ := h₂
-      exact ⟨b₁ + b₂, add_mem hb₁ hb₂, by simp⟩
+      exact ⟨b₁ + b₂, add_mem hb₁ hb₂, by simp only [RingHom.map_add]⟩
     | smul r z _ h =>
       obtain ⟨b, hb, rfl⟩ := h
       obtain ⟨d, rfl⟩ := Ideal.Quotient.mk_surjective r
@@ -895,7 +897,7 @@ private theorem coneDcPartsDcp1_iSupRed :
           (Ideal.le_radical (coneDcPartsDcp1_pos_mem x Y e N nY nE hj hb))
       rw [h0]
       exact zero_mem _
-  · rw [map_add, map_add]
+  · rw [RingHom.map_add, RingHom.map_add]
     exact add_mem h₁ h₂
 
 private theorem coneDcPartsDcp1_indepRed :
@@ -926,12 +928,16 @@ private theorem coneDcPartsDcp1_indepRed :
         exact ⟨b, rfl, DirectSum.decompose_of_mem_ne _ hb (by omega)⟩
     · obtain ⟨b₁, rfl, hb₁⟩ := h₁
       obtain ⟨b₂, rfl, hb₂⟩ := h₂
-      refine ⟨b₁ + b₂, by simp, ?_⟩
+      refine ⟨b₁ + b₂, by simp only [RingHom.map_add], ?_⟩
       rw [DirectSum.decompose_add, DirectSum.add_apply, Submodule.coe_add, hb₁, hb₂, add_zero]
   obtain ⟨b₁, hb₁, rfl⟩ := (coneDcPartsDcp1_mem_iff x Y e N nY nE k _).1 hz₁
   obtain ⟨b₂, hb₂e, hb₂⟩ := key _ hz₂
   have hsub : b₁ - b₂ ∈ (Ideal.span {logVertexT x Y e N nY nE}).radical := by
-    rw [← coneDcPartsDcp1_cl_eq_zero, map_sub, map_sub, hb₂e, sub_self]
+    rw [← coneDcPartsDcp1_cl_eq_zero]
+    let μ : logVertexAlgebra x Y e N nY nE →+* logGrRed x Y e N nY nE :=
+      (logGrRedMk x Y e N nY nE).comp (Ideal.Quotient.mk _)
+    change μ (b₁ - b₂) = 0
+    exact (μ.map_sub b₁ b₂).trans (sub_eq_zero.mpr hb₂e.symm)
   have := hJ (-(k : ℤ)) hsub
   rw [DirectSum.decompose_sub, DirectSum.sub_apply, Submodule.coe_sub,
     DirectSum.decompose_of_mem_same _ hb₁, hb₂, sub_zero] at this
@@ -1083,7 +1089,7 @@ theorem logGrRed_isConeCompletionData [IsLocalRing D]
       obtain ⟨q₂, hq₂⟩ := h₂
       refine ⟨q₁ + q₂, ?_⟩
       have : (⟨y + z, add_mem hy hz⟩ : logVertexAlgebra x Y e N nY nE) = ⟨y, hy⟩ + ⟨z, hz⟩ := rfl
-      rw [this, map_add, map_add, map_add, hq₁, hq₂]
+      rw [this, RingHom.map_add, RingHom.map_add, RingHom.map_add, hq₁, hq₂]
     · obtain ⟨q₁, hq₁⟩ := h₁
       obtain ⟨q₂, hq₂⟩ := h₂
       refine ⟨q₁ * q₂, ?_⟩
@@ -1520,7 +1526,7 @@ private theorem coneDcPartsP3_equation_R {D : Type u} [CommRing D] [IsLocalRing 
     rintro _ ⟨_, ⟨β, hβ, rfl⟩, rfl⟩
     exact Ideal.subset_span ⟨β, hβ, by simp only [hχ, map_prod, map_pow, RingHom.comp_apply]⟩
   · have h := congrArg χ heq
-    rw [RingHom.map_add, map_sum (M := logGr x Y e N nY nE) (N := logGrRed x Y e N nY nE) χ,
+    rw [RingHom.map_add, RingHom.map_finsetSum χ,
       RingHom.map_zero, RingHom.map_pow] at h
     have hs : ∑ l ∈ Finset.Icc 1 M, χ (c l * logConeX x Y e N nY nE i ^ (M - l)) =
         ∑ l ∈ Finset.Icc 1 M, χ (c l) * χ (logConeX x Y e N nY nE i) ^ (M - l) :=

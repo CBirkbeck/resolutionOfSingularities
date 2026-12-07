@@ -56,7 +56,7 @@ theorem ringKrullDim_le_add_trdeg {Λ L K R : Type u} [CommRing Λ] [IsDomain Λ
     IsLocalization.AtPrime.ringKrullDim_eq_height P (Localization.AtPrime P)] at hcat
   have hP : ((P.height : ℕ∞) : WithBot ℕ∞) ≤ ringKrullDim Λ + (n : ℕ) := by
     have := MvPolynomial.ringKrullDim_of_isNoetherianRing (R := Λ) (ι := Fin n)
-    rw [Nat.card_eq_fintype_card, Fintype.card_fin] at this
+    rw [ENat.card_eq_coe_fintype_card, Fintype.card_fin, WithBot.coe_natCast] at this
     rw [← this]
     exact Ideal.height_le_ringKrullDim_of_ne_top Ideal.IsPrime.ne_top'
   refine ⟨g, hg, ?_⟩

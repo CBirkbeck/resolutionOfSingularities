@@ -120,7 +120,7 @@ theorem exists_const_sub_mem_idealSet_of_isIntegral [IsAlgClosed k] {A R : Subal
       map_one' := hι (by rw [← hφ, _root_.map_one]; rfl)
       map_mul' := fun a b => hι (by rw [_root_.map_mul, ← hφ, ← hφ, ← hφ, ← _root_.map_mul]; rfl)
       map_zero' := hι (by rw [← hφ, _root_.map_zero]; rfl)
-      map_add' := fun a b => hι (by rw [_root_.map_add, ← hφ, ← hφ, ← hφ, ← _root_.map_add]; rfl) }
+      map_add' := fun a b => hι (by rw [RingHom.map_add, ← hφ, ← hφ, ← hφ, ← RingHom.map_add]; rfl) }
   have hcomp : ι.comp ψ = π.comp (Subalgebra.inclusion hAR).toRingHom := by
     ext a; exact (hφ a).symm
   obtain ⟨p, hpm, hpy⟩ := hint

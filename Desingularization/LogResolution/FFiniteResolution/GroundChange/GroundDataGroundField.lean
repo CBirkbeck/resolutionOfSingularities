@@ -23,8 +23,8 @@ end
 
 theorem valuation_algebraMap_zmod_eq_one (p : ℕ) [Fact p.Prime] {K : Type u} [Field K] [Algebra (ULift.{u} (ZMod p)) K]
     (v : Valuation K ℝ≥0) (c : ULift.{u} (ZMod p)) (hc : c ≠ 0) : v (algebraMap (ULift.{u} (ZMod p)) K c) = 1 := by
-  have hd : c.down ≠ 0 := fun h => hc (ULift.ext _ _ h)
-  have h1 : c ^ (p - 1) = 1 := ULift.ext _ _ (by simpa using ZMod.pow_card_sub_one_eq_one hd)
+  have hd : c.down ≠ 0 := fun h => hc (ULift.ext h)
+  have h1 : c ^ (p - 1) = 1 := ULift.ext (by simpa using ZMod.pow_card_sub_one_eq_one hd)
   have h2 : (v (algebraMap (ULift.{u} (ZMod p)) K c)) ^ (p - 1) = 1 := by
     rw [← map_pow, ← map_pow, h1, map_one, map_one]
   have hp : p - 1 ≠ 0 := by

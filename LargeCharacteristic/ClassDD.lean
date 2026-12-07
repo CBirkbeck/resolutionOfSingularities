@@ -15,7 +15,7 @@ structure IsProjection (φ : MvPowerSeries σ (ResidueField D) →+* D) : Prop w
 def IsTorsionFreeVia (φ : MvPowerSeries σ (ResidueField D) →+* D) : Prop :=
   ∀ v d, φ v * d = 0 → v = 0 ∨ d = 0
 
-def projectionIdeal (φ : MvPowerSeries σ (ResidueField D) →+* D) : Ideal D :=
+noncomputable def projectionIdeal (φ : MvPowerSeries σ (ResidueField D) →+* D) : Ideal D :=
   Ideal.span (Set.range fun i => φ (MvPowerSeries.X i))
 
 structure IsReductionProjection (φ : MvPowerSeries σ (ResidueField D) →+* D) : Prop where

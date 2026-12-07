@@ -67,7 +67,7 @@ theorem comapMaximalIdeal_le_of_ne_zero_mem {A R : Subalgebra k K} (hRpt : IsCha
   have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hRpt
   have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hRpt
   have hprinc : (maximalIdeal R).IsPrincipal := ⟨⟨_, maximalIdeal_eq_span_singleton hfN.1 hmax⟩⟩
-  have hpow := ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 4 6).mp hprinc
+  have hpow := ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain R).out 5 7).mp hprinc
   set zR : R := ⟨z, hAR.1 z.2⟩ with hzR
   set gR : R := ⟨g, hAR.1 g.2⟩ with hgR
   have hzR0 : Ideal.span {zR} ≠ ⊥ := by

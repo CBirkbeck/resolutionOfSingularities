@@ -66,7 +66,7 @@ theorem exists_unramified_subextension (p : ℕ) {Ω : Type u} [Field Ω] (w : V
   have hloc : ∀ i, lo.coeff i = if i < d then (⟨L (μ.coeff i), hLF _⟩ : F) else 0 := by
     intro i
     rw [hlo, finsetSum_coeff]
-    simp only [coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     simp only [Finset.mem_range]
   have hlodeg : lo.degree < d := by

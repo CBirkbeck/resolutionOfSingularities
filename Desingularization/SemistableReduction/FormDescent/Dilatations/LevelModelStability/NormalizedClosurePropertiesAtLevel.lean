@@ -84,7 +84,7 @@ theorem isSeparatedVariety_restrictedSpace (hB : SpecLocalizationProperties vk) 
   have hmem : ∀ R ∈ X, ∃ A ∈ s, R ∈ spec A := fun R hR => by
     rw [hXe] at hR
     simpa using hR
-  refine ⟨⟨(fun A => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A h => h.1)).image _,
+  refine ⟨⟨(fun A => Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (by intro A h; exact h.1)).image _,
     ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨A, hA, hξA⟩ := hmem ξ hξX
     exact ⟨_, A, ⟨hA, Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LocalSubalgebras.le_of_mem_spec hξA⟩, rfl⟩
@@ -204,7 +204,7 @@ theorem generatedOn_preimageIdeal (hB : SpecLocalizationProperties vk) (hV : Var
       rintro z ⟨f, hf, rfl⟩
       rw [← hTe R' hR'N]
       exact (hf.2 f.2).2 R' hR'N
-    obtain ⟨h2, hz⟩ := residue_mem_span_of_mem_span hRξ hb.2.2.1 (fun f hf => hOξ hf.1) hsub hx
+    obtain ⟨h2, hz⟩ := residue_mem_span_of_mem_span hRξ hb.2.2.1 (by intro f hf; exact hOξ hf.1) hsub hx
     exact hz
 
 theorem isCoherentIdealSheaf_preimageIdeal (hB : SpecLocalizationProperties vk) (hV : VarietyProperties vk) (hI : IdealSheafProperties vk) (hN : Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.NormalizationFinite vk K') (hρ : IsResidueMap ξ ρ)

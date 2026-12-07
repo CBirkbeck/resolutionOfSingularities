@@ -572,13 +572,13 @@ theorem insepEst_main_c (h : HypZ P sc pr ep0) (RC : RootCluster D)
     have e : thC a0 - thC a1 = algebraMap (PowerSeries RC.adj) _ (PowerSeries.C
         ((⟨RC.th a0, Algebra.subset_adjoin ⟨a0, rfl⟩⟩ : RC.adj) -
           ⟨RC.th a1, Algebra.subset_adjoin ⟨a1, rfl⟩⟩)) := by
-      simp only [thC, map_sub]
+      simp only [thC, RingHom.map_sub]
     rw [e, insepEst_V_const RC _ V hV]
     exact RC.Kl_close a0 ha0 a1 ha1.2
   have hz : ((S.maxWeight + (P.zPrime ep0 : ℝ) / 2 - 70 * sc.Xs : ℝ) : WithTop ℝ) ≤
       V (ψ ⟨RC.th a2, IntermediateField.subset_adjoin _ _ ⟨a2, rfl⟩⟩ -
         ψ ⟨RC.th a0, IntermediateField.subset_adjoin _ _ ⟨a0, rfl⟩⟩) := by
-    rw [← map_sub, hψ2]
+    rw [← RingHom.map_sub, hψ2]
     exact RC.Kl_close a2 ha2.2 a0 ha0
   have hsum : algebraMap (PowerSeries RC.adj) _ (PowerSeries.C ⟨RC.th a0, Algebra.subset_adjoin ⟨a0, rfl⟩⟩) -
       ψ ⟨RC.th a0, IntermediateField.subset_adjoin _ _ ⟨a0, rfl⟩⟩ +
@@ -735,7 +735,7 @@ theorem RootCluster.false_of_le_value_image (h : HypZ P sc pr ep0) (RC : RootClu
       (algebraMap (PowerSeries RC.adj) _ (PowerSeries.C (insepRoots_thAdj RC a0 c)) -
         ψ (insepRoots_thField RC a0 c)) +
       insepRoots_iota RC (Dt.conj φ (c1 - pr.c0 - c) - PowerSeries.C (c1 - pr.c0 - c)) := by
-    simp only [insepRoots_thAdj, insepRoots_thField, map_sub, hψ1, inseparableShift,
+    simp only [insepRoots_thAdj, insepRoots_thField, RingHom.map_sub, hψ1, inseparableShift,
       insepRoots_iota, RingHom.comp_apply, PowerSeries.map_C]
     ring
   rw [hdec] at hclose

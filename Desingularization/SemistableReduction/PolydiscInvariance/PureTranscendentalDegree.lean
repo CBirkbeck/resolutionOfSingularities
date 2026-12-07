@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.WeightedBounds
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.CubeTranslations.LocalRingAtCenter

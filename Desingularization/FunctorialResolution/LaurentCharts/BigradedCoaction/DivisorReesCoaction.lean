@@ -121,7 +121,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoac
     exact Q.bigradedAlgebra.algebraMap_mem a
   | add x y hx hy ihx ihy =>
     have e : (⟨x + y, add_mem hx hy⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-    rw [e, map_add, map_add]; exact _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.coeffsInReesAlgebra_add Q ihx ihy
+    rw [e, RingHom.map_add, RingHom.map_add]; exact _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.coeffsInReesAlgebra_add Q ihx ihy
   | mul x y hx hy ihx ihy =>
     have e : (⟨x * y, mul_mem hx hy⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
     rw [e, map_mul, map_mul]; exact _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.coeffsInReesAlgebra_mul Q ihx ihy

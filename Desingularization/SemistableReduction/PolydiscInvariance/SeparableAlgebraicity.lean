@@ -51,6 +51,7 @@ theorem algebraMap_mem_separableClosure_of_simple_root (θ : A) (G : A[X]) (hG :
   · rw [derivative_map, aeval_algebraMap_map_eq_algebraMap_eval, ← derivative_map]
     exact fun h => h1 ((IsFractionRing.injective A (FractionRing A)) (by rw [h, map_zero]))
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem exists_polynomial_simple_root_of_mem_separableClosure (x : A) (hx : algebraMap A (FractionRing A) x ∈ separableClosure (FractionRing B) (FractionRing A)) :
     ∃ G : A[X], (∀ i, G.coeff i ∈ B) ∧ G.eval x = 0 ∧ (derivative G).eval x ≠ 0 := by
   set y := algebraMap A (FractionRing A) x

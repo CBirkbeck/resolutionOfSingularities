@@ -9,7 +9,7 @@ section
 variable {E : Type u} [NormedField E] {j p : ℕ} [Fact p.Prime] [CharP E p]
   (tay : E →+* MvPowerSeries (Fin j) E)
 
-noncomputable def monomialDerivative (m : Fin j) (x : E) : E := constantCoeff (pderiv E m (tay x))
+noncomputable def monomialDerivative (m : Fin j) (x : E) : E := constantCoeff (MvPowerSeries.pderiv (R := E) m (tay x))
 
 lemma derivation_eq (m : Fin j) (x : E) : monomialDerivative tay m x = coeff (Finsupp.single m 1) (tay x) := by
   simp [monomialDerivative, ← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]
@@ -26,10 +26,10 @@ lemma derivation_isDerivation (m : Fin j) : IsDerivation (RingHom.id E) (monomia
   mul x y := by simp [monomialDerivative, Derivation.leibniz, htc]
 
 lemma pderiv_taylor (hu : IsOrthogonalBasis p u) (m : Fin j) (x : E) :
-    pderiv E m (tay x) = tay (monomialDerivative tay m x) := by
+    MvPowerSeries.pderiv (R := E) m (tay x) = tay (monomialDerivative tay m x) := by
   have : CharP (MvPowerSeries (Fin j) E) p :=
     charP_of_injective_ringHom (MvPowerSeries.C_injective (σ := Fin j) (R := E)) p
-  set δ : E → MvPowerSeries (Fin j) E := fun x => pderiv E m (tay x) - tay (monomialDerivative tay m x)
+  set δ : E → MvPowerSeries (Fin j) E := fun x => MvPowerSeries.pderiv (R := E) m (tay x) - tay (monomialDerivative tay m x)
   have hδ : IsDerivation tay δ := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [δ, map_add, derivation_add]; abel

@@ -49,7 +49,7 @@ theorem chartRing_ringHom_ext_of_domain {Tq : Type*} [CommRing Tq] [IsDomain Tq]
   | algebraMap a => exact hM a
   | add x y hx hy ihx ihy =>
     show p1 (⟨x, hx⟩ + ⟨y, hy⟩) = p2 (⟨x, hx⟩ + ⟨y, hy⟩)
-    rw [_root_.map_add, _root_.map_add, ihx, ihy]
+    rw [RingHom.map_add p1, RingHom.map_add p2, ihx, ihy]
   | mul x y hx hy ihx ihy =>
     show p1 (⟨x, hx⟩ * ⟨y, hy⟩) = p2 (⟨x, hx⟩ * ⟨y, hy⟩)
     rw [_root_.map_mul, _root_.map_mul, ihx, ihy]

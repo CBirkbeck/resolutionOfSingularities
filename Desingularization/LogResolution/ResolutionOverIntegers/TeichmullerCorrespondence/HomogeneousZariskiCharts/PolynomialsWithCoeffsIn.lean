@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.HomogeneousZariskiCharts.LaurentChartCoordProduct
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.LaurentChartPoints
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsTorsorWithMonomialBoundaryNoetherian Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorusTorsorIsAffine Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JouanolouTrick MvPolynomial
@@ -29,7 +30,7 @@ theorem isPolynomialWithCoeffsIn_add {I : Set K} {z : Fin r → K'} (hI : ∀ x 
     (h₁ : IsPolynomialWithCoeffsIn I z y₁) (h₂ : IsPolynomialWithCoeffsIn I z y₂) : IsPolynomialWithCoeffsIn I z (y₁ + y₂) := by
   obtain ⟨q₁, hq₁, rfl⟩ := h₁
   obtain ⟨q₂, hq₂, rfl⟩ := h₂
-  exact ⟨q₁ + q₂, fun m => by rw [coeff_add]; exact hI _ (hq₁ m) _ (hq₂ m), by rw [map_add]⟩
+  exact ⟨q₁ + q₂, fun m => by rw [MvPolynomial.coeff_add_apply]; exact hI _ (hq₁ m) _ (hq₂ m), by rw [map_add]⟩
 
 theorem isPolynomialWithCoeffsIn_mul {A : Subalgebra Λ K} {I : Set K} {z : Fin r → K'} (hI : IsSubmoduleCarrier A I) {y₁ y₂ : K'}
     (h₁ : IsPolynomialWithCoeffsIn (A : Set K) z y₁) (h₂ : IsPolynomialWithCoeffsIn I z y₂) : IsPolynomialWithCoeffsIn I z (y₁ * y₂) := by
@@ -100,7 +101,7 @@ theorem exists_isPolynomialWithCoeffsIn_of_mem_spanIn (A : Subalgebra Λ K) {I :
     obtain ⟨x, hx, rfl⟩ := hy
     exact ⟨0, by rw [pow_zero, mul_one]; exact isPolynomialWithCoeffsIn_algebraMap z hI.zero hx⟩
   | zero =>
-    exact ⟨0, by rw [zero_mul]; exact ⟨0, fun m => by rw [coeff_zero]; exact hI.zero, by rw [map_zero]⟩⟩
+    exact ⟨0, by rw [zero_mul]; exact ⟨0, fun m => by rw [MvPolynomial.coeff_zero_apply]; exact hI.zero, by rw [map_zero]⟩⟩
   | add x y _ _ hx hy =>
     obtain ⟨N₁, h₁⟩ := hx
     obtain ⟨N₂, h₂⟩ := hy

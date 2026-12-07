@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.LevelSubmodule
 open MvPolynomial
 
@@ -71,7 +72,7 @@ lemma mem_span_map_C_of_injective {m n : ℕ} {B : Type u} [CommRing B] [Algebra
     have hQ : ∑ β ∈ G.support, monomial β (ℓ (G.coeff β)) = 0 :=
       hΨ (by rw [← h3, h2 _ hF, map_zero])
     have hc := congrArg (coeff β) hQ
-    rw [coeff_sum, coeff_zero] at hc
+    rw [coeff_sum, MvPolynomial.coeff_zero_apply] at hc
     by_cases hs : β ∈ G.support
     · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
         (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc

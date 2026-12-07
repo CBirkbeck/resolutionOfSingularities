@@ -18,7 +18,7 @@ theorem isLocalSubalgebra_of_mem (hb : BirationalAlgebra.SubalgebraSpectrumPrope
 theorem sumFinsuppEquivProdFinsupp_mapDomain_inl {σ β : Type} (d₀ : σ →₀ ℕ) :
     Finsupp.sumFinsuppEquivProdFinsupp (Finsupp.mapDomain (Sum.inl : σ → σ ⊕ β) d₀) = (d₀, 0) := by
   ext a
-  · simp [Finsupp.mapDomain_apply Sum.inl_injective]
+  · simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
   · simp [Finsupp.mapDomain_of_notMem_range]
 
 theorem eq_fst_and_snd_eq_zero_of_mapDomain_inl {σ β : Type} (d : σ ⊕ β →₀ ℕ) (d₀ : σ →₀ ℕ) (h : Finsupp.mapDomain Sum.inl d₀ = d) :

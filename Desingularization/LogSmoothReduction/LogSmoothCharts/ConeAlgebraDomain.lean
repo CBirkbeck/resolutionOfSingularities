@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.ToricNormalizationOfLogResolution
 
 noncomputable section
@@ -253,7 +254,11 @@ theorem _root_.Desingularization.SemistableModelConstruction.ToricModels.ConeAlg
 
 omit hϖ0 in
 theorem _root_.Desingularization.SemistableModelConstruction.ToricModels.ConeAlgebras.quotientLaurentMap_injective : Function.Injective (Desingularization.SemistableModelConstruction.ToricModels.ConeAlgebras.quotientLaurentMap hk hq hϖ.ne_zero) := by
-  rw [injective_iff_map_eq_zero]
+  let f := Desingularization.SemistableModelConstruction.ToricModels.ConeAlgebras.quotientLaurentMap hk hq hϖ.ne_zero
+  suffices hker : ∀ y, f y = 0 → y = 0 by
+    intro a b hab
+    apply sub_eq_zero.mp (hker (a - b) ?_)
+    rw [f.map_sub, hab, sub_self]
   intro y hy
   obtain ⟨g, rfl⟩ := Ideal.Quotient.mk_surjective y
   have h0 : Desingularization.SemistableModelConstruction.ToricModels.ConeAlgebras.laurentMap hk hq hϖ.ne_zero g = 0 := hy
@@ -320,9 +325,9 @@ theorem _root_.Desingularization.SemistableModelConstruction.ToricModels.ConeAlg
     hL.eq_iff, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h2
   rw [Finset.sum_ite_eq'] at h2
   split_ifs at h2 with he
-  · rw [MvPolynomial.coeff_zero]
+  · rw [MvPolynomial.coeff_zero_apply]
     exact (mul_eq_zero.1 h2).resolve_right (Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hc j))
-  · rw [MvPolynomial.coeff_zero]; exact MvPolynomial.notMem_support_iff.1 he
+  · rw [MvPolynomial.coeff_zero_apply]; exact MvPolynomial.notMem_support_iff.1 he
 
 theorem _root_.Desingularization.SemistableModelConstruction.ToricModels.ConeAlgebras.algIndep_sumElim_C_X {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {ι σ : Type*} {x : ι → A}
     (hx : AlgebraicIndependent R x) :

@@ -444,8 +444,7 @@ def logGrRedLevelIdeal (x : Fin m → D) (Y : Fin a → D) (e : Fin s → D) (N 
     Ideal.span {z | ∃ β : Fin a → ℕ, c ≤ ∑ j, (β j : ℝ) * (w j : ℝ) ∧
       z = ∏ j, logGrRedMk x Y e N nY nE (Ideal.Quotient.mk _ (logVertexY x Y e N nY nE j)) ^ β j}
 
-set_option maxHeartbeats 1600000 in
-
+set_option maxHeartbeats 6000000 in
 theorem logConeDc_dIdeal (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w N nY nE)
     [NeZero Ng] (hNg : Ng = N₀) (hg : g.Good (ringChar (ResidueField D)))
     (hpos : ∀ j, 0 < nE j) {t₀ : ℝ} (ht₀ : 1 < t₀)
@@ -583,6 +582,7 @@ theorem logConeDc_dIdeal (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w N n
     coneDcLevels_admissible F Φ.toRingHom E hΦX hw' (fun j => by exact_mod_cast (hS.lift.2.2.1 j).2)
       fun i l b hlμ hb => by simpa only [Nat.sub_sub_self hlμ] using (hsupp i _ b hb).2
   have hadm : fc.Admissible 0 C := coneStratum_admissible_of_roots
+    (P := fc) (Q := F.map (Φ.toRingHom.comp MvPolynomial.coeToMvPowerSeries.ringHom))
     (fun i θ hθ => Polynomial.isRoot_of_mem_roots ((hroots i θ).1 hθ)) hadmQ
   let eS := Fintype.equivFin {j : Fin s // 0 < nE j}
   let Φ' := coneDcEquiv (Fin a) α β
@@ -635,6 +635,7 @@ theorem logConeDc_dIdeal (hS : IsLogConeSetting (e := e) g p₀ N₀ x Y u w N n
     refine le_iInf₂ fun c' C' => le_iInf fun h => ?_
     exact hΦinv.trans ((F.map (Φ.toRingHom.comp MvPolynomial.coeToMvPowerSeries.ringHom)).inv_le g
       (coneStratum_admissible_of_roots
+        (P := F.map (Φ.toRingHom.comp MvPolynomial.coeToMvPowerSeries.ringHom)) (Q := fc)
         (fun i θ hθ => Polynomial.isRoot_of_mem_roots ((hroots i θ).2 hθ)) h))
   have hφY : ∀ j, φ (MvPowerSeries.X (E (Sum.inl (Sum.inl j)))) =
       algebraMap (logGrRed x Y e N nY nE) (coneCompletion (logGrRedGrading x Y e N nY nE))

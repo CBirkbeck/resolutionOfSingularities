@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.UniformizationStates.PolynomialActions
 import Desingularization.CompleteValuedFields.FormalPartialDeriv
@@ -15,14 +16,14 @@ lemma eval_map_C (β : Fin n → MvSeries n P) (q : MvPolynomial (Fin n) P) :
   rw [MvPolynomial.eval_map, MvPolynomial.aeval_def]; rfl
 
 lemma pderiv_eval (β : Fin n → MvSeries n P) (G : MvPolynomial (Fin n) (MvSeries n P))
-    (hG : ∀ I l, pderiv P l (G.coeff I) = 0) (l : Fin n) :
-    pderiv P l (MvPolynomial.eval β G) =
-      ∑ a, MvPolynomial.eval β (MvPolynomial.pderiv a G) * pderiv P l (β a) := by
+    (hG : ∀ I l, MvPowerSeries.pderiv (R := P) l (G.coeff I) = 0) (l : Fin n) :
+    MvPowerSeries.pderiv (R := P) l (MvPolynomial.eval β G) =
+      ∑ a, MvPolynomial.eval β (MvPolynomial.pderiv a G) * MvPowerSeries.pderiv (R := P) l (β a) := by
   classical
-  have mono : ∀ (I : Fin n →₀ ℕ) (c : MvSeries n P), pderiv P l c = 0 →
-      pderiv P l (MvPolynomial.eval β (MvPolynomial.monomial I c)) =
+  have mono : ∀ (I : Fin n →₀ ℕ) (c : MvSeries n P), MvPowerSeries.pderiv (R := P) l c = 0 →
+      MvPowerSeries.pderiv (R := P) l (MvPolynomial.eval β (MvPolynomial.monomial I c)) =
         ∑ a, MvPolynomial.eval β (MvPolynomial.pderiv a (MvPolynomial.monomial I c)) *
-          pderiv P l (β a) := by
+          MvPowerSeries.pderiv (R := P) l (β a) := by
     intro I c hc
     have e : MvPolynomial.monomial I c =
         MvPolynomial.C c * MvPolynomial.map (C : P →+* MvSeries n P) (MvPolynomial.monomial I 1) := by
@@ -60,8 +61,8 @@ lemma eq_zero_of_mul_natCast_eq_zero (p : ℕ) [CharP P p] {m : ℕ} (h0 : 0 < m
   exact this
 
 theorem eq_zero_of_eval_eq_zero_of_isUnit_det (p : ℕ) [CharP P p] (β : Fin n → MvSeries n P)
-    (hdet : IsUnit (Matrix.of fun a l => pderiv P l (β a)).det) :
-    ∀ (N : ℕ) (G : MvPolynomial (Fin n) (MvSeries n P)), (∀ I l, pderiv P l (G.coeff I) = 0) →
+    (hdet : IsUnit (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (β a)).det) :
+    ∀ (N : ℕ) (G : MvPolynomial (Fin n) (MvSeries n P)), (∀ I l, MvPowerSeries.pderiv (R := P) l (G.coeff I) = 0) →
       (∀ I ∈ G.support, ∀ a, I a < p) → (∀ I ∈ G.support, I.degree < N) →
       MvPolynomial.eval β G = 0 → G = 0 := by
   classical
@@ -70,7 +71,7 @@ theorem eq_zero_of_eval_eq_zero_of_isUnit_det (p : ℕ) [CharP P p] (β : Fin n 
   | zero =>
     intro G _ _ hN _
     refine MvPolynomial.ext _ _ fun I => ?_
-    rw [MvPolynomial.coeff_zero]; by_contra h
+    rw [MvPolynomial.coeff_zero_apply]; by_contra h
     exact absurd (hN I (MvPolynomial.mem_support_iff.2 h)) (Nat.not_lt_zero _)
   | succ N ih =>
     intro G hG hp hN h0
@@ -104,7 +105,7 @@ theorem eq_zero_of_eval_eq_zero_of_isUnit_det (p : ℕ) [CharP P p] (β : Fin n 
         · subst hb; simp; omega
         · simp [Ne.symm hb]
       have hc := MvPolynomial.coeff_pderiv (i := a) G (I - Finsupp.single a 1)
-      rw [hd a, MvPolynomial.coeff_zero, tsub_add_cancel_of_le hle] at hc
+      rw [hd a, MvPolynomial.coeff_zero_apply, tsub_add_cancel_of_le hle] at hc
       have hIa : (I - Finsupp.single a 1 : Fin n →₀ ℕ) a + 1 = I a := by
         simp; omega
       have hc' : G.coeff I * ((I a : ℕ) : MvSeries n P) = 0 := by
@@ -127,7 +128,7 @@ variable {n : ℕ} {P : Type u} [NormedField P] {F : Type u} [Field F]
 
 theorem eq_zero_of_sum_evalMonomial_mul_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP P p] (T : F →+* MvSeries n P) (ι : F →+* P)
     (hT : ∀ x, constantCoeff (T x) = ι x) (tt : Fin n → F)
-    (hdet : IsUnit (Matrix.of fun a l => pderiv P l (T (tt a))).det)
+    (hdet : IsUnit (Matrix.of fun a l => MvPowerSeries.pderiv (R := P) l (T (tt a))).det)
     (a : (Fin n → Fin p) → F) (h : ∑ I, Desingularization.LogResolution.AlgClosedValuedFields.evalMonomial tt I * a I ^ p = 0) : a = 0 := by
   classical
   let e : (Fin n → Fin p) → (Fin n →₀ ℕ) := fun I => Finsupp.equivFunOnFinite.symm fun i => (I i : ℕ)
@@ -171,7 +172,7 @@ theorem eq_zero_of_sum_evalMonomial_mul_pow_eq_zero (p : ℕ) [Fact p.Prime] [Ch
       exact Nat.lt_succ_of_le (Finset.le_sup (f := fun I => (e I).degree) (Finset.mem_univ I))
   funext I
   have h1 := hcI I
-  rw [hG0, MvPolynomial.coeff_zero] at h1
+  rw [hG0, MvPolynomial.coeff_zero_apply] at h1
   have h2 := congrArg constantCoeff h1
   rw [map_zero, map_pow, hT] at h2
   exact (map_eq_zero ι).1 (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.1 h2.symm)

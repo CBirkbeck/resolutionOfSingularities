@@ -269,7 +269,7 @@ private theorem sepLaurent_exists_root {B : Set k} (hB : IsPBasis p (Subtype.val
     intro i
     by_cases hi : i ∈ Set.range f
     · obtain ⟨j, rfl⟩ := hi
-      rw [Finsupp.mapDomain_apply hf]
+      rw [Finsupp.mapDomain_apply_of_injective hf]
       exact ha' ν hν j
     · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
       exact hp.pos

@@ -8,7 +8,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → series j P)} {ρ : ℝ}
 
-def sectionOf (hΔ : FreeFiniteAction Δ ρ) (H : @Subgroup Δ (group hΔ)) : Set (Fin j → series j P) :=
+noncomputable def sectionOf (hΔ : FreeFiniteAction Δ ρ) (H : @Subgroup Δ (group hΔ)) : Set (Fin j → series j P) :=
   Subtype.val '' (H : Set Δ)
 
 lemma subgroupOf_le (hΔ : FreeFiniteAction Δ ρ) (H : @Subgroup Δ (group hΔ)) : sectionOf hΔ H ⊆ Δ := by

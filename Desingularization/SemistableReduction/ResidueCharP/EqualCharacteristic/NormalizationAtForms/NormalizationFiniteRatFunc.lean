@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.LevelProperties
 import Desingularization.SemistableReduction.ResidueCharP.EqualCharacteristic.NormalizationAtForms.NormalizationFiniteAtForm
 open scoped NNReal

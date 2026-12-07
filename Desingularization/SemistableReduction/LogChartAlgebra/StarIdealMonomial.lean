@@ -21,7 +21,9 @@ theorem isMonomialIdeal_of_eq_spanIn (π J : Desingularization.LogRegularModels.
 
 theorem isMonomialIdeal_starIdeal (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (η : Subalgebra k K) (w : components V π η → ℚ) (N : ℕ)
     (R : Subalgebra k K) : Desingularization.LogRegularModels.IsMonomialIdeal π (starIdeal V π η w N) R :=
-  isMonomialIdeal_of_eq_spanIn π _ R _ (fun _ hm => hm.1) rfl
+  isMonomialIdeal_of_eq_spanIn π _ R
+    {m | m ∈ monomials π R ∧ (R ≤ η → (N : ℚ) ≤ weightedOrderSum V π η w m)}
+    (fun _ hm => hm.1) rfl
 
 def idealOfSpan (R : Subalgebra k K) (T : Set K) : Ideal R :=
   (Submodule.span R T).comap (Algebra.linearMap R K)

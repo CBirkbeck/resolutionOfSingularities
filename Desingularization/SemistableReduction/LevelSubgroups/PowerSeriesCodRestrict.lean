@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.FlowInvariants
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 namespace Desingularization.SemistableReduction.AnalyticFrames.HasseTaylorFlow

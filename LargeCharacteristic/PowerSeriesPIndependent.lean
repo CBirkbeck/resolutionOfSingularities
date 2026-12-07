@@ -91,14 +91,14 @@ theorem PowerSeriesPIndependent.join_inl (l : σ →₀ ℕ) (μ : J →₀ ℕ)
     PowerSeriesPIndependent.join l μ (Sum.inl j) = μ j := by
   have h : Finsupp.mapDomain Sum.inr l (Sum.inl j : J ⊕ σ) = 0 :=
     Finsupp.mapDomain_of_notMem_range _ _ (by simp)
-  simp [PowerSeriesPIndependent.join, Finsupp.mapDomain_apply Sum.inl_injective, h]
+  simp [PowerSeriesPIndependent.join, Finsupp.mapDomain_apply_of_injective Sum.inl_injective, h]
 
 omit [Fact p.Prime] [CharP K p] in
 theorem PowerSeriesPIndependent.join_inr (l : σ →₀ ℕ) (μ : J →₀ ℕ) (i : σ) :
     PowerSeriesPIndependent.join l μ (Sum.inr i) = l i := by
   have h : Finsupp.mapDomain Sum.inl μ (Sum.inr i : J ⊕ σ) = 0 :=
     Finsupp.mapDomain_of_notMem_range _ _ (by simp)
-  simp [PowerSeriesPIndependent.join, Finsupp.mapDomain_apply Sum.inr_injective, h]
+  simp [PowerSeriesPIndependent.join, Finsupp.mapDomain_apply_of_injective Sum.inr_injective, h]
 
 omit [Fact p.Prime] [CharP K p] in
 theorem PowerSeriesPIndependent.join_comap (ν : J ⊕ σ →₀ ℕ) :

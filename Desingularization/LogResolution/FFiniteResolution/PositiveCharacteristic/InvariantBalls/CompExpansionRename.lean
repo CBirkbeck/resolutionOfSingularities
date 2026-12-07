@@ -26,13 +26,13 @@ theorem eq_mapDomain_inr_of_fst_eq_zero (d : σ₁ ⊕ σ₂ →₀ ℕ) (h : (F
     rw [ha, Finsupp.mapDomain_of_notMem_range]
     rintro ⟨b, hb⟩
     cases hb
-  · rw [Finsupp.mapDomain_apply Sum.inr_injective, Finsupp.snd_sumFinsuppEquivProdFinsupp]
+  · rw [Finsupp.mapDomain_apply_of_injective Sum.inr_injective, Finsupp.snd_sumFinsuppEquivProdFinsupp]
 
 theorem eq_mapDomain_inl_of_snd_eq_zero (d : σ₁ ⊕ σ₂ →₀ ℕ) (h : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0) :
     d = Finsupp.mapDomain Sum.inl (Finsupp.sumFinsuppEquivProdFinsupp d).1 := by
   ext x
   rcases x with a | b
-  · rw [Finsupp.mapDomain_apply Sum.inl_injective, Finsupp.fst_sumFinsuppEquivProdFinsupp]
+  · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.fst_sumFinsuppEquivProdFinsupp]
   · have hb := congrArg (fun g => g b) h
     simp only [Finsupp.snd_sumFinsuppEquivProdFinsupp, Finsupp.coe_zero, Pi.zero_apply] at hb
     rw [hb, Finsupp.mapDomain_of_notMem_range]

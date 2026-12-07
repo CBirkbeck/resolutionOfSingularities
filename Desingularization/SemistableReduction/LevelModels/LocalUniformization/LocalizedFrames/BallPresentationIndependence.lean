@@ -36,7 +36,7 @@ theorem ballPresentationStabilityIndependent_of_familyLemmas (L : AlgebraicLemma
   obtain ⟨hnc₁, h₁, hdet₁⟩ := hrc₁
   obtain ⟨c₁', hnc₁', hinv⟩ := FC.hSeriesExtension.inv c₁ (Fin.cast h₁.symm) (fun j => ⟨(hnc₁ j).1, (hnc₁ j).2.1⟩) hdet₁
   have hspan : span z (S : Set B.K) = S := by
-    simp [span]
+    exact congrArg SetLike.coe (Submodule.span_eq _)
   have hq : q₁.τ f = subst c₁' (p₁.τ f) := by rw [he₁, hinv]
   have h0 : HasCoeffsIn (span z (S : Set B.K)) (p₁.τ f) := by rw [hspan]; exact hS f hf
   have h1 := FC.seriesExpansion_exists.coefIn_subst hnc₁' h0

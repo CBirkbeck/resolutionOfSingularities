@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.ResidueFieldPBasis
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.AdmissibleIdeal
 open scoped NNReal Topology
@@ -112,7 +113,7 @@ theorem isAlgebraic_extension (T : LiftedReductionData p η n n' j m) (E : Field
   have hcK1 : cK I₁ = 1 := Subtype.ext (by simp [cK, hF'I])
   have hFbne : Fb ≠ 0 := by
     intro h
-    rw [h, MvPolynomial.coeff_zero] at hcoef
+    rw [h, MvPolynomial.coeff_zero_apply] at hcoef
     have h3 : (0 : valuationRing (Fin n ⊕ Fin n') E.Q) = root T.toReductionSetting E (cK I₁) := congrArg Subtype.val hcoef
     rw [hcK1, residue_one] at h3
     exact zero_ne_one h3

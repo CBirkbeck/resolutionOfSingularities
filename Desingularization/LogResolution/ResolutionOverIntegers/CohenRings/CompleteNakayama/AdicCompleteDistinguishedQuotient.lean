@@ -127,8 +127,8 @@ theorem mem_span_teichmuller_pow_pred_of_mul_mem (V : PerfectCompleteValuation p
 theorem isAdicComplete_quotient_span_distinguished (V : PerfectCompleteValuation p O) {n : ℕ} (Φ : MvPowerSeries (Fin n) (WittVector p O))
     (hΦ : IsDistinguished V (constantCoeff Φ))
     (d : O) (hd : d ≠ 0) (hd1 : V.v d < 1) :
-    IsAdicComplete (Ideal.span {Ideal.Quotient.mk (Ideal.span {Φ})
-        (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) (WittVector.teichmuller p d))})
+    IsAdicComplete (Ideal.span {(Ideal.Quotient.mk (Ideal.span {Φ})
+        (algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) (WittVector.teichmuller p d)))})
       (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {Φ}) := by
   have : IsAdicComplete (Ideal.span {WittVector.teichmuller p d}) (WittVector p O) :=
     Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete V d hd hd1

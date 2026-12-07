@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.ConcaveFunctionIdeals.FaceIdeals.MonoidFace
 noncomputable section
 namespace Desingularization.SemistableReduction.LevelIdeals.FacePrimeQuotient
@@ -194,11 +195,11 @@ theorem faceMonoidAlgebraToQuotient_injective (h : IsVerticalFace vk t s₀ F) :
     | add z w hz hw =>
       obtain ⟨X, hX, hXc⟩ := hz
       obtain ⟨Y, hY, hYc⟩ := hw
-      exact ⟨X + Y, by rw [map_add, map_add, hX, hY], fun p => by rw [residueCoeff_add, hXc, hYc]; rfl⟩
+      exact ⟨X + Y, by rw [RingHom.map_add, RingHom.map_add, hX, hY], fun p => by rw [residueCoeff_add, hXc, hYc]; rfl⟩
     | single p b =>
       obtain ⟨l, rfl⟩ := Ideal.Quotient.mk_surjective b
       exact ⟨_, faceMonoidAlgebraToQuotient_single h p l, fun p' => residueCoeff_algebraMap_mul_normalizedMonomial h p' p l⟩
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨X, hX, hXc⟩ := S z
   have hXI : X ∈ monomialIdealOutsideFace (vk := vk) c d t F := Ideal.Quotient.eq_zero_iff_mem.1 (hX.symm.trans hz)
@@ -239,7 +240,7 @@ theorem faceMonoidAlgebraToQuotient_surjective (h : IsVerticalFace vk t s₀ F) 
     rw [AddSubmonoidClass.coe_finsetSum]
     exact (sum_coeff_single (x : AddMonoidAlgebra k (MonomialIndex r c d))).symm
   have : Ideal.Quotient.mk (monomialIdealOutsideFace (vk := vk) c d t F) x ∈ (faceMonoidAlgebraToQuotient c d h).range := by
-    rw [hx, map_sum]
+    rw [hx, RingHom.map_finsetSum]
     exact Subring.sum_mem _ fun p _ => mk_integralSingle_mem_range h p _ _
   exact this
 

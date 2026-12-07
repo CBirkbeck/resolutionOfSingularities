@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.VectorExtensionGroup.VectorExtensionGroup
 open MvPolynomial Desingularization.FunctorialResolution.VectorExtensionGroup
 
@@ -66,7 +67,7 @@ theorem laurentMonomial_linearIndependent {n : ℕ} (S : Finset (Fin n → ℤ))
     rw [map_sum, map_zero, ← Finset.sum_congr rfl key, ← Finset.sum_mul, h, zero_mul]
   intro l0 hl0
   have := congrArg (coeff (e l0)) hsum
-  rw [coeff_sum, coeff_zero, Finset.sum_eq_single l0 (fun l hl hne => by
+  rw [coeff_sum, MvPolynomial.coeff_zero_apply, Finset.sum_eq_single l0 (fun l hl hne => by
     rw [coeff_monomial, if_neg (fun h' => hne (he l hl l0 hl0 h'))]) (fun h' => absurd hl0 h'),
     coeff_monomial, if_pos rfl] at this
   exact this

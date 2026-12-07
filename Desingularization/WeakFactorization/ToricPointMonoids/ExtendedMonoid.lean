@@ -21,9 +21,9 @@ theorem extendedMonoid_saturated (hu : ∀ i i', uu i (jj i') = if i = i' then 1
   linarith
 
 theorem extendedMonoid_fg {Q0 : AddSubmonoid (Fin n → ℤ)} (hfg : Q0.FG) : (extendedMonoid Q0 uu).FG := by
-  obtain ⟨s, hs⟩ := hfg
-  refine ⟨s ∪ Finset.univ.image uu, ?_⟩
-  rw [Finset.coe_union, AddSubmonoid.closure_union, hs, Finset.coe_image, Finset.coe_univ, Set.image_univ]
+  obtain ⟨s, hs, hfin⟩ := (AddSubmonoid.fg_iff Q0).1 hfg
+  refine (AddSubmonoid.fg_iff _).2 ⟨s ∪ Set.range uu, ?_, hfin.union (Set.finite_range _)⟩
+  rw [AddSubmonoid.closure_union, hs]
   rfl
 
 theorem le_extendedMonoid (Q0 : AddSubmonoid (Fin n → ℤ)) : Q0 ≤ extendedMonoid Q0 uu := by

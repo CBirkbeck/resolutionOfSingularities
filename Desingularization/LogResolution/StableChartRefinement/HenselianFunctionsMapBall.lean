@@ -87,6 +87,7 @@ theorem mapsBallInto_of_henselianFunctionsMapIntoSubalgebra (hQ : SecondChartExt
   exact hShiftBound π hπ _ _ PQ P0 PR P0R P0a
 
 open Desingularization.LogResolution.PushedBall.ChartDynamics.Specialization.BallPoints.IdentityBallPoint in
+set_option maxHeartbeats 600000 in
 theorem mapsBallOnto_of_henselianFunctionsMapIntoSubalgebra (hQ : SecondChartExtension.BallPointsExtend (X := X) (Y := Y)) (hT : SecondChartExtension.ThetaBallPointsExtend (X := X) (Y := Y))
     (hS : HenselianFunctionsMapIntoSubalgebra (X := X) (Y := Y)) (hA : HenselianCommutesWithPoint (X := X) (Y := Y)) (hAi : InverseDynamicsMapsIntoBall (X := X) (Y := Y))
     (hB : ShiftedDynamicsSurjects (X := X) (Y := Y)) : MapsBallOnto (X := X) (Y := Y) := by
@@ -104,7 +105,7 @@ theorem mapsBallOnto_of_henselianFunctionsMapIntoSubalgebra (hQ : SecondChartExt
   have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp [hh])
   have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
   have A5 := e5 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
-  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
+  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (Finset.mem_union_right _ hh)) S3
   have hL : D.Lev = levelSet Z := hc.1
   have hΘ : D.Θ = thetaMap Z true := hc.2.1
   obtain ⟨lcsm, -, -, thi2, -, -, -, -⟩ := SpecializedTranslation.specializedParameter_mem_small_and_translate_snd_eq hc hj c

@@ -89,8 +89,8 @@ lemma apply_mem_span_lt_of_sub_mem_span {κ : Type u} [Field κ] {N : ℕ} {A : 
     have h1 : φ (a j) = (φ (a j) - a j) + a j := by abel
     rw [h1]
     refine Submodule.add_mem _ ?_ (Submodule.subset_span ⟨j, hj, rfl⟩)
-    refine Submodule.span_mono (Set.image_mono fun j' (hj' : j' < j) => ?_) (hφ j)
-    exact lt_trans hj' hj
+    refine Submodule.span_mono (Set.image_mono fun j' (hj' : j' ∈ Set.Iio j) => ?_) (hφ j)
+    exact lt_trans (show j' < j from hj') (show j < s from hj)
   exact this hy
 
 include hr in

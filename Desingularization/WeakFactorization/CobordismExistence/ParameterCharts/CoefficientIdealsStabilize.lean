@@ -48,7 +48,7 @@ theorem coefficientIdeal_isIdeal (h : SideHypotheses i ν Y W J G) (hnz : ∀ R 
     _root_.Desingularization.LogRegularModels.IsCoherentIdeal Y (coefficientIdeal i ν W J a) := by
   intro A hA hAY
   obtain ⟨S, σ, n, hSf, hσ, -, hcoef, -⟩ := exists_generators_on_chart h hA hAY
-  refine ⟨σ '' {s | s ∈ S ∧ n s ≤ a}, (hSf.subset (fun s hs => hs.1)).image σ, ?_, ?_, fun R hR => hcoef a R hR⟩
+  refine ⟨σ '' {s | s ∈ S ∧ n s ≤ a}, (hSf.subset (t := {s | s ∈ S ∧ n s ≤ a}) (by intro s hs; exact hs.1)).image σ, ?_, ?_, fun R hR => hcoef a R hR⟩
   · rintro _ ⟨s, hs, rfl⟩
     exact (hσ s hs.1).1
   · by_contra hcon

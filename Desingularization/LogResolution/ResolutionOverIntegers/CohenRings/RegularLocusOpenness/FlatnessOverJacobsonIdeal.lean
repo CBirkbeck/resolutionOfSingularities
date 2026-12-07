@@ -25,7 +25,8 @@ theorem eq_zero_of_mem_pow_smul_top_of_le_jacobson (A : Type u) (B : Type v) (M 
     rw [← algebraMap_smul B a z]
     exact Submodule.smul_mem_smul (by rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem _ ha)
       Submodule.mem_top
-  have hbot := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := M ⊗[A] J) _ hIB
+  have hbot := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := M ⊗[A] J) _
+    (by simpa only [Ideal.jacobson_bot] using hIB)
   have hy0 : y = 0 := by
     have : y ∈ (⨅ i : ℕ, (I.map (algebraMap A B)) ^ i • ⊤ : Submodule B (M ⊗[A] J)) :=
       Submodule.mem_iInf _ |>.mpr hy

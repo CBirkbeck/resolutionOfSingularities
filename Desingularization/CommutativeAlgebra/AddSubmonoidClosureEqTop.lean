@@ -41,7 +41,7 @@ theorem mem_of_forall_add_nsmul_mem (M : AddSubmonoid G) (hfg : M.FG)
     (hsat : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ M → a ∈ M) (b g : G) (h : ∀ j : ℕ, b + j • g ∈ M) :
     g ∈ M := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   have hc : ∀ j : ℕ, ∃ f : G → ℕ, Function.support f ⊆ ↑s ∧ ∑ a ∈ s, f a • a = b + j • g :=
     fun j => AddSubmonoid.mem_closure_finset.1 (hs ▸ h j)
   choose f _ hf using hc

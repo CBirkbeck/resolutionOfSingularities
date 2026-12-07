@@ -53,7 +53,7 @@ lemma coeff_gammaZero (hD : IsGaussValuation K' C D) (yb : ball C ⧸ smallIdeal
     (baseCoefficient hD yb).coeff m = derivation hD m yb := by
   classical
   rw [baseCoefficient, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

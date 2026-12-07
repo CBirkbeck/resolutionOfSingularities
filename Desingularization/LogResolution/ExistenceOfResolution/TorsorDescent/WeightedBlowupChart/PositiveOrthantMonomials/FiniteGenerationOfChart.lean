@@ -31,7 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDesce
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.PositiveOrthantMonomials.blowupChart_fg (hE0 : (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG) (hmem : _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.PositiveOrthantMonomials.ChartMonoidSplits H ψ Q'' g) :
     (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.blowupChart H g).FG := by
   classical
-  obtain ⟨G, hG⟩ := hQfg
+  obtain ⟨G, hG, -⟩ := hQfg.exists_minimal_closure_eq
   obtain ⟨sE, hsE⟩ := hE0
   set F : Set K'' := (fun q => H.χ (ψ.symm (q, 0))) '' (G : Set (Fin r' → ℤ)) ∪ Set.range (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.PositiveOrthantMonomials.monomialParameter H ψ) with hF
   have hQt : ∀ x ∈ _root_.Desingularization.SemistableReduction.BallFamilies.torificChartMonoid (_root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.positiveOrthant H.s) H.wt g, H.χ x ∈ Algebra.adjoin k F := by

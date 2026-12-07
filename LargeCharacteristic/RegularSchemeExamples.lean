@@ -76,8 +76,8 @@ theorem span_pair_ne_span_singleton {A : Type*} [CommRing A] [IsLocalRing A] {x 
 
 theorem algebraMap_X_notMem_span (i j : Fin 2) (hij : i ≠ j) :
     algebraMap (MvPolynomial (Fin 2) k) (Localization.AtPrime (originPrime k)) (MvPolynomial.X i) ∉
-      Ideal.span {algebraMap (MvPolynomial (Fin 2) k) (Localization.AtPrime (originPrime k))
-        (MvPolynomial.X j)} := by
+      Ideal.span {(algebraMap (MvPolynomial (Fin 2) k) (Localization.AtPrime (originPrime k))
+        (MvPolynomial.X j))} := by
   intro h
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.1 h
   obtain ⟨⟨f, s⟩, rfl⟩ := IsLocalization.mk'_surjective (originPrime k).primeCompl r
@@ -110,6 +110,7 @@ theorem algebraMap_X_notMem_span (i j : Fin 2) (hij : i ≠ j) :
   rw [hi, hj, mul_zero, mul_zero] at hφ
   exact mul_ne_zero (key t t.2) (mul_ne_zero Polynomial.X_ne_zero (key s s.2)) hφ
 
+set_option maxHeartbeats 850000 in
 theorem not_isEffectiveCartier : ¬ IsEffectiveCartier (idealSheaf k) := by
   intro h
   let R := CommRingCat.of (MvPolynomial (Fin 2) k)

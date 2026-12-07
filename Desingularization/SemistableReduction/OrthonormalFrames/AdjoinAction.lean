@@ -23,7 +23,7 @@ lemma norm_aeval_le_of_norm_coeff_le (hw : ∀ j, ‖w j‖ ≤ 1) (G : MvPolyno
   rw [norm_mul]
   have h1 : ‖∏ i ∈ d.support, w i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw j)
   calc ‖algebraMap P H (G.coeff d)‖ * ‖∏ i ∈ d.support, w i ^ d i‖ ≤ M * 1 :=
         mul_le_mul (h d) h1 (norm_nonneg _) hM

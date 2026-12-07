@@ -17,7 +17,7 @@ lemma isBdd_hasseDeriv {σ : Type} [Fintype σ] {Q : Type u} [NormedField Q] [Is
   rw [norm_mul]
   refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans (hC _)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun s _ => IsUltrametricDist.norm_natCast_le_one Q _
 
 theorem coeff_embedding_mem_completedLevelField (h : Y.S.M) (I : Fin n →₀ ℕ) : coeff I (Y.S.Φ h) ∈ Y.KKj := by

@@ -26,8 +26,8 @@ variable (G : _root_.Desingularization.LogResolution.ExistenceOfResolution.Mixed
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltGeometry.ReductionRings.evalAtZero_modUniformizer (z : Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g)) :
     _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltGeometry.ReductionRings.evalAtZero G.h₀ hc0 (G.modπ (Ideal.Quotient.mk _ z)) = _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltGeometry.ReductionRings.toBoundaryQuotient (p := p) C (G.e z) := by
-  set πI := Ideal.span {algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g))
-        (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k)))} with hπI
+  set πI := Ideal.span {(algebraMap _ (Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) G.g))
+        (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))} with hπI
   have hker : ∀ a ∈ πI, (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltGeometry.ReductionRings.toBoundaryQuotient (p := p) C).comp G.e a = 0 := by
     intro a ha
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.1 ha

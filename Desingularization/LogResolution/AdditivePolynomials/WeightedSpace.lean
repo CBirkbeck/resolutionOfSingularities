@@ -107,7 +107,7 @@ lemma MemWeightedSpace.mul {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {f g : M
   have hI' : δ ≤ ‖coeff I (f * g)‖ * weight R ε I := hI
   rw [MvPowerSeries.coeff_mul] at hI'
   have hne : (Finset.HasAntidiagonal.antidiagonal I).Nonempty := ⟨(0, I), by simp⟩
-  obtain ⟨x, hx, hle⟩ := IsUltrametricDist.exists_norm_finset_sum_le_of_nonempty hne
+  obtain ⟨x, hx, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun x => coeff x.1 f * coeff x.2 g)
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
   have hW : weight R ε I = weight R ε x.1 * weight R ε x.2 := by rw [← hx, weight_add]
@@ -176,7 +176,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
   Finsupp.comapDomain Sum.inl I Sum.inl_injective.injOn
 
 lemma inlExponent_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlExponent (M1 := M1) J (Sum.inl l) = J l :=
-  Finsupp.mapDomain_apply Sum.inl_injective _ _
+  Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlExponent_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlExponent (M1 := M1) J (Sum.inr r) = 0 :=
   Finsupp.mapDomain_notin_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl

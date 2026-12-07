@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.FunctorialResolution.LaurentDescent
 
@@ -31,8 +32,7 @@ theorem polynomialToMultiLaurent_injective (S : Type*) [CommRing S] (n : ℕ) : 
 theorem coeff_polynomialToMultiLaurent {S : Type*} [CommRing S] (x : MvPolynomial (Fin n) S) (a : Fin n →₀ ℕ) :
     (polynomialToMultiLaurent S n x).coeff (natCastHom n a) = MvPolynomial.coeff a x := by
   show (AddMonoidAlgebra.mapDomain (natCastHom n) x).coeff (natCastHom n a) = MvPolynomial.coeff a x
-  rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply (natCastHom_injective n)]
-  rfl
+  rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective (natCastHom_injective n)]
 
 theorem mem_range_polynomialToMultiLaurent {S : Type*} [CommRing S] {g : AddMonoidAlgebra S (Fin n →₀ ℤ)}
     (hg : ∀ m ∈ g.coeff.support, ∀ i, 0 ≤ m i) : g ∈ Set.range (polynomialToMultiLaurent S n) := by

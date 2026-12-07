@@ -73,7 +73,7 @@ theorem exists_norm_eval_le_norm_coeff {e : ℕ} {s' : Fin e → Ω} (hs1 : ∀ 
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun d' hd' => ?_
   rw [norm_mul, norm_prod]
   have hp : ∏ i, ‖s' i ^ d' i‖ ≤ 1 :=
-    Finset.prod_le_one (fun i _ => norm_nonneg _)
+    Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
       fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)
   calc _ ≤ ‖Φ.coeff d'‖ * 1 := mul_le_mul_of_nonneg_left hp (norm_nonneg _)
     _ ≤ _ := by rw [mul_one]; exact hmax d' hd'

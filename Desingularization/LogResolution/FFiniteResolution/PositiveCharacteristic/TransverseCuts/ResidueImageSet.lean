@@ -50,7 +50,6 @@ theorem residueImageSet_spanIn_subset {R : Subalgebra k K} (hRξ : R ≤ ξ) {R'
       rw [this, map_mul]
       have h2 := Submodule.smul_mem _ (⟨ρ ⟨(a : K), ha⟩, hR' (map_mem_residueImage _ a.2)⟩ : R') hx2
       convert h2 using 1
-      rw [Subalgebra.smul_def, smul_eq_mul]
   obtain ⟨h, hm⟩ := key f hf
   exact hm
 

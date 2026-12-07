@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.FlagCompatible
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.UnipotentGroups
@@ -22,8 +23,9 @@ theorem mulVec_lambda {σ : Type*} [Fintype σ] (l : Module.Dual κ A) (Q : MvPo
 
 theorem poly_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t : κ, P.eval (algebraMap κ A t) = 0) :
     P = 0 := by
-  ext j
-  rw [coeff_zero]
+  apply Polynomial.ext
+  intro j
+  rw [Polynomial.coeff_zero]
   apply (Module.forall_dual_apply_eq_zero_iff κ _).1
   intro l
   set Pl : κ[X] := ∑ i ∈ Finset.range (P.natDegree + 1), monomial i (l (P.coeff i)) with hPl
@@ -31,12 +33,12 @@ theorem poly_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t : κ, P.eval (algebraMa
     refine Polynomial.funext fun t => ?_
     have ht := congrArg l (h t)
     rw [eval_eq_sum_range, map_sum, map_zero] at ht
-    rw [hPl, eval_finset_sum, eval_zero, ← ht]
+    rw [hPl, eval_finsetSum, eval_zero, ← ht]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [eval_monomial, ← map_pow, lambda_mul]
   by_cases hj : j ≤ P.natDegree
-  · have := congrArg (coeff · j) h0
-    simp only [hPl, finset_sum_coeff, coeff_monomial, coeff_zero] at this
+  · have := congrArg (fun Q : κ[X] => Q.coeff j) h0
+    simp only [hPl, finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
       if_pos rfl] at this
     exact this
@@ -44,17 +46,19 @@ theorem poly_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t : κ, P.eval (algebraMa
 
 theorem bivariatePoly_eq_zero [Infinite κ] (P : κ[X][X])
     (h : ∀ s t : κ, (P.map (evalRingHom t)).eval s = 0) : P = 0 := by
-  ext n : 1
-  rw [coeff_zero]
+  apply Polynomial.ext
+  intro n
+  rw [Polynomial.coeff_zero]
   refine Polynomial.funext fun t => ?_
   have h1 : P.map (evalRingHom t) = 0 := Polynomial.funext fun s => by simpa using h s t
-  have := congrArg (coeff · n) h1
+  have := congrArg (fun Q : κ[X] => Q.coeff n) h1
   simpa [coeff_map] using this
 
 theorem shift_coeff (p : A[X]) (n l : ℕ) :
     (((p.map C).comp (X + C X)).coeff n).coeff l = ((l + n).choose l : A) * p.coeff (l + n) := by
   have hm : hasseDeriv n (p.map C) = (hasseDeriv n p).map C := by
-    ext1 m
+    apply Polynomial.ext
+    intro m
     rw [hasseDeriv_coeff, coeff_map, coeff_map, hasseDeriv_coeff, map_mul, map_natCast]
   rw [← taylor_apply, taylor_coeff, hm, eval_map, eval₂_C_X, hasseDeriv_coeff, Nat.choose_symm_add]
 

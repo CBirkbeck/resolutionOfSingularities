@@ -183,14 +183,13 @@ theorem etale_quotientMap {P A : Type u} [CommRing P] [CommRing A] {f : P →+* 
       fun _ => rfl⟩
   have hleft : ∀ t : ((P ⧸ I) ⊗[P] A), ψ (φ t) = t := by
     intro t
-    refine TensorProduct.induction_on t ?_ ?_ ?_
-    · simp
-    · intro q a
+    induction t using TensorProduct.inductionOn with
+    | tmul q a =>
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
       rw [hφ, hqm, ← _root_.map_mul (Ideal.Quotient.mk (Ideal.map f I)), hψ]
       exact hb x a
-    · intro u v hu hv
-      rw [map_add, map_add, hu, hv]
+    | add u v hu hv =>
+      rw [map_add φ, RingHom.map_add ψ, hu, hv]
   have hsurj : Function.Surjective φ := by
     intro b
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective b

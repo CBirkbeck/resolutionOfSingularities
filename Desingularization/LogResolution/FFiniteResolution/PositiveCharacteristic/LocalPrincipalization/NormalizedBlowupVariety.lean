@@ -72,7 +72,7 @@ theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k :=
       mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨y, hy⟩))).toRingHom.toAlgebra
   haveI : IsScalarTower A (GlobalPresentations.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsIntegral A (GlobalPresentations.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1 (mem_normalization.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem isAdmissibleIdeal_top : F.IsAdmissibleIdeal F.X fun R => (R : Set K) :=

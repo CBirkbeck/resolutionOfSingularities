@@ -6,6 +6,8 @@ universe u
 
 namespace Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts
 
+set_option synthInstance.maxHeartbeats 80000 in
+set_option maxHeartbeats 600000 in
 theorem toricChartLocalization : IntegralClosureFiniteAndEtaleOverToric.{u} := by
   intro O _ _ _ _ O' _ _ _ _ ϖ ϖ' m hm _ hϖ' he _ A _ _ r s d a' u x y v hCD
   obtain ⟨hr, hd, ha, ⟨c, hc⟩, hx, hv, hφ, het⟩ := hCD

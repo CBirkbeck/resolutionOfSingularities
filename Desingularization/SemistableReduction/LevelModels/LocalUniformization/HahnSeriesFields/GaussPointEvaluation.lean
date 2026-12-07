@@ -17,7 +17,7 @@ theorem eval₂_eq_sum (Q : K →ₐ[k] E) (a : Fin N → E) (f : MvPolynomial (
 theorem norm_prod_pow_le_one {a : Fin N → E} (ha : ∀ j, ‖a j‖ ≤ 1) (m : Fin N →₀ ℕ) :
     ‖∏ i, a i ^ m i‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (ha i)
 

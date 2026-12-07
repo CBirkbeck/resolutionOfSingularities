@@ -7,7 +7,7 @@ universe u
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
-def germGenerators (I : S.IdealSheafData) (y : S) : Set K :=
+noncomputable def germGenerators (I : S.IdealSheafData) (y : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : y ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField y).hom ((S.presheaf.germ (U : S.Opens) y h).hom a))) '' (I.ideal U : Set Γ(S, U))
 

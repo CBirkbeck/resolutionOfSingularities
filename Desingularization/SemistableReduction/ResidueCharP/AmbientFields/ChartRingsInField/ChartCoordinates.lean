@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.AmbientFields.ChartRingsInField.ChartRingInField
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.PartialDerivativeOption
 open scoped NNReal BigOperators

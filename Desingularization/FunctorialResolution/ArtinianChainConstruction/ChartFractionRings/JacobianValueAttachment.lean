@@ -209,7 +209,7 @@ private theorem jacobianValueSet_localization_of_setup {k A K : Type u} [Field k
     rw [hfeq]; exact h2
   · intro hf
     have hfX : f ∈ _root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x := by
-      refine Submodule.span_induction (p := fun f _ => f ∈ _root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x) (fun z hz => _root_.Desingularization.FunctorialResolution.ValuativeIdealOverlaps.le_localization Xg x hz.1)
+      refine Submodule.span_induction (p := fun f _ => f ∈ _root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x) (by intro z hz; exact _root_.Desingularization.FunctorialResolution.ValuativeIdealOverlaps.le_localization Xg x hz.1)
         (zero_mem _) (fun _ _ _ _ h1 h2 => add_mem h1 h2) (fun a z _ hz => ?_) hf
       rw [Algebra.smul_def]; exact mul_mem a.2 hz
     have hsp : f ∈ Submodule.span (_root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x) (Subtype.val '' (_root_.Desingularization.FunctorialResolution.ValuativeIdealBounds.boundedValuationIdeal S Ach J d (_root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x) : Set (_root_.Desingularization.FunctorialResolution.ChainConstruction.adjoinInverse Xg x))) := by

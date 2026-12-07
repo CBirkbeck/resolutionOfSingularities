@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.FunctorialResolution.FormalTubes.Dilatation
 namespace Desingularization.FunctorialResolution.DilatationSmoothness
@@ -104,8 +105,8 @@ lemma mvPolynomial_C_mem_nonZeroDivisors {R σ : Type*} [CommRing R] {T : R} (hT
     intro p hp
     ext m
     have h := congrArg (MvPolynomial.coeff m) hp
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at h
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at h
+    rw [MvPolynomial.coeff_zero_apply]
     exact (mem_nonZeroDivisors_iff.1 hT).1 _ h
   exact mem_nonZeroDivisors_iff.2 ⟨key, fun p hp => key p (by rwa [mul_comm])⟩
 

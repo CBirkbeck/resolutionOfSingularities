@@ -24,8 +24,8 @@ private lemma isIso_of_forall_affine_app_bijective {A B : Scheme.{u}} (g : A ⟶
         rintro V rfl
         exact (ConcreteCategory.isIso_iff_bijective _).mpr (h W)
       exact key _ (Scheme.Opens.ι_image_top _)
-    · generalize_proofs _ _ hp
-      exact (eqToIso hp).isIso_hom
+    · generalize_proofs
+      exact (eqToIso (by assumption)).isIso_hom
   exact (MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms _)
     (arrowIsoSpecΓOfIsAffine _)).mpr
       (inferInstanceAs (IsIso (Spec.map (g ∣_ (W : B.Opens)).appTop)))

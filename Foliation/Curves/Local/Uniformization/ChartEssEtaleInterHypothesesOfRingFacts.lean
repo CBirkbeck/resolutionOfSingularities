@@ -10,13 +10,13 @@ open Derivations Uniformization IsLocalRing
 variable {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {K : IntermediateField k Ω} {F : MonomialFrame K} {T : BlockTower Ω}
 
-def chartRingAsLocalRingSubalgebra (c : TowerChart F T) (hPR : ∀ z ∈ chartLocalRing c, z ∈ c.stageRing T.numBlocks) : Subalgebra (chartLocalRing c) Ω where
+noncomputable def chartRingAsLocalRingSubalgebra (c : TowerChart F T) (hPR : ∀ z ∈ chartLocalRing c, z ∈ c.stageRing T.numBlocks) : Subalgebra (chartLocalRing c) Ω where
   carrier := c.stageRing T.numBlocks
   mul_mem' := fun ha hb => (c.stageRing T.numBlocks).mul_mem ha hb
   add_mem' := fun ha hb => (c.stageRing T.numBlocks).add_mem ha hb
   algebraMap_mem' := fun p => hPR _ p.2
 
-def chartRingAsLocalRingSubalgebraEquiv (c : TowerChart F T) (hPR : ∀ z ∈ chartLocalRing c, z ∈ c.stageRing T.numBlocks) : chartRingAsLocalRingSubalgebra c hPR ≃+* c.stageRing T.numBlocks where
+noncomputable def chartRingAsLocalRingSubalgebraEquiv (c : TowerChart F T) (hPR : ∀ z ∈ chartLocalRing c, z ∈ c.stageRing T.numBlocks) : chartRingAsLocalRingSubalgebra c hPR ≃+* c.stageRing T.numBlocks where
   toFun x := ⟨x.1, x.2⟩
   invFun x := ⟨x.1, x.2⟩
   left_inv _ := rfl

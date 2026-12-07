@@ -83,7 +83,7 @@ lemma algHom_sub_eq_sum_mul_divXOfFirstVar (g : MvPowerSeries (Fin j) P) :
   ring
 
 lemma pderiv_eq_sum_divXOfFirstVar (l : Fin j) (g : MvPowerSeries (Fin j) P) :
-    pderiv P l g = ∑ m, (pderiv P l (X m) * divXOfFirstVar m g + X m * pderiv P l (divXOfFirstVar m g)) := by
+    MvPowerSeries.pderiv (R := P) l g = ∑ m, (MvPowerSeries.pderiv (R := P) l (X m) * divXOfFirstVar m g + X m * MvPowerSeries.pderiv (R := P) l (divXOfFirstVar m g)) := by
   conv_lhs => rw [eq_C_add_sum_X_mul_divXOfFirstVar g]
   simp only [map_add, map_sum, Derivation.leibniz, pderiv_C, zero_add, smul_eq_mul]
   refine Finset.sum_congr rfl fun m _ => ?_
@@ -96,10 +96,10 @@ variable (F : ℕ → Ideal (MvPowerSeries τ R))
 include hF1 hF0 hsep hφ1
 
 lemma sub_sub_sum_pderiv_mem_orderIdeal_succ (n : ℕ) (hn : 1 ≤ n) (hΔ : ∀ l, φ (X l) - ψ (X l) ∈ orderIdeal n) (g : MvPowerSeries (Fin j) P) :
-    φ g - ψ g - ∑ l, ψ (pderiv P l g) * (φ (X l) - ψ (X l)) ∈ orderIdeal (n + 1) := by
+    φ g - ψ g - ∑ l, ψ (MvPowerSeries.pderiv (R := P) l g) * (φ (X l) - ψ (X l)) ∈ orderIdeal (n + 1) := by
   classical
   set Δ := fun l => φ (X l) - ψ (X l) with hΔdef
-  set S := fun h : MvPowerSeries (Fin j) P => ∑ l, ψ (pderiv P l h) * Δ l with hS
+  set S := fun h : MvPowerSeries (Fin j) P => ∑ l, ψ (MvPowerSeries.pderiv (R := P) l h) * Δ l with hS
   have hSn : ∀ h, S h ∈ orderIdeal n := fun h =>
     Ideal.sum_mem _ fun l _ => Ideal.mul_mem_left _ _ (hΔ l)
   have key : ∀ h, φ h - ψ h - S h = ∑ m, (φ (X m) * (φ (divXOfFirstVar m h) - ψ (divXOfFirstVar m h) - S (divXOfFirstVar m h)) +
@@ -108,8 +108,8 @@ lemma sub_sub_sum_pderiv_mem_orderIdeal_succ (n : ℕ) (hn : 1 ≤ n) (hΔ : ∀
     have h1 := algHom_sub_eq_sum_mul_divXOfFirstVar φ ψ h
     have h2 : S h = ∑ m, (ψ (divXOfFirstVar m h) * Δ m + ψ (X m) * S (divXOfFirstVar m h)) := by
       simp only [hS]
-      rw [show ∑ l, ψ (pderiv P l h) * Δ l = ∑ l, ∑ m, (ψ (pderiv P l (X m)) * ψ (divXOfFirstVar m h) +
-          ψ (X m) * ψ (pderiv P l (divXOfFirstVar m h))) * Δ l from Finset.sum_congr rfl fun l _ => by
+      rw [show ∑ l, ψ (MvPowerSeries.pderiv (R := P) l h) * Δ l = ∑ l, ∑ m, (ψ (MvPowerSeries.pderiv (R := P) l (X m)) * ψ (divXOfFirstVar m h) +
+          ψ (X m) * ψ (MvPowerSeries.pderiv (R := P) l (divXOfFirstVar m h))) * Δ l from Finset.sum_congr rfl fun l _ => by
             rw [pderiv_eq_sum_divXOfFirstVar _ h, map_sum, Finset.sum_mul]; simp only [map_add, map_mul]]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun m _ => ?_

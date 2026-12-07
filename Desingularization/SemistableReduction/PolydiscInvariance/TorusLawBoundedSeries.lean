@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.TorusLaw
 open scoped BigOperators
 open MvPowerSeries

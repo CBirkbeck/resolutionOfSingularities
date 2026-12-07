@@ -75,7 +75,7 @@ lemma norm_monomial_le {a : σ → P} {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ m, �
     ‖monomial a I‖ ≤ ρ ^ I.degree := by
   classical
   rw [monomial, Finsupp.prod, norm_prod, Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (ha m) _
 
 lemma exists_radius [Finite σ] {a : σ → P} (ha : ∀ m, ‖a m‖ < 1) :

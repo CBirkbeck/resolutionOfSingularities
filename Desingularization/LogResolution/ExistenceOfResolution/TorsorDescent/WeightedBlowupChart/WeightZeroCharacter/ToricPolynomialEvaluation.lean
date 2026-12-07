@@ -83,7 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDesce
     rw [← IsScalarTower.algebraMap_apply]
   | add x y _ _ hx hy =>
     obtain ⟨t, ht⟩ := hx; obtain ⟨t', ht'⟩ := hy
-    exact ⟨t + t', by rw [map_add, Subalgebra.coe_add, map_add, ht, ht']⟩
+    exact ⟨t + t', by rw [RingHom.map_add, Subalgebra.coe_add, RingHom.map_add, ht, ht']⟩
   | mul x y _ _ hx hy =>
     obtain ⟨t, ht⟩ := hx; obtain ⟨t', ht'⟩ := hy
     exact ⟨t * t', by rw [map_mul, Subalgebra.coe_mul, map_mul, ht, ht']⟩

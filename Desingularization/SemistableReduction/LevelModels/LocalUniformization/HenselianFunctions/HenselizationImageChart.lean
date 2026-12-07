@@ -42,16 +42,16 @@ theorem memHenselizationImageChart_of_inverseAfterExtensionEq (hInverseAfterExte
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8 ∪ H9 ∪ H10, fun c ϑ hϑ hK C' hR hX => ?_⟩
   have sub : ∀ H' : Finset (adjoinParams (adjoinParams K ![Y.u]) Z.b), H' ⊆ H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6 ∪ H7 ∪ H8 ∪ H9 ∪ H10 → PreservesNormsOn Z H' ϑ :=
     fun H' hs h hh => hK h (hs hh)
-  have K1 := sub H1 (fun x hx => by simp [hx])
-  have K2 := sub H2 (fun x hx => by simp [hx])
-  have K3 := sub H3 (fun x hx => by simp [hx])
-  have K4 := sub H4 (fun x hx => by simp [hx])
-  have K5 := sub H5 (fun x hx => by simp [hx])
-  have K6 := sub H6 (fun x hx => by simp [hx])
-  have K7 := sub H7 (fun x hx => by simp [hx])
-  have K8 := sub H8 (fun x hx => by simp [hx])
-  have K9 := sub H9 (fun x hx => by simp [hx])
-  have K10 := sub H10 (fun x hx => by simp [hx])
+  have K1 := sub H1 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K2 := sub H2 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K3 := sub H3 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K4 := sub H4 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K5 := sub H5 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K6 := sub H6 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K7 := sub H7 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K8 := sub H8 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K9 := sub H9 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
+  have K10 := sub H10 (fun x hx => by simp only [Finset.mem_union, hx, or_true, true_or])
   obtain ⟨S, hS, hRS, hS1, hSinv⟩ := exists_subalgebra_eq_localHenselization hB hc hΩ hk C'
   have hChartImageMem := k1 c ϑ hϑ K1 C' hR
   have h2 := k2 ϑ K2 C' hR hX

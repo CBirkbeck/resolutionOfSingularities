@@ -55,7 +55,15 @@ lemma exists_integralClosure_of_isIntegral {R L : Type u} [CommRing R] [CommRing
     (hx : IsIntegral ((integralClosure S L).restrictScalars R) x) :
     ∃ y : (integralClosure S L).restrictScalars R, algebraMap _ L y = x := by
   have hx' : IsIntegral (integralClosure S L) x := hx
-  exact ⟨⟨x, isIntegral_trans (R := S) x hx'⟩, rfl⟩
+  let C := integralClosure S L
+  letI aSC : Algebra S C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  let aSL : Algebra S L := inferInstance
+  letI : @IsScalarTower S C L aSC.toSMul aCL.toSMul aSL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq S C L S.toCommSemiring C.toCommSemiring inferInstance
+      aSC aCL aSL (fun _ => rfl)
+  letI : Algebra.IsIntegral S C := integralClosure.algebraIsIntegral
+  exact ⟨⟨x, isIntegral_trans (R := S) (A := C) x hx'⟩, rfl⟩
 
 end
 

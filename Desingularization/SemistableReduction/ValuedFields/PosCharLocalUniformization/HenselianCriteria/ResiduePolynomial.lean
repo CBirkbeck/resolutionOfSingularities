@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.HenselianCriteria.CoefficientLift
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarIndependence.AlgebraicHenselian
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarIndependence.ResidueFieldFiniteType
@@ -51,7 +52,7 @@ theorem linearIndependent_of_residue_linearIndependent (K : IntermediateField (l
   have hne : reductionModMaximalIdeal (w := w) Q ≠ 0 := by
     intro h0
     have h1 := coeff_residuePolynomial (w := w) Q d0 hsupp
-    rw [h0, coeff_zero] at h1
+    rw [h0, MvPolynomial.coeff_zero_apply] at h1
     have h2 : Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.AbhyankarValuation.rationalRank w ((Q.coeff d0 : C) : Ω) = 0 := (congrArg Subtype.val h1).symm
     exact (TameExtensionCompatibility.ResidueReduction.residue_eq_zero_iff (hQ d0)).1 h2 |>.ne (by rw [hd0])
   have hne' : aeval Wb (reductionModMaximalIdeal (w := w) Q) ≠ 0 := fun h0 => hne (algebraicIndependent_iff.1 hind _ h0)

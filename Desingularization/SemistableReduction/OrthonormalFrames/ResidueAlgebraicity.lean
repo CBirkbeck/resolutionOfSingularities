@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.BaseElementResidues
 import Desingularization.SemistableReduction.OrthonormalFrames.NormLeOneSubring
 open scoped NNReal Topology
@@ -112,7 +113,7 @@ theorem isAlgebraic_residue_of_algebraicIndependent (T : HullSetting p η n n' j
   have hcK1 : cK I₁ = 1 := Subtype.ext (by simp [cK, hF'I])
   have hFbne : Fb ≠ 0 := by
     intro h
-    rw [h, MvPolynomial.coeff_zero] at hcoef
+    rw [h, MvPolynomial.coeff_zero_apply] at hcoef
     have h3 : (0 : ResidueFractionField (Fin n ⊕ Fin n') E.Q) = residue T.toTangentSetting E (cK I₁) := congrArg Subtype.val hcoef
     rw [hcK1, residue_one] at h3
     exact zero_ne_one h3

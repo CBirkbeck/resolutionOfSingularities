@@ -47,7 +47,7 @@ theorem isHomogeneousIdeal_iff_forall_mapsCoeffsInto (hB : CommutativeAlgebra.Sp
     have hIA : sections A J ⊆ A := fun f hf => hf.1
     have hIspan : span A (sections A J) = sections A J := by
       rw [hsec]
-      simp [span]
+      exact congrArg SetLike.coe (Submodule.span_eq _)
     have hkeepI : MapsCoeffsInto p.τ (sections A J) := fun f hf d =>
       ⟨hasCoeffsIn_expansion_of_isHomogeneousSubalgebra hG hp hA f hf.1 d, fun R hR => hk R (hAV hR) f (hf.2 R hR) d⟩
     have hh := eq_span_isHomogeneous_of_mapsCoeffsInto hG hp hA hIA hIspan hkeepI

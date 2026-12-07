@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.StableChartRefinement.FlowExtension
 open IntermediateField
 open scoped NNReal
@@ -31,7 +32,7 @@ variable {b} {r : Fin m → ℝ≥0}
 
 theorem evalAtGenerators_injective (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) :
     Function.Injective (evalAtGenerators (L := L) b) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero (evalAtGenerators (L := L) b)]
   intro p hp
   have h0 : MvPolynomial.eval₂ (L.val : L →+* Ω) b p = 0 := by rw [← coe_evalAtGenerators, hp]; rfl
   ext d
@@ -52,7 +53,7 @@ theorem exists_eq_evalAtGenerators_div (x : adjoinTuple L b) : ∃ p q : MvPolyn
       add_mem' := by
         rintro _ _ ⟨p, q, hq, rfl⟩ ⟨p', q', hq', rfl⟩
         exact ⟨p * q' + q * p', q * q', by simpa using mul_ne_zero hq hq', by
-          simp only [map_add, map_mul, IntermediateField.coe_add, IntermediateField.coe_mul]
+          simp only [RingHom.map_add, map_mul, IntermediateField.coe_add, IntermediateField.coe_mul]
           rw [div_add_div _ _ hq hq']⟩
       algebraMap_mem' := fun c => ⟨MvPolynomial.C (algebraMap k L c), 1, by simp, by
           simp [evalAtGenerators]⟩

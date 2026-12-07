@@ -238,8 +238,8 @@ theorem exists_chart {M M₂ M₃ : Scheme.{u}} (E X Z : Closeds M) (π : M₂ �
     rw [hz']; exact hzV₃
   have hex : ((Desingularization.Blowup.specIdealSheaf (d.ideal pk.U)).comap
       (e.hom ≫ Desingularization.Blowup.AffineBlowup.toSpec (d.ideal pk.U))).ideal V =
-      Ideal.span {Desingularization.Blowup.sectionsRingHom
-        (e.hom ≫ Desingularization.Blowup.AffineBlowup.toSpec (d.ideal pk.U)) V.1 (a : Γ(M₂, pk.U.1))} := by
+      Ideal.span {(Desingularization.Blowup.sectionsRingHom
+        (e.hom ≫ Desingularization.Blowup.AffineBlowup.toSpec (d.ideal pk.U)) V.1 (a : Γ(M₂, pk.U.1)))} := by
     rw [he, hJ, Scheme.IdealSheafData.comap_ideal_eq_map_appLE (d.comap p₃) (pullback.fst p₃ hUaff.fromSpec)
       V₃ V le_rfl, hV₃, Ideal.map_span, Set.image_singleton]
     congr 2

@@ -50,6 +50,9 @@ theorem inertiaRestrictionSurjective : InertiaRestrictionSurjective.{u} := by
     rw [← IsGalois.fixedField_fixingSubgroup F1, IntermediateField.mem_fixedField_iff]
     intro h hh
     exact congrArg Subtype.val (a.2 ⟨h, hh⟩)
+  haveI : SMulCommClass H A1 (integralClosure P N) := ⟨fun g a b => by
+    change g • ((a : integralClosure P N) * b) = (a : integralClosure P N) * (g • b)
+    rw [smul_mul', a.2 g]⟩
   haveI : Algebra.IsInvariant A1 (integralClosure P N) H := ⟨fun b hb => ⟨⟨b, hb⟩, rfl⟩⟩
 
   obtain ⟨σ0, hσ0⟩ := AlgEquiv.restrictNormalHom_surjective (F := F) (K₁ := F1) (E := N) τ

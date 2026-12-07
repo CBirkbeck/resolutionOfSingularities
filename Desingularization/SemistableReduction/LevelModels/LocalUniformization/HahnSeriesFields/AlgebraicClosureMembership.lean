@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.BoundaryParameterPreimage
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.GaussTupleAlgebraicIndependence
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
@@ -92,7 +93,7 @@ theorem mem_ring_of_mem_algebraicClosure {L F : IntermediateField k Ω} (C : Des
   obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 hH0
   have hc := congrArg (MvPolynomial.coeff d) hP0
   rw [hP, MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
-    MvPolynomial.coeff_zero, sub_eq_zero] at hc
+    MvPolynomial.coeff_zero_apply, sub_eq_zero] at hc
   have hc' := congrArg (fun z : A => (z : Ω)) hc
   simp only [MulMemClass.coe_mul] at hc'
   have hd' : ((H.coeff d : C.R) : Ω) ≠ 0 := fun e => hd (Subtype.ext e)

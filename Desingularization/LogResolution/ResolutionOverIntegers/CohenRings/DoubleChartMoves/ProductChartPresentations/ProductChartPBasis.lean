@@ -59,6 +59,8 @@ theorem isPBasisRing_append_matrix_mul_X (p : ℕ) [Fact p.Prime] {R : Type u} [
   | left i => simp [e, f]
   | right i => simp [e, f]
 
+set_option synthInstance.maxHeartbeats 80000 in
+set_option synthInstance.maxHeartbeats 80000 in
 theorem exists_isPBasisRing_prodChart (p : ℕ) [Fact p.Prime] {kb Kb KY : Type u} [Field kb] [CharP kb p] [Field Kb] [Field KY] [Algebra kb Kb]
     [Algebra kb KY] (ib : Kb →ₐ[kb] KY) (Rb : Subalgebra kb Kb) {d N : ℕ} (β : Fin N → KY) {c : Fin d → Rb}
     (hc : IsPBasisOfRing p c) (G : Matrix (Fin N) (Fin N) Rb) (hG : IsUnit G.det) (h : MvPolynomial (Fin N) Rb)

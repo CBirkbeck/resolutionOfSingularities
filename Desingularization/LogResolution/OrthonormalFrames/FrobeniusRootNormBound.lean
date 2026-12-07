@@ -36,7 +36,7 @@ theorem norm_coeff_le_norm_sum_mul_frobeniusRootHom [IsAlgClosed P] (hξ : ∀ f
     rw [hzdef]; simp only; rw [← hzX]; exact (hz.2 0 (fun _ => 0)).2 m
   have hmono : ∀ K : Fin n → Fin (p ^ e), ‖Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval z K‖ ≤ 1 := fun K => by
     unfold Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval; rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz1 m)
   let A : Fin d → (Fin n → Fin (p ^ e)) → Q := fun i K => ξ (h i K)
   let b : Fin d → Q := fun i => frobeniusRootHom hO hc e hroot ξ (bas i)
@@ -59,7 +59,7 @@ theorem norm_coeff_le_norm_sum_mul_frobeniusRootHom [IsAlgClosed P] (hξ : ∀ f
         rw [map_mul, frobeniusRootHom_eq_of_eq_subst hO hc e hroot ξ (f i') (substCoord hO hc (f i')) rfl, hf]
       rw [← hf i, hξ, h3, norm_frobeniusRootHom hO hc e hroot ξ hξ]
       convert h2 using 2
-      rw [AddSubmonoidClass.coe_finset_sum]; rfl
+      rw [AddSubmonoidClass.coe_finsetSum]; rfl
     obtain ⟨K, -, hK⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty
       (Finset.univ_nonempty (α := Fin n → Fin (p ^ e)))
       (fun K => Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval z K * (∑ i, c' i * A i K) ^ p ^ e)

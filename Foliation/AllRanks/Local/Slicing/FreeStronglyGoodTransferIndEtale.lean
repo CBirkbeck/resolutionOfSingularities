@@ -136,7 +136,8 @@ theorem mem_span_extended_logDerivations_of_flat (hx : ∀ i, (x' i : E) = x i) 
     rw [← hηW s, h1, derivation_finset_sum_apply'']
     push_cast
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul, Subalgebra.coe_mul, hextZ]
+    change y l * ζ l s = ((⟨y l, hyO' l⟩ : O') * derivationExtendToExtension K F O O' (Z l) s : O')
+    rw [Subalgebra.coe_mul, hextZ]
   rw [hWeq]
   exact Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨Z l, hZ l, rfl⟩)
 

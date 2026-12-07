@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.TwistInvariance
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.HomogeneousGenerators
 import Desingularization.FunctorialResolution.FormalTubes.FittingBaseChange
@@ -190,13 +191,22 @@ lemma doubleGrading_coeff (p : LaurentPolynomial (Q.Chart h₁ h₂)) (i : ℤ) 
   · rw [Finset.sum_eq_zero (fun j hj => by rw [Finsupp.single_apply, if_neg (by rintro rfl; exact hi hj)]),
       Finsupp.notMem_support_iff.mp hi, map_zero, zero_mul]
 
+set_option maxHeartbeats 850000 in
 lemma isHomogeneous_coeff_chartGrading (x : Q.Chart h₁ h₂) (i : ℤ) : IsHomogeneousOfDegree h₁ h₂ i ((chartGrading h₁ h₂ x).coeff i) := by
   have key : (AddMonoidAlgebra.mapRingHom ℤ (chartGrading h₁ h₂)).comp (chartGrading h₁ h₂) =
       (doubleGrading h₁ h₂).toRingHom.comp (chartGrading h₁ h₂) :=
-    ringHom_ext_chart h₁ h₂ fun ν y hy => by
-      rw [RingHom.comp_apply, RingHom.comp_apply, chartGrading_homogeneous, ← single_eq_C_mul_T,
-        AddMonoidAlgebra.mapRingHom_single, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, doubleGrading_single,
-        chartGrading_homogeneous]
+    by
+      refine ringHom_ext_chart h₁ h₂ (R := LaurentPolynomial (LaurentPolynomial (Q.Chart h₁ h₂)))
+        (φ := (AddMonoidAlgebra.mapRingHom ℤ (chartGrading h₁ h₂)).comp (chartGrading h₁ h₂))
+        (ψ := (doubleGrading h₁ h₂).toRingHom.comp (chartGrading h₁ h₂)) ?_
+      intro ν y hy
+      let z : Q.Chart h₁ h₂ := algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator hy)
+      have hz := chartGrading_homogeneous h₁ h₂ hy
+      have hz' : chartGrading h₁ h₂ z = AddMonoidAlgebra.single (ν.2 : ℤ) z :=
+        hz.trans (LaurentPolynomial.single_eq_C_mul_T z (ν.2 : ℤ)).symm
+      change AddMonoidAlgebra.mapRingHom ℤ (chartGrading h₁ h₂) (chartGrading h₁ h₂ z) =
+        doubleGrading h₁ h₂ (chartGrading h₁ h₂ z)
+      rw [hz', AddMonoidAlgebra.mapRingHom_single, doubleGrading_single, hz]
   have h := congrArg (fun p => p.coeff i) (RingHom.congr_fun key x)
   simp only [RingHom.comp_apply, AddMonoidAlgebra.coeff_mapRingHom, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     doubleGrading_coeff] at h
@@ -395,7 +405,7 @@ lemma derivation_twist {R N : Type u} [CommRing R] [AddCommGroup N] [Module R N]
     obtain ⟨s, a, rfl, ha⟩ := exists_homogeneous_decomposition h₁ h₂ z
     obtain ⟨s', b, rfl, hb⟩ := exists_homogeneous_decomposition h₁ h₂ z'
     rw [Finset.sum_mul_sum]
-    simp only [map_sum]
+    simp only [RingHom.map_finsetSum, map_sum D]
     rw [Finset.sum_smul_sum, Finset.sum_smul_sum, Finset.sum_comm (s := s'), ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← Finset.sum_add_distrib]

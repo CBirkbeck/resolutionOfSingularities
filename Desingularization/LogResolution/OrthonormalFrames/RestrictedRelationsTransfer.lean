@@ -25,7 +25,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
   {ι : F →+* P} (hι : ∀ c, ‖ι c‖ = ‖c‖)
   {M M' : ℕ} {x : Fin M → P} {x' : Fin M' → P}
 
-def polynomialRelations (ι : F →+* P) (x' : Fin M' → P) : Set (TateAlgebra (Fin M') F) :=
+noncomputable def polynomialRelations (ι : F →+* P) (x' : Fin M' → P) : Set (TateAlgebra (Fin M') F) :=
   ofPolynomial '' {Q | MvPolynomial.eval₂ ι x' Q = 0}
 
 noncomputable def closedRelationIdeal (ι : F →+* P) (x' : Fin M' → P) : Ideal (TateAlgebra (Fin M') F) :=

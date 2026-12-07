@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.HahnFieldEmbeddings.RangeClosure
 import Desingularization.LogResolution.HahnFieldEmbeddings.WordExtension
 open Set MvPolynomial

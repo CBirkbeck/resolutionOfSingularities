@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.MoveLifts.TransitionMatrices.WeightInLocalization
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions
 
@@ -17,13 +18,13 @@ noncomputable def coeffwiseGradedProj (i : ι) (Q : MvPolynomial σ S) : MvPolyn
 
 theorem coeff_coeffwiseGradedProj (i : ι) (Q : MvPolynomial σ S) (d : σ →₀ ℕ) :
     (coeffwiseGradedProj 𝒜 i Q).coeff d = GradedRing.proj 𝒜 i (Q.coeff d) := by
-  unfold coeffwiseGradedProj MvPolynomial.coeff; simp
+  simp only [coeffwiseGradedProj, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.mapRange_apply]
 
 theorem hasCoeffsOfWeight_coeffwiseGradedProj (i : ι) (Q : MvPolynomial σ S) : HasCoeffsOfWeight 𝒜 i (coeffwiseGradedProj 𝒜 i Q) := fun d => by
   rw [coeff_coeffwiseGradedProj, GradedRing.proj_apply]; exact SetLike.coe_mem _
 
 theorem coeffwiseGradedProj_add (i : ι) (P Q : MvPolynomial σ S) : coeffwiseGradedProj 𝒜 i (P + Q) = coeffwiseGradedProj 𝒜 i P + coeffwiseGradedProj 𝒜 i Q := by
-  ext d; simp only [coeff_coeffwiseGradedProj, coeff_add, map_add]
+  ext d; simp only [coeff_coeffwiseGradedProj, MvPolynomial.coeff_add_apply, map_add]
 
 theorem coeffwiseGradedProj_eq_self {i : ι} {Q : MvPolynomial σ S} (hQ : HasCoeffsOfWeight 𝒜 i Q) : coeffwiseGradedProj 𝒜 i Q = Q := by
   ext d; rw [coeff_coeffwiseGradedProj, GradedRing.proj_apply, decompose_of_mem_same _ (hQ d)]

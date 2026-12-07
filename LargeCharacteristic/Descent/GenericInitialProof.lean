@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Descent.GenericInitialCharpoly
 import LargeCharacteristic.Foundations.FiniteAlgebraDVR
 import LargeCharacteristic.Descent.Completion
@@ -55,13 +56,13 @@ theorem genericInitialProof_liftU_coeff {κ : Type*} [Field κ] (e f : ℕ) (g :
       apply hb
       ext j
       have := congrArg (fun c : Fin e ⊕ Fin f →₀ ℕ => c (Sum.inl j)) h
-      simpa [Finsupp.mapDomain_apply Sum.inl_injective,
+      simpa [Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
         Finsupp.mapDomain_of_notMem_range] using this
 
 theorem genericInitialProof_mapDomain_sum_apply_inl {e f : ℕ} (b : Fin e →₀ ℕ) (m : Fin f →₀ ℕ) (j : Fin e) :
     (Finsupp.mapDomain Sum.inl b + Finsupp.mapDomain Sum.inr m : Fin e ⊕ Fin f →₀ ℕ) (Sum.inl j) =
       b j := by
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
     Finsupp.mapDomain_of_notMem_range]
   · simp
   · simp
@@ -69,7 +70,7 @@ theorem genericInitialProof_mapDomain_sum_apply_inl {e f : ℕ} (b : Fin e →�
 theorem genericInitialProof_mapDomain_sum_apply_inr {e f : ℕ} (b : Fin e →₀ ℕ) (m : Fin f →₀ ℕ) (t : Fin f) :
     (Finsupp.mapDomain Sum.inl b + Finsupp.mapDomain Sum.inr m : Fin e ⊕ Fin f →₀ ℕ) (Sum.inr t) =
       m t := by
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inr_injective,
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inr_injective,
     Finsupp.mapDomain_of_notMem_range]
   · simp
   · simp
@@ -88,7 +89,7 @@ theorem genericInitialProof_evalLift_coeff {K : Type*} [Field K] {e f : ℕ}
     · simp [hb]
     · rw [if_neg hb, if_neg (Ne.symm hb), map_zero]
   | add p q hp hq =>
-    rw [MvPolynomial.eval₂_add, map_add, hp, hq, MvPolynomial.coeff_add, map_add]
+    rw [MvPolynomial.eval₂_add, map_add, hp, hq, MvPolynomial.coeff_add_apply, map_add]
   | mul_X p j ih =>
     rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, MvPolynomial.coeff_mul_X',
       MvPowerSeries.X, MvPowerSeries.coeff_mul_monomial]
@@ -306,7 +307,7 @@ theorem genericInitialProof_poly_of_scaled {S V : Type*} [CommRing S] [IsDomain 
   ext m
   rw [Polynomial.coeff_C_mul, genericInitialProof_coeff_comp_C_mul_X, Polynomial.coeff_map, Polynomial.coeff_map,
     Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single m (fun k _ hk => if_neg hk) (fun hm => by
     rw [Finset.mem_range, not_lt] at hm
     rw [if_pos rfl, hr0 m (by omega)]), if_pos rfl]
@@ -531,7 +532,7 @@ theorem genericInitialSystem_proof (hB : Algebra.FiniteType k B) [IsDomain B] [D
   rw [← hcm]
   have hPm : (∑ k ∈ Finset.range (sys.deg + 1), Polynomial.monomial k (r k)).coeff m = r m := by
     rw [Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single m (fun k _ hk => if_neg hk) (fun hm => by
       rw [Finset.mem_range, not_lt] at hm
       rw [if_pos rfl, hr0 m (by omega)]), if_pos rfl]

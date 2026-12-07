@@ -55,7 +55,7 @@ theorem norm_prod_pow_sub_prod_pow_lt_one {ι : Type*} (S : Finset ι) (x y : ι
     exact pow_le_one₀ (norm_nonneg _) (hy i)
   have hyp : ∀ T : Finset ι, ‖∏ i ∈ T, y i ^ d i‖ ≤ 1 := fun T => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => hyn l _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => hyn l _)
   have hp : ∀ i (m : ℕ), ‖x i ^ m - y i ^ m‖ < 1 := by
     intro i m
     induction m with
@@ -82,7 +82,7 @@ theorem norm_eval₂_sub_eval₂_lt_one {R : Type*} [CommRing R] {M : ℕ} (P P�
   refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
   · have hvp : ‖∏ i, v i ^ d i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => by
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
         rw [norm_pow]
         exact pow_le_one₀ (norm_nonneg _) (hv l))
     rw [norm_mul]

@@ -85,7 +85,7 @@ theorem weightZeroCharacter_mem_comapBase {x : H.wt.ker} (hx : (x : ExponentLatt
 theorem comapBase_le_comapBase_monomialChart (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) : comapBase (K := K') E ≤ comapBase (K := K') (monomialChart H g) :=
   fun _ hx => WeightIdeal.le_monomialChart H hinv g hx
 
-def weightZeroChartGenerators : Set K' := (comapBase (K := K') E : Set K') ∪ weightZeroCharacter H '' {x | (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g}
+noncomputable def weightZeroChartGenerators : Set K' := (comapBase (K := K') E : Set K') ∪ weightZeroCharacter H '' {x | (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g}
 
 theorem comapBase_monomialChart_le_adjoin (hT : Transcendental K' T) :
     comapBase (K := K') (monomialChart H g) ≤ Algebra.adjoin k (weightZeroChartGenerators H g) := by
@@ -154,7 +154,7 @@ theorem weightZeroCharacter_symm_fst_mem_adjoin {F : Set K'} (G : Set (Fin r₀ 
 theorem comapBase_monomialChart_fg (hT : Transcendental K' T) (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) (hE0 : (comapBase (K := K') E).FG)
     (hQfg : Q₀.FG) (hmem : KernelChartMonoidSplits H g ψ Q₀) : (comapBase (K := K') (monomialChart H g)).FG := by
   classical
-  obtain ⟨G, hG⟩ := hQfg
+  obtain ⟨G, hG, -⟩ := hQfg.exists_minimal_closure_eq
   obtain ⟨sE, hsE⟩ := hE0
   set F : Set K' := (fun q => weightZeroCharacter H (ψ.symm (q, 0))) '' (G : Set (Fin r₀ → ℤ)) ∪ Set.range (chartParameter H ψ) with hF
   have hQt : ∀ x : H.wt.ker, (x : ExponentLattice H.s H.cc) ∈ torificChartMonoid (positiveOrthant H.s) H.wt g → weightZeroCharacter H x ∈ Algebra.adjoin k F := by

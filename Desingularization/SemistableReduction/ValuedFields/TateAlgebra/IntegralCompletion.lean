@@ -22,10 +22,10 @@ lemma isIntegral_completion {Kc : Subfield E} {d : ℕ} (e : Fin d → E)
     apply hni
     let Q : Kc[X] := ∑ i : Fin (d + 1), Polynomial.monomial (i : ℕ) (g i)
     have hQc : Q.coeff i = g i := by
-      simp only [Q, finset_sum_coeff]
+      simp only [Q, finsetSum_coeff]
       rw [Finset.sum_eq_single i]
       · simp
-      · intro b _ hb; rw [Polynomial.coeff_monomial, if_neg]; exact fun h => hb (Fin.ext h)
+      · intro b _ hb; rw [Polynomial.coeff_monomial_apply, if_neg]; exact fun h => hb (Fin.ext h)
       · simp
     have hQ0 : Q ≠ 0 := by
       intro h; rw [h, Polynomial.coeff_zero] at hQc; exact hgi hQc.symm
@@ -47,10 +47,10 @@ lemma isIntegral_lattice {L0 Kc : Subfield E} {a : E} (hint : IsIntegral Kc a)
   set D := (minpoly Kc a).natDegree
   let P : L0[X] := ∑ i ∈ Finset.range (D + 1), Polynomial.monomial i (⟨((minpoly Kc a).coeff i : E), hmin i⟩ : L0)
   have hPc : P.coeff D = ⟨((minpoly Kc a).coeff D : E), hmin D⟩ := by
-    simp only [P, finset_sum_coeff]
+    simp only [P, finsetSum_coeff]
     rw [Finset.sum_eq_single D]
     · simp
-    · intro b _ hb; rw [Polynomial.coeff_monomial, if_neg hb]
+    · intro b _ hb; rw [Polynomial.coeff_monomial_apply, if_neg hb]
     · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self D)) h
   have hP0 : P ≠ 0 := by
     intro h

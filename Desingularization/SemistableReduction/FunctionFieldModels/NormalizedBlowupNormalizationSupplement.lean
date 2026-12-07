@@ -14,7 +14,7 @@ theorem isIntegral_of_isIntegral_normalize {A : Subalgebra k K} {x : K} (hx : Is
   let _ : Algebra A (_root_.Desingularization.LogRegularModels.normalization A) := (Subalgebra.inclusion (_root_.Desingularization.SemistableReduction.SchemeModels.NormalizedBlowupEqNormalizationBlowup.le_normalize A)).toRingHom.toAlgebra
   have : IsScalarTower A (_root_.Desingularization.LogRegularModels.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral A (_root_.Desingularization.LogRegularModels.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1 (mem_normalization_iff.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem mem_of_isIntegral_of_mem_spec_normalize {A R : Subalgebra k K} (hR : R ∈ _root_.Desingularization.LogRegularModels.spec (_root_.Desingularization.LogRegularModels.normalization A)) {x : K} (hx : IsIntegral R x) :

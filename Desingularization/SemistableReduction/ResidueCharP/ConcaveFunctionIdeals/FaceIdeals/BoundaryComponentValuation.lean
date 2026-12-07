@@ -108,7 +108,7 @@ theorem isDiscreteValuationRing_of_isRankOneValuation (hB : SpecLocalizationProp
     IsDiscreteValuationRing ξ := by
   have := isNoetherianRing_of_isPoint hB h hp
   have := valuationRing_of_isValuationSubalgebra h1.1
-  have : IsPrincipalIdealRing ξ := ((IsBezout.TFAE (R := ξ)).out 0 1).1 ‹_›
+  have : IsPrincipalIdealRing ξ := ((IsBezout.tfae (R := ξ)).out 1 2).1 ‹_›
   refine { not_a_field' := fun hbot => h1.2.1 ?_ }
   have hu : ∀ x ∈ ξ, x ≠ 0 → x⁻¹ ∈ ξ := by
     intro x hx hx0

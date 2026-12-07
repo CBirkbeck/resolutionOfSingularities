@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     exact (IsLocalization.AtPrime.to_map_mem_maximal_iff _ y.asIdeal r).1 (hle hr)
   have hspec : η ⤳ y := (PrimeSpectrum.le_iff_specializes η y).1 hηy
   have hmapη : η.asIdeal.map (algebraMap _ ((Spec (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).presheaf.stalk y)) =
-      Ideal.span {z a} := IsLocalization.map_comap y.asIdeal.primeCompl _ _
+      Ideal.span {z a} := IsLocalization.map_under y.asIdeal.primeCompl _ _
   have hηcol : ∀ m' (hm' : (show Spec (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p})) from y) ∈ χ.c ⁻¹' X.B m'),
       (show Spec (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p})) from η) ∈ χ.c ⁻¹' X.B m' ↔
         z (σ ⟨m', hm'⟩) ∈ Ideal.span {z a} := fun m' hm' => by

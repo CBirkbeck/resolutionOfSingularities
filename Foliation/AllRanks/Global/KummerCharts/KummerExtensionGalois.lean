@@ -39,6 +39,8 @@ theorem kummerPolynomial_ne_zero (K : IntermediateField k E) {r' t : ℕ} (G : F
 theorem kummerRoots_eq_rootSet_kummerPolynomial (K : IntermediateField k E) {r' t : ℕ} (G : Fin r' → E) (m : ℕ) (h : Fin t → E)
     (e : Fin t → ℕ) (hG : ∀ i, G i ∈ K) (hh : ∀ a, h a ∈ K) (hm : 0 < m) (he : ∀ a, 0 < e a) :
     kummerRoots G m h e = ((kummerPolynomial K G m h e hG hh).rootSet E : Set E) := by
+  letI : Algebra K E := K.toAlgebra
+  letI : Module.IsTorsionFree K E := DivisionSemiring.to_moduleIsTorsionFree
   ext x
   rw [mem_rootSet_of_ne (kummerPolynomial_ne_zero K G m h e hG hh hm he)]
   simp only [kummerPolynomial, _root_.map_mul, _root_.map_prod, _root_.map_sub, _root_.map_pow, aeval_X, aeval_C, mul_eq_zero,

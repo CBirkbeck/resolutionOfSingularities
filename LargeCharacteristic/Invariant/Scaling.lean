@@ -1322,68 +1322,26 @@ theorem scaling_extendVar_killCompl {x : MvPowerSeries (Option σ) k}
     by_contra h
     exact hy (hx y (Ne.symm h))
 
-theorem scaling_inv_le_inv_extendVar [NeZero N] [Finite ι] (hk : IsSaturatedField k)
-    (g : Gauge N) (hg : g.Good p) (hσ : Fintype.card σ + 1 ≤ N) :
-    F.inv g ≤ (F.map (extendVar σ k).toRingHom).inv g := by
+set_option maxHeartbeats 700000 in
+private theorem scaling_descend_centre [Infinite k] (v' : Centre (Option σ) k)
+    (hstable : ∀ u : k, u ≠ 0 → ∀ (a : ℝ), ∀ x ∈ v'.ideal a,
+      weightedScale (fun (o : Option σ) => o.elim 1 (fun _ => 0)) u x ∈ v'.ideal a) :
+    ∃ (CV : Centre σ k) (v₀ : Centre (Option σ) k) (τ : Option σ ≃ Option σ),
+      v₀.Equiv v' ∧ v₀.w = v'.w ∘ τ ∧ CV.w = (fun s => v₀.w (some s)) ∧
+        ∀ a, v₀.ideal a ≤ Ideal.comap (MvPowerSeries.killCompl (R := k) (scalingSomeEmb σ)).toRingHom
+          (CV.ideal a) := by
   classical
-  have := hk.isSepClosed
-  have : Infinite k := scaling_infinite_of_isSepClosed
-  set F' := F.map (extendVar σ k).toRingHom with hF'
-  have hσ' : Fintype.card (Option σ) ≤ N := by rw [Fintype.card_option]; exact hσ
-  by_cases htop : F'.inv g = ⊤
-  · rw [htop]
-    exact le_top
-  obtain ⟨c', v', h'⟩ := attain_exists_isOptimal F' hk g hσ' htop
-
   set d : Option σ → ℕ := fun o => o.elim 1 (fun _ => 0) with hd
   have hewd : ∀ b : Option σ →₀ ℕ, exponentWeight (fun o => (d o : ℝ)) b = b none := by
     intro b
     simp [exponentWeight, Fintype.sum_option, hd]
-
-  have hfix : ∀ {u : k} (hu : u ≠ 0), F'.map (scalingScaleEquiv d hu).toRingHom = F' := by
-    intro u hu
-    refine scaling_monicSystem_ext rfl (funext fun i => ?_)
-    show ((F.f i).map (extendVar σ k).toRingHom).map (scalingScaleEquiv d hu).toRingHom =
-      (F.f i).map (extendVar σ k).toRingHom
-    rw [Polynomial.map_map]
-    congr 1
-    ext a : 1
-    show scalingScaleEquiv d hu (extendVar σ k a) = extendVar σ k a
-    rw [scalingScaleEquiv_apply]
-    ext y
-    show u ^ (∑ o, y o * d o) * _ = _
-    by_cases hy : y none = 0
-    · have : ∑ o, y o * d o = 0 := by simp [Fintype.sum_option, hd, hy]
-      rw [this, pow_zero, one_mul]
-    · rw [scaling_coeff_extendVar_eq_zero a hy, mul_zero]
-
-  have hst : ∀ u : k, u ≠ 0 →
-      (∀ (a : ℝ), ∀ x ∈ v'.ideal a, weightedScale d u x ∈ v'.ideal a) ∧
-        ∀ i, weightedScale d u (c' i) - u ^ (0 : ℕ) • c' i ∈ v'.ideal 1 := by
-    intro u hu
-    obtain ⟨v'', -, hw'', hI'', hadm''⟩ :=
-      transport_admissible_ringEquiv F' (scalingScaleEquiv d hu) (Equiv.refl _) h'.1
-    rw [hfix hu] at hadm''
-    have hopt'' : F'.IsOptimal g (fun i => scalingScaleEquiv d hu (c' i)) v'' := by
-      refine ⟨hadm'', ?_⟩
-      rw [← h'.2, hw'']
-      rfl
-    have hpe := scaling_isOptimal_unique F' hk g hg hσ' hopt'' h'
-    refine ⟨fun a x hx => ?_, fun i => ?_⟩
-    · rw [← hpe.1 a, hI'', ← scalingScaleEquiv_apply d hu]
-      exact Ideal.mem_map_of_mem _ hx
-    · rw [pow_zero, one_smul, ← scalingScaleEquiv_apply d hu, ← hpe.1 1]
-      exact hpe.2 i
-  have hst1 : ∀ u : k, u ≠ 0 → ∀ (a : ℝ), ∀ x ∈ v'.ideal a, weightedScale d u x ∈ v'.ideal a :=
-    fun u hu => (hst u hu).1
-
   obtain ⟨r, π, hZ, hπ⟩ := scaling_exists_homogeneous_parameters d v'.isParameters
   set Z : Option σ → MvPowerSeries (Option σ) k :=
     fun o => weightedPart (fun o => (d o : ℝ)) (r o : ℝ) (v'.Y o) with hZdef
   have hZv : (⟨Z, v'.w, hZ, v'.nonneg⟩ : Centre (Option σ) k).Equiv v' := by
     refine Centre.equiv_of_mem_ideal v' hZ fun o => ?_
     exact scaling_weightedPart_mem d ((v'.ideal (v'.w o)).restrictScalars k)
-      (scaling_ideal_closed _) (fun t ht x hx => hst1 t ht _ x hx) (v'.Y_mem_ideal o) (r o)
+      (scaling_ideal_closed _) (fun t ht x hx => hstable t ht _ x hx) (v'.Y_mem_ideal o) (r o)
   set o₀ := π.symm none with ho₀
   have hr0 : ∀ o, o ≠ o₀ → r o = 0 := by
     intro o ho
@@ -1502,6 +1460,116 @@ theorem scaling_inv_le_inv_extendVar [NeZero N] [Finite ι] (hk : IsSaturatedFie
     · rw [zero_pow hb0, zero_mul]
       exact Submodule.zero_mem _
 
+  exact ⟨CV, ⟨Z', w', hZ', hw'0⟩, τ, hZ'v, rfl, rfl, hmapI⟩
+
+private theorem scaling_extendVar_fixed (u : k) (hu : u ≠ 0) :
+    let F' := F.map (extendVar σ k).toRingHom
+    let d : Option σ → ℕ := fun o => o.elim 1 (fun _ => 0)
+    F'.map (scalingScaleEquiv d hu).toRingHom = F' := by
+  classical
+  dsimp only
+  set d : Option σ → ℕ := fun o => o.elim 1 (fun _ => 0) with hd
+  refine scaling_monicSystem_ext rfl (funext fun i => ?_)
+  show ((F.f i).map (extendVar σ k).toRingHom).map (scalingScaleEquiv d hu).toRingHom =
+    (F.f i).map (extendVar σ k).toRingHom
+  rw [Polynomial.map_map]
+  congr 1
+  ext a : 1
+  show scalingScaleEquiv d hu (extendVar σ k a) = extendVar σ k a
+  rw [scalingScaleEquiv_apply]
+  ext y
+  show u ^ (∑ o, y o * d o) * _ = _
+  by_cases hy : y none = 0
+  · have : ∑ o, y o * d o = 0 := by simp [Fintype.sum_option, hd, hy]
+    rw [this, pow_zero, one_mul]
+  · rw [scaling_coeff_extendVar_eq_zero a hy, mul_zero]
+
+set_option maxHeartbeats 800000 in
+private theorem scaling_optimal_stable_of_fixed {α : Type*} [Fintype α] [NeZero N] [Finite ι]
+    (G : MonicSystem (MvPowerSeries α k) ι)
+    (g : Gauge N) (d : α → ℕ)
+    (c' : ι → MvPowerSeries α k) (v' : Centre α k) (h' : G.IsOptimal g c' v')
+    (hunique : ∀ {c v}, G.IsOptimal g c v → PairEquiv c v c' v')
+    (hfix : ∀ (u : k) (hu : u ≠ 0), G.map (scalingScaleEquiv d hu).toRingHom = G)
+    (u : k) (hu : u ≠ 0) :
+    (∀ (a : ℝ), ∀ x ∈ v'.ideal a, weightedScale d u x ∈ v'.ideal a) ∧
+      ∀ i, weightedScale d u (c' i) - u ^ (0 : ℕ) • c' i ∈ v'.ideal 1 := by
+  classical
+  obtain ⟨v'', -, hw'', hI'', hadm''⟩ :=
+    transport_admissible_ringEquiv G (scalingScaleEquiv d hu) (Equiv.refl _) h'.1
+  rw [hfix u hu] at hadm''
+  have hopt'' : G.IsOptimal g (fun i => scalingScaleEquiv d hu (c' i)) v'' := by
+    refine ⟨hadm'', ?_⟩
+    rw [← h'.2, hw'']
+    rfl
+  have hpe := hunique hopt''
+  refine ⟨fun a x hx => ?_, fun i => ?_⟩
+  · rw [← hpe.1 a, hI'', ← scalingScaleEquiv_apply d hu]
+    exact Ideal.mem_map_of_mem _ hx
+  · rw [pow_zero, one_smul, ← scalingScaleEquiv_apply d hu, ← hpe.1 1]
+    exact hpe.2 i
+
+set_option maxHeartbeats 400000 in
+private theorem scaling_extendVar_admissible
+    (c'' : ι → MvPowerSeries (Option σ) k) (cV : ι → MvPowerSeries σ k)
+    (v' v₀ : Centre (Option σ) k) (CV : Centre σ k)
+    (hadm'' : (F.map (extendVar σ k).toRingHom).Admissible c'' v')
+    (hcVext : ∀ i, extendVar σ k (cV i) = c'' i)
+    (hZ'v : v₀.Equiv v') (hwV : ∀ s, CV.w s ≤ 1)
+    (hmapI : ∀ a, v₀.ideal a ≤ Ideal.comap (MvPowerSeries.killCompl (R := k) (scalingSomeEmb σ)).toRingHom
+      (CV.ideal a)) : F.Admissible cV CV := by
+  classical
+  let F' := F.map (extendVar σ k).toRingHom
+  let ρ0 := MvPowerSeries.killCompl (R := k) (scalingSomeEmb σ)
+  refine ⟨hwV, fun i l hl1 hl => ?_⟩
+  have hmem := hadm''.2 i l hl1 hl
+  rw [← hZ'v l] at hmem
+  have hA : (Polynomial.taylor (c'' i) (F'.f i)).coeff (F'.deg - l) =
+      extendVar σ k ((Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l)) := by
+    rw [← hcVext i]
+    show (Polynomial.taylor ((extendVar σ k).toRingHom (cV i))
+      ((F.f i).map (extendVar σ k).toRingHom)).coeff (F.deg - l) = _
+    rw [← Polynomial.map_taylor, Polynomial.coeff_map]
+    rfl
+  rw [hA] at hmem
+  have := hmapI l hmem
+  rw [Ideal.mem_comap] at this
+  have e2 : ρ0.toRingHom (extendVar σ k ((Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l))) =
+      (Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l) :=
+    scaling_killCompl_extendVar _
+  rw [e2] at this
+  exact this
+
+set_option maxHeartbeats 700000 in
+theorem scaling_inv_le_inv_extendVar_of_unique [NeZero N] [Finite ι] (hk : IsSaturatedField k)
+    (g : Gauge N) (hσ : Fintype.card σ + 1 ≤ N)
+    (hunique : let G := F.map (extendVar σ k).toRingHom
+      ∀ {c c' v v'}, G.IsOptimal g c v → G.IsOptimal g c' v' → PairEquiv c v c' v') :
+    F.inv g ≤ (F.map (extendVar σ k).toRingHom).inv g := by
+  classical
+  have := hk.isSepClosed
+  have : Infinite k := scaling_infinite_of_isSepClosed
+  set F' := F.map (extendVar σ k).toRingHom with hF'
+  have hσ' : Fintype.card (Option σ) ≤ N := by rw [Fintype.card_option]; exact hσ
+  by_cases htop : F'.inv g = ⊤
+  · rw [htop]
+    exact le_top
+  obtain ⟨c', v', h'⟩ := attain_exists_isOptimal F' hk g hσ' htop
+
+  set d : Option σ → ℕ := fun o => o.elim 1 (fun _ => 0) with hd
+  have hewd : ∀ b : Option σ →₀ ℕ, exponentWeight (fun o => (d o : ℝ)) b = b none := by
+    intro b
+    simp [exponentWeight, Fintype.sum_option, hd]
+
+  have hfix (u : k) (hu : u ≠ 0) : F'.map (scalingScaleEquiv d hu).toRingHom = F' :=
+    scaling_extendVar_fixed F u hu
+  have hst := scaling_optimal_stable_of_fixed F' g d c' v' h' (fun h => hunique h h') hfix
+  have hst1 : ∀ u : k, u ≠ 0 → ∀ (a : ℝ), ∀ x ∈ v'.ideal a, weightedScale d u x ∈ v'.ideal a :=
+    fun u hu => (hst u hu).1
+
+  obtain ⟨CV, v₀, τ, hZ'v, hw', hCVw, hmapI⟩ := scaling_descend_centre v' hst1
+  let ρ0 := MvPowerSeries.killCompl (R := k) (scalingSomeEmb σ)
+
   set c'' : ι → MvPowerSeries (Option σ) k :=
     fun i => weightedPart (fun o => (d o : ℝ)) ((0 : ℕ) : ℝ) (c' i) with hc''
   have hcc : ∀ i, c' i - c'' i ∈ v'.ideal 1 := fun i =>
@@ -1519,37 +1587,30 @@ theorem scaling_inv_le_inv_extendVar [NeZero N] [Finite ι] (hk : IsSaturatedFie
     admissible_of_sub_mem F' h'.1 fun i => by
       rw [← neg_sub]
       exact (v'.ideal 1).neg_mem (hcc i)
-  have hadmV : F.Admissible cV CV := by
-    refine ⟨fun s => h'.1.1 _, fun i l hl1 hl => ?_⟩
-    have hmem := hadm''.2 i l hl1 hl
-    rw [← hZ'v l] at hmem
-    have hA : (Polynomial.taylor (c'' i) (F'.f i)).coeff (F'.deg - l) =
-        extendVar σ k ((Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l)) := by
-      rw [← hcVext i]
-      show (Polynomial.taylor ((extendVar σ k).toRingHom (cV i))
-        ((F.f i).map (extendVar σ k).toRingHom)).coeff (F.deg - l) = _
-      rw [← Polynomial.map_taylor, Polynomial.coeff_map]
-      rfl
-    rw [hA] at hmem
-    have := hmapI l hmem
-    rw [Ideal.mem_comap] at this
-    have e2 : ρ0.toRingHom (extendVar σ k ((Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l))) =
-        (Polynomial.taylor (cV i) (F.f i)).coeff (F.deg - l) :=
-      scaling_killCompl_extendVar _
-    rw [e2] at this
-    exact this
+  have hwV : ∀ s, CV.w s ≤ 1 := by
+    intro s
+    rw [hCVw, hw']
+    exact h'.1.1 _
+  have hadmV : F.Admissible cV CV :=
+    scaling_extendVar_admissible F c'' cV v' v₀ CV hadm'' hcVext hZ'v hwV hmapI
   have h1 := inv_le F g hadmV
-  have h2 : g.psi wV ≤ g.psi v'.w := by
-    rw [← transport_psi_option_zero g hσ wV]
-    calc g.psi (fun o : Option σ => o.elim 0 wV) ≤ g.psi w' :=
+  have h2 : g.psi CV.w ≤ g.psi v'.w := by
+    rw [← transport_psi_option_zero g hσ CV.w]
+    calc g.psi (fun o : Option σ => o.elim 0 CV.w) ≤ g.psi v₀.w :=
           (g.psi_strictMono hσ').monotone fun o => by
             cases o with
-            | none => exact hw'0 none
-            | some s => exact le_rfl
-      _ = g.psi v'.w := g.psi_comp_equiv τ v'.w
+            | none => exact v₀.nonneg none
+            | some s => rw [hCVw]; exact le_rfl
+      _ = g.psi v'.w := by rw [hw']; exact g.psi_comp_equiv τ v'.w
   refine h1.trans ?_
   rw [← h'.2]
   exact ENNReal.ofReal_le_ofReal h2
+
+theorem scaling_inv_le_inv_extendVar [NeZero N] [Finite ι] (hk : IsSaturatedField k)
+    (g : Gauge N) (hg : g.Good p) (hσ : Fintype.card σ + 1 ≤ N) :
+    F.inv g ≤ (F.map (extendVar σ k).toRingHom).inv g :=
+  scaling_inv_le_inv_extendVar_of_unique F hk g hσ
+    (fun h h' => scaling_isOptimal_unique _ hk g hg (by simpa only [Fintype.card_option] using hσ) h h')
 
 end MonicSystem
 

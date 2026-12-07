@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.GenericMatrixSubst
 universe u
 namespace Desingularization.LogResolution.FiberSystems.UnipotentInvariants
@@ -26,7 +27,7 @@ theorem exists_coaction_of_aeval_eq_zero [Infinite κ] (hgen : Algebra.adjoin κ
     have h2 : (fun i => eval (algebraMap κ A t) (∑ j, C (b j) * (γ i j).map (algebraMap κ A))) =
         fun i => ∑ j, (γ i j).eval t • b j := by
       funext i
-      simp only [eval_finset_sum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
+      simp only [eval_finsetSum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     rw [h2] at h1
     exact h1.trans (hrel t F hF)
@@ -103,18 +104,19 @@ theorem coeff_apply_algEquiv_eq_of_commute [Infinite κ] (hb : LinearIndependent
       apply Polynomial.funext (R := κ)
       intro t
       have := congrFun (congrFun (hc t) i) k
-      simpa [Matrix.mul_apply, eval_finset_sum] using this
-    have := congrArg (coeff · m) this
+      simpa [Matrix.mul_apply, eval_finsetSum] using this
+    have := congrArg (fun P : κ[X] => P.coeff m) this
     simpa [finsetSum_coeff, coeff_mul_C, coeff_C_mul] using this
   have key : γA.comp (g : A →ₐ[κ] A) = (Polynomial.mapAlgHom (g : A →ₐ[κ] A)).comp γA := by
     refine AlgHom.ext_of_adjoin_eq_top hgen ?_
     rintro _ ⟨i, rfl⟩
-    ext m
+    apply Polynomial.ext
+    intro m
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Polynomial.coe_mapAlgHom, coeff_map]
     have hgx : ∀ x, (g : A →ₐ[κ] A) x = g x := fun _ => rfl
     simp only [AlgEquiv.coe_toAlgHom, AlgHom.coe_toRingHom, RingHom.coe_coe, hgx]
     rw [coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg i, map_sum, finsetSum_coeff, map_sum]
-    simp only [map_smul, coeff_smul, coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
+    simp only [map_smul, Polynomial.coeff_smul, coeff_apply_eq_sum_coeff_smul hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     conv_rhs => rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]

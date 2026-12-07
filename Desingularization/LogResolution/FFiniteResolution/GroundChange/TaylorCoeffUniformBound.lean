@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.InfiniteFiberPartners
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.TaylorCoeffUniformBoundDefs
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.IsolatedZero
@@ -110,7 +111,7 @@ theorem exists_generic_point {Kb Om : Type u} [NormedField Kb] [NormedField Om] 
   have hQ0 : Q ≠ 0 := by
     intro h0
     have := congrArg (fun P => MvPolynomial.coeff I P) h0
-    simp only [hQc, if_pos hIs, MvPolynomial.coeff_zero] at this
+    simp only [hQc, if_pos hIs, MvPolynomial.coeff_zero_apply] at this
     rw [residueOfNormLeOne_eq_zero_iff (hξF I), hξ, hI] at this
     exact lt_irrefl _ this
   have hQF : ∀ d, Q.coeff d ∈ F0 := by
@@ -249,7 +250,7 @@ theorem exists_norm_tsum_ge_one_sub_le_pow {Om : Type u} [NormedField Om] [IsUlt
   have hterm : ∀ m ∈ s, ‖(g * f m) * u ^ (m + 1)‖ ≤ 1 := fun m hm => by
     rw [norm_mul, norm_pow, hu, one_pow, mul_one]; exact hgf m hm
   have hrsh : residueOfNormLeOne (g * ∑ m ∈ s, F m) = eval ub Qb := by
-    rw [hhead, residueOfNormLeOne_sum _ _ hterm, hQb, eval_finset_sum]
+    rw [hhead, residueOfNormLeOne_sum _ _ hterm, hQb, eval_finsetSum]
     refine Finset.sum_congr rfl fun m hm => ?_
     rw [residueOfNormLeOne_mul (hgf m hm) (by rw [norm_pow, hu, one_pow]), residueOfNormLeOne_pow hu1, hur]
     simp

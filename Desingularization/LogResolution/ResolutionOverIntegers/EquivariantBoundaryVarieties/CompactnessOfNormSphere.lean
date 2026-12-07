@@ -93,7 +93,7 @@ theorem seminormSpaceCompactTubesClosed_of_idealNorms_injective (hv : VarietyPro
   have hXX := isOpenSubspace_self hv F.var
   refine ⟨?_, ?_, ?_⟩
   · have := isCompact_normSphere_inter_tube hv hi hp hm hX hXX
-    rwa [Set.inter_eq_left.2 (fun w hw => hw.1)] at this
+    rwa [Set.inter_eq_left.2 (fun w (hw : w ∈ F.normSphere) => hw.1)] at this
   · intro w hw w' hw' h
     exact eq_of_normFamily_eq hv hi hm hsep hw hw' (h.map (continuous_normFamily F)).eq
   · intro W V hM hVW

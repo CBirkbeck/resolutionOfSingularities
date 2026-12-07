@@ -98,7 +98,7 @@ theorem radiusPow_nonneg {ρ : σ → ℝ} (hρ : ∀ i, 0 ≤ ρ i) (d : σ →
   Finset.prod_nonneg fun i _ => pow_nonneg (hρ i) _
 
 theorem radiusPow_mono {ρ ρ' : σ → ℝ} (h : ∀ i, 0 ≤ ρ' i ∧ ρ' i ≤ ρ i) (d : σ →₀ ℕ) : radiusPow ρ' d ≤ radiusPow ρ d :=
-  Finset.prod_le_prod (fun i _ => pow_nonneg (h i).1 _) (fun i _ => pow_le_pow_left₀ (h i).1 (h i).2 _)
+  Finset.prod_le_prod₀ (fun i _ => pow_nonneg (h i).1 _) (fun i _ => pow_le_pow_left₀ (h i).1 (h i).2 _)
 
 theorem radiusPow_single (ρ : σ → ℝ) (i : σ) : radiusPow ρ (Finsupp.single i 1) = ρ i := by
   unfold radiusPow; rw [Finsupp.prod_single_index] <;> simp

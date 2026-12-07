@@ -47,7 +47,7 @@ lemma norm_det_le (M : Matrix (Fin j) (Fin j) E) {C : ℝ} (hC : 0 ≤ C) (h : �
     have h2 : ‖∏ i, M (s i) i‖ ≤ C ^ j := by
       rw [norm_prod]
       calc ∏ i, ‖M (s i) i‖ ≤ ∏ _i : Fin j, C :=
-            Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+            Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
         _ = C ^ j := by simp
     rcases Int.units_eq_one_or (Equiv.Perm.sign s) with h1 | h1
     · rw [h1, one_smul]; exact h2

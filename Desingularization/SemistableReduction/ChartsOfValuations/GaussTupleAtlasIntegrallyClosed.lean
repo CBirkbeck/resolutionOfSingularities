@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.GaussTupleAtlas
 import Desingularization.SemistableReduction.ChartsOfValuations.ChartExistenceProperties
 import Desingularization.SemistableReduction.ChartsOfValuations.MonomialDomination
@@ -49,7 +50,7 @@ theorem algebraicIndependent_localRing_of_isGaussTuple {K : IntermediateField k 
     rw [MvPolynomial.eval₂_map]; rw [MvPolynomial.aeval_def] at hp; exact hp)
   ext d
   have := congrArg (MvPolynomial.coeff d) h2
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
   simpa using Subalgebra.inclusion_injective hle (this.trans (map_zero _).symm)
 
 theorem mem_adjoin_range_iff_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (x : Ω) :

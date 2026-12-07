@@ -59,7 +59,11 @@ theorem isIntegral_trans {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (
       { toFun := fun u : U => (⟨(u : A), hU u u.2⟩ : C), map_one' := rfl, map_mul' := fun _ _ => rfl,
         map_zero' := rfl, map_add' := fun _ _ => rfl } (RingHom.id A) (fun _ => rfl) hx
     simpa using this
-  exact _root_.isIntegral_trans x hx'
+  have hxC : x ∈ (⊥ : Subalgebra C A) := by
+    rw [← integralClosure_idem (R := T) (A := A)]
+    exact hx'
+  obtain ⟨y, rfl⟩ := Algebra.mem_bot.mp hxC
+  exact y.2
 
 theorem isIntegral_of_monic_eq_zero {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] (U : Subalgebra R A)
     (f : A) (n : ℕ) (a : Fin n → A) (ha : ∀ i, a i ∈ U) (h : f ^ n + ∑ i, a i * f ^ (i : ℕ) = 0) :

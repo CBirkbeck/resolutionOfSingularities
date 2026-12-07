@@ -46,7 +46,7 @@ theorem ι_algebraMap (c : valuationRing k' w') : E.ι (algebraMap (valuationRin
 theorem ι_algebraMap_apply (c : valuationRing k w) :
     E.ι (algebraMap (valuationRing k w) Ω c) = algebraMap (valuationRing k' w') Ω' ⟨E.e c, (E.mem_valuationSubring _).1 c.2⟩ := E.he c
 
-def comapSubring (S' : Subalgebra (valuationRing k' w') Ω') : Subalgebra (valuationRing k w) Ω where
+noncomputable def comapSubring (S' : Subalgebra (valuationRing k' w') Ω') : Subalgebra (valuationRing k w) Ω where
   carrier := E.ι ⁻¹' S'
   mul_mem' {a b} ha hb := by
     simp only [Set.mem_preimage, SetLike.mem_coe, map_mul] at *; exact mul_mem ha hb
@@ -59,7 +59,7 @@ def comapSubring (S' : Subalgebra (valuationRing k' w') Ω') : Subalgebra (valua
     rw [E.ι_algebraMap_apply]
     exact S'.algebraMap_mem _
 
-def mapSubring (A : Subalgebra (valuationRing k w) Ω) : Subalgebra (valuationRing k' w') Ω' where
+noncomputable def mapSubring (A : Subalgebra (valuationRing k w) Ω) : Subalgebra (valuationRing k' w') Ω' where
   carrier := E.ι '' A
   mul_mem' := by
     rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩

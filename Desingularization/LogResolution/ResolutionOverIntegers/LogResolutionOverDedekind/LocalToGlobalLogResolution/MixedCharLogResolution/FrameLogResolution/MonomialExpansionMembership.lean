@@ -84,7 +84,7 @@ theorem monomialExpansionMemIffMonomialsMem_of_classSumNotMem (hU : ClassSumNotM
     intro q hq
     let lt' : s → s → Prop := fun x y => lt x.1 y.1
     have : IsTrans s lt' := ⟨fun x y z h1 h2 => ltT _ _ _ h1 h2⟩
-    have : IsIrrefl s lt' := ⟨fun x h1 => ltI _ h1⟩
+    have : Std.Irrefl lt' := ⟨fun x h1 => ltI _ h1⟩
     have wf : WellFounded lt' := Finite.wellFounded_of_trans_of_irrefl lt'
     obtain ⟨t, ht, hmin⟩ := wf.has_min {x : s | le x.1 q} ⟨⟨q, hq⟩, leR q⟩
     refine ⟨t.1, Finset.mem_filter.2 ⟨t.2, fun x hx hxt => hmin ⟨x, hx⟩ ?_ hxt⟩, ht⟩

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisPropositions
@@ -40,7 +41,7 @@ theorem coeffDeriv_mul_X (g : MvPolynomial σ k) (i : σ) :
 theorem coeffDeriv_mul_C (f : MvPolynomial σ k) (c : k) :
     coeffDeriv δ (f * C c) = coeffDeriv δ f * C c + f * C (δ c) := by
   ext d
-  rw [mul_comm f (C c), mul_comm (coeffDeriv δ f) (C c), mul_comm f (C (δ c)), coeff_add, coeff_coeffDeriv,
+  rw [mul_comm f (C c), mul_comm (coeffDeriv δ f) (C c), mul_comm f (C (δ c)), MvPolynomial.coeff_add_apply, coeff_coeffDeriv,
     coeff_C_mul, coeff_C_mul, coeff_C_mul, coeff_coeffDeriv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
   ring
 
@@ -66,7 +67,7 @@ noncomputable def jacobianRow {σ : Type} (θ : σ → K) (g : MvPolynomial σ k
   | Sum.inl i => aeval θ (pderiv i g)
   | Sum.inr m => aeval θ (coeffDeriv (δ m) g)
 
-def relationRows {σ : Type} (θ : σ → K) : Set (σ ⊕ Fin e → K) :=
+noncomputable def relationRows {σ : Type} (θ : σ → K) : Set (σ ⊕ Fin e → K) :=
   jacobianRow δ θ '' {g | aeval θ g = 0}
 
 def minors {ι : Type} (S : Set (ι → K)) (n : ℕ) : Set K :=
@@ -211,7 +212,7 @@ theorem det_extendRowByZero_mem_span_minors (A : Subalgebra k K) {n : ℕ} (w : 
     rw [Matrix.of_apply, Matrix.of_apply, ← hC' b, ← hvw a, extendRowByZero_sumMapSome]
 end
 
-def fittingIdeal (A : Subalgebra k K) {σ : Type} [Fintype σ] (θ : σ → K) (D : ℕ) : Submodule A K :=
+noncomputable def fittingIdeal (A : Subalgebra k K) {σ : Type} [Fintype σ] (θ : σ → K) (D : ℕ) : Submodule A K :=
   Submodule.span A (minors (relationRows δ θ) (Fintype.card σ + e - D))
 
 theorem jacobianRow_rename_equiv {σ τ : Type} (ρ : σ ≃ τ) (θ' : τ → K) (g : MvPolynomial σ k) (c : τ ⊕ Fin e) :
@@ -320,7 +321,7 @@ theorem jacobianRowInRing_mul {σ : Type} (θ : σ → B) (f g : MvPolynomial σ
 
 theorem coeffDeriv_X {σ : Type} (m : Fin e) (i : σ) : coeffDeriv (δ m) (X i : MvPolynomial σ k) = 0 := by
   classical
-  ext d; rw [coeff_coeffDeriv, coeff_X', coeff_zero]; split_ifs <;> simp
+  ext d; rw [coeff_coeffDeriv, coeff_X', MvPolynomial.coeff_zero_apply]; split_ifs <;> simp
 
 theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddCommGroup M] [Module B M] (θ : σ → B) (i : σ)
     (v : σ ⊕ Fin e → M) : ∑ c, jacobianRowInRing δ θ (X i) c • v c = v (Sum.inl i) := by

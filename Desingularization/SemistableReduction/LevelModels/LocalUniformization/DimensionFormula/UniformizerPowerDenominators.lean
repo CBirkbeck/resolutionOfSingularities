@@ -71,6 +71,7 @@ noncomputable def uniformizerInvPow (e : Fin r → Kˣ) (y : Fin c → K) (W : F
 theorem uniformizerInvPow_ne_zero (e : Fin r → Kˣ) (y : Fin c → K) (W : Fin d → K) (n : ℕ) : (uniformizerInvPow (vk := vk) e y W n : K) ≠ 0 :=
   pow_ne_zero _ ((map_ne_zero _).2 (inv_ne_zero (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ne (vk := vk))))
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem exists_eq_tmul_left (e : Fin r → Kˣ) {Q : Set (k × (Fin r → ℤ))} (y : Fin c → K) (W : Fin d → K)
     (hQ : IsPolytopeMonoid vk Q) (R : Subalgebra vk.integer K)
     (hPR : monoidTermAlgebra (vk := vk) e Q y W ≤ R) (hRL : R ≤ monoidTermAlgebra e Set.univ y W) {X : Type*} [AddCommGroup X] [Module R X] :

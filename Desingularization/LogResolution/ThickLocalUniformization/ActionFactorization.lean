@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ThickLocalUniformization.UniformPolynomialLimit
 open MvPolynomial
 open scoped NNReal
@@ -120,7 +121,9 @@ theorem exists_act_eq_mul_isPresentedFunctionWithResidue_one (p e' : ℕ) [hp : 
   have dQ : ∀ G' : MvPolynomial (Fin M) κ, G'.coeffs ⊆ Cs → G'.totalDegree ≤ nn →
       coeffBound (gaussBound v e) _ (c0 ^ nn * v μ) (Q G' - C (Q0 G')) := fun G' h1 h2 => by
     simp only [Q, Q0, map_evalWithConstants]
-    exact (BoundedWithCloseDifference.evalWithConstants B2 hc0 _ _ _ _ G' (fun i => dH _) (fun d hd => dC _ (h1 (coeff_mem_coeffs d (mem_support_iff.1 hd)))) h2).2.2
+    exact (BoundedWithCloseDifference.evalWithConstants B2 hc0 cst (C ∘ cst0) (Hp ∘ Sum.inl)
+      (C ∘ H0 ∘ Sum.inl) G' (fun i => dH (Sum.inl i))
+      (fun d hd => dC (G'.coeff d) (h1 (coeff_mem_coeffs d (mem_support_iff.1 hd)))) h2).2.2
   have sP : ∀ j I, (P' j I).coeffs ⊆ Cs := fun j I => (Finset.subset_biUnion_of_mem
     (fun x : (Fin M ⊕ Fin e') × (Fin D → Fin p) => (P' x.1 x.2).coeffs) (Finset.mem_univ (j, I))).trans Finset.subset_union_right
   have tP : ∀ j I, (P' j I).totalDegree ≤ nn := fun j I => (Finset.le_sup

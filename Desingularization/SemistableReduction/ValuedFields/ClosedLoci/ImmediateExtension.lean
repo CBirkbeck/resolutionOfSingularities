@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.LinearSubstitution
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves
 

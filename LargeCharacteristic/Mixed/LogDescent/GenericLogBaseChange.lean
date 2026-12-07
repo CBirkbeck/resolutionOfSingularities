@@ -469,7 +469,13 @@ private theorem genericLogBaseChange_gr_coneMap
     rw [MvPolynomial.map_C, Ideal.quotientMap_mk, genericLogBaseChange_coneMap_C,
       genericLogBaseChange_coneMap_C, genericLogBaseChange_gr_algebraMap]
   | add p q hp hq =>
-    simp only [map_add, hp, hq]
+    let f := genericLogBaseChange_gr (D₂ := D₂) x Y e N nY nE
+    have hadd (a b : logGr x Y e N nY nE) : f (a + b) = f a + f b :=
+      f.toRingHom.map_add a b
+    change f (logConeMap x Y e N nY nE (p + q)) = _
+    simp only [RingHom.map_add, hadd]
+    dsimp only [f]
+    rw [hp, hq]
   | mul_X p v hp =>
     simp only [map_mul, hp, MvPolynomial.map_X, genericLogBaseChange_coneMap_X, genericLogBaseChange_gr_gen]
 

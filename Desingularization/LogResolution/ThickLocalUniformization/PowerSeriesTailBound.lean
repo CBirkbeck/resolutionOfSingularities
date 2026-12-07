@@ -36,7 +36,7 @@ theorem summable_of_norm_le_mul_pow_degree {θ C : ℝ} (h0 : 0 ≤ θ) (h1 : θ
 theorem norm_prod_pow_le_pow_sum {θ : ℝ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ ≤ θ) (d : Fin n →₀ ℕ) :
     ‖∏ i, z i ^ d i‖ ≤ θ ^ (∑ i, d i) := by
   rw [norm_prod, ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_pow_left₀ (norm_nonneg _) (hz i) _
 
 theorem summable_mul_prod_pow_of_norm_le {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) (c : (Fin n →₀ ℕ) → Ω) (hc : ∀ d, ‖c d‖ ≤ 1)

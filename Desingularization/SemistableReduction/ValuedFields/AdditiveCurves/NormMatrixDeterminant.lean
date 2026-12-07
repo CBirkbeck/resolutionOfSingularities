@@ -20,7 +20,7 @@ lemma norm_prod_sub_le {ι : Type*} (s : Finset ι) (x y : ι → P) {ε : ℝ} 
     rw [e]
     have hX : ‖∏ i ∈ s, x i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
         (fun i hi => hx i (Finset.mem_insert_of_mem hi))
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_mul]

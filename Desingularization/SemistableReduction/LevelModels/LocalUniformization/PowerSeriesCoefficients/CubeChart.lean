@@ -22,6 +22,9 @@ theorem tensor_normalForm_of_away (P L : Subalgebra vk.integer K') (hPL : P ≤ 
     letI := (Subalgebra.inclusion hPL).toRingHom.toAlgebra
     ∀ t : L ⊗[P] X, ∃ (n : ℕ) (x : X), t = (⟨s⁻¹ ^ n, L.pow_mem hsL n⟩ : L) ⊗ₜ[P] x := by
   let _ := (Subalgebra.inclusion hPL).toRingHom.toAlgebra
+  letI : IsScalarTower P P L := IsScalarTower.left P
+  letI : IsScalarTower P P X := IsScalarTower.left P
+  letI : TensorProduct.CompatibleSMul P P L X := TensorProduct.CompatibleSMul.isScalarTower
   have hsi : s * s⁻¹ = 1 := mul_inv_cancel₀ hs0
   intro t
   induction t using TensorProduct.induction_on with

@@ -47,7 +47,7 @@ theorem normalizedClosureIsNormalVariety : NormalizedClosureIsNormalVariety.{u} 
     obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 h
     exact ⟨A, hA, hRA⟩
   refine ⟨⟨(fun A => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization (imagePoint O ρ A)) '' {A | A ∈ s ∧ A ≤ O},
-    (hsfin.subset (fun A h => h.1)).image _, ?_, ?_, ?_⟩, ?_⟩
+    (hsfin.subset (by intro A h; exact h.1)).image _, ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨A, hA, hOA⟩ := hcov O hOW
     exact ⟨_, A, ⟨hA, RadiusTorsor.le_of_mem_spec hOA⟩, rfl⟩
   · rintro _ ⟨A, ⟨hA, hAO⟩, rfl⟩

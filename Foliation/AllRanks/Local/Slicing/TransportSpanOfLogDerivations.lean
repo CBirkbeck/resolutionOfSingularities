@@ -11,6 +11,7 @@ variable {k Ω E : Type u} [Field k] [CharZero k] [NormedField Ω] [IsUltrametri
 
 set_option maxHeartbeats 8000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem restrictedFieldTransport_eq_sum_logDerivationTransport {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) (θs : Derivation k E E) (hθs : θs ∈ P.sliceTangentDerivations)
     (δ : Derivation k Q.sliceAmbient Q.sliceAmbient) (hδ : P.RestrictsToSlice Q.sliceMap θs δ) (hδF : δ ∈ extendedFoliation (P.sliceField Q.sliceMap) (P.sliceFoliation Q.sliceMap))
     {m : ℕ} (th : Fin m → Derivation k Q.sliceChart.R Q.sliceChart.R)
@@ -95,6 +96,7 @@ def IsTransportedAlongCompletionIn (Sp : Submodule Q.ExtendedFractionField (Deri
     Prop :=
   ∃ Th ∈ Sp, Q.IsMeromorphicContinuous Th ∧ ∀ f, Th (Q.βb f) = algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (Q.βb (Y f))
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem isTransportedAlongCompletionIn_of_mem_span (Sp : Submodule Q.ExtendedFractionField (Derivation k (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField))
     (S : Set (Derivation k (ChartCompletion P.chart) (ChartCompletion P.chart))) (hS : ∀ Y ∈ S, IsTransportedAlongCompletionIn Q Sp Y) :
     ∀ Y ∈ Submodule.span (ChartCompletion P.chart) S, IsTransportedAlongCompletionIn Q Sp Y := by
@@ -107,7 +109,7 @@ theorem isTransportedAlongCompletionIn_of_mem_span (Sp : Submodule Q.ExtendedFra
     obtain ⟨T1, s1, m1, e1⟩ := hx
     obtain ⟨T2, s2, m2, e2⟩ := hy
     exact ⟨T1 + T2, Sp.add_mem s1 s2, isMeromorphicContinuous_add Q m1 m2, fun f => by
-      rw [Derivation.add_apply, e1, e2, Derivation.add_apply, map_add, map_add]⟩
+      rw [Derivation.add_apply, e1, e2, Derivation.add_apply, RingHom.map_add, RingHom.map_add]⟩
   | smul a x _ hx =>
     obtain ⟨T, s, mT, e⟩ := hx
     exact ⟨algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (Q.βb a) • T, Sp.smul_mem _ s, isMeromorphicContinuous_smul Q _ mT, fun f => by
@@ -154,6 +156,7 @@ theorem isTransportedAlongCompletionIn_of_invariantField {n ρ : ℕ} (hQ : Q.Is
 
 set_option maxHeartbeats 8000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem fieldTransport_mem_of_generators {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) (h6 : SliceProperties k Ω) {newF : Q.LiftedChartVars → Q.ExtendedFractionField} {ttF : Fin Q.sliceChart.d → Q.ExtendedFractionField}
     {κ' : IntermediateField k E} {R'E : Subalgebra k E} {ι : R'E →ₐ[k] SliceCompletionWithVariable Q.sliceChart} {yv : Q.LiftedChartVars → R'E}
     {tE : Fin Q.sliceChart.d → R'E} (hNC : Q.IsLiftedChart newF ttF κ' R'E ι yv tE)

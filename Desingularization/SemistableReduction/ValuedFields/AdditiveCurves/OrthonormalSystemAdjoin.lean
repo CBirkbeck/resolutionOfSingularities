@@ -62,7 +62,7 @@ theorem orthonormalSystem_adjoin_simpleRoot (K' K1 : Subfield M) {j e : ℕ} (u 
   have hwle : ∀ m, ‖w m‖ ≤ 1 := (hw.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2
   refine ⟨fun I => ?_, fun I => ?_, fun x => ?_, fun a J => ?_, fun x hx a ha J => ?_⟩
   · rw [monicPolynomial, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => by positivity)
+    exact Finset.prod_le_one₀ (fun _ _ => by positivity)
       fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hwle m)
   · show _ ∈ (K1 : Set M)
     rw [hK1]

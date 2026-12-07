@@ -14,7 +14,7 @@ noncomputable def monomialGenerator {p : ℕ} [Fact p.Prime] {O : Type u} [CommR
     (b : Fin yy.tiltData.r → ℕ) : yy.A.K :=
   yy.ib (∏ i, yy.tiltData.tiltCoord i ^ b i)
 
-def monomialIdeal {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
+noncomputable def monomialIdeal {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Field kb] {m : ℕ} {t : Fin m → Λ}
     {red : Λ →+* kb} {KV : Type u} [Field KV] [Algebra Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j} {V : PointSpace Λ KV}
     {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t} (yy : TiltFrame Vp Λ kb red F V Tv r₀ om)

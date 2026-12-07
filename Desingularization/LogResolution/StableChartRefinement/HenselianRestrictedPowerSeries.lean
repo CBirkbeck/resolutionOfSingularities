@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.LimitHenselianFunction
 open MvPolynomial Filter Topology
 universe u

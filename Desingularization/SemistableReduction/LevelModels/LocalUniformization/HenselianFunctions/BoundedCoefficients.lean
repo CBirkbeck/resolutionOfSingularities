@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ChartMonomials
 noncomputable section
 open scoped NNReal
@@ -136,7 +137,7 @@ variable {w}
 theorem MvCoeffsBounded.mono {p : MvPolynomial (Fin n) Ω} {t t' : ℝ≥0} (h : MvCoeffsBounded w p t) (ht : t ≤ t') : MvCoeffsBounded w p t' := fun β => (h β).trans ht
 theorem MvCoeffsBounded.zero (t : ℝ≥0) : MvCoeffsBounded w (0 : MvPolynomial (Fin n) Ω) t := fun β => by simp
 theorem MvCoeffsBounded.add {p q : MvPolynomial (Fin n) Ω} {t : ℝ≥0} (hp : MvCoeffsBounded w p t) (hq : MvCoeffsBounded w q t) : MvCoeffsBounded w (p + q) t := fun β => by
-  rw [MvPolynomial.coeff_add]; exact (w.map_add _ _).trans (max_le (hp β) (hq β))
+  rw [MvPolynomial.coeff_add_apply]; exact (w.map_add _ _).trans (max_le (hp β) (hq β))
 theorem MvCoeffsBounded.sum {α : Type*} (s : Finset α) {f : α → MvPolynomial (Fin n) Ω} {t : ℝ≥0} (h : ∀ a ∈ s, MvCoeffsBounded w (f a) t) :
     MvCoeffsBounded w (∑ a ∈ s, f a) t := fun β => by
   rw [MvPolynomial.coeff_sum]; exact w.map_sum_le fun a ha => h a ha β

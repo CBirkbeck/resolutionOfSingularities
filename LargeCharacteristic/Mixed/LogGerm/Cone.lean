@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Graded
 import LargeCharacteristic.Foundations.Cohen
 import LargeCharacteristic.Foundations.Dimension
@@ -1601,7 +1603,7 @@ theorem logConeNc_minimalPrimes_comap (hS : IsLogConeData (e := e) p₀ N₀ x Y
     rw [hfilt, Finset.card_filter_add_card_filter_not, Finset.card_univ, Fintype.card_fin]
   have hdimR : ringKrullDim (MvPolynomial (LogConeVar a nE) (logConeBase x Y e N nY nE)) =
       ((a + f + s : ℕ) : WithBot ℕ∞) := by
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, hdimA, hcard]
+    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, hdimA, ENat.card_eq_coe_natCard, hcard]
     norm_cast
     omega
   have hlt := LargeCharacteristic.ringKrullDim_quotient_lt (Q.comap (logConeMap x Y e N nY nE)) hq
@@ -1631,7 +1633,7 @@ theorem logConeNc_map_injective (hS : IsLogConeData (e := e) p₀ N₀ x Y u N n
   obtain ⟨Q, hQ, -⟩ := Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal (logGr x Y e N nY nE)))
     (J := M) bot_le
   have hQ0 := logConeNc_minimalPrimes_comap hS Q hQ
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro z hz
   have hzQ : z ∈ Q.comap (logConeMap x Y e N nY nE) := by
     rw [Ideal.mem_comap, hz]
@@ -2450,7 +2452,7 @@ private theorem logConeNc2_sigma_coeff (t : Dˣ)
       rfl
     · rw [mul_zero]
   | add p q hp hq =>
-    rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, mul_add]
+    rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq, mul_add]
 
 private theorem logConeNc2_exists_unit (hS : IsLogConeData (e := e) p₀ N₀ x Y u N nY nE)
     [IsDomain (logConeBase x Y e N nY nE)] {n : ℕ} (hn : 0 < n) :
@@ -3612,7 +3614,7 @@ private theorem logConeNsat_height_lower (hS : IsLogConeData (e := e) p₀ N₀ 
   have hinj : Function.Injective
       (algebraMap (MvPolynomial (LogConeVar a nE) (logConeBase x Y e N nY nE))
         (logGr x Y e N nY nE ⧸ P)) := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro r hr
     have hr' : r ∈ P.comap (logConeMap x Y e N nY nE) := by
       rw [Ideal.mem_comap, ← Ideal.Quotient.eq_zero_iff_mem]

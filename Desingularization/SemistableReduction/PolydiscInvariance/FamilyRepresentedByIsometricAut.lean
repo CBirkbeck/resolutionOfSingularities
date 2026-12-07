@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.PolydiscInvariance.IsometricAutomorphismEvaluation
 open MvPowerSeries
@@ -60,7 +61,7 @@ theorem familyRepresentedByIsometricAut_of_isometricEvaluationExists (hEv : Isom
     refine (injective_iff_map_eq_zero _).2 fun Q hQ => MvPolynomial.ext _ _ fun d => ?_
     have := toFun_coeff_le_norm_eval₂ hP hL hg Q d
     rw [← evalAt_apply, hQ, norm_zero] at this
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     exact (toFun_eq_zero_iff hP).1 (le_antisymm this (η.nonneg _))
   obtain ⟨g, hgiso, hgev⟩ := exists_isometric_algEquiv_evalAt_eq hfin hBig κ hinj hκ
   refine ⟨g, hgiso, fun i => ?_, fun f => expand_mem_boundedAlgebraicSeriesAlgebra hR hF f, fun ι hι f h => ?_⟩

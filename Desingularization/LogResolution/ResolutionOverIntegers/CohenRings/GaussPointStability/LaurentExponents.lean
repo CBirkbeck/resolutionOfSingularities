@@ -78,7 +78,7 @@ theorem homogeneousEqSumLaurentMonomials_of_integrallyClosed (hMonomialChartInte
     | mem x hx => exact hG0 x hx
     | zero => intro i _; rfl
     | add x y _ _ hx hy => exact supportedOnLogCoordinates_add hx hy
-  have hFG : M0.FG := ⟨G0, rfl⟩
+  have hFG : M0.FG := (AddSubmonoid.fg_iff _).2 ⟨↑G0, rfl, G0.finite_toSet⟩
   have hunit : ∀ i ∈ c.C.xs, ((Pi.single i 1 : Fin c.n → ℤ), (0 : Fin l → ℤ)) ∈ M0 := fun i hi =>
     AddSubmonoid.subset_closure (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hi))
   set AE := Algebra.adjoin k (((mapToExtensionField (K' := K') c.A : Subalgebra k K') : Set K') ∪ (E : Set K')) with hAE

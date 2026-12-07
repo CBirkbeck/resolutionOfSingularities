@@ -102,14 +102,14 @@ local notation "𝓡" => MvPowerSeries σ K
 local notation "𝓓" => Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)
 local notation "𝔪" => IsLocalRing.maximalIdeal (MvPowerSeries σ K)
 
-theorem derivation_eq_sum_apply_X_smul_pderiv [DecidableEq σ] (D : 𝓓) : D = ∑ j, D (X j) • pderiv K j := by
-  have := derivation_eq_zero_of_X (D - ∑ j, D (X j) • pderiv K j)
+theorem derivation_eq_sum_apply_X_smul_pderiv [DecidableEq σ] (D : 𝓓) : D = ∑ j, D (X j) • MvPowerSeries.pderiv (R := K) j := by
+  have := derivation_eq_zero_of_X (D - ∑ j, D (X j) • MvPowerSeries.pderiv (R := K) j)
     (fun i => by rw [Derivation.sub_apply, sum_smul_pderiv_X, sub_self])
   exact sub_eq_zero.mp this
 
 instance instModuleFiniteMvPowerSeriesDerivation : Module.Finite 𝓡 𝓓 := by
   classical
-  refine ⟨⟨Finset.univ.image (fun j => (pderiv K j : 𝓓)), ?_⟩⟩
+  refine ⟨⟨Finset.univ.image (fun j => (MvPowerSeries.pderiv (R := K) j : 𝓓)), ?_⟩⟩
   rw [eq_top_iff]
   intro D _
   rw [Foliation.CodimOne.ClosedForms.derivation_eq_sum_apply_X_smul_pderiv D]

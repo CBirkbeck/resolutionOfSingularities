@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Cone
 import LargeCharacteristic.Mixed.LogGerm.Basic
 import LargeCharacteristic.Mixed.LogGerm.StratumInv
@@ -1169,7 +1171,7 @@ theorem coneStratum_vertex_initial_dvd {O : Type u} [CommRing O] [IsLocalRing O]
       rw [genericInitialProof_initialSystem_coeff, Polynomial.coeff_map, Polynomial.coeff_map]
       have hPm : (∑ k ∈ Finset.range (F₀.deg + 1), Polynomial.monomial k (r k)).coeff m = r m := by
         rw [Polynomial.finsetSum_coeff]
-        simp only [Polynomial.coeff_monomial]
+        simp only [Polynomial.coeff_monomial_apply]
         rw [Finset.sum_eq_single m (fun k _ hk => if_neg hk) (fun hm => by
           rw [Finset.mem_range, not_lt] at hm
           rw [if_pos rfl, hr0 m (by omega)]), if_pos rfl]
@@ -1389,14 +1391,14 @@ theorem coneStratumL7_vertexRToE_C
 theorem coneStratumL7_mem_span_T (hN : 0 < N) (hn : ∀ j, 0 < n j) {z : O}
     (hz : z ∈ Ideal.span (Set.range x ∪ Set.range Y)) :
     algebraMap (Completion O) (vertexAlgebraE x Y N n) (algebraMap O (Completion O) z) ∈
-      Ideal.span {vertexT (fun i => algebraMap O (Completion O) (x i))
-        (fun j => algebraMap O (Completion O) (Y j)) N n} := by
+      Ideal.span {(vertexT (fun i => algebraMap O (Completion O) (x i))
+        (fun j => algebraMap O (Completion O) (Y j)) N n)} := by
   set ψ : O →+* vertexAlgebraE x Y N n :=
     (algebraMap (Completion O) (vertexAlgebraE x Y N n)).comp (algebraMap O (Completion O))
   show ψ z ∈ _
-  have h : (Ideal.span (Set.range x ∪ Set.range Y)).map ψ ≤ Ideal.span {vertexT
+  have h : (Ideal.span (Set.range x ∪ Set.range Y)).map ψ ≤ Ideal.span {(vertexT
       (fun i => algebraMap O (Completion O) (x i)) (fun j => algebraMap O (Completion O) (Y j))
-      N n} := by
+      N n)} := by
     rw [Ideal.map_span, Ideal.span_le]
     rintro _ ⟨w, (⟨i, rfl⟩ | ⟨j, rfl⟩), rfl⟩
     · have hx : ψ (x i) = vertexT _ _ N n ^ N * vertexX _ _ N n i := by
@@ -1521,8 +1523,8 @@ def coneStratumL7Omega {f' : ℕ}
       (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))) :
     MvPolynomial (LogConeVar a nE) (logConeBase x Y e N nY nE) →+*
       weightedReesRing (ResidueField (Completion (logStratum D (coneStratumFamily e nE)))) (Fin f') nY ⧸
-        Ideal.span {weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
-          (Fin f') nY} :=
+        Ideal.span {(weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
+          (Fin f') nY)} :=
   MvPolynomial.eval₂Hom ((Ideal.Quotient.mk _).comp ((algebraMap _ _).comp c))
     (Sum.elim (fun j => Ideal.Quotient.mk _ (weightedReesY _ (Fin f') nY j)) 0)
 
@@ -1574,15 +1576,15 @@ theorem coneStratumL7_Tmap {f' : ℕ}
       (logStratumMk D (coneStratumFamily e nE) (Y j))) :
     letI := (vertexRToE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
       (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY φh hYh).toAlgebra
-    (Ideal.span {weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
-        (Fin f') nY}).map
+    (Ideal.span {(weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
+        (Fin f') nY)}).map
       (algebraMap (weightedReesRing (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
           (Fin f') nY) (vertexAlgebraE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
             (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY)) =
-      Ideal.span {vertexT (fun i => algebraMap _
+      Ideal.span {(vertexT (fun i => algebraMap _
         (Completion (logStratum D (coneStratumFamily e nE))) (logStratumMk D (coneStratumFamily e nE) (x i)))
         (fun j => algebraMap _ (Completion (logStratum D (coneStratumFamily e nE)))
-          (logStratumMk D (coneStratumFamily e nE) (Y j))) N nY} := by
+          (logStratumMk D (coneStratumFamily e nE) (Y j))) N nY)} := by
   letI := (vertexRToE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
     (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY φh hYh).toAlgebra
   rw [Ideal.map_span, Set.image_singleton]
@@ -1624,8 +1626,8 @@ theorem coneStratumL7_nilpotent {p₀ N₀ : ℕ} {u : Fin f → D}
   classical
   have hTmap := coneStratumL7_Tmap (x := x) (N := N) (nY := nY) φh hYh
   have hle : Ideal.span {logVertexT x Y e N nY nE} ≤
-      ((Ideal.span {weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
-        (Fin f') nY}).map
+      ((Ideal.span {(weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
+        (Fin f') nY)}).map
       (algebraMap (weightedReesRing (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
           (Fin f') nY) (vertexAlgebraE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
             (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY))).comap
@@ -1640,8 +1642,8 @@ theorem coneStratumL7_nilpotent {p₀ N₀ : ℕ} {u : Fin f → D}
         (vertexAlgebraE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
           (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY)
         (algebraMap _ (Completion (logStratum D (coneStratumFamily e nE))) z) ∈
-      (Ideal.span {weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
-        (Fin f') nY}).map
+      (Ideal.span {(weightedReesT (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
+        (Fin f') nY)}).map
       (algebraMap (weightedReesRing (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
           (Fin f') nY) (vertexAlgebraE (fun i => logStratumMk D (coneStratumFamily e nE) (x i))
             (fun j => logStratumMk D (coneStratumFamily e nE) (Y j)) N nY)) := by
@@ -1650,8 +1652,8 @@ theorem coneStratumL7_nilpotent {p₀ N₀ : ℕ} {u : Fin f → D}
     exact coneStratumL7_mem_span_T hS.N_pos hS.nY_pos hz
   have hcompat : Ψb.comp (logConeMap x Y e N nY nE) =
       (algebraMap (weightedReesRing (ResidueField (Completion (logStratum D (coneStratumFamily e nE))))
-        (Fin f') nY ⧸ Ideal.span {weightedReesT (ResidueField (Completion
-          (logStratum D (coneStratumFamily e nE)))) (Fin f') nY}) _).comp (coneStratumL7Omega c) := by
+        (Fin f') nY ⧸ Ideal.span {(weightedReesT (ResidueField (Completion
+          (logStratum D (coneStratumFamily e nE)))) (Fin f') nY)}) _).comp (coneStratumL7Omega c) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun v => ?_)
     · obtain ⟨d, rfl⟩ := Ideal.Quotient.mk_surjective r
       obtain ⟨z, hz, hzd⟩ := hc d
@@ -2634,7 +2636,7 @@ theorem coneStratumRoots_initial_root (hS : IsLogConeData (e := e) p₀ N₀ x Y
   have hcomp : τ (Ideal.Quotient.mk _ z) =
       (((F₀.initialSystem w).f i).map ι).eval (τ (logConeX x Y e N nY nE i)) := by
     rw [hzdef, RingHom.map_add (Ideal.Quotient.mk _), RingHom.map_add τ, map_pow, map_pow,
-      map_sum, map_sum]
+      RingHom.map_finsetSum, RingHom.map_finsetSum]
     simp only [MonicSystem.initialSystem, Polynomial.map_add, Polynomial.map_pow, Polynomial.map_X,
       Polynomial.map_sum, Polynomial.map_mul, Polynomial.map_C, Polynomial.eval_add,
       Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_finsetSum, Polynomial.eval_mul,

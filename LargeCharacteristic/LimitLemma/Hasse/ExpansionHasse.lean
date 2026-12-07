@@ -25,7 +25,7 @@ private theorem degree_add_of_mem {μ : Fin n →₀ ℕ} {x : (Fin n →₀ ℕ
 theorem algebraMap_mem_maximalIdeal [IsLocalRing (Oint S)] {a : PowerSeries S.k}
     (ha : PowerSeries.constantCoeff a = 0) :
     algebraMap (PowerSeries S.k) (Oint S) a ∈ IsLocalRing.maximalIdeal (Oint S) := by
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := PowerSeries S.k)
+  have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := PowerSeries S.k)
     (IsLocalRing.maximalIdeal (Oint S))
   have heq := IsLocalRing.eq_maximalIdeal hmax
   have hmem : a ∈ IsLocalRing.maximalIdeal (PowerSeries S.k) := by

@@ -28,7 +28,7 @@ theorem mvPowerSeries_sub_C_constantCoeff_mem_maximalIdeal (f : MvPowerSeries σ
   rw [mvPowerSeries_mem_maximalIdeal_iff]; simp
 
 theorem constantCoeff_pderiv_of_mem_sq (s : σ) {g : MvPowerSeries σ K} (hg : g ∈ maximalIdeal (MvPowerSeries σ K) ^ 2) :
-    constantCoeff (pderiv K s g) = 0 := by
+    constantCoeff (MvPowerSeries.pderiv (R := K) s g) = 0 := by
   rw [pow_two] at hg
   refine Submodule.mul_induction_on hg ?_ ?_
   · intro a ha b hb
@@ -38,7 +38,7 @@ theorem constantCoeff_pderiv_of_mem_sq (s : σ) {g : MvPowerSeries σ K} (hg : g
     rw [map_add, map_add, hx, hy, add_zero]
 
 theorem constantCoeff_pderiv_sum_mul_X (s : σ) (b : σ → MvPowerSeries σ K) :
-    constantCoeff (pderiv K s (∑ i, b i * X i)) = constantCoeff (b s) := by
+    constantCoeff (MvPowerSeries.pderiv (R := K) s (∑ i, b i * X i)) = constantCoeff (b s) := by
   rw [map_sum, map_sum]
   rw [Finset.sum_eq_single s]
   · rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, pderiv_X_self]
@@ -51,7 +51,7 @@ theorem constantCoeff_pderiv_sum_mul_X (s : σ) (b : σ → MvPowerSeries σ K) 
 variable [CharZero K]
 
 theorem sub_linearTerm_mem_sq (f : MvPowerSeries σ K) (h0 : f ∈ maximalIdeal (MvPowerSeries σ K)) :
-    f - ∑ j, C (constantCoeff (pderiv K j f)) * X j ∈ maximalIdeal (MvPowerSeries σ K) ^ 2 := by
+    f - ∑ j, C (constantCoeff (MvPowerSeries.pderiv (R := K) j f)) * X j ∈ maximalIdeal (MvPowerSeries σ K) ^ 2 := by
   rw [pow_two]
   exact LogFrobenius.sub_sum_linearCoeff_mem_sq f ((mvPowerSeries_mem_maximalIdeal_iff f).1 h0)
 
@@ -91,9 +91,9 @@ theorem isotropy_conormal_of_vanishing_at_origin : PowerSeriesSingularCotangentB
   · intro c e
     refine ⟨fun i => ⟨mvPowerSeries_X_mem_maximalIdeal _, fun Y hY => hM Y hY _⟩, ?_, ?_⟩
     · intro g hg
-      refine ⟨fun i => C (constantCoeff (pderiv K (e i) g)), ?_⟩
+      refine ⟨fun i => C (constantCoeff (MvPowerSeries.pderiv (R := K) (e i) g)), ?_⟩
       have := sub_linearTerm_mem_sq g hg.1
-      rwa [← Equiv.sum_comp e (fun j => C (constantCoeff (pderiv K j g)) * X j)] at this
+      rwa [← Equiv.sum_comp e (fun j => C (constantCoeff (MvPowerSeries.pderiv (R := K) j g)) * X j)] at this
     · intro β hβ i
       have h := constantCoeff_pderiv_of_mem_sq (e i) hβ
       have hs : ∑ l, β l * (X (e l) : MvPowerSeries σ K) = ∑ j, β (e.symm j) * X j := by

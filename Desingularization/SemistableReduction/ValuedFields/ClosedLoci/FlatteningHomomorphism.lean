@@ -135,7 +135,7 @@ lemma coeff_flatten (f : seriesRing hj R) (K : Fin n →₀ ℕ) :
 lemma sndReduction_mul (f g : seriesRing hj R) (I : valuationVector n j →₀ ℕ) :
     valuationRing hj (f * g) I = ∑ x ∈ Finset.HasAntidiagonal.antidiagonal I, valuationRing hj f x.1 * valuationRing hj g x.2 := by
   apply Subtype.ext
-  rw [AddSubmonoidClass.coe_finset_sum]
+  rw [AddSubmonoidClass.coe_finsetSum]
   simp only [valuationRing, Subring.coe_mul]
   rw [sndCoeff_mul]
 

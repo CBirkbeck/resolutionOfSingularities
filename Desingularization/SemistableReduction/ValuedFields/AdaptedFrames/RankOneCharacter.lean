@@ -31,7 +31,7 @@ lemma free_residue {δ : U.AA ≃+* U.AA} (hiso : algebraEquiv U δ) (hf : freeO
     rw [← map_one (reduction U), residue_eq_iff]
     have e2 : ((1 : residueSeriesRing U) : P) - ((∑ i, a' i * (seriesAction U δ hiso (b' i) - b' i) : residueSeriesRing U) : P) =
         -(∑ i, (a i : P) * ((δ (b i) : P) - b i) - 1) := by
-      simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
+      simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, AddSubgroupClass.coe_sub,
         OneMemClass.coe_one, coe_subringAction, a', b']
       ring
     rw [e2, norm_neg]; exact hlt

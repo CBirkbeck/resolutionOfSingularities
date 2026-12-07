@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.ReductionAction
 open scoped Cardinal
 
@@ -121,7 +122,7 @@ lemma isAlgebraic_of_bounded_independent {n : ℕ} (ξ : Fin n → R) (hξ : Alg
   refine ⟨∑ i : Fin (D + 1), Polynomial.monomial (i : ℕ) (cc i), ?_, ?_⟩
   · intro h0
     have := congrArg (fun q => Polynomial.coeff q (i0 : ℕ)) h0
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at this
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single i0 (fun j _ hj => by rw [if_neg (fun h => hj (Fin.ext h))])
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
     have h2 : MvPolynomial.aeval ξ (c i0) = 0 := congrArg Subtype.val this

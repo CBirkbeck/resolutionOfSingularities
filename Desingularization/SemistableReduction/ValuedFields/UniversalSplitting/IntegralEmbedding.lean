@@ -84,11 +84,11 @@ lemma evalVar_mul {g g' : series j Y.P₀} (hg : IsBounded g) (hg' : IsBounded g
   congr 1; exact Subtype.ext (embed_mul hj g g')
 
 lemma evalVar_add {g g' : series j Y.P₀} (hg : IsBounded g) (hg' : IsBounded g') : unitCoordinate Y (g + g') = unitCoordinate Y g + unitCoordinate Y g' := by
-  rw [evalVar_eq Y hg, evalVar_eq Y hg', evalVar_eq Y (hasBoundedCoeffs_add hg hg'), ← map_add]
+  rw [evalVar_eq Y hg, evalVar_eq Y hg', evalVar_eq Y (hasBoundedCoeffs_add hg hg'), ← RingHom.map_add]
   congr 1; exact Subtype.ext (embed_add hj g g')
 
 lemma evalVar_sub {g g' : series j Y.P₀} (hg : IsBounded g) (hg' : IsBounded g') : unitCoordinate Y (g - g') = unitCoordinate Y g - unitCoordinate Y g' := by
-  rw [evalVar_eq Y hg, evalVar_eq Y hg', evalVar_eq Y (hasBoundedCoeffs_sub hg hg'), ← map_sub]
+  rw [evalVar_eq Y hg, evalVar_eq Y hg', evalVar_eq Y (hasBoundedCoeffs_sub hg hg'), ← RingHom.map_sub]
   congr 1; exact Subtype.ext (embed_sub hj g g')
 
 lemma evalVar_pow {g : series j Y.P₀} (hg : IsBounded g) (e : ℕ) : unitCoordinate Y (g ^ e) = unitCoordinate Y g ^ e := by

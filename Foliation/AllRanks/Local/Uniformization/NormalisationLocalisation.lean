@@ -167,7 +167,7 @@ theorem mem_maximal_of_mem_prime (A : Subalgebra k E) (hAK : ∀ z ∈ A, z ∈ 
   letI := (Subalgebra.inclusion (locAt_le_onor K A hAK q n m)).toRingHom.toAlgebra
   haveI := onor_isIntegral K (localizationAt A q) n m (locAt_le_onor K A hAK q n m)
   haveI := Slicing.isLocalRing_localizationAt A q hq
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := localizationAt A q) M
+  have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := localizationAt A q) M
   have he := IsLocalRing.eq_maximalIdeal hmax
   have ha' : (⟨a, Slicing.le_localizationAt A q hq a.2⟩ : localizationAt A q) ∈ maximalIdeal (localizationAt A q) :=
     (Slicing.mem_maximalIdeal_localizationAt_iff hq _).2 ⟨a, 1, ha, fun h => hq.ne_top ((Ideal.eq_top_iff_one q).2 h), by simp⟩
@@ -214,7 +214,7 @@ theorem exists_maximal_onor_locAt_of_prime (A : Subalgebra k E) (hAK : ∀ z ∈
   · letI := (Subalgebra.inclusion (locAt_le_onor K A hAK p n m)).toRingHom.toAlgebra
     haveI := onor_isIntegral K (localizationAt A p) n m (locAt_le_onor K A hAK p n m)
     haveI := Slicing.isLocalRing_localizationAt A p hp
-    refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := localizationAt A p) M₀ ?_
+    refine Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := localizationAt A p) M₀ ?_
     have hle : maximalIdeal (localizationAt A p) ≤ M₀.comap (algebraMap (localizationAt A p) (kummerNormalization K (localizationAt A p) n m)) := by
       intro x hx
       obtain ⟨a, b, ha, hb, hx⟩ := (Slicing.mem_maximalIdeal_localizationAt_iff hp x).1 hx
@@ -224,6 +224,7 @@ theorem exists_maximal_onor_locAt_of_prime (A : Subalgebra k E) (hAK : ∀ z ∈
         fun h => hb ((hPp b).1 h), hx⟩
     have hne : M₀.comap (algebraMap (localizationAt A p) (kummerNormalization K (localizationAt A p) n m)) ≠ ⊤ :=
       (Ideal.comap_isPrime _ M₀).ne_top
+    change (Ideal.comap (algebraMap (localizationAt A p) (kummerNormalization K (localizationAt A p) n m)) M₀).IsMaximal
     rw [← (maximalIdeal.isMaximal (localizationAt A p)).eq_of_le hne hle]
     exact maximalIdeal.isMaximal _
   · rw [locAt_onor_locAt_eq K A hAK p hp n m M₀, hcomap]

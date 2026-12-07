@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.IntegralClosureFiniteness
 import Desingularization.SemistableReduction.ResidueCharP.IntegralClosureFiniteness.Dehomogenization.Dehomogenization
@@ -106,7 +107,7 @@ theorem homogeneousComapDehomogenize_le_span_of_residue_span [Finite τ] [Fintyp
     rw [Pi.smul_apply, smul_eq_mul, map_mul, congrFun (hgred y hy) i]
   obtain ⟨a, ham, f', hf'⟩ := exists_mem_maximalIdeal_eq_smul_of_coeff_mem_maximalIdeal (h - ∑ y ∈ t, r y • g y) (fun i m => by
     have h6 := congrArg (coeff m) (hred i)
-    rw [coeff_map, coeff_zero] at h6
+    rw [coeff_map, MvPolynomial.coeff_zero_apply] at h6
     exact (IsLocalRing.residue_eq_zero_iff _).1 h6)
   have hmem : h - ∑ y ∈ t, r y • g y ∈ maximalIdeal O • homogeneousComapDehomogenize M d := by
     by_cases ha : a = 0

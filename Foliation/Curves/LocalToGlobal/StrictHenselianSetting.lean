@@ -115,7 +115,7 @@ def positiveValuationSet : Set E := {h | ‖S.residueEval h‖ < 1}
 
 def residueEvalKernel : Set E := {h | S.residueEval h = 0}
 
-def valuationRingLift : Set E := S.liftSet (normLeOneIn (algClosureInCompletion S.residueField))
+noncomputable def valuationRingLift : Set E := S.liftSet (normLeOneIn (algClosureInCompletion S.residueField))
 noncomputable def valuationRingLiftAlgebra : Subalgebra k E := Algebra.adjoin k S.valuationRingLift
 
 noncomputable def valuationRingPreimage : Subalgebra k E := Algebra.adjoin k {h | h ∈ S.strictHenselization ∧ ‖S.residueEval h‖ ≤ 1}
@@ -135,17 +135,17 @@ def scaledParamIdeal (H : Subalgebra k E) (M : Fin S.dim → ℝ) : Ideal H :=
 
 def positiveValuationIdeal (H : Subalgebra k E) : Ideal H := Ideal.span {a | (a : E) ∈ S.positiveValuationSet}
 
-def chartRing (c : TowerChart S.frame S.extendedTower) : Set E := S.liftSet (c.stageRing S.extendedTower.numBlocks)
+noncomputable def chartRing (c : TowerChart S.frame S.extendedTower) : Set E := S.liftSet (c.stageRing S.extendedTower.numBlocks)
 
 noncomputable def chartMonomialCoord (c : TowerChart S.frame S.extendedTower) (i : Fin S.frame.valueRank) : E := S.liftedMonomial (c.exponent i)
 
 noncomputable def chartScaledHenselization (c : TowerChart S.frame S.extendedTower) (M : Fin S.dim → ℝ) : Subalgebra k E :=
   henselizationIn S.strictHenselization S.positiveValuationSet (S.chartRing c ∪ Set.range (S.scaledParam M))
 
-def chartBoundary (c : TowerChart S.frame S.extendedTower) (M : Fin S.dim → ℝ) : Set E :=
+noncomputable def chartBoundary (c : TowerChart S.frame S.extendedTower) (M : Fin S.dim → ℝ) : Set E :=
   Set.range (S.chartMonomialCoord c) ∪ {v | ∃ i : Fin S.dim, (i : ℕ) < S.numRoots ∧ v = S.scaledParam M i}
 
-def chartLogDerivations (c : TowerChart S.frame S.extendedTower) (M : Fin S.dim → ℝ) : Set (Derivation k E E) :=
+noncomputable def chartLogDerivations (c : TowerChart S.frame S.extendedTower) (M : Fin S.dim → ℝ) : Set (Derivation k E E) :=
   logDerivations (S.chartScaledHenselization c M) (S.chartBoundary c M)
 
 def maxIdealSqSet (H : Subalgebra k E) : Set E := {z | ∃ a : H, (a : E) = z ∧ a ∈ S.positiveValuationIdeal H ^ 2}
@@ -379,7 +379,7 @@ variable {S : StrictHenselianSetting k Ω E} (Ch : ExpansionChoices S)
 
 noncomputable def boundaryUnit : E := Ch.boundaryEquation / ∏ i, S.regularParams i ^ Ch.boundaryExponent i
 
-def residueNormalizedElements : Set E :=
+noncomputable def residueNormalizedElements : Set E :=
   {Ch.boundaryUnit} ∪ {b | ∃ j, b = Ch.idealGenerators j ∧ S.residueEval (Ch.idealGenerators j) ≠ 0} ∪ Set.range Ch.paramIntegralityFactor ∪ (Ch.coordNumDen : Set E)
 
 noncomputable def unscaledList : Set E := (Ch.affineGenerators : Set E) ∪ (fun s => s / S.residueEvalInv (S.residueEval s)) '' Ch.residueNormalizedElements

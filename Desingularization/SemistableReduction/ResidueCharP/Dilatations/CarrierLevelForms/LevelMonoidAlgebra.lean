@@ -83,8 +83,14 @@ theorem mem_levelMonoidAlgebra_of_isIntegral (L : DiscreteSubfieldOver g B) (t :
     x ∈ levelMonoidAlgebra L c d t := by
   rw [mem_levelMonoidAlgebra_iff]
   refine mem_polytopeSubalgebra_of_isIntegral t _ ?_
-  exact hx.map_of_comp_eq (((baseChangeMap L _).comp (algebraMap (levelMonoidAlgebra L c d t) _)).codRestrict (polytopeSubalgebra (vk := g.vE) c d t) fun z => z.2)
-    (baseChangeMap L _) (RingHom.ext fun _ => rfl)
+  let G := (⊤ : AddSubmonoid (Fin r → ℤ)) × ((Fin c ⊕ Fin d) →₀ ℕ)
+  let ψ := baseChangeMap L G
+  let R := levelMonoidAlgebra L c d t
+  let S := polytopeSubalgebra (vk := g.vE) c d t
+  let φ : R →+* S := (ψ.comp R.val.toRingHom).codRestrict S fun z => z.2
+  have hφ : (algebraMap S (AddMonoidAlgebra g.Eb G)).comp φ =
+      ψ.comp (algebraMap R (AddMonoidAlgebra L.E G)) := RingHom.ext fun _ => rfl
+  exact hx.map_of_comp_eq φ ψ hφ
 end
 
 section

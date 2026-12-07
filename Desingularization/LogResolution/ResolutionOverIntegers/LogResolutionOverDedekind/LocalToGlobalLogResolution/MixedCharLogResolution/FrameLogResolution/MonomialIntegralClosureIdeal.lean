@@ -14,7 +14,7 @@ theorem isMonomialAt_integralClosureIdeal (hB : ChartAxioms k) (hI : IntegralClo
   replace hJm : J R = spanIn R (J R ∩ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) R) := hJm
   show idealIntegralClosure R (J R) = spanIn R (idealIntegralClosure R (J R) ∩ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) R)
   have hJR : J R ⊆ R := by
-    intro x hx; rw [hJm] at hx; exact IntegralClosureExponents.spanIn_subset_of_subset (fun y hy => hy.2.1) hx
+    intro x hx; rw [hJm] at hx; exact IntegralClosureExponents.spanIn_subset_of_subset (by intro y hy; exact hy.2.1) hx
   have hJi : J R ⊆ idealIntegralClosure R (J R) := fun x hx => hI.span.2.2.1 (Submodule.subset_span hx)
   have hπR : π R ⊆ R := fun x hx => (hcos hx).1
   have hbR : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R ⊆ R := boundaryIdealWithDivisors_subset hπR

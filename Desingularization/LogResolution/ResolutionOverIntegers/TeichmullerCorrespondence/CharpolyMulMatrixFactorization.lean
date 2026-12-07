@@ -48,7 +48,7 @@ theorem map_eval_eq_eval_map {B K : Type*} [CommRing B] [CommRing K] {n : ℕ} (
 theorem exists_X_pow_sub_C_eq_prod {B : Type u} [CommRing B] [IsDomain B]
     (hB : ∀ f : B[X], f.Monic → 0 < f.natDegree → ∃ x, f.eval x = 0) (q : ℕ) [NeZero q] (b : B) :
     ∃ l : Fin q → B, (Polynomial.X ^ q - Polynomial.C b : B[X]) = ∏ k, (Polynomial.X - Polynomial.C (l k)) :=
-  exists_eq_prod_X_sub_C_of_monic hB q _ (monic_X_pow_sub_C b (NeZero.ne q)) (natDegree_X_pow_sub_C)
+  exists_eq_prod_X_sub_C_of_monic hB q _ (monic_X_pow_sub_C b (NeZero.ne q)) (natDegree_X_pow_sub_C _)
 
 theorem exists_charpoly_mulMatrix_eq_prod_X_sub_eval {B : Type u} [CommRing B] [IsDomain B]
     (hB : ∀ f : B[X], f.Monic → 0 < f.natDegree → ∃ x, f.eval x = 0) {n q : ℕ} [NeZero q]

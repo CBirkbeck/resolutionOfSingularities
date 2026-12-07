@@ -115,7 +115,7 @@ theorem isCoeffwiseExtension_compositeStraightening {Y1' : Derivation K (MvPower
   · rw [straighteningInclusion_compositeStraightening, h1.2, h2.2, straighteningInclusion_compositeStraightening, transportDerivation_apply, AlgEquiv.symm_symm, AlgEquiv.apply_symm_apply]
 
 theorem isCoeffwiseExtension_restrictDerivation_of_compositeStraightening (D1 : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K))
-    (hD1 : ∀ f, Ψ1 (D1 f) = pderiv K (Sum.inr 0) (Ψ1 f))
+    (hD1 : ∀ f, Ψ1 (D1 f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ1 f))
     {Y1' : Derivation K (MvPowerSeries (B ⊕ Fin c2) K) (MvPowerSeries (B ⊕ Fin c2) K)}
     {Y : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)} (h : IsCoeffwiseExtension (compositeStraightening Ψ1 Ψ2) Y1' Y) :
     IsCoeffwiseExtension Ψ1 (restrictDerivation Ψ1 Y) Y ∧

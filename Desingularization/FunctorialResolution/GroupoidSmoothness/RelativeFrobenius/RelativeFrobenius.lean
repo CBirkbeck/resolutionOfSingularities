@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open TensorProduct MvPolynomial
 
@@ -286,9 +287,9 @@ theorem polynomial_frobenius_expansion_unique (g : (Fin N → Fin (p ^ e)) → M
   classical
   funext α
   ext v
-  simp only [Pi.zero_apply, coeff_zero]
+  simp only [Pi.zero_apply, MvPolynomial.coeff_zero_apply]
   have h' := congrArg (coeff ((p ^ e) • v + exponentVector N α)) h
-  simp only [coeff_sum, coeff_zero, prod_X_pow_eq_monomial, coeff_mul_monomial', mul_one] at h'
+  simp only [coeff_sum, MvPolynomial.coeff_zero_apply, prod_X_pow_eq_monomial, coeff_mul_monomial', mul_one] at h'
   rw [Finset.sum_eq_single α] at h'
   · rw [if_pos le_add_self, add_tsub_cancel_right, coeff_pow_prime_pow_smul] at h'
     exact (pow_eq_zero_iff (pow_ne_zero e hp.out.ne_zero)).mp h'

@@ -26,7 +26,7 @@ lemma frameExponent_apply (K : Fin n →₀ ℕ) (m : Desingularization.Nonarchi
 lemma combineExponents_apply_castLE (J : Fin j →₀ ℕ) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (m : Fin j) :
     combineExponents hj J I (Fin.castLE hj m) = J m := by
   unfold combineExponents
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.castLE_injective hj),
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castLE_injective hj),
     Finsupp.mapDomain_of_notMem_range, add_zero]
   rintro ⟨l, hl⟩
   have h1 : ((Fin.castLE hj m : Fin n) : ℕ) = m := rfl
@@ -37,7 +37,7 @@ lemma combineExponents_apply_castLE (J : Fin j →₀ ℕ) (I : Desingularizatio
 lemma combineExponents_apply_frameIndex (J : Fin j →₀ ℕ) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) :
     combineExponents hj J I l.1 = I l := by
   unfold combineExponents
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply Subtype.val_injective,
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Subtype.val_injective,
     Finsupp.mapDomain_of_notMem_range, zero_add]
   rintro ⟨m, hm⟩
   have h1 : ((Fin.castLE hj m : Fin n) : ℕ) = m := rfl

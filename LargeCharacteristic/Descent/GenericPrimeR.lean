@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Descent.GenericData
 import LargeCharacteristic.PBasisAway
 
@@ -351,14 +352,14 @@ private theorem genericPrimeR_polyBasis_isPIndependent [CharP D.A p] {ι : Type*
       have := congrArg (fun t => Finsupp.comapDomain Sum.inl t Sum.inl_injective.injOn) h
       simpa using this
     set a' : (ι →₀ ℕ) →₀ D.A := (c.comapDomain (fun μ => μ.sumElim ν₀) hinj.injOn).mapRange
-      (MvPolynomial.coeff κ) (MvPolynomial.coeff_zero κ) with ha'
+      (MvPolynomial.coeff κ) (MvPolynomial.coeff_zero_apply κ) with ha'
     have ha'_apply : ∀ μ, a' μ = MvPolynomial.coeff κ (c (μ.sumElim ν₀)) := fun μ => by
       simp [ha', Finsupp.mapRange_apply, Finsupp.comapDomain_apply]
     have hres' : ∀ μ ∈ a'.support, PBasis.IsRestricted p μ := by
       intro μ hμ i
       have h1 : c (μ.sumElim ν₀) ≠ 0 := by
         intro h
-        rw [Finsupp.mem_support_iff, ha'_apply, h, MvPolynomial.coeff_zero] at hμ
+        rw [Finsupp.mem_support_iff, ha'_apply, h, MvPolynomial.coeff_zero_apply] at hμ
         exact hμ rfl
       have := hc _ (Finsupp.mem_support_iff.mpr h1) (Sum.inl i)
       simpa using this
@@ -396,7 +397,7 @@ private theorem genericPrimeR_polyBasis_isPIndependent [CharP D.A p] {ι : Type*
       · intro μ hμ hne
         have h1 : c (μ.sumElim ν₀) ≠ 0 := by
           intro h
-          rw [Finsupp.mem_support_iff, ha'_apply, h, MvPolynomial.coeff_zero] at hμ
+          rw [Finsupp.mem_support_iff, ha'_apply, h, MvPolynomial.coeff_zero_apply] at hμ
           exact hμ rfl
         have hmem : μ.sumElim ν₀ ∈ c.support := Finsupp.mem_support_iff.mpr h1
         have hR : Rr (μ.sumElim ν₀) = ν₀ := by simp [Rr]
@@ -409,7 +410,7 @@ private theorem genericPrimeR_polyBasis_isPIndependent [CharP D.A p] {ι : Type*
         split_ifs at hne ⊢ with hr
         · rw [ha'_apply, hback t hr]
         · exact absurd rfl hne
-    have ha0 : a' = 0 := hb a' hres' (by rw [hcomb, h0, MvPolynomial.coeff_zero])
+    have ha0 : a' = 0 := hb a' hres' (by rw [hcomb, h0, MvPolynomial.coeff_zero_apply])
     intro μ
     rw [← ha'_apply, ha0, Finsupp.coe_zero, Pi.zero_apply]
   refine Finsupp.ext fun t => ?_
@@ -417,7 +418,7 @@ private theorem genericPrimeR_polyBasis_isPIndependent [CharP D.A p] {ι : Type*
   · have hrt := hresR t (hc t ht)
     rw [Finsupp.coe_zero, Pi.zero_apply]
     ext κ
-    rw [← hLR t, key (Rr t) hrt κ (L t), MvPolynomial.coeff_zero]
+    rw [← hLR t, key (Rr t) hrt κ (L t), MvPolynomial.coeff_zero_apply]
   · simpa using ht
 
 theorem genericPrimeR_polyBasis_isPBasis [CharP D.A p] {ι : Type*} {b : ι → D.A} (hb : IsPBasis p b) :

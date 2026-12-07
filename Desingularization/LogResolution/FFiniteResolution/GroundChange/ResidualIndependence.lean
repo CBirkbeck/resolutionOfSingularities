@@ -62,7 +62,7 @@ private lemma norm_pow_sub_pow_lt_one {a a' : E} (ha : ‖a‖ ≤ 1) (ha' : ‖
 
 private lemma norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → E) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
-  rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) h
+  rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h
 
 private lemma norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (f g : ι → E) (hf : ∀ i ∈ s, ‖f i‖ ≤ 1)
     (hg : ∀ i ∈ s, ‖g i‖ ≤ 1) (h : ∀ i ∈ s, ‖f i - g i‖ < 1) :
@@ -226,7 +226,7 @@ private lemma isIntegral_adjoin_of_isAlgebraic (w' y : Fin m → E) (hw : Algebr
   have hJe : J.encard ≤ (Set.range w').encard := by
     rw [hJ.encard_eq_eRk, M.eRk_closure_eq]
     refine (M.eRk_le_encard _).trans ((?_ : (Set.range y).encard ≤ ENat.card (Fin m)).trans
-      hw.injective.encard_range)
+      hw.injective.encard_range.ge)
     rw [← Set.image_univ]
     exact (Set.encard_image_le _ _).trans (by rw [Set.encard_univ])
   have hJfin : J.Finite := Set.finite_of_encard_le_coe (k := m) (hJe.trans (by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.SplitVariables
 open scoped BigOperators
 open MvPowerSeries

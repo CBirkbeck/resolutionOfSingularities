@@ -39,7 +39,7 @@ theorem levelSuccessorGood_coeff_toPlus {M j : ℕ} (hM : 1 ≤ M) (hnu : D.nu =
   classical
   show (AddMonoidAlgebra.mapDomain D.degreeMap (x : Laurent R (r + 1))).coeff (D.degreeMap w) = _
   rw [AddMonoidAlgebra.coeff_mapDomain,
-    Finsupp.mapDomain_apply (D.levelSuccessorGood_degreeMap_bijective hnu).1]
+    Finsupp.mapDomain_apply_of_injective (D.levelSuccessorGood_degreeMap_bijective hnu).1]
 
 theorem levelSuccessorGood_isHomogeneous_toPlus_iff {M j : ℕ} (hM : 1 ≤ M) (hnu : D.nu = 1)
     (x : (D.next M j hM).algebra) (w : Fin (r + 1) → ℤ) :

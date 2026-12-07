@@ -11,7 +11,7 @@ section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 variable (β : Fin j → series j P)
 
-noncomputable def firstMatrix : Matrix (Fin j) (Fin j) (series j P) := Matrix.of fun m l => pderiv P l (β m)
+noncomputable def firstMatrix : Matrix (Fin j) (Fin j) (series j P) := Matrix.of fun m l => MvPowerSeries.pderiv (R := P) l (β m)
 
 lemma det_transitionMatrix : (firstMatrix β).det = jacobian β := by
   unfold jacobian firstMatrix
@@ -87,7 +87,7 @@ theorem taylor_unique (hJ : Desingularization.SemistableReduction.RegularModels.
       coeff_zero_eq_constantCoeff_apply, constantCoeff_X]
   · intro l
     rw [hT.1, hT'.1]
-  · have : (Matrix.of fun m l => constantCoeff (taylorMap hJ (pderiv P l (β m)))) = firstMatrix β := by
+  · have : (Matrix.of fun m l => constantCoeff (taylorMap hJ (MvPowerSeries.pderiv (R := P) l (β m)))) = firstMatrix β := by
       ext m l
       rw [Matrix.of_apply, hT'.1]
       rfl
@@ -99,7 +99,7 @@ noncomputable abbrev substitution (j : ℕ) (P : Type u) [NormedField P] [IsUltr
 
 lemma norm_mixedCoeff_le (J I : Fin j →₀ ℕ) : ‖(jacobianCoeff J I : P)‖ ≤ 1 := by
   rw [jacobianCoeff, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun s _ =>
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun s _ =>
     IsUltrametricDist.norm_natCast_le_one _ _
 
 lemma mem_coeffsIn_taylorCoeff {f : series j P} (hf : IsBounded f) : CoeffsMem (substitution j P) (taylorCoeff f) := fun I => by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.PthPowerSubring
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.InseparableMap
@@ -68,7 +69,7 @@ lemma of_field (M : Subring R) (g : R) (hgp : g ^ p ∈ M) (b : Fin p → R) (hb
     rwa [natDegree_map, (monic_X_sub_C x).natDegree_pow, natDegree_X_sub_C, mul_one] at this
   have hipos : 0 < i := hni ▸ minpoly.natDegree_pos hint
   obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
-  have hc := congrArg (fun q => coeff q k) heq
+  have hc := congrArg (fun q => AddMonoidAlgebra.coeff q k) heq
   simp only [coeff_map] at hc
   rw [sub_eq_add_neg, ← C_neg, coeff_X_add_C_pow, Nat.choose_succ_self_right,
     show k + 1 - k = 1 by omega, pow_one] at hc

@@ -216,6 +216,7 @@ theorem exists_points_basis_matrix_isUnit {n ρ : ℕ} (hP : P.IsAdmissible n ρ
   rw [hcol]
   exact hli.comp e e.injective
 
+set_option maxHeartbeats 900000 in
 theorem exists_degreeZero_frame_extendedFoliation {n ρ : ℕ} (hP : P.IsAdmissible n ρ) :
     ∃ θs : Fin ρ → Derivation k E E, (∀ i, θs i ∈ extendedFoliation D.K D.F) ∧ (∀ i, ∀ f ∈ D.K, θs i f ∈ D.K) ∧
       (∀ θ ∈ extendedFoliation D.K D.F, ∃ a : Fin ρ → E, θ = ∑ i, a i • θs i) ∧
@@ -227,8 +228,8 @@ theorem exists_degreeZero_frame_extendedFoliation {n ρ : ℕ} (hP : P.IsAdmissi
   haveI : CharZero D.K := charZero_of_injective_algebraMap (algebraMap k D.K).injective
   have hρ : Module.finrank D.K D.F = ρ := hv.finrank_F
   haveI : Module.Free D.K D.F := Module.Free.of_divisionRing D.K D.F
-  haveI : Module.Finite D.K D.F := Module.finite_of_finrank_pos (by rw [hρ]; exact hP.1.ρ1)
-  haveI : Module.Free D.K D.F := Module.Free.of_divisionRing D.K D.F
+  have hrank : 0 < Module.finrank D.K D.F := hρ.symm ▸ hP.1.ρ1
+  haveI : Module.Finite D.K D.F := Module.finite_of_finrank_pos hrank
   let bF : Module.Basis (Fin ρ) D.K D.F := Module.finBasisOfFinrankEq D.K D.F hρ
   have hex : ∀ i, ∃ D' : Derivation k E E, Derivation.compAlgebraMap D.K D' =
       (Algebra.linearMap D.K E).compDer ((bF i : D.F) : Derivation k D.K D.K) :=

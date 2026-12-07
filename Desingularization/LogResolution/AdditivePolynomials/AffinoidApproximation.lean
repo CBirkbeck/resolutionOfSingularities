@@ -58,8 +58,8 @@ theorem exists_approx_of_isAffinoidGenerated [CompleteSpace P] {K' : Subfield P}
     exact (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_sub_le_max _ _).trans (max_le (hu a) (hz a).le)
   let yF : AA := ∑ K ∈ F, cA K * K.prod fun a e => xA a ^ e
   have hyF : (yF : P) = ∑ K ∈ F, c K * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval x K := by
-    simp only [yF, cA, xA, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval,
-      Finsupp.prod, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [yF, cA, xA, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval,
+      Finsupp.prod, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
   have hxyF : x' yF = ∑ K ∈ F, x' (cA K) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u K := by
     simp only [yF, map_sum, map_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, map_prod, map_pow, u]
   set θ := max (1 / 2 : ℝ) (max (max c' 0) ε)

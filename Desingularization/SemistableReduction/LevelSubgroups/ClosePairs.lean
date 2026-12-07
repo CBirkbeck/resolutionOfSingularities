@@ -28,7 +28,7 @@ lemma mapDomain_castLE_restrictBase (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : 
 
 lemma restrictBase_mapDomain_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) : restrictBase hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
   ext m
-  rw [restrictBase_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  rw [restrictBase_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma isBaseExponent_mapDomain_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) : IsBaseExponent j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical

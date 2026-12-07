@@ -41,7 +41,7 @@ theorem kerEvGeneratedByParams_of_isStandardRings (hS : S.IsStandardRings) : S.K
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp (hle2 hm)
   refine ⟨fun i => c i, fun i => (c i).2, ?_⟩
   have := congrArg Subtype.val hc
-  rw [AddSubmonoidClass.coe_finset_sum] at this
+  rw [AddSubmonoidClass.coe_finsetSum] at this
   simp only [MulMemClass.coe_mul] at this
   show h = ∑ i, S.regularParams i * (c i : E)
   rw [← this]
@@ -146,8 +146,7 @@ theorem derivationToFun_residueDerivation_residueCoord (hTau : ∀ p, S.IsCoordD
   unfold Statement.residueDerivation
   rw [Curves.Local.Derivations.derivation_finset_sum_apply]
   push_cast
-  simp only [Derivation.smul_apply, smul_eq_mul]
-  push_cast
+  simp only [Pi.smul_apply, smul_eq_mul, MulMemClass.coe_mul]
   rw [Finset.sum_eq_single p']
   · rw [hTau p' p' ⟨_, residueCoord_mem_Ka hS p'⟩ rfl, if_pos rfl,
       coe_toAlgClosureInCompletion_of_mem_Ka (ev_mem_Ka_of_mem_Osharp hS (derivCoordCoeff_mem_Osharp hS hX p'))]

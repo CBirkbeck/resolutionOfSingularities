@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.MonomialTowers.MonomialIdealPairs.IntersectionCentre
 import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement
 import Desingularization.SemistableReduction.FunctionFieldModels.FunctionFieldModelSupplement
@@ -40,7 +41,7 @@ theorem isHomogeneousInVars_add {T : Finset (Fin n)} {N : ℕ} {F G : MvPolynomi
     by_contra hc
     push Not at hc
     apply h
-    rw [coeff_add, hc.1, hc.2, add_zero]
+    rw [MvPolynomial.coeff_add_apply, hc.1, hc.2, add_zero]
   refine ⟨fun β h => ?_, fun β h => ?_⟩
   · rcases key β h with h' | h'
     · exact hF.1 β h'
@@ -106,7 +107,7 @@ theorem isFormValue_add {J : Ideal R} {T : Finset (Fin n)} {N : ℕ} {x y : R} (
   obtain ⟨F, hF, hFJ, rfl⟩ := hx
   obtain ⟨G, hG, hGJ, rfl⟩ := hy
   refine ⟨F + G, isHomogeneousInVars_add hF hG, fun β => ?_, by rw [map_add]⟩
-  rw [coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   exact J.add_mem (hFJ β) (hGJ β)
 
 theorem isFormValue_mul {J : Ideal R} {T : Finset (Fin n)} {N : ℕ} {x : R} (c : R) (hx : IsFormValue z J T N x) :
@@ -348,7 +349,7 @@ theorem coeff_mem_of_eval_eq_zero_of_prime (hP : ∀ S : Finset (Fin n), (coordi
           (by rw [map_add, map_mul, eval_C, hKev]; linear_combination hev')
         intro γ
         have h1 := hPT (hsum γ)
-        rw [coeff_add, coeff_C_mul] at h1
+        rw [MvPolynomial.coeff_add_apply, coeff_C_mul] at h1
         have h2 : z t * K.coeff γ ∈ coordinateIdeal z (insert t T) := Ideal.mul_mem_right _ _ hzt
         have h3 := (coordinateIdeal z (insert t T)).sub_mem h1 h2
         rwa [add_sub_cancel_right] at h3

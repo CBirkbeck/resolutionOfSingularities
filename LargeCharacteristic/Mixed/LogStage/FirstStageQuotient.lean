@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogStage.FirstStageGraded
 
 noncomputable section
@@ -199,13 +201,13 @@ theorem firstStageQuotient_coe_aeval (F : MvPolynomial (Fin r) A) :
 theorem firstStageQuotientMap_injective [IsDomain A] (hz0 : ∀ j ∈ T, z j ≠ 0) :
     Function.Injective (firstStageQuotientMap T z) := by
   classical
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro f hf
   obtain ⟨F, rfl⟩ := MvPolynomial.map_surjective _ Ideal.Quotient.mk_surjective f
   rw [firstStageQuotientMap_map, Ideal.Quotient.eq_zero_iff_mem] at hf
   obtain ⟨c, hc⟩ := (Submodule.mem_span_image_finset_iff_exists_fun' (R := fsrPoly T z)).1 hf
   ext α
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem]
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem]
   set zα : A := ∏ j ∈ T, z j ^ α j with hzα
   have h1 := congrArg (fun y : fsrPoly T z => (y : Laurent A r).coeff (firstStageQuotientDeg T α)) hc
   simp only [firstStageQuotient_coe_aeval, firstStageQuotient_aeval_coeff] at h1
@@ -316,7 +318,7 @@ theorem firstStageQuotientMap_surjective : Function.Surjective (firstStageQuotie
   | add x y _ _ hx hy =>
     obtain ⟨f, hf⟩ := hx
     obtain ⟨g, hg⟩ := hy
-    exact ⟨f + g, by rw [map_add, hf, hg, map_add]⟩
+    exact ⟨f + g, by rw [RingHom.map_add, hf, hg, RingHom.map_add]⟩
   | smul a x _ hx =>
     obtain ⟨f, hf⟩ := hx
     refine ⟨MvPolynomial.C (Ideal.Quotient.mk _ a) * f, ?_⟩

@@ -31,7 +31,7 @@ lemma approx_coeff (K' : Subfield P) (C : Subring P) {r : ℕ} (a : Fin r → P)
   have hW : W ∈ C := C.prod_mem fun ν _ => C.pow_mem (haff.1 ν).1 _
   have hW1 : ‖W‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
       (fun ν _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (haff.1 ν).2)
   rw [show Desingularization.SemistableReduction.RegularModels.AdditiveCurves.monomial (fun m => (u m : P)) I * (b I : P) ^ p *
       (Desingularization.SemistableReduction.RegularModels.AdditiveCurves.monomial a (fun ν => (⟨K ν % p, Nat.mod_lt _ hp⟩ : Fin p)) * W ^ p) =

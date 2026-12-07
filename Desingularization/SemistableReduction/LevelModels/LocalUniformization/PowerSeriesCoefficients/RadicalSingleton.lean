@@ -121,7 +121,7 @@ theorem span_subset_radical_singleton {R : Subalgebra vk.integer K} {m : K} {S :
 theorem radical_span_singleton {R : Subalgebra vk.integer K} {m : K} : radical R (span R {m}) = radical R {m} := by
   unfold radical
   have : span R (span R {m}) = span R {m} := by
-    unfold span; rw [Submodule.span_coe_eq_restrictScalars, Submodule.restrictScalars_self]
+    simp only [span, Submodule.span_eq]
   rw [this]
 
 theorem mul_mem_monomials {π : IdealSheaf vk K} {R : Subalgebra vk.integer K} {a b : K} (ha : a ∈ monomials π R) (hb : b ∈ monomials π R) :

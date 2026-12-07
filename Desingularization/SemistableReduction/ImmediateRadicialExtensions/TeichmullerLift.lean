@@ -81,7 +81,7 @@ theorem TeichmullerLimitData.teichmullerLift_eq_sum (J : TeichmullerLimitData �
   have h2 : Tendsto (fun N => σ (teichmullerApprox ℓ p u e (N + 1) y)) atTop
       (𝓝 (∑ I, σ (monomialProd p (ℓ ∘ u) I) * teichmullerLift ℓ p u e σ (e y I) ^ p)) := by
     simp only [teichmullerApprox_succ, map_sum, map_mul, map_pow]
-    exact tendsto_finset_sum _ fun I _ => ((J.tendsto_teichmullerApprox _).pow p).const_mul _
+    exact tendsto_finsetSum _ fun I _ => ((J.tendsto_teichmullerApprox _).pow p).const_mul _
   exact tendsto_nhds_unique h1 h2
 
 theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :

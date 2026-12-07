@@ -259,7 +259,7 @@ theorem condIIAndOrderGrowth_drop_of_isContactSystem (q : Ideal M) [q.IsPrime] (
   | [], _ => by
     intro n
     simp only [List.drop_nil]
-    refine ⟨⟨fun e he => rees_le_of_forall_gen_mem _ q (fun p hp => hR hp.1) he, fun k hk => by
+    refine ⟨⟨fun e he => rees_le_of_forall_gen_mem _ q (by intro p hp; exact hR hp.1) he, fun k hk => by
       simp at hk⟩, ?_⟩
     exact _root_.max_le (one_le_nextStageInvariant_nil Δ q hR) (one_le_nextStageInvariant_nil Δ q hR)
   | x :: xs, hc => by

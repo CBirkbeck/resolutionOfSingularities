@@ -38,7 +38,7 @@ theorem residue_eq_zero_of_sum_eq_zero (hB : SpecLocalizationProperties vk) (hG 
     refine ⟨(hh * ∑ l ∈ s, c l).2, (hρ.2 _).1 ?_⟩
     rw [map_mul, map_sum, hsum, mul_zero]
   have hcomp := hG.comp (s.map (addRightEmbedding m)) (fun l' => h * (c (l' - m) : K)) hO
-    (fun f hf => hf.2) hcl hY
+    (by intro f hf; exact hf.2) hcl hY
   intro l hl
   have := hcomp (l + m) (Finset.mem_map_of_mem _ hl)
   rw [← hhom] at this

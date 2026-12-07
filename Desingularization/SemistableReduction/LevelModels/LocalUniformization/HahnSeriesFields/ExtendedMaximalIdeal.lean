@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselianFunctionIdentity
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.CoefficientSubstitution
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.AffineSubstitution
@@ -31,7 +32,7 @@ theorem extendedMaximalIdeal_eq_ker_map (e : ℕ) :
     rw [RingHom.mem_ker] at hp
     refine mem_extendedMaximalIdeal_of_valuation_coeff_lt_one v _ p fun d => ?_
     have := congrArg (coeff d) hp
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
     exact this
 
 theorem extendedMaximalIdeal_isPrime (e : ℕ) : (extendedMaximalIdeal v v.integer e).IsPrime := by

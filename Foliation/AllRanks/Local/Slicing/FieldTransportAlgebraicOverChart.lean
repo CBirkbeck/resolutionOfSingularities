@@ -34,7 +34,7 @@ theorem exists_polynomial_chartCoeffs {n ρ : ℕ} (hP : P.IsAdmissible n ρ) (R
   have hqc : ∀ i, q.coeff i = c i := by
     intro i
     rw [hq, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     split_ifs with h
     · rfl

@@ -110,7 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
   have : IsNoetherianRing (ULift.{u} ℤ) := isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
   obtain ⟨h2, hh2q, B, _, _, hBl, S, _, τ0, hτe0, hτf0, σ, hσs, hσk, hσx⟩ :=
     _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.exists_etale_coords_localization_of_charP (Λ := ULift.{u} ℤ) (A := A) F.p q R xA wA hpA hxq hmaxA hdim
-      (fun a => ⟨a.down, by rw [show ((a.down : ℤ) : ULift.{u} ℤ) = a from ULift.ext _ _ (by simp)]; simp⟩)
+      (fun a => ⟨a.down, by rw [show ((a.down : ℤ) : ULift.{u} ℤ) = a from ULift.ext (by simp)]; simp⟩)
       (fun inst => hws inst)
   let eP : MvPolynomial (Fin (m + d)) ℤ ≃+* MvPolynomial (Fin (m + d)) (ULift.{u} ℤ) :=
     MvPolynomial.mapEquiv _ ULift.ringEquiv.symm

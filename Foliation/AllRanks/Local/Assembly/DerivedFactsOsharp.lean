@@ -118,7 +118,7 @@ theorem maximalIdeal_boundaryNormalization_le_maximal_Onor [IsLocalRing D.bounda
     exact hzO.tower_top
   haveI := hM
   have hmax : (M.comap (algebraMap D.boundaryNormalization (Statement.RationalCharts.kummerNormalization D.K D.localRing D.n D.rootOrder))).IsMaximal :=
-    Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+    Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
   have heq : M.comap (algebraMap D.boundaryNormalization (Statement.RationalCharts.kummerNormalization D.K D.localRing D.n D.rootOrder)) = maximalIdeal D.boundaryNormalization :=
     IsLocalRing.eq_maximalIdeal hmax
   have h1 : algebraMap D.boundaryNormalization (Statement.RationalCharts.kummerNormalization D.K D.localRing D.n D.rootOrder) x ∈ M := Ideal.mem_comap.1 (by rw [heq]; exact hx)

@@ -133,7 +133,7 @@ theorem maximalIdeal_isPrincipal_of_height_le_one (B W : Subalgebra k E) (hBW : 
       map_one' := Subtype.ext (by simp), map_mul' := fun a b => Subtype.ext (by simp)
       map_zero' := Subtype.ext (by simp), map_add' := fun a b => Subtype.ext (by simp) }
   suffices hs : IsIntegrallyClosed B ∧ ∀ P : Ideal B, P ≠ ⊥ → P.IsPrime → P = maximalIdeal B from
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain B).out 3 4).1 hs
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain B).out 4 5).1 hs
   refine ⟨inferInstance, fun P hP0 hP => ?_⟩
   by_contra hne
   have hlt : P < maximalIdeal B := lt_of_le_of_ne (le_maximalIdeal hP.ne_top) hne

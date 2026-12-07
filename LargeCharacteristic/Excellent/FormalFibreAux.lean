@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.Defs
 import LargeCharacteristic.Foundations.FormalFibre
 
@@ -156,7 +157,7 @@ theorem excFormalFibreAux_isField {K : Type*} [Field K] [CharP K p] (b : Fin s �
     have h2 : g' = 0 := by
       ext μ
       have := DFunLike.congr_fun h3 μ
-      simpa [MvPolynomial.coeff] using this
+      exact this
     rw [Ideal.Quotient.eq_zero_iff_mem]
     simpa [h2] using hgg'
   obtain ⟨u, hu⟩ := (excFormalFibreAux_isUnit_iff b g).mpr (Ne.isUnit hpres)

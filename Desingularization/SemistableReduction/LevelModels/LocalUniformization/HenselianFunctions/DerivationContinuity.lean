@@ -32,7 +32,6 @@ theorem derivation_mem_closure_of_mem_closure {E : IntermediateField k Ω} (hKE 
       · intro hw; exact ⟨⟨w, hKE hw⟩, hw, rfl⟩
     show (z : Ω) ∈ closure _
     convert hz using 2
-    exact h1
   have himg := image_closure_subset_closure_image (f := fun g : E => D g) (s := S) (continuous_derivation_of_nnnorm_le D M hD)
   have h2 : (fun g : E => D g) '' S ⊆ (K : Set Ω) := by
     rintro _ ⟨g, hg, rfl⟩

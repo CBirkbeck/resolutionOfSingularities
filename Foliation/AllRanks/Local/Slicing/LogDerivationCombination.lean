@@ -48,6 +48,7 @@ theorem exists_fractionField_lift_chartToCompletionFraction {n ρ : ℕ} (hQ : Q
 
 set_option maxHeartbeats 8000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem logDerivationTransport_eq_sum_restrictedFieldTransport {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) (thj : Derivation k Q.sliceChart.R Q.sliceChart.R)
     (hthj : thj ∈ logFoliationOn (P.sliceField Q.sliceMap) (P.sliceFoliation Q.sliceMap) Q.sliceChart.R Q.sliceChart.boundary) (thuj : Derivation k (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField)
     (hthuj : Q.IsMeromorphicContinuous thuj ∧ thuj (Q.βb Q.completedSliceElement) = 0 ∧

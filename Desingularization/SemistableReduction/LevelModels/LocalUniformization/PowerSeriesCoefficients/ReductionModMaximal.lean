@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.RankConditionExtensions
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -95,7 +96,7 @@ theorem liftToSubalgebra_prod {ι : Type*} (s : Finset ι) (F : ι → MvPowerSe
 theorem liftToSubalgebra_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ K) (hF : ∀ i ∈ s, HasCoeffsIn (z : Set K) (F i)) :
     liftToSubalgebra z (∑ i ∈ s, F i) = ∑ i ∈ s, liftToSubalgebra z (F i) := by
   apply eq_of_map_val_eq
-  rw [map_sum, map_liftToSubalgebra z (hasCoeffsIn_sum z s F hF)]
+  rw [RingHom.map_finsetSum, map_liftToSubalgebra z (hasCoeffsIn_sum z s F hF)]
   exact Finset.sum_congr rfl fun i hi => (map_liftToSubalgebra z (hF i hi)).symm
 
 end

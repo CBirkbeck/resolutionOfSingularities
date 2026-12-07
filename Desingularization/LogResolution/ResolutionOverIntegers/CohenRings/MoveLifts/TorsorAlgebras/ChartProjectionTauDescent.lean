@@ -163,6 +163,7 @@ theorem localizedProjection_comp_algebraMap {C : Desingularization.LogResolution
         (MvPolynomial.map (projection p C r')) :=
   IsLocalization.Away.lift_comp _ _
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem tau_chartProjection {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {r' nB : ℕ} (τL : LocalTranslation p C r' nB) (hU : FixesUnusedVars τL) (e : TorsorCoordRing p C r') :
     (descendedMap τL).tau (projection p C r' e) = projectionLocalization τL (τL.tau e) := by
   have hker : RingHom.ker (projection p C r') ≤ RingHom.ker ((projectionLocalization τL).comp τL.tau) := by
@@ -176,7 +177,7 @@ theorem tau_chartProjection {C : Desingularization.LogResolution.ExistenceOfReso
   have h1 := hker hd
   rw [RingHom.mem_ker] at h1
   have h2 : ((projectionLocalization τL).comp τL.tau) e = ((projectionLocalization τL).comp τL.tau) (sectionHom p C r' (projection p C r' e)) :=
-    sub_eq_zero.mp (by rw [← RingHom.map_sub]; exact h1)
+    sub_eq_zero.mp (by rw [← ((projectionLocalization τL).comp τL.tau).map_sub]; exact h1)
   exact h2.symm
 
 end ChartProjection

@@ -71,7 +71,7 @@ theorem exists_span_singleton_iff_of_integralClosureIdeal_eq (L : AlgebraicLemma
     have e1 : integralClosureIdeal S ((Submodule.span S {g ^ d} * Submodule.span S T : Submodule S K) : Set K) = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span S {h} := by
       rw [← hPQ, ← integralClosureIdeal_span L P, eh, integralClosureIdeal_span L, L.icl.princ hN]
     have e2 := span_eq_of_integralClosureIdeal_eq_span L hN e1
-    unfold Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span at e2; rw [span_coe_eq_restrictScalars, restrictScalars_self] at e2
+    unfold Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span at e2; rw [Submodule.span_eq] at e2
     have e3 := SetLike.coe_injective e2
     by_cases h0 : h = 0
     · subst h0

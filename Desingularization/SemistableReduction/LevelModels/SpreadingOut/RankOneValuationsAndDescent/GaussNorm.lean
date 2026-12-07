@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.ValuedGround
 open scoped NNReal
 universe u
@@ -130,7 +131,7 @@ theorem isResidueAlgIndependent_of_map_algebraMap (w : Valuation K ℝ≥0) (hw 
   have hd₀s : d₀ ∈ P.support := MvPolynomial.mem_support_iff.2 fun e => by rw [e, map_zero] at hd₀; exact zero_ne_one hd₀
   have hQ0 : Q ≠ 0 := fun e => by
     have h1 := hcoef d₀
-    rw [e, if_pos hd₀s, MvPolynomial.coeff_zero] at h1
+    rw [e, if_pos hd₀s, MvPolynomial.coeff_zero_apply] at h1
     have h2 := hc d₀
     rw [← h1, map_zero, sub_zero, hd₀] at h2
     exact lt_irrefl _ h2

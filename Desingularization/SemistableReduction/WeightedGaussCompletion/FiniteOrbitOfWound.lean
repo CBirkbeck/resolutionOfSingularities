@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.AdditivePolynomials.ReductionSetup
 import Desingularization.SemistableReduction.WeightedGaussCompletion.StabilizedSpan
 import Desingularization.SemistableReduction.WeightedGaussCompletion.Homogenization
@@ -284,7 +285,7 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
           simp only [hΦgdef, coe_eval₂Hom, eval₂_C]; exact hWZ g i0
         rw [hC]
         simp only [← map_pow, ← map_mul, ← map_sum, hfs, map_zero])
-    rw [map_sum] at this
+    rw [ΦT.map_finsetSum] at this
     simp only [map_mul, map_pow, hΦTFR] at this
     have hC : ΦT (C (WZ i0)) = Ev (WZ i0) := by simp only [hΦTdef, coe_eval₂Hom, eval₂_C]
     rw [hC] at this

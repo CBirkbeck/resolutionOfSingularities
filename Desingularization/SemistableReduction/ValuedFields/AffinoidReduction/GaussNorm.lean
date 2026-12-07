@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.IntegralPolynomial
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Desingularization.SemistableReduction.RegularModels.HullDynamics.HullPoints
 
@@ -109,7 +110,7 @@ theorem gaussNorm_abs {τ : Fin m → GlobalFrames.series m F} (hτ : ∀ l, Int
   have hGne : MvPolynomial.map (reducedSeries F) GO ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I0) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, hGO1, map_one] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, hGO1, map_one] at this
     exact one_ne_zero this
   have hne : reduction (MvPolynomial.aeval τ G') ≠ 0 := by
     rw [reduction_aeval hτ hw GO hGO]

@@ -10,7 +10,7 @@ namespace AdicCompletePBasis
 variable {p n e : ℕ} {S T : Type u} [CommRing S] [CommRing T] {C : StrictLogChart p n S}
   {ι : MvPolynomial (Fin e) S →+* T}
 
-abbrev adicIdeal (C : StrictLogChart p n S) (ι : MvPolynomial (Fin e) S →+* T) : Ideal T :=
+noncomputable abbrev adicIdeal (C : StrictLogChart p n S) (ι : MvPolynomial (Fin e) S →+* T) : Ideal T :=
   Ideal.span {(p : T), ι (MvPolynomial.C C.monomial)}
 
 noncomputable abbrev coordinates (C : StrictLogChart p n S) (e : ℕ) : Fin (n + e) → MvPolynomial (Fin e) S :=
@@ -27,7 +27,7 @@ theorem apply_mem_adicIdeal_pow_of_mem_pow {m : ℕ} {f : MvPolynomial (Fin e) S
 theorem mem_of_forall_mem_sup_adicIdeal_pow (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianRing T] (J : Ideal T) (a : T)
     (ha : ∀ m : ℕ, a ∈ J ⊔ adicIdeal C ι ^ m) : a ∈ J := by
   have := hC.complete
-  have hjac := IsAdicComplete.le_jacobson_bot (adicIdeal C ι)
+  have hjac := IsAdicComplete.le_jacobson (adicIdeal C ι)
   have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := T ⧸ J) (adicIdeal C ι) hjac
   have hmem : (Ideal.Quotient.mk J a : T ⧸ J) ∈ (⨅ i : ℕ, adicIdeal C ι ^ i • ⊤ : Submodule T (T ⧸ J)) := by
     rw [Submodule.mem_iInf]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ResidueSubspace
 open MvPolynomial
 
@@ -127,7 +128,7 @@ theorem aeval_residue_injective {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1)
   rw [h2, hP] at hr
   have hlt : ‖aeval s (liftPolynomial K₀ P)‖ < 1 := (residue_eq_zero_iff (norm_aeval_le_one K₀ hs h1)).1 hr
   refine MvPolynomial.ext _ _ fun I => ?_
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_contra hI
   have := h3 I hI
   have := hG (liftPolynomial K₀ P) I

@@ -24,6 +24,7 @@ noncomputable abbrev normalClosureSubalgebra (E : Subfield P) : NormedAlgebra E 
 open Cardinal in
 lemma card_lt_of_finiteDimensional (E : Subfield P) (hE : #E < #(residue P)) (h0 : ℵ₀ < #(residue P))
     (L : IntermediateField E P) [FiniteDimensional E L] : #L < #(residue P) := by
+  letI : Module.Free E L := Module.Free.of_divisionRing (K := E) (V := L)
   set b := Module.finBasis E L
   have hinj : Function.Injective fun x : L => List.ofFn (b.equivFun x) := by
     intro x y hxy

@@ -102,7 +102,7 @@ theorem reesToAssociatedGraded_reesMonomial_mem_range (n : ℕ) (a : O) (ha : a 
     rw [← map_zero (reesToAssociatedGraded χ lam)]; congr 1; apply Subtype.ext; simp [reesMonomial]
   · intro x y hx hy h1 h2
     convert add_mem h1 h2 using 1
-    rw [← map_add]; congr 1; apply Subtype.ext; simp [reesMonomial, add_mul]
+    rw [← RingHom.map_add]; congr 1; apply Subtype.ext; simp [reesMonomial, add_mul]
   · intro c x hx h
     convert mul_mem (reesToAssociatedGraded_algebraMap_mem_range χ lam c) h using 1
     rw [← map_mul]; congr 1; apply Subtype.ext; simp [reesMonomial, mul_assoc]
@@ -118,13 +118,13 @@ theorem surjective_monoidAlgebraToAssociatedGraded : Function.Surjective (monoid
     · exact reesToAssociatedGraded_reesMonomial_mem_range χ lam n a ha
   · intro c; exact reesToAssociatedGraded_algebraMap_mem_range χ lam c
   · intro x y hx hy h1 h2
-    convert add_mem h1 h2 using 1; rw [← map_add]; rfl
+    convert add_mem h1 h2 using 1; rw [← RingHom.map_add]; rfl
   · intro x y hx hy h1 h2
     convert mul_mem h1 h2 using 1; rw [← map_mul]; rfl
 
 theorem extendedReesAlgebra_fg [AddMonoid.FG M] : (extendedReesAlgebra (weightFiltration χ lam)).FG := by
   classical
-  obtain ⟨G, hG⟩ := AddMonoid.FG.fg_top (M := M)
+  obtain ⟨G, hG, -⟩ := (AddMonoid.FG.fg_top (M := M)).exists_minimal_closure_eq
   let s0 : Finset (LaurentPolynomial O) :=
     insert (T (-1)) (G.image fun g => C (χ (Multiplicative.ofAdd g)) * T (lam g : ℤ))
   have hs0 : ∀ x, x ∈ (s0 : Set (LaurentPolynomial O)) ↔ x = T (-1) ∨

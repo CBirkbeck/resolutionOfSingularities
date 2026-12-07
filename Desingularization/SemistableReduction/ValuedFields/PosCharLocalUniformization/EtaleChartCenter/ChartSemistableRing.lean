@@ -30,7 +30,7 @@ theorem range_le {S : MonomialChart w K} {f : ChartSemistableRing S →ₐ[valua
       have : (MvPolynomial.C (Ideal.Quotient.mk _ (MvPolynomial.C c)) : ChartSemistableRing S) =
           algebraMap (valuationRing k w) (ChartSemistableRing S) c := rfl
       rw [this, f.commutes]; exact Subalgebra.algebraMap_mem _ c
-    | add p q hp hq => rw [map_add, map_add, map_add]; exact Subalgebra.add_mem _ hp hq
+    | add p q hp hq => simp only [RingHom.map_add, map_add f]; exact Subalgebra.add_mem _ hp hq
     | mul_X p i hp =>
       rw [map_mul, map_mul, map_mul]
       exact Subalgebra.mul_mem _ hp (hx' i)

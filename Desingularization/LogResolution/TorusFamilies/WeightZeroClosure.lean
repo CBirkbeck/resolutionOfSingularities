@@ -29,7 +29,7 @@ theorem exists_finite_residues_mod_closure_weight_zero (P : AddSubmonoid Λ) (hf
     ∃ G : Set Λ, G.Finite ∧ (∀ x ∈ G, x ∈ P ∧ wt x = 0) ∧ ∀ l : ℤ, ∃ S : Set Λ, S.Finite ∧
       (∀ s ∈ S, s ∈ P ∧ wt s = l) ∧ ∀ m ∈ P, wt m = l → ∃ s ∈ S, m - s ∈ AddSubmonoid.closure G := by
   classical
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs, -⟩ := hfg.exists_minimal_closure_eq
   have hsP : ∀ h ∈ s, h ∈ P := fun h hh => hs ▸ AddSubmonoid.subset_closure hh
   have hlam : wt ν ≠ 0 := by
     intro h0; rw [h0, mul_zero] at hq; omega
@@ -114,7 +114,7 @@ theorem exists_weight_zero_sub_eq_of_mem_closure (P : AddSubmonoid Λ) (wt : Λ 
 
 theorem exists_orderUnit_of_fg (P : AddSubmonoid Λ) (hfg : P.FG) : ∃ u ∈ P, ∀ a ∈ P, ∃ n : ℕ, n • u - a ∈ P := by
   classical
-  obtain ⟨s, rfl⟩ := hfg
+  obtain ⟨s, rfl, -⟩ := hfg.exists_minimal_closure_eq
   refine ⟨∑ x ∈ s, x, AddSubmonoid.sum_mem _ fun x hx => AddSubmonoid.subset_closure hx, fun a ha => ?_⟩
   induction ha using AddSubmonoid.closure_induction with
   | mem x hx =>

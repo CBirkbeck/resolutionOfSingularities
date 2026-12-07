@@ -83,7 +83,7 @@ noncomputable def allCoeffs : S.FlatCoordIndex ⊕ Fin S.trdeg → Ω
   | .inl e => S.coeff e
   | .inr l => S.denseCoeff l
 
-def coeffDerivativeSet : Set Ω :=
+noncomputable def coeffDerivativeSet : Set Ω :=
   Set.range S.allCoeffs ∪ Set.range (fun x : (S.FlatCoordIndex ⊕ Fin S.trdeg) × Fin S.trdeg => S.partialDenseFn x.2 (S.allCoeffs x.1)) ∪
     Set.range (fun x : (S.FlatCoordIndex ⊕ Fin S.trdeg) × Fin S.trdeg × Fin S.trdeg =>
       S.partialDenseFn x.2.2 (S.partialDenseFn x.2.1 (S.allCoeffs x.1)))

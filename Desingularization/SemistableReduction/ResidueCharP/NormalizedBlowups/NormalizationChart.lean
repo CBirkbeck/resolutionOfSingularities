@@ -25,7 +25,7 @@ theorem isIntegral_of_isIntegral_normalization {A : Subalgebra vk.integer K} {x 
   let _ : Algebra A (normalization A) := (Subalgebra.inclusion (le_normalization A)).toRingHom.toAlgebra
   have : IsScalarTower A (normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral A (normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1 (mem_normalization_iff.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem exists_mul_isIntegral_of_isIntegral_localizationAt {A : Subalgebra vk.integer K} {p : Ideal A} (hp : p.IsPrime) {x : K} (hx : IsIntegral (localizationAt A p) x) :

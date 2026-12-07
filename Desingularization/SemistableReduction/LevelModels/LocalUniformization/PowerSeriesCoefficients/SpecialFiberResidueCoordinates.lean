@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.IndependentDerivations
 noncomputable section
 open MvPolynomial IsLocalRing
@@ -84,7 +85,7 @@ theorem exists_residue_coords_derivations_of_essFiniteType {O Z : Type u} [CommR
     by_contra hcon
     apply hT
     ext n
-    rw [coeff_map, coeff_zero]
+    rw [coeff_map, MvPolynomial.coeff_zero_apply]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (by by_contra h; exact hcon ⟨n, h⟩)
   let Eb : Set (SpecialFiber O Z 𝔪) := Ideal.Quotient.mk (𝔪.map (algebraMap O Z)) '' E
   have hmemb : ∀ x : Z, Ideal.Quotient.mk (𝔪.map (algebraMap O Z)) x ∈ maximalIdeal (SpecialFiber O Z 𝔪) ↔ x ∈ maximalIdeal Z :=
@@ -105,7 +106,7 @@ theorem exists_residue_coords_derivations_of_essFiniteType {O Z : Type u} [CommR
   · rintro p ⟨n, hn⟩ h0
     rw [hrae, hrw, ← e1] at h0
     have h1 := congrArg (coeff n) ((algebraicIndependent_iff.1 hw.1) _ h0)
-    rw [coeff_map, coeff_zero] at h1
+    rw [coeff_map, MvPolynomial.coeff_zero_apply] at h1
     exact hn (Ideal.Quotient.eq_zero_iff_mem.1 h1)
   · intro f
     obtain ⟨qb, hq0, hq1⟩ := exists_mvPolynomial_root_pderiv_ne_zero_of_isSeparable w0 (r f) (hsep' _)

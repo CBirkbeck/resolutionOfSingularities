@@ -65,7 +65,7 @@ theorem exists_sub_mem_vanishingLogCoordinateIdeal (c : Desingularization.LogRes
   · rw [sub_sub_cancel, pow_one]
     exact Ideal.mul_mem_right _ _ (monomial_mem_vanishingLogCoordinateIdeal Vp c.C j τ hL)
 
-def vanishingCoordinateIdeal (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (τ : Fin c.n → O) : Ideal c.A :=
+noncomputable def vanishingCoordinateIdeal (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (τ : Fin c.n → O) : Ideal c.A :=
   Ideal.span ((fun i => c.xA i) '' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.vanishingLogCoordinates Vp c.C τ : Set (Fin c.n)))
 
 theorem prod_coordinate_pow_mem_vanishingCoordinateIdeal (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (j : c.S →+* WittVector p O) (τ : Fin c.n → O)

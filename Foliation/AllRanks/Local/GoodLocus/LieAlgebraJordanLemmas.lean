@@ -24,7 +24,7 @@ theorem exists_eigenvector_of_genEigenvector {φ : Module.End K W} {μ : K} : �
 
 theorem isNilpotent_of_forall_exists_pow_apply_eq_zero [FiniteDimensional K W] {φ : Module.End K W}
     (h : ∀ w, ∃ n, (φ ^ n) w = 0) : IsNilpotent φ :=
-  ((LinearMap.charpoly_nilpotent_tfae φ).out 2 0).mp h
+  ((LinearMap.charpoly_nilpotent_tfae φ).out 3 1).mp h
 
 theorem endomorphism_pow_apply_eq_zero_of_le {φ : Module.End K W} {v : W} {n m : ℕ} (h : (φ ^ n) v = 0) (hnm : n ≤ m) :
     (φ ^ m) v = 0 := by

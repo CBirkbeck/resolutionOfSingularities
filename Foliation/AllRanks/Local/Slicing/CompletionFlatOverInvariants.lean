@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Local.Slicing.CompletionFromTruncations
 import Foliation.AllRanks.Local.Slicing.AdjointDerivationLemmas
 import Foliation.AllRanks.Local.Slicing.SlicePrimeIdeals
@@ -107,7 +108,7 @@ theorem truncationMap_polynomialEvalSliceCoord_bijective (m : ℕ) :
     Function.Bijective (truncationMap (polynomialEvalSliceCoord P Vh uth) (Ideal.span {(X : Polynomial (P.flowInvariants Vh))}) m) := by
   obtain ⟨-, -, hVΦ, -, -, -, -, htay, -⟩ := completionFlow_map_add_map_mul_and_derivation P hP hc hVh hu
   constructor
-  · rw [injective_iff_map_eq_zero]
+  · rw [RingHom.injective_iff_map_eq_zero]
     intro x hx
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
     rw [truncationMap_mk, Ideal.Quotient.eq_zero_iff_mem, map_span_X_polynomialEvalSliceCoord] at hx

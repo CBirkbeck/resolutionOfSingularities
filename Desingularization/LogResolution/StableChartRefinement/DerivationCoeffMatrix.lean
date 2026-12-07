@@ -70,6 +70,7 @@ theorem derivationMatrix_eq_mul_derivationCoeffMatrix (hD : DualDerivationsExist
     intro h
     have h' : nuInField C'' (chartIdxEquiv C₁ C'' i') = 0 := (map_eq_zero_iff P P.toRingHom.injective).1 h
     exact logNormalizer_ne_zero C'' _ (congrArg Subtype.val h')
+  simp only [Matrix.of_apply]
   rw [map_mul, map_div₀]
   field_simp
 

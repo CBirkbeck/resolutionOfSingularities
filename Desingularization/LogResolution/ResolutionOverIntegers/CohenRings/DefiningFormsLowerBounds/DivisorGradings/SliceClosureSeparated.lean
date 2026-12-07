@@ -56,7 +56,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
     intro h
     exact P.fne (congrArg Subtype.val (Ideal.span_singleton_eq_bot.1 h))
   have hpr : (maximalIdeal P.η).IsPrincipal := ⟨⟨_, hmaxη⟩⟩
-  have hVR : ValuationRing P.η := ((IsDiscreteValuationRing.TFAE P.η hnf).out 4 1).mp hpr
+  have hVR : ValuationRing P.η := ((IsDiscreteValuationRing.TFAE P.η hnf).out 5 2).mp hpr
   intro z
   rcases ValuationRing.isInteger_or_isInteger P.η z with ⟨a, ha⟩ | ⟨a, ha⟩
   · left

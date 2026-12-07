@@ -179,7 +179,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     {r : Fin n → (M →* Multiplicative ℕ)} (hU : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.UnimodularBasis e r) {x : GrothendieckGroup M} (hx : ∀ u, 0 ≤ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.UnimodularCharts.pairing u x) :
     x ∈ Set.range (GrothendieckGroup.of (M := M)) := by
   classical
-  obtain ⟨t, ht⟩ := hM.2.2.1.fg_top
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
   have hS : ∀ m, GrothendieckGroup.of m ∈
       Submonoid.closure ((t.image GrothendieckGroup.of : Finset _) : Set (GrothendieckGroup M)) := by
     intro m

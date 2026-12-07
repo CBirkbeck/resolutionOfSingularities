@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
+set_option maxHeartbeats 600000 in
 theorem exists_coordinates_eq_smul_mem_modelSubalgebra (hG : Desingularization.SemistableReduction.PositiveCharUniformization.IsAlgClosedNontrivialCountableValued (w.comap (algebraMap k Ω))) (hPM : PerronMultiplicative k Ω w)
     {r : ℕ} {x : Fin r → Ω} (hx : Desingularization.SemistableReduction.TerminalPresentations.ValuesMulIndependent k w x) {u : Ω} (hu : u ≠ 0) (F : IntermediateField k Ω)
     (hxF : ∀ i, x i ∈ F) (huF : u ∈ F)
@@ -138,7 +139,7 @@ theorem exists_coordinates_eq_smul_mem_modelSubalgebra (hG : Desingularization.S
   set x' : Fin r → Ω := fun j => algebraMap k Ω (sc j) * X j with hx'def
   have hx'0 : ∀ j, x' j ≠ 0 := fun j => mul_ne_zero ((_root_.map_ne_zero _).2 (hsc0 j)) (hX0 j)
   have hP0 : 0 < ∏ j, w (x' j) := Finset.prod_pos fun j _ => hs0pos.trans (hsc1 j)
-  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one (fun _ _ => zero_le) fun j _ => (hsc2 j).le
+  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => (hsc2 j).le
   obtain ⟨π', hπ', hπ1, hπ2⟩ := exists_valuation_algebraMap_mem_Ioo hG (mul_pos hs0pos hP0)
     (mul_lt_of_lt_one_left hP0 hs0')
   have hprodne : ∏ j, x' j ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => hx'0 j
@@ -198,6 +199,11 @@ theorem exists_coordinates_eq_smul_mem_modelSubalgebra (hG : Desingularization.S
     rw [he]
     linear_combination (-1 : ℤ) * hs - (κ none * b.repr (optionExponents (a, n)) (.inr 0)) * hσ
   · obtain ⟨γm, am, nm⟩ := m
-    exact hclause γm am nm _ _ _ (hΛ _ hm).1 (hγ'ne am nm) (hdec am nm) (hΛs s0 le_rfl _ hm)
+    let α : Fin r → ℤ := fun j => b.repr (optionExponents (am, nm)) (.inl j)
+    let β : ℤ := σ * b.repr (optionExponents (am, nm)) (.inr 0)
+    have hlt : w (algebraMap k Ω γm * laurentMonomial x am * u ^ nm) <
+        w (algebraMap k Ω ϖ) * s0 ^ shiftedMonomialDegree α :=
+      hΛs s0 le_rfl (γm, am, nm) hm
+    exact hclause γm am nm _ α β (hΛ (γm, am, nm) hm).1 (hγ'ne am nm) (hdec am nm) hlt
 
 end Desingularization.SemistableReduction.TerminalPresentations.LocalUniformization.LaurentMonomialValuation

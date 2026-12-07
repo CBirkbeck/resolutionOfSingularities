@@ -298,7 +298,7 @@ theorem ballStepsOfOpenMoveTarget (Vp : PerfectCompleteValuation p O) (Λ kb : T
   have h3 : IsPointOfBasicOpen (I.τ i) ((zb'.comp ev).comp (I.τ i).tau)
       (fun c => -Ideal.Quotient.mk _ (valueRingHom Vp ζ'.1 (I.D.A i) hInt' (I.bY i c))) (zb'.comp ev') :=
     ⟨by rw [RingHom.comp_assoc, hev'1, RingHom.comp_assoc, ← hev3],
-      fun c => by rw [RingHom.comp_apply, hev'2 c, map_neg, hzb', quotientValueRingHom_mk]⟩
+      fun c => by rw [RingHom.comp_apply, hev'2 c, RingHom.map_neg, hzb', quotientValueRingHom_mk]⟩
   have hnil : ∀ c, IsNilpotent (Ideal.Quotient.mk (Ideal.span {admissibleMonomial (I.zc i).C ξ})
       (valueRingHom Vp ζ.1 (I.D.A i) hInt (I.bY i c)) -
       Ideal.Quotient.mk _ (valueRingHom Vp ζ'.1 (I.D.A i) hInt' (I.bY i c))) := fun c => by

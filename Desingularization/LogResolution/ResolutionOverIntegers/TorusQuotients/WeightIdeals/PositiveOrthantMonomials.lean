@@ -21,10 +21,10 @@ theorem eq_sum_toNat_smul_single_of_mem_positiveOrthant {t : ℕ} (a : Fin t →
 
 theorem positiveOrthant_fg (t : ℕ) : (positiveOrthant t).FG := by
   classical
-  refine ⟨Finset.univ.image (fun i => (Pi.single i 1 : Fin t → ℤ)), le_antisymm ?_ ?_⟩
+  refine (AddSubmonoid.fg_iff _).2 ⟨Set.range (fun i => (Pi.single i 1 : Fin t → ℤ)),
+    le_antisymm ?_ ?_, Set.finite_range _⟩
   · rw [AddSubmonoid.closure_le]
     intro a ha
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha
     obtain ⟨i, rfl⟩ := ha
     exact single_mem_positiveOrthant i
   · intro a ha

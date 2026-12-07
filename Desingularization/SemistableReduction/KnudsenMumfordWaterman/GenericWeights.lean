@@ -12,7 +12,7 @@ theorem exists_pos_lt_eval_ne_zero (Q : ℚ[X]) (hQ : Q ≠ 0) (d : ℚ) (hd : 0
   push Not at h
   apply hQ
   apply Polynomial.eq_zero_of_infinite_isRoot
-  exact (Set.Ioo_infinite hd).mono (fun x hx => h x hx.1 hx.2)
+  exact (Set.Ioo_infinite hd).mono (fun x (hx : x ∈ Set.Ioo 0 d) ↦ h x hx.1 hx.2)
 
 theorem C_add_sum_C_mul_X_pow_ne_zero {ι : Type*} (S : Finset ι) (lam : ι → ℚ) (ν : ι → ℕ) (c₀ : ℚ)
     (hν1 : ∀ a ∈ S, 1 ≤ ν a) (hinj : Set.InjOn ν (S : Set ι)) (a₀ : ι) (ha₀ : a₀ ∈ S)

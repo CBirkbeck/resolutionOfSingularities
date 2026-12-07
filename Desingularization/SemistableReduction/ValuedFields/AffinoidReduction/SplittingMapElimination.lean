@@ -57,7 +57,7 @@ lemma norm_variable_le (N : Subfield Q) (zN : Fin n → N) (hz : IsOrthogonalBas
 lemma norm_monotone {z : Fin n → Q} (hz : ∀ m, ‖z m‖ ≤ 1) {q : ℕ} (K : Fin n → Fin q) :
     ‖DerivationExpansions.monomial z K‖ ≤ 1 := by
   unfold DerivationExpansions.monomial; rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz m)
 
 section

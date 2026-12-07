@@ -115,7 +115,7 @@ theorem exists_etale_extension_derivation_basis {A : Type u} [CommRing A] {A₂ 
     have hw := hindE (fun a => ((c a : A₂) : E)) (fun y => by
       have h1 := congrArg Subtype.val (hc (algebraMap A A₂ y))
       simp only [hext] at h1
-      rw [AddSubmonoidClass.coe_finset_sum] at h1
+      rw [AddSubmonoidClass.coe_finsetSum] at h1
       exact h1)
     funext a
     exact Subtype.ext (congrFun hw a)
@@ -590,7 +590,7 @@ theorem initialStageZigzagOverFibreJoin_of_etalePairsZigzagConnected_tangentBase
     show (algebraMap (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) vA) E) G₂.det * G.det⁻¹ = 1
     rw [hG₂det]; exact mul_inv_cancel₀ hGdet0
   have hrel₂ : ∀ a x, δ₂' a x = ∑ b, G₂ a b * δ₂ b x := fun a x => Subtype.ext (by
-    rw [hδθ', hGrel, AddSubmonoidClass.coe_finset_sum]
+    rw [hδθ', hGrel, AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [Subalgebra.coe_mul, hδθ]
     rfl)

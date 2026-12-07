@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.AdjoinVariables
 open scoped BigOperators
 
@@ -21,7 +22,7 @@ theorem monomialWeight_single (w : Fin N → Fin j → ℤ) (b : Fin N) : monomi
 def weightedHomogeneousSubmodule (G : TorusGrading k Kb j) (w : Fin N → Fin j → ℤ) (l : Fin j → ℤ) : Submodule k (MvPolynomial (Fin N) Kb) where
   carrier := {P | ∀ d, P.coeff d ∈ G.pc (l - monomialWeight w d)}
   zero_mem' := fun d => by simp
-  add_mem' := fun hP hQ d => by rw [coeff_add]; exact add_mem (hP d) (hQ d)
+  add_mem' := fun hP hQ d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP d) (hQ d)
   smul_mem' := fun c P hP d => by rw [coeff_smul]; exact Submodule.smul_mem _ c (hP d)
 
 theorem mul_mem_weightedHomogeneousSubmodule {G : TorusGrading k Kb j} {w : Fin N → Fin j → ℤ} {l l' : Fin j → ℤ} {P Q : MvPolynomial (Fin N) Kb}

@@ -44,10 +44,7 @@ theorem memIdealCoe_of_mem_spanIn {R : Subalgebra k K} (q : Ideal R) {X : Set K}
   | smul a x _ hx =>
     obtain ⟨hx1, hx2⟩ := hx
     refine ⟨by rw [Subalgebra.smul_def]; exact mul_mem a.2 hx1, ?_⟩
-    have := q.mul_mem_left a hx2
-    convert this using 1
-    apply Subtype.ext
-    simp [Subalgebra.smul_def]
+    exact q.mul_mem_left a hx2
 
 theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {x y : K} : y ∈ spanIn R {x} ↔ ∃ a ∈ R, y = a * x := by
   change y ∈ Submodule.span R {x} ↔ _

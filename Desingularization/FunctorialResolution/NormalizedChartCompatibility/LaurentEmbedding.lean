@@ -36,7 +36,7 @@ lemma toLaurent_coeff (s : Q.bigradedAlgebra) (ν : ℕ × ℕ) :
     (toLaurent Q s).coeff (castPairHom ν) = (s : AddMonoidAlgebra K (ℕ × ℕ)).coeff ν := by
   simp only [toLaurent, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
     Subalgebra.val_apply, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.mapDomain]
-  exact Finsupp.mapDomain_apply castPairHom_injective _ _
+  exact Finsupp.mapDomain_apply_of_injective castPairHom_injective _ _
 
 section
 

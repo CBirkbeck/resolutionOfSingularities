@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LocalUniformization.PosCharLocalUniformization
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Valuations.HenselRootSubalgebra
 open IntermediateField Polynomial
@@ -67,7 +68,7 @@ theorem exists_generator_valuation_one_other_roots_lt_one (hB : HenselizationIsI
       intro h
       rcases comp_eq_zero_iff.1 h with h | ⟨-, h⟩
       · exact minpoly.ne_zero hint h
-      · have := congrArg (coeff · 1) h
+      · have := congrArg (AddMonoidAlgebra.coeff · 1) h
         simp only [coeff_sub, coeff_C, coeff_C_mul, coeff_X_one] at this
         simp at this
         exact ha0 (congrArg Subtype.val this)

@@ -134,7 +134,7 @@ theorem attain_weights_rational (g : Gauge N) (hσ : Fintype.card σ ≤ N)
     have h1 := F.inv_le g hC'
     rw [← h.2] at h1
     exact (ENNReal.ofReal_le_ofReal_iff (g.psi_nonneg fun s => (hw'.1 s).1)).1 h1
-  exact g.rational_of_isMinOn_gaugePolytope hσ ⟨F.deg, fun x hx => hx.2.1⟩ hw hmin s
+  exact g.rational_of_isMinOn_gaugePolytope hσ (EE := EE) ⟨F.deg, by intro x hx; exact hx.2.1⟩ hw hmin s
 
 end MonicSystem
 

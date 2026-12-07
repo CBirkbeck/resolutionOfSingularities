@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.AffineBlowup
 import Desingularization.HironakaResolution.Blowup.AffineBlowupUniversalLift
@@ -96,7 +97,7 @@ theorem X_mem_nonZeroDivisors (R : Type u) [CommRing R] {σ : Type v} (i : σ) :
     intro x hx
     ext m
     have h := MvPolynomial.coeff_mul_X m i x
-    rw [hx, MvPolynomial.coeff_zero] at h
+    rw [hx, MvPolynomial.coeff_zero_apply] at h
     simp [← h]
   rw [mem_nonZeroDivisors_iff]
   exact ⟨fun x hx => key x (by rw [mul_comm]; exact hx), key⟩

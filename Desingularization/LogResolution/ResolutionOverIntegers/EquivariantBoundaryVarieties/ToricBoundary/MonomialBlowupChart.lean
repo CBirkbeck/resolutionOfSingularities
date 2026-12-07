@@ -8,8 +8,8 @@ universe u
 theorem fg_closure_union_of_finite {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) {T : Set (Fin r → ℤ)} (hT : T.Finite) :
     (AddSubmonoid.closure ((Q : Set (Fin r → ℤ)) ∪ T)).FG := by
   classical
-  obtain ⟨G, hG⟩ := hQ
-  refine ⟨G ∪ hT.toFinset, ?_⟩
+  obtain ⟨G, hG, -⟩ := hQ.exists_minimal_closure_eq
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑(G ∪ hT.toFinset), ?_, (G ∪ hT.toFinset).finite_toSet⟩
   rw [Finset.coe_union, Set.Finite.coe_toFinset, AddSubmonoid.closure_union, hG, AddSubmonoid.closure_union,
     AddSubmonoid.closure_eq]
 

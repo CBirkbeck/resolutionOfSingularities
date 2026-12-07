@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P]
 lemma coeff_pderiv {σ : Type} (b : σ) (f : MvPowerSeries σ P) (I : σ →₀ ℕ) :
     coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) = ((I b + 1 : ℕ) : P) * coeff (I + Finsupp.single b 1) f := rfl
 
-lemma pderiv_eq_mvPowerSeries_pderiv {σ : Type} (b : σ) (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f = MvPowerSeries.pderiv P b f := by
+lemma pderiv_eq_mvPowerSeries_pderiv {σ : Type} (b : σ) (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f = MvPowerSeries.pderiv (R := P) b f := by
   ext I; rw [coeff_pderiv, MvPowerSeries.coeff_pderiv, mul_comm]; push_cast; rfl
 
 lemma constantCoeff_pderiv {σ : Type} (b : σ) (f : MvPowerSeries σ P) :

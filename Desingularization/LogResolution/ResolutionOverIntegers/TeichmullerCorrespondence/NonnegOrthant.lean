@@ -8,10 +8,11 @@ def nonnegOrthant (s : ℕ) : AddSubmonoid (Fin s → ℤ) where
 
 theorem nonnegOrthant_fg (s : ℕ) : (nonnegOrthant s).FG := by
   classical
-  refine ⟨Finset.univ.image (fun i => (Pi.single i 1 : Fin s → ℤ)), le_antisymm ?_ ?_⟩
+  let generators := Finset.univ.image (fun i => (Pi.single i 1 : Fin s → ℤ))
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑generators, le_antisymm ?_ ?_, generators.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro a ha
-    simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ] at ha
+    simp only [generators, Finset.coe_image, Finset.coe_univ, Set.image_univ] at ha
     obtain ⟨i, rfl⟩ := ha
     intro j
     by_cases h : j = i <;> simp [h]
@@ -24,7 +25,7 @@ theorem nonnegOrthant_fg (s : ℕ) : (nonnegOrthant s).FG := by
     rw [e]
     refine AddSubmonoid.sum_mem _ fun i _ =>
       AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure ?_) _
-    simp
+    simp [generators]
 
 theorem mem_nonnegOrthant_of_nsmul_mem (s : ℕ) : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ nonnegOrthant s → a ∈ nonnegOrthant s := by
   intro a n hn h i

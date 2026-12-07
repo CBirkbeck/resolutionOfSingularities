@@ -96,11 +96,13 @@ theorem isMonomialIdeal_closure_mulIdeal_powIdeal (hB : SubalgebraSpectrumProper
   apply le_antisymm (α := Set K)
   · intro x hx
     rw [hML'] at hx
-    refine spanIn_mono (Y := I ∩ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback Xs π₀) R) (fun m hm => ⟨hm.1, ?_⟩) hx
-    obtain ⟨a, ha, rfl⟩ := hm.2
+    refine spanIn_mono (Y := I ∩ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback Xs π₀) R) ?_ hx
+    rintro m ⟨hm, a, ha, rfl⟩
+    refine ⟨hm, ?_⟩
     exact (hMonoidMonomialsAreMonomial K (Desingularization.LogRegularModels.pullback Xs π₀) R hRpt hπR lc a ha).1
   · intro x hx
-    rw [← hIspan]; exact spanIn_mono (fun m hm => hm.1) hx
+    rw [← hIspan]
+    exact spanIn_mono Set.inter_subset_left hx
 
 end IntegralUnitSeries
 

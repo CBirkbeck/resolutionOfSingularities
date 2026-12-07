@@ -32,8 +32,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.mem_span_of_localizationQuotientMap_eq_zero (y : Localization.AtPrime (P.comap (Ideal.Quotient.mk (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R}))))
     (hy : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.localizationQuotientMap p R P y = 0) :
-    y ∈ Ideal.span {algebraMap _ (Localization.AtPrime (P.comap (Ideal.Quotient.mk (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R}))))
-      (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R)} := by
+    y ∈ Ideal.span {(algebraMap _ (Localization.AtPrime (P.comap (Ideal.Quotient.mk (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R}))))
+      (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R))} := by
   unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.localizationQuotientMap at hy
   exact _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.QuotientRegularity.ker_localRingHom_quotient_le_span (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R) P (RingHom.mem_ker.2 hy)
 
@@ -42,8 +42,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   exact P.zero_mem
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.ker_localizationQuotientMap : RingHom.ker (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.localizationQuotientMap p R P) =
-    Ideal.span {algebraMap _ (Localization.AtPrime (P.comap (Ideal.Quotient.mk (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R}))))
-      (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R)} := by
+    Ideal.span {(algebraMap _ (Localization.AtPrime (P.comap (Ideal.Quotient.mk (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R}))))
+      (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R))} := by
   refine le_antisymm (_root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.QuotientRegularity.ker_localRingHom_quotient_le_span (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.modelRelation.{u} p R) P) ?_
   rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NodeModelRegularity.localizationQuotientMap_algebraMap,
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _), map_zero]

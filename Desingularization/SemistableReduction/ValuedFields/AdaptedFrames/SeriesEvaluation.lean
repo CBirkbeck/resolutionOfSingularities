@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.SeriesMatrix
 universe u
 namespace Desingularization.SemistableReduction.RegularModels.AnalyticFrame.CorrectionMatrix
@@ -31,7 +32,7 @@ lemma norm_evaluation_le (G : MvPolynomial (Fin U.M) (stalk U.K')) {c : ℝ} (hc
   calc _ ≤ c * 1 := by
         refine mul_le_mul (h β) ?_ (norm_nonneg _) hc
         rw [norm_prod]
-        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_approxRoot_le a)
     _ = c := mul_one c
 
@@ -43,7 +44,7 @@ lemma norm_evaluation_lt (G : MvPolynomial (Fin U.M) (stalk U.K'))
   calc _ ≤ ‖stalkInclusion U.K' (G.coeff β)‖ * 1 := by
         refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
         rw [norm_prod]
-        exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_approxRoot_le a)
     _ < 1 := by rw [mul_one]; exact h β
 
@@ -54,7 +55,7 @@ lemma norm_evaluation_lt_of_reduction (G : MvPolynomial (Fin U.M) (stalk U.K'))
     (h : map (IsLocalRing.residue (stalk U.K')) G = 0) : ‖(algebraEvaluation U G : P)‖ < 1 := by
   refine norm_evaluation_lt G fun β => ?_
   have := congrArg (coeff β) h
-  rw [coeff_map, coeff_zero, reduction_eq_zero_iff] at this
+  rw [coeff_map, MvPolynomial.coeff_zero_apply, reduction_eq_zero_iff] at this
   exact this
 
 variable (U) in

@@ -63,7 +63,7 @@ lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.Nonarc
 lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (c • f) := by
   intro ε hε
   by_cases hc : c = 0
-  · convert Set.finite_empty
+  · convert Set.finite_empty using 1
     ext I; simp [hc, hε]
   apply (hf (ε / ‖c‖) (div_pos hε (norm_pos_iff.2 hc))).subset
   intro I hI
@@ -71,7 +71,7 @@ lemma isRestricted_smul (c : P) {f : MvPowerSeries σ P} (hf : Desingularization
   rw [div_le_iff₀' (norm_pos_iff.2 hc)]; exact hI
 
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ P) := by
-  intro ε hε; convert Set.finite_empty; ext I; simp [hε]
+  intro ε hε; convert Set.finite_empty using 1; ext I; simp [hε]
 
 lemma isRestricted_sum_smul {ι : Type*} (s : Finset ι) (c : ι → P) (f : ι → MvPowerSeries σ P)
     (hf : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i)) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ i ∈ s, c i • f i) := by
@@ -102,7 +102,7 @@ lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x y : ι → P) {δ : 
     · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hx a)).trans ih
     · rw [norm_mul, norm_prod]
       exact (mul_le_of_le_one_right (norm_nonneg _)
-        (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hy i)).trans (hxy a)
+        (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hy i)).trans (hxy a)
 
 lemma norm_pow_sub_pow_le {x y : P} (n : ℕ) {δ : ℝ} (hδ : 0 ≤ δ) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
     (hxy : ‖x - y‖ ≤ δ) : ‖x ^ n - y ^ n‖ ≤ δ := by

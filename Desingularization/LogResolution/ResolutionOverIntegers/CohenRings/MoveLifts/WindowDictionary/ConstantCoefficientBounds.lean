@@ -49,7 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e, Valuation.map_neg, map_mul]
   refine le_trans (mul_le_of_le_one_right zero_le (Vp.le_one _)) ?_
   rw [map_prod, map_prod]
-  refine Finset.prod_le_prod (fun i _ => zero_le) (fun i _ => ?_)
+  refine Finset.prod_le_prod₀ (fun i _ => zero_le) (fun i _ => ?_)
   rw [map_pow, map_pow]
   by_cases hi : i ∈ C.xs
   · obtain ⟨w, -, hw⟩ := hL.1 i hi

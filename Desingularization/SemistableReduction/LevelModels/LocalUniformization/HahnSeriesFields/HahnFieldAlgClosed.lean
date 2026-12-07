@@ -61,7 +61,7 @@ theorem exists_norm_sub_C_lt_one_of_integral [IsAlgClosed κ] {L : Type*} [Norme
   let q : κ[X] := p.sum fun i a => monomial i (a.coeff 0)
   have hq : ∀ n, q.coeff n = (p.coeff n).coeff 0 := by
     intro n
-    simp only [q, Polynomial.sum, finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq']
+    simp only [q, Polynomial.sum, finsetSum_coeff, coeff_monomial_apply, Finset.sum_ite_eq']
     split_ifs with h
     · rfl
     · rw [notMem_support_iff.1 h, RealHahnSeriesField.coeff_zero]

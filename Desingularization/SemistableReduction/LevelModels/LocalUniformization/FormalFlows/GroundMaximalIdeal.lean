@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.EmbeddingToChartRing
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.ImmediateExtensions
 noncomputable section
@@ -146,7 +147,7 @@ theorem exists_finset_norm_lt_one_of_norm_eq {L : IntermediateField k Ω} (φ : 
       have h5 : π (q - q') = 0 := by rw [map_sub, hqq, sub_self]
       rw [hπ] at h5
       have h6 := congrArg (MvPolynomial.coeff a) h5
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h6
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h6
       exact Ideal.Quotient.eq_zero_iff_mem.1 h6
     have h8 := (aevalNormLtOneIdeal ϑ H₀ h1ϑ).add_mem hker (hle hq')
     rw [sub_add_cancel] at h8

@@ -92,7 +92,7 @@ theorem norm_frobenius_le (K' Kj : Subfield Q) (e : ℕ)
   have hmon1 : ∀ J, ‖mon J‖ ≤ 1 := by
     intro J
     simp only [hmon, Finsupp.prod, norm_prod, norm_pow]
-    exact Finset.prod_le_one (fun i _ => by positivity)
+    exact Finset.prod_le_one₀ (fun i _ => by positivity)
       fun i _ => pow_le_one₀ (norm_nonneg _) (hy i)
   have hmonq : ∀ J : Fin m →₀ ℕ, (J.prod fun i k => (y ^ p ^ e) i ^ k) = mon J ^ p ^ e := by
     intro J

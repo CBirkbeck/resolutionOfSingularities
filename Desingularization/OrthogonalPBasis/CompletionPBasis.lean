@@ -55,7 +55,7 @@ theorem isOrthonormalPBasis_toCompletion [CharP F p] {u : Fin n → F} (hu : IsO
     refine ⟨A, ?_⟩
     have hlim2 : Tendsto (fun k => ∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * toCompletion F (pthPowerExpansion hu (y k) R) ^ p)
         atTop (𝓝 (∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * A R ^ p)) :=
-      tendsto_finset_sum _ fun R _ => tendsto_const_nhds.mul ((hA R).pow p)
+      tendsto_finsetSum _ fun R _ => tendsto_const_nhds.mul ((hA R).pow p)
     have heq : (fun k => ∑ R, (∏ m, toCompletion F (u m) ^ (R m : ℕ)) * toCompletion F (pthPowerExpansion hu (y k) R) ^ p) = s := by
       funext k
       rw [← hy k]

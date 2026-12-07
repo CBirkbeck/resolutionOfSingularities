@@ -225,7 +225,7 @@ private theorem exists_finset_isExponent_mem_closure (hD : IsDiscreteBase vk) : 
     obtain ⟨n, w, hw, h⟩ := exists_eq_uniformizer_zpow_mul_of_isDiscreteBase hD (Q.L.t s i : k) (Units.ne_zero _)
     exact ⟨n, by rw [h, map_mul, hw, mul_one, map_zpow₀]⟩
   choose tt htt using hex
-  obtain ⟨G0, hG0⟩ := Desingularization.SemistableReduction.LevelSubrings.levelMonoid_fg tt
+  obtain ⟨G0, hG0, -⟩ := (Desingularization.SemistableReduction.LevelSubrings.levelMonoid_fg tt).exists_minimal_closure_eq
   set G := (G0.filter (· ≠ 0)).image Q.levelExponentHom ∪ Finset.univ.image Q.freeParameterSingleExponent with hG
   refine ⟨G, ?_, ?_⟩
   · intro g hg

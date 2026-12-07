@@ -12,7 +12,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] 
 lemma coeff_pderiv (l : σ) (G : MvPowerSeries σ P) (J : σ →₀ ℕ) :
     coeff J (pairing l G) = ((J l + 1 : ℕ) : P) * coeff (J + Finsupp.single l 1) G := rfl
 
-lemma pderiv_eq (l : σ) (G : MvPowerSeries σ P) : pairing l G = pderiv P l G := by
+lemma pderiv_eq (l : σ) (G : MvPowerSeries σ P) : pairing l G = MvPowerSeries.pderiv (R := P) l G := by
   ext I; rw [MvPowerSeries.coeff_pderiv, coeff_pderiv]; push_cast; ring
 
 lemma pderiv_mul (l : σ) (G H : MvPowerSeries σ P) : pairing l (G * H) = G * pairing l H + H * pairing l G := by

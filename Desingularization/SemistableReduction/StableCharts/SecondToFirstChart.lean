@@ -156,7 +156,7 @@ theorem norm_extendedEmbedding_lt_one (Z : LaterGaussExtension Y) {f : Ω} (hf :
     have a1 : ‖Z.R₁.x i0‖ < 1 := by
       have := (Z.R₁.x_mem i0).2; rw [normValuation_apply] at this; exact_mod_cast this
     have a2 : ∏ i ∈ Finset.univ.erase i0, ‖Z.R₁.x i‖ ≤ 1 :=
-      Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => by
+      Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => by
         have := (Z.R₁.x_mem i).2; rw [normValuation_apply] at this; exact_mod_cast this.le
     calc ‖Z.R₁.x i0‖ * _ ≤ ‖Z.R₁.x i0‖ * 1 := mul_le_mul_of_nonneg_left a2 (norm_nonneg _)
       _ < 1 := by rw [mul_one]; exact a1

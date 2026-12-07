@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.ChartAtlas
 import Desingularization.HenselianFunctions.OverconvergentEvaluation
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
@@ -121,7 +122,7 @@ theorem nnnorm_apply_eq_valuation_of_eq_unit_mul_monomial {j : 𝒜.ι} {π : �
   have hu1 := nnnorm_eq_one_of_norm_eq_one (norm_apply_eq_one_of_valuation_eq_one 𝒜 hπ hu hv)
   have e1 : π ⟨f, hf⟩ * π ⟨_, hq⟩ = π ⟨u, hu⟩ * π ⟨_, hp⟩ := by
     rw [← map_mul, ← map_mul]; congr 1; exact Subtype.ext key
-  have e2 := congrArg nnnorm e1
+  have e2 := congrArg (fun x : F => ‖x‖₊) e1
   rw [nnnorm_mul, nnnorm_mul, hqn, hpn, hu1, one_mul] at e2
   have e3 : v f * v (∏ y ∈ 𝒜.X j, y ^ (-a y).toNat) = v u * v (∏ y ∈ 𝒜.X j, y ^ (a y).toNat) := by
     rw [← map_mul, ← map_mul, key]
@@ -196,7 +197,7 @@ theorem injective_evalPoint_of_isGaussPoint {P : K →ₐ[k] F} {e : ℕ} {s : F
     simpa [restrictPoint, ν'] using h0
   rw [map_eq_zero_iff P (fun a b h => (P : K →+* F).injective h)] at h3
   have h4 : coeff d p = 0 := by simpa [hν] using h3
-  rw [h4, coeff_zero]
+  rw [h4, MvPolynomial.coeff_zero_apply]
 
 theorem eq_of_mem_centredPoints_of_comp_inclusion_eq {i j : 𝒜.ι} (h : 𝒜.le i j) {π π' : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j)
     (he : π.comp (Subring.inclusion (𝒜.le_R i j h)) = π'.comp (Subring.inclusion (𝒜.le_R i j h))) :

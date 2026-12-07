@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.GaussTuples
 open IntermediateField Polynomial
 open scoped NNReal
@@ -38,7 +39,7 @@ def polyEvalSubalgebra {l : IntermediateField k Ω} (R : Subalgebra k Ω) {N : �
     exact sum_mem fun x _ => mul_mem (hP _) (hQ _)
   add_mem' := by
     rintro _ _ ⟨P, hP, rfl⟩ ⟨Q, hQ, rfl⟩
-    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add]; exact add_mem (hP d) (hQ d), (map_add _ _ _).symm⟩
+    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add_apply]; exact add_mem (hP d) (hQ d), (map_add _ _ _).symm⟩
   algebraMap_mem' c := by
     classical
     refine ⟨MvPolynomial.C (algebraMap k l c), fun d => ?_, by rw [MvPolynomial.aeval_C]; rfl⟩

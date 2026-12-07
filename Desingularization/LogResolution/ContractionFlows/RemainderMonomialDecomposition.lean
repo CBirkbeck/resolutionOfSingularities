@@ -59,7 +59,7 @@ theorem norm_det_le_one {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Matrix �
   have h1 : ‖(((Equiv.Perm.sign σ' : ℤˣ) : ℤ) : P)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ') with h | h <;> simp [h]
   have h2 : ‖∏ i, A (σ' i) i‖ ≤ 1 := by
-    rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+    rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA _ _
   calc _ ≤ (1 : ℝ) * 1 := by
         refine mul_le_mul ?_ h2 (norm_nonneg _) zero_le_one
         simpa using h1

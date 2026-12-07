@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.AdditiveCoordinateChange
 open MvPolynomial
 
@@ -73,7 +74,7 @@ lemma evalAdditivePolynomial_X_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ �
     evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_evalAdditivePolynomial_X d α l i hi, h0, coeff_zero]
+  rw [← coeff_evalAdditivePolynomial_X d α l i hi, h0, MvPolynomial.coeff_zero_apply]
 
 theorem hasAdditiveNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), occurringDegreeSum d α ≤ n → (∃ l, VariableOccurs d α l) →
     HasAdditiveNormalForm p (evalAdditivePolynomial p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by

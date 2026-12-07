@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltPropositions
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ValuationLtOneIdeal
 
@@ -51,7 +52,7 @@ lemma exists_v_eval_eq_one_of_coeff_eq_one (V : PerfectCompleteValuation p O) {�
   have hne : MvPolynomial.map f G ≠ 0 := by
     intro h
     have := congrArg (MvPolynomial.coeff m0) h
-    rw [MvPolynomial.coeff_map, h0, map_one, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, h0, map_one, MvPolynomial.coeff_zero_apply] at this
     exact one_ne_zero this
   obtain ⟨x, hx⟩ : ∃ x : σ → O ⧸ valLtOneIdeal V, MvPolynomial.eval x (MvPolynomial.map f G) ≠ 0 := by
     by_contra hall

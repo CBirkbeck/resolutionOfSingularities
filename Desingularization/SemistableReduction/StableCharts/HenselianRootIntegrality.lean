@@ -59,7 +59,15 @@ theorem isIntegral_of_root_of_monic {K : IntermediateField k Ω} (C : MonomialCh
   have hl : P ∈ lifts (algebraMap (integralClosure C.R Ω) Ω) :=
     (lifts_iff_coeff_lifts P).2 fun n => ⟨⟨P.coeff n, (mem_integralClosure_iff _ _).2 (hc n)⟩, rfl⟩
   obtain ⟨Q, hQ, -, hQm⟩ := lifts_and_natDegree_eq_and_monic hl hm
-  exact isIntegral_trans (A := integralClosure C.R Ω) x ⟨Q, hQm, by rw [← eval_map, hQ]; exact hx⟩
+  have hQx : IsIntegral (integralClosure C.R Ω) x :=
+    ⟨Q, hQm, by rw [← eval_map, hQ]; exact hx⟩
+  let A := integralClosure C.R Ω
+  letI : Algebra A Ω := A.toAlgebra
+  letI : Algebra C.R Ω := C.R.toAlgebra
+  letI : Algebra C.R A := A.algebra
+  letI : IsScalarTower C.R A Ω :=
+    IsScalarTower.of_algebraMap_eq (R := C.R) (S := A) (A := Ω) fun _ => rfl
+  exact isIntegral_trans (R := C.R) (A := A) x hQx
 
 theorem isIntegral_eval {K : IntermediateField k Ω} (C : MonomialChart w K) {P : Polynomial Ω}
     (hc : ∀ i, IsIntegral C.R (P.coeff i)) {x : Ω} (hx : IsIntegral C.R x) :

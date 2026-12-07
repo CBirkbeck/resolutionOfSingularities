@@ -58,8 +58,8 @@ noncomputable abbrev Ts (H : BezoutChartData ϖ ϖ' m a' u x y v Mi M c) : Type 
   ToricModel O' (monomialCone (nr Mi a' c)) ⟨q₀ Mi a' c H.hc, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one (Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.coordinate_oneGen Mi a' c H.hc)⟩ s ϖ'
 
 noncomputable abbrev Bs : Type u := AddMonoidAlgebra O' (monomialCone (nr Mi a' c)) ⧸
-  Ideal.span {AddMonoidAlgebra.single (⟨q₀ Mi a' c H.hc, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one (Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.coordinate_oneGen Mi a' c H.hc)⟩ : monomialCone (nr Mi a' c))
-    (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone (nr Mi a' c))) ϖ'}
+  Ideal.span {(AddMonoidAlgebra.single (⟨q₀ Mi a' c H.hc, Desingularization.SemistableModelConstruction.ToricModels.mem_monomialCone_of_forall_eq_one (Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.coordinate_oneGen Mi a' c H.hc)⟩ : monomialCone (nr Mi a' c))
+    (1 : O') - algebraMap O' (AddMonoidAlgebra O' (monomialCone (nr Mi a' c))) ϖ')}
 
 noncomputable def cT : Bs H →+* Ts H := MvPolynomial.C
 
@@ -150,7 +150,7 @@ instance : Algebra.Etale (Ps H) (As H) := RingHom.etale_algebraMap.1 H.het
 
 abbrev Cs : Type u := Ts H ⊗[Ps H] As H
 
-noncomputable def ιT : Ts H →+* Cs H := algebraMap (Ts H) (Cs H)
+noncomputable def ιT : Ts H →+* Cs H := Algebra.TensorProduct.includeLeftRingHom
 
 noncomputable def ιA : As H →+* Cs H := Algebra.TensorProduct.includeRight.toRingHom
 

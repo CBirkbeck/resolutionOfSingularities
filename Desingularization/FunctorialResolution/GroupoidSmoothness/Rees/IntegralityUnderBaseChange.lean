@@ -47,7 +47,7 @@ lemma integralOverIdeal_self_iff {R : Type u} [CommRing R] (I : Ideal R) (r : R)
     have hmem : ∀ i, monomial i (a i) ∈ reesAlgebra I := fun i => by
       rw [mem_reesAlgebra_iff]
       intro j
-      rw [Polynomial.coeff_monomial]
+      rw [Polynomial.coeff_monomial_apply]
       split_ifs with hij
       · subst hij; exact ha _
       · exact zero_mem _

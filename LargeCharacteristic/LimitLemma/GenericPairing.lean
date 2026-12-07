@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open Matrix
@@ -20,7 +21,7 @@ theorem genericPairing_det_updateRow {R : Type*} [CommRing R] {n : ℕ}
 theorem genericPairing_det_updateRow_one {R : Type*} [CommRing R] {n : ℕ} (l0 : Fin n)
     (v : Fin n → R) : ((1 : Matrix (Fin n) (Fin n) R).updateRow l0 v).det = v l0 := by
   rw [genericPairing_det_updateRow, adjugate_one]
-  simp [one_apply]
+  simp [Matrix.one_apply]
 
 private theorem genericPairing_poly_ne_zero {F : Type*} [Field F] {n : ℕ} (i0 : Fin n)
     (ℓ : Fin n → F) (hℓ : ℓ ≠ 0) :
@@ -56,7 +57,7 @@ private theorem genericPairing_poly_ne_zero {F : Type*} [Field F] {n : ℕ} (i0 
         apply hi
         have h' := congrArg σ h
         simpa [σ, Equiv.swap_apply_self, Equiv.swap_apply_left] using h'
-      simp only [submatrix_apply, id, updateRow_ne hs, updateRow_ne hi, of_apply, one_apply,
+      simp only [submatrix_apply, id, updateRow_ne hs, updateRow_ne hi, of_apply, Matrix.one_apply,
         σ, Equiv.swap_apply_self]
       by_cases hij : j = i
       · simp [hij]
@@ -108,7 +109,7 @@ theorem genericPairing_det_g_ne_zero {F L : Type*} [Field F] [CommRing L] [IsDom
     have hM : (MvPolynomial.eval (fun ij : Fin n × Fin n => if ij.1 = ij.2 then (1 : F) else 0)).mapMatrix
         (Matrix.of fun i j => (MvPolynomial.X (i, j) : MvPolynomial (Fin n × Fin n) F)) = 1 := by
       ext i j
-      simp [one_apply]
+      simp [Matrix.one_apply]
     rw [hM, det_one] at h1
     exact one_ne_zero h1
   rw [← key]

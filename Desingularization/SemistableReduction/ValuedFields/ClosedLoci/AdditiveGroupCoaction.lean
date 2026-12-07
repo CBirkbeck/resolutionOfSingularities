@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.RelativeQuotient
 namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.UnipotentGroups
 
@@ -25,7 +26,7 @@ theorem coaction_eq [Infinite κ] (hgen : Algebra.adjoin κ (Set.range b) = ⊤)
     have h2 : (fun i => eval (algebraMap κ A t) (∑ j, C (b j) * (γ i j).map (algebraMap κ A))) =
         fun i => ∑ j, (γ i j).eval t • b j := by
       funext i
-      simp only [eval_finset_sum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
+      simp only [eval_finsetSum, eval_mul, eval_C, eval_map, eval₂_at_apply, Algebra.smul_def]
       exact Finset.sum_congr rfl fun j _ => mul_comm _ _
     rw [h2] at h1
     exact h1.trans (hrel t F hF)
@@ -102,18 +103,19 @@ theorem additiveGroup_commute [Infinite κ] (hb : LinearIndependent κ b) (hgen 
       apply Polynomial.funext (R := κ)
       intro t
       have := congrFun (congrFun (hc t) i) k
-      simpa [Matrix.mul_apply, eval_finset_sum] using this
-    have := congrArg (coeff · m) this
+      simpa [Matrix.mul_apply, eval_finsetSum] using this
+    have := congrArg (fun q : Polynomial κ => q.coeff m) this
     simpa [finsetSum_coeff, coeff_mul_C, coeff_C_mul] using this
   have key : γA.comp (g : A →ₐ[κ] A) = (Polynomial.mapAlgHom (g : A →ₐ[κ] A)).comp γA := by
     refine AlgHom.ext_of_adjoin_eq_top hgen ?_
     rintro _ ⟨i, rfl⟩
-    ext m
+    apply Polynomial.ext
+    intro m
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Polynomial.coe_mapAlgHom, coeff_map]
     have hgx : ∀ x, (g : A →ₐ[κ] A) x = g x := fun _ => rfl
     simp only [AlgEquiv.coe_toAlgHom, AlgHom.coe_toRingHom, RingHom.coe_coe, hgx]
     rw [additiveGroup_coeff hgb, matrix_apply hb g hg i, map_sum, finsetSum_coeff, map_sum]
-    simp only [map_smul, coeff_smul, additiveGroup_coeff hgb, matrix_apply hb g hg, Finset.smul_sum, smul_smul]
+    simp only [map_smul, Polynomial.coeff_smul, additiveGroup_coeff hgb, matrix_apply hb g hg, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     conv_rhs => rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]

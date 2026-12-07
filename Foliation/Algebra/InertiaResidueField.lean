@@ -107,7 +107,7 @@ theorem exists_residue_generator_inertia_lift [FiniteDimensional K0 L] :
     refine ⟨Algebra.IsIntegral.isIntegral x, ?_⟩
     have hx : IsSeparable K0 (x : L) :=
       mem_separableClosure_iff.1 (IntermediateField.mem_inf.1 x.2).2
-    exact IsSeparable.of_algHom Es.val hx
+    exact IsSeparable.of_algHom _ Es.val hx
   obtain ⟨α, hα⟩ := Field.exists_primitive_element K0 Es
   have hαE : (α : L) ∈ E := (IntermediateField.mem_inf.1 α.2).1
   obtain ⟨b0, a, ha, hba⟩ := mem_adjoin_residueMap_eq_div Q p K0 L (α : L) hαE

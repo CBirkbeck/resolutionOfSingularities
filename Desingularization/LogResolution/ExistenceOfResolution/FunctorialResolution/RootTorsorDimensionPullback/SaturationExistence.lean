@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     refine ⟨k, ?_⟩
     rw [← map_pow, ← map_mul]
     exact Ideal.mem_map_of_mem _ hk
-  · rw [← IsLocalization.map_comap (Submonoid.powers f) S (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.saturationIdeal (A.map ρ) (ρ t)), hρ,
+  · rw [← IsLocalization.map_under (Submonoid.powers f) S (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RootTorsorDimensionPullback.saturationIdeal (A.map ρ) (ρ t)), hρ,
       Ideal.map_le_iff_le_comap]
     rintro x ⟨k, hk⟩
     rw [hρ] at hk

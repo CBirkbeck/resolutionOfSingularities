@@ -54,7 +54,7 @@ end
 section
 variable {X W B : Scheme.{u}} {b : B ⟶ X} {ν : W ⟶ B} {I : X.IdealSheafData} {g : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.ExponentDescent.Grading X} {U : X.affineOpens}
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradingOnNormalizedBlowup.chartGenerators (I : X.IdealSheafData) (a : Γ(X, U.1)) (v : Γ(X, X.basicOpen a)) : Set Γ(X, X.basicOpen a) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradingOnNormalizedBlowup.chartGenerators (I : X.IdealSheafData) (a : Γ(X, U.1)) (v : Γ(X, X.basicOpen a)) : Set Γ(X, X.basicOpen a) :=
   Set.range (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradingOnNormalizedBlowup.restrictToBasicOpen a) ∪ {z | ∃ k ∈ I.ideal U, z = _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradingOnNormalizedBlowup.restrictToBasicOpen a k * v}
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.GradingOnNormalizedBlowup.pow_mul_mem_closure_chartGenerators {a : Γ(X, U.1)} {v : Γ(X, X.basicOpen a)} : ∀ n : ℕ, ∀ r ∈ I.ideal U ^ n,

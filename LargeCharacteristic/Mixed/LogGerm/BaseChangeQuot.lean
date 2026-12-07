@@ -614,7 +614,7 @@ theorem logBaseChangeQuot_fs_of [IsNoetherianRing D₁] [IsNoetherianRing D₂] 
     rw [← hmQ₁, Ideal.map_map, Ideal.quotientMap_comp_mk, ← Ideal.map_map, ← hmQ₂]
     exact Ideal.map_mono hθm
   have : IsLocalHom (Ideal.quotientMap (P.map θ) θ Ideal.le_comap_map) :=
-    ((local_hom_TFAE _).out 2 0).mp hρ'm
+    ((local_hom_TFAE _).out 3 1).mp hρ'm
   have hp1 : ((ringChar (ResidueField O₁) : ℕ) : D₁ ⧸ P) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk P), Ideal.Quotient.eq_zero_iff_mem]
     exact hpP
@@ -729,7 +729,7 @@ theorem logBaseChangeQuot_sep_of [IsNoetherianRing D₁] [IsNoetherianRing D₂]
       maximalIdeal (D₂ ⧸ P.map θ) := by
     rw [← hmQ₁, Ideal.map_map, Ideal.quotientMap_comp_mk, ← Ideal.map_map, hθm, hmQ₂]
   have : IsLocalHom (Ideal.quotientMap (P.map θ) θ Ideal.le_comap_map) :=
-    ((local_hom_TFAE _).out 2 0).mp hρ'm.le
+    ((local_hom_TFAE _).out 3 1).mp hρ'm.le
   have hp1 : ((ringChar (ResidueField O₁) : ℕ) : D₁ ⧸ P) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk P), Ideal.Quotient.eq_zero_iff_mem]
     exact hpP

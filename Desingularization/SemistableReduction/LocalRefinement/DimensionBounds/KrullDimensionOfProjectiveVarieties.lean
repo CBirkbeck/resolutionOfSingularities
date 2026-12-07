@@ -48,7 +48,7 @@ theorem exists_ringKrullDim_le_of_finiteType (k : Type u) [Field k] (A : Type u)
         ringKrullDim_le_of_surjective (f : MvPolynomial (Fin n) k →+* A) hf
     _ = (n : WithBot ℕ∞) := by
       rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
-        Nat.card_eq_fintype_card, Fintype.card_fin, zero_add]
+        ENat.card_eq_coe_fintype_card, Fintype.card_fin, zero_add, WithBot.coe_natCast]
 
 section
 variable {k : Type u} [Field k] {X : Scheme.{u}} (s : X ⟶ Spec (CommRingCat.of k))
@@ -112,7 +112,7 @@ theorem topologicalKrullDim_projectiveSpace_le :
     (isInducing_projectiveToPrimeSpectrum k N).topologicalKrullDim_le
   refine h1.trans (le_of_eq ?_)
   rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _, MvPolynomial.ringKrullDim_of_isNoetherianRing,
-    ringKrullDim_eq_zero_of_field, Nat.card_eq_fintype_card, Fintype.card_fin, zero_add]
+    ringKrullDim_eq_zero_of_field, ENat.card_eq_coe_fintype_card, Fintype.card_fin, zero_add, WithBot.coe_natCast]
 end
 
 end DimensionBounds

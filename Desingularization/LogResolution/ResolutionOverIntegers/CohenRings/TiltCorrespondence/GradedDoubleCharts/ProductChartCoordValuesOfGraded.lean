@@ -71,8 +71,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine zc'.C.α_zero l fun hl => ?_
     obtain ⟨l', h', -⟩ := (hxs' l).1 hl
     rw [h] at h'; exact Sum.inr_ne_inl h'
-  have hpi' : ∀ R ∈ spec zc'.A, pullback F₂.X F₂.π R = spanIn R {∏ i, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ (fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc' (σ'.symm (Sum.inl l)))
-      (fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc' (σ'.symm (Sum.inr i))) (Sum.inl i) ^ α i} := by
+  have hpi' : ∀ R ∈ spec zc'.A, pullback F₂.X F₂.π R = spanIn R {(∏ i, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ (fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc' (σ'.symm (Sum.inl l)))
+      (fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc' (σ'.symm (Sum.inr i))) (Sum.inl i) ^ α i)} := by
     intro R hR
     rw [hA', ← hB] at hR
     rw [hpi R hR]

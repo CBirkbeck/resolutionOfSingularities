@@ -37,10 +37,10 @@ structure DefinesLevelModel (A : Desingularization.SemistableReduction.TerminalP
   pow : ContainsUniformizerPow L (L.formSpace A.variety) 𝔰
   sst : IsStrictlyStable A L (L.formSpace A.variety) 𝔰
 
-abbrev levelModel (A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE) (L : FunctionFieldForm g A.K) (𝔰 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L.valuation L.FormField :=
+noncomputable abbrev levelModel (A : Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.LocalizedFrame g.vE) (L : FunctionFieldForm g A.K) (𝔰 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace L.valuation L.FormField :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalizedBlowup (L.formSpace A.variety) 𝔰
 
-def extendedIdeal {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K) (𝔰 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K :=
+noncomputable def extendedIdeal {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K) (𝔰 : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf L.valuation L.FormField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K :=
   fun R => L.extendIdeal R (𝔰 (L.restrictSubalgebra R))
 
 def IsCenterInFunctionFieldForm {K : Type u} [Field K] [Algebra g.Eb K] (L : FunctionFieldForm g K) (z : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.SeminormPoint g.vE K) (S : Subalgebra L.valuation.integer L.FormField) : Prop :=

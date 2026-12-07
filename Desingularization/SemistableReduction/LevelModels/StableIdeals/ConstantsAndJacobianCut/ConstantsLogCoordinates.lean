@@ -82,7 +82,7 @@ noncomputable def toConstantsLogCoord {R : Subalgebra vk.integer K} {πR : Set K
   Q := ⊥
   y := C.y
   W := C.W
-  fg := ⟨∅, by simp⟩
+  fg := (AddSubmonoid.fg_iff _).2 ⟨∅, AddSubmonoid.closure_empty, Set.finite_empty⟩
   sat := fun a n _ _ => AddSubmonoid.mem_bot.2 (Subsingleton.elim _ _)
   gen := eq_top_iff.2 fun x _ => by rw [Subsingleton.elim x 0]; exact zero_mem _
   maxl := by

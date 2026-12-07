@@ -222,7 +222,7 @@ noncomputable def derivationExtendIntegralClosure (D : Derivation R A A) :
     (fun y z => Subtype.ext (by simp [Derivation.leibniz]))
 
 lemma derivationExtendIntegralClosure_algebraMap (D : Derivation R A A) (a : A) :
-    derivationExtendIntegralClosure R D (algebraMap A (integralClosure A K) a) = algebraMap A (integralClosure A K) (D a) :=
+    derivationExtendIntegralClosure R (K := K) D (algebraMap A (integralClosure A K) a) = algebraMap A (integralClosure A K) (D a) :=
   Subtype.ext (by simp [derivationExtendIntegralClosure, derivationExtendFractionField_algebraMap])
 
 omit [IsNoetherianRing A] [Algebra ℚ A] in
@@ -260,7 +260,7 @@ theorem seidenbergDerivationIntegralClosure : SeidenbergDerivationIntegralClosur
   · intro R A K _ _ _ _ _ _ _ _ _ D hD x hx
     exact derivation_mem_integralClosure_of_fractionField (D.restrictScalars ℤ) hD x hx
   · intro R A K _ _ _ _ _ _ _ _ _ _ _ D
-    exact ⟨derivationExtendIntegralClosure R D, derivationExtendIntegralClosure_algebraMap R D, fun D' h' => derivation_integralClosure_ext R D D' (derivationExtendIntegralClosure R D) h'
+    exact ⟨derivationExtendIntegralClosure R (K := K) D, derivationExtendIntegralClosure_algebraMap R D, fun D' h' => derivation_integralClosure_ext R D D' (derivationExtendIntegralClosure R (K := K) D) h'
       (derivationExtendIntegralClosure_algebraMap R D)⟩
 
 end Foliation.Algebra

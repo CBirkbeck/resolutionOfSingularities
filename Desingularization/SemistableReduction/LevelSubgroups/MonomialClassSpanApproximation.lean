@@ -22,7 +22,7 @@ lemma norm_evalCoeffField_lt_one (Gp : MvPolynomial (Fin U.M) U.K') (h : ∀ γ,
   rw [norm_mul]
   have h2 : ‖∏ i ∈ d.support, U.x i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (U.aff.1 a).2
   calc ‖U.K'.subtype (Gp.coeff d)‖ * ‖∏ i ∈ d.support, U.x i ^ d i‖ ≤ ‖U.K'.subtype (Gp.coeff d)‖ * 1 :=
         mul_le_mul_of_nonneg_left h2 (norm_nonneg _)

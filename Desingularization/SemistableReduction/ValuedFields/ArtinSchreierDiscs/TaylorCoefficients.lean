@@ -34,7 +34,7 @@ lemma constantCoeff_taylorCoeff (f : MvPowerSeries (Fin j) P) : constantCoeff (t
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorCoeff, mixedCoeff_zero, one_mul, add_zero]
 
 lemma coeff_single_taylorCoeff (f : MvPowerSeries (Fin j) P) (l : Fin j) :
-    coeff (Finsupp.single l 1) (taylorCoeff f) = pderiv P l f := by
+    coeff (Finsupp.single l 1) (taylorCoeff f) = MvPowerSeries.pderiv (R := P) l f := by
   ext J
   rw [coeff_taylorCoeff, mixedCoeff_single, MvPowerSeries.coeff_pderiv]
   push_cast

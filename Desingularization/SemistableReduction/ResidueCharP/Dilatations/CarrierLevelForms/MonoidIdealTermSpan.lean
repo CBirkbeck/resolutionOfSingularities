@@ -201,7 +201,7 @@ theorem mem_termSpan_colon_of_monomialTerm_mul_mem (hQ : IsValuedMonoid vk Q) (h
   right
   refine ⟨h1, ?_⟩
   have hv : ψ (((q.2, 0) : BasisIndex r s) + i) = q.1 * φ i := by
-    rw [← heq, Finsupp.smul_apply, Finsupp.mapDomain_apply (add_right_injective _), smul_eq_mul]
+    rw [← heq, Finsupp.smul_apply, Finsupp.mapDomain_apply_of_injective (add_right_injective _), smul_eq_mul]
   rcases hψ (((q.2, 0) : BasisIndex r s) + i) with h2 | h2
   · rw [hv] at h2; exact absurd h2 (mul_ne_zero hq0 h1.2)
   · rw [hv] at h2; exact h2

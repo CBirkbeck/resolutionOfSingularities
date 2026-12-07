@@ -12,7 +12,7 @@ lemma norm_monomialEval_le_one {u : Fin j → H} (hu : ∀ m, ‖u m‖ ≤ 1) {
     ‖monomialEval u K‖ ≤ 1 := by
   unfold monomialEval
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => by positivity) fun m _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => by positivity) fun m _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hu m)
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RationalModuloPowers
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.RescaledSeries
@@ -102,7 +103,7 @@ lemma coeff_mul_mem_of_coeff_mem {h h' : MvPolynomial σ K} (hh : ∀ d, h.coeff
   exact A.sum_mem fun x _ => A.mul_mem (hh _) (hh' _)
 
 lemma coeff_add_mem_of_coeff_mem {h h' : MvPolynomial σ K} (hh : ∀ d, h.coeff d ∈ A) (hh' : ∀ d, h'.coeff d ∈ A) :
-    ∀ d, (h + h').coeff d ∈ A := fun d => by rw [MvPolynomial.coeff_add]; exact A.add_mem (hh d) (hh' d)
+    ∀ d, (h + h').coeff d ∈ A := fun d => by rw [MvPolynomial.coeff_add_apply]; exact A.add_mem (hh d) (hh' d)
 
 lemma coeff_zero_mul_eq_one_of_eq_one (h h' : MvPolynomial σ K) (e : h.coeff 0 = 1) (e' : h'.coeff 0 = 1) : (h * h').coeff 0 = 1 := by
   have := map_mul (MvPolynomial.constantCoeff (σ := σ) (R := K)) h h'

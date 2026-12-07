@@ -179,7 +179,9 @@ theorem mem_termIdealSpan_of_isUnitIn_mul_mem (C : ChartHypotheses vk Q e z S) (
       have : monomialTerm e u * x = (monomialTerm e u * x - monomialTerm e q₀ * y) + monomialTerm e q₀ * y := by ring
       rw [this]; exact add_mem_termIdealSpan hd (monomialTerm_mul_mem_termIdealSpan_of_mem_colon hQ h𝔟 hq₀ hyP)
     have h2 := mem_termIdealSpan_colon_of_monomialTerm_mul_mem hQ C.ind h𝔟 C.le C.flat hu.1 hx h1
-    refine termIdealSpan_mono (fun q'' hq'' => hsat _ hq''.1 u hu ?_) h2
+    refine termIdealSpan_mono ?_ h2
+    intro q'' hq''
+    refine hsat _ hq''.1 u hu ?_
     rw [pairMul_comm]; exact hq''.2
 
 theorem inter_termIdealSpan_eq (C : ChartHypotheses vk Q e z S) (hPr : FacePrimesArePrime Q e S) (hSS' : S ≤ S') (hloc' : span S' (nonunitsIn S') = nonunitsIn S')

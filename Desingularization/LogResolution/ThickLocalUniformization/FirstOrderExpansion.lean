@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open MvPolynomial
@@ -37,7 +38,7 @@ theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun
   rw [coeff_X']; split_ifs <;> simp
 
 theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c Q) : CoeffNormLe c (P + Q) := fun d => by
-  rw [coeff_add]; exact norm_add_le_of_norm_le (h d) (h' d)
+  rw [MvPolynomial.coeff_add_apply]; exact norm_add_le_of_norm_le (h d) (h' d)
 
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
   rw [coeff_neg, norm_neg]; exact h d
@@ -228,7 +229,7 @@ theorem norm_det_le {c : ℝ} (hc : 0 ≤ c) (A : Matrix (Fin m) (Fin m) Ω) (h 
   refine norm_sum_le_of_forall_norm_le _ _ (by positivity) fun s _ => ?_
   have hp : ‖∏ i, A (s i) i‖ ≤ c ^ m := by
     rw [norm_prod]
-    calc _ ≤ ∏ _i : Fin m, c := Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun i _ => h _ _
+    calc _ ≤ ∏ _i : Fin m, c := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
       _ = c ^ m := by simp
   rcases Int.units_eq_one_or (Equiv.Perm.sign s) with hs | hs <;> simpa [hs] using hp
 

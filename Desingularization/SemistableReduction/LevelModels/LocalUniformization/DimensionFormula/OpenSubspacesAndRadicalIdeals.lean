@@ -22,9 +22,9 @@ theorem radical_radical {K : Type u} [Field K] [Algebra k K] (R : Subalgebra vk.
     intro x hx
     have hx' : x ∈ R := by
       first
-        | exact span_subset_of_subset (fun y hy => hy.1) hx
-        | exact _root_.Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ChartGradings.span_subset_of_subset (fun y hy => hy.1) hx
-    have h1 : (⟨x, hx'⟩ : R) ∈ spanIdeal R (radical R X) := (ChartGradings.coe_mem_span_iff_mem_spanIdeal (fun y hy => hy.1)).1 hx
+        | exact span_subset_of_subset (by intro y hy; exact hy.1) hx
+        | exact _root_.Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ChartGradings.span_subset_of_subset (by intro y hy; exact hy.1) hx
+    have h1 : (⟨x, hx'⟩ : R) ∈ spanIdeal R (radical R X) := (ChartGradings.coe_mem_span_iff_mem_spanIdeal (by intro y hy; exact hy.1)).1 hx
     have h2 : spanIdeal R (radical R X) ≤ P.radical := Ideal.span_le.2 fun y hy => (key y).1 hy
     exact (key ⟨x, hx'⟩).2 (h2 h1)
   apply Set.Subset.antisymm
@@ -234,7 +234,7 @@ theorem exists_radical_eq_complementIdeal_of_isOpenSubspace (hB : SpecLocalizati
     have hTh : ∀ t ∈ {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (away A h) ⊆ V}, IsHomogeneous G t := fun x hx => hx.2.1
     refine ⟨{y | y ∈ radical A {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (away A h) ⊆ V} ∧ IsHomogeneous G y}, fun y hy => hy.1.1,
       fun y hy => hy.2, fun R hR => ?_⟩
-    exact (complementIdeal_eq_radical_span hB hV hW hA hAW (fun x hx => ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radical_span_eq_span_radical_of_mem_spec hB hR hTA).trans
+    exact (complementIdeal_eq_radical_span hB hV hW hA hAW (by intro x hx; exact ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radical_span_eq_span_radical_of_mem_spec hB hR hTA).trans
       ((congrArg (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R) (radical_eq_span_homogeneous hG hGA hTA hTh)).trans (Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.ChartGradings.span_span_of_le (le_of_mem_spec hR) _)))
 
 theorem exists_radical_eq_closureIdeal_and_isOpenSubspace (hB : SpecLocalizationProperties vk) (hG : GradedSubalgebraProperties vk) (hV : VarietyProperties vk) (hComplementOfOpenIsZeroLocus : ComplementOfOpenIsZeroLocus vk) : ∀ {K : Type u} [Field K] [Algebra k K] {W : ModelSpace vk K} {ξ},

@@ -55,7 +55,7 @@ lemma norm_coeff_coeff_taylorRingHom_le (f : Desingularization.NonarchimedeanAna
     ‖coeff I (coeff K (taylorRingHom f))‖ ≤ ‖coeff (I + K) f‖ := by
   rw [coeff_coeff_taylorRingHom, norm_mul, norm_prod]
   exact mul_le_of_le_one_left (norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ =>
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ =>
       IsUltrametricDist.norm_natCast_le_one P _)
 
 lemma isBdd_coeff_taylorRingHom {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (K : Fin j →₀ ℕ) :

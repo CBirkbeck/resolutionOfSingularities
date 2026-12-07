@@ -42,8 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     have hm : (r : K) * x ∈ R := R.mul_mem r.2 hxR
     refine (key _).2 ⟨by rw [Subalgebra.smul_def, smul_eq_mul]; exact hm, ?_⟩
     have := 𝔞.radical.mul_mem_left r hx'
-    convert this using 1
-    exact Subtype.ext (show r • x = (r : K) * x by rw [Subalgebra.smul_def, smul_eq_mul])
+    exact this
 end
 
 section

@@ -70,7 +70,7 @@ private theorem genericGr_monomial_mem (l : ℕ) (c : B)
     obtain ⟨e, he, r, hr⟩ := hx
     obtain ⟨e', he', r', hr'⟩ := hy
     exact ⟨e + e', by rw [Subalgebra.coe_add, he, he', Laurent.monomial, Laurent.monomial,
-      Laurent.monomial, AddMonoidAlgebra.single_add], r + r', by rw [map_add, map_add, hr, hr']⟩
+      Laurent.monomial, AddMonoidAlgebra.single_add], r + r', by rw [RingHom.map_add, RingHom.map_add, hr, hr']⟩
   | smul a x _ hx =>
     obtain ⟨e, he, r, hr⟩ := hx
     refine ⟨algebraMap B D.rees a * e, ?_, MvPolynomial.C (Ideal.Quotient.mk D.P a) * r, ?_⟩
@@ -164,7 +164,7 @@ theorem genericGr_finite : letI := D.grAlgebra; Module.Finite D.polyRing D.gr :=
         ← genericGr_grMap_C]
       exact Subalgebra.algebraMap_mem _ _
     | add u w hu hw ihu ihw =>
-      rw [show (⟨u + w, _⟩ : D.rees) = ⟨u, hu⟩ + ⟨w, hw⟩ from rfl, map_add]
+      rw [show (⟨u + w, _⟩ : D.rees) = ⟨u, hu⟩ + ⟨w, hw⟩ from rfl, RingHom.map_add]
       exact add_mem ihu ihw
     | mul u w hu hw ihu ihw =>
       rw [show (⟨u * w, _⟩ : D.rees) = ⟨u, hu⟩ * ⟨w, hw⟩ from rfl, map_mul]

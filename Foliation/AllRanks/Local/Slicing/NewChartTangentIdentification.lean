@@ -15,6 +15,7 @@ open IsLocalRing MvPowerSeries Statement.RationalCharts CodimOne.Local GoodLocus
 variable {k Ω : Type u} [Field k] [CharZero k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 400000 in
 theorem liftedChartExtensionSpanEq_holds (h11 : LiftedParametersExist k Ω) (h12a : VectorFieldTransportToCompletion k Ω) : LiftedChartExtensionSpanEq k Ω := by
   intro n ρ E _ _ D P Q hQ xf xg tf tg al' yf yg fl gl hL
   obtain ⟨-, h11'⟩ := h11 n ρ E D P Q hQ

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.WeightedCentre
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.Algebra.MvPolynomial.Equiv
@@ -19,12 +20,12 @@ private theorem initialFactorHomogeneous_exists_extremal {τ k : Type*} [Field k
   have hPt : weightedHomogeneousComponent W (Finsupp.weight W x0) P ≠ 0 := by
     intro h
     have h0 := congrArg (coeff x0) h
-    rw [coeff_weightedHomogeneousComponent, if_pos rfl, coeff_zero] at h0
+    rw [coeff_weightedHomogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero_apply] at h0
     exact (mem_support_iff.mp hx0) h0
   have hQt : weightedHomogeneousComponent W (Finsupp.weight W y0) Q ≠ 0 := by
     intro h
     have h0 := congrArg (coeff y0) h
-    rw [coeff_weightedHomogeneousComponent, if_pos rfl, coeff_zero] at h0
+    rw [coeff_weightedHomogeneousComponent, if_pos rfl, MvPolynomial.coeff_zero_apply] at h0
     exact (mem_support_iff.mp hy0) h0
   obtain ⟨m, hm⟩ := ne_zero_iff.mp (mul_ne_zero hPt hQt)
   have hwm : Finsupp.weight W m = Finsupp.weight W x0 + Finsupp.weight W y0 :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.StratumCharts.Faces
 import Desingularization.WeakFactorization.CoordinateIdeals.HomogeneousInVariables
 import Desingularization.WeakFactorization.CoordinateIdeals.KillingVariables
@@ -146,7 +147,7 @@ theorem chartFaceSet_prime_and_le_span {R : Subalgebra k K} (hR : Desingularizat
   have hπ0 : ∀ f, (∀ β, MvPolynomial.coeff β f ∈ P) → π f = 0 := by
     intro f hf
     ext β
-    simp only [hπ, RingHom.comp_apply, AlgHom.coe_toRingHom, MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    simp only [hπ, RingHom.comp_apply, AlgHom.coe_toRingHom, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     rw [Ideal.Quotient.eq_zero_iff_mem]
     change MvPolynomial.coeff β (Desingularization.WeakFactorization.CoordinateIdeals.killVariables Wv f) ∈ P
     by_cases hβ : ∀ i ∉ Wv, β i = 0
@@ -203,7 +204,7 @@ theorem chartFaceSet_prime_and_le_span {R : Subalgebra k K} (hR : Desingularizat
     by_cases hW : ∀ i ∉ Wv, d i = 0
     · have hc : MvPolynomial.coeff d f ∈ P := by
         have h1 := congrArg (MvPolynomial.coeff d) hπf
-        simp only [hπ, RingHom.comp_apply, MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h1
+        simp only [hπ, RingHom.comp_apply, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h1
         change Ideal.Quotient.mk P (MvPolynomial.coeff d
           (Desingularization.WeakFactorization.CoordinateIdeals.killVariables Wv f)) = 0 at h1
         rw [Desingularization.WeakFactorization.CoordinateIdeals.coeff_killVariables_of hW] at h1

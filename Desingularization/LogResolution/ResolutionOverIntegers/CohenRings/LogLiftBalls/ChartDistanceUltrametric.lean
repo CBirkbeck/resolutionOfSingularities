@@ -68,7 +68,7 @@ theorem valuation_prod_pow_exponent_le_coordinateNormAtCenter (V : PerfectComple
     calc ∏ k, V.v (τ₀ k ^ C.α k) ≤ V.v (τ₀ i ^ C.α i) := by
           rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
           apply mul_le_of_le_one_right (by positivity)
-          apply Finset.prod_le_one (fun _ _ => by positivity)
+          apply Finset.prod_le_one₀ (fun _ _ => by positivity)
           intro k _
           rw [map_pow]
           exact pow_le_one₀ (by positivity) (V.le_one _)

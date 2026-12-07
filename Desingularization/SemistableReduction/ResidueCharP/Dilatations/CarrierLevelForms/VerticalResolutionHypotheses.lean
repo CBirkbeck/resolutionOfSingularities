@@ -75,7 +75,7 @@ theorem deltaProdIdealIsMonomial_of_residuePointGood [Desingularization.PerfectB
       rintro _ ⟨R₂, hb₂, y, hy, hm, rfl⟩
       obtain rfl : R₂ = R := huq R' R₂ R hloc' hb₂ hb
       rw [hmR] at hy
-      exact (exists_div_mem_map_span hb.2.1 hb.2.2.1 (fun t ht => hdv t ht.1) hy).2
+      exact (exists_div_mem_map_span hb.2.1 hb.2.2.1 (by intro t ht; exact hdv t ht.1) hy).2
     show Desingularization.SemistableReduction.SingularLocusIdeals.mulInvIdeal R' (deltaGenerators Y ρ x R') = Desingularization.LogRegularModels.spanIn R' (Desingularization.SemistableReduction.SingularLocusIdeals.mulInvIdeal R' (deltaGenerators Y ρ x R') ∩ Desingularization.LogRegularModels.monomials F'.π R')
     rw [mulInvIdeal_eq_of_subset_span R' h0 h1]
     by_cases hex : ∃ δ₀ ∈ D₀, δ₀ ≠ 0

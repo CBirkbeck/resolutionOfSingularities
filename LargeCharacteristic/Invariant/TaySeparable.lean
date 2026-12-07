@@ -75,7 +75,7 @@ theorem riTay_isPSeparable_of_isPBasis [Fact p.Prime] {k k' ι : Type*} [Field k
     · obtain ⟨ν, hν, rfl⟩ := Finset.mem_image.1 (Finsupp.mapDomain_support hμ)
       intro y
       obtain ⟨i, rfl⟩ := e.surjective y
-      rw [Finsupp.mapDomain_apply e.injective]
+      rw [Finsupp.mapDomain_apply_of_injective e.injective]
       exact hr ν hν i
     · rw [PBasis.combination_mapDomain e.injective, hval]
   · have h2 : (fun x : Set.range b => J x) ∘ e = J ∘ b := by
@@ -168,7 +168,7 @@ theorem riTay_isPSeparable_taylor [Fact p.Prime] {k K β ϑ : Type*} [Field k] [
   choose ext hextspec using derivationCompletion_exists_localization
     (R := MvPowerSeries ϑ K) (nonZeroDivisors (MvPowerSeries ϑ K)) (FractionRing (MvPowerSeries ϑ K))
   let dX := fun v : ϑ =>
-    riTayIntDerivation (fun x => MvPowerSeries.pderiv K v x) (fun x y => map_add _ x y)
+    riTayIntDerivation (fun x => MvPowerSeries.pderiv (R := K) v x) (fun x y => map_add _ x y)
       (fun x y => by rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul])
   let dC := fun D : Derivation ℤ K K =>
     riTayIntDerivation (fun x => riTayCoeffDerivation (σ := ϑ) D x) (fun x y => map_add _ x y)

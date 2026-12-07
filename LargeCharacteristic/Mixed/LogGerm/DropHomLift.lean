@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Mixed.LogGerm.DropBridgeCone
 import LargeCharacteristic.Mixed.LogGerm.CompareLevels
 import LargeCharacteristic.Mixed.LogGerm.DropLevel
@@ -30,7 +31,7 @@ theorem logDropHomLift_grading_exists {k : ℕ} {z : logGrRed x Y e N nY nE}
   | add z z' _ _ h1 h2 =>
     obtain ⟨h, b, hb, rfl⟩ := h1
     obtain ⟨h', b', hb', rfl⟩ := h2
-    refine ⟨h + h', b + b', ?_, by rw [map_add, map_add]⟩
+    refine ⟨h + h', b + b', ?_, by rw [RingHom.map_add, RingHom.map_add]⟩
     rw [Subalgebra.coe_add, hb, hb', AddMonoidAlgebra.single_add]
   | smul r z _ ih =>
     obtain ⟨d, rfl⟩ := Ideal.Quotient.mk_surjective r
@@ -89,7 +90,7 @@ theorem logDropHomLift_adjust {k : ℕ} {y : D} {b₀ : logVertexAlgebra x Y e N
       (fun j => g j * e j) Finset.univ
     simp only [AddMonoidAlgebra.singleAddHom_apply] at hs
     exact hs.symm
-  · rw [map_add, map_add, map_sum, map_sum]
+  · rw [RingHom.map_add, RingHom.map_add, RingHom.map_finsetSum, RingHom.map_finsetSum]
     simp only [hbz]
     have hsum : ∑ j, (DirectSum.decompose (logGrRedGrading x Y e N nY nE)
         (c j * logGrRedE x Y e N nY nE j) k : logGrRed x Y e N nY nE) =

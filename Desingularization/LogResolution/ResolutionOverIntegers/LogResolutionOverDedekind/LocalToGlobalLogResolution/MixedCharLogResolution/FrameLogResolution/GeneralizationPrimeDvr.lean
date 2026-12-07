@@ -111,7 +111,7 @@ theorem isDVRSubalgebra_of_maximalIdeal_isPrincipal (M : FunctionFieldModel S k 
     (hreg : IsRegularLocalRing (S.presheaf.stalk y)) (hm : (maximalIdeal (S.presheaf.stalk y)).IsPrincipal) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra (M.point y) := by
   have hval : ValuationRing (S.presheaf.stalk y) :=
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (S.presheaf.stalk y)).out 4 1).1 hm
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (S.presheaf.stalk y)).out 5 2).1 hm
   refine ⟨fun t => ?_, isNoetherianRing_of_ringEquiv _ (AffineCharts.stalkEquivPoint M y), exists_not_mem_point_of_ne_genericPoint M hy⟩
   obtain ⟨w, rfl⟩ := M.bij.2 t
   rcases ValuationRing.isInteger_or_isInteger (S.presheaf.stalk y) w with ⟨r, hr⟩ | ⟨r, hr⟩

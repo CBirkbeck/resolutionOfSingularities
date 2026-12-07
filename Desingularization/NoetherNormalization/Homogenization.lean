@@ -90,7 +90,7 @@ lemma isIntegral_of_isWeightedIntegral {N : ℕ} {a : L} (h : IsWeightedIntegral
   let c : Fin s → (homogenizationRingHom κ σ L).range := fun i => ⟨_, hmem i⟩
   refine ⟨Polynomial.X ^ s + ∑ i, Polynomial.C (c i) * Polynomial.X ^ (i : ℕ),
     Polynomial.monic_X_pow_add (Polynomial.degree_sum_fin_lt c), ?_⟩
-  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum,
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
     Polynomial.eval₂_mul, Polynomial.eval₂_C]
   have hterm : ∀ i : Fin s, algebraMap (homogenizationRingHom κ σ L).range L[X] (c i) *
       (Polynomial.C a * Polynomial.X ^ N) ^ (i : ℕ) =
@@ -113,7 +113,7 @@ lemma isWeightedIntegral_of_isIntegral {N : ℕ} {a : L}
   refine ⟨s, fun i => (homogenization (P i)).coeff ((s - i) * N), fun i => totalDegree_coeff_homogenization_le _ _, ?_⟩
   rw [Polynomial.eval₂_eq_sum_range] at hev
   have hc := congrArg (fun q : L[X] => q.coeff (s * N)) hev
-  simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_zero] at hc
+  simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_zero] at hc
   have hterm : ∀ i ∈ Finset.range (s + 1), (algebraMap (homogenizationRingHom κ σ L).range L[X] (p.coeff i) *
       (Polynomial.C a * Polynomial.X ^ N) ^ i).coeff (s * N) =
       algebraMap _ L ((homogenization (P i)).coeff ((s - i) * N)) * a ^ i := by

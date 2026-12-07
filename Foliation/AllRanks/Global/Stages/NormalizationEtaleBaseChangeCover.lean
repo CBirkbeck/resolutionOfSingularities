@@ -12,6 +12,7 @@ universe u
 
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 
+set_option maxHeartbeats 900000 in
 theorem isEtaleInclusion_normalizationIn_etaleBaseChange (A A' : Subalgebra k E) (L : IntermediateField k E) (hAL : InvariantIdeals.fractionFieldIn A ≤ L)
     (hAA : A ≤ A') (hEt : IsEtaleInclusion hAA) :
     ∃ h : InvariantIdeals.normalizationIn A L ≤ InvariantIdeals.normalizationIn A' (InvariantIdeals.fractionFieldIn A' ⊔ InvariantIdeals.fractionFieldIn (InvariantIdeals.normalizationIn A L)), IsEtaleInclusion h := by
@@ -77,7 +78,7 @@ theorem isEtaleInclusion_normalizationIn_etaleBaseChange (A A' : Subalgebra k E)
         rw [hsig_tmul]
         exact C'.mul_mem (hCC' c c.2) (hA'C' a a.2)
       | add x y hx hy =>
-        rw [map_add]; exact C'.add_mem hx hy
+        rw [RingHom.map_add]; exact C'.add_mem hx hy
   have hle : C ≤ C' := hCC'
   obtain ⟨f, hf, hf0, hk⟩ := exists_idempotent_ker_tensorMulOfEmbedding A A' L E C j hj hjint hjr
   refine ⟨hle, isEtaleInclusion_of_surjective_idempotent hle (C ⊗[A] A') (tensorMulOfEmbedding A A' L E C j).toRingHom ?_ hD f hf hf0 hk⟩

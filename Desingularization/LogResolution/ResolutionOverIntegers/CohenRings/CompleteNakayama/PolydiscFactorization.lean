@@ -20,7 +20,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 abbrev ChartQuotient {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') : Type u := S' ⧸ Ideal.span {C'.definingEquation p}
 
-abbrev quotientPrime {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') (z : Ideal S') : Ideal (ChartQuotient C') :=
+noncomputable abbrev quotientPrime {n : ℕ} {S' : Type u} [CommRing S'] (C' : StrictLogChart p n S') (z : Ideal S') : Ideal (ChartQuotient C') :=
   z.map (Ideal.Quotient.mk _)
 
 def PolydiscFactorsThroughLift (V : PerfectCompleteValuation p O) {n : ℕ} {S S' : Type u} [CommRing S] [CommRing S'] (C : StrictLogChart p n S)

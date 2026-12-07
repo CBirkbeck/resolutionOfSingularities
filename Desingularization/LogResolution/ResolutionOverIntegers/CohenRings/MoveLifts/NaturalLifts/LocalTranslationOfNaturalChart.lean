@@ -283,6 +283,7 @@ theorem monomial_dvd_baseMonomialPow (B : BaseLogLift p CB l C) (hN : 1 ≤ N) :
   rw [h, map_pow, B.L.hπ]
   exact dvd_pow (dvd_mul_right _ _) (by omega)
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (hN : 1 ≤ N) : FixesTorsorCoords B (toLocalTranslation G r') := by
   refine ⟨fun i hi => ?_, fun e => ?_, fun sB => ?_⟩
   · show expansionMap G r' (ofChartRing (p := p) (r' := r') C (C.coord i) * lambdaVar (p := p) C r' (Sum.inl i)) =
@@ -303,7 +304,7 @@ theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S�
       rintro _ ⟨i, rfl⟩
       rw [SetLike.mem_coe, RingHom.mem_ker, RingHom.comp_apply, map_mul, map_mul, hT, zero_mul]
     have h3 := hle (G.hψΦ sB)
-    rw [RingHom.mem_ker, RingHom.comp_apply, map_sub, map_sub, sub_eq_zero] at h3
+    rw [RingHom.mem_ker, RingHom.comp_apply, RingHom.map_sub, RingHom.map_sub, sub_eq_zero] at h3
     rw [expansionMap_ofChartRing, liftMap_apply, h', h3, reductionToAway_chartMap]
 
 theorem fixesUnusedVars_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : FixesUnusedVars (toLocalTranslation G r') := by

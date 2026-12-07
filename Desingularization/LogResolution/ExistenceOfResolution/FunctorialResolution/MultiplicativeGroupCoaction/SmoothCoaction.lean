@@ -20,7 +20,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       Algebra.Smooth.of_isLocalization_Away (Polynomial.X : Polynomial A)
     have := (RingHom.smooth_algebraMap (R := Polynomial A) (S := LaurentPolynomial A)).mpr h
     convert this using 1
-    exact RingHom.ext fun f => (LaurentPolynomial.algebraMap_eq_toLaurent f).symm
   have := h1.comp h2
   convert this using 1
   exact RingHom.ext fun a => by simp

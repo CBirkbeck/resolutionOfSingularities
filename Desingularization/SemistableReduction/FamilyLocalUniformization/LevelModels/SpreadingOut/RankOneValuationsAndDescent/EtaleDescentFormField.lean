@@ -114,7 +114,7 @@ theorem exists_etale_descent_to_formField (p : Desingularization.SemistableReduc
     rw [hs₁]
     induction q using MvPolynomial.induction_on with
     | C r => rw [MvPolynomial.map_C, hsC, MvPolynomial.coe_C, MvPowerSeries.map_C]; rfl
-    | add q q' hq hq' => rw [map_add, map_add, MvPolynomial.coe_add, map_add, ← hq, ← hq']; rfl
+    | add q q' hq hq' => rw [RingHom.map_add, RingHom.map_add, MvPolynomial.coe_add, RingHom.map_add, ← hq, ← hq']; rfl
     | mul_X q j hq =>
       rw [map_mul, map_mul, MvPolynomial.coe_mul, map_mul, ← hq, MvPolynomial.map_X, MvPolynomial.coe_X, MvPowerSeries.map_X, ← hsX j]
       rfl

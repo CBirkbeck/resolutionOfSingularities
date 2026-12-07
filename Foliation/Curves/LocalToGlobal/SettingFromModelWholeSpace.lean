@@ -370,7 +370,7 @@ theorem existsStdSettingOfAnySupport_of_inputs (hB1 : ExistsKummerNormalizedSett
     obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp (hle2 hm)
     refine ⟨fun i => c i, fun i => (c i).2, ?_⟩
     have := congrArg Subtype.val hc
-    rw [AddSubmonoidClass.coe_finset_sum] at this
+    rw [AddSubmonoidClass.coe_finsetSum] at this
     simp only [MulMemClass.coe_mul] at this
     show h = ∑ i, n i * (c i : E)
     rw [← this]

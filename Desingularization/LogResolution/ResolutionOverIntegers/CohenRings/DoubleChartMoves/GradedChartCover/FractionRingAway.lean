@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.GradedChartCover.HomogeneousComponents
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.GradedChartCover.AdicCompletedAway
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DoubleChartMoves.GradedChartCover.ZeroSectionRegularity
@@ -216,7 +217,7 @@ theorem isDomain_quotient_naturalEquation (hN : 1 ≤ N) (hd : ∀ i ∈ C.xs, I
         rw [MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_eq, ← hJ]
         refine Ideal.sum_mem _ fun d _ => Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_)
         have := congrArg (MvPolynomial.coeff d) h2
-        rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+        rwa [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
       simpa using add_mem hcc h3
     have hp : (Ideal.span {(p : S₁), G.ι₁ (C.coord j)}).IsPrime := hk ▸ RingHom.ker_isPrime Ψ
     rw [show C₁.coord (Fin.castAddEmb nB j) = G.ι₁ (C.coord j) from ht j]
@@ -234,7 +235,7 @@ theorem mem_span_of_zeroSectionModMonomial_eq_zero {z : S₁} (hz : ZeroSection.
   set J := Ideal.span (insert (G.ι₁ (C.definingEquation p)) (Set.range G.bv))
   have := G.noeth
   have hH : IsHausdorff (Ideal.span {(p : S₁), G.ι₁ C.monomial}) (S₁ ⧸ J) :=
-    IsHausdorff.of_le_jacobson _ _ G.complete.le_jacobson_bot
+    IsHausdorff.of_le_jacobson _ _ G.complete.le_jacobson
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 (Ideal.Quotient.eq_zero_iff_mem.1 hz)
   refine Ideal.Quotient.eq_zero_iff_mem.1 (IsHausdorff.haus hH _ fun M => ?_)
   obtain ⟨y, hy⟩ := G.c3 M z

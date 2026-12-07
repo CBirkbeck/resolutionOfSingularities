@@ -19,7 +19,7 @@ theorem _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusI
     obtain ⟨R, h, -⟩ := _root_.Desingularization.FunctorialResolution.BlockChains.GermFamilies.ResolutionHypotheses.existsUnique_isCenterInBlowup H C.tube hI.1
     exact (no R h.1 (C.isLogRegular_of_modelBoundsTaylorNorm_of_blockChain H hI.1 h see)).elim
   obtain ⟨V', ⟨m, hmI, hmM, rfl⟩, sV', incl⟩ := hT A.K A.j A.F _ _ hW oG (fun R h => h.2)
-  have si := _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.ExistsLogResolutionGoodLocus.isStrictlyStable_of_isMonomialIdeal H hC hK A hI (fun R h => h.1) hmI hmM
+  have si := _root_.Desingularization.FunctorialResolution.BlockChains.SingularLocusIdeals.ExistsLogResolutionGoodLocus.isStrictlyStable_of_isMonomialIdeal H hC hK A hI (by intro R h; exact h.1) hmI hmM
   have co := isCosupportedIn_of_isMonomialIdeal oG hmI hmM
   obtain ⟨I', d, sI', eN, eP⟩ := hE A I _ m hI oG hne si co
   have qM : A.F.IsAdmissibleIdeal {R ∈ Desingularization.LogRegularModels.normalizedBlowup A.space I | IsLogRegular A.uniformizerIdeal R} m :=

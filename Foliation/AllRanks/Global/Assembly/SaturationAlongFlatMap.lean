@@ -32,7 +32,7 @@ theorem saturated_of_flat {O O' : Type*} [CommRing O] [CommRing O'] [Algebra O O
     have h1 := congrArg (fun v => v j) h0
     simp only [rv, map_sub, map_sum, ← Finsupp.smul_single_one (Sum.inl _) (M i _),
       ← Finsupp.smul_single_one (Sum.inr i) Δ, map_smul, Finsupp.coe_sub, Pi.sub_apply,
-      Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
+      Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
       Finsupp.coe_zero, Pi.zero_apply] at h1
     linear_combination h1
   choose β₀ hβ₀ using hj

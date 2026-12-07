@@ -267,8 +267,7 @@ theorem derivationToFun_residueDerivation_residueCoord (hTau : ∀ p, S.IsCoordD
   unfold StrictHenselianSetting.residueDerivation
   rw [Local.Derivations.derivation_finset_sum_apply]
   push_cast
-  simp only [Derivation.smul_apply, smul_eq_mul]
-  push_cast
+  simp only [Pi.smul_apply, smul_eq_mul, MulMemClass.coe_mul]
   rw [Finset.sum_eq_single p']
   · rw [hTau p' p' ⟨_, residueCoord_mem_Ka hS p'⟩ rfl, if_pos rfl, coe_toAlgClosureInCompletion_of_mem (residueEval_mem_Ka hS (derivCoordCoeff_mem_kummerNormalization hS p'))]
   · intro p _ hp

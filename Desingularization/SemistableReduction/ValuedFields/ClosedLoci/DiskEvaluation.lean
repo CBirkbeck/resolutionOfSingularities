@@ -105,7 +105,7 @@ lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) {a b : ι → H} {d : �
         a i * (∏ x ∈ s, a x - ∏ x ∈ s, b x) + (a i - b i) * ∏ x ∈ s, b x := by ring
     rw [e]
     have hB : ‖∏ x ∈ s, b x‖ ≤ 1 := by
-      rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun x _ => hb x
+      rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun x _ => hb x
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [norm_mul]
       calc ‖a i‖ * _ ≤ 1 * d := mul_le_mul (ha i) ih (norm_nonneg _) zero_le_one

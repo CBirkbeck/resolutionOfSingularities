@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.WoundReduction
 open Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation
 
@@ -65,7 +66,7 @@ theorem almostInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x‖
     calc ‖(γ : F →+* F) (G.coeff I₀) - G.coeff I₀‖ * ‖∏ i ∈ I₀.support, s i ^ I₀ i‖
         ≤ ‖(γ : F →+* F) (G.coeff I₀) - G.coeff I₀‖ * 1 := by
           refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-          rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+          rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
             fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)
       _ < ‖G.coeff I₀‖ := by rw [mul_one]; exact h
       _ ≤ ‖MvPolynomial.eval s G‖ := hG G hGP I₀
@@ -87,7 +88,7 @@ theorem mem_closure_eval {e : ℕ} (s : Fin e → F) (P' : Subfield F) {y : F}
       by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨G, hG, rfl⟩ := hx; obtain ⟨G', hG', rfl⟩ := hy
-    exact ⟨G + G', fun I => by rw [MvPolynomial.coeff_add]; exact P'.add_mem (hG I) (hG' I), by simp⟩
+    exact ⟨G + G', fun I => by rw [MvPolynomial.coeff_add_apply]; exact P'.add_mem (hG I) (hG' I), by simp⟩
   | neg x _ hx =>
     obtain ⟨G, hG, rfl⟩ := hx
     exact ⟨-G, fun I => by rw [MvPolynomial.coeff_neg]; exact P'.neg_mem (hG I), by simp⟩

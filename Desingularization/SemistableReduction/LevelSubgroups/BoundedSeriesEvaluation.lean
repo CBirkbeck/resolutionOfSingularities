@@ -75,7 +75,7 @@ noncomputable def ofBoundedSeriesRingHom : Desingularization.NonarchimedeanAnaly
   map_add' a b := by
     apply Subtype.ext
     show Y.ξ (ofBoundedSeries Y (a + b)) = Y.ξ (ofBoundedSeries Y a) + Y.ξ (ofBoundedSeries Y b)
-    rw [show ofBoundedSeries Y (a + b) = ofBoundedSeries Y a + ofBoundedSeries Y b from Subtype.ext (extendVars_add hj _ _), map_add]
+    rw [show ofBoundedSeries Y (a + b) = ofBoundedSeries Y a + ofBoundedSeries Y b from Subtype.ext (extendVars_add hj _ _), RingHom.map_add]
 
 lemma coe_ofBoundedSeriesRingHom (g : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) Y.P₀) : (ofBoundedSeriesRingHom Y g : P) = Y.ξ (ofBoundedSeries Y g) := rfl
 

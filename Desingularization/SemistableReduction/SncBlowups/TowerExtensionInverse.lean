@@ -62,7 +62,7 @@ theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.S
       rw [show τ (C c) = τ₀ c from eval₂_C _ _ _]
       exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span ⟨Subring.inclusion h34 c, hc, rfl⟩)
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, hx, hy, add_zero]
+    | add x y _ _ hx hy => rw [RingHom.map_add, hx, hy, add_zero]
     | smul c x _ hx => rw [smul_eq_mul, map_mul, hx, mul_zero]
   have hComp := (Desingularization.HenselianFunctions.henselian_function_axioms.2.2.2 (MvPolynomial (Fin X.e) (chartSubring X.C₄)) Ω I) _ (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (chartSubring X.C₃) X.e) Tm τ hTm hJ
   have hG := hComp.2 (fun χ => X.T₃ false χ b) (C (Subring.inclusion h23 b)) (C b') ((X.h₃ false).hf b _ rfl) (by

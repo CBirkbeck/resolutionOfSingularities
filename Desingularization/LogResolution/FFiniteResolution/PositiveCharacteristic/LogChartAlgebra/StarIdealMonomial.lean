@@ -21,7 +21,9 @@ theorem isMonomialIdeal_of_eq_spanIn (π J : IdealSheaf k K) (R : Subalgebra k K
 
 theorem isMonomialIdeal_starIdeal (V : BirationalSpace k K) (π : IdealSheaf k K) (η : Subalgebra k K) (w : components V π η → ℚ) (N : ℕ)
     (R : Subalgebra k K) : IsMonomialIdeal π (starIdeal V π η w N) R :=
-  isMonomialIdeal_of_eq_spanIn π _ R _ (fun _ hm => hm.1) rfl
+  isMonomialIdeal_of_eq_spanIn π _ R
+    {m | m ∈ monomials π R ∧ (R ≤ η → (N : ℚ) ≤ weightedOrder V π η w m)}
+    (fun _ hm => hm.1) rfl
 
 def comapSpan (R : Subalgebra k K) (T : Set K) : Ideal R :=
   (Submodule.span R T).comap (Algebra.linearMap R K)

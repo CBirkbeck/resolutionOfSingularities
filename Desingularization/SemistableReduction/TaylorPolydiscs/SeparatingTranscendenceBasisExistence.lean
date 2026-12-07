@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.TaylorPolydiscs.HomogeneousPolydiscDefs
 import Desingularization.SemistableReduction.ImmediateRadicialExtensions.AlgClosedValuedExistence

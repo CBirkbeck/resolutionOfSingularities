@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GradedLaurentCharts.HomogeneousComponents.Components
 import Desingularization.FunctorialResolution.GradedLaurentCharts.HomogeneousComponents.CotangentParameters
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
@@ -109,7 +110,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.oddIde
       (IsLocalization.AtPrime.isUnit_to_map_iff A P _).mpr hn
     have hmem : alg (⟨_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.HomogeneousComponents.component (s' : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) n, hR s' s'.2 n⟩ * f) ∈
         J ⊔ maximalIdeal A • (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.oddIdeal D R).map alg := by
-      rw [hid, map_sum]
+      rw [hid, RingHom.map_finsetSum]
       apply Ideal.sum_mem
       intro j _
       rw [map_mul]

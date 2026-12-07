@@ -66,7 +66,8 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 
 theorem toricFaceDuality : LaurentLocalization.ToricFaceDuality := by
   intro n Q F hT hFQ h0 hface w hw
-  obtain ⟨⟨S, hS⟩, hsat, -⟩ := hT
+  obtain ⟨hfg, hsat, -⟩ := hT
+  obtain ⟨S, hS, -⟩ := hfg.exists_minimal_closure_eq
   let g : Fin S.card → Fin n → ℤ := fun i => (S.equivFin.symm i : Fin n → ℤ)
   have hg : Set.range g = (S : Set (Fin n → ℤ)) := by
     ext x

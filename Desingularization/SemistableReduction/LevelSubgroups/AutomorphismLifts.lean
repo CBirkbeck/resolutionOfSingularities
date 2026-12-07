@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelSubgroups.IdealDetectionByReduction
 open scoped NNReal
 open MvPolynomial
@@ -75,7 +76,7 @@ theorem AutomorphismLiftData.linearSubst_map_mem_span_reduction (hI : DescribesI
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hy
     · push_cast; rw [coe_evalFrame, norm_sub_rev]; exact hYk1 i
   have hmem := (norm_eval₂_lt_one_iff_map_mem hred φ₁ hL T).1 hT
-  simp only [T, map_sub, map_sum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL, map_reductionHom_map_taylorHom hred φ₁ hφ] at hmem
+  simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL, map_reductionHom_map_taylorHom hred φ₁ hφ] at hmem
   have e : linearSubst Dh.residueMatrix (map φ₂ (reduceIntegral U.K' Y)) =
       (linearSubst Dh.residueMatrix (map φ₂ (reduceIntegral U.K' Y)) - ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i))) +
         ∑ i, C (reductionHom hred (cI i)) * map φ₁ (reduceIntegral U.K' (Yk i)) := by ring

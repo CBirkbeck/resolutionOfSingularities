@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Global.Stages.StageDataStep
 import Foliation.AllRanks.Global.Stages.PresentationInvariantHolds
 import Foliation.AllRanks.Global.Stages.JacobianGenerators
@@ -29,7 +30,7 @@ theorem ideal_generated_near_prime_of_etale_away {M0 M : Type v} [CommRing M0] [
     rw [Set.disjoint_left]; rintro _ ⟨k, rfl⟩ hk; exact hg0 (hq.mem_of_pow_mem k hk)
   haveI hQ : Q.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers g0) T q hq hdisj
   have hQc : Q.comap (algebraMap M T) = q :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers g0) T hq hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers g0) T hq hdisj
   have hPQ : P = Q.comap (algebraMap M0 T) := by
     show q.comap σ0 = Q.comap ((algebraMap M T).comp σ0)
     rw [← Ideal.comap_comap, hQc]
@@ -96,6 +97,7 @@ namespace Foliation.AllRanks.Global.Stages
 
 open MvPolynomial Resolution TypeZero StageDatumInvariant
 
+set_option maxHeartbeats 1000000 in
 theorem stageInvAllOnes_of_existsJacobianGenerators (hJ : ExistsJacobianGenerators.{v}) : StageInvAllOnes.{u, v} := by
   intro E _ A B _ _ _ ρ n δ cT pi b jB hP hjB D0 hD D hS
   classical
@@ -204,7 +206,7 @@ theorem stageInvAllOnes_of_existsJacobianGenerators (hJ : ExistsJacobianGenerato
     simp only [J, Matrix.of_apply] at h
     have h' : ∑ k, pderiv k (f l) * J.adjugate k i = if l = i then J.det else 0 := by
       rw [h, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
-    rw [← h', map_sum, Finset.mul_sum]
+    rw [← h', RingHom.map_finsetSum, Finset.mul_sum]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [map_mul]; ring
 

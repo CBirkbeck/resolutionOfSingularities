@@ -108,12 +108,12 @@ theorem admissible_toricInclusion (t : Ts H) : IsAdmissible H (ιT H t) := by
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective b
     induction f using AddMonoidAlgebra.induction_linear with
     | zero => rw [map_zero, map_zero, map_zero]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_zero H
-    | add f g hf hg => rw [map_add, map_add, map_add]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_add H hf hg
+    | add f g hf hg => rw [RingHom.map_add, RingHom.map_add, RingHom.map_add]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_add H hf hg
     | single q o =>
       change IsAdmissible H (ιT H (cT H _))
       rw [Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.mk_single_eq_algebraMap_mul_character, map_mul]
       exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_mul H (by rw [← Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.baseMap_one_tmul]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_baseMap H _) (Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_toricInclusion_character H q)
-  | add p q hp hq => rw [map_add]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_add H hp hq
+  | add p q hp hq => rw [RingHom.map_add]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_add H hp hq
   | mul_X p j hp =>
     rw [map_mul]
     exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_mul H hp (by rw [show (MvPolynomial.X j : Ts H) = zT H j from rfl, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.toricInclusion_smoothCoord]; exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.admissible_adjoinInclusion H _)

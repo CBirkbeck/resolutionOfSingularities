@@ -131,7 +131,7 @@ theorem gradedMaximalIdeal_le_of_isMaximal (M : Ideal R) [hM : M.IsMaximal] :
   classical
   have := algebraIsIntegral_degreeZero H
   have hc : (M.comap (algebraMap (𝒜 0) R)) = maximalIdeal (𝒜 0) :=
-    eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M)
+    eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal M)
   have hmO : ∀ y ∈ maximalIdealDegreeZero 𝒜, y ∈ M := by
     rintro _ ⟨w, hw, rfl⟩
     rw [← hc] at hw; exact hw

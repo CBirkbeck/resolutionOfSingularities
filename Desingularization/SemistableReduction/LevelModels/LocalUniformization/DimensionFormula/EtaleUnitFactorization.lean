@@ -36,8 +36,9 @@ theorem exists_isUnitIn_mul_eq_of_isEtaleInclusion {P A R : Subalgebra vk.intege
     {S : Set K} (hS : nonunitsIn R = span R S) {f g α β : K} (hf : f ∈ P) (hg : g ∈ P) (hα : α ∈ A)
     (hβ : β ∈ A) (hβU : IsUnitIn R β) (h : β * f = α * g) :
     ∃ t ∈ P, IsUnitIn R t ∧ ∃ h' ∈ P, t * f = h' * g := by
-  let _ : Algebra P A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
+  letI : Algebra P A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
   have : Algebra.Etale P A := hEt
+  letI : SMul P A := Algebra.toSMul
   have : Module.Flat P A := inferInstance
   have hsmul : ∀ (p : P) (a : A), ((p • a : A) : K) = (p : K) * (a : K) := fun p a => rfl
   have hrel : ∑ i : Fin 2, (![⟨f, hf⟩, -⟨g, hg⟩] : Fin 2 → P) i • (![⟨β, hβ⟩, ⟨α, hα⟩] : Fin 2 → A) i = 0 := by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Mathlib
 
 noncomputable section
@@ -296,7 +297,7 @@ theorem regularLocalCriteria_localization_mvPolynomial {A : Type*} [CommRing A] 
       choose c' hc' using fun j => hb j (Finset.mem_univ j)
       have heq : algebraMap (R ⧸ I₀) Lb (↑b * Ideal.Quotient.mk I₀ x) =
           algebraMap (R ⧸ I₀) Lb (∑ j, c' j * Ideal.Quotient.mk I₀ (g j)) := by
-        rw [map_mul, ← hc, Finset.mul_sum, map_sum]
+        rw [map_mul, ← hc, Finset.mul_sum, RingHom.map_finsetSum]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [map_mul, hc']
         simp only [smul_eq_mul, Algebra.smul_def, gb]

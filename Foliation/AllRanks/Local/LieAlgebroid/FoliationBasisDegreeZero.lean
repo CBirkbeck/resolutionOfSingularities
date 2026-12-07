@@ -18,7 +18,7 @@ theorem finite_derivation_fieldK : Module.Finite D.K (Derivation k D.K D.K) := b
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k D.K
   have hcard := hs.cardinalMk_eq_trdeg
   rw [hv.trdeg_eq] at hcard
-  have hfin : Finite s := Cardinal.lt_aleph0_iff_finite.1 (by rw [hcard]; exact Cardinal.nat_lt_aleph0 n)
+  have hfin : Finite s := Cardinal.lt_aleph0_iff_finite.1 (by rw [hcard]; exact Cardinal.natCast_lt_aleph0)
   let φ : Derivation k D.K D.K →ₗ[D.K] (s → D.K) :=
     { toFun := fun d x => d (x : D.K)
       map_add' := fun _ _ => rfl
@@ -48,8 +48,10 @@ section Theta
 
 variable [CharZero k] {n ρ : ℕ} (hv : D.IsValidWithoutGoodOrDensity n ρ)
 
+set_option synthInstance.maxHeartbeats 120000 in
 noncomputable def foliationBasis (hv : D.IsValidWithoutGoodOrDensity n ρ) : Module.Basis (Fin ρ) D.K D.F :=
   haveI := finite_derivation_fieldK hv
+  haveI : Module.Free D.K D.F := Module.Free.of_divisionRing D.K D.F
   Module.finBasisOfFinrankEq D.K D.F hv.finrank_F
 
 noncomputable def foliationBasisDerivation (hv : D.IsValidWithoutGoodOrDensity n ρ) (j : Fin ρ) : Derivation k E E :=

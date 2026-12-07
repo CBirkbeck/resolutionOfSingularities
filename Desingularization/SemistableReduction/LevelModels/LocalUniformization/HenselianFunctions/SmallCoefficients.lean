@@ -24,7 +24,7 @@ theorem CoeffsSmall.sum {α : Type*} (s : Finset α) {f : α → (MvPolynomial (
     CoeffsSmall w (∑ a ∈ s, f a) := fun i => by
   rw [Polynomial.finsetSum_coeff]; exact Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.ResidueMonomialDecomposition.MvCoeffsSmall.sum s fun a ha => h a ha i
 theorem CoeffsSmall.monomial (i : ℕ) {p : MvPolynomial (Fin n) Ω} (hp : MvCoeffsSmall w p) : CoeffsSmall w (Polynomial.monomial i p) := fun i' => by
-  rw [Polynomial.coeff_monomial]; split_ifs
+  rw [Polynomial.coeff_monomial_apply]; split_ifs
   · exact hp
   · exact fun β => by simp
 theorem CoeffsSmall.maxCoeffNorm_lt_one {F : (MvPolynomial (Fin n) Ω)[X]} (h : CoeffsSmall w F) : maxCoeffNorm w F < 1 := by

@@ -17,8 +17,10 @@ theorem idempotentComponentMk_surjective : Function.Surjective (idempotentCompon
 theorem idempotentComponentMk_self : idempotentComponentMk f δ p ε ε = 1 := by
   have h : idempotentComponentMk f δ p ε (1 - ε) = 0 :=
     (idempotentComponentMk_eq_zero_iff f δ p ε _).2 (Ideal.subset_span (by simp))
-  rw [map_sub, map_one, sub_eq_zero] at h
-  exact h.symm
+  let q := idempotentComponentMk f δ p ε
+  have he : q (1 - ε) = q 1 - q ε := map_sub q 1 ε
+  rw [h, map_one] at he
+  exact (sub_eq_zero.mp he.symm).symm
 
 theorem idempotentComponentMk_eq_zero_iff_mul_mem (hε : ε ^ 2 - ε ∈ Ideal.span {((p : ℕ) : LocalizedQuotientRing f δ)}) (s : LocalizedQuotientRing f δ) :
     idempotentComponentMk f δ p ε s = 0 ↔ ε * s ∈ Ideal.span {((p : ℕ) : LocalizedQuotientRing f δ)} := by

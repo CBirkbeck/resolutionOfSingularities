@@ -145,7 +145,7 @@ theorem PartialCohenSubring.exists_ge_residueMap_eq_of_isIntegral [Fact p.Prime]
     obtain ⟨M, hM, hyM⟩ := Ideal.exists_le_maximal (Ideal.span {(⟨aeval β g, hy⟩ : A)})
       (by rwa [Ne, Ideal.span_singleton_eq_top])
     have hfin : Module.Finite a.S A := pb.finite
-    have hcM : (M.comap (algebraMap a.S A)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+    have hcM : (M.comap (algebraMap a.S A)).IsMaximal := Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
     have hpM : ((p : ℕ) : A) ∈ M := by
       have h1 : M.comap (algebraMap a.S A) = maximalIdeal a.S := IsLocalRing.eq_maximalIdeal hcM
       have h2 : ((p : ℕ) : a.S) ∈ maximalIdeal a.S :=

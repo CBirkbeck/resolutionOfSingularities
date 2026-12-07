@@ -72,7 +72,7 @@ def frameAffinoid (a : Fin U.M) : U.AA := ⟨U.x a, (U.aff.1 a).1⟩
 lemma norm_finsuppProd_pow_le_one {M : ℕ} (x : Fin M → P) (hx : ∀ a, ‖x a‖ ≤ 1) (I : Fin M →₀ ℕ) :
     ‖I.prod fun m e => x m ^ e‖ ≤ 1 := by
   rw [Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun m _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx m)
 
 lemma coe_eval₂_subfieldToAffinoid (G : MvPolynomial (Fin U.M) U.K') :

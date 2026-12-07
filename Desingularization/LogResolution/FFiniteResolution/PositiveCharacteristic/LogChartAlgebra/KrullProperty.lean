@@ -94,7 +94,7 @@ theorem exists_dvr_mem_spec_not_isUnitIn {R : Subalgebra k K} {f : K} (hR : IsPo
 theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (hF : IsFractionSubalgebra ξ) (hD : IsDiscreteValuationRing ξ) :
     IsValuationSubalgebra ξ := by
   have hV : ValuationRing ξ :=
-    ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 0 1).1 hD
+    ((IsDiscreteValuationRing.TFAE ξ (IsDiscreteValuationRing.not_isField ξ)).out 1 2).1 hD
   intro x
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hF x
   obtain ⟨c, hc | hc⟩ := ValuationRing.cond (⟨a, ha⟩ : ξ) ⟨b, hb⟩

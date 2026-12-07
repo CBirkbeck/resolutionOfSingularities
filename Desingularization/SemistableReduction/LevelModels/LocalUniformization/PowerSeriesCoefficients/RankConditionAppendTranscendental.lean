@@ -70,8 +70,8 @@ theorem rankConditionAppendTranscendental : RankConditionAppendTranscendental vk
       rw [map_sub]; exact z.sub_mem (hasCoeffsIn_mul z hF₀ hbG0 d) (hasCoeffsIn_mul z hG₀ hbF0 d)
     have := (hasUnitCoeff_iff_map_residue_ne_zero z _ hT).mp hbt
     rw [liftToSubalgebra_unique z _ hT (liftToSubalgebra z F₀ hF₀ * liftToSubalgebra z _ hbG0 - liftToSubalgebra z G₀ hG₀ * liftToSubalgebra z _ hbF0)
-      (by simp only [map_sub, map_mul, map_liftToSubalgebra])] at this
-    rw [map_sub, map_mul, map_mul, map_residue_liftToSubalgebra_degreeZeroPartInr z G₀ hbG0 hG₀, map_residue_liftToSubalgebra_degreeZeroPartInr z F₀ hbF0 hF₀] at this
+      (by simp only [RingHom.map_sub, map_mul, map_liftToSubalgebra])] at this
+    rw [RingHom.map_sub, map_mul, map_mul, map_residue_liftToSubalgebra_degreeZeroPartInr z G₀ hbG0 hG₀, map_residue_liftToSubalgebra_degreeZeroPartInr z F₀ hbF0 hF₀] at this
     exact this
   intro D q hqz hqu hdeg
   have hsupp := support_subset_boxExponents hdeg

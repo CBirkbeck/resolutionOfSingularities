@@ -226,7 +226,7 @@ theorem chart_fittingIdeal_smooth_base_change : Desingularization.FunctorialReso
       rfl
     | add x y hx hy ihx ihy =>
       have e : (⟨x + y, hz⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-      rw [e, map_add, map_add, map_add, map_add]
+      rw [e, RingHom.map_add, RingHom.map_add, RingHom.map_add, RingHom.map_add]
       exact congrArg₂ (· + ·) (ihx hx) (ihy hy)
     | mul x y hx hy ihx ihy =>
       have e : (⟨x * y, hz⟩ : Q.bigradedAlgebra) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl

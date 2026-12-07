@@ -58,7 +58,7 @@ theorem norm_pointOnChartSup_le_one_and_lt_one (P : Z.R₁.R →ₐ[k] Ω) (hP :
   rw [pointOnChartSup_eq_eval₂ P v f Pg hPg, eval₂_eq']
   have hvp : ∀ d : Fin (N + X.e) →₀ ℕ, ‖∏ i, v i ^ d i‖ ≤ 1 := fun d => by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hv l))
   refine ⟨BallPointLevels.norm_sum_le_one _ _ fun d _ => ?_, fun hf => MonomialElements.norm_sum_lt_one _ _ fun d _ => ?_⟩
   · rw [norm_mul]; exact mul_le_one₀ (hP _).1 (norm_nonneg _) (hvp d)

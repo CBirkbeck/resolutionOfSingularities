@@ -35,9 +35,19 @@ theorem isChart_normalizationIn [FiniteDimensional K L] {A : Subalgebra k K} (hA
   haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
   obtain ⟨hN, hF, hI, hT⟩ := (ChartProperties.subalgebraSpectrumProperties k).chart hA
   have := hN; have := hF; have := hI
+  let C := integralClosure A L
+  letI : CommRing A := A.toCommRing
+  letI : CommRing C := C.toCommRing
+  letI aAC : Algebra A C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  let aAL : Algebra A L := inferInstance
+  letI : @IsScalarTower A C L aAC.toSMul aCL.toSMul aAL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A C L A.toCommSemiring C.toCommSemiring inferInstance
+      aAC aCL aAL (fun _ => rfl)
+  letI : IsIntegralClosure C A L := integralClosure.isIntegralClosure A L
   refine ⟨?_, ?_, ?_⟩
   ·
-    haveI : Module.Finite A (integralClosure A L) := IsIntegralClosure.finite A K L (integralClosure A L)
+    haveI : Module.Finite A C := IsIntegralClosure.finite A K L C
     obtain ⟨TA, hTA⟩ := hA.1
     obtain ⟨T, hT⟩ := (Module.Finite.fg_top : (⊤ : Submodule A (integralClosure A L)).FG)
     refine ⟨TA.image (algebraMap K L) ∪ T.image (fun t : integralClosure A L => t.1), le_antisymm ?_ ?_⟩
@@ -84,7 +94,8 @@ theorem isChart_normalizationIn [FiniteDimensional K L] {A : Subalgebra k K} (hA
     intro x hx
     have h1 : IsIntegral (integralClosure A L) x :=
       isIntegral_of_coe_le (integralClosure A L) (fun z hz => hz) hx
-    exact mem_normalizationIn.2 (isIntegral_trans x h1)
+    letI : Algebra.IsIntegral A C := integralClosure.algebraIsIntegral
+    exact mem_normalizationIn.2 (isIntegral_trans (R := A) (A := C) x h1)
 
 end
 

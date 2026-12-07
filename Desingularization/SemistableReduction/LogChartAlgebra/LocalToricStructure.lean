@@ -24,7 +24,7 @@ def components (V : Desingularization.LogRegularModels.Model k K) (π : Desingul
 
 noncomputable def tropicalization (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) (m : K) : components V π R → ℤ := fun ξ => ord π ξ.1 m
 
-def monomialLattice (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) : AddSubgroup (components V π R → ℤ) :=
+noncomputable def monomialLattice (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) : AddSubgroup (components V π R → ℤ) :=
   AddSubgroup.closure (tropicalization V π R '' Desingularization.LogRegularModels.monomials π R)
 
 noncomputable def weightedOrderSum (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (η : Subalgebra k K) (w : components V π η → ℚ) (m : K) : ℚ :=

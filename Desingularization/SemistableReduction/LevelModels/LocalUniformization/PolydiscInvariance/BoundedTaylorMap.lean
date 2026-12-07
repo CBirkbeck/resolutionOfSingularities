@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.TaylorShift
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -81,7 +82,7 @@ noncomputable def taylorRingHomBounded : boundedSeries hWeightedBoundProperties 
     classical
     ext m
     show coeff m (taylorShiftEval hWeightedBoundProperties η hR A (F * G)) = coeff m (taylorShiftEval hWeightedBoundProperties η hR A F * taylorShiftEval hWeightedBoundProperties η hR A G)
-    rw [coeff_taylorShiftEval, taylorCoeff_mul, coeff_mul, map_sum]
+    rw [coeff_taylorShiftEval, taylorCoeff_mul, coeff_mul, RingHom.map_finsetSum]
     simp only [map_mul, coeff_taylorShiftEval]
   map_zero' := by
     ext m
@@ -95,7 +96,7 @@ noncomputable def taylorRingHomBounded : boundedSeries hWeightedBoundProperties 
   map_add' F G := by
     ext m
     show coeff m (taylorShiftEval hWeightedBoundProperties η hR A (F + G)) = coeff m (taylorShiftEval hWeightedBoundProperties η hR A F + taylorShiftEval hWeightedBoundProperties η hR A G)
-    rw [coeff_taylorShiftEval, taylorCoeff_add, map_add, map_add, coeff_taylorShiftEval, coeff_taylorShiftEval]
+    rw [coeff_taylorShiftEval, taylorCoeff_add, RingHom.map_add, map_add (coeff (R := A.Ω) m), coeff_taylorShiftEval, coeff_taylorShiftEval]
 
 theorem coeff_taylorRingHomBounded (F : boundedSeries hWeightedBoundProperties η hR σ) (m : σ →₀ ℕ) :
     coeff m (taylorRingHomBounded hWeightedBoundProperties η hR A F) = boundedToAmbient hWeightedBoundProperties η hR A (taylorCoeff hWeightedBoundProperties η hR F m) := rfl

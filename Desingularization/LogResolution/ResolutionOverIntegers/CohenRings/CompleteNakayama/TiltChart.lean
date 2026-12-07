@@ -124,8 +124,8 @@ theorem sub_mem_span_of_isNear_of_chartDistance_lt (C : StrictLogChart p n S) (C
     rw [← hh, hJ.1, RingHom.comp_apply, L.map_equation_eq_unit_mul, map_mul]
   have hJm : untiltNorm V (MvPowerSeries.constantCoeff (distinguishedPowerSeries (∏ i, τ i ^ C.α i) h)) (jacobianDet E) = m := by
     rw [hcc, hjac, untiltNorm_congr V (span_singleton_isUnit_mul (L.v_unit.map Q₁))]
-  have hI : Ideal.span {(constantCoeffAlgHom : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
-      (distinguishedPowerSeries (∏ i, τ i ^ C.α i) h)} = Ideal.span {ξ} := by
+  have hI : Ideal.span {((constantCoeffAlgHom : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
+      (distinguishedPowerSeries (∏ i, τ i ^ C.α i) h))} = Ideal.span {ξ} := by
     rw [constantCoeffAlgHom_apply, hcc, span_singleton_isUnit_mul (L.v_unit.map Q₁)]
   have hr0 : ballRadius V (fun _ : Fin n => (0 : O)) = 0 := ballRadius_eq_zero_of_forall V (fun _ => by simp)
   obtain ⟨ε', ψ', -, -, -, -, huniq⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.existsUniqueBallPreimage V n hAC _ _ h h' (J' L.v) E hτ.2.2

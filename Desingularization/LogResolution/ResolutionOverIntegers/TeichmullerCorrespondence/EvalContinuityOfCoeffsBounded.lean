@@ -21,7 +21,7 @@ theorem eval_lt_one_of_coeff_zero_eq_zero (hna : IsNonarchimedean v) {n : ℕ} (
   have h1 : v (m i ^ β i) < 1 := by
     rw [map_pow]; exact pow_lt_one₀ (v.nonneg _) (hm i) hi
   have h2 : ∏ j ∈ β.support.erase i, v (m j ^ β j) ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => v.nonneg _) fun j _ => by
+    Finset.prod_le_one₀ (fun _ _ => v.nonneg _) fun j _ => by
       rw [map_pow]; exact pow_le_one₀ (v.nonneg _) (hm j).le
   calc v (Q.coeff β) * (v (m i ^ β i) * ∏ j ∈ β.support.erase i, v (m j ^ β j))
       ≤ 1 * (v (m i ^ β i) * 1) := by

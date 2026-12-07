@@ -65,8 +65,8 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     (hαm : ∀ i (hi : i ∈ I), α₁ (μ ⟨i, hi⟩).1 = α i) (hα1 : ∀ i, 1 ≤ α i) (hr : 0 < r)
     (hunit : ∀ i, IsUnit (zc.xA (σ'.symm (Sum.inr i))))
     (hunitJ : ∀ l, l ∉ J → α₁ l ≠ 0 → IsUnit (zc.xA (σ'.symm (Sum.inl l))))
-    (hpi : ∀ R ∈ spec zc.A, pullback F.X F.π R = spanIn R {∏ i, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ
-      (fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc (σ'.symm (Sum.inl l))) (fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc (σ'.symm (Sum.inr i))) (Sum.inl i) ^ α i}) :
+    (hpi : ∀ R ∈ spec zc.A, pullback F.X F.π R = spanIn R {(∏ i, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ
+      (fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc (σ'.symm (Sum.inl l))) (fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc (σ'.symm (Sum.inr i))) (Sum.inl i) ^ α i)}) :
     ∃ zc₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F.X F.π) F.X, IsHomogeneousZariskiChart F zc₂ ∧ zc₂.A = zc.A ∧
       ∃ σ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J} ⊕ {i // i ∈ I},
         (∀ k, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₂ k = Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ (fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc (σ'.symm (Sum.inl l)))
@@ -295,7 +295,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
   refine ⟨zc₂, ⟨hinv, 𝒢₂, hxs₂, gmap₂⟩, rfl, eι.symm, fun k => hv _, fun k => ?_, fun k i h => ?_,
     RingEquiv.refl _, fun k => hτX k, fun a a₂ s ha hs => ?_⟩
   · show k ∈ Finset.univ.filter (fun k => ∃ i, eι.symm k = Sum.inl i) ↔ _
-    simp
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
   · show Sum.elim α (fun _ => 0) (eι.symm k) = α i
     rw [h]; rfl
   · have e1 : a₂ = a := Subtype.ext ha

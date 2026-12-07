@@ -35,7 +35,7 @@ theorem isDedekindDomain_completion : @IsDedekindDomain (CohenStructureAndGRings
     rw [isField_iff_maximalIdeal_eq, hM, Ideal.span_singleton_eq_bot]
     intro h
     exact hϖ.ne_zero (hinj (h.trans (map_zero _).symm))
-  have key := (IsDiscreteValuationRing.TFAE (CohenStructureAndGRings.LocalCompletion O) hnf).out 4 2
+  have key := (IsDiscreteValuationRing.TFAE (CohenStructureAndGRings.LocalCompletion O) hnf).out 5 3
   exact key.1 (by rw [hM]; exact ⟨⟨_, rfl⟩⟩)
 
 theorem isRegularRing_completion : IsRegularRing (CohenStructureAndGRings.LocalCompletion O) := by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.UniversalIsometricExtension
 import Desingularization.LogResolution.IsometricExtensions.RealHahnSeriesField
 import Desingularization.LogResolution.UniformizationStates.IsometricAmalgamation

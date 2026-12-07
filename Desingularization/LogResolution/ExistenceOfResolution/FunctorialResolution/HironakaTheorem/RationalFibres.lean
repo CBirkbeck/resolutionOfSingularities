@@ -78,7 +78,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.F
       have hy : (y : _root_.Desingularization.LogResolution.ExistenceOfResolution.uliftInt.{u}).down ≠ 0 := by
         intro h0
         apply nonZeroDivisors.ne_zero y.2
-        exact ULift.ext _ _ h0
+        exact ULift.ext h0
       exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.isUnit_intCast_stalk V ξ _ hy))
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.localToRationalFiber (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IntVariety.{u}) (ξ : V.X) (h : CharZero (V.X.residueField ξ)) : R.localScheme V ξ ⟶ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.HironakaTheorem.rationalFiber R V :=

@@ -8,7 +8,7 @@ section
 
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K]
 
-private abbrev adjoinedChart {mc : ℕ} (cc : Fin mc → K) (b : K) : Subalgebra A K :=
+private noncomputable abbrev adjoinedChart {mc : ℕ} (cc : Fin mc → K) (b : K) : Subalgebra A K :=
   Algebra.adjoin A (Set.range (algebraMap A K) ∪ (fun n => n * Ring.inverse b) '' Set.range cc)
 
 private theorem chart_eq_integralClosure {mc : ℕ} (cc : Fin mc → K) (b : K) :

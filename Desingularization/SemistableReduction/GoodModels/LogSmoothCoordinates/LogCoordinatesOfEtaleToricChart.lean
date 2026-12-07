@@ -89,7 +89,7 @@ theorem exists_logCoordinates_of_etale_toricChart (k : Type u) [Field k] (vk : V
       Subtype.ext (chartMap_prod_X_inl hq hc hϖ hp l hlL).symm
     have hres : IsLocalRing.residue S ⟨((φ t : A) : Ks), le_localizationAt A p (φ t).2⟩ *
         IsLocalRing.residue S ⟨∏ i, eps hq κ' φ (l i), hU.1⟩ ^ N = IsLocalRing.residue S (Θ G) := by
-      rw [← map_pow, ← map_mul, ← sub_eq_zero, ← map_sub]
+      rw [← map_pow, ← map_mul, ← sub_eq_zero, ← RingHom.map_sub]
       exact (mem_nonUnits_iff_residue_eq_zero S _).1 (mem_nonUnits_of_mem_monomialIdeal hq hc hϖ hp _ hGN)
     have hUr : IsLocalRing.residue S ⟨∏ i, eps hq κ' φ (l i), hU.1⟩ ≠ 0 := (isUnitIn_iff_residue_ne_zero S _).1 hU
     have hUE : IsLocalRing.residue S ⟨∏ i, eps hq κ' φ (l i), hU.1⟩ ∈ E := by

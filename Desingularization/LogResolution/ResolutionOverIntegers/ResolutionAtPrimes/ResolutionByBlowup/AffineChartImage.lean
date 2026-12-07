@@ -82,8 +82,8 @@ theorem basicOpen_app_le_image_chart (hrange : Set.range ιY.base = (b ⁻¹ᵁ 
   have hcart : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor ((Desingularization.Blowup.specIdealSheaf I).comap (𝟙 (Desingularization.Blowup.affineBlowup I) ≫ Desingularization.Blowup.AffineBlowup.toSpec I)) := by
     rw [Category.id_comp]; exact Desingularization.Blowup.isLocallyGeneratedByNonZeroDivisor_comap_toSpec I
   have hideal : ((Desingularization.Blowup.specIdealSheaf I).comap (𝟙 (Desingularization.Blowup.affineBlowup I) ≫ Desingularization.Blowup.AffineBlowup.toSpec I)).ideal ⟨W, hWaff⟩ =
-      Ideal.span {Desingularization.Blowup.sectionsRingHom (𝟙 (Desingularization.Blowup.affineBlowup I) ≫ Desingularization.Blowup.AffineBlowup.toSpec I) W
-        ((⟨a, ha⟩ : ↥I) : Γ(S, U))} := by
+      Ideal.span {(Desingularization.Blowup.sectionsRingHom (𝟙 (Desingularization.Blowup.affineBlowup I) ≫ Desingularization.Blowup.AffineBlowup.toSpec I) W
+        ((⟨a, ha⟩ : ↥I) : Γ(S, U)))} := by
     rw [Category.id_comp, Desingularization.Blowup.comap_specIdealSheaf_ideal]
     rw [Ideal.span_singleton_eq_top.mpr hunit]
     exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ ha) hunit

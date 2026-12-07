@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SeparabilityOfSimpleRoots
 open IntermediateField
 open scoped NNReal
@@ -57,7 +58,7 @@ theorem lawCoeff_one (c : Ω) (n e2 : ℕ) : lawCoeff c 1 n e2 =
   have hX01 : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) Ω) =
       MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 1) 1 := by
     simp [MvPolynomial.X, MvPolynomial.monomial_mul]
-  simp only [lawCoeff, pow_one, mul_assoc, MvPolynomial.coeff_add, MvPolynomial.coeff_C_mul]
+  simp only [lawCoeff, pow_one, mul_assoc, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C_mul]
   rw [hX01, hX0, hX1]
   simp only [MvPolynomial.coeff_monomial, single_zero_add_single_one_eq_iff]
   congr 1

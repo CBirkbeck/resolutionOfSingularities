@@ -339,9 +339,9 @@ theorem minimalPrimes_comap_adicOrder_eq {S R : Type u} [CommRing S] [CommRing R
       exact hz (hQp (hPQ hzP))
     have hPR : (P.map (algebraMap S R)).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint p.primeCompl R P hPp hdisj
     have hcomap : (P.map (algebraMap S R)).comap (algebraMap S R) = P :=
-      IsLocalization.comap_map_of_isPrime_disjoint p.primeCompl R hPp hdisj
+      IsLocalization.under_map_of_isPrime_disjoint p.primeCompl R hPp hdisj
     have h1 : P.map (algebraMap S R) ≤ Q := by
-      rw [← IsLocalization.map_comap p.primeCompl R Q]; exact Ideal.map_mono hPQ
+      rw [← IsLocalization.map_under p.primeCompl R Q]; exact Ideal.map_mono hPQ
     have h2 : Ideal.span {algebraMap S R ϖ} ≤ P.map (algebraMap S R) := by
       rw [Ideal.span_le, Set.singleton_subset_iff]
       exact Ideal.mem_map_of_mem _ (hϖP (Ideal.mem_span_singleton_self ϖ))

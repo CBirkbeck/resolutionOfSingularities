@@ -21,7 +21,7 @@ theorem lift_unique {f : X.L.FormField} {z z' : X.K'} (h : X.IsLiftOf f z) (h' :
 theorem lift_add {f f' : X.L.FormField} {z z' : X.K'} (h : X.IsLiftOf f z) (h' : X.IsLiftOf f' z') : X.IsLiftOf (f + f') (z + z') := by
   obtain ⟨a, rfl⟩ := h
   obtain ⟨b, rfl⟩ := h'
-  exact ⟨add_mem a b, map_add X.ρ ⟨f, a⟩ ⟨f', b⟩⟩
+  exact ⟨add_mem a b, RingHom.map_add X.ρ ⟨f, a⟩ ⟨f', b⟩⟩
 
 theorem lift_mul {f f' : X.L.FormField} {z z' : X.K'} (h : X.IsLiftOf f z) (h' : X.IsLiftOf f' z') : X.IsLiftOf (f * f') (z * z') := by
   obtain ⟨a, rfl⟩ := h
@@ -31,7 +31,7 @@ theorem lift_mul {f f' : X.L.FormField} {z z' : X.K'} (h : X.IsLiftOf f z) (h' :
 theorem lift_sub {f f' : X.L.FormField} {z z' : X.K'} (h : X.IsLiftOf f z) (h' : X.IsLiftOf f' z') : X.IsLiftOf (f - f') (z - z') := by
   obtain ⟨a, rfl⟩ := h
   obtain ⟨b, rfl⟩ := h'
-  exact ⟨sub_mem a b, map_sub X.ρ ⟨f, a⟩ ⟨f', b⟩⟩
+  exact ⟨sub_mem a b, RingHom.map_sub X.ρ ⟨f, a⟩ ⟨f', b⟩⟩
 
 theorem lift_one : X.IsLiftOf (1 : X.L.FormField) 1 := ⟨one_mem _, map_one X.ρ⟩
 

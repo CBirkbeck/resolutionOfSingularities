@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.BigradedEmbedding
@@ -116,7 +117,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoac
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.divisorReesCoaction_el_eq_sum (D : Fin r) {ν : ℕ × ℕ} {y : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r} (hy : y ∈ Q.piece ν) :
     _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.divisorReesCoaction Q hQ D (Q.generator hy) = ∑ m ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights y, single (m D, 0) (Q.generator ((hQ ν y hy).2 m)) := by
   have hs : ∑ m ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights y, _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component m y ∈ Q.piece ν := Submodule.sum_mem _ fun m _ => (hQ ν y hy).2 m
-  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_congr Q hy hs (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.sum_component (hQ ν y hy).1).symm, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_sum Q _ _ (fun m => (hQ ν y hy).2 m), map_sum]
+  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_congr Q hy hs (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.sum_component (hQ ν y hy).1).symm, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_sum Q _ _ (fun m => (hQ ν y hy).2 m), RingHom.map_finsetSum]
   exact Finset.sum_congr rfl fun m _ => _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.divisorReesCoaction_el Q hQ D _ (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.isHomogeneousOfWeight_component m y)
 
 end

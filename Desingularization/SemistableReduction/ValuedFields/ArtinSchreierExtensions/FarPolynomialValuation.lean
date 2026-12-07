@@ -82,7 +82,7 @@ theorem aeval_le_one {m : ℕ} (W : Fin m → Ω) (hW : ∀ i, w (W i) ≤ 1) (Q
   apply Valuation.map_sum_le
   intro d _
   rw [map_mul, map_prod]
-  exact mul_le_one' (hQ d) (Finset.prod_le_one (fun _ _ => zero_le) fun i _ => by
+  exact mul_le_one' (hQ d) (Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => by
     rw [map_pow]; exact pow_le_one' (hW i) _)
 
 theorem residueIndependent_of_split [IsAlgClosed Ω] (l : IntermediateField k Ω) {m : ℕ} (u : Ω) (hu : w u = 1)

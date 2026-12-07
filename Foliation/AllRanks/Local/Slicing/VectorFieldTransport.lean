@@ -11,6 +11,7 @@ variable (k Ω : Type u) [Field k] [CharZero k] [NormedField Ω] [IsUltrametricD
 
 set_option maxHeartbeats 8000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem transportSpanEquality_of_slice (h6 : SliceProperties k Ω) : TransportSpanEq k Ω := by
   intro n ρ E _ _ D P Q hQ xf xg tf tg al' yf yg fl gl hL
   refine ⟨0, fun N m _ _ xt xtt ttF yt atF newF hNP κ' R'E ι yv tE hNC dU hdU m' th hth hgen thu hthu => ?_⟩

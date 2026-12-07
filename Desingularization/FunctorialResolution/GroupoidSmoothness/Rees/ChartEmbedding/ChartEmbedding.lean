@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartPolynomialRing
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExceptionalGenerator
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.EtaleFrobeniusLift
@@ -391,7 +392,7 @@ lemma exists_polynomial_sub_mem_of_low_degree {ν : ℕ × ℕ} {x : K} (hx : x 
   change G (Q.generator hx) = _
   rw [this]
   unfold jetValue
-  rw [map_sum, map_sum]
+  rw [RingHom.map_finsetSum, RingHom.map_finsetSum]
   refine Finset.sum_congr rfl fun l _ => ?_
   split_ifs
   · rw [map_mul, map_mul, hφC, hφX, hσG]
@@ -428,7 +429,7 @@ lemma exists_polynomial_sub_mem (hpres : Q.IsPresentedInDegree J.degreeBound) (s
     obtain ⟨e', he'⟩ := ihg hg1
     refine ⟨e + e', ?_⟩
     have h' : (⟨f + g, hf'⟩ : Q.bigradedAlgebra) = ⟨f, hf1⟩ + ⟨g, hg1⟩ := Subtype.ext (by simp)
-    rw [h', map_add, map_add, add_sub_add_comm]
+    rw [h', RingHom.map_add, RingHom.map_add, add_sub_add_comm]
     exact Jc.add_mem he he'
   | mul f g hf hg ihf ihg =>
     intro hf'

@@ -70,7 +70,7 @@ lemma dilatation_ringHom_ext {A Q : Type*} [CommRing A] [CommRing Q] (T : A) (n 
       have e : (⟨_, generator_mem_dilatation T n I h⟩ : dilatation T I n) =
           ⟨_, generator_mem_dilatation T n I hx'⟩ + ⟨_, generator_mem_dilatation T n I hy'⟩ :=
         Subtype.ext (by simp [add_mul])
-      rw [e, map_add, map_add, ihx hx', ihy hy']
+      rw [e, RingHom.map_add, RingHom.map_add, ihx hx', ihy hy']
     | smul a x hx ih =>
       intro h
       have hx' : x ∈ I := hGI ▸ hx
@@ -89,7 +89,7 @@ lemma dilatation_ringHom_ext {A Q : Type*} [CommRing A] [CommRing Q] (T : A) (n 
     | algebraMap r => exact hA r
     | add x y hx hy ihx ihy =>
       change f (⟨x, hx⟩ + ⟨y, hy⟩) = g (⟨x, hx⟩ + ⟨y, hy⟩)
-      rw [map_add, map_add, ihx, ihy]
+      rw [RingHom.map_add, RingHom.map_add, ihx, ihy]
     | mul x y hx hy ihx ihy =>
       change f (⟨x, hx⟩ * ⟨y, hy⟩) = g (⟨x, hx⟩ * ⟨y, hy⟩)
       rw [map_mul, map_mul, ihx, ihy]

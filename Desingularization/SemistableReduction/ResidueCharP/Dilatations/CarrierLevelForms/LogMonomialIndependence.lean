@@ -184,6 +184,7 @@ theorem fg_away_of_fg {A : Subalgebra vk.integer K} (hA : A.FG) (f : K) : (away 
     rw [SetLike.mem_coe, ← hsA] at hz
     exact Algebra.adjoin_mono Set.subset_union_left hz
 
+set_option maxHeartbeats 850000 in
 theorem exists_isAffineChart_isEtaleInclusion_of_unramified (hB : SpecLocalizationProperties vk) (hU : EtaleOfFormallyUnramifiedInjective vk) {P C Bl : Subalgebra vk.integer K} (hPfg : P.FG) (hPn : IsIntegrallyClosed P)
     (hC : C.FG) (hCf : IsFractionSubalgebra C) (hBl : Bl ∈ spec C) (hP : P ≤ Bl)
     (hun : @Algebra.FormallyUnramified P Bl _ _ (Subalgebra.inclusion hP).toRingHom.toAlgebra) :

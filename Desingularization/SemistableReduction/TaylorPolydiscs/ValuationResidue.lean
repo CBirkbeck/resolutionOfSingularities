@@ -147,7 +147,7 @@ theorem isAlgClosed_residueField [IsAlgClosed F] : IsAlgClosed (Desingularizatio
   obtain ⟨α, hα⟩ := IsAlgClosed.exists_root (Polynomial.X ^ n + g) hd0
   have hev : α ^ n + ∑ i : Fin n, lf (q.coeff i) * α ^ (i : ℕ) = 0 := by
     have := hα.eq_zero
-    simpa [g, Polynomial.eval_finset_sum] using this
+    simpa [g, Polynomial.eval_finsetSum] using this
   have hα1 : ‖α‖ ≤ 1 := by
     by_contra hlt
     push_neg at hlt

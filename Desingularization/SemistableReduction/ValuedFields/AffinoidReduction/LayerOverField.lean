@@ -61,7 +61,7 @@ theorem existsLayerOverField {k : Type u} [Field k] [Desingularization.Semistabl
     obtain ⟨r, a, h, ha, hf⟩ := hlast f ((hO f).1 f.2)
     let aO : Fin r → L.O := fun s => ⟨a s, (hO _).2 (ha s)⟩
     have : f = ∑ s, subringOfStalk hO hc (aO s) * ⟨ΦL (h s), hΦO (h s)⟩ := by
-      apply Subtype.ext; rw [hf, AddSubmonoidClass.coe_finset_sum]; rfl
+      apply Subtype.ext; rw [hf, AddSubmonoidClass.coe_finsetSum]; rfl
     rw [this, map_sum]
     refine L.KK.sum_mem fun s _ => ?_
     rw [map_mul, linearMap_C hO hc e hroot L.ξ (aO s) (subringOfStalk hO hc (aO s)) rfl, hξLL]

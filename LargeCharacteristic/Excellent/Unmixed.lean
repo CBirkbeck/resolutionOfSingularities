@@ -854,6 +854,10 @@ theorem unmixed_one_contra (hO : IsExcellentRing O)
   let Q' : Ideal O' := 𝔔.comap (algebraMap O' (TensorProduct O O' (AdicCompletion (maximalIdeal O) O)))
   have hQ' : Q'.IsPrime := Ideal.comap_isPrime _ _
   have : 𝔔.LiesOver Q' := ⟨rfl⟩
+  have hbaseFlat : Module.Flat O' (TensorProduct O O' (AdicCompletion (maximalIdeal O) O)) :=
+    Module.Flat.baseChange O O' (AdicCompletion (maximalIdeal O) O)
+  have hgd : Algebra.HasGoingDown O' (TensorProduct O O' (AdicCompletion (maximalIdeal O) O)) :=
+    Algebra.HasGoingDown.of_flat
   have hflat := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown Q' 𝔔
   have hQ'ht : Q'.height ≤ 1 := by
     rw [hflat] at h𝔔ht

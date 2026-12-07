@@ -18,16 +18,19 @@ The positive-characteristic statement has no dimension bound and no infinite-fie
 
 [`Verification/FormalConjecturesResolution.lean`](Verification/FormalConjecturesResolution.lean) proves the positive-characteristic conjecture `resolution_of_singularities` in [Formal Conjectures at revision e1528c8](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean) with no hypotheses. It restates `Scheme.HasResolution` verbatim, so it adds no dependency and imports no conjectural proofs. It uses only `Desingularization.resolutionOverPerfectField` and the source lemma `formallySmooth_localization_of_regular`. With the source build complete, `lake env lean Verification/FormalConjecturesResolution.lean` compiles it and reports only `propext`, `Classical.choice`, and `Quot.sound`. It replaces the earlier adapter `Verification/ResolutionComparison.lean`, which took both inputs as explicit hypotheses.
 
-[`Comparator/ResolutionComparison.lean`](Comparator/ResolutionComparison.lean) now preserves Riccardo Brasca's comparison file from the FC fork at revision `c548c181d33843fe8ba67c0f439d1024b7b331ce`. It proves the regularity-to-smoothness step internally, so its implication to the actual FC statement takes only the resolution hypothesis. [`Comparator/README.md`](Comparator/README.md) provides the pinned reference project, axiom-check commands, and the remaining integration steps. This new reference has not yet been compiled locally; the full comparator run against the submitted proof is also pending.
+The [Comparator](Comparator/README.md) checks two challenges against the archive
+with `lake comparator` from the repository root. They are the Formal Conjectures
+statement in positive characteristic and its arithmetic analogue over
+`Spec ℤ`, with a regular source for the proper birational resolution.
 
 ## Source provenance
 
-The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files and Lake configuration are unchanged.
+The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. Commit `f9d0f3ea` preserves the original Lean sources and Lake configuration. The build below uses the updated Lean and mathlib versions.
 
 ## Build
 
-- Lean: `leanprover/lean4:v4.33.1`
-- Mathlib: `0df444a360eaa60ab8c11dca51a86af692955474`
+- Lean: `leanprover/lean4:v4.36.0`
+- Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0)
 - Other dependencies: pinned in `lake-manifest.json`.
 
 With Elan installed, run:

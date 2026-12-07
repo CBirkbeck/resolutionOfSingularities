@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.EquivariantFamilies.RangeClosure
 import Desingularization.SemistableReduction.EquivariantFamilies.EquivariantSpecialization
 open Set MvPolynomial

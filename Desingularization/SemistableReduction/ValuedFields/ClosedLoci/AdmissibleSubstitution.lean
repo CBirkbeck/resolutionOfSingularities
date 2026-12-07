@@ -72,11 +72,12 @@ variable {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
 lemma summable_subst_terms {τ : Fin j → series j E} (h0 : ∀ m, constantCoeff (τ m) = 0) (f : series j E)
     (J : Fin j →₀ ℕ) : Summable fun I => coeff I f * coeff J (monomialSet τ I) := by
-  apply summable_of_finite_support
-  apply (finite_setOf_degree_le (σ := Fin j) J.degree).subset
-  intro I hI
-  simp only [Function.mem_support, Set.mem_setOf_eq] at hI ⊢
-  by_contra hlt
+  classical
+  let s := (finite_setOf_degree_le (σ := Fin j) J.degree).toFinset
+  refine summable_of_ne_finset_zero (s := s) fun I hI => ?_
+  have hlt : ¬ I.degree ≤ J.degree := fun h =>
+    hI (((finite_setOf_degree_le (σ := Fin j) J.degree).mem_toFinset).2 h)
+  by_contra hI
   exact hI (by rw [support_monomial h0 I J (by omega), mul_zero])
 
 theorem rigid {u u' w : Fin j → series j E} (hu : ∀ m, constantCoeff (u m) = 0)

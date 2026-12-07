@@ -81,11 +81,11 @@ theorem valuation_sub_bound_at_zero [IsAlgClosed Ω] {p : ℕ} (hp : p.Prime) {�
   have hne : minpoly E τ ≠ 0 := minpoly.ne_zero hint
   have hρ' : ((minpoly E τ).aroots Ω).toFinset.sup (fun τ' => w (U - τ')) < LocalUniformization.dist w U E :=
     (Finset.sup_lt_iff (by simpa using hρ0)).2 (fun τ' h => hconj τ' (by
-      rw [Multiset.mem_toFinset, mem_aroots] at h; exact h.2))
+      rw [Multiset.mem_toFinset, mem_aroots'] at h; exact h.2))
   have hle : ∀ τ', aeval τ' (minpoly E τ) = 0 →
       w (U - τ') ≤ ((minpoly E τ).aroots Ω).toFinset.sup (fun τ' => w (U - τ')) := fun τ' h =>
     Finset.le_sup (f := fun τ' => w (U - τ')) (by
-      rw [Multiset.mem_toFinset, mem_aroots]; exact ⟨hne, h⟩)
+      rw [Multiset.mem_toFinset, mem_aroots']; exact ⟨(Polynomial.map_ne_zero_iff (algebraMap E Ω).injective).2 hne, h⟩)
   generalize ((minpoly E τ).aroots Ω).toFinset.sup (fun τ' => w (U - τ')) = ρ' at hρ' hle
   obtain ⟨i, m', hm', hdegτ⟩ := Nat.exists_eq_pow_mul_and_not_dvd
     (minpoly.natDegree_pos hint).ne' p hp.ne_one

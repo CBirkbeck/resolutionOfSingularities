@@ -75,6 +75,7 @@ theorem monomial_mem_monomialHull_of_mem_exponentUpperSet {R : Subalgebra k K} (
       have hy' : y ∈ spanIn R'' (monomialHull (pullback F.X F.π) I R'' ∩ boundaryMonoid (pullback F.X F.π) R'') := by
         have e := hmR''.1; unfold IsMonomialIdealAt at e; rw [← e]; exact hy
       exact spanIn_subset_of_le hR''ξ _ (spanIn_mono (R := R'')
+        (S := monomialHull (pullback F.X F.π) I R'' ∩ boundaryMonoid (pullback F.X F.π) R'')
         (T := spanIn ξ (monomialHull (pullback F.X F.π) I R'') ∩ boundaryMonoid (pullback F.X F.π) ξ)
         (fun m hm => ⟨subset_spanIn ξ _ hm.1, mem_boundaryMonoid_of_le hR''ξ hπR''ξ hm.2⟩) hy')
     · exact spanIn_subset_of_subset_spanIn fun y hy => hy.1

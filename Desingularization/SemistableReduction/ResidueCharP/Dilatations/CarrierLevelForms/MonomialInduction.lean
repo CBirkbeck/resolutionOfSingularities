@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ImageSubalgebra
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.FaceQuotientNormalDomain
 open scoped NNReal
@@ -57,15 +58,17 @@ theorem monomialInduction : ResidueTermsLinearIndependent.{u} := by
     ⟨single (p i) ((ũ i : L.E) * (q i).1), single_mem_levelMonoidAlgebra L.toDiscreteSubfieldOver t (p i) _ (hqm i)⟩
   let Y : ξ := ∑ i ∈ l.support, algebraMap L.valuation.integer ξ (ũ i) * f i
   have hY : (Y : L.FormField) = (levelModelEquiv L t e z hphi xm : L.FormField) := by
-    simp only [Y, xm, map_sum, AddSubmonoidClass.coe_finset_sum]
+    change (Y : L.FormField) = ((levelModelEquiv L t e z hphi).toRingHom xm : L.FormField)
+    simp only [Y, xm, RingHom.map_finsetSum, AddSubmonoidClass.coe_finsetSum, RingEquiv.coe_toRingHom]
     refine Finset.sum_congr rfl fun i _ => ?_
+    change _ = (levelModelEquiv L t e z hphi (⟨single (p i) ((ũ i : L.E) * (q i).1), _⟩) : L.FormField)
     rw [coe_levelModelEquiv_apply]
     change _ = monomialEval (k := L.E) e ⊤ z (Fin.elim0 : Fin 0 → L.FormField) (single (p i) ((ũ i : L.E) * (q i).1))
     rw [phi_single, show ((p i).1 : Fin r → ℤ) = (q i).2 from rfl, hterm, mul_assoc, ← hf i]
     rfl
   have hρY : ρ Y = 0 := by
     rw [← hl, Finsupp.linearCombination_apply, Finsupp.sum]
-    simp only [Y, map_sum, map_mul, hρ.compat, hũ, Algebra.smul_def]
+    simp only [Y, RingHom.map_finsetSum, map_mul, hρ.compat, hũ, Algebra.smul_def]
   have hxmI : levelModelEquiv L t e z hphi xm ∈ faceComplementIdeal L t e z (unitFace L t e ξ) := by
     refine hker _ ?_
     rw [← hY]
@@ -80,7 +83,7 @@ theorem monomialInduction : ResidueTermsLinearIndependent.{u} := by
   have hc := congrArg (fun w => w.coeff (embedExponents ⊤ (p k))) hψ
   simp only [modelReduction_coeff, embedAlgHom_coeff_embedExponents] at hc
   have hcoef : (xm : AddMonoidAlgebra L.E ((⊤ : AddSubmonoid (Fin r → ℤ)) × ((Fin s ⊕ Fin 0) →₀ ℕ))).coeff (p k) = (ũ k : L.E) * (q k).1 := by
-    simp only [xm, AddSubmonoidClass.coe_finset_sum, AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, coeff_single]
+    simp only [xm, AddSubmonoidClass.coe_finsetSum, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, coeff_single]
     rw [Finset.sum_eq_single k]
     · simp
     · intro i _ hik

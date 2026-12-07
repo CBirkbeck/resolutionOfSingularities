@@ -21,7 +21,7 @@ lemma norm_le_one_of_isOrthonormalPBasis (u : Fin j → K') (hO : Desingularizat
 lemma norm_basisMonomial_le_one (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (I : Fin j → Fin p) : ‖(basisMonomial u I : E)‖ ≤ 1 := by
   unfold basisMonomial
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro i _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (norm_le_one_of_isOrthonormalPBasis u hO i)
@@ -31,7 +31,7 @@ lemma norm_basisVarMonomial_le_one (u : Fin j → K') (hO : Desingularization.No
   unfold basisVarMonomial
   rw [norm_mul, norm_prod]
   refine mul_le_one₀ (norm_basisMonomial_le_one u hO _) (by positivity) ?_
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) ?_
   intro k _
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw k)

@@ -72,11 +72,11 @@ theorem not_linearIndependent_of_trdeg_le (T : LiftedReductionData p η n n' j m
   have h3 : S0.encard ≤ s.encard := Set.encard_image_le _ _
   have h4 : s.encard ≤ m := by
     have hfin : s.Finite := Set.finite_coe_iff.1
-      (Cardinal.lt_aleph0_iff_finite.1 (lt_of_le_of_lt hcard (Cardinal.nat_lt_aleph0 m)))
+      (Cardinal.lt_aleph0_iff_finite.1 (lt_of_le_of_lt hcard (Cardinal.natCast_lt_aleph0 (n := m))))
     rw [← hfin.cast_ncard_eq]
     norm_cast
     rw [← Nat.card_coe_set_eq]
-    have h := Cardinal.toNat_le_toNat hcard (Cardinal.nat_lt_aleph0 m)
+    have h := Cardinal.toNat_le_toNat hcard (Cardinal.natCast_lt_aleph0 (n := m))
     simp only [Cardinal.toNat_natCast] at h
     exact h
   have h5 : (Set.range z).encard = m + 1 := by

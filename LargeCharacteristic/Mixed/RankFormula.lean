@@ -28,7 +28,7 @@ private theorem rankFormula_isDVR {x : R} (hx : x ≠ 0) [(Ideal.span {x}).IsPri
   have : IsNoetherianRing L :=
     IsLocalization.isNoetherianRing (Ideal.span {x}).primeCompl _ inferInstance
   have hpr : (IsLocalRing.maximalIdeal L).IsPrincipal := ⟨⟨_, hmax⟩⟩
-  exact ((IsDiscreteValuationRing.TFAE L hnf).out 0 4).mpr hpr
+  exact ((IsDiscreteValuationRing.TFAE L hnf).out 1 5).mpr hpr
 
 private theorem rankFormula_free {x : R} (hx : x ≠ 0) [(Ideal.span {x}).IsPrime]
     (N : Type*) [AddCommGroup N] [Module R N] [Module.Finite R N]

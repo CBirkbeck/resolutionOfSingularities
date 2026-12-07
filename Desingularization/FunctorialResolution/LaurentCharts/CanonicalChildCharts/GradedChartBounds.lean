@@ -238,7 +238,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.CanonicalChi
       Submodule.span (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.baseChangeChart φ₂ B X') (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.CoefficientBaseChange.coefficientMap φ₂ '' G') := by
     have := hM1 (max M1 M2) (le_max_left _ _)
     rw [mul_right_comm] at this
-    exact Submodule.span_mono (fun w hw => hw.1) this
+    exact Submodule.span_mono (Set.sep_subset _ _) this
   have h5 := hsat _ hz n hz2
   obtain ⟨hzS, h6⟩ := _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeBaseChange.exists_mem_idealOfSet_of_mem_span hYS hstX' h5
   exact _root_.Desingularization.FunctorialResolution.LaurentCharts.CanonicalChildCharts.mem_of_eq_mul_pow hti hyS hzS (max M1 M2) (by rw [mul_assoc, ← mul_pow, _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.NodeOverlaps.TraceTransport.single_mul_monomialInverse c m hc, one_pow, mul_one]) h6

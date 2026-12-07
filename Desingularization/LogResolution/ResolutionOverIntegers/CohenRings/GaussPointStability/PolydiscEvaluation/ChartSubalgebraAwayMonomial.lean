@@ -12,7 +12,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
   [IsScalarTower k K K']
 variable {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K')
 
-def chartSubalgebraAwayMonomial : Subalgebra k K' := Algebra.adjoin k (Set.range (toExtensionField (K' := K') c) ∪ {(toExtensionField (K' := K') c (boundaryMonomial c))⁻¹})
+noncomputable def chartSubalgebraAwayMonomial : Subalgebra k K' := Algebra.adjoin k (Set.range (toExtensionField (K' := K') c) ∪ {(toExtensionField (K' := K') c (boundaryMonomial c))⁻¹})
 
 theorem chartSubalgebraAwayMonomial_le_laurentSubalgebra : chartSubalgebraAwayMonomial (k := k) (K' := K') c ≤ laurentSubalgebra (k := k) c v := by
   unfold chartSubalgebraAwayMonomial laurentSubalgebra

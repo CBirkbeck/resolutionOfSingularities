@@ -76,7 +76,7 @@ theorem finite_setOf_isStratum_of_isToricChart (hB : ChartAxioms k)
     (hL : IsToricChart π A e Q) :
     {η | η ∈ spec A ∧ IsStratum π η}.Finite := by
   classical
-  obtain ⟨Gs, hGs⟩ := hL.2.1
+  obtain ⟨Gs, hGs, -⟩ := hL.2.1.exists_minimal_closure_eq
   have : IsNoetherianRing A := (hB.chart hL.1).1
   have hmemQ : ∀ a ∈ Q, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e a ∈ A := fun a ha => monomial_mem hL ha
   have hcl : ∀ {a}, a ∈ Q → a ∈ AddSubmonoid.closure (Gs : Set (Fin r → ℤ)) := by
@@ -117,7 +117,9 @@ theorem finite_setOf_isStratum_of_isToricChart (hB : ChartAxioms k)
     have step2 : ∀ x ∈ nonUnitsIn η, ∃ n : ℕ, x ^ n ∈ spanIn η Mset := by
       intro x hx
       obtain ⟨-, n, hn⟩ := hst.2 hx
-      exact ⟨n, (Submodule.span_le.mpr (fun m hm => step1 m hm.1 hm.2)) hn⟩
+      refine ⟨n, (Submodule.span_le.mpr ?_) hn⟩
+      rintro m ⟨hm1, hm2⟩
+      exact step1 m hm1 hm2
     let T := Gs.filter (fun g => ¬ IsUnitIn η (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e g))
     simp only [Set.mem_iUnion, Set.mem_image]
     refine ⟨T, Finset.mem_coe.mpr (Finset.mem_powerset.mpr (Finset.filter_subset _ _)), p, ?_, hpη.symm⟩

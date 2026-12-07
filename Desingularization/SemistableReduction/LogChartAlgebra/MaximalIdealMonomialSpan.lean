@@ -101,7 +101,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
 theorem exists_finset_closure_eq_isMonomialExponent : ∃ G : Finset (Q.TaylorVars → ℤ), (∀ g ∈ G, Q.IsMonomialExponent g ∧ g ≠ 0) ∧
     ∀ p, Q.IsMonomialExponent p → p ∈ AddSubmonoid.closure (G : Set (Q.TaylorVars → ℤ)) := by
   classical
-  obtain ⟨G0, hG0⟩ := Q.L.fg
+  obtain ⟨G0, hG0, -⟩ := Q.L.fg.exists_minimal_closure_eq
   set G := (G0.filter (· ≠ 0)).image Q.extendExponentByZero ∪ Finset.univ.image (fun j => (Pi.single (Sum.inr (Sum.inl j)) 1 : Q.TaylorVars → ℤ))
     with hG
   refine ⟨G, ?_, ?_⟩

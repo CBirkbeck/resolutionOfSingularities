@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.RestrictedSeries
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -173,7 +174,7 @@ lemma algebraicIndependent_of_gaussNorm {r : ℕ} {z : Fin r → P} (hG : GaussL
   have h2 : MvPolynomial.eval₂ T.K'.subtype z Q = 0 := hQ
   rw [MvPolynomial.eval_map, h2, norm_zero, MvPolynomial.coeff_map] at h
   have : ((Q.coeff I : T.K') : P) = 0 := norm_le_zero_iff.1 h
-  rw [MvPolynomial.coeff_zero]; exact_mod_cast this
+  rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast this
 
 lemma evalAt_mem_integralSubring {T : ReductionSetting p η n n' j} {r : ℕ} (W : MvPolynomial (Fin r) P) (hW : ∀ I, W.coeff I ∈ T.K')
     (xs : Fin r → P) (hxs : ∀ a, xs a ∈ baseSet T) : MvPolynomial.eval xs W ∈ baseSet T := by

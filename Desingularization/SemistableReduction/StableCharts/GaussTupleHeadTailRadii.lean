@@ -28,7 +28,7 @@ theorem isGaussTuple_tail {N : ℕ} {a : Fin (N + 1) → Ω} {r : Fin (N + 1) �
   have h := hG.2 (MvPolynomial.rename Fin.succ p) (d.mapDomain Fin.succ)
   rw [MvPolynomial.coeff_rename_mapDomain _ (Fin.succ_injective _), MvPolynomial.eval₂_rename,
     Fin.prod_univ_succ, Finsupp.mapDomain_of_notMem_range _ _ (by simp)] at h
-  simp only [Finsupp.mapDomain_apply (Fin.succ_injective _), pow_zero, one_mul] at h
+  simp only [Finsupp.mapDomain_apply_of_injective (Fin.succ_injective _), pow_zero, one_mul] at h
   exact h
 
 theorem isGaussVariable_head_of_ne_zero {N : ℕ} {a : Fin (N + 1) → Ω} {r : Fin (N + 1) → ℝ≥0} (hG : IsGaussTuple w K.val a r)

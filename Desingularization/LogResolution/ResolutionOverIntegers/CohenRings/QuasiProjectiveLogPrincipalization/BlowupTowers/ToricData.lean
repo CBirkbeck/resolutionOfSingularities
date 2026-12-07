@@ -24,7 +24,7 @@ def IsToricData {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] {p : ℕ}
   ∃ (u : Fin s' → ℕ) (v : Fin k → ℤ), (∀ l, 1 ≤ u l) ∧
     ((fun i => (c.C.α i : ℤ)), (0 : ℤ)) = ∑ l, (u l : ℤ) • q l + ∑ m, v m • w m
 
-def monomialAlgebra {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K₂] [Algebra Λ K₂] [Algebra K K₂] {p : ℕ}
+noncomputable def monomialAlgebra {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K₂] [Algebra Λ K₂] [Algebra K K₂] {p : ℕ}
     {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) (T : K₂) {s' k : ℕ} (q : Fin s' → (Fin c.n → ℤ) × ℤ)
     (w : Fin k → (Fin c.n → ℤ) × ℤ) : Subalgebra Λ K₂ :=
   Algebra.adjoin Λ (Set.range (fun a : c.A => algebraMap K K₂ (a : K)) ∪ Set.range (fun l => laurentMonomial c T (q l)) ∪

@@ -41,7 +41,7 @@ lemma exists_rowDet_ne_zero (u : τ → β → P) (γ : β → τ → P) (hsum :
     rw [this, Matrix.det_one]
   have h2 : (Matrix.of fun I => ∑ t, γ I t • u t).det = 0 := by
     have e := MultilinearMap.map_sum
-      ((Matrix.detRowAlternating (n := β) (R := P)) : MultilinearMap P (fun _ : β => β → P) P)
+      ((Matrix.detRowAlternating (n := β) (R := P)) : MultilinearMap (RingHom.id P) (fun _ : β => β → P) P)
       (fun I t => γ I t • u t)
     change Matrix.det (fun I => ∑ t, γ I t • u t)
       = ∑ r : β → τ, Matrix.det (fun I => γ I (r I) • u (r I)) at e

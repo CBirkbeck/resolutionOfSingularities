@@ -81,7 +81,7 @@ theorem range_extendedCoordinates (A : FormalFlow L) :
     · exact ⟨Fin.castAdd m i, by simp [extendedCoordinates]⟩
     · exact ⟨Fin.natAdd A.D i, by simp [extendedCoordinates]⟩
 
-def adjoinCoordinates (A : FormalFlow L) (b : Fin m → Ω) : Subalgebra k Ω :=
+noncomputable def adjoinCoordinates (A : FormalFlow L) (b : Fin m → Ω) : Subalgebra k Ω :=
   Algebra.adjoin k (insert ((baseInclusion b A.θ : adjoinTuple L b) : Ω) (Set.range fun i => ((extendedCoordinates A b i : adjoinTuple L b) : Ω)))
 
 theorem etaleGen_mem_localSubalgebra (A : FormalFlow L) : ((A.θ : L) : Ω) ∈ A.Sg := by

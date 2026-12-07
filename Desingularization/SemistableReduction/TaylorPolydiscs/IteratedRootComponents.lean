@@ -78,7 +78,7 @@ lemma prod_X_pow_eq_monomial (e : Fin m → ℕ) :
       monomial (Finsupp.equivFunOnFinite.symm e) 1 := by
   classical
   have : Finsupp.equivFunOnFinite.symm e = ∑ l, Finsupp.single l (e l) := by
-    ext l'; simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
+    ext l'; simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
   rw [this]
   induction (Finset.univ : Finset (Fin m)) using Finset.induction_on with
   | empty => simp [monomial_zero_eq_C]
@@ -146,7 +146,7 @@ lemma eq_sum_prod_pow_mul_iterateRootComponentBounded_pow (hu : ∀ l, (u l : Mv
   apply Subtype.ext
   conv_lhs => rw [eq_sum_monomial_mul_iterateRootComponent_pow N (f : MvPowerSeries (Fin m) P)]
   simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,
-    SubmonoidClass.coe_finset_prod, hu, iterateRootComponentBounded]
+    SubmonoidClass.coe_finsetProd, hu, iterateRootComponentBounded]
   refine Finset.sum_congr rfl fun K _ => ?_
   rw [prod_X_pow_eq_monomial]; rfl
 

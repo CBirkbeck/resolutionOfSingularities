@@ -26,7 +26,7 @@ theorem character_symm_mem_adjoin {F : Set K''} (G : Set (Fin r' → ℤ)) (hG :
 theorem monomialChart_fg (hE0 : (weightZeroPart (K' := K') E).FG) (hQfg : Q''.FG) (hmem : TorificMonoidEqProdNat H ψ Q'' g) :
     (monomialChart H g).FG := by
   classical
-  obtain ⟨G, hG⟩ := hQfg
+  obtain ⟨G, hG, -⟩ := hQfg.exists_minimal_closure_eq
   obtain ⟨sE, hsE⟩ := hE0
   set F : Set K'' := (fun q => H.χ (ψ.symm (q, 0))) '' (G : Set (Fin r' → ℤ)) ∪ Set.range (chartParameter H ψ) with hF
   have hQt : ∀ x ∈ torificChartMonoid (positiveOrthant H.s) H.wt g, H.χ x ∈ Algebra.adjoin k F := by

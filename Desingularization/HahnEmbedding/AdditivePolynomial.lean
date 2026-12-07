@@ -63,7 +63,7 @@ variable [hp : Fact p.Prime]
 
 lemma coeff_additivePolyToPoly_pow (a : κ[X]) (i : ℕ) : (additivePolyToPoly p a).coeff (p ^ i) = a.coeff i := by
   have hi := Nat.pow_right_injective hp.out.two_le
-  simp only [additivePolyToPoly, Polynomial.sum, finsetSum_coeff, coeff_monomial, hi.eq_iff]
+  simp only [additivePolyToPoly, Polynomial.sum, finsetSum_coeff, coeff_monomial_apply, hi.eq_iff]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

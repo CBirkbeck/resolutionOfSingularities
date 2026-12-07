@@ -16,7 +16,7 @@ theorem rowMinorsIdeal_mono {N p : ℕ} {P Q : (Fin N → S) → Prop} (h : ∀ 
   exact ⟨r, c, fun a => h _ (hr a), rfl⟩
 
 private theorem multilinear_mem_of_mem_span {ι V : Type*} [Fintype ι] [DecidableEq ι]
-    [AddCommGroup V] [Module S V] (f : MultilinearMap S (fun _ : ι => V) S) (I : Ideal S) (G : Set V)
+    [AddCommGroup V] [Module S V] (f : MultilinearMap (RingHom.id S) (fun _ : ι => V) S) (I : Ideal S) (G : Set V)
     (hG : ∀ r : ι → V, (∀ i, r i ∈ G) → f r ∈ I) (r : ι → V) (hr : ∀ i, r i ∈ Submodule.span S G) :
     f r ∈ I := by
   suffices key : ∀ T : Finset ι, ∀ r : ι → V, (∀ i ∈ T, r i ∈ Submodule.span S G) →
@@ -53,7 +53,7 @@ theorem rowMinorsIdeal_span_le {N p : ℕ} (G : Set (Fin N → S)) :
   classical
   rw [rowMinorsIdeal, Ideal.span_le]
   rintro x ⟨r, c, hr, rfl⟩
-  let f : MultilinearMap S (fun _ : Fin p => Fin N → S) S :=
+  let f : MultilinearMap (RingHom.id S) (fun _ : Fin p => Fin N → S) S :=
     (Matrix.detRowAlternating (n := Fin p) (R := S)).toMultilinearMap.compLinearMap
       (fun _ => LinearMap.funLeft S S c)
   have hf : ∀ r' : Fin p → Fin N → S, f r' = (Matrix.of fun a b => r' a (c b)).det := fun _ => rfl

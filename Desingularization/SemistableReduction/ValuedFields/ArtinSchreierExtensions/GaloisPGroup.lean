@@ -8,6 +8,7 @@ namespace Desingularization.SemistableReduction.RegularModels.ValuedFieldExtensi
 open Desingularization.SemistableReduction.RegularModels.LocalUniformization Desingularization.SemistableReduction.RegularModels.ValuedFieldExtensions.GaloisPGroup
 
 set_option maxHeartbeats 1600000 in
+set_option synthInstance.maxHeartbeats 80000 in
 theorem isPGroup_galoisGroup {k : Type u} [Field k] [Desingularization.SemistableReduction.RegularModels.InfinitePerfectField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
     [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [hpf : Fact p.Prime] [CharP k p]
     (hw : trivialValuation k Ω w) : LocalUniformization.IsPGroupExtension k Ω w p := by

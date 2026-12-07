@@ -13,10 +13,10 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {r : ℕ}
 
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.ChartProducts.span_algebraMap_incl_eq (R : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (Z : Ideal R) (c : K) (n : Fin r → ℤ) (Q : Ideal (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n))
     [Q.IsPrime] (a b : R)
-    (h : Ideal.span {algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) a} =
-      Ideal.span {algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) b}) :
-    Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n a)} =
-      Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n b)} := by
+    (h : Ideal.span {(algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) a)} =
+      Ideal.span {(algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) b)}) :
+    Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n a))} =
+      Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n b))} := by
   have h2 := congrArg (Ideal.map (Localization.localRingHom (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n)) Q
     (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n : R →+* _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) rfl)) h
   have e1 := Localization.localRingHom_to_map (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n)) Q (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n : R →+* _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) rfl a
@@ -120,13 +120,13 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.sp
     (hε : ∀ j, ε j ∈ S ↔ j.val < s) (i0 : Fin d) (hi0 : i0.val < s)
     (hZ' : ∀ j : Fin d, j.val < s → y' (ε j) ∈ Z) (hi0Q : _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartQuotient R Z c n (hZ' i0 hi0) ∉ Q)
     (π : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) (hπR : π ∈ R)
-    (hπS : Ideal.span {algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) ⟨π, hπR⟩} =
-      Ideal.span {algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) (∏ j ∈ S, y' j)})
+    (hπS : Ideal.span {(algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) ⟨π, hπR⟩)} =
+      Ideal.span {(algebraMap R (Localization.AtPrime (Q.comap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n))) (∏ j ∈ S, y' j))})
     (π' : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) (hπ' : π' ∈ _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (hπ'e : π' * (AddMonoidAlgebra.single n c : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) ^ s = π) :
-    Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) ⟨π', hπ'⟩} =
-      Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q)
+    Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q) ⟨π', hπ'⟩)} =
+      Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChart R Z c n) (Localization.AtPrime Q)
         (∏ j ∈ Finset.univ.filter (fun j => _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartParameters R Z c n hg y' ε s i0 hZ' j ∈ Q ∧ j.val < s ∧ j ≠ i0),
-          _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartParameters R Z c n hg y' ε s i0 hZ' j)} := by
+          _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartParameters R Z c n hg y' ε s i0 hZ' j))} := by
   have h1 := _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.ChartProducts.span_algebraMap_incl_eq R Z c n Q ⟨π, hπR⟩ (∏ j ∈ S, y' j) hπS
   have hπi : _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n ⟨π, hπR⟩ = ⟨π', hπ'⟩ * _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.monomialChartInclusion R Z c n ⟨_, hg⟩ ^ s := Subtype.ext hπ'e.symm
   rw [hπi, map_mul, map_pow, _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.ChartProducts.algebraMap_prod_eq_prod_quotients_mul_pow R Z n hc hg Q y' S s hS ε hε hZ'] at h1

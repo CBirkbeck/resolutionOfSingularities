@@ -69,7 +69,7 @@ theorem imageSubalgebra_fg_of_le (hρ : IsResidueMap X.L X.ξ X.ρ) {O : Subalge
         have hx' : x ∈ X.ξ := hOξ (hs ▸ hx)
         have hy' : y ∈ X.ξ := hOξ (hs ▸ hy)
         have e : (⟨x + y, h⟩ : X.ξ) = ⟨x, hx'⟩ + ⟨y, hy'⟩ := rfl
-        rw [e, map_add]
+        rw [e, RingHom.map_add]
         exact Subalgebra.add_mem _ (ihx hx') (ihy hy')
       | mul x y hx hy ihx ihy =>
         intro h
@@ -98,6 +98,7 @@ theorem imageSubalgebra_spansFractionField_of_isLocalizationOf (hB : Desingulari
     show (w : X.L.FormField) * b = a
     rw [hw, div_mul_cancel₀ _ hbU.2.1]
 
+set_option maxHeartbeats 850000 in
 theorem residueCondition_of_residueImageNormal [Desingularization.PerfectBaseField kk] (g : RankOneBase kk) (hB : ∀ L : DiscreteSubfield g, Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties L.valuation) (hRC : ResidueChartSpec g) (hResidueImageNormal : ResidueImageNormalOfPhiEqTop g) : ConductorExponentExists g := by
   intro X D hD hX O f hP
   have hB' := hB X.L.toDiscreteSubfieldOver
@@ -159,7 +160,7 @@ theorem residueCondition_of_residueImageNormal [Desingularization.PerfectBaseFie
         obtain ⟨hx, ax⟩ := a
         obtain ⟨hy, ay⟩ := b
         refine ⟨X.ξ.add_mem hx hy, ?_⟩
-        have : X.ρ ⟨x + y, X.ξ.add_mem hx hy⟩ = X.ρ ⟨x, hx⟩ + X.ρ ⟨y, hy⟩ := by rw [← map_add]; rfl
+        have : X.ρ ⟨x + y, X.ξ.add_mem hx hy⟩ = X.ρ ⟨x, hx⟩ + X.ρ ⟨y, hy⟩ := by rw [← RingHom.map_add]; rfl
         rw [this, add_mul]; exact Subalgebra.add_mem _ ax ay
       | smul r x _ hx =>
         obtain ⟨h, a⟩ := hx

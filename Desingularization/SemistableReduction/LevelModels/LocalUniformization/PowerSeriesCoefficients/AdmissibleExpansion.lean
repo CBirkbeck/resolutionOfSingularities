@@ -81,7 +81,8 @@ lemma hasCoeffsIn_weightIdeal_of_eq_mul_pow {i : K →ₐ[k] K'} {μ : K'} {τ :
 lemma mapsCoeffsInto_weightIdeal (hK : CoeffPreservationProperties vk) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[k] MvPowerSeries σ K'} (hA : IsAdmissible i μ τ)
     {R : Subalgebra vk.integer K'} (hR : MapsCoeffsInto τ (R : Set K')) (l : ℕ) : MapsCoeffsInto τ (Desingularization.SemistableReduction.TerminalPresentations.CubeTowers.weightIdeal i μ l R) := by
   intro f hf
-  exact hK.kspan τ hR (fun f hf => hasCoeffsIn_weightIdeal_of_eq_mul_pow hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
+  exact hK.kspan τ hR (fun f (hf : f ∈ {x : K' | x ∈ R ∧ ∃ g, x = i g * μ ^ l}) =>
+    hasCoeffsIn_weightIdeal_of_eq_mul_pow hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
 
 lemma mapsCoeffsInto_torificIdeal (hK : CoeffPreservationProperties vk) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[k] MvPowerSeries σ K'} (hA : IsAdmissible i μ τ)
     {R : Subalgebra vk.integer K'} (hR : MapsCoeffsInto τ (R : Set K')) (M : ℕ) : MapsCoeffsInto τ (torificIdeal i μ M R) := by

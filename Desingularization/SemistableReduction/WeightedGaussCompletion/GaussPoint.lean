@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.WeightedGaussCompletion.DiscSubstitution
 open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis MvPolynomial Cardinal
 open Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm (residue residue_eq_isLocalRing_residue residue_mul residue_pow residue_sum exists_norm_le_one_residue_eq residue_ne_zero_iff_norm_eq_one residue_one)
@@ -16,7 +17,7 @@ lemma residue_prod {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s,
   | insert a s ha ih =>
     have hs : ‖∏ i ∈ s, f i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i hi => h i (by simp [hi]))
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i hi => h i (by simp [hi]))
     rw [Finset.prod_insert ha, Finset.prod_insert ha, residue_mul (h a (by simp)) hs,
       ih (fun i hi => h i (by simp [hi]))]
 
@@ -71,7 +72,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz1 l)
   have hmono : ∀ J : Fin m →₀ ℕ, ‖J.prod fun l e => z l ^ e‖ ≤ 1 := by
     intro J; rw [Finsupp.prod, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => hpow l _)
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => hpow l _)
   have hev : c⁻¹ * eval z G = ∑ J ∈ G.support, a J * J.prod fun l e => z l ^ e := by
     rw [eval_eq, Finset.mul_sum]; refine Finset.sum_congr rfl fun J _ => ?_
     simp only [a, Finsupp.prod]; ring
@@ -87,7 +88,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
     show residue (c⁻¹ * c) = _
     rw [inv_mul_cancel₀ hc0, residue_one]; rfl
   have hQ0 : Q ≠ 0 := by
-    intro h; rw [h, coeff_zero] at hQ; exact zero_ne_one hQ
+    intro h; rw [h, MvPolynomial.coeff_zero_apply] at hQ; exact zero_ne_one hQ
   have hres : residue (c⁻¹ * eval z G) = aeval ζ Q := by
     rw [hev, residue_sum _ _ hterm]
     simp only [Q, map_sum, aeval_monomial]

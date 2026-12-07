@@ -202,8 +202,8 @@ structure ChartDataAtCorrespondingCenters (V : PerfectCompleteValuation p O) {n 
   [ρ_local : IsLocalHom ρ]
   Jo : Ideal Oo
   δ : Fin n → ℕ
-  JoO : Jo.map ρ = Ideal.span {algebraMap (ChartQuotient C'_o) (Localization.AtPrime (quotientPrime C'_o z))
-    (Ideal.Quotient.mk _ (∏ l, C'_o.coord l ^ δ l))}
+  JoO : Jo.map ρ = Ideal.span {(algebraMap (ChartQuotient C'_o) (Localization.AtPrime (quotientPrime C'_o z))
+    (Ideal.Quotient.mk _ (∏ l, C'_o.coord l ^ δ l)))}
   finlen : ∃ k : ℕ, maximalIdeal (Localization.AtPrime (quotientPrime C'_o z)) ^ k ≤ (maximalIdeal Oo).map ρ
   resfin : (ResidueField.map ρ).Finite
 

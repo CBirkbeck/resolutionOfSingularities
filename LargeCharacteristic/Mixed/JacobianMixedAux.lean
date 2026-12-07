@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.Mixed.CohenRing
 import LargeCharacteristic.Mixed.RegularMixed
@@ -215,7 +216,7 @@ theorem jacobianMixedAux_liftMv_mul {σ : Type*} (δ : A →+ A)
   classical
   ext μ
   rw [mul_comm g]
-  simp only [MvPolynomial.coeff_add, jacobianMixedAux_coeff_liftMv, MvPolynomial.coeff_mul, map_sum,
+  simp only [MvPolynomial.coeff_add_apply, jacobianMixedAux_coeff_liftMv, MvPolynomial.coeff_mul, map_sum,
     hδ, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun x _ => ?_
   ring
@@ -236,7 +237,7 @@ theorem jacobianMixedAux_liftMv_X {σ : Type*} (δ : A →+ A)
     rw [one_mul, one_mul] at this
     linear_combination -this
   ext μ
-  rw [jacobianMixedAux_coeff_liftMv, MvPolynomial.coeff_X, MvPolynomial.coeff_zero]
+  rw [jacobianMixedAux_coeff_liftMv, MvPolynomial.coeff_X, MvPolynomial.coeff_zero_apply]
   split_ifs <;> simp [h1]
 
 def jacobianMixedAux_liftPS (δ : A →+ A) : PowerSeries A →+ PowerSeries A where
@@ -382,7 +383,7 @@ theorem jacobianMixedAux_deriv_eq_zero
     have hsplit : a = (a - ((MvPowerSeries.truncTotal (α.degree + 2) a : MvPolynomial (Fin k) C) :
         MvPowerSeries (Fin k) C)) + ((MvPowerSeries.truncTotal (α.degree + 2) a :
           MvPolynomial (Fin k) C) : MvPowerSeries (Fin k) C) := by ring
-    rw [hsplit, map_add, map_add, hB, add_zero, MvPolynomial.coeff_zero, map_zero]
+    rw [hsplit, map_add, map_add, hB, add_zero, MvPolynomial.coeff_zero_apply, map_zero]
     refine hA (α.degree + 1) _ (fun γ hγ => ?_) β α (by omega)
     rw [map_sub, MvPolynomial.coeff_coe, MvPowerSeries.coeff_truncTotal _ hγ, sub_self]
   refine AddMonoidHom.ext fun s => ?_
@@ -397,7 +398,7 @@ theorem jacobianMixedAux_deriv_eq_zero
 
 def jacobianMixedAux_dT (l : Fin k) :
     MvPolynomial (Fin m) (MvPowerSeries (Fin k) C) →+ MvPolynomial (Fin m) (MvPowerSeries (Fin k) C) :=
-  jacobianMixedAux_liftMv (MvPowerSeries.pderiv C l).toLinearMap.toAddMonoidHom
+  jacobianMixedAux_liftMv (MvPowerSeries.pderiv (R := C) l).toLinearMap.toAddMonoidHom
 
 def jacobianMixedAux_dX (j : Fin m) :
     MvPolynomial (Fin m) (MvPowerSeries (Fin k) C) →+ MvPolynomial (Fin m) (MvPowerSeries (Fin k) C) :=
@@ -412,7 +413,7 @@ theorem jacobianMixedAux_dX_mul (j : Fin m) (a b : MvPolynomial (Fin m) (MvPower
   simp [jacobianMixedAux_dX, Derivation.leibniz, smul_eq_mul]
 
 theorem jacobianMixedAux_dT_C (l : Fin k) (a : MvPowerSeries (Fin k) C) :
-    jacobianMixedAux_dT (m := m) l (MvPolynomial.C a) = MvPolynomial.C (MvPowerSeries.pderiv C l a) :=
+    jacobianMixedAux_dT (m := m) l (MvPolynomial.C a) = MvPolynomial.C (MvPowerSeries.pderiv (R := C) l a) :=
   jacobianMixedAux_liftMv_C _ a
 
 theorem jacobianMixedAux_dT_X (l : Fin k) (j : Fin m) :
@@ -495,12 +496,12 @@ theorem jacobianMixedAux_twisted_ext {R T σ : Type*} [CommRing R] [CommRing T]
 def jacobianMixedAux_dT' (l : Fin k) :
     MvPolynomial (Fin m) (PowerSeries (MvPowerSeries (Fin k) C)) →+
       MvPolynomial (Fin m) (PowerSeries (MvPowerSeries (Fin k) C)) :=
-  jacobianMixedAux_liftMv (jacobianMixedAux_liftPS (MvPowerSeries.pderiv C l).toLinearMap.toAddMonoidHom)
+  jacobianMixedAux_liftMv (jacobianMixedAux_liftPS (MvPowerSeries.pderiv (R := C) l).toLinearMap.toAddMonoidHom)
 
 def jacobianMixedAux_dX0' :
     MvPolynomial (Fin m) (PowerSeries (MvPowerSeries (Fin k) C)) →+
       MvPolynomial (Fin m) (PowerSeries (MvPowerSeries (Fin k) C)) :=
-  jacobianMixedAux_liftMv (PowerSeries.derivative (MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom
+  jacobianMixedAux_liftMv (PowerSeries.derivative (R := MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom
 
 def jacobianMixedAux_dX' (j : Fin m) :
     MvPolynomial (Fin m) (PowerSeries (MvPowerSeries (Fin k) C)) →+
@@ -508,9 +509,9 @@ def jacobianMixedAux_dX' (j : Fin m) :
   (MvPolynomial.pderiv j).toLinearMap.toAddMonoidHom
 
 theorem jacobianMixedAux_pderiv_leib (l : Fin k) (x y : MvPowerSeries (Fin k) C) :
-    (MvPowerSeries.pderiv C l).toLinearMap.toAddMonoidHom (x * y) =
-      x * (MvPowerSeries.pderiv C l).toLinearMap.toAddMonoidHom y +
-        y * (MvPowerSeries.pderiv C l).toLinearMap.toAddMonoidHom x := by
+    (MvPowerSeries.pderiv (R := C) l).toLinearMap.toAddMonoidHom (x * y) =
+      x * (MvPowerSeries.pderiv (R := C) l).toLinearMap.toAddMonoidHom y +
+        y * (MvPowerSeries.pderiv (R := C) l).toLinearMap.toAddMonoidHom x := by
   simp [Derivation.leibniz, smul_eq_mul]
 
 theorem jacobianMixedAux_dT'_mul (l : Fin k)
@@ -557,9 +558,9 @@ theorem jacobianMixedAux_comm_dT (l : Fin k) (x : MvPolynomial (Fin (m + 1)) (Mv
 theorem jacobianMixedAux_comm_dX0 (x : MvPolynomial (Fin (m + 1)) (MvPowerSeries (Fin k) C)) :
     jacobianMixedAux_dX0' (jacobianMixedAux_phi x) = jacobianMixedAux_phi (jacobianMixedAux_dX 0 x) := by
   have hd : ∀ x y : PowerSeries (MvPowerSeries (Fin k) C),
-      (PowerSeries.derivative (MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom (x * y) =
-        x * (PowerSeries.derivative (MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom y +
-          y * (PowerSeries.derivative (MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom x :=
+      (PowerSeries.derivative (R := MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom (x * y) =
+        x * (PowerSeries.derivative (R := MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom y +
+          y * (PowerSeries.derivative (R := MvPowerSeries (Fin k) C)).toLinearMap.toAddMonoidHom x :=
     fun x y => by simp [Derivation.leibniz, smul_eq_mul]
   have := jacobianMixedAux_twisted_ext jacobianMixedAux_phi
     ((jacobianMixedAux_dX0' (C := C) (k := k) (m := m)).comp

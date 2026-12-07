@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.PartialCohenSubringIntegralExtension
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.Algebra.Algebra.ZMod

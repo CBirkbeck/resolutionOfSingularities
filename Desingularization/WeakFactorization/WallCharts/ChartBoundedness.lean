@@ -115,8 +115,8 @@ theorem chart_boundedAt [Desingularization.PerfectBaseField k] {Y : _root_.Desin
       F.embedding (cd.chart.monomial (Pi.single j 1)) * F.gradingElement ^ cd.chart.coordWeight j) =
       ∏ j ∈ Finset.univ.filter (fun j : Fin cd.numCoords => (j : ℕ) < cd.chart.numBoundaryCoords), (cd.coordGenerators j : L) :=
     Finset.prod_congr rfl fun j _ => hgen j
-  show LogRegularModels.radical R (Wd.boundary R) = LogRegularModels.radical R {∏ j ∈ Finset.univ.filter (fun j : Fin cd.numCoords => (j : ℕ) < cd.chart.numBoundaryCoords),
-      F.embedding (cd.chart.monomial (Pi.single j 1)) * F.gradingElement ^ cd.chart.coordWeight j}
+  show LogRegularModels.radical R (Wd.boundary R) = LogRegularModels.radical R {(∏ j ∈ Finset.univ.filter (fun j : Fin cd.numCoords => (j : ℕ) < cd.chart.numBoundaryCoords),
+      F.embedding (cd.chart.monomial (Pi.single j 1)) * F.gradingElement ^ cd.chart.coordWeight j)}
   rw [hprod]
   generalize hg : (∏ j ∈ Finset.univ.filter (fun j : Fin cd.numCoords => (j : ℕ) < cd.chart.numBoundaryCoords),
     (cd.coordGenerators j : L)) = g

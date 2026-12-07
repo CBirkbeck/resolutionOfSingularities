@@ -31,6 +31,7 @@ theorem exists_finset_algebraicClosure_isAlgebraic_adjoin {F L : Type u} [Field 
 
 attribute [local instance] valuationResidueField
 
+set_option maxHeartbeats 6500000 in
 theorem exists_isometric_extension_of_isAlgebraic_adjoin_finset (hB1 : ExistsEmbeddingExtendingMatchedSubring.{u}) (hSec : ExistsValuationSection.{u}) (hR : AbhyankarResidueAlgebraic.{u})
     (p : ℕ) [Fact p.Prime] (e : ℝ) (he : 0 < e) (kF κ : Type u) [Field kF] [Field κ] [CharP κ p] [PerfectRing κ p]
     [IsAlgClosed κ] [NormedFieldModel p e κ] [Algebra kF κ] (D : MixedCharValuedField p e kF) (s : D.ValueSection) (j : D.F →+* TeichmullerSeries p e κ)
@@ -64,22 +65,34 @@ theorem exists_isometric_extension_of_isAlgebraic_adjoin_finset (hB1 : ExistsEmb
     rw [hw']; exact (D.ρ_ker x).1 hx
   let φ : kF →+* (w'.integer ⧸ valuationMaximalIdeal w') := D.ρ.liftOfSurjective D.ρ_surj ⟨g, hg⟩
   have hφ : ∀ x, φ (D.ρ x) = g x := fun x => RingHom.liftOfSurjective_comp_apply _ _ _ x
-  let algI : Algebra kF (w'.integer ⧸ valuationMaximalIdeal w') := φ.toAlgebra
+  letI : Algebra kF (w'.integer ⧸ valuationMaximalIdeal w') := φ.toAlgebra
   obtain ⟨T, hT1, hT⟩ := hR D.F L' w' t ht
   let T' : Finset (w'.integer ⧸ valuationMaximalIdeal w') :=
     T.attach.image fun τ => Ideal.Quotient.mk _ (⟨τ.1, hT1 τ.1 τ.2⟩ : w'.integer)
-  have hAlg : Algebra.IsAlgebraic (Algebra.adjoin kF (T' : Set (w'.integer ⧸ valuationMaximalIdeal w'))) (w'.integer ⧸ valuationMaximalIdeal w') :=
-    ⟨fun y => by
-      obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective y
-      obtain ⟨Q, hQc, hQ1, hQu⟩ := hT u u.2
-      exact isAlgebraic_residue_adjoin_of_polynomial (F := D.F) (k := kF) w' (Ideal.Quotient.mk _) (fun x => Ideal.Quotient.eq_zero_iff_mem)
-        (fun γ h => ⟨D.ρ ⟨γ, show D.v γ ≤ 1 by rw [← hw']; exact h⟩, hφ _⟩) T hT1 T'
-        (fun τ h => Finset.mem_image.2 ⟨⟨τ, h⟩, Finset.mem_attach _ _, rfl⟩) u Q hQc hQ1 hQu⟩
+  let res : w'.integer →+* (w'.integer ⧸ valuationMaximalIdeal w') := Ideal.Quotient.mk _
+  have hres (u : w'.integer) : res u = 0 ↔ w' (u : L') < 1 :=
+    Ideal.Quotient.eq_zero_iff_mem
+  have hF (γ : D.F) (hγ : w' (algebraMap D.F L' γ) ≤ 1) :
+      ∃ a : kF, algebraMap kF (w'.integer ⧸ valuationMaximalIdeal w') a = res ⟨algebraMap D.F L' γ, hγ⟩ := by
+    let x : D.v.integer := ⟨γ, by change D.v γ ≤ 1; rwa [← hw']⟩
+    refine ⟨D.ρ x, ?_⟩
+    change φ (D.ρ x) = g x
+    exact hφ x
+  have hT' (τ : L') (hτ : τ ∈ T) : res ⟨τ, hT1 τ hτ⟩ ∈ T' :=
+    Finset.mem_image.2 ⟨⟨τ, hτ⟩, Finset.mem_attach _ _, rfl⟩
+  have hAlg : Algebra.IsAlgebraic (Algebra.adjoin kF (T' : Set (w'.integer ⧸ valuationMaximalIdeal w'))) (w'.integer ⧸ valuationMaximalIdeal w') := by
+    constructor
+    intro y
+    obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective y
+    obtain ⟨Q, hQc, hQ1, hQu⟩ := hT u u.2
+    exact isAlgebraic_residue_adjoin_of_polynomial
+      (F := D.F) (L := L') (k := kF) (k' := w'.integer ⧸ valuationMaximalIdeal w')
+      w' res hres hF T hT1 T' hT' u Q hQc hQ1 hQu
   obtain ⟨ψ⟩ := nonempty_algHom_of_isAlgebraic_adjoin_finset T' hAlg hκ
   have hψ : ∀ x : D.v.integer, ψ (Ideal.Quotient.mk _ (incl x)) = algebraMap kF κ (D.ρ x) := fun x => by
     rw [← ψ.commutes]; congr 1; exact (hφ x).symm
   have hAC : IsAlgClosed (⊤ : Subfield κ) := IsAlgClosed.of_ringEquiv _ _ Subfield.topEquiv.symm
-  obtain ⟨J, hJ1, hJ2⟩ := hB1 p e he _ κ D' s' (ψ : _ →+* κ) ⊤ ⊤ (AddSubgroup.mem_top _)
+  obtain ⟨J, hJ1, hJ2⟩ := hB1 p e he (w'.integer ⧸ valuationMaximalIdeal w') κ D' s' ψ.toRingHom ⊤ ⊤ (AddSubgroup.mem_top _)
     (fun g _ n hn => ⟨g / n, AddSubgroup.mem_top _, by
       have : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
       field_simp⟩)

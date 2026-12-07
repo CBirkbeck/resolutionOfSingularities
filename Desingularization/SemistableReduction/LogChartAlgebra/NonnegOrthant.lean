@@ -18,7 +18,8 @@ theorem eq_sum_toNat_smul_single {r : ℕ} (a : Fin r → ℤ) (ha : ∀ i, 0 �
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG := by
   classical
-  refine ⟨Finset.univ.image fun i => (Pi.single i (1 : ℤ) : Fin r → ℤ), le_antisymm ?_ ?_⟩
+  let s := Finset.univ.image fun i => (Pi.single i (1 : ℤ) : Fin r → ℤ)
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑s, le_antisymm ?_ ?_, s.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro a ha
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 ha
@@ -26,7 +27,7 @@ theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG := by
   · intro a ha
     rw [eq_sum_toNat_smul_single a ha]
     exact AddSubmonoid.sum_mem _ fun i _ => AddSubmonoid.nsmul_mem _
-      (AddSubmonoid.subset_closure (by simp)) _
+      (AddSubmonoid.subset_closure (by simp [s])) _
 
 theorem mem_nonnegOrthant_of_nsmul_mem {r : ℕ} (a : Fin r → ℤ) (n : ℕ) (hn : 0 < n) (h : n • a ∈ nonnegOrthant r) : a ∈ nonnegOrthant r := by
   intro i

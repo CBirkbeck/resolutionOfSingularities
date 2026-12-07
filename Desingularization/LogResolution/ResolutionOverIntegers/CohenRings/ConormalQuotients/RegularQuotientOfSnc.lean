@@ -68,7 +68,7 @@ theorem isRegularLocalRing_localization_quotient_span {A : Type u} [CommRing A] 
     rw [Ideal.map_span, Set.image_singleton]
   have hcm : ∀ i ∈ I, Ideal.comap alg (Ideal.span {alg (X i)}) = Ideal.span {X i} := fun i hi => by
     rw [← hmapX]
-    exact IsLocalization.comap_map_of_isPrime_disjoint Q.primeCompl _ (hX i) (hdisj i hi)
+    exact IsLocalization.under_map_of_isPrime_disjoint Q.primeCompl _ (hX i) (hdisj i hi)
   have hprod : ∏ l, x l ^ a l ≠ 0 := by
     rw [Finset.prod_ne_zero_iff]
     intro l _

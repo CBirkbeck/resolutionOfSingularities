@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SimpleRootPolynomial
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.ImmediateExtensions
 noncomputable section
@@ -70,7 +71,7 @@ theorem evalPoint_liftedCoordinate (H : RadiusHypotheses A z') {P : L →ₐ[k] 
   rw [tsum_eq_sum (s := Finset.range (coordDegreeBound A i + 1)) (fun e he => by
     rw [Finset.mem_range, not_lt] at he
     rw [seriesTerm, coeff_toPowerSeries_coord_eq_zero_of_lt A i e (by omega), map_zero, zero_mul])]
-  simp only [liftedCoordinate, map_sum, map_mul, map_pow]
+  simp only [liftedCoordinate, RingHom.map_finsetSum, map_mul, map_pow]
   refine Finset.sum_congr rfl fun e _ => ?_
   simp only [evalPoint, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C, MvPolynomial.eval₂_X, restrictPoint,
     RingHom.coe_comp, Function.comp_apply, Subring.coe_subtype, seriesTerm]
@@ -94,7 +95,7 @@ theorem liftedPolynomial_map_evalPoint (H : RadiusHypotheses A z') (G : Polynomi
     (liftedPolynomial H G.natDegree p).map (evalPoint (restrictPoint P (restrictValuation (normValuation Ω) L).integer) s) = G.map (axisAction H P s).toRingHom := by
   ext n
   rw [Polynomial.coeff_map, Polynomial.coeff_map, liftedPolynomial, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with hn
   · rw [MvPolynomial.eval₂_comp_left, hp n]

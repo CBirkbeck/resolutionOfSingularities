@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.GoodModels.LogSmoothCoordinates.ResidueMap
 import Desingularization.SemistableReduction.GoodModels.LogSmoothCoordinates.TranscendenceDegreeFG
 
@@ -59,7 +60,7 @@ theorem isResidueBasis_and_exists_separating_polynomial [CharZero (IsLocalRing.R
     obtain ⟨m, hm⟩ := hP.2
     rw [MvPolynomial.coeff_map] at hm
     have h1 := residue_ne_zero_of_valuation_eq_one κ' hm
-    rw [← MvPolynomial.coeff_map, this, MvPolynomial.coeff_zero] at h1
+    rw [← MvPolynomial.coeff_map, this, MvPolynomial.coeff_zero_apply] at h1
     exact h1 rfl
   · obtain ⟨q, hq1, hq2, -⟩ := hsep f hf
     exact ⟨q, hq1, hq2⟩

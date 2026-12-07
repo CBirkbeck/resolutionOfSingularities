@@ -64,9 +64,9 @@ lemma infinite_separableClosure : Infinite (SeparableClosure κ) := by
   have hdeg : P.degree ≠ 0 := by
     have : P.natDegree = q := by
       simp only [P]
-      rw [sub_sub, Polynomial.natDegree_sub_eq_left_of_natDegree_lt] <;>
-        simp [Polynomial.natDegree_X_pow]
-      · exact lt_of_le_of_lt (Polynomial.natDegree_add_le _ _) (by simp; omega)
+      rw [sub_sub, Polynomial.natDegree_sub_eq_left_of_natDegree_lt]
+      · simp
+      · exact (Polynomial.natDegree_add_le _ _).trans_lt (by simpa using hq1)
     intro h
     rw [Polynomial.degree_eq_natDegree (fun h0 => by rw [h0] at this; simp at this; omega), this] at h
     exact absurd (by exact_mod_cast h) (by omega : q ≠ 0)

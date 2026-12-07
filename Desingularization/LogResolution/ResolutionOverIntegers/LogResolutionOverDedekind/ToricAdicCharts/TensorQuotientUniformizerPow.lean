@@ -112,7 +112,7 @@ theorem isNoetherianRing_toricTensor (hQ'fg : Q'.FG) : IsNoetherianRing (ToricTe
   classical
   haveI := T.noeth
   letI : Algebra A (ToricTensor T hQ) := (includeChart T hQ).toAlgebra
-  obtain ⟨s, hs⟩ := hQ'fg
+  obtain ⟨s, hs, -⟩ := hQ'fg.exists_minimal_closure_eq
   set gens : Set (ToricTensor T hQ) := (fun v => if h : v ∈ Q' then includeMonoidAlgebra T hQ (AddMonoidAlgebra.single ⟨v, h⟩ 1) else 0) '' ↑s
   have hgf : gens.Finite := s.finite_toSet.image _
   have hsing : ∀ v (hv : v ∈ AddSubmonoid.closure (↑s : Set (Fin r → ℤ))),

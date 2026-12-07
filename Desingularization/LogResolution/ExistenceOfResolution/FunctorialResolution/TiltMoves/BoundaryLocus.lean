@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   · unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.tiltUniformizer
     rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ l)]
     have h1 : ∏ i ∈ Finset.univ.erase l, Vp.v (τ (C.coord i) ^ C.α i) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => zero_le) fun i _ => by
+      Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => by
         rw [map_pow]
         exact pow_le_one₀ zero_le (Vp.le_one _)
     have hα : C.α l ≠ 0 := by have := C.α_pos l hl; omega
@@ -116,7 +116,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.IdealNormFunctoriality.idealNormAt_comap, Category.id_comp]
   rw [e, htop, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AdmissibleConstantsConstruction.idealNormAt_top]
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltMoves.boundaryLocus (p : ℕ) {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) : Set (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltMoves.boundaryLocus (p : ℕ) {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) : Set (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S) :=
   PrimeSpectrum.zeroLocus {Ideal.Quotient.mk (Ideal.span {((p : ℕ) : S)}) (∏ i ∈ C.xs, C.coord i)}
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltMoves.mem_boundaryLocus {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (y : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S) :

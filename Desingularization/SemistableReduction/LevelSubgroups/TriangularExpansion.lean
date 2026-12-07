@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.BasisCoefficientComponents
 import Desingularization.SemistableReduction.LevelSubgroups.CoefficientFunctionals
 open MvPolynomial
@@ -17,7 +18,7 @@ lemma basis_repr_coeffPairing (φ : κ →+* R) (hs : ∀ (c : κ) (r : R), c �
 
 lemma coeffFunctional_add (l : (Fin M →₀ ℕ) →₀ κ) (G H : MvPolynomial (Fin M) κ) :
     coeffFunctional l (G + H) = coeffFunctional l G + coeffFunctional l H := by
-  simp only [coeffFunctional, coeff_add, mul_add]; exact Finsupp.sum_add
+  simp only [coeffFunctional, MvPolynomial.coeff_add_apply, mul_add]; exact Finsupp.sum_add
 
 lemma coeffFunctional_sum_C_mul (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e : Fin m → κ) (y : Fin m → MvPolynomial (Fin M) κ) :
     coeffFunctional l (∑ j, C (e j) * y j) = ∑ j, e j * coeffFunctional l (y j) := by
@@ -28,7 +29,7 @@ lemma coeffFunctional_sum_C_mul (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e 
 
 lemma mem_restrictSupport_degree_le_of_weightLtSet {N w : ℕ} {G : MvPolynomial (Fin M) κ} (h : G ∈ restrictSupport κ (weightLtSet (M := M) N w)) :
     G ∈ restrictSupport κ {s : Fin M →₀ ℕ | s.degree ≤ N} :=
-  (restrictSupport_mono κ (fun s hs => hs.1)) h
+  (restrictSupport_mono κ (fun s (hs : s ∈ weightLtSet (M := M) N w) => hs.1)) h
 
 lemma exists_triangular_expansion_basisCoeffComponent_linearSubst {I : Ideal (MvPolynomial (Fin M) κ)} {Cb : Subalgebra κ (MvPolynomial (Fin M) κ)}
     (F : WeightEchelonBasis I Cb) (l : Fin F.m → (Fin M →₀ ℕ) →₀ κ)

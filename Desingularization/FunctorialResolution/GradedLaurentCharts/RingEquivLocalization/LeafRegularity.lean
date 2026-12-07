@@ -12,6 +12,7 @@ section
 
 variable {k : Type u} [Field k] {A : Type u} [CommRing A] [IsDomain A] [Algebra k (FractionRing A)] {r : ℕ}
 
+set_option maxHeartbeats 1200000 in
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.RingEquivLocalization.regular_clause (N : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.ChartNode k A r)
     (hZ : ((_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.degreeZeroPart N.chart : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra (FractionRing A) r))) =
       (fun x => AddMonoidAlgebra.single 0 x) '' (N.constants : Set (FractionRing A)))

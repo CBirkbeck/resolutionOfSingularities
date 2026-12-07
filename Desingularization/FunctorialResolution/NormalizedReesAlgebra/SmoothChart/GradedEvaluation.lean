@@ -31,8 +31,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
     _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval Q φ (j + l) (x * y) = _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval Q φ j x * _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval Q φ l y := by
   have hxy : x * y ∈ Q.piece (0, j + l) := by
     have := Q.mul_mem_piece (0, j) (0, l) _ _ hx hy
-    convert this using 2
-    simp
+    exact this
   rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval_of_mem hxy, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval_of_mem hx, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.gradedEval_of_mem hy, ← map_mul]
   congr 1
   apply Subtype.ext

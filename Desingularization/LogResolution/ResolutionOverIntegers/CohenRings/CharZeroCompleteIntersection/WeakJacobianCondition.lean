@@ -72,7 +72,7 @@ theorem coeff_polynomialCoeffDer (d : IntDerivation R) (p : R[X]) (n : ℕ) : ((
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add, coeff_add, hp, hq, coeff_add, map_add]
   | monomial k a =>
-    rw [polynomialCoeffDer_monomial, coeff_monomial, coeff_monomial]
+    rw [polynomialCoeffDer_monomial, Polynomial.coeff_monomial_apply, Polynomial.coeff_monomial_apply]
     split_ifs <;> simp
 
 theorem polynomialDerivative_apply (p : R[X]) : polynomialDerivative.1 p = derivative p := by

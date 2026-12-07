@@ -30,7 +30,7 @@ lemma weightPoly_coeff {s : ℕ} (f : Fin s → MvPolynomial (Fin m) κ) (i : �
     (weightedPolynomial f).coeff i = f ⟨i, hi⟩ := by
   classical
   rw [weightedPolynomial, Polynomial.coeff_add, Polynomial.coeff_X_pow, if_neg hi.ne, zero_add,
-    Polynomial.finset_sum_coeff]
+    Polynomial.finsetSum_coeff]
   simp_rw [Polynomial.coeff_C_mul_X_pow]
   rw [Finset.sum_eq_single ⟨i, hi⟩]
   · simp

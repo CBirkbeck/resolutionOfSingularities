@@ -70,7 +70,7 @@ lemma norm_eq_one_of_isRoot_of_trivialNorm [IsUltrametricDist E₁] {K : Type*} 
     · exact (htr c hc).le
   have hz0 : 0 < ‖z‖ := norm_pos_iff.2 hz
   have e := hg.as_sum
-  rw [e, eval₂_add, eval₂_finset_sum] at hgz
+  rw [e, eval₂_add, eval₂_finsetSum] at hgz
   simp only [eval₂_mul, eval₂_C, eval₂_X_pow] at hgz
   set n := g.natDegree
   rcases lt_trichotomy ‖z‖ 1 with h | h | h

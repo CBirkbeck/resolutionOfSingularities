@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.SemistableModelExistence.TaylorExpansionConditions
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.ChartRingHomKernel.ChartRingHomKernel
 open Polynomial

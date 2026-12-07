@@ -103,7 +103,7 @@ theorem exists_straightening_extendableSubmodule {K : Type u} [Field K] [IsAlgCl
           ∃ e : MvPowerSeries σ K, IsUnit e ∧ taylorProjection K D w (X (b : σ)) = e * X (b : σ)) ∧
         (∃ v : Fin c → MvPowerSeries σ K, ∀ t, Ψ (taylorProjection K D w (v t)) = X (Sum.inl (Sum.inr t))) ∧
         (∀ f, D f = 0 ↔ ∃ g, f = straighteningInclusion Ψ g) ∧
-        (∀ f, Ψ (D f) = pderiv K (Sum.inr 0) (Ψ f)) ∧
+        (∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr 0) (Ψ f)) ∧
         IsFreeInvolutiveLogModule K (standardBoundary B c) (extendableSubmodule Ψ TT) (ρ - 1) ∧
         (∀ Y1 ∈ extendableSubmodule Ψ TT, ∀ Y, IsCoeffwiseExtension Ψ Y1 Y → Y ∈ TT) ∧
         (∀ Y ∈ TT, Y w = 0 → ⁅D, Y⁆ = 0 → ∃ Y1 ∈ extendableSubmodule Ψ TT, IsCoeffwiseExtension Ψ Y1 Y) ∧

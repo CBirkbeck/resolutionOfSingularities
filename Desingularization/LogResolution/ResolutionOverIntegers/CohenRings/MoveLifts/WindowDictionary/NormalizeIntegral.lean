@@ -27,7 +27,7 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra Λ Kh) (x : Kh) (hx : Is
       (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))).toRingHom.toAlgebra
   have : IsScalarTower A (normalization A) Kh := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral A (normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := Kh) Subtype.val_injective).1 (mem_normalize_iff.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := Kh)).1 (mem_normalize_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem le_normalize (A : Subalgebra Λ KV) : A ≤ normalization A := fun x hx =>

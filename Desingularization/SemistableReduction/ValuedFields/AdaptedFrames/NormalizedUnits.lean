@@ -66,7 +66,7 @@ lemma unit_generator (i : Fin j) : (Y.uj i : P) = Y.ξ (invariantOrbit Y (hasBou
 lemma isNormalized_unit_displacement (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA} {δ₀ : Fin j → series j Y.P₀}
     (hδ₀ : IsDeckTransformation Y.S₀ hj δ₀) (hi : Induced Y U δ₀ δ) (i : Fin j) :
     ‖(δ ⟨Y.uj i, invariants_le U (unitOverField hK i).2⟩ : P) - Y.uj i‖ = Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm (δ₀ i - X i) := by
-  rw [isNormalized_unit hK hδ₀ hi, unit_generator, ← map_sub, Y.ξ_iso]
+  rw [isNormalized_unit hK hδ₀ hi, unit_generator, ← RingHom.map_sub, Y.ξ_iso]
   have hb : IsBounded (δ₀ i) := (hδ₀.1.1 i).1.isBounded
   show Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm (chartLift hj (δ₀ i) - chartLift hj (X i)) = _
   rw [← lift_sub, supNorm_lift hj (hasBoundedCoeffs_sub hb (hasBoundedCoeffs_X i))]

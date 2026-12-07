@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.ChartFormDescent.RegularSemistable
 open scoped NNReal
 universe u

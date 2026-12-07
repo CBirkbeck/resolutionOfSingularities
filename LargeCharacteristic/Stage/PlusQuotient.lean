@@ -377,19 +377,19 @@ theorem plusQuotient_exists_quotientEquiv
         (D.nu : ℤ) ∣ i' - ∑ k, (D.eps k : ℤ) * l k ∧ x ∈ D.FF i')
     (M j : ℕ) (hM : 1 ≤ M) (qp : Ideal D.plus) [qp.IsPrime] (hT : D.plusT ∈ qp) :
     ∃ φ : (Localization.AtPrime (qp.comap (D.toPlus M j hM)) ⧸
-        Ideal.span {algebraMap (D.next M j hM).algebra
+        Ideal.span {(algebraMap (D.next M j hM).algebra
           (Localization.AtPrime (qp.comap (D.toPlus M j hM)))
-          ((D.next M j hM).tauElem (Fin.last r))}) ≃+*
-      (Localization.AtPrime qp ⧸ Ideal.span {algebraMap D.plus (Localization.AtPrime qp) D.plusT}),
+          ((D.next M j hM).tauElem (Fin.last r)))}) ≃+*
+      (Localization.AtPrime qp ⧸ Ideal.span {(algebraMap D.plus (Localization.AtPrime qp) D.plusT)}),
       ∀ x : (D.next M j hM).algebra,
         φ (Ideal.Quotient.mk _ (algebraMap (D.next M j hM).algebra
             (Localization.AtPrime (qp.comap (D.toPlus M j hM))) x)) =
           Ideal.Quotient.mk _ (algebraMap D.plus (Localization.AtPrime qp) (D.toPlus M j hM x)) := by
   classical
   have hR : D.PlusQuotientHyp := hR1
-  generalize hIS : Ideal.span {algebraMap (D.next M j hM).algebra
-    (Localization.AtPrime (qp.comap (D.toPlus M j hM))) ((D.next M j hM).tauElem (Fin.last r))} = IS
-  generalize hIT : Ideal.span {algebraMap D.plus (Localization.AtPrime qp) D.plusT} = IT
+  generalize hIS : Ideal.span {(algebraMap (D.next M j hM).algebra
+    (Localization.AtPrime (qp.comap (D.toPlus M j hM))) ((D.next M j hM).tauElem (Fin.last r)))} = IS
+  generalize hIT : Ideal.span {(algebraMap D.plus (Localization.AtPrime qp) D.plusT)} = IT
   have hSIS : algebraMap (D.next M j hM).algebra (Localization.AtPrime (qp.comap (D.toPlus M j hM)))
       ((D.next M j hM).tauElem (Fin.last r)) ∈ IS := hIS ▸ Ideal.mem_span_singleton_self _
   have hTIT : algebraMap D.plus (Localization.AtPrime qp) D.plusT ∈ IT :=
@@ -494,10 +494,10 @@ theorem plusQuotient_exists_quotientEquiv
     rw [map_mul, hf, hf] at hspec
     refine plusQuotient_mk_eq qp IT _ x (D.toPlus M j hM bx) (D.toPlus M j hM bs) s hspec ?_ ?_
     · refine Ideal.Quotient.eq.2 ?_
-      rw [← map_sub]
+      rw [← RingHom.map_sub]
       exact hmapT _ hbx
     · refine Ideal.Quotient.eq.2 ?_
-      rw [← map_sub]
+      rw [← RingHom.map_sub]
       exact hmapT _ hbs
 
 end StageFiltration

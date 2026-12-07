@@ -120,7 +120,7 @@ theorem existsComponentIdealData_of_conductor (m : ℕ) (hRes : ExistsResidueMap
           (pullbackAlong (normalizedBlowup c.F.X Ja) O ρ (pullback c.F.X c.a)) (pullbackAlong (normalizedBlowup c.F.X Ja) O ρ (pullback c.F.X c.b)) c.r c.n₂) Jl) := by
         rintro S ⟨T, hT, hST⟩
         rw [hCA S ⟨T, hT, hST⟩, hVH1]
-        exact mem_normalizedBlowup_iff_of_subset p FH.var hVHo.1 (fun x hx => hx.1) hT hST
+        exact mem_normalizedBlowup_iff_of_subset p FH.var hVHo.1 (by intro x hx; exact hx.1) hT hST
       exact ⟨j0, hM, fun MM hbl hMMc hMMi hMMcos => hJM c.K h j0 MM _ _ hp0 hM.1 hbl hMMc hMMi hMMcos hNHo
         (fun S hS h1 => hVHsnc S hS.1 h1) (fun S hS => hVHπ S hS.1)
         ⟨Jl, isCoherentIdeal_of_subset hJli (fun S hS => hS.1), fun S hS => hJlm S hS.1, fun S hS => hJlc S hS.1, rfl⟩ hEq⟩

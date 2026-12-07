@@ -25,11 +25,11 @@ namespace FunctionFieldModel
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 noncomputable def point (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a))
-def pointSpace : PointSpace k K := Set.range M.point
+noncomputable def pointSpace : PointSpace k K := Set.range M.point
 def idealOfSheaf (I : S.IdealSheafData) : IdealSheaf k K := fun R =>
   {f | ∃ x, M.point x = R ∧ f ∈ spanIn R (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U)))}
-def closedSubsetIdeal (Z : Closeds S) : IdealSheaf k K := M.idealOfSheaf (Scheme.IdealSheafData.vanishingIdeal Z)
+noncomputable def closedSubsetIdeal (Z : Closeds S) : IdealSheaf k K := M.idealOfSheaf (Scheme.IdealSheafData.vanishingIdeal Z)
 end FunctionFieldModel
 
 section

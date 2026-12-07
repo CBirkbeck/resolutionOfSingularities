@@ -59,6 +59,7 @@ def _root_.Foliation.AllRanks.Local.LieAndTame.extendScalarsAlgEquiv {E : Subfie
   map_add' _ _ := rfl
   commutes' _ := rfl
 
+set_option maxHeartbeats 1200000 in
 theorem _root_.Foliation.AllRanks.Local.LieAndTame.hasBoundedTraceFrame_of_finiteDimensional [IsUltrametricDist Ω] [IsAlgClosed Ω] (E : Subfield Ω) (hH : IsHenselianInside E)
     (hres : HasResidueCharZero Ω) (K' : IntermediateField E Ω) [FiniteDimensional E K'] :
     LieAndTame.HasBoundedTraceFrame E K' (algebraMap K' Ω) := by

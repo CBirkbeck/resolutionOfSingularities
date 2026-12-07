@@ -56,11 +56,11 @@ theorem pushMapsBallInto_of_chartRingMapsIntoHenselization (hQ : BallPointExtens
   obtain ⟨H5, e5⟩ := hB Z j hj D H₀ hc
   classical
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5, fun c ϑ C' S hG hn Q hQ => ?_⟩
-  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
-  have hPushBall := e5 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
+  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])) S3
+  have hPushBall := e5 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])) S3
   have hΘ : D.Θ = theta Z true := hc.2.1
   obtain ⟨lcsm, -, -, -, -, -, -, -⟩ := SpecializedDynamics.dynamicsHypotheses_properties hc hj c hG.1.1
   have hsm : ∀ s, s ∈ D.small ↔ ∀ i, ‖s i‖₊ ≤ X.ρ := hc.2.2.2.2.2.2.2.2.1
@@ -97,12 +97,12 @@ theorem pushMapsBallOnto_of_chartRingMapsIntoHenselization (hQ : BallPointExtens
   obtain ⟨H6, e6⟩ := hB Z j hj D H₀ hc
   classical
   refine ⟨H1 ∪ H2 ∪ H3 ∪ H4 ∪ H5 ∪ H6, fun c ϑ C' S hG hn Q'' hQ'' => ?_⟩
-  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp [hh])
-  have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
-  have A5 := e5 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
-  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (by simp [hh])) S3
+  have L1 := e1 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have T2 := e2 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have S3 := e3 c ϑ C' S hG fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])
+  have A4 := e4 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])) S3
+  have A5 := e5 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])) S3
+  have B6 := e6 c ϑ C' S hG (fun h hh => hn h (by simp only [Finset.mem_union, hh, or_true, true_or])) S3
   have hL : D.Lev = level Z := hc.1
   have hΘ : D.Θ = theta Z true := hc.2.1
   obtain ⟨lcsm, -, -, thi2, -, -, -, -⟩ := SpecializedDynamics.dynamicsHypotheses_properties hc hj c hG.1.1

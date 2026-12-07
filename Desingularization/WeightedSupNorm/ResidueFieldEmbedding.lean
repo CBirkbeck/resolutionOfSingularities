@@ -84,7 +84,7 @@ theorem exists_norm_sub_map_hahnSeriesC_lt_one {S : Type u} [NormedField S] [IsU
     exact lt_irrefl _ this
   set R : κ[X] := ∑ k ∈ Finset.range (P.natDegree + 1), Polynomial.monomial k (c k)
   have hRk0 : R.coeff k0 = c k0 := by
-    simp only [R, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [R, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single k0]
     · simp
     · intro b _ hb; simp [hb]

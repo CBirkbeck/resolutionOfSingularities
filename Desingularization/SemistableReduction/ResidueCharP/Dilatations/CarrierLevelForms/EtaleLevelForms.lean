@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.LevelSubalgebra
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.SeminormPointLocalization
 open scoped NNReal
@@ -38,7 +39,7 @@ theorem exists_levelPolynomial_sub_mem (hch : IsChartDefinedOverForm L A) (hC : 
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [map_sub]; ring
     refine ⟨MvPolynomial.C a', ?_⟩
-    rw [MvPolynomial.map_C, ← map_sub, ← map_sub, hdiff, map_sum, map_sum]
+    rw [MvPolynomial.map_C, ← RingHom.map_sub, ← RingHom.map_sub, hdiff, RingHom.map_finsetSum, RingHom.map_finsetSum]
     refine P.sum_mem fun i _ => ?_
     rw [map_mul, map_mul]
     exact P.mul_mem_right _ (hP (c i - c' i) _ (hc' i) (by rw [hC, map_algebraMap_eq_C]))
@@ -47,7 +48,7 @@ theorem exists_levelPolynomial_sub_mem (hch : IsChartDefinedOverForm L A) (hC : 
     obtain ⟨q', hq'⟩ := hq
     refine ⟨p' + q', ?_⟩
     have := P.add_mem hp' hq'
-    rw [map_add, map_add, map_add]
+    rw [RingHom.map_add, RingHom.map_add, RingHom.map_add]
     convert this using 1
     ring
   | mul_X p i hp =>
@@ -69,7 +70,7 @@ theorem exists_fraction_mem_comap_of_exists_fraction (hch : IsChartDefinedOverFo
   · rw [Ideal.mem_comap, e]
     intro h
     exact hd (by have := P.add_mem hd' h; rwa [sub_add_cancel] at this)
-  · rw [Ideal.mem_comap, map_sub, map_mul, e, e]
+  · rw [Ideal.mem_comap, RingHom.map_sub, map_mul, e, e]
     have : u (MvPolynomial.map (L.restrictSubalgebraHom A) d') * levelSubalgebraHom L B b' - u (MvPolynomial.map (L.restrictSubalgebraHom A) n') =
         (u d * levelSubalgebraHom L B b' - u n) - (u d - u (MvPolynomial.map (L.restrictSubalgebraHom A) d')) * levelSubalgebraHom L B b' +
           (u n - u (MvPolynomial.map (L.restrictSubalgebraHom A) n')) := by ring

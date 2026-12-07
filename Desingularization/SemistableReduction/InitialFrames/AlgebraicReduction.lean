@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.InitialFrames.ReductionRingHom
 open scoped NNReal
 open MvPowerSeries

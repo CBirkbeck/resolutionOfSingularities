@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.UnitBallPoints
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.ImmediateExtensions
 noncomputable section
@@ -53,7 +54,7 @@ theorem exists_integral_point_valuation_eval_eq_one {Ω : Type*} [Field Ω] [IsA
     have hc : (IsLocalRing.residue O) (q.coeff β₀) = 0 := by
       rw [← MvPolynomial.coeff_map]
       change qb.coeff β₀ = 0
-      rw [h0, MvPolynomial.coeff_zero]
+      rw [h0, MvPolynomial.coeff_zero_apply]
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hunit hc
   obtain ⟨r, hr⟩ : ∃ r : σ → IsLocalRing.ResidueField O, eval r qb ≠ 0 := by
     by_contra hall

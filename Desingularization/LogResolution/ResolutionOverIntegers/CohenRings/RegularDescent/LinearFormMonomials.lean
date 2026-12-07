@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib.RingTheory.MvPolynomial.MonomialOrder
 import Mathlib.RingTheory.MvPowerSeries.Expand
 import Mathlib.Data.Finsupp.MonomialOrder
@@ -145,6 +146,7 @@ theorem eq_and_eq_mul_of_dvd_of_add_eq {p u w b g : ℕ} (hu : p ∣ u) (hw : w 
   subst h1
   exact ⟨rfl, Nat.add_right_cancel (h.trans (add_comm _ _))⟩
 
+set_option maxHeartbeats 1600000 in
 theorem coeff_pow_mul_linearFormMonomial {e : Fin m → Fin n} (he : Function.Injective e) (a b : Fin m → k)
     (G : MvPowerSeries (Fin n) k) (α β : Fin m → Fin p) (γ : Fin n →₀ ℕ) :
     MvPowerSeries.coeff (exponentEmbedding e β + p • γ) (G ^ p * (linearFormMonomial e a b α : MvPowerSeries (Fin n) k)) =
@@ -173,7 +175,11 @@ theorem coeff_pow_mul_linearFormMonomial {e : Fin m → Fin n} (he : Function.In
     · push Not at hdiv
       obtain ⟨j, hj⟩ := hdiv
       rw [MvPowerSeries.coeff_map, MvPowerSeries.coeff_expand_of_not_dvd p hp0 _ hj, map_zero, zero_mul]
-  · intro h; exact absurd (Finset.mem_antidiagonal.2 (add_comm _ _)) h
+  · intro h
+    exfalso
+    apply h
+    rw [Finset.mem_antidiagonal]
+    exact add_comm (p • γ) (exponentEmbedding e β)
 
 theorem eq_zero_of_sum_pow_mul_linearFormMonomial_eq_zero {e : Fin m → Fin n} (he : Function.Injective e) {a b : Fin m → k} (hb : ∀ i, b i ≠ 0)
     (G : (Fin m → Fin p) → MvPowerSeries (Fin n) k)

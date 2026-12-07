@@ -47,7 +47,11 @@ theorem ringHom_theta_eq_of_norm_sub_lt_one (ψ₁ ψ₂ : axisSubalgebra A →+
     intro q
     induction q using MvPolynomial.induction_on with
     | C c => rw [MvPolynomial.aeval_C]; exact hk c
-    | add p q h1 h2 => rw [map_add, map_add, map_add, h1, h2]
+    | add p q h1 h2 =>
+      let v := fun o : Option (Fin A.D) => o.elim (xZero A) (coordinate A)
+      have hadd : MvPolynomial.aeval v (p + q) = MvPolynomial.aeval v p + MvPolynomial.aeval v q :=
+        (MvPolynomial.aeval v).toRingHom.map_add p q
+      rw [hadd, RingHom.map_add, RingHom.map_add, h1, h2]
     | mul_X p o h =>
       rw [map_mul, map_mul, map_mul, h, MvPolynomial.aeval_X]
       cases o with

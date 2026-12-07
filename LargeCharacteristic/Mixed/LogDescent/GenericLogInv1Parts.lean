@@ -434,7 +434,7 @@ theorem genericLogInv1_cones (hlift : LogOLiftProp.{u} gau p₀) : ∀ (B : Type
       rw [logGenSpread_centreAt_eq_span]
       exact Ideal.subset_span (Or.inr ⟨j, rfl⟩)
     rw [hcq.2.1] at h1
-    have h2 := (IsLocalization.comap_map_of_isPrime_disjoint q.primeCompl (Localization.AtPrime q) hPp
+    have h2 := (IsLocalization.under_map_of_isPrime_disjoint q.primeCompl (Localization.AtPrime q) hPp
       (by rw [Set.disjoint_left]; intro b hb hbP; exact hb (hPq hbP))).le
     exact h2 h1
   have hpP : (((ringChar (ResidueField (Localization.AtPrime q)) : ℕ) : B)) ∈ P := by
@@ -446,7 +446,7 @@ theorem genericLogInv1_cones (hlift : LogOLiftProp.{u} gau p₀) : ∀ (B : Type
       rintro _ rfl
       exact Ideal.mem_map_of_mem _ (hPe j₀)
     rw [← map_natCast (algebraMap B (Localization.AtPrime q))] at h2
-    exact (IsLocalization.comap_map_of_isPrime_disjoint q.primeCompl (Localization.AtPrime q) hPp
+    exact (IsLocalization.under_map_of_isPrime_disjoint q.primeCompl (Localization.AtPrime q) hPp
       (by rw [Set.disjoint_left]; intro b hb hbP; exact hb (hPq hbP))).le h2
 
   haveI hqb : (q.map (Ideal.Quotient.mk P)).IsPrime := Ideal.map_isPrime_of_surjective

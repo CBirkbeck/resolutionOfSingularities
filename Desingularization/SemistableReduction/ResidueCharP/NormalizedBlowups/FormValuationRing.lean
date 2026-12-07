@@ -51,7 +51,7 @@ theorem adjoin_eq_top_of_eq_closure (hO : ∀ a : O, ((algebraMap O E a : E) : E
       Subtype.ext (coe_algebraMap_div ι E hO a b).symm
     rw [this]
     exact IntermediateField.algebraMap_mem _ _
-  refine Subfield.closure_induction (p := fun y _ => ∀ h : y ∈ E, (⟨y, h⟩ : E) ∈ adjoin (FractionRing O) {x : E | (x : Eb) ∈ s})
+  refine Subfield.closure_induction (motive := fun y _ => ∀ h : y ∈ E, (⟨y, h⟩ : E) ∈ adjoin (FractionRing O) {x : E | (x : Eb) ∈ s})
     ?_ ?_ ?_ ?_ ?_ ?_ hx' hx
   · rintro y (hy | hy) h
     · obtain ⟨a, b, -, rfl⟩ := (hE₀ y).1 hy

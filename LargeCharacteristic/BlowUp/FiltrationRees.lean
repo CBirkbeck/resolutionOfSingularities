@@ -39,7 +39,7 @@ theorem mem_filtrationRees_iff (f : R[X]) :
 
 theorem filtrationRees_monomial_mem {n : ℕ} {a : R} (ha : a ∈ F n) :
     monomial n a ∈ filtrationRees F h0 hmul := fun i => by
-  rw [coeff_monomial]
+  rw [Polynomial.coeff_monomial_apply]
   split_ifs with h
   · subst h
     exact ha
@@ -57,7 +57,7 @@ private theorem filtrationGrading_coeff_eq_zero {n m : ℕ} {f : filtrationRees 
     (hf : f ∈ filtrationGrading F h0 hmul n) (hm : m ≠ n) : (f : R[X]).coeff m = 0 := by
   obtain ⟨a, ha⟩ := hf
   change monomial n a = (f : R[X]) at ha
-  rw [← ha, coeff_monomial, if_neg (Ne.symm hm)]
+  rw [← ha, Polynomial.coeff_monomial_apply, if_neg (Ne.symm hm)]
 
 private theorem filtrationGrading_gradedMonoid :
     SetLike.GradedMonoid (filtrationGrading F h0 hmul) where

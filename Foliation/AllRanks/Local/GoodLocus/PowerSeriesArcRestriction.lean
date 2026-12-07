@@ -114,7 +114,7 @@ theorem coeff_includeTVariable (f : PowerSeries K) (e : Option (Fin n) →₀ �
     rw [if_neg, smul_zero]
     intro he; apply hi; rw [he]; simp
 
-theorem pderiv_some_includeTVariable (i : Fin n) (f : PowerSeries K) : pderiv K (some i) (includeTVariable K n f) = 0 := by
+theorem pderiv_some_includeTVariable (i : Fin n) (f : PowerSeries K) : MvPowerSeries.pderiv (R := K) (some i) (includeTVariable K n f) = 0 := by
   ext d
   rw [coeff_pderiv, coeff_includeTVariable, if_neg]
   · simp

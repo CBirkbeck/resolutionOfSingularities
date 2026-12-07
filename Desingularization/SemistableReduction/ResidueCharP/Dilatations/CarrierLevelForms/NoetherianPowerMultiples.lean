@@ -22,7 +22,7 @@ theorem span_prod_eq_prod_span (h : A ≤ R) {ι : Type} (s : Finset ι) (P : ι
   induction s using Finset.induction_on with
   | empty =>
     have := span_coe_pow h (1 : Submodule A K) 0
-    simpa using this
+    simpa only [Finset.prod_empty, pow_zero] using this
   | insert i s hi ih => rw [Finset.prod_insert hi, Finset.prod_insert hi, span_coe_mul h, ih]
 
 theorem exists_pow_mul_mem_span_of_isNoetherianRing [IsNoetherianRing A] {SJ SB : Set K} (hSJ : SJ ⊆ A) (hSBf : SB.Finite) (𝔄 : Submodule A K)

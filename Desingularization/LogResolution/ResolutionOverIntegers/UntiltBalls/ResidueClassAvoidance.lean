@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.SeminormPointProperties
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.PolynomialGaussNormSup
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GaussNormGenericPoint
@@ -98,7 +99,7 @@ theorem exists_forall_valuation_eval_eq_one (V : PerfectCompleteValuation p O) {
     (fun i h0 => by
       obtain ⟨I, hI⟩ := hg i
       have := congrArg (MvPolynomial.coeff I) h0
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal,
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal,
         hI] at this
       exact lt_irrefl _ this)
     (hcard.trans_le (card_resClasses_le V))

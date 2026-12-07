@@ -12,7 +12,7 @@ section WO
 variable {K : Type u} [Field K] {σ : Type v} [DecidableEq σ]
 
 theorem coeff_X_mul_pderiv (v : σ) (f : MvPowerSeries σ K) (d : σ →₀ ℕ) :
-    coeff d (X v * pderiv K v f) = (d v : K) * coeff d f := by
+    coeff d (X v * MvPowerSeries.pderiv (R := K) v f) = (d v : K) * coeff d f := by
   classical
   rw [show (X v : MvPowerSeries σ K) = monomial (Finsupp.single v 1) 1 from rfl, coeff_monomial_mul, coeff_pderiv]
   split_ifs with h
@@ -29,13 +29,13 @@ theorem coeff_X_mul_pderiv (v : σ) (f : MvPowerSeries σ K) (d : σ →₀ ℕ)
     simp [this]
 
 theorem weightedOrder_le_X_mul_pderiv (w : σ → ℕ) (v : σ) (f : MvPowerSeries σ K) :
-    f.weightedOrder w ≤ (X v * pderiv K v f).weightedOrder w := by
+    f.weightedOrder w ≤ (X v * MvPowerSeries.pderiv (R := K) v f).weightedOrder w := by
   apply le_weightedOrder
   intro d hd
   rw [coeff_X_mul_pderiv, coeff_eq_zero_of_lt_weightedOrder w hd, MulZeroClass.mul_zero]
 
 theorem le_weightedOrder_pderiv (w : σ → ℕ) (v : σ) (f : MvPowerSeries σ K) (n : ℕ)
-    (h : ((n + w v : ℕ) : ℕ∞) ≤ f.weightedOrder w) : (n : ℕ∞) ≤ (pderiv K v f).weightedOrder w := by
+    (h : ((n + w v : ℕ) : ℕ∞) ≤ f.weightedOrder w) : (n : ℕ∞) ≤ (MvPowerSeries.pderiv (R := K) v f).weightedOrder w := by
   apply nat_le_weightedOrder
   intro d hd
   rw [coeff_pderiv, coeff_eq_zero_of_lt_weightedOrder w, MulZeroClass.zero_mul]
@@ -158,8 +158,8 @@ theorem weightedOrder_X_pow_eq (w : σ → ℕ) (s : σ) (b : ℕ) : ((X s : MvP
   rw [X_pow_eq, weightedOrder_monomial_of_ne_zero w one_ne_zero, Finsupp.weight_single, smul_eq_mul]
 
 theorem derivation_eq_sum_pderiv (Θ : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) (f : MvPowerSeries σ K) :
-    Θ f = ∑ v, Θ (X v) * pderiv K v f := by
-  have h := derivation_eq_zero_of_X (Θ - ∑ j, Θ (X j) • pderiv K j)
+    Θ f = ∑ v, Θ (X v) * MvPowerSeries.pderiv (R := K) v f := by
+  have h := derivation_eq_zero_of_X (Θ - ∑ j, Θ (X j) • MvPowerSeries.pderiv (R := K) j)
     (fun i => by rw [Derivation.sub_apply, sum_smul_pderiv_X, sub_self])
   have h2 := congrArg (fun D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K) => D f) (sub_eq_zero.mp h)
   rw [h2, CodimOne.PowerSeries.derivation_sum_apply]
@@ -246,7 +246,7 @@ theorem saturation_powerSeries [IsAlgClosed K] [CharZero K] (B : Finset σ)
     · rw [hwv v hv, smul_eq_mul, _root_.mul_one]
   have hc0 : (c j0).weightedOrder w ≤ d.degree := by rw [← hwd]; exact weightedOrder_le w hdc
 
-  have hterm : ∀ v ∈ B, ∀ f, f.weightedOrder w ≤ (Θ (X v) * pderiv K v f).weightedOrder w := by
+  have hterm : ∀ v ∈ B, ∀ f, f.weightedOrder w ≤ (Θ (X v) * MvPowerSeries.pderiv (R := K) v f).weightedOrder w := by
     intro v hv f
     obtain ⟨h, hh⟩ := hΘB v hv
     rw [hh, mul_comm (X v) h, _root_.mul_assoc]

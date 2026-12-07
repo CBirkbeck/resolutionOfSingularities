@@ -62,7 +62,7 @@ theorem exists_cofactors (hS : S.IsStandardRings) (a : S.affineRing) (ha : a ∈
   obtain ⟨c, hc⟩ := (Ideal.mem_span_range_iff_exists_fun).mp hx
   refine ⟨fun i => (c i : E), fun i => (c i).2, ?_⟩
   have := congrArg Subtype.val hc
-  simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul] at this
+  simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul] at this
   rw [show (a : E) = (x : E) from rfl, ← this]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 

@@ -71,7 +71,7 @@ theorem image_mem_spec_image_of_isLocalizationOf [Desingularization.PerfectBaseF
     · left; exact VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hRξ h
     · right
       have h1 := VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hRξ h
-      have e : X.ρ ⟨1 - (w : X.L.FormField), hRξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← map_sub]; rfl
+      have e : X.ρ ⟨1 - (w : X.L.FormField), hRξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← RingHom.map_sub]; rfl
       rw [e] at h1; exact h1
   · obtain ⟨w, hw, rfl⟩ := VerticalResolutionHypotheses.exists_mem_of_mem_imageSubalgebra hρ hx
     obtain ⟨a, haO, b, hbO, hbU, hw'⟩ := hl.2 w hw
@@ -116,7 +116,7 @@ theorem cutCondition_of_residueCharts [Desingularization.PerfectBaseField kk] (g
     refine ⟨VerticalResolutionHypotheses.mem_imageSubalgebra f hfR, fun hu => ?_⟩
     obtain ⟨w, hwR, hw⟩ := VerticalResolutionHypotheses.exists_mem_of_mem_imageSubalgebra hρ hu.2.2
     have h0 : X.ρ (1 - f * w) = 0 := by
-      rw [map_sub, map_one, map_mul, hw, mul_inv_cancel₀ hu.2.1, sub_self]
+      rw [RingHom.map_sub, map_one, map_mul, hw, mul_inv_cancel₀ hu.2.1, sub_self]
     have hker := (hρ.ker (1 - f * w)).1 h0
     have hfw : (f : X.L.FormField) * (w : X.L.FormField) ∈ R := R.mul_mem hfR hwR
     rcases hRl.1 _ hfw with h | h

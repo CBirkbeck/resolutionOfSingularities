@@ -163,7 +163,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
           simp only [RingHom.coe_comp, Function.comp_apply, MvPolynomial.map_X, MvPolynomial.eval_X]
           exact this
       exact congrArg (fun f => f Q) this
-    rw [← hP, ← map_sub]
+    rw [← hP, ← (τ1 β).map_sub]
     exact (hM β _ _ hQ).trans hbound
   rw [hsup, Finset.sup_image]
   refine Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.SupBallNormPowerEqTiltNorm.max_sSup_range_pow_eq_max F _ _ _ _ (p ^ s) (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)

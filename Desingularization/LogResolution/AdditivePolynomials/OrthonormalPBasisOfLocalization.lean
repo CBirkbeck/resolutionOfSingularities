@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.ResidueRingExpansion
 universe u
 namespace Desingularization.LogResolution.AnalyticFrames
@@ -60,7 +61,5 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
     simp only [← hz0, ← hc0] at he
     rw [mk_sum_evalMonomial_mul_pow, ← map_pow, ← map_mul, mk_eq_mk_iff_norm_sub_lt_one, coe_sum_evalMonomial_mul_pow] at he
     convert he using 2
-    push_cast
-    rfl
 
 end Desingularization.LogResolution.AnalyticFrames

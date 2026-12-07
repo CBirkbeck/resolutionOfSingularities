@@ -111,6 +111,6 @@ theorem upperPreimageIsBlowup_of (RC : IdealResolutionRel K F X π) (hβ : Frame
         ⟨hSigLoc R' h.1, by obtain ⟨R₀, hR₀, hd⟩ := h.2; exact ⟨R₀, hR₀.2.1, hd⟩⟩
       have hs5 : SeesPresentationStrongly ff.model ff.β G.upperPreimage (G.first.pψ 5) (G.first.pψm 5) :=
         seesPresentationStrongly_of_forall_dominates hW hW₀ hO₀ hV₀W.1 (G.first.seeψ₀ 5 five_mem_thresholdLevels) hYYdom
-      exact mem_posPart_of_one_mem_pull hW hWf hO5 (fun R h => hSig5.1 h.1) hβ' hs5.1 hRYY h1
+      exact mem_posPart_of_one_mem_pull hW hWf hO5 (by intro R h; exact hSig5.1 h.1) hβ' hs5.1 hRYY h1
 
 end Foliation.AllRanks.Global.ListedStructures

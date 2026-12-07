@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.WeightedGaussCompletion.UltrafilterGenericPoint
 import Desingularization.SemistableReduction.WeightedGaussCompletion.CramerRule
 
@@ -9,7 +10,7 @@ theorem coordinatePolynomial_eq_zero_of_notMem {K L : Type u} [Field K] [Field L
     (eK : Module.Basis ι K L) (H : MvPolynomial Z L) (b : ι) (hb : b ∉ Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.coordSupport eK H) : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.coordPolynomial eK H b = 0 := by
   classical
   ext β
-  rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.coeff_coordPolynomial, coeff_zero]
+  rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.coeff_coordPolynomial, MvPolynomial.coeff_zero_apply]
   by_cases hβ : β ∈ H.support
   · by_contra h
     exact hb (Finset.mem_biUnion.mpr ⟨β, hβ, Finsupp.mem_support_iff.mpr h⟩)

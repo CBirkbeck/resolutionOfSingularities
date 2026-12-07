@@ -475,7 +475,7 @@ theorem firstNormal_flat {ρ c2 : ℕ} {anc : Fin ρ → Derivation k Ω Ω} (hD
     rw [e2, e, derivation_finset_sum_apply]
     push_cast
     refine Finset.sum_congr rfl fun m _ => ?_
-    rw [Derivation.smul_apply, smul_eq_mul]
+    change cst a b m * anc m (h : Ω) = _
     exact congrArg _ (hext m h)
   have hl := lieDeriv_lie (hext a) (hext b) hab (om i)
   rw [hc, hL b, hL a, lieDeriv_coordinates om (hext a) (B1 a) (hL a), lieDeriv_coordinates om (hext b) (B1 b) (hL b)] at hl

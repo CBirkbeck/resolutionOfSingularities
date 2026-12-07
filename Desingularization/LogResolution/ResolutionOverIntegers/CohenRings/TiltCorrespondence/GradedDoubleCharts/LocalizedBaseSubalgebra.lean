@@ -23,7 +23,7 @@ variable {Λ K K₁ K₂ K₃ : Type u} [CommRing Λ] [Field K] [Field K₁] [Fi
   {σ₂ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J₁} ⊕ {i // i ∈ I}} {σ₃ : Fin zh.n ≃ Fin zc₂.n ⊕ Fin (e₃ + e₄)}
 
 variable (ι zc I lam X f z) in
-def localizedBaseSubalgebra : Subalgebra Λ K₃ :=
+noncomputable def localizedBaseSubalgebra : Subalgebra Λ K₃ :=
   Algebra.adjoin Λ ((fun a : zc.A => ι (a : K)) '' Set.univ ∪ {x | ∃ i ∈ I, x = algebraMapFamily K₃ lam i ∨ x = (algebraMapFamily K₃ lam i)⁻¹} ∪
     {x | ∃ i ∉ I, x = algebraMapFamily K₃ X i ∨ x = (algebraMapFamily K₃ X i)⁻¹} ∪ Set.range (fiberCoords K₂ f z))
 

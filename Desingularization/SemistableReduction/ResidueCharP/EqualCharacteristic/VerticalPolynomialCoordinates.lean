@@ -25,7 +25,7 @@ theorem polynomialCoordinatesAtVerticalPrimes_of_residueField (κ : Type u) [Fie
     exact hq.mem_of_pow_mem n (by rw [← C_pow, h1]; exact q.mul_mem_right _ haq)
   have hker' : RingHom.ker (map ρ : MvPolynomial σ vk.integer →+* MvPolynomial σ κ) ≤ q :=
     fun r hr =>
-      (Ideal.span_le.2 fun x hx => hx.1) (mem_span_C_of_map_eq_zero ρ q (fun x h0 => hm x ((hker x).1 h0)) r hr)
+      (Ideal.span_le.2 (by intro x hx; exact hx.1)) (mem_span_C_of_map_eq_zero ρ q (fun x h0 => hm x ((hker x).1 h0)) r hr)
   have hsurj : Function.Surjective (map ρ : MvPolynomial σ vk.integer →+* MvPolynomial σ κ) :=
     map_surjective ρ hρ
   refine exists_jacobianParameters_of_isPrime_map ρ (fun x => ?_) hκ σ q (Ideal.map (map ρ) q) (Ideal.map_isPrime_of_surjective hsurj hker')

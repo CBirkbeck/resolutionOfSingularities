@@ -35,7 +35,7 @@ def normPowLeIdeal (q : ℕ) (hq : q ≠ 0) (a : ℝ≥0) : Ideal Ω where
   add_mem' := fun {x y} hx hy => by
     simp only [Set.mem_ofPred_eq] at *
     calc nΩ (x + y) ^ q ≤ (max (nΩ x) (nΩ y)) ^ q := pow_le_pow_left₀ (zero_le) (hn.2.2.2 x y) q
-      _ = max (nΩ x ^ q) (nΩ y ^ q) := max_pow _ _ _
+      _ = max (nΩ x ^ q) (nΩ y ^ q) := _root_.max_pow (nΩ x) (nΩ y) q
       _ ≤ a := max_le hx hy
   zero_mem' := by simp only [Set.mem_ofPred_eq, hn.1, zero_pow hq, zero_le]
   smul_mem' := fun c x hx => by

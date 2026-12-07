@@ -45,7 +45,8 @@ private theorem muDecompNmud_eq_of_le {W P : Ideal D'} [P.IsPrime]
     (hW : W.comap (algebraMap V D') = ⊥) (hPW : P ≤ W) : P = W := by
   by_contra hne
   have hlt := Ideal.IsIntegral.comap_lt_comap (R := V) (lt_of_le_of_ne hPW hne)
-  rw [hW] at hlt
+  have hW' : Ideal.under V W = ⊥ := hW
+  rw [hW'] at hlt
   exact not_lt_bot hlt
 
 private theorem muDecompNmud_length_zero {W P : Ideal D'} [W.IsPrime] (h : ¬ P ≤ W) :
@@ -370,7 +371,7 @@ private theorem muDecompNmud_gen_eq_of_le (φ : A →+* R ⧸ I) (hφ : φ.Finit
     have := congrArg (Ideal.comap (Ideal.Quotient.mk I)) h
     rwa [Ideal.comap_map_mk hIP, Ideal.comap_map_mk (hIP.trans hPW)] at this
   have hlt' := Ideal.IsIntegral.comap_lt_comap (R := A) hlt
-  have hW' : Ideal.comap (algebraMap A (R ⧸ I)) (W.map (Ideal.Quotient.mk I)) = ⊥ := hW
+  have hW' : Ideal.under A (W.map (Ideal.Quotient.mk I)) = ⊥ := hW
   rw [hW'] at hlt'
   exact not_lt_bot hlt'
 
@@ -2380,7 +2381,7 @@ theorem muDecomp_logMu_completion [IsNoetherianRing D] (hD : IsLogGerm D e p₀ 
     rw [pow_one, pow_one] at h1
     rw [IsScalarTower.algebraMap_eq D (Localization.AtPrime y) (logCompletion (Localization.AtPrime y)),
       ← Ideal.comap_comap, h1]
-    exact Localization.AtPrime.comap_maximalIdeal ..
+    exact Localization.AtPrime.under_maximalIdeal ..
 
   have hs' : J.card ≠ 0 := Finset.card_ne_zero.mpr ⟨j₀, hj₀⟩
   obtain ⟨r, hr⟩ := muDecomp_ranksAt_nonempty hDy ((J.orderIsoOfFin rfl).symm ⟨j₀, hj₀⟩)

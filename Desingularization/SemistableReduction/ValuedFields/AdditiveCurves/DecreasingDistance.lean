@@ -28,7 +28,7 @@ lemma decreases_succ (E0 Ei : IntermediateField k K) (τ : ℕ → K) (c' : ℝ�
   have hp := (Fact.out : p.Prime)
   set Q : Polynomial Ei := X ^ p - C ⟨τ i ^ p, hτp⟩
   have hQm : Q.Monic := monic_X_pow_sub_C _ hp.ne_zero
-  have hQdeg : Q.natDegree = p := natDegree_X_pow_sub_C
+  have hQdeg : Q.natDegree = p := natDegree_X_pow_sub_C _
   have hQ0 : aeval (τ i) Q = 0 := by simp [Q]
   set G := P %ₘ Q
   have hGdeg : G.natDegree < p := by

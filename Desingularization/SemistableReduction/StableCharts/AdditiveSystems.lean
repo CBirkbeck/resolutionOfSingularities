@@ -64,7 +64,7 @@ theorem norm_det_le_one_of_norm_entry_le_one {e : ℕ} (M : Matrix (Fin e) (Fin 
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   have h2 : ‖∏ i, M (σ i) i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hM _ _
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hM _ _
   calc _ ≤ 1 * 1 := mul_le_mul h1 h2 (norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 

@@ -193,8 +193,9 @@ private theorem eq_of_valuationHasSum {Ω : Type u} [Field Ω] {w : Valuation Ω
 variable (p) in
 def TrdegLeOfFold : Prop :=
   ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (j : ℕ) (a : Ω)
-    (rc : StepRecord p w σ.toUniformizationState), StepHypotheses σ j a rc → rc.fold = true →
-    Algebra.trdeg rc.κ1 rc.l1 ≤ (n : Cardinal.{u})
+    (rc : StepRecord p w σ.toUniformizationState),
+    letI : Algebra rc.κ1 rc.l1 := rc.l1.toSubalgebra.algebra
+    StepHypotheses σ j a rc → rc.fold = true → Algebra.trdeg rc.κ1 rc.l1 ≤ (n : Cardinal.{u})
 
 variable (p) in
 theorem twistInjective_of_trdegLeOfFold (hL : TrdegLeOfFold.{u} p) : TwistInjective.{u} p := by

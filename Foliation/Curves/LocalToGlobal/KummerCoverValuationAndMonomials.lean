@@ -53,7 +53,7 @@ theorem monomial_exponents_nonneg_of_mem_Stil (hS : S.IsStandard) (h1 : Coeffici
       (Finset.dvd_prod_of_mem (fun l => y (Sum.inl l) ^ wm l) (Finset.mem_univ i))) _
   rcases (hprime i).dvd_or_dvd hdvd with h | h
   · exact (hprime i).not_unit (isUnit_of_dvd_unit h hvU)
-  · obtain ⟨l, -, hl⟩ := ((hprime i).dvd_finset_prod_iff _).1 h
+  · obtain ⟨l, -, hl⟩ := ((hprime i).dvd_finsetProd_iff _).1 h
     by_cases hwl : wp l = 0
     · rw [hwl, pow_zero] at hl; exact (hprime i).not_unit (isUnit_of_dvd_one hl)
     · have hil := (hprime i).dvd_of_dvd_pow hl

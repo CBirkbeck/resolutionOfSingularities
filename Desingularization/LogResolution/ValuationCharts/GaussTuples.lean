@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.AtlasOfCharts
 import Desingularization.LogResolution.ValuationCharts.ChartProperties
 import Desingularization.LogResolution.ValuationCharts.Monomials
@@ -49,7 +50,7 @@ theorem algebraicIndependent_of_isGaussTuple {K : IntermediateField k Ω} (C : V
     rw [MvPolynomial.eval₂_map]; rw [MvPolynomial.aeval_def] at hp; exact hp)
   ext d
   have := congrArg (MvPolynomial.coeff d) h2
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
   simpa using Subalgebra.inclusion_injective hle (this.trans (map_zero _).symm)
 
 theorem mem_adjoin_iff_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) (x : Ω) :

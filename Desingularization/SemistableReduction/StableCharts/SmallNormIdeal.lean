@@ -51,7 +51,7 @@ theorem norm_evalPoint_le_one (C : MonomialChart (normValuation Ω) K) {e : ℕ}
     (q : MvPolynomial (Fin e) (chartSubring C)) : ‖Desingularization.HenselianFunctions.evalPoint (restrictPoint K.val (chartSubring C)) σ q‖ ≤ 1 := by
   induction q using MvPolynomial.induction_on with
   | C z => simpa [Desingularization.HenselianFunctions.evalPoint, restrictPoint_apply] using norm_le_one_of_mem_localRing C (coe_chartSubring_mem_localRing C z)
-  | add q r hq hr => rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hq hr)
+  | add q r hq hr => rw [RingHom.map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hq hr)
   | mul_X q i hq =>
     rw [map_mul, norm_mul]
     have : ‖Desingularization.HenselianFunctions.evalPoint (restrictPoint K.val (chartSubring C)) σ (X i)‖ ≤ 1 := by simpa [Desingularization.HenselianFunctions.evalPoint] using hσ i
@@ -68,7 +68,7 @@ theorem isAdmissible_evalPoint_restrictPoint (C : MonomialChart (normValuation �
     simpa [Desingularization.HenselianFunctions.evalPoint, restrictPoint_apply] using (show ‖((r : K) : Ω)‖ < 1 by exact_mod_cast this)
   · simp
   · intro x y _ _ hx hy
-    rw [map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
+    rw [RingHom.map_add]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   · intro c x _ hx
     rw [smul_eq_mul, map_mul, norm_mul]
     calc _ ≤ 1 * ‖Desingularization.HenselianFunctions.evalPoint (restrictPoint K.val (chartSubring C)) σ x‖ :=

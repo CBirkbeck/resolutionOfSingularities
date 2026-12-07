@@ -60,7 +60,8 @@ theorem exists_eq_C_mul_of_mem_monomials (hMonomialEqUnitMulTerm : CommutativeAl
           = (1 + C 1 * X (Sum.inl i)) * (C (c.e i : K) * C ((c.e i)⁻¹ : Kˣ).1) := by ring
         _ = 1 + C 1 * X (Sum.inl i) := by rw [hCC, mul_one]
     have hc1 : HasCoeffsIn (z : Set K) (1 + C 1 * X (Sum.inl i) : MvPowerSeries σ K) :=
-      (hasCoeffsIn_iff_exists_map z _).2 ⟨1 + C 1 * X (Sum.inl i), by simp⟩
+      (hasCoeffsIn_iff_exists_map z _).2 ⟨1 + C 1 * X (Sum.inl i), by
+        rw [RingHom.map_add, map_one, map_mul, MvPowerSeries.map_C, map_one, MvPowerSeries.map_X]⟩
     refine ⟨by rw [hv]; exact hc1, ?_⟩
     obtain ⟨w, hw, hw1⟩ := exists_hasCoeffsIn_mul_eq_one_of_constantCoeff z hc1 (by simp)
     rw [← hv] at hw1

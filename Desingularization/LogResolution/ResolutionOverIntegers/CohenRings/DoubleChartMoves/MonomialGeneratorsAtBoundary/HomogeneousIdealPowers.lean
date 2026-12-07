@@ -37,7 +37,7 @@ theorem inv_mem_neg_of_mul_eq_one {u v : A} {d : ι} (hu : u ∈ 𝒜 d) (huv : 
 theorem mem_of_sub_mem_of_isHomogeneous {I : Ideal A} (hI : I.IsHomogeneous 𝒜) {y w : A} {i i' : ι} (hy : y ∈ 𝒜 i) (hw : w ∈ 𝒜 i')
     (hne : i ≠ i') (h : y - w ∈ I) : y ∈ I := by
   have := hI i h
-  rwa [decompose_sub, sub_apply, AddSubgroup.coe_sub, decompose_of_mem_same 𝒜 hy,
+  rwa [decompose_sub, DirectSum.sub_apply, AddSubgroup.coe_sub, decompose_of_mem_same 𝒜 hy,
     decompose_of_mem_ne 𝒜 hw (Ne.symm hne), sub_zero] at this
 
 end

@@ -137,7 +137,7 @@ theorem exists_open_nhd_in_upperPart_of_le_psi {W : Model k K} {β : IdealSheaf 
   have hMs : SeesPresentation W β G.pieceB G.presFourFifths := (hG.2.2.2.2.2.2.1 (G.presFourFifths, G.presFourFifthsMin) (by simp [ListedPiecesGluingData.presentationPairs])).2.2.1
   have hOb : IsOpenSubspace (effectiveLocus W G.presFourFifths G.pieceB) (normalizedBlowup W G.blowupIdealB) :=
     GluingDivisorData.isOpenIn_posPart hW hvb.1 hvb.2.1.1 hSb hMs
-  obtain ⟨ov, eq⟩ := over_blowup_and_centre_eq_of_principal hW hJst.1 hG.2.1.1 (fun R hR => hSb.1 hR.1) hp
+  obtain ⟨ov, eq⟩ := over_blowup_and_centre_eq_of_principal hW hJst.1 hG.2.1.1 (by intro R hR; exact hSb.1 hR.1) hp
   intro w hw hψ
   have hw' : w ∈ tube W β (effectiveLocus W G.presFourFifths G.pieceB) := by rw [htube]; exact ⟨hw, hψ⟩
   obtain ⟨R, hR, hc⟩ := hw'

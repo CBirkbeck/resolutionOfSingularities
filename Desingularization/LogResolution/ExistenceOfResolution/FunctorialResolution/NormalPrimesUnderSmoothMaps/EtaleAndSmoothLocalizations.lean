@@ -71,7 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     (Q.map (algebraMap S (Localization.Away f)))
     (Localization.AtPrime (Q.map (algebraMap S (Localization.Away f))))
   have hc : (Q.map (algebraMap S (Localization.Away f))).comap (algebraMap S _) = Q :=
-    IsLocalization.comap_map_of_isPrime_disjoint (M := .powers f) (S := Localization.Away f)
+    IsLocalization.under_map_of_isPrime_disjoint (M := .powers f) (S := Localization.Away f)
       (I := Q) ‹_› hdisj
   have : IsLocalization.AtPrime (Localization.AtPrime (Q.map (algebraMap S (Localization.Away f))))
       Q := by

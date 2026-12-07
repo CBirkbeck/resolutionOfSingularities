@@ -50,7 +50,7 @@ theorem exists_polyToAdjoinTauConst_mul_eq_one (hTA : p.T ∈ A) : ∀ w ∈ inv
   rintro _ ⟨i, rfl⟩
   refine ⟨1 + MvPolynomial.C ⟨p.T, hTA⟩ * MvPolynomial.X i, ?_⟩
   apply Subtype.ext
-  rw [map_add, map_one, map_mul]
+  rw [RingHom.map_add, map_one, map_mul]
   push_cast
   rw [polyToAdjoinTauConst_C, polyToAdjoinTauConst_X]
   show (1 + p.τ p.T * X i) * invOnePlusMulX p.T i = 1

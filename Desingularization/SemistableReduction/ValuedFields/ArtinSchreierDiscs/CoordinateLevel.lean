@@ -146,10 +146,10 @@ theorem coordinate_succ (H : ExtensionHypotheses β T p) (i : Fin j) (N : ℕ) (
     have hchain := derivative_subst T H.taylor_expansion.1 i (p ^ N) hq L.e he0 (fun m => (coordinate_eq_zero_of_vanishing L.crd m).2) G
     rw [Finset.sum_eq_single L.m₀ (fun m _ hm => by rw [hDe m hm, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), L.hH, hf0] at hchain
-    have hpd : subst L.e (pderiv P L.m₀ G) = 0 := by
+    have hpd : subst L.e (MvPowerSeries.pderiv (R := P) L.m₀ G) = 0 := by
       have hC : (C L.κ : series j P) ≠ 0 := by simpa using L.hκ
       exact (mul_eq_zero.1 hchain.symm).resolve_right hC
-    have hpdi : IntegralityCondition (pderiv P L.m₀ G) := fun I => by
+    have hpdi : IntegralityCondition (MvPowerSeries.pderiv (R := P) L.m₀ G) := fun I => by
       rw [coeff_pderiv, norm_mul]
       have h1 := IsUltrametricDist.norm_natCast_le_one P (I L.m₀ + 1)
       push_cast at h1

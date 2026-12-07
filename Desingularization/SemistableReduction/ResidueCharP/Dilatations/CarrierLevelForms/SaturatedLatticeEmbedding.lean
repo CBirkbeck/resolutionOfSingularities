@@ -56,7 +56,7 @@ theorem exists_saturated_lattice_embedding_of_fg_saturated {r : ℕ} (M : AddSub
     have := hadd 0 G.zero_mem 0 G.zero_mem
     rw [add_zero] at this
     exact left_eq_add.1 this
-  obtain ⟨S, hS⟩ := hfg
+  obtain ⟨S, hS, -⟩ := hfg.exists_minimal_closure_eq
   let Q : AddSubmonoid (Fin r' → ℤ) := AddSubmonoid.closure (ψ '' (S : Set (Fin r → ℤ)))
   have hQ : ∀ v, v ∈ Q ↔ ∃ a ∈ M, ψ a = v := by
     intro v
@@ -79,7 +79,7 @@ theorem exists_saturated_lattice_embedding_of_fg_saturated {r : ℕ} (M : AddSub
       | add x y hx hy ihx ihy =>
         rw [hadd x (hMG x (hS ▸ hx)) y (hMG y (hS ▸ hy))]
         exact Q.add_mem ihx ihy
-  refine ⟨r', ψ, Q, ⟨S.image ψ, by rw [Finset.coe_image]⟩, ?_, ?_, fun a ha => (hQ _).2 ⟨a, ha, rfl⟩,
+  refine ⟨r', ψ, Q, (AddSubmonoid.fg_iff Q).2 ⟨_, rfl, S.finite_toSet.image ψ⟩, ?_, ?_, fun a ha => (hQ _).2 ⟨a, ha, rfl⟩,
     fun v hv => (hQ v).1 hv, fun a ha b hb => hadd a (hMG a ha) b (hMG b hb), fun a ha b hb => hinj a (hMG a ha) b (hMG b hb)⟩
   · intro v n hn hv
     obtain ⟨g, hg, rfl⟩ := hsurj v

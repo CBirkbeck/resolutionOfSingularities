@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CompleteValuedFields.NewtonConvergence
 import Desingularization.CompleteValuedFields.SmoothZerosSeparable
 
@@ -67,7 +68,7 @@ theorem norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) (x y : ι → P) {M �
     have hM0 : 0 ≤ M := zero_le_one.trans hM
     have hpy : ‖∏ i ∈ s, y i‖ ≤ M ^ s.card := by
       rw [norm_prod]
-      calc ∏ i ∈ s, ‖y i‖ ≤ ∏ _i ∈ s, M := Finset.prod_le_prod (fun _ _ => norm_nonneg _)
+      calc ∏ i ∈ s, ‖y i‖ ≤ ∏ _i ∈ s, M := Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)
             fun i _ => hy i
         _ = M ^ s.card := Finset.prod_const _
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)

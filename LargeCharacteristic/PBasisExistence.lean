@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.PBasis
 
 namespace LargeCharacteristic
@@ -40,7 +41,7 @@ theorem PBasis.eq_zero_of_comp {f : ι → ι'} (hf : Injective f) {b : ι' → 
       rw [Finsupp.mem_support_iff] at hμ ⊢
       simpa [ha', Finsupp.comapDomain_apply] using hμ
     have := hr _ hμ' (f i)
-    rwa [Finsupp.mapDomain_apply hf] at this
+    rwa [Finsupp.mapDomain_apply_of_injective hf] at this
   have h0' : PBasis.combination p (b ∘ f) a' = 0 := by
     rw [← PBasis.combination_mapDomain hf, ha, h0]
   rw [← ha, h a' hr' h0', Finsupp.mapDomain_zero]
@@ -243,7 +244,7 @@ theorem PBasis.isPIndependent_sumElim {ι : Type*} {b : ι → k} (hb : IsPIndep
     μ.mapDomain Sum.inl + Finsupp.single (Sum.inr PUnit.unit) j
   have e_inl : ∀ j μ i, e j μ (Sum.inl i) = μ i := by
     intro j μ i
-    simp [e, Finsupp.mapDomain_apply Sum.inl_injective]
+    simp [e, Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
   have e_inr : ∀ j μ (u : PUnit), e j μ (Sum.inr u) = j := by
     intro j μ u
     have h1 : Finsupp.mapDomain Sum.inl μ (Sum.inr u : ι ⊕ PUnit) = 0 :=

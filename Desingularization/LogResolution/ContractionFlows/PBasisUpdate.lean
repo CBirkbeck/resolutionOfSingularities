@@ -314,7 +314,7 @@ theorem exists_eq_sum_pow_mul_of_pow_mem_fieldRange (ι : M →ₐ[k] M') {z : M
   set r := q %ₘ (X ^ p - C w)
   have hqr : aeval z q = aeval z r := (aeval_modByMonic_eq_self_of_root hroot).symm
   have hdeg : r.natDegree < p := by
-    have h1 : (X ^ p - C w : E[X]).natDegree = p := natDegree_X_pow_sub_C
+    have h1 : (X ^ p - C w : E[X]).natDegree = p := natDegree_X_pow_sub_C _
     rcases eq_or_ne r 0 with h0 | h0
     · rw [h0, natDegree_zero]; exact hp.out.pos
     · have := natDegree_modByMonic_lt q hmon (by

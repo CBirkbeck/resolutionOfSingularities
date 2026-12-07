@@ -70,7 +70,7 @@ lemma exists_graphFst_near_of_residue_isRoot {A : Subfield P} {G : Subring (P ×
     rw [natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
   refine exists_graphFst_near_of_monic_eval_lt_one hG hroot u n f hf hfn ?_
   have hev : f.eval₂ (graphFst G) u = u ^ n + ∑ i : Fin n, graphFst G (c i) * u ^ (i : ℕ) := by
-    simp [f, eval₂_finset_sum]
+    simp [f, eval₂_finsetSum]
   have hpow : ∀ i : ℕ, ‖u ^ i‖ ≤ 1 := fun i => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hu
   have hterm : ∀ i : Fin n, ‖graphFst G (c i) * u ^ (i : ℕ)‖ ≤ 1 := fun i =>
@@ -82,7 +82,7 @@ lemma exists_graphFst_near_of_residue_isRoot {A : Subfield P} {G : Subring (P ×
     residue_sum _ _ hterm]
   simp only [fun i : Fin n => residue_mul (hc1 i) (hpow (i : ℕ)), residue_pow hu, hc2]
   have := hq.as_sum
-  rw [this, eval_add, eval_pow, eval_X, eval_finset_sum] at hqu
+  rw [this, eval_add, eval_pow, eval_X, eval_finsetSum] at hqu
   simp only [eval_mul, eval_C, eval_pow, eval_X] at hqu
   rw [← hqu, Fin.sum_univ_eq_sum_range (fun i => q.coeff i * residue u ^ i)]
 

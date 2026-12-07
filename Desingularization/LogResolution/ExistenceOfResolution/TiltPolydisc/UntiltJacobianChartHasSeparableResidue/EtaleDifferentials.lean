@@ -64,8 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     rw [LinearMap.mem_ker]; exact Subsingleton.elim _ _
   rw [← KaehlerDifferential.range_mapBaseChange] at hk
   obtain ⟨x, rfl⟩ := hk
-  induction x with
-  | zero => rw [map_zero]; exact N.zero_mem
+  induction x using TensorProduct.inductionOn with
   | tmul b y => rw [KaehlerDifferential.mapBaseChange_tmul]; exact N.smul_mem b (hmap y)
   | add x y hx hy => rw [map_add]; exact N.add_mem hx hy
 

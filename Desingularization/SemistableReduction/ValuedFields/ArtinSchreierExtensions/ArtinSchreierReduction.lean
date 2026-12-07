@@ -38,7 +38,7 @@ theorem decomposition_unique {i i' j j' : ℕ} (hi : ¬ p ∣ i) (hi' : ¬ p ∣
   have h0 : i ≠ 0 := fun h0 => hi (h0 ▸ dvd_zero p)
   have h0' : i' ≠ 0 := fun h0 => hi' (h0 ▸ dvd_zero p)
   have hpp : ∀ j, p ^ j ≠ 0 := fun j => pow_ne_zero _ hp.out.ne_zero
-  have hv := congrArg (padicValNat p) h
+  have hv := congrArg (multiplicity p) h
   rw [padicValNat.mul h0 (hpp j), padicValNat.mul h0' (hpp j'), padicValNat.prime_pow,
     padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd hi, padicValNat.eq_zero_of_not_dvd hi'] at hv
   simp only [zero_add] at hv
@@ -69,9 +69,9 @@ theorem toFun_monomial_mul_prime_pow {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ i₀)
       unfold generator; rw [if_neg (by rw [not_or, not_lt]; exact ⟨hi₀, by omega⟩)]
       unfold coefficient
       rw [Finset.sum_eq_single j₀]
-      · rw [coeff_monomial, if_pos rfl]
+      · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
       · intro j _ hj'
-        rw [coeff_monomial, if_neg, root_zero]
+        rw [Polynomial.coeff_monomial_apply, if_neg, root_zero]
         intro h
         exact hj' ((Nat.pow_right_injective hp.out.two_le)
           (Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hi0) h)).symm
@@ -83,7 +83,7 @@ theorem toFun_monomial_mul_prime_pow {N i₀ j₀ : ℕ} (hi₀ : ¬ p ∣ i₀)
       · rfl
       · rw [not_or] at h
         refine Finset.sum_eq_zero fun j _ => ?_
-        rw [coeff_monomial, if_neg, root_zero]
+        rw [Polynomial.coeff_monomial_apply, if_neg, root_zero]
         intro h'
         exact hne (decomposition_unique hi₀ h.1 h').1.symm
     rw [this, map_zero, zero_mul]

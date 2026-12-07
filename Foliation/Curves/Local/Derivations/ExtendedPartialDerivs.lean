@@ -57,7 +57,7 @@ lemma relAlgClosure_derivationConstantField_le [CharZero k] (D : Derivation k Ω
 section chart
 variable {T : BlockTower Ω}
 
-def coordinatesBelowBlock (c : TowerChart F T) (j : ℕ) : Set Ω :=
+noncomputable def coordinatesBelowBlock (c : TowerChart F T) (j : ℕ) : Set Ω :=
   Set.range c.monomial ∪ Set.range F.residueCoord ∪ {v | ∃ p : T.Index, p.1.val < j ∧ c.normalizedCoord p = v}
 
 lemma xpow_mem_adjoin_xp_of_mem_lat (hF : F.IsMonomialFrame) (b : BaseChart F) (hb : b.IsBaseChart) {γ : ℝ} (hγ : γ ∈ b.lattice) :

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.HenselianIdentityPrinciple
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion
 import Mathlib.Algebra.MvPolynomial.Funext
@@ -44,7 +45,7 @@ theorem exists_mem_norm_eval_eq_one_of_infinite {e : ℕ} {ι : Type*} (S : Fins
     intro j hj h0
     obtain ⟨d, hd⟩ := hq1 j hj
     have h1 := congrArg (coeff d) h0
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBallIdeal] at h1
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBallIdeal] at h1
     have h2 : ((coeff d (q' j) : unitBallSubring F) : F) = (q j).coeff d := by
       rw [← hq' j hj, coeff_map]; rfl
     rw [h2, hd] at h1

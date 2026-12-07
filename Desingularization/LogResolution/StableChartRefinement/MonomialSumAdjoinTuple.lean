@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.AutomorphismFamily
 import Desingularization.LogResolution.ValuationCharts.GaussVariables
 open IntermediateField Polynomial

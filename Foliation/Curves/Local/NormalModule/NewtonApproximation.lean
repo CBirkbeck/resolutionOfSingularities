@@ -388,7 +388,7 @@ lemma coeff_derivCoeffPoly (θ : Derivation k E E) (p : K[X]) (i : ℕ) :
   induction p using Polynomial.induction_on' with
   | add p q hp hq => rw [derivCoeffPoly_add, coeff_add, hp, hq, coeff_add]; simp [_root_.map_add]
   | monomial n a =>
-    rw [derivCoeffPoly_monomial, coeff_monomial, coeff_monomial]
+    rw [derivCoeffPoly_monomial, Polynomial.coeff_monomial_apply, Polynomial.coeff_monomial_apply]
     split_ifs <;> simp
 
 lemma coe_eval₂_inclusion (p : K[X]) (z : E) :

@@ -48,7 +48,7 @@ theorem isIntegral_div_of_mem_icl {C L : Subalgebra k E} {G : Set E} {d z : E} (
     exact lt_of_le_of_lt (Polynomial.degree_C_mul_X_pow_le _ _) (WithBot.coe_lt_coe.2 (Finset.mem_range.1 hi))
   refine ⟨(Polynomial.X ^ n + ∑ i ∈ Finset.range n, Polynomial.C (a i) * Polynomial.X ^ i : Polynomial L),
     Polynomial.monic_X_pow_add hdeg, ?_⟩
-  rw [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum]
+  rw [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum]
   simp only [Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_X_pow]
   have hval : ∀ i, algebraMap L E (a i) = cf (n - i) / d ^ (n - i) := fun _ => rfl
   simp only [hval]

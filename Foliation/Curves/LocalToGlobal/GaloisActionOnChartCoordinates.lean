@@ -23,8 +23,11 @@ theorem chartMonomialCoord_mem_kummerExtension (c : TowerChart S.frame S.extende
   IntermediateField.subset_adjoin _ _ (Or.inl (Or.inr ⟨i, rfl⟩))
 
 theorem root_of_minpoly_mem_kummerExtension (hS : S.IsStandard) (h1 : CoefficientFieldLifts S) {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) (p : S.extendedTower.Index) {v : E}
-    (hv : Polynomial.aeval v (minpoly (S.lowerTowerFieldLift p.1.val) (S.residueEvalInv (c.center p))) = 0) : v ∈ S.kummerExtension c :=
-  IntermediateField.subset_adjoin _ _ (Or.inr ⟨p, (Polynomial.mem_rootSet).2
+    (hv : Polynomial.aeval v (minpoly (S.lowerTowerFieldLift p.1.val) (S.residueEvalInv (c.center p))) = 0) : v ∈ S.kummerExtension c := by
+  let K := S.lowerTowerFieldLift p.1.val
+  letI : Algebra K E := K.toAlgebra
+  letI : Module.IsTorsionFree K E := DivisionSemiring.to_moduleIsTorsionFree
+  exact IntermediateField.subset_adjoin _ _ (Or.inr ⟨p, Polynomial.mem_rootSet.2
     ⟨minpoly.ne_zero (Foliation.Curves.LocalToGlobal.isIntegral_residueEvalInv_towerChart_center hS h1 hc p), hv⟩⟩)
 
 theorem liftedCentre_mem_kummerExtension (hS : S.IsStandard) (h1 : CoefficientFieldLifts S) {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) (p : S.extendedTower.Index) :

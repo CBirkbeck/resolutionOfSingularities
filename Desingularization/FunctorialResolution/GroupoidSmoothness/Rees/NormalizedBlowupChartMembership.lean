@@ -513,11 +513,11 @@ theorem normalizedBlowupChart_embeds_reesChart : Desingularization.FunctorialRes
       rw [Subalgebra.coe_add, hyy y1, hyy y2,
         algebraMap_field_mul_invSelf_pow_shift (c * c') (xx y1) (kk y1) (kk y2),
         algebraMap_field_mul_invSelf_pow_shift (c * c') (xx y2) (kk y2) (kk y1), add_comm (kk y2),
-        map_add, add_mul])
+        RingHom.map_add, add_mul])
     rw [e3, e1, e2,
       show Q.generator hab = Q.generator ha + Q.generator hb from Subtype.ext (by
         rw [Subalgebra.coe_add, coe_reesMonomial, coe_reesMonomial, coe_reesMonomial, AddMonoidAlgebra.single_add]),
-      map_add, add_mul]
+      RingHom.map_add, add_mul]
   · intro y1 y2 h
     apply Subtype.ext
     rw [hyy y1, hyy y2]

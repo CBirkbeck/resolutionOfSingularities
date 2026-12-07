@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.StableFrameWithinOne
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.WoundCompleteTargetsWindow
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.OrthonormalityUnderIsometry
@@ -148,7 +149,7 @@ private theorem linearSubst_mem_span_of_norm_le_one (hS : ResidueNormSubstEqZero
   have ev2' := hT2.eventually (Iio_mem_nhds hκl)
   have hRem0 : MvPolynomial.map π Rem = 0 := by
     ext α
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     refine eq_zero_of_eventually_norm_le_lt_one hc _ lam (by linarith) hl1 ?_
     filter_upwards [ev2'] with n hn2
     have := hlev n α

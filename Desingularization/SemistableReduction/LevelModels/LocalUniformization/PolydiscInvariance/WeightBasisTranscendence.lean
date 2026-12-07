@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.WeightLattice
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -39,7 +40,7 @@ lemma algebraicIndependent_basisWeightElement (L : IntermediateField k K) (hL : 
       rw [Function.leftInverse_invFun hw d]; exact hterm d) hsum'
   refine MvPolynomial.ext _ _ (fun d => ?_)
   by_contra hd
-  rw [MvPolynomial.coeff_zero] at hd
+  rw [MvPolynomial.coeff_zero_apply] at hd
   have hmem : d ∈ p.support := MvPolynomial.mem_support_iff.2 hd
   have := hz (w d) (Finset.mem_image_of_mem w hmem)
   rw [Function.leftInverse_invFun hw d] at this

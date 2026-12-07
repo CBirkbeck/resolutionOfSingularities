@@ -65,7 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     intro g
     induction g using Polynomial.induction_on with
     | C a => simp [x]; rfl
-    | add p r hp hr => simp [hp, hr]
+    | add p r hp hr => simp [RingHom.map_add, hp, hr]
     | monomial n a _ => simp [x]; rfl
   have hfx : aeval x f = 0 := by
     rw [← hpoly, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self f), map_zero]
@@ -141,7 +141,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     rw [Ideal.comap_comap, hval]
     exact hq
   have hmax : qq.IsMaximal :=
-    Ideal.isMaximal_of_isIntegral_of_isMaximal_comap qq (by rw [hqqc]; infer_instance)
+    Ideal.isMaximal_of_isIntegral_of_isMaximal_under qq (by
+      change (qq.comap (algebraMap O S')).IsMaximal
+      rw [hqqc]
+      infer_instance)
   have hψ : ∀ σ : L →ₐ[K] C, (∀ b ∈ qq, VC.valuation (σ (algebraMap S' L b)) < 1) →
       (∀ b : B, σ (algebraMap B L b) ∈ VC) ∧
         (∀ b ∈ q, VC.valuation (σ (algebraMap B L b)) < 1) := by
@@ -271,7 +274,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
         Ideal.Quotient.mk (maximalIdeal _) (e.symm z) := ht
     rw [Ideal.Quotient.eq] at ht'
     have h2 := (hmapmax _).mp ht'
-    rw [map_sub, hcomm, RingEquiv.apply_symm_apply] at h2
+    rw [RingEquiv.map_sub, hcomm, RingEquiv.apply_symm_apply] at h2
     show Ideal.Quotient.mk _ (algebraMap O (Localization.AtPrime q) x) = Ideal.Quotient.mk _ z
     exact Ideal.Quotient.eq.mpr h2
 

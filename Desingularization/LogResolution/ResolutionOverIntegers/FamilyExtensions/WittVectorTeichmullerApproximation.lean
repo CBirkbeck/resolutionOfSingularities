@@ -22,7 +22,7 @@ theorem exists_eq_teichmuller_coeff_zero_add_p_mul (z : WittVector p R) :
     ext n
     cases n with
     | zero => rw [verschiebung_coeff_zero, hy0]
-    | succ n => rw [verschiebung_coeff_succ]; rfl
+    | succ n => rw [verschiebung_coeff_succ]
   obtain ⟨w, hw⟩ := (frobenius_bijective p R).surjective y'
   refine ⟨w, ?_⟩
   have h2 := verschiebung_frobenius w

@@ -85,6 +85,7 @@ lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) 
     rw [Finset.sum_insert hj, Finset.sum_insert hj,
       evalSubst_add hz (hf j) ((weightedNullSubring (H := H) hw).sum_mem fun i _ => hf i), ih]
 
+set_option maxHeartbeats 600000 in
 lemma evalSubst_sub (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
     (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) : evalSubst (A - B) z = evalSubst A z - evalSubst B z :=
   map_sub (evalRingHom hw hz) ⟨A, hA⟩ ⟨B, hB⟩

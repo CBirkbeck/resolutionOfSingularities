@@ -35,7 +35,7 @@ theorem extendFromAdjoinFinset_adjoinFinsetTensorInclusion (s : Finset N) (p : (
   rw [adjoinFinsetTensorInclusion_injective s h.choose_spec]
 
 variable (C N') in
-def adjoinFinsetSpectrumSet (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
+noncomputable def adjoinFinsetSpectrumSet (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
   extendFromAdjoinFinset C N' s '' (tensorSpectrum C (adjoinFinset C s) N' ×ˢ Set.univ)
 
 theorem isConnected_adjoinFinsetSpectrumSet (s : Finset N) (h : IsConnected (tensorSpectrum C (adjoinFinset C s) N')) :

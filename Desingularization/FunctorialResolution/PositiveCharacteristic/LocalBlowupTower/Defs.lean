@@ -125,7 +125,7 @@ noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacte
     (ν : Nj ⟶ (R.tower W).Y j) (K2 : Nj.IdealSheafData) (t : ℕ) : (R.localStage W w).IdealSheafData :=
   (((_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.extendedIdeal R W w (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.singularLocusIdeal R W)).comap (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.normalizationPullbackSnd R W w ν)) ^ t * K2.comap (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.normalizationPullbackFst R W w ν)).map (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.normalizationPullbackSnd R W w ν)
 
-def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.closedFiber (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (W : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) (w : W.variety.X) : Set (R.localStage W w) :=
+noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.closedFiber (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (W : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) (w : W.variety.X) : Set (R.localStage W w) :=
   R.localStageToSpecStalk W w ⁻¹' {IsLocalRing.closedPoint (W.variety.X.presheaf.stalk w)}
 
 def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.IsFirstStage (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (W : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) (hW : IsAffine W.variety.X) (w : W.variety.X) (𝔞 : Ideal Γ(W.variety.X, ⊤))
@@ -168,7 +168,7 @@ noncomputable abbrev _root_.Desingularization.FunctorialResolution.PositiveChara
     (ν : Nj ⟶ (R.tower W).Y j) (σ : Z ⟶ Nj) : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.chartPullback R W w ν σ ⟶ Z :=
   pullback.fst σ (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.normalizationPullbackFst R W w ν)
 
-def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.exceptionalLocal (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (W : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) (w : W.variety.X) {Nj Z : Scheme.{u}} (ν : Nj ⟶ (R.tower W).Y j)
+noncomputable def _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.exceptionalLocal (R : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.TowerRule k s j) (W : _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.PrincipalizationInput k s) (w : W.variety.X) {Nj Z : Scheme.{u}} (ν : Nj ⟶ (R.tower W).Y j)
     (σ : Z ⟶ Nj) (m : ℕ) (Cn : ℕ → Subalgebra Γ(W.variety.X, ⊤) (FractionRing Γ(W.variety.X, ⊤)))
     (col : ℕ → ℕ ⊕ ℕ → List (FractionRing Γ(W.variety.X, ⊤))) (NC : Finset (ℕ ⊕ ℕ))
     (e : ∀ i, i < m → (Spec (CommRingCat.of (Cn i)) ⟶ Z)) (c : ℕ) : Set (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.LocalBlowupTower.chartPullback R W w ν σ) :=

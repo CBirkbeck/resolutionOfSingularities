@@ -23,7 +23,7 @@ noncomputable def extendedValuation : AbsoluteValue Ω ℝ where
     have : w (x + y) ≤ w x + w y := h1.trans (max_le le_self_add le_add_self)
     exact_mod_cast this
 
-abbrev completion : Type u := (extendedValuation w).Completion
+abbrev completion : Type u := UniformSpace.Completion (WithAbs (extendedValuation w))
 
 noncomputable def inclusion : Ω →+* completion w :=
   (UniformSpace.Completion.coeRingHom : WithAbs (extendedValuation w) →+* completion w).comp

@@ -59,7 +59,10 @@ theorem imageSubfield_le_of_forall_mem (L : Desingularization.SemistableReductio
       refine ⟨hm, ?_⟩
       have : (⟨L.incl (x + y), hm⟩ : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) = ⟨_, h1⟩ + ⟨_, h2⟩ :=
         Subtype.ext (map_add _ _ _)
-      rw [this, map_add]; exact add_mem h1' h2'
+      rw [this]
+      change ρ.toRingHom (_ + _) ∈ T
+      rw [RingHom.map_add]
+      exact add_mem h1' h2'
     | mul x y _ _ hx hy =>
       obtain ⟨h1, h1'⟩ := hx
       obtain ⟨h2, h2'⟩ := hy

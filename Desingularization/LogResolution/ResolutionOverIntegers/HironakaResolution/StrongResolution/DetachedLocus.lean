@@ -190,7 +190,7 @@ private theorem range_coprod_inl_eq_preimage {A B X : Scheme.{u}} (a : A ⟶ X) 
   · rintro _ ⟨z, rfl⟩
     have h1 : (coprod.desc a b).base ((coprod.inl : A ⟶ A ⨿ B).base z) = a.base z := by
       have h := congrArg (fun f : A ⟶ X => f.base z) (coprod.inl_desc a b)
-      simpa using h
+      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h
     rw [Set.mem_preimage, h1]
     exact ha z
   · intro z hz
@@ -201,7 +201,7 @@ private theorem range_coprod_inl_eq_preimage {A B X : Scheme.{u}} (a : A ⟶ X) 
     obtain ⟨y, rfl⟩ := hz2
     have h1 : (coprod.desc a b).base ((coprod.inr : B ⟶ A ⨿ B).base y) = b.base y := by
       have h := congrArg (fun f : B ⟶ X => f.base y) (coprod.inr_desc a b)
-      simpa using h
+      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h
     rw [Set.mem_preimage, h1] at hz
     exact Set.disjoint_left.mp hdisj hz (hb y)
 
@@ -213,7 +213,7 @@ private theorem range_coprod_inr_eq_preimage {A B X : Scheme.{u}} (a : A ⟶ X) 
   · rintro _ ⟨y, rfl⟩
     have h1 : (coprod.desc a b).base ((coprod.inr : B ⟶ A ⨿ B).base y) = b.base y := by
       have h := congrArg (fun f : B ⟶ X => f.base y) (coprod.inr_desc a b)
-      simpa using h
+      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h
     rw [Set.mem_preimage, h1]
     exact hb y
   · intro z hz
@@ -222,7 +222,7 @@ private theorem range_coprod_inr_eq_preimage {A B X : Scheme.{u}} (a : A ⟶ X) 
     obtain ⟨x, rfl⟩ := hzl
     have h1 : (coprod.desc a b).base ((coprod.inl : A ⟶ A ⨿ B).base x) = a.base x := by
       have h := congrArg (fun f : A ⟶ X => f.base x) (coprod.inl_desc a b)
-      simpa using h
+      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h
     rw [Set.mem_preimage, h1] at hz
     exact Set.disjoint_left.mp hdisj (ha x) hz
 

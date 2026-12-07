@@ -279,7 +279,7 @@ theorem exists_span_eq_maximalIdeal_laurentMonomial_parameters [IsLocalRing R] :
     ∃ (g : ℕ) (z : Fin g → R), Ideal.span (Set.range z) = maximalIdeal R ∧
       ∀ i, (z i : K) ∈ {f | ∃ a ∈ C.Q, f = ((∏ j, C.e j ^ a j : Kˣ) : K)} ∪ Set.range C.y := by
   classical
-  obtain ⟨s, hs⟩ := C.fg
+  obtain ⟨s, hs, -⟩ := C.fg.exists_minimal_closure_eq
   let s' := s.filter (· ≠ 0)
   have hs'Q : ∀ j : Fin s'.card, (s'.equivFin.symm j : Fin C.r → ℤ) ∈ C.Q := fun j =>
     hs ▸ AddSubmonoid.subset_closure (Finset.mem_filter.1 (s'.equivFin.symm j).2).1

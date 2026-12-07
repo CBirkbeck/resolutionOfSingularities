@@ -34,6 +34,7 @@ variable {k Ω E : Type u} [Field k] [CharZero k] [NormedField Ω] [IsUltrametri
 
 set_option maxHeartbeats 4000000 in
 
+set_option synthInstance.maxHeartbeats 400000 in
 theorem transportedField_eq_inv_smul_extension {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) {newF : Q.LiftedChartVars → Q.ExtendedFractionField} {ttF : Fin Q.sliceChart.d → Q.ExtendedFractionField}
     {κ' : IntermediateField k E} {A : Subalgebra k E} {ι : A →ₐ[k] SliceCompletionWithVariable Q.sliceChart} {yv : Q.LiftedChartVars → A}
     {tE : Fin Q.sliceChart.d → A} (hNC : Q.IsLiftedChart newF ttF κ' A ι yv tE) {J : Type*} [Fintype J] (bd : J → A)

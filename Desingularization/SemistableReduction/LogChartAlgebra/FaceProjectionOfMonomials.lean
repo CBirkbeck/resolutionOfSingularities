@@ -127,7 +127,8 @@ theorem faceProjection_smul (a : k) {x : K} (hx : x ∈ Submodule.span k (Set.ra
   rw [faceProjection, faceProjection, dif_pos hx, dif_pos (Submodule.smul_mem _ a hx), ← map_smul]; rfl
 
 theorem faceProjection_zero : faceProjection hL F (0 : K) = 0 := by
-  rw [faceProjection, dif_pos (zero_mem _)]; convert map_zero (faceProjectionLinear hL F); simp
+  rw [faceProjection, dif_pos (zero_mem _)]
+  convert map_zero (faceProjectionLinear hL F)
 
 variable {F}
 variable (hFQ : F ≤ Q) (hface : ∀ a ∈ Q, ∀ b ∈ Q, a + b ∈ F → a ∈ F)

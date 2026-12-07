@@ -17,7 +17,7 @@ noncomputable def polynomialResidueFun (ρ : K →ₗ[κ] κ) (q : Polynomial K)
 
 theorem coeff_polynomialReduceField (ρ : K →ₗ[κ] κ) (q : Polynomial K) (n : ℕ) :
     (polynomialResidueFun ρ q).coeff n = ρ (q.coeff n) := by
-  simp only [polynomialResidueFun, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+  simp only [polynomialResidueFun, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

@@ -35,7 +35,13 @@ theorem chartsIntegrallyClosed_of_monicStandardPresentation {k Ω : Type u} [Fie
       rw [Polynomial.lifts_iff_coeff_lifts]; intro n; exact ⟨⟨_, (hBP _).mp (hqc n)⟩, rfl⟩
     obtain ⟨Q, hQ, -, hQm⟩ := Polynomial.lifts_and_degree_eq_and_monic hl hqm
     exact ⟨Q, hQm, by rw [← eval_map, hQ]; exact hq0⟩
-  have hsfP : IsIntegral P (s * f) := isIntegral_trans (A := Algebra.adjoin P {θ}) _ hsfB
+  let Aθ := Algebra.adjoin P {θ}
+  letI : Algebra Aθ Ω := Aθ.toAlgebra
+  letI : Algebra P Ω := P.toAlgebra
+  letI : Algebra P Aθ := Aθ.algebra
+  letI : IsScalarTower P Aθ Ω :=
+    IsScalarTower.of_algebraMap_eq (R := P) (S := Aθ) (A := Ω) fun _ => rfl
+  have hsfP : IsIntegral P (s * f) := isIntegral_trans (R := P) (A := Aθ) (s * f) hsfB
   have hBK : B ≤ (IntermediateField.adjoin k (insert θ (Set.range C.coordinates))).toSubalgebra :=
     IntermediateField.algebra_adjoin_le_adjoin k _
   have hfK' : f ∈ IntermediateField.adjoin k (insert θ (Set.range C.coordinates)) := by

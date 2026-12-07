@@ -114,8 +114,7 @@ theorem up_ell_eq_sum (i : Fin S.dim) :
     unfold StrictHenselianSetting.residueDerivation
     rw [Local.Derivations.derivation_finset_sum_apply]
     push_cast
-    simp only [Derivation.smul_apply, smul_eq_mul]
-    push_cast
+    simp only [Pi.smul_apply, smul_eq_mul, MulMemClass.coe_mul]
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [coe_toAlgClosureInCompletion_of_mem (hfK p), ← derivationToFun_eq_apply _ hxK, xpowLogDerivRat_spec hS hL1 hDer hMG]; ring

@@ -54,9 +54,6 @@ theorem appLE_fromSpec {Y : Scheme.{u}} {W : Y.Opens} (hW : IsAffineOpen W)
   rw [Scheme.Hom.appLE, IsAffineOpen.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
   convert Category.comp_id _
   convert (Spec Γ(Y, W)).presheaf.map_id _
-  first
-    | exact Quiver.Hom.unop_inj (Subsingleton.elim _ _)
-    | rfl
 
 theorem comap_fromSpec {Y : Scheme.{u}} (I : Y.IdealSheafData) (U : Y.affineOpens) :
     I.comap U.2.fromSpec = Desingularization.Blowup.specIdealSheaf (I.ideal U) := by

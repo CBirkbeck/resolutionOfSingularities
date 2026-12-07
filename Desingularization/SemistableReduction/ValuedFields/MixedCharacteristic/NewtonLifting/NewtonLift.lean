@@ -52,8 +52,8 @@ theorem exists_lift_of_newtonData : lift.{u₁, u₂, u₃, u₄} := by
       a = algebraMap B R (algebraMap vC.integer B ϖ) ^ 2 * algebraMap vC.integer R ε →
       IsAdicComplete (Ideal.span {a}) R → ∀ f : V' →ₐ[B] R ⧸ Ideal.span {a},
         ∃! F : V' →ₐ[B] R, ∀ (x : V') (r : R), Ideal.Quotient.mk (Ideal.span {a}) r = f x →
-          F x - r ∈ Ideal.span {algebraMap B R (algebraMap vC.integer B ϖ) *
-            algebraMap vC.integer R ε} from key _ e1
+          F x - r ∈ Ideal.span {(algebraMap B R (algebraMap vC.integer B ϖ) *
+            algebraMap vC.integer R ε)} from key _ e1
   rintro _ rfl hc f
   have hreg : ∀ r : R, algebraMap B R (algebraMap vC.integer B ϖ) * r = 0 → r = 0 := fun r hr => by
     rw [← hw, ← Algebra.smul_def] at hr

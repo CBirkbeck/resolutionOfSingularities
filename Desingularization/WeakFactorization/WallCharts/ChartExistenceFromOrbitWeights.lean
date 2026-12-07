@@ -116,14 +116,13 @@ private theorem exists_unitWeight_generator_aux {k K L : Type u} [Field k] [Fiel
       neg_mem' := by
         rintro m ⟨a, ha, hma⟩
         exact ⟨a⁻¹, ⟨ha.2.2, inv_ne_zero ha.2.1, by rw [inv_inv]; exact ha.1⟩, hasMuWeight_inv_aux F hma⟩ }
-  obtain ⟨lam, hlam⟩ := Int.subgroup_cyclic S
-  have hmem : lam ∈ S := by rw [hlam]; exact AddSubgroup.subset_closure (Set.mem_singleton lam)
-  obtain ⟨ν, hν, hνw⟩ := hmem
+  obtain ⟨lam, hlam⟩ := isAddCyclic_iff_exists_zmultiples_eq_top.mp S.isAddCyclic
+  obtain ⟨ν, hν, hνw⟩ := lam.2
   refine ⟨lam, ν, hν, hνw, fun a w ha hw => ?_⟩
   have hwS : w ∈ S := ⟨a, ha, hw⟩
-  rw [hlam, ← AddSubgroup.zmultiples_eq_closure, AddSubgroup.mem_zmultiples_iff] at hwS
-  obtain ⟨n, hn⟩ := hwS
-  exact ⟨n, by rw [← hn, smul_eq_mul]⟩
+  have hmem : (⟨w, hwS⟩ : S) ∈ AddSubgroup.zmultiples lam := by rw [hlam]; exact AddSubgroup.mem_top _
+  obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp hmem
+  exact ⟨n, by simpa [zsmul_eq_mul] using (congrArg Subtype.val hn).symm⟩
 
 open Classical in
 private noncomputable def replaceZeroFreeCoordsAux {k K L : Type u} [Field k] [Field K] [Algebra k K] [Field L] [Algebra k L]

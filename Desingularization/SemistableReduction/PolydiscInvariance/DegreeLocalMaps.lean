@@ -96,7 +96,7 @@ theorem isAlgebraic_of_eval_eq_zero {A : Type*} [CommRing A] [Algebra k A] (B : 
   refine ⟨q, fun h0 => hG (by rw [← hq, h0, Polynomial.map_zero]), ?_⟩
   rw [Polynomial.aeval_def, ← Polynomial.eval_map, hq]; exact he
 
-def polynomialGenerators (k K : Type u) [Field k] [Field K] [Algebra k K] (σ : Type) : Set (MvPowerSeries σ K) :=
+noncomputable def polynomialGenerators (k K : Type u) [Field k] [Field K] [Algebra k K] (σ : Type) : Set (MvPowerSeries σ K) :=
   (fun f => (C f : MvPowerSeries σ K)) '' ((⊤ : Subalgebra k K) : Set K) ∪ Set.range X
 
 theorem polynomialSubalgebra_top_eq_adjoin {σ : Type} : polynomialSubalgebra (⊤ : Subalgebra k K) σ = Algebra.adjoin k (polynomialGenerators k K σ) := rfl

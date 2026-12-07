@@ -66,7 +66,7 @@ theorem one_le_valuation_sum_mul_pow_of_coeff_eq_one (L : Subfield Ω) {ζ a : �
   let cb : ℕ → residueSubfield w L := fun i => ⟨ρ ⟨c i, (hc i).2⟩, ⟨c i, (hc i).2⟩, (hc i).1, rfl⟩
   let P : Polynomial (residueSubfield w L) := ∑ i ∈ range (p ^ j), monomial i (cb i)
   have hco : P.coeff i0 = cb i0 := by
-    simp only [P, finset_sum_coeff, coeff_monomial]
+    simp only [P, finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq' (range (p ^ j)) i0, if_pos (Finset.mem_range.2 hi0)]
   have hP0 : P ≠ 0 := fun h => by
     rw [h, coeff_zero] at hco

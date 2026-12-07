@@ -28,7 +28,7 @@ theorem exists_norm_sub_lt_one_of_eval₂_eq_zero (himm : ∀ x : M, x ≠ 0 →
   let q : C[X] := ∑ k ∈ Finset.range n, monomial k (c k)
   have hq : ∀ k, q.coeff k = c k := by
     intro k
-    simp only [q, finset_sum_coeff, coeff_monomial, Finset.sum_ite_eq', Finset.mem_range]
+    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
     split_ifs with h
     · rfl
     · rw [hc0 k (coeff_eq_zero_of_natDegree_lt (by omega))]

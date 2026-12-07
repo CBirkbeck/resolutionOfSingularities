@@ -75,6 +75,8 @@ theorem finiteDimensional_kapLift_over_tLiftField (hS : S.IsStandard) (h7 : Char
   exact FiniteDimensional.of_injective (IntermediateField.inclusion hle).toLinearMap
     (IntermediateField.inclusion hle).injective
 
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 150000 in
 theorem isEssentiallyEtale_kapChartLocalRing (hS : S.IsStandard) (hL1 : MonomialExpansionFacts S.residueField S.frame) (h7 : ChartRingsRegularHenselisation S.residueField S.frame) (hReg : RegularSystemOfParametersAlgebraicIndependent.{u})
     {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) {M : Fin S.dim → ℝ} (hM : ∀ i, M i ∈ divisibleValueGroup S.residueField) :
     @EssentiallyEtale (S.chartPolynomialLocalization c M) (kapChartLocalRing hS h7 hc hM) _ _

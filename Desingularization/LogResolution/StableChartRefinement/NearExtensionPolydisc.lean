@@ -28,7 +28,7 @@ theorem norm_eval₂_le_of_mem_polydisc {L : IntermediateField k F} {Q : L →�
   rw [norm_mul]
   refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
   rw [norm_prod, norm_prod]
-  refine Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_
+  refine Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => ?_
   rw [norm_pow, norm_pow, (norm_eq_and_le_of_isGaussTuple hG).1 i]
   exact pow_le_pow_left₀ (norm_nonneg _) (hz i) _
 

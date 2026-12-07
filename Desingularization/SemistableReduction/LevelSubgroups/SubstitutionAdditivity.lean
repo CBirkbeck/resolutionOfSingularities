@@ -36,7 +36,7 @@ lemma isBdd_of_isRestr {f : MvPowerSeries σ E} (hf : Desingularization.Nonarchi
 
 lemma isRestr_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ E) := by
   intro δ hδ
-  convert Set.finite_empty
+  convert Set.finite_empty using 1
   ext I
   simp
   linarith

@@ -54,7 +54,7 @@ theorem hensel_polynomial {D E : IntermediateField k Ω} [IsAlgClosed D] (hDE : 
   have hq : ∀ j, q.coeff j = c j := by
     intro j
     have hs : q.coeff j = if j ∈ G.support then c j else 0 := by
-      simp only [q, finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq']
+      simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq']
     rw [hs]
     split_ifs with hj
     · rfl

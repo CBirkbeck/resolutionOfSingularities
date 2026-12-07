@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.CentreIdealFacts
 
@@ -339,13 +341,13 @@ theorem weightedRees_algebraMap_X_mem (x : ι ⊕ υ) :
 
 theorem weightedRees_exp_inl (b : ι →₀ ℕ) (n : υ →₀ ℕ) (s : ι) :
     (Finsupp.mapDomain Sum.inl b + Finsupp.mapDomain Sum.inr n : ι ⊕ υ →₀ ℕ) (Sum.inl s) = b s := by
-  rw [Finsupp.add_apply, Finsupp.mapDomain_apply Sum.inl_injective,
+  rw [Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective,
     Finsupp.mapDomain_of_notMem_range _ _ (by simp), add_zero]
 
 theorem weightedRees_exp_inr (b : ι →₀ ℕ) (n : υ →₀ ℕ) (t : υ) :
     (Finsupp.mapDomain Sum.inl b + Finsupp.mapDomain Sum.inr n : ι ⊕ υ →₀ ℕ) (Sum.inr t) = n t := by
   rw [Finsupp.add_apply, Finsupp.mapDomain_of_notMem_range _ _ (by simp),
-    Finsupp.mapDomain_apply Sum.inr_injective, zero_add]
+    Finsupp.mapDomain_apply_of_injective Sum.inr_injective, zero_add]
 
 theorem weightedReesWt_exp (b : ι →₀ ℕ) (n : υ →₀ ℕ) :
     weightedReesWt e (Finsupp.mapDomain Sum.inl b + Finsupp.mapDomain Sum.inr n) =
@@ -809,7 +811,7 @@ theorem weightedReesTheta_coeff (p : MvPolynomial ι (MvPowerSeries υ κ)) (b :
       exact Finsupp.mapDomain_of_notMem_range _ _ (by simp)
   | add p q hp hq =>
     rw [(weightedReesBeta κ υ e).map_add, (weightedReesGamma κ υ e).map_add, LinearMap.map_add, hp, hq,
-      MvPolynomial.coeff_add, LinearMap.map_add]
+      MvPolynomial.coeff_add_apply, LinearMap.map_add]
   | mul_X p s hp =>
     rw [(weightedReesBeta κ υ e).map_mul, (weightedReesGamma κ υ e).map_mul, weightedReesTheta_X,
       MvPowerSeries.X, MvPowerSeries.coeff_mul_monomial,
@@ -824,10 +826,10 @@ theorem weightedReesTheta_coeff (p : MvPolynomial ι (MvPowerSeries υ κ)) (b :
       omega
 
 theorem weightedReesBeta_injective : Function.Injective (weightedReesBeta κ υ e) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro p hp
   ext b n
-  rw [← weightedReesTheta_coeff (e := e), hp, map_zero, map_zero, MvPolynomial.coeff_zero, map_zero]
+  rw [← weightedReesTheta_coeff (e := e), hp, map_zero, map_zero, MvPolynomial.coeff_zero_apply, map_zero]
 
 theorem weightedRees_algebraMap_mem_span_T (he : ∀ s, 0 < e s) {h : MvPowerSeries (ι ⊕ υ) κ}
     (hh : ∀ c, MvPowerSeries.coeff c h ≠ 0 → ∃ s, c (Sum.inl s) ≠ 0) :
@@ -889,13 +891,13 @@ theorem weightedReesBeta_surjective (he : ∀ s, 0 < e s) :
         exact (Finsupp.mapDomain_of_notMem_range _ _ (by simp)).symm
       · show c (Sum.inr t) = (Finsupp.mapDomain Sum.inr
           (Finsupp.comapDomain Sum.inr c Sum.inr_injective.injOn)) (Sum.inr t)
-        rw [Finsupp.mapDomain_apply Sum.inr_injective, Finsupp.comapDomain_apply]
+        rw [Finsupp.mapDomain_apply_of_injective Sum.inr_injective, Finsupp.comapDomain_apply]
     rw [map_sub, hcn, ← Finsupp.embDomain_eq_mapDomain, MvPowerSeries.coeff_embDomain_rename,
       MvPowerSeries.coeff_killCompl, sub_self]
   | add x y hx hy ihx ihy =>
     obtain ⟨p, hp⟩ := ihx
     obtain ⟨q, hq⟩ := ihy
-    exact ⟨p + q, by rw [map_add, hp, hq]; rfl⟩
+    exact ⟨p + q, by rw [RingHom.map_add, hp, hq]; rfl⟩
   | mul x y hx hy ihx ihy =>
     obtain ⟨p, hp⟩ := ihx
     obtain ⟨q, hq⟩ := ihy

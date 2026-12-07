@@ -362,7 +362,7 @@ theorem phaseOneSuccessorVertex_io_lt (hone : 1 < ioMu io₀)
           (∏ i, vertexX x Y N n i ^ α i) * (∏ j, vertexY x Y N n j ^ β j) *
             vertexT x Y N n ^ (-i0 + N * ∑ i, (α i : ℤ) + ∑ j, (β j : ℤ) * (n j : ℤ)).toNat := by
         apply Subtype.ext
-        simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, SubmonoidClass.coe_finset_prod]
+        simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, SubmonoidClass.coe_finsetProd]
         rw [vertexFiltration_monomial_eq x Y N n (-i0) α β _ hm, vertexFiltration_T_eq x Y N n]
         rfl
       rw [heq]

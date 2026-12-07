@@ -34,8 +34,8 @@ theorem x_mem (a : Fin F.m) : F.point a ∈ S.subgroup :=
 theorem sigma_x {σ : S.subgroup ≃+* S.subgroup} (hσ : σ ∈ galoisSubgroup S) (a : Fin F.m) :
     (σ ⟨F.point a, F.x_mem a⟩ : K) = ∑ l, (σ ⟨F.M a l, F.maximalIdeal_mem a l⟩ : K) * F.h l := by
   have e : (⟨F.point a, F.x_mem a⟩ : S.subgroup) = ∑ l, (⟨F.M a l, F.maximalIdeal_mem a l⟩ : S.subgroup) * ⟨F.h l, F.h_mem l⟩ :=
-    Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [point])
-  rw [e, map_sum, AddSubmonoidClass.coe_finset_sum]
+    Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [point])
+  rw [e, map_sum, AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨F.h l, F.h_mem l⟩ (F.hL l)]
 

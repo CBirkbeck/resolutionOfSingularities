@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesApprox
 open scoped NNReal
 open MvPowerSeries
@@ -18,7 +19,7 @@ lemma isIntegralPolyOver_zero : IsIntegralPolyOver E (0 : MvPolynomial σ P) := 
 
 lemma isIntegralPolyOver_add {p q : MvPolynomial σ P} (hp : IsIntegralPolyOver E p) (hq : IsIntegralPolyOver E q) : IsIntegralPolyOver E (p + q) :=
   fun α => by
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact ⟨E.add_mem (hp α).1 (hq α).1,
       (Desingularization.LogResolution.AnalyticFrames.ResidueActionPolynomial.norm_add_le_max _ _).trans (max_le (hp α).2 (hq α).2)⟩
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PthRootSeries.DirectionalTaylorMap
 open MvPowerSeries Desingularization.SemistableReduction.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.SemistableReduction.AlgClosedValuedFields.SeparableLocus Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.SemistableReduction.UniversalPolydiscs Finset.HasAntidiagonal
 
@@ -129,7 +130,7 @@ lemma eq_zero_of_sum_bernstein_eq_zero {R : Type*} [CommRing R] (n : ℕ) (e : �
   | _ a ih =>
     intro ha
     have := congrArg (fun Q => Polynomial.coeff Q a) h
-    simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_zero] at this
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this
     · rw [mul_assoc, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow_mul', if_pos le_rfl,
         Nat.sub_self, Polynomial.coeff_zero_eq_eval_zero] at this
@@ -160,7 +161,7 @@ theorem hasseDerivAlong_hasseDerivAlong {β : Fin j → Desingularization.Nonarc
     rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h1
     have h2 : (∑ m ∈ Finset.range (n + 1), s ^ m * (1 - s) ^ (n - m) * (n.choose m : P)) = 1 := by
       rw [← add_pow]; simp
-    simp only [Polynomial.IsRoot, Q, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+    simp only [Polynomial.IsRoot, Q, Polynomial.eval_finsetSum, Polynomial.eval_mul,
       Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_sub,
       Polynomial.eval_one, e]
     have h3 : ∀ m, (hasseDerivAlong T i m (hasseDerivAlong T i (n - m) f) - (n.choose m : P) • hasseDerivAlong T i n f) *

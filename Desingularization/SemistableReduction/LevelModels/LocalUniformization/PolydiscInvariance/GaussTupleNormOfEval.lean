@@ -95,7 +95,7 @@ theorem norm_eval₂_le_of_toFun_coeff_le (hP : IsIsometricEmbedding η P) (ha :
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hm0 fun d _ => ?_
   rw [norm_mul, norm_prod]
   have h1 : ‖P (Q.coeff d)‖ ≤ m0 := by rw [← toFun_eq_norm_apply hP]; exact h d
-  have h2 : ∏ i ∈ d.support, ‖a i ^ d i‖ ≤ 1 := Finset.prod_le_one (fun _ _ => by positivity) fun i _ => by
+  have h2 : ∏ i ∈ d.support, ‖a i ^ d i‖ ≤ 1 := Finset.prod_le_one₀ (fun _ _ => by positivity) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)
   calc _ ≤ m0 * 1 := mul_le_mul h1 h2 (by positivity) hm0
     _ = m0 := mul_one _

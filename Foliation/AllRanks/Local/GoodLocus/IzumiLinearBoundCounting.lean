@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Algebra.WeakIzumiCounting
 
 namespace Foliation.AllRanks.Local.GoodLocus
@@ -67,7 +68,7 @@ theorem exists_linear_change_of_generators [Infinite (ResidueField R)] {t : ℕ}
     apply hx'
     refine eval_isHomogeneous_mem_pow_succ y hym P hP fun d => ?_
     have h := congrArg (coeff d) h0
-    rw [hPbdef, coeff_map, coeff_zero] at h
+    rw [hPbdef, coeff_map, MvPolynomial.coeff_zero_apply] at h
     exact (residue_eq_zero_iff _).1 h
   obtain ⟨a, ha⟩ : ∃ a : Fin (t + 1) → ResidueField R, eval a Pb ≠ 0 := by
     by_contra h

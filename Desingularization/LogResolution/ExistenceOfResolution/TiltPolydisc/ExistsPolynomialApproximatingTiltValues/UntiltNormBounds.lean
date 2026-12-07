@@ -42,7 +42,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
   rw [hcongr _ _ he, hmul]
   refine (mul_le_of_le_one_right (zero_le) (hle1 _)).trans ?_
   rw [map_prod, _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsPolynomialApproximatingTiltValues.untiltNorm_prod hN hξ, map_prod]
-  refine Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => zero_le) fun i _ => ?_
   rw [map_pow, _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsPolynomialApproximatingTiltValues.untiltNorm_pow hN hξ, map_pow]
   by_cases hi : i ∈ C.xs
   · obtain ⟨w, hw, hjw⟩ := hL.1 i hi

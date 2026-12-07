@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Compare
 import LargeCharacteristic.Mixed.LogGerm.Basic
 import LargeCharacteristic.Mixed.LogGerm.Discrete
@@ -131,8 +132,9 @@ theorem logTau_continuousOn (hD : IsLogGerm D e p₀ N₀) (hL : IsLogGermLift (
   have hc1 : Filter.Tendsto c (nhdsWithin ε' {ε | ∀ j, 0 < ε j}) (nhds 1) := by
     have : Filter.Tendsto c (nhds ε') (nhds (c ε')) := by
       refine Continuous.tendsto ?_ ε'
-      exact continuous_const.add (continuous_finsetSum _ fun j _ =>
-        (((continuous_apply j).sub continuous_const).abs).div_const _)
+      refine continuous_const.add (continuous_finsetSum (Finset.univ : Finset (Fin s)) fun j _ => ?_)
+      change Continuous (fun ε : Fin s → ℝ => |ε j - ε' j| / ε' j)
+      fun_prop
     have hv : c ε' = 1 := by simp [hcdef]
     rw [hv] at this
     exact this.mono_left nhdsWithin_le_nhds
@@ -733,7 +735,9 @@ private theorem logConcave_cover (τ : ℝ → ℝ) (hτ : ContinuousOn τ (Set.
   apply hball hq2
   obtain ⟨c, hc, hceq⟩ := haff q (by exact_mod_cast hq1.1) (by exact_mod_cast hq1.2)
   simp only [hS, Set.mem_iUnion, Set.mem_inter_iff, Set.mem_preimage, Set.mem_singleton_iff]
-  exact ⟨c, hc, hq1, by rw [hceq]; ring⟩
+  refine ⟨c, hc, hq1, ?_⟩
+  change τ (q : ℝ) - ((c.1 : ℝ) + (c.2 : ℝ) * (q : ℝ)) = 0
+  exact sub_eq_zero.mpr hceq
 
 private theorem logConcave_piece (τ : ℝ → ℝ) (hτ : ContinuousOn τ (Set.Icc 0 1))
     (A : Finset (ℚ × ℚ))
@@ -840,7 +844,7 @@ private theorem logConcave_chord (τ : ℝ → ℝ) (hτ : ContinuousOn τ (Set.
   have hev := logConcave_eventually A ms
 
   obtain ⟨u₁, hu₁, hsub₁⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1
-    (hev.filter_mono (nhdsWithin_mono _ fun t (ht : ms < t) => ne_of_gt ht))
+    (hev.filter_mono (nhdsWithin_mono ms (s := Set.Ioi ms) (t := {ms}ᶜ) fun t ht => show t ≠ ms from ne_of_gt ht))
   set v := min u₁ y with hv
   have hmsv : ms < v := lt_min hu₁ hmsy
   obtain ⟨c, hc, hcτ⟩ := logConcave_piece τ hτ A haff (by linarith) hmsv
@@ -848,7 +852,7 @@ private theorem logConcave_chord (τ : ℝ → ℝ) (hτ : ContinuousOn τ (Set.
     (fun t ht => hsub₁ ⟨ht.1, lt_of_lt_of_le ht.2 (min_le_left _ _)⟩)
 
   obtain ⟨l₁, hl₁, hsub₂⟩ := mem_nhdsLT_iff_exists_Ioo_subset.1
-    (hev.filter_mono (nhdsWithin_mono _ fun t (ht : t < ms) => ne_of_lt ht))
+    (hev.filter_mono (nhdsWithin_mono ms (s := Set.Iio ms) (t := {ms}ᶜ) fun t ht => show t ≠ ms from ne_of_lt ht))
   set l := max l₁ x with hl
   have hlms : l < ms := max_lt hl₁ hxms
   obtain ⟨c', hc', hc'τ⟩ := logConcave_piece τ hτ A haff (le_trans hx (le_max_right _ _)) hlms
@@ -1368,7 +1372,7 @@ private theorem logSlope_affine {N : ℕ} {nY : Fin a → ℕ} {nE : Fin s → �
     field_simp
 
   obtain ⟨u₁, hu₁, hsub₁⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1
-    ((logConcave_eventually A 0).filter_mono (nhdsWithin_mono _ fun t (ht : 0 < t) => ne_of_gt ht))
+    ((logConcave_eventually A 0).filter_mono (nhdsWithin_mono (0 : ℝ) (s := Set.Ioi 0) (t := {0}ᶜ) fun t ht => show t ≠ 0 from ne_of_gt ht))
   set v := min u₁ 1 with hv
   have hv0 : 0 < v := lt_min hu₁ one_pos
   obtain ⟨c, -, hcψ⟩ := logConcave_piece ψ hψc A haff le_rfl hv0 (min_le_right _ _)

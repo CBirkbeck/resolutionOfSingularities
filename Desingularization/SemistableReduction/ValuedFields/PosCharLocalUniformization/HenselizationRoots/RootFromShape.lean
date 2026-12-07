@@ -84,7 +84,7 @@ theorem isRoot_of_integral (p : ℕ) {Ω : Type u} [Field Ω] (w : Valuation Ω 
     rw [← hF3'] at this
     exact this
   refine ⟨x'', θ'', F3, hroot, ⟨Nat.mul_pos hT.1 hn0,
-    Nat.Coprime.mul hT.2.1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hn).symm,
+    Nat.Coprime.mul_left hT.2.1 ((Nat.Prime.coprime_iff_not_dvd hp).2 hn).symm,
     fun i => by rw [mul_comm, pow_mul, hroot i, hT.2.2.1 i], hsh'', ?_⟩, hF3', h13, ?_⟩
   · intro a ha
     have : a ∈ (F1 : Set Ω) := by rw [hF1]; exact hT.2.2.2.2 ha

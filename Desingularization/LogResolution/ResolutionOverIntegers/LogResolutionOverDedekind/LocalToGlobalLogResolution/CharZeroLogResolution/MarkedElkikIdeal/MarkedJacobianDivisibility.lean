@@ -14,7 +14,7 @@ def elkikJacobianGenerators {κ : Type u} [Field κ] {m N : ℕ} {B : Type u} [C
     (∀ g ∈ RingHom.ker φ, h * g ∈ Ideal.span (Set.range F)) ∧ (∀ j, s j ∉ Sum.inr '' (col '' (I : Set (Fin c)))) ∧
     y = h * Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.jacobianDet (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HironakaCharZero.pderivOverPowerSeries κ m N ∘ s) F}
 
-def elkikAndVariableImageGenerators {κ : Type u} [Field κ] {m N : ℕ} {B B₁ : Type u} [CommRing B] [CommRing B₁] (φ : PolynomialRingOverPowerSeries κ m N →+* B) (β : B →+* B₁) {c : ℕ}
+noncomputable def elkikAndVariableImageGenerators {κ : Type u} [Field κ] {m N : ℕ} {B B₁ : Type u} [CommRing B] [CommRing B₁] (φ : PolynomialRingOverPowerSeries κ m N →+* B) (β : B →+* B₁) {c : ℕ}
     (col : Fin c → Fin N) (I : Finset (Fin c)) : Set B₁ :=
   (β.comp φ) '' elkikJacobianGenerators φ col I ∪ β '' ((fun i => φ (MvPolynomial.X (col i))) '' (I : Set (Fin c)))
 

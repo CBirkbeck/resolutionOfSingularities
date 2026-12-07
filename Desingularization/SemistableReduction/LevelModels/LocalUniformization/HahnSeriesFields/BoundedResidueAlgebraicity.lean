@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HahnSeriesFields.IsometricExtension
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.ValuationCharts.LocalUniformizationReductions
 open Polynomial
@@ -105,7 +106,7 @@ theorem norm_aeval_lt_one_of_norm_coeff_lt_one {σ : Type*} {W : σ → Ω} (hW 
   rw [norm_mul]
   refine (mul_le_of_le_one_right (norm_nonneg _) ?_).trans_lt (hg d)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hW i)
 
 theorem residueAlgebraicOverResidueCoords_of_bddAbove
@@ -158,7 +159,7 @@ theorem residueAlgebraicOverResidueCoords_of_bddAbove
     rw [Finset.mem_range, Nat.lt_succ_iff]
     refine le_natDegree_of_ne_zero fun h0 => ?_
     have := hcc (d₀ 0) d₀.tail
-    rw [h0, MvPolynomial.coeff_zero, Finsupp.cons_tail] at this
+    rw [h0, MvPolynomial.coeff_zero_apply, Finsupp.cons_tail] at this
     rw [← this, map_zero, norm_zero] at hd₀
     exact zero_ne_one hd₀
   obtain ⟨d, hdS, hdmax⟩ : ∃ d ∈ S, ∀ l ∈ S, l ≤ d := ⟨S.max' ⟨_, hS⟩, S.max'_mem _, fun l hl => S.le_max' l hl⟩

@@ -126,17 +126,17 @@ theorem exists_multiplicative_isBoundedUltrametricSeminorm {T : Type*} [CommRing
     exact le_antisymm h1 (hμ.nonneg _)
   have hc : f a ≠ 0 := ha
   have hg : IsBoundedUltrametricSeminorm ν (seminormFromConst' a f) := by
-    refine ⟨fun x => apply_nonneg (seminormFromConst hf1 hc hpm) x,
-      map_zero (seminormFromConst hf1 hc hpm),
-      fun x => map_neg_eq_map (seminormFromConst hf1 hc hpm) x,
-      seminormFromConst_isNonarchimedean hf1 hc hpm hna,
-      fun x y => map_mul_le_mul (seminormFromConst hf1 hc hpm) x y,
-      seminormFromConst_one hf1 hc hpm,
-      fun x => (seminormFromConst_le_seminorm hf1 hc hpm x).trans (hμ.le x)⟩
+    refine ⟨fun x => apply_nonneg (seminormFromConst hc hpm) x,
+      map_zero (seminormFromConst hc hpm),
+      fun x => map_neg_eq_map (seminormFromConst hc hpm) x,
+      seminormFromConst_isNonarchimedean hc hpm hna,
+      fun x y => map_mul_le_mul (seminormFromConst hc hpm) x y,
+      seminormFromConst_one hc hpm,
+      fun x => (seminormFromConst_le_seminorm hc hpm x).trans (hμ.le x)⟩
   have hgeq : seminormFromConst' a f = μ :=
-    funext fun x => le_antisymm (seminormFromConst_le_seminorm hf1 hc hpm x)
-      (hmin _ hg (fun x => seminormFromConst_le_seminorm hf1 hc hpm x) x)
-  have := seminormFromConst_const_mul hf1 hc hpm x
+    funext fun x => le_antisymm (seminormFromConst_le_seminorm hc hpm x)
+      (hmin _ hg (fun x => seminormFromConst_le_seminorm hc hpm x) x)
+  have := seminormFromConst_const_mul hc hpm x
   rw [hgeq] at this
   exact this
 

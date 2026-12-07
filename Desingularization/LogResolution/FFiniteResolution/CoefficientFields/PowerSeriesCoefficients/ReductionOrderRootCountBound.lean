@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.LinkedStepRecords
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.NonarchimedeanRouche
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
@@ -7,6 +8,7 @@ universe u
 namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ReductionOrder
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel
 
+set_option maxHeartbeats 1600000 in
 theorem X_sub_one_pow_mul_dvd_of_choose_sum_eq_zero {κ : Type*} [Field κ] (p : ℕ) [Fact p.Prime] [CharP κ p] (c : ℕ → κ) (J j0 m k T : ℕ) (s : ℤ)
     (hm : 1 ≤ m) (hT : (J : ℤ) + |s| < T) (hdom : ∀ j ≤ J, c j ≠ 0 → ∃ t : ℕ, (j : ℤ) = j0 + (p ^ m : ℕ) * ((t : ℤ) - s))
     (hk : ∀ i < k, ∑ t ∈ Finset.range T, (t.choose i : κ) *
@@ -25,12 +27,19 @@ theorem X_sub_one_pow_mul_dvd_of_choose_sum_eq_zero {κ : Type*} [Field κ] (p :
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [mul_comp, C_comp, X_pow_comp, coeff_C_mul, coeff_X_add_C_pow, one_pow, one_mul, mul_comm]
   have h1 : (X - C 1 : κ[X]) ^ (k * p) ∣ expand κ e R := by
-    refine dvd_trans ?_ (map_dvd (expand κ e) hR)
-    rw [map_pow, map_sub, expand_X, expand_C, map_one, show (X ^ e - 1 : κ[X]) = (X - 1) ^ e by
-      rw [he, sub_pow_char_pow, one_pow], ← pow_mul]
-    refine pow_dvd_pow _ ?_
-    rw [mul_comm]
-    exact Nat.mul_le_mul_right _ (by rw [he]; exact Nat.le_self_pow (by omega) p)
+    let E := (expand κ e).toRingHom
+    have hexpand : E (X - C 1) = (X - C 1 : κ[X]) ^ e := by
+      rw [E.map_sub]
+      change expand κ e X - expand κ e (C 1) = _
+      rw [expand_X, expand_C, C_1, he, sub_pow_char_pow, one_pow]
+    have hpe : p ≤ e := Nat.le_self_pow (by omega : m ≠ 0) p
+    have hdiv : (X - C 1 : κ[X]) ^ (k * p) ∣ E ((X - C 1) ^ k) := by
+      rw [map_pow, hexpand, ← pow_mul, Nat.mul_comm e k]
+      exact pow_dvd_pow _ (Nat.mul_le_mul_left k hpe)
+    obtain ⟨Q, hQ⟩ := hR
+    refine hdiv.trans ⟨E Q, ?_⟩
+    change E R = _
+    exact (congrArg E hQ).trans (map_mul E _ _)
   let a : ℕ := (-((j0 : ℤ) - e * s)).toNat
   let b : ℕ := ((j0 : ℤ) - e * s).toNat
   have hab : (b : ℤ) - a = j0 - e * s := Int.toNat_sub_toNat_neg _
@@ -139,7 +148,7 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
       rw [map_mul]; exact (mul_le_of_le_one_left' (hnat _)).trans_lt (hD t))
   set Q := ∑ j ∈ Finset.range (J + 1), C (ρ (c j)) * X ^ j with hQ
   have hQ0 : Q ≠ 0 := fun h => by
-    have h1 := congrArg (coeff · j0) h
+    have h1 := congrArg (fun P => P.coeff j0) h
     simp only [hQ, finsetSum_coeff, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
       Finset.mem_range, Nat.lt_succ_iff, hj0, if_true, coeff_zero] at h1
     rw [hρ, hc j0 hj0] at h1

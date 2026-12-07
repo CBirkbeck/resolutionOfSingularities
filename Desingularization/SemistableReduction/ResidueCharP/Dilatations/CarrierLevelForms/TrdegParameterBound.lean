@@ -71,7 +71,7 @@ theorem trdeg_le_numFreeParameters_add_numResidueLifts {K : Type u} [Field K] [A
       obtain ⟨ha, e1⟩ := h1
       obtain ⟨hb, e2⟩ := h2
       refine ⟨Ξ.add_mem ha hb, ?_⟩
-      rw [show (⟨a + b, Ξ.add_mem ha hb⟩ : Ξ) = ⟨a, ha⟩ + ⟨b, hb⟩ from rfl, map_add]
+      rw [show (⟨a + b, Ξ.add_mem ha hb⟩ : Ξ) = ⟨a, ha⟩ + ⟨b, hb⟩ from rfl, RingHom.map_add]
       exact E.add_mem e1 e2
     | mul a b _ _ h1 h2 =>
       obtain ⟨ha, e1⟩ := h1

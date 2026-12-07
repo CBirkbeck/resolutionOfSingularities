@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Mixed.LogGerm.DropBridgeCone
 
 noncomputable section
@@ -456,7 +457,7 @@ private theorem logDropClassLift_level_of (hS : IsLogConeData (e := e) p₀ N₀
   refine (valuativeLevel_iff_equation _ nY N _).2
     ⟨M, fun l => χ (c l), hM, fun l => logDropClassLift_ideal_map χ hχ (hc l), ?_⟩
   have h := congrArg χ heq
-  rw [RingHom.map_add, map_sum (M := logGr x Y e N nY nE) (N := R) χ, RingHom.map_zero,
+  rw [RingHom.map_add, RingHom.map_finsetSum, RingHom.map_zero,
     RingHom.map_pow] at h
   have hs : ∑ l ∈ Finset.Icc 1 M, χ (c l * logConeX x Y e N nY nE i ^ (M - l)) =
       ∑ l ∈ Finset.Icc 1 M, χ (c l) * χ (logConeX x Y e N nY nE i) ^ (M - l) :=

@@ -70,7 +70,7 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.gr
     have hfin : {p | p ∈ E.minimalPrimes ∧ p ≤ _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.homogeneousSubideal R pS}.Finite :=
       (Ideal.finite_minimalPrimes_of_isNoetherianRing R E).subset (fun p hp => hp.1)
     calc S.card = ((fun j => (Ideal.span {z j}).comap (algebraMap R A)) '' (S : Set (Fin d))).ncard := by
-          rw [Set.ncard_image_of_injOn hinj, Set.ncard_coe_finset]
+          rw [Set.InjOn.ncard_image hinj, Set.ncard_coe_finset]
       _ ≤ _ := Set.ncard_le_ncard (by rintro _ ⟨j, hj, rfl⟩; exact ⟨hq j hj, hqc j hj⟩) hfin
   intro x hx
   have h1 : x ∈ _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.homogeneousSubideal R pS := _root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.gradedCentre_le_of_le_divisorBranchCount R π s _ (_root_.Desingularization.FunctorialResolution.SncCharts.GradedCentres.isHomogeneousIdeal_homogeneousSubideal R hR pS) hnbr hx

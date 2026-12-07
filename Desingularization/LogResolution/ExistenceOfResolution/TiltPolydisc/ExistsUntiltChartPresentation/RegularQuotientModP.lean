@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
   | C a =>
     refine ⟨MvPolynomial.C (a.down.val : ℤ), ?_⟩
     have ha : a = ((a.down.val : ℕ) : ULift (ZMod p)) :=
-      ULift.ext _ _ (by rw [ULift.down_natCast, ZMod.natCast_zmod_val])
+      ULift.ext (by rw [ULift.down_natCast, ZMod.natCast_zmod_val])
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltChartPresentation.reduceModP, MvPolynomial.eval₂Hom_C, eq_intCast, Int.cast_natCast]
     conv_rhs => rw [ha]
     exact (map_natCast _ _).symm
@@ -63,7 +63,7 @@ variable {n : ℕ} {S : Type u} [CommRing S] (p : ℕ) [hp : Fact p.Prime] (C : 
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltChartPresentation.natCast_p_eq_zero_coordPolynomial : ((p : ℕ) : _root_.Desingularization.LogResolution.CharZeroEmbeddedResolution.CoordPolynomialRing (ULift.{u} (ZMod p)) n) = 0 := by
   rw [← map_natCast (MvPolynomial.C : ULift.{u} (ZMod p) →+* MvPolynomial (ULift (Fin n)) (ULift.{u} (ZMod p)))]
-  have : ((p : ℕ) : ULift.{u} (ZMod p)) = 0 := ULift.ext _ _ (by simp)
+  have : ((p : ℕ) : ULift.{u} (ZMod p)) = 0 := ULift.ext (by simp)
   rw [this, map_zero]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltChartPresentation.etale_quotient_p [Nontrivial (S ⧸ Ideal.span {(p : S)})]

@@ -46,7 +46,7 @@ theorem primes_conjugate_in_normal_extension : Desingularization.SemistableReduc
       congrArg Subtype.val (Finset.smul_prod_perm b σ)
     obtain ⟨n, f, hf⟩ := Desingularization.SemistableReduction.FamilyLocalUniformization.SemistableModelsOverDvr.PrimesConjugateInNormalExtension.exists_pow_mem_range_of_forall_algEquiv_apply_eq (c : N) hfix
     have hfi : IsIntegral O f := by
-      rw [← isIntegral_algebraMap_iff (algebraMap F N).injective, hf]
+      rw [← isIntegral_algebraMap_iff (B := N), hf]
       exact c.2.pow _
     obtain ⟨a, ha⟩ := IsIntegrallyClosed.isIntegral_iff.mp hfi
     have hac : algebraMap O (integralClosure O N) a = c ^ ringExpChar F ^ n := by

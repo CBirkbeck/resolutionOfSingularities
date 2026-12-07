@@ -62,7 +62,7 @@ theorem thirdPointMap_evalPoint_fourthPointMap_apply_eq (hInv : Desingularizatio
       rw [show τ (C c) = τ₀ c from eval₂_C _ _ _]
       exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.subset_span ⟨Subring.inclusion h34 c, hc, rfl⟩)
     | zero => simp
-    | add x y _ _ hx hy => rw [map_add, hx, hy, add_zero]
+    | add x y _ _ hx hy => rw [RingHom.map_add, hx, hy, add_zero]
     | smul c x _ hx => rw [smul_eq_mul, map_mul, hx, mul_zero]
   have hγ3 : X.Θ.gr.toSubring ≤ centerSubring X.C₃ := fun c hc => X.h₄.gr_le c hc
   have hγ4 : X.Θ.gr.toSubring ≤ centerSubring X.C₄ := hγ3.trans h34

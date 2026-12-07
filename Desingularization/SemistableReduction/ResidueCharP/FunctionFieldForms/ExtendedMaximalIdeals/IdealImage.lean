@@ -9,7 +9,7 @@ namespace Desingularization.SemistableReduction.LevelIdeals
 section
 variable {kk : Type u} [Field kk] {g : RankOneBase kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
-def idealImage (R : Subalgebra g.vE.integer K) (I : Ideal R) : Set K := Subtype.val '' (I : Set R)
+noncomputable def idealImage (R : Subalgebra g.vE.integer K) (I : Ideal R) : Set K := Subtype.val '' (I : Set R)
 
 theorem coe_mem_idealImage_iff {R : Subalgebra g.vE.integer K} {I : Ideal R} (x : R) : (x : K) ∈ idealImage R I ↔ x ∈ I :=
   Subtype.val_injective.mem_set_image

@@ -223,7 +223,7 @@ theorem kummerCoverData_of_newKummerRoots (hVU : KummerVeryGoodDataUnderUnitMult
     haveI : Algebra.IsIntegral (normalizationInExtension (L := L') y) ICN := ⟨fun z => by
       obtain ⟨p, hp, hpz⟩ := integralClosure.isIntegral z
       exact ⟨p.map χ', hp.map χ', by rw [eval₂_map, RingHom.algebraMap_toAlgebra, hψχ]; exact hpz⟩⟩
-    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal NN
+    exact Ideal.isMaximal_under_of_isIntegral_of_isMaximal NN
 
   let I' : Subgroup (L' ≃ₐ[K] L') :=
     { carrier := {σ | ∀ x z : normalizationInExtension (L := L') y, (z : L') = σ x → z - x ∈ M'}
@@ -307,7 +307,7 @@ theorem kummerCoverData_of_newKummerRoots (hVU : KummerVeryGoodDataUnderUnitMult
           have hM0 : Z0 - X0 ∈ M := hτ X0 Z0 hzτ
           rw [← hNN, Ideal.mem_comap] at hM0
           have e : φR (Z0 - X0) = z - x := Subtype.ext (by
-            rw [_root_.map_sub]
+            rw [RingHom.map_sub]
             show fN z0 - fN x0 = (z : N3) - (x : N3)
             rw [hz0, hx0])
           rw [← e]; exact hM0
@@ -317,7 +317,7 @@ theorem kummerCoverData_of_newKummerRoots (hVU : KummerVeryGoodDataUnderUnitMult
         have hσ'I : σ' ∈ I' := by
           intro x z hxz
           show ψ (z - x) ∈ NN
-          rw [_root_.map_sub]
+          rw [RingHom.map_sub]
           refine hσ' (ψ x) (ψ z) (x : L').2 (z : L').2 (fun hx => ?_)
           have e : (⟨((ψ x : ICN) : N3), hx⟩ : L') = (x : L') := rfl
           rw [e, ← hxz]; rfl

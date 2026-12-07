@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AbhyankarInequality.ResidueMap
 open IntermediateField Polynomial
 open scoped NNReal

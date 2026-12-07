@@ -42,7 +42,7 @@ theorem algebraicIndependent_variable {P : Type u} [Field P] {B K' L : Subfield 
           rw [← Set.image_univ]; exact Set.encard_image_le _ _
       _ = m := by simp
   have hz_enc : (Set.range z).encard = m :=
-    le_antisymm (rle z) (by simpa using hz.injective.encard_range)
+    le_antisymm (rle z) (by simpa using hz.injective.encard_range.ge)
   have hle1 := hzI.encard_le_eRk_of_subset hsub
   rw [Matroid.eRk_closure_eq] at hle1
   have hle2 : M.eRk (Set.range y) ≤ (Set.range y).encard := M.eRk_le_encard _

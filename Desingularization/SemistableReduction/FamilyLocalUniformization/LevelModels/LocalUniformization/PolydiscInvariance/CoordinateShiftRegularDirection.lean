@@ -48,7 +48,9 @@ theorem transportCoordinateShift_eq_of_coord [Desingularization.SemistableReduct
       rw [map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
     · have hne : n = f := by
-        apply Subtype.ext; rw [hn, hf]; exact Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CoordinateShiftsOnBalls.ImageCoordinateShift.imageFramedRing_coord_toFramedIndex hP hL C _
+        apply Subtype.ext; rw [hn, hf]
+        simpa only [Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CoordinateShiftsOnBalls.ImageCoordinateShift.isMultiplicativeShift, if_true] using
+          Desingularization.SemistableReduction.FamilyLocalUniformization.TerminalPresentations.CoordinateShiftsOnBalls.ImageCoordinateShift.imageFramedRing_coord_toFramedIndex hP hL C (Sum.inr (Sum.inr (Sum.inr i)))
       rw [hne]
       change MvPowerSeries.map _ (MvPowerSeries.C (C.coord (Sum.inr (Sum.inr (Sum.inr i)))) * (1 + X ())) = _
       rw [map_mul, map_add, map_one, MvPowerSeries.map_C, MvPowerSeries.map_X, mul_add, mul_one, hfe]

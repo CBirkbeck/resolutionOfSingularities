@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Invariant.ReductionStepsDefs
 import LargeCharacteristic.Invariant.ReductionConst
 import LargeCharacteristic.LimitLemma.RootSplit

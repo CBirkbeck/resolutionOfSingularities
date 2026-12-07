@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LocalUniformization.PosCharLocalUniformization
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.Valuations.ValuedFieldPropositions
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.UniformizationReduction.AbhyankarInequality.AbhyankarInequality
@@ -181,7 +182,7 @@ theorem residuesAlgebraicIndependent_iff (hw : IsAdmissibleBase k Ω w) {m : ℕ
     have hne : MvPolynomial.map (groundResidue hw) P' ≠ 0 := by
       intro h0
       have := congrArg (MvPolynomial.coeff d) h0
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
       have h3 := (algebraMap_residueField_eq_zero_iff hw (P'.coeff d)).1 (congrArg Subtype.val this)
       rw [MvPolynomial.coeff_map] at hd
       have hd1 : w (algebraMap k Ω ((P'.coeff d : ValuationChartsAndHenselization.groundValuationRing k w) : k)) = 1 := hd

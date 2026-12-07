@@ -114,7 +114,7 @@ theorem twist_card {p : ℕ} (hp : 2 ≤ p) (hι : iso ι) {r : ℕ} {W : Fin j 
     have hπ' : ‖ι π‖ < 1 := by rw [hι]; exact hπ1
     have hT : {y : Fin j → H | IsInDomain y ∧ eval ι v (toValuation p a (ι π) y) = z}.encard ≤ ((1 * p : ℕ) : ℕ∞) := by
       refine encard_le_mul (toValuation p a (ι π)) (T := fiber ι v z)
-        (fun y hy => ⟨root_mem_disk hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (by intro y hy; exact ⟨root_mem_disk hp hπ' hy.1, hy.2⟩) ?_ ?_
       · exact (Set.encard_le_encard (automorphism_fiber_subset hι (automorphism_coeff_zero hv) hv'A h1 z)).trans (by simp)
       · intro t _
         refine le_trans (Set.encard_le_encard ?_) (fiber_card_le hp a (ι π) t)
@@ -146,7 +146,7 @@ theorem twist_card_eq {p : ℕ} [Fact p.Prime] [CharP H p] [IsAlgClosed H] (hι 
     have hπ0' : ι π ≠ 0 := by rw [← norm_ne_zero_iff, hι]; exact norm_ne_zero_iff.2 hπ0
     have hT : {y : Fin j → H | IsInDomain y ∧ eval ι v (toValuation p a (ι π) y) = z}.encard = ((1 * p : ℕ) : ℕ∞) := by
       refine encard_eq_mul (toValuation p a (ι π)) (T := fiber ι v z)
-        (fun y hy => ⟨root_mem_disk hp hπ' hy.1, hy.2⟩) ?_ ?_
+        (by intro y hy; exact ⟨root_mem_disk hp hπ' hy.1, hy.2⟩) ?_ ?_
       · rw [automorphism_fiber_eq hι (automorphism_coeff_zero hv) hv'A h1 h2 hz]; simp
       · intro t ht
         have : {y ∈ {y : Fin j → H | IsInDomain y ∧ eval ι v (toValuation p a (ι π) y) = z} | toValuation p a (ι π) y = t} =

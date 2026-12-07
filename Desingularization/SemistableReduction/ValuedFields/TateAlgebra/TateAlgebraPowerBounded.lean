@@ -18,7 +18,7 @@ lemma norm_eval_le {w : Fin m → H} (hw : ∀ i, ‖w i‖ ≤ 1) (G : MvPolyno
   rw [norm_mul]
   calc ‖G.coeff I‖ * ‖∏ i ∈ I.support, w i ^ I i‖ ≤ C * 1 := by
         apply mul_le_mul (h I) _ (norm_nonneg _) hC
-        rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+        rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
           rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw i)
     _ = C := mul_one C
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.EchelonReductionMap
 open MvPolynomial Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames
 
@@ -62,7 +63,7 @@ theorem coeff_reducedSubstitution_mul (hmo : IsVariableOrderMonotone mo) (h : Is
     rw [map_sub, hw0, reducedSubstitution, reductionMap_reductionMap h]; abel
   have h4 : (q (linearSubst g' w - w)).coeff β0 = 0 :=
     coeff_eq_zero_of_mem_supportedLT (reductionMap_mem_supportedLT h (linearSubst_sub_self_mem_supportedLT hg' hmo hc)) le_rfl
-  rw [e1, h2, add_zero, h3, coeff_add, coeff_add, h4, add_zero, add_comm]
+  rw [e1, h2, add_zero, h3, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, h4, add_zero, add_comm]
 
 theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field R] [Algebra κ R] (hmo : IsVariableOrderMonotone mo) (h : IsReducedEchelon mo G π)
     {J : Set (MvPolynomial (Fin m) κ)} (hs : Submodule.span κ (Set.range G) = Submodule.span κ J)
@@ -90,7 +91,7 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
     have : f = 0 := by
       rw [← ha]
       exact Finset.sum_eq_zero fun t _ => by rw [not_not.1 (hc (Finset.mem_univ t)), zero_smul]
-    rw [this, coeff_zero] at hf1; exact zero_ne_one hf1
+    rw [this, MvPolynomial.coeff_zero_apply] at hf1; exact zero_ne_one hf1
   obtain ⟨t0, ht0, hmax⟩ := Finset.exists_max_image _ (fun t => mo.toSyn (mo.degree (G' t))) hne
   have hG'le : ∀ t, G' t ∈ supportedLE mo R (mo.toSyn (mo.degree (G' t))) := fun t =>
     mem_supportedLE_iff.2 fun α hα => mo.le_degree hα
@@ -100,7 +101,7 @@ theorem coeff_mem_subring_of_hasIntegralMonicTriangularBasis {R : Type u} [Field
     · rw [coeff_smul, hG'1, smul_eq_mul, mul_one]
     · intro t _ htt
       by_cases hat : a t = 0
-      · rw [hat, zero_smul, coeff_zero]
+      · rw [hat, zero_smul, MvPolynomial.coeff_zero_apply]
       · have hle := hmax t (Finset.mem_filter.2 ⟨Finset.mem_univ t, hat⟩)
         have hlt : mo.toSyn (mo.degree (G' t)) < mo.toSyn (mo.degree (G' t0)) :=
           lt_of_le_of_ne hle fun he => htt (hinj (mo.toSyn.injective he))

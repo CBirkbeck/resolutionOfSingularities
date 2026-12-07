@@ -65,7 +65,7 @@ theorem derivation_mem_tangent_of_lift_of_hasStageActionOnTangent [CharZero k] (
   refine ⟨hθF, ∑ j, (⟨e j, heC j⟩ : C) • δ j, Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (hδT j), ?_⟩
   intro c
   rw [hθeq, InvariantIdeals.derivation_finsetSum_apply, InvariantIdeals.derivation_finsetSum_apply]
-  simp only [Derivation.smul_apply, smul_eq_mul, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
+  simp only [Derivation.smul_apply, smul_eq_mul, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul]
   exact Finset.sum_congr rfl fun j _ => by rw [hδt j c]
 
 end Foliation.AllRanks.Global.Stages

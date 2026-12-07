@@ -39,7 +39,7 @@ theorem coeff_mul_tendsto {F G : ℕ → K[X]} {A B : K[X]}
     (hG : ∀ i, Tendsto (fun n => (G n).coeff i) atTop (𝓝 (B.coeff i))) (k : ℕ) :
     Tendsto (fun n => (F n * G n).coeff k) atTop (𝓝 ((A * B).coeff k)) := by
   simp only [coeff_mul]
-  exact tendsto_finset_sum _ fun x _ => (hF x.1).mul (hG x.2)
+  exact tendsto_finsetSum _ fun x _ => (hF x.1).mul (hG x.2)
 
 theorem exists_factorization [CompleteSpace K] (H : Subfield K) (hH : IsClosed (H : Set K)) {g μ₀ ν₀ a b : K[X]}
     (hg : g.Monic) (hμm : μ₀.Monic) (hνm : ν₀.Monic) (hdeg : g.natDegree = μ₀.natDegree + ν₀.natDegree)

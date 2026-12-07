@@ -9,10 +9,10 @@ open Desingularization.FunctorialResolution.GroupoidSmoothness.Rees
 def ratioSet {A : Type u} (K : Type u) [CommRing A] [CommRing K] [Algebra A K] (𝔞 : Ideal A) (f : A) : Set K :=
   {y | ∃ a ∈ 𝔞, y * algebraMap A K f = algebraMap A K a}
 
-abbrev normalizedBlowup {A K : Type u} [CommRing A] [CommRing K] [Algebra A K] (X G : Set K) (g : K) : Subalgebra A K :=
+noncomputable abbrev normalizedBlowup {A K : Type u} [CommRing A] [CommRing K] [Algebra A K] (X G : Set K) (g : K) : Subalgebra A K :=
   relIntegralClosure (Algebra.adjoin A (X ∪ (fun n => n * Ring.inverse g) '' G))
 
-abbrev blowupChart {A : Type u} (K : Type u) [CommRing A] [CommRing K] [Algebra A K] {mc : ℕ} (cc : Fin mc → A)
+noncomputable abbrev blowupChart {A : Type u} (K : Type u) [CommRing A] [CommRing K] [Algebra A K] {mc : ℕ} (cc : Fin mc → A)
     (i : Fin mc) : Subalgebra A K :=
   normalizedBlowup (Set.range (algebraMap A K)) (Set.range (algebraMap A K ∘ cc)) (algebraMap A K (cc i))
 

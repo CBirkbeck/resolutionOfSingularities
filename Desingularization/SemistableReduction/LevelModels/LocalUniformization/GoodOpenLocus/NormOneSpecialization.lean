@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.HenselianFunctionIdentity
 import Mathlib.Algebra.MvPolynomial.Funext
 open MvPolynomial
@@ -41,7 +42,7 @@ theorem exists_point_mem_norm_eval_eq_one {e : ℕ} {ι : Type*} (S : Finset ι)
     intro j hj h0
     obtain ⟨d, hd⟩ := hq1 j hj
     have h1 := congrArg (coeff d) h0
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBall_iff] at h1
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_openUnitBall_iff] at h1
     have h2 : ((coeff d (q' j) : closedUnitBall F) : F) = (q j).coeff d := by
       rw [← hq' j hj, coeff_map]; rfl
     rw [h2, hd] at h1

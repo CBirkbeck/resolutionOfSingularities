@@ -54,7 +54,7 @@ theorem coeff_sum_monomial_specialization {F : IntermediateField k Ω} {t c : Ω
     (∑ i ∈ Finset.range (R.natDegree + 1), monomial i (specialization F t c (R.coeff i))).coeff j =
       specialization F t c (R.coeff j) := by
   classical
-  rw [finsetSum_coeff]; simp only [coeff_monomial]; rw [Finset.sum_ite_eq']
+  rw [finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]; rw [Finset.sum_ite_eq']
   split_ifs with hj
   · rfl
   · rw [R.coeff_eq_zero_of_natDegree_lt (by simp at hj; omega),

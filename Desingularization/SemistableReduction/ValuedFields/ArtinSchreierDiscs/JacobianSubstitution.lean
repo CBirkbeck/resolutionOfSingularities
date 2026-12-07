@@ -111,7 +111,7 @@ theorem taylor_subst_comm {p : ℕ} {w β' : Fin j → series j P} (hq : IsQuoti
         MvPowerSeries.map_C, MvPowerSeries.map_X]
       congr 2
       exact (substAlgHom_apply hs (β' m)).symm
-    · have hM : (Matrix.of fun m l => constantCoeff (mapSubst hs T' (pderiv P l (β' m)))) =
+    · have hM : (Matrix.of fun m l => constantCoeff (mapSubst hs T' (MvPowerSeries.pderiv (R := P) l (β' m)))) =
           (substAlgHom hs).toRingHom.mapMatrix (firstMatrix β') := by
         ext m l
         rw [Matrix.of_apply, map_subst_apply, MvPowerSeries.constantCoeff_map, hT'.1]

@@ -95,7 +95,7 @@ lemma prod_boundedSeriesX_pow (R : Fin n → Fin p) : ∏ m, boundedSeriesX (Ω 
   apply Subtype.ext
   show _ = (monomial (finsuppOfResidues R) 1 : MvPowerSeries (Fin n) Ω)
   rw [← prod_X_pow_eq_monomial R]
-  simp only [SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, boundedSeriesX]
+  simp only [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, boundedSeriesX]
 
 lemma prod_boundedSeriesToNormedFractionField_X_pow (R : Fin n → Fin p) :
     (∏ m, boundedSeriesToNormedFractionField n Ω (boundedSeriesX m) ^ (R m : ℕ)) = boundedSeriesToNormedFractionField n Ω (boundedSeriesMonomial R) := by

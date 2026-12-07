@@ -6,7 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
-def orderLattice (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
+noncomputable def orderLattice (π : IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
   AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
 
 theorem monomialLattice_eq_orderLattice (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) : monomialLattice V π R = orderLattice π (components V π R) (boundaryMonoid π R) := rfl

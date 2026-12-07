@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.CoeffsInAdjoin
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -81,7 +82,7 @@ theorem gaussNorm_mul (hWeightedBoundProperties : WeightedBoundProperties vk) [F
 theorem gaussNorm_add_le (hc : ∀ a, 0 ≤ c a) {P Q : MvPolynomial ι K} (hP : CoeffsIn w.R P) (hQ : CoeffsIn w.R Q) :
     gaussNorm c w (P + Q) ≤ max (gaussNorm c w P) (gaussNorm c w Q) := by
   refine (gaussNorm_le_iff c w _).2 ⟨le_max_of_le_left (gaussNorm_nonneg c w P), fun d => ?_⟩
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   calc w.v (P.coeff d + Q.coeff d) * radiusPow c d ≤ max (w.v (P.coeff d)) (w.v (Q.coeff d)) * radiusPow c d :=
         mul_le_mul_of_nonneg_right (w.add _ (hP d) _ (hQ d)) (radiusPow_nonneg c hc d)
     _ = max (w.v (P.coeff d) * radiusPow c d) (w.v (Q.coeff d) * radiusPow c d) := max_mul_of_nonneg _ _ (radiusPow_nonneg c hc d)

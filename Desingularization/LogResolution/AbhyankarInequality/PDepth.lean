@@ -24,7 +24,7 @@ theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : �
   let G₀ : Polynomial Ω := ∑ i ∈ Finset.range (n + 1), monomial i (cf' i)
   have hc : ∀ j, G₀.coeff j = if j ≤ n then cf' j else 0 := by
     intro j
-    simp only [G₀, finsetSum_coeff, coeff_monomial, Finset.sum_ite_eq', Finset.mem_range,
+    simp only [G₀, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
       Nat.lt_succ_iff]
   have hcf' : ∀ i, cf' i ∈ separableClosureRestrictScalars κ₀ := fun i => by
     simp only [cf']; split_ifs

@@ -13,7 +13,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
     _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.IsMonomialClosed (P ⊔ P') := by
   intro g hg a
   refine (Submodule.mem_sup.mp hg).elim fun y hy => hy.2.elim fun z hz => ?_
-  rw [← hz.2, coeff_add, map_add]
+  rw [← hz.2, MvPolynomial.coeff_add_apply, (monomial a).map_add]
   exact Submodule.add_mem_sup (hP _ hy.1 a) (hP' _ hz.1 a)
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.isMonomialClosed_span_monomial (b : Fin r →₀ ℕ) (c : A) :

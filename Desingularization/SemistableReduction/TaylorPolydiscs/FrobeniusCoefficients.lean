@@ -102,7 +102,7 @@ lemma norm_aeval_le (y : Fin m → E) (hy : ∀ a, ‖y a‖ ≤ 1) (G : MvPolyn
   rw [norm_mul, norm_algebraMap']
   have : ‖∏ i ∈ d.support, y i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) (hy i)
   calc ‖G.coeff d‖ * ‖∏ i ∈ d.support, y i ^ d i‖ ≤ C * 1 :=

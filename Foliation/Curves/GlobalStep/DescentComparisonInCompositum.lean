@@ -192,7 +192,7 @@ theorem exists_isUnitIn_mul_mem_ak_of_ak_succ_eq_of_compositum (hX : HasCoherent
     obtain ⟨cc, hcc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hg i)
     have hye : y = ∑ j, (⟨algebraMap K F (cc j), hRB _ (cc j).2⟩ : B) * ⟨_, hg'B j⟩ := by
       apply Subtype.ext
-      simp only [AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul]
+      simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul]
       rw [hy, ← hcc, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Subalgebra.smul_def, smul_eq_mul, map_mul]

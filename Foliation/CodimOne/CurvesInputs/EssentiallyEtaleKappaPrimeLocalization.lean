@@ -103,6 +103,8 @@ theorem _root_.Foliation.CodimOne.CurvesInputs.finiteDimensional_liftedChartResi
   exact FiniteDimensional.of_injective (IntermediateField.inclusion hle).toLinearMap
     (IntermediateField.inclusion hle).injective
 
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 150000 in
 theorem _root_.Foliation.CodimOne.CurvesInputs.essentiallyEtale_chartResidueOmegaLocalization_of_isStdRg (hS : S.IsStandardRings) (hL1 : MonomialExpansionFacts S.residueField S.frame) (h7 : ChartRingsRegularHenselisation S.residueField S.frame) (hReg : RegularSystemOfParametersAlgebraicIndependent.{u})
     {c : TowerChart S.frame S.extendedTower} (hc : c.IsTowerChart) {M : Fin S.dim → ℝ} (hM : ∀ i, M i ∈ divisibleValueGroup S.residueField) :
     @EssentiallyEtale (S.chartPolynomialLocalization c M) (CodimOne.CurvesInputs.chartResidueOmegaLocalization hS h7 hc hM) _ _

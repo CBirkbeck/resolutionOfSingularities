@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.FlowExtension
 import Desingularization.LogResolution.StableChartRefinement.TranslationFromCoordinates
 open IntermediateField
@@ -37,7 +38,7 @@ theorem algebraicIndependent_of_isGaussTuple {R : Type*} [CommRing R] [Algebra R
       exact absurd h1 (not_le.2 (mul_pos (not_le.1 hc) hpos))) bot_le
   rw [Valuation.zero_iff, MvPolynomial.coeff_map] at h2
   have h3 : algebraMap R Ω (p.coeff d) = 0 := h2
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   exact hinj (by rw [h3, map_zero])
 
 theorem movedGround_val_eq_self {κ : Subfield Ω} {K : IntermediateField k Ω} (h : ∀ c ∈ κ, c ∈ K) :

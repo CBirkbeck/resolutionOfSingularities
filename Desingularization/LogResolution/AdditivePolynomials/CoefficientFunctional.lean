@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.DiagonalLeadingTerm
 open MvPolynomial
 

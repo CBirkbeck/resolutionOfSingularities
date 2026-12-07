@@ -597,8 +597,8 @@ theorem comp_clause3 (hS : EmbeddedSetting M E X Z) (x : reducedSubscheme X)
   have hsp : ∀ t : {t // x ∈ (compD E X Z t : Set (reducedSubscheme X))}, ∃ s : Γ(reducedSubscheme X, U.1),
       x ∈ (reducedSubscheme X).basicOpen s ∧
       (Scheme.IdealSheafData.vanishingIdeal (compD E X Z t.1)).ideal ((reducedSubscheme X).affineBasicOpen s) =
-        Ideal.span {(reducedSubscheme X).presheaf.map
-          (homOfLE ((reducedSubscheme X).basicOpen_le s)).op (w (jt t))} := fun t =>
+        Ideal.span {((reducedSubscheme X).presheaf.map
+          (homOfLE ((reducedSubscheme X).basicOpen_le s)).op (w (jt t)))} := fun t =>
     stalkGeneratorSpreads (reducedSubscheme X) _ U x hx _ (hgPt t)
   choose st hxst hst using hsp
   let s : Γ(reducedSubscheme X, U.1) := s0 * ∏ t, st t
@@ -744,13 +744,13 @@ theorem comp_eq_off (hS : EmbeddedSetting M E X Z) :
         closure {(reducedSubscheme X).fromSpecStalk y (comp_pt hrsop j)} := fun t ht =>
     comp_component_eq hy' hrsop _ J hgP (compD_mem E X Z t).1 ht
   have hgPj : ∀ t (ht : y ∈ (compD E X Z t : Set (reducedSubscheme X))),
-      gP U' hy' (compD E X Z t) = Ideal.span {(reducedSubscheme X).presheaf.germ U'.1 y hy'
-        (w (Classical.choose (hidx t ht)))} := by
+      gP U' hy' (compD E X Z t) = Ideal.span {((reducedSubscheme X).presheaf.germ U'.1 y hy'
+        (w (Classical.choose (hidx t ht))))} := by
     intro t ht
     have hspec := (Classical.choose_spec (hidx t ht)).2
     generalize Classical.choose (hidx t ht) = j at hspec ⊢
-    have e : compD E X Z t = ⟨closure {(reducedSubscheme X).fromSpecStalk y
-        (comp_pt hrsop j)}, isClosed_closure⟩ := Closeds.ext hspec
+    have e : compD E X Z t = ⟨closure {((reducedSubscheme X).fromSpecStalk y
+        (comp_pt hrsop j))}, isClosed_closure⟩ := Closeds.ext hspec
     rw [e]
     exact comp_gP_closure U' hy' _
   refine Finset.prod_bij (fun t ht => Classical.choose (hidx t (Finset.mem_filter.mp ht).2))

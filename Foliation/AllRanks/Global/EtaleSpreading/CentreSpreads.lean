@@ -31,6 +31,7 @@ theorem inv_not_mem_locAt_of_mem_prime (O : Subalgebra k E) (M : Ideal O) (hM : 
 
 variable (K F X π)
 
+set_option maxHeartbeats 1000000 in
 theorem centreIsRootZerosSpreads : CentreIsRootZerosSpreads K F X π := by
   intro hS P
   have : IsAlgClosed k := hS.1
@@ -161,7 +162,9 @@ theorem centreIsRootZerosSpreads : CentreIsRootZerosSpreads K F X π := by
     rw [hgb', div_eq_mul_inv]; exact Subalgebra.mul_mem _ (hOle hb') (hRle hsinv')
   have hOO' := le_locAt_maximal (kummerNormalization K (Statement.mapToExtension K R) P.roots P.rootDegree) hM
   have hnO : ∀ i, P.roots i ∈ kummerNormalization K (Statement.mapToExtension K R) P.roots P.rootDegree := fun i =>
-    ⟨isIntegral_of_pow_mem hm (by rw [hGn]; exact hmemE (hTR _ (by simp [T]))),
+    ⟨isIntegral_of_pow_mem hm (by
+      rw [hGn]
+      exact hmemE (hTR (P.equations i) (Set.mem_union_right _ (Set.mem_range_self i)))),
       Local.Uniformization.n_mem_kprime K P.roots P.rootDegree i⟩
   have hprod0 : (∏ i, P.roots i ^ a i) ≠ 0 :=
     Finset.prod_ne_zero_iff.mpr (fun i _ => pow_ne_zero _ (vgPoint_root_ne_zero P i))
@@ -197,7 +200,7 @@ theorem centreIsRootZerosSpreads : CentreIsRootZerosSpreads K F X π := by
     haveI : Algebra.IsIntegral (Statement.mapToExtension K R) (kummerNormalization K (Statement.mapToExtension K R) P.roots P.rootDegree) :=
       Local.Uniformization.onor_isIntegral K (Statement.mapToExtension K R) P.roots P.rootDegree hRle
     have hcm : (M.comap (algebraMap (Statement.mapToExtension K R) (kummerNormalization K (Statement.mapToExtension K R) P.roots P.rootDegree))).IsMaximal :=
-      Ideal.isMaximal_comap_of_isIntegral_of_isMaximal M
+      Ideal.isMaximal_under_of_isIntegral_of_isMaximal M
     have hmax := IsLocalRing.eq_maximalIdeal hcm
     let f' : Statement.mapToExtension K R := ⟨(P.fπ : E), hmemE hfR⟩
     have hf'nu : ¬ IsUnit f' := by

@@ -181,7 +181,7 @@ lemma norm_aeval_le_of_norm_coeff_le (hs1 : ∀ i, ‖s i‖ ≤ 1) (a : MvPolyn
   intro I _
   rw [norm_mul]
   have hp : ‖∏ i ∈ I.support, s i ^ I i‖ ≤ 1 := by
-    rw [norm_prod]; apply Finset.prod_le_one (fun _ _ => norm_nonneg _)
+    rw [norm_prod]; apply Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     intro i _; rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs1 i)
   calc ‖algebraMap K' M (a.coeff I)‖ * ‖∏ i ∈ I.support, s i ^ I i‖ ≤ C * 1 :=
         mul_le_mul (h I) hp (norm_nonneg _) hC

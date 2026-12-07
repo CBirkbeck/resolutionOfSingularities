@@ -86,7 +86,14 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.Localization
     (hz : IsIntegral ((integralClosure S L).restrictScalars k) z) :
     z ∈ (integralClosure S L).restrictScalars k := by
   have hz' : IsIntegral (integralClosure S L) z := hz
-  exact isIntegral_trans (R := S) (A := integralClosure S L) z hz'
+  let C := integralClosure S L
+  letI aRC : Algebra S C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  letI aRL : Algebra S L := S.toAlgebra
+  letI : @IsScalarTower S C L aRC.toSMul aCL.toSMul aRL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq S C L S.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCL aRL (fun _ => rfl)
+  exact isIntegral_trans (R := S) (A := C) z hz'
 
 end
 

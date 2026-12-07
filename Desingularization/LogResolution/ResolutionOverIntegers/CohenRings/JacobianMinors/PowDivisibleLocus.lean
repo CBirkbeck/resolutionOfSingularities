@@ -76,7 +76,7 @@ theorem existsOpenNormPowLtIdealNorm : Desingularization.LogResolution.Existence
     rw [hw'.2, ← Real.exp_nat_mul]; congr 1; ring
   refine ⟨M, hMpos, idealNorm FY.X (idealAdd (idealPow FY.π M) FN.π) ⁻¹' Set.Ioi (Real.exp (-(M : ℝ))),
     hcont.isOpen_preimage _ isOpen_Ioi, ?_, ?_⟩
-  · show Real.exp (-(M : ℝ)) < _
+  · change Real.exp (-(M : ℝ)) < idealNorm FY.X (idealAdd (idealPow FY.π M) FN.π) w
     rw [(hval w hw.1).1]
     exact lt_of_lt_of_le hexp (le_max_right _ _)
   · rintro w' ⟨hU, hw'L⟩

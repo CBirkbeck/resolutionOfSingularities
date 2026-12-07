@@ -9,7 +9,7 @@ namespace Foliation.Curves.GaloisCharts
 
 open Statement CompleteModels GaloisCharts
 
-def stalkImageVia {K : Type u} [Field K] {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (φ : W.functionField →+* K) (w : W) : Set K :=
+noncomputable def stalkImageVia {K : Type u} [Field K] {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] (φ : W.functionField →+* K) (w : W) : Set K :=
   Set.range (fun a : W.presheaf.stalk w => φ (algebraMap (W.presheaf.stalk w) W.functionField a))
 
 def IsGluedSchemeOfModel (k : Type u) {K : Type u} [Field k] [Field K] [Algebra k K] {s : ℕ} (A : Fin s → Subalgebra k K)

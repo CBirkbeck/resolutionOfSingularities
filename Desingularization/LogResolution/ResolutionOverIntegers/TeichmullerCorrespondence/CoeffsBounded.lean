@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.FamilyExtensions.GaussPointMvPolynomial
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdealNormDescentAlongLocalProduct
@@ -22,7 +23,7 @@ def CoeffsBounded (v : AbsoluteValue Kf ℝ) (M : ℝ) (P : MvPolynomial σ Kf) 
 
 theorem coeffsBounded_add (hna : IsNonarchimedean v) {M : ℝ} {P Q : MvPolynomial σ Kf} (hP : CoeffsBounded v M P) (hQ : CoeffsBounded v M Q) :
     CoeffsBounded v M (P + Q) := fun β => by
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   exact (hna _ _).trans (max_le (hP β) (hQ β))
 
 theorem coeffsBounded_mul (hna : IsNonarchimedean v) {M N : ℝ} (hM : 0 ≤ M) (hN : 0 ≤ N) {P Q : MvPolynomial σ Kf}

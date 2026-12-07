@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.AffineSubstitution
 open MvPolynomial
 open scoped NNReal
@@ -97,7 +98,7 @@ theorem henselianFunctionOverconvergent_of_henselianFunction (hB : HenselianFunc
     if h : IsAdmissiblePoint (extendedMaximalIdeal v R e) π then eval₂ π (hex p' π h).exists.choose Z else 0
   refine ⟨f', ⟨p', Z, ?_, fun π hπ y hy => ?_⟩, fun P s hP hs => ?_⟩
   · have := hsm Z 0 (by
-      rw [hZ, coeff_add, coeff_zero_C]
+      rw [hZ, MvPolynomial.coeff_add_apply, coeff_zero_C]
       exact hasSmallCoeffs_of_mem_extendedMaximalIdeal v _ (add_mem (hm hg1) (hm (hQ1 0))))
     rw [sub_zero]
     show aeval (0 : Fin p.m → _) Z ∈ _

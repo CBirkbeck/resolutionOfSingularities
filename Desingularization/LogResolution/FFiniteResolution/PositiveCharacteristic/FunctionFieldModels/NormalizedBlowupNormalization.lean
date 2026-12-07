@@ -22,7 +22,7 @@ theorem isIntegral_of_isIntegral_normalization {A : Subalgebra k K} {x : K} (hx 
   let _ : Algebra A (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization A) := (Subalgebra.inclusion (le_normalization A)).toRingHom.toAlgebra
   have : IsScalarTower A (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral A (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization A) :=
-    ⟨fun y => (isIntegral_algebraMap_iff (B := K) Subtype.val_injective).1 (mem_normalization.1 y.2)⟩
+    ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
 theorem exists_notMem_mul_isIntegral_of_isIntegral_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} (hx : IsIntegral (localizationAt A p) x) :

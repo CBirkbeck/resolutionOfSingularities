@@ -39,7 +39,7 @@ section Frame
 variable {K : Type u} [Field K] {σ : Type v}
 
 theorem pderiv_comm (i j : σ) (f : MvPowerSeries σ K) :
-    pderiv K i (pderiv K j f) = pderiv K j (pderiv K i f) := by
+    MvPowerSeries.pderiv (R := K) i (MvPowerSeries.pderiv (R := K) j f) = MvPowerSeries.pderiv (R := K) j (MvPowerSeries.pderiv (R := K) i f) := by
   classical
   by_cases h : i = j
   · subst h; rfl
@@ -56,7 +56,7 @@ theorem logFrameDerivation_X (B : Finset σ) (a b : σ) :
   by_cases hab : a = b
   · subst hab; rw [if_pos rfl]; split_ifs <;> simp [Derivation.smul_apply]
   · rw [if_neg hab]
-    have : pderiv K a (X b : MvPowerSeries σ K) = 0 := pderiv_X_of_ne (Ne.symm hab)
+    have : MvPowerSeries.pderiv (R := K) a (X b : MvPowerSeries σ K) = 0 := pderiv_X_of_ne (Ne.symm hab)
     split_ifs <;> simp [Derivation.smul_apply, this]
 
 theorem logFrameDerivation_lie_eq_zero (B : Finset σ) (i j : σ) : ⁅logFrameDerivation K B i, logFrameDerivation K B j⁆ = 0 := by
@@ -64,8 +64,8 @@ theorem logFrameDerivation_lie_eq_zero (B : Finset σ) (i j : σ) : ⁅logFrameD
   · subst hij; exact lie_self _
   refine Derivation.ext fun f => ?_
   have hc := pderiv_comm (K := K) i j f
-  have h1 : pderiv K i (X j : MvPowerSeries σ K) = 0 := pderiv_X_of_ne (Ne.symm hij)
-  have h2 : pderiv K j (X i : MvPowerSeries σ K) = 0 := pderiv_X_of_ne hij
+  have h1 : MvPowerSeries.pderiv (R := K) i (X j : MvPowerSeries σ K) = 0 := pderiv_X_of_ne (Ne.symm hij)
+  have h2 : MvPowerSeries.pderiv (R := K) j (X i : MvPowerSeries σ K) = 0 := pderiv_X_of_ne hij
   rw [Derivation.commutator_apply, Derivation.zero_apply]
   unfold logFrameDerivation
   split_ifs <;>

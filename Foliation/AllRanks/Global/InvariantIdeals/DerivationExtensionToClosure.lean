@@ -39,6 +39,7 @@ theorem exists_derivation_extension (K : IntermediateField k E) (hK : Algebra.Is
   obtain ⟨θ, hθ⟩ := Curves.GaloisCharts.derivation_extend_of_formallyEtale (S := K) (T := E) D'
   exact ⟨θ, fun a => by simpa [D'] using hθ a⟩
 
+set_option maxHeartbeats 1200000 in
 theorem extendedFoliation_le_span_extensions (K : IntermediateField k E) (hK : Algebra.IsAlgebraic K E)
     (F : Submodule K (Derivation k K K)) [Module.Finite K F] :
     ∃ θ : Fin (Module.finrank K F) → Derivation k E E, extendedFoliation K F ≤ Submodule.span E (Set.range θ) := by
@@ -63,8 +64,8 @@ theorem extendedFoliation_le_span_extensions (K : IntermediateField k E) (hK : A
       rw [this, derivation_finsetSum_apply, derivation_finsetSum_apply]
       push_cast
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Derivation.smul_apply, Derivation.smul_apply, hθ, smul_eq_mul, smul_eq_mul]
-      rfl
+      change ((c i * (b i : Derivation k K K) a : K) : E) = (c i : E) * θ i (a : E)
+      rw [MulMemClass.coe_mul, hθ]
     rw [heq]
     exact Submodule.sum_mem _ (fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩))
   exact ⟨θ, hle⟩

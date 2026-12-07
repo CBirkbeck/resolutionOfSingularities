@@ -189,7 +189,7 @@ theorem existsTiltWithProductStructure_of_finiteNormalization (V : PerfectComple
     obtain ⟨zh, hz, D, H, x, y, z⟩ := cB R hR h1 O' a b c
     exact ⟨D, ⟨z.2.1, zh, hz, H⟩, x, y, z⟩
   obtain ⟨T, hTiltFst, hTFb, hTch, hTred⟩ := exists_tiltPairWithChartBasis t V AA AAb α Xa Xb eκ F₃ Fb _ red hB.red_surj hch3 hX3 hchb
-    hXb hsnc3 hsncb hπ3X hπb hred (fun D hD' => hD'.1) hLoc
+    hXb hsnc3 hsncb hπ3X hπb hred (by intro D hD'; exact hD'.1) hLoc
     (fun R hR h1 => (covU R hR h1 _ (isOpenSubspace_self _) F₃.inv hR).imp fun D hD' => ⟨hD'.1, hD'.2.1⟩)
     (fun R hR h1 => (covB R hR h1 _ (isOpenSubspace_self _) Fb.inv hR).imp fun D hD' => ⟨hD'.1, hD'.2.1⟩)
   subst hTiltFst hTFb

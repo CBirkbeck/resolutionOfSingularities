@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.PowDivByMonomial
 noncomputable section
 open Module
@@ -42,14 +43,14 @@ theorem coeffSlice_aeval_X_mul (j : Fin N) (β : Fin N →₀ ℕ) (P : Polynomi
 theorem coeffSlice_erase_coeff (j : Fin N) (m : Fin N →₀ ℕ) (h : MvPolynomial (Fin N) A) :
     (coeffSlice j (m.erase j) h).coeff (m j) = h.coeff m := by
   induction h using MvPolynomial.induction_on' with
-  | add p q hp hq => rw [map_add, Polynomial.coeff_add, hp, hq, MvPolynomial.coeff_add]
+  | add p q hp hq => rw [map_add, Polynomial.coeff_add, hp, hq, MvPolynomial.coeff_add_apply]
   | monomial m' c =>
     rw [coeffSlice_monomial, MvPolynomial.coeff_monomial]
     by_cases hm : m' = m
     · subst hm; simp
     · rw [if_neg hm]
       split_ifs with h1
-      · rw [Polynomial.coeff_monomial, if_neg]
+      · rw [Polynomial.coeff_monomial_apply, if_neg]
         intro h2
         apply hm
         ext i

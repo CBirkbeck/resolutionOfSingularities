@@ -28,7 +28,7 @@ lemma ofValuation_injective {δ₀ δ₀' : Fin j → series j Y.P₀} (hδ : Is
   have h1 := congrFun h m
   simp only [valuationOf, dif_pos hb, dif_pos hb'] at h1
   have h2 : ‖Y.ξ (⟨_, (Y.O_eq _).2 hb⟩ - ⟨_, (Y.O_eq _).2 hb'⟩)‖ = 0 := by
-    rw [map_sub, h1, sub_self, norm_zero]
+    rw [RingHom.map_sub, h1, sub_self, norm_zero]
   rw [Y.ξ_iso] at h2
   have h3 := eq_zero_of_supNorm_eq_zero (SeriesComposition.hasBoundedCoeffs_sub hb hb') h2
   have h4 : chartLift hj (δ₀ m - X m) = chartLift hj (δ₀' m - X m) := sub_eq_zero.1 h3
@@ -125,7 +125,7 @@ theorem exists_lift_of_hasBoundedCoeffs (hUU : HullDynamics.unitSubgroup.{u} p) 
       exact ⟨(hRs δ₀ h₀.1).1, (hRs δ₀ h₀.1).2.2.trans h₀.2⟩
     have hinj : Set.InjOn R {δ₀ | IsDeckTransformation Y.S₀ hj δ₀ ∧ Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.supNorm δ₀ ≤ ρ} := fun δ₁ h₁ δ₂ h₂ e =>
       ofValuation_injective Y h₁.1.1 h₂.1.1 (by rw [(hRs δ₁ h₁.1).2.1, (hRs δ₂ h₂.1).2.1, e])
-    exact Set.eq_of_subset_of_ncard_le hsub (by rw [Set.ncard_image_of_injOn hinj]; exact hA) hfin
+    exact Set.eq_of_subset_of_ncard_le hsub (by rw [Set.InjOn.ncard_image hinj]; exact hA) hfin
   obtain ⟨δa, ⟨hδa, hva⟩, _⟩ := hS.ex 0 a ha
   have hmem : δa ∈ {δ | IsDeckTransformation Y.S hj δ ∧ Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.supNorm δ ≤ Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.supNorm δa} := ⟨hδa, le_rfl⟩
   rw [← hcount _ (hS.disp δa hδa)] at hmem

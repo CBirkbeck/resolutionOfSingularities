@@ -147,7 +147,7 @@ theorem isClosed_span [CompleteSpace K] (H : Subfield K) (hH : IsClosed (H : Set
         funext n
         rw [← hFe n, eval_eq_sum_of_degree_lt (hFd n)]
       rw [hx']
-      exact tendsto_finset_sum _ fun i _ => (hc i).mul_const _
+      exact tendsto_finsetSum _ fun i _ => (hc i).mul_const _
     rw [eval_eq_sum_of_degree_lt (degree_lift_lt c d), tendsto_nhds_unique hlim h1]
     refine Finset.sum_congr rfl fun i hi => ?_
     rw [coeff_lift, if_pos (Finset.mem_range.1 hi)]

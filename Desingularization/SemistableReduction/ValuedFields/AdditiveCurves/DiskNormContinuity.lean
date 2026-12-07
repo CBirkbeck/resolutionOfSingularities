@@ -34,8 +34,8 @@ theorem valuation_eval_le (hv : SeminormData v) (hv1 : v 1 = 1) (h : R[X]) (c : 
   rcases (taylor (X : R[X]) (h.map C)).support.eq_empty_or_nonempty with he | hne
   · rw [he, Finset.sum_empty, hv.zero]
     exact ⟨0, mul_nonneg (hv.nonneg _) (pow_nonneg (hv.nonneg _) _)⟩
-  obtain ⟨j, -, hj⟩ := IsNonarchimedean.finset_image_add_of_nonempty (f := v) hv.na
-    (fun i => ι (hasseDeriv i h * (C c - X) ^ i)) hne
+  obtain ⟨j, -, hj⟩ := IsNonarchimedean.finset_image_add_of_nonempty (f := v)
+    (fun i => ι (hasseDeriv i h * (C c - X) ^ i)) hv.na hne
   refine ⟨j, hj.trans (le_of_eq ?_)⟩
   rw [map_mul, hv.mul, map_pow, hv.pow hv1, ← neg_sub, map_neg, hv.neg]
 

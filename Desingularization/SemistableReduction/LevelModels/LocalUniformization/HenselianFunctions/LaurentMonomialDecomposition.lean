@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.ChartMonomials
 noncomputable section
 open scoped NNReal
@@ -115,7 +116,7 @@ theorem laurentCoeffsBounded_zero (C : ValuationChart w K) : LaurentCoeffsBounde
 
 theorem LaurentCoeffsBounded.add {C : ValuationChart w K} {A B : (Fin C.r → ℤ) →₀ MvPolynomial (Fin C.s) k} (hA : LaurentCoeffsBounded C A) (hB : LaurentCoeffsBounded C B) :
     LaurentCoeffsBounded C (A + B) := fun δ e => by
-  rw [Finsupp.add_apply, MvPolynomial.coeff_add, map_add]; exact w.map_add_le (hA δ e) (hB δ e)
+  rw [Finsupp.add_apply, MvPolynomial.coeff_add_apply, map_add]; exact w.map_add_le (hA δ e) (hB δ e)
 
 theorem exists_evalLaurent_eq_coeff_mul_chart_monomial (C : ValuationChart w K) (c : groundValuationRing k w) (n : ℕ) (m : Fin C.r → ℕ) (e : Fin C.s →₀ ℕ) :
     ∃ A : (Fin C.r → ℤ) →₀ MvPolynomial (Fin C.s) k, LaurentCoeffsBounded C A ∧
@@ -135,7 +136,7 @@ theorem exists_evalLaurent_eq_coeff_mul_chart_monomial (C : ValuationChart w K) 
               show (-((m i : ℤ) - (n : ℤ))).toNat ≤ n
               omega)
       · rw [map_zero, map_zero]; exact zero_le'
-    · rw [MvPolynomial.coeff_zero, map_zero, map_zero]; exact zero_le'
+    · rw [MvPolynomial.coeff_zero_apply, map_zero, map_zero]; exact zero_le'
   · rw [evalLaurent_single, MvPolynomial.aeval_monomial, complementCoord_pow_mul_prod_boundaryCoord_pow, map_mul]
     ring
 
@@ -198,7 +199,7 @@ theorem exists_dominant_term_evalLaurent (C : ValuationChart w K) (A : (Fin C.r 
         _ = w (laurentMonomial C δ' * MvPolynomial.aeval C.W (A δ')) := (hwt δ' h).symm
         _ ≤ w (laurentMonomial C δ * MvPolynomial.aeval C.W (A δ)) := hmax δ' h
         _ = _ := hwt δ hδ
-    · rw [Finsupp.notMem_support_iff.1 h, MvPolynomial.coeff_zero, map_zero, map_zero, mul_zero]; exact zero_le'
+    · rw [Finsupp.notMem_support_iff.1 h, MvPolynomial.coeff_zero_apply, map_zero, map_zero, mul_zero]; exact zero_le'
 
 def residueMonomial (C : ValuationChart w K) (e : Fin C.s →₀ ℕ) : C.R := ∏ l, (⟨C.W l, C.W_mem l⟩ : C.R) ^ e l
 
@@ -222,7 +223,7 @@ theorem existsMonomialDecompositionOfBaseRing : ExistsMonomialDecompositionOfBas
     show w ((chartMonomial C (q z) : C.R) : Ω) ≤ _
     rw [hq z, map_mul, heq, mul_comm]; exact hall z.1 z.2
   · simp only [chartMonomialSum, List.map_map]
-    rw [Finset.sum_map_toList, AddSubmonoidClass.coe_finset_sum, Finset.sum_sigma, evalLaurent, Finsupp.sum]
+    rw [Finset.sum_map_toList, AddSubmonoidClass.coe_finsetSum, Finset.sum_sigma, evalLaurent, Finsupp.sum]
     refine Finset.sum_congr rfl fun δ' _ => ?_
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', Finset.mul_sum]
     refine Finset.sum_congr rfl fun e _ => ?_

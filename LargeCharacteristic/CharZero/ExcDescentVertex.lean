@@ -971,7 +971,7 @@ theorem vertex_lift_projection (g : Gauge (d + 2)) (hg : GoodLarge g) (hO : Exce
         unfold exponentWeight
         rw [← Equiv.sum_comp σ]
         refine Finset.sum_congr rfl fun s _ => ?_
-        rw [Finsupp.mapDomain_apply σ.injective, hFw']
+        rw [Finsupp.mapDomain_apply_of_injective σ.injective, hFw']
       rw [hw]
       exact hb
     · show familyMonomial MvPowerSeries.X (b.mapDomain σ) =
@@ -979,7 +979,7 @@ theorem vertex_lift_projection (g : Gauge (d + 2)) (hg : GoodLarge g) (hO : Exce
       unfold familyMonomial
       rw [map_prod, ← Equiv.prod_comp σ]
       refine Finset.prod_congr rfl fun s _ => ?_
-      rw [map_pow, Finsupp.mapDomain_apply σ.injective]
+      rw [map_pow, Finsupp.mapDomain_apply_of_injective σ.injective]
       congr 1
       show MvPowerSeries.X (σ s) = MvPowerSeries.rename (σ.symm.symm) (MvPowerSeries.X s)
       rw [MvPowerSeries.rename_X]

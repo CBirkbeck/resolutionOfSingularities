@@ -50,7 +50,7 @@ theorem exists_ringEquiv_ofBoundedBaseSeries_comp (hUU : FiberSystems.RingHomUni
   have key := ringHom_eq_of_norm_sub_le_mul_supNorm root (φ.comp (ofBoundedBaseSeries Y)) ((ofBoundedBaseSeries Y).comp (compRingHom hA hρ0 hρ1))
     (fun m => by
       simp only [RingHom.comp_apply, hiu, hφu]
-      rw [← hiu, hz, ← map_add]
+      rw [← hiu, hz, ← (ofBoundedBaseSeries Y).map_add]
       congr 1
       apply Subtype.ext
       show X m + (δ₀ m - X m) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ₀ (X m)

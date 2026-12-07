@@ -450,7 +450,7 @@ theorem not_isUnit_lambda {k L : Type*} [Field k] [Field L] [Algebra (PowerSerie
   have hint : IsIntegral (PowerSeries k) x⁻¹ := by
     have h1 := v.2
     rw [hvx] at h1
-    exact (isIntegral_algebraMap_iff (algebraMap (LaurentSeries k) L).injective).1 h1
+    exact (isIntegral_algebraMap_iff).1 h1
   obtain ⟨o, ho⟩ := IsIntegrallyClosed.isIntegral_iff.1 hint
   have h2 : algebraMap (PowerSeries k) (LaurentSeries k) (PowerSeries.X * o) = 1 := by
     rw [map_mul, ho, ← hx, mul_inv_cancel₀ hx0]

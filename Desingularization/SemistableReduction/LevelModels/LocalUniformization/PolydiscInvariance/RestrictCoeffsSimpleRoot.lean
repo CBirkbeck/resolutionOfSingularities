@@ -38,7 +38,7 @@ noncomputable def restrictCoeffsRingHom (R : Subalgebra vk.integer K) (B : Subal
   map_one' := map_val_injective (by rw [map_restrictCoeffs, map_one]; rfl)
   map_mul' x y := map_val_injective (by rw [map_mul, map_restrictCoeffs, map_restrictCoeffs, map_restrictCoeffs]; rfl)
   map_zero' := map_val_injective (by rw [map_restrictCoeffs, map_zero]; rfl)
-  map_add' x y := map_val_injective (by rw [map_add, map_restrictCoeffs, map_restrictCoeffs, map_restrictCoeffs]; rfl)
+  map_add' x y := map_val_injective (by rw [RingHom.map_add, map_restrictCoeffs, map_restrictCoeffs, map_restrictCoeffs]; rfl)
 
 theorem coeff_restrictCoeffsRingHom (R : Subalgebra vk.integer K) (B : Subalgebra vk.integer (MvPowerSeries σ K)) (hB : ∀ b ∈ B, HasCoeffsIn (R : Set K) b)
     (b : B) (d : σ →₀ ℕ) : ((coeff d (restrictCoeffsRingHom R B hB b) : R) : K) = coeff d (b : MvPowerSeries σ K) := rfl
@@ -111,7 +111,7 @@ theorem exists_isInHenselization_of_isAlgebraicOn (hBase : SpecLocalizationPrope
       rw [hsC]
       exact Algebra.subset_adjoin (Or.inl ⟨a, a.2, rfl⟩)
     | add P P' hP hP' =>
-      rw [map_add]
+      rw [RingHom.map_add]
       exact Subalgebra.add_mem _ hP hP'
     | mul_X P i hP =>
       rw [map_mul]

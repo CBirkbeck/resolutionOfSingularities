@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Local.Slicing.NewChartQuotients
 
 set_option linter.style.longLine false
@@ -140,7 +141,7 @@ theorem exists_img_of_root {S : Type*} [CommRing S] (σE : S →+* E) (σF : S �
   have hGne : G ≠ 0 := by
     intro h0
     have hc := congrArg (fun q => q.coeff n) h0
-    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at hc
+    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single n (fun j _ hj => if_neg hj) (fun hn => absurd (Finset.self_mem_range_succ n) hn),
       if_pos rfl] at hc
     have hmem : n ∈ Finset.range (n + 1) := Finset.self_mem_range_succ n
@@ -153,8 +154,10 @@ theorem exists_img_of_root {S : Type*} [CommRing S] (σE : S →+* E) (σF : S �
     exact mul_ne_zero hb0 hlc this.symm
   have hGr : Polynomial.aeval r' G = 0 := by
     apply IsFractionRing.injective (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField
-    rw [_root_.map_zero]
-    simp only [G, _root_.map_sum, Polynomial.aeval_monomial]
+    rw [RingHom.map_zero]
+    rw [show Polynomial.aeval r' G = ∑ i ∈ Finset.range (n + 1),
+      Polynomial.aeval r' (Polynomial.monomial i (a i)) from map_sum (Polynomial.aeval r') _ _]
+    simp only [RingHom.map_finsetSum, Polynomial.aeval_monomial]
     rw [Finset.sum_congr rfl (g := fun i => algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (ι b) *
         algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (ι d) ^ n * (σF (Pl.coeff i) * x ^ i))]
     · rw [← Finset.mul_sum]

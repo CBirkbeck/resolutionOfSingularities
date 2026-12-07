@@ -121,7 +121,7 @@ theorem isRegularLocalRing_closedFiber_of_hasRegularLocalFibers (hFib : Desingul
     IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B)) := by
   have hQ := hFib (maximalIdeal B)
   have hcm : (maximalIdeal B).comap (algebraMap A B) = maximalIdeal A :=
-    ((local_hom_TFAE (algebraMap A B)).out 0 4).mp (inferInstance : IsLocalHom (algebraMap A B))
+    ((local_hom_TFAE (algebraMap A B)).out 1 5).mp (inferInstance : IsLocalHom (algebraMap A B))
   rw [hcm] at hQ
   let e := IsLocalization.atUnits B (maximalIdeal B).primeCompl
     (S := Localization.AtPrime (maximalIdeal B))
@@ -191,7 +191,7 @@ theorem exists_isRegularParameterSystem_of_radical_map_eq_span [IsRegularLocalRi
   have hx : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.OpennessOfStrictNormalCrossingsLocus.LinearIndependentCotangent x := by
     refine ⟨hxm, fun a ha j => ?_⟩
     have hcm : (maximalIdeal B).comap (algebraMap A B) = maximalIdeal A :=
-      ((local_hom_TFAE (algebraMap A B)).out 0 4).mp (inferInstance : IsLocalHom (algebraMap A B))
+      ((local_hom_TFAE (algebraMap A B)).out 1 5).mp (inferInstance : IsLocalHom (algebraMap A B))
     have hle : (maximalIdeal A ^ 2).map (algebraMap A B) ≤ maximalIdeal B ^ 2 := by
       have h1 : (maximalIdeal A).map (algebraMap A B) ≤ maximalIdeal B :=
         Ideal.map_le_iff_le_comap.mpr hcm.ge

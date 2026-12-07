@@ -41,7 +41,7 @@ theorem coeffCount_bound {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebr
   let a' : A := ⟨a, ha⟩
   let G : Polynomial A := X ^ p ^ j - C a'
   have hGm : G.Monic := monic_X_pow_sub_C a' hq.ne'
-  have hGd : G.natDegree = p ^ j := natDegree_X_pow_sub_C
+  have hGd : G.natDegree = p ^ j := natDegree_X_pow_sub_C _
   obtain ⟨Pi, hPideg, hexp⟩ := exists_expansion G hGm (ψA.natDegree + 1) ψA
     (Or.inr (by rw [hGd]; nlinarith))
   let n : ℕ → ℕ → A := fun k i => (taylor a' ((Pi k).map (iterateFrobenius A p j))).coeff i

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 noncomputable section
@@ -355,7 +356,7 @@ private lemma powerSeriesRing_lowForm_ne_zero {n : ℕ} {g : MvPowerSeries (Fin 
     exact_mod_cast hdeg
   intro h0
   have := congrArg (MvPolynomial.coeff (d0.erase (Fin.last n))) h0
-  rw [MvPolynomial.coeff_zero, powerSeriesRingLowForm, MvPolynomial.coeff_sum] at this
+  rw [MvPolynomial.coeff_zero_apply, powerSeriesRingLowForm, MvPolynomial.coeff_sum] at this
   rw [Finset.sum_eq_single d0] at this
   · rw [MvPolynomial.coeff_monomial, if_pos rfl] at this
     exact hd0 this
@@ -946,7 +947,9 @@ private theorem powerSeriesRing_ringKrullDim_eq_of_isIntegral {A B : Type*} [Com
       rw [(RingHom.injective_iff_ker_eq_bot _).mp hinj]
       exact bot_le
     obtain ⟨P, -, hP, hPl⟩ := Ideal.exists_ideal_over_prime_of_isIntegral (S := B)
-      l.head.asIdeal (⊥ : Ideal B) (by rwa [← RingHom.ker_eq_comap_bot])
+      l.head.asIdeal (⊥ : Ideal B) (by
+        change Ideal.comap (algebraMap A B) ⊥ ≤ l.head.asIdeal
+        rwa [← RingHom.ker_eq_comap_bot])
     have : P.LiesOver l.head.asIdeal := ⟨hPl.symm⟩
     obtain ⟨L, hL, -, -⟩ := Ideal.exists_ltSeries_of_hasGoingUp l P
     rw [← hL]
@@ -1032,7 +1035,9 @@ private theorem powerSeriesRing_height_polynomial {A : Type*} [CommRing A] [IsNo
       have hlt' : Qt.map (Ideal.Quotient.mk J0) < P.map (Ideal.Quotient.mk J0) := by
         refine lt_of_le_of_ne (Ideal.map_mono hQtP) fun heq => hne ?_
         rw [← hcm Qt hWQt, ← hcm P hWP, heq]
-      have := Ideal.IsIntegral.comap_lt_comap (R := A) hlt'
+      have := Ideal.IsIntegral.under_lt_under (R := A) hlt'
+      change Ideal.comap (algebraMap A (Polynomial A ⧸ J0)) (Qt.map (Ideal.Quotient.mk J0)) <
+        Ideal.comap (algebraMap A (Polynomial A ⧸ J0)) (P.map (Ideal.Quotient.mk J0)) at this
       rw [IsScalarTower.algebraMap_eq A (Polynomial A) (Polynomial A ⧸ J0),
         Ideal.Quotient.algebraMap_eq, ← Ideal.comap_comap, ← Ideal.comap_comap, hcm Qt hWQt,
         hcm P hWP, hQtc] at this

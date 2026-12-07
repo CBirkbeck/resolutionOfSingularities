@@ -139,7 +139,7 @@ theorem idealHasFormOnCharts_of_cover_generated_over_form (h4 : FormOfLocalizati
       Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LocalSubalgebras.mul_mem_span (by rw [← inv_pow]; exact pow_mem hbU.2.2 N) (Submodule.subset_span hJm)
     rwa [inv_mul_cancel_left₀ (pow_ne_zero N hbU.2.1)] at h2
   have e1 : span A S = span A J :=
-    Set.Subset.antisymm (fun f hf => mem_span_of_forall_mem_span key hf) (fun f hf => mem_span_of_forall_mem_span (fun x hx => hx.2) hf)
+    Set.Subset.antisymm (fun f hf => mem_span_of_forall_mem_span key hf) (fun f hf => mem_span_of_forall_mem_span (by intro x hx; exact hx.2) hf)
   obtain ⟨T, hTJ, hTf, hT⟩ := Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LocalSubalgebras.exists_finite_subset_span_eq_of_fg g.vE (A := A) (S := J) ⟨S, hSf, e1⟩ (fun x hx => mem_of_subset_of_mem_span hSA hx.2)
   have e2 : span A S = span A T := e1.trans hT.symm
   have hTr : T ⊆ Set.range M.incl := fun x hx => (hTJ hx).1

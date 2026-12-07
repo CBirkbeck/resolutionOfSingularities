@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.ProofSteps.JetNeighborhoodsAndCharts
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartEmbeddingData
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.HomogeneousGenerators

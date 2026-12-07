@@ -61,8 +61,8 @@ theorem distinguishedPowerSeries_eq_algebraMap_inv_mul {ξ : WittVector p O} {a�
 
 theorem span_distinguishedPowerSeries_eq_ker_reduceCoeffs {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u) :
-    Ideal.span {distinguishedPowerSeries (p := p) (n := n) a₀
-      (algebraMap (WittVector p O) _ (-(↑u⁻¹ : WittVector p O)))} =
+    Ideal.span {(distinguishedPowerSeries (p := p) (n := n) a₀
+      (algebraMap (WittVector p O) _ (-(↑u⁻¹ : WittVector p O))))} =
       RingHom.ker (reduceCoeffs (n := n) ξ) := by
   rw [ker_reduceCoeffs, distinguishedPowerSeries_eq_algebraMap_inv_mul hξ, map_mul, algebraMap_eq_C]
   exact Ideal.span_singleton_mul_left_unit
@@ -70,8 +70,8 @@ theorem span_distinguishedPowerSeries_eq_ker_reduceCoeffs {ξ : WittVector p O} 
 
 noncomputable def quotientPowerSeriesEquiv {ξ : WittVector p O} {a₀ : O} {u : (WittVector p O)ˣ}
     (hξ : ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * u) :
-    (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries (p := p) (n := n) a₀
-      (algebraMap (WittVector p O) _ (-(↑u⁻¹ : WittVector p O)))}) ≃+*
+    (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {(distinguishedPowerSeries (p := p) (n := n) a₀
+      (algebraMap (WittVector p O) _ (-(↑u⁻¹ : WittVector p O))))}) ≃+*
       MvPowerSeries (Fin n) (WittVector p O ⧸ Ideal.span {ξ}) :=
   (Ideal.quotEquivOfEq (span_distinguishedPowerSeries_eq_ker_reduceCoeffs hξ)).trans (RingHom.quotientKerEquivOfSurjective (reduceCoeffs_surjective ξ))
 

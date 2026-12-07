@@ -117,7 +117,7 @@ theorem exists_mem_span_restrictDerivationSubalgebra_of_mem_derivationSpan {C' :
     rw [derivation_finsetSum_apply, derivation_finsetSum_apply]
     push_cast
     refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [Derivation.smul_apply, Derivation.smul_apply, smul_eq_mul, smul_eq_mul, ← hidx j]
+    rw [Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, ← hidx j]
     rfl
 
 end Basis

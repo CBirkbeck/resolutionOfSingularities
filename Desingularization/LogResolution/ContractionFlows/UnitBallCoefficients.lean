@@ -208,7 +208,7 @@ theorem exists_isAlgebraic_norm_sub_lt_of_isAlgebraic_closure [IsAlgClosed Q] (F
     rw [hspl.eval_eq_prod_roots, hG'm.leadingCoeff, one_mul]
   have hdiff : G'.eval w = ∑ i : Fin d, (c i - ((g.coeff i : F₁) : Q)) * w ^ (i : ℕ) := by
     have e1 : G'.eval w = w ^ d + ∑ i : Fin d, c i * w ^ (i : ℕ) := by
-      simp [G', g', q, Polynomial.eval_map, Polynomial.eval₂_finset_sum]
+      simp [G', g', q, Polynomial.eval_map, Polynomial.eval₂_finsetSum]
       rfl
     have e2 : Polynomial.aeval w g = w ^ d + ∑ i : Fin d, ((g.coeff i : F₁) : Q) * w ^ (i : ℕ) := by
       conv_lhs => rw [hgm.as_sum]

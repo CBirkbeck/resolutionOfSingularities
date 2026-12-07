@@ -49,7 +49,7 @@ theorem chartMap_C (y : O') :
 
 theorem chartMap_prod_X_inl : ((chartMap hq hc hϖ hp l hlL (∏ i, MvPolynomial.X (Sum.inl i)) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) : Ks) =
     ∏ i, eps hq κ' φ (l i) := by
-  rw [map_prod, SubmonoidClass.coe_finset_prod]
+  rw [map_prod, SubmonoidClass.coe_finsetProd]
   exact Finset.prod_congr rfl fun i _ => chartMap_X_inl hq hc hϖ hp l hlL i
 
 theorem exists_chartMap_sub_mem_monomialIdeal (hLspan : ∀ a, (∀ i ∈ faceIndices hq φ p, nr i a = 0) → ∃ α : Fin ℓ → ℤ, a = ∑ j, α j • l j)
@@ -75,7 +75,7 @@ theorem exists_chartMap_sub_mem_monomialIdeal (hLspan : ∀ a, (∀ i ∈ faceIn
     have e : ((φ (t₁ + t₂) : A) : Ks) * U ^ (N₁ + N₂) - ((Θ (G₁ * Uθ ^ N₂ + G₂ * Uθ ^ N₁) : S) : Ks) =
         ((Θ Uθ ^ N₂ : S) : Ks) * (((φ t₁ : A) : Ks) * U ^ N₁ - ((Θ G₁ : S) : Ks)) +
           ((Θ Uθ ^ N₁ : S) : Ks) * (((φ t₂ : A) : Ks) * U ^ N₂ - ((Θ G₂ : S) : Ks)) := by
-      simp only [map_add, map_mul, map_pow, Subalgebra.coe_add, Subalgebra.coe_mul, Subalgebra.coe_pow, hUθ]
+      simp only [RingHom.map_add, map_mul, map_pow, Subalgebra.coe_add, Subalgebra.coe_mul, Subalgebra.coe_pow, hUθ]
       ring
     rw [e]
     exact 𝔞.add_mem (hsmul _ _ h₁) (hsmul _ _ h₂)
@@ -101,7 +101,7 @@ theorem exists_chartMap_sub_mem_monomialIdeal (hLspan : ∀ a, (∀ i ∈ faceIn
         refine ⟨∏ j, MvPolynomial.X (Sum.inl j) ^ (α j + N).toNat, N, ?_⟩
         have : ((φ (MvPolynomial.C (Ideal.Quotient.mk _ (AddMonoidAlgebra.of O' _ (Multiplicative.ofAdd a)))) :
             A) : Ks) * U ^ N = ((Θ (∏ j, MvPolynomial.X (Sum.inl j) ^ (α j + N).toNat) : S) : Ks) := by
-          rw [map_prod, SubmonoidClass.coe_finset_prod, hΦ, hα, latticeMonomial_sum hq hc hϖ, hU, ← Finset.prod_pow,
+          rw [map_prod, SubmonoidClass.coe_finsetProd, hΦ, hα, latticeMonomial_sum hq hc hϖ, hU, ← Finset.prod_pow,
             ← Finset.prod_mul_distrib]
           refine Finset.prod_congr rfl fun j _ => ?_
           rw [map_pow, SubmonoidClass.coe_pow, chartMap_X_inl hq hc hϖ hp l hlL, latticeMonomial_zsmul hq hc hϖ, ← zpow_natCast,
@@ -112,7 +112,7 @@ theorem exists_chartMap_sub_mem_monomialIdeal (hLspan : ∀ a, (∀ i ∈ faceIn
         rw [pow_zero, mul_one, map_zero, ZeroMemClass.coe_zero, sub_zero, hΦ]
         exact Submodule.subset_span ⟨a, ⟨fun i _ => a.2 i, hL⟩, rfl⟩
     | add f g hf hg =>
-      rw [map_add, map_add]
+      rw [RingHom.map_add, RingHom.map_add]
       exact hadd _ _ hf hg
     | smul r f hf =>
       obtain ⟨G, N, h⟩ := hf

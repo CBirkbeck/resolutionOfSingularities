@@ -24,7 +24,7 @@ noncomputable def toAbsoluteValue : AbsoluteValue Ω ℝ where
     have : w (x + y) ≤ w x + w y := h1.trans (max_le le_self_add le_add_self)
     exact_mod_cast this
 
-abbrev Completion : Type u := (toAbsoluteValue w).Completion
+abbrev Completion : Type u := UniformSpace.Completion (WithAbs (toAbsoluteValue w))
 
 noncomputable def toCompletion : Ω →+* Completion w :=
   (UniformSpace.Completion.coeRingHom : WithAbs (toAbsoluteValue w) →+* Completion w).comp

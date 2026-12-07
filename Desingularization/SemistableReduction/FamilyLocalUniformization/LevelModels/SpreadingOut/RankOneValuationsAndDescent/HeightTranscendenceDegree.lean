@@ -70,7 +70,7 @@ theorem exists_aeval_notMem_of_isIntegral {C Bo : Subalgebra kk F} (hCB : C ≤ 
   haveI : IsScalarTower C Bo F := IsScalarTower.of_algebraMap_eq fun a => rfl
   haveI : IsScalarTower kk C Bo := IsScalarTower.of_algebraMap_eq fun a => rfl
   haveI : Algebra.IsIntegral C Bo := ⟨fun b =>
-    (isIntegral_algebraMap_iff (A := Bo) (B := F) Subtype.val_injective).1 (hint b b.2)⟩
+    (isIntegral_algebraMap_iff (A := Bo) (B := F)).1 (hint b b.2)⟩
   obtain ⟨W, hi⟩ := Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EventuallyDvdUniformizerOfVertexValuations.exists_algebraicIndependent_of_isIntegral (C := C) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EventuallyDvdUniformizerOfVertexValuations.toResidueField q) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.EventuallyDvdUniformizerOfVertexValuations.exists_eq_toResidueField_div q) hd
   refine ⟨W, fun Q hQ hmem => hQ ?_⟩
   rw [algebraicIndependent_iff] at hi

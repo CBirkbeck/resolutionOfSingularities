@@ -95,7 +95,8 @@ theorem exists_normalForm_of_mem_henselizationField (K : IntermediateField k Ω)
   have hroots : ∀ s : Ω, aeval s (minpoly K η) = 0 → s = η ∨ ‖s‖ = 1 := by
     intro s hs
     have hsr : s ∈ (minpoly K η).aroots Ω := by
-      rw [mem_aroots]; exact ⟨minpoly.ne_zero hηint, hs⟩
+      exact mem_aroots'.2
+        ⟨(Polynomial.map_ne_zero_iff (algebraMap K Ω).injective).2 (minpoly.ne_zero hηint), hs⟩
     set ι := IntermediateField.adjoin K {η}
     set g : ι := IntermediateField.AdjoinSimple.gen K η
     have hg : (g : Ω) = η := rfl

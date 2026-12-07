@@ -14,7 +14,7 @@ theorem submatrix_mul_eq_add_compl (A B : Matrix ι ι R) (J : Finset ι) {α β
     (A * B).submatrix f g = A.submatrix f (Subtype.val : J → ι) * B.submatrix Subtype.val g +
       A.submatrix f (Subtype.val : {x // x ∉ J} → ι) * B.submatrix Subtype.val g := by
   ext a b
-  simp only [submatrix_apply, mul_apply, Matrix.add_apply]
+  simp only [submatrix_apply, Matrix.mul_apply, Matrix.add_apply]
   rw [← Fintype.sum_subtype_add_sum_subtype (fun x => x ∈ J) (fun k => A (f a) k * B k (g b))]
   congr 1
   convert rfl

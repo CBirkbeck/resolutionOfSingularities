@@ -114,7 +114,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     exact hca0 (hQ0.mem_of_pow_mem k hk)
   have hQ : (Q0.map ιR).IsPrime := IsLocalization.isPrime_of_isPrime_disjoint _ R Q0 hQ0 hd
   have hQQ : (Q0.map ιR).comap ιR = Q0 :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers (c' a0)) R hQ0 hd
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers (c' a0)) R hQ0 hd
   let q : Spec (CommRingCat.of R) := (⟨Q0.map ιR, hQ⟩ : PrimeSpectrum R)
   have hq2 : Spec.map (CommRingCat.ofHom pr) q = P := by
     apply PrimeSpectrum.ext

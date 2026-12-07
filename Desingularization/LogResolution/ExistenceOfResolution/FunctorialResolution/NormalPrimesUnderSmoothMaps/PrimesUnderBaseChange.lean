@@ -108,7 +108,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
           rwa [hψR] at this
         have hpm : p.map φ =
             ((p.comap (algebraMap R RP)).map (algebraMap R S)).map (algebraMap S SQ) := by
-          conv_lhs => rw [← IsLocalization.map_comap P.primeCompl RP p]
+          conv_lhs => rw [← IsLocalization.map_under P.primeCompl RP p]
           rw [Ideal.map_map, Ideal.map_map, hφ]
         rw [hpm, IsLocalization.mem_map_algebraMap_iff Q.primeCompl SQ] at hs
         obtain ⟨⟨⟨j, hj⟩, ⟨v, hv⟩⟩, hjv⟩ := hs

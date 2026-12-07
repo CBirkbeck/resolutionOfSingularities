@@ -69,7 +69,7 @@ theorem formalFiberRegularOfCharZeroPolynomialDVR_of_jacobian (hF : RegularFiber
   have hI : J.map ((algebraMap (CohenStructureAndGRings.LocalCompletion (Localization.AtPrime P)) (Localization.AtPrime Q')).comp
       (algebraMap (Localization.AtPrime P) _)) = Ideal.span (Set.range fun j => (f j : Localization.AtPrime Q')) := by
     have hJm : J = J₀.map (algebraMap _ (Localization.AtPrime P)) :=
-      (IsLocalization.map_comap P.primeCompl _ J).symm
+      (IsLocalization.map_under P.primeCompl _ J).symm
     rw [hJm, Ideal.map_map]
     change J₀.map ρ = _
     apply le_antisymm

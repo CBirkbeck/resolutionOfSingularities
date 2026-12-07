@@ -21,7 +21,7 @@ theorem normalizationFinite_of_normalizationIsFG {k : Type u} [Field k] (vk : Va
     haveI : IsScalarTower A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     haveI : Algebra.IsIntegral A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) := ⟨fun y => by
       have hy := (hint y).mp y.2
-      exact (isIntegral_algebraMap_iff (A := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) (B := K) Subtype.val_injective).mp hy⟩
+      exact (isIntegral_algebraMap_iff (A := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalization A) (B := K)).mp hy⟩
     exact isIntegral_trans x hx
   · obtain ⟨t, ht⟩ := hNfg
     have hti : ∀ x ∈ (t : Set K), IsIntegral A x := fun x hx =>

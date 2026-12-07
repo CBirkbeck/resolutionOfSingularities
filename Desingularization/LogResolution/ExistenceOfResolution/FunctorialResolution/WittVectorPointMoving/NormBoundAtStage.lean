@@ -89,8 +89,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     simp only [RingHom.comp_apply]
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltQuotientNormality.constantCoeff_powerSeriesEval, hG.1]
   have hπχ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittVectorPointMoving.comap_eq_span_singleton χ Er.boundaryIdeal (∏ i, χ.C.coord i ^ χ.C.α i) hχs.1
-  have hπl : X.π.comap l = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {Ideal.Quotient.mk
-      (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (χ.C.equation p)}) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (∏ i, χ.C.coord i ^ χ.C.α i))}) := by
+  have hπl : X.π.comap l = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {(Ideal.Quotient.mk
+      (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (χ.C.equation p)}) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (∏ i, χ.C.coord i ^ χ.C.α i)))}) := by
     rw [hXπ, h0π, ← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, Category.assoc, hl, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.movedPoint,
       Scheme.IdealSheafData.comap_comp, hπχ, _root_.Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.AffineIdealSheaves.comap_specIdealSheaf_specMap, Ideal.map_span, Set.image_singleton,
       _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.movedHom_mk]

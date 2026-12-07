@@ -60,7 +60,7 @@ lemma ker_linearMap (hp : 2 ≤ p) (i : Fin n) {c0 : Fin n → MvPowerSeries (Fi
   have hex0 : ∀ m, constantCoeff (witness (R := P) p i m) = 0 := constantCoeff_expand (by omega)
   have hL : linearMap (fun l => subst (witness p i) (c0 l)) = linearMap c0 * linearMap (witness (R := P) p i) := by
     ext l m
-    simp only [linearMap, of_apply, mul_apply]
+    simp only [linearMap, of_apply, Matrix.mul_apply]
     rw [coeff_linear_subst hex0]
   rw [hL, ← mulVec_mulVec] at hu
   have hU : IsUnit (linearMap c0).det := isUnit_iff_ne_zero.2 hdet

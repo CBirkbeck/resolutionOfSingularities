@@ -108,7 +108,7 @@ theorem isNormalVariety_restrictSpace (hB : SubalgebraSpectrumProperties k) (hV 
   have hmem : ∀ R ∈ X, ∃ A ∈ s, R ∈ Desingularization.LogRegularModels.spec A := fun R hR => by
     rw [hXe] at hR
     simpa using hR
-  refine ⟨⟨(fun A => Desingularization.LogRegularModels.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A h => h.1)).image _,
+  refine ⟨⟨(fun A => Desingularization.LogRegularModels.normalization (residueImage ρ A)) '' {A | A ∈ s ∧ A ≤ ξ}, (hsf.subset (fun A (h : A ∈ {A | A ∈ s ∧ A ≤ ξ}) => h.1)).image _,
     ?_, ?_, ?_⟩, ?_⟩
   · obtain ⟨A, hA, hξA⟩ := hmem ξ hξX
     exact ⟨_, A, ⟨hA, Desingularization.SemistableReduction.BirationalAlgebra.Localizations.le_of_mem_spec hξA⟩, rfl⟩

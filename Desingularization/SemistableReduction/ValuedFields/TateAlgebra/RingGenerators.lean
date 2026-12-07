@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.ResidueCoefficients
 open MvPolynomial
 
@@ -124,11 +125,11 @@ lemma coeff_linearCombination (F : MvPolynomial σ κ) (I : σ →₀ ℕ) : (le
 
 include hadd in
 lemma linearCombination_add (F G : MvPolynomial σ κ) : leadingCoeff ρ (F + G) = leadingCoeff ρ F + leadingCoeff ρ G := by
-  ext I; rw [coeff_add, coeff_linearCombination ρ hadd, coeff_linearCombination ρ hadd, coeff_linearCombination ρ hadd, coeff_add, hadd]
+  ext I; rw [MvPolynomial.coeff_add_apply, coeff_linearCombination ρ hadd, coeff_linearCombination ρ hadd, coeff_linearCombination ρ hadd, MvPolynomial.coeff_add_apply, hadd]
 
 include hadd in
 lemma linearCombination_zero : leadingCoeff ρ (0 : MvPolynomial σ κ) = 0 := by
-  ext I; rw [coeff_linearCombination ρ hadd, coeff_zero, coeff_zero, rho_zero ρ hadd]
+  ext I; rw [coeff_linearCombination ρ hadd, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply, rho_zero ρ hadd]
 
 include hadd in
 lemma linearCombination_sum {ι' : Type*} (s : Finset ι') (F : ι' → MvPolynomial σ κ) :
@@ -193,7 +194,7 @@ theorem isIntegral_of_map {M : ℕ} (x : Fin M → MvPolynomial σ κ₀) (y : M
     ∑ i ∈ Finset.range (d + 1), Polynomial.monomial i ⟨_, hmem i⟩
   have hcoeff : ∀ n, p'.coeff n = if n < d + 1 then ⟨_, hmem n⟩ else 0 := by
     intro n
-    simp only [p', Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+    simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hn
     · rw [Finset.sum_eq_single n (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hn) h),
         if_pos rfl]
@@ -203,7 +204,7 @@ theorem isIntegral_of_map {M : ℕ} (x : Fin M → MvPolynomial σ κ₀) (y : M
     · refine Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun n hn => ?_
       rw [hcoeff, if_neg (by omega)]
     · rw [hcoeff, if_pos (by omega)]; exact Subtype.ext hd
-  · rw [Polynomial.eval₂_finset_sum, ← hR']
+  · rw [Polynomial.eval₂_finsetSum, ← hR']
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Polynomial.eval₂_monomial]; rfl
 

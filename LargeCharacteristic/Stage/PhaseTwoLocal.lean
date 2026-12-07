@@ -132,8 +132,8 @@ theorem exists_quotientEquiv_of_plusT_mem {st : AffineStage R r} (D : st.StageFi
     (M j : ℕ) (hM : 1 ≤ M) (qp : Ideal D.plus) [qp.IsPrime] (hqp : IsHomogeneousIdealOf qp)
     (hT : D.plusT ∈ qp) :
     ∃ φ : (Localization.AtPrime (qp.comap (D.toPlus M j hM)) ⧸
-        Ideal.span {algebraMap (D.next M j hM).algebra (Localization.AtPrime (qp.comap (D.toPlus M j hM)))
-          ((D.next M j hM).tauElem (Fin.last r))}) ≃+*
+        Ideal.span {(algebraMap (D.next M j hM).algebra (Localization.AtPrime (qp.comap (D.toPlus M j hM)))
+          ((D.next M j hM).tauElem (Fin.last r)))}) ≃+*
       (Localization.AtPrime qp ⧸ Ideal.span {algebraMap D.plus (Localization.AtPrime qp) D.plusT}),
       ∀ x : (D.next M j hM).algebra,
         φ (Ideal.Quotient.mk _ (algebraMap (D.next M j hM).algebra

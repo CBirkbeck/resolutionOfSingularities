@@ -26,7 +26,7 @@ noncomputable def toExtensionField {π : IdealSheaf k K} {U : PointSpace k K} (c
 
 noncomputable def boundaryMonomial {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) : c.A := ∏ i, c.xA i ^ c.C.α i
 
-def laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') : Subalgebra k K' :=
+noncomputable def laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') : Subalgebra k K' :=
   Algebra.adjoin k (Set.range (toExtensionField (K' := K') c) ∪ {(toExtensionField (K' := K') c (boundaryMonomial c))⁻¹} ∪ Set.range v ∪
     Set.range (fun i => (v i)⁻¹))
 

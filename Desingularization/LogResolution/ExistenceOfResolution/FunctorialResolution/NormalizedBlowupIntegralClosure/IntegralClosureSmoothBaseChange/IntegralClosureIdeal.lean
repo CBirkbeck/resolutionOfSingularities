@@ -20,6 +20,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   simp [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv, Algebra.TensorProduct.comm_tmul, polyEquivTensor_symm_apply_tmul_eq_smul,
     smul_eq_C_mul, Subalgebra.smul_def]
 
+set_option maxHeartbeats 1000000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv_coeff_one_mem (I : Ideal A)
     (w : ((reesAlgebra I) ⊗[A] B) ⊗[reesAlgebra I] integralClosure (reesAlgebra I) A[X]) :
     (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv I ((TensorProduct.toIntegralClosure (reesAlgebra I) ((reesAlgebra I) ⊗[A] B) A[X] w :
@@ -28,7 +29,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   induction w using TensorProduct.induction_on with
   | zero => simp
   | add x y hx hy =>
-    rw [map_add, Subalgebra.coe_add, map_add, coeff_add]
+    let f := TensorProduct.toIntegralClosure (reesAlgebra I) ((reesAlgebra I) ⊗[A] B) A[X]
+    have hadd : f (x + y) = f x + f y := f.toRingHom.map_add x y
+    rw [hadd, Subalgebra.coe_add, (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv I).map_add, Polynomial.coeff_add]
     exact Ideal.add_mem _ hx hy
   | tmul x c =>
     have hc : IsIntegral (reesAlgebra I) (c : A[X]) := c.2
@@ -37,7 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     induction x using TensorProduct.induction_on with
     | zero => simp
     | add x y hx hy =>
-      rw [add_tmul, map_add, coeff_add]
+      rw [add_tmul, (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv I).map_add, Polynomial.coeff_add]
       exact Ideal.add_mem _ hx hy
     | tmul r b =>
       rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupIntegralClosure.IntegralClosureSmoothBaseChange.reesTensorEquiv_tmul, coeff_C_mul, coeff_map]

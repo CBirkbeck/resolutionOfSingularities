@@ -11,8 +11,8 @@ section
 
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsGluing.CompletionCharts.isSimpleNormalCrossing_localizationAway_of_atPrime {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] (u : R) [IsLocalization.Away u A]
     (P : Ideal A) [P.IsPrime] (Q1 : Ideal R) [Q1.IsPrime] (h1 : P.comap (algebraMap R A) = Q1) (x : R)
-    (h : _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q1) (Ideal.span {algebraMap R (Localization.AtPrime Q1) x}) Fin.elim0) :
-    _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime P) (Ideal.span {algebraMap A (Localization.AtPrime P) (algebraMap R A x)})
+    (h : _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q1) (Ideal.span {(algebraMap R (Localization.AtPrime Q1) x)}) Fin.elim0) :
+    _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime P) (Ideal.span {(algebraMap A (Localization.AtPrime P) (algebraMap R A x))})
       Fin.elim0 := by
   subst h1
   have e1 := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (Submonoid.powers u)
@@ -27,8 +27,8 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
     [P.IsPrime] (Q1 : Ideal R1) (Q2 : Ideal R2) [Q1.IsPrime] [Q2.IsPrime]
     (h1 : P.comap (algebraMap R1 A) = Q1) (h2 : P.comap (algebraMap R2 A) = Q2) (x1 : R1) (x2 : R2)
     (hx : algebraMap R1 A x1 = algebraMap R2 A x2)
-    (h : _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q1) (Ideal.span {algebraMap R1 (Localization.AtPrime Q1) x1}) Fin.elim0) :
-    _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q2) (Ideal.span {algebraMap R2 (Localization.AtPrime Q2) x2}) Fin.elim0 := by
+    (h : _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q1) (Ideal.span {(algebraMap R1 (Localization.AtPrime Q1) x1)}) Fin.elim0) :
+    _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q2) (Ideal.span {(algebraMap R2 (Localization.AtPrime Q2) x2)}) Fin.elim0 := by
   subst h1 h2
   have e1 := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (Submonoid.powers u)
     (Localization.AtPrime P) P
@@ -50,10 +50,10 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
     [Q.IsPrime] (hQ : (⟨_, _root_.Desingularization.FunctorialResolution.FormalTubes.generator_mem_blowupChart J hg⟩ : _root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J j) ∉ Q) (t : S) :
     ∃ (Q2 : Ideal (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g)) (_ : Q2.IsPrime),
       (∀ s : S, algebraMap S _ s ∈ Q → algebraMap S _ s ∈ Q2) ∧
-      (_root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q2) (Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g) (Localization.AtPrime Q2)
-          (algebraMap S _ t)}) Fin.elim0 →
-        _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q) (Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J j) (Localization.AtPrime Q)
-          (algebraMap S _ t)}) Fin.elim0) := by
+      (_root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q2) (Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g) (Localization.AtPrime Q2)
+          (algebraMap S _ t))}) Fin.elim0 →
+        _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q) (Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J j) (Localization.AtPrime Q)
+          (algebraMap S _ t))}) Fin.elim0) := by
   let W := Localization.Away (algebraMap S (Localization.Away j) g)
   have hgu : IsUnit (algebraMap S W g) := by
     rw [IsScalarTower.algebraMap_apply S (Localization.Away j) W]
@@ -88,8 +88,8 @@ theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsG
 
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.NormalCrossingsGluing.CompletionCharts.hasNormalCrossingsOnBlowup_of_span (J : Ideal S) (t : S) (G : Set S) (hG : Ideal.span G = J)
     (h : ∀ g ∈ G, ∀ Q : PrimeSpectrum (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g), algebraMap S _ t ∈ Q.asIdeal →
-      _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q.asIdeal) (Ideal.span {algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g)
-        (Localization.AtPrime Q.asIdeal) (algebraMap S _ t)}) Fin.elim0) : _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.HasNormalCrossingsOnBlowup J t := by
+      _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime Q.asIdeal) (Ideal.span {(algebraMap (_root_.Desingularization.FunctorialResolution.FormalTubes.blowupChart J g)
+        (Localization.AtPrime Q.asIdeal) (algebraMap S _ t))}) Fin.elim0) : _root_.Desingularization.FunctorialResolution.SncCharts.Ingredients.HasNormalCrossingsOnBlowup J t := by
   intro j hj Q htQ
   have hGJ : ∀ x ∈ Ideal.span G, x ∈ J := fun x hx => hG ▸ hx
   obtain ⟨g, hgG, hgQ⟩ : ∃ g, ∃ hgG : g ∈ G,

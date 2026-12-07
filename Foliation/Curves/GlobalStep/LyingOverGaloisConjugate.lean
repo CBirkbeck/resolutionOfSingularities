@@ -40,7 +40,10 @@ theorem exists_isPrime_lying_over_of_coe_eq_Ocl (q : Ideal B) [hq : q.IsPrime] :
     have : algebraMap K L (a : K) = algebraMap K L (b : K) := congrArg Subtype.val e
     exact Subtype.ext ((algebraMap K L).injective this)
   obtain ⟨Q, -, hQ, hQc⟩ := Ideal.exists_ideal_over_prime_of_isIntegral q (⊥ : Ideal Bt)
-    (by rw [Ideal.comap_bot_of_injective _ hinj]; exact bot_le)
+    (by
+      change Ideal.comap (algebraMap B Bt) ⊥ ≤ q
+      rw [Ideal.comap_bot_of_injective _ hinj]
+      exact bot_le)
   refine ⟨Q, hQ, fun c => ?_⟩
   rw [← hQc]; rfl
 

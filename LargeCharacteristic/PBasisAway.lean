@@ -13,8 +13,8 @@ theorem PBasis.mapDomain_equiv_symm_cancel (e : ι ≃ ι') (a : (ι' →₀ ℕ
     (a.mapDomain (Finsupp.mapDomain e.symm)).mapDomain (Finsupp.mapDomain e) = a := by
   have h : (Finsupp.mapDomain e ∘ Finsupp.mapDomain e.symm : (ι' →₀ ℕ) → (ι' →₀ ℕ)) = id := by
     funext μ
-    simp only [comp_apply, ← Finsupp.mapDomain_comp, Equiv.self_comp_symm, Finsupp.mapDomain_id,
-      id_eq]
+    simp only [comp_apply, ← Finsupp.mapDomain_comp, Equiv.apply_symm_apply, id_eq]
+    exact Finsupp.mapDomain_id
   rw [← Finsupp.mapDomain_comp, h, Finsupp.mapDomain_id]
 
 theorem IsPIndependent.comp_equiv_iff (e : ι ≃ ι') {b : ι' → R} :
@@ -35,7 +35,7 @@ theorem IsPGenerating.comp_equiv (e : ι ≃ ι') {b : ι' → R} (h : IsPGenera
     have := ha ν hν (e i)
     have h2 : Finsupp.mapDomain e.symm ν i = ν (e i) := by
       conv_lhs => rw [show i = e.symm (e i) by simp]
-      exact Finsupp.mapDomain_apply e.symm.injective ν (e i)
+      exact Finsupp.mapDomain_apply_of_injective e.symm.injective ν (e i)
     rwa [h2]
   · rw [← PBasis.combination_mapDomain e.injective, PBasis.mapDomain_equiv_symm_cancel]
 
@@ -54,7 +54,7 @@ theorem PBasis.isPIndependent_of_subset (hp : 0 < p) (f : ι → R) {S T : Set �
       intro i
       by_cases hi : i ∈ Set.range (Set.inclusion hST)
       · obtain ⟨j, rfl⟩ := hi
-        rw [Finsupp.mapDomain_apply hinj]
+        rw [Finsupp.mapDomain_apply_of_injective hinj]
         exact hr ν hν j
       · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
         exact hp)
@@ -71,7 +71,7 @@ theorem PBasis.isPIndependent_comp_injective (hp : 0 < p) {b : ι' → R}
       intro i
       by_cases hi : i ∈ Set.range f
       · obtain ⟨j, rfl⟩ := hi
-        rw [Finsupp.mapDomain_apply hinj]
+        rw [Finsupp.mapDomain_apply_of_injective hinj]
         exact hr ν hν j
       · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
         exact hp)

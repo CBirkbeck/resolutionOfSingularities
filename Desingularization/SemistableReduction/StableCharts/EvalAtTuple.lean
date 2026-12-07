@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.GaussTupleEvaluation
 open IntermediateField MvPolynomial
 open scoped NNReal
@@ -39,7 +40,7 @@ theorem evalAtTuple_injective (R : Subalgebra k Ω) (hRL : ∀ f ∈ R, f ∈ L)
   ext d
   have h := nnnorm_coeff_le_nnnorm_eval₂_of_isGaussTuple R hRL hG Q d
   rw [← evalAtTuple_apply, hQ, nnnorm_zero, nonpos_iff_eq_zero, nnnorm_eq_zero] at h
-  rw [MvPolynomial.coeff_zero]; exact_mod_cast h
+  rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h
 
 theorem sup_adjoin_le_range_evalAtTuple (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) :
     R ⊔ Algebra.adjoin k (Set.range a) ≤ (evalAtTuple R a).range := by

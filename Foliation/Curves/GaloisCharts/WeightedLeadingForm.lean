@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.GaloisCharts.WeightedMonomialIdeal
 
 namespace Foliation.Curves.GaloisCharts
@@ -101,15 +102,15 @@ theorem mul_not_mem_weightedIdeal_of_exact_order (hspan : Ideal.span (Set.range 
   have hc := hWQ (a + b) (φ * ψ) (hφ.mul hψ) hev
   have hmap : (φ * ψ).map (residue O) = 0 := by
     ext u
-    rw [coeff_map, coeff_zero, residue_eq_zero_iff]
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff]
     exact hc u
   rw [map_mul] at hmap
   rcases mul_eq_zero.1 hmap with h | h
   · apply hs
     have := congrArg (coeff s) h
-    rwa [coeff_map, coeff_zero, residue_eq_zero_iff] at this
+    rwa [coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff] at this
   · apply ht
     have := congrArg (coeff t) h
-    rwa [coeff_map, coeff_zero, residue_eq_zero_iff] at this
+    rwa [coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff] at this
 
 end Foliation.Curves.GaloisCharts

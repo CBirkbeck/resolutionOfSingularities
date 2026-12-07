@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.EquivariantFamilies.ActionExtension
 open IntermediateField MvPolynomial
 open scoped NNReal
@@ -39,7 +40,7 @@ theorem extendAct_evalTupleInto_eq_mul_henselianFunction [CompleteSpace Ω] (hG 
     rfl
   have hpsum : evalTupleInto (le_sup_left : K ≤ adjoinTuple K a) (apply_mem_adjoinTuple K a) p = ∑ d ∈ p.support, m d := by
     conv_lhs => rw [p.as_sum]
-    rw [map_sum]
+    rw [RingHom.map_finsetSum]
   have hu1 : ∀ d, ‖((m d / evalTupleInto (le_sup_left : K ≤ adjoinTuple K a) (apply_mem_adjoinTuple K a) p : adjoinTuple K a) : Ω)‖ ≤ 1 :=
     fun d => by
       rw [IntermediateField.coe_div, norm_div, div_le_one (norm_pos_iff.2 hip), hm, norm_mul,
@@ -67,7 +68,7 @@ theorem extendAct_evalTupleInto_eq_mul_henselianFunction [CompleteSpace Ω] (hG 
         ∑ d ∈ p.support, ((m d : adjoinTuple K a) : Ω) /
           ((evalTupleInto (le_sup_left : K ≤ adjoinTuple K a) (apply_mem_adjoinTuple K a) p : adjoinTuple K a) : Ω) *
             (((c d : K) : Ω) - 1) := by
-      rw [map_sum]
+      rw [RingHom.map_finsetSum]
       conv_lhs => rw [← hs]
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun d _ => ?_
@@ -84,7 +85,7 @@ theorem extendAct_evalTupleInto_eq_mul_henselianFunction [CompleteSpace Ω] (hG 
       (fun d => C (uV d) * MvPolynomial.map (integerInclusion (le_sup_left : K ≤ adjoinTuple K a)) (C (c d)))
       (fun d _ => Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_mul (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply _) (isHenselianFunctionWithResidue_comp_map_integerInclusion (le_sup_left : K ≤ adjoinTuple K a) (hg d)))
     convert this using 1
-    simp only [map_sum, map_mul, map_C]
+    simp only [RingHom.map_finsetSum, map_mul, map_C]
   · intro P s h
     obtain ⟨h1, h2, -⟩ := extendAct_spec hG ℓ hℓ P s h
     have hPK : IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) (P.comp (inclusion (le_sup_left : K ≤ adjoinTuple K a))) :=

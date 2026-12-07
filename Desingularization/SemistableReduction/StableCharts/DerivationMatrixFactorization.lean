@@ -35,6 +35,7 @@ theorem derivationMatrix_eq_mul (hD : DualDerivationsExistUnique k Ω (normValua
     intro h
     have h' : chartNu C'' (indexEquiv C₁ C'' i') = 0 := (map_eq_zero_iff P P.toRingHom.injective).1 h
     exact logNormalizer_ne_zero C'' _ (congrArg Subtype.val h')
+  simp only [Matrix.of_apply]
   rw [map_mul, map_div₀]
   field_simp
 

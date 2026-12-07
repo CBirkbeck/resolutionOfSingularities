@@ -40,7 +40,7 @@ theorem comap_normalize_adjoin_eq (i : K →ₐ[k] K') (μ : K') (hμ : μ ≠ 0
         exact (Polynomial.natDegree_monomial_le _).trans
           (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj))
       · rw [Polynomial.finsetSum_coeff]
-        simp only [Polynomial.coeff_monomial]
+        simp only [Polynomial.coeff_monomial_apply]
         rw [Finset.sum_ite_eq' (Finset.range (n + 1)) n, if_pos (Finset.self_mem_range_succ n)]
         exact Subtype.ext hn
     · rw [Polynomial.eval₂_finsetSum]

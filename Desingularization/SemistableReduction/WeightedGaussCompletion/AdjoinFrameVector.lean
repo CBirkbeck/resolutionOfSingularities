@@ -19,7 +19,7 @@ theorem frameMatrix_sum_mul_generators_eq (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z
   set C := Z.F.M * M'⁻¹
   have hM : ∀ l, Z.F.M a l = ∑ b, C a b * M' b l := fun l => by
     rw [← Matrix.mul_apply, ← hC]
-  simp only [hM, AddSubmonoidClass.coe_finset_sum, Subfield.coe_mul, Finset.sum_mul, Finset.mul_sum]
+  simp only [hM, AddSubmonoidClass.coe_finsetSum, Subfield.coe_mul, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun l _ => ?_
   ring

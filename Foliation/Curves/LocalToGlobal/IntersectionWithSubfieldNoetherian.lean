@@ -9,6 +9,8 @@ open IsLocalRing
 
 variable {k E : Type u} [Field k] [Field E] [Algebra k E]
 
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 150000 in
 theorem isNoetherianRing_inf_subfield [CharZero k] (St : Subalgebra k E) (K : IntermediateField k E) (Kp : IntermediateField K E)
     [FiniteDimensional K Kp] [IsNoetherianRing ↥(St ⊓ K.toSubalgebra)] [IsIntegrallyClosed ↥(St ⊓ K.toSubalgebra)]
     (hR1frac : ∀ x ∈ K, ∃ a ∈ (St ⊓ K.toSubalgebra : Subalgebra k E), ∃ b ∈ (St ⊓ K.toSubalgebra : Subalgebra k E),
@@ -25,8 +27,10 @@ theorem isNoetherianRing_inf_subfield [CharZero k] (St : Subalgebra k E) (K : In
   haveI : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
   haveI hfin := Algebra.integralClosureFiniteCharZero R1 K E Kp
   set C' := Algebra.integralClosureIn R1 Kp
-  haveI : IsNoetherian R1 C' := isNoetherian_of_isNoetherianRing_of_finite R1 C'
-  haveI : IsNoetherianRing C' := isNoetherian_of_tower R1 inferInstance
+  letI : CommRing C' := C'.toCommRing
+  letI : Algebra R1 C' := C'.algebra
+  have hNoeth : IsNoetherian R1 C' := isNoetherian_of_isNoetherianRing_of_finite R1 C'
+  haveI : IsNoetherianRing C' := isNoetherian_of_tower (S := C') (M := C') R1 hNoeth
   set Sp := St ⊓ (Kp.restrictScalars k).toSubalgebra
   have hmemC : ∀ x, x ∈ C' ↔ IsIntegral R1 x ∧ x ∈ Kp := fun x => Algebra.mem_integralClosureIn
   have hCSp : ∀ x : C', (x : E) ∈ Sp := fun x =>

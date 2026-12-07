@@ -311,7 +311,7 @@ lemma norm_det_le_one {n : ℕ} (M : Matrix (Fin n) (Fin n) F) (h : ∀ i j, ‖
   rw [Matrix.det_apply]
   refine norm_sum_le_of_le _ _ zero_le_one fun σ _ => ?_
   have hp : ‖∏ i, M (σ i) i‖ ≤ 1 := by
-    rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => h _ _
+    rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> simpa [hs] using hp
 
 lemma one_le_norm_of_norm_sub_one_lt_one {x : F} (h : ‖x - 1‖ < 1) : 1 ≤ ‖x‖ := by

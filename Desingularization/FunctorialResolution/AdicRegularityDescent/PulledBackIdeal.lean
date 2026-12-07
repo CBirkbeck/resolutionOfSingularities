@@ -97,9 +97,9 @@ theorem map_pulledBackIdeal (hθT : θ TB = algebraMap (MvPolynomial (Fin c) A�
       (MvPolynomial.C TB)) ^ k₀ ∈ JB.map (awayMvPolynomialMap θ s) := by
     rw [← map_pow]
     exact Ideal.mem_map_of_mem _ hJB
-  have hspan : Ideal.span {awayMvPolynomialMap (toAdicCompletion k A₁ c TA) s
+  have hspan : Ideal.span {(awayMvPolynomialMap (toAdicCompletion k A₁ c TA) s
       (algebraMap (MvPolynomial σZ (MvPolynomial (Fin c) A₁)) (AwayMvPolynomial k (MvPolynomial (Fin c) A₁) σZ s)
-        (MvPolynomial.C (MvPolynomial.C TA))) ^ k₀} ≤ JB.map (awayMvPolynomialMap θ s) := by
+        (MvPolynomial.C (MvPolynomial.C TA))) ^ k₀)} ≤ JB.map (awayMvPolynomialMap θ s) := by
     rw [Ideal.span_le, Set.singleton_subset_iff, hpar]
     exact hu
   have haJ : a ∈ pulledBackIdeal θ s JB := by
@@ -240,7 +240,7 @@ theorem pulledBackIdeal_norm_eq (hθT : θ TB = algebraMap (MvPolynomial (Fin c)
       rw [MvPolynomial.map_C, MvPolynomial.map_C, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C,
         ← MvPolynomial.algebraMap_apply, ← IsScalarTower.algebraMap_apply, AlgHom.commutes]
       exact ηC.commutes r
-    | add p q hp hq => simp only [map_add, hp, hq]
+    | add p q hp hq => simp only [RingHom.map_add, map_add y.toAlgHom, hp, hq]
     | mul_X p z hp =>
       simp only [map_mul, hp, MvPolynomial.map_X, MvPolynomial.eval₂Hom_X']
       rfl

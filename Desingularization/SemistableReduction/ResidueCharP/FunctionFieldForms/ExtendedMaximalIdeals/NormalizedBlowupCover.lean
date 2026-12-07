@@ -63,7 +63,7 @@ theorem isCoveredByFormCharts_normalizedBlowup (hX : Desingularization.Semistabl
     IsCoveredByFormCharts L (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.normalizedBlowup X J) := by
   obtain ⟨𝒟, hfin, h𝒟⟩ := exists_finite_blowupChartData_cover h𝔍 hD
   refine ⟨⋃ d ∈ 𝒟, (fun t => d.baseChangeBlowupChart t) '' {t | t ∈ d.T ∧ t ≠ 0},
-    hfin.biUnion fun d _ => (d.fin.subset fun t ht => ht.1).image _, ?_, ?_⟩
+    hfin.biUnion fun d _ => (d.fin.subset (by intro t ht; exact ht.1)).image _, ?_, ?_⟩
   · intro A hA
     obtain ⟨d, -, t, ⟨ht, ht0⟩, rfl⟩ := Set.mem_iUnion₂.1 hA
     exact ⟨d.isAffineChart_baseChangeBlowupChart hD hr ht ht0, d.isChartDefinedOverForm_baseChangeBlowupChart t⟩

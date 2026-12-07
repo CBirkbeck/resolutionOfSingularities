@@ -24,7 +24,7 @@ noncomputable def BlowupChartRing {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ
     (π : C) (x : Fin r → Ω) (W : Fin s → Ω) (θ : Ω) : Subalgebra (valuationRing C w) Ω :=
   Algebra.adjoin (valuationRing C w) ({chartCoordinate π x} ∪ Set.range x ∪ Set.range W ∪ {θ})
 
-def LocalizedCoordinateRing {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (C : Subfield Ω) {r s : ℕ}
+noncomputable def LocalizedCoordinateRing {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (C : Subfield Ω) {r s : ℕ}
     (π : C) (x : Fin r → Ω) (W : Fin s → Ω) (θ : Ω) : Set Ω :=
   valuationCenter w (BlowupChartRing w C π x W θ)
 

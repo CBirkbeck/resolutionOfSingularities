@@ -49,8 +49,8 @@ theorem derivation_mem_maximalIdeal_of_X (D : Derivation K (MvPowerSeries τ K) 
   intro f
   have hg := mvPowerSeries_sub_C_constantCoeff_mem_maximalIdeal f
   have hl := sub_linearTerm_mem_sq _ hg
-  have e : f = ((f - C (constantCoeff f)) - ∑ j, C (constantCoeff (pderiv K j (f - C (constantCoeff f)))) * X j) +
-      ∑ j, C (constantCoeff (pderiv K j (f - C (constantCoeff f)))) * X j + C (constantCoeff f) := by ring
+  have e : f = ((f - C (constantCoeff f)) - ∑ j, C (constantCoeff (MvPowerSeries.pderiv (R := K) j (f - C (constantCoeff f)))) * X j) +
+      ∑ j, C (constantCoeff (MvPowerSeries.pderiv (R := K) j (f - C (constantCoeff f)))) * X j + C (constantCoeff f) := by ring
   rw [e, map_add, map_add, hC, add_zero, map_sum]
   refine add_mem (hsq _ hl) (Ideal.sum_mem _ fun j _ => ?_)
   rw [Derivation.leibniz, hC, smul_zero, add_zero, smul_eq_mul]
@@ -145,7 +145,7 @@ theorem restrictDerivation_zero : restrictDerivation Ψ (0 : Derivation K (MvPow
   rw [restrictDerivation_apply, Derivation.zero_apply, map_zero, map_zero, Derivation.zero_apply]
 
 theorem restrictDerivation_eq_zero_of_pderiv_w {D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)} {t : Fin a}
-    (hD : ∀ f, Ψ (D f) = pderiv K (Sum.inr t) (Ψ f)) : restrictDerivation Ψ D = 0 := by
+    (hD : ∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) : restrictDerivation Ψ D = 0 := by
   ext g
   rw [restrictDerivation_apply, hD, equiv_apply_straighteningInclusion, pderiv_inr_extendVariables, map_zero, Derivation.zero_apply]
 
@@ -168,7 +168,7 @@ theorem killCompl_mem_maximalIdeal_iff (r : MvPowerSeries σ K) :
     coeff_zero_eq_constantCoeff_apply, ← mvPowerSeries_mem_maximalIdeal_iff, algEquiv_mem_maximalIdeal_iff]
 
 theorem pderiv_w_apply_adjoinedVariable {D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)} {t : Fin a}
-    (hD : ∀ f, Ψ (D f) = pderiv K (Sum.inr t) (Ψ f)) (s : Fin a) : D (adjoinedVariable Ψ s) = if s = t then 1 else 0 := by
+    (hD : ∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) (s : Fin a) : D (adjoinedVariable Ψ s) = if s = t then 1 else 0 := by
   apply Ψ.injective
   rw [hD, adjoinedVariable, AlgEquiv.apply_symm_apply]
   by_cases hs : s = t
@@ -176,7 +176,7 @@ theorem pderiv_w_apply_adjoinedVariable {D : Derivation K (MvPowerSeries σ K) (
   · rw [pderiv_X_of_ne (by simpa using hs), if_neg hs, map_zero]
 
 theorem pderiv_w_apply_straighteningInclusion {D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)} {t : Fin a}
-    (hD : ∀ f, Ψ (D f) = pderiv K (Sum.inr t) (Ψ f)) (g : MvPowerSeries (B ⊕ Fin c) K) : D (straighteningInclusion Ψ g) = 0 := by
+    (hD : ∀ f, Ψ (D f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) (g : MvPowerSeries (B ⊕ Fin c) K) : D (straighteningInclusion Ψ g) = 0 := by
   apply Ψ.injective
   rw [hD, equiv_apply_straighteningInclusion, pderiv_inr_extendVariables, map_zero]
 
@@ -226,7 +226,7 @@ def restrictDerivationAddHom : Derivation K (MvPowerSeries σ K) (MvPowerSeries 
 theorem restrictDerivationAddHom_apply (Y : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)) : restrictDerivationAddHom Ψ Y = restrictDerivation Ψ Y := rfl
 
 theorem restrictDerivation_rep_pderiv_w_extension {Ds : Fin a → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)}
-    (hDs : ∀ t f, Ψ (Ds t f) = pderiv K (Sum.inr t) (Ψ f)) {q' : ℕ}
+    (hDs : ∀ t f, Ψ (Ds t f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) {q' : ℕ}
     {b' : Fin q' → Derivation K (MvPowerSeries (B ⊕ Fin c) K) (MvPowerSeries (B ⊕ Fin c) K)}
     {Y : Fin q' → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)} (hY : ∀ k, IsCoeffwiseExtension Ψ (b' k) (Y k))
     (g : Fin a → MvPowerSeries σ K) (h : Fin q' → MvPowerSeries σ K) :
@@ -307,7 +307,7 @@ theorem isotropy_conormal_of_powerSeries_splitting : PowerSeriesExtensionPreserv
     · intro g hg
       set G := Ψ g with hG
       have hGm : G ∈ maximalIdeal (MvPowerSeries ((B ⊕ Fin c) ⊕ Fin a) K) := (algEquiv_mem_maximalIdeal_iff Ψ g).2 hg.1
-      have hL : ∀ t, constantCoeff (pderiv K (Sum.inr t) G) = 0 := by
+      have hL : ∀ t, constantCoeff (MvPowerSeries.pderiv (R := K) (Sum.inr t) G) = 0 := by
         intro t
         rw [hG, ← hDs, ← mvPowerSeries_mem_maximalIdeal_iff, algEquiv_mem_maximalIdeal_iff]
         exact hg.2 _ (hDsT t)
@@ -317,12 +317,12 @@ theorem isotropy_conormal_of_powerSeries_splitting : PowerSeriesExtensionPreserv
       have h2 := algHom_mem_maximalIdeal_sq (Ψ.symm : MvPowerSeries ((B ⊕ Fin c) ⊕ Fin a) K →ₐ[K] MvPowerSeries σ K)
         (fun f hf => by
           rw [AlgEquiv.coe_toAlgHom, ← algEquiv_mem_maximalIdeal_iff Ψ, AlgEquiv.apply_symm_apply]; exact hf) hsq
-      refine ⟨fun i => C (constantCoeff (pderiv K (Sum.inl (e i)) G)), ?_⟩
+      refine ⟨fun i => C (constantCoeff (MvPowerSeries.pderiv (R := K) (Sum.inl (e i)) G)), ?_⟩
       rw [AlgEquiv.coe_toAlgHom, map_sub, map_sum, hG, AlgEquiv.symm_apply_apply] at h2
-      rw [← Equiv.sum_comp e (fun j => Ψ.symm (C (constantCoeff (pderiv K (Sum.inl j) (Ψ g))) *
+      rw [← Equiv.sum_comp e (fun j => Ψ.symm (C (constantCoeff (MvPowerSeries.pderiv (R := K) (Sum.inl j) (Ψ g))) *
         X (Sum.inl j)))] at h2
       convert h2 using 3 with i
-      show C (constantCoeff (pderiv K (Sum.inl (e i)) G)) * straighteningInclusion Ψ (X (e i)) = _
+      show C (constantCoeff (MvPowerSeries.pderiv (R := K) (Sum.inl (e i)) G)) * straighteningInclusion Ψ (X (e i)) = _
       rw [straighteningInclusion_X, map_mul, mvPowerSeries_C_eq_algebraMap, mvPowerSeries_C_eq_algebraMap, AlgEquiv.commutes, hG]
     · intro β hβ i
       have h1 := algHom_mem_maximalIdeal_sq (Ψ : MvPowerSeries σ K →ₐ[K] MvPowerSeries ((B ⊕ Fin c) ⊕ Fin a) K)

@@ -105,7 +105,7 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
     rw [hJdef, hI, Ideal.map_map, ← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map]
     change m.map ((fBC.comp fAB).comp (algebraMap _ A)) = _
     rw [e1, ← Ideal.map_map, hm', e2]
-  have hImax : I ≤ maximalIdeal B := ((local_hom_TFAE (algebraMap A B)).out 0 2).mp (inferInstance : IsLocalHom (algebraMap A B))
+  have hImax : I ≤ maximalIdeal B := ((local_hom_TFAE (algebraMap A B)).out 1 3).mp (inferInstance : IsLocalHom (algebraMap A B))
   have hJmax : J ≤ maximalIdeal Cz := by rw [hJ, H.rsop]; exact le_sup_left
   haveI : Nontrivial (B ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal B).ne_top hImax)
   haveI : Nontrivial (Cz ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal Cz).ne_top hJmax)
@@ -133,7 +133,7 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
     change _ = fBC (algebraMap _ B _)
     rw [hBC, hφ, toricPolynomialLift, eval₂Hom_X', Fin.append_left]
   haveI : IsLocalHom (algebraMap (B ⧸ I) (Cz ⧸ J)) :=
-    ((local_hom_TFAE (algebraMap (B ⧸ I) (Cz ⧸ J))).out 0 2).mpr hmaxCbar.ge
+    ((local_hom_TFAE (algebraMap (B ⧸ I) (Cz ⧸ J))).out 1 3).mpr hmaxCbar.ge
   have hdimC : ringKrullDim (Cz ⧸ J) = ((c' : ℕ∞) : WithBot ℕ∞) :=
     (ringKrullDim_eq_of_ringEquiv (Ideal.quotEquivOfEq hJ)).trans H.dim
   haveI : IsRegularLocalRing (Cz ⧸ J) := by

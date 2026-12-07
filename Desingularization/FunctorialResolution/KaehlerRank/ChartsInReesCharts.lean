@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GoodSetups.Definitions
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ExceptionalGenerator
@@ -137,11 +138,11 @@ theorem _root_.Desingularization.FunctorialResolution.GoodSetups.normalized_blow
         rw [hρ _ _ hs (y₁ + y₂) (by
           rw [Subalgebra.coe_add, hyy y₁, hyy y₂, hshiftL (xx y₁) (kk y₁) (kk y₂),
             hshiftL (xx y₂) (kk y₂) (kk y₁), add_comm (kk y₂), map_add (algebraMap K (Localization.Away (c * c'))), add_mul])]
-        rw [_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.bigradedGenerator_add Q ha hb, map_add (algebraMap Q.bigradedAlgebra (Q.Chart hc hc')), add_mul,
+        rw [_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.bigradedGenerator_add Q ha hb, RingHom.map_add (algebraMap Q.bigradedAlgebra (Q.Chart hc hc')), add_mul,
           hρ _ _ ha y₁ (by rw [hyy y₁, hshiftL (xx y₁) (kk y₁) (kk y₂)]),
           hρ _ _ hb y₂ (by rw [hyy y₂, hshiftL (xx y₂) (kk y₂) (kk y₁), add_comm (kk y₂)])] }
   refine ⟨ρ, ?_, fun k x hx y hy => hρ k x hx y hy, fun z => ⟨?_, ?_⟩⟩
-  · rw [injective_iff_map_eq_zero]
+  · rw [RingHom.injective_iff_map_eq_zero]
     intro y hy0
     change ρf y = 0 at hy0
     have hwu : IsUnit w := IsUnit.of_mul_eq_one (algebraMap Q.bigradedAlgebra (Q.Chart hc hc') (Q.generator hc * Q.generator hc'))

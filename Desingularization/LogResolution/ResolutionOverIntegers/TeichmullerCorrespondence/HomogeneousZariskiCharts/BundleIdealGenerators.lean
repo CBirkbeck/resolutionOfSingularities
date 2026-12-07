@@ -34,7 +34,7 @@ theorem symInclusion_natCast (p : ℕ) :
     symInclusion (Λ := Λ) (r := r) (N₀ := N₀) (m' := m') (p : PresentationRing Λ r N₀) = (p : PresentationRing Λ r (N₀ + m')) :=
   map_natCast _ p
 
-def bundleIdealGenerators (G₀ : Set (PresentationRing Λ r N₀)) (E : Matrix (Fin m') (Fin m') (PresentationRing Λ r N₀)) :
+noncomputable def bundleIdealGenerators (G₀ : Set (PresentationRing Λ r N₀)) (E : Matrix (Fin m') (Fin m') (PresentationRing Λ r N₀)) :
     Set (PresentationRing Λ r (N₀ + m')) :=
   symInclusion (m' := m') '' G₀ ∪ Set.range fun i : Fin m' => symVar i - ∑ j, symInclusion (m' := m') (E j i) * symVar j
 

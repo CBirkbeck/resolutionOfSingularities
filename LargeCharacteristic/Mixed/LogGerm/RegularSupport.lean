@@ -431,7 +431,7 @@ private theorem logRegularSupport_cone_rank_le_one {D : Type u} [CommRing D] {s 
       refine ⟨p1 * p2, p2 * q1 + p1 * q2, mul_ne_zero hp1 hp2, ?_⟩
       have hadd : (⟨y1 + y2, add_mem hy1 hy2⟩ : logVertexAlgebra x Y e N nY (fun _ : Fin s => 0)) =
           ⟨y1, hy1⟩ + ⟨y2, hy2⟩ := rfl
-      rw [hadd, map_add, map_mul, map_add, map_mul, map_mul]
+      rw [hadd, RingHom.map_add, map_mul, RingHom.map_add, map_mul, map_mul]
       linear_combination (logConeMap x Y e N nY (fun _ : Fin s => 0) p2) * h1 +
         (logConeMap x Y e N nY (fun _ : Fin s => 0) p1) * h2
     · rintro y1 y2 hy1 hy2 ⟨p1, q1, hp1, h1⟩ ⟨p2, q2, hp2, h2⟩

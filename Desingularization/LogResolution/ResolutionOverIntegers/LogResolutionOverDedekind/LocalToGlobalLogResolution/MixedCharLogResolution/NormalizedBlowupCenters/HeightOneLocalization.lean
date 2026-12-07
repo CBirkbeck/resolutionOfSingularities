@@ -33,7 +33,7 @@ theorem isDiscreteValuationRing_localizationAt_of_height_le_one [IsNoetherianRin
   have key : IsIntegrallyClosed (localizationAt R P) ∧ ∃! Q : Ideal (localizationAt R P), Q ≠ ⊥ ∧ Q.IsPrime := by
     refine ⟨hIC, maximalIdeal _, ⟨hm0, inferInstance⟩, fun Q hQ => ?_⟩
     exact eq_maximalIdeal (Ring.krullDimLE_one_iff_of_isPrime_bot.1 inferInstance Q hQ.1 hQ.2)
-  exact ((IsDiscreteValuationRing.TFAE (localizationAt R P) hnf).out 0 3).2 key
+  exact ((IsDiscreteValuationRing.TFAE (localizationAt R P) hnf).out 1 4).2 key
 
 theorem exists_dvd_pow_of_not_isUnit {D : Type u} [CommRing D] [IsDomain D] [IsDiscreteValuationRing D] {x y : D} (hx0 : x ≠ 0)
     (hy : ¬ IsUnit y) : ∃ n : ℕ, x ∣ y ^ n := by

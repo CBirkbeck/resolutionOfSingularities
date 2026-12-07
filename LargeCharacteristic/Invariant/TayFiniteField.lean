@@ -284,7 +284,7 @@ theorem tayFiniteField_isPIndependent_comp {R κ κ' : Type*} [CommRing R] {b : 
   · obtain ⟨ν, hν, rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hμ)
     by_cases hi : i ∈ Set.range f
     · obtain ⟨j, rfl⟩ := hi
-      rw [Finsupp.mapDomain_apply hf]
+      rw [Finsupp.mapDomain_apply_of_injective hf]
       exact ha ν hν j
     · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
       exact (Fact.out : p.Prime).pos
@@ -298,7 +298,7 @@ theorem tayFiniteField_isPBasis_comp_equiv {R κ κ' : Type*} [CommRing R] {b : 
   obtain ⟨a, ha, rfl⟩ := hb.isPGenerating x
   refine ⟨a.mapDomain (Finsupp.mapDomain e.symm), fun μ hμ i => ?_, ?_⟩
   · obtain ⟨ν, hν, rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hμ)
-    rw [show i = e.symm (e i) by simp, Finsupp.mapDomain_apply e.symm.injective]
+    rw [show i = e.symm (e i) by simp, Finsupp.mapDomain_apply_of_injective e.symm.injective]
     exact ha ν hν (e i)
   · rw [← PBasis.combination_mapDomain e.injective, Finsupp.mapDomain_comp.symm]
     congr 1
@@ -362,7 +362,7 @@ theorem tayFiniteField_subset_of_isPBasis {P Q : Set Kf} (hQP : Q ⊆ P)
       rw [pow_one]
       by_cases hi : i ∈ Set.range incl
       · obtain ⟨j, rfl⟩ := hi
-        rw [Finsupp.mapDomain_apply hinj]
+        rw [Finsupp.mapDomain_apply_of_injective hinj]
         exact ha ν hν j
       · rw [Finsupp.mapDomain_of_notMem_range _ _ hi]
         exact hp.pos, by

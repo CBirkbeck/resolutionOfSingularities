@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.Sem
 
 theorem principalIdeal_pow (f : K) (n : ℕ) : principalIdeal (vk := vk) (f ^ n) = idealPow (principalIdeal f) n := by
   funext R
-  simp only [principalIdeal, idealPow, Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span, span_coe_eq_restrictScalars, restrictScalars_self]
+  simp only [principalIdeal, idealPow, Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span, Submodule.span_eq]
   rw [span_pow, Set.singleton_pow]
 
 theorem idealAdd_comm (I J : IdealSheaf vk K) : idealAdd I J = idealAdd J I := by

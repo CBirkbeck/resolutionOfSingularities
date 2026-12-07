@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.PowerSeriesIntegerLift
 import Desingularization.HahnEmbedding.HahnSeriesAlgClosed
 open scoped NNReal Topology

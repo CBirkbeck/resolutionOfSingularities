@@ -27,7 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidHomToNat.exists_finset_generators (hM : Monoid.FG M) :
     ∃ t : Finset M, ∀ m : M, ∃ x : t → ℕ, (∏ a : t, (a : M) ^ x a) = m := by
-  obtain ⟨t, ht⟩ := hM.fg_top
+  obtain ⟨t, ht⟩ := Monoid.isMulFG_iff.1 hM
   refine ⟨t, fun m => ?_⟩
   have hm : m ∈ Submonoid.closure (↑t : Set M) := by rw [ht]; trivial
   obtain ⟨f, -, hf⟩ := Submonoid.mem_closure_finset.1 hm
@@ -91,7 +91,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     change Multiplicative.toAdd (u a) - Φ v a = y a
     change Φ u a - Φ v a = y a
     omega
-  obtain ⟨T, hT⟩ := AddSubmonoid.fg_of_subtractive hsub
+  obtain ⟨T, hT⟩ := AddSubmonoid.isAddFG_iff.1 (AddSubmonoid.fg_of_subtractive hsub)
   have hTP : ∀ τ ∈ T, ∃ v, Φ v = τ := by
     intro τ hτ
     have : τ ∈ P := by rw [← hT]; exact AddSubmonoid.subset_closure hτ

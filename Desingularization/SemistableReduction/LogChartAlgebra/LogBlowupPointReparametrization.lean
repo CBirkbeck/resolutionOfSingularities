@@ -34,7 +34,7 @@ theorem logBlowupPointReparametrization (k : Type u) [Field k] [Desingularizatio
   have hradR : Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {laurentMonomial C.e a₀'} := hrad0.trans (hradA R hRA)
   let M : AddSubmonoid (Fin C.r → ℤ) := C.Q ⊔ AddSubmonoid.closure ((fun i => q i - q 0) '' Set.Iic n)
   have hfin : ((fun i => q i - q 0) '' Set.Iic n).Finite := (Set.finite_Iic n).image _
-  have hMfg : M.FG := C.fg.sup ⟨hfin.toFinset, by rw [Set.Finite.coe_toFinset]⟩
+  have hMfg : M.FG := C.fg.sup ((AddSubmonoid.fg_iff _).2 ⟨_, rfl, hfin⟩)
   have hQQ' : C.Q ≤ Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.saturation M := le_sup_left.trans (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation M)
   have hgen : ∀ i ∈ Set.Iic n, q i - q 0 ∈ Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.saturation M := fun i hi =>
     Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation M (AddSubmonoid.mem_sup_right (AddSubmonoid.subset_closure ⟨i, hi, rfl⟩))

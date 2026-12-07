@@ -26,7 +26,7 @@ theorem tangentFormsLogarithmicAlongBoundary : TangentFormsLogarithmicAlongBound
   have hX0 : ((x l : Bq) : E) ≠ 0 := by
     intro h0
     have hxl : x l = 0 := Subtype.ext h0
-    have hbot : (⊥ : Ideal Bq).IsPrime := Ideal.bot_prime
+    have hbot : (⊥ : Ideal Bq).IsPrime := Ideal.isPrime_bot
     obtain ⟨a, ha, hae⟩ := (hT1 ⊥ hbot).2 ⟨l, by rw [hxl]; exact Submodule.zero_mem _⟩
     rw [Ideal.mem_bot.1 ha] at hae
     exact hf0E (by rw [← hae]; rfl)

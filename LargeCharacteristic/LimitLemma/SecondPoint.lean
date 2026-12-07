@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.SecondPointSymmetry
 import LargeCharacteristic.LimitLemma.SecondPointLinear
 import LargeCharacteristic.LimitLemma.SecondPointChoice
@@ -224,7 +225,7 @@ theorem conditionBPrime_of_not_dominates [Fact p.Prime] (hG : ConditionG (n + 2)
   have hF : F ≠ 0 := by
     intro h0
     have := WeightPart.coeff_weightPart hωpos w0 (φ Q0) e0
-    rw [← hFdef, h0, MvPolynomial.coeff_zero, if_pos rfl] at this
+    rw [← hFdef, h0, MvPolynomial.coeff_zero_apply, if_pos rfl] at this
     exact he0 this.symm
 
   set B : Finset (Fin (n + 2)) := Finset.univ.filter (fun s => ¬ P.IsLow sc.Z1 s) with hBdef

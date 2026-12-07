@@ -96,7 +96,7 @@ theorem norm_det_le_one {e : ℕ} (A : Matrix (Fin e) (Fin e) F) (hA : ∀ i j, 
   have hs : ‖((Equiv.Perm.sign σ : ℤ) : F)‖ ≤ 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
   calc ‖((Equiv.Perm.sign σ : ℤ) : F)‖ * ∏ i, ‖A (σ i) i‖ ≤ 1 * 1 :=
-        mul_le_mul hs (Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _)
+        mul_le_mul hs (Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _)
           (Finset.prod_nonneg fun i _ => norm_nonneg _) zero_le_one
     _ = 1 := one_mul 1
 

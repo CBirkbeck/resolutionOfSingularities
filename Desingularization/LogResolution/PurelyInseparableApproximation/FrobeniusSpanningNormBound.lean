@@ -63,7 +63,7 @@ theorem norm_sum_coeff_boxExponent_le (T : SettingWithHull p η n n' j m) (D : �
     rw [coeff_mul_pow_char_pow_of_lt D, coeff_mapDomain_inl_subst_X_inl, T.constantCoeff_taylor, mul_comm]
     intro i
     rcases i with i | i
-    · rw [Finsupp.mapDomain_apply Sum.inl_injective]
+    · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
       exact (I i).2
     · rw [Finsupp.mapDomain_of_notMem_range _ _ (by simp)]
       exact pow_pos hp.out.pos D

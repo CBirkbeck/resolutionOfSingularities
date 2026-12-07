@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.FormalInverseFunction
 
 noncomputable section
@@ -73,7 +74,7 @@ theorem substitution_existsUnique [Finite σ] {S : Type*} [CommRing S] (j : k �
     intro n F hF
     have hord := (le_seriesOrder_iff_mem_pow F n).2 hF
     rw [hmk n F 0 fun x hx => by
-      rw [MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_zero_apply]
       exact coeff_of_lt_order (lt_of_lt_of_le (by exact_mod_cast hx) hord), map_zero, map_zero]
   refine ⟨Φ, ⟨RingHom.ext fun c => ?_, fun s => ?_, fun N => ?_⟩, ?_⟩
   · rw [RingHom.comp_apply, ← MvPolynomial.coe_C, hpoly]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.BoundaryParameters
 open scoped NNReal
 open MvPolynomial Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.Charts
@@ -52,7 +53,7 @@ theorem exists_valuation_eval_eq_one_of_isAlgClosed {Ω : Type*} [Field Ω] [IsA
     have hc : (IsLocalRing.residue O) (q.coeff β₀) = 0 := by
       rw [← MvPolynomial.coeff_map]
       change qb.coeff β₀ = 0
-      rw [h0, MvPolynomial.coeff_zero]
+      rw [h0, MvPolynomial.coeff_zero_apply]
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hunit hc
   obtain ⟨r, hr⟩ : ∃ r : σ → IsLocalRing.ResidueField O, eval r qb ≠ 0 := by
     by_contra hall
@@ -85,7 +86,7 @@ theorem valuation_eval_sub_eval_lt_one {Ω : Type*} [Field Ω] (w : Valuation Ω
   rw [map_mul, coeff_sub]
   refine lt_of_le_of_lt (mul_le_of_le_one_right' ?_) (h d)
   rw [map_prod]
-  exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by
     rw [map_pow]; exact pow_le_one₀ zero_le (hv i))
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}

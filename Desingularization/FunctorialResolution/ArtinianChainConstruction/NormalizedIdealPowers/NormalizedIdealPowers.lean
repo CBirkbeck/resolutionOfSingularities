@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.FittingIdealImages
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.ReesPowerMembership.ReesPowerMembership
@@ -97,7 +98,7 @@ private theorem weightedFittingIdeal_eq_normalizedChartIdeal [IsReduced K] (hft 
     (fun D hD' => by
       rw [reesElement_eq_degreeZeroElement (hD.1 D hD').1]
       exact (reesElement_isIdempotentElem (hD.1 D hD').1 (hD.1 D hD').2).map _)
-    (by rw [← map_sum, degreeZeroElement_sum_eq_one k hD, map_one])
+    (by rw [← RingHom.map_finsetSum, degreeZeroElement_sum_eq_one k hD, RingHom.map_one])
     (fun D hD' => (hF D hD').1) (fun D hD' => (hF D hD').2)
 
 private theorem exists_chartT_pow_mem_weightedFittingIdeal [IsReduced K] (hft : Algebra.FiniteType k A) (Q : _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.BigradedData A K) (hFG : Q.bigradedAlgebra.FG)
@@ -111,7 +112,7 @@ private theorem exists_chartT_pow_mem_weightedFittingIdeal [IsReduced K] (hft : 
     (fun D hD' => by
       rw [reesElement_eq_degreeZeroElement (hD.1 D hD').1]
       exact (reesElement_isIdempotentElem (hD.1 D hD').1 (hD.1 D hD').2).map _)
-    (by rw [← map_sum, degreeZeroElement_sum_eq_one k hD, map_one]) (fun D hD' => (hF D hD').2)
+    (by rw [← RingHom.map_finsetSum, degreeZeroElement_sum_eq_one k hD, RingHom.map_one]) (fun D hD' => (hF D hD').2)
 
 end
 

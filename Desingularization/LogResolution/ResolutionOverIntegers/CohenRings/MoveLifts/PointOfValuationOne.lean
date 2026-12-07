@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.ValuationBoundOfCoefficients
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GaussNormEqSupOpenMoves end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GaussNormEqSupOpenMoves
@@ -23,7 +24,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hne : MvPolynomial.map q G ≠ 0 := by
     intro h
     have := congrArg (MvPolynomial.coeff d) h
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff, hd] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff, hd] at this
     exact lt_irrefl _ this
   obtain ⟨x, hx⟩ : ∃ x : Fin N → O ⧸ valLtOneIdeal V, MvPolynomial.eval x (MvPolynomial.map q G) ≠ 0 := by
     by_contra h; push Not at h

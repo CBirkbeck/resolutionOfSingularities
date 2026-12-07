@@ -62,7 +62,7 @@ theorem exists_finite_normal_charts_cover (h1 : AdjoinHasFormOverSubfield.{u}) (
         rw [mul_assoc]; exact mul_mem c.2 (ha f hf) }
   obtain ⟨gens, hgens⟩ : 𝔡.FG := IsNoetherian.noetherian 𝔡
   refine ⟨(fun a : M.restrictSubalgebra A' => Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.away A' (M.incl a)) '' {a | a ∈ gens ∧ a ≠ 0},
-    (gens.finite_toSet.subset fun a h => h.1).image _, ?_, ?_⟩
+    (gens.finite_toSet.subset (by intro a h; exact h.1)).image _, ?_, ?_⟩
   · rintro _ ⟨a, ⟨hag, ha0⟩, rfl⟩
     have ha𝔡 : a ∈ 𝔡 := by rw [← hgens]; exact Submodule.subset_span hag
     have ha𝔡' : ∀ f ∈ s₁, (a : M.FormField) * f ∈ M.restrictSubalgebra A' := ha𝔡

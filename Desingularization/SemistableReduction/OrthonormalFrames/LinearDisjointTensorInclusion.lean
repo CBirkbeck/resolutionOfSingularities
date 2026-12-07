@@ -109,10 +109,10 @@ theorem linearDisjoint_of_isAlgebraic_of_linearDisjoint (A B D : Subalgebra k Ω
   have hI := Ideal.comap_ne_bot_of_algebraic_mem (I := RingHom.ker (A.mulMap B).toRingHom) h0
     (by simpa using ht) (halgT t)
   apply hI
-  rw [eq_bot_iff]
+  refine le_antisymm ?_ bot_le
   intro r hr
   simp only [Ideal.mem_comap, RingHom.mem_ker] at hr
-  simpa using hR r hr
+  exact Ideal.mem_bot.2 (hR r hr)
 end
 
 universe uF in

@@ -146,10 +146,10 @@ theorem valuation_logJacobian_eq_one (hw : ∀ c : k, c ≠ 0 → w (algebraMap 
   set B₀ : Matrix C.CoordinateIndex C.CoordinateIndex Ω := of fun i l => d i (coordInField C' (e l)) / C'.logNormalizer (e l)
   have hAB : A₀ᵀ * B₀ = 1 := by
     ext j l
-    simp only [mul_apply, transpose_apply, A₀, B₀, of_apply]
+    simp only [Matrix.mul_apply, transpose_apply, A₀, B₀, Matrix.of_apply]
     have := derivation_div_eq_sum_dual_mul hD C hd (fun i => rfl : ∀ i, ((coordInField C i : K) : Ω) = C.coordinates i) (d' (e j))
       (coordInField C' (e l)) (C'.logNormalizer (e l))
-    rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, one_apply]
+    rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases h : j = l
     · subst h
       simp [logNormalizer_ne_zero]

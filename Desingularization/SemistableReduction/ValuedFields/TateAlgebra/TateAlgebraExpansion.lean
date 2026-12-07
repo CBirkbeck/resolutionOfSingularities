@@ -28,7 +28,7 @@ noncomputable def weightIdeal (w : Fin m → H) (I : Fin m →₀ ℕ) : H := I.
 lemma norm_term_le {w : Fin m → H} (hw : ∀ j, ‖w j‖ ≤ 1) (I : Fin m →₀ ℕ) : ‖weightIdeal w I‖ ≤ 1 := by
   unfold weightIdeal Finsupp.prod
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw j)
 

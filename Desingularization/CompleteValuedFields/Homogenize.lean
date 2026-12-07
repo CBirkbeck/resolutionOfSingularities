@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open MvPolynomial
@@ -154,8 +155,8 @@ theorem eq_zero_of_homogenize_eq_zero (N : ℕ) (P : MvPolynomial (Fin (e + 1)) 
     (hq : homogenize N P = 0) : P = 0 := by
   ext d
   by_cases hd : d ∈ P.support
-  · rw [← coeff_homogenize N P h d hd, hq, coeff_zero, coeff_zero]
-  · rw [notMem_support_iff.1 hd, coeff_zero]
+  · rw [← coeff_homogenize N P h d hd, hq] <;> rfl
+  · rw [notMem_support_iff.1 hd, MvPolynomial.coeff_zero_apply]
 
 theorem invertFirstVarHom_injective : Function.Injective (invertFirstVarHom e κ F) := by
   rw [injective_iff_map_eq_zero]

@@ -69,7 +69,7 @@ private theorem image_exponentVectors_center' {k K : Type u} [Field k] [Field K]
     X.monomial '' T.exponentVectors '' ↑((Finset.map ⟨fun j => Sum.inr (Sum.inl j), fun a b h => by simpa using h⟩ A ∪
       io.elim ∅ fun i => {Sum.inl i} : Finset (Fin T.numCoords ⊕ T.UnitIndex ⊕ Fin T.numExtra))) = T.unit '' ↑A ∪ io.elim ∅ fun i => {T.coordinate i} := by
   rw [Set.image_image, Finset.coe_union, Set.image_union, Finset.coe_map, Set.image_image]
-  refine congrArg₂ (· ∪ ·) rfl ?_
+  refine congrArg₂ (fun A B : Set K => A ∪ B) rfl ?_
   cases io
   · simp
   · simp [ToricBasis.coordinate]

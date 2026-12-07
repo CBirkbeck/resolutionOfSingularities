@@ -29,7 +29,9 @@ theorem exists_monic_presentation_of_isEtaleInclusion {K : Type u} [Field K] [Al
   let φ : Localization.Away g →ₐ[P] K := IsLocalization.Away.liftAlgHom (S := Localization.Away g) g hf0
   have hφ : ∀ b : A2, φ (algebraMap A2 (Localization.Away g) b) = b := by
     intro b
-    simp [φ, f0]
+    change IsLocalization.Away.lift g (g := f0.toRingHom) hf0
+      (algebraMap A2 (Localization.Away g) b) = (b : K)
+    exact IsLocalization.Away.lift_eq g hf0 b
   have hmem : ∀ z, φ z ∈ away A2 (g : K) := by
     intro z
     obtain ⟨⟨b, s⟩, hz⟩ := IsLocalization.surj (Submonoid.powers g) z

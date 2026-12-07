@@ -107,7 +107,7 @@ theorem rational_isotropy_eq_combination [CharZero k] {n ρ : ℕ} {ch : FrameAn
     rw [Derivation.sub_apply, Derivation.sub_apply, ← h1, derivation_finsetSum_apply, derivation_finsetSum_apply]
     rw [Derivation.sub_apply, derivation_finsetSum_apply]
     push_cast
-    simp only [Derivation.smul_apply, smul_eq_mul, Subalgebra.coe_mul]
+    simp only [Pi.smul_apply, smul_eq_mul, MulMemClass.coe_mul]
     have e1 : ((V ⟨w, hw⟩ : D.boundaryNormalization) : E) = ∑ x, z x * ch.basis x w := by
       rw [hVdef, restrictDerivationOsharp_apply, hZ, derivation_finsetSum_apply]; simp only [Derivation.smul_apply, smul_eq_mul]
     have e2 : ∀ x, (((X' x) ⟨w, hw⟩ : D.boundaryNormalization) : E) = θ x w := fun x => by rw [← hθr x, restrictDerivationOsharp_apply]

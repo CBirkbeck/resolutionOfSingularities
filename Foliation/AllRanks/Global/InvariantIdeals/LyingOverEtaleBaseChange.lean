@@ -198,6 +198,8 @@ theorem exists_prime_liesOver_etale_baseChange (B N Cg D : Subalgebra k E) (hBN 
     show x = ψ ((⟨x, hx⟩ : N) ⊗ₜ (1 : Cg))
     rw [hψ]
     simp
-  rw [e, ← Ideal.mem_comap, hQc, hQT]
+  rw [e, ← Ideal.mem_comap]
+  change ((⟨x, hx⟩ : N) ⊗ₜ (1 : Cg)) ∈ Q.under (N ⊗[B] Cg) ↔ _
+  rw [hQc, hQT]
 
 end Foliation.AllRanks.Global.InvariantIdeals

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.FormalTubes.ChartRegularity.CompletionMaps
 import Desingularization.FunctorialResolution.FormalTubes.ChartRegularity.BaseChangeAlgebras
 import Desingularization.FunctorialResolution.FormalTubes.ChartRegularity.IdempotentLocalization
@@ -133,10 +134,10 @@ theorem regularOverNormalizedCharts_away_idempotent (hCR : RegularityAlongAdicAp
   have hker : ∀ r, φ r = 0 → MvPolynomial.C e * r = 0 := by
     intro r hr
     ext m
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply]
     have h := congrArg (MvPolynomial.coeff m) hr
     change MvPolynomial.coeff m ((φ : MvPolynomial (Fin c) A₁ →+* MvPolynomial (Fin c) (Localization.Away e)) r) = _ at h
-    rw [hφ, MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h
+    rw [hφ, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h
     exact (away_idempotent_algebraMap_eq_zero_iff he _).1 h
   obtain ⟨b, hb⟩ := (hθ 1).1 (algebraMap (MvPolynomial (Fin c) A₁)
     (AdicCompletion (Ideal.span {(MvPolynomial.C TA : MvPolynomial (Fin c) A₁)}) (MvPolynomial (Fin c) A₁))

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.CentreValuation
 import LargeCharacteristic.LimitLemma.GaussValueFacts
 import LargeCharacteristic.TaylorExistence
@@ -820,11 +821,11 @@ private theorem TauLemma.coeff_weightPart (om : σ → ℝ) (t a : ℝ)
   rw [Polynomial.finsetSum_coeff, map_sum]
   by_cases hi : i ∈ P.support
   · rw [Finset.sum_eq_single i (fun j _ hji => by
-      erw [Polynomial.coeff_monomial, if_neg hji, map_zero]) (fun h => absurd hi h)]
-    erw [Polynomial.coeff_monomial, if_pos rfl]
+      erw [Polynomial.coeff_monomial_apply, if_neg hji, map_zero]) (fun h => absurd hi h)]
+    erw [Polynomial.coeff_monomial_apply, if_pos rfl]
     rfl
   · rw [Finset.sum_eq_zero (fun j hj => by
-      erw [Polynomial.coeff_monomial, if_neg (show j ≠ i from fun h => hi (h ▸ hj)), map_zero])]
+      erw [Polynomial.coeff_monomial_apply, if_neg (show j ≠ i from fun h => hi (h ▸ hj)), map_zero])]
     rw [Polynomial.notMem_support_iff.mp hi, map_zero]
     split_ifs <;> rfl
 
@@ -1001,7 +1002,7 @@ theorem tauDerivation_nuHat_coeff_eq (C : Centre σ k) (hC : ∀ s, 0 < C.w s)
   have hPc : ∀ i, P.coeff i = PowerSeries.coeff kk (D.conj φ (W.coeff i)) := by
     intro i
     rw [hPdef, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     split_ifs with h
     · rfl
@@ -1174,7 +1175,7 @@ theorem tauDerivation_exists_ev (C : Centre σ k) (hC : ∀ s, 0 < C.w s)
         Q.map ev0 := by
       refine Polynomial.ext fun i => ?_
       rw [Polynomial.finsetSum_coeff, Polynomial.coeff_map, ← hQi]
-      simp only [Polynomial.coeff_monomial]
+      simp only [Polynomial.coeff_monomial_apply]
       rw [Finset.sum_ite_eq']
       split_ifs with h
       · rfl

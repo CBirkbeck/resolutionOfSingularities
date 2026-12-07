@@ -53,7 +53,7 @@ theorem lift_shift_coordinate {jτ : S →+* WittVector p O} {jτ1 : completedBa
       jτ (C.coord i) + jτ (C.logFactor i) * WittVector.teichmuller p (τ (logMonomial C γ) * β i) := by
   have hK := lift_comp_canonicalMap_eq hk hj1 hj
   have e : ∀ s, jτ1 (baseToCompletion C γ s) = jτ s := fun s => congrArg (fun f => f s) hK
-  simp only [shift_apply_coordinate, map_add, map_mul, e, lift_ballCoordinate_eq_teichmuller hb hj1, lift_gammaMonomial_eq_teichmuller hj]
+  simp only [shift_apply_coordinate, jτ1.map_add, map_mul, e, lift_ballCoordinate_eq_teichmuller hb hj1, lift_gammaMonomial_eq_teichmuller hj]
   ring
 
 theorem lift_shift_sub_mem_span {jτ : S →+* WittVector p O} {jτ1 : completedBallRing C γ →+* WittVector p O}
@@ -65,7 +65,7 @@ theorem lift_shift_sub_mem_span {jτ : S →+* WittVector p O} {jτ1 : completed
   have e : jτ1 (shiftMap hCN C γ s) - jτ s = jτ1 d * WittVector.teichmuller p (τ (logMonomial C γ)) := by
     rw [← congrArg (fun f => f s) hK, ← lift_gammaMonomial_eq_teichmuller hj, ← congrArg (fun f => f (logMonomial C γ)) hK]
     simp only [RingHom.coe_comp, Function.comp_apply]
-    rw [← map_sub, ← hd, map_mul]
+    rw [← jτ1.map_sub, ← hd, jτ1.map_mul]
   rw [e]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 

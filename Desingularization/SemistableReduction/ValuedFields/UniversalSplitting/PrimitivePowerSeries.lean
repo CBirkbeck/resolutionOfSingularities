@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.UniversalSplitting.MinpolyLift
 open scoped NNReal
 open Polynomial

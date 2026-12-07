@@ -105,7 +105,7 @@ theorem isGaussVariable_of_le_limitField {F : IntermediateField k Ω} (hF : F �
     exact h0 (by rw [hμ, G.coeff_eq_zero_of_natDegree_lt hc, map_zero])
   set H : Polynomial Ω := ∑ j ∈ Finset.range (n + 1), monomial j (x j) with hH
   have hHc : ∀ j, H.coeff j = if j ∈ Finset.range (n + 1) then x j else 0 := by
-    intro j; rw [hH, finsetSum_coeff]; simp only [coeff_monomial]; rw [Finset.sum_ite_eq']
+    intro j; rw [hH, finsetSum_coeff]; simp only [Polynomial.coeff_monomial_apply]; rw [Finset.sum_ite_eq']
   have hCoeffMem : ∀ j, H.coeff j ∈ L := by
     intro j; rw [hHc]; split_ifs
     · exact hxL j

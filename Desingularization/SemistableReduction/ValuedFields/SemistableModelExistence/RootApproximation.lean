@@ -152,7 +152,7 @@ theorem modByMonic_add_div {l : IntermediateField k Ω} {h : Polynomial Ω}
       rw [natDegree_X_pow_sub_C, natDegree_one] at this; exact hq this
     calc _ ≤ (hO %ₘ GO).natDegree := natDegree_map_le
       _ < GO.natDegree := natDegree_modByMonic_lt _ hGm hG1
-      _ = q := natDegree_X_pow_sub_C
+      _ = q := natDegree_X_pow_sub_C _
 
 theorem dist_le {E : IntermediateField k Ω} (T : Ω) {b : Ω} (hb : b ∈ E) : LocalUniformization.dist w T E ≤ w (T - b) :=
   ciInf_le (OrderBot.bddBelow _) (⟨b, hb⟩ : E)

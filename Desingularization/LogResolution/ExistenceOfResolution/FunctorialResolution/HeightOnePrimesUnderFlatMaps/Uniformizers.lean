@@ -37,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
         _ ≤ P.height + 1 := by gcongr
     have : (2 : ℕ∞) ≤ 1 := h6.trans (h3.trans hhtL)
     exact absurd this (by decide)
-  have hprin : (maximalIdeal L).IsPrincipal := ((IsDiscreteValuationRing.TFAE L hnf).out 3 4).mp h4
+  have hprin : (maximalIdeal L).IsPrincipal := ((IsDiscreteValuationRing.TFAE L hnf).out 4 5).mp h4
   obtain ⟨g, hg⟩ := hprin.principal
   obtain ⟨⟨x, ⟨s, hs⟩⟩, rfl⟩ := IsLocalization.mk'_surjective p.primeCompl g
   have hgmem : IsLocalization.mk' L x (⟨s, hs⟩ : p.primeCompl) ∈ maximalIdeal L := by

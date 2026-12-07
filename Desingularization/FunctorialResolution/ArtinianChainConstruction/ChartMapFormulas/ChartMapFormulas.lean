@@ -59,6 +59,7 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
   have h := congrArg (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayLiftToFractions 𝔈 IS c c' hu g hgu) hspec
   rwa [map_mul (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayLiftToFractions 𝔈 IS c c' hu g hgu), map_pow (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayLiftToFractions 𝔈 IS c c' hu g hgu), _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartMapFormulas.chartAwayLift_algebraMap, _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartMapFormulas.chartAwayLift_algebraMap] at h
 
+set_option maxHeartbeats 2400000 in
 theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartMapFormulas.chartMap_awayMap_mul_eq (hR : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.IsIntegralClosureReesData Q 𝔈 IS) (hc : c ∈ Q.piece (0 + 1, 0)) (hc' : c' ∈ Q.piece (0, 0 + 1)) (hc𝔈 : c ∈ 𝔈)
     (hc'𝔈 : c' ∈ 𝔈 * _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.ofIdeal IS) (hu : IsUnit (c * c'))
     {ρ : _root_.Desingularization.FunctorialResolution.GoodSetups.normalizedBlowupChartAway (𝔈 * (𝔈 * _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.ofIdeal IS)) (c * c') →+* Q.Chart hc hc'} (hXX : _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.IsReesChartEmbedding Q 𝔈 IS c c' hc hc' ρ)

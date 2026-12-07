@@ -101,9 +101,9 @@ theorem prime_eq_trace_of_orbit {K : IntermediateField k E} (hKE : Algebra.IsAlg
     intro z hz
     exact (mem_traceIdeal_iff P hP B0 hB0V z z.2).2 (hsub z ⟨z, hz, rfl⟩)
   letI : Algebra A1 B0 := KummerCharts.algebraOfLE hA1B0
-  have hcomap : q.comap (algebraMap A1 B0) = (maximalIdealComapOfLocAt P hP B0 hB0V).comap (algebraMap A1 B0) := by
+  have hcomap : Ideal.under A1 q = Ideal.under A1 (maximalIdealComapOfLocAt P hP B0 hB0V) := by
     ext a
-    rw [Ideal.mem_comap, Ideal.mem_comap]
+    rw [Ideal.mem_under, Ideal.mem_under]
     have e : ((algebraMap A1 B0 a : B0) : E) = (a : E) := rfl
     constructor
     · intro h1

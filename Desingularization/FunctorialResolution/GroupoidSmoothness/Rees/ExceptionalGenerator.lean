@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
 universe u
 
@@ -177,7 +178,7 @@ lemma reesChart_mul_exceptionalGenerator_mem_map (hQ : IsReesData Q cc IS) {k : 
       have hg : Q.generator hxy = Q.generator hx' + Q.generator hy' := by
         apply Subtype.ext
         simp only [Subalgebra.coe_add, coe_reesMonomial, map_add, single_add]
-      rw [hg, map_add, add_mul]
+      rw [hg, RingHom.map_add, add_mul]
       exact add_mem px py
   obtain ⟨_, hP⟩ := H a (hJ ▸ ha)
   exact hP
@@ -251,7 +252,7 @@ lemma map_centerIdeal_reesChart_eq_span_exceptionalGenerator (hQ : IsReesData Q 
       rw [Subalgebra.coe_add, Subalgebra.coe_pow, coe_reesMonomial, single_pow, Subalgebra.coe_zero,
         AddSubmonoidClass.coe_finsetSum, Finset.sum_congr rfl hterm, single_finset_sum_aux, ← single_add, he, single_zero]
     have hC := congrArg (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂)) hB
-    simp only [map_add, map_sum, map_mul, map_pow, map_zero] at hC
+    simp only [RingHom.map_add, RingHom.map_finsetSum, map_mul, map_pow, map_zero] at hC
     have hγ : IsUnit (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₂)) :=
       IsUnit.of_mul_eq_one (algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator h₁) *
         IsLocalization.Away.invSelf (S := Q.Chart h₁ h₂) (Q.generator h₁ * Q.generator h₂)) (by rw [← hu]; ring)

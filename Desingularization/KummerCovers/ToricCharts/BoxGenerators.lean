@@ -25,7 +25,7 @@ noncomputable def gen (p : (Fin (latticeRank Mi a' c) → ℤ) × ℕ) : Cs H :=
     ιT H (chi H (Multiplicative.ofAdd (⟨p.1, h⟩ : Qc H))) * ιA H (AdjoinRoot.root _ ^ p.2)
   else 0
 
-def generators : Set (Cs H) :=
+noncomputable def generators : Set (Cs H) :=
   gen H '' ({β | β ∈ monomialCone (nr Mi a' c) ∧ ∀ i, Φ Mi a' c β i < Mi i} ×ˢ Set.Iio d)
 
 theorem generators_finite : (generators H).Finite :=
@@ -73,7 +73,7 @@ theorem mem_span_generators_mul (t : Ts H) : ∀ b : As H, ιT H t * ιA H b ∈
     obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective b0
     induction f using AddMonoidAlgebra.induction_linear with
     | zero => intro b; rw [map_zero, map_zero, map_zero, zero_mul]; exact Submodule.zero_mem _
-    | add f g hf hg => intro b; rw [map_add, map_add, map_add, add_mul]; exact Submodule.add_mem _ (hf b) (hg b)
+    | add f g hf hg => intro b; rw [RingHom.map_add, RingHom.map_add, RingHom.map_add, add_mul]; exact Submodule.add_mem _ (hf b) (hg b)
     | single q o =>
       intro b
       change ιT H (cT H _) * _ ∈ _
@@ -86,7 +86,7 @@ theorem mem_span_generators_mul (t : Ts H) : ∀ b : As H, ιT H t * ιA H b ∈
         rw [Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.smul_eq_baseMap_mul, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.baseMap_one_tmul]
       rw [e]
       exact Submodule.smul_mem _ _ (Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.mem_span_generators_of_lt H β hβ _)
-  | add p q hp hq => intro b; rw [map_add, add_mul]; exact Submodule.add_mem _ (hp b) (hq b)
+  | add p q hp hq => intro b; rw [RingHom.map_add, add_mul]; exact Submodule.add_mem _ (hp b) (hq b)
   | mul_X p j hp =>
     intro b
     rw [map_mul, show (MvPolynomial.X j : Ts H) = zT H j from rfl, Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.toricInclusion_smoothCoord, mul_assoc, ← map_mul]

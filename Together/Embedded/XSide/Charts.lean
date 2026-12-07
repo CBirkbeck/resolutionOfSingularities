@@ -581,8 +581,8 @@ theorem chartsOfFactor_main : ChartsOfFactor.{u} := by
     exact Ideal.span_singleton_mul_left_unit es.isUnit _
   obtain ⟨-, UM, hyM, n, f, S, hfr, hEU⟩ := hS.2.2.1 ((p ≫ g ≫ reducedSubschemeι X) w)
   have hEw : idealAt ((Scheme.IdealSheafData.vanishingIdeal E).comap (p ≫ g ≫ reducedSubschemeι X)) w =
-      Ideal.span {∏ l ∈ S, ((p ≫ g ≫ reducedSubschemeι X).stalkMap w).hom
-        (M.presheaf.germ UM.1 _ hyM (f l))} := by
+      Ideal.span {(∏ l ∈ S, ((p ≫ g ≫ reducedSubschemeι X).stalkMap w).hom
+        (M.presheaf.germ UM.1 _ hyM (f l)))} := by
     rw [ThirdBlowup.idealAt_comap, idealAt_eq_map_germ _ UM _ hyM, hEU, Ideal.map_span, Set.image_singleton,
       Ideal.map_span, Set.image_singleton, map_prod, map_prod]
   have hmono : ∀ l ∈ S, ∃ (cl : Fin e → ℕ) (u : (W.presheaf.stalk w)ˣ),

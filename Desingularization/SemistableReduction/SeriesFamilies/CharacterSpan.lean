@@ -23,7 +23,7 @@ include hp hE hg hMonoidMonomialsAreMonomial in
 theorem exists_finset_nonUnits_subset_span_logMonomial : ∃ Gs : Finset (ExponentLattice C.r C.c), (∀ x ∈ Gs, x ∈ augmentedMonoid C.Q C.c ∧ (x.1 ≠ 0 ∨ x.2.1 ≠ 0)) ∧
     Desingularization.LogRegularModels.nonUnits (localizationAtLargestHomogeneousIdeal ht hinv p) ⊆ Desingularization.LogRegularModels.spanIn (localizationAtLargestHomogeneousIdeal ht hinv p) (logMonomial C.e C.y ν '' ↑Gs) := by
   classical
-  obtain ⟨T, hT⟩ := C.fg
+  obtain ⟨T, hT, -⟩ := C.fg.exists_minimal_closure_eq
   set Gs := (T.filter (· ≠ 0)).image (fun t => ((t, 0, 0) : ExponentLattice C.r C.c)) ∪
     Finset.univ.image (fun j => ((0, Pi.single j 1, 0) : ExponentLattice C.r C.c)) with hGs
   refine ⟨Gs, ?_, ?_⟩

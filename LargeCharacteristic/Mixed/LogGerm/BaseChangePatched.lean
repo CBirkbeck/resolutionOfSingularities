@@ -312,7 +312,7 @@ theorem baseChangePatched_exists_tayData (hD₁ : IsClassDD D₁) [IsNoetherianR
     intro x hx
     rw [Ideal.mem_comap, RingHom.comp_apply]
     exact map_nonunit ι₂ _ (map_nonunit ρ x hx)
-  have : IsLocalHom θ := ((local_hom_TFAE θ).out 2 0).mp hθm
+  have : IsLocalHom θ := ((local_hom_TFAE θ).out 3 1).mp hθm
   obtain ⟨j, hjdef⟩ : ∃ j : ResidueField D₁ →+* ResidueField D₂, j = ResidueField.map θ :=
     ⟨_, rfl⟩
   have hj : ∀ x, j (residue D₁ x) = residue D₂ (θ x) := fun x => by

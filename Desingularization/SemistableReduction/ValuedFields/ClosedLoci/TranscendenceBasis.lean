@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.ActingGroup
 open scoped Cardinal
 
@@ -123,7 +124,7 @@ lemma isAlgebraic_of_bounded {n : ℕ} (ξ : Fin n → R) (hξ : AlgebraicIndepe
   refine ⟨∑ i : Fin (D + 1), Polynomial.monomial (i : ℕ) (cc i), ?_, ?_⟩
   · intro h0
     have h1 := congrArg (fun q => Polynomial.coeff q (i0 : ℕ)) h0
-    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at h1
+    simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at h1
     rw [Finset.sum_eq_single i0 (fun j _ hj => by rw [if_neg (fun h => hj (Fin.ext h))])
       (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at h1
     have h2 : MvPolynomial.aeval ξ (c i0) = 0 := congrArg Subtype.val h1

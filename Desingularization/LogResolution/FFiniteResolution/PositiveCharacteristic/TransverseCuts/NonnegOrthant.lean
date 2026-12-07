@@ -33,7 +33,7 @@ theorem closure_single_eq_nonnegOrthant (r : ℕ) :
 
 theorem nonnegOrthant_fg (r : ℕ) : (nonnegOrthant r).FG := by
   rw [← closure_single_eq_nonnegOrthant]
-  exact ⟨Finset.univ.image (fun i : Fin r => (Pi.single i 1 : Fin r → ℤ)), by simp⟩
+  exact (AddSubmonoid.fg_iff _).2 ⟨_, rfl, Set.finite_range _⟩
 
 theorem mem_nonnegOrthant_of_nsmul_mem (r : ℕ) : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ nonnegOrthant r → a ∈ nonnegOrthant r := by
   intro a n hn h i

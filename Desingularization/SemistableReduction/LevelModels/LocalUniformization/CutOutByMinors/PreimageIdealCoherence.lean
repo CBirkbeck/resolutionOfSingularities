@@ -87,7 +87,8 @@ theorem isGeneratedOn_preimageIdeal (hB : SpecLocalizationProperties vk) (hV : V
       rintro z ⟨f, hf, rfl⟩
       rw [← hTe R' hR'N]
       exact (hf.2 f.2).2 R' hR'N
-    obtain ⟨h2, hz⟩ := residue_mem_span_of_mem_span hRξ hb.2.2.1 (fun f hf => hOξ hf.1) hsub hx
+    obtain ⟨h2, hz⟩ := residue_mem_span_of_mem_span hRξ hb.2.2.1 (S := {f | f ∈ O ∧ ∀ h : f ∈ ξ, ρ ⟨f, h⟩ ∈ sections (GlobalPrincipalization.normalization (residueImage ρ O)) J'})
+      (fun f hf => hOξ hf.1) hsub hx
     exact hz
 
 theorem exists_finite_span_nonunits_of_mem_spec (hB : SpecLocalizationProperties vk) {X : ModelSpace vk K} (hCl : ξ ≠ ⊤ → IsCoherentIdealSheaf X (closureIdeal ξ)) {O : Subalgebra vk.integer K} (hO : GlobalPrincipalization.IsAffineChart O)

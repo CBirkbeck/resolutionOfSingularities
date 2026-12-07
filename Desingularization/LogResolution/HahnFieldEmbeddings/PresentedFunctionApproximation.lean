@@ -36,7 +36,7 @@ theorem norm_evalPoint_lt_of_norm_coeff_lt {R : Type u} [CommRing R] {e : ℕ} (
   rw [norm_mul]
   refine lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) ?_) (h d)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hs i)
 end

@@ -22,7 +22,7 @@ instance _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogC
   refine Algebra.FiniteType.of_surjective (Algebra.ofId ℤ _) ?_
   intro y
   obtain ⟨z, hz⟩ := ZMod.intCast_surjective y.down
-  exact ⟨z, ULift.ext _ _ (by simpa using hz)⟩
+  exact ⟨z, ULift.ext (by simpa using hz)⟩
 
 instance _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.finiteType_zmod (p : ℕ) : Algebra.FiniteType ℤ (ZMod p) := by
   refine Algebra.FiniteType.of_surjective (Algebra.ofId ℤ _) ?_

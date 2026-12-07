@@ -80,7 +80,7 @@ theorem tensorPrimeLiesOnTwistComponent : TensorPrimeLiesOnTwistComponent.{u} :=
     induction t using TensorProduct.induction_on with
     | zero => rw [map_zero]; exact R.zero_mem
     | tmul n c => rw [hΦmul]; exact R.mul_mem (hNR _ n.2) (hCR c)
-    | add x y hx hy => rw [map_add]; exact R.add_mem hx hy
+    | add x y hx hy => rw [RingHom.map_add]; exact R.add_mem hx hy
   let θ : N ⊗[B] C →+* R := Φ.codRestrict R hrange
   have hsurj : Function.Surjective θ := by
     rintro ⟨y, hy⟩

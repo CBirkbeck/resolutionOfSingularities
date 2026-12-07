@@ -57,7 +57,9 @@ theorem _root_.Desingularization.FunctorialResolution.BlockChains.CubeTranslatio
   have hX : B'.F.X = mapSpace κ B.F.X := by
     ext R'
     rw [hcube'.X_eq, hcube.X_eq]
-    unfold mapSpace; rw [Set.mem_setOf_eq, ← mapSubalgebra_mem_cubeExtensionSpace_iff κ e hL.base hi hv, mapSubalgebra_mapSubalgebra_symm]
+    change R' ∈ cubeExtensionSpace i' A.F.X A.F.π v' (fun a => N (e.symm a)) ↔
+      mapSubalgebra κ.symm R' ∈ cubeExtensionSpace i A.F.X A.F.π v N
+    rw [← mapSubalgebra_mem_cubeExtensionSpace_iff κ e hL.base hi hv, mapSubalgebra_mapSubalgebra_symm]
   refine ⟨hX, fun R hR => ?_, fun x => ⟨fun h => _root_.Desingularization.FunctorialResolution.BlockChains.CubeTranslations.GaussNormsContinuousAndCentersFinite.isHomogeneous_apply_of_isCube hCubeGradingDetermined hcube hcube' κ e hi hv h, fun h => ?_⟩⟩
   · have hR' : mapSubalgebra κ R ∈ B'.F.X := by rw [hX]; exact (mapSubalgebra_mem_mapSpace_iff κ).2 hR
     rw [hcube'.π_eq _ hR', hcube.π_eq _ hR, pullAlong_mapSubalgebra κ hi]

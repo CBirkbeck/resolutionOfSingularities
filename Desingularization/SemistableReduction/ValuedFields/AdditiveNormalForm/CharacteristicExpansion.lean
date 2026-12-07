@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.CharacterConstantCoeff
 open MvPolynomial Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.DimensionThree Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm.TriangularFiltration
 
@@ -32,7 +33,7 @@ theorem characteristicExpansion_exists : characterExtension.{u} := by
     exact mo.coeff_degree_ne_zero_iff.2 hWS0
   · intro R _ _ g hg hst
     obtain ⟨x, rfl⟩ := hg
-    rw [eval_generator, (mem_stabilizer_iff h hs (sequence_isUnit T x)).1 hst s0, coeff_zero]
+    rw [eval_generator, (mem_stabilizer_iff h hs (sequence_isUnit T x)).1 hst s0, MvPolynomial.coeff_zero_apply]
   · intro R _ _ O hO g hg hI
     obtain ⟨x, rfl⟩ := hg
     rw [eval_generator]

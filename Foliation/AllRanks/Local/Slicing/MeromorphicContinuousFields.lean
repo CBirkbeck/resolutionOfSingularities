@@ -19,7 +19,7 @@ theorem isMeromorphicContinuous_add {D₁ D₂ : Derivation k (SliceCompletionWi
   obtain ⟨g2, hg2, T2, hT2, c2⟩ := h₂
   refine ⟨g1 * g2, mul_ne_zero hg1 hg2, g2 • T1 + g1 • T2, fun x => ?_, fun N => ?_⟩
   · rw [Derivation.add_apply, Derivation.add_apply, Derivation.smul_apply, Derivation.smul_apply, smul_eq_mul,
-      smul_eq_mul, map_add, map_mul, map_mul, map_mul, ← hT1, ← hT2]
+      smul_eq_mul, RingHom.map_add, RingHom.map_mul, RingHom.map_mul, RingHom.map_mul, ← hT1, ← hT2]
     ring
   · obtain ⟨M1, hM1⟩ := c1 N
     obtain ⟨M2, hM2⟩ := c2 N
@@ -32,6 +32,7 @@ theorem isMeromorphicContinuous_add {D₁ D₂ : Derivation k (SliceCompletionWi
     rw [e]
     exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ (hM1 x hx1)) (Ideal.mul_mem_left _ _ (hM2 x hx2))
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem isMeromorphicContinuous_smul (c : Q.ExtendedFractionField) {D₀ : Derivation k (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField} (h : Q.IsMeromorphicContinuous D₀) :
     Q.IsMeromorphicContinuous (c • D₀) := by
   obtain ⟨g, hg, T, hT, hc⟩ := h
@@ -69,8 +70,9 @@ theorem IsTransportedAlongCompletion.add {Y₁ Y₂ : Derivation k (ChartComplet
   obtain ⟨T1, m1, e1⟩ := h₁
   obtain ⟨T2, m2, e2⟩ := h₂
   exact ⟨T1 + T2, isMeromorphicContinuous_add Q m1 m2, fun f => by
-    rw [Derivation.add_apply, e1, e2, Derivation.add_apply, map_add, map_add]⟩
+    rw [Derivation.add_apply, e1, e2, Derivation.add_apply, RingHom.map_add, RingHom.map_add]⟩
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem IsTransportedAlongCompletion.smul (a : ChartCompletion P.chart) {Y : Derivation k (ChartCompletion P.chart) (ChartCompletion P.chart)} (h : IsTransportedAlongCompletion Q Y) :
     IsTransportedAlongCompletion Q (a • Y) := by
   obtain ⟨T, m, e⟩ := h

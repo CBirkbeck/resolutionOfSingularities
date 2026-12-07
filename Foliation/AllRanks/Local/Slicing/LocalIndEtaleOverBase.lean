@@ -164,7 +164,7 @@ theorem isLocalHom_scaledBoundaryNormalization_inclusion_chartRing {ep : Fin C.r
       have : (1 : O1T) = x * ⟨(x : E)⁻¹, hxi⟩ := Subtype.ext (by simp [mul_inv_cancel₀ hx0])
       rw [this]
       exact J.mul_mem_right _ hxJ
-  have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_comap P hPc
+  have hPmax : P.IsMaximal := Ideal.isMaximal_of_isIntegral_of_isMaximal_under P hPc
   have hPeq : P = maximalIdeal Osh := IsLocalRing.eq_maximalIdeal hPmax
   refine ⟨fun z hz => ?_⟩
   by_contra hn

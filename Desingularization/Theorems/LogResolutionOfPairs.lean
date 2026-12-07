@@ -26,6 +26,5 @@ theorem logResolutionOfPairsTheorem_of (h : StrictLogResolutionTheorem.{u}) :
   ext1
   simp only [U, B]
   simp
-  exact or_iff_not_imp_left.symm
 
 end Desingularization

@@ -51,7 +51,7 @@ theorem existsGradedSectionOnAwayMul : ExistsGradedSectionOnAwayMul.{u} := by
       rw [RingHom.comp_apply, h3 z P hz, quotientAwayMapMul_mk, awayMapMul_algebraMap]
     · rw [RingHom.comp_assoc, h4, ← RingHom.comp_assoc]
     · intro c
-      rw [RingHom.comp_apply, RingHom.comp_apply, h5 c, map_neg]
+      rw [RingHom.comp_apply, RingHom.comp_apply, h5 c, RingHom.map_neg]
     · rw [RingHom.comp_assoc, h6]
   · intro m
     refine ⟨?_, ?_⟩

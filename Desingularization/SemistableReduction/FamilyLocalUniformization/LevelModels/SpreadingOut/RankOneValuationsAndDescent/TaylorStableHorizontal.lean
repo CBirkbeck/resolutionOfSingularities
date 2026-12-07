@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.SpreadingOut.RankOneValuationsAndDescent.TaylorStableIdeal
 import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.SpreadingOut.RankOneValuationsAndDescent.ConstantsSubalgebra
 import Desingularization.SemistableReduction.LogChartAlgebra.LogChartLocalProperties
@@ -42,7 +43,7 @@ theorem exists_eq_C_mul_isPrimitive {σ : Type} (p : MvPolynomial σ g.Eb) (hp :
 theorem ne_zero_of_isPrimitive {σ : Type} {p : MvPolynomial σ g.Eb} (hp : Desingularization.SemistableReduction.TerminalPresentations.IsPrimitive g.vE p) : p ≠ 0 := by
   rintro rfl
   obtain ⟨m, hm⟩ := hp.2
-  rw [MvPolynomial.coeff_zero, map_zero] at hm
+  rw [MvPolynomial.coeff_zero_apply, map_zero] at hm
   exact zero_ne_one hm
 
 noncomputable def horizontalLogCoord {R : Subalgebra g.vE.integer K} {πR : Set K} (C : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.LogCoordinates R πR) (hm : C.m = 0) :
@@ -56,8 +57,8 @@ noncomputable def horizontalLogCoord {R : Subalgebra g.vE.integer K} {πR : Set 
   W := C.W
   fg := by
     have : IsEmpty (Fin C.r) := by rw [(C.hor hm).1]; infer_instance
-    refine ⟨∅, ?_⟩
-    rw [eq_top_iff]
+    refine (AddSubmonoid.fg_iff (⊤ : AddSubmonoid (Fin C.r → ℤ))).2 ⟨∅, ?_, Set.finite_empty⟩
+    rw [AddSubmonoid.closure_empty, eq_top_iff]
     intro x _
     rw [Subsingleton.elim x 0]; exact zero_mem _
   sat := fun _ _ _ _ => AddSubmonoid.mem_top _

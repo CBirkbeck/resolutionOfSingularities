@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.NormalizedChartIdeals.FractionRingDiagonal
 import Desingularization.FunctorialResolution.ChainConstruction.NormalizedChartSets
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -29,7 +30,7 @@ theorem weightedFittingIdeal_eq_normalizedChartIdeal (hft : Algebra.FiniteType k
     rw [degreeZeroElem_eq_elem he0]
     exact (isIdempotentElem_elem he0 hid).map _
   have hsum : ∑ D ∈ s, algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (degreeZeroElement Q (e D)) = 1 := by
-    rw [← map_sum, sum_degreeZeroElem_eq_one k hD, map_one]
+    rw [← RingHom.map_finsetSum, sum_degreeZeroElem_eq_one k hD, map_one]
   unfold weightedFittingIdeal normalizedChartIdeal
   exact sum_idempotent_fitting_eq_span_mul_sup_annihilator s _ _ _ hT hidem hsum
     (fun D hDs => (hfacts D hDs).1) (fun D hDs => (hfacts D hDs).2)
@@ -46,7 +47,7 @@ theorem exists_chartParameter_pow_mem_weightedFittingIdeal (hft : Algebra.Finite
     rw [degreeZeroElem_eq_elem he0]
     exact (isIdempotentElem_elem he0 hid).map _
   have hsum : ∑ D ∈ s, algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (degreeZeroElement Q (e D)) = 1 := by
-    rw [← map_sum, sum_degreeZeroElem_eq_one k hD, map_one]
+    rw [← RingHom.map_finsetSum, sum_degreeZeroElem_eq_one k hD, map_one]
   unfold weightedFittingIdeal
   exact exists_pow_mem_sum_span_idempotent_mul s _ _ _ hidem hsum (fun D hDs => (hfacts D hDs).2)
 

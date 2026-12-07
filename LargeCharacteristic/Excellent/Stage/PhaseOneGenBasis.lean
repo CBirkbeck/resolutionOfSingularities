@@ -120,7 +120,6 @@ theorem phaseOneGen_cot_mem (q : Ideal st.algebra) [q.IsPrime]
   · exact Submodule.subset_span (Or.inl ⟨z, ⟨hzh, hev⟩, hz, rfl⟩)
   · push Not at hev
     obtain ⟨l, hl, j, hj, hodd⟩ := hev
-    rw [Int.not_even_iff_odd] at hodd
     obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.1 (hS5 q hqS.2.1 j hj l z hl hodd)
     rw [← hy, cotClass_mul (phaseOneGen_tau_mem_maximalIdeal st q j hj)]
     by_cases hym : y ∈ maximalIdeal (Localization.AtPrime q)

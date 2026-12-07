@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.FormalGroupLaw
 open scoped BigOperators
 open MvPowerSeries
@@ -120,15 +121,15 @@ theorem coeff_coeff_toIterPolynomial (P : MvPolynomial ι'' K) (d : ι →₀ �
       by_cases h1 : leftExponent e m = d
       · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
       · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-    · rw [if_neg h2, MvPolynomial.coeff_zero, if_neg (fun h => h2 (key.1 h).2)]
-  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add, MvPolynomial.coeff_add, hp, hq, MvPolynomial.coeff_add]
+    · rw [if_neg h2, MvPolynomial.coeff_zero_apply, if_neg (fun h => h2 (key.1 h).2)]
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq, MvPolynomial.coeff_add_apply]
 
 theorem toIterPolynomial_injective : Function.Injective (toIterPolynomial e K) := by
   rw [injective_iff_map_eq_zero]
   intro P hP; ext m
   have := coeff_coeff_toIterPolynomial e K P (leftExponent e m) (rightExponent e m)
-  rw [hP, MvPolynomial.coeff_zero, MvPolynomial.coeff_zero, joinExponents_leftExponent_rightExponent] at this
-  rw [MvPolynomial.coeff_zero]; exact this.symm
+  rw [hP, MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_zero_apply, joinExponents_leftExponent_rightExponent] at this
+  rw [MvPolynomial.coeff_zero_apply]; exact this.symm
 
 theorem toIterPolynomial_rename_inl (Q : MvPolynomial ι K) : toIterPolynomial e K (MvPolynomial.rename (e ∘ Sum.inl) Q) = MvPolynomial.C Q := by
   have : (toIterPolynomial e K).comp (MvPolynomial.rename (e ∘ Sum.inl)).toRingHom = MvPolynomial.C := by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.SphericallyCompleteFields.AdditivePolynomialPoints
 open scoped Topology
 open MvPolynomial Filter

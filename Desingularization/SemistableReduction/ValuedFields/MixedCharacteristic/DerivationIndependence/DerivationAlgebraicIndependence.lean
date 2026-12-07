@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open MvPolynomial
 namespace Desingularization.SemistableReduction.RegularModels.MixedCharacteristic.DenseSubfieldLimit
@@ -57,7 +58,7 @@ theorem algebraicIndependent_of_derivation (p : ℕ) [hp : Fact p.Prime] [CharP 
     intro h0
     have h4 := coeff_pderiv (i := i) G (σ - Finsupp.single i 1)
     have hle : Finsupp.single i 1 ≤ σ := Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hσi)
-    rw [h0, coeff_zero, tsub_add_cancel_of_le hle] at h4
+    rw [h0, MvPolynomial.coeff_zero_apply, tsub_add_cancel_of_le hle] at h4
     have h5 : ((((σ - Finsupp.single i 1 : Fin n →₀ ℕ) i : ℕ) : F) + 1) = ((σ i : ℕ) : F) := by
       rw [Finsupp.tsub_apply, Finsupp.single_eq_same, ← Nat.cast_succ, Nat.succ_eq_add_one,
         Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hσi)]

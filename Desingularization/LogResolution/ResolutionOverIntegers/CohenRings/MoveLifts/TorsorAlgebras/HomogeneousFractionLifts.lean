@@ -28,8 +28,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (⟨H₁ ^ k m, ⟨k m, rfl⟩⟩ : Submonoid.powers H₁)
     simpa [map_pow] using this
   refine ⟨?_, k m, P m, hW m, hs⟩
-  have hu' : IsUnit ((Ideal.Quotient.mk (Ideal.span {algebraMap (MvPolynomial (Fin N1) Rb)
-      (Localization.Away H₁) (MvPolynomial.C πb)})) (algebraMap _ _ H₁) ^ k m) :=
+  have hu' : IsUnit ((Ideal.Quotient.mk (Ideal.span {(algebraMap (MvPolynomial (Fin N1) Rb)
+      (Localization.Away H₁) (MvPolynomial.C πb))})) (algebraMap _ _ H₁) ^ k m) :=
     (hu.map _).pow _
   apply hu'.mul_right_cancel
   rw [hP m, ← hs, map_mul, map_pow]

@@ -14,9 +14,9 @@ lemma norm_det_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun σ _ => ?_
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
   · rw [one_smul, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA _ _
   · rw [Units.neg_smul, one_smul, norm_neg, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA _ _
 
 lemma norm_adjugate_le_one {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n F)
     (hA : ∀ i j, ‖A i j‖ ≤ 1) (i j : n) : ‖A.adjugate i j‖ ≤ 1 := by
@@ -133,7 +133,7 @@ theorem exists_minor_isUnit : ∀ (d : ℕ) (w : Fin d → MvPowerSeries σ F), 
         Matrix.transpose_apply, Fin.cons_succ, Fin.cons_zero, map_sub, coeff_smul]
       ring
     have h00 : A 0 0 = pv := by
-      simp [A, N, cv, minor, pv]
+      simp [A, N, cv, minor, pv, Function.swap]
     rw [hN, ← hA, Matrix.det_succ_column_zero, Fin.sum_univ_succ]
     simp only [hcol, mul_zero, zero_mul, Finset.sum_const_zero, add_zero, Fin.succAbove_zero, hsub,
       Matrix.det_transpose, h00]

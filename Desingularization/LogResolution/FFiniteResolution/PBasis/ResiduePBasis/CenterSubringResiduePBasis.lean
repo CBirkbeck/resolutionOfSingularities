@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.CenterResidueField
 open scoped NNReal
 open IsLocalRing
@@ -18,7 +19,7 @@ theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [De
     ((∑ I, pMonomial p u I * c I ^ p : k1) : ResidueField (Desingularization.restrict w L).valuationSubring) =
       ∑ I, pMonomial p (fun i => (u i : ResidueField (Desingularization.restrict w L).valuationSubring)) I *
         (c I : ResidueField (Desingularization.restrict w L).valuationSubring) ^ p := by
-  have := map_sum k1.val.toRingHom (fun I => pMonomial p u I * c I ^ p) Finset.univ
+  have := k1.val.toRingHom.map_finsetSum (fun I => pMonomial p u I * c I ^ p) Finset.univ
   simp only [map_mul, map_pow, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ResiduePIndependence.map_pMonomial] at this
   exact this
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.ResidueNormEstimates
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SeriesEvaluation
 open scoped NNReal
@@ -96,7 +97,7 @@ theorem mem_ideal_iff (hI : descendedIdeal K' x I) (G : MvPolynomial (Fin M) (va
       refine norm_evalMod_lt K' hI.1 _ fun d => ?_
       have h0 : reduceIntegral K' (G - Gi) = 0 := by rw [idealReduction_sub, hGi, sub_self]
       have := congrArg (MvPolynomial.coeff d) h0
-      rw [reduceIntegral, coeff_map, coeff_zero] at this
+      rw [reduceIntegral, coeff_map, MvPolynomial.coeff_zero_apply] at this
       exact (residue_eq_zero_iff_norm_lt_one _).1 this
     have : evalIntegral K' x G = evalIntegral K' x Gi + evalIntegral K' x (G - Gi) := by rw [evalMod_sub]; ring
     rw [this]; exact norm_add_lt_one h1 h2

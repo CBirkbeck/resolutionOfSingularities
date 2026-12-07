@@ -119,7 +119,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     Ideal.height_le_ringKrullDim_of_isPrime
   have h2 : ringKrullDim (MvPolynomial σ Rp ⧸ I) = ringKrullDim (MvPolynomial σ (Rp ⧸ p')) :=
     (ringKrullDim_eq_of_ringEquiv (MvPolynomial.quotientEquivQuotientMvPolynomial (σ := σ) p').toRingEquiv).symm
-  rw [h2, MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add] at h1
+  letI := Fintype.ofFinite σ
+  rw [h2, MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, zero_add,
+    ENat.card_eq_coe_fintype_card, ← Nat.card_eq_fintype_card] at h1
   exact_mod_cast h1
 
 end

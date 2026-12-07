@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.FormalGroupLawSubstitution
 open scoped BigOperators
 open MvPowerSeries IntermediateField

@@ -38,7 +38,7 @@ theorem normal_adjoin (l : IntermediateField k Ω) (R : Subalgebra (valuationRin
     intro Q
     have := RatFunc.liftAlgHom_apply_div (φ := (aeval T : l[X] →ₐ[l] Ω))
       (hφ := nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ hinjT) Q 1
-    simpa using this
+    simpa only [map_one, div_one] using this
   obtain ⟨r, rfl⟩ : ∃ r, ι r = g := by
     have : l ⊔ k⟮T⟯ ≤ (ι.fieldRange).restrictScalars k := by
       refine sup_le ?_ ?_

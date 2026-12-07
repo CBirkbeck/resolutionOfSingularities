@@ -69,7 +69,7 @@ theorem mem_integralClosure_iff_forall_dominates (hB : SubalgebraSpectrumPropert
     intro e he
     have he' : e ∈ Desingularization.LogRegularModels.nonUnits R := by rw [← hB.nonU_add hR]; exact he
     exact (hR e he'.1).resolve_left he'.2
-  obtain ⟨O, hO, hRO, hN, hn⟩ := exists_isValuationSubalgebra_not_mem_span hB (fun x hx => hx.1) hu hf
+  obtain ⟨O, hO, hRO, hN, hn⟩ := exists_isValuationSubalgebra_not_mem_span hB (N := Desingularization.LogRegularModels.nonUnits R) (fun x hx => hx.1) hu hf
   exact hn (h O hO ⟨hRO, hN⟩)
 
 end Desingularization.SemistableReduction.BirationalAlgebra.IntegralClosureProperties

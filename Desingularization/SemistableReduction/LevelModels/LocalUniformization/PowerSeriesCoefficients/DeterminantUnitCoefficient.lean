@@ -1,3 +1,6 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.CodimensionRankConditions
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.PowerSeriesDeformation
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
@@ -60,14 +63,14 @@ lemma hasUnitCoeff_homogenization_of_isUnitIn_det (hB : SpecLocalizationProperti
   let c : (Fin ρ →₀ ℕ) → z := fun α => ⟨q.coeff α, hq α⟩
   let S' : MvPowerSeries σ z := ∑ α ∈ q.support, C (c α) * ∏ i, (G' i * H' i) ^ α i * G' i ^ (D - α i)
   have hS : homogenization q D (fun i => G i * H i) G = ι S' := by
-    simp only [homogenization, S', ι, map_sum, map_mul, map_prod, map_pow, map_C, G', H', map_val_liftToSubalgebra]
+    simp only [homogenization, S', ι, RingHom.map_finsetSum, map_mul, map_prod, map_pow, map_C, G', H', map_val_liftToSubalgebra]
     rfl
   let ψ := MvPowerSeries.map (σ := σ) (IsLocalRing.residue z)
   let Gb := fun i => ψ (G' i)
   let Hb := fun i => ψ (H' i)
   have hψS : ψ S' = (∏ i, Gb i ^ D) *
       ∑ α ∈ q.support, C (IsLocalRing.residue z (c α)) * ∏ i, Hb i ^ α i := by
-    simp only [S', map_sum, map_mul, map_prod, map_pow, map_C]
+    simp only [S', ψ.map_finsetSum, map_mul, map_prod, map_pow, map_C]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun α hα => ?_
     have hα' : ∀ i, α i ≤ D := fun i => (MvPolynomial.monomial_le_degreeOf i hα).trans (hD i)
@@ -99,7 +102,7 @@ lemma hasUnitCoeff_homogenization_of_isUnitIn_det (hB : SpecLocalizationProperti
       simp only [qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq' q.support α₀, if_pos hmem]
     have h4 : IsUnit (c α₀) := (hB.isU_iff (c α₀)).1 hα₀
-    rw [h0, MvPolynomial.coeff_zero] at h3
+    rw [h0, MvPolynomial.coeff_zero_apply] at h3
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 h4 h3.symm
   have heval : MvPolynomial.aeval Hb qb =
       ∑ α ∈ q.support, C (IsLocalRing.residue z (c α)) * ∏ i, Hb i ^ α i := by

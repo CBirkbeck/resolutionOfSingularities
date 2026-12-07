@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Excellent.Descent.GenericInitialProof
 import LargeCharacteristic.CharZero.ExcDescentCompletion
 import LargeCharacteristic.Descent.GenericPsi
@@ -171,7 +172,7 @@ theorem genericZeroInv_initialSystem [IsDomain B] [D.P.IsPrime]
   rw [← hcm]
   have hPm : (∑ k ∈ Finset.range (sys.deg + 1), Polynomial.monomial k (r k)).coeff m = r m := by
     rw [Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_eq_single m (fun k _ hk => if_neg hk) (fun hm => by
       rw [Finset.mem_range, not_lt] at hm
       rw [if_pos rfl, hr0 m (by omega)]), if_pos rfl]

@@ -155,7 +155,7 @@ theorem flag_basis {M : Type u} [NormedField M] [IsUltrametricDist M] (hB : Desi
       · have : (c i l : M) * h l = c i l • h l := by rw [Subfield.smul_def]; rfl
         rw [this]
         refine Submodule.smul_mem _ _ ?_
-        exact Submodule.span_mono (Set.image_mono fun m (hm : m ≤ l) => le_trans hm hl.le)
+        exact Submodule.span_mono (Set.image_mono fun m (hm : m ∈ Set.Iic l) => (le_trans hm hl.le : m ∈ Set.Iic i))
           (ih l hl)
       · simp [hcsupp i l (not_lt.mp hl)]
   · intro cc j

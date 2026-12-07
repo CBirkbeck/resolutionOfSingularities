@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.LiftToSubalgebra
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -27,9 +28,9 @@ theorem map_residue_liftToSubalgebra_sum_pairMonomial {τ : Type} {n D : ℕ} (F
       ∑ ν ∈ s, C (IsLocalRing.residue z ⟨g ν, hg ν⟩) * pairMonomial D (fun i => MvPowerSeries.map (IsLocalRing.residue z) (liftToSubalgebra z (F i) (hF i)))
         (fun i => MvPowerSeries.map (IsLocalRing.residue z) (liftToSubalgebra z (G i) (hG i))) ν := by
   rw [liftToSubalgebra_unique z _ hS (∑ ν ∈ s, C (⟨g ν, hg ν⟩ : z) * ∏ i, liftToSubalgebra z (F i) (hF i) ^ ν i * liftToSubalgebra z (G i) (hG i) ^ (D - ν i))]
-  · simp only [map_sum, map_mul, map_prod, map_pow, MvPowerSeries.map_C]
+  · simp only [RingHom.map_finsetSum, map_mul, map_prod, map_pow, MvPowerSeries.map_C]
     rfl
-  · simp only [map_sum, map_mul, map_prod, map_pow, MvPowerSeries.map_C, map_liftToSubalgebra]
+  · simp only [RingHom.map_finsetSum, map_mul, map_prod, map_pow, MvPowerSeries.map_C, map_liftToSubalgebra]
     rfl
 
 theorem map_residue_liftToSubalgebra_rename_inl {σ β : Type} (F : MvPowerSeries σ K) (h1 : HasCoeffsIn (z : Set K) (rename (Sum.inl : σ → σ ⊕ β) F))

@@ -66,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.tiltUniformizer
     rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ l)]
     have hrest : ∏ i ∈ Finset.univ.erase l, Vp.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltPointChartHom τb (χ.C.coord i) ^ χ.C.α i) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => (zero_le ..)) (fun _ _ => Vp.le_one _)
+      Finset.prod_le_one₀ (fun _ _ => (zero_le ..)) (fun _ _ => Vp.le_one _)
     calc Vp.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltPointChartHom τb (χ.C.coord l) ^ χ.C.α l) * ∏ i ∈ Finset.univ.erase l, Vp.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltPointChartHom τb (χ.C.coord i) ^ χ.C.α i)
         ≤ Vp.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltPointChartHom τb (χ.C.coord l) ^ χ.C.α l) := mul_le_of_le_one_right ((zero_le ..)) hrest
       _ ≤ Vp.v (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltPointChartHom τb (χ.C.coord l)) := by

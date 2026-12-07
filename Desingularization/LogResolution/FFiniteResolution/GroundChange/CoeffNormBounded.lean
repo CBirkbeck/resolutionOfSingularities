@@ -576,6 +576,7 @@ noncomputable def frameChangePoint : Fin F.m ⊕ Fin F.M1 → MvPowerSeries (Fin
 variable {w : Fin F.m ⊕ Fin F.M1 → ℝ} (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (frameChangePoint F T₁ T₂ i) (w i))
 include hw hz
 
+set_option maxHeartbeats 600000 in
 lemma evalSubst_sub_frameChangePoint {A B : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H} (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) :
     evalSubst (A - B) (frameChangePoint F T₁ T₂) = evalSubst A (frameChangePoint F T₁ T₂) - evalSubst B (frameChangePoint F T₁ T₂) :=
   map_sub (evalRingHom hw hz) ⟨A, hA⟩ ⟨B, hB⟩
@@ -835,7 +836,7 @@ theorem residueNormSubstEqZeroXZeroEqOne (p : ℕ) : ResidueNormSubstEqZeroXZero
   have hres : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (-evalSubst (MvPowerSeries.map T₁ (q i)) (frameChangePoint F T₁ T₂)) := fun i δ hδ => by
     simpa only [map_neg, norm_neg] using isRestricted_evalSubst hz hzd (hqN i) δ hδ
   have hres0 : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries (Fin F.m) H) := fun δ hδ => by
-    convert Set.finite_empty
+    convert Set.finite_empty using 1
     ext I
     simp [not_le.mpr hδ]
   have hsup0 : ∀ f : MvPowerSeries (Fin F.m) H, 0 ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := fun f => Real.iSup_nonneg fun _ => norm_nonneg _

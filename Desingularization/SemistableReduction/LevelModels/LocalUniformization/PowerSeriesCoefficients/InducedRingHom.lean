@@ -39,7 +39,9 @@ noncomputable def restrictRingHom (ξ : Subalgebra vk.integer K) {σ : Type} (τ
   map_one' := liftToSubalgebra_eq _ (by simp)
   map_mul' f g := liftToSubalgebra_eq _ (by rw [map_mul, map_liftToSubalgebra, map_liftToSubalgebra]; simp)
   map_zero' := liftToSubalgebra_eq _ (by simp)
-  map_add' f g := liftToSubalgebra_eq _ (by rw [map_add, map_liftToSubalgebra, map_liftToSubalgebra]; simp)
+  map_add' f g := liftToSubalgebra_eq _ (by
+    rw [RingHom.map_add, map_liftToSubalgebra, map_liftToSubalgebra]
+    exact (τ.toRingHom.map_add (f : K) (g : K)).symm)
 
 theorem map_val_restrictRingHom (ξ : Subalgebra vk.integer K) {σ : Type} (τ : K →ₐ[k] MvPowerSeries σ K) (hk : MapsCoeffsInto τ ξ) (f : ξ) :
     map ξ.val.toRingHom (restrictRingHom ξ τ hk f) = τ f := map_liftToSubalgebra _

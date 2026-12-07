@@ -79,7 +79,7 @@ theorem pow_ne_of_isUnitIn_coeff (hB : SubalgebraSpecProperties k) [Finite σ] {
   classical
   letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
-    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ)).wf
+    InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let NS := Submodule.span O (nonUnitsIn O)
   let M : AddSubmonoid K := NS.toAddSubmonoid
   have hMm : ∀ y, y ∈ M ↔ y ∈ nonUnitsIn O := mem_span_nonUnitsIn_iff hB hO

@@ -27,8 +27,7 @@ theorem ringKrullDim_chart_le_card {A A₀ : Subalgebra k K} (hA : IsAffineChart
   have : Algebra.IsIntegral (MvPolynomial (Fin s) k) A := ⟨fun x => hint x⟩
   have h1 : ringKrullDim A ≤ ringKrullDim (MvPolynomial (Fin s) k) := ringKrullDim_le_of_isIntegral
   have h2 : ringKrullDim (MvPolynomial (Fin s) k) = ((s : ℕ∞) : WithBot ℕ∞) := by
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, Nat.card_fin, zero_add]
-    rfl
+    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field, ENat.card_eq_coe_fintype_card, Fintype.card_fin, zero_add]
   have hind : AlgebraicIndependent k (fun i : Fin s => ((g (MvPolynomial.X i) : A) : K)) := by
     rw [algebraicIndependent_iff_injective_aeval]
     have : (MvPolynomial.aeval (fun i : Fin s => ((g (MvPolynomial.X i) : A) : K))) = (A.val).comp g :=

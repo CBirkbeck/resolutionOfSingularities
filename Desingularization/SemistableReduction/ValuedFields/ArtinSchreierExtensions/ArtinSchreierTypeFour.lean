@@ -13,7 +13,7 @@ theorem surjective (p : ℕ) [Fact p.Prime] (C : IntermediateField k Ω) (hC : I
     (hδ : δ ∈ C) : ∃ d ∈ C, d ^ p - d = δ := by
   have hp := (Fact.out : p.Prime)
   have hdeg : (X ^ p - X - Polynomial.C (⟨δ, hδ⟩ : C) : C[X]).natDegree = p := by
-    rw [natDegree_sub_C, FiniteField.X_pow_card_sub_X_natDegree_eq _ hp.one_lt]
+    rw [natDegree_sub_C, Polynomial.natDegree_X_pow_sub_X hp.one_lt]
   have hd : (X ^ p - X - Polynomial.C (⟨δ, hδ⟩ : C) : C[X]).degree ≠ 0 :=
     (natDegree_pos_iff_degree_pos.1 (by rw [hdeg]; exact hp.pos)).ne'
   obtain ⟨d, hd⟩ := IsAlgClosed.exists_root _ hd

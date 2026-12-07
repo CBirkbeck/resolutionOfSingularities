@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.CompositionIdeal
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.LeadingForm
 open MvPolynomial
@@ -17,7 +18,7 @@ lemma exists_repr_pair (φ : κ →+* R) (hs : ∀ (c : κ) (r : R), c • r = �
 
 lemma linearForm_add (l : (Fin M →₀ ℕ) →₀ κ) (G H : MvPolynomial (Fin M) κ) :
     LeadingForm l (G + H) = LeadingForm l G + LeadingForm l H := by
-  simp only [LeadingForm, coeff_add, mul_add]; exact Finsupp.sum_add
+  simp only [LeadingForm, MvPolynomial.coeff_add_apply, mul_add]; exact Finsupp.sum_add
 
 lemma isLinearMap_linearForm (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e : Fin m → κ) (y : Fin m → MvPolynomial (Fin M) κ) :
     LeadingForm l (∑ j, C (e j) * y j) = ∑ j, e j * LeadingForm l (y j) := by
@@ -28,7 +29,7 @@ lemma isLinearMap_linearForm (l : (Fin M →₀ ℕ) →₀ κ) {m : ℕ} (e : F
 
 lemma degree_restrict {N w : ℕ} {G : MvPolynomial (Fin M) κ} (h : G ∈ restrictSupport κ (Swapped (M := M) N w)) :
     G ∈ restrictSupport κ {s : Fin M →₀ ℕ | s.degree ≤ N} :=
-  (restrictSupport_mono κ (fun s hs => hs.1)) h
+  (restrictSupport_mono κ (fun s (hs : s ∈ Swapped (M := M) N w) => hs.1)) h
 
 lemma comp_eq_of_weight_lt {I : Ideal (MvPolynomial (Fin M) κ)} {Cb : Subalgebra κ (MvPolynomial (Fin M) κ)}
     (F : CoordinateFrame I Cb) (l : Fin F.m → (Fin M →₀ ℕ) →₀ κ)

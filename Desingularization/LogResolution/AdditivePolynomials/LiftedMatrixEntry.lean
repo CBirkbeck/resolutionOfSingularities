@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.AdditivePolynomials.IsometricAutomorphism
 open scoped NNReal
 open MvPolynomial
@@ -27,7 +28,7 @@ include hred hL hφ
 
 lemma reductionHom_liftedMatrixEntry (hY : ∀ i, reduceCoeffs U.K' (Yx i) = F.y i) (i i' : Fin F.m) :
     reductionHom hred (liftedMatrixEntry Dh F l Yx i i') = coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) := by
-  rw [liftedMatrixEntry, coeffPairing, map_finsuppSum, ← hY i, ← Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL]
+  rw [liftedMatrixEntry, coeffPairing, Finsupp.sum, (reductionHom hred).map_finsetSum, ← hY i, ← Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL]
   refine Finset.sum_congr rfl fun β _ => ?_
   simp only []
   rw [map_mul, coeff_map, reductionHom_apply, coe_integralTaylorHom, ← hφ, residue_residueLift]
@@ -40,7 +41,7 @@ theorem norm_equiv_sub_liftedMatrixEntry_lt_one (hI : IsReductionKernelIdeal U.K
   let T : MvPolynomial (Fin U.M) (integralSubring U) :=
     substitutedPolynomial Dh.Θ Dh.cc (Yx i) - ∑ i', C (liftedMatrixEntry Dh F l Yx i i') * map (integralTaylorHom U) (Yx i')
   have hmem : map (reductionHom hred) T ∈ U.I.map (map φ₁) := by
-    simp only [T, map_sub, map_sum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL, map_reductionHom_map_integralTaylorHom hred φ₁ hφ, hY,
+    simp only [T, RingHom.map_sub, (MvPolynomial.map (reductionHom hred)).map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_linearSubst_residueMatrix hred φ₁ hL, map_reductionHom_map_integralTaylorHom hred φ₁ hφ, hY,
       reductionHom_liftedMatrixEntry Dh hred φ₁ hL hφ F l Yx hY, ← hΘ']
     exact h3 i
   have hT := (norm_eval₂_frame_lt_one_iff_mem_map_residueIdeal hred φ₁ hL T).2 hmem

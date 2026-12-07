@@ -48,8 +48,6 @@ theorem includeLeft_finiteType :
     (Algebra.TensorProduct.includeLeftRingHom : R →+* R ⊗[k] R).FiniteType := by
   have h : (algebraMap R (R ⊗[k] R)).FiniteType := RingHom.finiteType_algebraMap.mpr inferInstance
   convert h using 1
-  ext x
-  simp [Algebra.TensorProduct.algebraMap_apply]
 
 theorem includeRight_finiteType :
     (Algebra.TensorProduct.includeRight : R →ₐ[k] R ⊗[k] R).toRingHom.FiniteType := by

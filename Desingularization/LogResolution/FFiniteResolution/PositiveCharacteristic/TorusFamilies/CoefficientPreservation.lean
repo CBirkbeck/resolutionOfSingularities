@@ -79,7 +79,8 @@ lemma hasCoeffsIn_weightIdeal_expansion {i : K →ₐ[k] K'} {μ : K'} {τ : K' 
 lemma preserves_weightIdeal (hK : PreservationProperties k) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K'} (hA : PreservesRangeAndScales i μ τ)
     {R : Subalgebra k K'} (hR : Preserves τ (R : Set K')) (l : ℕ) : Preserves τ (Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.weightIdeal i μ l R) := by
   intro f hf
-  exact hK.kspan τ hR (fun f hf => hasCoeffsIn_weightIdeal_expansion hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
+  exact hK.kspan τ hR (fun f (hf : f ∈ {x : K' | x ∈ R ∧ ∃ g, x = i g * μ ^ l}) =>
+    hasCoeffsIn_weightIdeal_expansion hA hR l hf.1 hf.2.choose hf.2.choose_spec) f hf
 
 lemma preserves_torificIdeal (hK : PreservationProperties k) {i : K →ₐ[k] K'} {μ : K'} {τ : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K'} (hA : PreservesRangeAndScales i μ τ)
     {R : Subalgebra k K'} (hR : Preserves τ (R : Set K')) (M : ℕ) : Preserves τ (torificIdeal i μ M R) := by

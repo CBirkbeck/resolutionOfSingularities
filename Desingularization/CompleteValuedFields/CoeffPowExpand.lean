@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.CompleteValuedFields.BoundedSeriesFractionField
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -15,7 +16,7 @@ lemma mvPolynomial_coeff_expand_of_not_dvd (t : MvPolynomial (Fin j) P) (K : Fin
   induction t using MvPolynomial.induction_on' with
   | monomial d r =>
     rw [MvPolynomial.expand_monomial, MvPolynomial.coeff_monomial, if_neg (Ne.symm (hK d))]
-  | add a b ha hb => rw [map_add, MvPolynomial.coeff_add, ha, hb, add_zero]
+  | add a b ha hb => rw [map_add, MvPolynomial.coeff_add_apply, ha, hb, add_zero]
 
 lemma mvPolynomial_coeff_pow_smul (t : MvPolynomial (Fin j) P) (L : Fin j →₀ ℕ) :
     (t ^ p).coeff (p • L) = t.coeff L ^ p := by

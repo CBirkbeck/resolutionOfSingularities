@@ -124,7 +124,6 @@ private theorem ed_spanIn_subset_radical {k₁ K₁ : Type u} [Field k₁] [Fiel
     rw [key _ hxR] at hx
     have := I.radical.mul_mem_left a hx
     convert this using 1
-    exact Subtype.ext (Subalgebra.smul_def a x)
 
 theorem exceptional_divides_in_chart (hCC : CoordinateChart' k) (hP : PermissibleBlowup k) (hMH : MonomialHullEq k) {X : _root_.Desingularization.LogRegularModels.Model k K} {π II C : _root_.Desingularization.LogRegularModels.IdealSheaf k K}
     {ρ₀ : ℕ} (h3 : ResidualPrincipalInput X π II ρ₀) (hG : GoodCenter X π II ρ₀ C) {z z' : Subalgebra k K} (hz : z ∈ X)

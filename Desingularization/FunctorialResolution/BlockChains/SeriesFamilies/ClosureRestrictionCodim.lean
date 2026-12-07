@@ -129,7 +129,7 @@ theorem _root_.Desingularization.FunctorialResolution.BlockChains.BallFamilies.R
   have huu'z : ∀ j, uu' j ∈ z' := fun j => hdom.1 (mem_residueImage ρ hzξ (hUD j))
   refine ⟨l', hl', N - Cξ.r, nn, uu, dd, uu', ?_, fun j => ⟨hmonoN j, hmonoD j, huuz j, huu'z j, hucN j, hucD j⟩, ?_⟩
   · have hlt : Algebra.trdeg k K' < Cardinal.aleph0 :=
-      lt_of_le_of_lt (self_le_add_left _ _) ((htrK ▸ htr).trans_lt (Cardinal.nat_lt_aleph0 _))
+      lt_of_le_of_lt (self_le_add_left _ _) ((htrK ▸ htr).trans_lt (Cardinal.natCast_lt_aleph0 (n := _)))
     obtain ⟨t0, ht0⟩ := Cardinal.lt_aleph0.mp hlt
     rw [ht0] at htrK ⊢
     rw [htrK] at htr

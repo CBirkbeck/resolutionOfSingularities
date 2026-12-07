@@ -69,8 +69,8 @@ theorem h_mem (l : Fin N) : W.h' l ∈ S.subgroup := S.extension_le_ambient (S.l
 theorem sigma_w {σ : S.subgroup ≃+* S.subgroup} (hσ : σ ∈ galoisSubgroup S) (i : Fin N) :
     (σ ⟨W.w i, W.w_mem i⟩ : K) = ∑ l, (σ ⟨W.a i l, W.a_mem i l⟩ : K) * W.h' l := by
   have e : (⟨W.w i, W.w_mem i⟩ : S.subgroup) = ∑ l, (⟨W.a i l, W.a_mem i l⟩ : S.subgroup) * ⟨W.h' l, W.h_mem l⟩ :=
-    Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [W.wdef])
-  rw [e, map_sum, AddSubmonoidClass.coe_finset_sum]
+    Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [W.wdef])
+  rw [e, map_sum, AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨W.h' l, W.h_mem l⟩ (W.hL l)]
 
@@ -98,8 +98,11 @@ theorem w_condition {σ : S.subgroup ≃+* S.subgroup} (hσ : σ ∈ galoisSubgr
     rcases lt_trichotomy l i with h | rfl | h
     · have hc : s l - W.a i l - d * W.a i l ∈ S.P :=
         S.P.sub_mem (S.P.sub_mem (hsP l) (W.aP i l)) (S.P.mul_mem hdP (W.aP i l))
+      have hsub : {k | k ≤ l} ⊆ {k | k < i} := by
+        intro k hk
+        exact lt_of_le_of_lt (show k ≤ l from hk) h
       have hh : W.h' l ∈ Submodule.span S.P (W.w '' {k | k < i}) :=
-        Submodule.span_mono (Set.image_mono fun k (hk : k ≤ l) => lt_of_le_of_lt hk h) (W.span l)
+        Submodule.span_mono (Set.image_mono hsub) (W.span l)
       have := Submodule.smul_mem _ (⟨_, hc⟩ : S.P) hh
       rwa [Algebra.smul_def] at this
     · have : s l - W.a l l - d * W.a l l = 0 := by rw [hd]; field_simp [W.diag l]; ring

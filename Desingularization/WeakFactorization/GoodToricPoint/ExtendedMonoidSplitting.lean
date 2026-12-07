@@ -157,10 +157,12 @@ theorem split_extendedMonoid (Q0 : AddSubmonoid (Fin n → ℤ)) (hu : ∀ i i',
       obtain ⟨a, rfl⟩ := hrange q hq
       exact ⟨a, hq, rfl⟩
   refine ⟨r, f, ψ, AddSubmonoid.comap h Q0, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · obtain ⟨S, hS⟩ := hfg
+  · obtain ⟨S, hS, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq hfg
     have hSsub : ∀ s ∈ (S : Set (Fin n → ℤ)), ∃ a, h a = s := fun s hs =>
       hrange s (hS ▸ AddSubmonoid.subset_closure hs)
-    refine ⟨S.preimage h hinj.injOn, ?_⟩
+    let T := S.preimage h hinj.injOn
+    refine (AddSubmonoid.fg_iff _).2 ⟨(T : Set (Fin r → ℤ)), ?_, T.finite_toSet⟩
+    change AddSubmonoid.closure (↑(S.preimage h hinj.injOn)) = AddSubmonoid.comap h Q0
     apply AddSubmonoid.map_injective_of_injective hinj
     rw [AddMonoidHom.map_mclosure, Finset.coe_preimage, Set.image_preimage_eq_of_subset, hS]
     · ext q

@@ -185,7 +185,7 @@ theorem isReduced_of_etale {A A' : Type u} [CommRing A] [CommRing A'] [Algebra A
     rw [Algebra.TensorProduct.tmul_pow, one_pow, hn, TensorProduct.tmul_zero]
   have h0 : LinearMap.rTensor A' f ((1 : A) ⊗ₜ[A] x) = 0 := by
     apply (TensorProduct.piLeft A A' Kf).injective
-    rw [LinearMap.rTensor_tmul, map_zero]
+    rw [LinearMap.rTensor_tmul, (TensorProduct.piLeft A A' Kf).map_zero]
     funext i
     simpa [f] using hi i
   have h1 : ((1 : A) ⊗ₜ[A] x : A ⊗[A] A') = 0 := hrt (h0.trans (map_zero _).symm)

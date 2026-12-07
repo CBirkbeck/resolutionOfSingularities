@@ -206,7 +206,14 @@ lemma isIntegral_trans_subalgebra {A G : Type*} [CommRing A] [CommRing G] [Algeb
     obtain ⟨p, hp, he⟩ := hy
     refine ⟨p.map ι, hp.map ι, ?_⟩
     rw [eval₂_map]; exact he
-  exact isIntegral_trans y hyC
+  let C := integralClosure R G
+  letI aRC : Algebra R C := C.algebra
+  letI aCG : Algebra C G := C.toAlgebra
+  letI aRG : Algebra R G := R.toAlgebra
+  letI : @IsScalarTower R C G aRC.toSMul aCG.toSMul aRG.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R C G R.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCG aRG (fun _ => rfl)
+  exact isIntegral_trans (A := C) y hyC
 
 variable {A K : Type u} [CommRing A] [CommRing K] [Algebra A K]
 
@@ -527,10 +534,17 @@ theorem localization_isDomain_and_isIntegrallyClosed {Q : BigradedData A K} {�
     rw [IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨sE, hm⟩, hker s hs⟩
   have : IsDomain L := Function.Injective.isDomain ℓ hℓ
-  let : Algebra L S := ℓ.toAlgebra
-  have : IsScalarTower Q.bigradedAlgebra L S := IsScalarTower.of_algebraMap_eq fun x => by
-    rw [RingHom.algebraMap_toAlgebra, IsLocalization.map_eq,
-      IsScalarTower.algebraMap_apply Q.bigradedAlgebra (K ⧸ m.asIdeal)[X][X] S]
+  letI aLS : Algebra L S := ℓ.toAlgebra
+  let aQS : Algebra Q.bigradedAlgebra S := inferInstance
+  letI : Algebra Q.bigradedAlgebra S := aQS
+  letI : SMul Q.bigradedAlgebra S := aQS.toSMul
+  letI : Module Q.bigradedAlgebra S := aQS.toModule
+  let aQL : Algebra Q.bigradedAlgebra L := inferInstance
+  letI : @IsScalarTower Q.bigradedAlgebra L S aQL.toSMul aLS.toSMul aQS.toSMul :=
+    @IsScalarTower.of_algebraMap_eq Q.bigradedAlgebra L S _ _ _ aQL aLS aQS (fun x => by
+      change algebraMap Q.bigradedAlgebra S x = ℓ (algebraMap Q.bigradedAlgebra L x)
+      rw [IsLocalization.map_eq,
+        IsScalarTower.algebraMap_apply Q.bigradedAlgebra (K ⧸ m.asIdeal)[X][X] S])
   have : FaithfulSMul L S := (faithfulSMul_iff_algebraMap_injective L S).mpr hℓ
   have : IsIntegrallyClosedIn L S := by
     refine isIntegrallyClosedIn_iff.mpr ⟨hℓ, fun {x} hx => ?_⟩
@@ -540,13 +554,13 @@ theorem localization_isDomain_and_isIntegrallyClosed {Q : BigradedData A K} {�
     dsimp only at htx
     have hz : IsIntegral Q.bigradedAlgebra (algebraMap (K ⧸ m.asIdeal)[X][X] S (Φ t * y)) := by
       have h4 := htx.mul (isIntegral_algebraMap (R := Q.bigradedAlgebra) (A := S) (x := t'))
+      rw [Submonoid.smul_def, Algebra.smul_def] at h4
       have hspec := IsLocalization.mk'_spec S y (⟨Φ t', ⟨t', ht', rfl⟩⟩ : W)
       change _ * algebraMap _ S (Φ t') = _ at hspec
       have heq : algebraMap (K ⧸ m.asIdeal)[X][X] S (Φ t * y) =
-          (⟨t, ht⟩ : p.primeCompl) • IsLocalization.mk' S y (⟨Φ t', ⟨t', ht', rfl⟩⟩ : W) *
+          algebraMap Q.bigradedAlgebra S t * IsLocalization.mk' S y (⟨Φ t', ⟨t', ht', rfl⟩⟩ : W) *
             algebraMap Q.bigradedAlgebra S t' := by
-        rw [Submonoid.smul_def, Algebra.smul_def,
-          IsScalarTower.algebraMap_apply Q.bigradedAlgebra (K ⧸ m.asIdeal)[X][X] S t,
+        rw [IsScalarTower.algebraMap_apply Q.bigradedAlgebra (K ⧸ m.asIdeal)[X][X] S t,
           IsScalarTower.algebraMap_apply Q.bigradedAlgebra (K ⧸ m.asIdeal)[X][X] S t', mul_assoc]
         change _ = _ * (_ * algebraMap _ S (Φ t'))
         rw [hspec, map_mul]

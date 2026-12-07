@@ -54,7 +54,7 @@ theorem norm_evalPoint_le_one (C : ValuationChart (normValuation Ω) K) {e : ℕ
   induction q using MvPolynomial.induction_on with
   | C z => simpa [evalPoint, restrictPoint_apply] using norm_le_one_of_mem_ring C (coe_chartSubring_mem_ring C z)
   | add q r hq hr =>
-    rw [map_add]
+    rw [RingHom.map_add]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hq hr)
   | mul_X q i hq =>
     rw [map_mul, norm_mul]
@@ -72,7 +72,7 @@ theorem isAdmissiblePoint_evalPoint_of_norm_le_one (C : ValuationChart (normValu
     simpa [evalPoint, restrictPoint_apply] using (show ‖((r : K) : Ω)‖ < 1 by exact_mod_cast h)
   · simp
   · intro x y _ _ hx hy
-    rw [map_add]
+    rw [RingHom.map_add]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
   · intro c x _ hx
     rw [smul_eq_mul, map_mul, norm_mul]

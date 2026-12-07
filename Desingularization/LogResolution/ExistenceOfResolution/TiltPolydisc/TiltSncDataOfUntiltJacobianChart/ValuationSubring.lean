@@ -81,10 +81,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TiltSncDataOfUntiltJacobianChart.fractionRing_isAlgClosed (V : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) [IsDomain O] (hAC : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonicPolynomialsHaveRoots V) : IsAlgClosed (FractionRing O) := by
   refine IsAlgClosed.of_exists_root _ (fun f hmon hirr => ?_)
   have hdeg : 0 < f.natDegree := Irreducible.natDegree_pos hirr
-  obtain ⟨b, hb⟩ := IsLocalization.integerNormalization_map_to_map (nonZeroDivisors O) f
+  obtain ⟨b, hbM, hb⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors O) f
   set g := IsLocalization.integerNormalization (nonZeroDivisors O) f
   have hb0 : algebraMap O (FractionRing O) (b : O) ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective O _)).2 (nonZeroDivisors.ne_zero b.2)
+    (map_ne_zero_iff _ (IsFractionRing.injective O _)).2 (nonZeroDivisors.ne_zero hbM)
   have hgdeg : g.natDegree = f.natDegree := by
     have : (g.map (algebraMap O (FractionRing O))).natDegree = f.natDegree := by
       rw [hb, Polynomial.natDegree_smul_of_smul_regular]

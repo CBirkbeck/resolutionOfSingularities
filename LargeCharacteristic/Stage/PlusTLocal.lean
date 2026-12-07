@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.GeneralStep
 import LargeCharacteristic.Stage.PhaseOneTwist
 import LargeCharacteristic.Stage.QuotientParameters
@@ -711,7 +712,7 @@ theorem plusTLocal_isLocalization :
       intro c
       rw [← IsLocalization.map_eq_zero_iff q.primeCompl (Localization.AtPrime q)]
       have h := congrArg (fun p => p.coeff c) h0
-      simpa using h
+      simpa only [AddMonoidAlgebra.coeff_mapRingHom, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using h
     choose m hm using hc
     let s : st.algebra := ∏ c ∈ (D.plusTLocal_psi0 (x - y)).coeff.support, (m c : st.algebra)
     have hs : s ∈ q.primeCompl := prod_mem fun c _ => (m c).2
@@ -880,9 +881,12 @@ theorem plusTLocal_abstract [IsLocalRing (O ⧸ (Ideal.span (t '' {i | 0 < a i})
   have hc : ∑ j ∈ F, Φ.symm (α j) * v (g j) ∈ maximalIdeal (Localization.AtPrime (((qp.map (algebraMap B A)).map (Ideal.Quotient.mk (Ideal.span {algebraMap B A xT}))).comap eqv)) ^ 2 := by
     have h1 : Φ.symm (∑ j ∈ F, α j * Ideal.Quotient.mk _ (algebraMap B (Localization.AtPrime qp) (z j))) =
         ∑ j ∈ F, Φ.symm (α j) * v (g j) := by
-      rw [map_sum]
+      change Φ.symm.toRingHom (∑ j ∈ F, _) = _
+      rw [RingHom.map_finsetSum]
       refine Finset.sum_congr rfl fun j hj => ?_
-      rw [map_mul, ← (hgv j hj).1, RingEquiv.symm_apply_apply]
+      rw [RingHom.map_mul]
+      change Φ.symm (α j) * Φ.symm _ = _
+      rw [← (hgv j hj).1, RingEquiv.symm_apply_apply]
     rw [← h1, ← hmQ, ← Ideal.map_pow]
     exact Ideal.mem_map_of_mem _ hα
   have h := Ideal.mem_map_of_mem Φ (plusTLocal_indep_comp _ _ F G g (fun j hj => (hgv j hj).2) hinj v hv

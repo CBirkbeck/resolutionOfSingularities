@@ -60,7 +60,7 @@ theorem finite_kummerGradingGroup (H : IsKummerGradingDatum m n I O) : Finite (K
     have h1 := Int.emod_nonneg (a i) hm0.ne'
     have h2 := Int.emod_lt_of_pos (a i) hm0
     omega⟩, ?_⟩
-  refine ULift.ext _ _ ?_
+  refine ULift.ext ?_
   show (QuotientAddGroup.mk _ : KummerLatticeQuotient H.ne_zero I) = QuotientAddGroup.mk a
   rw [QuotientAddGroup.eq]
   have e : -(fun i => (((a i % m).toNat : ℕ) : ℤ)) + a = (m : ℤ) • (fun i => a i / m) := by
@@ -319,7 +319,7 @@ theorem hasNonunitHomogeneousPowers_kummerGradedRing (H : IsKummerGradingDatum m
   have : CharZero L := charZero_of_injective_algebraMap (algebraMap k L).injective
   refine ⟨H.one_le, ?_, ?_⟩
   · rintro ⟨⟨a⟩⟩
-    refine ULift.ext _ _ ?_
+    refine ULift.ext ?_
     show (m • (QuotientAddGroup.mk a : KummerLatticeQuotient H.ne_zero I)) = 0
     rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, ← natCast_zsmul]
     exact natCast_smul_mem_kummerCharacterKernel H a
@@ -339,7 +339,7 @@ theorem hasNonunitHomogeneousPowers_kummerGradedRing (H : IsKummerGradingDatum m
         have := congrArg (fun z : kummerIntegralClosure K O n => (z : L)) hy
         simpa using this)
     apply hχ
-    refine ULift.ext _ _ ?_
+    refine ULift.ext ?_
     rw [← hrep χ]
     exact (QuotientAddGroup.eq_zero_iff _).mpr hmem
 

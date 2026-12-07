@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.Basic
 import LargeCharacteristic.BlowUp.StageChartBasic
 import LargeCharacteristic.Stage.GradedLocal
@@ -97,7 +98,7 @@ theorem stageChartTheta_algebraMap (x : st.algebra) :
 
 theorem stageChartTheta_injective : Function.Injective (st.stageChartTheta c hg) := by
   classical
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨n, b, hb⟩ := IsLocalization.Away.surj (st.stageChartMonomial (c • st.lam) hg) x
   have h0 : st.stageChartBase g b = 0 := by
@@ -187,7 +188,7 @@ def stageChartPsi : blowUpChart (st.J (c • st.lam)) g →+* st.StageChartLoc c
   map_zero' := st.stageChartTheta_injective c hg (by
     rw [stageChartTheta_psiFun, map_zero, ZeroMemClass.coe_zero, AddMonoidAlgebra.single_zero])
   map_add' x y := st.stageChartTheta_injective c hg (by
-    rw [map_add, stageChartTheta_psiFun, stageChartTheta_psiFun, stageChartTheta_psiFun,
+    rw [RingHom.map_add, stageChartTheta_psiFun, stageChartTheta_psiFun, stageChartTheta_psiFun,
       Subalgebra.coe_add, AddMonoidAlgebra.single_add])
 
 theorem stageChartTheta_psi (y : blowUpChart (st.J (c • st.lam)) g) :
@@ -226,7 +227,7 @@ def stageChartPi (x : st.StageChartLoc c hg) : Localization.Away g :=
 
 theorem stageChartPi_add (x y : st.StageChartLoc c hg) :
     st.stageChartPi c hg (x + y) = st.stageChartPi c hg x + st.stageChartPi c hg y := by
-  simp [stageChartPi]
+  simp only [stageChartPi, RingHom.map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
 
 theorem stageChartPi_psi_mul (y : blowUpChart (st.J (c • st.lam)) g) (x : st.StageChartLoc c hg) :
     st.stageChartPi c hg (st.stageChartPsi c hg y * x) = y * st.stageChartPi c hg x := by
@@ -556,7 +557,7 @@ theorem stageChartHom_sum_eq_zero (q : Ideal st.algebra) [q.IsPrime] (hqh : IsHo
     obtain ⟨l, hl, hlq⟩ := Ideal.IsPrime.prod_mem_iff.mp h
     exact htq l hl hlq
   have h0 : algebraMap st.algebra (Localization.AtPrime q) (∑ l ∈ S, w l) = 0 := by
-    rw [map_sum, ← Finset.sum_congr rfl hw, ← Finset.sum_mul, hsum, zero_mul]
+    rw [RingHom.map_finsetSum, ← Finset.sum_congr rfl hw, ← Finset.sum_mul, hsum, zero_mul]
   obtain ⟨e, s, hs, hsq, hsw⟩ := st.stageChart_exists_homogeneous_ann q hqh h0
   intro l₀ hl₀
   have hsw0 : s * w l₀ = 0 := by
@@ -943,11 +944,11 @@ theorem stageChart_expr (b : st.algebra) :
     refine ⟨F * AddMonoidAlgebra.single 0 (algebraMap _ (Localization.AtPrime P) u') +
       F' * AddMonoidAlgebra.single 0 (algebraMap _ (Localization.AtPrime P) u), u * u',
       fun h => (Ideal.IsPrime.mem_or_mem ‹_› h).elim hu hu', ?_⟩
-    simp only [map_add, map_mul, stageChartBigPhi_const]
+    simp only [RingHom.map_add, map_mul, stageChartBigPhi_const]
     rw [← e, ← e']
     ring
   have hzero : E 0 := ⟨0, 1, (Ideal.ne_top_iff_one P).1 Ideal.IsPrime.ne_top', by simp⟩
-  rw [st.stageChart_sum_components b, map_sum]
+  rw [st.stageChart_sum_components b, RingHom.map_finsetSum]
   exact Finset.sum_induction _ E hadd hzero fun l _ =>
     hhom l _ (Laurent.monomial_isHomogeneousOfDegree _ _)
 
@@ -988,11 +989,11 @@ theorem stageChartBigPhi_isLocalization :
   · intro a b hab
     change Φ a = Φ b at hab
     set F := a - b with hFdef
-    have hF : Φ F = 0 := by rw [hFdef, map_sub, hab, sub_self]
+    have hF : Φ F = 0 := by rw [hFdef, RingHom.map_sub, hab, sub_self]
     set S := F.coeff.support
     have hdec := stageChart_laurent_sum F
     have hsum : ∑ l ∈ S, Φ (AddMonoidAlgebra.single l (F.coeff l)) = 0 := by
-      rw [← map_sum, ← hdec, hF]
+      rw [← RingHom.map_finsetSum, ← hdec, hF]
     have hzero := st.stageChartHom_sum_eq_zero q hq.2.1
       (fun l => Φ (AddMonoidAlgebra.single l (F.coeff l)))
       (fun l _ => st.stageChartBigPhi_single_hom c hg q hg' P hqP hS2 hc1 hq hfree l _) hsum
@@ -1447,8 +1448,8 @@ theorem AffineStage.stageChartTauFree_isRegular (st : AffineStage R r) (hS1 : st
     rw [this]
     exact Ideal.mul_mem_right _ _ hsx
   have : q'.LiesOver x := ⟨hxq'.symm⟩
-  let := Localization.AtPrime.algebraOfLiesOver x q'
-  have : Localization.AtPrime.IsLiesOverAlgebra x q' := ⟨rfl⟩
+  letI := Localization.AtPrime.algebraOfLiesOver x q'
+  have : IsScalarTower R (Localization.AtPrime x) (Localization.AtPrime q') := inferInstance
   have : IsLocalHom (algebraMap (Localization.AtPrime x) (Localization.AtPrime q')) := by
     rw [RingHom.algebraMap_toAlgebra]
     exact Localization.isLocalHom_localRingHom x q' (algebraMap R (Laurent R r)) Ideal.LiesOver.over
@@ -1618,8 +1619,8 @@ theorem AffineStage.stageChart_principal_local (st : AffineStage R r) (hS1 : st.
     ∃ g₀ : R,
       (II.map (algebraMap R (blowUpChart (st.J (c • st.lam)) g))).map
           (algebraMap _ (Localization.AtPrime P)) =
-        Ideal.span {algebraMap _ (Localization.AtPrime P)
-          (algebraMap R (blowUpChart (st.J (c • st.lam)) g) g₀)} ∧
+        Ideal.span {(algebraMap _ (Localization.AtPrime P)
+          (algebraMap R (blowUpChart (st.J (c • st.lam)) g) g₀))} ∧
       algebraMap _ (Localization.AtPrime P) (algebraMap R (blowUpChart (st.J (c • st.lam)) g) g₀)
         ∈ nonZeroDivisors (Localization.AtPrime P) := by
   obtain ⟨q, hq, hg', hqP⟩ := st.stageChart_exists_liesOver_aux c hg hS2 hc1 hc P
@@ -1667,7 +1668,7 @@ theorem AffineStage.stageChart_principal_local (st : AffineStage R r) (hS1 : st.
 
   have hdomO : IsDomain (Localization.AtPrime q) := st.isDomain_localization hS3 q hq.2.2
   have hinj : Function.Injective φ := by
-    refine (injective_iff_map_eq_zero φ).2 fun a ha => ?_
+    refine (RingHom.injective_iff_map_eq_zero φ).2 fun a ha => ?_
     have := hcm ⊥
     rw [Ideal.map_bot] at this
     rw [← Ideal.mem_bot, ← this, Ideal.mem_comap, ha]

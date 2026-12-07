@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.OrthonormalFrames.TateClosure
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -123,7 +124,7 @@ lemma norm_evalIntegral_lt_one_iff (hG : IsGaussVariables P w) (G : MvPolynomial
   constructor
   · intro h
     ext I
-    rw [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     by_contra hne
     have h1 := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).1 hne
     have h2 := norm_coeff_le_norm_eval₂_of_isGaussVariables hG (MvPolynomial.map (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P).subtype G) I
@@ -136,7 +137,7 @@ lemma norm_evalIntegral_lt_one_iff (hG : IsGaussVariables P w) (G : MvPolynomial
     rw [MvPolynomial.coeff_map]
     have h0 : IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) (G.coeff I) = 0 := by
       have := congrArg (MvPolynomial.coeff I) h
-      rwa [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+      rwa [reduction, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
     have h1 : ¬ ‖((G.coeff I : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) : P)‖ = 1 := fun h1 => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.residue_ne_zero_iff_norm_eq_one _).2 h1 h0
     exact lt_of_le_of_ne (norm_integersToField_le_one _) h1
 

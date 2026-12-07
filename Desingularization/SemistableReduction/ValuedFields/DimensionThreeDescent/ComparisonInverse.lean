@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.ShiftFiltration
 open scoped Topology
 open MvPolynomial Filter

@@ -12,7 +12,7 @@ variable {n : ℕ} {S : Type w} [CommRing S]
 noncomputable def vanishingLogCoordinates (V : PerfectCompleteValuation p O) (C : StrictLogChart p n S) (τ₀ : Fin n → O) : Finset (Fin n) :=
   C.xs.filter fun i => V.v (τ₀ i) < 1
 
-def vanishingLogCoordinateIdeal (V : PerfectCompleteValuation p O) (C : StrictLogChart p n S) (τ₀ : Fin n → O) : Ideal S :=
+noncomputable def vanishingLogCoordinateIdeal (V : PerfectCompleteValuation p O) (C : StrictLogChart p n S) (τ₀ : Fin n → O) : Ideal S :=
   Ideal.span (insert (p : S) (C.coord '' (vanishingLogCoordinates V C τ₀ : Set (Fin n))))
 
 def MonomialExpansionModuloDivisor (V : PerfectCompleteValuation p O) (n : ℕ) (S : Type w) [CommRing S] : Prop :=

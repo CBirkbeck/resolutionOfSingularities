@@ -116,7 +116,8 @@ lemma exists_basis {M : Set (Fin s → MvPowerSeries (Fin r) E)} (hM : Restricti
     {ρ | 1 / 2 ≤ ‖coeff (g β) ρ‖ ∧ ‖coeff (g β) ρ‖ < 1}
   have hV : V.Finite := Set.Finite.biUnion hBs fun β hβ =>
     ((finite_setOf_norm_coeff_ge (hM.restr _ (hgM β hβ)) (by norm_num : (0 : ℝ) < 1 / 2)).subset
-      fun ρ h => h.1).image _
+      (t := {ρ | 1 / 2 ≤ ‖coeff (g β) ρ‖ ∧ ‖coeff (g β) ρ‖ < 1})
+      fun _ h => h.1).image _
   have hV1 : ∀ w ∈ V, w < 1 := by
     intro w hw
     simp only [V, Set.mem_iUnion, Set.mem_image] at hw

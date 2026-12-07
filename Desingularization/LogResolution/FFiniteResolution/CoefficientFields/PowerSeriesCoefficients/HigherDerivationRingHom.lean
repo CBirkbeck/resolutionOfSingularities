@@ -99,7 +99,7 @@ theorem apply_eq_self_of_pSpansWithin {p : ℕ} [Fact p.Prime] [CharP Ω p] (A :
       have hm : w (PBasisAndFrobeniusFiniteness.pMonomial p t I) ≤ 1 := by
         unfold PBasisAndFrobeniusFiniteness.pMonomial
         rw [map_prod]
-        exact Finset.prod_le_one (fun _ _ => zero_le) (fun i _ => by
+        exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun i _ => by
           rw [map_pow]; exact pow_le_one₀ zero_le (hA1 _ (ht i)))
       have hb : w (T ⟨B I, hB I⟩ - B I) ^ p ≤ r ^ (p ^ (m + 1)) := by
         rw [pow_succ, pow_mul]

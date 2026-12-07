@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.GaussTupleAlgHomExtension
 import Desingularization.LogResolution.StableChartRefinement.PushedEmbedding
 open Set MvPolynomial IntermediateField
@@ -30,7 +31,7 @@ theorem exists_mvPolynomial_eval₂_eq_of_mem_sup_adjoin {K : IntermediateField 
       add_mem' := by
         rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
         refine ⟨p + q, fun d => ?_, by rw [eval₂_add]⟩
-        rw [coeff_add]; push_cast
+        rw [MvPolynomial.coeff_add_apply]; push_cast
         exact Subalgebra.add_mem _ (hp _) (hq _)
       algebraMap_mem' := fun c => by
         refine ⟨C (algebraMap k K c), fun d => ?_, by simp⟩
@@ -57,7 +58,7 @@ theorem norm_eval₂_le_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {
   rw [Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.eval₂_eq_sum_support]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun d _ => ?_
   rw [norm_mul, norm_prod]
-  exact mul_le_one₀ (hp d) (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  exact mul_le_one₀ (hp d) (Finset.prod_nonneg fun _ _ => norm_nonneg _) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i))
 
 theorem norm_eval₂_lt_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)
@@ -66,7 +67,7 @@ theorem norm_eval₂_lt_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {
   refine norm_sum_lt_of_forall_lt _ _ zero_lt_one fun d _ => ?_
   rw [norm_mul, norm_prod]
   calc ‖φ (p.coeff d)‖ * ∏ i, ‖a i ^ d i‖ ≤ ‖φ (p.coeff d)‖ * 1 :=
-        mul_le_mul_of_nonneg_left (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+        mul_le_mul_of_nonneg_left (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
           fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (ha i)) (norm_nonneg _)
     _ < 1 := by rw [mul_one]; exact hp d
 

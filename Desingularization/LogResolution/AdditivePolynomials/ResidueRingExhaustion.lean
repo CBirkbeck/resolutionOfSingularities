@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.ReducedFrameMatrix
 open MvPolynomial
 
@@ -61,7 +62,7 @@ theorem mem_exhaustion_of_residueRingMap_reduction_eq [Infinite (Desingularizati
     rw [hy t, ht'] at e
     simp only [r, map_sum, map_mul, map_pow, residueRingMap_residueFieldToResidueRing U (A.grp.iso θ hθ) hmθ,
       residueRingMap_residueFieldToResidueRing U (isIsometry_of_mem_exhaustion U A n ε₀ ε₀.2) hmε] at e
-    rw [Polynomial.IsRoot, Polynomial.eval_finset_sum]
+    rw [Polynomial.IsRoot, Polynomial.eval_finsetSum]
     simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X, d]
     rw [← sub_eq_zero, ← Finset.sum_sub_distrib] at e
     rw [← e]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.CodimOne.CurvesInputs.HenselianSubalgebraBasics
 import Foliation.Curves.Local.NormalModule.RelativeAlgebraicClosure
 import Foliation.CodimOne.CurvesInputs.StandardRingHypotheses

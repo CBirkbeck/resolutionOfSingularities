@@ -80,9 +80,9 @@ theorem transverseCutOfLocalBlowup_of_logChart (k : Type u) [Field k] [Desingula
       rw [SetLike.mem_coe, LogCharts.LogBlowupPoints.mem_monomialSubmonoid, hDeq]
       exact Algebra.subset_adjoin (Or.inr ⟨a, ha, rfl⟩)
   have hMFG : M.FG := by
-    obtain ⟨s, hs⟩ := hch.2.1
-    refine ⟨s ∪ hDfin.toFinset, ?_⟩
-    rw [Finset.coe_union, AddSubmonoid.closure_union, hs, Set.Finite.coe_toFinset]
+    obtain ⟨s, hs, hsfin⟩ := (AddSubmonoid.fg_iff Q).1 hch.2.1
+    refine (AddSubmonoid.fg_iff M).2 ⟨s ∪ _, ?_, hsfin.union hDfin⟩
+    rw [AddSubmonoid.closure_union, hs]
   have hQ'FG : Q'.FG :=
     _root_.Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.fg_saturation M hMFG
   have hMQ' : M ≤ Q' :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import LargeCharacteristic.RealValuation
 import LargeCharacteristic.Foundations.Cohen
@@ -961,7 +962,7 @@ private theorem regularMonomial_leading [IsLocalRing R] (z : Fin n → R) (w : F
 
 private theorem regularMonomial_weight_eq (w : Fin n → ℝ) (γ : Fin n → ℕ) :
     Finsupp.weight w (Finsupp.equivFunOnFinite.symm γ) = regularMonomial_wt w γ := by
-  rw [Finsupp.weight_apply, Finsupp.sum_fintype _ _ (fun i => zero_smul ℕ (w i))]
+  rw [Finsupp.weight_apply, Finsupp.sum_fintype _ (fun i (c : ℕ) => c • w i) (fun i => zero_smul ℕ (w i))]
   simp [regularMonomial_wt, nsmul_eq_mul]
 
 private theorem regularMonomial_eval_monomial (z : Fin n → R) (γ : Fin n → ℕ) (a : R) :
@@ -1046,7 +1047,7 @@ private theorem regularMonomial_mul_not_mem [IsRegularLocalRing R] (z : Fin n �
       exact hab
   have hmapT : MvPolynomial.map (IsLocalRing.residue R) (P * Q) = 0 := by
     ext d
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     by_cases hd : d ∈ (P * Q).support
     · exact (IsLocalRing.residue_eq_zero_iff _).mpr (hcoef d hd)
     · rw [MvPolynomial.mem_support_iff, not_not] at hd
@@ -1054,13 +1055,13 @@ private theorem regularMonomial_mul_not_mem [IsRegularLocalRing R] (z : Fin n �
   have hPne : MvPolynomial.map (IsLocalRing.residue R) P ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm γ0)) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, hP,
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, hP,
       regularMonomial_coeff_sum_monomial Γ r hγ0] at this
     exact hr0 ((IsLocalRing.residue_eq_zero_iff _).mp this)
   have hQne : MvPolynomial.map (IsLocalRing.residue R) Q ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm δ0)) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, hQ,
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, hQ,
       regularMonomial_coeff_sum_monomial Δ q hδ0] at this
     exact hq0 ((IsLocalRing.residue_eq_zero_iff _).mp this)
   rw [map_mul] at hmapT

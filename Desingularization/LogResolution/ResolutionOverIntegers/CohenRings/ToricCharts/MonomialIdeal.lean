@@ -160,7 +160,7 @@ theorem mem_nonunitMonomialIdeal_iff_map_mem (H : FlatToricBoundaryHypotheses UL
     (x : K) ∈ nonunitMonomialIdeal R e Q ↔ φ x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt.{u} Q (LocalizationQuotient z FF) (nonUnitExponents ULiftInt.{u} Q S z) := by
   have := isLocalRing_localizationQuotient H
   rw [nonunitMonomialIdeal_eq_image_monomialIdeal H R e φ hQR hchi, Subtype.val_injective.mem_set_image,
-    ← map_monomialIdeal R e φ hQR hchi (fun q hq => hq.1)]
+    ← map_monomialIdeal R e φ hQR hchi (fun q (hq : q ∈ nonUnitExponents ULiftInt.{u} Q S z) => hq.1)]
   exact ⟨fun h => Ideal.mem_map_of_mem φ h, mem_of_map_mem_map_of_flat φ hf _⟩
 
 end

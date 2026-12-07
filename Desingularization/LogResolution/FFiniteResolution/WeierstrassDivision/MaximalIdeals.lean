@@ -694,7 +694,7 @@ lemma coe_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a))
     (polynomialEvalXLast hS hC a p : MvPowerSeries (Fin (a + 1)) Ω) = ∑ j ∈ Finset.range (p.natDegree + 1),
       castSuccRename a (p.coeff j : MvPowerSeries (Fin a) Ω) * X (Fin.last a) ^ j := by
   rw [polynomialEvalXLast, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_eq_sum_range]
-  simp only [AddSubmonoidClass.coe_finset_sum, Subring.coe_mul, SubmonoidClass.coe_pow]
+  simp only [AddSubmonoidClass.coe_finsetSum, Subring.coe_mul, SubmonoidClass.coe_pow]
   rfl
 
 lemma coeff_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a)) (m : Fin (a + 1) →₀ ℕ) :
@@ -728,7 +728,7 @@ lemma coe_polynomialEvalXLast_sum_C_mul_X_pow {a D : ℕ} (cs : Fin D → substS
       ∑ j : Fin D, castSuccRename a (cs j : MvPowerSeries (Fin a) Ω) * X (Fin.last a) ^ (j : ℕ) := by
   rw [map_sum]
   simp only [map_mul, map_pow, polynomialEvalXLast, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, Polynomial.eval₂_X,
-    AddSubmonoidClass.coe_finset_sum, Subring.coe_mul, SubmonoidClass.coe_pow]
+    AddSubmonoidClass.coe_finsetSum, Subring.coe_mul, SubmonoidClass.coe_pow]
   rfl
 
 noncomputable def constantCoeffRingHom (a : ℕ) : substSeries F₁ hS a →+* Ω := (constantCoeff : MvPowerSeries (Fin a) Ω →+* Ω).comp (substSeries F₁ hS a).subtype

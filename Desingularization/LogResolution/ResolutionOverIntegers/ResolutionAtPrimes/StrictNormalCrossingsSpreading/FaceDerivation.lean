@@ -67,7 +67,7 @@ theorem memFace_sum (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b) = κ a * κ b) 
 theorem exists_isGeneratingOffFace (hmul : ∀ a ∈ Q, ∀ b ∈ Q, κ (a + b) = κ a * κ b) (h0 : κ 0 = 1) (hQ : Q.FG) :
     ∃ T, IsGeneratingOffFace Q κ T := by
   classical
-  obtain ⟨G, hG⟩ := hQ
+  obtain ⟨G, hG, -⟩ := hQ.exists_minimal_closure_eq
   have hGQ : ∀ g ∈ G, g ∈ Q := fun g hg => by rw [← hG]; exact AddSubmonoid.subset_closure (Finset.mem_coe.2 hg)
   refine ⟨G.filter (fun g => ¬ MemFace Q κ g), fun u hu => ?_, fun a ha => ?_⟩
   · rw [Finset.mem_filter] at hu

@@ -37,8 +37,6 @@ lemma span_subset_radical {R : Subalgebra vk.integer K} {S J : Set K} (h : S ⊆
     · rw [Subalgebra.smul_def]; exact mul_mem a.2 hx1
     · have := Ideal.mul_mem_left _ a hx2
       convert this using 1
-      apply Subtype.ext
-      simp [Subalgebra.smul_def]
 
 lemma span_subset_span_of_le {R R' : Subalgebra vk.integer K} (h : R ≤ R') {S : Set K} : span R S ⊆ span R' S := by
   intro x hx
@@ -51,7 +49,6 @@ lemma span_subset_span_of_le {R R' : Subalgebra vk.integer K} (h : R ≤ R') {S 
   | smul a x _ hx =>
     have := Submodule.smul_mem _ (⟨(a : K), h a.2⟩ : R') hx
     convert this using 1
-    simp [Subalgebra.smul_def]
 
 lemma radical_subset_radical_of_le {R R' : Subalgebra vk.integer K} (h : R ≤ R') {S : Set K} : radical R S ⊆ radical R' S := by
   rintro f ⟨hf, n, hn⟩

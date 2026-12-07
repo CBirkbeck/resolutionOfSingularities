@@ -88,7 +88,7 @@ theorem mk_comp_shiftedCoordinateEval (e : Desingularization.AbsorbingWords.Real
   refine MvPolynomial.ringHom_ext (fun c => ?_) (fun l => ?_)
   · simp [shiftedCoordinateEval, coordinateEval]
   · simp only [shiftedCoordinateEval, coordinateEval, RingHom.coe_comp, Function.comp_apply, eval₂Hom_X', shiftedCoordinates]
-    rw [map_add]
+    rw [RingHom.map_add]
     split_ifs
     · have : (C (toInteger (e * u) he he'.le) * X 0 : ValuationIntegerPolynomialRing K u) ∈ maxIdealPolynomial K u :=
         Ideal.mul_mem_right _ _ (C_mem_maxIdealPolynomial_of_norm_lt_one u _ he')
@@ -156,7 +156,7 @@ theorem exists_mul_derivative_eval_sub_one_mem_maxIdealPolynomial (e : Desingula
     exact_mod_cast h2
   obtain ⟨du, hdu⟩ := hd
   refine ⟨C (↑du⁻¹ : (valuationAdjoin K u).integer), ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, Polynomial.derivative_map,
+  rw [← Ideal.Quotient.eq_zero_iff_mem, RingHom.map_sub, map_mul, Polynomial.derivative_map,
     mk_eval_map_shiftedCoordinateEval Ch j u htriv e he he', ← map_mul, ← map_mul, ← hdu, Units.inv_mul, map_one, map_one,
     sub_self]
 

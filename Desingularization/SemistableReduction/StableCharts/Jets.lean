@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.ScaledCoefficientsOfTranslation
 open IntermediateField Polynomial
 open scoped NNReal
@@ -13,7 +14,7 @@ noncomputable def jet (f : L) (E : ℕ) : Ω := (PowerSeries.trunc E (A.τ f)).e
 def TailsMem (f : L) : Prop := ∀ E, (g f - jet A z aj f E) / z ^ E ∈ S
 
 theorem jet_eq_sum (f : L) (E : ℕ) : jet A z aj f E = ∑ e ∈ Finset.range E, A.coeff e f * (z * aj) ^ e := by
-  rw [jet, PowerSeries.trunc_apply, Polynomial.eval₂_finset_sum, Finset.range_eq_Ico]
+  rw [jet, PowerSeries.trunc_apply, Polynomial.eval₂_finsetSum, Finset.range_eq_Ico]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Polynomial.eval₂_monomial]; rfl
 

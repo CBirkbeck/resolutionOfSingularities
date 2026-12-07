@@ -133,7 +133,8 @@ theorem blowupChart_coordinates {p : ℕ} {k : Type u} [Field k] [CharZero k] {�
   set N := Gf.natDegree with hNdef
   set Tl : Polynomial Ω := ∑ i ∈ Finset.range N, Polynomial.monomial i (g i) with hTl
   have hTlc : ∀ m, Tl.coeff m = if m < N then g m else 0 := by
-    intro m; simp [hTl, coeff_monomial]
+    intro m; simp only [hTl, finsetSum_coeff, Polynomial.coeff_monomial_apply,
+      Finset.sum_ite_eq', Finset.mem_range]
   have hTld : Tl.degree < N := (degree_lt_iff_coeff_zero _ _).2 fun m hm => by
     rw [hTlc, if_neg (not_lt.2 hm)]
   have hGm : (X ^ N + Tl).Monic := monic_X_pow_add hTld

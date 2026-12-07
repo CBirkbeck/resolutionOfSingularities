@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.LocalizationUnitNorm
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -32,7 +33,7 @@ theorem exists_mvPolynomial_eval₂_eq_of_mem_adjoin (i : K →ₐ[k] K') (v : F
   | add x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy
-    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add]; exact R₀.add_mem (hP d) (hQ d),
+    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add_apply]; exact R₀.add_mem (hP d) (hQ d),
       by rw [MvPolynomial.eval₂_add]⟩
   | mul x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
@@ -71,6 +72,6 @@ theorem radiusPow_nonneg (hc0 : ∀ a, 0 ≤ c a) (d : Fin s →₀ ℕ) : 0 ≤
   Finset.prod_nonneg fun a _ => pow_nonneg (hc0 a) _
 
 theorem radiusPow_le_one (hc0 : ∀ a, 0 ≤ c a) (hc1 : ∀ a, c a ≤ 1) (d : Fin s →₀ ℕ) : radiusPow c d ≤ 1 :=
-  Finset.prod_le_one (fun a _ => pow_nonneg (hc0 a) _) fun a _ => pow_le_one₀ (hc0 a) (hc1 a)
+  Finset.prod_le_one₀ (fun a _ => pow_nonneg (hc0 a) _) fun a _ => pow_le_one₀ (hc0 a) (hc1 a)
 
 end Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.LocalizationUnitNorm

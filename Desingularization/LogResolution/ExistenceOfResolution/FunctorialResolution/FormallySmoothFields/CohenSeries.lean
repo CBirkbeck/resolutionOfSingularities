@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.PolynomialLifts
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.TruncatedRings
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.TruncationSurjectivity
@@ -76,7 +77,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.F
     have hP := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.polynomialToTruncated_truncatedPreimage p R γ hγ α.degree r
     have hP' := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.polynomialToTruncated_truncatedPreimage p R γ hγ α.degree r'
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.coeff_cohenSeries_eq p R γ hγ hQR α.degree (P + P') (r + r') (by rw [map_add, map_add, hP, hP']) α le_rfl,
-      coeff_add, map_add, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.coeff_cohenSeries_eq p R γ hγ hQR α.degree P r hP α le_rfl,
+      (MvPowerSeries.coeff α).map_add, MvPolynomial.coeff_add_apply, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.coeff_cohenSeries_eq p R γ hγ hQR α.degree P r hP α le_rfl,
       _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.coeff_cohenSeries_eq p R γ hγ hQR α.degree P' r' hP' α le_rfl]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.FormallySmoothFields.coeff_cohenMap (r : R) (α : Fin d →₀ ℕ) :

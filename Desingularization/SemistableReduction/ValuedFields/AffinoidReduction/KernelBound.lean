@@ -27,7 +27,7 @@ theorem exists_kernel_bound {P : Type u} [Field P] (S T : Subfield P) (hST : S ‚
         map_sum T.subtype _ _]
       rfl
     have h1 := congrArg (fun t => ((b.repr t) (F.equivFin.symm l).1 : P)) h0
-    simp only [map_sum, map_smul, Finsupp.coe_finset_sum, Finset.sum_apply, Finsupp.smul_apply,
+    simp only [map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
       smul_eq_mul, map_zero, Finsupp.coe_zero, Pi.zero_apply, ZeroMemClass.coe_zero] at h1
     rw [‚Üê h1]
     push_cast

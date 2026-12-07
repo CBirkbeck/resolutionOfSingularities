@@ -208,7 +208,7 @@ theorem exists_uniformizer_height_one (P : Ideal A) [hPp : P.IsPrime] (hht : P.h
   have hnf : ¬ IsField D := by
     rw [isField_iff_maximalIdeal_eq, hmax, Ideal.span_singleton_eq_bot]; exact hp0D
   have hdvr : IsDiscreteValuationRing D :=
-    ((IsDiscreteValuationRing.TFAE D hnf).out 0 4).mpr (show (maximalIdeal D).IsPrincipal from ⟨⟨_, hmax⟩⟩)
+    ((IsDiscreteValuationRing.TFAE D hnf).out 1 5).mpr (show (maximalIdeal D).IsPrincipal from ⟨⟨_, hmax⟩⟩)
   have hirr : Irreducible (algebraMap A D p0) :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mpr hmax
 

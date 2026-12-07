@@ -191,9 +191,9 @@ lemma nonempty_logCoordinates_of_mem_spec_dilatationChart (k : Type u) [Field k]
       · simp only [Pi.sub_apply, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply, hvdef, Fin.snoc_last]
         linarith
   have hFG : Q''.FG := by
-    obtain ⟨S, hS⟩ := hP.2.1
-    refine ⟨S ∪ {v}, ?_⟩
-    rw [Finset.coe_union, Finset.coe_singleton, AddSubmonoid.closure_union, hS]
+    obtain ⟨S, hS, hfin⟩ := (AddSubmonoid.fg_iff Q').1 hP.2.1
+    refine (AddSubmonoid.fg_iff Q'').2 ⟨S ∪ {v}, ?_, hfin.union (Set.finite_singleton _)⟩
+    rw [AddSubmonoid.closure_union, hS]
   set A2 := Algebra.adjoin k (↑A1 ∪ {f | ∃ a ∈ Q'', f = Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e' a}) with hA2
   have hvQ'' : v ∈ Q'' := AddSubmonoid.mem_sup_right (AddSubmonoid.subset_closure rfl)
   have hA12 : ∀ x ∈ A1, x ∈ A2 := fun x hx => Algebra.subset_adjoin (Or.inl hx)

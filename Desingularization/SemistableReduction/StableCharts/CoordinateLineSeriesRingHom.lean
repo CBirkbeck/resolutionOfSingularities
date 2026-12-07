@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.StableCharts.PowerSeriesUnitBall
 open IntermediateField
 open scoped NNReal
@@ -48,6 +49,7 @@ noncomputable def axisSeriesEval (f : axisRing A) : Ω := ∑' e, π₂ (axisCoe
 variable {π₂ ζ} (hπ : ∀ x, ‖π₂ x‖ ≤ 1) (hζ : ‖ζ‖ < 1)
 include hπ hζ
 
+set_option maxHeartbeats 850000 in
 noncomputable def axisSeriesRingHom [CompleteSpace Ω] : axisRing A →+* Ω where
   toFun := axisSeriesEval A C hS π₂ ζ
   map_one' := by
@@ -59,12 +61,16 @@ noncomputable def axisSeriesRingHom [CompleteSpace Ω] : axisRing A →+* Ω whe
     simp [axisCoeffChart_zero]
   map_add' f g := by
     unfold axisSeriesEval
-    simp only [axisCoeffChart_add, map_add]
-    exact tsum_add_mul_pow_eq_add (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [axisCoeffChart_add, RingHom.map_add]
+    exact tsum_add_mul_pow_eq_add
+      (a := fun e => π₂ (axisCoeffChart A C hS f e)) (b := fun e => π₂ (axisCoeffChart A C hS g e))
+      (fun e => hπ _) (fun e => hπ _) hζ
   map_mul' f g := by
     unfold axisSeriesEval
-    simp only [axisCoeffChart_mul, map_sum, map_mul]
-    exact tsum_antidiagonal_mul_pow_eq_mul (fun e => hπ _) (fun e => hπ _) hζ
+    simp only [axisCoeffChart_mul, RingHom.map_finsetSum, map_mul]
+    exact tsum_antidiagonal_mul_pow_eq_mul
+      (a := fun e => π₂ (axisCoeffChart A C hS f e)) (b := fun e => π₂ (axisCoeffChart A C hS g e))
+      (fun e => hπ _) (fun e => hπ _) hζ
 
 theorem axisSeriesRingHom_apply [CompleteSpace Ω] (f : axisRing A) : axisSeriesRingHom A C hS hπ hζ f = ∑' e, π₂ (axisCoeffChart A C hS f e) * ζ ^ e := rfl
 

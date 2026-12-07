@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ValuationCharts.FFiniteCharts.FieldCharts
 open IntermediateField
 open scoped NNReal

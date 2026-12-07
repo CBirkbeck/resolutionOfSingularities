@@ -38,7 +38,7 @@ theorem exists_expansion_map_eq_sum (R : Subalgebra Λ K) (e : Fin r → Kˣ) (�
       φ y = ∑ q ∈ s, monomialOrZero ULiftInt.{u} Q (LocalizationQuotient z FF) q * coeffPushforward R φ h q := by
   classical
   refine ⟨∑ q ∈ s, (if hq : q ∈ Q ∧ h q ∈ R then (⟨unitMonomial e q, hQR q hq.1⟩ : R) * ⟨h q, hq.2⟩ else 0), ?_, ?_⟩
-  · rw [AddSubmonoidClass.coe_finset_sum]
+  · rw [AddSubmonoidClass.coe_finsetSum]
     refine Finset.sum_congr rfl fun q hq => ?_
     rw [dif_pos ⟨hsQ hq, hR q hq⟩]
     rfl

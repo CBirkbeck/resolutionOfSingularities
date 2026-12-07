@@ -392,7 +392,7 @@ private theorem dropMu_rank_eq {R S G Q : Type*} [CommRing R] [IsDomain R] [Comm
 
   have hH : IsHausdorff I (S ⊗[R] G) := by
     refine IsHausdorff.of_le_jacobson I _ (hIm.trans ?_)
-    rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+    rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
   have hinj : Function.Injective Φ := by
     rw [injective_iff_map_eq_zero]
     intro z hz
@@ -1045,9 +1045,8 @@ private theorem dropMu_approx (hS : IsLogDropData (e := e) p₀ d g x Y u w N nY
   rw [← map_maximalIdeal_of_surjective (dropMumkQ x Y e N nY nE) Ideal.Quotient.mk_surjective,
     ← Ideal.map_pow]
   have : Ideal.Quotient.mk _ zz - dropMumkQ x Y e N nY nE (dropMuιD x Y e N nY nE b) =
-      dropMumkQ x Y e N nY nE (zz - dropMuιD x Y e N nY nE b) := by
-    rw [map_sub]
-    rfl
+      dropMumkQ x Y e N nY nE (zz - dropMuιD x Y e N nY nE b) :=
+    ((dropMumkQ x Y e N nY nE).map_sub _ _).symm
   rw [this]
   exact Ideal.mem_map_of_mem _ hb
 
@@ -1399,12 +1398,12 @@ theorem dropMu_mem_logMuRanks (hS : IsLogDropData (e := e) p₀ d g x Y u w N nY
             (b - algebraMap D (logVertexAlgebra x Y e N nY nE) d')) +
           dropMuιAQ x Y e N nY nE (Ideal.Quotient.mk _ d' -
             ιA (residue (logConeBase x Y e N nY nE) (Ideal.Quotient.mk _ d'))) := by
-      rw [hψC', map_sub, map_sub, dropMu_ιG_mk, map_sub, dropMu_ιAQ_mk]
+      rw [hψC', RingHom.map_sub, RingHom.map_sub, dropMu_ιG_mk, RingHom.map_sub, dropMu_ιAQ_mk]
       ring
     rw [e1]
     refine Ideal.add_mem _ (Ideal.add_mem _ (hIQ hgg) (hVm _ hd'))
       (dropMu_ιAQ_max hL' hG hAm ?_)
-    rw [← residue_eq_zero_iff, map_sub, hιA, sub_self]
+    rw [← residue_eq_zero_iff, RingHom.map_sub, hιA, sub_self]
   refine ⟨0, ResidueField (logConeBase x Y e N nY nE), inferInstance, a + f, ψ, ?_, hψinj, hψfin,
     ?_, ?_, ?_, ?_, ?_⟩
   · rw [hdim, hS.lift.2.1]

@@ -95,7 +95,7 @@ noncomputable def FunctionFieldForm.extendedMaximalIdeal (L : FunctionFieldForm 
 noncomputable def FunctionFieldForm.baseChangeLocalization (L : FunctionFieldForm g K) (S : Subalgebra kk L.formField) : Subalgebra g.vE.integer K :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt (L.baseChangeSubalgebra S) (L.extendedMaximalIdeal S)
 
-def FunctionFieldForm.spanImage (L : FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) (I' : Set L.formField) : Set K :=
+noncomputable def FunctionFieldForm.spanImage (L : FunctionFieldForm g K) (R : Subalgebra g.vE.integer K) (I' : Set L.formField) : Set K :=
   Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span R (L.incl '' I')
 
 def IsChartDefinedOver (L : FunctionFieldForm g K) (A : Subalgebra g.vE.integer K) : Prop := A = L.baseChangeSubalgebra (L.comapSubalgebra A)

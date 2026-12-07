@@ -83,6 +83,6 @@ theorem gaussNorm_subst_le (hA : CoeffSpanProperties k) (hG : GaussNormPropertie
   have h2 := hA.coefIn_subst hg hS
   apply gaussNorm_le
   intro d
-  exact (hG.span_le (hG.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hw) (fun x hx => hx.1) ht0 (fun x hx => hx.2)).1 _ (h2 d)
+  exact (hG.span_le (hG.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hw) (fun x (hx : x ∈ S) => hx.1) ht0 (fun x (hx : x ∈ S) => hx.2)).1 _ (h2 d)
 
 end Desingularization.SemistableReduction.CubeTranslations.RhoCriteria

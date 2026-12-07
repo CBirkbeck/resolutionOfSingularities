@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.ExtOfPthPowerGenerators
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.BotSubalgebraHom
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.ScaleVars
@@ -82,7 +83,7 @@ theorem exists_algHom_fractionRing_mul_fractionRingX (i : K →ₐ[k] K') (μ : 
     have h0 := polynomialToFractionRing_injective hP
     ext c
     have := congrArg (fun G => MvPolynomial.coeff c G) h0
-    simp only [coeff_rescaleVariables, MvPolynomial.coeff_zero] at this
+    simp only [coeff_rescaleVariables, MvPolynomial.coeff_zero_apply] at this
     have := (mul_eq_zero.mp this).resolve_right (hμc c)
     simpa using this
   let σ₁ : K' →+* FractionRing (MvPolynomial ι K') := IsFractionRing.lift hinj₀

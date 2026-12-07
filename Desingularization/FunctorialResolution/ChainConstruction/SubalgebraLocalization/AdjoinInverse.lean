@@ -176,7 +176,7 @@ theorem exists_prime_adjoin_inverse_equiv (R : Subalgebra A K) {t : K} (ht : t �
   set P' := P.map (algebraMap R R')
   haveI hP' : P'.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers (⟨t, ht⟩ : R)) R' P hP hd
   have hc : P'.comap (algebraMap R R') = P :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers (⟨t, ht⟩ : R)) R' hP hd
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers (⟨t, ht⟩ : R)) R' hP hd
   refine ⟨P', hP', fun x hx => Ideal.mem_map_of_mem _ hx, ?_⟩
   haveI : IsScalarTower R R' (Localization.AtPrime P') := IsScalarTower.of_algebraMap_eq' rfl
   have hL := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (Submonoid.powers (⟨t, ht⟩ : R))

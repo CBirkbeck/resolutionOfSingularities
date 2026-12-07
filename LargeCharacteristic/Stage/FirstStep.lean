@@ -488,7 +488,7 @@ private theorem map_annihilatorSum_away {A B : Type*} [CommRing A] [CommRing B] 
         exact hg (hPp.mem_of_pow_mem n hzP)
       refine Ideal.subset_span ⟨P.map (algebraMap A B), ?_, fun z hz => ?_⟩
       · rw [hmin]
-        have := IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers g) B hPp hdisj
+        have := IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers g) B hPp hdisj
         rw [Ideal.under] at this
         rw [this]
         exact hP

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.BigradedReesAlgebra
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.Definitions
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.MinimalPrimeComponents
@@ -83,8 +84,8 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Homoge
   mem_nonZeroDivisors_iff_right.mpr fun g hg => by
     ext n
     have := congrArg (coeff n) hg
-    rw [mul_comm, coeff_C_mul, coeff_zero] at this
-    rw [coeff_zero]
+    rw [mul_comm, coeff_C_mul, MvPolynomial.coeff_zero_apply] at this
+    rw [MvPolynomial.coeff_zero_apply]
     exact (mem_nonZeroDivisors_iff.mp he).1 _ this
 
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.HomogeneousSubmodules.exists_homogeneous_numerator_of_integral [IsNoetherianRing A] [IsReduced A] (NS : Submodule A (MvPolynomial (Fin r) A))

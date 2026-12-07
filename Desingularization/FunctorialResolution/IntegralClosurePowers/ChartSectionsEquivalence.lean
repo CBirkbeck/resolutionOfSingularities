@@ -55,6 +55,7 @@ theorem chartSectionsEquiv_spec (c : ↥I) (t) :
 
 variable {ιY}
 
+set_option maxHeartbeats 850000 in
 theorem chartSectionsEquiv_appLE (hcomm : ιY ≫ b = Desingularization.Blowup.AffineBlowup.toSpec I ≫ hU.fromSpec) (c : ↥I)
     (le : ιY ''ᵁ (Desingularization.Blowup.affineBlowupChart I c ''ᵁ ⊤) ≤ b ⁻¹ᵁ U) (r : Γ(S, U)) :
     chartSectionsEquiv ιY c (b.appLE U _ le r) = Desingularization.Blowup.chartRingHom I c r := by

@@ -38,7 +38,7 @@ theorem exists_monomialSubalgebra_le_away_radical_eq (hB : LocalizationAxioms k)
   have hN' : laurentMonomial C.e a₀ ^ N ∈ Submodule.span R S := hN2
   obtain ⟨L, fc, g, hfg⟩ := Submodule.mem_span_set'.1 hN'
   choose! tt htt nn hnn using h1
-  obtain ⟨G, hG⟩ := C.fg
+  obtain ⟨G, hG, -⟩ := C.fg.exists_minimal_closure_eq
   let T : Set K := (laurentMonomial C.e '' (G : Set (Fin C.r → ℤ))) ∪ Set.range C.y ∪ Set.range C.W ∪ {laurentMonomial C.e a₀} ∪
     (tt '' S) ∪ Set.range (fun i => (fc i : K))
   have hTf : T.Finite :=

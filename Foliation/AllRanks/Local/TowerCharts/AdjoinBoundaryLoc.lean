@@ -196,7 +196,7 @@ theorem mem_span_n_of_ev_eq_zero (hS : S.IsStandardRings) (hF : F ≤ FTaField_o
   have hx' : x = ∑ i, (⟨S.regularParams i, n_mem_adjoinBoundaryLoc hS i⟩ : adjoinBoundaryLoc S F) * ⟨(g i : E) / b, hgb i⟩ := by
     apply Subtype.ext
     rw [hxe, show (a : E) = ∑ i, S.regularParams i * (g i : E) from hg, Finset.sum_div]
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [mul_div_assoc]
   rw [hx']

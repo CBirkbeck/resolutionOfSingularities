@@ -23,11 +23,11 @@ lemma seriesEvaluationOrZero_boundedSeries (f : Y.O) : seriesEvaluationOrZero Y 
 
 lemma seriesEvaluationOrZero_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f + g) = seriesEvaluationOrZero Y f + seriesEvaluationOrZero Y g := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← map_add]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_add]; rfl
 
 lemma seriesEvaluationOrZero_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f - g) = seriesEvaluationOrZero Y f - seriesEvaluationOrZero Y g := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← map_sub]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_sub]; rfl
 
 lemma seriesEvaluationOrZero_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f * g) = seriesEvaluationOrZero Y f * seriesEvaluationOrZero Y g := by
   classical

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PBasis.ResiduePBasis.PIndependentCardinality
 open scoped NNReal IntermediateField
 
@@ -52,7 +53,7 @@ theorem valuation_eval_lt_one {σ : Type*} (P : MvPolynomial σ Ω) (x : σ → 
   intro m _
   rw [map_mul, map_prod]
   have hprod : ∏ i ∈ m.support, w (x i ^ m i) ≤ 1 :=
-    Finset.prod_le_one (fun _ _ => by positivity) fun i _ => by
+    Finset.prod_le_one₀ (fun _ _ => by positivity) fun i _ => by
       rw [map_pow]; exact pow_le_one₀ (by positivity) (hx i)
   exact lt_of_le_of_lt (mul_le_of_le_one_right (by positivity) hprod) (hP m)
 
@@ -106,7 +107,7 @@ theorem exists_ne_zero_coeff_sub_lt_one (hmove : ∀ y, w (((ι₀ y : κ') : Ω
     intro h0
     have hc := congrArg (MvPolynomial.coeff m) h0
     have hne : P.coeff m ≠ 0 := fun h => by rw [h, map_zero] at hm; exact zero_ne_one hm
-    rw [coeff_sum_monomial_support, if_pos (MvPolynomial.mem_support_iff.2 hne), MvPolynomial.coeff_zero] at hc
+    rw [coeff_sum_monomial_support, if_pos (MvPolynomial.mem_support_iff.2 hne), MvPolynomial.coeff_zero_apply] at hc
     have := hg _ (hPA m)
     rw [hc, ZeroMemClass.coe_zero, sub_zero, hm] at this
     exact lt_irrefl _ this

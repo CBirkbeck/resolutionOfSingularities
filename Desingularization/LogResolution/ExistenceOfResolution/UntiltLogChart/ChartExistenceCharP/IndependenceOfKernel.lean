@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.CenterIdeal.UnramifiedRegularity
 import Mathlib
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartExistenceCharP.IndependenceOfKernel
@@ -64,9 +65,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
     exact congrArg (fun φ : MvPolynomial (Fin n) ℤ →+* K => φ f) hcomp
   have h0 := hρ f (hρf.trans hg)
   ext m
-  rw [coeff_map, coeff_zero]
+  rw [coeff_map, MvPolynomial.coeff_zero_apply]
   have hm := congrArg (coeff m) h0
-  rw [coeff_map, coeff_zero] at hm
+  rw [coeff_map, MvPolynomial.coeff_zero_apply] at hm
   exact hkb _ hm
 
 end

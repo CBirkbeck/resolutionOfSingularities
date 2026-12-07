@@ -301,7 +301,7 @@ theorem coeff_mem_polytopeMonoid_of_mem_polytopeSubalgebra (t : Fin m → Fin r 
   intro s
   have h1 := (Subalgebra.mem_comap _ _ _).1 (Algebra.mem_iInf.1 hx s) (embedExponents ⊤ p)
   change vk ((mapDomain (embedExponents ⊤) x).coeff (embedExponents ⊤ p) * _) ≤ 1 at h1
-  rw [coeff_mapDomain, Finsupp.mapDomain_apply (embedExponents_injective ⊤)] at h1
+  rw [coeff_mapDomain, Finsupp.mapDomain_apply_of_injective (embedExponents_injective ⊤)] at h1
   exact h1
 
 theorem map_polytopeSubalgebra_monomialEval (e : Fin r → Kˣ) (t : Fin m → Fin r → kˣ) (y : Fin c → K) (W : Fin d → K) :

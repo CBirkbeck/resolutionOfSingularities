@@ -38,7 +38,7 @@ theorem ActsThroughHenselianFunction.add {x y : AbsorbingWords.RealHahnSeriesFie
   have hv : ‖x + y‖ ≤ 1 := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx2 hy2)
   refine ⟨add_mem hx1 hy1, hv, fun π => f π + g π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toValuationRing (x + y) (add_mem hx1 hy1) hv) : ParamPolyRing K u) = C (toValuationRing x hx1 hx2) + C (toValuationRing y hy1 hy2) := by
-      rw [← map_add]; rfl
+      rw [← RingHom.map_add]; rfl
     rw [e1]; exact IsHenselianFunction.isHenselianFunctionWithResidue_add hf hg
   · beta_reduce
     rw [← hf' P s hP hs, ← hg' P s hP hs, ← map_add]; rfl
@@ -60,7 +60,7 @@ theorem ActsThroughHenselianFunction.neg {x : AbsorbingWords.RealHahnSeriesField
   have hv : ‖-x‖ ≤ 1 := by rwa [norm_neg]
   refine ⟨neg_mem hx1, hv, fun π => - f π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toValuationRing (-x) (neg_mem hx1) hv) : ParamPolyRing K u) = - C (toValuationRing x hx1 hx2) := by
-      rw [← map_neg]; rfl
+      rw [← RingHom.map_neg]; rfl
     rw [e1]; exact IsHenselianFunction.isHenselianFunctionWithResidue_neg hf
   · beta_reduce
     rw [← hf' P s hP hs, ← map_neg]; rfl
@@ -135,7 +135,7 @@ theorem startingAction_coord (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : Int
     refine h1.trans ?_
     have e2 : P (IntermediateField.inclusion (le_sup_adjoin_simple u) ⟨Ch.coord l, ring_subset Ch (coord_mem_ring Ch l)⟩) =
         P (coordInValuationRing Ch u l).1 := rfl
-    simp only [shiftedCoord, map_add]
+    simp only [shiftedCoord, RingHom.map_add]
     split_ifs
     · rw [map_mul, evalPoint_C, evalPoint_X, evalPoint_C, toValuationRing_val, apply_e_mul_u H he, e2]; ring
     · rw [map_zero, add_zero, add_zero, evalPoint_C, e2]

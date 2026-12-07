@@ -52,7 +52,7 @@ def derOfDerivation {A R : Type u} [CommRing A] [CommRing R] [Algebra A R] (D : 
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]⟩
 
 noncomputable def mvPowerSeriesPDeriv (κ : Type u) [Field κ] {m : ℕ} (i : Fin m) : IntDerivation (FormalPowerSeriesRing κ m) :=
-  derOfDerivation (MvPowerSeries.pderiv κ i)
+  derOfDerivation (MvPowerSeries.pderiv (R := κ) i)
 
 noncomputable def pderivOverPowerSeries (κ : Type u) [Field κ] (m N : ℕ) : Fin m ⊕ Fin N → IntDerivation (MvPolynomialOverPowerSeries κ m N)
   | Sum.inl i => extendDerMvPolynomial (mvPowerSeriesPDeriv κ i) 0

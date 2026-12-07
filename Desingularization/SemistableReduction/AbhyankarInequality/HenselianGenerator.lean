@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AbhyankarInequality.SeparatedRootSubalgebra
 open IntermediateField Polynomial
 open scoped NNReal
@@ -66,7 +67,7 @@ theorem exists_generator_valuation_eq_one_mem_sup_adjoin (hB : HenselizationIsIm
       intro h
       rcases comp_eq_zero_iff.1 h with h | ⟨-, h⟩
       · exact minpoly.ne_zero hint h
-      · have := congrArg (coeff · 1) h
+      · have := congrArg (AddMonoidAlgebra.coeff · 1) h
         simp only [coeff_sub, coeff_C, coeff_C_mul, coeff_X_one] at this
         simp at this
         exact ha0 (congrArg Subtype.val this)

@@ -98,7 +98,7 @@ noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.Sq
 
 noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.squareMonomial {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Fin m → _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r := fun a => single (w a) (c a)
 
-def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.squareMonomialSet {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
+noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.squareMonomialSet {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
   Set.image2 (· * ·) (Set.range (_root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.squareMonomial w c)) (Set.range (_root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.squareMonomial w c))
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.Integrality.isIntegral_of_mem {R0 B : Type u} [CommRing R0] [CommRing B] [Algebra R0 B] {T : Subalgebra R0 B} {y : B}

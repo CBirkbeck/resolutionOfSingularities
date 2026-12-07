@@ -14,8 +14,13 @@ noncomputable def adjoinRootField {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
     {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (a : Ω) : IntermediateField σ.κ Ω :=
   IntermediateField.adjoin σ.κ ((σ.l : Set Ω) ∪ {a})
 
+set_option synthInstance.maxHeartbeats 80000 in
+set_option maxHeartbeats 600000 in
 def AdjoinRootFieldHasStateInvariants : Prop :=
   ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
+    letI : Algebra σ.κ (adjoinRootField p σ rc.a) := (adjoinRootField p σ rc.a).toSubalgebra.algebra
+    letI : Algebra σ.κ ↥(adjoinRootField p σ rc.a ⊔ σ.κ⟮σ.U⟯) :=
+      (adjoinRootField p σ rc.a ⊔ σ.κ⟮σ.U⟯).toSubalgebra.algebra
     AdjoinRootStepData p w σ rc →
     ThickLocalUniformization.IsThick p (Desingularization.restrict w (adjoinRootField p σ rc.a)) ∧ ThickLocalUniformization.InValuationClosure w (adjoinRootField p σ rc.a : Set Ω) K₀ ∧
     Desingularization.rationalRank (Desingularization.restrict w (adjoinRootField p σ rc.a)) = r₀ ∧ Desingularization.residueTrdeg σ.κ (Desingularization.restrict w (adjoinRootField p σ rc.a)) = d₀ ∧
@@ -100,6 +105,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 namespace AdjoinUnionIntegral
 variable {Ω : Type u} [Field Ω]
 
+set_option maxHeartbeats 600000 in
 theorem trdeg_adjoin_union_eq_and_essFiniteType {κ : Subfield Ω} (l : IntermediateField κ Ω) {a : Ω} (ha : IsIntegral l a) :
     Algebra.trdeg κ (IntermediateField.adjoin κ ((l : Set Ω) ∪ {a})) = Algebra.trdeg κ l ∧
     (Algebra.EssFiniteType κ l → Algebra.EssFiniteType κ (IntermediateField.adjoin κ ((l : Set Ω) ∪ {a}))) := by
@@ -115,8 +121,9 @@ theorem trdeg_adjoin_union_eq_and_essFiniteType {κ : Subfield Ω} (l : Intermed
   have hMa := IntermediateField.isAlgebraic_adjoin_simple ha
   have halg : Algebra.IsAlgebraic l L := by
     refine ⟨fun x => ?_⟩
-    have h1 : IsAlgebraic l ((x : L) : Ω) :=
-      IntermediateField.isAlgebraic_iff.1 (Algebra.IsAlgebraic.isAlgebraic (⟨x, mem_adjoin_adjoin_of_mem_adjoin_union l a x.2⟩ : M))
+    let xM : M := ⟨x.1, mem_adjoin_adjoin_of_mem_adjoin_union l a x.2⟩
+    have hxM : IsAlgebraic l xM := hMa.isAlgebraic xM
+    have h1 : IsAlgebraic l (x : Ω) := (IntermediateField.isAlgebraic_iff (x := xM)).1 hxM
     exact (isAlgebraic_algHom_iff (IsScalarTower.toAlgHom l L Ω) Subtype.val_injective).1 h1
   refine ⟨?_, fun hE => ?_⟩
   · have : FaithfulSMul κ l := (faithfulSMul_iff_algebraMap_injective κ l).2 (algebraMap κ l).injective

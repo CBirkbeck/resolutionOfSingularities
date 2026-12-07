@@ -30,7 +30,7 @@ lemma mapDomain_castLE_apply (hj : j ≤ n) (d : Fin j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = Fin.castLE hj ⟨x, h⟩ := Fin.ext rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply (castLE_injective hj)]
+    rw [Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -39,7 +39,7 @@ lemma mapDomain_val_apply (e : Desingularization.NonarchimedeanAnalysis.FrameInd
   split_ifs with h
   · have hx : x = (⟨x, h⟩ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j).1 := rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩; exact h y.2
 
@@ -58,7 +58,7 @@ lemma mapDomain_castLE_restrictBase (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : 
   exact ⟨⟨m, hI m hm⟩, rfl⟩
 
 lemma restrictBase_mapDomain_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) : restrictBase hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
-  ext m; rw [restrictBase_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  ext m; rw [restrictBase_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma supportInBase_mapDomain_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) : SupportInBase j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical
@@ -157,7 +157,7 @@ variable {P : Type u} [NormedField P] {n j : ℕ}
 
 lemma mapDomain_castLE_apply_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain (Fin.castLE hj) d (Fin.castLE hj m) = d m :=
-  Finsupp.mapDomain_apply (castLE_injective hj) d m
+  Finsupp.mapDomain_apply_of_injective (castLE_injective hj) d m
 
 lemma mapDomain_val_apply_castLE (hj : j ≤ n) (e : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain Subtype.val e (Fin.castLE hj m) = 0 := by
@@ -168,7 +168,7 @@ lemma mapDomain_castLE_apply_frameIndex (hj : j ≤ n) (d : Fin j →₀ ℕ) (y
   rw [mapDomain_castLE_apply, dif_neg]; have := y.2; omega
 
 lemma mapDomain_val_apply_frameIndex (e : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : Finsupp.mapDomain Subtype.val e y.1 = e y :=
-  Finsupp.mapDomain_apply Subtype.val_injective e y
+  Finsupp.mapDomain_apply_of_injective Subtype.val_injective e y
 
 lemma ext_of_eq_on_castLE_of_eq_on_frameIndex (hj : j ≤ n) {F G : Fin n →₀ ℕ} (h1 : ∀ m : Fin j, F (Fin.castLE hj m) = G (Fin.castLE hj m))
     (h2 : ∀ y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j, F y.1 = G y.1) : F = G := by

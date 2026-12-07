@@ -70,7 +70,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
   set I := (maximalIdeal (Y.presheaf.stalk (f x))).map (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) with hI
   have : (maximalIdeal (X.presheaf.stalk x)).LiesOver (maximalIdeal (Y.presheaf.stalk (f x))) :=
-    ⟨(((local_hom_TFAE (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x))).out 0 4 rfl rfl).mp inferInstance).symm⟩
+    ⟨(((local_hom_TFAE (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x))).out 1 5 rfl rfl).mp inferInstance).symm⟩
   have hIS : I ≤ maximalIdeal (X.presheaf.stalk x) := Ideal.map_le_iff_le_comap.mpr
     (le_of_eq ((maximalIdeal (X.presheaf.stalk x)).over_def (maximalIdeal (Y.presheaf.stalk (f x)))))
   have hh := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown (maximalIdeal (Y.presheaf.stalk (f x))) (maximalIdeal (X.presheaf.stalk x))

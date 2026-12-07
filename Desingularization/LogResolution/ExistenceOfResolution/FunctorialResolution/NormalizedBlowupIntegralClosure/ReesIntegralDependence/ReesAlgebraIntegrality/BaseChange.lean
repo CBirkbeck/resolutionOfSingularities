@@ -43,7 +43,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialRes
     simp only [Algebra.algebraMap_self, RingHom.id_apply] at h
     have hc : ∀ i, (monomial i (a i) : R[X]) ∈ reesAlgebra I := fun i =>
       (mem_reesAlgebra_iff I _).2 fun j => by
-        rw [coeff_monomial]
+        rw [Polynomial.coeff_monomial_apply]
         split_ifs with hij
         · subst hij; exact ha _
         · exact zero_mem _

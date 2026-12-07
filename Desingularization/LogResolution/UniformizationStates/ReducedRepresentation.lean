@@ -73,6 +73,7 @@ lemma isReducedRepresentation_of_norm_sub_lt_one {x x' : M} {y : Fin r → Reduc
 lemma IsGaussGenerators.isReducedRepresentation_zero_of_norm_lt_one (H : IsGaussGenerators K' s) {x : M} (hx : ‖x‖ < 1) : IsReducedRepresentation K' s β x 0 :=
   ⟨0, fun _ => ⟨H.isIntegralUnitFraction_zero.1, H.isIntegralUnitFraction_zero.2⟩, by simpa using hx⟩
 
+set_option maxHeartbeats 600000 in
 lemma IsGaussGenerators.isReducedRepresentation_add (H : IsGaussGenerators K' s) {x x' : M} {y y' : Fin r → ReducedFractionField K' e} (hx : IsReducedRepresentation K' s β x y)
     (hx' : IsReducedRepresentation K' s β x' y') : IsReducedRepresentation K' s β (x + x') (y + y') := by
   obtain ⟨σ, hσ, hn⟩ := hx; obtain ⟨σ', hσ', hn'⟩ := hx'

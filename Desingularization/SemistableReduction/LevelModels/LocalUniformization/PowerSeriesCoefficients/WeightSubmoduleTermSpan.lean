@@ -16,11 +16,11 @@ variable {E : Subalgebra vk.integer K'} (hb : SpecLocalizationProperties vk) (ht
   (hwy : ∀ j, HasWeight i μ (wy j) (C.y j)) (hνw : HasWeight i μ lam ν)
   (Gs : Finset (k × ExponentLattice C.r C.c))
   (hGensNonUnitTerm : ∀ x ∈ Gs, x ∈ extendedExponentMonoid C.monoid C.c ∧ term (laurentCharacter C.e C.y ν) x ∈ R' ∧ ¬ IsUnitIn R' (term (laurentCharacter C.e C.y ν) x))
-  (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l) ⊔
+  (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l) ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - linearWeight we wy lam x.2), z = term (laurentCharacter C.e C.y ν) x * b})
 
 include hν hy0 hwe hwy hνw hGensNonUnitTerm hstep in
-theorem weightSubmodule_le_sup_generatorPowerSpan (n : ℕ) (l : ℤ) : weightSubmodule i μ R' l ≤ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l) ⊔
+theorem weightSubmodule_le_sup_generatorPowerSpan (n : ℕ) (l : ℤ) : weightSubmodule i μ R' l ≤ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l) ⊔
     generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs n l := by
   induction n with
   | zero =>
@@ -33,7 +33,7 @@ theorem weightSubmodule_le_sup_generatorPowerSpan (n : ℕ) (l : ℤ) : weightSu
 
 include hb hloc hle hM hu ht hν hy0 hwe hwy hνw hGensNonUnitTerm in
 theorem generatorPowerSpan_le_nonUnitIdeal_smul (l : ℤ) : generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs (Gs.card * M + 1) l ≤
-    nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l := by
+    nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l := by
   classical
   have hμ : μ ≠ 0 := MuPowerGradings.ne_zero_of_transcendental i μ ht
   rw [generatorPowerSpan, Submodule.span_le]
@@ -66,9 +66,9 @@ theorem weightSubmodule_le_termSpan (hfg : ∀ l, (weightSubmodule i μ R' l).FG
     weightSubmodule i μ R' l ≤ termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l := by
   have h1 := weightSubmodule_le_sup_generatorPowerSpan hb ht hloc C hν hy0 hwe hwy hνw Gs hGensNonUnitTerm hstep (Gs.card * M + 1) l
   have h2 : weightSubmodule i μ R' l ≤ termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔
-      nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l :=
+      nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l :=
     h1.trans (sup_le le_rfl ((generatorPowerSpan_le_nonUnitIdeal_smul hb ht hloc hle hM hu C hν hy0 hwe hwy hνw Gs hGensNonUnitTerm l).trans le_sup_right))
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (hfg l) (nonUnitIdeal_le_jacobson (i := i) hb hloc) h2
+  exact Submodule.le_of_le_smul_of_le_jacobson_bot (I := nonUnitIdeal (i := i) hb hloc) (hfg l) (nonUnitIdeal_le_jacobson (i := i) hb hloc) h2
 
 omit hGensNonUnitTerm hstep in
 include hν hy0 in

@@ -80,11 +80,11 @@ theorem hasWeight_generatorProduct (γ : Gs → ℕ) : HasWeight i μ (generator
     hasWeight_pow i (MuPowerGradings.ne_zero_of_transcendental i μ ht) (hasWeight_term_laurentCharacter _ _ _ (MuPowerGradings.ne_zero_of_transcendental i μ ht) hwe hwy hνw (x : k × ExponentLattice C.r C.c)) (γ x)
 
 include hν hy0 hwe hwy hνw hGensNonUnitTerm in
-theorem generatorPowerSpan_le_sup_succ (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l) ⊔
+theorem generatorPowerSpan_le_sup_succ (hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l) ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - linearWeight we wy lam x.2), z = term (laurentCharacter C.e C.y ν) x * b})
     (n : ℕ) (l : ℤ) :
     generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs n l ≤
-      (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l) ⊔ generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs (n + 1) l := by
+      (termSpan (i := i) R' C.monoid (laurentCharacter C.e C.y ν) (linearWeight we wy lam) l ⊔ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l) ⊔ generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs (n + 1) l := by
   classical
   rw [generatorPowerSpan, Submodule.span_le]
   rintro z ⟨α, hα, b, hbV, rfl⟩

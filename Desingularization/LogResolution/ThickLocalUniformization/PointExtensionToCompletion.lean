@@ -161,7 +161,9 @@ theorem apply_comp_inclusion_eq_of_isPresentedFunctionWithResidue {f : (R →+* 
     refine sub_eq_zero.1 (norm_eq_zero.1 (le_antisymm ?_ (norm_nonneg _)))
     refine ge_of_tendsto' (tendsto_pow_atTop_nhds_zero_of_lt_one (le_max_of_le_left p0) (max_lt p1 q1)) fun n => ?_
     obtain ⟨r, hr⟩ := h4 n ⟨x, hx⟩
-    have : ρ₂ ⟨x, hx⟩ - ρ₁ ⟨x, hx⟩ = ρ₂ (⟨x, hx⟩ - α r) - ρ₁ (⟨x, hx⟩ - α r) := by simp only [map_sub, e1, e2]; ring
+    have : ρ₂ ⟨x, hx⟩ - ρ₁ ⟨x, hx⟩ = ρ₂ (⟨x, hx⟩ - α r) - ρ₁ (⟨x, hx⟩ - α r) := by
+      simp only [ρ₂.map_sub, ρ₁.map_sub, e1, e2]
+      ring
     rw [this]
     exact (norm_sub_le_max _ _).trans (max_le ((hb2 n _ hr).trans (pow_le_pow_left₀ q0 (le_max_right _ _) n))
       ((hb1 n _ hr).trans (pow_le_pow_left₀ p0 (le_max_left _ _) n)))

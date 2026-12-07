@@ -20,6 +20,15 @@ variable {D : Type u} [CommRing D] [IsLocalRing D] {s : ℕ} {e : Fin s → D} {
   {Ng : ℕ} (g : Gauge Ng) {m a f : ℕ} {x : Fin m → D} {Y : Fin a → D} {u : Fin f → D}
   {N : ℕ} {nY : Fin a → ℕ} {nE : Fin s → ℕ}
 
+private theorem logSystemInv_le_map_inv {A κ : Type u} [CommRing A] [Field κ] {σ τ ι : Type}
+    [Fintype τ] (G : MonicSystem (MvPowerSeries σ A) ι)
+    (Φ : MvPowerSeries σ A ≃+* MvPowerSeries τ κ) :
+    logSystemInv g G ≤ (G.map Φ.toRingHom).inv g := by
+  unfold logSystemInv
+  exact iInf_le_of_le κ <| iInf_le_of_le inferInstance <| iInf_le_of_le τ <|
+    iInf_le_of_le inferInstance <| iInf_le _ Φ
+
+set_option maxHeartbeats 1600000 in
 theorem logCone_restrict_inv_le (hS : IsLogConeData (e := e) p₀ N₀ x Y u N nY nE)
     [NeZero Ng] (hNg : Ng = N₀) (hg : g.Good (ringChar (ResidueField D)))
     (hpos : ∀ j, 0 < nE j) {w : Fin a → ℚ} (hwN : ∀ j, w j = (nY j : ℚ) / N)
@@ -63,21 +72,20 @@ theorem logCone_restrict_inv_le (hS : IsLogConeData (e := e) p₀ N₀ x Y u N n
     · exact ⟨(nY j : ℚ) / N, by simp [coneStratumWeight]⟩
     · exact ⟨0, by simp [coneStratumWeight]⟩
   have hcomp := coneStratumSeriesEquiv_comp_logConeRestrict x Y e N nY nE α
-  have hroots : ∀ c C, (F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)).Admissible
-      c C → (F.map (coneStratumRestrict a α)).Admissible c C := fun c C hQ =>
-    coneStratum_admissible_of_roots (fun i θ hθ =>
-      coneStratum_roots_cone_subset hS hw1 hF hφ htf hY hu he hsurj hα hF₀ i θ hθ) hQ
+  have hroots := coneStratum_roots_cone_subset (F := F) (φ := φ) (α := α)
+    hS hw1 hF hφ htf hY hu he hsurj hα hF₀
   calc logSystemInv g (F.map (logConeRestrict x Y e N nY nE))
       ≤ ((F.map (logConeRestrict x Y e N nY nE)).map
           (coneStratumSeriesEquiv a α).toRingHom).inv g :=
-        iInf_le_of_le (ResidueField (logStratum D (coneStratumFamily e nE))) <|
-          iInf_le_of_le inferInstance <| iInf_le_of_le (Fin a ⊕ ConeStratumFree f nE) <|
-            iInf_le_of_le inferInstance <| iInf_le _ (coneStratumSeriesEquiv a α)
+        logSystemInv_le_map_inv g (F.map (logConeRestrict x Y e N nY nE))
+          (coneStratumSeriesEquiv a α)
     _ = (F.map (coneStratumRestrict a α)).inv g := by
         rw [MonicSystem.map_map, hcomp]
     _ ≤ (F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)).inv g := by
         refine le_iInf₂ fun c C => le_iInf fun hQ => ?_
-        exact (F.map (coneStratumRestrict a α)).inv_le g (hroots c C hQ)
+        have hadmG := coneStratum_admissible_of_roots (P := F.map (coneStratumRestrict a α))
+          (Q := F₀.initialSystem (coneStratumWeight (ConeStratumFree f nE) N nY)) hroots hQ
+        exact (F.map (coneStratumRestrict a α)).inv_le g hadmG
     _ ≤ F₀.inv g := F₀.inv_initialSystem_le g hg hσ _
         (coneStratumWeight_nonneg (ConeStratumFree f nE) N nY) hrat hadm
     _ = ClassDD.inv (logStratum D (coneStratumFamily e nE)) g :=

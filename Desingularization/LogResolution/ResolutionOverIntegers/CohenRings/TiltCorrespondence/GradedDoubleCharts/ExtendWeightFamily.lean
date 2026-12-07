@@ -32,7 +32,7 @@ theorem nonempty_gradedRing_familyAlongExtendWeight {S : Type*} [CommRing S] {jj
       rw [hρ l s hs, ExistsZariskiChartOnPolynomialExtension.mapCoeffRingHom_single, hρ l s hs, ExistsZariskiChartOnPolynomialExtension.comul_single]
   have hcoeff : ∀ s l, (ρW s).coeff (extendWeight jj r l) = (DirectSum.decompose 𝒜 s l : S) := fun s l => by
     have e : (ρW s).coeff = Finsupp.mapDomain (extendWeight jj r) (ExistsZariskiChartOnPolynomialExtension.gradedCoaction 𝒜 s).coeff := rfl
-    rw [e, Finsupp.mapDomain_apply extendWeight_injective, coeff_gradedCoaction]
+    rw [e, Finsupp.mapDomain_apply_of_injective extendWeight_injective, coeff_gradedCoaction]
   have E : ExistsZariskiChartOnPolynomialExtension.coactionGrading ρW = familyAlongExtendWeight r 𝒜 := by
     funext m; ext s
     change ρW s = single m s ↔ _

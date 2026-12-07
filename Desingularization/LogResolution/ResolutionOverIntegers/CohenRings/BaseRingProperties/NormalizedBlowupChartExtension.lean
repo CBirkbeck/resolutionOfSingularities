@@ -60,7 +60,7 @@ theorem exists_ringHom_normalizedBlowupChart_extend (hb : ChartAxioms k) {R : Su
     let _ := (Subalgebra.inclusion hP).toRingHom.toAlgebra
     have : IsScalarTower P Rq K := .of_algebraMap_eq fun _ => rfl
     have hxq : x ∈ Rq := (hb.pt ⟨R, hR, _, hq, rfl⟩).2.1 x hx'.tower_top
-    have h3 : IsIntegral P (⟨x, hxq⟩ : Rq) := (isIntegral_algebraMap_iff (A := Rq) (B := K) Subtype.val_injective).1 hx'
+    have h3 : IsIntegral P (⟨x, hxq⟩ : Rq) := (isIntegral_algebraMap_iff (A := Rq) (B := K)).1 hx'
     exact ⟨hxq, IsIntegrallyClosed.isIntegral_iff.1 (h3.map_of_comp_eq g E (RingHom.ext hg))⟩
   exact ⟨g.comp (Subalgebra.inclusion h2).toRingHom, fun a => hinj ((hg _).trans (hE a _))⟩
 

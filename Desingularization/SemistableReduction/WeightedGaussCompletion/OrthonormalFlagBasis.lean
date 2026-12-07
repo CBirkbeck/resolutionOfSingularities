@@ -69,8 +69,8 @@ theorem gen_mem (l : Fin N) : W.h' l ∈ S.compositumClosureAdjoinRoot := S.comp
 theorem apply_basis_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (i : Fin N) :
     (σ ⟨W.w i, W.basis_mem i⟩ : K) = ∑ l, (σ ⟨W.a i l, W.coeff_mem i l⟩ : K) * W.h' l := by
   have e : (⟨W.w i, W.basis_mem i⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨W.a i l, W.coeff_mem i l⟩ : S.compositumClosureAdjoinRoot) * ⟨W.h' l, W.gen_mem l⟩ :=
-    Subtype.ext (by rw [AddSubmonoidClass.coe_finset_sum]; simp [W.wdef])
-  rw [e, map_sum, AddSubmonoidClass.coe_finset_sum]
+    Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; simp [W.wdef])
+  rw [e, map_sum, AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨W.h' l, W.gen_mem l⟩ (W.hL l)]
 
@@ -98,8 +98,11 @@ theorem exists_map_basis_sub_eq_sum_lower_add_small {σ : S.compositumClosureAdj
     rcases lt_trichotomy l i with h | rfl | h
     · have hc : s l - W.a i l - d * W.a i l ∈ S.P :=
         S.P.sub_mem (S.P.sub_mem (hsP l) (W.aP i l)) (S.P.mul_mem hdP (W.aP i l))
+      have hsub : {k | k ≤ l} ⊆ {k | k < i} := by
+        intro k hk
+        exact lt_of_le_of_lt (show k ≤ l from hk) h
       have hh : W.h' l ∈ Submodule.span S.P (W.w '' {k | k < i}) :=
-        Submodule.span_mono (Set.image_mono fun k (hk : k ≤ l) => lt_of_le_of_lt hk h) (W.span l)
+        Submodule.span_mono (Set.image_mono hsub) (W.span l)
       have := Submodule.smul_mem _ (⟨_, hc⟩ : S.P) hh
       rwa [Algebra.smul_def] at this
     · have : s l - W.a l l - d * W.a l l = 0 := by rw [hd]; field_simp [W.diag l]; ring

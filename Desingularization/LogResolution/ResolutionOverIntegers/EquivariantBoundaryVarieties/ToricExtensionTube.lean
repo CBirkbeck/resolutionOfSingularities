@@ -68,7 +68,7 @@ theorem mem_tube_of_idealNorm_le_toFun {w' : LocalSeminorm k K'} (hRX : w'.R ∈
       rw [hSg R hRA]; exact Submodule.subset_span (hs i)
     rw [toFun_prod w hsR]
     calc ∏ i, w.v (s i) ≤ ∏ _i : Fin c₀, idealNorm F.X F.π w :=
-          Finset.prod_le_prod (fun i _ => w.nonneg _) (fun i _ => hnorm _ (hsπ i))
+          Finset.prod_le_prod₀ (fun i _ => w.nonneg _) (fun i _ => hnorm _ (hsπ i))
       _ = idealNorm F.X (idealPow F.π c₀) w := by
           rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, hpow]
       _ ≤ w'.v μ := hn

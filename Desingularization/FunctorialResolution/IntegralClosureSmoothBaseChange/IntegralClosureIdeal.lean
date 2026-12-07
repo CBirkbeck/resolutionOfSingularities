@@ -27,9 +27,10 @@ theorem coeff_one_mem (I : Ideal A)
       integralClosure _ _) : ((reesAlgebra I) ⊗[A] B) ⊗[reesAlgebra I] A[X])).coeff 1 ∈
       Ideal.span (algebraMap A B '' integralClosureSet I) := by
   induction w with
-  | zero => simp
   | add w₁ w₂ h₁ h₂ =>
-    rw [map_add, Subalgebra.coe_add, map_add, coeff_add]
+    let φ := TensorProduct.toIntegralClosure (reesAlgebra I) ((reesAlgebra I) ⊗[A] B) A[X]
+    have hadd : φ (w₁ + w₂) = φ w₁ + φ w₂ := φ.toRingHom.map_add w₁ w₂
+    rw [hadd, Subalgebra.coe_add, RingEquiv.map_add, Polynomial.coeff_add]
     exact add_mem h₁ h₂
   | tmul s c =>
     have hc : ∀ r : reesAlgebra I, ((r : A[X]) * (c : A[X])).coeff 1 ∈ integralClosureSet I := by
@@ -39,9 +40,8 @@ theorem coeff_one_mem (I : Ideal A)
       exact monomial_coeff_isIntegral I hi 1
     change (reesTensorEquiv I (s ⊗ₜ[reesAlgebra I] (c : A[X]))).coeff 1 ∈ _
     induction s with
-    | zero => simp
     | add s₁ s₂ h₁ h₂ =>
-      rw [TensorProduct.add_tmul, map_add, coeff_add]
+      rw [TensorProduct.add_tmul, RingEquiv.map_add, Polynomial.coeff_add]
       exact add_mem h₁ h₂
     | tmul r b =>
       rw [reesTensorEquiv_tmul, coeff_C_mul, coeff_map]

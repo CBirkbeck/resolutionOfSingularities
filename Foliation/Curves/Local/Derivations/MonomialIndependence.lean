@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.Local.Derivations.RelativeAlgebraicClosure
 
 universe u

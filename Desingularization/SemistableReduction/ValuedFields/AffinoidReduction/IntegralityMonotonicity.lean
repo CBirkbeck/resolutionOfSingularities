@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.EvaluationInjective
 open MvPowerSeries Filter
 open scoped Topology
@@ -41,7 +42,7 @@ lemma minpoly_mem_ker (hx : IsIntegral K x) (a : ℕ → H) (ha : ∀ j, a j ∈
     exact absurd (lt_of_le_of_lt h1 h2) (lt_irrefl _)
   intro j hj
   have := congrArg (fun q : K[X] => q.coeff j) hq0
-  simp only [hq, finset_sum_coeff, coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
+  simp only [hq, finsetSum_coeff, coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
   rw [Finset.sum_eq_single j (fun b _ hb => if_neg (Ne.symm hb)) (fun h' => absurd (Finset.mem_range.2 hj) h'),
     if_pos rfl] at this
   exact congrArg Subtype.val this

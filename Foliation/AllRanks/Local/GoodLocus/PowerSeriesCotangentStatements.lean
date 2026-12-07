@@ -35,7 +35,7 @@ def PowerSeriesExtensionPreservesStronglyGood : Prop :=
     (Ds : Fin a → Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)),
     IsFreeInvolutiveLogModule K (standardBoundary B c) TT' q →
     (∀ Y ∈ TT', ∀ f, Y f ∈ maximalIdeal (MvPowerSeries (B ⊕ Fin c) K)) →
-    (∀ t f, Ψ (Ds t f) = pderiv K (Sum.inr t) (Ψ f)) → (∀ t, Ds t ∈ TT) →
+    (∀ t f, Ψ (Ds t f) = MvPowerSeries.pderiv (R := K) (Sum.inr t) (Ψ f)) → (∀ t, Ds t ∈ TT) →
     (∀ Y1 ∈ TT', ∀ Y, IsCoeffwiseExtension Ψ Y1 Y → Y ∈ TT) →
     TT = Submodule.span (MvPowerSeries σ K) (Set.range Ds ∪ {Y | ∃ Y1 ∈ TT', IsCoeffwiseExtension Ψ Y1 Y}) →
     (∀ Y1 : Derivation K (MvPowerSeries (B ⊕ Fin c) K) (MvPowerSeries (B ⊕ Fin c) K), ∃ Y, IsCoeffwiseExtension Ψ Y1 Y) ∧

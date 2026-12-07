@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.RestrictedSeriesEvaluation
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition
 
@@ -42,7 +43,7 @@ lemma hasIntegralCoeffs_iff_supNorm_le_one {f : MvPowerSeries (Fin m) P} (hf : D
 lemma reduction_add {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) (hf1 : HasIntegralCoeffs f)
     (hg1 : HasIntegralCoeffs g) : reduction (f + g) = reduction f + reduction g := by
   ext I
-  rw [MvPolynomial.coeff_add, coeff_reduction (isRestricted_add hf hg), coeff_reduction hf, coeff_reduction hg, map_add,
+  rw [MvPolynomial.coeff_add_apply, coeff_reduction (isRestricted_add hf hg), coeff_reduction hf, coeff_reduction hg, map_add,
     residue_add (hf1 I) (hg1 I)]
 
 lemma reduction_smul {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hf1 : HasIntegralCoeffs f) :
@@ -99,9 +100,9 @@ lemma reduction_eq_zero_iff {f : MvPowerSeries (Fin m) P} (hf : Desingularizatio
   constructor
   · intro h I
     have := coeff_reduction hf I
-    rw [h, MvPolynomial.coeff_zero, eq_comm, residue_eq_zero_iff (hf1 I)] at this
+    rw [h, MvPolynomial.coeff_zero_apply, eq_comm, residue_eq_zero_iff (hf1 I)] at this
     exact this
-  · intro h; ext I; rw [coeff_reduction hf, MvPolynomial.coeff_zero]; exact residue_eq_zero_of_norm_lt_one (h I)
+  · intro h; ext I; rw [coeff_reduction hf, MvPolynomial.coeff_zero_apply]; exact residue_eq_zero_of_norm_lt_one (h I)
 
 lemma residue_monomialEval {a : Fin m → P} (ha : ∀ l, ‖a l‖ ≤ 1) (I : Fin m →₀ ℕ) :
     residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a I) = ∏ l, residue (a l) ^ I l := by

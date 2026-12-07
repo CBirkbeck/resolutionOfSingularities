@@ -52,7 +52,7 @@ theorem phaseOne_tau_mem_ideal_iff [Fact (ExcellentFiniteTypeStable k)]
   have hAmap : ((I.ideal (Localization.AtPrime q) a).comap
       (algebraMap st.algebra (Localization.AtPrime q))).map
       (algebraMap st.algebra (Localization.AtPrime q)) = I.ideal (Localization.AtPrime q) a :=
-    IsLocalization.map_comap q.primeCompl _ _
+    IsLocalization.map_under q.primeCompl _ _
   by_cases hall : ∀ g ∈ (I.ideal (Localization.AtPrime q) a).comap
       (algebraMap st.algebra (Localization.AtPrime q)), (g : Laurent R r).IsHomogeneous → g ∈ q
   swap

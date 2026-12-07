@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.TaylorStableIdeals
 import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.LogChartAxioms
 open scoped NNReal
@@ -104,7 +105,7 @@ theorem exists_eq_C_mul_isPrimitive {σ : Type} (p : MvPolynomial σ k) (hp : p 
 theorem ne_zero_of_isPrimitive {σ : Type} {p : MvPolynomial σ k} (hp : Desingularization.SemistableReduction.TerminalPresentations.IsPrimitive vk p) : p ≠ 0 := by
   rintro rfl
   obtain ⟨m, hm⟩ := hp.2
-  rw [MvPolynomial.coeff_zero, map_zero] at hm
+  rw [MvPolynomial.coeff_zero_apply, map_zero] at hm
   exact zero_ne_one hm
 
 noncomputable def horizontalLogCoordOverField {R : Subalgebra vk.integer K} {πR : Set K} (C : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.LogCoordinates R πR) (hm : C.m = 0) :
@@ -118,10 +119,12 @@ noncomputable def horizontalLogCoordOverField {R : Subalgebra vk.integer K} {πR
   W := C.W
   fg := by
     have : IsEmpty (Fin C.r) := by rw [(C.hor hm).1]; infer_instance
-    refine ⟨∅, ?_⟩
+    apply (AddSubmonoid.fg_iff _).2
+    refine ⟨∅, ?_, Set.finite_empty⟩
     rw [eq_top_iff]
     intro x _
-    rw [Subsingleton.elim x 0]; exact zero_mem _
+    rw [Subsingleton.elim x 0]
+    exact AddSubmonoid.zero_mem _
   sat := fun _ _ _ _ => AddSubmonoid.mem_top _
   gen := by
     rw [eq_top_iff]

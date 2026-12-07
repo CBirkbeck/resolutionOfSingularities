@@ -120,7 +120,7 @@ variable {y tt}
 
 noncomputable def derivationExtension (Ps : R →+* MvPowerSeries (V ⊕ Fin d) K) (X : Derivation k R R) :
     Derivation K (MvPowerSeries (V ⊕ Fin d) K) (MvPowerSeries (V ⊕ Fin d) K) :=
-  ∑ s, Sum.elim (fun v => Ps (X (y v))) (fun q => Ps (X (algebraMap κ R (tt q)))) s • MvPowerSeries.pderiv K s
+  ∑ s, Sum.elim (fun v => Ps (X (y v))) (fun q => Ps (X (algebraMap κ R (tt q)))) s • MvPowerSeries.pderiv (R := K) s
 
 variable {Ps : R →+* MvPowerSeries (V ⊕ Fin d) K}
 

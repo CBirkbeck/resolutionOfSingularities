@@ -280,8 +280,8 @@ lemma isGenericallyFree_of_finite [IsDomain R] (M : Type*) [AddCommGroup M] [Mod
     refine Submodule.span_mono ?_
     rintro _ ⟨i, rfl⟩
     exact ⟨i.1, i.2, by simp [g, i.2]⟩
-  have hcyc : ∀ j, Submodule.span R {Submodule.Quotient.mk (p := (N j).comap (N (j + 1)).subtype)
-      (⟨g j, hgmem j⟩ : ↥(N (j + 1)))} = ⊤ := by
+  have hcyc : ∀ j, Submodule.span R {(Submodule.Quotient.mk (p := (N j).comap (N (j + 1)).subtype)
+      (⟨g j, hgmem j⟩ : ↥(N (j + 1))))} = ⊤ := by
     intro j
     refine eq_top_iff.2 fun q _ => ?_
     obtain ⟨⟨x, hx⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ q
@@ -309,8 +309,8 @@ lemma isGenericallyFree_of_finite [IsDomain R] (M : Type*) [AddCommGroup M] [Mod
     · have hg0 : g j = 0 := by simp [g, hj]
       have hsub : ∀ q : ↥(N (j + 1)) ⧸ (N j).comap (N (j + 1)).subtype, q = 0 := by
         intro q
-        have hq : q ∈ Submodule.span R {Submodule.Quotient.mk (p := (N j).comap (N (j + 1)).subtype)
-            (⟨g j, hgmem j⟩ : ↥(N (j + 1)))} := by
+        have hq : q ∈ Submodule.span R {(Submodule.Quotient.mk (p := (N j).comap (N (j + 1)).subtype)
+            (⟨g j, hgmem j⟩ : ↥(N (j + 1))))} := by
           rw [hcyc j]
           exact Submodule.mem_top
         obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.1 hq

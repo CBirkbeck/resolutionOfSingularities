@@ -88,8 +88,8 @@ theorem coeff_single_taylor_toGaussField [hp : Fact p.Prime] [CharP P p] [Perfec
   let ao : (Fin j → Fin p) → G.O := fun I => ⟨a I, mem_of_isBounded G (ha I).1⟩
   have hg : g = ∑ I, xo I * ao I ^ p := by
     apply Subtype.ext
-    simp only [g, xo, ao, AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
-      SubmonoidClass.coe_finset_prod, G.u_eq]
+    simp only [g, xo, ao, AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow,
+      SubmonoidClass.coe_finsetProd, G.u_eq]
     rw [hdec]; rfl
   have hxo : ∀ I, linearTaylorCoeffSubPDeriv G b (xo I) = 0 := by
     intro I

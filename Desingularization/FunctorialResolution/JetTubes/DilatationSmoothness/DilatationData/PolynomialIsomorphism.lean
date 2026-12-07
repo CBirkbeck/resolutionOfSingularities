@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.JetTubes.DilatationSmoothness.DilatationData.Defs
 universe u
 
@@ -14,13 +15,13 @@ lemma constant_mem_nonZeroDivisors {R σ : Type*} [CommRing R] {T : R} (hT : T �
   refine mem_nonZeroDivisors_iff.mpr ⟨fun p hp => ?_, fun p hp => ?_⟩
   · ext m
     have hm := congrArg (coeff m) hp
-    rw [coeff_C_mul, coeff_zero] at hm
-    rw [coeff_zero]
+    rw [coeff_C_mul, MvPolynomial.coeff_zero_apply] at hm
+    rw [MvPolynomial.coeff_zero_apply]
     exact (mem_nonZeroDivisors_iff.mp hT).1 _ hm
   · ext m
     have hm := congrArg (coeff m) hp
-    rw [mul_comm, coeff_C_mul, coeff_zero] at hm
-    rw [coeff_zero]
+    rw [mul_comm, coeff_C_mul, MvPolynomial.coeff_zero_apply] at hm
+    rw [MvPolynomial.coeff_zero_apply]
     exact (mem_nonZeroDivisors_iff.mp hT).1 _ hm
 
 lemma cancel_of_mem_nonZeroDivisors {R : Type*} [CommRing R] {r a b : R} (hr : r ∈ nonZeroDivisors R)

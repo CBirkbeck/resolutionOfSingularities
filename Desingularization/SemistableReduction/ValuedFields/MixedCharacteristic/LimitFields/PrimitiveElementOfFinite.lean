@@ -77,8 +77,8 @@ theorem exists_primitiveElement_of_finite (p : ℕ) [Fact p.Prime] [CharP k p] (
     ((le_sup_right : k⟮θ⟯ ≤ KK ⊔ k⟮θ⟯) (mem_adjoin_simple_self k θ)) (by
       intro a' ha' hne
       refine lt_of_lt_of_le hθc (hε₀r a' ?_)
-      rw [Finset.mem_erase, Multiset.mem_toFinset, mem_aroots]
-      exact ⟨hne, hgm.ne_zero, ha'⟩)
+      rw [Finset.mem_erase, Multiset.mem_toFinset, mem_aroots']
+      exact ⟨hne, (hgm.map _).ne_zero, ha'⟩)
   rw [mem_adjoin_simple_iff] at hkr
   have hle : adjoin KK {θ₀} ≤ adjoin KK {θ} := adjoin_simple_le_iff.2 hkr
   have : FiniteDimensional KK (adjoin KK {θ}) := adjoin.finiteDimensional hθint

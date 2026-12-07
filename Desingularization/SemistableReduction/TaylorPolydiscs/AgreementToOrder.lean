@@ -72,7 +72,7 @@ variable {j : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E]
 
 lemma summable_coeff_mul_coeff_monomialSubst {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E)
     (J : Fin j →₀ ℕ) : Summable fun I => coeff I f * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ I) := by
-  apply summable_of_finite_support
+  apply summable_of_hasFiniteSupport
   apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).subset
   intro I hI
   simp only [Function.mem_support, Set.mem_setOf_eq] at hI ⊢

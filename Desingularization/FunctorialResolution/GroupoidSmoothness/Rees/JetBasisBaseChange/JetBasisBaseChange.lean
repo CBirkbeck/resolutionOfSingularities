@@ -450,7 +450,7 @@ noncomputable def bilinearCoordinateMap (hJ : Q.IsJetBasis q m κ J w) {ν : ℕ
       (fun u u' => by funext i; simp [add_mul]))
     (fun α α' => by
       ext u i
-      simp [jetCoordinates_lift_add_smul hJ hν x.2, mul_add])
+      simp [jetCoordinates_lift_add_smul hJ hν x.2, RingHom.map_add, mul_add])
 
 lemma bilinearCoordinateMap_balanced (hJ : Q.IsJetBasis q m κ J w) {ν : ℕ × ℕ} (hν : ν.1 + ν.2 ≤ J.degreeBound)
     (hκ : ∀ s, algebraMap (powerSubalgebra k Q.baseIdeal q) (A ⧸ Q.baseIdeal ^ m) s = κ s) (x : Q.piece ν)
@@ -501,7 +501,7 @@ lemma tensorCoordinateMap_add (hJ : Q.IsJetBasis q m κ J w) {ν : ℕ × ℕ} (
     have h := jetCoordinates_add hJ hν (hmem x) (hmem y)
     rw [← smul_add] at h
     funext i
-    simp only [Submodule.coe_add, h, Pi.add_apply, map_add, mul_add]
+    simp only [Submodule.coe_add, h, Pi.add_apply, RingHom.map_add, mul_add]
   | add z z' hz hz' => rw [map_add, map_add, map_add, hz, hz']; abel
 
 lemma tensorCoordinateMap_mul (hJ : Q.IsJetBasis q m κ J w) {ν : ℕ × ℕ} (hν : ν.1 + ν.2 ≤ J.degreeBound)

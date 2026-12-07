@@ -97,7 +97,7 @@ theorem exists_quotient_polynomial_hom_approx (hF : ∀ i, F i - mapToPowerSerie
         have := dvd_add ((dvd_pow_self _ two_ne_zero).trans (h (tVarOverPolynomial κ N i))) h3
         rwa [sub_add_cancel] at this
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.1 (hle hε)
-    rw [map_sub, map_one, sub_eq_iff_eq_add, add_comm] at hc
+    rw [RingHom.map_sub, map_one, sub_eq_iff_eq_add, add_comm] at hc
     rw [hc]; exact isUnit_one_add_mul hE c
   · obtain ⟨x0, hx⟩ := exists_sub_mapToPowerSeries_mem_pow 1 x
     exact ⟨x0, by have := hφ 1 x x0 hx; rwa [pow_one] at this⟩

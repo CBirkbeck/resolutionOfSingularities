@@ -44,7 +44,7 @@ theorem exists_sub_C_mem_span_of_derivative_mem (c0 : L) {G : L[X]} (hG : deriva
   haveI : Nontrivial L := CharP.nontrivial_of_char_ne_one hp.out.ne_one
   set q : L[X] := X ^ p - C c0 with hq
   have hmon : q.Monic := monic_X_pow_sub_C c0 hp.out.ne_zero
-  have hqd : q.natDegree = p := natDegree_X_pow_sub_C
+  have hqd : q.natDegree = p := natDegree_X_pow_sub_C _
   have hd : derivative q = 0 := by
     rw [hq, derivative_sub, derivative_X_pow, derivative_C, sub_zero, CharP.cast_eq_zero, C_0, zero_mul]
   set r := G %ₘ q with hr
@@ -668,14 +668,14 @@ theorem U_mem_pPowerSpanLocalized {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r�
   let kL : _ → L := fun I => ⟨sig (kS I), hkL I⟩
   let Q : Polynomial L := ∑ I, Polynomial.C (kL I) * Polynomial.X ^ eI I - Polynomial.C ⟨_, hTq⟩
   have hQ : Q.eval₂ L.subtype x = 0 := by
-    simp only [Q, Polynomial.eval₂_sub, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+    simp only [Q, Polynomial.eval₂_sub, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       Polynomial.eval₂_X_pow, Subring.coe_subtype]
     rw [← hsa, hexp, map_sum]
     simp only [map_mul, map_pow, kL]
     ring
   have hdQ : (Polynomial.derivative Q).eval₂ L.subtype x = ∑ I, sig (kS I) * ((eI I : Ω) * x ^ (eI I - 1)) := by
     simp only [Q, Polynomial.derivative_sub, Polynomial.derivative_C, sub_zero, Polynomial.derivative_sum,
-      Polynomial.derivative_C_mul_X_pow, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+      Polynomial.derivative_C_mul_X_pow, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       Polynomial.eval₂_X_pow, Subring.coe_subtype, map_mul, map_natCast, kL]
     refine Finset.sum_congr rfl fun I _ => ?_
     rw [Polynomial.eval₂_natCast]; ring

@@ -101,7 +101,6 @@ theorem mem_adjoin_inv_of_isIntegral (C : Subalgebra A L) {u w : L} (hC : ∀ y,
     IsIntegral.exists_multiple_integral_of_isLocalization (Submonoid.powers (⟨u, hu⟩ : C)) y hy
   have hk' : IsIntegral C (u ^ k * y) := by
     convert hk using 1
-    simp [Submonoid.smul_def, Algebra.smul_def]
   have hmem : u ^ k * y ∈ C := hC _ hk'
   refine (mem_adjoin_inv_iff C hu huw y).2 ⟨_, hmem, k, ?_⟩
   calc y = y * (u * w) ^ k := by rw [huw, one_pow, mul_one]

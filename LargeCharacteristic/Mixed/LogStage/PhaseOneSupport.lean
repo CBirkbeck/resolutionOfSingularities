@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Stage.GradedLocal
 
 noncomputable section
@@ -384,7 +386,7 @@ private theorem phaseOneSupport_qsup_regular (hS : IsGradedSubalgebra S)
       (fun a => Ψ (MvPolynomial.monomial a (MvPolynomial.coeff a f))) d hdinj.injOn
       (fun a _ => hdeg a _) hf
     refine MvPolynomial.ext _ _ fun a => ?_
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     by_contra hne
     have := h0 a (MvPolynomial.mem_support_iff.2 hne)
     rw [hΨmono, IsUnit.mul_left_eq_zero (hunit a)] at this
@@ -549,7 +551,7 @@ private theorem phaseOneSupport_qsup_core_le (hS : IsGradedSubalgebra S) [IsNoet
   have hu : IsUnit (algebraMap S (Localization.AtPrime y) s) :=
     IsLocalization.map_units _ (⟨s, hsy⟩ : y.primeCompl)
   rw [SetLike.mem_coe, Ideal.mem_comap]
-  rw [← Ideal.unit_mul_mem_iff_mem _ hu, ← map_mul, hsx, map_sum]
+  rw [← Ideal.unit_mul_mem_iff_mem _ hu, ← map_mul, hsx, RingHom.map_finsetSum]
   exact Ideal.sum_mem _ fun i _ => by
     rw [map_mul]
     exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
@@ -647,6 +649,7 @@ end Final
 
 end PhaseOneSupportQsup
 
+set_option maxHeartbeats 850000 in
 theorem phaseOneSupport_isRegularLocalRing {R : Type*} [CommRing R] {r : ℕ}
     {S : Subalgebra R (Laurent R r)} (hS : IsGradedSubalgebra S) [IsNoetherianRing S]
     (y : Ideal S) [y.IsPrime] [(homogeneousCore y).IsPrime]
@@ -674,8 +677,8 @@ theorem phaseOneSupport_isRegularLocalRing {R : Type*} [CommRing R] {r : ℕ}
   obtain ⟨F, hFcard, hFspan⟩ :=
     Submodule.FG.exists_span_finset_card_eq_spanFinrank
       (Ideal.fg_of_isNoetherianRing (IsLocalRing.maximalIdeal (Localization.AtPrime Y)))
-  have hlift : ∀ f ∈ F, ∃ a ∈ y, f ∈ Ideal.span {algebraMap (S ⧸ homogeneousCore y)
-      (Localization.AtPrime Y) (Ideal.Quotient.mk _ a)} := by
+  have hlift : ∀ f ∈ F, ∃ a ∈ y, f ∈ Ideal.span {(algebraMap (S ⧸ homogeneousCore y)
+      (Localization.AtPrime Y) (Ideal.Quotient.mk _ a))} := by
     intro f hf
     have hfm : f ∈ IsLocalRing.maximalIdeal (Localization.AtPrime Y) := hFspan ▸ Submodule.subset_span hf
     obtain ⟨⟨d, s⟩, rfl⟩ := IsLocalization.mk'_surjective Y.primeCompl f

@@ -36,6 +36,8 @@ theorem nonUnits_localization_eq_spanIn_homogeneous : Desingularization.LogRegul
     exact mul_mem_spanIn hbu.2.2 (h4 h3)
   · intro f hf
     rw [← hb.nonU_add hloc]
-    exact Submodule.span_mono (fun f hf => hf.2.1) hf
+    refine Submodule.span_mono ?_ hf
+    rintro f ⟨_, h, _⟩
+    exact h
 
 end Desingularization.LogResolution.Torification.HomogeneousLogCoords

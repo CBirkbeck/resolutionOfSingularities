@@ -5,10 +5,10 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 abbrev trivialMonoid : AddSubmonoid (Fin 0 → ℤ) := ⊤
 
 theorem isToric_trivialMonoid : IsToric trivialMonoid := by
-  refine ⟨⟨∅, ?_⟩, fun _ _ _ _ => AddSubmonoid.mem_top _, ?_⟩
+  refine ⟨⟨{0}, ?_⟩, fun _ _ _ _ => AddSubmonoid.mem_top _, ?_⟩
   · refine eq_top_iff.mpr fun x _ => ?_
     rw [Subsingleton.elim x 0]
-    exact zero_mem _
+    exact AddSubsemigroup.subset_closure (by simp)
   · exact eq_top_iff.mpr fun x _ => AddSubgroup.subset_closure (AddSubmonoid.mem_top x)
 
 section

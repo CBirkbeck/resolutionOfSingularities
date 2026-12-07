@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PowerSeriesCoefficients.RenameNonunits
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -49,7 +50,7 @@ theorem span_residue_eq_top [IsLocalRing z] {ι Δ : Type} [Fintype ι] [Decidab
   have hres : IsLocalRing.residue z s = 0 := by
     have hmem : vb d ∈ LinearMap.ker f := hWf (Submodule.subset_span ⟨d, rfl⟩)
     rw [LinearMap.mem_ker, hfx] at hmem
-    rw [hs, map_sum]
+    rw [hs, RingHom.map_finsetSum]
     simp only [map_mul, hy]
     rw [← hmem]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -123,10 +124,10 @@ theorem exists_isUnitIn_sum_map_of_dominates (hD : Dominates z' (z.map (φ.restr
       simpa [Finsupp.sum, Finset.sum_apply] using this
     by_cases h : i₀ = i
     · have := mem_nonunitsIn_of_residue_eq_zero z (1 - ∑ d ∈ S, y d * ⟨v d i, hv d i⟩) (by
-        rw [map_sub, map_one, map_sum]; simp only [map_mul, hy]; rw [hci, if_pos h, sub_self])
+        rw [RingHom.map_sub, map_one, RingHom.map_finsetSum]; simp only [map_mul, hy]; rw [hci, if_pos h, sub_self])
       simpa [hδ, h] using this
     · have := mem_nonunitsIn_of_residue_eq_zero z (0 - ∑ d ∈ S, y d * ⟨v d i, hv d i⟩) (by
-        rw [map_sub, map_zero, map_sum]; simp only [map_mul, hy]; rw [hci, if_neg h, sub_self])
+        rw [RingHom.map_sub, map_zero, RingHom.map_finsetSum]; simp only [map_mul, hy]; rw [hci, if_neg h, sub_self])
       simpa [hδ, h] using this
   have h1 : g' i₀ = ∑ i, g' i * φ (δ i) := by
     rw [Finset.sum_eq_single i₀]

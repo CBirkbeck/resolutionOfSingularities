@@ -33,7 +33,7 @@ theorem sum_mul_pow_mul_pow_sub_ne_zero (f g : R) (hbf : b (b f) = b f) (hbg : b
     obtain ⟨j₀, hj₀, ha₀⟩ := hne
     intro h0
     have hc : pp.coeff j₀ = c j₀ := by
-      simp only [pp, Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul_X_pow]
+      simp only [pp, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
       rw [Finset.sum_ite_eq]
       rw [if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le hj₀))]
     rw [h0, Polynomial.coeff_zero] at hc
@@ -41,9 +41,8 @@ theorem sum_mul_pow_mul_pow_sub_ne_zero (f g : R) (hbf : b (b f) = b f) (hbg : b
     exact mul_ne_zero ha₀ (pow_ne_zero _ hg0) this
   let h' : S := ι (b g * f) * gi
   have E1 : ι g ^ D * eval₂ φ h' pp = ι (b g ^ D * ∑ j ∈ Finset.range (D + 1), a j * f ^ j * g ^ (D - j)) := by
-    simp only [pp, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
+    simp only [pp, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       Polynomial.eval₂_X_pow, Finset.mul_sum, map_sum]
-    rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
     have hjD : j ≤ D := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
     obtain ⟨e, he⟩ : ∃ e, D = e + j := ⟨D - j, by omega⟩
@@ -97,8 +96,9 @@ theorem sum_mul_pow_mul_pow_sub_ne_zero (f g : R) (hbf : b (b f) = b f) (hbg : b
     · exact absurd h (pow_ne_zero _ hxne)
     · exact h
   have E4 := congrArg (IsLocalRing.residue S) E3
-  rw [Polynomial.hom_eval₂, (IsLocalRing.residue_eq_zero_iff x).mpr hxm, Polynomial.eval₂_at_zero,
-    map_zero] at E4
+  rw [Polynomial.hom_eval₂, (IsLocalRing.residue_eq_zero_iff x).mpr hxm, Polynomial.eval₂_at_zero] at E4
+  change IsLocalRing.residue S (ι (q.coeff 0 : R)) = IsLocalRing.residue S 0 at E4
+  rw [RingHom.map_zero] at E4
   have E5 : ι (q.coeff 0 : R) ∈ IsLocalRing.maximalIdeal S := (IsLocalRing.residue_eq_zero_iff _).mp E4
   rw [IsLocalization.AtPrime.to_map_mem_maximal_iff S (RingHom.ker b), memP] at E5
   have hfix : b (q.coeff 0 : R) = (q.coeff 0 : R) := (q.coeff 0).2

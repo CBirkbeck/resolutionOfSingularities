@@ -5,7 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type}
 
-def generatorsAdjoin (R : Subalgebra k K) (σ : Type) (θ : MvPowerSeries σ K) : Set (MvPowerSeries σ K) :=
+noncomputable def generatorsAdjoin (R : Subalgebra k K) (σ : Type) (θ : MvPowerSeries σ K) : Set (MvPowerSeries σ K) :=
   (fun f => (MvPowerSeries.C f : MvPowerSeries σ K)) '' (R : Set K) ∪ Set.range X ∪ {θ}
 
 theorem polynomialSubalgebra_sup_adjoin_eq (R : Subalgebra k K) (θ : MvPowerSeries σ K) :

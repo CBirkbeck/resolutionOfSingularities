@@ -48,7 +48,7 @@ theorem good_of_single [Infinite κ] {m : ℕ} (A : AddSubgroup (Fin (m + 1) →
         rw [SetLike.mem_coe, hB0]
         exact ⟨A.sub_mem hx.1 hx0A, by simp [hx.2, hx0r]⟩
       · push Not at hne
-        convert Set.finite_empty
+        convert Set.finite_empty using 1
         ext x; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         exact fun h => hne x h.1 h.2
     · intro x hx

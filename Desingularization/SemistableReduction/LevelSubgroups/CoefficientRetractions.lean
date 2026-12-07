@@ -18,7 +18,7 @@ noncomputable def mapCoeffsLinearMap (ρ : K →ₗ[κ] κ) (q : Polynomial K) :
 
 theorem coeff_mapCoeffsLinearMap (ρ : K →ₗ[κ] κ) (q : Polynomial K) (n : ℕ) :
     (mapCoeffsLinearMap ρ q).coeff n = ρ (q.coeff n) := by
-  simp only [mapCoeffsLinearMap, Polynomial.finset_sum_coeff, Polynomial.coeff_monomial]
+  simp only [mapCoeffsLinearMap, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

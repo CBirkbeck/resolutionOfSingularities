@@ -112,8 +112,20 @@ theorem exists_div_of_mem_coordinateIntegralClosure (x : K) : ∃ a ∈ D.coordi
   field_simp
 
 theorem coordinateIntegralClosure_fg : D.coordinateIntegralClosure.FG := by
-  have : Module.Finite D.coordinatePolynomials (integralClosure D.coordinatePolynomials K) :=
-    IsIntegralClosure.finite D.coordinatePolynomials D.coordinateField K (integralClosure D.coordinatePolynomials K)
+  let R := D.coordinatePolynomials
+  let C := integralClosure R K
+  letI : CommRing R := R.toCommRing
+  letI : CommRing C := C.toCommRing
+  letI aRC : Algebra R C := C.algebra
+  letI aCK : Algebra C K := C.toAlgebra
+  letI aRK : Algebra R K := R.toAlgebra
+  letI : SMul R C := aRC.toSMul
+  letI : Module R C := aRC.toModule
+  letI : @IsScalarTower R C K aRC.toSMul aCK.toSMul aRK.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R C K R.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCK aRK (fun _ => rfl)
+  letI : IsIntegralClosure C R K := integralClosure.isIntegralClosure R K
+  have : Module.Finite R C := IsIntegralClosure.finite R D.coordinateField K C
   obtain ⟨S, hS⟩ := Module.Finite.fg_top (R := D.coordinatePolynomials) (M := integralClosure D.coordinatePolynomials K)
   classical
   let T : Finset K := Finset.univ.image D.coordinates ∪ S.image (fun b : integralClosure D.coordinatePolynomials K => (b : K))

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.SemistableReduction.RegularModels.MixedCharacteristic.TaylorAlgebra
 
@@ -29,7 +30,7 @@ theorem coeff_eulerOperator (i : Fin n) (P : MvPolynomial (Fin n) k) (a : Fin n 
     split_ifs with h
     · rw [h, nsmul_eq_mul]
     · simp
-  | add p q hp hq => simp only [map_add, mul_add, coeff_add, hp, hq]
+  | add p q hp hq => simp only [map_add, mul_add, MvPolynomial.coeff_add_apply, hp, hq]
 
 theorem algebraicIndependent_of_dual [CharZero k]
     (hd : ∀ i j, d i (τ j) = if i = j then τ j else 0) (h0 : ∀ j, τ j ≠ 0) :
@@ -57,7 +58,7 @@ theorem algebraicIndependent_of_dual [CharZero k]
     have hsupp : ∀ a, coeff a P ≠ 0 → a = a0 := fun a ha => by
       ext i
       have := hco i a
-      rw [hQ i, coeff_zero] at this
+      rw [hQ i, MvPolynomial.coeff_zero_apply] at this
       have h2 := (mul_eq_zero.1 this.symm).resolve_right ha
       exact (Nat.cast_injective (sub_eq_zero.1 h2)).symm
     have hmon : P = monomial a0 (coeff a0 P) := by

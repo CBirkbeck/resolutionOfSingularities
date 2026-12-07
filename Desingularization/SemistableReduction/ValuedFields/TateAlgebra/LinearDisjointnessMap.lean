@@ -67,7 +67,7 @@ theorem isSeparable_map (A : IntermediateField k Ω)
     ∀ a ∈ A.map f, IsSeparable k a → a ∈ (⊥ : IntermediateField k Ω') := by
   intro a' ha' hs
   obtain ⟨a, ha, rfl⟩ := ha'
-  obtain ⟨c, hc⟩ := IntermediateField.mem_bot.mp (hsep a ha (IsSeparable.of_algHom f hs))
+  obtain ⟨c, hc⟩ := IntermediateField.mem_bot.mp (hsep a ha (IsSeparable.of_algHom _ f hs))
   refine IntermediateField.mem_bot.mpr ⟨c, ?_⟩
   rw [← hc]
   exact (f.commutes c).symm

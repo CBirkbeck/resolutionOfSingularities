@@ -158,7 +158,7 @@ theorem fractionImage_truncatedFlow_sub_mem {n ρ : ℕ} (hQ : Q.IsAdmissible n 
       fractionImage_unique (S := Q.sliceChart.R) (im := imH) himH heb
         ⟨fR, gR, hgR0, by rw [hfRe, hgRe], (mul_div_cancel₀ _ hAG0).symm⟩
     have hid' := congrArg (algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField) hid
-    simp only [map_mul, map_add] at hid'
+    simp only [map_mul, RingHom.map_add] at hid'
     rw [hxe, hebe, eq_comm, div_add' _ _ _ hAG0, div_eq_div_iff hAG0 hAΨG0]
     linear_combination -hid'
 

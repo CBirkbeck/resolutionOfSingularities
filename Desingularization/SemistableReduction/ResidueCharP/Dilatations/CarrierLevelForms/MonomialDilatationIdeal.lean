@@ -115,7 +115,7 @@ theorem isMonomialAt_preimageIdeal [Desingularization.PerfectBaseField kk] (hBL 
     | add a b _ _ ha hb' =>
       obtain ⟨f, hf, rfl⟩ := ha
       obtain ⟨f', hf', rfl⟩ := hb'
-      exact ⟨f + f', Submodule.add_mem _ hf hf', map_add ρ f f'⟩
+      exact ⟨f + f', Submodule.add_mem _ hf hf', RingHom.map_add ρ f f'⟩
     | smul c a _ ha =>
       obtain ⟨f, hf, rfl⟩ := ha
       obtain ⟨w, hw, hwe⟩ := honto _ c.2
@@ -137,17 +137,17 @@ theorem isMonomialAt_preimageIdeal [Desingularization.PerfectBaseField kk] (hBL 
     have h2 : f - f₁ ∈ Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal ξ R := by
       refine ⟨R.sub_mem hf.1 (hsubR _ hf₁), fun _ => ?_⟩
       refine (hρ.ker (⟨f, hfξ⟩ - f₁)).1 ?_
-      rw [map_sub, he, sub_self]
+      rw [RingHom.map_sub, he, sub_self]
     rw [hcl] at h2
     have h3 : f - f₁ ∈ Submodule.span R (preimageIdeal Y ρ J' R ∩ monomialsAtPoint L R) :=
-      Submodule.span_mono (fun x hx => Set.mem_inter (hclJ hx.1) hx.2) h2
+      Submodule.span_mono (by intro x hx; exact Set.mem_inter (hclJ hx.1) hx.2) h2
     have : f = (f - f₁) + f₁ := by ring
     rw [this]; exact Submodule.add_mem _ h3 hf₁
   · intro f hf
     have hfR := hsubR f hf
     have hfξ : f ∈ ξ := hb.2.1 hfR
     refine (hmem ⟨f, hfξ⟩ hfR).2 ?_
-    have := (map_mem_span_imageSet (ρ := ρ) hb.2.1 hb.2.2.1 (fun x hx => hx.1.1) hf).2
+    have := (map_mem_span_imageSet (ρ := ρ) hb.2.1 hb.2.2.1 (by intro x hx; exact hx.1.1) hf).2
     rw [← hsp R' hR']
     refine Submodule.span_mono ?_ this
     rintro _ ⟨x, hx, rfl⟩

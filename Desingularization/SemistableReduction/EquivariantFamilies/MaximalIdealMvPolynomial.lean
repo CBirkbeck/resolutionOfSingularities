@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.HenselianIdentityPrinciple
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.HenselianFunctions.OverconvergentEvaluation
@@ -31,7 +32,7 @@ theorem maximalIdealMvPolynomial_eq_ker (e : ℕ) :
     rw [RingHom.mem_ker] at hp
     refine Desingularization.HenselianFunctions.Overconvergence.mem_maximalIdealMvPolynomial_of_coeff v _ p fun d => ?_
     have := congrArg (coeff d) hp
-    rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
     exact this
 
 theorem maximalIdealMvPolynomial_isPrime (e : ℕ) : (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e).IsPrime := by

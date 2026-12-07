@@ -39,7 +39,7 @@ theorem exists_div_eq_unit_mul_monomial_div (hB : Desingularization.SemistableRe
     have h3 : (⟨_, hqq.1⟩ : ξ) • Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm e q₀ = Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.monomialTerm e q := div_mul_cancel₀ _ hT₀
     rwa [h3] at h2
   rw [hLC kk g g.E₀ K L A' r s m t e z hA' S hS ξ hξ hSξ 𝔞 h𝔞 h𝔞i] at hmem
-  obtain ⟨u₁, hu₁, -, u, hu, w, hw, hrel⟩ := hTM kk g g.E₀ K L A' r s m t e z hA' S hS _ (fun p hp => hp.1) (by
+  obtain ⟨u₁, hu₁, -, u, hu, w, hw, hrel⟩ := hTM kk g g.E₀ K L A' r s m t e z hA' S hS _ (by intro p hp; exact hp.1) (by
     rintro p ⟨hp, u, hu, hpu⟩ p' hp'
     refine ⟨polytopeMonoidNonzero_mul_mem hp hp', u, hu, ?_⟩
     have := h𝔞i _ hpu p' hp'

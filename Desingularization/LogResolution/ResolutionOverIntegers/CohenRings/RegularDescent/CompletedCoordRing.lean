@@ -101,7 +101,7 @@ noncomputable def localizationToQuotientMonomial : Localization.Away (1 : S0) �
 
 theorem localizationToQuotientMonomial_algebraMap (s : S0) : localizationToQuotientMonomial p α tb e0 tR e (algebraMap S0 _ s) = toQuotientMonomial p α tb e0 tR e s := by
   simp only [localizationToQuotientMonomial, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.coe_ringEquiv, AlgEquiv.commutes, Algebra.algebraMap_self,
+    AlgEquiv.coe_toRingEquiv, AlgEquiv.commutes, Algebra.algebraMap_self,
     RingHom.id_apply]
 
 theorem pMonomialIdeal_le_ker_localizationToQuotientMonomial (t0 : Fin n → S0) (ht0 : ∀ i, e0 (Ideal.Quotient.mk _ (t0 i)) = tb i) :

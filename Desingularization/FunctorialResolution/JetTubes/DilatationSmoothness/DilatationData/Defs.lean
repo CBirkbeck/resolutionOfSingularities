@@ -208,8 +208,8 @@ lemma baseToTarget_centerIdeal (h : MvPolynomial (Fin D.numBaseVars) k) :
     ∀ w ∈ D.centerIdeal h, D.baseToTarget h w ∈ Ideal.span {D.baseToTarget h (D.toBaseLocalization h (D.localizedParameter h)) ^ D.exponent} := by
   rw [D.baseToTarget_localizedParameter h]
   intro w hw
-  have hle : D.kernelIdeal ≤ (Ideal.span {algebraMap D.TargetPolynomialRing (D.TargetLocalization h)
-      (X none) ^ D.exponent}).comap
+  have hle : D.kernelIdeal ≤ (Ideal.span {(algebraMap D.TargetPolynomialRing (D.TargetLocalization h)
+      (X none) ^ D.exponent)}).comap
       ((D.baseToTarget h).comp (algebraMap D.BasePolynomialRing (D.BaseLocalization h))) := by
     refine sup_le ?_ ?_
     · rw [Ideal.span_le]
@@ -222,8 +222,8 @@ lemma baseToTarget_centerIdeal (h : MvPolynomial (Fin D.numBaseVars) k) :
       simp only [SetLike.mem_coe, Ideal.mem_comap, RingHom.comp_apply]
       rw [D.baseToTarget_algebraMap, map_pow, D.basePolynomialToTarget_parameter, map_pow]
       exact Ideal.mem_span_singleton_self _
-  have hmap : D.centerIdeal h ≤ (Ideal.span {algebraMap D.TargetPolynomialRing (D.TargetLocalization h)
-      (X none) ^ D.exponent}).comap (D.baseToTarget h) := by
+  have hmap : D.centerIdeal h ≤ (Ideal.span {(algebraMap D.TargetPolynomialRing (D.TargetLocalization h)
+      (X none) ^ D.exponent)}).comap (D.baseToTarget h) := by
     unfold centerIdeal
     rw [Ideal.map_le_iff_le_comap, Ideal.comap_comap]
     exact hle

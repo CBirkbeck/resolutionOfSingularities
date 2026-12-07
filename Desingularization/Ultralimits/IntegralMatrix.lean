@@ -21,7 +21,7 @@ lemma norm_det_le_prod (M : Matrix (Fin j) (Fin j) P) (r : Fin j → ℝ) (hr : 
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> simp
   rw [h1, norm_prod]
   calc ∏ i, ‖M (σ i) i‖ ≤ ∏ i, r (σ i) :=
-        Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => h _ _
+        Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => h _ _
     _ = ∏ i, r i := Equiv.prod_comp σ r
 
 lemma norm_det_le_one_of_isIntegralMatrix {M : Matrix (Fin j) (Fin j) P} (h : IsIntegralMatrix M) : ‖M.det‖ ≤ 1 := by
@@ -42,14 +42,14 @@ lemma isIntegralMatrix_adjugate {M : Matrix (Fin j) (Fin j) P} (h : IsIntegralMa
 
 lemma isIntegralMatrix_mul {M M' : Matrix (Fin j) (Fin j) P} (h : IsIntegralMatrix M) (h' : IsIntegralMatrix M') : IsIntegralMatrix (M * M') := by
   intro a b
-  rw [mul_apply]
+  rw [Matrix.mul_apply]
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun k _ => ?_
   rw [norm_mul]
   exact mul_le_one₀ (h _ _) (norm_nonneg _) (h' _ _)
 
 lemma isIntegralMatrix_one : IsIntegralMatrix (1 : Matrix (Fin j) (Fin j) P) := by
   intro a b
-  rw [one_apply]; split_ifs <;> simp
+  rw [Matrix.one_apply]; split_ifs <;> simp
 
 lemma inv_eq_det_inv_smul_adjugate (M : Matrix (Fin j) (Fin j) P) : M⁻¹ = M.det⁻¹ • M.adjugate := by
   rw [inv_def, Ring.inverse_eq_inv']

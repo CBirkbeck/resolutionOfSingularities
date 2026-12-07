@@ -90,7 +90,8 @@ theorem exists_spectralNorm_sub_algebraMap_lt_one [IsAlgClosed kk] (B : Complete
   have hQ : (∑ i ∈ Finset.range ((minpoly B.K x).natDegree + 1), monomial i (c i) : kk[X]) ≠ 0 := by
     intro h0
     have := congrArg (fun q : kk[X] => q.coeff (minpoly B.K x).natDegree) h0
-    simp [finsetSum_coeff, coeff_monomial] at this
+    simp only [finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
+      Finset.mem_range, Nat.lt_succ_self, if_pos, Polynomial.coeff_zero] at this
     exact hcd this
   have h0 : ∑ i ∈ Finset.range ((minpoly B.K x).natDegree + 1),
       algebraMap B.K (AlgebraicClosure B.K) ((minpoly B.K x).coeff i) * x ^ i = 0 := by

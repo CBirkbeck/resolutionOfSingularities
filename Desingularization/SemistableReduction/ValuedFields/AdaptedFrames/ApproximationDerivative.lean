@@ -46,7 +46,7 @@ lemma derivative_unitVector {δ₀ : Fin j → series j Y.P₀} (hδ : IsAutomor
     apply Subtype.ext
     show chartLift hj (δ₀ m) = chartLift hj (δ₀ m - X m) + X (Fin.castLE hj m)
     rw [lift_sub, lift_X]; ring
-  rw [e, map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
+  rw [e, RingHom.map_add, ← hval m _ rfl, ← Y.uj_eq m _ rfl, add_comm]
 
 variable [CompleteSpace P] [CharP P p]
 

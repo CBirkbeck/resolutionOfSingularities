@@ -12,7 +12,7 @@ universe u
 namespace Domination
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : Desingularization.SemistableReduction.SchemeModels.FunctionFieldModel S k K)
 
-def germGenerators (I : S.IdealSheafData) (x : S) : Set K :=
+noncomputable def germGenerators (I : S.IdealSheafData) (x : S) : Set K :=
   ⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((Desingularization.SemistableReduction.SchemeModels.stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U))
 

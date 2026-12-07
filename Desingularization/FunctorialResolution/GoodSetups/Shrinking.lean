@@ -26,7 +26,7 @@ private lemma exists_open_singular_subset [PerfectField k] (p : ℕ) [Fact p.Pri
   obtain ⟨S, hSf, hSc, hSi, hS⟩ :=
     TopologicalSpace.NoetherianSpace.exists_finite_set_isClosed_irreducible (_root_.Desingularization.FunctorialResolution.PositiveCharacteristic.isClosed_singularImage k p s j R V)
   let F : Set V.variety.X := ⋃ t ∈ {t ∈ S | ξ ∉ t}, t
-  have hF : IsClosed F := (hSf.subset (fun t ht => ht.1)).isClosed_biUnion (fun t ht => hSc t ht.1)
+  have hF : IsClosed F := (hSf.subset (by intro t ht; exact ht.1)).isClosed_biUnion (fun t ht => hSc t ht.1)
   refine ⟨⟨Fᶜ, hF.isOpen_compl⟩, ?_, ?_⟩
   · intro h
     obtain ⟨t, ht, hξt⟩ := Set.mem_iUnion₂.mp h

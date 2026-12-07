@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.StrictNormalCrossingsMonomialGenerator.CoordinateMapAndZeroingVariables
 section
@@ -145,7 +146,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
     rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.StrictNormalCrossingsMonomialGenerator.span_C_natCast_eq_map, MvPolynomial.mem_map_C_iff]
     intro s
     have hs := congrArg (coeff s) h4
-    rw [coeff_map, coeff_zero, eq_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd] at hs
+    rw [coeff_map, MvPolynomial.coeff_zero_apply, eq_intCast, ZMod.intCast_zmod_eq_zero_iff_dvd] at hs
     obtain ⟨c, hc⟩ := hs
     rw [coeff_map, hc, eq_intCast]
     push_cast

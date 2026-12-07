@@ -96,8 +96,6 @@ lemma smul_injective_of_ideal_kills (M : Type u) [AddCommGroup M] [Module A M] (
     intro y
     refine (Module.End.isUnit_iff _).2 ?_
     convert hS y.1 y.2 using 1
-    funext m
-    exact hφa _ m
   let fS : p.primeCompl →* (Module.End A M)ˣ :=
     IsUnit.liftRight (φ.toMonoidHom.comp p.primeCompl.subtype) hφ
   let ψ₀ : Localization.AtPrime p →+* Module.End A M :=

@@ -99,7 +99,10 @@ theorem chartMonoid_saturated {r : ℕ} {T : Finset (Fin r)} {j : Fin r} (hj : j
 
 theorem chartMonoid_fg {r : ℕ} (T : Finset (Fin r)) (j : Fin r) : (chartMonoid T j).FG := by
   classical
-  refine ⟨Finset.univ.image (fun i : Fin r => (Pi.single i 1 : Fin r → ℤ)) ∪ T.image (fun t => Pi.single t 1 - Pi.single j 1), ?_⟩
+  let G := Finset.univ.image (fun i : Fin r => (Pi.single i 1 : Fin r → ℤ)) ∪
+    T.image (fun t => Pi.single t 1 - Pi.single j 1)
+  refine (AddSubmonoid.fg_iff _).2 ⟨(G : Set (Fin r → ℤ)), ?_, G.finite_toSet⟩
+  dsimp only [G]
   rw [Finset.coe_union, Finset.coe_image, Finset.coe_image, Finset.coe_univ, Set.image_univ]
   apply le_antisymm
   · refine AddSubmonoid.closure_le.mpr ?_

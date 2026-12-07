@@ -118,24 +118,24 @@ end SecondGluingStage
 section SBdefs
 variable {RC : IdealResolutionRel K F X π} {ff : FrameData K F X π}
 
-def upperListIdeal (G : SecondGluingStage RC ff) (l : Fin G.upperPreimageList.length) : IdealSheaf k K := G.upperPreimageList.divisor l
+noncomputable def upperListIdeal (G : SecondGluingStage RC ff) (l : Fin G.upperPreimageList.length) : IdealSheaf k K := G.upperPreimageList.divisor l
 
-def pushforwardIdeal (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d : ℕ) (l : Fin G.upperPreimageList.length) : IdealSheaf k K :=
+noncomputable def pushforwardIdeal (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d : ℕ) (l : Fin G.upperPreimageList.length) : IdealSheaf k K :=
   extendByClosure G.upperPreimageAboveFive (mulIdeal (upperListIdeal G l) (powIdeal (pullback G.first.upperRegion c) d))
 
 def cutIdealAtNine (G : SecondGluingStage RC ff) (Cb : ℕ) : IdealSheaf k K := cutOffIdealNeg ff.model (G.first.pψm 9) Cb
 
-def tauIdeal (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : IdealSheaf k K :=
+noncomputable def tauIdeal (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : IdealSheaf k K :=
   mulIdeal (addIdeal c (cutIdealAtNine G Cb)) (idealListProd (List.ofFn fun l => addIdeal (pushforwardIdeal G c d l) (powIdeal (cutIdealAtNine G Cb) d)))
 
-def tauBlowup (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : Model k K := normalizedBlowup G.first.upperRegion (tauIdeal G c d Cb)
+noncomputable def tauBlowup (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : Model k K := normalizedBlowup G.first.upperRegion (tauIdeal G c d Cb)
 
-def tauDivisor (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) (l : Fin G.upperPreimageList.length) : IdealSheaf k K :=
+noncomputable def tauDivisor (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) (l : Fin G.upperPreimageList.length) : IdealSheaf k K :=
   cartierQuotient G.first.upperRegion (addIdeal (pushforwardIdeal G c d l) (powIdeal (cutIdealAtNine G Cb) d)) (powIdeal (addIdeal c (cutIdealAtNine G Cb)) d)
 
-def tauDivisorList (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : DivisorList k K := ⟨G.upperPreimageList.length, tauDivisor G c d Cb, G.upperPreimageList.order⟩
+noncomputable def tauDivisorList (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : DivisorList k K := ⟨G.upperPreimageList.length, tauDivisor G c d Cb, G.upperPreimageList.order⟩
 
-def tauList (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : DivisorList k K :=
+noncomputable def tauList (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d Cb : ℕ) : DivisorList k K :=
   DivisorList.concat (G.first.list₁.pullback G.first.upperRegion) (tauDivisorList G c d Cb)
 
 def PushforwardIdealsGood (G : SecondGluingStage RC ff) (c : IdealSheaf k K) (d : ℕ) : Prop :=
@@ -160,10 +160,10 @@ structure BlowupChoice (RC : IdealResolutionRel K F X π) (ff : FrameData K F X 
 
 namespace BlowupChoice
 variable {RC : IdealResolutionRel K F X π} {ff : FrameData K F X π} (S : BlowupChoice RC ff)
-def tauIdeal : IdealSheaf k K := ListedStructures.tauIdeal S.second S.blowupIdeal S.exponent S.cutConstantNine
-def tauBlowup : Model k K := ListedStructures.tauBlowup S.second S.blowupIdeal S.exponent S.cutConstantNine
-def tauDivisorList : DivisorList k K := ListedStructures.tauDivisorList S.second S.blowupIdeal S.exponent S.cutConstantNine
-def tauList : DivisorList k K := ListedStructures.tauList S.second S.blowupIdeal S.exponent S.cutConstantNine
+noncomputable def tauIdeal : IdealSheaf k K := ListedStructures.tauIdeal S.second S.blowupIdeal S.exponent S.cutConstantNine
+noncomputable def tauBlowup : Model k K := ListedStructures.tauBlowup S.second S.blowupIdeal S.exponent S.cutConstantNine
+noncomputable def tauDivisorList : DivisorList k K := ListedStructures.tauDivisorList S.second S.blowupIdeal S.exponent S.cutConstantNine
+noncomputable def tauList : DivisorList k K := ListedStructures.tauList S.second S.blowupIdeal S.exponent S.cutConstantNine
 end BlowupChoice
 
 structure ListResolutionChoice (RC : IdealResolutionRel K F X π) (RL : ListResolutionRel K F X π) (ff : FrameData K F X π) where
@@ -180,7 +180,7 @@ variable {RC : IdealResolutionRel K F X π} {RL : ListResolutionRel K F X π} {f
 
 def extendedPiece : Model k K := G.resolvedPiece ∪ G.blowupChoice.second.first.psiGe₁ 9
 
-def extendedList : DivisorList k K where
+noncomputable def extendedList : DivisorList k K where
   length := G.resolvedList.length
   divisor := fun b R => if R ∈ G.resolvedPiece then G.resolvedList.divisor b R else
           if h : b.val < G.blowupChoice.second.first.list₁.length then pullback G.blowupChoice.second.first.V₁ (G.blowupChoice.second.first.list₁.divisor ⟨b.val, h⟩) R else (R : Set K)
@@ -210,7 +210,7 @@ def middlePiece : Model k K := normalizedBlowup G.second.middlePreimage (addIdea
 def middleList : DivisorList k K := G.second.upperPreimageList.pullback G.second.middlePreimage
 
 def upperPiece : Model k K := G.resolution.extendedPiece
-def upperList : DivisorList k K := G.resolution.extendedList
+noncomputable def upperList : DivisorList k K := G.resolution.extendedList
 end FinalGluingStage
 
 end Defs

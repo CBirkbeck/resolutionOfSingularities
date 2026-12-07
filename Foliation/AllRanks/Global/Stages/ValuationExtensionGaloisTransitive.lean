@@ -55,7 +55,7 @@ theorem exists_valuationSubring_extension_centred_at_maximal {R K N E : Type u} 
       rw [← hW0, mem_nonunits_comap_ringHom, ← IsScalarTower.algebraMap_apply] at h
       exact h
   have hut : Mt.under R = IsLocalRing.maximalIdeal R :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal Mt)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal Mt)
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq R (integralClosure R N) (N ≃ₐ[K] N) M0 Mt
     (hu0.trans hut.symm)
   let σ : E ≃ₐ[K] E := g.liftNormal E

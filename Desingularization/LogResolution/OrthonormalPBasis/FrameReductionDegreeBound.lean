@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalPBasis.FrameReductionLift
 open scoped NNReal Topology
 open MvPolynomial

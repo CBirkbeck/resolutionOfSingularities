@@ -38,7 +38,7 @@ theorem exists_residue_mem_span_image {R : Subalgebra L.valuation.integer L.Form
     obtain ⟨hb1, hb2⟩ := hb
     refine ⟨ξ.add_mem ha1 hb1, ?_⟩
     have : (⟨a + b, ξ.add_mem ha1 hb1⟩ : ξ) = ⟨a, ha1⟩ + ⟨b, hb1⟩ := rfl
-    rw [this, map_add]
+    rw [this, RingHom.map_add]
     exact Submodule.add_mem _ ha2 hb2
   | smul a y _ hy =>
     obtain ⟨hy1, hy2⟩ := hy

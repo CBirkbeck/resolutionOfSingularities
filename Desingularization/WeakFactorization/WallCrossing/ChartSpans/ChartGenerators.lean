@@ -134,10 +134,10 @@ theorem exists_point_over (F : GradedExtension k K L) {Y : _root_.Desingularizat
   obtain ⟨O, hOval, hOdom⟩ := hB.val_ex hR₁loc
   have hOloc := (hB.val hOval).1
   have hBO : B ≤ O := (Desingularization.WeakFactorization.WallDivisorRadicalEq.le_of_mem_spec hR₁spec).trans hOdom.1
-  have hA'O : ∀ A' ∈ Wd.charts, _root_.Desingularization.LogRegularModels.spec (F.degreeZero A') R0 → A' ≤ O := by
+  have hA'O : ∀ A' ∈ Wd.charts, R0 ∈ _root_.Desingularization.LogRegularModels.spec (F.degreeZero A') → A' ≤ O := by
     intro A' hA' hR0A' a ha
     exact hBO (show a ∈ B from monomial_span_le_chartSpan (κ := κ) hdom.1 (mem_monomialSpan_of_mem_chart hCh.2.1 hA' hR0A' ha))
-  have hcentre : ∀ A' ∈ Wd.charts, _root_.Desingularization.LogRegularModels.spec (F.degreeZero A') R0 →
+  have hcentre : ∀ A' ∈ Wd.charts, R0 ∈ _root_.Desingularization.LogRegularModels.spec (F.degreeZero A') →
       ∃ R2, R2 ∈ _root_.Desingularization.LogRegularModels.spec A' ∧ _root_.Desingularization.LogRegularModels.Dominates O R2 :=
     fun A' hA' hR0A' => (hB.centre hOloc (hA'O A' hA' hR0A')).exists
   obtain ⟨R', hR'spec, hR'dom⟩ := hcentre A hA hR0A

@@ -4,6 +4,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniten
 
 universe u
 
+set_option maxHeartbeats 600000 in
 theorem exists_algebraicIndependent_subalgebra {k K : Type u} [Field k] [Field K] [Algebra k K] (B : Subalgebra k K)
     {n : ℕ} (z : Fin n → K) (hz : AlgebraicIndependent k z) (halg : ∀ i, IsAlgebraic B (z i)) :
     ∃ b : Fin n → B, AlgebraicIndependent k (fun i => (b i : K)) := by
@@ -57,8 +58,10 @@ theorem exists_algebraicIndependent_subalgebra {k K : Type u} [Field k] [Field K
         rw [this]
         exact isAlgebraic_algebraMap _
       | add x y hx hy ihx ihy =>
+        change (⟨x, hx⟩ : A) + ⟨y, hy⟩ ∈ Subalgebra.algebraicClosure D A
         exact (Subalgebra.algebraicClosure D A).add_mem ihx ihy
       | mul x y hx hy ihx ihy =>
+        change (⟨x, hx⟩ : A) * ⟨y, hy⟩ ∈ Subalgebra.algebraicClosure D A
         exact (Subalgebra.algebraicClosure D A).mul_mem ihx ihy
     exact (Subalgebra.mem_algebraicClosure D A).1 (key x hx)
   obtain ⟨u, hut, hu⟩ := exists_isTranscendenceBasis_subset (R := k) (A := A) t

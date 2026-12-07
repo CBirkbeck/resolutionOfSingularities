@@ -23,7 +23,7 @@ lemma base_mem (Z : Subfield P) (hk : ∀ c : k, algebraMap k P c ∈ Z)
   rw [Y.B₀_eq] at hh
   exact hle hh
 
-def generatingSet (β : Fin j → G.O) : Set G.E :=
+noncomputable def generatingSet (β : Fin j → G.O) : Set G.E :=
   Set.range (fun c : k => G.ψ (algebraMap P G.O (algebraMap k P c))) ∪ Set.range fun m => G.ψ (β m)
 
 lemma theta_mem_closure_generatingSet (h4 : ∀ x : Y.T.K', (x : P) ∈ Y.T.P₀ → Y.tay' x = MvPowerSeries.C (x : P))

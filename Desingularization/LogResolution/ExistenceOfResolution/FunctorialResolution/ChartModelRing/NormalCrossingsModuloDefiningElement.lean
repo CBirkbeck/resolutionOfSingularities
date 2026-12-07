@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hny : χ.c y ∈ X.B n :=
     (h.map χ.c.continuous).mem_closed (X.crs.2.2.2.2.2.2.2.2.1 n) hn
   have hc := (hcol ⟨n, hny⟩ _ h).1 hn
-  rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltStrictNormalCrossings.not_isUnit_stalkSpecializes_iff h, IsLocalization.map_comap Q.primeCompl Sy P] at hc
+  rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltStrictNormalCrossings.not_isUnit_stalkSpecializes_iff h, IsLocalization.map_under Q.primeCompl Sy P] at hc
   exact ⟨_, hc⟩
 
 end

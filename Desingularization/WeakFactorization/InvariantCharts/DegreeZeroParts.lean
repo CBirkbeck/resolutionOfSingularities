@@ -85,7 +85,7 @@ theorem mem_span_deg_zero_part (M : Set L) (hM : ∀ m ∈ M, ∃ l : ℤ, m ∈
     · exact Or.inl ⟨hm, h⟩
     · exact Or.inr ⟨hm, h⟩
   obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 (hle hx)
-  have ha0 : a ∈ F.homogeneousPart 0 := (Submodule.span_le.2 fun m hm => hm.2) ha
+  have ha0 : a ∈ F.homogeneousPart 0 := (Submodule.span_le (s := M ∩ F.homogeneousPart 0)).2 (by intro m hm; exact hm.2) ha
   have hb1 : b ∈ nonzeroDegrees F := by
     refine (Submodule.span_le.2 fun m hm => ?_) hb
     obtain ⟨l, hl⟩ := hM m hm.1

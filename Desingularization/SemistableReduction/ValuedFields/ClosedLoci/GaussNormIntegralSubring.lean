@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.NearRoot
 open MvPolynomial
 
@@ -45,7 +46,7 @@ lemma gaussNorm_one {K : Type*} [Field K] (φ : K →+* P) {ι : Type*} (t : ι 
     intro h0
     have := hind.eq_zero_of_aeval_eq_zero (map ρ g) h0
     have hc := congrArg (coeff I) this
-    rw [coeff_map, hI, map_one, coeff_zero] at hc
+    rw [coeff_map, hI, map_one, MvPolynomial.coeff_zero_apply] at hc
     exact one_ne_zero hc
   rw [← he]
   have hle := mem_integers.1 e.2

@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.RationalConeComplexes
 
 open Desingularization.SemistableReduction.RationalConeComplexes.IntegralCombinations
 
+set_option maxHeartbeats 600000 in
 theorem tightSimplexLatticeSaturated_of_tightSimplexBoundedSpread (hChartCoeffsOfCombination : ChartCoeffsOfCombination) (hC : TightSimplexBoundedSpread) : TightSimplexLatticeSaturated := by
   intro n r D hD i ρ R hch S hT hI p hpG hpN hpS
   obtain ⟨k, hk⟩ := exists_heightForm_markedPoint_eq_nat_mul_level (ρ := ρ) (i := i) hD

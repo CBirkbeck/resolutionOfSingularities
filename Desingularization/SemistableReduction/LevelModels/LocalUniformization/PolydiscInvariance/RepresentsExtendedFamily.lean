@@ -27,7 +27,7 @@ theorem representsExtendedFamily_of_gaussExtensionProperties (hGaussExtensionPro
     intro f'; rw [hV.2]; trivial
   have halg : ∀ f', IsAlgebraic (polynomialSubalgebra (⊤ : Subalgebra vk.integer K') (Fin p.N)) (τ' f') := by
     intro f'
-    refine IntermediateField.adjoin_induction k (p := fun x _ => IsAlgebraic (polynomialSubalgebra (⊤ : Subalgebra vk.integer K') (Fin p.N)) (τ' x))
+    refine IntermediateField.adjoin_induction k (motive := fun x _ => IsAlgebraic (polynomialSubalgebra (⊤ : Subalgebra vk.integer K') (Fin p.N)) (τ' x))
       (mem := ?_) (algebraMap := ?_) (add := ?_) (inv := ?_) (mul := ?_) (htop f')
     · rintro x (⟨f, rfl⟩ | ⟨b, rfl⟩)
       · rw [hτi]
@@ -77,7 +77,7 @@ theorem representsExtendedFamily_of_gaussExtensionProperties (hGaussExtensionPro
   let α₂ : K' →ₐ[k] Ω := ι'.comp (τ'.codRestrict (boundedAlgebraicSeriesAlgebra η' (Fin p.N)) hmem)
   have hα : ∀ x, α₁ x = α₂ x := by
     intro x
-    refine IntermediateField.adjoin_induction k (p := fun x _ => α₁ x = α₂ x)
+    refine IntermediateField.adjoin_induction k (motive := fun x _ => α₁ x = α₂ x)
       (mem := ?_) (algebraMap := ?_) (add := ?_) (inv := ?_) (mul := ?_) (htop x)
     · rintro x (⟨f, rfl⟩ | ⟨b, rfl⟩)
       · show g' (P' (i f)) = ι' ⟨τ' (i f), _⟩

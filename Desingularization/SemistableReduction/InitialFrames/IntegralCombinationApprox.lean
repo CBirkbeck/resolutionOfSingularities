@@ -114,7 +114,7 @@ lemma isApproxByIntegralCombination_prod_pow {r : ℕ} {X : Fin r → H} (hX : �
     rw [Finset.prod_insert ha]
     refine isApproxByIntegralCombination_mul hδ hb hbb (isApproxByIntegralCombination_pow hδ hb hbb (hX a) (hX1 a) h1 _) ih ?_
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hX1 i)
 
 include hb in

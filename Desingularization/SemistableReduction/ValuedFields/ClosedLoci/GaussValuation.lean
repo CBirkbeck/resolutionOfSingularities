@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.FractionValuation
 open scoped NNReal
 
@@ -37,7 +38,7 @@ lemma gaussNorm_one : gaussianNorm l (1 : MvPolynomial (Fin j) S) = 1 := by
 lemma generatorNorm_add (F G : MvPolynomial (Fin j) S) : gaussianNorm l (F + G) ≤ max (gaussianNorm l F) (gaussianNorm l G) := by
   apply gaussNorm_le
   intro I
-  rw [gaussianWeight, MvPolynomial.coeff_add]
+  rw [gaussianWeight, MvPolynomial.coeff_add_apply]
   calc ‖F.coeff I + G.coeff I‖₊ * l ^ I.degree
       ≤ max ‖F.coeff I‖₊ ‖G.coeff I‖₊ * l ^ I.degree :=
         mul_le_mul_left (IsUltrametricDist.nnnorm_add_le_max _ _) _

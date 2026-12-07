@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.ChartFormDescent.RegularSemistable
 universe u
 namespace Desingularization.SemistableReduction.LevelIdeals.LaurentModelEmbedding

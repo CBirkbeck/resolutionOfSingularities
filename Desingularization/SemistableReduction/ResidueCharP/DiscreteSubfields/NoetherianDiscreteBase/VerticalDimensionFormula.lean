@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.DiscreteBaseNoetherian
 import Desingularization.SemistableReduction.ResidueCharP.DiscreteSubfields.NoetherianDiscreteBase.DimensionFormulaOverDVR
 open scoped NNReal
@@ -41,7 +42,7 @@ theorem exists_primitive_aeval_mem_maximalIdeal_localization (ϖ : O) (_hmax : (
     intro σ P
     rw [MvPolynomial.ext_iff]
     refine forall_congr' fun m => ?_
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     exact Ideal.Quotient.eq_zero_iff_mem
   have hs : ∀ {σ : Type} (q : MvPolynomial σ (O ⧸ Ideal.span {ϖ})), ∃ P : MvPolynomial σ O,
       MvPolynomial.map (algebraMap O (O ⧸ Ideal.span {ϖ})) P = q := fun q =>

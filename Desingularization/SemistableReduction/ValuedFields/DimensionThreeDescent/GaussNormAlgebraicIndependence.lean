@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.SubstitutionBounds
 open Desingularization.SemistableReduction.RegularModels.AdditiveCurves MvPolynomial Cardinal
 open Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation (restriction residue_coe residue_mul residue_pow residue_sum residue_surjective residue_ne_zero_iff residue_one)
@@ -16,7 +17,7 @@ lemma residue_prod {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s,
   | insert a s ha ih =>
     have hs : ‖∏ i ∈ s, f i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i hi => h i (by simp [hi]))
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) (fun i hi => h i (by simp [hi]))
     rw [Finset.prod_insert ha, Finset.prod_insert ha, residue_mul (h a (by simp)) hs,
       ih (fun i hi => h i (by simp [hi]))]
 
@@ -70,7 +71,7 @@ theorem exists_gaussNorm_eq (N : Subfield P) (hN : #N < #(residue P)) (hω : ℵ
   have haN : ∀ J, a J ∈ N := fun J => mul_mem (inv_mem (hG I₀)) (hG J)
   have hmono : ∀ J : Fin m →₀ ℕ, ‖J.prod fun l e => z l ^ e‖ ≤ 1 := by
     intro J; rw [Finsupp.prod, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun l _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun l _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hz1 l))
   have hev : c⁻¹ * eval z G = ∑ J ∈ G.support, a J * J.prod fun l e => z l ^ e := by
     rw [eval_eq, Finset.mul_sum]; refine Finset.sum_congr rfl fun J _ => ?_
@@ -86,7 +87,7 @@ theorem exists_gaussNorm_eq (N : Subfield P) (hN : #N < #(residue P)) (hω : ℵ
     show restriction (c⁻¹ * c) = _
     rw [inv_mul_cancel₀ hc0, residue_one]; rfl
   have hQ0 : Q ≠ 0 := by
-    intro h; rw [h, coeff_zero] at hQ; exact zero_ne_one hQ
+    intro h; rw [h, MvPolynomial.coeff_zero_apply] at hQ; exact zero_ne_one hQ
   have hres : restriction (c⁻¹ * eval z G) = aeval ζ Q := by
     rw [hev, residue_sum _ _ hterm]
     simp only [Q, map_sum, aeval_monomial]

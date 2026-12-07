@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.AffineTorsorChartSpec
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JouanolouTrick
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension MvPolynomial

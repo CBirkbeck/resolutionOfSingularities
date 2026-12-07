@@ -100,10 +100,9 @@ theorem split_extendedMonoid_with_free_factor (Q0 : AddSubmonoid (Fin n → ℤ)
   have hQ0ι : ∀ s ∈ Q0, s ∈ Set.range ι := fun s hs =>
     ⟨φ0 ⟨s, AddSubgroup.subset_closure hs⟩, hι _⟩
   refine ⟨r, ψ, ι, φ0, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hι⟩
-  · obtain ⟨S, hS⟩ := hfg
-    have hSfin : (ι ⁻¹' (S : Set (Fin n → ℤ))).Finite := S.finite_toSet.preimage hι_inj.injOn
-    refine ⟨hSfin.toFinset, ?_⟩
-    rw [Set.Finite.coe_toFinset]
+  · obtain ⟨S, hS, hfin⟩ := (AddSubmonoid.fg_iff Q0).1 hfg
+    have hSfin : (ι ⁻¹' (S : Set (Fin n → ℤ))).Finite := hfin.preimage hι_inj.injOn
+    refine (AddSubmonoid.fg_iff _).2 ⟨ι ⁻¹' S, ?_, hSfin⟩
     apply AddSubmonoid.map_injective_of_injective hι_inj
     rw [AddMonoidHom.map_mclosure, Set.image_preimage_eq_of_subset, hS, AddSubmonoid.map_comap_eq]
     · refine le_antisymm (fun x hx => ?_) inf_le_left

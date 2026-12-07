@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Foundations.ValuationExtension
 import LargeCharacteristic.CentreIdealFacts
 
@@ -347,7 +348,7 @@ private def iP_at (a t : ℝ) (W : E[X]) : (AddMonoidAlgebra w.residueField ℝ)
 private theorem iP_at_coeff (a t : ℝ) (W : E[X]) (k : ℕ) :
     (iP_at w ac a t W).coeff k = initialFormAt w ac (a - (k : ℝ) * t) (W.coeff k) := by
   rw [iP_at, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with h
   · rfl

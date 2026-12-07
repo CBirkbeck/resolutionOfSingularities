@@ -228,7 +228,7 @@ theorem derivation_eq_of_eq_on_generators {K F : IntermediateField k Ω} (h : K 
   haveI : IsScalarTower k K F := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower K F Ω := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsSeparable K F := ⟨fun x =>
-    IsSeparable.of_algHom (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
+    IsSeparable.of_algHom _ (IsScalarTower.toAlgHom K F Ω) (hs x x.2)⟩
   haveI : Algebra.FormallyEtale K F := Algebra.FormallyEtale.of_isSeparable K F
   refine ⟨fun D => ?_, fun D₁ D₂ hD => ?_⟩
   · obtain ⟨D', hD'⟩ := derivation_extend (R := k) (S := K) (T := F) (M := Ω) D

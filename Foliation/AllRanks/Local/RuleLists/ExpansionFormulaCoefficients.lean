@@ -193,8 +193,7 @@ theorem lift_monomialLogDerivative (X : Derivation k E E) (hfp : ∀ p, Statemen
     unfold Statement.residueDerivation
     rw [Curves.Local.Derivations.derivation_finset_sum_apply]
     push_cast
-    simp only [Derivation.smul_apply, smul_eq_mul]
-    push_cast
+    simp only [Pi.smul_apply, smul_eq_mul, MulMemClass.coe_mul]
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun p _ => ?_
     rw [coe_toAlgClosureInCompletion_of_mem (hfK p), ← derivationToFun_eq_apply _ hxK, coordDerivation_xpow_eq_kq_mul hS hL1 hDer hMG]; ring

@@ -48,7 +48,7 @@ theorem mem_normalization_of_isIntegral (C : Subalgebra kk F) {x : F} (hx : IsIn
   haveI : IsScalarTower C (Desingularization.LogRegularModels.normalization C) F := IsScalarTower.of_algebraMap_eq fun a => rfl
   haveI : Algebra.IsIntegral C (Desingularization.LogRegularModels.normalization C) := ⟨fun y => by
     have := Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite.mem_normalize_iff_isIntegral.1 y.2
-    exact (isIntegral_algebraMap_iff (A := (Desingularization.LogRegularModels.normalization C)) (B := F) Subtype.val_injective).1 this⟩
+    exact (isIntegral_algebraMap_iff (A := (Desingularization.LogRegularModels.normalization C)) (B := F)).1 this⟩
   exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizationFinite.mem_normalize_iff_isIntegral.2 (isIntegral_trans x hx)
 
 def mapToNormalization {C : Subalgebra kk F} (M : Submonoid C) : Submonoid (Desingularization.LogRegularModels.normalization C) :=

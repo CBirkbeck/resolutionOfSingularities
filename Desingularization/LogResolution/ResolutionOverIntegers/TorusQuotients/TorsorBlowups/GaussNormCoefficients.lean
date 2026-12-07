@@ -68,9 +68,9 @@ theorem laurentSum_mem_and_gaussValuation_eq_max (w : LocalSeminorm k K) {t : �
   have hcoef : ∀ m ∈ S, (P.coeff (m + N).toNat : K) = F m := by
     intro m hm
     rw [hP, finsetSum_coeff, Finset.sum_eq_single m]
-    · rw [coeff_monomial, if_pos rfl, hF' m hm]
+    · rw [Polynomial.coeff_monomial_apply, if_pos rfl, hF' m hm]
     · intro n hn hnm
-      rw [coeff_monomial, if_neg]
+      rw [Polynomial.coeff_monomial_apply, if_neg]
       intro h
       apply hnm
       have h1 := hNn n hn
@@ -96,7 +96,7 @@ theorem laurentSum_mem_and_gaussValuation_eq_max (w : LocalSeminorm k K) {t : �
     have h0 : (P.coeff i : K) = 0 := by
       rw [hP, finsetSum_coeff, Finset.sum_eq_zero]
       · rfl
-      · intro n hn; rw [coeff_monomial, if_neg (hc n hn)]
+      · intro n hn; rw [Polynomial.coeff_monomial_apply, if_neg (hc n hn)]
     rw [h0, RadiusTorsor.toFun_zero w, zero_mul, hgN] at hi
     have hb0 : gaussValue w t ht T hT b = 0 := by
       rcases mul_eq_zero.1 hi with h | h

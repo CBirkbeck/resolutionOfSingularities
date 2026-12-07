@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Resolution.InvariantChartStatementsAnyUniverse
 import Foliation.AllRanks.Resolution.DerivationsOnPolynomials
 import Foliation.AllRanks.Resolution.ChartRingTransformLemmas
@@ -101,7 +102,7 @@ lemma algebraMap_ms_mem (a : ci.AdjoinRadical) : algebraMap ci.AdjoinRadical ci.
       have : algebraMap ci.AdjoinRadical ci.AdjoinRadicalAway (AdjoinRoot.mk ci.radicalPolynomial (Polynomial.C a)) = ci.toAdjoinRadicalAway a := by
         rw [BlowupChartTransforms.ι_apply]; rfl
       rw [this]; exact BlowupChartTransforms.ι_mem ci a
-    | add p q hp hq => rw [_root_.map_add, _root_.map_add]; exact add_mem hp hq
+    | add p q hp hq => rw [RingHom.map_add, RingHom.map_add]; exact add_mem hp hq
     | monomial n a _ =>
       rw [_root_.map_mul, _root_.map_mul, _root_.map_pow, _root_.map_pow]
       have h1 : algebraMap ci.AdjoinRadical ci.AdjoinRadicalAway (AdjoinRoot.mk ci.radicalPolynomial (Polynomial.C a)) = ci.toAdjoinRadicalAway a := by
@@ -144,7 +145,7 @@ lemma der_comm_apply_eq_sum (ci : BlowupChartData M Δ.rank) (Dt : Fin Δ.rank �
     intro f
     rw [der_sub_apply, der_commutator_apply, der_sum_apply]
     simp only [der_smul_apply, hext]
-    rw [← _root_.map_sub, hc f, _root_.map_sum]
+    rw [← RingHom.map_sub, hc f, RingHom.map_finsetSum]
     simp only [_root_.map_mul, sub_self])
   have := congrArg (fun D : IntDerivation ci.AdjoinRadicalAway => D g) hz
   simp only [der_sub_apply, der_commutator_apply, der_sum_apply, der_smul_apply, der_zero_apply] at this

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ContractionFlows.PolynomialSubstitutionDivision
 open MvPowerSeries Filter Polynomial
 open scoped Topology

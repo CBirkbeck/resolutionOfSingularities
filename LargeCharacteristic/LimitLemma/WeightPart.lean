@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.CentreFacts
 
 noncomputable section
@@ -49,7 +50,7 @@ theorem coeff_weightPart {ω : σ → ℝ} (hω : ∀ s, 0 < ω s) (w0 : ℝ) (F
 theorem weightPart_add {ω : σ → ℝ} (hω : ∀ s, 0 < ω s) (w0 : ℝ) (F G : MvPowerSeries σ k) :
     weightPart ω w0 (F + G) = weightPart ω w0 F + weightPart ω w0 G := by
   ext e
-  simp only [MvPolynomial.coeff_add, coeff_weightPart hω, map_add]
+  simp only [MvPolynomial.coeff_add_apply, coeff_weightPart hω, map_add]
   split_ifs <;> simp
 
 theorem weightPart_sub {ω : σ → ℝ} (hω : ∀ s, 0 < ω s) (w0 : ℝ) (F G : MvPowerSeries σ k) :
@@ -243,7 +244,7 @@ theorem weightPart_familyMonomial (U : σ → MvPowerSeries σ k) (hU : ∀ s, U
 theorem weightPart_eq_zero_of_mem {a w : ℝ} (hwa : w < a) {G : MvPowerSeries σ k}
     (hG : G ∈ C.ideal a) : weightPart C.w w (φ G) = 0 := by
   ext e
-  rw [coeff_weightPart hω, MvPolynomial.coeff_zero]
+  rw [coeff_weightPart hω, MvPolynomial.coeff_zero_apply]
   split_ifs with he
   · by_contra h
     have := (C.mem_ideal_iff hφ a G).1 hG e h

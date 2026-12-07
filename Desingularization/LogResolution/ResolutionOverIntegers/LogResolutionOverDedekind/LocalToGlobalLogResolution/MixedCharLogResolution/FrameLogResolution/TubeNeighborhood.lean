@@ -85,7 +85,7 @@ theorem exists_idealNorm_sublevel_subset_tube (hB : ChartAxioms k) (hP : Valuati
     refine hν₀ ν hν w hwS (fun g hg => ?_) ((hCiff w hwS.1).2 htube)
     obtain ⟨R, hRA, c⟩ := hwS.2.2.2
     have hgT := hTSubset ((Set.Finite.mem_toFinset _).1 hg)
-    refine (toFun_le_idealNorm (hAW hRA) c (fun R' f hf => hf.1) ?_).trans hwn
+    refine (toFun_le_idealNorm (hAW hRA) c (by intro R' f hf; exact hf.1) ?_).trans hwn
     exact ⟨le_of_mem_spec hRA hgT.1, fun O hO hRO => hgT.2 O hO ((le_of_mem_spec hRA).trans hRO)⟩
   choose! νf hνf using hchart
   refine ⟨hsfin.toFinset.sup νf, fun ν hν w hw => ?_⟩

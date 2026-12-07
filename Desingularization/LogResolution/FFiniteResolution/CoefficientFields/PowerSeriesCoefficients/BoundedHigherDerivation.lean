@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.ChartSteps
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisLiftUniqueness
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.HasseOperatorBound
@@ -303,7 +304,7 @@ theorem isPBasis_coordinates (S : CoordinateChart p w κ l) (h : IsCoordPBasis p
   choose b hb using fun I => (mem_ambientSubring_iff S (a I)).1 (ha I)
   refine ⟨b, ?_, ?_⟩
   · apply chartRingInclusion_injective S
-    rw [hf, map_sum]
+    rw [hf, (chartRingInclusion S).map_finsetSum]
     refine Finset.sum_congr rfl fun I _ => ?_
     rw [map_mul, map_pow, chartRingInclusion_pMonomial, hb]
   · intro b' hb'
@@ -311,12 +312,12 @@ theorem isPBasis_coordinates (S : CoordinateChart p w κ l) (h : IsCoordPBasis p
     have h0 : ∑ I, PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I * (b' I - b I) ^ p = 0 := by
       have e1 : f = ∑ I, PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I * b I ^ p := by
         apply chartRingInclusion_injective S
-        rw [hf, map_sum]
+        rw [hf, (chartRingInclusion S).map_finsetSum]
         refine Finset.sum_congr rfl fun I _ => ?_
         rw [map_mul, map_pow, chartRingInclusion_pMonomial, hb]
       simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib, ← hb', ← e1, sub_self]
     have h1 := h.2 (fun I => chartRingInclusion S (b' I - b I)) (fun I => chartRingInclusion_mem S _) (by
-      rw [← map_zero (chartRingInclusion S), ← h0, map_sum]
+      rw [← map_zero (chartRingInclusion S), ← h0, (chartRingInclusion S).map_finsetSum]
       refine Finset.sum_congr rfl fun I _ => ?_
       rw [map_mul, map_pow, chartRingInclusion_pMonomial]) I
     rw [← map_zero (chartRingInclusion S)] at h1
@@ -353,7 +354,8 @@ theorem hasseDerivAlong_zero (g : S.S) : hasseDerivAlong S h i0 0 g = g := by
   rw [Finsupp.single_zero, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_taylorMap]
 
 theorem hasseDerivAlong_add (j : ℕ) (a b : S.S) : hasseDerivAlong S h i0 j (a + b) = hasseDerivAlong S h i0 j a + hasseDerivAlong S h i0 j b := by
-  unfold hasseDerivAlong; rw [map_add, map_add]
+  unfold hasseDerivAlong
+  rw [RingHom.map_add, (MvPowerSeries.coeff _).map_add]
 
 theorem hasseDerivAlong_mul (j : ℕ) (a b : S.S) :
     hasseDerivAlong S h i0 j (a * b) = ∑ i ∈ Finset.range (j + 1), hasseDerivAlong S h i0 i a * hasseDerivAlong S h i0 (j - i) b := by
@@ -408,7 +410,7 @@ theorem eq_zero_of_sum_pMonomial_mul_pow_eq_zero (d : (Fin (Desingularization.ra
   choose e he using fun I => RingHom.mem_rangeS.1 (hb I (Finset.mem_univ I))
   have h0 : ∑ I, PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I * e I ^ p = 0 := by
     apply IsFractionRing.injective S.S l
-    rw [map_zero, map_sum]
+    rw [map_zero (algebraMap S.S l), (algebraMap S.S l).map_finsetSum]
     have : ∑ I, algebraMap S.S l (PBasisAndFrobeniusFiniteness.pMonomial p (coordinates S) I * e I ^ p) =
         algebraMap S.S l b ^ p * ∑ I, PBasisAndFrobeniusFiniteness.pMonomial p (coordinatesInField S) I * d I ^ p := by
       rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun I _ => ?_
@@ -433,7 +435,7 @@ theorem isPBasis_coordinatesInField : PBasisAndFrobeniusFiniteness.IsPBasis p (c
     simp only [div_pow, ← mul_div_assoc, ← Finset.sum_div]
     have e : ∑ I, PBasisAndFrobeniusFiniteness.pMonomial p (coordinatesInField S) I * algebraMap S.S l (c I) ^ p =
         algebraMap S.S l a * algebraMap S.S l b ^ (p - 1) := by
-      rw [← map_pow, ← map_mul, hc, map_sum]
+      rw [← map_pow, ← map_mul, hc, (algebraMap S.S l).map_finsetSum]
       refine Finset.sum_congr rfl fun I _ => ?_
       rw [map_mul, map_pow, algebraMap_pMonomial_coordinates]
     rw [e, ← pow_sub_one_mul hp0 (algebraMap S.S l b)]
@@ -468,7 +470,7 @@ theorem constantCoeff_fieldTaylorMap (g : l) : MvPowerSeries.constantCoeff (fiel
 theorem fieldTaylorMap_coordinatesInField (k : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) :
     fieldTaylorMap S h (coordinatesInField S k) = MvPowerSeries.C (coordinatesInField S k) + MvPowerSeries.X k := by
   unfold coordinatesInField
-  rw [fieldTaylorMap_algebraMap, taylorMap_coordinates, map_add, ← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.map_C, MvPowerSeries.map_X]
+  rw [fieldTaylorMap_algebraMap, taylorMap_coordinates, RingHom.map_add, ← MvPowerSeries.c_eq_algebraMap, MvPowerSeries.map_C, MvPowerSeries.map_X]
 
 theorem exists_valuation_hasseDerivAlong_mul_pow_le (i0 : Fin (Desingularization.rationalRank (Desingularization.restrict w l) + S.c + S.s)) (hTh : ThickLocalUniformization.IsThick p (Desingularization.restrict w l)) :
     ∃ r0 : ℝ≥0, 0 < r0 ∧ ∀ (a : S.S) (j : ℕ), w (chartRingInclusion S (hasseDerivAlong S h i0 j a)) * r0 ^ j ≤ w (chartRingInclusion S a) := by
@@ -509,11 +511,11 @@ theorem isBoundedHigherDerivation_scaledHasseOperator {r0 : ℝ≥0} (hr0 : 0 < 
   · intro j x hx y hy
     obtain ⟨a, rfl⟩ := (mem_ambientSubring_iff S x).1 hx
     obtain ⟨b, rfl⟩ := (mem_ambientSubring_iff S y).1 hy
-    rw [← map_add, scaledHasseOperator_chartRingInclusion, scaledHasseOperator_chartRingInclusion, scaledHasseOperator_chartRingInclusion, hasseDerivAlong_add, map_add, mul_add]
+    rw [← (chartRingInclusion S).map_add, scaledHasseOperator_chartRingInclusion, scaledHasseOperator_chartRingInclusion, scaledHasseOperator_chartRingInclusion, hasseDerivAlong_add, (chartRingInclusion S).map_add, mul_add]
   · intro j x hx y hy
     obtain ⟨a, rfl⟩ := (mem_ambientSubring_iff S x).1 hx
     obtain ⟨b, rfl⟩ := (mem_ambientSubring_iff S y).1 hy
-    rw [← map_mul, scaledHasseOperator_chartRingInclusion, hasseDerivAlong_mul, map_sum, Finset.mul_sum]
+    rw [← map_mul, scaledHasseOperator_chartRingInclusion, hasseDerivAlong_mul, (chartRingInclusion S).map_finsetSum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i hi => ?_
     have hij : i ≤ j := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
     rw [scaledHasseOperator_chartRingInclusion, scaledHasseOperator_chartRingInclusion, map_mul, ← pow_mul_pow_sub c hij]; ring

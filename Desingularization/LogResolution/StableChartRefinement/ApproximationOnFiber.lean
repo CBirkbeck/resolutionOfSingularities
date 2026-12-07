@@ -102,7 +102,7 @@ theorem exists_mvPolynomial_approx_on_fiber {g : Subring v.integer} (hg : IsGrou
     simpa [Filter.eventually_cofinite, dist_eq_norm] using this
   refine ⟨∑ d ∈ hfin.toFinset, monomial d (r d), fun s hs => ?_⟩
   have hm : ∀ d : Fin e →₀ ℕ, ‖∏ i, s i ^ d i‖ ≤ 1 := fun d => by
-    rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hs i)
   let c' : (Fin e →₀ ℕ) → F := fun d => if d ∈ hfin.toFinset then P (r d) else 0
   have h2 : HasSum (fun d => c' d * ∏ i, s i ^ d i) (Desingularization.HenselianFunctions.evalPoint (P.comp v.integer.subtype) s (∑ d ∈ hfin.toFinset, monomial d (r d))) := by

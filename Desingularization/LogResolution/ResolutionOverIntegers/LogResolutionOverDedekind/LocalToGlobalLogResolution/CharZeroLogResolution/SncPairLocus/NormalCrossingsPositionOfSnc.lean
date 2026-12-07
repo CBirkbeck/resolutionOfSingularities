@@ -131,7 +131,7 @@ theorem exists_etaleChart_of_sections {X : Scheme.{u}} {k : Type u} [Field k] [C
     exists_etaleChart_restrict_coord_eq_of_jacobianDet_notMem hV c hx w hdet
   refine ⟨V', hV', hle, hxV', c', fun l => (σ l).down, ?_, ?_⟩
   · intro l l' hll
-    exact hσ (ULift.ext _ _ hll)
+    exact hσ (ULift.ext hll)
   · intro l
     rw [hc' (σ l).down, ← hwσ l]
 

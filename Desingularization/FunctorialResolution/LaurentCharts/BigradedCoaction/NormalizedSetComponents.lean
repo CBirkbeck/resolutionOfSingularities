@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.FiberPointConstruction.ChainData
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
@@ -43,14 +44,14 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoac
       ∑ m ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights y, single ((m D, 0) + j • (-((n₁ D, 0) + (n₂ D, 0))))
         (algebraMap Q.bigradedAlgebra (Q.Chart hc hc') (Q.generator ((hQ (j, j) y hy).2 m)) *
           IsLocalization.Away.invSelf (Q.generator hc * Q.generator hc') ^ j) := by
-    rw [map_mul, map_pow, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.chartCoaction_algebraMap_rees, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.chartCoaction_invSelf, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.divisorReesCoaction_el_eq_sum, map_sum, single_pow, Finset.sum_mul]
+    rw [map_mul, map_pow, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.chartCoaction_algebraMap_rees, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.chartCoaction_invSelf, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.divisorReesCoaction_el_eq_sum, RingHom.map_finsetSum, single_pow, Finset.sum_mul]
     refine Finset.sum_congr rfl fun m _ => ?_
     rw [mapRingHom_single, single_mul_single]
   rw [hγ, _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.coeff_finset_sum] at key
   simp only [coeff_single, Finsupp.single_apply, add_left_inj, Prod.mk.injEq, and_true] at key
   rw [← Finset.sum_filter] at key
   unfold _root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.MemNormalizedChartIdeal
-  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_weightProjection Q hQ _ hy, map_sum, Finset.sum_mul]
+  rw [_root_.Desingularization.FunctorialResolution.LaurentCharts.BigradedCoaction.reesElement_weightProjection Q hQ _ hy, RingHom.map_finsetSum, Finset.sum_mul]
   convert key using 2
   exact Finset.filter_congr_decidable _ _ _
 

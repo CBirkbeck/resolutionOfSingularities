@@ -68,10 +68,10 @@ theorem chartRestrictsToSubBoundaryOfCentredNonunit_of_monomialNotNonUnitAtOther
       rw [← hrest O hOs] at h1
       obtain ⟨_, n, hn⟩ := h1
       exact mem_nonUnitsIn_of_pow_mem (hAO hw)
-        (spanIn_subset_nonUnitsIn (mem_or_inv_mem_of_isDVRSubalgebra hdvr) (fun x hx => hx.2 O (mem_biUnion_compl_iff.2 ⟨j, hj, hO⟩) le_rfl) hn)
+        (spanIn_subset_nonUnitsIn (mem_or_inv_mem_of_isDVRSubalgebra hdvr) (by intro x hx; exact hx.2 O (mem_biUnion_compl_iff.2 ⟨j, hj, hO⟩) le_rfl) hn)
   have hB' : ∀ R' ∈ spec A, π R' = spanIn R' {unitMonomial e (Fin.append α₁ 0)} ∧
-      radicalIn R' (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R') = radicalIn R' {unitMonomial (fun i => e (Fin.castAdd b i)) β₁ *
-        ∏ j : Fin b, ((e (Fin.natAdd r₁ j) : Kˣ) : K)} :=
+      radicalIn R' (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R') = radicalIn R' {(unitMonomial (fun i => e (Fin.castAdd b i)) β₁ *
+        ∏ j : Fin b, ((e (Fin.natAdd r₁ j) : Kˣ) : K))} :=
     fun R' hR' => ⟨(hB R' hR').1, by rw [(hB R' hR').2, huw]⟩
   intro R' hR'
   exact ⟨by rw [← hea]; exact (hB R' hR').1,

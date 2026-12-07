@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.SeparablePairAgreement
 import Desingularization.LogResolution.FFiniteResolution.GroundChange.GaussSectionOfResidueIndependence
 universe u
@@ -109,7 +110,7 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
         have hy' := Finset.mem_filter.1 hy
         exact hne (hinj y hy'.1 y0 hy0s hb (hy'.2.2.trans hy0m))
       · intro h; exact absurd hy0top h
-    rw [hG0, MvPolynomial.coeff_zero] at h1
+    rw [hG0, MvPolynomial.coeff_zero_apply] at h1
     exact hy0f h1.symm
   have hnt : ‖∑ y ∈ s.filter (fun y => f y ≠ 0 ∧ c y = m),
       f y * (∏ l, z l ^ b y l) * ((π (Multiplicative.ofAdd (c y)) : Nˣ) : N)‖ = Real.exp m := by

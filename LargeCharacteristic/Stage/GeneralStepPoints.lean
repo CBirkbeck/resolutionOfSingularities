@@ -73,7 +73,7 @@ private theorem primePts_degreeMap_injective : Function.Injective D.degreeMap :=
 
 private theorem primePts_coeff_mapDomain (x : Laurent R (r + 1)) (v : Fin (r + 1) → ℤ) :
     (AddMonoidAlgebra.mapDomain D.degreeMap x).coeff (D.degreeMap v) = x.coeff v := by
-  rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply D.primePts_degreeMap_injective]
+  rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective D.primePts_degreeMap_injective]
 
 private theorem primePts_coeff_mapDomain_of_notMem (x : Laurent R (r + 1)) {w : Fin (r + 1) → ℤ}
     (hw : w ∉ D.lattice) : (AddMonoidAlgebra.mapDomain D.degreeMap x).coeff w = 0 := by
@@ -398,7 +398,7 @@ private theorem fgPts_mem_prime_iff (x : Laurent R (r + 1)) :
     · rw [hc]
       by_cases hw : w ∈ Set.range D.degreeMap
       · obtain ⟨v, rfl⟩ := hw
-        rw [Finsupp.mapDomain_apply hinj]
+        rw [Finsupp.mapDomain_apply_of_injective hinj]
         exact (D.next 1 0 le_rfl).mem_algebra.1 hy v
       · rw [Finsupp.mapDomain_of_notMem_range _ _ hw]
         exact Ideal.zero_mem _
@@ -1575,6 +1575,7 @@ theorem exists_plus_prime {M j : ℕ} (hM : 1 ≤ M) (Q' : Ideal (D.next M j hM)
     have hx0 : x = 0 := (D.toPlus_injective M j hM).1 (hx.trans (map_zero _).symm)
     rw [hx0]
     exact Q'.zero_mem)
+  change Ideal.comap (algebraMap (D.next M j hM).algebra D.plus) Q₂ = Q' at hQ₂c
   rw [hcomap] at hQ₂c
   have hcore_over : ∀ Q₃ : Ideal D.plus, Q₃.comap (D.toPlus M j hM) = Q' →
       (homogeneousCore Q₃).comap (D.toPlus M j hM) = Q' := by
@@ -1620,6 +1621,8 @@ theorem exists_plus_prime {M j : ℕ} (hM : 1 ≤ M) (Q' : Ideal (D.next M j hM)
     by_contra hxc
     have hlt := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := (D.next M j hM).algebra)
       (homogeneousCore_le Q₃) ⟨hx, hxc⟩ (Algebra.IsIntegral.isIntegral x)
+    change Ideal.comap (algebraMap (D.next M j hM).algebra D.plus) (homogeneousCore Q₃) <
+      Ideal.comap (algebraMap (D.next M j hM).algebra D.plus) Q₃ at hlt
     rw [hcomap, hcomap, hcore_over Q₃ h3, h3] at hlt
     exact lt_irrefl _ hlt
   have := hQ₂
@@ -1761,7 +1764,7 @@ private theorem plusPoints_coeff_poly (f : Polynomial st.algebra) (l : Fin r →
   have hinj : ∀ n : ℕ, Function.Injective (fun l : Fin r → ℤ => (Fin.snoc l (n : ℤ) : Fin (r + 1) → ℤ)) :=
     fun n a b h => by simpa using congrArg Fin.init h
   rw [Finset.sum_eq_single i]
-  · rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply (hinj i)]
+  · rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_apply_of_injective (hinj i)]
   · intro n _ hn
     rw [AddMonoidAlgebra.coeff_mapDomain, Finsupp.mapDomain_of_notMem_range]
     rintro ⟨l', hl'⟩
@@ -1775,7 +1778,8 @@ private theorem plusPoints_coeff_poly (f : Polynomial st.algebra) (l : Fin r →
 private theorem plusPoints_poly_injective : Function.Injective D.plusPointsPoly := by
   rw [injective_iff_map_eq_zero]
   intro f hf
-  ext i : 1
+  apply Polynomial.ext
+  intro i
   apply Subtype.ext
   apply AddMonoidAlgebra.coeff_injective
   ext l
@@ -1885,7 +1889,7 @@ private theorem plusPoints_comap_homogeneous (Q : Ideal D.plus) (hQh : IsHomogen
   simp only [Laurent.component, Laurent.monomial, AddMonoidAlgebra.mapDomain_single]
   rw [plusPoints_coe_includeBase, AddMonoidAlgebra.coeff_mapDomain]
   have : (Fin.snoc l 0 : Fin (r + 1) → ℤ) = baseDegree l := rfl
-  rw [this, Finsupp.mapDomain_apply hinj]
+  rw [this, Finsupp.mapDomain_apply_of_injective hinj]
 
 private theorem plusPoints_isPoint_comap {M j : ℕ} (hM : 1 ≤ M) (hl : D.Link M j hM)
     (Q : Ideal D.plus) (hQ : (D.plusStage M j hM).IsPoint Q) :

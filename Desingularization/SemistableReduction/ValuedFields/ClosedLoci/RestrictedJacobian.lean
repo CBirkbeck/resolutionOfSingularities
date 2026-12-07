@@ -32,7 +32,7 @@ theorem isUnit_jacobian (ex : L →ₐ[k] GlobalFrames.series m P) (y : Fin m �
     Matrix.of fun l a => (c l).sum fun h t => t • ex (e h a)
   let J : Matrix (Fin m) (Fin m) (GlobalFrames.series m P) := Matrix.of fun a j => pairing j (ex (y a))
   have hJ : GlobalFrames.jacobian (fun a => ex (y a)) = J.det := rfl
-  have key : ∀ l j, (M * J) l j = ∑ h ∈ (c l).support, c l h • MvPowerSeries.pderiv P j (ex h) := by
+  have key : ∀ l j, (M * J) l j = ∑ h ∈ (c l).support, c l h • MvPowerSeries.pderiv (R := P) j (ex h) := by
     intro l j
     rw [Matrix.mul_apply]
     simp only [M, J, Matrix.of_apply, Finsupp.sum, Finset.sum_mul, smul_mul_assoc, partialDeriv_eq]
@@ -42,7 +42,7 @@ theorem isUnit_jacobian (ex : L →ₐ[k] GlobalFrames.series m P) (y : Fin m �
   have hMJ : M * J = 1 := by
     ext l j
     rw [key, Matrix.one_apply]
-    have := congrArg (MvPowerSeries.pderiv P j) (hc l)
+    have := congrArg (MvPowerSeries.pderiv (R := P) j) (hc l)
     rw [Finsupp.sum, map_sum] at this
     try simp only [Derivation.map_smul, map_smul] at this
     rw [this, MvPowerSeries.pderiv_X, Pi.single_apply]

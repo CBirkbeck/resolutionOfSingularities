@@ -15,7 +15,7 @@ theorem isInvariantUnderPolydisc_of_trivial_valuation (η : Desingularization.Lo
   refine ⟨fun d => by simp [hR], fun d => ?_⟩
   have hrp : radiusPow (Sum.elim (fun _ => (0 : ℝ)) fun _ => 1) d ≤ 1 := by
     unfold radiusPow
-    refine Finset.prod_le_one (fun i _ => pow_nonneg (by cases i <;> simp) _) (fun i _ => ?_)
+    refine Finset.prod_le_one₀ (fun i _ => pow_nonneg (by cases i <;> simp) _) (fun i _ => ?_)
     exact pow_le_one₀ (by cases i <;> simp) (by cases i <;> simp)
   have hrp0 : 0 ≤ radiusPow (Sum.elim (fun _ => (0 : ℝ)) fun _ => 1) d :=
     radiusPow_nonneg (fun i => by cases i <;> simp) d

@@ -69,7 +69,7 @@ theorem inverseSectionMap_baseMap (e : (Y.L a).CoordAlgebra) : secondSectionEval
 
 theorem inverseSectionMap_fiberCoord (c : Fin Y.nB) : secondSectionEvalModMonomial Y a hr ((zeroSectionNbhdMapReindexed Y a).fiberCoord c) = -sectionEvalModMonomial Y a hr ((zeroSectionNbhdMapReindexed Y a).fiberCoord c) :=
   (congrArg (fun z => quotientUniformizerToMonomial Y a hr (Y.sb' a z)) (chartAwayEquiv_symm_fiberCoord Y a c)).trans
-    ((congrArg (quotientUniformizerToMonomial Y a hr) (Y.sb'_b a _)).trans ((map_neg (quotientUniformizerToMonomial Y a hr) _).trans
+    ((congrArg (quotientUniformizerToMonomial Y a hr) (Y.sb'_b a _)).trans (((quotientUniformizerToMonomial Y a hr).map_neg _).trans
       (congrArg Neg.neg ((quotientUniformizerToMonomial_mk Y a hr _).trans (sectionMap_fiberCoord Y a hr c).symm))))
 
 theorem monomialChart_exists_inverseSection : ∃ sb' : Localization.Away (chart hek Y a hr hFT).h →+*

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.AllRanks.Local.IndEtale.NagataHenselSeparation
 import Foliation.CodimOne.ExternalFacts.CitedStatements
 import Foliation.CodimOne.PowerSeries.RegularityAndDerivations
@@ -80,7 +81,7 @@ theorem exists_not_dvd_pderiv_of_prime {π : MvPolynomial σ κ} (hπ : Prime π
     have e : d - Finsupp.single i 1 + Finsupp.single i 1 = d :=
       tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hi))
     have := MvPolynomial.coeff_pderiv (i := i) π (d - Finsupp.single i 1)
-    rw [h, MvPolynomial.coeff_zero, e] at this
+    rw [h, MvPolynomial.coeff_zero_apply, e] at this
     rcases mul_eq_zero.1 this.symm with h1 | h1
     · exact MvPolynomial.mem_support_iff.1 hd h1
     · exact Nat.cast_add_one_ne_zero _ h1

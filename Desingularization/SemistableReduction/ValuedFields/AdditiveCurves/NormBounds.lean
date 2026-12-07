@@ -119,7 +119,7 @@ variable {P : Type*} [NormedField P] [IsUltrametricDist P]
 
 theorem norm_prod_le_one {ι : Type*} (s : Finset ι) (f : ι → P) (h : ∀ i ∈ s, ‖f i‖ ≤ 1) :
     ‖∏ i ∈ s, f i‖ ≤ 1 := by
-  rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) h
+  rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h
 
 theorem norm_det_le_one {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n n P)
     (h : ∀ i j, ‖M i j‖ ≤ 1) : ‖M.det‖ ≤ 1 := by

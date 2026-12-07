@@ -74,10 +74,10 @@ theorem exists_norm_hasseDerivAlong_le_of_isIntegralCoordinates (H : TaylorMapHy
     rw [hasseDerivAlong_subst T H.isTaylorMap.1 i (p ^ N) hq c hc0 hcK G, map_sum]
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) (fun m _ => ?_)
     rw [map_mul, constantCoeff_subst_of_constantCoeff_eq_zero hc0, norm_mul]
-    have h1 : ‖constantCoeff (pderiv P m G)‖ ≤ 1 := by
+    have h1 : ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ ≤ 1 := by
       rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv, norm_mul]
       exact mul_le_one₀ (by simpa using hG _) (norm_nonneg _) (by simp)
-    calc ‖constantCoeff (pderiv P m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
+    calc ‖constantCoeff (MvPowerSeries.pderiv (R := P) m G)‖ * ‖constantCoeff (hasseDerivAlong T i (p ^ N) (c m))‖
         ≤ 1 * ‖κ‖ := mul_le_mul h1 (hm₀ m (Finset.mem_univ _)) (norm_nonneg _) zero_le_one
       _ = ‖κ‖ := one_mul _
   have hbd : ∀ f, IsIntegralOfLevel T i p N f → ∀ I, ‖coeff I (hasseDerivAlong T i (p ^ N) f)‖ ≤ ‖κ‖ := by

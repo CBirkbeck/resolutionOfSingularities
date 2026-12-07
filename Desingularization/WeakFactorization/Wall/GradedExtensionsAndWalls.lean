@@ -142,8 +142,8 @@ def SpansWeightIdeals {Y : _root_.Desingularization.LogRegularModels.Model k K} 
 
 def BoundaryMonomialAt {Y : _root_.Desingularization.LogRegularModels.Model k K} {I : _root_.Desingularization.LogRegularModels.IdealSheaf k K} (F : GradedExtension k K L) (Wd : Wall F Y I) (R0 : Subalgebra k K) : Prop :=
   ∀ A ∈ Wd.charts, R0 ∈ _root_.Desingularization.LogRegularModels.spec (F.degreeZero A) → ∀ R ∈ _root_.Desingularization.LogRegularModels.spec A, R0 ≤ F.degreeZero R →
-    _root_.Desingularization.LogRegularModels.radical R (Wd.boundary R) = _root_.Desingularization.LogRegularModels.radical R {∏ j ∈ Finset.univ.filter (fun j : Fin C.dim => (j : ℕ) < C.numBoundaryCoords),
-      F.embedding (C.monomial (Pi.single j 1)) * F.gradingElement ^ C.coordWeight j}
+    _root_.Desingularization.LogRegularModels.radical R (Wd.boundary R) = _root_.Desingularization.LogRegularModels.radical R {(∏ j ∈ Finset.univ.filter (fun j : Fin C.dim => (j : ℕ) < C.numBoundaryCoords),
+      F.embedding (C.monomial (Pi.single j 1)) * F.gradingElement ^ C.coordWeight j)}
 
 def WeightsAdmissible : Prop := (∀ j : Fin C.dim, C.numBoundaryCoords ≤ (j : ℕ) → (j : ℕ) < C.numPolynomialCoords → C.coordWeight j ≠ 0) ∧ (∃ m, C.weight m = 1) ∧
   (∀ j : Fin C.dim, C.numBoundaryCoords ≤ (j : ℕ) → (j : ℕ) < C.numPolynomialCoords → ∀ m : Fin C.dim → ℤ, (∀ i : Fin C.dim, (i : ℕ) < C.numPolynomialCoords → m i = 0) →
@@ -224,7 +224,7 @@ def ChamberResolutionExists' : Prop := ∀ {k K L : Type u} [Field k] [PerfectFi
   [Algebra k L] (F : GradedExtension k K L) (C : Chamber F),
   (∃ (Y : _root_.Desingularization.LogRegularModels.Model k K) (I : _root_.Desingularization.LogRegularModels.IdealSheaf k K) (Wd : Wall F Y I), Wd.minus = C ∨ Wd.plus = C) → ∃ X Dr, IsChamberResolution F C X Dr
 
-def weightedModel {Y : _root_.Desingularization.LogRegularModels.Model k K} {I : _root_.Desingularization.LogRegularModels.IdealSheaf k K} (F : GradedExtension k K L) (Wd : Wall F Y I) (N' : ℕ) : _root_.Desingularization.LogRegularModels.Model k K :=
+noncomputable def weightedModel {Y : _root_.Desingularization.LogRegularModels.Model k K} {I : _root_.Desingularization.LogRegularModels.IdealSheaf k K} (F : GradedExtension k K L) (Wd : Wall F Y I) (N' : ℕ) : _root_.Desingularization.LogRegularModels.Model k K :=
   _root_.Desingularization.LogRegularModels.normalizedBlowup Wd.space (idealProduct (weightIdeal F Wd.charts) (weightRange N'))
 
 def IsWeightedModelData {Y : _root_.Desingularization.LogRegularModels.Model k K} {I : _root_.Desingularization.LogRegularModels.IdealSheaf k K} (F : GradedExtension k K L) (Wd : Wall F Y I) (N' : ℕ) (Dt : _root_.Desingularization.LogRegularModels.IdealSheaf k K) : Prop :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.ResidueSubfield
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -103,7 +104,7 @@ theorem linearIndependent_basis (hp : 0 < p) (hTP : TaylorExpansionAtPoint k p) 
   have hsmall : ∀ I ∈ s, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm (c I) < 1 := fun I hI =>
     lt_of_le_of_lt (norm_le_sup_norm hp hTP hRF hess T y hyS hyI hind Y hY E s c hc I hI) key
   refine MvPolynomial.ext _ _ fun I => ?_
-  rw [MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   by_cases hI : I ∈ s
   · obtain ⟨hf, he⟩ := hce I hI
     have hz : reduction _ _ ⟨subst (standardQuotient T.toReductionSetting E) (c I), sq_mem_integers _ _ hp hf⟩ = 0 := by

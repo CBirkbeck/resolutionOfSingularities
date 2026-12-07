@@ -94,8 +94,8 @@ noncomputable def refinedToricChart (ht0 : t0 ∈ Tc) (hTc : ∀ s ∈ Tc, origi
     (S : Subalgebra k K) (DS : _root_.Desingularization.LogRegularModels.IdealSheaf k K) (hRS : R ≤ S)
     (hloc : S ∈ _root_.Desingularization.LogRegularModels.spec (X.adjoinMonomials (updatedBasis T.toToricBasis Tc t0 U ht0).toricBasis.exponentSet))
     (hxn : ∀ t, updatedKind T.toToricBasis Tc t0 U t ≠ 2 → X.monomial (updatedVector T.toToricBasis Tc t0 t) ∈ _root_.Desingularization.LogRegularModels.nonUnits S)
-    (hbd : _root_.Desingularization.LogRegularModels.radical S (DS S) = _root_.Desingularization.LogRegularModels.radical S {∏ t ∈ Finset.univ.filter (fun t => updatedKind T.toToricBasis Tc t0 U t = 0),
-      X.monomial (updatedVector T.toToricBasis Tc t0 t)}) : ToricChartData X N sg S DS where
+    (hbd : _root_.Desingularization.LogRegularModels.radical S (DS S) = _root_.Desingularization.LogRegularModels.radical S {(∏ t ∈ Finset.univ.filter (fun t => updatedKind T.toToricBasis Tc t0 U t = 0),
+      X.monomial (updatedVector T.toToricBasis Tc t0 t))}) : ToricChartData X N sg S DS where
   toToricBasis := (updatedBasis T.toToricBasis Tc t0 U ht0).toricBasis
   weightMap := T.weightMap
   weightMap_spec := T.weightMap_spec

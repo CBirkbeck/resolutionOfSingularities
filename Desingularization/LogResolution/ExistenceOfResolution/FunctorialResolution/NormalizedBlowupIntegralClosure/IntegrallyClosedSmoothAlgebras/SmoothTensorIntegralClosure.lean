@@ -100,8 +100,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     rw [this] at hPm
     obtain ⟨p', hp', he⟩ := hPm
     have : p' = p := by
-      have e1 := IsLocalization.map_comap (nonZeroDivisors A) (FractionRing A) p'
-      have e2 := IsLocalization.map_comap (nonZeroDivisors A) (FractionRing A) p
+      have e1 := IsLocalization.map_under (nonZeroDivisors A) (FractionRing A) p'
+      have e2 := IsLocalization.map_under (nonZeroDivisors A) (FractionRing A) p
       rw [← e1, ← e2]
       exact congrArg _ he
     exact this ▸ hp'

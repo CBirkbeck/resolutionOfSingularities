@@ -38,7 +38,7 @@ theorem ActsThroughHenselianFunction.add {x y : Desingularization.AbsorbingWords
   have hv : ‖x + y‖ ≤ 1 := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx2 hy2)
   refine ⟨add_mem hx1 hy1, hv, fun π => f π + g π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toInteger (x + y) (add_mem hx1 hy1) hv) : ValuationIntegerPolynomialRing K u) = C (toInteger x hx1 hx2) + C (toInteger y hy1 hy2) := by
-      rw [← map_add]; rfl
+      rw [← RingHom.map_add]; rfl
     rw [e1]; exact Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_add hf hg
   · beta_reduce
     rw [← hf' P s hP hs, ← hg' P s hP hs, ← map_add]; rfl
@@ -60,7 +60,7 @@ theorem ActsThroughHenselianFunction.neg {x : Desingularization.AbsorbingWords.R
   have hv : ‖-x‖ ≤ 1 := by rwa [norm_neg]
   refine ⟨neg_mem hx1, hv, fun π => - f π, ?_, fun P s hP hs => ?_⟩
   · have e1 : (C (toInteger (-x) (neg_mem hx1) hv) : ValuationIntegerPolynomialRing K u) = - C (toInteger x hx1 hx2) := by
-      rw [← map_neg]; rfl
+      rw [← RingHom.map_neg]; rfl
     rw [e1]; exact Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_neg hf
   · beta_reduce
     rw [← hf' P s hP hs, ← map_neg]; rfl
@@ -135,7 +135,7 @@ theorem shiftAction_coordinates (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : 
   refine h1.trans ?_
   have e2 : P (IntermediateField.inclusion (le_sup_adjoin u) ⟨Ch.coordinates l, localRing_le_toSubalgebra Ch (coordinates_mem_localRing Ch l)⟩) =
       P (coordinatesInInteger Ch u l).1 := rfl
-  simp only [shiftedCoordinates, map_add]
+  simp only [shiftedCoordinates, RingHom.map_add]
   split_ifs
   · rw [map_mul, evalPoint_restrictPoint_C, evalPoint_restrictPoint_X, evalPoint_restrictPoint_C, toInteger_val, apply_mul_adjoined H he, e2]; ring
   · rw [map_zero, add_zero, add_zero, evalPoint_restrictPoint_C, e2]

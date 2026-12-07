@@ -47,7 +47,7 @@ theorem mem_span_range_subring {σ : Type} (A₀ : Subalgebra g.vE.integer K)
   · rintro _ (⟨P, rfl⟩ | hy)
     · induction P using MvPolynomial.induction_on with
       | C a => rw [hsC]; exact hCa a a.2
-      | add P P' hP hP' => rw [map_add]; exact MW.add_mem hP hP'
+      | add P P' hP hP' => rw [RingHom.map_add]; exact MW.add_mem hP hP'
       | mul_X P j hP => rw [map_mul]; exact hmm hP (Submodule.subset_span ⟨⟨_, hX j⟩, rfl⟩)
     · exact Submodule.subset_span ⟨⟨_, hY hy⟩, rfl⟩
   · exact MW.zero_mem
@@ -70,7 +70,7 @@ theorem exists_sub_inclusionHom_mem {Bc : Type*} [CommRing Bc] (A₀ : Subalgebr
     apply Subtype.ext
     show algebraMap g.Eb K (c : g.Eb) = algebraMap g.Eb K ((c : g.Eb) - algebraMap kk g.Eb l) + L.incl (algebraMap kk L.formField l)
     rw [L.compat, ← map_add, sub_add_cancel]
-  rw [h1, map_add, add_sub_cancel_right]
+  rw [h1, RingHom.map_add, add_sub_cancel_right]
   exact Desingularization.SemistableReduction.LevelSubrings.EtaleChartLift.map_algebraMap_mem_of_valuation_lt_one A₀ f Q hQ T b c₀ hc₀ hT hfT _ hl
 
 theorem exists_fraction_of_radius_mem_prime (p : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.LocalPresentation g.vE K) (A₀ : Subalgebra g.vE.integer K)

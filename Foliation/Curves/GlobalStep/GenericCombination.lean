@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.GlobalStep.NormOfGaloisStableIdeal
 
 namespace Foliation.Curves.GlobalStep

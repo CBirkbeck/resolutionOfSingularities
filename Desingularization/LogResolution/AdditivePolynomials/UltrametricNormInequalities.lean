@@ -57,7 +57,7 @@ lemma norm_prod_sub_prod_le {ι : Type*} (s : Finset ι) {A B : ι → P} {δ : 
     refine norm_mul_sub_mul_le ?_ ?_
     · refine le_trans (mul_le_of_le_one_right (norm_nonneg _) ?_) (hAB a)
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => hA i
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => hA i
     · exact le_trans (mul_le_of_le_one_left (norm_nonneg _) (hB a)) ih
 
 lemma norm_finsuppProd_pow_sub_le {r : ℕ} {u w : Fin r → P} {δ : ℝ} (hδ : 0 ≤ δ) (hu : ∀ ν, ‖u ν‖ ≤ 1)
@@ -73,7 +73,7 @@ lemma norm_finsuppProd_pow_le_one {r : ℕ} {u : Fin r → P} (hu : ∀ ν, ‖u
     ‖I.prod fun m e => u m ^ e‖ ≤ 1 := by
   unfold Finsupp.prod
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hu i)
 

@@ -84,7 +84,7 @@ theorem exists_generators_localization_linearIndependent_mod_sq {R : Type u} [Co
         rfl
       rw [this, Ideal.toCotangent_eq_zero]
       rw [map_sum] at h2
-      rw [AddSubmonoidClass.coe_finset_sum]
+      rw [AddSubmonoidClass.coe_finsetSum]
       refine (congrArg (· ∈ _) (Finset.sum_congr rfl fun j _ => ?_)).mp h2
       rw [map_mul]; rfl
     have h4 := Fintype.linearIndependent_iff.1 hli' _ h3 k

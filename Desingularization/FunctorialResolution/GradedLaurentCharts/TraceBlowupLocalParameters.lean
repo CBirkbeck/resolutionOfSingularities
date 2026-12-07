@@ -19,6 +19,7 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {r : ℕ}
 variable {D : Fin r} {R : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)} {J : Ideal R} {c : K} {n : Fin r → ℤ}
 variable (Q : Ideal (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R J c n)) [Q.IsPrime]
 
+set_option maxHeartbeats 1000000 in
 theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.traceBlowup_regular_parameters (hc : c ≠ 0) (hzR : (single n c : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) ∈ R) [IsNoetherianRing R]
     [IsNoetherianRing (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealBlowupChart R J c n)] {d : ℕ} (y : Fin d → R)
     (hrsp : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.IsRegularParametersAt (Q.comap (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.chartInclusion (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.le_idealBlowupChart (J := J) (c := c) (n := n)))) y)

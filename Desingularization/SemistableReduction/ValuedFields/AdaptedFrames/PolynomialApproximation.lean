@@ -58,8 +58,8 @@ theorem approximation_spec [CompleteSpace P] {K' : Subfield P} {AA : Subring P} 
     exact (Desingularization.SemistableReduction.RegularModels.AnalyticFrame.LogarithmicDerivation.norm_sub _ _).trans (max_le (hu a) (hz a).le)
   let yF : AA := ∑ K ∈ F, cA K * K.prod fun a e => xA a ^ e
   have hyF : (yF : P) = ∑ K ∈ F, c K * Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial x K := by
-    simp only [yF, cA, xA, AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial,
-      Finsupp.prod, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]
+    simp only [yF, cA, xA, AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial,
+      Finsupp.prod, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
   have hxyF : x' yF = ∑ K ∈ F, x' (cA K) * Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial u K := by
     simp only [yF, map_sum, map_mul, Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition.monomial, Finsupp.prod, map_prod, map_pow, u]
   set θ := max (1 / 2 : ℝ) (max (max c' 0) ε)

@@ -32,7 +32,7 @@ lemma constantCoeff_taylorCurried (f : MvPowerSeries (Fin j) P) : constantCoeff 
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_coeff_taylorCurried, prodChoose_zero, one_mul, add_zero]
 
 lemma coeff_single_taylorCurried (f : MvPowerSeries (Fin j) P) (l : Fin j) :
-    coeff (Finsupp.single l 1) (taylorCurried f) = pderiv P l f := by
+    coeff (Finsupp.single l 1) (taylorCurried f) = MvPowerSeries.pderiv (R := P) l f := by
   ext J
   rw [coeff_coeff_taylorCurried, prodChoose_single, coeff_pderiv]; push_cast; ring
 

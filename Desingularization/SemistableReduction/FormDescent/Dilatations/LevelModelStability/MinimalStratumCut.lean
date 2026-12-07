@@ -73,7 +73,7 @@ theorem cutOfMinimalStratum_of_monomialClosure (g : RankOneBase kk) (hM : LogCha
       have hbcl : (b : L.FormField) ∈ closureIdeal ξ R := ⟨b.2, fun _ => ⟨hRξ b.2, hnu⟩⟩
       have hbcl' := hbcl
       rw [hcl] at hbcl'
-      obtain ⟨_, hbP⟩ := exists_mem_ideal_of_mem_span P (fun w hw => ⟨hw.1.1, hmono w hw.2 fun hu =>
+      obtain ⟨_, hbP⟩ := exists_mem_ideal_of_mem_span P (by intro w hw; exact ⟨hw.1.1, hmono w hw.2 fun hu =>
         (hw.1.2 hRξ).2 ⟨hRξ hu.1, hu.2.1, hRξ hu.2.2⟩⟩) hbcl'
       exact hb hbP
     have hye : y = a * (b : L.FormField)⁻¹ := by rw [← h]; field_simp [hbξ.2.1]

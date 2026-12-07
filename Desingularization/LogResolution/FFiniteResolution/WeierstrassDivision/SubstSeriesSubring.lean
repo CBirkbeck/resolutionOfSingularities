@@ -46,7 +46,7 @@ theorem summable_prod_pow {ι : Type*} [Fintype ι] (r : ι → ℝ) (h0 : ∀ i
         rw [Finset.sum_map]; rfl
     _ = ∏ i, ∑ j ∈ Finset.range (N + 1), r i ^ j := (Finset.prod_univ_sum _ _).symm
     _ ≤ ∏ i, (1 - r i)⁻¹ := by
-        refine Finset.prod_le_prod (fun i _ => Finset.sum_nonneg fun j _ => pow_nonneg (h0 i) _) fun i _ => ?_
+        refine Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun j _ => pow_nonneg (h0 i) _) fun i _ => ?_
         rw [← tsum_geometric_of_lt_one (h0 i) (h1 i)]
         exact Summable.sum_le_tsum _ (fun j _ => pow_nonneg (h0 i) _) (summable_geometric_of_lt_one (h0 i) (h1 i))
 
@@ -427,7 +427,7 @@ theorem coeff_taylorShiftSeries {ι : Type*} {a : ℕ} (G : MvPowerSeries (ι �
 theorem norm_prod_choose_le_one [IsUltrametricDist Ω] {a : ℕ} (m n : Fin a →₀ ℕ) :
     ‖∏ i, ((m i + n i).choose (m i) : Ω)‖ ≤ 1 := by
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => IsUltrametricDist.norm_natCast_le_one Ω _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => IsUltrametricDist.norm_natCast_le_one Ω _
 
 theorem norm_prod_pow {a : ℕ} (z : Fin a → Ω) (n : Fin a →₀ ℕ) : ‖∏ i, z i ^ n i‖ = ∏ i, ‖z i‖ ^ n i := by
   rw [norm_prod]; simp [norm_pow]

@@ -117,7 +117,7 @@ theorem exists_mem_of_mem_imageSubalgebra (hρ : IsResidueMap L ξ ρ) {R : Suba
   | add x y _ _ hx hy =>
     obtain ⟨f, hf, rfl⟩ := hx
     obtain ⟨f', hf', rfl⟩ := hy
-    exact ⟨f + f', R.add_mem hf hf', map_add ρ f f'⟩
+    exact ⟨f + f', R.add_mem hf hf', ρ.map_add f f'⟩
   | mul x y _ _ hx hy =>
     obtain ⟨f, hf, rfl⟩ := hx
     obtain ⟨f', hf', rfl⟩ := hy
@@ -140,7 +140,7 @@ theorem isUnitIn_of_isUnitIn_residueMap (hρ : IsResidueMap L ξ ρ) {R : Subalg
   refine (hd.2 ⟨mem_imageSubalgebra b hb, fun hU => ?_⟩ : ρ b ∈ Desingularization.LogRegularModels.nonUnits R').2 hu
   obtain ⟨c, hc, hce⟩ := exists_mem_of_mem_imageSubalgebra hρ hU.2.2
   have h1 : ρ (1 - b * c) = 0 := by
-    rw [map_sub, map_mul, hce, map_one, mul_inv_cancel₀ hU.2.1, sub_self]
+    rw [RingHom.map_sub, map_mul, hce, map_one, mul_inv_cancel₀ hU.2.1, sub_self]
   have h2 := (hρ.ker _).1 h1
   rcases hl ((b : L.FormField) * c) (R.mul_mem hb hc) with h | h
   · refine hn ⟨hb, left_ne_zero_of_mul h.2.1, ?_⟩

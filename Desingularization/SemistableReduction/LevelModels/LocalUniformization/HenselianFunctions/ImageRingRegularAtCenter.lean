@@ -57,6 +57,7 @@ theorem RegularityAtCenter.eval_map_algHom {L : Type*} [CommRing L] [Algebra k L
     (q.map φ.toRingHom).eval (φ a) = φ (q.eval a) := by
   rw [Polynomial.eval_map]; exact Polynomial.eval₂_at_apply φ.toRingHom a
 
+set_option maxHeartbeats 850000 in
 theorem imageRingIsRegularAtCenter_of_regularAtCenterOfStandardEtale (hReg : RegularAtCenterOfStandardEtale k Ω (normValuation Ω)) (hRes : ResidueTrdegAttainedAtCenter (X := X) (Y := Y)) : ImageRingIsRegularAtCenter (X := X) (Y := Y) := by
   classical
   intro Z jm hjm hZ A₂ C₂' A₂' hC2 H₀ hGen
@@ -112,9 +113,9 @@ theorem imageRingIsRegularAtCenter_of_regularAtCenterOfStandardEtale (hReg : Reg
     exact Finset.sum_congr rfl fun n _ => congrArg _ (hcfQ n)
   have hPLc : ∀ n, PL.coeff n ∈ Algebra.adjoin (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (normValuation Ω)) (T₁ : Set (adjoinParams (adjoinParams K ![Y.u]) Z.b)) := by
     intro n
-    rw [Polynomial.finset_sum_coeff]
+    rw [Polynomial.finsetSum_coeff]
     refine Subalgebra.sum_mem _ fun i _ => ?_
-    rw [Polynomial.coeff_monomial]; split_ifs
+    rw [Polynomial.coeff_monomial_apply]; split_ifs
     · exact hcfA i
     · exact zero_mem _
   have hPLmon : PL.Monic := Polynomial.monic_of_injective Z.Qb.toRingHom.injective (by rw [hPLmap]; exact hMon)

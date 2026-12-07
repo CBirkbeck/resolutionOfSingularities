@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.LaurentToricFaceDuality
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization
@@ -57,7 +58,7 @@ theorem laurentMonomialsLinearIndependent : LaurentMonomialsLinearIndependent.{u
   have hP0 : P = 0 := ht.eq_zero_of_aeval_eq_zero P hPz
   intro d0 hd0
   have hc := congrArg (MvPolynomial.coeff (ν d0)) hP0
-  rw [hP, MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at hc
+  rw [hP, MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at hc
   rw [Finset.sum_eq_single d0] at hc
   · simpa [MvPolynomial.coeff_monomial] using hc
   · intro d hd hne

@@ -71,7 +71,7 @@ theorem not_jacobianCriterion_span (hB : SpecLocalizationProperties vk) {R R₁ 
       convert Submodule.add_mem _ ihx ihy using 1
       funext l
       simp only [vec, Dr, Pi.add_apply]
-      rw [← map_add]; congr 1; ext; simp
+      rw [← (IsLocalRing.residue R₁).map_add]; congr 1; ext; simp
     | smul a x hx ihx =>
       have h0 : IsLocalRing.residue R₁ ⟨x, (hspan x hx).1⟩ = 0 := (hres _).2 (hspan x hx)
       convert Submodule.smul_mem _ (IsLocalRing.residue R₁ a) ihx using 1
@@ -80,7 +80,7 @@ theorem not_jacobianCriterion_span (hB : SpecLocalizationProperties vk) {R R₁ 
       have e : (⟨D' l (a • x), hD' l _ (hspan _ (Submodule.smul_mem _ a hx)).1⟩ : R₁) =
           a * ⟨D' l x, hD' l x (hspan x hx).1⟩ + ⟨x, (hspan x hx).1⟩ * ⟨D' l a, hD' l a a.2⟩ := by
         ext; simp [Subalgebra.smul_def, Derivation.leibniz, smul_eq_mul]
-      rw [e, map_add, map_mul, map_mul, h0, zero_mul, add_zero]
+      rw [e, (IsLocalRing.residue R₁).map_add, map_mul, map_mul, h0, zero_mul, add_zero]
   let F := (Matrix.detRowAlternating (R := IsLocalRing.ResidueField R₁) (n := Fin c)).toMultilinearMap
   have hdet : ∀ y : Fin c → R₁, F (fun i => vec (y i)) =
       IsLocalRing.residue R₁ (Matrix.of fun i l => Dr l (y i)).det := by

@@ -379,7 +379,7 @@ theorem dropBridgeConeMap_ker_le (hS : IsLogConeData (e := e) p₀ N₀ x Y u N 
       (Ideal.span_le.2 (Set.singleton_subset_iff.2 ht))
   have hK : K ≠ ⊤ := ne_top_of_le_ne_top (maximalIdeal.isMaximal _).ne_top hKm
   have : IsLocalRing (logDropRing x Y e N nY nE ⧸ K) := sepFinite_quotient_isLocalRing K hK
-  have : IsAdicComplete (maximalIdeal (logDropRing x Y e N nY nE ⧸ K))
+  have hComplete : IsAdicComplete (maximalIdeal (logDropRing x Y e N nY nE ⧸ K))
       (logDropRing x Y e N nY nE ⧸ K) := sepFinite_quotient_isAdicComplete K hK
   have hred : IsReduced (logDropRing x Y e N nY nE ⧸ K) :=
     (Ideal.isRadical_iff_quotient_reduced _).1 (Ideal.radical_isRadical _)
@@ -447,7 +447,8 @@ theorem dropBridgeConeMap_ker_le (hS : IsLogConeData (e := e) p₀ N₀ x Y u N 
     have hmm := Ideal.mem_map_of_mem (π.comp (algebraMap (Localization.AtPrime (logVertexIdeal x Y e N nY nE)) (logDropRing x Y e N nY nE))) hl
     exact hL.le hmm
   have hHaus : IsHausdorff (maximalIdeal (logDropRing x Y e N nY nE ⧸ K))
-      (logDropRing x Y e N nY nE ⧸ K) := inferInstance
+      (logDropRing x Y e N nY nE ⧸ K) :=
+    hComplete.toIsHausdorff
   have hq : ρ.comp π = q := by
     refine dropBridgeConeMap_ext (L := Localization.AtPrime (logVertexIdeal x Y e N nY nE))
       (S := logDropRing x Y e N nY nE ⧸ K)

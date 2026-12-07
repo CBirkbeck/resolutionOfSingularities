@@ -116,6 +116,8 @@ theorem rootInStrictHenselizationAdjoin_of_integralClosureLocal [CharZero k] (hL
   have := hac
   set H := Curves.LocalToGlobal.strictHenselizationAlongValuation hac htriv S hS hSn with hHdef
   set M := IntermediateField.adjoin k ((H : Set E) ∪ {u}) with hMdef
+  letI : Algebra M E := M.toAlgebra
+  letI : Module.IsTorsionFree M E := DivisionSemiring.to_moduleIsTorsionFree
   have hHV : ∀ c ∈ H, c ∈ V := fun c hc => Curves.LocalToGlobal.StrictHenselisationInClosure.mem_valuationSubring_of_mem_strictHenselizationAlongValuation hc
   have hSH : S ≤ H := Curves.LocalToGlobal.StrictHenselisationInClosure.le_strictHenselizationAlongValuation
   have hHM : ∀ x ∈ H, x ∈ M := fun x hx => IntermediateField.subset_adjoin k _ (Or.inl hx)

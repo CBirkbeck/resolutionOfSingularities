@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.
 variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0} {C : Subfield Ω} {r s : ℕ} {x : Fin r → Ω}
   {W : Fin s → Ω} {θ0 : Ω}
 
+set_option synthInstance.maxHeartbeats 150000 in
 lemma adjoin_eq_top (T : Finset Ω) :
     adjoin (henselizationExtension w C W θ0 T) (insert (henselizationParameterImage w C W θ0 T) (Set.range (henselizationParameter w C W θ0 T))) = ⊤ := by
   set S' : Set (henselizationFractionField w C W θ0 T) := insert (henselizationParameterImage w C W θ0 T) (Set.range (henselizationParameter w C W θ0 T)) with hS'

@@ -196,7 +196,7 @@ structure FrameChangeData (ff ff₁ : FrameData K F X π) where
   mem_adaptedNbhd_of_not_isOverResidualLocus : ∀ R ∈ ff₁.Vξ, ¬ ff.IsOverResidualLocus R → R ∈ ff.Vξ
   isOverResidualLocus_of_inner_isOverResidualLocus : ∀ R ∈ ff₁.model, ff₁.IsOverResidualLocus R → ff.IsOverResidualLocus R
 
-def frameChangeList {ff ff₁ : FrameData K F X π} (S : FrameChangeData K F X π ff ff₁) (La₂ : DivisorList k K) :
+noncomputable def frameChangeList {ff ff₁ : FrameData K F X π} (S : FrameChangeData K F X π ff ff₁) (La₂ : DivisorList k K) :
     DivisorList k K :=
   La₂.concat (DivisorList.concat
     ⟨S.numCoords, fun l => principalDivisor (ff₁.equations (Fin.cast S.innerNumEquations_eq.symm (Fin.castAdd S.nonunitIndices.card l))), fun _ => S.innerRootDegree⟩

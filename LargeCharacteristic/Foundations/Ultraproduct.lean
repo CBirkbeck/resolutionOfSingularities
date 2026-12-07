@@ -174,7 +174,7 @@ private theorem ultraproduct_coeff_ultraproductLiftPoly (q : (Ultraproduct U K)[
   classical
   unfold ultraproductLiftPoly
   rw [Polynomial.sum_def, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single n]
   · simp
   · intro b _ hb
@@ -244,7 +244,7 @@ private theorem ultraproduct_coe_derivative_ultraproductLiftPoly_hom
       ultraproductLift U K (q.coeff (n + 1)) * ((n : ∀ i, K i) + 1) := by
     ext i
     simp
-  rw [this, map_mul, ultraproduct_mk_lift, map_add, map_one, map_natCast]
+  rw [this, map_mul, ultraproduct_mk_lift, RingHom.map_add, map_one, map_natCast (Ultraproduct.mk U K)]
 
 private theorem ultraproduct_separable_eventually {p : (Ultraproduct U K)[X]} (hp : p.Separable) :
     ∀ᶠ i in (U : Filter I), (ultraproductLiftPoly p i).Separable := by

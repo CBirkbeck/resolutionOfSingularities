@@ -106,7 +106,7 @@ lemma eq_algebraMap_add_sum_X_mul_shiftedPart (f : O) : f = algebraMap P O (cons
       ⟨shiftedPart (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) l, (hO _).2 (hasBoundedCoeffs_shiftedPart ((hO _).1 f.2) l)⟩ := by
   apply Subtype.ext
   simp only [Subalgebra.coe_add, Subalgebra.coe_algebraMap]
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, AddSubmonoidClass.coe_finset_sum]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, AddSubmonoidClass.coe_finsetSum]
   simp only [Subalgebra.coe_mul]
   exact eq_C_add_sum_X_mul_shiftedPart _
 

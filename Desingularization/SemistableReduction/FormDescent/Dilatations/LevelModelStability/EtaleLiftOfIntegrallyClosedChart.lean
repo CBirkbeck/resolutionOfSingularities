@@ -76,11 +76,18 @@ theorem etaleLiftOfLogSmoothChart_of_integrallyClosed {kk : Type u} [Field kk] (
   have hEss : Algebra.EssFiniteType L₀.valuation.integer B := by
     have hle : C ≤ B := (((hB L₀).spec_iff.1 hBC).2).1
     obtain ⟨p, hpP, -, -, hIsLoc⟩ := (hB L₀).atPrime hle hBC
-    let _ : Algebra C B := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+    let R := L₀.valuation.integer
+    letI : CommRing C := C.toCommRing
+    letI : CommRing B := B.toCommRing
+    letI aCB : Algebra C B := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+    let aRC : Algebra R C := C.algebra
+    let aRB : Algebra R B := B.algebra
     have : IsLocalization.AtPrime B p := hIsLoc
     have : Algebra.FiniteType L₀.valuation.integer C := (Subalgebra.fg_iff_finiteType C).1 hC
     have : Algebra.EssFiniteType C B := Algebra.EssFiniteType.of_isLocalization B p.primeCompl
-    have : IsScalarTower L₀.valuation.integer C B := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    letI : @IsScalarTower R C B aRC.toSMul aCB.toSMul aRB.toSMul :=
+      @IsScalarTower.of_algebraMap_eq R C B inferInstance C.toCommSemiring B.toSemiring
+        aRC aCB aRB (fun _ => rfl)
     exact Algebra.EssFiniteType.comp L₀.valuation.integer C B
   have hUn := formallyUnramified_of_isEtaleInclusion_residue (hB L₀) hBl hBξ hρ hT hcl he (fun i => (hz i).2) hPA hEt hEss hPB
   have htT := trdeg_eq_of_isEtaleInclusion (hB L₀) hAc hPA hEt hLI

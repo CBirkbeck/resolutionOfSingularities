@@ -77,7 +77,7 @@ theorem isDiscreteValuationRing_localization_span_prime [IsNoetherianRing C] {y 
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_span, Set.image_singleton]
     exact ⟨⟨_, rfl⟩⟩
   have hPIR : IsPrincipalIdealRing L :=
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain L).out 0 4).mpr hP
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain L).out 1 5).mpr hP
   have hinj : Function.Injective (algebraMap C L) :=
     IsLocalization.injective L (Ideal.primeCompl_le_nonZeroDivisors (Ideal.span {y}))
   refine { hPIR with not_a_field' := ?_ }

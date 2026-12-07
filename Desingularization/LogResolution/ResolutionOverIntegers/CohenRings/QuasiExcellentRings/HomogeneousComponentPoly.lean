@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.QuasiExcellentRings.GradedCompletionProperties
 universe u
 
@@ -27,7 +28,7 @@ theorem coeff_homogeneousComponentPoly (n : ℕ) (f : MvPowerSeries (Fin N) A) (
 theorem homogeneousComponentPoly_add (n : ℕ) (f g : MvPowerSeries (Fin N) A) :
     homogeneousComponentPoly n (f + g) = homogeneousComponentPoly n f + homogeneousComponentPoly n g := by
   ext e
-  simp only [coeff_homogeneousComponentPoly, MvPolynomial.coeff_add, map_add]
+  simp only [coeff_homogeneousComponentPoly, MvPolynomial.coeff_add_apply, map_add]
   split_ifs <;> simp
 
 theorem homogeneousComponentPoly_zero (n : ℕ) : homogeneousComponentPoly n (0 : MvPowerSeries (Fin N) A) = 0 := by

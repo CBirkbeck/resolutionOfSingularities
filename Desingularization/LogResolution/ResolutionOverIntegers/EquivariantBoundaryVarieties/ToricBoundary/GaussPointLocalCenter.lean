@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.TorusCoactionHomogeneous
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointCoaction
@@ -25,7 +26,7 @@ theorem mem_nonUnitsIn_of_sum_mem_nonUnitsIn_gaussPoint (hB : ChartAxioms k) {R 
   have hred : reduction R P ≠ 0 := by
     intro h0
     have := congrArg (coeff (degreeToExp (l0 + constDegree M))) h0
-    rw [coeff_zero, hP, map_sum, coeff_sum] at this
+    rw [MvPolynomial.coeff_zero_apply, hP, map_sum, coeff_sum] at this
     simp only [reduction, map_monomial, coeff_monomial] at this
     rw [Finset.sum_eq_single l0] at this
     · rw [if_pos rfl] at this

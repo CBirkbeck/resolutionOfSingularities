@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.JetTubes.TorusWeights.TorusFunctionFields
 universe u
 
@@ -20,8 +21,8 @@ def coefficientSubring (B : Subalgebra k K) (n : ℕ) : Subring (MvPolynomial (F
     rw [coeff_one]
     split_ifs
     exacts [one_mem _, zero_mem _]
-  add_mem' {F G} hF hG m := by rw [coeff_add]; exact add_mem (hF m) (hG m)
-  zero_mem' m := by rw [coeff_zero]; exact zero_mem _
+  add_mem' {F G} hF hG m := by rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact add_mem (hF m) (hG m)
+  zero_mem' m := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact zero_mem _
   neg_mem' {F} hF m := by rw [coeff_neg]; exact neg_mem (hF m)
 
 theorem variable_mem_coefficientSubring (B : Subalgebra k K) {n : ℕ} (i : Fin n) : (X i : MvPolynomial (Fin n) K) ∈ coefficientSubring B n := by

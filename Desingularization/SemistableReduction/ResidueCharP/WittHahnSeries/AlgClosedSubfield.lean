@@ -57,7 +57,7 @@ theorem _root_.Desingularization.SemistableReduction.LevelIdeals.TeichmullerExpa
       have h1 : (⟨_, hrA f.natDegree⟩ : A) = 1 := Subtype.ext (by
         change ((f.coeff f.natDegree : S) : TeichmullerSeries p e κ).coeff 0 = 1
         rw [hf.coeff_natDegree]; exact hMapOne)
-      simp only [g, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+      simp only [g, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
       rw [Finset.sum_ite_eq', if_pos (Finset.self_mem_range_succ _), h1]
     have hgd : g.degree ≠ 0 := by
       intro h0

@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have h2 := congrArg (fun p : ↥(reesAlgebra I) => (p : R[X]).coeff m) hc
   simp only [SubmonoidClass.coe_pow, Subalgebra.coe_mul, _root_.Desingularization.Blowup.reesGenerator_coe, _root_.Desingularization.Blowup.reesDegreeZeroEquiv_coe_coe,
     monomial_pow, one_mul, ZeroMemClass.coe_zero, coeff_zero] at h2
-  rw [← Polynomial.monomial_zero_left, monomial_mul_monomial, add_zero, coeff_monomial,
+  rw [← Polynomial.monomial_zero_left, monomial_mul_monomial, add_zero, Polynomial.coeff_monomial_apply,
     if_pos rfl] at h2
   exact h2
 

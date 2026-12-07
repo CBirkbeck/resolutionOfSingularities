@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.AdicRegularityDescent.Conditions
 import Desingularization.FunctorialResolution.AdicRegularityDescent.AdicLifting.AdicLifting
 import Desingularization.FunctorialResolution.FormalTubes.HahnNorm.Basic
@@ -55,8 +56,8 @@ theorem mvPolynomial_C_mem_nonZeroDivisors {R : Type*} [CommRing R] {σ : Type*}
   intro p hp
   ext m
   have hm := congrArg (MvPolynomial.coeff m) hp
-  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at hm
-  rw [MvPolynomial.coeff_zero]
+  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at hm
+  rw [MvPolynomial.coeff_zero_apply]
   exact (mem_nonZeroDivisors_iff.mp hr).1 _ hm
 
 theorem isIntegrallyClosed_mvPolynomial_fin (R : Type u) [CommRing R] [IsDomain R] [IsIntegrallyClosed R] (e : ℕ) :

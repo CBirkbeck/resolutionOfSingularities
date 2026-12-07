@@ -165,7 +165,7 @@ theorem _root_.Desingularization.FunctorialResolution.GoodSetups.mem_integralClo
     have hqJ : q ∈ J := by
       rw [RingHom.mem_ker]
       show Polynomial.constantCoeff (monomial 1 l) = 0
-      rw [Polynomial.constantCoeff_apply, coeff_monomial]; rfl
+      simp [Polynomial.constantCoeff_apply, Polynomial.coeff_monomial_apply]
     have hmem := hIV ⟨_, Ideal.mem_map_of_mem _ hqJ, rfl⟩
     rw [← V.image_maximalIdeal] at hmem
     obtain ⟨m, hm, hmeq⟩ := hmem

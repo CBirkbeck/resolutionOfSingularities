@@ -148,7 +148,7 @@ theorem isRegularLocalRing_localization_of_le_associatedPrime [IsDomain O] [IsIn
     rw [← map_mul, e1, map_mul]; exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)⟩
   have hinj := IsLocalization.injective (Localization.AtPrime q) q.primeCompl_le_nonZeroDivisors
   have : IsPrincipalIdealRing (Localization.AtPrime q) :=
-    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime q)).out 0 4).2 hpr
+    ((tfae_of_isNoetherianRing_of_isLocalRing_of_isDomain (Localization.AtPrime q)).out 1 5).2 hpr
   have hd : Disjoint (q.primeCompl : Set O) p := Set.disjoint_left.2 fun a ha h => ha (hpq h)
   have h1 := IsLocalization.isPrime_of_isPrime_disjoint q.primeCompl (Localization.AtPrime q) p inferInstance hd
   have h2 := eq_maximalIdeal (h1.isMaximal fun h0 => hx (hinj (by

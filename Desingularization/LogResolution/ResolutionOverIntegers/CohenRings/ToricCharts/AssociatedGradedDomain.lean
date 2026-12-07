@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ExtendedReesAlgebra
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts
 namespace WeightFiltrationGraded
@@ -86,7 +87,7 @@ theorem reesToAssociatedGraded_reesMonomial_mul (s t : ℕ) (f g : O) (hf : f �
 theorem eq_zero_of_forall_mem_weightFiltration [IsNoetherianRing O] [IsLocalRing O] [AddMonoid.FG M]
     (hF1 : (weightFiltration χ lam).F 1 ≤ maximalIdeal O) (f : O) (hf : ∀ s, f ∈ (weightFiltration χ lam).F s) : f = 0 := by
   classical
-  obtain ⟨G, hG⟩ := AddMonoid.FG.fg_top (M := M)
+  obtain ⟨G, hG, -⟩ := (AddMonoid.FG.fg_top (M := M)).exists_minimal_closure_eq
   set L := 1 + ∑ g ∈ G, lam g with hLdef
   have hL : ∀ g ∈ G, lam g ≤ L := fun g hg => by
     have := Finset.single_le_sum (f := fun g => lam g) (fun _ _ => Nat.zero_le _) hg; omega
@@ -211,8 +212,8 @@ theorem sum_mem_weightFiltration_inf_and_notMem_succ (hinj : Function.Injective 
       rw [this, pow_zero, mul_one, monoidAlgebraToAssociatedGraded_single, map_mul]
     · rw [zero_pow (by omega), mul_zero, map_zero]
   have h0 := (reesToAssociatedGraded_reesMonomial_eq_zero_iff χ lam m _ hsum).2 hf
-  rw [ht, map_sum] at h0
-  rw [Finset.sum_congr rfl hterm, ← map_sum] at h0
+  rw [ht, (reesToAssociatedGraded χ lam).map_finsetSum] at h0
+  rw [Finset.sum_congr rfl hterm, ← (monoidAlgebraToAssociatedGraded χ lam).map_finsetSum] at h0
   have h1 := hinj (h0.trans (map_zero _).symm)
   obtain ⟨q0, hq0, hm0⟩ := Finset.exists_mem_eq_inf' hA lam
   have h2 := congrArg (fun x => x.coeff q0) h1

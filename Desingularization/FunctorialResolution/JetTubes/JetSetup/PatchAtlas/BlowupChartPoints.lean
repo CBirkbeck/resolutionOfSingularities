@@ -127,7 +127,7 @@ def toBlowupChart (hP : D.IsStandardPatch a h hh φ 𝔞 𝔟 b hb n jj nf) : S.
   map_one' := Subtype.ext (map_one _)
   map_mul' x y := Subtype.ext (map_mul _ x y)
   map_zero' := Subtype.ext (map_zero _)
-  map_add' x y := Subtype.ext (map_add _ x y)
+  map_add' x y := Subtype.ext ((blowupRingToField hh 𝔞 b hb).map_add x y)
   commutes' c := Subtype.ext (standardChartMap_algebraMap c)
 
 private theorem toBlowupChart_val (hP : D.IsStandardPatch a h hh φ 𝔞 𝔟 b hb n jj nf) (z : S.normalizedChart h 𝔞 b) :

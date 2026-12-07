@@ -249,6 +249,7 @@ private theorem inv_mul_pow_mul_eq_inv_pow_succ_mul_inv {a b : K} (m : ℕ) : (a
   have : a * (a ^ m * b) = a ^ (m + 1) * b := by ring
   rw [this, mul_inv, inv_pow]
 
+set_option maxHeartbeats 850000 in
 theorem logMonomialsLinearIndependent_and_exists_etale_chart (hB : SpecLocalizationProperties vk) (hNF : Desingularization.SemistableReduction.FiniteNormalization.BlowupAlgebra.NormalizationFinite vk K) (hU : EtaleOfFormallyUnramifiedInjective vk) {r n : ℕ} {Q : Set (k × (Fin r → ℤ))} {e : Fin r → Kˣ} {w : Fin n → K}
     {B C : Subalgebra vk.integer K} (hC : C.FG) (hCf : IsFractionSubalgebra C) (hBC : B ∈ spec C)
     (hPB : monoidTermAlgebra (vk := vk) e Q w (Fin.elim0 : Fin 0 → K) ≤ B)

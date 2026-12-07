@@ -126,7 +126,7 @@ theorem residue_monoidTermAlgebra_mem (hB : SpecLocalizationProperties vk) {R : 
       obtain ⟨hz, hz'⟩ := hz
       refine ⟨R.add_mem hx hz, ?_⟩
       have : (⟨x + z, R.add_mem hx hz⟩ : R) = ⟨x, hx⟩ + ⟨z, hz⟩ := rfl
-      rw [this, map_add]
+      rw [this, RingHom.map_add]
       exact T.add_mem hx' hz'
     | mul x z _ _ hx hz =>
       obtain ⟨hx, hx'⟩ := hx

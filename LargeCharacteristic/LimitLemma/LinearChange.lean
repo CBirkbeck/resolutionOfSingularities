@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.SettingFacts
 import LargeCharacteristic.LimitLemma.FirstVariableSplit
 import LargeCharacteristic.LimitLemma.Hasse.ExpansionHasse

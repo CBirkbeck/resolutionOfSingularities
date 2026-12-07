@@ -73,6 +73,7 @@ lemma representsResidues_of_norm_sub_lt_one {x x' : M} {y : Fin r → ResidueFun
 lemma IsGaussNormPoint.representsResidues_zero_of_norm_lt_one (H : IsGaussNormPoint K' s) {x : M} (hx : ‖x‖ < 1) : RepresentsResidues K' s β x 0 :=
   ⟨0, fun _ => ⟨H.reduceFraction_zero.1, H.reduceFraction_zero.2⟩, by simpa using hx⟩
 
+set_option maxHeartbeats 600000 in
 lemma IsGaussNormPoint.representsResidues_add (H : IsGaussNormPoint K' s) {x x' : M} {y y' : Fin r → ResidueFunctionField K' e} (hx : RepresentsResidues K' s β x y)
     (hx' : RepresentsResidues K' s β x' y') : RepresentsResidues K' s β (x + x') (y + y') := by
   obtain ⟨σ, hσ, hn⟩ := hx; obtain ⟨σ', hσ', hn'⟩ := hx'

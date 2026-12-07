@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.EquivariantFamilies.ParameterGaussField
 import Desingularization.SemistableReduction.StableCharts.GaussTupleSwap
 import Desingularization.SemistableReduction.EquivariantFamilies.GaussTupleAppend
@@ -87,7 +89,7 @@ theorem identityPoint_injective (Z : LaterGaussExtension Y) : Function.Injective
   Subtype.ext (Subtype.ext h)
 
 theorem evalPoint_parameter_mul_pushVariables_injective (Z : LaterGaussExtension Y) : Function.Injective (Desingularization.HenselianFunctions.evalPoint (identityPoint Z) fun i => Y.u * Y.s' i) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro q hq
   have e1 : Desingularization.HenselianFunctions.evalPoint (identityPoint Z) (fun i => Y.u * Y.s' i) q = Desingularization.HenselianFunctions.evalPoint (identityPoint Z) Y.s' (Desingularization.HenselianFunctions.scaleVars (parameterInteger Z) q) := by
     have := congrArg (fun φ => φ q) (Desingularization.HenselianFunctions.Overconvergence.evalPoint_comp_scaleVars (identityPoint Z) Y.s' (parameterInteger Z))
@@ -103,7 +105,7 @@ theorem evalPoint_parameter_mul_pushVariables_injective (Z : LaterGaussExtension
   have h2 : ‖identityPoint Z (q.coeff d)‖ = 0 :=
     (mul_eq_zero.1 (le_antisymm h (by positivity))).resolve_left h1
   rw [norm_eq_zero] at h2
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   exact identityPoint_injective Z (by rw [h2]; exact (map_zero _).symm)
 
 end Desingularization.SemistableReduction.EquivariantActions.HenselianExtensionFunction

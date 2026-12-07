@@ -107,6 +107,7 @@ variable {ι z Q c hz} in
 theorem localizationPreimage_eq (x : extensionSupport ι z Q c hz) (y : EvalLocalization Q c) (h : evalAtLocalization ι z Q c hz y = x) : localizationPreimage x = y :=
   evalAtLocalization_injective ι z Q c hz (by rw [evalAtLocalization_localizationPreimage, h])
 
+set_option synthInstance.maxHeartbeats 80000 in
 noncomputable def extensionResidueMap : extensionSupport ι z Q c hz →+* UntiltField Vp Q.ξ where
   toFun x := evalResiduesLocalization Q c (localizationPreimage x)
   map_one' := by

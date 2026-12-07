@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.TorsorAlgebras.GradedChartResidueMaps
 universe u
 
@@ -21,11 +22,11 @@ theorem isWeighted_of_coeffMemGradedPiece {pc : W → Set R} (wβ : Fin n → W)
 
 theorem coeffMemGradedPiece_add {pc : W → Set R} (hp : IsGradingBySubsets pc) (wβ : Fin n → W) {w : W} {P Q : MvPolynomial (Fin n) R}
     (hP : CoeffMemGradedPiece pc wβ w P) (hQ : CoeffMemGradedPiece pc wβ w Q) : CoeffMemGradedPiece pc wβ w (P + Q) := fun d => by
-  rw [MvPolynomial.coeff_add]; exact hp.2.2.2 _ _ _ (hP d) (hQ d)
+  rw [MvPolynomial.coeff_add_apply]; exact hp.2.2.2 _ _ _ (hP d) (hQ d)
 
 theorem coeffMemGradedPiece_zero {pc : W → Set R} (hp : IsGradingBySubsets pc) (wβ : Fin n → W) (w : W) :
     CoeffMemGradedPiece pc wβ w (0 : MvPolynomial (Fin n) R) := fun d => by
-  rw [MvPolynomial.coeff_zero]; exact hp.2.1 _
+  rw [MvPolynomial.coeff_zero_apply]; exact hp.2.1 _
 
 theorem coeffMemGradedPiece_C {pc : W → Set R} (hp : IsGradingBySubsets pc) (wβ : Fin n → W) {w : W} {x : R} (hx : x ∈ pc w) :
     CoeffMemGradedPiece pc wβ w (MvPolynomial.C x : MvPolynomial (Fin n) R) := fun d => by

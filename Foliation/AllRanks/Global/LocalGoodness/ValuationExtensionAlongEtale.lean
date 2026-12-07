@@ -137,7 +137,7 @@ theorem exists_normalized_valuation_of_valuationSubring_over [CharZero k] [Finit
     rw [hy']
     exact V.toSubring.mul_mem w.2 (hOtS a.2)
   have hloc : IsLocalHom (Subring.inclusion hRV) := by
-    refine ((IsLocalRing.local_hom_TFAE (Subring.inclusion hRV)).out 3 0).mp ?_
+    refine ((IsLocalRing.local_hom_TFAE (Subring.inclusion hRV)).out 4 1).mp ?_
     conv_lhs => rw [← IsLocalization.AtPrime.map_eq_maximalIdeal M R.toSubring]
     rw [Ideal.map_le_iff_le_comap]
     intro x hx

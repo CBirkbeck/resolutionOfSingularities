@@ -44,13 +44,13 @@ theorem hasCoeffsIn_of_mem_spec_normalizedBlowupChart (hB : SubalgebraSpectrumPr
   classical
   have hRloc : IsLocalizationOf A' R := (hB.spec_iff.mp hR).2
   have hR'loc : IsLocalizationOf (normalizedBlowupChart R T s) R' := (hB.spec_iff.mp hR').2
-  obtain ⟨Gq, hGq⟩ := hLC.2.1
+  obtain ⟨Gq, hGq, -⟩ := hLC.2.1.exists_minimal_closure_eq
   let Q₁ : AddSubmonoid (Fin r → ℤ) :=
     AddSubmonoid.closure ((Gq : Set (Fin r → ℤ)) ∪ (fun t => ex t - ex s) '' T)
   have hQQ₁ : Q ≤ Q₁ := by rw [← hGq]; exact AddSubmonoid.closure_mono Set.subset_union_left
   have hfin : ((Gq : Set (Fin r → ℤ)) ∪ (fun t => ex t - ex s) '' T).Finite :=
     Gq.finite_toSet.union (hTf.image _)
-  have hQ₁fg : Q₁.FG := ⟨hfin.toFinset, by rw [Set.Finite.coe_toFinset]⟩
+  have hQ₁fg : Q₁.FG := (AddSubmonoid.fg_iff _).2 ⟨_, rfl, hfin⟩
   let Q' := Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.saturation Q₁
   have hQQ' : Q ≤ Q' := le_trans hQQ₁ (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation.le_saturation Q₁)
   let D := Algebra.adjoin k ((A' : Set K) ∪ {f | ∃ a ∈ Q', f = laurentMonomial e a})

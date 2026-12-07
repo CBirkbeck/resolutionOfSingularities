@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Foundations.Dimension
 
 noncomputable section
@@ -46,7 +47,7 @@ variable (k : Type*) [Field k]
 theorem dimensionFormula_ringKrullDim_mvPolynomial (s : ℕ) :
     ringKrullDim (MvPolynomial (Fin s) k) = s := by
   rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
-    Nat.card_eq_fintype_card, Fintype.card_fin, zero_add]
+    ENat.card_eq_coe_fintype_card, Fintype.card_fin, zero_add, WithBot.coe_natCast]
 
 variable {k}
 
@@ -57,7 +58,7 @@ private lemma dimensionFormula_degreeOf_rename_succAbove {n : ℕ} (i : Fin (n +
   refine Nat.eq_zero_of_le_zero (Finset.sup_le fun m hm => ?_)
   by_contra hne
   have hv : i ∈ (MvPolynomial.rename i.succAbove h).vars :=
-    (MvPolynomial.mem_vars i).mpr ⟨m, hm, Finsupp.mem_support_iff.mpr (by omega)⟩
+    (MvPolynomial.mem_vars_iff_mem_support i).mpr ⟨m, hm, Finsupp.mem_support_iff.mpr (by omega)⟩
   obtain ⟨j, -, hj⟩ := Finset.mem_image.mp (MvPolynomial.vars_rename _ _ hv)
   exact Fin.succAbove_ne i j hj
 
@@ -193,10 +194,13 @@ theorem dimensionFormula_mvPolynomial_le (s : ℕ) (P : Ideal (MvPolynomial (Fin
   have hfprime : (Ideal.span {f}).IsPrime := (Ideal.span_singleton_prime hf.ne_zero).mpr hf
   set C' := MvPolynomial (Fin s) k ⧸ Ideal.span {f}
   obtain ⟨t, g, hginj, hgint⟩ := exists_integral_inj_algHom_of_fg k C'
-  letI : Algebra (MvPolynomial (Fin t) k) C' := g.toRingHom.toAlgebra
+  let alg : Algebra (MvPolynomial (Fin t) k) C' := g.toRingHom.toAlgebra
+  letI : Algebra (MvPolynomial (Fin t) k) C' := alg
+  letI : SMul (MvPolynomial (Fin t) k) C' := alg.toSMul
+  letI : Module (MvPolynomial (Fin t) k) C' := alg.toModule
   have : Algebra.IsIntegral (MvPolynomial (Fin t) k) C' := ⟨fun x => hgint x⟩
   have : FaithfulSMul (MvPolynomial (Fin t) k) C' :=
-    (faithfulSMul_iff_algebraMap_injective _ _).mpr hginj
+    (faithfulSMul_iff_algebraMap_injective (MvPolynomial (Fin t) k) C').mpr hginj
   have hdimC' : ringKrullDim C' = t := by
     rw [← ringKrullDim_eq_of_isIntegral (A := MvPolynomial (Fin t) k) (B := C') hginj,
       dimensionFormula_ringKrullDim_mvPolynomial]
@@ -223,7 +227,8 @@ theorem dimensionFormula_mvPolynomial_le (s : ℕ) (P : Ideal (MvPolynomial (Fin
     Ideal.Quotient.mk_surjective hker
   set P' := P.map (Ideal.Quotient.mk (Ideal.span {f}))
   have ihP := ih t hts (P'.under (MvPolynomial (Fin t) k))
-  rw [← dimensionFormula_height_eq_under P', ← dimensionFormula_ringKrullDim_quotient_under P'] at ihP
+  rw [← dimensionFormula_height_eq_under (R := MvPolynomial (Fin t) k) (C := C') P',
+    ← dimensionFormula_ringKrullDim_quotient_under (R := MvPolynomial (Fin t) k) (C := C') P'] at ihP
   have hdq : ringKrullDim (C' ⧸ P') = ringKrullDim (MvPolynomial (Fin s) k ⧸ P) :=
     ringKrullDim_eq_of_ringEquiv (DoubleQuot.quotQuotEquivQuotOfLE
       ((Ideal.span_singleton_le_iff_mem P).mpr hfP))
@@ -236,7 +241,6 @@ theorem dimensionFormula_mvPolynomial_le (s : ℕ) (P : Ideal (MvPolynomial (Fin
       rw [WithBot.coe_add]; push_cast; ring
     _ ≤ (P.height : WithBot ℕ∞) + ringKrullDim (MvPolynomial (Fin s) k ⧸ P) := by
       gcongr
-      exact_mod_cast hh
 
 end Polynomial2
 
@@ -249,10 +253,13 @@ theorem dimensionFormula_height_add_ringKrullDim_quotient (k : Type*) [Field k] 
     (Q.height : WithBot ℕ∞) + ringKrullDim (C ⧸ Q) = ringKrullDim C := by
   refine le_antisymm (height_add_ringKrullDim_quotient_le Q) ?_
   obtain ⟨s, g, hginj, hgint⟩ := exists_integral_inj_algHom_of_fg k C
-  letI : Algebra (MvPolynomial (Fin s) k) C := g.toRingHom.toAlgebra
+  let alg : Algebra (MvPolynomial (Fin s) k) C := g.toRingHom.toAlgebra
+  letI : Algebra (MvPolynomial (Fin s) k) C := alg
+  letI : SMul (MvPolynomial (Fin s) k) C := alg.toSMul
+  letI : Module (MvPolynomial (Fin s) k) C := alg.toModule
   have : Algebra.IsIntegral (MvPolynomial (Fin s) k) C := ⟨fun x => hgint x⟩
   have : FaithfulSMul (MvPolynomial (Fin s) k) C :=
-    (faithfulSMul_iff_algebraMap_injective _ _).mpr hginj
+    (faithfulSMul_iff_algebraMap_injective (MvPolynomial (Fin s) k) C).mpr hginj
   have : IsNoetherianRing C := Algebra.FiniteType.isNoetherianRing k C
   have hdim : ringKrullDim C = s := by
     rw [← ringKrullDim_eq_of_isIntegral (A := MvPolynomial (Fin s) k) (B := C) hginj,
@@ -264,7 +271,10 @@ theorem dimensionFormula_height_add_ringKrullDim_quotient (k : Type*) [Field k] 
 theorem dimensionFormula_exists_ringKrullDim_eq (k : Type*) [Field k] [Algebra k C]
     [Algebra.FiniteType k C] : ∃ n : ℕ, ringKrullDim C = n := by
   obtain ⟨s, g, hginj, hgint⟩ := exists_integral_inj_algHom_of_fg k C
-  letI : Algebra (MvPolynomial (Fin s) k) C := g.toRingHom.toAlgebra
+  let alg : Algebra (MvPolynomial (Fin s) k) C := g.toRingHom.toAlgebra
+  letI : Algebra (MvPolynomial (Fin s) k) C := alg
+  letI : SMul (MvPolynomial (Fin s) k) C := alg.toSMul
+  letI : Module (MvPolynomial (Fin s) k) C := alg.toModule
   have : Algebra.IsIntegral (MvPolynomial (Fin s) k) C := ⟨fun x => hgint x⟩
   exact ⟨s, by rw [← ringKrullDim_eq_of_isIntegral (A := MvPolynomial (Fin s) k) (B := C) hginj,
     dimensionFormula_ringKrullDim_mvPolynomial]⟩

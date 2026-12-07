@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.TateAlgebra.Hulls
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SupNormOfEvaluation
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.SubstInverse

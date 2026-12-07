@@ -34,7 +34,7 @@ theorem exists_isIntegral_pow_mul_of_isIntegral (R S : Subalgebra k L) {m : L} (
     have h0 := hPx
     rw [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, hPm.coeff_natDegree, map_one, one_mul] at h0
     exact h0
-  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finset_sum, Polynomial.eval₂_mul,
+  simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum, Polynomial.eval₂_mul,
     Polynomial.eval₂_C, Polynomial.eval₂_X_pow]
   have e1 : ∑ i : Fin n, (algebraMap R L) (d i) * (m ^ N * x) ^ (i : ℕ) =
       (m ^ N) ^ n * ∑ i ∈ Finset.range n, ((P.coeff i : S) : L) * x ^ i := by

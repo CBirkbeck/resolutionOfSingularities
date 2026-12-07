@@ -76,14 +76,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtens
   | C a =>
     induction a using AddMonoidAlgebra.induction_linear with
     | zero => simpa using _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_zero T hQ hQ'T hα'
-    | add a b ha hb => rw [map_add, map_add]; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_add T hQ hQ'T hα' ha hb
+    | add a b ha hb => rw [RingHom.map_add, RingHom.map_add]; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_add T hQ hQ'T hα' ha hb
     | single q b =>
       have e1 : (MvPolynomial.C (AddMonoidAlgebra.single q b) : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricPolynomialRing k Q' T.c) =
           _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricMonomial k Q' T.c q * _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricConst k Q' T.c b := by
         rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricMonomial, _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricConst, ← map_mul, AddMonoidAlgebra.single_mul_single, add_zero, one_mul]
       rw [e1, map_mul, ← _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.appendZeroPolyHom_toricConst k hQ T.c b, ← _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.toBaseChangeChartRing_algebraMap, ← _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.monomial_baseChangeChartRing]
       exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_mul_toBaseChangeChartRing T hQ hQ'T hα' _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_monomial T hQ hQ'T hα' q)
-  | add f g hf hg => rw [map_add]; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_add T hQ hQ'T hα' hf hg
+  | add f g hf hg => rw [RingHom.map_add]; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_add T hQ hQ'T hα' hf hg
   | mul_X f i hf =>
     rw [map_mul, ← _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.appendZeroPolyHom_X k hQ T.c i, ← _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.toBaseChangeChartRing_algebraMap]
     exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.hasInteriorShiftExpansion_mul_toBaseChangeChartRing T hQ hQ'T hα' _ hf

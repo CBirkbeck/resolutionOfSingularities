@@ -104,7 +104,7 @@ theorem map_monomialSum {A' A : Type*} [CommRing A'] [CommRing A] (φ : A' →+*
 theorem exists_degreeGeIdeal_mul_le_nonzeroMonomialIdeal_pow {A : Type u} [CommRing A] [AddMonoid.FG M] (χ : Multiplicative M →* A) (lam : M →+ ℕ) :
     ∃ L : ℕ, 0 < L ∧ ∀ k, degreeGeIdeal χ lam (L * k) ≤ nonzeroMonomialIdeal χ ^ k := by
   classical
-  obtain ⟨G, hG⟩ := (AddMonoid.FG.fg_top : (⊤ : AddSubmonoid M).FG)
+  obtain ⟨G, hG, -⟩ := (AddMonoid.FG.fg_top : (⊤ : AddSubmonoid M).FG).exists_minimal_closure_eq
   refine ⟨1 + ∑ g ∈ G, lam g, by omega, fun k => ?_⟩
   set L := 1 + ∑ g ∈ G, lam g
   have key : ∀ q : M, ∃ n : ℕ, lam q ≤ L * n ∧ χ (Multiplicative.ofAdd q) ∈ nonzeroMonomialIdeal χ ^ n := by

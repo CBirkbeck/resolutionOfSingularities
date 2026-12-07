@@ -61,7 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.atoms_finite (hM : Monoid.FG M) : {a : M →* Multiplicative ℕ | _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.IsAtom a}.Finite := by
   classical
-  obtain ⟨S, hS⟩ := hM.fg_top
+  obtain ⟨S, hS⟩ := Monoid.isMulFG_iff.1 hM
   let φ : (M →* Multiplicative ℕ) → (↥S → ℕ) := fun u g => _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.weight u g
   have hinj : Function.Injective φ := by
     intro v w hvw

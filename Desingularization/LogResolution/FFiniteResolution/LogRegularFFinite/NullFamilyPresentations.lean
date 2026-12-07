@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LogChartAlgebra.SubalgebraSpecProperties
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.Frame
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.PointwiseInvariants
@@ -2043,7 +2044,7 @@ theorem isRationalAt_expansion_of_one_mem (hloc : Desingularization.LogResolutio
           ((MvPolynomial.C (τ a) + MvPolynomial.C lam * MvPolynomial.X a : MvPolynomial (Fin N.N) L) :
             MvPowerSeries (Fin N.N) L) by simp]
         refine isRationalModulo_coe_mvPolynomial R _ fun d => ?_
-        rw [MvPolynomial.coeff_add, MvPolynomial.coeff_C, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X']
+        rw [MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X']
         refine R.add_mem ?_ (R.mul_mem hlU.1 ?_)
         · split_ifs; exact hτR a; exact R.zero_mem
         · split_ifs; exact R.one_mem; exact R.zero_mem
@@ -2327,7 +2328,7 @@ theorem ne_zero_of_boundaryIdeal_eq_spanIn {K : Type u} [Field K] [Algebra k K] 
     (hA : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart A) (hAX : spec A ⊆ F.X) {ϖ : K} (hϖ : ∀ R' ∈ spec A, F.π R' = spanIn R' {ϖ}) : ϖ ≠ 0 := by
   intro h0
   obtain ⟨S, -, -, ⟨f, hfS, hf0⟩, hS⟩ := F.idl A hA hAX
-  have hR : localizationAt A ⊥ ∈ spec A := ⟨⊥, Ideal.bot_prime, rfl⟩
+  have hR : localizationAt A ⊥ ∈ spec A := ⟨⊥, Ideal.isPrime_bot, rfl⟩
   have h1 : f ∈ spanIn (localizationAt A ⊥) S := Submodule.subset_span hfS
   rw [← hS _ hR, hϖ _ hR, h0] at h1
   have : f ∈ (Submodule.span (localizationAt A ⊥) ({0} : Set K) : Set K) := h1

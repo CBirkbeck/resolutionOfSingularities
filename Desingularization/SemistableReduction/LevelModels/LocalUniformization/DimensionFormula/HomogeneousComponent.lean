@@ -96,7 +96,7 @@ theorem valuation_coeff_le_one_of_isIntegral {z : ModelRing k r c d}
   obtain ⟨u, hu⟩ := hpow n
   have hlt : vk ((w ^ n).coeff u) < 1 := by
     rw [hzero, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, Valuation.map_neg, AddMonoidAlgebra.coeff_sum,
-      Finsupp.finset_sum_apply]
+      Finsupp.finsetSum_apply]
     refine Valuation.map_sum_lt _ one_ne_zero fun i hi => ?_
     have hi' : 0 < n - i := Nat.sub_pos_of_lt (Finset.mem_range.1 hi)
     rw [AddMonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul, map_mul]

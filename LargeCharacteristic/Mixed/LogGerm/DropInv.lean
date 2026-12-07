@@ -216,9 +216,9 @@ private theorem logDropInv_exists_complete {A B V Ω : Type u} [CommRing A] [Com
     rw [Algebra.TensorProduct.productMap_apply_tmul, map_one, mul_one]
     rfl
   · intro v hv
-    have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := V) (maximalIdeal C)
+    have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := V) (maximalIdeal C)
     have heq := IsLocalRing.eq_maximalIdeal hmax
-    have : v ∈ (maximalIdeal C).comap (algebraMap V C) := heq ▸ hv
+    have : v ∈ (maximalIdeal C).under V := heq ▸ hv
     exact this
 
 private theorem logDropInv_point {R C Ω k : Type u} {σ : Type*} [Fintype σ] [Field k] [CommRing R]
@@ -443,8 +443,8 @@ private theorem logDropInv_roots (hS : IsLogDropData (e := e) p₀ d g x Y u w N
 
   have hQroot : ∀ Q : Polynomial (LargeCharacteristic.weightedReesRing (ResidueField (Descent.Completion (logStratum D e))) (Fin f) nY ⧸
         Ideal.span {LargeCharacteristic.weightedReesT (ResidueField (Descent.Completion (logStratum D e))) (Fin f) nY}),
-      IsNilpotent (Polynomial.aeval (Ideal.Quotient.mk ((Ideal.span {LargeCharacteristic.weightedReesT
-        (ResidueField (Descent.Completion (logStratum D e))) (Fin f) nY}).map
+      IsNilpotent (Polynomial.aeval (Ideal.Quotient.mk ((Ideal.span {(LargeCharacteristic.weightedReesT
+        (ResidueField (Descent.Completion (logStratum D e))) (Fin f) nY)}).map
           (algebraMap (LargeCharacteristic.weightedReesRing (ResidueField (Descent.Completion
             (logStratum D e))) (Fin f) nY) (Descent.vertexAlgebraE (fun i => logStratumMk D e (x i))
               (fun j => logStratumMk D e (Y j)) N nY))) (vertexX (fun i => algebraMap _ (Descent.Completion (logStratum D e)) (logStratumMk D e (x i)))

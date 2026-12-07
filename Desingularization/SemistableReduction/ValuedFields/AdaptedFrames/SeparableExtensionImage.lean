@@ -62,6 +62,7 @@ theorem map_mem_extension {κ R S : Type u} [CommRing κ] [CommRing R] [CommRing
 theorem extension_image {κ κ' R : Type u} [CommRing κ] [CommRing κ'] [CommRing R] (φ : κ' →+* R)
     (ψ : κ →+* κ') (J : Set (MvPolynomial (Fin m) κ)) :
     extension φ (map ψ '' J) = extension (φ.comp ψ) J := by
-  unfold DimensionThree.extension; rw [Set.image_image]; congr 1; funext G; simp only [map_map]
+  unfold DimensionThree.extension
+  simp only [Set.image_image, Function.comp_def, map_map]
 
 end Desingularization.SemistableReduction.RegularModels.AnalyticFrame.ResidueReduction

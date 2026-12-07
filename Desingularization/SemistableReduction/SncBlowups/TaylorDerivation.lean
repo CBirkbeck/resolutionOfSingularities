@@ -32,11 +32,11 @@ noncomputable def forgetBoundary {R : Subalgebra k K} {πR : Set K} (C : Desingu
   Q := ⊤
   y := Fin.append (fun i => (C.e i : K)) C.y
   W := C.W
-  fg := ⟨∅, by
+  fg := (AddSubmonoid.fg_iff (⊤ : AddSubmonoid (Fin 0 → ℤ))).2 ⟨∅, by
+    rw [AddSubmonoid.closure_empty]
     ext a
-    simp only [Finset.coe_empty, AddSubmonoid.closure_empty, AddSubmonoid.mem_bot, AddSubmonoid.mem_top,
-      iff_true]
-    exact Subsingleton.elim _ _⟩
+    rw [Subsingleton.elim a 0]
+    simp, Set.finite_empty⟩
   sat := fun _ _ _ _ => AddSubmonoid.mem_top _
   gen := by
     ext a

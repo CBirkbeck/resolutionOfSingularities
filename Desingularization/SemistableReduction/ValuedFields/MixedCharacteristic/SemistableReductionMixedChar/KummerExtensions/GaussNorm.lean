@@ -92,7 +92,7 @@ theorem wild_bound {p : ℕ} (hp : p.Prime) (hp1 : w (p : Ω) < 1) (K : Intermed
   by_cases hF : F = 0
   · exact ⟨0, K.zero_mem, 0, by simpa using hp.pos, by simp [hF], fun i => by simp⟩
   obtain ⟨h, hh, H⟩ := exists_best_approximation w K b (F.aroots Ω).toFinset fun α hα => by
-    rw [Multiset.mem_toFinset, mem_aroots] at hα
+    rw [Multiset.mem_toFinset, mem_aroots'] at hα
     exact not_exists_root w hp hp1 K hpow hd hF hdeg hα.2
   have hev : ∀ x : Ω, aeval x (F.comp (X + C (⟨h, hh⟩ : K))) = aeval (x + h) F := fun x => by
     rw [aeval_comp]; simp only [map_add, aeval_X, aeval_C]; rfl
@@ -105,7 +105,7 @@ theorem wild_bound {p : ℕ} (hp : p.Prime) (hp1 : w (p : Ω) < 1) (K : Intermed
   have := gaussNorm_le w ((F.comp (X + C (⟨h, hh⟩ : K))).map (algebraMap K Ω)) (b - h) (w (b - h)) le_rfl
     (fun β hβ => by
       rw [eval_map_algebraMap, hev] at hβ
-      have h1 := H (β + h) (by rw [Multiset.mem_toFinset, mem_aroots]; exact ⟨hF, hβ⟩)
+      have h1 := H (β + h) (by rw [Multiset.mem_toFinset, mem_aroots']; exact ⟨(Polynomial.map_ne_zero_iff (algebraMap K Ω).injective).2 hF, hβ⟩)
       have e : b - h - β = b - (β + h) := by ring
       rw [e]; exact h1)
     ((Polynomial.map_ne_zero_iff (algebraMap K Ω).injective).2 hG0) i

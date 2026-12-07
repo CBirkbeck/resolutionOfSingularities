@@ -252,7 +252,7 @@ theorem sliceChartDegreeZeroApprox : SliceChartDegreeZeroApprox k Ω := by
       have e : (⟨fb, hfb⟩ : Q.sliceChart.R) = wf * ∏ j, Q.sliceChart.monomialParam j ^ bf j := by
         apply Subtype.ext
         show fb = ((wf * ∏ j, Q.sliceChart.monomialParam j ^ bf j : Q.sliceChart.R) : Q.sliceAmbient)
-        rw [hfbeq, Subalgebra.coe_mul, SubmonoidClass.coe_finset_prod]
+        rw [hfbeq, Subalgebra.coe_mul, SubmonoidClass.coe_finsetProd]
         simp [RationalChart.monomial]
       rw [e, map_mul, map_mul, map_prod, map_prod]
       simp only [map_pow]; rfl

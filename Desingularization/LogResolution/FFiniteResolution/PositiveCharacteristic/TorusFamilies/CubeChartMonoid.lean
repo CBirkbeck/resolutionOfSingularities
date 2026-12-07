@@ -57,8 +57,9 @@ theorem zeroAppend_mem_closure {S : Set (Fin (r + m) → ℤ)} (hS : ∀ b, zero
 
 theorem prodNonnegExponents_fg {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) : (prodNonnegExponents m Q).FG := by
   classical
-  obtain ⟨S, hS⟩ := hQ
-  refine ⟨S.image (appendZero r m) ∪ Finset.univ.image (fun b => zeroAppend r m (Pi.single b 1)), le_antisymm ?_ ?_⟩
+  obtain ⟨S, hS, -⟩ := hQ.exists_minimal_closure_eq
+  let G := S.image (appendZero r m) ∪ Finset.univ.image (fun b => zeroAppend r m (Pi.single b 1))
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑G, le_antisymm ?_ ?_, G.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro x hx
     rcases Finset.mem_union.1 (Finset.mem_coe.1 hx) with h | h
@@ -137,8 +138,7 @@ theorem exists_nsmul_append_one_sub_mem_prodNonnegExponents {Q : AddSubmonoid (F
     push_cast; linarith
 
 theorem cubeChartMonoid_fg {Q : AddSubmonoid (Fin r → ℤ)} (hQ : Q.FG) (a : Fin r → ℤ) (N : Fin m → ℕ) : (cubeChartMonoid Q a N).FG :=
-  saturation_fg _ ((prodNonnegExponents_fg hQ).sup ⟨(Finset.univ.image fun b => appendZero r m (N b • a) - zeroAppend r m (Pi.single b 1)), by
-    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; rfl⟩)
+  saturation_fg _ ((prodNonnegExponents_fg hQ).sup ((AddSubmonoid.fg_iff _).2 ⟨_, rfl, Set.finite_range _⟩))
 
 theorem prodNonnegExponents_le_cubeChartMonoid (Q : AddSubmonoid (Fin r → ℤ)) (a : Fin r → ℤ) (N : Fin m → ℕ) : prodNonnegExponents m Q ≤ cubeChartMonoid Q a N :=
   le_sup_left.trans (le_saturation _)

@@ -60,7 +60,7 @@ private theorem finiteAlgebra_finite_maximalSpectrum_aux (V : Type*) [CommRing V
   have := hfin.to_subtype
   refine Finite.of_injective (β := (maximalIdeal V).primesOver E)
     (fun n => ⟨n.asIdeal, n.isMaximal.isPrime, ⟨?_⟩⟩) ?_
-  · have := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := V) n.asIdeal
+  · have := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := V) n.asIdeal
     exact (IsLocalRing.eq_maximalIdeal this).symm
   · intro a b hab
     exact MaximalSpectrum.ext (congrArg Subtype.val hab)
@@ -160,7 +160,7 @@ private theorem finiteAlgebra_exists_idempotent_of (I : Ideal E) [IsAdicComplete
     ((Ideal.eq_top_iff_one _).mpr (h ▸ n.asIdeal.zero_mem))⟩⟩
   obtain ⟨x, hx1, hxm⟩ := finiteAlgebra_exists_separating n
   set J := (⊥ : Ideal E).jacobson with hJdef
-  have hIJ : I ≤ J := HenselianRing.jac
+  have hIJ : I ≤ J := by simpa only [hJdef, Ideal.jacobson_bot] using (HenselianRing.jac (I := I))
   have hxJ : x * x - x ∈ J := finiteAlgebra_mem_jacobson fun m => by
     by_cases hm : m = n
     · subst hm
@@ -363,7 +363,7 @@ theorem finiteAlgebra_localization_isAdicComplete [IsAdicComplete (maximalIdeal 
   have hJM : (maximalIdeal V).map (algebraMap V (Localization.AtPrime n.asIdeal)) ≤
       maximalIdeal (Localization.AtPrime n.asIdeal) := by
     rw [Ideal.map_le_iff_le_comap]
-    have := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := V)
+    have := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := V)
       (maximalIdeal (Localization.AtPrime n.asIdeal))
     exact (IsLocalRing.eq_maximalIdeal this).ge
   have := finiteAlgebra_isArtinianRing_quotient V (Localization.AtPrime n.asIdeal)
@@ -643,7 +643,7 @@ private theorem finiteAlgebra_localization_isAdicComplete_of {E : Type*} [CommRi
     rw [RingHom.mem_ker, hπ, map_eq_zero_iff φ φ.injective, Ideal.Quotient.eq_zero_iff_mem]
   have hJB := finiteAlgebra_isAdicComplete_of_surjective J _ hsurj f hf hker
   have hJn : J ≤ n.asIdeal := fun x hx =>
-    finiteAlgebra_mem_of_mem_jacobson (HenselianRing.jac (I := J) hx) n
+    finiteAlgebra_mem_of_mem_jacobson (by simpa only [Ideal.jacobson_bot] using HenselianRing.jac (I := J) hx) n
   have hle : J.map (algebraMap E (Localization.AtPrime n.asIdeal)) ≤
       maximalIdeal (Localization.AtPrime n.asIdeal) := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal]
@@ -760,7 +760,7 @@ private theorem finiteAlgebra_tensor_map_le
       maximalIdeal (AdicCompletion (maximalIdeal V₀) V₀) := by
     rw [AdicCompletion.maximalIdeal_eq_map]
     exact Ideal.mem_map_of_mem _ hv
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
+  have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal
     (R := AdicCompletion (maximalIdeal V₀) V₀) n.asIdeal
   rw [← IsLocalRing.eq_maximalIdeal hmax] at h1
   exact h1

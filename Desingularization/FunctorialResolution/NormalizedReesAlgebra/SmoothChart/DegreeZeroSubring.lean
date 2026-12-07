@@ -102,12 +102,17 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.chartVariable_mul_eq Q h₁ h₂ hy hz] at h
   exact isUnit_of_mul_isUnit_right h
 
+private noncomputable abbrev toLaurentRange : Subring (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s)) :=
+  RingHom.range (R := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)
+    (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s))
+    (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy)
+
 noncomputable def _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring : Subring (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) :=
-  (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range.comap AddMonoidAlgebra.singleZeroRingHom
+  (toLaurentRange Q h₁ h₂ hy).comap (AddMonoidAlgebra.singleZeroRingHom (M := ℤ × ℤ))
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_neg_inv_mem_range {u : _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy} (hu : IsUnit u) {g : ℤ × ℤ} {c : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s} (hc : IsUnit c)
     (h : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy u = AddMonoidAlgebra.single g c) :
-    AddMonoidAlgebra.single (-g) (↑hc.unit⁻¹ : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+    AddMonoidAlgebra.single (-g) (↑hc.unit⁻¹ : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
   refine ⟨↑hu.unit⁻¹, ?_⟩
   have h1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy ↑hu.unit⁻¹ * _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy u = 1 := by
     rw [← map_mul, IsUnit.val_inv_mul, map_one]
@@ -116,26 +121,26 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   rw [h] at h1
   exact (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.isUnit_single_of_isUnit g hc).mul_right_cancel (h1.trans h2.symm)
 
-lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_one_mem_range_toLaurent (hz : z ∈ Q.piece (1, 0)) (g : ℤ × ℤ) : AddMonoidAlgebra.single g (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
-  have hT : AddMonoidAlgebra.single ((1, 0) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range :=
+lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_one_mem_range_toLaurent (hz : z ∈ Q.piece (1, 0)) (g : ℤ × ℤ) : AddMonoidAlgebra.single g (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
+  have hT : AddMonoidAlgebra.single ((1, 0) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy :=
     ⟨_, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_chartVariable Q h₁ h₂ hy⟩
-  have hT' : AddMonoidAlgebra.single (-((1, 0) : ℤ × ℤ)) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have hT' : AddMonoidAlgebra.single (-((1, 0) : ℤ × ℤ)) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     have := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_neg_inv_mem_range Q h₁ h₂ hy (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.isUnit_chartVariable h₁ h₂ hy) isUnit_one (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_chartVariable Q h₁ h₂ hy)
     simpa using this
-  have hZ : AddMonoidAlgebra.single ((0, 1) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range :=
+  have hZ : AddMonoidAlgebra.single ((0, 1) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy :=
     ⟨_, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_generator Q h₁ h₂ hy hz⟩
-  have hZ' : AddMonoidAlgebra.single (-((0, 1) : ℤ × ℤ)) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have hZ' : AddMonoidAlgebra.single (-((0, 1) : ℤ × ℤ)) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     have := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_neg_inv_mem_range Q h₁ h₂ hy (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.isUnit_algebraMap_generator Q h₁ h₂ hy hz) isUnit_one (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_generator Q h₁ h₂ hy hz)
     simpa using this
-  have hmul : ∀ g g' : ℤ × ℤ, AddMonoidAlgebra.single g (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range →
-      AddMonoidAlgebra.single g' (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range →
-      AddMonoidAlgebra.single (g + g') (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have hmul : ∀ g g' : ℤ × ℤ, AddMonoidAlgebra.single g (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy →
+      AddMonoidAlgebra.single g' (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy →
+      AddMonoidAlgebra.single (g + g') (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     intro g g' hg hg'
     have := Subring.mul_mem _ hg hg'
     rwa [AddMonoidAlgebra.single_mul_single, one_mul] at this
-  have h0 : AddMonoidAlgebra.single (0 : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have h0 : AddMonoidAlgebra.single (0 : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     rw [← AddMonoidAlgebra.one_def]; exact Subring.one_mem _
-  have hA : ∀ a : ℤ, AddMonoidAlgebra.single ((a, 0) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have hA : ∀ a : ℤ, AddMonoidAlgebra.single ((a, 0) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     intro a
     induction a using Int.induction_on with
     | zero => exact h0
@@ -143,7 +148,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
     | pred i ih =>
       have := hmul _ _ ih hT'
       simpa [sub_eq_add_neg] using this
-  have hB : ∀ b : ℤ, AddMonoidAlgebra.single ((0, b) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+  have hB : ∀ b : ℤ, AddMonoidAlgebra.single ((0, b) : ℤ × ℤ) (1 : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) ∈ toLaurentRange Q h₁ h₂ hy := by
     intro b
     induction b using Int.induction_on with
     | zero => exact h0
@@ -155,7 +160,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   simpa using this
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_mem_range_toLaurent_of_mem {w : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s} (hz : z ∈ Q.piece (1, 0)) (hw : w ∈ _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy) (g : ℤ × ℤ) :
-    AddMonoidAlgebra.single g w ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+    AddMonoidAlgebra.single g w ∈ toLaurentRange Q h₁ h₂ hy := by
   have := Subring.mul_mem _ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_one_mem_range_toLaurent Q h₁ h₂ hy hz g) hw
   change AddMonoidAlgebra.single g 1 * AddMonoidAlgebra.single 0 w ∈ _ at this
   rwa [AddMonoidAlgebra.single_mul_single, add_zero, one_mul] at this
@@ -179,7 +184,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   exact (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.isUnit_single_of_isUnit g hc).mul_right_cancel (h1.trans h2.symm)
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.mem_degreeZeroSubring_of_single_mem_range (hz : z ∈ Q.piece (1, 0)) {g : ℤ × ℤ} {w : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s}
-    (h : AddMonoidAlgebra.single g w ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range) : w ∈ _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy := by
+    (h : AddMonoidAlgebra.single g w ∈ toLaurentRange Q h₁ h₂ hy) : w ∈ _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy := by
   have := Subring.mul_mem _ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_one_mem_range_toLaurent Q h₁ h₂ hy hz (-g)) h
   rw [AddMonoidAlgebra.single_mul_single, neg_add_cancel, one_mul] at this
   exact this
@@ -218,6 +223,11 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
 noncomputable def _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap : AddMonoidAlgebra (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy) (ℤ × ℤ) →+* _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s) :=
   AddMonoidAlgebra.mapRingHom (ℤ × ℤ) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy).subtype
 
+private noncomputable abbrev degreeZeroLaurentMapRange : Subring (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s)) :=
+  RingHom.range (R := AddMonoidAlgebra (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy) (ℤ × ℤ))
+    (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s))
+    (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy)
+
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap_single (g : ℤ × ℤ) (e : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy) :
     _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy (AddMonoidAlgebra.single g e) = AddMonoidAlgebra.single g (e : _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.ChartLocalization m₁ m₂ z s) :=
   AddMonoidAlgebra.mapRingHom_single _ _ _
@@ -230,7 +240,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   simp only [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap, AddMonoidAlgebra.coeff_mapRingHom] at this
   exact this
 
-lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_degreeZeroLaurentMap_le (hz : z ∈ Q.piece (1, 0)) : (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy).range ≤ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range := by
+lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_degreeZeroLaurentMap_le (hz : z ∈ Q.piece (1, 0)) : degreeZeroLaurentMapRange Q h₁ h₂ hy ≤ toLaurentRange Q h₁ h₂ hy := by
   rintro _ ⟨p, rfl⟩
   induction p using AddMonoidAlgebra.induction_linear with
   | zero => rw [map_zero]; exact Subring.zero_mem _
@@ -238,7 +248,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   | single g e => rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap_single]; exact _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.single_mem_range_toLaurent_of_mem Q h₁ h₂ hy hz e.2 g
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.laurentTwist_mem_range_degreeZeroLaurentMap (hz : z ∈ Q.piece (1, 0)) {σ : AddMonoidAlgebra K (ℕ × ℕ)} (hσ : σ ∈ Q.bigradedAlgebra) :
-    _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.laurentTwist (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.invGenerator m₁ m₂ z s) σ ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy).range := by
+    _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.laurentTwist (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.invGenerator m₁ m₂ z s) σ ∈ degreeZeroLaurentMapRange Q h₁ h₂ hy := by
   induction hσ using Algebra.adjoin_induction with
   | mem p hp =>
     obtain ⟨ν, x, hx, rfl⟩ := hp
@@ -252,7 +262,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   | add x y _ _ hx' hy' => rw [map_add]; exact Subring.add_mem _ hx' hy'
   | mul x y _ _ hx' hy' => rw [map_mul]; exact Subring.mul_mem _ hx' hy'
 
-lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_toLaurent_le (hz : z ∈ Q.piece (1, 0)) : (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range ≤ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy).range := by
+lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_toLaurent_le (hz : z ∈ Q.piece (1, 0)) : toLaurentRange Q h₁ h₂ hy ≤ degreeZeroLaurentMapRange Q h₁ h₂ hy := by
   rintro _ ⟨x, rfl⟩
   obtain ⟨k, σ, hσ⟩ := IsLocalization.Away.surj (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.chartProductElement Q h₁ h₂ hy) x
   have hu := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.isUnit_algebraMap_chartUnit Q h₁ h₂ hy
@@ -263,10 +273,13 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_inv_eq_single_neg Q h₁ h₂ hy hu (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.chartUnitValue_isUnit _ _ _ _ _ _) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_chartUnit Q h₁ h₂ hy)]
   exact ⟨AddMonoidAlgebra.single _ ⟨_, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.inv_chartUnitValue_mem_degreeZeroSubring Q h₁ h₂ hy hz⟩, _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap_single _ _ _ _ _ _⟩
 
-lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_toLaurent_eq (hz : z ∈ Q.piece (1, 0)) : (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).range = (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy).range :=
+lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_toLaurent_eq (hz : z ∈ Q.piece (1, 0)) : toLaurentRange Q h₁ h₂ hy = degreeZeroLaurentMapRange Q h₁ h₂ hy :=
   le_antisymm (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_toLaurent_le Q h₁ h₂ hy hz) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.range_degreeZeroLaurentMap_le Q h₁ h₂ hy hz)
 
-lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_rangeRestrict_bijective : Function.Bijective (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy).rangeRestrict :=
+lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_rangeRestrict_bijective : Function.Bijective (RingHom.rangeRestrict
+    (R := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)
+    (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LaurentTarget m₁ m₂ (z * algebraMap A K s))
+    (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent Q h₁ h₂ hy)) :=
   ⟨fun _ _ h => _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.toLaurent_injective Q h₁ h₂ hy (congrArg Subtype.val h), RingHom.rangeRestrict_surjective _⟩
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap_rangeRestrict_bijective : Function.Bijective (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroLaurentMap Q h₁ h₂ hy).rangeRestrict :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.PolydiscInvariance.DegreeSlices
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.CubeTranslations.UnivariateSlices

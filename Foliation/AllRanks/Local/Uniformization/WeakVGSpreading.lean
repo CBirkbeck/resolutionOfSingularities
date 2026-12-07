@@ -83,8 +83,9 @@ theorem weakVGSpreads_of_regularBoundarySpreads_of_ggAtSpreads (hR : RegularBoun
       obtain ⟨Q, hQI, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p (P ⊔ Ideal.span {fR * fG}) hle
       have hPQ : P ≤ Q := le_trans le_sup_left hQI
       have hfQ : fR * fG ∈ Q := hQI (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
-      have hlt := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := A) hPQ ⟨hfQ, hfP⟩
+      have hlt := Ideal.under_lt_under_of_integral_mem_sdiff (R := A) hPQ ⟨hfQ, hfP⟩
         (Algebra.IsIntegral.isIntegral (R := A) (fR * fG))
+      change Ideal.under A P = p at hPc
       rw [hPc, hQp] at hlt
       exact lt_irrefl _ hlt
     obtain ⟨h, hmem, hhp⟩ := SetLike.not_le_iff_exists.1 hex

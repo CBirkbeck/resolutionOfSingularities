@@ -45,7 +45,7 @@ theorem exists_algEquiv_centre_eq_maximal {R K N E : Type u} [CommRing R] [IsDom
       · apply hinv; rw [inv_eq_of_mul_eq_one_right hmul]; exact hRW _
     · rw [Ideal.under, Ideal.mem_comap, key]; exact hRm r hr
   have hut : Mt.under R = IsLocalRing.maximalIdeal R :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal Mt)
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal Mt)
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq R (integralClosure R N) (N ≃ₐ[K] N) Mt MW
     (hut.trans huW.symm)
   refine ⟨g.liftNormal E, fun y => ?_⟩

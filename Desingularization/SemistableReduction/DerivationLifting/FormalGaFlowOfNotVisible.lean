@@ -89,7 +89,6 @@ theorem nonempty_formalGaFlow_of_not_isVisible (hV : ¬ W.IsVisible) (hT : Z.IsT
     show PowerSeries.coeff m (ψ y) = _
     rw [hcoeff]
     rfl
-    rfl
   · intro g
     show PowerSeries.map T.KK.subtype (taylorInLastVariable hT ⟨_, T.L_le g⟩) = _
     rw [taylorInLastVariable_base, PowerSeries.map_C]

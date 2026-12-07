@@ -21,7 +21,6 @@ theorem exists_toIntegralClosure_eq_algebraMap {P E F : Type*} [CommRing P] [IsD
     ∃ e : E, ((TensorProduct.toIntegralClosure P E F y : integralClosure E (E ⊗[P] F)) : E ⊗[P] F)
       = algebraMap E (E ⊗[P] F) e := by
   induction y with
-  | zero => exact ⟨0, by simp⟩
   | add x y hx hy =>
     obtain ⟨a, ha⟩ := hx
     obtain ⟨b, hb⟩ := hy

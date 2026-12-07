@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.Definitions
 namespace Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.RationalFunctionsAtPrime
@@ -37,8 +38,8 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   intro p hp
   ext κ
   have := congrArg (MvPolynomial.coeff κ) hp
-  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero, mul_comm] at this
-  rw [MvPolynomial.coeff_zero]
+  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply, mul_comm] at this
+  rw [MvPolynomial.coeff_zero_apply]
   exact (mul_right_mem_nonZeroDivisors_eq_zero_iff ha).1 this
 
 lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.nonZeroDivisors_le_comap_constant : nonZeroDivisors A ≤
@@ -127,7 +128,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
     ∃ t : R, t ∉ 𝔓 ∧ ∀ κ, ι t * algebraMap A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.FractionRingAway A f) (p.coeff κ) = 0 := by
   classical
   have hc : ∀ κ, ∃ t : R, t ∉ 𝔓 ∧ ι t * algebraMap A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.FractionRingAway A f) (p.coeff κ) = 0 := fun κ =>
-    _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.exists_not_mem_mul_eq_zero_of_toLocalizationAtPrime_eq_zero f ι 𝔓 (by rw [← MvPolynomial.coeff_map, h, MvPolynomial.coeff_zero])
+    _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.exists_not_mem_mul_eq_zero_of_toLocalizationAtPrime_eq_zero f ι 𝔓 (by rw [← MvPolynomial.coeff_map, h, MvPolynomial.coeff_zero_apply])
   choose t ht hte using hc
   refine ⟨∏ κ ∈ p.support, t κ, ?_, ?_⟩
   · intro hmem
@@ -145,7 +146,7 @@ lemma _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smooth
   obtain ⟨T, hT, hT0⟩ := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.exists_not_mem_mul_coeff_eq_zero f ι 𝔓 h
   have hmul : MvPolynomial.C (ι T) * MvPolynomial.map (algebraMap A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.FractionRingAway A f)) q = 0 := by
     ext κ
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
     exact hT0 κ
   have hC := (mul_right_mem_nonZeroDivisors_eq_zero_iff (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.map_mem_nonZeroDivisors_fractionRingAway f hq)).1 hmul
   have hT' : ι T = 0 := by

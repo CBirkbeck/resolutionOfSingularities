@@ -45,7 +45,7 @@ theorem norm_prod_sub_prod_lt_one {ι : Type*} (s : Finset ι) (f g : ι → Ω)
     rw [e]
     have hF : ‖∏ j ∈ s, f j‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun j _ => hf j
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun j _ => hf j
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)
     · rw [norm_mul]
       exact (mul_le_of_le_one_right (norm_nonneg _) hF).trans_lt (h i)
@@ -80,7 +80,7 @@ theorem norm_le_one_of_mem_sup_adjoin (C : ValuationChart (normValuation Ω) L) 
     rw [← coe_nnnorm]
     exact_mod_cast this
   refine mul_le_one₀ hc (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
   rw [norm_pow, norm_eq_one_of_isGaussTuple hG i, one_pow]
 
 theorem exists_productChartRing_point_extending (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1)
@@ -111,7 +111,7 @@ theorem exists_productChartRing_point_extending (C : ValuationChart (normValuati
     rw [e]
     have hV : ‖∏ i, v i ^ d i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
         rw [norm_pow]
         exact pow_le_one₀ (norm_nonneg _) (hv1 i)
     refine (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt ?_ ?_)

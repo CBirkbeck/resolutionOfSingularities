@@ -121,7 +121,7 @@ theorem norm_seriesValue_sub_le (P : HenselianFunctions.ImplicitPresentation κ 
   rw [← sub_mul, norm_mul]
   have hp : ‖∏ i, w (P.arg l i) ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_
+    refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) ((hw l i).trans hR1.le)
   calc _ ≤ θ * 1 := mul_le_mul (hd _) hp (norm_nonneg _) hθ
     _ = θ := mul_one θ

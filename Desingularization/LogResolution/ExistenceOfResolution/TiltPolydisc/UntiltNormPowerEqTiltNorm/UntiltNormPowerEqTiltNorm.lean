@@ -93,7 +93,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
       WittVector.teichmuller p (π xa) * j0 C.g) := by
     rw [← hW, RingHom.comp_apply, ← hxa]
     simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart.equation, map_sub, map_mul, map_natCast, xa]
-    rw [map_natCast (WittVector.map τt)]
   have hh : jτ h = WittVector.map τt (j0 h) := by rw [← hW]; rfl
   have hlt : V.v (τt (π xa)) < 1 := hf ▸ hτ.2
   obtain ⟨hD, hB⟩ := hc0 τt hlt

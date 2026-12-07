@@ -169,7 +169,7 @@ private theorem isAffineChart_restrictSubalgebra_of_isChartDefinedOverForm (L : 
     refine ⟨s, ?_⟩
     rw [hs, (hF.l1 s).2]
   · intro y
-    have hbot : (⊥ : Ideal A).IsPrime := Ideal.bot_prime
+    have hbot : (⊥ : Ideal A).IsPrime := Ideal.isPrime_bot
     have hy : L.incl y ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A ⊥ := by
       obtain ⟨a, ha, b, hb, hb0, hab⟩ := hA.2.1 (L.incl y)
       have hb' : (⟨b, hb⟩ : A) ∉ (⊥ : Ideal A) := fun h => hb0 (congrArg Subtype.val (Ideal.mem_bot.1 h))

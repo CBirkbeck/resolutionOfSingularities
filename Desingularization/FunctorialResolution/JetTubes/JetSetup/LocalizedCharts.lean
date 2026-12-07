@@ -120,12 +120,14 @@ private lemma localizedChart_general_coordinates : S.MatchesGenericCoordinates (
     (fun l => algebraMap _ _ (S.frameVariable TA g Jm (Sum.inr (Sum.inr l)))) (fun l => algebraMap _ _ (S.tubeCoordinate TA g Jm l)) := by
   refine ⟨fun l' => ?_, ?_, fun b => ?_⟩
   · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inl, map_add, map_mul, map_pow, S.awayToFractionField_algebraMap,
-      S.localizedChart_frame TA g Jm hs hu hf]
+    simp only [coordinateImage, Sum.elim_inl, RingHom.toFun_eq_coe, map_add, map_mul, map_pow,
+      S.awayToFractionField_algebraMap, S.localizedChart_frame TA g Jm hs hu hf]
+    rfl
   · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl, S.awayToFractionField_algebraMap]
-  · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj _).trans ?_
-    simp only [coordinateImage, Sum.elim_inr]
+    simp only [coordinateImage, Sum.elim_inr, Sum.elim_inl, RingHom.toFun_eq_coe,
+      S.awayToFractionField_algebraMap]
+  · refine (S.coordinateFieldMap_coordinate TA g Jm hu hinj (Sum.inr (Sum.inr b))).trans ?_
+    simp only [coordinateImage, Sum.elim_inr, RingHom.toFun_eq_coe]
     exact algebraMap_sum_eq_vecMul (S.awayToFractionField TA g Jm hs).toRingHom
       (fun x => S.awayToFractionField_algebraMap TA g Jm hs x) (fun l => S.tubeCoordinate TA g Jm l)
       (fun l c => S.frameVariable TA g Jm (Sum.inl (l, c))) b

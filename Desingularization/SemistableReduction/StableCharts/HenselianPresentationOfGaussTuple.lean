@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.HenselianPresentation
 open IntermediateField Filter Topology
 open scoped NNReal
@@ -101,7 +102,7 @@ theorem hasHenselianPresentation_of_isGaussTuple (H : RadiusHypotheses A z') (hk
     rw [hD1, ← Polynomial.eval₂_at_apply, ← Polynomial.eval_map, ← Polynomial.derivative_map, hGtil,
       liftedPolynomial_map_evalPoint H hk G p hp hOv0 (hsg1 0), Polynomial.derivative_map, hπα]
   have hv1 : π₀ r1 = (f : Ω) * (((Polynomial.derivative G).map act₀.toRingHom).eval ((f : Ω) * π₀ W)) - δL := by
-    rw [hr1, map_sub, map_mul, hvD, hπ₀, evalPoint_C, evalPoint_C]; rfl
+    rw [hr1, RingHom.map_sub, map_mul, hvD, hπ₀, evalPoint_C, evalPoint_C]; rfl
   have hDact : ((Polynomial.derivative G).map act₀.toRingHom).eval (act₀ f) = act₀ g' := eval_map_pointAction H _ _ _ f
   have hb1 : ‖π₀ r1‖ < ‖(δL : Ω)‖ := by
     rw [hv1]

@@ -76,7 +76,7 @@ variable {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.monomialModP {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) : S ⧸ Ideal.span {((p : ℕ) : S)} :=
   Ideal.Quotient.mk _ (∏ i, C.coord i ^ C.α i)
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.monomialZeroLocus {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (tb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt p S) : Set tb.Vb.X :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.monomialZeroLocus {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (tb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt p S) : Set tb.Vb.X :=
   tb.e.hom.base ⁻¹' PrimeSpectrum.zeroLocus
     ({_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TiltIdealChartIndependence.monomialModP (p := p) C} : Set (CommRingCat.of (S ⧸ Ideal.span {((p : ℕ) : S)})))
 

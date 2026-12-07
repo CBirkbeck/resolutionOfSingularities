@@ -157,7 +157,7 @@ private theorem excDescentCompletion_surjective_of_rank_one {D : Type*} [CommRin
     rw [← Polynomial.natDegree_map_eq_of_injective hinjK, hP, genericCharpoly_natDegree, hrank]
   have hlead : P.coeff 1 = 1 := by
     apply hinjK
-    rw [map_one, ← Polynomial.coeff_map, hP]
+    rw [← Polynomial.coeff_map, hP, RingHom.map_one]
     have hm := genericCharpoly_monic (R := MvPowerSeries (Fin n) (ResidueField D)) y
     have hd := genericCharpoly_natDegree (R := MvPowerSeries (Fin n) (ResidueField D)) y
     rw [hrank] at hd

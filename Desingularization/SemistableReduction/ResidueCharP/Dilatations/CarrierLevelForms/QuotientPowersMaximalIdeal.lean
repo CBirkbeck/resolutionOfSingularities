@@ -17,12 +17,12 @@ theorem div_pow_mem_sup_maximalIdeal_smul {O ξ B : Subalgebra vk.integer K} [Is
     (P Q : Submodule B K) (hxQ : ∀ i, x i / j ^ (e + b) ∈ Q) (hyQ : ∀ l, y l / j ^ b ∈ Q)
     (hIP : ∀ f ∈ I, f / j ^ b ∈ P) (f : K) (hf : f ∈ I) (σ : K) (α : Fin c → K) (hσ : σ ∈ J ^ N)
     (hα : ∀ l, α l ∈ J ^ N) (hσu : IsUnitIn B (σ / j ^ N)) (hw : σ * f - ∑ l, α l * y l ∈ N₀) :
-    f / j ^ b ∈ Q ⊔ IsLocalRing.maximalIdeal B • P := by
+    f / j ^ b ∈ Q ⊔ (SMul.smul (M := Submodule B B) (α := Submodule B K) (IsLocalRing.maximalIdeal B) P) := by
   have hj0 := hjξ.2.1
   have hjO : j ∈ O := mem_of_mem_one (hJ hj)
   have hOB : O ≤ B := fun z hz => hO1B (Algebra.subset_adjoin (Or.inl hz))
   have hjB : j ∈ B := hOB hjO
-  set T := Q ⊔ IsLocalRing.maximalIdeal B • P with hT
+  set T := Q ⊔ (SMul.smul (M := Submodule B B) (α := Submodule B K) (IsLocalRing.maximalIdeal B) P) with hT
   set w := σ * f - ∑ l, α l * y l with hwdef
   have hw1 : w ∈ J ^ N * I :=
     sub_mem (Submodule.mul_mem_mul hσ hf) (sum_mem fun l _ => Submodule.mul_mem_mul (hα l) (hy l))

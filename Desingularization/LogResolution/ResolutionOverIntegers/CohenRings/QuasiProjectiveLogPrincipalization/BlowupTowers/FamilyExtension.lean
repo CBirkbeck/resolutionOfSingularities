@@ -80,7 +80,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · show K₀ ∩ interior (PS' S0.1 J.J) ⊆ interior (PS' S0.1 t₀)
     intro u hu
     have hu' : u ∈ U0 ∩ interior (PS' S0.1 J.J) := ⟨hK0U hu.1, hu.2⟩
-    exact interior_maximal (fun (v : CubeNormSphere T i) hv => (c0 v.1 ⟨v, hv.1, rfl⟩).2.2 (isub hv.2))
+    exact interior_maximal (fun (v : CubeNormSphere T i) (hv : v ∈ U0 ∩ interior (PS' S0.1 J.J)) => (c0 v.1 ⟨v, hv.1, rfl⟩).2.2 (isub hv.2))
       (hU0.inter (isOpen_interior (s := PS' S0.1 J.J))) hu'
   · show K l ⊆ interior (PS' (t l) J.J)
     exact (hCompactSubsetOpen l).trans (interior_maximal (fun (u : CubeNormSphere T i) hu => (cl l).1 u.1 ⟨u, hu, rfl⟩) (hUl l))
@@ -89,8 +89,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hW : IsOpen W := (hUl l).inter (isOpen_lt hlgc continuous_const)
     intro u hu
     have hu' : u ∈ W := ⟨hCompactSubsetOpen l hu.1, show lg u < b from lt_of_le_of_lt hu.2 hab⟩
-    exact ⟨interior_maximal (fun (v : CubeNormSphere T i) hv => ((cl l).2 v.1 ⟨v, hv.1, rfl⟩ hv.2.le).1) hW hu',
-      interior_maximal (fun (v : CubeNormSphere T i) hv => ((cl l).2 v.1 ⟨v, hv.1, rfl⟩ hv.2.le).2) hW hu'⟩
+    exact ⟨interior_maximal (fun (v : CubeNormSphere T i) (hv : v ∈ W) => ((cl l).2 v.1 ⟨v, hv.1, rfl⟩ hv.2.le).1) hW hu',
+      interior_maximal (fun (v : CubeNormSphere T i) (hv : v ∈ W) => ((cl l).2 v.1 ⟨v, hv.1, rfl⟩ hv.2.le).2) hW hu'⟩
 end FamilyExtension
 
 variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]

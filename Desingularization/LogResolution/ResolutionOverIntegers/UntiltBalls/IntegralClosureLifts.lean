@@ -92,7 +92,7 @@ theorem integralClosureLiftsToQuotient (V : PerfectCompleteValuation p O) (n : �
     | add x y hx hy ihx ihy =>
       intro hL
       have := add_mem (ihx (hle hx)) (ihy (hle hy))
-      rwa [← map_add] at this
+      rwa [← RingHom.map_add] at this
     | mul x y hx hy ihx ihy =>
       intro hL
       have := mul_mem (ihx (hle hx)) (ihy (hle hy))

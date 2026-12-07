@@ -250,7 +250,7 @@ theorem tangentBasesCompatible_of_pullbackIdealsAgree (Good : CoverGoodness k E)
     refine Finset.sum_congr rfl (fun a _ => ?_)
     rw [map_mul, Derivation.smul_apply, smul_eq_mul, conjDerivation_apply]
   have hθT : ∀ a, θ a ∈ foliationLogDerivationExtensions K F (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) (idealOnChart K X π (CS.admissibleCover c)) := fun a =>
-    foliationLogDerivationExtensions_subset_of_isEtaleOver K F (CS.admissibleCover c) (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) _ (fun x hx => hx.1) eC (θ a) ((mem_TB_iff_mem_foliationLogDerivationExtensions K F X π _ _).1 (hθeq a ▸ hθ0TB a))
+    foliationLogDerivationExtensions_subset_of_isEtaleOver K F (CS.admissibleCover c) (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) _ (fun x (hx : x ∈ idealOnChart K X π (CS.admissibleCover c)) => hx.1) eC (θ a) ((mem_TB_iff_mem_foliationLogDerivationExtensions K F X π _ _).1 (hθeq a ▸ hθ0TB a))
   have hηT : ∀ a, conjDerivation K σ (θ' a) ∈ foliationLogDerivationExtensions K F (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) (σ '' idealOnChart K X π (CS.admissibleCover c')) := fun a =>
     foliationLogDerivationExtensions_subset_of_isEtaleOver K F (autImage K σ (CS.admissibleCover c')) (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) _ hP'sub eC' _
       (conjDerivation_mem_foliationLogDerivationExtensions K F σ ((mem_TB_iff_mem_foliationLogDerivationExtensions K F X π _ _).1 (hθeq' a ▸ hθ0'TB a)))
@@ -296,7 +296,7 @@ theorem tangentBasesCompatible_of_pullbackIdealsAgree (Good : CoverGoodness k E)
   let Hm : Matrix (Fin ρ) (Fin ρ) (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA')) := Matrix.of fun a b => ⟨H a b, hHmem a b⟩
   have hHGm : Hm * Gm = 1 := by
     ext a c0
-    rw [Matrix.mul_apply, AddSubmonoidClass.coe_finset_sum]
+    rw [Matrix.mul_apply, AddSubmonoidClass.coe_finsetSum]
     show ∑ b, H a b * G b c0 = ((1 : Matrix (Fin ρ) (Fin ρ) (awayE (fibreProductNormalization K (CS.admissibleCover c) (CS.admissibleCover c') σ) (gA * gA'))) a c0 : E)
     rw [hHG, Matrix.one_apply]
     split_ifs <;> rfl

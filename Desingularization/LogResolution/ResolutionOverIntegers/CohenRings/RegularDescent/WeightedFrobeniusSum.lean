@@ -39,12 +39,8 @@ theorem eq_of_add_one_eq_natCast_succ {m : ℕ} (d : WithBot ℕ∞) (h : d + 1 
   | coe d =>
     induction d using ENat.recTopCoe with
     | top =>
-      simp at h
-      first
-        | exact absurd h (ENat.top_ne_natCast m)
-        | exact absurd h (by exact_mod_cast ENat.top_ne_natCast m)
-        | exact absurd h (WithBot.coe_ne_coe.mpr (ENat.top_ne_natCast m))
-        | (norm_cast at h)
+      have ht : (⊤ : ℕ∞) = (m + 1 : ℕ) := WithBot.coe_injective (by simpa using h)
+      exact (ENat.top_ne_natCast (m + 1) ht).elim
     | coe n =>
       have h' : n + 1 = m + 1 := by exact_mod_cast h
       have : n = m := by omega

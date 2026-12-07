@@ -50,6 +50,7 @@ lemma blowupFieldOfCoords_sub (h : D.rank = c.numContacts + c.complementRank) (�
     blowupFieldOfCoords c D h (η - ζ) = blowupFieldOfCoords c D h η - blowupFieldOfCoords c D h ζ := by
   simp only [blowupFieldOfCoords, Pi.sub_apply, Subalgebra.coe_sub, sub_smul, Finset.sum_sub_distrib]
 
+set_option synthInstance.maxHeartbeats 100000 in
 lemma blowupFieldOfCoords_smul (h : D.rank = c.numContacts + c.complementRank) (f : c.chartRing) (η : Fin D.rank → c.chartRing) :
     blowupFieldOfCoords c D h (f • η) = (f : c.AdjoinRadicalAway) • blowupFieldOfCoords c D h η := by
   simp only [blowupFieldOfCoords, Pi.smul_apply, smul_eq_mul, Subalgebra.coe_mul, mul_smul, Finset.smul_sum]

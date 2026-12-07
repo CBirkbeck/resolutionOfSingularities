@@ -13,9 +13,9 @@ variable {D : Derivation k K K} {X W : Model k K} {β : IdealSheaf k K}
 
 def thirdBlowupCentre (G : GluingDivisorData D X W β) : IdealSheaf k K := addIdeal (pullback G.blowupData.pairData.chiNonnegPart₀ (powIdeal G.Iτ G.deltaDiffMult)) (powIdeal G.deltaDiffIdeal G.tauMult)
 
-def thirdBlowup (G : GluingDivisorData D X W β) : Model k K := normalizedBlowup G.blowupData.mergeBlowup (thirdBlowupCentre G)
+noncomputable def thirdBlowup (G : GluingDivisorData D X W β) : Model k K := normalizedBlowup G.blowupData.mergeBlowup (thirdBlowupCentre G)
 
-def thirdBlowupModel (G : GluingDivisorData D X W β) : Model k K := normalizedBlowup G.blowupData.mergeModel (extendByClosure G.blowupData.mergeBlowup (thirdBlowupCentre G))
+noncomputable def thirdBlowupModel (G : GluingDivisorData D X W β) : Model k K := normalizedBlowup G.blowupData.mergeModel (extendByClosure G.blowupData.mergeBlowup (thirdBlowupCentre G))
 
 end defs
 

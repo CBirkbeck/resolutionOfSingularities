@@ -58,7 +58,7 @@ noncomputable def chartComapBase (hb : Function.Bijective (algebraMap K K')) {π
   fch := chartIsoMapEquiv c.fch (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.ComapBaseChart.equivComapBase hb c.A).toRingEquiv _ (map_span_monomial_eq_span_descended hb c)
   hx i := by
     show c.fch.ι ((Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.ComapBaseChart.equivComapBase hb c.A).toRingEquiv.symm (coordinateComapBase hb c i)) = _
-    simp only [coordinateComapBase, AlgEquiv.toRingEquiv_eq_coe, AlgEquiv.toRingEquiv_symm, AlgEquiv.coe_ringEquiv,
+    simp only [coordinateComapBase, AlgEquiv.toRingEquiv_symm, AlgEquiv.coe_toRingEquiv,
       AlgEquiv.symm_apply_apply]
     exact c.hx i
   pi := hpi

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelSubgroups.ResidueFieldPBasis
 universe u
 namespace Desingularization.SemistableReduction.AnalyticFrames
@@ -60,7 +61,5 @@ theorem existsOrthonormalPBasisOfLocalization_of_gaAction {p : ℕ} [Fact p.Prim
     simp only [← hz0, ← hc0] at he
     rw [sum_prod_mk_pow_mul_pow_eq_mk, ← map_pow, ← map_mul, mk_eq_mk_iff_norm_sub_lt_one, coe_sum_prod_pow_mul_pow] at he
     convert he using 2
-    push_cast
-    rfl
 
 end Desingularization.SemistableReduction.AnalyticFrames

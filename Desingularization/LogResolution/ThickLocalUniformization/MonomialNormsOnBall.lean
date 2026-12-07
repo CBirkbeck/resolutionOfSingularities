@@ -36,7 +36,7 @@ theorem norm_le_pow_of_mem_monomialIdeal (σ : S →+* F) (h : ∀ f, ‖σ f‖
   clear hγ
   rw [← e, ← Finset.prod_pow_eq_pow_sum]
   simp only [monomial, map_prod, map_pow, norm_prod, norm_pow]
-  exact Finset.prod_le_prod (fun i _ => by positivity) fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hz i) _
+  exact Finset.prod_le_prod₀ (fun i _ => by positivity) fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hz i) _
 
 theorem norm_monomial_le_of_hasUnitExpansion (hm : ∀ f, ¬ IsUnit f → f ∈ Ideal.span (Set.range z)) (σ : S →+* F) (h : ∀ f, ‖σ f‖ ≤ 1) (δ : ℝ)
     (h0 : 0 ≤ δ) (h1 : δ < 1) (hz : ∀ i, ‖σ (z i)‖ ≤ δ) (hi : Function.Injective fun γ => ‖σ (monomial z γ)‖)
@@ -112,7 +112,7 @@ theorem memSpanMonomialsBoundedOnBall (p : ℕ) [Fact p.Prime] : MemSpanMonomial
     · rw [hmon, mul_comm]
       refine mul_le_mul_of_nonneg_left (hθ₀.trans ?_) (norm_nonneg _)
       rw [← Finset.prod_pow_eq_pow_sum]
-      exact Finset.prod_le_prod (fun j _ => pow_nonneg h00 _) fun j _ => pow_le_pow_left₀ h00 (hρ j).1.le _
+      exact Finset.prod_le_prod₀ (fun j _ => pow_nonneg h00 _) fun j _ => pow_le_pow_left₀ h00 (hρ j).1.le _
     · rintro (i | j)
       · exact (congrArg norm (hx i)).le.trans (hδz (Sum.inl i))
       · exact (hy j).le.trans (hδρ j)

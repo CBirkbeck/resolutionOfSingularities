@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.DefiningFormsLowerBounds.DivisorGradings.LevelFieldTranscendenceDegree
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.ResidueDescent
 open Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.LogCoordinateTransport
@@ -45,7 +46,7 @@ theorem forall_mem_genericPoint_of_compatible {XT : Desingularization.LogResolut
     have h2 : MvPolynomial.map κ P = 0 := algebraicIndependent_torusCoordinates XT c (by rw [h1, map_zero])
     have h3 : ∀ m, ym.ρ (P.coeff m) = 0 := by
       intro m
-      have h4 : κ (P.coeff m) = 0 := by rw [← MvPolynomial.coeff_map, h2, MvPolynomial.coeff_zero]
+      have h4 : κ (P.coeff m) = 0 := by rw [← MvPolynomial.coeff_map, h2, MvPolynomial.coeff_zero_apply]
       have h5 : S.e.ρ (Subalgebra.inclusion hle (P.coeff m)) = 0 := by
         simpa [κ] using h4
       rw [S.e.ker] at h5

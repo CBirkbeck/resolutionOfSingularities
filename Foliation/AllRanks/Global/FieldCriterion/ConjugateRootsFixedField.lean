@@ -33,7 +33,8 @@ theorem mem_adjoin_of_forall_algEquiv_apply_eq {F E : Type*} [Field F] [Field E]
   have hnd : ((minpoly K y).aroots E).Nodup := nodup_roots hsep.map
   have hcard : ((minpoly K y).aroots E).card = (minpoly K y).natDegree := by
     rw [← hspl.natDegree_eq_card_roots, natDegree_map]
-  have hmem : y ∈ (minpoly K y).aroots E := mem_aroots.2 ⟨minpoly.ne_zero hyi, minpoly.aeval K y⟩
+  have hmem : y ∈ (minpoly K y).aroots E := mem_aroots'.2
+    ⟨(Polynomial.map_ne_zero_iff (algebraMap K E).injective).2 (minpoly.ne_zero hyi), minpoly.aeval K y⟩
   have hc : 0 < (((minpoly K y).aroots E).erase y).card := by
     rw [Multiset.card_erase_of_mem hmem, Nat.pred_eq_sub_one]; omega
   obtain ⟨y', hy'⟩ := Multiset.card_pos_iff_exists_mem.1 hc

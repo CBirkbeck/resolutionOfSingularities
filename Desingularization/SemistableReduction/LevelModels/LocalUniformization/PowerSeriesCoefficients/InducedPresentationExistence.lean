@@ -82,6 +82,7 @@ theorem exists_inducesPresentation (hRLev : ResidueMapPreservesLargeFieldOfDefin
   · rw [inducesPresentation_mk_iff]
     exact ⟨fun _ => rfl, ⟨hT, rfl⟩, isInducedAlong_of_exists_mvPowerSeries fun f => ⟨restrictRingHom ξ τ hk' f, map_val_restrictRingHom _ _ _ _, (hτ' f).symm⟩⟩
 
+set_option maxHeartbeats 800000 in
 theorem hasGroupLaw_of_inducesPresentation (ξ : Subalgebra vk.integer K) (ρ : ξ →ₐ[vk.integer] K') (p : LocalPresentation vk K) (p' : LocalPresentation vk K') :
     Function.Surjective ρ → InducesPresentation ξ ρ p p' → p.HasGroupLaw → p'.HasGroupLaw := by
   intro hs hind hg
@@ -97,10 +98,15 @@ theorem hasGroupLaw_of_inducesPresentation (ξ : Subalgebra vk.integer K) (ρ : 
   let L : Fin N' → MvPowerSeries (Fin N' ⊕ Fin N') ξ := fun i => X (Sum.inl i) + X (Sum.inr i) +
     (if ε i then C ⟨T, hT⟩ * X (Sum.inl i) * X (Sum.inr i) else 0)
   have hL0 : ∀ i, constantCoeff (L i) = 0 := by
-    intro i; by_cases hi : ε i <;> simp [L, hi]
+    intro i
+    by_cases hi : ε i <;>
+      simp only [L, hi, Bool.false_eq_true, if_true, if_false, RingHom.map_add, map_mul, map_zero,
+        constantCoeff_C, constantCoeff_X, mul_zero, add_zero]
   have hLv : (fun i => map ξ.val.toRingHom (L i)) = fun i => (X (Sum.inl i) + X (Sum.inr i) +
       (if ε i then C T * X (Sum.inl i) * X (Sum.inr i) else 0) : MvPowerSeries (Fin N' ⊕ Fin N') K) := by
-    funext i; by_cases hi : ε i <;> simp [L, hi]
+    funext i
+    by_cases hi : ε i <;>
+      simp only [L, hi, Bool.false_eq_true, if_true, if_false, RingHom.map_add, map_mul, map_zero, map_X, map_C] <;> rfl
   obtain ⟨G, hG1, hG2⟩ := hI.exists_mvPowerSeries_map_eq f
   obtain ⟨H, hH1, hH2⟩ := (hI.composeExpansions hI).exists_mvPowerSeries_map_eq f
   have hHG : H = subst L G := map_val_injective ξ _ (by
@@ -108,6 +114,7 @@ theorem hasGroupLaw_of_inducesPresentation (ξ : Subalgebra vk.integer K) (ρ : 
   rw [← hH2, hHG, map_subst _ L hL0, hG2]
   congr 1
   funext i
-  by_cases hi : ε i <;> simp [L, hi, hε i]
+  by_cases hi : ε i <;>
+    simp only [L, hi, hε i, Bool.false_eq_true, if_true, if_false, RingHom.map_add, map_mul, map_zero, map_X, map_C] <;> rfl
 
 end Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.InducedPresentationProperties

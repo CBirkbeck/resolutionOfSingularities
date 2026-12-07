@@ -97,7 +97,7 @@ theorem existsSeparableDenseModel (p : ℕ) [hp : Fact p.Prime] : Desingularizat
     intro a ha
     obtain ⟨c, hc⟩ := (hτApb ⟨a, ha⟩).exists
     have hc' := congrArg (fun z : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.ringAdjoin D.kst h => (z : L)) hc
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod,
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd,
       SubmonoidClass.coe_pow, hτA] at hc'
     choose Q hQ using fun I => exists_aeval_eq_of_mem_ringAdjoin D.kst h (c I).2
     refine ⟨Q, ?_⟩

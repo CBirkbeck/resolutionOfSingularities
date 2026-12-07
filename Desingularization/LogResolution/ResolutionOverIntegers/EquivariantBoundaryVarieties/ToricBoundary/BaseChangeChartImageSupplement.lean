@@ -48,7 +48,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtens
     _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.evalMonomials k Q₁ e₁ y m ∈ B := by
   induction m using MvPolynomial.induction_on with
   | C a => simpa [_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.evalMonomials] using _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.lift_laurentMonomialHom_mem B e₁ he a
-  | add f g hf hg => rw [map_add]; exact B.add_mem hf hg
+  | add f g hf hg =>
+    rw [RingHom.map_add (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.evalMonomials k Q₁ e₁ y)]
+    exact B.add_mem hf hg
   | mul_X f i hf => rw [map_mul, _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.evalMonomials_X]; exact B.mul_mem hf (hy i)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.range_baseChangeChartEval : Set.range (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.baseChangeChartEval T hQ t) = (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.adjoinMonomials A Q' (_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization.appendUnits e t) : Set K') := by

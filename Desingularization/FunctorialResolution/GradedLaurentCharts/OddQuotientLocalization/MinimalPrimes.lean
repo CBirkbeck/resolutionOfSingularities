@@ -37,7 +37,7 @@ theorem _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.OddQuo
         refine le_trans Ideal.le_comap_map (Ideal.comap_mono ?_)
         rw [hI]; exact hq.2
       have h2 : q.comap (algebraMap A (Localization.AtPrime P)) ≤ P := by
-        exact (Ideal.comap_mono hqm).trans (Localization.AtPrime.comap_maximalIdeal (I := P)).le
+        exact (Ideal.comap_mono hqm).trans (Localization.AtPrime.under_maximalIdeal (I := P)).le
       have h3 := hP.2 ⟨Ideal.comap_isPrime _ _, h1⟩ h2
       rw [← Localization.AtPrime.map_eq_maximalIdeal]
       exact le_trans (Ideal.map_mono h3) Ideal.map_comap_le

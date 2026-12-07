@@ -111,7 +111,7 @@ theorem coeff_apply_subst_eq_subst_coeff_of_isTaylorExpansionInCoords {p : ℕ} 
         MvPowerSeries.map_C, MvPowerSeries.map_X]
       congr 2
       exact (MvPowerSeries.substAlgHom_apply hs (β' m)).symm
-    · have hM : (Matrix.of fun m l => constantCoeff (mapSubstAlgHom hs T' (pderiv P l (β' m)))) =
+    · have hM : (Matrix.of fun m l => constantCoeff (mapSubstAlgHom hs T' (MvPowerSeries.pderiv (R := P) l (β' m)))) =
           (MvPowerSeries.substAlgHom hs).toRingHom.mapMatrix (jacobianMatrix β') := by
         ext m l
         rw [Matrix.of_apply, mapSubstAlgHom_apply, MvPowerSeries.constantCoeff_map, hT'.1]

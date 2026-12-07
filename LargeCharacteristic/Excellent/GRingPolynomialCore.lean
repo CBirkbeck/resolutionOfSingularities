@@ -329,7 +329,7 @@ theorem gRingPolynomialG_residue_surjective :
       rcases (gRingPolynomialQ_isPrime R q A).mem_or_mem h with h | h
       · exact hsQ h
       · exact ht h
-    rw [map_sub, map_sub, sub_eq_zero, map_mul, map_mul, gRingPolynomial_algebraMap_R_E,
+    rw [RingHom.map_sub, RingHom.map_sub, sub_eq_zero, map_mul, map_mul, gRingPolynomial_algebraMap_R_E,
       ← gRingPolynomial_algebraMap_B_E] at h1
     rw [gRingPolynomial_algebraMap_R_E] at hs0
     have : residue (gRingPolynomialA2 R q A) (algebraMap (gRingPolynomialE R q) _ e) =

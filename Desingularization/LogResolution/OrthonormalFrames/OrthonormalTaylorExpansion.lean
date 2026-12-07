@@ -92,7 +92,7 @@ lemma norm_det_le_one {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {n : Ty
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun s _ => ?_
   have hp : ‖∏ i, A (s i) i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => h _ _
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => h _ _
   rcases Int.units_eq_one_or (Equiv.Perm.sign s) with e | e <;> simpa [e] using hp
 
 lemma norm_det_mul_norm_le_of_norm_sum_mul_le {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {m : ℕ}
@@ -136,7 +136,7 @@ lemma norm_coeff_hasseDeriv_le_one (I J : σ →₀ ℕ) {f : MvPowerSeries σ E
     ‖coeff J (hasseDeriv I f)‖ ≤ 1 := by
   rw [coeff_hasseDeriv, norm_mul, norm_prod]
   refine mul_le_one₀ ?_ (norm_nonneg _) (h _)
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one E _
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one E _
 
 def boundedSubring (E : Type u) [NormedField E] [IsUltrametricDist E] (σ : Type) :
     Subring (MvPowerSeries σ E) where

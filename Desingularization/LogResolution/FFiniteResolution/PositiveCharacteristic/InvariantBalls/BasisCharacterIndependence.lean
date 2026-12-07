@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.InvariantBalls.WeightLattice
 open scoped BigOperators
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.TorusCharacters
@@ -37,7 +38,7 @@ lemma algebraicIndependent_basisCharacter (L : IntermediateField k K) (hL : ∀ 
       rw [Function.leftInverse_invFun hw d]; exact hterm d) hsum'
   refine MvPolynomial.ext _ _ (fun d => ?_)
   by_contra hd
-  rw [MvPolynomial.coeff_zero] at hd
+  rw [MvPolynomial.coeff_zero_apply] at hd
   have hmem : d ∈ p.support := MvPolynomial.mem_support_iff.2 hd
   have := hz (w d) (Finset.mem_image_of_mem w hmem)
   rw [Function.leftInverse_invFun hw d] at this

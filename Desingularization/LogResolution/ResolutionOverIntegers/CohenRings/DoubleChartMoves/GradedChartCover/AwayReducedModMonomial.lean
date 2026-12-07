@@ -21,16 +21,16 @@ variable {p : ℕ} [Fact p.Prime] {n nB l : ℕ} {S : Type w} [CommRing S] {SB :
 abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.AwayQuotient (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : Type w := Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) g)
 
 abbrev _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.AwayQuotientModMonomial (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : Type w :=
-  AwayQuotient G g ⧸ Ideal.span {algebraMap _ (AwayQuotient G g) (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k)))}
+  AwayQuotient G g ⧸ Ideal.span {(algebraMap _ (AwayQuotient G g) (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))}
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : S₁ →+* AwayQuotientModMonomial G g :=
-  (Ideal.Quotient.mk (Ideal.span {algebraMap _ (AwayQuotient G g)
-      (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k)))})).comp
+  (Ideal.Quotient.mk (Ideal.span {(algebraMap _ (AwayQuotient G g)
+      (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})).comp
     ((algebraMap _ (AwayQuotient G g)).comp (Ideal.Quotient.mk (Ideal.span {G.FFn})))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_apply (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) (z : S₁) :
-    toModMonomial G g z = Ideal.Quotient.mk (Ideal.span {algebraMap _ (AwayQuotient G g)
-      (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k)))})
+    toModMonomial G g z = Ideal.Quotient.mk (Ideal.span {(algebraMap _ (AwayQuotient G g)
+      (Ideal.Quotient.mk (Ideal.span {G.FFn}) (G.ι₁ (∏ k, C.coord k ^ C.α k))))})
       (algebraMap _ (AwayQuotient G g) (Ideal.Quotient.mk (Ideal.span {G.FFn}) z)) := rfl
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_chartMap_monomial (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : toModMonomial G g (G.ι₁ (∏ k, C.coord k ^ C.α k)) = 0 := by

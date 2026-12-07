@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PowerSeriesQuotientNormality.InitialForms
 import Mathlib.Data.NNReal.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
@@ -120,11 +121,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   let π := Ideal.Quotient.mk (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PowerSeriesQuotientNormality.openUnitIdeal V)
   have hf' : MvPolynomial.map π f' ≠ 0 := fun h => by
     have := congrArg (MvPolynomial.coeff α) h
-    rw [MvPolynomial.coeff_map, hα, map_one, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, hα, map_one, MvPolynomial.coeff_zero_apply] at this
     exact one_ne_zero this
   have hg' : MvPolynomial.map π g' ≠ 0 := fun h => by
     have := congrArg (MvPolynomial.coeff β) h
-    rw [MvPolynomial.coeff_map, hβ, map_one, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_map, hβ, map_one, MvPolynomial.coeff_zero_apply] at this
     exact one_ne_zero this
   have hprod : MvPolynomial.map π (f' * g') ≠ 0 := by rw [map_mul]; exact mul_ne_zero hf' hg'
   obtain ⟨γ, hγ⟩ : ∃ γ, (f' * g').coeff γ ∉ _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.PowerSeriesQuotientNormality.openUnitIdeal V := by
@@ -132,7 +133,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     push Not at h
     apply hprod
     ext γ
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, Ideal.Quotient.eq_zero_iff_mem]
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem]
     exact h γ
   have h1 : V.value ((f' * g').coeff γ) = 1 := le_antisymm (V.value_le_one _) (not_lt.1 hγ)
   have e : f * g = MvPolynomial.C (a * b) * (f' * g') := by rw [hfa, hgb, map_mul]; ring

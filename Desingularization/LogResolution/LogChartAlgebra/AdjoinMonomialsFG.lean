@@ -11,7 +11,7 @@ theorem adjoinMonomials_fg (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSub
     (adjoinMonomials A e Q').FG := by
   classical
   obtain ⟨TA, hTA⟩ := hA
-  obtain ⟨G, hG⟩ := hQ'
+  obtain ⟨G, hG, -⟩ := hQ'.exists_minimal_closure_eq
   refine ⟨TA ∪ G.image (laurentMonomial e), le_antisymm ?_ ?_⟩
   · refine Algebra.adjoin_le ?_
     intro x hx

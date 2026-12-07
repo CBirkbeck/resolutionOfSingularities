@@ -11,7 +11,7 @@ namespace Together.Embedded
 
 open Desingularization
 
-def embeddedSingularLocus {M : Scheme.{u}} (X : TopologicalSpace.Closeds M) : Set M :=
+noncomputable def embeddedSingularLocus {M : Scheme.{u}} (X : TopologicalSpace.Closeds M) : Set M :=
   (Scheme.IdealSheafData.vanishingIdeal X).subschemeι.base ''
     Desingularization.singularLocus (Scheme.IdealSheafData.vanishingIdeal X).subscheme
 

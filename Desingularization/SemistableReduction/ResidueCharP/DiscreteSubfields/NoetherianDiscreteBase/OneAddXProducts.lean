@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open scoped BigOperators
 open MvPowerSeries
@@ -61,7 +62,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZpow_eq_zero (F : Finset (ι → ℤ)) (c
     map_zero] at h5
   intro p0 hp0
   have h6 := congrArg (MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm (q p0))) h5
-  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero] at h6
+  rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at h6
   rw [Finset.sum_eq_single p0] at h6
   · have hm : (∏ i, (MvPolynomial.X i : MvPolynomial ι k) ^ q p0 i) =
         MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm (q p0)) 1 := by

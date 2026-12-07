@@ -53,6 +53,7 @@ variable {k : Type u} [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRin
 variable {mm : ℕ} {tt : Fin mm → k}
 variable {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+set_option maxRecDepth 2048 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.NormalizedBlowupIdealSum.levelIdeal_eq_idealPow_of_subset {π lam : IdealSheaf k K} {R : Subalgebra k K} (hge : idealPow π 6 R ⊆ idealPow lam 16 R) :
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.levelIdeal π lam unitIdeal 6 16 R = idealPow lam 16 R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.levelIdeal

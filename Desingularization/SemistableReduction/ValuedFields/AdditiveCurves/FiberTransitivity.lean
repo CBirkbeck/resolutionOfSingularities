@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.FiberResidueFields
 open scoped NNReal TensorProduct
 
@@ -28,7 +29,7 @@ theorem fiber_surjective {y : E ⊗[C] N' → ℝ} (hy : y ∈ specPair C E N')
   let φb : (C₁ ⊗[C] N') ⧸ kernelIdeal x hx' →+* FractionRing ((E ⊗[C] N') ⧸ kernelIdeal y hy') :=
     Ideal.Quotient.lift _ φ (fun a ha => by rw [← norm_eq_zero, hφ]; exact ha)
   have hinj : Function.Injective φb := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero φb]
     intro d hd
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective d
     rw [Ideal.Quotient.lift_mk] at hd

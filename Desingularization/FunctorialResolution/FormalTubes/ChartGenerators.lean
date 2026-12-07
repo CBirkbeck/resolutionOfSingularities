@@ -148,7 +148,7 @@ theorem exists_prime_chart_local_iso (J : Ideal S) {j g : S} (hj : j ∈ J) (hg 
   let P := Q.map (algebraMap (blowupChart J j) A)
   haveI hP : P.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint _ A Q ‹_› disj
   have hPQ : P.comap (algebraMap (blowupChart J j) A) = Q :=
-    IsLocalization.comap_map_of_isPrime_disjoint _ A ‹_› disj
+    IsLocalization.under_map_of_isPrime_disjoint _ A ‹_› disj
   have hS : ∀ s : S, algebraMap (blowupChart J g) A (algebraMap S _ s) =
       algebraMap (blowupChart J j) A (algebraMap S _ s) := fun s => by
     apply Subtype.ext

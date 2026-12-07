@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartKernelAndSeparabilityModPrime.AlgebraicAdjoin
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartKernelAndSeparabilityModPrime.DifferentialsAndFlatness
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ChartKernelAndSeparabilityModPrime.GoingDown
@@ -82,9 +83,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     have hm := hτ a ha
     have hmT : MvPolynomial.map (algebraMap Λ T) a = 0 := by
       ext m
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
       have h1 : algebraMap Λ K (a.coeff m) = 0 := by
-        rw [← MvPolynomial.coeff_map, hm, MvPolynomial.coeff_zero]
+        rw [← MvPolynomial.coeff_map, hm, MvPolynomial.coeff_zero_apply]
       have h2 : algebraMap Λ B (a.coeff m) = 0 := by
         apply IsFractionRing.injective B K
         rw [map_zero, ← IsScalarTower.algebraMap_apply]; exact h1

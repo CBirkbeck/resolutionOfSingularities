@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.StableCharts.PushedEmbeddings
 open MvPolynomial
 universe u
@@ -9,7 +10,7 @@ variable {e m : ℕ}
 def coeffVanishingIdeal (K : Type*) [CommRing K] (N : Finset (Fin e →₀ ℕ)) (hN : ∀ a ∈ N, ∀ b ≤ a, b ∈ N) :
     Ideal (MvPolynomial (Fin e) K) where
   carrier := {p | ∀ a ∈ N, coeff a p = 0}
-  add_mem' := fun {p q} hp hq a ha => by simp [coeff_add, hp a ha, hq a ha]
+  add_mem' := fun {p q} hp hq a ha => by simp [MvPolynomial.coeff_add_apply, hp a ha, hq a ha]
   zero_mem' := fun a _ => by simp
   smul_mem' := fun c {p} hp a ha => by
     classical

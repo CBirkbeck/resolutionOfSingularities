@@ -65,7 +65,6 @@ theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitR
     have h2 := units_zpow_mem_mul (orbitRingGrading D M₀) νU (orbitUnit_mem_orbitRingGrading D M₀ O) k
     rw [hk, ← hprod]
     convert SetLike.mul_mem_graded h1 h2 using 2
-    simp [nsmul_eq_mul]
   have hl : l = ∑ x ∈ O.Xs, (a' x : ℤ) * O.wX x (Fin.last j) +
       (((k.toNat : ℕ) : ℤ) - ((-k).toNat : ℕ)) * O.wν (Fin.last j) := by
     by_contra hne

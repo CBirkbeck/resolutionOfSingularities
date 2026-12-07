@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.CodimOne.Local.AlgebraicClosureInPowerSeries
 import Foliation.CodimOne.Local.TranscendenceDegreeInjectivity
 import Foliation.CodimOne.Local.PowerSeriesCoefficientSubstitution
@@ -52,6 +53,7 @@ theorem isAlgebraic_range_of_polynomial_relation {k R T : Type*} [Field k] [Comm
     rw [this, ← Polynomial.eval_map]
     exact hx
 
+set_option maxHeartbeats 1500000 in
 theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPowerSeriesIsHenselization.{u}) : AlgebraicClosureInPowerSeriesIsHenselization.{u} := by
   intro k κ R _ _ _ _ _ _ _ V _ d f z t htr hz hspan hind hfin hzalg htalg
   classical
@@ -140,6 +142,17 @@ theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPower
 
   set S : Subalgebra k (MvPowerSeries V κ) := Algebra.adjoin k (Set.range t ∪ Set.range z) with hSdef
   let A' : Subalgebra S (MvPowerSeries V κ) := Subalgebra.algebraicClosure S (MvPowerSeries V κ)
+  letI : CommRing A' := A'.toCommRing
+  let aSA : Algebra S A' := A'.algebra
+  let aAP : Algebra A' (MvPowerSeries V κ) := A'.toAlgebra
+  let aSP : Algebra S (MvPowerSeries V κ) := S.toAlgebra
+  letI : Algebra S A' := aSA
+  letI : Algebra A' (MvPowerSeries V κ) := aAP
+  letI : @IsScalarTower S A' (MvPowerSeries V κ) aSA.toSMul aAP.toSMul aSP.toSMul :=
+    @IsScalarTower.of_algebraMap_eq S A' (MvPowerSeries V κ) S.toCommSemiring A'.toCommSemiring
+      inferInstance aSA aAP aSP (fun _ => rfl)
+  letI : Algebra.IsAlgebraic S A' := ⟨fun a => by
+    exact (isAlgebraic_algHom_iff A'.val Subtype.val_injective).1 a.2⟩
   let R' : Subalgebra k (MvPowerSeries V κ) := A'.restrictScalars k
   have hR'mem : ∀ g, g ∈ R' ↔ IsAlgebraic S g := fun g => Iff.rfl
   have hSR' : ∀ s ∈ S, s ∈ R' := fun s hs => isAlgebraic_algebraMap (⟨s, hs⟩ : S)
@@ -189,7 +202,9 @@ theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPower
   have hadjF : Algebra.adjoin k (Set.range (Sum.elim t z ∘ ULift.down.{u})) = S := by
     rw [ULift.down_surjective.range_comp, Set.Sum.elim_range]
   have hfR' : ∀ x, f x ∈ R' := by
-    intro x; rw [hR'mem, ← hadjF]; exact hfalg x
+    intro x
+    apply (hR'mem _).2
+    exact (congrArg (fun A : Subalgebra k (MvPowerSeries V κ) => IsAlgebraic A (f x)) hadjF).mp (hfalg x)
   have htind : AlgebraicIndependent k t := hFind.comp Sum.inl Sum.inl_injective
 
   have hσS : ∀ c, σ c ∈ R' := by
@@ -437,6 +452,17 @@ theorem algebraicPowerSeriesChart_of_trdeg_eq (hN : ExternalFacts.AlgebraicPower
     have hrT' : IsAlgebraic T' r :=
       isAlgebraic_of_larger_coefficient_subring (RingHom.codRestrict (S.val : S →+* MvPowerSeries V κ) T' (fun s => hST' s s.2))
         (fun a b h => Subtype.ext (by have h' := congrArg Subtype.val h; exact h')) (RingHom.ext fun s => rfl) hrS
+    letI : CommRing T' := T'.toCommRing
+    let aFT : Algebra f.range T' := T'.algebra
+    let aTP : Algebra T' (MvPowerSeries V κ) := T'.toAlgebra
+    let aFP : Algebra f.range (MvPowerSeries V κ) := f.range.toAlgebra
+    letI : Algebra f.range T' := aFT
+    letI : Algebra T' (MvPowerSeries V κ) := aTP
+    letI : @IsScalarTower f.range T' (MvPowerSeries V κ) aFT.toSMul aTP.toSMul aFP.toSMul :=
+      @IsScalarTower.of_algebraMap_eq f.range T' (MvPowerSeries V κ) f.range.toCommSemiring
+        T'.toCommSemiring inferInstance aFT aTP aFP (fun _ => rfl)
+    letI : Algebra.IsAlgebraic f.range T' := ⟨fun a =>
+      (isAlgebraic_algHom_iff T'.val Subtype.val_injective).1 a.2⟩
     have hrf : IsAlgebraic f.range r := hrT'.restrictScalars f.range
     obtain ⟨Q, hQ0, hQ⟩ := hrf
     refine ⟨Q.map ((AlgEquiv.ofInjective f hfinj).symm : f.range →+* R), ?_, ?_⟩

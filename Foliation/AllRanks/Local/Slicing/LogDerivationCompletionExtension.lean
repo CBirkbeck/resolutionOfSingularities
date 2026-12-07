@@ -201,13 +201,13 @@ variable (cP : PowerSeries (MvPowerSeries W κ))
 
 noncomputable def optionVarDerivationFun (f : MvPowerSeries (Option W) κ) : MvPowerSeries (Option W) κ :=
   (optionEquivLeft W κ).symm (powerSeriesCoeffDerivation Dh (optionEquivLeft W κ f) +
-    cP * PowerSeries.derivative (MvPowerSeries W κ) (optionEquivLeft W κ f))
+    cP * PowerSeries.derivative (R := MvPowerSeries W κ) (optionEquivLeft W κ f))
 
 theorem optionVarDerivationFun_add (f g : MvPowerSeries (Option W) κ) : optionVarDerivationFun Dh cP (f + g) = optionVarDerivationFun Dh cP f + optionVarDerivationFun Dh cP g := by
   unfold optionVarDerivationFun
   rw [← map_add (optionEquivLeft W κ).symm]
   congr 1
-  rw [map_add (optionEquivLeft W κ) f g, powerSeriesCoeffDerivation_add, map_add (PowerSeries.derivative (MvPowerSeries W κ))]
+  rw [map_add (optionEquivLeft W κ) f g, powerSeriesCoeffDerivation_add, map_add (PowerSeries.derivative (R := MvPowerSeries W κ))]
   ring
 
 theorem optionVarDerivationFun_mul (f g : MvPowerSeries (Option W) κ) :

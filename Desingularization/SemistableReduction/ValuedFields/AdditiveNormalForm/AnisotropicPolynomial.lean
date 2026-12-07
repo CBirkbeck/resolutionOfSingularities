@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.AdditiveNormalFormLinearCoeff
 open MvPolynomial Desingularization.SemistableReduction.RegularModels.AdditiveNormalForm.AdditivePolynomialNormalForm
 
@@ -28,7 +29,7 @@ theorem isAnisotropic_polynomial {p : ℕ} [hp : Fact p.Prime] : IsAnisotropicPo
   obtain ⟨n, hn, hdeg⟩ := exists_degree_eq_totalDegree (f l₁) hf1
   have hm : (p ^ d l₁ • n).degree = N := by rw [map_nsmul, hdeg, hN1, smul_eq_mul]
   have key := leadingCoeff_reduction d α f h0 N hN (p ^ d l₁ • n) hm.ge
-  rw [hf, coeff_zero] at key
+  rw [hf, MvPolynomial.coeff_zero_apply] at key
   have hx := congrFun (hA _ key.symm) l₁
   rw [linearCoeff_smul] at hx
   exact (mem_support_iff.1 hn) hx

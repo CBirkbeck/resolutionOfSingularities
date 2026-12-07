@@ -62,7 +62,7 @@ theorem saturationIsPolytopeMonoid {kk : Type u} [Field kk] (g : RankOneBase kk)
   intro B L r M hfg h1M hou hno
   classical
   have : IsAlgClosed g.Eb := g.ground.1
-  obtain ⟨S, rfl⟩ := hfg
+  obtain ⟨S, rfl, -⟩ := hfg.exists_minimal_closure_eq
   obtain ⟨U, hU⟩ := weyl_indexed_cone (fun s : S => consCastAddHom r s.1)
   have hsat : ∀ q : ℤ × (Fin r → ℤ),
       (∃ n : ℕ, 0 < n ∧ n • q ∈ AddSubmonoid.closure (S : Set (ℤ × (Fin r → ℤ)))) ↔

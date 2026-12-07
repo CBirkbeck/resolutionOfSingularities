@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.DimensionThreeDescent.ReductionSeminorm
 import Mathlib
 open Desingularization.SemistableReduction.RegularModels.HullDynamics.TensorValuation Desingularization.SemistableReduction.RegularModels.AdditiveCurves
@@ -30,7 +31,7 @@ theorem lift_not_linearIndependent {K : Type u} [Field K] (K1 : Subfield K) {i :
 
 theorem norm_prod_lift {K : Type u} [NormedField K] {ι : Type*} (s : Finset ι) (f : ι → K)
     (h : ∀ j ∈ s, ‖f j‖ ≤ 1) : ‖∏ j ∈ s, f j‖ ≤ 1 := by
-  rw [norm_prod]; exact Finset.prod_le_one (fun _ _ => norm_nonneg _) h
+  rw [norm_prod]; exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) h
 
 theorem lift_residue_prod {K : Type u} [NormedField K] [IsUltrametricDist K] {ι : Type*} (s : Finset ι)
     (f : ι → K) (h : ∀ j ∈ s, ‖f j‖ ≤ 1) : restriction (∏ j ∈ s, f j) = ∏ j ∈ s, restriction (f j) := by
@@ -89,7 +90,7 @@ theorem lift_reduce {K : Type u} [NormedField K] [IsUltrametricDist K] (K1 : Sub
       hsum, hQ, mul_zero, residue_zero]
   · intro h
     have h' := congrArg (MvPolynomial.coeff m0) h
-    simp only [Qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero,
+    simp only [Qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
       Finset.sum_ite_eq', hm0, if_true] at h'
     have h'' : restriction (c m0) = 0 := congrArg Subtype.val h'
     simp only [c, ← ht_def, inv_mul_cancel₀ ht0, residue_one] at h''

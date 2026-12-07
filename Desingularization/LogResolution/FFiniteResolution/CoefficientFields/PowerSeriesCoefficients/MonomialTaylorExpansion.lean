@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionRegularity
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.WeierstrassPreparationDivision
 import Desingularization.LogResolution.FFiniteResolution.CoefficientFields.PowerSeriesCoefficients.AdicCompletionLimits
@@ -532,7 +533,7 @@ theorem isPBasis_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (
   have hS1 : ∀ x : S.S, w (((x : S.S) : l) : Ω) ≤ 1 := fun x => hle x
   have hW1 : ∀ k, w (((S.W k : S.S) : l) : Ω) ≤ 1 := fun k => hS1 _
   have hmon1 : ∀ I : Fin S.s → Fin p, w (∏ k, (((S.W k : S.S) : l) : Ω) ^ (I k : ℕ)) ≤ 1 := fun I => by
-    rw [map_prod]; exact Finset.prod_le_one (fun _ _ => zero_le) (fun k _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hW1 k))
+    rw [map_prod]; exact Finset.prod_le_one₀ (fun _ _ => zero_le) (fun k _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hW1 k))
   have hK1 : ∀ x : κS, (x : Ω) ≠ 0 → w (x : Ω) = 1 := hTV
   have hzero : ∀ x : κS, w (x : Ω) < 1 → x = 0 := by
     intro x hx; by_contra h
@@ -670,7 +671,7 @@ theorem exists_eq_sum_pMonomial_residueCoord_mul_pow {κ : Subfield Ω} {l : Int
     refine Valuation.map_sum_lt w one_ne_zero (fun I _ => ?_)
     rw [map_mul, map_prod, map_pow]
     refine lt_of_le_of_lt (mul_le_of_le_one_left (by positivity)
-      (Finset.prod_le_one (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
+      (Finset.prod_le_one₀ (fun _ _ => by positivity) (fun k _ => by rw [map_pow]; exact pow_le_one₀ (by positivity) (hWl k)))) ?_
     exact pow_lt_one₀ (by positivity) (hbl I) hp.out.pos.ne'
   have hYlt : w Y < 1 := by
     rw [e]

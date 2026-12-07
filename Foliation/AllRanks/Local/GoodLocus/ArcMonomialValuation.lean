@@ -113,7 +113,7 @@ theorem noTriangularNormalVanishingOnCurve : NoTriangularNormalVanishingOnCurve.
     rw [hYdef, CodimOne.PowerSeries.derivation_sum_apply]
     exact Finset.sum_eq_zero fun j _ => by rw [Derivation.smul_apply, hδt, smul_zero]
   have hterm : ∀ (g h : MvPowerSeries (Option (Fin n)) K) (v : Option (Fin n)),
-      ((w v + L : ℕ) : ℕ∞) ≤ g.weightedOrder w → h.weightedOrder w + L ≤ (g * pderiv K v h).weightedOrder w := by
+      ((w v + L : ℕ) : ℕ∞) ≤ g.weightedOrder w → h.weightedOrder w + L ≤ (g * MvPowerSeries.pderiv (R := K) v h).weightedOrder w := by
     intro g h v hg
     refine le_trans ?_ (le_weightedOrder_mul w)
     induction hh : h.weightedOrder w using ENat.recTopCoe with

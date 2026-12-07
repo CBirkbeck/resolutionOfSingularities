@@ -37,12 +37,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hdeg : 0 < Q.degree := Polynomial.degree_pos_of_root hQ0 hroot
   have hcast := tendsto_natCast_atTop_atTop (R := ℚ)
   by_cases hlc : 0 ≤ Q.leadingCoeff
-  · have ht := (Polynomial.tendsto_atTop_of_leadingCoeff_nonneg Q hdeg hlc).comp hcast
+  · have ht := (Polynomial.tendsto_atTop_of_leadingCoeff_nonneg (P := Q) hdeg hlc).comp hcast
     filter_upwards [ht.eventually_ge_atTop C0] with N hN
     have h2 : C0 ≤ Q.eval (N : ℚ) := hN
     rwa [hev] at h2
   · push Not at hlc
-    have ht := (Polynomial.tendsto_atBot_of_leadingCoeff_nonpos Q hdeg hlc.le).comp hcast
+    have ht := (Polynomial.tendsto_atBot_of_leadingCoeff_nonpos (P := Q) hdeg hlc.le).comp hcast
     have h2 := ht.eventually_lt_atBot 0
     exfalso
     obtain ⟨N, hN1, hN2⟩ := (hpos.and h2).exists

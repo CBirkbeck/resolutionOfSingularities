@@ -16,7 +16,7 @@ variable {k O : Type*} [Field k] [CommRing O] [IsLocalRing O] [Algebra k O] {n :
 
 noncomputable def taylorExtendDerivation (ι : O →ₐ[k] MvPowerSeries (Fin n) k) (x : Fin n → O) (D : Derivation k O O) :
     Derivation k (MvPowerSeries (Fin n) k) (MvPowerSeries (Fin n) k) :=
-  ∑ i, ι (D (x i)) • MvPowerSeries.pderiv k i
+  ∑ i, ι (D (x i)) • MvPowerSeries.pderiv (R := k) i
 
 theorem taylorExtendDerivation_X (ι : O →ₐ[k] MvPowerSeries (Fin n) k) (x : Fin n → O) (D : Derivation k O O) (i : Fin n) :
     taylorExtendDerivation ι x D (X i) = ι (D (x i)) :=
@@ -166,7 +166,7 @@ theorem isStronglyGood_span_taylorExtendDerivation [CharZero k] [IsDomain O] [Is
   have hSG' := (extendedDerivations_free_involutive_isStronglyGood hreg0 hcot TT hinv hext hCH).2 hSG
   have hspanEq : extendedDerivations TT ext = (Submodule.span O' (Set.range δh)).map (restrictScalarsDerivation k) := by
     rw [← extendedDerivations_eq_span hext Z, Submodule.map_span, ← Set.range_comp]
-    congr 1
+    apply congrArg (Submodule.span O' ∘ Set.range)
     funext i
     simp only [Function.comp_apply, hZ, ext]
     rfl

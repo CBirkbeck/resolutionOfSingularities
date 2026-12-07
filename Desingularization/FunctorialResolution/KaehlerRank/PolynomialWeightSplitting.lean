@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.GoodSetups.Definitions
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
 import Desingularization.FunctorialResolution.NormalizedReesAlgebra.Definitions
@@ -18,8 +19,8 @@ theorem _root_.Desingularization.FunctorialResolution.KaehlerRank.constant_mem_n
   refine mem_nonZeroDivisors_iff_right.mpr fun p hp => ?_
   ext v
   have h := congrArg (coeff v) hp
-  rw [mul_comm, coeff_C_mul, coeff_zero] at h
-  rw [coeff_zero]
+  rw [mul_comm, coeff_C_mul, coeff_zero_apply] at h
+  rw [coeff_zero_apply]
   exact mem_nonZeroDivisors_iff_right.mp he _ (by rw [mul_comm]; exact h)
 
 theorem _root_.Desingularization.FunctorialResolution.KaehlerRank.isUnit_algebraMap_constant {e : A} (he : e ∈ A⁰) :
@@ -51,11 +52,11 @@ def _root_.Desingularization.FunctorialResolution.KaehlerRank.monomialMultiples 
 def _root_.Desingularization.FunctorialResolution.KaehlerRank.offWeightSubmodule (A : Type u) [CommRing A] (r : ℕ) (a : Fin r →₀ ℕ) : Submodule A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) where
   carrier := {y | ∃ e ∈ A⁰, ∃ q : MvPolynomial (Fin r) A, coeff a q = 0 ∧
     algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) (C e) * y = algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) q}
-  zero_mem' := ⟨1, one_mem _, 0, coeff_zero a, by rw [mul_zero, map_zero]⟩
+  zero_mem' := ⟨1, one_mem _, 0, coeff_zero_apply a, by rw [mul_zero, map_zero]⟩
   add_mem' := by
     rintro x y ⟨e₁, he₁, q₁, hq₁, h₁⟩ ⟨e₂, he₂, q₂, hq₂, h₂⟩
     refine ⟨e₁ * e₂, mul_mem he₁ he₂, C e₂ * q₁ + C e₁ * q₂, ?_, ?_⟩
-    · rw [coeff_add, coeff_C_mul, coeff_C_mul, hq₁, hq₂, mul_zero, mul_zero, add_zero]
+    · rw [coeff_add_apply, coeff_C_mul, coeff_C_mul, hq₁, hq₂, mul_zero, mul_zero, add_zero]
     calc algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) (C (e₁ * e₂)) * (x + y)
         = algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) (C e₂) *
             (algebraMap (MvPolynomial (Fin r) A) (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) (C e₁) * x) +

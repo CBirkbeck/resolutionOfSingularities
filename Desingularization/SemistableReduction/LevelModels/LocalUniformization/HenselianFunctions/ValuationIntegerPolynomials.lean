@@ -80,7 +80,7 @@ theorem exists_eq_C_mul_of_dvd_coeff {R : Type*} [CommRing R] (H : Polynomial R)
   refine ⟨∑ m ∈ H.support, Polynomial.monomial m (q m), ?_⟩
   ext m
   rw [Polynomial.coeff_C_mul, Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
   split_ifs with hm
   · exact hq m

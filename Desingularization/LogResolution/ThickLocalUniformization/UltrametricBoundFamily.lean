@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 open MvPolynomial
 open scoped NNReal
@@ -55,7 +56,7 @@ theorem IsUltrametricBoundFamily.coeffBound (h : IsUltrametricBoundFamily N) (τ
   zero r d := by simpa using h.zero r
   one := by simpa using coeffBound_C (τ := τ) h h.one
   add hx hy d := by
-    rw [coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact h.add (hx d) (hy d)
   neg hx d := by
     rw [coeff_neg]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -108,7 +109,7 @@ theorem linearIndependent_zpow_of_transcendental (μ : K) (hμ : Transcendental 
     by_contra hne
     exact hμ ⟨P, hne, hP⟩
   have hc := congrArg (fun q => Polynomial.coeff q (φ i)) hP0
-  simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Polynomial.coeff_zero] at hc
+  simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at hc
   rw [Finset.sum_eq_single i] at hc
   · simpa using hc
   · intro j hj hji

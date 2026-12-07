@@ -18,7 +18,7 @@ lemma norm_aeval_le_of_coeff_le (hw : ∀ i, ‖w i‖ ≤ 1) (P : MvPolynomial 
   rw [norm_mul]
   refine mul_le_of_le_one_right (norm_nonneg _) ?_ |>.trans (h L)
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun l _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun l _ => by
     rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hw l)
 
 lemma prod_pow_eq_wMonomial_mul_pow (a : ℕ) (N : Fin m →₀ ℕ) :

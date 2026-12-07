@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Invariant.ReductionRootsClose
 import LargeCharacteristic.LimitLemma.TauLemma
 
@@ -58,7 +59,7 @@ theorem reductionInit_coeff_sum_monomial {R : Type*} [Semiring R] (s : Finset �
     (i : ℕ) : (∑ n ∈ s, Polynomial.monomial n (f n)).coeff i = if i ∈ s then f i else 0 := by
   classical
   rw [Polynomial.finsetSum_coeff]
-  simp only [Polynomial.coeff_monomial]
+  simp only [Polynomial.coeff_monomial_apply]
   rw [Finset.sum_ite_eq']
 
 section WeightPart
@@ -118,7 +119,8 @@ theorem reductionInit_exists_weightPoly (om : σ → ℝ) (hom : ∀ s, 0 < om s
     ∑ β ∈ (reductionInit_finite_weight_eq om hom (a - i * t)).toFinset,
       MvPolynomial.monomial β (MvPowerSeries.coeff β (P.coeff i))
   refine ⟨∑ i ∈ P.support, Polynomial.monomial i (q i), ?_⟩
-  ext1 i
+  apply Polynomial.ext
+  intro i
   rw [Polynomial.coeff_map, reductionInit_coeff_weightPart, reductionInit_coeff_sum_monomial]
   split_ifs with hi
   · ext β
@@ -449,7 +451,7 @@ theorem reductionInit_maximal {m : ℕ} {ι : Type*} (S : LimitLemma.Setting.{u}
     intro j hj
     ext β
     rw [hQ0coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), map_zero, map_zero,
-      ite_self, MvPolynomial.coeff_zero]
+      ite_self, MvPolynomial.coeff_zero_apply]
   have hQ0deg : Q0.natDegree = μ := by
     refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero ?_ (by rw [hQ0top]; exact one_ne_zero)
     rw [Polynomial.natDegree_le_iff_coeff_eq_zero]

@@ -63,7 +63,7 @@ theorem eval_remainder_eq (g : S.R) (N : ℕ) : ∃ r ∈ parameterRing S i θ w
   obtain ⟨r, hr⟩ := h.residue_g g N
   refine ⟨r, r.2, ?_⟩
   have := congrArg ((parameterRing S i θ w₀ θ₀ U').val : parameterRing S i θ w₀ θ₀ U' →+* Ω) hr
-  rw [map_add, map_mul, map_pow, eval_map_trunc, ← h.thetaSeries_eq] at this
+  rw [RingHom.map_add, map_mul, map_pow, eval_map_trunc, ← h.thetaSeries_eq] at this
   exact this
 
 theorem theta_sub_mem : ∃ r ∈ parameterRing S i θ w₀ θ₀ U', θ - θ₀ = U' * r := by

@@ -75,7 +75,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
   obtain ⟨r, hr, hrd⟩ := hdiv
   have hdvd : (⟨d, hd⟩ : R) ∣ ∏ j, y j ^ α (e j) := by
     refine ⟨⟨r, hr⟩, Subtype.ext ?_⟩
-    simp only [y, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, MulMemClass.coe_mul]
+    simp only [y, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, MulMemClass.coe_mul]
     rw [← _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltChartPresentation.prod_eq_prod_orderEmbOfFin xs (fun l => x l ^ α l) (fun l hl => by rw [hα0 l hl, pow_zero]), hrd, mul_comm]
   obtain ⟨μ, w, hw, hdw, -⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.dvdMonomialIsUnitMulMonomial R xs.card y (fun j => α (e j)) ⟨d, hd⟩ hy hdvd
   let a : Fin n → ℕ := fun l => if hl : l ∈ xs then μ ((xs.orderIsoOfFin rfl).symm ⟨l, hl⟩) else 0
@@ -88,7 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydis
     ext; rfl
   refine ⟨a, (w : K), w.2, (hB.isU_iff w).2 hw, ha0, ?_⟩
   have hc := congrArg (fun z : R => (z : K)) hdw
-  simp only [y, MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow] at hc
+  simp only [y, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow] at hc
   rw [hc, _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltChartPresentation.prod_eq_prod_orderEmbOfFin xs (fun l => x l ^ a l) (fun l hl => by rw [ha0 l hl, pow_zero]), mul_comm]
   congr 1
   refine Finset.prod_congr rfl fun j _ => ?_

@@ -8,7 +8,7 @@ namespace Desingularization.FunctorialResolution.FormalTubes.FittingJacobian
 variable {k : Type u} [Field k] {B : Type u} [CommRing B] [Algebra k B] {F : GenericallySmoothFamily k B}
   {A : Type u} [CommRing A] [Algebra k A] (E : EtaleCoordinateChart F A)
 
-def derivativeRows (N : ℕ) : Set (Fin E.numCoords → TruncatedRing F N) := derivativeVector E N '' (E.vanishingIdeal N : Set A)
+noncomputable def derivativeRows (N : ℕ) : Set (Fin E.numCoords → TruncatedRing F N) := derivativeVector E N '' (E.vanishingIdeal N : Set A)
 
 abbrev RelationQuotient (N : ℕ) := (Fin E.numCoords → TruncatedRing F N) ⧸ Submodule.span (TruncatedRing F N) (derivativeRows E N)
 

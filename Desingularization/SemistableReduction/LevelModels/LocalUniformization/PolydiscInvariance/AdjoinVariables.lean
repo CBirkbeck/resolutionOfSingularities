@@ -65,7 +65,7 @@ theorem mem_adjoinVariables_iff_exists_evalVariables (x : K') : x ∈ adjoinVari
     | add x y _ _ hx hy =>
       obtain ⟨p, rfl⟩ := hx
       obtain ⟨q, rfl⟩ := hy
-      exact ⟨p + q, map_add _ _ _⟩
+      exact ⟨p + q, RingHom.map_add _ _ _⟩
     | mul x y _ _ hx hy =>
       obtain ⟨p, rfl⟩ := hx
       obtain ⟨q, rfl⟩ := hy
@@ -74,7 +74,7 @@ theorem mem_adjoinVariables_iff_exists_evalVariables (x : K') : x ∈ adjoinVari
     induction p using MvPolynomial.induction_on with
     | C a => simpa [evalVariables] using map_mem_adjoinVariables A₀ i v a.2
     | add p q hp hq =>
-      rw [map_add]
+      rw [RingHom.map_add]
       exact Subalgebra.add_mem _ hp hq
     | mul_X p j hp =>
       rw [map_mul]

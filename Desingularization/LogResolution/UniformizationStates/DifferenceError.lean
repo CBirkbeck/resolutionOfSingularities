@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.UniformizationStates.SecondOrderPerturbation
 open MvPowerSeries Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure
 
@@ -113,7 +114,7 @@ lemma norm_coeff_differenceError_sub_truncBox_le {f : Desingularization.Nonarchi
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (mul_nonneg hA (pow_nonneg hρ0 _))
       (fun c _ => ?_)
     have hc : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ 1 0 (derivCoeff τ π c) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_exponent_zero_of_norm_coeff_le (hasIntegralCoeffs_derivCoeff τ π hπ0 (fun m => (hτ m).1) hd c)
-    have hp : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm f) N (MvPowerSeries.pderiv P c t) := by
+    have hp : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm f) N (MvPowerSeries.pderiv (R := P) c t) := by
       rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow.formalPartialDeriv (by simpa using hFt) c
     have := (hc.mul hp hρ0 hρ1.le zero_le_one hA) J
     rw [one_mul, zero_add, show N - J.degree = K by omega] at this

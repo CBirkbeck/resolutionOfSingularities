@@ -58,7 +58,7 @@ theorem specializationMemHenselization_of_henselianFunctionValues (hHenselValues
       simp only [evalPoint, MvPolynomial.eval₂Hom_C]
       exact hr
     · simp
-    · rw [map_add]; exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hx hy)
+    · rw [RingHom.map_add]; exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt hx hy)
     · rw [smul_eq_mul, map_mul, norm_mul]
       have h1 : ‖evalPoint π₂ s q‖ ≤ 1 := by
         have := hS1 _ (hπS q); exact_mod_cast this

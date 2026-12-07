@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.AdditiveCoordinateChange
 open MvPolynomial
 
@@ -73,7 +74,7 @@ lemma additivePolyEval_X_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ)
     additivePolyEval p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_single_additivePolyEval_X d α l i hi, h0, coeff_zero]
+  rw [← coeff_single_additivePolyEval_X d α l i hi, h0, MvPolynomial.coeff_zero_apply]
 
 theorem hasAnisotropicNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), activeDegreeSum d α ≤ n → (∃ l, VariableOccurs d α l) →
     HasAnisotropicNormalForm p (additivePolyEval p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Foliation.AllRanks.Local.Slicing.VectorFieldTransportFormula
 
 universe u
@@ -44,6 +45,7 @@ theorem mem_derivationEqualizer_of_isAlgebraic (θb Th : Derivation k (SliceComp
 
 set_option maxHeartbeats 4000000 in
 
+set_option synthInstance.maxHeartbeats 100000 in
 theorem fieldTransport_eq_formula {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) {newF : Q.LiftedChartVars → Q.ExtendedFractionField} {ttF : Fin Q.sliceChart.d → Q.ExtendedFractionField}
     {κ' : IntermediateField k E} {R'E : Subalgebra k E} {ι : R'E →ₐ[k] SliceCompletionWithVariable Q.sliceChart} {yv : Q.LiftedChartVars → R'E}
     {tE : Fin Q.sliceChart.d → R'E} (hNC : Q.IsLiftedChart newF ttF κ' R'E ι yv tE) (halgv : ∀ v, Q.IsAlgebraicOverChart (newF v))
@@ -75,7 +77,7 @@ theorem fieldTransport_eq_formula {n ρ : ℕ} (hQ : Q.IsAdmissible n ρ) {newF 
     intro f
     have hc : ((Algebra.linearMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField).compDer dU) (Q.βb f) = ιb (dU (Q.βb f)) := rfl
     rw [hTh, Derivation.add_apply, Derivation.smul_apply, hc, derivation_sum_apply, dU_transport_eq Q hQ hdU f, hdec,
-      Derivation.add_apply, Derivation.smul_apply, derivation_sum_apply, map_add, map_sum, map_add, map_sum]
+      Derivation.add_apply, Derivation.smul_apply, derivation_sum_apply, map_add Q.βb, map_sum Q.βb, RingHom.map_add ιb, RingHom.map_finsetSum ιb]
     have hY : ∀ j, ιb (Q.βb (b j)) * Ybu j (Q.βb f) = ιb (Q.βb ((b j • Ys j) f)) := by
       intro j
       rw [Derivation.smul_apply, smul_eq_mul, map_mul, map_mul,

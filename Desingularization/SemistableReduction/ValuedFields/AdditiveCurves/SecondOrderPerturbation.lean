@@ -10,11 +10,11 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (τ : Fin 
 noncomputable def coefficientVector (m : Fin j) : GlobalFrames.series j P := C π⁻¹ * (τ m - X m)
 
 noncomputable def difference : Derivation P (GlobalFrames.series j P) (GlobalFrames.series j P) :=
-  ∑ c, coefficientVector τ π c • MvPowerSeries.pderiv P c
+  ∑ c, coefficientVector τ π c • MvPowerSeries.pderiv (R := P) c
 
-lemma delta_apply (f : GlobalFrames.series j P) : difference τ π f = ∑ c, coefficientVector τ π c * MvPowerSeries.pderiv P c f := by
+lemma delta_apply (f : GlobalFrames.series j P) : difference τ π f = ∑ c, coefficientVector τ π c * MvPowerSeries.pderiv (R := P) c f := by
   have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := GlobalFrames.series j P) (M := GlobalFrames.series j P))
-    (fun c => coefficientVector τ π c • MvPowerSeries.pderiv P c) Finset.univ) f
+    (fun c => coefficientVector τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
   simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply, Derivation.smul_apply,
     smul_eq_mul] at h
   exact h

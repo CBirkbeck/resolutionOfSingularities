@@ -28,7 +28,7 @@ lemma mapDomain_castLE_apply (hj : j ≤ n) (d : Fin j →₀ ℕ) (x : Fin n) :
   split_ifs with h
   · have hx : x = Fin.castLE hj ⟨x, h⟩ := Fin.ext rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply (castLE_injective hj)]
+    rw [Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩
     exact h y.2
@@ -38,7 +38,7 @@ lemma mapDomain_val_apply (e : Desingularization.NonarchimedeanAnalysis.FrameInd
   split_ifs with h
   · have hx : x = (⟨x, h⟩ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j).1 := rfl
     conv_lhs => rw [hx]
-    rw [Finsupp.mapDomain_apply Subtype.val_injective]
+    rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective]
   · apply Finsupp.mapDomain_of_notMem_range
     rintro ⟨y, rfl⟩
     exact h y.2
@@ -59,7 +59,7 @@ lemma mapDomain_restrictBase (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : IsSuppo
 
 lemma restrictBase_mapDomain (hj : j ≤ n) (d : Fin j →₀ ℕ) : restrictBase hj (Finsupp.mapDomain (Fin.castLE hj) d) = d := by
   ext m
-  rw [restrictBase_apply, Finsupp.mapDomain_apply (castLE_injective hj)]
+  rw [restrictBase_apply, Finsupp.mapDomain_apply_of_injective (castLE_injective hj)]
 
 lemma isSupportedBelow_mapDomain_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) : IsSupportedBelow j (Finsupp.mapDomain (Fin.castLE hj) d) := by
   classical

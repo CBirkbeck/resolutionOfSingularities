@@ -47,7 +47,7 @@ theorem exists_point_affinoid {k : Type u} [Field k] [Desingularization.Semistab
     obtain ⟨c, hc, hfc⟩ := D.spanE f f.2
     refine ⟨fun j => ⟨c j, (hc j).1⟩, fun j => (hc j).2, Subtype.ext ?_⟩
     refine hfc.trans ?_
-    simp only [AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.QuadraticExtensionCompletion.comp_coe, hb'_def, htau]
+    simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, Desingularization.SemistableReduction.RegularModels.AffineSemistableModels.QuadraticExtensionCompletion.comp_coe, hb'_def, htau]
     rfl
   have hbA : ∀ j, D.b j ∈ A := fun j => by show _ ∈ (A : Set P); rw [hA]; exact (D.b_mem j).1
   have hb : ∀ j, ‖D.b j‖ ≤ 1 := fun j => (D.b_mem j).2

@@ -86,8 +86,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hπχ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WittVectorPointMoving.comap_eq_span_singleton χ Er.boundaryIdeal (∏ i, χ.C.coord i ^ χ.C.α i) hχs.1
   obtain ⟨l, hldef⟩ : ∃ l : Spec (CommRingCat.of (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledQuotient Jg (j Tl ^ N) (χ.C.equation p))) ⟶ X0.V,
       l = _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.movedPoint χ Jg (j Tl ^ N) ≫ inv e0 := ⟨_, rfl⟩
-  have hπl : X0.π.comap l = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {Ideal.Quotient.mk
-      (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (χ.C.equation p)}) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (∏ i, χ.C.coord i ^ χ.C.α i))}) := by
+  have hπl : X0.π.comap l = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {(Ideal.Quotient.mk
+      (Ideal.span {_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (χ.C.equation p)}) (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.rescaledSeriesHom Jg (j Tl ^ N) (∏ i, χ.C.coord i ^ χ.C.α i)))}) := by
     rw [h0π, ← Scheme.IdealSheafData.comap_comp, hldef, Category.assoc, IsIso.inv_hom_id, Category.comp_id, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.movedPoint,
       Scheme.IdealSheafData.comap_comp, hπχ, _root_.Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.AffineIdealSheaves.comap_specIdealSheaf_specMap, Ideal.map_span, Set.image_singleton,
       _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LiftAlongTower.movedHom_mk]

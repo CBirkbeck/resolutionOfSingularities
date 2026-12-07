@@ -78,7 +78,7 @@ theorem isEtaleInclusion_of_integral_compositum (B N Cg D : Subalgebra k E) (Lf 
     induction t using TensorProduct.induction_on with
     | zero => simpa using D.zero_mem
     | tmul b c => rw [hψ]; exact D.mul_mem (hND b.2) (hCgD c.2)
-    | add x y hx hy => rw [map_add]; exact D.add_mem hx hy
+    | add x y hx hy => rw [map_add ψ]; exact D.add_mem hx hy
   have hDsig : ∀ x, x ∈ D ↔ ∃ t, (tensorMulOfEmbedding N (N ⊗[B] Cg) Lf E N j).toRingHom t = x := by
     intro x
     constructor
@@ -92,7 +92,7 @@ theorem isEtaleInclusion_of_integral_compositum (B N Cg D : Subalgebra k E) (Lf 
         show tensorMulOfEmbedding N (N ⊗[B] Cg) Lf E N j (b ⊗ₜ t) ∈ D
         rw [hsig_tmul]
         exact D.mul_mem (hND b.2) (hψD t)
-      | add x y hx hy => rw [map_add]; exact D.add_mem hx hy
+      | add x y hx hy => rw [RingHom.map_add]; exact D.add_mem hx hy
   obtain ⟨f, hf, hf0, hk⟩ := exists_idempotent_ker_tensorMulOfEmbedding N (N ⊗[B] Cg) Lf E N j hj hjint hjr
   refine isEtaleInclusion_of_surjective_idempotent hND (N ⊗[N] (N ⊗[B] Cg)) (tensorMulOfEmbedding N (N ⊗[B] Cg) Lf E N j).toRingHom ?_ hDsig f hf hf0 hk
   intro b

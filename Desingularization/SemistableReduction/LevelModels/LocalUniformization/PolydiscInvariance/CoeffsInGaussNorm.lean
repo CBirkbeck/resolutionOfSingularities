@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.CubeChartGenerators
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -35,7 +36,7 @@ theorem exists_coeffsIn_eval₂_eq_of_mem_adjoin (S : Subalgebra vk.integer K) (
   | add x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy
-    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add]; exact S.add_mem (hP d) (hQ d), by simp⟩
+    exact ⟨P + Q, fun d => by rw [MvPolynomial.coeff_add_apply]; exact S.add_mem (hP d) (hQ d), by simp⟩
   | mul x y _ _ hx hy =>
     obtain ⟨P, hP, rfl⟩ := hx
     obtain ⟨Q, hQ, rfl⟩ := hy

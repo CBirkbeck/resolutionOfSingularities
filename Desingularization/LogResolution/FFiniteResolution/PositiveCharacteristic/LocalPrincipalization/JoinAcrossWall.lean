@@ -122,12 +122,14 @@ theorem joinOfCubeBoundaryExtension (G : ValuationSpaceTower) : G.JoinOfCubeBoun
   have Kt : ∀ w ∈ cube Kd B i, w ∈ G.See t (pullbackFromBase i I) := fun w hw =>
     ht (mem_cube_of_subset hw (fun v hv => ⟨hv.1.1, hx.le.trans hv.1.2⟩))
   have e : ∀ u, G.pr i u ∈ cube Kd B i → G.lg (G.mu i) u = (m.pullbackFromBase i).log (G.pr i u) → _ := fun u hu h =>
-    e' u ⟨cube_mono (fun v hv => hv.1.1) hu, by rw [h, QFunction.log_pullbackFromBase]; exact mb _⟩
+    e' u ⟨cube_mono (fun v (hv : v ∈ Kd) ↦ hv.1.1) hu, by rw [h, QFunction.log_pullbackFromBase]; exact mb _⟩
       (abs_le.2 ⟨by have := (cube.baseProjection_mem hu).1.2; simp only [baseProjection]; linarith,
         by have := (cube.baseProjection_mem hu).2; simp only [baseProjection]; linarith⟩)
   have c1 : cube (sublevelSet Kd ψ (c - d / 2)) B i ∪ cubeBoundary Kd B i ⊆ cube Kd B i :=
-    union_subset (cube_mono fun v hv => hv.1) cubeBoundary_subset_cube
-  have c2 : cube (superlevelSet Kd ψ (c + d / 2)) B i ⊆ cube Kd B i := cube_mono fun v hv => hv.1
+    union_subset (cube_mono fun v (hv : v ∈ sublevelSet Kd ψ (c - d / 2)) ↦ hv.1)
+      cubeBoundary_subset_cube
+  have c2 : cube (superlevelSet Kd ψ (c + d / 2)) B i ⊆ cube Kd B i :=
+    cube_mono fun v (hv : v ∈ superlevelSet Kd ψ (c + d / 2)) ↦ hv.1
   obtain ⟨r0, g0, g1, g2⟩ := hS i (cube Kd B i) _ _ (m.pullbackFromBase i) (pullbackFromBase i I) Ξ s t (sKd.cube B i).1
     (((sKd.sublevelSet ψ _).cube B i).1.union (sKd.cubeBoundary B i).1) ((sKd.superlevelSet ψ _).cube B i).1 c1 c2
     (fun w _ => by
@@ -142,7 +144,7 @@ theorem joinOfCubeBoundaryExtension (G : ValuationSpaceTower) : G.JoinOfCubeBoun
       (fun hu' => (e u (c1 hu) h).2.1 (by
         have := ml _ (cube.baseProjection_mem hu').2
         rw [h, QFunction.log_pullbackFromBase]; linarith))
-      fun hu' => (e u (c1 hu) h).2.2.2 (cubeBoundary_mono (fun v hv => hv.1.1) hu'))
+      fun hu' => (e u (c1 hu) h).2.2.2 (cubeBoundary_mono (fun v (hv : v ∈ Kd) ↦ hv.1.1) hu'))
     (fun u hu h => (e u (c2 hu) h).2.2.1 (by
         have := mh _ (cube.baseProjection_mem hu).2
         rw [h, QFunction.log_pullbackFromBase]; linarith))

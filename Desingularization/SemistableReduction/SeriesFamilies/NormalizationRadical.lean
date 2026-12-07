@@ -96,7 +96,11 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra k K) {x : K} (hx : IsInt
     { toFun := fun b => ⟨b.1, h1 b.1 b.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl,
       map_zero' := rfl, map_add' := fun _ _ => rfl }
   have hx' : IsIntegral (integralClosure A K) x := isIntegral_of_ringHom f (fun _ => rfl) hx
-  exact Algebra.subset_adjoin (isIntegral_trans (R := A) x hx')
+  have h : x ∈ (⊥ : Subalgebra (integralClosure A K) K) := by
+    rw [← integralClosure_idem (R := A) (A := K)]
+    exact hx'
+  obtain ⟨y, rfl⟩ := Algebra.mem_bot.mp h
+  exact Algebra.subset_adjoin y.2
 
 theorem normalization_le {X R : Subalgebra k K} (h : X ≤ R) (hR : ∀ x, IsIntegral R x → x ∈ R) : Desingularization.LogRegularModels.normalization X ≤ R :=
   Algebra.adjoin_le fun x hx => hR x (isIntegral_of_le h hx)

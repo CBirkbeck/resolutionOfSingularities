@@ -70,10 +70,9 @@ theorem mem_face_of_mem_span_face (q : Fin r → ℤ) (hq : q ∈ Q)
 
 theorem isAddTorsionFree_quotient_span_face :
     IsAddTorsionFree ((Fin r → ℤ) ⧸ Submodule.span ℤ (Fc : Set (Fin r → ℤ))) := by
-  refine ⟨fun n hn x y hxy => ?_⟩
+  refine ⟨fun n hn x y _ hxy => ?_⟩
   induction x using Submodule.Quotient.induction_on with | H a => ?_
   induction y using Submodule.Quotient.induction_on with | H b => ?_
-  simp only at hxy
   rw [← natCast_zsmul, ← natCast_zsmul, ← Submodule.Quotient.mk_smul, ← Submodule.Quotient.mk_smul,
     Submodule.Quotient.eq, ← smul_sub, natCast_zsmul] at hxy
   rw [Submodule.Quotient.eq]
@@ -93,7 +92,10 @@ theorem exists_splitting_span_face : ∃ (rb f : ℕ) (pb : (Fin r → ℤ) →+
     (∀ x, pb x = 0 ↔ x ∈ Submodule.span ℤ (Fc : Set (Fin r → ℤ))) ∧
     Function.Bijective (fun x => (pb x, γ x)) := by
   set G := Submodule.span ℤ (Fc : Set (Fin r → ℤ)) with hGdef
-  have := isAddTorsionFree_quotient_span_face hQ hFQ hface
+  letI : IsAddTorsionFree ((Fin r → ℤ) ⧸ G) := isAddTorsionFree_quotient_span_face hQ hFQ hface
+  letI : HasUniqueDiv ((Fin r → ℤ) ⧸ G) :=
+    ⟨fun _ hn x y hxy => eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all x y) hxy⟩
+  letI : Module.Free ℤ ((Fin r → ℤ) ⧸ G) := Module.free_of_finite_type_torsion_free'
   let bM := Module.finBasis ℤ ((Fin r → ℤ) ⧸ G)
   let bG := Module.finBasis ℤ G
   let pbL : (Fin r → ℤ) →ₗ[ℤ] (Fin (Module.finrank ℤ ((Fin r → ℤ) ⧸ G)) → ℤ) :=

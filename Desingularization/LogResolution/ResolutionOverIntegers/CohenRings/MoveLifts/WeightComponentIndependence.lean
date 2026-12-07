@@ -50,9 +50,9 @@ theorem iSupIndep_weightComponent (ι : Kb →ₐ[k] K) (β : Fin N → K) (hind
       exact hT l hl d
     · rw [Finset.sum_image (fun x _ y _ h => he h)]
       simp only [hee]
-      rw [← MvPolynomial.coeff_sum, hsumT, coeff_zero]
+      rw [← MvPolynomial.coeff_sum, hsumT, MvPolynomial.coeff_zero_apply]
   intro l hl
-  have hT0 : T l = 0 := MvPolynomial.ext _ _ fun d => by rw [hcoef d l hl, coeff_zero]
+  have hT0 : T l = 0 := MvPolynomial.ext _ _ fun d => by rw [hcoef d l hl, MvPolynomial.coeff_zero_apply]
   have h3 := hΦD l hl
   rw [hT0, map_zero] at h3
   exact (mul_eq_zero.1 h3.symm).resolve_right hD0

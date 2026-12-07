@@ -129,6 +129,7 @@ theorem isGalois_adjoinMinpolyRootSet_of_isSeparable [IsAlgClosed Ω] (E : Inter
   exact IsGalois.of_separable_splitting_field ht
 
 theorem self_mem_adjoinMinpolyRootSet (E : IntermediateField k Ω) (t : Ω) (ht : IsSeparable E t) : t ∈ adjoinMinpolyRootSet E t := by
+  have : Module.IsTorsionFree E Ω := DivisionSemiring.to_moduleIsTorsionFree
   apply subset_adjoin
   rw [mem_rootSet]
   exact ⟨minpoly.ne_zero ht.isIntegral, minpoly.aeval _ _⟩

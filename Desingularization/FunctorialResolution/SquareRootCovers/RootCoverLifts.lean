@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.GradedLaurentCharts.IteratedInversionData
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
 import Desingularization.FunctorialResolution.LaurentCharts.Definitions
@@ -162,7 +163,7 @@ theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.rootCover
         rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, zpow_natCast, Units.val_pow_eq_pow_val, (hU D).unit_spec]
       rw [h2, ← map_pow, _root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.rootVariable_sq_eq, map_mul, ← hf, mul_left_comm, ← map_mul, inv_mul_cancel₀ (_root_.Desingularization.FunctorialResolution.SquareRootCovers.algebraMap_radicand_ne_zero l hl D),
         map_one, mul_one]
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro x hx
   have h0 : algebraMap (_root_.Desingularization.FunctorialResolution.SquareRootCharts.SquareRootCover l) (Localization S) x = 0 := by
     rw [← hcomp, RingHom.comp_apply, hx, map_zero]
@@ -189,11 +190,11 @@ theorem _root_.Desingularization.FunctorialResolution.SquareRootCovers.exists_ro
       add_mem' := by
         rintro y₁ y₂ ⟨a₁, b₁, h₁, e₁⟩ ⟨a₂, b₂, h₂, e₂⟩
         refine ⟨a₁ * b₂ + a₂ * b₁, b₁ * b₂, by rw [map_mul]; exact mul_ne_zero h₁ h₂, ?_⟩
-        rw [map_add, map_mul, map_mul, map_mul, ← e₁, ← e₂]; ring
+        rw [RingHom.map_add, map_mul, map_mul, map_mul, ← e₁, ← e₂]; ring
       zero_mem' := ⟨0, 1, by rw [map_one]; exact one_ne_zero, by rw [mul_zero, map_zero]⟩
       neg_mem' := by
         rintro y ⟨a, b, h, e⟩
-        exact ⟨-a, b, h, by rw [map_neg, ← e, mul_neg]⟩ }
+        exact ⟨-a, b, h, by rw [RingHom.map_neg, ← e, mul_neg]⟩ }
   have hrange : ∀ x, ψ x ∈ Fr := fun x => ⟨x, 1, by rw [map_one]; exact one_ne_zero, by rw [map_one, one_mul]⟩
   have hc : ∀ c : K, (single 0 c : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) ∈ Fr := by
     intro c

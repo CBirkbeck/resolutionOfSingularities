@@ -29,9 +29,9 @@ attribute [local instance] MvPolynomial.algebraMvPolynomial
 theorem _root_.Desingularization.FunctorialResolution.SncCharts.ChartTransfer.isSimpleNormalCrossing_of_aeval_comap {R : Type u} [CommRing R] [IsNoetherianRing R] {σ : Type} [Fintype σ] (c : σ → R)
     (p : Ideal R) [p.IsPrime] (t : R)
     (h : _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime (p.comap (MvPolynomial.aeval c : MvPolynomial σ R →ₐ[R] R).toRingHom))
-      (Ideal.span {algebraMap (MvPolynomial σ R)
+      (Ideal.span {(algebraMap (MvPolynomial σ R)
         (Localization.AtPrime (p.comap (MvPolynomial.aeval c : MvPolynomial σ R →ₐ[R] R).toRingHom))
-        (MvPolynomial.C t)}) Fin.elim0) :
+        (MvPolynomial.C t))}) Fin.elim0) :
     _root_.Desingularization.FunctorialResolution.SncCharts.IsSimpleNormalCrossing (Localization.AtPrime p) (Ideal.span {algebraMap R (Localization.AtPrime p) t}) Fin.elim0 := by
   classical
   have : IsNoetherianRing (Localization.AtPrime p) :=

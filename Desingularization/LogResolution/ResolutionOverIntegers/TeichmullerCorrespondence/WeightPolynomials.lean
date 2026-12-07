@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.TeichmullerCorrespondence.AffineTorsor
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.JouanolouTrick
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension MvPolynomial
@@ -26,11 +27,11 @@ def weightPolynomials (G : TorusGrading Λ K jj) (d : Fin M → Fin jj → ℤ) 
   carrier := {p | ∀ n, p.coeff n ∈ G.pc (l - monomialWeight d n)}
   add_mem' := by
     intro p q hp hq n
-    rw [coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact Submodule.add_mem _ (hp n) (hq n)
   zero_mem' := by
     intro n
-    rw [coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     exact Submodule.zero_mem _
   smul_mem' := by
     intro c p hp n
@@ -84,11 +85,11 @@ theorem iSupIndep_weightPolynomials : iSupIndep (weightPolynomials G d) := by
   rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero]
   intro s v hv hv0 e he
   ext n
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero_apply]
   have hG : iSupIndep (fun e => G.pc (e - monomialWeight d n)) :=
     G.indep.comp (f := fun e => e - monomialWeight d n) sub_left_injective
   have hsum : ∑ i ∈ s, (v i).coeff n = 0 := by
-    rw [← coeff_sum, hv0, coeff_zero]
+    rw [← coeff_sum, hv0, MvPolynomial.coeff_zero_apply]
   exact (iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero _).1 hG s (fun i => (v i).coeff n)
     (fun i hi => hv i hi n) hsum e he
 end

@@ -88,7 +88,6 @@ lemma spanIn_subset_radicalIn {R : Subalgebra Λ K} {g : K} (hg : g ∈ R) {T : 
       refine (mem_radicalIn_singleton_iff hg hm).2 ?_
       have h2 := Ideal.mul_mem_left _ r hy'
       convert h2 using 1
-      exact Subtype.ext (Subalgebra.smul_def r y)
 
 lemma subset_of_isCoherentIdeal_of_chart_cover (V : PointSpace Λ K) (J : IdealSheaf Λ K) (hJ : IsCoherentIdeal V J)
     (hV : ∀ R ∈ V, ∃ Ch : Subalgebra Λ K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart Ch ∧ R ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec Ch ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec Ch ⊆ V) :

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.FamilyLocalUniformization.LevelModels.LocalUniformization.PolydiscInvariance.BoundaryCountRationalRank
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
@@ -61,7 +62,7 @@ theorem numResidue_eq_residueTrdeg [Desingularization.SemistableReduction.Termin
       rw [MvPolynomial.coeff_map] at hm
       intro h0'
       have h1 := congrArg (MvPolynomial.coeff m) h0'
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h1
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h1
       have h2 : algebraMap (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω)) κ (q'.coeff m) ≠ 0 := (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.algebraMap_ne_zero_iff ρ hρ _).2 (by
         rw [Desingularization.SemistableReduction.TerminalPresentations.CoordinateShiftsOnBalls.IsIsometricEmbedding.normValuation_algebraMap hP]; exact hm)
       exact h2 (congrArg Subtype.val h1)

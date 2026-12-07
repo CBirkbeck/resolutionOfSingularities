@@ -57,7 +57,7 @@ theorem approximation_induction (hO : T.orthogonalComplement) (hbig : LargeActio
     rw [hy]; push_cast
     exact (initialSet T).prod_mem fun i _ => (initialSet T).pow_mem (initialVector_mem_closedBall T F Δ d i) _
   · rw [hy, norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (norm_initialVector_le T F Δ d i)
   · intro c hc s hs
     let c' : (Fin d.i →₀ ℕ) → T.K' := fun b => if h : b ∈ G₁.support then ⟨c b, hc b h⟩ else 0

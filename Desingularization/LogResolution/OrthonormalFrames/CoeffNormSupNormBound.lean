@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.EvaluationOfLifts
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.FiberSystems.TranslationComposition
 
@@ -109,7 +110,7 @@ theorem norm_coeff_le_supNorm_aeval {τ : Fin m → Desingularization.Nonarchime
   have hGne : MvPolynomial.map (residueHom F) GO ≠ 0 := by
     intro h0
     have := congrArg (MvPolynomial.coeff I0) h0
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero, hGO1, map_one] at this
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply, hGO1, map_one] at this
     exact one_ne_zero this
   have hne : reduction (MvPolynomial.aeval τ G') ≠ 0 := by
     rw [reduction_aeval hτ hw GO hGO]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ThickLocalUniformization.GaussTupleDefs
 import Desingularization.LogResolution.ThickLocalUniformization.ThickComap
 import Desingularization.LogResolution.FFiniteResolution.PBasis.RegularLocalizationPSpan

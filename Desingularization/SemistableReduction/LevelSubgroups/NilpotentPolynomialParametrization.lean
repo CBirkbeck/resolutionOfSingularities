@@ -40,7 +40,7 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
   have hιB : ∀ y, ιB y = y.map (algebraMap κ B) := fun y => rfl
   have hcommB : ∀ x ∈ ιB '' S, ∀ y ∈ ιB '' S, x * y = y * x := by
     rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩; rw [← map_mul, ← map_mul, hSc x hx y hy]
-  have : IsMulCommutative (Algebra.adjoin B (ιB '' S)) := Algebra.isMulCommutative_adjoin B hcommB
+  have : IsMulCommutative (Algebra.adjoin B (ιB '' S)) := Algebra.isMulCommutative_adjoin B (by intro x hx y hy _; exact hcommB x hx y hy)
   set RB := Algebra.adjoin B (ιB '' S) with hRB
   have hιA : ∀ a ∈ Algebra.adjoin κ S, ιB a ∈ RB := by
     intro a ha
@@ -104,7 +104,7 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
         obtain ⟨a, ha, hak, hya⟩ := hy
         obtain ⟨c₀, hc₀A, hc₀⟩ := hex k a ha hak
         refine ⟨fun j => algebraMap κ B (c₀ j), Submodule.subset_span ⟨a - ∑ j, c₀ j • bA k j, hc₀A, hc₀, ?_⟩⟩
-        rw [AddSubgroupClass.coe_sub, AddSubmonoidClass.coe_finset_sum, hya, map_sub, map_sum]
+        rw [AddSubgroupClass.coe_sub, AddSubmonoidClass.coe_finsetSum, hya, map_sub, map_sum]
         congr 1
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [SetLike.val_smul, map_smul, algebraMap_smul]
@@ -140,7 +140,7 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
         | add y z _ _ hy hz => rw [AddMemClass.coe_add, map_add, hy, hz, add_zero]
         | smul r y _ hy => show baseChangeEntrywise Pr _ = 0; rw [SetLike.val_smul, baseChangeEntrywise_smul]; exact (congrArg _ hy).trans (smul_zero r)
       have h1 := hkill _ hc
-      rw [AddSubmonoidClass.coe_finset_sum, map_sum] at h1
+      rw [AddSubmonoidClass.coe_finsetSum, map_sum] at h1
       funext j
       have h2 := congrFun h1 j
       rw [Finset.sum_apply] at h2
@@ -168,7 +168,7 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
         ∑ n ∈ Finset.range p, ((((n.factorial : κ))⁻¹ • t (σ i) ^ n) : B) • ιB ((bA i.1 i.2) ^ n) := by
       intro i
       unfold truncatedExp
-      rw [AddSubmonoidClass.coe_finset_sum]
+      rw [AddSubmonoidClass.coe_finsetSum]
       refine Finset.sum_congr rfl fun n _ => ?_
       rw [← algebraMap_smul B, SetLike.val_smul, SubmonoidClass.coe_pow, MulMemClass.coe_mul,
         Subalgebra.coe_algebraMap, (Algebra.commute_algebraMap_left _ _).mul_pow, ← map_pow,
@@ -198,6 +198,6 @@ theorem exists_injective_polynomial_param_of_pow_eq_zero [NeZero M] (S : Set (Ma
     rw [hPm]
     have : (t' ∘ σ.symm) ∘ σ = t' := by funext i; simp
     rw [this, ht', add_sub_cancel]
-    simp only [x, AddMemClass.coe_add, OneMemClass.coe_one, AddSubmonoidClass.coe_finset_sum, SetLike.val_smul, hιB]
+    simp only [x, AddMemClass.coe_add, OneMemClass.coe_one, AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, hιB]
 
 end Desingularization.SemistableReduction.AnalyticFrames.TruncatedExponential

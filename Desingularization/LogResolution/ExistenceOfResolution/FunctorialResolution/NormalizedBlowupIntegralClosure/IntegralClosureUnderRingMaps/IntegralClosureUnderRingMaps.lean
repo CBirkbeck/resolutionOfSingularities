@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have : (monomial 1 x : A[X]) ∈ reesAlgebra I := by
     rw [mem_reesAlgebra_iff]
     intro i
-    rw [Polynomial.coeff_monomial]
+    rw [Polynomial.coeff_monomial_apply]
     split_ifs with h
     · subst h; simpa using hx
     · exact zero_mem _

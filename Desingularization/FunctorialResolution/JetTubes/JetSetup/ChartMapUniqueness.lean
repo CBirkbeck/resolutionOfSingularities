@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.JetTubes.JetSetup.NormalizedCharts
 import Desingularization.FunctorialResolution.JetTubes.JetSetup.SmoothCharts
 import Desingularization.LogResolution.PresentationChains.PresentationFamiliesSupplement
@@ -24,12 +25,12 @@ private theorem mvPolynomial_X_mem_nonZeroDivisors {R : Type*} {σ : Type*} [Com
   refine mem_nonZeroDivisors_iff.mpr ⟨fun a ha => ?_, fun a ha => ?_⟩
   · ext n
     have := congrArg (MvPolynomial.coeff (Finsupp.single i 1 + n)) ha
-    rw [MvPolynomial.coeff_X_mul, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_X_mul, MvPolynomial.coeff_zero_apply] at this
     simpa using this
   · rw [mul_comm] at ha
     ext n
     have := congrArg (MvPolynomial.coeff (Finsupp.single i 1 + n)) ha
-    rw [MvPolynomial.coeff_X_mul, MvPolynomial.coeff_zero] at this
+    rw [MvPolynomial.coeff_X_mul, MvPolynomial.coeff_zero_apply] at this
     simpa using this
 
 private theorem chart_map_unique (h : MvPolynomial (Fin S.L) k)

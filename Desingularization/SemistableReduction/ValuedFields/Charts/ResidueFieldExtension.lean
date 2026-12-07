@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.Charts.Basic
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.InitialIdeals.AbhyankarInequality
 open IntermediateField Polynomial
@@ -73,9 +74,9 @@ theorem exists_denominator_mul_mem {κ : Type*} [Field κ] [Algebra k κ] (S : S
     by_cases hs0 : s = 0
     · refine ⟨1, one_mem _, one_ne_zero, fun j => ?_⟩
       have : (c : κ) = 0 := by rw [hc, hs0, div_zero]
-      rw [coeff_monomial]; split_ifs <;> simp [this]
+      rw [Polynomial.coeff_monomial_apply]; split_ifs <;> simp [this]
     · refine ⟨s, hs, hs0, fun j => ?_⟩
-      rw [coeff_monomial]; split_ifs
+      rw [Polynomial.coeff_monomial_apply]; split_ifs
       · rw [hc, mul_div_cancel₀ _ hs0]; exact hr
       · simp
 
@@ -167,7 +168,7 @@ theorem residue_independent_iff {m : ℕ} (W : Fin m → (valuationOnAlgebra : S
     intro h0
     have := h _ h0
     have hd' : residueFieldMap ρ hρ (MvPolynomial.coeff d P) ≠ 0 := (F _).2 (by rwa [MvPolynomial.coeff_map] at hd)
-    exact hd' (by rw [← MvPolynomial.coeff_map, this, MvPolynomial.coeff_zero])
+    exact hd' (by rw [← MvPolynomial.coeff_map, this, MvPolynomial.coeff_zero_apply])
 
 theorem adjoin_residueField_iff (S : Set κ) (x : κ) : x ∈ Algebra.adjoin (residueField ρ hρ) S ↔ x ∈ Algebra.adjoin (valuationRing k w) S := by
   constructor

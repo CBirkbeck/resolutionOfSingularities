@@ -48,8 +48,8 @@ lemma coeff_pow (d I K : Fin j →₀ ℕ) :
     have hA : (∑ s, (Finsupp.single (Sum.inl s) (κ s) + Finsupp.single (Sum.inr s) (d s - κ s))) =
         Finsupp.sumElim (Finsupp.equivFunOnFinite.symm κ) (d - Finsupp.equivFunOnFinite.symm κ) := by
       ext (x | x)
-      · simp [Finsupp.finset_sum_apply, Finsupp.single_apply]
-      · simp only [Finsupp.finset_sum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
+      · simp [Finsupp.finsetSum_apply, Finsupp.single_apply]
+      · simp only [Finsupp.finsetSum_apply, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply,
           Sum.inl.injEq, reduceCtorEq, if_false, zero_add, Sum.inr.injEq, Finsupp.sumElim_inr,
           Finsupp.coe_tsub, Pi.sub_apply, Finsupp.equivFunOnFinite_symm_apply_apply]
         rw [Finset.sum_eq_single x]

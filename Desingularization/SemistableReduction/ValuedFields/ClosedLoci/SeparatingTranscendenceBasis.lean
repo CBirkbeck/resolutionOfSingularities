@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.SemistableModel.InfinitePerfectField
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.StandardPropertyDatum
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.SeparableLocalUniformization

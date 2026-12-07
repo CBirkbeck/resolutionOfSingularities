@@ -60,7 +60,7 @@ theorem nonempty_logCoordinates_of_one_mem {R : Subalgebra k K} {πR : Set K} {c
       e := Fin.elim0
       Q := ⊤
       y := y
-      fg := ⟨∅, eq_top_iff.2 fun a _ => by rw [hsub a]; exact zero_mem _⟩
+      fg := (AddSubmonoid.fg_iff _).2 ⟨∅, eq_top_iff.2 fun a _ => by rw [hsub a]; exact zero_mem _, Set.finite_empty⟩
       sat := fun _ _ _ _ => trivial
       gen := eq_top_iff.2 fun a _ => by rw [hsub a]; exact zero_mem _
       mem := fun a _ => by rw [hE]; exact one_mem _

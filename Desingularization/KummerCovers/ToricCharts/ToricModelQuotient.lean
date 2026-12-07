@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.KummerCovers.ToricCharts.ToricIdeal
 
 open AddMonoidAlgebra
@@ -25,8 +26,8 @@ theorem algebraMap_mem_nonZeroDivisors_toricModel (hϖ : ϖ ≠ 0) :
   intro p hp
   ext m
   have := congrArg (fun p => MvPolynomial.coeff m p) hp
-  simp only [MvPolynomial.algebraMap_apply, mul_comm p, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at this
-  rw [MvPolynomial.coeff_zero]
+  simp only [MvPolynomial.algebraMap_apply, mul_comm p, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at this
+  rw [MvPolynomial.coeff_zero_apply]
   exact Desingularization.SemistableModelConstruction.ToricModels.KummerCovers.ToricCharts.eq_zero_of_mul_algebraMap_eq_zero nr hq hϖ _ (by rw [mul_comm]; exact this)
 
 theorem isReduced_quotient_span_algebraMap_of_prime (hϖ : Prime ϖ) :

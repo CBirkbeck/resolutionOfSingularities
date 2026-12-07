@@ -18,7 +18,7 @@ def MvPowerSeriesIsUFD : Prop :=
 def DerivationsFreeOnPartials : Prop :=
   ∀ (K : Type u) [Field K] (σ : Type v) [Fintype σ] [DecidableEq σ]
     (D : Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K)),
-    ∃! c : σ → MvPowerSeries σ K, D = ∑ j, c j • pderiv K j
+    ∃! c : σ → MvPowerSeries σ K, D = ∑ j, c j • MvPowerSeries.pderiv (R := K) j
 
 def DerivationMapsPowSuccToPow : Prop :=
   ∀ (k : Type u) [CommRing k] (O : Type v) [CommRing O] [Algebra k O] (D : Derivation k O O) (I : Ideal O)
@@ -44,7 +44,7 @@ def LogFrameDualBasis : Prop :=
 def CoordSystemIffJacobianInvertible : Prop :=
   ∀ (K : Type u) [Field K] (σ : Type v) [Fintype σ] [DecidableEq σ] (z' : σ → MvPowerSeries σ K),
     IsFormalCoordinateSystem z' ↔ (∀ j, constantCoeff (z' j) = 0) ∧
-      IsUnit (Matrix.of fun i j => constantCoeff (pderiv K j (z' i))).det
+      IsUnit (Matrix.of fun i j => constantCoeff (MvPowerSeries.pderiv (R := K) j (z' i))).det
 
 def CoordSubstIsAutomorphism : Prop :=
   ∀ (K : Type u) [Field K] (σ : Type v) [Fintype σ] (z' : σ → MvPowerSeries σ K), IsFormalCoordinateSystem z' →
@@ -59,7 +59,7 @@ def AlgHomIsSubstOfImages : Prop :=
 def PartialDerivChainRule : Prop :=
   ∀ (K : Type u) [Field K] (σ : Type v) (τ : Type w) [Fintype σ] (a : σ → MvPowerSeries τ K),
     (∀ i, constantCoeff (a i) = 0) → ∀ (f : MvPowerSeries σ K) (j : τ),
-      pderiv K j (MvPowerSeries.subst a f) = ∑ i, MvPowerSeries.subst a (pderiv K i f) * pderiv K j (a i)
+      MvPowerSeries.pderiv (R := K) j (MvPowerSeries.subst a f) = ∑ i, MvPowerSeries.subst a (MvPowerSeries.pderiv (R := K) i f) * MvPowerSeries.pderiv (R := K) j (a i)
 
 def CoordSystemDualDerivations : Prop :=
   ∀ (K : Type u) [Field K] (σ : Type v) [Fintype σ] [DecidableEq σ] (z' : σ → MvPowerSeries σ K),
@@ -73,7 +73,7 @@ def MvPowerSeriesSumVariablesSplit : Prop :=
     ∃ e : MvPowerSeries (σ ⊕ τ) K ≃ₐ[K] MvPowerSeries τ (MvPowerSeries σ K),
       (∀ f, e f = splitVariables f) ∧ (∀ s, e (X (Sum.inl s)) = MvPowerSeries.C (X s)) ∧
       (∀ t, e (X (Sum.inr t)) = X t) ∧
-      ∀ t f, e (pderiv K (Sum.inr t) f) = pderiv (MvPowerSeries σ K) t (e f)
+      ∀ t f, e (MvPowerSeries.pderiv (R := K) (Sum.inr t) f) = MvPowerSeries.pderiv (R := MvPowerSeries σ K) t (e f)
 
 def FormOperationsPreserveAlternating : Prop :=
   ∀ (k : Type u) [CommRing k] (A : Type v) [CommRing A] [Algebra k A] (σ : Type w) [Fintype σ] [DecidableEq σ]
@@ -224,7 +224,7 @@ def KaehlerFormPullbackCoeffs : Prop :=
     letI : Algebra K' (FormalMeromorphic k σ) := ιK.toAlgebra
     ∀ φ : σ → (Ω[K'⁄k] →ₗ[K'] FormalMeromorphic k σ),
       (∀ (j : σ) (a : A), φ j (KaehlerDifferential.D k K' (algebraMap A K' a)) =
-        algebraMap _ (FormalMeromorphic k σ) (pderiv k j (ι a))) →
+        algebraMap _ (FormalMeromorphic k σ) (MvPowerSeries.pderiv (R := k) j (ι a))) →
       ∀ (j : σ) (ω : Ω[K'⁄k]), φ j ω = formalKaehlerPullback ιK hk ω (fun _ => j)
 
 def IntegrableFormPullbackIntegrable : Prop :=

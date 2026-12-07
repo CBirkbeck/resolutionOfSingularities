@@ -9,8 +9,8 @@ theorem exists_ringEquiv_localizationAway_quotient_of_ker {P E : Type*} [CommRin
     (hsurj : ∀ e, ∃ (G : P) (m : ℕ), Θ0 G = e * Θ0 s ^ m)
     (hker : ∀ G, Θ0 G = 0 → ∃ m : ℕ, s ^ m * G ∈ spanRange g ⊔ Ideal.span {w}) :
     ∃ eb : Localization.Away (Ideal.Quotient.mk (spanRange g) s) ⧸
-        Ideal.span {algebraMap (P ⧸ spanRange g) (Localization.Away (Ideal.Quotient.mk (spanRange g) s))
-          (Ideal.Quotient.mk (spanRange g) w)} ≃+* E,
+        Ideal.span { (algebraMap (P ⧸ spanRange g) (Localization.Away (Ideal.Quotient.mk (spanRange g) s))
+          (Ideal.Quotient.mk (spanRange g) w)) } ≃+* E,
       ∀ G, eb (Ideal.Quotient.mk _ (algebraMap (P ⧸ spanRange g) _ (Ideal.Quotient.mk (spanRange g) G))) = Θ0 G := by
   classical
   set sD : P ⧸ spanRange g := Ideal.Quotient.mk (spanRange g) s with hsD
@@ -42,8 +42,7 @@ theorem exists_ringEquiv_localizationAway_quotient_of_ker {P E : Type*} [CommRin
     have h2 := congrArg Θ2 hspec
     simp only [map_mul, hΘ2, map_pow, hΘ1, hΘ1s, hG] at h2
     exact (hs.pow m).mul_left_inj.mp h2
-  have hinj : Function.Injective Θ3 := by
-    rw [injective_iff_map_eq_zero]
+  have hker : ∀ c, Θ3 c = 0 → c = 0 := by
     intro c hc
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective c
     rw [hΘ3] at hc
@@ -75,6 +74,10 @@ theorem exists_ringEquiv_localizationAway_quotient_of_ker {P E : Type*} [CommRin
     rw [IsLocalization.mk'_eq_mul_mk'_one, hG']
     exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _
       (Ideal.mem_span_singleton_self _)))
+  have hinj : Function.Injective Θ3 := by
+    intro a b hab
+    apply sub_eq_zero.mp (hker (a - b) ?_)
+    rw [Θ3.map_sub, hab, sub_self]
   exact ⟨RingEquiv.ofBijective Θ3 ⟨hinj, hsurj3⟩,
     fun G => (hΘ3 _).trans ((hΘ2 _).trans (hΘ1 _))⟩
 

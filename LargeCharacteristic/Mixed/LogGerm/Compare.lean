@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Mixed.LogGerm.Cone
 import LargeCharacteristic.Mixed.LogGerm.Basic
 import LargeCharacteristic.Mixed.LogGerm.StratumInv
@@ -105,6 +106,7 @@ theorem logCompareChange_dIdeal [NeZero Ng] (hNg : Ng = N₀)
   refine ⟨Φ, hΦX, fun r hr hr1 => ?_⟩
   rw [ClassDD.dIdeal_eq_of_admissible hDD g hg hdim hred hsurj hF hadm hinv hr hr1]
   congr 2
+  apply congrArg Set.range
   funext i
   simp
 
@@ -1188,8 +1190,16 @@ private theorem logCompareSplit_core {K A T : Type*} [CommRing K] [IsDomain K] [
     funext v
     rcases v with j | j <;> rfl
   obtain ⟨-, h3⟩ := AlgebraicIndependent.sumElim_iff.1 h2
-  have h4 := h3.extendScalars_of_isIntegral
-    (integralClosure (Algebra.adjoin A (Set.range y)) K)
+  let B : Subalgebra A K := Algebra.adjoin A (Set.range y)
+  let T : Subalgebra B K := integralClosure B K
+  letI aBT : Algebra B T := T.algebra
+  letI aTK : Algebra T K := T.toAlgebra
+  let aBK : Algebra B K := B.toAlgebra
+  letI : @IsScalarTower B T K aBT.toSMul aTK.toSMul aBK.toSMul :=
+    @IsScalarTower.of_algebraMap_eq B T K B.toCommSemiring T.toCommSemiring inferInstance
+      aBT aTK aBK (fun _ => rfl)
+  letI : Algebra.IsIntegral B T := integralClosure.algebraIsIntegral
+  have h4 : AlgebraicIndependent T ε := h3.extendScalars_of_isIntegral T
   have hren : ∀ b, Φ (MvPolynomial.rename Sum.inl b) ∈ Algebra.adjoin A (Set.range y) := by
     intro b
     induction b using MvPolynomial.induction_on with
@@ -1215,7 +1225,7 @@ private theorem logCompareSplit_core {K A T : Type*} [CommRing K] [IsDomain K] [
     exact hP
   have hzero : MvPolynomial.map ψ P = 0 := h4 (by rw [hmap, map_zero])
   have hc := congrArg (MvPolynomial.coeff d) hzero
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at hc
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at hc
   exact congrArg Subtype.val hc
 
 private theorem logCompareSplit_monomial_class {m a s : ℕ} (x : Fin m → D) (Y : Fin a → D)
@@ -1343,7 +1353,7 @@ private theorem logCompareSplit_surjective {m a s : ℕ} (x : Fin m → D) (Y : 
     refine ⟨P₁ + P₂, ?_⟩
     have : (⟨b₁ + b₂, add_mem hb₁ hb₂⟩ : logVertexAlgebra x Y e N nY nE) =
         ⟨b₁, hb₁⟩ + ⟨b₂, hb₂⟩ := rfl
-    rw [this, map_add, map_add, map_add, hP₁, hP₂]
+    rw [this, RingHom.map_add, RingHom.map_add, RingHom.map_add, hP₁, hP₂]
   | mul b₁ b₂ hb₁ hb₂ h₁ h₂ =>
     obtain ⟨P₁, hP₁⟩ := h₁
     obtain ⟨P₂, hP₂⟩ := h₂
@@ -1473,7 +1483,7 @@ private theorem logCompareSplit_injective (hS : IsLogConeSetting (e := e) g p₀
   rw [injective_iff_map_eq_zero]
   intro P hP
   ext d
-  rw [MvPolynomial.coeff_zero, ZeroMemClass.coe_zero]
+  rw [MvPolynomial.coeff_zero_apply, ZeroMemClass.coe_zero]
   obtain ⟨ct, hct⟩ := Ideal.Quotient.mk_surjective
     ((MvPolynomial.coeff d P : logGrRedSub x Y e N nY nE) : logGrRed x Y e N nY nE)
   rw [← hct]
@@ -1845,7 +1855,7 @@ private theorem logCompareMove_lift {m a s : ℕ} {x : Fin m → D} {Y : Fin a �
     refine ⟨g₁ + g₂, b₁ + b₂, fun v h0 ρ hρ hY hE => ?_, ?_, ?_⟩
     · exact le_trans (le_min (v₁ v h0 ρ hρ hY hE) (v₂ v h0 ρ hρ hY hE)) (v.map_add _ _)
     · rw [Subalgebra.coe_add, hb₁, hb₂, AddMonoidAlgebra.single_add]
-    · rw [map_add, map_add, hm₁, hm₂]
+    · rw [RingHom.map_add, RingHom.map_add, hm₁, hm₂]
   | smul q c _ ih =>
     obtain ⟨g₁, b₁, v₁, hb₁, hm₁⟩ := ih
     obtain ⟨d, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -2434,13 +2444,13 @@ private theorem logCompareSeg_monoVal_mul {σ A : Type*} [CommRing A] [IsDomain 
       intro h
       have := congrArg (MvPolynomial.coeff mp) h
       rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos rfl,
-        MvPolynomial.coeff_zero] at this
+        MvPolynomial.coeff_zero_apply] at this
       exact (MvPolynomial.mem_support_iff.1 hmp) this
     have hqb : qb ≠ 0 := by
       intro h
       have := congrArg (MvPolynomial.coeff mq) h
       rw [MvPolynomial.coeff_weightedHomogeneousComponent, if_pos rfl,
-        MvPolynomial.coeff_zero] at this
+        MvPolynomial.coeff_zero_apply] at this
       exact (MvPolynomial.mem_support_iff.1 hmq) this
     obtain ⟨m0, hm0⟩ := MvPolynomial.support_nonempty.2 (mul_ne_zero hpa hqb)
     have hw0 : Finsupp.weight wt m0 = a + b := by
@@ -2586,6 +2596,7 @@ private theorem logCompareSeg_span_induction {B : Type*} [CommRing B] {S : Set B
     | smul r a _ ha => intro d; rw [smul_eq_mul, ← mul_assoc]; exact ha (d * r)
   simpa using H 1
 
+set_option maxHeartbeats 1000000 in
 private theorem logCompareSeg_good {m a s : ℕ} (x : Fin m → D) (Y : Fin a → D) (e : Fin s → D)
     (N : ℕ) (nY : Fin a → ℕ) (nE : Fin s → ℕ) (hN : 0 < N) (hnY : ∀ j, 0 < nY j)
     (hpos : ∀ j, 0 < nE j) [IsDomain (logConeBase x Y e N nY nE)]
@@ -2619,7 +2630,7 @@ private theorem logCompareSeg_good {m a s : ℕ} (x : Fin m → D) (Y : Fin a �
       0 ≤ logCompareSeg_monoValuation wt Qc) ?_ ?_ ?_ hc
   · exact ⟨0, 0, by simp, by simp, by rw [AddValuation.map_zero]; exact le_top⟩
   · rintro c₁ c₂ ⟨b₁, Q₁, hb₁, hm₁, hv₁⟩ ⟨b₂, Q₂, hb₂, hm₂, hv₂⟩
-    refine ⟨b₁ + b₂, Q₁ + Q₂, ?_, by rw [map_add, map_add, hm₁, hm₂], ?_⟩
+    refine ⟨b₁ + b₂, Q₁ + Q₂, ?_, by rw [RingHom.map_add, RingHom.map_add, hm₁, hm₂], ?_⟩
     · rw [Subalgebra.coe_add, Subalgebra.coe_add, hb₁, hb₂, AddMonoidAlgebra.coeff_add,
         Finsupp.add_apply, AddMonoidAlgebra.single_add]
     · exact le_trans (le_min hv₁ hv₂) (AddValuation.map_add _ _ _)

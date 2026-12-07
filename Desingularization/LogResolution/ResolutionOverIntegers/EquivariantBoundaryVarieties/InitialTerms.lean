@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricExtensionDomination
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.CubeExtension Polynomial
@@ -26,7 +27,7 @@ theorem sum_coeff_eq_zero_of_transcendental {μ : K'} (htr : Transcendental K μ
     rw [this, h, mul_zero]
   have hP0 : P = 0 := (transcendental_iff.1 htr) P hP
   by_cases hn : 0 ≤ n + N
-  · have hc := congrArg (fun Q => coeff Q (n + N).toNat) hP0
+  · have hc := congrArg (fun Q : K[X] => Q.coeff (n + N).toNat) hP0
     simp only [P, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at hc
     rw [Finset.sum_filter]
     refine (Finset.sum_congr rfl fun i hi => ?_).trans hc

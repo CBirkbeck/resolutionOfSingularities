@@ -105,7 +105,7 @@ theorem norm_evalHom_le_of_coeffsBoundedBy (hb : ∀ i, ‖b i‖ ≤ 1) {Q : Mv
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg h.nonneg fun d _ => ?_
   have h1 : ‖∏ i ∈ d.support, b i ^ d i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+    exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
       rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hb i)
   have := h d
   rw [MvPolynomial.coeff_coe] at this

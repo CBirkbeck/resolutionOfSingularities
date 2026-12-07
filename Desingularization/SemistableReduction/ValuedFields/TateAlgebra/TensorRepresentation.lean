@@ -63,7 +63,7 @@ theorem taylor_remainder_le (T : LiftedReductionData p η n n' j m) (D : ℕ) {�
     rw [coeff_mul_pow_char D, coeff_subst_inl, T.taylorExpansion_coeff, mul_comm]
     intro i
     rcases i with i | i
-    · rw [Finsupp.mapDomain_apply Sum.inl_injective]; exact (I i).2
+    · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]; exact (I i).2
     · rw [Finsupp.mapDomain_of_notMem_range _ _ (by simp)]; exact pow_pos hp.out.pos D
   rw [hco] at hle
   rw [← hx]

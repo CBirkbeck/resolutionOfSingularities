@@ -152,7 +152,7 @@ theorem isLocalSubalgebra_of_mem_normalizedBlowup (hB : SubalgebraSpectrumProper
   obtain ⟨R, -, -, -, -, A, -, hA, -⟩ := h
   exact (hB.spec_iff.mp hA).1
 
-def orderLattice (π : Desingularization.LogRegularModels.IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
+noncomputable def orderLattice (π : Desingularization.LogRegularModels.IdealSheaf k K) (S : Set (Subalgebra k K)) (M : Set K) : AddSubgroup (S → ℤ) :=
   AddSubgroup.closure ((fun m (ξ : S) => ord π ξ.1 m) '' M)
 
 theorem monomialLattice_eq_orderLattice (V : Desingularization.LogRegularModels.Model k K) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) :

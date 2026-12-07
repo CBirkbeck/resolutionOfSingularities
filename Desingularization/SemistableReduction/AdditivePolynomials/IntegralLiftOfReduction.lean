@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.AdditivePolynomials.UltralimitOrthonormality
 open scoped NNReal Topology
 open MvPolynomial

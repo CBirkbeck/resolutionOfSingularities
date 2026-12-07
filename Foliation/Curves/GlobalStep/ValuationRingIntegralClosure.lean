@@ -87,14 +87,28 @@ instance instCharZeroCoordinateField : CharZero D.coordinateField := charZero_of
 
 instance instIsSeparableCoordinateField : Algebra.IsSeparable D.coordinateField K := Algebra.IsAlgebraic.isSeparable_of_perfectField
 
-instance isDedekindDomain_valuationRingIntegralClosure : IsDedekindDomain D.valuationRingIntegralClosure :=
-  IsIntegralClosure.isDedekindDomain D.coordinateValuationRing D.coordinateField K D.valuationRingIntegralClosure
+local instance : CommRing D.valuationRingIntegralClosure := D.valuationRingIntegralClosure.toCommRing
+local instance : CommRing D.coordinateValuationRing := D.coordinateValuationRing.toCommRing
+local instance : Algebra D.coordinateValuationRing D.valuationRingIntegralClosure :=
+  D.valuationRingIntegralClosure.algebra
 
-instance finite_valuationRingIntegralClosure : Module.Finite D.coordinateValuationRing D.valuationRingIntegralClosure :=
-  IsIntegralClosure.finite D.coordinateValuationRing D.coordinateField K D.valuationRingIntegralClosure
+instance isDedekindDomain_valuationRingIntegralClosure : IsDedekindDomain D.valuationRingIntegralClosure :=
+  integralClosure.isDedekindDomain D.coordinateValuationRing D.coordinateField K
+
+instance finite_valuationRingIntegralClosure : Module.Finite D.coordinateValuationRing D.valuationRingIntegralClosure := by
+  let R := D.coordinateValuationRing
+  let C := D.valuationRingIntegralClosure
+  letI aRC : Algebra R C := C.algebra
+  letI aCK : Algebra C K := C.toAlgebra
+  letI aRK : Algebra R K := R.toAlgebra
+  letI : @IsScalarTower R C K aRC.toSMul aCK.toSMul aRK.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R C K R.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCK aRK (fun _ => rfl)
+  letI : IsIntegralClosure C R K := integralClosure.isIntegralClosure R K
+  exact IsIntegralClosure.finite R D.coordinateField K C
 
 instance isFractionRing_valuationRingIntegralClosure : IsFractionRing D.valuationRingIntegralClosure K :=
-  IsIntegralClosure.isFractionRing_of_finite_extension D.coordinateValuationRing D.coordinateField K D.valuationRingIntegralClosure
+  integralClosure.isFractionRing_of_finite_extension (A := D.coordinateValuationRing) D.coordinateField K
 
 theorem exists_div_valuationRingIntegralClosure_of_val_nonneg (x : K) (hx : 0 ≤ D.μ x) :
     ∃ b c : D.valuationRingIntegralClosure, D.μ (c : K) = 0 ∧ x = (b : K) / (c : K) := by

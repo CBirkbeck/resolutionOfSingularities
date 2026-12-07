@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ImmediateRadicialExtensions.TensorResidueField
 open scoped NNReal TensorProduct
 
@@ -28,7 +29,7 @@ theorem exists_mem_tensorSpectrum_comp_eq {y : E ⊗[C] N' → ℝ} (hy : y ∈ 
   let φb : (C₁ ⊗[C] N') ⧸ kerIdeal x hx' →+* FractionRing ((E ⊗[C] N') ⧸ kerIdeal y hy') :=
     Ideal.Quotient.lift _ φ (fun a ha => by rw [← norm_eq_zero, hφ]; exact ha)
   have hinj : Function.Injective φb := by
-    rw [injective_iff_map_eq_zero]
+    rw [RingHom.injective_iff_map_eq_zero]
     intro d hd
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective d
     rw [Ideal.Quotient.lift_mk] at hd

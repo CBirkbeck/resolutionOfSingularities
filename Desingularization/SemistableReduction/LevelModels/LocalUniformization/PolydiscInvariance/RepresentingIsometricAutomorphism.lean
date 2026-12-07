@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.EmbeddedLocalUniformization.PerfectBaseField
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.IsometricAlgEquivOfEvaluation
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
@@ -59,7 +60,7 @@ theorem familyRepresentedByIsometricAutomorphism_of_existsIsometricEvaluation (h
     refine (injective_iff_map_eq_zero _).2 fun Q hQ => MvPolynomial.ext _ _ fun d => ?_
     have := toFun_coeff_le_norm_eval₂ hP hL hg Q d
     rw [← evalAlgHom_apply, hQ, norm_zero] at this
-    rw [MvPolynomial.coeff_zero]
+    rw [MvPolynomial.coeff_zero_apply]
     exact (toFun_eq_zero_iff hP).1 (le_antisymm this (η.nonneg _))
   obtain ⟨g, hgiso, hgev⟩ := exists_isometric_algEquiv_map_evalAlgHom (vk := vk) hfin hBig κ hinj hκ
   refine ⟨g, hgiso, fun i => ?_, fun f => expansion_mem_boundedAlgebraicSeriesAlgebra hR hF f, fun ι hι f h => ?_⟩

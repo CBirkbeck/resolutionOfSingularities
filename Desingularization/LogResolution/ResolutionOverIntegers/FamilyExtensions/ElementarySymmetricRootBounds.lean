@@ -50,7 +50,7 @@ theorem exists_root_pow_le_esymm (hna : IsNonarchimedean v) (s : Multiset K) {r 
     apply Multiset.prod_eq_zero
     rw [Multiset.map_map, Multiset.mem_map]
     exact ⟨r, hr, by simp⟩
-  rw [Multiset.prod_X_sub_X_eq_sum_esymm, eval_finset_sum, Finset.sum_range_succ'] at hev
+  rw [Multiset.prod_X_sub_X_eq_sum_esymm, eval_finsetSum, Finset.sum_range_succ'] at hev
   simp only [eval_mul, eval_pow, eval_neg, eval_one, eval_C, eval_X, pow_zero, one_mul,
     Multiset.esymm, Multiset.powersetCard_zero_left, Multiset.map_singleton, Multiset.prod_zero,
     Multiset.sum_singleton, Nat.sub_zero] at hev

@@ -20,7 +20,7 @@ noncomputable def fractionRingDerivation {k A : Type*} [CommRing k] [CommRing A]
 
 noncomputable def logFrameDerivation (K : Type*) [Field K] {σ : Type*} [DecidableEq σ] (B : Finset σ) (j : σ) :
     Derivation K (MvPowerSeries σ K) (MvPowerSeries σ K) :=
-  if j ∈ B then (X j : MvPowerSeries σ K) • pderiv K j else pderiv K j
+  if j ∈ B then (X j : MvPowerSeries σ K) • MvPowerSeries.pderiv (R := K) j else MvPowerSeries.pderiv (R := K) j
 
 noncomputable def meromorphicLogFrameDerivation (K : Type*) [Field K] {σ : Type*} [DecidableEq σ] (B : Finset σ) (j : σ) :
     Derivation K (FormalMeromorphic K σ) (FormalMeromorphic K σ) :=

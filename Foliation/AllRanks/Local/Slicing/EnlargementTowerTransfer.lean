@@ -21,7 +21,16 @@ theorem isIntegrallyClosed_boundaryNormalization (D : UniformizationData k Ω E)
     have h1 : IsIntegral (integralClosure D.localRing E) x := by
       have : IsIntegral (((integralClosure D.localRing E).restrictScalars k : Subalgebra k E)) x := hint
       exact this
-    exact isIntegral_trans (R := D.localRing) (A := integralClosure D.localRing E) x h1
+    let R := D.localRing
+    let C := integralClosure R E
+    letI aRC : Algebra R C := C.algebra
+    letI aCE : Algebra C E := C.toAlgebra
+    letI aRE : Algebra R E := R.toAlgebra
+    letI : @IsScalarTower R C E aRC.toSMul aCE.toSMul aRE.toSMul :=
+      @IsScalarTower.of_algebraMap_eq R C E R.toCommSemiring C.toCommSemiring inferInstance
+        aRC aCE aRE (fun _ => rfl)
+    letI : Algebra.IsIntegral R C := integralClosure.algebraIsIntegral
+    exact isIntegral_trans (R := R) (A := C) x h1
   exact isIntegrallyClosed_inf_of_inv_mem D.adjoinBoundary.toSubalgebra (fun z hz => D.adjoinBoundary.inv_mem hz)
 
 end Osh

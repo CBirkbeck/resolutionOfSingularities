@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.SeriesEvaluationSubring
 open MvPowerSeries Filter
 open scoped Topology

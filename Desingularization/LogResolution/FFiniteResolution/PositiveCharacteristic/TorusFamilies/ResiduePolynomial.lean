@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RenameMapExponentBox
 open scoped BigOperators
 open MvPowerSeries
@@ -139,7 +140,7 @@ theorem ratiosAlgIndependent_of_residueSeries {ρ : ℕ} {F G : Fin ρ → MvPow
   · obtain ⟨α, hα⟩ := hu
     intro h0
     have := coeff_residuePolynomial z q hq α
-    rw [h0, MvPolynomial.coeff_zero] at this
+    rw [h0, MvPolynomial.coeff_zero_apply] at this
     exact ((isUnitIn_iff_residue_ne_zero z ⟨_, hq α⟩).mp hα) this.symm
   · exact fun i => MvPolynomial.degreeOf_le_iff.mpr fun α hα => (mem_exponentBox α).mp (hs2 hα) i
 

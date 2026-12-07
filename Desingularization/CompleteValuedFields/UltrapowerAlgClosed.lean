@@ -93,7 +93,7 @@ theorem isAlgClosed_normedUltrapower [IsAlgClosed L] : IsAlgClosed (NormedUltrap
   have hyeq : ∀ k, y k ^ d + ∑ i ∈ Finset.range d, (a i : ℕ → L) k * y k ^ i = 0 := by
     intro k
     have := hy k
-    simpa [q, IsRoot, eval_finset_sum] using this
+    simpa [q, IsRoot, eval_finsetSum] using this
   have hyb : y ∈ boundedSequences w := ⟨R, fun k => by
     exact_mod_cast apply_root_le_of_coeff_le w (fun i => (a i : ℕ → L) k) (y k) R hR1 (fun i hi => hRa i hi k)
       (hyeq k)⟩
@@ -107,8 +107,12 @@ theorem isAlgClosed_normedUltrapower [IsAlgClosed L] : IsAlgClosed (NormedUltrap
     exact h2
   have e : (ultrapowerClass w Y) ^ d + ∑ i ∈ Finset.range d, p.coeff i * (ultrapowerClass w Y) ^ i =
       ultrapowerClassHom w (Y ^ d + ∑ i ∈ Finset.range d, a i * Y ^ i) := by
-    simp only [map_add, map_sum, map_mul, map_pow, ultrapowerClassHom_apply, ha]
-  rw [hp, eval_add, eval_pow, eval_X, eval_finset_sum]
+    have hsum : ultrapowerClassHom w (∑ i ∈ Finset.range d, a i * Y ^ i) =
+        ∑ i ∈ Finset.range d, ultrapowerClassHom w (a i * Y ^ i) :=
+      map_sum (ultrapowerClassHom w).toAddMonoidHom (fun i => a i * Y ^ i) (Finset.range d)
+    rw [(ultrapowerClassHom w).map_add, hsum]
+    simp only [map_mul (ultrapowerClassHom w), map_pow (ultrapowerClassHom w), ultrapowerClassHom_apply, ha]
+  rw [hp, eval_add, eval_pow, eval_X, eval_finsetSum]
   simp only [eval_mul, eval_C, eval_pow, eval_X]
   rw [e, hz, map_zero]
 

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.MoveLifts.TorsorAlgebras.EvaluationModUniformizer
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas
 namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.TiltFrames
@@ -72,7 +73,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     IsHomogeneousOfWeight pc wβ w (P + Q) := by
   rw [isHomogeneousOfWeight_iff_coeff_mem hpc] at *
   intro d
-  rw [MvPolynomial.coeff_add]
+  rw [MvPolynomial.coeff_add_apply]
   exact hpc.2.2.2 _ _ _ (hP d) (hQ d)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.WeightedHomogeneity.isHomogeneousOfWeight_mul (hpc : IsGradingBySubsets pc) {w w' : W} {P Q : MvPolynomial (Fin N1) Rb} (hP : IsHomogeneousOfWeight pc wβ w P) (hQ : IsHomogeneousOfWeight pc wβ w' Q) :

@@ -94,7 +94,7 @@ private theorem plusDimension_coeff_poly (f : Polynomial st.algebra) (l : Fin r 
         refine Fin.lastCases ?_ (fun i => ?_) i
         · simp [baseDegree]
         · simp [baseDegree, Fin.castSucc_ne_last]
-      rw [if_pos rfl, hdeg, Finsupp.mapDomain_apply plusDimension_baseDegree_injective]
+      rw [if_pos rfl, hdeg, Finsupp.mapDomain_apply_of_injective plusDimension_baseDegree_injective]
     · rw [if_neg h, Finsupp.mapDomain_of_notMem_range]
       · simp
       · rintro ⟨l', hl'⟩
@@ -105,7 +105,8 @@ private theorem plusDimension_coeff_poly (f : Polynomial st.algebra) (l : Fin r 
 private theorem plusDimension_poly_injective : Function.Injective D.plusDimensionPoly := by
   rw [injective_iff_map_eq_zero]
   intro f hf
-  ext n : 1
+  apply Polynomial.ext
+  intro n
   rw [Polynomial.coeff_zero]
   apply Subtype.ext
   apply AddMonoidAlgebra.coeff_injective

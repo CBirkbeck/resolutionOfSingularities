@@ -81,7 +81,7 @@ lemma coeff_expandPreimage (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff 
 
 variable [CharP R p]
 
-lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf : pderiv R i f = 0) :
+lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf : MvPowerSeries.pderiv (R := R) i f = 0) :
     ∃ g : MvPowerSeries σ R, f = subst (expandSubst (R := R) p i) g := by
   refine ⟨expandPreimage p i f, ?_⟩
   ext e
@@ -113,9 +113,9 @@ lemma exists_eq_subst_expandSubst_of_pderiv_eq_zero (f : MvPowerSeries σ R) (hf
       exact isUnit_natCast_of_not_dvd p _ hpi
     exact hu.mul_left_eq_zero.mp this
 
-lemma pderiv_subst_expandSubst (g : MvPowerSeries σ R) : pderiv R i (subst (expandSubst (R := R) p i) g) = 0 := by
+lemma pderiv_subst_expandSubst (g : MvPowerSeries σ R) : MvPowerSeries.pderiv (R := R) i (subst (expandSubst (R := R) p i) g) = 0 := by
   let Φ := substAlgHom (R := R) (hasSubst_expandSubst (R := R) p i)
-  let E : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R := (pderiv R i).toLinearMap ∘ₗ Φ.toLinearMap
+  let E : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R := (MvPowerSeries.pderiv (R := R) i).toLinearMap ∘ₗ Φ.toLinearMap
   have hE : ∀ f g, E (f * g) = Φ f * E g + Φ g * E f := by
     intro f g
     simp only [E, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, map_mul,

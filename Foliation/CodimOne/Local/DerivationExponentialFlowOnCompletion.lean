@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.CodimOne.Local.DerivationExponentialFlowTaylor
 import Foliation.CodimOne.Local.FlowRetractionNoetherian
 
@@ -92,7 +93,7 @@ theorem exists_polynomial_approximation_succ [IsLocalRing R] (φ : R →ₐ[κ] 
           have h3 := Ideal.mul_mem_mul (hy v) hb'
           rwa [← pow_succ'] at h3
     · rintro x y' ⟨q1, hq1, h1⟩ ⟨q2, hq2, h2⟩
-      refine ⟨q1 + q2, fun d hd => by rw [MvPolynomial.coeff_add, hq1 d hd, hq2 d hd, add_zero], ?_⟩
+      refine ⟨q1 + q2, fun d hd => by rw [MvPolynomial.coeff_add_apply, hq1 d hd, hq2 d hd, add_zero], ?_⟩
       rw [map_add]
       have := add_mem h1 h2
       convert this using 1; ring

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.JacobianMinors.JacobianCriterion
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PolydiscFrobeniusLift
 
@@ -20,18 +21,18 @@ theorem coeff_coeffDerivative {σ : Type*} (D : Derivation ℤ Λ Λ) (g : MvPol
 
 noncomputable def coeffDerivation {σ : Type*} (D : Derivation ℤ Λ Λ) : Derivation ℤ (MvPolynomial σ Λ) (MvPolynomial σ Λ) where
   toFun := coeffDerivative D
-  map_add' f g := by ext n; simp only [coeff_coeffDerivative, coeff_add, map_add]
+  map_add' f g := by ext n; simp only [coeff_coeffDerivative, MvPolynomial.coeff_add_apply, map_add]
   map_smul' z f := by ext n; simp only [coeff_coeffDerivative, coeff_smul, map_zsmul, RingHom.id_apply]
   map_one_eq_zero' := by
     ext n
     classical
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, coeff_coeffDerivative, coeff_zero]
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, coeff_coeffDerivative, MvPolynomial.coeff_zero_apply]
     rw [coeff_one]
     split_ifs <;> simp
   leibniz' f g := by
     classical
     ext n
-    simp only [LinearMap.coe_mk, AddHom.coe_mk, coeff_coeffDerivative, smul_eq_mul, coeff_add, coeff_mul, map_sum,
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, coeff_coeffDerivative, smul_eq_mul, MvPolynomial.coeff_add_apply, coeff_mul, map_sum,
       Derivation.leibniz, smul_eq_mul, Finset.sum_add_distrib]
     congr 1
     exact (Finsupp.sum_antidiagonal_swap n (fun a b : σ →₀ ℕ => coeff a g * D (coeff b f))).symm
@@ -47,7 +48,7 @@ theorem coeffDerivative_C {σ : Type*} (D : Derivation ℤ Λ Λ) (a : Λ) : coe
 theorem coeffDerivative_X {σ : Type*} (D : Derivation ℤ Λ Λ) (j : σ) : coeffDerivative D (X j : MvPolynomial σ Λ) = 0 := by
   classical
   ext n
-  rw [coeff_coeffDerivative, coeff_X, coeff_zero]
+  rw [coeff_coeffDerivative, coeff_X, MvPolynomial.coeff_zero_apply]
   split_ifs <;> simp
 
 noncomputable def derivativeRowDerivation {n N : ℕ} (D : Fin n → Derivation ℤ Λ Λ) :

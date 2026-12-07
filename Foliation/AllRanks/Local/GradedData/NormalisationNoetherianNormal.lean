@@ -58,13 +58,22 @@ theorem osh_noetherian_normal_dim [IsNoetherianRing O] [IsIntegrallyClosed O]
       right_inv := fun y => rfl
       map_mul' := fun _ _ => rfl
       map_add' := fun _ _ => rfl }
-  haveI : FaithfulSMul O (integralClosure O F) := (faithfulSMul_iff_algebraMap_injective _ _).mpr (by
+  let C := integralClosure O F
+  letI : CommRing O := O.toCommRing
+  letI : CommRing C := C.toCommRing
+  let aOC : Algebra O C := C.algebra
+  letI : Algebra O C := aOC
+  letI : SMul O C := aOC.toSMul
+  letI : Module O C := aOC.toModule
+  letI : Algebra.IsIntegral O C := integralClosure.algebraIsIntegral
+  haveI : FaithfulSMul O C := (faithfulSMul_iff_algebraMap_injective O C).mpr (by
     intro a b hab
     have := congrArg (fun z : integralClosure O F => ((z : F) : L)) hab
+    change algebraMap K L (a : K) = algebraMap K L (b : K) at this
     exact Subtype.val_injective ((algebraMap K L).injective this))
   refine ⟨isNoetherianRing_of_ringEquiv _ φ, IsIntegrallyClosed.of_equiv φ, ?_⟩
   rw [← ringKrullDim_eq_of_ringEquiv φ]
-  exact Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.ringKrullDim_eq_of_isIntegral O (integralClosure O F)
+  exact Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.ringKrullDim_eq_of_isIntegral O C
 
 end State
 

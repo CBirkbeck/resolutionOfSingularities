@@ -91,7 +91,8 @@ theorem sub_lt_of_isAlgClosedNontrivialCountableValued {p : ℕ} (hp : p.Prime) 
   set N := G.natDegree with hN
   set T' : Polynomial (MvPolynomial (Fin 𝒞.s) (valuationRing C w)) := ∑ i ∈ Finset.range N, Polynomial.monomial i (q i) with hT'
   have hT'c : ∀ n, T'.coeff n = if n < N then q n else 0 := by
-    intro n; simp [hT', coeff_monomial]
+    intro n; simp only [hT', finsetSum_coeff, Polynomial.coeff_monomial_apply,
+      Finset.sum_ite_eq', Finset.mem_range]
   have hP'm : (X ^ N + T').Monic := monic_X_pow_add ((degree_lt_iff_coeff_zero _ _).2 fun m hm => by
     rw [hT'c, if_neg (not_lt.2 hm)])
   set P : Polynomial (MvPolynomial (Fin 𝒞.s) C) := (X ^ N + T').map (MvPolynomial.map (valuationRing C w).subtype) with hP

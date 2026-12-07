@@ -152,7 +152,7 @@ theorem chartLocalizationInjective (k : Type u) [CommRing k] : EqZeroOfUnitMulEq
   have hxα : V.v (WittVector.constantCoeff (j c.C.monomial)) < 1 := by
     refine lt_of_le_of_lt ?_ hL.2.2
     simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow]
-    refine Finset.prod_le_prod (fun i _ => zero_le) (fun i _ => ?_)
+    refine Finset.prod_le_prod₀ (fun i _ => zero_le) (fun i _ => ?_)
     by_cases hi : i ∈ c.C.xs
     · obtain ⟨w, -, hjw⟩ := hL.1 i hi
       rw [hjw, map_mul, map_mul]

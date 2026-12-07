@@ -172,6 +172,7 @@ theorem mem_toSubring_of_isIntegral (o : G → L) (ho : Function.Injective o) (h
   exact add_mem hs hmem
 end
 
+set_option maxHeartbeats 1600000 in
 theorem isDomain_and_isIntegrallyClosed_toSubring (n : ℕ) (e : G ≃+ (Fin n → ℤ)) : IsDomain D.toSubring ∧ IsIntegrallyClosed D.toSubring := by
   have : IsDomain (AddMonoidAlgebra k G) := (domCongr k k e).toMulEquiv.isDomain
   have : IsIntegrallyClosed (AddMonoidAlgebra k G) :=
@@ -193,7 +194,7 @@ theorem isDomain_and_isIntegrallyClosed_toSubring (n : ℕ) (e : G ≃+ (Fin n �
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 (h1.tower_top (A := AddMonoidAlgebra k G))
   have hyI : IsIntegral D.toSubring y := by
     rw [← hy] at h1
-    exact (isIntegral_algebraMap_iff hinjR).1 h1
+    exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom _ _ _) hinjR).1 h1
   have hyh : y * (h : AddMonoidAlgebra k G) = f := by
     apply hinjR
     have hφh : φ (algebraMap D.toSubring _ h) ≠ 0 := by

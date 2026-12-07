@@ -8,11 +8,11 @@ theorem bijective_algebraMap_standardSemistableRing_zero (O : Type u) [CommRing 
     Function.Bijective (algebraMap O (Desingularization.SemistableReduction.PositiveCharUniformization.StandardSemistableRing O 0 π)) := by
   constructor
   · let ev : MvPolynomial (Fin (0 + 1)) O →+* O := MvPolynomial.eval (fun _ => π)
-    have hI : ∀ a ∈ Ideal.span {(∏ i : Fin (0 + 1), (MvPolynomial.X i : MvPolynomial (Fin (0 + 1)) O)) -
-        MvPolynomial.C π}, ev a = 0 := by
+    have hI : ∀ a ∈ Ideal.span {((∏ i : Fin (0 + 1),
+        (MvPolynomial.X i : MvPolynomial (Fin (0 + 1)) O)) - MvPolynomial.C π)}, ev a = 0 := by
       intro a ha
-      have hle : Ideal.span {(∏ i : Fin (0 + 1), (MvPolynomial.X i : MvPolynomial (Fin (0 + 1)) O)) -
-        MvPolynomial.C π} ≤ RingHom.ker ev := by
+      have hle : Ideal.span {((∏ i : Fin (0 + 1),
+          (MvPolynomial.X i : MvPolynomial (Fin (0 + 1)) O)) - MvPolynomial.C π)} ≤ RingHom.ker ev := by
         rw [Ideal.span_le, Set.singleton_subset_iff]
         simp [ev, RingHom.mem_ker]
       exact hle ha

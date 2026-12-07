@@ -10,7 +10,7 @@ theorem monomialIdealIntegralClosureEq_of_chartMonomialProperties (Λ : Type u) 
   intro p _ κ _ _ red ee m₀ sb t ph hBd K _ _ _ A r Q e α β hpu hT hch R hR hα E hE
   have hB : ChartAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hBd
   have hI : IntegralClosureProperties Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.integralClosureProperties Λ hBd
-  obtain ⟨S0, hS0⟩ := hT.toric.1
+  obtain ⟨S0, hS0, -⟩ := hT.toric.1.exists_minimal_closure_eq
   have hsat := hT.toric.2.1
   obtain ⟨hA, hV, -, -, hEm, -, hG⟩ := hTM p κ red ee m₀ sb t ph hBd K A Q e α β hpu hT R hR hα
   have hAR : A ≤ R := by

@@ -277,7 +277,7 @@ theorem weierstrassFrobeniusDivision_of_tateWeierstrassPreparation (hT : TateWei
   have hq : p ^ j ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero
   let GA : Polynomial A := X ^ p ^ j - C ⟨a', ha'A⟩
   have hGm : GA.Monic := monic_X_pow_sub_C _ hq
-  have hGd : GA.natDegree = p ^ j := natDegree_X_pow_sub_C
+  have hGd : GA.natDegree = p ^ j := natDegree_X_pow_sub_C _
   obtain ⟨K, PkA, hd, hz, hKm, hsum⟩ :=
     AdicExpansion.exists_adicExpansion_of_monic GA hGm (by rw [hGd]; exact Nat.one_le_iff_ne_zero.2 hq) _ PiA rfl hPim
   refine ⟨φ m, uu, K, fun k => (PkA k).map A.subtype, hφA, hm0, hmono, huA, hu0, hu1, huT, ?_, ?_, ?_,
@@ -428,7 +428,7 @@ theorem mulPolynomialCoeff_add_right (F : ℕ → Ω) (P Q : Polynomial Ω) (m :
 
 theorem mulPolynomialCoeff_monomial (F : ℕ → Ω) (n : ℕ) (a : Ω) (m : ℕ) :
     mulPolynomialCoeff F (monomial n a) m = if n ≤ m then a * F (m - n) else 0 := by
-  simp only [mulPolynomialCoeff, coeff_monomial]
+  simp only [mulPolynomialCoeff, Polynomial.coeff_monomial_apply]
   by_cases h : n ≤ m
   · rw [if_pos h, Finset.sum_eq_single n]
     · rw [if_pos rfl]
@@ -537,7 +537,7 @@ theorem exists_quotient_remainder_of_monic (hc : ThickLocalUniformization.IsComp
   let r : Polynomial A := ∑ i ∈ Finset.range D, C (⟨rc i, hrA i⟩ : A) * X ^ i
   have hrco : ∀ m, ((r.coeff m : A) : Ω) = rc m := by
     intro m
-    simp only [r, finset_sum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range]
+    simp only [r, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range]
     by_cases hm : m < D
     · rw [if_pos hm]
     · rw [if_neg hm, hrc0 m (by omega)]; rfl
@@ -570,7 +570,7 @@ theorem exists_quotient_remainder_of_monic (hc : ThickLocalUniformization.IsComp
         rw [← hQR n, coeff_add, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
           (fun i j => P.coeff i * (Q n).coeff j)]
       have hAΩ := congrArg (fun x : A => (x : Ω)) hA
-      simp only [Subring.coe_add, Subring.coe_mul, AddSubmonoidClass.coe_finset_sum, coeff_X_pow] at hAΩ
+      simp only [Subring.coe_add, Subring.coe_mul, AddSubmonoidClass.coe_finsetSum, coeff_X_pow] at hAΩ
       have e2 : ∑ k ∈ Finset.range (m + 1), ((P.coeff k : A) : Ω) * (e n * (((Q n).coeff (m - k) : A) : Ω)) +
           e n * (((R n).coeff m : A) : Ω) =
           e n * ((((R n).coeff m : A) : Ω) + ∑ k ∈ Finset.range (m + 1),
@@ -713,7 +713,7 @@ theorem degree_sum_monomial_lt {A : Subring Ω} (D : ℕ) (a : ℕ → A) :
     (∑ k ∈ Finset.range D, C (a k) * X ^ k).degree < (D : WithBot ℕ) := by
   rw [degree_lt_iff_coeff_zero]
   intro m hm
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   refine Finset.sum_eq_zero fun k hk => ?_
   rw [coeff_C_mul_X_pow, if_neg]
   have := Finset.mem_range.1 hk; omega
@@ -727,7 +727,7 @@ theorem monicOfCoeffs_natDegree {A : Subring Ω} (D : ℕ) (a : ℕ → A) : (mo
 theorem monicOfCoeffs_coeff {A : Subring Ω} (D : ℕ) (a : ℕ → A) (m : ℕ) :
     (monicOfCoeffs D a).coeff m = if m < D then a m else if m = D then 1 else 0 := by
   unfold monicOfCoeffs
-  rw [coeff_add, finset_sum_coeff, coeff_X_pow]
+  rw [coeff_add, finsetSum_coeff, coeff_X_pow]
   simp only [coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   by_cases h1 : m < D

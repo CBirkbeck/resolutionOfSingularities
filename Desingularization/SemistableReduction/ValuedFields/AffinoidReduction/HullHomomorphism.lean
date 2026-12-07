@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ValuedFields.AffinoidReduction.PolynomialApproximation
 open scoped NNReal Topology
 open MvPowerSeries Filter
@@ -150,7 +151,7 @@ lemma exists_norm_margin (f : Fin m → boundedSubring m P) (hf : ∀ i, Integra
     have e : (⟨D, hDB⟩ : boundedSubring m P) = ⟨Zs, isBounded_coe _⟩ - ∑ i, (⟨Gs i, hGsB i⟩ : boundedSubring m P) *
         ⟨Bs i, isBounded_coe _⟩ := by
       apply Subtype.ext; simp [hD]
-    rw [e, map_sub, map_sum]
+    rw [e, RingHom.map_sub, RingHom.map_finsetSum]
     simp only [map_mul]
     rfl
   rw [hΦD, norm_comparisonMap]

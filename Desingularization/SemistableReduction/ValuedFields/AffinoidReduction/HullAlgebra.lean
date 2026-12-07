@@ -49,7 +49,7 @@ lemma comparisonMap_coe (A : MvPolynomial (Fin m) P) :
     rw [MvPolynomial.eval₂_C]
     exact congrArg (comparisonHom m P) (Subtype.ext (MvPolynomial.coe_C a))
   | add a b ha hb =>
-    rw [MvPolynomial.eval₂_add, ← ha, ← hb, ← map_add]
+    rw [MvPolynomial.eval₂_add, ← ha, ← hb, ← RingHom.map_add]
     exact congrArg (comparisonHom m P) (Subtype.ext (MvPolynomial.coe_add a b))
   | mul_X a i ha =>
     rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_X, ← ha, hullVariable, ← map_mul]
@@ -90,7 +90,7 @@ lemma comparisonMap_mem_tateAlgebra {f : MvPowerSeries (Fin m) P} (hr : Desingul
   set A : MvPolynomial (Fin m) P := ∑ I ∈ S, MvPolynomial.monomial I (coeff I f) with hA
   obtain ⟨A', hA'⟩ := eval₂_algebraMap_mem_subalgebra A (hullVariable m P)
   refine ⟨_, ⟨A', rfl⟩, ?_⟩
-  rw [MvPolynomial.coe_eval₂Hom, hA', ← comparisonMap_coe, dist_eq_norm, ← map_sub, norm_comparisonMap]
+  rw [MvPolynomial.coe_eval₂Hom, hA', ← comparisonMap_coe, dist_eq_norm, ← RingHom.map_sub, norm_comparisonMap]
   refine lt_of_le_of_lt (SeriesComposition.supNorm_le (by positivity) fun J => ?_) (half_lt_self hε)
   show ‖coeff J (f - (A : MvPowerSeries (Fin m) P))‖ ≤ ε / 2
   rw [map_sub, MvPolynomial.coeff_coe, hA, MvPolynomial.coeff_sum]

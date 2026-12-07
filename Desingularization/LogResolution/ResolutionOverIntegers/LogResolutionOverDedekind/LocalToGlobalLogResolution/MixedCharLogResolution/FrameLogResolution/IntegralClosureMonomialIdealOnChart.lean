@@ -9,7 +9,7 @@ universe u
 
 theorem integralClosureMonomialIdealOnChart_of_chartMonomialExpansion (k : Type u) [CommRing k] (hB : ChartAxioms k) (hI : IntegralClosureProperties k) : ChartMonomialExpansionProperties k → IntegralClosureMonomialIdealOnChart k := by
   intro hTM K _ _ _ A p r Q e α β hp hpu hT hch R hR hα E hE
-  obtain ⟨S0, hS0⟩ := hT.toric.1
+  obtain ⟨S0, hS0, -⟩ := hT.toric.1.exists_minimal_closure_eq
   have hsat := hT.toric.2.1
   obtain ⟨hA, hV, -, -, hEm, -, hG⟩ := hTM K A p Q e α β hp hpu hT R hR hα
   have hAR : A ≤ R := by

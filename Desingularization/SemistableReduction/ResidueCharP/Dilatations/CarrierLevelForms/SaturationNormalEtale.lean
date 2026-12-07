@@ -17,7 +17,15 @@ theorem uniformizerShift_normalForm_left (e : Fin r → Kˣ) (y : Fin c → K) (
     (hRL : R ≤ monoidTermAlgebra e Set.univ y W) {X : Type*} [AddCommGroup X] [Module R X] :
     letI := (Subalgebra.inclusion hRL).toRingHom.toAlgebra
     ∀ t : monoidTermAlgebra (vk := vk) e Set.univ y W ⊗[R] X, ∃ (n : ℕ) (x : X), t = uniformizerInvPow (vk := vk) e y W n ⊗ₜ[R] x := by
-  let _ := (Subalgebra.inclusion hRL).toRingHom.toAlgebra
+  let L₀ := monoidTermAlgebra (vk := vk) e Set.univ y W
+  letI : CommRing R := R.toCommRing
+  let alg : Algebra R L₀ := (Subalgebra.inclusion hRL).toRingHom.toAlgebra
+  letI : Algebra R L₀ := alg
+  letI : SMul R L₀ := alg.toSMul
+  letI : Module R L₀ := alg.toModule
+  letI : IsScalarTower R R L₀ := IsScalarTower.left R
+  letI : IsScalarTower R R X := IsScalarTower.left R
+  letI : TensorProduct.CompatibleSMul R R L₀ X := TensorProduct.CompatibleSMul.isScalarTower
   have hsi := algebraMap_uniformizer_mul_inv (vk := vk) (K := K)
   intro t
   induction t using TensorProduct.induction_on with
@@ -25,7 +33,7 @@ theorem uniformizerShift_normalForm_left (e : Fin r → Kˣ) (y : Fin c → K) (
   | tmul l x =>
     obtain ⟨n, hnl⟩ := hsh l l.2
     let p : R := ⟨algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n * l, hnl⟩
-    have hl : l = p • uniformizerInvPow (vk := vk) e y W n := by
+    have hl : l = (p • (uniformizerInvPow (vk := vk) e y W n : L₀) : L₀) := by
       apply Subtype.ext
       rw [Algebra.smul_def, MulMemClass.coe_mul, algebraMap_inclusion_apply]
       change (l : K) = algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n * l * algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk)⁻¹ ^ n
@@ -37,12 +45,12 @@ theorem uniformizerShift_normalForm_left (e : Fin r → Kˣ) (y : Fin c → K) (
     obtain ⟨n2, x2, rfl⟩ := h2
     let m1 : R := ⟨algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n1, R.pow_mem (algebraMap_uniformizer_mem R) n1⟩
     let m2 : R := ⟨algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n2, R.pow_mem (algebraMap_uniformizer_mem R) n2⟩
-    have e1 : uniformizerInvPow (vk := vk) e y W n1 = m2 • uniformizerInvPow (vk := vk) e y W (n1 + n2) := by
+    have e1 : uniformizerInvPow (vk := vk) e y W n1 = (m2 • (uniformizerInvPow (vk := vk) e y W (n1 + n2) : L₀) : L₀) := by
       apply Subtype.ext
       rw [Algebra.smul_def, MulMemClass.coe_mul, algebraMap_inclusion_apply]
       change algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk)⁻¹ ^ n1 = algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n2 * algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk)⁻¹ ^ (n1 + n2)
       rw [pow_add, mul_left_comm, ← mul_pow, hsi, one_pow, mul_one]
-    have e2 : uniformizerInvPow (vk := vk) e y W n2 = m1 • uniformizerInvPow (vk := vk) e y W (n1 + n2) := by
+    have e2 : uniformizerInvPow (vk := vk) e y W n2 = (m1 • (uniformizerInvPow (vk := vk) e y W (n1 + n2) : L₀) : L₀) := by
       apply Subtype.ext
       rw [Algebra.smul_def, MulMemClass.coe_mul, algebraMap_inclusion_apply]
       change algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk)⁻¹ ^ n2 = algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk) ^ n1 * algebraMap k K (Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield.ϖ₀ vk)⁻¹ ^ (n1 + n2)
@@ -164,10 +172,13 @@ theorem logChartAway_of_specLocalization (L : FunctionFieldFormOver g B K) (hB :
   have hAa : A' ≤ away A' f := fun x hx => Algebra.subset_adjoin (Or.inl hx)
   refine ⟨(hB.away_chart hc hf hf0).1, hm, ⟨hPA.trans hAa, ?_⟩, hLI⟩
   unfold IsEtaleInclusion at hE ⊢
-  let i1 : Algebra (logChartAlgebra L t e z) A' := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
-  let i2 : Algebra A' (away A' f) := (Subalgebra.inclusion hAa).toRingHom.toAlgebra
-  let i3 : Algebra (logChartAlgebra L t e z) (away A' f) := (Subalgebra.inclusion (hPA.trans hAa)).toRingHom.toAlgebra
-  have : IsScalarTower (logChartAlgebra L t e z) A' (away A' f) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  letI i1 : Algebra (logChartAlgebra L t e z) A' := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
+  letI i2 : Algebra A' (away A' f) := (Subalgebra.inclusion hAa).toRingHom.toAlgebra
+  letI i3 : Algebra (logChartAlgebra L t e z) (away A' f) := (Subalgebra.inclusion (hPA.trans hAa)).toRingHom.toAlgebra
+  letI : @IsScalarTower (logChartAlgebra L t e z) A' (away A' f) i1.toSMul i2.toSMul i3.toSMul :=
+    @IsScalarTower.of_algebraMap_eq (logChartAlgebra L t e z) A' (away A' f)
+      (logChartAlgebra L t e z).toCommSemiring A'.toCommSemiring (away A' f).toSemiring
+      i1 i2 i3 (fun _ => rfl)
   have : IsLocalization.Away (⟨f, hf⟩ : A') (away A' f) := LogChartsNearGoodPoints.isLocalization_away hB (⟨f, hf⟩ : A') hf0
   have : Algebra.Etale A' (away A' f) := Algebra.Etale.of_isLocalizationAway (⟨f, hf⟩ : A')
   have : Algebra.Etale (logChartAlgebra L t e z) A' := hE

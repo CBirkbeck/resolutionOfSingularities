@@ -135,7 +135,7 @@ private theorem mvPolynomialToBaseChange_map (f : MvPolynomial ι S) :
       Algebra.algebraMap_eq_smul_one a, Algebra.algebraMap_eq_smul_one a,
       Algebra.TensorProduct.one_def, TensorProduct.tmul_smul]
   next p q hp hq =>
-    simp [hp, hq, TensorProduct.tmul_add]
+    simp only [RingHom.map_add, map_add (mvPolynomialToBaseChange hsurj P), hp, hq, TensorProduct.tmul_add]
   next p i hp =>
     have hX : mvPolynomialToBaseChange hsurj P (MvPolynomial.X i)
         = (1 : R) ⊗ₜ[S] (algebraMap (LiftedQuotient hsurj P) (LiftedAlgebra hsurj P)
@@ -150,8 +150,7 @@ private theorem mvPolynomialToBaseChange_relation_eq_zero (j : σ) :
       (liftedRelation hsurj P j) = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self j))
   have h := mvPolynomialToBaseChange_map hsurj P (liftedRelation hsurj P j)
-  rw [map_liftedRelation hsurj P j, hz] at h
-  simpa using h
+  simpa only [map_liftedRelation hsurj P j, hz, map_zero, TensorProduct.tmul_zero] using h
 
 private theorem mvPolynomialToBaseChange_eq_zero_of_aeval_eq_zero (q : MvPolynomial ι R)
     (hq : (MvPolynomial.aeval P.val : MvPolynomial ι R →ₐ[R] B) q = 0) :
@@ -399,8 +398,8 @@ theorem baseChangeHom_bijective : Function.Bijective (baseChangeHom hsurj P) := 
   constructor
   · have hleft : Function.LeftInverse (invBaseChangeHom hsurj P) (baseChangeHom hsurj P) := by
       intro t
-      refine TensorProduct.induction_on t ?_ ?_ ?_
-      · simp
+      refine TensorProduct.inductionOn (motive := fun v =>
+        invBaseChangeHom hsurj P (baseChangeHom hsurj P v) = v) t ?_ ?_
       · intro r x
         have h1 : baseChangeHom hsurj P (r ⊗ₜ[S] x)
             = algebraMap R B r * liftedAlgebraHom hsurj P x := by

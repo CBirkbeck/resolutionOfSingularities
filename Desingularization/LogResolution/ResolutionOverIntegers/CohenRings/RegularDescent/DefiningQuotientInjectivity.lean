@@ -66,7 +66,9 @@ def coeffQuotient (M : ℕ) : QuotientPowGroupAlgebra C G M ⧸ definingIdealGro
 theorem coeffQuotient_groupAlgebraLift (M : ℕ) (x : AddMonoidAlgebra (QuotientDefiningMonomialPow C M) G) : coeffQuotient C G M (groupAlgebraLift C G M x) = mapRingHom G (quotientToDefiningQuotient C M) x := by
   induction x using AddMonoidAlgebra.induction_linear with
   | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+  | add x y hx hy =>
+    rw [(groupAlgebraLift C G M).map_add, (coeffQuotient C G M).map_add, hx, hy,
+      (mapRingHom G (quotientToDefiningQuotient C M)).map_add]
   | single m q =>
     obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective q
     obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective q

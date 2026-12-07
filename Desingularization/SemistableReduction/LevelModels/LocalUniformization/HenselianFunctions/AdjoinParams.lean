@@ -28,7 +28,7 @@ theorem isGaussTuple_of_append_left {F : IntermediateField k Ω} {N M : ℕ} {a 
       omega)
   have hp : ∏ i, (Fin.append r r') i ^ (d.mapDomain (Fin.castAdd M)) i = ∏ i, r i ^ d i := by
     rw [Fin.prod_univ_add]
-    simp [Finsupp.mapDomain_apply (Fin.castAdd_injective _ _), h1]
+    simp [Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective _ _), h1]
   rwa [hp] at h
 
 end GaussTorus

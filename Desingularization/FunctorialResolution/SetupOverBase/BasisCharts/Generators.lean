@@ -296,10 +296,7 @@ private lemma smooth_and_finrank_away_of_base (k : Type u) [Field k] [Algebra k 
         (chartScalars k Q hy₁ hy₂) (chartCoordinate Q hy₁ hy₂))) :
     letI := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartDimension.polynomialAlgebraOf
       (chartScalars k QC h₁ h₂) (chartCoordinate QC h₁ h₂)
-    Algebra.Smooth k[X] (Localization.Away r) ∧
-      ∀ P : PrimeSpectrum (Localization.Away r),
-        Module.finrank P.asIdeal.ResidueField (P.asIdeal.ResidueField ⊗[Localization.Away r]
-          Ω[Localization.Away r⁄k[X]]) = a := by
+    SmoothOfDimension a k[X] (Localization.Away r) inferInstance := by
   letI iY : Algebra k[X] (Localization.Away (QC.chartParameter h₁ h₂)) :=
     _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ChartDimension.polynomialAlgebraOf
       (chartScalars k QC h₁ h₂) (chartCoordinate QC h₁ h₂)

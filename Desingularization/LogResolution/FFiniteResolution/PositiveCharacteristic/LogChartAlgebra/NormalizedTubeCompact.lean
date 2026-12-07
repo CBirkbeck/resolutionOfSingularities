@@ -96,7 +96,7 @@ theorem valuationLocusCompact (hv : VarietyProperties k) (hi : IdealSheafPropert
   have hXX := isOpenIn_self hv F.var
   refine ⟨?_, ?_, ?_⟩
   · have := isCompact_normalizedTube_inter_tube hv hi hp hm hX hXX
-    rwa [Set.inter_eq_left.2 (fun w hw => hw.1)] at this
+    rwa [Set.inter_eq_left.2 (by rintro w ⟨hw, _⟩; exact hw)] at this
   · intro w hw w' hw' h
     exact eq_of_normFamily_eq hv hi hm hsep hw hw' (h.map (continuous_normFamily F)).eq
   · intro W V hM hVW

@@ -10,11 +10,11 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] (τ : Fin 
 noncomputable def displacementCoeff (m : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := C π⁻¹ * (τ m - X m)
 
 noncomputable def displacementDerivation : Derivation P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
-  ∑ c, displacementCoeff τ π c • MvPowerSeries.pderiv P c
+  ∑ c, displacementCoeff τ π c • MvPowerSeries.pderiv (R := P) c
 
-lemma displacementDerivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : displacementDerivation τ π f = ∑ c, displacementCoeff τ π c * MvPowerSeries.pderiv P c f := by
+lemma displacementDerivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : displacementDerivation τ π f = ∑ c, displacementCoeff τ π c * MvPowerSeries.pderiv (R := P) c f := by
   have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
-    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => displacementCoeff τ π c • MvPowerSeries.pderiv P c) Finset.univ) f
+    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => displacementCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
   simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply, Derivation.smul_apply,
     smul_eq_mul] at h
   exact h

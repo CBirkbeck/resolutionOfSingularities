@@ -30,8 +30,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     (hdvd : d ∣ algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {F})
       (WittVector.teichmuller p a)) :
     ∃ b : O, Vp.v b < 1 ∧
-      d ∈ Ideal.span {algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {F})
-        (WittVector.teichmuller p b)} := by
+      d ∈ Ideal.span {(algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O) ⧸ Ideal.span {F})
+        (WittVector.teichmuller p b))} := by
   subst hF
   obtain ⟨e, he⟩ := hdvd
   obtain ⟨d', rfl⟩ := Ideal.Quotient.mk_surjective d

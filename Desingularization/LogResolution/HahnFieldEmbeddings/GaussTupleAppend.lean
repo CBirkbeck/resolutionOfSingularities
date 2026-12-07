@@ -118,11 +118,11 @@ theorem natAdd_not_mem_range_castAdd (j : Fin m) : Fin.natAdd n j ∉ range (Fin
   omega
 
 theorem appendExponent_castAdd (d : Fin n →₀ ℕ) (e : Fin m →₀ ℕ) (i : Fin n) : appendExponent d e (Fin.castAdd m i) = d i := by
-  simp only [appendExponent, Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.castAdd_injective n m),
+  simp only [appendExponent, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.castAdd_injective n m),
     Finsupp.mapDomain_of_notMem_range _ _ (castAdd_not_mem_range_natAdd i), add_zero]
 
 theorem appendExponent_natAdd (d : Fin n →₀ ℕ) (e : Fin m →₀ ℕ) (j : Fin m) : appendExponent d e (Fin.natAdd n j) = e j := by
-  simp only [appendExponent, Finsupp.add_apply, Finsupp.mapDomain_apply (Fin.natAdd_injective m n),
+  simp only [appendExponent, Finsupp.add_apply, Finsupp.mapDomain_apply_of_injective (Fin.natAdd_injective m n),
     Finsupp.mapDomain_of_notMem_range _ _ (natAdd_not_mem_range_castAdd j), zero_add]
 
 theorem appendExponent_eq_iff {d d' : Fin n →₀ ℕ} {e e' : Fin m →₀ ℕ} : appendExponent d e = appendExponent d' e' ↔ d = d' ∧ e = e' := by

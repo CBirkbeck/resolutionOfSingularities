@@ -29,7 +29,7 @@ theorem exists_polynomial_coeffs_mem_of_isAlgebraic (K0 : IntermediateField k EH
   have hqc : ∀ i, q.coeff i = c i := by
     intro i
     rw [hq, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     split_ifs with h
     · rfl

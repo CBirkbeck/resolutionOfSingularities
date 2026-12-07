@@ -10,6 +10,7 @@ section
 variable {Ω : Type u} [Field Ω] {w : Valuation Ω ℝ≥0} {C : Subfield Ω} {r s : ℕ} {x : Fin r → Ω}
   {W : Fin s → Ω} {θ : Ω}
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem adjoin_residuePrimitiveElement_eq_top : (adjoin (ResidueExtension w C W θ) {uniformizerImage w C W θ}) = ⊤ := by
   have hF : (adjoin (specialFiberResidueField (w := w) C) (Set.range (weightFunction w C W θ) ∪ {uniformizerImage w C W θ}) :
       IntermediateField (specialFiberResidueField (w := w) C) (baseResidueField w C W θ)) = ⊤ := by

@@ -274,7 +274,7 @@ theorem arcLiftToFittingChart_of_comparison {k B A : Type u} [Field k] [CommRing
   have hdiff : ∀ a, y.toAlgHom E.parameter ∣ y.toAlgHom a - β (E.restriction a) := by
     intro a
     have h1 := map_dvd ψ (Ideal.mem_span_singleton.mp (hmod a))
-    rw [map_sub] at h1
+    rw [RingHom.map_sub] at h1
     rw [← hψt, ← hψθ a, hβr]
     exact h1
   have hβT : β F.parameter = y.toAlgHom E.parameter := by
@@ -312,7 +312,7 @@ theorem arcLiftToFittingChart_of_comparison {k B A : Type u} [Field k] [CommRing
   · intro j
     have := congrArg ψ (show θ (algebraMap A _ (E.coord (J j))) = P0 (E.constantMap g J (E.coord (J j))) +
       t ^ M * P0 (MvPolynomial.X j) from hJ j)
-    rw [hψθ, map_add, map_mul, map_pow, hψt] at this
+    rw [hψθ, RingHom.map_add, map_mul, map_pow, hψt] at this
     exact this
   · intro i hi
     have := congrArg ψ (show θ (algebraMap A _ (E.coord i)) = P0 (E.constantMap g J (E.coord i)) from hO i hi)
@@ -355,14 +355,14 @@ theorem arcLiftToFittingChart_of_comparison {k B A : Type u} [Field k] [CommRing
         by_cases hi : i ∈ Set.range J
         · obtain ⟨j, rfl⟩ := hi
           rw [show θ (algebraMap A _ (E.coord (J j))) = P0 (E.constantMap g J (E.coord (J j))) +
-            t ^ M * P0 (MvPolynomial.X j) from hJ j, map_add, map_mul, map_pow, hψ'c, hψ't, hψ'X]
+            t ^ M * P0 (MvPolynomial.X j) from hJ j, RingHom.map_add, map_mul, map_pow, hψ'c, hψ't, hψ'X]
           exact (hJ' j).symm
         · rw [show θ (algebraMap A _ (E.coord i)) = P0 (E.constantMap g J (E.coord i)) from hO i hi, hψ'c]
           exact (hO' i hi).symm
       · intro a
         show residue (ψ' (θ (algebraMap A _ a))) = _
         have h1 := map_dvd ψ' (Ideal.mem_span_singleton.mp (hmod a))
-        rw [map_sub, hψ't] at h1
+        rw [RingHom.map_sub, hψ't] at h1
         change y.toAlgHom E.parameter ∣ ψ' (θ (algebraMap A _ a)) - ψ' (P0 (E.constantMap g J a)) at h1
         rw [hψ'c] at h1
         rw [residue_eq_of_dvd_sub hyT1 h1]

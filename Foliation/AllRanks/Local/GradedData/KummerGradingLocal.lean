@@ -101,7 +101,7 @@ theorem kummerNormalisationGraded : KummerNormalisationGraded.{u} := by
       intro χ ψ h
       have := hrep χ
       rw [h, hrep ψ] at this
-      exact ULift.ext _ _ this.symm
+      exact ULift.ext this.symm
     obtain ⟨hhom, hsum⟩ := sum_characterProjector_eq H hrep ⟨h, hh⟩
     refine ⟨Finset.univ.image rep, fun a => characterProjector n (inertiaSubgroup y M) a h, fun a ha => ?_, ?_⟩
     · obtain ⟨χ, -, rfl⟩ := Finset.mem_image.1 ha

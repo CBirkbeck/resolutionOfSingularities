@@ -24,7 +24,7 @@ def components (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) :
 
 noncomputable def tropicalization (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) (m : K) : components V π R → ℤ := fun ξ => ord π ξ.1 m
 
-def monomialLattice (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) : AddSubgroup (components V π R → ℤ) :=
+noncomputable def monomialLattice (V : PointSpace k K) (π : IdealSheaf k K) (R : Subalgebra k K) : AddSubgroup (components V π R → ℤ) :=
   AddSubgroup.closure (tropicalization V π R '' boundaryMonoid π R)
 
 noncomputable def weightedOrderSum (V : PointSpace k K) (π : IdealSheaf k K) (η : Subalgebra k K) (w : components V π η → ℚ) (m : K) : ℚ :=

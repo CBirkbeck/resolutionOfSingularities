@@ -324,7 +324,7 @@ theorem ClassDD.io_eq_of_fs (hD₁ : IsClassDD D₁) (hD₂ : IsClassDD D₂) (g
     intro x hx
     rw [Ideal.mem_comap, RingHom.comp_apply]
     exact map_nonunit ι₂ _ (map_nonunit ρ x hx)
-  have : IsLocalHom θ := ((local_hom_TFAE θ).out 2 0).mp hθm
+  have : IsLocalHom θ := ((local_hom_TFAE θ).out 3 1).mp hθm
   set j : ResidueField D₁ →+* ResidueField D₂ := ResidueField.map θ with hjdef
   obtain ⟨n, φ₁, hφ₁, -⟩ := ClassDD.exists_isReductionProjection hD₁
   have hφ₁loc := hφ₁.isProjection.isLocalHom

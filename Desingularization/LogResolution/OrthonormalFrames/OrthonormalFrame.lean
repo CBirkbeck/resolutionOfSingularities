@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.DeckTransformation
 import Desingularization.LogResolution.PurelyInseparableApproximation.OrthonormalFlagBasis
 import Desingularization.LogResolution.UniformizationStates.FrameMatrices

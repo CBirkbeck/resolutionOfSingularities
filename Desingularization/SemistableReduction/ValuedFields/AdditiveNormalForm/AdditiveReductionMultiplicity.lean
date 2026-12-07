@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.Linearization
 open MvPolynomial
 
@@ -73,7 +74,7 @@ lemma reduction_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin
     addOne p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_reduction_X d α l i hi, h0, coeff_zero]
+  rw [← coeff_reduction_X d α l i hi, h0, MvPolynomial.coeff_zero_apply]
 
 theorem reduction_isAdditive : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), multiplicity d α ≤ n → (∃ l, action d α l) →
     group p (addOne p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by

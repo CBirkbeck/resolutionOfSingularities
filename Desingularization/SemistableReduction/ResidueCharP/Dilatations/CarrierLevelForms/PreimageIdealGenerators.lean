@@ -55,7 +55,7 @@ theorem imageSubalgebra_mem_spec [Desingularization.PerfectBaseField kk] (hρ : 
     · left; exact VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hRξ h
     · right
       have h1 := VerticalResolutionHypotheses.isUnitIn_imageSubalgebra_of_isUnitIn (ρ := X.ρ) hRξ h
-      have e : X.ρ ⟨1 - (w : X.L.FormField), hRξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← map_sub]; rfl
+      have e : X.ρ ⟨1 - (w : X.L.FormField), hRξ h.1⟩ = 1 - X.ρ w := by rw [← map_one X.ρ, ← RingHom.map_sub]; rfl
       rw [e] at h1; exact h1
   · obtain ⟨w, hw, rfl⟩ := VerticalResolutionHypotheses.exists_mem_of_mem_imageSubalgebra hρ hx
     obtain ⟨a, haO, b, hbO, hbU, hw'⟩ := hl.2 w hw
@@ -96,7 +96,7 @@ theorem preimageIdeal_eq_span_of_not_le (hρ : IsResidueMap X.L X.ξ X.ρ) {J' :
       exact h0
     have := mul_mem_span (R.mul_mem hx hbu.2.2) (Submodule.subset_span hbS)
     rwa [mul_assoc, inv_mul_cancel₀ hbu.2.1, mul_one] at this
-  · exact fun hx => span_subset_of_subset (fun f hf => hl.1 hf.1) hx
+  · exact fun hx => span_subset_of_subset (by intro f hf; exact hl.1 hf.1) hx
 
 theorem mem_preimageIdeal_of_mem_span {J' : Desingularization.LogRegularModels.IdealSheaf kk X.K'} {O R : Subalgebra X.L.valuation.integer X.L.FormField}
     (hl : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.IsLocalizationOf O R) (hRξ : R ≤ X.ξ) {Z : Set X.K'}

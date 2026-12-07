@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.HahnFieldEmbeddings.HenselianValues
 import Desingularization.HenselianFunctions.HenselianFunctionAxioms
 import Desingularization.LogResolution.StableChartRefinement.PresentedFunctionTateExpansion

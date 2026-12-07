@@ -18,6 +18,7 @@ open Desingularization.SemistableReduction.TerminalPresentations.ValuationCharts
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
+set_option maxHeartbeats 1800000 in
 theorem exists_basis_valuesMulIndependent_of_rank_succ (hG : Desingularization.SemistableReduction.PositiveCharUniformization.IsAlgClosedNontrivialCountableValued (w.comap (algebraMap k Ω))) (hPM : PerronMultiplicative k Ω w)
     {r : ℕ} {x : Fin r → Ω} (hx : ∀ i, x i ≠ 0) {u : Ω} (hu : u ≠ 0)
     (hk0 : ∀ v : Option (Fin r) → ℤ, (∃ γ : k, γ ≠ 0 ∧ w (laurentMonomial (optionVariables u x) v) = w (algebraMap k Ω γ)) → v = 0)
@@ -88,7 +89,7 @@ theorem exists_basis_valuesMulIndependent_of_rank_succ (hG : Desingularization.S
   set x' : Fin r' → Ω := fun j => algebraMap k Ω (sc j) * X j with hx'def
   have hx'0 : ∀ j, x' j ≠ 0 := fun j => mul_ne_zero ((_root_.map_ne_zero _).2 (hsc0 j)) (hX0 j)
   have hP0 : 0 < ∏ j, w (x' j) := Finset.prod_pos fun j _ => hs0pos.trans (hsc1 j)
-  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one (fun _ _ => zero_le) fun j _ => (hsc2 j).le
+  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => (hsc2 j).le
   obtain ⟨π', hπ', hπ1, hπ2⟩ := exists_valuation_algebraMap_mem_Ioo hG (mul_pos hs0pos hP0)
     (mul_lt_of_lt_one_left hP0 hs0')
   have hprodne : ∏ j, x' j ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => hx'0 j
@@ -111,18 +112,25 @@ theorem exists_basis_valuesMulIndependent_of_rank_succ (hG : Desingularization.S
     have hPne' : algebraMap k Ω (∏ j, sc j ^ b.repr v (.inl j)) ≠ 0 := (_root_.map_ne_zero _).2 (hPne _)
     rw [hdec0, hmonx', map_div₀, map_one]
     field_simp
-  refine ⟨r', π', ϖ, x0', x', hr', hπ', hπlt, hprod, hx0w2, hϖ, hϖ2,
+  have hmem : ∀ m ∈ Λ, ∃ g ∈ Desingularization.SemistableReduction.TerminalPresentations.ChartDescent.modelSubalgebra (k := k) w x0' x',
+      algebraMap k Ω m.1 * laurentMonomial (optionVariables u x) m.2 = algebraMap k Ω ϖ * g := by
+    intro m hm
+    let c : k := m.1 * (1 / ∏ j, sc j ^ αof m j)
+    have h1 : algebraMap k Ω m.1 * laurentMonomial (optionVariables u x) m.2 =
+        algebraMap k Ω c * laurentMonomial x' (αof m) := by
+      rw [hdec m.2]
+      simp only [c, map_mul, hαof]
+      ring
+    have hlt : w (algebraMap k Ω c * laurentMonomial x' (αof m)) <
+        w (algebraMap k Ω ϖ) * s0 ^ shiftedMonomialDegree (αof m) := by
+      rw [← h1]
+      exact hΛs s0 le_rfl m hm
+    obtain ⟨g, hg, heg⟩ := exists_mem_modelSubalgebra_of_valuation_lt (w := w) (s := s0) (γ := c)
+      hx'0 hπ' hprod (le_of_lt hx0w1) (fun i => (hsc1 i).le) hϖ (αof m) hlt
+    exact ⟨g, hg, h1.trans heg⟩
+  exact ⟨r', π', ϖ, x0', x', hr', hπ', hπlt, hprod, hx0w2, hϖ, hϖ2,
     fun i => ⟨hx'0 i, hsc2 i, sc i, b (.inl i), hsc0 i, rfl⟩, valuesMulIndependent_algebraMap_mul hind hsc0,
-    fun v => ⟨_, _, one_div_ne_zero (hPne _), hdec v⟩, fun m hm => ?_, b, sc, fun j => ⟨hsc0 j, rfl⟩, hfac⟩
-  obtain ⟨γm, vm⟩ := m
-  have hγm : γm ≠ 0 := (hΛ _ hm).1
-  have h1 : algebraMap k Ω γm * laurentMonomial (optionVariables u x) vm =
-      algebraMap k Ω (γm * (1 / ∏ j, sc j ^ b.repr vm (.inl j))) * laurentMonomial x' (fun j => b.repr vm (.inl j)) := by
-    rw [hdec vm, map_mul]; ring
-  rw [h1]
-  refine exists_mem_modelSubalgebra_of_valuation_lt hx'0 hπ' hprod (le_of_lt hx0w1) (fun i => (hsc1 i).le) hϖ _ ?_
-  rw [← h1]
-  exact hΛs s0 le_rfl _ hm
+    fun v => ⟨_, _, one_div_ne_zero (hPne _), hdec v⟩, hmem, b, sc, fun j => ⟨hsc0 j, rfl⟩, hfac⟩
 
 end Desingularization.SemistableReduction.TerminalPresentations.LocalUniformization.LaurentMonomialValuation
 

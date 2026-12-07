@@ -17,7 +17,7 @@ variable {k : Type u} [Field k] {vk : Valuation k ℝ≥0} {K : Type u} [Field K
 noncomputable def ValuedFunctionFieldModel.stalkSubalgebra {S : Scheme.{u}} [IsIntegral S] (M : ValuedFunctionFieldModel S vk K) (x : S) : Subalgebra vk.integer K :=
   Algebra.adjoin vk.integer (Set.range fun a : S.presheaf.stalk x => M.φ ((Desingularization.SemistableReduction.SchemeModels.stalkToFunctionField x).hom a))
 
-def ValuedFunctionFieldModel.stalkSpace {S : Scheme.{u}} [IsIntegral S] (M : ValuedFunctionFieldModel S vk K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace vk K := Set.range M.stalkSubalgebra
+noncomputable def ValuedFunctionFieldModel.stalkSpace {S : Scheme.{u}} [IsIntegral S] (M : ValuedFunctionFieldModel S vk K) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace vk K := Set.range M.stalkSubalgebra
 
 noncomputable def ValuedFunctionFieldModel.baseFunction {Z : Scheme.{u}} [IsIntegral Z] (M : ValuedFunctionFieldModel Z vk K) {O' : Type u} [CommRing O']
     (pz : Z ⟶ Spec (CommRingCat.of O')) (y : O') : K :=

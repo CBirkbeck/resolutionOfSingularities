@@ -78,6 +78,12 @@ theorem localizationHeightLeOneIsRankOne_valuation {kk : Type u} [Field kk] (g :
     have i2 : IsNoetherianRing (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) := HeightOneLocalization.isNoetherianRing_restrictSubalgebra_localizationAt L A hA.1 hch p hp
     have i3 : IsFractionRing (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) L.FormField := HeightOneLocalization.isFractionRing_restrictSubalgebra L A _ hA hch hle
     have i4 : IsIntegrallyClosed (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) := HeightOneLocalization.isIntegrallyClosed_restrictSubalgebra L _ hN
+    let S := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p
+    let R := L.restrictSubalgebra S
+    letI : CommRing S := S.toCommRing
+    letI : CommRing R := R.toCommRing
+    letI : Module.Flat R S := i1
+    letI : Algebra.HasGoingDown R S := Algebra.HasGoingDown.of_flat
     have hq0 : P.under (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) ≠ ⊥ := by
       intro hb
       have hm : (⟨y', by show L.incl y' ∈ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p; rw [hy']; exact y.2⟩ : L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) ∈

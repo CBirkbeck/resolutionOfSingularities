@@ -95,7 +95,7 @@ lemma prod_remainder (R : Fin n → Fin p) : ∏ m, ringGenerator (Ω := Ω) m ^
   apply Subtype.ext
   show _ = (monomial (residueIndex R) 1 : MvPowerSeries (Fin n) Ω)
   rw [← monomial_eq_X_pow R]
-  simp only [SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow, ringGenerator]
+  simp only [SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, ringGenerator]
 
 lemma monotone_psi (R : Fin n → Fin p) :
     (∏ m, inverseMap n Ω (ringGenerator m) ^ (R m : ℕ)) = inverseMap n Ω (ringMaximalIdeal R) := by

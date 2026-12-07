@@ -155,7 +155,7 @@ theorem exists_uniform_exponents_generatorChart {J : _root_.Desingularization.Lo
 
 variable {M₀} {J : _root_.Desingularization.LogRegularModels.IdealSheaf k K} {I₀ : X₀.IdealSheafData}
 
-def _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.GeneratorChart.generatorProducts (ch : _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.GeneratorChart M₀ J I₀) (s d : ℕ) : Set K :=
+noncomputable def _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.GeneratorChart.generatorProducts (ch : _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.GeneratorChart M₀ J I₀) (s d : ℕ) : Set K :=
   _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.powSpanMulIntegralClosure (SectionSubalgebras.sectionsSubalgebra M₀ ch.U ch.hη) (_root_.Desingularization.LogRegularModels.normalization (SectionSubalgebras.sectionsSubalgebra M₀ ch.U ch.hη)) ch.c ch.S s d
 
 theorem integralClosurePowSpan_subset_normalization [Desingularization.PerfectBaseField k] (ch : _root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.GeneratorChart M₀ J I₀) (d : ℕ) :
@@ -209,7 +209,7 @@ theorem isCoherentIdeal_pullback_idealOfIdealSheaf [Desingularization.PerfectBas
     ⟨ch.csub.trans (_root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.le_normalization _), fun R hR => ?_⟩, ch.cne⟩
   exact pullback_idealOfIdealSheaf_eq_spanIn M₀ I₀ ch.U.2 ch.hη ch.cgen (Localizations.mem_spec_iff.1 hR).1 ((_root_.Desingularization.SemistableReduction.FamilyLocalUniformization.RegularSncBlowups.IntegralClosureBlowup.le_normalization _).trans (Localizations.le_of_mem_spec hR))
 
-def powMulIntegralClosurePowIdeal (M₀ : FunctionFieldModel X₀ k K) (I₀ : X₀.IdealSheafData) (J : _root_.Desingularization.LogRegularModels.IdealSheaf k K) (s d : ℕ) : _root_.Desingularization.LogRegularModels.IdealSheaf k K :=
+noncomputable def powMulIntegralClosurePowIdeal (M₀ : FunctionFieldModel X₀ k K) (I₀ : X₀.IdealSheafData) (J : _root_.Desingularization.LogRegularModels.IdealSheaf k K) (s d : ℕ) : _root_.Desingularization.LogRegularModels.IdealSheaf k K :=
   mulIdeal (powIdeal (_root_.Desingularization.LogRegularModels.pullback M₀.spaceOfStalks (M₀.idealOfIdealSheaf I₀)) s) (integralClosureIdeal (powIdeal J d))
 
 theorem isCoherentIdeal_powMulIntegralClosurePowIdeal [Desingularization.PerfectBaseField k] (hV : _root_.Desingularization.LogRegularModels.IsNormalVariety (Normalization.normalizationModel M₀ hNF).spaceOfStalks) (hJ : _root_.Desingularization.LogRegularModels.IsCoherentIdeal (Normalization.normalizationModel M₀ hNF).spaceOfStalks J)

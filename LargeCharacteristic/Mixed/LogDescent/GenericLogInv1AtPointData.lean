@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Mixed.LogDescent.GenericLogSpread
 import LargeCharacteristic.Mixed.LogDescent.Steps
 import LargeCharacteristic.Mixed.LogDescent.Completion
@@ -255,7 +256,7 @@ private theorem genericLogInv1AtPointData_chi_algebraMap (htz : t ∉ z) (b : B)
 
 private theorem genericLogInv1AtPointData_chi_injective (hPz : P ≤ z) (htz : t ∉ z) :
     Function.Injective (genericLogInv1AtPointData_chi t P z htz) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro v hv
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective v
   obtain ⟨⟨b0, s⟩, hb⟩ := IsLocalization.surj (Submonoid.powers t) b
@@ -270,7 +271,7 @@ private theorem genericLogInv1AtPointData_chi_injective (hPz : P ≤ z) (htz : t
   have hdisj : Disjoint (z.primeCompl : Set B) (P : Set B) :=
     Set.disjoint_left.mpr fun x hx hxP => hx (hPz hxP)
   have h3 : b0 ∈ P := by
-    rw [← IsLocalization.comap_map_of_isPrime_disjoint z.primeCompl (Localization.AtPrime z) (inferInstance : P.IsPrime) hdisj]
+    rw [← IsLocalization.under_map_of_isPrime_disjoint z.primeCompl (Localization.AtPrime z) (inferInstance : P.IsPrime) hdisj]
     exact h2
   have hu : IsUnit (algebraMap B (Localization.Away t) (s : B)) := IsLocalization.map_units _ s
   rw [Ideal.Quotient.eq_zero_iff_mem, ← Ideal.mul_unit_mem_iff_mem _ hu, hb]

@@ -24,7 +24,7 @@ theorem _root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularit
 theorem _root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.mk_X_sq_eq_algebraMap {r : ℕ} (a : Fin r → T) (D : Fin r) :
     (Ideal.Quotient.mk (_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.squareRootIdeal T a) (X D)) ^ 2 = algebraMap T (_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.SquareRootQuotient T a) (a D) := by
   have h : algebraMap T (_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.SquareRootQuotient T a) (a D) = Ideal.Quotient.mk (_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.squareRootIdeal T a) (C (a D)) := rfl
-  rw [h, ← sub_eq_zero, ← map_pow, ← map_sub, Ideal.Quotient.eq_zero_iff_mem]
+  rw [h, ← sub_eq_zero, ← map_pow, ← RingHom.map_sub, Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span ⟨D, rfl⟩
 
 variable {r : ℕ} (a : Fin (r + 1) → T)
@@ -51,7 +51,7 @@ noncomputable def _root_.Desingularization.FunctorialResolution.SquareRootCharts
       · change aeval (_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.adjoinRootValues a) (X i.succ ^ 2 - C (a i.succ)) = 0
         rw [map_sub, map_pow, aeval_X, aeval_C]
         simp only [_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.adjoinRootValues, Fin.cases_succ]
-        rw [_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.algebraMap_adjoinRoot_eq_of, ← map_pow, ← map_sub, _root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.mk_X_sq_eq_algebraMap (Fin.tail a) i,
+        rw [_root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.algebraMap_adjoinRoot_eq_of, ← map_pow, ← RingHom.map_sub, _root_.Desingularization.FunctorialResolution.SquareRootCharts.Regularity.mk_X_sq_eq_algebraMap (Fin.tail a) i,
           show Fin.tail a i = a i.succ from rfl, sub_self, map_zero]
     exact fun x hx => hle hx)
 

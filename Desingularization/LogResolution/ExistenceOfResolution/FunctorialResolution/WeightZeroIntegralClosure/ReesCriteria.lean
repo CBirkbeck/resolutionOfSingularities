@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     simp only [e1, e2]
   rw [hr]
   rw [Nat.sub_self, hn, hp.coeff_natDegree, ← hn] at h1
-  simp only [OneMemClass.coe_one, coeff_one_zero, one_mul] at h1
+  simp only [OneMemClass.coe_one, AddMonoidAlgebra.coeff_one_zero, one_mul] at h1
   rw [add_comm]
   exact h1
 

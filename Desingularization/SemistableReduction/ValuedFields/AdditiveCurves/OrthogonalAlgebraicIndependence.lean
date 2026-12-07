@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.SemistableModel.InfinitePerfectField
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ValuedChartWindows
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.InitialWeight

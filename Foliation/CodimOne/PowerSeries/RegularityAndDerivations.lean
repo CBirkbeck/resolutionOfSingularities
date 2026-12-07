@@ -104,7 +104,7 @@ theorem derivation_sum_apply {R A M ι : Type*} [CommSemiring R] [CommSemiring A
   rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]; rfl
 
 theorem sum_smul_pderiv_X [DecidableEq σ] (c : σ → MvPowerSeries σ K) (i : σ) :
-    (∑ j, c j • pderiv K j) (X i) = c i := by
+    (∑ j, c j • MvPowerSeries.pderiv (R := K) j) (X i) = c i := by
   rw [derivation_sum_apply]
   simp [Derivation.smul_apply, pderiv_X, Pi.single_apply]
 
@@ -113,7 +113,7 @@ end Der
 theorem derivationsFreeOnPartials : DerivationsFreeOnPartials.{u, v} := by
   intro K _ σ _ _ D
   refine ⟨fun j => D (X j), ?_, fun c hc => funext fun i => ?_⟩
-  · have := derivation_eq_zero_of_X (D - ∑ j, D (X j) • pderiv K j)
+  · have := derivation_eq_zero_of_X (D - ∑ j, D (X j) • MvPowerSeries.pderiv (R := K) j)
       (fun i => by rw [Derivation.sub_apply, sum_smul_pderiv_X, sub_self])
     exact sub_eq_zero.mp this
   · show c i = D (X i)

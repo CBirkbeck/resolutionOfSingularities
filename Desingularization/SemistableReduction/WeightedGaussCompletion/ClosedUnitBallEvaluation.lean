@@ -36,6 +36,7 @@ theorem eval_derivative_toClosedUnitBall (f : K[X]) (hf : ∀ i, ‖f.coeff i‖
   rw [eval_map]
   exact (Polynomial.eval₂_at_apply (closedUnitBall : Subring K).subtype x).symm
 
+set_option maxHeartbeats 850000 in
 theorem norm_eval_add_sub_eval_sub_derivative_mul_le_sq (f : K[X]) (hf : ∀ i, ‖f.coeff i‖ ≤ 1) {x y : K} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) :
     ‖f.eval (x + y) - f.eval x - f.derivative.eval x * y‖ ≤ ‖y‖ ^ 2 := by
   set g := toClosedUnitBall f hf

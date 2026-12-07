@@ -32,7 +32,15 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.ChartRatios.
   let ψ : S →+* integralClosure T L := (algebraMap S L).codRestrict (integralClosure T L) fun x => hST x x.2
   have h1 : IsIntegral (integralClosure T L) y :=
     IsIntegral.map_of_comp_eq ψ (RingHom.id L) (RingHom.ext fun _ => rfl) hy
-  exact isIntegral_trans y h1
+  let C := integralClosure T L
+  letI aRC : Algebra T C := C.algebra
+  letI aCL : Algebra C L := C.toAlgebra
+  let aRL : Algebra T L := T.toAlgebra
+  letI : @IsScalarTower T C L aRC.toSMul aCL.toSMul aRL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq T C L T.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCL aRL (fun _ => rfl)
+  letI : Algebra.IsIntegral T C := integralClosure.algebraIsIntegral
+  exact isIntegral_trans (R := T) (A := C) y h1
 
 variable {A : Type u} [CommRing A] [IsDomain A] {r : ℕ}
 

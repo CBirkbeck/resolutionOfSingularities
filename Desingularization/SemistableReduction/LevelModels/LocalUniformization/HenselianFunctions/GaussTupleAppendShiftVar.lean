@@ -92,16 +92,25 @@ theorem adjoinParams_map_le_adjoin_evalThroughPoint (j : Ω ≃ₐ[k] Ω) (hja :
     have e : P.1 ⟨a i, Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.GenericPush.param_mem_productChartRing X.C₁ i⟩ = a i := by rw [l]; exact hja i
     rw [← e]; exact memC _
 
+set_option maxHeartbeats 850000 in
 theorem isGaussTuple_append_parameter_mul_of_liesOver (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (hja : ∀ i, j (a i) = a i) (P : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.ChartPoint Z)
     (hP : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.LiesOver Z ((AlgHom.restrictScalars (Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω)) (j : Ω →ₐ[k] Ω)).comp (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.productChartRing Z.R₁ a).val) P) (s : Fin X.e → Ω) (hs : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.IsGenericParameter Z P s) :
     Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsGaussTuple (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω) (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)).val (Fin.append a fun i => s i * P.2 0) 1 := by
-  have hGa : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsGaussTuple (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω) (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)).val a 1 := by
-    have h := Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.CompatibleIsometry.isGaussTuple_map_of_isometry Z.Qb.fieldRange (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialElements.isGaussTuple_extensionEmbedding_fieldRange Z) j hj
-    rwa [show (fun i => j (a i)) = a from funext hja] at h
-  have hGs : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsGaussTuple (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω) (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.adjoinParams (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)) a).val (fun i => s i * P.2 0) 1 :=
-    Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.CompatibleIsometry.isGaussTuple_of_ring ((Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialElements.evalThroughPoint P.1 P.2 : _ →ₐ[Desingularization.SemistableReduction.TerminalPresentations.ValuationChartsAndHenselization.groundValuationRing k (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω)] Ω) : _ →+* Ω) _
-      (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.CompatibleIsometry.exists_eq_div_of_le_adjoin_range (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialElements.evalThroughPoint P.1 P.2) _ (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.BallDynamics.CompatibleIsometry.adjoinParams_map_le_adjoin_evalThroughPoint j hja P hP)) _ hs.2.1 (fun q d => hs.2.2 q d)
-  have h := Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.isGaussTuple_append hGa hGs
+  let F : IntermediateField k Ω := Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)
+  let x : Fin X.e → Ω := fun i => s i * P.2 0
+  have ha : (fun i => j (a i)) = a := funext hja
+  have hGa : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsGaussTuple (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω) F.val a 1 := by
+    rw [← ha]
+    exact isGaussTuple_map_of_isometry Z.Qb.fieldRange
+      (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialElements.isGaussTuple_extensionEmbedding_fieldRange Z) j hj
+  let G : IntermediateField k Ω := Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.adjoinParams F a
+  let ev := Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.MonomialElements.evalThroughPoint P.1 P.2
+  have hle : G ≤ IntermediateField.adjoin k (Set.range ev) :=
+    adjoinParams_map_le_adjoin_evalThroughPoint j hja P hP
+  have hfr := exists_eq_div_of_le_adjoin_range ev G hle
+  have hGs : Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.IsGaussTuple (Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.normValuation Ω) G.val x 1 :=
+    isGaussTuple_of_ring ev.toRingHom G hfr x hs.2.1 (fun q d => hs.2.2 q d)
+  have h := Desingularization.SemistableReduction.TerminalPresentations.ValuationAtlases.CompatibleFamilies.isGaussTuple_append (L := F) (x := a) (y := x) hGa hGs
   have e : (Fin.append (1 : Fin N → ℝ≥0) (1 : Fin X.e → ℝ≥0)) = 1 := by
     funext i
     induction i using Fin.addCases with

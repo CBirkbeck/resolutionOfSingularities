@@ -41,7 +41,7 @@ theorem isNonunitIn_of_sum_mul_mem_sq_of_regularParams {St Sp : Subalgebra k E} 
   have hli := (linearIndependent_cotangent_of_regularParams y hspan hdim hy).comp φ hφ
   let g : ι' → St := fun a => ⟨cf a, hle (hcf a)⟩
   have hsumE : ((∑ a, g a * y (φ a) : St) : E) = ∑ a, cf a * roots a := by
-    rw [AddSubmonoidClass.coe_finset_sum]
+    rw [AddSubmonoidClass.coe_finsetSum]
     exact Finset.sum_congr rfl fun a _ => by rw [Subalgebra.coe_mul, hroot]
   have hsum : incl w = ∑ a, g a * y (φ a) := by
     apply Subtype.ext

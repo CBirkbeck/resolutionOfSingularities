@@ -905,6 +905,7 @@ theorem exists_valueGroup_basis (B : Subfield E) (hB : (B : Set E) = closure (D.
     exact Real.log_injOn_pos (norm_pos_iff.2 he) (norm_pos_iff.2 (intMonomial_ne_zero_of_forall_ne_zero z hz0 _)) h4
   · refine ⟨φ (v j), ?_⟩
     apply Real.log_injOn_pos (pow_pos (norm_pos_iff.2 (hz0 j)) N) (norm_pos_iff.2 (D.intMonomial_valueGenerators_ne_zero _))
+    change Real.log (‖z j‖ ^ N) = Real.log ‖intMonomial D.x (φ (v j))‖
     rw [Real.log_pow, D.log_norm_intMonomial_eq_logNormMonomial, hφ, hzv]
 
 end GaussPBasisData

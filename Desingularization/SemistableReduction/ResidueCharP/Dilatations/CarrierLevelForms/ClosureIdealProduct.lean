@@ -138,9 +138,9 @@ theorem isMonomialIdeal_of_principal_of_pow_mem {π J : IdealSheaf vk F} {R : Su
   · exact span_subset_of_subset_span (Set.singleton_subset_iff.2 (subset_span ⟨subset_span (Set.mem_singleton g), hm⟩))
   · exact span_subset_of_subset_span (fun y hy => hy.1)
 
-def unitIdeal : IdealSheaf vk F := fun R => (R : Set F)
+noncomputable def unitIdeal : IdealSheaf vk F := fun R => (R : Set F)
 
-def closureProdIdeal (l : List (Subalgebra vk.integer F)) : IdealSheaf vk F := l.foldr (fun a J => idealMul (Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal a) J) unitIdeal
+noncomputable def closureProdIdeal (l : List (Subalgebra vk.integer F)) : IdealSheaf vk F := l.foldr (fun a J => idealMul (Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal a) J) unitIdeal
 
 theorem closureIdealProd_cons (a : Subalgebra vk.integer F) (l : List (Subalgebra vk.integer F)) : closureProdIdeal (a :: l) = idealMul (Desingularization.SemistableReduction.TerminalPresentations.SemistableBlowups.closureIdeal a) (closureProdIdeal l) := rfl
 

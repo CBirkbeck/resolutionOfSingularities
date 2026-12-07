@@ -488,7 +488,7 @@ theorem toricRefinement : ToricRefinement k := by
     have hc : c = ∑ i, c i • (Pi.single i 1 : Fin C.r → ℤ) := by
       ext l; simp [Finset.sum_apply, Pi.single_apply]
     conv_lhs => rw [hc]
-    simp only [hco, map_sum, map_zsmul, Finsupp.finset_sum_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [hco, map_sum, map_zsmul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul]
   have co_one : ∀ j, 1 ≤ co (fun _ => 1) j := by
     intro j
     rw [co_lin]
@@ -514,7 +514,8 @@ theorem toricRefinement : ToricRefinement k := by
     rw [← Int.toNat_of_nonneg (hc j), natCast_zsmul]
     exact AddSubmonoid.nsmul_mem _ (AddSubmonoid.subset_closure (Set.mem_range_self (f := fun j => b (.inl j)) j)) _
   have hFG : Q'.FG := by
-    refine ⟨Finset.univ.image fun j => b (.inl j), ?_⟩
+    let G := Finset.univ.image fun j => b (.inl j)
+    refine (AddSubmonoid.fg_iff Q').2 ⟨(G : Set _), ?_, G.finite_toSet⟩
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; exact hQ'cl.symm
   have hsat : ∀ c, ∀ n : ℕ, 0 < n → n • c ∈ Q' → c ∈ Q' := by
     intro c n hn hc j
@@ -648,7 +649,7 @@ theorem toricRefinement : ToricRefinement k := by
       set d := ∑ j, c' j • b (.inl j) with hd
       have hcod : co d = c' := by
         ext j
-        simp only [hco, hd, map_sum, map_zsmul, Finsupp.finset_sum_apply, Finsupp.smul_apply,
+        simp only [hco, hd, map_sum, map_zsmul, Finsupp.finsetSum_apply, Finsupp.smul_apply,
           Module.Basis.repr_self, smul_eq_mul]
         simp [Finsupp.single_apply]
       have h1 : ∏ i, η.v (C.x i) ^ d i = 1 := by

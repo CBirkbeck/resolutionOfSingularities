@@ -110,7 +110,7 @@ theorem exists_isGeneratedOn_exponentComponent_isHomogeneous (L : LocalAlgebraIn
       rw [e]
       exact mul_mem_spanIn hsb.2.2 (spanIn_subset_spanIn_of_le hA0R1 hm)
     · intro x hx
-      refine ⟨spanIn_subset_of_subset (fun y hy => hA0R1 hy.1) hx, fun R'' hR'' hle => ?_⟩
+      refine ⟨spanIn_subset_of_subset (by intro y hy; exact hA0R1 hy.1) hx, fun R'' hR'' hle => ?_⟩
       have hspec := hCpts R'' hR'' ((Subalgebra.map_mono hA0R1).trans hle)
       have h2 : i x * vd ∈ Desingularization.LogRegularModels.spanIn R'' ((fun y => y * vd) '' (i '' Mh)) := mul_mem_spanIn_image_mul vd (map_mem_spanIn_image i hle hx)
       rw [← (L.idls.at_pt (isOpenSubspace_self L B.F.var) hΦi hR'').2.1]

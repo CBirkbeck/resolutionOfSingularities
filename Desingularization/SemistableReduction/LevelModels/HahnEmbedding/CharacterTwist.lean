@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.HahnEmbedding.UnitCharacters
 open Polynomial
 universe u

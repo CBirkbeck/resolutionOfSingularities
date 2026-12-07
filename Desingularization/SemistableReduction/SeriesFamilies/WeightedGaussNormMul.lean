@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.SeriesFamilies.WeightedGaussNorm
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.BallFamilies.CubeGaussExtension

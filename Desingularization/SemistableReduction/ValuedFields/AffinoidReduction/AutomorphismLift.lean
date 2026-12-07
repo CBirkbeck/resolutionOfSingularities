@@ -16,7 +16,7 @@ noncomputable def inlMap (J : Fin n ⊕ Fin 0 →₀ ℕ) : Fin n →₀ ℕ :=
 lemma mapDomain_restrictInl (J : Fin n ⊕ Fin 0 →₀ ℕ) : Finsupp.mapDomain Sum.inl (inlMap J) = J := by
   ext x
   rcases x with m | z
-  · rw [Finsupp.mapDomain_apply Sum.inl_injective]; rfl
+  · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]; rfl
   · exact z.elim0
 
 lemma coeff_subst_inl_zero (f : MvPowerSeries (Fin n) R) (J : Fin n ⊕ Fin 0 →₀ ℕ) :

@@ -21,7 +21,7 @@ lemma norm_unit_le (u : Fin j → K') (hO : IsOrthogonalBasis p u) (i : Fin j) :
 lemma mu_le (u : Fin j → K') (hO : IsOrthogonalBasis p u) (I : Fin j → Fin p) : ‖(mu u I : E)‖ ≤ 1 := by
   unfold mu
   rw [norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (norm_unit_le u hO i)
 
@@ -29,7 +29,7 @@ lemma supNorm_le (u : Fin j → K') (hO : IsOrthogonalBasis p u) {w : Fin m → 
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : ‖mapOfFun u w α‖ ≤ 1 := by
   unfold mapOfFun
   rw [norm_mul, norm_prod]
-  refine mul_le_one₀ (mu_le u hO _) (by positivity) (Finset.prod_le_one (fun _ _ => norm_nonneg _)
+  refine mul_le_one₀ (mu_le u hO _) (by positivity) (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)
     fun k _ => by
       rw [norm_pow]
       exact pow_le_one₀ (norm_nonneg _) (hw k))

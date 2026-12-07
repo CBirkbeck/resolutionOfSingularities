@@ -20,7 +20,7 @@ section
 def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.IsWindowDataHom {p : ℕ} [Fact p.Prime] {s : ℕ} (X X' : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.WindowData.{u} p s) (f : X'.V ⟶ X.V) : Prop :=
   _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.IsColoredSncMorphism X.π X'.π X.B X'.B f ∧ X'.Tm = X.Tm.comap f ∧ X'.r0 = X.r0 ∧ f ≫ X.str = X'.str
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltCoordZeroLocus (p : ℕ) {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (l : Fin n) : Set (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S) :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltCoordZeroLocus (p : ℕ) {n : ℕ} {S : Type u} [CommRing S] (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S) (l : Fin n) : Set (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S) :=
   (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltSpec p S).zeroLocus (U := ⊤)
     {(Scheme.ΓSpecIso (CommRingCat.of (S ⧸ Ideal.span {((p : ℕ) : S)}))).inv (Ideal.Quotient.mk _ (C.coord l))}
 
@@ -37,7 +37,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResol
     χ.c ⁻¹' X.B n = ⋃ l ∈ L n, (Spec (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).zeroLocus (U := ⊤)
       {(Scheme.ΓSpecIso (CommRingCat.of (χ.S ⧸ Ideal.span {χ.C.equation p}))).inv (Ideal.Quotient.mk _ (χ.C.coord l))}
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt.colour {p : ℕ} [Fact p.Prime] {S : Type u} [CommRing S] {n s : ℕ} (tb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt p S) (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S)
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt.colour {p : ℕ} [Fact p.Prime] {S : Type u} [CommRing S] {n s : ℕ} (tb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.Tilt p S) (C : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.LogChart n S)
     (L : Fin s → Finset (Fin n)) (m : Fin s) : Set tb.Vb.X :=
   tb.e.hom.base ⁻¹' ⋃ l ∈ L m, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.tiltCoordZeroLocus p C l
 

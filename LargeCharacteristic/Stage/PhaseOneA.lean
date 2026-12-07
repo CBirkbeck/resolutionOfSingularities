@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import LargeCharacteristic.Stage.PhaseOneDefs
 import LargeCharacteristic.Stage.GradedLocal
 import LargeCharacteristic.Stage.PhaseOneTwist
@@ -610,7 +611,7 @@ theorem phaseOne_tau_notMem_sq [IsNoetherianRing R] (hS1 : st.S1) (hS5 : st.S5)
       have hxy : phaseOneA_comp hS (x + y) n = phaseOneA_comp hS x n + phaseOneA_comp hS y n := by
         apply Subtype.ext
         simp [phaseOneA_comp, phaseOneA_component_add]
-      rw [hxy, map_add]
+      rw [hxy, RingHom.map_add]
       exact ⟨fun h => Ideal.add_mem _ ((hx n).1 h) ((hy n).1 h),
         fun h => Ideal.add_mem _ ((hx n).2 h) ((hy n).2 h)⟩
     | smul a x _ hx =>
@@ -620,7 +621,7 @@ theorem phaseOne_tau_notMem_sq [IsNoetherianRing R] (hS1 : st.S1) (hS5 : st.S5)
         apply Subtype.ext
         simp only [phaseOneA_comp, smul_eq_mul, Subalgebra.coe_mul, AddSubmonoidClass.coe_finsetSum]
         exact phaseOneA_component_mul _ _ _
-      rw [hsum, map_sum]
+      rw [hsum, RingHom.map_finsetSum]
       refine ⟨fun hev => Ideal.sum_mem _ fun l _ => ?_, fun hodd => Ideal.sum_mem _ fun l _ => ?_⟩
       · rw [map_mul]
         rcases Int.even_or_odd (l j) with hel | hol
@@ -684,7 +685,7 @@ theorem phaseOne_tau_mem_ideal_iff [IsNoetherianRing R] (hS1 : st.S1) (hS5 : st.
   have hAmap : ((I.ideal (Localization.AtPrime q) a).comap
       (algebraMap st.algebra (Localization.AtPrime q))).map
       (algebraMap st.algebra (Localization.AtPrime q)) = I.ideal (Localization.AtPrime q) a :=
-    IsLocalization.map_comap q.primeCompl _ _
+    IsLocalization.map_under q.primeCompl _ _
   by_cases hall : ∀ g ∈ (I.ideal (Localization.AtPrime q) a).comap
       (algebraMap st.algebra (Localization.AtPrime q)), (g : Laurent R r).IsHomogeneous → g ∈ q
   swap

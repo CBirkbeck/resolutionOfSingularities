@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.PolydiscInvariance.GaussPointLocalStructure
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.FieldOfDefinition
 noncomputable section
@@ -71,7 +72,7 @@ section
 variable {ι : Type} {S : Subalgebra vk.integer K}
 
 theorem coeffsMem_add {P Q : MvPolynomial ι K} (hP : CoeffsMem S P) (hQ : CoeffsMem S Q) : CoeffsMem S (P + Q) :=
-  fun d => by rw [MvPolynomial.coeff_add]; exact S.add_mem (hP d) (hQ d)
+  fun d => by rw [MvPolynomial.coeff_add_apply]; exact S.add_mem (hP d) (hQ d)
 
 theorem coeffsMem_mul {P Q : MvPolynomial ι K} (hP : CoeffsMem S P) (hQ : CoeffsMem S Q) : CoeffsMem S (P * Q) := fun d => by
   classical

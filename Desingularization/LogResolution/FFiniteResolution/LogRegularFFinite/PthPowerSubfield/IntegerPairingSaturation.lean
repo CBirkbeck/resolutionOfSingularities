@@ -77,7 +77,7 @@ theorem exists_bound_mem_of_nsmul_add_mem {r : ℕ} (Q : AddSubmonoid (Fin r →
     (hsat : ∀ a, ∀ n : ℕ, 0 < n → n • a ∈ Q → a ∈ Q) (a : Fin r → ℤ) :
     ∃ N : ℕ, ∀ q : ℕ, N < q → ∀ b, q • b + a ∈ Q → b ∈ Q := by
   classical
-  obtain ⟨T, hT⟩ := hfg
+  obtain ⟨T, hT, -⟩ := hfg.exists_minimal_closure_eq
   let g : Fin T.card → (Fin r → ℤ) := fun j => (T.equivFin.symm j).1
   have hgT : ∀ j, g j ∈ T := fun j => (T.equivFin.symm j).2
   have hTg : ∀ t ∈ T, ∃ j, g j = t := fun t ht => ⟨T.equivFin ⟨t, ht⟩, by simp [g]⟩

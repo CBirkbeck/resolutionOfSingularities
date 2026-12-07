@@ -54,9 +54,20 @@ end
 variable {E : Subalgebra vk.integer K'} (hb : SpecLocalizationProperties vk) {R' : Subalgebra vk.integer K'} (hloc : IsLocalSubalgebra R') (hle : E ≤ R')
   (ht : Transcendental i.fieldRange μ) {M : ℕ} (hM : 0 < M) {c : K} (hu : IsUnitIn E (μ ^ M * i c))
 
+local notation "A₀" => weightZeroSubalgebra i R'
+
+local instance : CommRing A₀ := (weightZeroSubalgebra i R').toCommRing
+local instance : Algebra A₀ K' := (weightZeroSubalgebra i R').toAlgebra
+local instance : IsScalarTower A₀ A₀ K' := IsScalarTower.left A₀
+
+noncomputable abbrev nonUnitWeightSubmodule (l : ℤ) :
+    Submodule (weightZeroSubalgebra i R') K' :=
+  SMul.smul (M := Submodule A₀ A₀) (α := Submodule (weightZeroSubalgebra i R') K')
+    (nonUnitIdeal (i := i) hb hloc) (weightSubmodule i μ R' l)
+
 include ht hle hu hM in
 theorem pow_mul_mem_nonUnitIdeal_smul_weightSubmodule {z : K'} (hzR : z ∈ R') (hzU : ¬ IsUnitIn R' z) {w : ℤ} (hzw : HasWeight i μ w z) {l : ℤ} {b : K'}
-    (hbV : b ∈ weightSubmodule i μ R' l) : z ^ M * b ∈ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' (l + M * w) := by
+    (hbV : b ∈ weightSubmodule i μ R' l) : z ^ M * b ∈ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc (l + M * w) := by
   have hμ : μ ≠ 0 := MuPowerGradings.ne_zero_of_transcendental i μ ht
   set u := μ ^ M * i c with hu_def
   have hu' : IsUnitIn R' u := WeightGenerators.isUnitIn_mono hle hu
@@ -81,32 +92,36 @@ theorem pow_mul_mem_nonUnitIdeal_smul_weightSubmodule {z : K'} (hzR : z ∈ R') 
     ⟨R'.mul_mem (WeightGenerators.zpow_mem_of_isUnitIn hu' w) hbV.1, by
       have := hasWeight_mul i hμ (hasWeight_zpow i hμ huw w) hbV.2; convert this using 1; ring⟩
   have hI : (⟨t, htA⟩ : weightZeroSubalgebra i R') ∈ nonUnitIdeal (i := i) hb hloc := ⟨htR, htI⟩
-  have := Submodule.smul_mem_smul hI hn
+  have := Submodule.smul_mem_smul (I := nonUnitIdeal (i := i) hb hloc) (N := weightSubmodule i μ R' (l + M * w)) hI hn
   rw [Subalgebra.smul_def] at this
   convert this using 1
   show z ^ M * b = t * (u ^ w * b)
   rw [ht_def, mul_assoc, ← mul_assoc (u ^ (-w)), ← zpow_add₀ hu'.2.1, neg_add_cancel, zpow_zero, one_mul]
 
+set_option maxHeartbeats 600000 in
 include ht in
 theorem mul_mem_nonUnitIdeal_smul_weightSubmodule {z : K'} (hzR : z ∈ R') {w : ℤ} (hzw : HasWeight i μ w z) {l : ℤ} {b : K'}
-    (hb' : b ∈ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l) : z * b ∈ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' (l + w) := by
+    (hb' : b ∈ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l) : z * b ∈ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc (l + w) := by
   have hμ : μ ≠ 0 := MuPowerGradings.ne_zero_of_transcendental i μ ht
-  refine Submodule.smul_induction_on hb' (fun a ha n hn => ?_) (fun x y hx hy => ?_)
+  refine Submodule.smul_induction_on (I := nonUnitIdeal (i := i) hb hloc)
+    (N := weightSubmodule i μ R' l)
+    (p := fun y : K' => z * y ∈ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc (l + w))
+    hb' (fun a ha n hn => ?_) (fun x y hx hy => ?_)
   · have e : z * (a • n) = a • (z * n) := by
       simp only [Subalgebra.smul_def, smul_eq_mul]; ring
     rw [e]
-    refine Submodule.smul_mem_smul ha ⟨R'.mul_mem hzR hn.1, ?_⟩
+    refine Submodule.smul_mem_smul (I := nonUnitIdeal (i := i) hb hloc) (N := weightSubmodule i μ R' (l + w)) ha ⟨R'.mul_mem hzR hn.1, ?_⟩
     have := hasWeight_mul i hμ hzw hn.2
     rwa [add_comm] at this
   · rw [mul_add]; exact Submodule.add_mem _ hx hy
 
 theorem smallConstant_mul_mem_nonUnitIdeal_smul {a : K'} (ha : a ∈ smallConstants vk K') (haU : ¬ IsUnitIn R' a) {l : ℤ} {b : K'} (hbV : b ∈ weightSubmodule i μ R' l) :
-    a * b ∈ nonUnitIdeal (i := i) hb hloc • weightSubmodule i μ R' l := by
+    a * b ∈ nonUnitWeightSubmodule (i := i) (μ := μ) hb hloc l := by
   obtain ⟨c₀, hc₀, rfl⟩ := ha
   have hR : algebraMap k K' c₀ ∈ R' := Subalgebra.algebraMap_mem _ (⟨c₀, hc₀.le⟩ : vk.integer)
   have hA : algebraMap k K' c₀ ∈ weightZeroSubalgebra i R' := (mem_weightZeroSubalgebra (μ := μ)).2 ⟨hR, hasWeight_zero_algebraMap c₀⟩
   have hI : (⟨_, hA⟩ : weightZeroSubalgebra i R') ∈ nonUnitIdeal (i := i) hb hloc := ⟨hR, haU⟩
-  have := Submodule.smul_mem_smul hI hbV
+  have := Submodule.smul_mem_smul (I := nonUnitIdeal (i := i) hb hloc) (N := weightSubmodule i μ R' l) hI hbV
   rwa [Subalgebra.smul_def] at this
 
 end Desingularization.SemistableReduction.TerminalPresentations.BallFamilies.HomogeneousLogCoordinates

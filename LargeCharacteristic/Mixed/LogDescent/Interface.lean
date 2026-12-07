@@ -372,12 +372,7 @@ private theorem logO_lv_quotientMap_flat {A B : Type u} [CommRing A] [CommRing B
   have h1 : Module.Flat (A ⧸ I) ((A ⧸ I) ⊗[A] B) := inferInstance
   have h2 : Module.Flat (A ⧸ I) (B ⧸ I.map (algebraMap A B)) :=
     Module.Flat.of_linearEquiv e.toLinearEquiv
-  have h3 := RingHom.flat_algebraMap_iff.mpr h2
-  convert h3 using 1
-  refine RingHom.ext fun x => ?_
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [Ideal.quotientMap_mk]
-  rfl
+  exact RingHom.flat_algebraMap_iff.mpr h2
 
 omit hg in
 private theorem logO_lv_comap_C {O : Type u} [CommRing O] [IsLocalRing O]
@@ -580,7 +575,7 @@ private theorem logO_lv_sep_isPSeparable {O : Type u} [CommRing O] [IsLocalRing 
       (Sum.inl_injective (α := B) (β := Unit))
     exact (isPSeparable_iff_exists_isPBasis i').mpr ⟨B, hB, hsub⟩
   let g0 : Polynomial O →+* F := (algebraMap (MvPolynomial Unit κ) F).comp
-    (((MvPolynomial.pUnitAlgEquiv κ).symm : Polynomial κ →+* MvPolynomial Unit κ).comp
+    ((MvPolynomial.uniqueAlgEquiv κ Unit).symm.toRingHom.comp
       (Polynomial.mapRingHom (residue O)))
   have hker : ∀ s, g0 s = 0 ↔ s ∈ P := by
     intro s
@@ -588,7 +583,7 @@ private theorem logO_lv_sep_isPSeparable {O : Type u} [CommRing O] [IsLocalRing 
       constructor
       · intro hs
         have h2 := IsFractionRing.injective (MvPolynomial Unit κ) F (hs.trans (map_zero _).symm)
-        exact (MvPolynomial.pUnitAlgEquiv κ).symm.injective (h2.trans (map_zero _).symm)
+        exact (MvPolynomial.uniqueAlgEquiv κ Unit).symm.injective (h2.trans (map_zero _).symm)
       · intro hs
         simp only [g0, RingHom.comp_apply, hs, map_zero]
     rw [e1, ← RingHom.mem_ker, Polynomial.ker_mapRingHom, IsLocalRing.ker_residue, ← hP]

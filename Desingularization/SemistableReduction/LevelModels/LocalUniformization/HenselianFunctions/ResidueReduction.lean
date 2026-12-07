@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.LevelModels.LocalUniformization.HenselianFunctions.SmallCoefficients
 noncomputable section
 open scoped NNReal
@@ -42,12 +43,12 @@ theorem reduction_eq_zero_iff {F : (MvPolynomial (Fin n) O')[X]} : reduction (no
     rw [coeff_coeff_mapSubring]
     have := congrArg (fun P => (P.coeff i).coeff β) h
     simp only [reduction, Polynomial.coe_mapRingHom, Polynomial.coeff_map, MvPolynomial.coeff_map, Polynomial.coeff_zero,
-      MvPolynomial.coeff_zero] at this
+      MvPolynomial.coeff_zero_apply] at this
     exact Ideal.Quotient.eq_zero_iff_mem.1 this
   · intro h
     refine Polynomial.ext fun i => MvPolynomial.ext _ _ fun β => ?_
     simp only [reduction, Polynomial.coe_mapRingHom, Polynomial.coeff_map, MvPolynomial.coeff_map, Polynomial.coeff_zero,
-      MvPolynomial.coeff_zero]
+      MvPolynomial.coeff_zero_apply]
     refine Ideal.Quotient.eq_zero_iff_mem.2 ?_
     have := h i β
     rwa [coeff_coeff_mapSubring] at this
@@ -57,7 +58,7 @@ theorem exists_valuation_coeff_eq_one {η : MvPolynomial (Fin n) O'} (h : MvPoly
   by_contra hcon
   push Not at hcon
   refine h (MvPolynomial.ext _ _ fun β => ?_)
-  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero]
+  rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply]
   exact Ideal.Quotient.eq_zero_iff_mem.2 (lt_of_le_of_ne (h1 _ (Subtype.mem _)) (hcon β))
 
 theorem residue_eq_zero_iff (a : w.valuationSubring) : IsLocalRing.residue w.valuationSubring a = 0 ↔ w (a : Ω) < 1 := by

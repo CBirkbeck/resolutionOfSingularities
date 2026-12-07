@@ -86,7 +86,7 @@ theorem trdeg_eq_eff_add_rank (hTrdegResidueEqEffPlusRank : TrdegResidueEqEffPlu
     (top_mem_space F) Subalgebra.topEquiv.surjective (fun l x hx => ⟨⟨x, Algebra.mem_top⟩, hx, rfl⟩)
   obtain ⟨N, hN⟩ := hfin
   have hlt : F.G.effectiveDim < Cardinal.aleph0 :=
-    lt_of_le_of_lt (le_self_add.trans (h.symm.trans hN).le) (Cardinal.nat_lt_aleph0 N)
+    lt_of_le_of_lt (le_self_add.trans (h.symm.trans hN).le) (Cardinal.natCast_lt_aleph0 (n := N))
   rw [h, Nat.cast_add, Cardinal.cast_toNat_of_lt_aleph0 hlt]
 
 theorem exists_trdeg_eq_natCast_of_one_mem {j} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {R : Subalgebra k K} (hR : R ∈ F.X) (h1 : (1 : K) ∈ F.π R) :

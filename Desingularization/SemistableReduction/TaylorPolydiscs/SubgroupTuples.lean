@@ -8,7 +8,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}
 
-def subgroupTuples (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (compGroup hΔ)) : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
+noncomputable def subgroupTuples (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (compGroup hΔ)) : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   Subtype.val '' (H : Set Δ)
 
 lemma subgroupTuples_subset (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (compGroup hΔ)) : subgroupTuples hΔ H ⊆ Δ := by

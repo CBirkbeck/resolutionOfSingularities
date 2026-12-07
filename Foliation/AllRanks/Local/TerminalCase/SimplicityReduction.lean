@@ -315,7 +315,7 @@ theorem isStronglyGood_closedPoint_of_residueMatrix (hP5 : FrameDerivInChartLatt
     have h := hmsq _ (hA m (eqv q))
     have e : ((D m (p (eqv q)) - ∑ l, A m (eqv q) l * p l : S.chartScaledHenselization CS.chart Mv) : E) =
         TS.frameDeriv m (chartParam S CS.chart Mv q) - ∑ q', A' m q q' * chartParam S CS.chart Mv q' := by
-      rw [Subalgebra.coe_sub, AddSubmonoidClass.coe_finset_sum]
+      rw [Subalgebra.coe_sub, AddSubmonoidClass.coe_finsetSum]
       simp only [Subalgebra.coe_mul, hDdef, restrictDerivationSubalgebra_coe, hpdef, hprm, Equiv.symm_apply_apply, hA']
       congr 1
       rw [← Equiv.sum_comp eqv (fun l => (A m (eqv q) l : E) * chartParam S CS.chart Mv (eqv.symm l))]

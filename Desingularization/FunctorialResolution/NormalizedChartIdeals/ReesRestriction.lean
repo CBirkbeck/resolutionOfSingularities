@@ -225,7 +225,7 @@ theorem restrictChart_isLocalization (he : e ∈ Q.piece 0) (hidem : IsIdempoten
     refine ⟨⟨algebraMap Q.bigradedAlgebra (Q.Chart h₁ h₂) (Q.generator he), 1, pow_one _⟩, ?_⟩
     rw [← sub_eq_zero, ← mul_sub]
     apply key
-    rw [map_sub]
+    rw [RingHom.map_sub]
     exact sub_eq_zero.2 h
 
 end

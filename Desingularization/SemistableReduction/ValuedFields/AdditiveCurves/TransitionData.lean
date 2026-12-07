@@ -81,7 +81,7 @@ theorem TransitionData.map_eq (J : TransitionData ℓ p u e π ν Nn vH ϑ c σ)
   have h2 : Tendsto (fun N => σ (phi ℓ p u e (N + 1) y)) atTop
       (𝓝 (∑ I, σ (monomialA p (ℓ ∘ u) I) * liftMap ℓ p u e σ (e y I) ^ p)) := by
     simp only [approxSeq_succ, map_sum, map_mul, map_pow]
-    exact tendsto_finset_sum _ fun I _ => ((J.tendsto _).pow p).const_mul _
+    exact tendsto_finsetSum _ fun I _ => ((J.tendsto _).pow p).const_mul _
   exact tendsto_nhds_unique h1 h2
 
 theorem TransitionData.dist_lt (J : TransitionData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :

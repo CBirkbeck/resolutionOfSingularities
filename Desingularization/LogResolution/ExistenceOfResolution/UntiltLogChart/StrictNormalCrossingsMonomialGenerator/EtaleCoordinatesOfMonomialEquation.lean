@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogCh
   set qB := q.map (algebraMap A B0)
   have : qB.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint (.powers f) B0 q ‹_› hdisj
   have hqB : qB.comap (algebraMap A B0) = q :=
-    IsLocalization.comap_map_of_isPrime_disjoint (.powers f) B0 (I := q) inferInstance hdisj
+    IsLocalization.under_map_of_isPrime_disjoint (.powers f) B0 (I := q) inferInstance hdisj
   set ψ := ψ0.toRingHom
   set z := qB.comap ψ
   have hψt : ∀ t : P, ψ (algebraMap P S t) = algebraMap A B0 (φ0 t) := by

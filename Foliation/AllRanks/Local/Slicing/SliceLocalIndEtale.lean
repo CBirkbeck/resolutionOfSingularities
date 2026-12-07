@@ -33,6 +33,7 @@ theorem mem_sliceImageSubalgebra {n ρ : ℕ} (hP : P.IsAdmissible n ρ) (hle : 
     (S : @Subalgebra (scaledBoundaryNormalization P.chart P.boundaryScale) P.chart.R _ _ (Subalgebra.inclusion hle).toRingHom.toAlgebra) (y : P.sliceRing jH) :
     y ∈ sliceImageSubalgebra P jH hP hle hOR S ↔ ∃ x ∈ S, jH.rangeRestrict x = y := Iff.rfl
 
+set_option synthInstance.maxHeartbeats 100000 in
 theorem isLocalIndEtaleOver_sliceScaledNormalization_RH {n ρ : ℕ} (hP : P.IsAdmissible n ρ) (hj : P.IsSliceMap jH) : IsLocalIndEtaleOver (P.sliceScaledNormalization jH) (P.sliceRing jH) := by
   classical
   obtain ⟨hle, hloc1, ι, Rα, hdir, hcov, hα⟩ := hP.2.2.2.1.2.2.1
@@ -111,6 +112,7 @@ theorem isLocalIndEtaleOver_sliceScaledNormalization_RH {n ρ : ℕ} (hP : P.IsA
     have hxR : ¬ IsUnit x := fun h => hxu ((hα i).1.map_nonunit ⟨x, hx⟩ h)
     exact hmk x hxR (by rw [show j' x = (sliceImageSubalgebra P jH hP hle hOR (Rα i)).val y from hxy]; exact hy)
   ·
+    letI : CommRing (Rα i) := (Rα i).toCommRing
     haveI hSl : IsLocalRing (Rα i) := Curves.Local.Uniformization.isLocalRing_of_essentiallyEtale (hα i).2
     let T := sliceImageSubalgebra P jH hP hle hOR (Rα i)
     let fi : Rα i →+* T := (j'.comp (Rα i).val.toRingHom).codRestrict T (fun z => ⟨z, z.2, rfl⟩)

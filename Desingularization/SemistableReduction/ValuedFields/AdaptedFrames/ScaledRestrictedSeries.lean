@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.TranscendenceGenerators
 open MvPowerSeries Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.SeriesComposition Cardinal
 
@@ -65,7 +66,7 @@ theorem norm_eval_generator {A : Subfield P} {f : MvPowerSeries (Fin m) P} (hf :
   have hne : reducedSeries g ≠ 0 := by
     intro h
     have := coeff_seriesReduction hgr I₀
-    rw [h, MvPolynomial.coeff_zero, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, reduction_one] at this
+    rw [h, MvPolynomial.coeff_zero_apply, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, reduction_one] at this
     exact zero_ne_one this
   have hev : MvPolynomial.eval (fun l => residueElement (z l)) (reducedSeries g) ≠ 0 := fun h => hne (hg _ hgA h)
   rw [← reduction_eval hgr hgi hz] at hev

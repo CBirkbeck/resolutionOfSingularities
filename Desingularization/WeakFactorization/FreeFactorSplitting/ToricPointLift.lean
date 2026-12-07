@@ -46,7 +46,7 @@ private theorem tpl_le_of_isLocalizationOf {k K : Type u} [Field k] [Field K] [A
 private theorem tpl_exists_interior {n : ℕ} {Q : AddSubmonoid (Fin n → ℤ)} (hQ : Q.FG) :
     ∃ a₀ ∈ Q, ∀ a ∈ Q, ∃ N : ℕ, N • a₀ - a ∈ Q := by
   classical
-  obtain ⟨s, rfl⟩ := hQ
+  obtain ⟨s, rfl, -⟩ := AddSubmonoid.FG.exists_minimal_closure_eq hQ
   refine ⟨∑ t ∈ s, t, AddSubmonoid.sum_mem _ (fun t ht => AddSubmonoid.subset_closure ht), ?_⟩
   refine exists_nsmul_sub_mem_of_mem_closure ?_
   intro t ht

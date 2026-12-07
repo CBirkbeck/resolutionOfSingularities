@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.FormalTubes.HahnNorm.Basic
 import Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebraGradings
 import Desingularization.FunctorialResolution.GroupoidSmoothness.JetPresentation.BigradedDataAndJets
@@ -131,7 +132,7 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightCompon
   have h1 : Q.generator hx = ∑ n ∈ _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights x, Q.generator ((hQ ν x hx).2 n) :=
     _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_sum Q (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.weights x) (fun n => _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.component n x) (fun n => (hQ ν x hx).2 n) ((_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.sum_component (hQ ν x hx).1).symm ▸ hx) ▸
       _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesElement_congr Q _ _ (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.sum_component (hQ ν x hx).1).symm
-  rw [h1, map_sum]
+  rw [h1, RingHom.map_finsetSum]
   exact Finset.sum_congr rfl fun n _ => _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesWeightDecomposition_el_of_homogeneous Q hQ _ (_root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.isHomogeneousOfWeight_component n x)
 
 def _root_.Desingularization.FunctorialResolution.LaurentCharts.WeightComponents.reesCoactionFun (f : Q.bigradedAlgebra) : AddMonoidAlgebra Q.bigradedAlgebra (Fin r → ℤ) :=

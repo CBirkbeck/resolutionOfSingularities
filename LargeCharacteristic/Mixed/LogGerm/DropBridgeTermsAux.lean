@@ -33,10 +33,10 @@ theorem logDropBridgeAux_point {R E : Type*} [CommRing R] [IsDomain R] [CommRing
     have hlt : Q < RingHom.ker g.toRingHom := lt_of_le_of_ne hle (fun h => hne (h ▸ le_rfl))
     haveI := hQ.1
     have h1 := Ideal.IsIntegral.comap_lt_comap (R := R) hlt
-    have h2 : (RingHom.ker g.toRingHom).comap (algebraMap R E) = ⊥ := by
+    have h2 : Ideal.under R (RingHom.ker g.toRingHom) = ⊥ := by
       rw [eq_bot_iff]
       intro r hr
-      rw [Ideal.mem_comap, RingHom.mem_ker] at hr
+      rw [Ideal.mem_under, RingHom.mem_ker] at hr
       rw [Ideal.mem_bot]
       have h3 : algebraMap R (AlgebraicClosure (FractionRing R)) r = 0 := by
         rw [← hr]

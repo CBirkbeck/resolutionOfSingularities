@@ -15,7 +15,7 @@ section
 
 variable {S : StrictHenselianSetting k Ω E}
 
-def kummerGenerators (c : TowerChart S.frame S.extendedTower) : Set E :=
+noncomputable def kummerGenerators (c : TowerChart S.frame S.extendedTower) : Set E :=
   {ζ | ζ ^ S.kummerDegree c = 1} ∪ {v | ∃ i : Fin S.dim, (i : ℕ) < S.numRoots ∧ v = S.regularParams i} ∪ Set.range (S.chartMonomialCoord c) ∪
     {v | ∃ p : S.extendedTower.Index, v ∈ (minpoly (S.lowerTowerFieldLift p.1.val) (S.residueEvalInv (c.center p))).rootSet E}
 
@@ -47,7 +47,10 @@ theorem kummerGenerators_isIntegral (hS : S.IsStandard) (h1 : CoefficientFieldLi
   · exact isIntegral_of_pow_mem hS.rootDegree_pos (n_pow_m_mem_K_of_lt hS i hi)
   · exact isIntegral_of_pow_mem (NL_pos_and_mul_mem_valueClosure hS hc).1 (X_pow_NL_mem_K hS h1 hc (AddSubgroup.subset_closure (Set.mem_range_self i)))
   · have hint := Foliation.Curves.LocalToGlobal.isIntegral_residueEvalInv_towerChart_center hS h1 hc p
-    have hr := ((Polynomial.mem_rootSet).1 hp).2
+    let Kp := S.lowerTowerFieldLift p.1.val
+    letI : Algebra Kp E := Kp.toAlgebra
+    letI : Module.IsTorsionFree Kp E := DivisionSemiring.to_moduleIsTorsionFree
+    have hr := (Polynomial.mem_rootSet.1 hp).2
     refine ⟨(minpoly (S.lowerTowerFieldLift p.1.val) (S.residueEvalInv (c.center p))).map
       (IntermediateField.inclusion (Foliation.Curves.LocalToGlobal.lowerTowerFieldLift_le_functionField hS h1 p.1.val)).toRingHom, (minpoly.monic hint).map _, ?_⟩
     have := Foliation.Curves.LocalToGlobal.aeval_map_inclusion_toRingHom (Foliation.Curves.LocalToGlobal.lowerTowerFieldLift_le_functionField hS h1 p.1.val) (minpoly (S.lowerTowerFieldLift p.1.val) (S.residueEvalInv (c.center p))) x
@@ -84,7 +87,10 @@ theorem ktil_normal (hS : S.IsStandard) (h1 : CoefficientFieldLifts S) {c : Towe
     rw [e]
     refine mul_mem (hroot ζ ?_) (chartMonomialCoord_mem_kummerExtension c i)
     obtain ⟨d, hd⟩ := hNdvd; rw [hd, pow_mul, hζ, one_pow]
-  · have hr := ((Polynomial.mem_rootSet).1 hp).2
+  · let Kp := S.lowerTowerFieldLift p.1.val
+    letI : Algebra Kp E := Kp.toAlgebra
+    letI : Module.IsTorsionFree Kp E := DivisionSemiring.to_moduleIsTorsionFree
+    have hr := (Polynomial.mem_rootSet.1 hp).2
     refine root_of_minpoly_mem_kummerExtension hS h1 hc p ?_
     rw [← Foliation.Curves.LocalToGlobal.algHom_aeval_of_lowerTowerFieldLift hS h1 _ σ, hr, map_zero]
 
@@ -160,7 +166,10 @@ theorem ktil_subset_fractionSet (hS : S.IsStandard) {Ch : ExpansionChoices S} (h
         unfold scaledParam; rw [div_mul_cancel₀ _ (LiftAlgebra.X_ne_zero h1 hS (hM i).1)]
       rw [e]; exact mul_mem (hRF _ (omega_mem_henselRing c _ i)) (hXF _ (hM i).2)
     · exact hRF _ (chartMonomialCoord_mem_henselRing h1 hS h7 hc _ i)
-    · have hr := ((Polynomial.mem_rootSet).1 hp).2
+    · let Kp := S.lowerTowerFieldLift p.1.val
+      letI : Algebra Kp E := Kp.toAlgebra
+      letI : Module.IsTorsionFree Kp E := DivisionSemiring.to_moduleIsTorsionFree
+      have hr := (Polynomial.mem_rootSet.1 hp).2
       obtain ⟨hvF, hconj, hupv⟩ := Foliation.Curves.LocalToGlobal.mem_liftFieldAlgClosure_and_residueEval_mem_conjugates_of_minpoly_root hS h1 hc p hr
       have haK := Foliation.Curves.LocalToGlobal.towerChart_center_mem_algClosureInCompletion hS h1 hc p
       have hupa : S.residueEvalInv (c.center p) ∈ FR := by

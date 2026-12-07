@@ -68,7 +68,7 @@ def residuePreimageField (hρ : IsResidueMap L ξ ρ) (M : IntermediateField kk 
     rw [this, map_mul]; exact M.mul_mem m1 m2⟩
   add_mem' := fun {v w} ⟨h1, m1⟩ ⟨h2, m2⟩ => ⟨ξ.add_mem h1 h2, by
     have : (⟨v + w, ξ.add_mem h1 h2⟩ : ξ) = ⟨v, h1⟩ + ⟨w, h2⟩ := rfl
-    rw [this, map_add]; exact M.add_mem m1 m2⟩
+    rw [this, RingHom.map_add]; exact M.add_mem m1 m2⟩
   algebraMap_mem' := fun c => ⟨ξ.algebraMap_mem c, by
     have : (⟨algebraMap L.valuation.integer L.FormField c, ξ.algebraMap_mem c⟩ : ξ) = algebraMap L.valuation.integer ξ c := rfl
     rw [this, hρ.compat]; exact M.algebraMap_mem _⟩

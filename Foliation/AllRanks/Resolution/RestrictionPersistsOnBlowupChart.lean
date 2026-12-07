@@ -57,8 +57,9 @@ theorem blowupChartRestriction : AnyUniverse.BlowupChartRestriction.{u} := by
     exact blowupChartTransfer_act ci ciM hdec hdecM h0 ρ _ D1 D1M h hM hmem hH Dt DtM hE ha hτx hD hDM htact
       τ hτ hx η hη f
   · intro η hη
-    exact blowupChartTransfer_eq_zero_iff ci ciM hdec hdecM h0 ρ _ D1 D1M h hM hmem hH π hs hker honto hsemi hkerρ
-      hτs hkerτ Dt hE ha hD τ hτ hτx hx η hη
+    simpa only [funext_iff, Pi.smul_apply, smul_eq_mul] using
+      blowupChartTransfer_eq_zero_iff ci ciM hdec hdecM h0 ρ _ D1 D1M h hM hmem hH π hs hker honto hsemi hkerρ
+        hτs hkerτ Dt hE ha hD τ hτ hτx hx η hη
   · intro η hη ζ hζ
     exact blowupChartTransfer_brk ci ciM hdec hdecM h0 ρ _ D1 D1M h hM hmem hH hH.1 π Dt DtM hE hEM hsemi hτι
       hbrk htact ha hτx hD hbr hDM hbrM hx η hη ζ hζ

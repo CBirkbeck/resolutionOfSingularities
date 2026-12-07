@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.NormalizedBlowupChartSubalgebra
 import Desingularization.FunctorialResolution.FormalTubes.FittingBaseChange
 universe u
@@ -592,7 +593,7 @@ lemma map_chartCoaction_fitting_le (k : Type u) [Field k] [Algebra k A] [Algebra
       have e : algebraMap k[X] (Q.Chart h₁ h₂) (Polynomial.C a) = algebraMap A _ (algebraMap k A a) :=
         Polynomial.aeval_C _ _
       rw [e, chartCoaction_algebraMap_base, ← e, gradedDerivation_single_algebraMap]
-    | add p q hp hq => rw [map_add, map_add, map_add, hp, hq, add_zero]
+    | add p q hp hq => rw [RingHom.map_add, RingHom.map_add, map_add, hp, hq, add_zero]
     | monomial n a ih =>
       rw [pow_succ, ← mul_assoc, map_mul, map_mul]
       exact gradedDerivation_mul_eq_zero ih hX
@@ -654,8 +655,7 @@ lemma polynomialToLaurent_injective (R : Type u) [CommRing R] : Function.Injecti
 lemma polynomialToLaurent_coeff (R : Type u) [CommRing R] (x : MvPolynomial (Fin 2) R) (m : Fin 2 →₀ ℕ) :
     (polynomialToLaurent R x).coeff (finsuppToIntPair m) = MvPolynomial.coeff m x := by
   show Finsupp.mapDomain finsuppToIntPair (AddMonoidAlgebra.coeff x) (finsuppToIntPair m) = _
-  rw [Finsupp.mapDomain_apply finsuppToIntPair_injective]
-  rfl
+  rw [Finsupp.mapDomain_apply_of_injective finsuppToIntPair_injective]
 
 lemma mem_range_polynomialToLaurent (R : Type u) [CommRing R] (x : AddMonoidAlgebra R (ℤ × ℤ))
     (hx : ∀ g ∈ x.coeff.support, 0 ≤ g.1 ∧ 0 ≤ g.2) : x ∈ Set.range (polynomialToLaurent R) :=
@@ -692,7 +692,7 @@ theorem isIntegral_coeff_of_monic_eval {C S : Type u} [CommRing C] [CommRing S] 
   have hqc : ∀ i, q.coeff i = if i ≤ n then t ^ (n - i) * p.coeff i else 0 := by
     intro i
     rw [hqdef, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     simp [Finset.mem_range]
   have hqn : q.coeff n = 1 := by
@@ -1060,7 +1060,7 @@ lemma mem_normalizedBlowupChartSubalgebra_of_awayMap (hρinj : Function.Injectiv
     ∑ i ∈ Finset.range (n + 1), Polynomial.monomial i (⟨E i, hEm i⟩ : blowupChartSubalgebra (Ideal.comap ρ I) g)
   have hqc : ∀ i, q.coeff i = if i ≤ n then (⟨E i, hEm i⟩ : blowupChartSubalgebra (Ideal.comap ρ I) g) else 0 := by
     intro i
-    simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     simp [Finset.mem_range]
   have hqm : q.Monic := by

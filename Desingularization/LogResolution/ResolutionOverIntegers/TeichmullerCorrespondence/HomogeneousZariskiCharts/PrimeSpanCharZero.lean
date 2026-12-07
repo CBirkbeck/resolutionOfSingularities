@@ -21,7 +21,7 @@ theorem isPrime_span_algebraMap_of_isSurjectiveOnLocalRings {A : Subalgebra Λ K
     (hy : (y : K₃) = algebraMap K₂ K₃ x) : (Ideal.span {y} : Ideal B).IsPrime := by
   by_cases hx0 : (x : K₂) = 0
   · have : y = 0 := Subtype.ext (by rw [hy, hx0, map_zero]; rfl)
-    rw [this, Ideal.span_singleton_eq_bot.2 rfl]; exact Ideal.bot_prime
+    rw [this, Ideal.span_singleton_eq_bot.2 rfl]; exact Ideal.isPrime_bot
   set Y := algebraMap K₂ K₃ x with hYdef
   have hY0 : Y ≠ 0 := (map_ne_zero _).2 hx0
   have hBR : ∀ R ∈ spec B, B ≤ R := by rintro R ⟨q, _, rfl⟩; exact le_localizationAt B q

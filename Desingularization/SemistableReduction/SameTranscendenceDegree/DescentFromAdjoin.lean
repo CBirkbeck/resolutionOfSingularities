@@ -15,7 +15,7 @@ theorem descentFromAdjoin_of_descendChart_of_toricRefinement {k : Type u} [Field
   obtain ⟨hfa, hf'a, hfar⟩ := hFar
   obtain ⟨d, -, hd0, hdf⟩ := ChartDescent.exists_ne_zero_mul_coeff_mem_of_isAffineModel hA f hf
   set f1 := d • f with hf1
-  have hc1 : ∀ i, f1.coeff i ∈ A := fun i => by rw [hf1, coeff_smul, smul_eq_mul]; exact hdf i
+  have hc1 : ∀ i, f1.coeff i ∈ A := fun i => by rw [hf1, Polynomial.coeff_smul, smul_eq_mul]; exact hdf i
   have hf1a : f1.eval a = 0 := by rw [hf1, eval_smul, hfa, smul_zero]
   have hder : (derivative f1).eval a = d * (derivative f).eval a := by
     rw [hf1, derivative_smul, eval_smul, smul_eq_mul]

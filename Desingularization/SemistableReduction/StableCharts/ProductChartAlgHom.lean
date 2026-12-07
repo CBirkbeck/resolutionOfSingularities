@@ -50,7 +50,7 @@ theorem exists_algHom_productChartRing_eq_on_localRing (C : MonomialChart (normV
     rw [← sub_mul, norm_mul]
     have hpr : ‖∏ i, v i ^ d i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => by
+      exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => by
         rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hv i)
     refine (mul_le_of_le_one_right (norm_nonneg _) hpr).trans_lt ?_
     exact hP (Q.coeff d)

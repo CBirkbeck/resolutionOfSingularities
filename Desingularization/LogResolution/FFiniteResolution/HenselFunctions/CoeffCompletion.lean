@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.TateExpansion
 open MvPolynomial Filter Topology
@@ -73,7 +74,7 @@ theorem coeffCauchySeq_add (s t : AdicCauchySequence (I₀.map (C : A →+* MvPo
   apply AdicCauchySequence.ext
   intro n
   simp only [coeffCauchySeq, AdicCauchySequence.add_apply]
-  exact coeff_add d _ _
+  exact MvPolynomial.coeff_add_apply d _ _
 
 theorem coeffCompletion_add (x y : AdicCompletion (I₀.map (C : A →+* MvPolynomial (Fin e) A)) (MvPolynomial (Fin e) A))
     (d : Fin e →₀ ℕ) : coeffCompletion I₀ (x + y) d = coeffCompletion I₀ x d + coeffCompletion I₀ y d := by

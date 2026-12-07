@@ -39,7 +39,8 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smoo
   have h1 : (algebraMap k A).FiniteType := RingHom.finiteType_algebraMap.2 inferInstance
   have h2 : (algebraMap A Q.bigradedAlgebra).FiniteType :=
     RingHom.finiteType_algebraMap.2 ((Subalgebra.fg_iff_finiteType _).1 hSS)
-  have h3 : (algebraMap Q.bigradedAlgebra (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)).FiniteType := by
+  have h3 : RingHom.FiniteType (A := Q.bigradedAlgebra) (B := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)
+      (algebraMap Q.bigradedAlgebra (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)) := by
     haveI := IsLocalization.Away.finitePresentation (R := Q.bigradedAlgebra) (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy) (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.chartProductElement Q h₁ h₂ hy)
     exact RingHom.finiteType_algebraMap.2 inferInstance
   have h4 := (h3.comp h2).comp h1
@@ -81,9 +82,10 @@ attribute [local instance] _root_.Desingularization.FunctorialResolution.Normali
 set_option maxHeartbeats 800000 in
 theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.smooth_polynomial_to_away_of_smooth_degreeZero (hz : z ∈ Q.piece (1, 0)) (k : Type u) [CommRing k] [Algebra k A]
     (hφ : ((_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.baseToDegreeZero Q h₁ h₂ hy).comp (algebraMap k A)).Smooth) :
-    ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (Localization.Away (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.toChartRing Q h₁ h₂ (Q.generator hy)))).comp
+    RingHom.Smooth (R := Polynomial k) (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)
+      ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)).comp
       (Polynomial.aeval (R := k) ((algebraMap (Q.Chart h₁ h₂) (Localization.Away (Q.chartParameter h₁ h₂)))
-        (Q.chartParameter h₁ h₂))).toRingHom).Smooth := by
+        (Q.chartParameter h₁ h₂))).toRingHom) := by
   have hL := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.smooth_laurentPolynomial_evalRingHom _ hφ
   have hA := _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.equivLaurent_chartRing_algebraMap Q h₁ h₂ hy hz
   have key : ((_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.equivLaurent Q h₁ h₂ hy hz : _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy ≃+* AddMonoidAlgebra (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.degreeZeroSubring Q h₁ h₂ hy) (ℤ × ℤ)) :
@@ -110,7 +112,9 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smoo
     rw [← key, ← RingHom.comp_assoc]
     refine RingHom.ext fun x => ?_
     exact ((_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothChart.equivLaurent Q h₁ h₂ hy hz).symm_apply_apply _).symm
-  show RingHom.Smooth ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)).comp
+  show RingHom.Smooth (R := Polynomial k)
+    (S := _root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)
+    ((algebraMap (Localization.Away (Q.chartParameter h₁ h₂)) (_root_.Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.SmoothCharts.LocalizedChartRing Q h₁ h₂ hy)).comp
       (Polynomial.aeval (R := k) ((algebraMap (Q.Chart h₁ h₂) (Localization.Away (Q.chartParameter h₁ h₂)))
         (Q.chartParameter h₁ h₂))).toRingHom)
   rw [e2]

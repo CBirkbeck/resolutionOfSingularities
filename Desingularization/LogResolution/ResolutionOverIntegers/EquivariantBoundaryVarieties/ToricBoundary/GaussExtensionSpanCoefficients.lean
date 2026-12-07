@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.ToricBoundary.RelativeSpanRadical
 open scoped BigOperators
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointRegularity
@@ -53,7 +54,7 @@ theorem coeff_mem_of_evalPolynomial_mem_spanIn (J : Ideal R) (F : MvPolynomial (
     apply eq_zero_of_mul_eq_zero_of_isUnit_coeff j (q b) ⟨β, by rw [coeff_map]; exact hβ.map _⟩
     rw [← map_mul, e2, hqa]
   have := congrArg (coeff α) hF
-  rw [coeff_map, coeff_zero, Ideal.Quotient.eq_zero_iff_mem] at this
+  rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
   exact this
 
 theorem mem_spanIn_maximalIdeal_of_mem_nonUnitsIn {x : RationalFunctionField K j} (hx : x ∈ nonUnitsIn (gaussPoint (j := j) R)) :
@@ -63,7 +64,7 @@ theorem mem_spanIn_maximalIdeal_of_mem_nonUnitsIn {x : RationalFunctionField K j
     by_contra ha; exact hnu (isUnitIn_gaussPoint_div R ha hb)
   have hco : ∀ α, a.coeff α ∈ maximalIdeal R := fun α => by
     have := congrArg (coeff α) ha
-    rw [reduction, coeff_map, coeff_zero, residue_eq_zero_iff] at this
+    rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply, residue_eq_zero_iff] at this
     exact this
   conv => arg 2; rw [a.as_sum]
   rw [map_sum, Finset.sum_div]

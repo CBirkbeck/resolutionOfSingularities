@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.NullPresentation
 import Desingularization.LogResolution.FFiniteResolution.LogRegularFFinite.JacobianPowCoeffs
 import Desingularization.LogResolution.FFiniteResolution.PBasis.PBasisDifferentialDeterminant

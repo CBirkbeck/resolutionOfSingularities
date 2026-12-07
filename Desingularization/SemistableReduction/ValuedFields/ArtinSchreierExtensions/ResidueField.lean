@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ArtinSchreierExtensions.ValuationProperties
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.AbhyankarInequality.AbhyankarInequality
 import Desingularization.SemistableReduction.ValuedFields.PosCharLocalUniformization.IntegralValuationBounds.ValuationLeOne
@@ -180,7 +181,7 @@ theorem residueIndependent_iff (hw : trivialValuation k Ω w) {m : ℕ} (W : Fin
     have hne : MvPolynomial.map (residueHom hw) P' ≠ 0 := by
       intro h0
       have := congrArg (MvPolynomial.coeff d) h0
-      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at this
+      rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at this
       have h3 := (algebraMap_eq_zero hw (P'.coeff d)).1 (congrArg Subtype.val this)
       rw [MvPolynomial.coeff_map] at hd
       have hd1 : w (algebraMap k Ω ((P'.coeff d : LocalUniformization.valuationRing k w) : k)) = 1 := hd

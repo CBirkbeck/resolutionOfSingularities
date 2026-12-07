@@ -15,7 +15,7 @@ theorem valuation_monomial_le_pow {r : ℕ} (x : Fin r → R) (hx1 : ∀ i, w (x
     w ((monomial x α : R) : Ω) ≤ w (x i : Ω) ^ α i := by
   classical
   rw [coe_monomial, monomial, map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_pow]
-  refine mul_le_of_le_one_right' (Finset.prod_le_one (fun _ _ => zero_le) fun j _ => ?_)
+  refine mul_le_of_le_one_right' (Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => ?_)
   rw [map_pow]; exact pow_le_one₀ zero_le (hx1 j)
 
 theorem finite_setOf_le_valuation_monomial {r : ℕ} (x : Fin r → R) (hx1 : ∀ i, w (x i : Ω) < 1) {c : ℝ≥0} (hc : 0 < c) :

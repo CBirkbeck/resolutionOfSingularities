@@ -35,7 +35,7 @@ theorem extendFromAdjoinFinset_apply_adjoinFinsetTensorInclusion (s : Finset N) 
   rw [adjoinFinsetTensorInclusion_injective s h.choose_spec]
 
 variable (C N') in
-def closedApproxSpectrum (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
+noncomputable def closedApproxSpectrum (s : Finset N) : Set (N ⊗[C] N' → ℝ≥0∞) :=
   extendFromAdjoinFinset C N' s '' (tensorSpectrum C (adjoinFinset C s) N' ×ˢ Set.univ)
 
 theorem isConnected_closedApproxSpectrum (s : Finset N) (h : IsConnected (tensorSpectrum C (adjoinFinset C s) N')) :

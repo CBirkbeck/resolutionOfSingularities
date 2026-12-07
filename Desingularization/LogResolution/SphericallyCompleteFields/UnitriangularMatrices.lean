@@ -151,7 +151,7 @@ lemma norm_det_le_one {A : Matrix (Fin m) (Fin m) M} (hA : ∀ a l, ‖A a l‖ 
   refine norm_sum_le_of_forall_le _ _ zero_le_one fun σ _ => ?_
   have hp : ‖∏ i, A (σ i) i‖ ≤ 1 := by
     rw [norm_prod]
-    exact Finset.prod_le_one (fun i _ => norm_nonneg _) fun i _ => hA _ _
+    exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _) fun i _ => hA _ _
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h]
   · simpa using hp
   · rw [Units.neg_smul, one_smul, norm_neg]

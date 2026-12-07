@@ -89,7 +89,6 @@ theorem exists_baseSet (hV : ¬ W.IsVisible) (hT : Z.CompatibleSetting T) {F : O
     show PowerSeries.coeff m (ψ y) = _
     rw [hcoeff]
     rfl
-    rfl
   · intro g
     show PowerSeries.map T.KK.subtype (psiResidue hT ⟨_, T.L_le g⟩) = _
     rw [series_mem_extension, PowerSeries.map_C]

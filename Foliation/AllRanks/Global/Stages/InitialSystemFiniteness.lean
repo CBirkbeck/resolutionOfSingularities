@@ -108,7 +108,7 @@ theorem coeff_eq_zero_of_independent_over_field {A : Subalgebra k E} {ρ : ℕ} 
       have h1 : f (v x) = 0 := hfU (Submodule.subset_span ⟨x, rfl⟩)
       rw [hfz] at h1
       have h2 : ((∑ a, c a * v x a : fractionIntermediateField A) : E) = 0 := by rw [h1]; rfl
-      rw [Subtype.ext_iff, AddSubmonoidClass.coe_finset_sum, ZeroMemClass.coe_zero]
+      rw [Subtype.ext_iff, AddSubmonoidClass.coe_finsetSum, ZeroMemClass.coe_zero]
       show ∑ a, ((c a : fractionIntermediateField A) : E) * (∏ b, d b) * ((δ a x : A) : E) = 0
       have h3 : ∑ a, ((c a : fractionIntermediateField A) : E) * ((δ a x : A) : E) = 0 := by
         rw [← h2]; push_cast; rfl
@@ -214,7 +214,7 @@ theorem trivialPair_of_etale [CharZero k] {A T : Subalgebra k E} (hAT : A ≤ T)
     have hw := coeff_eq_zero_of_independent_over_field δ hind (fun a => ((c a : T) : E)) (fun y => by
       have h1 := congrArg Subtype.val (hc (algebraMap A T y))
       simp only [hext] at h1
-      rw [AddSubmonoidClass.coe_finset_sum] at h1
+      rw [AddSubmonoidClass.coe_finsetSum] at h1
       exact h1)
     funext a
     exact Subtype.ext (congrFun hw a)

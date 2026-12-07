@@ -1,3 +1,5 @@
+import Desingularization.MathlibCompat.RingHom
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.StableChartRefinement.ChartDynamics
 import Desingularization.LogResolution.StableChartRefinement.TestPoints
 import Desingularization.LogResolution.StableChartRefinement.IsometricGaussPoints
@@ -63,7 +65,7 @@ theorem scaleVarsHom_mem_maximalIdealMvPolynomial {R R' : Subring K} (h : R ≤ 
 theorem injective_evalPoint_restrictPoint_smul {P : K →ₐ[k] Ω} {e : ℕ} {s : Fin e → Ω} (hs : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P (Desingularization.restrict (normValuation Ω) K).integer) s)
     (R : Subring K) (hR : R ≤ (Desingularization.restrict (normValuation Ω) K).integer) (ν : R) (hν : (ν : K) ≠ 0) :
     Function.Injective (Desingularization.HenselianFunctions.evalPoint (restrictPoint P R) fun l => P (ν : K) * s l) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro p hp
   let ν' : (Desingularization.restrict (normValuation Ω) K).integer := ⟨ν, hR ν.2⟩
   have hq : Desingularization.HenselianFunctions.evalPoint (restrictPoint P (Desingularization.restrict (normValuation Ω) K).integer) s
@@ -85,6 +87,6 @@ theorem injective_evalPoint_restrictPoint_smul {P : K →ₐ[k] Ω} {e : ℕ} {s
     simpa [restrictPoint, ν'] using h0
   rw [map_eq_zero_iff P (fun a b h => (P : K →+* Ω).injective h)] at h3
   have h4 : coeff d p = 0 := by simpa [hν] using h3
-  rw [h4, coeff_zero]
+  rw [h4, MvPolynomial.coeff_zero_apply]
 
 end Desingularization.LogResolution.PushedBall.ChartDynamics.ChartCompatibility

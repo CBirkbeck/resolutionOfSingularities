@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.LogResolution.AdditivePolynomials.IntegralTaylorReduction
 open scoped NNReal
 open MvPolynomial
@@ -58,13 +59,13 @@ variable {E : Type u} [Field E] {red : U.O → E} (hred : IsReductionHomOnIntegr
 lemma map_reductionHom_eq_linearSubst_of_residue (hcc : ∀ a, red (cc a) = φ₂ (IsLocalRing.residue _ a)) (G : MvPolynomial (Fin U.M) (coeffValuationSubring U.K')) :
     map (reductionHom hred) (substitutedPolynomial Θ cc G) =
       linearSubst (Matrix.of fun a l => red (Θ a l)) (map φ₂ (reduceCoeffs U.K' G)) := by
-  rw [linearSubst, reduceCoeffs, map_map, aeval_def, eval₂_map, eval₂_eq, substitutedPolynomial, map_sum]
+  rw [linearSubst, reduceCoeffs, map_map, aeval_def, eval₂_map, eval₂_eq, substitutedPolynomial, (MvPolynomial.map (reductionHom hred)).map_finsetSum]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [map_mul, map_C, map_prod, RingHom.comp_apply, RingHom.comp_apply, reductionHom_apply, hcc,
     MvPolynomial.algebraMap_eq]
   congr 1
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [map_pow, matrixRowLinearForm, map_sum]
+  rw [map_pow, matrixRowLinearForm, (MvPolynomial.map (reductionHom hred)).map_finsetSum]
   congr 1
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, map_C, map_X, reductionHom_apply, Matrix.of_apply]

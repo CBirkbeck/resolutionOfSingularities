@@ -1,3 +1,5 @@
+import Mathlib.Data.List.Lex
+import Mathlib.Data.List.Lex
 import Mathlib
 import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
 import Desingularization.HironakaResolution.Blowup.BlowupProperties
@@ -384,7 +386,7 @@ theorem minIndexCard_pullbackOverField_eq_zero_or_centerInvariant_le (hGeom : Mo
       sortedIndices B := by
     rw [← hBim]
     exact sortedIndices_image_pullbackIndex T Y k' q g B
-  rcases trichotomous_of (List.Lex (· < ·))
+  rcases trichotomous_of (List.Lex (fun x y : ℕ => x < y))
       (sortedIndices (lexMaxIndices T.ideal T.mult T.boundary))
       (sortedIndices (lexMaxIndices (T.pullbackOverField Y k' q g).ideal
         (T.pullbackOverField Y k' q g).mult (T.pullbackOverField Y k' q g).boundary)) with

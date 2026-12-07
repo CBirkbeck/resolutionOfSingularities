@@ -28,7 +28,6 @@ theorem exists_mem_ideal_span_of_mem_spanIn (S : Set K) (hS : S ⊆ R) {z : K} (
     refine ⟨R.mul_mem a.2 hx, ?_⟩
     have := Ideal.mul_mem_left _ a h1
     convert this using 1
-    exact Subtype.ext rfl
 
 theorem mem_maximalIdeal_of_mem_nonUnitsIn [IsLocalRing R] {x : R} (hx : (x : K) ∈ nonUnitsIn R) : x ∈ maximalIdeal R := by
   rw [mem_maximalIdeal, mem_nonunits_iff]

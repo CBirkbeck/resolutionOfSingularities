@@ -41,14 +41,16 @@ noncomputable def taylorRingHom : Q.R →+* MvPowerSeries Q.TaylorIndex Q.R wher
   map_one' := Q.map_subalgebra_val_injective (by rw [map_taylorFun, map_one, OneMemClass.coe_one, map_one])
   map_mul' f g := Q.map_subalgebra_val_injective (by rw [map_taylorFun, map_mul, map_taylorFun, map_taylorFun, MulMemClass.coe_mul, map_mul])
   map_zero' := Q.map_subalgebra_val_injective (by rw [map_taylorFun, map_zero, ZeroMemClass.coe_zero, map_zero])
-  map_add' f g := Q.map_subalgebra_val_injective (by rw [map_taylorFun, map_add, map_taylorFun, map_taylorFun, AddMemClass.coe_add, map_add])
+  map_add' f g := Q.map_subalgebra_val_injective (by
+    rw [map_taylorFun, RingHom.map_add, map_taylorFun, map_taylorFun, AddMemClass.coe_add]
+    exact Q.τ.toRingHom.map_add (f : K) (g : K))
 
 theorem coeff_taylorRingHom (f : Q.R) (N : Q.TaylorIndex →₀ ℕ) : ((coeff N (Q.taylorRingHom f) : Q.R) : K) = coeff N (Q.τ f) := rfl
 
 noncomputable def hasse (N : Q.TaylorIndex →₀ ℕ) : Q.R →+ Q.R where
   toFun f := coeff N (Q.taylorRingHom f)
   map_zero' := by rw [map_zero, map_zero]
-  map_add' f g := by rw [map_add, map_add]
+  map_add' f g := by rw [RingHom.map_add, (coeff N).map_add]
 
 theorem hasse_coe (N : Q.TaylorIndex →₀ ℕ) (f : Q.R) : ((Q.hasse N f : Q.R) : K) = coeff N (Q.τ f) := rfl
 

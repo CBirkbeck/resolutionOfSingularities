@@ -35,6 +35,7 @@ theorem distToBoxBoundary_le_iff {i} {lo hi : ℕ → ℝ} {r : cubeVariables (i
     distToBoxBoundary lo hi r ≤ x ↔ ∃ v, r v - lo (varIndex v.1) ≤ x ∨ hi (varIndex v.1) - r v ≤ x := by
   simp [distToBoxBoundary, Finset.inf'_le_iff]
 
+set_option maxHeartbeats 1600000 in
 theorem exists_gauge_of_boxBoundaryPoints_subset (w : G.L ∅) (B : ValuationSpaceTower.LogBox) (i) {N : Set (G.L (cubeVariables (i+1)))} (hN : IsOpen N)
     (h : boxBoundaryPoints w B (i+1) ⊆ N) : ∃ γ : (cubeVariables (i+1) → ℝ) → ℝ, Continuous γ ∧
       IsLogQFunction (G.one _) (fun z => γ (radii z)) ∧ (∀ r, RadiusOnBoxBoundary B r → γ r < 1) ∧
@@ -48,7 +49,7 @@ theorem exists_gauge_of_boxBoundaryPoints_subset (w : G.L ∅) (B : ValuationSpa
   choose lo hlo using fun l => exists_rat_btwn (show B.lo l < B.lo l + e by linarith)
   choose hi hhi using fun l => exists_rat_btwn (show B.hi l - e < B.hi l by linarith)
   refine ⟨fun r => ((e⁻¹ : ℚ) : ℝ) * distToBoxBoundary (fun l => lo l) (fun l => hi l) r,
-    continuous_const.mul (continuous_distToBoxBoundary _ _), IsLogQFunction.const_mul (IsLogQFunction.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
+    continuous_const.mul (continuous_distToBoxBoundary (fun l => lo l) (fun l => hi l)), IsLogQFunction.const_mul (IsLogQFunction.finset_inf _ fun v => ?_) _, fun r ⟨v, hv⟩ => ?_,
     fun z hz h3 => H z hz ?_⟩
   · exact ((IsLogQFunction.logNorm (seeingDominates_varIdeal v.2)).sub (IsLogQFunction.const _)).min ((IsLogQFunction.const _).sub (IsLogQFunction.logNorm (seeingDominates_varIdeal v.2)))
   · have : distToBoxBoundary (fun l => lo l) (fun l => hi l) r ≤ 0 := distToBoxBoundary_le_iff.2 ⟨v, hv.imp

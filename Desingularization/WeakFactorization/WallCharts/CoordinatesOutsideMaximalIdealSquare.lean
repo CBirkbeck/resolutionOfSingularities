@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.WeakFactorization.WallCharts.BaseFieldCase
 import Desingularization.Statements
 import Desingularization.SemistableReduction.FunctionFieldModels.BirationalModelPropertiesSupplement

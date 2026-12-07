@@ -27,7 +27,7 @@ lemma norm_monomialValue_le {e : ℕ} (σ : Fin e → F) (r : ℝ) (hr : ∀ b, 
     (n : Fin e →₀ ℕ) : ‖monomialValue σ n‖ ≤ r ^ (∑ b, n b) := by
   unfold monomialValue
   rw [norm_prod, ← Finset.prod_pow_eq_pow_sum]
-  refine Finset.prod_le_prod (fun b _ => by positivity) fun b _ => ?_
+  refine Finset.prod_le_prod₀ (fun b _ => by positivity) fun b _ => ?_
   rw [norm_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (hr b) _
 

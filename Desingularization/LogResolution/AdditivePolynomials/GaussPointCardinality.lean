@@ -58,7 +58,7 @@ lemma norm_coeff_le_norm_evalSeries {S : Set P} {z : P} (hz : IsGaussPointOver k
   let G : Polynomial P := ∑ m ∈ Finset.range M, Polynomial.monomial m (PowerSeries.coeff m f)
   have hGc : ∀ j, G.coeff j = if j < M then PowerSeries.coeff j f else 0 := by
     intro j
-    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial]
+    simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hj
     · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hj) h),
         if_pos rfl]

@@ -47,7 +47,7 @@ lemma norm_coeff_taylor (f : GlobalFrames.series j P) (K I : Fin j →₀ ℕ) :
     ‖coeff I (coeff K (taylor f))‖ ≤ ‖coeff (I + K) f‖ := by
   rw [coeff_coeff_taylor, norm_mul, norm_prod]
   exact mul_le_of_le_one_left (norm_nonneg _)
-    (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _)
+    (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun _ _ => IsUltrametricDist.norm_natCast_le_one P _)
 
 lemma isBounded_coeff_taylor {f : GlobalFrames.series j P} (hf : IsBounded f) (K : Fin j →₀ ℕ) : IsBounded (coeff K (taylor f)) := by
   obtain ⟨c, hc⟩ := hf

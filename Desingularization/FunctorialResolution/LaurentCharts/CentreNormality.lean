@@ -20,6 +20,13 @@ private theorem mem_of_isIntegral_of_image_eq {k L K' A : Type u} [CommRing k] [
   have hT : IsIntegral T (ι x) := IsIntegral.map_of_comp_eq φ ι (RingHom.ext fun _ => rfl) hx
   have hS : ι x ∈ ι '' (R : Set L) := by
     rw [hR]
+    letI aRT : Algebra S₀ T := T.algebra
+    letI aTL : Algebra T (K') := T.toAlgebra
+    let aRL : Algebra S₀ (K') := inferInstance
+    letI : @IsScalarTower S₀ T (K') aRT.toSMul aTL.toSMul aRL.toSMul :=
+      @IsScalarTower.of_algebraMap_eq S₀ T (K') inferInstance T.toCommSemiring inferInstance
+        aRT aTL aRL (fun _ => rfl)
+    letI : Algebra.IsIntegral S₀ T := integralClosure.algebraIsIntegral
     exact isIntegral_trans (R := S₀) (A := T) (ι x) hT
   obtain ⟨y, hy1, hy2⟩ := hS
   exact hι hy2 ▸ hy1

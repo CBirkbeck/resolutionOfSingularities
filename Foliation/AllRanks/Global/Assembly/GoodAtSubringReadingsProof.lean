@@ -32,7 +32,7 @@ theorem free_finite_of_conj_derivations (φ : O ≃ₐ[k] O') {TT : Submodule O 
         have h := conjDerivation_symm_conjDerivation φ.symm (a : Derivation k O' O')
         rw [AlgEquiv.symm_symm] at h
         exact h) }
-  refine ⟨fun hf => Module.Free.of_ringEquiv e, fun hf => ?_⟩
+  refine ⟨fun hf => Module.Free.of_equiv e, fun hf => ?_⟩
   rw [Module.finite_def] at hf ⊢
   have h := hf.map (e : TT →ₛₗ[σ] TT')
   rw [Submodule.map_top, LinearMap.range_eq_top.mpr e.surjective] at h

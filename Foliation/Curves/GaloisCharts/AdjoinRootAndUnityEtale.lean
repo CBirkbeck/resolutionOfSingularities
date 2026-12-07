@@ -63,14 +63,25 @@ theorem adjoinRootAndUnityEtaleIntegralClosure : AdjoinRootAndUnityEtaleIntegral
       exact Algebra.adjoin_mono (Set.singleton_subset_iff.2 (Set.mem_insert _ _)) hr
     | add x y _ _ hx hy => exact Subalgebra.add_mem _ hx hy
     | mul x y _ _ hx hy => exact Subalgebra.mul_mem _ hx hy
-  have htow : IsScalarTower R R2 L := IsScalarTower.of_algebraMap_eq (fun r => rfl)
+  letI : CommRing R2 := R2.toCommRing
+  letI a2L : Algebra R2 L := R2.toAlgebra
+  letI aR2 : Algebra R R2 := inferInstance
+  letI : Algebra.Etale R R2 := het
+  let aRL : Algebra R L := inferInstance
+  letI htow : @IsScalarTower R R2 L aR2.toSMul a2L.toSMul aRL.toSMul :=
+    @IsScalarTower.of_algebraMap_eq R R2 L inferInstance R2.toCommSemiring inferInstance
+      aR2 a2L aRL (fun _ => rfl)
   have heq : integralClosure R L = R2.restrictScalars R := by
     apply le_antisymm
     · intro x hx
       have hx' : IsIntegral R2 x := (show IsIntegral R x from hx).tower_top
-      obtain ⟨b, hb⟩ := Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood.exists_eq_algebraMap_of_isIntegral_of_etale (P := R) (B := R2) hinj (fun z => by
+      have hfrac : ∀ z : L, ∃ a b : R2, algebraMap R2 L b ≠ 0 ∧ z = algebraMap R2 L a / algebraMap R2 L b := by
+        intro z
         obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hgen z
-        exact ⟨⟨a, hadjR2 a ha⟩, ⟨b, hadjR2 b hb⟩, hb0, rfl⟩) x hx'
+        exact ⟨⟨a, hadjR2 a ha⟩, ⟨b, hadjR2 b hb⟩, hb0, rfl⟩
+      have h := Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood.exists_eq_algebraMap_of_isIntegral_of_etale
+        (P := R) (B := R2) (K := L) hinj hfrac x hx'
+      obtain ⟨b, hb⟩ := h
       rw [hb]; exact b.2
     · intro x hx
       have hle : Algebra.adjoin R ({g, ζ} : Set L) ≤ integralClosure R L := by

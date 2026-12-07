@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.UntiltBalls.UntiltBasic
 import Mathlib.Algebra.MvPolynomial.Funext
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GaussNormTeichmullerMonomials
@@ -91,7 +92,7 @@ theorem exists_v_sum_mul_prod_pow_eq_one (V : PerfectCompleteValuation p O) {l :
     rw [Finset.sum_eq_single J0 (fun J hJ hne => if_neg (fun h => hne (shiftedExponent_injOn S hJ hJ0 h)))
       (fun h => absurd hJ0 h), if_pos rfl]
   have hQb : Qb ≠ 0 := fun h => by
-    have h0 : mk (a J0) = 0 := by rw [← hcoeff, h, MvPolynomial.coeff_zero]
+    have h0 : mk (a J0) = 0 := by rw [← hcoeff, h, MvPolynomial.coeff_zero_apply]
     rw [Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff, ha] at h0
     exact lt_irrefl _ h0
   have hR : Qb * ∏ i, MvPolynomial.X i ≠ 0 :=

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.LimitLemma.GoodWeierstrass
 import LargeCharacteristic.LimitLemma.TauLemma
 import LargeCharacteristic.Foundations.CentreIdeals
@@ -270,7 +271,7 @@ theorem centreLemma_weightPart_coeff {σ k : Type*} [Fintype σ] [Field k] (om :
       if i ∈ Pl.support then (fun β => if exponentWeight om β + i * t = a then
         MvPowerSeries.coeff β (Pl.coeff i) else 0 : MvPowerSeries σ k) else 0 := by
     unfold tauDerivation_weightPart
-    rw [Polynomial.finset_sum_coeff]
+    rw [Polynomial.finsetSum_coeff]
     by_cases h1 : i ∈ Pl.support
     · refine (Finset.sum_eq_single (f := fun b => ((Polynomial.monomial b) (fun β =>
           if exponentWeight om β + b * t = a then MvPowerSeries.coeff β (Pl.coeff b) else 0 :
@@ -1184,7 +1185,7 @@ theorem RootCluster.exists_initialFactorisation (h : HypZ P sc pr ep0) (RC : Roo
   have hFp_coeff : ∀ i, Fp.coeff i = if i ≤ D.W.natDegree then fc i else 0 := by
     intro i
     rw [hFp, Polynomial.finsetSum_coeff]
-    simp only [Polynomial.coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     simp only [Finset.mem_range, Nat.lt_succ_iff]
   have hFpc : ∀ i β, MvPolynomial.coeff β (Fp.coeff i) =
@@ -1192,7 +1193,7 @@ theorem RootCluster.exists_initialFactorisation (h : HypZ P sc pr ep0) (RC : Roo
     intro i β
     by_cases hi : i ≤ D.W.natDegree
     · rw [hFp_coeff, if_pos hi, hfc_coeff]
-    · rw [hFp_coeff, if_neg hi, MvPolynomial.coeff_zero,
+    · rw [hFp_coeff, if_neg hi, MvPolynomial.coeff_zero_apply,
         Polynomial.coeff_eq_zero_of_natDegree_lt (by omega : Wc.natDegree < i), map_zero, map_zero,
         ite_self]
   have hFpmap : Fp.map MvPolynomial.coeToMvPowerSeries.ringHom =
@@ -1206,7 +1207,7 @@ theorem RootCluster.exists_initialFactorisation (h : HypZ P sc pr ep0) (RC : Roo
   have hFp_high : ∀ i, jj < i → Fp.coeff i = 0 := by
     intro i hi
     refine MvPolynomial.ext _ _ fun β => ?_
-    rw [hFpc, MvPolynomial.coeff_zero]
+    rw [hFpc, MvPolynomial.coeff_zero_apply]
     split_ifs with hw'
     · by_contra hne
       by_cases hir : i ≤ D.W.natDegree
@@ -1227,7 +1228,7 @@ theorem RootCluster.exists_initialFactorisation (h : HypZ P sc pr ep0) (RC : Roo
   have hFp_jj : Fp.coeff jj ≠ 0 := by
     intro h0
     have h1 := hFpc jj βj
-    rw [h0, MvPolynomial.coeff_zero, if_pos] at h1
+    rw [h0, MvPolynomial.coeff_zero_apply, if_pos] at h1
     · exact hβj h1.symm
     · rw [hnuW] at hwβj
       have := WithTop.coe_inj.1 hwβj
@@ -1520,7 +1521,7 @@ theorem RootCluster.false_of_e_eq_zero (h : HypZ P sc pr ep0) (RC : RootCluster 
   obtain ⟨β', hβ'⟩ : ∃ β', MvPolynomial.coeff β' (Fp.coeff jj) ≠ 0 := by
     by_contra hno
     push Not at hno
-    exact hlcne (MvPolynomial.ext _ _ fun b => by rw [hno b, MvPolynomial.coeff_zero])
+    exact hlcne (MvPolynomial.ext _ _ fun b => by rw [hno b, MvPolynomial.coeff_zero_apply])
   rw [hcoefF] at hβ'
   have hw' : exponentWeight (P.vZ (P.zPrime ep0)).w β' + jj * tstar = IF.aW := by
     by_contra hne

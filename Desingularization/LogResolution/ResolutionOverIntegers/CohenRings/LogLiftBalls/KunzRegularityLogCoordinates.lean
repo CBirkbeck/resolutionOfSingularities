@@ -132,6 +132,7 @@ theorem exists_prime_over_of_coordinate_mem (c : Desingularization.LogResolution
     intro a
     show φ (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ (quotientLift c a))) = _
     rw [mk_quotientLift]; exact hφ a
+  letI : Nontrivial (c.A ⧸ q) := Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top (inferInstance : q.IsPrime))
   refine ⟨RingHom.ker Θ, RingHom.ker_isPrime Θ, fun a => ?_, ?_, ?_, fun μ => ?_⟩
   · rw [RingHom.mem_ker, hΘ, Ideal.Quotient.eq_zero_iff_mem]
   · rw [RingHom.mem_ker]

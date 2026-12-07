@@ -118,7 +118,7 @@ lemma span_eq_top_of_sum_mul_eq_one {R₀ : Subalgebra A K} {r : ℕ} (v : Fin r
   rw [e]
   exact Ideal.sum_mem _ (fun β _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨β, rfl⟩))
 
-abbrev chartAlgebra {mc : ℕ} (cc : Fin mc → A) (b : A) : Subalgebra A K :=
+noncomputable abbrev chartAlgebra {mc : ℕ} (cc : Fin mc → A) (b : A) : Subalgebra A K :=
   relIntegralClosure (Algebra.adjoin A (Set.range (algebraMap A K) ∪
     (fun n => n * Ring.inverse (algebraMap A K b)) '' Set.range (algebraMap A K ∘ cc)))
 

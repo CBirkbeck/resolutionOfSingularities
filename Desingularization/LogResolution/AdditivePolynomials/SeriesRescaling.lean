@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.GenericPoints
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Cardinal
 
@@ -65,7 +66,7 @@ theorem norm_evalTsum_of_isGeneric {A : Subfield P} {f : MvPowerSeries (Fin m) P
   have hne : reduction g ≠ 0 := by
     intro h
     have := coeff_reduction hgr I₀
-    rw [h, MvPolynomial.coeff_zero, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, residue_one] at this
+    rw [h, MvPolynomial.coeff_zero_apply, hgdef, map_smul, smul_eq_mul, ← hc, inv_mul_cancel₀ hc0, residue_one] at this
     exact zero_ne_one this
   have hev : MvPolynomial.eval (fun l => residue (z l)) (reduction g) ≠ 0 := fun h => hne (hg _ hgA h)
   rw [← residue_evalTsum hgr hgi hz] at hev

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ReducedPresentation
 import Desingularization.SemistableReduction.ResidueCharP.Dilatations.CarrierLevelForms.ResidueIdeal
 open scoped NNReal
@@ -23,7 +24,7 @@ theorem exists_eq_residue_of_mem_residueImage (hρ : IsResidueMap L ξ ρ) {R : 
   | add x y _ _ hx hy =>
     obtain ⟨f, hf, rfl⟩ := hx
     obtain ⟨f', hf', rfl⟩ := hy
-    exact ⟨f + f', R.add_mem hf hf', map_add _ _ _⟩
+    exact ⟨f + f', R.add_mem hf hf', RingHom.map_add _ _ _⟩
   | mul x y _ _ hx hy =>
     obtain ⟨f, hf, rfl⟩ := hx
     obtain ⟨f', hf', rfl⟩ := hy
@@ -55,7 +56,7 @@ theorem fg_residueImage_of_fg (hρ : IsResidueMap L ξ ρ) {O : Subalgebra L.val
       | add x y hx' hy' hx hy =>
         intro h
         have e : (⟨x + y, h⟩ : ξ) = ⟨x, hOξ (hT ▸ hx')⟩ + ⟨y, hOξ (hT ▸ hy')⟩ := rfl
-        rw [e, map_add]
+        rw [e, RingHom.map_add]
         exact add_mem (hx _) (hy _)
       | mul x y hx' hy' hx hy =>
         intro h
@@ -106,9 +107,9 @@ theorem residue_mem_iSup_weightSubmodule_inf_residueImage (hind : InducesReduced
     · simp only [c', dif_neg h, ZeroMemClass.coe_zero, map_zero]; exact (A.F.G.pc l).zero_mem
   have hf' : f = ∑ l ∈ s, c' l := by
     apply Subtype.ext
-    rw [AddSubmonoidClass.coe_finset_sum, he]
+    rw [AddSubmonoidClass.coe_finsetSum, he]
     exact Finset.sum_congr rfl fun l hl => by simp only [c', dif_pos hl]
-  rw [hf', map_sum]
+  rw [hf', RingHom.map_finsetSum]
   exact Submodule.sum_mem _ fun l _ => Submodule.mem_iSup_of_mem l ⟨residue_mem_weightSubmodule_of_mem_piece hind l _ (hc'G l), mem_imageSubalgebra _ (hc'O l)⟩
 
 theorem exists_eq_div_of_mem_iSup_weightSubmodule (hρ : IsResidueMap L ξ ρ) (hind : InducesReducedPresentation ρ A.c.tor tor') (hBL : Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.SpecLocalizationProperties L.valuation) {O : Subalgebra L.valuation.integer L.FormField}

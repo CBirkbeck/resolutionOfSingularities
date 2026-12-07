@@ -31,7 +31,7 @@ theorem exists_finset_mem_closure_image_union {α B : Type*} [Ring B] (f : α �
 section
 variable {A Bc : Type u} {σ : Type} [CommRing A] [CommRing Bc]
 
-def generatedSubring (s : MvPolynomial σ A →+* Bc) (Y : Set Bc) (U : Set A) : Subring Bc :=
+noncomputable def generatedSubring (s : MvPolynomial σ A →+* Bc) (Y : Set Bc) (U : Set A) : Subring Bc :=
   Subring.closure ((fun a => s (C a)) '' U ∪ (Set.range (fun i => s (X i)) ∪ Y))
 
 theorem generatedSubring_mono (s : MvPolynomial σ A →+* Bc) (Y : Set Bc) {U U' : Set A} (h : U ⊆ U') : generatedSubring s Y U ≤ generatedSubring s Y U' :=

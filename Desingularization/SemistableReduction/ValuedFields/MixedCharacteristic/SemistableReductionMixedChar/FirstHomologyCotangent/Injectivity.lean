@@ -14,8 +14,7 @@ theorem firstHomologyCotangentMap_injective_of_ext (P : Extension.{w} A B) {z : 
       = (Extension.Cotangent.map (extensionHom P h)).liftBaseChange B' (LinearMap.lTensor B' Extension.h1Cotangentι x) := by
     intro x
     induction x with
-    | zero => simp
-    | tmul a b => simp; rfl
+    | tmul a b => simp <;> rfl
     | add a b ha hb => simp only [map_add, ha, hb]
   intro x y hxy
   apply Module.Flat.lTensor_preserves_injective_linearMap (M := B') _ Extension.h1Cotangentι_injective
@@ -34,7 +33,7 @@ theorem IsMonomorphism.inj (A : Type u) {B B' : Type u} [CommRing A] [CommRing B
     rw [← Extension.H1Cotangent.equivOfFormallySmooth_toLinearMap ψ]
     exact LinearEquiv.injective _
   have hcomp : (Extension.H1Cotangent.map ψ) ∘ₗ baseFirstCohomology A B B' = (Extension.H1Cotangent.map (extensionHom P h)).liftBaseChange B' := by
-    rw [baseFirstCohomology, LinearMap.liftBaseChange_comp]
+    rw [baseFirstCohomology, LinearMap.comp_liftBaseChange]
     congr 1
     rw [H1Cotangent.map, ← Extension.H1Cotangent.map_comp, Extension.H1Cotangent.map_eq]
   refine Function.Injective.of_comp (f := Extension.H1Cotangent.map ψ) ?_

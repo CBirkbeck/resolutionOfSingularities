@@ -88,7 +88,7 @@ lemma coeff_contraction (f : MvPowerSeries σ R) (d : σ →₀ ℕ) :
 
 variable [CharP R p]
 
-lemma ker_pderiv (f : MvPowerSeries σ R) (hf : pderiv R i f = 0) :
+lemma ker_pderiv (f : MvPowerSeries σ R) (hf : MvPowerSeries.pderiv (R := R) i f = 0) :
     ∃ g : MvPowerSeries σ R, f = subst (nilpotentMap (R := R) p i) g := by
   refine ⟨contraction p i f, ?_⟩
   ext e
@@ -126,10 +126,10 @@ lemma ker_pderiv (f : MvPowerSeries σ R) (hf : pderiv R i f = 0) :
     exact hu.mul_left_eq_zero.mp hc
 
 lemma pderiv_subst (g : MvPowerSeries σ R) :
-    pderiv R i (subst (nilpotentMap (R := R) p i) g) = 0 := by
+    MvPowerSeries.pderiv (R := R) i (subst (nilpotentMap (R := R) p i) g) = 0 := by
   let Φ := substAlgHom (R := R) (hasSubst (R := R) p i)
   let E : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R :=
-    (pderiv R i).toLinearMap ∘ₗ Φ.toLinearMap
+    (MvPowerSeries.pderiv (R := R) i).toLinearMap ∘ₗ Φ.toLinearMap
   have hE : ∀ f g, E (f * g) = Φ f * E g + Φ g * E f := by
     intro f g
     simp only [E, LinearMap.coe_comp, Function.comp_apply, AlgHom.toLinearMap_apply, map_mul,

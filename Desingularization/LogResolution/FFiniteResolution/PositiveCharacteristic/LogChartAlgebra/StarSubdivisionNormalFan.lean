@@ -26,7 +26,7 @@ theorem starSubdivisionNormalFan_of_farkasLemma (hFk : FarkasLemma) : StarSubdiv
     have : (0 : ℚ) < W x := by push_cast at h1; linarith
     exact_mod_cast this
   obtain ⟨c, hc, ψ₀, hψ, x₀, hx₀⟩ := exists_primitive_divisor_of_pos W x hWx
-  obtain ⟨G, hG⟩ := hFG
+  obtain ⟨G, hG, -⟩ := hFG.exists_minimal_closure_eq
   refine ⟨∏ l ∈ G, max (W l).toNat 1, Finset.prod_pos fun l _ => by omega, c, hc, ψ₀,
     fun a => by rw [← hWs, ← hψ]; push_cast; ring, ?_⟩
   intro N hN hN₀

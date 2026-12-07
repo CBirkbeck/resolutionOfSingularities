@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.OrthonormalFrames.ResidueClassesConstant
 import Desingularization.LogResolution.OrthonormalFrames.CoeffFieldClosed
 open scoped NNReal Topology
@@ -178,7 +179,7 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
     have h1 : MvPolynomial.aeval wb (Q₀ k) = 0 := congrArg Subtype.val h0
     have h2 : Q₀ k = 0 := (injective_iff_map_eq_zero _).1 hind _ h1
     obtain ⟨I, hI⟩ := hQ1 k
-    exact hQ0 k I hI (by rw [h2, MvPolynomial.coeff_zero])
+    exact hQ0 k I hI (by rw [h2, MvPolynomial.coeff_zero_apply])
   · exact hrelk k
 
 end

@@ -127,9 +127,9 @@ theorem exists_admissible_localization_offZ [IsAlgClosed k] [CharZero k] (K : In
       exact ⟨fun h => ⟨h, y.2⟩, fun h => h.1⟩
     letI := (Subalgebra.inclusion (subalgebra_le_awayE (awayE C (g * g')) (s : E))).toRingHom.toAlgebra
     haveI := awayE_isLocalization_away (awayE C (g * g')) (s : E) s.2 hs0
-    have e1 := IsLocalization.map_comap (Submonoid.powers (⟨(s : E), s.2⟩ : awayE C (g * g')))
+    have e1 := IsLocalization.map_under (Submonoid.powers (⟨(s : E), s.2⟩ : awayE C (g * g')))
       (awayE (awayE C (g * g')) s) Q''
-    have e2 := IsLocalization.map_comap (Submonoid.powers (⟨(s : E), s.2⟩ : awayE C (g * g')))
+    have e2 := IsLocalization.map_under (Submonoid.powers (⟨(s : E), s.2⟩ : awayE C (g * g')))
       (awayE (awayE C (g * g')) s) Qx
     rw [← e1, ← e2]
     congr 1

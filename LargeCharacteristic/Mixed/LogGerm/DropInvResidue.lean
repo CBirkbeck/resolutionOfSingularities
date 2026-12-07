@@ -154,7 +154,7 @@ theorem logDropInvRes_exists_sub_mem (hx : ∀ i, x i ∈ maximalIdeal D)
   have h3 : z - logDropInvResMap x Y e N nY nE c =
       (z - logDropMk x Y e N nY nE b) +
         logDropMk x Y e N nY nE (b - algebraMap D (logVertexAlgebra x Y e N nY nE) c) := by
-    rw [logDropInvResMap_apply, logDropMk, logDropMk, logDropMk, map_sub, map_sub]
+    simp only [logDropInvResMap_apply, logDropMk, RingHom.map_sub]
     ring
   rw [h3]
   exact add_mem hb h2
@@ -200,7 +200,7 @@ theorem logDropInvRes_residue (hx : ∀ i, x i ∈ maximalIdeal D)
     obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective w
     obtain ⟨d, hd⟩ := logDropInvRes_exists_sub_mem x Y e N nY nE hx hY he z
     refine ⟨residue _ (logStratumMk D e d), ?_⟩
-    rw [ResidueField.map_residue, logDropInvResQuot_mk, ← sub_eq_zero, ← map_sub,
+    rw [ResidueField.map_residue, logDropInvResQuot_mk, ← sub_eq_zero, ← RingHom.map_sub,
       residue_eq_zero_iff]
     have hm : logDropMk x Y e N nY nE (algebraMap D _ d) - z ∈
         maximalIdeal (logDropRing x Y e N nY nE) := by
@@ -208,7 +208,7 @@ theorem logDropInvRes_residue (hx : ∀ i, x i ∈ maximalIdeal D)
       exact neg_mem hd
     have hq := (mem_maximalIdeal _).2 (mem_nonunits_iff.2
       (logDropInvRes_not_isUnit (logDropInvRes_rad_le_max x Y e N nY nE) hm))
-    rwa [map_sub] at hq
+    rwa [RingHom.map_sub] at hq
   exact ⟨logDropInvResQuot x Y e N nY nE, logDropInvResQuot_mk x Y e N nY nE,
     RingEquiv.ofBijective _ hbij, fun z => by
       rw [RingEquiv.ofBijective_apply, ResidueField.map_residue]⟩

@@ -146,7 +146,7 @@ include hp hE hg hLogMonomialNonunitIff in
 theorem exists_finset_nonUnits_subset_spanIn_characterMonomial : ∃ Gs : Finset (ExponentLattice C.r C.c), (∀ x ∈ Gs, x ∈ extendedMonoid C.Q C.c ∧ (x.1 ≠ 0 ∨ x.2.1 ≠ 0)) ∧
     Desingularization.LogRegularModels.nonUnits (localizationMaxHomogeneousSubideal ht hinv p) ⊆ Desingularization.LogRegularModels.spanIn (localizationMaxHomogeneousSubideal ht hinv p) (characterMonomial C.e C.y ν '' ↑Gs) := by
   classical
-  obtain ⟨T, hT⟩ := C.fg
+  obtain ⟨T, hT, -⟩ := C.fg.exists_minimal_closure_eq
   set Gs := (T.filter (· ≠ 0)).image (fun t => ((t, 0, 0) : ExponentLattice C.r C.c)) ∪
     Finset.univ.image (fun j => ((0, Pi.single j 1, 0) : ExponentLattice C.r C.c)) with hGs
   refine ⟨Gs, ?_, ?_⟩

@@ -53,7 +53,7 @@ lemma ι_apply (f : M) : ci.toAdjoinRadicalAway f = algebraMap ci.AdjoinRadical 
 
 lemma radical_pow_wN : ci.radical ^ (ci.denominator * ci.exponent) = ci.toAdjoinRadicalAway ci.radicand := by
   have h : (AdjoinRoot.mk ci.radicalPolynomial) (X ^ (ci.denominator * ci.exponent) - C ci.radicand) = 0 := AdjoinRoot.mk_self
-  rw [_root_.map_sub, _root_.map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h
+  rw [RingHom.map_sub, _root_.map_pow, AdjoinRoot.mk_X, AdjoinRoot.mk_C] at h
   have h2 : AdjoinRoot.root ci.radicalPolynomial ^ (ci.denominator * ci.exponent) = AdjoinRoot.of ci.radicalPolynomial ci.radicand := sub_eq_zero.mp h
   rw [ι_apply, ← h2, _root_.map_pow]
   rfl
@@ -238,7 +238,7 @@ theorem liftInValuationSpanStep_holds : LiftInValuationSpanStep := by
   have hδ2 : IsDerivationAlong π1 δ2 := by
     constructor
     · intro a b
-      simp only [δ2, _root_.map_add]
+      simp only [δ2, RingHom.map_add, map_add θ]
     · intro a b
       simp only [δ2, _root_.map_mul, Derivation.leibniz, smul_eq_mul]
       try ring

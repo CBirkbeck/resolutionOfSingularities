@@ -87,12 +87,15 @@ theorem exists_small_extension (hX : Desingularization.SemistableReduction.Regul
   have hgn : ∀ d, ‖gY d‖ = ‖gA d‖ := fun d => by
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
     exact hn r
-  have hinj : Function.Injective gA := by
-    rw [injective_iff_map_eq_zero]
+  have hker : ∀ d, gA d = 0 → d = 0 := by
     intro d hd
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
     rw [Ideal.Quotient.eq_zero_iff_mem]
     exact hd
+  have hinj : Function.Injective gA := by
+    intro a b hab
+    apply sub_eq_zero.mp (hker (a - b) ?_)
+    rw [gA.map_sub, hab, sub_self]
   have hD : #(MvPolynomial ℕ M ⧸ RingHom.ker evA) < #(residue P) :=
     lt_of_le_of_lt (cardinal_quotient_le _) (lt_of_le_of_lt cardinal_mvPolynomial_le (max_lt hM h0))
   obtain ⟨g, hgi, key⟩ := exists_extension hX hBig gA gY hinj hgn h0 hD

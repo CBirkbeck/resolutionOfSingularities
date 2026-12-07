@@ -26,7 +26,7 @@ theorem inv_mem_of_inv_mem_locAt_onor [Desingularization.PerfectBaseField k] {y'
   letI : Algebra (Statement.mapToExtension K y') (kummerNormalization K (Statement.mapToExtension K y') n m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   haveI : Algebra.IsIntegral (Statement.mapToExtension K y') (kummerNormalization K (Statement.mapToExtension K y') n m) := Local.Uniformization.onor_isIntegral K _ n m hle
   haveI : IsLocalRing (Statement.mapToExtension K y') := (Local.Assembly.toE_localNoetherianNormal_of_isPoint K y' hpt).1
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := Statement.mapToExtension K y') M
+  have hmax := Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := Statement.mapToExtension K y') M
   have he := IsLocalRing.eq_maximalIdeal hmax
   have hy : (⟨z, hz⟩ : Statement.mapToExtension K y') ∈ maximalIdeal (Statement.mapToExtension K y') := by
     refine (IsLocalRing.mem_maximalIdeal _).2 (fun hu => ?_)

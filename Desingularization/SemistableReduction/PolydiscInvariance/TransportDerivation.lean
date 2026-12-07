@@ -45,7 +45,7 @@ theorem norm_det_le {ι : Type*} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι
     have : ‖∏ i, M (σ i) i‖ ≤ c ^ Fintype.card ι := by
       rw [norm_prod]
       calc ∏ i, ‖M (σ i) i‖ ≤ ∏ _i : ι, c :=
-            Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
+            Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => h _ _)
         _ = c ^ Fintype.card ι := by rw [Finset.prod_const, Finset.card_univ]
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with hs | hs <;> simpa [hs, Units.smul_def] using this
   calc ∑ σ, ‖Equiv.Perm.sign σ • ∏ i, M (σ i) i‖ ≤ ∑ _σ : Equiv.Perm ι, c ^ Fintype.card ι :=

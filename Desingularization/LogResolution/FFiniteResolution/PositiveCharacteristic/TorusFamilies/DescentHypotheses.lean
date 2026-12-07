@@ -203,7 +203,7 @@ theorem DescentHypotheses.spanIn_monomials_nonUnitsIn_inter_eq (hB : BirationalS
     rintro f ⟨hfz, hfP⟩ d
     exact ⟨H.keep f hfz d, hK.kspan τ (H.preserves_localization hB hK) (hsc ξ (H.le_localization hB)) f hfP d⟩
   have hIk : Preserves τ (spanIn z P) := fun f hf => hK.kspan τ H.keep (hsc z le_rfl) f hf
-  have := hK.ff τ H.move H.pt H.keep H.gen (spanIn_subset_of_subset hPz) (fun f hf => hf.1)
+  have := hK.ff τ H.move H.pt H.keep H.gen (spanIn_subset_of_subset hPz) (fun f (hf : f ∈ {f | f ∈ z ∧ f ∈ spanIn ξ P}) => hf.1)
     (spanIn_idem _ _) (spanIn_setOf_mem_spanIn_of_le (H.le_localization hB) _) hIk hI'k (by
       rw [spanIn_spanIn_of_le (H.le_localization hB)]
       calc spanIn ξ {f | f ∈ z ∧ f ∈ spanIn ξ P} ⊆ spanIn ξ (spanIn ξ P) :=

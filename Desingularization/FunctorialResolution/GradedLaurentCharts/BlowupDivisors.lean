@@ -26,7 +26,7 @@ def _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.HasNormalC
         ∀ D, (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.idealOfSet C (dG D.1)).map (algebraMap C (Localization.AtPrime Q)) =
           Ideal.span {algebraMap C (Localization.AtPrime Q) (y (σ (Sum.inr D)))}
 
-def _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.blowupDivisors (C : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (c : K) (n : Fin r → ℤ) {s : ℕ} (zG : Fin s → Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) :
+noncomputable def _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.blowupDivisors (C : Subalgebra k (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (c : K) (n : Fin r → ℤ) {s : ℕ} (zG : Fin s → Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) :
     Fin (s + 1) → Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
   Fin.snoc (α := fun _ => Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r)) (fun i => _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.strictTransformSet C c n (zG i)) {single n c}
 

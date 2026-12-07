@@ -89,13 +89,18 @@ theorem exists_isDerivationAlong_extension_of_transcendental (ht : Transcendenta
     have h2 := congrArg res' h1
     rw [map_mul] at h2
     exact (eq_div_of_mul_eq (hresU _ hbu) h2).symm
+  have hInclAdd (a b : R₀) : inclusionAlgHom R₀ hle (a + b) =
+      inclusionAlgHom R₀ hle a + inclusionAlgHom R₀ hle b :=
+    (inclusionAlgHom R₀ hle).toRingHom.map_add a b
   let hδR : R₀ →+* DualNumbers L :=
     { toFun := fun a => DualNumbers.mk (res' (inclusionAlgHom R₀ hle a)) (δ a)
       map_one' := DualNumbers.ext_fst_snd (by rw [DualNumbers.fst_mk, map_one, map_one]; rfl) (by rw [DualNumbers.snd_mk, hδ.map_one]; rfl)
       map_mul' := fun a b => DualNumbers.ext_fst_snd (by simp only [DualNumbers.fst_mk, DualNumbers.fst_mul, map_mul])
         (by simp only [DualNumbers.snd_mk, DualNumbers.snd_mul, DualNumbers.fst_mk, hδ.leib]; rfl)
       map_zero' := DualNumbers.ext_fst_snd (by rw [DualNumbers.fst_mk, map_zero, map_zero]; rfl) (by rw [DualNumbers.snd_mk, hδ.map_zero]; rfl)
-      map_add' := fun a b => DualNumbers.ext_fst_snd (by simp only [DualNumbers.fst_mk, DualNumbers.fst_add, map_add])
+      map_add' := fun a b => DualNumbers.ext_fst_snd (by
+        simp only [DualNumbers.fst_mk, DualNumbers.fst_add, hInclAdd]
+        exact res'.toRingHom.map_add _ _)
         (by simp only [DualNumbers.snd_mk, DualNumbers.snd_add, hδ.add]) }
   let H : Polynomial R₀ →+* DualNumbers L := Polynomial.eval₂RingHom hδR (DualNumbers.mk (res' ⟨μ, hμ⟩) cc)
   have hHC : ∀ a, H (Polynomial.C a) = DualNumbers.mk (res' (inclusionAlgHom R₀ hle a)) (δ a) := fun a => Polynomial.eval₂_C _ _
@@ -120,7 +125,8 @@ theorem exists_isDerivationAlong_extension_of_transcendental (ht : Transcendenta
     rw [← he, AlgEquiv.apply_symm_apply]
   have hPB : IsDerivationAlong Φ (fun b => DualNumbers.snd (H (e.symm b))) := by
     refine ⟨fun a b => ?_, fun a b => ?_, fun c => ?_⟩
-    · simp only [map_add, DualNumbers.snd_add]
+    · have hAdd : e.symm (a + b) = e.symm a + e.symm b := e.symm.toRingEquiv.map_add a b
+      rw [hAdd, RingHom.map_add, DualNumbers.snd_add]
     · simp only [map_mul, DualNumbers.snd_mul, hfstB]
     · show DualNumbers.snd (H (e.symm (algebraMap vk.integer _ c))) = 0
       rw [AlgEquiv.commutes, Polynomial.algebraMap_apply, hHC, DualNumbers.snd_mk]

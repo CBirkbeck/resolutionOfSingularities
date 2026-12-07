@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.RegularityAndEtaleConditions
 import Mathlib
 namespace Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.StandardEtaleLocalization.FlatUnramifiedLocalization
@@ -76,8 +77,8 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.StandardEtaleLocalization.residue_coeff_zero_eq_zero_and_coeff_one_ne_zero (f : O[X])
     (hf : f.map (IsLocalRing.residue O) = X * (X - 1) ^ (f.natDegree - 1)) :
     IsLocalRing.residue O (f.coeff 0) = 0 ∧ IsLocalRing.residue O (f.coeff 1) ≠ 0 := by
-  have h0 := congrArg (fun q => coeff q 0) hf
-  have h1 := congrArg (fun q => coeff q 1) hf
+  have h0 := congrArg (fun q => Polynomial.coeff q 0) hf
+  have h1 := congrArg (fun q => Polynomial.coeff q 1) hf
   simp only [coeff_map] at h0 h1
   refine ⟨by rw [h0]; simp, ?_⟩
   rw [h1, coeff_X_mul, coeff_zero_eq_eval_zero]
@@ -125,7 +126,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.
       algebraMap (O[X] ⧸ Ideal.span {f}) (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f)) (Ideal.Quotient.mk _ X) +
       algebraMap O (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f)) (f.coeff 0) = 0 := by
     rw [hw, IsScalarTower.algebraMap_apply O (O[X] ⧸ Ideal.span {f}) (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f)),
-      ← map_mul, ← map_add]
+      ← map_mul, ← RingHom.map_add]
     have hA : Ideal.Quotient.mk (Ideal.span {f}) (divX f) * Ideal.Quotient.mk _ X +
         algebraMap O (O[X] ⧸ Ideal.span {f}) (f.coeff 0) = Ideal.Quotient.mk _ f := by
       have h := congrArg (Ideal.Quotient.mk (Ideal.span {f})) (divX_mul_X_add f)
@@ -196,7 +197,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.
   obtain ⟨o, ho⟩ := residue_surjective (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.StandardEtaleLocalization.residueAtOrigin f hf0 a)
   refine ⟨o, ?_⟩
   rw [ResidueField.map_residue, IsScalarTower.algebraMap_apply O (O[X] ⧸ Ideal.span {f})
-      (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f)), ← sub_eq_zero, ← map_sub, ← map_sub, residue_eq_zero_iff,
+      (Localization.AtPrime (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f)), ← sub_eq_zero, ← RingHom.map_sub, ← RingHom.map_sub, residue_eq_zero_iff,
     IsLocalization.AtPrime.to_map_mem_maximal_iff _ (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.idealAtOrigin O f), _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.StandardEtaleLocalization.mem_idealAtOrigin_iff f hf0, map_sub,
     _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.StandardEtaleLocalization.residueAtOrigin_algebraMap, ho, sub_self]
 

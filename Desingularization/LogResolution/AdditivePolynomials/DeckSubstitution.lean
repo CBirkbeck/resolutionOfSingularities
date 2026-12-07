@@ -33,7 +33,7 @@ lemma restrictSubfield_coordInSubfield (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA}
   apply Subtype.ext
   rw [coe_restrictSubfield]
   show (δ ⟨Y.uj i, _⟩ : P) = Y.uj i + Y.ξ _
-  rw [apply_coeffCoords_of_isInducedByDeck hK hδ₀ hi, coeffCoords_eq_boundedEval_X, ← map_add]
+  rw [apply_coeffCoords_of_isInducedByDeck hK hδ₀ hi, coeffCoords_eq_boundedEval_X, ← Y.ξ.map_add]
   congr 1
   apply Subtype.ext
   show baseToAll hj (δ₀ i) = baseToAll hj (X i) + baseToAll hj (δ₀ i - X i)

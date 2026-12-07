@@ -115,7 +115,7 @@ theorem isInMaximalIdeal_of_isHomogeneousOfDegree_gradingDegree_ne_zero [CharZer
     ⟨⟨σ.symm y, hstab σ.symm y y.2⟩, Subtype.ext (σ.apply_symm_apply (y : E))⟩
   have hQmax : (P.comap σS).IsMaximal := Ideal.comap_isMaximal_of_surjective σS hsurj
   have hQc : (P.comap σS).comap (algebraMap R S) = maximalIdeal R :=
-    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (P.comap σS))
+    IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (P.comap σS))
 
   obtain ⟨o, hoO, hmax⟩ := hv.isNormalized.2 ⟨z, hz⟩
   have hdP : algebraMap R S (⟨z, hz⟩ - o) ∈ P := by

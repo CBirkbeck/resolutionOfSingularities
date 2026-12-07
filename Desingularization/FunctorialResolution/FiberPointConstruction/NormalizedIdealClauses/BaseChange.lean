@@ -112,7 +112,7 @@ theorem _root_.Desingularization.FunctorialResolution.FiberPointConstruction.Nor
       refine Submodule.subset_span ⟨x * Ring.inverse (c * c') ^ i, ⟨i, x, hx, rfl, hin⟩, ?_⟩
       rw [map_mul, map_pow, hinvφ]
     | zero => rw [ZeroMemClass.coe_zero, map_zero]; exact zero_mem _
-    | add x y _ _ hx hy => rw [AddMemClass.coe_add, map_add]; exact add_mem hx hy
+    | add x y _ _ hx hy => rw [AddMemClass.coe_add, RingHom.map_add]; exact add_mem hx hy
     | smul a x _ hx =>
       have e : ((a • x : _root_.Desingularization.FunctorialResolution.SmoothPairIndependence.degreeZeroSubring QB hcB hc'B) : QB.Chart hcB hc'B) = (a : QB.Chart hcB hc'B) * x := rfl
       rw [e, map_mul]

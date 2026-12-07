@@ -79,11 +79,11 @@ theorem eq_zero_of_sum_mem_degreePiece_eq_zero {T : K'} (hT : Transcendental K T
   have hp0 : p = 0 := (transcendental_iff.1 hT) p hev
   intro m hm
   have hco : p.coeff (e m) = c m := by
-    rw [hp, Polynomial.finset_sum_coeff]
+    rw [hp, Polynomial.finsetSum_coeff]
     rw [Finset.sum_eq_single m]
-    · rw [Polynomial.coeff_monomial, if_pos rfl]
+    · rw [Polynomial.coeff_monomial_apply, if_pos rfl]
     · intro n hn hnm
-      rw [Polynomial.coeff_monomial, if_neg]
+      rw [Polynomial.coeff_monomial_apply, if_neg]
       exact fun h => hnm (hinj n hn m hm h)
     · intro h; exact absurd hm h
   rw [hp0, Polynomial.coeff_zero] at hco

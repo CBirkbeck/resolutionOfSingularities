@@ -129,12 +129,12 @@ theorem isEtaleLogChart_adjoinCoordinates (L : Desingularization.SemistableReduc
       obtain ⟨q', rfl⟩ := hχr q hq'
       exact ⟨p', q', hq0, rfl⟩) w hI
     exact (e₂ z).2
-  refine ⟨⟨Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.adjoinCoordinates_fg C₁ hfg ys Ws Ys, hfrac, hnormal⟩, ⟨∅, ?_⟩, fun _ _ _ _ => AddSubmonoid.mem_top _, ?_, ⟨hle, hEt⟩,
+  refine ⟨⟨Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.adjoinCoordinates_fg C₁ hfg ys Ws Ys, hfrac, hnormal⟩, (AddSubmonoid.fg_iff (⊤ : AddSubmonoid (Fin 0 → ℤ))).2 ⟨∅, ?_, Set.finite_empty⟩, fun _ _ _ _ => AddSubmonoid.mem_top _, ?_, ⟨hle, hEt⟩,
     Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.monomialsLinearIndependent_of_algebraicIndependent e0 ys (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.consCoordinate x Ws) (Desingularization.SemistableReduction.FamilyLocalUniformization.LevelSubrings.algebraicIndependent_of_polynomialLineEval_injective x ys Ws hThinj), AddSubmonoid.mem_top _, fun _ _ => ⟨0, AddSubmonoid.mem_top _⟩, ?_⟩
-  · ext q
-    constructor
-    · intro _; exact AddSubmonoid.mem_top _
-    · intro _; rw [Subsingleton.elim q 0]; exact zero_mem _
+  · rw [AddSubmonoid.closure_empty]
+    ext q
+    rw [Subsingleton.elim q 0]
+    simp
   · exact eq_top_iff.2 fun q _ => AddSubgroup.subset_closure (AddSubmonoid.mem_top q)
   · intro R hR
     have h1 : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial e0 0 = 1 := by simp [Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial]

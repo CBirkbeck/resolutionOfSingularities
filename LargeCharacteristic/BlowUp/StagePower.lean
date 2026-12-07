@@ -125,7 +125,7 @@ theorem stagePower_fg (st : AffineStage R r) (hS1 : st.S1) :
     { toFun := fun v => v (Fin.last m) • st.lam
       map_zero' := by simp
       map_add' := fun v w => by simp [add_smul] }
-  obtain ⟨G, hG⟩ := AddSubmonoid.fg_eqLocusM f g
+  obtain ⟨G, hG, -⟩ := (AddSubmonoid.fg_eqLocusM f g).exists_minimal_closure_eq
   let mon : (Fin (m + 1) → ℕ) → Polynomial R := fun v =>
     Polynomial.monomial (v (Fin.last m)) (∏ i : Fin m, a i ^ v i.castSucc)
   let FR := filtrationRees (fun n : ℕ => st.J (n • st.lam)) (st.J_eq_top _ (by simp))

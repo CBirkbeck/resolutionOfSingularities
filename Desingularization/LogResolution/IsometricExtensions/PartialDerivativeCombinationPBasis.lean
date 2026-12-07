@@ -8,7 +8,7 @@ open Desingularization.LogResolution.FiberSystems.TranslationComposition
 theorem pderivCombinationOf_of_isRelativePBasis {k L P : Type u} [Field k] [Field L] [Algebra k L] [Field P] [Algebra k P] {m n : ℕ}
     (p : ℕ) [Fact p.Prime] [CharP k p] {ex : L →ₐ[k] MvPowerSeries (Fin m) P} {y : Fin n → L}
     (B : IntermediateField k L) (hR : Desingularization.LogResolution.FiberSystems.IsRelativePBasis B y)
-    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv P j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
+    (hB : ∀ b ∈ B, ∀ j, MvPowerSeries.pderiv (R := P) j (ex b) = 0) (h : L) : PderivCombinationOf ex y h := by
   classical
   obtain ⟨l, tb, hBeq, hpb⟩ := hR
   haveI : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p

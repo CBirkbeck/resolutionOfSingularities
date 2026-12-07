@@ -65,7 +65,7 @@ theorem isOpenSubspace_setOf_dominates (L : LocalAlgebraInputs k) : ∀ {K : Typ
   by_cases hne : ({R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) R} : Set (Subalgebra k K)).Nonempty
   · have hvU := L.resolutionHypotheses_of_logRegularChartProperties.ov K _ _ hv' hUo hne
     have hOU : BirationalAlgebra.LiesOver {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) R} (Desingularization.LogRegularModels.normalizedBlowup F.X s) :=
-      (L.nbl2.over_iff F.var hs.1 (fun R hR => hpt R hR.1) (hover _ (fun R hR => hR.1))).1 (fun R hR => hR.2)
+      (L.nbl2.over_iff F.var hs.1 (by intro R hR; exact hpt R hR.1) (hover _ (by intro R hR; exact hR.1))).1 (fun R hR => hR.2)
     obtain ⟨h1, h2⟩ := L.var.preim hvU hv hOU hV
     have e : {R ∈ {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X s) R} | ∃ y ∈ V, Desingularization.LogRegularModels.Dominates R y} =
         {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | ∃ y ∈ V, Desingularization.LogRegularModels.Dominates R y} := by

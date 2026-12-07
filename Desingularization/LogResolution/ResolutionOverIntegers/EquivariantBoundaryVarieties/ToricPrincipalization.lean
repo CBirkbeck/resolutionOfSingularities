@@ -100,6 +100,8 @@ theorem isMonomialIdealAt_pullback_of_dominates (hI : IdealSheafProperties k) {X
       fun y hy => ⟨Submodule.subset_span ⟨R, hR, hdom, hy.1⟩, hmono hy.2⟩
     exact Submodule.span_mono hsub hx
   · intro x hx
-    exact Submodule.span_le.2 (fun y hy => hy.1) hx
+    have hsub : pullback V J R' ∩ boundaryMonoid (pullback X π₀) R' ⊆ pullback V J R' := Set.inter_subset_left
+    have h : x ∈ spanIn R' (pullback V J R') := Submodule.span_mono hsub hx
+    rwa [e1, spanIn_spanIn_of_le (le_refl R'), ← e1] at h
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricResolution.SimplicialReduction

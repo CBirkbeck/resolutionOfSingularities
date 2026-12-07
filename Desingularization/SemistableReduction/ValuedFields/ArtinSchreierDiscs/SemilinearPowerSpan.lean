@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.ClosedLoci.Fibrations
 open Polynomial IntermediateField
 open scoped Pointwise
@@ -190,7 +191,7 @@ lemma polynomial_rootOfUnity {σ : Type} {B : Type u} [Field B] [CharP B p] {μ 
   ext J
   have := congrArg (MvPolynomial.coeff (p • J)) h
   simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, coeff_pow_char,
-    MvPolynomial.coeff_zero] at this ⊢
+    MvPolynomial.coeff_zero_apply] at this ⊢
   have h2 := hμ.sum (fun i => MvPolynomial.coeff J (P i)) b
   simp_rw [mul_comm (MvPolynomial.coeff J (P _) ^ p), this, hμ.zero] at h2
   rw [show (∑ x, μ (b x) * MvPolynomial.coeff J (P x)) = ∑ i, MvPolynomial.coeff J (P i) * μ (b i)

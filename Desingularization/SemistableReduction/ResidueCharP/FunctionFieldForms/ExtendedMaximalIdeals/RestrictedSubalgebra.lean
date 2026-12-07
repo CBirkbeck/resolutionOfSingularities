@@ -18,9 +18,22 @@ namespace Desingularization.SemistableReduction.LevelIdeals.HeightOneLocalizatio
 variable {kk : Type u} [Field kk] {g : RankOneBase kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
 theorem restrictSubalgebraHom_flat (L : FunctionFieldForm g K) (A : Subalgebra g.vE.integer K) (hch : IsChartDefinedOverForm L A) : (L.restrictSubalgebraHom A).Flat := by
+  letI : CommRing A := A.toCommRing
+  letI : CommRing (L.restrictSubalgebra A) := (L.restrictSubalgebra A).toCommRing
   letI a1 : Algebra (L.restrictSubalgebra A) A := (L.restrictSubalgebraHom A).toAlgebra
-  show Module.Flat (L.restrictSubalgebra A) A
-  refine EtaleDescent.flat_of_hasLinearlyDisjointSpans (R := L.restrictSubalgebra A) (A := A) (S := L.restrictSubalgebra A) (B := A) Function.injective_id ?_
+  let A₀ := L.restrictSubalgebra A
+  let a00 : Algebra A₀ A₀ := Algebra.id A₀
+  let aAA : Algebra A A := Algebra.id A
+  let t0A : @IsScalarTower A₀ A₀ A a00.toSMul a1.toSMul a1.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A₀ A₀ A A₀.toCommSemiring A₀.toCommSemiring A.toSemiring
+      a00 a1 a1 (fun _ => rfl)
+  let tAA : @IsScalarTower A₀ A A a1.toSMul aAA.toSMul a1.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A₀ A A A₀.toCommSemiring A.toCommSemiring A.toSemiring
+      a1 aAA a1 (fun _ => rfl)
+  show Module.Flat A₀ A
+  refine @EtaleDescent.flat_of_hasLinearlyDisjointSpans A₀ A A₀ A
+    A₀.toCommRing A.toCommRing A₀.toCommRing A.toCommRing a1 a00 aAA a1 a1 tAA t0A
+    Function.injective_id ?_
   intro s
   obtain ⟨m, e, u, he0, he, hind, hrep⟩ := EtaleDescent.exists_linearIndep_expansion_of_isChartDefinedOverForm L A hch s
   refine ⟨m, fun j => ⟨algebraMap g.Eb K (e j), EtaleDescent.algebraMap_mem_of_valuation_le_one A (he j)⟩, u, Subtype.ext (by simp [he0]), fun a ha => ?_,
@@ -47,6 +60,8 @@ theorem restrictSubalgebraHom_localizationAt_flat (L : FunctionFieldForm g K) (A
     (L.restrictSubalgebraHom (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)).Flat := by
   have hle : A ≤ Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
   have hle' : L.restrictSubalgebra A ≤ L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := fun x hx => hle hx
+  letI : CommRing A := A.toCommRing
+  letI : CommRing (L.restrictSubalgebra A) := (L.restrictSubalgebra A).toCommRing
   letI a1 : Algebra (L.restrictSubalgebra A) A := (L.restrictSubalgebraHom A).toAlgebra
   letI a2 : Algebra A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   letI a3 : Algebra (L.restrictSubalgebra A) (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) := (Subalgebra.inclusion hle').toRingHom.toAlgebra
@@ -54,8 +69,13 @@ theorem restrictSubalgebraHom_localizationAt_flat (L : FunctionFieldForm g K) (A
   letI a5 : Algebra (L.restrictSubalgebra A) (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) :=
     ((L.restrictSubalgebraHom (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)).comp (Subalgebra.inclusion hle').toRingHom).toAlgebra
   have t1 : IsScalarTower (L.restrictSubalgebra A) A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have t2 : IsScalarTower (L.restrictSubalgebra A) (L.restrictSubalgebra (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p)) (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let B := Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p
+  let A₀ := L.restrictSubalgebra A
+  let B₀ := L.restrictSubalgebra B
+  letI : CommRing B := B.toCommRing
+  letI : CommRing B₀ := B₀.toCommRing
+  letI t2 : @IsScalarTower A₀ B₀ B a3.toSMul a4.toSMul a5.toSMul :=
+    @IsScalarTower.of_algebraMap_eq A₀ B₀ B _ _ _ a3 a4 a5 (fun _ => rfl)
   have f1 : Module.Flat (L.restrictSubalgebra A) A := restrictSubalgebraHom_flat L A hch
   have l1 : IsLocalization p.primeCompl (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra.LocalSubalgebras.isLocalizationAtPrime_localizationAt hp hle
   have f2 : Module.Flat A (Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.localizationAt A p) := IsLocalization.flat _ p.primeCompl

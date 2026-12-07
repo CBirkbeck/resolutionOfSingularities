@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.PurelyInseparableApproximation.TaylorHulls
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 import Desingularization.LogResolution.IsometricExtensions.FormalInverseSubst

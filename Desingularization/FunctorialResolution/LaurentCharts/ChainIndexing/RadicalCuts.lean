@@ -121,8 +121,6 @@ theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.ChainIndexin
     have h3 : (⟨_, hO⟩ : O) ^ N ∈ Q := by
       have := hQ h2
       convert this using 1
-      apply Subtype.ext
-      simp
     exact ‹Q.IsPrime›.mem_of_pow_mem N h3
   · rw [Ideal.map_le_iff_le_comap]
     intro s hs

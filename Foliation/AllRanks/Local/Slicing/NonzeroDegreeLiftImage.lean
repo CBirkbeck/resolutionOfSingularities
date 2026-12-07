@@ -190,12 +190,12 @@ theorem exists_nonzeroDegree_lift_imgF {n ρ : ℕ} (Q : SliceLiftChoices P) (hQ
   · have hsub : Q.IsBoundarySmall (N + 1 - D0) sg := Ideal.pow_le_pow_right (by omega) hsg
     exact Ideal.mul_mem_right _ _ (Ideal.sub_mem _ hδ (Ideal.mul_mem_left _ _ hsub))
 
-  have hug' : algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (↑ug) = 1 + algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField sg := by rw [hug, map_add, map_one]
+  have hug' : algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (↑ug) = 1 + algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField sg := by rw [hug, RingHom.map_add, map_one]
   have hBg : fracImageOfChart Q ⟨_, hgNR⟩ = (fracImageOfSliceChart Q wg * Q.completionLaurentMonomial (fun j => (bg j : ℤ))) * (1 + algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField sg) := by
     have e1 : fracImageOfChart Q ⟨_, hgNR⟩ = fracImageOfSliceChart Q ⟨gb, hgbR⟩ * algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (1 + sg) := by
       dsimp only [fracImageOfChart, fracImageOfSliceChart]
       rw [hβg, map_mul]
-    rw [e1, hThgb, map_add, map_one]
+    rw [e1, hThgb, RingHom.map_add, map_one]
   have hden : (fracImageOfSliceChart Q wg * Q.completionLaurentMonomial (fun j => (bg j : ℤ))) * (1 + algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField sg) ≠ 0 := by
     refine mul_ne_zero (mul_ne_zero (fracImageOfSliceChart_ne_zero Q hinj hwg.ne_zero) (completionLaurentMonomial_ne_zero Q hX _)) ?_
     rw [← hug']; exact (ug.isUnit.map _).ne_zero
@@ -219,7 +219,7 @@ theorem exists_nonzeroDegree_lift_imgF {n ρ : ℕ} (Q : SliceLiftChoices P) (hQ
     have e : Q.βb (Q.completionMap ⟨_, hfNR⟩) = Q.completionInclusion (Q.sliceCompletionMap (Q.ψ ⟨Q.sliceMap ⟨f, hfR⟩, Q.sliceMap.mem_range_self _⟩)) +
         t * (∏ j, Q.sliceBoundaryInCompletion j ^ Q.scaleExponent j) ^ (N + 1) := by rw [ht]; ring
     dsimp only [fracImageOfChart, fracImageOfSliceChart]
-    rw [e, map_add, map_mul, map_pow, map_prod]; simp only [map_pow]
+    rw [e, RingHom.map_add, map_mul, map_pow, map_prod]; simp only [map_pow]
   have hPWu : algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField ↑(∏ i, Wu i ^ (-al' i)) = ∏ i, fracImageOfSliceChart Q (W i) ^ (-al' i) := by
     rw [Units.coe_prod, map_prod]; exact Finset.prod_congr rfl (fun i _ => by rw [algebraMap_units_zpow', hWu])
   have hPUu : algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField ↑(∏ j, Uu j ^ c j) = ∏ j, algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (U j) ^ c j := by
@@ -234,7 +234,7 @@ theorem exists_nonzeroDegree_lift_imgF {n ρ : ℕ} (Q : SliceLiftChoices P) (hQ
   have hsR : (δ - Q.completionInclusion (Q.sliceCompletionMap (Q.sliceChart.u p)) * sg) * ↑ug⁻¹ * (1 + sg) = δ - Q.completionInclusion (Q.sliceCompletionMap (Q.sliceChart.u p)) * sg := by
     rw [← hug, _root_.mul_assoc, Units.inv_mul, _root_.mul_one]
   have hs := congrArg (algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField) hsR
-  simp only [map_mul, map_sub, map_add, map_one] at hs
+  simp only [map_mul, RingHom.map_sub, RingHom.map_add, map_one] at hs
   have halgw : algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (Q.βb (Q.completionMap ⟨wn, hwnU.1⟩) * ↑(∏ j, Uu j ^ c j) *
       Q.completionInclusion (Q.sliceCompletionMap ⟨_, hζ2R⟩) * ↑(∏ i, Wu i ^ (-al' i))) =
       fracImageOfChart Q ⟨wn, hwnU.1⟩ * (∏ j, algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (U j) ^ c j) * fracImageOfSliceChart Q ⟨_, hζ2R⟩ *
@@ -250,8 +250,8 @@ theorem exists_nonzeroDegree_lift_imgF {n ρ : ℕ} (Q : SliceLiftChoices P) (hQ
     (imgF_fracImageOfChart Q ⟨_, hfNR⟩)) (imgF_inv Q (imgF_fracImageOfChart Q ⟨_, hgNR⟩) hΦg0 hBg0)
   rw [hrep]
   convert hImgF using 1
-  rw [hPU, hBf, hBg, hThψ, halgw, map_add, completionLaurentMonomial_add Q hX, completionLaurentMonomial_add Q hX]
-  simp only [map_mul, map_sub]
+  rw [hPU, hBf, hBg, hThψ, halgw, RingHom.map_add, completionLaurentMonomial_add Q hX, completionLaurentMonomial_add Q hX]
+  simp only [map_mul, RingHom.map_sub]
   rw [eq_mul_inv_iff_mul_eq₀ hden]
   linear_combination (fracImageOfChart Q ⟨wn, hwnU.1⟩ * (∏ j, algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (U j) ^ c j) * Q.completionLaurentMonomial Lc) * hδeq +
     (fracImageOfChart Q ⟨wn, hwnU.1⟩ * (∏ j, algebraMap (SliceCompletionWithVariable Q.sliceChart) Q.ExtendedFractionField (U j) ^ c j) * Q.completionLaurentMonomial Lc *

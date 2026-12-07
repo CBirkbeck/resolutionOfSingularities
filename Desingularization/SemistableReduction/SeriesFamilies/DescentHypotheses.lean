@@ -192,7 +192,8 @@ theorem DescentHypotheses.span_nonUnit_monomials_inter_eq (hB : BirationalAlgebr
     rintro f ⟨hfz, hfP⟩ d
     exact ⟨H.keep f hfz d, hK.kspan τ (H.preservesCoeffs_localization hB hK) (hsc ξ (H.le hB)) f hfP d⟩
   have hIk : PreservesCoeffs τ (Desingularization.LogRegularModels.spanIn z P) := fun f hf => hK.kspan τ H.keep (hsc z le_rfl) f hf
-  have := hK.ff τ H.move H.pt H.keep H.gen (span_subset_subalgebra hPz) (fun f hf => hf.1) (span_idem _ _)
+  have := hK.ff τ H.move H.pt H.keep H.gen (span_subset_subalgebra hPz)
+    (fun f (hf : f ∈ {f | f ∈ z ∧ f ∈ Desingularization.LogRegularModels.spanIn ξ P}) => hf.1) (span_idem _ _)
     (span_setOf_mem_and_mem_span_of_le (H.le hB) _) hIk hI'k (by
       rw [span_span_of_le (H.le hB)]
       calc Desingularization.LogRegularModels.spanIn ξ {f | f ∈ z ∧ f ∈ Desingularization.LogRegularModels.spanIn ξ P} ⊆ Desingularization.LogRegularModels.spanIn ξ (Desingularization.LogRegularModels.spanIn ξ P) :=

@@ -118,7 +118,7 @@ theorem monomial_mem_monomialIdeal_iff (H : FlatToricBoundaryHypotheses k Q p S 
       rw [e]; exact add_mem hmG (Ideal.mul_mem_left _ _ hg)
     have h2 := mem_monomialIdeal_shift_of_monomial_mul_mem_of_flat k Q hG q _ h1
     have h3 : 1 - algebraMap S (LocalizationAt z) FF * t ∈ monomialIdeal k Q (LocalizationAt z) (nonUnitExponents k Q S z) :=
-      monomialIdeal_mono k Q (fun b (hb : b ∈ Q ∧ (q : Fin r → ℤ) + b ∈ G) =>
+      monomialIdeal_mono k Q (E := {b | b ∈ Q ∧ (q : Fin r → ℤ) + b ∈ G}) (fun b hb =>
         (⟨hb.1, fun hbF => hqG b hbF hb.2⟩ : b ∈ nonUnitExponents k Q S z)) h2
     have h4 : (1 : LocalizationAt z) ∈ Ideal.span {const k Q (LocalizationAt z) p} ⊔ monomialIdeal k Q (LocalizationAt z) (nonUnitExponents k Q S z) := by
       have e : (1 : LocalizationAt z) = const k Q (LocalizationAt z) p * t + ((1 - algebraMap S (LocalizationAt z) FF * t) +

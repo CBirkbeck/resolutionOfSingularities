@@ -96,7 +96,7 @@ private theorem vertexIntegral_ideal_le {κ : Type*} [Field κ] {e f : ℕ} (n :
   have hle : Finsupp.mapDomain Sum.inl bY ≤ b := by
     intro t
     rcases t with j | t
-    · rw [Finsupp.mapDomain_apply Sum.inl_injective, hbY]
+    · rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, hbY]
     · rw [Finsupp.mapDomain_notin_range _ _ (by simp)]
       exact Nat.zero_le _
   have hsplit : (MvPowerSeries.monomial b (1 : κ) : MvPowerSeries (Fin e ⊕ Fin f) κ) =
@@ -280,7 +280,7 @@ theorem vertexRees_integral
     have hid : vertexX _ _ N n i ^ μ =
         -∑ k ∈ Finset.range μ, vertexRToE x Y N n φ hY (s k) * vertexX _ _ N n i ^ k := by
       apply Subtype.ext
-      rw [NegMemClass.coe_neg, AddSubmonoidClass.coe_finset_sum, hxpow,
+      rw [NegMemClass.coe_neg, AddSubmonoidClass.coe_finsetSum, hxpow,
         Finset.sum_congr rfl fun k hk => hterm k (Finset.mem_range.mp hk),
         hsingle, eq_neg_iff_add_eq_zero, ← AddMonoidAlgebra.single_add, add_comm, ← hsum, hroot,
         AddMonoidAlgebra.single_zero]

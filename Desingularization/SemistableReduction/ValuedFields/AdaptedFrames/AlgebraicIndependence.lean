@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.CoordinateFunctions
 import Desingularization.SemistableReduction.ValuedFields.AdditiveCurves.ReductionSetting
 open Module Submodule

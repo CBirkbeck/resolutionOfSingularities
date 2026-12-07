@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.AdditivePolynomials.BoundedSubalgebraResidue
 open MvPolynomial
 
@@ -37,7 +38,7 @@ lemma coe_coordMonomialAffine (β : Fin U.M →₀ ℕ) : (coordMonomialAffine U
 
 lemma norm_coordMonomialAffine_le_one (β : Fin U.M →₀ ℕ) : ‖(coordMonomialAffine U β : P)‖ ≤ 1 := by
   rw [coe_coordMonomialAffine, Finsupp.prod, norm_prod]
-  exact Finset.prod_le_one (fun _ _ => norm_nonneg _) fun a _ => by
+  exact Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun a _ => by
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (U.aff.1 a).2
 

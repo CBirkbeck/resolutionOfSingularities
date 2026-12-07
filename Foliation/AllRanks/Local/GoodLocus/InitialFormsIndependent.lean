@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 namespace Foliation.AllRanks.Local.GoodLocus
@@ -189,7 +190,7 @@ theorem low_coeff_eq_zero_of_aeval_mem_pow {x : Fin n → R} (hspan : Ideal.span
         rwa [map_sub, sub_sub_cancel] at this
       have h0 := homogeneous_eq_zero_of_aeval_mem_pow_succ hspan hdim hH hHm
       have := congrArg (coeff α) h0
-      rwa [coeff_homogeneousComponent, if_pos h, coeff_zero] at this
+      rwa [coeff_homogeneousComponent, if_pos h, MvPolynomial.coeff_zero_apply] at this
 
 end Gr
 

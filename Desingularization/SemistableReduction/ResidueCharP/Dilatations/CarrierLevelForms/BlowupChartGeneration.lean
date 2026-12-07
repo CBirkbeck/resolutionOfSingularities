@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.TerminalPresentations Desingularizati
 open Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization Desingularization.SemistableReduction.TerminalPresentations.CommutativeAlgebra Submodule Desingularization.SemistableReduction.LevelIdeals.BlowupCharts.DivisionByPowers
 universe u
 
+set_option maxHeartbeats 600000 in
 theorem blowupChartGeneratesClosureIdeal_of_discretelyValued {k : Type u} [Field k] {vk : Valuation k NNReal} [Desingularization.SemistableReduction.TerminalPresentations.DiscretelyValuedBaseSubfield vk] : BlowupChartGeneratesClosureIdeal vk := by
   intro K _ _ O ξ I J N₀ r c e₁ x hON hξ hOξ hI hLe hJ hx hN₀ hN₀e
   have hIle : I ≤ 1 := hLe.trans hJ
@@ -76,7 +77,7 @@ theorem blowupChartGeneratesClosureIdeal_of_discretelyValued {k : Type u} [Field
       with hQ
     have hxQ : ∀ i, x i / j ^ (e + b) ∈ Q := fun i => subset_span (Or.inl ⟨i, rfl⟩)
     have hyQ : ∀ l, y l / j ^ b ∈ Q := fun l => subset_span (Or.inr ⟨l, rfl⟩)
-    have hgen : P ≤ Q ⊔ IsLocalRing.maximalIdeal B • P := by
+    have hgen : P ≤ Q ⊔ SMul.smul (M := Submodule B B) (α := Submodule B K) (IsLocalRing.maximalIdeal B) P := by
       rw [Submodule.span_le]
       rintro _ (⟨i, rfl⟩ | ⟨f, hf, rfl⟩)
       · exact Submodule.mem_sup_left (hxQ i)
@@ -95,9 +96,10 @@ theorem blowupChartGeneratesClosureIdeal_of_discretelyValued {k : Type u} [Field
     have hP'P : P' ≤ P := Submodule.span_mono (Set.union_subset_union_right _ (Set.image_mono hT0I))
     have hP'fg : P'.FG :=
       Submodule.fg_def.2 ⟨_, (Set.finite_range _).union (T0.finite_toSet.image _), rfl⟩
-    have hP'Q : P' ≤ Q := Submodule.le_of_le_smul_of_le_jacobson_bot hP'fg
+    have hsmono := Submodule.smul_mono (I := IsLocalRing.maximalIdeal B) (J := IsLocalRing.maximalIdeal B) le_rfl hPP'
+    have hP'Q : P' ≤ Q := Submodule.le_of_le_smul_of_le_jacobson_bot (I := IsLocalRing.maximalIdeal B) hP'fg
       (IsLocalRing.maximalIdeal_le_jacobson _)
-      ((hP'P.trans hgen).trans (sup_le_sup_left (Submodule.smul_mono le_rfl hPP') _))
+      ((hP'P.trans hgen).trans (sup_le_sup_left hsmono Q))
     apply Set.Subset.antisymm
     · intro z hz; exact hP'Q (hPP' (hclP z hz))
     · intro z hz

@@ -186,7 +186,7 @@ theorem regularOver_of_cover {B : Type u} [CommRing B] (J : Ideal B) (T : B) {n 
       Q.asIdeal Q.isPrime hdisj
   have hcomap : (Q.asIdeal.map (algebraMap (blowupChart J j) (blowupChart (J.map (algebraMap B (Localization.Away (s m)))) (algebraMap B (Localization.Away (s m)) j)))).comap (algebraMap (blowupChart J j) (blowupChart (J.map (algebraMap B (Localization.Away (s m)))) (algebraMap B (Localization.Away (s m)) j))) =
       Q.asIdeal :=
-    IsLocalization.comap_map_of_isPrime_disjoint (Submonoid.powers (algebraMap B (blowupChart J j) (s m))) _
+    IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers (algebraMap B (blowupChart J j) (s m))) _
       Q.isPrime hdisj
   have hmem : algebraMap (Localization.Away (s m)) (blowupChart (J.map (algebraMap B (Localization.Away (s m)))) (algebraMap B (Localization.Away (s m)) j)) (algebraMap B (Localization.Away (s m)) T) ∈
       Q.asIdeal.map (algebraMap (blowupChart J j) (blowupChart (J.map (algebraMap B (Localization.Away (s m)))) (algebraMap B (Localization.Away (s m)) j))) := by

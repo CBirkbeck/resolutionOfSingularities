@@ -56,7 +56,7 @@ variable {R ε : ℝ}
 
 lemma isWeightedRestricted_zero : IsWeightedRestricted R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   rw [isWeightedRestricted_iff]; intro δ hδ
-  convert Set.finite_empty; ext I
+  convert Set.finite_empty using 1; ext I
   simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
   show ‖(0 : E)‖ * _ < δ
   simpa using hδ
@@ -551,7 +551,7 @@ lemma exists_evalAtRing_mk_eq_mk_evalSubst (T₁ : E →+* H) (hT₁ : ∀ y, �
         rw [norm_constRingHom]
         refine mul_le_mul (hT₁ _) ?_ (norm_nonneg _) (norm_nonneg _)
         rw [radiusEpsWeight_eq_prod, Finsupp.prod]
-        refine (norm_prod_le _ _).trans (Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_)
+        refine (norm_prod_le _ _).trans (Finset.prod_le_prod₀ (fun i _ => norm_nonneg _) fun i _ => ?_)
         refine (norm_pow_le _ _).trans (pow_le_pow_left₀ (norm_nonneg _) ?_ _)
         cases i with
         | inl l => exact hX l

@@ -109,7 +109,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hμ : ∀ x, μ x = _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.untiltNorm Vp ξ x := fun x => rfl
   have hxa_le : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.untiltNorm Vp ξ (j xa) ≤ Vp.v (∏ i, τ₀ i ^ χ.C.α i) := by
     rw [← hμ, hxa, map_prod, map_prod, map_prod]
-    refine Finset.prod_le_prod (fun _ _ => zero_le) fun i _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => zero_le) fun i _ => ?_
     rw [map_pow, map_pow, map_pow]
     by_cases hi : i ∈ χ.C.xs
     · obtain ⟨w, -, hjt⟩ := hL.1 i hi

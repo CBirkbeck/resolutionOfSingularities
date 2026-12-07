@@ -19,7 +19,7 @@ lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintyp
     (hw : ∀ m, ‖w m‖ ≤ 1) (I : σ → Fin p) : ‖truncMonomial p w I‖ ≤ 1 := by
   unfold truncMonomial
   rw [norm_prod]
-  refine Finset.prod_le_one (fun _ _ => norm_nonneg _) fun m _ => ?_
+  refine Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun m _ => ?_
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw m)
 

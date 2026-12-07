@@ -90,6 +90,7 @@ theorem adjoinTuple_map_le_adjoin_evalThroughPoint (j : Ω ≃ₐ[k] Ω) (hja : 
     have e : P.1 ⟨a i, tuple_mem_productChartRing X.C₁ i⟩ = a i := by rw [l]; exact hja i
     rw [← e]; exact memC _
 
+set_option maxHeartbeats 850000 in
 theorem isGaussTuple_append_genericParameter_map (j : Ω ≃ₐ[k] Ω) (hj : ∀ z, ‖j z‖ = ‖z‖) (hja : ∀ i, j (a i) = a i) (P : Point Z)
     (hP : LiesOver Z ((j : Ω →ₐ[k] Ω).comp (productChartRing Z.R₁ a).val) P) (s : Fin X.e → Ω) (hs : IsGenericParameter Z P s) :
     IsGaussTuple (normValuation Ω) (Z.Qb.fieldRange.map (j : Ω →ₐ[k] Ω)).val (Fin.append a fun i => s i * P.2 0) 1 := by

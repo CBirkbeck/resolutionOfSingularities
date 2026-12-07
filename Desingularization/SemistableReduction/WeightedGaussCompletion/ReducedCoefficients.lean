@@ -22,7 +22,7 @@ section
 variable {σ : Type} {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ P) := fun ε hε => by
-  convert Set.finite_empty; ext I; simp [not_le.2 hε]
+  convert Set.finite_empty using 1; ext I; simp [not_le.2 hε]
 
 lemma isRestricted_add {f g : MvPowerSeries σ P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) : Desingularization.NonarchimedeanAnalysis.IsRestricted (f + g) :=
   fun ε hε => ((hf ε hε).union (hg ε hε)).subset fun I hI => by

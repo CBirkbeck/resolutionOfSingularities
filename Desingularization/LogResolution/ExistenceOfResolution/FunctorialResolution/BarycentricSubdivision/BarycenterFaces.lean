@@ -62,7 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.barycenter_is_face_witness : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.BarycenterIsFaceWitness.{u} := by
   intro M _ hM F hF _
   obtain ⟨u, hu⟩ := hF
-  obtain ⟨S, hS⟩ := hM.2.2.1.fg_top
+  obtain ⟨S, hS⟩ := Monoid.isMulFG_iff.1 hM.2.2.1
   have hT : {a : M →* Multiplicative ℕ | _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.IsAtom a ∧ F ≤ MonoidHom.mker a}.Finite :=
     (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.atoms_finite hM.2.2.1).subset fun a h => h.1
   have hb : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BarycentricSubdivision.barycenter F = ∏ a ∈ hT.toFinset, a := by

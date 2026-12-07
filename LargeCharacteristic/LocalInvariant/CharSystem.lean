@@ -77,7 +77,7 @@ private theorem charSystem_charpoly_lifts {V D : Type*} [CommRing V] [IsDomain V
         exact isIntegral_one) (IsAlgClosed.splits _) (fun μ hμ => hroot μ hμ) i
     rw [Polynomial.coeff_map] at hint
     have hint' : IsIntegral V (T.charpoly.coeff i) :=
-      (isIntegral_algebraMap_iff (algebraMap K L).injective).mp hint
+      (isIntegral_algebraMap_iff).mp hint
     exact IsIntegrallyClosed.isIntegral_iff.mp hint'
   have hlifts : T.charpoly ∈ Polynomial.lifts (algebraMap V K) := by
     rw [Polynomial.lifts_iff_coeff_lifts]

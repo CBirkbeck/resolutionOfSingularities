@@ -26,7 +26,7 @@ private theorem norm_prod_sub_prod_le_of_norm_sub_le {ι : Type*} (s : Finset ι
     rw [Finset.prod_insert hj, Finset.prod_insert hj]
     have hgs : ‖∏ i ∈ s, g i‖ ≤ 1 := by
       rw [norm_prod]
-      exact Finset.prod_le_one (fun i _ => norm_nonneg _)
+      exact Finset.prod_le_one₀ (fun i _ => norm_nonneg _)
         (fun i hi => hg i (Finset.mem_insert_of_mem hi))
     exact norm_mul_sub_mul_le_of_norm_sub_le (hf j (Finset.mem_insert_self j s)) hgs (hfg j (Finset.mem_insert_self j s))
       (ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))
@@ -100,7 +100,7 @@ private theorem not_algebraicIndependent_of_mem_adjoin_of_isAlgebraic (K' : Subf
   have h2 := hI.encard_le_eRk_of_subset hbcl
   rw [Matroid.eRk_closure_eq] at h2
   have h3 := (h2.trans (M.eRk_le_encard _))
-  replace h3 := hind.injective.encard_range.trans h3
+  replace h3 := hind.injective.encard_range.symm.le.trans h3
   have h4 : (Set.range y).encard ≤ m := by
     rw [← Set.image_univ]
     exact (Set.encard_image_le _ _).trans (by simp)

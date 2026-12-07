@@ -29,7 +29,7 @@ theorem adjoinMonomials_fg (A : Subalgebra k K) (hA : A.FG) {n : ℕ} (Q' : AddS
     (e₁ : Fin n → K'ˣ) : (adjoinMonomials A Q' e₁).FG := by
   classical
   obtain ⟨s0, hs0⟩ := hA
-  obtain ⟨g0, hg0⟩ := hQ'
+  obtain ⟨g0, hg0, -⟩ := hQ'.exists_minimal_closure_eq
   refine ⟨s0.image (algebraMap K K') ∪ g0.image (fun a => unitMonomial e₁ a), ?_⟩
   apply le_antisymm
   · rw [Algebra.adjoin_le_iff]

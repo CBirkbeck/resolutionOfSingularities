@@ -118,6 +118,7 @@ theorem wordClassMap_smul_of_toAut_eq_one (Λ : List (LetterSetup.Letter ι (M *
   rw [hρ] at this
   exact this
 
+set_option synthInstance.maxHeartbeats 80000 in
 theorem wordClassMap_eq_of_specialization [IsAlgClosed κ] (hinf : ¬ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid ι₀.fieldRange κ).IsRkFinite univ) (hN : NiceBasePoints ι₀ v)
     [Finite ι] (y : PointClassOver K v ι₀) (Λ₁ Λ₂ : List (LetterSetup.Letter ι (M * N)))
     (x x' : ι → κ) (hsp : ∀ f : MvPolynomial ι (S.L (S.xi y)), aeval x f = 0 → aeval x' f = 0)

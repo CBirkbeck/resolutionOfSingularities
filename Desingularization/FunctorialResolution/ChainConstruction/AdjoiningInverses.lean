@@ -19,7 +19,14 @@ theorem isIntegral_of_le {R R' : Subalgebra A K} (h : R ≤ R') {x : K} (hx : Is
 theorem isIntegrallyClosedSubalgebra_integralClosure (T : Subalgebra A K) : IsIntegrallyClosedSubalgebra ((integralClosure T K).restrictScalars A) := by
   intro x hx
   have hx' : IsIntegral (integralClosure T K) x := hx
-  exact isIntegral_trans (R := T) x hx'
+  let C := integralClosure T K
+  letI aRC : Algebra T C := C.algebra
+  letI aCG : Algebra C K := C.toAlgebra
+  letI aRG : Algebra T K := T.toAlgebra
+  letI : @IsScalarTower T C K aRC.toSMul aCG.toSMul aRG.toSMul :=
+    @IsScalarTower.of_algebraMap_eq T C K T.toCommSemiring C.toCommSemiring inferInstance
+      aRC aCG aRG (fun _ => rfl)
+  exact isIntegral_trans (R := T) (A := C) x hx'
 
 theorem isIntegrallyClosedSubalgebra_normalizedBlowupSubalgebra (X G : Set K) (g : K) : IsIntegrallyClosedSubalgebra (_root_.Desingularization.FunctorialResolution.ChainConstruction.normalizedBlowupSubalgebra (A := A) X G g) := by
   rw [normalizedBlowupSubalgebra.eq_1]

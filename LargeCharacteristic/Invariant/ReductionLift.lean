@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import LargeCharacteristic.Invariant.ReductionCloseTranslation
 import LargeCharacteristic.Invariant.ReductionInitialForm
 import LargeCharacteristic.LimitLemma.TraceMap
@@ -106,7 +107,7 @@ theorem reductionLift_factor (z : MvPowerSeries (Fin (m + 2)) k) (hz0 : constant
         · rw [Finsupp.mapDomain_of_notMem_range, hd]
           rintro ⟨j, hj⟩
           exact Fin.succ_ne_zero j hj
-        · rw [Finsupp.mapDomain_apply (Fin.succ_injective _), Finsupp.comapDomain_apply]
+        · rw [Finsupp.mapDomain_apply_of_injective (Fin.succ_injective _), Finsupp.comapDomain_apply]
       obtain ⟨β, rfl⟩ := hdr
       have hβ : Finsupp.mapDomain Fin.succ β = Finsupp.embDomain (Fin.succEmb (m + 1)) β := by
         rw [Finsupp.embDomain_eq_mapDomain]

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.DilatationSmoothness.Dilatations
 import Desingularization.FunctorialResolution.FormalTubes.DilatationSmoothness
 namespace Desingularization.FunctorialResolution.DilatationSmoothness
@@ -100,7 +101,7 @@ lemma transitivityMap_invSelf : transitivityMap φ T n I (IsLocalization.Away.in
   rw [transitivityMap_algebraMap, dilatationParameter_val]
 
 lemma transitivityMap_injective : Function.Injective (transitivityMap φ T n I) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨k, a, ha⟩ := IsLocalization.Away.surj (dilatationParameter φ T n I) x
   have h1 : transitivityMap φ T n I (algebraMap _ _ a) = 0 := by

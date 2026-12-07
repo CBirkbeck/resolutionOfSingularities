@@ -209,9 +209,13 @@ theorem _root_.Foliation.Curves.LocalToGlobal.localIndEtale_localizationAt_valua
       @Algebra.essentiallyEtaleTrans Cl (Rα i) (R' i) _ _ _ _ alg1 alg2 tow (hR i).2 e1
     letI alg3 : Algebra Cl (Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel) :=
       (Subalgebra.inclusion (Curves.LocalToGlobal.localizationAtPw_adjoin_Ov_omega_le_localizationAt_adjoin_coefficientFieldAndParams hS hM)).toRingHom.toAlgebra
-    haveI : IsScalarTower Cl (Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel) (R' i) :=
-      IsScalarTower.of_algebraMap_eq (R := Cl) (S := Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel) (A := R' i)
-        (fun _ => Subtype.ext (Subtype.ext rfl))
+    let P := Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel
+    let B := R' i
+    letI : CommRing B := B.toCommRing
+    let algPB : Algebra P B := B.algebra
+    letI : @IsScalarTower Cl P B alg3.toSMul algPB.toSMul alg2.toSMul :=
+      @IsScalarTower.of_algebraMap_eq Cl P B Cl.toCommSemiring P.toCommSemiring B.toSemiring
+        alg3 algPB alg2 (fun _ => Subtype.ext (Subtype.ext rfl))
     haveI : IsNoetherianRing (Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel) := Curves.LocalToGlobal.localizationAt_adjoin_coefficientFieldAndParams_Pn_isNoetherianRing hS
     haveI hlocP : IsLocalization.AtPrime (Curves.LocalToGlobal.localizationAt (Algebra.adjoin k S.coefficientFieldAndParams) S.residueEvalKernel) (Curves.LocalToGlobal.kerEvPrime hS Cl hClO) :=
       Curves.LocalToGlobal.isLocalization_atPrime_kerEvPrime_of_between hS hClO (Curves.LocalToGlobal.localizationAtPw_adjoin_Ov_omega_le_localizationAt_adjoin_coefficientFieldAndParams hS hM) (Curves.LocalToGlobal.localizationAt_adjoin_coefficientFieldAndParams_le_localizationAt_localizationAtPw_adjoin_Ov_omega hS hM)

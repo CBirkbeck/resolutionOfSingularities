@@ -46,7 +46,7 @@ theorem isAdmissiblePoint_evalPointInSubalgebra (X : ChartTower p K a FF ℓA) (
     refine norm_sum_le_one _ _ fun d _ => ?_
     rw [norm_mul, norm_prod]
     refine mul_le_one₀ (norm_chartSubring_le_one X _) (Finset.prod_nonneg fun _ _ => norm_nonneg _)
-      (Finset.prod_le_one (fun _ _ => norm_nonneg _) fun i _ => ?_)
+      (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (ht i).le
   refine ⟨hle, fun q hq => ?_⟩

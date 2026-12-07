@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdditiveNormalForm.QuotientMapFiltration
 open MvPolynomial Desingularization.SemistableReduction.RegularModels.AdditiveCurves Desingularization.SemistableReduction.RegularModels.AdditiveCurves.DimensionThree
 
@@ -62,7 +63,7 @@ theorem apply_add (hmo : IsGoodOrder mo) (h : EchelonForm mo G π) {g g' : Matri
     rw [map_sub, hw0, weight, quotientMap_idem h]; abel
   have h4 : (q (substitution g' w - w)).coeff β0 = 0 :=
     coeff_eq_zero_of_mem_filtrationLt (quotientMap_mem_filtrationLt h (substitution_sub_self_mem_lt hg' hmo hc)) le_rfl
-  rw [e1, h2, add_zero, h3, coeff_add, coeff_add, h4, add_zero, add_comm]
+  rw [e1, h2, add_zero, h3, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, h4, add_zero, add_comm]
 
 theorem apply_intCast {R : Type u} [Field R] [Algebra κ R] (hmo : IsGoodOrder mo) (h : EchelonForm mo G π)
     {J : Set (MvPolynomial (Fin m) κ)} (hs : Submodule.span κ (Set.range G) = Submodule.span κ J)
@@ -90,7 +91,7 @@ theorem apply_intCast {R : Type u} [Field R] [Algebra κ R] (hmo : IsGoodOrder m
     have : f = 0 := by
       rw [← ha]
       exact Finset.sum_eq_zero fun t _ => by rw [not_not.1 (hc (Finset.mem_univ t)), zero_smul]
-    rw [this, coeff_zero] at hf1; exact zero_ne_one hf1
+    rw [this, MvPolynomial.coeff_zero_apply] at hf1; exact zero_ne_one hf1
   obtain ⟨t0, ht0, hmax⟩ := Finset.exists_max_image _ (fun t => mo.toSyn (mo.degree (G' t))) hne
   have hG'le : ∀ t, G' t ∈ le mo R (mo.toSyn (mo.degree (G' t))) := fun t =>
     mem_filtrationLe.2 fun α hα => mo.le_degree hα
@@ -100,7 +101,7 @@ theorem apply_intCast {R : Type u} [Field R] [Algebra κ R] (hmo : IsGoodOrder m
     · rw [coeff_smul, hG'1, smul_eq_mul, mul_one]
     · intro t _ htt
       by_cases hat : a t = 0
-      · rw [hat, zero_smul, coeff_zero]
+      · rw [hat, zero_smul, MvPolynomial.coeff_zero_apply]
       · have hle := hmax t (Finset.mem_filter.2 ⟨Finset.mem_univ t, hat⟩)
         have hlt : mo.toSyn (mo.degree (G' t)) < mo.toSyn (mo.degree (G' t0)) :=
           lt_of_le_of_ne hle fun he => htt (hinj (mo.toSyn.injective he))

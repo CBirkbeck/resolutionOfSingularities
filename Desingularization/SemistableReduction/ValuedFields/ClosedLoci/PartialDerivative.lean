@@ -7,7 +7,7 @@ namespace Desingularization.SemistableReduction.RegularModels.HullDynamics.Fiber
 section
 variable {σ : Type} {R : Type u} [NormedField R]
 
-lemma partialDeriv_eq_pderiv (b : σ) (f : MvPowerSeries σ R) : pairing b f = pderiv R b f := by
+lemma partialDeriv_eq_pderiv (b : σ) (f : MvPowerSeries σ R) : pairing b f = MvPowerSeries.pderiv (R := R) b f := by
   ext n
   rw [coeff_partialDeriv, MvPowerSeries.coeff_pderiv]
   push_cast; ring

@@ -45,7 +45,7 @@ lemma exists_act_eq_actionLocal_of_mem_chartFields (h : D1.rank = ci.numContacts
       ∑ i : Fin D1.rank, ((c (Fin.cast h i) : ci.chartRing) : ci.AdjoinRadicalAway) • ci.chartBasis (Fin.cast h i) := rfl
   rw [e2, ChartDatum.actionLocal_sum_smul]
   unfold DerivationDatum.action
-  simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, hDD]
+  simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, hDD]
 
 theorem hasDegNear_scaledField (h : D1.rank = ci.numContacts + ci.complementRank)
     (hDD : ∀ i f, ((D1.derivation i f : ci.chartRing) : ci.AdjoinRadicalAway) = ci.actionLocal Dt (ci.chartBasis (Fin.cast h i)) (f : ci.AdjoinRadicalAway))
@@ -60,7 +60,11 @@ theorem hasDegNear_scaledField (h : D1.rank = ci.numContacts + ci.complementRank
   obtain ⟨η, hη⟩ := exists_act_eq_actionLocal_of_mem_chartFields D1 h hDD hT
   intro e m hm
 
-  set θ' : Fin D1.rank → ci.chartRing := u0 • η - ∑ i, D1.action η (z i) • Y i with hθ'
+  letI : CommRing ci.chartRing := ci.chartRing.toCommRing
+  letI : SMul ci.chartRing (Fin D1.rank → ci.chartRing) := ⟨fun a f i => a * f i⟩
+  set θ' : Fin D1.rank → ci.chartRing :=
+    (u0 • η : Fin D1.rank → ci.chartRing) -
+      ∑ i, (D1.action η (z i) • Y i : Fin D1.rank → ci.chartRing) with hθ'
   have hkill : ∀ l, D1.action θ' (z l) = 0 := by
     intro l
     rw [hθ', act_sub_left, act_smul_left, act_sum_left]
@@ -73,7 +77,7 @@ theorem hasDegNear_scaledField (h : D1.rank = ci.numContacts + ci.complementRank
     simp only [act_smul_left]
     ring
   apply memNear_of_mul_left_of_notMem hu0
-  rw [← hη, ← MulMemClass.coe_mul, hsplit, AddMemClass.coe_add, AddSubmonoidClass.coe_finset_sum]
+  rw [← hη, ← MulMemClass.coe_mul, hsplit, AddMemClass.coe_add, AddSubmonoidClass.coe_finsetSum]
   refine TransformNear.memNear_add (TransformNear.memNear_of_mem h1) (TransformNear.memNear_sum _ _ (fun i _ => ?_))
   rw [MulMemClass.coe_mul]
   obtain ⟨v, hv, hvY⟩ := hY i e m hm

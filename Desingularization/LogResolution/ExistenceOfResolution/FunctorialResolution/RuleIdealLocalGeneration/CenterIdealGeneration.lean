@@ -27,7 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       ∀ (y : V) (hy : y ∈ U'.1), _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.MonoidalLogResolution.stalkIdeal R V f y = Ideal.span ((V.presheaf.germ U'.1 y hy).hom '' ↑s) := by
   classical
   have Dx := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RuleIdealLocalGeneration.divisorMonoidPresentation_at_stalk f hT ε hAff hM f' hf'A hrad hε x hx
-  obtain ⟨G, hG⟩ := hT.toric.1
+  obtain ⟨G, hG⟩ := AddSubmonoid.isAddFG_iff.1 hT.toric.1
   have hGQ : ∀ g ∈ G, g ∈ Q := fun g hg => hG ▸ AddSubmonoid.subset_closure hg
   let Gx : Finset Q :=
     (G.attach.image fun g => (⟨g.1, hGQ g.1 g.2⟩ : Q)).filter fun c => IsUnit (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RuleIdealLocalGeneration.monomialGerm hT ε x hx c)

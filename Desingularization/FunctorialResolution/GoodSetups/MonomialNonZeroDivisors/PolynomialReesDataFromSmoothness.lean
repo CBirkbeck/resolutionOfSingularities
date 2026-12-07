@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.FunctorialResolution.FormalTubes.EtaleCoordinateChart.FamilyData
 import Desingularization.FunctorialResolution.GoodSetups.Definitions
 import Desingularization.FunctorialResolution.GroupoidSmoothness.Rees.ReesData
@@ -22,8 +23,8 @@ theorem _root_.Desingularization.FunctorialResolution.GoodSetups.MonomialNonZero
   refine mem_nonZeroDivisors_iff_right.2 fun p hp => ?_
   ext m
   have h := congrArg (MvPolynomial.coeff m) hp
-  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero, mul_comm] at h
-  rw [MvPolynomial.coeff_zero]
+  rw [mul_comm, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply, mul_comm] at h
+  rw [MvPolynomial.coeff_zero_apply]
   exact (mem_nonZeroDivisors_iff_right.1 ha) _ h
 
 theorem _root_.Desingularization.FunctorialResolution.GoodSetups.MonomialNonZeroDivisors.algebraMap_mem_nonZeroDivisors {a : A} (ha : a ∈ A⁰) : algebraMap A (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r) a ∈ (_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.MonomialFractionField A r)⁰ := by

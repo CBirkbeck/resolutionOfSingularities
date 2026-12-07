@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.RegularModels.LocalUniformization Des
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
+set_option maxHeartbeats 600000 in
 theorem of_isAlgClosedNontrivialCountableValued (hG : type_of% (And.intro (dense_of_isAlgClosedNontrivialCountableValued (k := k) (Ω := Ω) (w := w) ?h) ?h).2)
     (hPM : PerronMultiplicative k Ω w)
     {r : ℕ} {x : Fin r → Ω} (hx : Desingularization.SemistableReduction.RegularModels.IsValueIndependent k w x) {u : Ω} (hu : u ≠ 0) (F : IntermediateField k Ω)
@@ -138,7 +139,7 @@ theorem of_isAlgClosedNontrivialCountableValued (hG : type_of% (And.intro (dense
   set x' : Fin r → Ω := fun j => algebraMap k Ω (sc j) * X j with hx'def
   have hx'0 : ∀ j, x' j ≠ 0 := fun j => mul_ne_zero ((_root_.map_ne_zero _).2 (hsc0 j)) (hX0 j)
   have hP0 : 0 < ∏ j, w (x' j) := Finset.prod_pos fun j _ => hs0pos.trans (hsc1 j)
-  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one (fun _ _ => zero_le) fun j _ => (hsc2 j).le
+  have hP1 : ∏ j, w (x' j) ≤ 1 := Finset.prod_le_one₀ (fun _ _ => zero_le) fun j _ => (hsc2 j).le
   obtain ⟨π', hπ', hπ1, hπ2⟩ := dense_of_isAlgClosedNontrivialCountableValued hG (mul_pos hs0pos hP0)
     (mul_lt_of_lt_one_left hP0 hs0')
   have hprodne : ∏ j, x' j ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => hx'0 j
@@ -198,6 +199,11 @@ theorem of_isAlgClosedNontrivialCountableValued (hG : type_of% (And.intro (dense
     rw [he]
     linear_combination (-1 : ℤ) * hs - (κ none * b.repr (morphism (a, n)) (.inr 0)) * hσ
   · obtain ⟨γm, am, nm⟩ := m
-    exact hclause γm am nm _ _ _ (hΛ _ hm).1 (hγ'ne am nm) (hdec am nm) (hΛs s0 le_rfl _ hm)
+    let α : Fin r → ℤ := fun j => b.repr (morphism (am, nm)) (.inl j)
+    let β : ℤ := σ * b.repr (morphism (am, nm)) (.inr 0)
+    have hlt : w (algebraMap k Ω γm * Desingularization.SemistableReduction.RegularModels.LocalUniformization.monomial x am * u ^ nm) <
+        w (algebraMap k Ω ϖ) * s0 ^ monomialDegree α :=
+      hΛs s0 le_rfl (γm, am, nm) hm
+    exact hclause γm am nm _ α β (hΛ (γm, am, nm) hm).1 (hγ'ne am nm) (hdec am nm) hlt
 
 end Desingularization.SemistableReduction.RegularModels.PositiveCharacteristic.CountableValuedDensity

@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.RingHom
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartAlgebras
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartsToFractions
 import Desingularization.FunctorialResolution.ArtinianChainConstruction.FittingDimension.FittingDimension
@@ -91,7 +92,7 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
   linear_combination y * h1 - x * h2
 
 theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartLocalizations.localizedChartMap_injective : Function.Injective (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.awayNormalizedBlowupChartToFractions 𝔟 b hb g hg) := by
-  rw [injective_iff_map_eq_zero]
+  rw [RingHom.injective_iff_map_eq_zero]
   intro z hz
   obtain ⟨⟨r, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers g) z
   have e := IsLocalization.mk'_spec (Localization.Away g) r s
@@ -115,7 +116,7 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
     rw [map_mul, _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartLocalizations.localizedChartMap_algebraMap, _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartLocalizations.localizedChartMap_invSelf]
     exact Algebra.subset_adjoin (Or.inr ⟨_, ⟨a, ha, rfl⟩, rfl⟩)
   | algebraMap r => rw [_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartLocalizations.localizedChartMap_algebraMap]; exact Algebra.subset_adjoin (Or.inl (_root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.ChartLocalizations.chartEmbedding_mem 𝔟 b hb cc hspan r))
-  | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
+  | add x y _ _ hx hy => rw [RingHom.map_add]; exact add_mem hx hy
   | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy
 
 include hspan in
@@ -135,7 +136,7 @@ theorem _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.
     rw [IsScalarTower.algebraMap_apply A K (Localization.Away b), _root_.Desingularization.FunctorialResolution.ArtinianChainConstruction.FittingDimension.awayLift_algebraMap]
   | add x y _ _ hx hy =>
     obtain ⟨c, hc, rfl⟩ := hx; obtain ⟨d, hd, rfl⟩ := hy
-    exact ⟨c + d, add_mem hc hd, map_add _ _ _⟩
+    exact ⟨c + d, add_mem hc hd, RingHom.map_add _ _ _⟩
   | mul x y _ _ hx hy =>
     obtain ⟨c, hc, rfl⟩ := hx; obtain ⟨d, hd, rfl⟩ := hy
     exact ⟨c * d, mul_mem hc hd, map_mul _ _ _⟩

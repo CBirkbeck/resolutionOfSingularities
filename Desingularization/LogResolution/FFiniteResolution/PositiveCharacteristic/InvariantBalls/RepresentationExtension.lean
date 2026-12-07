@@ -141,7 +141,7 @@ theorem representationExtends (k : Type u) [Field k] [Desingularization.LogResol
   have hall : ∀ x, HasValueAt (P' : K' →+* Ω) (fun j => a (e j)) (τ' x) (g' (P' x)) ∧ constantCoeff (τ' x) = x := by
     intro x
     refine IntermediateField.adjoin_induction k
-      (p := fun x _ => HasValueAt (P' : K' →+* Ω) (fun j => a (e j)) (τ' x) (g' (P' x)) ∧ constantCoeff (τ' x) = x)
+      (motive := fun x _ => HasValueAt (P' : K' →+* Ω) (fun j => a (e j)) (τ' x) (g' (P' x)) ∧ constantCoeff (τ' x) = x)
       (mem := ?_) (algebraMap := ?_) (add := ?_) (inv := ?_) (mul := ?_) (htop x)
     · rintro x (⟨f, rfl⟩ | ⟨t, rfl⟩)
       · exact hmem f

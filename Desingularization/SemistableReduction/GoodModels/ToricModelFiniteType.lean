@@ -353,7 +353,7 @@ theorem monomialCone_fg {n k : ℕ} (nr : Fin k → (Fin n → ℤ) →+ ℤ) : 
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_zsmul, smul_eq_mul, mul_comm]
   obtain ⟨G, hG, hgen⟩ := Desingularization.SemistableReduction.TerminalPresentations.PolytopeMonoids.gordan_cone_lattice_points_fg (fun j i => nr j (Pi.single i 1))
-  refine ⟨G, le_antisymm ?_ ?_⟩
+  refine (AddSubmonoid.fg_iff _).2 ⟨↑G, le_antisymm ?_ ?_, G.finite_toSet⟩
   · rw [AddSubmonoid.closure_le]
     intro g hg j
     rw [hlin]

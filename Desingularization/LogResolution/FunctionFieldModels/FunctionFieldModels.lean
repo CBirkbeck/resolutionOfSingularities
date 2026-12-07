@@ -27,7 +27,7 @@ namespace FunctionFieldModel
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 noncomputable def stalkImage (x : S) : Subalgebra k K :=
   Algebra.adjoin k (Set.range fun a : S.presheaf.stalk x => M.φ ((stalkToFunctionField x).hom a))
-def space : Desingularization.LogRegularModels.Model k K := Set.range M.stalkImage
+noncomputable def space : Desingularization.LogRegularModels.Model k K := Set.range M.stalkImage
 def idealOfIdealSheaf (I : S.IdealSheafData) : Desingularization.LogRegularModels.IdealSheaf k K := fun R =>
   {f | ∃ x, M.stalkImage x = R ∧ f ∈ Desingularization.LogRegularModels.spanIn R (⋃ U : S.affineOpens, ⋃ h : x ∈ (U : S.Opens),
     (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x h).hom a))) '' (I.ideal U : Set Γ(S, U)))}

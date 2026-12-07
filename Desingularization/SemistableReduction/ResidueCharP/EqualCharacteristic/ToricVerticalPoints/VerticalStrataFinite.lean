@@ -105,7 +105,7 @@ theorem vertical_strata_finite_of_isLogChart (hB : SpecLocalizationProperties vk
     have step2 : ∀ x ∈ nonunitsIn η, ∃ n : ℕ, x ^ n ∈ span η Mset := by
       intro x hx
       obtain ⟨-, n, hn⟩ := hst.2 hx
-      exact ⟨n, (Submodule.span_le.mpr (fun m hm => step1 m hm.1 hm.2)) hn⟩
+      exact ⟨n, (Submodule.span_le.mpr (by intro m hm; exact step1 m hm.1 hm.2)) hn⟩
     let T := Gs.filter (fun g => ¬ IsUnitIn η (monomialTerm e g))
     simp only [Set.mem_iUnion, Set.mem_image]
     refine ⟨T, Finset.mem_coe.mpr (Finset.mem_powerset.mpr (Finset.filter_subset _ _)), p, ?_, hpη.symm⟩

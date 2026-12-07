@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.TaylorPolydiscs.UniversalPolydiscFiber
 open Polynomial IntermediateField
 open scoped Pointwise
@@ -190,7 +191,7 @@ lemma sum_C_mul_eq_zero_of_sum_C_mul_pow_eq_zero {σ : Type} {B : Type u} [Field
   ext J
   have := congrArg (MvPolynomial.coeff (p • J)) h
   simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, coeff_nsmul_pow_char,
-    MvPolynomial.coeff_zero] at this ⊢
+    MvPolynomial.coeff_zero_apply] at this ⊢
   have h2 := hμ.apply_sum_pow_mul (fun i => MvPolynomial.coeff J (P i)) b
   simp_rw [mul_comm (MvPolynomial.coeff J (P _) ^ p), this, hμ.apply_zero] at h2
   rw [show (∑ x, μ (b x) * MvPolynomial.coeff J (P x)) = ∑ i, MvPolynomial.coeff J (P i) * μ (b i)

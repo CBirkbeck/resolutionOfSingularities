@@ -59,7 +59,7 @@ theorem good_of_extension {M D : ℕ} (x : Fin M → P) (hxA : ∀ a, x a ∈ AA
       z = ∑ J, φ (t J) * ∏ b, xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ) := fun z => by
     obtain ⟨t, ht, hz⟩ := hdecA z z.2
     refine ⟨fun J => ⟨t J, (ht J).1⟩, fun J => (ht J).2, Subtype.ext ?_⟩
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul, SubmonoidClass.coe_finset_prod,
+    simp only [AddSubmonoidClass.coe_finsetSum, MulMemClass.coe_mul, SubmonoidClass.coe_finsetProd,
       SubmonoidClass.coe_pow]
     exact hz
   have hφint : φ.IsIntegral := by
@@ -96,7 +96,7 @@ theorem good_of_extension {M D : ℕ} (x : Fin M → P) (hxA : ∀ a, x a ∈ AA
     refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) fun J _ => ?_
     rw [map_mul, map_prod, norm_mul, norm_prod, hgC']
     have hp : ∏ b, ‖g (xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ))‖ ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) fun b _ => by
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun b _ => by
         rw [map_pow, norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hgx b)
     calc ‖xg (t J)‖ * ∏ b, ‖g (xA b ^ ((finFunctionFinEquiv.symm J) b : ℕ))‖ ≤ ‖xg (t J)‖ :=
           mul_le_of_le_one_right (norm_nonneg _) hp

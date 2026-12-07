@@ -111,7 +111,7 @@ theorem _root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.Smoo
     induction x using TensorProduct.induction_on with
     | zero => simp
     | add x y hx hy =>
-      rw [add_tmul, map_add, coeff_add]
+      rw [add_tmul, RingHom.map_add, coeff_add]
       exact add_mem hx hy
     | tmul r b =>
       rw [_root_.Desingularization.FunctorialResolution.NormalizedReesAlgebra.SmoothBaseChange.reesTensorHom_tmul, coeff_C_mul, coeff_map, ← Algebra.smul_def]

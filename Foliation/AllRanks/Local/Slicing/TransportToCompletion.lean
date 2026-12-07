@@ -104,13 +104,13 @@ theorem isFractionImageUnder_add (hι : Function.Injective ι) {w w' : E} {x x' 
     IsFractionImageUnder ι (w + w') (x + x') := by
   obtain ⟨f, rfl, rfl⟩ := (isFractionImageUnder_iff ι hι w x).1 h
   obtain ⟨f', rfl, rfl⟩ := (isFractionImageUnder_iff ι hι w' x').1 h'
-  exact (isFractionImageUnder_iff ι hι _ _).2 ⟨f + f', _root_.map_add _ _ _, _root_.map_add _ _ _⟩
+  exact (isFractionImageUnder_iff ι hι _ _).2 ⟨f + f', RingHom.map_add _ _ _, RingHom.map_add _ _ _⟩
 
 theorem isFractionImageUnder_sub (hι : Function.Injective ι) {w w' : E} {x x' : Fb} (h : IsFractionImageUnder ι w x) (h' : IsFractionImageUnder ι w' x') :
     IsFractionImageUnder ι (w - w') (x - x') := by
   obtain ⟨f, rfl, rfl⟩ := (isFractionImageUnder_iff ι hι w x).1 h
   obtain ⟨f', rfl, rfl⟩ := (isFractionImageUnder_iff ι hι w' x').1 h'
-  exact (isFractionImageUnder_iff ι hι _ _).2 ⟨f - f', _root_.map_sub _ _ _, _root_.map_sub _ _ _⟩
+  exact (isFractionImageUnder_iff ι hι _ _).2 ⟨f - f', RingHom.map_sub _ _ _, RingHom.map_sub _ _ _⟩
 
 theorem isFractionImageUnder_div (hι : Function.Injective ι) {w w' : E} {x x' : Fb} (h : IsFractionImageUnder ι w x) (h' : IsFractionImageUnder ι w' x') :
     IsFractionImageUnder ι (w / w') (x / x') := by

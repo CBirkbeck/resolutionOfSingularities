@@ -88,14 +88,14 @@ theorem mem_of_forall_mem_sup_monomialIdeal_pow (hyp : FlatToricBoundaryHypothes
     rw [Submodule.mem_iInf]; intro n
     obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp (h n)
     have : Ideal.Quotient.mk I (x + y) = y • (1 : LocalizationQuotient z FF ⧸ I) := by
-      rw [map_add, Ideal.Quotient.eq_zero_iff_mem.mpr hx, zero_add, Algebra.smul_def, mul_one]; rfl
+      rw [RingHom.map_add, Ideal.Quotient.eq_zero_iff_mem.mpr hx, zero_add, Algebra.smul_def, mul_one]; rfl
     rw [this]; exact Submodule.smul_mem_smul hy Submodule.mem_top
   rw [hK, Submodule.mem_bot, Ideal.Quotient.eq_zero_iff_mem] at hmem
   exact hmem
 
 theorem exists_finset_generators_nsmul_sum (hyp : FlatToricBoundaryHypotheses k Q p S z FF) :
     ∃ G : Finset (Fin r → ℤ), (∀ g ∈ G, g ∈ Q) ∧ ∀ q ∈ Q, ∃ cc : (Fin r → ℤ) → ℕ, q = ∑ g ∈ G, cc g • g := by
-  obtain ⟨G, hG⟩ := hyp.toric.1
+  obtain ⟨G, hG, -⟩ := hyp.toric.1.exists_minimal_closure_eq
   refine ⟨G, fun g hg => hG ▸ AddSubmonoid.subset_closure hg, fun q hq => ?_⟩
   rw [← hG] at hq
   obtain ⟨cc, -, hcc⟩ := AddSubmonoid.mem_closure_finset.mp hq

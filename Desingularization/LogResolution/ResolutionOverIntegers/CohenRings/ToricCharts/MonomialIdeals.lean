@@ -17,7 +17,7 @@ theorem monomial_add (H : KatoForm R e Q y) (a b : Q) : monomial H (a + b) = mon
 theorem monomial_zero (H : KatoForm R e Q y) : monomial H 0 = 1 := by
   simp only [monomial, ofAdd_zero, map_one]
 
-def monomialIdeal (H : KatoForm R e Q y) (E : Set Q) : Ideal R := Ideal.span (monomial H '' E)
+noncomputable def monomialIdeal (H : KatoForm R e Q y) (E : Set Q) : Ideal R := Ideal.span (monomial H '' E)
 
 def IsMonoidIdeal (E : Set Q) : Prop := ∀ a ∈ E, ∀ b : Q, a + b ∈ E
 
@@ -74,7 +74,7 @@ theorem exists_nsmul_sum_monomial_mem_pow (H : KatoForm R e Q y) (S : Finset (Fi
 
 theorem finite_setOf_monomial_not_mem_pow (H : KatoForm R e Q y) (n : ℕ) : {q : Q | monomial H q ∉ nonUnitMonomialIdeal R e Q ^ n}.Finite := by
   classical
-  obtain ⟨S, hS⟩ := H.toric.1
+  obtain ⟨S, hS, -⟩ := H.toric.1.exists_minimal_closure_eq
   set S' := S.filter (· ≠ 0)
   apply Set.Finite.of_finite_image _ Subtype.val_injective.injOn
   refine (Set.finite_range (fun m : S' → Fin n => ∑ i, (m i : ℕ) • (i : Fin r → ℤ))).subset ?_

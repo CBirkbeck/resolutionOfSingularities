@@ -41,8 +41,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     (hs : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.globalIdealOfSpec (π.comap χ.c) =
       (Ideal.span {Ideal.Quotient.mk (Ideal.span {χ.C.equation p}) (∏ i, χ.C.coord i ^ χ.C.α i)} : Set _))
     (hI : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.IsUntiltPointImage ρ χ' j' χ j) :
-    πW.comap (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.untiltPoint χ' j') = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {Ideal.Quotient.mk (Ideal.span {j' (χ'.C.equation p)})
-      (j (∏ i, χ.C.coord i ^ χ.C.α i))}) := by
+    πW.comap (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.untiltPoint χ' j') = _root_.Desingularization.Blowup.specIdealSheaf (Ideal.span {(Ideal.Quotient.mk (Ideal.span {j' (χ'.C.equation p)})
+      (j (∏ i, χ.C.coord i ^ χ.C.α i)))}) := by
   obtain ⟨h, e⟩ := hI
   have hb := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetIdealPair.untiltPoint_comp_eq_of_isImage h e
   rw [hπ, ← Scheme.IdealSheafData.comap_comp, hb, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.WindowIdealUniqueness.untiltPoint_eq]
@@ -51,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
     Ideal.map_span, Set.image_singleton, Set.image_singleton]
   congr 2
 
+set_option maxHeartbeats 900000 in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.JetIdealPair.exists_special_point_in_boundary (Vp : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O) (hAC : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonicPolynomialsHaveRoots Vp) (hSF : _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.SeminormEqEvalZMod Vp) {W V : Scheme.{u}} (ρ : W ⟶ V)
     (π : V.IdealSheafData) (πW : W.IdealSheafData) (hπ : πW = π.comap ρ)
     (χ' : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.EtaleLogChart W p) (j' : χ'.S →+* WittVector p O) (hj' : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.IsChartUntiltPoint Vp χ' j') (χ : _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.LogResolutionTower.EtaleLogChart V p)

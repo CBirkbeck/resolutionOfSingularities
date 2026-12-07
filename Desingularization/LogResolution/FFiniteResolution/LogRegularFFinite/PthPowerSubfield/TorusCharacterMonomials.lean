@@ -192,7 +192,7 @@ theorem isGeneratedOverPthPowers_of_isGeneratedByPthPowersAndMonomials (A : Suba
   · exact Or.inr (Or.inl ⟨_, symm_inr_single_mem_extendedMonoid D ψ Q'' hmem j, rfl⟩)
   · exact Or.inr (Or.inr ⟨j, rfl⟩)
 
-def maximalIdealGenerators : Set K :=
+noncomputable def maximalIdealGenerators : Set K :=
   {f | ∃ a ∈ Q'', a ≠ 0 ∧ f = ((∏ l, basisCoordUnit D ψ l ^ a l : Kˣ) : K)} ∪ Set.range (basisCoordY D ψ)
 
 theorem maximalIdealGenerators_subset_nonUnits : maximalIdealGenerators D ψ Q'' ⊆ Desingularization.LogRegularModels.nonUnits (R'.comap i) := by

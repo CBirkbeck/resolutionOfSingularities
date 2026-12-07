@@ -8,7 +8,7 @@ namespace IdealExtension
 
 variable {kk : Type u} [Field kk] {g : Desingularization.SemistableReduction.LevelSubrings.ValuedGround kk} {K : Type u} [Field K] [Algebra g.Eb K]
 
-def extendIdeal (L : Desingularization.SemistableReduction.LevelSubrings.FunctionFieldForm g K) (𝔍 : Desingularization.LogRegularModels.IdealSheaf kk L.formField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K := fun R => L.spanImage R (𝔍 (L.comapSubalgebra R))
+noncomputable def extendIdeal (L : Desingularization.SemistableReduction.LevelSubrings.FunctionFieldForm g K) (𝔍 : Desingularization.LogRegularModels.IdealSheaf kk L.formField) : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.IdealSheaf g.vE K := fun R => L.spanImage R (𝔍 (L.comapSubalgebra R))
 
 theorem exists_finite_generators_on_affineChart {L : Desingularization.SemistableReduction.LevelSubrings.FunctionFieldForm g K} {X : Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.ModelSpace g.vE K} (s : Desingularization.SemistableReduction.LevelSubrings.SpreadingOut L X) {𝔍 : Desingularization.LogRegularModels.IdealSheaf kk L.formField}
     (h𝔍 : Desingularization.LogRegularModels.IsCoherentIdeal s.𝒳 𝔍) {R : Subalgebra g.vE.integer K} (hR : R ∈ X) :

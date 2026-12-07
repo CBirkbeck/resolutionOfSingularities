@@ -69,7 +69,7 @@ theorem isHomogeneous_of_gradedAlgebra {D : Type u} [CommRing D] [Algebra κ D] 
   classical
   intro y hy
   have hyj : y = ((j (j.symm ⟨y, hy⟩) : AAb) : Kb) := by simp
-  rw [hyj, ← DirectSum.sum_support_decompose 𝒟 (j.symm ⟨y, hy⟩), map_sum, AddSubmonoidClass.coe_finset_sum]
+  rw [hyj, ← DirectSum.sum_support_decompose 𝒟 (j.symm ⟨y, hy⟩), map_sum, AddSubmonoidClass.coe_finsetSum]
   refine Submodule.sum_mem _ fun l _ => ?_
   exact Submodule.mem_iSup_of_mem l ⟨hj l _ (SetLike.coe_mem _), (j _).2⟩
 
@@ -87,7 +87,7 @@ theorem eq_decompose_symm_of_mem_piece {D : Type u} [CommRing D] [Algebra κ D] 
   have hbj : (b : Kb) = ∑ l ∈ T, ((j (DirectSum.decompose 𝒟 d l) : AAb) : Kb) := by
     have : b = j d := by simp [hd]
     conv_lhs => rw [this, ← hsum]
-    rw [map_sum, AddSubmonoidClass.coe_finset_sum]
+    rw [map_sum, AddSubmonoidClass.coe_finsetSum]
   rw [← Finset.add_sum_erase T _ (Finset.mem_insert_self g _)] at hbj
   have hrest : ∑ l ∈ T.erase g, ((j (DirectSum.decompose 𝒟 d l) : AAb) : Kb) ∈ ⨆ (l) (_ : l ≠ g), Gb.pc l := by
     refine Submodule.sum_mem _ fun l hl => ?_

@@ -102,7 +102,7 @@ theorem isBasisOfDerivationSubmodule_of_sub_mem_maximalIdeal_smul {q : ℕ} {b Z
     rw [h2, Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv A (by simpa [Matrix.isUnit_iff_isUnit_det] using hdet),
       Matrix.vecMul_one]
 
-theorem constantCoeff_pderiv (f : 𝓡) (k : σ) : MvPowerSeries.constantCoeff (pderiv K k f) = MvPowerSeries.coeff (Finsupp.single k 1) f := by
+theorem constantCoeff_pderiv (f : 𝓡) (k : σ) : MvPowerSeries.constantCoeff (MvPowerSeries.pderiv (R := K) k f) = MvPowerSeries.coeff (Finsupp.single k 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_pderiv]; simp
 
 theorem isUnit_of_coord_eq_mul_X (z : σ → 𝓡) (hz : IsFormalCoordinateSystem z) (i : σ) (g : 𝓡) (hg : z i = g * MvPowerSeries.X i) : IsUnit g := by
@@ -123,7 +123,7 @@ noncomputable def jacobianAtZero (z : σ → 𝓡) : Matrix σ σ K := fun i k =
 
 theorem isUnit_det_jacobianAtZero (z : σ → 𝓡) (hz : IsFormalCoordinateSystem z) : IsUnit (jacobianAtZero z).det := by
   obtain ⟨-, hdet⟩ := (coordSystemIffJacobianInvertible K σ z).1 hz
-  have : (Matrix.of fun i j => MvPowerSeries.constantCoeff (pderiv K j (z i))) = jacobianAtZero z := by
+  have : (Matrix.of fun i j => MvPowerSeries.constantCoeff (MvPowerSeries.pderiv (R := K) j (z i))) = jacobianAtZero z := by
     ext i k; simp [jacobianAtZero, constantCoeff_pderiv]
   rwa [this] at hdet
 

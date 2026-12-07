@@ -22,7 +22,7 @@ theorem derivationCoeffwise_coeff (D : IntDerivation M) (p : M[X]) (n : ℕ) : (
   | add p q hp hq => simp [_root_.map_add, hp, hq]
   | monomial k a =>
     rw [derivationCoeffwise_monomial]
-    simp only [coeff_monomial]
+    simp only [Polynomial.coeff_monomial_apply]
     split_ifs <;> simp
 
 theorem derivationCoeffwise_constant (D : IntDerivation M) (a : M) : derivationCoeffwise D (C a) = C (D a) := by

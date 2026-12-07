@@ -133,7 +133,7 @@ lemma PerturbationHypotheses.isLinear_coeffs (H : PerturbationHypotheses p τ a�
       rw [norm_mul]; exact mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one _)
     calc ∏ k ∈ Finset.range (i - 1), ‖((k + 1 : ℕ) : P) * constantCoeff (τ a₀)‖
         ≤ ∏ _k ∈ Finset.range (i - 1), ‖constantCoeff (τ a₀)‖ :=
-          Finset.prod_le_prod (fun _ _ => norm_nonneg _) hle
+          Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) hle
       _ = ‖constantCoeff (τ a₀)‖ ^ (i - 1) := by simp
       _ ≤ ‖constantCoeff (τ a₀)‖ := pow_le_of_le_one (norm_nonneg _) H.lt.le (by omega)
   exact (mul_le_of_le_one_right (norm_nonneg _) (hh _)).trans hR

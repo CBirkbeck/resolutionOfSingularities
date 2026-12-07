@@ -73,7 +73,9 @@ theorem unitMemOfCodimZero_of_ballProperties (hGaussPointExistsUnique : GlobalPr
       intro f hf
       have hf' : f ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal z (I z) := hIcl.span.2.2.1 (subset_spanIn hf)
       rw [hmono] at hf'
-      refine spanIn_subset_of_subset_spanIn (fun x hx => subset_spanIn (Set.mem_inter hx.2 ?_)) hf'
+      refine spanIn_subset_of_subset_spanIn ?_ hf'
+      intro x hx
+      refine subset_spanIn (Set.mem_inter hx.2 ?_)
       obtain ⟨hxz, n, hn⟩ := hIcl.sub (hBase.pt hzpt).2.1 hIz hx.1
       refine ⟨hxz, fun hu => hne ?_⟩
       have h := mul_mem_spanIn (pow_mem hu.2.2 n) hn

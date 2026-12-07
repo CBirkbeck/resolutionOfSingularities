@@ -58,7 +58,7 @@ theorem isSeparable_of_det_jacobian_ne_zero {E L : Type*} [Field E] [Field L] [A
     exact (smul_eq_zero.1 this).resolve_left hA
   have hD : ∀ x : K, D x = 0 := by
     rintro ⟨x, hx⟩
-    refine IntermediateField.adjoin_induction E (p := fun x hx => D ⟨x, hx⟩ = 0) ?_ ?_ ?_ ?_ ?_ hx
+    refine IntermediateField.adjoin_induction E (motive := fun x hx => D ⟨x, hx⟩ = 0) ?_ ?_ ?_ ?_ ?_ hx
     · rintro _ ⟨k, rfl⟩; exact h1 k
     · intro c; exact D.map_algebraMap c
     · intro x y hx hy ihx ihy

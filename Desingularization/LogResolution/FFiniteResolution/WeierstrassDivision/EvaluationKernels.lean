@@ -210,7 +210,7 @@ lemma mem_range_mapDomain_of_mapDomain_sumMap_eq {k d a : ℕ} (e : Fin d ↪ Fi
   by_cases hj : j ∈ Set.range e
   · obtain ⟨j', rfl⟩ := hj
     have : (Sum.inr (e j') : Fin k ⊕ Fin a) = ((Function.Embedding.refl (Fin k)).sumMap e) (Sum.inr j') := rfl
-    rw [Finsupp.mapDomain_apply e.injective, this, Finsupp.mapDomain_apply
+    rw [Finsupp.mapDomain_apply_of_injective e.injective, this, Finsupp.mapDomain_apply_of_injective
       ((Function.Embedding.refl (Fin k)).sumMap e).injective]
     simp
   · rw [Finsupp.mapDomain_of_notMem_range _ _ hj, Finsupp.mapDomain_of_notMem_range]
@@ -420,7 +420,7 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
     Ideal.exists_ideal_lt_liesOver_of_lt (p.map (Ideal.Quotient.mk q)) hP1lt
   haveI := hP'prime
   haveI := hP'over
-  haveI : (⊥ : Ideal (substSeries F₁ hS d)).IsPrime := Ideal.bot_prime
+  haveI : (⊥ : Ideal (substSeries F₁ hS d)).IsPrime := Ideal.isPrime_bot
   obtain ⟨P'', hP''lt, hP''prime, -⟩ := Ideal.exists_ideal_lt_liesOver_of_lt P' hP1bot
   haveI := hP''prime
   haveI : (p.map (Ideal.Quotient.mk q)).FiniteHeight :=
@@ -560,7 +560,7 @@ lemma tendsto_norm_eval_map_sub_eval_map {R : Type*} [CommRing R] (P : Polynomia
   have hlim : Tendsto (fun n => ∑ k ∈ Finset.range (P.natDegree + 1),
       ‖χs n (P.coeff k) - χ (P.coeff k)‖ * B ^ k) atTop (𝓝 0) := by
     rw [show (0 : ℝ) = ∑ k ∈ Finset.range (P.natDegree + 1), 0 * B ^ k by simp]
-    refine tendsto_finset_sum _ fun k _ => Tendsto.mul_const _ ?_
+    refine tendsto_finsetSum _ fun k _ => Tendsto.mul_const _ ?_
     exact (tendsto_iff_norm_sub_tendsto_zero.1 (hχ (P.coeff k)))
   refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) hlim
   refine (norm_eval_map_sub_eval_map_le P (χs n) χ (xs n)).trans (Finset.sum_le_sum fun k _ => ?_)

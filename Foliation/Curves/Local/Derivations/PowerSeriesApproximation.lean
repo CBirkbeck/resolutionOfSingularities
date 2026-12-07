@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 open MvPowerSeries
@@ -92,7 +93,7 @@ section Core
 variable {κ : Type*} [Field κ] {σ : Type*} [Fintype σ] {A : Type*} [CommRing A]
 variable (ev : MvPolynomial σ κ →+* A)
 
-def varIdeal : Ideal A := Ideal.span (Set.range fun i => ev (MvPolynomial.X i))
+noncomputable def varIdeal : Ideal A := Ideal.span (Set.range fun i => ev (MvPolynomial.X i))
 
 theorem ev_X_mem_varIdeal (i : σ) : ev (MvPolynomial.X i) ∈ varIdeal ev := Ideal.subset_span ⟨i, rfl⟩
 

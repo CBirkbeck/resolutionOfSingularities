@@ -325,7 +325,7 @@ private theorem genericLogGlobal_adjoin_eq_top :
     exact genericLogGlobal_algebraMap_mem_range x Y e N nY nE c
   | add y z hy hz ihy ihz =>
     rw [show (⟨y + z, add_mem hy hz⟩ : logVertexAlgebra x Y e N nY nE) = ⟨y, hy⟩ + ⟨z, hz⟩ from rfl,
-      map_add]
+      RingHom.map_add]
     exact add_mem ihy ihz
   | mul y z hy hz ihy ihz =>
     rw [show (⟨y * z, mul_mem hy hz⟩ : logVertexAlgebra x Y e N nY nE) = ⟨y, hy⟩ * ⟨z, hz⟩ from rfl,

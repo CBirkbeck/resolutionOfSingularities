@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Curves.GaloisCharts.AssociatedGradedPolynomial
 import Foliation.Curves.GaloisCharts.WeightedRootExtension
 import Foliation.Curves.GaloisCharts.WeightedMonomialIdeal

@@ -59,7 +59,7 @@ theorem isMonomialIdeal_of_isTriangulationIdeal {g : Desingularization.Semistabl
       exact ⟨Submodule.subset_span hf, hf.1.1⟩
     · intro x hx
       unfold Desingularization.SemistableReduction.TerminalPresentations.GlobalPrincipalization.span at hx ⊢
-      exact (Submodule.span_le.mpr (fun y hy => hy.1)) hx
+      exact (Submodule.span_le.mpr (by rintro y ⟨hy, _⟩; exact hy)) hx
   · rw [(h R hR).1 hv]
     apply Set.Subset.antisymm
     · intro x hx

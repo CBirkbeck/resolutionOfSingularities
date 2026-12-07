@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.HenselianFunctions.HenselSystemConditions
 open MvPolynomial
 universe u
@@ -50,7 +51,7 @@ theorem HasLeadingMonomial.mul {d d' : Fin e →₀ ℕ} {p r : MvPolynomial (Fi
 theorem hasLeadingMonomial_one : HasLeadingMonomial (0 : Fin e →₀ ℕ) (1 : MvPolynomial (Fin e) T) := by
   intro d _
   have h : monomial (0 : Fin e →₀ ℕ) (1 : T) = 1 := by rw [monomial_zero']; exact C_1
-  rw [h, sub_self, coeff_zero]
+  rw [h, sub_self, MvPolynomial.coeff_zero_apply]
 
 theorem HasLeadingMonomial.pow {d : Fin e →₀ ℕ} {p : MvPolynomial (Fin e) T} (h : HasLeadingMonomial d p) (n : ℕ) :
     HasLeadingMonomial (n • d) (p ^ n) := by
@@ -212,7 +213,7 @@ theorem free_and_finite_quotient_span (hq : 0 < q) (hf : ∀ i, HasLeadingMonomi
     ext J
     have h3 := repr_boxExponent_eq_zero_of_mem_span q f hq B hB h2 J
     rw [← Finsupp.linearCombination_mapDomain, Module.Basis.repr_linearCombination,
-      Finsupp.mapDomain_apply (boxExponent_injective q)] at h3
+      Finsupp.mapDomain_apply_of_injective (boxExponent_injective q)] at h3
     simpa using h3
   have hsp : ⊤ ≤ Submodule.span T (Set.range c) := by
     intro y _

@@ -43,14 +43,14 @@ noncomputable def truncatedPolynomial (N : ℕ) : Polynomial Ω := ∑ e ∈ Fin
 
 theorem truncatedPolynomial_coeff (N i : ℕ) : (D.truncatedPolynomial N).coeff i = if i < N + 1 then (D.differenceCoeff i : Ω) else 0 := by
   unfold truncatedPolynomial
-  rw [finset_sum_coeff]
+  rw [finsetSum_coeff]
   simp only [coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   simp [Finset.mem_range]
 
 theorem truncatedPolynomial_eval (N : ℕ) (c : Ω) : (D.truncatedPolynomial N).eval c = ∑ e ∈ Finset.range (N + 1), (D.differenceCoeff e : Ω) * c ^ e := by
   unfold truncatedPolynomial
-  rw [eval_finset_sum]
+  rw [eval_finsetSum]
   simp
 
 end BallWitnessData

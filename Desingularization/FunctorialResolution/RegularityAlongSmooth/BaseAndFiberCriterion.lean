@@ -13,11 +13,11 @@ def RegularOfSmoothOverField : Prop :=
 
 theorem isNoetherianRing_of_faithfullyFlat (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [Module.FaithfullyFlat A B] [IsNoetherianRing B] : IsNoetherianRing A := by
-  rw [isNoetherianRing_iff, isNoetherian_iff'] at *
+  rw [isNoetherianRing_iff, isNoetherian_iff] at *
   have hmono : StrictMono (Ideal.map (algebraMap A B) : Ideal A → Ideal B) :=
     Monotone.strictMono_of_injective (fun _ _ h => Ideal.map_mono h)
       Ideal.map_injective_of_faithfullyFlat
-  exact ⟨Subrelation.wf (fun h => hmono h) (InvImage.wf _ ‹WellFoundedGT (Ideal B)›.wf)⟩
+  exact hmono.wellFoundedGT
 
 theorem regular_localization_congr {S : Type*} [CommRing S] {I J : Ideal S} [I.IsPrime] [J.IsPrime] (h : I = J)
     (hI : IsRegularLocalRing (Localization.AtPrime I)) : IsRegularLocalRing (Localization.AtPrime J) := by

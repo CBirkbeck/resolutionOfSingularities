@@ -97,7 +97,7 @@ theorem exists_reducedExpansion_at_boundary : ∀ f ∈ R, f ≠ 0 → ∃ (s : 
     calc f = ((⟨f, hfR⟩ : R) : K) := rfl
       _ = ((∑ i, c i * v i : R) : K) := by rw [hc]
       _ = ∑ q ∈ s, unitMonomial e q * g q := by
-        rw [AddSubmonoidClass.coe_finset_sum, ← Finset.sum_coe_sort s (fun q => unitMonomial e q * g q)]
+        rw [AddSubmonoidClass.coe_finsetSum, ← Finset.sum_coe_sort s (fun q => unitMonomial e q * g q)]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [hg i i.2, mul_comm]
         rfl

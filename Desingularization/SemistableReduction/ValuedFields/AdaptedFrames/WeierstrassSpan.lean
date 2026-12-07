@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.GeometricConvergence
 open scoped NNReal
 open MvPowerSeries
@@ -18,7 +19,7 @@ lemma polynomialEval_zero : polynomialEvaluation E (0 : MvPolynomial σ P) := fu
 
 lemma polynomialEval_add {p q : MvPolynomial σ P} (hp : polynomialEvaluation E p) (hq : polynomialEvaluation E q) : polynomialEvaluation E (p + q) :=
   fun α => by
-    rw [MvPolynomial.coeff_add]
+    rw [MvPolynomial.coeff_add_apply]
     exact ⟨E.add_mem (hp α).1 (hq α).1,
       (Desingularization.SemistableReduction.RegularModels.AnalyticFrame.LogarithmicDerivation.norm_add _ _).trans (max_le (hp α).2 (hq α).2)⟩
 

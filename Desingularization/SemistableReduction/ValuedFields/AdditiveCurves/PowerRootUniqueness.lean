@@ -33,7 +33,7 @@ theorem ext_of_compatible {C N E S : Type*} [Field C] [Field N] [Field E] [Field
     rw [eq_bot_iff]
     rintro e ⟨hM, ⟨a, rfl⟩⟩
     have h1 : IsSeparable F ((IsScalarTower.toAlgHom F N E) a) := mem_separableClosure_iff.mp hM
-    have h2 : IsSeparable F a := IsSeparable.of_algHom _ h1
+    have h2 : IsSeparable F a := IsSeparable.of_algHom _ _ h1
     have h3 : IsSeparable C a := IsSeparable.of_algebra_isSeparable_of_isSeparable C h2
     exact IntermediateField.mem_bot.mpr ⟨⟨a, mem_separableClosure_iff.mpr h3⟩, rfl⟩
   let eqv := AlgEquiv.ofInjectiveField (IsScalarTower.toAlgHom F N E)

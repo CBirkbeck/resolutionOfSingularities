@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.SeriesFamilies.LaurentRingAway
 open scoped BigOperators
 namespace Desingularization.SemistableReduction.BallFamilies.CubeGaussExtension

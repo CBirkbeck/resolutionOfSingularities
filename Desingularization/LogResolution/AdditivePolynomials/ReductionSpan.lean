@@ -147,7 +147,7 @@ theorem span_eq_of_mem_iff_isReduction {T : UltrametricSetting p η n n' j} (F :
         simp only [map_sub, map_sum, map_mul, hRO, hHO]
       rw [e1]
       ext I
-      rw [coeff_map, coeff_zero, isLocalRing_residue_eq_zero_iff]
+      rw [coeff_map, MvPolynomial.coeff_zero_apply, isLocalRing_residue_eq_zero_iff]
       have h3 := hsub I
       rw [← e2, coeff_map] at h3
       exact h3

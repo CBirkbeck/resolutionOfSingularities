@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.CompletedBaseChangeToricFPair
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricFPairLocalizationAway
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.ToricCharts.ToricChartProperties
@@ -82,8 +83,8 @@ theorem eq_zero_of_toricMonomial_mul_eq_zero {k : Type*} [CommRing k] {r : ℕ} 
     (P : ToricPolynomialRing k Q c) (h : toricMonomial k Q c q * P = 0) : P = 0 := by
   ext m : 1
   have h1 := congrArg (fun g : ToricPolynomialRing k Q c => MvPolynomial.coeff m g) h
-  simp only [toricMonomial, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero] at h1
-  rw [MvPolynomial.coeff_zero]
+  simp only [toricMonomial, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_apply] at h1
+  rw [MvPolynomial.coeff_zero_apply]
   exact eq_zero_of_single_one_mul_eq_zero q _ h1
 
 theorem isRegular_toricMonomial {k : Type*} [CommRing k] {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} (c : ℕ) (q : Q) :
@@ -280,7 +281,7 @@ theorem baseChangeToCompletion_surjective_mod_span (T : ToricChart p Q c S) (f :
       (s - algebraMap _ _ b) + algebraMap (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S)
         (AdicCompletion (primeAndMonomialIdeal p T.toToricFPair f (f T.α)) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S))
         (b - algebraMap (ToricCompletedBaseChange.BaseChange Q Q' S) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) x) := by
-    rw [map_sub]; ring
+    rw [RingHom.map_sub]; ring
   rw [e]
   exact Ideal.add_mem _ hb hx2
 

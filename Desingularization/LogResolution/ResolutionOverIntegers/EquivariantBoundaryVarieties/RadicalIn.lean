@@ -81,8 +81,8 @@ theorem spanIn_subset_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) 
 theorem spanIn_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A (radicalIn A T) = radicalIn A T := by
   apply Set.Subset.antisymm _ (subset_spanIn _ _)
   intro x hx
-  have hx' : x ∈ A := spanIn_subset (fun y hy => hy.1) hx
-  have : (⟨x, hx'⟩ : A) ∈ spanIdeal A (radicalIn A T) := (mem_spanIn_iff (fun y hy => hy.1)).1 hx
+  have hx' : x ∈ A := spanIn_subset (radicalIn_subset (A := A) (T := T)) hx
+  have : (⟨x, hx'⟩ : A) ∈ spanIdeal A (radicalIn A T) := (mem_spanIn_iff (radicalIn_subset (A := A) (T := T))).1 hx
   have h2 : spanIdeal A (radicalIn A T) ≤ (spanIdeal A T).radical := by
     unfold spanIdeal
     rw [Ideal.span_le]

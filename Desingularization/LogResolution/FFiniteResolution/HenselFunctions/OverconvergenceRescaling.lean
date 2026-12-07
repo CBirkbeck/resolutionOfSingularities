@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.ImplicitPresentation
 import Desingularization.LogResolution.FFiniteResolution.HenselFunctions.HenselSolution
@@ -31,7 +32,7 @@ theorem coeff_scaleVariables {V σ : Type*} [CommRing V] (ν : V) (p : MvPolynom
     split_ifs with h
     · rw [h]
     · simp
-  | add p q hp hq => rw [map_add, coeff_add, coeff_add, hp, hq, mul_add]
+  | add p q hp hq => rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq, mul_add]
 
 theorem exists_mvPolynomial_forall_coeff {σ R : Type*} [CommRing R] (p : MvPolynomial σ R) (P : (σ →₀ ℕ) → R → Prop)
     (h0 : ∀ d, p.coeff d = 0 → P d 0) (h : ∀ d ∈ p.support, ∃ x, P d x) :

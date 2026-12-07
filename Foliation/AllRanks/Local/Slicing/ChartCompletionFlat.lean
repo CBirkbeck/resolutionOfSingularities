@@ -229,7 +229,7 @@ theorem powerSeriesToAdicCompletion_adicCompletionToPowerSeriesOfCompletionMap [
     rw [← Ideal.Quotient.eq, mk_adicCompletionToPowerSeriesOfCompletionMap, ← hr, truncCompletionMap_mk]
   have h2 : powerSeriesToAdicCompletion y hk hspan (cmp r) = algebraMap R _ r := by
     rw [← RingHom.comp_apply, powerSeriesToAdicCompletion_comp_completionMap y hk hspan hH hc]
-  rw [evalₐ_powerSeriesToAdicCompletion, ← sub_add_cancel (adicCompletionToPowerSeriesOfCompletionMap y hspan hc x) (cmp r), map_add, truncEvalChartVars_eq_zero_of_mem_pow y hk hspan n h1, zero_add, ← evalₐ_powerSeriesToAdicCompletion, h2,
+  rw [evalₐ_powerSeriesToAdicCompletion, ← sub_add_cancel (adicCompletionToPowerSeriesOfCompletionMap y hspan hc x) (cmp r), RingHom.map_add, truncEvalChartVars_eq_zero_of_mem_pow y hk hspan n h1, zero_add, ← evalₐ_powerSeriesToAdicCompletion, h2,
     evalₐ_algebraMap_adicCompletion, hr]
 
 noncomputable def powerSeriesEquivAdicCompletion [IsNoetherianRing R] (hH : IsHenselizationAtOrigin κ R y) {cmp : R →+* MvPowerSeries V κ}

@@ -151,7 +151,7 @@ theorem valuationRing_eq_localizationAt_normalisation_of_ratioAlgebra (B : Subal
         obtain ⟨x, hxP, hxq⟩ := SetLike.exists_of_lt hqP
         have hlt := Ideal.comap_lt_comap_of_integral_mem_sdiff (R := B) hqP.le ⟨hxP, hxq⟩
           (Algebra.IsIntegral.isIntegral x)
-        have hPp' : P1.comap (algebraMap B C'') = p := hPp
+        have hPp' : P1.under B = p := hPp
         rw [hPp'] at hlt
         obtain ⟨y, hyq, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
         have hc0 := Ideal.comap_ne_bot_of_integral_mem (R := B) hy0 hyq (Algebra.IsIntegral.isIntegral y)

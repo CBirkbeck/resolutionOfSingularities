@@ -83,7 +83,7 @@ section
 
 variable {K : Type u} [Field K] {k' : Type u} [Field k'] [Algebra k' K] {r : ℕ}
 
-def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.pairwiseProducts {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
+noncomputable def _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.pairwiseProducts {m : ℕ} (w : Fin m → Fin r → ℤ) (c : Fin m → K) : Set (_root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=
   Set.image2 (· * ·) (Set.range fun a => single (w a) (c a)) (Set.range fun a => single (w a) (c a))
 
 theorem _root_.Desingularization.FunctorialResolution.LaurentCharts.SquaredChartGenerators.isHomEl_single (n : Fin r → ℤ) (c : K) : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.IsHomogeneous (single n c : _root_.Desingularization.FunctorialResolution.GradedLaurentCharts.LaurentAlgebra K r) :=

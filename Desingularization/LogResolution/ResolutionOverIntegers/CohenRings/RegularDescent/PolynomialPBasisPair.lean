@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.FrobeniusLiftSetting.FormalEtaleLifting
 import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.FormalEtaleLifts.PowerSeriesStrictLogChart
 noncomputable section

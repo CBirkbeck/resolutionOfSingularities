@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Mathlib
 
 namespace Desingularization.SemistableReduction.LevelIdeals.GaussRingFiniteness
@@ -91,7 +92,7 @@ theorem exists_lift_noether_normalization {O A : Type*} [CommRing O] [CommRing A
       rw [← hcomm]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hQ
     have h1 : MvPolynomial.map (Ideal.Quotient.mk m) Q = 0 := hinj (by rw [h0, map_zero])
     have h2 := congrArg (MvPolynomial.coeff d) h1
-    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] at h2
+    rw [MvPolynomial.coeff_map, MvPolynomial.coeff_zero_apply] at h2
     exact Ideal.Quotient.eq_zero_iff_mem.mp h2
   · intro q hqp hq
     letI : Algebra (MvPolynomial (Fin n) O) A := (MvPolynomial.aeval t : MvPolynomial (Fin n) O →ₐ[O] A).toRingHom.toAlgebra

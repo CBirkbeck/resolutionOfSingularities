@@ -96,7 +96,7 @@ theorem injOn_of_algebraicIndependent (S : MonomialChart w K) (hI : AlgebraicInd
       obtain ⟨P, rfl⟩ := Ideal.Quotient.mk_surjective a
       induction P using MvPolynomial.induction_on with
       | C c => exact ⟨Polynomial.C (MvPolynomial.C c), by simp [Ψ]; rfl⟩
-      | add p q hp hq => rw [map_add, map_add]; exact Ψ.range.add_mem hp hq
+      | add p q hp hq => rw [RingHom.map_add, RingHom.map_add]; exact Ψ.range.add_mem hp hq
       | mul_X p i hp => rw [map_mul, map_mul]; exact Ψ.range.mul_mem hp (hxr i)
     | add p q hp hq => exact Ψ.range.add_mem hp hq
     | mul_X p i hp =>

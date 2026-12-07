@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.SemistableReduction.ValuedFields.AdaptedFrames.InvariantTrace
 open MvPolynomial
 
@@ -21,7 +22,9 @@ def residueSeriesRing : Subring P where
 
 def residueMaximalIdeal : Ideal (residueSeriesRing U) where
   carrier := {y | ‖(y : P)‖ < 1}
-  add_mem' {a b} ha hb := lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
+  add_mem' {a b} ha hb := by
+    change ‖(a : P) + (b : P)‖ < 1
+    exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' c {y} hy := by
     change ‖((c * y : residueSeriesRing U) : P)‖ < 1

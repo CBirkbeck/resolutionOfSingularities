@@ -25,7 +25,8 @@ theorem finite_of_algDependent {KK LL : IntermediateField k Ω} (hKL : KK ≤ LL
       rw [ZeroMemClass.coe_zero, ← hsum]
       simp [Algebra.smul_def])
     exact hc0 (funext fun i => congrArg Subtype.val (h0 i))
-  exact Module.rank_lt_aleph0_iff.1 (lt_of_le_of_lt hr (Cardinal.natCast_lt_aleph0))
+  letI : Module.Free KK (extendScalars hKL) := Module.Free.of_divisionRing _ _
+  exact Module.rank_lt_aleph0_iff.1 (hr.trans_lt Cardinal.natCast_lt_aleph0)
 
 theorem isSeparable_of_powerBasis (p : ℕ) [Fact p.Prime] [CharP k p] {KK LL : IntermediateField k Ω}
     (hKL : KK ≤ LL)

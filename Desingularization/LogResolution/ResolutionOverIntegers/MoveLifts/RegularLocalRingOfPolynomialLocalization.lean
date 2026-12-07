@@ -55,7 +55,7 @@ theorem isRegularLocalRing_of_localization_polynomial (R : Type*) [CommRing R] [
       have h3 : (maximalIdeal R').comap (algebraMap R[X] R') = p := by
         ext x; rw [Ideal.mem_comap]; exact IsLocalization.AtPrime.to_map_mem_maximal_iff R' p x
       rw [h3] at h2
-      have h4 := IsLocalization.comap_map_of_isPrime_disjoint p.primeCompl R' hmC hdisj
+      have h4 := IsLocalization.under_map_of_isPrime_disjoint p.primeCompl R' hmC hdisj
       exact eq (le_antisymm (h2.trans h4.le) hmCp)
     have hU'sub : U \ {F} ⊆ algebraMap R R' '' (s : Set R) := fun x hx =>
       (hUT hx.1).resolve_right hx.2

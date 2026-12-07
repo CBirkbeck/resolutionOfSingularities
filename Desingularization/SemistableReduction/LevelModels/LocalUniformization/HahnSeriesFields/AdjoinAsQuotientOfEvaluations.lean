@@ -102,7 +102,7 @@ theorem exists_eq_eval_div_eval_of_mem_adjoin (F : IntermediateField k L) {G : L
         _ = 1 := inv_mul_cancel₀ hCb0.ne'
   set H := ∑ r ∈ s, C (R.eval r) * (G /ₘ (X - C r)) with hH
   have hHi : CoeffsNormLeOne H := fun i => by
-    rw [hH, finset_sum_coeff]
+    rw [hH, finsetSum_coeff]
     refine norm_sum_le_one _ _ fun r hr => ?_
     rw [coeff_C_mul, norm_mul]
     exact mul_le_one₀ (hR1 r hr) (norm_nonneg _) (coeffsNormLeOne_divByMonic hGi (hr1 r hr) i)

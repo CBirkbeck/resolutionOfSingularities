@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Foliation.Algebra.WeakIzumiStatement
 import Foliation.Algebra.WeakIzumiCounting
 
@@ -220,7 +221,7 @@ theorem weakIzumiBound_of_regularLocal {R : Type u} [CommRing R] [IsDomain R] [I
         exact fun h' => hβ (hev h')
       · intro h'
         exact absurd (Finset.mem_univ _) h'
-    rw [hp0, MvPolynomial.coeff_zero] at hcoef
+    rw [hp0, MvPolynomial.coeff_zero_apply] at hcoef
     exact (residue_eq_zero_iff _).1 hcoef.symm
   obtain ⟨q, -, hq⟩ := weakIzumi_filtration_bound t hemb (valuationLevelIdeal v h1) (valuationLevelIdeal_antitone v h1)
     (valuationLevelIdeal_mul_le v h1) (maximalIdeal_le_valuationLevelIdeal_one v h1 hm) (valuationLevelIdeal_one_le_maximalIdeal v h1)

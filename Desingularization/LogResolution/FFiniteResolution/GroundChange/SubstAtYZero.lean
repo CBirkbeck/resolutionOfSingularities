@@ -130,7 +130,7 @@ lemma restrictYZero_rename_inl {m M1 : ℕ} (G : MvPowerSeries (Fin m) E) :
   rw [coeff_rename_of_embedding, if_pos]
   · congr 2
     ext l
-    simp [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply Sum.inl_injective]
+    simp [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
   · intro t ht
     exact Finsupp.mapDomain_notin_range _ _ ht
 
@@ -148,7 +148,7 @@ lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E}
   · refine ⟨_, hle, ?_⟩
     ext t
     rcases t with l | r
-    · simp [Finsupp.mapDomain_apply Sum.inl_injective, Finsupp.comapDomain_apply]
+    · simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.comapDomain_apply]
     · rw [Finsupp.mapDomain_notin_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
       exact (h _ (by rintro ⟨l, hl⟩; cases hl)).symm
   · simp at hle; linarith

@@ -25,7 +25,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   classical
   set F := MonoidHom.mker w with hFdef
   have hbF : MonoidHom.mker (b F) = F := hb F ⟨w, rfl⟩ hF
-  obtain ⟨S, hS⟩ := hM.fg_top
+  obtain ⟨S, hS⟩ := Monoid.isMulFG_iff.1 hM
   set T := S.filter (· ∉ F) with hTdef
   have hT : T.Nonempty := by
     by_contra hne

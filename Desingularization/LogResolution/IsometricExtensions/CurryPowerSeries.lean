@@ -1,3 +1,4 @@
+import Desingularization.MathlibCompat.PolynomialCoefficients
 import Desingularization.LogResolution.IsometricExtensions.FrobeniusDecomposition
 import Desingularization.CompleteValuedFields.SupNormEvalTsum
 open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis
@@ -16,12 +17,12 @@ lemma formalPartialDeriv_eq_aeval_pderiv_frobeniusDecomposition (N : ℕ) (f : D
   haveI := charP (σ := Fin j) (R := P) p
   conv_lhs => rw [← (isEvalWithPowCoeffs_frobeniusDecomposition (p := p) (N + 1) f).2]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, derivation_aeval_eq_sum_pderiv_add]
-  have h0 : mapCoeffsAdd (MvPowerSeries.pderiv P i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
+  have h0 : mapCoeffsAdd (MvPowerSeries.pderiv (R := P) i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
     refine MvPolynomial.ext _ _ fun K => ?_
-    rw [coeff_mapCoeffsAdd, MvPolynomial.coeff_zero]
+    rw [coeff_mapCoeffsAdd, MvPolynomial.coeff_zero_apply]
     obtain ⟨b, hb⟩ := (isEvalWithPowCoeffs_frobeniusDecomposition (p := p) (N + 1) f).1 K
     rw [hb]
-    have hz : MvPowerSeries.pderiv P i (b ^ p ^ (N + 1)) = 0 := by
+    have hz : MvPowerSeries.pderiv (R := P) i (b ^ p ^ (N + 1)) = 0 := by
       rw [Derivation.leibniz_pow, nsmul_eq_mul,
         (CharP.cast_eq_zero_iff (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p _).2 (dvd_pow_self p (Nat.succ_ne_zero N)), zero_mul]
     exact hz

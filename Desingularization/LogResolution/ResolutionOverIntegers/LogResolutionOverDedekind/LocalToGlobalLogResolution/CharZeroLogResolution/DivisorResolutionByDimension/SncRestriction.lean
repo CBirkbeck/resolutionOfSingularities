@@ -43,7 +43,7 @@ theorem ringKrullDim_add_one_of_ker_eq_span {O O' : Type u} [CommRing O] [CommRi
 
 theorem comap_maximalIdeal {O O' : Type u} [CommRing O] [CommRing O'] [IsLocalRing O] [IsLocalRing O'] (φ : O →+* O') [IsLocalHom φ] :
     (maximalIdeal O').comap φ = maximalIdeal O := by
-  have h := (IsLocalRing.local_hom_TFAE φ).out 0 4
+  have h := (IsLocalRing.local_hom_TFAE φ).out 1 5
   exact h.mp ‹_›
 
 theorem ringKrullDim_add_one_of_ker_eq_span_regularParameter {O O' : Type u} [CommRing O] [CommRing O'] [IsLocalRing O] [IsLocalRing O'] (φ : O →+* O')

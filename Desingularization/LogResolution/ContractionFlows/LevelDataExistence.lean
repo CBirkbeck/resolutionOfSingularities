@@ -146,10 +146,10 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
     have hchain := hasseDerivAlong_subst T H.isTaylorMap.1 i (p ^ N) hq L.e he0 (fun m => (isIntegralOfLevel_of_isIntegralCoordinates L.crd m).2) G
     rw [Finset.sum_eq_single L.m₀ (fun m _ hm => by rw [hDe m hm, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), L.hH, hf0] at hchain
-    have hpd : subst L.e (pderiv P L.m₀ G) = 0 := by
+    have hpd : subst L.e (MvPowerSeries.pderiv (R := P) L.m₀ G) = 0 := by
       have hC : (C L.κ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ≠ 0 := by simpa using L.hκ
       exact (mul_eq_zero.1 hchain.symm).resolve_right hC
-    have hpdi : CoeffNormLeOne (pderiv P L.m₀ G) := fun I => by
+    have hpdi : CoeffNormLeOne (MvPowerSeries.pderiv (R := P) L.m₀ G) := fun I => by
       rw [coeff_pderiv, norm_mul]
       have h1 := IsUltrametricDist.norm_natCast_le_one P (I L.m₀ + 1)
       push_cast at h1

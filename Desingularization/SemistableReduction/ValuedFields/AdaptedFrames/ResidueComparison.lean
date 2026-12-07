@@ -34,9 +34,9 @@ theorem defect_le (root : ∀ a : Q, ∃ b : Q, b ^ p = a) (ψ₁ ψ₂ : Series
     simp only [hmono, map_prod, map_pow, hX]
   have hm2 : ∀ e, ‖ψ₁ (mono e)‖ ≤ 1 := fun e => by
     simp only [hmono, map_prod, map_pow, norm_prod, norm_pow]
-    exact Finset.prod_le_one (fun m _ => by positivity) fun m _ => pow_le_one₀ (norm_nonneg _) (hX1 m)
+    exact Finset.prod_le_one₀ (fun m _ => by positivity) fun m _ => pow_le_one₀ (norm_nonneg _) (hX1 m)
   have hmv : ∀ e, (mono e : series j Q) = ∏ m, (X m : series j Q) ^ e m := fun e => by
-    simp only [hmono, SubmonoidClass.coe_finset_prod, SubmonoidClass.coe_pow]; rfl
+    simp only [hmono, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]; rfl
   have step : ∀ N : ℕ, ∀ g, ‖ψ₁ g - ψ₂ g‖ ≤ c ^ (p ^ N) * Desingularization.SemistableReduction.RegularModels.AdditiveCurves.supNorm g.1 := by
     intro N
     induction N with
@@ -53,7 +53,7 @@ theorem defect_le (root : ∀ a : Q, ∃ b : Q, b ^ p = a) (ψ₁ ψ₂ : Series
       set hb : (Fin j → Fin p) → SeriesComposition.bounded (Fin j) Q := fun I => ⟨h I, (hhb I).1⟩ with hhbdef
       have hgeq : g = ∑ I, mono (fun m => (I m : ℕ)) * hb I ^ p := by
         apply Subtype.ext
-        simp only [AddSubmonoidClass.coe_finset_sum, Subalgebra.coe_mul, SubmonoidClass.coe_pow, hmv]
+        simp only [AddSubmonoidClass.coe_finsetSum, Subalgebra.coe_mul, SubmonoidClass.coe_pow, hmv]
         exact hg
       have e1 : ψ₁ g - ψ₂ g = ∑ I, ψ₁ (mono fun m => (I m : ℕ)) * (ψ₁ (hb I) - ψ₂ (hb I)) ^ p := by
         conv_lhs => rw [hgeq]

@@ -66,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
         rfl
       rw [← h1, map_mul, hx, zero_mul] at h2
       have ha : a.down = 0 := by exact_mod_cast h2.symm
-      have ha' : a = 0 := ULift.ext _ _ ha
+      have ha' : a = 0 := ULift.ext ha
       simp [ha', IsLocalization.mk'_zero]
     haveI : FaithfulSMul (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) (FractionRing B) := (faithfulSMul_iff_algebraMap_injective _ _).2 (by
       rw [IsScalarTower.algebraMap_eq (_root_.Desingularization.LogResolution.ExistenceOfResolution.intLocalizationAtPrime.{u} p) B (FractionRing B)]
