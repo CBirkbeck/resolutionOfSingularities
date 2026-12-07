@@ -22,6 +22,8 @@ The adapter takes two explicit hypotheses: the submitted resolution statement an
 
 [`Comparator/ResolutionComparison.lean`](Comparator/ResolutionComparison.lean) now preserves Riccardo Brasca's comparison file from the FC fork at revision `c548c181d33843fe8ba67c0f439d1024b7b331ce`. It proves the regularity-to-smoothness step internally, so its implication to the actual FC statement takes only the resolution hypothesis. [`Comparator/README.md`](Comparator/README.md) provides the pinned reference project, axiom-check commands, and the remaining integration steps. This new reference has not yet been compiled locally; the full comparator run against the submitted proof is also pending.
 
+[`Verification/FormalConjecturesResolution.lean`](Verification/FormalConjecturesResolution.lean) proves the Formal Conjectures statement `resolution_of_singularities` with no hypotheses. It restates `Scheme.HasResolution` verbatim, so it adds no dependency, and imports only `Desingularization.resolutionOverPerfectField` and the source lemma `formallySmooth_localization_of_regular`. With the source build complete, `lake env lean Verification/FormalConjecturesResolution.lean` compiles it and reports only `propext`, `Classical.choice`, and `Quot.sound`.
+
 ## Source provenance
 
 The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files and Lake configuration are unchanged.
