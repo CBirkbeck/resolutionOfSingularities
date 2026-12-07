@@ -1,9 +1,0 @@
-import Foliation.Compat.Towers.LocalDominatingModels
-import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
-import Desingularization.SemistableReduction.LocalDominatingModels.LogBlowupPoints
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

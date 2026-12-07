@@ -1,4 +1,0 @@
-import Foliation.AllRanks.Local.Slicing.SliceFoliationInvolutive
-import Foliation.AllRanks.Local.Slicing.SliceAlgebraFiniteType
-import Foliation.AllRanks.Local.Slicing.TangentMapsIndEtale
-import Foliation.AllRanks.Local.Slicing.GradedLogDerivations

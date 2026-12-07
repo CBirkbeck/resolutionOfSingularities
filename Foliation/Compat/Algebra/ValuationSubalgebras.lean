@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.LocalSubalgebraMaximalIdeal
-import Desingularization.SemistableReduction.LogChartAlgebra.ValuationSubalgebras
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

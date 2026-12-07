@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.TaylorMapRescaling
-import Desingularization.SemistableReduction.LogChartAlgebra.MaximalIdealMonomialSpan
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

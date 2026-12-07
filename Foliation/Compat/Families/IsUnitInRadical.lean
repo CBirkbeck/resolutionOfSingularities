@@ -1,8 +1,0 @@
-import Foliation.Compat.Families.GenericTranslateExistence
-import Desingularization.SemistableReduction.SeriesFamilies.IsUnitInRadical
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

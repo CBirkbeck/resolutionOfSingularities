@@ -1,8 +1,0 @@
-import Foliation.Compat.Algebra.SpanQuotients
-import Desingularization.SemistableReduction.LogChartAlgebra.IntegralClosureByValuations
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

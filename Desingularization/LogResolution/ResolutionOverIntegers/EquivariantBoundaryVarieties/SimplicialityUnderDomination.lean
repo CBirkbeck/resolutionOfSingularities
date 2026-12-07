@@ -1,3 +1,0 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.EquivariantBoundaryVarieties.WeightedSum
-
-attribute [local simp] Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricResolution.weightedOrderSum

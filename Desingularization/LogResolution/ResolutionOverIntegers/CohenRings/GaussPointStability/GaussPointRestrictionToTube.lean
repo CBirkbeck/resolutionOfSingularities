@@ -1,8 +1,0 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.CohenRings.GaussPointStability.BoundaryTubeRestriction
-namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue
-open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity
-universe u
-
-theorem gaussPointRestrictsToBaseTube_of_gaussPointRestrictsToBase (k : Type u) [CommRing k] [IsLocalRing k] (h : GaussPointRestrictsToBase k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GammaPointRestriction.GammaPointRestrictsOfMemBoundaryTube k := h
-
-end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue

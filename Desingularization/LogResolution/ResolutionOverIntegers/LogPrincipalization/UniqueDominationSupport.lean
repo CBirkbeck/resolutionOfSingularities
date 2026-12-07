@@ -1,8 +1,0 @@
-import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.NormalizedBlowupUniqueDomination
-import Desingularization.LogResolution.ResolutionOverIntegers.LogPrincipalization.NormalizedBlowupValuativeSeparation
-namespace Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormalizedBlowupModels
-universe u
-
-theorem dominatesUniquePoint (k : Type u) [CommRing k] : DominatesUniquePoint k := dominatesUniquePoint_of_valuationRingDominatesUniquePoint k (valuationRingDominatesUniquePoint k)
-
-end Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormalizedBlowupModels

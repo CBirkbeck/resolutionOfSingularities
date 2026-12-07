@@ -1,9 +1,0 @@
-import Foliation.Compat.Families.CarrierDefs
-import Foliation.Compat.Algebra.IdealSheafAndBlowupProperties
-import Desingularization.SemistableReduction.SeriesFamilies.HasCoeffsInAdjoin
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

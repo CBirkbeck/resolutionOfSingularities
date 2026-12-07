@@ -1,8 +1,0 @@
-import Foliation.Compat.Regularity.BirationalModelProperties
-import Desingularization.SemistableReduction.FunctionFieldModels.StalkRegularIntegrallyClosed
-import Batteries.Tactic.Alias
-
-set_option autoImplicit false
-noncomputable section
-
-end

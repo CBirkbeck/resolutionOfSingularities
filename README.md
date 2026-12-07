@@ -22,7 +22,7 @@ The positive-characteristic statement has no dimension bound and no infinite-fie
 
 ## Source provenance
 
-The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files and Lake configuration are unchanged.
+The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announcement and unpacked into this directory. `source-archives.json` records their byte counts, file counts, and SHA-256 checksums. The imported source files that remain are unchanged. Lean files not imported, directly or indirectly, by the results above, `Verification/` or `Comparator/` have been removed, and `Desingularization.lean` and `lakefile.toml` were trimmed to match. The full original source can be restored from the archives in `imports/`.
 
 ## Build
 
@@ -37,7 +37,7 @@ lake exe cache get
 LEAN_NUM_THREADS=8 lake build
 ```
 
-The default Lake targets include Desingularization, LargeCharacteristic, Together, WeakFactorizationAndEmbedded, WeakFactorisation, FunctorialOverPerfectFields, FunctorialOverIntegers, Foliation, and ResolutionCharZero.
+The default Lake targets are Desingularization, Foliation, and ResolutionCharZero.
 
 For a logged build that stops before available disk space falls below 5 GiB:
 
