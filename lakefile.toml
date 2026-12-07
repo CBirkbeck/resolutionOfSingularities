@@ -1,5 +1,6 @@
 name = "Desingularization"
 defaultTargets = ["Desingularization", "LargeCharacteristic", "Together", "WeakFactorizationAndEmbedded", "WeakFactorisation", "FunctorialOverPerfectFields", "FunctorialOverIntegers", "Foliation", "ResolutionCharZero"]
+allowNonModules = true
 
 [leanOptions]
 autoImplicit = false
