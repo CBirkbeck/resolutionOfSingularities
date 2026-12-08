@@ -29,11 +29,9 @@ def MonoidAlgebraTensor : Type u :=
   @TensorProduct (AddMonoidAlgebra ULiftInt.{u} Q) _ (AddMonoidAlgebra ULiftInt.{u} Q') A _ _ (ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom (appendZeroSubmonoidHom hQ)).toModule
     (monoidAlgebraLift (chartMonomialHom T)).toAlgebra.toModule
 
-noncomputable def tensorCommRing : CommRing (MonoidAlgebraTensor T hQ) :=
+noncomputable instance instCommRingMonoidAlgebraTensor : CommRing (MonoidAlgebraTensor T hQ) :=
   letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
-  Algebra.TensorProduct.instCommRing
-
-noncomputable instance instCommRingMonoidAlgebraTensor : CommRing (MonoidAlgebraTensor T hQ) := tensorCommRing T hQ
+  fast_instance% Algebra.TensorProduct.instCommRing
 
 noncomputable def includeMonoidAlgebra : AddMonoidAlgebra ULiftInt.{u} Q' →+* MonoidAlgebraTensor T hQ :=
   letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra

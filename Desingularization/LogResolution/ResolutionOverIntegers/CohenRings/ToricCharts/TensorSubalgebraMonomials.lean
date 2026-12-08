@@ -46,11 +46,9 @@ def TensorSubalgebra : Type u :=
   @TensorProduct (AddMonoidAlgebra ULiftInt.{u} Q) _ (AddMonoidAlgebra ULiftInt.{u} Q') A _ _ (ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom (appendZeroSubmonoidHom hQ)).toModule
     (monoidAlgebraLift (subalgebraMonomial T)).toAlgebra.toModule
 
-noncomputable def commRingTensorSubalgebra : CommRing (TensorSubalgebra T hQ) :=
+noncomputable instance instCommRingTensorSubalgebra : CommRing (TensorSubalgebra T hQ) :=
   letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (subalgebraMonomial T)).toAlgebra
-  Algebra.TensorProduct.instCommRing
-
-noncomputable instance instCommRingTensorSubalgebra : CommRing (TensorSubalgebra T hQ) := commRingTensorSubalgebra T hQ
+  fast_instance% Algebra.TensorProduct.instCommRing
 
 noncomputable def tensorIncludeLeft : AddMonoidAlgebra ULiftInt.{u} Q' →+* TensorSubalgebra T hQ :=
   letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (subalgebraMonomial T)).toAlgebra
