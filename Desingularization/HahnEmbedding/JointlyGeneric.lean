@@ -72,6 +72,7 @@ end
 variable (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : GenericAdditiveFamily h u)
 include hinf H
 
+omit [IsAlgClosed κ] in
 lemma isAdditiveToMul_wordProduct_of_aeval_ne_zero {m : ℕ} {β : Fin m → Fin N → κ} (hU : ∀ j, MvPolynomial.aeval (β j) u ≠ 0) :
     IsAdditiveToMul (wordProduct h β) := by
   have h1 : ∀ j, IsAdditiveToMul (h (β j)) := fun j => isAdditiveToMul_of_aeval_ne_zero hinf H (hU j)

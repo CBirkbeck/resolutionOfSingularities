@@ -90,6 +90,7 @@ theorem IsPrimeIn.exists_mem_of_prod_pow_mem {R : Subalgebra Λ K} {Q : Set K} (
     · obtain ⟨c, hc, hc'⟩ := ih h'
       exact ⟨c, Finset.mem_insert_of_mem hc, hc'⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isPrimeIn_spanIn_idealSet {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) (hPp : P ≤ p) :
     IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) (idealSet P)) := by
   constructor

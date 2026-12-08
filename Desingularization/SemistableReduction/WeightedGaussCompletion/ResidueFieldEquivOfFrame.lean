@@ -50,6 +50,7 @@ theorem residueFieldMap_residue (c : K1) (hc : ‖c‖ ≤ 1) : residueFieldMap 
   letI := (subfieldEmbedding Z K1).toAlgebra; exact Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.residueFieldMap_residue (fun _ => rfl) hc
 
 include hK1 in
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem subfieldEmbedding_mem_baseClosureAdjoinRoot (c : K1) : subfieldEmbedding Z K1 c ∈ (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot := by
   rw [simpleRootSetup_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1]; exact Subfield.mem_map.2 ⟨c, c.2, rfl⟩
 

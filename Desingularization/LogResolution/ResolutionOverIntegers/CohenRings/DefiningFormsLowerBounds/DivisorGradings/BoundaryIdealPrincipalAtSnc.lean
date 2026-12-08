@@ -63,6 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hxe, map_natCast]
   exact Submodule.subset_span ⟨x, R₂, hR₂, hR₂η, hx, fun y hy => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.residue_mem_imageInResidueField P.η P.ρ hy, hρx.symm⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.imageInResidueField_mem_divisorSpace_of_isSncAt (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) {R₂ : Subalgebra Λ D.Hp.K} (hR₂ : R₂ ∈ D.blowupSpace) (hR₂η : R₂ ≤ P.η)
     (hs : IsSncAt P.boundaryIdeal (imageInResidueField P.η P.ρ R₂)) : imageInResidueField P.η P.ρ R₂ ∈ P.divisorSpace :=
   ⟨R₂, hR₂, hR₂η, rfl, hs, exists_boundaryIdeal_imageInResidueField_eq_span_singleton hFrobeniusLiftBase hFN P hR₂ hR₂η⟩

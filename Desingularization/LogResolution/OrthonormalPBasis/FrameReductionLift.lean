@@ -100,6 +100,7 @@ lemma map_proj_map_valuationSubringHom (hc : ScaledUltralimitData H t U K Rg π)
     map π (map (valuationSubringHom hc T hT) P) = map (residueFieldHom hc T hT) (map (IsLocalRing.residue (normValuationSubring E)) P) := by
   rw [map_map, map_map, residueFieldHom_comp_residue]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 theorem linearSubst_map_residueFieldHom_mem_span (hc : ScaledUltralimitData H t U K Rg π) (T₁ T₂ : ∀ n, E →+* H n)
     (hT₁ : ∀ n x, ‖T₁ n x‖ = ‖x‖) (hT₂ : ∀ n x, ‖T₂ n x‖ = ‖x‖)
     (I : Set (MvPolynomial (Fin m) E))

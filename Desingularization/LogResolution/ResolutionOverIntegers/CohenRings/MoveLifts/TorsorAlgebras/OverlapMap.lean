@@ -64,6 +64,7 @@ lemma isUnit_evalPolynomialToLocalization_torsorDenominator : IsUnit (evalPolyno
 noncomputable def overlapMap : TorsorAlgebra p c₂.C J₂ r₂ →+* LocalizationAtUnitImage u₁ :=
   IsLocalization.Away.lift (S := TorsorAlgebra p c₂.C J₂ r₂) (torsorDenominator p c₂.C J₂ r₂) (isUnit_evalPolynomialToLocalization_torsorDenominator hC)
 
+omit [Fact (Nat.Prime p)] in
 lemma overlapMap_algebraMap (z : MvPolynomial (↥J₂ ⊕ Fin r₂) (QuotientPMonomial p c₂.C)) : overlapMap hC (algebraMap _ _ z) = evalPolynomialToLocalization hC z :=
   IsLocalization.Away.lift_eq _ _ _
 

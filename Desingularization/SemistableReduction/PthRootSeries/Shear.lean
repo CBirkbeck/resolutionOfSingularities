@@ -135,6 +135,7 @@ lemma X_pow_dvd_of_subst_shear_eq_zero (k : ℕ) : ∀ G : Desingularization.Non
     obtain ⟨K, hK⟩ := ih G₁ h1
     exact ⟨K, by rw [hG₁, hK, pow_succ]; ring⟩
 
+omit [IsUltrametricDist P] in
 lemma eq_zero_of_subst_shear_eq_zero (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hG : subst (shear m₀ τ) G = 0) : G = 0 := by
   ext I
   rw [map_zero]

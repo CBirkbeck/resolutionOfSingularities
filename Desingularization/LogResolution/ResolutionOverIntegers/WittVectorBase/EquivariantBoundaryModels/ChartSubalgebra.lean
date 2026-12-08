@@ -54,6 +54,7 @@ theorem awayToField_coordinateRatio (a i : Fin (N + 1))
 noncomputable def chartSubalgebra (a : Fin (N + 1)) : Subalgebra (Λ) K :=
   Algebra.adjoin (Λ) (Set.range fun i => coordinateInField M j a₀ h₀ i / coordinateInField M j a₀ h₀ a)
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_mem_chartSubalgebra (hj : j ≫ projectiveSpaceOfDim.toSpec Λ N = M.s) (a : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) (y) : awayToField M j _ ha y ∈ chartSubalgebra M j a₀ h₀ a := by

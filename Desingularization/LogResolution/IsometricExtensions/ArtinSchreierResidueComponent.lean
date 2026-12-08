@@ -161,12 +161,14 @@ lemma coeff_comp_artinSchreierSubst_zero_of_forall_ne (g : Desingularization.Non
   simp_rw [prod_artinSchreierSubst_zero_pow, coeff_monomial]
   exact finsum_eq_zero_of_forall_eq_zero fun d => by rw [ite_eq_right (Ne.symm (h d))]; simp
 
+omit [IsUltrametricDist P] in
 lemma coeff_updateMulAdd_comp_mul_X_pow (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : ℕ) (J : Fin j →₀ ℕ) :
     coeff (updateMulAdd p a m J) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a 0) g * X a ^ m) = coeff J g := by
   classical
   rw [X_pow_eq, coeff_mul_monomial, ite_eq_left (single_le_updateMulAdd m J), updateMulAdd_sub_single, coeff_updateMul_comp_artinSchreierSubst_zero,
     mul_one]
 
+omit [IsUltrametricDist P] in
 lemma coeff_comp_mul_X_pow_of_forall_ne (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : ℕ) (K : Fin j →₀ ℕ) (h : ∀ J, K ≠ updateMulAdd p a m J) :
     coeff K (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a 0) g * X a ^ m) = 0 := by
   classical

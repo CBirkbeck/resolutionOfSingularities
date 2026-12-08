@@ -31,6 +31,7 @@ theorem isLocalSubalgebra_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {
   obtain ⟨A, -, P, hP, rfl⟩ := by simpa only [Set.mem_iUnion, exists_prop] using hR
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hP
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_liftAlongResidueMap (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) (hP : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSeminormProperties k) (hI : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IdealSheafAxioms k) {W : PointSpace k K}
     (hW : IsNormalVariety W) {JW : IdealSheaf k K} (hJW : IsCoherentIdeal W JW) {XH : PointSpace k KH} (hXH : IsNormalVariety XH)
     {Rw : Subalgebra k K} (hRwW : Rw ∈ W) (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)

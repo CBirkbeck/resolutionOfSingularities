@@ -58,6 +58,7 @@ theorem isLocalFraction_of_mem_adjoin (hq : q.IsPrime) {G : Set K} (hG : ∀ r �
   | add x y _ _ hx hy => exact isLocalFraction_add hq hx hy
   | mul x y _ _ hx hy => exact isLocalFraction_mul hq hx hy
 
+omit [FaithfulSMul Λ K] in
 theorem exists_mul_mem_of_isLocalizationOf (hq : q.IsPrime) {B' : Subalgebra Λ K} (hB : IsLocalizationOf B' (localizationAt A q)) (hGB : ∀ b ∈ B', IsLocalFraction q B b)
     (z : A) : ∃ G' ∈ B, G' ∉ q ∧ G' * z ∈ B := by
   obtain ⟨a, ha, b, hb, hbU, e⟩ := hB.2 z (Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.DifferentialFractionRepresentation.le_localizationAt q z.2)

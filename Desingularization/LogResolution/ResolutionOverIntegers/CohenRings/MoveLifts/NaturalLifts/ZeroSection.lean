@@ -111,6 +111,7 @@ theorem eq_of_forall_mk_pow_eq (a b : S)
     (fun M _ => h M)
   exact congrFun hf ()
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_eval₂Hom (G : NaturalPolydiscAlgebra p B N S₁) (y : MvPolynomial (Fin nB) S) :
     zeroSection G (MvPolynomial.eval₂Hom G.ι₁ G.bv y) = MvPolynomial.constantCoeff y := by
   refine eq_of_forall_mk_pow_eq (C := C) _ _ (fun M => ?_)

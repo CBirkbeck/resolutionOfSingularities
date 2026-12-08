@@ -1427,6 +1427,7 @@ lemma spanMap_eq_span_map_of_pivotBasis {κ' K' : Type u} [Field κ'] [Field K']
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] {κ : Type u} [Field κ]
   (F : FrobeniusFiniteFrame p E κ)
 
+omit [IsUltrametricDist K] in
 theorem linearSubst_map_mem_span_residueFieldHom (hS : ResidueNormSubstEqZeroXZeroEqOne.{u} p) (h : F.ReducedIdealEqWithUnit)
     (hON : ∀ (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H] (T : E →+* H),
       (∀ y, ‖T y‖ = ‖y‖) → F.PreservesOrthonormalWithUnit T)

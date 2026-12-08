@@ -37,6 +37,7 @@ theorem isPrincipalAt_pullAlong_mulIdeal (L : LocalAlgebraInputs k) {R₀} (h₀
   rw [pullAlong_eq_coe_span, span_pullAlong_mulIdeal L.var A.F.var h₀ hz hd, hf, hg]
   simp only [Desingularization.LogRegularModels.spanIn, span_span, span_mul_span, Set.singleton_mul_singleton]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_roundIdeal_of_mem_roundSpace (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) {s₀ H₀ a₀ b₀ c₀ s₁ H₁ a₁ b₁ c₁ : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {V₀ V₁ : Desingularization.LogRegularModels.Model k A.K} {M e₀ e₁ : ℕ} (hc : IsOneVariableCube A B i T N) (r₀ : IsRadiusFunction A s₀ V₀ H₀ a₀ b₀ c₀ M e₀)
     (r₁ : IsRadiusFunction A s₁ V₁ H₁ a₁ b₁ c₁ M e₁) {y} (hy : y ∈ V₁) (pb : IsPrincipalAt (Desingularization.LogRegularModels.pullback A.space b₁) y)

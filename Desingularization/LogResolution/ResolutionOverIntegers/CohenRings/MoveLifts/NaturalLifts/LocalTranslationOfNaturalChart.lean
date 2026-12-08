@@ -168,9 +168,11 @@ theorem isUnit_eval_prod_X_logCoords (G : NaturalPolydiscChart p B N S₁) (r' :
 noncomputable def expansionMap (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : TorsorCoordRing p C r' →+* Localization.Away (denominatorPoly G r') :=
   IsLocalization.Away.lift _ (isUnit_eval_prod_X_logCoords G r')
 
+omit [Fact (Nat.Prime p)] in
 theorem expansionMap_ofChartRing (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : expansionMap G r' (ofChartRing (p := p) (r' := r') C s) = liftMap G r' s := by
   rw [expansionMap, IsLocalization.Away.lift_eq, MvPolynomial.eval₂Hom_C, liftMapModP_mk]
 
+omit [Fact (Nat.Prime p)] in
 theorem expansionMap_lambdaVar (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (k : Fin n ⊕ Fin r') :
     expansionMap G r' (lambdaVar (p := p) C r' k) = variableImage G r' k := by
   rw [expansionMap, IsLocalization.Away.lift_eq, MvPolynomial.eval₂Hom_X']

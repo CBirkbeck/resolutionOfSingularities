@@ -133,6 +133,7 @@ theorem wallIdeal_apply_eq_spanIn {z : Subalgebra k B.K} {a b : IdealSheaf k A.K
   unfold wallIdeal addIdeal
   rw [mulIdeal_principalIdeal_pow_pullbackIdeal_eq M hg, hf, spanIn_union_spanIn]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOnWall_iff (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) {s a b c : IdealSheaf k A.K}
     (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) (M : ℕ) {z : Subalgebra k B.K}
     (hz : z ∈ normalizedBlowup B.space (roundIdeal A B i T s a b c M)) :

@@ -7,6 +7,7 @@ universe u
 namespace ValuativeCriterion
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_ne_zero_not_isUnitIn_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (hne : R ≠ ⊤) : ∃ g ∈ R, g ≠ 0 ∧ ¬ IsUnitIn R g := by
   by_contra h
   push Not at h

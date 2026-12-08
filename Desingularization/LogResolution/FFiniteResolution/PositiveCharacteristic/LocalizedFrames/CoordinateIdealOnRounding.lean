@@ -18,6 +18,7 @@ abbrev frameWithInitialChain : LocalizedFrame k := ⟨D.B'.K, D.B'.j, D.Cf, D.c�
 
 abbrev coordinateIdealOnRounding : IdealSheaf k D.B'.K := pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_coordinate_of_mem_dominatingSpace (L : CommutativeAlgebraHypotheses k) : ∀ y ∈ D.dominatingSpace, IsPrincipalAt (pullback D.B.space (principalIdeal D.lam)) y := by
   intro y hy
   obtain ⟨R₀, hR₀, hyR₀⟩ := exists_dominates_of_mem_normalizedBlowup hy.1

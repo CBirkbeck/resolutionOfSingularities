@@ -54,6 +54,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_idealNorm_of_ballSup_le (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (hcube : IsCubeOneVariable A B i T N)
     {s : IdealSheaf k A.K} (hs : A.IsStable s) {V : BirationalSpace k A.K} (hVs : V ⊆ normalizedBlowup A.space s) {y : Subalgebra k A.K} (hyV : y ∈ V)
     {p : LocalPresentation k B.K} (hp : IsBallPresentation i A.boundaryIdeal y ![T] T p)

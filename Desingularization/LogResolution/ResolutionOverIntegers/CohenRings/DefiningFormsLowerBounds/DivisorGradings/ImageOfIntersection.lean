@@ -51,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ⟨fun y => (isIntegral_algebraMap_iff (B := L)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.le_of_mem_spec_of_isUnitIn {N R S : Subalgebra k L} (hR : R ∈ spec N) (hNS : N ≤ S)
     (hu : ∀ d ∈ N, IsUnitIn R d → IsUnitIn S d) : R ≤ S := by
   intro z hz

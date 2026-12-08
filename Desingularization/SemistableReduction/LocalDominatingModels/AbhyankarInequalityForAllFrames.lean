@@ -43,6 +43,7 @@ theorem trdeg_eq_effectiveDim_add_rank (L : LocalAlgebraInputs k) (A : Localized
 end AbhyankarInequalityForAllFrames
 
 open Desingularization.SemistableReduction.Cubes.AbhyankarInequalityForAllFrames in
+omit [Desingularization.PerfectBaseField k] in
 theorem abhyankarInequalityForAllFrames_of_localAlgebraInputs (L : LocalAlgebraInputs k) (_C : NormCalculus k) : AbhyankarInequalityForAllFrames k := by
   intro A w hw r a b hab hli
   choose f hfR hf hfpos using fun l => exists_mem_ring_idealNorm_eq_of_isStable L A (hab l).1 hw.1

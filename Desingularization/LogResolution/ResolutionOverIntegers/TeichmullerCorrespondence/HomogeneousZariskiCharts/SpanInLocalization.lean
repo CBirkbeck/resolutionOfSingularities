@@ -120,6 +120,7 @@ theorem nonUnitsIn_localizationAt {A : Subalgebra Λ K} {P : Ideal A} (hP : P.Is
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨le_localizationAt A P a.2, (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hP a).1 ha⟩
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAt_inter_nonUnitsIn_eq_spanIn {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) (hPp : P ≤ p) :
     {f | f ∈ localizationAt A p ∧ f ∈ nonUnitsIn (localizationAt A P)} = spanIn (localizationAt A p) (idealSet P) := by
   have hle : localizationAt A p ≤ localizationAt A P := (localizationAt_le_localizationAt_iff hp hP).2 hPp

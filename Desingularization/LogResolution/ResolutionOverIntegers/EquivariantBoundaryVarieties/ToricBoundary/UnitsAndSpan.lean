@@ -30,6 +30,7 @@ theorem mem_span_of_mem_spanIn {R : Subalgebra k K} {G : Set K} (hG : G ⊆ R) {
     obtain ⟨h1, i1⟩ := hy
     exact ⟨R.mul_mem c.2 h1, Ideal.mul_mem_left _ c i1⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_iff_not_mem_span {A R S : Subalgebra k K} (hR : R ∈ spec A) (hS : S ∈ spec A) (hRS : R ≤ S)
     {G : Set K} (hGR : G ⊆ R) (hI : (Ideal.span {x : R | (x : K) ∈ G}).IsPrime)
     (hGS : G ⊆ nonUnitsIn S) (hstrat : nonUnitsIn S ⊆ radicalIn S G) (x : A) :

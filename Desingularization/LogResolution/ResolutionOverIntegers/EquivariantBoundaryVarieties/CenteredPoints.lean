@@ -29,6 +29,7 @@ theorem exists_dvr_dominating_valuation_lt_one (R : Subring K) [IsLocalRing R] [
       (a3 _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ ht)))
   exact (V.valuation_lt_one_iff (Subring.inclusion a2 x)).1 (this hx)
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_isNoetherianRing_of_isChartPoint [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) :
     IsLocalRing R.toSubring ∧ IsNoetherianRing R.toSubring ∧ IsFractionRing R.toSubring K ∧
       IsIntegrallyClosed R.toSubring := by

@@ -18,6 +18,7 @@ omit [IsUltrametricDist F] in
 lemma norm_smul_of_norm_algebraMap (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a‖) (a : F) (x : V) : ‖a • x‖ = ‖a‖ * ‖x‖ :=
   (isUltrametricNorm_of_norm_algebraMap hF).smul a x
 
+omit [IsUltrametricDist F] in
 theorem exists_orthonormal_frame (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a‖) (hsph : Desingularization.AbsorbingWords.SphericallyComplete F)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ c : F, ‖c‖ = r) {r : ℕ} (e : Fin r → V) :
     ∃ (d : ℕ) (σ : Fin d → Fin r) (A : Matrix (Fin d) (Fin d) F) (B : Matrix (Fin r) (Fin d) F),
@@ -79,6 +80,7 @@ section
 variable {σ : Type} {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q]
   [IsUltrametricDist Q]
 
+omit [IsUltrametricDist P] in
 theorem norm_le_supNorm_sum_smul_map (ι : P →+* Q) (hι : ∀ x, ‖ι x‖ = ‖x‖) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {d : ℕ}
     (Z : Fin d → MvPowerSeries σ P) (hZ : ∀ b I, ‖coeff I (Z b)‖ ≤ 1)
     (hlow : ∀ (y : Fin d → P) a, ‖y a‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, y b • Z b)) (c : Fin d → Q) (a : Fin d) :

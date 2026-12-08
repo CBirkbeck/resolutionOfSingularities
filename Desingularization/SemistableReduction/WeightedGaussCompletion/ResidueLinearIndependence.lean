@@ -81,6 +81,7 @@ omit [CompleteSpace K] in
 theorem coe_smul_intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (c : S.intermediateResidueField hPK1) (y : S.residueIntermediateField) :
     ((c • y : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ((c : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) * y := rfl
 
+omit [CompleteSpace K] in
 theorem linearIndependent_residueOf_frameVector (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (F : OrthogonalFrame S) :
     LinearIndependent (S.intermediateResidueField hPK1) (fun a => S.residueOf (F.frameVector a) (F.frameVector_mem a) (F.norm_frameVector_le_one a)) := by
   rw [Fintype.linearIndependent_iff]

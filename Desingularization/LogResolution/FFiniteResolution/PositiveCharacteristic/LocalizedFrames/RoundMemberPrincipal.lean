@@ -49,6 +49,7 @@ theorem roundMember_isPrincipalAt_pullback_right (M : RoundMember A B i T N ν I
 variable (h7 : RoundSameCenterOfSameRadius k)
 include h7
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isEquivalentAt_extendedIdeal_of_le (M0 Ml : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)

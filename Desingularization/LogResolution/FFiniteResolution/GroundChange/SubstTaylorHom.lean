@@ -233,6 +233,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [Fact p.Prime] {η : K →ₐ[k] P} {n : ℕ} {t : Fin n → K} {j : ℕ} {hj : j ≤ n}
   {κ : QuotientKind} {v : Valuation K ℝ≥0} {G : Ground p K v} {s e' : ℕ} (Y : GroundDescentLevel p η t j hj κ G s e')
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure {M : ℕ} (hh : Fin M → K) (K₂ : Subfield P) (π : Multiplicative ℝ →* Pˣ)
     (hK₂ : K₂ ≤ Y.T.K') (hK₂L : ∀ x ∈ K₂, ∀ ε > 0, ∃ h : K, ‖x - η h‖ < ε)
     (hπ : ∀ a, ((π a : Pˣ) : P) ∈ Y.T.P₀ ∧ ‖((π a : Pˣ) : P)‖ = Real.exp (Multiplicative.toAdd a))

@@ -74,6 +74,7 @@ lemma isMonomialValue_inv (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomial
   rw [key]
   exact isMonomialValue_mul hx (isMonomialValue_pow hx ⟨I, c, hc, hγ⟩ _) (isMonomialValue_valuation_pow he)
 
+omit [CharP K p] in
 lemma isMonomialValue_zpow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) (n : ℤ) : IsMonomialValue p v x (γ ^ n) := by
   cases n with
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialValue_pow hx h m

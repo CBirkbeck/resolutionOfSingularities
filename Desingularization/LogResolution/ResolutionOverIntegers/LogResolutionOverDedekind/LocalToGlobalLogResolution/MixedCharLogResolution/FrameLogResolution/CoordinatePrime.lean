@@ -69,6 +69,7 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem mem_residueEquationIdeal_of_mem_allDivisorsIdeal (hSX : d.residuePoint ∈ h.FH.X) {bn : Fin d.C.r → ℕ} {uB : d.R} (hu : IsUnit uB)
     (hg : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l) (hbi : bn d.i = 0) {l : Fin d.C.r} (hli : l ≠ d.i)
     (hbl : bn l = 0) {b : d.residuePoint} (hb : (b : h.KH) ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal (traceDivisors h.F h.D h.O h.ρ) d.residuePoint) : b ∈ d.residueEquationIdeal l := by

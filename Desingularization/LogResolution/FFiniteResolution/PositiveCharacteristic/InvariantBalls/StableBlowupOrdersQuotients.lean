@@ -10,6 +10,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isStable_isPrincipalAt_orders_quotients (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hMonomialIsQuotientOfStable : BallFamilies.MonomialIsQuotientOfStable k) (hc : IsCube A B i v N)
     {s : IdealSheaf k A.K} (hs : A.IsStable s) {y : Subalgebra k A.K} (hy : y ∈ normalizedBlowup A.space s) (S : Finset B.K)
     (hS : ∀ f ∈ S, ∃ a ∈ monomials A.boundaryIdeal y, ∃ b ∈ monomials A.boundaryIdeal y, ∃ n : ι → ℤ, f = i a / i b * ∏ t, v t ^ n t)

@@ -284,6 +284,7 @@ lemma exists_piCoeff_eq_sum_zpowMonomial (a : S.MonomialAlgebra) (γ : ℝ) :
     · intro t ht t' ht' h
       exact Prod.ext h ((Finset.mem_filter.mp ht).2.trans (Finset.mem_filter.mp ht').2.symm)
 
+omit [IsUltrametricDist M'] in
 lemma weight_le_norm_eval (a : S.MonomialAlgebra) (s : Exponent ι) (hs : s ∈ a.coeff.support) : S.weight s ≤ ‖S.eval a‖ := by
   classical
   have hT : ∀ t ∈ a.coeff.support, t.2 ∈ a.coeff.support.image Prod.snd :=
@@ -391,6 +392,7 @@ lemma piExponentsMem_add (GG : Finset ℝ) (y z : S.MonomialAlgebra) (hy : S.PiE
   · exact hy s h
   · exact hz s h
 
+omit [IsUltrametricDist M'] in
 lemma piSum_sub_eval_eq_sum (GG : Finset ℝ) (m : ℝ → M') (y : S.MonomialAlgebra) (hy : S.PiExponentsMem GG y) :
     S.piSum GG m - S.eval y = ∑ γ ∈ GG, (m γ - S.piCoeff y γ) * S.piValue γ := by
   rw [piSum, S.eval_eq_sum_piCoeff y GG hy, ← Finset.sum_sub_distrib]; simp only [sub_mul]
@@ -976,6 +978,7 @@ lemma closure_le_range_eval :
     simp [zpowMonomial, Pi.single_apply]
   · exact ⟨_, (S.eval_single_zero_one_eq_piValue (Multiplicative.toAdd a)).trans (S.coe_piUnits_eq_piValue a).symm⟩
 
+omit [IsUltrametricDist M'] in
 lemma exists_eval_div_approx_of_subset_closure (K1 K₂ : Subfield M')
     (hK1sub : (K1 : Set M') ⊆ closure ((K₂ ⊔ Subfield.closure (Set.range fun a => ((S.π a : M'ˣ) : M')) :
       Subfield M') : Set M'))

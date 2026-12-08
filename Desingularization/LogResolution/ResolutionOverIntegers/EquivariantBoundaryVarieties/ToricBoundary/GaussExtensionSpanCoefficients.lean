@@ -59,6 +59,7 @@ theorem coeff_mem_of_evalPolynomial_mem_spanIn (J : Ideal R) (F : MvPolynomial (
   rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem] at this
   exact this
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_maximalIdeal_of_mem_nonUnitsIn {x : RationalFunctionField K j} (hx : x ∈ nonUnitsIn (gaussPoint (j := j) R)) :
     x ∈ spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R))) := by
   obtain ⟨⟨a, b, hb, rfl⟩, hnu⟩ := hx

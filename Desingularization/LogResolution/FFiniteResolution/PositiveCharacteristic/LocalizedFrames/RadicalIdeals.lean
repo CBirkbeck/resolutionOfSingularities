@@ -78,6 +78,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_denomTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) :
     A.IsStable (denomTerm D (fun n => partialDegreeSum d ν - d n) s g₂ (radicalSumIdeal s g₁ g₂ ν D d) ν ν.factorial n) :=
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_radicalSumIdeal C S) _)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_radicalDenomIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalDenomIdeal s g₁ g₂ ν D d) := isStable_rangeSum C (isStable_denomTerm C S) ν
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
@@ -135,6 +136,7 @@ lemma idealNorm_radicalSumIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderC
   have : A.idealNorm g₂ x ^ n ≠ 0 := pow_ne_zero _ h2.ne'
   field_simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isMaxOfRange_idealNorm_radicalDenomIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) : IsMaxOfRange (A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ partialDegreeSum d ν * maxDerivNorm A.F s W' n x *
       A.idealNorm g₂ x ^ ν) ^ (ν.factorial / n) * A.idealNorm (radicalSumIdeal s g₁ g₂ ν D d) x ^ (ν.factorial - ν.factorial / n)) ν := by

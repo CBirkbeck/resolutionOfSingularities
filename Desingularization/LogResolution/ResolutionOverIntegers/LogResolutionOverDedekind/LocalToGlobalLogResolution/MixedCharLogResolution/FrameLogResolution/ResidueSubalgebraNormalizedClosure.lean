@@ -96,6 +96,7 @@ section
 variable {k K KH : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field KH] [Algebra k KH]
   {O : Subalgebra k K} {ρ : O →ₐ[k] KH}
 
+omit [FaithfulSMul k K] in
 theorem pullbackAlong_residueSubalgebra_eq_spanIn_singleton (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) (hI : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IdealSheafAxioms k) {W : PointSpace k K} (hW : IsNormalVariety W)
     {JW : IdealSheaf k K} (hJW : IsCoherentIdeal W JW) {R : Subalgebra k K} (hR : R ∈ W) (hRO : R ≤ O) {g : K}
     (hg : JW R = spanIn R {g}) (hgO : g ∈ O) :

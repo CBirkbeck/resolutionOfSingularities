@@ -120,6 +120,7 @@ theorem wallIdeal_apply_eq_spanIn {z : Subalgebra k B.K} {a b : Desingularizatio
     (hg : pullAlong i A.space b z = Desingularization.LogRegularModels.spanIn z {g}) : wallIdeal i A.space T M a b z = Desingularization.LogRegularModels.spanIn z ({T ^ M * g} ∪ {f}) := by
   unfold wallIdeal addIdeal; rw [mulIdeal_principalIdeal_pow_pullAlong_eq M hg, hf, spanIn_union_spanIn]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOnWall_iff (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {s a b c : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) (M : ℕ) {z : Subalgebra k B.K}
     (hz : z ∈ Desingularization.LogRegularModels.normalizedBlowup B.space (roundIdeal A B i T s a b c M)) :

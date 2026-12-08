@@ -107,6 +107,7 @@ theorem restrictToLocalization_point : (restrictToLocalization w A hA).R = local
 omit [FaithfulSMul k K] in
 theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := ite_eq_left hx
 
+omit [FaithfulSMul k K] in
 theorem restrictToLocalization_isCentredAt {R : Subalgebra k K} (hRL : R ≤ localizationAt A (supportIdeal w A hA)) (c : w.IsCentredAt R) :
     (restrictToLocalization w A hA).IsCentredAt R :=
   ⟨hRL, fun f hf => by rw [restrictToLocalization_toFun w A hA (hRL hf)]; exact c.2 f hf⟩

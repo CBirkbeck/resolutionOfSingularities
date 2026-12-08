@@ -84,12 +84,14 @@ theorem isOpenSubspace_setOf_dominates (L : LocalAlgebraInputs k) : ∀ {K : Typ
       fun R hR => hne ⟨R, hR.1, hPU R hR.1 hR.2⟩
     exact ⟨⟨fun R hR => hR.1, fun R hR => (hE R hR).elim⟩, fun R hR => (hE R hR).elim⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a R} {N : ℕ}
     {m₁ m₂ : K}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → 0 < N → m₁ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R → m₂ ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) R →
     (∀ w ∈ F.tube {R}, Desingularization.LogRegularModels.idealNorm F.X a w ^ N * w.v m₂ = w.v m₁) → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R :=
   fun hs ha hR hN hm₁ hm₂ hn => Desingularization.SemistableReduction.Cubes.NormalizedBlowup.isPrincipalAt_of_idealNorm_pow_mul_eq L hs ha hR hN hm₁ hm₂ hn
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b R w},
     F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s → IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X b) R →

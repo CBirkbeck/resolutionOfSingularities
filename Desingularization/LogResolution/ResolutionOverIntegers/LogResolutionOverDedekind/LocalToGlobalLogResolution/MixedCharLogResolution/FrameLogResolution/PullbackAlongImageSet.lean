@@ -73,6 +73,7 @@ theorem map_mem_spanIn_imageSet_of_mem_spanIn {R1 : Subalgebra k K} (hR1O : R1 �
     have ha : ρ ⟨a, hR1O a.2⟩ ∈ S := hRS (apply_mem_residueSubalgebra hR1O a.2)
     exact Submodule.smul_mem (Submodule.span S (imageSet O ρ T)) (⟨_, ha⟩ : S) (ihy hy hyO)
 
+omit [FaithfulSMul k K] in
 theorem pullbackAlong_eq_spanIn_imageSet (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) (hI : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.IdealSheafAxioms k) {W : PointSpace k K} (hW : IsNormalVariety W)
     {JW : IdealSheaf k K} (hJW : IsCoherentIdeal W JW) {R1 : Subalgebra k K} (hR1 : R1 ∈ W) (hR1O : R1 ≤ O)
     {S : Subalgebra k KH} (hS : IsLocalSubalgebra S) (hd : Dominates S (residueSubalgebra O ρ R1)) {T : Set K} (hT : JW R1 = spanIn R1 T)

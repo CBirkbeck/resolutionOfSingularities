@@ -160,6 +160,7 @@ theorem centerLocalization_isLocalRing (hU : w U ≤ 1) : IsLocalRing (centerLoc
     exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ha' hb')
   exact ne_of_lt this
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem centerLocalization_mem_maximalIdeal_iff (hU : w U ≤ 1) (f : centerLocalization p w C U) :
     w (f : Ω) ≤ 1 ∧ (f ∈ @IsLocalRing.maximalIdeal _ _ (centerLocalization_isLocalRing C hU) ↔ w (f : Ω) < 1) := by
   refine ⟨valuation_le_one_of_mem_centerLocalization C hU f, ?_⟩

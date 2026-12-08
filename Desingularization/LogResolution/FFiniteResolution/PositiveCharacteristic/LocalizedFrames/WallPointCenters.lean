@@ -59,6 +59,7 @@ structure WallPointCenters (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (μ 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {μ : B.K} {N M : ℕ} {a b r : IdealSheaf k A.K} {Ξ X₁ X₂ X₃ : IdealSheaf k B.K} {d : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_wallPointCenters (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} (ws : IsWallSeen A B i μ M a b Ξ u w) :
     ∃ R₀ R₁ R' R'', WallPointCenters A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'' := by

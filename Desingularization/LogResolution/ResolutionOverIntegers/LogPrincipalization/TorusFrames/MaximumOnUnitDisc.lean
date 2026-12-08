@@ -26,6 +26,7 @@ theorem liesOver_zero {V : ℕ → PointSpace Λ K} {L : ℕ}
     obtain ⟨R₀, hR₀, hd'⟩ := ih (by omega) R₁ hR₁
     exact ⟨R₀, hR₀, NormalAffineChart.dominates_trans hd hd'⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalSubalgebra_of_isOpenSubspace {V W : PointSpace Λ K} (h : IsOpenSubspace V W) {R : Subalgebra Λ K} (hR : R ∈ V) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := h.2 R hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1

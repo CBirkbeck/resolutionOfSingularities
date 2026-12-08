@@ -59,6 +59,7 @@ theorem isUnit_evalGaussPoint_of_mem_primeCompl (b : (gaussPrime (j := j) R).pri
 noncomputable def localizationToGaussPoint : Localization.AtPrime (gaussPrime (j := j) R) →+* gaussPoint (j := j) R :=
   IsLocalization.lift (M := (gaussPrime (j := j) R).primeCompl) (isUnit_evalGaussPoint_of_mem_primeCompl R)
 
+omit [FaithfulSMul k K] in
 theorem bijective_localizationToGaussPoint : Function.Bijective (localizationToGaussPoint (j := j) R) := by
   constructor
   · refine (IsLocalization.lift_injective_iff _).2 fun x y => ⟨fun h => ?_, fun h => ?_⟩

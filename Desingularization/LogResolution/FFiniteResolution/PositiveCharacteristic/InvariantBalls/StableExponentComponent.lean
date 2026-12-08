@@ -34,6 +34,7 @@ theorem exists_coeff_expansion_map_mul_monomial {p : LocalPresentation k A.K} {p
   rw [show i f = (i.comp (Subalgebra.val ⊤)) ⟨f, Algebra.mem_top⟩ from rfl, e]
   rfl
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_exponentComponent (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (hCubeChartsOverChart : BallFamilies.CubeChartsOverChart k) (hc : IsCube A B i v N) {Φ : IdealSheaf k B.K}
     (hΦi : IsCoherentIdeal B.space Φ) (hΦv : B.F.G.IsHomogeneousIdeal B.space Φ)
     (hΦs : ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.Preserves p'.τ (Φ R'')) (d : ι → ℕ)

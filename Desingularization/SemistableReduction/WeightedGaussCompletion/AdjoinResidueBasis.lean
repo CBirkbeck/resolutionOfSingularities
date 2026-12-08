@@ -17,6 +17,7 @@ theorem mem_compositumClosureAdjoinRoot_of_mem_span {v : K} (hv : v ∈ Submodul
   obtain ⟨e, -, rfl⟩ := W.exists_sum_of_mem_span_image Set.univ (by rwa [Set.image_univ])
   exact Subfield.sum_mem _ fun k _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2) (W.basis_mem k)
 
+omit [CompleteSpace K] in
 theorem residueOf_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) {v : K} (hv : v ∈ Submodule.span S.P (Set.range W.w)) (hv1 : ‖v‖ ≤ 1) :
     S.residueOf v (W.mem_compositumClosureAdjoinRoot_of_mem_span hv) hv1 ∈ IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range W.residueBasis) := by
   obtain ⟨e, -, hve⟩ := W.exists_sum_of_mem_span_image Set.univ (by rwa [Set.image_univ])

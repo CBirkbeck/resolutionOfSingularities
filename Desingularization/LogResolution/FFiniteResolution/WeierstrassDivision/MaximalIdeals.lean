@@ -729,6 +729,7 @@ lemma coe_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a))
   simp only [AddSubmonoidClass.coe_finsetSum, Subring.coe_mul, SubmonoidClass.coe_pow]
   rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeff_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a)) (m : Fin (a + 1) →₀ ℕ) :
     coeff m (polynomialEvalXLast hS hC a p : MvPowerSeries (Fin (a + 1)) Ω) =
       coeff (restrictCastSucc m) (p.coeff (m (Fin.last a)) : MvPowerSeries (Fin a) Ω) := by
@@ -806,6 +807,7 @@ lemma IsDistinguished.norm_constantCoeffRingHom_coeff_lt_one {a D : ℕ} {Pt : P
   rw [WeierstrassDivision.coeff_mapCoeffField, hreg.2 j hj, ← finsuppSnoc_zero, coeff_polynomialEvalXLast, restrictCastSucc_finsuppSnoc, finsuppSnoc_last] at h1
   simpa [constantCoeffRingHom, coeff_zero_eq_constantCoeff_apply] using h1
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma exists_eq_mul_add_of_isDistinguished (hDiv : WeierstrassDivisionExists F₁) {a D : ℕ} {Pt : Polynomial (substSeries F₁ hS a)} (hd : IsDistinguished hS hC a D Pt)
     (u : substSeries F₁ hS (a + 1)) : ∃ (Q : substSeries F₁ hS (a + 1)) (Rt : Polynomial (substSeries F₁ hS a)),
       u = Q * polynomialEvalXLast hS hC a Pt + polynomialEvalXLast hS hC a Rt := by

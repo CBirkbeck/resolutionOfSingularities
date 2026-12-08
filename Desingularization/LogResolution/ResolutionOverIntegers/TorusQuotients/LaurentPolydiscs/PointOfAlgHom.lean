@@ -15,6 +15,7 @@ noncomputable def ofAlgHom (ξ : WittVector p O) (hξ : IsDistinguished V ξ) [I
 
 variable (ξ : WittVector p O) (hξ : IsDistinguished V ξ) [IsDomain (UntiltRing V ξ)] {A : Subalgebra k K'} (f : A →ₐ[k] UntiltField V ξ)
 
+omit [FaithfulSMul k K'] in
 theorem ofAlgHom_support : (ofAlgHom ξ hξ f).R = localizationAt A (RingHom.ker f) := rfl
 end
 

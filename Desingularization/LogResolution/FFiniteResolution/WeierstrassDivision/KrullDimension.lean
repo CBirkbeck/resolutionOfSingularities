@@ -731,6 +731,7 @@ omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem noetherianOfBase_of_isCoefficientField (F₁ : Subfield Ω) (_hF : IsCoefficientField F₁) : NoetherianOfBase F₁ := fun hS hB =>
   isNoetherianRing_substSeries hS hB.2.2.2.2.2.2.2.2 hB.1 hB.2.2.2.2.2.1 hB.2.2.2.2.2.2.2.1
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimensionPropertiesOfNoetherian_of_isCoefficientField (F₁ : Subfield Ω) (_hF : IsCoefficientField F₁) : HasDimensionPropertiesOfNoetherian F₁ := fun hS hB _ =>
   ⟨fun a q hq => exists_hasDimension_of_isPrime hS hB.2.2.2.2.2.2.2.2 hB.1 hB.2.2.2.2.2.1 hB.2.2.2.2.2.2.2.1 a q hq,
    fun _ q d d' _ h1 h2 =>

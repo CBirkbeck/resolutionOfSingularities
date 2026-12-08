@@ -30,6 +30,7 @@ theorem isUnitIn_of_isUnitIn_gaussPoint {x : K} (h : IsUnitIn (gaussPoint (j := 
   ⟨mem_of_algebraMap_mem_gaussPoint R h.1, fun h0 => h.2.1 (by rw [h0, map_zero]),
     mem_of_algebraMap_mem_gaussPoint R (by rw [map_inv₀]; exact h.2.2)⟩
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_spanIn_gaussPoint {X : Set K} {x : K} (hx : x ∈ spanIn R X) :
     algebraMap K (RationalFunctionField K j) x ∈ spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' X) := by
   unfold spanIn at *
@@ -57,6 +58,7 @@ theorem mem_spanIn_of_algebraMap_mem_spanIn_gaussPoint {X : Set K} (hX : X ⊆ R
     Submodule.span_mono hsub h
   exact mem_ideal_of_algebraMap_mem_spanIn_gaussPoint R I ⟨x, hx⟩ h2
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_of_algebraMap_mem_radicalIn_gaussPoint {X : Set K} (hX : X ⊆ R) {x : K} (hx : x ∈ R)
     (h : algebraMap K (RationalFunctionField K j) x ∈ radicalIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' X)) : x ∈ radicalIn R X := by
   obtain ⟨-, n, hn⟩ := h

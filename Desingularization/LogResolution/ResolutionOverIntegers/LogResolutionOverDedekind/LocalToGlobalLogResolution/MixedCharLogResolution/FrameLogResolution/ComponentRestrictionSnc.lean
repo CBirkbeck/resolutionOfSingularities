@@ -47,6 +47,7 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem componentRestrictionSnc_of_residueImageNormalOverBoundary (hN : ResidueImageIntegrallyClosedOffBoundary.{u} p) (hS : ResidueImageNormalOverBoundary.{u} p) (hT : TraceDivisorsSncOverBoundary.{u} p) : ComponentRestrictionSnc.{u} p :=
   componentRestrictionSnc_of_pullbackAlongIsCoherentCosupported p hN hS (pullbackAlongIsCoherentCosupported p) hT
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem componentRestrictionSnc_of_traceDivisorsSncOverBoundary (hT : TraceDivisorsSncOverBoundary.{u} p) : ComponentRestrictionSnc.{u} p :=
   componentRestrictionSnc_of_residueImageNormalOverBoundary p (residueImageIntegrallyClosedOffBoundary_of_imagePointNormalOffBoundary p (imagePointNormalOffBoundary p)) (residueImageNormalOverBoundary p) hT
 

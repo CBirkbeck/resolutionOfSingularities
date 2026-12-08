@@ -41,6 +41,7 @@ theorem isUnitIn_of_mem_radicalIn {w : SeminormPoint k K} {R : Subalgebra k K} (
 
 end
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBallInUnitBall_iff_of_isLogBlowupPoint (hL : CommutativeAlgebraHypotheses k) (hGaussBoundRules : GaussBoundRules k) (hBU : BoundedPassesToBlowup k) (hSA : PowerSeriesMapProperties k)
     (A : LocalizedFrame k) (t W : IdealSheaf k A.K) (w : A.Point) (x y : Subalgebra k A.K) (c : LogCoordinates y (A.boundaryIdeal y))
     (τ : PowerSeriesHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (r : ℝ) (ht : A.F.IsAdmissibleIdeal A.space t) (hW : A.F.IsAdmissibleIdeal A.space W)

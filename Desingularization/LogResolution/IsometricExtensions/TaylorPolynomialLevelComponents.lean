@@ -124,6 +124,7 @@ lemma mk_taylorPolynomial_eq_of_eq_sum (N : ℕ) (x : E) {ι : Type} [Fintype ι
   simp only [b, mul_pow, map_mul, mul_assoc]
   rfl
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial_eq_add (N k : ℕ) (x : E) (J : σ →₀ ℕ) (hJ : ∀ m, J m < p ^ (N + 1)) :
     coeff J (taylorPolynomial u hu N x) = coeff J (taylorPolynomial u hu (N + k) x) := by
   apply coeff_eq_of_mk_eq _ J hJ

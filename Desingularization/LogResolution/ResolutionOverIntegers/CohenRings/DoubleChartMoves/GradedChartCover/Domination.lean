@@ -49,6 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isLocalSubalgebra_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hX hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1

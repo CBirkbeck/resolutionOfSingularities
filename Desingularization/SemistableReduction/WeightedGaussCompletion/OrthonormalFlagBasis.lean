@@ -80,6 +80,7 @@ theorem apply_basis_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositu
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [map_mul, Subfield.coe_mul, hσ.lfix ⟨W.h' l, W.gen_mem l⟩ (W.hL l)]
 
+omit [CompleteSpace K] in
 theorem exists_map_basis_sub_eq_sum_lower_add_small {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (i : Fin N) :
     ∃ e : Fin N → S.P, (∀ k, ¬ k < i → e k = 0) ∧ (∀ k, ‖(e k : K)‖ ≤ 1) ∧ ∃ d : K, ‖d‖ < 1 ∧
       (σ ⟨W.w i, W.basis_mem i⟩ : K) - W.w i = ∑ k, (e k : K) * W.w k + d * W.w i := by

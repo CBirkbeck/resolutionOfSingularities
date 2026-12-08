@@ -16,6 +16,7 @@ theorem exists_isNormalAffineChart_of_mem {W : PointSpace k K} (hW : IsNormalVar
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hc A hA, hRA, by rw [e]; exact Set.subset_biUnion_of_mem hA⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1

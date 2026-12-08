@@ -62,6 +62,7 @@ lemma exists_isOrthonormal_succ (hN : IsUltrametricNorm N) (hsph : Desingulariza
       _ ≤ max (N (w + t • u)) (N (t • u)) := hN.map_sub_le_max _ _
       _ ≤ N (w + t • u) := max_le le_rfl key
 
+omit [IsUltrametricDist P] in
 lemma exists_isOrthonormal (hN : IsUltrametricNorm N) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P)
     (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) : ∀ k ≤ j, ∃ ω : Fin k → Fin j → P, IsOrthonormal N ω := by
   intro k

@@ -15,6 +15,7 @@ theorem isChartPoint_of_mem_of_isNormalVariety {W : PointSpace k K} (hW : IsNorm
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hs A hA, hRA⟩
 
+omit [FaithfulSMul k K'] in
 theorem exists_radiusTorsorChart_isUnitIn {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F' : EquivariantBoundaryVariety k K' (j + 1)} {r : ℕ} {T : K'}
     (ht : IsRadiusTorsorFrame F F.X F.π unitIdeal r T F') {R' : Subalgebra k K'} (hR' : R' ∈ F'.X) :
     ∃ A m₁ m₂, IsRadiusTorsorChartData F.G F.X F.π unitIdeal A m₁ m₂ ∧ R' ∈ spec (radiusTorsorChart A m₁ m₂ r T) ∧ m₁ ≠ 0 ∧

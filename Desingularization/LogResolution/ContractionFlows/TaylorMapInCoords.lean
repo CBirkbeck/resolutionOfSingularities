@@ -78,6 +78,7 @@ theorem isTaylorExpansionInCoords_taylorMap (hJ : Desingularization.Nonarchimede
     have e : Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried (β m) = C (β m) + taylorDifference β m := by rw [taylorDifference]; ring
     rw [taylorMap_apply, e, subst_add hs, MvPowerSeries.subst_C, (constantCoeff_taylorInverseCoords_and_subst_eq_X hJ).2 m]
 
+omit [IsUltrametricDist P] in
 theorem eq_taylorMap_of_isTaylorExpansionInCoords (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (hT : IsTaylorExpansionInCoords β T) : T = taylorMap hJ := by
   have hT' := isTaylorExpansionInCoords_taylorMap hJ

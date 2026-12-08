@@ -242,6 +242,7 @@ theorem isDomain_quotient_naturalEquation (hN : 1 ≤ N) (hd : ∀ i ∈ C.xs, I
     · obtain ⟨j, hj, rfl⟩ := Finset.mem_map.1 hi
       exact Or.inr ⟨j, hj, by rw [show C₁.coord (Fin.castAddEmb nB j) = G.ι₁ (C.coord j) from ht j, ZeroSection.zeroSection_chartMap]⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_span_of_zeroSectionModMonomial_eq_zero {z : S₁} (hz : ZeroSection.zeroSectionModMonomial G z = 0) : z ∈ Ideal.span (insert (G.ι₁ (C.definingEquation p)) (Set.range G.bv)) := by
   set J := Ideal.span (insert (G.ι₁ (C.definingEquation p)) (Set.range G.bv))
   have := G.noeth

@@ -121,6 +121,7 @@ lemma hasseTaylor_X (i : Fin j) :
   rw [hasseTaylor_apply, MvPowerSeries.subst_X (hasSubst_shiftedVariable w c hw0)]
   simp [shiftedVariable]
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_C_add_X (i : Fin j) :
     hasseTaylor w c hw0 (MvPowerSeries.C (c i) + MvPowerSeries.X i) = w i := by
   rw [map_add, hasseTaylor_C, hasseTaylor_X]
@@ -186,6 +187,7 @@ lemma norm_coeff_hasseTaylor_le (hw1 : ∀ i n I, 0 < n → ‖MvPowerSeries.coe
     refine mul_le_mul (hf d) ((hg d _).2 ?_ ?_) (norm_nonneg _) hC <;>
       rw [Finsupp.optionElim_apply_none] <;> assumption
 
+omit [IsUltrametricDist P] in
 lemma coeff_zero_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : PowerSeries.coeff 0 (hasseTaylor w c hw0 f) = f := by
   classical
   ext I

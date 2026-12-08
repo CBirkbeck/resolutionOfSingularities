@@ -68,6 +68,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 variable (u : σ → E)
 
+omit [IsUltrametricDist E] in
 lemma eq_of_norm_sub_le_of_apply_eq (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {R : Type u} [NormedCommRing R] [IsUltrametricDist R] (φ : E →+* R)
     (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (φ' : E →+* R) (c : ℝ) (hc : c < 1)
     (hd : ∀ x, ‖φ' x - φ x‖ ≤ c * ‖x‖) (hum : ∀ m, φ' (u m) = φ (u m)) : φ' = φ := by

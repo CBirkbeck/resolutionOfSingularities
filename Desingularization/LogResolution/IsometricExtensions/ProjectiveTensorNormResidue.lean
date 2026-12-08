@@ -79,6 +79,7 @@ variable {P E N : Type*} [NormedField P] [IsUltrametricDist P] [NormedField E] [
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem exists_norm_coeff_eq_projectiveTensorNorm {d : ℕ} (v : Fin d → E) (hv : IsOrthonormal (P := P) v) (mm : Fin d → N)
     (h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ≠ 0) :
     ∃ s0, ‖mm s0‖ = projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ∧ ∀ s, ‖mm s‖ ≤ ‖mm s0‖ := by

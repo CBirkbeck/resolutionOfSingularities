@@ -54,7 +54,9 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isLocalRing_of_isChartPoint {R : Subalgebra k K} (h : IsChartPoint R) : IsLocalRing R := NormalAffineChart.isLocalSubalgebra_iff.1 (NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint h).1
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_of_isChartPoint {R : Subalgebra k K} (h : IsChartPoint R) : IsNoetherianRing R := (NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint h).2.2.2.1
 end
 

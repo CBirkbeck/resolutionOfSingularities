@@ -8,6 +8,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 
 theorem coe_coactionAlgHom : ((coactionAlgHom G : K →ₐ[k] RationalFunctionField K j) : K →+* RationalFunctionField K j) = coaction G := rfl
 
+omit [FaithfulSMul k K] in
 theorem coaction_comp_algebraMap : (coaction G).comp (algebraMap (HomogeneousDirectSum G) K) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G := RingHom.ext fun r => coaction_coeRingHom G r
 
 theorem eq_zero_of_eval₂_coaction (q : MvPolynomial (Fin j) K) (hq : q.eval₂ (coaction G) torusVar = 0) : q = 0 := by
@@ -62,6 +63,7 @@ omit [FaithfulSMul k K] in
 theorem coaction_mem_coactionRationalFunctions (x : K) : coaction G x ∈ coactionRationalFunctions G :=
   ⟨C x, 1, by rw [map_one]; exact one_ne_zero, by rw [eval₂Hom_C, map_one, div_one]⟩
 
+omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_coactionRationalFunctions (l : Fin j → ℤ) : laurentMonomial l ∈ coactionRationalFunctions G :=
   Subfield.prod_mem _ fun i _ => Subfield.zpow_mem _ (torusVar_mem_coactionRationalFunctions G i) _
 

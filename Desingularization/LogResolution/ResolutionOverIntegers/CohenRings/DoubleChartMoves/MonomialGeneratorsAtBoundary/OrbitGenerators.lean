@@ -62,6 +62,7 @@ theorem map_sup_truncationIdeal_le_span_orbitGenerators : (Ideal.span (O.Xs : Se
   rw [Ideal.mem_comap, toOrbitRing_eq_zero_of_mem_truncationIdeal D M₀ hy]
   exact zero_mem _
 
+omit [Fact (Nat.Prime p)] in
 theorem isHomogeneous_span_orbitGenerators : (Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀))).IsHomogeneous (orbitRingGrading D M₀) := by
   apply Ideal.homogeneous_span
   intro y hy

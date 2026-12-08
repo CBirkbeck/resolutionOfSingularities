@@ -124,6 +124,7 @@ lemma mk_taylorPolynomial_eq_of_decomposition (N : ℕ) (x : E) {ι : Type} [Fin
   simp only [b, mul_pow, map_mul, mul_assoc]
   rfl
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial_add_eq (N k : ℕ) (x : E) (J : σ →₀ ℕ) (hJ : ∀ m, J m < p ^ (N + 1)) :
     coeff J (taylorPolynomial u hu N x) = coeff J (taylorPolynomial u hu (N + k) x) := by
   apply coeff_eq_of_mk_powIdeal_eq _ J hJ

@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_mul_pow_pullAlong_eq (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {s H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {V : Desingularization.LogRegularModels.Model k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) {z : Subalgebra k B.K}
     (hz : z ∈ roundSpace A B i T s V a b c M) {u : Desingularization.LogRegularModels.SeminormPoint k B.K} (hu : u ∈ B.F.tube {z}) {w : Desingularization.LogRegularModels.SeminormPoint k A.K}

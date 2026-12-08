@@ -60,6 +60,7 @@ theorem chartOfOpen_le_point (U : S.Opens) (x : S) (hx : x ∈ U) : chartOfOpen 
   obtain ⟨a, rfl⟩ := (mem_chartOfOpen_iff M).1 hz
   exact (mem_point_iff M).2 ⟨_, stalkToField_germ M U x hx a⟩
 
+omit [FaithfulSMul k K] in
 theorem point_mem_spec_and_isUnitIn_iff (U : S.Opens) (x : S) (hx : x ∈ U) (P : Ideal Γ(S, U)) [P.IsPrime]
     (hL : @IsLocalization.AtPrime _ _ (S.presheaf.stalk x) _
       (S.presheaf.algebra_section_stalk (U := U) ⟨x, hx⟩) P _) :

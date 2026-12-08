@@ -96,6 +96,7 @@ theorem val_image_generators : Subtype.val '' d.maximalIdealGenerators = Set.ran
   rw [maximalIdealGenerators, Set.image_union, ← Set.range_comp, ← Set.range_comp]
   rfl
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem nonUnitsIn_residuePoint_eq_spanIn : nonUnitsIn d.residuePoint = spanIn d.residuePoint (Set.range d.residueOtherBoundaryEquation ∪ Set.range d.residueParameter) := by
   rw [← d.val_image_generators]
   ext z
@@ -118,6 +119,7 @@ namespace TraceLocalData
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem krullDim_residuePoint_le : ringKrullDim d.residuePoint ≤ ((d.C.r - 1 + d.C.c : ℕ) : WithBot ℕ∞) := by
   refine (ringKrullDim_le_spanFinrank_maximalIdeal d.residuePoint).trans ?_
   have hle : (maximalIdeal d.residuePoint).spanFinrank ≤ d.C.r - 1 + d.C.c := by

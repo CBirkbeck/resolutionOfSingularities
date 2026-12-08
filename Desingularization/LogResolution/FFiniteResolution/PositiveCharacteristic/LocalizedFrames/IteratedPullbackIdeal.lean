@@ -74,6 +74,7 @@ theorem spanIn_eq_singleton_of_subset {S : Subalgebra k K} {A : Set K} {g : K} (
   · exact Submodule.span_le.2 h1
   · exact Submodule.span_le.2 (Set.singleton_subset_iff.2 h2)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} {X' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X)
     (hX' : IsNormalSeparatedVariety X') {J : IdealSheaf k K} {x R : Subalgebra k K} {g : K} (hR : R ∈ X) (hx : BirationalSubalgebras.IsLocalSubalgebra x)
     (hxR : Dominates x R) (hg : pullback X J x = spanIn x {g}) {S R' : Subalgebra k K'} {R₁ : Subalgebra k K}

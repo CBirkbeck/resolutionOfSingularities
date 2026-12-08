@@ -77,12 +77,14 @@ theorem isOpenIn_dominating_preimage (L : CommutativeAlgebraHypotheses k) : ∀ 
       fun R hR => hne ⟨R, hR.1, hPU R hR.1 hR.2⟩
     exact ⟨⟨fun R hR => hR.1, fun R hR => (hE R hR).elim⟩, fun R hR => (hE R hR).elim⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_idealNorm_pow_mul_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a R} {N : ℕ}
     {m₁ m₂ : K}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → R ∈ normalizedBlowup F.X s → 0 < N → m₁ ∈ monomials (pullback F.X F.π) R → m₂ ∈ monomials (pullback F.X F.π) R →
     (∀ w ∈ F.tube {R}, idealNorm F.X a w ^ N * w.v m₂ = w.v m₁) → IsPrincipalAt (pullback F.X a) R :=
   fun hs ha hR hN hm₁ hm₂ hn => Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.PrincipalLocus.isPrincipalAt_of_idealNorm_pow_mul_eq L hs ha hR hN hm₁ hm₂ hn
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_eq_of_idealNorm_le_of_eq (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s a b R w},
     F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → R ∈ normalizedBlowup F.X s → IsPrincipalAt (pullback F.X b) R →

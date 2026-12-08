@@ -23,6 +23,7 @@ theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subal
     exact map_mem_spanIn_image i hRS hf
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullback_pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} {X' : BirationalSpace k K'} (hX : IsNormalSeparatedVariety X)
     (hX' : IsNormalSeparatedVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hSR' : Dominates S R') (I J : IdealSheaf k K) :

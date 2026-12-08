@@ -74,6 +74,7 @@ omit [Desingularization.PerfectBaseField k] in
 lemma isStable_balancedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) :
     A.IsStable (balancedTerm D (fun n => cumulativeDegree d ν - d n) s g₂ (termSumIdeal s g₁ g₂ ν D d) ν ν.factorial n) :=
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_termSumIdeal C S) _)
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_balancedSumIdeal (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (balancedSumIdeal s g₁ g₂ ν D d) := isStable_partialSumIdeal C (isStable_balancedTerm C S) ν
 
 omit [Desingularization.PerfectBaseField k] in
@@ -131,6 +132,7 @@ lemma idealNorm_termSumIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (S 
   have : A.idealNorm g₂ x ^ n ≠ 0 := pow_ne_zero _ h2.ne'
   field_simp
 
+omit [Desingularization.PerfectBaseField k] in
 lemma isMaxOfRange_idealNorm_balancedSumIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s x) : IsMaxOfRange (A.idealNorm (balancedSumIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ cumulativeDegree d ν * maxDerivNorm A.F s W' n x *
       A.idealNorm g₂ x ^ ν) ^ (ν.factorial / n) * A.idealNorm (termSumIdeal s g₁ g₂ ν D d) x ^ (ν.factorial - ν.factorial / n)) ν := by

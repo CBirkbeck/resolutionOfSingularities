@@ -73,6 +73,7 @@ lemma exists_radicialApprox_fieldRange (hσ : IsIsometricSubstitution G W σ) (h
     (radicialApprox_of_forall_psi e hc'1 hc'2 hO) z
   rwa [← pow_succ] at h2
 
+omit [IsUltrametricDist P] in
 lemma eq_top_of_fieldRange_le_of_isClosed (hσ : IsIsometricSubstitution G W σ) (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧

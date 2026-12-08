@@ -48,6 +48,7 @@ theorem isPrincipalAt_and_isStable_pullback_snd (M : CubeRoundData A B i T N ν 
 variable (h7 : RoundSpacesAgreeAtCommonPoint k)
 include h7
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_and_boundsMutually_of_log_sub_le (M0 Ml : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : Desingularization.LogRegularModels.IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)

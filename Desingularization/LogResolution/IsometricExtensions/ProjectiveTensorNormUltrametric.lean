@@ -40,6 +40,7 @@ theorem isOrthonormal_single {u : E} (hu : ‖u‖ = 1) : IsOrthonormal (P := P)
 
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_tmul (x : E) (n : N) : projectiveTensorNorm P (x ⊗ₜ[P] n) = ‖x‖ * ‖n‖ := by
   by_cases hx : x = 0
   · subst hx; rw [TensorProduct.zero_tmul, norm_zero, zero_mul]; exact projectiveTensorNorm_zero

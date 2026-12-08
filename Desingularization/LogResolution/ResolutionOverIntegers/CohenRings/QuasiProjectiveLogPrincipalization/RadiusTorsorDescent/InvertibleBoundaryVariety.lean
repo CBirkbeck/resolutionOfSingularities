@@ -27,6 +27,7 @@ theorem isPrincipalAt_or_isSncAt_pullback_of_liesOver {X V : PointSpace k K} {π
   refine Set.Subset.antisymm (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.MonomialBoundedness.spanIn_subset_spanIn_of_subset fun f hf => Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.MonomialBoundedness.spanIn_subset_spanIn_of_le hd.1 hf) ?_
   exact Submodule.span_mono (Set.singleton_subset_iff.2 (Submodule.subset_span rfl))
 
+omit [IsDomain k] in
 theorem isPrincipalAt_or_isSncAt_pullback_of_isGoodOverBase {X V : PointSpace k K} {π : IdealSheaf k K} (hπ : ∀ R ∈ X, IsPrincipalAt π R) (hG : IsGoodOverBase X π V) :
     ∀ R ∈ V, IsPrincipalAt (pullback X π) R ∨ IsSncAt (pullback X π) R := isPrincipalAt_or_isSncAt_pullback_of_liesOver hπ hG.1 hG.2.2.1 hG.2.2.2.1
 

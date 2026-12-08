@@ -25,6 +25,7 @@ theorem frameMatrix_sum_mul_generators_eq (M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z
   refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun l _ => ?_
   ring
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residue_frame_mem_adjoin_frameVector (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic) (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1)
     (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1) (K1 : Subfield Z.K')
     (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ})

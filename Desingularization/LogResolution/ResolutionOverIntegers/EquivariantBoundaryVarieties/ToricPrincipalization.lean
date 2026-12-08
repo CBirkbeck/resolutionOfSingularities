@@ -14,6 +14,7 @@ theorem isCoherentIdeal_listProdIdeal (hI : IdealSheafProperties k) {V : PointSp
   | J :: Js, h => (hI.ops (h J (List.mem_cons.2 (Or.inl rfl)))
       (isCoherentIdeal_listProdIdeal hI Js (fun J' hJ' => h J' (List.mem_cons.2 (Or.inr hJ'))))).1
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_listProdIdeal {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) {R : Subalgebra k K} :
     ∀ Js : List (IdealSheaf k K), (∀ J ∈ Js, IsMonomialIdealAt (pullback X π₀) J R) → IsMonomialIdealAt (pullback X π₀) (listProdIdeal Js) R
   | [], _ => isMonomialIdealAt_unitIdeal hX hπ R

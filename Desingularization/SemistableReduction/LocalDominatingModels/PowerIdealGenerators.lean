@@ -25,6 +25,7 @@ namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
 set_option maxHeartbeats 1000000 in
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isMonomialGenerators_powerIdeal_firstPowerIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) {u : D.B.Point} (hu : u ∈ D.B.F.tube D.B.space)
     (hlu : D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1)) {ys y' x3 : Subalgebra k D.B.K}
     (hys : IsCenterOnNormalizedBlowup D.B.F D.s u ys) (gys : Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys) (hy' : IsCenterOnNormalizedBlowup D.B.F D.s' u y') (dy'ys : Desingularization.LogRegularModels.Dominates y' ys)

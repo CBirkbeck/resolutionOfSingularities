@@ -44,6 +44,7 @@ omit [FaithfulSMul k K] in
 theorem coaction_coeRingHom (r : HomogeneousDirectSum G) : coaction G (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G r :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 
+omit [FaithfulSMul k K] in
 theorem coaction_of_mem_piece {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : coaction G y = algebraMap K (RationalFunctionField K j) y * laurentMonomial l := by
   have := coaction_coeRingHom G (of (fun l => G.pc l) l ⟨y, hy⟩)
   rw [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of, coaction_of] at this

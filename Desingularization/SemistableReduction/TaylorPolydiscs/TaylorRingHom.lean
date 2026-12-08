@@ -12,6 +12,7 @@ omit [IsUltrametricDist E] in
 lemma sum_basisMonomial_mul_levelComponents_pow (N : ℕ) (x : E) :
     x = ∑ I, basisMonomial u (fun m => (I m : ℕ)) * levelComponents u hu N x I ^ p ^ (N + 1) := sum_boxBasis_mul_levelComponents_pow u hu N x
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_mul (N : ℕ) (x y : E) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (x * y)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x * taylorPolynomial u hu N y) := by
@@ -31,6 +32,7 @@ lemma mk_taylorPolynomial_mul (N : ℕ) (x y : E) :
       basisMonomial_add, mul_pow]
     ring
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_add (N : ℕ) (x y : E) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (x + y)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x + taylorPolynomial u hu N y) := by
@@ -41,12 +43,14 @@ lemma mk_taylorPolynomial_add (N : ℕ) (x y : E) :
   · conv_lhs => rw [sum_basisMonomial_mul_levelComponents_pow u hu N x, sum_basisMonomial_mul_levelComponents_pow u hu N y]
     simp only [add_pow_char_pow, mul_add, Finset.sum_add_distrib]
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_one (N : ℕ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N 1) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) 1 := by
   rw [mk_taylorPolynomial_eq_of_decomposition u hu N 1 (fun _ : Unit => (0 : σ → ℕ)) (fun _ => 1) (by simp [basisMonomial])]
   simp [shiftedMonomial]
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_apply_basis (N : ℕ) (m : σ) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N (u m)) =
       Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (C (u m) + X m) := by

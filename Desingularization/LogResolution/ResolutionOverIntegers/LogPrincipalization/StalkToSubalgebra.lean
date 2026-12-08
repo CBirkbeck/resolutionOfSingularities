@@ -47,6 +47,7 @@ theorem isUnitIn_stalkToField {x : S} {a : S.presheaf.stalk x} (ha : IsUnit a) :
     rw [← map_mul, Units.inv_mul, map_one]
   rw [this]; exact stalkToField_mem_point M x _
 
+omit [FaithfulSMul k K] in
 theorem isLocalHom_stalkToSubalgebra {x : S} {L : Subalgebra k K} (hd : Dominates L (M.point x)) : IsLocalHom (stalkToSubalgebra M x L hd.1) := by
   refine ⟨fun a ha => ?_⟩
   by_contra hn
@@ -54,6 +55,7 @@ theorem isLocalHom_stalkToSubalgebra {x : S} {L : Subalgebra k K} (hd : Dominate
   apply h1.2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_coe_iff (stalkToSubalgebra M x L hd.1 a)).mpr ha
 
+omit [FaithfulSMul k K] in
 theorem dominates_point_of_isLocalHom {x : S} {L : Subalgebra k K} (β : S.presheaf.stalk x →+* L) [IsLocalHom β]
     (hβ : ∀ a, (β a : K) = StalkImages.stalkToField M x a) : Dominates L (M.point x) := by
   refine ⟨fun z hz => ?_, fun z hz => ?_⟩

@@ -12,6 +12,7 @@ theorem exists_sum_piece_of_mem {A : Subalgebra k K} (hA : G.IsHomogeneous A) {x
   obtain ⟨f, hf, rfl⟩ := (Submodule.mem_iSup_iff_exists_finsupp _ _).1 h1
   exact ⟨f.support, f, fun l => ⟨(hf l).1, (hf l).2⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_sum (t : Fin j → kˣ) (s : Finset (Fin j → ℤ)) (c : (Fin j → ℤ) → K) (hc : ∀ l, c l ∈ G.pc l) :
     fieldTwist G t (∑ l ∈ s, c l) = ∑ l ∈ s, character l t • c l := by
   rw [map_sum]

@@ -224,6 +224,7 @@ noncomputable def taylorHom : Desingularization.NonarchimedeanAnalysis.Polydisc.
   map_zero' := taylor_zero
   map_add' := taylor_add
 
+omit [IsUltrametricDist P] in
 lemma taylorHom_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylorHom f = taylor f := rfl
 
 end

@@ -74,6 +74,7 @@ theorem exists_isCentredAt_zero_of_mem_normSphere (b : BaseGermData k p κ t K) 
   obtain ⟨R, hR, hc⟩ := (exists_isCentredAt_zero_iff b u).1 hu.1.2.2
   exact ⟨R, hR, restrictToSubfield_isCentredAt_iff.1 hc, hc⟩
 
+omit [IsLocalRing k] in
 theorem liftLocalSeminorm_mem_normSphere_zero_iff [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : BaseGermData k p κ t K) (w : LocalSeminorm k K) :
     liftLocalSeminorm b.T.base_bij w ∈ (b.T.X' 0).F.normSphere ↔ w ∈ b.B.F.normSphere := by
   rw [mem_normSphere_zero_iff hI, restrictToSubfield_liftLocalSeminorm]

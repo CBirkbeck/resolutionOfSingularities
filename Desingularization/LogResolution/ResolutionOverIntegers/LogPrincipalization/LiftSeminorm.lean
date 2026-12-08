@@ -71,6 +71,7 @@ theorem liftSeminorm_isCentredAt_iff {RY' : Subalgebra k KY} (h' : RY' ≤ RY) (
     rw [liftSeminorm_toFun e hle hl himg ⟨f, hle (h' hf)⟩ (h' hf)]
     exact this
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_liftSeminorm {RY0 : Subalgebra k KY} (hRY0 : RY0 ∈ FY.X) (h0 : RY0 ≤ RY) (c0 : w.IsCentredAt (imageSubalgebra e RY0)) :
     idealNorm FY.X FY.π (liftSeminorm e hle hl w himg) = idealNorm F.X F.π w := by
   unfold idealNorm

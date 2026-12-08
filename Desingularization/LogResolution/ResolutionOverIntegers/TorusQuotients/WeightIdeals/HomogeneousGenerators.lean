@@ -15,6 +15,7 @@ theorem homogeneousElemsOf_subset (mm : Ideal E) : homogeneousElemsOf (K' := K')
   rintro _ ⟨y, rfl, -, -⟩
   exact y.2
 
+omit [FaithfulSMul k K''] in
 theorem nonUnitsIn_eq_spanIn_homogeneousElemsOf (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) :
     nonUnitsIn (localizationAt E mm) = spanIn (localizationAt E mm) (homogeneousElemsOf (K' := K') (T := T) mm) := by
   have hp := hm.isPrime

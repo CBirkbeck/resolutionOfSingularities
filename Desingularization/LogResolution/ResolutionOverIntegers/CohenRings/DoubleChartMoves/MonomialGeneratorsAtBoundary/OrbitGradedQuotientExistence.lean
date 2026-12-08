@@ -19,6 +19,7 @@ variable {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : Invertibl
 section
 variable (D : NaturalChartAtPoint p F₀ N X' V R) (M₀ : ℕ) (O : OrbitNaturalData p D M₀)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitRing D M₀) (hμ : μ ∈ monomials (orbitGenerators D M₀ O) (orbitUnit D M₀ O)) (hμl : μ ∈ orbitRingGrading D M₀ l) :
     ∃ g ∈ Ideal.span (lastWeightGenerators p D l), ∃ c, IsZeroSectionUnitAt p D c ∧ toOrbitRing D M₀ g = μ * toOrbitRing D M₀ c := by
   by_cases h0 : μ = 0

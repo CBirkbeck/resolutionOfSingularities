@@ -86,6 +86,7 @@ omit [FaithfulSMul k K] in
 theorem radicalIn_subset_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {S : Set K} : radicalIn R S ⊆ radicalIn R' S :=
   fun _ ⟨hf, n, hn⟩ => ⟨h hf, n, OrderLattice.spanIn_mono_subalgebra h hn⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_radicalIn_of_radicalIn_eq {R : Subalgebra k K} {A B T : Set K} (hB : B ⊆ R) (h : radicalIn R A = radicalIn R B)
     (hA : A ⊆ radicalIn R T) : B ⊆ radicalIn R T := by
   intro f hf
@@ -120,6 +121,7 @@ theorem isMonomialIdealAt_of_radicalIn_eq {π π' J : IdealSheaf k K} {R : Subal
   rw [← boundaryMonoid_eq_of_radicalIn_eq hA hB h]
   exact hm
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {I : Set K} (hI : I ⊆ R) :
     radicalIn R' (spanIn R' (radicalIn R I)) = radicalIn R' (spanIn R' I) := by
   rw [radicalIn_spanIn, radicalIn_spanIn]

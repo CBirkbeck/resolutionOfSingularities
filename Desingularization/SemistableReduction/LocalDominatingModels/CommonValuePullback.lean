@@ -17,6 +17,7 @@ abbrev roundFrameInitialChain : LocalizedFrame k := ⟨D.B'.K, D.B'.j, D.Cf, D.c
 
 abbrev pullbackCommonValueIdeal : Desingularization.LogRegularModels.IdealSheaf k D.B'.K := Desingularization.LogRegularModels.pullback D.B'.space (pullAlong D.i' D.B.space (principalIdeal D.lam))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_commonValue_of_mem_centerSpace (L : LocalAlgebraInputs k) : ∀ y ∈ D.centerSpace, IsPrincipalAt (Desingularization.LogRegularModels.pullback D.B.space (principalIdeal D.lam)) y := by
   intro y hy
   obtain ⟨R₀, hR₀, hyR₀⟩ := exists_dominates_of_mem_normalizedBlowup hy.1

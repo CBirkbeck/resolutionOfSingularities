@@ -104,6 +104,7 @@ theorem exists_ultrametric_field_ringHom_norm_eq [IsAlgClosed P] : ∃ (H : Type
     _ ≤ max ℵ₀ (max #E #N) :=
         (Cardinal.mul_le_max _ _).trans (max_le (max_le hT hT) (le_max_left _ _))
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_projectiveTensorNorm_of_lower_bound {r : ℕ} (x : Fin r → E) (hx : ∀ (c : Fin r → P) s, ‖c s‖ ≤ ‖∑ s', c s' • x s'‖)
     (c : Fin r → N) (s : Fin r) : ‖c s‖ ≤ projectiveTensorNorm P (∑ s', x s' ⊗ₜ[P] c s') := by
   classical

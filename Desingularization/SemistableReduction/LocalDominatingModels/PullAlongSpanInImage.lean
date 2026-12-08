@@ -73,6 +73,7 @@ theorem spanIn_eq_spanIn_singleton {S : Subalgebra k K} {A : Set K} {g : K} (h1 
   · exact Submodule.span_le.2 h1
   · exact Submodule.span_le.2 (Set.singleton_subset_iff.2 h2)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {J : Desingularization.LogRegularModels.IdealSheaf k K} {x R : Subalgebra k K} {g : K} (hR : R ∈ X) (hx : BirationalAlgebra.IsLocalSubalgebra x)
     (hxR : Desingularization.LogRegularModels.Dominates x R) (hg : Desingularization.LogRegularModels.pullback X J x = Desingularization.LogRegularModels.spanIn x {g}) {S R' : Subalgebra k K'} {R₁ : Subalgebra k K}

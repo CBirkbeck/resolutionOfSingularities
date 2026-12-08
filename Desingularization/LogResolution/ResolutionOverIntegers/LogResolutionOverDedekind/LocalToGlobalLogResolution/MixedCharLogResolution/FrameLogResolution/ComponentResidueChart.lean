@@ -130,6 +130,7 @@ theorem exists_chart_of_mem_componentFrame_space {R : Subalgebra (Desingularizat
   rw [h.hfr.1] at hR; exact hR
 
 variable (h) in
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isCoherentIdeal_pullback_conductor : IsCoherentIdeal h.FH.X (pullback h.closure conductor) := by
   apply (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.idealSheafAxioms p).loc
   intro R hR
@@ -140,6 +141,7 @@ theorem isCoherentIdeal_pullback_conductor : IsCoherentIdeal h.FH.X (pullback h.
     fun R' hR' => pullback_conductor_eq_spanIn hA hAW hAO hR'⟩, z, hz, hz0⟩
 
 variable (h) in
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isHomogeneousIdeal_pullback_conductor : h.FH.G.IsHomogeneousIdeal h.FH.X (pullback h.closure conductor) := by
   apply (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.NormalizedBlowupProperties.idealSheafAxioms p).inv_loc
   intro R hR

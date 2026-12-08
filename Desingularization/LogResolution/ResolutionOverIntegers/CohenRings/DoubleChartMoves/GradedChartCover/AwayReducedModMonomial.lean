@@ -85,6 +85,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h1 := map_eq_zero_of_mem_span_natCast_monomial G (toReducedPoly G hN) (by rw [toReducedPoly_chartMap, mk_p, map_zero]) (by rw [toReducedPoly_chartMap, mk_monomial, map_zero]) hz
   rwa [map_sub, sub_eq_zero, toReducedPoly_eval₂Hom] at h1
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.polyToModMonomial_toReducedPoly (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) (hN : 1 ≤ N) (z : S₁) : polyToModMonomial G g (toReducedPoly G hN z) = toModMonomial G g z := by
   have hext : (polyToModMonomial G g).comp (reducePoly (C := C)) = (toModMonomial G g).comp (MvPolynomial.eval₂Hom G.ι₁ G.bv) := by
     refine MvPolynomial.ringHom_ext (fun s => ?_) (fun i => ?_)
@@ -107,6 +108,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
     simp only [quotientToAwayReduced, Ideal.Quotient.lift_mk, RingHom.comp_apply]
     exact IsLocalization.Away.algebraMap_isUnit _)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.quotientToAwayReduced_mk (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (g z : S₁) :
     quotientToAwayReduced G hN g (Ideal.Quotient.mk (Ideal.span {G.FFn}) z) = algebraMap _ _ (toReducedPoly G hN z) := by
   rw [quotientToAwayReduced, Ideal.Quotient.lift_mk, RingHom.comp_apply]

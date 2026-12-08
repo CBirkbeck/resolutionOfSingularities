@@ -100,6 +100,7 @@ lemma map_valuationRingToSubring_eq_map_residueFieldLift (hc : IsGrowthUltralimi
     map π (map (valuationRingToSubring hc T hT) P) = map (residueFieldLift hc T hT) (map (IsLocalRing.residue (normValuationSubring E)) P) := by
   rw [map_map, map_map, residueFieldLift_comp_residue]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 theorem linearSubst_residue_mem_span_of_triangular (hc : IsGrowthUltralimit H t U K Rg π) (T₁ T₂ : ∀ n, E →+* H n)
     (hT₁ : ∀ n x, ‖T₁ n x‖ = ‖x‖) (hT₂ : ∀ n x, ‖T₂ n x‖ = ‖x‖)
     (I : Set (MvPolynomial (Fin m) E))

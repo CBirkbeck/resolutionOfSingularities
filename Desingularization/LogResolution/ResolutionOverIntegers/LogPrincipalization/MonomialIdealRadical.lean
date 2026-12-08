@@ -95,6 +95,7 @@ theorem monomialIdeal_subset_spanIn_prod : Desingularization.LogResolution.Exist
   show _ ∈ spanIn R {∏ i, C.boundaryEquation i}
   exact (mem_spanIn_singleton_iff (R := R) (y := ∏ i, C.boundaryEquation i)).mpr ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation (a - 1), monomial_mem hx _, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {∏ i, C.boundaryEquation i} := by
   have hx := boundaryEquation_mem C hS
   obtain ⟨a₀, ha₀, hcof, hrad⟩ := C.bdry

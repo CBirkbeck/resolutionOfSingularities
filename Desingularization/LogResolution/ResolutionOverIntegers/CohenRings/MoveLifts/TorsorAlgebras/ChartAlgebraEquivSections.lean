@@ -64,6 +64,7 @@ theorem sMap_algebraMap (i : At.ι) (c : kb) : firstSectionModUniformizer Y At l
   rw [firstSectionModUniformizer, RingHom.comp_apply, Y.hsE _ _ (algebraMap kb _ c) ((Y.L (lk.e i)).doubleChart.q_kb c).symm, quotientMap_mk]
   exact congrArg (Ideal.Quotient.mk _) (Subtype.ext (Y.ib.commutes c))
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem tMap_algebraMap (i : At.ι) (c : kb) : secondSectionModUniformizer Y At lk i (residueFieldToTorsorAlgebraOfChart p ek (Y.L (lk.e i)).doubleChart.kap _ _ c) = algebraMap kb _ c := by
   have h : Y.tE (lk.e i) (residueFieldToTorsorAlgebraOfChart p ek (Y.L (lk.e i)).doubleChart.kap _ _ c) = Y.sE (lk.e i) (residueFieldToTorsorAlgebraOfChart p ek (Y.L (lk.e i)).doubleChart.kap _ _ c) :=
     calc _ = Y.sb (lk.e i) ((Y.τ (lk.e i)).tau _) := (RingHom.congr_fun (Y.sb_t (lk.e i)) _).symm
@@ -97,6 +98,7 @@ theorem sMap_coord (i : At.ι) (a : Fin (atlasChartPairData At).r) :
   rw [(tiltChartCoordinatesCompatible Vp Λ kb red t FV TD ek (Y.L (lk.e i)).doubleChart).1]
   exact (lk.hX a).symm
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem tMap_coord (i : At.ι) (a : Fin (atlasChartPairData At).r) :
     secondSectionModUniformizer Y At lk i (torsorCoord p (Y.L (lk.e i)).doubleChart.zc.C (Y.L (lk.e i)).doubleChart.P.J (labelEquiv Y At lk i) a) =
       Ideal.Quotient.mk _ ⟨(atlasChartPairData At).X a, coord_mem_chartAlgebra Y At lk i a⟩ := by

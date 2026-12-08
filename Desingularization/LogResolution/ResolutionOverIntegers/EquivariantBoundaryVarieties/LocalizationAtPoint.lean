@@ -161,6 +161,7 @@ theorem mem_spec_iff {A R : Subalgebra k K} : R ∈ spec A ↔ IsLocalSubalgebra
   · rintro ⟨p, hp, rfl⟩; exact ⟨isLocalSubalgebra_localizationAt hp, isLocalizationOf_localizationAt hp⟩
   · rintro ⟨hR, hA⟩; exact ⟨_, comapMaximalIdeal_isPrime hA.1 hR, eq_localizationAt_comapMaximalIdeal hR hA⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := (mem_spec_iff.1 h).2.1
 
 omit [FaithfulSMul k K] in
@@ -215,9 +216,11 @@ theorem existsUnique_mem_spec_dominates {A S : Subalgebra k K} (hS : IsLocalSuba
     have ha : (a : K) ∈ R' := le_of_mem_spec hR' a.2
     exact ⟨fun h => IsUnitIn.mono hd.1 h, fun h => by by_contra h'; exact (hd.2 ⟨ha, h'⟩).2 h⟩
 
+omit [FaithfulSMul k K] in
 theorem self_mem_spec {R : Subalgebra k K} (hR : IsLocalSubalgebra R) : R ∈ spec R :=
   mem_spec_iff.2 ⟨hR, le_rfl, fun x hx => ⟨x, hx, 1, one_mem _, isUnitIn_one R, by rw [div_one]⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_trans {A R R' : Subalgebra k K} (h1 : R ∈ spec A) (h2 : R' ∈ spec R) : R' ∈ spec A := by
   obtain ⟨-, hAR, hA⟩ := mem_spec_iff.1 h1
   obtain ⟨hR', hRR', hR⟩ := mem_spec_iff.1 h2
@@ -230,12 +233,14 @@ theorem mem_spec_trans {A R R' : Subalgebra k K} (h1 : R ∈ spec A) (h2 : R' �
   have := IsUnitIn.mul hdu (IsUnitIn.mono hRR' hu2)
   rwa [div_mul_cancel₀ _ hu2.2.1] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_of_le_of_le {A B R : Subalgebra k K} (hR : R ∈ spec A) (hAB : A ≤ B) (hBR : B ≤ R) : R ∈ spec B := by
   obtain ⟨hL, -, hA⟩ := mem_spec_iff.1 hR
   refine mem_spec_iff.2 ⟨hL, hBR, fun x hx => ?_⟩
   obtain ⟨a, ha, b, hb, hu, rfl⟩ := hA x hx
   exact ⟨a, hAB ha, b, hAB hb, hu, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem top_mem_spec {A : Subalgebra k K} (hA : IsFractionField A) : (⊤ : Subalgebra k K) ∈ spec A := by
   refine mem_spec_iff.2 ⟨fun x _ => ?_, le_top, fun x _ => ?_⟩
   · by_cases h : x = 0

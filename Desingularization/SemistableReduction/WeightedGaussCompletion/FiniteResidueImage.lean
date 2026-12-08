@@ -10,6 +10,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [CompleteSpace K] in
 theorem finite_residue_image_of_mem_span (hfin : ∀ i, {r : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, r = residue (σ ⟨W.w i, W.basis_mem i⟩ : K)}.Finite)
     {y : K} (hy : y ∈ Submodule.span S.P (Set.range W.w)) (hy1 : ‖y‖ ≤ 1) :
     {r : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, r = residue (σ ⟨y, W.mem_compositumClosureAdjoinRoot_of_mem_span hy⟩ : K)}.Finite := by

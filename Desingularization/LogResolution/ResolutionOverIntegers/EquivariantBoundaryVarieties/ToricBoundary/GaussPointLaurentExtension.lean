@@ -62,6 +62,7 @@ theorem algebraMap_eq_evalPolynomial_div [IsLocalRing R] {x : K} (hx : x ∈ R) 
     algebraMap K (RationalFunctionField K j) x = evalPolynomial (j := j) R (C ⟨x, hx⟩) / evalPolynomial R 1 := by
   rw [map_one, div_one, evalPolynomial_C]
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_le_gaussPoint [IsLocalRing R] {A : Subalgebra k K} (hAR : A ≤ R) :
     laurentExtension (inclusionAlgHom (k := k)) torusVar A ≤ gaussPoint (j := j) R :=
   laurentExtension_le (fun x hx => by rw [inclusionAlgHom_apply, algebraMap_eq_evalPolynomial_div (hAR hx)]; exact div_mem_gaussPoint R (reduction_one_ne_zero R))

@@ -83,6 +83,7 @@ theorem div_mem_nonUnitsIn_gaussPoint {a b : MvPolynomial (Fin j) R} (ha : reduc
   rw [map_mul, map_mul, ha, zero_mul] at e3
   exact mul_ne_zero hb hd e3.symm
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_gaussPoint : IsLocalSubalgebra (gaussPoint (j := j) R) := by
   rintro _ ⟨a, b, hb, rfl⟩
   by_cases ha : reduction R a = 0

@@ -23,6 +23,7 @@ theorem choiceOrDefault_spec {α β : Type u} {P : α → Prop} {Q : α → β �
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalSubalgebra_of_isOpenSubspace {V W : PointSpace Λ K} (h : IsOpenSubspace V W) {R : Subalgebra Λ K} (hR : R ∈ V) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hRA, -⟩ := h.2 R hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1

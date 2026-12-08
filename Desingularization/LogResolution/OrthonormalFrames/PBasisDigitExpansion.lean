@@ -113,6 +113,7 @@ lemma supNorm_pow_le_supNorm_pBasisExpansion {u : τ → N} (hu : Desingularizat
         pow_le_pow_left₀ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) h2 p
     _ = _ := Real.rpow_inv_natCast_pow hB hp.out.ne_zero
 
+omit [IsUltrametricDist N] in
 lemma exists_eq_pBasisExpansion {u : τ → N} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (F : MvPowerSeries σ N) (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) :
     ∃ f : (τ → Fin p) → (σ → Fin p) → MvPowerSeries σ N, (∀ I J, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f I J)) ∧ F = pBasisExpansion u f := by
   choose a ha using hu.1

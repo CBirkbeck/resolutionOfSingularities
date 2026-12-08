@@ -51,6 +51,7 @@ theorem isUnitIn_prod {ι : Type*} {E : Subalgebra Λ K} (s : Finset ι) (f : ι
 section
 variable {A : Subalgebra Λ K} {S : Set K} {p : Ideal A} {r : ℕ} {P : Fin r → Ideal A} {y : Fin r → K}
 
+omit [FaithfulSMul Λ K] in
 theorem spanIn_localizationAt_eq_pow_and_nonUnitsIn (hp : p.IsPrime) (hPm : ∀ i, P i ∈ (idealOfSet A S).minimalPrimes) (hinj : Function.Injective P)
     (hyg : ∀ i, P i ≤ p → y i ∈ idealSet (P i) ∧ y i ≠ 0 ∧
       spanIn (localizationAt A p) (idealSet (P i)) = spanIn (localizationAt A p) {y i})

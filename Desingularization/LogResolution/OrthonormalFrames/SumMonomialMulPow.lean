@@ -191,6 +191,7 @@ theorem supNorm_pow_le_supNorm_sumMonomialMulPow (e : ℕ) {h : (Fin n → Fin (
   · push Not at hK
     rw [coeff_pow_char_pow_eq_zero_of_forall_ne _ _ _ hK, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
 
+omit [IsUltrametricDist P] in
 theorem exists_eq_sumMonomialMulPow [IsAlgClosed P] (e : ℕ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     ∃ h : (Fin n → Fin (p ^ e)) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, (∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (h I)) ∧ f = sumMonomialMulPow (p ^ e) h := by
   have hq : 0 < p ^ e := pow_pos (Fact.out : p.Prime).pos e

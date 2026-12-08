@@ -160,6 +160,7 @@ theorem isLocalSubalgebra_comap (φ : K →ₐ[k] K') {R'' : Subalgebra k K'} (h
   · refine Or.inr (isUnitIn_comap φ ?_)
     rwa [map_sub, map_one]
 
+omit [FaithfulSMul k K'] in
 theorem radicalIn_spanIn_image_eq_of_isLocalSubalgebra (hB : ChartAxioms k) (φ : K →ₐ[k] K') {B : Subalgebra k K} {S : Set K} {g : K} (hS : S ⊆ B) (hg : g ∈ B)
     (hrad : ∀ R ∈ spec B, radicalIn R (spanIn R S) = radicalIn R {g}) {R'' : Subalgebra k K'} (hL : IsLocalSubalgebra R'')
     (hBR : ∀ b ∈ B, φ b ∈ R'') : radicalIn R'' (spanIn R'' (φ '' S)) = radicalIn R'' {φ g} := by

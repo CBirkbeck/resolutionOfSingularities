@@ -53,6 +53,7 @@ end
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_idealNorm_of_ballSup_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (FC : FamilyResults k) (hcube : IsOneVariableCube A B i T N)
     {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {V : Desingularization.LogRegularModels.Model k A.K} (hVs : V ⊆ Desingularization.LogRegularModels.normalizedBlowup A.space s) {y : Subalgebra k A.K} (hyV : y ∈ V)
     {p : LocalPresentation k B.K} (hp : IsBallPresentation i A.uniformizerIdeal y ![T] T p)

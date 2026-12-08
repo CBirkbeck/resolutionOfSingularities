@@ -138,8 +138,11 @@ noncomputable def toPoint (hv : IsBoundedNonarchAbsValue v) : LocalSeminorm k K 
       _ ≤ 1 := hv.le_one _
   supp := extendDiv_eq_zero_iff hv
 
+omit [FaithfulSMul k K] in
 theorem toPoint_point (hv : IsBoundedNonarchAbsValue v) : (toPoint hv).R = localizationAt A (ker hv) := rfl
+omit [FaithfulSMul k K] in
 theorem toPoint_toFun_coe (hv : IsBoundedNonarchAbsValue v) (a : A) : (toPoint hv).v a = v a := extendDiv_coe hv a
+omit [FaithfulSMul k K] in
 theorem toPoint_point_mem_spec (hv : IsBoundedNonarchAbsValue v) : (toPoint hv).R ∈ spec A := ⟨ker hv, ker_isPrime hv, rfl⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IdealNormsSeparatePoints

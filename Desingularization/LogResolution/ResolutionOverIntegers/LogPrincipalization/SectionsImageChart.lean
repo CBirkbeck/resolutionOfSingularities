@@ -37,12 +37,14 @@ theorem point_fromSpec_eq_localizationAt (y : PrimeSpectrum Γ(S, U)) (hy : hU.f
     rw [div_eq_mul_inv, h1]
     exact mul_mem (sectionsImage_le_point M (fromSpec_mem hU y) a.2) (inv_sectionsToField_mem_point M hU y hy hb')
 
+omit [FaithfulSMul k K] in
 theorem point_mem_spec_sectionsImage {x : S} (hx : x ∈ U) : M.point x ∈ spec (sectionsImage M U (genericPoint_mem hx)) := by
   have key : ∀ z (hz : z ∈ U), z = x → M.point z ∈ spec (sectionsImage M U (genericPoint_mem hz)) →
       M.point x ∈ spec (sectionsImage M U (genericPoint_mem hx)) := by rintro z hz rfl h; exact h
   have hy := fromSpec_mem hU (hU.primeIdealOf ⟨x, hx⟩)
   exact key _ hy (hU.fromSpec_primeIdealOf ⟨x, hx⟩) ⟨_, Ideal.comap_isPrime _ _, point_fromSpec_eq_localizationAt M hU _ hy⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_point_eq_of_mem_spec (hη : genericPoint S ∈ U) {R : Subalgebra k K} (hR : R ∈ spec (sectionsImage M U hη)) :
     ∃ x ∈ U, M.point x = R := by
   obtain ⟨P, hP, rfl⟩ := hR

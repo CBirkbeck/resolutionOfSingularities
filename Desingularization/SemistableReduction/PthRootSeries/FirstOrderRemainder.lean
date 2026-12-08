@@ -114,6 +114,7 @@ lemma firstOrderRemainder_smul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZ
     firstOrderRemainder X Y (c • G) = c • firstOrderRemainder X Y G := by
   simp only [firstOrderRemainder, linearTerm_smul hX, subst_smul hX.hasSubst, subst_smul (hX.add hY).hasSubst, smul_sub]
 
+omit [IsUltrametricDist P] in
 lemma firstOrderRemainder_sum (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) {ι : Type*} (S : Finset ι) (G : ι → MvPowerSeries σ P) :
     firstOrderRemainder X Y (∑ i ∈ S, G i) = ∑ i ∈ S, firstOrderRemainder X Y (G i) := by
   classical
@@ -173,6 +174,7 @@ lemma weightedCoeffBound_subst_monomial_terms {r δ : ℝ} (hr : 0 < r) (hδ : 0
       have t4 : WeightedCoeffBound r (firstOrderRemainder X Y G * subst (X + Y) H) (δ ^ 2) := by simpa using weightedCoeffBound_mul hr hδ2 zero_le_one g4 h2
       exact weightedCoeffBound_add (weightedCoeffBound_add (weightedCoeffBound_add t1 t2 hr.le) t3 hr.le) t4 hr.le
 
+omit [IsUltrametricDist P] in
 lemma orderAtLeast_linearTerm_firstOrderRemainder_monomial {k : ℕ} (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (hY : ∀ l, OrderAtLeast k (Y l)) (I : σ →₀ ℕ) :
     OrderAtLeast k (linearTerm X Y (monomial I (1 : P))) ∧ OrderAtLeast (2 * k) (firstOrderRemainder X Y (monomial I (1 : P))) := by
   apply monomial_one_induction (fun G => OrderAtLeast k (linearTerm X Y G) ∧ OrderAtLeast (2 * k) (firstOrderRemainder X Y G))

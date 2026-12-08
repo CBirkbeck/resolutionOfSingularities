@@ -51,6 +51,7 @@ omit [FaithfulSMul k K] in
 theorem pointOfEval_support_mem_space (hfU : IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f) : (pointOfEval S hRL ξ hξ e hadm hbdd).R ∈ X'.F.X :=
   S.spec_le _ ⟨_, RingHom.ker_isPrime _, rfl⟩ hfU
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryIdeal_pointOfEval_support (hfU : IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f)
     (hπ : e ⟨toExtensionField S.c (boundaryMonomial S.c), toExtensionField_mem_laurentSubalgebra S.c X'.v _⟩ ≠ 0) :
     (1 : K') ∈ X'.F.π (pointOfEval S hRL ξ hξ e hadm hbdd).R := by

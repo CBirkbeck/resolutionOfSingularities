@@ -85,6 +85,7 @@ variable (v Θ p) in
 noncomputable def truncTensorSeminorm (N : ℕ) (f : MvPowerSeries (Fin n) P) : ℝ :=
   sInf {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f}
 
+omit [IsUltrametricDist P] in
 lemma presentationCosts_nonempty (N : ℕ) (f : MvPowerSeries (Fin n) P) : {c | 0 ≤ c ∧ HasBoxPresentationLE v Θ p N c f}.Nonempty :=
   ⟨_, truncCostBound_nonneg N f, hasBoxPresentationLE_truncCostBound hX N f⟩
 

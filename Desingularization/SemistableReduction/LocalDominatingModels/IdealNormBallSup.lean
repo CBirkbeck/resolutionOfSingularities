@@ -22,6 +22,7 @@ theorem spanIn_image_spanIn (i : K →ₐ[k] K') {R : Subalgebra k K} {S : Subal
     exact map_mem_spanIn_image i hRS hf
   · exact Submodule.span_mono (Set.image_mono Submodule.subset_span)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_mulIdeal (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Desingularization.LogRegularModels.Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR' : Desingularization.LogRegularModels.Dominates S R') (I J : Desingularization.LogRegularModels.IdealSheaf k K) :

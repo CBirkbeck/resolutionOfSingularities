@@ -17,6 +17,7 @@ noncomputable def residueMatrix (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (A : Ma
   fun a b => ⟨S.residueOf (A a b) (S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot (hAK1 a b)) (hA1 a b),
     (S.mem_intermediateResidueField hPK1 _).2 (residue_mem_residueSubfield (hAK1 a b) (hA1 a b))⟩
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueFrameVector_eq_sum (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : IsImageFixingIsometry S σ) (A : Matrix (Fin F.m) (Fin F.m) K)
     (hAK1 : ∀ a b, A a b ∈ S.baseClosureAdjoinRoot) (hA1 : ∀ a b, ‖A a b‖ ≤ 1)
     (hx : ∀ a, (σ ⟨F.frameVector a, F.frameVector_mem a⟩ : K) = ∑ b, A a b * F.frameVector b) (a : Fin F.m) :

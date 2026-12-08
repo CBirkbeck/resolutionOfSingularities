@@ -174,6 +174,7 @@ omit [FaithfulSMul Λ K₂] in
 theorem laurentMonomial_ne_zero (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z ≠ 0 := by
   rw [← unitMonomial_restrictExponent c T hT _ hz]; exact unitMonomial_ne_zero _ _
 
+omit [FaithfulSMul Λ K₂] in
 theorem exists_zariskiChart_adjoinInv_of_zero_coords (T : K₂) (hT : T ≠ 0) {k : ℕ} (q : Fin 0 → (Fin c.n → ℤ) × ℤ) (w : Fin k → (Fin c.n → ℤ) × ℤ)
     (hw : ∀ m, IsSupportedOnLogCoords c.C.xs (w m)) (hk : 0 < k) (v : Fin k → ℤ)
     (hα : ((fun i => (c.C.α i : ℤ)), (0 : ℤ)) = ∑ m, v m • w m) (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.monomialAlgebra c T q w))

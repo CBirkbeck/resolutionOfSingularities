@@ -68,6 +68,7 @@ end OrthogonalFrame
 namespace OrthogonalFrame
 variable {S : SimpleRootSetup K} (F : OrthogonalFrame S)
 
+omit [CompleteSpace K] in
 theorem exists_lowerTriangular_matrix {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) :
     ∃ A : Matrix (Fin F.m) (Fin F.m) K, (∀ a b, A a b ∈ S.baseClosureAdjoinRoot) ∧ (∀ a b, ‖A a b‖ ≤ 1) ∧
       (∀ a b, a < b → A a b = 0) ∧ (∀ a, ‖A a a - 1‖ < 1) ∧

@@ -48,6 +48,7 @@ omit [IsLocalRing Λ] in
 theorem normalizedBlowupProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupProperties Λ :=
   normalizedBlowupProperties_of_torusGradingAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizationIsFiniteChart Λ hFN) (normalizationIsHomogeneous Λ hFN)
 
+omit [IsLocalRing Λ] in
 theorem integralClosureIdealIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : IntegralClosureIdealIsHomogeneous Λ :=
   integralClosureIdealIsHomogeneous_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizedBlowupProperties Λ hFN)
 
@@ -60,6 +61,7 @@ theorem krullDomainProperties : KrullDomainProperties Λ := krullDomainPropertie
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem localSeminormProperties : LocalSeminormProperties Λ := localSeminormProperties_of_integralClosureAxioms Λ (integralClosureAxioms Λ)
 
+omit [IsLocalRing Λ] in
 theorem normalizedBlowupUniversalProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupUniversalProperties Λ :=
   normalizedBlowupUniversalProperties_of_normalizedBlowupProperties Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (normalizedBlowupProperties Λ hFN) (localSeminormProperties Λ)
 

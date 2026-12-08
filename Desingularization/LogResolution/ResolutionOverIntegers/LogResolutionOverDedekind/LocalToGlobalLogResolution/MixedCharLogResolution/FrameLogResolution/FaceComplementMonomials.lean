@@ -10,6 +10,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem faceComplementMonomials_subset_nonUnitsIn_and_radicalIn (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) (hc : IsBoundaryComponent π' ξ) {φ : (Fin r → ℤ) →+ ℤ}
     (hφ : IsFacetFunctional (Q : Set (Fin r → ℤ)) φ) (hord : ∀ a, ord π' ξ (unitMonomial e a) = φ a) :

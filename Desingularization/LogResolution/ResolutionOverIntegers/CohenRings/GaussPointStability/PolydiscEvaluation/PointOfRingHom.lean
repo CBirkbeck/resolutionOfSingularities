@@ -49,6 +49,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ}
 
+omit [FaithfulSMul k K'] in
 theorem exists_ringHom_localizationAt_ker_choose_algebraMap {A : Subalgebra k K'} {L : Type u} [Field L] (f : A →+* L) (c : k) :
     (exists_ringHom_localizationAt_ker_extends f).choose (algebraMap k (localizationAt A (RingHom.ker f)) c) = f (algebraMap k A c) := by
   rw [(exists_ringHom_localizationAt_ker_extends f).choose_spec.1 _ (algebraMap k A c) 1 (by rw [map_one]; exact one_ne_zero) (by simp), map_one, div_one]

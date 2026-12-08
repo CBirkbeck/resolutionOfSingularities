@@ -17,6 +17,7 @@ theorem idealNorm_eq_sSup {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSe
   · rintro ⟨f, hf, rfl⟩
     exact ⟨R, hR, c, f, hf, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_eq_toFun_of_forall_le {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (c : w.IsCentredAt R) {g : K} (hg : g ∈ J R) (hb : ∀ f ∈ J R, w.v f ≤ w.v g) : idealNorm W J w = w.v g := by
   rw [idealNorm_eq_sSup hW hR c]

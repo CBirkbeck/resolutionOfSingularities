@@ -82,6 +82,7 @@ theorem exists_eq_div_isGivenByPresentedFunction (Z : GaussExtension Y) (h : ext
   rw [IntermediateField.coe_div]
   exact hyz.symm
 
+omit [IsAlgClosed Ω] in
 theorem exists_specialisation_norm_eq_of_isGivenByPresentedFunction (hBig : IsLargeHahnField k Ω) (Z : GaussExtension Y) (j₀ : Fin Z.m) (hj₀ : Z.r j₀ = Y.ru)
     {ι : Type*} (S : Finset ι) (g : ι → extensionField Z) (hg : ∀ j ∈ S, IsGivenByPresentedFunction Z (g j)) :
     ∃ c : Fin X.e → Polynomial k, ∀ j ∈ S, ∀ ϑ, IsSpecialisationAt Z j₀ c ϑ → ‖ϑ (g j)‖ = ‖Z.Qb (g j)‖ := by

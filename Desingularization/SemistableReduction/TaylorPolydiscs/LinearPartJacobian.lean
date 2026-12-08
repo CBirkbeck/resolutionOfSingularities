@@ -131,6 +131,7 @@ lemma linearPartMatrix_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Fin j �
   simp only [linearPartMatrix, Matrix.of_apply, Matrix.mul_apply]
   exact coeff_single_subst h0 (f a) m
 
+omit [IsUltrametricDist E] in
 lemma jacobianAtOrigin_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) :
     jacobianAtOrigin (fun a => subst τ (f a)) = jacobianAtOrigin f * jacobianAtOrigin τ := by
   rw [jacobianAtOrigin_eq_det, jacobianAtOrigin_eq_det, jacobianAtOrigin_eq_det, linearPartMatrix_subst h0, Matrix.det_mul]
