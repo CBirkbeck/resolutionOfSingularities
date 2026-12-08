@@ -505,11 +505,11 @@ theorem exists_det_ne_zero_of_linearIndependent {l : ℕ} (w : Fin l → ι → 
   let N : Matrix (Fin l) ι κ := Matrix.of w
   let colv : ι → (Fin l → κ) := fun c r => w r c
   have hrank : N.rank = l := by
-    rw [Matrix.rank_eq_finrank_span_row]
+    rw [← Matrix.finrank_span_range_row]
     exact (finrank_span_eq_card hw).trans (Fintype.card_fin l)
   have hcol : Module.finrank κ (Submodule.span κ (Set.range colv)) = l := by
     have h1 := Matrix.rank_transpose N
-    rw [hrank, Matrix.rank_eq_finrank_span_row] at h1
+    rw [hrank, ← Matrix.finrank_span_range_row] at h1
     exact h1
   have htop : Submodule.span κ (Set.range colv) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq

@@ -8,10 +8,11 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 
 lemma eval₂_bind₁_linear {R' S : Type u} [CommRing R'] [CommRing S] {M : ℕ} (ψ : R' →+* S)
     (w : Fin M → S) (B : Matrix (Fin M) (Fin M) R') (G : MvPolynomial (Fin M) R') :
-    MvPolynomial.eval₂ ψ w (MvPolynomial.bind₁ (fun a => ∑ l, MvPolynomial.C (B a l) * MvPolynomial.X l) G) =
+    MvPolynomial.eval₂ ψ w (MvPolynomial.aeval (fun a => ∑ l, MvPolynomial.C (B a l) * MvPolynomial.X l) G) =
       MvPolynomial.eval₂ ψ (fun a => ∑ l, ψ (B a l) * w l) G := by
-  have h := MvPolynomial.eval₂Hom_bind₁ ψ w
-    (fun a => ∑ l, MvPolynomial.C (B a l) * MvPolynomial.X l) G
+  have h := MvPolynomial.map_aeval (fun a => ∑ l, MvPolynomial.C (B a l) * MvPolynomial.X l)
+    (MvPolynomial.eval₂Hom ψ w) G
+  rw [MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C] at h
   simp only [MvPolynomial.coe_eval₂Hom] at h
   rw [h]
   congr 1

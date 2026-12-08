@@ -15,9 +15,10 @@ theorem nnnorm_coeff_le_nnnorm_eval₂_add_add_mul {K : IntermediateField k Ω} 
   let σ : Fin N → MvPolynomial (Fin (N + N)) K := fun i =>
     X (Fin.castAdd N i) + X (Fin.natAdd N i) + C (c i) * X (Fin.castAdd N i) * X (Fin.natAdd N i)
   have hinj : Function.Injective (Fin.castAdd N : Fin N → Fin (N + N)) := Fin.castAdd_injective N N
-  have hev : eval₂ (K.val : K →+* Ω) (Fin.append a' a'') (bind₁ σ p) =
+  have hev : eval₂ (K.val : K →+* Ω) (Fin.append a' a'') (aeval σ p) =
       eval₂ (K.val : K →+* Ω) (fun i => a' i + a'' i + (c i : Ω) * a' i * a'' i) p := by
-    have h := eval₂Hom_bind₁ (K.val : K →+* Ω) (Fin.append a' a'') σ p
+    have h := map_aeval σ (eval₂Hom (K.val : K →+* Ω) (Fin.append a' a'')) p
+    rw [algebraMap_eq, eval₂Hom_comp_C] at h
     simp only [coe_eval₂Hom] at h
     rw [h]
     congr 1
@@ -37,14 +38,14 @@ theorem nnnorm_coeff_le_nnnorm_eval₂_add_add_mul {K : IntermediateField k Ω} 
       killCompl hinj (X (Fin.castAdd N i) : MvPolynomial (Fin (N + N)) K) = X i := by
     intro i
     rw [← rename_X (R := K) (Fin.castAdd N) i, killCompl_rename_app]
-  have hk : killCompl hinj (bind₁ σ p) = p := by
-    have h : (killCompl hinj).comp (bind₁ σ) = AlgHom.id K _ := by
+  have hk : killCompl hinj (aeval σ p) = p := by
+    have h : (killCompl hinj).comp (aeval σ) = AlgHom.id K _ := by
       apply MvPolynomial.algHom_ext
       intro i
-      simp only [σ, map_add, map_mul, AlgHom.comp_apply, bind₁_X_right, hnat, hcast, killCompl_C,
+      simp only [σ, map_add, map_mul, AlgHom.comp_apply, aeval_X, hnat, hcast, killCompl_C,
         mul_zero, add_zero, AlgHom.id_apply]
     exact AlgHom.congr_fun h p
-  have h1 := hG.2 (bind₁ σ p) (d.mapDomain (Fin.castAdd N))
+  have h1 := hG.2 (aeval σ p) (d.mapDomain (Fin.castAdd N))
   rw [← coeff_killCompl hinj, hk, hev] at h1
   simpa using h1
 

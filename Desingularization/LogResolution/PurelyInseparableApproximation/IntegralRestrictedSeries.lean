@@ -151,7 +151,7 @@ lemma reduction_add {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSer
 
 lemma reduction_neg {f : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSeries σ E) : reduction (-f) = - reduction f := by
   ext I
-  rw [MvPolynomial.coeff_neg, coeff_reduction ((integralRestrictedSeries σ E).neg_mem hf).2, coeff_reduction hf.2, map_neg, residueOrZero_neg]
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, coeff_reduction ((integralRestrictedSeries σ E).neg_mem hf).2, coeff_reduction hf.2, map_neg, residueOrZero_neg]
 
 lemma reduction_sub {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSeries σ E) (hg : g ∈ integralRestrictedSeries σ E) :
     reduction (f - g) = reduction f - reduction g := by

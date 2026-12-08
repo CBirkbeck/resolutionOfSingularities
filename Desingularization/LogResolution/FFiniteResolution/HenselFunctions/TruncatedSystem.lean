@@ -119,28 +119,28 @@ theorem coeff_truncatedSeries_of_le (P : HenselianFunctions.ImplicitPresentation
   · rw [coeff_monomial, ite_eq_left rfl]
 
 noncomputable def truncationSubst (P : HenselianFunctions.ImplicitPresentation κ I) (M : ℕ) : Fin P.m ⊕ Fin P.r → MvPolynomial (Fin P.m) A :=
-  Sum.elim X fun l => bind₁ (fun i => X (P.arg l i)) (MvPolynomial.map (algebraMap κ A) (truncatedSeries P M l))
+  Sum.elim X fun l => aeval (fun i => X (P.arg l i)) (MvPolynomial.map (algebraMap κ A) (truncatedSeries P M l))
 
 noncomputable def truncatedSystem (P : HenselianFunctions.ImplicitPresentation κ I) (M : ℕ) (j : Fin P.m) : MvPolynomial (Fin P.m) A :=
-  bind₁ (truncationSubst P M) (P.G j)
+  aeval (truncationSubst P M) (P.G j)
 
 theorem pderiv_bind₁ {σ τ R : Type*} [CommRing R] [Fintype σ] [DecidableEq σ] (S : σ → MvPolynomial τ R)
     (x : τ) (p : MvPolynomial σ R) :
-    pderiv x (bind₁ S p) = ∑ v, bind₁ S (pderiv v p) * pderiv x (S v) := by
+    pderiv x (aeval S p) = ∑ v, aeval S (pderiv v p) * pderiv x (S v) := by
   induction p using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p w hp =>
-    have e1 : ∀ v, bind₁ S (pderiv v (p * X w)) * pderiv x (S v) =
-        S w * (bind₁ S (pderiv v p) * pderiv x (S v)) + (if v = w then bind₁ S p * pderiv x (S v) else 0) := by
+    have e1 : ∀ v, aeval S (pderiv v (p * X w)) * pderiv x (S v) =
+        S w * (aeval S (pderiv v p) * pderiv x (S v)) + (if v = w then aeval S p * pderiv x (S v) else 0) := by
       intro v
-      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, bind₁_X_right]
+      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, aeval_X]
       by_cases h : v = w
       · subst h; rw [pderiv_X_self, map_one, ite_eq_left rfl]; ring
       · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Ne.symm h]
         rw [this, map_zero, ite_eq_right h]; ring
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_add_distrib, ← Finset.mul_sum, ← hp,
-      Finset.sum_ite_eq' Finset.univ w, ite_eq_left (Finset.mem_univ w), map_mul, bind₁_X_right, Derivation.leibniz,
+      Finset.sum_ite_eq' Finset.univ w, ite_eq_left (Finset.mem_univ w), map_mul, aeval_X, Derivation.leibniz,
       smul_eq_mul, smul_eq_mul]
     ring
 
@@ -177,15 +177,15 @@ theorem mk_aeval_map_eq_constantCoeff {n : ℕ} (p : MvPolynomial (Fin n) κ) (z
 
 theorem mk_aeval_bind₁_truncationSubst_of_argument_mem (P : HenselianFunctions.ImplicitPresentation κ I) (J : Ideal A) (hJ : ∀ l i, P.y₀ (P.arg l i) ∈ J) (M : ℕ)
     (p : MvPolynomial (Fin P.m ⊕ Fin P.r) A) :
-    Ideal.Quotient.mk J (aeval P.y₀ (bind₁ (truncationSubst P M) p))
+    Ideal.Quotient.mk J (aeval P.y₀ (aeval (truncationSubst P M) p))
       = Ideal.Quotient.mk J (aeval (Sum.elim P.y₀ fun l => algebraMap κ A (P.φ l 0)) p) := by
-  rw [aeval_bind₁, aeval_def, aeval_def, eval₂_comp_left, eval₂_comp_left]
+  rw [comp_aeval_apply, aeval_def, aeval_def, eval₂_comp_left, eval₂_comp_left]
   congr 1
   funext k
   rcases k with b | l
   · simp [truncationSubst]
   · simp only [Function.comp_apply, truncationSubst, Sum.elim_inr]
-    rw [aeval_bind₁]
+    rw [comp_aeval_apply]
     simp only [aeval_X]
     rw [mk_aeval_map_eq_constantCoeff _ _ fun i => hJ l i]
     rw [constantCoeff_eq]
@@ -205,7 +205,7 @@ theorem mk_aeval_pderiv_truncationSubst_inr (P : HenselianFunctions.ImplicitPres
   simp only [truncationSubst, Sum.elim_inr]
   rw [pderiv_bind₁, map_sum, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_mul, map_mul, aeval_bind₁, pderiv_map]
+  rw [map_mul, map_mul, comp_aeval_apply, pderiv_map]
   simp only [aeval_X]
   rw [mk_aeval_map_eq_constantCoeff _ _ fun k => hJ l k, constantCoeff_pderiv,
     coeff_truncatedSeries_of_le P M l _ fun k => by rw [Finsupp.single_apply]; split_ifs <;> omega, pderiv_X]

@@ -109,7 +109,7 @@ theorem eq_one_of_fixes_residue_point (hU : Desingularization.SemistableReductio
   have hgen : IsGeneric (residueSubfield A) (fun l => residue (z l)) := by
     intro q hq h0
     rw [hzr] at h0
-    have h1 : MvPolynomial.bind₁ H q = 0 := ht _ (coeffsMemSubfield_bind₁ hHF hq) (by rw [eval_bind₁_eq]; exact h0)
+    have h1 : MvPolynomial.aeval H q = 0 := ht _ (coeffsMemSubfield_bind₁ hHF hq) (by rw [eval_bind₁_eq]; exact h0)
     apply MvPolynomial.funext; intro v
     have hv : v = fun l => MvPolynomial.eval (fun i => gb (G' v i)) (H l) := by
       funext l; rw [← hGH, hG'G]
@@ -134,8 +134,8 @@ theorem eq_one_of_fixes_residue_point (hU : Desingularization.SemistableReductio
     fun l => S.residue_eq_eval_reducedActionPolynomial hA C hδ' hz''1 hw''1 hmov' l
   have hwG : (fun l => residue (w l)) = G (fun l => residue (w'' l)) :=
     hG hw''1 hw1 fun h => by rw [← hww h, RingEquiv.apply_symm_apply]
-  have hpoly : ∀ l, MvPolynomial.bind₁ H (S.reducedActionPolynomial C δ l) =
-      MvPolynomial.bind₁ (fun i => MvPolynomial.map gb (S.reducedActionPolynomial C δ' i)) (H l) := by
+  have hpoly : ∀ l, MvPolynomial.aeval H (S.reducedActionPolynomial C δ l) =
+      MvPolynomial.aeval (fun i => MvPolynomial.map gb (S.reducedActionPolynomial C δ' i)) (H l) := by
     intro l
     refine ht.eq_of_eval_eq (coeffsMemSubfield_bind₁ hHF (S.coeffsMemSubfield_reducedActionPolynomial hA C hqA hδ l))
       (coeffsMemSubfield_bind₁ (fun i => coeffsMemSubfield_map gb hFs (S.coeffsMemSubfield_reducedActionPolynomial hA C hqA hδ' i)) (hHF l)) ?_

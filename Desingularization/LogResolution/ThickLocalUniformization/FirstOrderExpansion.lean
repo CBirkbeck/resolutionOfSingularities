@@ -48,7 +48,7 @@ theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c 
 
 omit [IsUltrametricDist Ω] in
 theorem CoeffNormLe.neg {c : ℝ} {P : MvPolynomial σ Ω} (h : CoeffNormLe c P) : CoeffNormLe c (-P) := fun d => by
-  rw [MvPolynomial.coeff_neg, norm_neg]; exact h d
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, norm_neg]; exact h d
 
 theorem CoeffNormLe.mul {c c' : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c' Q) :
     CoeffNormLe (c * c') (P * Q) := fun d => by

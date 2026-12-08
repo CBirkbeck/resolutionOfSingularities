@@ -13,13 +13,13 @@ section
 variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q]
 
 lemma polyCoeffsNormLeOne_bind₁ {σ τ' : Type} (f : σ → MvPolynomial τ' Q) (hf : ∀ b, PolyCoeffsNormLeOne (f b))
-    (G : MvPolynomial σ Q) (hG : PolyCoeffsNormLeOne G) : PolyCoeffsNormLeOne (MvPolynomial.bind₁ f G) := by
+    (G : MvPolynomial σ Q) (hG : PolyCoeffsNormLeOne G) : PolyCoeffsNormLeOne (MvPolynomial.aeval f G) := by
   classical
-  have e : MvPolynomial.bind₁ f G =
+  have e : MvPolynomial.aeval f G =
       ∑ α ∈ G.support, MvPolynomial.C (G.coeff α) * ∏ b ∈ α.support, f b ^ α b := by
     conv_lhs => rw [G.as_sum]
     rw [map_sum]
-    exact Finset.sum_congr rfl fun α _ => MvPolynomial.bind₁_monomial f α _
+    exact Finset.sum_congr rfl fun α _ => MvPolynomial.aeval_monomial f α _
   rw [e]
   exact polyCoeffsNormLeOne_sum _ _ fun α _ =>
     polyCoeffsNormLeOne_mul (polyCoeffsNormLeOne_C (hG α)) (polyCoeffsNormLeOne_prod _ _ fun b _ => polyCoeffsNormLeOne_pow (hf b) _)

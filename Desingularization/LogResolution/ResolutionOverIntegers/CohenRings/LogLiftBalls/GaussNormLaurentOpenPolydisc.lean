@@ -69,12 +69,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       V.v (∑ J ∈ S, a J * ((∏ i, γ i ^ J i : Oˣ) : O)) := by
     intro γ
     rw [hQ, eval_sum_monomial_shiftedExponent, map_mul, v_units_eq_one, mul_one]
-  set R : MvPolynomial (Fin l) O := MvPolynomial.bind₁ (fun i => 1 + MvPolynomial.X i) Q with hRdef
+  set R : MvPolynomial (Fin l) O := MvPolynomial.aeval (fun i => 1 + MvPolynomial.X i) Q with hRdef
   have hR : ∀ b : Fin l → O, MvPolynomial.eval b R = MvPolynomial.eval (fun i => 1 + b i) Q := by
     intro b
-    show MvPolynomial.eval₂Hom (RingHom.id O) b (MvPolynomial.bind₁ (fun i => 1 + MvPolynomial.X i) Q) =
+    show MvPolynomial.eval₂Hom (RingHom.id O) b (MvPolynomial.aeval (fun i => 1 + MvPolynomial.X i) Q) =
       MvPolynomial.eval₂Hom (RingHom.id O) (fun i => 1 + b i) Q
-    rw [MvPolynomial.eval₂Hom_bind₁]
+    rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]
     congr 2
     funext i
     simp

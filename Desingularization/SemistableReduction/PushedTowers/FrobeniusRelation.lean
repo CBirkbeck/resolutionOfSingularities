@@ -34,7 +34,7 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   by_cases hQ0 : Q = 0
   · subst hQ0; simp
   obtain ⟨dm, hdm, hmax⟩ := Q.support.exists_max_image (fun d => ‖Q.coeff d‖)
-    (Finset.nonempty_iff_ne_empty.2 fun h => hQ0 (support_eq_empty.1 h))
+    (Finset.ne_empty_iff_nonempty.1 fun h => hQ0 (support_eq_empty.1 h))
   have hmax' : ∀ d, ‖Q.coeff d‖ ≤ ‖Q.coeff dm‖ := fun d => by
     by_cases hd : d ∈ Q.support
     · exact hmax d hd
@@ -59,16 +59,16 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   have e1 : eval θ Q' ^ p ^ D = eval (fun l => θ l ^ p ^ D) P := map_eval_eq_eval_map Φ θ Q'
   obtain ⟨hRA, d₁, hd₁⟩ := coeff_bind₁_rowLinearForm_mem_and_exists_one_le A hA N Ni (fun i j => ⟨(hN i j).1, (hN i j).2⟩)
     (fun i j => ⟨(hNi i j).1, (hNi i j).2⟩) hNN P hPA dm (by rw [hP1, norm_one])
-  set R := bind₁ (rowLinearForm N) P with hRdef
+  set R := aeval (rowLinearForm N) P with hRdef
   have e2 : eval (fun j => σ j ^ p ^ D) R = eval (fun l => ∑ j, N l j * σ j ^ p ^ D) P := by
-    show eval₂Hom (RingHom.id Ω) _ (bind₁ (rowLinearForm N) P) = eval₂Hom (RingHom.id Ω) _ P
-    rw [eval₂Hom_bind₁]
+    show eval₂Hom (RingHom.id Ω) _ (aeval (rowLinearForm N) P) = eval₂Hom (RingHom.id Ω) _ P
+    rw [map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     have hf : (fun i => eval₂Hom (RingHom.id Ω) (fun j => σ j ^ p ^ D) (rowLinearForm N i)) =
         fun l => ∑ j, N l j * σ j ^ p ^ D := funext fun l => by simp [rowLinearForm, map_sum]
     rw [hf]
   have e3 : eval σ (expand (p ^ D) R) = eval (fun j => σ j ^ p ^ D) R := by
-    show eval₂Hom (RingHom.id Ω) σ (bind₁ (fun i => X i ^ p ^ D) R) = _
-    rw [eval₂Hom_bind₁]
+    show eval₂Hom (RingHom.id Ω) σ (aeval (fun i => X i ^ p ^ D) R) = _
+    rw [map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     have hf : (fun i => eval₂Hom (RingHom.id Ω) σ (X i ^ p ^ D)) = fun j => σ j ^ p ^ D :=
       funext fun i => by simp
     rw [hf]; rfl

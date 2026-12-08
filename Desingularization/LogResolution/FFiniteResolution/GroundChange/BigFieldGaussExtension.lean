@@ -326,11 +326,12 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
   classical
   let g : Fin j → MvPolynomial (Fin j) κ := fun a =>
     if h : a ∈ R0 then MvPolynomial.C (Classical.choose (hR0 a h)) else MvPolynomial.X a
-  let red : MvPolynomial (Fin j) κ → MvPolynomial (Fin j) κ := fun Q => MvPolynomial.bind₁ g Q
+  let red : MvPolynomial (Fin j) κ → MvPolynomial (Fin j) κ := fun Q => MvPolynomial.aeval g Q
   have hred_eval : ∀ f : κ →+* P, (∀ a (h : a ∈ R0), f (Classical.choose (hR0 a h)) = x a) →
       ∀ Q, MvPolynomial.eval₂ f x (red Q) = MvPolynomial.eval₂ f x Q := by
     intro f hf Q
-    have := MvPolynomial.eval₂Hom_bind₁ f x g Q
+    have := MvPolynomial.map_aeval g (MvPolynomial.eval₂Hom f x) Q
+    rw [MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C] at this
     change MvPolynomial.eval₂Hom f x (red Q) = MvPolynomial.eval₂Hom f x Q
     rw [this]
     refine congrArg (fun w => MvPolynomial.eval₂Hom f w Q) (funext fun a => ?_)
@@ -343,7 +344,7 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
     intro Q I hI a ha
     by_contra hIa
     have hv : a ∈ (red Q).vars := (MvPolynomial.mem_vars_iff_mem_support a).2 ⟨I, hI, Finsupp.mem_support_iff.2 hIa⟩
-    obtain ⟨i, -, hi⟩ := MvPolynomial.mem_vars_bind₁ g Q hv
+    obtain ⟨i, -, hi⟩ := MvPolynomial.mem_vars_aeval g Q hv
     by_cases h : i ∈ R0
     · simp only [g, dite_eq_left h, MvPolynomial.vars_C] at hi; exact absurd hi (Finset.notMem_empty a)
     · simp only [g, dite_eq_right h, MvPolynomial.vars_X, Finset.mem_singleton] at hi

@@ -12,7 +12,7 @@ variable {A : Type u} [CommRing A] {N : ℕ}
 
 theorem homogeneousComponentPoly_neg (n : ℕ) (f : MvPowerSeries (Fin N) A) : homogeneousComponentPoly n (-f) = -homogeneousComponentPoly n f := by
   ext e
-  simp only [coeff_homogeneousComponentPoly, MvPolynomial.coeff_neg, map_neg]
+  simp only [coeff_homogeneousComponentPoly, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, map_neg]
   split_ifs <;> simp
 
 theorem homogeneousComponentPoly_sub (n : ℕ) (f g : MvPowerSeries (Fin N) A) :

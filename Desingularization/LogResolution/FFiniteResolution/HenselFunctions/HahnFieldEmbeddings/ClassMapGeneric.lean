@@ -96,7 +96,7 @@ theorem isGenericOver_snoc_aeval {z : PointClassOver K v ι₀} {ι : Type} {x :
     (e : Fin (M * N) → ι)
     (q : MvPolynomial ι (IntermediateField.adjoin ι₀.fieldRange (S.L (S.xi z) : Set κ)))
     (r : ι → MvPolynomial (Fin (M * N + 1)) (IntermediateField.adjoin ι₀.fieldRange (S.L (S.xi z) : Set κ)))
-    (hr1 : ∀ i, r (e i) = X (Fin.castSucc i)) (hr2 : bind₁ r q = X (Fin.last _)) :
+    (hr1 : ∀ i, r (e i) = X (Fin.castSucc i)) (hr2 : aeval r q = X (Fin.last _)) :
     Desingularization.AbsorbingWords.IsGenericOver ι₀.fieldRange (S.L (S.xi z)) (Fin.snoc (α := fun _ => κ) (x ∘ e) (aeval x q)) := by
   have := isGenericOver_aeval_subst hx (fun j => Fin.lastCases q (fun i => X (e i)) j) r (fun j => by
     induction j using Fin.lastCases with

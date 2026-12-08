@@ -8,7 +8,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     (h : LinearIndependent K A.row) : ∃ s : Fin c ↪ Fin n, (A.submatrix id s).det ≠ 0 := by
   classical
   have hrank : A.rank = c := by
-    rw [Matrix.rank_eq_finrank_span_row, finrank_span_eq_card h, Fintype.card_fin]
+    rw [← Matrix.finrank_span_range_row, finrank_span_eq_card h, Fintype.card_fin]
   have hspan : Submodule.span K (Set.range A.col) = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq
     rw [Matrix.finrank_span_range_col, hrank, finrank_fin_fun]

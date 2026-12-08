@@ -208,13 +208,13 @@ theorem aeval_truncatedSystem {κ A : Type u} {B : Type*} [Field κ] [CommRing A
     (P : HenselianFunctions.ImplicitPresentation κ I) (M : ℕ) (Y : Fin P.m → B) (j : Fin P.m) :
     aeval Y (truncatedSystem P M j) = aeval (Sum.elim Y fun l =>
       aeval (fun i => Y (P.arg l i)) (MvPolynomial.map (algebraMap κ A) (truncatedSeries P M l))) (P.G j) := by
-  rw [truncatedSystem, aeval_bind₁]
+  rw [truncatedSystem, comp_aeval_apply]
   congr 2
   funext x
   rcases x with a | l
   · simp [truncationSubst]
   · simp only [truncationSubst, Sum.elim_inr]
-    rw [aeval_bind₁]
+    rw [comp_aeval_apply]
     simp only [aeval_X]
 
 end
@@ -391,7 +391,7 @@ theorem doubleCoeffSmall_add {τ σ : Type*} {p q : MvPolynomial τ (MvPolynomia
 
 theorem doubleCoeffSmall_neg {τ σ : Type*} {p : MvPolynomial τ (MvPolynomial σ v.integer)} (hp : DoubleCoeffSmall v p) :
     DoubleCoeffSmall v (-p) := fun d d' => by
-  rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_neg, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, Subring.coe_neg, Valuation.map_neg]; exact hp d d'
 
 theorem doubleCoeffSmall_zero {τ σ : Type*} : DoubleCoeffSmall v (0 : MvPolynomial τ (MvPolynomial σ v.integer)) := fun d d' => by simp
 

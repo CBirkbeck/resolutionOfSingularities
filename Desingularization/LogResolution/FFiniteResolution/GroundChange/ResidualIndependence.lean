@@ -555,7 +555,7 @@ private lemma exists_family_approximating_unit_ball {E : Type u} [NormedField E]
     fun J => ?_, ⟨I0, ?_⟩, fun j J => ?_, ?_⟩
   · rw [MvPolynomial.coeff_map]; exact ⟨((P 0).coeff J).2, hPc 0 J⟩
   · rw [MvPolynomial.coeff_map]; exact le_antisymm (hPc 0 I0) hI0
-  · rw [MvPolynomial.coeff_neg, MvPolynomial.coeff_map]
+  · rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, MvPolynomial.coeff_map]
     exact ⟨neg_mem ((P j.succ).coeff J).2, by rw [norm_neg]; exact hPc j.succ J⟩
   · simp only [map_neg, eval_map_subtype_eq_aeval, neg_mul, Finset.sum_neg_distrib, sub_neg_eq_add]
     have e : aeval w (P 0) * a + ∑ j, aeval w (P j.succ) * b j =

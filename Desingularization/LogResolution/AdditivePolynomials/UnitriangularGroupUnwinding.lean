@@ -93,11 +93,11 @@ theorem notWoundOfUnitriangularGroup_of_invariantAddSubgroup (p : ℕ) [Fact p.P
       rintro _ ⟨t, ht, rfl⟩; exact ⟨(hgl t ht.1).1, ht.2⟩
     obtain ⟨m', χ, -, -, hfac⟩ := hU' G₁ hH₀G₁ hG₁H hG₁fin
     let fP : Fin m → Fin m → MvPolynomial (Fin N) κ := fun a l =>
-      bind₁ (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
+      aeval (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
     have hfP : ∀ t ∈ H, ∀ a l, eval t (fP a l) = s (gl t) a l := by
       intro t ht a l
-      have h := aeval_bind₁ (R := κ) t (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)
-      show aeval t (bind₁ (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)) =
+      have h := comp_aeval_apply (R := κ) (fun z : Fin M × Fin M => P z.1 z.2) (aeval t) (σ a l)
+      show aeval t (aeval (fun z : Fin M × Fin M => P z.1 z.2) (σ a l)) =
         (σ.map (eval fun z => ((gl t : GL (Fin M) κ) : Matrix (Fin M) (Fin M) κ) z.1 z.2)) a l
       have e : (fun i : Fin M × Fin M => aeval t (P i.1 i.2)) = fun z => E t z.1 z.2 :=
         funext fun z => by rw [hEP]; rfl

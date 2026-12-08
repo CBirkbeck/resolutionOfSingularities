@@ -10,8 +10,8 @@ noncomputable def rowLinearForm {R : Type*} [CommRing R] {e : ℕ} (N : Matrix (
     MvPolynomial (Fin e) R := ∑ j, C (N l j) * X j
 
 theorem bind₁_rowLinearForm_rowLinearForm {R : Type*} [CommRing R] {e : ℕ} (A B : Matrix (Fin e) (Fin e) R) (l : Fin e) :
-    bind₁ (rowLinearForm B) (rowLinearForm A l) = rowLinearForm (A * B) l := by
-  simp only [rowLinearForm, map_sum, map_mul, bind₁_C_right, bind₁_X_right, Finset.mul_sum, Matrix.mul_apply]
+    aeval (rowLinearForm B) (rowLinearForm A l) = rowLinearForm (A * B) l := by
+  simp only [rowLinearForm, map_sum, map_mul, algHom_C, algebraMap_eq, aeval_X, Finset.mul_sum, Matrix.mul_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Finset.sum_mul]
@@ -35,7 +35,7 @@ theorem map_rowLinearForm {R S : Type*} [CommRing R] [CommRing S] {e : ℕ} (f :
 theorem coeff_bind₁_rowLinearForm_mem_and_exists_one_le {e : ℕ} (A : Subring Ω) (hA : ∀ x ∈ A, ‖x‖ ≤ 1) (N Ni : Matrix (Fin e) (Fin e) Ω)
     (hN : ∀ i j, N i j ∈ A) (hNi : ∀ i j, Ni i j ∈ A) (hNN : N * Ni = 1) (P : MvPolynomial (Fin e) Ω)
     (hP : ∀ d, P.coeff d ∈ A) (d₀ : Fin e →₀ ℕ) (hd₀ : 1 ≤ ‖P.coeff d₀‖) :
-    (∀ d, (bind₁ (rowLinearForm N) P).coeff d ∈ A) ∧ ∃ d₁, 1 ≤ ‖(bind₁ (rowLinearForm N) P).coeff d₁‖ := by
+    (∀ d, (aeval (rowLinearForm N) P).coeff d ∈ A) ∧ ∃ d₁, 1 ≤ ‖(aeval (rowLinearForm N) P).coeff d₁‖ := by
   obtain ⟨P₀, rfl⟩ := exists_map_subtype_eq_of_coeff_mem A P hP
   let N₀ : Matrix (Fin e) (Fin e) A := Matrix.of fun i j => ⟨N i j, hN i j⟩
   let Ni₀ : Matrix (Fin e) (Fin e) A := Matrix.of fun i j => ⟨Ni i j, hNi i j⟩
@@ -45,24 +45,24 @@ theorem coeff_bind₁_rowLinearForm_mem_and_exists_one_le {e : ℕ} (A : Subring
     apply Matrix.map_injective (f := A.subtype) Subtype.val_injective
     change A.subtype.mapMatrix (N₀ * Ni₀) = A.subtype.mapMatrix 1
     rw [map_mul, map_one, hN₀, hNi₀, hNN]
-  have hR : bind₁ (rowLinearForm N) (map A.subtype P₀) = map A.subtype (bind₁ (rowLinearForm N₀) P₀) := by
+  have hR : aeval (rowLinearForm N) (map A.subtype P₀) = map A.subtype (aeval (rowLinearForm N₀) P₀) := by
     have hf : (fun i => map A.subtype (rowLinearForm N₀ i)) = rowLinearForm N := funext fun l => by rw [map_rowLinearForm, hN₀]
-    rw [map_bind₁, hf]
-  have hinv : bind₁ (rowLinearForm Ni₀) (bind₁ (rowLinearForm N₀) P₀) = P₀ := by
-    rw [bind₁_bind₁]
+    rw [map_aeval_eq_aeval_map_map, hf]
+  have hinv : aeval (rowLinearForm Ni₀) (aeval (rowLinearForm N₀) P₀) = P₀ := by
+    rw [comp_aeval_apply]
     simp_rw [bind₁_rowLinearForm_rowLinearForm, h1, rowLinearForm_one]
-    rw [bind₁_X_left]; rfl
+    rw [aeval_X_left]; rfl
   rw [hR]
-  refine ⟨fun d => by rw [coeff_map]; exact (coeff d (bind₁ (rowLinearForm N₀) P₀)).2, ?_⟩
+  refine ⟨fun d => by rw [coeff_map]; exact (coeff d (aeval (rowLinearForm N₀) P₀)).2, ?_⟩
   by_contra hne
   push Not at hne
-  have hz : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) (bind₁ (rowLinearForm N₀) P₀) = 0 := by
+  have hz : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) (aeval (rowLinearForm N₀) P₀) = 0 := by
     ext d
     rw [coeff_map, MvPolynomial.coeff_zero_apply, Ideal.Quotient.eq_zero_iff_mem, mem_normLtOneIdeal_iff]
     have := hne d
     rwa [coeff_map] at this
   have hz2 : map (Ideal.Quotient.mk (normLtOneIdeal A hA)) P₀ = 0 := by
-    rw [← hinv, map_bind₁, hz, map_zero]
+    rw [← hinv, map_aeval_eq_aeval_map_map, hz, map_zero]
   have : P₀.coeff d₀ ∈ normLtOneIdeal A hA := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, hz2, MvPolynomial.coeff_zero_apply]
   rw [coeff_map] at hd₀

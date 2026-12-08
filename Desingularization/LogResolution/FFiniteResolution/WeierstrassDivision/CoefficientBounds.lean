@@ -709,7 +709,7 @@ lemma CoeffBoundedPoly.add {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPol
   rw [MvPolynomial.coeff_add_apply]; exact (norm_add_le_max _ _).trans (max_le (hp m) (hq m))
 omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedPoly.neg {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) : CoeffBoundedPoly r (-p) := fun m => by
-  rw [MvPolynomial.coeff_neg, norm_neg]; exact hp m
+  rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply, norm_neg]; exact hp m
 lemma CoeffBoundedPoly.sub {p q : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) (hq : CoeffBoundedPoly r q) : CoeffBoundedPoly r (p - q) := by
   rw [sub_eq_add_neg]; exact hp.add hq.neg
 lemma CoeffBoundedPoly.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι → MvPolynomial (Fin e) Ω}

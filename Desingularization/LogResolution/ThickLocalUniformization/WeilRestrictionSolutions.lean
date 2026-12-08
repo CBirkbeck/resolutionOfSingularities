@@ -128,8 +128,8 @@ theorem exists_weilRestriction_solution [Module.Finite A E] (z : MvPolynomial (F
       · rw [Sum.elim_inr, aeval_def, eval₂_entryEquation]
         simp [restrictedInitialValue, entryLinearForm]) (exists_differentialAt_restricted_sub_mem b p R hR)
   refine ⟨fun π J => eval₂ π (valuesWithPlaceholders (restrictedArity p) (restrictedArgument p) (restrictedSeries p) π (y π)) (Z J), fun Q => ?_, fun π hπ χ hχ t ht => ?_⟩
-  · convert hy1 (bind₁ Z Q) using 2 with π
-    rw [← coe_eval₂Hom π (valuesWithPlaceholders _ _ _ π (y π)), eval₂Hom_bind₁]
+  · convert hy1 (aeval Z Q) using 2 with π
+    rw [← coe_eval₂Hom π (valuesWithPlaceholders _ _ _ π (y π)), map_aeval, algebraMap_eq, eval₂Hom_comp_C]
     rfl
   obtain ⟨s1, s2⟩ := hy2 π hπ
   have hA := FiniteAlgebraCompletion.isAdmissible_map_of_finite I π hπ χ hχ

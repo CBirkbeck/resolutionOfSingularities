@@ -65,17 +65,17 @@ def RestrictedRelationsTransfer (ι : F →+* P) (x : Fin M → P) (G : Fin s �
 
 omit [CompleteSpace F] in
 lemma eval_ofPolynomial_eq_ofPolynomial_bind₁ (ℓ : Fin M → MvPolynomial (Fin M') F) (Q : MvPolynomial (Fin M) F) :
-    eval C (fun a => ofPolynomial (ℓ a)) (ofPolynomial Q) = (ofPolynomial (MvPolynomial.bind₁ ℓ Q) : TateAlgebra (Fin M') F) := by
+    eval C (fun a => ofPolynomial (ℓ a)) (ofPolynomial Q) = (ofPolynomial (MvPolynomial.aeval ℓ Q) : TateAlgebra (Fin M') F) := by
   rw [eval_ofPolynomial]
-  change _ = MvPolynomial.eval₂Hom C tateAlgebraX (MvPolynomial.bind₁ ℓ Q)
-  rw [MvPolynomial.eval₂Hom_bind₁]; rfl
+  change _ = MvPolynomial.eval₂Hom C tateAlgebraX (MvPolynomial.aeval ℓ Q)
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]; rfl
 
 omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist P] [CompleteSpace P] in
 lemma eval₂_bind₁_of_eval₂_eq (ℓ : Fin M → MvPolynomial (Fin M') F) (hℓ : ∀ a, MvPolynomial.eval₂ ι x' (ℓ a) = x a)
     (Q : MvPolynomial (Fin M) F) :
-    MvPolynomial.eval₂ ι x' (MvPolynomial.bind₁ ℓ Q) = MvPolynomial.eval₂ ι x Q := by
-  change MvPolynomial.eval₂Hom ι x' (MvPolynomial.bind₁ ℓ Q) = _
-  rw [MvPolynomial.eval₂Hom_bind₁]
+    MvPolynomial.eval₂ ι x' (MvPolynomial.aeval ℓ Q) = MvPolynomial.eval₂ ι x Q := by
+  change MvPolynomial.eval₂Hom ι x' (MvPolynomial.aeval ℓ Q) = _
+  rw [MvPolynomial.map_aeval, MvPolynomial.algebraMap_eq, MvPolynomial.eval₂Hom_comp_C]
   simp only [MvPolynomial.coe_eval₂Hom, hℓ]
 
 set_option maxHeartbeats 1600000 in
@@ -93,7 +93,7 @@ lemma apply_eval_subst_eq_zero_of_restrictedRelationsTransfer (π : TateAlgebra 
   have hφ' : ∀ c, ‖(π.comp C) c‖ ≤ ‖c‖ := fun c => (hπn _).trans (hC c)
   have hz : ∀ a, ‖(π ∘ fun a => ofPolynomial (ℓ a)) a‖ ≤ 1 := fun a => (hπn _).trans (hℓ1 a)
   have hπpoly : ∀ Q : MvPolynomial (Fin M) F, MvPolynomial.eval₂ (π.comp C)
-      (π ∘ fun a => ofPolynomial (ℓ a)) Q = π (ofPolynomial (MvPolynomial.bind₁ ℓ Q)) := by
+      (π ∘ fun a => ofPolynomial (ℓ a)) Q = π (ofPolynomial (MvPolynomial.aeval ℓ Q)) := by
     intro Q
     rw [← eval_ofPolynomial_eq_ofPolynomial_bind₁, eval_ofPolynomial, MvPolynomial.eval₂_comp_left]
   have h := hRestrictedRelationsTransfer R (π.comp C) (π ∘ fun a => ofPolynomial (ℓ a)) hφ' h1R hz
@@ -102,7 +102,7 @@ lemma apply_eval_subst_eq_zero_of_restrictedRelationsTransfer (π : TateAlgebra 
       exact hπJ _ (by rw [eval₂_bind₁_of_eval₂_eq ℓ hℓ, hGk]))
     (fun l => by
       obtain ⟨L, hL1, hL2⟩ := hG l
-      have h0 := hπJ (MvPolynomial.bind₁ ℓ (G l) - L) (by
+      have h0 := hπJ (MvPolynomial.aeval ℓ (G l) - L) (by
         rw [MvPolynomial.eval₂_sub, eval₂_bind₁_of_eval₂_eq ℓ hℓ, hL2, sub_self])
       rw [map_sub, map_sub, sub_eq_zero] at h0
       rw [hπpoly, h0]
@@ -150,7 +150,7 @@ lemma apply_eq_zero_of_eval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (_ : �
     rw [← evalHom_apply hC norm_one_le hℓ1, map_sub, map_sub, sub_eq_zero, evalHom_apply,
       evalHom_apply, eval_ofPolynomial_eq_ofPolynomial_bind₁] at k1
     rw [k1]
-    have h0 := hπJ (MvPolynomial.bind₁ ℓ (q b) - MvPolynomial.X b) (by
+    have h0 := hπJ (MvPolynomial.aeval ℓ (q b) - MvPolynomial.X b) (by
       rw [MvPolynomial.eval₂_sub, eval₂_bind₁_of_eval₂_eq ℓ hℓ, hq, MvPolynomial.eval₂_X, sub_self])
     rw [map_sub, map_sub, sub_eq_zero] at h0
     rw [h0, show (ofPolynomial (MvPolynomial.X b) : TateAlgebra (Fin M') F) = tateAlgebraX b from MvPolynomial.eval₂_X _ _ _]

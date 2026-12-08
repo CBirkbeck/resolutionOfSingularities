@@ -12,28 +12,30 @@ def IsGenericOver (w : Fin m → κ) : Prop :=
   ∀ G : MvPolynomial (Fin m) κ₀, G ≠ 0 → eval w (map ι G) ≠ 0
 
 lemma bind_sub_C_bind_add_C {R : Type u} [CommRing R] (c : Fin m → R) (G : MvPolynomial (Fin m) R) :
-    bind₁ (fun l => X l - C (c l)) (bind₁ (fun l => X l + C (c l)) G) = G := by
-  rw [bind₁_bind₁]
-  have : (fun l => bind₁ (fun l => X l - C (c l)) (X l + C (c l) : MvPolynomial (Fin m) R)) = X := by
-    funext l; simp [bind₁_X_right]
-  rw [this, bind₁_X_left]; rfl
+    aeval (fun l => X l - C (c l)) (aeval (fun l => X l + C (c l)) G) = G := by
+  rw [comp_aeval_apply]
+  have : (fun l => aeval (fun l => X l - C (c l)) (X l + C (c l) : MvPolynomial (Fin m) R)) = X := by
+    funext l; simp [aeval_X]
+  rw [this, aeval_X_left]; rfl
 
 lemma eval_bind {R : Type u} [CommRing R] (w : Fin m → R) (f : Fin m → MvPolynomial (Fin m) R)
-    (G : MvPolynomial (Fin m) R) : eval w (bind₁ f G) = eval (fun l => eval w (f l)) G := by
-  have := eval₂Hom_bind₁ (RingHom.id R) w f G
+    (G : MvPolynomial (Fin m) R) : eval w (aeval f G) = eval (fun l => eval w (f l)) G := by
+  have := map_aeval f (eval₂Hom (RingHom.id R) w) G
+  rw [algebraMap_eq, eval₂Hom_comp_C] at this
   show eval₂ (RingHom.id R) w _ = eval₂ (RingHom.id R) (fun l => eval₂ (RingHom.id R) w (f l)) G
   simpa only [coe_eval₂Hom] using this
 
 lemma isGenericOver_add_map {w : Fin m → κ} (hw : IsGenericOver ι w) (c : Fin m → κ₀) :
     IsGenericOver ι (fun l => w l + ι (c l)) := by
   intro G hG
-  set G' := bind₁ (fun l => X l + C (c l)) G
+  set G' := aeval (fun l => X l + C (c l)) G
   have hG' : G' ≠ 0 := by
     intro h0; apply hG
     rw [← bind_sub_C_bind_add_C c G]; simp only [G'] at h0; rw [h0, map_zero]
   have : eval (fun l => w l + ι (c l)) (map ι G) = eval w (map ι G') := by
     rw [eval_map, eval_map]
-    have := eval₂Hom_bind₁ ι w (fun l => X l + C (c l)) G
+    have := map_aeval (fun l => X l + C (c l)) (eval₂Hom ι w) G
+    rw [algebraMap_eq, eval₂Hom_comp_C] at this
     simp only [coe_eval₂Hom] at this
     rw [this]; congr 1; funext l; simp
   rw [this]; exact hw G' hG'
@@ -41,7 +43,7 @@ lemma isGenericOver_add_map {w : Fin m → κ} (hw : IsGenericOver ι w) (c : Fi
 theorem eq_C_eval_zero_of_isGenericOver [Infinite κ₀] {t : Fin m → κ} (ht : IsGenericOver ι t) (F : MvPolynomial (Fin m) κ)
     (hF : ∀ w, IsGenericOver ι w → eval w F = eval 0 F) : F = C (eval 0 F) := by
   classical
-  set H := bind₁ (fun l => C (t l) + X l) F - C (eval 0 F)
+  set H := aeval (fun l => C (t l) + X l) F - C (eval 0 F)
   have hH : ∀ c : Fin m → κ₀, eval (fun l => ι (c l)) H = 0 := by
     intro c
     have h1 := hF _ (isGenericOver_add_map ι ht c)
@@ -57,7 +59,7 @@ theorem eq_C_eval_zero_of_isGenericOver [Infinite κ₀] {t : Fin m → κ} (ht 
       choose c _ hc using this
       have := hH c
       simp only [hc] at this; exact this
-  have h2 : bind₁ (fun l => C (t l) + X l) F = C (eval 0 F) := sub_eq_zero.1 hH0
+  have h2 : aeval (fun l => C (t l) + X l) F = C (eval 0 F) := sub_eq_zero.1 hH0
   have h3 := bind_sub_C_bind_add_C t F
   have h4 : (fun l => X l + C (t l)) = fun l => (C (t l) + X l : MvPolynomial (Fin m) κ) := by
     funext l; ring
