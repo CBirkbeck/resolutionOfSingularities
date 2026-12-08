@@ -76,7 +76,7 @@ theorem isHomogeneous_pow {x : K} (h : IsHomogeneous G x) (n : ℕ) : IsHomogene
     obtain ⟨l, hl⟩ := ih; obtain ⟨l', hl'⟩ := h
     exact ⟨l + l', by rw [pow_succ]; exact G.mul l l' _ _ hl hl'⟩
 
-theorem IsTrueOnHomogeneousBasicOpenNhd.elim (hg : GradingProperties Λ) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAi : G.IsHomogeneous A) (hR : R ∈ spec A)
+theorem IsTrueOnHomogeneousBasicOpenNhd.elim (hg : GradingProperties Λ) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAi : G.IsHomogeneous A) (_ : R ∈ spec A)
     {Φ : Subalgebra Λ K → Prop} (h : IsTrueOnHomogeneousBasicOpenNhd G A R Φ) :
     ∃ f, f ∈ A ∧ f ≠ 0 ∧ IsUnitIn R f ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away A f) ∧ G.IsHomogeneous (away A f) ∧
       spec (away A f) = {R' ∈ spec A | IsUnitIn R' f} ∧ ∀ R' ∈ spec (away A f), Φ R' := by

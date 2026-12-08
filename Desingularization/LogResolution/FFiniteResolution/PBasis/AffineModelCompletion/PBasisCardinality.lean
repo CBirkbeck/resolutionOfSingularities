@@ -30,8 +30,8 @@ theorem eq_of_sum_pMonomial_mul_pow_eq {Ω : Type u} [Field Ω] {κ : Subfield �
   have := congrArg (fun f => ((f I : S) : Ω)) (h1.trans h2.symm)
   simpa [a', b'] using this
 
-theorem card_eq_of_isPBasis_of_subset_valuationClosure {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (hcw : IsCompleteValuation w) {κ : Subfield Ω}
-    (L : IntermediateField κ Ω) (hL : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) (hth : IsThick p (Desingularization.restrict w L)) (S : Subalgebra κ Ω)
+theorem card_eq_of_isPBasis_of_subset_valuationClosure {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (_ : IsCompleteValuation w) {κ : Subfield Ω}
+    (L : IntermediateField κ Ω) (_ : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) (hth : IsThick p (Desingularization.restrict w L)) (S : Subalgebra κ Ω)
     (hSCl : (S : Set Ω) ⊆ valuationClosure w (L : Set Ω)) {n N : ℕ} (t : Fin n → S) (ht : IsPBasis p t) (τ : Fin N → L)
     (hτ : IsPBasis p τ) (hτS : ∀ i, ((τ i : L) : Ω) ∈ S) (h : Ω) (hhS : h ∈ S) (h0 : h ≠ 0)
     (hh : ∀ s ∈ S, ∃ c : (Fin N → Fin p) → Ω, (∀ I, c I ∈ S) ∧

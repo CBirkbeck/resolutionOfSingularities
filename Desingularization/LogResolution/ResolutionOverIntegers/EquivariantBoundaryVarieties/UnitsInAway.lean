@@ -20,7 +20,7 @@ theorem spanIn_subset_spanIn_of_le {B R : Subalgebra k K} (h : B ≤ R) (T : Set
     exact Submodule.smul_mem _ _ hy
 
 omit [FaithfulSMul k K] in
-theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun x hx =>
+theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx =>
   Algebra.subset_adjoin (Or.inl hx)
 
 omit [FaithfulSMul k K] in

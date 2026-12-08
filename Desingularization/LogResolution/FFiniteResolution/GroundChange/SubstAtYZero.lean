@@ -72,7 +72,7 @@ def IsLinearCombinationModIdeal (F : FrobeniusFiniteFrame p E κ) (G : MvPowerSe
 
 lemma isRestricted_sum_C_mul_substAtYZero (F : FrobeniusFiniteFrame p E κ) {ι : Type} [Fintype ι] (c : ι → E) (Q : ι → MvPolynomial (Fin F.m ⊕ Fin F.M1) κ) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ i, C (c i) * substAtYZero F (Q i)) :=
-  isRestricted_sum _ _ fun i _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_substAtYZero F _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_mul (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C _) (isRestricted_substAtYZero F _)
 
 lemma isLinearCombinationModIdeal_coe (F : FrobeniusFiniteFrame p E κ) (P : MvPolynomial (Fin F.m) E) : IsLinearCombinationModIdeal F (P : MvPowerSeries (Fin F.m) E) := by
   induction P using MvPolynomial.induction_on with

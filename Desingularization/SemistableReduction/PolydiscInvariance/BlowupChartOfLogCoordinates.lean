@@ -51,9 +51,9 @@ theorem mapsToUnitMultiple_rescaleSeries_one {σ : Type} {τ : K → MvPowerSeri
 theorem exists_blowup_logCoordinateSystem_preservesChart (hB : SubalgebraSpectrumProperties k) (hGE : GaussExtensionProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k) (hWeightedBoundProperties : WeightedBoundProperties k) (hR : RegularChartLogCoordCorrespondence k) (hBallGaussPointProperties : BallGaussPointProperties k)
     (hToricRefinement : ToricRefinementExists k) (hChartFromInvariantBlowup : ChartComesFromInvariantBlowup k) (hScaledPreservesCoeffs : ScaledDeformationPreservesCoeffs k)
     {η η₁ : Desingularization.LogRegularModels.SeminormPoint k K} {R A : Subalgebra k K} {P : List (LocalPresentation k K)} {p : K} {M : ℕ} {m₀ : ℝ}
-    (hRpt : IsPoint R) (hpR : p ∈ R) (hpu : Desingularization.LogRegularModels.IsUnitIn η.R p) (hloc : IsLocalizationOf R η.R) (hM1 : 1 ≤ M)
+    (hRpt : IsPoint R) (hpR : p ∈ R) (hpu : Desingularization.LogRegularModels.IsUnitIn η.R p) (hloc : IsLocalizationOf R η.R) (_ : 1 ≤ M)
     (hPk : ∀ q ∈ P, PreservesCoeffs q.τ (R : Set K) ∧ MapsToUnitMultiple (R : Set K) q.τ p) (hm0 : 0 < m₀) (hm1 : m₀ < 1)
-    (hη₁top : η₁.R = ⊤) (hη₁cen : η₁.HasCenter R) (hRA : R ∈ Desingularization.LogRegularModels.spec A)
+    (_ : η₁.R = ⊤) (hη₁cen : η₁.HasCenter R) (hRA : R ∈ Desingularization.LogRegularModels.spec A)
     {η₁p : Desingularization.LogRegularModels.SeminormPoint k (RatFunc K)} (hg1 : IsGaussExtension (toRatFunc k K) ![RatFunc.X] ![m₀] η₁ η₁p) (hη₁ptop : η₁p.R = ⊤)
     (φP : LocalPresentation k (RatFunc K)) (qr : SeriesAlgHom k K (Fin φP.N)) (hqrm : IsDeformation qr)
     (hkqr : PreservesCoeffs (rescaleSeries (fun _ => p ^ M) qr) (R : Set K)) (hsqr : MapsToUnitMultiple (R : Set K) (rescaleSeries (fun _ => p ^ M) qr) p)

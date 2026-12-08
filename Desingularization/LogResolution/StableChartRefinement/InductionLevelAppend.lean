@@ -13,7 +13,7 @@ variable {κg : Subfield Ω}
 
 theorem isInductionLevel_append_and_isInductionInput [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] (hB : IsLargeHahnField k Ω)
     {K₀ : IntermediateField k Ω} {j : ℕ} {T : Fin j → Ω} {N : ℕ} {a : Fin N → Ω}
-    (hS : IsInductionLevel κg K₀ T a) (hHasLocalMonomialization : HasLocalMonomialization κg (normValuation Ω) (adjoinTuple K₀ T)) (hc : 0 < corank κg (adjoinTuple K₀ T))
+    (hS : IsInductionLevel κg K₀ T a) (hHasLocalMonomialization : HasLocalMonomialization κg (normValuation Ω) (adjoinTuple K₀ T)) (_ : 0 < corank κg (adjoinTuple K₀ T))
     {M : IntermediateField k Ω} {g : ℝ≥0} {A : Subalgebra k Ω} {Ψ : Finset Ω} (hC : IsInductionInput κg K₀ T a M g A Ψ)
     {u₀ : Ω} {r₀ : ℝ≥0} (hr0 : 0 < r₀) (hr1 : r₀ < 1) (hGu : IsGaussTuple (normValuation Ω) M.val ![u₀] ![r₀])
     (ha' : IsGaussTuple (normValuation Ω) (adjoinTuple K₀ (Fin.append T ![u₀])).val a 1) :

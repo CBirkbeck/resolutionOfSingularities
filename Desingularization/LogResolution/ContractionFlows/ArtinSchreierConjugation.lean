@@ -64,7 +64,7 @@ lemma coeffNormLeOne_artinSchreierConj {p : ℕ} (hp : 0 < p) {v : Fin j → Des
 
 omit [IsUltrametricDist P] in
 lemma subst_artinSchreierConj_of_subst_eq_X {p : ℕ} (hp : 0 < p) {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv0 : ∀ m, constantCoeff (v m) = 0)
-    (hd0 : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
+    (_ : ∀ m, constantCoeff (d m) = 0) (hvd : ∀ m, subst v (d m) = X m) (a : Fin j) (π : P) (n : Fin j) :
     subst (artinSchreierLevelMap p v a π) (d n) = artinSchreierSubst p a π n := by
   unfold artinSchreierLevelMap
   rw [← subst_subst hv0 (constantCoeff_artinSchreier hp a π), hvd n, subst_X_of_constantCoeff_eq_zero (constantCoeff_artinSchreier hp a π)]

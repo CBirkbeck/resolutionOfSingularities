@@ -10,7 +10,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     (hinjR : ∀ k : ℕ, ∃ ε : ℝ≥0, 0 < ε ∧ ∀ f : R, w (f : Ω) < ε → f ∈ (Ideal.span {x : R | w (x : Ω) < 1}) ^ k)
     (hinj : ∀ k : ℕ, ∃ ε : ℝ≥0, 0 < ε ∧ ∀ f : R', w (f : Ω) < ε → f ∈ (Ideal.span {x : R' | w (x : Ω) < 1}) ^ k)
     {r : ℕ} (bd : Fin r → Ω) (τ : AdicCompletionMembership.completionSubring w R hRw →+* PowerSeries Ω) (U' T1 a' ψ : Ω) (j : ℕ)
-    (hr0 : 0 < w U') (hU1 : w U' < 1) (hT1mem : T1 ∈ R') (ha' : a' ∈ R) (hψ : ψ ≠ 0)
+    (hr0 : 0 < w U') (hU1 : w U' < 1) (hT1mem : T1 ∈ R') (ha' : a' ∈ R) (_ : ψ ≠ 0)
     (hτc : ∀ g, ExchangeSeries.CoeffsIn (adicCompletion w R') (τ g))
     (hτT : ∀ g : AdicCompletionMembership.completionSubring w R hRw, ValuationHasSum w (fun i => PowerSeries.coeff i (τ g) * U' ^ i) g)
     (hcont : ∀ ε : ℝ≥0, 0 < ε → ∃ η : ℝ≥0, 0 < η ∧ ∀ g : AdicCompletionMembership.completionSubring w R hRw, w (g : Ω) < η →

@@ -140,7 +140,7 @@ theorem finrank_sup_spanFrobeniusImage_add_finrank_le (W' V' : Submodule E Rg) [
   omega
 
 theorem linearIndependentMod_pow_of_finrank_le (W V' W' V'' : Submodule E Rg) [FiniteDimensional E V'] [FiniteDimensional E W']
-    [FiniteDimensional E V''] (hWV : W ≤ V') (hW'V : W' ≤ V'') (hFW : spanFrobeniusImage p W ≤ W')
+    [FiniteDimensional E V''] (hWV : W ≤ V') (_ : W' ≤ V'') (hFW : spanFrobeniusImage p W ≤ W')
     (hV : V'' ≤ W' ⊔ spanFrobeniusImage p V')
     (hdim : finrank E V' + finrank E W' ≤ finrank E V'' + finrank E W)
     {ι : Type*} [Fintype ι] (x : ι → Rg) (hxV : ∀ i, x i ∈ V') (hx : LinearIndependentMod W x) :

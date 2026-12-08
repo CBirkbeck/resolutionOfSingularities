@@ -108,7 +108,7 @@ theorem exists_sum_mul_pow_of_iterate_eq_zero {A : Type*} [CommRing A] {p : ℕ}
   exact hf'
 
 theorem eq_zero_of_sum_mul_pow_eq_zero {A : Type*} [CommRing A] {p : ℕ} [Fact p.Prime] [CharP A p] (S : Subring A) (d : A →+ A)
-    (hd : ∀ x ∈ S, d x ∈ S) (hleib : ∀ x ∈ S, ∀ y ∈ S, d (x * y) = d x * y + x * d y)
+    (_ : ∀ x ∈ S, d x ∈ S) (hleib : ∀ x ∈ S, ∀ y ∈ S, d (x * y) = d x * y + x * d y)
     (y : A) (hy : y ∈ S) (hdy : d y = 1) (c : Fin p → A) (hc : ∀ a, c a ∈ S ∧ d (c a) = 0)
     (h : ∑ a, c a * y ^ (a : ℕ) = 0) : c = 0 := by
   let c' : ℕ → A := fun n => if hn : n < p then c ⟨n, hn⟩ else 0

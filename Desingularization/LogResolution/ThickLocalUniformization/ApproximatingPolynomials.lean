@@ -10,7 +10,7 @@ theorem norm_sub_le_max_norm_sub (a b c : Ω) : ‖a - c‖ ≤ max ‖a - b‖ 
   have : a - c = (a - b) + (b - c) := by ring
   rw [this]; exact IsUltrametricDist.norm_add_le_max _ _
 
-theorem norm_mul_sub_mul_le {a b a' b' : Ω} {A B θ : ℝ} (hθ : 0 ≤ θ) (hA : 1 ≤ A) (hB : 1 ≤ B) (ha : ‖a‖ ≤ A)
+theorem norm_mul_sub_mul_le {a b a' b' : Ω} {A B θ : ℝ} (hθ : 0 ≤ θ) (hA : 1 ≤ A) (_ : 1 ≤ B) (ha : ‖a‖ ≤ A)
     (hb : ‖b'‖ ≤ B) (h1 : ‖a - a'‖ ≤ A * θ) (h2 : ‖b - b'‖ ≤ B * θ) : ‖a * b - a' * b'‖ ≤ A * B * θ := by
   refine (norm_sub_le_max_norm_sub _ (a * b') _).trans (max_le ?_ ?_)
   · rw [← mul_sub, norm_mul, mul_assoc]

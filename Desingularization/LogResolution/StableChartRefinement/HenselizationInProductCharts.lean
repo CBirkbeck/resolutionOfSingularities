@@ -57,7 +57,7 @@ theorem pointsExtendToHenselization (_hw : ∀ c : k, c ≠ 0 → normValuation 
   let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
   exact ⟨F, z₀, e1, (IsPresentedFunction.groundIn_iff_overField (isFFiniteSubfield_of_isCenterOfFiniteType hG) hκ fun _ => rfl).2 e2, e3⟩
 
-theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : HenselianFunctionValuesMemHenselization k Ω := by
+theorem henselianFunctionValuesMemHenselization (_ : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : HenselianFunctionValuesMemHenselization k Ω := by
   obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   intro κ K C hG A _ gA I F a₀ π hF hπ hI hl
   by_cases hg : IsGround gA

@@ -84,9 +84,9 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M] (K1 : Subfield M)
 def seqSubringOfSubfield (Rg : Subring (ℕ → M)) : Subring Rg where
   carrier := {x | ∀ n, (x : ℕ → M) n ∈ K1}
   mul_mem' hx hy n := K1.mul_mem (hx n) (hy n)
-  one_mem' n := K1.one_mem
+  one_mem' _ := K1.one_mem
   add_mem' hx hy n := K1.add_mem (hx n) (hy n)
-  zero_mem' n := K1.zero_mem
+  zero_mem' _ := K1.zero_mem
   neg_mem' hx n := K1.neg_mem (hx n)
 
 def limitSubringOfSubfield (Rg : Subring (ℕ → M)) (π : Rg →+* K) : Subring K := (seqSubringOfSubfield K1 Rg).map π

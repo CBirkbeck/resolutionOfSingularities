@@ -35,7 +35,7 @@ theorem centerSubalgebra_isUnit_of_valuation_eq_one {B : Subalgebra k Ω} (x : l
   simp [hx0]
 
 theorem valuation_le_one_of_mem_adjoin (hw : ImmediateExtensions.IsTrivialOnBase k Ω w) {s : Set Ω} (hs : ∀ x ∈ s, w x ≤ 1) :
-    ∀ x ∈ Algebra.adjoin k s, w x ≤ 1 := fun x hx =>
+    ∀ x ∈ Algebra.adjoin k s, w x ≤ 1 := fun _ hx =>
   (Algebra.adjoin_le (S := valuationSubalgebra hw) (fun y hy => hs y hy)) hx
 
 end

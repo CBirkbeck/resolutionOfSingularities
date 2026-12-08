@@ -45,7 +45,7 @@ lemma mem_linearPartCosts_of_linearPartSeminorm_lt {y : Fin n → P} {c : ℝ} (
   obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX hp y) h
   exact ⟨h0.trans hlt.le, f, hf.mono hlt.le, hf0, hf1⟩
 
-lemma linearPartSeminorm_le_of_forall_lt {y : Fin n → P} {a : ℝ} (ha : 0 ≤ a) (h : ∀ c, a < c → c ∈ linearPartCosts v Θ p y) :
+lemma linearPartSeminorm_le_of_forall_lt {y : Fin n → P} {a : ℝ} (_ : 0 ≤ a) (h : ∀ c, a < c → c ∈ linearPartCosts v Θ p y) :
     linearPartSeminorm v Θ p y ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => linearPartSeminorm_le (h c hc)
 

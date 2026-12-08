@@ -48,8 +48,8 @@ theorem tensorSpectrumConnected_singleton_of_isImmediate {p : ℕ} (hOne : Tenso
 theorem tensorSpectrumConnected_of_isImmediate {p : ℕ} (hOne : TensorConnectedOfSimpleAdjoin.{u} p) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})
     {C : Type u} [NormedField C] [NormedAlgebra C M] (hC : IsCompleteAlgClosedBase p C) (h : IsImmediate (M := M) C) :
     TensorSpectrumConnected C M :=
-  tensorSpectrumConnected_of_hereditary_singleton hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun C _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
-    (fun C _ _ hC hc a => tensorSpectrumConnected_singleton_of_isImmediate hOne hC hc a) hC h
+  tensorSpectrumConnected_of_hereditary_singleton hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun _ _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
+    (fun _ _ _ hC hc a => tensorSpectrumConnected_singleton_of_isImmediate hOne hC hc a) hC h
 
 end
 end Desingularization.LogResolution.AlgClosedValuedFields.TowerConnectedness

@@ -45,7 +45,7 @@ theorem toricResolution_of_toricHypotheses (hI : MixedCharResolutionToricHypothe
       (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.formallyEtaleOfRelativelyPerfect.{u, u} p) hI.complRelPerf Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.formallyEtale_of_formallyEtale_mod_nilpotent.{u, u, u})
     (hI.tChartBaseC Λ red e m s t φ hB)
 
-theorem chartExists_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) (hB : FrobeniusLiftBase Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartOfNatCastNeZero Λ :=
+theorem chartExists_of_toricHypotheses (_ : MixedCharResolutionToricHypotheses p κ) (_ : FrobeniusLiftBase Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ExistsStrictChartOfNatCastNeZero Λ :=
   Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.existsStrictChartOfNatCastNeZero_of_pBasisSpreadsOut (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatPAdicLiftExists p) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LocalTiltPresentation.localTiltExists Λ)
     (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p)
 

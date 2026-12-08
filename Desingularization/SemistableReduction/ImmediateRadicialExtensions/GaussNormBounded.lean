@@ -26,7 +26,7 @@ theorem gaussNormBounded_mul (hΛ : 0 < Λ) {F G : PowerSeries P} {B₁ B₂ : �
     _ ≤ B₁ * B₂ := mul_le_mul (hF p.1) (hG p.2) (by positivity) h₁
 
 omit [IsUltrametricDist P] in
-theorem gaussNormBounded_one (hΛ : 0 < Λ) : GaussNormBounded Λ (1 : PowerSeries P) 1 := by
+theorem gaussNormBounded_one (_ : 0 < Λ) : GaussNormBounded Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
   split_ifs with h
@@ -82,7 +82,7 @@ theorem arcCoeffsMovedLe_of_basis_moved_le (η : K →ₐ[k] P) (φ : K →ₐ[k
     (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K)
     (hsep : ∀ g : K, IsSeparable (IntermediateField.adjoin k (Set.range τ)) g)
     (hTc : ∀ g, constantCoeff (T g) = g) (hT : ∀ i, T (τ i) = C (τ i) + X i)
-    (c₁ c' : ℝ) (hc' : 0 ≤ c') (hc1 : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
+    (c₁ c' : ℝ) (hc' : 0 ≤ c') (_ : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
     (hTay : ∀ g (I : Fin n →₀ ℕ),
       ‖η (coeff I (T g))‖ * ∏ i, ‖η (τ i)‖ ^ I i ≤ c₁ ^ (2 * I.degree) * ‖η g‖)
     (h : P ≃ₐ[k] P) (hfix : ∀ g, h (η g) = η g)

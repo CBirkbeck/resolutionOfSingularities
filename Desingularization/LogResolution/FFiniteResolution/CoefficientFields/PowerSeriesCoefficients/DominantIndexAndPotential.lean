@@ -458,7 +458,7 @@ theorem expansionPolynomial_comp_X_add_C (Pk : ℕ → Polynomial Ω) (K j : ℕ
   rw [mul_comp, pow_comp, sub_comp, X_pow_comp, C_comp, add_pow_char_pow, ← C_pow, hβ, add_sub_cancel_right,
     ← pow_mul]
 
-theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (hq : 0 < q) (hA : ∀ k, (A k).natDegree < q) (k i : ℕ)
+theorem coeff_sum_mul_X_pow_mul_add (A : ℕ → Polynomial Ω) (K q : ℕ) (_ : 0 < q) (hA : ∀ k, (A k).natDegree < q) (k i : ℕ)
     (hi : i < q) :
     (∑ k' ∈ Finset.range (K + 1), A k' * X ^ (q * k')).coeff (q * k + i) =
       if k ≤ K then (A k).coeff i else 0 := by
@@ -537,7 +537,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] [IsAlgClosed Ω] (w : Valuation Ω ℝ≥0)
 
 theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomial Ω) (K j : ℕ) (a' β : Ω) (hβ : β ^ p ^ j = a') {r : ℝ≥0} (hr : 0 < r)
-    (hdeg : ∀ k, (Pk k).natDegree < p ^ j) (hK : ∀ k, K < k → Pk k = 0) (hmon : (Pk K).Monic)
+    (hdeg : ∀ k, (Pk k).natDegree < p ^ j) (_ : ∀ k, K < k → Pk k = 0) (hmon : (Pk K).Monic)
     (hfar : ∀ k ρ, Pk k ≠ 0 → (Pk k).eval ρ = 0 → r < w (ρ - β)) (k : ℕ) (htop : IsLargestDominantIndex w Pk K β (r ^ p ^ j) k) :
     Multiset.card (((expansionPolynomial Pk K (p ^ j) a').comp (X + C β)).roots.filter (fun τ => w τ ≤ r)) = p ^ j * k ∧
       (expansionPolynomial Pk K (p ^ j) a').comp (X + C β) ≠ 0 := by

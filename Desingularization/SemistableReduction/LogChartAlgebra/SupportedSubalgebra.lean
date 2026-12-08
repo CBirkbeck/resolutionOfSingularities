@@ -121,7 +121,7 @@ noncomputable def evalAlgHom (e : Fin r → Kˣ) (y : Fin c → K) (W : Fin d �
   AddMonoidAlgebra.lift k K (ExponentMonoid r c d)
     { toFun := fun t => evalMonomial e y W (Multiplicative.toAdd t)
       map_one' := evalMonomial_zero e y W
-      map_mul' := fun s t => evalMonomial_add e y W _ _ }
+      map_mul' := fun _ _ => evalMonomial_add e y W _ _ }
 
 theorem evalAlgHom_apply (e : Fin r → Kˣ) (y : Fin c → K) (W : Fin d → K) (x : ModelRing k r c d) :
     evalAlgHom (k := k) e y W x = Finsupp.linearCombination k (evalMonomial e y W) x.coeff := by

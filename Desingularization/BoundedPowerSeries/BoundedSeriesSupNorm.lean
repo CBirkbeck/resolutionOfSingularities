@@ -37,7 +37,7 @@ noncomputable def supNorm : RingNorm (boundedSeries σ P) where
   toFun f := Desingularization.NonarchimedeanAnalysis.supNorm (f : MvPowerSeries σ P)
   map_zero' := supNorm_zero
   add_le' f g := (supNorm_add_le f.2 g.2).trans (max_le_add_of_nonneg (supNorm_nonneg _) (supNorm_nonneg _))
-  neg' f := supNorm_neg _
+  neg' _ := supNorm_neg _
   mul_le' f g := supNorm_mul_le f.2 g.2
   eq_zero_of_map_eq_zero' f h := Subtype.ext (eq_zero_of_supNorm_eq_zero f.2 h)
 

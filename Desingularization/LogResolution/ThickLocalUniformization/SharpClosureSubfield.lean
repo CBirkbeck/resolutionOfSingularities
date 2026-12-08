@@ -92,7 +92,7 @@ theorem mem_sharpClosure_of_simple_root_of_one_unknown {μ : Type} [Fintype μ] 
     (hi : ∀ v w : (Unit ⊕ Empty) → Ω, v (.inl ()) = z → directionalDeriv L.subtype (Sum.elim v c) (Sum.elim w 0) G = 0 →
       w (.inl ()) = 0) : z ∈ sharpClosure κ L :=
   mem_sharpClosure_of_nondegenerate_zero_with_params (ι := Unit) (ρ := Empty) (ν := fun _ => Empty) c hc (fun l => l.elim) (fun l => l.elim) (fun _ => G) (fun _ => z)
-    (fun _ => hz) (fun l => l.elim) (fun _ => h0 _ rfl) (fun u hu => funext fun _ => hi _ _ rfl (hu ())) ()
+    (fun _ => hz) (fun l => l.elim) (fun _ => h0 _ rfl) (fun _ hu => funext fun _ => hi _ _ rfl (hu ())) ()
 
 theorem mem_sharpClosure_of_mem {z : Ω} (hz : z ∈ L) : z ∈ sharpClosure κ L :=
   mem_sharpClosure_of_simple_root_of_one_unknown (μ := Empty) (fun m => m.elim) (fun m => m.elim) z (subset_closure hz) (X (.inl (.inl ())) - C ⟨z, hz⟩)

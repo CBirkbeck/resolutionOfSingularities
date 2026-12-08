@@ -106,7 +106,7 @@ theorem adjoin_le_comap_nonconstCoeffMulSubalgebra : Algebra.adjoin k (i '' (Alg
     exact Subalgebra.mul_mem _ (C_mem_nonconstCoeffMulSubalgebra _ Cx.div_pow_mem_adjoin) (Subalgebra.pow_mem _ (inv_mem_nonconstCoeffMulSubalgebra_and_mul_inv hU hU1).1 _)
 
 theorem preservesCoeffs : PreservesCoeffs ψ (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) : Set K') :=
-  fun f hf => (Cx.adjoin_le_comap_nonconstCoeffMulSubalgebra hf).1
+  fun _ hf => (Cx.adjoin_le_comap_nonconstCoeffMulSubalgebra hf).1
 
 theorem coeff_div_mem_adjoin : ∀ f ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}), ∀ d, d ≠ 0 →
     coeff d (ψ f) / (v / i h ^ N) ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) := by

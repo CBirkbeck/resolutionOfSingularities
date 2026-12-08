@@ -8,7 +8,7 @@ universe u
 section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
-lemma mul_mem_spanIn_pow_mul {R R₀ : Subalgebra k K} (hle : R ≤ R₀) {P B : Set K} {n : ℕ} {p q : K}
+lemma mul_mem_spanIn_pow_mul {R R₀ : Subalgebra k K} (_ : R ≤ R₀) {P B : Set K} {n : ℕ} {p q : K}
     (hp : p ∈ (Submodule.span R₀ (Desingularization.LogRegularModels.spanIn R₀ P) ^ n : Submodule R₀ K)) (hq : q ∈ Desingularization.LogRegularModels.spanIn R₀ B) :
     p * q ∈ Desingularization.LogRegularModels.spanIn R₀ (Desingularization.LogRegularModels.spanIn R {x | ∃ a ∈ ((Submodule.span R P ^ n : Submodule R K) : Set K),
       ∃ b ∈ B, x = a * b}) := by

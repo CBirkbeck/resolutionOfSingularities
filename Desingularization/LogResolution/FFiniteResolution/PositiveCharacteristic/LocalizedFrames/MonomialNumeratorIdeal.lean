@@ -29,7 +29,7 @@ set_option maxHeartbeats 1000000 in
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isGeneratedByMonomials_numeratorIdeal_scaledIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) {u : D.B.Point} (hu : u ∈ D.B.F.tube D.B.space)
     (hlu : D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1)) {ys y' x3 : Subalgebra k D.B.K}
-    (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys) (hy' : IsCenterOnBlowup D.B.F D.s' u y') (dy'ys : Dominates y' ys)
+    (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys) (_ : IsCenterOnBlowup D.B.F D.s' u y') (dy'ys : Dominates y' ys)
     (hx3 : IsCenterOnBlowup D.B.F D.weightedLevelRefinedIdeal u x3) (d3 : Dominates x3 y') :
     ∃ ga gc gs' : D.B.K, IsGeneratedByMonomials D.B.space D.B.F.π D.a x3 {ga} ∧ IsGeneratedByMonomials D.B.space D.B.F.π D.c x3 {gc} ∧
       IsGeneratedByMonomials D.B.space D.B.F.π D.s' x3 {gs'} ∧ (1 : D.B.K) ∈ monomials D.B.boundaryIdeal x3 ∧

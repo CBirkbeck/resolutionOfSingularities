@@ -29,7 +29,7 @@ lemma coeffNormBounded_one {ρ : ℝ} {N : ℕ} (hρ : 0 ≤ ρ) : CoeffNormBoun
     simp
   · simp [hρ]
 
-lemma CoeffNormBounded.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
+lemma CoeffNormBounded.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (_ : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
     (hF : CoeffNormBounded ρ N F) (hG : CoeffNormBounded ρ N G) : CoeffNormBounded ρ N (F * G) := by
   classical
   intro e

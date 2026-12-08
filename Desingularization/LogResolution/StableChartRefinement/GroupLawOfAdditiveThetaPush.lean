@@ -53,7 +53,7 @@ theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N
   rwa [append_one_one] at this
 
 theorem hasGroupLaw_of_thetaPushAdditive (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (hN2 : ThetaPushAdditive Y)
-    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) (hϑn : ∀ f, ‖ϑ f‖ = ‖pushedPoint Y f‖)
+    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : centerSubring X.C₁, ϑ b = thetaPush X true (pushedPoint Y) Y.u Y.c b) (_ : ∀ f, ‖ϑ f‖ = ‖pushedPoint Y f‖)
     (Θp : AutomorphismFamily Y.pushedGround Y.Q.fieldRange (Fin.append a Y.c)) (hg : ∀ f : K, Θp.g (pushedPoint Y f) = ϑ f) (hgu : Θp.g Y.u = Y.u) :
     Θp.HasGroupLaw := by
   classical

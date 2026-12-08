@@ -33,7 +33,7 @@ theorem coe_codRestrict_apply {R : Type*} [Ring R] (f : R →+* K) (s : Subalgeb
 end FacePrimes
 
 theorem radicalOfFaceComplementIsPrime_of_logChartFace (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hGC : ExistsLogChartNearPoint k)
-    (hCF : LogChartFaceGeneralization k) : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.RadicalOfFaceComplementIsPrime k := by
+    (_ : LogChartFaceGeneralization k) : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.RadicalOfFaceComplementIsPrime k := by
   intro K _ _ π R hR C F hFQ hface
   obtain ⟨A₀, hA₀, hRA₀⟩ := hR
   have hRpt : IsPoint R := ⟨A₀, hA₀, hRA₀⟩

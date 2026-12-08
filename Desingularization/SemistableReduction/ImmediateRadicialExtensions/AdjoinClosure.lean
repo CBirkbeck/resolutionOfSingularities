@@ -17,10 +17,10 @@ def adjoinClosure (K₀ : Subfield Ω) {e : ℕ} (s : Fin e → Ω) : Subfield �
 variable {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
 
 omit [IsUltrametricDist Ω] in
-theorem adjoinSubfield_le_adjoinClosure : adjoinSubfield K₀ s ≤ adjoinClosure K₀ s := fun x hx => subset_closure hx
+theorem adjoinSubfield_le_adjoinClosure : adjoinSubfield K₀ s ≤ adjoinClosure K₀ s := fun _ hx => subset_closure hx
 
 omit [IsUltrametricDist Ω] in
-theorem le_adjoinClosure : K₀ ≤ adjoinClosure K₀ s := fun x hx => adjoinSubfield_le_adjoinClosure (le_sup_left (a := K₀) hx)
+theorem le_adjoinClosure : K₀ ≤ adjoinClosure K₀ s := fun _ hx => adjoinSubfield_le_adjoinClosure (le_sup_left (a := K₀) hx)
 
 omit [IsUltrametricDist Ω] in
 theorem apply_mem_adjoinClosure (i : Fin e) : s i ∈ adjoinClosure K₀ s :=

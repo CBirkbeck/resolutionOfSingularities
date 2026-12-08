@@ -6,7 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {σ : Type}
 
-lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {ρ : σ → ℝ} (hρ : ∀ i, 0 ≤ ρ i) : gaussNorm w ρ (1 : MvPowerSeries σ K) = 1 := by
+lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {ρ : σ → ℝ} (_ : ∀ i, 0 ≤ ρ i) : gaussNorm w ρ (1 : MvPowerSeries σ K) = 1 := by
   classical
   have hc : ∀ d, gaussNormTerm w ρ 1 d = if d = 0 then 1 else 0 := fun d => by
     unfold gaussNormTerm; rw [coeff_one]; split_ifs with hd

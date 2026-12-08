@@ -13,7 +13,7 @@ noncomputable def boundedDimSystems (L : CommutativeAlgebraHypotheses k) (Fm : F
   n Y := (Y.1.A ∅).effectiveDim
   j Y := (Y.1.A ∅).rank
   cod Y m := (Y.1.A ∅).HasCodimLE m
-  cod_dim Y := h0 _
+  cod_dim _ := h0 _
   G Y := toPointwiseCalculus L Fm C Y.1
   noPrinc _ _ _ _ _ h := h
   adm Y := (Y.1.A ∅).IsAdmissible

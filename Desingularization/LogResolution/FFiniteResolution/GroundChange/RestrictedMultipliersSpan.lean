@@ -71,7 +71,7 @@ lemma isRestricted_pow {f : MvPowerSeries σ E} (hf : Desingularization.Nonarchi
   | zero => rw [pow_zero]; exact isRestricted_one
   | succ n ih => rw [pow_succ]; exact isRestricted_mul ih hf
 
-lemma supNorm_pow_succ_le {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hf1 : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1) (n : ℕ) :
+lemma supNorm_pow_succ_le {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (_ : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ 1) (n : ℕ) :
     Desingularization.NonarchimedeanAnalysis.supNorm (f ^ (n + 1)) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f ^ (n + 1) := by
   induction n with
   | zero => simp
@@ -81,7 +81,7 @@ lemma supNorm_pow_succ_le {f : MvPowerSeries σ E} (hf : Desingularization.Nonar
       (mul_le_mul_of_nonneg_right ih (supNorm_nonneg f))
 
 omit [IsUltrametricDist E] in
-lemma tendsToZeroCofinite_of_norm_le_geometric {ι : Type*} {t : ℕ → E} {K : ℝ} (hK0 : 0 ≤ K) (h : ∀ n, ‖t n‖ ≤ K * (1 / 2) ^ n) : TendsToZeroCofinite t := by
+lemma tendsToZeroCofinite_of_norm_le_geometric {t : ℕ → E} {K : ℝ} (hK0 : 0 ≤ K) (h : ∀ n, ‖t n‖ ≤ K * (1 / 2) ^ n) : TendsToZeroCofinite t := by
   intro δ hδ
   obtain ⟨N, hN⟩ : ∃ N : ℕ, K * (1 / 2) ^ N < δ := by
     rcases le_or_gt K 0 with hK | hK
@@ -204,7 +204,7 @@ theorem memSpanRestrictedMultipliers_of_forall_supNorm_sub_le [CompleteSpace E] 
       rw [inv_mul_eq_div, le_div_iff₀ hpos]
       exact h1.trans (hDle k)
   have hnull : ∀ l J, TendsToZeroCofinite fun k => coeff J (c' k l) := fun l J =>
-    tendsToZeroCofinite_of_norm_le_geometric (ι := ℕ) (hK0 l) fun k => (norm_coeff_le_supNorm (hc'r k l) J).trans (hc'le k l)
+    tendsToZeroCofinite_of_norm_le_geometric (hK0 l) fun k => (norm_coeff_le_supNorm (hc'r k l) J).trans (hc'le k l)
   set Cl : Fin t → MvPowerSeries (Fin r) E := fun l => fun J => ∑' k, coeff J (c' k l) with hCl
   have hCcoeff : ∀ l J, coeff J (Cl l) = ∑' k, coeff J (c' k l) := fun l J => rfl
   have hClr : ∀ l, Desingularization.NonarchimedeanAnalysis.IsRestricted (Cl l) := by
@@ -253,7 +253,7 @@ theorem memSpanRestrictedMultipliers_of_forall_supNorm_sub_le [CompleteSpace E] 
       rw [hDeq k, map_sum]
       simp only [coeff_mul]
     have hDs : Summable fun k => coeff J (D k) :=
-      summable_of_tendsToZeroCofinite (tendsToZeroCofinite_of_norm_le_geometric (ι := ℕ) (K := 1) zero_le_one fun k =>
+      summable_of_tendsToZeroCofinite (tendsToZeroCofinite_of_norm_le_geometric (K := 1) zero_le_one fun k =>
         (norm_coeff_le_supNorm (isRestricted_sub (hAr (k+1)) (hAr k)) J).trans (by rw [one_mul]; exact hDle k))
     have hpart : ∀ N, ∑ k ∈ Finset.range N, coeff J (D k) = coeff J (A N) - coeff J (A 0) := by
       intro N

@@ -15,7 +15,7 @@ def weightedBlowupChart (O ξ : Subalgebra k K) (Jset : Set K) {r : ℕ} (x : Fi
 section
 variable {O ξ : Subalgebra k K} {Jset : Set K} {r : ℕ} {x : Fin r → K} {j : K} {e : ℕ}
 
-theorem le_blowupChart : O ≤ blowupChart O Jset j := fun z hz => Algebra.subset_adjoin (Or.inl hz)
+theorem le_blowupChart : O ≤ blowupChart O Jset j := fun _ hz => Algebra.subset_adjoin (Or.inl hz)
 
 theorem blowupChart_le_weightedBlowupChart : blowupChart O Jset j ≤ weightedBlowupChart O ξ Jset x j e :=
   Algebra.adjoin_mono (fun _ hz => Or.inl (Or.inl hz))
@@ -34,7 +34,7 @@ theorem div_mem_of_mem_spanIn {O C : Subalgebra k K} (hOC : O ≤ C) {S : Set K}
 theorem div_pow_mem_blowupChart (n : ℕ) : ∀ z ∈ (Submodule.span O Jset ^ n : Submodule O K), z / j ^ n ∈ blowupChart O Jset j :=
   fun z hz => div_pow_mem_adjoin_div n z hz
 
-theorem div_pow_mem_weightedBlowupChart (hξ : IsLocalSubalgebra ξ) (hOξ : O ≤ ξ) (hj : j ∈ Jset) (hj0 : j ≠ 0) :
+theorem div_pow_mem_weightedBlowupChart (hξ : IsLocalSubalgebra ξ) (hOξ : O ≤ ξ) (_ : j ∈ Jset) (_ : j ≠ 0) :
     ∀ h ∈ weightedBlowupIdeal (fun _ => Jset) (fun _ => Set.range x) (closureIdeal ξ) e (2 * e) O,
       h / j ^ (e + 2 * e + 1) ∈ weightedBlowupChart O ξ Jset x j e := by
   rw [weightedBlowupIdeal_eq_spanIn_mul_weightedBlowupSecondFactor]

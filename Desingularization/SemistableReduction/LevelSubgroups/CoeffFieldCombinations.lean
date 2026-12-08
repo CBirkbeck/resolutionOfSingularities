@@ -40,7 +40,7 @@ lemma CoeffFieldCombination.one_expansion : (CoeffFieldCombination.one S).expans
 noncomputable def CoeffFieldCombination.mul (ρ σ : S.CoeffFieldCombination) : S.CoeffFieldCombination :=
   ⟨ρ.r * σ.r, fun i => ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2,
     fun i => ρ.h (finProdFinEquiv.symm i).1 * σ.h (finProdFinEquiv.symm i).2,
-    fun i => S.K'.mul_mem (ρ.hc _) (σ.hc _)⟩
+    fun _ => S.K'.mul_mem (ρ.hc _) (σ.hc _)⟩
 
 lemma CoeffFieldCombination.mul_value (ρ σ : S.CoeffFieldCombination) : (ρ.mul σ).value = ρ.value * σ.value := by
   show ∑ i : Fin (ρ.r * σ.r), ρ.c (finProdFinEquiv.symm i).1 * σ.c (finProdFinEquiv.symm i).2 *
@@ -80,7 +80,7 @@ lemma CoeffFieldCombination.sub_expansion (ρ σ : S.CoeffFieldCombination) : (�
 noncomputable def CoeffFieldCombination.linearCombination {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.CoeffFieldCombination) : S.CoeffFieldCombination :=
   ⟨∑ i, (ρ i).r, fun j => x (finSigmaFinEquiv.symm j).1 * (ρ _).c (finSigmaFinEquiv.symm j).2,
     fun j => (ρ _).h (finSigmaFinEquiv.symm j).2,
-    fun j => S.K'.mul_mem (hx _) ((ρ _).hc _)⟩
+    fun _ => S.K'.mul_mem (hx _) ((ρ _).hc _)⟩
 
 lemma CoeffFieldCombination.linearCombination_value {d : ℕ} (x : Fin d → P) (hx : ∀ i, x i ∈ S.K') (ρ : Fin d → S.CoeffFieldCombination) :
     (CoeffFieldCombination.linearCombination x hx ρ).value = ∑ i, x i * (ρ i).value := by

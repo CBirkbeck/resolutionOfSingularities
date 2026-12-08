@@ -18,7 +18,7 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra k K) (x : K) (hx : IsInt
   exact isIntegral_trans x hx
 
 omit [FaithfulSMul k K] in
-theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra R) (h : R' ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec R)
+theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra R) (h : R' ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spec R)
     (hd : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Dominates R' R) : R' = R := by
   refine le_antisymm (fun y hy => ?_) hd.1
   obtain ⟨-, -, hy'⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 h

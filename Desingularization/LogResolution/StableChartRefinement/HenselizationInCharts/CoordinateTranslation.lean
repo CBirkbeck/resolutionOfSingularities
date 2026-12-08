@@ -145,7 +145,7 @@ noncomputable def shiftAction (P : L →ₐ[k] Ω) (s : Ω) : L →ₐ[k] Ω :=
   if h : ∃ Q, IsTranslateByCoord C j r hL i₀ P s Q ∧ Desingularization.AbsorbingWords.SameGraded P Q then h.choose else P
 
 theorem preservesValuation_comp_inclusion {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) :
-    PreservesValuation (normValuation Ω) (P.comp (inclusion (le_of_eq_adjoinTuple hL))) := fun f => hP _
+    PreservesValuation (normValuation Ω) (P.comp (inclusion (le_of_eq_adjoinTuple hL))) := fun _ => hP _
 
 variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω))
   [PerfectField k]

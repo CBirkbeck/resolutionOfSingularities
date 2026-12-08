@@ -14,7 +14,7 @@ universe u
 def ExistsHomogeneousLogCoord (k : Type u) [Field k] : Prop := ∀ {K : Type u} [Field K] [Algebra k K] {j} (G : Desingularization.LogRegularModels.TorusGrading k K j)
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (A R : Subalgebra k K) (S : Set K), Desingularization.LogRegularModels.IsAffineChart A → G.IsInvariant A → R ∈ Desingularization.LogRegularModels.spec A →
   Desingularization.LogRegularModels.nonUnits R = Desingularization.LogRegularModels.spanIn R {f | f ∈ A ∧ f ∈ Desingularization.LogRegularModels.nonUnits R ∧ IsHomogeneous G f} → S ⊆ A → (∀ f ∈ S, IsHomogeneous G f) → (∃ f ∈ S, f ≠ 0) →
-  π R = Desingularization.LogRegularModels.spanIn R S → ∀ c : LogCoordinatesFFinite R (π R), ∃ c' : LogCoordinatesFFinite R (π R), (∀ i, IsHomogeneous G (c'.e i : K)) ∧
+  π R = Desingularization.LogRegularModels.spanIn R S → ∀ _ : LogCoordinatesFFinite R (π R), ∃ c' : LogCoordinatesFFinite R (π R), (∀ i, IsHomogeneous G (c'.e i : K)) ∧
     ∀ i, IsHomogeneous G (c'.y i)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite

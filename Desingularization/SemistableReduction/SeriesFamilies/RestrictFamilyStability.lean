@@ -42,7 +42,7 @@ lemma restrictFamily_isStable (hB : SubalgebraSpectrumProperties k) (hK : CoeffP
   intro d
   exact (hIc.span (R := R') (I := Desingularization.LogRegularModels.spanIn R' (residueImageSet ρ (φ R)))).2.2.1 (Submodule.subset_span (h2 d))
 
-lemma restrictFamily_radius_eq_zero_or_mem_mono (hB : SubalgebraSpectrumProperties k) (hK : CoeffPreservationProperties k) (hAlg : CarrierBaseChange k) (hI : ResidueMapInducedPresentationProperties k) (hRB : NormalizedClosureProperties k) (hV : NormalVarietyProperties k)
+lemma restrictFamily_radius_eq_zero_or_mem_mono (hB : SubalgebraSpectrumProperties k) (hK : CoeffPreservationProperties k) (hAlg : CarrierBaseChange k) (hI : ResidueMapInducedPresentationProperties k) (hRB : NormalizedClosureProperties k) (_ : NormalVarietyProperties k)
     (hId : CoherentIdealProperties k)
     (hX : Desingularization.LogRegularModels.IsNormalVariety X) (hξ : ξ ∈ X) (hρ : IsResidueMap ξ ρ) (m : PresentationFamily X)
     (hex : ∀ i : {i : m.ι // m.A i ≤ ξ}, ∃ p', Induces ξ ρ (m.p i.1) p') {j : ℕ} (F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j)

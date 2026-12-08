@@ -44,7 +44,7 @@ def specializedParam (Z : LaterGaussExtension Y) (j : Fin Z.m) (c : Fin X.e → 
 def baseParam (Y : PushedValuation X) : Fin X.e → Ω := Y.s' / fun _ => Y.u
 
 def IsTrueForGenericSpecialization (Z : LaterGaussExtension Y) (j : Fin Z.m) (H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b))
-    (Φ : ∀ (c : Fin X.e → Polynomial k) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω), MonomialChart (normValuation Ω) ϑ.fieldRange → Subalgebra k Ω → Prop) :
+    (Φ : ∀ (_ : Fin X.e → Polynomial k) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω), MonomialChart (normValuation Ω) ϑ.fieldRange → Subalgebra k Ω → Prop) :
     Prop :=
   ∃ H : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b), ∀ c ϑ C' S, IsSpecializationData Z j H₀ c ϑ C' S → (∀ h ∈ H, ‖ϑ h‖ = ‖Z.Qb h‖) → Φ c ϑ C' S
 

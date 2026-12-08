@@ -340,7 +340,7 @@ section
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B : Subfield Y.T.K') (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K')
       (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
@@ -351,7 +351,7 @@ def ExistsClosedSeparableSimpleExtensionPairs : Prop := ForallDescentLevel k p .
     ∃ θ₁ : Y.T.K', IsSeparable B θ₁ ∧ IsClosed ((B ⊔ Subfield.closure {θ₁} : Subfield Y.T.K') : Set Y.T.K') ∧
       ForallIsometricEmbeddingPairs (B ⊔ Subfield.closure {θ₁}) fun _ _ i₁ i₂ => PairAgreesWithRelationCoeffs tK aK (fun a => ‖F.A a a‖⁻¹) mmK i₁ i₂
 
-def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ _ η _ t j hj} s e' Y => e' = 0 → j = s →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K') (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
       (∀ a, (tK a : P) = η (t (Fin.castLE hj a))) → (∀ r l, (aK r l : P) = F.a r l) →
@@ -361,7 +361,7 @@ def RestrictedPairsOfAmbientFieldSatisfyCondition : Prop := ForallDescentLevel k
       PairAgreesWithRelationCoeffs tK aK (fun a => ‖F.A a a‖⁻¹) mmK (φ₁.comp (Subfield.inclusion Y.T.le₂))
         (φ₂.comp (Subfield.inclusion Y.T.le₂))
 
-def KappaImageSubsetCoeffField : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def KappaImageSubsetCoeffField : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ G η _ _ j _} s e' Y => e' = 0 → j = s →
   ∀ x ∈ G.kap, η x ∈ Y.T.K'
 
 omit [Fact (Nat.Prime p)] in

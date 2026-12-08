@@ -119,7 +119,7 @@ theorem exists_monic_of_not_algebraicIndependentResidues_cons (hw : ∀ c : k, c
     exact R.mul_mem (hinv _ (hmem R W hWR _) hc) (hmem R W hWR _)
   · rw [eval_mul, eval_C, map_mul, map_inv₀, hc, inv_one, one_mul]; exact h2
 
-theorem bddAbove_card_algebraicIndependentResidues (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] :
+theorem bddAbove_card_algebraicIndependentResidues (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] :
     BddAbove {m | ∃ W : Fin m → Ω, Desingularization.AlgebraicIndependentResidues k w W} := by
   obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k Ω)
   refine ⟨n, fun m ⟨W, hW⟩ => ?_⟩
@@ -137,7 +137,7 @@ theorem exists_monic_of_algebraicIndependentResidues (hw : ∀ c : k, c ≠ 0 �
     omega
 
 theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) [Algebra.EssFiniteType k Ω] {R : Subalgebra k Ω}
-    (hR : ∀ f ∈ R, w f ≤ 1) (hinv : ∀ f ∈ R, w f = 1 → f⁻¹ ∈ R)
+    (hR : ∀ f ∈ R, w f ≤ 1) (_ : ∀ f ∈ R, w f = 1 → f⁻¹ ∈ R)
     (hint : ∀ f, w f ≤ 1 → ∃ G : Polynomial Ω, G.Monic ∧ (∀ i, G.coeff i ∈ R) ∧ w (G.eval f) < 1) :
     ∃ W : Fin (Desingularization.residueTrdeg k w) → Ω, (∀ l, W l ∈ R) ∧ Desingularization.AlgebraicIndependentResidues k w W := by
   classical

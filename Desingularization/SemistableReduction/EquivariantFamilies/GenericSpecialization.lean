@@ -73,7 +73,7 @@ theorem isTrueForGenericSpecialization_norm_sub_parameter_lt (Z : LaterGaussExte
   simpa using this
 
 theorem isTrueForGenericSpecialization_monomialCoordinates (Z : LaterGaussExtension Y) (j₀ : Fin Z.m) (D : Desingularization.HenselianFunctions.TranslationDynamics (Point Z) (Fin X.e → Ω)) (H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b))
-    (hc : StandingHypotheses Z D H₀) : IsTrueForGenericSpecialization Z j₀ H₀ fun _ ϑ C' S => ∀ π : S →ₐ[k] Ω, InUnitBall (normValuation Ω) S C'.x π →
+    (_ : StandingHypotheses Z D H₀) : IsTrueForGenericSpecialization Z j₀ H₀ fun _ ϑ C' S => ∀ π : S →ₐ[k] Ω, InUnitBall (normValuation Ω) S C'.x π →
       ∀ j (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b), Z.Qb f = Z.R₁.x j → ‖ϑ f‖ = ‖Z.R₁.x j‖ ∧ ϑ f ∈ C'.R ∧
         ∀ z : S, (z : Ω) = ϑ f → ‖π z - ϑ f‖ < ‖ϑ f‖ := by
   classical

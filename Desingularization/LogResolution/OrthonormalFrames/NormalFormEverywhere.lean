@@ -41,7 +41,7 @@ lemma hasNormDetectingFibers_at_full_level {ι : K →ₐ[k] P} {t : Fin n → K
   simp [MvPowerSeries.algebraMap_apply]
 
 lemma fiberCloseToConstant_at_full_level {ι : K →ₐ[k] P} {t : Fin n → K} (S : TangentModelData p ι t n) (s e' : ℕ) : HasFiberCloseToConstant k p S s e' :=
-  ⟨0, one_pos, fun b hb _ hj => absurd hb (not_lt.2 hj)⟩
+  ⟨0, one_pos, fun _ hb _ hj => absurd hb (not_lt.2 hj)⟩
 end
 
 section

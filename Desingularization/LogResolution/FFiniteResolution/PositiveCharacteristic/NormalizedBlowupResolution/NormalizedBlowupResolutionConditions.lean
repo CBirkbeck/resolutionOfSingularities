@@ -84,7 +84,7 @@ def IdealOfSheafEqSpanSectionsOnAffine : Prop := ∀ {K : Type u} [Field K] [Alg
 
 def IdealOfPushforwardEqSpanOnAffine : Prop := ∀ {K : Type u} [Field K] [Algebra k K] (S : Scheme.{u}) [IsIntegral S] [QuasiSeparatedSpace S]
   (M : FunctionFieldModel S k K) (hNF : NormalizationFinite k) (Jb : IdealSheaf k K) (hV : IsNormalSeparatedVariety (NormalizationModels.normalizationModel M hNF).space)
-  (hJb : IsCoherentIdeal (NormalizationModels.normalizationModel M hNF).space Jb) (U : S.Opens) (hU : IsAffineOpen U) (hη : genericPoint S ∈ U) (E : Set K),
+  (hJb : IsCoherentIdeal (NormalizationModels.normalizationModel M hNF).space Jb) (U : S.Opens) (_ : IsAffineOpen U) (hη : genericPoint S ∈ U) (E : Set K),
   E ⊆ SectionSubalgebras.sectionsSubalgebra M U hη → (∀ h ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization (SectionSubalgebras.sectionsSubalgebra M U hη), ∀ e ∈ E, h * e ∈ E) →
   (∀ x' : NormalizationModels.normalization S, NormalizationModels.normalizationMap S x' ∈ U → Jb ((NormalizationModels.normalizationModel M hNF).stalkSubalgebra x') = spanIn ((NormalizationModels.normalizationModel M hNF).stalkSubalgebra x') E) →
   ∀ x ∈ U, M.idealOfSheaf ((SectionSubalgebras.idealSheaf (NormalizationModels.normalizationModel M hNF) hV hJb).map (NormalizationModels.normalizationMap S)) (M.stalkSubalgebra x) = spanIn (M.stalkSubalgebra x) E

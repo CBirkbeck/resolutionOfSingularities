@@ -29,7 +29,7 @@ theorem eq_on_adjoin_of_eq_on_algebraMap {L : Type u} [CommRing L] (S : Set K)
       _ = (φ x * φ x⁻¹) * ψ x⁻¹ := by rw [← hx]; ring
       _ = ψ x⁻¹ := by rw [h1, one_mul]
 
-theorem expansion_map_eq_rename_mapCoeffs (hB : PowerSeriesHomExtensionLaws k) (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e (σ b)) : Set K') = cubeGradedPiece i G v l e)
+theorem expansion_map_eq_rename_mapCoeffs (_ : PowerSeriesHomExtensionLaws k) (hpc : ∀ l e, (G'.pc (fun b => Sum.elim l e (σ b)) : Set K') = cubeGradedPiece i G v l e)
     (hN : tor.N = j) (hN' : tor'.N = j')
     (hτ : ∀ l : Fin j → ℤ, ∀ f ∈ G.pc l, tor.τ f * ∏ b : Fin tor.N, (1 + X b) ^ (-l (Fin.cast hN b)).toNat =
       C f * ∏ b : Fin tor.N, (1 + X b) ^ (l (Fin.cast hN b)).toNat)

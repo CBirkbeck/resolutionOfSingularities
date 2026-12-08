@@ -168,7 +168,7 @@ noncomputable def FiniteRepresentation.twistedValue (g : P ≃ₐ[k] P) (ρ : Fi
 
 lemma sum_smul_mem_tensorSpan {ι : Type} [Fintype ι] (c : ι → P) (h : ι → L) :
     ∑ i, c i • Ψ (h i) ∈ tensorSpan Ψ :=
-  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (apply_mem_tensorSpan Ψ _)
+  Submodule.sum_mem _ fun _ _ => Submodule.smul_mem _ _ (apply_mem_tensorSpan Ψ _)
 
 lemma exists_finiteRepresentation_value_eq {x : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ) : ∃ ρ : FiniteRepresentation L P, ρ.value Ψ = x := by
   induction hx using Submodule.span_induction with
@@ -292,7 +292,7 @@ lemma preservesSupNorm_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : PreservesSupNorm 
   rw [← h₂ r c h, ← h₁ r (fun s => g₂ (c s)) h]; rfl
 
 omit [IsUltrametricDist P] in
-lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun r c h => rfl
+lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun _ _ _ => rfl
 
 omit [IsUltrametricDist P] in
 lemma preservesSupNorm_inv {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) : PreservesSupNorm Ψ g⁻¹ := by

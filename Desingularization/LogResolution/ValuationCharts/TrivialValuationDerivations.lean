@@ -9,12 +9,12 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.IsPerfectPrimeF
   {w : Valuation Ω ℝ≥0}
 
 omit [IsAlgClosed Ω] in
-theorem chartIsIntegrallyClosed_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : ChartIsIntegrallyClosed k Ω w := by
+theorem chartIsIntegrallyClosed_of_isTrivialOn (_ : Henselization.IsTrivialOn k Ω w) : ChartIsIntegrallyClosed k Ω w := by
   obtain ⟨p, hp, hc, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.chartIntegrallyClosed_of_charP p hk
 
 omit [IsAlgClosed Ω] in
-theorem dualDerivationsExistUnique_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : DualDerivationsExistUnique k Ω w := by
+theorem dualDerivationsExistUnique_of_isTrivialOn (_ : Henselization.IsTrivialOn k Ω w) : DualDerivationsExistUnique k Ω w := by
   obtain ⟨p, hp, hc, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk
 

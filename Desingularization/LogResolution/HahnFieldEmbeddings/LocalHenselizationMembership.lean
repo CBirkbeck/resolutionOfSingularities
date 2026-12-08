@@ -25,7 +25,7 @@ theorem mem_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : Valu
   exact hf
 
 theorem centerRing_le_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) L) (S : Subalgebra k Ω)
-    (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) C'.R) : C'.R ≤ S := fun f hf => mem_of_coe_eq_localHenselization C' S hS
+    (hS : (S : Set Ω) = localHenselization κg (normValuation Ω) C'.R) : C'.R ≤ S := fun _ hf => mem_of_coe_eq_localHenselization C' S hS
       (LocalHenselization.mem_localHenselization_of_mem_centerLocalization (LocalHenselization.ground_subset_centerLocalization_of_mem (hS ▸ S.one_mem : (1 : Ω) ∈ localHenselization κg (normValuation Ω) C'.R)) (le_centerSubalgebra _ hf))
 
 theorem secondScale_div_gaussVariable_mem [CompleteSpace Ω] [IsAlgClosed Ω] {κ' : Subfield Ω} (hM : Desingularization.LogResolution.LocalUniformizationCharts.ChartMonomialProperties k Ω (normValuation Ω)) (Z : GaussExtension Y) {L : IntermediateField k Ω}

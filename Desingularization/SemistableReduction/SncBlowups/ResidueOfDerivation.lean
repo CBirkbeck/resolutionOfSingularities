@@ -32,7 +32,7 @@ theorem residue_sum {n : ℕ} (f : Fin n → K) (hf : ∀ l, f l ∈ ξ) : exten
 theorem residue_eq_zero_of_mem_nonunits (hρ : IsResidueMap ξ ρ) {f : K} (hf : f ∈ Desingularization.LogRegularModels.nonUnits ξ) : extendByZero ρ f = 0 := by
   rw [residue_of_mem hf.1]; exact (hρ.2 _).2 hf.2
 
-theorem residue_add_of_mem_nonunits (hξl : IsLocalSubalgebra ξ) (hρ : IsResidueMap ξ ρ) {f g : K} (hf : f ∈ ξ) (hg : g ∈ Desingularization.LogRegularModels.nonUnits ξ) :
+theorem residue_add_of_mem_nonunits (_ : IsLocalSubalgebra ξ) (hρ : IsResidueMap ξ ρ) {f g : K} (hf : f ∈ ξ) (hg : g ∈ Desingularization.LogRegularModels.nonUnits ξ) :
     extendByZero ρ (f + g) = extendByZero ρ f := by
   rw [residue_add hf hg.1, residue_eq_zero_of_mem_nonunits hρ hg, add_zero]
 

@@ -82,7 +82,7 @@ def JacobianBoundAt (p : ℕ) (K : IntermediateField k Ω) {N n nA : ℕ} (a : F
 def BallLemmaAcrossValuationsAt (p : ℕ) (K : IntermediateField k Ω) {N n nA : ℕ} (a : Fin N → Ω) (FF : Fin n → IsometricFamily K a)
     (ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1) : Prop := ∀ (X : ChartTowerData p K a FF ℓA) (Y : PushedEmbedding X) (m : ℕ) (b : Fin m → Ω)
   (Qb : adjoinTuple (adjoinTuple K ![Y.u]) b →ₐ[k] Ω) (R₁ : MonomialChart (normValuation Ω) Qb.fieldRange)
-  (hR : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) b, (f : Ω) ∈ X.C₁.R → Qb f ∈ R₁.R)
+  (_ : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) b, (f : Ω) ∈ X.C₁.R → Qb f ∈ R₁.R)
   (e : X.C₁.CoordinateIndex ⊕ Fin (m + 1) ≃ R₁.CoordinateIndex) (d : R₁.CoordinateIndex → Derivation k Qb.fieldRange Ω)
   (τ ν : X.C₁.CoordinateIndex ⊕ Fin (m + 1) → Qb.fieldRange), R₁.IsDualDerivationBasis d →
   (∀ i (f : adjoinTuple (adjoinTuple K ![Y.u]) b), (f : Ω) = X.C₁.coordinates i → (τ (Sum.inl i) : Ω) = Qb f) →

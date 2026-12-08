@@ -36,7 +36,7 @@ instance instIsPrimeValuationMaximalIdeal : (valuationMaximalIdeal V).IsPrime wh
     exact lt_irrefl _ h
 
 noncomputable def untiltResidueMap {ξ : WittVector p O} (hd : IsDistinguished V ξ) : UntiltRing V ξ →+* O ⧸ valuationMaximalIdeal V :=
-  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationMaximalIdeal V)).comp WittVector.constantCoeff) (fun a ha =>
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationMaximalIdeal V)).comp WittVector.constantCoeff) (fun _ ha =>
     Ideal.Quotient.eq_zero_iff_mem.2 (valuation_constantCoeff_lt_one_of_mem_span V hd ha))
 
 theorem untiltResidueMap_mk {ξ : WittVector p O} (hd : IsDistinguished V ξ) (a : WittVector p O) :

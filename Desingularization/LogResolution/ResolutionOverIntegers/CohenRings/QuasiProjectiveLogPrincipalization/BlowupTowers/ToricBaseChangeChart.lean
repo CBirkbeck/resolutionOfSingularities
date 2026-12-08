@@ -123,7 +123,7 @@ theorem isNoetherianRing_punit : IsNoetherianRing PUnit.{u+1} :=
 
 theorem isAdicComplete_punit (I : Ideal PUnit.{u+1}) : IsAdicComplete I PUnit.{u+1} :=
   { haus' := fun x _ => Subsingleton.elim x 0
-    prec' := fun f _ => ⟨0, fun _ => show Submodule.Quotient.mk _ = Submodule.Quotient.mk _ from
+    prec' := fun _ _ => ⟨0, fun _ => show Submodule.Quotient.mk _ = Submodule.Quotient.mk _ from
       congrArg _ (Subsingleton.elim _ _)⟩ }
 
 theorem subsingleton_quotient_punit (I : Ideal PUnit.{u+1}) : Subsingleton (PUnit.{u+1} ⧸ I) :=

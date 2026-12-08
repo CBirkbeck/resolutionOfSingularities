@@ -59,7 +59,7 @@ theorem localizationAt_maximalIdeal {R : Subalgebra k K} [IsLocalRing R] : local
   exact ((NormalAffineChart.isUnitIn_iff_isUnit b).2 hu).2.2
 
 omit [FaithfulSMul k K] in
-theorem localizationAt_le_localizationAt_of_le {R : Subalgebra k K} {P Q : Ideal R} (hQ : Q.IsPrime) (h : Q ≤ P) : localizationAt R P ≤ localizationAt R Q := by
+theorem localizationAt_le_localizationAt_of_le {R : Subalgebra k K} {P Q : Ideal R} (_ : Q.IsPrime) (h : Q ≤ P) : localizationAt R P ≤ localizationAt R Q := by
   refine Algebra.adjoin_le (Set.union_subset (le_localizationAt R Q) ?_)
   rintro x ⟨b, hb, rfl⟩
   exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2

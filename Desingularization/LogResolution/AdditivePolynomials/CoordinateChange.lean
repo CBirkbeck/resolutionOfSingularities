@@ -72,7 +72,7 @@ lemma eq_zero_of_subst_coordSeries_baseToAll_eq_zero {F : Desingularization.Nona
 
 omit hw [Fact (Nat.Prime p)] [CharP P p] in
 lemma hasBoundedCoeffs_fiberCoeff_taylorCompleted (x' : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (fiberCoeff hj (Y.tayj x') 0) :=
-  ⟨‖x'‖, fun J => Y.tayj_le x' _⟩
+  ⟨‖x'‖, fun _ => Y.tayj_le x' _⟩
 
 include Fr in
 theorem fiberCoeff_taylorCompleted_eq_comp_taylor (hKj : Y.Kj = Y.T.K')

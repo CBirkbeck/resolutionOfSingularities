@@ -48,8 +48,8 @@ theorem isConnectedTensorSpectrum_singleton_of_isImmediate {p : ℕ} (hOne : Con
 theorem isConnectedTensorSpectrum_of_isImmediate {p : ℕ} (hOne : ConnAtOfSimpleAlgebraic.{u} p) (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})
     {C : Type u} [NormedField C] [NormedAlgebra C M] (hC : IsCompleteAlgClosedBase p C) (h : IsImmediate (M := M) C) :
     IsConnectedTensorSpectrum C M :=
-  isConnectedTensorSpectrum_ambient_of_hereditary hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun C _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
-    (fun C _ _ hC hc a => isConnectedTensorSpectrum_singleton_of_isImmediate hOne hC hc a) hC h
+  isConnectedTensorSpectrum_ambient_of_hereditary hAm hCl (fun C _ _ => IsImmediate (M := M) C) (fun _ _ _ C₁ hc => isImmediate_intermediateField C₁ hc)
+    (fun _ _ _ hC hc a => isConnectedTensorSpectrum_singleton_of_isImmediate hOne hC hc a) hC h
 
 end
 end Desingularization.SemistableReduction.AlgClosedValuedFields.ConnectedSpectrumTower

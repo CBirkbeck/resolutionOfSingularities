@@ -30,7 +30,7 @@ theorem coeffsMem_pow {R : Subalgebra k Ω} {p : Polynomial Ω} (hp : CoeffsMem 
     CoeffsMem R (p ^ n) :=
   coeffsMem_iff_mem_lifts.2 (pow_mem (coeffsMem_iff_mem_lifts.1 hp) n)
 
-theorem norm_eval_lt_one_of_weightedCoeff_lt_one {φ : Polynomial Ω} {r : ℝ} (hr : 0 < r) (h : ∀ i, weightedCoeff φ r i < 1) {u : Ω}
+theorem norm_eval_lt_one_of_weightedCoeff_lt_one {φ : Polynomial Ω} {r : ℝ} (_ : 0 < r) (h : ∀ i, weightedCoeff φ r i < 1) {u : Ω}
     (hu : ‖u‖ = r) : ‖φ.eval u‖ < 1 := by
   rw [eval_eq_sum_range]
   refine norm_sum_lt_of_forall_norm_lt _ _ zero_lt_one fun i _ => ?_

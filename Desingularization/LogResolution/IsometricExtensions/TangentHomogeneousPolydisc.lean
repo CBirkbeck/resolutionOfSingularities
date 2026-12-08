@@ -25,7 +25,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 theorem tangentIsHomogeneousPolydisc_of_thickOfPowMem {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hVC : VirtualCoordinatesIsFiberSystem k p) (hV : FiberSystemBaseChangeAndVolume k p) (hH : FiberSystemHomogeneous k) (hU : IsometryExtends.{u}) (hBE : ExistsBigIsometricExtension k)
-    (hTS : ThickOfPowMem k p) : TangentIsHomogeneousPolydisc k p := by
+    (_ : ThickOfPowMem k p) : TangentIsHomogeneousPolydisc k p := by
   intro K P _ _ _ _ _ v Gd η hv hth hη hSmK n t j hj S G hP ht
   classical
   set L := S.M

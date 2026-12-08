@@ -794,7 +794,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable (p : ℕ) [Fact p.Prime]
 
 def RamifiedBracketMemCompletion : Prop :=
-  ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σn σnn : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ)
+  ForallStateContextOfSubfield.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σn σnn : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ)
     (rcn : StepRecord p w σn.toUniformizationState), IsRamifiedStepFull p w σn σnn rcn →
       1 - (rcn.a - rcn.c ^ p ^ rcn.j) / (σn.U - rcn.c) ^ p ^ rcn.j ∈ adicCompletion w σnn.centerSubring
 

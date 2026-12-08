@@ -182,7 +182,7 @@ lemma exists_pow_char_sub_mul_eq_of_isAlgClosed {p : ℕ} [Fact p.Prime] [IsAlgC
 
 theorem artinSchreierSplitsOn_imp_of_isIsometric {p : ℕ} [Fact p.Prime] [CharP P p] [IsAlgClosed P] {v d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j} {π : P}
     (hv : ∀ m, CoeffsNormLeOne (v m) ∧ constantCoeff (v m) = 0) (hd : ∀ m, CoeffsNormLeOne (d m) ∧ constantCoeff (d m) = 0)
-    (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m) (hπ : ‖π‖ < 1) (hπ0 : π ≠ 0)
+    (hvd : ∀ m, subst v (d m) = X m) (hdv : ∀ m, subst d (v m) = X m) (hπ : ‖π‖ < 1) (_ : π ≠ 0)
     {u : Fin j → PowerSeries P} (hu : ∀ m, CoeffsNormLeOne (u m) ∧ PowerSeries.constantCoeff (u m) = 0)
     {g : P ≃+* P} (hg : IsIsometric g) {τl τ1 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτl : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τl) (hτ1 : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ1)
     (c1 : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τl (artinSchreierLevelMap p v a π m) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun l => map (g : P →+* P) (artinSchreierLevelMap p v a π l)) (τ1 m))

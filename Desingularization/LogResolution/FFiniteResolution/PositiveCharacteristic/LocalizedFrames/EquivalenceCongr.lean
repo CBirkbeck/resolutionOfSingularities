@@ -86,7 +86,7 @@ variable (Cc : OrderCalculus k) (A : LocalizedFrame k)
 include Cc
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem isLogRefinement_trans {s s₁ s₂ : IdealSheaf k A.K} (hs : A.IsStable s) (h1 : A.IsStable s₁) (h2 : A.IsStable s₂)
+theorem isLogRefinement_trans {s s₁ s₂ : IdealSheaf k A.K} (hs : A.IsStable s) (h1 : A.IsStable s₁) (_ : A.IsStable s₂)
     (l1 : IsLogRefinement A.F s s₁) (l2 : IsLogRefinement A.F s₁ s₂) : IsLogRefinement A.F s s₂ := by
   intro w hw R S hR hS
   obtain ⟨T, hT, -⟩ := Cc.cn.ex h1.1 hw

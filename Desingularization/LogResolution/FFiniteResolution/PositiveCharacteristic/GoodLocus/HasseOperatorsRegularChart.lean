@@ -228,7 +228,7 @@ theorem apply_mul_prod_pow_eq_laurentMonomial_mul (i : K →ₐ[k] K') (μ : ι 
     σ (i g * ∏ b, μ b ^ n b) = laurentMonomial n * constToFractionRing (i g * ∏ b, μ b ^ n b) := by
   rw [map_mul, apply_prod_pow_eq_laurentMonomial_mul μ σ hσμ n, hσF _ (AlgHom.mem_fieldRange.mpr ⟨g, rfl⟩), map_mul]; ring
 
-theorem map_apply_eq_rescale_laurentMonomial_inv (hB : PowerSeriesHomExtensionLaws k) (i : K →ₐ[k] K') (μ : ι → K') {η : SeminormPoint k K'} (C : LogRegularLocalRing η) (l : C.CoordinateIndex)
+theorem map_apply_eq_rescale_laurentMonomial_inv (_ : PowerSeriesHomExtensionLaws k) (i : K →ₐ[k] K') (μ : ι → K') {η : SeminormPoint k K'} (C : LogRegularLocalRing η) (l : C.CoordinateIndex)
     (α : PowerSeriesHom k K' Unit) (e : ι → ℤ) (hsep : GeneratesOverPthPowers k C.coord) (hax : C.IsCoordinateTranslation l α)
     (ht : ∀ a, ∃ g, ∃ n : ι → ℤ, C.coord a = i g * ∏ b, μ b ^ n b)
     (he : if C.isLogCoord l then e = 0 else ∃ g, C.coord l = i g * ∏ b, μ b ^ e b)

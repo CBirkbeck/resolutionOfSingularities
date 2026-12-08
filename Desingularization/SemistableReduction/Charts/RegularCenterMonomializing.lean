@@ -46,7 +46,7 @@ end TranscendenceDegreeBounds
 open TranscendenceDegreeBounds
 
 theorem existsRegularCenterMonomializing {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) :
     Desingularization.SemistableReduction.Charts.ExistsRegularCenterMonomializing k Ω w := by
   classical
   intro n hn K hK htr Ψ hΨ

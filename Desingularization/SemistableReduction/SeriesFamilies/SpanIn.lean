@@ -42,8 +42,8 @@ lemma spanIn_induction {R : Subalgebra k K} {T : Set K} {p : K → Prop} (h0 : p
   | smul r x _ hx => rw [Subalgebra.smul_def, smul_eq_mul]; exact hmul r r.2 x hx
 
 lemma spanIn_subset_spanIn_of_le {R S : Subalgebra k K} (hRS : R ≤ S) {T T' : Set K} (h : T ⊆ Desingularization.LogRegularModels.spanIn S T') :
-    Desingularization.LogRegularModels.spanIn R T ⊆ Desingularization.LogRegularModels.spanIn S T' := fun x hx =>
-  spanIn_induction zero_mem_spanIn h (fun _ _ => add_mem_spanIn) (fun r hr _ hx => mul_mem_spanIn (hRS hr) hx) hx
+    Desingularization.LogRegularModels.spanIn R T ⊆ Desingularization.LogRegularModels.spanIn S T' := fun _ hx =>
+  spanIn_induction zero_mem_spanIn h (fun _ _ => add_mem_spanIn) (fun _ hr _ hx => mul_mem_spanIn (hRS hr) hx) hx
 
 lemma spanIn_spanIn_of_le {R S : Subalgebra k K} (hRS : R ≤ S) {T : Set K} : Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.spanIn R T) = Desingularization.LogRegularModels.spanIn S T := by
   apply Set.Subset.antisymm

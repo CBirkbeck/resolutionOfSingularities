@@ -9,7 +9,7 @@ universe u
 namespace SliceConditionOfLowerCodim
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
-theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (hM : 0 < M) (hNr : 0 < Nr) (hnb : 0 < nb) (hna : 0 ≤ na)
+theorem pow_mul_pow_eq_of_radius_iff {Λ na nb v1 v2 : ℝ} {M Nr : ℕ} (_ : 0 < M) (hNr : 0 < Nr) (_ : 0 < nb) (_ : 0 ≤ na)
     (hv2 : 0 < v2) (hv1 : 0 ≤ v1) (h12 : v1 ≤ v2) (hΛ0 : 0 ≤ Λ) (hΛ1 : Λ ≤ 1) (hΛ : Λ ^ M * nb = na)
     (hiff : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → (r ≤ Λ ↔ r ^ Nr * v2 ≤ v1)) : nb ^ Nr * v1 ^ M = na ^ Nr * v2 ^ M := by
   set q := v1 / v2 with hq

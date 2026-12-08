@@ -47,7 +47,7 @@ theorem exists_monomialBasisChange {K : IntermediateField k Ω} (C₀ : Valuatio
 
 set_option maxHeartbeats 800000 in
 theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1)
-    (htriv : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1)
+    (_ : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1)
     {K : IntermediateField k Ω} (C₀ : ValuationChart (normValuation Ω) K) (A₂ : Subalgebra k Ω) (hA₂ : IsAffineModel κg (normValuation Ω) K A₂)
     (hC₀ : (C₀.R : Set Ω) = centerLocalization (normValuation Ω) A₂) {jT : ℕ} (T : Fin jT → Ω) (hT0 : ∀ i, T i ≠ 0)
     (hT1 : ∀ i, normValuation Ω (T i) < 1) (hG : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K.val T (fun i => ‖T i‖₊))

@@ -37,7 +37,7 @@ instance instIsPrimeValuationLtOneIdeal : (valuationLtOneIdeal V).IsPrime where
     exact lt_irrefl _ h
 
 noncomputable def residueMap {ξ : WittVector p O} (hd : IsDistinguished V ξ) : UntiltRing V ξ →+* O ⧸ valuationLtOneIdeal V :=
-  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationLtOneIdeal V)).comp WittVector.constantCoeff) (fun a ha =>
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk (valuationLtOneIdeal V)).comp WittVector.constantCoeff) (fun _ ha =>
     Ideal.Quotient.eq_zero_iff_mem.2 (v_constantCoeff_lt_one_of_mem_span V hd ha))
 
 theorem residueMap_mk {ξ : WittVector p O} (hd : IsDistinguished V ξ) (a : WittVector p O) :

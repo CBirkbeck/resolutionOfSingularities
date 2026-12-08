@@ -41,7 +41,7 @@ theorem exists_isLogChart_normalizedBlowupChart (hB : SubalgebraSpecProperties k
   rw [hblc]
   exact (hCS K (pullback X π₀) (pullback X π₀) A r c d e Q M y W a₀ hch hQM hMfg hsat hrad).2
 
-theorem mem_normalizedBlowup_of_isUnitIn (hB : SubalgebraSpecProperties k) (hVar : VarietyProperties k) (hN : NormalizedBlowupProperties k) {J : IdealSheaf k K} (hVv : IsNormalSeparatedVariety V) (hJ : IsCoherentIdeal V J)
+theorem mem_normalizedBlowup_of_isUnitIn (_ : SubalgebraSpecProperties k) (hVar : VarietyProperties k) (hN : NormalizedBlowupProperties k) {J : IdealSheaf k K} (hVv : IsNormalSeparatedVariety V) (hJ : IsCoherentIdeal V J)
     (hAV : spec A ⊆ V) {Γ : Set (Fin r → ℤ)} (hGen : IsGeneratedOn A J (laurentMonomial e '' Γ)) {j : Fin r → ℤ} (hj : j ∈ Γ)
     {P : Subalgebra k K} (hPV : P ∈ V) (hAP : A ≤ P) (hu : IsUnitIn P (laurentMonomial e j)) : P ∈ normalizedBlowup V J ∧ P ∈ spec A := by
   have hPA : P ∈ spec A := hVar.chart_mem hVv hAV hPV hAP

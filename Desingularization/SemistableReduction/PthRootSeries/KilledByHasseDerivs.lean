@@ -173,7 +173,7 @@ lemma isKilledByHasseDerivs_mono (i : Fin j) {q q' : ℕ} (h : q' ≤ q) {f : De
   fun n h0 hn => hf n h0 (by omega)
 
 lemma hasseDerivAlong_mul_of_isKilledByHasseDerivs (hT1 : ∀ f, constantCoeff (T f) = f) (i : Fin j) (q : ℕ) (hq : 0 < q) {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
-    (hf : IsKilledByHasseDerivs T i q f) (hg : IsKilledByHasseDerivs T i q g) :
+    (hf : IsKilledByHasseDerivs T i q f) (_ : IsKilledByHasseDerivs T i q g) :
     hasseDerivAlong T i q (f * g) = hasseDerivAlong T i q f * g + f * hasseDerivAlong T i q g := by
   rw [hasseDerivAlong_mul, Finset.sum_eq_add_of_mem (q, 0) (0, q) (by simp) (by simp)
     (by simp; omega)]

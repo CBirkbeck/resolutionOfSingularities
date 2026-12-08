@@ -100,7 +100,7 @@ theorem fst_eq_of_mem_antidiagonal_of_snd_eq_zero {β : Fin D →₀ ℕ} {x : (
   rw [h, add_zero] at this
   exact this
 
-theorem memDegreeBoundMulJ_coeff_mul_coeff (hJ : J ∈ O) (hrJ : r * J = lam) {n : ℕ} {u v : MvPowerSeries (Fin D) L}
+theorem memDegreeBoundMulJ_coeff_mul_coeff (_ : J ∈ O) (hrJ : r * J = lam) {n : ℕ} {u v : MvPowerSeries (Fin D) L}
     (hu : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree ≤ n → MemDegreeBound O lam r β.degree (coeff β u))
     (hv : ∀ β : Fin D →₀ ℕ, β ≠ 0 → β.degree ≤ n → MemDegreeBound O lam r β.degree (coeff β v))
     {β : Fin D →₀ ℕ} (hβ : β.degree ≤ n + 1) {x : (Fin D →₀ ℕ) × (Fin D →₀ ℕ)} (hx : x ∈ Finset.HasAntidiagonal.antidiagonal β)
@@ -412,7 +412,7 @@ theorem polynomialLinearTerm_eq_sum_jacobianAt {ρ : ℕ} (h : Fin ρ → MvPoly
     polynomialLinearTerm tay s δ θ (h a) = ∑ c, MvPowerSeries.C (algebraMap K L (jacobianAt δ θ h a c)) * Sum.elim (thetaIncrement tay θ) (groundIncrement tay s) c := by
   simp [polynomialLinearTerm, jacobianAt, Fintype.sum_sum_type]
 
-theorem coeffsBounded_C_mul_X (n : ℕ) (hl : lam ∈ O) (t : Fin D) :
+theorem coeffsBounded_C_mul_X (n : ℕ) (_ : lam ∈ O) (t : Fin D) :
     CoeffsBounded O lam r n (MvPowerSeries.C lam * MvPowerSeries.X t : MvPowerSeries (Fin D) L) := by
   classical
   refine ⟨by simpa using O.zero_mem, fun β hβ0 _ => ?_⟩

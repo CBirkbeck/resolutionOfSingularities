@@ -69,7 +69,7 @@ def restrictedGroup (γ : A →ₐ[κ] A[X]) : Subgroup (invariants γ ≃ₐ[κ
       AlgEquiv.apply_symm_apply]
 
 omit [IsDomain A] in
-theorem isUnipotentFiltration_comap_invariants (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
+theorem isUnipotentFiltration_comap_invariants (_ : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
     {F : ℕ → Submodule κ A} (hF : IsUnipotentFiltration Γ' F) :
     IsUnipotentFiltration (restrictedGroup Γ' γ) fun w => (F w).comap (invariants γ).val.toLinearMap := by
   obtain ⟨h0, hmono, hfd, hexh, hlow⟩ := hF

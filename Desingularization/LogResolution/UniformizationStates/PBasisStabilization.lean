@@ -79,7 +79,7 @@ theorem isStabilizedWithin_of_isPBasis {p : ℕ} [Fact p.Prime] [CharP k p] (η 
     (T : K →ₐ[k] MvPowerSeries (Fin n) K) (τ : Fin n → K)
     (hsep : IsPBasis τ)
     (hTc : ∀ g, constantCoeff (T g) = g) (hT : ∀ i, T (τ i) = C (τ i) + X i)
-    (c₁ c' : ℝ) (hc' : 0 ≤ c') (hc1 : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
+    (c₁ c' : ℝ) (hc' : 0 ≤ c') (_ : 0 ≤ c₁) (hc : c₁ ^ 2 * c' ≤ 1)
     (hTay : ∀ g (I : Fin n →₀ ℕ),
       ‖η (coeff I (T g))‖ * ∏ i, ‖η (τ i)‖ ^ I i ≤ c₁ ^ (2 * I.degree) * ‖η g‖)
     (h : P ≃ₐ[k] P) (hfix : ∀ g, h (η g) = η g)

@@ -41,7 +41,7 @@ theorem exists_isEtaleLogChart_normalizedBlowupChart (hB : SubalgebraSpectrumPro
   rw [hblc]
   exact (hCS K (Desingularization.LogRegularModels.pullback X π₀) (Desingularization.LogRegularModels.pullback X π₀) A r c d e Q M y W a₀ hch hQM hMfg hsat hrad).2
 
-theorem mem_normalizedBlowup_of_isU_laurentMonomial (hB : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hVv : Desingularization.LogRegularModels.IsNormalVariety V) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal V J)
+theorem mem_normalizedBlowup_of_isU_laurentMonomial (_ : SubalgebraSpectrumProperties k) (hVar : NormalVarietyProperties k) (hN : NormalizedBlowupChartDescription k) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hVv : Desingularization.LogRegularModels.IsNormalVariety V) (hJ : Desingularization.LogRegularModels.IsCoherentIdeal V J)
     (hAV : Desingularization.LogRegularModels.spec A ⊆ V) {Γ : Set (Fin r → ℤ)} (hGen : IsGeneratedOn A J (laurentMonomial e '' Γ)) {j : Fin r → ℤ} (hj : j ∈ Γ)
     {P : Subalgebra k K} (hPV : P ∈ V) (hAP : A ≤ P) (hu : Desingularization.LogRegularModels.IsUnitIn P (laurentMonomial e j)) : P ∈ Desingularization.LogRegularModels.normalizedBlowup V J ∧ P ∈ Desingularization.LogRegularModels.spec A := by
   have hPA : P ∈ Desingularization.LogRegularModels.spec A := hVar.chart_mem hVv hAV hPV hAP

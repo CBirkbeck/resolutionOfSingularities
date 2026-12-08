@@ -32,7 +32,7 @@ theorem isUnitMultiple_constMove (S : Subalgebra k K) (m : K) : IsUnitMultiple (
   · exact S.zero_mem
 
 theorem preservesRingAndMonomials_constMove {η : SeminormPoint k K} (C₁ : LogRegularLocalRing η) : C₁.PreservesRingAndMonomials (constMove k σ : K → MvPowerSeries σ K) :=
-  ⟨preserves_constMove C₁.R, fun i => isUnitMultiple_constMove C₁.R _⟩
+  ⟨preserves_constMove C₁.R, fun _ => isUnitMultiple_constMove C₁.R _⟩
 
 theorem le_normalization (A : Subalgebra k K) : A ≤ GlobalPresentations.normalization A := by
   intro x hx

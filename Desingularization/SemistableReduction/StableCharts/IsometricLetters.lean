@@ -17,7 +17,7 @@ theorem isIsometric_val : IsIsometric ((adjoinTuple K a).val) := fun _ => rfl
 
 omit [IsUltrametricDist Ω] in
 theorem IsIsometric.norm_comp_inclusionAdjoin {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : ∀ x : K, ‖(P.comp (inclusionAdjoin K a)) x‖ = ‖(x : Ω)‖ :=
-  fun x => hP _
+  fun _ => hP _
 
 theorem IsIsometric.isOverValuation_comp_inclusionAdjoin {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : IsOverValuation (normValuation Ω) (P.comp (inclusionAdjoin K a)) :=
   isOverValuation_of_norm_eq hP.norm_comp_inclusionAdjoin

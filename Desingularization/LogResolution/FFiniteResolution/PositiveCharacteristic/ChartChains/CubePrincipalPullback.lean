@@ -16,7 +16,7 @@ theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem exists_dominated_hasCenter_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
+theorem exists_dominated_hasCenter_of_isCube (_ : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenterOn R') :
     ∃ R ∈ A.space, Dominates R' (R.map i) ∧ IsLocalSubalgebra (R'.comap i) ∧ Dominates (R'.comap i) R ∧ w.HasCenterOn R ∧

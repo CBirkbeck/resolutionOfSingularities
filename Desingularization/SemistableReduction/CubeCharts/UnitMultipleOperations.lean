@@ -62,7 +62,7 @@ theorem mapsToUnitMultiple_zpow (hA : CoeffSpanProperties k) {S : Subalgebra k K
   · rw [zpow_negSucc]
     exact mapsToUnitMultiple_inv hA (pow_ne_zero _ hm) (hn _)
 
-theorem mapsToUnitMultiple_prod (hA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {ι : Type} (s : Finset ι) (f : ι → K)
+theorem mapsToUnitMultiple_prod (_ : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {ι : Type} (s : Finset ι) (f : ι → K)
     (h : ∀ i ∈ s, MapsToUnitMultiple (S : Set K) τ (f i)) : MapsToUnitMultiple (S : Set K) τ (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with

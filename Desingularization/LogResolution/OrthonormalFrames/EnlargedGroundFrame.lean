@@ -339,7 +339,7 @@ structure EnlargedFrameHyp : Prop where
 
 variable {F F' x' e e1 ψ}
 
-lemma EnlargedFrameHyp.sumElim_enlargedGenerators (H : EnlargedFrameHyp F F' x' e e1 ψ) (z : Fin F'.m ⊕ Fin F'.M1) :
+lemma EnlargedFrameHyp.sumElim_enlargedGenerators (_ : EnlargedFrameHyp F F' x' e e1 ψ) (z : Fin F'.m ⊕ Fin F'.M1) :
     Sum.elim (fun l => enlargedGenerators F ψ (Sum.inl l)) (fun r => enlargedGenerators F ψ (Sum.inr r)) z = enlargedGenerators F ψ z := by
   rcases z with l | r <;> rfl
 

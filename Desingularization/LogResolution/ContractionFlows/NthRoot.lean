@@ -24,7 +24,7 @@ lemma norm_nthRoot_le_max {p : ℕ} (hp : 0 < p) [IsAlgClosed P] (x : P) {S : �
     rw [← norm_pow, nthRoot_pow] at hle
     exact hle.trans (hS.trans (le_max_right _ _))
 
-lemma exists_smul_eq_of_dvd {p : ℕ} (hp : 0 < p) (K : Fin n →₀ ℕ) (hK : ∀ l, p ∣ K l) :
+lemma exists_smul_eq_of_dvd {p : ℕ} (_ : 0 < p) (K : Fin n →₀ ℕ) (hK : ∀ l, p ∣ K l) :
     ∃ J, p • J = K := by
   refine ⟨Finsupp.mapRange (fun x => x / p) (by simp) K, ?_⟩
   ext l

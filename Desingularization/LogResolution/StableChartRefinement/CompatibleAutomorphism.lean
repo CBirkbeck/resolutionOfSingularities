@@ -86,7 +86,7 @@ theorem isCenteredPoint_restrictToAdjoin_compAutomorphism (E : InvariantHenseliz
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isInUnitBallOf_compAutomorphism (E : InvariantHenselization Z g) (h : Ω ≃ₐ[k] Ω) (hh : ∀ f ∈ E.S, h f ∈ E.S) (hr : E.MovesBoundaryByUnits h)
-    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (hσ' : E.IsPoint σ') (hp : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ))
+    (σ σ' : E.S →ₐ[k] Ω) (hσ : E.IsPoint σ) (_ : E.IsPoint σ') (_ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x (E.restrictToAdjoin σ))
     (hs : IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin σ) (E.restrictToAdjoin σ')) (hc : ∃ θ : ℝ, θ < 1 ∧ ∀ f, ‖σ' f - σ f‖ ≤ θ) :
     IsInUnitBallOf Z.R₁.x (E.restrictToAdjoin (E.compAutomorphism h hh σ)) (E.restrictToAdjoin (E.compAutomorphism h hh σ')) := by
   obtain ⟨θ, hθ, hc⟩ := hc

@@ -9,7 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
 lemma norm_mul_sub_mul_le {A B A' B' : P} {ε : ℝ} (hA : ‖A - A'‖ ≤ ε) (hB : ‖B - B'‖ ≤ ε)
-    (hB1 : ‖B‖ ≤ 1) (hA1 : ‖A'‖ ≤ 1) (hε : 0 ≤ ε) : ‖A * B - A' * B'‖ ≤ ε := by
+    (hB1 : ‖B‖ ≤ 1) (hA1 : ‖A'‖ ≤ 1) (_ : 0 ≤ ε) : ‖A * B - A' * B'‖ ≤ ε := by
   have hsplit : A * B - A' * B' = (A - A') * B + A' * (B - B') := by ring
   rw [hsplit]
   refine (Desingularization.SemistableReduction.AnalyticFrames.ResidueAction.norm_add_le_max _ _).trans (max_le ?_ ?_)

@@ -11,7 +11,7 @@ section
 variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
 theorem gaussNorm_compExpansion_le_of_isTorusPresentation {j : ℕ} (w : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint k K) (G : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.TorusGrading k K j) (q : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.LocalPresentation k K)
-    (hq : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTorusPresentation G q) {σ : Type} (τ₂ : K → MvPowerSeries σ K) (f : K)
+    (_ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTorusPresentation G q) {σ : Type} (τ₂ : K → MvPowerSeries σ K) (f : K)
     (hh : ∀ d, IsTorusEigenvector q (coeff d (τ₂ f))) :
     Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm w (Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.compExpansion q.τ τ₂ f) ≤ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm w (τ₂ f) := by
   unfold Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.gaussNorm

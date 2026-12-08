@@ -54,7 +54,7 @@ lemma evalTsum_baseToAll (hj : j ≤ n) (b : Fin n → P) (f : Desingularization
   rw [← (Finsupp.mapDomain_injective (castLE_injective hj)).tsum_eq hs]
   congr 1; funext d; rw [coeff_mapDomain_castLE_baseToAll, monomialEval_mapDomain_castLE]
 
-noncomputable def joinCoords (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P :=
+noncomputable def joinCoords (_ : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) : Fin n → P :=
   fun i => if h : (i : ℕ) < j then y ⟨i, h⟩ else w ⟨i, not_lt.1 h⟩
 
 omit [NormedField P] in

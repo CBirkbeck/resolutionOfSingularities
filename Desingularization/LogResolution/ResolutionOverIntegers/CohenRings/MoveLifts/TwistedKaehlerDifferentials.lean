@@ -57,7 +57,7 @@ lemma coeffLinearMap_tmul (m : Fin j → ℤ) (b : AddMonoidAlgebra A (Fin j →
 
 variable (G : TorusGrading k K j) (hI : G.IsGradedSubalgebra A)
 
-def TwistedLaurentKaehler (G : TorusGrading k K j) (hI : G.IsGradedSubalgebra A) (R : Type v) [CommRing R] [Algebra R A] : Type _ := LaurentTensorKaehler R A j
+def TwistedLaurentKaehler (G : TorusGrading k K j) (_ : G.IsGradedSubalgebra A) (R : Type v) [CommRing R] [Algebra R A] : Type _ := LaurentTensorKaehler R A j
 
 noncomputable instance instAddCommGroupTwistedLaurentKaehler : AddCommGroup (TwistedLaurentKaehler G hI R) :=
   inferInstanceAs (AddCommGroup (LaurentTensorKaehler R A j))

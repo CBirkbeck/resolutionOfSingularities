@@ -107,7 +107,7 @@ lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : 
 omit [IsUltrametricDist E] in
 lemma exists_eq_taylorPointHom {p : ℕ} [Fact p.Prime] [CharP E p] (htc : ∀ x, constantCoeff (tay x) = x)
     {u : Fin j → E} (hu : IsOrthonormalPBasis p u) (htu : ∀ m, tay (u m) = C (u m) + X m)
-    (T : E →+* H) (hT : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)
+    (T : E →+* H) (_ : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)
     (hd : ∀ x, ‖T x - S x‖ ≤ d * ‖x‖) :
     ∃ ha : ∀ m, ‖T (u m) - S (u m)‖ < 1, T = taylorPointHom htle hS ha := by
   have hu1 : ∀ m, ‖u m‖ ≤ 1 := (hu.2 (fun _ => 0) (fun _ => 0)).2

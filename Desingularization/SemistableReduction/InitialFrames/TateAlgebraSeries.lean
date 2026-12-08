@@ -54,7 +54,7 @@ def mkOfIsRestr (f : MvPowerSeries σ F) (hf : Desingularization.NonarchimedeanA
 
 @[simp] lemma toSeries_mkOfIsRestr (f : MvPowerSeries σ F) (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) : toSeries (mkOfIsRestr f hf) = f := rfl
 
-lemma toSeries_injective : Function.Injective (toSeries (σ := σ) (F := F)) := fun a b h =>
+lemma toSeries_injective : Function.Injective (toSeries (σ := σ) (F := F)) := fun _ _ h =>
   Subtype.ext (Subtype.ext h)
 
 @[simp] lemma toSeries_add (a b : TateAlgebra σ F) : toSeries (a + b) = toSeries a + toSeries b := rfl

@@ -88,7 +88,7 @@ variable {T : HullSetting p η n n' j m} (hR : RestrictionProperties T)
 include hR
 
 set_option maxHeartbeats 800000 in
-theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [hp : Fact p.Prime] [CharP k p] (hMT : MinpolyMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyMemTateOfMaximal.{u} p)
+theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [Fact p.Prime] [CharP k p] (hMT : MinpolyMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyMemTateOfMaximal.{u} p)
     (wK : Fin m → T.KK) (hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1) (hwA : ∀ i, (wK i : P) ∈ T.toTangentSetting.adjoinClosure)
     (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
     (hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction (wK i)))

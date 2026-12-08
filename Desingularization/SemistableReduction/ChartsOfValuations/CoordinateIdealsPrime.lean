@@ -8,7 +8,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 theorem coordinateIdealsPrime_of_monicStandardPresentation {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hS : ChartHasMonicStandardPresentation k Ω w) : CoordinateIdealsPrime k Ω w := by
   intro K C J
   obtain ⟨hind, θ, G, hGm, hGi, hG0, hG1, hR⟩ := hS K C

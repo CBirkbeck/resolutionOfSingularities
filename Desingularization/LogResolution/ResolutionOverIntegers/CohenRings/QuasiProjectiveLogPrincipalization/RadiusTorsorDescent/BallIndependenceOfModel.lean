@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_mono (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_of_isNormalVariety (hM.var hW).1) hVW.1
   exact hBR K K p O Vp hAC (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp) (frameBoundaryIdeal F) V hsep (AlgHom.id Λ K) c P Q jj τ r strict hj hr hs hin
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.inUnitBallOfInChartBall_of_monomialEqProdChartCoordMulUnit [FaithfulSMul Λ K] (hk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red sb tt φb) (hPt : ValuativePointProperties Λ)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.inUnitBallOfInChartBall_of_monomialEqProdChartCoordMulUnit [FaithfulSMul Λ K] (hk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red sb tt φb) (_ : ValuativePointProperties Λ)
     (hCM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialEqProdChartCoordMulUnit Λ p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.InUnitBallOfInChartBall Vp tt F := by
   intro hAC W _ P _ Q hin
   obtain ⟨c, jj, jj', τ, τ', hj, hj', hsc, hd⟩ := hin

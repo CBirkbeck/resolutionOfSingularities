@@ -14,7 +14,7 @@ theorem isOpenIn_self (hV : BirationalSubalgebras.VarietyProperties k) {K : Type
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_frame_space_eq_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalSubalgebras.NormalizedBlowupProperties k) (hV : BirationalSubalgebras.VarietyProperties k) (A : LocalizedFrame k) (J : IdealSheaf k A.K) (hJ : A.IsStable J) :
-    ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (pp : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
+    ∃ (F' : TorusVarietyWithBoundary k A.K A.j) (c' : PresentationChain F' F'.X) (_ : BoundaryIdealPrincipal F'), F'.X = normalizedBlowup A.space J ∧
       BallAppending.IsLocalization A.F F' A.c c' J := by
   have hv := hN.var A.F.var hJ.1.1
   obtain ⟨F', c', hX, hL, pp⟩ := hE A J (normalizedBlowup A.space J) hJ (isOpenIn_self hV hv.1) ⟨⊤, hV.top hv.1⟩

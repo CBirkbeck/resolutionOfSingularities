@@ -11,7 +11,7 @@ theorem isUnitIn_of_le {R S : Subalgebra k K} (h : R ≤ S) {u : K} (hu : IsUnit
 
 theorem spanIn_subset_nonUnitsIn (hB : ChartAxioms k) [FaithfulSMul k K] {R : Subalgebra k K} (hR : IsLocalSubalgebra R) :
     ∀ T : Set K, T ⊆ nonUnitsIn R → spanIn R T ⊆ nonUnitsIn R :=
-  fun T hT => (spanIn_mono hT).trans (hB.nonU_add hR).subset
+  fun _ hT => (spanIn_mono hT).trans (hB.nonU_add hR).subset
 
 def stratumIdeal (A' R : Subalgebra k K) (hAR : A' ≤ R) {r : ℕ} (x : Fin r → K) (S : Set (Fin r)) : Ideal A' where
   carrier := {b | (b : K) ∈ boundaryStratumIdeal R x S}

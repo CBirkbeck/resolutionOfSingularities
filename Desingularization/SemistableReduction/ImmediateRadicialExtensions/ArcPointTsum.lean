@@ -53,7 +53,7 @@ theorem familyCoeff_mul_pow_lt_of_approx (hη : ∀ g, ‖η g‖ = v g) (harc :
           (‖PowerSeries.coeff m (φ g)‖ * Λ ^ m) := max_mul_of_nonneg _ _ hΛm
     _ < v g := max_lt ((hkey g m).trans_lt (by nlinarith)) h1
 
-theorem norm_tsumEval_map_sub_arcPoint_le [CompleteSpace P] (hη : ∀ g, ‖η g‖ = v g) (harc : IsConvergentArc η φ Λ) (hc' : 0 ≤ c')
+theorem norm_tsumEval_map_sub_arcPoint_le [CompleteSpace P] (_ : ∀ g, ‖η g‖ = v g) (harc : IsConvergentArc η φ Λ) (hc' : 0 ≤ c')
     (hkey : ∀ g m, ‖η (familyCoeff θ m g) - PowerSeries.coeff m (φ g)‖ * Λ ^ m ≤ c' * v g)
     (hnull : ∀ g, WeightedCoeffTendstoZero Λ (PowerSeries.map (η : K →+* P) (θ g))) (g : K) {b : P} (hb : ‖b‖ ≤ Λ) :
     ‖tsumEval (PowerSeries.map (η : K →+* P) (θ g)) b - arcPoint φ b g‖ ≤ c' * v g := by

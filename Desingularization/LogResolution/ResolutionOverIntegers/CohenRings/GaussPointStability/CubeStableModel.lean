@@ -17,7 +17,7 @@ variable {m : ℕ}
 theorem exists_cubeStableModel_succ_of_cubeProperties [FaithfulSMul k K] [IsLocalRing k] {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {e : ℕ}
     {s : Fin e → k} {φ : k →+* k} {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O} {t : Fin m → k} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : CubeTower B.F}
     (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogBlowupEquivariance.EquivarianceFromGeometry.GeometricInputs k t) (hTP : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPrincipalizationOfGoodOverBase k t) (hMI : MonomialIdealInvariant k) (hk : FrobeniusLiftBase k p κ red s t φ)
-    (hV : IsGoodPerfectValuation k p κ t V B) (hB : IsAdmissibleBase k p t B) (hG : BaseGermAxioms V t B T) {i : ℕ} (a b : StableRationalIdeal V t B T i) (sU : CubeStableModel V t B T i)
+    (hV : IsGoodPerfectValuation k p κ t V B) (hB : IsAdmissibleBase k p t B) (_ : BaseGermAxioms V t B T) {i : ℕ} (a b : StableRationalIdeal V t B T i) (sU : CubeStableModel V t B T i)
     (Ut : PointSpace k (T.Kf i)) (hC : CubeProperties V t B T i a b sU Ut) :
     ∃ (Is : CubeStableModel V t B T (i+1)) (mm0 : IdealSheaf k (T.Kf (i+1))),
       InvariantMonomialIdeal.IsRegularInvariantOpenOfModel (T.X' (i+1)).F Is.1 (normalizedBlowup (cube Ut (pullback (T.X' i).F.X (T.X' i).F.π) 1 (T.μ i)) mm0) ∧

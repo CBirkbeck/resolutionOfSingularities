@@ -88,7 +88,7 @@ lemma coe_frameElementInField (hA : ∀ a l, A a l ∈ T.K') (a : Fin M) :
   simp [frameElementInField]
 
 lemma isRestricted_restrictCoord (a : Fin M) : Desingularization.NonarchimedeanAnalysis.IsRestricted (T.restrictCoord h A a) :=
-  isRestr_sum _ _ fun l _ => isRestricted_smul _ (T.H.restr _)
+  isRestr_sum _ _ fun _ _ => isRestricted_smul _ (T.H.restr _)
 
 theorem restrictCoord_mem_integralRestrictedSubring (hR : ExpansionProperties T) (hOrthonormalFlag : IsOrthonormalFlag T.toTangentSetting h A) (a : Fin M) : T.restrictCoord h A a ∈ integralRestrictedSubring (Fin m) P := by
   refine mem_integralRestrictedSubring_of_supNorm_le_one (isRestricted_restrictCoord h A a) ?_

@@ -58,7 +58,7 @@ variable {p : ℕ} (hq : IsQuotientPolydisc p w) (hU0 : ∀ m, PowerSeries.const
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1)
 include hq hU0 hU hr hc
 
-lemma lineRestriction_subst (hq1 : 1 ≤ q) {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) :
+lemma lineRestriction_subst (_ : 1 ≤ q) {g : PolydiscSeries j P} (hg : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g) :
     IsCloseCoeffwise (lineRestriction w U q c (subst w g)) ((subst U g) ^ q) := by
   have hw := hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq
   obtain ⟨i1, b1⟩ := hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le hr (hasIntegralCoeffs_subst hw hg)

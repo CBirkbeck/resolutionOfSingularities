@@ -58,7 +58,7 @@ namespace Desingularization.SemistableReduction.ImmediateExtensions
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.ImmediateExtensions.MultivariateHensel
 
 theorem newtonHenselSquareSystem_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
     NewtonHenselSquareSystem k Ω w := by
   intro F n G X₀ J hG hX₀ hJ hsmall
   obtain ⟨⟨E, hEF⟩, -, -, hrest⟩ := hHBasic F

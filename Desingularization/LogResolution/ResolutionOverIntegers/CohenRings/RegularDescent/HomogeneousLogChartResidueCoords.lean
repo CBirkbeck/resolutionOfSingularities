@@ -63,7 +63,7 @@ def HomogeneousLogChartWithResidueCoords (Λ : Type u) [CommRing Λ] [IsLocalRin
         ∀ i, eb (Ideal.Quotient.mk _ (tb i)) = Ideal.Quotient.mk _ (algebraMap A B (Fin.append x c i))
 
 theorem homogeneousLogChartWithResidueCoords_of_pBasisSpreads (hSp : PBasisSpreadsHomogeneous.{u}) {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] (hHomogeneousLocalTilt : HomogeneousLocalTiltExists Λ)
-    (hK2 : ∀ (p : ℕ) [Fact p.Prime], PBasisOfRegularLocalRing.{u} p) (hReg : ∀ (p : ℕ) [Fact p.Prime], KunzRegularity.{u} p) :
+    (hK2 : ∀ (p : ℕ) [Fact p.Prime], PBasisOfRegularLocalRing.{u} p) (_ : ∀ (p : ℕ) [Fact p.Prime], KunzRegularity.{u} p) :
     HomogeneousLogChartWithResidueCoords Λ := by
   intro p _ κ _ _ red e m s t φ hB A _ _ _ _ j 𝒜 _ q _ hqh R0 _ _ _ r x α g1 dx hxd hα hpg hsc hrsop hdimR d c lc hc hcb
   classical

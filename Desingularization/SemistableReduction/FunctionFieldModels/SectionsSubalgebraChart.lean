@@ -9,7 +9,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 
 noncomputable def sectionsEquivSubalgebra (U : S.Opens) (hη : genericPoint S ∈ U) : Γ(S, U) ≃+* sectionsSubalgebra M U hη :=
   RingEquiv.ofBijective ((sectionsToField M U hη).codRestrict (sectionsSubalgebra M U hη) (fun a => ⟨a, rfl⟩))
-    ⟨fun a b h => sectionsToField_injective M U hη (congrArg Subtype.val h), fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
+    ⟨fun _ _ h => sectionsToField_injective M U hη (congrArg Subtype.val h), fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
 
 theorem coe_sectionsEquivSubalgebra (U : S.Opens) (hη : genericPoint S ∈ U) (a : Γ(S, U)) :
     ((sectionsEquivSubalgebra M U hη a : sectionsSubalgebra M U hη) : K) = sectionsToField M U hη a := rfl

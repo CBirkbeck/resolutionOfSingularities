@@ -72,7 +72,7 @@ theorem isLocalSubalgebra_of_isNormalVariety (hB : ChartAxioms k) (hVar : Variet
   obtain ⟨A', -, hPA, -⟩ := hVar.pt hW hP
   exact (hB.spec_iff.mp hPA).1
 
-theorem mem_normalizedBlowup_of_isUnitIn (hB : ChartAxioms k) (hVar : VarietyProperties k) (hN : NormalizedBlowupProperties k) {J : IdealSheaf k K} (hVv : IsNormalVariety V) (hJ : IsCoherentIdeal V J)
+theorem mem_normalizedBlowup_of_isUnitIn (_ : ChartAxioms k) (hVar : VarietyProperties k) (hN : NormalizedBlowupProperties k) {J : IdealSheaf k K} (hVv : IsNormalVariety V) (hJ : IsCoherentIdeal V J)
     (hAV : spec A ⊆ V) {Γ : Set (Fin r → ℤ)} (hGen : IsGeneratedOn A J (laurentMonomial e '' Γ)) {j : Fin r → ℤ} (hj : j ∈ Γ)
     {P : Subalgebra k K} (hPV : P ∈ V) (hAP : A ≤ P) (hu : IsUnitIn P (laurentMonomial e j)) : P ∈ normalizedBlowup V J ∧ P ∈ spec A := by
   have hPA : P ∈ spec A := hVar.chart_mem hVv hAV hPV hAP

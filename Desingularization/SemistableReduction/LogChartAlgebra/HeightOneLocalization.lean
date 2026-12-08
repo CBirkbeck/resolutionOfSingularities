@@ -54,7 +54,7 @@ theorem localization_maximalIdeal_eq_self {R : Subalgebra k K} [IsLocalRing R] :
     by_contra h; exact hb ((mem_maximalIdeal _).2 h)
   exact ((Localizations.isUnitIn_coe_iff_isUnit b).2 hu).2.2
 
-theorem localization_le_localization_of_le {R : Subalgebra k K} {P Q : Ideal R} (hQ : Q.IsPrime) (h : Q ≤ P) : Desingularization.LogRegularModels.localizationAt R P ≤ Desingularization.LogRegularModels.localizationAt R Q := by
+theorem localization_le_localization_of_le {R : Subalgebra k K} {P Q : Ideal R} (_ : Q.IsPrime) (h : Q ≤ P) : Desingularization.LogRegularModels.localizationAt R P ≤ Desingularization.LogRegularModels.localizationAt R Q := by
   refine Algebra.adjoin_le (Set.union_subset (le_localizationAt R Q) ?_)
   rintro x ⟨b, hb, rfl⟩
   exact (isUnitIn_localizationAt (fun h' => hb (h h'))).2.2

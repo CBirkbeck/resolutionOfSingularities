@@ -89,7 +89,7 @@ variable {T : SettingWithHull p η n n' j m} (hR : RestrictTaylorProperties T)
 include hR
 
 set_option maxHeartbeats 800000 in
-theorem minpoly_coeff_memTateAlgebra_of_norm_le_one [hp : Fact p.Prime] [CharP k p] (hMT : MinpolyCoeffMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyCoeffMemTateDescent.{u} p)
+theorem minpoly_coeff_memTateAlgebra_of_norm_le_one [Fact p.Prime] [CharP k p] (hMT : MinpolyCoeffMemTate.{u}) (hMinpolyMemTateOfMaximal : MinpolyCoeffMemTateDescent.{u} p)
     (wK : Fin m → T.KK) (hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1) (hwA : ∀ i, (wK i : P) ∈ T.toUltrametricSetting.adjoinRangeClosure)
     (wb : Fin m → MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P))
     (hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)))

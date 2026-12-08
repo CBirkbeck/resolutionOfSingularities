@@ -32,7 +32,7 @@ theorem constSeriesAlgHom_mapsToUnitMultiple (S : Subalgebra k K) (m : K) : Maps
   · exact S.zero_mem
 
 theorem constSeriesAlgHom_preservesChart {η : Desingularization.LogRegularModels.SeminormPoint k K} (C₁ : LogCoordinateSystem η) : C₁.PreservesChart (constSeriesAlgHom k σ : K → MvPowerSeries σ K) :=
-  ⟨constSeriesAlgHom_preservesCoeffs C₁.R, fun i => constSeriesAlgHom_mapsToUnitMultiple C₁.R _⟩
+  ⟨constSeriesAlgHom_preservesCoeffs C₁.R, fun _ => constSeriesAlgHom_mapsToUnitMultiple C₁.R _⟩
 
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogRegularModels.normalization A := by
   intro x hx

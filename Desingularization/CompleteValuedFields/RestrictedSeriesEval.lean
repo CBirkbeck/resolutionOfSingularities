@@ -33,7 +33,7 @@ theorem summable_coeff_mul_monomialEval [CompleteSpace K] {F : MvPowerSeries (Fi
   simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt, norm_mul] at hI ⊢
   exact hI.trans (mul_le_of_le_one_right (norm_nonneg _) (norm_monomialEval_le_one a ha I))
 
-theorem norm_evalTsum_le {F : MvPowerSeries (Fin j) K} {C : ℝ} (hC : 0 ≤ C)
+theorem norm_evalTsum_le {F : MvPowerSeries (Fin j) K} {C : ℝ} (_ : 0 ≤ C)
     (hF : ∀ I, ‖coeff I F‖ ≤ C) (a : Fin j → K) (ha : ∀ m, ‖a m‖ ≤ 1) : ‖evalTsum a F‖ ≤ C := by
   rw [evalTsum_eq_tsum]
   refine (IsUltrametricDist.norm_tsum_le _).trans (ciSup_le fun I => ?_)

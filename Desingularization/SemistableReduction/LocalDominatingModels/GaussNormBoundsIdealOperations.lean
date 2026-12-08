@@ -31,7 +31,7 @@ theorem mapsIntoWithGaussNormLE_addIdeal (FC : FamilyResults k) (hN : IsNoetheri
   · exact mapsIntoWithGaussNormLE_mono τ (le_max_right _ _) (hY x hx)
 
 omit [Desingularization.PerfectBaseField k] [Finite σ] in
-theorem mapsIntoWithGaussNormLE_of_expand_eq_C (hu : u.HasCenter z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : MapsIntoWithGaussNormLE z u τ (u.v x) t := by
+theorem mapsIntoWithGaussNormLE_of_expand_eq_C (_ : u.HasCenter z) {x t : K} (hx : x ∈ z) (h : τ t = C x) : MapsIntoWithGaussNormLE z u τ (u.v x) t := by
   classical
   have hv0 : u.v 0 = 0 := (u.supp 0 u.R.zero_mem).2 (fun h => h.2.1 rfl)
   refine ⟨?_, ?_⟩

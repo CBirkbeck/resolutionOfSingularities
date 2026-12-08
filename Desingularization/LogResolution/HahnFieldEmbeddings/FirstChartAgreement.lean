@@ -14,8 +14,8 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
-theorem eq_on_firstChart_of_eq_on_affineModel (Z : GaussExtension Y) (P₁ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hP₁le : ∀ f, ‖P₁ f‖ ≤ 1)
-    (Λ : X.C₂.R →ₐ[k] Ω) (hΛle : ∀ f, ‖Λ f‖ ≤ 1)
+theorem eq_on_firstChart_of_eq_on_affineModel (Z : GaussExtension Y) (P₁ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (_ : ∀ f, ‖P₁ f‖ ≤ 1)
+    (Λ : X.C₂.R →ₐ[k] Ω) (_ : ∀ f, ‖Λ f‖ ≤ 1)
     (hA : ∀ (f₀ : centerSubalgebraSupAdjoin X.C₁ a) (_ : (f₀ : Ω) ∈ Z.A₁) (hR : (f₀ : Ω) ∈ X.C₂.R), P₁ f₀ = Λ ⟨f₀, hR⟩)
     (f : centerSubalgebraSupAdjoin X.C₁ a) (hf : (f : Ω) ∈ X.C₁.R) : P₁ f = Λ ⟨f, (X.h₂ true).le.1.1 hf⟩ := by
   have hC : ∀ x : Ω, x ∈ X.C₁.R ↔ x ∈ centerLocalization (normValuation Ω) Z.A₁ := fun x => by

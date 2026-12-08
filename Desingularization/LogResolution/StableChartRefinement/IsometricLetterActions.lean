@@ -18,7 +18,7 @@ theorem isIsometric_val : IsIsometric ((adjoinTuple K a).val) := fun _ => rfl
 
 omit [IsUltrametricDist Ω] in
 theorem IsIsometric.norm_comp_baseInclusion_apply {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : ∀ x : K, ‖(P.comp (baseInclusion K a)) x‖ = ‖(x : Ω)‖ :=
-  fun x => hP _
+  fun _ => hP _
 
 theorem IsIsometric.preservesValuation_comp_baseInclusion {P : adjoinTuple K a →ₐ[k] Ω} (hP : IsIsometric P) : PreservesValuation (normValuation Ω) (P.comp (baseInclusion K a)) :=
   preservesValuation_of_norm_apply_eq hP.norm_comp_baseInclusion_apply

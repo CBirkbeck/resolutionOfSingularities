@@ -40,7 +40,7 @@ omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in
 theorem map_mem_relativeAlgebraicClosure_singleton {C Ĉ S : Type u} [NormedField C] [NormedField Ĉ] [NormedField S]
     [IsUltrametricDist M] [IsUltrametricDist S] [NormedAlgebra C M]
     [NormedAlgebra C Ĉ] [NormedAlgebra Ĉ S] [NormedAlgebra C S] [IsScalarTower C Ĉ S]
-    (f : M →ₐ[C] S) (hf : ∀ x, ‖f x‖ = ‖x‖) (a : M) {x : M} (hx : x ∈ relativeAlgebraicClosure C M {a}) :
+    (f : M →ₐ[C] S) (_ : ∀ x, ‖f x‖ = ‖x‖) (a : M) {x : M} (hx : x ∈ relativeAlgebraicClosure C M {a}) :
     f x ∈ relativeAlgebraicClosure Ĉ S {f a} := by
   rw [mem_relativeAlgebraicClosure_iff] at hx ⊢
   have h1 := isAlgebraic_map_intermediateField f _ hx

@@ -5,7 +5,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k]
 
-theorem isCoherentIdeal_of_forall_isGeneratedOn (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem isCoherentIdeal_of_forall_isGeneratedOn (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J : IdealSheaf k K}, (∀ R ∈ W, ∃ A S, IsAffineChart A ∧ R ∈ spec A ∧ IsGeneratedOn A J S ∧ ∃ f ∈ S, f ≠ 0) → IsCoherentIdeal W J := by
   intro K _ _ W J h chart hA0 hW
   have hgen := eq_spanIn_sectionsOnChart_of_isLocallyGeneratedAway hB (P := fun _ => True) hA0 (fun _ _ _ _ => trivial) trivial (fun R hR => by
@@ -32,7 +32,7 @@ theorem isCoherentIdeal_of_forall_isGeneratedOn (hB : SubalgebraSpecProperties k
   rw [e] at hfJ'
   exact hf0 ((Submodule.mem_bot _).1 hfJ')
 
-theorem sectionsOnChart_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K]
+theorem sectionsOnChart_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K]
     {A : Subalgebra k K} {J : IdealSheaf k K} {S}, IsGeneratedOn A J S → sectionsOnChart A J = spanIn A S ∧ IsGeneratedOn A J (sectionsOnChart A J) := by
   intro K _ _ A J S h
   have e : sectionsOnChart A J = spanIn A S := by
@@ -47,7 +47,7 @@ theorem sectionsOnChart_eq_spanIn_of_isGeneratedOn (hB : SubalgebraSpecPropertie
   · rw [e]; exact spanIn_subset_of_subset h.1
   · rw [e, spanIn_spanIn (le_of_mem_spec hB hR)]; exact h.2 R hR
 
-theorem eq_spanIn_finite_of_isCoherentIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem eq_spanIn_finite_of_isCoherentIdeal (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J : IdealSheaf k K} {R}, IsOpenIn W W → IsCoherentIdeal W J → R ∈ W →
     J R ⊆ R ∧ spanIn R (J R) = J R ∧ ∃ T : Set K, T.Finite ∧ (∃ f ∈ T, f ≠ 0) ∧ J R = spanIn R T := by
   intro K _ _ W J R hW hJ hR
@@ -57,7 +57,7 @@ theorem eq_spanIn_finite_of_isCoherentIdeal (hB : SubalgebraSpecProperties k) (h
   rw [hS R hRA]
   exact ⟨spanIn_subset_of_subset (fun x hx => hAR (hSA hx)), spanIn_spanIn le_rfl S, S, hSf, hS0, rfl⟩
 
-theorem isHomogeneousIdeal_of_forall_isGeneratedOn (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
+theorem isHomogeneousIdeal_of_forall_isGeneratedOn (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
     {G : TorusGrading k K j} {W : BirationalSpace k K} {J : IdealSheaf k K},
     (∀ R ∈ W, ∃ A S, IsAffineChart A ∧ G.IsGradedSubalgebra A ∧ R ∈ spec A ∧ IsGeneratedOn A J S ∧ ∀ f ∈ S, IsHomogeneous G f) → G.IsHomogeneousIdeal W J := by
   intro K _ _ j G W J h chart hA0 hGA0 hW
@@ -93,7 +93,7 @@ theorem exists_finite_homogeneous_isGeneratedOn (hB : SubalgebraSpecProperties k
     rw [e] at hfT'
     exact hf0 ((Submodule.mem_bot _).1 hfT')
 
-theorem eq_spanIn_of_le (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem eq_spanIn_of_le (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J : IdealSheaf k K} {R R'}, IsNormalSeparatedVariety W → IsCoherentIdeal W J →
     R ∈ W → R' ∈ W → R ≤ R' → J R' = spanIn R' (J R) := by
   intro K _ _ W J R R' hW hJ hR hR' hle
@@ -105,7 +105,7 @@ theorem eq_spanIn_of_le (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebra
 theorem isOpenIn_self_of_isNormalSeparatedVariety (hV : VarietyProperties k) {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) :
     IsOpenIn W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
-theorem pullback_eq_spanIn_of_dominates (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem pullback_eq_spanIn_of_dominates (_ : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J : IdealSheaf k K} {R S}, IsNormalSeparatedVariety W → R ∈ W → IsLocalSubalgebra S →
     Dominates S R → pullback W J S = spanIn S (J R) := by
   intro K _ _ W J R S hW hR hS hSR

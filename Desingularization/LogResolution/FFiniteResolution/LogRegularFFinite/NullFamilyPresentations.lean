@@ -1068,7 +1068,7 @@ theorem hasCoeffsIn_prod_one_add_X_pow (R : Subalgebra k L) {σ : Type} [Fintype
   hasCoeffsIn_prod R _ _ fun i => hasCoeffsIn_pow R (hasCoeffsIn_add R (hasCoeffsIn_one R) (hasCoeffsIn_X R i)) _
 
 theorem coeff_X_inr_mul_flatten_C {σ σ' : Type} [DecidableEq σ] [DecidableEq σ'] (a : σ') (W : MvPowerSeries σ L)
-    (hW : constantCoeff W = 1) (d : (σ ⊕ σ') →₀ ℕ) :
+    (_ : constantCoeff W = 1) (d : (σ ⊕ σ') →₀ ℕ) :
     coeff d (X (Sum.inr a) * AdditiveFormalGroupLaw.flatten (C W : MvPowerSeries σ' (MvPowerSeries σ L))) =
       if Finsupp.single (Sum.inr a) 1 ≤ d then
         (if (Finsupp.sumFinsuppEquivProdFinsupp (d - Finsupp.single (Sum.inr a) 1)).2 = 0 then
@@ -1080,7 +1080,7 @@ theorem coeff_X_inr_mul_flatten_C {σ σ' : Type} [DecidableEq σ] [DecidableEq 
   · rw [ite_eq_right h1, ite_eq_right h1]
 
 theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [CharP L p] (R : Subalgebra k L) {j : ℕ} (G : TorusGrading k L j)
-    (P Q : LocalPresentation k L) (hP : IsTorusPresentation G P) (lam : L) (hl0 : lam ≠ 0) (τ : Fin Q.N → L)
+    (P Q : LocalPresentation k L) (hP : IsTorusPresentation G P) (lam : L) (_ : lam ≠ 0) (τ : Fin Q.N → L)
     (hb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Fin.snoc τ lam : Fin (Q.N + 1) → L))
     (hτ : ∀ a, Q.τ (τ a) = C (τ a) + C lam * X a) (hlQ : Q.τ lam = C lam)
     (hwτ : ∀ a, ∃ w, τ a ∈ G.pc w) (hwl : ∃ w, lam ∈ G.pc w) : PresentationsCommute R P Q := by
@@ -1972,7 +1972,7 @@ theorem univariateTaylor_snoc (htor : IsTorusPresentation G tor) (hs : (s0 : ℕ
       · rw [ite_eq_left h, ite_eq_left h]
       · rw [ite_eq_right h, ite_eq_right h, mul_zero, add_zero]
 
-theorem mem_closure_pow_union_range_of_isTorusPresentation (hloc : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (hp : 1 < ringExpChar L)
+theorem mem_closure_pow_union_range_of_isTorusPresentation (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (hp : 1 < ringExpChar L)
     (hb : ∀ f : L, ∃! a : (Fin (N.N + 1) → Fin (ringExpChar L)) → L,
       f = ∑ I, (∏ i, (Fin.snoc τ lam : Fin (N.N + 1) → L) i ^ (I i : ℕ)) * a I ^ ringExpChar L)
     (hτR : ∀ a, τ a ∈ R) (hlU : IsUnitIn R lam)
@@ -2643,7 +2643,7 @@ theorem isLocalSubalgebra_of_mem_space {K : Type u} [Field K] [Algebra k K] {j :
   obtain ⟨A', -, hRA, -⟩ := hVar.pt F.var hR
   exact (hB.spec_iff.1 hRA).1
 
-theorem pullback_boundaryIdeal_eq_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F' : TorusVarietyWithBoundary k K j) (π : IdealSheaf k K)
+theorem pullback_boundaryIdeal_eq_of_mem_space {K : Type u} [Field K] [Algebra k K] {j : ℕ} (F' : TorusVarietyWithBoundary k K j) (_ : IdealSheaf k K)
     (hπ : ∀ R ∈ F'.X, ∃ S, F'.π R = spanIn R S) {R : Subalgebra k K} (hR : R ∈ F'.X) :
     pullback F'.X F'.π R = F'.π R := by
   have hB := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.subalgebraSpec_properties k

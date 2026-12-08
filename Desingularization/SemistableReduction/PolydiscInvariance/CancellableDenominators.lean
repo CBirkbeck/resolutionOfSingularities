@@ -79,7 +79,7 @@ def IsCancellableDenominator (R : Subalgebra k K) (H : MvPowerSeries σ K) (y : 
     HasCoeffsIn (R : Set K) (F * C y⁻¹)
 
 theorem isCancellableDenominator_of_isUnitIn {R : Subalgebra k K} {H : MvPowerSeries σ K} {u : K} (hu : Desingularization.LogRegularModels.IsUnitIn R u) : IsCancellableDenominator R H u :=
-  ⟨hu.1, hu.2.1, fun F _ hF _ _ => hasCoeffsIn_mul hF (hasCoeffsIn_C hu.2.2)⟩
+  ⟨hu.1, hu.2.1, fun _ _ hF _ _ => hasCoeffsIn_mul hF (hasCoeffsIn_C hu.2.2)⟩
 
 theorem isCancellableDenominator_mul {R : Subalgebra k K} {H : MvPowerSeries σ K} {y₁ y₂ : K} (h₁ : IsCancellableDenominator R H y₁)
     (h₂ : IsCancellableDenominator R H y₂) : IsCancellableDenominator R H (y₁ * y₂) := by

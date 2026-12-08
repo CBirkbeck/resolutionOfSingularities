@@ -147,7 +147,7 @@ theorem dvd_of_coe_dvd [IsNoetherianRing B] [IsLocalRing B]
 end
 
 theorem mem_sup_sq_of_sub_initialValue_mem {κ A B : Type u} [Field κ] [CommRing A] [Algebra κ A] {I : Ideal A} [CommRing B] (ι : A →+* B)
-    (M K : Ideal B) (hMK : M ≤ K) (hι : ∀ a ∈ I, ι a ∈ M) (P : ImplicitPresentation κ I) (w : Fin P.m → B) (Φ : Fin P.r → B)
+    (M K : Ideal B) (_ : M ≤ K) (hι : ∀ a ∈ I, ι a ∈ M) (P : ImplicitPresentation κ I) (w : Fin P.m → B) (Φ : Fin P.r → B)
     (hw : ∀ a, w a ∈ K) (hΦ1 : ∀ l, Φ l - ι (algebraMap κ A (P.φ l 0)) ∈ K)
     (hΦ2 : ∀ l, Φ l - ι (algebraMap κ A (P.φ l 0)) - ∑ i, ι (algebraMap κ A (P.φ l (Finsupp.single i 1))) *
       (ι (P.y₀ (P.arg l i)) + w (P.arg l i)) ∈ K ^ 2)

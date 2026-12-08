@@ -66,7 +66,7 @@ theorem isBoundedMove_add (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (h
   exact (FC.gauss.gs_mul hN (FC.gauss.isNonarchimedeanMulSeminorm_of_hasCenter hu) hx.1 hy.1).2.trans (max_le hx.2 hy.2)
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] [Finite σ] in
-theorem isBoundedMove_zero (FC : FamilyHypotheses k) (hu : u.HasCenterOn z) {t : ℝ} (ht : 0 ≤ t) : IsBoundedMove z u τ t 0 := by
+theorem isBoundedMove_zero (_ : FamilyHypotheses k) (_ : u.HasCenterOn z) {t : ℝ} (ht : 0 ≤ t) : IsBoundedMove z u τ t 0 := by
   have h0 : HasCoeffsIn (z : Set K) (τ 0) := by
     rw [map_zero]
     intro d

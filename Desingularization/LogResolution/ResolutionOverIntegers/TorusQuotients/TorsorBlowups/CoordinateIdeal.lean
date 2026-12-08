@@ -57,7 +57,7 @@ theorem exists_torsorChart_of_mem (hb : Desingularization.LogResolution.Existenc
   obtain ⟨hc, h1, h2, h12⟩ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorsorChart.isChart_torsorChart hb hnf hH hT.2.1 hD
   exact ⟨A, m₁, m₂, hD, hRA, htr, hD.2.2.1 htr, hc, h1, h2, h12⟩
 
-theorem pow_mul_inv_eq_algebraMap_div {m₁ m₂ : K} (h1 : m₁ ≠ 0) (h2 : m₂ ≠ 0) (hμ : μ ≠ 0) :
+theorem pow_mul_inv_eq_algebraMap_div {m₁ m₂ : K} (_ : m₁ ≠ 0) (_ : m₂ ≠ 0) (hμ : μ ≠ 0) :
     μ ^ r * (radiusTorsorUnit m₁ m₂ r μ)⁻¹ = algebraMap K K' (m₁ / m₂) := by
   unfold radiusTorsorUnit
   have hμr : μ ^ r ≠ 0 := pow_ne_zero _ hμ

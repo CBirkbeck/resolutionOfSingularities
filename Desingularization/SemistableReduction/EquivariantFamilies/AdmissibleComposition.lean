@@ -8,7 +8,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 namespace LocalHenselizationBoundary
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
-theorem norm_apply_le_max_norm_sub {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (hπ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
+theorem norm_apply_le_max_norm_sub {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (_ : ∀ f : S, ‖π f - f‖ < 1) (f : S) :
     ‖π f‖ ≤ max ‖π f - f‖ ‖(f : Ω)‖ := by
   calc ‖π f‖ = ‖(π f - (f : Ω)) + (f : Ω)‖ := by rw [sub_add_cancel]
     _ ≤ _ := IsUltrametricDist.norm_add_le_max _ _

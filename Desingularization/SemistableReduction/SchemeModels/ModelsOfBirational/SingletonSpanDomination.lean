@@ -177,7 +177,7 @@ private theorem spanIn_subset_of_subset_subalgebra {R : Subalgebra k K} {T : Set
       rw [Subalgebra.smul_def]
       exact R.mul_mem r.2 ha
 
-theorem idealOfIdealSheaf_subset_stalkSubalgebra (hDU : Desingularization.SemistableReduction.SchemeModels.DominationDeterminesPoint k) (hPL : Desingularization.SemistableReduction.SchemeModels.StalkSubalgebraMemSpecSelf k) (I : S.IdealSheafData) (x : S) :
+theorem idealOfIdealSheaf_subset_stalkSubalgebra (_ : Desingularization.SemistableReduction.SchemeModels.DominationDeterminesPoint k) (_ : Desingularization.SemistableReduction.SchemeModels.StalkSubalgebraMemSpecSelf k) (I : S.IdealSheafData) (x : S) :
     M.idealOfIdealSheaf I (M.stalkSubalgebra x) ⊆ M.stalkSubalgebra x := by
   intro z hz
   obtain ⟨y, hy, hz⟩ := hz

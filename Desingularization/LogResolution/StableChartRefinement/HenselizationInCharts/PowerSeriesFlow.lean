@@ -57,7 +57,7 @@ def PowerSeriesFlow.IsLocalRingOfFiniteType (A : PowerSeriesFlow L) (κ : Subfie
 def PowerSeriesFlow.IsExtension (A : PowerSeriesFlow L) {L' : IntermediateField k Ω} (h : L ≤ L') (Z : Set Ω) (A' : PowerSeriesFlow L') : Prop :=
   A'.cap = A.cap ∧ (∀ (f : L) e, A'.coeff e (inclusion h f) = A.coeff e f) ∧ ∀ f : L', (f : Ω) ∈ Z → A'.τ f = PowerSeries.C f
 
-def PowerSeriesFlow.IsTransport (A : PowerSeriesFlow L) {L' : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (hQ : Q.fieldRange = L') (A' : PowerSeriesFlow L') : Prop :=
+def PowerSeriesFlow.IsTransport (A : PowerSeriesFlow L) {L' : IntermediateField k Ω} (Q : L →ₐ[k] Ω) (_ : Q.fieldRange = L') (A' : PowerSeriesFlow L') : Prop :=
   A'.cap = A.cap ∧ ∀ (f : L) (f' : L') e, (f' : Ω) = Q f → A'.coeff e f' = Q ((PowerSeries.coeff e (A.τ f) : L))
 
 def ScaledCoeffsMemCenterRing (A : PowerSeriesFlow L) (C : ValuationChart (normValuation Ω) L) (z : Ω) : Prop :=

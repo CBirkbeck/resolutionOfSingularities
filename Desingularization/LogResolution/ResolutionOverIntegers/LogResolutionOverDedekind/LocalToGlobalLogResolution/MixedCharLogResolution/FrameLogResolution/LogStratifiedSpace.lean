@@ -152,7 +152,7 @@ end
 section
 variable {k : Type u} [CommRing k]
 
-theorem exists_monomial_isUnitIn_div_of_le (hB : ChartAxioms k) (hI : IdealSheafProperties k) (hVr : VarietyProperties k) {K : Type u} [Field K] [Algebra k K]
+theorem exists_monomial_isUnitIn_div_of_le (_ : ChartAxioms k) (_ : IdealSheafProperties k) (_ : VarietyProperties k) {K : Type u} [Field K] [Algebra k K]
     [FaithfulSMul k K] {V : PointSpace k K} {πb : IdealSheaf k K}
     (h : LogStratifiedSpace πb V) {R R' : Subalgebra k K} (hR : R ∈ V) (hR' : R' ∈ V) (hle : R ≤ R') {m' : K}
     (hm' : m' ∈ boundaryMonoid (πb) R') : ∃ m ∈ boundaryMonoid (πb) R, IsUnitIn R' (m' / m) :=

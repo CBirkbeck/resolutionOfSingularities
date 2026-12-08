@@ -10,7 +10,7 @@ private theorem coe_ne_zero_of_notMem {A : Subalgebra k K} {p : Ideal A} {b : A}
   fun h => hb (by rw [show b = 0 from Subtype.ext h]; exact zero_mem _)
 
 private theorem le_localizationAt (A : Subalgebra k K) (p : Ideal A) : A ≤ localizationAt A p :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 private theorem mem_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ localizationAt A p ↔ ∃ a b : A, b ∉ p ∧ x = a / b := by

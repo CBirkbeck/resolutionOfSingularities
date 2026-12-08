@@ -10,7 +10,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 
 theorem dualDerivationDetectsPthPowers_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
     [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p]
-    (hw : IsTrivialOnBase k Ω w) (hA4 : LocalMonomialization.PthRootInfDistLe k Ω w p) (hDualFacts : Charts.DualDerivationsExistUnique k Ω w) :
+    (_ : IsTrivialOnBase k Ω w) (hA4 : LocalMonomialization.PthRootInfDistLe k Ω w p) (hDualFacts : Charts.DualDerivationsExistUnique k Ω w) :
     LocalMonomialization.DualDerivationDetectsPthPowers k Ω w p := by
   classical
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p

@@ -9,7 +9,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 section
 variable (w : SeminormPoint k K') (B : Subalgebra k K')
 
-def localizationAtNormOne (hw : w.R = ⊤) (hB : ∀ x ∈ B, w.v x ≤ 1) : Subalgebra k K' where
+def localizationAtNormOne (hw : w.R = ⊤) (_ : ∀ x ∈ B, w.v x ≤ 1) : Subalgebra k K' where
   carrier := {x | ∃ a ∈ B, ∃ b ∈ B, w.v b = 1 ∧ x = a / b}
   mul_mem' := by
     rintro _ _ ⟨a, ha, b, hb, hb1, rfl⟩ ⟨c, hc, d, hd, hd1, rfl⟩

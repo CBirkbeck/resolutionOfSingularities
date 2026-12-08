@@ -25,7 +25,7 @@ noncomputable def intermediateResidueFieldAmbient (hPK1 : S.P ≤ S.baseClosureA
   Subfield.toIntermediateField (residueSubfield S.baseClosureAdjoinRoot) fun x => residueSubfield_mono hPK1 x.2
 
 omit [CompleteSpace K] in
-theorem intermediateResidueFieldAmbient_le (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : S.intermediateResidueFieldAmbient hPK1 ≤ S.residueIntermediateField := fun x hx => residueSubfield_mono S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot hx
+theorem intermediateResidueFieldAmbient_le (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : S.intermediateResidueFieldAmbient hPK1 ≤ S.residueIntermediateField := fun _ hx => residueSubfield_mono S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot hx
 
 noncomputable def intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : IntermediateField S.perfectResidueField S.residueIntermediateField := IntermediateField.restrict (S.intermediateResidueFieldAmbient_le hPK1)
 

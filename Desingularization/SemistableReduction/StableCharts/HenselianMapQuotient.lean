@@ -38,7 +38,7 @@ theorem isHenselianMap_comp_algebraMap_quotient (R : Subring K) {M M' : ℕ} (μ
       (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R M)
       ((algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo)).comp C) C
       (fun χ => χ.comp (algebraMap (MvPolynomial (Fin M) R) (MvPolynomial (Fin M') (MvPolynomial (Fin M) R) ⧸ relationIdeal μ q Lo))) :=
-  isHenselianMap_precomp_ringHom _ (fun p hp => Ideal.mem_map_of_mem _ hp) (fun c => ⟨c, rfl⟩)
+  isHenselianMap_precomp_ringHom _ (fun _ hp => Ideal.mem_map_of_mem _ hp) (fun c => ⟨c, rfl⟩)
 
 end
 end Desingularization.SemistableReduction.FormalFlows.ExistsChartTowerInvertingActions

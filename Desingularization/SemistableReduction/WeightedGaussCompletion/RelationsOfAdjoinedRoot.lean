@@ -51,7 +51,7 @@ def relations (Z : ReductionSetup p KK) (K1 : Subfield Z.K') : Set (MvPolynomial
   {G | G.totalDegree ≤ Z.N ∧ MvPolynomial.eval₂ (Z.K'.subtype.comp K1.subtype) Z.h G = 0}
 
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
-theorem span_map_relations_eq (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K') (hle : Z.Kc ≤ K1)
+theorem span_map_relations_eq (Z : ReductionSetup p KK) (_ : Z.K') (K1 : Subfield Z.K') (hle : Z.Kc ≤ K1)
     (hθ₀ : Z.θ₀ ∈ K1) :
     Submodule.span Z.K' (MvPolynomial.map K1.subtype '' relations Z K1) = Submodule.span Z.K' Z.F.I := by
   apply le_antisymm

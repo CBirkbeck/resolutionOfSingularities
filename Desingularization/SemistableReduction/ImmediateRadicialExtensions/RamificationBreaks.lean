@@ -12,7 +12,7 @@ lemma DeckTransformations.partialDeriv_map {j : ℕ} {P Q : Type u} [NormedField
   ext K; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_map, coeff_map, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_mul, map_natCast]
 
 lemma DeckTransformations.dominantConstantCoeff_jacobian_map {j : ℕ} {P Q : Type u} [NormedField P] [NormedField Q]
-    (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
+    (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (_ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => MvPowerSeries.map i (β m)) := by
   have e : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun m => MvPowerSeries.map i (β m)) = MvPowerSeries.map i (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) := by
     rw [Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, RingHom.map_det]

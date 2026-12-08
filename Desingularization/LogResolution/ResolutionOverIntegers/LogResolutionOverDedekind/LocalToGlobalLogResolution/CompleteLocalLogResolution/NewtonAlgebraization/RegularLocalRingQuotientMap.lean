@@ -85,7 +85,7 @@ theorem isRegularLocalRing_quotient_span_spanFinrank_eq {O : Type u} [CommRing O
 noncomputable def quotientToQuotientMap {O O' : Type u} [CommRing O] [CommRing O'] [Algebra O O'] (I : Ideal O) :
     O ⧸ I →+* O' ⧸ I.map (algebraMap O O') :=
   Ideal.Quotient.lift I ((Ideal.Quotient.mk _).comp (algebraMap O O'))
-    (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
+    (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
 
 theorem quotientToQuotientMap_mk {O O' : Type u} [CommRing O] [CommRing O'] [Algebra O O'] (I : Ideal O) (a : O) :
     quotientToQuotientMap (O' := O') I (Ideal.Quotient.mk I a) = Ideal.Quotient.mk _ (algebraMap O O' a) := rfl

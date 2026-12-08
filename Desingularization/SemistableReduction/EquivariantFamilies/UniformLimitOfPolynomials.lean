@@ -119,7 +119,7 @@ theorem isUniformLimitOfPolynomials_pow (hR : ∀ f ∈ R, ‖f‖ ≤ 1) (hs : 
   | zero => simpa using isUniformLimitOfPolynomials_const (R := R) (s₀ := s₀) (one_mem R)
   | succ n ih => simpa [pow_succ, mul_comm] using isUniformLimitOfPolynomials_mul hR hs hF ih hF1
 
-theorem isUniformLimitOfPolynomials_sum (hR : ∀ f ∈ R, ‖f‖ ≤ 1) {ι : Type*} (s : Finset ι) {F : ι → Ω → Ω}
+theorem isUniformLimitOfPolynomials_sum (_ : ∀ f ∈ R, ‖f‖ ≤ 1) {ι : Type*} (s : Finset ι) {F : ι → Ω → Ω}
     (hF : ∀ i ∈ s, IsUniformLimitOfPolynomials R s₀ (F i)) : IsUniformLimitOfPolynomials R s₀ fun b => ∑ i ∈ s, F i b := by
   classical
   induction s using Finset.induction_on with
@@ -142,7 +142,7 @@ theorem norm_one_sub_eq_one {m : Ω} (hm : ‖m‖ < 1) : ‖1 - m‖ = 1 := by
   exact this
 
 theorem isUniformLimitOfPolynomials_inv (hR : ∀ f ∈ R, ‖f‖ ≤ 1) (hs : s₀ ≤ 1) {F : Ω → Ω} (hF : IsUniformLimitOfPolynomials R s₀ F) {h : Ω}
-    (hhi : h⁻¹ ∈ R) (h1 : ‖h‖ = 1) {c : ℝ} (hc0 : 0 ≤ c) (hc : c < 1)
+    (hhi : h⁻¹ ∈ R) (h1 : ‖h‖ = 1) {c : ℝ} (_ : 0 ≤ c) (hc : c < 1)
     (hFc : ∀ b, ‖b‖ ≤ s₀ → ‖F b - h‖ ≤ c) : IsUniformLimitOfPolynomials R s₀ fun b => (F b)⁻¹ := by
   have hh0 : h ≠ 0 := by rintro rfl; simp at h1
   have hhi1 : ‖h⁻¹‖ = 1 := by rw [norm_inv, h1, inv_one]

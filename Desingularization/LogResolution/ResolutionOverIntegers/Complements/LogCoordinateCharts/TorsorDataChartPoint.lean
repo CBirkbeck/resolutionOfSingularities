@@ -7,7 +7,7 @@ universe u
 section
 variable {k L' : Type u} [CommRing k] [Field L'] [Algebra k L']
 
-theorem not_isUnitIn_add {W : Subalgebra k L'} (hW : IsLocalSubalgebra W) {a b : L'} (ha : a ∈ W) (hb : b ∈ W)
+theorem not_isUnitIn_add {W : Subalgebra k L'} (hW : IsLocalSubalgebra W) {a b : L'} (ha : a ∈ W) (_ : b ∈ W)
     (hna : ¬ IsUnitIn W a) (hnb : ¬ IsUnitIn W b) : ¬ IsUnitIn W (a + b) := by
   intro hu
   have hx : a * (a + b)⁻¹ ∈ W := mul_mem ha hu.2.2

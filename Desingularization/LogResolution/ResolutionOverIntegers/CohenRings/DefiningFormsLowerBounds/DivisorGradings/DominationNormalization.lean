@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact hV.dom_eq hVv hR hξ hSg h1 h2
 
 omit [FaithfulSMul Λ F] in
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isNormalAffineChart_normalization_map_of_isLocalizationOf (hB : ChartAxioms Λ) (hNF : NormalizationFinite Λ) {P A : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂}
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.isNormalAffineChart_normalization_map_of_isLocalizationOf (_ : ChartAxioms Λ) (hNF : NormalizationFinite Λ) {P A : Subalgebra Λ F} {φ : P →ₐ[Λ] F₂}
     (hs : Function.Surjective φ) (hker : ∀ y : P, φ y = 0 ↔ ¬ IsUnitIn P (y : F)) (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A)
     (hAP : IsLocalizationOf A P) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization ((A.comap P.val).map φ)) :=
   (hNF (fg_map_comap φ hA.1 hAP.1) (isFractionField_map_comap hs hker hAP)).1

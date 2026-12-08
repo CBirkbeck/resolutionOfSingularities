@@ -62,7 +62,7 @@ theorem hasWeight_inv {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) : Ha
   obtain ⟨g, rfl⟩ := hx
   exact ⟨g⁻¹, by rw [mul_inv, map_inv₀, zpow_neg]⟩
 
-theorem hasWeight_zpow (hT : T ≠ 0) {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) (n : ℤ) :
+theorem hasWeight_zpow (_ : T ≠ 0) {l : ℤ} {x : K''} (hx : HasWeight (K' := K') T l x) (n : ℤ) :
     HasWeight (K' := K') T (l * n) (x ^ n) := by
   obtain ⟨g, rfl⟩ := hx
   exact ⟨g ^ n, by rw [map_zpow₀, mul_zpow, ← zpow_mul]⟩

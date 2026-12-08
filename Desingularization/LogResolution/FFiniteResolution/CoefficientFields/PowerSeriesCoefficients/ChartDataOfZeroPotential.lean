@@ -65,7 +65,7 @@ def chartSubalgebra {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ�
 
 noncomputable def chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}
     {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) : S.S ≃ₐ[κ] chartSubalgebra p S :=
-  Subalgebra.equivMapOfInjective S.S l.val (fun a b h => Subtype.ext h)
+  Subalgebra.equivMapOfInjective S.S l.val (fun _ _ h => Subtype.ext h)
 
 omit [Fact (Nat.Prime p)] in
 theorem coe_chartRingEquivImage {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ : Subfield Ω}

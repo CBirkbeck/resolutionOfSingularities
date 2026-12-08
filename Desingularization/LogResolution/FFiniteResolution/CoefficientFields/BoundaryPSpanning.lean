@@ -25,7 +25,7 @@ theorem isPBasisAwayFromBoundary_of_isBoundaryPSpanning {σ : ThickUniformizatio
 end
 
 def BoundaryPSpanningStableUnderStepKind (rel : ∀ {Ω : Type u} [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) {κ₀ : Subfield Ω} {K₀ : Set Ω}
-    {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ), StepRecord p w σ.toUniformizationState → Prop) : Prop :=
+    {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ _ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ), StepRecord p w σ.toUniformizationState → Prop) : Prop :=
   ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState)
     (N : ℕ) (τ : Fin N → Ω), rel w σ σ' rc → IsBoundaryPSpanning p w σ τ → IsBoundaryPSpanning p w σ' τ
 

@@ -68,7 +68,7 @@ theorem ne_zero_of_mem_primeComplement (B : Subalgebra k L) (Q : Ideal B) {w : L
   rw [this]; exact Q.zero_mem
 
 theorem le_localizationAt (B : Subalgebra k L) (Q : Ideal B) : B ≤ localizationAt B Q :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem inv_mem_localizationAt (B : Subalgebra k L) (Q : Ideal B) {w : L} (hw : w ∈ primeComplement B Q) : w⁻¹ ∈ localizationAt B Q := by
   obtain ⟨s, hs, rfl⟩ := hw

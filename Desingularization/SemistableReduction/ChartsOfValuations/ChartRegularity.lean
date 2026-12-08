@@ -9,7 +9,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization
 
 theorem chartIsRegularLocalRing_of_coordinateIdealsPrime {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hC : CoordinateIdealsPrime k Ω w) : ChartIsRegularLocalRing k Ω w := by
   classical
   intro K C

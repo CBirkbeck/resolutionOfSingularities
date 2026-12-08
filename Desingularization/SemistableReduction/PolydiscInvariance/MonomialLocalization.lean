@@ -52,6 +52,6 @@ theorem le_of_mem_spec_of_inv_mem (hB : SubalgebraSpectrumProperties k) {D R Z T
   rw [div_eq_mul_inv]
   exact T.mul_mem (hDT ha) (hinv b (hDT hb) (isUnitIn_mono hRZ hbu))
 
-theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 end Desingularization.SemistableReduction.CubeTranslations.DirectionConclusionOfNotInvariantBall.MonomialLocalization

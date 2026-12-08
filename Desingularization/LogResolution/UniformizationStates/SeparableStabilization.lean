@@ -26,7 +26,7 @@ theorem isGaussBoundedBy_mul (hΛ : 0 < Λ) {F G : PowerSeries P} {B₁ B₂ : �
     _ ≤ B₁ * B₂ := mul_le_mul (hF p.1) (hG p.2) (by positivity) h₁
 
 omit [IsUltrametricDist P] in
-theorem isGaussBoundedBy_one (hΛ : 0 < Λ) : IsGaussBoundedBy Λ (1 : PowerSeries P) 1 := by
+theorem isGaussBoundedBy_one (_ : 0 < Λ) : IsGaussBoundedBy Λ (1 : PowerSeries P) 1 := by
   intro m
   rw [PowerSeries.coeff_one]
   split_ifs with h

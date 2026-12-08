@@ -22,7 +22,7 @@ variable {κg : Subfield Ω}
 
 theorem restrict_apply (K : IntermediateField k Ω) (f : K) : Desingularization.restrict (normValuation Ω) K f = ‖(f : Ω)‖₊ := rfl
 
-theorem exists_multiplicativelyIndependentValues_maximal [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (hw : Henselization.IsTrivialOn k Ω (normValuation Ω)) {K : IntermediateField k Ω}
+theorem exists_multiplicativelyIndependentValues_maximal [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (_ : Henselization.IsTrivialOn k Ω (normValuation Ω)) {K : IntermediateField k Ω}
     (hK : IsSmallFiniteTypeOverGround κg K) :
     ∃ x : Fin (Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K)) → K, Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict (normValuation Ω) K) x ∧
       ∀ m (y : Fin m → K), Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict (normValuation Ω) K) y → m ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) := by

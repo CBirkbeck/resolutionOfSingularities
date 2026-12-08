@@ -8,7 +8,7 @@ open Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAn
 theorem evalTsum_map_evalTsum_eq_evalTsum_add {E P : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E]
     [NormedField P] [IsUltrametricDist P] [CompleteSpace P] (ι : E →+* P) (hι : ∀ x, ‖ι x‖ = ‖x‖)
     {n : ℕ} (T : E →+* MvPowerSeries (Fin n) E) (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖)
-    (hc : ∀ x, constantCoeff (T x) = x)
+    (_ : ∀ x, constantCoeff (T x) = x)
     (hiter : ∀ x J K, coeff K (T (coeff J (T x))) =
       (∏ s, ((J s + K s).choose (K s) : E)) * coeff (J + K) (T x))
     {a : Fin n → P} (ha : ∀ i, ‖a i‖ < 1) {w : Fin n → E} (hw : ∀ i, ‖w i‖ < 1) (x : E) :

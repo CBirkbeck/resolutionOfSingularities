@@ -236,7 +236,7 @@ theorem isUnitIn_of_mem_radicalIn {R : Subalgebra k K} {m f : K} (hm : m ∈ R) 
 
 omit [FaithfulSMul k K] in
 theorem radicalIn_singleton_subset_nonUnitsIn {R : Subalgebra k K} {m : K} (hm : m ∈ nonUnitsIn R) : radicalIn R {m} ⊆ nonUnitsIn R :=
-  fun f hf => ⟨hf.1, fun hu => hm.2 (isUnitIn_of_mem_radicalIn hm.1 hf hu)⟩
+  fun _ hf => ⟨hf.1, fun hu => hm.2 (isUnitIn_of_mem_radicalIn hm.1 hf hu)⟩
 
 omit [FaithfulSMul k K] in
 theorem isUnitIn_of_isUnitIn_pow {R : Subalgebra k K} {x : K} (hx : x ∈ R) {n : ℕ} (hn : 0 < n) (h : IsUnitIn R (x ^ n)) : IsUnitIn R x := by

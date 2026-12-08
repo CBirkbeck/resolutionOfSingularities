@@ -25,7 +25,7 @@ theorem mk_eq_zero_of_mem {x : IntMvPolynomial N} (hx : x ∈ z) : Ideal.Quotien
   Ideal.Quotient.eq_zero_iff_mem.mpr hx
 
 omit [z.IsPrime] in
-theorem deltaDifferential_add (hpz : (p : IntMvPolynomial N) ∈ z) {x y : IntMvPolynomial N} (hx : x ∈ z) (hy : y ∈ z) :
+theorem deltaDifferential_add (hpz : (p : IntMvPolynomial N) ∈ z) {x y : IntMvPolynomial N} (hx : x ∈ z) (_ : y ∈ z) :
     pDerivationRow p z (x + y) = pDerivationRow p z x + pDerivationRow p z y := by
   funext k
   cases k using Fin.cases with

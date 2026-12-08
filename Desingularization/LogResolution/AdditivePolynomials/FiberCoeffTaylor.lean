@@ -5,11 +5,11 @@ namespace Desingularization.LogResolution.AnalyticFrames.DeckExistence
 open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.NonarchimedeanAnalysis Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.LogResolution.AlgClosedValuedFields.LinearCompactness Desingularization.NonarchimedeanAnalysis.Polydisc Desingularization.LogResolution.DeckTransformations
 
 theorem evalTsum_fiberCoeff_eq_evalTsum_taylor_coeff {H P : Type u} [NormedField H] [IsUltrametricDist H] [NormedField P]
-    [IsUltrametricDist P] [CompleteSpace P] (ι : H →+* P) (hι : ∀ x, ‖ι x‖ = ‖x‖) {n j : ℕ}
-    (hj : j ≤ n) (T : H →+* MvPowerSeries (Fin n) H) (hle : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖)
+    [IsUltrametricDist P] [CompleteSpace P] (ι : H →+* P) (_ : ∀ x, ‖ι x‖ = ‖x‖) {n j : ℕ}
+    (hj : j ≤ n) (T : H →+* MvPowerSeries (Fin n) H) (_ : ∀ x I, ‖coeff I (T x)‖ ≤ ‖x‖)
     (hiter : ∀ x J K, coeff K (T (coeff J (T x))) =
       (∏ s, ((J s + K s).choose (K s) : H)) * coeff (J + K) (T x))
-    {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (x : H) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
+    {a₀ : Fin j → P} (_ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (x : H) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (fiberCoeff hj (map ι (T x)) I) =
       Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T (coeff (Finsupp.mapDomain Subtype.val I) (T x)))) := by
   rw [evalTsum_extendBaseByZero hj a₀]

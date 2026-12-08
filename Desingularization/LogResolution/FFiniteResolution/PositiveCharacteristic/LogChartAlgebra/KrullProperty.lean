@@ -113,7 +113,7 @@ theorem isValuationSubalgebra_of_isDiscreteValuationRing {ξ : Subalgebra k K} (
 
 end ValuativeCriterion
 
-theorem krullProperty (k : Type u) [Field k] (hB : SubalgebraSpecProperties k) : KrullProperty k where
+theorem krullProperty (k : Type u) [Field k] (_ : SubalgebraSpecProperties k) : KrullProperty k where
   mem := fun hR => ValuativeCriterion.mem_iff_forall_dvr_mem hR
   fin := fun hA hf hf0 => ValuativeCriterion.finite_setOf_dvr_not_isUnitIn hA hf hf0
   minimal := fun hR hf hf0 hξ hu => ValuativeCriterion.isDiscreteValuationRing_iff_minimal_not_isUnitIn hR hf hf0 hξ hu

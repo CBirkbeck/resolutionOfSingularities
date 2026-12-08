@@ -6,8 +6,8 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolu
 open Polynomial
 
 theorem height_succ_le_comap {S : Type u_1} {B : Type u_2} [CommRing S] [CommRing B] (g : S →+* B) :
-    Function.Surjective g → ∀ (J : Ideal S) [hJp : J.IsPrime], J < RingHom.ker g →
-      ∀ (Q : Ideal B) [hQ : Q.IsPrime], Q.height + 1 ≤ (Q.comap g).height := by
+    Function.Surjective g → ∀ (J : Ideal S) [J.IsPrime], J < RingHom.ker g →
+      ∀ (Q : Ideal B) [Q.IsPrime], Q.height + 1 ≤ (Q.comap g).height := by
   intro hg J hJp hJ Q hQ
   let φ : PrimeSpectrum B → PrimeSpectrum S := fun x => ⟨x.asIdeal.comap g, inferInstance⟩
   have hφ : StrictMono φ := by

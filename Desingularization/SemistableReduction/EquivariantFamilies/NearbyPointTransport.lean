@@ -133,7 +133,7 @@ theorem exists_inUnitBall_algHom_eq_of_norm_sub_lt [CompleteSpace Ω] [IsAlgClos
     {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (C' : MonomialChart (normValuation Ω) ϑ.fieldRange) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R) (H₀ : Finset L)
     (hC' : (C'.R : Set Ω) = localizationSetAtCenter (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L))))
-    (T : Subalgebra k Ω) (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (hΓ1 : ∀ t, ‖Γ t‖ ≤ 1)
+    (T : Subalgebra k Ω) (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (_ : ∀ t, ‖Γ t‖ ≤ 1)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1)
     (hx : ∀ i, ∃ (f : L) (hf : φ f ∈ T), ϑ f = C'.x i ∧ ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < ‖ϑ f‖) :
     ∃ π : S →ₐ[k] Ω, InUnitBall (normValuation Ω) S C'.x π ∧ IsCentredPoint S ![] π ∧

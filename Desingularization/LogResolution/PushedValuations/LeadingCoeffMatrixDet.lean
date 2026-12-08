@@ -39,7 +39,7 @@ theorem isUnit_det_leadingCoeffMatrix (t : Fin n) : IsUnit (leadingCoeffMatrix X
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem leadingCoeffMatrix_entries_mem_and_norm_le_one (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n) :
-    ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i j =>
+    ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i _ =>
   ⟨coeff_additiveSystem_mem_adjoinedField Z t i _ _, norm_coeff_additiveSystem_le_one hGK t i _ _⟩
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in

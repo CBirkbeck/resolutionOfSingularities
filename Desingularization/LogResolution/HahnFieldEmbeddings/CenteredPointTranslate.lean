@@ -45,7 +45,7 @@ theorem exists_isCentredPoint_liesOver_translate (Z : GaussExtension Y) (j : Fin
     (hC : DynamicsHypotheses Z D H₀) (c : Fin X.e → Polynomial k) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (S : Subalgebra k Ω)
     (hϑS : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ X.C₁.R → ϑ f ∈ S) (hvS : ∀ i, allGaussVars Z i ∈ S)
     (hid : IsLiftedPoint Z ϑ S S.val (D.Θ (specializedParameter Z j c (identityPoint Z)) (identityPoint Z)))
-    (P₀ : Point Z) (hP₀ : IsLiftedPoint Z ϑ S S.val P₀) (hR2 : SecondChartExtension.IsRestrictionSecondChart X P₀.1)
+    (P₀ : Point Z) (hP₀ : IsLiftedPoint Z ϑ S S.val P₀) (_ : SecondChartExtension.IsRestrictionSecondChart X P₀.1)
     (hP₀a : ∀ i (f : centerSubalgebraSupAdjoin X.C₁ a), (f : Ω) = a i → P₀.1 f = a i) :
     ∃ π₁ : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω, IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π₁ ∧ LiesOver Z π₁ (D.Θ (shiftedParameter Z j c) P₀) := by
   obtain ⟨hLev, hΘ, -, -, hE0, hE1, hGen, hb1, hsmall, -, hB, -⟩ := hC

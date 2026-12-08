@@ -16,7 +16,7 @@ theorem mem_normalization_of_isIntegral (A : Subalgebra k K) (x : K) (hx : IsInt
       (Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
-theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (h : R' ∈ GlobalPresentations.spec R)
+theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.IsLocalSubalgebra R) (h : R' ∈ GlobalPresentations.spec R)
     (hd : GlobalPresentations.Dominates R' R) : R' = R := by
   refine le_antisymm (fun y hy => ?_) hd.1
   obtain ⟨-, -, hy'⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.mem_spec_iff.1 h

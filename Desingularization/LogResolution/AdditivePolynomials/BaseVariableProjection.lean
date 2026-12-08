@@ -7,7 +7,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [Field P] {n j : ℕ}
 
-noncomputable def baseVars (hj : j ≤ n) : Fin n → MvPowerSeries (Fin j) P :=
+noncomputable def baseVars (_ : j ≤ n) : Fin n → MvPowerSeries (Fin j) P :=
   fun l => if h : (l : ℕ) < j then X ⟨l, h⟩ else 0
 
 lemma constantCoeff_baseVars (hj : j ≤ n) (l : Fin n) : constantCoeff (baseVars (P := P) hj l) = 0 := by
@@ -19,7 +19,7 @@ lemma hasSubst_baseVars (hj : j ≤ n) : HasSubst (baseVars (P := P) hj) :=
 
 lemma hasSubst_X_castLE (hj : j ≤ n) :
     HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : MvPowerSeries (Fin n) P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X (R := P) _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X (R := P) _)
 
 noncomputable def projBase (hj : j ≤ n) : Fin n → MvPowerSeries (Fin n) P :=
   fun l => subst (fun m : Fin j => (X (Fin.castLE hj m) : MvPowerSeries (Fin n) P)) (baseVars (P := P) hj l)

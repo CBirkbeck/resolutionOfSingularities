@@ -21,7 +21,7 @@ lemma isClosed_closedGeneratedSubring (T : UltrametricSetting p η n n' j) : IsC
   Subring.isClosed_topologicalClosure _
 
 omit [Fact (Nat.Prime p)] in
-lemma mem_closedGeneratedSubring_of_mem_coeffField (T : UltrametricSetting p η n n' j) : ∀ c ∈ T.K', c ∈ closedGeneratedSubring T := fun c hc =>
+lemma mem_closedGeneratedSubring_of_mem_coeffField (T : UltrametricSetting p η n n' j) : ∀ c ∈ T.K', c ∈ closedGeneratedSubring T := fun _ hc =>
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hc))
 
 omit [Fact (Nat.Prime p)] in

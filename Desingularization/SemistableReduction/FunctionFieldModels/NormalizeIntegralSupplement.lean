@@ -10,7 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K]
 
 open Desingularization.SemistableReduction.BallPresentations
 
-theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra R) (h : R' ∈ LogRegularModels.spec R)
+theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (_ : Desingularization.SemistableReduction.BirationalAlgebra.IsLocalSubalgebra R) (h : R' ∈ LogRegularModels.spec R)
     (hd : LogRegularModels.Dominates R' R) : R' = R := by
   refine le_antisymm (fun y hy => ?_) hd.1
   obtain ⟨-, -, hy'⟩ := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.mem_spec_iff.1 h

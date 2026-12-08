@@ -41,7 +41,7 @@ theorem prod_notMem_spanIn_singleton {x : K} (hpr : IsPrimeElementIn R x) (hx : 
     · exact hn a (Finset.mem_insert_self a s) h1
     · exact ih (fun i hi => hf i (Finset.mem_insert_of_mem hi)) (fun i hi => hn i (Finset.mem_insert_of_mem hi)) h1
 
-theorem pow_card_mem_spanIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) {w : K} (hw : w ∈ R)
+theorem pow_card_mem_spanIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) {w : K} (_ : w ∈ R)
     (h : ∀ i ∈ s, w ∈ spanIn R {f i}) : w ^ s.card ∈ spanIn R {∏ i ∈ s, f i} := by
   classical
   induction s using Finset.induction_on with

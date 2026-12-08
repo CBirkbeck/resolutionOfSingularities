@@ -105,7 +105,7 @@ theorem mul_mem_spanIn_nonUnitProducts_of_isLocalizationOf {O R ξ : Subalgebra 
   rw [Subalgebra.smul_def, smul_eq_mul] at this; exact this
 
 theorem exists_pow_mul_mem_nonUnitSpan_sq_sup_span (hB : SubalgebraSpectrumProperties k) {O ξ : Subalgebra k K} (hO : Desingularization.LogRegularModels.IsAffineChart O) (hξ : ξ ∈ Desingularization.LogRegularModels.spec O) {φ : K}
-    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (hx : ∀ i, x i ∈ O)
+    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (_ : ∀ i, x i ∈ O)
     (hloc : ∀ R ∈ Desingularization.LogRegularModels.spec O, R ≤ ξ → Desingularization.LogRegularModels.IsUnitIn R φ → ∃ y : Fin c → K,
       closureIdeal ξ R = Desingularization.LogRegularModels.spanIn R (Set.range x ∪ Set.range y) ∧ IsMinimalGeneratingSystem ξ (Fin.append x y)) :
     ∃ t : ℕ, ∀ m ∈ interSubmodule (le_of_mem_spec hξ) (nonUnitSpan O ξ) (maximalIdealSqSupSpan ξ x),

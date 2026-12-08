@@ -6,7 +6,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 theorem isSeparable_of_evalTsum_eq_evalTsum_zero (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) {P : Type u} [NormedField P] [IsUltrametricDist P]
     [CompleteSpace P] [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))]
-    (hontoP : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
+    (_ : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (E : Subfield P) (hE : IsClosed (E : Set P)) (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ E, ‖x‖ = r)
     {j : ℕ} (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hβb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) (hmem : ∀ m I, coeff I (β m) ∈ E)
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) {a' : Fin j → P} (ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a')

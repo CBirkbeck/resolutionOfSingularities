@@ -136,7 +136,7 @@ theorem coeff_div_mem_of_mul_eq_C_mul (hB : SubalgebraSpectrumProperties k) {R O
 
 end RestrictedCoeffs
 
-theorem taylorPreservesMonomialDivisor_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hN : NormalEqInfLocalizationsHeightOne.{u}) :
+theorem taylorPreservesMonomialDivisor_of_subalgebraSpectrumProperties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (_ : NormalEqInfLocalizationsHeightOne.{u}) :
     TaylorPreservesMonomialDivisor k := by
   intro K _ _ R hR σ _ τ g m hτ0 hτR hgR hg0 hgτ hmR hm0 hgm
   obtain ⟨-, hRn, -, hRnoeth, -⟩ := hB.pt hR

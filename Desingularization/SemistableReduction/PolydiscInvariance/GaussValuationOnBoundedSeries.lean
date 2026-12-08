@@ -38,7 +38,7 @@ def boundedSeries (σ : Type) : Subalgebra k (MvPowerSeries σ K) where
 
 omit hWeightedBoundProperties hR in
 theorem gaussNorm_nonneg (F : MvPowerSeries σ K) : 0 ≤ Desingularization.SemistableReduction.BallPresentations.gaussNorm η F :=
-  Real.iSup_nonneg fun d => η.nonneg _
+  Real.iSup_nonneg fun _ => η.nonneg _
 
 theorem le_gaussNorm {F : MvPowerSeries σ K} (hF : F ∈ boundedSeries hWeightedBoundProperties η hR σ) (d : σ →₀ ℕ) :
     η.v (coeff d F) ≤ Desingularization.SemistableReduction.BallPresentations.gaussNorm η F := by

@@ -26,7 +26,7 @@ theorem le_of_mem_spec (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} 
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_mem_spec_normalization_adjoin (hB : SubalgebraSpecProperties k) {S : Set K} {R : Subalgebra k K}
-    (h : R ∈ spec (GlobalPresentations.normalization (Algebra.adjoin k S))) : S ⊆ R := fun x hx =>
+    (h : R ∈ spec (GlobalPresentations.normalization (Algebra.adjoin k S))) : S ⊆ R := fun _ hx =>
   le_of_mem_spec hB h (le_normalization _ (Algebra.subset_adjoin hx))
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in

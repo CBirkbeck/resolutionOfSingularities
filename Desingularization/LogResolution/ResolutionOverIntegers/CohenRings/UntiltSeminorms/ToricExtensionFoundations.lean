@@ -219,6 +219,6 @@ theorem toricExtensionTubeEq (hB : FrobeniusLiftBase k p κ red s t φ) (hFN : F
   haveI := hB.isNoetherianRing_of_frobeniusLiftBase; haveI := hB.isDomain
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toricExtensionTubeEq_of_toricExtensionIsVariety k (chartAxioms_of_frobeniusLiftBase k hB) (varietyProperties k hB) (valuativePointProperties k hB) (toricExtensionIsVariety k hB hFN)
 
-theorem untiltPointHasSeminorm (hB : FrobeniusLiftBase k p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t
+theorem untiltPointHasSeminorm (_ : FrobeniusLiftBase k p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift

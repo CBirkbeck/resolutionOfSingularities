@@ -76,7 +76,7 @@ lemma norm_eq_of_sub_lt {x y : E} (h : ‖x - y‖ < ‖x‖) : ‖y‖ = ‖x�
 
 variable {K : Subfield E} {q : ℕ} {c : ℝ}
 
-lemma radicialApprox_div (hq : 0 < q) (hc0 : 0 ≤ c) (hc : c < 1) {A B : E} (hB : B ≠ 0)
+lemma radicialApprox_div (_ : 0 < q) (_ : 0 ≤ c) (hc : c < 1) {A B : E} (hB : B ≠ 0)
     (hA : ∃ s ∈ K, ‖A ^ q - s‖ ≤ c * ‖A‖ ^ q) (hB' : ∃ s ∈ K, ‖B ^ q - s‖ ≤ c * ‖B‖ ^ q) :
     ∃ s ∈ K, ‖(A / B) ^ q - s‖ ≤ c * ‖A / B‖ ^ q := by
   obtain ⟨sA, hsA, hA⟩ := hA

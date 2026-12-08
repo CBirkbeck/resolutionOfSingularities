@@ -24,7 +24,7 @@ theorem isAdmissibleIdeal_torsorIdeals (hv : VarietyProperties k) (hM : ModelPro
   exact ⟨hn, hd, (hM.qops hW hO hn hd).1⟩
 
 theorem boundaryIdeal_subset (hv : VarietyProperties k) (hI : IdealSheafProperties k) : ∀ R ∈ F.X, F.π R ⊆ (R : Set K) :=
-  fun R hR => (hI.at_pt (NumeratorDenominatorIdeals.isOpenSubspace_self hv F.var) F.idl hR).1
+  fun _ hR => (hI.at_pt (NumeratorDenominatorIdeals.isOpenSubspace_self hv F.var) F.idl hR).1
 
 theorem isCosupportedIn_boundaryIdeal_of_isAdmissibleIdeal (hI : IdealSheafProperties k) {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) : IsCosupportedIn F.X J F.π := by
   intro R hR

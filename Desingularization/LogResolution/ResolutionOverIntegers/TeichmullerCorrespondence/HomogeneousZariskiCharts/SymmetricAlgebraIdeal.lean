@@ -49,7 +49,7 @@ theorem symmetricAlgebraIdeal_le_ker (hidem : ∀ i j, (E * E - E) i j ∈ II) :
 
 noncomputable def polynomialToBundle : MvPolynomial (Fin m') (PresentationRing Λ r N₀ ⧸ II) →+* PresentationRing Λ r (N₀ + m') ⧸ symmetricAlgebraIdeal II E :=
   eval₂Hom (Ideal.Quotient.lift II ((Ideal.Quotient.mk (symmetricAlgebraIdeal II E)).comp (symInclusion (m' := m')).toRingHom)
-      (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2
+      (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2
         (Ideal.mem_sup_left (Ideal.mem_map_of_mem _ ha))))
     (fun j => Ideal.Quotient.mk (symmetricAlgebraIdeal II E) (symVar j))
 

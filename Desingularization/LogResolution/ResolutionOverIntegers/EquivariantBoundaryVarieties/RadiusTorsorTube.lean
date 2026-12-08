@@ -8,7 +8,7 @@ variable {k : Type u} [CommRing k]
 
 theorem mem_tube_radiusTorsorOfIdeals_iff (hb : ChartAxioms k) (hv : VarietyProperties k) (hm : ModelProperties k) (hp : ValuativePointProperties k) (hch : RadiusTorsorChartsCover k) {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} {F : EquivariantBoundaryVariety k K j} {W V' : PointSpace k K}
     {N D : IdealSheaf k K} {r : ℕ} (hH : RadiusTorsorHypotheses F W V' N D r) {K' : Type u} [Field K'] [Algebra K K'] [Algebra k K']
-    [IsScalarTower k K K'] {T : K'} (hT : Transcendental K T) (hTK : IntermediateField.adjoin K {T} = ⊤)
+    [IsScalarTower k K K'] {T : K'} (hT : Transcendental K T) (_ : IntermediateField.adjoin K {T} = ⊤)
     (F' : EquivariantBoundaryVariety k K' (j + 1)) (hX : F'.X = radiusTorsorOfIdeals F.G V' N D r T)
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullToExtension V' (pullback F.X F.π) R')
     (hov' : ∀ R' ∈ radiusTorsorOfIdeals F.G V' N D r T, IsLocalSubalgebra R' ∧ (∀ x : K', IsIntegral R' x → x ∈ R') ∧

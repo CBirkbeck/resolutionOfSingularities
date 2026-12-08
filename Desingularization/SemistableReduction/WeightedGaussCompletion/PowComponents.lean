@@ -242,7 +242,7 @@ omit [IsUltrametricDist E] [DecidableEq σ] [CharP E p] in
 lemma truncMonomial_zero (z : σ → E) : truncMonomial p z (fun _ => (⟨0, hp.out.pos⟩ : Fin p)) = 1 := by
   unfold truncMonomial; simp
 
-lemma hasPowComponents_pow_mul_add_pow {z : σ → E} (hz : ∀ m, ‖z m‖ ≤ 1) {α β : E} (hα : ‖α‖ ≤ 1) (hβ : ‖β‖ ≤ 1)
+lemma hasPowComponents_pow_mul_add_pow {z : σ → E} (_ : ∀ m, ‖z m‖ ≤ 1) {α β : E} (hα : ‖α‖ ≤ 1) (hβ : ‖β‖ ≤ 1)
     (m : σ) : HasPowComponents p (closedUnitBall E) z (α ^ p * z m + β ^ p) := by
   have e1 := hasPowComponents_truncMonomial_mul_pow (closedUnitBall E) (z := z)
     (fun m' => if m' = m then (⟨1, hp.out.one_lt⟩ : Fin p) else ⟨0, hp.out.pos⟩)

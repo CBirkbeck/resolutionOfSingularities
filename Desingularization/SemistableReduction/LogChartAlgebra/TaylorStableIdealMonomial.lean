@@ -6,7 +6,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts
 universe u
 
 theorem taylorStableIdealMonomial (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hG : ExistsLogChartNearPoint k)
-    (hT : LogChartTaylorExistsUnique k) (hS : LogCoordSeparatingTranscendenceBasis k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) (hDeformationExtension : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hGs : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) :
+    (hT : LogChartTaylorExistsUnique k) (hS : LogCoordSeparatingTranscendenceBasis k) (_ : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k) (_ : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (_ : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) :
     TaylorStableIdealMonomial k :=
   taylorStableIdealMonomial_of_taylorApproximationProperty k hB hG hT hS (TaylorApproximation.taylorApproximationProperty k)
 

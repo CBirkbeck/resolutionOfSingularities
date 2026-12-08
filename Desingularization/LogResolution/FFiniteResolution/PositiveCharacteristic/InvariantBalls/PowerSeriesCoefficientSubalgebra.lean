@@ -125,7 +125,7 @@ theorem isRationalModulo_mapAlgHom (i : K →ₐ[k] K') {A : Subalgebra k K} {A'
   rw [hc, hc, ← map_mul, ← map_sub, q, map_mul, hC']
 
 theorem isCarriedBy_adjoin_of_isExtensionFixing {ι : Type} (i : K →ₐ[k] K') (v : ι → K') (τ : PowerSeriesHom k K σ)
-    (τ' : PowerSeriesHom k K' σ) {R S : Subalgebra k K} {R' : Subalgebra k K'} (hR' : IsLocalSubalgebra R') (hE : IsExtensionFixing i v τ τ')
+    (τ' : PowerSeriesHom k K' σ) {R S : Subalgebra k K} {R' : Subalgebra k K'} (_ : IsLocalSubalgebra R') (hE : IsExtensionFixing i v τ τ')
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤)
     (hD : Dominates R' (R.map i)) (hv : ∀ a, v a ∈ R') (hC : IsCarriedBy R S τ) :
     IsCarriedBy R' (Algebra.adjoin k (i '' (S : Set K) ∪ Set.range v)) τ' := by

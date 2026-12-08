@@ -19,7 +19,7 @@ lemma div_mem_of_mem_spanIn_singleton {R : Subalgebra k K} {t f : K} (hf : f ≠
   rwa [mul_div_cancel_right₀ r hf]
 
 lemma exists_single_generator_of_principal_at (hB : SubalgebraSpecProperties k) {C₀ R₀ : Subalgebra k K} (hR₀ : R₀ ∈ spec C₀) {J : IdealSheaf k K} {Sa : Set K}
-    (hSa : Sa ⊆ C₀) (hgen : ∀ R ∈ spec C₀, J R = spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
+    (_ : Sa ⊆ C₀) (hgen : ∀ R ∈ spec C₀, J R = spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
     (hp : J R₀ = spanIn R₀ {f'}) :
     ∃ f ∈ Sa, f ≠ 0 ∧ (∀ t ∈ Sa, t / f ∈ R₀) ∧
       ∀ C : Subalgebra k K, C₀ ≤ C → (∀ t ∈ Sa, t / f ∈ C) → ∀ R ∈ spec C, R ∈ spec C₀ → J R = spanIn R {f} := by

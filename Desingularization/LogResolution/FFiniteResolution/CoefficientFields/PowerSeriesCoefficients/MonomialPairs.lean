@@ -166,7 +166,7 @@ theorem eq_add_mul_of_valuationHasSum_linear {DD : ℕ → Ω → Ω} {t δ s v 
     rw [h2 j (by simp at hj2; omega)]; simp)]
   simp [Finset.sum_range_succ, h0, h1]
 
-theorem ne_zero_and_eq_mul_one_add_of_valuation_lt_one {wc s U' δ : Ω} (hs : s = wc + wc * δ) (hU : U' = wc / s - 1) (hwU : w U' < 1) :
+theorem ne_zero_and_eq_mul_one_add_of_valuation_lt_one {wc s U' δ : Ω} (_ : s = wc + wc * δ) (hU : U' = wc / s - 1) (hwU : w U' < 1) :
     s ≠ 0 ∧ wc = s * (1 + U') := by
   have hs0 : s ≠ 0 := by
     intro h0
@@ -204,7 +204,7 @@ theorem mem_adicCompletion_of_mem_chart_ambientSubring {d : RegularLocalChartDat
 
 theorem isMonomial_of_isMonomialInStateChart {d : RegularLocalChartData p w κ τ} {σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ} (hM : RefinesStateBoundary d σ) {g : Ω}
     (hg : IsMonomialInChart p w σ.ch g) : IsMonomial d g :=
-  isMonomialInCompletion_of_isMonomialInChart σ.ch _ (regularLocalChartData_valuation_le_one d) _ (regularLocalChartData_boundaryCoord_ne_zero d) (fun f hf => mem_adicCompletion_of_mem_chart_ambientSubring hM hf) hM.2 hg
+  isMonomialInCompletion_of_isMonomialInChart σ.ch _ (regularLocalChartData_valuation_le_one d) _ (regularLocalChartData_boundaryCoord_ne_zero d) (fun _ hf => mem_adicCompletion_of_mem_chart_ambientSubring hM hf) hM.2 hg
 
 omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_of_isMonomialInChart (d : RegularLocalChartData p w κ τ) {κ' : Subfield Ω} {l : IntermediateField κ' Ω} (C : CoordinateChart p w κ' l)

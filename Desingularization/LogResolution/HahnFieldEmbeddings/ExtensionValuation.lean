@@ -100,7 +100,7 @@ theorem maximalIdealMvPolynomial_le_comap_scaleVarsHom (Z : GaussExtension Y) (C
   rw [this] at hr
   exact hr
 
-theorem groundComapSubfield_le_integer (Z : GaussExtension Y) : (groundComapSubfield κg (extensionField Z)).toSubring ≤ (extensionValuation Z).integer := fun c hc =>
+theorem groundComapSubfield_le_integer (Z : GaussExtension Y) : (groundComapSubfield κg (extensionField Z)).toSubring ≤ (extensionValuation Z).integer := fun _ hc =>
   (mem_integer_extensionValuation_iff Z _).2 (X.vff.1.norm_le_one _ hc)
 
 theorem isFFiniteSubfield_groundComapSubfield_extensionField (Z : GaussExtension Y) : IsFFiniteSubfield (groundComapSubfield κg (extensionField Z)) := by

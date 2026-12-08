@@ -105,7 +105,7 @@ open scoped Classical in
 theorem coeff_rename_embedding {σ τ R : Type*} [CommSemiring R] (e : σ ↪ τ) (p : MvPowerSeries σ R)
     (x : τ →₀ ℕ) :
     coeff x (rename e p) =
-      if h : ∀ t, t ∉ Set.range e → x t = 0 then coeff (x.comapDomain e e.injective.injOn) p else 0 := by
+      if _ : ∀ t, t ∉ Set.range e → x t = 0 then coeff (x.comapDomain e e.injective.injOn) p else 0 := by
   split_ifs with h
   · have hx : Finsupp.embDomain e (x.comapDomain e e.injective.injOn) = x := by
       ext t

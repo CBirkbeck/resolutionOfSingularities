@@ -141,7 +141,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.Charts.StandardCoordinates
 
 theorem chartHasMonicStandardPresentation_of_existsMonogenic {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [PerfectField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [PerfectField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hP : ExistsMonogenicPresentation k Ω w) : ChartHasMonicStandardPresentation k Ω w := by
   intro K C
   obtain ⟨B, hB, hRB⟩ := C.exists_isAffineModel_localRing_eq

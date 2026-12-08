@@ -167,7 +167,7 @@ theorem IsGaussOfRadius.comp {R S : Type*} [CommRing R] [CommRing S] {P : S →+
 
 omit hk p in
 theorem norm_coeff_mul_pow_le_of_isGaussOfRadius {P Q : C.R →ₐ[k] Ω} {b : Ω} {s M : ℝ} (hG : IsGaussOfRadius (P : C.R →+* Ω) b s) {f : C.R} {F : Polynomial C.R}
-    (h0 : F.coeff 0 = f) (h1 : ‖Q f - F.eval₂ (P : C.R →+* Ω) b‖ ≤ M) (h2 : ‖Q f - P f‖ ≤ M) (e : ℕ) :
+    (_ : F.coeff 0 = f) (h1 : ‖Q f - F.eval₂ (P : C.R →+* Ω) b‖ ≤ M) (h2 : ‖Q f - P f‖ ≤ M) (e : ℕ) :
     ‖P ((F - Polynomial.C f).coeff e)‖ * s ^ e ≤ M := by
   refine (hG.2 _ e).trans ?_
   rw [eval₂_sub, eval₂_C]

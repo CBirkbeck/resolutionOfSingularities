@@ -50,8 +50,8 @@ theorem eq_of_evalTsum_expansion_eq {z z' : Fin m → P} (hz : ∀ l, ‖z l‖ 
 
 omit [CompleteSpace P] in
 theorem movesResiduePoint_of_ringEquiv_map (g₀ : P ≃+* P) (hgn : ∀ x, ‖g₀ x‖ = ‖x‖) (hgK : ∀ x ∈ S.K', g₀ x = x)
-    {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {z w w' : Fin m → P} (hz : ∀ l, ‖z l‖ ≤ 1)
-    (hw : ∀ l, ‖w l‖ ≤ 1) (hw' : ∀ l, ‖w' l‖ ≤ 1)
+    {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {z w w' : Fin m → P} (_ : ∀ l, ‖z l‖ ≤ 1)
+    (_ : ∀ l, ‖w l‖ ≤ 1) (_ : ∀ l, ‖w' l‖ ≤ 1)
     (hgz : ∀ h : M, g₀ (η h) = Desingularization.NonarchimedeanAnalysis.evalTsum z (S.ex h)) (hgw : ∀ h, g₀ (Desingularization.NonarchimedeanAnalysis.evalTsum w' (S.ex h)) = Desingularization.NonarchimedeanAnalysis.evalTsum w (S.ex h))
     (hmov : MovesResiduePoint η S.ex S.K' δ 0 w') : MovesResiduePoint η S.ex S.K' δ z w := by
   intro r c h hc hle

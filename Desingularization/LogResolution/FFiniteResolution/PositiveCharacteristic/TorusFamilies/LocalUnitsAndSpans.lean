@@ -46,9 +46,9 @@ lemma spanIn_induction {R : Subalgebra k K} {T : Set K} {p : K → Prop} (h0 : p
     exact hmul r r.2 x hx
 
 lemma spanIn_subset_spanIn_of_le {R S : Subalgebra k K} (hRS : R ≤ S) {T T' : Set K} (h : T ⊆ spanIn S T') :
-    spanIn R T ⊆ spanIn S T' := fun x hx =>
+    spanIn R T ⊆ spanIn S T' := fun _ hx =>
   spanIn_induction zero_mem_spanIn h (fun _ _ => add_mem_spanIn)
-    (fun r hr _ hx => mul_mem_spanIn (hRS hr) hx) hx
+    (fun _ hr _ hx => mul_mem_spanIn (hRS hr) hx) hx
 
 lemma spanIn_spanIn {R S : Subalgebra k K} (hRS : R ≤ S) {T : Set K} : spanIn S (spanIn R T) = spanIn S T := by
   apply Set.Subset.antisymm

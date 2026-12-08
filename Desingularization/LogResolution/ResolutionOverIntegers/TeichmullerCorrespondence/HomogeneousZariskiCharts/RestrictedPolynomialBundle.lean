@@ -42,7 +42,7 @@ noncomputable def restrictedPolynomialToBase (J : Finset (Fin m')) :
     MvPolynomial J (PresentationRing Λ r N₀ ⧸ II) →+*
       MvPolynomial (Fin r ⊕ (Fin N₀ ⊕ {j // j ∈ J})) Λ ⧸ Ideal.map (symBaseInclusion J) II :=
   eval₂Hom (Ideal.Quotient.lift II ((Ideal.Quotient.mk _).comp (symBaseInclusion J).toRingHom)
-      (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha)))
+      (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha)))
     (fun j => Ideal.Quotient.mk _ (X (Sum.inr (Sum.inr j))))
 
 theorem restrictedPolynomialToBase_comp_restrictedToPolynomial (J : Finset (Fin m')) : (restrictedPolynomialToBase II J).comp (restrictedToPolynomial II J) = Ideal.Quotient.mk _ := by
@@ -83,7 +83,7 @@ section
 noncomputable def restrictedPolynomialToBundle (J : Finset (Fin m')) :
     MvPolynomial J (PresentationRing Λ r N₀ ⧸ II) →+* PresentationRing Λ r (N₀ + m') ⧸ symmetricAlgebraIdeal II E :=
   eval₂Hom (Ideal.Quotient.lift II ((Ideal.Quotient.mk (symmetricAlgebraIdeal II E)).comp (symInclusion (m' := m')).toRingHom)
-      (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_sup_left (Ideal.mem_map_of_mem _ ha))))
+      (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_sup_left (Ideal.mem_map_of_mem _ ha))))
     (fun j => Ideal.Quotient.mk (symmetricAlgebraIdeal II E) (symVar j.1))
 
 theorem restrictedPolynomialToBundle_C (J : Finset (Fin m')) (a : PresentationRing Λ r N₀) :

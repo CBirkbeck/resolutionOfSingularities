@@ -82,7 +82,7 @@ theorem residue_aeval {s : Fin e → Ω} (hs : ∀ i, ‖s i‖ ≤ 1) {a : MvPo
     exact Finset.prod_congr rfl fun i _ => residue_pow (hs i) _
 
 noncomputable def liftResidue (z : residueSubfield K₀) : K₀ :=
-  if h : z = 0 then 0 else ⟨(z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose,
+  if _ : z = 0 then 0 else ⟨(z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose,
     (z.2 : ∃ x ∈ K₀, ‖x‖ ≤ 1 ∧ residue x = z).choose_spec.1⟩
 
 theorem liftResidue_spec (z : residueSubfield K₀) : ‖((liftResidue K₀ z : K₀) : Ω)‖ ≤ 1 ∧

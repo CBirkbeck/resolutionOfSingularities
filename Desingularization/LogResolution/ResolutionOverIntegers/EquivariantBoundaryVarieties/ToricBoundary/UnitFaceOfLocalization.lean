@@ -25,7 +25,7 @@ variable (hA' : A' = Algebra.adjoin k ((A : Set K) ∪ {f | ∃ q ∈ Q', f = un
 
 include hA' in
 theorem faceOf_unitExponents : IsFace Q' (unitFaceOfLocalization A' P' e Q') :=
-  isFace_setOf_isUnitIn_unitMonomial (localizationAt A' P') e Q' (fun q hq => le_localizationAt A' P' (unitMonomial_mem_of_eq_adjoin hA' hq))
+  isFace_setOf_isUnitIn_unitMonomial (localizationAt A' P') e Q' (fun _ hq => le_localizationAt A' P' (unitMonomial_mem_of_eq_adjoin hA' hq))
 
 include hA' hP hP' hRR' in
 theorem localizationAt_le_localizationAt_contractIdeal : localizationAt A P ≤ localizationAt A (contractIdeal (le_of_eq_adjoin_union_unitMonomial hA') P') := by

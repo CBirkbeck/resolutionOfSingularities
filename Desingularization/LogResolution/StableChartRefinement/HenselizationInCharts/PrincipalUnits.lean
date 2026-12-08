@@ -78,7 +78,7 @@ theorem exists_finset_mem_centerSubalgebra_of_centerRing (hle : K ≤ L) (C : Va
   rw [this, map_div₀, div_eq_mul_inv]
   exact mul_mem hg' (inv_mem_centerSubalgebra hh' (NNReal.eq (hu h' (hBR _ hh) (congrArg NNReal.toReal hh1))))
 
-theorem exists_finset_monomial_mem_centerSubalgebra (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {ι : Type} [Fintype ι] (e : ι → L) (he : ∀ i, R₁.IsMonomial (Qb (e i))) :
+theorem exists_finset_monomial_mem_centerSubalgebra (_ : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {ι : Type} [Fintype ι] (e : ι → L) (he : ∀ i, R₁.IsMonomial (Qb (e i))) :
     ∃ H : Finset L, ∀ ϑ : L →ₐ[k] Ω, (∀ f ∈ H, ‖ϑ f‖ = ‖Qb f‖) → ∀ β : ι → ℤ, ‖∏ i, ϑ (e i) ^ β i‖ = 1 →
       ∏ i, ϑ (e i) ^ β i ∈ centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀)) := by
   classical

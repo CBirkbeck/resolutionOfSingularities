@@ -22,7 +22,7 @@ theorem leafDiscExists_of_universalSolution_of_towerProperties {k : Type u} [Fie
       (fun I => (hC I).trans (le_max_left _ _)) I
   obtain ⟨u, A, hG⟩ := exists_isUniversalLeafOnDisc_towerMap hA hTL hP T hβ' hββ' hβ hJ hFO hlam hU hline T.r 0 (by omega)
   have hL := isLeafDisc_of_isUniversalLeafOnDisc (fun m => constantCoeff_towerMap hp T T.r 0 m) (fun m => (hU m).2) hG
-  obtain ⟨d, hd, hvd, hdv⟩ := exists_subst_inverse_levelMap (p := p) T 0
+  obtain ⟨d, hd, hvd, hdv⟩ := exists_subst_inverse_levelMap T 0
   have hL' := isLeafDisc_subst_of_subst_inverse (fun m => constantCoeff_levelMap T 0 m) (fun m => coeffsNormLeOne_levelMap T 0 m) (fun m => (hd m).2)
     (fun m => (hd m).1) hvd hdv hL
   have hW : T.levelCoords p T.r = fun m => subst (T.v 0) (towerMap p T 0 T.r m) := by

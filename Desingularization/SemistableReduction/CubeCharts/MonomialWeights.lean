@@ -120,7 +120,7 @@ theorem adjoin_monomialSet_eq_span (hv : ∀ a, v a ≠ 0) :
   rw [← h]
   rfl
 
-theorem intermediateFieldAdjoin_monomialSet_eq_top (hv : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalExtension i v) :
+theorem intermediateFieldAdjoin_monomialSet_eq_top (_ : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalExtension i v) :
     IntermediateField.adjoin k (monomialSet G i v) = ⊤ := by
   rw [eq_top_iff, ← hV.2, IntermediateField.adjoin_le_iff]
   have hpc : ∀ f ∈ ⨆ l, G.pc l, i f ∈ IntermediateField.adjoin k (monomialSet G i v) := by

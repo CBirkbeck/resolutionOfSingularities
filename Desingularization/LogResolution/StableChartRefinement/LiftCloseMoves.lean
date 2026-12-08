@@ -13,7 +13,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
-theorem liftsCloseMoves_withFirstChart (hTP : PointsExtendToToricRefinement k Ω) (hP1 : ExistsProductChart k Ω) (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω]
+theorem liftsCloseMoves_withFirstChart (hTP : PointsExtendToToricRefinement k Ω) (hP1 : ExistsProductChart k Ω) (_ : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω]
     [Desingularization.LogResolution.IsPerfectPrimeField k] (Z : GaussExtension Y) (hGb : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (R₁' : ValuationChart (normValuation Ω) Z.Qb.fieldRange) (hT : IsToricRefinement Z.R₁ R₁')
     (hden : R₁'.HasMonomialDenominators (((Z.A₁ ⊔ Algebra.adjoin k (insert Y.u (Set.range Z.b))).comap

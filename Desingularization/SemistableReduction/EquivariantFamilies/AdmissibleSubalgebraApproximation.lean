@@ -36,7 +36,7 @@ theorem exists_subalgebra_isAdmissible_points_near [CompleteSpace Ω] [IsAlgClos
     (c : Fin X.e → Ω) (π₁ π₁' : productChartRing Z.R₁ a →ₐ[k] Ω) (hπ₁ : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁)
     (hπ₁' : IsCentredPoint (productChartRing Z.R₁ a) Z.R₁.x π₁') (hInUnitBall : InUnitBallOf Z.R₁.x π₁ π₁')
     (hd0 : ∀ i, ‖parameterValues Y c i‖ ≤ 1) (v : Fin (N + X.e) → Ω) (hv : ∀ i, ‖v i‖ ≤ 1) (hvd : ∀ i, ‖v i - parameterValues Y c i‖ < 1)
-    (hvR : ∀ i, parameterAndGaussVariables Z i ∈ Z.R₁.R) (Dq Zs : Finset Ω)
+    (_ : ∀ i, parameterAndGaussVariables Z i ∈ Z.R₁.R) (Dq Zs : Finset Ω)
     (hId : ∀ σ : chartSupTranslations Z →ₐ[k] Ω, (∀ (f : chartSupTranslations Z) (f' : productChartRing Z.R₁ a), (f : Ω) ∈ Z.R₁.R → (f : Ω) = f' → σ f = π₁ f') →
       (∀ i (f : chartSupTranslations Z), (f : Ω) = Fin.append a Y.c i → σ f = parameterValues Y c i) → ∀ f : chartSupTranslations Z, (f : Ω) ∈ Dq → ‖σ f‖ = 1)
     (hsp : ∀ σ₀ : chartSupTranslations Z →ₐ[k] Ω, (∀ f : chartSupTranslations Z, (f : Ω) ∈ Dq → ‖σ₀ f‖ = 1) →

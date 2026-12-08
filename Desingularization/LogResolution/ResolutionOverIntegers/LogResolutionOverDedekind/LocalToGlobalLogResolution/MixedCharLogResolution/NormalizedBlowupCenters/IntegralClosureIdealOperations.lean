@@ -39,8 +39,8 @@ theorem spanIn_idealIntegralClosure_eq_and_idempotent (hB : SpecAxioms k) {R : S
     rw [e]
 
 theorem idealIntegralClosure_subset_of_le_of_subset (hB : SpecAxioms k) {R R' : Subalgebra k K} {I I' : Set K} (hR : R ≤ R') (hI : I ⊆ idealIntegralClosure R' I') :
-    idealIntegralClosure R I ⊆ idealIntegralClosure R' I' := fun f hf => (mem_idealIntegralClosure_iff_forall_valuation hB).2 fun O hO hRO =>
-  Submodule.span_le.2 (fun x hx => idealIntegralClosure_subset_spanIn hO hRO I' (hI hx)) (mem_spanIn_of_mem_idealIntegralClosure hf hO (hR.trans hRO))
+    idealIntegralClosure R I ⊆ idealIntegralClosure R' I' := fun _ hf => (mem_idealIntegralClosure_iff_forall_valuation hB).2 fun _ hO hRO =>
+  Submodule.span_le.2 (fun _ hx => idealIntegralClosure_subset_spanIn hO hRO I' (hI hx)) (mem_spanIn_of_mem_idealIntegralClosure hf hO (hR.trans hRO))
 
 theorem mul_mem_idealIntegralClosure_mul (hB : SpecAxioms k) {R : Subalgebra k K} {I J : Set K} {f g : K} (hf : f ∈ idealIntegralClosure R I)
     (hg : g ∈ idealIntegralClosure R J) :

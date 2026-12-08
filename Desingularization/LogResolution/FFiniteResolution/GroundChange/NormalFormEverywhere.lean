@@ -4,7 +4,7 @@ universe u
 
 namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.InductionHypotheses.NormalFormEverywhere
 
-theorem hasNormalFormEverywhere (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem hasNormalFormEverywhere (k : Type u) [iF : Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     @Desingularization.LogResolution.DeckTransformations.HasNormalFormEverywhere.{u} k iF p :=
   @Desingularization.LogResolution.DeckTransformations.ValuationPBasis.hasNormalFormEverywhere.{u} k iF p
 

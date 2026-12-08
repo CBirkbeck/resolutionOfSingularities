@@ -101,6 +101,6 @@ theorem trivialPoint_toFun_le_one (x : K) : (trivialPoint : LocalSeminorm k K).v
 omit [FaithfulSMul k K] in
 theorem trivialPoint_isCentredAt_top : (trivialPoint : LocalSeminorm k K).R = ⊤ ∧ (trivialPoint : LocalSeminorm k K).IsCentredAt ⊤ :=
   ⟨rfl, isCentredAt_of_subset (O := Set.univ) rfl (fun x => iff_of_true (trivialPoint_toFun_le_one x) trivial) (Set.subset_univ _)
-    fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
+    fun _ _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion

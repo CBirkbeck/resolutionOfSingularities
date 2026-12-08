@@ -31,7 +31,7 @@ theorem one_mem_spanIn_singleton_iff {R : Subalgebra k K} {g : K} (hg : g ∈ R)
     show g⁻¹ * g = 1
     exact inv_mul_cancel₀ hg0
 
-theorem mem_boundaryTube_of_v_lt_one (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
+theorem mem_boundaryTube_of_v_lt_one (_ : ChartAxioms k) (_ : VarietyProperties k) (hI : IdealSheafProperties k) (hP : ValuativePointProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
     (Ach : Subalgebra k K) (g : K) (hAX : spec Ach ⊆ F.X) (hg : ∀ R ∈ spec Ach, pullback F.X F.π R = spanIn R {g})
     (hgA : g ∈ Ach) (w : LocalSeminorm k K) (hw : w.R ∈ spec Ach) (h1 : ∀ f ∈ Ach, w.v f ≤ 1) (hg0 : 0 < w.v g)
     (hg1 : w.v g < 1) : w ∈ boundaryTube F (spec Ach) := by
@@ -47,7 +47,7 @@ theorem mem_boundaryTube_of_v_lt_one (hB : ChartAxioms k) (hV : VarietyPropertie
     have := (hc.2 g (le_of_mem_spec hR hgA)).2
     exact (this.1 hg1) hU
 
-theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
+theorem mem_spec_and_v_lt_one_of_mem_boundaryTube (_ : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) {jj : ℕ} (F : EquivariantBoundaryVariety k K jj)
     (Ach : Subalgebra k K) (g : K) (hAX : spec Ach ⊆ F.X) (hg : ∀ R ∈ spec Ach, pullback F.X F.π R = spanIn R {g})
     (hgA : g ∈ Ach) (w : LocalSeminorm k K) (hw : w ∈ boundaryTube F (spec Ach)) :
     w.R ∈ spec Ach ∧ Ach ≤ w.R ∧ (∀ f ∈ Ach, w.v f ≤ 1) ∧ 0 < w.v g ∧ w.v g < 1 := by

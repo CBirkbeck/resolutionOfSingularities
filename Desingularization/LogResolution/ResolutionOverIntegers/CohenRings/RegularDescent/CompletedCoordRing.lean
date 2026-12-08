@@ -115,7 +115,7 @@ theorem pMonomialIdeal_le_ker_localizationToQuotientMonomial (t0 : Fin n → S0)
 
 noncomputable def completedRingToQuotient (t0 : Fin n → S0) (ht0 : ∀ i, e0 (Ideal.Quotient.mk _ (t0 i)) = tb i) :
     CompletedCoordRing p t0 α →+* R ⧸ Ideal.span {monomial tR α} :=
-  (Ideal.Quotient.lift (pMonomialIdeal p t0 α) (localizationToQuotientMonomial p α tb e0 tR e) (fun a ha => pMonomialIdeal_le_ker_localizationToQuotientMonomial p α tb e0 tR e t0 ht0 ha)).comp
+  (Ideal.Quotient.lift (pMonomialIdeal p t0 α) (localizationToQuotientMonomial p α tb e0 tR e) (fun _ ha => pMonomialIdeal_le_ker_localizationToQuotientMonomial p α tb e0 tR e t0 ht0 ha)).comp
     (AdicCompletion.evalOneₐ (pMonomialIdeal p t0 α)).toRingHom
 
 theorem completedRingToQuotient_algebraMap (t0 : Fin n → S0) (ht0 : ∀ i, e0 (Ideal.Quotient.mk _ (t0 i)) = tb i)

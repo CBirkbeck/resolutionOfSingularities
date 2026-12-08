@@ -237,7 +237,7 @@ variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F]
 omit [IsUltrametricDist F] [CompleteSpace F] in
 theorem seriesValue_mem_of_isClosed (P : HenselianFunctions.ImplicitPresentation κ I) (π : A →+* F) {S : Subring F} (hS : IsClosed (S : Set F))
     (hπS : ∀ a, π a ∈ S) (w : Fin P.m → F) (hw : ∀ i, w i ∈ S) (l : Fin P.r) : P.seriesValue π w l ∈ S :=
-  tsum_mem_of_isClosed hS fun d => S.mul_mem (hπS _) (S.prod_mem fun i _ => S.pow_mem (hw _) _)
+  tsum_mem_of_isClosed hS fun _ => S.mul_mem (hπS _) (S.prod_mem fun _ _ => S.pow_mem (hw _) _)
 
 theorem mem_of_isSolutionAt (P : HenselianFunctions.ImplicitPresentation κ I) (π : A →+* F) (hπ : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.IsAdmissible I π) (S : Subring F)
     (hSc : IsClosed (S : Set F)) (hπS : ∀ a, π a ∈ S) (y : Fin P.m → F) (hy : P.IsSolutionAt π y) (i : Fin P.m) :

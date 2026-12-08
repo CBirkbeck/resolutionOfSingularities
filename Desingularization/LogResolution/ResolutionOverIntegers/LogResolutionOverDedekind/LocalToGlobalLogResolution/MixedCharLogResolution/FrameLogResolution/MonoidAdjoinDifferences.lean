@@ -26,7 +26,7 @@ theorem exists_eq_sub_nsmul_of_mem_monoidAdjoinDifferences {Q : AddSubmonoid (Fi
     exact ⟨b₁ + b₂, Q.add_mem h₁ h₂, m₁ + m₂, by rw [add_smul]; abel⟩
 
 theorem le_monoidAdjoinDifferences (Q : AddSubmonoid (Fin r → ℤ)) (Γ : Set (Fin r → ℤ)) (q₀ : Fin r → ℤ) : Q ≤ monoidAdjoinDifferences Q Γ q₀ :=
-  fun x hx => AddSubmonoid.subset_closure (Or.inl hx)
+  fun _ hx => AddSubmonoid.subset_closure (Or.inl hx)
 
 theorem sub_mem_monoidAdjoinDifferences (Q : AddSubmonoid (Fin r → ℤ)) {Γ : Set (Fin r → ℤ)} (q₀ : Fin r → ℤ) {q : Fin r → ℤ}
     (hq : q ∈ Γ) : q - q₀ ∈ monoidAdjoinDifferences Q Γ q₀ :=
@@ -79,7 +79,7 @@ theorem unitMonomial_zero {r : ℕ} (e : Fin r → Kˣ) : unitMonomial e 0 = 1 :
 
 omit [FaithfulSMul k K] in
 theorem unitMonomial_mem_adjoin_of_mem_monoidAdjoinDifferences {A : Subalgebra k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
-    (hQA : ∀ q ∈ Q, unitMonomial e q ∈ A) {Γ : Set (Fin r → ℤ)} (hΓ : Γ ⊆ Q) (q₀ : Fin r → ℤ) :
+    (hQA : ∀ q ∈ Q, unitMonomial e q ∈ A) {Γ : Set (Fin r → ℤ)} (_ : Γ ⊆ Q) (q₀ : Fin r → ℤ) :
     ∀ x ∈ monoidAdjoinDifferences Q Γ q₀, unitMonomial e x ∈ Algebra.adjoin k ((A : Set K) ∪ (fun f => f / unitMonomial e q₀) '' ((unitMonomial e) '' Γ)) := by
   intro x hx
   induction hx using AddSubmonoid.closure_induction with

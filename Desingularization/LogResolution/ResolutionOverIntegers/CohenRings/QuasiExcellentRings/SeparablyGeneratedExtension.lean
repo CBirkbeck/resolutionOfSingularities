@@ -6,7 +6,7 @@ open TensorProduct IntermediateField Polynomial
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.GeometricRegularity
 
 theorem isSeparable_of_coeff_mem {F W : Type*} [Field F] [Field W] [Algebra F W] (E : IntermediateField F W)
-    (q : W[X]) (hq : q.Separable) (hcoef : ∀ n, q.coeff n ∈ E) (a : W) (ha : q.eval a = 0) (hq0 : q ≠ 0) :
+    (q : W[X]) (hq : q.Separable) (hcoef : ∀ n, q.coeff n ∈ E) (a : W) (ha : q.eval a = 0) (_ : q ≠ 0) :
     IsSeparable E a := by
   obtain ⟨g, hg⟩ := (mem_lifts q).1 ((lifts_iff_coeff_lifts (f := algebraMap E W) q).2
     (fun n => ⟨⟨_, hcoef n⟩, rfl⟩))

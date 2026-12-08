@@ -5,7 +5,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 
 theorem exists_quotient_hom_sq_dvd_sub_of_newton {P E : Type u} [CommRing P] [CommRing E] {π : E} (hπ : IsAdicComplete (Ideal.span {π}) E)
     (φ : P →+* E) {l : ℕ} (F : Fin l → P) (Dr : Fin l → IntDerivation P) (M : ℕ) (j : E) (hj : j ∣ π ^ M)
-    (hj' : π ^ (2 * M + 2) ∣ φ (jacobianDet Dr F) - j) (hF : ∀ i, π ^ (2 * M + 2) ∣ φ (F i))
+    (hj' : π ^ (2 * M + 2) ∣ φ (jacobianDet Dr F) - j) (_ : ∀ i, π ^ (2 * M + 2) ∣ φ (F i))
     (hN : φ (jacobianDet Dr F) ∣ π ^ M → ∃ ψ : P →+* E, (∀ i, ψ (F i) = 0) ∧ ∀ f, π ^ (2 * M + 2 - M) ∣ ψ f - φ f) :
     ∃ ψ : P ⧸ Ideal.span (Set.range F) →+* E, ∀ f, π ^ 2 ∣ ψ (Ideal.Quotient.mk _ f) - φ f := by
   obtain ⟨ψ, h1, h2⟩ := hN (dvd_pow_of_pow_succ_dvd_sub hπ hj ((pow_dvd_pow π (by omega)).trans hj'))

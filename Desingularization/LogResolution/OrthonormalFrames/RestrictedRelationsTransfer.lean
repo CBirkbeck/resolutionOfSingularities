@@ -113,7 +113,7 @@ lemma apply_eval_subst_eq_zero_of_restrictedRelationsTransfer (π : TateAlgebra 
 
 set_option maxHeartbeats 1600000 in
 omit [CompleteSpace R] in
-lemma apply_eq_zero_of_eval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (hπn : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
+lemma apply_eq_zero_of_eval_eq_zero (π : TateAlgebra (Fin M') F →+* R) (_ : ∀ r, ‖π r‖ ≤ ‖r‖) (hπc : Continuous π)
     (hπJ : ∀ A, MvPolynomial.eval₂ ι x' A = 0 → π (ofPolynomial A) = 0)
     (hι : ∀ c, ‖ι c‖ ≤ ‖c‖) (hx : ∀ a, ‖x a‖ ≤ 1)
     (ℓ : Fin M → MvPolynomial (Fin M') F) (hℓ : ∀ a, MvPolynomial.eval₂ ι x' (ℓ a) = x a)

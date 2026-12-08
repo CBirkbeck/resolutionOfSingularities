@@ -59,7 +59,7 @@ theorem basisMonomial_unitExponent (i : Fin l) : basisMonomial (p := p) tb (unit
   · simp
 
 omit [CharP L p] in
-theorem hasPBasisExpansion_generator (htb : ∀ i, tb i ∈ B) (i : Fin l) : HasPBasisExpansion (p := p) tb B (tb i) := by
+theorem hasPBasisExpansion_generator (_ : ∀ i, tb i ∈ B) (i : Fin l) : HasPBasisExpansion (p := p) tb B (tb i) := by
   refine ⟨fun I => if I = unitExponent i then 1 else 0, fun I => by dsimp only; split_ifs <;> simp, ?_⟩
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = unitExponent i then (1 : L) else 0) ^ p =
       if I = unitExponent i then basisMonomial tb I else 0 := fun I => by

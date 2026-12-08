@@ -39,8 +39,8 @@ theorem spanIn_integralClosureIdeal_eq_and_idem (hB : SubalgebraSpecProperties k
     rw [e]
 
 theorem integralClosureIdeal_mono (hB : SubalgebraSpecProperties k) {R R' : Subalgebra k K} {I I' : Set K} (hR : R ≤ R') (hI : I ⊆ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R' I') :
-    Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I ⊆ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R' I' := fun f hf => (mem_integralClosureIdeal_iff_forall_valuation hB).2 fun O hO hRO =>
-  Submodule.span_le.2 (fun x hx => integralClosureIdeal_subset_spanIn hO hRO I' (hI hx)) (mem_spanIn_of_mem_integralClosureIdeal hf hO (hR.trans hRO))
+    Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I ⊆ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R' I' := fun _ hf => (mem_integralClosureIdeal_iff_forall_valuation hB).2 fun _ hO hRO =>
+  Submodule.span_le.2 (fun _ hx => integralClosureIdeal_subset_spanIn hO hRO I' (hI hx)) (mem_spanIn_of_mem_integralClosureIdeal hf hO (hR.trans hRO))
 
 theorem mul_mem_integralClosureIdeal_mul (hB : SubalgebraSpecProperties k) {R : Subalgebra k K} {I J : Set K} {f g : K} (hf : f ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R I)
     (hg : g ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R J) :

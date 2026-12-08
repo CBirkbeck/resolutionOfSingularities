@@ -114,7 +114,7 @@ theorem coe_adjoin_homogeneousMonomials_eq_span (hv : ∀ a, v a ≠ 0) :
   rw [← h]
   rfl
 
-theorem intermediateFieldAdjoin_homogeneousMonomials_eq_top (hv : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalBy i v) :
+theorem intermediateFieldAdjoin_homogeneousMonomials_eq_top (_ : ∀ a, v a ≠ 0) (hV : IsPureTranscendentalBy i v) :
     IntermediateField.adjoin k (homogeneousMonomials G i v) = ⊤ := by
   rw [eq_top_iff, ← hV.2, IntermediateField.adjoin_le_iff]
   have hpc : ∀ f ∈ ⨆ l, G.pc l, i f ∈ IntermediateField.adjoin k (homogeneousMonomials G i v) := by

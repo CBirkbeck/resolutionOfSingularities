@@ -73,7 +73,7 @@ theorem isMonomialInCompletion_of_valuation_eq_one (σ : UniformizationState p w
 theorem isMonomialInCompletion_of_isMonomialInChart (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) (ch : CoordinateChart p w (nextGround σ rc) (nextField σ rc))
     (hU : w (nextCoord σ rc) ≤ 1) {g : Ω} (hg : IsMonomialInChart p w ch g) : IsMonomialInCompletion w (nextRing σ rc ch) (ch.boundary p w) g :=
   Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.HasseDerivationMonomialClosure.BoundaryCoordinates.isMonomialInCompletion_of_isMonomialInChart ch (nextRing σ rc ch) (valuation_nextRing_le_one σ rc ch hU) (ch.boundary p w) (HasseDerivationMonomialClosure.BoundaryCoordinates.boundary_ne_zero ch)
-    (fun f hf => AdicCompletionMembership.mem_adicCompletion_of_mem w _ (mem_nextRing_of_mem_chartSupAdjoin σ rc ch (mem_chartSupAdjoin_of_mem_ambientSubring σ rc ch hf)))
+    (fun _ hf => AdicCompletionMembership.mem_adicCompletion_of_mem w _ (mem_nextRing_of_mem_chartSupAdjoin σ rc ch (mem_chartSupAdjoin_of_mem_ambientSubring σ rc ch hf)))
     (fun i => isMonomialInCompletion_coord _ _ i) hg
 
 theorem isMonomialInCompletion_refinedChart_boundary (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (j : ℕ) (a : Ω) (rc : StepRecord p w σ.toUniformizationState)

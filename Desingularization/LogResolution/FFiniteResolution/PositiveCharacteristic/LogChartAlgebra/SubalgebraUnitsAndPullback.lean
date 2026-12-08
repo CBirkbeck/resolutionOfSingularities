@@ -84,7 +84,7 @@ lemma spanIn_radicalIn_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : 
     rw [Subalgebra.smul_def]
     exact (mem_radicalIn_iff hT (r * ⟨x, hx.1⟩)).mpr (Ideal.mul_mem_left _ r h1)
 
-lemma exponent_eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hg0 : g ≠ 0) (hgU : ¬ IsUnitIn R g)
+lemma exponent_eq_zero_of_isUnitIn_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (_ : g ≠ 0) (hgU : ¬ IsUnitIn R g)
     {n : ℤ} (h : IsUnitIn R (g ^ n)) : n = 0 := by
   rcases n with n | n
   · rcases n with _ | n

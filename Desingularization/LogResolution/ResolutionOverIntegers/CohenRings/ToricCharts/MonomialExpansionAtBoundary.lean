@@ -54,7 +54,7 @@ variable (H : FlatToricBoundaryHypotheses ULiftInt.{u} Q pz S z FF) (R : Subalge
 
 include H hchi in
 omit [IsLocalRing ↥R] in
-theorem isAntichainModFace_of_isMonomialAntichain {s : Finset (Fin r → ℤ)} (hsQ : ↑s ⊆ (Q : Set (Fin r → ℤ))) (hs : IsMonomialAntichain R e s) :
+theorem isAntichainModFace_of_isMonomialAntichain {s : Finset (Fin r → ℤ)} (_ : ↑s ⊆ (Q : Set (Fin r → ℤ))) (hs : IsMonomialAntichain R e s) :
     IsAntichainModFace Q (unitFace ULiftInt.{u} Q S z) s := by
   rintro q hq q' hq' ⟨b, hb, f, hf, hqf⟩
   apply hs q hq q' hq'

@@ -84,7 +84,7 @@ omit [CharP P p] in
 theorem exists_eq_sum_subst_mul_X_pow (i : Fin n) {c0 d : Fin n → MvPowerSeries (Fin n) P}
     (hc0 : ∀ m, CoeffNormLeOne (c0 m) ∧ constantCoeff (c0 m) = 0)
     (hd : ∀ m, CoeffNormLeOne (d m) ∧ constantCoeff (d m) = 0)
-    (hdc : ∀ m, subst d (c0 m) = X m) (hcd : ∀ m, subst c0 (d m) = X m)
+    (_ : ∀ m, subst d (c0 m) = X m) (hcd : ∀ m, subst c0 (d m) = X m)
     (f : MvPowerSeries (Fin n) P) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     ∃ A : Fin p → MvPowerSeries (Fin n) P, (∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (A a)) ∧
       f = ∑ a, subst (fun l => subst (substPowVar p i) (c0 l)) (A a) * X i ^ (a : ℕ) := by

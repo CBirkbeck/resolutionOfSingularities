@@ -79,7 +79,7 @@ end
 
 variable (k : Type u) [CommRing k]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.idealNormLeSupNorm_of_openMoveRefl [IsLocalRing k] (hP : ValuativePointProperties k) (hT : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hRefl : GaussPoint.OpenMoveRefl k) : StableBump.IdealNormLeSupNorm k := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SupNormGaussPoint.idealNormLeSupNorm_of_openMoveRefl [IsLocalRing k] (hP : ValuativePointProperties k) (_ : ∀ (mt : ℕ) (t : Fin mt → k), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointHasSeminorm k t) (hRefl : GaussPoint.OpenMoveRefl k) : StableBump.IdealNormLeSupNorm k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red eB mt sB tB φB hWB hAC hCy F₀ N X' hb hbig J hJ w hw
   exact StableExtension.idealNorm_le_supClosedMoves hP hRefl hWB hAC hCy hb hbig hJ.1 hw
 

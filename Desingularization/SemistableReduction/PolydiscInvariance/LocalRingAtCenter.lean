@@ -97,7 +97,7 @@ def localRingAtCenter : Subalgebra k K' := Desingularization.LogRegularModels.lo
 
 lemma localRingAtCenter_mem_spec : localRingAtCenter C hres hv ∈ Desingularization.LogRegularModels.spec (adjoinVars C i v) := ⟨centerIdeal C hres hv, centerIdeal_isPrime C hres hv, rfl⟩
 
-lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 lemma mem_ring_and_toFun_le_one_of_mem_localRingAtCenter : ∀ f ∈ localRingAtCenter C hres hv, f ∈ η'.R ∧ η'.v f ≤ 1 := by
   intro f hf

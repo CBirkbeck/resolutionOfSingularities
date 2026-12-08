@@ -95,7 +95,7 @@ theorem toricMonomializationOnBall (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : �
   exact ValuationChart.IsMultipleOfFullMonomial.mul_left hu (hm.2.2 (normValuation_lt_one_iff.2 (hge.trans_lt (normValuation_lt_one_iff.1 h))))
 
 theorem exists_monomial_hull_of_numParamCoords_eq_zero (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p] (ho : IsNormSurjective Ω)
-    (hT : ExistsToricRefinement k Ω (normValuation Ω)) (C : ValuationChart (normValuation Ω) K) (hc : C.c = 0) (g : C.R) (hg : (g : Ω) ≠ 0) :
+    (_ : ExistsToricRefinement k Ω (normValuation Ω)) (C : ValuationChart (normValuation Ω) K) (hc : C.c = 0) (g : C.R) (hg : (g : Ω) ≠ 0) :
     ∃ E : Finset (Fin C.r → ℕ), E.Nonempty ∧ (∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ ‖(g : Ω)‖) ∧
       ∀ (μ : Ω) (T' : Subring Ω), C.R.toSubring ≤ T' → (∀ α ∈ E, (∏ i, C.x i ^ α i) / μ ∈ T') → (g : Ω) / μ ∈ T' := by
   let := isLocalRing_chartRing C
@@ -173,7 +173,7 @@ theorem exists_monomial_refinement_mem_of_numParamCoords_eq_zero (hk : ∀ c : k
 variable [IsAlgClosed Ω]
 
 omit [IsAlgClosed Ω] in
-theorem exists_finset_mem_localHenselization_adjoin (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hκK : ∀ c ∈ κ, c ∈ K) (hκ1 : ∀ c ∈ κ, ‖c‖ ≤ 1)
+theorem exists_finset_mem_localHenselization_adjoin (_ : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hκK : ∀ c ∈ κ, c ∈ K) (hκ1 : ∀ c ∈ κ, ‖c‖ ≤ 1)
     (hnt : ∃ x ∈ K, x ≠ 0 ∧ ‖x‖ < 1) {N : ℕ} {b : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) K.val b 1) {z : Ω}
     (hz : z ∈ henselizationOver κ (normValuation Ω) (adjoinTuple K b)) (h1 : ‖z‖ ≤ 1) :
     ∃ S : Finset Ω, (∀ x ∈ S, x ∈ K ∧ ‖x‖ ≤ 1) ∧ ∀ R : Subalgebra k Ω, (↑S : Set Ω) ⊆ R → (∀ x ∈ R, ‖x‖ ≤ 1) →

@@ -113,7 +113,7 @@ lemma HasBoxPresentationLE.smul_generator (N : ℕ) (b : P) (g : K) : HasBoxPres
   ⟨1, fun _ => g, fun _ => b, fun _ => le_rfl, by simpa using CoeffEqOnBox.refl p N (b • Θ g)⟩
 
 omit [IsUltrametricDist P] in
-lemma HasBoxPresentationLE.mul {N : ℕ} {c d : ℝ} {f g : MvPowerSeries (Fin n) P} (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
+lemma HasBoxPresentationLE.mul {N : ℕ} {c d : ℝ} {f g : MvPowerSeries (Fin n) P} (hc0 : 0 ≤ c) (_ : 0 ≤ d)
     (hf : HasBoxPresentationLE v Θ p N c f) (hg : HasBoxPresentationLE v Θ p N d g) : HasBoxPresentationLE v Θ p N (c * d) (f * g) := by
   obtain ⟨r, h, a, hc, he⟩ := hf
   obtain ⟨r', h', a', hc', he'⟩ := hg

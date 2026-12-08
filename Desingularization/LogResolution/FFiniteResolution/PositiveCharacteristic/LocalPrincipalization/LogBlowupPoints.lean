@@ -55,8 +55,8 @@ theorem dominates_of_mem_normalizedBlowup {X : BirationalSpace k K} {J : IdealSh
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogBlowupPoint_of_isLogBlowupPoint_of_dominates {j} {F : TorusVarietyWithBoundary k K j} {s s' W : IdealSheaf k K} {w : SeminormPoint k K}
-    {y y' x x' : Subalgebra k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
-    (hw : w ∈ F.tube F.X) (cy : IsCenterOnBlowup F s w y) (cy' : IsCenterOnBlowup F s' w y') (cx : IsCenterOnBlowup F W w x) (cx' : IsCenterOnBlowup F (mulIdeal W s') w x')
+    {y y' x x' : Subalgebra k K} (_ : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
+    (_ : w ∈ F.tube F.X) (cy : IsCenterOnBlowup F s w y) (cy' : IsCenterOnBlowup F s' w y') (cx : IsCenterOnBlowup F W w x) (cx' : IsCenterOnBlowup F (mulIdeal W s') w x')
     (hLogBlowupPoint : IsLogBlowupPoint (pullback F.X F.π) y y') (hxy : Dominates x y) : IsLogBlowupPoint (pullback F.X F.π) x x' := by
   have hX := F.var
   have hB := L.base

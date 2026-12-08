@@ -37,7 +37,7 @@ theorem exists_eq_subst_of_isAutFixingOrigin {v : Fin j → Desingularization.No
   exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self h).symm
 
 omit [CompleteSpace P] in
-theorem isIntegral_artinSchreierSubst (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π : P} (hπ : ‖π‖ < 1) (m : Fin j) :
+theorem isIntegral_artinSchreierSubst (p : ℕ) [Fact p.Prime] (a : Fin j) {π : P} (hπ : ‖π‖ < 1) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (UniversalPolydiscs.artinSchreierSubst p a π m) := by
   classical
   intro I

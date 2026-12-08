@@ -9,7 +9,7 @@ theorem exists_ballPresentation_of_inBall_mul {Λ K : Type u} [CommRing Λ] [Fie
     {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
     (Vp : PerfectCompleteValuation p O) {m : ℕ} (t : Fin m → Λ) {j0 : ℕ} (F : EquivariantBoundaryVariety Λ K j0) (hPt : ValuativePointProperties Λ) (hM : ModelProperties Λ)
     (hAC : MonicPolynomialsHaveRoots Vp) (hCy : UntiltFieldIsValued Vp) (V V' : PointSpace Λ K) (I : IdealSheaf Λ K)
-    (hMW : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W) (hS : ∀ R ∈ V, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) R) (hI : IsCoherentIdeal V I)
+    (hMW : ∃ W, F.IsBlowupModel W ∧ IsOpenSubspace V W) (_ : ∀ R ∈ V, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) R) (hI : IsCoherentIdeal V I)
     (hCo : IsCosupportedIn V I (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F)) (hO : IsOpenSubspace V' (normalizedBlowup V I))
     (P : UntiltPoint Vp Λ K t) (hP : P ∈ boundaryPoints (Vp := Vp) (t := t) F V') (ρ : NNReal) (hρ : ρ ≤ 1)
     (hconst : ∀ Q, InBall (p := p) (π := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.frameBoundaryIdeal F) (U := V) (AlgHom.id Λ K) P Q ρ true →

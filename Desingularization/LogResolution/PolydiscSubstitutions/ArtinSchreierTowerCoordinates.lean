@@ -58,7 +58,7 @@ open Desingularization.LogResolution.FiberSystems.ArtinSchreierTower
 variable {W W' v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a : Fin j} {π : P}
 
 omit [CompleteSpace P] in
-lemma subst_artinSchreierSubst_eq_comp (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W) (hπ : ‖π‖ < 1) (hv : IsAutFixingOrigin v)
+lemma subst_artinSchreierSubst_eq_comp (hW : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 W) (hπ : ‖π‖ < 1) (_ : IsAutFixingOrigin v)
     (hW' : W' = fun m => subst W (subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) :
     W' = fun m => Desingularization.NonarchimedeanAnalysis.Polydisc.comp W (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) (v m)) := by
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 (artinSchreierSubst p a π) := isAdmissibleSubst_artinSchreierSubst p hp.out.one_lt.le a hπ.le

@@ -54,7 +54,7 @@ theorem isUnitIn_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} {m : K} (
   rw [this]; exact g.2
 
 omit [FaithfulSMul k K] in
-theorem one_notMem_boundaryIdeal_of_le (hL : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T πb V η) {R : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
+theorem one_notMem_boundaryIdeal_of_le (_ : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T πb V η) {R : Subalgebra k K} (hR : R ∈ V) (hRη : R ≤ η)
     (hne : (components V (πb) η).Nonempty) : (1 : K) ∉ πb R := by
   obtain ⟨ξ, hξV, hηξ, hc⟩ := hne
   obtain ⟨-, g, hg, hgu, -⟩ := hc

@@ -29,7 +29,7 @@ lemma hasBoundedCoeffs_one {ρ : ℝ} {N : ℕ} (hρ : 0 ≤ ρ) : HasBoundedCoe
     simp
   · simp [hρ]
 
-lemma HasBoundedCoeffs.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
+lemma HasBoundedCoeffs.mul {ρ : ℝ} {N : ℕ} (hρ0 : 0 ≤ ρ) (_ : ρ ≤ 1) {F G : MvPowerSeries (Option σ) P}
     (hF : HasBoundedCoeffs ρ N F) (hG : HasBoundedCoeffs ρ N G) : HasBoundedCoeffs ρ N (F * G) := by
   classical
   intro e

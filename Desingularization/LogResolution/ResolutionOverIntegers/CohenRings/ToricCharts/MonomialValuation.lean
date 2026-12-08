@@ -46,7 +46,7 @@ theorem exists_isMonomialValuationOn (hM : ToricChartMonomialProperties Λ) (hB 
 variable {R : Subalgebra Λ K} {lam : (Fin r → ℤ) →+ ℤ} {v : K → WithTop ℤ}
 
 omit [IsLocalRing Λ] [FaithfulSMul Λ K] in
-theorem IsMonomialValuationOn.le_of_mem_spanIn (hv : IsMonomialValuationOn R e Q lam v) {S : Set K} (hS : S ⊆ R) {N : WithTop ℤ} (hN0 : 0 ≤ N)
+theorem IsMonomialValuationOn.le_of_mem_spanIn (hv : IsMonomialValuationOn R e Q lam v) {S : Set K} (hS : S ⊆ R) {N : WithTop ℤ} (_ : 0 ≤ N)
     (hSN : ∀ y ∈ S, N ≤ v y) {x : K} (hx : x ∈ spanIn R S) : N ≤ v x ∧ x ∈ R := by
   unfold spanIn at hx
   induction hx using Submodule.span_induction with

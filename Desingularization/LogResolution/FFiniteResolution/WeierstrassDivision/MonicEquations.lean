@@ -32,7 +32,7 @@ private theorem embDomain_comapDomain_of_support_subset {σ τ : Type*} (E : σ 
 private theorem coeff_rename {σ τ R : Type*} [CommRing R] (E : σ ↪ τ) (p : MvPowerSeries σ R)
     (x : τ →₀ ℕ) [Decidable ((x.support : Set τ) ⊆ Set.range E)] :
     MvPowerSeries.coeff x (MvPowerSeries.rename E p) =
-      if hs : (x.support : Set τ) ⊆ Set.range E then
+      if _ : (x.support : Set τ) ⊆ Set.range E then
         MvPowerSeries.coeff (Finsupp.comapDomain E x E.injective.injOn) p else 0 := by
   split_ifs with hs
   · have := MvPowerSeries.coeff_embDomain_rename E p (Finsupp.comapDomain E x E.injective.injOn)

@@ -33,7 +33,7 @@ theorem isGaussExtension_cons_of_ratFunc (hGE : GaussExtensionProperties k) {s :
   rw [e1, e2, ei] at hT
   exact (hT h1).1 h2
 
-theorem exists_isUnitIn_mul_mem_of_isGaussExtension (hB : SubalgebraSpectrumProperties k) {ι : Type} {i : K →ₐ[k] K'} {v : ι → K'} {c : ι → ℝ} {η : Desingularization.LogRegularModels.SeminormPoint k K} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
+theorem exists_isUnitIn_mul_mem_of_isGaussExtension (_ : SubalgebraSpectrumProperties k) {ι : Type} {i : K →ₐ[k] K'} {v : ι → K'} {c : ι → ℝ} {η : Desingularization.LogRegularModels.SeminormPoint k K} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
     {R : Subalgebra k K} {R' : Subalgebra k K'} (hG : IsGaussExtension i v c η η') (hloc : IsLocalizationOf R η.R)
     (hiR : ∀ f ∈ R, i f ∈ R') (hvR : ∀ a, v a ∈ R') :
     ∀ f ∈ η'.R, ∃ b ∈ R', Desingularization.LogRegularModels.IsUnitIn η'.R b ∧ f * b ∈ R' := by

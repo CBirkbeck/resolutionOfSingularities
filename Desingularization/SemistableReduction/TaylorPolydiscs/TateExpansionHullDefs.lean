@@ -52,7 +52,7 @@ variable (k : Type u) [Field k] (p : ℕ)
 
 def HullSupNormAttained : Prop := ForallUniversalPolydiscFibers k fun _ _ _ Ψ => HasIndependentSpanCoords Ψ → SupNormAttained Ψ
 
-def HullDenseOrbitAfterExtension : Prop := ForallUniversalPolydiscFibers k fun {L P _ _ _ _ _ m} B y η Ψ => HasIndependentSpanCoords Ψ → NormCoeffLtNormBase η Ψ →
+def HullDenseOrbitAfterExtension : Prop := ForallUniversalPolydiscFibers k fun {L P _ _ _ _ _ m} B _ η Ψ => HasIndependentSpanCoords Ψ → NormCoeffLtNormBase η Ψ →
   ∀ (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q → IsIsometric i →
     #(MvPowerSeries (Fin m) P) < #(Desingularization.NonarchimedeanAnalysis.NormResidueField Q) → ∀ Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q,
       (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) → HasIndependentSpanCoords Ψ' ∧ DenseOrbitOrigin B (i.comp η) Ψ'

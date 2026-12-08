@@ -24,7 +24,7 @@ theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z
   rfl
 
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
-theorem perfectSubfield_le_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
+theorem perfectSubfield_le_baseClosureAdjoinRoot (K1 : Subfield Z.K') (_ : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
     (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot := by
   have h1 : (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ perfectAdjoinExtensionBasis Z := by
     rintro x ⟨y, hy, rfl⟩

@@ -202,7 +202,7 @@ theorem denominator_not_mem_span_coordElement (k : Fin TD.r) (hk : k ∈ L.doubl
     field_simp
   rw [this]; exact mul_mem (mul_mem hlam.1 hcR) hginv
 
-theorem affineRing_le_localizationAtCoordHyperplane (hP : BoundaryComponentsPrime TD) (k : Fin TD.r) (hk : k ∈ L.doubleChart.P.I) : L.doubleChart.D.R ≤ localizationAtCoordHyperplane TD k := by
+theorem affineRing_le_localizationAtCoordHyperplane (_ : BoundaryComponentsPrime TD) (k : Fin TD.r) (hk : k ∈ L.doubleChart.P.I) : L.doubleChart.D.R ≤ localizationAtCoordHyperplane TD k := by
   rw [L.doubleChart.hR]
   exact Algebra.adjoin_le (Set.union_subset (fun x hx => le_localizationAt _ _ hx)
     (Set.singleton_subset_iff.2 (isUnitIn_localizationAt_of_not_mem (denominator_not_mem_span_coordElement L k hk)).2.2))

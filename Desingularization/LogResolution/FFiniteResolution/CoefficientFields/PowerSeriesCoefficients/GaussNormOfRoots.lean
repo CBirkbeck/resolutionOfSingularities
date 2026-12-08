@@ -165,7 +165,7 @@ theorem isDivisibleValue_ne_zero {a : ℝ≥0} (ha : IsDivisibleValue w L a) : a
   obtain ⟨n, hn, c, hc, hc0, hac⟩ := ha
   intro h; rw [h, zero_pow hn.ne', eq_comm, map_eq_zero] at hac; exact hc0 hac
 
-theorem isDivisibleValue_of_zpow {a : ℝ≥0} (ha0 : a ≠ 0) {m : ℤ} (hm : m ≠ 0) (ha : IsDivisibleValue w L (a ^ m)) : IsDivisibleValue w L a := by
+theorem isDivisibleValue_of_zpow {a : ℝ≥0} (_ : a ≠ 0) {m : ℤ} (hm : m ≠ 0) (ha : IsDivisibleValue w L (a ^ m)) : IsDivisibleValue w L a := by
   rcases Int.natAbs_eq m with h | h
   · rw [h, zpow_natCast] at ha; exact isDivisibleValue_of_pow (Int.natAbs_pos.2 hm) ha
   · rw [h, zpow_neg, zpow_natCast] at ha

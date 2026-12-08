@@ -223,7 +223,7 @@ theorem exists_isInUnitBall_centeredPoint_of_near [CompleteSpace Ω] [IsAlgClose
     {L : IntermediateField k Ω} (φ ϑ : L →ₐ[k] Ω) (C' : ValuationChart (normValuation Ω) ϑ.fieldRange) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (PushedBall.movedGround κg ϑ) (normValuation Ω) C'.R) (H₀ : Finset L)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (groundUnion κg H₀))) ∧ IsLinkedThickChart κg ϑ C')
-    (T : Subalgebra k Ω) (hT : ∀ h ∈ groundUnion κg H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (hΓ1 : ∀ t, ‖Γ t‖ ≤ 1)
+    (T : Subalgebra k Ω) (hT : ∀ h ∈ groundUnion κg H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω) (_ : ∀ t, ‖Γ t‖ ≤ 1)
     (hΓ : ∀ (f : L) (hf : φ f ∈ T), ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < 1)
     (hU : ∃ θ : ℝ, θ < 1 ∧ ∀ (f : L) (hf : φ f ∈ T), (f : Ω) ∈ κg → ‖Γ ⟨φ f, hf⟩ - ϑ f‖ ≤ θ)
     (hx : ∀ i, ∃ (f : L) (hf : φ f ∈ T), ϑ f = C'.x i ∧ ‖Γ ⟨φ f, hf⟩ - ϑ f‖ < ‖ϑ f‖) :

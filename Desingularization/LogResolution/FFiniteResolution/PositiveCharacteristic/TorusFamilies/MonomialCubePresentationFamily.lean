@@ -8,7 +8,7 @@ universe u
 variable {k : Type u} [Field k]
 
 theorem exists_presentationFamily_monomialCube (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hKp : PreservationProperties k) (hSA : PowerSeriesMapProperties k) (hPowerSeriesHomExtensionLaws : PowerSeriesHomExtensionLaws k) (hAB : CarrierBaseChange k)
-    (hChF : ChainProperties k) (hCubeChartsOverChart : CubeChartsOverChart k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (i : A.K →ₐ[k] K')
+    (_ : ChainProperties k) (hCubeChartsOverChart : CubeChartsOverChart k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (i : A.K →ₐ[k] K')
     (ι : Type) [Fintype ι] (v : ι → K') (N : ι → ℕ) {j' : ℕ} (F' : TorusVarietyWithBoundary k K' j') (hQ : IsCubeVariables i v N)
     (hX : F'.X = monomialCube i A.F.X A.F.π v N) (m : PresentationFamily A.F.X) (hm : m ∈ A.c.M) :
     ∃ (m' : PresentationFamily F'.X) (lab : m'.ι → m.ι) (A₁ : m'.ι → Subalgebra k A.K) (gs : m'.ι → A.K),

@@ -66,7 +66,7 @@ theorem isCenteredAt_of_dominates {w : LocalSeminorm k K} {R R0 : Subalgebra k K
 omit [FaithfulSMul k K] in
 theorem bddAbove_toFun_boundaryIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) (w : LocalSeminorm k K) :
     BddAbove {t | ∃ R ∈ F.X, w.IsCentredAt R ∧ ∃ f ∈ F.π R, t = w.v f} :=
-  ⟨1, fun _ ⟨R, hR, c, f, hf, ht⟩ => ht ▸ (c.2 f (apply_subset_of_isCoherentIdeal F.var F.idl hR hf)).1⟩
+  ⟨1, fun _ ⟨_, hR, c, f, hf, ht⟩ => ht ▸ (c.2 f (apply_subset_of_isCoherentIdeal F.var F.idl hR hf)).1⟩
 
 omit [FaithfulSMul k K] in
 theorem mem_boundaryTube_of_mem_space {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w : LocalSeminorm k K} (hw : w ∈ boundaryTube F F.X) : w ∈ TiltPolydisc.boundaryTube F F.X := by

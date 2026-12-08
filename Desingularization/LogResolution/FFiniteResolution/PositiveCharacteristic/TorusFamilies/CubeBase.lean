@@ -13,7 +13,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 def cubeBase (i : K →ₐ[k] K') (A1 : Subalgebra k K) {m : ℕ} (v : Fin m → K') : Subalgebra k K' :=
   Algebra.adjoin k ((A1.map i : Set K') ∪ Set.range v)
 
-theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (hB : SubalgebraSpecProperties k) (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv : AlgebraicIndependent i.fieldRange v)
+theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (_ : SubalgebraSpecProperties k) (i : K →ₐ[k] K') {m : ℕ} (v : Fin m → K') (hv : AlgebraicIndependent i.fieldRange v)
     (hgen : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) (hv0 : ∀ b, v b ≠ 0)
     {π₀ : IdealSheaf k K} {A1 : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)}
     {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ} (h : IsLogChart π₀ A1 e Q y W a₀) :

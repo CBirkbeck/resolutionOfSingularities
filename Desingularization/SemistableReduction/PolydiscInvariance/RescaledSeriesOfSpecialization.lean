@@ -14,7 +14,7 @@ theorem seminormPoint_toFun_div {w : Desingularization.LogRegularModels.Seminorm
 
 theorem preservesCoeffs_and_visible_rescaleSeries_of_specialization (hB : SubalgebraSpectrumProperties k) (hR : RegularChartLogCoordCorrespondence k) (hWeightedBoundProperties : WeightedBoundProperties k) (hKD : PreservesCoeffsDescendsToSpecialization k) (hVD : VisibilityDescendsToSpecialization k) (hScaledPreservesCoeffs : ScaledDeformationPreservesCoeffs k)
     (hAN : AwayIsNoetherianNormal k) {η : Desingularization.LogRegularModels.SeminormPoint k K} {R : Subalgebra k K} {p : K} {M : ℕ} {m₀ cap : ℝ}
-    (hRpt : IsPoint R) (hpR : p ∈ R) (hp0 : p ≠ 0) (hM1 : 1 ≤ M) (hm0t : m₀ < η.v (p ^ M)) (hcapt : cap < η.v (p ^ M) ^ 4)
+    (hRpt : IsPoint R) (hpR : p ∈ R) (hp0 : p ≠ 0) (_ : 1 ≤ M) (hm0t : m₀ < η.v (p ^ M)) (hcapt : cap < η.v (p ^ M) ^ 4)
     {n : ℕ} {qr : SeriesAlgHom k K (Fin n)} {xr : Fin n → K} {εr : Fin n → Bool} (hb : IsCoordinateBall k qr xr εr)
     (hkqr : PreservesCoeffs (rescaleSeries (fun _ => p ^ M) qr) (R : Set K)) (hsqrh : MapsToUnitMultiple (R : Set K) (rescaleSeries (fun _ => p ^ M) qr) (p ^ M))
     (hxR : ∀ a, xr a ∈ R ∧ (εr a = true → p ^ M / xr a ∈ R))

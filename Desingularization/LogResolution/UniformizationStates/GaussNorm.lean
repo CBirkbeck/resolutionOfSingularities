@@ -94,7 +94,7 @@ theorem valuation_coeff_mul_coeff_mul_pow_eq (f g : PowerSeries K) {n : ℕ} (p 
   unfold gaussNormTerm; rw [map_mul, ← hp, pow_add]; ring
 
 theorem mul_gaussNorm_le_gaussNorm_mul {f g : PowerSeries K} (hf : ConvergesOnClosedDisc v r f) (hg : ConvergesOnClosedDisc v r g) (hfg : ConvergesOnClosedDisc v r (f * g))
-    (hr : 0 < r) : gaussNorm v r f * gaussNorm v r g ≤ gaussNorm v r (f * g) := by
+    (_ : 0 < r) : gaussNorm v r f * gaussNorm v r g ≤ gaussNorm v r (f * g) := by
   by_cases hF : gaussNorm v r f = 0
   · simp [hF]
   by_cases hG : gaussNorm v r g = 0

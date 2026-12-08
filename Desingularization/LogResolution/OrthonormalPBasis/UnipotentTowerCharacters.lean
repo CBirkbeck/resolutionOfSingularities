@@ -83,7 +83,7 @@ theorem evalAdditivePolynomial_of_fin_zero {p : ℕ} {R : Type u} [CommRing R] [
   simp [evalAdditivePolynomial]
 
 theorem isAnisotropicPrincipalPart_of_fin_zero {p : ℕ} (d : Fin 0 → ℕ) (α : Fin 0 → ℕ → κ) : IsAnisotropicPrincipalPart p d α :=
-  fun x _ => funext fun l => l.elim0
+  fun _ _ => funext fun l => l.elim0
 
 end
 

@@ -98,7 +98,7 @@ theorem spanIn_subset_spanIn_of_subset {R : Subalgebra k B.K} {S S' : Set B.K} (
   spanIn_subset (S := Submodule.span R S') h
 
 omit [Desingularization.PerfectBaseField k] in
-theorem ne_zero_of_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (hcube : IsOneVariableCube A B i T N) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} (hg : Desingularization.LogRegularModels.IsCoherentIdeal A.space g)
+theorem ne_zero_of_pullAlong_eq_spanIn_singleton (L : LocalAlgebraInputs k) (_ : IsOneVariableCube A B i T N) {g : Desingularization.LogRegularModels.IdealSheaf k A.K} (hg : Desingularization.LogRegularModels.IsCoherentIdeal A.space g)
     {z R₀} (hR₀ : R₀ ∈ A.space) (hzl : BirationalAlgebra.IsLocalSubalgebra z) (h₀ : Desingularization.LogRegularModels.Dominates z (R₀.map i)) {f : B.K}
     (hf : pullAlong i A.space g z = Desingularization.LogRegularModels.spanIn z {f}) : f ≠ 0 := by
   obtain ⟨x, hx, hx0⟩ := exists_ne_zero_mem_of_isCoherentIdeal L.var L.idls A.F.var hg hR₀

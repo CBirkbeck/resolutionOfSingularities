@@ -76,8 +76,8 @@ theorem linearPart_mul_linearPart_eq_one_of_subst_subst (hA : PowerSeriesMapProp
 end Reparametrization
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.Reparametrization in
-theorem reparamGaussNormLE_of_gaussNormProperties {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k)
-    (hS : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) (hG : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussNormProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.ReparamGaussNormLE k := by
+theorem reparamGaussNormLE_of_gaussNormProperties {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hA : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesMapProperties k)
+    (hS : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.PowerSeriesHomExtensionLaws k) (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.GaussNormProperties k) : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.ReparamGaussNormLE k := by
   intro K _ _ R w hc σ σ' _ _ _ _ cc F hcc hF
   have hnc : HasZeroConstantCoeffIn (R : Set K) cc := hcc
   have hspan : HasCoeffsIn (spanIn R (Set.range fun d' => coeff d' F)) (subst cc F) :=

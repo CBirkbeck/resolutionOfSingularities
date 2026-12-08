@@ -53,7 +53,7 @@ private theorem mem_closure_of_mem_adjoin {s : Set K} {Z : Subring K} (h1 : ∀ 
   · exact h1 l
   · exact h2 hy
 
-private theorem mem_closure_pow_union_of_eq_localizationAt (p : ℕ) [Fact p.Prime] (R A : Subalgebra k K) (P : Ideal A) (hP : P.IsPrime)
+private theorem mem_closure_pow_union_of_eq_localizationAt (p : ℕ) [Fact p.Prime] (R A : Subalgebra k K) (P : Ideal A) (_ : P.IsPrime)
     (hR : R = Desingularization.LogRegularModels.localizationAt A P) (t : Finset K) (ht : Algebra.adjoin k (t : Set K) = A) (B : Finset k)
     (hB : ∀ l : k, l ∈ AddSubmonoid.closure {x | ∃ μ : k, ∃ b ∈ B, x = μ ^ p * b}) :
     ∀ x ∈ R, x ∈ Subring.closure ({y | ∃ a ∈ R, y = a ^ p} ∪ (algebraMap k K '' (B : Set k)) ∪ (t : Set K)) := by

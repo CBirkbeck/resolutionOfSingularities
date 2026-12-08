@@ -17,10 +17,10 @@ def closureAdjoinRange (K₀ : Subfield Ω) {e : ℕ} (s : Fin e → Ω) : Subfi
 variable {K₀ : Subfield Ω} {e : ℕ} {s : Fin e → Ω}
 
 omit [IsUltrametricDist Ω] in
-theorem adjoinRange_le_closureAdjoinRange : adjoinRange K₀ s ≤ closureAdjoinRange K₀ s := fun x hx => subset_closure hx
+theorem adjoinRange_le_closureAdjoinRange : adjoinRange K₀ s ≤ closureAdjoinRange K₀ s := fun _ hx => subset_closure hx
 
 omit [IsUltrametricDist Ω] in
-theorem le_closureAdjoinRange : K₀ ≤ closureAdjoinRange K₀ s := fun x hx => adjoinRange_le_closureAdjoinRange (le_sup_left (a := K₀) hx)
+theorem le_closureAdjoinRange : K₀ ≤ closureAdjoinRange K₀ s := fun _ hx => adjoinRange_le_closureAdjoinRange (le_sup_left (a := K₀) hx)
 
 omit [IsUltrametricDist Ω] in
 theorem apply_mem_closureAdjoinRange (i : Fin e) : s i ∈ closureAdjoinRange K₀ s :=

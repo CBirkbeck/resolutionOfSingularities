@@ -11,7 +11,7 @@ theorem subset_pullback {X : PointSpace Λ K} {J : IdealSheaf Λ K} {R : Subalge
 
 theorem isCosupportedIn_boundaryIdeal_of_pullback {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {J : IdealSheaf Λ K} (h : IsCosupportedIn F.X J (pullback F.X F.π)) :
     IsCosupportedIn F.X J F.π :=
-  fun R hR f hf => h R hR (subset_pullback hR hf)
+  fun R hR _ hf => h R hR (subset_pullback hR hf)
 
 theorem continuous_idealNorm {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal F.X J) (hc : IsCosupportedIn F.X J F.π) :
     @Continuous _ _ F.topology _ (idealNorm F.X J) := by

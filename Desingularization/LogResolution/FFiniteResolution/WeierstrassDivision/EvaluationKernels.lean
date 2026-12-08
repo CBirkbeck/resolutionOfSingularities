@@ -567,7 +567,7 @@ lemma tendsto_norm_eval_map_sub_eval_map {R : Type*} [CommRing R] (P : Polynomia
   gcongr
   exact hB n
 
-lemma tendsto_of_norm_sub_pow_le {xs : ℕ → Ω} {x : Ω} {es : ℕ → ℝ} {D : ℕ} (hD : 0 < D)
+lemma tendsto_of_norm_sub_pow_le {xs : ℕ → Ω} {x : Ω} {es : ℕ → ℝ} {D : ℕ} (_ : 0 < D)
     (he : Tendsto es atTop (𝓝 0)) (h : ∀ n, ‖x - xs n‖ ^ D ≤ es n) : Tendsto xs atTop (𝓝 x) := by
   rw [Metric.tendsto_atTop]
   intro ε hε
@@ -807,7 +807,7 @@ end SubstSeries.IsolatedZeros
 
 open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.SubstSeries.IsolatedZeros in
 theorem zeroLocusPropertiesOfRingProperties_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
-    [IsAlgClosed Ω] {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : ZeroLocusPropertiesOfRingProperties F₁ := by
+    [IsAlgClosed Ω] {F₁ : Subfield Ω} (_ : IsCoefficientField F₁) : ZeroLocusPropertiesOfRingProperties F₁ := by
   intro hS hB hM
   obtain ⟨hC, -, hEv, -, -, -, -, -, -⟩ := hB
   obtain ⟨hN, -, -, -, hMax, -, -⟩ := hM
@@ -837,7 +837,7 @@ theorem zeroLocusPropertiesOfRingProperties_of_isCoefficientField {Ω : Type u} 
 
 open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.SubstSeries.IsolatedZeros in
 theorem hasDimTwoCutNoIsolatedZeroOfRingProperties_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
-    [IsAlgClosed Ω] {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : HasDimTwoCutNoIsolatedZeroOfRingProperties F₁ := by
+    [IsAlgClosed Ω] {F₁ : Subfield Ω} (_ : IsCoefficientField F₁) : HasDimTwoCutNoIsolatedZeroOfRingProperties F₁ := by
   intro hS hB hM hP
   obtain ⟨hC, -, hEv, hLip, -, -, -, -, hLin⟩ := hB
   obtain ⟨hN, hFO, -, hD0, hMax, hNorm, -⟩ := hM
@@ -845,7 +845,7 @@ theorem hasDimTwoCutNoIsolatedZeroOfRingProperties_of_isCoefficientField {Ω : T
 
 open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.SubstSeries.IsolatedZeros in
 theorem isolatedZerosFiniteOfRingProperties_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
-    [IsAlgClosed Ω] {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : IsolatedZerosFiniteOfRingProperties F₁ := by
+    [IsAlgClosed Ω] {F₁ : Subfield Ω} (_ : IsCoefficientField F₁) : IsolatedZerosFiniteOfRingProperties F₁ := by
   intro hS hB hM
   obtain ⟨hC, -, hEv, hLip, -, -, -, -, hLin⟩ := hB
   obtain ⟨hN, hFO, -, hD0, hMax, hNorm, -⟩ := hM

@@ -73,7 +73,7 @@ theorem isAdicComplete_span_natCast (hL : IsCompletedLocalization C h T ι) [IsN
     exact Submodule.add_mem_sup h1 (Ideal.pow_le_pow_right (le_max_right n M) h2)⟩
   exact {}
 
-theorem coeff_mem_span_monomial_pow_of_sum_mem (hp : p.Prime) (C : StrictLogChart p n S) (m : ℕ) (c : (Fin n → Fin p) → S)
+theorem coeff_mem_span_monomial_pow_of_sum_mem (_ : p.Prime) (C : StrictLogChart p n S) (m : ℕ) (c : (Fin n → Fin p) → S)
     (hc : ∑ α, c α ^ p * NilpotentLifting.monomial C.coord α ∈ Ideal.span {(p : S), C.monomial ^ (p * m)}) :
     ∀ α, c α ∈ Ideal.span {(p : S), C.monomial ^ m} := by
   have pb := C.fpair.2.2

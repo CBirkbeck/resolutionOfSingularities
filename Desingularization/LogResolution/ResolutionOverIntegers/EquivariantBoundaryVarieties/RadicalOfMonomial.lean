@@ -25,7 +25,7 @@ theorem monomial_mem_spanIn_monomial_of_le {R : Subalgebra k K} {r : ℕ} {x : F
   rw [monomial_mul, tsub_add_cancel_of_le h]
 
 theorem isUpperSet_setOf_one_le {r : ℕ} (s : Finset (Fin r)) : IsUpperSet {a : Fin r → ℕ | ∀ i ∈ s, 1 ≤ a i} :=
-  fun a ha b hab i hi => le_trans (ha i hi) (hab i)
+  fun _ ha _ hab i hi => le_trans (ha i hi) (hab i)
 
 theorem radicalIn_monomial_eq_spanIn_of_one_le (hm0 : MonomialIdealIntersectColonPrime k) {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsChartPoint R) (C : LogCoordinates R (π R))
     (hS : IsPositiveOrthant C) (b : Fin C.r → ℕ) (hb : ∀ i, 1 ≤ b i) :

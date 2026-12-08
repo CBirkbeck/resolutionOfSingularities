@@ -9,7 +9,7 @@ variable (L : CommutativeAlgebraHypotheses k)
 include L
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra k K} {T0 : Set K} {t f : K} (ht : t ∈ T0) (ht0 : t ≠ 0)
+theorem div_mem_normalization_adjoin_of_mem_integralClosureIdeal {R : Subalgebra k K} {T0 : Set K} {t f : K} (_ : t ∈ T0) (ht0 : t ≠ 0)
     (hf : f ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.integralClosureIdeal R T0) :
     f / t ∈ normalization (Algebra.adjoin k ((R : Set K) ∪ (fun x => x / t) '' T0)) := by
   refine mem_normalization_iff.2 (L.base.normal_val.2 fun O hO hBO => ?_)

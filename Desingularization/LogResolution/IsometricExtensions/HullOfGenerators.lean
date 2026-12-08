@@ -50,7 +50,7 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ)
 
-def DenseOrbitAfterEnlargement : Prop := ForallFiberSystems k fun {L P _ _ _ _ _ m} B y η Ψ => ExistsIndependentCoordsInSpan Ψ → NormCoeffLt η Ψ →
+def DenseOrbitAfterEnlargement : Prop := ForallFiberSystems k fun {L P _ _ _ _ _ m} B _ η Ψ => ExistsIndependentCoordsInSpan Ψ → NormCoeffLt η Ψ →
   ∀ (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [Algebra k Q] (i : P →ₐ[k] Q), Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q → IsIsometric i →
     #(MvPowerSeries (Fin m) P) < #(Desingularization.NonarchimedeanAnalysis.NormResidueField Q) → ∀ Ψ' : L →ₐ[k] MvPowerSeries (Fin m) Q,
       (∀ h, Ψ' h = map (i : P →+* Q) (Ψ h)) → ExistsIndependentCoordsInSpan Ψ' ∧ DenseOrbit B (i.comp η) Ψ'

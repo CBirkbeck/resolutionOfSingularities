@@ -14,7 +14,7 @@ def StabilizesOfIsometricPairs {M : Type u} [NormedField M] [IsUltrametricDist M
   ∀ (H : ℕ → Type u) [∀ n, NormedField (H n)] [∀ n, IsUltrametricDist (H n)] (t : ℕ → ℝ) (U : Ultrafilter ℕ)
     (KP : Type u) [NormedField KP] [IsUltrametricDist KP] (RP : Subring (∀ n, H n)) (πP : RP →+* KP)
     (hcP : ScaledUltralimitData H t U KP RP πP) (ι₁ ι₂ : ∀ n, M →+* H n) (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖)
-    (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖), (∀ n, ∀ x ∈ K1, ι₁ n x = ι₂ n x) →
+    (_ : ∀ n x, ‖ι₂ n x‖ = ‖x‖), (∀ n, ∀ x ∈ K1, ι₁ n x = ι₂ n x) →
     ∀ τs : Matrix (Fin m) (Fin m) RP, (∀ n, τs.map (evalRingHom RP n) = Mx.map (ι₁ n) * (Mx.map (ι₂ n))⁻¹) →
       (∀ n a l, ‖(Mx.map (ι₁ n) * (Mx.map (ι₂ n))⁻¹) a l‖ ≤ 1) →
       MemUnitriangularStabilizer (residueFieldHom hcP ι₁ hι₁) J (τs.map πP)
@@ -82,7 +82,7 @@ theorem tendsto_liftedEquationError_and_dist_embeddings (p : ℕ) [Fact p.Prime]
     (hcM : ScaledUltralimitData (fun _ => M) t U KM RM πM) [Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM]
     (halgM : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k = residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl) k)
     (Mx : Matrix (Fin m) (Fin m) M) (hMt : IsLowerTriangular Mx) (hMd : ∀ a, Mx a a ≠ 0)
-    (hMK : ∀ a, Mx a a ∈ K1)
+    (_ : ∀ a, Mx a a ∈ K1)
     (J : Set (MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField M))) (hStabilizesPairs : StabilizesOfIsometricPairs K1 Mx J)
     (happ : ∀ ρ : ℝ, 1 < ρ → ∃ M' : Matrix (Fin m) (Fin m) M, (∀ a l, M' a l ∈ K1) ∧
       M'.det ≠ 0 ∧ ∀ a l, ‖(M' * Mx⁻¹) a l‖ ≤ ρ ∧ ‖(Mx * M'⁻¹) a l‖ ≤ ρ)

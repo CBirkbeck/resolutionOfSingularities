@@ -87,7 +87,7 @@ theorem dvd_natDegree_of_least_pos_natDegree (p : ℕ) [hp : Fact p.Prime] [Char
   have := natDegree_coeff_eq_sub_of_not_dvd_choose p h0 hH f hf hle hc
   exact hmin (d % q) (by omega) hrlt _ (by rw [this]; omega)
 
-theorem exists_monic_natDegree_eq (h0 : ∀ f, (γ f).coeff 0 = f) (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
+theorem exists_monic_natDegree_eq (_ : ∀ f, (γ f).coeff 0 = f) (_ : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
     (Γ' : Subgroup (A ≃ₐ[κ] A)) (hcomm : ∀ g ∈ Γ', ∀ f n, (γ (g f)).coeff n = g ((γ f).coeff n))
     (o : A →ₐ[κ] κ) (hd : HasDenseOrbit Γ' o) {F : ℕ → Submodule κ A} (hF : IsUnipotentFiltration Γ' F)
     (q : ℕ) (hq : 0 < q) (hqf : ∃ f, (γ f).natDegree = q) : ∃ S, (γ S).Monic ∧ (γ S).natDegree = q := by

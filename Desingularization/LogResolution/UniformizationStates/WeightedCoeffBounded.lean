@@ -24,7 +24,7 @@ theorem weightedCoeffBounded_neg {ρ : ℝ≥0} {f : PowerSeries K} {B : ℝ≥0
 
 theorem weightedCoeffBounded_mul {ρ : ℝ≥0} {f g : PowerSeries K} {A B : ℝ≥0} (hf : WeightedCoeffBounded v ρ f A) (hg : WeightedCoeffBounded v ρ g B) :
     WeightedCoeffBounded v ρ (f * g) (A * B) := fun m =>
-  weightedValue_mul_le ρ f g m _ (fun p _ => mul_le_mul (hf _) (hg _) zero_le zero_le)
+  weightedValue_mul_le ρ f g m _ (fun _ _ => mul_le_mul (hf _) (hg _) zero_le zero_le)
 
 theorem weightedCoeffBounded_sum {ι : Type*} (s : Finset ι) {ρ : ℝ≥0} (f : ι → PowerSeries K) {B : ℝ≥0}
     (h : ∀ i ∈ s, WeightedCoeffBounded v ρ (f i) B) : WeightedCoeffBounded v ρ (∑ i ∈ s, f i) B := by

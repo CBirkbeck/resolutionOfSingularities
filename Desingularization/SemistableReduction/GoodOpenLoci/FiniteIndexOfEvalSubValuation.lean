@@ -8,8 +8,8 @@ namespace Desingularization.SemistableReduction.OneParameterFlows.JetSeparation
 
 variable {k : Type*} [Field k] {Ω : Type*} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)
 
-theorem finiteIndex_evalValuationLtOne_of_evalSubValuationLt (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (P₀ Q : Fin 2 → Ω)
-    (hP₀ : ∀ i, w (P₀ i) ≤ 1) (hQ : ∀ i, w (Q i) ≤ 1)
+theorem finiteIndex_evalValuationLtOne_of_evalSubValuationLt (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1) (P₀ Q : Fin 2 → Ω)
+    (hP₀ : ∀ i, w (P₀ i) ≤ 1) (_ : ∀ i, w (Q i) ≤ 1)
     (hfar : 1 ≤ w (Q 0 - P₀ 0) ∨ 1 ≤ w (Q 1 - P₀ 1)) (I : Ideal (MvPolynomial (Fin 2) k))
     (h : ((evalSubValuationLt (k := k) w Q P₀ 1 one_pos).addSubgroupOf (Submodule.toAddSubgroup I)).FiniteIndex) :
     ((evalValuationLtOne (k := k) w P₀).addSubgroupOf (Submodule.toAddSubgroup I)).FiniteIndex := by

@@ -11,7 +11,7 @@ universe u
 section
 variable {k : Type u} [CommRing k]
 
-theorem components_finite_of_logStratifiedSpace (hB : ChartAxioms k) (hI : IdealSheafProperties k) (hVr : VarietyProperties k) (hK : KrullDomainProperty k) {K : Type u} [Field K] [Algebra k K]
+theorem components_finite_of_logStratifiedSpace (hB : ChartAxioms k) (_ : IdealSheafProperties k) (hVr : VarietyProperties k) (hK : KrullDomainProperty k) {K : Type u} [Field K] [Algebra k K]
     [FaithfulSMul k K] {πb : IdealSheaf k K} {V : PointSpace k K} (h : LogStratifiedSpace πb V) :
     ∀ R ∈ V, (components V πb R).Finite := by
   intro R hR

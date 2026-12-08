@@ -74,7 +74,7 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
       rw [Algebra.smul_def, norm_mul, norm_algebraMap_imageSubfield] }
 
 noncomputable def gaussAlgHom : tensorSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
-  { gaussRingHomToImage Ψ G hle with commutes' := fun c => rfl }
+  { gaussRingHomToImage Ψ G hle with commutes' := fun _ => rfl }
 
 omit [IsUltrametricDist P] in
 lemma gaussAlgHom_apply (t : tensorSubalgebra Ψ) : gaussAlgHom Ψ G hle t = gaussRingHomToImage Ψ G hle t := rfl

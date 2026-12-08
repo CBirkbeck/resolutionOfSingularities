@@ -45,7 +45,7 @@ theorem isGaussTuple_append_natAdd {L : IntermediateField k Ω} (a' a'' : Fin (N
   rwa [append_one_one] at this
 
 theorem isGroupLaw_of_thetaPush (Y : PushedEmbedding X) (hF : PushedEmbeddingSpec Y) (hN2 : ThetaPushAdditive Y)
-    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : chartSubring X.C₁, ϑ b = thetaPushOnChart X true (baseEmbedding Y) Y.u Y.c b) (hϑn : ∀ f, ‖ϑ f‖ = ‖baseEmbedding Y f‖)
+    (ϑ : K →ₐ[k] Ω) (hϑR : ∀ b : chartSubring X.C₁, ϑ b = thetaPushOnChart X true (baseEmbedding Y) Y.u Y.c b) (_ : ∀ f, ‖ϑ f‖ = ‖baseEmbedding Y f‖)
     (Θp : IsometricFamily Y.Q.fieldRange (Fin.append a Y.c)) (hg : ∀ f : K, Θp.g (baseEmbedding Y f) = ϑ f) (hgu : Θp.g Y.u = Y.u) :
     Θp.IsGroupLaw := by
   classical

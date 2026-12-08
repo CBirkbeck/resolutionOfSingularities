@@ -49,7 +49,7 @@ lemma prod_X_castLE_pow_eq_monomial (hj : j ≤ n) (d : Fin j →₀ ℕ) :
       X_pow_eq, monomial_mul_monomial, mul_one]
 
 lemma hasSubst_X_castLE (hj : j ≤ n) : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin n →₀ ℕ) :
     coeff I (extendVars hj f) = if SupportedInBase j I then coeff (restrictBase hj I) f else 0 := by
@@ -124,7 +124,7 @@ lemma eq_extendVars_of_varsSubset_lt (hj : j ≤ n) {F : Desingularization.Nonar
   · by_contra hne
     exact hI fun m hm => hF I hne m hm
 
-lemma supportedInBase_add_single_iff (hj : j ≤ n) (I : Fin n →₀ ℕ) {m : Fin n} (hm : (m : ℕ) < j) :
+lemma supportedInBase_add_single_iff (_ : j ≤ n) (I : Fin n →₀ ℕ) {m : Fin n} (hm : (m : ℕ) < j) :
     SupportedInBase j (I + Finsupp.single m 1) ↔ SupportedInBase j I := by
   classical
   constructor

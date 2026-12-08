@@ -63,7 +63,7 @@ theorem kaehler_mem_span_D_of_le_localization (A B : Subalgebra Λ K) (hAB : A �
     · exact Or.inl ⟨q, hq, hxq⟩
     · exact Or.inr ⟨j, hj⟩
 
-theorem exists_isUnitIn_mul_of_spanIn_eq (R : Subalgebra Λ K) {a b : K} (ha : a ∈ R) (hb : b ∈ R) (hb0 : b ≠ 0)
+theorem exists_isUnitIn_mul_of_spanIn_eq (R : Subalgebra Λ K) {a b : K} (_ : a ∈ R) (_ : b ∈ R) (hb0 : b ≠ 0)
     (h : spanIn R {a} = spanIn R {b}) : ∃ u, IsUnitIn R u ∧ a = u * b := by
   have h1 : a ∈ spanIn R {b} := h ▸ Submodule.subset_span rfl
   have h2 : b ∈ spanIn R {a} := h.symm ▸ Submodule.subset_span rfl

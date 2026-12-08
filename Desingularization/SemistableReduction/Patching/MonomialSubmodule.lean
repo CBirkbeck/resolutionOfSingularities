@@ -5,7 +5,7 @@ open scoped Pointwise
 universe u
 variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K]
 
-theorem toFun_zero {w : Desingularization.LogRegularModels.SeminormPoint k K} {S} (h : w.HasCenter S) : w.v 0 = 0 :=
+theorem toFun_zero {w : Desingularization.LogRegularModels.SeminormPoint k K} {S} (_ : w.HasCenter S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 theorem toFun_le_of_mem_span {w : Desingularization.LogRegularModels.SeminormPoint k K} {S} (h : w.HasCenter S) {A : Set K} (hA : A ⊆ S) {t : ℝ} (ht : 0 ≤ t)

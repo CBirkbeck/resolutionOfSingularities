@@ -127,6 +127,6 @@ theorem comp_tensorProductMap_mem_separableDiagonalPoints (hj : ∀ x, ‖j x‖
 
 theorem continuous_comp_tensorProductMap :
     Continuous fun (y : Nh ⊗[algClosureTopologicalClosure (C := C) j] Nh → ℝ) (z : N ⊗[C] N) => y (tensorProductMap j z) :=
-  continuous_pi fun z => continuous_apply _
+  continuous_pi fun _ => continuous_apply _
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.ClopenTensorSpectrum

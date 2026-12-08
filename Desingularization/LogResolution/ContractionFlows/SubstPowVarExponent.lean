@@ -46,7 +46,7 @@ lemma constantCoeff_substPowVar (hp : 1 ≤ p) (m : Fin n) : constantCoeff (subs
   · rw [map_pow, constantCoeff_X, zero_pow (by omega)]
   · exact constantCoeff_X m
 
-lemma substPowVar_pow_eq_monomial (hp : 1 ≤ p) (s : Fin n) (e : ℕ) :
+lemma substPowVar_pow_eq_monomial (_ : 1 ≤ p) (s : Fin n) (e : ℕ) :
     substPowVar (R := R) p i s ^ e = monomial (Finsupp.single s (if s = i then p * e else e)) 1 := by
   simp only [substPowVar]; split_ifs
   · rw [← pow_mul, X_pow_eq]

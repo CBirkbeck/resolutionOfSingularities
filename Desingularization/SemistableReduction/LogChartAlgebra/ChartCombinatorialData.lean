@@ -85,7 +85,7 @@ theorem ord_one (hL : LocalToricStructure k) (hGS : IsGoodModelOver X π₀ V) {
 theorem unitFace_eq_zero_of_components_subset (hL : LocalToricStructure k) (hCC : ComponentsEqualChartFacets k) (hGS : IsGoodModelOver X π₀ V) {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
     {a₀ : Fin r → ℤ} (hch : IsEtaleLogChart (Desingularization.LogRegularModels.pullback X π₀) A e Q y W a₀) (hAV : Desingularization.LogRegularModels.spec A ⊆ V) {R R₂ : Subalgebra k K}
-    (hRA : R ∈ Desingularization.LogRegularModels.spec A) (hR₂A : R₂ ∈ Desingularization.LogRegularModels.spec A) (hpt : ∀ a ∈ Q, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial e a) → a = 0)
+    (hRA : R ∈ Desingularization.LogRegularModels.spec A) (_ : R₂ ∈ Desingularization.LogRegularModels.spec A) (hpt : ∀ a ∈ Q, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial e a) → a = 0)
     (hc : components V (Desingularization.LogRegularModels.pullback X π₀) R ⊆ components V (Desingularization.LogRegularModels.pullback X π₀) R₂) :
     ∀ a ∈ Q, Desingularization.LogRegularModels.IsUnitIn R₂ (laurentMonomial e a) → a = 0 := by
   obtain ⟨h1, -, -, h4⟩ := hCC K X π₀ V A r c d e Q y W a₀ hGS hch hAV R hRA

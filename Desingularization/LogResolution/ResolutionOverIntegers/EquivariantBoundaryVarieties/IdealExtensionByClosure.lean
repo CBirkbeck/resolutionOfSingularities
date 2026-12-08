@@ -79,7 +79,7 @@ theorem extendByClosure_add_mem (hVr : VarietyProperties k) (hV : IsNormalVariet
 
 theorem extendByClosure_zero_mem (hVr : VarietyProperties k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     (0 : K) ∈ extendByClosure V J R :=
-  ⟨zero_mem _, fun R' hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
+  ⟨zero_mem _, fun _ hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
 
 theorem spanIn_extendByClosure_subset (hVr : VarietyProperties k) (hV : IsNormalVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     spanIn R (extendByClosure V J R) ⊆ extendByClosure V J R := by

@@ -142,7 +142,7 @@ theorem secondPointMap_evalPoint_zero (X : ChartTower p K a FF ℓA) :
   rw [e0] at hact
   simpa using hact
 
-theorem exists_hasSum_secondPointMap_polynomialPoint [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianFunctionValuesMemHenselization k Ω) (X : ChartTower p K a FF ℓA) (c : Fin X.e → Polynomial k)
+theorem exists_hasSum_secondPointMap_polynomialPoint [CompleteSpace Ω] [IsAlgClosed Ω] (_ : HenselianFunctionValuesMemHenselization k Ω) (X : ChartTower p K a FF ℓA) (c : Fin X.e → Polynomial k)
     (b : centerSubring X.C₁) :
     ∃ γ : (Fin 2 →₀ ℕ) → Ω, (∀ d, γ d ∈ closure (K : Set Ω)) ∧ Tendsto γ cofinite (𝓝 0) ∧
       ∀ t ω : Ω, ‖t‖ ≤ 1 → ‖ω‖ ≤ 1 →

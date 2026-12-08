@@ -26,7 +26,7 @@ def torificationGeneratingMonoidFree : AddSubmonoid (ExponentLattice r c) :=
 theorem generator_coord_eq_zero (l : Fin M) : ∀ i ∈ zeroExponentDirections g, (g l).2.1 i = 0 := fun _ hi => mem_zeroExponentDirections.1 hi l
 
 theorem generator_mem_coneVanishingOn (hgQ : ∀ l, g l ∈ augmentedMonoid Q c) (l : Fin M) : g l ∈ coneVanishingOn Q c (zeroExponentDirections g) :=
-  mem_coneVanishingOn.2 ⟨(hgQ l).1, (hgQ l).2, fun i hi => mem_zeroExponentDirections.1 (Finset.mem_coe.1 hi) l⟩
+  mem_coneVanishingOn.2 ⟨(hgQ l).1, (hgQ l).2, fun _ hi => mem_zeroExponentDirections.1 (Finset.mem_coe.1 hi) l⟩
 
 theorem shiftedGenerator_mem_coneVanishingOn (hgQ : ∀ l, g l ∈ augmentedMonoid Q c) (j : Fin c) : shiftedGenerator wt g q hM j ∈ coneVanishingOn Q c (zeroExponentDirections g) :=
   add_mem (generator_mem_coneVanishingOn Q g hgQ _) (zsmul_nu_mem_coneVanishingOn Q _ _)

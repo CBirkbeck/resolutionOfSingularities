@@ -10,7 +10,7 @@ variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [C
   [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {ι : P →+* Q}
 
 omit [IsUltrametricDist P] [IsAlgClosed P] [CompleteSpace P] [IsUltrametricDist Q] [CompleteSpace Q] in
-theorem isGaussPoint_of_pow_prime_pow_eq (hι : ∀ x, ‖ι x‖ = ‖x‖) {p : ℕ} [Fact p.Prime] [CharP Q p] {b₀ T : Q} {e : ℕ}
+theorem isGaussPoint_of_pow_prime_pow_eq (_ : ∀ x, ‖ι x‖ = ‖x‖) {p : ℕ} [Fact p.Prime] [CharP Q p] {b₀ T : Q} {e : ℕ}
     (hTb : T ^ p ^ e = b₀) (hb₀ : ∀ c : P, ‖c‖ ≤ 1 → ‖b₀ - ι c‖ = 1) : IsGaussPoint ι T := by
   intro c hc
   have hq0 : p ^ e ≠ 0 := pow_ne_zero _ (Fact.out : p.Prime).ne_zero

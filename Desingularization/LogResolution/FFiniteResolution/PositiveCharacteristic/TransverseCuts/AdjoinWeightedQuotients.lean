@@ -36,7 +36,7 @@ theorem div_mem_of_mem_spanIn {O C : Subalgebra k K} (hOC : O ≤ C) {S : Set K}
 theorem div_pow_mem_adjoinDivSpan_of_mem_span_pow (n : ℕ) : ∀ z ∈ (Submodule.span O Jset ^ n : Submodule O K), z / j ^ n ∈ adjoinDivSpan O Jset j :=
   fun z hz => div_pow_mem_adjoin_of_mem_pow n z hz
 
-theorem div_pow_mem_adjoinWeightedQuotients (hξ : IsLocalSubalgebra ξ) (hOξ : O ≤ ξ) (hj : j ∈ Jset) (hj0 : j ≠ 0) :
+theorem div_pow_mem_adjoinWeightedQuotients (hξ : IsLocalSubalgebra ξ) (hOξ : O ≤ ξ) (_ : j ∈ Jset) (_ : j ≠ 0) :
     ∀ h ∈ mulSumPowIdeal (fun _ => Jset) (fun _ => Set.range x) (closureIdeal ξ) e (2 * e) O,
       h / j ^ (e + 2 * e + 1) ∈ adjoinWeightedQuotients O ξ Jset x j e := by
   rw [mulSumPowIdeal_closureIdeal_eq]

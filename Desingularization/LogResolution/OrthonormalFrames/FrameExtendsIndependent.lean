@@ -8,8 +8,8 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 set_option maxHeartbeats 1600000 in
 theorem frameExtendsIndependent {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
-    (hW : ExistsOrthonormalFlagBasis k p) (hI : KernelInSqAddPolyRelations.{u} p) (hTG : TateSubmoduleNormedGenerators.{u}) (hEt : ExistsEtalePresentation.{u} p)
-    (hMonomialsIndep : PBasisMonomialsIndependent.{u} p) : FrameExtendsIndependent k p := by
+    (hW : ExistsOrthonormalFlagBasis k p) (_ : KernelInSqAddPolyRelations.{u} p) (_ : TateSubmoduleNormedGenerators.{u}) (_ : ExistsEtalePresentation.{u} p)
+    (_ : PBasisMonomialsIndependent.{u} p) : FrameExtendsIndependent k p := by
   intro K P _ _ _ _ _ η n n' j m T hHyp r h₀ h00 hli
   classical
   have : CompleteSpace P := Desingularization.PolydiscAutomorphisms.SubstitutionInverse.completeSpace_of_sphericallyComplete T.big.sph

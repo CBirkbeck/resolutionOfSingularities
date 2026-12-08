@@ -17,7 +17,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {Y : PushedValuationWithFamilies X}
 
 theorem restrictToCenterSubring_letterMove_eq [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k]
-    (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k)
+    (_ : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (Z : GaussExtension Y) (j : Fin Z.m) (c : Fin X.e → Polynomial k)
     (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (hTh : IsSpecialisationAt Z j c ϑ) (C' : ValuationChart (normValuation Ω) ϑ.fieldRange) (hOK : IsLinkedThickChart κg ϑ C')
     (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization (movedGround κg ϑ) (normValuation Ω) C'.R) (hC2S : X.C₂.R ≤ S)
     (π : S →ₐ[k] Ω) (hπ : IsInUnitBall (normValuation Ω) S C'.x π) (π₂ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (hπ₂ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₂)

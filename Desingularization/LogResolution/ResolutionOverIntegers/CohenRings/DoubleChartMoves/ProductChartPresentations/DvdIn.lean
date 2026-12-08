@@ -69,7 +69,7 @@ theorem mul_mem_nonUnits {R : Subalgebra k K} {x y : K} (hx : x ∈ nonUnitsIn R
   ⟨R.mul_mem hx.1 hy, fun h => hx.2 ((isUnitIn_mul_iff hx.1 hy).1 h).1⟩
 
 theorem localizationAt_anti {A : Subalgebra k K} {p q : Ideal A} (h : q ≤ p) : localizationAt A p ≤ localizationAt A q :=
-  Algebra.adjoin_le (Set.union_subset (fun x hx => Algebra.subset_adjoin (Or.inl hx))
+  Algebra.adjoin_le (Set.union_subset (fun _ hx => Algebra.subset_adjoin (Or.inl hx))
     (fun _ ⟨b, hb, e⟩ => Algebra.subset_adjoin (Or.inr ⟨b, fun hq => hb (h hq), e⟩)))
 
 theorem isUnitIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (b : A) :

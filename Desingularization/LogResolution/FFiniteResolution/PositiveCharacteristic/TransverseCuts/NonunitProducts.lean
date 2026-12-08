@@ -106,7 +106,7 @@ theorem mul_mem_spanIn_nonunitProducts {O R ξ : Subalgebra k K} (hLoc : IsLocal
   rw [Subalgebra.smul_def, smul_eq_mul] at this; exact this
 
 theorem exists_pow_mul_mem_sq_sup_span_range (hB : SubalgebraSpecProperties k) {O ξ : Subalgebra k K} (hO : GlobalPresentations.IsAffineChart O) (hξ : ξ ∈ spec O) {φ : K}
-    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (hx : ∀ i, x i ∈ O)
+    (hφ : φ ∈ O) (hφ0 : φ ≠ 0) {r c : ℕ} (x : Fin r → K) (_ : ∀ i, x i ∈ O)
     (hloc : ∀ R ∈ spec O, R ≤ ξ → IsUnitIn R φ → ∃ y : Fin c → K,
       closureIdeal ξ R = spanIn R (Set.range x ∪ Set.range y) ∧ IsMinimalGenerators ξ (Fin.append x y)) :
     ∃ t : ℕ, ∀ m ∈ interSubmodule (le_of_mem_spec hξ) (spanInterNonunits O ξ) (maximalSqSupSpanRange ξ x),

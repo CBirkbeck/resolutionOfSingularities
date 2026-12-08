@@ -11,7 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 lemma IsSmallPeriodicSubstitution.norm_det_linearPart_eq_one (H : IsSmallPeriodicSubstitution p τ a₀) :
     ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (H.coordinates a)).det‖ = 1 :=
   norm_det_eq_one_of_near_shearMatrix _ a₀ (fun m => constantCoeff (H.decompSequence m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (norm_nonneg _) H.lt
-    (fun a b => H.isInt_coordinates a _)
+    (fun a _ => H.isInt_coordinates a _)
     (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (H.isInt_decompSequence m 1 hp.out.one_lt))
     (fun a b => H.norm_linearCoeff_coordinates_sub_shearMatrix_le a b)
 

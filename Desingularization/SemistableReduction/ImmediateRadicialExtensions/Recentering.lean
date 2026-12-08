@@ -32,7 +32,7 @@ lemma recentre_apply (Φ : K →ₐ[k] MvPowerSeries (Fin n) P) (hb : ∀ h, Des
     (a : Fin n → P) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (h : K) : recentre Φ hb a ha h = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (Φ h) := rfl
 
 omit [IsUltrametricDist P] [CompleteSpace P] in
-lemma evalAt_zero_eq_constantCoeff {f : MvPowerSeries (Fin n) P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
+lemma evalAt_zero_eq_constantCoeff {f : MvPowerSeries (Fin n) P} (_ : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum (0 : Fin n → P) f = constantCoeff f := by
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
@@ -69,7 +69,7 @@ lemma degree_le_of_mem_box {p N : ℕ} {J : Fin n →₀ ℕ} (hJ : Desingulariz
     _ = n * p ^ N := by simp
 
 omit [Algebra k P] [CompleteSpace P] in
-theorem exists_X_eq_sum_smul_prod_pow_of_near {p N : ℕ} (hp : 1 ≤ p) (Y : Fin n → MvPowerSeries (Fin n) P) {δ : ℝ}
+theorem exists_X_eq_sum_smul_prod_pow_of_near {p N : ℕ} (_ : 1 ≤ p) (Y : Fin n → MvPowerSeries (Fin n) P) {δ : ℝ}
     (hδ0 : 0 ≤ δ) (hδ : δ < 1) (hY : ∀ K, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.IsInBox p N K → ∀ i, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.HasWeightedCoeffBound (Y i - X i) δ 1 K) (m : Fin n) :
     ∃ σ : {J // J ∈ Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.boxExponents p N n} → P, (∀ J, ‖σ J‖ ≤ 1) ∧
       Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.CoeffEqOnBox p N (X m) (∑ J, σ J • ∏ i, Y i ^ J.1 i) := by

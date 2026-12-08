@@ -20,7 +20,7 @@ theorem isPureTranscendentalBasis_singleton (i : K →ₐ[k] K') (T : K') (h1 : 
   rw [e]
   exact h1.comp _ (fun a b _ => Subsingleton.elim a b)
 
-theorem pull_subset_and_exists_ne_zero_of_dominates (hb : BirationalAlgebra.SubalgebraSpectrumProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J : Desingularization.LogRegularModels.IdealSheaf k K}
+theorem pull_subset_and_exists_ne_zero_of_dominates (_ : BirationalAlgebra.SubalgebraSpectrumProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {J : Desingularization.LogRegularModels.IdealSheaf k K}
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal W J) {R R₁ : Subalgebra k K} (hR₁ : R₁ ∈ W) (hloc : BirationalAlgebra.IsLocalSubalgebra R) (hd : Desingularization.LogRegularModels.Dominates R R₁) :
     Desingularization.LogRegularModels.pullback W J R ⊆ R ∧ ∃ f ∈ Desingularization.LogRegularModels.pullback W J R, f ≠ 0 := by
   rw [hI.pull_at hW hR₁ hloc hd]

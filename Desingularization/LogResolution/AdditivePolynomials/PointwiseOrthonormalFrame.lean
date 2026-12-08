@@ -88,7 +88,7 @@ lemma tensorNorm_tupleOfFrameCoords_le {r r' : ℕ} {h : Fin r → S.M} {A : Mat
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hg : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g a)) {ρ : ℝ} (hρ : 0 ≤ ρ) (hgρ : ∀ a, Desingularization.NonarchimedeanAnalysis.supNorm (g a) ≤ ρ) :
     tensorNorm S hj (tupleOfFrameCoords g A) h ≤ ρ :=
-  tensorNorm_le_of_blockNorm_le honto (hasBoundedCoeffs_tupleOfFrameCoords hg hF.bA) h fun x hx =>
+  tensorNorm_le_of_blockNorm_le honto (hasBoundedCoeffs_tupleOfFrameCoords hg hF.bA) h fun _ hx =>
     (blockNorm_tupleOfFrameCoords_le_iff hF hg hx hρ).2 fun a => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hx m).le) _ (hg a)).trans (hgρ a)
 
 lemma supNorm_le_tensorNorm_tupleOfFrameCoords {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}

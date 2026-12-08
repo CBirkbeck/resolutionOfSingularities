@@ -277,7 +277,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
   {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
 theorem mem_valuationClosure_trans (A B : Subfield Ω) (h : ∀ x ∈ A, x ∈ valuationClosure w B) : ∀ x ∈ valuationClosure w A, x ∈ valuationClosure w B :=
-  fun x hx => valuationClosure_le w A (valuationClosure w B) h (isClosedForValuation_valuationClosure w B) hx
+  fun _ hx => valuationClosure_le w A (valuationClosure w B) h (isClosedForValuation_valuationClosure w B) hx
 
 theorem mutually_dense_adjoin_nextCoord_adjoin_U (hΩ : ThickLocalUniformization.IsCompleteValuation w) (hK : ∃ F : Subfield Ω, (F : Set Ω) = K₀)
     (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (j : ℕ) (a : Ω) (rc : StepRecord p w σ.toUniformizationState) (hC : ExchangeStepData p w σ j a rc)

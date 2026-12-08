@@ -11,7 +11,7 @@ theorem isUnitIn_one {R : Subalgebra k K'} : IsUnitIn R 1 :=
   ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
 theorem v_unitMonomial_eq {R : Subalgebra k K'} {n : ℕ} {Q₁ : AddSubmonoid (Fin n → ℤ)} {e₁ : Fin n → K'ˣ}
-    (he : ∀ a ∈ Q₁, unitMonomial e₁ a ∈ R) (h1 : (1 : K') ∉ nonunitMonomialIdeal R e₁ Q₁) (lam : (Fin n → ℤ) →+ ℤ)
+    (_ : ∀ a ∈ Q₁, unitMonomial e₁ a ∈ R) (h1 : (1 : K') ∉ nonunitMonomialIdeal R e₁ Q₁) (lam : (Fin n → ℤ) →+ ℤ)
     (hU : ∀ q ∈ Q₁, IsUnitIn R (unitMonomial e₁ q) → lam q = 0) (v : K' → WithTop ℤ)
     (hmul : ∀ f ∈ R, ∀ g ∈ R, v (f * g) = v f + v g ∧ min (v f) (v g) ≤ v (f + g))
     (htop : ∀ f ∈ R, v f = ⊤ ↔ f = 0) (hnn : ∀ f ∈ R, 0 ≤ v f)

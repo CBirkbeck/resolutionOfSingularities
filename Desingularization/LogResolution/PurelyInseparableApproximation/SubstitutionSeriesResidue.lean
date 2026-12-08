@@ -90,7 +90,7 @@ lemma residue_eq_of_norm_sub_lt_one {x y : T.KK} (hx : ‖(x : P)‖ ≤ 1) (hy 
   rw [residue_add T E hx hny, residue_neg T E hy] at h0
   exact sub_eq_zero.1 (by rw [sub_eq_add_neg]; exact h0)
 
-noncomputable def residueSubfield (L : Subfield P) (hL : L ≤ T.KK) : Subfield (ResidueFractionField (Fin n ⊕ Fin n') E.Q) where
+noncomputable def residueSubfield (L : Subfield P) (_ : L ≤ T.KK) : Subfield (ResidueFractionField (Fin n ⊕ Fin n') E.Q) where
   carrier := {ω | ∃ x : T.KK, (x : P) ∈ L ∧ ‖(x : P)‖ ≤ 1 ∧ residue T E x = ω}
   mul_mem' := by
     rintro _ _ ⟨x, hxL, hx, rfl⟩ ⟨y, hyL, hy, rfl⟩

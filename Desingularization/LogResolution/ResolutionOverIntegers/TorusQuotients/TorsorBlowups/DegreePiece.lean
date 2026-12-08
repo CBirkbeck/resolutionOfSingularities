@@ -33,7 +33,7 @@ theorem mul_mem_degreePiece_add {T : K'} (hT0 : T ≠ 0) {x y : K'} {a b : ℤ} 
   refine ⟨c * c', ?_⟩
   rw [map_mul, zpow_add₀ hT0]; ring
 
-theorem inv_mem_degreePiece_neg {T : K'} (hT0 : T ≠ 0) {x : K'} {a : ℤ} (hx : x ∈ degreePiece (K := K) T a) :
+theorem inv_mem_degreePiece_neg {T : K'} (_ : T ≠ 0) {x : K'} {a : ℤ} (hx : x ∈ degreePiece (K := K) T a) :
     x⁻¹ ∈ degreePiece (K := K) T (-a) := by
   obtain ⟨c, rfl⟩ := hx
   refine ⟨c⁻¹, ?_⟩

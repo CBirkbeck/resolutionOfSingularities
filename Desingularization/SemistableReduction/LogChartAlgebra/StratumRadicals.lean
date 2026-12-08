@@ -83,7 +83,7 @@ lemma spanIn_rad_subset_rad {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) : De
     rw [Subalgebra.smul_def]
     exact (mem_rad_iff_mem_radical_span hT (r * ⟨x, hx.1⟩)).mpr (Ideal.mul_mem_left _ r h1)
 
-lemma eq_zero_of_isU_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (hg0 : g ≠ 0) (hgU : ¬ Desingularization.LogRegularModels.IsUnitIn R g)
+lemma eq_zero_of_isU_zpow {R : Subalgebra k K} {g : K} (hg : g ∈ R) (_ : g ≠ 0) (hgU : ¬ Desingularization.LogRegularModels.IsUnitIn R g)
     {n : ℤ} (h : Desingularization.LogRegularModels.IsUnitIn R (g ^ n)) : n = 0 := by
   rcases n with n | n
   · rcases n with _ | n

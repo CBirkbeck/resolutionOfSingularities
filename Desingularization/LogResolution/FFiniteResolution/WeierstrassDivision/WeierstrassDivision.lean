@@ -20,7 +20,7 @@ lemma evalMonomial_add {k : ℕ} (y : Fin k → Ω) (n n' : Fin k →₀ ℕ) :
   simp [evalMonomial, pow_add, Finset.prod_mul_distrib]
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
-lemma norm_evalMonomial_le_pow_degree {k : ℕ} (y : Fin k → Ω) {ρ : ℝ} (hρ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
+lemma norm_evalMonomial_le_pow_degree {k : ℕ} (y : Fin k → Ω) {ρ : ℝ} (_ : 0 ≤ ρ) (hy : ∀ i, ‖y i‖ ≤ ρ)
     (n : Fin k →₀ ℕ) : ‖evalMonomial y n‖ ≤ ρ ^ Finsupp.degree n := by
   rw [evalMonomial, norm_prod, Finsupp.degree_eq_sum, ← Finset.prod_pow_eq_pow_sum]
   exact Finset.prod_le_prod₀ (fun i _ => by positivity)
@@ -253,8 +253,8 @@ lemma sumFinsuppEquivProdFinsupp_symm_embDomain {k K a : ℕ} (ι : Fin k ↪ Fi
     simp
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
-lemma substPoint_rename (hF : IsCoefficientField F₁) {k K a : ℕ} (ι : Fin k ↪ Fin K) (Y : Fin K → Ω)
-    (hY : ∀ i, ‖Y i‖ < 1) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) :
+lemma substPoint_rename (_ : IsCoefficientField F₁) {k K a : ℕ} (ι : Fin k ↪ Fin K) (Y : Fin K → Ω)
+    (_ : ∀ i, ‖Y i‖ < 1) (G : MvPowerSeries (Fin k ⊕ Fin a) F₁) :
     substPoint F₁ Y (rename (Function.Embedding.sumMap ι (Function.Embedding.refl _)) G) =
       substPoint F₁ (Y ∘ ι) G := by
   ext m

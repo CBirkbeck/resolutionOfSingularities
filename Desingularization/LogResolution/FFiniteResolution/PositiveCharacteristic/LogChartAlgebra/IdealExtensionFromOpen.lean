@@ -69,7 +69,7 @@ theorem add_mem_extendFromOpen (hVr : VarietyProperties k) (hV : IsNormalSeparat
   ⟨add_mem hx.1 hf.1, fun R' hR' hle => add_mem_of_isCoherentIdeal hVr hV hJ hR' (hx.2 R' hR' hle) (hf.2 R' hR' hle)⟩
 
 theorem zero_mem_extendFromOpen (hVr : VarietyProperties k) (hV : IsNormalSeparatedVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) : (0 : K) ∈ extendFromOpen V J R :=
-  ⟨zero_mem _, fun R' hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
+  ⟨zero_mem _, fun _ hR' _ => zero_mem_of_isCoherentIdeal hVr hV hJ hR'⟩
 
 theorem spanIn_extendFromOpen_subset (hVr : VarietyProperties k) (hV : IsNormalSeparatedVariety V) (hJ : IsCoherentIdeal V J) (R : Subalgebra k K) :
     spanIn R (extendFromOpen V J R) ⊆ extendFromOpen V J R := by

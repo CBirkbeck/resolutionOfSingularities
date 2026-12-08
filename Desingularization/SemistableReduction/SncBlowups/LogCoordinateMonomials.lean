@@ -46,7 +46,7 @@ theorem radical_subset_of_mem_spanIn {R : Subalgebra k K} {x y : K} (h : x ∈ D
   obtain ⟨b, hb, hb'⟩ := mem_spanIn_singleton_iff.1 hn
   exact mem_spanIn_singleton_iff.2 ⟨b * a, R.mul_mem hb ha, by rw [hb']; ring⟩
 
-theorem radical_subset_of_pow_mem_spanIn {R : Subalgebra k K} {x y : K} (N : ℕ) (hy : y ∈ R) (h : y ^ N ∈ Desingularization.LogRegularModels.spanIn R {x}) :
+theorem radical_subset_of_pow_mem_spanIn {R : Subalgebra k K} {x y : K} (N : ℕ) (_ : y ∈ R) (h : y ^ N ∈ Desingularization.LogRegularModels.spanIn R {x}) :
     Desingularization.LogRegularModels.radical R {y} ⊆ Desingularization.LogRegularModels.radical R {x} := by
   rintro f ⟨hf, n, hn⟩
   refine ⟨hf, n * N, ?_⟩

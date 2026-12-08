@@ -57,7 +57,7 @@ theorem div_mem_of_spec_subset [FaithfulSMul Λ K] (hb : ChartAxioms Λ) {jj r :
     {π : IdealSheaf Λ K} {E : Fin r → Subalgebra Λ K} {α : Fin r → ℕ} {B B' : Subalgebra Λ K} {x x' : Fin r → K}
     (h : IsLocalEquationChart G X π E α B x) (h' : IsLocalEquationChart G X π E α B' x') {W : Subalgebra Λ K} (hW : spec W ⊆ spec B)
     (hW' : spec W ⊆ spec B') (i : Fin r) : x i / x' i ∈ W :=
-  hb.mem_local.2 fun S hS => div_mem_of_mem_spec h h' (hW hS) (hW' hS) i
+  hb.mem_local.2 fun _ hS => div_mem_of_mem_spec h h' (hW hS) (hW' hS) i
 
 theorem mem_spec_of_le_away [FaithfulSMul Λ K] (hb : ChartAxioms Λ) {P Q R : Subalgebra Λ K} {g : K} (hR : R ∈ spec P)
     (hQR : Q ≤ R) (hg : g ∈ Q) (hgu : IsUnitIn R g) (hPQ : P ≤ away Q g) : R ∈ spec Q := by

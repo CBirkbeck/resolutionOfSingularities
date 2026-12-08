@@ -5,7 +5,7 @@ namespace Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalge
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras
 universe u
 
-theorem sncIffFreeMonoid (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hMonomialDivEqUnitMulMonomial : MonomialDivisorEqUnitMulMonomial k)
+theorem sncIffFreeMonoid (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (_ : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.SubalgebraSpecProperties k) (hMonomialDivEqUnitMulMonomial : MonomialDivisorEqUnitMulMonomial k)
     (hMonomialsMemMono : MonomialsMemMono k) (hMonomialUnitExpZero : MonomialUnitExponentEqZero k) : SncIffFreeMonoid k := by
   intro K _ _ π R hR C
   constructor

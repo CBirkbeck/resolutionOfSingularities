@@ -94,6 +94,6 @@ theorem trivialPoint_le_one (x : K) : (trivialPoint : SeminormPoint k K).v x ≤
 
 theorem trivialPoint_support_and_hasCenter : (trivialPoint : SeminormPoint k K).R = ⊤ ∧ (trivialPoint : SeminormPoint k K).HasCenterOn ⊤ :=
   ⟨rfl, hasCenter_of_subset_of_inv_not_mem (O := Set.univ) rfl (fun x => iff_of_true (trivialPoint_le_one x) trivial) (Set.subset_univ _)
-    fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
+    fun _ _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.ValuativeCriterion

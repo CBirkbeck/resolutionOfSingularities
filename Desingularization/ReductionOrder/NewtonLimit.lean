@@ -26,10 +26,10 @@ lemma HasOrderGE.smul {d : ℕ} {f : MvPowerSeries σ R} (hf : HasOrderGE d f) (
     HasOrderGE d (c • f) := fun K hK => by rw [coeff_smul, hf K hK, mul_zero]
 
 omit [Fintype σ] [DecidableEq σ] in
-lemma hasOrderGE_zero (d : ℕ) : HasOrderGE d (0 : MvPowerSeries σ R) := fun K _ => map_zero _
+lemma hasOrderGE_zero (d : ℕ) : HasOrderGE d (0 : MvPowerSeries σ R) := fun _ _ => map_zero _
 
 omit [Fintype σ] [DecidableEq σ] in
-lemma hasOrderGE_zero_left (f : MvPowerSeries σ R) : HasOrderGE 0 f := fun K hK => absurd hK (Nat.not_lt_zero _)
+lemma hasOrderGE_zero_left (f : MvPowerSeries σ R) : HasOrderGE 0 f := fun _ hK => absurd hK (Nat.not_lt_zero _)
 
 omit [Fintype σ] [DecidableEq σ] in
 lemma HasOrderGE.sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries σ R}
@@ -104,7 +104,7 @@ lemma finsuppProd_pow_eq_prod (a : σ → MvPowerSeries σ R) (J : σ →₀ ℕ
     (J.prod fun s e => a s ^ e) = ∏ i, a i ^ J i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
 
-lemma hasOrderGE_subst_sub_subst {d m : ℕ} (hm : 1 ≤ m) {a b : σ → MvPowerSeries σ R}
+lemma hasOrderGE_subst_sub_subst {d m : ℕ} (_ : 1 ≤ m) {a b : σ → MvPowerSeries σ R}
     (ha0 : ∀ i, constantCoeff (a i) = 0) (hb0 : ∀ i, constantCoeff (b i) = 0)
     (hd : ∀ i, HasOrderGE (d + 1) (a i - b i)) (f : MvPowerSeries σ R)
     (hf : ∀ J : σ →₀ ℕ, J ≠ 0 → J.degree < m → coeff J f = 0) :

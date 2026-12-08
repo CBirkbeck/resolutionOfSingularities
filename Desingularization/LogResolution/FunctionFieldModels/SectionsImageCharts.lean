@@ -9,7 +9,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 
 noncomputable def sectionsEquivImage (U : S.Opens) (hη : genericPoint S ∈ U) : Γ(S, U) ≃+* sectionsImage M U hη :=
   RingEquiv.ofBijective ((sectionsToField M U hη).codRestrict (sectionsImage M U hη) (fun a => ⟨a, rfl⟩))
-    ⟨fun a b h => sectionsToField_injective M U hη (congrArg Subtype.val h), fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
+    ⟨fun _ _ h => sectionsToField_injective M U hη (congrArg Subtype.val h), fun ⟨_, a, ha⟩ => ⟨a, Subtype.ext ha⟩⟩
 
 theorem coe_sectionsEquivImage_apply (U : S.Opens) (hη : genericPoint S ∈ U) (a : Γ(S, U)) :
     ((sectionsEquivImage M U hη a : sectionsImage M U hη) : K) = sectionsToField M U hη a := rfl

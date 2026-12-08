@@ -150,14 +150,14 @@ theorem isPrincipalChartCover_generatorLocus (hEC : Desingularization.LogResolut
     (hL : ∀ (V : W.affineOpens) (h : V.1 ≤ P), L.ideal V = Ideal.map ((restrict h).comp ψ) IA)
     {G : Finset R} (hG : Ideal.span (G : Set R) = IA) (haff : ∀ a ∈ G, IsAffineOpen (generatorLocus L P ψ a)) :
     IsPrincipalChartCover P ψ IA G (generatorLocus L P ψ) where
-  hG a ha := hG ▸ Ideal.subset_span ha
+  hG _ ha := hG ▸ Ideal.subset_span ha
   hO := haff
   hle a _ := generatorLocus_le L P ψ a
-  hcov w hw := exists_mem_generatorLocus hEC hL hG hw
+  hcov _ hw := exists_mem_generatorLocus hEC hL hG hw
   hnzd a ha := mem_nonZeroDivisors_of_ideal_eq_span hEC (ideal_eq_span_of_le_generatorLocus (Q := ⟨_, haff a ha⟩) le_rfl)
-  hdiv a ha c hc := exists_restrict_eq_mul_of_mem (V := ⟨_, haff a ha⟩) (generatorLocus_le L P ψ a) (hL ⟨_, haff a ha⟩ _)
+  hdiv a ha _ hc := exists_restrict_eq_mul_of_mem (V := ⟨_, haff a ha⟩) (generatorLocus_le L P ψ a) (hL ⟨_, haff a ha⟩ _)
     (ideal_eq_span_of_le_generatorLocus (Q := ⟨_, haff a ha⟩) le_rfl) hc
-  hbo a ha b hb g hg := basicOpen_le_generatorLocus (V := ⟨_, haff b hb⟩) (generatorLocus_le L P ψ b)
+  hbo _ _ b hb _ hg := basicOpen_le_generatorLocus (V := ⟨_, haff b hb⟩) (generatorLocus_le L P ψ b)
     (ideal_eq_span_of_le_generatorLocus (Q := ⟨_, haff b hb⟩) le_rfl) hg
 
 end Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.GeneratorLocus

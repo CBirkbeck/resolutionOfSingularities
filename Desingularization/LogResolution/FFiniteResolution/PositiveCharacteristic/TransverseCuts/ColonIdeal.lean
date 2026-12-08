@@ -93,7 +93,7 @@ theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O 
   rw [div_eq_mul_inv]
   exact ξ.mul_mem (hOξ ha) hbξ.2.2
 
-theorem exists_residue_eq_mul_of_isUnitIn (hρ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
+theorem exists_residue_eq_mul_of_isUnitIn (_ : IsResidueMap ξ ρ) {O R : Subalgebra k K} (hRξ : R ≤ ξ) (hl : IsLocalizationOf O R) {m : K'}
     (hmu : IsUnitIn (residueImage ρ R) m) : ∃ t c : ξ, (t : K) ∈ O ∧ (c : K) ∈ O ∧ IsUnitIn R (t : K) ∧ ρ t = m * ρ c := by
   obtain ⟨r, hr, hre⟩ := mem_map.1 hmu.2.2
   obtain ⟨c, hc, t, ht, htu, hrct⟩ := hl.2 r hr

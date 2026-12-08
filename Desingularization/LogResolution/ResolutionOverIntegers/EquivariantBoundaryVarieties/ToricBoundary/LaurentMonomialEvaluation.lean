@@ -34,7 +34,7 @@ theorem unitMonomial_nsmul {n : ℕ} (e : Fin n → Kˣ) (m : ℕ) (a : Fin n �
 noncomputable def laurentMonomialHom {n : ℕ} (e : Fin n → Kˣ) : Multiplicative (Fin n → ℤ) →* K where
   toFun a := unitMonomial e (Multiplicative.toAdd a)
   map_one' := unitMonomial_zero e
-  map_mul' a b := unitMonomial_add e _ _
+  map_mul' _ _ := unitMonomial_add e _ _
 
 end
 

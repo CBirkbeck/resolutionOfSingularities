@@ -7,7 +7,7 @@ universe u
 namespace Desingularization.SemistableReduction.Charts
 
 theorem chartPointLifting_of_newtonHenselSquareSystem {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hS : ChartHasMonicStandardPresentation k Ω w) (hD : DualDerivationsExistUnique k Ω w) (hM : ChartMonomialProperties k Ω w) (hP : ExistsUniquePointOfCoordinates k Ω w)
     (hH : ∀ (F : Type u) [Field F] [Algebra k F] [IsAlgClosed F] (v : Valuation F ℝ≥0),
       (∀ c : k, c ≠ 0 → v (algebraMap k F c) = 1) → Desingularization.SemistableReduction.ImmediateExtensions.NewtonHenselSquareSystem k F v) :

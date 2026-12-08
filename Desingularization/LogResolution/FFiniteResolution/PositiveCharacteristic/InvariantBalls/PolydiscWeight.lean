@@ -47,7 +47,7 @@ lemma setOf_le_finite_of_le_geometric [Finite σ] {a : (σ →₀ ℕ) → ℝ} 
         _ = c := by field_simp
     linarith [h d]
 
-lemma exists_isLeadingTerm (w : SeminormPoint k K) {W : (σ →₀ ℕ) → ℝ} (hW : IsMultiplicativeWeight W) (m : MonomialOrder.{0, 0} σ)
+lemma exists_isLeadingTerm (w : SeminormPoint k K) {W : (σ →₀ ℕ) → ℝ} (_ : IsMultiplicativeWeight W) (m : MonomialOrder.{0, 0} σ)
     (F : MvPowerSeries σ K) (hfin : ∀ c, 0 < c → {d | c ≤ w.v (coeff d F) * W d}.Finite)
     (d₁ : σ →₀ ℕ) (h₁ : 0 < w.v (coeff d₁ F) * W d₁) : ∃ A d₀, 0 < A ∧ IsLeadingTerm w W m F A d₀ := by
   classical

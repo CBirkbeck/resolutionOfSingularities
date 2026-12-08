@@ -169,7 +169,7 @@ lemma linearPartMatrix_substPowVar (hp : 2 ≤ p) (i : Fin n) (j m : Fin n) :
     · rw [ite_eq_right hm, ite_eq_right]; intro h; exact hm (Finsupp.single_left_injective one_ne_zero h)
 
 lemma eq_zero_of_linearPartMatrix_substPowVar_mulVec (hp : 2 ≤ p) (i : Fin n) {c0 : Fin n → MvPowerSeries (Fin n) P}
-    (hc0 : ∀ m, constantCoeff (c0 m) = 0) (hdet : (linearPartMatrix c0).det ≠ 0) (u : Fin n → P)
+    (_ : ∀ m, constantCoeff (c0 m) = 0) (hdet : (linearPartMatrix c0).det ≠ 0) (u : Fin n → P)
     (hu : linearPartMatrix (fun l => subst (substPowVar p i) (c0 l)) *ᵥ u = 0) : ∀ l, l ≠ i → u l = 0 := by
   classical
   have hex0 : ∀ m, constantCoeff (substPowVar (R := P) p i m) = 0 := constantCoeff_substPowVar (by omega)

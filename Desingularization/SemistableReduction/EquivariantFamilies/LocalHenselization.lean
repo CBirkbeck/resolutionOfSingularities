@@ -30,7 +30,7 @@ theorem mem_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : Mono
 
 theorem localRing_le_of_coe_eq_localHenselization {L : IntermediateField k Ω} (C' : MonomialChart (normValuation Ω) L) (S : Subalgebra k Ω)
     (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R) : C'.R ≤ S :=
-  fun f hf => mem_of_coe_eq_localHenselization C' S hS (LocalHenselizationToricRefinement.mem_localHenselization_of_mem hf)
+  fun _ hf => mem_of_coe_eq_localHenselization C' S hS (LocalHenselizationToricRefinement.mem_localHenselization_of_mem hf)
 
 theorem secondNormalizer_div_parameter_mem [CompleteSpace Ω] (hM : Desingularization.SemistableReduction.Charts.ChartMonomialProperties k Ω (normValuation Ω)) (Z : LaterGaussExtension Y) {L : IntermediateField k Ω}
     (C' : MonomialChart (normValuation Ω) L) (S : Subalgebra k Ω) (hS : (S : Set Ω) = localHenselization (normValuation Ω) C'.R)

@@ -38,7 +38,7 @@ theorem mem_contractIdeal_iff {A A' : Subalgebra k K} (hAA' : A ≤ A') {P' : Id
   simp only [Subalgebra.coe_inclusion] at this
   rw [this, not_not]; rfl
 
-theorem localizationAt_le_of_inv_mem {A B : Subalgebra k K} {P : Ideal A} (hP : P.IsPrime) (hAB : A ≤ B)
+theorem localizationAt_le_of_inv_mem {A B : Subalgebra k K} {P : Ideal A} (_ : P.IsPrime) (hAB : A ≤ B)
     (hinv : ∀ b : A, b ∉ P → (b : K)⁻¹ ∈ B) : localizationAt A P ≤ B := by
   unfold localizationAt
   rw [Algebra.adjoin_le_iff]

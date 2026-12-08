@@ -97,7 +97,7 @@ omit [FaithfulSMul k K] in
 theorem subset_spanIn (R : Subalgebra k K) (S : Set K) : S ⊆ spanIn R S := Submodule.subset_span
 
 omit [FaithfulSMul k K] in
-theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun x hx =>
+theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun _ hx =>
   le_normalization _ (Algebra.subset_adjoin (Or.inl hx))
 
 omit [FaithfulSMul k K] in

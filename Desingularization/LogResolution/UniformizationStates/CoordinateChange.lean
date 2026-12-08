@@ -11,7 +11,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 lemma IsPeriodicContraction.norm_det_coeff_single_coordinates (H : IsPeriodicContraction p τ a₀) :
     ‖(Matrix.of fun a b => coeff (Finsupp.single b 1) (H.coordinates a)).det‖ = 1 :=
   norm_det_eq_one_of_near_shearMatrix _ a₀ (fun m => constantCoeff (H.decompSeq m 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (norm_nonneg _) H.lt
-    (fun a b => H.hasIntegralCoeffs_coordinates a _)
+    (fun a _ => H.hasIntegralCoeffs_coordinates a _)
     (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (H.hasIntegralCoeffs_decompSeq m 1 hp.out.one_lt))
     (fun a b => H.norm_coeff_single_coordinates_sub_shearMatrix_le a b)
 

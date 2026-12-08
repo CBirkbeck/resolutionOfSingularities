@@ -18,7 +18,7 @@ theorem exists_secondChart_algHom_near_extending (Z : GaussExtension Y) (ϑ : ad
     (π₀ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (hπ₀ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₀)
     (hπ₀ϑ2 : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f₂ : centerSubalgebraSupAdjoin X.C₂ a), (f : Ω) ∈ X.C₂.R → (f : Ω) = f₂ → π₀ f₂ = ϑ f)
     (A₂ : Subalgebra k Ω) (hA₂K : A₂ ≤ K.toSubalgebra) (hA₂ : (X.C₂.R : Set Ω) = centerLocalization (normValuation Ω) A₂)
-    (T : Subalgebra k Ω) (Γ : T →ₐ[k] Ω) (hΓ1 : ∀ t, ‖Γ t‖ ≤ 1)
+    (T : Subalgebra k Ω) (Γ : T →ₐ[k] Ω) (_ : ∀ t, ‖Γ t‖ ≤ 1)
     (hA₂T : ∀ f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b, (f : Ω) ∈ A₂ → Z.Qb f ∈ T)
     (hΓA₂ : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (hf : Z.Qb f ∈ T), (f : Ω) ∈ A₂ → ‖Γ ⟨_, hf⟩ - ϑ f‖ < 1) :
     ∃ Λ : X.C₂.R →ₐ[k] Ω, (∀ f : X.C₂.R, ‖Λ f - π₀ (Subalgebra.inclusion (MonomialElements.centerRing_le_centerSubalgebraAdjoin X.C₂ a) f)‖ < 1) ∧

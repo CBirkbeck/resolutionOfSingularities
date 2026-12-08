@@ -148,7 +148,7 @@ theorem descendLocalUniformization_of_descendChart {k Ω : Type u} [Field k] [Fi
     exact ⟨C, hC.1, fun ψ hψ => ((hC.2.1 ψ (hΨ ψ hψ).1).2.1).2 (hC's ψ (Finset.mem_insert_of_mem hψ)).1⟩
 
 theorem localUniformizationOfHenselizationEq_of_ascend_descend {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hU : LocalUniformizationOfAdjoinHenselRoot k Ω w) (hD : DescendLocalUniformization k Ω w) (hH : HenselizationProperties k Ω w) : LocalUniformizationOfHenselizationEq k Ω w := by
   classical
   intro K K' hK hK' heq hE

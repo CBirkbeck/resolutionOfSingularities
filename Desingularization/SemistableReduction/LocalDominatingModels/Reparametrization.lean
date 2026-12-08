@@ -75,8 +75,8 @@ theorem linearCoeffMatrix_mul_eq_one_of_subst_inverse (hA : CoeffSpanProperties 
 end Reparametrization
 
 open Desingularization.SemistableReduction.Cubes.Reparametrization in
-theorem reparametrizationGaussNorm_of_gaussNormProperties {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k)
-    (hS : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hG : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ReparametrizationGaussNorm k := by
+theorem reparametrizationGaussNorm_of_gaussNormProperties {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k)
+    (hS : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (_ : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ReparametrizationGaussNorm k := by
   intro K _ _ R w hc σ σ' _ _ _ _ cc F hcc hF
   have hnc : HasZeroConstantCoeffIn (R : Set K) cc := hcc
   have hspan : HasCoeffsIn (Desingularization.LogRegularModels.spanIn R (Set.range fun d' => coeff d' F)) (subst cc F) :=

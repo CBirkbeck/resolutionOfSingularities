@@ -74,7 +74,7 @@ theorem valuation_sum_pMonomial_mul_pow_eq_of_isResiduePBasis {ι : Type} [Finty
   rw [hsum, map_mul, map_pow, le_antisymm hle hge, mul_one]
 
 theorem eq_of_valuation_monomial_mul_pow_eq {κ : Type} [Fintype κ] {x : κ → K} (hx : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IsValueGroupModPBasis p v x) {β β' : κ → Fin p}
-    {a a' : K} (ha : a ≠ 0) (ha' : a' ≠ 0)
+    {a a' : K} (ha : a ≠ 0) (_ : a' ≠ 0)
     (h : (∏ k, v (x k) ^ (β k : ℕ)) * v a ^ p = (∏ k, v (x k) ^ (β' k : ℕ)) * v a' ^ p) : β = β' := by
   classical
   obtain ⟨hx0, -, hx3⟩ := hx

@@ -45,7 +45,7 @@ lemma coeff_comp_sub_coeff_comp_of_degree_eq_succ (h0 : ∀ m, constantCoeff (ε
   omega
 
 omit [IsUltrametricDist K] in
-lemma eq_of_forall_hasOrderAtLeast_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
+lemma eq_of_forall_hasOrderAtLeast_sub (_ : ∀ m, constantCoeff (ε m) = 0) (_ : ∀ m, constantCoeff (ε' m) = 0)
     (h : ∀ N, ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) : ε = ε' := by
   funext m; ext J
   have := h J.degree m J (Nat.lt_succ_self _)

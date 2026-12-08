@@ -18,7 +18,7 @@ theorem basicOpen_ι_comp_map (s : A) :
       (map f hf).resLE (Proj.basicOpen 𝒜 s) _ le_rfl ≫ (Proj.basicOpen 𝒜 s).ι := by
   exact ((Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.HomogeneousIntegralClosure.ProjMap.map f hf).resLE_comp_ι _).symm
 
-theorem awayToSection_comp_appLE {i : ℕ} {s : A} (hs : s ∈ 𝒜 i) :
+theorem awayToSection_comp_appLE {i : ℕ} {s : A} (_ : s ∈ 𝒜 i) :
     Proj.awayToSection 𝒜 s ≫
         (map f hf).appLE (Proj.basicOpen 𝒜 s) (Proj.basicOpen ℬ (f s)) (le_refl (Proj.basicOpen ℬ (f s))) =
       CommRingCat.ofHom (HomogeneousLocalization.Away.map f s) ≫ Proj.awayToSection ℬ (f s) := by

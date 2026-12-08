@@ -12,7 +12,7 @@ theorem spanIn_union_of_subset {R : Subalgebra k K} {X Y : Set K} (hXY : X ⊆ Y
     Desingularization.LogRegularModels.spanIn R (X ∪ Y) = Y := by
   rw [Set.union_eq_self_of_subset_left hXY, hY]
 
-theorem setOf_exists_mul_eq_mul (R : Subalgebra k K) (X Y : Set K) :
+theorem setOf_exists_mul_eq_mul (_ : Subalgebra k K) (X Y : Set K) :
     {x | ∃ p ∈ X, ∃ q ∈ Y, x = p * q} = X * Y := by
   ext x
   simp only [Set.mem_ofPred_eq, Set.mem_mul]

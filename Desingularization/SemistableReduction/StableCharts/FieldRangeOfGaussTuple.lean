@@ -44,7 +44,7 @@ omit [IsUltrametricDist Ω] in
 theorem toFieldRange_apply (Q₀ : K →ₐ[k] Ω) (x : K) : ((toFieldRange Q₀ x : Q₀.fieldRange) : Ω) = Q₀ x := rfl
 
 omit [IsUltrametricDist Ω] in
-theorem toFieldRange_injective (Q₀ : K →ₐ[k] Ω) : Function.Injective (toFieldRange Q₀) := fun x y h =>
+theorem toFieldRange_injective (Q₀ : K →ₐ[k] Ω) : Function.Injective (toFieldRange Q₀) := fun _ _ h =>
   (Q₀ : K →+* Ω).injective (congrArg Subtype.val h)
 
 omit [IsUltrametricDist Ω] in

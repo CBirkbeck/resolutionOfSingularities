@@ -16,7 +16,7 @@ lemma exp_neg_lt_rpow_of_exp_lt {x C τ : ℝ} (hτ : 0 < τ) (h : Real.exp (-C 
   rwa [← Real.exp_mul, mul_assoc, mul_one_div_cancel hτ.ne', mul_one] at key
 
 theorem setOf_forall_le_exp_mem_ultrafilter {ι : Type} [Finite ι] {t : ℕ → ℝ} {U : Ultrafilter ℕ} (htpos : ∀ n, 0 < t n)
-    (e : ι → ∀ n, IsometricEmbeddingPair M K1 → ℝ)
+    (e : ι → ∀ _, IsometricEmbeddingPair M K1 → ℝ)
     (hT : ∀ P : ℕ → IsometricEmbeddingPair M K1, ∀ i, Tendsto (fun n => e i n (P n) ^ (1 / t n)) U (𝓝 0))
     (C : ℝ) : {n | ∀ Q : IsometricEmbeddingPair M K1, ∀ i, e i n Q ≤ Real.exp (-C * t n)} ∈ U := by
   classical

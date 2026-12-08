@@ -77,7 +77,7 @@ theorem map_mem_adjoin_of_mem {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfiel
   exact h hx
 
 omit [IsUltrametricDist M] in
-theorem exists_mem_norm_sub_lt_of_mem_adjoin (hι : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
+theorem exists_mem_norm_sub_lt_of_mem_adjoin (_ : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
     (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     (hint : IsIntegral (adjoinClosure (K'.map ι) (fun i => ι (s i))) (ι θ)) {z : Ω}
     (hz : z ∈ (adjoinClosure (K'.map ι) (fun i => ι (s i)))⟮ι θ⟯) {ε : ℝ} (hε : 0 < ε) :

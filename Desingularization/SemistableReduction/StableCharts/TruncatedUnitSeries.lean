@@ -56,7 +56,7 @@ theorem truncatedUnitSeries_sub_one_mem_maximalIdeal (H : RadiusHypotheses A z')
 
 variable [CompleteSpace Ω]
 
-theorem norm_termSeries_sub_sum_seriesTerm_lt (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : IsOverValuation (normValuation Ω) P) {x : Ω} (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
+theorem norm_termSeries_sub_sum_seriesTerm_lt (_ : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : IsOverValuation (normValuation Ω) P) {x : Ω} (hx : ‖x‖ ≤ ‖(z' : Ω)‖)
     {f : L} (hn : TermsTendstoZero A P x f) (N : ℕ) {ε : ℝ} (hε : 0 < ε)
     (hN : ∀ e, N < e → ‖A.coeff e f‖ * ‖(z' : Ω)‖ ^ e < ε) :
     ‖termSeries A P x f - ∑ e ∈ Finset.range (N + 1), seriesTerm A P x f e‖ < ε := by

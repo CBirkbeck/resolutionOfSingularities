@@ -35,7 +35,7 @@ def IsComponentFrame {j : ℕ} (F : EquivariantBoundaryVariety k K j) (W : Point
     (FH : EquivariantBoundaryVariety k KH 0) : Prop :=
   FH.X = normalizedClosure W O ρ ∧ (∀ S ∈ FH.X, FH.π S = pullbackAlong W O ρ (pullback F.X F.π) S) ∧ FH.p = F.p
 
-def IsComponentFiberSaturated {j : ℕ} (F : EquivariantBoundaryVariety k K j) {m : ℕ} (D : Fin m → Set (Subalgebra k K)) : Prop :=
+def IsComponentFiberSaturated {j : ℕ} (F : EquivariantBoundaryVariety k K j) {m : ℕ} (_ : Fin m → Set (Subalgebra k K)) : Prop :=
   IsRealizedByNormalScheme F
 
 end

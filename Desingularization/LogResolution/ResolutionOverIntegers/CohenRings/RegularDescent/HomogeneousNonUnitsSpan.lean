@@ -10,7 +10,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
-theorem exists_unit_last_weight_dvd_of_unit_weights (hb : ChartAxioms Λ) (hg : GradingProperties Λ) {j : ℕ} (G : TorusGrading Λ K (j + 1)) {B x : Subalgebra Λ K} (hBi : G.IsHomogeneous B)
+theorem exists_unit_last_weight_dvd_of_unit_weights (_ : ChartAxioms Λ) (hg : GradingProperties Λ) {j : ℕ} (G : TorusGrading Λ K (j + 1)) {B x : Subalgebra Λ K} (hBi : G.IsHomogeneous B)
     (hxB : x ∈ spec B) (hU : HasUnitOfEachUnitWeight G B x) {r : ℕ} (hr : 1 ≤ r)
     (hu : ∃ (d0 : Fin j → ℤ) (u : K), u ∈ G.pc (Fin.snoc d0 (r : ℤ)) ∧ IsUnitIn x u) :
     ∃ (d : ℕ) (ν : K) (wν : Fin (j + 1) → ℤ), 0 < d ∧ ν ∈ B ∧ ν ≠ 0 ∧ ν⁻¹ ∈ B ∧ ν ∈ G.pc wν ∧
@@ -67,7 +67,7 @@ def HomogeneousNonUnitsMemSpan {n : ℕ} (G : TorusGrading Λ K n) (B x : Subalg
   ∀ (l : Fin n → ℤ) (a : K), a ∈ B → a ∈ G.pc l → ¬ IsUnitIn x a → a ∈ spanIn B (Set.range x')
 
 omit [FaithfulSMul Λ K] in
-theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (hsB : s ∈ B) (hs0 : s ≠ 0) {k : ℕ} {S : Set K}
+theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (_ : s ∈ B) (hs0 : s ≠ 0) {k : ℕ} {S : Set K}
     (h : s ^ k * a ∈ spanIn B S) : a ∈ spanIn (away B s) S := by
   have hle : B ≤ away B s := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away B s
   have h1 : s ^ k * a ∈ spanIn (away B s) S := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupProperties.spanIn_mono hle h

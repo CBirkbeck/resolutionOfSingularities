@@ -7,7 +7,7 @@ namespace Desingularization.SemistableReduction.Charts
 open Desingularization.SemistableReduction.LocalMonomialization Desingularization.SemistableReduction.Charts.StandardCoordinates
 
 theorem chartsIntegrallyClosed_of_monicStandardPresentation {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
-    [PerfectField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+    [PerfectField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hS : ChartHasMonicStandardPresentation k Ω w) : ChartsIntegrallyClosed k Ω w := by
   intro K C f hfK hint
   obtain ⟨hind, θ, G, hGm, hGirr, hG0, hG1, hR⟩ := hS K C

@@ -13,7 +13,7 @@ theorem isOpenSubspace_self (hV : BirationalAlgebra.NormalVarietyProperties k) {
 
 omit [Desingularization.PerfectBaseField k] in
 theorem exists_localization_frame_normalizedBlowup (hE : ExistsLocalization k) (hN : BirationalAlgebra.NormalizedBlowupChartDescription k) (hV : BirationalAlgebra.NormalVarietyProperties k) (A : LocalizedFrame k) (J : Desingularization.LogRegularModels.IdealSheaf k A.K) (hJ : A.IsStable J) :
-    ∃ (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : PresentationChain F' F'.X) (pp : IsPrincipalUniformizer F'), F'.X = Desingularization.LogRegularModels.normalizedBlowup A.space J ∧
+    ∃ (F' : Desingularization.LogRegularModels.TorusInvariantPair k A.K A.j) (c' : PresentationChain F' F'.X) (_ : IsPrincipalUniformizer F'), F'.X = Desingularization.LogRegularModels.normalizedBlowup A.space J ∧
       Cubes.IsFrameLocalization A.F F' A.c c' J := by
   have hv := hN.var A.F.var hJ.1.1
   obtain ⟨F', c', hX, hL, pp⟩ := hE A J (Desingularization.LogRegularModels.normalizedBlowup A.space J) hJ (isOpenSubspace_self hV hv.1) ⟨⊤, hV.top hv.1⟩

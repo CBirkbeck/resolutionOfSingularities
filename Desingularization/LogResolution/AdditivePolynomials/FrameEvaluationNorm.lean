@@ -49,7 +49,7 @@ lemma norm_evalFrame_lt_one (G : MvPolynomial (Fin U.M) (Desingularization.Nonar
     _ < 1 := by rw [mul_one]; exact h β
 
 lemma norm_evalFrame_le_one (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) : ‖(evalFrame U G : P)‖ ≤ 1 :=
-  norm_evalFrame_le G zero_le_one fun β => norm_integersToField_le_one _
+  norm_evalFrame_le G zero_le_one fun _ => norm_integersToField_le_one _
 
 lemma norm_evalFrame_lt_one_of_map_residue_eq_zero (G : MvPolynomial (Fin U.M) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K'))
     (h : map (IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers U.K')) G = 0) : ‖(evalFrame U G : P)‖ < 1 := by

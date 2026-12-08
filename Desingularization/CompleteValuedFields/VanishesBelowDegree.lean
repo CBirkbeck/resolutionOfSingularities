@@ -21,9 +21,9 @@ lemma VanishesBelowDegree.sub {d : ℕ} {f g : MvPowerSeries (Fin n) R} (hf : Va
 lemma VanishesBelowDegree.smul {d : ℕ} {f : MvPowerSeries (Fin n) R} (hf : VanishesBelowDegree d f) (c : R) :
     VanishesBelowDegree d (c • f) := fun K hK => by rw [coeff_smul, hf K hK, mul_zero]
 
-lemma vanishesBelowDegree_zero (d : ℕ) : VanishesBelowDegree d (0 : MvPowerSeries (Fin n) R) := fun K _ => map_zero _
+lemma vanishesBelowDegree_zero (d : ℕ) : VanishesBelowDegree d (0 : MvPowerSeries (Fin n) R) := fun _ _ => map_zero _
 
-lemma vanishesBelowDegree_degree_zero (f : MvPowerSeries (Fin n) R) : VanishesBelowDegree 0 f := fun K hK => absurd hK (Nat.not_lt_zero _)
+lemma vanishesBelowDegree_degree_zero (f : MvPowerSeries (Fin n) R) : VanishesBelowDegree 0 f := fun _ hK => absurd hK (Nat.not_lt_zero _)
 
 lemma VanishesBelowDegree.sum {d : ℕ} {ι : Type*} (s : Finset ι) {f : ι → MvPowerSeries (Fin n) R}
     (h : ∀ i ∈ s, VanishesBelowDegree d (f i)) : VanishesBelowDegree d (∑ i ∈ s, f i) := fun K hK => by
@@ -91,7 +91,7 @@ lemma finsupp_prod_pow_eq_prod (a : Fin n → MvPowerSeries (Fin n) R) (J : Fin 
     (J.prod fun s e => a s ^ e) = ∏ i, a i ^ J i :=
   Finsupp.prod_fintype _ _ (fun _ => pow_zero _)
 
-lemma vanishesBelowDegree_subst_sub {d m : ℕ} (hm : 1 ≤ m) {a b : Fin n → MvPowerSeries (Fin n) R}
+lemma vanishesBelowDegree_subst_sub {d m : ℕ} (_ : 1 ≤ m) {a b : Fin n → MvPowerSeries (Fin n) R}
     (ha0 : ∀ i, constantCoeff (a i) = 0) (hb0 : ∀ i, constantCoeff (b i) = 0)
     (hd : ∀ i, VanishesBelowDegree (d + 1) (a i - b i)) (f : MvPowerSeries (Fin n) R)
     (hf : ∀ J : Fin n →₀ ℕ, J ≠ 0 → J.degree < m → coeff J f = 0) :

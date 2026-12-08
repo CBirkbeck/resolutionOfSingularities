@@ -19,7 +19,7 @@ theorem exists_logLift_chartOfAffine_away {p : ℕ} [hp : Fact p.Prime] (hCN : A
     (hΦ1 : ∀ a s, Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) s = E.ι a → Ideal.Quotient.mk _ (Φ1 s) = E1.ι (j a))
     (a : Fin n → Fin n' → ℕ) (ũ : Fin n → S1) (hũ : ∀ i, IsUnit (ũ i))
     (hΦt : ∀ i ∈ C.xs, Φ1 (C.coord i) = (∏ l, C1.coord l ^ a i l) * ũ i)
-    (xs'' : Finset (Fin n')) (hxs'' : xs''.Nonempty) (hxs1 : xs'' ⊆ C1.xs)
+    (xs'' : Finset (Fin n')) (hxs'' : xs''.Nonempty) (_ : xs'' ⊆ C1.xs)
     (hβ : ∀ l, l ∈ xs'' ↔ ∑ i ∈ C.xs, C.α i * a i l ≠ 0)
     (v1 : S1) (hv1 : Φ1 (C.definingEquation p) = v1 * C1.definingEquation p) (aa : A1) (h2 : S1)
     (hh2 : E1.ι aa = Ideal.Quotient.mk _ h2) (y : S1)

@@ -20,7 +20,7 @@ lemma isClosed_adjoinClosureSubring (T : TangentSetting p η n n' j) : IsClosed 
   Subring.isClosed_topologicalClosure _
 
 omit [Fact (Nat.Prime p)] in
-lemma mem_adjoinClosureSubring_of_mem_coeffField (T : TangentSetting p η n n' j) : ∀ c ∈ T.K', c ∈ adjoinClosureSubring T := fun c hc =>
+lemma mem_adjoinClosureSubring_of_mem_coeffField (T : TangentSetting p η n n' j) : ∀ c ∈ T.K', c ∈ adjoinClosureSubring T := fun _ hc =>
   Subring.le_topologicalClosure _ (Subring.subset_closure (Or.inl hc))
 
 omit [Fact (Nat.Prime p)] in

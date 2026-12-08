@@ -18,7 +18,7 @@ theorem mem_separableClosureRestrictScalars_iff {κ₀ : IntermediateField k Ω}
   unfold separableClosureRestrictScalars
   rw [mem_restrictScalars, mem_separableClosure_iff]
 
-theorem le_separableClosureRestrictScalars (κ₀ : IntermediateField k Ω) : κ₀ ≤ separableClosureRestrictScalars κ₀ := fun a ha =>
+theorem le_separableClosureRestrictScalars (κ₀ : IntermediateField k Ω) : κ₀ ≤ separableClosureRestrictScalars κ₀ := fun _ ha =>
   mem_separableClosureRestrictScalars_iff.2 (HenselizationField.isSeparable_of_mem κ₀ ha)
 
 theorem mem_separableClosureRestrictScalars_of_isSeparable {κ₀ : IntermediateField k Ω} {a : Ω} (h : IsSeparable (separableClosureRestrictScalars κ₀) a) : a ∈ separableClosureRestrictScalars κ₀ := by
@@ -28,7 +28,7 @@ theorem mem_separableClosureRestrictScalars_of_isSeparable {κ₀ : Intermediate
 variable {w : Valuation Ω ℝ≥0}
 
 theorem valuation_eq_one_of_mem_separableClosureRestrictScalars {κ₀ : IntermediateField k Ω} (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) :
-    ∀ c ∈ separableClosureRestrictScalars κ₀, c ≠ 0 → w c = 1 := fun c hc hc0 =>
+    ∀ c ∈ separableClosureRestrictScalars κ₀, c ≠ 0 → w c = 1 := fun _ hc hc0 =>
   IsometricConjugates.eq_one_of_isIntegral hκ₀ (mem_separableClosureRestrictScalars_iff.1 hc).isIntegral hc0
 
 theorem prod_zpow_ne_zero {r : ℕ} {x : Fin r → Ω} (hx : ∀ i, x i ≠ 0) (a : Fin r → ℤ) :

@@ -15,7 +15,7 @@ theorem exists_isBoundaryComponent_of_isFacetFunctional (hSR : IsRegularLocalRin
     (hBd : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsBoundaryCompatibleChart π D A e α β)
     (hUD : ∀ R ∈ spec A, IsUnitIn R (unitMonomial e α) → Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors π D R) {R : Subalgebra k K}
     (hR : R ∈ spec A) {φ : (Fin r → ℤ) →+ ℤ} (hφ : IsFacetFunctional (Q : Set (Fin r → ℤ)) φ)
-    (hφR : ∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) (hφα : φ α = 0)
+    (_ : ∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) (hφα : φ α = 0)
     (hI : (Ideal.span {x : R | (x : K) ∈ faceComplementMonomials Q e φ}).IsPrime)
     (hIn : ∀ a ∈ Q, ∀ x : R, (x : K) = unitMonomial e a → x ∈ Ideal.span {x : R | (x : K) ∈ faceComplementMonomials Q e φ} → φ a ≠ 0) :
     ∃ (P : Ideal A) (ξ : Subalgebra k K), P.IsPrime ∧ ξ = localizationAt A P ∧

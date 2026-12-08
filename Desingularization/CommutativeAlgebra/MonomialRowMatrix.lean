@@ -40,7 +40,7 @@ theorem isUnit_det_monomialRowMatrix_submatrix {r r' s : ℕ} {T : Type} [Fintyp
 
 theorem exists_ker_generators_with_rightInverse {r r' : ℕ} (φ : (Fin r → ℤ) →+ (Fin r' → ℤ)) (b : Fin r' → Fin r → ℤ)
     (hb : ∀ j, φ (b j) = Pi.single j 1) :
-    ∃ (s : ℕ) (g : Fin s → Fin r → ℤ) (Pinv : Matrix (Fin r) (Fin r' ⊕ Fin s) ℤ) (eb : Fin r ≃ Fin r' ⊕ Fin s),
+    ∃ (s : ℕ) (g : Fin s → Fin r → ℤ) (Pinv : Matrix (Fin r) (Fin r' ⊕ Fin s) ℤ) (_ : Fin r ≃ Fin r' ⊕ Fin s),
       (∀ l, φ (g l) = 0) ∧ (∀ a, φ a = 0 → ∃ m : Fin s → ℤ, a = ∑ l, m l • g l) ∧
       (Matrix.of fun ρ i => Sum.elim b g ρ i) * Pinv = 1 := by
   classical

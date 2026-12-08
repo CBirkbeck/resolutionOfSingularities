@@ -5,7 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k : Type u} [CommRing k]
 
-theorem isCoherentIdeal_of_locally_generated (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
+theorem isCoherentIdeal_of_locally_generated (hB : ChartAxioms k) (_ : GradingProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
     {J : IdealSheaf k K}, (∀ R ∈ W, ∃ A S, IsNormalAffineChart A ∧ R ∈ spec A ∧ IsGeneratedOn A J S ∧ ∃ f ∈ S, f ≠ 0) → IsCoherentIdeal W J := by
   intro K _ _ _ W J h chart hA0 hW
   have hgen := eq_spanIn_sections_of_isLocallyGeneratedAway hB (P := fun _ => True) hA0 (fun _ _ _ _ => trivial) trivial (fun R hR => by
@@ -32,7 +32,7 @@ theorem isCoherentIdeal_of_locally_generated (hB : ChartAxioms k) (hG : GradingP
   rw [e] at hfJ'
   exact hf0 ((Submodule.mem_bot _).1 hfJ')
 
-theorem sections_eq_spanIn_of_isGeneratedOn (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
+theorem sections_eq_spanIn_of_isGeneratedOn (hB : ChartAxioms k) (_ : GradingProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
     {A : Subalgebra k K} {J : IdealSheaf k K} {S}, IsGeneratedOn A J S → sections A J = spanIn A S ∧ IsGeneratedOn A J (sections A J) := by
   intro K _ _ _ A J S h
   have e : sections A J = spanIn A S := by
@@ -47,7 +47,7 @@ theorem sections_eq_spanIn_of_isGeneratedOn (hB : ChartAxioms k) (hG : GradingPr
   · rw [e]; exact spanIn_subset_of_subset h.1
   · rw [e, spanIn_spanIn (le_of_mem_spec hB hR)]; exact h.2 R hR
 
-theorem exists_finite_generators_of_isCoherentIdeal (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
+theorem exists_finite_generators_of_isCoherentIdeal (hB : ChartAxioms k) (_ : GradingProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
     {J : IdealSheaf k K} {R}, IsOpenSubspace W W → IsCoherentIdeal W J → R ∈ W →
     J R ⊆ R ∧ spanIn R (J R) = J R ∧ ∃ T : Set K, T.Finite ∧ (∃ f ∈ T, f ≠ 0) ∧ J R = spanIn R T := by
   intro K _ _ _ W J R hW hJ hR
@@ -57,7 +57,7 @@ theorem exists_finite_generators_of_isCoherentIdeal (hB : ChartAxioms k) (hG : G
   rw [hS R hRA]
   exact ⟨spanIn_subset_of_subset (fun x hx => hAR (hSA hx)), spanIn_spanIn le_rfl S, S, hSf, hS0, rfl⟩
 
-theorem isHomogeneousIdeal_of_locally_homogeneous_generators (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j}
+theorem isHomogeneousIdeal_of_locally_homogeneous_generators (hB : ChartAxioms k) (hG : GradingProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {j}
     {G : TorusGrading k K j} {W : PointSpace k K} {J : IdealSheaf k K},
     (∀ R ∈ W, ∃ A S, IsNormalAffineChart A ∧ G.IsHomogeneous A ∧ R ∈ spec A ∧ IsGeneratedOn A J S ∧ ∀ f ∈ S, IsHomogeneous G f) → G.IsHomogeneousIdeal W J := by
   intro K _ _ _ j G W J h chart hA0 hGA0 hW
@@ -93,7 +93,7 @@ theorem exists_finite_homogeneous_generators (hB : ChartAxioms k) (hG : GradingP
     rw [e] at hfT'
     exact hf0 ((Submodule.mem_bot _).1 hfT')
 
-theorem eq_spanIn_of_le_of_isCoherentIdeal (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
+theorem eq_spanIn_of_le_of_isCoherentIdeal (hB : ChartAxioms k) (_ : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
     {J : IdealSheaf k K} {R R'}, IsNormalVariety W → IsCoherentIdeal W J →
     R ∈ W → R' ∈ W → R ≤ R' → J R' = spanIn R' (J R) := by
   intro K _ _ _ W J R R' hW hJ hR hR' hle
@@ -105,7 +105,7 @@ theorem eq_spanIn_of_le_of_isCoherentIdeal (hB : ChartAxioms k) (hG : GradingPro
 theorem isOpenSubspace_self (hV : VarietyProperties k) {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K} (hW : IsNormalVariety W) :
     IsOpenSubspace W W := ⟨subset_rfl, fun _ hR => hV.pt hW hR⟩
 
-theorem pullback_eq_spanIn_of_dominates (hB : ChartAxioms k) (hG : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
+theorem pullback_eq_spanIn_of_dominates (_ : ChartAxioms k) (_ : GradingProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {W : PointSpace k K}
     {J : IdealSheaf k K} {R S}, IsNormalVariety W → R ∈ W → IsLocalSubalgebra S →
     Dominates S R → pullback W J S = spanIn S (J R) := by
   intro K _ _ _ W J R S hW hR hS hSR

@@ -137,7 +137,7 @@ theorem residuePolynomial_monic_of_monic {F : K[X]} (hF : F.Monic) : (residuePol
     le_antisymm hle (le_natDegree_of_ne_zero (by rw [hc]; exact one_ne_zero))
   exact ⟨by rw [Monic, leadingCoeff, heq, hc], heq⟩
 
-theorem eq_zero_of_mul_monic_add_eq_zero {k : Type*} [Field k] {Q m R : k[X]} (hm : m.Monic) (h : Q * m + R = 0)
+theorem eq_zero_of_mul_monic_add_eq_zero {k : Type*} [Field k] {Q m R : k[X]} (_ : m.Monic) (h : Q * m + R = 0)
     (hR : R.degree < m.degree) : Q = 0 ∧ R = 0 := by
   by_cases hQ : Q = 0
   · subst hQ; simp at h; exact ⟨rfl, h⟩

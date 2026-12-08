@@ -19,7 +19,7 @@ variable {M M' : ℕ} {j0 jt : 𝒜.ι} {μ : K} {hμ : μ ∈ 𝒜.R jt} {rm : 
 
 theorem nnnorm_chain_sub_le_on_integral_solutions (hS₁ : LetterChainState (F := F) 𝒜 j0 jt (M + M') μ hμ rm Y₁ jc₁ Pt₁ Pk₁ U₁ Mk₁)
     (hS₂ : LetterChainState (F := F) 𝒜 j0 jt (M + M') μ hμ rm Y₂ jc₂ Pt₂ Pk₂ U₂ Mk₂)
-    (hμn : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (hμρ : v μ ≤ rm)
+    (_ : ∀ π ∈ 𝒜.centredPoints F jt, ‖π ⟨μ, hμ⟩‖₊ = v μ) (_ : v μ ≤ rm)
     (P₀ : K →ₐ[k] F) (hP₀ : IsPointOverValuation v P₀) (z₀ : Fin M → F) (hz₀ : Desingularization.HenselianFunctions.IsGaussPoint (restrictPoint P₀ v.integer) z₀)
     {q : ℕ} (hq : 0 < q) (LoV : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) v.integer))
     (hdegV : ∀ l, ∀ d ∈ (LoV l).support, d.degree < q) (b : 𝒜.R j0) (N : ℕ)

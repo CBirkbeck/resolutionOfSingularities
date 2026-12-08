@@ -8,7 +8,7 @@ universe u
 variable {k : Type u} [Field k]
 
 theorem exists_cube_family_lift (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hKp : CoeffPreservationProperties k) (hSA : CoeffSpanProperties k) (hDeformationExtension : DeformationExtensionProperties k) (hAB : CarrierBaseChange k)
-    (hChF : PresentationChainWordProperties k) (hCubeChartsOverPrincipal : CubeChartsOverPrincipalChart k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (i : A.K →ₐ[k] K')
+    (_ : PresentationChainWordProperties k) (hCubeChartsOverPrincipal : CubeChartsOverPrincipalChart k) (A : LocalizedFrame k) {K' : Type u} [Field K'] [Algebra k K'] (i : A.K →ₐ[k] K')
     (ι : Type) [Fintype ι] (v : ι → K') (N : ι → ℕ) {j' : ℕ} (F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j') (hQ : IsCubeVariables i v N)
     (hX : F'.X = cubeExtensionSpace i A.F.X A.F.π v N) (m : PresentationFamily A.F.X) (hm : m ∈ A.c.M) :
     ∃ (m' : PresentationFamily F'.X) (lab : m'.ι → m.ι) (A₁ : m'.ι → Subalgebra k A.K) (gs : m'.ι → A.K),

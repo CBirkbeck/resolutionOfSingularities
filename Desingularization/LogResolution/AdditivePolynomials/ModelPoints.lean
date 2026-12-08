@@ -30,9 +30,9 @@ structure ModelPointsCondition (S : TangentModelData p η t j) : Prop where
 variable [Desingularization.PerfectBaseField k] [Fact p.Prime] [CharP k p]
 
 omit [Desingularization.PerfectBaseField k] in
-theorem modelPointsCondition_of_existsVirtualCoordinatesPolydisc (hD0 : ExistsVirtualCoordinatesPolydisc k p) (hTS : ThickOfPowMem k p) {v : Valuation K ℝ≥0} (G : GroundField p K v)
+theorem modelPointsCondition_of_existsVirtualCoordinatesPolydisc (hD0 : ExistsVirtualCoordinatesPolydisc k p) (hTS : ThickOfPowMem k p) {v : Valuation K ℝ≥0} (_ : GroundField p K v)
     (hV : ∃ x : K, v x ≠ 0 ∧ v x ≠ 1) (hT : Desingularization.LogResolution.ThickLocalUniformization.IsThick p v) (hiso : ∀ g, ‖η g‖ = v g)
-    (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j) :
+    (_ : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j) :
     ModelPointsCondition S := by
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨x, hx, -⟩ := Desingularization.LogResolution.AnalyticFrames.FrobeniusPBasis.exists_isPBasis_intermediateField_of_pow_mem (p := p) hj ht S.M S.a S.pow_mem

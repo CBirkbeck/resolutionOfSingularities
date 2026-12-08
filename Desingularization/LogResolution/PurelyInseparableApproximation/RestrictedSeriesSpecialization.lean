@@ -53,7 +53,7 @@ noncomputable def evalRestricted (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤
 noncomputable def specialization (hG : DeckTransformations.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) :
     (evalRingHom hG).range →+* P :=
   (evalRestricted ω hω).comp (RingEquiv.ofBijective (evalRingHom hG).rangeRestrict
-    ⟨fun a b h => evalRingHom_injective hG (congrArg Subtype.val h),
+    ⟨fun _ _ h => evalRingHom_injective hG (congrArg Subtype.val h),
       (evalRingHom hG).rangeRestrict_surjective⟩).symm.toRingHom
 
 lemma specialization_apply (hG : DeckTransformations.IsGaussVariables P w) (ω : Fin m → P) (hω : ∀ l, ‖ω l‖ ≤ 1) (c : restrictedSeries P m)

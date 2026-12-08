@@ -132,7 +132,7 @@ lemma mem_integralRestrictedSubring_of_supNorm_le_one {f : MvPowerSeries σ E} (
 
 lemma finite_setOf_residueOrZero_coeff_ne_zero {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     {I : σ →₀ ℕ | residueOrZero (coeff I f) ≠ 0}.Finite :=
-  (hf 1 one_pos).subset fun I hI => (norm_eq_one_of_residueOrZero_ne_zero hI).ge
+  (hf 1 one_pos).subset fun _ hI => (norm_eq_one_of_residueOrZero_ne_zero hI).ge
 
 noncomputable def reduction (f : MvPowerSeries σ E) : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField E) :=
   open Classical in
@@ -166,7 +166,7 @@ lemma reduction_mul {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSub
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [residueOrZero_mul (hf.1 _) (hg.1 _), coeff_reduction hf.2, coeff_reduction hg.2]
 
-lemma reduction_C {c : E} (hc : ‖c‖ ≤ 1) : reduction (C c : MvPowerSeries σ E) = MvPolynomial.C (residueOrZero c) := by
+lemma reduction_C {c : E} (_ : ‖c‖ ≤ 1) : reduction (C c : MvPowerSeries σ E) = MvPolynomial.C (residueOrZero c) := by
   classical
   ext I
   rw [coeff_reduction (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), MvPolynomial.coeff_C, coeff_C]

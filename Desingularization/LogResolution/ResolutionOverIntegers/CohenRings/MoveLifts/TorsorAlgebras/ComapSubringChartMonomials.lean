@@ -109,7 +109,7 @@ theorem coe_tiltChartMonomial : ((tiltChartMonomial TD : TD.AAb) : TD.Kb) = ∏ 
   simp only [tiltChartMonomial, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow]
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas in
-theorem affineRing_le_localizationAt (CD : TiltChart TD ek) {Q : Ideal TD.AA} (hQ : Q.IsPrime) (hg : CD.g ∉ Q) :
+theorem affineRing_le_localizationAt (CD : TiltChart TD ek) {Q : Ideal TD.AA} (_ : Q.IsPrime) (hg : CD.g ∉ Q) :
     (CD.D.R : Subalgebra Λ TD.Kh) ≤ localizationAt TD.AA Q := by
   rw [CD.hR, LocalizedDoubleChart.awayOfField_eq_away]
   refine Algebra.adjoin_le ?_

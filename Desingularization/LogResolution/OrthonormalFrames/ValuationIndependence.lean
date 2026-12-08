@@ -143,7 +143,7 @@ theorem algebraicIndependent_of_algebraicIndependentResidues {m : ℕ} {W : Fin 
   rw [hP, map_zero] at this
   exact zero_ne_one this
 
-theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠ 0 → v c = 1) {b r : ℕ} {W : Fin b → K} {x : Fin r → K}
+theorem valuation_sum_residue_value_monomials_eq_sup (_ : ∀ c ∈ kap, c ≠ 0 → v c = 1) {b r : ℕ} {W : Fin b → K} {x : Fin r → K}
     (hW : Desingularization.AlgebraicIndependentResidues kap v W) (hx : Desingularization.MultiplicativelyIndependentValues v x) (c : ((Fin b →₀ ℕ) × (Fin r →₀ ℕ)) →₀ K)
     (hck : ∀ ab, c ab ∈ kap) (hc : c ≠ 0) :
     v (c.sum fun ab y => y * (∏ i : Fin b, W i ^ ab.1 i) * ∏ i : Fin r, x i ^ ab.2 i) =

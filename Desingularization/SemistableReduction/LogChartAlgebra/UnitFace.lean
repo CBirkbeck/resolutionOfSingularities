@@ -37,7 +37,7 @@ theorem exists_sub_of_mem_addSubgroupClosure {r : ℕ} {Q : AddSubmonoid (Fin r 
 end ExponentProjection
 
 open Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ExponentProjection in
-theorem unitMonomialExponentMemUnitFaceGroup (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) :
+theorem unitMonomialExponentMemUnitFaceGroup (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) :
     UnitMonomialExponentMemUnitFaceGroup k := by
   intro K _ _ π A r c d e Q y W a₀ hC R hR a ha
   obtain ⟨-, -, -, hgen, ⟨hPA, het⟩, hind, -⟩ := hC

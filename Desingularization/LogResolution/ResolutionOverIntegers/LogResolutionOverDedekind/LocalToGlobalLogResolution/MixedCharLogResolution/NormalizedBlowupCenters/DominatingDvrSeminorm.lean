@@ -94,6 +94,6 @@ theorem trivialSeminorm_le_one (x : K) : (trivialSeminorm : LocalSeminorm k K).v
 
 theorem trivialSeminorm_isCentredAt_top : (trivialSeminorm : LocalSeminorm k K).R = ⊤ ∧ (trivialSeminorm : LocalSeminorm k K).IsCentredAt ⊤ :=
   ⟨rfl, isCentredAt_of_subset (O := Set.univ) rfl (fun x => iff_of_true (trivialSeminorm_le_one x) trivial) (Set.subset_univ _)
-    fun f _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
+    fun _ _ hu h0 _ => hu ⟨Algebra.mem_top, h0, Algebra.mem_top⟩⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.ValuativeCriterion

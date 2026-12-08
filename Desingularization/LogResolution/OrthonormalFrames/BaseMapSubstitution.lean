@@ -19,7 +19,7 @@ lemma seriesMap_base_eq_baseToAll_baseMap (hj : j ≤ n) (S : TangentModelData p
 omit [IsUltrametricDist P] in
 theorem exists_hasBoundedCoeffs_baseMap_eq_subst (L : FieldTower S₀ hj w₀ E) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hfac₀ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m) ∧ baseMap S₀ hj m = subst w₀ (β m))
-    (S : TangentModelData p L.η t j) (hModelEq : S.M = S₀.M)
+    (S : TangentModelData p L.η t j) (_ : S.M = S₀.M)
     (tayj : L.KKj →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n E.Q)
     (hSΦ : ∀ (h : S.M) (hh : L.η h ∈ L.KKj), S.Φ h = tayj ⟨L.η h, hh⟩)
     (tay : L.KK →+* MvPowerSeries (Fin n ⊕ Fin 0) E.Q)

@@ -18,7 +18,7 @@ lemma constantCoeff_jacobian_eq_det_linearPartMatrix (v : Fin j → Desingulariz
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
   simp
 
-lemma exists_subst_inverse_levelMap {p : ℕ} (T : ArtinSchreierTower j P) (l : ℕ) : ∃ d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ m, CoeffsNormLeOne (d m) ∧ constantCoeff (d m) = 0) ∧
+lemma exists_subst_inverse_levelMap (T : ArtinSchreierTower j P) (l : ℕ) : ∃ d : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, (∀ m, CoeffsNormLeOne (d m) ∧ constantCoeff (d m) = 0) ∧
     (∀ m, subst (T.v l) (d m) = X m) ∧ ∀ m, subst d (T.v l m) = X m := by
   obtain ⟨d, hd, h1, h2, -⟩ := exists_subst_inverse_coeffsNormLeOne (T.v l) (fun m => ⟨coeffsNormLeOne_levelMap T l m, constantCoeff_levelMap T l m⟩)
     (by rw [← constantCoeff_jacobian_eq_det_linearPartMatrix]; exact (T.aut l).1.2)
@@ -42,7 +42,7 @@ theorem exists_isUniversalLeafOnDisc_towerMap {k : Type u} [Field k] [Algebra k 
   | succ n ih =>
     intro l hln
     obtain ⟨u, A, hG⟩ := ih (l + 1) (by omega)
-    obtain ⟨d, hd, hvd, hdv⟩ := exists_subst_inverse_levelMap (p := p) T (l + 1)
+    obtain ⟨d, hd, hvd, hdv⟩ := exists_subst_inverse_levelMap T (l + 1)
     have hk : T.r - (l + 1) = n := by omega
     have hG' : IsUniversalLeafOnDisc (towerMap p T (l + 1) (T.r - (l + 1))) U u A := by rw [hk]; exact hG
     have hfin := finite_setOf_artinSchreierSplitsOn_radii hTL hM T hβ' hββ hβ hJ hFO hlam hU hline (by omega) hG' hd hvd hdv

@@ -83,7 +83,7 @@ theorem le_logNorm_sub_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w 
   exact le_log_sub_log_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
 omit [Desingularization.PerfectBaseField k] in
-theorem modelBoundsTaylorNorm_congr (L : LocalAlgebraInputs k) (C : NormCalculus k) (s : StableModel A) {J₁ J₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
+theorem modelBoundsTaylorNorm_congr (_ : LocalAlgebraInputs k) (C : NormCalculus k) (s : StableModel A) {J₁ J₂ : Desingularization.LogRegularModels.IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
     (h₂ : A.F.IsAdmissibleIdeal A.space J₂) (e : ∀ z : LocusPoint A, A.idealNorm J₁ z.1 = A.idealNorm J₂ z.1) (w : LocusPoint A) :
     A.ModelBoundsTaylorNorm s.1 J₁ w.1 → A.ModelBoundsTaylorNorm s.1 J₂ w.1 := by
   intro h

@@ -120,7 +120,7 @@ def UnstableDiscsSuccessor : Prop :=
       (σ'.potential < σ.potential ∨ σ'.degree < σ.degree)
 
 def PreparedSuccessor : Prop :=
-  ForallStateContextOfSubfield.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
+  ForallStateContextOfSubfield.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
     0 < σ.potential → AdjoinRootStepData p w σ rc →
     ∃ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ, IsAdjoinRootStep p w σ σ' rc ∧ IsPrepared p w σ'.toUniformizationState rc.j rc.a ∧
       σ'.potential ≤ σ.potential

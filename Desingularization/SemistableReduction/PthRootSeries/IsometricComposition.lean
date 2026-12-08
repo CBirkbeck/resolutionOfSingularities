@@ -42,7 +42,7 @@ lemma evalAt_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polyd
 theorem evalAt_comp_point_of_comp_eq_subst_map {g : P ≃+* P} (hg : IsIsometric g) {τ τ' w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) (hτ' : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ')
     (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0)
     (h : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (w m) = subst (fun l => map (g : P →+* P) (w l)) (τ' m))
-    {a₀ a : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
+    {a₀ a : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) (_ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
     (hτa : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => g (a₀ l)) (τ m) = a m) :
     ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => g (Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (w l))) (τ' m) = Desingularization.NonarchimedeanAnalysis.evalTsum a (w m) := by
   intro m

@@ -54,7 +54,7 @@ variable {k K K' L' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul
 variable {w : LocalSeminorm k K} {T : K'} {ψ : (w.R)[X] →+* L'} {W : Subalgebra k L'}
 
 omit [FaithfulSMul k K] in
-theorem radiusTorsorChart_le_polynomialFractionRing (hb : ChartAxioms k) {hT : Transcendental K T} [IsLocalRing w.R] [IsIntegrallyClosed w.R]
+theorem radiusTorsorChart_le_polynomialFractionRing (_ : ChartAxioms k) {hT : Transcendental K T} [IsLocalRing w.R] [IsIntegrallyClosed w.R]
     [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) (hTX : IsUnitIn W (ψ X)) {A : Subalgebra k K}
     {m₁ m₂ : K} {r : ℕ} (hAw : A ≤ w.R) (h12 : m₁ / m₂ ∈ w.R) (h21 : m₂ / m₁ ∈ w.R) :
     radiusTorsorChart A m₁ m₂ r T ≤ polynomialFractionRing w T ψ W hT := by

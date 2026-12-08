@@ -46,7 +46,7 @@ end
 section
 variable {n j : ℕ}
 
-def baseSumVerticalEquiv (hj : j ≤ n) : Fin n ≃ Desingularization.NonarchimedeanAnalysis.FinBelow n j ⊕ Desingularization.NonarchimedeanAnalysis.FrameIndex n j where
+def baseSumVerticalEquiv (_ : j ≤ n) : Fin n ≃ Desingularization.NonarchimedeanAnalysis.FinBelow n j ⊕ Desingularization.NonarchimedeanAnalysis.FrameIndex n j where
   toFun a := if h : (a : ℕ) < j then .inl ⟨a, h⟩ else .inr ⟨a, not_lt.1 h⟩
   invFun := Sum.elim Subtype.val Subtype.val
   left_inv a := by
@@ -59,8 +59,8 @@ def baseSumVerticalEquiv (hj : j ≤ n) : Fin n ≃ Desingularization.Nonarchime
 def baseIndexEquiv (hj : j ≤ n) : Fin j ≃ {a : Fin n // (a : ℕ) < j} where
   toFun m := ⟨Fin.castLE hj m, m.2⟩
   invFun a := ⟨a.1, a.2⟩
-  left_inv m := rfl
-  right_inv a := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 end
 

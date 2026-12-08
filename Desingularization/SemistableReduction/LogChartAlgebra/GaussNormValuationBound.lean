@@ -40,9 +40,9 @@ theorem pull_pi_subset {j : ℕ} (F : Desingularization.LogRegularModels.TorusIn
 
 end UnitParts
 
-theorem valuationLeOfGaussNormTaylorCoeffLe (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hPt : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k)
+theorem valuationLeOfGaussNormTaylorCoeffLe (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (_ : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k)
     (hMod : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hTP : ExistsUniqueTaylorMapAtPoint k) (hMonoidMonomialsAreMonomial : MonoidMonomialsAreMonomial k) (hTaylorPreservesMonomialDivisor : TaylorPreservesMonomialDivisor k) (hSA : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k)
-    (hDeformationExtension : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hGs : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.ValuationLeOfGaussNormTaylorCoeffLe k := by
+    (_ : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) (hGs : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k) : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.ValuationLeOfGaussNormTaylorCoeffLe k := by
   intro K _ _ j F W R A B hW hR hA hM w _ hwR t ht hS
   have hRpt : IsPoint R := by
     obtain ⟨s, -, -, hs, hWs⟩ := (hMod.var hW).1.1

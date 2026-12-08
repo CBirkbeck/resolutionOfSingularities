@@ -48,7 +48,7 @@ noncomputable def coeIntegerHom : (valuationAdjoin K u).integer →+* Desingular
 
 theorem coeIntegerHom_apply (x : (valuationAdjoin K u).integer) : coeIntegerHom u x = x.1.1 := rfl
 
-theorem coeIntegerHom_injective : Function.Injective (coeIntegerHom (K := K) u) := fun x y h =>
+theorem coeIntegerHom_injective : Function.Injective (coeIntegerHom (K := K) u) := fun _ _ h =>
   Subtype.ext (Subtype.ext h)
 
 variable (htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1)

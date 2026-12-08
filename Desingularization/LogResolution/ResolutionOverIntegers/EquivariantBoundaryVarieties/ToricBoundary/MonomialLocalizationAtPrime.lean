@@ -81,7 +81,7 @@ theorem spanIn_subset_primeOverNonprimeFractions {A : Subalgebra k K} {P : Ideal
     refine ⟨c1 * a, c2 * b, P.mul_mem_left _ ha, fun h => (hp.mem_or_mem h).elim hc2 hb, ?_⟩
     rw [Subalgebra.smul_def, smul_eq_mul, hc, div_mul_div_comm]; push_cast; rfl
 
-theorem one_notMem_primeOverNonprimeFractions {A : Subalgebra k K} {P : Ideal A} (hp : P.IsPrime) : (1 : K) ∉ primeOverNonprimeFractions A P := by
+theorem one_notMem_primeOverNonprimeFractions {A : Subalgebra k K} {P : Ideal A} (_ : P.IsPrime) : (1 : K) ∉ primeOverNonprimeFractions A P := by
   rintro ⟨a, b, ha, hb, h⟩
   have hb0 := coe_ne_zero_of_notMem hb
   rw [eq_div_iff hb0, one_mul] at h

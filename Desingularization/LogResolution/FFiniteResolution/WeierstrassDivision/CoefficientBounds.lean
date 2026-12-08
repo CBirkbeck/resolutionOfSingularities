@@ -719,7 +719,7 @@ lemma CoeffBoundedPoly.mul (hr : 0 ≤ r) (hs : 0 ≤ s) {p q : MvPolynomial (Fi
     CoeffBoundedPoly (r * s) (p * q) := by
   rw [coeffBoundedPoly_iff_coeffBoundedSeries, MvPolynomial.coe_mul]; exact (coeffBoundedPoly_iff_coeffBoundedSeries.mp hp).mul hr hs (coeffBoundedPoly_iff_coeffBoundedSeries.mp hq)
 omit [IsUltrametricDist Ω] in
-lemma CoeffBoundedPoly.smul (hr : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) :
+lemma CoeffBoundedPoly.smul (_ : 0 ≤ r) {c : Ω} (hc : ‖c‖ ≤ s) {p : MvPolynomial (Fin e) Ω} (hp : CoeffBoundedPoly r p) :
     CoeffBoundedPoly (s * r) (c • p) := fun m => by
   rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul hc (hp m) (norm_nonneg _) ((norm_nonneg _).trans hc)
 lemma CoeffBoundedPoly.zero (hr : 0 ≤ r) : CoeffBoundedPoly r (0 : MvPolynomial (Fin e) Ω) := fun m => by simpa using hr
@@ -788,9 +788,9 @@ lemma coeffBoundedPoly_mapSubfieldPoly (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (p :
   rw [mapSubfieldPoly, coeff_map]; exact hF _ (coeff m p).2
 omit [IsUltrametricDist Ω] in
 lemma coeffBoundedProd_mapSubfieldProd (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (x : PolyVecProd F₁ e N) : CoeffBoundedProd 1 (mapSubfieldProd F₁ x) :=
-  ⟨fun i => coeffBoundedPoly_mapSubfieldPoly hF _, fun j => hF _ (x.2 j).2⟩
+  ⟨fun _ => coeffBoundedPoly_mapSubfieldPoly hF _, fun j => hF _ (x.2 j).2⟩
 omit [IsUltrametricDist Ω] in
-lemma coeffBoundedMatrix_mapSubfieldMatrix (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (a : PolyMatrix F₁ e) : CoeffBoundedMatrix 1 (mapSubfieldMatrix F₁ a) := fun i j => coeffBoundedPoly_mapSubfieldPoly hF _
+lemma coeffBoundedMatrix_mapSubfieldMatrix (hF : ∀ x ∈ F₁, ‖x‖ ≤ 1) (a : PolyMatrix F₁ e) : CoeffBoundedMatrix 1 (mapSubfieldMatrix F₁ a) := fun _ _ => coeffBoundedPoly_mapSubfieldPoly hF _
 
 omit [IsUltrametricDist Ω] in
 lemma mapSubfieldPoly_add (p q : MvPolynomial (Fin e) F₁) : mapSubfieldPoly F₁ (p + q) = mapSubfieldPoly F₁ p + mapSubfieldPoly F₁ q := map_add _ _ _
@@ -1001,7 +1001,7 @@ lemma exists_coeffBoundedProd_max_pow_of_homotopy (Fo Gt : Fin e → MvPolynomia
     (hK1 : ∀ x, koszulMap Fo (S1 x) + S0 (linearCombinationMap Fo wo x) = x)
     (hB0 : ∀ r p, 0 ≤ r → CoeffBoundedPoly r p → CoeffBoundedProd r (S0 p)) (hB1 : ∀ r x, 0 ≤ r → CoeffBoundedProd r x → CoeffBoundedMatrix r (S1 x))
     {ε δ : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) (hδ0 : 0 ≤ δ) (hE : ∀ i, CoeffBoundedPoly ε (Gt i - Fo i))
-    (x : PolyVecProd Ω e N) {B : ℝ} (hB : 0 ≤ B) (hx : CoeffBoundedProd B x) (hr : CoeffBoundedPoly δ (linearCombinationMap Gt wo x)) (n : ℕ) :
+    (x : PolyVecProd Ω e N) {B : ℝ} (_ : 0 ≤ B) (hx : CoeffBoundedProd B x) (hr : CoeffBoundedPoly δ (linearCombinationMap Gt wo x)) (n : ℕ) :
     ∃ x' : PolyVecProd Ω e N, x'.2 = x.2 ∧ linearCombinationMap Gt wo x' = linearCombinationMap Gt wo x ∧ CoeffBoundedProd (max δ (ε ^ n * B)) x' := by
   induction n with
   | zero => exact ⟨x, rfl, rfl, hx.mono (by simp)⟩

@@ -21,7 +21,7 @@ theorem isAlgIndepGenerators_single (i : K →ₐ[k] K') (T : K') (h1 : Algebrai
   rw [e]
   exact h1.comp _ (fun a b _ => Subsingleton.elim a b)
 
-theorem pullback_subset_and_exists_ne_zero (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J : IdealSheaf k K}
+theorem pullback_subset_and_exists_ne_zero (_ : BirationalSubalgebras.SubalgebraSpecProperties k) (hI : BirationalSubalgebras.IdealSheafProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {J : IdealSheaf k K}
     (hJ : IsCoherentIdeal W J) {R R₁ : Subalgebra k K} (hR₁ : R₁ ∈ W) (hloc : BirationalSubalgebras.IsLocalSubalgebra R) (hd : Dominates R R₁) :
     pullback W J R ⊆ R ∧ ∃ f ∈ pullback W J R, f ≠ 0 := by
   rw [hI.pull_at hW hR₁ hloc hd]

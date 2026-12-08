@@ -15,7 +15,7 @@ theorem dominates_trans {K : Type u} [Field K] [Algebra k K] {R S T : Subalgebra
   ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
 
 omit [Desingularization.PerfectBaseField k] in
-theorem exists_hasCenter_under_of_isCube (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
+theorem exists_hasCenter_under_of_isCube (_ : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {R' : Subalgebra k B.K} (hR' : R' ∈ B.space) (hc' : w'.HasCenter R') :
     ∃ R ∈ A.space, Desingularization.LogRegularModels.Dominates R' (R.map i) ∧ IsLocalSubalgebra (R'.comap i) ∧ Desingularization.LogRegularModels.Dominates (R'.comap i) R ∧ w.HasCenter R ∧

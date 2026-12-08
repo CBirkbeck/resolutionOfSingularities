@@ -38,7 +38,7 @@ theorem axisSeries_coord_mem_adjoinTuple (i : Fin A.D) : axisSeries A ((z' : Ω)
   exact sum_range_coeff_mul_pow_mem_adjoinTuple A (A.tt i) _ (mul_mem_adjoinTuple z' j) _
 
 theorem map_mem_henselization_adjoinTuple [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : Desingularization.SemistableReduction.ImmediateExtensions.IsTrivialOnBase k Ω (normValuation Ω)) (g : Ω ≃ₐ[k] Ω)
-    (hg : ∀ x, ‖g x‖ = ‖x‖) (hgL : ∀ f : L, g f = translateAlgHom A hG z' j hz f) (hga : ∀ i, g (a i) = a i) :
+    (_ : ∀ x, ‖g x‖ = ‖x‖) (hgL : ∀ f : L, g f = translateAlgHom A hG z' j hz f) (hga : ∀ i, g (a i) = a i) :
     ∀ x ∈ adjoinTuple L a, g x ∈ Desingularization.henselization (normValuation Ω) (adjoinTuple L a) := by
   have hB := Desingularization.SemistableReduction.ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw
   obtain ⟨E, hE⟩ := (hB (adjoinTuple L a)).1

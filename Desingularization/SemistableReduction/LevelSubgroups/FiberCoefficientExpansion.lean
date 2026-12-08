@@ -79,7 +79,7 @@ lemma prod_X_castLE_pow_eq_monomial (hj : j ≤ n) (d : Fin j →₀ ℕ) :
       Finsupp.mapDomain_add, Finsupp.mapDomain_single, X_pow_eq, monomial_mul_monomial, mul_one]
 
 lemma hasSubst_X_castLE (hj : j ≤ n) : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin n →₀ ℕ) :
     coeff I (extendVars hj f) = if SupportInBase j I then coeff (restrictBase hj I) f else 0 := by

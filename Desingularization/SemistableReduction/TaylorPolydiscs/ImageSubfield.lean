@@ -74,7 +74,7 @@ noncomputable instance instNormedAlgebraImageSubfield : NormedAlgebra P (imageSu
       rw [Algebra.smul_def, norm_mul, norm_algebraMap_imageSubfield] }
 
 noncomputable def toImageSubfieldAlgHom : tensorSpectrumSubalgebra Ψ →ₐ[P] imageSubfield Ψ G hle :=
-  { spanToGeneratedSubfield Ψ G hle with commutes' := fun c => rfl }
+  { spanToGeneratedSubfield Ψ G hle with commutes' := fun _ => rfl }
 
 omit [IsUltrametricDist P] in
 lemma toImageSubfieldAlgHom_apply (t : tensorSpectrumSubalgebra Ψ) : toImageSubfieldAlgHom Ψ G hle t = spanToGeneratedSubfield Ψ G hle t := rfl

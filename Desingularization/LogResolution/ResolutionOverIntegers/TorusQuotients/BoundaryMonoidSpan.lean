@@ -46,7 +46,7 @@ omit [FaithfulSMul k K] in
 theorem span_singleton_mul_span_singleton {R : Subalgebra k K} (g g' : K) : span R {g} * span R {g'} = span R {g * g'} := by
   rw [span_mul_span, Set.singleton_mul_singleton]
 
-theorem exists_span_eq_span_singleton_of_isPrincipalAt (hIs : IdealSheafProperties k) (hP : ValuativePointProperties k) (hN : NormalizedBlowupProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K}
+theorem exists_span_eq_span_singleton_of_isPrincipalAt (hIs : IdealSheafProperties k) (hP : ValuativePointProperties k) (_ : NormalizedBlowupProperties k) {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K}
     (hJ : IsCoherentIdeal X J) {w : LocalSeminorm k K} {R₀ R : Subalgebra k K} (h0 : R₀ ∈ X) (c0 : w.IsCentredAt R₀) (c : w.IsCentredAt R)
     (d : Dominates R R₀) (hpos : 0 < idealNorm X J w) (hp : IsPrincipalAt (pullback X J) R) :
     ∃ g, g ≠ 0 ∧ g ∈ R ∧ span R (J R₀) = span R {g} := by

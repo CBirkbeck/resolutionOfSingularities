@@ -9,7 +9,7 @@ open Desingularization.SemistableReduction.LocalMonomialization Desingularizatio
 
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
-theorem productChartsCofinal_of_existsProductChart [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
+theorem productChartsCofinal_of_existsProductChart [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (_ : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hP : ExistsProductChartSeeingMonomials k Ω w) : ProductChartsCofinal k Ω w := by
   classical
   intro K a hG hLocalUniformization C₀ A' hA' Ψ hΨ

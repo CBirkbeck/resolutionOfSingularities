@@ -46,7 +46,7 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) :
 def nonvanishingLocusIdeal (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (A : Subalgebra k K) (P : Subalgebra k K → Prop) : Ideal A where
   carrier := {a | ∀ R ∈ Desingularization.LogRegularModels.spec A, Desingularization.LogRegularModels.IsUnitIn R (a : K) → P R}
   add_mem' := fun {a b} ha hb R hR h => (Desingularization.SemistableReduction.OneParameterFlows.GoodOpenLocus.isUnitIn_or_of_isUnitIn_add hB hR a b h).elim (ha R hR) (hb R hR)
-  zero_mem' := fun R _ h => (h.2.1 rfl).elim
+  zero_mem' := fun _ _ h => (h.2.1 rfl).elim
   smul_mem' := fun c {a} ha R hR h => ha R hR (Desingularization.SemistableReduction.OneParameterFlows.GoodOpenLocus.isUnitIn_of_isUnitIn_mul hB hR c a h)
 
 theorem spanIn_subset_ideal {A : Subalgebra k K} (J : Ideal A) {S : Set K}
@@ -168,7 +168,7 @@ theorem invSpace_good_pullback_of_isModel (hB : Desingularization.SemistableRedu
 end
 
 theorem goodOpen_of_torusSeries (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hG2 : Desingularization.SemistableReduction.BirationalAlgebra.GradingProperties k)
-    (hN : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupChartDescription k) (hN2 : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupProperties k) (hMo : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (hPt : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k) (hGC : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ExistsLogChartNearPoint k)
+    (_ : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupChartDescription k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupProperties k) (hMo : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.SeminormPointProperties k) (hGC : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.ExistsLogChartNearPoint k)
     (hCG : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogChartPointHasLogCoord k) (hSI : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.SncIffMonoidFree k) (hUnitExponentMemFaceGroup : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.UnitMonomialExponentMemUnitFaceGroup k) (hT : Desingularization.SemistableReduction.BallFamilies.HasTorusPresentations k) (hK : Desingularization.SemistableReduction.BallFamilies.CoeffPreservationProperties k)
     (hGD : Desingularization.SemistableReduction.BallFamilies.GoodDescendsFromGenericTranslate k) : Desingularization.SemistableReduction.BallPresentations.GoodLocusIsOpen k := by
   intro K _ _ j F W hW

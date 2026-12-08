@@ -38,7 +38,7 @@ theorem hasCoeffsIn_bot_one_add_X {σ : Type} (s : σ) : HasCoeffsIn ((⊥ : Sub
   refine Subalgebra.add_mem _ ?_ ?_ <;> split_ifs
   all_goals first | exact Subalgebra.one_mem _ | exact Subalgebra.zero_mem _
 
-theorem apply_mem_polynomialSubalgebra_adjoin_div {i : K →ₐ[k] K'} {u : K'} {A : Subalgebra k K} {g : K} (hg : g ∈ A) (hg0 : g ≠ 0)
+theorem apply_mem_polynomialSubalgebra_adjoin_div {i : K →ₐ[k] K'} {u : K'} {A : Subalgebra k K} {g : K} (_ : g ∈ A) (hg0 : g ≠ 0)
     {τ : SeriesAlgHom k K' (Fin 1)} (h1 : ∀ f, τ (i f) = C (i f)) (h2 : τ u = C u * (1 + X 0)) :
     ∀ f ∈ Algebra.adjoin k (i '' (A : Set K) ∪ {u / i g}),
       τ f ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (A : Set K) ∪ {u / i g})) (Fin 1) := by

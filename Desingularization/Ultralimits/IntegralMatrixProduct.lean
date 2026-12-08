@@ -73,7 +73,7 @@ lemma IntegralMatrixProductSeq.norm_vecMul_inv_le_supNormVecMulInv (h : Integral
   le_ciSup (h.bddAbove_range_norm_vecMul_inv x) n
 
 omit [IsUltrametricDist P] in
-lemma IntegralMatrixProductSeq.supNormVecMulInv_le (h : IntegralMatrixProductSeq A B c) (x : Fin j → P) {R : ℝ} (hR : ∀ n, ‖x ᵥ* (A n)⁻¹‖ ≤ R) :
+lemma IntegralMatrixProductSeq.supNormVecMulInv_le (_ : IntegralMatrixProductSeq A B c) (x : Fin j → P) {R : ℝ} (hR : ∀ n, ‖x ᵥ* (A n)⁻¹‖ ≤ R) :
     supNormVecMulInv A x ≤ R :=
   ciSup_le hR
 

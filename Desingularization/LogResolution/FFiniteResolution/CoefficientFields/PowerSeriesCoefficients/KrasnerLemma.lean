@@ -438,7 +438,7 @@ variable {p : ℕ} [Fact p.Prime]
 open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.TaylorShiftSummability in
 omit [Fact (Nat.Prime p)] in
 theorem krasnerDegreeDrop_of_krasnerLemma (hK : KrasnerLemma.{u} p) : KrasnerDegreeDrop.{u} p :=
-  fun Ω _ _ _ w hw κ l E' hEE c z hcE' hcE hci hsep hzi hconj =>
+  fun Ω _ _ _ w hw κ l _ hEE c z hcE' hcE hci hsep hzi hconj =>
     natDegree_minpoly_sub_lt hEE hcE' hcE hci hzi (hK Ω w hw κ l c z hci hsep hzi hconj)
 
 theorem krasnerLemma : KrasnerLemma.{u} p := by

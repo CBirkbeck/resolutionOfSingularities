@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
   {U : FrameSetting k p η j} (B : FormalGaFlow U)
 
-lemma nullArcsHaveConstantResidue_of_near (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ kernelSubring B N) {c₀ : ℝ} (hc0 : 0 ≤ c₀)
+lemma nullArcsHaveConstantResidue_of_near (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ kernelSubring B N) {c₀ : ℝ} (_ : 0 ≤ c₀)
     (hc1 : c₀ < 1)
     (hnear : ∀ g : U.K', ‖ι g - g‖ ≤ c₀ * ‖(g : P)‖) :
     NullArcsHaveConstantResidue η (ι.fieldRange : Set P) (kernelSubring B N) := by

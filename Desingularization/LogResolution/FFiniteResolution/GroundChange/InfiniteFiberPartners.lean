@@ -153,7 +153,7 @@ theorem exists_taylorHom_of_isPBasis {p : ℕ} [Fact p.Prime] {K : Type u} [Fiel
 section
 variable {p : ℕ}
 
-theorem norm_monomial_le {Q : Type u} [NormedField Q] {n : ℕ} {w : Fin n → Q} {r : ℝ} (hr : 0 ≤ r)
+theorem norm_monomial_le {Q : Type u} [NormedField Q] {n : ℕ} {w : Fin n → Q} {r : ℝ} (_ : 0 ≤ r)
     (hw : ∀ b, ‖w b‖ ≤ r) (m : Fin n →₀ ℕ) : ‖m.prod fun i e => w i ^ e‖ ≤ r ^ m.degree := by
   classical
   have hd : m.degree = ∑ i ∈ m.support, m i := rfl

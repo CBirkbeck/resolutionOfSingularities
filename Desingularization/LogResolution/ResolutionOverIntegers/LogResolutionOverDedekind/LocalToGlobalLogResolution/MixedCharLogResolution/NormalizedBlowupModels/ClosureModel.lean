@@ -96,7 +96,7 @@ theorem idealOfSheaf_closureModel_comap (I : S.IdealSheafData) (y : Y) :
 
 end ClosureModel
 
-theorem existsClosureModelOfIntegrallyClosed_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsClosureModelOfIntegrallyClosed k := by
+theorem existsClosureModelOfIntegrallyClosed_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsClosureModelOfIntegrallyClosed k := by
   intro K _ _ S _ M hN x KH _ _ ρ hρ
   obtain ⟨Y, hY, ι, hι, rfl⟩ := ClosureModel.exists_isClosedImmersion_genericPoint_eq S x
   exact ⟨Y, hY, ι, ClosureModel.closureModel M ι hρ, hι, ClosureModel.range_eq_closure_genericPoint ι, ClosureModel.pointSpace_closureModel_of_isIntegrallyClosed M ι hρ hN,

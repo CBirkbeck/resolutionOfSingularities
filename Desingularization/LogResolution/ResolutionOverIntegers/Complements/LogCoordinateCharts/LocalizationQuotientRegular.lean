@@ -10,7 +10,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {B : Subalgebra k K
 
 noncomputable def quotientToLocalizationQuotient : B ⧸ q0 →+* localizationAt B q ⧸ q0.map (algebraMap B (localizationAt B q)) :=
   Ideal.Quotient.lift q0 ((Ideal.Quotient.mk _).comp (algebraMap B (localizationAt B q)))
-    (fun a ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
+    (fun _ ha => Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_map_of_mem _ ha))
 
 theorem quotientToLocalizationQuotient_mk (a : B) : quotientToLocalizationQuotient q0 q (Ideal.Quotient.mk q0 a) =
     Ideal.Quotient.mk _ (algebraMap B (localizationAt B q) a) := rfl

@@ -45,7 +45,7 @@ variable {k : Type u} [Field k] {K P : Type u} [Field K] [Algebra k K] [NormedFi
   [IsUltrametricDist P] [Algebra k P] {p : ℕ} [Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {j : ℕ}
   {U : FramedSeriesSetting k p η j} (B : FormalFlowData U)
 
-lemma hasConstantResidueOnNullArcs_constantsSubring (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ constantsSubring B N) {c₀ : ℝ} (hc0 : 0 ≤ c₀)
+lemma hasConstantResidueOnNullArcs_constantsSubring (N : ℕ) (ι : U.K' →+* P) (hιm : ∀ g, ι g ∈ constantsSubring B N) {c₀ : ℝ} (_ : 0 ≤ c₀)
     (hc1 : c₀ < 1)
     (hnear : ∀ g : U.K', ‖ι g - g‖ ≤ c₀ * ‖(g : P)‖) :
     HasConstantResidueOnNullArcs η (ι.fieldRange : Set P) (constantsSubring B N) := by

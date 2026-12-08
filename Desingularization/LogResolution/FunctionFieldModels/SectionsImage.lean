@@ -104,7 +104,7 @@ theorem inv_sectionsToField_mem_stalkImage (y : PrimeSpectrum Γ(S, U)) (hy : hU
   exact (inv_eq_of_mul_eq_one_right this).symm
 
 theorem mem_span_sectionsImage_of_forall_mem_spanIn (hη : genericPoint S ∈ U) {T : Set K} {r : K}
-    (h : ∀ x (hx : x ∈ U), r ∈ Desingularization.LogRegularModels.spanIn (M.stalkImage x) T) : r ∈ Submodule.span (sectionsImage M U hη) T := by
+    (h : ∀ x (_ : x ∈ U), r ∈ Desingularization.LogRegularModels.spanIn (M.stalkImage x) T) : r ∈ Submodule.span (sectionsImage M U hη) T := by
   set N := Submodule.span (sectionsImage M U hη) T
   let c : Ideal Γ(S, U) :=
     { carrier := {b | sectionsToField M U hη b * r ∈ N}

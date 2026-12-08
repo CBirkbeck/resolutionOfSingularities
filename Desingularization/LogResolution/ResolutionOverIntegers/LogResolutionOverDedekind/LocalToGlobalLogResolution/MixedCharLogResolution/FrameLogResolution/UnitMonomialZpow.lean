@@ -130,7 +130,7 @@ theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {I : Set K} {f : K} (hf : 
 omit [FaithfulSMul k K] in
 theorem allDivisorsIdeal_mono {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R R' : Subalgebra k K} (h : R ≤ R') :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R ⊆ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R' :=
-  fun f hf => ⟨h hf.1, fun O hO hRO => hf.2 O hO (h.trans hRO)⟩
+  fun _ hf => ⟨h hf.1, fun O hO hRO => hf.2 O hO (h.trans hRO)⟩
 
 end
 

@@ -8,7 +8,7 @@ variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] 
   [IsScalarTower k K' K''] [FaithfulSMul k K''] {T : K''} {E : Subalgebra k K''} [GradedRing (weightSubmodule (K' := K') T E)]
 
 omit [FaithfulSMul k K''] in
-theorem away_le_away_mul {a b : K''} (ha : a ∈ E) (hb : b ∈ E) (hab : a * b ≠ 0) : away E a ≤ away E (a * b) := by
+theorem away_le_away_mul {a b : K''} (_ : a ∈ E) (hb : b ∈ E) (hab : a * b ≠ 0) : away E a ≤ away E (a * b) := by
   apply AwayLocalization.away_le (AwayLocalization.le_away E _)
   have : a⁻¹ = b * (a * b)⁻¹ := by
     have ha0 : a ≠ 0 := left_ne_zero_of_mul hab

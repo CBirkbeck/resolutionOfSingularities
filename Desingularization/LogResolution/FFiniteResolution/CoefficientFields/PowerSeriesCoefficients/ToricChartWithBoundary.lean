@@ -155,7 +155,7 @@ theorem exists_mem_centerSubalgebra_valuation_sub_lt_one (κ : Subfield Ω) (G :
 
 theorem exists_eq_sum_mul_coords_of_valuation_lt_one (κ : Subfield Ω) (G : Set Ω) {r' r₀ c₀ : ℕ} (x' : Fin r' → Ω) (hx : ∀ j, w (x' j) < 1)
     (h1 : ∀ f ∈ Algebra.adjoin κ (G ∪ Set.range x'), w f ≤ 1) (X : Fin r₀ → Ω) (y : Fin c₀ → Ω)
-    (hy : ∀ k, y k ∈ centerSubalgebra w (Algebra.adjoin κ G))
+    (_ : ∀ k, y k ∈ centerSubalgebra w (Algebra.adjoin κ G))
     (hm0 : ∀ g ∈ centerSubalgebra w (Algebra.adjoin κ G), w g < 1 → ∃ a : Fin r₀ → Ω, ∃ b : Fin c₀ → Ω,
       (∀ i, a i ∈ centerSubalgebra w (Algebra.adjoin κ G)) ∧ (∀ k, b k ∈ centerSubalgebra w (Algebra.adjoin κ G)) ∧
       g = ∑ i, X i * a i + ∑ k, y k * b k)

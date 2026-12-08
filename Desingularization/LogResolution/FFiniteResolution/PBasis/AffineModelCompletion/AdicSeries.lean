@@ -126,7 +126,7 @@ lemma sum_mem_centerLocalization {ι : Type} (s : Finset ι) (f : ι → Ω) (hf
     ∑ i ∈ s, f i ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w B :=
   Finset.sum_induction f (· ∈ Desingularization.LogResolution.LocalMonomialization.centerLocalization w B) (fun _ _ ha hb => add_mem_centerLocalization w ha hb) (zero_mem_centerLocalization w) hf
 
-lemma mem_adicSeriesSet_of_tendsto (hζ : ζ ∈ B) (z e : ℕ → Ω) (hz0 : z 0 ∈ adicSeriesSet w B ζ) (he : ∀ N, e N ∈ adicSeriesSet w B ζ)
+lemma mem_adicSeriesSet_of_tendsto (_ : ζ ∈ B) (z e : ℕ → Ω) (hz0 : z 0 ∈ adicSeriesSet w B ζ) (he : ∀ N, e N ∈ adicSeriesSet w B ζ)
     (hstep : ∀ N, z (N + 1) - z N = ζ ^ N * e N) (L : Ω) (hL : ∀ K, w (L - z K) ≤ w ζ ^ K) :
     L ∈ adicSeriesSet w B ζ := by
   obtain ⟨r0, hr0, hb0⟩ := hz0

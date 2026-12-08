@@ -75,12 +75,12 @@ lemma taylorSeries_add (hT : TaylorExpansionProperties Y) (x y : Y.Kj) : taylorS
   show fiberCoeff hj (Y.tayj (Subfield.inclusion Y.Kj_le (x + y))) 0 = taylorSeries Y x + taylorSeries Y y
   rw [map_add, map_add, ← hx, ← hy, ← baseToAll_add, fiberCoeff_baseToAll_zero]
 
-lemma taylorSeries_one (hT : TaylorExpansionProperties Y) : taylorSeries Y 1 = 1 := by
+lemma taylorSeries_one (_ : TaylorExpansionProperties Y) : taylorSeries Y 1 = 1 := by
   unfold taylorSeries
   have : (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj 1 := by rw [← baseInclusionAlgHom_apply, map_one]
   rw [map_one, map_one, this, fiberCoeff_baseToAll_zero]
 
-lemma taylorSeries_zero (hT : TaylorExpansionProperties Y) : taylorSeries Y 0 = 0 := by
+lemma taylorSeries_zero (_ : TaylorExpansionProperties Y) : taylorSeries Y 0 = 0 := by
   unfold taylorSeries
   have : (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = baseToAll hj 0 := by rw [← baseInclusionAlgHom_apply, map_zero]
   rw [map_zero, map_zero, this, fiberCoeff_baseToAll_zero]

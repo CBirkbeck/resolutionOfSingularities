@@ -11,7 +11,7 @@ variable {κg : Subfield Ω}
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → AutomorphismFamily κg K a}
   {ℓA : Fin nA → ParametrizedPointMap k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTower p K a FF ℓA} {L : IntermediateField k Ω}
 
-theorem exists_mem_fieldRange_residue_eq_mul_eval_pow [CompleteSpace Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (hB : IsLargeHahnField k Ω) (hT : PresentedFunctionTateExpansion.{u})
+theorem exists_mem_fieldRange_residue_eq_mul_eval_pow [CompleteSpace Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] [IsAlgClosed Ω] (_ : IsLargeHahnField k Ω) (hT : PresentedFunctionTateExpansion.{u})
     (hG : RestrictedPowerSeriesGaussNorm.{u}) (hL : HenselianFunctionValuesMemHenselization k Ω) (D : PushedPointData X L) (hK : IsValuedFunctionFieldOverGround κg K) :
     ∃ (ζ κ : Ω) (Nn m₀ : ℕ) (H : MvPolynomial (Fin X.e) Ω), ζ ∈ D.Y.Q.fieldRange ∧ ‖ζ‖ ≤ 1 ∧
       κ ∈ closureSubfield K ∧ ‖κ‖ = 1 ∧ 0 < Nn ∧ 0 < m₀ ∧ H.IsHomogeneous m₀ ∧ CoeffsMemClosure K H ∧ ‖eval D.Y.s' H‖ = 1 ∧

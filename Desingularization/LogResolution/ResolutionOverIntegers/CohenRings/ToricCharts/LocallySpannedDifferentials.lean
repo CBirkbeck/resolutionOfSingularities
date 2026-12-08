@@ -26,7 +26,7 @@ def ExistsAwayOmegaSpanned : Prop :=
     T.Finite → T ⊆ localizationAt A P →
     ∃ s ∈ A, IsUnitIn (localizationAt A P) s ∧ T ⊆ away A s ∧
       (∀ R' ∈ spec (away A s), π R' = spanIn R' {unitMonomial e α} ∧ (p : K) ∈ π R' ∧ ∀ i, algebraMap Λ K (t i) ∈ π R') ∧
-      ∃ (hQs : ∀ q ∈ Q, unitMonomial e q ∈ away A s) (hys : ∀ i, y i ∈ away A s),
+      ∃ (hQs : ∀ q ∈ Q, unitMonomial e q ∈ away A s) (_ : ∀ i, y i ∈ away A s),
         ∀ ω : Ω[(away A s ⧸ Ideal.span {(⟨unitMonomial e α, hQs α hα.1⟩ : away A s)})⁄ℤ],
           ω ∈ Submodule.span (away A s ⧸ Ideal.span {(⟨unitMonomial e α, hQs α hα.1⟩ : away A s)})
             (D ℤ (away A s ⧸ Ideal.span {(⟨unitMonomial e α, hQs α hα.1⟩ : away A s)}) ''

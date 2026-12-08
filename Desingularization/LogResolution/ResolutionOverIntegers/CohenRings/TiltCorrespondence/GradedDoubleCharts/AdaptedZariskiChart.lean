@@ -11,7 +11,7 @@ universe u
 variable {p : ℕ} [Fact p.Prime]
 
 def IsAdaptedZariskiChart {Λ K₃ : Type u} [CommRing Λ] [Field K₃] [Algebra Λ K₃] {n r : ℕ} (F₃ : EquivariantBoundaryVariety Λ K₃ n)
-    (AA : Subalgebra Λ K₃) (α : Fin r → ℕ) (X : Fin r → K₃)
+    (_ : Subalgebra Λ K₃) (α : Fin r → ℕ) (X : Fin r → K₃)
     (zc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p (pullback F₃.X F₃.π) F₃.X) : Prop :=
   IsHomogeneousZariskiChart F₃ zc ∧
   (∃ e : Fin r ↪ Fin zc.n, zc.C.xs = Finset.univ.map e ∧

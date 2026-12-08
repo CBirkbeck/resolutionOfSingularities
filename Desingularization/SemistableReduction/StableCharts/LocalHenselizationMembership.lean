@@ -27,7 +27,7 @@ theorem localizationAtCenter_subset_localHenselization (B : Subalgebra k Ω) : l
 
 omit [IsUltrametricDist Ω] in
 theorem mem_localHenselization_of_mem (B : Subalgebra k Ω) : ∀ f ∈ B, f ∈ localHenselization w B :=
-  fun f hf => localizationAtCenter_subset_localHenselization w B (le_centerSubalgebra w B hf)
+  fun _ hf => localizationAtCenter_subset_localHenselization w B (le_centerSubalgebra w B hf)
 end
 
 theorem symm_eq_isometricFamily_symm {K : IntermediateField k Ω} {N : ℕ} {a : Fin N → Ω} (Φ : IsometricFamily K a) (h : Ω ≃ₐ[k] Ω)

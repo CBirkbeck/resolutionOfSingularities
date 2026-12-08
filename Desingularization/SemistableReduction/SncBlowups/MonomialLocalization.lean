@@ -103,7 +103,7 @@ theorem isUnitIn_of_isMonomial {η : Desingularization.LogRegularModels.Seminorm
   rw [e]
   exact isUnitIn_mul (isUnitIn_of_le hle ha) (isUnitIn_prod_zpow _ _ _ fun l _ => hx l)
 
-theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_away (z : Subalgebra k K) (p : K) : z ≤ away z p := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem inv_mem_away (z : Subalgebra k K) (p : K) : p⁻¹ ∈ away z p := Algebra.subset_adjoin (Or.inr rfl)
 

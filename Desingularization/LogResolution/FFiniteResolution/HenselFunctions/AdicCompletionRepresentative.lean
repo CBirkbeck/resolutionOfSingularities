@@ -602,6 +602,6 @@ theorem existsAdicCompletionRepresentative_of_complete {κ : Type u} [Field κ] 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.AdicCompleteSolution
 
 theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.forallCompleteAlgClosed_existsAdicCompletionRepresentative (κ : Type u) [Field κ] :
-    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun A _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsAdicCompletionRepresentative κ I (F := F)) := by
+    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun _ _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsAdicCompletionRepresentative κ I (F := F)) := by
   intro A _ _ F _ _ _ _ I
   exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.AdicCompleteSolution.existsAdicCompletionRepresentative_of_complete I

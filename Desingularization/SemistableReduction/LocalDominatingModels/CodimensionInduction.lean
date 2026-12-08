@@ -42,7 +42,7 @@ theorem at_zero (C : NormCalculus k) (A : LocalizedFrame k) : A.PointwiseOrderRe
 
 omit [Desingularization.PerfectBaseField k] in
 theorem of_codim_zero (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (A : LocalizedFrame k) (hc : A.CodimLE 0) (ν : ℕ) : A.PointwiseOrderReduction ν :=
-  of_modelBoundsTaylorNorm_self C A ν fun a I s ha hI hs w hw hsa _ =>
+  of_modelBoundsTaylorNorm_self C A ν fun _ I s ha hI hs w hw hsa _ =>
     Fm.cod0 A hc s I hs hI w hw.1 (isGoodAtCenter_of_modelBoundsTaylorNorm C hs ha hw.1 hsa)
 
 theorem of_codim_of_lower (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (h : PointwiseOrderReductionInduction k) :

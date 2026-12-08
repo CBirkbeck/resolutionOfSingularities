@@ -511,7 +511,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsGaussGeneratorsOfSeparableExtension : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K'),
     (B : Set Y.T.K') = closure ((Subfield.closure ({y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
       {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))}) : Set Y.T.K')) →
@@ -705,7 +705,7 @@ theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k 
     · have : y - g z = g (⟨y, hy⟩ - z) := by rw [map_sub]; rfl
       rw [this, hgn]; exact hzε
 
-def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K'),
       (∀ r l, (aK r l : P) = F.a r l) →
@@ -719,7 +719,7 @@ def ExistsBoundedDegreeLiftOfReducedIdeal : Prop := ForallDescentLevel k p .top 
           ∀ Gb ∈ frameReduction AK (MvPolynomial.map K₂.subtype '' I₂), Gb.totalDegree ≤ Δ.Fr.dg →
             ∃ G ∈ Δ.Fr.Ibar, MvPolynomial.rename (Fin.cast Δ.em) G = Gb
 
-def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
+def ExistsBoundedDegreeSetWithWoundReduction : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η n t j hj} s e' Y => e' = 0 → j = s → j < n →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B K₂ : Subfield Y.T.K') (θ : Y.T.K') (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K')
       (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),

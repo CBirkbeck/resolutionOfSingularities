@@ -949,7 +949,7 @@ lemma coeff_phiSeries (i : Fin D.e'') (μ : Fin D.e'' →₀ ℕ) :
   rw [coeff_smul, coeff_taylorSeries, ← map_mul]; congr 1; ring
 
 lemma norm_coeffSum_le_sum_norm (i : Fin D.e'') (μ : Fin D.e'' →₀ ℕ) : ‖coeffSum D a c i μ‖ ≤ ∑ l, ‖a i l‖ :=
-  (norm_sum_le _ _).trans (Finset.sum_le_sum fun l _ => (norm_mul_le _ _).trans
+  (norm_sum_le _ _).trans (Finset.sum_le_sum fun _ _ => (norm_mul_le _ _).trans
     (mul_le_of_le_one_right (norm_nonneg _) (D.al_le _)))
 
 lemma isRestricted_phiSeries (i : Fin D.e'') : Desingularization.NonarchimedeanAnalysis.IsRestricted (phiSeries D a c i) :=

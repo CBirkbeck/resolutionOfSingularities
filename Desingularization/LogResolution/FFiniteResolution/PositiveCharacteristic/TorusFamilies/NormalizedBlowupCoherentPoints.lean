@@ -11,7 +11,7 @@ variable {K : Type u} [Field K] [Algebra k K]
 
 theorem spanIn_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') (S : Set K) : spanIn R' (spanIn R S) = spanIn R' S :=
   Set.Subset.antisymm (spanIn_subset_spanIn_of_le le_rfl (spanIn_subset_spanIn_of_le h subset_spanIn))
-    (spanIn_subset_spanIn_of_le le_rfl (fun x hx => subset_spanIn (subset_spanIn hx)))
+    (spanIn_subset_spanIn_of_le le_rfl (fun _ hx => subset_spanIn (subset_spanIn hx)))
 
 theorem isOpenIn_self (hV : VarietyProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) : IsOpenIn W W :=
   ⟨subset_rfl, fun R hR => by

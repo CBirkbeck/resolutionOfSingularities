@@ -14,7 +14,7 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       v (∑ I ∈ Finset.univ.filter (fun I : ι → Fin p => ∀ i ∈ U, (I i : ℕ) = 0), pMonomial p t' I * a I ^ p) < 1 →
       ∀ I : ι → Fin p, (∀ i ∈ U, (I i : ℕ) = 0) → v (a I) < 1)
     (hpr : ∀ i, ∀ a ∈ S, ∀ b ∈ S, (∃ y ∈ S, a * b = t' (σ i) * y) → (∃ y ∈ S, a = t' (σ i) * y) ∨ ∃ y ∈ S, b = t' (σ i) * y)
-    (hA₂ : A₂.FG) (hB : B.FG) (h2B : A₂ ≤ B) (hBS : B ≤ S) (hK : ∀ f, f ∈ K ↔ ∃ g ∈ A₂, ∃ h ∈ A₂, f = g / h)
+    (_ : A₂.FG) (hB : B.FG) (h2B : A₂ ≤ B) (hBS : B ≤ S) (hK : ∀ f, f ∈ K ↔ ∃ g ∈ A₂, ∃ h ∈ A₂, f = g / h)
     (hτ : ∀ i, τ i ∈ A₂)
     (hτc : ∀ a ∈ A₂, ∃ c : (ι → Fin p) → F, a = ∑ I, pMonomial p τ I * c I ^ p ∧
       ∀ I, ∃ b ∈ A₂, IsUnitTimesMonomial v S (fun i => t' (σ i)) b ∧ c I * b ∈ A₂)

@@ -6,7 +6,7 @@ universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
 omit [FaithfulSMul k K] in
-theorem toFun_zero_of_isCentredAt {w : LocalSeminorm k K} {S} (h : w.IsCentredAt S) : w.v 0 = 0 :=
+theorem toFun_zero_of_isCentredAt {w : LocalSeminorm k K} {S} (_ : w.IsCentredAt S) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl
 
 omit [FaithfulSMul k K] in

@@ -11,7 +11,7 @@ open Desingularization.SemistableReduction.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 
-lemma aeval_eq_zero_of_minpoly_root (F : IntermediateField k Ω) (τ τ' : Ω) (hτ : IsIntegral F τ)
+lemma aeval_eq_zero_of_minpoly_root (F : IntermediateField k Ω) (τ τ' : Ω) (_ : IsIntegral F τ)
     (hτ' : aeval τ' (minpoly F τ) = 0) (g : F[X]) (hg : aeval τ g = 0) : aeval τ' g = 0 := by
   obtain ⟨r, rfl⟩ := minpoly.dvd F τ hg
   rw [map_mul, hτ', zero_mul]
@@ -67,7 +67,7 @@ theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω 
   exact absurd (hmin j' hjj a'' ha'') (not_le.mpr hlt'')
 
 omit [Desingularization.PerfectBaseField k] in
-theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
+theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (_ : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
   intro E T a j hlt ha hmin b hb
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   by_contra hcon

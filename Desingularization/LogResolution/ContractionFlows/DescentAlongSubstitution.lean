@@ -75,7 +75,7 @@ theorem liftsToBddSubst_mul (hC : IsCoeffwiseInjectiveSubst C) {x y : K} (hx : L
   rfl
 
 omit [IsUltrametricDist P] in
-theorem liftsToBddSubst_algebraMap (hC : IsCoeffwiseInjectiveSubst C) (c : k) : LiftsToBddSubst M Φ C (algebraMap k K c) := by
+theorem liftsToBddSubst_algebraMap (_ : IsCoeffwiseInjectiveSubst C) (c : k) : LiftsToBddSubst M Φ C (algebraMap k K c) := by
   refine ⟨M.algebraMap_mem c, MvPowerSeries.C (algebraMap k P c), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _, ?_⟩
   rw [subst_C]
   have : (⟨algebraMap k K c, M.algebraMap_mem c⟩ : M) = algebraMap k M c := rfl

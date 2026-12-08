@@ -88,7 +88,7 @@ lemma tensorSupNorm_frameTuple_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {g : Fin r' → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hg : ∀ a, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (g a)) {ρ : ℝ} (hρ : 0 ≤ ρ) (hgρ : ∀ a, Desingularization.NonarchimedeanAnalysis.supNorm (g a) ≤ ρ) :
     tensorSupNorm S hj (frameTuple g A) h ≤ ρ :=
-  tensorSupNorm_le_of_fiberNorm_le honto (isBounded_frameTuple hg hF.bA) h fun x hx =>
+  tensorSupNorm_le_of_fiberNorm_le honto (isBounded_frameTuple hg hF.bA) h fun _ hx =>
     (fiberNorm_frameTuple_le_iff hF hg hx hρ).2 fun a => (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun m => (hx m).le) _ (hg a)).trans (hgρ a)
 
 lemma supNorm_le_tensorSupNorm_frameTuple {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}

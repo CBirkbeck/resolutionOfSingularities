@@ -40,7 +40,7 @@ theorem FiberTorusMoves.isAdmissible_and_reductionEq_of_isChartLift (Vp : Perfec
   have hϖ1 : Vp.v (admissibleMonomial c.C ξ) < 1 := hπ ▸ hL.2.1.2.2
   exact (nearIffReductionEq Vp c.n c.S hAC c.C j j' τ₀ τ₀' ξ (admissibleMonomial c.C ξ) hL.2.1 hL'.2.1 hA hπ.le hϖ1).mp ⟨hsc, hdV _⟩
 
-theorem fiberConnectedByOpenMoves_of_chartNormEq (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (hNV : ChartNormEqUntiltNormPow Vp Λ kb) (hNY : RadiusNormPowEqVarpiOfAdmissible Vp Λ kb) (hRU : ReductionUniqueOfSubsetCoords Vp) (hM2 : ExistsOpenMoveOfRadiusValue Vp) :
+theorem fiberConnectedByOpenMoves_of_chartNormEq (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (_ : ChartNormEqUntiltNormPow Vp Λ kb) (hNY : RadiusNormPowEqVarpiOfAdmissible Vp Λ kb) (_ : ReductionUniqueOfSubsetCoords Vp) (hM2 : ExistsOpenMoveOfRadiusValue Vp) :
     FiberConnectedByOpenAndTorusMoves Vp Λ kb := by
   intro red mt tΛ KV _ _ j F V Tv r₀ om I hAC hCy hr ζ ζ' P i hP hP' hS
   classical

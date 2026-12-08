@@ -62,7 +62,7 @@ theorem pow_add_sum_mul_pow_mem {x : Subalgebra Λ K} {a : K} (ha : a ∈ x) (m 
   x.add_mem (x.pow_mem ha m) (x.sum_mem fun i _ => x.mul_mem (x.algebraMap_mem _) (x.pow_mem ha i))
 
 theorem exists_mul_add_unit_mem_nonUnitsIn [IsLocalRing Λ] (hb : ChartAxioms Λ) {x : Subalgebra Λ K} (hxl : IsLocalSubalgebra x)
-    (hmΛ : ∀ c ∈ maximalIdeal Λ, algebraMap Λ K c ∈ nonUnitsIn x) {a : K} (ha : a ∈ x) (hu : IsUnitIn x a) :
+    (hmΛ : ∀ c ∈ maximalIdeal Λ, algebraMap Λ K c ∈ nonUnitsIn x) {a : K} (_ : a ∈ x) (hu : IsUnitIn x a) :
     ∀ (n : ℕ) (c : ℕ → Λ), a ^ n + ∑ i ∈ Finset.range n, algebraMap Λ K (c i) * a ^ i ∈ nonUnitsIn x →
       ∃ (m : ℕ) (c' : ℕ → Λ) (c0 : Λ), IsUnit c0 ∧
         a * (a ^ m + ∑ i ∈ Finset.range m, algebraMap Λ K (c' i) * a ^ i) + algebraMap Λ K c0 ∈ nonUnitsIn x := by

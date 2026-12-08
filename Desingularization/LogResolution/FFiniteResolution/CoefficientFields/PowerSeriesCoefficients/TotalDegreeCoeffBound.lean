@@ -266,7 +266,7 @@ private theorem isOneBoundedWithTailUpTo_one {p : ℕ} {F : K → ℕ → ℝ≥
     have h0' : F 1 n = 0 := le_antisymm h (zero_le)
     refine ⟨by rw [h0']; exact zero_le, fun _ => by rw [h0']; exact zero_le, fun _ => by rw [h0']; exact zero_le⟩
 
-private theorem isOneBoundedWithTailUpTo_mul {p : ℕ} {F : K → ℕ → ℝ≥0} (hF : IsTotalDegreeCoeffBound p F) {N : ℕ} {σ ε : ℝ≥0} (hσ1 : σ ≤ 1)
+private theorem isOneBoundedWithTailUpTo_mul {p : ℕ} {F : K → ℕ → ℝ≥0} (hF : IsTotalDegreeCoeffBound p F) {N : ℕ} {σ ε : ℝ≥0} (_ : σ ≤ 1)
     {M₁ M₂ : ℕ} {x y : K} (hx : IsOneBoundedWithTailUpTo F N σ ε M₁ x) (hy : IsOneBoundedWithTailUpTo F N σ ε M₂ y) : IsOneBoundedWithTailUpTo F N σ ε (M₁ + M₂) (x * y) := by
   intro n hn
   refine ⟨apply_mul_le_of_forall_add_eq hF x y n 1 fun i j hij => ?_, fun h1 => apply_mul_le_of_forall_add_eq hF x y n σ fun i j hij => ?_,

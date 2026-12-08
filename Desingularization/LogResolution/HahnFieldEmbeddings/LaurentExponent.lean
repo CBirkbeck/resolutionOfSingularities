@@ -112,7 +112,7 @@ theorem prod_pow_fin_two (t ω : Ω) (g : Fin 2 →₀ ℕ) : ∏ i, ![t, ω] i 
 theorem finsupp_fin_two_ext {g g' : Fin 2 →₀ ℕ} (h0 : g 0 = g' 0) (h1 : g 1 = g' 1) : g = g' :=
   Finsupp.ext fun i => by fin_cases i; exacts [h0, h1]
 
-theorem exists_hasSum_secondPointMapAtIdentity [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianFunctionValuesMemHenselization k Ω) (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
+theorem exists_hasSum_secondPointMapAtIdentity [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianFunctionValuesMemHenselization k Ω) (_ : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
     (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k) (b : centerSubring X.C₁) :
     ∃ γ : (Fin 2 →₀ ℕ) → Ω, (∀ g, γ g ∈ closure (K : Set Ω)) ∧ Tendsto γ cofinite (𝓝 0) ∧
       HasSum (fun g => γ g * (secondScaleRatio Y ^ g 0 * gaussVarRatio Z j ^ g 1)) (secondPointMapAtIdentity Y (constantsAtRatio Z j c) b) ∧

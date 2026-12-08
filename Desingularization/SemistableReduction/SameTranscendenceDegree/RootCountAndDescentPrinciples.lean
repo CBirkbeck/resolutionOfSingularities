@@ -73,7 +73,7 @@ def AdicExpansionRootCount : Prop :=
       w (T ^ p ^ j - a) < w (T - τ) ^ p ^ j) →
     ∃ (N : Finset Ω) (m : ℕ), (∀ n ∈ N, n ∈ A ∧ n ≠ 0) ∧
       p ^ j * m ≤ rootCount ψ (fun τ => w (T - τ) ^ p ^ j ≤ w (T ^ p ^ j - a)) ∧
-      ∀ (R : Subalgebra k Ω) (hR : A ≤ R) (Θ : R →ₐ[k] PowerSeries Ω) (r : ℝ≥0), 0 < r → r < 1 →
+      ∀ (R : Subalgebra k Ω) (_ : A ≤ R) (Θ : R →ₐ[k] PowerSeries Ω) (r : ℝ≥0), 0 < r → r < 1 →
         (∀ f i, w (PowerSeries.coeff i (Θ f)) ≤ 1) →
         (∀ f : R, (f : Ω) = a →
           IsTopDominantIndex w r (PowerSeries.C (T ^ p ^ j) - Θ f) 1 (w (T ^ p ^ j - a))) →

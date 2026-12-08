@@ -58,7 +58,7 @@ theorem exists_isUnitIn_forall_spanIn_singleton_of_isPrincipalAt (hB : Subalgebr
     fun R' hR' hU i => ht i R' hR' ?_⟩
   exact isUnitIn_of_isUnitIn_prod Finset.univ f (fun j _ => le_of_mem_spec hR' (hfA j)) hU (Finset.mem_univ i)
 
-theorem le_localizationAway (A : Subalgebra k K) (f : K) : A ≤ localizationAway A f := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_localizationAway (A : Subalgebra k K) (f : K) : A ≤ localizationAway A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem exists_affineChart_isGeneratedOn_singleton (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) {W : BirationalSpace k K} (hW : IsNormalSeparatedVariety W) {R : Subalgebra k K}
     (hRW : R ∈ W) {φ π : IdealSheaf k K} {r : ℕ} {E : Fin r → IdealSheaf k K} (hφ : IsCoherentIdeal W φ) (hπ : IsCoherentIdeal W π)

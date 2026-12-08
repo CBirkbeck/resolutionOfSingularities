@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (τ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb yy.tiltData.Kb) (hτw : τ.LiesOver wb) :
     ∃ (z : TubeTiltPoint Vp yy.A) (φ : yy.D.A i →+* O), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltPointRestriction.IsRestriction yy.ib z.1 τ ∧ yy.D.A i ≤ z.1.R ∧
       (∀ (f : yy.D.A i) (h : (f : yy.A.K) ∈ z.1.R), z.1.η ⟨f, h⟩ = algebraMap O (FractionRing O) (φ f)) ∧
-      (∀ (y : yy.tiltData.Kb) (hy : y ∈ (yy.prod.tiltChart i).Rb) (hy' : yy.ib y ∈ yy.D.A i) (hyτ : y ∈ τ.R),
+      (∀ (y : yy.tiltData.Kb) (_ : y ∈ (yy.prod.tiltChart i).Rb) (hy' : yy.ib y ∈ yy.D.A i) (hyτ : y ∈ τ.R),
         algebraMap O (FractionRing O) (φ ⟨yy.ib y, hy'⟩) = τ.η ⟨y, hyτ⟩) ∧
       (∀ (b : Fin yy.prod.N1) (hb : yy.prod.β b ∈ yy.D.A i), φ ⟨yy.prod.β b, hb⟩ = 0) := by
   classical

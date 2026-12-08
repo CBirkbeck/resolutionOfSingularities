@@ -34,7 +34,7 @@ theorem exists_derivation_bound_on_sup_adjoin [IsAlgClosed Ω] (hIsoUp : Conjuga
     (hF : IsConjugateIsometric w F) (hFN : F ≤ N) (D : Derivation k N Ω) (C : ℝ≥0)
     (hC : ∀ a (ha : a ∈ F), w (D ⟨a, hFN ha⟩) ≤ C * w a) (G : Finset Ω)
     (hGs : ∀ g ∈ G, IsSeparable F g) (hGN : ∀ g ∈ G, g ∈ N) :
-    ∃ C' : ℝ≥0, ∀ a (ha : a ∈ F ⊔ adjoin k (G : Set Ω)) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
+    ∃ C' : ℝ≥0, ∀ a (_ : a ∈ F ⊔ adjoin k (G : Set Ω)) (haN : a ∈ N), w (D ⟨a, haN⟩) ≤ C' * w a := by
   classical
   induction G using Finset.induction_on with
   | empty =>

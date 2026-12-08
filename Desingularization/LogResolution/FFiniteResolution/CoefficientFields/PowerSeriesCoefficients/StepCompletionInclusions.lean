@@ -670,7 +670,7 @@ end StepCompletionInclusions
 variable (p : ℕ) [Fact p.Prime]
 
 def CoordMemNextCompletion : Prop :=
-  ForallStateContext.{u} p fun Ω _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
+  ForallStateContext.{u} p fun _ _ _ w κ₀ K₀ n r₀ d₀ ψ => ∀ (σ σ' : ThickUniformizationState p w κ₀ K₀ (n + 1) r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState),
     (IsRamifiedStepFull p w σ σ' rc ∨ IsExchangeStepFull p w σ σ' rc) → σ.U ∈ adicCompletion w σ'.centerSubring
 
 variable {p}

@@ -52,7 +52,7 @@ private theorem jacobianMinors_subset_adjoin {e q : ℕ} (δ : Fin e → Derivat
   | inl a => simp only [jacobianAt]; exact aeval_mem_adjoin_range _
   | inr m => simp only [jacobianAt]; exact aeval_mem_adjoin_range _
 
-private theorem le_localizationAt (A : Subalgebra k K) (p : Ideal A) : A ≤ localizationAt A p := fun x hx =>
+private theorem le_localizationAt (A : Subalgebra k K) (p : Ideal A) : A ≤ localizationAt A p := fun _ hx =>
   Algebra.subset_adjoin (Or.inl hx)
 
 theorem jacobianIdeal_subset {e : ℕ} (δ : Fin e → Derivation ℤ k k) (D : ℕ) (R : Subalgebra k K) : jacobianIdeal δ D R ⊆ R := by

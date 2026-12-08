@@ -29,7 +29,7 @@ theorem isUnitIn_map_iff (i : K →ₐ[k] K') (R : Subalgebra k K) (f : K) : Des
   simp only [ne_eq, map_eq_zero_iff i inj]
 
 omit [Desingularization.PerfectBaseField k] in
-theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (hf : f ∈ R.comap i) :
+theorem isUnitIn_comap_iff (i : K →ₐ[k] K') (R : Subalgebra k K') {f : K} (_ : f ∈ R.comap i) :
     Desingularization.LogRegularModels.IsUnitIn (R.comap i) f ↔ Desingularization.LogRegularModels.IsUnitIn R (i f) := by
   have inj : Function.Injective i := i.toRingHom.injective
   unfold Desingularization.LogRegularModels.IsUnitIn

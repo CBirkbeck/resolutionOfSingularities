@@ -66,7 +66,7 @@ lemma det_evalAt_pderiv_eq_evalAt_jacobian {β : Fin j → Desingularization.Non
   rw [← e4, ← e3]; rfl
 
 omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] in
-theorem finite_isDeckTransformation_displacementNorm_le (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hA : HasAnalyticFrames S hj) (hE : DeckExistsAtOrigin S hj) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
+theorem finite_isDeckTransformation_displacementNorm_le (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (_ : HasAnalyticFrames S hj) (_ : DeckExistsAtOrigin S hj) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
     {ρ : ℝ} (hρ : ρ < 1) : {δ | IsDeckTransformation S hj δ ∧ displacementNorm δ ≤ ρ}.Finite := by
   set β := baseMap S hj with hβdef
   have hβb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m) := fun m => isBounded_baseMap m

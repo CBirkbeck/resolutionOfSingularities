@@ -49,7 +49,7 @@ theorem pullback_pullback_subset_pullback (W X : PointSpace k K) (π : IdealShea
   exact (Submodule.span_le.2 hsub) hx
 
 theorem pullback_subset_pullback_pullback {W X : PointSpace k K} (π : IdealSheaf k K) {R : Subalgebra k K} (hR : R ∈ W) :
-    pullback X π R ⊆ pullback W (pullback X π) R := fun x hx =>
+    pullback X π R ⊆ pullback W (pullback X π) R := fun _ hx =>
   Submodule.subset_span ⟨R, hR, dominates_refl R, hx⟩
 
 theorem exists_isCenter_mem_spec (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K t) (A : Subalgebra k K) (hA : ∀ a ∈ A, a ∈ P.R ∧ P.seminorm a ≤ 1) :

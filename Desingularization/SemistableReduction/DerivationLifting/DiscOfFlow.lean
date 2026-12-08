@@ -52,7 +52,7 @@ theorem subst_toDiscOfFlow (τ : Fin n ⊕ Fin 1 → MvPowerSeries (Fin n ⊕ Fi
     (hσ0 : ∀ l, constantCoeff (σ₀ l) = 0) (hst0 : ∀ l, subst τ₀ (Sy₁ l) = subst Sy₂ (σ₀ l))
     {φ₁ φ₂ : Fin J → MvPowerSeries (Option (Fin J)) Q} (hφ1 : ∀ l, constantCoeff (φ₁ l) = 0)
     (hφ2 : ∀ l, constantCoeff (φ₂ l) = 0) (hflow : ∀ l, subst (rescaledLineSubst c σ₀) (φ₁ l) = subst φ₂ (σ₀ l))
-    (χ₁ : Fin J → MvPowerSeries (Fin J) Q) (hχ1 : ∀ l, constantCoeff (χ₁ l) = 0) (l : Fin J) :
+    (χ₁ : Fin J → MvPowerSeries (Fin J) Q) (_ : ∀ l, constantCoeff (χ₁ l) = 0) (l : Fin J) :
     subst τ (toDiscOfFlow Sy₁ φ₁ χ₁ l) =
       subst (fun l' => subst (fun m => subst (taylorSubstNegLast Sy₂) (φ₂ m)) (σ₀ l')) (χ₁ l) := by
   have hsτ : HasSubst τ := hasSubst_of_constantCoeff_zero hτc

@@ -168,7 +168,7 @@ end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Normali
 namespace Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses
 universe v
 
-theorem normalizationIsHomogeneous_of_isNoetherianRing (k : Type v) [CommRing k] [IsDomain k] [IsNoetherianRing k] (hN : NormalizationIsFiniteChart k) :
+theorem normalizationIsHomogeneous_of_isNoetherianRing (k : Type v) [CommRing k] [IsDomain k] [IsNoetherianRing k] (_ : NormalizationIsFiniteChart k) :
     NormalizationIsHomogeneous k :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.TorusCoactionNormalization.normalizationIsHomogeneous k
 

@@ -73,7 +73,7 @@ lemma monomialEval_zero (a : σ → P) : monomialEval a 0 = 1 := by simp [monomi
 lemma monomialEval_single (a : σ → P) (m : σ) (n : ℕ) : monomialEval a (Finsupp.single m n) = a m ^ n := by
   simp [monomialEval, Finsupp.prod_single_index]
 
-lemma norm_monomialEval_le_pow_degree {a : σ → P} {ρ : ℝ} (hρ : 0 ≤ ρ) (ha : ∀ m, ‖a m‖ ≤ ρ) (I : σ →₀ ℕ) :
+lemma norm_monomialEval_le_pow_degree {a : σ → P} {ρ : ℝ} (_ : 0 ≤ ρ) (ha : ∀ m, ‖a m‖ ≤ ρ) (I : σ →₀ ℕ) :
     ‖monomialEval a I‖ ≤ ρ ^ I.degree := by
   classical
   rw [monomialEval, Finsupp.prod, norm_prod, Finsupp.degree_apply, ← Finset.prod_pow_eq_pow_sum]

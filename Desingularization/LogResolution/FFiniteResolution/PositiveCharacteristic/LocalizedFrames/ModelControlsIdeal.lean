@@ -52,7 +52,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCenterOnModel_congr_of_isCenterOnModel (C : OrderCalculus k) {K : Type u} [Field K] [Algebra k K] {j j' : ℕ} {F₁ : TorusVarietyWithBoundary k K j} {F₂ : TorusVarietyWithBoundary k K j'}
     {s₁ s₂ : IdealSheaf k K} {w : SeminormPoint k K} {R : Subalgebra k K} (h₁ : F₁.IsAdmissibleIdeal F₁.X s₁) (hw₁ : w ∈ F₁.tube F₁.X)
     (h₂ : F₂.IsAdmissibleIdeal F₂.X s₂) (hw₂ : w ∈ F₂.tube F₂.X) (c₁ : IsCenterOnBlowup F₁ s₁ w R) (c₂ : IsCenterOnBlowup F₂ s₂ w R) :
-    ∀ R', IsCenterOnBlowup F₁ s₁ w R' ↔ IsCenterOnBlowup F₂ s₂ w R' := fun R' =>
+    ∀ R', IsCenterOnBlowup F₁ s₁ w R' ↔ IsCenterOnBlowup F₂ s₂ w R' := fun _ =>
   ⟨fun h => (C.cn.ex h₁ hw₁).unique c₁ h ▸ c₂, fun h => (C.cn.ex h₂ hw₂).unique c₂ h ▸ c₁⟩
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
@@ -94,7 +94,7 @@ theorem idealNorm_powMulBoundaryPow (L : CommutativeAlgebraHypotheses k) {A : Lo
   rw [LocalizedFrame.idealNorm, powMulBoundaryPow, (L.valuation_point.norm_ops A.F.var (o.2.2.1 N) (o'.2.2.1 U) ce).1,
     (L.valuation_point.norm_ops A.F.var ha ha ce).2.2.1 N, (L.valuation_point.norm_ops A.F.var A.F.idl A.F.idl ce).2.2.1 U, hw.2]
 
-theorem pow_mul_exp_lt_of_le_mul {X₁ α β : ℝ} {N U U' : ℕ} (hb : 0 < β) (ha : 0 ≤ α) (hX : 0 < X₁)
+theorem pow_mul_exp_lt_of_le_mul {X₁ α β : ℝ} {N U U' : ℕ} (hb : 0 < β) (ha : 0 ≤ α) (_ : 0 < X₁)
     (n₁ : X₁ ^ N * Real.exp (-1) ^ U' ≤ Real.exp (-1) ^ U * Real.exp (-1)) (h : α ≤ X₁ * β) :
     α ^ N * Real.exp (-1) ^ U' < β ^ N * Real.exp (-1) ^ U := by
   have e1 : Real.exp (-1) < 1 := by

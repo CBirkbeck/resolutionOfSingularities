@@ -43,7 +43,7 @@ theorem pointwiseLogOrderReductionAt_zero (C : OrderCalculus k) (A : LocalizedFr
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointwiseLogOrderReductionAt_of_codim_zero (C : OrderCalculus k) (Fm : FamilyProperties k) (A : LocalizedFrame k) (hc : A.HasCodimLE 0) (ν : ℕ) : A.PointwiseLogOrderReduction ν :=
-  pointwiseLogOrderReductionAt_of_isDominatedAt_self C A ν fun a I s ha hI hs w hw hsa _ =>
+  pointwiseLogOrderReductionAt_of_isDominatedAt_self C A ν fun _ I s ha hI hs w hw hsa _ =>
     Fm.cod0 A hc s I hs hI w hw.1 (isLogRegularAtCenter_of_isDominatedAt C hs ha hw.1 hsa)
 
 theorem pointwiseLogOrderReductionAt_of_lower (C : OrderCalculus k) (Fm : FamilyProperties k) (h : PointwiseLogOrderReductionSucc k) :

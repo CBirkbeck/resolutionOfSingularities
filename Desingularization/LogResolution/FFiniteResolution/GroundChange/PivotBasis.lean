@@ -787,7 +787,7 @@ lemma supNorm_le {g : MvPowerSeries (Fin F.m) H} {s : ℝ} (h : ∀ J, ‖MvPowe
 
 omit [IsUltrametricDist H] in
 lemma residueNormModXZeroSubOne_le (T : E →+* H) (g : MvPowerSeries (Fin F.m) H) (q : Fin F.nf → MvPowerSeries (Fin F.m) H)
-    (q0 : MvPowerSeries (Fin F.m) H) (hq : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) (hq0 : Desingularization.NonarchimedeanAnalysis.IsRestricted q0) {s : ℝ} (hs : 0 ≤ s)
+    (q0 : MvPowerSeries (Fin F.m) H) (hq : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (q i)) (hq0 : Desingularization.NonarchimedeanAnalysis.IsRestricted q0) {s : ℝ} (_ : 0 ≤ s)
     (h : ∀ J, ‖MvPowerSeries.coeff J (g + ∑ i, q i * MvPowerSeries.map T (F.relationsAtZero i) +
       q0 * (MvPowerSeries.X ⟨0, F.m_pos⟩ - 1))‖ ≤ s) : F.residueNormModXZeroSubOne T g ≤ s :=
   (ciInf_le ⟨0, by rintro _ ⟨x, rfl⟩; exact Real.iSup_nonneg fun _ => norm_nonneg _⟩

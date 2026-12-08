@@ -77,7 +77,7 @@ theorem dominates_comap (ι : K →ₐ[k] K') {R₀ : Subalgebra k K} {R : Subal
 
 theorem subset_pullback_of_dominates {W : PointSpace k K} {J : IdealSheaf k K} {S R : Subalgebra k K} (hR : R ∈ W) (hd : Dominates S R) :
     J R ⊆ pullback W J S :=
-  fun f hf => Submodule.subset_span ⟨R, hR, hd, hf⟩
+  fun _ hf => Submodule.subset_span ⟨R, hR, hd, hf⟩
 end
 
 section

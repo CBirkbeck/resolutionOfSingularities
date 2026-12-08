@@ -64,7 +64,7 @@ lemma normalizedIterDeriv_mul (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords
     smul_mul_assoc, mul_smul_comm]
 
 omit [Fact (Nat.Prime p)] [CharP P p] [Infinite P] in
-lemma normalizedIterDeriv_iterate (M : ℕ) (κ : P) (hT : IsTaylorExpansionInCoords β T) (hu : ∀ T', IsTaylorExpansionInCoords β T' → T' = T) (k : ℕ)
+lemma normalizedIterDeriv_iterate (M : ℕ) (κ : P) (_ : IsTaylorExpansionInCoords β T) (_ : ∀ T', IsTaylorExpansionInCoords β T' → T' = T) (k : ℕ)
     (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (normalizedIterDeriv T i p M κ)^[k] x = κ⁻¹ ^ k • (hasseDerivAlong T i (p ^ M))^[k] x := by
   induction k generalizing x with
   | zero => simp

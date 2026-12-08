@@ -124,7 +124,7 @@ def pPowerSpanSubfield (S : Subfield F) (ht : ∀ i, t i ∈ S) : Subfield F whe
     exact pow_mul_mem_pPowerSpan (hpow _) (S.inv_mem hxS)
 
 theorem mem_pPowerSpan_of_le_closure {S : Subfield F} (ht : ∀ i, t i ∈ S) {X : Set F} (hX : X ⊆ pPowerSpan p t S)
-    (hS : S ≤ Subfield.closure X) : ∀ x ∈ S, x ∈ pPowerSpan p t S := fun x hx =>
+    (hS : S ≤ Subfield.closure X) : ∀ x ∈ S, x ∈ pPowerSpan p t S := fun _ hx =>
   (Subfield.closure_le (t := pPowerSpanSubfield p S ht)).2 hX (hS hx)
 
 end

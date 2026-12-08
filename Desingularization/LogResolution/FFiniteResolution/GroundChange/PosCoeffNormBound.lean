@@ -18,7 +18,7 @@ def PosCoeffNormLE (ρ : ℝ) (x : R) : Prop := ∀ m : ℕ, 0 < m → ‖coeff 
 variable {ψ al}
 
 theorem posCoeffNormLE_mul (hle : ∀ x m, ‖coeff m (ψ x)‖ ≤ ‖x‖) (hal : ∀ c, ‖al c‖ ≤ 1) {ρ : ℝ} (hρ : 0 ≤ ρ)
-    (hρ1 : ρ ≤ 1) {x y : R} (hx : PosCoeffNormLE ψ al ρ x) (hy : PosCoeffNormLE ψ al ρ y) : PosCoeffNormLE ψ al ρ (x * y) := by
+    (_ : ρ ≤ 1) {x y : R} (hx : PosCoeffNormLE ψ al ρ x) (hy : PosCoeffNormLE ψ al ρ y) : PosCoeffNormLE ψ al ρ (x * y) := by
   intro m hm
   rw [map_mul, map_mul, coeff_mul]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hρ fun ab hab => ?_

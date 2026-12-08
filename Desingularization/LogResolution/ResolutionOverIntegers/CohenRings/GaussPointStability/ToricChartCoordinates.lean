@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact Finset.prod_eq_zero (Finset.mem_univ i) (by rw [h0]; exact zero_pow (by have := c.C.α_pos i hi; omega))
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.invertedElement_ne_zero (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (c : ZariskiChart p F₀.π F₀.X) : coordinateProduct c ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun i hi => coordinate_ne_zero hB c hi
+  Finset.prod_ne_zero_iff.2 fun _ hi => coordinate_ne_zero hB c hi
 
 omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ToricChartBoundaryGenerator.zpow_mem_of_mem_of_inv_mem {S : Subalgebra k K} {z : K} (h1 : z ∈ S) (h2 : z⁻¹ ∈ S) (a : ℤ) : z ^ a ∈ S := by

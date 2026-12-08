@@ -14,7 +14,7 @@ theorem isRationalModulo_univ {σ : Type} {S : Set K} {t : K} {F : MvPowerSeries
 
 theorem isPGenerating_of_isAffineChart (hp : 1 < ringExpChar K) {A : Subalgebra k K} (hA : GlobalPresentations.IsAffineChart A) :
     IsPGenerating (⊤ : Subalgebra k K) (A : Set K) :=
-  IsPGenerating.top_of_isFractionSubalgebra ⟨hp, fun _ h => h, fun f hf => Subring.subset_closure (Or.inr hf)⟩ hA.2.1
+  IsPGenerating.top_of_isFractionSubalgebra ⟨hp, fun _ h => h, fun _ hf => Subring.subset_closure (Or.inr hf)⟩ hA.2.1
 
 theorem movesPBasisRationally_of_radius_eq_zero (hp : 1 < ringExpChar K) {p : LocalPresentation k K} {A : Subalgebra k K} (hA : GlobalPresentations.IsAffineChart A) (hAlg : p.IsAdaptedToChart A)
     (hT : p.T = 0) : LocalCubeCharts.MovesPBasisRationally k p.τ := by

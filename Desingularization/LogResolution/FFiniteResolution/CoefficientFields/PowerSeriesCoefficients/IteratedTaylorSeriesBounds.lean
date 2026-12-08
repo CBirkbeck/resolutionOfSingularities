@@ -99,7 +99,7 @@ theorem isUnitBoundedAtRadius_one (_hσ : σ ≤ 1) : IsUnitBoundedAtRadius v ρ
     rw [coeff_one, ite_eq_right (by omega)]
     simp
 
-theorem isUnitBoundedAtRadius_mul {f g : PowerSeries K} (hσ : σ ≤ 1) (hf : IsUnitBoundedAtRadius v ρ σ f) (hg : IsUnitBoundedAtRadius v ρ σ g) :
+theorem isUnitBoundedAtRadius_mul {f g : PowerSeries K} (_ : σ ≤ 1) (hf : IsUnitBoundedAtRadius v ρ σ f) (hg : IsUnitBoundedAtRadius v ρ σ g) :
     IsUnitBoundedAtRadius v ρ σ (f * g) := by
   constructor
   · intro n

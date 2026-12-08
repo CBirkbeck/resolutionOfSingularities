@@ -17,7 +17,7 @@ theorem commonValue_pos (L : LocalAlgebraInputs k) {u : D.B.Point} (hu : u ∈ D
   exact toFun_pos_of_mem_monomials L D.B.pp hR₀ (dominates_refl _) (mem_monomials_pullback_of_mem_monomials L D.B hR₀ (D.lam_mono R₀ hR₀)) (mem_tube_singleton_of_hasCenter hu hc)
 
 omit [Desingularization.PerfectBaseField k] in
-theorem idealNorm_commonValue_le_of_log_le (L : LocalAlgebraInputs k) (C : NormCalculus k) {u : D.B.Point} (hu : u ∈ D.B.F.link)
+theorem idealNorm_commonValue_le_of_log_le (L : LocalAlgebraInputs k) (_ : NormCalculus k) {u : D.B.Point} (hu : u ∈ D.B.F.link)
     (hle : Real.log (u.v D.lam) ≤ -((D.M₀ : ℝ) + 1)) :
     D.B.idealNorm (principalIdeal D.lam) u ≤ D.B.idealNorm D.B.F.π u ^ (D.M₀ + 1) := by
   obtain ⟨R₀, hR₀, hc⟩ := hu.1.2.2

@@ -25,7 +25,7 @@ theorem le_of_mem_spec (hB : SubalgebraSpectrumProperties k) {A R : Subalgebra k
 
 omit [Desingularization.PerfectBaseField k] in
 theorem subset_of_mem_spec_normalization_adjoin (hB : SubalgebraSpectrumProperties k) {S : Set K} {R : Subalgebra k K}
-    (h : R ∈ Desingularization.LogRegularModels.spec (Desingularization.LogRegularModels.normalization (Algebra.adjoin k S))) : S ⊆ R := fun x hx =>
+    (h : R ∈ Desingularization.LogRegularModels.spec (Desingularization.LogRegularModels.normalization (Algebra.adjoin k S))) : S ⊆ R := fun _ hx =>
   le_of_mem_spec hB h (le_normalization _ (Algebra.subset_adjoin hx))
 
 omit [Desingularization.PerfectBaseField k] in

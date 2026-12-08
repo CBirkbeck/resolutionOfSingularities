@@ -100,7 +100,7 @@ lemma support_coeff_subst_scaledLine_subset [Finite α] (c : α → E) (g : MvPo
   · simpa using h
   · exact absurd (by simp [h]) hI
 
-lemma norm_prod_pow_le [IsUltrametricDist E] (c : α → E) {r : ℝ} (hr : 0 ≤ r) (hc : ∀ l, ‖c l‖ ≤ r)
+lemma norm_prod_pow_le [IsUltrametricDist E] (c : α → E) {r : ℝ} (_ : 0 ≤ r) (hc : ∀ l, ‖c l‖ ≤ r)
     (I : α →₀ ℕ) : ‖I.prod (fun l k => c l ^ k)‖ ≤ r ^ I.degree := by
   rw [Finsupp.prod, norm_prod]
   calc ∏ l ∈ I.support, ‖c l ^ I l‖ ≤ ∏ l ∈ I.support, r ^ I l :=

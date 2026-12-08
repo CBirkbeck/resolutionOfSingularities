@@ -5,7 +5,7 @@ universe u
 namespace Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm
 open MvPowerSeries
 
-lemma le_of_forall_one_lt_le_pow_mul {a b : ℝ} {k : ℕ} (hb : 0 ≤ b) (h : ∀ s : ℝ, 1 < s → a ≤ s ^ k * b) :
+lemma le_of_forall_one_lt_le_pow_mul {a b : ℝ} {k : ℕ} (_ : 0 ≤ b) (h : ∀ s : ℝ, 1 < s → a ≤ s ^ k * b) :
     a ≤ b := by
   by_contra hab
   push Not at hab

@@ -24,7 +24,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {p
     (((minpoly Pc y).coeff i : Pc) : H) = Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype (fc i)))
 
 lemma orbitProd_monic : (orbitProd hG hPc hle y (K' := K')).Monic :=
-  monic_prod_of_monic _ _ fun q hq =>
+  monic_prod_of_monic _ _ fun _ hq =>
     monic_of_mem_normalizedFactors (Multiset.mem_toFinset.1 ((mem_minpolyOrbit_iff hG hPc hle y).1 hq).1)
 
 include hU hmaxi hK'P hsph hcard1 hcard2 hKc hy hfc in

@@ -6,7 +6,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc IsLocalRing
 universe u
 
-theorem sncAlongOfBoundarySnc {Λ : Type u} [CommRing Λ] (hB : ChartAxioms Λ) (hI : IdealSheafProperties Λ) (hReg : IsRegularLocalRingOfSnc Λ) :
+theorem sncAlongOfBoundarySnc {Λ : Type u} [CommRing Λ] (_ : ChartAxioms Λ) (hI : IdealSheafProperties Λ) (hReg : IsRegularLocalRingOfSnc Λ) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltedDoubleChart.SncAlongOfBoundarySnc Λ := by
   intro K _ _ _ n r F AA α X hA hX hα hsnc hπ hpr hinj Q hQ
   classical

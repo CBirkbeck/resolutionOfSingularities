@@ -963,7 +963,7 @@ theorem areLinkedOnGround_of_coeff_bound {E Kb Ω H κ : Type u} [NormedField E]
     [NormedField Ω] [IsUltrametricDist Ω] [NormedField H] [Field κ]
     (F : FrobeniusFiniteFrame p E κ) (T : E →+* Kb) {n : ℕ}
     (tay : Kb →+* MvPowerSeries (Fin n) Kb) (htay : ∀ x I, ‖coeff I (tay x)‖ ≤ ‖x‖)
-    (ι₁ ι₂ : Kb →+* Ω) (h₁ : ∀ x, ‖ι₁ x‖ = ‖x‖) (h₂ : ∀ x, ‖ι₂ x‖ = ‖x‖) (r : ℝ) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
+    (ι₁ ι₂ : Kb →+* Ω) (h₁ : ∀ x, ‖ι₁ x‖ = ‖x‖) (h₂ : ∀ x, ‖ι₂ x‖ = ‖x‖) (r : ℝ) (_ : 0 ≤ r) (_ : r ≤ 1)
     (ψ : (boundedSubring : Subring (MvPowerSeries (Fin n) Ω)) →+* H)
     (hψ : ∀ f : (boundedSubring : Subring (MvPowerSeries (Fin n) Ω)),
       ‖ψ f‖ = ⨆ I : Fin n →₀ ℕ, ‖coeff I (f : MvPowerSeries (Fin n) Ω)‖ * r ^ I.degree)

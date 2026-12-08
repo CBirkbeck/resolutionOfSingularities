@@ -64,7 +64,7 @@ theorem isUnitIn_left_of_isUnitIn_mul {R : Subalgebra k L} {a b : L} (ha : a ∈
   rw [e]
   exact R.mul_mem h.2.2 hb
 
-theorem spanIn_eq_spanIn_image_of_eq_unit_mul {R : Subalgebra k L} {T : Set L} (χ u : L → L) (hχ : ∀ m ∈ T, χ m ∈ R)
+theorem spanIn_eq_spanIn_image_of_eq_unit_mul {R : Subalgebra k L} {T : Set L} (χ u : L → L) (_ : ∀ m ∈ T, χ m ∈ R)
     (hu : ∀ m ∈ T, IsUnitIn R (u m) ∧ m = u m * χ m) : spanIn R T = spanIn R (χ '' T) := by
   apply spanIn_eq_of_isUnitIn_mul_mem
   · intro m hm

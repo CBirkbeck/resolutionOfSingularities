@@ -50,7 +50,7 @@ lemma prod_X_castLE_pow_eq_monomial (hj : j ≤ n) (d : Fin j →₀ ℕ) :
       X_pow_eq, monomial_mul_monomial, mul_one]
 
 lemma hasSubst_X_castLE (hj : j ≤ n) : HasSubst (fun m : Fin j => (X (Fin.castLE hj m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) :=
-  hasSubst_of_constantCoeff_zero (fun m => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 lemma coeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin n →₀ ℕ) :
     coeff I (baseToAll hj f) = if IsBaseExponent j I then coeff (restrictExponent hj I) f else 0 := by
@@ -136,7 +136,7 @@ lemma hasBoundedCoeffs_fiberCoeff (hj : j ≤ n) {F : Desingularization.Nonarchi
 
 lemma supNorm_fiberCoeff_le (hj : j ≤ n) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.supNorm (fiberCoeff hj F I) ≤ Desingularization.NonarchimedeanAnalysis.supNorm F :=
-  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) fun J => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
+  Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg F) fun _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hF _
 
 end
 

@@ -96,7 +96,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
     linarith
   · intro h; exact absurd hp0 h
 
-theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)) (p0 : ι → ℤ) (hp0 : p0 ∈ F) :
+theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)) (p0 : ι → ℤ) (_ : p0 ∈ F) :
     ∃ c : (ι →₀ ℕ) →₀ k, ∀ p ∈ F,
       (c.sum fun N a => a * coeff N ((prodOneAddXZPow p : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k)) =
         if p = p0 then 1 else 0 := by

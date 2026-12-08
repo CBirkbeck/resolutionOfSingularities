@@ -5,7 +5,7 @@ open scoped Pointwise
 universe u
 variable (k : Type u) [Field k]
 
-theorem isCoherentIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem isCoherentIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {I J : IdealSheaf k K}, IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsCoherentIdeal W (mulIdeal I J) ∧ IsCoherentIdeal W (addIdeal I J) ∧ (∀ n, IsCoherentIdeal W (powIdeal I n)) ∧ IsCoherentIdeal W (radicalIdeal I) ∧ IsCoherentIdeal W unitIdeal := by
   intro K _ _ W I J hI hJ
@@ -26,7 +26,7 @@ theorem isCoherentIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecPrope
   · exact ⟨{1}, Set.finite_singleton 1, Set.singleton_subset_iff.2 (one_mem A), ⟨1, rfl, one_ne_zero⟩,
       fun R _ => (spanIn_one R).symm⟩
 
-theorem isHomogeneousIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
+theorem isHomogeneousIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {j}
     {G : TorusGrading k K j} {W : BirationalSpace k K} {I J : IdealSheaf k K},
     IsCoherentIdeal W I → G.IsHomogeneousIdeal W I → G.IsHomogeneousIdeal W J → G.IsHomogeneousIdeal W (mulIdeal I J) ∧ G.IsHomogeneousIdeal W (addIdeal I J) ∧ (∀ n, G.IsHomogeneousIdeal W (powIdeal I n)) ∧
     G.IsHomogeneousIdeal W (radicalIdeal I) ∧ G.IsHomogeneousIdeal W unitIdeal := by
@@ -52,7 +52,7 @@ theorem isHomogeneousIdeal_mulIdeal_addIdeal_radicalIdeal (hB : SubalgebraSpecPr
   · exact ⟨{1}, Set.singleton_subset_iff.2 (one_mem A), fun f hf => ⟨0, (Set.mem_singleton_iff.1 hf) ▸ G.one⟩,
       fun R _ => (spanIn_one R).symm⟩
 
-theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal (_ : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {I J π : IdealSheaf k K}, IsOpenIn W W → IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsCosupportedIn W I π → (IsCosupportedIn W J π → IsCosupportedIn W (mulIdeal I J) π) ∧ IsCosupportedIn W (addIdeal I J) π ∧ IsCosupportedIn W (addIdeal J I) π ∧
     (∀ n, IsCosupportedIn W (powIdeal I n) π) ∧ IsCosupportedIn W (radicalIdeal I) π ∧ IsCosupportedIn W I I := by
@@ -75,7 +75,7 @@ theorem isCosupportedIn_mulIdeal_addIdeal_powIdeal (hB : SubalgebraSpecPropertie
   · exact (hc R hR).trans (subset_radicalIn fun x hx => hx.1)
   · exact subset_radicalIn (idealSheaf_apply_subset hW hI hR)
 
-theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J π : IdealSheaf k K}, IsNormalSeparatedVariety W → IsCoherentIdeal W J → IsCoherentIdeal W π →
     IsCosupportedIn W J π → ∃ M₀ : ℕ, ∀ M ≥ M₀, ∀ R ∈ W, powIdeal π M R ⊆ J R := by
   intro K _ _ W J π hWv hJ hπ hc
@@ -94,7 +94,7 @@ theorem exists_powIdeal_subset_of_isCosupportedIn (hB : SubalgebraSpecProperties
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact hN A hA M ((Finset.le_sup (hsf.mem_toFinset.2 hA)).trans hM) R hRA
 
-theorem isOpenIn_setOf_one_mem_and_isPrincipalAt (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem isOpenIn_setOf_one_mem_and_isPrincipalAt (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {J : IdealSheaf k K}, IsOpenIn W W → IsCoherentIdeal W J →
     IsOpenIn {R ∈ W | (1 : K) ∈ J R} W ∧ IsOpenIn {R ∈ W | IsPrincipalAt J R} W ∧
     ∀ {j} (G : TorusGrading k K j), G.IsCoveredByGradedCharts W → G.IsHomogeneousIdeal W J → G.IsCoveredByGradedCharts {R ∈ W | (1 : K) ∈ J R} := by
@@ -140,7 +140,7 @@ theorem isOpenIn_setOf_one_mem_and_isPrincipalAt (hB : SubalgebraSpecProperties 
         (spanIn_subset_spanIn_of_le ((le_localizationAway A h).trans hle) (subset_spanIn _ _) hhS)
     exact ⟨_, c1, isHomogeneousSubalgebra_localizationAway hG hGA hhom, c2, c3⟩
 
-theorem isOpenIn_setOf_subset (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
+theorem isOpenIn_setOf_subset (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (_ : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K}
     {I J : IdealSheaf k K}, IsOpenIn W W → IsCoherentIdeal W I → IsCoherentIdeal W J →
     IsOpenIn {R ∈ W | I R ⊆ J R} W ∧
     ∀ {j} (G : TorusGrading k K j), G.IsCoveredByGradedCharts W → G.IsHomogeneousIdeal W I → G.IsHomogeneousIdeal W J → G.IsCoveredByGradedCharts {R ∈ W | I R ⊆ J R} := by
@@ -212,7 +212,7 @@ theorem isCoherentIdeal_of_compl_isOpenIn (hB : SubalgebraSpecProperties k) (hG 
       (fun x (hx : x ∈ {h | h ∈ A ∧ IsHomogeneous G h ∧ spec (localizationAway A h) ⊆ V}) => ⟨hx.1, hx.2.2⟩) hcov hR).trans ((radicalIn_spanIn_of_mem_spec hB hR hTA).trans
       ((congrArg (spanIn R) (radicalIn_eq_spanIn_homogeneous hG hGA hTA hTh)).trans (spanIn_spanIn_of_le (le_of_mem_spec hR) _)))
 
-theorem isCoherentIdeal_closure_and_isOpenIn_compl (hB : SubalgebraSpecProperties k) (hG : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {ξ},
+theorem isCoherentIdeal_closure_and_isOpenIn_compl (hB : SubalgebraSpecProperties k) (_ : GradedSubalgebraProperties k) (hV : VarietyProperties k) : ∀ {K : Type u} [Field K] [Algebra k K] {W : BirationalSpace k K} {ξ},
     IsNormalSeparatedVariety W → ξ ∈ W → ξ ≠ ⊤ →
     IsCoherentIdeal W (fun R => {f | f ∈ R ∧ (R ≤ ξ → f ∈ nonUnitsIn ξ)}) ∧ IsOpenIn {R ∈ W | ¬ R ≤ ξ} W := by
   intro K _ _ W ξ hW hξW hne

@@ -7,13 +7,13 @@ universe u
 namespace Desingularization.SemistableReduction.ImmediateExtensions
 
 theorem derivationExtendsToSeparable_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) : DerivationExtendsToSeparable k Ω w := by
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w) : DerivationExtendsToSeparable k Ω w := by
   intro K F h hs
   obtain ⟨h1, h2⟩ := DerivationBound.exists_extend_and_ext_of_isSeparable h hs
   exact ⟨h1, h2, fun hF D M hM a => DerivationBound.valuation_apply_le_mul_of_isSeparable w h D M hM a (hF a.2).1 (hF a.2).2⟩
 
 theorem existsBoundedDerivationOnHenselizationAdjoin_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOnBase k Ω w) (hHBasic : HenselizationIsImmediateIdempotent k Ω w) :
     ExistsBoundedDerivationOnHenselizationAdjoin k Ω w := by
   intro C F T hC hF hρ
   set K : IntermediateField k Ω := C ⊔ k⟮T⟯
@@ -51,7 +51,7 @@ theorem existsBoundedDerivationOnHenselizationAdjoin_of_isTrivialOnBase {k : Typ
     exact this
 
 theorem separableOfDerivationNeZero_of_isTrivialOnBase {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p] (hw : IsTrivialOnBase k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p] (_ : IsTrivialOnBase k Ω w) :
     SeparableOfDerivationNeZero k Ω := by
   intro C F D S T hC hCF hDC hDS hint
   exact DerivationBound.isSeparable_of_apply_ne_zero p C F D S T hC hCF hDC hDS hint

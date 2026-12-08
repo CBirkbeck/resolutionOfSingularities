@@ -20,7 +20,7 @@ lemma div_mem_of_mem_spanIn_singleton {R : Subalgebra k K} {t f : K} (hf : f ≠
   rwa [mul_div_cancel_right₀ r hf]
 
 lemma exists_mem_generates_near (hB : SubalgebraSpectrumProperties k) {C₀ R₀ : Subalgebra k K} (hR₀ : R₀ ∈ Desingularization.LogRegularModels.spec C₀) {J : Desingularization.LogRegularModels.IdealSheaf k K} {Sa : Set K}
-    (hSa : Sa ⊆ C₀) (hgen : ∀ R ∈ Desingularization.LogRegularModels.spec C₀, J R = Desingularization.LogRegularModels.spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
+    (_ : Sa ⊆ C₀) (hgen : ∀ R ∈ Desingularization.LogRegularModels.spec C₀, J R = Desingularization.LogRegularModels.spanIn R Sa) {f' : K} (hf' : f' ≠ 0)
     (hp : J R₀ = Desingularization.LogRegularModels.spanIn R₀ {f'}) :
     ∃ f ∈ Sa, f ≠ 0 ∧ (∀ t ∈ Sa, t / f ∈ R₀) ∧
       ∀ C : Subalgebra k K, C₀ ≤ C → (∀ t ∈ Sa, t / f ∈ C) → ∀ R ∈ Desingularization.LogRegularModels.spec C, R ∈ Desingularization.LogRegularModels.spec C₀ → J R = Desingularization.LogRegularModels.spanIn R {f} := by

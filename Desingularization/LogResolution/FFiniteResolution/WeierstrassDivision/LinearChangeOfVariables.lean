@@ -391,7 +391,7 @@ lemma summable_prod_mul_monomialValue {ι κ : Type*} [Fintype ι] [Fintype κ] 
 
 lemma summable_coeff_mul_monomialValue (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (P : MvPowerSeries ι F₁) : Summable fun n => ((coeff n P : F₁) : Ω) * monomialValue y n :=
-  summable_mul_monomialValue_of_norm_le y hy _ (C := 1) (fun n => norm_coe_le_one hF _)
+  summable_mul_monomialValue_of_norm_le y hy _ (C := 1) (fun _ => norm_coe_le_one hF _)
 
 lemma evalSeries_mul (hF : IsCoefficientField F₁) {ι : Type*} [Fintype ι] (y : ι → Ω) (hy : ∀ i, ‖y i‖ < 1)
     (P Q : MvPowerSeries ι F₁) : evalSeries y (P * Q) = evalSeries y P * evalSeries y Q := by

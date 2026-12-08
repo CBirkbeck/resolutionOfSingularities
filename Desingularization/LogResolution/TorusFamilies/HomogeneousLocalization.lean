@@ -62,7 +62,7 @@ theorem localizationAt_mem_spec {A : Subalgebra k K} {q : Ideal A} (hq : q.IsPri
   ⟨q, hq, rfl⟩
 
 theorem le_localizationAt (A : Subalgebra k K) (q : Ideal A) : A ≤ Desingularization.LogRegularModels.localizationAt A q :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 end
 

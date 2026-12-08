@@ -12,7 +12,7 @@ variable {P : Type u} [NormedField P] {σ τ : Type} [Finite σ] (e : σ → τ)
 noncomputable def rename (f : MvPowerSeries σ P) : MvPowerSeries τ P := subst (fun s => (X (e s) : MvPowerSeries τ P)) f
 
 lemma hasSubst_X_comp : HasSubst (fun s => (X (e s) : MvPowerSeries τ P)) :=
-  hasSubst_of_constantCoeff_zero (fun s => constantCoeff_X _)
+  hasSubst_of_constantCoeff_zero (fun _ => constantCoeff_X _)
 
 omit [Finite σ] in
 lemma prod_X_comp_pow_eq_monomial (d : σ →₀ ℕ) :

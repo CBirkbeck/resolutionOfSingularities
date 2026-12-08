@@ -102,7 +102,7 @@ theorem coeffsIn_pow {F : PowerSeries Ω} (hF : CoeffsIn (adicCompletion w R) F)
 
 theorem coeffsIn_sum (s : Finset ℕ) (T : ℕ → PowerSeries Ω) (hT : ∀ i ∈ s, CoeffsIn (adicCompletion w R) (T i)) :
     CoeffsIn (adicCompletion w R) (∑ i ∈ s, T i) :=
-  Finset.sum_induction _ (CoeffsIn (adicCompletion w R)) (fun a b ha hb => coeffsIn_add R ha hb) (coeffsIn_zero R) hT
+  Finset.sum_induction _ (CoeffsIn (adicCompletion w R)) (fun _ _ ha hb => coeffsIn_add R ha hb) (coeffsIn_zero R) hT
 
 end
 

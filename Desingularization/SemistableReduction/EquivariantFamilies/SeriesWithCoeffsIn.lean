@@ -30,12 +30,12 @@ theorem mem_seriesWithCoeffsIn {R : Subring κ} {x : Desingularization.Absorbing
     refine ⟨⟨fun γ => ⟨x.coeff γ, h γ⟩, x.isPWO_support_coeff.mono fun γ hγ e => hγ (Subtype.ext e)⟩, ?_⟩
     exact Desingularization.AbsorbingWords.RealHahnSeries.ext fun γ => rfl
 
-theorem mapHahnSeries_subtype_injective (R : Subring κ) : Function.Injective (mapHahnSeries R.subtype) := fun x y e =>
+theorem mapHahnSeries_subtype_injective (R : Subring κ) : Function.Injective (mapHahnSeries R.subtype) := fun _ _ e =>
   HahnSeries.ext (funext fun γ => Subtype.ext (congrArg (fun z : Desingularization.AbsorbingWords.RealHahnSeries κ => z.coeff γ) e))
 
 noncomputable def hahnSeriesEquivSeriesWithCoeffsIn (R : Subring κ) : HahnSeries ℝ R ≃+* seriesWithCoeffsIn R :=
   RingEquiv.ofBijective (mapHahnSeries R.subtype).rangeRestrict
-    ⟨fun x y e => mapHahnSeries_subtype_injective R (congrArg Subtype.val e), (mapHahnSeries R.subtype).rangeRestrict_surjective⟩
+    ⟨fun _ _ e => mapHahnSeries_subtype_injective R (congrArg Subtype.val e), (mapHahnSeries R.subtype).rangeRestrict_surjective⟩
 
 noncomputable def mapCoeffsOfSubring (R : Subring κ) (φ : R →+* κ) : seriesWithCoeffsIn R →+* Desingularization.AbsorbingWords.RealHahnSeries κ :=
   (mapHahnSeries φ).comp ((hahnSeriesEquivSeriesWithCoeffsIn R).symm : seriesWithCoeffsIn R →+* HahnSeries ℝ R)
@@ -89,7 +89,7 @@ theorem mapCoeffsOfSubring_C (R : Subring κ) (φ : R →+* κ) {c : κ} (hc : c
     convert map_zero φ
     exact Desingularization.AbsorbingWords.RealHahnSeries.coeff_C_of_ne_zero h c
 
-theorem inv_mem_seriesWithCoeffsIn {R : Subring κ} {x : Desingularization.AbsorbingWords.RealHahnSeries κ} (hx : x ∈ seriesWithCoeffsIn R) (h0 : x ≠ 0) {d : κ} (hd : d ∈ R)
+theorem inv_mem_seriesWithCoeffsIn {R : Subring κ} {x : Desingularization.AbsorbingWords.RealHahnSeries κ} (hx : x ∈ seriesWithCoeffsIn R) (_ : x ≠ 0) {d : κ} (hd : d ∈ R)
     (hdx : d * x.coeff x.order = 1) : x⁻¹ ∈ seriesWithCoeffsIn R := by
   set s := Desingularization.AbsorbingWords.RealHahnSeries.single (-x.order) d
   have hs0 : s ≠ 0 := by

@@ -39,7 +39,7 @@ theorem algebraMap_surjective_of_finite [IsAlgClosed κ] (Γ : Subgroup (A ≃�
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := κ) (K := A)).2
 
 theorem hasDenseOrbit_of_finiteIndex {Γ Γ' : Subgroup (A ≃ₐ[κ] A)} (o : A →ₐ[κ] κ) (hd : HasDenseOrbit Γ o)
-    (hle : Γ' ≤ Γ) [hfi : (Γ'.subgroupOf Γ).FiniteIndex] : HasDenseOrbit Γ' o := by
+    (_ : Γ' ≤ Γ) [hfi : (Γ'.subgroupOf Γ).FiniteIndex] : HasDenseOrbit Γ' o := by
   classical
   intro f hf
   have : Finite (Γ ⧸ Γ'.subgroupOf Γ) := Subgroup.finite_quotient_of_finiteIndex

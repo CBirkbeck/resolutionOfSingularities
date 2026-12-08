@@ -42,7 +42,7 @@ def exponentsProdEmptyEquiv (p e : ℕ) : (Fin e → Fin p) ≃ (Fin e → Fin p
   toFun α := (α, Fin.elim0)
   invFun q := q.1
   left_inv _ := rfl
-  right_inv q := Prod.ext rfl (Subsingleton.elim _ _)
+  right_inv _ := Prod.ext rfl (Subsingleton.elim _ _)
 
 theorem isPBasis_quotient_of_monomial_eq_weight {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] (p : ℕ) [Fact p.Prime]
     {κ : Type u} [Field κ] [CharP κ p] (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ)

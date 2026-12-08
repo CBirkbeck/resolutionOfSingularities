@@ -250,7 +250,7 @@ theorem isMonomialInCompletion_prod (R : Subring Ω) (hw : ∀ y : R, w (y : Ω)
     IsMonomialInCompletion w R x (∏ i ∈ s, g i) :=
   Finset.prod_induction _ _ (fun _ _ => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_mul R hw x hx0) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_one R hw x) h
 
-theorem isMonomialInCompletion_coord (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (k : Fin r) :
+theorem isMonomialInCompletion_coord (R : Subring Ω) (_ : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (k : Fin r) :
     IsMonomialInCompletion w R x (x k) := by
   classical
   refine ⟨1, mem_adicCompletion_of_mem w R R.one_mem, one_ne_zero, by rw [inv_one]; exact mem_adicCompletion_of_mem w R R.one_mem,

@@ -80,7 +80,7 @@ theorem isHomogeneousIdeal_monomialIdeal : G₂.IsHomogeneousIdeal (spec AA₀) 
   rintro f rfl
   exact exists_prod_pow_mem_piece G₂ lam α (fun i => ⟨_, c.g2 i⟩)
 
-theorem isLogRegular_monomialIdeal_of_one_mem : ∀ R ∈ spec AA₀, (1 : K₂) ∈ monomialIdeal lam α R → IsLogRegular (monomialIdeal lam α) R := fun R hR _ =>
+theorem isLogRegular_monomialIdeal_of_one_mem : ∀ R ∈ spec AA₀, (1 : K₂) ∈ monomialIdeal lam α R → IsLogRegular (monomialIdeal lam α) R := fun _ hR _ =>
   isLogRegular_of_isStrictNormalCrossingsPrincipal (isStrictNormalCrossingsPrincipal_congr (c.pullback_monomialIdeal_eq_spanIn hR) (c.isStrictNormalCrossingsPrincipal_pullback_monomialIdeal hR))
 
 theorem residueChar_mem_monomialIdeal : ∀ R ∈ spec AA₀, ((F₁.p : ℕ) : K₂) ∈ monomialIdeal lam α R := by

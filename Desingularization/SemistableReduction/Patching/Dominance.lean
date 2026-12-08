@@ -54,8 +54,8 @@ theorem dominates_of_mem_normalizedBlowup {X : Desingularization.LogRegularModel
 
 omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_dominates {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' W : Desingularization.LogRegularModels.IdealSheaf k K} {w : Desingularization.LogRegularModels.SeminormPoint k K}
-    {y y' x x' : Subalgebra k K} (hs : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
-    (hw : w ∈ F.tube F.X) (cy : IsCenterOnNormalizedBlowup F s w y) (cy' : IsCenterOnNormalizedBlowup F s' w y') (cx : IsCenterOnNormalizedBlowup F W w x) (cx' : IsCenterOnNormalizedBlowup F (mulIdeal W s') w x')
+    {y y' x x' : Subalgebra k K} (_ : F.IsAdmissibleIdeal F.X s) (hs' : F.IsAdmissibleIdeal F.X s') (hW : F.IsAdmissibleIdeal F.X W)
+    (_ : w ∈ F.tube F.X) (cy : IsCenterOnNormalizedBlowup F s w y) (cy' : IsCenterOnNormalizedBlowup F s' w y') (cx : IsCenterOnNormalizedBlowup F W w x) (cx' : IsCenterOnNormalizedBlowup F (mulIdeal W s') w x')
     (hLogBlowupPoint : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) y y') (hxy : Desingularization.LogRegularModels.Dominates x y) : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) x x' := by
   have hX := F.var
   have hB := L.base

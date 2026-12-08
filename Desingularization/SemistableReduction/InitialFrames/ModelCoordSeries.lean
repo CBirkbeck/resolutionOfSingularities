@@ -81,7 +81,7 @@ lemma hasSubst_coordSeries (Y : TaylorData L) : HasSubst Y.c := hasSubst_of_cons
 
 omit [IsUltrametricDist P] in
 lemma hasSubst_X_inl : HasSubst (fun m : Fin n => (X (Sum.inl m) : MvPowerSeries (Fin n ⊕ Fin 0) E.Q)) :=
-  hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _
+  hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _
 
 theorem pointExpansion_eq_subst_modelCoordSeries [Fact p.Prime] [CharP P p] [CharP E.Q p] (hroot : ∀ x : P, ∃ y, y ^ p = x)
     (Y : TaylorData L) (h : Y.S.M) : Y.Φ h = subst (modelCoordSeries Y) (Y.S.Φ h) := by

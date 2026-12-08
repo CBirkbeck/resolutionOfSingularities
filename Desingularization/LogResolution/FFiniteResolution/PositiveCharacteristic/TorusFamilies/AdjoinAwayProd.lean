@@ -13,7 +13,7 @@ section
 variable (i : K →ₐ[k] L) (W : Subalgebra k K) {ι : Type} [Fintype ι] (v : ι → L)
 
 theorem map_sup_adjoin_le_adjoinAwayProd : W.map i ⊔ Algebra.adjoin k (Set.range v) ≤ adjoinAwayProd i W v :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem prod_inv_mem_adjoinAwayProd : (∏ a, v a)⁻¹ ∈ adjoinAwayProd i W v := Algebra.subset_adjoin (Or.inr rfl)
 

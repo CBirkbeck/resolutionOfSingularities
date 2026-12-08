@@ -94,7 +94,7 @@ end FunctionFieldModels.PullbackIdeal
 
 open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ModelSchemeProperties.FunctionFieldModels.PullbackIdeal Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IdealSheaves.AffineCharts
 
-theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IsPrincipalAtIffStalkIdealIsPrincipal k := by
+theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IsPrincipalAtIffStalkIdealIsPrincipal k := by
   intro K _ _ S _ M I x
   unfold IsPrincipalAt
   rw [idealOfSheaf_point]
@@ -117,7 +117,7 @@ theorem isPrincipalAtIffStalkIdealIsPrincipal_of_specAxioms (k : Type u) [CommRi
     rw [Set.image_singleton] at this
     exact this
 
-theorem idealOfSheafComapEqPullback_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IdealOfSheafComapEqPullback k := by
+theorem idealOfSheafComapEqPullback_of_specAxioms (k : Type u) [CommRing k] [IsNoetherianRing k] (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : IdealOfSheafComapEqPullback k := by
   intro K _ _ S S' _ _ M M' f I hC hD w
   have hset : {g | ∃ R ∈ M.pointSpace, Dominates (M'.point w) R ∧ g ∈ M.idealOfSheaf I R} = M.idealOfSheaf I (M.point (f.base w)) := by
     ext g

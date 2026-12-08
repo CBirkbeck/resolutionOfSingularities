@@ -156,7 +156,7 @@ lemma coeff_eq_zero_of_sum_pow_mul_ker_eq_zero (L : Module.End (ZMod p) R) (hL :
 
 lemma exists_eq_sum_pow_mul_ker_of_iterate_eq_zero (A : Subring R) (L : Module.End (ZMod p) R)
     (hL : ∀ x y, L (x * y) = x * L y + y * L x) (τ : R) (hLτ : L τ = 1)
-    (hLnat : ∀ n : ℕ, L n = 0) (hfact : ∀ n < p, IsUnit (n.factorial : R))
+    (_ : ∀ n : ℕ, L n = 0) (hfact : ∀ n < p, IsUnit (n.factorial : R))
     (hA : ∀ f ∈ A, L f ∈ A) (hτA : τ ∈ A) (hpow : ∀ b : R, b ^ p ∈ A)
     (hLp : ∀ b : R, L (b ^ p) = 0) :
     ∀ n ≤ p, ∀ f ∈ A, (L ^ n) f = 0 → ∃ c : Fin p → R, (∀ k, c k ∈ A ∧ L (c k) = 0) ∧

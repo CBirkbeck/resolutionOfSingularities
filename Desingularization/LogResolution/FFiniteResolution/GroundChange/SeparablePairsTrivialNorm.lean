@@ -508,7 +508,7 @@ def FrameValsAndKernelEqIdeal : Prop := ForallDescentLevel k p .top fun {_ _ _ _
     ∀ G : MvPowerSeries (Fin Δ.Fr.m) Y.T.K', Desingularization.NonarchimedeanAnalysis.IsRestricted G →
       (evalFrame Y.T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) G = 0 ↔ Δ.Fr.MemIdealRelationsAtZeroWithUnit G)
 
-def ExistsSeparablePairsOfTrivialNorm : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def ExistsSeparablePairsOfTrivialNorm : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
   DeckTransformProperties Y.S₀ hj → ∀ (F : CoeffFrame Y.T.toGroundSetting) (Δ : FrameDatum F), Y.T.toUltrametricSetting.OrthonormalOverUnitBall → Δ.IsWound →
     ∀ (B : Subfield Y.T.K') (tK : Fin j → Y.T.K') (aK : Matrix (Fin F.M1) (Fin F.M) Y.T.K')
       (mmK : Matrix (Fin F.M) (Fin F.M) Y.T.K'),
@@ -714,7 +714,7 @@ def ExistsGaussVariable : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _
   ∃ T : P, 0 < ‖T‖ ∧ ‖T‖ < 1 ∧ ∀ (m : ℕ) (g : Fin m → Y.T.K'),
     ‖∑ i, (g i : P) * T ^ (i : ℕ)‖ = ⨆ i, ‖(g i : P)‖ * ‖T‖ ^ (i : ℕ)
 
-def TriviallyNormedHasOrthonormalPBasis : Prop := ForallDescentLevel k p .top fun {K P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
+def TriviallyNormedHasOrthonormalPBasis : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ G η _ t j hj} s e' Y => e' = 0 → j = s →
   ∀ B : Subfield Y.T.K', (B : Set Y.T.K') = closure ((Subfield.closure ({y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
       {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))}) : Set Y.T.K')) →
     (∀ x ∈ B, x ≠ 0 → ‖x‖ = 1) →

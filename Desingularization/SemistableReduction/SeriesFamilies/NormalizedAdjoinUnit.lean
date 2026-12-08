@@ -44,7 +44,7 @@ lemma normalizedAdjoinUnit_eq_normalize_adjoinParamUnit (hB : SubalgebraSpectrum
       · exact le_normalize _ (Algebra.subset_adjoin (Or.inr (Or.inr rfl)))
     exact normalize_le_of_isNormal hB (isNormal_normalize hB _) hle
 
-lemma param_mem_normalizedAdjoinUnit (hB : SubalgebraSpectrumProperties k) {i : K →ₐ[k] K'} {C : Subalgebra k K} {μ : K'} {M : ℕ} (hM : 0 < M) {c : K}
+lemma param_mem_normalizedAdjoinUnit (_ : SubalgebraSpectrumProperties k) {i : K →ₐ[k] K'} {C : Subalgebra k K} {μ : K'} {M : ℕ} (hM : 0 < M) {c : K}
     (hc : c ≠ 0) (hcinv : c⁻¹ ∈ C) : μ ∈ normalizedAdjoinUnit i C (μ ^ M * i c) :=
   Algebra.subset_adjoin (isIntegral_param_adjoin_unit hM hc hcinv)
 

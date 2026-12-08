@@ -19,7 +19,7 @@ theorem mem_preimage {R : Subalgebra Λ M} {z : L} : z ∈ preimage ρ R ↔ ∃
   · rintro ⟨hz, h⟩
     exact ⟨⟨z, hz⟩, h, rfl⟩
 
-theorem preimage_le (R : Subalgebra Λ M) : preimage ρ R ≤ η := fun z hz => ((mem_preimage ρ).1 hz).1
+theorem preimage_le (R : Subalgebra Λ M) : preimage ρ R ≤ η := fun _ hz => ((mem_preimage ρ).1 hz).1
 
 theorem apply_inv {z : L} (hz : z ∈ η) (hz' : z⁻¹ ∈ η) (hne : z ≠ 0) : ρ ⟨z⁻¹, hz'⟩ = (ρ ⟨z, hz⟩)⁻¹ := by
   apply eq_inv_of_mul_eq_one_right

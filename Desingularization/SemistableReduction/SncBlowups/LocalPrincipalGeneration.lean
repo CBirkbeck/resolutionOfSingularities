@@ -56,7 +56,7 @@ theorem exists_isUnitIn_forall_eq_spanIn_singleton (hB : SubalgebraSpectrumPrope
     fun R' hR' hU i => ht i R' hR' ?_⟩
   exact isUnitIn_of_isUnitIn_prod Finset.univ f (fun j _ => le_of_mem_spec hR' (hfA j)) hU (Finset.mem_univ i)
 
-theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+theorem le_away (A : Subalgebra k K) (f : K) : A ≤ away A f := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem exists_isChart_isGeneratedOn_singleton (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) {W : Desingularization.LogRegularModels.Model k K} (hW : Desingularization.LogRegularModels.IsNormalVariety W) {R : Subalgebra k K}
     (hRW : R ∈ W) {φ π : Desingularization.LogRegularModels.IdealSheaf k K} {r : ℕ} {E : Fin r → Desingularization.LogRegularModels.IdealSheaf k K} (hφ : Desingularization.LogRegularModels.IsCoherentIdeal W φ) (hπ : Desingularization.LogRegularModels.IsCoherentIdeal W π)

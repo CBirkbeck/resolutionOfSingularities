@@ -62,7 +62,7 @@ theorem ord_one (hL : OrdIsMonoidValuation k) (hGS : StarSubdivisionSetting T π
 theorem eq_zero_of_isUnitIn_of_components_subset (hL : OrdIsMonoidValuation k) (hCC : LogChartComponentsAreFacets k T) (hGS : StarSubdivisionSetting T πb V η) {A : Subalgebra k K}
     {r c d : ℕ} {e : Fin r → Kˣ} {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K}
     {a₀ : Fin r → ℤ} (hch : IsToricLogChart T (πb) A e Q y W a₀) (hAV : spec A ⊆ V) {R R₂ : Subalgebra k K}
-    (hRA : R ∈ spec A) (hR₂A : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
+    (hRA : R ∈ spec A) (_ : R₂ ∈ spec A) (hpt : ∀ a ∈ Q, IsUnitIn R (laurentMonomial e a) → a = 0)
     (hc : components V (πb) R ⊆ components V (πb) R₂) :
     ∀ a ∈ Q, IsUnitIn R₂ (laurentMonomial e a) → a = 0 := by
   obtain ⟨h1, -, -, h4⟩ := hCC K (πb) V A r c d e Q y W a₀ hGS.var hch hAV R hRA

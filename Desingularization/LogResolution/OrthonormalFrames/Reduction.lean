@@ -32,7 +32,7 @@ theorem reduction_mul {σ : Type} [DecidableEq σ] {F G : MvPowerSeries σ Q} (h
   rw [residue_mul (hF _) (hG _)]
   rfl
 
-theorem reduction_C {σ : Type} {a : Q} (ha : ‖a‖ ≤ 1) : reduction (C a : MvPowerSeries σ Q) = C (residue a) := by
+theorem reduction_C {σ : Type} {a : Q} (_ : ‖a‖ ≤ 1) : reduction (C a : MvPowerSeries σ Q) = C (residue a) := by
   classical
   ext I
   change residue (coeff I (C a : MvPowerSeries σ Q)) = coeff I (C (residue a))

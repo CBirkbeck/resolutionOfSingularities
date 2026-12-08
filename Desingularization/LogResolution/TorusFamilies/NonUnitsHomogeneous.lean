@@ -45,7 +45,7 @@ theorem neg_mem_nonUnits (hb : LocalizationAxioms k') {S : Subalgebra k' L} (hlo
 
 theorem zero_mem_nonUnits (S : Subalgebra k' L) : (0 : L) ∈ Desingularization.LogRegularModels.nonUnits S := ⟨S.zero_mem, fun h => h.2.1 rfl⟩
 
-theorem isUnitIn_of_sub_mem_nonUnits (hb : LocalizationAxioms k') {S : Subalgebra k' L} (hloc : IsLocalSubring S) {u e : L} (hu : Desingularization.LogRegularModels.IsUnitIn S u) (he : e ∈ S)
+theorem isUnitIn_of_sub_mem_nonUnits (hb : LocalizationAxioms k') {S : Subalgebra k' L} (hloc : IsLocalSubring S) {u e : L} (hu : Desingularization.LogRegularModels.IsUnitIn S u) (_ : e ∈ S)
     (hue : u - e ∈ Desingularization.LogRegularModels.nonUnits S) : Desingularization.LogRegularModels.IsUnitIn S e := by
   have h1 : (u - e) * u⁻¹ ∈ Desingularization.LogRegularModels.nonUnits S := by rw [mul_comm]; exact mul_mem_nonUnits hb hloc hu.2.2 hue
   rcases hloc _ h1.1 with h | h

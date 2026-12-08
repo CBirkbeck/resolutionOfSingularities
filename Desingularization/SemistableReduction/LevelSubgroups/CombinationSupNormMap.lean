@@ -9,7 +9,7 @@ variable {E : Type*} [NormedField E] [IsUltrametricDist E] {ι : Type*} [Nonempt
 include hB
 
 theorem combinationSupNorm_map_le (F : Subfield E) (hF : IsComplete (F : Set E)) (e : E ≃+* E)
-    (hiso : ∀ x, ‖e x‖ = ‖x‖) (heF : ∀ x ∈ F, e x ∈ F) (hAF : ∀ s I, A s I ∈ F)
+    (hiso : ∀ x, ‖e x‖ = ‖x‖) (_ : ∀ x ∈ F, e x ∈ F) (hAF : ∀ s I, A s I ∈ F)
     (hinv : ∀ x : Fin r → E, (∀ s, x s ∈ F) → combinationSupNorm A (fun s => e (x s)) = combinationSupNorm A x) (c : Fin r → E) :
     combinationSupNorm A (fun s => e (c s)) ≤ combinationSupNorm A c := by
   have key : ∀ θ : ℝ, 0 < θ → θ < 1 → θ * combinationSupNorm A (fun s => e (c s)) ≤ combinationSupNorm A c := by

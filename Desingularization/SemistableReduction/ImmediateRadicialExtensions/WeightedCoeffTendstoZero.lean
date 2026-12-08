@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def WeightedCoeffTendstoZero (Λ : ℝ) (f : PowerSeries P) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N, ∀ m, N ≤ m → ‖PowerSeries.coeff m f‖ * Λ ^ m ≤ ε
 
-theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSeries P} {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B)
+theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSeries P} {A B : ℝ} (hA : 0 ≤ A) (_ : 0 ≤ B)
     (hf : GaussBound Λ f A) (hg : GaussBound Λ g B) (hfn : WeightedCoeffTendstoZero Λ f) (hgn : WeightedCoeffTendstoZero Λ g) : WeightedCoeffTendstoZero Λ (f * g) := by
   intro ε hε
   set M := max A B + 1

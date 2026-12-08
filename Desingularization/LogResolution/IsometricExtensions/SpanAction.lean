@@ -168,7 +168,7 @@ noncomputable def FiniteSumRep.twistedValue (g : P ≃ₐ[k] P) (ρ : FiniteSumR
 
 lemma sum_smul_mem_spanRange {ι : Type} [Fintype ι] (c : ι → P) (h : ι → L) :
     ∑ i, c i • Ψ (h i) ∈ spanRange Ψ :=
-  Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (mem_spanRange Ψ _)
+  Submodule.sum_mem _ fun _ _ => Submodule.smul_mem _ _ (mem_spanRange Ψ _)
 
 lemma exists_toSeries_eq {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ) : ∃ ρ : FiniteSumRep L P, ρ.toSeries Ψ = x := by
   induction hx using Submodule.span_induction with
@@ -292,7 +292,7 @@ lemma preservesSupNorm_mul {g₁ g₂ : P ≃ₐ[k] P} (h₁ : PreservesSupNorm 
   rw [← h₂ r c h, ← h₁ r (fun s => g₂ (c s)) h]; rfl
 
 omit [IsUltrametricDist P] in
-lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun r c h => rfl
+lemma preservesSupNorm_one : PreservesSupNorm Ψ (1 : P ≃ₐ[k] P) := fun _ _ _ => rfl
 
 omit [IsUltrametricDist P] in
 lemma preservesSupNorm_inv {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) : PreservesSupNorm Ψ g⁻¹ := by

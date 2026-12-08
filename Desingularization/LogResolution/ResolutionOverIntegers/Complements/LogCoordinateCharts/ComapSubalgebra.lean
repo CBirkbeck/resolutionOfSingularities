@@ -19,7 +19,7 @@ theorem mem_comap {R : Subalgebra Λ M} {x : L} : x ∈ preimageSubalgebra ρ R 
   · rintro ⟨h, hx⟩
     exact ⟨⟨x, h⟩, hx, rfl⟩
 
-theorem comap_le {R : Subalgebra Λ M} : preimageSubalgebra ρ R ≤ ξ := fun x hx => (mem_comap.1 hx).1
+theorem comap_le {R : Subalgebra Λ M} : preimageSubalgebra ρ R ≤ ξ := fun _ hx => (mem_comap.1 hx).1
 
 theorem exists_inv_mem_and_map_inv_of_ne_zero (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L)) {x : ξ} (h : ρ x ≠ 0) :
     ∃ hi : (x : L)⁻¹ ∈ ξ, ρ ⟨_, hi⟩ = (ρ x)⁻¹ := by

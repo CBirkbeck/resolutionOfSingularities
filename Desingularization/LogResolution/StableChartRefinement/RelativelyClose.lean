@@ -74,7 +74,7 @@ theorem eq_of_liesOver (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (P
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_liesOver (hB : IsLargeHahnField k Ω) [CompleteSpace Ω]
     (hGaussTupleAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
-    (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) : ∃ P, LiesOver Z π P := by
+    (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (_ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) : ∃ P, LiesOver Z π P := by
   refine ⟨((extendedSecondChartPoint hB Z hGaussTupleAdjoin hGQ π).comp (Subalgebra.inclusion centerSubalgebraAdjoin_firstChart_le_secondChart), fun i => π ⟨allGaussVars Z i, variables_mem_centerSubalgebraAdjoin Z i⟩),
     ⟨⟨fun f f₀ f₁ hf e0 e1 => ?_, fun i f₀ f₁ e0 e1 => ?_⟩, fun i f hf => ?_⟩⟩
   · have h2 : (f : Ω) ∈ X.C₂.R := centerRing_firstChart_le_secondChart X hf

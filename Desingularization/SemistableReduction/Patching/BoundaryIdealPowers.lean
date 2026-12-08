@@ -91,7 +91,7 @@ theorem restriction_unique {K' : Type u} [Field K'] [Algebra k K'] {i : K →ₐ
 end IdealNormAtCenter
 
 omit [Desingularization.PerfectBaseField k] in
-theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s a b, A.F.IsAdmissibleIdeal A.space s → A.F.IsAdmissibleIdeal A.space a → A.F.IsAdmissibleIdeal A.space b → ∀ w ∈ A.F.tube A.space,
     (A.ModelBoundsTaylorNorm s (mulIdeal a b) w ↔ A.ModelBoundsTaylorNorm s a w ∧ A.ModelBoundsTaylorNorm s b w) ∧ (A.ModelBoundsTaylorNorm s a w → A.ModelBoundsTaylorNorm s b w → A.ModelBoundsTaylorNorm s (addIdeal a b) w) ∧
     (∀ n, 0 < n → (A.ModelBoundsTaylorNorm s (powIdeal a n) w ↔ A.ModelBoundsTaylorNorm s a w)) ∧ (A.ModelBoundsTaylorNorm s A.unitIdeal w ↔ IsLogRegularAtCenterOnBlowup A.F s w) ∧ (A.ModelBoundsTaylorNorm s a w → IsLogRegularAtCenterOnBlowup A.F s w) ∧
@@ -125,7 +125,7 @@ theorem modelBoundsTaylorNorm_mul_add_pow (L : LocalAlgebraInputs k) (D : Taylor
       ⟨fun h => absurd (sg _ q1 h) hg, fun h => absurd h hg⟩, sg a ha, last⟩
 
 omit [Desingularization.PerfectBaseField k] in
-theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k) s, A.F.IsAdmissibleIdeal A.space s → ∀ w ∈ A.F.link, IsLogRegularAtCenterOnBlowup A.F s w → ∃ η ∈ A.F.link, ∀ J, A.F.IsAdmissibleIdeal A.space J →
     (A.ModelBoundsTaylorNorm s J w ↔ A.idealNorm J η = A.idealNorm J w) := by
   intro A s hs w hw hg
@@ -136,7 +136,7 @@ theorem exists_modelBoundsTaylorNorm_iff_idealNorm_eq (L : LocalAlgebraInputs k)
   rw [(hk _ hπq).1.1 hsee]; exact hw.2
 
 omit [Desingularization.PerfectBaseField k] in
-theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k) :
+theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (_ : TaylorNormNumericalProperties k) (_ : CenterPrincipalityOpennessProperties k) (_ : GaussPointOfBallExists k) (_ : CubeProperties k) (_ : CubePreservesGood k) :
     ∀ (A : LocalizedFrame k), A.IsStable A.unitIdeal ∧ A.IsStable A.F.π ∧ ∀ a b, A.IsStable a → A.IsStable b → A.IsStable (mulIdeal a b) ∧ A.IsStable (addIdeal a b) ∧
     ∀ n, A.IsStable (powIdeal a n) := by
   intro A
@@ -145,7 +145,7 @@ theorem isStable_one_boundaryIdeal_mul_add_pow (L : LocalAlgebraInputs k) (D : T
   rw [IdealNormAtCenter.one_eq_powIdeal_zero]; exact (so.2 _ _ so.1 so.1).2.2 0
 
 omit [Desingularization.PerfectBaseField k] in
-theorem modelBoundsTaylorNorm_pullback_iff_of_restriction (L : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (Cn : CenterPrincipalityOpennessProperties k) (Bp : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k)
+theorem modelBoundsTaylorNorm_pullback_iff_of_restriction (_ : LocalAlgebraInputs k) (D : TaylorNormNumericalProperties k) (_ : CenterPrincipalityOpennessProperties k) (_ : GaussPointOfBallExists k) (h1 : CubeProperties k) (h2 : CubePreservesGood k)
     (hq : ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →
       ∀ J, A.F.IsAdmissibleIdeal A.space J → B.F.IsAdmissibleIdeal B.space (pullAlong i A.space J)) :
     ∀ (A B : LocalizedFrame k) (i : A.K →ₐ[k] B.K) (ι : Type) [Fintype ι] (v : ι → B.K) (N : ι → ℕ), IsCube A B i v N →

@@ -172,7 +172,7 @@ theorem idealNorm_nonneg (L : CommutativeAlgebraHypotheses k) (A : LocalizedFram
   obtain ⟨R, hR, hc⟩ := hw.2.2
   exact (L.valuation_point.norm_ops A.F.var ha.1.1 ha.1.1 ⟨R, hR, hc⟩).2.2.2.2.1
 
-theorem le_of_pow_mul_eq_of_le {g nb na e : ℝ} {M : ℕ} (hM : 0 < M) (g0 : 0 ≤ g) (g1 : g ≤ 1) (nb0 : 0 ≤ nb) (nb1 : nb ≤ 1)
+theorem le_of_pow_mul_eq_of_le {g nb na e : ℝ} {M : ℕ} (hM : 0 < M) (g0 : 0 ≤ g) (g1 : g ≤ 1) (_ : 0 ≤ nb) (nb1 : nb ≤ 1)
     (he : g ^ M * nb = na) (hna : e ≤ na) : e ≤ g := by
   have h1 : g ^ M ≤ g := pow_le_of_le_one g0 g1 hM.ne'
   have h2 : g ^ M * nb ≤ g ^ M := mul_le_of_le_one_right (pow_nonneg g0 _) nb1

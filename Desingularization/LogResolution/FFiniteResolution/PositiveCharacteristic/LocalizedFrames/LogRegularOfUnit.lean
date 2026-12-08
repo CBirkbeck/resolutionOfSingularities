@@ -11,7 +11,7 @@ universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem isLogRegular_of_isUnitIn (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K}
+theorem isLogRegular_of_isUnitIn (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (_ : FamilyHypotheses k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K}
     {T : B.K} {N : ℕ} {s : IdealSheaf k A.K} {V : BirationalSpace k A.K} {H a b c : IdealSheaf k A.K} {M e : ℕ}
     (hcube : IsCubeOneVariable A B i T N) (hrad : IsRadiusFunction A s V H a b c M e) :
     ∀ z ∈ roundSpace A B i T s V a b c M, IsUnitIn z T → IsLogRegular B.boundaryIdeal z ∧

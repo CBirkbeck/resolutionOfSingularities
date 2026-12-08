@@ -25,7 +25,7 @@ variable {ex} (hr : ∀ h, Desingularization.NonarchimedeanAnalysis.IsRestricted
 include hr
 
 lemma isRestricted_sum_smul {r : ℕ} (c : Fin r → Q) (h : Fin r → L) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ s, c s • ex (h s)) :=
-  isRestricted_sum _ _ fun s _ => isRestricted_smul _ (hr _)
+  isRestricted_sum _ _ fun _ _ => isRestricted_smul _ (hr _)
 
 lemma hasBoundedCoeffs_sum_smul {r : ℕ} (c : Fin r → Q) (h : Fin r → L) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • ex (h s)) :=
   hasBoundedCoeffs_of_isRestricted (isRestricted_sum_smul hr c h)

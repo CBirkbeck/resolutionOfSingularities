@@ -39,7 +39,7 @@ theorem eq_of_isRoot_of_coeffsClose {g g₀ : Polynomial Ω} {β : ℝ} {ϑ z₁
     by_contra h5; push Not at h5; nlinarith) (norm_nonneg _)
   exact sub_eq_zero.1 (norm_eq_zero.1 h4)
 
-theorem norm_div_sub_div_le {a a' b b' : Ω} {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ : θ < 1) (hb' : b' ≠ 0)
+theorem norm_div_sub_div_le {a a' b b' : Ω} {θ : ℝ} (_ : 0 ≤ θ) (hθ : θ < 1) (hb' : b' ≠ 0)
     (ha : ‖a - a'‖ ≤ θ * ‖a'‖) (hb : ‖b - b'‖ ≤ θ * ‖b'‖) : ‖a / b - a' / b'‖ ≤ θ * ‖a' / b'‖ := by
   have hb'p : 0 < ‖b'‖ := norm_pos_iff.2 hb'
   have hbn : ‖b‖ = ‖b'‖ := norm_eq_of_norm_sub_lt_norm (hb.trans_lt (by nlinarith))

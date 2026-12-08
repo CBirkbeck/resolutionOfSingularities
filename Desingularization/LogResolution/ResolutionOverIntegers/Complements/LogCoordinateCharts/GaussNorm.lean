@@ -125,7 +125,7 @@ theorem gaussNorm_X : gaussNormResidue w ρ X = ρ := by
   rw [Polynomial.map_X, ← Polynomial.monomial_one_one_eq_X, gaussNorm_monomial, map_one, one_mul, pow_one]
 
 theorem gaussNorm_eq_zero_iff (hρ : 0 < ρ) (P : (w.R)[X]) : gaussNormResidue w ρ P = 0 ↔ P.map (IsLocalRing.residue w.R) = 0 :=
-  Polynomial.gaussNorm_eq_zero_iff _ _ (fun x hx => (AbsoluteValue.eq_zero _).1 hx) hρ
+  Polynomial.gaussNorm_eq_zero_iff _ _ (fun _ hx => (AbsoluteValue.eq_zero _).1 hx) hρ
 
 theorem exists_toFun_coeff_ne_zero_of_gaussNorm_ne_zero (hρ : 0 < ρ) {P : (w.R)[X]} (h : gaussNormResidue w ρ P ≠ 0) : ∃ i, w.v (P.coeff i : K) ≠ 0 := by
   rw [Ne, gaussNorm_eq_zero_iff hρ] at h

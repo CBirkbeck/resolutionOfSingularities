@@ -22,7 +22,7 @@ omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := fun x hx =>
   Algebra.subset_adjoin (isIntegral_algebraMap (R := A) (x := ⟨x, hx⟩))
 
-theorem mem_normalizedBlowup_normalizedBlowup_of_dominates (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hi : IdealSheafProperties k) (hv : VarietyProperties k) (hn : NormalizedBlowupProperties k) {X : PointSpace k K} (hX : IsNormalVariety X)
+theorem mem_normalizedBlowup_normalizedBlowup_of_dominates (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hi : IdealSheafProperties k) (_ : VarietyProperties k) (hn : NormalizedBlowupProperties k) {X : PointSpace k K} (hX : IsNormalVariety X)
     {I m : IdealSheaf k K} (hI : IsCoherentIdeal X I) (hm : IsCoherentIdeal X m) {R₀ R R' : Subalgebra k K} (h0 : R₀ ∈ X) (hR : R ∈ normalizedBlowup X I)
     (hRR0 : Dominates R R₀) (hR' : R' ∈ normalizedBlowup X m) (hdom : Dominates R' R) : R' ∈ normalizedBlowup (normalizedBlowup X I) (pullback X m) := by
   have hVv := (hn.var hX hI).1

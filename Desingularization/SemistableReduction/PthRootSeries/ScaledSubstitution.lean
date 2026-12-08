@@ -68,7 +68,7 @@ lemma evalAt_jacobian_C_mul_ne_zero {y : Fin j → P} (hy : Desingularization.No
 
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma coeffsNormLeOne_C_mul_of_norm_mul_le_one {β' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {Cb : ℝ} (hCb : ∀ m I, ‖coeff I (β' m)‖ ≤ Cb) {κ : P}
-    (hκ : ‖κ‖ * Cb ≤ 1) (hκ0 : 0 ≤ Cb) (m : Fin j) : CoeffsNormLeOne (C κ * β' m) := fun I => by
+    (hκ : ‖κ‖ * Cb ≤ 1) (_ : 0 ≤ Cb) (m : Fin j) : CoeffsNormLeOne (C κ * β' m) := fun I => by
   rw [coeff_C_mul, norm_mul]
   exact (mul_le_mul_of_nonneg_left (hCb m I) (norm_nonneg _)).trans hκ
 

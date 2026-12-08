@@ -18,7 +18,7 @@ theorem mem_separableClosureField_iff {κ₀ : IntermediateField k Ω} {a : Ω} 
   unfold separableClosureField
   rw [mem_restrictScalars, mem_separableClosure_iff]
 
-theorem le_separableClosureField (κ₀ : IntermediateField k Ω) : κ₀ ≤ separableClosureField κ₀ := fun a ha =>
+theorem le_separableClosureField (κ₀ : IntermediateField k Ω) : κ₀ ≤ separableClosureField κ₀ := fun _ ha =>
   mem_separableClosureField_iff.2 (HenselizationClosureDistance.isSeparable_of_mem κ₀ ha)
 
 theorem mem_separableClosureField_of_isSeparable {κ₀ : IntermediateField k Ω} {a : Ω} (h : IsSeparable (separableClosureField κ₀) a) : a ∈ separableClosureField κ₀ := by
@@ -28,7 +28,7 @@ theorem mem_separableClosureField_of_isSeparable {κ₀ : IntermediateField k Ω
 variable {w : Valuation Ω ℝ≥0}
 
 theorem valuation_eq_one_of_mem_separableClosureField {κ₀ : IntermediateField k Ω} (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) :
-    ∀ c ∈ separableClosureField κ₀, c ≠ 0 → w c = 1 := fun c hc hc0 =>
+    ∀ c ∈ separableClosureField κ₀, c ≠ 0 → w c = 1 := fun _ hc hc0 =>
   HenselizationCompletion.valuation_eq_one_of_isIntegral hκ₀ (mem_separableClosureField_iff.1 hc).isIntegral hc0
 
 theorem prod_zpow_ne_zero {r : ℕ} {x : Fin r → Ω} (hx : ∀ i, x i ≠ 0) (a : Fin r → ℤ) :

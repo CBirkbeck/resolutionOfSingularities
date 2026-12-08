@@ -10,7 +10,7 @@ open Desingularization.LogResolution.LocalMonomialization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω]
 
-lemma aeval_eq_zero_of_aeval_minpoly_eq_zero (F : IntermediateField k Ω) (τ τ' : Ω) (hτ : IsIntegral F τ)
+lemma aeval_eq_zero_of_aeval_minpoly_eq_zero (F : IntermediateField k Ω) (τ τ' : Ω) (_ : IsIntegral F τ)
     (hτ' : aeval τ' (minpoly F τ) = 0) (g : F[X]) (hg : aeval τ g = 0) : aeval τ' g = 0 := by
   obtain ⟨r, rfl⟩ := minpoly.dvd F τ hg
   rw [map_mul, hτ', zero_mul]

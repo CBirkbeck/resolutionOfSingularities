@@ -108,7 +108,7 @@ lemma hassePartialSum_zero_succ_eq_of_factor (h0 : a 0 = -(z * b 0)) (hs : ∀ j
     simp only [Nat.choose_zero_right, Nat.cast_one]
     ring
 
-lemma hassePartialSum_succ_succ_eq_of_factor (h0 : a 0 = -(z * b 0)) (hs : ∀ j, a (j + 1) = b j - z * b (j + 1)) (s M : ℕ) :
+lemma hassePartialSum_succ_succ_eq_of_factor (_ : a 0 = -(z * b 0)) (hs : ∀ j, a (j + 1) = b j - z * b (j + 1)) (s M : ℕ) :
     hassePartialSum a y (s + 1) (M + 1) = (y - z) * hassePartialSum b y (s + 1) M + y * hassePartialSum b y s M
       - z * ((M.choose (s + 1) : Ω) * (b M * y ^ M)) := by
   induction M with

@@ -8,7 +8,7 @@ universe u
 
 theorem resolutionNearStratumClosure_of_sncOnFiniteChartCover {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k)
     (hIc : IntegralClosureProperties k) (hN2 : NormalizedBlowupUniversalProperties k) (hSO : StableUnderIdealOps k) (hRE : ExistsRestrictionToClosure k) (hRestrictResolvable : RestrictionIsResolvableOfCoherent k) (hRS : StableIdealsRestrict k)
-    (hES : SncModelOfResolvable k) (hSG : RestrictionLogRegularNearNbhd k) (hGS : SncOnFiniteChartCover k) (hStrictlyStableIdealProperties : StrictlyStableIdealProperties k) (hCB : TransverseCutProperties k)
+    (hES : SncModelOfResolvable k) (hSG : RestrictionLogRegularNearNbhd k) (hGS : SncOnFiniteChartCover k) (hStrictlyStableIdealProperties : StrictlyStableIdealProperties k) (_ : TransverseCutProperties k)
     (hMonomialIdealProperties : MonomialIdealProperties k) : ResolutionNearStratumClosure k := by
   intro A ξ r c m s E φ σ hS hc0 hs hcod hsm
   have hX : IsNormalSeparatedVariety A.space := A.F.var

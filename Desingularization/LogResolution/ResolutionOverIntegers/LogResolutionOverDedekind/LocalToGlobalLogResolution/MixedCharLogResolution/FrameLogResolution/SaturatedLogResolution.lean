@@ -12,7 +12,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
-def IsFiberSaturated {j : ℕ} (F : EquivariantBoundaryVariety k K j) {m : ℕ} (D : Fin m → Set (Subalgebra k K)) : Prop :=
+def IsFiberSaturated {j : ℕ} (F : EquivariantBoundaryVariety k K j) {m : ℕ} (_ : Fin m → Set (Subalgebra k K)) : Prop :=
   IsRealizedByNormalScheme F
 
 end

@@ -16,19 +16,19 @@ theorem tensorNormFromSeparable (k : Type u) [iF : Field k] [iA : Desingularizat
     (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.orthonormalPBasis_properties.{u} k iF iA p iP iC) (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.clopen_contains_separable_locus.{u} k iF iA p iP iC)
     (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.ambient_algebraically_closed.{u} k iF iA p iP iC)
 
-theorem amalgamation_preservesOrthoPBasis (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem amalgamation_preservesOrthoPBasis (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames.AmalgamationPreservesOrthoPBasis.{u} p :=
   @Desingularization.SemistableReduction.AdditivePolynomials.amalgamationPreservesOrthoPBasis.{u} p iP
 
-theorem unipotentTower_basic_properties (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem unipotentTower_basic_properties (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AdditivePolynomials.UnitriangularTowersAndMonicTriangularBases.{u} :=
   Desingularization.SemistableReduction.AdditivePolynomials.unitriangularTowersAndMonicTriangularBases.{u}
 
-theorem exists_characterVanishingOnStabilizer (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_characterVanishingOnStabilizer (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AdditivePolynomials.ExistsCharacterVanishingOnStabilizer.{u} :=
   Desingularization.SemistableReduction.AdditivePolynomials.exists_character_vanishing_on_stabilizer.{u}
 
-theorem exists_characterSplitting (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_characterSplitting (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AdditivePolynomials.ExistsCharacterSplitting.{u} p :=
   @Desingularization.SemistableReduction.AdditivePolynomials.existsCharacterSplitting.{u} p iP
 
@@ -43,15 +43,15 @@ theorem frameDescendsFromImmediateExtension (k : Type u) [iF : Field k] [iA : De
     (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.exists_characterVanishingOnStabilizer.{u} k iF iA p iP iC) (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.exists_characterSplitting.{u} k iF iA p iP iC)
     (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.approxOfEmbeddingPairInvariance.{u} k iF iA p iP iC)
 
-theorem separableSubextension_unramified (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem separableSubextension_unramified (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AdditivePolynomials.SeparableSubextensionUnramified.{u} p :=
   @Desingularization.SemistableReduction.AdditivePolynomials.separableSubextensionUnramified.{u} p iP
 
-theorem exists_limitFrame_of_sphComplete (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_limitFrame_of_sphComplete (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AdditivePolynomials.ExistsLimitFrameOfSphComplete.{u} :=
   Desingularization.SemistableReduction.AdditivePolynomials.existsLimitFrameOfSphComplete.{u}
 
-theorem woundInvariance (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem woundInvariance (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AlgClosedValuedFields.UnipotentFrames.WoundInvariance.{u} p :=
   @Desingularization.SemistableReduction.AdditivePolynomials.woundInvariance.{u} p iP
 
@@ -59,15 +59,15 @@ theorem isWoundInvariance (k : Type u) [iF : Field k] [iA : Desingularization.Pe
     Desingularization.SemistableReduction.AdditivePolynomials.IsWoundInvariance.{u} p :=
   @Desingularization.SemistableReduction.AdditivePolynomials.isWoundInvariance_of_woundInvariance.{u} p iP (@Desingularization.SemistableReduction.AlgClosedValuedFields.FramesAndTaylorMaps.woundInvariance.{u} k iF iA p iP iC)
 
-theorem exists_denseOrthonormalFamily_of_simpleRoot (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_denseOrthonormalFamily_of_simpleRoot (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsDenseOrthonormalFamilyOfSimpleRoot.{u} :=
   Desingularization.SemistableReduction.AlgClosedValuedFields.existsDenseOrthonormalFamilyOfSimpleRoot.{u}
 
-theorem polynomialSolutionLattice_fg (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem polynomialSolutionLattice_fg (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AlgClosedValuedFields.PolynomialSolutionLatticeFG.{u} p :=
   @Desingularization.SemistableReduction.AlgClosedValuedFields.polynomialSolutionLatticeFG.{u} p iP
 
-theorem exists_bestApproximation (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
+theorem exists_bestApproximation (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p] :
     Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsBestApproximation.{u} :=
   Desingularization.SemistableReduction.AlgClosedValuedFields.existsBestApproximation.{u}
 

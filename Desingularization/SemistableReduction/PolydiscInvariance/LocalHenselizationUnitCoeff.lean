@@ -10,7 +10,7 @@ theorem exists_hasUnitCoeff_mul_eq_of_mem_localHenselization {k : Type u} [Field
     {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] [IsAlgClosed Ω] {N : ℕ}
     (η : Desingularization.LogRegularModels.SeminormPoint k K) (P : K →ₐ[k] Ω) (L : IntermediateField k Ω) (a : Fin N → Ω) (R₀ S : Subalgebra k K)
     (p : LocalPresentation k K) (e : Fin p.N ↪ Fin N) (C : LogCoordinateSystem η) (C' : MonomialChart (normValuation Ω) L) (hB : LargeField k Ω)
-    (hiso : IsIsometricEmbedding η P) (himg : IsImageField P L) (hG : IsGaussTuple (normValuation Ω) L.val a 1) (hcen : η.HasCenter R₀)
+    (hiso : IsIsometricEmbedding η P) (_ : IsImageField P L) (hG : IsGaussTuple (normValuation Ω) L.val a 1) (hcen : η.HasCenter R₀)
     (hM : MaximalIdealNormBounded η R₀) (hfam : IsFamilyAt η R₀ S p) (hle : R₀ ≤ C.R) (hrel : IsImageChart P C C')
     (ι : boundedAlgebraicSeriesAlgebra η (Fin N) →ₐ[k] Ω) (hι : IsIsometricEvaluation η P a ι) (f c : K)
     (hF : rename e (p.τ f) * MvPowerSeries.C c ∈ boundedAlgebraicSeriesAlgebra η (Fin N))

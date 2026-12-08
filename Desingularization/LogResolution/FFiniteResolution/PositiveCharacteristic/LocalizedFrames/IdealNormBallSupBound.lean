@@ -49,7 +49,7 @@ theorem isOpenIn_self (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace 
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem subset_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) :
-    ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenIn_self L hX) hJ hR).1
+    ∀ R ∈ X, J R ⊆ R := fun _ hR => (L.idls.at_pt (isOpenIn_self L hX) hJ hR).1
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealNorm_principalIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R₀ : Subalgebra k K} (hR₀ : R₀ ∈ X) {w : SeminormPoint k K}

@@ -82,7 +82,7 @@ theorem prod_fin_two_pow (t ω : Ω) (g : Fin 2 →₀ ℕ) : ∏ i, ![t, ω] i 
 theorem finsupp_fin_two_ext {g g' : Fin 2 →₀ ℕ} (h0 : g 0 = g' 0) (h1 : g 1 = g' 1) : g = g' :=
   Finsupp.ext fun i => by fin_cases i; exacts [h0, h1]
 
-theorem exists_hasSum_expansion_scaledSecondExtension [CompleteSpace Ω] (hL : HenselianValuesMemHenselization k Ω) (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
+theorem exists_hasSum_expansion_scaledSecondExtension [CompleteSpace Ω] (hL : HenselianValuesMemHenselization k Ω) (_ : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)
     (Z : LaterGaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k) (b : chartSubring X.C₁) :
     ∃ γ : (Fin 2 →₀ ℕ) → Ω, (∀ g, γ g ∈ closure (K : Set Ω)) ∧ Tendsto γ cofinite (𝓝 0) ∧
       HasSum (fun g => γ g * (secondNormalizerRatio Y ^ g 0 * gaussVariableDivParameter Z j ^ g 1)) (scaledSecondExtension Y (polynomialConstants Z j c) b) ∧

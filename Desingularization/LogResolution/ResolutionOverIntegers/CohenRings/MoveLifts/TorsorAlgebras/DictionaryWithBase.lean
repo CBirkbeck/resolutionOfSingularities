@@ -22,7 +22,7 @@ def ExistsOpenMovePointOnLinkedChart (Vp : PerfectCompleteValuation p O) (Λ kb 
     [FaithfulSMul Λ KV] [Algebra K₀ KV] [IsScalarTower Λ K₀ KV] {l : ℕ} (FV : EquivariantBoundaryVariety Λ KV l)
     (TD : TiltProductData Vp Λ kb red KV t l FV) (ek : IsSurjectiveReductionWithKernel p red t) (F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K₀ 0 p t) (N : ℕ)
     (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀.toEquivariantBoundaryVariety l KV) (V : PointSpace Λ KV) (Tv : IdealSheaf Λ KV) (r₀ : ℕ) (L : LinkedChart TD ek F₀ N X' V)
-    (τ : ZeroSectionNbhdMap L.CoordAlgebra L.tauData.cB.n) (hp : FV.p = p),
+    (τ : ZeroSectionNbhdMap L.CoordAlgebra L.tauData.cB.n) (_ : FV.p = p),
     FV.X = V → FV.G = X'.F.G → FV.π = pullback X'.F.X X'.F.π → 1 ≤ N → F₀.p = p → Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.IsBase F₀.toEquivariantBoundaryVariety (some N) →
     ExistsWittBase p red t → MonicPolynomialsHaveRoots Vp → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundedSeminormsArePullbacks Vp kb → UntiltFieldIsValued Vp → StandingHypotheses p F₀ X' V Vp N → 2 ≤ r₀ →
     (∀ R ∈ V, ∃ g, Tv R = spanIn R {g} ∧ pullback X'.F.X X'.F.π R = spanIn R {g ^ r₀}) → L.IsDescendedZeroSectionNbhdMap τ →

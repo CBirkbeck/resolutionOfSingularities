@@ -34,7 +34,7 @@ def laurentChartGenerators (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e�
 
 omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem unitCoordsProd_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) : unitCoordsProd z ∈ adjoinCoords A z :=
-  Subalgebra.prod_mem _ fun i _ => coord_mem_adjoinCoords A z _
+  Subalgebra.prod_mem _ fun _ _ => coord_mem_adjoinCoords A z _
 
 omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem unitCoordsProd_mul_inv_mem_adjoinCoords (A : Subalgebra Λ K) {e₁ e₂ : ℕ} (z : Fin (e₁ + e₂) → Kh) (hz0 : ∀ i, z i ≠ 0) (i : Fin e₁) :

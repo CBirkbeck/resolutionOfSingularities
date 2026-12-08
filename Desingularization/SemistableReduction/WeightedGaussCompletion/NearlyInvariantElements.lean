@@ -32,7 +32,7 @@ theorem isNearlyInvariant_inv {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x�
         gcongr
     _ = ‖a‖⁻¹ := by field_simp
 
-theorem isNearlyInvariant_eval {γ : F ≃+* F} (hγ : ∀ x, ‖γ x‖ = ‖x‖) {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
+theorem isNearlyInvariant_eval {γ : F ≃+* F} (_ : ∀ x, ‖γ x‖ = ‖x‖) {e : ℕ} (s : Fin e → F) (hs : ∀ i, γ (s i) = s i)
     (hs1 : ∀ i, ‖s i‖ ≤ 1) (P' : Subfield F) (hP : ∀ c ∈ P', IsNearlyInvariant γ c)
     (hG : ∀ G : MvPolynomial (Fin e) F, (∀ I, G.coeff I ∈ P') → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     (G : MvPolynomial (Fin e) F) (hGP : ∀ I, G.coeff I ∈ P') : IsNearlyInvariant γ (MvPolynomial.eval s G) := by

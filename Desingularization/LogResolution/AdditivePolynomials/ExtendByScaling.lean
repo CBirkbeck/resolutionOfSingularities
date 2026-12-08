@@ -42,7 +42,7 @@ theorem IsApproxLift.inUnitBall_div {y c : P} (hy : y ∈ A) (hc : c ∈ P₀) (
   · rw [div_eq_mul_inv]; exact A.mul_mem hy (H.h0A (P₀.inv_mem hc))
   · rw [norm_div]; exact div_le_one_of_le₀ hyc (norm_nonneg _)
 
-noncomputable def extendByScaling (H : IsApproxLift p P₀ N A z zs φ₁ ε) (y : P) : PowerSeries P :=
+noncomputable def extendByScaling (_ : IsApproxLift p P₀ N A z zs φ₁ ε) (y : P) : PowerSeries P :=
   PowerSeries.C (scalarOfNorm P₀ y) * limitLift p A z zs φ₁ (y / scalarOfNorm P₀ y)
 
 theorem IsApproxLift.extendByScaling_eq {y c : P} (hy : y ∈ A) (hc : c ∈ P₀) (hc0 : c ≠ 0) (hyc : ‖y‖ ≤ ‖c‖) :

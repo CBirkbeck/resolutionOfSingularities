@@ -47,7 +47,7 @@ theorem radicalIn_singleton_subset_of_mem_spanIn {R : Subalgebra k K} {x y : K} 
   obtain ⟨b, hb, hb'⟩ := mem_spanIn_singleton_iff.1 hn
   exact mem_spanIn_singleton_iff.2 ⟨b * a, R.mul_mem hb ha, by rw [hb']; ring⟩
 
-theorem radicalIn_singleton_subset_of_pow_mem_spanIn {R : Subalgebra k K} {x y : K} (N : ℕ) (hy : y ∈ R) (h : y ^ N ∈ spanIn R {x}) :
+theorem radicalIn_singleton_subset_of_pow_mem_spanIn {R : Subalgebra k K} {x y : K} (N : ℕ) (_ : y ∈ R) (h : y ^ N ∈ spanIn R {x}) :
     radicalIn R {y} ⊆ radicalIn R {x} := by
   rintro f ⟨hf, n, hn⟩
   refine ⟨hf, n * N, ?_⟩

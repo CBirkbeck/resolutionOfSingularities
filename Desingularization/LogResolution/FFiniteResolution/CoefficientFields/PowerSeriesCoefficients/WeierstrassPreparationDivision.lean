@@ -32,7 +32,7 @@ theorem valuation_le_of_tendsto {x : ℕ → Ω} {s : Ω} {B : ℝ≥0}
   exact lt_irrefl _ (h2.trans_lt (max_lt (hN N le_rfl) ((hB N).trans_lt h)))
 
 theorem valuation_le_of_valuationHasSum {a : ℕ → Ω} {s : Ω} {B : ℝ≥0} (hs : ValuationHasSum w a s) (hB : ∀ i, w (a i) ≤ B) : w s ≤ B :=
-  valuation_le_of_tendsto w hs fun M => w.map_sum_le fun i _ => hB i
+  valuation_le_of_tendsto w hs fun _ => w.map_sum_le fun i _ => hB i
 
 theorem valuation_sub_partialSum_le {a : ℕ → Ω} {s : Ω} {B : ℝ≥0} (hs : ValuationHasSum w a s) (M : ℕ) (hB : ∀ i, M ≤ i → w (a i) ≤ B) :
     w (s - ∑ i ∈ Finset.range M, a i) ≤ B := by
@@ -136,7 +136,7 @@ theorem mem_adicCompletion_of_valuationHasSum (hw : ∀ x : R, w (x : Ω) ≤ 1)
       f ∈ (Ideal.span {x : R | w (x : Ω) < 1}) ^ k)
     {a : ℕ → Ω} {s : Ω} (ha : ∀ i, a i ∈ adicCompletion w R) (hs : ValuationHasSum w a s) : s ∈ adicCompletion w R :=
   mem_adicCompletion_of_tendsto w R hinj (f := fun M => ∑ i ∈ Finset.range M, a i)
-    (fun M => (AdicCompletionMembership.completionSubring w R hw).sum_mem fun i _ => ha i) hs
+    (fun _ => (AdicCompletionMembership.completionSubring w R hw).sum_mem fun i _ => ha i) hs
 
 end
 

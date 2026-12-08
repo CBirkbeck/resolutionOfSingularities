@@ -46,7 +46,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 universe u
 
 theorem existsNormalizedBlowup (k : Type u) [CommRing k] [IsNoetherianRing k] (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart k)
-    (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsNormalizedBlowup k := by
+    (_ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.SpecAxioms k) : ExistsNormalizedBlowup k := by
   intro K _ _ S _ M J hJ hic
   exact FunctionFieldModels.NormalizedBlowupModel.exists_isNormalizedBlowup M hNF J hJ hic
 

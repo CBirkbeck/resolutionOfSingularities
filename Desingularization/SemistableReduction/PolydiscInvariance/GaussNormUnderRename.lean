@@ -60,7 +60,7 @@ theorem gaussNorm_rename_map_of_isRestriction {σ σ' : Type} {i : K →ₐ[k] K
       ⟨Desingularization.SemistableReduction.BallPresentations.gaussNorm w F, by rintro _ ⟨d', rfl⟩; exact hle d'⟩ _
   rwa [coeff_mapDomain_rename_map i e he, ← h.2] at this
 
-theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (hx : x ∈ w.R) (j : σ) :
+theorem gaussNorm_C_mul_one_add_X {σ : Type} [DecidableEq σ] (w : Desingularization.LogRegularModels.SeminormPoint k K) {x : K} (_ : x ∈ w.R) (j : σ) :
     Desingularization.SemistableReduction.BallPresentations.gaussNorm w (C x * (1 + X j) : MvPowerSeries σ K) = w.v x := by
   have hne : (0 : σ →₀ ℕ) ≠ Finsupp.single j 1 := fun h => by
     have := congrArg (fun f => f j) h; simp at this

@@ -9,7 +9,7 @@ theorem isNoetherianRing_and_isRegularLocalRing_iff_isRegularRing (T : Type u) [
     (IsNoetherianRing T ∧ ∀ (Q : Ideal T) [Q.IsPrime], IsRegularLocalRing (Localization.AtPrime Q)) ↔
       IsRegularRing T :=
   ⟨fun h => @IsRegularRing.mk _ _ h.1 (fun Q _ => h.2 Q),
-   fun h => ⟨inferInstance, fun Q _ => IsRegularRing.isRegularLocalRing_localization Q⟩⟩
+   fun _ => ⟨inferInstance, fun Q _ => IsRegularRing.isRegularLocalRing_localization Q⟩⟩
 
 theorem isRegularAlgebra_of_algEquiv {A B B' : Type u} [CommRing A] [CommRing B] [CommRing B']
     [Algebra A B] [Algebra A B'] (f : B ≃ₐ[A] B') (h : IsRegularAlgebra A B) : IsRegularAlgebra A B' := by

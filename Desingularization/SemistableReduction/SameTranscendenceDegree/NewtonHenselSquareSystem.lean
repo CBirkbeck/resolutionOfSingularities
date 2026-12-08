@@ -28,8 +28,8 @@ theorem jacobianDet_eq (U : Fin 2 → MvPolynomial (Fin 2) Ω) (y : Fin 2 → Ω
       MvPolynomial.eval y (MvPolynomial.pderiv 1 (U 0)) * MvPolynomial.eval y (MvPolynomial.pderiv 0 (U 1)) := by
   simp [jacobianDet, Matrix.det_fin_two]
 
-theorem valuation_det_sub_det_lt {a b c d a' b' c' d' : Ω} {r : ℝ≥0} (ha : w a ≤ 1) (hd : w d ≤ 1) (hb' : w b' ≤ 1)
-    (hc : w c ≤ 1) (ha' : w a' ≤ 1) (hc' : w c' ≤ 1) (h1 : w (a - a') < r) (h2 : w (d - d') < r)
+theorem valuation_det_sub_det_lt {a b c d a' b' c' d' : Ω} {r : ℝ≥0} (_ : w a ≤ 1) (hd : w d ≤ 1) (hb' : w b' ≤ 1)
+    (hc : w c ≤ 1) (ha' : w a' ≤ 1) (_ : w c' ≤ 1) (h1 : w (a - a') < r) (h2 : w (d - d') < r)
     (h3 : w (b - b') < r) (h4 : w (c - c') < r) : w ((a * d - b * c) - (a' * d' - b' * c')) < r := by
   have e : (a * d - b * c) - (a' * d' - b' * c') =
       ((a - a') * d + a' * (d - d')) - ((b - b') * c + b' * (c - c')) := by ring

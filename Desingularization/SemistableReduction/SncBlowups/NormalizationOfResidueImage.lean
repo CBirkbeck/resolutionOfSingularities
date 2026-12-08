@@ -12,14 +12,14 @@ theorem normalization_le_of_isValuationSubalgebra (hB : SubalgebraSpectrumProper
   Algebra.adjoin_le (fun _ hy => (hB.normal_val.1 hy) O hO hAO)
 
 theorem mem_normalization (hB : SubalgebraSpectrumProperties k) {A : Subalgebra k L} {x : L} : x ∈ Desingularization.LogRegularModels.normalization A ↔ IsIntegral A x :=
-  ⟨fun hx => hB.normal_val.2 (fun O hO hAO => normalization_le_of_isValuationSubalgebra hB hO hAO hx),
+  ⟨fun hx => hB.normal_val.2 (fun _ hO hAO => normalization_le_of_isValuationSubalgebra hB hO hAO hx),
     fun hx => Algebra.subset_adjoin hx⟩
 
-theorem le_normalization (hB : SubalgebraSpectrumProperties k) (A : Subalgebra k L) : A ≤ Desingularization.LogRegularModels.normalization A := fun x hx =>
+theorem le_normalization (hB : SubalgebraSpectrumProperties k) (A : Subalgebra k L) : A ≤ Desingularization.LogRegularModels.normalization A := fun _ hx =>
   (mem_normalization hB).2 (hB.normal_val.2 (fun _ _ hAO => hAO hx))
 
 theorem normalization_mono (hB : SubalgebraSpectrumProperties k) {A B : Subalgebra k L} (h : A ≤ B) : Desingularization.LogRegularModels.normalization A ≤ Desingularization.LogRegularModels.normalization B :=
-  fun x hx => (mem_normalization hB).2 (hB.normal_val.2 (fun O hO hBO =>
+  fun _ hx => (mem_normalization hB).2 (hB.normal_val.2 (fun O hO hBO =>
     (hB.normal_val.1 ((mem_normalization hB).1 hx)) O hO (h.trans hBO)))
 
 theorem normalization_le_of_isNormal (hB : SubalgebraSpectrumProperties k) {A R : Subalgebra k L} (h : A ≤ R) (hR : IsNormal R) :

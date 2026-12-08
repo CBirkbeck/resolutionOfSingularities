@@ -26,7 +26,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 noncomputable def eval (f : PowerSeries P) (b : P) : P := ∑' m, PowerSeries.coeff m f * b ^ m
 
 omit [IsUltrametricDist P] in
-theorem norm_coeff_mul_pow_le {Λ : ℝ} (hΛ : 0 ≤ Λ) (f : PowerSeries P) {b : P} (hb : ‖b‖ ≤ Λ) (m : ℕ) :
+theorem norm_coeff_mul_pow_le {Λ : ℝ} (_ : 0 ≤ Λ) (f : PowerSeries P) {b : P} (hb : ‖b‖ ≤ Λ) (m : ℕ) :
     ‖PowerSeries.coeff m f * b ^ m‖ ≤ ‖PowerSeries.coeff m f‖ * Λ ^ m := by
   rw [norm_mul, norm_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hb m) (norm_nonneg _)

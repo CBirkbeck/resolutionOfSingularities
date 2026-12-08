@@ -30,7 +30,7 @@ variable {K : Type u} [Field K] [Algebra k K]
 omit [Desingularization.PerfectBaseField k] in
 theorem mul_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} {m m' : K} (hm : m ∈ Desingularization.LogRegularModels.monomials π R) (hm' : m' ∈ Desingularization.LogRegularModels.monomials π R) :
     m * m' ∈ Desingularization.LogRegularModels.monomials π R :=
-  ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun f hf => mem_radical_singleton_mul (hm.2.2 hf) (hm'.2.2 hf)⟩
+  ⟨R.mul_mem hm.1 hm'.1, mul_ne_zero hm.2.1 hm'.2.1, fun _ hf => mem_radical_singleton_mul (hm.2.2 hf) (hm'.2.2 hf)⟩
 
 omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_monomials {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hπ : π R ⊆ R) : (1 : K) ∈ Desingularization.LogRegularModels.monomials π R :=

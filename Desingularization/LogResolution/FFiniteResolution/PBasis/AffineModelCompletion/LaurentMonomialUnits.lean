@@ -150,7 +150,7 @@ theorem prod_div_mem_of_multiplicativelyIndependentValues (hx : ∀ i, Prime (x 
   · simpa using hnn j0 k
 
 theorem exists_pow_div_mem_of_isUnitMulLaurentMonomial (hx : ∀ i, Prime (x i)) (hv : Desingularization.MultiplicativelyIndependentValues w (fun i => (x i : Ω))) (hS1 : ∀ s : S, w (s : Ω) ≤ 1)
-    {ζ β : Ω} (hζ : ζ ∈ S) (hdiv : ∀ i, ζ / (x i : Ω) ∈ S) (hβ : β ∈ S)
+    {ζ β : Ω} (_ : ζ ∈ S) (hdiv : ∀ i, ζ / (x i : Ω) ∈ S) (hβ : β ∈ S)
     (hβm : IsUnitMulLaurentMonomial (S : Set Ω) (fun i => (x i : Ω)) β) : ∃ n : ℕ, ζ ^ n / β ∈ S := by
   obtain ⟨g, hg, hg1, hginv, a, rfl⟩ := exists_eq_mul_prod_pow_of_isUnitMulLaurentMonomial w S x hx hv hS1 hβ hβm
   refine ⟨∑ i, a i, ?_⟩

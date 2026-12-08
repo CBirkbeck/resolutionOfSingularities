@@ -25,7 +25,7 @@ theorem natDegree_lt_of_coeff_eq_zero {P : A[X]} {d : ℕ} (hd : 0 < d) (hle : P
 omit [IsDomain A] in
 theorem mem_of_invariants_subset (h0 : ∀ f, (γ f).coeff 0 = f)
     (hH : ∀ f l n, (γ ((γ f).coeff n)).coeff l = ((l + n).choose l : A) * (γ f).coeff (l + n))
-    {S : A} {q : ℕ} (hq : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)
+    {S : A} {q : ℕ} (_ : 0 < q) (hS : (γ S).Monic) (hSd : (γ S).natDegree = q)
     (hdvd : ∀ f, q ∣ (γ f).natDegree) (T : Subalgebra κ A) (hT : (invariants γ : Set A) ⊆ T) (hST : S ∈ T) :
     ∀ f, f ∈ T := by
   intro f

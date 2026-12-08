@@ -35,7 +35,7 @@ theorem exists_lift_mem_boundaryTube {V : PerfectCompleteValuation p O} {jj jj' 
   obtain ⟨P, Ph, wh, hq, hPw, hPhw, hwh, -⟩ := hc
   exact ⟨P, Ph, wh, hq, hPw, hPhw, hwh⟩
 
-theorem mem_boundedIdeal_of_mem_idealIntegralClosure (hB : ChartAxioms Λ) (hVar : VarietyProperties Λ) (hId : IdealSheafProperties Λ) (hI : IntegralClosureProperties Λ) (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O}
+theorem mem_boundedIdeal_of_mem_idealIntegralClosure (hB : ChartAxioms Λ) (_ : VarietyProperties Λ) (hId : IdealSheafProperties Λ) (hI : IntegralClosureProperties Λ) (hPt : ValuativePointProperties Λ) {V : PerfectCompleteValuation p O}
     {jj jj' : ℕ} (F : EquivariantBoundaryVariety Λ K jj) (Fh : EquivariantBoundaryVariety Λ Kh jj') (O' : PointSpace Λ K) (J : IdealSheaf Λ Kh) (hO : IsOpenSubspace O' F.X)
     (hLF : HasLocalMaxForm V tt F Fh O' J) (hJ : IsCoherentIdeal (preimageSpace Fh.X O') J)
     (hpreOO : IsOpenSubspace (preimageSpace Fh.X O') (preimageSpace Fh.X O')) {A : Subalgebra Λ K} (hAO : spec A ⊆ O') {x : K}

@@ -235,7 +235,7 @@ private lemma norm_eq_one_of_mem (hC : IsTriviallyNormed C) {c : N} (hc : c ∈ 
 private def HasLeadingTerm (C : Subfield N) (T x : N) (k : ℤ) (c : N) : Prop :=
   c ∈ C ∧ c ≠ 0 ∧ ‖x - c * T ^ k‖ < ‖T‖ ^ k
 
-private lemma norm_eq_norm_zpow_of_hasLeadingTerm (hC : IsTriviallyNormed C) (hT0 : 0 < ‖T‖) {x : N} {k : ℤ} {c : N} (h : HasLeadingTerm C T x k c) :
+private lemma norm_eq_norm_zpow_of_hasLeadingTerm (hC : IsTriviallyNormed C) (_ : 0 < ‖T‖) {x : N} {k : ℤ} {c : N} (h : HasLeadingTerm C T x k c) :
     ‖x‖ = ‖T‖ ^ k := by
   have h1 : ‖c * T ^ k‖ = ‖T‖ ^ k := by rw [norm_mul, norm_eq_one_of_mem hC h.1 h.2.1, one_mul, norm_zpow]
   have e : x = (x - c * T ^ k) + c * T ^ k := by ring
@@ -866,7 +866,7 @@ end
 end GaussValuationSubring
 
 open Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LaurentLeadingTerm.GaussValuationSubring in
-theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (hT1 : ‖T‖ < 1)
+theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (_ : ‖T‖ < 1)
     {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {y : N} (hy : ‖y‖ ≤ 1) (g : N[X])
     (hg : ∀ i, g.coeff i ∈ K' ∧ ‖g.coeff i‖ ≤ 1) (hg1 : ∃ i, ‖g.coeff i‖ = 1) (hgy : ‖g.eval y‖ < 1) :
     ∃ a ∈ K', ‖y - a‖ < 1 := by
@@ -950,8 +950,8 @@ theorem exists_mem_norm_sub_lt_one_of_norm_eval_lt_one {K' : Subfield N} {T : N}
   rw [e]; exact (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hyz hza)
 
 open Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.LaurentLeadingTerm.GaussValuationSubring in
-theorem one_le_norm_pow_sub_mul_zpow_of_not_dvd {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (hT1 : ‖T‖ < 1)
-    {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {w : N} (hw : ‖w‖ ≤ 1) (e : ℕ) (k : ℤ) {a : N} (ha : a ∈ K')
+theorem one_le_norm_pow_sub_mul_zpow_of_not_dvd {K' : Subfield N} {T : N} (hG : HasGaussNorm K' T) (hD : IsDenseAdjoin K' T) (hT0 : 0 < ‖T‖) (_ : ‖T‖ < 1)
+    {π : N} (hπ : π ∈ K') (hπn : ‖π‖ = ‖T‖) {w : N} (_ : ‖w‖ ≤ 1) (e : ℕ) (k : ℤ) {a : N} (ha : a ∈ K')
     (ha1 : ‖a‖ = 1) (hek : ¬ (e : ℤ) ∣ k) : 1 ≤ ‖w ^ e - a * (T / π) ^ k‖ := by
   by_contra hlt
   push Not at hlt

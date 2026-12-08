@@ -77,7 +77,7 @@ theorem map_mem_adjoin_closureAdjoinRange {θ : M} {F : Subfield M} (hF : F = K'
   exact h hx
 
 omit [IsUltrametricDist M] in
-theorem exists_norm_sub_map_lt (hι : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
+theorem exists_norm_sub_map_lt (_ : ∀ x, ‖ι x‖ = ‖x‖) {θ : M} {F : Subfield M}
     (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     (hint : IsIntegral (closureAdjoinRange (K'.map ι) (fun i => ι (s i))) (ι θ)) {z : Ω}
     (hz : z ∈ (closureAdjoinRange (K'.map ι) (fun i => ι (s i)))⟮ι θ⟯) {ε : ℝ} (hε : 0 < ε) :

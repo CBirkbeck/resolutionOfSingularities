@@ -113,7 +113,7 @@ theorem mapCoeffsComp_wordAtPoint {y : Desingularization.AbsorbingWords.PointCla
         simp only [c, constantParameters_castSucc]
         exact (mapCoeffsOfSubring_C Rs φ (hxR (l.1 i))).trans (congrArg Desingularization.AbsorbingWords.RealHahnSeries.C (hxφ _))
 
-theorem isNear_mapCoeffsComp {Q₁ Q₂ : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h₁ : Q₁ ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (h₂ : Q₂ ∈ Desingularization.AbsorbingWords.pointsOver k κ v)
+theorem isNear_mapCoeffsComp {Q₁ Q₂ : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h₁ : Q₁ ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (_ : Q₂ ∈ Desingularization.AbsorbingWords.pointsOver k κ v)
     (hm₁ : ∀ f, Q₁ f ∈ seriesWithCoeffsIn Rs) (hm₂ : ∀ f, Q₂ f ∈ seriesWithCoeffsIn Rs) (hn : Desingularization.AbsorbingWords.IsNear Q₁ Q₂)
     (h₁' : mapCoeffsComp Rs φ hφk Q₁ hm₁ ∈ Desingularization.AbsorbingWords.pointsOver k κ v) :
     Desingularization.AbsorbingWords.IsNear (mapCoeffsComp Rs φ hφk Q₁ hm₁) (mapCoeffsComp Rs φ hφk Q₂ hm₂) := by

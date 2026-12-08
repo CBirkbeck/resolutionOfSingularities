@@ -95,7 +95,7 @@ noncomputable def liftFun (w : Valuation Ω ℝ≥0) (t : σ → Ω) (θ : Ω) (
     Ring.inverse (evalPoint φ Y (Classical.choose (Classical.choose_spec (exists_mul_evalPoint_eq t θ x.2))))
 
 theorem liftFun_mul_evalPoint (hd : EvalLiftCondition w t θ G φ Y) (x : localizationAtCenterSubalgebra w (Algebra.adjoin k (insert θ (Set.range t))))
-    {H1 H2 : (MvPolynomial σ k)[X]} (h2 : w (evalPoint t θ H2) = 1) (hx : (x : Ω) * evalPoint t θ H2 = evalPoint t θ H1) :
+    {H1 H2 : (MvPolynomial σ k)[X]} (_ : w (evalPoint t θ H2) = 1) (hx : (x : Ω) * evalPoint t θ H2 = evalPoint t θ H1) :
     liftFun w t θ φ Y x * evalPoint φ Y H2 = evalPoint φ Y H1 := by
   obtain ⟨hK2, hK⟩ := Classical.choose_spec (Classical.choose_spec (exists_mul_evalPoint_eq t θ x.2))
   set K1 := Classical.choose (exists_mul_evalPoint_eq t θ x.2)

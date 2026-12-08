@@ -75,7 +75,7 @@ theorem le_logNorm_sub_iff (L : CommutativeAlgebraHypotheses k) (a b : StableRat
   exact le_log_sub_log_iff (idealNorm_powIdeal_pos L a _ w) (idealNorm_powIdeal_pos L b _ w)
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem isDominatedAt_of_idealNorm_eq (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (s : StableIdeal A) {J₁ J₂ : IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
+theorem isDominatedAt_of_idealNorm_eq (_ : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (s : StableIdeal A) {J₁ J₂ : IdealSheaf k A.K} (h₁ : A.F.IsAdmissibleIdeal A.space J₁)
     (h₂ : A.F.IsAdmissibleIdeal A.space J₂) (e : ∀ z : NormalizedTube A, A.idealNorm J₁ z.1 = A.idealNorm J₂ z.1) (w : NormalizedTube A) :
     A.IsDominatedAt s.1 J₁ w.1 → A.IsDominatedAt s.1 J₂ w.1 := by
   intro h

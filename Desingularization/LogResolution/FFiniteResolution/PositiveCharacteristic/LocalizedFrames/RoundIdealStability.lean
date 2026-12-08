@@ -108,7 +108,7 @@ theorem spanIn_subset_spanIn_of_subset_spanIn {R : Subalgebra k B.K} {S S' : Set
   spanIn_subset_of_subset (S := Submodule.span R S') h
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
-theorem ne_zero_of_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) (hcube : IsCubeOneVariable A B i T N) {g : IdealSheaf k A.K} (hg : IsCoherentIdeal A.space g)
+theorem ne_zero_of_pullbackIdeal_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) (_ : IsCubeOneVariable A B i T N) {g : IdealSheaf k A.K} (hg : IsCoherentIdeal A.space g)
     {z R₀} (hR₀ : R₀ ∈ A.space) (hzl : BirationalSubalgebras.IsLocalSubalgebra z) (h₀ : Dominates z (R₀.map i)) {f : B.K}
     (hf : pullbackIdeal i A.space g z = spanIn z {f}) : f ≠ 0 := by
   obtain ⟨x, hx, hx0⟩ := exists_ne_zero_mem_of_isCoherentIdeal L.var L.idls A.F.var hg hR₀

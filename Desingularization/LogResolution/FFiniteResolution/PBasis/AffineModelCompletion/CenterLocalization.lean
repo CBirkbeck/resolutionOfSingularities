@@ -95,7 +95,7 @@ section
 variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 
 theorem inv_mem_of_valuation_eq_one {k : Type u} [Field k] [Algebra k Ω] (S : Subalgebra k Ω) [IsLocalRing S]
-    (hmax : ∀ s : S, s ∈ maximalIdeal S ↔ w (s : Ω) < 1) (hS1 : ∀ s : S, w (s : Ω) ≤ 1) :
+    (hmax : ∀ s : S, s ∈ maximalIdeal S ↔ w (s : Ω) < 1) (_ : ∀ s : S, w (s : Ω) ≤ 1) :
     ∀ a ∈ S, w a = 1 → a⁻¹ ∈ S := by
   intro a ha h1
   have hn : (⟨a, ha⟩ : S) ∉ maximalIdeal S := by

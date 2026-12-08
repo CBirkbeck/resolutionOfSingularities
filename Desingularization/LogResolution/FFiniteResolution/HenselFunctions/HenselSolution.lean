@@ -484,6 +484,6 @@ end
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall
 
 theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.forallCompleteAlgClosed_existsUniqueSolution (κ : Type u) [Field κ] :
-    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun A _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsUniqueSolution κ I (F := F)) := by
+    Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ForallCompleteAlgClosed κ (fun _ _ _ F _ I => Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ExistsUniqueSolution κ I (F := F)) := by
   intro _ _ _ F _ _ _ _ I P π hπ
   exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ

@@ -113,7 +113,7 @@ theorem hasOrderAtLeast_mul {f g : MvPowerSeries σ K} {p q : ℕ} (hf : HasOrde
   · rw [hg _ (by omega), mul_zero]
 
 omit [DecidableEq σ] in
-theorem hasOrderAtLeast_zero_left (f : MvPowerSeries σ K) : HasOrderAtLeast 0 f := fun e he => absurd he (Nat.not_lt_zero _)
+theorem hasOrderAtLeast_zero_left (f : MvPowerSeries σ K) : HasOrderAtLeast 0 f := fun _ he => absurd he (Nat.not_lt_zero _)
 
 theorem hasOrderAtLeast_pow {f : MvPowerSeries σ K} (hf : HasOrderAtLeast 1 f) (n : ℕ) : HasOrderAtLeast n (f ^ n) := by
   induction n with

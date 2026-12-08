@@ -7,8 +7,8 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.LogCharts
 open Desingularization.SemistableReduction.BallPresentations Desingularization.LogRegularModels Desingularization.SemistableReduction.BirationalAlgebra Desingularization.CommutativeAlgebraAndCones Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleLogCharts Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogBlowupPoints Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonoidSaturation
 universe u
 
-theorem logBlowupPointReparametrization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (hN : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupChartDescription k)
-    (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hCS : LogChartSaturatedExtension k) (hLogChartTaylorExistsUnique : LogChartTaylorExistsUnique k) (hDeformationExtension : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) :
+theorem logBlowupPointReparametrization (k : Type u) [Field k] [Desingularization.PerfectBaseField k] (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) (_ : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupChartDescription k)
+    (hGC : ExistsLogChartNearPoint k) (hCG : LogChartPointHasLogCoord k) (hCS : LogChartSaturatedExtension k) (_ : LogChartTaylorExistsUnique k) (_ : Desingularization.SemistableReduction.BallFamilies.DeformationExtensionProperties k) :
     LogBlowupPointReparametrization k := by
   intro K _ _ π R S hRpt hSpt hπR hπRS hπSR C q n hq hS
   obtain ⟨a₀, ha₀Q, hord, hrad⟩ := C.bdry

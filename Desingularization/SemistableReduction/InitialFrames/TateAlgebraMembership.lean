@@ -11,7 +11,7 @@ theorem memTateAlgebra_of_mem_of_decomposition {E : Type u} [NormedField E] [IsU
     {M m s : ℕ} (x : Fin M → E) (w : Fin m → E) (b b' : Fin s → E)
     (hx : ∀ a, ‖x a‖ ≤ 1) (hxA : ∀ a, x a ∈ A) (hKA : ∀ c ∈ K', c ∈ A)
     (hw : ∀ l, MemTateAlgebra K' x 1 (w l)) (hb' : ∀ i, MemTateAlgebra K' x 1 (b' i))
-    (hbA : ∀ i, b i ∈ A) (hbb : ∀ i, ‖b i - b' i‖ < 1)
+    (_ : ∀ i, b i ∈ A) (hbb : ∀ i, ‖b i - b' i‖ < 1)
     (hdec : ∀ y ∈ A, ∃ c : Fin s → E, (∀ i, MemTateAlgebra K' w ‖y‖ (c i)) ∧ y = ∑ i, c i * b i) :
     ∀ y ∈ A, MemTateAlgebra K' x ‖y‖ y := by
   classical

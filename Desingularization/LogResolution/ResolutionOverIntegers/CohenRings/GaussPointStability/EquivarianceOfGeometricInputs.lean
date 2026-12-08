@@ -28,9 +28,9 @@ theorem exists_cubeStableModel_isPrincipalAt_normalizedBlowup (H : GeometricInpu
     (hmm : IsInvariantMonomialIdeal (T.X' i).F L mm) (hsn : ∀ R ∈ normalizedBlowup L mm, IsStrictNormalCrossingsPrincipal (pullback (T.X' i).F.X (T.X' i).F.π) R) :
     ∃ Bm : CubeStableModel V tp B T i,
       (∀ w : CubeNormSphere T i, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 unitIdeal w.1 → (∀ l, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 (J l) w.1) →
-        StableModelGluing.ModelsSeeEachOther Bm m w ∧ ∃ R, StableModelGluing.IsCentredAtLogRegularPoint (V := V) Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R) ∧
+        StableModelGluing.ModelsSeeEachOther Bm m w ∧ ∃ R, StableModelGluing.IsCentredAtLogRegularPoint Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R) ∧
       (∀ w : CubeNormSphere T i, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 unitIdeal w.1 → (∀ l, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 (J l) w.1) → ∀ R ∈ normalizedBlowup L mm,
-        w.1.IsCentredAt R → StableModelGluing.IsCentredAtLogRegularPoint (V := V) Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R) := by
+        w.1.IsCentredAt R → StableModelGluing.IsCentredAtLogRegularPoint Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R) := by
   have stQ : IsStableAdmissibleIdeal V tp (some B.N) (T.X' i) m.1 := ⟨⟨m.2.1, m.2.2.1, m.2.2.2.1⟩, m.2⟩
   obtain ⟨cenU, B₁, hB₁, hP⟩ := exists_isStableAdmissibleIdeal_of_normalizedBlowup H C stQ hm' hl hLe cL pJ pS bl hmm hsn
   have hJi : ∀ l, IsCoherentIdeal (T.X' i).F.X (J l) := fun l => (hJ l).1
@@ -77,7 +77,7 @@ theorem equivarianceForBase_of_geometricInputs (H : GeometricInputs k tp) (hk : 
       (∀ w ∈ (T.X' i).F.normSphere, w ∈ (T.X' i).F.tube L → ∀ J', (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X J' →
         IsMonomiallyBoundedOn (T.X' i).F L J' w → Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 J' w) →
       ∃ Bm : CubeStableModel V tp B T i, ∀ w : CubeNormSphere T i, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 unitIdeal w.1 → (∀ l, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.IsSeenMonomiallyAt (T.X' i).F m.1 (J l) w.1) →
-        StableModelGluing.ModelsSeeEachOther Bm m w ∧ ∃ R, StableModelGluing.IsCentredAtLogRegularPoint (V := V) Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R := by
+        StableModelGluing.ModelsSeeEachOther Bm m w ∧ ∃ R, StableModelGluing.IsCentredAtLogRegularPoint Bm.1 w R ∧ ∀ l, IsPrincipalAt (pullback (T.X' i).F.X (J l)) R := by
     intro m m' L hm' hl hLe cL pJ pS bl
     obtain ⟨Vst, hVst, -, -⟩ := H.existsSncBlowupsDominatedPts (T.Kf i) i (T.X' i).F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase H.base hB.2.1 (T.X' i)) 0 ![m'] ![L] (fun l => by fin_cases l; exact hl)
     obtain ⟨mm, hI, hinv, hmono, heq, hsnc⟩ := hVst 0

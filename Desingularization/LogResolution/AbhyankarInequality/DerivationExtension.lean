@@ -7,7 +7,7 @@ universe u
 namespace Desingularization.LogResolution.Henselization
 
 theorem existsDerivationByCoordinate_of_henselizationBasicProperties {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOn k Ω w) (hHBasic : HenselizationBasicProperties k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (_ : IsTrivialOn k Ω w) (hHBasic : HenselizationBasicProperties k Ω w) :
     ExistsDerivationByCoordinate k Ω w := by
   intro C F T hC hF hρ
   set K : IntermediateField k Ω := C ⊔ k⟮T⟯
@@ -45,7 +45,7 @@ theorem existsDerivationByCoordinate_of_henselizationBasicProperties {k : Type u
     exact this
 
 theorem separableOfDerivationNeZero_of_isTrivialOn {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {Ω : Type u} [Field Ω] [Algebra k Ω]
-    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p] (hw : IsTrivialOn k Ω w) :
+    [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} {p : ℕ} [Fact p.Prime] [CharP k p] (_ : IsTrivialOn k Ω w) :
     SeparableOfDerivationNeZero k Ω := by
   intro C F D S T hC hCF hDC hDS hint
   exact DerivationExtension.isSeparable_sup_adjoin_of_derivation_ne_zero p C F D S T hC hCF hDC hDS hint

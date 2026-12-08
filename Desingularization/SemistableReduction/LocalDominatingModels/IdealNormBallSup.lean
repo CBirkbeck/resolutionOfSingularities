@@ -48,7 +48,7 @@ theorem isOpenSubspace_self (L : LocalAlgebraInputs k) {X : Desingularization.Lo
 
 omit [Desingularization.PerfectBaseField k] in
 theorem subset_of_isCoherentIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {J : Desingularization.LogRegularModels.IdealSheaf k K} (hJ : Desingularization.LogRegularModels.IsCoherentIdeal X J) :
-    ∀ R ∈ X, J R ⊆ R := fun R hR => (L.idls.at_pt (isOpenSubspace_self L hX) hJ hR).1
+    ∀ R ∈ X, J R ⊆ R := fun _ hR => (L.idls.at_pt (isOpenSubspace_self L hX) hJ hR).1
 
 omit [Desingularization.PerfectBaseField k] in
 theorem idealNorm_principalIdeal_eq_toFun (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R₀ : Subalgebra k K} (hR₀ : R₀ ∈ X) {w : Desingularization.LogRegularModels.SeminormPoint k K}

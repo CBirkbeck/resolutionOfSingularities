@@ -56,7 +56,7 @@ theorem isUnitIn_det_of_eq_mul {R : Subalgebra k K} {σ σ' ι : Type} [Fintype 
 
 theorem isUnitIn_det_coordinateChangeSeries_of_jacobian {π : Desingularization.LogRegularModels.IdealSheaf k K} {A : Subalgebra k K} {r c d : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} {y : Fin c → K} {W : Fin d → K} {a₀ : Fin r → ℤ}
-    (hL : IsEtaleLogChart π A e Q y W a₀) {τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K}
+    (_ : IsEtaleLogChart π A e Q y W a₀) {τ : K →ₐ[k] MvPowerSeries (Fin r ⊕ Fin c ⊕ Fin d) K}
     (hτ : IsTaylorMap (k := k) e y W 1 τ) (R : Subalgebra k K) {r' s c' d' : ℕ} (b : Fin r' → Fin r → ℤ)
     (g : Fin s → Fin r → ℤ) (Pinv : Matrix (Fin r) (Fin r' ⊕ Fin s) ℤ) (eb : Fin r ≃ Fin r' ⊕ Fin s)
     (hP : (Matrix.of fun ρ i => Sum.elim b g ρ i) * Pinv = 1) (hv : ∀ l, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial e (g l)))

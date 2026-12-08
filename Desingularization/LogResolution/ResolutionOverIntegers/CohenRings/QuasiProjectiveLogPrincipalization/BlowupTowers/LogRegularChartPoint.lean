@@ -19,7 +19,7 @@ theorem isChartPoint_and_isLogRegular_of_comapBase_eq (hb : ChartAxioms Λ) (hgr
     {K K₂ : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂] [FaithfulSMul Λ K₂]
     [Algebra K K₂] [IsScalarTower Λ K K₂] {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)}
     {V : PointSpace Λ K} {T : K₂} {r₀ : ℕ}
-    (hp₂ : F₂.p = p) (hsc : BoundaryContainsParameters F₂ t) (hDom : StablePrincipalization.IsSncDomain F (fun _ => True) V) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) (hr : 0 < r₀)
+    (_ : F₂.p = p) (hsc : BoundaryContainsParameters F₂ t) (hDom : StablePrincipalization.IsSncDomain F (fun _ => True) V) (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) (hr : 0 < r₀)
     (hRad : StablePrincipalization.IsRadiusTorsorVariable F F₂ T r₀) {z : Subalgebra Λ K} (hz : z ∈ V) {R₀ : Subalgebra Λ K₂} {A : Subalgebra Λ K}
     {m₁ m₂ : K} (hD : IsRadiusTorsorChartData F.G V (frameBoundaryIdeal F) unitIdeal A m₁ m₂) (hR₀s : R₀ ∈ spec (radiusTorsorChart A m₁ m₂ r₀ T))
     (hz0 : comapBase (K := K) R₀ = z) :

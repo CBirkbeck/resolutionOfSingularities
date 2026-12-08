@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.IsPerfectPrimeF
   {w : Valuation Ω ℝ≥0}
 
 omit [IsAlgClosed Ω] in
-theorem gaussExtGroundMonomializationFull_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω w) : GaussExtGroundMonomializationFull k Ω w := by
+theorem gaussExtGroundMonomializationFull_of_isTrivialOn (_ : Henselization.IsTrivialOn k Ω w) : GaussExtGroundMonomializationFull k Ω w := by
   obtain ⟨p, hp, hc, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
   exact LocalUniformizationCharts.gaussAdjoinPreserves p hk
 

@@ -35,7 +35,7 @@ lemma isClosed_and_isOrthonormalPBasis_subfieldAdjoin (hFB : OrthoPBasisPreserve
       (∀ y, ‖σ y‖ = ‖(y : Q)‖) → (∀ x, σ ⟨S x, apply_mem_subfieldAdjoin S T π x⟩ = S x) →
       (∀ m, ‖σ ⟨T (G.ψ (G.u m)), hTL _⟩ - T (G.ψ (G.u m))‖ < ‖π‖) →
       ∀ m, σ ⟨T (G.ψ (G.u m)), hTL _⟩ = T (G.ψ (G.u m))) :
-    ∃ hTL : ∀ x, T x ∈ subfieldAdjoin S (scaledDifference S T π), IsClosed (subfieldAdjoin S (scaledDifference S T π) : Set Q) ∧
+    ∃ _ : ∀ x, T x ∈ subfieldAdjoin S (scaledDifference S T π), IsClosed (subfieldAdjoin S (scaledDifference S T π) : Set Q) ∧
       IsOrthonormalPBasis p fun m => (⟨S (G.ψ (G.u m)), apply_mem_subfieldAdjoin S T π _⟩ : subfieldAdjoin S (scaledDifference S T π)) := by
   have := charP_field G
   have hSπ : S π ≠ 0 := by

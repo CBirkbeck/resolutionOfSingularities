@@ -113,7 +113,7 @@ theorem hasOrderGE_mul {f g : MvPowerSeries σ K} {p q : ℕ} (hf : HasOrderGE p
   · rw [hg _ (by omega), mul_zero]
 
 omit [DecidableEq σ] in
-theorem hasOrderGE_zero_order (f : MvPowerSeries σ K) : HasOrderGE 0 f := fun e he => absurd he (Nat.not_lt_zero _)
+theorem hasOrderGE_zero_order (f : MvPowerSeries σ K) : HasOrderGE 0 f := fun _ he => absurd he (Nat.not_lt_zero _)
 
 theorem hasOrderGE_pow {f : MvPowerSeries σ K} (hf : HasOrderGE 1 f) (n : ℕ) : HasOrderGE n (f ^ n) := by
   induction n with

@@ -65,7 +65,7 @@ theorem mapsIntoWithGaussNormLE_add (FC : FamilyResults k) (hN : IsNoetherianRin
   exact (FC.gauss.gs_mul hN (FC.gauss.isNonarchimedeanMulSeminorm_toFun_of_hasCenter hu) hx.1 hy.1).2.trans (max_le hx.2 hy.2)
 
 omit [Desingularization.PerfectBaseField k] [Finite σ] in
-theorem mapsIntoWithGaussNormLE_zero (FC : FamilyResults k) (hu : u.HasCenter z) {t : ℝ} (ht : 0 ≤ t) : MapsIntoWithGaussNormLE z u τ t 0 := by
+theorem mapsIntoWithGaussNormLE_zero (_ : FamilyResults k) (_ : u.HasCenter z) {t : ℝ} (ht : 0 ≤ t) : MapsIntoWithGaussNormLE z u τ t 0 := by
   have h0 : HasCoeffsIn (z : Set K) (τ 0) := by
     rw [map_zero]
     intro d

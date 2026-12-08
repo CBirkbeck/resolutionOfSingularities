@@ -10,7 +10,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def NormFlowParamLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ η n t j hj} _ Y =>
+def NormFlowParamLtOne : Prop := Desingularization.LogResolution.ArtinSchreierFlows.ForallFlatLevel k p fun {K P _ _ _ _ _ _ _ t _ hj} _ Y =>
   ∀ W : Desingularization.LogResolution.ArtinSchreierFlows.LineFlow Y, (∃ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj) → ‖((W.lam : Y.T.K') : P)‖ < 1
 
 theorem flowMovesApproxHomBounded_of_normFlowParamLtOne [CharP k p] (hF0 : NormFlowParamLtOne k p) (hG1 : FlowMovingBasisUniformlyBounded k p) (hLay : LastCoordMemExactBasis k p) :

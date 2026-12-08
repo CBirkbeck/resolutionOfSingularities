@@ -69,7 +69,7 @@ lemma ultralimitNorm_add_le_max {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy 
 
 omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_nonneg {x : ∀ a, H a} (hx : IsBoundedFamily x) : 0 ≤ ultralimitNorm U x :=
-  ge_of_tendsto (tendsto_norm_ultralimitNorm U hx) (Eventually.of_forall fun a => norm_nonneg _)
+  ge_of_tendsto (tendsto_norm_ultralimitNorm U hx) (Eventually.of_forall fun _ => norm_nonneg _)
 
 omit [∀ a, IsUltrametricDist (H a)] in
 lemma ultralimitNorm_one : ultralimitNorm U (1 : ∀ a, H a) = 1 :=

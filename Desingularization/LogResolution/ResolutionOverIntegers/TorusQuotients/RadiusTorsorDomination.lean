@@ -61,7 +61,7 @@ theorem exists_mem_normalizedBlowup_dominates_comapBase (hb : Desingularization.
   rw [a₁, a₂, Submodule.span_mul_span, Set.singleton_mul_singleton]
   rfl
 
-theorem exists_mem_radiusTorsorOfIdeals_dominates (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hv : VarietyProperties k) (hI : IdealSheafProperties k) (hgr : GradingProperties k) {W : PointSpace k K}
+theorem exists_mem_radiusTorsorOfIdeals_dominates (hb : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (_ : VarietyProperties k) (_ : IdealSheafProperties k) (hgr : GradingProperties k) {W : PointSpace k K}
     {N' D' : IdealSheaf k K} {r : ℕ} (hH : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.RadiusTorsorHypotheses F W W N' D' r) {T : K'} {R : Subalgebra k K'}
     (hl : IsLocalSubalgebra R) (hn : IsNormal R) {RW : Subalgebra k K} (hRW : RW ∈ W)
     (hdW : Dominates (comapBase (K := K) R) RW) {m₁ m₂ : K} (hm₁ : m₁ ≠ 0) (hm₂ : m₂ ≠ 0)

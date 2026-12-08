@@ -41,7 +41,7 @@ section
 variable {σ' : Type} [Fintype σ'] {R : Type u} [CommRing R]
 
 lemma hasOrderAtLeast_one_X_equiv (e : σ' ≃ Fin (Fintype.card σ')) :
-    ∀ s, HasOrderAtLeast 1 ((fun s => (X (e s) : MvPowerSeries (Fin (Fintype.card σ')) R)) s) := fun s => hasOrderAtLeast_one_X _
+    ∀ s, HasOrderAtLeast 1 ((fun s => (X (e s) : MvPowerSeries (Fin (Fintype.card σ')) R)) s) := fun _ => hasOrderAtLeast_one_X _
 
 lemma subst_X_symm_subst_X (e : σ' ≃ Fin (Fintype.card σ')) (f : MvPowerSeries σ' R) :
     subst (fun t => (X (e.symm t) : MvPowerSeries σ' R)) (subst (fun s => (X (e s) : MvPowerSeries _ R)) f) = f := by

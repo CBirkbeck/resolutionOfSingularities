@@ -93,7 +93,7 @@ theorem isGaussPoint_of_isGaussTuple {K : IntermediateField k Ω} {u : Ω} {r : 
   change ‖((p.coeff (Finsupp.single 0 i) : K) : Ω)‖ * _ ≤ _ at h2
   rwa [hc] at h2
 
-theorem norm_eval_le_of_norm_coeff_mul_pow_le {q : Polynomial Ω} {s M : ℝ} (hs : 0 ≤ s) (hM : 0 ≤ M)
+theorem norm_eval_le_of_norm_coeff_mul_pow_le {q : Polynomial Ω} {s M : ℝ} (_ : 0 ≤ s) (hM : 0 ≤ M)
     (h : ∀ i, ‖q.coeff i‖ * s ^ i ≤ M) {b : Ω} (hb : ‖b‖ ≤ s) : ‖q.eval b‖ ≤ M := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hM fun i _ => ?_

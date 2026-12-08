@@ -128,7 +128,7 @@ theorem exists_isGeneratedOn_monomialHull {R : Subalgebra k K} (hR : R ∈ V) :
     exact ⟨monomial C.boundaryEquation m, ⟨g₀, hg₀SI, hg₀, m, hm, rfl⟩, monomial_ne_zero C m⟩
 
 theorem isCoherentIdeal_monomialHull : IsCoherentIdeal V (monomialHull (pullback F.X F.π) I) :=
-  hI.loc fun R hR => exists_isGeneratedOn_monomialHull hB hV hI hM hm0 hm1 F hW hVW hsnc hIV hR
+  hI.loc fun _ hR => exists_isGeneratedOn_monomialHull hB hV hI hM hm0 hm1 F hW hVW hsnc hIV hR
 
 end
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialHull

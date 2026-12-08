@@ -121,7 +121,7 @@ noncomputable def modelRingEval (e : Fin r → Kˣ) (y : Fin c → K) (W : Fin d
   AddMonoidAlgebra.lift k K (ModelExponents r c d)
     { toFun := fun t => modelMonomial e y W (Multiplicative.toAdd t)
       map_one' := modelMonomial_zero e y W
-      map_mul' := fun s t => modelMonomial_add e y W _ _ }
+      map_mul' := fun _ _ => modelMonomial_add e y W _ _ }
 
 theorem modelRingEval_apply (e : Fin r → Kˣ) (y : Fin c → K) (W : Fin d → K) (x : ModelRing k r c d) :
     modelRingEval (k := k) e y W x = Finsupp.linearCombination k (modelMonomial e y W) x.coeff := by

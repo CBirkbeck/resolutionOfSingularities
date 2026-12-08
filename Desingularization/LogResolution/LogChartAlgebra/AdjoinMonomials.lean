@@ -9,7 +9,7 @@ def adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSubmonoid 
   Algebra.adjoin k ((A : Set K) ∪ {f | ∃ a ∈ Q', f = laurentMonomial e a})
 
 theorem le_adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) (Q' : AddSubmonoid (Fin r → ℤ)) : A ≤ adjoinMonomials A e Q' :=
-  fun x hx => Algebra.subset_adjoin (Or.inl hx)
+  fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 theorem laurentMonomial_mem_adjoinMonomials (A : Subalgebra k K) (e : Fin r → Kˣ) {Q' : AddSubmonoid (Fin r → ℤ)} {a : Fin r → ℤ}
     (ha : a ∈ Q') : laurentMonomial e a ∈ adjoinMonomials A e Q' :=

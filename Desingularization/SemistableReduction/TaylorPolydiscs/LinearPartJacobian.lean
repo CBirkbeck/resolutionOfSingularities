@@ -38,7 +38,7 @@ lemma constantCoeff_jac (τ : Fin j → Desingularization.NonarchimedeanAnalysis
   ext a b
   simp [RingHom.mapMatrix_apply, constantCoeff_pd]
 
-lemma norm_det_le_factorial_mul_pow (M : Matrix (Fin j) (Fin j) E) {C : ℝ} (hC : 0 ≤ C) (h : ∀ a b, ‖M a b‖ ≤ C) :
+lemma norm_det_le_factorial_mul_pow (M : Matrix (Fin j) (Fin j) E) {C : ℝ} (_ : 0 ≤ C) (h : ∀ a b, ‖M a b‖ ≤ C) :
     ‖M.det‖ ≤ (Nat.factorial j : ℝ) * C ^ j := by
   rw [Matrix.det_apply]
   refine (norm_sum_le _ _).trans ?_

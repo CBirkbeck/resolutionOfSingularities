@@ -12,7 +12,7 @@ theorem residueSubfield_mono {S T : Subfield Ω} (h : S ≤ T) : residueSubfield
   rintro _ ⟨x, hx, h1, rfl⟩
   exact ⟨x, h hx, h1, rfl⟩
 
-theorem exists_residue_eq_sum_monomial_mul_pow (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω) (hu : ∀ i, u i ∈ K₀)
+theorem exists_residue_eq_sum_monomial_mul_pow (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω) (_ : ∀ i, u i ∈ K₀)
     (hu1 : ∀ i, ‖u i‖ ≤ 1) (hp : 0 < p)
     (hpb1 : ∀ x ∈ K₀, ∃ a : (Fin j → Fin p) → Ω, (∀ I, a I ∈ K₀) ∧
       x = ∑ I, (∏ i, u i ^ (I i : ℕ)) * a I ^ p)
@@ -42,7 +42,7 @@ theorem exists_residue_eq_sum_monomial_mul_pow (p : ℕ) {K₀ : Subfield Ω} {j
   exact Finset.prod_congr rfl fun i _ => residue_pow (hu1 i) _
 
 theorem eq_zero_of_residue_sum_monomial_mul_pow_eq_zero (p : ℕ) {K₀ : Subfield Ω} {j : ℕ} (u : Fin j → Ω)
-    (hu1 : ∀ i, ‖u i‖ ≤ 1) (hp : 0 < p)
+    (hu1 : ∀ i, ‖u i‖ ≤ 1) (_ : 0 < p)
     (hpb2 : ∀ a : (Fin j → Fin p) → Ω, (∀ I, a I ∈ K₀) → ∀ J,
       ‖a J‖ ^ p ≤ ‖∑ I, (∏ i, u i ^ (I i : ℕ)) * a I ^ p‖) :
     ∀ c : (Fin j → Fin p) → residueField Ω, (∀ I, c I ∈ residueSubfield K₀) →

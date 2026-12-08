@@ -52,7 +52,7 @@ lemma constantCoeff_levelMap (hp : 0 < p) (T : ArtinSchreierTower j P) :
   | n + 1, l, m => constantCoeff_subst_eq_zero (constantCoeff_nextLevelMap hp T l) (constantCoeff_levelMap hp T n (l + 1) m)
 
 lemma coeffNormLeOne_levelMap (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (n l : ℕ) (m : Fin j), CoeffNormLeOne (levelMap p T l n m)
-  | 0, l, m => coeffNormLeOne_X m
+  | 0, _, m => coeffNormLeOne_X m
   | n + 1, l, m => coeffNormLeOne_subst_of_constantCoeff_eq_zero (constantCoeff_nextLevelMap hp T l) (coeffNormLeOne_nextLevelMap hp T l) (coeffNormLeOne_levelMap hp T n (l + 1) m)
 
 omit [IsUltrametricDist P] in

@@ -177,7 +177,7 @@ theorem isLowerBand_matrixOnSpan_sub_one (hb : LinearIndependent κ b) (g : A �
   show (1 : Matrix (Fin n) (Fin n) κ) i j + l i j - (1 : Matrix (Fin n) (Fin n) κ) i j = 0
   rw [h0]; ring
 
-theorem apply_mem_span_of_sub_mem_span_lt (hb : LinearIndependent κ b) (g : A ≃ₐ[κ] A)
+theorem apply_mem_span_of_sub_mem_span_lt (_ : LinearIndependent κ b) (g : A ≃ₐ[κ] A)
     (hΓ : ∀ i, g (b i) - b i ∈ span κ (b '' {j | j < i})) (i : Fin n) :
     g (b i) ∈ span κ (Set.range b) := by
   rw [← sub_add_cancel (g (b i)) (b i)]

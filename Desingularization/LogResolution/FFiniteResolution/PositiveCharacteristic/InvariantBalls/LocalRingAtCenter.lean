@@ -98,7 +98,7 @@ def localRingAtCenter : Subalgebra k K' := localizationAt (adjoinVars C i v) (ce
 
 lemma localRingAtCenter_mem_spec : localRingAtCenter C hres hv ∈ spec (adjoinVars C i v) := ⟨centerIdeal C hres hv, centerIdeal_isPrime C hres hv, rfl⟩
 
-lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun x hx => Algebra.subset_adjoin (Or.inl hx)
+lemma adjoinVars_le_localRingAtCenter : adjoinVars C i v ≤ localRingAtCenter C hres hv := fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
 lemma le_one_of_mem_localRingAtCenter : ∀ f ∈ localRingAtCenter C hres hv, f ∈ η'.R ∧ η'.v f ≤ 1 := by
   intro f hf
