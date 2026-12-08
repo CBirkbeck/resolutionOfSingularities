@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.AmpleTowerIdeal.AmplenessConditions
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupFacts.DenseIsomorphismLocus
@@ -19,7 +20,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   obtain ⟨B, b, ν', hb, rfl, -, hN, U, hUd, hUi, hUd'⟩ := h
   have hbi : IsIso (b ∣_ K.support.compl) := _root_.Desingularization.Blowup.blowupIsIsoOffCenter _ _ b K hb
   have hbd : Dense (b.base ⁻¹' (K.support : Set S)ᶜ) := by
-    have hc := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hb.1
+    have hc := Desingularization.Blowup.dense_compl_support hb.1
     simpa [Scheme.IdealSheafData.support_comap] using hc
   let O : B.Opens := U ⊓ b ⁻¹ᵁ K.support.compl
   have hOd : Dense (O : Set B) := hUd.inter_of_isOpen_left hbd U.isOpen

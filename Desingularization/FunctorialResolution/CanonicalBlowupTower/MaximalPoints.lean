@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.CanonicalBlowupTower.IdealSheafExtensionality
 import Desingularization.FunctorialResolution.LocalBaseChange.DensityUnderFlatMaps
 import Desingularization.FunctorialResolution.GenericPoints.Specialization
@@ -47,7 +48,7 @@ theorem isLocallyNoetherian_of_isNormalizedBlowup {S X : Scheme.{u}} [IsLocallyN
 theorem isMaximalPoint_of_isNormalizedBlowup {S X : Scheme.{u}} [IsLocallyNoetherian S] [IsReduced S] {f : X ⟶ S}
     {I : S.IdealSheafData} (h : IsNormalizedBlowup f I) {x : X} (hx : IsMaximalPoint x) : IsMaximalPoint (f x) := by
   have := isLocallyNoetherian_of_isNormalizedBlowup h
-  have hd := Composition.dense_compl_support_of_isEffectiveCartier
+  have hd := Desingularization.Blowup.dense_compl_support
     (Composition.isEffectiveCartier_comap_of_isNormalizedBlowup h)
   have hx1 : x ∈ ((I.comap f).support : Set X)ᶜ :=
     LocalBaseChange.mem_of_dense_open_of_generic hx (I.comap f).support.isClosed.isOpen_compl hd

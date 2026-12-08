@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupCoproduct
 import Desingularization.HironakaResolution.Blowup.BlowupCoproductSupplement
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.BlowupComposition.LocallyPrincipalComap
@@ -63,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
       infer_instance
     exact isReduced_of_isReduced_stalk XX
   have hZc : IsClosed (((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.singularLocusIdeal R W).comap q).support : Set XX) := (((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.singularLocusIdeal R W).comap q).support).isClosed
-  have hZd : Dense (((_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.singularLocusIdeal R W).comap q).support : Set XX)ᶜ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hec
+  have hZd := Desingularization.Blowup.dense_compl_support hec
   have hUc : IsClosed (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.fiberOverPrime XX p) := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.VerticalLocus.isClosed_vertical_locus XX (fun x => (hnorm x).1) p
   let U : XX.Opens := ⟨_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.fiberOverPrime XX p, _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.VerticalLocus.isOpen_vertical_locus XX p⟩
   let V : XX.Opens := ⟨(_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.TowerStageOverIntegers.fiberOverPrime XX p)ᶜ, hUc.isOpen_compl⟩

@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetupSupplement
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.NormalizedBlowupComposition.BlowupIsoOverDenseOpen
@@ -83,7 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   obtain ⟨B, b, ν, hb, rfl, -, -, U, hU, hiso, hpre⟩ := h
   have hbiso : IsIso (b ∣_ I.support.compl) := _root_.Desingularization.Blowup.blowupIsIsoOffCenter _ _ b I hb
   have hE : Dense ((b ⁻¹ᵁ I.support.compl : B.Opens) : Set B) := by
-    have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hb.1
+    have := Desingularization.Blowup.dense_compl_support hb.1
     rw [Scheme.IdealSheafData.support_comap] at this
     exact this
   let O : B.Opens := U ⊓ b ⁻¹ᵁ I.support.compl
@@ -162,7 +163,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hb'V : IsIso (b' ∣_ V) := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.isIso_restrict_of_le b' _ hVK
   refine ⟨b' ⁻¹ᵁ V, ?_, ?_, ?_⟩
   · have hE : Dense ((b' ⁻¹ᵁ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.kernelOfPowMul π₁ I J d).support.compl : B'.Opens) : Set B') := by
-      have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hb'.1
+      have := Desingularization.Blowup.dense_compl_support hb'.1
       rw [Scheme.IdealSheafData.support_comap] at this
       exact this
     exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_preimage_of_isIso_restrict b' _ hE hVd

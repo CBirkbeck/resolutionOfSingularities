@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
 import Desingularization.LogResolution.ResolutionOverIntegers.FunctorialResolution.EmbeddedSetupSupplement
@@ -35,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   subst hνb
   refine _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.isLocallyPrincipalNonZeroDivisor_comap_of_dense (ν₂ ≫ b₂) hL (fun t => (hN t).1) ?_
   have hD : Dense (((ν₂ ⁻¹ᵁ U₂ : W₂.Opens) : Set W₂) ∩ ((J.comap (ν₂ ≫ b₂)).support : Set W₂)ᶜ) :=
-    hpre.inter_of_isOpen_left (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hJ2) (ν₂ ⁻¹ᵁ U₂).2
+    hpre.inter_of_isOpen_left (Desingularization.Blowup.dense_compl_support hJ2) (ν₂ ⁻¹ᵁ U₂).2
   refine hD.mono ?_
   rintro t ⟨ht1, ht2⟩
   have hiso' : IsIso (b₂ ∣_ J.support.compl) := _root_.Desingularization.Blowup.blowupIsIsoOffCenter _ _ b₂ J hb₂

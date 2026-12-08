@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.CanonicalBlowupTower.MaximalPoints
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -176,7 +177,7 @@ theorem exists_iso_locus_of_isNormalizedBlowup {S X : Scheme.{u}} [IsLocallyNoet
       mem_of_isMaximalPoint_of_mem_closure (ν ⁻¹ᵁ U).isOpen hx (by rw [hUp.closure_eq]; trivial)
     have hxI : x ∈ ((I.comap f).support : Set X)ᶜ :=
       mem_of_isMaximalPoint_of_mem_closure (I.comap f).support.isClosed.isOpen_compl hx
-        (by rw [(Desingularization.FunctorialResolution.Composition.dense_compl_support_of_isEffectiveCartier hcart).closure_eq]; trivial)
+        (by rw [(Desingularization.Blowup.dense_compl_support hcart).closure_eq]; trivial)
     have hfx : f x ∉ I.support := fun hm =>
       hxI (Desingularization.FunctorialResolution.NormalizedBlowupComposition.mem_support_comap_iff.mpr hm)
     have hfx' : f x = b (ν x) := by rw [← hνb]; rfl

@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.ProductOfCenters
 import Desingularization.FunctorialResolution.NormalizationExistence.ExistenceAndUniqueness
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -119,7 +120,7 @@ theorem normalizedBlowup_factor : NormalizedBlowupFactorization.{u} := by
     simpa [V, W₁, Set.preimage_inter] using h₂
   have hπVd : Dense (((a ≫ b₁) ⁻¹ᵁ V : Y.Opens) : Set Y) := by
     have hc : Dense (((I₁.comap (a ≫ b₁)).support : Set Y)ᶜ) :=
-      Composition.dense_compl_support_of_isEffectiveCartier h4
+      Desingularization.Blowup.dense_compl_support h4
     rw [Scheme.IdealSheafData.support_comap] at hc
     have h₂ := Dense.inter_of_isOpen_left hV₂pre hc ((a ≫ b₁) ⁻¹ᵁ V₂).isOpen
     simpa [V, W₁, Set.preimage_inter, Set.preimage_comp] using h₂

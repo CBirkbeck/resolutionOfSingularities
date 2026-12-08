@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.NormalizedTower.NormalizedBlowupCriteria
 import Desingularization.FunctorialResolution.CompositionFiniteness.FinitenessOfComposition
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -259,7 +260,7 @@ theorem dense_preimage_lift {X X' N W₂ : Scheme.{u}} (ν : N ⟶ X) (c : X.Ide
   have hSd : Dense (S : Set X) := dense_compl_support_of_isNowhereDense c hc
   have hbS : IsIso (b ∣_ S) := Desingularization.Blowup.blowupIsIsoOffCenter X X' b c hb
   have hbSd : Dense ((b ⁻¹ᵁ S : X'.Opens) : Set X') := by
-    have h := dense_compl_support_of_isEffectiveCartier hb.1
+    have h := Desingularization.Blowup.dense_compl_support hb.1
     rw [Scheme.IdealSheafData.support_comap] at h
     exact h
   set P : Set N := (V₂ : Set N) ∩ (ν ⁻¹ᵁ U : Set N) with hP

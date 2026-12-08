@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.CartierPullback.PullbackIdeal
 import Desingularization.FunctorialResolution.Composition.ComposableNormalizedBlowups
 import Desingularization.FunctorialResolution.Composition.DensityUnderComposition
@@ -21,7 +22,8 @@ section
 theorem _root_.Desingularization.FunctorialResolution.PositiveCharacteristic.NormalizedBlowupComposition.isNowhereDense_of_subset_support {S W : Scheme.{u}} {π : W ⟶ S} {K : S.IdealSheafData} (h : _root_.Desingularization.FunctorialResolution.Ingredients.IsNormalizedBlowup π K)
     {J : W.IdealSheafData} (hJ : (J.support : Set W) ⊆ (K.comap π).support) :
     IsNowhereDense (J.support : Set W) := by
-  have hdense := _root_.Desingularization.FunctorialResolution.Composition.dense_compl_support_of_isEffectiveCartier (_root_.Desingularization.FunctorialResolution.Composition.isEffectiveCartier_comap_of_isNormalizedBlowup h)
+  have hdense := Desingularization.Blowup.dense_compl_support
+    (Desingularization.FunctorialResolution.Composition.isEffectiveCartier_comap_of_isNormalizedBlowup h)
   have hnd : IsNowhereDense (((K.comap π).support : Set W)) := by
     rw [IsNowhereDense, (K.comap π).support.isClosed.closure_eq, interior_eq_empty_iff_dense_compl]
     exact hdense

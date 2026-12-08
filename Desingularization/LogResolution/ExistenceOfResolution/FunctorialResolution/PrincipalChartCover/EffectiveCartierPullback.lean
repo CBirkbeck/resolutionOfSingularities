@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.HironakaResolution.Blowup.BlowupProper
 import Desingularization.HironakaResolution.Schemes.IdealSheafData
@@ -26,7 +27,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   subst hνb
   refine _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.isLocallyPrincipalNonZeroDivisor_comap_of_dense (ν₂ ≫ b₂) hL (fun t => (hN t).1) ?_
   have hD : Dense (((ν₂ ⁻¹ᵁ U₂ : W₂.Opens) : Set W₂) ∩ ((J.comap (ν₂ ≫ b₂)).support : Set W₂)ᶜ) :=
-    hpre.inter_of_isOpen_left (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hJ2) (ν₂ ⁻¹ᵁ U₂).2
+    hpre.inter_of_isOpen_left (Desingularization.Blowup.dense_compl_support hJ2) (ν₂ ⁻¹ᵁ U₂).2
   refine hD.mono ?_
   rintro t ⟨ht1, ht2⟩
   have ht2' : ν₂ t ∈ b₂ ⁻¹ᵁ J.support.compl := by
@@ -60,7 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hV1iso : IsIso (π₁ ∣_ V₁) := _root_.Desingularization.Blowup.blowupIsIsoOffCenter _ _ π₁ I h₁
   have hV1d : Dense (V₁ : Set X) := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isNowhereDense I hI
   have hV1pre : Dense ((π₁ ⁻¹ᵁ V₁ : W₁.Opens) : Set W₁) := by
-    have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor h₁.1
+    have := Desingularization.Blowup.dense_compl_support h₁.1
     rw [Scheme.IdealSheafData.support_comap] at this
     exact this
   obtain ⟨V₂, hV2iso, hV2d, hV2pre, hV2sub⟩ := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.exists_dense_open_isIso_restrict_of_isNormalizedBlowup h₂ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isNowhereDense J hJ)
@@ -104,7 +105,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hb'V : IsIso (b' ∣_ V) := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.isIso_restrict_of_le b' _ hVK
   refine ⟨b' ⁻¹ᵁ V, ?_, ?_, ?_⟩
   · have hE : Dense ((b' ⁻¹ᵁ (_root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.kernelOfPowMul π₁ I J d).support.compl : B'.Opens) : Set B') := by
-      have := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hb'.1
+      have := Desingularization.Blowup.dense_compl_support hb'.1
       rw [Scheme.IdealSheafData.support_comap] at this
       exact this
     exact _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_preimage_of_isIso_restrict b' _ hE hVd

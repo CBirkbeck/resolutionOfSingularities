@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BlowupIsoAwayFromCenter.BlowupIsoAwayFromCenter
 import Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.CharZeroLocalSequences.CentersOverNonRegularLocus
@@ -36,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialR
   have hνU : IsIso (ν ∣_ U) := hUi
   have hbK : IsIso (b ∣_ K.support.compl) := _root_.Desingularization.Blowup.blowupIsIsoOffCenter _ _ b K hb
   have hbd : Dense ((b ⁻¹ᵁ K.support.compl : B.Opens) : Set B) := by
-    have hd := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupComposition.CompositeNormalizedBlowup.dense_compl_support_of_isLocallyPrincipalNonZeroDivisor hb.1
+    have hd := Desingularization.Blowup.dense_compl_support hb.1
     rw [Scheme.IdealSheafData.support_comap] at hd
     exact hd
   have h1 := _root_.Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.NormalizedBlowupModels.dense_preimage_inf b K.support.compl hbd V hV

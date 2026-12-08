@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Mathlib
 import Desingularization.FunctorialResolution.AffineCharts.IntegralClosureAndConductor
 import Desingularization.FunctorialResolution.IntegralClosurePowers.ChartFractions
@@ -158,7 +159,7 @@ theorem dense_blowupChartOpen [IsReduced A] {I : Ideal A} (t : A) (ht : t ∈ I)
   have hb := Desingularization.Blowup.isBlowupAlongIdealSheaf_affineBlowup_toSpec I
   have hd : Dense ((Desingularization.Blowup.AffineBlowup.toSpec I).base ⁻¹'
       ((Desingularization.Blowup.specIdealSheaf I).support : Set (Spec (CommRingCat.of A)))ᶜ) := by
-    have := Desingularization.FunctorialResolution.Composition.dense_compl_support_of_isEffectiveCartier
+    have := Desingularization.Blowup.dense_compl_support
       hb.isLocallyGeneratedByNonZeroDivisor_comap
     rwa [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage] at this
   exact Desingularization.FunctorialResolution.TowerAppend.dense_preimage_of_isBlowup hb hd

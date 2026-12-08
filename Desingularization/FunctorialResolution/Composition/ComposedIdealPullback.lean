@@ -1,3 +1,4 @@
+import Desingularization.HironakaResolution.Blowup.CartierSupport
 import Desingularization.FunctorialResolution.Composition.EffectiveCartierUnderComposition
 import Desingularization.HironakaResolution.Blowup.BlowupIsoOffCenter
 import Desingularization.HironakaResolution.Schemes.IdealSheafDataSupplement
@@ -30,7 +31,7 @@ theorem effectiveCartier_of_composedIdealPullback (hK : ComposedIdealPullback.{u
   subst hνb
   refine isEffectiveCartier_comap_of_dense_injective (ν₂ ≫ b₂) hL (fun t => (hN t).1) ?_
   have hD : Dense (((ν₂ ⁻¹ᵁ U₂ : W₂.Opens) : Set W₂) ∩ ((J.comap (ν₂ ≫ b₂)).support : Set W₂)ᶜ) :=
-    hpre.inter_of_isOpen_left (dense_compl_support_of_isEffectiveCartier hJ2) (ν₂ ⁻¹ᵁ U₂).2
+    hpre.inter_of_isOpen_left (Desingularization.Blowup.dense_compl_support hJ2) (ν₂ ⁻¹ᵁ U₂).2
   refine hD.mono ?_
   rintro t ⟨ht1, ht2⟩
   have hiso' : IsIso (b₂ ∣_ J.support.compl) := Desingularization.Blowup.blowupIsIsoOffCenter _ _ b₂ J hb₂

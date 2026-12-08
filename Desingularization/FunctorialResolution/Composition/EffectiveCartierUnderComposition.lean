@@ -27,41 +27,6 @@ theorem stalkMap_injective_of_isIso_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U
     ((MorphismProperty.isomorphisms _).arrow_mk_iso_iff (morphismRestrictStalkMap f U ⟨x, hx⟩)).1 h1
   exact (asIso (f.stalkMap x)).commRingCatIsoToRingEquiv.injective
 
-theorem dense_compl_support_of_isEffectiveCartier {X : Scheme.{u}} {E : X.IdealSheafData} (hE : Desingularization.SingleBlowup.BlowupResolutions.IsLocallyGeneratedByNonZeroDivisor E) :
-    Dense ((E.support : Set X)ᶜ) := by
-  rw [dense_iff_inter_open]
-  rintro O hO ⟨x, hxO⟩
-  obtain ⟨V, e, hxV, he, hEV⟩ := hE x
-  obtain ⟨h, hhO, hxh⟩ := V.2.exists_basicOpen_le (V := ⟨O, hO⟩) ⟨x, hxO⟩ hxV
-  by_contra hne
-  rw [Set.not_nonempty_iff_eq_empty] at hne
-  have hbot : X.basicOpen (h * e) = ⊥ := by
-    rw [Scheme.basicOpen_mul]
-    ext z
-    simp only [TopologicalSpace.Opens.coe_inf, Set.mem_inter_iff, TopologicalSpace.Opens.coe_bot,
-      Set.mem_empty_iff_false, iff_false, not_and]
-    intro hzh hze
-    have hzV : z ∈ V.1 := X.basicOpen_le h hzh
-    have hzO : z ∈ O := hhO hzh
-    have hz : z ∉ E.support := by
-      rw [Scheme.IdealSheafData.mem_support_iff_of_mem hzV, hEV]
-      simp only [Scheme.mem_zeroLocus_iff, not_forall, not_not]
-      exact ⟨e, Ideal.subset_span rfl, hze⟩
-    exact Set.eq_empty_iff_forall_notMem.mp hne z ⟨hzO, hz⟩
-  obtain ⟨n, hn⟩ := (Scheme.isNilpotent_iff_basicOpen_eq_bot_of_isCompact V.2.isCompact _).2 hbot
-  rw [mul_pow] at hn
-  have hh : h ^ n = 0 := mem_nonZeroDivisors_iff_right.mp (pow_mem he n) _ hn
-  have : X.basicOpen (h ^ n) = ⊥ := by rw [hh, Scheme.basicOpen_zero]
-  rcases n with _ | n
-  · simp at hh
-    exact absurd hh (by
-      intro h10
-      have : X.basicOpen (1 : Γ(X, V.1)) = ⊥ := by rw [h10, Scheme.basicOpen_zero]
-      rw [Scheme.basicOpen_of_isUnit _ isUnit_one] at this
-      exact (this ▸ hxV : x ∈ (⊥ : X.Opens)))
-  · rw [Scheme.basicOpen_pow X h (Nat.succ_pos n)] at this
-    exact (this ▸ hxh : x ∈ (⊥ : X.Opens))
-
 theorem eq_zero_of_germ_eq_zero {T : Scheme.{u}} (U : T.Opens) (g : Γ(T, U))
     (h : ∀ y (hy : y ∈ U), T.presheaf.germ U y hy g = 0) : g = 0 :=
   TopCat.Presheaf.section_ext T.sheaf U g 0 (fun y hy => by rw [map_zero]; exact h y hy)
