@@ -71,7 +71,8 @@ theorem pow_sub_C_mem_fiberIdeal [IsAlgClosed P] {p : ℕ} [hp : Fact p.Prime] [
       rw [map_sub, AlgHom.commutes, hχa, Algebra.algebraMap_self, RingHom.id_apply, sub_eq_zero]
       exact hconst a' a ha' ha fun m => by rw [ha'z, haz]
     exact (hχ0 _).1 h0
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P ⧸ fiberIdeal w z)
+  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson (R := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P ⧸ fiberIdeal w z)
+  rw [← Ideal.jacobson_bot] at hn
   have hyn : IsNilpotent y := ⟨n, by
     have := Ideal.pow_mem_pow hyJ n
     rw [hn, Ideal.zero_eq_bot] at this

@@ -281,11 +281,12 @@ private theorem maximalIdeal_not_le_sq {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (h : IsLocalRing.maximalIdeal R ≠ ⊥) :
     ¬ IsLocalRing.maximalIdeal R ≤ IsLocalRing.maximalIdeal R ^ 2 := by
   intro hle
-  refine h (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (IsLocalRing.maximalIdeal R)
+  refine h (Submodule.eq_bot_of_le_smul_of_le_jacobson (IsLocalRing.maximalIdeal R)
       (IsLocalRing.maximalIdeal R) (IsNoetherian.noetherian _) ?_ ?_)
   · rw [Ideal.smul_eq_mul, ← pow_two]
     exact hle
-  · exact (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
+  · rw [← Ideal.jacobson_bot]
+    exact (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
 
 theorem orderAt_eq_one_of_stalkIdeal_eq_maximalIdeal [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (x : X)
