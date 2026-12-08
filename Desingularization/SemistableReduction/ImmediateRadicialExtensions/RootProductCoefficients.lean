@@ -59,7 +59,7 @@ theorem prod_norm_lt_of_card_eq_of_ne (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) 
     prod_pos fun i hi => lt_of_lt_of_le hδ ((hT i).1 (mem_inter.1 hi).2)
   refine mul_lt_mul_of_pos_left ?_ hpos
   have hne' : (t \ T₀).Nonempty := by
-    rw [nonempty_iff_ne_empty, Ne, sdiff_eq_empty_iff_subset]
+    rw [← Finset.ne_empty_iff_nonempty, Ne, sdiff_eq_empty_iff_subset]
     exact fun hs => hne (eq_of_subset_of_card_le hs hc.ge)
   have hcard : (t \ T₀).card = (T₀ \ t).card := by
     have h1 := card_sdiff_add_card_inter t T₀

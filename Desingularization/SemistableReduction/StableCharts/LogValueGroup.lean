@@ -26,7 +26,7 @@ theorem logValue_eval₂_mem_of_isGaussTuple {F : IntermediateField k Ω} {m : �
     (hb : ∀ i, logValue (normValuation Ω) (b i) ∈ V) (p : MvPolynomial (Fin m) F)
     (hp : MvPolynomial.eval₂ (F.val : F →+* Ω) b p ≠ 0) : logValue (normValuation Ω) (MvPolynomial.eval₂ (F.val : F →+* Ω) b p) ∈ V := by
   have hp0 : p ≠ 0 := by rintro rfl; simp at hp
-  have hS : p.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hS : p.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   set g : (Fin m →₀ ℕ) → ℝ≥0 := fun d => normValuation Ω ((p.coeff d : F) : Ω) * ∏ i, r i ^ d i with hg
   obtain ⟨d0, hd0, hmax⟩ := Finset.exists_max_image p.support g hS
   have hle : normValuation Ω (MvPolynomial.eval₂ (F.val : F →+* Ω) b p) ≤ g d0 := by

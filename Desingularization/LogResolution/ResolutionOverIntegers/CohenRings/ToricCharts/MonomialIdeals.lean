@@ -176,7 +176,7 @@ theorem exists_sum_monomial_mul_eq [IsLocalRing R] [IsNoetherianRing R] (H : Kat
     rw [← hsum, ← hlf, Finsupp.linearCombination_apply, Finsupp.sum]
     exact Finset.sum_congr rfl fun q _ => by rw [smul_eq_mul, mul_comm]
   refine ⟨B, h', ?_, ?_, hf'⟩
-  · rw [Finset.nonempty_iff_ne_empty]
+  · rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     exact hf (by rw [hf', Finset.sum_empty])
   intro q0 hq0 hh

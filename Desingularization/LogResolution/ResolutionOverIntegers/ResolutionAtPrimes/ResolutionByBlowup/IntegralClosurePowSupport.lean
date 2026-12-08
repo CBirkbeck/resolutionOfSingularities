@@ -36,7 +36,7 @@ theorem supportNowhereDenseOfNeBot : SupportNowhereDenseOfNeBot.{u} := by
   by_contra hint
   apply hne
   have hdense : Dense (interior (J.support : Set X)) :=
-    isOpen_interior.dense (Set.nonempty_iff_ne_empty.mpr hint)
+    isOpen_interior.dense (Set.ne_empty_iff_nonempty.mp hint)
   have hsub : closure (interior (J.support : Set X)) ⊆ J.support :=
     closure_minimal interior_subset hcl
   rw [hdense.closure_eq] at hsub

@@ -144,7 +144,7 @@ theorem sliceExtension_of_sliceGluingProperty (H : G.SliceGluingProperty) : G.to
 theorem wallsEmptyAboveDim_of_rationalRankLE {D : ℕ} (H : G.RationalRankLE D) : G.toGerm.WallsEmptyAboveDim D := by
   rintro K k hk ⟨φ, c, h1, h2⟩
   by_contra hne
-  obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 hne
+  obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.1 hne
   have := H w (k+1) (Fin.cons (G.one ∅, G.pi ∅) fun l => ((φ l).num, (φ l).den)) (by
     convert h2 using 1
     funext l

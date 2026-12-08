@@ -56,7 +56,7 @@ theorem exists_dominant_monomialTerm_of_isGaussTuple (hG : IsGaussTuple w K a) {
     have := hG.2 P e
     rwa [show w (P.coeff e : K) * ∏ i, w (a i) ^ e i = w (monomialTerm a P e) by simp [monomialTerm, valuation_laurentMonomial]] at this
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+    rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
     rintro rfl; exact h0 (map_zero _)
   obtain ⟨d, hd, hmax⟩ := Finset.exists_max_image P.support (fun e => w (monomialTerm a P e)) hne
   have h1 : w (MvPolynomial.aeval a P) ≤ w (monomialTerm a P d) := by

@@ -836,7 +836,7 @@ theorem coSupport_eq_empty_of_minLevel_eq_zero (hGeom : MonomialGeomInputs.{u})
     coSupport T.ideal T.mult = (∅ : Set ↥T.scheme) := by
   classical
   by_contra hne
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.2 hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.1 hne
   obtain ⟨U, hxU, a, hmon⟩ := hT.monomialNear x hx
   have hmult : 1 ≤ T.mult := hT.valid.one_le_mult
   have hmle : (T.mult : ℕ∞) ≤ orderAt T.ideal x := (mem_coSupport_iff _ _ _).1 hx

@@ -56,7 +56,7 @@ theorem exists_dvr_valuation_lt_one_of_ne_bot_ne_top (S : Subring K) [IsNoetheri
     valuation_lt_one_of_ofPrime_le S Q W hW a ha
   obtain ⟨G, hG⟩ := (IsNoetherian.noetherian 𝔞 : 𝔞.FG)
   have hGne : G.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     apply h0
     rw [← hG]

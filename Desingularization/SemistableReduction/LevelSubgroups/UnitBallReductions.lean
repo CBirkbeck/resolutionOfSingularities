@@ -8,7 +8,7 @@ lemma reduction_sub {m : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
     {f g : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hg : Desingularization.NonarchimedeanAnalysis.IsRestricted g) (hf1 : IsIntegralSeries f) (hg1 : IsIntegralSeries g) :
     reduction (f - g) = reduction f - reduction g := by
   ext I
-  rw [MvPolynomial.coeff_sub, coeff_reduction (isRestricted_sub hf hg), coeff_reduction hf, coeff_reduction hg, map_sub,
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_reduction (isRestricted_sub hf hg), coeff_reduction hf, coeff_reduction hg, map_sub,
     residue_sub (hf1 I) (hg1 I)]
 
 namespace RestrictedExpansionData

@@ -111,7 +111,7 @@ theorem isBoundaryDivisorReduction_divisorFamily_canonicalAlgorithmRules
       T.krullDimSucc ≤ n → T.IsOrderBoundedByMult → T.IsBalanced hV.locallyOfFiniteType →
       orderAtLeastLocus T.ideal T.mult ≠ ∅ → DivisorReduction.DivisorReductionSeqEqAmbient hres L j T hV hj :=
     fun T hV hj hdim hO hbal hcs =>
-      hshapeN T hV hj hdim hO hbal (Set.nonempty_iff_ne_empty.mpr hcs)
+      hshapeN T hV hj hdim hO hbal (Set.ne_empty_iff_nonempty.mp hcs)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro T hV hdim hO hbal hj K _ _ f E' hBE htake hV' hdim' hO' hDB' hjE
     have hjE2 : j < E'.length := hjE

@@ -66,7 +66,7 @@ theorem apply_eq_of_map_zmod_eq (hw : IsMulUltrametricSeminorm w) (hwp : w (p : 
   have := congrArg (MvPolynomial.coeff m) h
   rw [MvPolynomial.coeff_map, MvPolynomial.coeff_map, eq_intCast, eq_intCast,
     ZMod.intCast_eq_intCast_iff_dvd_sub] at this
-  rw [MvPolynomial.coeff_sub, ← neg_sub, dvd_neg]
+  rw [AddMonoidAlgebra.coeff_sub_apply, ← neg_sub, dvd_neg]
   exact this
 
 end

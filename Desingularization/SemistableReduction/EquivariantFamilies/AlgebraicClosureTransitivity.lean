@@ -92,7 +92,7 @@ theorem mem_localRing_of_mem_algebraicClosure {L F : IntermediateField k Ω} (C 
     rw [hfe, div_mul_cancel₀ _ hh0, sub_self]
   obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 hH0
   have hc := congrArg (MvPolynomial.coeff d) hP0
-  rw [hP, MvPolynomial.coeff_sub, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
+  rw [hP, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map, MvPolynomial.coeff_map,
     MvPolynomial.coeff_zero_apply, sub_eq_zero] at hc
   have hc' := congrArg (fun z : A => (z : Ω)) hc
   simp only [MulMemClass.coe_mul] at hc'

@@ -26,7 +26,7 @@ theorem norm_map_coeff_mul_prod_le_norm_eval₂ {P : K →ₐ[k] Ω} {L : Interm
 theorem exists_norm_eval₂_le_norm_map_coeff_mul_prod {P : K →ₐ[k] Ω} {L : IntermediateField k Ω} {u : Fin s → Ω} {c : Fin s → ℝ} (hc : ∀ a, 0 < c a)
     (hG : IsGaussTuple (normValuation Ω) L.val u (fun a => (c a).toNNReal)) {p : MvPolynomial (Fin s) K} (hp : p ≠ 0) :
     ∃ d ∈ p.support, ‖MvPolynomial.eval₂ (P : K →+* Ω) u p‖ ≤ ‖P (p.coeff d)‖ * ∏ a, c a ^ d a := by
-  have hne : p.support.Nonempty := by rwa [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+  have hne : p.support.Nonempty := by rwa [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
   rw [MvPolynomial.eval₂_eq']
   obtain ⟨d, hd, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun d => (P : K →+* Ω) (p.coeff d) * ∏ a, u a ^ d a)
@@ -42,7 +42,7 @@ theorem toFun_coeff_mul_prod_le_toFun_eval₂ {i : K →ₐ[k] K'} {v : Fin s �
 theorem exists_toFun_eval₂_le_toFun_coeff_mul_prod {i : K →ₐ[k] K'} {v : Fin s → K'} {c : Fin s → ℝ} {η : Desingularization.LogRegularModels.SeminormPoint k K} {η' : Desingularization.LogRegularModels.SeminormPoint k K'}
     (hR' : η'.R = ⊤) (hE : IsGaussExtension i v c η η') {p : MvPolynomial (Fin s) K} (hp : p ≠ 0) :
     ∃ d ∈ p.support, η'.v (MvPolynomial.eval₂ (i : K →+* K') v p) ≤ η.v (p.coeff d) * ∏ a, c a ^ d a := by
-  have hne : p.support.Nonempty := by rwa [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]
+  have hne : p.support.Nonempty := by rwa [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]
   rw [MvPolynomial.eval₂_eq']
   obtain ⟨d, hd, hle⟩ := exists_toFun_sum_le η' hR' hne (fun d => (i : K →+* K') (p.coeff d) * ∏ a, v a ^ d a)
   refine ⟨d, hd, hle.trans (le_of_eq ?_)⟩

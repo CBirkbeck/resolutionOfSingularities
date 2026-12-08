@@ -122,7 +122,7 @@ theorem gaussValue_mul_le_add (p q : MvPolynomial (Fin l) K) : gaussValue w u (p
       ∃ m0 ∈ r.support, φ r m0 = c ∧ ∀ m ∈ r.support, φ r m = c → O.toSyn m ≤ O.toSyn m0 := by
     intro r hr c hc
     have hS : (r.support.filter (fun m => φ r m = c)).Nonempty := by
-      have hsn : r.support.Nonempty := Finset.nonempty_iff_ne_empty.mpr (by simpa using hr)
+      have hsn : r.support.Nonempty := Finset.ne_empty_iff_nonempty.mp (by simpa using hr)
       obtain ⟨m, hm, hme⟩ := Finset.exists_mem_eq_inf r.support hsn (fun m => φ r m)
       exact ⟨m, Finset.mem_filter.mpr ⟨hm, by rw [← hc]; exact hme.symm⟩⟩
     obtain ⟨m0, hm0, hmax⟩ := Finset.exists_max_image _ (fun m => O.toSyn m) hS

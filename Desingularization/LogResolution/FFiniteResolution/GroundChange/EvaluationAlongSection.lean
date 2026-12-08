@@ -393,7 +393,7 @@ theorem immediateSectionClosureCompositum : ImmediateSectionClosureCompositum.{u
     · refine sum_mem fun γ _ => mul_mem ((le_sup_left : K₂ ≤ CK) (ψ (f γ)).2) ((le_sup_right : _ ≤ CK) ?_)
       exact Subfield.subset_closure ⟨_, rfl⟩
     have hne : f.support.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]; intro h; apply hf; rw [evalAlongSection_eq_sum_support, h, Finset.sum_empty]
+      rw [← Finset.ne_empty_iff_nonempty]; intro h; apply hf; rw [evalAlongSection_eq_sum_support, h, Finset.sum_empty]
     rw [evalAlongSection_eq_sum_support, ← Finset.sum_sub_distrib]
     obtain ⟨γ, hγ, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
       (fun γ => ((f γ : M) : MT) * sectionValue π γ - ((ψ (f γ) : K₂) : MT) * sectionValue π γ)

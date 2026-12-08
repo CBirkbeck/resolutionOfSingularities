@@ -135,7 +135,7 @@ theorem normalizationInvariant_of_infinite_units {k : Type u} [CommRing k] [IsDo
       · rw [DFinsupp.support_eq_empty.1 hr0]
         simp only [DirectSum.zero_apply, ZeroMemClass.coe_zero, zero_mul]
         exact Subalgebra.zero_mem _
-      obtain ⟨L, hLs, hL⟩ := Finset.exists_max_image r.support toLex (Finset.nonempty_iff_ne_empty.2 hr0)
+      obtain ⟨L, hLs, hL⟩ := Finset.exists_max_image r.support toLex (Finset.ne_empty_iff_nonempty.1 hr0)
       have hy := key x hx r hr L hL
       by_cases haL : a = L
       · subst haL

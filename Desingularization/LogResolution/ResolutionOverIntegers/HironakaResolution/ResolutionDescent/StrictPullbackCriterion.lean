@@ -77,7 +77,7 @@ private theorem center_comap_eq_comap_comp_transitionMap_of_eq {X W V : Scheme.{
 
 private theorem support_nonempty_of_ne_top {Y : Scheme.{u}} (I : Y.IdealSheafData) (h : I ≠ ⊤) :
     ((I.support : Set ↥Y)).Nonempty := by
-  rw [Set.nonempty_iff_ne_empty]
+  rw [← Set.ne_empty_iff_nonempty]
   intro he
   apply h
   have hbot : I.support = ⊥ := SetLike.ext' (by rw [he]; rfl)

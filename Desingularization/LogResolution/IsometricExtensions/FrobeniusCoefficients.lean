@@ -82,7 +82,7 @@ lemma exists_eq_pow_char_add [IsAlgClosed P] (G : MvPolynomial (Fin m) P) : ∃ 
       simp [dv, Nat.mul_div_cancel' this]
     rw [MvPolynomial.monomial_pow, hrt, hdv]
   refine ⟨R, G - R ^ p, by ring, fun v hv => ?_⟩
-  rw [MvPolynomial.coeff_sub, hR, MvPolynomial.coeff_sum]
+  rw [AddMonoidAlgebra.coeff_sub_apply, hR, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
   rw [Finset.sum_ite_eq']
   split_ifs with h

@@ -41,7 +41,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     · subst hb; exact hasPivotBasis_bot
     obtain ⟨v, hvV, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
     have hsupp : v.support.Nonempty :=
-      Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+      Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
     obtain ⟨β, hβ⟩ := hsupp
     have hc0 : MvPolynomial.coeff β v ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
     set c := MvPolynomial.coeff β v with hc
@@ -87,8 +87,8 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
       set q := MvPolynomial.coeff β Q
       have hQ' : Q - q • v₁ ∈ V' := by
         refine Submodule.mem_inf.2 ⟨V.sub_mem hQ (V.smul_mem _ hv₁V), ?_⟩
-        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, MvPolynomial.coeff_sub,
-          MvPolynomial.coeff_smul, hv₁β]
+        rw [LinearMap.mem_ker, MvPolynomial.lcoeff_apply, AddMonoidAlgebra.coeff_sub_apply,
+          AddMonoidAlgebra.coeff_smul_apply, hv₁β]
         simp [q]
       have := hGsp _ hQ'
       have e2 : ∀ s, MvPolynomial.coeff (β' s) (Q - q • v₁) = MvPolynomial.coeff (β' s) Q := fun s => by
@@ -125,7 +125,7 @@ lemma isReduction_C_mul {σ : Type} {x : MvPowerSeries σ E} {Gx : MvPolynomial 
   obtain ⟨a, ha, hb⟩ := hx I
   refine ⟨c * a, ?_, ?_⟩
   · rw [MvPowerSeries.coeff_C_mul]; simp [ha]
-  · rw [map_mul, hb, MvPolynomial.coeff_smul, smul_eq_mul]
+  · rw [map_mul, hb, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 lemma coeffNormLeOne_add {σ : Type} {x y : MvPowerSeries σ E} (hx : CoeffNormLeOne x) (hy : CoeffNormLeOne y) : CoeffNormLeOne (x + y) :=
   fun I => by
@@ -461,18 +461,18 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
   · refine (MvPolynomial.totalDegree_sub _ _).trans (max_le (hG0deg s) ?_)
     refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun s' _ => ?_)
     exact (MvPolynomial.totalDegree_monomial_le _ _).trans (hβdeg s')
-  · rw [MvPolynomial.coeff_sub, sub_eq_add_neg]
+  · rw [AddMonoidAlgebra.coeff_sub_apply, sub_eq_add_neg]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le (hG0int s I) (by rw [norm_neg]; exact (hcorr_le s I).trans hc1.le))
   · refine isReduction_of_norm_coeff_sub_lt_one (hRed s) (fun I => ?_) (fun I => ?_)
-    · rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_sub, sub_eq_add_neg]
+    · rw [MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_sub_apply, sub_eq_add_neg]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans
         (max_le (hG0int s I) (by rw [norm_neg]; exact (hcorr_le s I).trans hc1.le))
-    · rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, MvPolynomial.coeff_sub, sub_sub_cancel_left,
+    · rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_sub_apply, sub_sub_cancel_left,
         norm_neg]
       exact lt_of_le_of_lt (hcorr_le s I) hc1
   · show MvPolynomial.coeff (β s') (G0 s - corr s) = _
-    rw [MvPolynomial.coeff_sub, hcc, Finset.sum_eq_single s']
+    rw [AddMonoidAlgebra.coeff_sub_apply, hcc, Finset.sum_eq_single s']
     · rw [ite_eq_left rfl, he]; ring
     · intro s'' _ hs''; rw [ite_eq_right (fun h => hs'' (hinj h))]
     · intro h; exact absurd (Finset.mem_univ s') h
@@ -1168,8 +1168,8 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
   have ha_inj : Function.Injective a := fun r1 r2 h12 => e.symm.injective (Subtype.ext h12)
   have hpivrem : ∀ t, MvPolynomial.coeff (β' t) rem = 0 := by
     intro t
-    rw [hremd, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_map, hpiv, smul_eq_mul, apply_ite T₂, map_one,
+    rw [hremd, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_sum]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_map, hpiv, smul_eq_mul, apply_ite T₂, map_one,
       map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_self]
   have hnp : ∀ r t, a r ≠ β' t := fun r t h => by
     have hm : a r ∈ S := (e.symm r).2

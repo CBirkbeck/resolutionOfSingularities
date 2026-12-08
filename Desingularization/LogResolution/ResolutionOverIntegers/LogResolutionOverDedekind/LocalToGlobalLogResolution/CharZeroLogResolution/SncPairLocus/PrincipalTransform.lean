@@ -189,7 +189,7 @@ theorem nonzeroOnComponents_of_interior_support_eq_empty {X : Scheme.{u}} [IsNoe
     rw [hWdef, Set.sUnion_eq_biUnion, isOpen_compl_iff]
     exact hfin.sdiff.isClosed_biUnion fun W hW => isClosed_of_mem_irreducibleComponents W hW.1
   have hWne : W.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     rw [h, closure_empty] at hcl
     exact hT.1.1.ne_empty hcl.symm

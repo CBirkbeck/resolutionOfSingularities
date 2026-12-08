@@ -144,7 +144,7 @@ theorem sliceGluing_toGerm (H : G.SliceGluing) : G.toGerm.SliceGluing := by
 theorem wallsEmptyOfDimLe_of_rationalRankLe {D : ℕ} (H : G.RationalRankLe D) : G.toGerm.WallsEmptyOfDimLe D := by
   rintro K k hk ⟨φ, c, h1, h2⟩
   by_contra hne
-  obtain ⟨w, hw⟩ := nonempty_iff_ne_empty.2 hne
+  obtain ⟨w, hw⟩ := ne_empty_iff_nonempty.1 hne
   have := H w (k+1) (Fin.cons (G.one ∅, G.pi ∅) fun l => ((φ l).num, (φ l).den)) (by
     convert h2 using 1
     funext l

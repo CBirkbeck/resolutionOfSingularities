@@ -55,7 +55,7 @@ theorem exists_dominant_coeff_valuation_sub_lt {r s : ℕ} {x : Fin r → L} {W 
   let T : (Fin r →₀ ℕ) → L := fun d => aeval W (P.coeff d) * ∏ i, x i ^ d i
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, map_prod, map_pow, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have heq : eval₂ (aeval W).toRingHom x P = ∑ d ∈ P.support, T d := by
     rw [MvPolynomial.eval₂_eq']; rfl

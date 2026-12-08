@@ -14,7 +14,7 @@ lemma IsGeneric.eq_of_eval_eq {F : Subfield κ} {m : ℕ} {u : Fin m → κ} (hu
     (h₁ : ∀ I, q₁.coeff I ∈ F) (h₂ : ∀ I, q₂.coeff I ∈ F)
     (h : MvPolynomial.eval u q₁ = MvPolynomial.eval u q₂) : q₁ = q₂ := by
   rw [← sub_eq_zero]
-  exact hu _ (fun I => by rw [MvPolynomial.coeff_sub]; exact F.sub_mem (h₁ I) (h₂ I))
+  exact hu _ (fun I => by rw [AddMonoidAlgebra.coeff_sub_apply]; exact F.sub_mem (h₁ I) (h₂ I))
     (by rw [map_sub, h, sub_self])
 
 lemma isGeneric_of_algebraicIndependent (F : Subfield κ) {m : ℕ} (u : Fin m → κ) (h : AlgebraicIndependent F u) : IsGeneric F u := by

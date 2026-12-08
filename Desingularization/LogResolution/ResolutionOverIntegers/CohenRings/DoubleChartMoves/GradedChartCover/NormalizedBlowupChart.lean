@@ -103,7 +103,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hIR0]
     exact congrArg (fun N : Submodule R0 K' => (N : Set K')) (le_antisymm h1 h2)
   have hTne : T.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     rintro rfl
     apply hj0
     have : j ∈ spanIn R0 ((∅ : Finset K') : Set K') := hIT ▸ hj

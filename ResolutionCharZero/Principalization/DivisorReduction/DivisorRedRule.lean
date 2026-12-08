@@ -90,7 +90,7 @@ theorem DivisorRedStep.step_structure (hres : Desingularization.Blowup.StrictTra
                         (DivisorRedStep.lowerBdryPre T j hj)
                         (L (DivisorRedStep.lowerPre T j hj)) hpr)).toMarkedData
                     T.structMap T.ideal T.mult T.boundary hmk).toMarkedSeq) := by
-  have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
   by_cases hZ : DivisorRedStep.preIdeal T j hj = ⊤
   · have hvalid := hfacts.valid_lowerTop T hV hO hD j hj hZ
     have hpr : (MarkedBlowupData.ofMarkedSeq
@@ -139,7 +139,7 @@ theorem DivisorRedStep.step_center_nonempty (hres : Desingularization.Blowup.Str
     intro i hi
     rw [emptyMarkedSeq_length] at hi
     exact absurd hi (Nat.not_lt_zero i)
-  · have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · have hcsne : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     rcases DivisorRedStep.step_structure hres hfacts L j T hV hj hO hD hcs with
       ⟨hZ, hpr, hmk, heq⟩ | ⟨hZ, hb, hpr, hmk, heq⟩
     · have hvalid := hfacts.valid_lowerTop T hV hO hD j hj hZ
@@ -208,7 +208,7 @@ theorem DivisorRedStep.step_center_nonempty (hres : Desingularization.Blowup.Str
       cases i with
       | zero =>
         rw [BlowupData.prepend_center_zero]
-        refine Set.nonempty_iff_ne_empty.mpr ?_
+        refine Set.ne_empty_iff_nonempty.mp ?_
         intro hE
         exact hZ ((Scheme.IdealSheafData.eq_top_iff_support_eq_empty _).mpr hE)
       | succ k =>

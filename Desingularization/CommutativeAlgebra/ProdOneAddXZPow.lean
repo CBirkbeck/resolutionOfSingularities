@@ -73,7 +73,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, ite_eq_left rfl, smul_eq_mul, mul_one] at h6
+    rw [AddMonoidAlgebra.coeff_smul_apply, hm, MvPolynomial.coeff_monomial, ite_eq_left rfl, smul_eq_mul, mul_one] at h6
     exact h6
   · intro p hp hne
     have hm : (∏ i, (MvPolynomial.X i : MvPolynomial ι k) ^ q p i) =
@@ -81,7 +81,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, ite_eq_right, smul_zero]
+    rw [AddMonoidAlgebra.coeff_smul_apply, hm, MvPolynomial.coeff_monomial, ite_eq_right, smul_zero]
     intro heq
     apply hne
     have : q p = q p0 := by

@@ -103,7 +103,7 @@ theorem independentReductions_of_isFiberSystem [Fact p.Prime] [CharP k p] (hT3 :
     obtain ⟨Gl, hGl, hGapp⟩ := hyapp l'
     let subs : Fin F.M → MvPolynomial (Fin Δ.Fr.m) Z.E.Q := fun b =>
       ∑ a, MvPolynomial.C ((V (Fin.cast Δ.em.symm b) a : Z.Kb) : Z.E.Q) * MvPolynomial.X a
-    refine ⟨MvPolynomial.bind₁ subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
+    refine ⟨MvPolynomial.aeval subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
     · exact coeffNormLeOne_bind₁ subs (fun b => coeffNormLeOne_sum _ _ fun a _ => coeffNormLeOne_mul (coeffNormLeOne_C (hV _ a)) (coeffNormLeOne_X a))
         _ (fun I => by rw [MvPolynomial.coeff_map]; exact (Z.E.iso _).trans_le (hGl I).2)
     · have hsubs : ∀ b, MvPolynomial.aeval (fun a => (subst τ (R (x a)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - (j + 1)) Z.E.Q))
@@ -121,7 +121,7 @@ theorem independentReductions_of_isFiberSystem [Fact p.Prime] [CharP k p] (hT3 :
         rw [doubleSubstTaylor_of_mem_coeffSubfield Z Ψ l hl τ hτ hτΨ _ (V b' a).2, doubleSubstTaylor_apply]
         simp [MvPowerSeries.algebraMap_apply]
         rfl
-      rw [MvPolynomial.aeval_bind₁, funext hsubs, aeval_map_map, ← map_sub, coeff_map]
+      rw [MvPolynomial.comp_aeval_apply, funext hsubs, aeval_map_map, ← map_sub, coeff_map]
       show ‖Z.E.i _‖ < 1
       rw [Z.E.iso]; exact hGapp I
   obtain ⟨z, hz, hzind⟩ := hAbs Z.E.Q Z.κ.fieldRange Z.N (groundImageSubring Z) (n - (j + 1)) Δ.Fr.m R τ Z.b₀ x

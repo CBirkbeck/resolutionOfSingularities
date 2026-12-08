@@ -41,7 +41,7 @@ theorem exists_isIsometryFixing_tendsto_of_cardLtResidueField (hE : Desingulariz
       IntermediateField.adjoin k A := by
     intro I
     classical
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C]
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_X, MvPolynomial.coeff_C]
     refine sub_mem ?_ ?_ <;> split_ifs
     exacts [one_mem _, zero_mem _, ha j, zero_mem _]
   have e1 := hy _ hF

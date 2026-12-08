@@ -346,7 +346,7 @@ theorem norm_eval_normalized_eq_one_of_isGaussSection (M : Subfield N) (π : Mul
     exact hF _ (hGc _) (MvPolynomial.mem_support_iff.1 (e.symm k).2)
   have hne : Nonempty (Fin s.card) := by
     have : s.Nonempty := by
-      rw [hs, Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hG0
+      rw [hs, ← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hG0
     exact ⟨⟨0, Finset.card_pos.2 this⟩⟩
   simp only [hone]
   exact ciSup_const

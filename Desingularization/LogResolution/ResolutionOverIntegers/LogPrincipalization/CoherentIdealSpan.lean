@@ -154,7 +154,7 @@ theorem isCosupportedIn_of_isMonomialIdealAt {W : PointSpace k K} (hW : IsNormal
     unfold spanIn at hf
     simp at hf
     exact hf0 hf
-  · obtain ⟨h, hm1, hm2⟩ := Set.nonempty_iff_ne_empty.2 he
+  · obtain ⟨h, hm1, hm2⟩ := Set.ne_empty_iff_nonempty.1 he
     exact le_trans hm2.2.2 (radicalIn_mono (Set.singleton_subset_iff.2 hm1))
 
 theorem eq_of_dominates_of_exists_valuationSubring {X : PointSpace k K} (hX : IsNormalVariety X) {R1 : Subalgebra k K}

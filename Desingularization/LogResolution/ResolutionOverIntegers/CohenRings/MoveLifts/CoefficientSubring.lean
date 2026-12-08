@@ -33,7 +33,7 @@ def coeffSubring (R : Subalgebra k K) (σ : Type) : Subring (MvPolynomial σ K) 
   neg_mem' := by
     classical
     intro P hP d
-    rw [MvPolynomial.coeff_neg]
+    rw [AddMonoidAlgebra.coeff_neg]
     exact R.neg_mem (hP d)
 
 theorem C_mem_coeffSubring {R : Subalgebra k K} {σ : Type} {c : K} (hc : c ∈ R) : MvPolynomial.C c ∈ coeffSubring R σ := by

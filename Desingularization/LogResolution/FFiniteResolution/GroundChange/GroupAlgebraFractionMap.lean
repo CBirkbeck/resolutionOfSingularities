@@ -446,7 +446,7 @@ theorem mem_frameReduction_of_mem_span (M : Matrix (Fin m) (Fin m) E) (I : Set (
     obtain ⟨a, ha, hr⟩ := hR J
     refine ⟨c' * a, ?_, ?_⟩
     · rw [MvPolynomial.coe_smul, map_smul, ← ha, smul_eq_mul]; rfl
-    · rw [map_mul, hr, MvPolynomial.coeff_smul, smul_eq_mul]
+    · rw [map_mul, hr, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
 
 end
 

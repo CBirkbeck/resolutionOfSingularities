@@ -553,7 +553,7 @@ private theorem orderReductionSeq_isPullbackBlowupSequence_of_comap (hG : Princi
       (orderReductionSeq hinv T (principalizationOfDimLe T A)).toSequenceOfBlowups
       (orderReductionSeq hinv T' (principalizationOfDimLe T' A)).toSequenceOfBlowups hU hmiss
     exact cc.isPullbackSequenceOfBlowups
-  · have hT'ne : (orderAtLeastLocus T'.ideal T'.mult).Nonempty := Set.nonempty_iff_ne_empty.2 hemp
+  · have hT'ne : (orderAtLeastLocus T'.ideal T'.mult).Nonempty := Set.ne_empty_iff_nonempty.1 hemp
     have hTne : (orderAtLeastLocus T.ideal T.mult).Nonempty := by
       rcases Set.eq_empty_or_nonempty (orderAtLeastLocus T.ideal T.mult) with h | h
       · exfalso

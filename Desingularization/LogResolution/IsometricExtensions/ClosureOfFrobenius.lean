@@ -50,7 +50,7 @@ lemma pow_norm_le_norm_aeval_div_pow_sub_pow (hy : ∀ a, ‖y a‖ ≤ 1)
   set T := D * Q
   obtain ⟨J0, hJ0⟩ := exists_norm_aeval_le_norm_coeff y hy T
   have hc : (G1 * S ^ p - T ^ p).coeff (p • J0) = - T.coeff J0 ^ p := by
-    rw [MvPolynomial.coeff_sub, coeff_mul_pow_char_smul_eq_zero G1 S hG1, coeff_pow_char_smul]; ring
+    rw [AddMonoidAlgebra.coeff_sub_apply, coeff_mul_pow_char_smul_eq_zero G1 S hG1, coeff_pow_char_smul]; ring
   have claim : ‖MvPolynomial.aeval y T‖ ^ p ≤ ‖MvPolynomial.aeval y (G1 * S ^ p - T ^ p)‖ := by
     calc ‖MvPolynomial.aeval y T‖ ^ p ≤ ‖T.coeff J0‖ ^ p := pow_le_pow_left₀ (norm_nonneg _) hJ0 p
       _ = ‖(G1 * S ^ p - T ^ p).coeff (p • J0)‖ := by rw [hc, norm_neg, norm_pow]

@@ -134,7 +134,7 @@ theorem center_support_nonempty (hMaxContactCover : CoverSequenceProperties hinv
       MaxContactReduction.reduceOrder_of_orderAtLeastLocus_eq_empty hinv T (lowerDimensionalFamily A T) hv hemp
     rw [hb, MaxContactCoverData.emptyMarkedSeq_length] at hi
     exact Nat.not_lt_zero i hi
-  · have h : OrderReductionHypotheses P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.mpr hemp, hv⟩
+  · have h : OrderReductionHypotheses P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.mp hemp, hv⟩
     obtain ⟨d, hm, hpb, heq⟩ := exists_blowupSequenceData_isStrictPullback_cover hinv P A B hMaxContactCover hd T h
     have hCoverSequenceAt : ∀ j : ℕ,
         j < (MaxContactCoverData.coverMarkedBlowupData (MaxContactReduction.dropTrivialBoundary T) (h.dropTrivialBoundary hd).valid hinv
@@ -184,7 +184,7 @@ theorem isResolution_of_orderAt_le_mult (hMaxContactCover : CoverSequencePropert
       MaxContactReduction.reduceOrder_of_orderAtLeastLocus_eq_empty hinv T (lowerDimensionalFamily A T) hv hemp
     rw [maxContactPrincipalization_apply, h1, MaxContactCoverData.emptyMarkedSeq_length, MarkedSequenceOfBlowups.ideal_zero,
       hinv.coSupport_comap, hemp, Set.preimage_empty]
-  · have h : OrderReductionHypotheses P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.mpr hemp, hv⟩
+  · have h : OrderReductionHypotheses P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.mp hemp, hv⟩
     have h' : OrderReductionHypotheses P (MaxContactReduction.dropTrivialBoundary T) := h.dropTrivialBoundary hd
     obtain ⟨d, hm, hpb, heq⟩ := exists_blowupSequenceData_isStrictPullback_cover hinv P A B hMaxContactCover hd T h
     rw [heq]

@@ -1084,7 +1084,7 @@ theorem exists_smoothDivisorSeq_divisorFamily_canonicalAlgorithmRules
       (emptyMarkedSequenceOfBlowups_length T.structMap T.ideal T.mult T.boundary)
       (hshape.isSmoothDivisor_boundary_comap T hV j hj
         (emptyMarkedSequenceOfBlowups T.structMap T.ideal T.mult T.boundary)) hcs
-  · have hcoNE : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · have hcoNE : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     rcases DivisorReduction.divisorReductionSeq_eq_ambientBlowupSeq_or_prepend hres hfacts L j T hV hj hO hD hcs with
       ⟨htop, hpr, hmk0, heq⟩ | ⟨hne, hb, hpr, hmk0, heq⟩
     · have hvl : (DivisorReduction.restrictToDivisor T j hj).IsAdmissible :=

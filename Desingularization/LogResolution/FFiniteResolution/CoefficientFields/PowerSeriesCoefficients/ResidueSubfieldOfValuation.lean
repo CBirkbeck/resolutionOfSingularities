@@ -47,7 +47,7 @@ theorem exists_valuation_eval₂_eq_prod_pow (_hk : ∀ c : k, c ≠ 0 → v (al
   let T : (Fin r →₀ ℕ) → L := fun d => aeval W (P.coeff d) * ∏ i, x i ^ d i
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, map_prod, map_pow, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have hsum : v (∑ d ∈ P.support, T d) = v (T d) := by
     refine v.map_sum_eq_of_lt hd ?_
@@ -709,7 +709,7 @@ theorem exists_dominant_monomial_residue_mem_residueSubfield (hk : ∀ c : k, c 
   have hX0 : ∀ d, X d ≠ 0 := fun d => Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx.1 i)
   have hT : ∀ d ∈ P.support, v (T d) = ∏ i, v (x i) ^ d i := fun d hd => by
     simp only [T, map_mul, hW _ (MvPolynomial.mem_support_iff.1 hd), one_mul, hvX]
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨d, hd, hmax⟩ := P.support.exists_max_image (fun d => v (T d)) hne
   have hlt : ∀ d' ∈ P.support.erase d, v (T d') < v (T d) := by
     intro d' hd'

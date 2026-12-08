@@ -58,7 +58,7 @@ omit [Algebra k K] in
 theorem exists_mem_support_valuation_laurentMonomial_lt {n : ℕ} {x : Fin n → K} (hx : Desingularization.MultiplicativelyIndependentValues v x) {P : MvPolynomial (Fin n) k} (hP : P ≠ 0) :
     ∃ α ∈ P.support, ∀ γ ∈ P.support, γ ≠ α → v (laurentMonomial x (toIntExponents γ)) < v (laurentMonomial x (toIntExponents α)) := by
   obtain ⟨α, hα, hmax⟩ := P.support.exists_max_image (fun γ => v (laurentMonomial x (toIntExponents γ)))
-    (Finset.nonempty_iff_ne_empty.2 fun h => hP (MvPolynomial.support_eq_empty.1 h))
+    (Finset.ne_empty_iff_nonempty.1 fun h => hP (MvPolynomial.support_eq_empty.1 h))
   refine ⟨α, hα, fun γ hγ hne => lt_of_le_of_ne (hmax γ hγ) fun h => hne (eq_of_toIntExponents_eq (eq_of_valuation_laurentMonomial_eq hx h))⟩
 
 theorem valuation_coeff_mul_laurentMonomial (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) {n : ℕ} (x : Fin n → K)

@@ -24,7 +24,7 @@ theorem isLocallyGeneratedByNonZeroDivisor_comap {X W : Scheme.{u}} [IsIntegral 
   have : Nonempty V := ⟨⟨w, hwV⟩⟩
   have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
   have hbo : (X.basicOpen s : Set X).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro he
     exact hs0 ((basicOpen_eq_bot_iff s).mp (SetLike.coe_injective (he.trans rfl)))
   have ha0 : a ≠ 0 := by

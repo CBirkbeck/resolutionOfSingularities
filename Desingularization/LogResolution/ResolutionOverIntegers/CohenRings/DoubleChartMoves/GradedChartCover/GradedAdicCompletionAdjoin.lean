@@ -103,7 +103,7 @@ def polyLimitPiece (l : Fin J → ℤ) : AddSubgroup S₁ where
     rw [map_add, add_sub_add_comm]; exact add_mem e e'
   neg_mem' := fun {a} ha M => by
     obtain ⟨y, hy, e⟩ := ha M
-    refine ⟨-y, fun d => by rw [MvPolynomial.coeff_neg]; exact neg_mem (hy d), ?_⟩
+    refine ⟨-y, fun d => by rw [AddMonoidAlgebra.coeff_neg]; exact neg_mem (hy d), ?_⟩
     rw [map_neg, ← neg_sub']; exact neg_mem e
 
 theorem eval₂Hom_monomial_mem_polyLimitPiece {l : Fin J → ℤ} {s : S} (hs : s ∈ 𝒢.𝒜 l) (d : Fin nB →₀ ℕ) :

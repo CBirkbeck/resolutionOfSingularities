@@ -47,7 +47,7 @@ theorem hasGaussPoints_of_card_lt {k : Type u} [Field k] [Algebra k P] (N : Set 
   obtain ⟨S', hunc, hn1, hg⟩ := exists_uncountable_set_norm_coeff_le_norm_eval F hF h0
   refine ⟨⟨S', hunc, fun r z hz hzS G hG => hg r z hz hzS G hG⟩, ?_⟩
   obtain ⟨z0, hz0⟩ : S'.Nonempty :=
-    Set.nonempty_iff_ne_empty.2 fun h => hunc (h ▸ Set.countable_empty)
+    Set.ne_empty_iff_nonempty.1 fun h => hunc (h ▸ Set.countable_empty)
   refine ⟨z0, hn1 z0 hz0, fun G hG i => ?_⟩
   obtain ⟨Gm, hc, he⟩ := exists_mvPolynomial_fin_one_eval_eq G
   have := hg 1 (fun _ => z0) (fun a b _ => Subsingleton.elim a b) (fun _ => hz0) Gm

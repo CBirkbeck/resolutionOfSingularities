@@ -851,11 +851,11 @@ theorem maxContactPrincipalization_isPullbackBlowupSequence_of_smooth
     by_cases hemp₁ : orderAtLeastLocus T.ideal T.mult = (∅ : Set ↥T.scheme)
     · exact isPullback_of_length_eq_zero_of_length_eq_zero h _ _ hlen₂
         (length_eq_zero_of_orderAtLeastLocus_eq_empty hinv P A T hv hP hord hemp₁)
-    · exact hvan T ⟨hP, hord, Set.nonempty_iff_ne_empty.mpr hemp₁, hv⟩ h _ hlen₂ hemp₂
+    · exact hvan T ⟨hP, hord, Set.ne_empty_iff_nonempty.mp hemp₁, hv⟩ h _ hlen₂ hemp₂
   · have hcs₂ : (orderAtLeastLocus (T.ideal.comap h) T.mult).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hemp₂
+      Set.ne_empty_iff_nonempty.mp hemp₂
     have hcs₁ : (orderAtLeastLocus T.ideal T.mult).Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hzero
       exact hemp₂ (orderAtLeastLocus_comap_eq_empty T hv h hzero)
     have hypT : OrderReductionHypotheses P T := ⟨hP, hord, hcs₁, hv⟩

@@ -859,7 +859,7 @@ theorem isStrictPullbackBlowupSeq_baseChange_withBoundary
       (MaxContactFunctoriality.maxContactPrincipalization hinv Fam ((T.baseChange L f).withBoundary E')).toSequenceOfBlowups
       (MaxContactFunctoriality.maxContactPrincipalization hinv Fam T).toSequenceOfBlowups h2 h1
   · have hHypT : MaxContactFunctoriality.OrderReductionHypotheses P T :=
-      ⟨hP, hO, Set.nonempty_iff_ne_empty.mpr hemp, hV⟩
+      ⟨hP, hO, Set.ne_empty_iff_nonempty.mp hemp, hV⟩
     have hHypT' : MaxContactFunctoriality.OrderReductionHypotheses P ((T.baseChange L f).withBoundary E') := by
       have hsurjfst := surjective_baseChange_fst T L f
       refine ⟨hP', hord', ?_, hV'⟩

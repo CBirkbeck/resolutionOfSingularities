@@ -24,7 +24,7 @@ theorem toricChartGaussNormSupermultiplicative_of_hypotheses (Λ : Type u) [Comm
       rw [← hprod]
       exact mul_ne_zero (hne s h hE x0 hx0) (hne s' h' hE' y0 hy0)
     obtain ⟨q, hq⟩ : s''.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       rintro rfl
       exact h0 (by simp)
     refine ⟨q, hq, ?_⟩

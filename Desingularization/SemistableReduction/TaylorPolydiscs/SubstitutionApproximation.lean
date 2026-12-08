@@ -17,7 +17,7 @@ lemma exists_isRestricted_subst_eq_of_approx [CompleteSpace P] {hv : Fin m → M
   have hcd : ∀ n k I, n ≤ k → ‖(G k).coeff I - (G n).coeff I‖ ≤ 1 / ((n : ℝ) + 1) := by
     intro n k I hnk
     have e1 := norm_coeff_le_supNorm_subst_polynomial h hc (G k - G n) I
-    rw [MvPolynomial.coeff_sub] at e1
+    rw [AddMonoidAlgebra.coeff_sub_apply] at e1
     refine e1.trans ?_
     rw [subst_coe, map_sub]
     have : MvPolynomial.aeval hv (G k) - MvPolynomial.aeval hv (G n) =

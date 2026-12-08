@@ -46,7 +46,7 @@ theorem hasPivotBasis_of_finrank_le {σ : Type*} : ∀ (n : ℕ) (V : Submodule 
     · subst hb; exact hasPivotBasis_bot
     obtain ⟨v, hvV, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hb
     have hsupp : v.support.Nonempty :=
-      Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+      Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
     obtain ⟨β, hβ, hmax⟩ := Finset.exists_max_image v.support (fun α => ‖coeff α v‖) hsupp
     have hc0 : coeff β v ≠ 0 := (MvPolynomial.mem_support_iff).1 hβ
     set c := coeff β v with hc

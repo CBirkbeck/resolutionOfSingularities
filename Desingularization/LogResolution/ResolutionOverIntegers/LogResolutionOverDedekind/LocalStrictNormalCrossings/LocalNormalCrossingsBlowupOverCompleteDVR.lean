@@ -20,7 +20,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
   obtain ⟨hXint, -, -⟩ := hnorm.1 i
   obtain ⟨V, -, hVd, hiso⟩ := hnorm.2
   by_contra hne
-  have hne' : (interior ((ν i).base ⁻¹' (Z : Set Y))).Nonempty := Set.nonempty_iff_ne_empty.mpr hne
+  have hne' : (interior ((ν i).base ⁻¹' (Z : Set Y))).Nonempty := Set.ne_empty_iff_nonempty.mp hne
   have hall : ∀ x : X i, (ν i).base x ∈ (Z : Set Y) := by
     have hd : Dense (interior ((ν i).base ⁻¹' (Z : Set Y))) := isOpen_interior.dense hne'
     have hc : IsClosed ((ν i).base ⁻¹' (Z : Set Y)) := Z.2.preimage (ν i).base.hom.continuous

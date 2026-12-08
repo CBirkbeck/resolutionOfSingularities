@@ -13,10 +13,10 @@ theorem isGenericOver_aeval_of_bind_eq_X {k κ : Type*} [Field k] [Field κ] [Al
   unfold Desingularization.AbsorbingWords.IsGenericOver at hx ⊢
   rw [algebraicIndependent_iff] at hx ⊢
   intro f hf
-  rw [← aeval_bind₁] at hf
+  rw [← comp_aeval_apply] at hf
   have h0 := hx _ hf
-  have e : bind₁ r (bind₁ p f) = f := by
-    rw [bind₁_bind₁, show (fun j => bind₁ r (p j)) = X from funext hr, bind₁_X_left,
+  have e : aeval r (aeval p f) = f := by
+    rw [comp_aeval_apply, show (fun j => aeval r (p j)) = X from funext hr, aeval_X_left,
       AlgHom.id_apply]
   rw [← e, h0, map_zero]
 

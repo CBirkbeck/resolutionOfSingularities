@@ -93,7 +93,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← Finset.sum_mul, mul_comm, hfs, sub_self]
   have hz0 := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.eq_zero_of_sum_eq_zero_of_mem_piece X.F.G W z hzmem hzsum
   obtain ⟨e₀, he₀⟩ : Q.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 (fun h => hQ0 (MvPolynomial.support_eq_empty.1 h))
+    Finset.ne_empty_iff_nonempty.1 (fun h => hQ0 (MvPolynomial.support_eq_empty.1 h))
   set w₀ := toZ e₀ + d with hw₀
   have hw₀W : w₀ ∈ W := Finset.mem_union_left _ (Finset.mem_image_of_mem _ he₀)
   have hzw := hz0 w₀ hw₀W

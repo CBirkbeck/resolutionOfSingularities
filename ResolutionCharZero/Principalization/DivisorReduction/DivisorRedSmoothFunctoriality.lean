@@ -34,7 +34,7 @@ theorem comap_ne_top_of_surjective_morphism (X Y : Scheme.{u}) (h : Y ⟶ X)
   have hsupp : ((Z.comap h).support : Set Y) = ∅ :=
     (AlgebraicGeometry.Scheme.IdealSheafData.eq_top_iff_support_eq_empty (Z.comap h)).1 hc
   have hne : ((Z.support : Set X)).Nonempty :=
-    Set.nonempty_iff_ne_empty.2 fun he =>
+    Set.ne_empty_iff_nonempty.1 fun he =>
       hZ ((AlgebraicGeometry.Scheme.IdealSheafData.eq_top_iff_support_eq_empty Z).2 he)
   obtain ⟨x, hx⟩ := hne
   obtain ⟨y, rfl⟩ := AlgebraicGeometry.Surjective.surj (f := h) x

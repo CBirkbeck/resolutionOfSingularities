@@ -131,7 +131,7 @@ theorem orderAt_tunedIdeal_le (htf : TuningFacts.{u}) (T : MarkedTriple.{u}) (hv
     rw [htop, orderAt_top]
     simp
   · have hmax : MaxOrderEq T.ideal T.mult :=
-      ⟨(orderLE_iff T.ideal T.mult).2 hord, Set.nonempty_iff_ne_empty.2 hemp⟩
+      ⟨(orderLE_iff T.ideal T.mult).2 hord, Set.ne_empty_iff_nonempty.1 hemp⟩
     have hLE := htf.coSupport_tunedSheaf_eq_and_orderLE.orderLE T.base T.scheme T.structMap
       T.ideal T.mult hv.one_le_mult hmax (tuneExp T.mult) (one_le_tuneExp T.mult)
     rw [orderLE_iff] at hLE

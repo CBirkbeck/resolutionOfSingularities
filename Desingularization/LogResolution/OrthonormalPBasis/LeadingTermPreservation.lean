@@ -187,7 +187,7 @@ def polyWithCoeffsIn (O : Subring R) : Subring (MvPolynomial (Fin m) R) where
     · exact O.zero_mem
   add_mem' hf hq β := by rw [MvPolynomial.coeff_add_apply]; exact O.add_mem (hf β) (hq β)
   zero_mem' β := by rw [MvPolynomial.coeff_zero_apply]; exact O.zero_mem
-  neg_mem' hf β := by rw [MvPolynomial.coeff_neg]; exact O.neg_mem (hf β)
+  neg_mem' hf β := by rw [AddMonoidAlgebra.coeff_neg]; exact O.neg_mem (hf β)
 
 theorem mem_polyWithCoeffsIn_iff {O : Subring R} {f : MvPolynomial (Fin m) R} : f ∈ polyWithCoeffsIn O ↔ ∀ β, f.coeff β ∈ O :=
   Iff.rfl

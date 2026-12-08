@@ -112,7 +112,7 @@ theorem isDivisorRedSpec_divisorFamily_kollarRules
       T.dim ≤ n → T.OrderBounded → T.DBalanced hV.locallyOfFiniteType →
       coSupport T.ideal T.mult ≠ ∅ → DivisorRedStep.StepShape hres L j T hV hj :=
     fun T hV hj hdim hO hDB hcs =>
-      hshapeN T hV hj hdim hO hDB (Set.nonempty_iff_ne_empty.mpr hcs)
+      hshapeN T hV hj hdim hO hDB (Set.ne_empty_iff_nonempty.mp hcs)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro T hV hdim hO hDB hj K _ _ f E' hBE htake hV' hdim' hO' hDB' hjE
     have hjE2 : j < E'.length := hjE

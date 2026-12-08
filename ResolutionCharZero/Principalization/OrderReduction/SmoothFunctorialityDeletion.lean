@@ -852,11 +852,11 @@ theorem mainFunctor_isPullbackSeq_of_smooth_deletion
     by_cases hemp₁ : coSupport T.ideal T.mult = (∅ : Set ↥T.scheme)
     · exact isPullbackSeq_of_length_zero_both h _ _ hlen₂
         (mainFunctor_length_eq_zero hinv P A T hv hP hord hemp₁)
-    · exact hvan T ⟨hP, hord, Set.nonempty_iff_ne_empty.mpr hemp₁, hv⟩ h _ hlen₂ hemp₂
+    · exact hvan T ⟨hP, hord, Set.ne_empty_iff_nonempty.mp hemp₁, hv⟩ h _ hlen₂ hemp₂
   · have hcs₂ : (coSupport (T.ideal.comap h) T.mult).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hemp₂
+      Set.ne_empty_iff_nonempty.mp hemp₂
     have hcs₁ : (coSupport T.ideal T.mult).Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hzero
       exact hemp₂ (coSupport_comap_eq_empty T hv h hzero)
     have hypT : Hyp P T := ⟨hP, hord, hcs₁, hv⟩

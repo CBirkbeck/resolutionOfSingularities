@@ -112,7 +112,7 @@ theorem orderRedAlg_equiv_of_boundary_nil (hG : GeomInputs.{u}) (hinv : IsoInvar
   · exact BlowupSeq.equiv_of_length_eq_zero _ _
       (orderRedAlg_length_eq_zero_of_coSupport_empty hinv T A hcs)
       (hspec.trivial_of_coSupport_empty T hT hdim hord hcs)
-  · obtain ⟨x₁, hx₁⟩ : (coSupport T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · obtain ⟨x₁, hx₁⟩ : (coSupport T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     have : Nonempty ↥T.scheme := ⟨x₁⟩
     obtain ⟨x₀, hx₀⟩ := exists_orderAt_eq_maxOrderNat T.ideal hord
     have hmax : maxOrderNat T.ideal = T.mult := by

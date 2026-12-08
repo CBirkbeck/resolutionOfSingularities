@@ -128,7 +128,7 @@ theorem existsNonconstantIntegralClass_of_reductionConstant {k : Type u} [Field 
     (Finsupp.single ⟨0, hl⟩ 1)
   have hc1 : (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)) :
       MvPolynomial (Fin (n - j)) P).coeff (Finsupp.single ⟨0, hl⟩ 1) = 1 := by
-    rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
       ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, ite_eq_left rfl]
   have hae : MvPolynomial.aeval ys
       (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩))) =

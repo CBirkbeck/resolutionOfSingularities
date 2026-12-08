@@ -166,7 +166,7 @@ lemma memTateAlgebra_norm_of_mem_tateAlgebra (hP : IsClosed (P : Set H)) (hG : I
   have hcoef : ∀ n k I, ‖(((A n).coeff I : P) : H) - (((A k).coeff I : P) : H)‖ ≤ max (ε n) (ε k) := by
     intro n k I
     have h1 := norm_coeff_le_norm_eval₂_of_isGaussVariables hG (A n - A k) I
-    rw [MvPolynomial.coeff_sub, MvPolynomial.eval₂_sub, hA', hA'] at h1
+    rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.eval₂_sub, hA', hA'] at h1
     push_cast at h1
     refine h1.trans ?_
     rw [← dist_eq_norm]

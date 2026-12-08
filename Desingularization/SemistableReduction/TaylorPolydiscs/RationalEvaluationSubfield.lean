@@ -29,7 +29,7 @@ lemma exists_norm_aeval_le_norm_coeff_mul_pow (hx : ∀ m, ‖x m‖ = l) (P : M
     ∃ K ∈ P.support, ‖aeval x P‖ ≤ ‖((P.coeff K : Om) : H)‖ * l ^ K.degree := by
   rw [aeval_eq_sum_support]
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hP
+    rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hP
   obtain ⟨K, hK, h⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty hne
     (fun K => ((P.coeff K : Om) : H) * K.prod fun m e => x m ^ e)
   exact ⟨K, hK, by rw [norm_mul, norm_monomial_eval_eq_pow_degree hx] at h; exact h⟩

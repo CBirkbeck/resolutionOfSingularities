@@ -58,10 +58,10 @@ theorem isNearlyInvariant_eval {γ : F ≃+* F} (_ : ∀ x, ‖γ x‖ = ‖x‖
   · obtain ⟨I₀, hI₀, hmax⟩ := Finset.exists_max_image _
       (fun I => ‖(MvPolynomial.map (γ : F →+* F) G - G).coeff I * ∏ i ∈ I.support, s i ^ I i‖) hne
     refine lt_of_le_of_lt (norm_sum_le_of_norm_le _ _ (norm_nonneg _) hmax) ?_
-    rw [norm_mul, MvPolynomial.coeff_sub, MvPolynomial.coeff_map]
+    rw [norm_mul, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_map]
     have hc : G.coeff I₀ ≠ 0 := by
       intro hc; apply (MvPolynomial.mem_support_iff.1 hI₀)
-      rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_map, hc, map_zero, sub_zero]
+      rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_map, hc, map_zero, sub_zero]
     rcases hP _ (hGP I₀) with h | h
     · exact absurd h hc
     calc ‖(γ : F →+* F) (G.coeff I₀) - G.coeff I₀‖ * ‖∏ i ∈ I₀.support, s i ^ I₀ i‖
@@ -93,7 +93,7 @@ theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (
     exact ⟨G + G', fun I => by rw [MvPolynomial.coeff_add_apply]; exact P'.add_mem (hG I) (hG' I), by simp⟩
   | neg x _ hx =>
     obtain ⟨G, hG, rfl⟩ := hx
-    exact ⟨-G, fun I => by rw [MvPolynomial.coeff_neg]; exact P'.neg_mem (hG I), by simp⟩
+    exact ⟨-G, fun I => by rw [AddMonoidAlgebra.coeff_neg]; exact P'.neg_mem (hG I), by simp⟩
   | mul x y _ _ hx hy =>
     obtain ⟨G, hG, rfl⟩ := hx; obtain ⟨G', hG', rfl⟩ := hy
     exact ⟨G * G', fun I => by

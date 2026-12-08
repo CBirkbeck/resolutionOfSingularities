@@ -55,7 +55,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
   by_cases hG0 : G = 0
   · simp [hG0]
   obtain ⟨I₀, hI₀, hmax⟩ := G.support.exists_max_image (fun I => ‖G.coeff I‖)
-    (by rw [Finset.nonempty_iff_ne_empty, Ne, MvPolynomial.support_eq_empty]; exact hG0)
+    (by rw [← Finset.ne_empty_iff_nonempty, Ne, MvPolynomial.support_eq_empty]; exact hG0)
   set c := G.coeff I₀ with hc
   have hc0 : c ≠ 0 := mem_support_iff.1 hI₀
   have hle : ∀ J, ‖G.coeff J‖ ≤ ‖c‖ := by

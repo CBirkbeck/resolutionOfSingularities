@@ -65,7 +65,7 @@ private theorem exists_leadingMonomial_aeval {κ' : Subfield Ω} (htv : IsTrivia
     rw [map_sum]; refine Finset.sum_congr rfl fun m _ => ?_
     rw [MvPolynomial.aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]; rfl
   have hne : P.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; apply hP; rw [hsum, h, Finset.sum_empty]
+    rw [← Finset.ne_empty_iff_nonempty]; intro h; apply hP; rw [hsum, h, Finset.sum_empty]
   obtain ⟨m0, hm0, hmax⟩ := Finset.exists_max_image P.support (fun m => w (f m)) hne
   have hxw : ∀ i, w (x i) ≠ 0 := fun i => (Valuation.ne_zero_iff w).2 (hx.1 i)
   have hwf : ∀ m ∈ P.support, w (f m) = ∏ i, w (x i) ^ m i := by

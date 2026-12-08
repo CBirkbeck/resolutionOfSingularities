@@ -30,7 +30,7 @@ theorem sum_mem_of_isReducedMonomialExpansion (hR : HasMonomialExpansions R Q e)
 
 theorem nonempty_of_sum_ne_zero {s : Finset (Fin r → ℤ)} {h : (Fin r → ℤ) → K} (hf0 : (∑ q ∈ s, unitMonomial e q * h q) ≠ 0) :
     s.Nonempty := by
-  rw [Finset.nonempty_iff_ne_empty]
+  rw [← Finset.ne_empty_iff_nonempty]
   rintro rfl
   exact hf0 (by simp)
 

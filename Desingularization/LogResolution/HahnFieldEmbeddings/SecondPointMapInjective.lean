@@ -59,7 +59,7 @@ theorem eval₂Hom_variables_injective [CompleteSpace Ω] [IsAlgClosed Ω] (hL :
     · rw [notMem_support_iff.1 hd, smul_zero]; exact IsLocalization.isInteger_zero
   choose β hβ using hI
   have hne : q.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; intro h; exact hq0 (MvPolynomial.support_eq_empty.1 h)
+    rw [← Finset.ne_empty_iff_nonempty]; intro h; exact hq0 (MvPolynomial.support_eq_empty.1 h)
   obtain ⟨d₀, hd₀, hmax⟩ := Finset.exists_max_image q.support (fun d => d 0 + d j.succ) hne
   have hbb0 : (bb : K) ≠ 0 := by
     intro h0; exact nonZeroDivisors.ne_zero hbb (Subtype.ext h0)

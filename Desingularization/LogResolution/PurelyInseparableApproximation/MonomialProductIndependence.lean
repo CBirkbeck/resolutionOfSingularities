@@ -241,7 +241,7 @@ theorem norm_coeff_le_supNorm_aeval_map {m : ℕ} (y : Fin m → Desingularizati
   have hc₁ : c₁ ≠ 0 := MvPolynomial.mem_support_iff.1 hI₁s
   set G' := c₁⁻¹ • G
   have hG'c : ∀ J, MvPolynomial.coeff J G' = c₁⁻¹ * MvPolynomial.coeff J G := fun J =>
-    MvPolynomial.coeff_smul _ _ _
+    AddMonoidAlgebra.coeff_smul_apply _ _ _
   have hG'1 : ∀ J, ‖MvPolynomial.coeff J G'‖ ≤ 1 := fun J => by
     rw [hG'c, norm_mul, norm_inv]
     by_cases hJ : J ∈ G.support

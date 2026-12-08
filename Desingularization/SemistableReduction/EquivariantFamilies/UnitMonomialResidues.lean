@@ -143,7 +143,7 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
   set Q := splitLastVariables k P with hQ
   have hQ0 : Q ≠ 0 := splitLastVariables_ne_zero hP
   obtain ⟨m₀, hm₀⟩ : Q.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, MvPolynomial.support_eq_empty])
+    Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, MvPolynomial.support_eq_empty])
   have hxK : ∀ i, C₀.x i ∈ K₀ := fun i => ShiftAction.localRing_le_toSubalgebra C₀ (C₀.x_mem i).1
   have hWK : ∀ l, C₀.W l ∈ K₀ := fun l => ShiftAction.localRing_le_toSubalgebra C₀ (C₀.W_mem l)
   let c : (Fin D.c' →₀ ℕ) → K₀ := fun m =>

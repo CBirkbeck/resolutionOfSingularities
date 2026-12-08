@@ -192,14 +192,14 @@ theorem exists_norm_coeff_eq_one_of_relation {x : Fin m → MvPowerSeries (Fin m
     (fun i => if i < n then ((G q.1).coeff q.2)⁻¹ • G i else 0) ?_ ?_ ?_
   · intro i I
     split_ifs with hi
-    · rw [MvPolynomial.coeff_smul, smul_eq_mul, norm_mul, norm_inv, inv_mul_le_iff₀ hcpos, mul_one]
+    · rw [AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul, norm_mul, norm_inv, inv_mul_le_iff₀ hcpos, mul_one]
       by_cases hI : I ∈ (G i).support
       · exact hmax ⟨i, I⟩ (Finset.mem_sigma.2 ⟨Finset.mem_range.2 hi, hI⟩)
       · have : (G i).coeff I = 0 := by simpa [MvPolynomial.mem_support_iff] using hI
         rw [this, norm_zero]; exact hcpos.le
     · simp
   · refine ⟨q.1, Finset.mem_range.1 (Finset.mem_sigma.1 hq).1, q.2, ?_⟩
-    rw [ite_eq_left (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), MvPolynomial.coeff_smul, smul_eq_mul,
+    rw [ite_eq_left (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul,
       norm_mul, norm_inv, inv_mul_cancel₀ hcpos.ne']
   · have : ∑ i ∈ Finset.range n, MvPolynomial.aeval x
         (if i < n then ((G q.1).coeff q.2)⁻¹ • G i else 0) * w ^ i =

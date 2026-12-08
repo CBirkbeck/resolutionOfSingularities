@@ -37,7 +37,7 @@ theorem comap_ne_top_of_surjective :
       Z ≠ ⊤ → Z.comap h ≠ ⊤ := by
   intro X Y h hsurj Z hZ
   have hne : (↑Z.support : Set ↥X).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro he
     exact hZ ((Scheme.IdealSheafData.eq_top_iff_support_eq_empty Z).mpr he)
   obtain ⟨x, hx⟩ := hne

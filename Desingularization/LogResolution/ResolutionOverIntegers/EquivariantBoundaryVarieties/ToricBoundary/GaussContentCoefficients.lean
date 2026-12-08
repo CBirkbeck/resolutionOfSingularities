@@ -20,7 +20,7 @@ theorem exists_coeff_ne_zero_forall_coeff_div_mem (V : ValuationSubring K) (A : 
     ∃ α0, A.coeff α0 ≠ 0 ∧ ∀ α, A.coeff α / A.coeff α0 ∈ V := by
   classical
   have hne : A.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 (fun h => hA (support_eq_empty.1 h))
+    Finset.ne_empty_iff_nonempty.1 (fun h => hA (support_eq_empty.1 h))
   obtain ⟨α0, h0, hmax⟩ := A.support.exists_max_image (fun α => V.valuation (A.coeff α)) hne
   have ha0 : A.coeff α0 ≠ 0 := mem_support_iff.1 h0
   refine ⟨α0, ha0, fun α => ?_⟩

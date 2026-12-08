@@ -51,8 +51,8 @@ theorem existsWeightEchelonBasis : ExistsWeightEchelonBasis.{u} := by
       obtain ⟨c, -, hc⟩ := hspan _ (g k) (hgC k) hwl
       exact ⟨c, hc⟩
     choose c hc using hk
-    refine ⟨bind₁ (fun k => ∑ i, C (c k i) * X i) Q, ?_⟩
-    rw [aeval_bind₁]
+    refine ⟨aeval (fun k => ∑ i, C (c k i) * X i) Q, ?_⟩
+    rw [comp_aeval_apply]
     refine aeval_sub_aeval_mem_of_sub_mem I g _ (fun k => ?_) Q
     convert hc k using 2
     simp [map_sum]

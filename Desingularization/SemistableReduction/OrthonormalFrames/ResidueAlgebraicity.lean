@@ -58,7 +58,7 @@ theorem isAlgebraic_residue_of_algebraicIndependent (T : HullSetting p η n n' j
   have hc₁P : ((c₁ : T.K') : P) ≠ 0 := fun h => hc₁ (Subtype.ext h)
   set F' := c₁⁻¹ • F with hF'
   have hF'c : ∀ I, MvPolynomial.coeff I F' = c₁⁻¹ * MvPolynomial.coeff I F := fun I =>
-    MvPolynomial.coeff_smul _ _ _
+    AddMonoidAlgebra.coeff_smul_apply _ _ _
   have hF'1 : ∀ I, ‖((MvPolynomial.coeff I F' : T.K') : P)‖ ≤ 1 := fun I => by
     rw [hF'c, Subfield.coe_mul, Subfield.coe_inv, norm_mul, norm_inv]
     by_cases hI : I ∈ F.support

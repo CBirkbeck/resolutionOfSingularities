@@ -59,7 +59,7 @@ theorem IsUltrametricBoundFamily.coeffBound (h : IsUltrametricBoundFamily N) (τ
     rw [MvPolynomial.coeff_add_apply]
     exact h.add (hx d) (hy d)
   neg hx d := by
-    rw [MvPolynomial.coeff_neg]
+    rw [AddMonoidAlgebra.coeff_neg]
     exact h.neg (hx d)
   mul hx hy d := by
     classical

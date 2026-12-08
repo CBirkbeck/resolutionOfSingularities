@@ -60,7 +60,7 @@ theorem valuation_eval_lt_one {σ : Type*} (P : MvPolynomial σ Ω) (x : σ → 
 theorem valuation_eval_sub_eval_lt_one {σ : Type*} (P Q : MvPolynomial σ Ω) (x : σ → Ω) (hx : ∀ i, w (x i) ≤ 1)
     (hPQ : ∀ m, w (P.coeff m - Q.coeff m) < 1) : w (MvPolynomial.eval x P - MvPolynomial.eval x Q) < 1 := by
   rw [← map_sub]
-  exact valuation_eval_lt_one w _ x hx fun m => by rw [MvPolynomial.coeff_sub]; exact hPQ m
+  exact valuation_eval_lt_one w _ x hx fun m => by rw [AddMonoidAlgebra.coeff_sub_apply]; exact hPQ m
 
 open Classical in
 theorem coeff_sum_monomial_support {σ R R' : Type*} [CommSemiring R] [CommSemiring R'] (Q : MvPolynomial σ R') (g : R' → R)

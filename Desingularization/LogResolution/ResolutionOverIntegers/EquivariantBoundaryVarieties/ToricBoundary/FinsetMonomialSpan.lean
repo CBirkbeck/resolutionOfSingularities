@@ -45,7 +45,7 @@ theorem exists_finset_monomials_subset_spanIn (hnoeth : IsNoetherianRing R) (hmo
     exact hT0.trans hSAm
   · rw [Set.Finite.coe_toFinset, hspan]
     exact hAsub
-  · rw [Finset.nonempty_iff_ne_empty]
+  · rw [← Finset.ne_empty_iff_nonempty]
     intro h0
     have hT0e : T0 = ∅ := Set.Finite.toFinset_eq_empty.1 h0
     obtain ⟨f, hf, hf0⟩ := hne

@@ -181,7 +181,7 @@ theorem divisorFamily_isStrictPullbackBlowupSeq_of_smooth (hres : Desingularizat
       divisorReductionSeq_eq_empty_of_orderAtLeastLocus_eq_empty hres blowupPreservesNoetherian T
         (fun S _ => L S) j hj hcs]
     exact IsStrictPullbackBlowupSeq.of_length_zero h _ _ rfl rfl
-  · have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.nonempty_iff_ne_empty.mpr hcs
+  · have hcsne : (orderAtLeastLocus T.ideal T.mult).Nonempty := Set.ne_empty_iff_nonempty.mp hcs
     have hcsne' : (orderAtLeastLocus ((T.pullbackAlong Y q h).withBoundary E').ideal T.mult).Nonempty := by
       obtain ⟨x, hx⟩ := hcsne
       obtain ⟨y, rfl⟩ := h.surjective x

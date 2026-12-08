@@ -193,7 +193,7 @@ theorem existsReductionRelation_of_existsRingPBasisGenerators (p : ℕ) (hR : Ex
   rw [algebraicIndependent_iff]
   intro P hP
   by_contra hP0
-  have hne : P.support.Nonempty := Finset.nonempty_iff_ne_empty.mpr (by
+  have hne : P.support.Nonempty := Finset.ne_empty_iff_nonempty.mp (by
     rwa [Ne, MvPolynomial.support_eq_empty])
   obtain ⟨I0, hI0, hmax⟩ :=
     Finset.exists_max_image P.support (fun I => ‖((P.coeff I : K') : E)‖) hne

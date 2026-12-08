@@ -1331,7 +1331,7 @@ theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfi
         (MvPowerSeries.coeff m (Φ i) - ((MvPolynomial.coeff m (P i) : F₁) : Ω)) -
           (if m = 0 then y i - ybar i else 0) := by
       simp only [hGdef, hFo, hFdef, mapSubfieldPoly, map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_map,
-        MvPolynomial.coeff_sub, MvPowerSeries.coeff_C, MvPolynomial.coeff_C, MvPolynomial.map_C,
+        AddMonoidAlgebra.coeff_sub_apply, MvPowerSeries.coeff_C, MvPolynomial.coeff_C, MvPolynomial.map_C,
         Subfield.coe_subtype]
       by_cases hm : m = 0
       · subst hm; simp only [↓reduceIte]; ring

@@ -70,7 +70,7 @@ lemma exists_kernel_series_norm_coeff_le_lt_one (hx : ∀ a, ‖x a‖ ≤ 1) (h
   · intro I
     have e : coeff I (g - (S : MvPowerSeries (Fin M) K')) =
         (coeff I g - coeff I (Q : MvPowerSeries (Fin M) K')) + (Q - S).coeff I := by
-      rw [map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, MvPolynomial.coeff_sub]; ring
+      rw [map_sub, MvPolynomial.coeff_coe, MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_sub_apply]; ring
     rw [e]
     exact (IsUltrametricDist.norm_add_le_max _ _).trans
       (max_le_max (hQ I) (hθ I))

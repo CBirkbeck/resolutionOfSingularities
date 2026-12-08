@@ -30,7 +30,7 @@ variable {k : Type u} [CommRing k] {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} 
 
 theorem nonempty_of_eq_sum_monomialOrZero_of_ne_zero {f : LocalizationQuotient z FF} (hf : f ≠ 0) {s : Finset (Fin r → ℤ)}
     {h : (Fin r → ℤ) → LocalizationQuotient z FF} (hfe : f = ∑ q ∈ s, monomialOrZero k Q (LocalizationQuotient z FF) q * h q) : s.Nonempty :=
-  Finset.nonempty_iff_ne_empty.mpr (fun he => hf (by rw [hfe, he, Finset.sum_empty]))
+  Finset.ne_empty_iff_nonempty.mp (fun he => hf (by rw [hfe, he, Finset.sum_empty]))
 
 theorem localizationQuotient_mul_ne_zero (hA : QuotientMonomialIdealProperties k) (hyp : FlatToricBoundaryHypotheses k Q p S z FF) {f g : LocalizationQuotient z FF} (hf : f ≠ 0)
     (hg : g ≠ 0) : f * g ≠ 0 := by

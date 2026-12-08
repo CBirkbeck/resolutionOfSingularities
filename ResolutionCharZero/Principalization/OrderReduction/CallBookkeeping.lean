@@ -206,7 +206,7 @@ theorem orderBounded_callTriple (hstar : StarFacts.{u}) (S : MarkedTriple.{u}) (
       rw [htuned, orderAt_top]
       exact zero_le
     · have hne : (coSupport (s.ideal s.length) S.mult).Nonempty :=
-        Set.nonempty_iff_ne_empty.mpr hempty
+        Set.ne_empty_iff_nonempty.mp hempty
       have hmax : MaxOrderEq (s.ideal s.length) S.mult :=
         maxOrderEq_ideal_top hstar S hV hO s hne
       have htune := hstar.tuning.coSupport_tunedSheaf_eq_and_orderLE S.base (s.obj s.length)
@@ -483,7 +483,7 @@ theorem callStep_eq_concat (hstar : StarFacts.{u}) (hinv : IsoInvariance.{u})
         (s.ideal s.length) S.mult (tuneExp S.mult) hlen hempty hJtop
         (one_le_tuneExp S.mult)⟩
   · have hne : (coSupport (s.ideal s.length) S.mult).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr hempty
+      Set.ne_empty_iff_nonempty.mp hempty
     have hmax : MaxOrderEq (s.ideal s.length) S.mult :=
       maxOrderEq_ideal_top hstar S hV hO s hne
     obtain ⟨hmk, hcos⟩ := isMarked_tuned_and_coSupport_eq hstar (s.proj s.length ≫ S.structMap)

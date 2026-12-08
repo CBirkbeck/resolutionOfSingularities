@@ -100,7 +100,7 @@ theorem hasIndependentReductions_of_isLiftToDisc [Fact p.Prime] [CharP k p] (hT3
     obtain ⟨Gl, hGl, hGapp⟩ := hyapp l'
     let subs : Fin F.M → MvPolynomial (Fin Δ.Fr.m) Z.E.Q := fun b =>
       ∑ a, MvPolynomial.C ((V (Fin.cast Δ.em.symm b) a : Z.Kb) : Z.E.Q) * MvPolynomial.X a
-    refine ⟨MvPolynomial.bind₁ subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
+    refine ⟨MvPolynomial.aeval subs (Gl.map (Z.E.i : P →+* Z.E.Q)), ?_, fun I => ?_⟩
     · exact polyCoeffsNormLeOne_bind₁ subs
         (fun b => polyCoeffsNormLeOne_sum _ _ fun a _ => polyCoeffsNormLeOne_mul (polyCoeffsNormLeOne_C (hV _ a)) (polyCoeffsNormLeOne_X a))
         _ (fun I => by rw [MvPolynomial.coeff_map]; exact (Z.E.iso _).trans_le (hGl I).2)
@@ -120,7 +120,7 @@ theorem hasIndependentReductions_of_isLiftToDisc [Fact p.Prime] [CharP k p] (hT3
         rw [taylorSubstLineVertical_of_mem_baseField Z Ψ l hl τ hτ hτΨ _ (V b' a).2, taylorSubstLineVertical_apply]
         simp [MvPowerSeries.algebraMap_apply]
         rfl
-      rw [MvPolynomial.aeval_bind₁, funext hsubs, aeval_map_eq_map_aeval, ← map_sub, coeff_map]
+      rw [MvPolynomial.comp_aeval_apply, funext hsubs, aeval_map_eq_map_aeval, ← map_sub, coeff_map]
       show ‖Z.E.i _‖ < 1
       rw [Z.E.iso]
       exact hGapp I

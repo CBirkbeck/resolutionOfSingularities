@@ -182,7 +182,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
   set rem : MvPolynomial (Fin F.m) H :=
     g - ∑ s, MvPolynomial.C (cs s) * MvPolynomial.map τ (G0' s) with hrem
   have hremcoeff : ∀ α, rem.coeff α = g.coeff α - ∑ s, cs s * τ ((G0' s).coeff α) := fun α => by
-    rw [hrem, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum]
+    rw [hrem, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_sum]
     simp only [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_map]
   have := instNonemptySubtypeProdMvPowerSeries F (H := H)
   have hres' := hres
@@ -247,7 +247,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
         -MvPowerSeries.coeff J ((G0 s : MvPowerSeries (Fin F.m) E) -
           (∑ i, q s i * F.relationsAtZero i + q0 s * (MvPowerSeries.X ⟨0, F.m_pos⟩ - 1))) +
         MvPolynomial.coeff J (G0 s - G0' s) := by
-      rw [MvPolynomial.coeff_sub, map_sub, map_sub, ← MvPolynomial.coeff_coe, ← MvPolynomial.coeff_coe]
+      rw [AddMonoidAlgebra.coeff_sub_apply, map_sub, map_sub, ← MvPolynomial.coeff_coe, ← MvPolynomial.coeff_coe]
       ring
     rw [h1]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
@@ -309,7 +309,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
     have hgα : ‖MvPowerSeries.coeff α (g : MvPowerSeries (Fin F.m) H)‖ ≤ 1 := by
       rw [MvPolynomial.coeff_coe]; exact hg1 α
     rw [coeff_eq_residue_of_isReduction hR α hgα, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_map, smul_eq_mul]
+    simp only [AddMonoidAlgebra.coeff_smul_apply, MvPolynomial.coeff_map, smul_eq_mul]
     have hGα : ∀ s, (Gbs s).coeff α = IsLocalRing.residue (normValuationSubring E)
         ⟨(G0' s).coeff α, mem_normValuationSubring_iff.2 (hG0'i s α)⟩ := fun s => by
       have := coeff_eq_residue_of_isReduction (H := E) (hG0'r s) α (by rw [MvPolynomial.coeff_coe]; exact hG0'i s α)

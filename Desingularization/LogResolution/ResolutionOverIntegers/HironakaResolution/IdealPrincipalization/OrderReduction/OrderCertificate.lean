@@ -262,7 +262,7 @@ theorem orderCertificate_of_orderAt_le_mult (hMaxContactCover : CoverSequencePro
     by_cases hemp : orderAtLeastLocus T.ideal T.mult = ∅
     · have h0 := length_eq_zero_of_orderAtLeastLocus_eq_empty hinv P A T hv hdim hord hemp
       omega
-    · have hyp : OrderReductionHypotheses P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.2 hemp, hv⟩
+    · have hyp : OrderReductionHypotheses P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.1 hemp, hv⟩
       obtain ⟨d, hm', hpb', heq⟩ := exists_blowupSequenceData_isStrictPullback_cover hinv P A B hMaxContactCover hd T hyp
       have honeT : (MaxContactReduction.dropTrivialBoundary T).mult = 1 := by
         rw [MaxContactReduction.dropTrivialBoundary_mult]; exact hone

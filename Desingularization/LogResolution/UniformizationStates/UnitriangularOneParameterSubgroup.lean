@@ -128,12 +128,12 @@ theorem WoundFrames.existsOneParameterSubgroupOfInfiniteUnitriangular {p : ℕ} 
   · rw [hγm, hct0, hE0]
   · intro a b; rw [hγm, hγm, hγm, hct_add, hEadd]
   · intro f hf x
-    have key : ∀ t, eval t (bind₁ (fun z : Fin N × Fin N => P z.1 z.2) f) =
+    have key : ∀ t, eval t (aeval (fun z : Fin N × Fin N => P z.1 z.2) f) =
         eval (fun z : Fin N × Fin N => E t z.1 z.2) f := by
       intro t
-      change aeval t ((bind₁ fun z : Fin N × Fin N => P z.1 z.2) f) =
+      change aeval t ((aeval fun z : Fin N × Fin N => P z.1 z.2) f) =
         aeval (fun z : Fin N × Fin N => E t z.1 z.2) f
-      rw [aeval_bind₁]
+      rw [comp_aeval_apply]
       congr 2; funext z; rw [hEP]; rfl
     have := hcvan _ (fun t ht => by rw [key]; exact hf _ ht) x
     rw [key] at this

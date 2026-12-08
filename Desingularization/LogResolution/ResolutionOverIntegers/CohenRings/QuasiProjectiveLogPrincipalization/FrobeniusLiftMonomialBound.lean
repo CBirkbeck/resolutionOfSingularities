@@ -134,7 +134,7 @@ theorem existsPointRealizingMonomialBound_of_frobeniusLiftBase (hD : FrobeniusLi
   have hf0R : f0 ∈ pullback F.X J R := by rw [hJR]; exact subset_spanIn R S hf0S
   refine ⟨fun T c hT hJT hTc => ?_, ?_⟩
   · obtain ⟨t, ht⟩ : T.Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [← Finset.ne_empty_iff_nonempty]
       rintro rfl
       have h0 := hJT hf0R
       unfold spanIn at h0

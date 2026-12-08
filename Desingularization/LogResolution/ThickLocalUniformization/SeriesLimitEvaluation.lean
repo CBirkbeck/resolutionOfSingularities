@@ -124,7 +124,7 @@ theorem exists_evalHom_eq_seriesLimit [IsAdicComplete K B] (g : κ →+* B) (x :
       have hb : d ∈ Finset.Iic (boxExponent (k := N) n) := by
         rw [mem_Iic_boxExponent_iff]; intro i
         exact (Finsupp.le_degree i d).trans hd.le
-      rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hd, sub_eq_zero]
+      rw [AddMonoidAlgebra.coeff_sub_apply, coeff_truncTotal _ hd, sub_eq_zero]
       simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       exact (Finset.sum_eq_single d (fun b _ hbd => ite_eq_right hbd) (fun h => absurd hb h)).trans (ite_eq_left rfl)
     have h1 := eval₂Hom_mem_pow_of_mem_idealOfVars_pow K g x hx n _ hm
@@ -137,7 +137,7 @@ theorem exists_evalHom_eq_seriesLimit [IsAdicComplete K B] (g : κ →+* B) (x :
   have hpoly : ∀ p : MvPolynomial (Fin N) κ, S p = A p := fun p => eq_of_forall_sub_mem_pow K _ _ fun n => by
     have hm : truncTotal n (p : MvPowerSeries (Fin N) κ) - p ∈ MvPolynomial.idealOfVars (Fin N) κ ^ n :=
       (MvPolynomial.mem_pow_idealOfVars_iff' ..).mpr fun d hd => by
-        rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hd, MvPolynomial.coeff_coe, sub_self]
+        rw [AddMonoidAlgebra.coeff_sub_apply, coeff_truncTotal _ hd, MvPolynomial.coeff_coe, sub_self]
     have h1 := eval₂Hom_mem_pow_of_mem_idealOfVars_pow K g x hx n _ hm
     have e : S p - A p = (S p - A (truncTotal n (p : MvPowerSeries (Fin N) κ))) +
         A (truncTotal n (p : MvPowerSeries (Fin N) κ) - p) := by rw [map_sub]; ring

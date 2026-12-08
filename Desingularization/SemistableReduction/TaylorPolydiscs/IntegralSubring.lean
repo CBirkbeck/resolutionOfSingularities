@@ -59,7 +59,7 @@ lemma exists_norm_eval₂_eq_norm_coeff_max {K : Type*} [Field K] (φ : K →+* 
     ∃ I, ‖eval₂ φ t f‖ = ‖φ (coeff I f)‖ ∧ ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := by
   classical
   obtain ⟨I, hI, hmax⟩ := Finset.exists_max_image f.support (fun J => ‖φ (coeff J f)‖)
-    (Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, support_eq_empty]))
+    (Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, support_eq_empty]))
   have hmax' : ∀ J, ‖φ (coeff J f)‖ ≤ ‖φ (coeff I f)‖ := fun J => by
     by_cases hJ : J ∈ f.support
     · exact hmax J hJ

@@ -118,12 +118,12 @@ theorem notWoundOfFormalOneParameterGroup_of_invariantUnwindingFormalCurve (p : 
   refine ⟨M₀, fun Nn hNn m σ J _ hStab hs0 hsne hdiv => ?_⟩
   obtain ⟨m', χ, -, -, hfac⟩ := hM₀ Nn hNn
   let fP : Fin m → Fin m → MvPolynomial (Fin N) κ := fun a l =>
-    bind₁ (fun z : Fin M × Fin M => Pent z.1 z.2) (σ a l)
+    aeval (fun z : Fin M × Fin M => Pent z.1 z.2) (σ a l)
   have hfP : ∀ a l, aeval t (fP a l) = aeval (fun z : Fin M × Fin M => ψ z.1 z.2) (σ a l) := by
     intro a l
     have e : (fun i : Fin M × Fin M => aeval t (Pent i.1 i.2)) = fun z => ψ z.1 z.2 :=
       funext fun z => by rw [← ht]; rfl
-    simp only [fP]; rw [aeval_bind₁, e]
+    simp only [fP]; rw [comp_aeval_apply, e]
   choose f' hf' using fun a l => (hfac (fP a l) (by
     intro n hn; rw [hfP] at hn; exact hdiv a l n hn)).exists
   let Ψ : MvPolynomial (Fin m') κ →ₐ[κ] PowerSeries κ := aeval fun l => additivePolyEval p (χ l) t

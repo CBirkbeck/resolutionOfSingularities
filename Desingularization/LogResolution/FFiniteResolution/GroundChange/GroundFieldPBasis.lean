@@ -170,7 +170,7 @@ theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r
     by_cases hSr0 : Sr = ∅
     · rw [hrestd, hSr0, Finset.sum_empty, norm_zero]; exact hxb
     · obtain ⟨m1, hm1, hn1, -⟩ := D.exists_norm_sum_eq_valueMonomial Sr (fun m => P.coeff m)
-        (fun m hm => MvPolynomial.mem_support_iff.1 (Finset.mem_filter.1 hm).1) (Finset.nonempty_iff_ne_empty.2 hSr0)
+        (fun m hm => MvPolynomial.mem_support_iff.1 (Finset.mem_filter.1 hm).1) (Finset.ne_empty_iff_nonempty.1 hSr0)
       rw [Finset.mem_filter] at hm1
       rw [hrestd, hn1]
       refine lt_of_le_of_ne ((hmax m1 hm1.1).trans (le_of_eq rfl)) fun heq => hm1.2 ?_

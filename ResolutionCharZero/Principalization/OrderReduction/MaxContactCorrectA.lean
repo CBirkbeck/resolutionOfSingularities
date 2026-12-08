@@ -142,7 +142,7 @@ theorem center_support_nonempty (hstar : MaxContactFunctor.StarFacts hinv P A) (
       MaxContactBody.body_of_coSupport_eq_empty hinv T (lowerFamily A T) hv hemp
     rw [hb, MaxContactStep.emptySeq_length] at hi
     exact Nat.not_lt_zero i hi
-  · have h : Hyp P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.mpr hemp, hv⟩
+  · have h : Hyp P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.mp hemp, hv⟩
     obtain ⟨d, hm, hpb, heq⟩ := exists_blowupData_mainFunctor hinv P A B hstar hd T h
     have hstarseq : ∀ j : ℕ,
         j < (MaxContactStep.coverSeq (MaxContactBody.trim T) (h.trim hd).valid hinv
@@ -192,7 +192,7 @@ theorem mainFunctor_resolves (hstar : MaxContactFunctor.StarFacts hinv P A) (hd 
       MaxContactBody.body_of_coSupport_eq_empty hinv T (lowerFamily A T) hv hemp
     rw [mainFunctor_apply, h1, MaxContactStep.emptySeq_length, MarkedBlowupSeq.ideal_zero,
       hinv.coSupport_comap, hemp, Set.preimage_empty]
-  · have h : Hyp P T := ⟨hdim, hord, Set.nonempty_iff_ne_empty.mpr hemp, hv⟩
+  · have h : Hyp P T := ⟨hdim, hord, Set.ne_empty_iff_nonempty.mp hemp, hv⟩
     have h' : Hyp P (MaxContactBody.trim T) := h.trim hd
     obtain ⟨d, hm, hpb, heq⟩ := exists_blowupData_mainFunctor hinv P A B hstar hd T h
     rw [heq]

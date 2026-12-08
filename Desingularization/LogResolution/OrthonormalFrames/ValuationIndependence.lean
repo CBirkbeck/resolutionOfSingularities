@@ -117,7 +117,7 @@ theorem algebraicIndependent_of_multiplicativelyIndependentValues (htr : ∀ c �
   intro P hP
   by_contra hne
   have hS : P.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 fun h => hne (MvPolynomial.support_eq_empty.1 h)
+    Finset.ne_empty_iff_nonempty.1 fun h => hne (MvPolynomial.support_eq_empty.1 h)
   have h1 : MvPolynomial.aeval x P = ∑ β ∈ P.support, ((MvPolynomial.coeff β P : kap) : K) * ∏ i, x i ^ β i := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     rfl

@@ -43,7 +43,7 @@ theorem hasCoeffsOfWeight_add {w₀ : W} {P Q : MvPolynomial σ A} (hP : HasCoef
 
 omit hmul [AddCommGroup W] in
 theorem hasCoeffsOfWeight_neg {w₀ : W} {P : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) : HasCoeffsOfWeight H w₀ (-P) :=
-  fun d => by rw [MvPolynomial.coeff_neg]; exact neg_mem (hP d)
+  fun d => by rw [AddMonoidAlgebra.coeff_neg]; exact neg_mem (hP d)
 
 omit hmul [AddCommGroup W] in
 theorem hasCoeffsOfWeight_zero (w₀ : W) : HasCoeffsOfWeight H w₀ (0 : MvPolynomial σ A) := fun d => by rw [MvPolynomial.coeff_zero_apply]; exact zero_mem _

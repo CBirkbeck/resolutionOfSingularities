@@ -52,7 +52,7 @@ theorem not_algebraicIndependent_residue_of_not_algebraicIndependent {K : Type u
   rw [algebraicIndependent_iff] at hdep
   push Not at hdep
   obtain ⟨Q, hQ, hQ0⟩ := hdep
-  have hne : Q.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by
+  have hne : Q.support.Nonempty := Finset.ne_empty_iff_nonempty.1 (by
     intro h; exact hQ0 (MvPolynomial.support_eq_empty.1 h))
   obtain ⟨m0, hm0, hmax⟩ := Q.support.exists_max_image (fun m => ‖((Q.coeff m : K1) : K)‖) hne
   set t : K := ((Q.coeff m0 : K1) : K) with ht_def
