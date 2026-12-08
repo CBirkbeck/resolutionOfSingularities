@@ -127,6 +127,7 @@ theorem traceBoundaryRadicalEqProdEquations : HypersurfaceFrameExistence.TraceBo
     rintro _ rfl
     exact Submodule.subset_span (Submodule.subset_span ⟨1, h1S, _, hProdMemAllDivisors, (one_mul _).symm⟩)
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_realizableDivisorNormalization (hRH : RealizableDivisorNormalization.{u} p) : NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   HypersurfaceFrameExistence.existsHypersurfaceFrame_of_traceBoundaryRadical p hRH (traceBoundaryRadicalEqProdEquations p)
 

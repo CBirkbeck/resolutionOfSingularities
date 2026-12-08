@@ -25,16 +25,19 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem bddAbove_toFun_boundaryIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) (w : LocalSeminorm k K) :
     BddAbove {t | ∃ R ∈ F.X, w.IsCentredAt R ∧ ∃ f ∈ F.π R, t = w.v f} := by
   refine ⟨1, ?_⟩
   rintro t ⟨R, hR, hc, f, hf, rfl⟩
   exact (hc.2 f (LiftedSeminorms.subset_of_isCoherentIdeal F.var F.idl hR hf)).1
 
+omit [FaithfulSMul k K] in
 theorem toFun_le_idealNorm {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w : LocalSeminorm k K} {R : Subalgebra k K} (hR : R ∈ F.X) (hc : w.IsCentredAt R)
     {f : K} (hf : f ∈ F.π R) : w.v f ≤ idealNorm F.X F.π w :=
   le_csSup (bddAbove_toFun_boundaryIdeal F w) ⟨R, hR, hc, f, hf, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem one_not_mem_boundaryIdeal_of_idealNorm_lt_one {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w : LocalSeminorm k K} {R : Subalgebra k K} (hR : R ∈ F.X)
     (hc : w.IsCentredAt R) (hlt : idealNorm F.X F.π w < 1) : (1 : K) ∉ F.π R := fun h1 => by
   have := toFun_le_idealNorm F hR hc h1

@@ -17,6 +17,7 @@ lemma coeff_truncLt (d n : ℕ) (f : PowerSeries P) :
     PowerSeries.coeff n (truncLt d f) = if n < d then PowerSeries.coeff n f else 0 :=
   PowerSeries.coeff_mk _ _
 
+omit [IsUltrametricDist P] in
 lemma coeff_firstOrderRemainder_eq_of_coeffVanishBelow {d : ℕ} (hd : 1 ≤ d) {V W W' : σ → PowerSeries P} (hV0 : ConstantCoeffsZero V) (hW0 : ConstantCoeffsZero W)
     (hW'0 : ConstantCoeffsZero W') (hdiff : ∀ l, CoeffVanishBelow d (W l - W' l)) (G : MvPowerSeries σ P) :
     ∀ j, j ≤ d → PowerSeries.coeff j (firstOrderRemainder V W G) = PowerSeries.coeff j (firstOrderRemainder V W' G) := by

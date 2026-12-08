@@ -31,6 +31,7 @@ theorem residueAlgEquiv_residueFrameVector_eq_sum (hPK1 : S.P ≤ S.baseClosureA
 
 end OrthogonalFrame
 
+omit [CompleteSpace K] in
 theorem residue_orbit_finite_of_isWound {p : ℕ} [Fact p.Prime] [CharP K p] (hFiniteOrbitsWoundStabilizer : FiniteOrbitsOfWoundStabilizer.{u} p) (S : SimpleRootSetup K)
     (F : OrthogonalFrame S) (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (hPac : IsAlgClosed S.P) {N : ℕ} (W : OrthonormalFlagBasis S N) (j : ℕ)
     (u : Fin j → S.intermediateResidueField hPK1) (hu : IsPBasis p u) (J : Set (MvPolynomial (Fin F.m) (S.intermediateResidueField hPK1)))

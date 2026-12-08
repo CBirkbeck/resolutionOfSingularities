@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem rhoCriteria_of_taylorMapsSubstitute (hL : BallAppending.CommutativeAlgebraHypotheses k) (hF : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hGaussBoundRules : GaussBoundRules k) (hBU : BoundedPassesToBlowup k)
     (hCond : NormConstantOnBallIff k) (hTS : RhoCriteria.TaylorMapsSubstitute k) (hCB : RhoCriteria.CommuteMovesBounded k) (hGE : RhoCriteria.ExistsGaussPoint k)
     (hGT : RhoCriteria.GaussPointMemTube k) : RhoCriteria k :=

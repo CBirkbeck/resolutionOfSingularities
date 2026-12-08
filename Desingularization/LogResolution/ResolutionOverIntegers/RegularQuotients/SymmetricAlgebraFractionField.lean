@@ -12,9 +12,11 @@ universe u
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem le_of_spec_subset {A B : Subalgebra Λ K} (h : spec B ⊆ spec A) : A ≤ B := fun _x hx =>
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_iff_forall_mem_spec (A := B)).2 fun _ hR => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec (h hR) hx
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_of_isCoveredByHomogeneousCharts {G : TorusGrading Λ K j} {A : Subalgebra Λ K} (hinv : G.IsCoveredByHomogeneousCharts (spec A)) : G.IsHomogeneous A := by
   classical
   intro x hx

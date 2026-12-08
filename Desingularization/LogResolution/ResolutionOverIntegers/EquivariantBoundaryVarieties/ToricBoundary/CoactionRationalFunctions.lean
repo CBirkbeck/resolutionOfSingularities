@@ -6,6 +6,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ} (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem coe_coactionAlgHom : ((coactionAlgHom G : K →ₐ[k] RationalFunctionField K j) : K →+* RationalFunctionField K j) = coaction G := rfl
 
 omit [FaithfulSMul k K] in
@@ -100,6 +101,7 @@ theorem mem_coactionRationalFunctions (x : RationalFunctionField K j) : x ∈ co
   obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := MvPolynomial (Fin j) K) x
   exact Subfield.div_mem _ (algebraMap_mvPolynomial_mem_coactionRationalFunctions G a) (algebraMap_mvPolynomial_mem_coactionRationalFunctions G b)
 
+omit [FaithfulSMul k K] in
 theorem isRationalFunctionExtension_coactionAlgHom : IsRationalFunctionExtension (coactionAlgHom G) torusVar := by
   refine ⟨torusVar_ne_zero, fun q hq => eq_zero_of_eval₂_coaction G q hq, fun x => ?_⟩
   obtain ⟨a, b, hb, e⟩ := mem_coactionRationalFunctions G x

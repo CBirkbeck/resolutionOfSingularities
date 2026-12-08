@@ -21,6 +21,7 @@ theorem isFractionRing_point {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x
   obtain ⟨a, ha, b, hb, -, rfl⟩ := hF z
   exact ⟨⟨a, hle ha⟩, ⟨b, hle hb⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_chartOfOpen_of_isIntegral (hN : ∀ x, IsIntegrallyClosed (M.point x)) {U : S.Opens}
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) (z : K) (hz : IsIntegral (chartOfOpen M U h) z) : z ∈ chartOfOpen M U h := by
   rw [NormalAffineChart.mem_iff_forall_mem_spec]
@@ -58,6 +59,7 @@ theorem fg_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S �
   rw [hA, ← Algebra.map_top]
   exact Algebra.FiniteType.out.map ψk
 
+omit [FaithfulSMul k K] in
 theorem isNormalAffineChart_chartOfOpen (hN : ∀ x, IsIntegrallyClosed (M.point x)) {U : S.Opens}
     (hU : IsAffineOpen U) (h : genericPoint S ∈ U) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (chartOfOpen M U h) :=
   ⟨fg_chartOfOpen M hU h, isFractionField_chartOfOpen M hU h, mem_chartOfOpen_of_isIntegral M hN hU h⟩

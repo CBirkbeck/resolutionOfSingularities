@@ -41,6 +41,7 @@ theorem coe_toGaussPoint (r : R) : (toGaussPoint (j := j) R r : RationalFunction
   show evalPolynomial R (C r) = _
   exact evalPolynomial_C R r
 
+omit [FaithfulSMul k K] in
 theorem toGaussPoint_mem_maximalIdeal_iff (r : R) :
     toGaussPoint (j := j) R r ∈ @maximalIdeal _ _ (isLocalRing_gaussPoint (j := j) R) ↔ r ∈ maximalIdeal R := by
   have := isLocalRing_gaussPoint (j := j) R
@@ -49,6 +50,7 @@ theorem toGaussPoint_mem_maximalIdeal_iff (r : R) :
   exact not_congr ⟨isUnitIn_of_isUnitIn_gaussPoint R, fun hu => ⟨algebraMap_mem_gaussPoint R hu.1, (map_ne_zero _).2 hu.2.1, by
     rw [← map_inv₀]; exact algebraMap_mem_gaussPoint R hu.2.2⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem map_toGaussPoint_maximalIdeal : Ideal.map (toGaussPoint (j := j) R) (maximalIdeal R) = @maximalIdeal _ _ (isLocalRing_gaussPoint (j := j) R) := by
   have := isLocalRing_gaussPoint (j := j) R
   apply le_antisymm

@@ -5,6 +5,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] {j : ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem isHomogeneous_of_cover (G : TorusGrading Λ K j) (A₀ : Subalgebra Λ K)
     (hX : ∀ R ∈ spec A₀, ∃ A, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ G.IsHomogeneous A ∧ R ∈ spec A ∧ spec A ⊆ spec A₀) : G.IsHomogeneous A₀ := by
   intro x hx

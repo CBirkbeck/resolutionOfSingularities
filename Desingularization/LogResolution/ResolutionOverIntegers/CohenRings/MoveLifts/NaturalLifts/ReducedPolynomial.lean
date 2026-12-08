@@ -114,6 +114,7 @@ noncomputable def zeroSectionAway (G : NaturalPolydiscAlgebra p B N S₁) (g : S
   IsLocalization.Away.lift (S := Localization.Away (Ideal.Quotient.mk (Ideal.span {G.FFn}) g))
     (Ideal.Quotient.mk (Ideal.span {G.FFn}) g) (g := zeroSectionQuotient G) (by rw [zeroSectionQuotient_mk, hg]; exact isUnit_one)
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionAway_algebraMap_mk (G : NaturalPolydiscAlgebra p B N S₁) (g : S₁) (hg : zeroSectionModMonomial G g = 1) (z : S₁) :
     zeroSectionAway G g hg (algebraMap _ _ (Ideal.Quotient.mk (Ideal.span {G.FFn}) z)) = zeroSectionModMonomial G z := by
   rw [zeroSectionAway, IsLocalization.Away.lift_eq, zeroSectionQuotient_mk]

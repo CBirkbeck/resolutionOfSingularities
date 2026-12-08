@@ -22,6 +22,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem logChartComponentsAreFacets_conditions_of_isPrime (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {V : PointSpace k K} {R : Subalgebra k K} (hR : R ∈ spec A)
     (hspec : ∀ ξ ∈ components V π' R, ξ ∈ spec A) (hrad : ∀ R' ∈ spec A, radicalIn R' (π' R') = radicalIn R' {unitMonomial e β})
     (h1 : ∀ ξ ∈ components V π' R, ∃ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ ∧

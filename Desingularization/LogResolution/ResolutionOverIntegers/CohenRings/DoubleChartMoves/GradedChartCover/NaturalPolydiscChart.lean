@@ -89,6 +89,7 @@ theorem exists_homogeneous_sub_mem_pow_of_chartLift (H : AwayPullbackData D G₀
   rw [e, map_add, map_add, map_mul, map_mul, htF, mul_zero, add_zero, htS x s' hs', add_mul, hk, add_sub_cancel_left, map_pow]
   exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hx M))
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_quotient_monomial_ringEquiv_away (hN : 1 ≤ N) (g : S₁) {O' : Type u} [CommRing O']
     (jj : Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g) →+* O')
     (hO : IsAdicCompletedAway (adicIdeal p G₀) (Ideal.Quotient.mk _ g) (jj.comp (algebraMap _ _))) :

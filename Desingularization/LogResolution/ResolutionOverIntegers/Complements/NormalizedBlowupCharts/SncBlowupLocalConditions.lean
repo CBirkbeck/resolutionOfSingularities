@@ -18,6 +18,7 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {S : Set K} (h : S ⊆ R) :
   | add y z _ _ hy hz => exact R.add_mem hy hz
   | smul a y _ hy => rw [Subalgebra.smul_def, smul_eq_mul]; exact R.mul_mem a.2 hy
 
+omit [FaithfulSMul k K] in
 theorem boundaryIdeal_subset {j : ℕ} (F : EquivariantBoundaryVariety k K j) {R : Subalgebra k K} (hR : R ∈ F.X) : F.π R ⊆ (R : Set K) := by
   obtain ⟨S, hS, e⟩ := LogCoordinates.exists_subset_eq_spanIn_of_isCoherentIdeal F.var F.idl hR
   rw [e]

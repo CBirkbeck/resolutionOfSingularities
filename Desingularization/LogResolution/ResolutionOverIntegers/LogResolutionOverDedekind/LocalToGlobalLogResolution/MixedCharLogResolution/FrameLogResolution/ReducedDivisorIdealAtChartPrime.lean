@@ -55,6 +55,7 @@ omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogRe
 theorem le_localizationAt (B : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) (P : Ideal B) : B ≤ localizationAt B P :=
   fun _ hx => Algebra.subset_adjoin (Or.inl hx)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem exists_mem_spec_chartRing_dominates {m : ℕ} (c : ChartDatum p K m) (e : ℕ) (P : Ideal (c.blowupChart e)) [hP : P.IsPrime] :
     ∃ RA ∈ spec c.A, Dominates (localizationAt (c.blowupChart e) P) RA := by
   obtain ⟨RA, ⟨hRA, hd⟩, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.existsUnique_mem_spec_dominates (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hP)
@@ -77,6 +78,7 @@ theorem pullback_localizationAt_eq_spanIn_boundaryGenerator (h : ComponentSettin
   rw [RadicalPullbackPowers.pullback_eq_spanIn_of_dominates p h.F.var h.F.π hlocA hRX hdX] at h1
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricResolution.SimplicialReduction.spanIn_spanIn_of_le hd.1, h1, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricResolution.SimplicialReduction.spanIn_spanIn_of_le hd.1]
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] in
 theorem subsingleton_divisors_le_localizationAt (h : ComponentSetting p K) (j0 MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) (JJ : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K) (hy : BlowupHypotheses h j0 MM JJ)
     (c : ChartDatum p K h.m) (hc : IsAdaptedChartDatum h MM c) (e : ℕ) (P : Ideal (c.blowupChart e)) [P.IsPrime]
     (hO : localizationAt (c.blowupChart e) P ≤ h.O) (hZ : (1 : K) ∉ pullback h.F.X h.F.π (localizationAt (c.blowupChart e) P)) :

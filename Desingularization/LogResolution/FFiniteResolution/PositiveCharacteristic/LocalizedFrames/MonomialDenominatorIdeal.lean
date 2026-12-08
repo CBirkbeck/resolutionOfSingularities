@@ -34,6 +34,7 @@ namespace InductionStepData
 variable {A : LocalizedFrame k} {t W : IdealSheaf k A.K} (D : InductionStepData A t W)
 
 set_option maxHeartbeats 1000000 in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isGeneratedByMonomials_denominatorIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) {z : A.Point} (hz : IsRestriction D.i u z) (hrho : A.HasBallRadius t W z) (hsee : A.IsDominatedAt t A.oneIdeal z)
     {ys y' x3 : Subalgebra k D.B.K} (hys : IsCenterOnBlowup D.B.F D.s u ys) (gys : IsLogRegular D.B.boundaryIdeal ys) (hy' : IsCenterOnBlowup D.B.F D.s' u y')

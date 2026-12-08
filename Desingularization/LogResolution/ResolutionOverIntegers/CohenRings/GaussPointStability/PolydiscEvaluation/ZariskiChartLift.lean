@@ -64,6 +64,7 @@ theorem exists_ringHom_subalgebra_untiltField {π : IdealSheaf k K} {U : PointSp
   rw [← hs]
   exact Ideal.Quotient.lift_mk _ _ _
 
+omit [FaithfulSMul k K] in
 theorem exists_untiltPoint_isChartLift (hCy : UntiltFieldIsValued V) {π : IdealSheaf k K} {U : PointSpace k K}
     (c : ZariskiChart p π U) (j' : c.S →+* WittVector p O) (τ' : Fin c.n → O) (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V c.C j' τ')
     (hd : IsDistinguished V (j' (c.C.definingEquation p)))

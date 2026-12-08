@@ -19,6 +19,7 @@ theorem exists_homogeneous_decomposition_coaction {A : Subalgebra k K} (hA : G.I
   rw [map_sum]
   exact Finset.sum_congr rfl fun l _ => coaction_of_mem_piece G (hc l).1
 
+omit [FaithfulSMul k K] in
 theorem laurentExtension_coactionAlgHom_eq_inclusionAlgHom {A : Subalgebra k K} (hA : G.IsHomogeneous A) : laurentExtension (coactionAlgHom G) torusVar A = laurentExtension (inclusionAlgHom (k := k)) torusVar A := by
   apply le_antisymm
   · refine laurentExtension_le (fun x hx => ?_) (torusVar_mem_laurentExtension _) (inv_torusVar_mem_laurentExtension _)
@@ -32,6 +33,7 @@ theorem laurentExtension_coactionAlgHom_eq_inclusionAlgHom {A : Subalgebra k K} 
     rw [inclusionAlgHom_apply, algebraMap_eq_coaction_mul_laurentMonomial G (hc l).1]
     exact mul_mem (apply_mem_laurentExtension (φ := coactionAlgHom G) (hc l).2) (laurentMonomial_mem_laurentExtension _ _)
 
+omit [FaithfulSMul k K] in
 theorem extendBoundary_coactionAlgHom_eq_inclusionAlgHom {S : Set K} (hS : ∀ f ∈ S, ∃ l, f ∈ G.pc l) {R' : Subalgebra k (RationalFunctionField K j)}
     (h1 : ∀ i, torusVar i ∈ R') (h2 : ∀ i, (torusVar i)⁻¹ ∈ R') : extendBoundary (coactionAlgHom G) S R' = extendBoundary (inclusionAlgHom (k := k)) S R' := by
   unfold extendBoundary spanIn

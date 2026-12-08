@@ -11,6 +11,7 @@ omit [Desingularization.PerfectBaseField k] in
 lemma modelBoundsTaylorNorm_self (C : NormCalculus k) (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) (hG : IsLogRegularAtCenterOnBlowup A.F s w) : A.ModelBoundsTaylorNorm s s w :=
   ((C.see.ops A s s s hs.1 hs.1 hs.1 w hw).2.2.2.2.2 hG).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem lambda_mem_Ioc_and_exists_point (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {w : A.Point} (hw : w ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s w) (hse1 : A.ModelBoundsTaylorNorm s g₁ w) (hse2 : A.ModelBoundsTaylorNorm s g₂ w) (h12 : A.idealNorm g₁ w ≤ A.idealNorm g₂ w) {Λ : ℝ}
     (hΛ : 0 ≤ Λ) (hab : Λ ^ ν.factorial * A.idealNorm (balancedSumIdeal s g₁ g₂ ν D d) w = A.idealNorm (termSumFactorialPow s g₁ g₂ ν D d) w) :

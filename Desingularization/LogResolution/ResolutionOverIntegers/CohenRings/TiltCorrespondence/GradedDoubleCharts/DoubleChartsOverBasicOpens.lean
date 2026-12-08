@@ -20,6 +20,7 @@ theorem adjoinInverse_eq_away (A : Subalgebra k K) (h : K) : adjoinInverse A h =
 omit [FaithfulSMul k K] in
 theorem away_eq_adjoinInverse (A : Subalgebra k K) (h : K) : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A h = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.away A h := rfl
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_of_le_of_spec_subset {A' AA R : Subalgebra k K} (hsub : spec A' ⊆ spec AA) (hR : R ∈ spec AA) (hle : A' ≤ R) :
     R ∈ spec A' := by
   have hloc : IsLocalSubalgebra R := (NormalAffineChart.mem_spec_iff.1 hR).1

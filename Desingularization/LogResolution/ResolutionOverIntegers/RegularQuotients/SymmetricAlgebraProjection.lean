@@ -17,6 +17,7 @@ theorem le_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] : AA₀ ≤ 
   rw [show x = ((⟨x, hx⟩ : AA₀) : K₂) from rfl, hmap]
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec ⟨P, hP, rfl⟩ (φ ⟨x, hx⟩).2
 
+omit [FaithfulSMul Λ K₂] in
 theorem dominates_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] :
     Dominates (comapBase (K := K₂) (localizationAt AA P)) (localizationAt AA₀ (P.comap φ)) := by
   have hloc : IsLocalSubalgebra (comapBase (K := K₂) (localizationAt AA P)) := LaurentChartExtendedIdeal.isLocalSubalgebra_comapBase (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hP)

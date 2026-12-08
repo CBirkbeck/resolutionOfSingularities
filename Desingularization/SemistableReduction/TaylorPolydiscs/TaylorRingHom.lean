@@ -89,6 +89,7 @@ noncomputable def taylorRingHom : E →+* MvPowerSeries σ E where
       coeff_taylorFun u hu y J J.degree (lt_pow_degree_succ J), coeff_eq_of_mk_powIdeal_eq (mk_taylorPolynomial_add u hu _ x y) J (lt_pow_degree_succ J),
       map_add]
 
+omit [IsUltrametricDist E] in
 lemma taylorRingHom_apply (x : E) : taylorRingHom u hu x = taylorFun u hu x := rfl
 
 end Desingularization.SemistableReduction.UniversalPolydiscs.TaylorMap

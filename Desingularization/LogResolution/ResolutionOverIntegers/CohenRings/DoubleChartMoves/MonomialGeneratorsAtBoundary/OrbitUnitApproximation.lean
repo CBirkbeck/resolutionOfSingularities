@@ -21,6 +21,7 @@ variable {p : ℕ} [Fact p.Prime] {m : ℕ} {t : Fin m → Λ} {F₀ : Invertibl
 section
 variable (D : NaturalChartAtPoint p F₀ N X' V R) (M₀ : ℕ) (O : OrbitNaturalData p D M₀)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_sub_mul_orbitUnit_zpow_mem_span (i : ℤ) (c : OrbitRing D M₀) (hc : c ∈ orbitRingGrading D M₀ i) :
     ∃ (k : ℤ) (c₀ : OrbitRing D M₀), c₀ ∈ orbitRingGrading D M₀ 0 ∧
       c - c₀ * ((orbitUnit D M₀ O ^ k : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈ Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) := by

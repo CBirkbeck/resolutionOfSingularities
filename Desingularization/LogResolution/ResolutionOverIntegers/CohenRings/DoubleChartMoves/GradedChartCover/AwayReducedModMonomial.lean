@@ -168,6 +168,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     modMonomialEquivAwayReduced G hN g (toModMonomial G g z) = algebraMap _ _ (toReducedPoly G hN z) :=
   modMonomialToAwayReduced_toModMonomial G hN g z
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.constantCoeff_toReducedPoly_eq_one (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (g : S₁) (hg : zeroSectionModMonomial G g = 1) :
     MvPolynomial.constantCoeff (toReducedPoly G hN g) = 1 := by
   obtain ⟨y, hz⟩ := G.c3 1 g

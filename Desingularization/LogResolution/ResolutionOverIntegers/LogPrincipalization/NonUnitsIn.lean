@@ -84,11 +84,13 @@ theorem adjoin_div_le_of_subset_spanIn_singleton {R R' : Subalgebra k K} (h : R 
     show c * j / j ∈ R'
     rwa [mul_div_cancel_right₀ _ hj]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra R) (h1 : R' ∈ spec R)
     (h2 : Dominates R' R) : R' = R :=
   (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.existsUnique_mem_spec_dominates (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 h1).1 h2.1).unique
     ⟨h1, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.dominates_refl R'⟩ ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.self_mem_spec hR, h2⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_le_of_dominates {T R' Q : Subalgebra k K} (hR' : R' ∈ spec T) (hTQ : T ≤ Q) (hd : Dominates R' Q)
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra Q) : R' = Q :=
   eq_of_mem_spec_of_dominates hQ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_of_le_of_le hR' hTQ hd.1) hd

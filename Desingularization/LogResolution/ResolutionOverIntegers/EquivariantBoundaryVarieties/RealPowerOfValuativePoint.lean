@@ -41,6 +41,7 @@ theorem rpowPoint_isCentredAt_iff (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t)
     have := h2 f hf
     exact ⟨(kle f).2 this.1, (klt f).trans this.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isRpow_idealNorm_rpow (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) : ∃ w', IsRpow w w' t ∧
     (∀ R, w'.IsCentredAt R ↔ w.IsCentredAt R) ∧ ∀ W J, IsNormalVariety W → IsCoherentIdeal W J → idealNorm W J w' = idealNorm W J w ^ t := by
   refine ⟨rpowPoint w t ht, ⟨rfl, fun _ => rfl⟩, rpowPoint_isCentredAt_iff w t ht, fun W J hW hJ => ?_⟩

@@ -43,6 +43,7 @@ theorem eq_of_dominates {W : PointSpace Λ K} (hW : IsNormalVariety W) {R R' S :
   obtain ⟨O, hO, hOS⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS
   exact hW.2 R hR R' hR' O hO (NormalAffineChart.dominates_trans hOS h1) (NormalAffineChart.dominates_trans hOS h2)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_spec_of_le {W : PointSpace Λ K} (hW : IsNormalVariety W) {A R : Subalgebra Λ K}
     (hA : spec A ⊆ W) (hR : R ∈ W) (hAR : A ≤ R) : R ∈ spec A := by
   have hL := isLocalSubalgebra_of_mem hW hR

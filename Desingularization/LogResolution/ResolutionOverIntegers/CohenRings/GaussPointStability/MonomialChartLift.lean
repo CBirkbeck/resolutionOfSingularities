@@ -91,6 +91,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 variable [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedUnitBallRing.seminorm_lt_one_of_mem_pullback (hCy : UntiltFieldIsValued V) {j : ℕ} (F : EquivariantBoundaryVariety k L j) {P : UntiltPoint V k L t} {R : Subalgebra k L}
     (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R) (hlt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm F.X F.π P < 1) : ∀ y ∈ pullback F.X F.π R, y ∈ P.R ∧ P.seminorm y < 1 := by
   intro y hy

@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem slicing_of_normCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) : ExistsSimultaneousSlices k := by
   intro A B i μ N M n a₀ b₀ Ξ₀ a b Ξ hc hM ha₀ hb₀ hΞ₀ hst
   have step : ∀ (a' b' : Desingularization.LogRegularModels.IdealSheaf k A.K) (Ξ' : Desingularization.LogRegularModels.IdealSheaf k B.K), A.IsStable a' → A.IsStable b' → B.IsStable Ξ' → ∃ X₁, B.IsStable X₁ ∧

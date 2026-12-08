@@ -19,6 +19,7 @@ theorem exists_ne_zero_not_isUnitIn_of_ne_top [IsNoetherianRing k] {R : Subalgeb
   rw [div_eq_mul_inv]
   exact mul_mem ha (h b hb hb0).2.2
 
+omit [FaithfulSMul k K] in
 theorem exists_dvr_dominates_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (hne : R ≠ ⊤) :
     ∃ O, IsValuationSubalgebra O ∧ IsDiscreteValuationRing O ∧ Dominates O R := by
   obtain ⟨g, hg, hg0, hgu⟩ := exists_ne_zero_not_isUnitIn_of_ne_top hR hne
@@ -35,6 +36,7 @@ theorem exists_isCentredAt_mem_iff_of_dvr {O : Subalgebra k K} (hO : IsValuation
   exact ⟨w, hw, isCentredAt_of_subset hw hv subset_rfl fun f hf hu h0 hi => hu ⟨hf, h0, hi⟩,
     fun x => (hv x).symm⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isCentredAt [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) : ∃ w : LocalSeminorm k K, w.R = ⊤ ∧ w.IsCentredAt R := by
   by_cases hne : R = ⊤
   · subst hne
@@ -43,6 +45,7 @@ theorem exists_isCentredAt [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsCha
     obtain ⟨w, hw, hc, -⟩ := exists_isCentredAt_mem_iff_of_dvr hO hD
     exact ⟨w, hw, isCentredAt_of_dominates hc hdom⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_forall_toFun_le_one [IsNoetherianRing k] {R : Subalgebra k K} {f : K} (hR : IsChartPoint R) :
     f ∈ R ↔ ∀ w : LocalSeminorm k K, w.R = ⊤ → w.IsCentredAt R → w.v f ≤ 1 := by
   refine ⟨fun hf w _ hc => (hc.2 f hf).1, fun h => by_contra fun hf => ?_⟩

@@ -36,6 +36,7 @@ theorem toFractionRingAway_eq_zero_iff (x : S₁) : toFractionRingAway G₀ g₀
     have := Ideal.Quotient.eq_zero_iff_mem.mpr hm
     rwa [map_mul, map_pow] at this
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionModMonomial_eq_zero_of_toFractionRingAway_eq_zero (hg : ZeroSection.zeroSectionModMonomial G₀ g₀ = 1) (x : S₁) (hx : toFractionRingAway G₀ g₀ x = 0) : ZeroSection.zeroSectionModMonomial G₀ x = 0 := by
   obtain ⟨m, hm⟩ := (toFractionRingAway_eq_zero_iff G₀ g₀ x).mp hx
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp hm
