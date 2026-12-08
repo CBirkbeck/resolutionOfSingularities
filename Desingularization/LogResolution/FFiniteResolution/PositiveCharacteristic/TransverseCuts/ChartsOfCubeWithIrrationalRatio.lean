@@ -69,7 +69,7 @@ theorem chartsOfCubeWithIrrationalRatio_of_existsCubeSystem {k : Type u} [Field 
     have h0 : 0 < c a := (Real.exp_pos _).trans (hc a).1
     rw [logRadii_apply] at h1
     have h3 : Real.log (z.1.v (Y.μ _ (Finset.mem_union_right _ (mem_lastIndexVars_iff.2 ⟨a, rfl⟩)))) = Real.log (c a) :=
-      (logNorm_variableRationalIdeal L Fm C Y _ _ z).symm.trans h1
+      (logNorm_variableRationalIdeal L Fm Y _ _ z).symm.trans h1
     exact eq_of_log_eq_log (z.1.nonneg _) h0 (hc a).2 h3
   obtain ⟨Z', hZ', -⟩ := CubeVariables.PointwiseTower.BoxBoundaryPoints.exists_model_of_linearIndependent_logNorm (G := toPointwiseCalculus L Fm C Y) (R := ∅) (U := lastIndexVars s N) hPS hSt
     (fun _ _ h => absurd h (Finset.notMem_empty _)) (logRadii s c) hcc J₀ wL 1 le_rfl

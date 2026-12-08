@@ -80,7 +80,7 @@ theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ wei
   · rw [generatorProduct_eq_logMonomial _ _ _ _ hy0 hν.2.1]
     have hQ : ∑ x : Gs, α x • (x : ExponentLattice C.r C.c) ∈ augmentedMonoid C.Q C.c :=
       sum_mem_augmentedMonoid _ _ fun x _ => nsmul_mem_augmentedMonoid (hGQ x x.2) _
-    have := logMonomial_mul_mem_characterSpan ht hinv C hν hy0 hνw hQ hb1
+    have := logMonomial_mul_mem_characterSpan ht hinv C hν hy0 hQ hb1
     convert this using 2
     rw [← generatorProductWeight_eq_weight_sum]; ring
   · clear hbV

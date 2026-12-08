@@ -24,7 +24,7 @@ lemma evalAt_transport {x : Fin j → P} (hx : Desingularization.NonarchimedeanA
   rw [show transport g τ x = fun m => Desingularization.NonarchimedeanAnalysis.evalTsum (fun i => g (x i)) (τ m) from rfl,
     ← eval_comp hτ (mem_polydisc_algEquiv_apply hg hx) (hσ.1 i).1.hasBoundedCoeffs, hτσ, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
-include hg hτ hσ hστ in
+include hτ hσ hστ in
 lemma transport_symm_evalAt_eq {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) : transport g τ (fun i => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum y (σ i))) = y := by
   funext m
   rw [show transport g τ (fun i => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum y (σ i))) =
@@ -67,9 +67,9 @@ theorem isDeckTransformation_conj_transport {D : Fin j → Desingularization.Non
     intro y hy
     have hx := inD_symm_evalAt hg hσ hy
     have e := key _ hx
-    rw [transport_symm_evalAt_eq hg hτ hσ hστ hy] at e
+    rw [transport_symm_evalAt_eq hτ hσ hστ hy] at e
     have := (sameFiberNorm_transport_iff hg hτ hβ hbl hx (mem_polydisc_eval_of_isAutomorphism hD hx)).1 (hDs _ hx)
-    rw [transport_symm_evalAt_eq hg hτ hσ hστ hy] at this
+    rw [transport_symm_evalAt_eq hτ hσ hστ hy] at this
     rw [e]; exact this
   refine ⟨isDeckTransformation_of_sameFiberNorm honto hCA hCβ hCs, fun m => ?_, key⟩
   rw [comp_comp hτ hσ (isBounded_comp hgdA (hτ.1 m).1.hasBoundedCoeffs), funext hτσ, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self]

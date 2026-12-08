@@ -872,7 +872,6 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) (R : Subring Ω) (hw : ∀ x : R, w (x : Ω) ≤ 1)
 
 open Finset in
-include hw in
 theorem mem_adicCompletion_of_isLimitInMaxIdealPow {c : ℝ≥0} (hc1 : c < 1)
     (hcI : ∀ N, ∀ x ∈ (Ideal.span {x : R | w (x : Ω) < 1}) ^ N, w (x : Ω) ≤ c ^ N)
     {f : Ω} {s : ℕ → Ω} (hs0 : s 0 ∈ adicCompletion w R) (hd : ∀ N, IsLimitInMaxIdealPow w R N (s (N + 1) - s N))
@@ -941,7 +940,7 @@ theorem div_mem_adicCompletion_of_lt_one {c : ℝ≥0} (hc1 : c < 1)
   have hgS : ∀ x : S, w (x : Ω) ≤ 1 := fun x => AdicCompletionMembership.valuation_le_one_of_mem_adicCompletion w R hw (hS x.2)
   obtain ⟨e, he1, he2, he3⟩ := isLimitInMaxIdealPow_one_of_lt_one w S hg hg1
   have hμpos : 0 < w μ := (w.pos_iff).2 hμ0
-  refine mem_adicCompletion_of_isLimitInMaxIdealPow w R hw hc1 hcI (s := fun N => (e (N + 1) : Ω) / μ) ?_ (fun N => ?_) (fun ε hε => ?_)
+  refine mem_adicCompletion_of_isLimitInMaxIdealPow w R hc1 hcI (s := fun N => (e (N + 1) : Ω) / μ) ?_ (fun N => ?_) (fun ε hε => ?_)
   · exact hspan _ (by simpa using he1 1)
   · have := hK2 N _ (he2 (N + 1))
     rw [← sub_div]; push_cast at this; exact this

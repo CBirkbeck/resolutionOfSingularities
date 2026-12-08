@@ -71,7 +71,6 @@ lemma one_add_X_pow_mul_oneAddXUnit_zpow (M : ℕ) (n : ℤ) (h : 0 ≤ (M : ℤ
   rw [e1, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.val_mul, ← zpow_natCast, ← zpow_add,
     ← zpow_natCast, Int.toNat_of_nonneg h]
 
-include hA in
 lemma exists_one_add_X_pow_mul_basisTorus_mem_polynomialSubalgebra (a : Fin (weightLatticeRank G)) (S : Subalgebra k K) (hS : G.IsInvariant S) :
     ∀ f ∈ S, ∃ M : ℕ, ∀ M' ≥ M, (1 + X 0 : MvPowerSeries (Fin 1) K) ^ M' * basisTorus G hB a f ∈ polynomialSubalgebra S (Fin 1) := by
   intro f hf
@@ -99,7 +98,7 @@ lemma basisTorus_inHenselization (a : Fin (weightLatticeRank G)) (S R : Subalgeb
     · exact Subalgebra.one_mem _
     · exact Subalgebra.zero_mem _
   · exact ⟨0, by simpa using isUnitIn_one R⟩
-  · obtain ⟨M, hM⟩ := exists_one_add_X_pow_mul_basisTorus_mem_polynomialSubalgebra G hA hB a S hS f hf
+  · obtain ⟨M, hM⟩ := exists_one_add_X_pow_mul_basisTorus_mem_polynomialSubalgebra G hB a S hS f hf
     refine ⟨_, le_sup_left (a := polynomialSubalgebra S (Fin 1)) (hM M le_rfl), (1 + X 0) ^ M,
       le_sup_left (a := polynomialSubalgebra S (Fin 1)) (Subalgebra.pow_mem _ (one_add_X_mem_polynomialSubalgebra S) _), ⟨0, ?_⟩, rfl⟩
     simpa using isUnitIn_one R

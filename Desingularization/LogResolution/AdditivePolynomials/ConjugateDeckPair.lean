@@ -81,7 +81,7 @@ theorem exists_ringEquiv_isConjugatePair_decks (hA : HasAnalyticFrames S hj) (hE
     refine ⟨fun m => map i (δ' m), ⟨δ', ⟨hδ', ?_⟩, rfl⟩, fun m => ?_⟩
     · set w : Fin j → Q := fun i => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum 0 (σ i)) with hw
       have hwD : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc w := inOpenUnitPolydisc_symm_evalTsum hg hσ h0D
-      have hTw : transport g τ w = 0 := transport_symm_evalTsum_eq hg hτ hσ hστ h0D
+      have hTw : transport g τ w = 0 := transport_symm_evalTsum_eq hτ hσ hστ h0D
       have hv := hCval w hwD
       rw [hTw] at hv
       simp only [hC'] at hv

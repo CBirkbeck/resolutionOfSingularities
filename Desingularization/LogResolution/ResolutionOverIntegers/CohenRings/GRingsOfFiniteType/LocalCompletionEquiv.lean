@@ -54,7 +54,7 @@ theorem isPrime_maximalIdealMap : (maximalIdealMap R D).IsPrime := by
     rw [e]
     exact (maximalIdealMap R D).add_mem hb (Ideal.mem_map_of_mem _ h)
 
-include hF1 hF2 in
+include hF1 in
 theorem exists_isUnit_sub_algebraMap_mem (n : ℕ) (s : D) (hs : s ∉ maximalIdealMap R D) :
     ∃ r : R, IsUnit r ∧ s - algebraMap R D r ∈ maximalIdealPowMap R D n := by
   rcases n with _ | n
@@ -84,7 +84,7 @@ theorem mem_maximalIdeal_pow_of_algebraMap_mem_map [(maximalIdealMap R D).IsPrim
   obtain ⟨c, hc⟩ :=
     (IsLocalization.eq_iff_exists (maximalIdealMap R D).primeCompl (Localization.AtPrime (maximalIdealMap R D))).mp hks
   have hu : ((c : D) * (s : D)) ∉ maximalIdealMap R D := fun h => (c * s).2 h
-  obtain ⟨r0, hr0, h0⟩ := exists_isUnit_sub_algebraMap_mem hF1 hF2 n _ hu
+  obtain ⟨r0, hr0, h0⟩ := exists_isUnit_sub_algebraMap_mem hF1 n _ hu
   have hmem : algebraMap R D (r0 * r) ∈ maximalIdealPowMap R D n := by
     have e : algebraMap R D (r0 * r) =
         (c : D) * (k : D) - ((c : D) * (s : D) - algebraMap R D r0) * algebraMap R D r := by
@@ -100,7 +100,7 @@ theorem exists_sub_algebraMap_mem_map [(maximalIdealMap R D).IsPrime] (n : ℕ) 
     ∃ r : R, z - algebraMap D (Localization.AtPrime (maximalIdealMap R D)) (algebraMap R D r) ∈
       (maximalIdealPowMap R D n).map (algebraMap D (Localization.AtPrime (maximalIdealMap R D))) := by
   obtain ⟨⟨d, s⟩, rfl⟩ := IsLocalization.mk'_surjective (maximalIdealMap R D).primeCompl z
-  obtain ⟨r0, ⟨u, rfl⟩, h0⟩ := exists_isUnit_sub_algebraMap_mem hF1 hF2 n (s : D) s.2
+  obtain ⟨r0, ⟨u, rfl⟩, h0⟩ := exists_isUnit_sub_algebraMap_mem hF1 n (s : D) s.2
   obtain ⟨r1, h1⟩ := hF1 n d
   refine ⟨r1 * ((u⁻¹ : Rˣ) : R), ?_⟩
   rw [IsLocalization.mem_map_algebraMap_iff (maximalIdealMap R D).primeCompl (Localization.AtPrime (maximalIdealMap R D))]

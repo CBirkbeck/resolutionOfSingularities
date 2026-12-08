@@ -34,7 +34,7 @@ theorem isStable_principalIdeal_variable_and_mem_monomials {S : Finset Variable}
 def variableRationalIdeal (Fm : FamilyProperties k) (Y : CubeSystem k) {S : Finset Variable} (v : Variable) (hv : v ∈ S) : StableRationalIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_variable_and_mem_monomials Fm Y v hv).1, one_pos⟩
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] C in
 theorem logNorm_variableRationalIdeal {S : Finset Variable} (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A S)) :
     logNorm (variableRationalIdeal Fm Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
@@ -51,7 +51,7 @@ theorem logNorm_pullbackRationalIdeal {S T : Finset Variable} (h : S ⊆ T) (a :
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_variableRationalIdeal_eq_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A T)) :
     logNorm (variableRationalIdeal Fm Y v (h hv)) w = logNorm (variableRationalIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
-  rw [logNorm_variableRationalIdeal L Fm C, logNorm_variableRationalIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
+  rw [logNorm_variableRationalIdeal L Fm, logNorm_variableRationalIdeal L Fm, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdeal (Y.A S)) (v : Variable) (hv : v ∈ S) :

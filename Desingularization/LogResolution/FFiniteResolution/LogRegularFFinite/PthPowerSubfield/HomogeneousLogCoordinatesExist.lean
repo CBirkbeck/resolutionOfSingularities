@@ -96,7 +96,7 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
         (hGs1 x hx).2).2 (LaurentEvaluation.isUnitIn_mono hleS h)⟩
   have hNU : ∀ l f, f ∈ R' → ¬ Desingularization.LogRegularModels.IsUnitIn R' f → HasPowerWeight i μ l f → f ∈ Submodule.span (weightZeroSubalgebra i R')
       {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b} :=
-    fun l f hf hfU hw => TorificChartData.WeightSpaceCharacterSpan.mem_span_characterMonomial_mul_weightSpace hb hG ht htop hinv hR hP0 hpU C hν hwe hwy hνw hGs2 hf hfU hw
+    fun l f hf hfU hw => TorificChartData.WeightSpaceCharacterSpan.mem_span_characterMonomial_mul_weightSpace hb hG ht htop hinv hR hP0 hpU C hwe hwy hνw hGs2 hf hfU hw
   have hstep : ∀ l f, f ∈ weightSpace i μ R' l → f ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b} := by
     intro l f hf
@@ -135,7 +135,7 @@ theorem homogeneousLogCoordinatesExist_of_existsHomogeneousLogCoord (k : Type u)
     mem := hQR
     nonU := ?_
     span := fun l f hf hw => hspan l ⟨hf, hw⟩
-    maxl := fun f hf => TorificChartData.WeightSpaceCharacterSpan.map_mem_spanIn_characterMonomial_of_mem_nonUnits ht C hν hy0 hνw Gs hGensNonunitMonomial hNU hspan hQR hf
+    maxl := fun f hf => TorificChartData.WeightSpaceCharacterSpan.map_mem_spanIn_characterMonomial_of_mem_nonUnits ht C hν hy0 Gs hGensNonunitMonomial hNU hspan hQR hf
     res := by rw [ringExpChar.eq K p]; exact hWres
     dim := hdim
     bdry := ?_ }⟩

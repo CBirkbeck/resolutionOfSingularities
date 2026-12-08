@@ -85,7 +85,6 @@ theorem mem_vanishingOn_iff (G₁ : AddSubgroup (Fin N → E)) (h1G : G₁ ≤ G
   · intro h; funext e; exact h _ e.2
   · intro h g hg; have := congrFun h ⟨g.1, hg⟩; simpa [restrictToSubgroup_apply] using this
 
-include p in
 omit [Fact (Nat.Prime p)] [CharP E p] in
 theorem exists_range_coord_infinite (hG : (G : Set (Fin N → E)).Infinite) :
     ∃ i, (Set.range fun g : G => (g : Fin N → E) i).Infinite := by
@@ -102,7 +101,7 @@ theorem exists_ne_zero_mem_additiveSpan_vanishingOn (hG : (G : Set (Fin N → E)
     (h1G : G₁ ≤ G) (h1 : (G₁ : Set (Fin N → E)).Finite) :
     ∃ y ∈ additiveSpan (E := E) p (coordFun G), y ∈ vanishingOn G G₁ ∧ y ≠ 0 := by
   classical
-  obtain ⟨i, hi⟩ := exists_range_coord_infinite p G hG
+  obtain ⟨i, hi⟩ := exists_range_coord_infinite G hG
   have : Fintype G₁ := h1.fintype
   set K := Fintype.card G₁
   let w : Fin (K + 1) → (G → E) := fun n => coordFun G i ^ p ^ (n : ℕ)

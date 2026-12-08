@@ -127,7 +127,7 @@ theorem exists_stable_norm_one_basis_of_isSeparable (p : ℕ) [Fact p.Prime] (hI
   have hyb : (fun i => residue (y i)) = b := funext fun i => by
     rw [← hzb i]; exact (residue_eq_residue_iff (hy1 i) (hz1 i)).2 (hy i).2
   have hMPI : ResidueMvPolyIndependent K₀ s (fun i => residue (y i)) := by rw [hyb]; exact hbI
-  refine ⟨fun a i I => norm_coeff_le_norm_sum_mul_aeval hG hs1 y hy1 hMPI a i I, fun x hx => ?_⟩
+  refine ⟨fun a i I => norm_coeff_le_norm_sum_mul_aeval hs1 y hy1 hMPI a i I, fun x hx => ?_⟩
   have hli := linearIndependent_adjoinClosure_of_residue hG hs1 y hy1 hMPI
   let y' : Fin f → Kc⟮θ⟯ := fun i => ⟨y i, (hy i).1⟩
   have hli' : LinearIndependent Kc y' := LinearIndependent.of_comp (Kc⟮θ⟯).val.toLinearMap hli

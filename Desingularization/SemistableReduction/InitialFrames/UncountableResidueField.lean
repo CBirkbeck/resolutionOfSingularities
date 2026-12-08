@@ -93,7 +93,7 @@ lemma eq_of_pointEval_eq {x y : A} (h : pointEval hO ζ ψ x = pointEval hO ζ �
   rw [h0, norm_zero] at this
   exact sub_eq_zero.1 (Subtype.ext (by simpa using (norm_eq_zero.1 this.symm)))
 
-include hi hζ hψ hψK in
+include hζ hψ hψK in
 lemma sum_evalAt_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) (y : A)
     (mk : ℕ → MvPowerSeries (Fin m) P)
     (hmk : ∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (mk j) ∧ ∀ I, coeff I (mk j) ∈ K' ∧ ‖coeff I (mk j)‖ ≤ 1)

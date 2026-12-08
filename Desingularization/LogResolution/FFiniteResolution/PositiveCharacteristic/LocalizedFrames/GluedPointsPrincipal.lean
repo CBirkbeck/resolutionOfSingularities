@@ -54,7 +54,7 @@ theorem principalSlice_gluedPoints (h2 : PrincipalSliceForAll k) : (toPointwiseC
         (toPointwiseCalculus L Fm C Y).lg a w - (toPointwiseCalculus L Fm C Y).lg b w := fun u hu hr e =>
     ⟨restrictPoint_eq_of_isRestriction Fm Y h (NormalizedTube.mk u hu) hr, by
       show logNorm (variableRationalIdeal Fm Y v hv) (NormalizedTube.mk u hu) = logNorm a w - logNorm b w
-      rw [logNorm_variableRationalIdeal L Fm C Y, logNorm_sub_eq L a b w]; exact e⟩
+      rw [logNorm_variableRationalIdeal L Fm Y, logNorm_sub_eq L a b w]; exact e⟩
   have R := H w.1 w.2 (by rw [← natCast_bound_eq v, ← logNorm_sub_eq L a b w] at *; exact hlo.le)
     (by rw [← logNorm_sub_eq L a b w]; exact hhi.le)
     (fun u ⟨hu, hr, e⟩ => by

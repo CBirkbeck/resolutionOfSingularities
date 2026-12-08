@@ -23,7 +23,7 @@ theorem aeval_C_inv_mul (c : K₀) (a : MvPolynomial (Fin e) K₀) :
 variable (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
   (hs1 : ∀ i, ‖s i‖ ≤ 1)
 
-include hG hs1 in
+include hs1 in
 theorem norm_coeff_le_norm_sum_mul_aeval {f : ℕ} (y : Fin f → Ω) (hy1 : ∀ i, ‖y i‖ ≤ 1) (hb : ResidueMvPolyIndependent K₀ s (fun i => residue (y i)))
     (a : Fin f → MvPolynomial (Fin e) K₀) (i : Fin f) (I : Fin e →₀ ℕ) :
     ‖(((a i).coeff I : K₀) : Ω)‖ ≤ ‖∑ j, y j * MvPolynomial.aeval s (a j)‖ := by

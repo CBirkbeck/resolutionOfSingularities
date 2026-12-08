@@ -32,7 +32,7 @@ theorem isStable_principalIdeal_var_and_mem_monomials {S : Finset Desingularizat
 def muQIdeal (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) : StableQIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_var_and_mem_monomials Fm Y v hv).1, one_pos⟩
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] C in
 theorem logNorm_muQIdeal {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A S)) :
     logNorm (muQIdeal Fm Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
@@ -47,7 +47,7 @@ theorem logNorm_pullQIdeal {S T : Finset Desingularization.Patching.Variable} (h
 omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_muQIdeal_eq_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A T)) :
     logNorm (muQIdeal Fm Y v (h hv)) w = logNorm (muQIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
-  rw [logNorm_muQIdeal L Fm C, logNorm_muQIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
+  rw [logNorm_muQIdeal L Fm, logNorm_muQIdeal L Fm, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
 omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.Patching.Variable} (s : StableModel (Y.A S)) (v : Desingularization.Patching.Variable) (hv : v ∈ S) :

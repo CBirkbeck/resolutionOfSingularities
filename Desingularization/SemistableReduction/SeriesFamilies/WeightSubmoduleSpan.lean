@@ -29,7 +29,7 @@ theorem weightSubmodule_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : �
   | succ n ih =>
     exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 hνw Gs hstep (fun x hx => (hGensNonUnit x hx).1) n l))
 
-include hb hloc hle hM hu ht hν hy0 hwe hwy hνw hGensNonUnit in
+include hb hloc hle hM hu ht hwe hwy hνw hGensNonUnit in
 theorem generatorPowerSpan_le_nonUnitsIdeal_smul (l : ℤ) : generatorPowerSpan i μ R' C.e C.y ν (weightHomOfWeights we wy lam) Gs (Gs.card * M + 1) l ≤
     nonUnitsIdeal (i := i) hb hloc • weightSubmodule i μ R' l := by
   classical
@@ -69,10 +69,10 @@ theorem weightSubmodule_le_characterSpan (hfg : ∀ l, (weightSubmodule i μ R' 
   have h1 := weightSubmodule_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 hνw Gs hGensNonUnit hstep (Gs.card * M + 1) l
   have h2 : weightSubmodule i μ R' l ≤ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       nonUnitsIdeal (i := i) hb hloc • weightSubmodule i μ R' l :=
-    h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonUnitsIdeal_smul hb ht hloc hle hM hu C hν hy0 hwe hwy hνw Gs hGensNonUnit l) _)
+    h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonUnitsIdeal_smul hb ht hloc hle hM hu C hwe hwy hνw Gs hGensNonUnit l) _)
   exact Submodule.le_of_le_smul_of_le_jacobson (hfg l) (((nonUnitsIdeal_le_jacobson (i := i) hb hloc)).trans_eq Ideal.jacobson_bot) h2
 
-include hν hy0 hνw hGensNonUnit in
+include hν hy0 hGensNonUnit in
 theorem mem_span_logMonomial_of_mem_nonUnits
     (hNU : ∀ l f, f ∈ R' → ¬ Desingularization.LogRegularModels.IsUnitIn R' f → HasMuWeight i μ l f → f ∈ Submodule.span (weightZeroSubalgebra i R')
       {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b})

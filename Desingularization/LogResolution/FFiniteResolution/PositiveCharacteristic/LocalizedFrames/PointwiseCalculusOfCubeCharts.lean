@@ -37,7 +37,7 @@ theorem toPointwiseCalculus_interpolationAlongAdjoinedVariable (h4 : SliceCondit
   · rw [← natCast_bound_eq v, hbd]; exact h1
   have R := HX u.1 u.2 _ (isRestriction_restrictPoint Fm Y (Finset.subset_insert v S) u)
   have el : (toPointwiseCalculus L Fm C Y).lg ((toPointwiseCalculus L Fm C Y).mu v (Finset.mem_insert_self v S)) u =
-      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_variableRationalIdeal L Fm C Y v _ u
+      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_variableRationalIdeal L Fm Y v _ u
   refine ⟨fun hz hα => R.1 ⟨_, hz, rfl⟩ (el ▸ hα), fun hz hα => R.2.1 hz (el ▸ hα),
     fun hz hα hα₁ => R.2.2 ⟨_, hz, rfl⟩ (el ▸ hα) (el ▸ hα₁)⟩
 
@@ -68,7 +68,7 @@ theorem toPointwiseCalculus_localCubeCharts (n : ℕ) (h7 : HasLocalCubeCovering
   intro i w Ξ J₀ Q B hQ hQn hQr hΞ
   have el : ∀ {S : Finset Variable} (v : Variable) (hv : v ∈ S) (z : NormalizedTube (Y.A S)),
       Y.logCoord v hv z.1 = (toPointwiseCalculus L Fm C Y).lg ((toPointwiseCalculus L Fm C Y).mu v hv) z := fun v hv z =>
-    (logNorm_variableRationalIdeal L Fm C Y v hv z).symm
+    (logNorm_variableRationalIdeal L Fm Y v hv z).symm
   obtain ⟨U, c, W, hW, hc, HW⟩ := h7 Y hn hA i w.1 Ξ.1 J₀.1.1 Q B w.2 Ξ.2 J₀.2.1 hQ hQn hQr (fun z hz hzQ => by
     have := hΞ (NormalizedTube.mk z hz.1) (base_mem_closure_of_isOverClosure L Fm C Y w z hz) (by
       convert hzQ using 1; funext v; exact (el v.1 v.2 (NormalizedTube.mk z hz.1)).symm)

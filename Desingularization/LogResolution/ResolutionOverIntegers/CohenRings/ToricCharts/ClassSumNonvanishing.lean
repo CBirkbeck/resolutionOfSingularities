@@ -63,7 +63,7 @@ theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebr
           rw [mul_left_comm, this]
         · rw [ite_eq_right hq, ite_eq_right hq]; simp
       rw [heq]
-      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' hP' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' T hQQ' (hY v))
+      exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' T hQQ' (hY v))
     · apply sum_mem_spanIn; intro q hq
       rw [Finset.mem_filter] at hq
       exact mul_mem_spanIn (le_localizationAt A' P' (le_of_eq_adjoin_union_unitMonomial hA' (f.coeff q).2))

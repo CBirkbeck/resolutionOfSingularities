@@ -58,7 +58,7 @@ theorem isDeckTransformation_conjugate_symm {E : Fin j → Desingularization.Non
     exact evalTsum_comp hE (inOpenUnitPolydisc_transport hg hτ hx) (hσ.1 i).1.hasBoundedCoeffs
   have hTransportEval : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → transport g τ (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (D m)) = fun m => Desingularization.NonarchimedeanAnalysis.evalTsum (transport g τ x) (E m) := by
     intro x hx
-    rw [hval x hx]; exact transport_symm_evalTsum_eq hg hτ hσ hστ (inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hE (inOpenUnitPolydisc_transport hg hτ hx))
+    rw [hval x hx]; exact transport_symm_evalTsum_eq hτ hσ hστ (inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hE (inOpenUnitPolydisc_transport hg hτ hx))
   have hDβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (baseMap S hj m) = baseMap S hj m := by
     intro m
     have e1 : baseMap S hj m = map (g.symm : P →+* P) (map (g : P →+* P) (baseMap S hj m)) := (map_symm_map _).symm

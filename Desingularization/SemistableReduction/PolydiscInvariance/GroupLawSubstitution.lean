@@ -102,7 +102,6 @@ theorem coeffsNormLeOne_groupLaw (i : σ) : CoeffsNormLeOne η (groupLaw T ε i)
   · exact coeffsNormLeOne_mul hR (coeffsNormLeOne_mul hR (coeffsNormLeOne_C hT) (coeffsNormLeOne_X _)) (coeffsNormLeOne_X _)
   · exact coeffsNormLeOne_zero
 
-include hR in
 omit [Finite σ] in
 theorem coeffsNormLeOne_setSecondBlockZero (s : σ ⊕ σ) : CoeffsNormLeOne η (setSecondBlockZero (K := K) s) := by
   cases s
@@ -123,7 +122,7 @@ theorem gaussNorm_substGroupLaw {F : MvPowerSeries σ K} (hb : GaussNormIsometri
   · exact toFun_coeff_substGroupLaw_le hR T hT ε F _ hg0 (GaussNormIsometries.le_gaussNorm ⟨t, ht0, ht⟩) e
   · calc η.v (coeff d F) = η.v (coeff d (subst (setSecondBlockZero (K := K)) (substGroupLaw (k := k) T ε F))) := by
           rw [substGroupLaw_apply, subst_setSecondBlockZero_subst_groupLaw]
-      _ ≤ _ := toFun_coeff_subst_le hR hasSubst_setSecondBlockZero (coeffsNormLeOne_setSecondBlockZero hR) (GaussNormIsometries.gaussNorm_nonneg _) (GaussNormIsometries.le_gaussNorm hbS) d
+      _ ≤ _ := toFun_coeff_subst_le hR hasSubst_setSecondBlockZero (coeffsNormLeOne_setSecondBlockZero) (GaussNormIsometries.gaussNorm_nonneg _) (GaussNormIsometries.le_gaussNorm hbS) d
 
 include hR in
 theorem polynomialSubalgebra_map_substGroupLaw_le : (polynomialSubalgebra (⊤ : Subalgebra k K) σ).map (substGroupLaw (k := k) T ε) ≤ boundedAlgebraicSeriesAlgebra η (σ ⊕ σ) := by

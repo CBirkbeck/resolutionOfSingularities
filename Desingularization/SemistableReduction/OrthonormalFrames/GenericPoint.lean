@@ -143,7 +143,7 @@ include hadd hmul in
 lemma mapCoeffsRetraction_C_mul_map (a : κ) (F : MvPolynomial σ κ₀) : mapCoeffsRetraction ρ (C a * map ι F) = C (ρ a) * F := by
   ext I; rw [coeff_mapCoeffsRetraction ρ hadd, coeff_C_mul, coeff_C_mul, coeff_map, hmul]
 
-include hadd hmul hone in
+include hadd hmul in
 lemma mapCoeffsRetraction_aeval_mul_map {M : ℕ} (q : MvPolynomial (Fin M) κ) (x : Fin M → MvPolynomial σ κ₀)
     (F : MvPolynomial σ κ₀) :
     mapCoeffsRetraction ρ (aeval (fun a => map ι (x a)) q * map ι F) = aeval x (mapCoeffsRetraction ρ q) * F := by
@@ -181,13 +181,13 @@ theorem isIntegral_of_isIntegral_map_adjoin {M : ℕ} (x : Fin M → MvPolynomia
     have := congrArg (mapCoeffsRetraction ρ) hR
     rw [mapCoeffsRetraction_sum ρ hadd, mapCoeffsRetraction_zero ρ hadd] at this
     rw [← this]; refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mapCoeffsRetraction_aeval_mul_map ι ρ hadd hmul hone]
+    rw [mapCoeffsRetraction_aeval_mul_map ι ρ hadd hmul]
   have hmem : ∀ i, aeval x (mapCoeffsRetraction ρ (q i)) ∈ Algebra.adjoin κ₀ (Set.range x) := by
     intro i; rw [Algebra.adjoin_range_eq_range_aeval]; exact ⟨_, rfl⟩
   have hd : aeval x (mapCoeffsRetraction ρ (q d)) = 1 := by
     have h1 : aeval (fun a => map ι (x a)) (q d) = 1 := by
       rw [hq]; rw [hp.coeff_natDegree]; rfl
-    have := mapCoeffsRetraction_aeval_mul_map ι ρ hadd hmul hone (q d) x 1
+    have := mapCoeffsRetraction_aeval_mul_map ι ρ hadd hmul (q d) x 1
     rw [h1, one_mul, mapCoeffsRetraction_map ι ρ hadd hone, mul_one] at this
     exact this.symm
   let p' : Polynomial (Algebra.adjoin κ₀ (Set.range x)) :=

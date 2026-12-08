@@ -36,7 +36,7 @@ theorem pointwiseCalculus_extensionByVariable (h4 : ExistsModelOnAnnulusOfLowerC
   · rw [← cast_natBound_eq_bound v, hbd]; exact h1
   have R := HX u.1 u.2 _ (isRestriction_restrictPoint Fm Y (Finset.subset_insert v S) u)
   have el : (pointwiseCalculus L Fm C Y).lg ((pointwiseCalculus L Fm C Y).mu v (Finset.mem_insert_self v S)) u =
-      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_muQIdeal L Fm C Y v _ u
+      Real.log (u.1.v (Y.μ v (Finset.mem_insert_self v S))) := logNorm_muQIdeal L Fm Y v _ u
   refine ⟨fun hz hα => R.1 ⟨_, hz, rfl⟩ (el ▸ hα), fun hz hα => R.2.1 hz (el ▸ hα),
     fun hz hα hα₁ => R.2.2 ⟨_, hz, rfl⟩ (el ▸ hα) (el ▸ hα₁)⟩
 
@@ -67,7 +67,7 @@ theorem pointwiseCalculus_localCubeCondition (n : ℕ) (h7 : ExistsLocalRadiusMo
   intro i w Ξ J₀ Q B hQ hQn hQr hΞ
   have el : ∀ {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) (z : LocusPoint (Y.A S)),
       Y.logNormCoord v hv z.1 = (pointwiseCalculus L Fm C Y).lg ((pointwiseCalculus L Fm C Y).mu v hv) z := fun v hv z =>
-    (logNorm_muQIdeal L Fm C Y v hv z).symm
+    (logNorm_muQIdeal L Fm Y v hv z).symm
   obtain ⟨U, c, W, hW, hc, HW⟩ := h7 Y hn i w.1 Ξ.1 J₀.1.1 Q B w.2 Ξ.2 J₀.2.1 hQ hQn hQr (fun z hz hzQ => by
     have := hΞ (LocusPoint.mk z hz.1) (base_mem_valueClass_of_liesOverClass L Fm C Y w z hz) (by
       convert hzQ using 1; funext v; exact (el v.1 v.2 (LocusPoint.mk z hz.1)).symm)

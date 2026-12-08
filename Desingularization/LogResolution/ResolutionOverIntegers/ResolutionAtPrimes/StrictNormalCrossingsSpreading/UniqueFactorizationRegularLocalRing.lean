@@ -73,14 +73,14 @@ theorem uniqueFactorizationMonoid_of_ringKrullDim_le : ∀ (n : ℕ) (R : Type u
   induction n with
   | zero =>
     intro R _ _ _ _ h
-    haveI : IsDomain R := NoZeroDivisors.to_isDomain R
+    have : IsDomain R := NoZeroDivisors.to_isDomain R
     refine uniqueFactorizationMonoid_of_forall_ringKrullDim_lt R fun S _ _ _ _ hS => ?_
     exfalso
     have : ringKrullDim S < 0 := lt_of_lt_of_le hS (by exact_mod_cast h)
     exact absurd this (not_lt.mpr ringKrullDim_nonneg_of_nontrivial)
   | succ n IH =>
     intro R _ _ _ _ h
-    haveI : IsDomain R := NoZeroDivisors.to_isDomain R
+    have : IsDomain R := NoZeroDivisors.to_isDomain R
     refine uniqueFactorizationMonoid_of_forall_ringKrullDim_lt R fun S _ _ _ _ hS => IH S ?_
     have : ringKrullDim S < ((n : ℕ) : WithBot ℕ∞) + 1 := by
       have := lt_of_lt_of_le hS h; push_cast at this; exact this

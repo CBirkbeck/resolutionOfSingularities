@@ -14,7 +14,6 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 variable (V : PerfectCompleteValuation p O) (D : DoubleChart p Λ K kb Kb) (φ : D.Rb →+* O)
-include V in
 theorem pow_dvd_sub_of_approx {s : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s m x') :
     φ D.πRb ^ m ∣ φ x - φ x' := by
   obtain ⟨z, hz⟩ := exists_sub_eq_pow_mul_of_approx h h'
@@ -27,9 +26,9 @@ include h0 h1
 theorem exists_pow_dvd_sub_of_approx (s : D.S) : ∃ L : O, ∀ m x, ApproximatesModPAndPow D s m x → φ D.πRb ^ m ∣ L - φ x := by
   choose xs hxs using fun m => exists_approx s m
   obtain ⟨L, hL⟩ := exists_limit_pow_dvd_sub_of_cauchy V h0 h1 (fun m => φ (xs m)) fun m n hmn =>
-    TiltPointLimit.pow_dvd_sub_of_approx V D φ (hxs m) (approx_mono (hxs n) hmn)
+    TiltPointLimit.pow_dvd_sub_of_approx D φ (hxs m) (approx_mono (hxs n) hmn)
   refine ⟨L, fun m x hx => ?_⟩
-  have h2 := TiltPointLimit.pow_dvd_sub_of_approx V D φ (hxs m) hx
+  have h2 := TiltPointLimit.pow_dvd_sub_of_approx D φ (hxs m) hx
   have h3 := hL m
   have e3 : L - φ x =
       (φ (xs m) - φ x) - (φ (xs m) - L) := by ring

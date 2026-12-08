@@ -58,7 +58,7 @@ theorem isDeckTransformation_conj_transport_symm {E : Fin j → Desingularizatio
     exact eval_comp hE (mem_polydisc_transport hg hτ hx) (hσ.1 i).1.hasBoundedCoeffs
   have hTransportEval : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → transport g τ (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (D m)) = fun m => Desingularization.NonarchimedeanAnalysis.evalTsum (transport g τ x) (E m) := by
     intro x hx
-    rw [hval x hx]; exact transport_symm_evalAt_eq hg hτ hσ hστ (mem_polydisc_eval_of_isAutomorphism hE (mem_polydisc_transport hg hτ hx))
+    rw [hval x hx]; exact transport_symm_evalAt_eq hτ hσ hστ (mem_polydisc_eval_of_isAutomorphism hE (mem_polydisc_transport hg hτ hx))
   have hDβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp D (baseMap S hj m) = baseMap S hj m := by
     intro m
     have e1 : baseMap S hj m = map (g.symm : P →+* P) (map (g : P →+* P) (baseMap S hj m)) := (map_symm_map _).symm

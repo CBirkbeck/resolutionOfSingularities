@@ -83,7 +83,7 @@ theorem isMonomial_sumElim_coordinates (o : Fin C₀.r ⊕ Fin jT) : C.IsMonomia
   have := isMonomial_mul_laurentMonomial C₀ D hu hCR hxy 1 (one_mem _) (map_one _) (Pi.single o 1)
   rwa [one_mul, laurentMonomial_single] at this
 
-include hu hCR hxy hTpos hstd hC₀ in
+include hu hCR hxy hstd hC₀ in
 theorem exists_isMonomial_mul_laurentMonomial_mem (γ : Fin C₀.r ⊕ Fin jT → ℤ) : ∃ b ∈ A₂ ⊔ Algebra.adjoin k (range T), C.IsMonomial b ∧
     laurentMonomial (Sum.elim C₀.x T) γ * b ∈ A₂ ⊔ Algebra.adjoin k (range T) := by
   have hx : ∀ i, ∃ g ∈ A₂, ∃ h ∈ A₂, normValuation Ω h = 1 ∧ C₀.x i = g / h := fun i => by
@@ -132,8 +132,8 @@ theorem hasMonomialDenominatorsOver_sup_adjoin_tuple : C.HasMonomialDenominators
   · have hxy' := hxy
     obtain ⟨hr, -, hx, -⟩ := hxy'
     rw [hx, shiftedSmallMonomial_eq_laurentMonomial C₀ D hu]
-    exact exists_isMonomial_mul_laurentMonomial_mem C₀ D hu hCR hxy hTpos hstd A₂ hC₀ _
+    exact exists_isMonomial_mul_laurentMonomial_mem C₀ D hu hCR hxy hstd A₂ hC₀ _
   · obtain ⟨l, rfl⟩ := hz
-    exact exists_isMonomial_mul_laurentMonomial_mem C₀ D hu hCR hxy hTpos hstd A₂ hC₀ _
+    exact exists_isMonomial_mul_laurentMonomial_mem C₀ D hu hCR hxy hstd A₂ hC₀ _
 
 end Desingularization.SemistableReduction.EquivariantActions.MonomialRefinement

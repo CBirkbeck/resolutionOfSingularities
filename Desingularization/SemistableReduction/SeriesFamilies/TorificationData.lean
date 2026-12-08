@@ -55,7 +55,7 @@ theorem existsTorificationData_of_existsHomogeneousLogCoord (hb : SubalgebraSpec
         (LaurentEvaluation.isUnitIn_of_le hleS h)⟩
   have hNU : ∀ l f, f ∈ R' → ¬ Desingularization.LogRegularModels.IsUnitIn R' f → HasMuWeight i μ l f → f ∈ Submodule.span (weightZeroSubalgebra i R')
       {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b} :=
-    fun l f hf hfU hw => mem_span_of_not_isUnit_of_hasMuWeight hb hG ht htop hinv hR hp hpU C hν hwe hwy hνw hGs2 hf hfU hw
+    fun l f hf hfU hw => mem_span_of_not_isUnit_of_hasMuWeight hb hG ht htop hinv hR hp hpU C hwe hwy hνw hGs2 hf hfU hw
   have hstep : ∀ l f, f ∈ weightSubmodule i μ R' l → f ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       Submodule.span (weightZeroSubalgebra i R') {z | ∃ x ∈ Gs, ∃ b ∈ weightSubmodule i μ R' (l - weightHomOfWeights we wy lam x), z = logMonomial C.e C.y ν x * b} := by
     intro l f hf
@@ -89,7 +89,7 @@ theorem existsTorificationData_of_existsHomogeneousLogCoord (hb : SubalgebraSpec
     mem := hQR
     nonU := ?_
     span := fun l f hf hw => hspan l ⟨hf, hw⟩
-    maxl := fun f hf => mem_span_logMonomial_of_mem_nonUnits ht C hν hy0 hνw Gs hGsNonunitMonomials hNU hspan hQR hf
+    maxl := fun f hf => mem_span_logMonomial_of_mem_nonUnits ht C hν hy0 Gs hGsNonunitMonomials hNU hspan hQR hf
     res := hWres
     sep := hWsep
     dim := ?_

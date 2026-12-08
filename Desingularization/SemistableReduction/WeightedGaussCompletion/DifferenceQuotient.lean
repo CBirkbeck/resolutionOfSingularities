@@ -24,7 +24,6 @@ lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintyp
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw m)
 
-include hte in
 omit [CharP P p] in
 lemma truncMonomial_map_thetaCoeffField (I : Fin j → Fin p) :
     truncMonomial p (fun m => thetaCoeffField T G G' tay' htl (z m)) I = thetaCoeffField T G G' tay' htl (truncMonomial p z I) := by
@@ -38,7 +37,7 @@ theorem orthogonalPBasis_thetaCoeffField (hz : Desingularization.NonarchimedeanA
   have hu1 : ∀ m, ‖T.u m‖ ≤ 1 := fun m => (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 m
   have hnorm := norm_thetaCoeffField T G G' tay' htl hte
   refine orthonormalPBasis_of_hasPowComponents hu (fun m => by rw [hnorm]; exact hz1 m) (fun I => ?_) (fun J => ?_)
-  · rw [truncMonomial_map_thetaCoeffField T G G' tay' htl hte]
+  · rw [truncMonomial_map_thetaCoeffField T G G' tay' htl]
     exact hasPowComponents_map _ hnorm (hasPowComponents_of_orthonormalPBasis T.opb (norm_truncMonomial_le_one hz1 I))
   · have e : truncMonomial p (fun m => thetaCoeffField T G G' tay' htl (T.u m)) J = thetaCoeffField T G G' tay' htl (truncMonomial p T.u J) := by
       simp [truncMonomial, map_prod, map_pow]

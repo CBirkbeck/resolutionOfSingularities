@@ -198,7 +198,7 @@ theorem mem_characterSpan_of_isUnitIn (hL : ∀ a w, Desingularization.LogRegula
   have := Submodule.smul_mem _ (⟨_, hA⟩ : weightZeroSubalgebra i R') h1
   rwa [Subalgebra.smul_def] at this
 
-include hb hG htop hR hpU hp hν hwe hwy hνw in
+include hb hG htop hR hpU hp hwe hwy hνw in
 theorem mem_span_characterMonomial_mul_weightSpace {Gs : Finset (ExponentLattice C.r C.c)}
     (hGs : Desingularization.LogRegularModels.nonUnits (localizationMaxHomogeneousSubideal ht hinv p) ⊆ Desingularization.LogRegularModels.spanIn (localizationMaxHomogeneousSubideal ht hinv p) (characterMonomial C.e C.y ν '' ↑Gs))
     {f : K'} {l : ℤ} (hfR : f ∈ R') (hfU : ¬ Desingularization.LogRegularModels.IsUnitIn R' f) (hf : HasPowerWeight i μ l f) :
@@ -217,7 +217,7 @@ theorem mem_span_characterMonomial_mul_weightSpace {Gs : Finset (ExponentLattice
   · have hw := hasPowerWeight_of_mul i ht (by rwa [mul_comm]) (hasPowerWeight_characterMonomial _ _ _ hμ hwe hwy hνw x) (by rwa [mul_comm]) hah
     exact Submodule.subset_span ⟨x, hx, a, ⟨ha, hw⟩, mul_comm _ _⟩
 
-include hν hy0 hνw in
+include hν hy0 in
 theorem characterMonomial_mul_mem_characterSpan {y : ExponentLattice C.r C.c} (hy : y ∈ extendedMonoid C.Q C.c) {l : ℤ} {b : K'}
     (hb' : b ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l) :
     characterMonomial C.e C.y ν y * b ∈ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) (l + linearWeight we wy lam y) := by
@@ -262,7 +262,7 @@ theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ wei
   · rw [generatorProd_eq_characterMonomial_sum _ _ _ _ hy0 hν.2.1]
     have hQ : ∑ x : Gs, α x • (x : ExponentLattice C.r C.c) ∈ extendedMonoid C.Q C.c :=
       sum_mem_extendedMonoid _ _ fun x _ => nsmul_mem_extendedMonoid (hGQ x x.2) _
-    have := characterMonomial_mul_mem_characterSpan ht hinv C hν hy0 hνw hQ hb1
+    have := characterMonomial_mul_mem_characterSpan ht hinv C hν hy0 hQ hb1
     convert this using 2
     rw [← generatorProdWeight_eq_weight_sum]; ring
   · clear hbV
@@ -310,7 +310,7 @@ theorem weightSpace_le_characterSpan_sup_generatorPowerSpan (n : ℕ) (l : ℤ) 
   | succ n ih =>
     exact ih.trans (sup_le le_sup_left (generatorPowerSpan_le_characterSpan_sup_succ ht C hν hy0 hνw Gs hstep (fun x hx => (hGensNonunitMonomial x hx).1) n l))
 
-include hb hloc hle hM hu ht hν hy0 hwe hwy hνw hGensNonunitMonomial in
+include hb hloc hle hM hu ht hwe hwy hνw hGensNonunitMonomial in
 theorem generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace (l : ℤ) : generatorPowerSpan i μ R' C.e C.y ν (linearWeight we wy lam) Gs (Gs.card * M + 1) l ≤
     nonunitsIdeal (i := i) hb hloc • weightSpace i μ R' l := by
   classical
@@ -350,10 +350,10 @@ theorem weightSpace_le_characterSpan (hfg : ∀ l, (weightSpace i μ R' l).FG) (
   have h1 := weightSpace_le_characterSpan_sup_generatorPowerSpan ht C hν hy0 hνw Gs hGensNonunitMonomial hstep (Gs.card * M + 1) l
   have h2 : weightSpace i μ R' l ≤ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       nonunitsIdeal (i := i) hb hloc • weightSpace i μ R' l :=
-    h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace hb ht hloc hle hM hu C hν hy0 hwe hwy hνw Gs hGensNonunitMonomial l) _)
+    h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace hb ht hloc hle hM hu C hwe hwy hνw Gs hGensNonunitMonomial l) _)
   exact Submodule.le_of_le_smul_of_le_jacobson (hfg l) (((nonunitsIdeal_le_jacobson_bot (i := i) hb hloc)).trans_eq Ideal.jacobson_bot) h2
 
-include hν hy0 hνw hGensNonunitMonomial in
+include hν hy0 hGensNonunitMonomial in
 theorem map_mem_spanIn_characterMonomial_of_mem_nonUnits
     (hNU : ∀ l f, f ∈ R' → ¬ Desingularization.LogRegularModels.IsUnitIn R' f → HasPowerWeight i μ l f → f ∈ Submodule.span (weightZeroSubalgebra i R')
       {z | ∃ x ∈ Gs, ∃ b ∈ weightSpace i μ R' (l - linearWeight we wy lam x), z = characterMonomial C.e C.y ν x * b})

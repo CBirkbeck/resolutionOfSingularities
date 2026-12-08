@@ -75,7 +75,7 @@ theorem mem_characterSpan_of_isUnit (hL : ∀ a w, Desingularization.LogRegularM
   have := Submodule.smul_mem _ (⟨_, hA⟩ : weightZeroSubalgebra i R') h1
   rwa [Subalgebra.smul_def] at this
 
-include hb hG htop hR hpU hp hν hwe hwy hνw in
+include hb hG htop hR hpU hp hwe hwy hνw in
 theorem mem_span_of_not_isUnit_of_hasMuWeight {Gs : Finset (ExponentLattice C.r C.c)}
     (hGs : Desingularization.LogRegularModels.nonUnits (localizationAtLargestHomogeneousIdeal ht hinv p) ⊆ Desingularization.LogRegularModels.spanIn (localizationAtLargestHomogeneousIdeal ht hinv p) (logMonomial C.e C.y ν '' ↑Gs))
     {f : K'} {l : ℤ} (hfR : f ∈ R') (hfU : ¬ Desingularization.LogRegularModels.IsUnitIn R' f) (hf : HasMuWeight i μ l f) :
@@ -94,7 +94,7 @@ theorem mem_span_of_not_isUnit_of_hasMuWeight {Gs : Finset (ExponentLattice C.r 
   · have hw := hasMuWeight_sub_of_mul i ht (by rwa [mul_comm]) (logMonomial_hasMuWeight _ _ _ hμ hwe hwy hνw x) (by rwa [mul_comm]) hah
     exact Submodule.subset_span ⟨x, hx, a, ⟨ha, hw⟩, mul_comm _ _⟩
 
-include hν hy0 hνw in
+include hν hy0 in
 theorem logMonomial_mul_mem_characterSpan {y : ExponentLattice C.r C.c} (hy : y ∈ augmentedMonoid C.Q C.c) {l : ℤ} {b : K'}
     (hb' : b ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l) :
     logMonomial C.e C.y ν y * b ∈ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) (l + weightHomOfWeights we wy lam y) := by
