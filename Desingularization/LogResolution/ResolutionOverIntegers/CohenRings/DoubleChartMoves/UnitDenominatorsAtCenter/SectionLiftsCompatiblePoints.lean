@@ -157,9 +157,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 theorem sectionLiftsCompatiblePointClauses_of_gaussContent (hL : ExistsFractionOfGaussContent.{u}) (_hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.CorrespondenceCalculus.{u} Vp Λ kb) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.SectionLiftsCompatiblePointClauses.{u} Vp Λ kb := by
-  intro red mt t K₀ KV _ _ _ _ _ _ _ _ l FV TD ek F₀ N X' V KY _ _ G
-  intro _ _ _ _ _ _ _ _ _ _ _ _ _
-  intro i i' R hi hi' hR _ hπ u u' hu hu'
+  intro red mt t K₀ KV _ _ _ _ _ _ _ _ l FV TD ek F₀ N X' V KY _ _ G _ _ _ _ _ _ _ _ _ _ _ _ _ i i' R hi hi' hR _ hπ u u' hu hu'
   exact compatiblePoint_of_liftsTo hL G hi hi' hR hπ hu hu'
 
 end

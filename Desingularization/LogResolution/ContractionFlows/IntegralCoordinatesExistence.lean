@@ -108,7 +108,7 @@ theorem exists_isIntegralCoordinates_of_hasStableDerivBound (H : TaylorMapHypoth
     have hCs : subst e' (C (constantCoeff (β m)) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff (β m)) := by
       have := (substAlgHom he'H).commutes (constantCoeff (β m))
       rw [coe_substAlgHom] at this
-      simp [MvPowerSeries.algebraMap_apply]
+      simp
     rw [hCs]; ring
 end
 

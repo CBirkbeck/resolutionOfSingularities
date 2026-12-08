@@ -403,7 +403,9 @@ theorem one_add_sum_mem_adjoin_and_valuation_eq_one (hk : ∀ c : k, c ≠ 0 →
       have h0 : v (laurentMonomial x (toIntExponents α)) ≠ 0 := by simpa using laurentMonomial_ne_zero hx.1 (toIntExponents α)
       rw [map_mul, hk _ hc, one_mul, laurentMonomial_sub hx.1, map_div₀, div_lt_one (pos_iff_ne_zero.2 h0)]
       exact hd γ hγP (Finset.ne_of_mem_erase hγ)
-    rw [Valuation.map_add_eq_of_lt_left] <;> simpa using hlt
+    rw [Valuation.map_add_eq_of_lt_left]
+    · simp
+    · simpa using hlt
 
 theorem aeval_div_aeval_eq_unit_mul_laurentMonomial (hk : ∀ c : k, c ≠ 0 → v (algebraMap k K c) = 1) {r rr : ℕ} {x : Fin r → K}
     (hx : Desingularization.MultiplicativelyIndependentValues v x) (y : Fin rr → K) (ρ : (Fin r → ℤ) → (Fin rr → ℤ)) (hρ : ∀ a, laurentMonomial x a = laurentMonomial y (ρ a))

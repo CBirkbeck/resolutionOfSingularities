@@ -268,7 +268,6 @@ theorem chainFinishOfEssFiniteType_of_monomialPairsClosure (hBoundaryPSpanningCh
   have hfin : (P1 ∪ P2 ∪ P3).Finite := by
     refine ((Set.finite_iUnion fun j => (hPF Ω w κ₀ K₀ (n + 1) r₀ d₀ ψ _ _ _ _ _).subset (monomialStepPairs_subset_stepPairs p w _ _ _ _ _)).union
       (Set.finite_iUnion fun j => ?_)).union ((Set.finite_iUnion fun i => chartPairs_finite _).union (Set.finite_singleton _))
-    try dsimp only
     split
     · exact hAdjoinRootPairsFinite Ω w κ₀ K₀ (n + 1) r₀ d₀ ψ _ _ _ _ _ _
     · exact Set.finite_empty
@@ -284,7 +283,6 @@ theorem chainFinishOfEssFiniteType_of_monomialPairsClosure (hBoundaryPSpanningCh
       rw [hβS j] at hj
       exact hpm.2 pr hj
     · obtain ⟨j, hj⟩ := Set.mem_iUnion.1 h2
-      try dsimp only at hj
       split at hj
       · rename_i h
         obtain ⟨hk, hlt⟩ := h

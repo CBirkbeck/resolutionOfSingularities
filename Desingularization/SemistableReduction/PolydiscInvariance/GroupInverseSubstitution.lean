@@ -91,7 +91,6 @@ theorem subst_groupInverseSubst_self (p : LocalPresentation k K) (i : Fin p.N) :
       have hC : algebraMap K (MvPowerSeries (Fin p.N) K) p.T = C p.T := by
         rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
       rw [← hud]
-      try rw [hC]
       linear_combination (-1 : MvPowerSeries (Fin p.N) K) * hu + u⁻¹ * e2
     have hsuinv : subst (groupInverseSubst p) u⁻¹ = u := by
       have h1 : subst (groupInverseSubst p) u * subst (groupInverseSubst p) u⁻¹ = 1 := by

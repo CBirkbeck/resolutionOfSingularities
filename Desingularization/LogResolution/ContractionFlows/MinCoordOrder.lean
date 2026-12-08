@@ -56,7 +56,7 @@ lemma subst_C {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.P
     subst c (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   have := (substAlgHom ha).commutes a
   rw [coe_substAlgHom] at this
-  simp [MvPowerSeries.algebraMap_apply]
+  simp
 
 end
 

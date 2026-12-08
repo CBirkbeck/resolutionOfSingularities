@@ -8,8 +8,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Torus
 universe u
 
 theorem existsLogRegularNeighborhoodOfChartAxioms (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsLogRegularNeighborhoodOfToricChartIsLogRegular Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hB hE hG
-  intro K _ _ _ π A R S p' hp hpu hA hR hSf hg hpπ htπ hGood hPS
+  intro p _ κ _ _ red ee m sb t ph hW hB hE hG K _ _ _ π A R S p' hp hpu hA hR hSf hg hpπ htπ hGood hPS
   by_cases h1 : (1 : K) ∈ π R
   · obtain ⟨s, hsA, hsU, hs⟩ := exists_away_one_mem_of_one_mem hB hA hR hg h1
     exact ⟨s, hsA, hsU, fun R' hR' h1' => absurd (hs R' hR') h1'⟩

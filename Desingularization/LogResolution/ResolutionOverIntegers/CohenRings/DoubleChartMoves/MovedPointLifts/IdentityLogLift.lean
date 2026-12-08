@@ -94,8 +94,7 @@ end IdentityLogLift
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.IdentityLogLift in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.isBaseTransitionMatrixOne (k : Type u) [CommRing k] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.IsBaseTransitionMatrixOne k := by
-  intro K K' _ _ _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp hN _ _ _ hAC _ r₁ R₁ D
-  intro _ P j₁ τ₁ j₂ τ₂ hj₁ hj₂ _ β β' hβ jb jb' hm hm' hd hd' Q τb j'' τ'' hQb hQ''
+  intro K K' _ _ _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp hN _ _ _ hAC _ r₁ R₁ D _ P j₁ τ₁ j₂ τ₂ hj₁ hj₂ _ β β' hβ jb jb' hm hm' hd hd' Q τb j'' τ'' hQb hQ''
   obtain ⟨τB, hB₁, hv₁, hdist₁⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.gradedDataBaseLiftIsLift k K K' p t F₀ N X' V O Vp hAC r₁ R₁ D P j₁ τ₁ hj₁
   obtain ⟨τB₂, hB₂, -, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.gradedDataBaseLiftIsLift k K K' p t F₀ N X' V O Vp hAC r₁ R₁ D P j₂ τ₂ hj₂
   obtain ⟨Dp, hDp⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.existsUniquePartialDerivations p D.cB.n D.cB.S D.cB.C).1

@@ -13,8 +13,7 @@ set_option synthInstance.maxHeartbeats 400000 in
 theorem forallOrthonormal_of_linearDisjoint {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hLD : LinearDisjointOfPrimaryOfSeparable.{u} p) (hTaylorFactors : TaylorFactorsThroughSubst k p) (hTP : TaylorPointsDetermined k p) (hRF : RestrictionIsometricRingHom k p) :
     ForallOrthonormal k p := by
-  intro K P _ _ _ _ _ η n n' j m T
-  intro r yb hyb horth E c hc s₀
+  intro K P _ _ _ _ _ η n n' j m T r yb hyb horth E c hc s₀
   classical
   let := sumLinearOrder n n'
   have hp : 0 < p := (Fact.out : p.Prime).pos

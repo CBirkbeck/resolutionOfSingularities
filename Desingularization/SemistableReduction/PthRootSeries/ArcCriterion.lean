@@ -12,8 +12,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem arcCriterion_of_infinite_perfect {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hPr : NormBoundedAwayOfNotOverconvergent k) (hFI : FlatBaseMapEtaleInjective k p) (hHF : FlatQuotientCoordsHomogeneous k p) (hBaseMapHomogeneous : BaseMapHomogeneous k p)
     (hVC : UniversalPolydiscs.VirtualCoordinatesAreUniversalPolydiscFibers k p) (hPB : InitialCoordsPBasis k p) (hToDiscCoordinates : ToDiscCoordinates k p) : ArcCriterion k p := by
-  intro K P _ _ _ _ _ v η n t s j hj hv fr hs Y W Z T hT N CC hCC hL hpow
-  intro φ hφ hKb hη
+  intro K P _ _ _ _ _ v η n t s j hj hv fr hs Y W Z T hT N CC hCC hL hpow φ hφ hKb hη
   classical
   have : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
   have : CompleteSpace Z.E.Q := Desingularization.SemistableReduction.ArtinSchreierDiscs.LineSeriesBound.completeSpace_of_sphericallyComplete Z.E.big.sph

@@ -124,7 +124,6 @@ theorem coeff_eq_neg_one_pow_mul_esymm {R : Type*} [CommRing R] {D : ℕ} (b μ 
     (h : (X ^ D + ∑ i : Fin D, C (b i) * X ^ (D - 1 - (i : ℕ)) : R[X]) = ∏ k : Fin D, (X - C (μ k)))
     (i : Fin D) : b i = (-1) ^ ((i : ℕ) + 1) * (Finset.univ.val.map μ).esymm ((i : ℕ) + 1) := by
   have hc := congrArg (fun f : R[X] => f.coeff (D - 1 - (i : ℕ))) h
-  try simp only at hc
   have hi := i.isLt
   rw [coeff_add, coeff_X_pow, ite_eq_right (by omega), zero_add, finsetSum_coeff] at hc
   rw [Finset.sum_eq_single i (fun i' _ hne => by

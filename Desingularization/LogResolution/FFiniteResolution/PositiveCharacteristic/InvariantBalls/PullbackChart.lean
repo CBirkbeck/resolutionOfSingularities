@@ -415,8 +415,7 @@ theorem isChart_pullbackChart : (pullbackChart hP hL C' hG).IsChart := by
     refine ⟨q, hmem, ⟨G.natDegree, ?_⟩, ?_⟩
     · refine (isUnitIn_preimageSubalgebra_iff (hmem _)).2 ?_
       rw [hcoef, hGm.coeff_natDegree, map_one]
-    · change η.v (q.eval f) < 1
-      rw [toFun_eq_normValuation hP, hev]; exact_mod_cast hlt
+    · rw [toFun_eq_normValuation hP, hev]; exact_mod_cast hlt
 
 theorem isImageChart_pullbackChart : IsImageChart P (pullbackChart hP hL C' hG) C' := by
   refine ⟨?_, rfl, fun i => (apply_pullbackX hL i).symm⟩

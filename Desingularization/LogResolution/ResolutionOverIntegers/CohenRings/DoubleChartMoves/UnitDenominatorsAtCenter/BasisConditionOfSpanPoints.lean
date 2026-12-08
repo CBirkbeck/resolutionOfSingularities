@@ -13,9 +13,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 theorem basisConditionOfLiesUnder_of_memSpanOfPoints (Vp : PerfectCompleteValuation p O) (Λ kb : Type u) [CommRing Λ] [Field kb] [CharP kb p]
     (h1 : IdentityPrincipleOnDVRLikePoints.{u, u} Vp kb → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundedSeminormsArePullbacks Vp kb → ChartPointExtension.MemSpanOfPointsOnChartLocalRing Vp kb)
     (h3 : ChartPointExtension.IsUnitOfIsUnitConstantCoeff p O) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.BasisConditionOfLiesUnder Vp Λ kb := by
-  intro hUnitDenomAtCenter hInj hTrans hTr red mt t K₀ KV _ _ _ _ _ _ _ _ l FV TD ek F₀ N X' V KY _ _ G _hred _hek hX hG hπ hp hN hF₀
-    hbase hloc hac hsf hstd hU
-  intro i i' R hi hi' hRi hRi' u hu d Jn m hJ hud c'
+  intro hUnitDenomAtCenter hInj hTrans hTr red mt t K₀ KV _ _ _ _ _ _ _ _ l FV TD ek F₀ N X' V KY _ _ G _hred _hek hX hG hπ hp hN hF₀ hbase hloc hac hsf hstd hU i i' R hi hi' hRi hRi' u hu d Jn m hJ hud c'
   classical
   obtain ⟨cd, hcd⟩ := Ideal.Quotient.mk_surjective
     (G.sE i (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (G.L i).doubleChart.zc.C (G.L i).doubleChart.P.J (G.L i).doubleChart.P.numUnmatched ((G.L i).eS d)))

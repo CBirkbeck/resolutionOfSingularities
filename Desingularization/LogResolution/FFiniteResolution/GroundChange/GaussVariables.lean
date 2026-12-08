@@ -1033,8 +1033,7 @@ theorem exists_bound_of_linearIndependentOverPolynomials {k : Type u} [Field k] 
     rw [← hredT]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [reduction_mul (reduction_aeval (fun i => hcw.1 i) _).1 (hzI j), (reduction_aeval (fun i => hcw.1 i) _).2, hzr j,
-      map_mul (MvPolynomial.map (IsLocalRing.residue (normValuationSubring P))), hΛ' j, map_mul (MvPolynomial.aeval _)]
-    try rfl) j0
+      map_mul (MvPolynomial.map (IsLocalRing.residue (normValuationSubring P))), hΛ' j, map_mul (MvPolynomial.aeval _)]) j0
   have hQne : (Q0 j0).map (IsLocalRing.residue (normValuationSubring P)) ≠ 0 := by
     obtain ⟨I, hI⟩ := hQu j0
     intro h

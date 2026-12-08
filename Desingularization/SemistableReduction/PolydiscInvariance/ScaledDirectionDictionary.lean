@@ -8,9 +8,7 @@ universe u
 variable {k : Type u} [Field k]
 
 theorem scaledDirectionDictionary_of_coeffSpanProperties (hA : CoeffSpanProperties k) (hB : DeformationExtensionProperties k) : ScaledDirectionDictionary k := by
-  intro K _ _ Kc KU KB _ _ _ _ _ _ ι υ _ _ ic μ κ w jc jU αc αU αB θ e z M u hVc hVU hj hαc hhom hU hBx hθ
-    hz hu hMμ hM0 hak has
-  intro v
+  intro K _ _ Kc KU KB _ _ _ _ _ _ ι υ _ _ ic μ κ w jc jU αc αU αB θ e z M u hVc hVU hj hαc hhom hU hBx hθ hz hu hMμ hM0 hak has v
   have hμ0 : ∀ b, μ b ≠ 0 := hVc.1.ne_zero
   have hαU : IsDeformation αU := isDeformation_of_constantCoeff_eq_on_generators hB ic μ κ w hVc hVU αU
     (fun f => by rw [← coeff_zero_eq_constantCoeff_apply, hU.1, coeff_zero_eq_constantCoeff_apply, hαc])

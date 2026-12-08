@@ -7,8 +7,7 @@ open MvPowerSeries Desingularization.LogResolution.AlgClosedValuedFields Desingu
 
 theorem tensorFrobeniusIsometric {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p] :
     TensorFrobeniusIsometric k p := by
-  intro K P _ _ _ _ _ η n n' j m T _ D
-  intro r x y hx hy c hc
+  intro K P _ _ _ _ _ η n n' j m T _ D r x y hx hy c hc
   classical
   set L := η.fieldRange.toSubfield with hL
   set c₁ := Real.sqrt c

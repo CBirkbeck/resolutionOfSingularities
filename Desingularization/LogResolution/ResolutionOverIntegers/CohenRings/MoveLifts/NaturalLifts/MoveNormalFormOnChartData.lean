@@ -13,8 +13,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Mixed
 theorem moveNormalFormOnChartData_of_existsTwistedPoint (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hTw : ExistsTwistedUntiltPointOfStandingHyp Λ p κ red s t φ) (hBS : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SeparatedLiftNearBall.ExistsLiftNearOfMemBallOfSeparated Λ)
     (hNV : NormalizedBlowupIsVariety Λ) : MoveNormalFormOnChartDataUnderPointHyp Λ p κ red s t φ := by
-  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
-  intro r' R D P Q jP τP hP hChartLiftP hM
+  intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs r' R D P Q jP τP hP hChartLiftP hM
   have hN : 1 ≤ N := hs.1
   have hAC : MonicPolynomialsHaveRoots Vp := hs.2.1
   have hStd : StandingHypotheses p F₀ X' V Vp N := hs.2.2.1

@@ -14,8 +14,7 @@ universe u
 
 theorem sncNeighborhoodOfChartAxioms_of_flatToricBoundaryHypotheses (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (hC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatToricBoundaryHypothesesOfToricChart.{u})
     (hDF : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RingKrullDimEqAddClosedFiberOfFlat.{u}) : ExistsBasicOpenIsSncAtOfBoundaryQuotientIsRegular Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hE hD hR
-  intro K _ _ _ π A R S p' hp hpu hA hR0 hSf hg hpπ htπ hSnc
+  intro p _ κ _ _ red ee m sb t ph hW hE hD hR K _ _ _ π A R S p' hp hpu hA hR0 hSf hg hpπ htπ hSnc
   have hB : ChartAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartStructure.chartAxioms_of_frobeniusLiftBase hW
   by_cases h1 : (1 : K) ∈ π R
   · obtain ⟨s, hsA, hsU, hs⟩ := exists_away_one_mem_of_one_mem hB hA hR0 hg h1

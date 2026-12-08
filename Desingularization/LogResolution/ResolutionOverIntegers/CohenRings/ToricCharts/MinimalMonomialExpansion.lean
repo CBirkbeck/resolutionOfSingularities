@@ -125,8 +125,7 @@ theorem exists_minimal_monomial_expansion_of_isPrincipalAt_or_isSncAt (hW : Desi
 end
 
 theorem minimalExponentOfChartAxioms (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsMinimalMonomialExpansionOfToricChartMonomial Λ := by
-  intro p _ κ _ _ red ee m sb t ph hW hB hE hM
-  intro K _ _ _ X π₀ V p' hp hpu hpπ htπ hG R hRV hPS f hf
+  intro p _ κ _ _ red ee m sb t ph hW hB hE hM K _ _ _ X π₀ V p' hp hpu hpπ htπ hG R hRV hPS f hf
   obtain rfl := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartStructure.eq_of_prime_of_not_isUnit_natCast hW hp hpu
   obtain ⟨hX, hπ, hV, hOv, hgood⟩ := hG
   obtain ⟨C⟩ := hgood R hRV

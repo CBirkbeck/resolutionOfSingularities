@@ -49,7 +49,6 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
     rintro O' ⟨i, hi⟩ hRO'
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
     unfold idealMul
-    try unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI
     apply spanIn_subset_nonUnitsIn hRO' (hcomp O' ⟨i, hi⟩ hRO').2.2.2
     rintro _ ⟨a, ha, b, hb, rfl⟩
     have hb' : b ∈ R ∧ ∀ O ∈ ⋃ i, D i, R ≤ O → b ∈ nonUnitsIn O := hb
@@ -98,7 +97,6 @@ theorem exists_mem_le_of_isSncAt_boundaryIdeal {X : PointSpace k K} (hX : IsNorm
   have hbdg : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback X π) D R ⊆ radicalIn R {g} := by
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
     unfold idealMul
-    try unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI
     apply Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SncOpenLocalization.spanIn_subset_radicalIn
     rintro _ ⟨a, ha, c, hc, rfl⟩
     have hc' : c ∈ R ∧ ∀ O ∈ ⋃ i, D i, R ≤ O → c ∈ nonUnitsIn O := hc

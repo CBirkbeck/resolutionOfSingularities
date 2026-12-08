@@ -37,8 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   clear hX
   revert h hPG
   generalize F.toEquivariantBoundaryVariety = F
-  intro h hPG
-  intro K₀ ψ a' a I s₀ hK _ hK₀
+  intro h hPG K₀ ψ a' a I s₀ hK _ hK₀
   obtain ⟨t₀, ht₀, hw⟩ := hPG s₀.1 (I : RationalIdeal F).J s₀.2 (I : RationalIdeal F).hJ
   have hU : @IsOpen (NormSphere F) (NormSphere.topology F) (principalLocusLevelZero (F := F) s₀ (rationalIdealOne hM)) := isOpen_seenLocus _ _
   have hCompactSubsetPrincipalLocus : K₀ ⊆ principalLocusLevelZero (F := F) s₀ (rationalIdealOne hM) := fun w hw' =>

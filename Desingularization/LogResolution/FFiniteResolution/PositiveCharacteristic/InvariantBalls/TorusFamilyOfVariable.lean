@@ -305,8 +305,7 @@ theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [No
       algebraMap_mem' := fun c => by
         refine ⟨MvPolynomial.C (algebraMap k K' c), 1, by simp, ?_, ?_⟩
         · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, ← i.commutes c, compRenameFinOne_algHom_apply hi]
-        · change g (P' (algebraMap k K' c)) * ev 1 = ev (MvPolynomial.C (algebraMap k K' c))
-          rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, ← i.commutes c, hgi]
+        · rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, ← i.commutes c, hgi]
           rfl }
   refine mem_of_adjoin_eq_top hV.2 S (fun x hx => ?_) (fun f => ?_) (fun b' => ?_) f
   · by_cases h0 : x = 0

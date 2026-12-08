@@ -46,7 +46,7 @@ private theorem substAlgHom_congr {σ τ : Type*} {a b : σ → MvPowerSeries τ
 private theorem substAlgHom_C {σ τ : Type*} {a : σ → MvPowerSeries τ Ω} (ha : HasSubst a) (c : Ω) :
     substAlgHom (R := Ω) ha (C c) = C c := by
   have := (substAlgHom (R := Ω) ha).commutes c
-  simp [MvPowerSeries.algebraMap_apply]
+  simp
 
 theorem linearSubst_linearSubst {a : ℕ} (M N : Matrix (Fin a) (Fin a) Ω) (f : MvPowerSeries (Fin a) Ω) :
     linearSubst M (linearSubst N f) = linearSubst (N * M) f := by

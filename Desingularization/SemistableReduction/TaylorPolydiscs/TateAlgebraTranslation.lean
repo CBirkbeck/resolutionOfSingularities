@@ -30,22 +30,17 @@ lemma coeff_single_one_comp_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖ �
   have := apply_eq_of_eq_on_mvPolynomial (σ := Fin m) (τ := Fin m)
     (fun f => C (coeff (Finsupp.single k 1) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate b) f))) (fun f => C (Desingularization.NonarchimedeanAnalysis.evalTsum b (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv k f)))
     (fun f g hf hg => by
-      try dsimp only
       rw [comp_add hτ hf hg, map_add, map_add])
     (fun f g hf hg => by
-      try dsimp only
       rw [pderiv_eq_mvPowerSeries_pderiv, map_add, ← pderiv_eq_mvPowerSeries_pderiv, ← pderiv_eq_mvPowerSeries_pderiv, evalAt_add hb (isRestricted_pderiv k hf) (isRestricted_pderiv k hg),
         map_add])
     (fun p => by
-      try dsimp only
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe, coeff_single_one_aeval_translate, pderiv_eq_mvPowerSeries_pderiv, MvPowerSeries.pderiv_coe, evalAt_coe])
     (fun f hf J => by
-      try dsimp only
       rw [coeff_C]; split_ifs
       · exact norm_coeff_comp_le_supNorm hτ (IsRestricted.isBounded hf) _
       · rw [norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
     (fun f hf J => by
-      try dsimp only
       rw [coeff_C]; split_ifs
       · exact (norm_eval_le_supNorm hb (IsRestricted.isBounded (isRestricted_pderiv k hf))).trans
           (supNorm_pderiv_le k (IsRestricted.isBounded hf))
@@ -68,7 +63,6 @@ lemma comp_translate_neg_comp_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖
   refine apply_eq_of_eq_on_mvPolynomial (σ := Fin m) (τ := Fin m) (fun f => Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate (-b)) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate b) f)) id
     ?_ (fun _ _ _ _ => rfl) ?_ ?_ ?_ hf
   · intro f g hf hg
-    try dsimp only
     rw [comp_add hτ hf hg, comp_add hτ' (hR hf) (hR hg)]
   · intro p
     dsimp only [id]
@@ -128,7 +122,6 @@ noncomputable def translateAlgHom (ex : L →ₐ[k] Desingularization.Nonarchime
   map_zero' := by rw [map_zero, comp_zero]
   map_add' x y := by rw [map_add, comp_add (coeffsNormLeOne_translate hb) (hr x) (hr y)]
   commutes' c := by
-    try dsimp only
     rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
 lemma translateAlgHom_apply (ex : L →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) (hr : ∀ h, Desingularization.NonarchimedeanAnalysis.IsRestricted (ex h)) (b : Fin m → P)
@@ -142,7 +135,6 @@ noncomputable def evalAlgHom (ex : L →ₐ[k] Desingularization.NonarchimedeanA
   map_zero' := by rw [map_zero, ← MvPolynomial.coe_zero, evalAt_coe, map_zero]
   map_add' x y := by rw [map_add, evalAt_add hb (hr x) (hr y)]
   commutes' c := by
-    try dsimp only
     rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply, ← MvPolynomial.coe_C, evalAt_coe,
       MvPolynomial.eval_C]
 

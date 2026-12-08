@@ -194,7 +194,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
   have : Nontrivial (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
     Ideal.Quotient.nontrivial_iff.2 (by rw [hmap]; exact Ideal.IsPrime.ne_top')
   have h0 : (⊥ : Ideal (S ⧸ (maximalIdeal R).map (algebraMap R S))).height = 0 :=
-    le_antisymm (by simp [Submodule.spanFinrank_bot])
+    le_antisymm (by simp)
       bot_le
   rw [h0, add_zero] at hh
   have hdR : (d : WithBot ℕ∞) ≤ ringKrullDim R := by
