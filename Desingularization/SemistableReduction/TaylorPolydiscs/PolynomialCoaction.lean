@@ -110,13 +110,13 @@ theorem coeff_coaction_comm_of_commute [Infinite κ] (hb : LinearIndependent κ 
   have key : γA.comp (g : A →ₐ[κ] A) = (Polynomial.mapAlgHom (g : A →ₐ[κ] A)).comp γA := by
     refine AlgHom.ext_of_adjoin_eq_top hgen ?_
     rintro _ ⟨i, rfl⟩
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [AlgHom.comp_apply, AlgHom.comp_apply, Polynomial.coe_mapAlgHom, coeff_map]
     have hgx : ∀ x, (g : A →ₐ[κ] A) x = g x := fun _ => rfl
     simp only [RingHom.coe_coe, hgx]
     rw [coeff_coaction_apply_basis hgb, apply_eq_sum_matrixOnSpan_smul hb g hg i, map_sum, finsetSum_coeff, map_sum]
-    simp only [map_smul, Polynomial.coeff_smul, coeff_coaction_apply_basis hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
+    simp only [map_smul, AddMonoidAlgebra.coeff_smul_apply, coeff_coaction_apply_basis hgb, apply_eq_sum_matrixOnSpan_smul hb g hg, Finset.smul_sum, smul_smul]
     rw [Finset.sum_comm]
     conv_rhs => rw [Finset.sum_comm]
     simp only [← Finset.sum_smul]

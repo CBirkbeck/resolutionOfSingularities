@@ -750,7 +750,7 @@ lemma coeffLastPow_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F�
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma polynomialEvalXLast_injective {a : ℕ} : Function.Injective (polynomialEvalXLast hS hC a) := fun p q h =>
-  Polynomial.ext fun j => Subtype.ext (by rw [← coeffLastPow_polynomialEvalXLast hS hC p, ← coeffLastPow_polynomialEvalXLast hS hC q, h])
+  AddMonoidAlgebra.ext <| Finsupp.ext fun j => Subtype.ext (by rw [← coeffLastPow_polynomialEvalXLast hS hC p, ← coeffLastPow_polynomialEvalXLast hS hC q, h])
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma degreeLtInLastVar_polynomialEvalXLast {a D : ℕ} (p : Polynomial (substSeries F₁ hS a)) (hp : p.degree < D) :

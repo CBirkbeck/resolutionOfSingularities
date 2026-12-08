@@ -31,7 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   set z := M.comap (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) with hz
   have hzM : z.IsMaximal := Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective
   have hcc : IsAdicComplete C.completionIdeal S := C.complete
-  have hx : C.monomial ∈ z := (IsAdicComplete.le_jacobson_bot C.completionIdeal).trans
+  have hx : C.monomial ∈ z := ((IsAdicComplete.le_jacobson C.completionIdeal).trans_eq Ideal.jacobson_bot.symm).trans
     (sInf_le (⟨bot_le, hzM⟩ : (⊥ : Ideal S) ≤ z ∧ z.IsMaximal) : (⊥ : Ideal S).jacobson ≤ z) (Ideal.subset_span (by simp))
   obtain ⟨i, -, hi⟩ := Ideal.IsPrime.prod_mem_iff.1 hx
   have hα : C.α i ≠ 0 := fun h0 => hzM.ne_top ((Ideal.eq_top_iff_one z).2 (by simpa [h0] using hi))

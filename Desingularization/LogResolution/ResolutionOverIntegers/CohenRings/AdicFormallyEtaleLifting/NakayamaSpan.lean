@@ -17,7 +17,7 @@ theorem nakayamaSpanEqOfInfLeMul : NakayamaSpanEqOfInfLeMul.{u} := by
       rw [this]; exact Ideal.sub_mem _ hx huI
     rw [Ideal.smul_eq_mul, ← huv]
     exact Ideal.add_mem _ (Ideal.mem_sup_left hu) (Ideal.mem_sup_right (hInfLe ⟨hvI, hv⟩))
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (hJ.trans (maximalIdeal_le_jacobson ⊥)) hle
+  exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (((hJ.trans (maximalIdeal_le_jacobson ⊥))).trans_eq Ideal.jacobson_bot) hle
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatToricModelOfRegularQuotient

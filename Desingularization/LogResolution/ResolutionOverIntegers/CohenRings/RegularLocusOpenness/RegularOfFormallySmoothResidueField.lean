@@ -124,8 +124,8 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
       Ideal.mk_ker] at h3
     rw [Ideal.smul_eq_mul, ← pow_succ', ← hNdef]
     exact h3
-  have hmRJg : mR ^ M ≤ Jg := Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (IsLocalRing.maximalIdeal_le_jacobson _) hmRM
+  have hmRJg : mR ^ M ≤ Jg := Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (((IsLocalRing.maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) hmRM
   have hmin : mR ∈ Jg.minimalPrimes := by
     refine ⟨⟨inferInstance, ?_⟩, fun q hq _ => ?_⟩
     · rw [hJg, Ideal.span_le]

@@ -14,8 +14,8 @@ theorem eq_bot_of_le_maximalIdeal_sq {R : Type u} [CommRing R] [IsRegularLocalRi
     rw [Ideal.smul_eq_mul, ← pow_two]
     exact hle.trans (sup_le_sup_left hI _)
   have hmT : maximalIdeal R ≤ Ideal.span (T : Set R) :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (maximalIdeal_le_jacobson ⊥) hle2
+    Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) hle2
   have hTm' : Ideal.span (T : Set R) ≤ maximalIdeal R := Ideal.span_le.mpr hTm
   have h1 : (maximalIdeal R).spanFinrank ≤ (maximalIdeal (R ⧸ I)).spanFinrank := by
     rw [le_antisymm hmT hTm']

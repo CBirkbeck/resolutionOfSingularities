@@ -232,7 +232,7 @@ theorem isUnit_of_isUnit_mk (I : Ideal R) (hI : I ≤ (⊥ : Ideal R).jacobson) 
   obtain ⟨y0, rfl⟩ := Ideal.Quotient.mk_surjective y
   have h : x * y0 - 1 ∈ I := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, hy, map_one, sub_self]
-  have := (Ideal.mem_jacobson_bot.1 (hI h)) 1
+  have := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hI h))) 1
   rw [mul_one, sub_add_cancel] at this
   exact isUnit_of_mul_isUnit_left this
 

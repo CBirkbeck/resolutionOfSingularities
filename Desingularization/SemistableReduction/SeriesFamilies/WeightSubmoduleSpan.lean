@@ -70,7 +70,7 @@ theorem weightSubmodule_le_characterSpan (hfg : ∀ l, (weightSubmodule i μ R' 
   have h2 : weightSubmodule i μ R' l ≤ characterSpan (i := i) R' C.Q (logMonomial C.e C.y ν) (weightHomOfWeights we wy lam) l ⊔
       nonUnitsIdeal (i := i) hb hloc • weightSubmodule i μ R' l :=
     h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonUnitsIdeal_smul hb ht hloc hle hM hu C hν hy0 hwe hwy hνw Gs hGensNonUnit l) _)
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (hfg l) (nonUnitsIdeal_le_jacobson (i := i) hb hloc) h2
+  exact Submodule.le_of_le_smul_of_le_jacobson (hfg l) (((nonUnitsIdeal_le_jacobson (i := i) hb hloc)).trans_eq Ideal.jacobson_bot) h2
 
 include hν hy0 hνw hGensNonUnit in
 theorem mem_span_logMonomial_of_mem_nonUnits

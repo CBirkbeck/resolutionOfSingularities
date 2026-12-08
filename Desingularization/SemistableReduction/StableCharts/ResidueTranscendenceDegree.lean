@@ -58,7 +58,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hG0 : G ≠ 0 := by
       intro h0
       obtain ⟨j, hj⟩ : ∃ j, F.coeff j ≠ 0 := by
-        by_contra hc; push Not at hc; exact hF0 (Polynomial.ext hc)
+        by_contra hc; push Not at hc; exact hF0 (AddMonoidAlgebra.ext (Finsupp.ext hc))
       have := hres3 _ hj
       rw [← hGc, h0, Polynomial.coeff_zero, norm_zero] at this
       exact zero_ne_one this

@@ -79,7 +79,7 @@ noncomputable def liftCoeffsToSubring (F : H[X]) : T[X] := by
 
 lemma liftCoeffsToSubring_map_subtype (F : H[X]) (hF : ∀ i, F.coeff i ∈ T) : (liftCoeffsToSubring T F).map T.subtype = F := by
   classical
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro i
   rw [coeff_map, liftCoeffsToSubring, finsetSum_coeff]
   simp only [Polynomial.coeff_monomial_apply]

@@ -22,7 +22,7 @@ theorem eval_map_dual_eq_dual_eval {σ : Type*} [Fintype σ] (l : Module.Dual κ
 
 theorem eq_zero_of_forall_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t : κ, P.eval (algebraMap κ A t) = 0) :
     P = 0 := by
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro j
   rw [Polynomial.coeff_zero]
   apply (Module.forall_dual_apply_eq_zero_iff κ _).1
@@ -45,7 +45,7 @@ theorem eq_zero_of_forall_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : 
 
 theorem eq_zero_of_forall_eval_map_eval_eq_zero [Infinite κ] (P : κ[X][X])
     (h : ∀ s t : κ, (P.map (evalRingHom t)).eval s = 0) : P = 0 := by
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro n
   rw [Polynomial.coeff_zero]
   refine Polynomial.funext fun t => ?_
@@ -56,7 +56,7 @@ theorem eq_zero_of_forall_eval_map_eval_eq_zero [Infinite κ] (P : κ[X][X])
 theorem coeff_coeff_comp_X_add_C_X (p : A[X]) (n l : ℕ) :
     (((p.map C).comp (X + C X)).coeff n).coeff l = ((l + n).choose l : A) * p.coeff (l + n) := by
   have hm : hasseDeriv n (p.map C) = (hasseDeriv n p).map C := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [hasseDeriv_coeff, coeff_map, coeff_map, hasseDeriv_coeff, map_mul, map_natCast]
   rw [← taylor_apply, taylor_coeff, hm, eval_map, eval₂_C_X, hasseDeriv_coeff, Nat.choose_symm_add]

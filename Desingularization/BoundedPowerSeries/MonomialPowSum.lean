@@ -72,7 +72,7 @@ lemma eq_zero_of_sum_monomial_mul_pow_eq_zero {s : ℕ} (T : Subalgebra κ R) (w
     have h5 := congrFun h4 (Fin.tail I)
     simpa [Fin.cons_self_tail] using h5
   funext I
-  have h6 : P I = 0 := Polynomial.ext fun m => by rw [hcoef, coeff_zero]
+  have h6 : P I = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun m => by rw [hcoef, coeff_zero]
   have h7 := he I
   rw [h6, eval_zero] at h7
   exact (mul_eq_zero.1 h7).resolve_left (pow_ne_zero _ ha0)

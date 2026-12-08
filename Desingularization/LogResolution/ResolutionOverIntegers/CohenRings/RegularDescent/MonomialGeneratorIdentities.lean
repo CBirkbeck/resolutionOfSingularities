@@ -34,7 +34,7 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
   simp only [PBasisCoefficients.primeCoordinateIdeal, Finset.coe_empty, Set.image_empty, Ideal.span_empty, sup_bot_eq] at h2
   obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.1 h2
   have hcg : IsUnit (c * C.g) := by
-    have h3 := (Ideal.mem_jacobson_bot.1 (completionIdeal_le_jacobson_bot C hpcc)) (-d)
+    have h3 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (completionIdeal_le_jacobson_bot C hpcc))) (-d)
     have e : c * C.g = -((p : S) * -d + 1) := by linear_combination -hd
     rw [e]; exact h3.neg
   have hcU : IsUnit c := isUnit_of_mul_isUnit_left hcg
@@ -56,7 +56,7 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
     by_cases hi : i ∈ C.xs
     · exact (htU i hi).pow _
     · rw [C.α_zero i hi, pow_zero]; exact isUnit_one
-  have h0 := (Ideal.mem_jacobson_bot.1 (completionIdeal_le_jacobson_bot C hxcc)) (-(↑hxU.unit⁻¹ : S))
+  have h0 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (completionIdeal_le_jacobson_bot C hxcc))) (-(↑hxU.unit⁻¹ : S))
   rw [mul_neg, IsUnit.mul_val_inv, neg_add_cancel] at h0
   have h01 : (0 : S) = 1 := isUnit_zero_iff.1 h0
   have hι : E.ι 1 = Ideal.Quotient.mk _ (C.monomial ^ 1 * 0) := by rw [map_one, mul_zero, h01, map_one]

@@ -93,8 +93,8 @@ theorem chartBlowupGeneratesClosureIdeal {k : Type u} [Field k] [Desingularizati
     have hP'P : P' ≤ P := Submodule.span_mono (Set.union_subset_union_right _ (Set.image_mono hT0I))
     have hP'fg : P'.FG :=
       Submodule.fg_def.2 ⟨_, (Set.finite_range _).union (T0.finite_toSet.image _), rfl⟩
-    have hP'Q : P' ≤ Q := Submodule.le_of_le_smul_of_le_jacobson_bot hP'fg
-      (IsLocalRing.maximalIdeal_le_jacobson _)
+    have hP'Q : P' ≤ Q := Submodule.le_of_le_smul_of_le_jacobson hP'fg
+      (((IsLocalRing.maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot)
       ((hP'P.trans hgen).trans (sup_le_sup_left (Submodule.smul_mono le_rfl hPP') _))
     apply Set.Subset.antisymm
     · intro z hz; exact hP'Q (hPP' (hclP z hz))

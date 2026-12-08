@@ -275,7 +275,7 @@ theorem isPIndependent_sup_of_transcendental {κ : Subfield Ω} (l : Intermediat
     rw [hF0, coeff_zero] at hk
     exact hb _ hk.symm
   intro i
-  have hPi : P i = 0 := Polynomial.ext fun k => by rw [hcoef k i, coeff_zero]
+  have hPi : P i = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun k => by rw [hcoef k i, coeff_zero]
   have := hP i
   rw [hPi, map_zero] at this
   have hai : (a i : Ω) = 0 := by
@@ -783,7 +783,7 @@ theorem pIndependentConsTranscendental (p : ℕ) [hp : Fact p.Prime] : PIndepend
     have := congrArg Subtype.val hzero
     exact Subtype.ext this
   intro J
-  have hPJ : P J = 0 := Polynomial.ext fun k => by
+  have hPJ : P J = 0 := AddMonoidAlgebra.ext <| Finsupp.ext fun k => by
     rw [coeff_zero, ← Fin.cons_self_tail J]
     exact hcoef _ _ k
   have := hP J

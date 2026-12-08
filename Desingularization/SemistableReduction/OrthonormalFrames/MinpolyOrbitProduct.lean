@@ -27,7 +27,7 @@ omit hK'P hKc hy in
 lemma minpoly_map_closureRingEquiv_map_trans (g τ : P ≃+* P) (hg : IsIsometricFixing P K' g) (hτ : IsIsometricFixing P K' τ) :
     ((minpoly Pc y).map (closureRingEquiv hG Pc hPc g hg).toRingHom).map (closureRingEquiv hG Pc hPc τ hτ).toRingHom =
       (minpoly Pc y).map (closureRingEquiv hG Pc hPc (g.trans τ) (isIsometricFixing_trans hg hτ)).toRingHom := by
-  apply Polynomial.ext
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
   intro i
   rw [coeff_map, minpoly_map_closureRingEquiv_coeff hG hPc y fc hfc, minpoly_map_closureRingEquiv_coeff hG hPc y fc hfc]
   apply Subtype.ext
@@ -89,7 +89,7 @@ lemma minpoly_mem_minpolyOrbit : minpoly Pc y ∈ minpolyOrbit hG hPc hle y (K' 
   have h := minpoly_map_closureRingEquiv_mem_minpolyOrbit hG hK'P hKc hPc hle y hy (RingEquiv.refl P) (isIsometricFixing_refl P K')
   have e : (minpoly Pc y).map (closureRingEquiv hG Pc hPc (RingEquiv.refl P) (isIsometricFixing_refl P K')).toRingHom =
       minpoly Pc y := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro i
     rw [minpoly_map_closureRingEquiv_coeff hG hPc y fc hfc]
     apply Subtype.ext

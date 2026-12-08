@@ -550,7 +550,7 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
         · rw [hco, h0, map_zero]; simp
         · have := hWs _ h0; rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.aeval_coe] at this; rw [hco, this]
       · obtain ⟨j, hj⟩ : ∃ j, Pp.coeff j ≠ 0 := by
-          by_contra h; push Not at h; exact hPp (Polynomial.ext fun j => by simp [h j])
+          by_contra h; push Not at h; exact hPp (AddMonoidAlgebra.ext <| Finsupp.ext fun j => by simp [h j])
         refine ⟨j, ?_⟩
         have := hWs _ hj; rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.aeval_coe] at this; rw [hco, this]
     have hle := le_csSup (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues hw K).2 ⟨F, hF⟩

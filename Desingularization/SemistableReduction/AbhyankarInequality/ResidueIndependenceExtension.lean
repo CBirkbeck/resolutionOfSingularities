@@ -38,7 +38,7 @@ theorem algebraicIndependentResidues_finCons [IsAlgClosed Ω] (l : IntermediateF
     · exact (hcw j hj).le
   have hG0 : G ≠ 0 := by
     obtain ⟨j, hj⟩ : ∃ j, Pp.coeff j ≠ 0 := by
-      by_contra h; push Not at h; exact hPp (Polynomial.ext (by simpa using h))
+      by_contra h; push Not at h; exact hPp (AddMonoidAlgebra.ext (Finsupp.ext (by simpa using h)))
     intro hG
     have := hW _ hj
     rw [← hcoef, hG, Polynomial.coeff_zero, map_zero] at this

@@ -122,8 +122,8 @@ theorem sub_div_mem_of_isPresentedFunctionWithResidue (hR : IsValuationLocal R) 
     have e2 : M * W ≤ M := Ideal.mul_le.2 fun a ha b _ => M.mul_mem_right b ha
     have e3 : W * W ≤ maximalIdeal S * W := Ideal.mul_mono_left hWm
     exact sup_le (e1.trans le_sup_left) (sup_le (e2.trans le_sup_left) (e3.trans le_sup_right))
-  have hWM : W ≤ M := Submodule.le_of_le_smul_of_le_jacobson_bot (Submodule.fg_span (Set.finite_range w))
-    (maximalIdeal_le_jacobson _) hle
+  have hWM : W ≤ M := Submodule.le_of_le_smul_of_le_jacobson (Submodule.fg_span (Set.finite_range w))
+    (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) hle
   have hcong : Ideal.Quotient.mk M (eval₂ ι (Sum.elim (fun a => ι (P.y₀ a) + w a) fun l => ev l (P.φ l)) z) =
       Ideal.Quotient.mk M (ι (aeval (Sum.elim P.y₀ fun l => algebraMap κ A (P.φ l 0)) z)) := by
     rw [aeval_def, eval₂_comp_left, eval₂_comp_left, eval₂_comp_left]

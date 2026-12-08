@@ -351,7 +351,7 @@ theorem weightSpace_le_characterSpan (hfg : ∀ l, (weightSpace i μ R' l).FG) (
   have h2 : weightSpace i μ R' l ≤ characterSpan (i := i) R' C.Q (characterMonomial C.e C.y ν) (linearWeight we wy lam) l ⊔
       nonunitsIdeal (i := i) hb hloc • weightSpace i μ R' l :=
     h1.trans (sup_le_sup_left (generatorPowerSpan_le_nonunitsIdeal_smul_weightSpace hb ht hloc hle hM hu C hν hy0 hwe hwy hνw Gs hGensNonunitMonomial l) _)
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (hfg l) (nonunitsIdeal_le_jacobson_bot (i := i) hb hloc) h2
+  exact Submodule.le_of_le_smul_of_le_jacobson (hfg l) (((nonunitsIdeal_le_jacobson_bot (i := i) hb hloc)).trans_eq Ideal.jacobson_bot) h2
 
 include hν hy0 hνw hGensNonunitMonomial in
 theorem map_mem_spanIn_characterMonomial_of_mem_nonUnits

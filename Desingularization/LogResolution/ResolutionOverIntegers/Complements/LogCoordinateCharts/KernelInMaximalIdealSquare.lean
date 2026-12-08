@@ -27,7 +27,7 @@ theorem spanFinrank_maximalIdeal_le_of_ker_le_sq {R R' : Type*} [CommRing R] [Co
     simp only [hg, Set.image_id']
     exact hsp.symm
   have hle : maximalIdeal R ≤ Ideal.span ((s.image g : Finset R) : Set R) := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _) (maximalIdeal_le_jacobson _) ?_
+    refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _) (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) ?_
     intro a ha
     have hfa : f a ∈ maximalIdeal R' := by
       rw [← comap_maximalIdeal_of_surjective f hf] at ha

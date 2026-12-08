@@ -163,7 +163,7 @@ theorem exists_charAnnihilator_generators_isUnit_leadingCoeff (Z : Set (σ ⊕ �
       induction d with
       | zero =>
         intro χ _ h0
-        have : χ = 0 := funext fun i => Polynomial.ext fun k => h0 i k (Nat.zero_le _)
+        have : χ = 0 := funext fun i => AddMonoidAlgebra.ext <| Finsupp.ext fun k => h0 i k (Nat.zero_le _)
         rw [this]; exact zero_mem _
       | succ d ih =>
         intro χ hχ hd

@@ -87,7 +87,7 @@ theorem apply_expand_eq_of_isIsometricEvaluation (hR : η.R = ⊤) (hP : IsIsome
   have hcq : ∀ n, ι₁ (q.coeff n) = ι₂ (q.coeff n) := fun n =>
     ofEq (q.coeff n).2 (by rw [hqc n]; exact hpS (hGc n))
   set Gi := q.map ι₁.toRingHom
-  have hGi2 : q.map ι₂.toRingHom = Gi := Polynomial.ext fun n => by
+  have hGi2 : q.map ι₂.toRingHom = Gi := AddMonoidAlgebra.ext <| Finsupp.ext fun n => by
     simp only [Gi, Polynomial.coeff_map]; exact (hcq n).symm
   have hev : ∀ (ι : boundedAlgebraicSeriesAlgebra η (Fin p.N) →ₐ[k] Ω) (r : Polynomial (boundedAlgebraicSeriesAlgebra η (Fin p.N))),
       (r.map ι.toRingHom).eval (ι θE) = ι (r.eval θE) := fun ι r => by

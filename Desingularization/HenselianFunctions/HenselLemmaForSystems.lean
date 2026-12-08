@@ -7,7 +7,7 @@ namespace HenselLemma
 theorem isUnit_of_sub_mem {C : Type*} [CommRing C] {I : Ideal C} (hI : I ≤ Ideal.jacobson ⊥) {a b : C}
     (ha : IsUnit a) (h : b - a ∈ I) : IsUnit b := by
   obtain ⟨u, hu⟩ := ha.exists_left_inv
-  have h1 := Ideal.mem_jacobson_bot.1 (hI h) u
+  have h1 := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hI h)) u
   have : (b - a) * u + 1 = b * u := by linear_combination -hu
   rw [this] at h1
   exact isUnit_of_mul_isUnit_left h1

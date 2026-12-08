@@ -259,8 +259,8 @@ theorem apply_zero_not_mem_maximalIdeal_sq {R : Type u} [CommRing R] [IsLocalRin
   intro h
   set N := Ideal.span (Set.range (Fin.tail u)) with hN
   have hle : maximalIdeal R ≤ N := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (maximalIdeal_le_jacobson ⊥) ?_
+    refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) ?_
     rw [← hspan, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     cases i using Fin.cases with
@@ -498,7 +498,7 @@ theorem exists_eq_sum_pMonomial_of_sub_mem_span_pow {p : ℕ} [Fact p.Prime] {R 
     rw [show (∑ I, a I ^ p * pMonomial p t I) = ∑ I, pMonomial p t I * a I ^ p from
       Finset.sum_congr rfl (fun _ _ => mul_comm _ _)]
     ring
-  have hle := Submodule.le_of_le_smul_of_le_jacobson_bot (fg_top_frobeniusModule hF) (maximalIdeal_le_jacobson ⊥) htop
+  have hle := Submodule.le_of_le_smul_of_le_jacobson (fg_top_frobeniusModule hF) (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) htop
   intro f
   have hf : (toFrobeniusModule f : FrobeniusModule p R) ∈ N := hle Submodule.mem_top
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).mp hf

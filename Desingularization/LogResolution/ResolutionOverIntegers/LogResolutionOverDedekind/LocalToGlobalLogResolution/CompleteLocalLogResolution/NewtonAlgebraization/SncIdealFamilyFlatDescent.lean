@@ -301,7 +301,7 @@ theorem isSncIdealFamily_of_isSncIdealFamily_map_of_flat (hI : IsInvertibleIdeal
     apply le_antisymm
     · exact Ideal.span_le.mpr (Set.range_subset_iff.mpr hxm)
     · have hfg : (maximalIdeal O').FG := IsNoetherian.noetherian _
-      refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge ?_
+      refine Submodule.le_of_le_smul_of_le_jacobson hfg (((jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge).trans_eq Ideal.jacobson_bot) ?_
       rw [Ideal.smul_eq_mul, ← sq]
       conv_lhs => rw [← hz.1]
       rw [Ideal.span_le, Set.range_subset_iff]

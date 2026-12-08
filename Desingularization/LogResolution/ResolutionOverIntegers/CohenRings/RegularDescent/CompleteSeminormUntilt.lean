@@ -107,7 +107,7 @@ theorem completeSeminormIsUntiltNorm_of_seminormsRealizedByUntilts {p : ℕ} [hp
     rw [hw.2.2.1, e2, one_mul] at k2
     exact k1.symm.trans k2
   have := hcomp
-  have hjac := IsAdicComplete.le_jacobson_bot cc
+  have hjac := (IsAdicComplete.le_jacobson cc).trans_eq Ideal.jacobson_bot.symm
   have h1 : ∀ r, ∃ b ∈ ψ.range, r - b ∈ cc := by
     intro r
     have := hσ

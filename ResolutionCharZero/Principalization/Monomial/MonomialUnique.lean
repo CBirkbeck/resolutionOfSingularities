@@ -57,11 +57,11 @@ theorem orderAt_eq_of_stalkIdeal_eq_maximalIdeal_pow [IsLocallyNoetherian X]
       rw [hps, ← hM]
       exact h2
     have hz : (IsLocalRing.maximalIdeal (X.presheaf.stalk η) ^ a) = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+      Submodule.eq_bot_of_le_smul_of_le_jacobson
         (IsLocalRing.maximalIdeal (X.presheaf.stalk η))
         (IsLocalRing.maximalIdeal (X.presheaf.stalk η) ^ a)
         (IsNoetherian.noetherian _) hsm
-        (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
+        (((IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge).trans_eq Ideal.jacobson_bot)
     exact hbot (by rw [hM, hz])
   rw [hordn]
   exact_mod_cast le_antisymm hna han

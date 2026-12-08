@@ -26,8 +26,8 @@ theorem coeff_mapCoeffsLinearMap (ρ : K →ₗ[κ] κ) (q : Polynomial K) (n : 
 
 noncomputable def polynomialRetraction (ρ : K →ₗ[κ] κ) : Polynomial K →+ Polynomial κ where
   toFun := mapCoeffsLinearMap ρ
-  map_zero' := by apply Polynomial.ext; intro n; simp [coeff_mapCoeffsLinearMap]
-  map_add' q r := by apply Polynomial.ext; intro n; simp [coeff_mapCoeffsLinearMap]
+  map_zero' := by refine AddMonoidAlgebra.ext (Finsupp.ext ?_); intro n; simp [coeff_mapCoeffsLinearMap]
+  map_add' q r := by refine AddMonoidAlgebra.ext (Finsupp.ext ?_); intro n; simp [coeff_mapCoeffsLinearMap]
 
 theorem coeff_polynomialRetraction (ρ : K →ₗ[κ] κ) (q : Polynomial K) (n : ℕ) :
     (polynomialRetraction ρ q).coeff n = ρ (q.coeff n) := coeff_mapCoeffsLinearMap ρ q n
@@ -66,7 +66,7 @@ theorem mvPolynomialRetraction_map_algebraMap (ρ : K →ₗ[κ] κ) (hρ : ∀ 
     mvPolynomialRetraction ρ (map (Polynomial.mapRingHom (algebraMap κ K)) G) = G := by
   apply MvPolynomial.ext; intro α
   rw [coeff_mvPolynomialRetraction, coeff_map]
-  apply Polynomial.ext; intro n
+  refine AddMonoidAlgebra.ext (Finsupp.ext ?_); intro n
   simp [coeff_polynomialRetraction, hρ]
 
 theorem mem_spanMap_C_of_map_algebraMap_mem (J : Set (MvPolynomial (Fin m) κ)) (G : MvPolynomial (Fin m) (Polynomial κ))

@@ -169,8 +169,8 @@ theorem ker_inf_maximalIdeal_sq_le : RingHom.ker φ ⊓ maximalIdeal P ^ 2 ≤ m
         rw [Ideal.span_le, Set.singleton_subset_iff]
         exact hxmm
   have hmle' : maximalIdeal P ≤ Ideal.span (G : Set P) ⊔ J :=
-    Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) hmle
+    Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) hmle
   have hJeq : J = K := eq_ker_of_le_of_card_le φ hφ J hJK G hGcard hGm hmle'
   have hle : K.spanFinrank ≤ (Tf.erase t0).card := by
     rw [← hJeq]

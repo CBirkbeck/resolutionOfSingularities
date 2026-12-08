@@ -192,7 +192,7 @@ theorem isLastDominantIndex_zero_eval_map {H : Subring Ω} (φ : H →+* PowerSe
     refine isCoeffBounded_sum w _ _ (fun i _ => isCoeffBounded_mul w ?_ (isCoeffBounded_pow w (isCoeffBounded_C w hT1) i))
     rw [Polynomial.coeff_map]; exact hφb _
   have hfr : PH.map ((iterateFrobenius (PowerSeries Ω) p j).comp φ) = PHq.map φ := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [Polynomial.coeff_map, Polynomial.coeff_map, RingHom.comp_apply, iterateFrobenius_powerSeries_apply]
     rw [← map_pow]
@@ -208,7 +208,7 @@ theorem isLastDominantIndex_zero_eval_map {H : Subring Ω} (φ : H →+* PowerSe
     rw [Polynomial.coeff_map]
   set P := PHq.map H.subtype with hPdef
   have hPfr : P = (PH.map H.subtype).map (iterateFrobenius Ω p j) := by
-    apply Polynomial.ext
+    refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
     intro m
     rw [hPdef, Polynomial.coeff_map, Polynomial.coeff_map, Polynomial.coeff_map, iterateFrobenius_def]
     exact hq m

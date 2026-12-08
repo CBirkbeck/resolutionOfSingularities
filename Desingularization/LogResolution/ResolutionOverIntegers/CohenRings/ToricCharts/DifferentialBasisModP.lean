@@ -108,8 +108,8 @@ theorem span_kaehlerD_eq_top_of_span_quotient (x : B) (hx0 : D R B x = 0) (hxj :
     have h2 := congrArg (TensorProduct.quotTensorEquivQuotSMul Ω[B⁄R] I) (hker _ h1)
     rw [TensorProduct.quotTensorEquivQuotSMul_mk_one_tmul, map_zero, Submodule.Quotient.mk_eq_zero] at h2
     exact Submodule.mem_sup.mpr ⟨σ, hσ, ω - σ, h2, add_sub_cancel σ ω⟩
-  exact eq_top_iff.mpr (Submodule.le_of_le_smul_of_le_jacobson_bot hfg
-    ((Ideal.span_singleton_le_iff_mem _).mpr hxj) hle)
+  exact eq_top_iff.mpr (Submodule.le_of_le_smul_of_le_jacobson hfg
+    ((((Ideal.span_singleton_le_iff_mem _).mpr hxj)).trans_eq Ideal.jacobson_bot) hle)
 
 end
 

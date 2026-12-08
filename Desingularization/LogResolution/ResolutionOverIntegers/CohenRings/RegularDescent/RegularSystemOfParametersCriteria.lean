@@ -100,8 +100,8 @@ theorem eq_maximalIdeal_of_le_sup_sq {R : Type*} [CommRing R] [IsLocalRing R] [I
   refine le_antisymm hJ ?_
   have h' : maximalIdeal R ≤ J ⊔ maximalIdeal R • maximalIdeal R := by
     rwa [Ideal.smul_eq_mul, ← pow_two]
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge h'
+  exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (((IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge).trans_eq Ideal.jacobson_bot) h'
 
 theorem map_mem_maximalIdeal_of_surjective {B Q : Type*} [CommRing B] [IsLocalRing B] [CommRing Q] [IsLocalRing Q] (π : B →+* Q)
     (hπ : Function.Surjective π) {b : B} (hb : b ∈ maximalIdeal B) : π b ∈ maximalIdeal Q := by

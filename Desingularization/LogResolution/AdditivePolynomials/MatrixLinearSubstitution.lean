@@ -160,9 +160,9 @@ theorem linearSubstOfMatrix_coeff_comp_coeff {γ : Matrix (Fin m) (Fin m) (Polyn
     · intro c
       simp [taylorShift]
     · intro a
-      apply Polynomial.ext
+      refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
       intro k
-      apply Polynomial.ext
+      refine AddMonoidAlgebra.ext (Finsupp.ext ?_)
       intro l
       simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         Polynomial.coe_mapRingHom, Polynomial.coeff_map]

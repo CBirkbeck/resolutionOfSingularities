@@ -72,8 +72,8 @@ theorem sup_span_annihilates_quotSMulTop {I : Ideal R} {M : Type u} [AddCommGrou
       refine Submodule.smul_mem_smul (Ideal.mem_span_singleton_self x) ((hN w).2 fun a ha => hx ?_)
       show x • a • w = x • (0 : M)
       rw [smul_comm, (hN _).1 hv a ha, smul_zero]
-    have h0 := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ N (IsNoetherian.noetherian N) hle
-      (((Ideal.span_singleton_le_iff_mem _).2 hxm).trans (maximalIdeal_le_jacobson _))
+    have h0 := Submodule.eq_bot_of_le_smul_of_le_jacobson _ N (IsNoetherian.noetherian N) hle
+      (((((Ideal.span_singleton_le_iff_mem _).2 hxm).trans (maximalIdeal_le_jacobson _))).trans_eq Ideal.jacobson_bot)
     obtain ⟨v, hv, hI⟩ := h
     exact hv (by simpa [h0] using (hN v).2 hI)
   obtain ⟨v, hv, hn⟩ := hex

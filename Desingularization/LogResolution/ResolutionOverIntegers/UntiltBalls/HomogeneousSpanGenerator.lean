@@ -13,8 +13,8 @@ theorem exists_mem_span_singleton_eq_of_span_eq {R : Type*} [CommRing R] [IsLoca
         Ideal.span_le.mpr hall
       rwa [h] at h1
     have hbot : Ideal.span {x} = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (IsLocalRing.maximalIdeal R) _
-        (Submodule.fg_span_singleton x) hle (IsLocalRing.maximalIdeal_le_jacobson _)
+      Submodule.eq_bot_of_le_smul_of_le_jacobson (IsLocalRing.maximalIdeal R) _
+        (Submodule.fg_span_singleton x) hle (((IsLocalRing.maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot)
     obtain ⟨g, hg⟩ := hG
     refine ⟨g, hg, ?_⟩
     have hmem : g ∈ Ideal.span {x} := h ▸ Ideal.subset_span hg

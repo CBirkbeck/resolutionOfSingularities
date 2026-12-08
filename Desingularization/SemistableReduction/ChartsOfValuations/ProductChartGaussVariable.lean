@@ -126,7 +126,7 @@ theorem algebraicIndependent_residues_snoc_of_isGaussVariable (hw : ∀ c : k, c
   have hH1 : ∀ m, w (H.coeff m) ≤ 1 := fun m => by
     rw [hHc]; exact aeval_mem_subalgebra (valuationSubalgebra hw) hW1 _
   obtain ⟨m, hm⟩ : ∃ m, Q.coeff m ≠ 0 := by
-    by_contra h; push Not at h; exact hQ (Polynomial.ext fun m => by simp [h m])
+    by_contra h; push Not at h; exact hQ (AddMonoidAlgebra.ext <| Finsupp.ext fun m => by simp [h m])
   rw [e2]
   refine le_antisymm (valuation_eval_le_one hH1 hz.le) ?_
   have := hg H hHK m

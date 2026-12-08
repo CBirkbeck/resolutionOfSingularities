@@ -10,7 +10,7 @@ variable {p : ℕ} [Fact p.Prime] {r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
 omit [Fact (Nat.Prime p)] in
 theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (z : Ideal S) (hz : z.IsMaximal) : IsBoundaryPrime T z := by
   have := T.isAdicComplete
-  have hJ := IsAdicComplete.le_jacobson_bot (Ideal.span {(p : S), T.χ (Multiplicative.ofAdd T.α)})
+  have hJ := (IsAdicComplete.le_jacobson (Ideal.span {(p : S), T.χ (Multiplicative.ofAdd T.α)})).trans_eq Ideal.jacobson_bot.symm
   have hle : (⊥ : Ideal S).jacobson ≤ z := by
     show sInf _ ≤ z
     exact sInf_le ⟨bot_le, hz⟩

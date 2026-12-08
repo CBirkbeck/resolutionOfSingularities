@@ -18,7 +18,7 @@ lemma degreeLT_of_characterDegree_lt {κ ι : Type*} [Field κ] [Fintype ι] {χ
 lemma characterDegree_lt_of_degreeLT {κ ι : Type*} [Field κ] [Fintype ι] {χ : ι → κ[X]} {d : ℕ} (h : DegreeLT d χ)
     (h0 : χ ≠ 0) : characterDegree χ < d := by
   cases d with
-  | zero => exact (h0 (funext fun i => Polynomial.ext fun k => h i k (Nat.zero_le _))).elim
+  | zero => exact (h0 (funext fun i => AddMonoidAlgebra.ext <| Finsupp.ext fun k => h i k (Nat.zero_le _))).elim
   | succ d => exact Nat.lt_succ_of_le (Finset.sup_le fun i _ => natDegree_le_of_degreeLT_succ h i)
 
 lemma degreeLT_of_degreeLT_of_characterEval_add_mem (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ)
@@ -159,7 +159,7 @@ theorem componentOfCoverGraphZeroLocus : ComponentOfCoverGraphZeroLocus.{u, v, w
         funext o
         cases o with
         | none => exact e1
-        | some j => exact Polynomial.ext fun k => this j k (Nat.zero_le _)
+        | some j => exact AddMonoidAlgebra.ext <| Finsupp.ext fun k => this j k (Nat.zero_le _)
   choose j hj using fun x : Fin e × (Fin e ⊕ Fin e) => exists_coeff_pow_mem_bot p ((hψ x.1).2 x.2)
   have hJ := fun l i => hj (l, i) (Finset.univ.sup j) (Finset.le_sup (Finset.mem_univ _))
   generalize Finset.univ.sup j = J at hJ

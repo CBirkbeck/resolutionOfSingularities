@@ -400,7 +400,7 @@ theorem span_eq_maximalIdeal_of_sub_mem_sq {R : Type*} [CommRing R] [IsLocalRing
   · rw [Ideal.span_le]; rintro _ ⟨i, rfl⟩
     have := Ideal.add_mem _ (hsq (hclose i)) (hzm i)
     rwa [sub_add_cancel] at this
-  · refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _) (maximalIdeal_le_jacobson _) ?_
+  · refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _) (((maximalIdeal_le_jacobson _)).trans_eq Ideal.jacobson_bot) ?_
     have key : ∀ i, z i ∈ Ideal.span (Set.range u) ⊔ maximalIdeal R • maximalIdeal R := by
       intro i
       have h1 : u i ∈ Ideal.span (Set.range u) := Ideal.subset_span ⟨i, rfl⟩

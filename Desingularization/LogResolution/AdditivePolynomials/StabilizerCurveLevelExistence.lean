@@ -83,7 +83,7 @@ theorem nonempty_stabilizerCurveLevelData {p : ℕ} [Fact p.Prime] (hS : Separab
     obtain ⟨k, hk⟩ : ∃ k, (c a l).coeff k ≠ 0 := by
       by_contra h
       push Not at h
-      exact hne (Polynomial.ext fun k => by simpa using h k)
+      exact hne (AddMonoidAlgebra.ext <| Finsupp.ext fun k => by simpa using h k)
     obtain ⟨c₀, hst, h00, hnz, _, hlev, hdg⟩ := exists_memUnitriangularStabilizer_C_preserving_level hS hJ T hT c hc h0 a l k hk
     have hal' : a ≠ l := fun e => by rw [e] at hal; omega
     have hc1 : c₀ ≠ 1 := by

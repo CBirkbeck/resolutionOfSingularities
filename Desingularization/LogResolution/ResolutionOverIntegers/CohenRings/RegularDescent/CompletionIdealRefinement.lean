@@ -37,7 +37,7 @@ theorem isUnit_of_isUnit_mk_of_le_jacobson {S : Type*} [CommRing S] {I : Ideal S
   obtain ⟨w, hw⟩ := hu.exists_right_inv
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective w
   rw [← map_mul, ← map_one (Ideal.Quotient.mk I), Ideal.Quotient.eq] at hw
-  have h := (Ideal.mem_jacobson_bot.1 (hI hw)) 1
+  have h := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hI hw))) 1
   rw [mul_one, sub_add_cancel] at h
   exact isUnit_of_mul_isUnit_left h
 

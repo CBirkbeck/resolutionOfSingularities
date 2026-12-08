@@ -216,7 +216,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
       exact Or.inl ⟨hA0, hPk⟩
     · have hfar : ∀ ρ : Ω, ((PH k).map H.subtype).eval ρ = 0 → s < w (ρ ^ p ^ j - a') := fun ρ hρ => by
         rw [hPHmap] at hρ
-        have h1 : 1 ≤ w (ρ - T1) := not_lt.1 fun h => hPk (Polynomial.ext fun i => by
+        have h1 : 1 ≤ w (ρ - T1) := not_lt.1 fun h => hPk (AddMonoidAlgebra.ext <| Finsupp.ext fun i => by
           have := hgs k ρ h i
           rw [hρ, map_zero, le_zero_iff, map_eq_zero] at this
           rw [this, Polynomial.coeff_zero])
