@@ -734,7 +734,6 @@ lemma CoeffBoundedProd.neg {x : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) 
   ⟨fun i => (hx.1 i).neg, fun j => by simpa using hx.2 j⟩
 lemma CoeffBoundedProd.sub {x y : PolyVecProd Ω e N} (hx : CoeffBoundedProd r x) (hy : CoeffBoundedProd r y) : CoeffBoundedProd r (x - y) := by
   rw [sub_eq_add_neg]; exact hx.add hy.neg
-omit [IsUltrametricDist Ω] in
 lemma CoeffBoundedProd.zero (hr : 0 ≤ r) : CoeffBoundedProd r (0 : PolyVecProd Ω e N) := ⟨fun i => Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.KoszulTateAlgebra.CoeffBoundedPoly.zero hr, fun j => by simpa using hr⟩
 lemma CoeffBoundedProd.sum {ι : Type*} (t : Finset ι) (hr : 0 ≤ r) {f : ι → PolyVecProd Ω e N}
     (h : ∀ k ∈ t, CoeffBoundedProd r (f k)) : CoeffBoundedProd r (∑ k ∈ t, f k) := by
