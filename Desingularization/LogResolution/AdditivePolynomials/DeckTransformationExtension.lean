@@ -24,9 +24,9 @@ end
 
 variable (k : Type u) [Field k] (p : ℕ) [Fact p.Prime]
 
-def ExistsDeckExtensionToLevelField : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S₀ hj →
+def ExistsDeckExtensionToLevelField : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ hj} _ _ _ Y => DeckTransformProperties Y.S₀ hj →
   ∀ δ₀, IsDeckTransformation Y.S₀ hj δ₀ → ∃ d, IsIsometricExtensionOfDeck Y δ₀ d
-def DeckValuesEqualSameBlock : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ _ _ hj} _ _ Y => DeckTransformProperties Y.S₀ hj →
+def DeckValuesEqualSameBlock : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ _ _ hj} _ _ _ Y => DeckTransformProperties Y.S₀ hj →
   DeckTransformProperties Y.S hj → (∀ δ₀ a, IsDeckTransformation Y.S₀ hj δ₀ → IsDeckDisplacementValue Y δ₀ a → SameBlock Y.S hj 0 a ∧ ‖a‖ = displacement δ₀) ∧
     ∀ a, SameBlock Y.S hj 0 a → ∃ δ₀, IsDeckTransformation Y.S₀ hj δ₀ ∧ IsDeckDisplacementValue Y δ₀ a
 

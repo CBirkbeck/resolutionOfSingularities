@@ -124,7 +124,7 @@ theorem isBounded_coeff_taylorMap (hb : ∀ m, Desingularization.NonarchimedeanA
   have hE : ∀ m, Desingularization.NilpotentDerivations.OrderIdeals.CoeffsMem (boundedSubring j P) (taylorIncrement β m) := fun m =>
     Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_sub (coeffIn_boundedSubring_taylorCoeffs (hb m)) (Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_C (hb m))
   have hG : ∀ m, Desingularization.NilpotentDerivations.OrderIdeals.CoeffsMem (boundedSubring j P) (taylorInverseCoords β m) :=
-    Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_compInverse (boundedSubring j P) (constantCoeff_taylorIncrement β) (coeff_single_one_taylorIncrement β) hE hA hB
+    Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_compInverse (boundedSubring j P) (constantCoeff_taylorIncrement β) hE hA hB
   rw [taylorMap_apply]
   exact Desingularization.NilpotentDerivations.OrderIdeals.coeffsMem_subst (taylorInverseCoords_constantCoeff_and_subst_taylorIncrement hJ).1 hG (coeffIn_boundedSubring_taylorCoeffs hf) K
 

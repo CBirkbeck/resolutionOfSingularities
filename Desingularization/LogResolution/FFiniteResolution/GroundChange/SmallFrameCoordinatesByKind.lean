@@ -7,11 +7,11 @@ namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.GroundF
 variable (p : ℕ) (k : Type u) [Field k]
 
 def RelationConclusionAtLevelsOfKind (κ : Desingularization.LogResolution.DeckTransformations.QuotientKind) : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p κ fun {_ _ _ _ _ _ _ _ _ _ _ _ _ _} _ _ Y =>
+  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p κ fun {_ _ _ _ _ _ _ _ _ _ _ _} _ _ _ Y =>
     ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F), RelationConclusion p Δ.Fr
 
 def ExistsSmallFrameCoordsAtLevelsOfKind (κ : Desingularization.LogResolution.DeckTransformations.QuotientKind) : Prop :=
-  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p κ fun {_ _ _ _ _ _ _ _ _ _ _ _ _ _} _ _ Y =>
+  Desingularization.LogResolution.DeckTransformations.ForallDescentLevel k p κ fun {_ _ _ _ _ _ _ _ _ _ _ _} _ _ _ Y =>
     ∀ (F : Desingularization.LogResolution.DeckTransformations.OrthonormalFlagFrame Y.T.toUltrametricSetting) (Δ : Desingularization.LogResolution.DeckTransformations.FrobeniusFiniteFrameDatum F),
       ∃ ze : Fin Δ.Fr.e'' → Fin Δ.Fr.m → Y.T.K',
         (∀ b l, ‖ze b l‖ ≤ Δ.Fr.ρ) ∧

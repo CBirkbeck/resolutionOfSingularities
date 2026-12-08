@@ -86,8 +86,7 @@ theorem constantCoeff_compInverse_eq_zero_and_subst_eq_X (hE0 : ∀ m, constantC
     rw [coeff_smul, coeff_smul, this]
   rw [hX, map_add, map_add, map_sum, map_sum, hsum]
 
-lemma coeffsMem_compInverse (S : Subring R) (hE0 : ∀ m, constantCoeff (E m) = 0)
-    (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l) (hE : ∀ m, CoeffsMem S (E m))
+lemma coeffsMem_compInverse (S : Subring R) (hE0 : ∀ m, constantCoeff (E m) = 0) (hE : ∀ m, CoeffsMem S (E m))
     (hA : ∀ m l, A m l ∈ S) (hB : ∀ m l, B m l ∈ S) (m : Fin n) : CoeffsMem S (compInverse E A B m) := by
   have hsq : ∀ k m, CoeffsMem S (newtonIterate E A B k m) := by
     intro k

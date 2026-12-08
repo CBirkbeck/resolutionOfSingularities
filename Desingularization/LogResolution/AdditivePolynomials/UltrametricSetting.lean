@@ -80,10 +80,10 @@ def IsometriesTransitiveOnBlocksOfSeparatingBasis : Prop := ForallSmallIsometric
     (∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m)) ∧
     ∀ a : Fin n → P, (∀ m, ‖a m‖ < 1) → ∃ g : P ≃ₐ[k] P, Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧ ∀ h : S.M, g (η h) = Desingularization.NonarchimedeanAnalysis.evalTsum a (S.Φ h)
 
-def HasAnalyticFramesOfBaseChange : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ _ _ η _ t j hj} _ _ Y =>
+def HasAnalyticFramesOfBaseChange : Prop := ForallDescentLevel k p .top fun {_ _ _ _ _ _ _ η _ t j hj} _ _ _ Y =>
   ∀ (E : BigIsometricExtension k _) (S' : TangentModelData p (E.i.comp η) t j), Desingularization.LogResolution.DeckTransformations.IsBaseChange Y.S E S' → HasAnalyticFrames S' hj
 
-def ExistsDeckOfSameBlockGeneric : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ _ _ _ _ j hj} _ _ Y =>
+def ExistsDeckOfSameBlockGeneric : Prop := ForallDescentLevel k p .top fun {_ P _ _ _ _ _ _ _ _ j hj} _ _ _ Y =>
   ∀ a' : Fin j → P, SameBlock Y.S hj 0 a' → ∃ δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ ∧
     (∀ m, constantCoeff (δ m) = a' m ∧ Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ‖a'‖) ∧
     (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap Y.S hj m) = baseMap Y.S hj m) ∧
