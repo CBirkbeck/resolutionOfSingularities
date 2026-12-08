@@ -103,7 +103,7 @@ theorem exists_eq_div_adjoin_groundUnionSet (f : L) : ∃ a ∈ Algebra.adjoin k
 theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hκ : IsFFiniteSubfield κ)
     (h : ∀ c ∈ κ, c ∈ L) : ∃ H : Finset L, H₀ ⊆ H ∧ ∀ ϑ : L →ₐ[k] Ω, (∀ f ∈ H, ‖ϑ f‖ = ‖Qb f‖) →
       (∀ c : L, (c : Ω) ∈ κ → ‖ϑ c‖ ≤ 1) → R₁.r = Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) →
-      Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) →
+      Desingularization.LogResolution.LocalUniformizationCharts.ResidueIntegral (normValuation Ω) ϑ.fieldRange (centerSubalgebra (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀))) →
       ∃ C' : ValuationChart (normValuation Ω) ϑ.fieldRange, (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' groundUnionSet κ H₀)) ∧
         C'.IsCenterOfFiniteType ((κ.comap (L.val : L →+* Ω)).map (ϑ : L →+* Ω)) ∧
         ∃ hr : C'.r = R₁.r, ∀ i, ∃ f, Qb f = R₁.x (Fin.cast hr i) ∧ ϑ f = C'.x i := by
@@ -132,14 +132,14 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
     (fun i => by rw [he, hcen, ht]; exact R₁.coords_mem i)
     (by
       rw [he]; intro f hf
-      obtain ⟨a, ha, e⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.pSpansWithin_chartRing_coords (p := p) R₁ hk _ ((hcen f).1 hf)
+      obtain ⟨a, ha, e⟩ := Desingularization.LogResolution.LocalUniformizationCharts.pSpansWithin_chartRing_coords (p := p) R₁ hk _ ((hcen f).1 hf)
       choose b hb using fun I => (R₁.mem_of_mem_centerRing (ha I) : ∃ b, Qb b = a I)
       refine ⟨b, fun I => (hcen _).2 (hb I ▸ ha I), Qb.toRingHom.injective ?_⟩
       refine e.trans (Eq.trans ?_ (hsum b).symm)
       exact Finset.sum_congr rfl fun I _ => by rw [show Qb (b I) = a I from hb I]; rfl)
     (by
       rw [he]; intro f
-      obtain ⟨a, ⟨ha, e⟩, hu⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUnique_pMonomial_expansion_of_mem (p := p) R₁ (Qb f) ⟨f, rfl⟩
+      obtain ⟨a, ⟨ha, e⟩, hu⟩ := Desingularization.LogResolution.LocalUniformizationCharts.existsUnique_pMonomial_expansion_of_mem (p := p) R₁ (Qb f) ⟨f, rfl⟩
       choose b hb using fun I => (ha I : ∃ b, Qb b = a I)
       refine ⟨b, Qb.toRingHom.injective (e.trans (Eq.trans ?_ (hsum b).symm)), fun b' hb' => ?_⟩
       · exact Finset.sum_congr rfl fun I _ => by rw [show Qb (b I) = a I from hb I]; rfl
@@ -164,7 +164,7 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
     (NNReal.eq ((hK h₀ (by simp)).trans (congrArg NNReal.toReal hv))) fun i => (hx i).trans_lt (R₁.x_mem i).2
   rw [image_groundAdjoin hk] at hC
   have haff := isAffineModel_adjoin_image p hκ h H₀ (exists_eq_div_adjoin_groundUnionSet Qb R₁ H₀ hG) ϑ h1
-  have hq := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)
+  have hq := Desingularization.LogResolution.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := p)
   subst hq
   refine ⟨⟨R₁.r, c', s', fun i => ϑ (t (.inl i)), y', W', centerSubalgebra (normValuation Ω) _, ⟨_, _, haff, rfl⟩, hC.x_mem, hC.y_mem, hC.W_mem, hC.max_eq,
     ⟨fun i h0 => ?_, fun e he => R₁.valIndep.2 e (by simpa only [hx] using he)⟩, hr, hC.res_pb, hC.res_pind, hint, hC.pb⟩, rfl,

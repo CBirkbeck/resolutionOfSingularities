@@ -16,7 +16,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
-theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw.InverseLaw X) (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.PerfectBaseField k]
+theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw X) (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.PerfectBaseField k]
     (π : chartSubring X.C₄ →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Ideal.span {f : chartSubring X.C₄ | ‖((f : K) : Ω)‖ < 1}) π)
     (s : Fin X.e → Ω) (hs : ∀ i, ‖π X.ν₄ * s i‖ ≤ 1) (b : chartSubring X.C₂) (b' : chartSubring X.C₄) (hbb : (b : K) = b') :
     X.T₃ false (Desingularization.HenselianFunctions.evalPoint (X.T₄ (Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i)) fun i => X.T₄ (Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i) X.ν₃ * s i) b =

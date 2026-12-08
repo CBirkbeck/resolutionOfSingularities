@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness
 
 theorem hasPDegree_of_ringEquiv {p : ℕ} {R S : Type u} [CommRing R] [CommRing S] (e : R ≃+* S) {n : ℕ} (h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p R n) :
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p S n := by
@@ -267,4 +267,4 @@ theorem localUniformizationOfTrivialValuation_of_charP {k Ω : Type u} [Field k]
     have hR : ψ ∈ C.R := hCR ▸ (hctr ψ).2 hψK
     exact ⟨C.isMonomial_of_valuation_eq_one hR h1, fun _ => hR, fun h => absurd h1 (ne_of_lt h)⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

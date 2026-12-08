@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.AffineModelMonomials
+namespace Desingularization.LogResolution.LocalUniformizationCharts.AffineModelMonomials
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
   {K : IntermediateField k Ω}
@@ -194,4 +194,4 @@ theorem isAffineModel_ofGroundSubalgebra (hk : ∀ c : k, algebraMap k Ω c ∈ 
   obtain ⟨S, rfl⟩ := hB
   exact ⟨⟨fun c hc => (Algebra.adjoin κ (S : Set Ω)).algebraMap_mem ⟨c, hc⟩, hA₀.1.2.1, S, ofGroundSubalgebra_adjoin hk _⟩, h1, hK⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.AffineModelMonomials
+end Desingularization.LogResolution.LocalUniformizationCharts.AffineModelMonomials

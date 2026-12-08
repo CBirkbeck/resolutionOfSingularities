@@ -112,7 +112,7 @@ def StarSubdivisionLowersMultiplicity : Prop := ∀ (K : Type u) [Field K] [Alge
     (∀ R ∈ Desingularization.LogRegularModels.normalizedBlowup V J, IsSimplicial (Desingularization.LogRegularModels.normalizedBlowup V J) (Desingularization.LogRegularModels.pullback X π₀) R) ∧ multiplicityMeasure (Desingularization.LogRegularModels.normalizedBlowup V J) (Desingularization.LogRegularModels.pullback X π₀) < multiplicityMeasure V (Desingularization.LogRegularModels.pullback X π₀) ∧
     ∀ R ∈ V, Desingularization.LogRegularModels.IsRegularWithNormalCrossings (Desingularization.LogRegularModels.pullback X π₀) R → (1 : K) ∈ J R
 
-def ToricResolution : Prop := ∀ (K : Type u) [Field K] [Algebra k K] (X : Desingularization.LogRegularModels.Model k K) (π₀ : Desingularization.LogRegularModels.IdealSheaf k K) (V : Desingularization.LogRegularModels.Model k K),
+def _root_.Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution : Prop := ∀ (K : Type u) [Field K] [Algebra k K] (X : Desingularization.LogRegularModels.Model k K) (π₀ : Desingularization.LogRegularModels.IdealSheaf k K) (V : Desingularization.LogRegularModels.Model k K),
   IsGoodModelOver X π₀ V → ∃ V', IsLogBlowup (Desingularization.LogRegularModels.pullback X π₀) V V' ∧ (∀ R ∈ V', Desingularization.LogRegularModels.IsRegularWithNormalCrossings (Desingularization.LogRegularModels.pullback X π₀) R) ∧
     ∀ R ∈ V, Desingularization.LogRegularModels.IsRegularWithNormalCrossings (Desingularization.LogRegularModels.pullback X π₀) R → R ∈ V'
 

@@ -5,9 +5,9 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} {K : IntermediateField k Ω}
 
 theorem infLogJacobianNorm_eq_sInf (C : ValuationChart w K) : C.infLogJacobianNorm =
@@ -123,4 +123,4 @@ theorem expNegEpsBounds_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [CharP
     rw [hw, lt_div_iff₀ hθ0, e] at hlt'
     exact ⟨C', hCC', lt_of_mul_lt_mul_left hlt' (by positivity)⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

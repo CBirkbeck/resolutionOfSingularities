@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIndependence
+namespace Desingularization.LogResolution.LocalUniformizationCharts.ResidueIndependence
 open Desingularization.LogResolution.ThickLocalUniformization
 
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
@@ -202,4 +202,4 @@ theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0
   have h5 := h4.trans (Set.encard_image_le _ _)
   simpa using h5
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ResidueIndependence
+end Desingularization.LogResolution.LocalUniformizationCharts.ResidueIndependence

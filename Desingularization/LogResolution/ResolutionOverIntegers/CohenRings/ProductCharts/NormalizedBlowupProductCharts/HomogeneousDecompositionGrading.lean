@@ -19,14 +19,13 @@ universe u
 
 namespace TorusGaussPoint
 
-namespace TorusGaussPoint
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {jj : ℕ}
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toGrading {k K : Type u} [Field k] [Field K] [Algebra k K] (G : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.TorusGrading k K jj) : TorusGrading k K jj :=
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toGrading {k K : Type u} [Field k] [Field K] [Algebra k K] (G : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.TorusGrading k K jj) : TorusGrading k K jj :=
   ⟨G.pc, G.one, G.mul, G.inv, G.indep, G.frac⟩
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_isHomogeneousDecomposition_of_mem_iSup (G : TorusGrading k K jj) {x : K} (hx : x ∈ ⨆ l, G.pc l) : ∃ s c, IsHomogeneousDecomposition G x s c := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.exists_isHomogeneousDecomposition_of_mem_iSup (G : TorusGrading k K jj) {x : K} (hx : x ∈ ⨆ l, G.pc l) : ∃ s c, IsHomogeneousDecomposition G x s c := by
   classical
   refine Submodule.iSup_induction G.pc (motive := fun x => ∃ s c, IsHomogeneousDecomposition G x s c) hx ?_ ?_ ?_
   · intro l y hy
@@ -43,18 +42,18 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [Finset.sum_add_distrib, Finset.sum_ite_mem, Finset.sum_ite_mem, Finset.union_inter_cancel_left,
       Finset.union_inter_cancel_right, ← hc.2, ← hd.2]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.mem_iSup_of_isHomogeneousDecomposition (G : TorusGrading k K jj) {x : K} {s c} (h : IsHomogeneousDecomposition G x s c) : x ∈ ⨆ l, G.pc l := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.mem_iSup_of_isHomogeneousDecomposition (G : TorusGrading k K jj) {x : K} {s c} (h : IsHomogeneousDecomposition G x s c) : x ∈ ⨆ l, G.pc l := by
   rw [h.2]
   exact Submodule.sum_mem _ fun l _ => Submodule.mem_iSup_of_mem l (h.1 l)
 
 open Classical in
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isHomogeneousDecomposition_filter_ne_zero (G : TorusGrading k K jj) {x : K} {s c} (h : IsHomogeneousDecomposition G x s c) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isHomogeneousDecomposition_filter_ne_zero (G : TorusGrading k K jj) {x : K} {s c} (h : IsHomogeneousDecomposition G x s c) :
     IsHomogeneousDecomposition G x (s.filter (fun l => c l ≠ 0)) c ∧ ∀ l ∈ s.filter (fun l => c l ≠ 0), c l ≠ 0 := by
   classical
   refine ⟨⟨h.1, ?_⟩, fun l hl => (Finset.mem_filter.1 hl).2⟩
   rw [h.2, Finset.sum_filter_ne_zero]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.productPiece_add_eq_mul_of_lex_min (s t : Finset (Fin jj → ℤ)) (c d : (Fin jj → ℤ) → K) {a0 b0 : Fin jj → ℤ} (ha0 : a0 ∈ s)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.productPiece_add_eq_mul_of_lex_min (s t : Finset (Fin jj → ℤ)) (c d : (Fin jj → ℤ) → K) {a0 b0 : Fin jj → ℤ} (ha0 : a0 ∈ s)
     (hb0 : b0 ∈ t) (hamin : ∀ a ∈ s, toLex a0 ≤ toLex a) (hbmin : ∀ b ∈ t, toLex b0 ≤ toLex b) :
     productPiece s t c d (a0 + b0) = c a0 * d b0 := by
   unfold productPiece
@@ -77,7 +76,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro hn
     exact (hn (Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨ha0, hb0⟩, rfl⟩)).elim
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.productPiece_add_eq_mul_of_lex_max (s t : Finset (Fin jj → ℤ)) (c d : (Fin jj → ℤ) → K) {a0 b0 : Fin jj → ℤ} (ha0 : a0 ∈ s)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.productPiece_add_eq_mul_of_lex_max (s t : Finset (Fin jj → ℤ)) (c d : (Fin jj → ℤ) → K) {a0 b0 : Fin jj → ℤ} (ha0 : a0 ∈ s)
     (hb0 : b0 ∈ t) (hamax : ∀ a ∈ s, toLex a ≤ toLex a0) (hbmax : ∀ b ∈ t, toLex b ≤ toLex b0) :
     productPiece s t c d (a0 + b0) = c a0 * d b0 := by
   unfold productPiece
@@ -100,7 +99,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro hn
     exact (hn (Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨ha0, hb0⟩, rfl⟩)).elim
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.add_eq_zero_of_mul_eq_one_of_productPiece_eq (G : TorusGrading k K jj) {x y : K} {s t c d} (hx : IsHomogeneousDecomposition G x s c) (hy : IsHomogeneousDecomposition G y t d)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.add_eq_zero_of_mul_eq_one_of_productPiece_eq (G : TorusGrading k K jj) {x y : K} {s t c d} (hx : IsHomogeneousDecomposition G x s c) (hy : IsHomogeneousDecomposition G y t d)
     (hxy : x * y = 1) {a0 b0 : Fin jj → ℤ} (ha0 : a0 ∈ s) (hb0 : b0 ∈ t)
     (hpe : productPiece s t c d (a0 + b0) = c a0 * d b0) (hc : c a0 ≠ 0) (hd : d b0 ≠ 0) : a0 + b0 = 0 := by
   have h1 : IsHomogeneousDecomposition G (x * y) {0} (fun l => if l = 0 then 1 else 0) := by
@@ -112,7 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [ite_eq_right (by simpa using hne)] at hu
   exact mul_ne_zero hc hd hu
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_mem_piece_of_mul_eq_one (G : TorusGrading k K jj) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.exists_mem_piece_of_mul_eq_one (G : TorusGrading k K jj) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l)
     (hxy : x * y = 1) : ∃ m, x ∈ G.pc m := by
   classical
   obtain ⟨s0, c, hc0⟩ := exists_isHomogeneousDecomposition_of_mem_iSup G hx
@@ -166,7 +165,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hc.2, hs1, Finset.sum_singleton]
   exact hc.1 amin
 
-end TorusGaussPoint
 
 end TorusGaussPoint
 

@@ -6,7 +6,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
@@ -126,4 +126,4 @@ theorem existsUniqueDualDerivations_of_charP {k Ω : Type u} [Field k] [Desingul
     rw [this, hform d hd]
     field_simp [logNormalizer_ne_zero C i]
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

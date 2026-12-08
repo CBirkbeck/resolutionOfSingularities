@@ -1074,7 +1074,7 @@ theorem restrictionGoodNearLocus : Desingularization.SemistableReduction.Singula
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.consequencesOfCut k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.stratumSncForTrace k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedClosureProperties k p n hE)
-theorem toricResolution : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.ToricResolution k := by
+theorem toricResolution : Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.ToricResolution.toricResolution_of_starSubdivision k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.localToricStructure k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionRemovesMinimalNonSimplicial k p n hE)

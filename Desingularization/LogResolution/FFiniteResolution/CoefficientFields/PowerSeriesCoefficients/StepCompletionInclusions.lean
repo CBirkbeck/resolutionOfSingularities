@@ -470,7 +470,7 @@ theorem ambientSubring_subset_of_isDenRefinement {κ : Subfield Ω} {l : Interme
 
 variable {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r₀ d₀ : ℕ} {ψ : Ω}
 
-def StepCompletionInclusions (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
+def _root_.Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.StepCompletionInclusions (σ σ' : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
   adicCompletion w σ.centerSubring ⊆ adicCompletion w σ'.centerSubring ∧
       (∀ g : Ω, IsMonomialInChart p w σ.ch g → IsMonomialInCompletion w σ'.centerSubring (σ'.ch.boundary p w) g) ∧
       adicCompletion w rc.Sp.ambientSubring ⊆ adicCompletion w σ'.centerSubring ∧ ∀ g : Ω, IsMonomialInChart p w rc.Sp g → IsMonomialInCompletion w σ'.centerSubring (σ'.ch.boundary p w) g

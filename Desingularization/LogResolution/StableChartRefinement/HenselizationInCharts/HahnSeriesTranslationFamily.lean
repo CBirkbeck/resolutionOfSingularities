@@ -61,7 +61,7 @@ variable (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω 
 include p hk
 
 theorem exists_translationFamily {c : Cardinal.{u}} (hB : IsCardinalSaturated k Ω c) (g : Subfield Ω) (K₀ : IntermediateField k Ω) (hE : HasLocalMonomialization g (normValuation Ω) K₀)
-    (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K₀) (C : ValuationChart (normValuation Ω) K₀) (hC : C.IsCenterOfFiniteType g) (j : Fin C.c) {jT : ℕ} (T : Fin jT → Ω) (rT : Fin jT → ℝ≥0)
+    (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K₀) (C : ValuationChart (normValuation Ω) K₀) (hC : C.IsCenterOfFiniteType g) (j : Fin C.c) {jT : ℕ} (T : Fin jT → Ω) (rT : Fin jT → ℝ≥0)
     (hrT : ∀ i, 0 < rT i) (hGT : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) K₀.val T rT) {N : ℕ} (a : Fin N → Ω) (j₀ : Fin N)
     (ha : Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) (adjoinTuple K₀ T).val a 1) (M : IntermediateField k Ω) (hM : adjoinTuple (adjoinTuple K₀ T) a ≤ M) (hMc : #M < c) :
     ∃ (u : Ω) (r : ℝ≥0), 0 < r ∧ r < 1 ∧ Desingularization.LogResolution.PushedBall.IsGaussTuple (normValuation Ω) M.val ![u] ![r] ∧ ∃ S : TranslationFamily g (adjoinTuple (adjoinTuple K₀ T) ![u]) a j₀,

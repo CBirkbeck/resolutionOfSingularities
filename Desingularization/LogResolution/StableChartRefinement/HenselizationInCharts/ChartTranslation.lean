@@ -70,7 +70,7 @@ theorem hasPBasisComponentsIn_coords [Fact (ringExpChar Ω).Prime] [CharP Ω (ri
   obtain ⟨κ, B, hB, hS⟩ := σ.aff
   have hR : σ.R = centerSubalgebra (normValuation Ω) B := SetLike.coe_injective (hS.trans (coe_centerSubalgebra (w := normValuation Ω) B).symm)
   have hT : ∀ i, (σ.coords ∘ e) i ∈ σ.R := fun i => coords_mem_ring σ _
-  have h := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness.mem_closure_pow_union_range_of_isAffineModel hk hB (x := σ.x) (y := σ.y) (W := σ.W)
+  have h := Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness.mem_closure_pow_union_range_of_isAffineModel hk hB (x := σ.x) (y := σ.y) (W := σ.W)
     (fun i => ⟨hR ▸ (σ.x_mem i).1, normValuation_lt_one_iff.2 (σ.x_mem i).2.2⟩) (fun j => ⟨hR ▸ (σ.y_mem j).1, normValuation_lt_one_iff.2 (σ.y_mem j).2⟩)
     (fun l => hR ▸ σ.W_mem l) (fun f hf h1 => hR ▸ σ.max_eq f (hR ▸ hf) (normValuation_lt_one_iff.1 h1))
     (fun f hf => by
@@ -164,7 +164,7 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
         exact h⟩
       funext I
       exact Subtype.ext (congrFun this I)
-  have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) ttK := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv idx hpI
+  have hpb : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) ttK := Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_comp_equiv idx hpI
   have hsp : ∀ f : K, (f : Ω) ∈ Ax.σ.R → ∃ c : (Fin (Fintype.card Ax.σ.CoordIndex) → Fin (ringExpChar Ω)) → K,
       (∀ I, ((c I : K) : Ω) ∈ Ax.σ.R) ∧ f = ∑ I, (∏ i, ttK i ^ (I i : ℕ)) * c I ^ ringExpChar Ω := by
     intro f hf

@@ -31,7 +31,7 @@ theorem twistedSumNormLeIdealNorm_of_tiltFrame (eqv : PointSpace Λ KV → Prop)
   have hwD : w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube yy.tiltData.T.F (spec D.R) := ⟨hwX, hπ1, R, ⟨hRSubset, hb⟩, hcR⟩
   obtain ⟨jl, hjl⟩ := NormFunctionTransfer.exists_isChartLift_of_mem_boundaryTube Vp yy.tiltData.T.toSelf hW hAC (existsChartLiftOfUntiltPoint_of_frobeniusLiftBase Vp Λ _ kb _ hW) hB hVa hI
     hD hwD hPw
-  obtain ⟨τP, τ, hτ, hcorr⟩ := NormFunctionTransfer.exists_isChartForm_corresponds_of_isChartLift Vp hAC (fun n S _ => TiltCorrespondence.TiltCorrespondence.everyPointCorrespondsToTilt Vp n S)
+  obtain ⟨τP, τ, hτ, hcorr⟩ := NormFunctionTransfer.exists_isChartForm_corresponds_of_isChartLift Vp hAC (fun n S _ => TiltCorrespondence.everyPointCorrespondsToTilt Vp n S)
     (existsTiltPointOfChartPoint Vp Λ _ kb _) D P jl hjl
   obtain ⟨τ₀, hL⟩ := hjl.2.1
   obtain ⟨jc, hjc⟩ := GradedTwistRingHom.exists_twist_of_isLift 𝒢 Vp hL (fun k => Units.map (WittVector.teichmuller p : O →* WittVector p O) (θ k))

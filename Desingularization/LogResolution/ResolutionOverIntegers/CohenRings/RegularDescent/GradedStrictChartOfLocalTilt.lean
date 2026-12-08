@@ -7,7 +7,6 @@ universe u
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 namespace HomogeneousChartData
-namespace HomogeneousChartData
 
 open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.StrictNormalCrossingsMonomialGenerator Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HomogeneousChartData.HomogeneousPBasis
 
@@ -267,6 +266,5 @@ theorem existsHomogeneousChartData_of_homogeneousLocalTiltExists {Λ : Type u} [
     (hHomLocalTilt : HomogeneousLocalTiltExists Λ) : ExistsHomogeneousChartData Λ :=
   existsHomogeneousChartData_of_homogeneousLogChartExistsAtPrime hO (homogeneousLogChartExistsAtPrime_of_localTiltExists hHomLocalTilt (fun p _ => pBasisOfRegularLocalRing p) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.kunzRegularity p))
 
-end HomogeneousChartData
 end HomogeneousChartData
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

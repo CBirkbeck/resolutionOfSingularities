@@ -19,7 +19,7 @@ theorem mem_subalgebraPiece_iff {G : Desingularization.LogResolution.ExistenceOf
 
 end
 
-structure GradedEtalePresentation {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A] {j : ℕ}
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.GradedEtalePresentation {Λ A : Type u} [CommRing Λ] [CommRing A] [Algebra Λ A] {j : ℕ}
     (𝒜 : (Fin j → ℤ) → Submodule Λ A) [GradedAlgebra 𝒜] {n : ℕ} (t : Fin n → A) (dt : Fin n → Fin j → ℤ)
     (q : Ideal A) where
   df : Fin j → ℤ

@@ -4,7 +4,6 @@ universe u
 
 namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization
 
-namespace FiniteNormalization
 
 section
 
@@ -55,9 +54,8 @@ theorem mem_normalization_iff_isIntegral {A : Subalgebra Λ K} {x : K} : x ∈ D
 
 end
 
-end FiniteNormalization
 
-open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization.FiniteNormalization in
+open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization in
 theorem normalization_isNormalAffineChart_and_finite_of_finiteNormalization (Λ : Type u) [CommRing Λ] (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {K : Type u} [Field K]
     [Algebra Λ K] {A : Subalgebra Λ K} (hA : A.FG) (hF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField A) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) ∧

@@ -19,7 +19,7 @@ variable (V : PerfectCompleteValuation p O) {Λ κ : Type u} [CommRing Λ] [IsLo
 
 include hB in
 theorem completionAndChartHypotheses_of_localTiltExists (hLocalTilt : CompletedCoordinateChart.LocalTiltExists Λ) (nc : NormalCompletion Λ) (rc : ReducedCompletion Λ) : CompletionAndChartHypotheses Λ κ :=
-  ⟨TiltCorrespondence.TiltCorrespondence.finiteNormalization Λ hB, nc, rc,
+  ⟨TiltCorrespondence.finiteNormalization Λ hB, nc, rc,
     CompletedCoordinateChart.LogChart.existsZariskiChartWithRegularLogCoords_of_localTiltExists (fun p _ => FlatnessAndRegularity.flatPAdicLiftExists p) (fun _ => hLocalTilt) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p) fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p,
     CompletedCoordinateChart.LogChart.existsZariskiChartWithRegularLogCoords_of_localTiltExists (fun p _ => FlatnessAndRegularity.flatPAdicLiftExists p) (fun _ _ _ _ _ _ _ _ _ _ _ _ h => by
       have := h.dim
@@ -27,7 +27,7 @@ theorem completionAndChartHypotheses_of_localTiltExists (hLocalTilt : CompletedC
       norm_cast at this) (fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisOfRegularLocalRing p) fun p _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.pBasisSpreadsOut p⟩
 
 theorem centerLeIffTiltCenterLe_of_boundedSeminorms (hF1 : BoundedSeminormsArePullbacks V κ) : CenterLeIffTiltCenterLeOfPrincipalBoundary V Λ κ hB :=
-  TiltCorrespondence.TiltCorrespondence.centerLeIffTiltCenterLe_of_integralClosureOfNormBound V Λ κ hB hF1 (reesPrimesConstantOnPolydisc_of_frobeniusLiftBase V Λ κ hB) (tiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB) (untiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB)
+  TiltCorrespondence.centerLeIffTiltCenterLe_of_integralClosureOfNormBound V Λ κ hB hF1 (reesPrimesConstantOnPolydisc_of_frobeniusLiftBase V Λ κ hB) (tiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB) (untiltIntegralClosureOfNormBound_of_frobeniusLiftBase V Λ κ hB)
     (tiltReesPrimesEqOfMaxNormConstOnPolydisc_of_frobeniusLiftBase V Λ κ hB)
 
 omit [CharP κ p] in
@@ -46,7 +46,7 @@ theorem unitBallCorrespondenceOnChart_of_forall_pairs (hG : MonicPolynomialsHave
   ballCorrespondence_of_points_and_balls V hB (completionAndChartHypotheses_of_localTiltExists hB hLocalTilt nc rc) (centerLeIffTiltCenterLe_of_boundedSeminorms V hB hF1) (fun _ _ => pointsExistForAllSides V) hG hAC hF1
 
 theorem unitBallCorrespondenceInTiltPair_of_forall_pairs (hG : MonicPolynomialsHaveRoots V → BoundedSeminormsArePullbacks V κ → UnitBallsCorrespondForAllPairs V κ) : UnitBallCorrespondenceInTiltPair V Λ κ hB :=
-  have a := baseRingProperties_of_finiteNormalization hB (TiltCorrespondence.TiltCorrespondence.finiteNormalization Λ hB)
+  have a := baseRingProperties_of_finiteNormalization hB (TiltCorrespondence.finiteNormalization Λ hB)
   have b := baseRingProperties_residueField hB
   unitBallCorrespondenceInTiltPair_of_onChart V Λ κ hB (unitBallCorrespondenceOnChart_of_forall_pairs V hB hLocalTilt nc rc hG) a.base a.var a.idls a.valuation_point a.normalizedBlowupProperties b.base b.var b.idls b.valuation_point b.normalizedBlowupProperties
 

@@ -4,7 +4,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.PushedBall.MonomialNorm
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.PushedBall.MonomialNorm
 
 namespace LogJacobianValuation
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
@@ -43,7 +43,7 @@ theorem isMonomial_monomial (C : ValuationChart w K) (α : Fin C.r → ℕ) : C.
   rw [coe_monomial]; unfold monomial
   exact ValuationChart.IsMonomial.prod _ fun i _ => (C.isMonomial_monomialCoords i).pow _
 
-variable (hD : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ExistsUniqueDualDerivations k Ω w)
+variable (hD : Desingularization.LogResolution.LocalUniformizationCharts.ExistsUniqueDualDerivations k Ω w)
 include hD
 
 theorem valuation_apply_mul_monomial_le (C : ValuationChart w K) {d : C.CoordinateIndex → Derivation k K Ω} (hd : C.IsDualDerivations d) (i : C.CoordinateIndex)
@@ -171,7 +171,7 @@ theorem valuation_eq_one_of_isLogJacobian (hw : ∀ c : k, c ≠ 0 → w (algebr
     rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases h : j = l
     · subst h
-      simp [Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
+      simp [Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
     · simp [h]
   have hdet : A₀.det * B₀.det = 1 := by rw [← det_transpose A₀, ← det_mul, hAB, det_one]
   have hA : w A₀.det ≤ 1 := C'.valuation_le_one (det_mem_subalgebra _ _ fun i j => derivMatrix_entry_mem_centerRing hD C C' hle.centerRing_le hle.2 hd' i (e j))
@@ -179,7 +179,7 @@ theorem valuation_eq_one_of_isLogJacobian (hw : ∀ c : k, c ≠ 0 → w (algebr
     have : B₀.det ∈ AdjoinFractions.integerSubalgebra hw := det_mem_subalgebra _ _ fun i l => by
       show w (d i (LogJacobian.coordInField C' (e l)) / C'.logNormalizer (e l)) ≤ 1
       rw [map_div₀]
-      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
+      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
       rw [div_le_one₀ hn]
       exact (valuation_apply_le_of_isDualDerivations hD C hc hd i _).trans (coords_le_logNormalizer C' (e l))
     exact this

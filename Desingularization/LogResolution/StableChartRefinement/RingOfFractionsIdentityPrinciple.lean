@@ -6,7 +6,7 @@ import Desingularization.LogResolution.HahnFieldEmbeddings.LocalSubalgebraPrinci
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall.LocalHenselizationNorms
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.ThickLocalUniformization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω] {κ : Subfield Ω}
 
 theorem pSpansWithin_comp_equiv {R : Type u} [CommRing R] {p : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι']
@@ -34,7 +34,7 @@ theorem hasIdentityPrinciple_of_isRingOfFractionsIn [Desingularization.LogResolu
     AdditiveWords.IdentityPrinciple.HasIdentityPrinciple κ A := by
   classical
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  obtain ⟨C', hR, ⟨hr, hc, hx, hy⟩, -, e, hW⟩ := LocalUniformizationCharts.LocalUniformizationCharts.existsChartAdjoinGaussUnits p hk L C M d hd.1 fun P i => by simpa using hd.2 P i
+  obtain ⟨C', hR, ⟨hr, hc, hx, hy⟩, -, e, hW⟩ := LocalUniformizationCharts.existsChartAdjoinGaussUnits p hk L C M d hd.1 fun P i => by simpa using hd.2 P i
   have hFullAdjoin : IsFull (normValuation Ω) (adjoinTuple L d) := (isFull_iff_isFull_adjoinTuple ⟨_, hG.choose_spec.1⟩ (fun _ => one_pos) hd).1 hT
   have h0 := isThickPBasisRing_comap_chartRing p hk C' hFullAdjoin
   let ε : C'.CoordinateIndex ≃ C.CoordinateIndex ⊕ Fin M := ((Equiv.sumCongr (finCongr hr) ((Equiv.sumCongr (finCongr hc) e).trans

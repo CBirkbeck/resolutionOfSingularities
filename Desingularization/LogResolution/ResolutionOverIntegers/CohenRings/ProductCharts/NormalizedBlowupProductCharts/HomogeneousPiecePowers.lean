@@ -22,30 +22,29 @@ universe u
 
 namespace TorusGaussPoint
 
-namespace TorusGaussPoint
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {jj : ℕ}
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.mul_mem_iSup_piece (G : TorusGrading k K jj) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.mul_mem_iSup_piece (G : TorusGrading k K jj) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l) :
     x * y ∈ ⨆ l, G.pc l := by
   obtain ⟨s, c, hc⟩ := exists_isHomogeneousDecomposition_of_mem_iSup G hx
   obtain ⟨t, d, hd⟩ := exists_isHomogeneousDecomposition_of_mem_iSup G hy
   exact mem_iSup_of_isHomogeneousDecomposition G (isHomogeneousDecomposition_mul G hc hd)
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isHomogeneousDecomposition_sum (G : TorusGrading k K jj) {ι : Type*} [DecidableEq ι] (I : Finset ι) (g : ι → (Fin jj → ℤ))
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isHomogeneousDecomposition_sum (G : TorusGrading k K jj) {ι : Type*} [DecidableEq ι] (I : Finset ι) (g : ι → (Fin jj → ℤ))
     (f : ι → K) (hf : ∀ i, f i ∈ G.pc (g i)) :
     IsHomogeneousDecomposition G (∑ i ∈ I, f i) (I.image g) (fun ν => ∑ i ∈ I.filter (fun i => g i = ν), f i) := by
   refine ⟨fun ν => Submodule.sum_mem _ fun i hi => ?_, ?_⟩
   · rw [← (Finset.mem_filter.1 hi).2]; exact hf i
   · exact (Finset.sum_fiberwise_of_maps_to (fun i hi => Finset.mem_image_of_mem g hi) f).symm
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.pow_mem_piece (G : TorusGrading k K jj) {x : K} {l : Fin jj → ℤ} (hx : x ∈ G.pc l) (e : ℕ) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.pow_mem_piece (G : TorusGrading k K jj) {x : K} {l : Fin jj → ℤ} (hx : x ∈ G.pc l) (e : ℕ) :
     x ^ e ∈ G.pc (e • l) := by
   induction e with
   | zero => rw [pow_zero, zero_smul]; exact G.one
   | succ e ih => rw [pow_succ, succ_nsmul]; exact G.mul _ _ _ _ ih hx
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.prod_pow_mem_piece (G : TorusGrading k K jj) {N : ℕ} (β : Fin N → K) (wβ : Fin N → (Fin jj → ℤ))
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.prod_pow_mem_piece (G : TorusGrading k K jj) {N : ℕ} (β : Fin N → K) (wβ : Fin N → (Fin jj → ℤ))
     (hβ : ∀ b, β b ∈ G.pc (wβ b)) (α : Fin N →₀ ℕ) (S : Finset (Fin N)) :
     ∏ b ∈ S, β b ^ α b ∈ G.pc (∑ b ∈ S, α b • wβ b) := by
   classical
@@ -55,11 +54,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [Finset.prod_insert ha, Finset.sum_insert ha]
     exact G.mul _ _ _ _ (pow_mem_piece G (hβ a) _) ih
 
-end TorusGaussPoint
 
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.coeff_zero_mem_piece_of_evalVars_mem_piece {kb Kb K : Type u} [Field kb] [Field Kb] [Algebra kb Kb] [Field K] [Algebra kb K]
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.coeff_zero_mem_piece_of_evalVars_mem_piece {kb Kb K : Type u} [Field kb] [Field Kb] [Algebra kb Kb] [Field K] [Algebra kb K]
     {n n' N : ℕ} (Gb : TorusGrading kb Kb n) (Ga : TorusGrading kb K n') (ρ : (Fin n → ℤ) →+ (Fin n' → ℤ))
     (hρ : Function.Injective ρ) (ib : Kb →ₐ[kb] K) (hib : ∀ l f, f ∈ Gb.pc l → ib f ∈ Ga.pc (ρ l))
     (β : Fin N → K) (wβ : Fin N → (Fin n' → ℤ)) (hβ : ∀ b, β b ∈ Ga.pc (wβ b))

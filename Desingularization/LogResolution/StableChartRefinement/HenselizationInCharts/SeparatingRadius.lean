@@ -51,13 +51,13 @@ theorem shiftsOfRadiusAreGradedTrivial_of_isCenterRingShift {b : Ω} {s : ℝ} (
 
 theorem norm_sub_lt_of_norm_coords_sub_le {g : Subfield Ω} (hE : HasLocalMonomialization g (normValuation Ω) K) (C' : ValuationChart (normValuation Ω) K) (hG : C'.IsCenterOfFiniteType g) (hle : C'.infLogJacobianNorm ≤ 1)
     (Q : K →ₐ[k] Ω) (δ : ℝ≥0) (hδ : δ < C'.infLogJacobianNorm ^ 2) (θ : ℝ) (hθ : θ < 1) (h1 : ∀ f : C'.R, ‖Q (toField C' f) - f‖ ≤ θ)
-    (h2 : ∀ i, ‖Q (toField C' (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C' i)) - C'.coords i‖ ≤ δ * ‖C'.logNormalizer i‖) (f : K) (hf : f ≠ 0) : ‖Q f - f‖ < ‖(f : Ω)‖ := by
-  have hLogJacobianPointProps := (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.logJacobian_and_point_properties_of_perfectField p (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (w := normValuation Ω) p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.monomialProperties_of_charP p hk)
-    (letI := Desingularization.PerfectBaseField.of_perfectField k; Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)).2.2.2.2.2.2.2.2
+    (h2 : ∀ i, ‖Q (toField C' (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C' i)) - C'.coords i‖ ≤ δ * ‖C'.logNormalizer i‖) (f : K) (hf : f ≠ 0) : ‖Q f - f‖ < ‖(f : Ω)‖ := by
+  have hLogJacobianPointProps := (Desingularization.LogResolution.LocalUniformizationCharts.logJacobian_and_point_properties_of_perfectField p (Desingularization.LogResolution.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (w := normValuation Ω) p hk) (Desingularization.LogResolution.LocalUniformizationCharts.monomialProperties_of_charP p hk)
+    (letI := Desingularization.PerfectBaseField.of_perfectField k; Desingularization.LogResolution.LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)).2.2.2.2.2.2.2.2
   obtain ⟨Q', hQ', hb⟩ := hLogJacobianPointProps g K hE C' hG (centerRing_le_toSubalgebra C') Ω (normValuation Ω) (ValuationTransport.isCompleteValuation_nnnormValuation Ω) K.val (restrictToCenterRing C' Q) δ (fun _ => rfl)
     ⟨⟨θ.toNNReal, by rw [← NNReal.coe_lt_coe, Real.coe_toNNReal']; exact max_lt hθ zero_lt_one,
       fun f => normValuation_le_iff.2 ((h1 f).trans (Real.le_coe_toNNReal θ))⟩, fun i f n e en => by
-        have : f = Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C' i := Subtype.ext e
+        have : f = Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C' i := Subtype.ext e
         subst this
         refine normValuation_le_iff.2 ((h2 i).trans (le_of_eq ?_))
         rw [← en]; rfl⟩ hδ
@@ -79,14 +79,14 @@ theorem norm_sub_lt_of_norm_coords_sub_le {g : Subfield Ω} (hE : HasLocalMonomi
 theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
   classical
   intro c hB g K hK hE hT C hCG j
-  have hC4 := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.logJacobian_and_point_properties_of_perfectField p (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (w := normValuation Ω) p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.monomialProperties_of_charP p hk)
-    (letI := Desingularization.PerfectBaseField.of_perfectField k; Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)
+  have hC4 := Desingularization.LogResolution.LocalUniformizationCharts.logJacobian_and_point_properties_of_perfectField p (Desingularization.LogResolution.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (w := normValuation Ω) p hk) (Desingularization.LogResolution.LocalUniformizationCharts.monomialProperties_of_charP p hk)
+    (letI := Desingularization.PerfectBaseField.of_perfectField k; Desingularization.LogResolution.LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)
   obtain ⟨hE1, -, hE3, hE4⟩ := hC4.2.2.1 g K hE C hCG
   have : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
-  let y := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C (Sum.inr (Sum.inl j))
+  let y := Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C (Sum.inr (Sum.inl j))
   have hy1 : ‖(y : Ω)‖ < 1 := normValuation_lt_iff.1 (C.y_mem j).2
-  have hy0 : (y : Ω) ≠ 0 := fun e => FrobeniusComponents.ne_zero_of_isPBasis (p := p) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))
-    ((Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C).symm (Sum.inr (Sum.inl j))) (Subtype.ext (by
+  have hy0 : (y : Ω) ≠ 0 := fun e => FrobeniusComponents.ne_zero_of_isPBasis (p := p) (Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))
+    ((Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C).symm (Sum.inr (Sum.inl j))) (Subtype.ext (by
       rw [Function.comp_apply, Equiv.apply_symm_apply]; exact e))
   let A : Set ℝ := {s | 0 < s ∧ s < 1 ∧ ShiftsOfRadiusAreGradedTrivial C j s}
   have hub : ∀ s ∈ A, s ≤ ‖(y : Ω)‖ := fun s hs => by
@@ -159,7 +159,7 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
     obtain ⟨Q', rfl⟩ := exists_restrictToCenterRing_eq C Q₀ fun f hf e => by
       have := hs f hf; rw [e, zero_sub, norm_neg, norm_restrictToCenterRing_apply C hP] at this; exact lt_irrefl _ this
     refine ⟨Q', ⟨⟨r, hr1, fun f hf => (h0.1 ⟨f, hf⟩).trans hb⟩, fun i f e => ?_⟩, sameGraded_of_norm_sub_lt C hP hs⟩
-    have : f = toField C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C i) := Subtype.ext e
+    have : f = toField C (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C i) := Subtype.ext e
     rw [this]; exact h0.2 i
   · obtain ⟨θ₀, hθ₀, hN⟩ := hN
     obtain ⟨⟨β, hβ, hS1⟩, hS2⟩ := hS
@@ -179,7 +179,7 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
     set θ' : ℝ := (δ : ℝ)
     obtain ⟨C', hLE, hC'⟩ := hE4 hT (NNReal.sqrt δ) (by
       rw [← NNReal.sqrt_one, NNReal.sqrt_lt_sqrt]; exact hθ'1)
-    have hG'' : C'.IsCenterOfFiniteType g := (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk g K C').2 C hCG hLE
+    have hG'' : C'.IsCenterOfFiniteType g := (Desingularization.LogResolution.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk g K C').2 C hCG hLE
     have hδ : δ < C'.infLogJacobianNorm ^ 2 := by
       rwa [← NNReal.sqrt_sq C'.infLogJacobianNorm, NNReal.sqrt_lt_sqrt] at hC'
     obtain ⟨r₁, hr₁, hr₁1⟩ := exists_between hr1
@@ -216,7 +216,7 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
     obtain ⟨S, hS⟩ := hBa.exists_finset_eq_adjoin_union
     have hSubsetB : ∀ z ∈ S, z ∈ B := fun z hz => hS ▸ Algebra.subset_adjoin (Or.inr hz)
     have e1 := (eventually_all_finset S.attach).2 fun z _ => ev2 ⟨z.1, hBa.le_toSubalgebra (hSubsetB _ z.2)⟩
-    have e2 := eventually_all.2 fun i => ev2 (toField C' (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C' i))
+    have e2 := eventually_all.2 fun i => ev2 (toField C' (Desingularization.LogResolution.LocalUniformizationCharts.coordInRing C' i))
     obtain ⟨s, ⟨h1, h2, h3⟩, hs⟩ := (((e1.and (e2.and (gt_mem_nhds hr1))).filter_mono (nhdsWithin_le_nhds (s := Set.Ioi r))).and
       self_mem_nhdsWithin).exists
     have hs0 : 0 < s := hr0.trans hs

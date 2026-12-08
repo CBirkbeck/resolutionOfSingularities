@@ -12,11 +12,11 @@ namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.Inducti
 
 theorem existsOrthoPBasisOfThick (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.ExistsOrthoPBasisOfThick.{u} k p :=
-  @Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick.{u} k iF iA p iP iC
+  @Desingularization.LogResolution.AlgClosedValuedFields.existsOrthoPBasisOfThick.{u} k iF iA p iP iC
 
 theorem taylorMapBound (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (_ : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.TaylorMapBound.{u} k p :=
-  @Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields.taylorMapBound.{u} k iF iA p iP iC
+  @Desingularization.LogResolution.AlgClosedValuedFields.taylorMapBound.{u} k iF iA p iP iC
 
 theorem existsVirtualCoordinatesPolydisc (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] (hk : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.PrimeFieldInstances.ValuationTrivialOnConstants.{u} k) :
     Desingularization.LogResolution.AlgClosedValuedFields.ExistsVirtualCoordinatesPolydisc.{u} k p :=

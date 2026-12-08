@@ -87,41 +87,40 @@ universe u
 
 namespace TorusGaussPoint
 
-namespace TorusGaussPoint
 
 open scoped NNReal
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {jj : ℕ}
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue (w : LocalSeminorm k K) (x : K) : ℝ≥0 := ⟨w.v x, w.nonneg x⟩
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue (w : LocalSeminorm k K) (x : K) : ℝ≥0 := ⟨w.v x, w.nonneg x⟩
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.coe_nnValue (w : LocalSeminorm k K) (x : K) : (nnValue w x : ℝ) = w.v x := rfl
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.coe_nnValue (w : LocalSeminorm k K) (x : K) : (nnValue w x : ℝ) = w.v x := rfl
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 w.R.zero_mem).2 (fun h => h.2.1 rfl)
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_zero (w : LocalSeminorm k K) : nnValue w 0 = 0 := NNReal.eq (toFun_zero w)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_zero (w : LocalSeminorm k K) : nnValue w 0 = 0 := NNReal.eq (toFun_zero w)
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_mul (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : nnValue w (x * y) = nnValue w x * nnValue w y :=
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_mul (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : nnValue w (x * y) = nnValue w x * nnValue w y :=
   NNReal.eq (w.mul x hx y hy)
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_add_le (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : nnValue w (x + y) ≤ max (nnValue w x) (nnValue w y) := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_add_le (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) : nnValue w (x + y) ≤ max (nnValue w x) (nnValue w y) := by
   have h := w.add x hx y hy
   exact_mod_cast h
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toFun_neg_one (w : LocalSeminorm k K) : w.v (-1) = 1 := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toFun_neg_one (w : LocalSeminorm k K) : w.v (-1) = 1 := by
   have h1 : w.v (-1) * w.v (-1) = 1 := by
     rw [← w.mul _ (w.R.neg_mem w.R.one_mem) _ (w.R.neg_mem w.R.one_mem)]
     simp [w.one]
   have h0 := w.nonneg (-1)
   nlinarith [sq_nonneg (w.v (-1) - 1)]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : nnValue w (-x) = nnValue w x := by
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_neg (w : LocalSeminorm k K) {x : K} (hx : x ∈ w.R) : nnValue w (-x) = nnValue w x := by
   apply NNReal.eq
   show w.v (-x) = w.v x
   rw [show -x = -1 * x by ring, w.mul _ (w.R.neg_mem w.R.one_mem) _ hx, toFun_neg_one, one_mul]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_sum_le (w : LocalSeminorm k K) {ι : Type*} (F : Finset ι) (f : ι → K) (hf : ∀ i ∈ F, f i ∈ w.R) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_sum_le (w : LocalSeminorm k K) {ι : Type*} (F : Finset ι) (f : ι → K) (hf : ∀ i ∈ F, f i ∈ w.R) :
     nnValue w (∑ i ∈ F, f i) ≤ F.sup (fun i => nnValue w (f i)) := by
   classical
   induction F using Finset.induction_on with
@@ -132,7 +131,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hs : ∑ i ∈ F, f i ∈ w.R := Subalgebra.sum_mem _ hF
     exact (nnValue_add_le w (hf a (Finset.mem_insert_self a F)) hs).trans (max_le_max le_rfl (ih hF))
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.nnValue_add_eq_of_lt (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) (h : nnValue w y < nnValue w x) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.nnValue_add_eq_of_lt (w : LocalSeminorm k K) {x y : K} (hx : x ∈ w.R) (hy : y ∈ w.R) (h : nnValue w y < nnValue w x) :
     nnValue w (x + y) = nnValue w x := by
   apply le_antisymm
   · exact (nnValue_add_le w hx hy).trans (max_le le_rfl h.le)
@@ -145,10 +144,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact h3
     · exact absurd h3 (not_le.2 h)
 
-def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.IsHomogeneousDecomposition (G : TorusGrading k K jj) (x : K) (s : Finset (Fin jj → ℤ)) (c : (Fin jj → ℤ) → K) : Prop :=
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.IsHomogeneousDecomposition (G : TorusGrading k K jj) (x : K) (s : Finset (Fin jj → ℤ)) (c : (Fin jj → ℤ) → K) : Prop :=
   (∀ l, c l ∈ G.pc l) ∧ x = ∑ l ∈ s, c l
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.eq_zero_of_iSupIndep_of_sum_eq_zero {ι R M : Type*} [DecidableEq ι] [Ring R] [AddCommGroup M] [Module R M]
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.eq_zero_of_iSupIndep_of_sum_eq_zero {ι R M : Type*} [DecidableEq ι] [Ring R] [AddCommGroup M] [Module R M]
     {P : ι → Submodule R M} (hP : iSupIndep P) (F : Finset ι) (d : ι → M) (hd : ∀ i, d i ∈ P i)
     (hs : ∑ i ∈ F, d i = 0) {i0 : ι} (hi : i0 ∈ F) : d i0 = 0 := by
   have h1 : d i0 = -∑ i ∈ F.erase i0, d i := by
@@ -159,13 +158,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact Submodule.mem_iSup_of_mem i (Submodule.mem_iSup_of_mem (Finset.ne_of_mem_erase hi') (hd i))
   exact (Submodule.disjoint_def.mp (iSupIndep_def.mp hP i0)) _ (hd i0) (by rw [h1]; exact h2)
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.ite_mem_piece (G : TorusGrading k K jj) {s : Finset (Fin jj → ℤ)} {c : (Fin jj → ℤ) → K}
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.ite_mem_piece (G : TorusGrading k K jj) {s : Finset (Fin jj → ℤ)} {c : (Fin jj → ℤ) → K}
     (hc : ∀ l, c l ∈ G.pc l) (l : Fin jj → ℤ) : (if l ∈ s then c l else 0) ∈ G.pc l := by
   split_ifs
   · exact hc l
   · exact zero_mem _
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isHomogeneousDecomposition_unique (G : TorusGrading k K jj) {x : K} {s s' : Finset (Fin jj → ℤ)} {c c' : (Fin jj → ℤ) → K}
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isHomogeneousDecomposition_unique (G : TorusGrading k K jj) {x : K} {s s' : Finset (Fin jj → ℤ)} {c c' : (Fin jj → ℤ) → K}
     (h : IsHomogeneousDecomposition G x s c) (h' : IsHomogeneousDecomposition G x s' c') (l : Fin jj → ℤ) :
     (if l ∈ s then c l else 0) = (if l ∈ s' then c' l else 0) := by
   classical
@@ -180,7 +179,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rw [Finset.mem_union, not_or] at hl
     rw [ite_eq_right hl.1, ite_eq_right hl.2]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.sup_nnValue_eq_sup_ite (w : LocalSeminorm k K) {s U : Finset (Fin jj → ℤ)} (c : (Fin jj → ℤ) → K) (hsU : s ⊆ U) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.sup_nnValue_eq_sup_ite (w : LocalSeminorm k K) {s U : Finset (Fin jj → ℤ)} (c : (Fin jj → ℤ) → K) (hsU : s ⊆ U) :
     s.sup (fun l => nnValue w (c l)) = U.sup (fun l => nnValue w (if l ∈ s then c l else 0)) := by
   apply le_antisymm
   · exact Finset.sup_le fun l hl => Finset.le_sup_of_le (hsU hl) (by rw [ite_eq_left hl])
@@ -191,10 +190,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       exact bot_le
 
 open Classical in
-noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussValue (G : TorusGrading k K jj) (w : LocalSeminorm k K) (x : K) : ℝ≥0 :=
+noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussValue (G : TorusGrading k K jj) (w : LocalSeminorm k K) (x : K) : ℝ≥0 :=
   if h : ∃ s c, IsHomogeneousDecomposition G x s c then h.choose.sup (fun l => nnValue w (h.choose_spec.choose l)) else 0
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussValue_eq_sup (G : TorusGrading k K jj) (w : LocalSeminorm k K) {x : K} {s : Finset (Fin jj → ℤ)} {c : (Fin jj → ℤ) → K}
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussValue_eq_sup (G : TorusGrading k K jj) (w : LocalSeminorm k K) {x : K} {s : Finset (Fin jj → ℤ)} {c : (Fin jj → ℤ) → K}
     (h : IsHomogeneousDecomposition G x s c) : torusGaussValue G w x = s.sup (fun l => nnValue w (c l)) := by
   classical
   have hex : ∃ s c, IsHomogeneousDecomposition G x s c := ⟨s, c, h⟩
@@ -207,7 +206,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   congr 1
   convert isHomogeneousDecomposition_unique G h0 h l
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.isHomogeneousDecomposition_single (G : TorusGrading k K jj) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.isHomogeneousDecomposition_single (G : TorusGrading k K jj) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m) :
     IsHomogeneousDecomposition G g {m} (fun l => if l = m then g else 0) := by
   refine ⟨fun l => ?_, by simp⟩
   show (if l = m then g else 0) ∈ G.pc l
@@ -216,12 +215,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact hg
   · exact zero_mem _
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussValue_of_mem_piece (G : TorusGrading k K jj) (w : LocalSeminorm k K) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussValue_of_mem_piece (G : TorusGrading k K jj) (w : LocalSeminorm k K) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m) :
     torusGaussValue G w g = nnValue w g := by
   rw [torusGaussValue_eq_sup G w (isHomogeneousDecomposition_single G hg)]
   simp
 
-end TorusGaussPoint
 
 end TorusGaussPoint
 

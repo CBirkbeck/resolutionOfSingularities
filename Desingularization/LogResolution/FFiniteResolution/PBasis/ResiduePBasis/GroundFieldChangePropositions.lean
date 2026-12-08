@@ -101,7 +101,7 @@ def ResTrdegEqOfResiduallyIndep : Prop :=
         (∃ m, w (P.coeff m) = 1) ∧ w (MvPolynomial.eval (fun o => Option.elim o g (fun i => (W i : Ω))) P) < 1) →
       Desingularization.AlgebraicIndependentResidues κ' (Desingularization.restrict w L') W ∧ Desingularization.residueTrdeg κ' (Desingularization.restrict w L') = b
 
-def CoefficientFieldExchange : Prop :=
+def _root_.Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.CoefficientFieldExchange : Prop :=
   ∀ (Ω : Type u) [Field Ω] [CharP Ω p] (w : Valuation Ω ℝ≥0) (κ : Subfield Ω) (L : IntermediateField κ Ω),
     (∀ c : κ, c ≠ 0 → w (c : Ω) = 1) →
     ∀ (D : Subalgebra κ Ω), D.FG → (∀ x ∈ D, x ∈ L ∧ w x ≤ 1) → ∀ ρ₀ : ℝ≥0, ρ₀ < 1 →

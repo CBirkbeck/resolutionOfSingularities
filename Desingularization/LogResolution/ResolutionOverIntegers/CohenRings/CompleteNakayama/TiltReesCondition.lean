@@ -35,7 +35,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     TiltReesCondition D.Rb Tb τP τ'P ∧ TiltReesCondition D.Rb Tb τ'P τP := by
   obtain ⟨-, ⟨τ₀, hL⟩, hD, -, -⟩ := hP
   obtain ⟨hiff, hmx⟩ :=
-    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceDistanceOfUniformNear V D.n D.S hAC D.C j j τ₀ τ₀ σ τ' hL hL hD hD hcσ hcτ'
+    Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear V D.n D.S hAC D.C j j τ₀ τ₀ σ τ' hL hL hD hD hcσ hcτ'
   have hsc := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.isNear_self V D.C j
   have hdv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.chartDistance_self V D.C j
   obtain ⟨hTiltUniformlyNear, -⟩ := hiff.1 ⟨hsc, by rw [hdv]; exact one_pos⟩
@@ -60,7 +60,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     hMP
   intro d c hc hci hlt
   obtain ⟨cS, hcS⟩ := Ideal.Quotient.mk_surjective (D.ιb ⟨c, hc⟩)
-  obtain ⟨D0, a, hD0, hdown⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.existsSplitPolynomialApproximatingTilts_of_monicPolynomialsHaveRoots V hAC D.n D.S hAC D.C cS (Mb * d + 1)
+  obtain ⟨D0, a, hD0, hdown⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsSplitPolynomialApproximatingTilts_of_monicPolynomialsHaveRoots V hAC D.n D.S hAC D.C cS (Mb * d + 1)
   obtain ⟨x, y, hxy⟩ := (D.modπ ((Mb * d + 1) * D0)).1 (a ⟨D0 - 1, by omega⟩)
   have AP : ∀ (P : UntiltPoint V Λ K t) (j : D.S →+* WittVector p O), D.IsChartLift V P j →
       ∃ lam : Fin D0 → WittVector p O,
@@ -88,7 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hD₁ : IsDistinguished V (j₁ (D.C.definingEquation p)) := hP₁.2.2.1
   have hsh := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.sharpSurjectiveOfAlgClosed V hAC (j₁ (D.C.definingEquation p)) hD₁
   choose σ hσ using fun i => hsh (j₁ (D.C.coord i))
-  obtain ⟨τ', -, hcτ', hteich⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.everyPointCorrespondsToTilt V D.n D.S hAC D.C j₁ τ₀₁ σ hL₁ hD₁ hσ
+  obtain ⟨τ', -, hcτ', hteich⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt V D.n D.S hAC D.C j₁ τ₀₁ σ hL₁ hD₁ hσ
   obtain ⟨jτ', hjτ', -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsUniqueTeichmullerLift (p := p) (O := O) D.n D.S D.C τ'
   have hS' : DefinesSamePoint j₁ jτ' (D.C.definingEquation p) := hteich jτ' hjτ'
   obtain ⟨τ'P, hτ'P, -, hv', hH', -, -, -⟩ := PB P₁ j₁ hP₁ τ₀₁ hL₁ τ' jτ' hcτ'.1 hjτ' hS'

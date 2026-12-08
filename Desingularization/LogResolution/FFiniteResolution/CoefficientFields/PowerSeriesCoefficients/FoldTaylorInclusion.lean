@@ -748,7 +748,7 @@ open Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegular
 variable {p : ℕ} [Fact p.Prime]
 
 variable (p) in
-def FoldTaylorInclusion {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {K₀ : Set Ω}
+def _root_.Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.FoldTaylorInclusion {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0} {κ₀ : Subfield Ω} {K₀ : Set Ω}
     {n₀ r₀ d₀ : ℕ} {ψ : Ω} (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ.toUniformizationState) : Prop :=
   ∀ x ∈ rc.l1, x ∈ valuationClosure w (adjoinParameterField σ.toUniformizationState rc).toSubfield
 

@@ -11,7 +11,7 @@ theorem valuedFunctionFieldsTrdegLE_of_convergentStableFamily (hExistsConvergent
     (n : ℕ) : HasMonomialChartUniformizationOfTrdegLE k n :=
   TerminalPoints.monomialChartUniformizationOfTerminalPoints k p n fun Ω _ _ _ w _ =>
     terminalPointsExist_of_hasPolynomialFamilyOfNotAbhyankar k (AlgClosedValuedFields.forAllAlgClosedValued_existsTerminalOfUnboundedDerivation p)
-      (fun Ω _ _ _ w => existsTerminalOfBoundedDerivations_of_coefficientField k Ω w hExistsConvergentStableFamily (AlgClosedValuedFields.existsWeierstrassDivisor p) (hCoef Ω w) (AlgClosedValuedFields.forAllAlgClosedValued_existsFinsetDeterminingRanks Ω w))
+      (fun Ω _ _ _ w => existsTerminalOfBoundedDerivations_of_coefficientField k Ω w hExistsConvergentStableFamily (AlgClosedValuedFields.existsWeierstrassDivisor' p) (hCoef Ω w) (AlgClosedValuedFields.forAllAlgClosedValued_existsFinsetDeterminingRanks Ω w))
       (hasOverconvergentFamilyOfHasPolynomialFamily_of_charP (p := p)) hB n Ω w
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields

@@ -29,7 +29,7 @@ theorem stableChartKeepsFamilyOfThick (k : Type u) [Field k] [Desingularization.
   have hGk : IsGaussTuple (normValuation Ω) Lk.val a 1 :=
     isGaussTuple_of_le_carrier L Lk (fun z hz => (hL z).2 (AlgHom.mem_fieldRange.1 hz)) a hG
   have hch := (Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.isNoetherianRing_centerRing_and_small_mem_pow hk (ringExpChar k) C' hT).2
-  obtain ⟨D, hDR, -⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsChartAdjoinGaussUnits (ringExpChar k) hk L C' N a hG.1 fun Q d => by simpa using hG.2 Q d
+  obtain ⟨D, hDR, -⟩ := Desingularization.LogResolution.LocalUniformizationCharts.existsChartAdjoinGaussUnits (ringExpChar k) hk L C' N a hG.1 fun Q d => by simpa using hG.2 Q d
   have hcs : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.centerSubring (normValuation Ω) (C'.R ⊔ Algebra.adjoin (PrimeField Ω) (Set.range a)) = D.R.toSubring := by
     rw [hDR]
     ext x

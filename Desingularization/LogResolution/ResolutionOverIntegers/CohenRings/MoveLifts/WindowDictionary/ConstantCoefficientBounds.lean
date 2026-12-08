@@ -81,7 +81,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hL : IsLift Vp C k τ₀) (hd : IsDistinguished Vp (k (C.definingEquation p))) (hc1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.Corresponds Vp C k s1) (hc2 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.Corresponds Vp C k s2)
     (l : Fin n) (hl : l ∈ C.xs) :
     Vp.v (s2 (C.coord l) - s1 (C.coord l)) ≤ Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C s1) * Vp.v (s1 (C.coord l)) := by
-  obtain ⟨-, h2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceDistanceOfUniformNear Vp n S hAC C k k τ₀ τ₀ s1 s2 hL hL hd hd hc1 hc2
+  obtain ⟨-, h2⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear Vp n S hAC C k k τ₀ τ₀ s1 s2 hL hL hd hd hc1 hc2
   have hsc := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.isNear_self Vp C k
   have h0 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.chartDistance_self Vp C k
   have e := h2 hsc (by rw [h0]; exact zero_lt_one)

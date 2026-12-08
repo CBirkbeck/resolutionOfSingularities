@@ -121,7 +121,7 @@ theorem pthRootInfDistLe_of_henselization (hHBasic : HenselizationIsImmediateIde
 
 end Desingularization.SemistableReduction.ImmediateExtensions
 
-namespace Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+namespace Desingularization.SemistableReduction.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 omit [Desingularization.PerfectBaseField k] in
@@ -130,12 +130,12 @@ theorem forAllAlgClosedValued_pthRootInfDistLe : ForAllAlgClosedValued k fun Ω 
     ImmediateExtensions.HenselizationCompletion.isConjugateIsometric_of_henselization_eq w E p (((ImmediateExtensions.HenselizationClosureDistance.henselizationIsImmediateIdempotent w) F).2.2.2 E hE).2.1
 
 theorem existsAlmostOrthogonalPBasis : ExistsAlmostOrthogonalPBasis k p := existsAlmostOrthogonalPBasis_of_pthRootInfDistLe existsIsometricEmbeddingAlgClosed (forAllAlgClosedValued_pthRootInfDistLe p)
-theorem existsTaylorMapWithHasseBound : ExistsTaylorMapWithHasseBound k p := Desingularization.SemistableReduction.AlgClosedValuedFields.existsTaylorMapWithHasseBound
+theorem existsTaylorMapWithHasseBound' : ExistsTaylorMapWithHasseBound k p := Desingularization.SemistableReduction.AlgClosedValuedFields.existsTaylorMapWithHasseBound
 include p in
-theorem existsWeierstrassDivisor : ExistsWeierstrassDivisor k := Desingularization.SemistableReduction.AlgClosedValuedFields.existsWeierstrassDivisor (p := p)
+theorem existsWeierstrassDivisor' : ExistsWeierstrassDivisor k := Desingularization.SemistableReduction.AlgClosedValuedFields.existsWeierstrassDivisor (p := p)
 
 theorem forAllAlgClosedValued_existsFinsetDeterminingRanks : ForAllAlgClosedValued k fun Ω _ _ w => ExistsFinsetDeterminingRanks k Ω w := fun Ω _ _ _ w L hL =>
   have hw : ImmediateExtensions.IsTrivialOnBase k Ω w := hL.2.1
   existsFinsetDeterminingRanks_of_abhyankarInequality hw (ImmediateExtensions.HenselizationPropositions.abhyankarInequality hw) (ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw) L hL
 
-end Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+end Desingularization.SemistableReduction.AlgClosedValuedFields

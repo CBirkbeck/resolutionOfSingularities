@@ -59,26 +59,26 @@ theorem existsTranslationFamily : ExistsTranslationFamily k Ω := by
     simpa using this.symm
   have hγs : ∀ x, ‖γ.symm x‖ = ‖x‖ := fun x => by rw [← hγ, AlgEquiv.apply_symm_apply]
   have : CharP g p := RingHom.charP g.subtype g.subtype_injective p
-  have hF : IsFFinite g p := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.frobenius_finite_of_isAffineModel hBa
+  have hF : IsFFinite g p := Desingularization.LogResolution.LocalUniformizationCharts.frobenius_finite_of_isAffineModel hBa
   obtain ⟨e₀, ⟨t₀⟩⟩ := exists_taylorDatum p g hF
-  have htr : ∀ x : g, x ≠ 0 → ‖(x : Ω)‖ = 1 := fun x hx => congrArg NNReal.toReal (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.valuation_algebraMap_eq_one_of_isAffineModel hBa x hx)
+  have htr : ∀ x : g, x ≠ 0 → ‖(x : Ω)‖ = 1 := fun x hx => congrArg NNReal.toReal (Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.valuation_algebraMap_eq_one_of_isAffineModel hBa x hx)
   let := algebraOfSubfieldLE g L hgL
   have := adjoinTuple_of_isAffineModel hk hBa hL hgL
   have : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
-  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K z := ⟨fun i e => by have := hG.1 i; rw [e, map_zero] at this; exact (hr i).ne this,
+  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K z := ⟨fun i e => by have := hG.1 i; rw [e, map_zero] at this; exact (hr i).ne this,
     fun F d => by simp only [hG.1]; exact hG.2 F d⟩
-  have hpb := (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple p hGT hL (le_of_eq_adjoinTuple hL) (mem_of_eq_adjoinTuple hL) _ (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))).1
+  have hpb := (Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple p hGT hL (le_of_eq_adjoinTuple hL) (mem_of_eq_adjoinTuple hL) _ (Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))).1
   let τ : ℤ → Fin (C.r + C.c + C.s + m) → MvPolynomial (Fin 1) L := fun σ => Fin.append
-    (fun i => MvPolynomial.C (inclusion (le_of_eq_adjoinTuple hL) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInField C (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C i))) +
-      if Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C i = Sum.inr (Sum.inl j) then MvPolynomial.C (⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩ : L) * ((σ : MvPolynomial (Fin 1) L) * X 0) else 0)
+    (fun i => MvPolynomial.C (inclusion (le_of_eq_adjoinTuple hL) (Desingularization.LogResolution.LocalUniformizationCharts.coordInField C (Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C i))) +
+      if Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C i = Sum.inr (Sum.inl j) then MvPolynomial.C (⟨z i₀, mem_of_eq_adjoinTuple hL i₀⟩ : L) * ((σ : MvPolynomial (Fin 1) L) * X 0) else 0)
     fun i => MvPolynomial.C ⟨z i, mem_of_eq_adjoinTuple hL i⟩
   have hτ : ∀ σ P s, IsIsometricPolydiscPoint (Desingularization.restrict (normValuation Ω) L) P s → ∀ i, shiftActionRingHom hk C j r hL i₀ σ P s
-      (Fin.append (fun i => inclusion (le_of_eq_adjoinTuple hL) ((Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInField C ∘ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C) i)) (fun i => (⟨z i, mem_of_eq_adjoinTuple hL i⟩ : L)) i) =
+      (Fin.append (fun i => inclusion (le_of_eq_adjoinTuple hL) ((Desingularization.LogResolution.LocalUniformizationCharts.coordInField C ∘ Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C) i)) (fun i => (⟨z i, mem_of_eq_adjoinTuple hL i⟩ : L)) i) =
       eval₂ P s (τ σ i) := fun σ P s gp' i => by
     have h := (spec (preservesValuation_of_isIsometricPolydiscPoint hk σ gp').1 (preservesValuation_of_isIsometricPolydiscPoint hk σ gp').2).1
     refine Fin.addCases (fun i => ?_) (fun i => ?_) i
     · simp only [τ, Fin.append_left]
-      refine (h.1.2 (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C i)).trans ?_
+      refine (h.1.2 (Desingularization.LogResolution.LocalUniformizationCharts.finIdxEquiv C i)).trans ?_
       rw [← coe_eval₂Hom, map_add, eval₂Hom_C]
       split_ifs
       · rw [map_mul, map_mul, map_intCast, eval₂Hom_C, eval₂Hom_X']; rfl
@@ -220,6 +220,6 @@ theorem existsTranslationFamily : ExistsTranslationFamily k Ω := by
     exact ⟨0, one_pos, fun f => by simp [add_comm]⟩
   · have := (spec hval (ha1 j₀).le).2 ⟨f, hf⟩ fun e => h (congrArg Subtype.val e)
     rw [← E1] at this; exact this
-  · exact (γK (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInField C i)).trans (s2 i _ rfl)
+  · exact (γK (Desingularization.LogResolution.LocalUniformizationCharts.coordInField C i)).trans (s2 i _ rfl)
 
 end Desingularization.LogResolution.ThickLocalUniformization.TranslationFamilies

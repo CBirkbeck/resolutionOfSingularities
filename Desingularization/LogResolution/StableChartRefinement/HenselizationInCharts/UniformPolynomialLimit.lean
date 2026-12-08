@@ -68,20 +68,20 @@ theorem adjoinTuple_of_isAffineModel {g : Subfield Ω} {A : Subalgebra k Ω} (hA
     letI := algebraOfSubfieldLE g L h; Algebra.EssFiniteType g L := by
   classical
   let := algebraOfSubfieldLE g L h
-  obtain ⟨S, hS⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.exists_overGround_eq_adjoin_finset hk hA
+  obtain ⟨S, hS⟩ := Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.exists_overGround_eq_adjoin_finset hk hA
   let T : Finset Ω := S ∪ Finset.univ.image z
   let D := IntermediateField.adjoin g (T : Set Ω)
   have : Algebra.EssFiniteType g D := IntermediateField.essFiniteType_iff.2 ⟨T, rfl⟩
   have hSK : ∀ x ∈ S, x ∈ K := fun x hx =>
-    (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hS ▸ IntermediateField.subset_adjoin g _ hx)
-  have h1 : D ≤ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g L h := IntermediateField.adjoin_le_iff.2 fun x hx => by
+    (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hS ▸ IntermediateField.subset_adjoin g _ hx)
+  have h1 : D ≤ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g L h := IntermediateField.adjoin_le_iff.2 fun x hx => by
     rcases Finset.mem_union.1 hx with hx | hx
     · exact le_of_eq_adjoinTuple hL (hSK x hx)
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hx; exact mem_of_eq_adjoinTuple hL i
   have h2 : L ≤ D.toSubfield.toIntermediateField fun c => D.algebraMap_mem ⟨_, (bot_le : (⊥ : Subfield Ω) ≤ g) (hk c)⟩ := by
     rw [hL]
     refine sup_le (fun x hx => ?_) (IntermediateField.adjoin_le_iff.2 ?_)
-    · have : x ∈ IntermediateField.adjoin g (S : Set Ω) := hS ▸ (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hx)
+    · have : x ∈ IntermediateField.adjoin g (S : Set Ω) := hS ▸ (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hx)
       exact IntermediateField.adjoin.mono g _ _ (by simp [T]) this
     · rintro _ ⟨i, rfl⟩; exact IntermediateField.subset_adjoin g _ (by simp [T])
   let φ : D →ₐ[g] L :=

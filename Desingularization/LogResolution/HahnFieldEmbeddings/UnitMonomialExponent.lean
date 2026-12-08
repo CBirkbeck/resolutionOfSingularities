@@ -68,7 +68,7 @@ end UnitMonomialExponent
 
 theorem isGaussTuple_unitMonomial {K : IntermediateField k Ω} (C₀ : ValuationChart (normValuation Ω) K) {jT : ℕ} {T : Fin jT → Ω} (hT0 : ∀ i, T i ≠ 0)
     (hG : IsGaussTuple (normValuation Ω) K.val T (fun i => ‖T i‖₊)) (D : MonomialBasisChange C₀.x T) (hu : ∀ o, Sum.elim C₀.x T o ≠ 0) :
-    Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K D.unitMonomial := by
+    Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K D.unitMonomial := by
   classical
   refine ⟨D.unitMonomial_ne_zero hu, fun P d => ?_⟩
   have h1 : ∀ i, normValuation Ω (D.unitMonomial i) = 1 := D.heq1

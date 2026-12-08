@@ -5,7 +5,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -133,4 +133,4 @@ theorem chartIntegrallyClosed_of_charP {k Ω : Type u} [Field k] [Field Ω] [Alg
   rw [← hy, ← ha, hφ]
   exact a.2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

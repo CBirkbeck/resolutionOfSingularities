@@ -108,7 +108,7 @@ theorem support_eq_localizationAt_ker_twistedEval_one [FaithfulSMul k K'] (hC : 
       · exact h
       · exact absurd h hb'
     exact (P.ker _).1 hx0 hU
-  obtain ⟨W, hW, hWd⟩ := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentPresentation.LaurentPresentation.exists_valuationSubalgebra_dominates P.R
+  obtain ⟨W, hW, hWd⟩ := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentPresentation.exists_valuationSubalgebra_dominates P.R
   exact (hX.2 _ hR₀ _ hPX W hW ⟨hdom.1.trans hWd.1, hdom.2.trans hWd.2⟩ hWd).symm
 end LaurentPresentationAt
 end

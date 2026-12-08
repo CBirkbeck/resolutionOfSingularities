@@ -4,9 +4,9 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm
+namespace Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 section
 variable {F : Type u} [Field F] (v : Valuation F ℝ≥0)
@@ -88,7 +88,7 @@ theorem charP_field_of_charP (Ω : Type u) [Field Ω] [Algebra k Ω] (F : Type u
 
 variable {F : Type u} [Field F] [Algebra k F] (v : Valuation F ℝ≥0)
 
-theorem valuation_le_one_of_isUniformlyClose {C : ValuationChart w K} {P Q : C.R →ₐ[k] F} (hP : ∀ f, v (P f) ≤ 1) (h : IsUniformlyClose v C P Q) (f : C.R) :
+theorem valuation_le_one_of_isUniformlyClose {C : ValuationChart w K} {P Q : C.R →ₐ[k] F} (hP : ∀ f, v (P f) ≤ 1) (h : IsUniformlyClose' v C P Q) (f : C.R) :
     v (Q f) ≤ 1 := by
   obtain ⟨θ, hθ, h⟩ := h
   have e : Q f = P f + (Q f - P f) := by ring
@@ -96,7 +96,7 @@ theorem valuation_le_one_of_isUniformlyClose {C : ValuationChart w K} {P Q : C.R
   exact (v.map_add _ _).trans (max_le (hP f) ((h f).trans hθ.le))
 
 theorem valuation_sub_le_of_coordInRing_sub_le [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) {C : ValuationChart w K}
-    {P Q : C.R →ₐ[k] F} (hP : ∀ f, v (P f) ≤ 1) (hU : IsUniformlyClose v C P Q) (δ : ℝ≥0)
+    {P Q : C.R →ₐ[k] F} (hP : ∀ f, v (P f) ≤ 1) (hU : IsUniformlyClose' v C P Q) (δ : ℝ≥0)
     (ht : ∀ i, v (Q (coordInRing C i) - P (coordInRing C i)) ≤ δ) (f : C.R) : v (Q f - P f) ≤ δ := by
   let := toNormedField v
   have := isUltrametricDist_toNormedField v
@@ -162,11 +162,11 @@ theorem exists_eq_mul_prod_pow_of_isMonomial (hM : MonomialProperties k Ω w) (C
   rw [SubmonoidClass.coe_pow, ← zpow_natCast, Int.toNat_of_nonneg (ha i)]
   rfl
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm
+end Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
 theorem nearPointLipschitz_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [CharP Ω p] (hS : ChartCoordsSpanPBasis k Ω w) (hM : MonomialProperties k Ω w) : NearPointLipschitz k Ω w := by
@@ -209,4 +209,4 @@ theorem nearRestrictOfLE_of_nearPointLipschitz (hL : NearPointLipschitz k Ω w) 
     simp only [map_one, mul_one]
     exact h1 _
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

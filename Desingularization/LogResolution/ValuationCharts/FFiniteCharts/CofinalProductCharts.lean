@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -256,4 +256,4 @@ theorem existsProductChartCofinal_of_existsProductChart (hP : ExistsProductChart
       rw [hx]; exact hGD a (Finset.mem_insert_self _ _)
   exact ValuationChart.HasMonomialDenIn.trans (fun g hg => (hD g).1 (hle hg)) h1
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

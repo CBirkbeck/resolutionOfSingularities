@@ -188,7 +188,7 @@ theorem image_sharpClosure_subset_of_isTwist (htr : ∀ c : κ, c ≠ 0 → ‖(
       · exact h1 b
   exact mem_sharpClosure_of_coeffs_subset_sharpClosure (fun _ hx => hx) key (.inl j)
 
-theorem sharpClosureProperties (κ : Subfield Ω) [CharP κ p] (t : TaylorDatum κ p e) : SharpClosureProperties κ t := by
+theorem sharpClosureProperties (κ : Subfield Ω) [CharP κ p] (t : TaylorDatum κ p e) : HasSharpClosureProperties κ t := by
   intro L hκ htr
   refine ⟨⟨sharpClosureSubfield κ L, rfl⟩, fun z hz => mem_sharpClosure_of_mem hz, fun g S hg hcl hS hσ hχ => image_sharpClosure_subset_of_isTwist htr t _ hσ g hg hχ ?_⟩
   have : L ≤ (sharpClosureSubfield κ L).comap g.toRingHom := by

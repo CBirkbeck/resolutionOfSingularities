@@ -10,7 +10,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -21,7 +21,7 @@ theorem isValuationLocal_centerRing (C : ValuationChart (normValuation Ω) K) : 
   ⟨fun _ hf => normValuation_le_one_iff.1 (C.valuation_le_one hf), fun _ hf h => C.inv_mem hf (normValuation_eq_one_iff.2 h)⟩
 
 theorem isNoetherianRing_centerRing_and_small_mem_pow (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) :
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) :
     IsNoetherianRing C.R.toSubring ∧ ∀ N : ℕ, ∃ ε : ℝ, 0 < ε ∧ ∀ a : C.R.toSubring, ‖(a : Ω)‖ < ε → a ∈ normLtOneIdeal C.R.toSubring ^ N := by
   refine isNoetherianRing_and_chevalley_of_isThickPBasisRing (p := p) K.toSubfield (Desingularization.restrict (normValuation Ω) K) (fun _ => rfl) _ _ (isThickPBasisRing_comap_chartRing p hk C hT) ?_ (isValuationLocal_centerRing C).le
   ext x
@@ -59,7 +59,7 @@ theorem centerRing_over_subfield_of_le (hk : ∀ c : k, algebraMap k Ω c ∈ (�
   rw [this]; exact key g hg
 
 theorem isChartRing_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsChartRing κ C.R.toSubring :=
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsChartRing κ C.R.toSubring :=
   have hκ : κ.toSubring ≤ C.R.toSubring := (isBoundedAlgebraOverGround_centerRing (p := p) hG).gr
   isChartRing_of_isNoetherianRing hκ (isValuationLocal_centerRing C) (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).1 (centerRing_over_subfield_of_le hk hG hκ) (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).2
 
@@ -70,7 +70,7 @@ noncomputable def coordInClosure (C : ValuationChart (normValuation Ω) K) (i : 
 variable [CompleteSpace Ω]
 
 theorem isClosureCompletion_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : letI := isLocalRing_chartRing C
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : letI := isLocalRing_chartRing C
     ValuationClosure.IsClosureCompletion (normValuation Ω) C.R.val.toRingHom (centerRingClosure C).subtype (toCenterRingClosure C) (paramInRing C) := by
   let := isLocalRing_chartRing C
   have hm : normLtOneIdeal C.R.toSubring = Ideal.span (Set.range (paramInRing C)) := by
@@ -100,7 +100,7 @@ structure IsNoetherianLocalClosure (p : ℕ) (C : ValuationChart (normValuation 
   res : ∀ s : centerRingClosure C, ∃ r : C.R, ‖(s : Ω) - r‖ < 1
 
 theorem isNoetherianLocalClosure_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsNoetherianLocalClosure p C := by
+    (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsNoetherianLocalClosure p C := by
   let := isLocalRing_chartRing C
   have h := isClosureCompletion_centerRing hk p C hT
   have := C.isNoetherianRing_centerRing hk
@@ -215,14 +215,14 @@ theorem mem_centerRingClosure_of_mem_localHenselization (C : ValuationChart (nor
   exact completionImage_subset_closure (isValuationLocal_centerRing C).le hN (henselValues_subset_completionImage (isValuationLocal_centerRing C).le hN hz)
 
 theorem div_mem_localHenselization_of_mem_closure (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z b : Ω} (hz : z ∈ localHenselization κ C.R) (hb : b ∈ localHenselization κ C.R)
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z b : Ω} (hz : z ∈ localHenselization κ C.R) (hb : b ∈ localHenselization κ C.R)
     (hq : z / b ∈ centerRingClosure C) : z / b ∈ localHenselization κ C.R := by
   rw [localHenselization_centerRing_eq_henselValues] at hz hb ⊢
   exact div_mem_henselValues_of_mem_completionImage (isChartRing_centerRing hk p hG hT) hz hb
     (closure_subset_completionImage (isValuationLocal_centerRing C).le (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).1 (isNoetherianRing_centerRing_and_small_mem_pow hk p C hT).2 hq)
 
 theorem div_mem_localHenselization_of_denominator_mem (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
-    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z μ : Ω} (hz : z ∈ localHenselization κ C.R) (hμ : μ ∈ K)
+    {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ) (hT : Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K) {z μ : Ω} (hz : z ∈ localHenselization κ C.R) (hμ : μ ∈ K)
     (hq : z / μ ∈ centerRingClosure C) : z / μ ∈ localHenselization κ C.R := by
   have H : IsBoundedAlgebraOverGround p κ C.R := isBoundedAlgebraOverGround_centerRing hG
   obtain ⟨g, hg, h, hh, h0, rfl⟩ := C.exists_eq_div hμ

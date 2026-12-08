@@ -4,7 +4,7 @@ open scoped NNReal
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer.ThicknessInvariance
 
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 
 universe u
 
@@ -39,7 +39,7 @@ end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussEx
 
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer
 
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions
 
 universe u
 

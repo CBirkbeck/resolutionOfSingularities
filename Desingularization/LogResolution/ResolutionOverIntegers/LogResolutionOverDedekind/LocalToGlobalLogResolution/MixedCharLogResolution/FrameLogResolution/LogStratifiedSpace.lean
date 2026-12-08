@@ -15,7 +15,7 @@ def MonomialsAreChartMonomialsUpToUnits (π : IdealSheaf k K) (V : PointSpace k 
     (Q : AddSubmonoid (Fin r → ℤ)) : Prop :=
   ∀ R' ∈ V, R ≤ R' → ∀ m ∈ boundaryMonoid π R', ∃ b ∈ Q, IsUnitIn R' (m / Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b)
 
-structure LogStratifiedSpace (πb : IdealSheaf k K) (V : PointSpace k K) : Prop where
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.LogStratifiedSpace (πb : IdealSheaf k K) (V : PointSpace k K) : Prop where
   var : IsNormalVariety V
   idl : IsCoherentIdeal V πb
   good : ∀ R ∈ V, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLogRegular πb R

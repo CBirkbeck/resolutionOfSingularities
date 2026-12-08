@@ -5,7 +5,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -182,4 +182,4 @@ theorem isPBasis_append_and_isThick_iff_of_isGaussTuple (p : ℕ) [Fact p.Prime]
     refine (IntermediateField.mem_adjoin_range_iff K _ f).2 ⟨P, Q, Subtype.ext ?_⟩
     rw [h, ← hev, ← hev]; rfl
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

@@ -7,10 +7,10 @@ namespace Desingularization.SemistableReduction.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 include p in
-theorem AlgClosedValuedFields.existsConvergentStableFamily : ExistsConvergentStableFamily k := existsConvergentStableFamily_of_pBasis_of_taylor (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.existsTaylorMapWithHasseBound p)
+theorem existsConvergentStableFamily : ExistsConvergentStableFamily k := existsConvergentStableFamily_of_pBasis_of_taylor (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.existsTaylorMapWithHasseBound' p)
 
 include p in
-theorem AlgClosedValuedFields.forAll_existsCoefficientField : ForAllAlgClosedValued k fun Ω _ _ w => ExistsCoefficientField k Ω w := fun Ω _ _ _ w L hL =>
+theorem forAll_existsCoefficientField : ForAllAlgClosedValued k fun Ω _ _ w => ExistsCoefficientField k Ω w := fun Ω _ _ _ w L hL =>
   have hw : ImmediateExtensions.IsTrivialOnBase k Ω w := hL.2.1
   existsCoefficientField_of_existsAlmostOrthogonalPBasis hw (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (ImmediateExtensions.HenselizationPropositions.derivationExtendsToSeparable hw) (ImmediateExtensions.HenselizationPropositions.henselizationIsImmediateIdempotent hw) L hL
 

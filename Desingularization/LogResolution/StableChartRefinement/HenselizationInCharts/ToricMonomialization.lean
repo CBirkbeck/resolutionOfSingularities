@@ -6,7 +6,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization.henselValues Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -222,7 +222,7 @@ theorem exists_finset_mem_localHenselization_adjoin (_ : ∀ c : k, algebraMap k
 
 omit [IsAlgClosed Ω] in
 theorem henselizationEventuallyInChart (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω))
-    (hO : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LocalUniformizationIffMonomialCharts k Ω (normValuation Ω)) : HenselizationEventuallyInChart k Ω := by
+    (hO : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationIffMonomialCharts k Ω (normValuation Ω)) : HenselizationEventuallyInChart k Ω := by
   classical
   intro κ K hnt hE N b hG z hz h1 C hC
   have H : IsBoundedAlgebraOverGround p κ C.R := isBoundedAlgebraOverGround_centerRing hC

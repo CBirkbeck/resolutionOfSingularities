@@ -90,7 +90,7 @@ theorem unipotentDenseOrbitIsPolynomial_of_existsOneParameterSubgroup (hU : Woun
 theorem fibersUnderBaseChange : FibersUnderBaseChange k p := fibersUnderBaseChange_of_finiteSeparableCommonZeros (Desingularization.NonarchimedeanAnalysis.finiteSeparableCommonZeros_of_perfectBaseField (k := k) (p := p))
 theorem tangentIsHomogeneousPolydisc : TangentIsHomogeneousPolydisc k p :=
   tangentIsHomogeneousPolydisc_of_thickOfPowMem (tangentSystemIsFiberSystem k p) (fiberSystemBaseChangeAndVolume k p) (fiberSystemHomogeneous k p) isometryExtends (existsBigIsometricExtension k)
-    (ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.AlgClosedValuedFields.existsOrthoPBasisOfThick p))
+    (ArtinSchreierFlows.thickOfPowMem_of_existsOrthoPBasisOfThick (AlgClosedValuedFields.existsOrthoPBasisOfThick p))
 theorem quotientIsTower : QuotientIsTower k p := quotientIsTower_of_orderPAutIsTranslation k p orderPAutIsTranslation
 theorem existsInvariantDescentLevel_via_quotientIsTower : DeckTransformations.ExistsInvariantDescentLevel k p := existsInvariantDescentLevel_of_orderPAutIsTranslation k p orderPAutIsTranslation
 theorem existsFlatDescentLevel_of_firstBreakFiniteDeckGroup (hB : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) : DeckTransformations.ExistsFlatDescentLevel k p :=

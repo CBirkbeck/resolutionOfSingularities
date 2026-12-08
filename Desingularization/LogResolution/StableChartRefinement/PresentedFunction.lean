@@ -124,7 +124,7 @@ theorem presentedFunction_mem_and_point_apply_eq {κ : Subfield Ω} {L : Interme
     ∃ h : F ((S.val : S →+* Ω).comp ψ) ∈ S, σ ⟨_, h⟩ = F ((σ : S →+* Ω).comp ψ) := by
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     obtain ⟨p, _, _, hk⟩ := exists_prime_charP_and_algebraMap_mem_bot k Ω
-    exact Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness.valuation_algebraMap_eq_one_of_ne_zero hk p c hc
+    exact Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness.valuation_algebraMap_eq_one_of_ne_zero hk p c hc
   have hm : F ((S.val : S →+* Ω).comp ψ) ∈ S := by
     rw [← SetLike.mem_coe, hS]
     exact (henselianFunctionValuesMemHenselization hw κ L C hG A gA I F a₀ _ hF (fun z => by rw [← hS]; exact (ψ z).2) hψ hl).1

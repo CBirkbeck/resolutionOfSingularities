@@ -15,7 +15,7 @@ theorem exists_mem_piece_of_mem_of_inv_mem {k K : Type u} [CommRing k] [Field K]
     {A : Subalgebra k K} (hA : G.IsHomogeneous A) {x : K} (h0 : x ≠ 0) (hx : x ∈ A) (hi : x⁻¹ ∈ A) : ∃ l, x ∈ G.pc l := by
   have h : ∀ y ∈ A, y ∈ ⨆ l, G.pc l := fun _ hy =>
     (le_trans hA (iSup_mono fun l => (inf_le_left : G.pc l ⊓ _ ≤ G.pc l))) hy
-  exact TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_mem_piece_of_mul_eq_one G (h x hx) (h _ hi) (mul_inv_cancel₀ h0)
+  exact TiltIdealTransfer.TorusGaussPoint.exists_mem_piece_of_mul_eq_one G (h x hx) (h _ hi) (mul_inv_cancel₀ h0)
 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
   {Vp : PerfectCompleteValuation p O} {Λ kb : Type u} [CommRing Λ] [Field kb] {red : Λ →+* kb} {mt : ℕ} {t : Fin mt → Λ} {KV : Type u}

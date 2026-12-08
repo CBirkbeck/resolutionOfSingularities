@@ -7,7 +7,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 namespace DerivationTransport
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -260,10 +260,10 @@ theorem jacobian_det_mem_centerRing_and_isMonomial [Desingularization.LogResolut
     exact sub_mem (hDA j _ (hβt l)) (mul_mem (R₁.coords_mem l) (hDA j _ (hβA l)))
   have hNβ : (∏ j, β (e j) * R₁.logNormalizer (e j)) * Nm.det ∈ R₁.R := by
     rw [← Matrix.det_mul_row]
-    exact Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.det_mem_subalgebra _ _ fun i j => hBent i (e j)
+    exact Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.det_mem_subalgebra _ _ fun i j => hBent i (e j)
   have hβprod : R₁.IsMonomial (∏ j, β (e j) * R₁.logNormalizer (e j)) :=
     ValuationChart.IsMonomial.prod _ fun j _ => (hβM _).mul (isMonomial_logNormalizer R₁ _)
-  have hMmem : M.det ∈ R₁.R := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.det_mem_subalgebra _ _ fun i j => hA i (e j)
+  have hMmem : M.det ∈ R₁.R := Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.det_mem_subalgebra _ _ fun i j => hA i (e j)
   have hMono : R₁.IsMonomial (M.det * ((∏ j, β (e j) * R₁.logNormalizer (e j)) * Nm.det)) := by
     rw [mul_left_comm, hdet, mul_one]; exact hβprod
   exact ⟨hMmem, (hChartMonomialProperties Qb.fieldRange R₁).2.1 _ hMmem _ hNβ hMono⟩

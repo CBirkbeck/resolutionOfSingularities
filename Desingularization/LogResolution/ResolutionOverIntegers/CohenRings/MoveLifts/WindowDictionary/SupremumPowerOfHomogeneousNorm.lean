@@ -31,7 +31,7 @@ theorem hasSupremumPowOfHomogeneousIdealNorm_of_finiteNormalization (hA0 : Supre
   have hFO : FrameOfHomogeneousOpen Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.frameOfHomogeneousOpen Λ hB hFN
   have hFrameOfOpenTubeEq : FrameOfOpenTubeEq Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.frameOfOpenTubeEq Λ hB hFN
   have hIcl : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IntegralClosureProperties Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.integralClosureProperties Λ hB
-  have hGl : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsIdealOfLocalRootsOfMaxNorm Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.existsIdealOfLocalRootsOfMaxNorm Λ
+  have hGl : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsIdealOfLocalRootsOfMaxNorm Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsIdealOfLocalRootsOfMaxNorm Λ
   have hBE : TubeCoveredByUntiltPoints Vp t F := hP.2.2.2.2.2.1
   have hAC : MonicPolynomialsHaveRoots Vp := hP.2.2.2.2.2.2
   obtain ⟨d, J0, hd, hJ0, hJ0c, hJ0eq⟩ := idealOfLocalChartData_of_existsIdealOfLocalRootsOfMaxNorm Λ hPt hM hVar hFO hFrameOfOpenTubeEq hGl K Vp t F V
@@ -57,7 +57,7 @@ theorem hasSupremumPowOfHomogeneousIdealNorm_of_finiteNormalization (hA0 : Supre
   have hInv' : F'.G.IsCoveredByHomogeneousCharts F'.X := by rw [hGG]; exact hW.2.2.1
   have hcos' : IsCosupportedIn F'.X J0 (pullback F'.X F'.π) :=
     fun R' hR' f hf => hJ0c R' hR' (pullback_pullback_subset _ _ _ _ (by rw [hπ] at hf; exact hf))
-  have key := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.integralClosureInvariantOfNormBound_of_finiteNormalization (V := Vp) (Λ := Λ) (κ := κ) (hB := hB) (hFN := hFN) hAC hP.2.2.1 K j F' F'.X J0
+  have key := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.integralClosureInvariantOfNormBound_of_finiteNormalization (V := Vp) (Λ := Λ) (κ := κ) (hB := hB) (hFN := hFN) hAC hP.2.2.1 K j F' F'.X J0
     (hFp'.trans hP.1) hsc' ⟨subset_rfl, hVW.2⟩ hInv' hJ0 hcos'
   rw [hGG] at key
   apply key

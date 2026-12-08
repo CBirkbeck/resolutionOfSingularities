@@ -6,7 +6,7 @@ open IntermediateField Filter Topology
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.ThickLocalUniformization
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 theorem exists_isGaussPoint_fin_one {c : Cardinal.{u}} (hBig : IsCardinalSaturated k Ω c) {L : IntermediateField k Ω}
@@ -18,7 +18,7 @@ open Desingularization.LogResolution.FormalFlows.TranslationAutomorphism.Bounded
 theorem radius_spec_of_isLocalRingOfFiniteType [Desingularization.PerfectBaseField k] [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] [CharP Ω p]
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {c : Cardinal.{u}} (hBig : IsCardinalSaturated k Ω c) (L : IntermediateField k Ω)
     (hL : max (Cardinal.mk L) Cardinal.aleph0 < c) (κ : Subfield Ω) (A : PowerSeriesFlow L) (hA : A.IsLocalRingOfFiniteType κ) :
-    A.IsNormNonincreasingOnDisc A.radius ∧ (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) L → HasLocalMonomialization κ (normValuation Ω) L → 0 < A.radius) ∧
+    A.IsNormNonincreasingOnDisc A.radius ∧ (Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) L → HasLocalMonomialization κ (normValuation Ω) L → 0 < A.radius) ∧
     (0 < A.radius → ∀ g : ℝ≥0, 1 < g → ∃ S : Finset L, ∀ (Q : L →ₐ[k] Ω) (L' : IntermediateField k Ω) (hQ : Q.fieldRange = L')
       (A' : PowerSeriesFlow L'), A.IsTransport Q hQ A' → (∀ f ∈ S, ‖Q f‖ = ‖(f : Ω)‖) → A'.radius < A.radius * g) ∧
     (A.IsTightAt A.radius → ∃ S : Finset L, ∀ (Q : L →ₐ[k] Ω) (L' : IntermediateField k Ω) (hQ : Q.fieldRange = L')

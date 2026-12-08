@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -252,4 +252,4 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
   · rintro κ ⟨B₁, hB₁, h⟩
     exact haff κ B₁ hB₁ (SetLike.coe_injective (h.trans (coe_centerSubalgebra (w := w) B₁).symm))
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

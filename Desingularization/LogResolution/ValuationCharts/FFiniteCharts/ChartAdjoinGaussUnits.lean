@@ -5,7 +5,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -176,4 +176,4 @@ theorem rationalRank_eq_and_residueIntegral_of_optionFrame_basis {K : Intermedia
       fun _ => by have := hm none; rwa [hu] at this⟩
   exact ⟨hrk, hResidueIntegral, hPB⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

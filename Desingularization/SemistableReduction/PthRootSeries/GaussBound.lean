@@ -11,7 +11,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 
-def GaussBound (f : PowerSeries P) (r s : ℝ) : Prop := ∀ n, ‖PowerSeries.coeff n f‖ * r ^ n ≤ s
+def _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.GaussBound (f : PowerSeries P) (r s : ℝ) : Prop := ∀ n, ‖PowerSeries.coeff n f‖ * r ^ n ≤ s
 
 omit [IsUltrametricDist P] in
 lemma norm_coeff_le_one_of_coeffsNormLeOne {f : PowerSeries P} (hf : CoeffsNormLeOne f) (n : ℕ) : ‖PowerSeries.coeff n f‖ ≤ 1 :=

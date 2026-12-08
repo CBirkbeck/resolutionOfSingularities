@@ -9,7 +9,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 namespace DerivationValuationBounds
 section
@@ -65,7 +65,7 @@ theorem valuation_logJacobian_eq_one (hD : ExistsUniqueDualDerivations k Ω w) (
     rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases h : j = l
     · subst h
-      simp [Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
+      simp [Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero]
     · simp [h]
   have hdet : A₀.det * B₀.det = 1 := by rw [← det_transpose A₀, ← det_mul, hAB, det_one]
   have hA : w A₀.det ≤ 1 := C'.valuation_le_one (det_mem_subalgebra _ _ fun i j => derivMatrix_entry_mem_centerRing hD C C' hle.centerRing_le hle.2 hd' i (e j))
@@ -73,7 +73,7 @@ theorem valuation_logJacobian_eq_one (hD : ExistsUniqueDualDerivations k Ω w) (
     have := valuation_det_le_pow_card (w := w) B₀ 1 fun i l => by
       show w (d i (LogJacobian.coordInField C' (e l)) / C'.logNormalizer (e l)) ≤ 1
       rw [map_div₀]
-      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
+      have hn : 0 < w (C'.logNormalizer (e l)) := (Valuation.pos_iff w).2 (Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian.logNormalizer_ne_zero C' _)
       rw [div_le_one₀ hn]
       exact (valuation_derivation_le_of_le_on_centerRing C i (hR d hd i) _).trans (valuation_coords_le_logNormalizer C' (e l))
     simpa using this

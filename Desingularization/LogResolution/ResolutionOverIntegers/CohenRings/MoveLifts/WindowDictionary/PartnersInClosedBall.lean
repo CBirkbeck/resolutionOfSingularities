@@ -69,7 +69,7 @@ theorem partnersInClosedBall (p : ℕ) [Fact p.Prime] (Λ kb : Type u) [CommRing
   have hLQ2' := hLQ2
   obtain ⟨-, ⟨τ₀, hlP⟩, hdP, -, -⟩ := hLP'
   obtain ⟨-, ⟨τ₀', hlQ⟩, hdQ, -, -⟩ := hLQ2'
-  have hCD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceDistanceOfUniformNear (V := Vp) D.n D.S hAC D.C jP jQ2 τ₀ τ₀' τ₁ τ₂ hlP hlQ hdP hdQ hC₁ hC₂
+  have hCD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceDistanceOfUniformNear (V := Vp) D.n D.S hAC D.C jP jQ2 τ₀ τ₀' τ₁ τ₂ hlP hlQ hdP hdQ hC₁ hC₂
   have hdB := tiltDist_eq_zero_of_coord_eq (Vp := Vp) D.C ht
   obtain ⟨hsc, hlt⟩ := hCD.1.2 ⟨hNB, by rw [hdB]; exact zero_lt_one⟩
   have hmax := hCD.2 hsc hlt

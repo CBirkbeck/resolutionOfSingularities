@@ -6,7 +6,7 @@ open scoped NNReal
 universe u
 
 namespace Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.FFiniteRings.SharpClosureProperties
 open Desingularization.LogResolution.PushedBall (normValuation adjoinTuple IsGaussTuple)
 
 section
@@ -39,7 +39,7 @@ def HenselizationClosureProperties : Prop := ∀ (κ : Subfield Ω) (K : Interme
   ∀ (lam : κ →+* Ω), (∃ ρ : ℝ, ρ < 1 ∧ ∀ c : κ, ‖lam c - c‖ ≤ ρ) → (∀ c, lam c ∈ localHenselization κ C.R) →
     ∀ B : Subalgebra k Ω, (B : Set Ω) ⊆ localHenselization κ C.R → localHenselization lam.fieldRange B ⊆ localHenselization κ C.R
 
-def HenselizationPointExtension : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω) (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType κ → Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K →
+def HenselizationPointExtension : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω) (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType κ → Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K →
   ∀ (S : Subalgebra k Ω) (h : C.R ≤ S), (S : Set Ω) = localHenselization κ C.R →
   (∀ π : C.R →ₐ[k] Ω, IsValuationPoint C.R ![] π → ∃! π' : S →ₐ[k] Ω, IsValuationPoint S ![] π' ∧ π'.comp (Subalgebra.inclusion h) = π) ∧
   (∀ π' : S →ₐ[k] Ω, IsValuationPoint S ![] π' → ∀ ρ' : S →ₐ[k] Ω, IsValuationPoint S ![] ρ' →
@@ -68,7 +68,7 @@ def ToricMonomializationOnBall : Prop := ∀ (K : IntermediateField k Ω) (C : V
   (∀ p ∈ s₂, ∀ π, IsInUnitBall C.R C.x π → ‖π p.1‖ ≤ ‖laurentMonomial C.x p.2‖) →
   ∃ C' : ValuationChart (normValuation Ω) K, IsToricRefinement C C' ∧ (∀ g ∈ s₁, C'.IsAdaptedMonomial (g : Ω)) ∧ ∀ p ∈ s₂, (p.1 : Ω) / laurentMonomial C.x p.2 ∈ C'.R
 
-def ExistsStableToricRefinementOfBounds : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω) (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType κ → Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K →
+def ExistsStableToricRefinementOfBounds : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω) (C : ValuationChart (normValuation Ω) K), C.IsCenterOfFiniteType κ → Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K →
   ∀ (A : Subalgebra k Ω) (N : ℕ) (a : Fin N → Ω) (S : Subalgebra k Ω) (n : ℕ) (g : Fin n → Ω ≃ₐ[k] Ω),
   IsGaussTuple (normValuation Ω) K.val a 1 → C.HasMonomialDenominators A → (S : Set Ω) = localHenselization κ (C.R ⊔ Algebra.adjoin k (Set.range a)) →
   (∀ t, (∀ z, ‖g t z‖ = ‖z‖) ∧ (∀ i, g t (a i) = a i) ∧ IsUniformlyNearIdOn κ (g t)) →
@@ -94,7 +94,7 @@ def StabilityCriteria : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k 
 def ExistsChartDescent : Prop := ∀ (κ : Subfield Ω) (K : IntermediateField k Ω) (A₁ A₂ : Subalgebra k Ω) (C₂ : ValuationChart (normValuation Ω) K)
   (ϑ : K →ₐ[k] Ω) (hκ : ∀ c : κ, (c : Ω) ∈ K) (κ' : Subfield Ω) (C' : ValuationChart (normValuation Ω) ϑ.fieldRange),
   (∀ z, z ∈ κ' ↔ ∃ c : κ, ϑ ⟨c, hκ c⟩ = z) → (∃ ρ : ℝ, ρ < 1 ∧ ∀ c : κ, ‖ϑ ⟨c, hκ c⟩ - c‖ ≤ ρ) →
-  Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K → Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) ϑ.fieldRange → 0 < C'.r →
+  Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) K → Desingularization.LogResolution.LocalUniformizationCharts.IsThick (normValuation Ω) ϑ.fieldRange → 0 < C'.r →
   IsAffineModel κ (normValuation Ω) K A₁ → IsAffineModel κ (normValuation Ω) K A₂ → (C₂.R : Set Ω) = centerLocalization (normValuation Ω) A₂ → C'.IsCenterOfFiniteType κ' →
   (∀ f : K, (f : Ω) ∈ A₁ → ϑ f ∈ localHenselization κ C₂.R) →
   (∀ f ∈ A₂, f ∈ localHenselization κ' C'.R) → (∀ f ∈ C₂.R, ‖f‖ < 1 → f / ∏ i, C'.x i ∈ localHenselization κ' C'.R) →

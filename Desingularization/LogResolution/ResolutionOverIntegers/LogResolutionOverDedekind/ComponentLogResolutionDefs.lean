@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 
 open Desingularization.LogResolution.ExistenceOfResolution Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 
-def ComponentLogResolution (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
+def _root_.Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution (A : Type u) [CommRing A] [IsLocalRing A] : Prop :=
   ∀ (X : Scheme.{u}) (f : X ⟶ Spec (CommRingCat.of A)), IsIntegral X → IsNormalScheme X → IsProjectiveOver f →
     interior (closedFiber f) = ∅ → (∀ x : X, x ∉ closedFiber f → IsRegularLocalRing (X.presheaf.stalk x)) →
     ∀ (m : ℕ) (D : Fin m → TopologicalSpace.Closeds X), (∀ i, closure ((D i : Set X) \ closedFiber f) = D i) →

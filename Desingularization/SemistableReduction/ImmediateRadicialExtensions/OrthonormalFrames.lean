@@ -150,10 +150,10 @@ theorem exists_graded_pBasis (k : Type u) [iF : Field k] [iA : Desingularization
   @Desingularization.SemistableReduction.AlgClosedValuedFields.exists_residuallyIndependent_family.{u} k iF iA p iP iC
 theorem exists_almostOrthogonal_pBasis (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsAlmostOrthogonalPBasis.{u} k iF p :=
-  @Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis.{u} k iF iA p iP iC
+  @Desingularization.SemistableReduction.AlgClosedValuedFields.existsAlmostOrthogonalPBasis.{u} k iF iA p iP iC
 theorem exists_taylorMapWithHasseBound (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsTaylorMapWithHasseBound.{u} k iF p :=
-  @Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.existsTaylorMapWithHasseBound.{u} k iF iA p iP iC
+  @Desingularization.SemistableReduction.AlgClosedValuedFields.existsTaylorMapWithHasseBound'.{u} k iF iA p iP iC
 theorem exists_virtualCoordinates (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.AlgClosedValuedFields.ExistsVirtualCoordinates.{u} k iF p :=
   @Desingularization.SemistableReduction.AlgClosedValuedFields.existsVirtualCoordinates_of_existsTaylorMap.{u} k iF iA p iP iC (exists_almostOrthogonal_pBasis.{u} k p) (exists_taylorMapWithHasseBound.{u} k p)
@@ -585,7 +585,7 @@ theorem polyAct_of_infiniteDecks (k : Type u) [iF : Field k] [iA : Desingulariza
   @Desingularization.SemistableReduction.AnalyticFrames.polyActOfInfiniteDecks_of_deckGroup.{u} k iF p iP iC (exists_frameSetting_of_tangentSetting.{u} k p) (residue_points_countable_of_hull.{u} k p) (tensor_isometric.{u} k p) (residue_constant.{u} k p) (forall_frame_ball.{u} k p) (exists_deck_action.{u} k p) (deck_closed.{u} k p) (deck_action_free.{u} k p) (deck_norm_preserving.{u} k p) (group_of_deck_action.{u} k p) (hasPolynomialFamily_of_approxSubring.{u} k p)
 theorem almostInvariantNearPerfectClosure (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.AlgClosedValuedFields.AlmostInvariantNearPerfectClosure.{u} k iF p :=
-  @Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.almostInvariantNearPerfectClosure_of_isometryExtends.{u} k iF iA p iP iC (isometry_extends.{u} k p)
+  @Desingularization.SemistableReduction.AlgClosedValuedFields.almostInvariantNearPerfectClosure_of_isometryExtends.{u} k iF iA p iP iC (isometry_extends.{u} k p)
 theorem overconvergent_of_gaussPointFiber (k : Type u) [iF : Field k] [iA : Desingularization.PerfectBaseField k] (p : ℕ) [iP : Fact p.Prime] [iC : CharP k p] :
     @Desingularization.SemistableReduction.ArtinSchreierDiscs.IsOverconvergentOfGaussPointLift.{u} k iF :=
   @Desingularization.SemistableReduction.ArtinSchreierDiscs.overconvergentOfGaussPointFiber_of_almostInvariant.{u} k iF iA p iP iC (almostInvariantNearPerfectClosure.{u} k p)

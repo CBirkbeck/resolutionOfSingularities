@@ -19,7 +19,7 @@ theorem uniformlyNearOfCloseAmbient : Desingularization.LogResolution.PushedBall
   have hEK : HasLocalMonomialization κg (normValuation _) (adjoinTuple K₀ T) := H.hasLocalMonomialization_adjoinTuple
   exact PointThroughImage.uniformlyNearOfClose_of_hasLocalMonomialization hw (Desingularization.LogResolution.LocalUniformizationCharts.TrivialOnGroundField.expNegEpsProperties_of_isTrivialOn hvt) (Desingularization.LogResolution.LocalUniformizationCharts.TrivialOnGroundField.existsExtensionOfNearPoint_of_isTrivialOn hvt) hEK
     (hJ k κ p hrk κg (adjoinTuple K₀ T) H.vff hEK N a H.ga n FF nA ℓA)
-    (Desingularization.LogResolution.PushedBall.PushedBall.pushedBallLemmaOfMem k κ p hrk κg (adjoinTuple K₀ T) H.vff hEK N a H.ga n FF nA ℓA)
+    (Desingularization.LogResolution.PushedBall.pushedBallLemmaOfMem k κ p hrk κg (adjoinTuple K₀ T) H.vff hEK N a H.ga n FF nA ℓA)
     Y H.preserves_center_lowers_corank hE₁ hF₁
 
 end Desingularization.LogResolution.AdditiveWords

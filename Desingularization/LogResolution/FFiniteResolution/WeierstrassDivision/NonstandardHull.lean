@@ -168,7 +168,7 @@ lemma algebraMap_tmul_one_eq_one_tmul_algebraMap {R A B : Type*} [CommRing R] [R
     (algebraMap R A c) ⊗ₜ[R] (1 : B) = (1 : A) ⊗ₜ[R] (algebraMap R B c) := by
   rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
 
-def NonstandardHull (L : Type u) [NormedField L] [IsUltrametricDist L] : Type u := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower (normValuation L)
+def _root_.Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.SubstSeries.NonstandardHull (L : Type u) [NormedField L] [IsUltrametricDist L] : Type u := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower (normValuation L)
 
 section
 variable (L : Type u) [NormedField L] [IsUltrametricDist L]

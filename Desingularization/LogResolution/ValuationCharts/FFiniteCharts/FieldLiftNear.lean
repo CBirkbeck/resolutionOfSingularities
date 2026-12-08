@@ -3,7 +3,7 @@ open Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.NearMonomialApproximation
+namespace Desingularization.LogResolution.LocalUniformizationCharts.NearMonomialApproximation
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -32,7 +32,7 @@ variable {F : Type u} [Field F] [Algebra k F] (v : Valuation F ℝ≥0)
 theorem exists_valuation_sub_le_of_isNear_of_isMonomial (hv : Desingularization.LogResolution.ThickLocalUniformization.IsCompleteValuation v) (hB : ExistsExtendNearOfLE k Ω w) (hL : NearPointLipschitz k Ω w) (hJ : LogJacUniqueMultiplicative k Ω w)
     (C C' : ValuationChart w K) (hLE : C.IsDominatedBy C') (hK : C.R ≤ K.toSubalgebra) (P : K →ₐ[k] F)
     (Q : C.R →ₐ[k] F) (δ : ℝ≥0) (hPw : ∀ f : K, v (P f) = w f)
-    (hN : IsNear v C (P.comp (Subalgebra.inclusion hK)) Q δ) (hδ : δ < C.infLogJacobianNorm ^ 2) :
+    (hN : IsNear' v C (P.comp (Subalgebra.inclusion hK)) Q δ) (hδ : δ < C.infLogJacobianNorm ^ 2) :
     ∃ J : Ω, C.infLogJacobianNorm ≤ w J ∧ w J ≤ 1 ∧ 0 < w J ∧ ∀ g : C.R, C'.IsMonomial g →
       v (Q g - P ⟨g, hK g.2⟩) ≤ δ / w J * v (P ⟨g, hK g.2⟩) := by
   obtain ⟨⟨J, hJL⟩, hJall⟩ := hJ K C C' hLE
@@ -62,7 +62,7 @@ theorem exists_valuation_sub_le_of_isNear_of_isMonomial (hv : Desingularization.
     refine le_trans hδJ2.le ?_
     calc w J ^ 2 ≤ w J ^ 1 := pow_le_pow_of_le_one (zero_le (a := _)) hJ1 (by norm_num)
       _ = w J := pow_one _
-  have hN' : IsNear v C' P' Q' (δ / w J) := ⟨hQ'n, fun i f n hf hn => by
+  have hN' : IsNear' v C' P' Q' (δ / w J) := ⟨hQ'n, fun i f n hf hn => by
     have := hQ'b i f n hf hn
     rw [hP'w ⟨J, hJR⟩] at this
     rw [div_mul_eq_mul_div, le_div_iff₀ hJ0]; exact this⟩
@@ -72,12 +72,12 @@ theorem exists_valuation_sub_le_of_isNear_of_isMonomial (hv : Desingularization.
   rw [hQ'e g] at this
   exact this
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.NearMonomialApproximation
+end Desingularization.LogResolution.LocalUniformizationCharts.NearMonomialApproximation
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 
-open Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.NearMonomialApproximation Desingularization.LogResolution.LocalMonomialization
+open Desingularization.LogResolution.LocalUniformizationCharts.NearMonomialApproximation Desingularization.LogResolution.LocalMonomialization
 
 theorem existsFieldLiftNear_of_existsExtendNearOfLE {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
     (hB : ExistsExtendNearOfLE k Ω w) (hL : NearPointLipschitz k Ω w) (hJ : LogJacUniqueMultiplicative k Ω w) : ExistsFieldLiftNear k Ω w := by
@@ -176,4 +176,4 @@ theorem existsFieldLiftNear_of_existsExtendNearOfLE {k Ω : Type u} [Field k] [F
     _ = δ' * C.infLogJacobianNorm * v (P f) := by ring
     _ ≤ δ * v (P f) := mul_le_mul' hδe le_rfl
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

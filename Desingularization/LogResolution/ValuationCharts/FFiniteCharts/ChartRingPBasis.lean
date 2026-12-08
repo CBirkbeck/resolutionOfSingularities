@@ -5,7 +5,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
@@ -238,4 +238,4 @@ theorem isThickPBasisRing_comap_chartRing {k Ω : Type u} [Field k] [Field Ω] [
         map_add' := fun _ _ => rfl }
     exact isNoetherianRing_of_surjective _ _ φ fun g => ⟨⟨g.1, g.2⟩, rfl⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

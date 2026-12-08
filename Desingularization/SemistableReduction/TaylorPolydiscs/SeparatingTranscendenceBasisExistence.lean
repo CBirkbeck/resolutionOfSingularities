@@ -153,7 +153,7 @@ theorem exists_isSeparatingTranscendenceBasis_of_pow_mem (hTS : ThickOfRadicialS
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hMe := essFiniteType_of_pow_mem p M a hM
   have hthM := hTS K v hv.1 hth M a hM
-  obtain ⟨n', τ, -, hτ⟩ := Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p M (v.comap (algebraMap M K)) hMe hthM 2
+  obtain ⟨n', τ, -, hτ⟩ := Desingularization.SemistableReduction.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p M (v.comap (algebraMap M K)) hMe hthM 2
     (by norm_num)
   have : Algebra.IsAlgebraic M K := by
     refine ⟨fun g => IsIntegral.isAlgebraic ?_⟩

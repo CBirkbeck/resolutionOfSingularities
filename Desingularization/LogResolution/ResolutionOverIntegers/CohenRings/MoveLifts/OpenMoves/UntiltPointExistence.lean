@@ -54,8 +54,8 @@ theorem exists_untiltPoint_lies {Vp : PerfectCompleteValuation p O} {Λ kb : Typ
     (by rw [hv, hgπ]; exact hlt)
   obtain ⟨P0, jl, hL0, hcorr, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_isChartLift_corresponds_of_isChartForm (K := I.tiltData.Kh) Vp hAC hB
     (fun n S _ => existsUniqueTeichmullerLift n S) (fun n S _ => teichmullerLiftIsChartLift Vp n S)
-    (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp n S)
-    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.existsUntiltPointOfLiftOfBoundaryParameters Vp Λ I.tiltData.Kh kb I.tiltData.Kb hB) (I.prod.tiltChart i) _ _ hT
+    (fun n S _ => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.correspondenceIffNearTeichmullerLift Vp n S)
+    (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsUntiltPointOfLiftOfBoundaryParameters Vp Λ I.tiltData.Kh kb I.tiltData.Kb hB) (I.prod.tiltChart i) _ _ hT
   obtain ⟨P', hL', hsp⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_isChartLift_support_mem_spec Vp (I.prod.tiltChart i) P0 jl hL0
   have htube := mem_tube_of_isLift hC I.tiltData.T.F (I.prod.tiltChart i) (I.tiltData.T.chR _ hDC) P' jl hL' hsp
   have hPz := hq (untiltPointComap I.tiltData.ι P') P' (UntiltPointSubalgebra.toLocalSeminorm hC P') (qOver_uRestr I.tiltData.ι hι1 P')

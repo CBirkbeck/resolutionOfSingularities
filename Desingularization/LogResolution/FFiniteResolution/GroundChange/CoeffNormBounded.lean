@@ -15,7 +15,7 @@ noncomputable def monomialWeight (w : σ → ℝ) (I : σ →₀ ℕ) : ℝ := I
 
 noncomputable def monomialPow (z : σ → MvPowerSeries τ H) (I : σ →₀ ℕ) : MvPowerSeries τ H := I.prod fun i n => z i ^ n
 
-def CoeffNormBounded (f : MvPowerSeries τ H) (a : ℝ) : Prop := ∀ J, ‖coeff J f‖ ≤ a
+def _root_.Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.WeightedNullSubring.CoeffNormBounded (f : MvPowerSeries τ H) (a : ℝ) : Prop := ∀ J, ‖coeff J f‖ ≤ a
 
 def WeightedCoeffTendstoZero (w : σ → ℝ) (A : MvPowerSeries σ H) : Prop :=
   ∀ δ : ℝ, 0 < δ → {I | δ ≤ ‖coeff I A‖ * monomialWeight w I}.Finite
@@ -42,10 +42,10 @@ lemma monomialPow_single (z : σ → MvPowerSeries τ H) (i : σ) : monomialPow 
   simp [monomialPow]
 
 omit [DecidableEq τ] [IsUltrametricDist H] in
-lemma CoeffNormBounded.nonneg {f : MvPowerSeries τ H} {a : ℝ} (h : CoeffNormBounded f a) : 0 ≤ a := (norm_nonneg _).trans (h 0)
+lemma nonneg {f : MvPowerSeries τ H} {a : ℝ} (h : CoeffNormBounded f a) : 0 ≤ a := (norm_nonneg _).trans (h 0)
 
 omit [DecidableEq τ] [IsUltrametricDist H] in
-lemma CoeffNormBounded.mono {f : MvPowerSeries τ H} {a b : ℝ} (h : CoeffNormBounded f a) (hab : a ≤ b) : CoeffNormBounded f b := fun J => (h J).trans hab
+lemma mono {f : MvPowerSeries τ H} {a b : ℝ} (h : CoeffNormBounded f a) (hab : a ≤ b) : CoeffNormBounded f b := fun J => (h J).trans hab
 
 lemma coeffNormBounded_mul {f g : MvPowerSeries τ H} {a b : ℝ} (hf : CoeffNormBounded f a) (hg : CoeffNormBounded g b) : CoeffNormBounded (f * g) (a * b) := by
   intro J
@@ -754,10 +754,10 @@ theorem residueNormSubstEqZeroXZeroEqOne (p : ℕ) : ResidueNormSubstEqZeroXZero
     rcases i with l | r
     · rfl
     · exact (max_eq_left (hε0 r)).symm
-  have hz : ∀ i, CoeffNormBounded (frameChangePoint F T₁ T₂ i) (w i) := by
+  have hz : ∀ i, WeightedNullSubring.CoeffNormBounded (frameChangePoint F T₁ T₂ i) (w i) := by
     rintro (l | r)
     · exact coeffNormBounded_sum_C_mul_frameCoord F (zero_le_one.trans hR1) (hN' l)
-    · show CoeffNormBounded (frameChangeY F T₁ T₂ r) ε
+    · show WeightedNullSubring.CoeffNormBounded (frameChangeY F T₁ T₂ r) ε
       rw [frameChangeY_eq]; exact coeffNormBounded_sum_C_mul_frameCoord F (hε0 r) (hY' r)
   have hzd : ∀ i, TotalDegreeLE (frameChangePoint F T₁ T₂ i) 1 := by
     rintro (l | r)

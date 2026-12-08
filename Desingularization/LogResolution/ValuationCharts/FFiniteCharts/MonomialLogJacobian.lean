@@ -3,7 +3,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+namespace Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 open Desingularization.LogResolution.ThickLocalUniformization
 
 open Desingularization.LogResolution.LocalMonomialization
@@ -62,12 +62,12 @@ theorem isMonomial_and_mem_centerRing_det_derivMatrix (hD : ExistsUniqueDualDeri
   have hJm : C'.IsMonomial (A₀.det * (β * B₀.det)) := by rw [mul_left_comm, hdet, mul_one]; exact hβ
   exact ⟨(hM K C').2.1 _ hmem _ hg hJm, hmem⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+end Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 
 theorem logJacUniqueMultiplicative_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
     (p : ℕ) [Fact p.Prime] [CharP Ω p] (hD : ExistsUniqueDualDerivations k Ω w) (hM : MonomialProperties k Ω w) : LogJacUniqueMultiplicative k Ω w := by
@@ -150,4 +150,4 @@ theorem existsMonomialLogJac_of_logJacUniqueMultiplicative {k Ω : Type u} [Fiel
       _ ≤ w Jx * 1 := mul_le_mul_of_nonneg_left hy zero_le
       _ = w Jx := mul_one _
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

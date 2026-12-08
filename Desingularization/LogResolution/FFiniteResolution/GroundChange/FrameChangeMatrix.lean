@@ -75,7 +75,7 @@ section
 variable {σ τ' : Type} [DecidableEq σ] [DecidableEq τ'] {H : Type u} [NormedField H] [IsUltrametricDist H]
   [CompleteSpace H] {w : σ → ℝ} {z : σ → MvPowerSeries τ' H}
 
-lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {ι : Type*} (s : Finset ι)
+lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, WeightedNullSubring.CoeffNormBounded (z i) (w i)) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries σ H) (hf : ∀ i, WeightedCoeffTendstoZero w (f i)) :
     evalSubst (∑ i ∈ s, f i) z = ∑ i ∈ s, evalSubst (f i) z := by
   classical
@@ -86,7 +86,7 @@ lemma evalSubst_sum (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) 
       evalSubst_add hz (hf j) ((weightedNullSubring (H := H) hw).sum_mem fun i _ => hf i), ih]
 
 set_option maxHeartbeats 600000 in
-lemma evalSubst_sub (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
+lemma evalSubst_sub (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, WeightedNullSubring.CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
     (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) : evalSubst (A - B) z = evalSubst A z - evalSubst B z :=
   map_sub (evalRingHom hw hz) ⟨A, hA⟩ ⟨B, hB⟩
 
@@ -225,7 +225,7 @@ lemma map_frameLinearForms_inr (r : Fin F.M1) : MvPowerSeries.map τ (frameLinea
 variable [CompleteSpace H]
 
 omit [CompleteSpace H] in
-lemma coeffNormBounded_changedPoint (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) : ∀ i, CoeffNormBounded (changedPoint F τ B i) (xWeight F i) := by
+lemma coeffNormBounded_changedPoint (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) : ∀ i, WeightedNullSubring.CoeffNormBounded (changedPoint F τ B i) (xWeight F i) := by
   rintro (l | r)
   · exact coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   · intro J; simp [changedPoint, xWeight]
@@ -441,7 +441,7 @@ lemma evalSubst_coe_changedLinearForms (hQ : ∀ l l', ‖frameChangeMatrix F τ
     evalSubst (g : MvPowerSeries (Fin F.m) H) (changedLinearForms F τ B) = ((MvPolynomial.aeval (changedLinearFormsPoly F τ B) g :
       MvPolynomial (Fin F.m) H) : MvPowerSeries (Fin F.m) H) := by
   have hw1 : ∀ l : Fin F.m, 0 ≤ (fun _ : Fin F.m => (1 : ℝ)) l := fun _ => zero_le_one
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   induction g using MvPolynomial.induction_on with
   | C a =>
     rw [MvPolynomial.coe_C, evalSubst_C, MvPolynomial.aeval_C, MvPolynomial.algebraMap_eq, MvPolynomial.coe_C]
@@ -490,7 +490,7 @@ omit [CompleteSpace H] in
 lemma supNorm_evalSubst_changedLinearForms_le {F : FrobeniusFiniteFrame p E κ} {τ : E →+* H} {B : Matrix (Fin F.m) (Fin F.m) H}
     (hQ : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1) {A : MvPowerSeries (Fin F.m) H} (hA : Desingularization.NonarchimedeanAnalysis.IsRestricted A) :
     Desingularization.NonarchimedeanAnalysis.supNorm (evalSubst A (changedLinearForms F τ B)) ≤ Desingularization.NonarchimedeanAnalysis.supNorm A := by
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   have hb := coeffNormBounded_evalSubst hz1 (supNorm_nonneg A) fun I => by
     rw [monomialWeight_one, mul_one]; exact le_ciSup (bddAbove_norm_coeff_of_isRestricted hA) I
   exact Real.iSup_le (fun J => hb J) (supNorm_nonneg A)
@@ -519,7 +519,7 @@ theorem residueNorm_linearSubst_le [Fact p.Prime] [CharP E p] [CharP H p] (F : F
       F.residueNormModXZeroSubOne τ (g : MvPowerSeries (Fin F.m) H) := by
   have hQ' : ∀ l l', ‖frameChangeMatrix F τ B l l'‖ ≤ 1 := hQ
   have hw1 : ∀ l : Fin F.m, 0 ≤ (fun _ : Fin F.m => (1 : ℝ)) l := fun _ => zero_le_one
-  have hz1 : ∀ l, CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
+  have hz1 : ∀ l, WeightedNullSubring.CoeffNormBounded (changedLinearForms F τ B l) ((fun _ : Fin F.m => (1 : ℝ)) l) := fun l => coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   have hzd : ∀ l, TotalDegreeLE (changedLinearForms F τ B l) 1 := fun l => totalDegreeLE_sum_C_mul_frameCoord F _
   have hres0 : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries (Fin F.m) H) := by
     simpa using isRestricted_coe (F := F) (0 : MvPolynomial (Fin F.m) H)

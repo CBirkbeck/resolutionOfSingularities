@@ -143,7 +143,7 @@ theorem flowLetterEvalAtAdmissiblePoint : FlowLetterEvalAtAdmissiblePoint k Ω :
       rw [← hzν, map_mul]
       rw [mul_assoc (P (zν : L))]
       rfl
-    have key := IsPresentedFunction.eq_of_eq_at_gaussPoint p (g := groundIn ℓ.gr (centerSubring C₂)) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isThickPBasisRing_comap_chartRing p hk C₂ hF) (P : L →+* Ω) hP s₀ ν hν0 (C₂.valuation_le_one ν.2) hs₀
+    have key := IsPresentedFunction.eq_of_eq_at_gaussPoint p (g := groundIn ℓ.gr (centerSubring C₂)) (Desingularization.LogResolution.LocalUniformizationCharts.isThickPBasisRing_comap_chartRing p hk C₂ hF) (P : L →+* Ω) hP s₀ ν hν0 (C₂.valuation_le_one ν.2) hs₀
       (f := fun π' => T π' t1) (f' := fun π' => π' q)
       ⟨_, hT.hf t1 (Subring.inclusion h12 t1) rfl⟩ ⟨q, IsPresentedFunction.const q⟩ h0 π hadm
     rw [hψ₁]

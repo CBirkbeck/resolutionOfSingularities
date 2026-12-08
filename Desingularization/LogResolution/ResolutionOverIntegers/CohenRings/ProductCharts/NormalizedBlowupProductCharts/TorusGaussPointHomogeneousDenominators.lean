@@ -18,14 +18,13 @@ universe u
 
 namespace TorusGaussPoint
 
-namespace TorusGaussPoint
 
 open scoped NNReal
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {jj : ℕ}
 variable {G : TorusGrading k K jj} {w : LocalSeminorm k K} {A : Subalgebra k K}
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_homogeneous_denominator_of_mem_localizationAt (H : GaussPointData G w A) (P : Ideal A) (hP : P.IsPrime) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.exists_homogeneous_denominator_of_mem_localizationAt (H : GaussPointData G w A) (P : Ideal A) (hP : P.IsPrime) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m)
     (hgP : g ∈ localizationAt A P) : ∃ (a s : A) (l0 : Fin jj → ℤ), (s : K) ∈ G.pc l0 ∧ s ∉ P ∧ g * (s : K) = a := by
   classical
   obtain ⟨a, s, hs, e⟩ := exists_mul_eq_of_mem_localizationAt A P hP hgP
@@ -53,11 +52,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact A.zero_mem
   exact ⟨⟨_, hmem⟩, ⟨d l0, hdA l0⟩, l0, hd.1 l0, hl0P, rfl⟩
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussValue_ne_zero_iff_isUnitIn (H : GaussPointData G w A) {s : K} {l : Fin jj → ℤ} (hs : s ∈ G.pc l) (hsA : s ∈ A) :
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussValue_ne_zero_iff_isUnitIn (H : GaussPointData G w A) {s : K} {l : Fin jj → ℤ} (hs : s ∈ G.pc l) (hsA : s ∈ A) :
     torusGaussValue G w s ≠ 0 ↔ IsUnitIn w.R s := by
   rw [torusGaussValue_of_mem_piece G w hs, ne_eq, ← NNReal.coe_eq_zero, coe_nnValue, w.supp s (H.sub s hsA), not_not]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.torusGaussPoint_agree_of_mem_piece (H : GaussPointData G w A) (q : Ideal A) (hq : q.IsPrime) (hwR : w.R = localizationAt A q)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.torusGaussPoint_agree_of_mem_piece (H : GaussPointData G w A) (q : Ideal A) (hq : q.IsPrime) (hwR : w.R = localizationAt A q)
     (hq' : ∀ a : A, a ∈ q ↔ ¬ IsUnitIn w.R a) {g : K} {m : Fin jj → ℤ} (hg : g ∈ G.pc m) :
     (g ∈ w.R ↔ g ∈ (torusGaussPoint H).R) ∧ (torusGaussPoint H).v g = w.v g := by
   have fwd : g ∈ w.R → g ∈ (torusGaussPoint H).R ∧ (torusGaussPoint H).v g = w.v g := by
@@ -88,7 +87,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · have h' : g ∉ (torusGaussPoint H).R := fun h' => h (bwd h')
     rw [(torusGaussPoint H).junk g h', w.junk g h]
 
-theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.toFun_le_torusGaussPoint_sum (H : GaussPointData G w A) (L : Finset (Fin jj → ℤ)) (fl : (Fin jj → ℤ) → K)
+theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.toFun_le_torusGaussPoint_sum (H : GaussPointData G w A) (L : Finset (Fin jj → ℤ)) (fl : (Fin jj → ℤ) → K)
     (hfl : ∀ l ∈ L, fl l ∈ A ∧ fl l ∈ G.pc l) : ∀ l ∈ L, w.v (fl l) ≤ (torusGaussPoint H).v (∑ l' ∈ L, fl l') := by
   classical
   intro l hl
@@ -103,7 +102,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   simp only [ite_eq_left hl] at this
   exact_mod_cast this
 
-end TorusGaussPoint
 
 end TorusGaussPoint
 

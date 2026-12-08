@@ -5,7 +5,7 @@ open Set MvPolynomial IntermediateField
 open scoped NNReal
 
 namespace Desingularization.LogResolution.AdditiveWords.MonomialChartExtension
-open Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+open Desingularization.LogResolution.PushedBall Desingularization.HenselianFunctions Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 
 universe u
 
@@ -62,7 +62,7 @@ theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfe
     · exact C₀.valIndep.1 i
     · exact hT0 m
   obtain ⟨D, hTpos, hΦ, hz⟩ := exists_monomialBasisChange C₀ T hT0 hT1 Φ
-  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K T := ⟨hT0, fun P d => hG.2 P d⟩
+  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K T := ⟨hT0, fun P d => hG.2 P d⟩
   have hSp := monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C₀
   have hKK₀ : K ≤ adjoinTuple K T := le_sup_left
   have huL : ∀ o, Sum.elim C₀.x T o ∈ adjoinTuple K T := by

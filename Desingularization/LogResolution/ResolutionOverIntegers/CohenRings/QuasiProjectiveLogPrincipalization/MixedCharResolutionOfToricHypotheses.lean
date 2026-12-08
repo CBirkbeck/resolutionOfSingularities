@@ -56,7 +56,7 @@ theorem radiusTorsorBlowupIsLogRegular_of_toricHypotheses (hI : MixedCharResolut
 
 theorem torusQuotientNormalizedBlowupIsLogRegular_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) : TorusQuotientNormalizedBlowupIsLogRegular Λ p κ red s t φ := fun hB =>
   have hFN : FiniteNormalization Λ := ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
-  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.TorusQuotientLogRegularity.torusQuotientNormalizedBlowupIsLogRegular_of_radiusTorsor Λ p κ red s t φ hFN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.baseDescent_of_frobeniusLiftBase Λ hB hFN)
+  Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.torusQuotientNormalizedBlowupIsLogRegular_of_radiusTorsor Λ p κ red s t φ hFN (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.baseDescent_of_frobeniusLiftBase Λ hB hFN)
     (radiusTorsorBlowupIsLogRegular_of_toricHypotheses Λ p κ red s t φ hI hB) hB
 
 theorem equivariantResolutionOfWindows_of_toricHypotheses (hI : MixedCharResolutionToricHypotheses p κ) : EquivariantResolutionOfWindows Λ p κ red s t φ :=

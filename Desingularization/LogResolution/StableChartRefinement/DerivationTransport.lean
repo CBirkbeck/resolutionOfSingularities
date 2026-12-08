@@ -17,7 +17,7 @@ theorem exists_derivation_dual_pBasis_mem [Desingularization.LogResolution.IsPer
   have : CharP k (ringExpChar Ω) := RingHom.charP (algebraMap k Ω) (algebraMap k Ω).injective _
   have h0 : ∀ c : k, d₀ i (algebraMap k E c) = 0 := fun c => by
     obtain ⟨c', rfl⟩ := surjective_frobenius k (ringExpChar Ω) c
-    rw [frobenius_def, map_pow, Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.derivation_pow_char_eq_zero]
+    rw [frobenius_def, map_pow, Desingularization.LogResolution.LocalUniformizationCharts.derivation_pow_char_eq_zero]
   refine ⟨Derivation.mk'
     { toFun := fun f => c * (d₀ i f : Ω)
       map_add' := fun a b => by rw [map_add]; push_cast; ring

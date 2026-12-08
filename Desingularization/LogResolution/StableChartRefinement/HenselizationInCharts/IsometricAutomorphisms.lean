@@ -4,7 +4,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 
 section
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] (w : Valuation Ω ℝ≥0)

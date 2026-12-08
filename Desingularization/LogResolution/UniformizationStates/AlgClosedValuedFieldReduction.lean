@@ -121,7 +121,7 @@ theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicPrope
 
 end Desingularization.LogResolution.Henselization
 
-namespace Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields
+namespace Desingularization.LogResolution.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 omit [Desingularization.PerfectBaseField k] in
@@ -132,4 +132,4 @@ theorem isTrueOverAlgClosedValuedFields_purelyInsepDistBound : IsTrueOverAlgClos
 theorem existsOrthoPBasisOfThick : ExistsOrthoPBasisOfThick k p := existsOrthoPBasisOfThick_of_purelyInsepDistBound existsAlgClosedIsometricEmbedding (isTrueOverAlgClosedValuedFields_purelyInsepDistBound p)
 theorem taylorMapBound : TaylorMapBound k p := taylorMapBound_of_perfectBaseField
 
-end Desingularization.LogResolution.AlgClosedValuedFields.AlgClosedValuedFields
+end Desingularization.LogResolution.AlgClosedValuedFields

@@ -24,7 +24,7 @@ namespace SupremumOnChartForAll
 variable (H : SupremumOnChartForAll.{u})
 
 theorem existsHomogeneousChartData (_H : SupremumOnChartForAll.{u}) (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : HomogeneousChartData.ExistsHomogeneousChartData Λ :=
-  HomogeneousChartData.HomogeneousChartData.existsHomogeneousChartData_of_homogeneousLocalTiltExists (fun p _ κ _ _ red e m s t φ hB => LogRegularToricCharts.LogResolutionFromFiniteNormalization.sncLocusOpen_of_normalizationFinite
+  HomogeneousChartData.existsHomogeneousChartData_of_homogeneousLocalTiltExists (fun p _ κ _ _ red e m s t φ hB => LogRegularToricCharts.LogResolutionFromFiniteNormalization.sncLocusOpen_of_normalizationFinite
     (FiniteNormalization.normalizationFinite_of_finiteNormalization Λ (ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB)) hB
     (LogRegularToricCharts.ToricResolutionFromFlatSpread.existsBasicOpenIsSncAt_of_flatSpread hB (LogRegularToricCharts.LogCoordinateNeighborhood.logRegularFlatSpread Λ))) (HomogeneousLocalTilt.homogeneousLocalTiltExists Λ)
 
@@ -37,11 +37,11 @@ theorem liftedNormChartSupremumHypotheses : LiftedNormChartSupremumHypotheses.{u
   radiusBoundAndNormTransfer_of_hasDatum p _ Λ kb _ _ _ _ _ _ :=
     { upH2 := LiftedIdealNormBounds.existsRadiusElementBoundingPowers p Λ kb (ChartFractions.PointSupport.PulledCoordinates.extendedPowersBoundedOfRadiusElement p Λ kb)
       tr := fun _ _ _ _ Vp _ _ _ _ _ _ hB =>
-        TiltCorrespondence.TiltCorrespondence.transferOnTubes_of_transferInCharts Vp Λ kb hB (DoubleChartCorrespondence.sncIffTiltSncOnChartOfBoundedSeminorms Vp hB)
+        TiltCorrespondence.transferOnTubes_of_transferInCharts Vp Λ kb hB (DoubleChartCorrespondence.sncIffTiltSncOnChartOfBoundedSeminorms Vp hB)
       unitBallTransferEveryBase := fun _ _ _ _ Vp _ _ _ _ _ _ hB =>
-        TiltCorrespondence.TiltCorrespondence.idealNormsOnUnitBallEqTilt_of_unitBallCorrespondenceInTiltPair Vp Λ kb hB (DoubleChartCorrespondence.unitBallCorrespondenceInTiltPair Vp hB)
+        TiltCorrespondence.idealNormsOnUnitBallEqTilt_of_unitBallCorrespondenceInTiltPair Vp Λ kb hB (DoubleChartCorrespondence.unitBallCorrespondenceInTiltPair Vp hB)
       trN := fun _ _ _ _ Vp _ _ _ _ _ _ hB =>
-        TiltCorrespondence.TiltCorrespondence.transferNormOnTubes_of_transferNormInCharts Vp Λ kb hB (DoubleChartCorrespondence.existsSncCoordsSameNormsOnChart Vp hB) }
+        TiltCorrespondence.transferNormOnTubes_of_transferNormInCharts Vp Λ kb hB (DoubleChartCorrespondence.existsSncCoordsSameNormsOnChart Vp hB) }
 
 variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p] [Desingularization.LogResolution.FrobeniusFinite κ]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ)

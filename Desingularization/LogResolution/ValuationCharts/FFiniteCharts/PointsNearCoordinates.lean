@@ -5,9 +5,9 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.ValuationNorm
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian Desingularization.LogResolution.LocalUniformizationCharts.ValuationNorm
 variable {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 
 theorem existsUniquePointOfCoords_of_chartCoordsSpanPBasis [PerfectField k] (p : ℕ) [Fact p.Prime] [CharP Ω p] (hS : ChartCoordsSpanPBasis k Ω w) : ExistsUniquePointOfCoords k Ω w := by
@@ -46,7 +46,7 @@ theorem existsUniquePointOfCoords_of_chartCoordsSpanPBasis [PerfectField k] (p :
   · rw [show f = coordInRing C i from Subtype.ext hf]; exact h1 i
   · rintro Q ⟨hQ, θ, hθ, hU⟩
     have hσ1 := valuation_le_one_of_isUniformlyClose v hP1 ⟨δ, hδ1, h2⟩
-    have hU' : IsUniformlyClose v C σ Q := ⟨max θ δ, max_lt hθ hδ1, fun f => by
+    have hU' : IsUniformlyClose' v C σ Q := ⟨max θ δ, max_lt hθ hδ1, fun f => by
       have e : Q f - σ f = (Q f - P f) - (σ f - P f) := by ring
       rw [e]; exact (v.map_sub _ _).trans (max_le_max (hU f) (h2 f))⟩
     ext f
@@ -208,4 +208,4 @@ theorem existsExtendNearOfLE_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [
   · rw [le_div_iff₀ hJ0]; exact h3 f
   · rw [show f = coordInRing C' i from Subtype.ext hf, show n = nuInRing C' i from Subtype.ext hn]; exact h4 i
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

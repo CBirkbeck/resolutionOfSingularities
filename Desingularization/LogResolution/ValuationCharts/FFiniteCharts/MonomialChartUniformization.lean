@@ -3,9 +3,9 @@ open IntermediateField Polynomial
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.FrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.AffineModelMonomials
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.FrobeniusFiniteness Desingularization.LogResolution.LocalUniformizationCharts.AffineModelMonomials
 
 set_option maxHeartbeats 800000 in
 theorem monomialChartUniformization_of_hasLocalMonomialization {k Ω : Type u} [Field k] [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0} (p : ℕ) [Fact p.Prime] [CharP Ω p]
@@ -170,4 +170,4 @@ theorem localUniformizationOverGroundIff_of_chartIsRegularLocal {k Ω : Type u} 
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (hDG : ChartGroundedOfDenOverOrLE k Ω w) (hC : ChartIsRegularLocal k Ω w) : LocalUniformizationOverGroundIff k Ω w :=
   fun κ K L h hG => ⟨hasLocalMonomialization_of_monomialChartUniformization p hk hDG κ K L h, monomialChartUniformization_of_hasLocalMonomialization p hk hC κ K L h hG⟩
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

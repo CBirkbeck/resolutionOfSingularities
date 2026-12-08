@@ -25,7 +25,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} [Algebra k (WittVector p O)]
 
 variable (K) in
-structure LaurentPresentation (P : UntiltPoint V k K') (l : ℕ) where
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentPresentation (P : UntiltPoint V k K') (l : ℕ) where
   A : Subalgebra k K'
   v : Fin l → K'
   hv : ∀ i, v i ≠ 0

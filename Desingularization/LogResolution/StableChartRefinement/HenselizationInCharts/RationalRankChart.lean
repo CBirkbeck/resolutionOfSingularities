@@ -163,11 +163,11 @@ theorem exists_chart_of_ratRank_eq_of_isGaussTuple (hR : PushedRatRankEq (X := X
   have hF : IsFull (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b) := by
     rw [adjoinTuple_eq_sup_adjoin_variables]
     exact X.isFull_adjoinTuple hr (isGaussTuple_variables Z)
-  have hq := LocalUniformizationCharts.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := q)
+  have hq := LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := q)
   subst hq
   have : CharP (adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (ringExpChar Ω) :=
     (RingHom.charP_iff_charP (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val.toRingHom _).2 inferInstance
-  exact DerivationClosure.isThick_fieldRange_of_dense _ hk _ (LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C₂') (LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField C₂')) hF ϑ (theta_mem_closure_adjoinTuple hB hTC hj hϑ)
+  exact DerivationClosure.isThick_fieldRange_of_dense _ hk _ (LocalUniformizationCharts.isPBasis_comp_equiv (LocalUniformizationCharts.finIdxEquiv C₂') (LocalUniformizationCharts.isPBasis_coordInField C₂')) hF ϑ (theta_mem_closure_adjoinTuple hB hTC hj hϑ)
     (mem_closure_range_theta hB hTC hj hϑ hThetaInvExt hGa)
 
 end PushedChart

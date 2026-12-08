@@ -75,7 +75,7 @@ theorem LiftedNormChartSupremumHypotheses.chartExtensionTiltNormHypotheses (H : 
     exact ⟨existsMatchedTiltIdealOfStable_of_polynomialBound p Λ kb (H.existsDescendedIdealNormPow p Λ kb) B.upH2
         (fun _ _ _ _ Vp _ _ _ _ _ _ hB => JacobianPolydiscComparison.isConstantOnPolydiscsOfCompletedRadius Vp Λ kb hB), sncPrincipalIffLiftSncPrincipal_of_normalizedBlowup p Λ kb hN, constOnDiscIffLiftConstOnDisc_of_normalizedBlowup p Λ kb hN,
       NormalizedBlowupCenters.liftSncPrincipalIffTiltSncPrincipal_of_hasWittBaseOver p Λ kb B.tr (PrincipalityTransfer.principalIffAtCorrespondingCentersEveryBase_of_transferNorm p Λ kb B.trN
-        (fun _ _ _ _ Vp _ _ _ _ _ _ hB => TiltCorrespondence.TiltCorrespondence.tubeCorrespondence Vp Λ kb hB) hFN) hFN h, NormalizedBlowupCenters.liftConstOnDiscIffTiltNormConst_of_hasWittBaseOver p Λ kb B.unitBallTransferEveryBase B.tr hFN
+        (fun _ _ _ _ Vp _ _ _ _ _ _ hB => TiltCorrespondence.tubeCorrespondence Vp Λ kb hB) hFN) hFN h, NormalizedBlowupCenters.liftConstOnDiscIffTiltNormConst_of_hasWittBaseOver p Λ kb B.unitBallTransferEveryBase B.tr hFN
         (NormalizedBlowupCenters.existsCentersInNormalizedBlowups p Λ kb) (NormalizedBlowupCenters.sncPrincipalIffAtCentersOfLift_of_normalizedBlowup p Λ kb hN) h,
       fun O _ _ _ Vp => existsTiltContraction_of_existsStrictChart H.existsStrictChartWithDimension p O Vp Λ kb, ExistsDescentOfBallConstTiltIdeal.existsBaseIdealOfTiltIdeal p Λ kb⟩
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltFrameReduction

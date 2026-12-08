@@ -34,7 +34,7 @@ theorem exists_isChartLift_teichmuller_of_isChartLift (hAC : MonicPolynomialsHav
       IsChartLift c (AlgHom.id Λ K) P j' τ' ∧ ∀ i, j' (c.C.coord i) = WittVector.teichmuller p (τ' i) := by
   have hd := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished Vp c.n c.S c.C j τ hL.2.1
   choose σ hσ using fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.sharpSurjectiveOfAlgClosed Vp hAC _ hd (j (c.C.coord i))
-  obtain ⟨τ', -, hC, h⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.everyPointCorrespondsToTilt Vp c.n c.S hAC c.C j τ σ hL.2.1 hd hσ
+  obtain ⟨τ', -, hC, h⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.everyPointCorrespondsToTilt Vp c.n c.S hAC c.C j τ σ hL.2.1 hd hσ
   obtain ⟨j', hj', -⟩ := existsUniqueTeichmullerLift (p := p) (O := O) c.n c.S c.C τ'
   refine ⟨j', fun i => τ' (c.C.coord i), ⟨hL.1, (teichmullerLiftIsChartLift Vp c.n c.S c.C τ' j' hC.1 hj').1, fun a s hs => ?_⟩, hj'.2⟩
   obtain ⟨ha, e⟩ := hL.2.2 a s hs

@@ -13,7 +13,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S] {C : 
   (G : Type) [AddCommGroup G] [DecidableEq G]
   {σ : Type*} [SetLike σ R] [AddSubgroupClass σ R] (𝒜 : G → σ) [GradedRing 𝒜]
 
-structure HomogeneousChartData where
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.HomogeneousChartData where
   tR : Fin n → R
   wt : Fin n → G
   htR : ∀ i, tR i ∈ 𝒜 (wt i)

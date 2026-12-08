@@ -24,8 +24,8 @@ theorem statesDifferByTriangularAut : StatesDifferByTriangularAut k p :=
   Desingularization.SemistableReduction.AnalyticFrames.statesDifferByTriangularAut (UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemBaseChangeVolume k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemHomogeneous k p)
 
 theorem fiberPointHomogeneity : FibersPermutedByIsometries k p :=
-  fiberPointHomogeneity_of_statesDifferByTriangularAut (statesDifferByTriangularAut k p) (existsVirtualCoordinates_of_existsTaylorMap (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.AlgClosedValuedFields.existsTaylorMapWithHasseBound p))
-    (ArtinSchreierDiscs.thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis (AlgClosedValuedFields.AlgClosedValuedFields.existsAlmostOrthogonalPBasis p))
+  fiberPointHomogeneity_of_statesDifferByTriangularAut (statesDifferByTriangularAut k p) (existsVirtualCoordinates_of_existsTaylorMap (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p) (AlgClosedValuedFields.existsTaylorMapWithHasseBound' p))
+    (ArtinSchreierDiscs.thickOfRadicialSubfield_of_existsAlmostOrthogonalPBasis (AlgClosedValuedFields.existsAlmostOrthogonalPBasis p))
 
 theorem fiberHomogeneity : FiberNormHomogeneity k p :=
   fiberHomogeneity_of_fiberPointHomogeneity (UniversalPolydiscs.FlatLevelCriteria.tangentSystemIsFiberSystem k p) (UniversalPolydiscs.FlatLevelCriteria.fiberSystemHomogeneous k p) (statesDifferByTriangularAut k p) (fiberPointHomogeneity k p)

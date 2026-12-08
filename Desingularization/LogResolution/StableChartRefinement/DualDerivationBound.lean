@@ -4,7 +4,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.PushedBall
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalMonomialization.AdjoinFractions Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalMonomialization.AdjoinFractions Desingularization.LogResolution.LocalUniformizationCharts Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 namespace JacobianBound
 
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
@@ -43,19 +43,19 @@ theorem nnnorm_dualDerivation_mul_infLogJacobianNorm_le [Desingularization.LogRe
   obtain ⟨C', hle, hS⟩ := LogNormalizer.exists_isDominatedBy_isAdaptedMonomial hE C hC (h : Ω) h.2 h0
   obtain ⟨d', hd'⟩ := (hD K C').1
   set e := chartIdxEquiv C C'
-  set A₀ := (derivMatrix C d' (coordInField C)).submatrix id e
-  set B₀ : Matrix C.CoordinateIndex C.CoordinateIndex Ω := of fun i l => d i (coordInField C' (e l)) / C'.logNormalizer (e l)
+  set A₀ := (derivMatrix C d' (LogJacobian.coordInField C)).submatrix id e
+  set B₀ : Matrix C.CoordinateIndex C.CoordinateIndex Ω := of fun i l => d i (LogJacobian.coordInField C' (e l)) / C'.logNormalizer (e l)
   have hAB : A₀ᵀ * B₀ = 1 := by
     ext j l
     simp only [Matrix.mul_apply, Matrix.transpose_apply, A₀, B₀, Matrix.submatrix_apply, derivMatrix, Matrix.of_apply, id]
-    have := derivation_div_eq_sum_dual_mul hD C hd (fun i => rfl : ∀ i, ((coordInField C i : K) : Ω) = C.coords i) (d' (e j))
-      (coordInField C' (e l)) (C'.logNormalizer (e l))
+    have := derivation_div_eq_sum_dual_mul hD C hd (fun i => rfl : ∀ i, ((LogJacobian.coordInField C i : K) : Ω) = C.coords i) (d' (e j))
+      (LogJacobian.coordInField C' (e l)) (C'.logNormalizer (e l))
     rw [Finset.sum_congr rfl fun i _ => mul_comm _ _, ← this, hd' (e j) (e l) _ rfl, Matrix.one_apply]
     by_cases hjl : j = l
     · subst hjl
-      simp [logNormalizer_ne_zero]
+      simp [LogJacobian.logNormalizer_ne_zero]
     · simp [hjl]
-  have hJ : C.IsLogJacobian C' A₀.det := ⟨e, d', coordInField C, hd', fun _ => rfl, rfl⟩
+  have hJ : C.IsLogJacobian C' A₀.det := ⟨e, d', LogJacobian.coordInField C, hd', fun _ => rfl, rfl⟩
   have heps : C.infLogJacobianNorm ≤ ‖A₀.det‖₊ := infLogJacobianNorm_le_of_isLogJacobian hle hJ
   have hA1 : ∀ a b, ‖A₀ᵀ a b‖₊ ≤ 1 := by
     intro a b
@@ -64,7 +64,7 @@ theorem nnnorm_dualDerivation_mul_infLogJacobianNorm_le [Desingularization.LogRe
   have hinv := nnnorm_inv_entry_mul_nnnorm_det_le_one A₀ᵀ B₀ hAB hA1
   rw [det_transpose] at hinv
   have hexp : d i h = ∑ l, B₀ i l * d' (e l) h := by
-    rw [((hD K C').2 d' hd').2.2.2.2 (d i) (coordInField C') (fun _ => rfl) h]
+    rw [((hD K C').2 d' hd').2.2.2.2 (d i) (LogJacobian.coordInField C') (fun _ => rfl) h]
     exact (Fintype.sum_equiv e _ _ (fun _ => rfl)).symm
   have hld : ∀ l, ‖d' l h‖₊ ≤ ‖(h : Ω)‖₊ := by
     intro l

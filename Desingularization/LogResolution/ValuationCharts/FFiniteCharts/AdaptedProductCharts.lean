@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -14,7 +14,7 @@ variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 theorem exists_isProductChart_isAdaptedMonomial (hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1)
     (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (K : IntermediateField k Ω) (C : ValuationChart w K) (a : Ω)
     (hG : IsGaussVariable w K a) (S : Finset (Option (Fin C.r) → ℤ)) :
-    ∃ C' : ValuationChart w (K ⊔ k⟮a⟯), C'.c = C.c ∧ IsProductChart C a C' ∧ (∀ κ, C.IsCenterOfFiniteType κ → C'.IsCenterOfFiniteType κ) ∧
+    ∃ C' : ValuationChart w (K ⊔ k⟮a⟯), C'.c = C.c ∧ IsProductChart' C a C' ∧ (∀ κ, C.IsCenterOfFiniteType κ → C'.IsCenterOfFiniteType κ) ∧
       ∀ n ∈ S, C'.IsAdaptedMonomial (laurentMonomial (fun o => Option.elim o a C.x) n) := by
   classical
   have ha : a ≠ 0 := hG.1
@@ -298,4 +298,4 @@ theorem exists_isProductChart_isAdaptedMonomial (hw : ∀ c : k, c ≠ 0 → w (
     · have := hmono (Pi.single none 1); rwa [laurentMonomial_single] at this
     · have := hmono (Pi.single (some i) 1); rwa [laurentMonomial_single] at this
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

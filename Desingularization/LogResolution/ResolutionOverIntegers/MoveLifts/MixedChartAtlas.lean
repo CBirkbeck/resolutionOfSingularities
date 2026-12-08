@@ -8,7 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas
 
 open Desingularization.LogResolution.BallPresentations Desingularization.LogRegularModels
 
-structure MixedChartAtlas {k K : Type u} [Field k] [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) where
+structure _root_.Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas {k K : Type u} [Field k] [Field K] [Algebra k K] {j : ℕ} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) where
   tor : Presentation k K
   isTor : IsTorusPresentation F.G tor
   r : ℕ

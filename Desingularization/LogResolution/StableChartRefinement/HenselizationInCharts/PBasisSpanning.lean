@@ -86,13 +86,13 @@ variable [Fact (ringExpChar Ω).Prime]
 theorem isPBasis_extendedCoordinates (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) (extendedCoordinates A b) := by
   have := charP_ringExpChar (Ω := Ω)
-  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) L b := by
+  have hGT : Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) L b := by
     refine ⟨fun i h => ?_, fun P d => ?_⟩
     · have := hG.1 i; rw [h, map_zero] at this; exact (hr i).ne this
     · have := hG.2 P d
       simp only [← hG.1] at this
       exact this
-  exact (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hGT rfl le_sup_left (apply_mem_adjoinFamily b) A.tt A.pb).1
+  exact (Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hGT rfl le_sup_left (apply_mem_adjoinFamily b) A.tt A.pb).1
 
 theorem pSpansWithin_extendedCoordinates (A : PowerSeriesFlow L) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PSpansWithin (ringExpChar Ω) ((centerSubalgebra (normValuation Ω) (supAdjoinFamily A b) : Subalgebra k Ω) : Set Ω)
     (fun i => ((extendedCoordinates A b i : adjoinFamily L b) : Ω)) := by

@@ -34,7 +34,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
-structure AnchorData {v : Valuation K ℝ≥0} (G : GroundField p K v) (s e' : ℕ) (hj : j ≤ n) (S₀ : TangentModelData p ι t j)
+structure _root_.Desingularization.LogResolution.DeckTransformations.AnchorData {v : Valuation K ℝ≥0} (G : GroundField p K v) (s e' : ℕ) (hj : j ≤ n) (S₀ : TangentModelData p ι t j)
     (w₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) where
   a' : ℕ
   kst : Subfield K

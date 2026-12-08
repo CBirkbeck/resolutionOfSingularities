@@ -34,17 +34,17 @@ theorem abhyankarInequality_of_isTrivialOn {κ' : Type u} [Field κ'] [Algebra �
 
 theorem mem_adjoinOverGround_iff (h : IsSmallFiniteTypeOverGround κ K) (f : Ω) : f ∈ adjoinOverGround κ K ↔ f ∈ K := mem_adjoin_subfield_iff_mem h.mem_of_mem_ground f
 
-theorem isTrivialOn_of_isSmallFiniteTypeOverGround (h : IsSmallFiniteTypeOverGround κ K) : Henselization.IsTrivialOn κ Ω (normValuation Ω) := LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.valuation_algebraMap_eq_one_of_isAffineModel h.1.choose_spec
+theorem isTrivialOn_of_isSmallFiniteTypeOverGround (h : IsSmallFiniteTypeOverGround κ K) : Henselization.IsTrivialOn κ Ω (normValuation Ω) := LocalUniformizationCharts.GaussExtensions.valuation_algebraMap_eq_one_of_isAffineModel h.1.choose_spec
 
-theorem adjoinOverGround_eq_overGround (h : IsSmallFiniteTypeOverGround κ K) : adjoinOverGround κ K = LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround κ K h.mem_of_mem_ground := by
+theorem adjoinOverGround_eq_overGround (h : IsSmallFiniteTypeOverGround κ K) : adjoinOverGround κ K = LocalUniformizationCharts.GaussExtensions.overGround κ K h.mem_of_mem_ground := by
   ext f; exact mem_adjoinOverGround_iff h f
 
 theorem essFiniteType_adjoinOverGround [Desingularization.LogResolution.IsPerfectPrimeField k] (h : IsSmallFiniteTypeOverGround κ K) : Algebra.EssFiniteType κ (adjoinOverGround κ K) := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  rw [adjoinOverGround_eq_overGround h]; exact LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.essFiniteType_overGround hk h.1.choose_spec
+  rw [adjoinOverGround_eq_overGround h]; exact LocalUniformizationCharts.GaussExtensions.essFiniteType_overGround hk h.1.choose_spec
 
 theorem rationalRank_adjoinOverGround (h : IsSmallFiniteTypeOverGround κ K) : Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) (adjoinOverGround κ K)) = Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) :=
-  LocalUniformizationCharts.LocalUniformizationCharts.AffineModelMonomials.rationalRank_restrict_eq_of_coe_eq (Set.ext (mem_adjoinOverGround_iff h))
+  LocalUniformizationCharts.AffineModelMonomials.rationalRank_restrict_eq_of_coe_eq (Set.ext (mem_adjoinOverGround_iff h))
 
 theorem le_rationalRank_of_multiplicativelyIndependentValues [Desingularization.LogResolution.IsPerfectPrimeField k] (h : IsSmallFiniteTypeOverGround κ K) {m : ℕ} {x : Fin m → Ω} (hx : ∀ i, x i ∈ K) (hv : Desingularization.MultiplicativelyIndependentValues (normValuation Ω) x) :
     m ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) K) := by
@@ -70,7 +70,7 @@ theorem exists_algebraicIndependentResidues_mem_centerRing [Desingularization.Lo
   let R : Subalgebra κ (adjoinOverGround κ K) :=
     { C.R.toSubring.comap ((adjoinOverGround κ K).val : adjoinOverGround κ K →+* Ω) with algebraMap_mem' := fun c => mem_centerRing_of_isCenterOfFiniteType hC c c.2 }
   have hR : ∀ f : adjoinOverGround κ K, f ∈ R ↔ (f : Ω) ∈ C.R := fun f => Iff.rfl
-  obtain ⟨W, h1, h2⟩ := LocalUniformizationCharts.LocalUniformizationCharts.ResidueIndependence.exists_algebraicIndependentResidues_of_integral (w := Desingularization.restrict (normValuation Ω) (adjoinOverGround κ K)) (R := R) (fun c hc => isTrivialOn_of_isSmallFiniteTypeOverGround h c hc)
+  obtain ⟨W, h1, h2⟩ := LocalUniformizationCharts.ResidueIndependence.exists_algebraicIndependentResidues_of_integral (w := Desingularization.restrict (normValuation Ω) (adjoinOverGround κ K)) (R := R) (fun c hc => isTrivialOn_of_isSmallFiniteTypeOverGround h c hc)
     (fun f hf => C.valuation_le_one hf) (fun f hf h1 => C.inv_mem hf h1) (fun f hf => by
       obtain ⟨G, hm, hc, hlt⟩ := C.res_int f ((mem_adjoinOverGround_iff h _).1 f.2) hf
       have hl : G ∈ Polynomial.lifts ((adjoinOverGround κ K).val : adjoinOverGround κ K →+* Ω) :=

@@ -31,7 +31,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   classical
   have hN := ChartDistanceProperties.untiltNormIsValuation V
   obtain ⟨s, c, hball⟩ := exists_supNormOnBall_pow_eq_teichmuller V hAC C h γ hγ1 hγ0 m
-  choose Dd ad hD1 hdn using fun c' : S => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltCorrespondence.existsSplitPolynomialApproximatingTilts_of_monicPolynomialsHaveRoots V hAC n S hAC C c' (m * p ^ s)
+  choose Dd ad hD1 hdn using fun c' : S => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.existsSplitPolynomialApproximatingTilts_of_monicPolynomialsHaveRoots V hAC n S hAC C c' (m * p ^ s)
   set L : ℕ := ∏ c' ∈ c, (Dd c').factorial with hLdef
   have hL0 : 0 < L := Finset.prod_pos fun _ _ => Nat.factorial_pos _
   have hLdiv : ∀ c' ∈ c, ∀ i : Fin (Dd c'), ((i : ℕ) + 1) ∣ L := fun c' hc' i =>

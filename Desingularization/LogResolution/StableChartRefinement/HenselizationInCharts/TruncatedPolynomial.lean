@@ -8,7 +8,7 @@ open scoped NNReal
 universe u
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
 namespace BoundedCoefficients
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω}
 
@@ -54,7 +54,7 @@ end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
 
 namespace Desingularization.LogResolution.FormalFlows.TranslationAutomorphism
 namespace BoundedCoefficients
-open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.LocalUniformizationCharts
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 variable {L : IntermediateField k Ω}
 
@@ -143,7 +143,7 @@ theorem radius_pos [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prim
   have hQ : ∀ f : C.R, ‖Q f - (f : Ω)‖₊ ≤ r := fun f => by
     show ‖evalSeries A (b 0) ⟨f, hK f.2⟩ - (f : Ω)‖₊ ≤ r
     simpa using nnnorm_evalSeries_sub_le A (hRB f) hbn.le hr1
-  have hNear : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsNear (normValuation Ω) C ((L.val).comp (Subalgebra.inclusion hK)) Q δ := by
+  have hNear : Desingularization.LogResolution.LocalUniformizationCharts.IsNear' (normValuation Ω) C ((L.val).comp (Subalgebra.inclusion hK)) Q δ := by
     refine ⟨⟨r, hr1, fun f => hQ f⟩, fun i f n hf hn => ?_⟩
     · show ‖Q f - (f : Ω)‖₊ ≤ δ * ‖(n : Ω)‖₊
       rw [hn]

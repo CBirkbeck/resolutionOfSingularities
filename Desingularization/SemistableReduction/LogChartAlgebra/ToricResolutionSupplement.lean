@@ -9,7 +9,7 @@ namespace Desingularization.SemistableReduction.BirationalAlgebra.ChartPropertie
 open Desingularization.SemistableReduction.BallPresentations Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
-theorem localToricResolution : ToricResolution.ToricResolution k := (_root_.Desingularization.SemistableReduction.FamilyLocalUniformization.BirationalAlgebra.ChartProperties.toricResolution_and_principalizing k).1
+theorem localToricResolution : ToricResolution k := (_root_.Desingularization.SemistableReduction.FamilyLocalUniformization.BirationalAlgebra.ChartProperties.toricResolution_and_principalizing k).1
 theorem toricResolutionPrincipalizing : ToricResolution.ToricResolutionPrincipalizing k := (_root_.Desingularization.SemistableReduction.FamilyLocalUniformization.BirationalAlgebra.ChartProperties.toricResolution_and_principalizing k).2.1
 end Desingularization.SemistableReduction.BirationalAlgebra.ChartProperties
 

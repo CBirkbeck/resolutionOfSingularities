@@ -34,7 +34,7 @@ def PowerSeriesSystem.IsSimpleZero (S : PowerSeriesSystem κ L) (y : Fin S.m →
 def sharpClosure (κ L : Subfield Ω) : Set Ω :=
   {z | ∃ (S : PowerSeriesSystem κ L) (y : Fin S.m → Ω) (j : Fin S.m), S.IsSimpleZero y ∧ z = y j}
 
-def SharpClosureProperties {p e : ℕ} (κ : Subfield Ω) (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum κ p e) : Prop :=
+def HasSharpClosureProperties {p e : ℕ} (κ : Subfield Ω) (t : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.TaylorDatum κ p e) : Prop :=
   ∀ L : Subfield Ω, κ ≤ L → (∀ c : κ, c ≠ 0 → ‖(c : Ω)‖ = 1) →
     (∃ L' : Subfield Ω, (L' : Set Ω) = sharpClosure κ L) ∧ (L : Set Ω) ⊆ sharpClosure κ L ∧
     ∀ (g : Ω ≃+* Ω) (S : Set Ω), (∀ z, ‖g z‖ = ‖z‖) → Subfield.closure ((κ : Set Ω) ∪ S) = L →

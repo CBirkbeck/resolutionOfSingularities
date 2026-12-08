@@ -11,7 +11,7 @@ import Desingularization.SemistableReduction.ImmediateRadicialExtensions.Maximal
 import Desingularization.SemistableReduction.ImmediateRadicialExtensions.IntegralCoordinateDegree
 import Desingularization.SemistableReduction.TaylorPolydiscs.UniversalPolydiscFiber
 universe u
-namespace Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+namespace Desingularization.SemistableReduction.AlgClosedValuedFields
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
 include p in
@@ -20,7 +20,7 @@ theorem forAllAlgClosedValued_existsTerminalOfUnboundedDerivation : ForAllAlgClo
   existsTerminalOfUnboundedDerivation_of_isTrivialOnBase hw (ImmediateExtensions.HenselizationPropositions.henselizationSeparableDescent p hw) L hL
 
 include p in
-theorem existsFamilyOfArc : ExistsFamilyOfArc k := existsFamilyOfArc_of_pBasis_of_taylorMap (existsAlmostOrthogonalPBasis p) (existsTaylorMapWithHasseBound p)
+theorem existsFamilyOfArc : ExistsFamilyOfArc k := existsFamilyOfArc_of_pBasis_of_taylorMap (existsAlmostOrthogonalPBasis p) (existsTaylorMapWithHasseBound' p)
 
 theorem isometryExtensionProperty_of_isometryExtends (h : UniversalPolydiscs.IsometryExtends.{u}) : IsometryExtension.IsometryExtensionProperty.{u} :=
   fun P _ _ hP => h P ⟨hP.1, hP.2, hP.3⟩
@@ -28,4 +28,4 @@ theorem isometryExtensionProperty_of_isometryExtends (h : UniversalPolydiscs.Iso
 theorem almostInvariantNearPerfectClosure_of_isometryExtends (h : UniversalPolydiscs.IsometryExtends.{u}) : AlmostInvariantNearPerfectClosure k p :=
   almostInvariantNearPerfectClosure_of_frobeniusApprox (fun _ _ _ _ _ hw => ImmediateExtensions.HenselizationPropositions.frobeniusApproxOfStableDiscs p hw) (isometryExtensionProperty_of_isometryExtends h)
 
-end Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields
+end Desingularization.SemistableReduction.AlgClosedValuedFields

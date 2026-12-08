@@ -4,7 +4,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -232,4 +232,4 @@ theorem IsResidueIntegral.sum {α : Type*} (s : Finset α) {F : α → Ω} (h : 
   Finset.sum_induction F (IsResidueIntegral w R) (fun _ _ => IsResidueIntegral.add hR hi) (IsResidueIntegral.of_lt_one (by simp)) h
 end
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

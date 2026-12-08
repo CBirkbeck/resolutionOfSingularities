@@ -4,7 +4,7 @@ open IntermediateField Matrix
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+namespace Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian
 open Desingularization.LogResolution.ThickLocalUniformization
 
 open Desingularization.LogResolution.LocalMonomialization
@@ -205,4 +205,4 @@ theorem logDeriv_mem_centerRing_of_isMonomial (hD : ExistsUniqueDualDerivations 
   rw [← hfe] at this
   exact this.2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian
+end Desingularization.LogResolution.LocalUniformizationCharts.LogJacobian

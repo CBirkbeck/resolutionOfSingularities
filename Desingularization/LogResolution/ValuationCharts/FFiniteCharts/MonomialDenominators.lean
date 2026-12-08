@@ -4,7 +4,7 @@ open IntermediateField
 open scoped NNReal
 universe u
 
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+namespace Desingularization.LogResolution.LocalUniformizationCharts
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
@@ -120,4 +120,4 @@ theorem chartGroundedOfDenOverOrLE_of_charP (p : ℕ) [Fact p.Prime] [CharP Ω p
       rw [h2, hfb]; field_simp
     rw [this]; exact mul_mem hg hh₁
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts
+end Desingularization.LogResolution.LocalUniformizationCharts

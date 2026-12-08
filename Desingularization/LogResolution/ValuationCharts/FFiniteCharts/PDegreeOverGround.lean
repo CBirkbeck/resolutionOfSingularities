@@ -6,7 +6,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -67,4 +67,4 @@ theorem isThick_iff_of_isGaussTuple (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ 
   exact (isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hG hK' (hK' ▸ le_sup_left)
     (fun i => hK' ▸ (le_sup_right : adjoin k (Set.range a) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)) t ht).2
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions

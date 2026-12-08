@@ -3,17 +3,13 @@ import Desingularization.LocalUniformization.PerfectBaseField
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.LocalizedFrames.CubeFamily
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.CodimensionUnderBlowup
 import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.RankCodimension
+import Desingularization.LogResolution.FFiniteResolution.PositiveCharacteristic.TorusFamilies.MonomialIntegralClosure
 open scoped BigOperators
 open MvPowerSeries
 namespace Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.MonomialValuationBound
 open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
-
-def MonomialValuationBound : Prop := ∀ (A : LocalizedFrame k), A.HasCodimLE 0 → ∀ s J, A.IsStable s → A.IsStable J → ∀ w ∈ A.F.tube A.space, ∀ R,
-  IsCenterOnBlowup A.F s w R → IsLogRegular A.boundaryIdeal R → ∀ MI : IdealSheaf k A.K, A.F.IsAdmissibleIdeal {R ∈ normalizedBlowup A.space s | IsLogRegular A.boundaryIdeal R} MI →
-  (∀ R' ∈ {R ∈ normalizedBlowup A.space s | IsLogRegular A.boundaryIdeal R}, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsTaylorCoeffIdeal A.boundaryIdeal (pullback A.space J) MI R' ∧ IsMonomialIdeal A.boundaryIdeal MI R') →
-  ∀ μ ∈ MI R ∩ monomials A.boundaryIdeal R, w.v μ ≤ A.idealNorm J w
 
 variable {k}
 omit [Desingularization.LogResolution.FFiniteCharPos k] in

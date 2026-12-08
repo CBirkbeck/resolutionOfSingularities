@@ -19,7 +19,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1}
 
-def InverseLaw (X : ChartTowerData p K a FF ℓA) : Prop := ∀ P : K →ₐ[k] Ω, IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) P →
+def _root_.Desingularization.SemistableReduction.SingularLocusIdeals.InverseLaw (X : ChartTowerData p K a FF ℓA) : Prop := ∀ P : K →ₐ[k] Ω, IsPointOverValuation (Desingularization.restrict (normValuation Ω) K) P →
   ∀ s : Fin X.e → Ω, (∀ i, ‖s i‖ ≤ 1) → X.Θi.act (X.Θ.act P s) s = P
 
 theorem isGaussTuple_of_fieldRange_le (Q : K →ₐ[k] Ω) (M : IntermediateField k Ω) (hQM : Q.fieldRange ≤ M) {x : Fin N → Ω}

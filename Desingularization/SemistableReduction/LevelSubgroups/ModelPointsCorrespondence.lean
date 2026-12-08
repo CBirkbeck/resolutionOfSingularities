@@ -16,7 +16,7 @@ variable {k : Type u} [Field k] {p : ℕ}
   {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]
   {η : K →ₐ[k] P} {n j : ℕ} {t : Fin n → K}
 
-structure ModelPointsCorrespondence (S : PowerSeriesModel p η t j) : Prop where
+structure _root_.Desingularization.SemistableReduction.AnalyticFrames.ModelPointsCorrespondence (S : PowerSeriesModel p η t j) : Prop where
   uniq : ∀ b c : Fin n → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c → (∀ h : S.M, Desingularization.NonarchimedeanAnalysis.evalTsum b (S.Φ h) = Desingularization.NonarchimedeanAnalysis.evalTsum c (S.Φ h)) → b = c
   ex : ∀ Q : S.M →ₐ[k] P, Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h : S.M => η h) Q → ∃ b, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc b ∧ ∀ h, Q h = Desingularization.NonarchimedeanAnalysis.evalTsum b (S.Φ h)
   near : ∀ a : Fin n → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.DistLtOne (fun h : S.M => η h) (fun h => Desingularization.NonarchimedeanAnalysis.evalTsum a (S.Φ h))

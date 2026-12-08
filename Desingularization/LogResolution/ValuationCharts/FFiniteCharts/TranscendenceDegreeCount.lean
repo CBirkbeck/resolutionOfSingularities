@@ -3,7 +3,7 @@ open IntermediateField Polynomial
 open scoped NNReal
 
 universe u
-namespace Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+namespace Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
 open Desingularization.LogResolution.ThickLocalUniformization
 open Desingularization.LogResolution.LocalMonomialization
 
@@ -176,4 +176,4 @@ theorem numParamCoords_eq_corank (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : S
   obtain ⟨h1, h2⟩ := trdeg_eq_add_residueTrdeg_and_rationalRank_eq hk C hC L hL
   rw [corank, h1, h2, Cardinal.toNat_natCast]; omega
 
-end Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions
+end Desingularization.LogResolution.LocalUniformizationCharts.GaussExtensions
