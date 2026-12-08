@@ -152,6 +152,7 @@ lemma exists_succ_level_extension_of_truncTensorSeminorm_le (N : ℕ) (g : MvPow
       _ = truncTensorSeminorm v Θ p (N + 1) F := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr (coeffEqOnBox_truncBox _ _ F)
       _ ≤ c := truncTensorSeminorm_le hc0 ⟨r, h, a, hcost, CoeffEqOnBox.refl _ _ _⟩
 
+omit [IsUltrametricDist P] in
 theorem exists_lift_of_linearPartSeminorm_le_one (x : Fin n → P) (hx : linearPartSeminorm v Θ p x ≤ 1) :
     ∃ E : MvPowerSeries (Fin n) P, constantCoeff E = 0 ∧
       (∀ l, coeff (Finsupp.single l 1) E = x l) ∧ ∀ N, truncTensorSeminorm v Θ p N E ≤ 1 := by

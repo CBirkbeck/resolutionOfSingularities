@@ -109,6 +109,7 @@ theorem TeichmullerLimitData.teichmullerLift_zero (J : TeichmullerLimitData ℓ 
   simp only [J.teichmullerApprox_zero, map_zero] at this
   exact tendsto_nhds_unique this tendsto_const_nhds
 
+omit [CharP H p] in
 theorem TeichmullerLimitData.nnnorm_teichmullerLift (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) : ‖teichmullerLift ℓ p u e σ y‖₊ = vH y := by
   by_cases hy : y = 0
   · rw [hy, J.teichmullerLift_zero, nnNorm_zero, map_zero]

@@ -663,6 +663,7 @@ theorem taylorMatrixQuotientEntry_id (a l : Fin S.F.m) :
   rw [← Matrix.mul_nonsing_inv S.frameMatrix S.isUnit_det_frameMatrix, Matrix.mul_apply, map_sum]
   simp [taylorMatrixQuotientEntry, MvPowerSeries.map_id]
 
+omit hp in
 theorem diag_mem_admissibleSet : (fun t => ‖tensorProductMap Kc (RingHom.id Kb) (RingHom.id Kb) (fun _ _ => rfl) t‖) ∈ S.admissibleSet := by
   refine ⟨fun r l I => ?_, fun a l I => ?_⟩
   · show ‖tensorProductMap Kc _ _ _ (S.relationDefect r l I)‖ = 0
@@ -1450,6 +1451,7 @@ theorem taylorMatrixQuotientEntry_embedding (a l : Fin S.F.m) :
   rw [← Matrix.mul_nonsing_inv S.frameMatrix S.isUnit_det_frameMatrix, Matrix.mul_apply, map_sum, map_sum]
   simp [taylorMatrixQuotientEntry, map_mul]
 
+omit hp in
 theorem diag_mem_admissibleSet : (fun t => ‖tensorProductMap EP (RingHom.id N) (RingHom.id N) (fun _ _ => rfl) t‖) ∈ S.admissibleSet := by
   refine ⟨fun r l I => ?_, fun a l I => ?_⟩
   · show ‖tensorProductMap EP _ _ _ (S.taylorCoeffTensorDiff r l I)‖ = 0

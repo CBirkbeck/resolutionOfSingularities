@@ -46,7 +46,7 @@ lemma IsSmallPeriodicSubstitution.isAdmissible (H : IsSmallPeriodicSubstitution 
 noncomputable def IsSmallPeriodicSubstitution.differenceOperator (H : IsSmallPeriodicSubstitution p τ a₀) : Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData (BoundedSeries j P) p :=
   substDifferenceOperator (constantCoeff (τ a₀)) H.isAdmissible (norm_nonneg _) H.lt H.ne H.per
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_differenceOperator_D (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) :
     ((H.differenceOperator.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = differenceQuotient τ (constantCoeff (τ a₀)) f := coe_substDifferenceOperator_D _ _ _ _ _ _ f
 

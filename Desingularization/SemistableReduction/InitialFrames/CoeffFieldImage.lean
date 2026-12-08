@@ -75,6 +75,7 @@ lemma memTateAlgebra_evalAt_map {c : MvPowerSeries (Fin m) P} (hc : Desingulariz
     exact ⟨⟨coeff I c, hcK I⟩, rfl⟩
   · rw [coeff_map, hj]; exact hρ I
 
+omit [CompleteSpace Q] in
 include hψK hζ hψ hi in
 lemma isAlgebraic_pointEval (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) {s : ℕ} (b : Fin s → P)
     (hbA : ∀ j, b j ∈ A)

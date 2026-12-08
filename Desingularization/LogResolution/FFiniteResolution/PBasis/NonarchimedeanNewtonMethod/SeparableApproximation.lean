@@ -50,6 +50,7 @@ variable {kst : Type*} [Field kst] {α β : Type*} [Fintype α] [Fintype β] [De
 variable {γ J : Type*} [Fintype γ] [DecidableEq γ] [Fintype J]
 variable (w : Valuation E ℝ≥0)
 
+omit [DecidableEq α] in
 theorem exists_separable_approximation [hp : Fact p.Prime] [CharP E p] (hc : IsCompleteValuation w) (R0 : Subring E)
     (s : α ⊕ β → kst) (χ : kst →+* E) {Jc : Type*} [Fintype Jc] (eI : Jc → α ⊕ β → ℕ) (ex : kst → Jc → kst)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p)

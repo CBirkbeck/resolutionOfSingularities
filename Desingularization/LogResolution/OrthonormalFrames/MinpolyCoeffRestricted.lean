@@ -93,6 +93,7 @@ lemma eq_of_evalMapRestrictTaylorHom_eq {x y : A} (h : evalMapRestrictTaylorHom 
   rw [h0, norm_zero] at this
   exact sub_eq_zero.1 (Subtype.ext (by simpa using (norm_eq_zero.1 this.symm)))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ hψK in
 lemma sum_evalTsum_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖w l‖ ≤ 1) (y : A)
     (mk : ℕ → MvPowerSeries (Fin m) P)

@@ -88,6 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, -, -, P, hP, rfl⟩ := hRt
   exact hd.1 (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.le_localizationAt _ P (Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)))
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DominatingPoints.pullback_eq_spanIn_image_boundaryIdeal {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X : FrameOverBase F₀ l K') {R : Subalgebra k K'} (hR : IsLocalSubalgebra R)
     (hex : ∃ R₀ ∈ X.F.X, Dominates R R₀) {RB : Subalgebra k K} (hRB : RB ∈ F₀.X)
     (hd : Dominates (comapBase (K := K) R) RB) :

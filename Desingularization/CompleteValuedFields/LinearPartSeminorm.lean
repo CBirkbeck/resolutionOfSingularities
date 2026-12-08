@@ -67,6 +67,7 @@ lemma linearPartSeminorm_smul_le (b : P) (y : Fin n → P) : linearPartSeminorm 
   have := hf.smul b
   rwa [mul_div_cancel₀ _ hb'.ne'] at this
 
+omit [IsUltrametricDist P] in
 lemma isUltrametricSeminorm_linearPartSeminorm : IsUltrametricSeminorm (P := P) (linearPartSeminorm v Θ p) where
   add y z := linearPartSeminorm_le_of_forall_lt (le_max_of_le_left (linearPartSeminorm_nonneg hX hp y)) fun c hc => by
     obtain ⟨h0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt (le_max_left _ _) hc)

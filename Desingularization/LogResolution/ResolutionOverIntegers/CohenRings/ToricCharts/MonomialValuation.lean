@@ -71,7 +71,7 @@ variable {Λ K : Type u} [CommRing Λ] [IsLocalRing Λ] [Field K] [Algebra Λ K]
 
 include hM hB hpu T
 
-omit hM hB hpu in
+omit hM hB hpu [IsLocalRing Λ] [FaithfulSMul Λ K] in
 theorem unitMonomial_mem_of_mem_spec {R : Subalgebra Λ K} (hR : R ∈ spec A) {q : Fin r → ℤ} (hq : q ∈ Q) : unitMonomial e q ∈ R := by
   obtain ⟨P, -, rfl⟩ := hR
   exact le_localizationAt A P ((T).emem _ hq)

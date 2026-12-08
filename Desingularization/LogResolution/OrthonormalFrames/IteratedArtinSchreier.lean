@@ -103,6 +103,7 @@ lemma map_substHom_artinSchreierIterated {B : Fin j → Desingularization.Nonarc
     map (substHom hB0) (artinSchreierIterated p a π b) = artinSchreierIterated p a π b := by
   unfold artinSchreierIterated; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, substHom_apply]
 
+omit [IsUltrametricDist P] in
 lemma taylorSubConst_subst_artinSchreierSubst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P) (b : Fin j) :
     taylorSubConst (fun b => subst w (FiberSystems.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) b = subst (taylorSubConst w) (artinSchreierIterated p a π b) := by
   have hD := hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubConst w)

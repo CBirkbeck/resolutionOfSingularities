@@ -14,6 +14,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 variable (V : PerfectCompleteValuation p O) (D : DoubleChart p Λ K kb Kb) (φ : D.Rb →+* O)
+omit [CharP O p] [PerfectRing O p] in
 theorem pow_dvd_sub_of_approx {s : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s m x') :
     φ D.πRb ^ m ∣ φ x - φ x' := by
   obtain ⟨z, hz⟩ := exists_sub_eq_pow_mul_of_approx h h'

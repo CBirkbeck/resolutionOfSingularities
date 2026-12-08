@@ -310,19 +310,19 @@ theorem existsJacobianCoordinatesAtPolynomialPrime : Desingularization.Semistabl
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem torusActsByAutomorphisms : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.TorusActsByAutomorphisms k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.torusActsByAutomorphisms_of_infinite_perfect k
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem normalEqInfLocalizationsHeightOne : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.NormalEqInfLocalizationsHeightOne.{u} := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.normalEqInfLocalizationsHeightOne
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem starSubdivisionFiniteIndexIff : Desingularization.CommutativeAlgebraAndCones.RationalCones.StarSubdivisionFiniteIndexIff := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionFiniteIndexIff
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem starSubdivisionIndexLt : Desingularization.CommutativeAlgebraAndCones.RationalCones.StarSubdivisionIndexLt := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.starSubdivisionIndexLt
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem trdegResidueEqEffPlusRank : Desingularization.SemistableReduction.BallPresentations.TrdegResidueEqEffPlusRank k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.trdegResidue_eq_eff_add_rank k
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem etaleOfFormallyUnramifiedOverNormalDomain : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.EtaleOfFormallyUnramifiedOverNormalDomain.{u} := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.etaleOfFormallyUnramifiedOverNormalDomain
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -331,7 +331,7 @@ theorem chartSpectrum_properties : Desingularization.SemistableReduction.Biratio
 omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
 theorem logChartMaximalIdealSpan : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordinates.LogChartMaximalIdealSpan k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logChartMaximalIdealSpan_of_subalgebraSpectrumProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.chartSpectrum_properties k)
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem existsNonzeroBoxPoint : Desingularization.CommutativeAlgebraAndCones.RationalCones.ExistsNonzeroBoxPoint := by
   exact Desingularization.CommutativeAlgebraAndCones.RationalCones.existsNonzeroBoxPoint
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -352,7 +352,7 @@ theorem existsLogCoordinatesWithResidueParameter : Desingularization.SemistableR
 omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] p hE n in
 theorem inducedPresentation_properties : Desingularization.SemistableReduction.BallFamilies.ResidueMapInducedPresentationProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.inducedPresentationProperties k
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem torificationLatticeSplits : Desingularization.SemistableReduction.BallFamilies.TorificationLatticeSplits := by
   exact Desingularization.SemistableReduction.BallFamilies.torificationLatticeSplits
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -389,7 +389,7 @@ theorem normalizedBlowup_integrallyClosed : Desingularization.SemistableReductio
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem sncLogCoord_isNormal : Desingularization.SemistableReduction.SingularLocusIdeals.SncLogCoordIsNormal k := by
   exact Desingularization.SemistableReduction.SingularLocusIdeals.sncLogCoordIsNormal_of_perfectBaseField k
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem scaledDirectionDictionary : Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary k := by
   exact Desingularization.SemistableReduction.CubeTranslations.ScaledDirectionDictionary.scaledDirectionDictionary_of_coeffSpanProperties (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
 omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
@@ -403,7 +403,7 @@ theorem imageChartCorrespondence : Desingularization.SemistableReduction.CubeTra
   exact Desingularization.SemistableReduction.CubeTranslations.imageChartCorrespondence k
 theorem pointIsValuation : Desingularization.SemistableReduction.CubeTranslations.PointIsValuation k := by
   exact Desingularization.SemistableReduction.CubeTranslations.pointIsValuation k
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem seriesCommuteSwapsWeightedBound : Desingularization.SemistableReduction.CubeTranslations.RhoCriteria.SeriesCommuteSwapsWeightedBound k := by
   exact Desingularization.SemistableReduction.CubeTranslations.RhoCriteria.seriesCommuteSwapsWeightedBound_of_weightedBoundProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
 omit [Fact (Nat.Prime p)] [CharP k p] in
@@ -415,10 +415,10 @@ theorem scaledBallCarried : Desingularization.SemistableReduction.CubeTranslatio
 omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] p n hE in
 theorem preservesCoeffsDescendsToSpecialization : Desingularization.SemistableReduction.CubeTranslations.PreservesCoeffsDescendsToSpecialization k := by
   exact Desingularization.SemistableReduction.CubeTranslations.preservesCoeffsDescendsToSpecialization k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k)
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem torusSplitsIntoCoordinateTori : Desingularization.SemistableReduction.CubeTranslations.TorusSplitsIntoCoordinateTori k := by
   exact Desingularization.SemistableReduction.CubeTranslations.torusSplitsIntoCoordinateTori k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.weightedBoundProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem preservedByTorusOfBasisTori : Desingularization.SemistableReduction.CubeTranslations.PreservedByTorusOfBasisTori k := by
   exact Desingularization.SemistableReduction.CubeTranslations.preservedByTorusOfBasisTori k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
 omit [Fact (Nat.Prime p)] [CharP k p] in
@@ -450,10 +450,10 @@ theorem normalizeLocalRingTrans : Desingularization.SemistableReduction.CubeTran
 omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] p hE n in
 theorem varsMapAppend : Desingularization.SemistableReduction.CubeTranslations.VarsMapAppend k := by
   exact Desingularization.SemistableReduction.CubeTranslations.NormalizedLocalization.appendVariables k
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem largeAndComplete : Desingularization.SemistableReduction.EquivariantActions.LargeAndComplete.{u} := by
   exact Desingularization.SemistableReduction.EquivariantActions.HahnEmbeddingPropositions.largeAndComplete
-omit hE n in
+omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] in
 theorem existsHahnEmbedding : Desingularization.AbsorbingWords.ExistsHahnEmbedding.{u} := by
   exact Desingularization.SemistableReduction.EquivariantActions.HahnEmbeddingPropositions.existsHahnEmbedding
 omit hE n in
@@ -514,10 +514,10 @@ theorem normalizationInvariant : Desingularization.SemistableReduction.Birationa
 theorem unramifiedOverMonoidAlgebraGood : Desingularization.SemistableReduction.BallFamilies.UnramifiedOverMonoidAlgebraGood k := by
   exact Desingularization.SemistableReduction.BallFamilies.unramifiedOverMonoidAlgebraGood k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.saturatedMonoidAlgebraIsNormal k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain k p)
       (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.logChartPointHasLogCoord k p n hE)
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem denominatorsAlongUnitSection : Desingularization.SemistableReduction.BallFamilies.DenominatorsAlongUnitSection k := by
   exact Desingularization.SemistableReduction.BallFamilies.denominatorsAlongUnitSection_of_deformationExtension k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
-omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
+omit [Fact (Nat.Prime p)] [CharP k p] p n hE [Desingularization.PerfectBaseField k] in
 theorem translationBallCommutes : Desingularization.SemistableReduction.BallFamilies.TranslationBallCommutes k := by
   exact Desingularization.SemistableReduction.BallFamilies.translationBallCommutes_of_coeffSpanProperties k (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.coeffSpanProperties k) (Desingularization.SemistableReduction.LocalRefinement.LogChartPropositions.deformationExtensionProperties k)
 omit [Fact (Nat.Prime p)] [CharP k p] in

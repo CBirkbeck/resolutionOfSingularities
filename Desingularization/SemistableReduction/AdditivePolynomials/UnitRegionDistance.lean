@@ -17,6 +17,7 @@ theorem transitionEntry_id (a l : Fin S.F.m) :
   rw [← Matrix.mul_nonsing_inv S.mappedMatrix S.isUnit_det_mappedMatrix, Matrix.mul_apply, map_sum]
   simp [transitionEntry, MvPowerSeries.map_id]
 
+omit hp in
 theorem norm_tensorProductLift_id_mem_unitRegion : (fun t => ‖tensorProductLift Kc (RingHom.id Kb) (RingHom.id Kb) (fun _ _ => rfl) t‖) ∈ S.unitRegion := by
   intro a l I
   have key : ‖coeff I (S.taylor ((1 : Matrix (Fin S.F.m) (Fin S.F.m) Kb) a l))‖ ≤ 1 := by
