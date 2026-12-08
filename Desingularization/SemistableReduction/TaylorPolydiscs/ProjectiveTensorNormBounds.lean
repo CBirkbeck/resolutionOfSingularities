@@ -61,8 +61,8 @@ theorem projectiveTensorNorm_tmul (x : E) (n : N) : projectiveTensorNorm P (x �
 
 omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_add_le_max (z z' : E ⊗[P] N) : projectiveTensorNorm P (z + z') ≤ max (projectiveTensorNorm P z) (projectiveTensorNorm P z') := by
-  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z
-  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z'
+  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z
+  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z'
   refine projectiveTensorNorm_le_of_tmul_sum_eq (y := Fin.append v v') (n := Fin.append mm mm') ?_
     (le_max_of_le_left (projectiveTensorNorm_nonneg _)) fun t => ?_
   · rw [Fin.sum_univ_add]; simp [Fin.append_left, Fin.append_right]
@@ -78,15 +78,15 @@ theorem projectiveTensorNorm_add_le_max (z z' : E ⊗[P] N) : projectiveTensorNo
 
 omit [IsUltrametricDist P] in
 theorem eq_zero_of_projectiveTensorNorm_eq_zero {z : E ⊗[P] N} (h : projectiveTensorNorm P z = 0) : z = 0 := by
-  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z
+  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z
   have hm : ∀ r, mm r = 0 := fun r =>
     norm_le_zero_iff.1 ((norm_coeff_le_projectiveTensorNorm hE hN hsph hon v hv mm rfl r).trans h.le)
   simp [hm]
 
 omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_mul_le (z z' : E ⊗[P] N) : projectiveTensorNorm P (z * z') ≤ projectiveTensorNorm P z * projectiveTensorNorm P z' := by
-  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z
-  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hN hsph hon z'
+  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z
+  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isNormOrthonormal_tmul_sum_eq hE hsph hon z'
   refine projectiveTensorNorm_le_of_fintype_tmul_sum_eq (ι := Fin d × Fin d') (y := fun p => v p.1 * v' p.2)
     (n := fun p => mm p.1 * mm' p.2) ?_ (mul_nonneg (projectiveTensorNorm_nonneg _) (projectiveTensorNorm_nonneg _)) fun p => ?_
   · rw [Finset.sum_mul_sum, ← Fintype.sum_prod_type']

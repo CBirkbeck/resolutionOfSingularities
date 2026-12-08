@@ -27,7 +27,7 @@ theorem valuation_derivative_eval_add_mul_eq_one (hw : ImmediateExtensions.IsTri
     rw [Polynomial.derivative_map, eval_map, ← evalPoint_apply, h.coe_evalPoint_coordInExtended]
   have h1 : w (evalPoint S.coordinates (x : Ω) (derivative G)) = 1 := by
     rw [← h.valuation_evalPoint_derivative_eq_one]; apply w.map_eq_of_sub_lt; rw [h.valuation_evalPoint_derivative_eq_one]
-    exact valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => h.valuation_coordinates_le_one j) (fun j => h.valuation_coordinates_le_one j)
+    exact valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => TaylorHypotheses.valuation_coordinates_le_one j) (fun j => TaylorHypotheses.valuation_coordinates_le_one j)
       (h.valuation_le_one_of_mem_extendedSubalgebra hw x x.2) h.valuation_root_le_one (fun j => by simp) hx _
   rw [Subalgebra.coe_add, hE, ← h1]
   apply w.map_eq_of_sub_lt

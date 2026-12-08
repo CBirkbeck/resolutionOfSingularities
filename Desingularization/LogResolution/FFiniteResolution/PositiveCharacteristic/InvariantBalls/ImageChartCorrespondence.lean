@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointIsValuation : PointIsValuation k := by
   intro K _ _ η hR
   have hmem : ∀ x, x ∈ η.R := fun x => hR ▸ Algebra.mem_top
@@ -37,6 +38,7 @@ theorem pointIsValuation : PointIsValuation k := by
     have : η.v (algebraMap k K c) = 1 := le_antisymm h1 (by nlinarith)
     rw [this]; simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem essFiniteTypeOfIntermediateField : EssFiniteTypeOfIntermediateField k := by
   intro K _ _ hK K₀
   have := hK

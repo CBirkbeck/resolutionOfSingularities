@@ -94,7 +94,7 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
   obtain ⟨u, hud⟩ : ∃ u, u = remainderDivSeries p rt f κ - X i := ⟨_, rfl⟩
   rw [← hud] at hu0 hu hu1
   obtain ⟨c, hcd⟩ : ∃ c, c = updateVariable i (substInverseLimit i u) := ⟨_, rfl⟩
-  have hc0 : ∀ m, constantCoeff (c m) = 0 := hcd ▸ constantCoeff_updateVariable (constantCoeff_substInverseLimit hu0 hu)
+  have hc0 : ∀ m, constantCoeff (c m) = 0 := hcd ▸ constantCoeff_updateVariable (constantCoeff_substInverseLimit)
   have hcs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
   have hc1 : ∀ m I, ‖coeff I (c m)‖ ≤ 1 := fun m => by
     rw [hcd]

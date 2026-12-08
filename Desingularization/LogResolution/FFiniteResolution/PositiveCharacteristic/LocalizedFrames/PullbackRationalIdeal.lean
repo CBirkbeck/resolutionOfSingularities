@@ -48,7 +48,7 @@ theorem logNorm_pullbackRationalIdeal {S T : Finset Variable} (h : S ⊆ T) (a :
   rw [idealNorm_pullbackIdeal_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableRationalIdeal a).1 w]
   rfl
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] C in
 theorem logNorm_variableRationalIdeal_eq_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A T)) :
     logNorm (variableRationalIdeal Fm Y v (h hv)) w = logNorm (variableRationalIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_variableRationalIdeal L Fm, logNorm_variableRationalIdeal L Fm, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
@@ -103,7 +103,7 @@ noncomputable def toPointwiseCalculus (L : CommutativeAlgebraHypotheses k) (Fm :
   lg_sup := logNorm_rationalIdealSup L C
   lg_pow := logNorm_rationalIdealPow L C
   lg_pull h a w := logNorm_pullbackRationalIdeal Fm Y h a w
-  lg_mu h v hv w := logNorm_variableRationalIdeal_eq_restrictPoint L Fm C Y h v hv w
+  lg_mu h v hv w := logNorm_variableRationalIdeal_eq_restrictPoint L Fm Y h v hv w
   Mod S := StableIdeal (Y.A S)
   mod_ne _ := ⟨stableIdealOne C⟩
   idl := toRationalIdeal

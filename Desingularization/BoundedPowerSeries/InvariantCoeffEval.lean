@@ -32,6 +32,7 @@ variable (γ : R →ₐ[κ] R[X]) (h0 : ∀ g, (γ g).coeff 0 = g)
   (hit : ∀ g l m, (γ ((γ g).coeff m)).coeff l = ((l + m).choose l : R) * (γ g).coeff (l + m))
 include h0 hit hp hcp
 
+omit h0 in
 lemma natDegree_dvd_natDegree_of_minimal (S : R) (hq : 0 < (γ S).natDegree)
     (hmin : ∀ g, 0 < (γ g).natDegree → (γ S).natDegree ≤ (γ g).natDegree) (g : R) :
     (γ S).natDegree ∣ (γ g).natDegree := by
@@ -40,12 +41,12 @@ lemma natDegree_dvd_natDegree_of_minimal (S : R) (hq : 0 < (γ S).natDegree)
   · rw [hn]; exact dvd_zero _
   obtain ⟨a, r, hr, hra⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn.ne' p hp.out.ne_one
   have hrpos : 0 < r := Nat.pos_of_ne_zero (by rintro rfl; simp at hra; omega)
-  have h1 := natDegree_coeff_natDegree_sub_prime_pow (p := p) γ h0 hit g a r hr hra hrpos
+  have h1 := natDegree_coeff_natDegree_sub_prime_pow (p := p) γ hit g a r hr hra hrpos
   have hqa : q ≤ p ^ a := by
     have := hmin _ (by rw [h1]; exact pow_pos hp.out.pos _); rwa [h1] at this
   obtain ⟨b, r', hr', hrb⟩ := Nat.exists_eq_pow_mul_and_not_dvd hq.ne' p hp.out.ne_one
   have hr'pos : 0 < r' := Nat.pos_of_ne_zero (by rintro rfl; simp at hrb; omega)
-  have h2 := natDegree_coeff_natDegree_sub_prime_pow (p := p) γ h0 hit S b r' hr' hrb hr'pos
+  have h2 := natDegree_coeff_natDegree_sub_prime_pow (p := p) γ hit S b r' hr' hrb hr'pos
   have hqb : q ≤ p ^ b := by
     have := hmin _ (by rw [h2]; exact pow_pos hp.out.pos _); rwa [h2] at this
   have hbq : p ^ b ≤ q := Nat.le_of_dvd hq ⟨r', hrb⟩
@@ -75,7 +76,7 @@ lemma exists_leadingCoeff_pow_mul_eq_eval (S : R) (hq : 0 < (γ S).natDegree)
     rw [coeff_C]; split_ifs
     · exact mem_invariants_of_natDegree_eq_zero γ h0 hn
     · exact (invariants γ).zero_mem
-  obtain ⟨m, hm⟩ := natDegree_dvd_natDegree_of_minimal (p := p) γ h0 hit S hq hmin g
+  obtain ⟨m, hm⟩ := natDegree_dvd_natDegree_of_minimal (p := p) γ hit S hq hmin g
   rw [hn] at hm
   set c := (γ g).coeff n with hcdef
   have hg0 : γ g ≠ 0 := ne_zero_of_natDegree_pos γ (hn ▸ hnpos)

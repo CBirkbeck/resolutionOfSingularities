@@ -18,8 +18,10 @@ noncomputable def multiIndexDiv (p : ℕ) (K : Fin n →₀ ℕ) : Fin n →₀ 
 
 omit hp in
 @[simp] lemma finsuppOfResidues_apply (R : Fin n → Fin p) (m : Fin n) : finsuppOfResidues R m = R m := by simp [finsuppOfResidues]
+omit hp in
 @[simp] lemma multiIndexDiv_apply (K : Fin n →₀ ℕ) (m : Fin n) : multiIndexDiv p K m = K m / p := by simp [multiIndexDiv]
 
+omit hp in
 lemma mod_eq_iff_le_and_dvd_sub {k r : ℕ} (hr : r < p) :
     k % p = r ↔ r ≤ k ∧ p ∣ k - r := by
   constructor

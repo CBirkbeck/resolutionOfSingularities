@@ -128,7 +128,7 @@ lemma ActionLiftConditions.exists_lift_residue_eq_eval₂ (z : CC →+* P) (hle 
   | add p q hp hq =>
     obtain ⟨c, hc, hcz⟩ := hp
     obtain ⟨d, hd, hdz⟩ := hq
-    refine ⟨c + d, by push_cast; rw [map_add]; exact hc.add H.hI hd, ?_⟩
+    refine ⟨c + d, by push_cast; rw [map_add]; exact hc.add hd, ?_⟩
     rw [map_add, residueOfNormLeOne_add ((hle c).trans hc.1) ((hle d).trans hd.1), hcz, hdz, eval₂_add]
   | mul_X p i hp =>
     obtain ⟨c, hc, hcz⟩ := hp

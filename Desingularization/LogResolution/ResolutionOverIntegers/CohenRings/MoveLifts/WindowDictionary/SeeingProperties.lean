@@ -9,15 +9,22 @@ section
 variable {kb : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] (hin : CharPosWindowHypotheses kb)
 include hin
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem seeingProperties : SeeingProperties kb := hin.2.2.2.1
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem centerProperties : CenterAndPrincipalityProperties kb := hin.2.2.2.2.1
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem logBlowupProperties : LogBlowupProperties kb := hin.2.2.2.2.2
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem seeingPropertiesExtension : ExistsStableLogRefinementPrincipalAtCenter kb := hin.2.2.1.2.2.2.2.2.2.1
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem simpleNormalCrossingsRefinement : Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.StableSncRefinement kb := hin.2.2.1.2.2.2.2.2.2.2.1
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem localResolutionHypotheses : Desingularization.LogResolution.FFiniteRings.PDegree.CubeVariables.ResolutionPredicates.LocalResolutionHypotheses kb := hin.2.2.1.2.2.2.2.2.2.2.2
 
 variable (A : LocalizedFrame kb)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isStable_powIdeal {s : IdealSheaf kb A.K} (hs : A.IsStable s) (n : ℕ) : A.IsStable (powIdeal s n) :=
   (((seeingProperties hin).st A).2.2 s s hs hs).2.2 n
 
@@ -26,6 +33,7 @@ theorem idealNorm_powIdeal_of_isStable {s : IdealSheaf kb A.K} (hs : A.IsStable 
     A.idealNorm (powIdeal s n) w = A.idealNorm s w ^ n :=
   idealNorm_powIdeal A.F.var hs.1.1 w hn
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem idealNorm_pos {s : IdealSheaf kb A.K} (hs : A.IsStable s) {w : A.Point} (hw : w ∈ A.F.tube A.space) : 0 < A.idealNorm s w := by
   obtain ⟨-, -, R, hR, hc⟩ := id hw
   obtain ⟨f, hf, hpos⟩ := (localResolutionHypotheses hin).np _ _ A.F s hs.1 w hw R hR hc
@@ -37,6 +45,7 @@ theorem isLogRegular_of_isSimpleNormalCrossingsAt {K : Type u} [Field K] [Algebr
   obtain ⟨C, -⟩ := h
   exact ⟨C⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isPrincipalAt_of_mem_normalizedBlowup {s a : IdealSheaf kb A.K} (hs : A.IsStable s)
     (hX : ∀ R ∈ A.space, IsPrincipalAt (pullback A.space a) R) {R' : Subalgebra kb A.K} (hR' : R' ∈ normalizedBlowup A.space s) :
     IsPrincipalAt (pullback A.space a) R' := by
@@ -45,6 +54,7 @@ theorem isPrincipalAt_of_mem_normalizedBlowup {s a : IdealSheaf kb A.K} (hs : A.
   have hR₀' : R₀ ∈ normalizedBlowup A.F.X J₀ := hXe ▸ hR₀
   exact (centerProperties hin).pr_up hJ₀ hs.1 hR₀' hR' hD (hX R₀ hR₀)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isDominatedAt_of_isSimpleNormalCrossingsAt {s J a b : IdealSheaf kb A.K} (hs : A.IsStable s) (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b)
     (haX : ∀ R ∈ A.space, IsPrincipalAt (pullback A.space a) R) (hbX : ∀ R ∈ A.space, IsPrincipalAt (pullback A.space b) R)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) {R : Subalgebra kb A.K} (hR : IsCenterOnBlowup A.F s w R) (hsnc : IsSimpleNormalCrossingsAt A.boundaryIdeal R)

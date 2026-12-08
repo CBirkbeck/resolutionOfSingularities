@@ -13,7 +13,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
   (htc : ∀ x, constantCoeff (tay' x) = x) (htu : ∀ m, tay' (T.u m) = C (T.u m : P) + X m)
   (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P)
 
-include hte htu hbig in
+include htu hbig in
 lemma isOrthonormalPBasis_thetaCoeffField_pBasis : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => thetaCoeffField T G G' tay' htl (Δ.Fr.u i)) := by
   have := hbig.ac
   have h := orthogonalPBasis_comp_equiv (finCongr Δ.ej) (orthonormalPBasis_thetaCoeffField_baseCoords T G G' tay' htl htu
@@ -27,14 +27,14 @@ noncomputable def thetaFrame : UnipotentFrames.TriangularFrame p (extensionHomRa
   onto := exists_mem_constField_norm_eq T G G' hbig.onto
   j := Δ.Fr.j
   u := fun i => thetaCoeffField T G G' tay' htl (Δ.Fr.u i)
-  opb := isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl hte htu hbig
+  opb := isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl htu hbig
   B := Δ.Fr.B.map (thetaCoeffField T G G' tay' htl)
   m := Δ.Fr.m
   M := Δ.Fr.M.map (thetaCoeffField T G G' tay' htl)
   diag := fun a => by
     obtain ⟨h1, h2⟩ := Δ.Fr.diag a
     refine ⟨?_, ?_⟩
-    · rw [Matrix.map_apply, thetaCoeffField_of_mem_perfectField T G G' tay' htl hte htc _ ((Δ.P_eq _).1 h1)]
+    · rw [Matrix.map_apply, thetaCoeffField_of_mem_perfectField T G G' tay' htl htc _ ((Δ.P_eq _).1 h1)]
       exact constMap_mem_constField T G G' _
     · rw [Matrix.map_apply]
       exact fun h => h2 (thetaCoeffField_injective T G G' tay' htl hte (by rw [h, map_zero]))

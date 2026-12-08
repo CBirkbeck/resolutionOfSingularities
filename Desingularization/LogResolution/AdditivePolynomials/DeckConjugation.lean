@@ -32,6 +32,7 @@ lemma transport_symm_evalTsum_eq {y : Fin j → P} (hy : Desingularization.Nonar
   simp only [g.apply_symm_apply]
   rw [← evalTsum_comp hσ hy (hτ.1 m).1.hasBoundedCoeffs, hστ, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
+omit [CompleteSpace P] in
 include hg hσ in
 lemma inOpenUnitPolydisc_symm_evalTsum {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun i => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum y (σ i)) := fun i => by
   rw [norm_symm_apply_eq hg]; exact inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hσ hy i

@@ -50,7 +50,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
     rw [Fintype.linearIndependent_iff]
     intro c hc m
     have := hxlow c m
-    rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX hp2).map_zero] at this
+    rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX).map_zero] at this
     exact norm_le_zero_iff.1 this
   have hAu : IsUnit A := Matrix.linearIndependent_row_iff_isUnit.1 hli
   set B := A⁻¹

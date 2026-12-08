@@ -74,7 +74,7 @@ lemma norm_constMap (c : P) : ‖constMap T G G' c‖ = ‖c‖ := by
   change ‖((constMap T G G' c : extensionHomRange T G G') : G.E)‖ = _
   rw [coe_constMap, norm_psi_algebraMap]
 
-include hte htc in
+include htc in
 lemma thetaCoeffField_of_mem_perfectField (x : T.K') (hx : (x : P) ∈ T.P₀) : thetaCoeffField T G G' tay' htl x = constMap T G G' (x : P) := by
   rw [thetaCoeffField_apply, constMap]
   simp only [RingHom.comp_apply]

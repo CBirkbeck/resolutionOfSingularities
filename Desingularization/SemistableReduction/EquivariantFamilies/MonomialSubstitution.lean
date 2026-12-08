@@ -123,12 +123,12 @@ theorem eq_adjoin_insert_refinedCoordinates (L : IntermediateField k (Ω)) (hL :
     rintro _ (rfl | ⟨o, rfl⟩)
     · exact hK0 _ (hR _ (mem_localRing_of_isStandardEtale C₀ hstd))
     · rcases o with j | j | l
-      · exact D.shiftedSmallMonomial_mem hu huL j
+      · exact D.shiftedSmallMonomial_mem huL j
       · exact hK0 _ (hR _ (C₀.y_mem j).1)
       · simp only [refinedCoordinates, Sum.elim_inr]
         refine Fin.addCases (fun l => ?_) (fun l => ?_) l
         · rw [Fin.append_left]; exact hK0 _ (hR _ (C₀.W_mem l))
-        · rw [Fin.append_right]; exact D.unitMonomial_mem hu huL l
+        · rw [Fin.append_right]; exact D.unitMonomial_mem huL l
 
 end
 

@@ -91,7 +91,7 @@ theorem isArtinSchreierTower_pushCoeffs_taylorSubConst (hO : ∀ f, f ∈ O ↔ 
         pushCoeffs O ξ (taylorSubConst (fun m => subst w (subst (FiberSystems.artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) m) =
           subst (fun b => pushCoeffs O ξ (taylorSubConst w b))
             (subst (FiberSystems.artinSchreierSubst p a (ξ (algebraMap P O π)) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
-              (pushCoeffs O ξ (taylorRemainderAt (constantCoeff_artinSchreierComp hw0 a π) (v m)))) := by
+              (pushCoeffs O ξ (taylorRemainderAt (constantCoeff_artinSchreierComp (p := p) hw0 a π) (v m)))) := by
       intro m
       rw [taylorSubConst_subst_subst_artinSchreierSubst hw0 a π v m]
       obtain ⟨h1, e1⟩ := coeffsMem_subst_and_pushCoeffs_subst O ξ (constantCoeff_artinSchreierIterated (p := p) a π) (coeffsMem_artinSchreierIterated O a π) (hV.1 m)

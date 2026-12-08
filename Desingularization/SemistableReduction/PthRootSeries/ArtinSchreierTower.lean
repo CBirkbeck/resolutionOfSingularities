@@ -41,6 +41,7 @@ lemma coeffsNormLeOne_map_and_constantCoeff_map {g : P →+* P} (hg : IsIsometri
     ∀ m, CoeffsNormLeOne (map g (w m)) ∧ constantCoeff (map g (w m)) = 0 :=
   fun m => ⟨coeffsNormLeOne_map hg (hw m).1, constantCoeff_map_eq_zero g (hw m).2⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_common_adm_of_three_isAut {τ₁ τ₂ τ₃ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₁) (h₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₂) (h₃ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₃) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₁ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₂ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₃ := by
   obtain ⟨ρ₁, h01, h11, a₁⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism h₁

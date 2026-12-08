@@ -27,7 +27,7 @@ theorem laurentMonomial_unitMonomialExponent_eq_mul (m : Fin D.c' →₀ ℕ) : 
 
 theorem norm_laurentMonomial_unitMonomialExponent (m : Fin D.c' →₀ ℕ) : ‖laurentMonomial (Sum.elim x T) (unitMonomialExponent D m)‖ = 1 := by
   rw [← prod_unitMonomial_pow_eq_laurentMonomial D hu, norm_prod]
-  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial hu l, one_pow]
+  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial l, one_pow]
 
 theorem unitMonomialExponent_injective (hVx : Desingularization.MultiplicativelyIndependentValues (normValuation (Ω)) x) {m m' : Fin D.c' →₀ ℕ}
     (h : (fun i => unitMonomialExponent D m (Sum.inr i)) = (fun i => unitMonomialExponent D m' (Sum.inr i))) : m = m' := by

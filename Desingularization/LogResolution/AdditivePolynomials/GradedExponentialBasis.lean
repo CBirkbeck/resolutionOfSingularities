@@ -47,6 +47,7 @@ lemma prodExpBasis_zero : prodExpBasis p L K (0 : GradedBasisIndex L K → κ) =
 lemma prodExpBasis_neg_mul (hL : IsNilpotentFiltration p L K) (t : GradedBasisIndex L K → κ) : prodExpBasis p L K (-t) * prodExpBasis p L K t = 1 := by
   rw [← prodExpBasis_add hL, neg_add_cancel, prodExpBasis_zero]
 
+omit [CharP κ p] in
 lemma prodExpBasis_sub_one_sub_gradedPiece_mem (hL : IsNilpotentFiltration p L K) (k : Fin K) (t : GradedBasisIndex L K → κ)
     (ht : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < k → t i = 0) :
     prodExpBasis p L K t - 1 - ((∑ j, t ⟨k, j⟩ • gradedPieceBasis L k j : gradedPiece L k) : A) ∈ L (k + 2) := by
@@ -70,13 +71,13 @@ lemma prodExpBasis_sub_one_sub_gradedPiece_mem (hL : IsNilpotentFiltration p L K
   · intro i _
     split_ifs with h
     · have hm : t i • gradedBasisElem L K i ∈ L ((i.1 : ℕ) + 1) := Submodule.smul_mem _ _ (gradedBasisElem_mem i)
-      have := hL.truncatedExp_sub_one_sub_mem (κ := κ) hm
+      have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) hm
       rw [h] at this
       exact hL.le_of_le (by omega) this
     · rcases lt_or_gt_of_ne h with h' | h'
       · rw [ht i h', zero_smul, truncatedExp_zero]; simp
       · have hm : t i • gradedBasisElem L K i ∈ L ((i.1 : ℕ) + 1) := Submodule.smul_mem _ _ (gradedBasisElem_mem i)
-        have := hL.truncatedExp_sub_one_mem (κ := κ) hm
+        have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) hm
         rw [sub_zero]
         exact hL.le_of_le (by have : (k : ℕ) < i.1 := h'; omega) this
 
@@ -85,6 +86,7 @@ section
 variable {p : ℕ} [Fact p.Prime] {κ A : Type u} [Field κ] [CharP κ p] [CommRing A] [Algebra κ A]
   [FiniteDimensional κ A] {L : ℕ → Submodule κ A} {K : ℕ}
 
+omit [CharP κ p] in
 lemma eq_zero_of_prodExpBasis_eq_one (hL : IsNilpotentFiltration p L K) (t : GradedBasisIndex L K → κ) (h : prodExpBasis p L K t = 1) : t = 0 := by
   classical
   have key : ∀ n, n ≤ K → ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < n → t i = 0 := by

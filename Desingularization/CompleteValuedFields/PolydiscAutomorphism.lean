@@ -11,6 +11,7 @@ lemma _root_.Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism {τ : Fin j → Polydisc.PolydiscSeries j P} (hτ : Polydisc.IsPolydiscAutomorphism τ) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ IsAdmissibleSubst ρ τ := by
   obtain ⟨ρ, h0, h1, h⟩ := exists_lt_one_forall_norm_le (a := fun m => constantCoeff (τ m)) fun m => (hτ.1 m).2

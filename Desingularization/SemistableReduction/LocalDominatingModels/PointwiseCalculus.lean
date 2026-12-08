@@ -44,7 +44,7 @@ theorem logNorm_pullQIdeal {S T : Finset Desingularization.Patching.Variable} (h
   show Real.log ((Y.A T).idealNorm (pullAlong (Y.i h) (Y.A S).space a.1.1) w.1) / _ = Real.log ((Y.A S).idealNorm a.1.1 _) / _
   rw [idealNorm_pullAlong_eq_restrictPoint Fm Y h a.1.1 (isAdmissibleIdeal_stableQIdeal a).1 w]; rfl
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] C in
 theorem logNorm_muQIdeal_eq_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A T)) :
     logNorm (muQIdeal Fm Y v (h hv)) w = logNorm (muQIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_muQIdeal L Fm, logNorm_muQIdeal L Fm, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
@@ -99,7 +99,7 @@ noncomputable def pointwiseCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBa
   lg_sup := logNorm_supQIdeal L C
   lg_pow := logNorm_ratPowQIdeal L C
   lg_pull h a w := logNorm_pullQIdeal Fm Y h a w
-  lg_mu h v hv w := logNorm_muQIdeal_eq_restrictPoint L Fm C Y h v hv w
+  lg_mu h v hv w := logNorm_muQIdeal_eq_restrictPoint L Fm Y h v hv w
   Mod S := StableModel (Y.A S)
   mod_ne _ := ⟨trivialModel C⟩
   idl := qIdealOfModel

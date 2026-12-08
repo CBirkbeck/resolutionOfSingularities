@@ -160,7 +160,7 @@ theorem isGaussOfRadius_of_isGaussTuple {P : K →ₐ[k] Ω} {b : Ω} {r : ℝ�
   rw [e1, e2, ← NNReal.coe_le_coe] at h2
   simpa [coe_normValuation] using h2
 
-omit hk p in
+omit hk p [IsUltrametricDist Ω] in
 theorem IsGaussOfRadius.comp {R S : Type*} [CommRing R] [CommRing S] {P : S →+* Ω} {b : Ω} {s : ℝ} (h : IsGaussOfRadius P b s) (φ : R →+* S) :
     IsGaussOfRadius (P.comp φ) b s :=
   ⟨h.1, fun F e => by simpa [eval₂_map] using h.2 (F.map φ) e⟩

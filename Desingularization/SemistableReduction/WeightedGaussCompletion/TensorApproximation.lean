@@ -61,7 +61,7 @@ theorem exists_finset_norm_sub_lt_one_of_supNorm_le_one (hFin : FiniteOrbitsOnRe
   have hopb' : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim (fun a => thetaCoeffField T G G' tay' htl (Δ.Fr.u a))
       (Fin.elim0 : Fin 0 → extensionHomRange T G G')) := by
     have := orthogonalPBasis_comp_equiv (Equiv.sumEmpty (Fin Δ.Fr.j) (Fin 0))
-      (isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl hte htu hbig)
+      (isOrthonormalPBasis_thetaCoeffField_pBasis T F Δ G G' tay' htl htu hbig)
     convert this using 2 with x
     rcases x with x | x
     · rfl

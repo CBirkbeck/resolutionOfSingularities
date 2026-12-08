@@ -14,11 +14,13 @@ variable {I : Type*} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, Algebr
   {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) (normAbsoluteValue K) N} {n : ℕ}
   {S : Desingularization.AbsorbingWords.MoveSystem ι₀.fieldRange κ (isometriesFixingResidue k κ ι₀.fieldRange) (PointClassOver K (normAbsoluteValue K) ι₀) (GradedClassOver K (normAbsoluteValue K) ι₀) I N n}
 
+omit [IsScalarTower k g K] in
 theorem exists_index_pointClass_eq (hC : IsAttachedSystem T S) (x : GradedClassOver K (normAbsoluteValue K) ι₀) :
     ∃ Q hQ gQ, S.xi (pointClass (normAbsoluteValue K) Q hQ gQ) = x := by
   obtain ⟨Q, hQ, e, gQ⟩ := x.2
   exact ⟨Q, hQ, gQ, Subtype.ext (by rw [hC.1, ← e])⟩
 
+omit [IsScalarTower k g K] in
 theorem residue_mem_defField (hC : IsAttachedSystem T S) {ω : K} (hω : normAbsoluteValue K ω ≤ 1) (x : GradedClassOver K (normAbsoluteValue K) ι₀) :
     residueAt ω x.1 ∈ S.L x := by
   obtain ⟨Q, hQ, gQ, e⟩ := exists_index_pointClass_eq hC x
@@ -26,6 +28,7 @@ theorem residue_mem_defField (hC : IsAttachedSystem T S) {ω : K} (hω : normAbs
   rw [← e, hC.2.1 Q hQ gQ, hC.1, residueAt_mk hω Q hQ]
   exact ⟨ω, by rw [hQ ω]; exact hω, rfl⟩
 
+omit [IsScalarTower k g K] in
 theorem residueAut_residue_eq (hC : IsAttachedSystem T S) {ω : K} (hω : normAbsoluteValue K ω ≤ 1) (σ : isometriesFixingResidue k κ ι₀.fieldRange)
     (x : GradedClassOver K (normAbsoluteValue K) ι₀) : S.res σ (residueAt ω x.1) = residueAt ω (σ • x).1 := by
   set Q := (Quotient.out x.1).1
@@ -65,6 +68,7 @@ noncomputable def polynomialEmbedding (hC : IsAttachedSystem T S) {ω : K} (hT :
       rw [this]
       exact mul_mem ((S.L x).algebraMap_mem _) (pow_mem (residue_mem_defField hC (normAbsoluteValue_le_one_of_forall_aeval_eq_one hT) x) _)
 
+omit [IsScalarTower k g K] in
 theorem coe_polynomialEmbedding (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (x : GradedClassOver K (normAbsoluteValue K) ι₀) (p : k[X]) : ((polynomialEmbedding hC hT x p : S.L x) : κ) = aeval (residueAt ω x.1) p := rfl
 
@@ -79,6 +83,7 @@ noncomputable def ratFuncEmbedding (hC : IsAttachedSystem T S) {ω : K} (hT : �
       have := congrArg (fun z : S.L x => (z : κ)) hp
       simpa [coe_polynomialEmbedding] using this))
 
+omit [IsScalarTower k g K] in
 theorem coe_ratFuncEmbeddingOfGraded (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (x : GradedClassOver K (normAbsoluteValue K) ι₀) (c : RatFunc k) :
     ((ratFuncEmbedding hC hT x c : S.L x) : κ) = aeval (residueAt ω x.1) c.num / aeval (residueAt ω x.1) c.denom := by
@@ -89,12 +94,14 @@ theorem coe_ratFuncEmbeddingOfGraded (hC : IsAttachedSystem T S) {ω : K} (hT : 
 noncomputable def ratFuncEmbeddingClass (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (y : PointClassOver K (normAbsoluteValue K) ι₀) : RatFunc k →+* S.L (S.xi y) := ratFuncEmbedding hC hT (S.xi y)
 
+omit [IsScalarTower k g K] in
 theorem ratFuncEmbedding_congr (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (y y' : PointClassOver K (normAbsoluteValue K) ι₀) (c : RatFunc k) (h : S.xi y = S.xi y') :
     ((ratFuncEmbeddingClass hC hT y c : S.L (S.xi y)) : κ) = ratFuncEmbeddingClass hC hT y' c := by
   unfold ratFuncEmbeddingClass
   rw [coe_ratFuncEmbeddingOfGraded, coe_ratFuncEmbeddingOfGraded, h]
 
+omit [IsScalarTower k g K] in
 theorem residueAut_ratFuncEmbedding (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (σ : isometriesFixingResidue k κ ι₀.fieldRange) (y : PointClassOver K (normAbsoluteValue K) ι₀) (c : RatFunc k) :
     S.res σ ((ratFuncEmbeddingClass hC hT y c : S.L (S.xi y)) : κ) = ratFuncEmbeddingClass hC hT (σ • y) c := by
@@ -102,6 +109,7 @@ theorem residueAut_ratFuncEmbedding (hC : IsAttachedSystem T S) {ω : K} (hT : �
   rw [coe_ratFuncEmbeddingOfGraded, coe_ratFuncEmbeddingOfGraded, map_div₀, S.xi_smul, ← residueAut_residue_eq hC (normAbsoluteValue_le_one_of_forall_aeval_eq_one hT) σ (S.xi y)]
   congr 1 <;> exact (aeval_algHom_apply ((S.res σ).toAlgHom.restrictScalars k) _ _).symm
 
+omit [IsScalarTower k g K] in
 theorem norm_le_one_and_coeff_zero_ratFunc (hC : IsAttachedSystem T S) {ω : K} (hT : ∀ p : k[X], p ≠ 0 → normAbsoluteValue K (aeval ω p) = 1)
     (P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gP : HasResidueMap ι₀ P) (c : RatFunc k) :
     ‖P (ratFuncAlgHom hT c)‖ ≤ 1 ∧ (P (ratFuncAlgHom hT c)).coeff 0 = ((ratFuncEmbeddingClass hC hT (pointClass (normAbsoluteValue K) P hP gP) c : S.L _) : κ) := by

@@ -63,7 +63,7 @@ theorem radicalOfFaceComplementIsPrime_of_logChartFace (k : Type u) [Field k] [D
   set P := monomialSubalgebra (k := k) C.e C.Q C.y C.W with hPdef
   let : Algebra P A := (Subalgebra.inclusion hPA').toRingHom.toAlgebra
   have : Algebra.Etale P A := hE'
-  set pF := RingHom.ker (FaceProjection.faceProjectionRingHom hind' hFQ hface) with hpFdef
+  set pF := RingHom.ker (FaceProjection.faceProjectionRingHom hind' hface) with hpFdef
   have : pF.IsPrime := RingHom.ker_isPrime _
   have hmem : ∀ a (ha : a ∈ C.Q), (⟨laurentMonomial C.e a, FaceProjection.laurentMonomial_mem_monomialSubalgebra k C.e C.Q C.y C.W ha⟩ : P) ∈ pF ↔ a ∉ F := by
     intro a ha
@@ -100,21 +100,21 @@ theorem radicalOfFaceComplementIsPrime_of_logChartFace (k : Type u) [Field k] [D
   have : q₀.LiesOver (q₀.comap (algebraMap P A)) := ⟨rfl⟩
   obtain ⟨𝔭, h𝔭q, h𝔭, h𝔭l⟩ := Ideal.exists_ideal_le_liesOver_of_le (p := pF) q₀ (key q₀ hnonU)
   have h𝔭' : 𝔭.comap (algebraMap P A) = pF := h𝔭l.over.symm
-  have hjRmem : ∀ z : P ⧸ pF, RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hFQ hface) z ∈ Desingularization.LogRegularModels.localizationAt A q₀ := by
+  have hjRmem : ∀ z : P ⧸ pF, RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hface) z ∈ Desingularization.LogRegularModels.localizationAt A q₀ := by
     intro z
     obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective z
     rw [RingHom.kerLift_mk]
-    exact le_localizationAt A q₀ (hPA' (FacePrimes.faceProjectionRingHom_mem_monomialSubalgebra hind' hFQ hface p))
-  let jR : P ⧸ pF →+* Desingularization.LogRegularModels.localizationAt A q₀ := (RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hFQ hface)).codRestrict (Desingularization.LogRegularModels.localizationAt A q₀) hjRmem
+    exact le_localizationAt A q₀ (hPA' (FacePrimes.faceProjectionRingHom_mem_monomialSubalgebra hind' hface p))
+  let jR : P ⧸ pF →+* Desingularization.LogRegularModels.localizationAt A q₀ := (RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hface)).codRestrict (Desingularization.LogRegularModels.localizationAt A q₀) hjRmem
   have hN := FacePrimes.exists_mul_eq_of_isIntegral_quotient (P := P) (A := A) (R' := Desingularization.LogRegularModels.localizationAt A q₀) (K := K) (algebraMap A K)
     (algebraMap (Desingularization.LogRegularModels.localizationAt A q₀) K) q₀ pF jR (fun a b h => RingHom.kerLift_injective _ (by
-      have e : ∀ z : P ⧸ pF, ((algebraMap (Desingularization.LogRegularModels.localizationAt A q₀) K).comp jR) z = RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hFQ hface) z :=
-        fun z => FacePrimes.coe_codRestrict_apply (RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hFQ hface)) (Desingularization.LogRegularModels.localizationAt A q₀) hjRmem z
+      have e : ∀ z : P ⧸ pF, ((algebraMap (Desingularization.LogRegularModels.localizationAt A q₀) K).comp jR) z = RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hface) z :=
+        fun z => FacePrimes.coe_codRestrict_apply (RingHom.kerLift (FaceProjection.faceProjectionRingHom hind' hface)) (Desingularization.LogRegularModels.localizationAt A q₀) hjRmem z
       exact (e a).symm.trans (h.trans (e b))))
-    (fun p => ⟨FacePrimes.faceProjectionEndo hind' hFQ hface p,
-      Ideal.Quotient.eq.2 (FacePrimes.faceProjectionEndo_sub_mem_ker hind' hFQ hface p), by
+    (fun p => ⟨FacePrimes.faceProjectionEndo hind' hface p,
+      Ideal.Quotient.eq.2 (FacePrimes.faceProjectionEndo_sub_mem_ker hind' hface p), by
         show ((jR (Ideal.Quotient.mk pF p) : Desingularization.LogRegularModels.localizationAt A q₀) : K) =
-          ((algebraMap P A (FacePrimes.faceProjectionEndo hind' hFQ hface p) : A) : K)
+          ((algebraMap P A (FacePrimes.faceProjectionEndo hind' hface p) : A) : K)
         rw [FacePrimes.coe_codRestrict_apply, RingHom.kerLift_mk, FacePrimes.coe_algebraMap_inclusion hPA', FacePrimes.coe_faceProjectionEndo]⟩)
     (fun z hz => ⟨⟨z, hRn z hz⟩, rfl⟩)
     (fun r => by

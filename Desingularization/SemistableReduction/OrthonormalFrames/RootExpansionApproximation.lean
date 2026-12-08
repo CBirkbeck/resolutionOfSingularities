@@ -7,6 +7,7 @@ open MvPolynomial
 variable {E : Type*} [NormedField E] [IsUltrametricDist E] {p : ℕ} [Fact p.Prime] [CharP E p]
 variable {K' : Subfield E} {j m : ℕ} {u : Fin j → K'} {w : Fin m → E}
 
+omit [IsUltrametricDist E] in
 theorem exists_approx_sum_mul_root (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a r : ℕ}
     (β ρβ : Fin r → E) (hρβ : ∀ i, ρβ i ^ (p ^ a) = β i)
     (g0 : DigitIndex j m p a → E) (hg0 : ∀ k, g0 k ^ (p ^ a) = digitMonomial u k.1 * powerProduct w k.2) (y : E)

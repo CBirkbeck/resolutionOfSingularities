@@ -55,6 +55,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem tangentSystemIsFiberSystem : Desingularization.LogResolution.FiberSystems.VirtualCoordinatesIsFiberSystem k p := Desingularization.LogResolution.FiberSystems.virtualCoordinatesIsFiberSystem
 omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemBaseChangeAndVolume : Desingularization.LogResolution.FiberSystems.FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemHomogeneous (p : ℕ) [Fact p.Prime] [CharP k p] : Desingularization.LogResolution.FiberSystems.FiberSystemHomogeneous k :=
   Desingularization.LogResolution.FiberSystems.fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 theorem towerProperties : Desingularization.LogResolution.FiberSystems.TowerProperties.{u} p := Desingularization.LogResolution.FiberSystems.towerProperties

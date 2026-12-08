@@ -14,6 +14,7 @@ theorem hasCenter_of_dominates {K : Type u} [Field K] [Algebra kb K] {w : Semino
   · exact ((c.2 f (d.1 hf)).2.1 h) ⟨d.1 hu.1, hu.2.1, d.1 hu.2.2⟩
   · exact (c.2 f (d.1 hf)).2.2 (d.2 ⟨hf, h⟩).2
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_isStable_principalization (A : LocalizedFrame kb) (hin : CharPosWindowHypotheses kb) (hsnc : ∀ R ∈ A.space, IsSimpleNormalCrossingsAt A.boundaryIdeal R) (J' : IdealSheaf kb A.K) (hJ' : A.IsStable J') :
     ∃ s, A.IsStable s ∧ (∀ w ∈ A.F.normalizedTube, ∃ R', IsCenterOnBlowup A.F s w R' ∧ IsSimpleNormalCrossingsAt A.boundaryIdeal R' ∧ IsPrincipalAt (pullback A.space J') R') ∧
       ∀ w ∈ A.F.tube A.space, A.idealNorm A.F.π w < 1 → A.IsDominatedAt A.oneIdeal J' w → A.IsDominatedAt A.oneIdeal s w := by

@@ -8,6 +8,7 @@ variable {p : ℕ} [Fact p.Prime] {κ B R : Type u} [Field κ] [CharP κ p] [Com
   [CommRing R] [Algebra κ R] [Algebra B R] [IsScalarTower κ B R]
   {L : ℕ → Submodule B R} {K : ℕ} {ι : Fin K → Type} [∀ k, Fintype (ι k)] {b : ∀ k : Fin K, ι k → R}
 
+omit [CharP κ p] in
 lemma eq_zero_of_prodExpFamily_eq_one (h : IsAdaptedFiltration p L K ι b) (t : (Σ k, ι k) → B) (h1 : prodExpFamily p κ b t = 1) : t = 0 := by
   classical
   have key : ∀ n, n ≤ K → ∀ i : (Σ k, ι k), (i.1 : ℕ) < n → t i = 0 := by

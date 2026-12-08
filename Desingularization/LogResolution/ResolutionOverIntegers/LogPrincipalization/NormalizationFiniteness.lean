@@ -118,14 +118,15 @@ theorem sectionsPreimageIso_app_eq_germ (a : Γ(S, U)) : (sectionsPreimageIso hn
 noncomputable def sectionsPreimageEquivField : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U) ≃+* K :=
   (sectionsPreimageIso hne).commRingCatIsoToRingEquiv.trans (RingEquiv.ofBijective M.φ M.bij)
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [QuasiSeparatedSpace S] in
 theorem sectionsPreimageEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageEquivField M hne w = M.φ ((sectionsPreimageIso hne).hom.hom w) := rfl
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [QuasiSeparatedSpace S] in
 theorem sectionsPreimageEquivField_app_eq_sectionsToField (a : Γ(S, U)) : sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIso_app_eq_germ hne a)
 
+omit [QuasiSeparatedSpace S] in
 theorem finite_fromNormalization_app (M : FunctionFieldModel S k K) (hne : genericPoint S ∈ U) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) (hU : IsAffineOpen U) : ((fromNormalization S).app U).hom.Finite := by
   let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   let := (sectionsToField M hne).toAlgebra

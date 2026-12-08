@@ -31,6 +31,7 @@ include hN hL hDπ
 theorem quotientDerivation_mk (a : A) : onQuotient D (Ideal.Quotient.mk (Ideal.span {π}) a) = D a :=
   map_eq_of_mk_eq hN D hL hDπ (Function.surjInv_eq (f := Ideal.Quotient.mk (Ideal.span {π})) Ideal.Quotient.mk_surjective _)
 
+omit hN hDπ in
 theorem map_one_eq_zero : D 1 = 0 := by
   have h := hL 1 1
   rw [one_mul, one_smul] at h
@@ -58,7 +59,7 @@ def kerSubring : Subring (A ⧸ Ideal.span {π}) where
     rw [quotientDerivation_mul hN D hL hDπ, hf, hg, smul_zero, smul_zero, add_zero]
   one_mem' := by
     show onQuotient D 1 = 0
-    rw [← map_one (Ideal.Quotient.mk (Ideal.span {π})), quotientDerivation_mk hN D hL hDπ, map_one_eq_zero hN D hL hDπ]
+    rw [← map_one (Ideal.Quotient.mk (Ideal.span {π})), quotientDerivation_mk hN D hL hDπ, map_one_eq_zero D hL]
   add_mem' {f g} hf hg := by
     simp only [Set.mem_ofPred_eq] at *
     rw [quotientDerivation_add hN D hL hDπ, hf, hg, add_zero]

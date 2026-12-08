@@ -55,7 +55,7 @@ theorem thetaDiffQuotient_eq_div_sub_one (m : Fin j) (tt : K) (c : P) (hc : c �
     Subtype.ext (by rw [hz]; rfl)
   have eTc : taylorEmbedding T G ⟨c, hcKK⟩ = G.ψ (algebraMap P G.O c) := by
     have h1 := coe_thetaCoeffField T G G' tay' htl hte ⟨c, hcK⟩
-    rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl hte htc ⟨c, hcK⟩ hc, coe_constMap] at h1
+    rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl htc ⟨c, hcK⟩ hc, coe_constMap] at h1
     exact h1.symm
   have e1 : ((thetaCoeffField T G G' tay' htl (z m) : extensionHomRange T G G') : G.E) =
       G.ψ ⟨T.Φ tt, (G.O_eq _).2 (isBounded_tangent T tt)⟩ / G.ψ (algebraMap P G.O c) - 1 := by

@@ -81,11 +81,13 @@ theorem apply_eq_eval₂_of_approxRepresents {η : SeminormPoint k K} {P : K →
 end
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem imageIsThickOfBallInvariant : ImageIsThickOfBallInvariant k := by
   intro K _ _ Ω _ _ _ η P L hP hL hF
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange
   exact Desingularization.LogResolution.ThickLocalUniformization.ChevalleyLemma.isThickOfInvariantUnderEtaleBall k η P _ hP (isImageField_fieldRange P) hF
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem embeddingExtendsToGaussExtension_of_isometric (h : IsometricEmbeddingExtendsToGauss k) : EmbeddingExtendsToGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ _ s η η' i v c P L u hP hL hV hG hc hu
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange
@@ -113,6 +115,7 @@ theorem familyGivesAmbientFamily : FamilyGivesAmbientFamily k := by
     exact hgrp a' a'' hg Q₁.toRingHom Q₂.toRingHom Q₃.toRingHom ⟨j₁.toRingEquiv, h1⟩ ⟨j₂.toRingEquiv, h2⟩
       ⟨j₃.toRingEquiv, h3⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem torusMapsToTorus : TorusMapsToTorus k := by
   intro K _ _ Ω _ _ _ N j η P L a K₀ χ i₀ p e Φ hP hL ha ⟨l, h1, h2⟩ hr
   obtain rfl := hL.eq_overPrimeSubfield_fieldRange

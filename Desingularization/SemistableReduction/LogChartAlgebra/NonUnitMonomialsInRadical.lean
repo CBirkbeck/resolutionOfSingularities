@@ -81,7 +81,7 @@ theorem exists_generization_isUnit_and_monomials_nonUnit (hB : SubalgebraSpectru
   have hface : ∀ a ∈ C.Q, ∀ b ∈ C.Q, a + b ∈ (⊥ : AddSubmonoid (Fin C.r → ℤ)) →
       a ∈ (⊥ : AddSubmonoid (Fin C.r → ℤ)) := fun a ha b hb h =>
     AddSubmonoid.mem_bot.2 (eq_zero_of_add_eq_zero_of_mem_monoid C ha hb (AddSubmonoid.mem_bot.1 h))
-  let φ := FaceProjection.faceProjectionRingHom hind hFQ hface
+  let φ := FaceProjection.faceProjectionRingHom hind hface
   have hmem : ∀ a (ha : a ∈ C.Q), (⟨laurentMonomial C.e a, FaceProjection.laurentMonomial_mem_monomialSubalgebra k C.e C.Q C.y C.W ha⟩ :
       monomialSubalgebra (k := k) C.e C.Q C.y C.W) ∈ RingHom.ker φ ↔ a ≠ 0 := by
     intro a ha

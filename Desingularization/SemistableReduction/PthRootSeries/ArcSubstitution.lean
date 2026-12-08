@@ -36,6 +36,7 @@ variable {ψ τ} (hψ0 : ∀ y, PowerSeries.constantCoeff (ψ y) = y)
   (hτ : ∀ m, PowerSeries.constantCoeff (τ m) = 0)
 include hψ0 hτ
 
+omit hψ0 in
 lemma constantCoeffsZero_endArc : ConstantCoeffsZero (endArc (Y := Y) (Z := Z) τ) := fun l => by
   show constantCoeff (subst _ _) = 0
   rw [Desingularization.SemistableReduction.ArtinSchreierDiscs.LineThroughOriginBounds.constantCoeff_subst_of_constantCoeff_eq_zero (by rintro (m | m); exacts [hτ m, m.elim0]),
@@ -45,7 +46,7 @@ lemma constantCoeffsZero_arcSubst : ConstantCoeffsZero (arcSubst hT ψ τ) := by
   rintro (_ | l)
   · show PowerSeries.constantCoeff (-displacement hT ψ) = 0
     rw [map_neg, neg_eq_zero]; exact (constantCoeffsZero_sumArc hT hψ0 hτ) (.inr 0)
-  · exact constantCoeffsZero_endArc hψ0 hτ l
+  · exact constantCoeffsZero_endArc hτ l
 
 omit hψ0 hτ in
 noncomputable def startCoords (l : Fin (j + 1)) : MvPowerSeries (Fin n ⊕ Fin 1) Z.E.Q :=

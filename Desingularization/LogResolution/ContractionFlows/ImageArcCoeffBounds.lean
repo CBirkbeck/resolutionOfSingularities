@@ -30,6 +30,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   (hτ : ∀ m, PowerSeries.constantCoeff (τ m) = 0)
 include hψ0 hτ
 
+omit hψ0 in
 lemma norm_coeff_endArc_le [Fact p.Prime] {c₂ : ℝ} (hc₂0 : 0 ≤ c₂) (hc₂1 : c₂ ≤ 1)
     (hτbd : ∀ m d, ‖PowerSeries.coeff d (τ m)‖ ≤ c₂) (l : Fin (j + 1)) (d : ℕ) :
     ‖PowerSeries.coeff d (endArc (Y := Y) (Z := Z) τ l)‖ ≤ c₂ := by
@@ -82,11 +83,11 @@ theorem norm_coeff_displacement_le [Fact p.Prime] [CompleteSpace Z.E.Q] {χ : Fi
           if m = Fin.last j then Z.E.i (W.lam : P) * F else 0) → ‖F‖ ≤ r') :
     ∀ d, ‖PowerSeries.coeff d (displacement hT ψ)‖ ≤ r' := by
   have haI : ∀ l, CoeffNormLeOne (endArc (Y := Y) (Z := Z) τ l) := fun l I => by
-    rw [coeff_unit_eq_powerSeries_coeff]; exact (norm_coeff_endArc_le hψ0 hτ hc₂0 hc₂.le hτbd l _).trans hc₂.le
+    rw [coeff_unit_eq_powerSeries_coeff]; exact (norm_coeff_endArc_le hτ hc₂0 hc₂.le hτbd l _).trans hc₂.le
   have hfb0 : PowerSeries.constantCoeff (displacement hT ψ) = 0 := constantCoeffsZero_arcCoords hT hψ0 hτ (.inr 0)
   have heZ := constantCoeffsZero_imageArc hT hψ0 hτ
   have heI := coeffNormLeOne_imageArc hT hψ0 hτ hfbI haI
-  have haZ := constantCoeffsZero_endArc (Y := Y) (Z := Z) hψ0 hτ
+  have haZ := constantCoeffsZero_endArc (Y := Y) (Z := Z) hτ
   obtain ⟨σ', hσA, hσ1, -⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_inverse_of_isPolydiscAutomorphism hχ.1
   have hσ0 : ∀ m, constantCoeff (σ' m) = 0 := fun m => by
     have h := congrArg constantCoeff (hσ1 m)
@@ -98,7 +99,7 @@ theorem norm_coeff_displacement_le [Fact p.Prime] [CompleteSpace Z.E.Q] {χ : Fi
     set A : Fin (j + 1) → Z.E.Q := fun l => evalAtPoint T₀ (endArc (Y := Y) (Z := Z) τ l) with hAdef
     set B : Fin (j + 1) → Z.E.Q := fun l => evalAtPoint T₀ (imageArc hT ψ τ l) with hBdef
     have hA : ∀ m, ‖A m‖ ≤ max c₁ c₂ := fun m =>
-      (norm_evalAtPoint_le hc₂0 fun n => (mul_le_mul (norm_coeff_endArc_le hψ0 hτ hc₂0 hc₂.le hτbd m n) (hTp n)
+      (norm_evalAtPoint_le hc₂0 fun n => (mul_le_mul (norm_coeff_endArc_le hτ hc₂0 hc₂.le hτbd m n) (hTp n)
         (by positivity) hc₂0).trans (by rw [mul_one])).trans (le_max_right _ _)
     have hBint : ∀ m, ‖B m‖ ≤ ‖T₀‖ := fun m => norm_evalAtPoint_le_norm_of_coeffNormLeOne hT₀.le (heI m) (heZ m)
     have hzB : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum B (χ m) =

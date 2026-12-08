@@ -60,7 +60,7 @@ lemma apply_monomial_reducedExponent_eq_prod (hO : ∀ f, f ∈ O ↔ Desingular
     apply Subtype.ext; push_cast; exact monomial_reducedExponent_eq_prod J
   rw [this, map_prod]; simp only [map_pow]
 
-include hp in
+omit [IsUltrametricDist Ω] [CharP Ω p] [IsUltrametricDist H] [CharP H p] in
 lemma exists_common_denominator (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d) {ι : Type} [Fintype ι]
     [DecidableEq ι] (b : ι → H) : ∃ D : O, ψ D ≠ 0 ∧ ∀ i, ∃ g : O, ψ g = ψ D * b i := by
   choose f d hd hb using fun i => hfrac (b i)
@@ -70,6 +70,7 @@ lemma exists_common_denominator (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ 
   field_simp
   exact (mul_div_cancel_right₀ _ (hd i)).symm
 
+omit [IsUltrametricDist H] [CharP H p] in
 theorem pow_degree_mul_norm_pow_le_norm_sum (hr0 : 0 < r) (hr1 : r ≤ 1) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (hψ : ∀ f : O, ‖ψ f‖ = Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (f : MvPowerSeries (Fin n) Ω))
     (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d)

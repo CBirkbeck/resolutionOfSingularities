@@ -136,7 +136,7 @@ theorem reductionMap_hasWeight_of_mul_pow_sub_mem (hι : ∀ i s, s ∈ 𝒜 i �
   have : reductionMap G x = reductionMap G (G.φ (Ideal.Quotient.mk _ z)) * g' ^ m := by
     rw [← h0, map_mul, map_pow, mul_assoc, ← mul_pow, hg', one_pow, mul_one]
   rw [this]
-  simpa using hasWeightInLocalization_mul hmul hh G.h₀0 (reductionMap_map_mk_hasWeight G 𝒜 𝒜₁ hι hb hz) (hasWeightInLocalization_pow hmul hh G.h₀0 hg'T m)
+  simpa using hasWeightInLocalization_mul hmul (reductionMap_map_mk_hasWeight G 𝒜 𝒜₁ hι hb hz) (hasWeightInLocalization_pow hmul hh G.h₀0 hg'T m)
 end
 
 set_option maxHeartbeats 800000 in
@@ -184,7 +184,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
     intro w x hx
     have e : structureMap τL x = algebraMap _ (Localization.Away τL.h) (MvPolynomial.C x : MvPolynomial (Fin nB) (TorsorCoordRing p C r')) := rfl
     rw [e]
-    refine hasWeightInLocalization_algebraMap hmulE hhE h0 fun d => ?_
+    refine hasWeightInLocalization_algebraMap fun d => ?_
     rw [coeff_C]; split_ifs
     · exact hx
     · exact zero_mem _
@@ -208,7 +208,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
         rw [← reductionMap_apply] at h1
         have eq : τL.tau (lambdaVar C r' (Sum.inl i)) = structureMap τL (lambdaVar C r' (Sum.inl i)) * u' := by
           rw [← h1, mul_assoc, hu', mul_one]
-        rw [eq]; simpa using hasWeightInLocalization_mul hmulE hhE h0 (toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)) hu'T
+        rw [eq]; simpa using hasWeightInLocalization_mul hmulE (toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)) hu'T
       · rw [hfixu i hi]; exact toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)
     · rw [hfix.2.1 e]; exact toOm_T (lambdaVar_mem_homogeneousSubgroup C r' 𝒜 wS wL _)
   have laminvT : ∀ v, (∀ i, v = Sum.inl i → i ∈ C.xs) →
@@ -228,7 +228,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
       have hU : HasWeightInLocalization (homogeneousSubgroup p C r' 𝒜 wS wL) τL.h 0 (φ (reductionMap G (G.u i))) := by
         obtain ⟨z, hz, m, hm⟩ := hu0 i (hv i rfl)
         simpa using tr (reductionMap_hasWeight_of_mul_pow_sub_mem G 𝒜 𝒜₁ hι hb hg hhI hz hm)
-      rw [eq]; simpa using hasWeightInLocalization_mul hmulE hhE h0 (toOm_T hμE) hU
+      rw [eq]; simpa using hasWeightInLocalization_mul hmulE (toOm_T hμE) hU
     · have hf := hfix.2.1 e
       have eq : τL.tau μ = structureMap τL μ := by
         exact eq_of_mul_eq_one_of_eq h1 h2 hf
@@ -242,7 +242,7 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
     obtain ⟨Y, hY, hYT⟩ := exists_prod_inv_hasWeightInLocalization hmulE hhE h0 Finset.univ (fun v => -(am v • wL v))
       (fun v => τL.tau (lambdaVar C r' v) ^ am v) (fun v _ => by
         by_cases h : am v = 0
-        · exact ⟨1, by simp [h], by simpa [h] using hasWeightInLocalization_one hmulE hhE h0⟩
+        · exact ⟨1, by simp [h], by simpa [h] using hasWeightInLocalization_one hhE h0⟩
         · have hv : ∀ i, v = Sum.inl i → i ∈ C.xs := by
             rintro i rfl; by_contra hi; exact h (ham i hi)
           obtain ⟨y', hy', hT⟩ := laminvT v hv
@@ -256,12 +256,12 @@ theorem isGraded_localTranslation_of_isTauOfNaturalChart {p : ℕ} [Fact p.Prime
       congr 1
       refine Finset.sum_congr rfl fun v _ => ?_
       rw [sub_smul, natCast_zsmul, natCast_zsmul]; abel
-    have := hasWeightInLocalization_mul hmulE hhE h0 (hasWeightInLocalization_mul hmulE hhE h0 (tS_T hs') hP) hYT
+    have := hasWeightInLocalization_mul hmulE (hasWeightInLocalization_mul hmulE (tS_T hs') hP) hYT
     rw [hwe, ← eqx] at this
     exact this
-  | zero => rw [map_zero]; exact hasWeightInLocalization_zero hmulE hhE h0 w
+  | zero => rw [map_zero]; exact hasWeightInLocalization_zero w
   | add a b _ _ ha hb => rw [RingHom.map_add]; exact hasWeightInLocalization_add hmulE hhE h0 ha hb
-  | neg a _ ha => rw [RingHom.map_neg]; exact hasWeightInLocalization_neg hmulE hhE h0 ha
+  | neg a _ ha => rw [RingHom.map_neg]; exact hasWeightInLocalization_neg ha
 
 end LocalTranslationGrading
 

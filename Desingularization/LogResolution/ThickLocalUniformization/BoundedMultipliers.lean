@@ -85,7 +85,7 @@ theorem BoundedMultipliers.mul {l m : (Fin D → Fin p) → K} (hl : BoundedMult
   gcongr
   exact hC' a
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem BoundedMultipliers.prod {ι : Type} (s : Finset ι) (l : ι → (Fin D → Fin p) → K) (h : ∀ x ∈ s, BoundedMultipliers p v t (l x)) :
     BoundedMultipliers p v t fun I => ∏ x ∈ s, l x I := by
   classical

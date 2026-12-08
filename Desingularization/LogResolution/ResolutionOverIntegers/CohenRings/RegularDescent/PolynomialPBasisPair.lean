@@ -22,6 +22,7 @@ def exponentDiv (p : ℕ) (e : Fin N →₀ ℕ) : Fin N →₀ ℕ := Finsupp.e
 omit hp in
 @[simp] theorem reducedExponent_apply (δ : Fin N → Fin p) (i : Fin N) : reducedExponent δ i = δ i := rfl
 
+omit hp in
 @[simp] theorem exponentDiv_apply (e : Fin N →₀ ℕ) (i : Fin N) : exponentDiv p e i = e i / p := rfl
 
 theorem smul_exponentDiv_add_reducedExponent (e : Fin N →₀ ℕ) : p • exponentDiv p e + reducedExponent (exponentMod (p := p) e) = e := by

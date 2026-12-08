@@ -19,6 +19,7 @@ variable {k g K κ I : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra 
 
 namespace ClassMapData
 
+omit [IsScalarTower k g K] in
 include hsh hinf hN in
 theorem classMap_neg_classMap {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
     (z : PointClassOver K v ι₀) (hz : S.xi z = S.xi y₀) : St.classMap hc α (-s) (St.classMap hc α s z) = z := by
@@ -34,9 +35,11 @@ noncomputable def classMapPerm {y₀ : PointClassOver K v ι₀} {α : Fin (M * 
     have := St.classMap_neg_classMap hc hsh hinf hN hα (-s) y.1 y.2
     rwa [neg_neg] at this)
 
+omit [IsScalarTower k g K] in
 theorem classMapPerm_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (y : S.Fiber y₀) : (St.classMapPerm hc hsh hinf hN hα s y).1 = St.classMap hc α s y.1 := rfl
 
+omit [IsScalarTower k g K] in
 theorem classMapPerm_mem_finiteRankSupportSubgroup {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) : St.classMapPerm hc hsh hinf hN hα s ∈ S.finiteRankSupportSubgroup y₀ := by
   refine ⟨fun σ hσ y y' e => ?_, range α ∪ {s}, ?_, fun σ hσ y => ?_⟩
@@ -58,25 +61,28 @@ open Classical in
 noncomputable def classMapElement (y₀ : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (s : κ) : S.finiteRankSupportSubgroup y₀ :=
   if hα : aeval α (St.reducedDenominator hc y₀) ≠ 0 then ⟨_, St.classMapPerm_mem_finiteRankSupportSubgroup hc hsh hinf hN hα s⟩ else 1
 
+omit [IsScalarTower k g K] in
 theorem classMapElement_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
     (y : S.Fiber y₀) : ((St.classMapElement hc hsh hinf hN y₀ α s).1 y).1 = St.classMap hc α s y.1 := by
   rw [classMapElement, dite_eq_left hα]; rfl
 
+omit [IsScalarTower k g K] in
 theorem classMapElement_inv_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (y : S.Fiber y₀) : (((St.classMapElement hc hsh hinf hN y₀ α s)⁻¹).1 y).1 = St.classMap hc α (-s) y.1 := by
   rw [classMapElement, dite_eq_left hα]; rfl
 
-omit [IsAlgClosed κ] in
+omit [IsAlgClosed κ] [IsScalarTower k g K] in
 theorem wordClassMap_append {ι : Type} (A B : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (y : PointClassOver K v ι₀) :
     St.wordClassMap hc (A ++ B) x y = St.wordClassMap hc A x (St.wordClassMap hc B x y) := List.foldr_append ..
 
-omit [IsAlgClosed κ] in
+omit [IsAlgClosed κ] [IsScalarTower k g K] in
 theorem wordClassMap_replicate {ι : Type} (k' : ℕ) (l : LetterSetup.Letter ι (M * N)) (x : ι → κ) (y : PointClassOver K v ι₀) :
     St.wordClassMap hc (List.replicate k' l) x y = (St.classMap hc (x ∘ l.1) (aeval x l.2))^[k'] y := by
   induction k' with
   | zero => rfl
   | succ k' ih => rw [List.replicate_succ, wordClassMap_cons, ih, Function.iterate_succ_apply']
 
+omit [IsScalarTower k g K] in
 theorem classMapElement_pow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (k' : ℕ) (y : S.Fiber y₀) :
     (((St.classMapElement hc hsh hinf hN y₀ α s) ^ k').1 y).1 = (St.classMap hc α s)^[k'] y.1 := by
@@ -86,6 +92,7 @@ theorem classMapElement_pow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M
     rw [pow_succ, Subgroup.coe_mul, Equiv.Perm.mul_apply, ih, St.classMapElement_apply hc hsh hinf hN hα,
       Function.iterate_succ_apply]
 
+omit [IsScalarTower k g K] in
 theorem classMapElement_inv_pow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (k' : ℕ) (y : S.Fiber y₀) :
     ((((St.classMapElement hc hsh hinf hN y₀ α s)⁻¹) ^ k').1 y).1 = (St.classMap hc α (-s))^[k'] y.1 := by
@@ -95,6 +102,7 @@ theorem classMapElement_inv_pow_apply {y₀ : PointClassOver K v ι₀} {α : Fi
     rw [pow_succ, Subgroup.coe_mul, Equiv.Perm.mul_apply, ih, St.classMapElement_inv_apply hc hsh hinf hN hα,
       Function.iterate_succ_apply]
 
+omit [IsScalarTower k g K] in
 theorem classMapElement_zpow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (n : ℤ) (y : S.Fiber y₀) :
     (((St.classMapElement hc hsh hinf hN y₀ α s) ^ n).1 y).1 =
@@ -105,6 +113,7 @@ theorem classMapElement_zpow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (
   · rw [zpow_negSucc, ← inv_pow, St.classMapElement_inv_pow_apply hc hsh hinf hN hα, ite_eq_left (Int.negSucc_lt_zero k')]
     rfl
 
+omit [IsScalarTower k g K] in
 theorem list_prod_classMapElement_apply {m : ℕ} (ε : Fin m → ℤ) {y₀ : PointClassOver K v ι₀} (α : Fin m → Fin (M * N) → κ) (s : Fin m → κ)
     (hu : ∀ j, aeval (α j) (St.reducedDenominator hc y₀) ≠ 0) (js : List (Fin m)) (y : S.Fiber y₀) :
     (((js.map fun j => St.classMapElement hc hsh hinf hN y₀ (α j) (s j) ^ ε j).prod).1 y).1 =
@@ -122,6 +131,7 @@ theorem list_prod_classMapElement_apply {m : ℕ} (ε : Fin m → ℤ) {y₀ : P
 
 end ClassMapData
 
+omit [IsScalarTower k g K] in
 include hsh hinf hN in
 theorem ClassMapData.exists_extendsToOpenParameters_classMap :
     ∃ h, ExtendsToOpenParameters S R sh (St.reducedDenominator hc) h ∧ ∀ y α s, aeval α (St.reducedDenominator hc y) ≠ 0 →

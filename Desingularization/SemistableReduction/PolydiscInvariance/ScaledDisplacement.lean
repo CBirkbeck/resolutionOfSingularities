@@ -32,7 +32,7 @@ theorem one_le_equationDegree : 1 ≤ (taylorAtRoot q θ (Polynomial.eval θ (Po
 theorem scaledDisplacement_mem_mvPowerSeriesCoeffIn : scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) ∈
     mvPowerSeriesCoeffIn (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ :=
-  scaledCoeffs_mem_mvPowerSeriesCoeffIn i (le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) Cx.map_adjoin_le) Cx.scale_mem Cx.rootDisplacement_spec.1
+  scaledCoeffs_mem_mvPowerSeriesCoeffIn i (le_trans (Subalgebra.map_mono Cx.adjoin_root_le_adjoin) SimpleRootRescaleData.map_adjoin_le) Cx.scale_mem Cx.rootDisplacement_spec.1
 
 theorem constantCoeff_scaledDisplacement : constantCoeff (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
       (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g)))) = 0 :=

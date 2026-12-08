@@ -26,6 +26,7 @@ structure ActionLiftConditions (K' : Subfield P) (x : Fin M → P) (I : Ideal (M
 variable {γ : Matrix (Fin F.m) (Fin F.m) (Polynomial (Desingularization.NonarchimedeanAnalysis.NormResidueField K'))} (H : ActionLiftConditions K' x I CC Cb F γ)
 include H
 
+omit H in
 lemma ActionLiftConditions.aeval_basis_mem (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) : aeval F.y Q ∈ Cb := by
   induction Q using MvPolynomial.induction_on with
   | C c => rw [aeval_C]; exact Cb.algebraMap_mem c
@@ -36,10 +37,10 @@ lemma ActionLiftConditions.exists_aeval_of_norm_le_one (z : CC) (hz : ‖(z : P)
     ∃ Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K'), IsCongrLiftModIdeal K' x I z (aeval F.y Q) := by
   obtain ⟨W, hW, hR⟩ := H.cl z z.2 hz
   obtain ⟨Q, hQ⟩ := F.gen W hW
-  exact ⟨Q, hR.of_sub_mem H.hI (by rw [← neg_sub]; exact I.neg_mem hQ)⟩
+  exact ⟨Q, hR.of_sub_mem (by rw [← neg_sub]; exact I.neg_mem hQ)⟩
 
 lemma ActionLiftConditions.exists_isCongrLiftModIdeal_aeval (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K')) : ∃ y : CC, IsCongrLiftModIdeal K' x I y (aeval F.y Q) := by
-  obtain ⟨G, hG, y, hy, hlt⟩ := (H.Cb_eq _).1 (H.aeval_basis_mem Q)
+  obtain ⟨G, hG, y, hy, hlt⟩ := (H.Cb_eq _).1 (ActionLiftConditions.aeval_basis_mem Q)
   exact ⟨⟨y, hy⟩, IsCongrLiftModIdeal.of_isReduction_of_norm_sub_lt_one H.hI hG hlt⟩
 
 open Classical in
@@ -68,7 +69,7 @@ lemma ActionLiftConditions.isCongrLiftModIdeal_liftedActionCoeff (z : CC) (hz : 
   · subst hm
     rw [ActionLiftConditions.liftedActionCoeff, ite_eq_left rfl, linearSubstOfMatrix_coeff_zero γ H.one.1]; exact hQ
   · rw [ActionLiftConditions.liftedActionCoeff, ite_eq_right hm, ite_eq_left hz]
-    refine (Classical.choose_spec (H.exists_isCongrLiftModIdeal_aeval ((linearSubstOfMatrix γ (H.residuePolynomial z)).coeff m))).of_sub_mem H.hI ?_
+    refine (Classical.choose_spec (H.exists_isCongrLiftModIdeal_aeval ((linearSubstOfMatrix γ (H.residuePolynomial z)).coeff m))).of_sub_mem ?_
     exact H.linearSubstOfMatrix_coeff_sub_mem Q (H.residuePolynomial z) (hQ.sub_mem H.hI hQz) m
 end
 section
@@ -103,8 +104,8 @@ theorem ActionLiftConditions.isLiftedGaAction (K'' : Subfield P)
     obtain ⟨Qb, hQb⟩ := H.exists_aeval_of_norm_le_one b hb
     have hab : ‖((a + b : CC) : P)‖ ≤ 1 := by push_cast; exact norm_add_le_one ha hb
     have hQab : IsCongrLiftModIdeal K' x I ((a + b : CC) : P) (aeval F.y (Qa + Qb)) := by
-      push_cast; rw [map_add]; exact hQa.add H.hI hQb
-    have h := ((H.isCongrLiftModIdeal_liftedActionCoeff _ hab _ hQab m).sub H.hI (H.isCongrLiftModIdeal_liftedActionCoeff a ha Qa hQa m)).sub H.hI (H.isCongrLiftModIdeal_liftedActionCoeff b hb Qb hQb m)
+      push_cast; rw [map_add]; exact hQa.add hQb
+    have h := ((H.isCongrLiftModIdeal_liftedActionCoeff _ hab _ hQab m).sub (H.isCongrLiftModIdeal_liftedActionCoeff a ha Qa hQa m)).sub (H.isCongrLiftModIdeal_liftedActionCoeff b hb Qb hQb m)
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)
     push_cast; exact h0
   mul m a b ha hb := by
@@ -116,7 +117,7 @@ theorem ActionLiftConditions.isLiftedGaAction (K'' : Subfield P)
     have hs := IsCongrLiftModIdeal.sum H.hI (Finset.range (m + 1)) (w := fun i => (H.liftedActionCoeff i a : P) * H.liftedActionCoeff (m - i) b)
       (W := fun i => aeval F.y ((linearSubstOfMatrix γ Qa).coeff i) * aeval F.y ((linearSubstOfMatrix γ Qb).coeff (m - i)))
       fun i _ => (H.isCongrLiftModIdeal_liftedActionCoeff a ha Qa hQa i).mul H.hI (H.isCongrLiftModIdeal_liftedActionCoeff b hb Qb hQb (m - i))
-    have h := (H.isCongrLiftModIdeal_liftedActionCoeff _ hab _ hQab m).sub H.hI hs
+    have h := (H.isCongrLiftModIdeal_liftedActionCoeff _ hab _ hQab m).sub hs
     rw [map_mul, Polynomial.coeff_mul, map_sum, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at h
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)
     push_cast; exact h0
@@ -125,7 +126,7 @@ theorem ActionLiftConditions.isLiftedGaAction (K'' : Subfield P)
     have h1 := H.isCongrLiftModIdeal_liftedActionCoeff a ha Q hQ m
     have h2 := H.isCongrLiftModIdeal_liftedActionCoeff _ h1.1 _ h1 l
     have h3 := (IsCongrLiftModIdeal.natCast H.hI ((l + m).choose l)).mul H.hI (H.isCongrLiftModIdeal_liftedActionCoeff a ha Q hQ (l + m))
-    have h := h2.sub H.hI h3
+    have h := h2.sub h3
     rw [linearSubstOfMatrix_coeff_comp_coeff H.one, map_mul, aeval_C, MvPolynomial.algebraMap_eq, map_natCast,
       ← Nat.choose_symm_add] at h
     have h0 := (h.mem_iff_norm_lt_one H.hI).1 (by simp)

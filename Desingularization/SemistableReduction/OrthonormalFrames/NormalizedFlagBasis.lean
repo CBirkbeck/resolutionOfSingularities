@@ -105,13 +105,12 @@ lemma NormalizedFlagBasis.isCombinationOfImages_vectors (i : Fin M) : IsCombinat
 
 include hr in
 lemma NormalizedFlagBasis.isCombinationOfImages_normalizedMember (i : Fin M) : IsCombinationOfImages ex (Fb.normalizedMember i) ∧ Fb.normalizedMember i ∈ integralRestrictedSubring (Fin m) Q := by
-  refine ⟨(Fb.isCombinationOfImages_vectors hr i).1.smul hr _, mem_integralRestrictedSubring_of_supNorm_le_one (isRestricted_smul _ (Fb.isCombinationOfImages_vectors hr i).2) ?_⟩
+  refine ⟨(Fb.isCombinationOfImages_vectors hr i).1.smul _, mem_integralRestrictedSubring_of_supNorm_le_one (isRestricted_smul _ (Fb.isCombinationOfImages_vectors hr i).2) ?_⟩
   rw [NormalizedFlagBasis.normalizedMember, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_smul _ (Fb.bdd i), Fb.lam_norm]
   by_cases h0 : Desingularization.NonarchimedeanAnalysis.supNorm (Fb.F i) = 0
   · rw [h0]; simp
   · rw [inv_mul_cancel₀ h0]
 
-include hr in
 omit [IsUltrametricDist Q] in
 lemma NormalizedFlagBasis.supNorm_normalizedMember {i : Fin M} (h0 : Fb.F i ≠ 0) : Desingularization.NonarchimedeanAnalysis.supNorm (Fb.normalizedMember i) = 1 := by
   rw [NormalizedFlagBasis.normalizedMember, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_smul _ (Fb.bdd i), Fb.lam_norm, inv_mul_cancel₀ ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pos (Fb.bdd i) h0).ne')]

@@ -11,6 +11,7 @@ lemma natCast_pow_char (n : ℕ) : (n : R) ^ p = n := by
   have := map_natCast (frobenius R p) n
   rwa [frobenius_def] at this
 
+omit [CharP R p] in
 lemma isUnit_natCast_of_not_dvd {n : ℕ} (h : ¬ p ∣ n) : IsUnit (n : R) := by
   have hz : (n : ZMod p) ≠ 0 := by rwa [Ne, CharP.cast_eq_zero_iff (ZMod p) p]
   simpa using (isUnit_iff_ne_zero.mpr hz).map (algebraMap (ZMod p) R)
@@ -417,7 +418,7 @@ lemma exists_eq_pow_of_forall_derivation_eq_zero {t : Fin D → R} (hB : IsPBasi
       by_contra h; exact hI (funext fun j => not_not.mp fun hj => h ⟨j, hj⟩)
     have h := hB.2 _ (key j) I
     rw [mul_pow, natCast_pow_char] at h
-    refine (isUnit_natCast_of_not_dvd (fun h' => hj (Fin.ext ?_))).mul_right_eq_zero.mp h
+    refine (isUnit_natCast_of_not_dvd (p := p) (fun h' => hj (Fin.ext ?_))).mul_right_eq_zero.mp h
     exact Nat.eq_zero_of_dvd_of_lt h' (I j).isLt
   have : NeZero p := ⟨hp.out.ne_zero⟩
   refine ⟨a 0, ?_⟩

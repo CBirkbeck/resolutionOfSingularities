@@ -32,9 +32,9 @@ variable {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R}
   (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma vanishesBelowDegree_one_formalInverse (m : σ) : VanishesBelowDegree 1 (formalInverse E A B m) := fun K hK => by
-  rw [coeff_formalInverse]; exact vanishesBelowDegree_one_newtonIterate hE0 hE1 _ m K hK
+  rw [coeff_formalInverse]; exact vanishesBelowDegree_one_newtonIterate hE0 _ m K hK
 
 lemma vanishesBelowDegree_formalInverse_sub_newtonIterate (j : ℕ) (m : σ) : VanishesBelowDegree (j + 1) (formalInverse E A B m - newtonIterate E A B (j + 1) m) := by
   intro K hK
@@ -49,21 +49,21 @@ lemma coeff_single_one_formalInverse (m l : σ) : coeff (Finsupp.single l 1) (fo
   rw [coeff_formalInverse, Finsupp.degree_single, newtonIterate_succ]
   simp only [newtonStep, map_sum, coeff_smul, map_sub, coeff_X]
   have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-    vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (vanishesBelowDegree_one_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+    vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (vanishesBelowDegree_one_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
   simp only [h2, sub_zero, Finsupp.single_left_inj one_ne_zero, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_ite_eq]
   simp
 
 lemma subst_formalInverse (hAB : A * B = 1) (m : σ) : subst (formalInverse E A B) (E m) = X m := by
-  have hG0 := vanishesBelowDegree_one_formalInverse (B := B) hE0 hE1
+  have hG0 := vanishesBelowDegree_one_formalInverse (A := A) (B := B) hE0
   ext K
-  have h1 := vanishesBelowDegree_subst_sub (k := K.degree + 1) (m := 1) hG0 (vanishesBelowDegree_one_newtonIterate hE0 hE1 (K.degree + 1)) le_rfl
+  have h1 := vanishesBelowDegree_subst_sub (k := K.degree + 1) (m := 1) hG0 (vanishesBelowDegree_one_newtonIterate hE0 (K.degree + 1)) le_rfl
     (fun i => vanishesBelowDegree_formalInverse_sub_newtonIterate hE0 hE1 K.degree i) (E m)
     (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ) K (by omega)
   rw [map_sub, sub_eq_zero] at h1
   rw [h1]
   have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-  rw [hE, subst_linear_add (vanishesBelowDegree_one_newtonIterate hE0 hE1 (K.degree + 1))]
+  rw [hE, subst_linear_add (vanishesBelowDegree_one_newtonIterate hE0 (K.degree + 1))]
   have hX : X m = ∑ l, A m l • newtonIterate E A B (K.degree + 1 + 1) l +
       subst (newtonIterate E A B (K.degree + 1)) (nonlinearPart E A m) := by
     rw [newtonIterate_succ]

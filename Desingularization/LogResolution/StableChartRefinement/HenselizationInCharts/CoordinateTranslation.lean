@@ -183,6 +183,7 @@ theorem isTranslateByCoord_shiftAction {P : L →ₐ[k] Ω} (hP : PreservesValua
   rw [shiftAction, dite_eq_left h]
   exact h.choose_spec
 
+omit [PerfectField k] [CompleteSpace Ω] in
 theorem IsTranslateByCoord.comp {P Q Q' : L →ₐ[k] Ω} {s t : Ω} (h : IsTranslateByCoord C j r hL i₀ P t Q)
     (h' : IsTranslateByCoord C j r hL i₀ Q s Q') : IsTranslateByCoord C j r hL i₀ P (s + t) Q' := by
   refine ⟨⟨fun f => (norm_sub_le_max_norm_sub _ _ _).trans (max_le (h'.1.1 f) (h.1.1 f)), fun i => ?_⟩,

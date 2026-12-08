@@ -39,7 +39,7 @@ theorem exists_eq_sum_tmul_isOrthonormal (hsph : Desingularization.AbsorbingWord
     (z : M ⊗[C] N') : ∃ (d : ℕ) (m : Fin d → M) (c : Fin d → N'),
       Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.IsOrthonormal (P := C) c ∧ z = ∑ r, m r ⊗ₜ[C] c r := by
   obtain ⟨d, c, m, hc, h⟩ := Desingularization.LogResolution.FiberSystems.ProjectiveTensorNorm.exists_isOrthonormal_eq_sum_tmul (P := C) (E := N') (N := M)
-    (fun x => norm_algebraMap' N' x) (fun x => norm_algebraMap' M x) hsph hon
+    (fun x => norm_algebraMap' N' x) hsph hon
     (TensorProduct.comm C M N' z)
   refine ⟨d, m, c, hc, ?_⟩
   have : z = TensorProduct.comm C N' M (TensorProduct.comm C M N' z) := by simp

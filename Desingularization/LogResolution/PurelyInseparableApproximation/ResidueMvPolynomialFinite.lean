@@ -14,13 +14,13 @@ variable {m : ℕ} {L Q : Type u} [CommRing L] [NormedField Q] [IsUltrametricDis
 
 include hr in
 theorem NormalizedFlagBasis.inducedReductionMap_sub_reducedMember_mem_span {g : Q ≃+* Q} (hg : IsNormPreservingGradedTrivial ex g) (s : Fin M) :
-    inducedReductionMap hr hX g (Fb.reducedMember s) - Fb.reducedMember s ∈ Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField Q) (Fb.reducedMember '' {j | j < s}) := by
+    inducedReductionMap hX g (Fb.reducedMember s) - Fb.reducedMember s ∈ Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField Q) (Fb.reducedMember '' {j | j < s}) := by
   by_cases hF : Fb.F s = 0
   · have h0 : Fb.reducedMember s = 0 := by rw [NormalizedFlagBasis.reducedMember, NormalizedFlagBasis.normalizedElem, hF, smul_zero, reduction_zero]
-    rw [h0, show inducedReductionMap hr hX g 0 = 0 from (inducedReductionRingHom hr hX hg).map_zero, sub_zero]
+    rw [h0, show inducedReductionMap hX g 0 = 0 from (inducedReductionRingHom hr hX hg).map_zero, sub_zero]
     exact Submodule.zero_mem _
   obtain ⟨huV, huI⟩ := Fb.normalized_isFiniteCombination_and_mem hr s
-  have hun := Fb.supNorm_normalized_eq_one hr hF
+  have hun := Fb.supNorm_normalized_eq_one hF
   set lam := Fb.lam s
   have hlam : lam ≠ 0 := by
     intro h; have := Fb.lam_norm s; rw [← show lam = Fb.lam s from rfl, h, norm_zero] at this
@@ -38,7 +38,7 @@ theorem NormalizedFlagBasis.inducedReductionMap_sub_reducedMember_mem_span {g : 
     exact sum_smul_mem_span_image (fun a => ex (hfam a)) S (fun j => g (c j))
       (fun j hj => by rw [hc j hj, map_zero])
   have hgu : actOnCombination ex g (Fb.normalizedElem s) = g lam • (ex (hfam s) + actOnCombination ex g w) := by
-    rw [NormalizedFlagBasis.normalizedElem, actOnCombination_smul hr hg _ (Fb.elem_isFiniteCombination_and_isRestricted hr s).1, hFs, actOnCombination_add hr hg (isFiniteCombination_generator hr _) hwV, actOnCombination_generator hr hg]
+    rw [NormalizedFlagBasis.normalizedElem, actOnCombination_smul hr hg _ (Fb.elem_isFiniteCombination_and_isRestricted hr s).1, hFs, actOnCombination_add hr hg (isFiniteCombination_generator _) hwV, actOnCombination_generator hr hg]
   set μ := g lam * lam⁻¹
   have hμu : μ • Fb.normalizedElem s = g lam • (ex (hfam s) + w) := by
     rw [NormalizedFlagBasis.normalizedElem, smul_smul, mul_assoc, inv_mul_cancel₀ hlam, mul_one, hFs]
@@ -135,7 +135,7 @@ theorem moduleFinite_residueMvPolynomial (hFiniteUnipotent : FiniteOfUnipotentAc
     refine ⟨fun s => ?_, fun y hy => ?_⟩
     · exact Fb.inducedReductionMap_sub_reducedMember_mem_span hr hX hg.symm s
     · exact inducedReductionAlgEquiv_mem_adjoin_frameSeries hr hX hfam B hg.symm hxr U' hU' hgB' y hy
-  have hfix : inducedReductionMap hr hX g x = x := hx _ hmem
+  have hfix : inducedReductionMap hX g x = x := hx _ hmem
   have := eval_residue_eq_eval_zero_of_inducedReductionMap_eq hr hX hg x hfix hz1 hgz
   have hzw' : (fun l => residueOrZero (z l)) = w := funext hzw
   rw [hzw'] at this; exact this

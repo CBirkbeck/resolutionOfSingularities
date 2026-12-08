@@ -86,7 +86,7 @@ end
 
 def DominationCalculus (kb : Type u) [Field kb] : Prop := Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.SeeingProperties kb ∧ Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.CenterAndPrincipalityProperties kb ∧ Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.LogBlowupProperties kb
 
-def CharPosWindowHypotheses (kb : Type u) [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] : Prop :=
+def CharPosWindowHypotheses (kb : Type u) [Field kb] : Prop :=
   (∀ n, HasPointwiseSeeingAndReductionOfDimLE kb n) ∧ HasLogOrderEventuallyEqBound kb ∧ StableIdealAndLocalizationProperties kb ∧ DominationCalculus kb
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer

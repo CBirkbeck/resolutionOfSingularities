@@ -96,6 +96,7 @@ omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodExpFamily_neg_mul (h : IsAdaptedFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodExpFamily p κ b (-t) * prodExpFamily p κ b t = 1 := by
   rw [← prodExpFamily_add h, neg_add_cancel, prodExpFamily_zero]
 
+omit [CharP κ p] in
 lemma prodExpFamily_sub_one_sub_sum_mem (h : IsAdaptedFiltration p L K ι b) (k : Fin K) (t : (Σ k, ι k) → B)
     (ht : ∀ i : (Σ k, ι k), (i.1 : ℕ) < k → t i = 0) :
     prodExpFamily p κ b t - 1 - ∑ j, t ⟨k, j⟩ • b k j ∈ L (k + 2) := by
@@ -121,13 +122,13 @@ lemma prodExpFamily_sub_one_sub_sum_mem (h : IsAdaptedFiltration p L K ι b) (k 
     · exact Submodule.zero_mem _
   · intro i _
     split_ifs with hik
-    · have := hL.truncatedExp_sub_one_sub_mem (κ := κ) (hmem i)
+    · have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) (hmem i)
       have hik' : ((i.1 : Fin K) : ℕ) = k := by rw [hik]
       rw [hik'] at this
       exact hL.le_of_le (by omega) this
     · rcases lt_or_gt_of_ne hik with h' | h'
       · rw [ht i h', map_zero, zero_mul, truncatedExp_zero]; simp
-      · have := hL.truncatedExp_sub_one_mem (κ := κ) (hmem i)
+      · have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) (hmem i)
         rw [sub_zero]
         exact hL.le_of_le (by have : (k : ℕ) < i.1 := h'; omega) this
 

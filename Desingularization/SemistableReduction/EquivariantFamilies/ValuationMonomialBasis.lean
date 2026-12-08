@@ -57,20 +57,24 @@ theorem eq_prod_adjustedMonomial_mul_prod_unitMonomial (i : Fin r₀) :
   rw [laurentMonomial_single] at h
   exact h
 
+omit hu in
 theorem norm_unitMonomial (l) : ‖D.unitMonomial l‖ = 1 := by
   have h := congrArg (fun z : ℝ≥0 => (z : ℝ)) (D.heq1 l)
   simp only [normValuation_apply, coe_nnNorm, NNReal.coe_one] at h
   exact h
 
+omit hu in
 theorem norm_prod_unitMonomial : ‖∏ l, D.unitMonomial l‖ = 1 := by
   rw [norm_prod]
-  exact Finset.prod_eq_one fun l _ => D.norm_unitMonomial hu l
+  exact Finset.prod_eq_one fun l _ => D.norm_unitMonomial l
 
+omit hu in
 theorem norm_adjustedMonomial (j) : ‖D.adjustedMonomial j‖ = ‖D.independentMonomial j‖ := by
-  rw [adjustedMonomial, norm_mul, norm_zpow, D.norm_prod_unitMonomial hu, one_zpow, mul_one]
+  rw [adjustedMonomial, norm_mul, norm_zpow, D.norm_prod_unitMonomial, one_zpow, mul_one]
 
+omit hu in
 theorem norm_adjustedMonomial_lt_one (j) : ‖D.adjustedMonomial j‖ < 1 := by
-  rw [D.norm_adjustedMonomial hu]
+  rw [D.norm_adjustedMonomial]
   have h := D.hlt j
   rw [normValuation_apply, ← NNReal.coe_lt_coe] at h
   simp only [coe_nnNorm, NNReal.coe_one] at h
@@ -86,7 +90,7 @@ theorem one_le_sum_monomialExponent_of_norm_lt_one (hx : ∀ i, ‖x i‖ < 1) (
       rw [h, Finset.prod_empty]
     have h2 : ‖x i‖ = 1 := by
       rw [h1, e0, one_mul, norm_prod]
-      exact Finset.prod_eq_one fun l _ => by rw [norm_zpow, D.norm_unitMonomial hu, one_zpow]
+      exact Finset.prod_eq_one fun l _ => by rw [norm_zpow, D.norm_unitMonomial, one_zpow]
     exact absurd (hx i) (by rw [h2]; exact lt_irrefl 1)
   · have j0 : Fin D.r' := ⟨0, Nat.pos_of_ne_zero hr⟩
     have h1 : D.monomialExponent i j0 ≤ ∑ j, D.monomialExponent i j :=
@@ -117,14 +121,16 @@ theorem T_eq_prod_adjustedMonomial (m : Fin jT) :
   rw [laurentMonomial_single] at h
   exact h
 
+omit hu in
 theorem unitMonomial_mem {k : Type u} [Field k] [Algebra k κ] {L : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)}
     (hL : ∀ o, Sum.elim x T o ∈ L) (l) : D.unitMonomial l ∈ L := by
   unfold unitMonomial laurentMonomial
   exact prod_mem fun o _ => zpow_mem (hL o) _
 
+omit hu in
 theorem adjustedMonomial_mem {k : Type u} [Field k] [Algebra k κ] {L : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)}
     (hL : ∀ o, Sum.elim x T o ∈ L) (j) : D.adjustedMonomial j ∈ L := by
-  refine mul_mem ?_ (zpow_mem (prod_mem fun l _ => D.unitMonomial_mem hu hL l) _)
+  refine mul_mem ?_ (zpow_mem (prod_mem fun l _ => D.unitMonomial_mem hL l) _)
   unfold independentMonomial laurentMonomial
   exact prod_mem fun o _ => zpow_mem (hL o) _
 
@@ -134,7 +140,7 @@ theorem multiplicativelyIndependentValues_adjustedMonomial : Desingularization.M
     fun j => by
       ext
       simp only [normValuation_apply, coe_nnNorm]
-      exact D.norm_adjustedMonomial hu j
+      exact D.norm_adjustedMonomial j
   simpa only [e] using ha
 
 end ValuationMonomialBasis

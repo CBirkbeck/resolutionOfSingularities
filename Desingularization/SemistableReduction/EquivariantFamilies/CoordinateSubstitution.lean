@@ -95,12 +95,12 @@ theorem eq_adjoin_insert_transformedCoordinates (L : IntermediateField k (Desing
     rintro _ (rfl | ⟨o, rfl⟩)
     · exact hK0 _ (hR _ (root_mem_localRing C₀ hstd))
     · rcases o with j | j | l
-      · exact D.adjustedMonomial_mem hu huL j
+      · exact D.adjustedMonomial_mem huL j
       · exact hK0 _ (hR _ (C₀.y_mem j).1)
       · simp only [transformedCoordinates, Sum.elim_inr]
         refine Fin.addCases (fun l => ?_) (fun l => ?_) l
         · rw [Fin.append_left]; exact hK0 _ (hR _ (C₀.W_mem l))
-        · rw [Fin.append_right]; exact D.unitMonomial_mem hu huL l
+        · rw [Fin.append_right]; exact D.unitMonomial_mem huL l
 
 end
 

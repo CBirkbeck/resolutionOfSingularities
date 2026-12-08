@@ -18,6 +18,7 @@ lemma map_extendBasePoint (g : P ≃+* P) (a : Fin j → P) :
     (fun i => g (extendBasePoint hj a i)) = extendBasePoint hj fun m => g (a m) := by
   funext i; unfold extendBasePoint; split_ifs <;> simp
 
+omit [Fact p.Prime] in
 theorem exists_isClosed_intermediateField_of_sameFiberNorm (hFB : Desingularization.NonarchimedeanAnalysis.OrthoPBasisPreservedBySeparableAdjoin.{u} p) (hUE : UniversalPolydiscs.IsometryExtends.{u}) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u})
     (hFiberPreserving : IsFiberPreservingUnderIsometries Y.S hj) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap Y.S hj)))
     (hontoKj : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ Y.Kj, ‖x‖ = r)

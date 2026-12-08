@@ -18,6 +18,7 @@ lemma map_extendBaseByZero (g : P ≃+* P) (a : Fin j → P) :
     (fun i => g (extendBaseByZero hj a i)) = extendBaseByZero hj fun m => g (a m) := by
   funext i; unfold extendBaseByZero; split_ifs <;> simp
 
+omit [Fact p.Prime] in
 theorem exists_closed_intermediateField_isOrthonormalPBasis (hFB : Desingularization.NonarchimedeanAnalysis.OrthoPBasisPreservedBySeparableAdjoin.{u} p) (hUE : FiberSystems.IsometryExtends.{u}) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u})
     (hFiberPreserving : IsometriesPermuteFibers Y.S hj) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap Y.S hj)))
     (hontoKj : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ Y.Kj, ‖x‖ = r)

@@ -166,6 +166,7 @@ theorem faceProjection_monomialFamily_mul (t : Q × ((Fin c ⊕ Fin d) →₀ �
     rw [mul_smul_comm, faceProjection_smul hL F a (mul_mem_span_monomialFamily k e Q y W ht hz), ih, faceProjection_smul hL F a hz,
       mul_smul_comm]
 
+omit hFQ in
 theorem faceProjection_mul {x z : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W)))
     (hz : z ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
     FaceProjection.faceProjection hL F (x * z) = FaceProjection.faceProjection hL F x * FaceProjection.faceProjection hL F z := by

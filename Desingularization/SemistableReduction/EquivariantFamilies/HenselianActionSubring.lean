@@ -98,13 +98,13 @@ theorem exists_shiftAction_factor_of_actsThroughHenselianFunction {y : Desingula
     exact this
   have hu0 : ∃ x : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)), x ≠ 0 ∧ valuationAdjoin K u x < 1 := by
     refine ⟨⟨u, mem_sup_adjoin u⟩, fun h0 => ?_, ?_⟩
-    · have h1 := norm_adjoined_eq H he
+    · have h1 := norm_adjoined_eq H
       have h2 : u = 0 := congrArg Subtype.val h0
       rw [h2, norm_zero] at h1
       exact absurd H.r0 (by rw [← NNReal.coe_pos, ← h1]; exact lt_irrefl 0)
     · rw [← NNReal.coe_lt_coe, valuationAdjoin_apply, NNReal.coe_one]
       change ‖u‖ < 1
-      rw [norm_adjoined_eq H he]; exact_mod_cast H.r1
+      rw [norm_adjoined_eq H]; exact_mod_cast H.r1
   obtain ⟨ρ, hρ, hApprox⟩ := hO (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) (valuationAdjoin K u) (Desingularization.AbsorbingWords.RealHahnSeries κ) 1 f hf P₀ s₀ _ yV
     hP₀ hs₀ le_rfl hθ hu0
   obtain ⟨S, hS1, hS2⟩ := hApprox 1 (by simpa using hρ)

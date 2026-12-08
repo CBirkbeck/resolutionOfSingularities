@@ -77,7 +77,7 @@ theorem boundedPointIsConjugateHullPoint_of_hasFiniteTatePresentation {k : Type 
       T.sph hcard T.small.2 hAc hw D.b hbA hspan hgE b' hb' hspanE ⟨y, hyA⟩ hy1
     have hint := isIntegral_of_isAlgebraic _ (isAlgebraic_pointEval i hi hO ζ hζ hKA ψ hψ hψK hwA hAc hw D.b hbA hspan ⟨y, hyA⟩)
     refine ⟨_, mk, hmk, ?_, sum_evalAt_mul_pow_eq_zero i hO ζ hζ hKA ψ hψ hψK hwA hAc hw ⟨y, hyA⟩ mk hmk hev⟩
-    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (hζ := hζ) (ψ := ψ) (hwA := hwA) ((constEmbedding hO ζ).comp i) hG
+    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (ψ := ψ) (hwA := hwA) ((constEmbedding hO ζ).comp i) hG
       (fun x => ⟨i x, rfl⟩) (fun x => by rw [RingHom.comp_apply, norm_constEmbedding hO ζ hζ, hi])
       (hmk _).1 ?_
     rw [hev, (minpoly.monic hint).coeff_natDegree]; rfl

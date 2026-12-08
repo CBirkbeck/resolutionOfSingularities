@@ -217,7 +217,7 @@ theorem exists_conjugate_point_of_minpoly_root {p : ℕ} [CharP Q p] (hMT : Minp
     conv_rhs => rw [← σ'.apply_symm_apply x]
     rw [hσ'n]
   have hfc1 : fc dP = 1 := by
-    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (hζ := hζ) (ψ := ψ) (hwA := hwA) (baseFieldImage hO ζ).subtype hG
+    refine eq_one_of_evalAt_map_eq_one (hO := hO) (ζ := ζ) (ψ := ψ) (hwA := hwA) (baseFieldImage hO ζ).subtype hG
       (fun x => x.2) (fun x => rfl) (hfcR dP) ?_
     rw [hfc dP, hge dP, hdP, (minpoly.monic hintP).coeff_natDegree]; rfl
   have hω'n : ∀ l, ‖ω' l‖ ≤ 1 := fun l => by rw [hω', heιn]; exact hω l

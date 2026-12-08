@@ -27,6 +27,7 @@ theorem hasseDerivNormAtOrigin : HasseDerivNormAtOrigin k := hasseDerivNormAtOri
 
 theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)
 
 theorem quotientHomogeneous : QuotientHomogeneous k p := quotientHomogeneous_of_towerProperties (towerProperties p) (invariantsBaseChange p) (existsTowerFieldMap k p)

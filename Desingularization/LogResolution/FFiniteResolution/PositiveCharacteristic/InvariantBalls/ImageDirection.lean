@@ -393,6 +393,7 @@ end
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem directionExtendsAlongGaussExtension : DirectionExtendsAlongGaussExtension k := by
   intro K K' _ _ _ _ Ω _ _ _ s i v P P' L L' h u α α' Ax hL hL' hPi hPv hAx hE
   refine ⟨transportAlgHom P' L' hL' α', ⟨fun f a => ?_, fun b f hf => ?_⟩, isImageDirection_transportAlgHom P' L' hL' α'⟩

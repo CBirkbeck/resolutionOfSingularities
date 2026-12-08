@@ -57,6 +57,7 @@ variable (p) in
 noncomputable def artinSchreierComp (w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (a : Fin j) (π : P) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P :=
   fun b => subst w (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
 
+omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierComp {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P) (b : Fin j) :
     constantCoeff (artinSchreierComp p w a π b) = 0 := by
   rw [artinSchreierComp, UniversalPolydiscs.PartialDerivatives.constantCoeff_subst_of_constantCoeff_zero hw0]; exact constantCoeff_artinSchreierSubst a π b
@@ -74,10 +75,11 @@ lemma constantCoeff_taylorAtSubSubst {B : Fin j → Desingularization.Nonarchime
     constantCoeff (taylorAtSubSubst hB0 f) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorAtSubSubst, hasseDeriv_zero_apply, ite_eq_left rfl, sub_self]
 
+omit [IsUltrametricDist P] in
 theorem taylorSubConst_subst_artinSchreierSubst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P)
     (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) :
     taylorSubConst (fun m => subst w (subst (UniversalPolydiscs.artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) m =
-      subst (taylorSubConst w) (subst (artinSchreierSubstSeries p a π) (taylorAtSubSubst (constantCoeff_artinSchreierComp hw0 a π) (v m))) := by
+      subst (taylorSubConst w) (subst (artinSchreierSubstSeries p a π) (taylorAtSubSubst (constantCoeff_artinSchreierComp (p := p) hw0 a π) (v m))) := by
   have hAS := hasSubst_of_constantCoeff_zero (constantCoeff_artinSchreierSubst (p := p) (j := j) a π)
   have hw := hasSubst_of_constantCoeff_zero hw0
   have hN := hasSubst_of_constantCoeff_zero (constantCoeff_artinSchreierSubstSeries (p := p) (j := j) (P := P) a π)

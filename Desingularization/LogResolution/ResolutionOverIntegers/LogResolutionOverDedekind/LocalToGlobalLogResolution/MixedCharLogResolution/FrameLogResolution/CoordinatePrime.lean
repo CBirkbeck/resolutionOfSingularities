@@ -31,7 +31,7 @@ theorem boundaryGenerator_notMem_of_isPrime {bn : Fin d.C.r → ℕ} {uB : d.R} 
 
 abbrev coordinatePrime (l : Fin d.C.r) : Ideal d.R := (d.residueEquationIdeal l).comap d.residueRingHom
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem coordinatePrime_isPrime (l : Fin d.C.r) : (coordinatePrime d l).IsPrime := Ideal.IsPrime.comap _ (hK := d.residueBoundaryIdeal_isPrime l)
 
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
@@ -42,7 +42,7 @@ omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRi
 theorem boundaryCoord_mem_coordinatePrime (l : Fin d.C.r) : boundaryCoord d l ∈ coordinatePrime d l := by
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]; exact Ideal.subset_span ⟨l, by simp, rfl⟩
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem boundaryCoord_notMem_coordinatePrime {l m : Fin d.C.r} (hmi : m ≠ d.i) (hml : m ≠ l) : boundaryCoord d m ∉ coordinatePrime d l := by
   rw [coordinatePrime, d.comap_residueBoundaryIdeal]
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {d.i, l}) (i := m) (by simp [hmi, hml])

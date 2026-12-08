@@ -48,7 +48,7 @@ lemma weightedCoeffBound_newtonIterate {γ : ℝ} (hγ : 0 < γ) (hγ1 : γ ≤ 
     simp only [newtonStep]
     refine weightedCoeffBound_sum hγ.le hγ.le _ _ fun l _ => ?_
     have h1 : WeightedCoeffBound γ (γ ^ 2) (X l - subst (newtonIterate E A B k) (nonlinearPart E A l)) :=
-      (weightedCoeffBound_X hγ.le l).sub hγ.le (weightedCoeffBound_subst hγ.le hγ1 (vanishesBelowDegree_one_newtonIterate hE0 hE1 k) (weightedCoeffBound_newtonIterate hγ hγ1 hE hB k)
+      (weightedCoeffBound_X hγ.le l).sub hγ.le (weightedCoeffBound_subst hγ.le hγ1 (vanishesBelowDegree_one_newtonIterate hE0 k) (weightedCoeffBound_newtonIterate hγ hγ1 hE hB k)
         (norm_coeff_nonlinearPart_le_one hE0 hE1 hE l) (vanishesBelowDegree_two_nonlinearPart hE0 hE1 l))
     refine (h1.smul (B m l)).mono ?_
     calc ‖B m l‖ * γ ^ 2 ≤ γ⁻¹ * γ ^ 2 := mul_le_mul_of_nonneg_right (hB m l) (by positivity)
@@ -72,14 +72,14 @@ theorem exists_integral_compositional_inverse (f : σ → MvPowerSeries σ K) (h
   have hE1 : ∀ m l, coeff (Finsupp.single l 1) (f m) = A m l := fun m l => rfl
   have hAint : ∀ i j, ‖A i j‖ ≤ 1 := fun i j => hint i _
   have hs0 : ∀ m, constantCoeff (formalInverse f A A⁻¹ m) = 0 := fun m =>
-    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A⁻¹) h0 hE1 m)
+    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A⁻¹) h0 m)
   have hs1 : ∀ m l, coeff (Finsupp.single l 1) (formalInverse f A A⁻¹ m) = A⁻¹ m l := coeff_single_formalInverse h0 hE1
   have hleft : ∀ m, subst (formalInverse f A A⁻¹) (f m) = X m := subst_formalInverse_eq_X h0 hE1 hAB
   have ht : ∀ m, subst (formalInverse (formalInverse f A A⁻¹) A⁻¹ A) (formalInverse f A A⁻¹ m) = X m :=
     subst_formalInverse_eq_X hs0 hs1 hBA
   have hsub_s : HasSubst (formalInverse f A A⁻¹) := hasSubst_of_vanishesBelowDegree_one fun i => vanishesBelowDegree_one_iff.2 (hs0 i)
   have ht0 : ∀ m, constantCoeff (formalInverse (formalInverse f A A⁻¹) A⁻¹ A m) = 0 := fun m =>
-    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A) hs0 hs1 m)
+    vanishesBelowDegree_one_iff.1 (vanishesBelowDegree_one_formalInverse (B := A) hs0 m)
   have hsub_t : HasSubst (formalInverse (formalInverse f A A⁻¹) A⁻¹ A) :=
     hasSubst_of_vanishesBelowDegree_one fun i => vanishesBelowDegree_one_iff.2 (ht0 i)
   have htf : formalInverse (formalInverse f A A⁻¹) A⁻¹ A = f := by

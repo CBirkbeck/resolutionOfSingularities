@@ -48,7 +48,7 @@ theorem isCoherentIdeal_and_isCosupportedIn_mapIdealSheaf_pullback (hI : IdealSh
   refine ⟨(Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCoherentIdeal_mapIdealSheaf_iff b.T.base_bij).2 hP.1, ?_⟩
   intro R' hR'
   obtain ⟨R, hR, rfl⟩ := hR'
-  have h := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCosupportedIn_mapIdealSheaf_iff b.T.base_bij (W := b.B.F.X) (J := pullback F.X J) (π := b.B.F.π)).2 hcos
+  have h := (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCosupportedIn_mapIdealSheaf_iff (K' := b.T.Kf 0) (W := b.B.F.X) (J := pullback F.X J) (π := b.B.F.π)).2 hcos
     (mapToExtensionField R) ⟨R, hR, rfl⟩
   change (b.T.X' 0).F.π (mapToExtensionField R) ⊆ radicalIn (mapToExtensionField R) (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (pullback F.X J) (mapToExtensionField R))
   rw [ZeroRadiusTube.boundaryIdeal_zero_mapToExtensionField hI b hR]

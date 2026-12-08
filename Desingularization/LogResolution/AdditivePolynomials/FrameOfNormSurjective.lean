@@ -13,7 +13,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   (hT3 : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include hT1 hT2 hT3
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Fact p.Prime] in
 lemma expansion_eq_sum_smul_of_eq_sum_mul {d : ℕ} (h' : Fin d → Y.S.M) (A : Matrix (Fin d) (Fin d) Y.Kj) (h : Y.S.M)
     (β : Fin d → Y.Kj) (hβ : η h = ∑ b, (β b : P) * ∑ l, (A b l : P) * η (h' l)) :
     Y.Hj.ex h = ∑ b, (β b : P) • ∑ l, (A b l : P) • Y.Hj.ex (h' l) := by
@@ -36,7 +36,7 @@ lemma expansion_eq_sum_smul_of_eq_sum_mul {d : ℕ} (h' : Fin d → Y.S.M) (A : 
   simp only [neg_smul, neg_neg, Finset.sum_smul, Finset.smul_sum, smul_smul]
   rw [Finset.sum_comm]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [Fact p.Prime] in
 theorem exists_frame_of_coeffField_norm_surjective (honto : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ Y.Kj, ‖x‖ = r) :
     ∃ (d : ℕ) (h' : Fin d → Y.S.M) (A : Matrix (Fin d) (Fin d) Y.Kj)
       (γ : Fin (n - j) → Fin d → P), (∀ m b, ‖γ m b‖ ≤ 1) ∧

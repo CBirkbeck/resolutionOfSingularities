@@ -65,6 +65,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem tangentSystemIsFiberSystem : VirtualCoordinatesIsFiberSystem k p := virtualCoordinatesIsFiberSystem
 omit [Desingularization.PerfectBaseField k] in
 theorem fiberSystemBaseChangeAndVolume : FiberSystemBaseChangeAndVolume k p := Desingularization.LogResolution.FiberSystems.fiberSystemBaseChangeAndVolume
+omit [Desingularization.PerfectBaseField k] in
 include p in
 theorem fiberSystemHomogeneous : FiberSystemHomogeneous k := fiberSystemHomogeneous_of_baseChangeAndVolume (fiberSystemBaseChangeAndVolume k p) Desingularization.AbsorbingWords.smallEmbeddingExtendsToRingEquiv
 include p in
@@ -76,6 +77,7 @@ include p in
 omit [Desingularization.PerfectBaseField k] in
 theorem hasseDerivNormAtOriginEqSupNorm : HasseDerivNormAtOriginEqSupNorm k := hasseDerivNormAtOriginEqSupNorm_of_charP (p := p)
 theorem invariantsBaseChange : InvariantsBaseChange.{u} p := invariantsBaseChange_of_towerProperties (towerProperties p)
+omit [Desingularization.PerfectBaseField k] in
 theorem existsTowerFieldMap : ExistsTowerFieldMap k p := existsTowerFieldMap_of_towerProperties (towerProperties p)
 theorem quotientHomogeneous : QuotientHomogeneous k p := quotientHomogeneous_of_towerProperties (towerProperties p) (invariantsBaseChange p) (existsTowerFieldMap k p)
 theorem quotientIsTower_of_orderPAutIsTranslation (hC : OrderPAutIsTranslation.{u} p) : QuotientIsTower k p := quotientIsTower_of_towerProperties (towerProperties p) hC (constantDisplacementOnQuotient k p)

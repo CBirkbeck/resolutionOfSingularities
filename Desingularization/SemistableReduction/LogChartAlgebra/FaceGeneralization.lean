@@ -33,7 +33,7 @@ theorem logChartFaceGeneralization (k : Type u) [Field k] [Desingularization.Per
   intro K _ _ π A r c d e Q F y W a₀ hC hFQ hface R hR hunit
   obtain ⟨-, -, -, -, ⟨hPA, het⟩, hind, -⟩ := hC
   obtain ⟨p, hp, rfl⟩ := hR
-  obtain ⟨pF, hpF, hmem, hle⟩ := FaceProjection.exists_isPrime_laurentMonomial_mem_iff_not_mem_face hind hFQ hface
+  obtain ⟨pF, hpF, hmem, hle⟩ := FaceProjection.exists_isPrime_laurentMonomial_mem_iff_not_mem_face hind hface
   let : Algebra (monomialSubalgebra (k := k) e Q y W) A := (Subalgebra.inclusion hPA).toRingHom.toAlgebra
   have : Algebra.Etale (monomialSubalgebra (k := k) e Q y W) A := het
   have hle2 : pF ≤ p.comap (algebraMap (monomialSubalgebra (k := k) e Q y W) A) := by

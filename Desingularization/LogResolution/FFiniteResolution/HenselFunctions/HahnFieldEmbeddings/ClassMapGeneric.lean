@@ -19,6 +19,7 @@ variable {k g K κ I : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra 
 
 namespace ClassMapData
 
+omit [IsScalarTower k g K] in
 theorem aeval_initialParams_reducedDenominator_ne_zero : aeval St.α₀ (St.reducedDenominator hc (pointClass v St.B.P₀ St.hP₀ St.gP₀)) ≠ 0 := by
   rw [St.aeval_reducedDenominator_eq_coeff_evalAt hc _ St.hP₀ St.gP₀ rfl St.α₀ St.t₀, ← St.hc₀]
   intro h
@@ -26,6 +27,7 @@ theorem aeval_initialParams_reducedDenominator_ne_zero : aeval St.α₀ (St.redu
   rw [St.B.adm.norm_U] at this
   exact lt_irrefl _ this
 
+omit [IsScalarTower k g K] in
 theorem classMap_initialParams_eq_evalShape : St.classMap hc St.α₀ St.t₀ (pointClass v St.B.P₀ St.hP₀ St.gP₀) =
     S.evalShape R sh (fun i j => St.α₀ (finProdFinEquiv (i, j))) St.t₀ (pointClass v St.B.P₀ St.hP₀ St.gP₀) := by
   have ha : LetterSetup.IsAdmissible v St.denominator St.B.P₀ (constParams St.α₀ St.t₀) := St.hc₀ ▸ St.B.adm
@@ -33,6 +35,7 @@ theorem classMap_initialParams_eq_evalShape : St.classMap hc St.α₀ St.t₀ (p
   refine Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.pointClass_congr ?_ _ _ _ _
   rw [St.B.pointOf_congr rfl St.hc₀.symm ha St.B.adm, St.B.pointOf_isAdmissible_eq_endPoint]
 
+omit [IsScalarTower k g K] in
 include hsh in
 theorem classMap_eq_evalShape_of_isGenericOver [IsAlgClosed κ] (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (s : κ)
     (hg : Desingularization.AbsorbingWords.IsGenericOver ι₀.fieldRange (S.L (S.xi z)) (Fin.snoc (α := fun _ => κ) α s)) :
@@ -70,6 +73,7 @@ theorem classMap_eq_evalShape_of_isGenericOver [IsAlgClosed κ] (z : PointClassO
   rw [← hgz, ← hα, ← hs, St.classMap_smul hc σ y₀ St.α₀ St.t₀ (St.aeval_initialParams_reducedDenominator_ne_zero hc), St.classMap_initialParams_eq_evalShape hc,
     ShapeEvaluation.smul_evalShape R σ sh _ _ _ (hall St.t₀).1]
 
+omit [IsScalarTower k g K] in
 theorem reducedDenominator_ne_zero (z : PointClassOver K v ι₀) : St.reducedDenominator hc z ≠ 0 := by
   obtain ⟨σ, hσ⟩ := S.trans (pointClass v St.B.P₀ St.hP₀ St.gP₀) z
   intro h0
@@ -110,6 +114,7 @@ theorem isGenericOver_snoc_aeval {z : PointClassOver K v ι₀} {ι : Type} {x :
 
 variable [IsAlgClosed κ] (hinf : ¬ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid ι₀.fieldRange κ).IsRkFinite univ) (hN : NiceBasePoints ι₀ v)
 
+omit [IsScalarTower k g K] in
 include hsh hinf hN in
 theorem classMap_add (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (hα : aeval α (St.reducedDenominator hc z) ≠ 0) (s t : κ) :
     St.classMap hc α (s + t) z = St.classMap hc α s (St.classMap hc α t z) := by
@@ -150,6 +155,7 @@ theorem classMap_add (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (h
   simp only [wordClassMap_cons, wordClassMap_nil, l₁, l₂, l₃, map_add, aeval_X, x', Sum.elim_inr] at this
   exact this
 
+omit [IsScalarTower k g K] in
 include hsh hinf hN in
 theorem classMap_zero (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (hα : aeval α (St.reducedDenominator hc z) ≠ 0) :
     St.classMap hc α 0 z = z := by
@@ -185,6 +191,7 @@ theorem classMap_zero (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ) (
   simp only [wordClassMap_cons, wordClassMap_nil, l₀, map_zero] at this
   exact this
 
+omit [IsScalarTower k g K] in
 include hsh hinf hN in
 theorem classMap_eq_evalShape_of_algebraicIndependent (z : PointClassOver K v ι₀) (α : Fin (M * N) → κ)
     (hα : AlgebraicIndependent (S.L (S.xi z)) α) (s : κ) :

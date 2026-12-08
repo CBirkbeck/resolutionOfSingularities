@@ -36,14 +36,16 @@ omit hPr in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.coordDvd_trans {a b c : Fin r} (h1 : CoordDvd AA X hX a b) (h2 : CoordDvd AA X hX b c) : CoordDvd AA X hX a c :=
   dvd_trans h1 h2
 
+omit hPr in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.coordDvd_minDivisorIndex (i : Fin r) : CoordDvd AA X hX (minDivisorIndex AA X hX i) i := by
   unfold minDivisorIndex
   exact WellFounded.min_mem _ {l | CoordDvd AA X hX l i} _
 
+omit hPr in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.isMinimalDivisorIndex_minDivisorIndex (i : Fin r) : IsMinimalDivisorIndex AA X hX (minDivisorIndex AA X hX i) := by
   classical
   intro l hl hd
-  have hli : CoordDvd AA X hX l i := coordDvd_trans hd (coordDvd_minDivisorIndex hPr i)
+  have hli : CoordDvd AA X hX l i := coordDvd_trans hd (coordDvd_minDivisorIndex i)
   unfold minDivisorIndex at hl
   exact WellFounded.not_lt_min _ {l | CoordDvd AA X hX l i} hli hl
 
@@ -55,8 +57,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact he e' hlt (coordDvd_symm hPr h)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.exists_isUnitIn_eq_mul_minDivisorIndex (i : Fin r) : ∃ w : K, IsUnitIn AA w ∧ X i = w * X (minDivisorIndex AA X hX i) := by
-  obtain ⟨c, hc⟩ := coordDvd_minDivisorIndex hPr i
-  obtain ⟨d, hd⟩ := coordDvd_symm hPr (coordDvd_minDivisorIndex hPr i)
+  obtain ⟨c, hc⟩ := coordDvd_minDivisorIndex (hX := hX) i
+  obtain ⟨d, hd⟩ := coordDvd_symm hPr (coordDvd_minDivisorIndex i)
   have h0 : (⟨X i, hX i⟩ : AA) ≠ 0 := (hPr i).ne_zero
   have hcd : c * d = 1 := by
     have : (⟨X i, hX i⟩ : AA) * 1 = ⟨X i, hX i⟩ * (c * d) := by
@@ -109,7 +111,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro e he
     apply Finset.sum_eq_zero
     intro i hi
-    exact absurd ((Finset.mem_filter.1 hi).2 ▸ isMinimalDivisorIndex_minDivisorIndex hPr i) he
+    exact absurd ((Finset.mem_filter.1 hi).2 ▸ isMinimalDivisorIndex_minDivisorIndex i) he
 
 end
 

@@ -5,7 +5,7 @@ namespace Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.Po
 open Desingularization.AbsorbingWords
 
 def IsAttachedSystem {k g K κ I : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra k g] [Algebra g K] [Algebra k K]
-    [IsScalarTower k g K] [Algebra k κ] {ι₀ : g →ₐ[k] κ} {v : AbsoluteValue K ℝ} {N n : ℕ} {E : I → Type*}
+    [Algebra k κ] {ι₀ : g →ₐ[k] κ} {v : AbsoluteValue K ℝ} {N n : ℕ} {E : I → Type*}
     [∀ i, NormedField (E i)] [∀ i, Algebra k (E i)] (T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) v N)
     (S : Desingularization.AbsorbingWords.MoveSystem ι₀.fieldRange κ (isometriesFixingResidue k κ ι₀.fieldRange) (PointClassOver K v ι₀) (GradedClassOver K v ι₀) I N n) : Prop :=
   (∀ (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (h : HasResidueMap ι₀ Q),

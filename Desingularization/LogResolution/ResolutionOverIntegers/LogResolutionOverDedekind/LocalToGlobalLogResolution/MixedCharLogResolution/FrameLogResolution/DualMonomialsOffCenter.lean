@@ -158,7 +158,7 @@ theorem hasDualMonomialsAt_of_le {π : IdealSheaf (Desingularization.LogResoluti
   obtain ⟨m, hm, ho⟩ := hδ ξ (sub ξ hξ)
   exact ⟨m, hm, fun ξ' hξ' => ho ξ' (sub ξ' hξ')⟩
 
-omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem isSncWithDivisors_of_one_mem_pullback (h : IsGoodChartSpace p F D V) {R : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hR : R ∈ V)
     (h1 : (1 : K) ∈ pullback F.X F.π R) : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors (pullback F.X F.π) D R := by
   rcases (h.2.2.2.2 R hR).1.2 with ⟨-, hs⟩ | ⟨A, r, Q, e, α, β, -, hRA, -, hbdry, hα⟩

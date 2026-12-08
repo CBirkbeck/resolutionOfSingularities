@@ -67,8 +67,8 @@ theorem exists_isMonomialRefinement [Desingularization.PerfectBaseField k] [IsAl
     rintro (i | m)
     · exact hKK₀ _ (TranslatedPoint.mem_of_mem_localRing C₀ (C₀.x_mem i).1)
     · exact (le_sup_right : adjoin k (range T) ≤ adjoinTuple K T) (subset_adjoin k _ ⟨m, rfl⟩)
-  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem hu huL j
-  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem hu huL l
+  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem huL j
+  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem huL l
   have hW'K : ∀ l, Fin.append C₀.W D.unitMonomial l ∈ adjoinTuple K T := fun l => by
     refine Fin.addCases (fun l => ?_) (fun l => ?_) l
     · rw [Fin.append_left]; exact hKK₀ _ (TranslatedPoint.mem_of_mem_localRing C₀ (C₀.W_mem l))
@@ -90,7 +90,7 @@ theorem exists_isMonomialRefinement [Desingularization.PerfectBaseField k] [IsAl
   have hKadj := eq_adjoin_insert_refinedCoordinates C₀ D hu hstd (adjoinTuple K T) rfl
   have hx'' : ∀ j, normValuation Ω (D.shiftedSmallMonomial j) < 1 := fun j => by
     show ‖D.shiftedSmallMonomial j‖₊ < 1
-    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one hu j
+    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one j
   obtain ⟨C, hCR, hxy, -⟩ := Charts.TrivialOnBase.chartOfStandardPresentation_of_isTrivialOnBase hw (adjoinTuple K T) D.r' C₀.c (C₀.s + D.c') D.shiftedSmallMonomial C₀.y
     (Fin.append C₀.W D.unitMonomial) θ (G.map (monomialSubstitution C₀ D).toRingHom) hKadj hx'' (fun j => (C₀.y_mem j).2)
     (D.multiplicativelyIndependentValues_shiftedSmallMonomial hu) hAppendResIndep (map_monomialSubstitution_monic C₀ D hstd) (eval_mapped_monomialSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_mapped_eq_one C₀ D hu hstd)

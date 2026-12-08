@@ -308,6 +308,7 @@ omit [IsUltrametricDist E] hp in
 theorem mem_relativeAlgebraicClosure_iff {y : E} : y ∈ D.relativeAlgebraicClosure ↔ IsIntegral D.groundField y := by
   rw [relativeAlgebraicClosure, IntermediateField.mem_toSubfield, mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral]
 
+omit hp in
 theorem norm_le_one_of_isIntegral {y : E} (hy : IsIntegral D.groundField y) : ‖y‖ ≤ 1 := by
   by_contra h
   push Not at h
@@ -335,6 +336,7 @@ theorem norm_le_one_of_isIntegral {y : E} (hy : IsIntegral D.groundField y) : �
     rw [add_eq_zero_iff_eq_neg.1 hg, norm_neg]
   exact absurd this (ne_of_gt hlt)
 
+omit hp in
 theorem norm_eq_one_of_mem_relativeAlgebraicClosure {y : E} (hy : y ∈ D.relativeAlgebraicClosure) (hy0 : y ≠ 0) : ‖y‖ = 1 := by
   have h1 := D.norm_le_one_of_isIntegral (D.mem_relativeAlgebraicClosure_iff.1 hy)
   have h2 := D.norm_le_one_of_isIntegral (D.mem_relativeAlgebraicClosure_iff.1 (D.relativeAlgebraicClosure.inv_mem hy))
@@ -552,7 +554,7 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hcoefK k) (Subfield.inv_mem _ hlK)
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hsmall
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (hK : ∀ i, G.coeff i ∈ D.groundField) (hs : ‖G.eval u‖ < 1) :
     D.IsSmallMonicAt u (G * C G.leadingCoeff⁻¹) ∧ (G * C G.leadingCoeff⁻¹).natDegree = G.natDegree := by
   have hl0 : G.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hG
@@ -561,12 +563,13 @@ theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (h
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hK k) (Subfield.inv_mem _ (hK _))
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hs
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem norm_coeff_le_one {g : E[X]} (hK : ∀ i, g.coeff i ∈ D.groundField) (i : ℕ) : ‖g.coeff i‖ ≤ 1 := by
   by_cases h0 : g.coeff i = 0
   · rw [h0, norm_zero]; exact zero_le_one
   · exact le_of_eq (D.norm_eq_one_of_mem_groundField (hK i) h0)
 
+omit hp in
 theorem norm_eval_le_one {g : E[X]} (hK : ∀ i, g.coeff i ∈ D.groundField) {u : E} (hu : ‖u‖ = 1) : ‖g.eval u‖ ≤ 1 := by
   rw [eval_eq_sum_range]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => ?_

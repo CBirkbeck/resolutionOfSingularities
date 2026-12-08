@@ -24,6 +24,7 @@ lemma mem_polydisc_algEquiv_apply {x : Fin j → P} (hx : Desingularization.Nona
   rw [hg]
   exact hx m
 
+omit [CompleteSpace P] in
 include hτ in
 lemma mem_polydisc_transport {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (transport g τ x) :=
   mem_polydisc_eval_of_isAutomorphism hτ (mem_polydisc_algEquiv_apply hg hx)

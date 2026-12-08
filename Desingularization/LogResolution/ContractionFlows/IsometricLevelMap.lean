@@ -27,6 +27,7 @@ lemma inOpenUnitPolydisc_apply_of_isIsometric {g : P ≃+* P} (hg : IsIsometric 
     rw [hg]
     exact ha l
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_and_norm_le {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ) {a : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ ∧ ∀ m, ‖a m‖ ≤ ρ := by
   obtain ⟨ρ₁, h01, h11, a₁⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ

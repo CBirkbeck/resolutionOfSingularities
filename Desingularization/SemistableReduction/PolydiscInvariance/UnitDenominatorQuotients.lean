@@ -62,6 +62,7 @@ theorem scale_mul_mul_inv_pow (m' : ℕ) (hm' : m' ≤ N - 1) :
       k1, map_mul i _ (h ^ m'), map_pow i h m', mul_assoc]
   rw [k2, mul_assoc, ← mul_pow, mul_inv_cancel₀ Cx.map_ne_zero, one_pow, mul_one]
 
+omit Cx in
 theorem mem_of_mem_polynomialSubalgebra {F : MvPowerSeries σ K'}
     (hF : F ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) :
     F ∈ polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
@@ -73,6 +74,7 @@ theorem mem_of_mem_polynomialSubalgebra {F : MvPowerSeries σ K'}
         ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))} :=
   le_sup_left (a := polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ) hF
 
+omit Cx in
 theorem weightedPowerSum_mem : weightedPowerSum (equationCoeff i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N))
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
@@ -89,6 +91,7 @@ theorem weightedPowerSum_mem : weightedPowerSum (equationCoeff i (i (h ^ (N - 2)
   le_sup_right (a := polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ)
     (Algebra.subset_adjoin rfl)
 
+omit Cx in
 theorem C_mem_unitDenominatorQuotients (R' : Subalgebra k K') {a : K'}
     (ha : a ∈ Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) :
     C a ∈ unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
@@ -98,7 +101,7 @@ theorem C_mem_unitDenominatorQuotients (R' : Subalgebra k K') {a : K'}
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g))
         (scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))))
         ((taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g).natDegree))}) :=
-  le_unitDenominatorQuotients R' _ (Cx.mem_of_mem_polynomialSubalgebra (C_mem_polynomialSubalgebra ha))
+  le_unitDenominatorQuotients R' _ (SimpleRootRescaleData.mem_of_mem_polynomialSubalgebra (C_mem_polynomialSubalgebra ha))
 
 theorem scaledDisplacement_mem_unitDenominatorQuotients (R' : Subalgebra k K') :
     scaledCoeffs i (i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) (rootDisplacement q θ (Polynomial.eval θ (Polynomial.derivative g))) ∈
@@ -113,7 +116,7 @@ theorem scaledDisplacement_mem_unitDenominatorQuotients (R' : Subalgebra k K') :
         ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) * i (Polynomial.eval θ (Polynomial.derivative g)))
         (i (Polynomial.eval θ (Polynomial.derivative g)))
         (taylorAtRoot q θ (Polynomial.eval θ (Polynomial.derivative g)) g) 0),
-    Cx.mem_of_mem_polynomialSubalgebra (Subalgebra.neg_mem _ (Cx.equationCoeff_mem_polynomialSubalgebra 0)), _, Cx.weightedPowerSum_mem, ?_, ?_⟩
+    SimpleRootRescaleData.mem_of_mem_polynomialSubalgebra (Subalgebra.neg_mem _ (Cx.equationCoeff_mem_polynomialSubalgebra 0)), _, SimpleRootRescaleData.weightedPowerSum_mem, ?_, ?_⟩
   · rw [Cx.constantCoeff_weightedPowerSum]; exact isUnitIn_one R'
   · rw [mul_comm, Cx.scaledDisplacement_mul_weightedPowerSum]
 
@@ -133,9 +136,9 @@ def affineImageSubalgebra (R' : Subalgebra k K') : Subalgebra k K where
     refine ⟨by rw [map_mul]; exact Subalgebra.mul_mem _ ha hb,
       C (i a) * Eb + Ea * C (i b) + C ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) *
         i (Polynomial.eval θ (Polynomial.derivative g))) * Ea * Eb, ?_, ?_⟩
-    · exact Subalgebra.add_mem _ (Subalgebra.add_mem _ (Subalgebra.mul_mem _ (Cx.C_mem_unitDenominatorQuotients R' ha) hEb)
-        (Subalgebra.mul_mem _ hEa (Cx.C_mem_unitDenominatorQuotients R' hb)))
-        (Subalgebra.mul_mem _ (Subalgebra.mul_mem _ (Cx.C_mem_unitDenominatorQuotients R' (Subalgebra.mul_mem _ Cx.scale_mem Cx.map_derivative_eval_mem)) hEa) hEb)
+    · exact Subalgebra.add_mem _ (Subalgebra.add_mem _ (Subalgebra.mul_mem _ (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' ha) hEb)
+        (Subalgebra.mul_mem _ hEa (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' hb)))
+        (Subalgebra.mul_mem _ (Subalgebra.mul_mem _ (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' (Subalgebra.mul_mem _ Cx.scale_mem Cx.map_derivative_eval_mem)) hEa) hEb)
     · rw [map_mul i, map_mul ψ, hψa, hψb, map_mul (C : K' →+* MvPowerSeries σ K') (i a) (i b)]
       generalize (C ((i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N)) *
         i (Polynomial.eval θ (Polynomial.derivative g))) : MvPowerSeries σ K') = W
@@ -156,9 +159,9 @@ theorem adjoin_le_affineImageSubalgebra (R' : Subalgebra k K') : Algebra.adjoin 
   apply Algebra.adjoin_le
   intro z hz
   rcases hz with hz | ⟨j, rfl⟩
-  · rw [hz]; exact ⟨Cx.map_mem_adjoin Cx.hθA, _, Cx.scaledDisplacement_mem_unitDenominatorQuotients R', Cx.map_root_eq_C_add_C_mul_scaledCoeffs⟩
+  · rw [hz]; exact ⟨SimpleRootRescaleData.map_mem_adjoin Cx.hθA, _, Cx.scaledDisplacement_mem_unitDenominatorQuotients R', Cx.map_root_eq_C_add_C_mul_scaledCoeffs⟩
   · obtain ⟨E, hE, hψE⟩ := Cx.exists_map_eq_C_add_C_mul j
-    exact ⟨Cx.map_mem_adjoin (Cx.hxA j), E, le_unitDenominatorQuotients R' _ (Cx.mem_of_mem_polynomialSubalgebra hE), hψE⟩
+    exact ⟨SimpleRootRescaleData.map_mem_adjoin (Cx.hxA j), E, le_unitDenominatorQuotients R' _ (SimpleRootRescaleData.mem_of_mem_polynomialSubalgebra hE), hψE⟩
 
 theorem C_inv_mul_map_mem_unitDenominatorQuotients (R' : Subalgebra k K') : C (i h)⁻¹ * ψ (i h) ∈
     unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
@@ -176,8 +179,8 @@ theorem C_inv_mul_map_mem_unitDenominatorQuotients (R' : Subalgebra k K') : C (i
       i (Polynomial.eval θ (Polynomial.derivative g))) ∈
       Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) := by
     rw [mul_comm, ← pow_one (i h)⁻¹, Cx.scale_mul_mul_inv_pow 1 (by have := Cx.hN; omega)]
-    exact Subalgebra.mul_mem _ Cx.div_pow_mem_adjoin (Cx.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Cx.adjoin_root_le_adjoin Cx.D.h'B)))
-  exact Subalgebra.add_mem _ (Subalgebra.one_mem _) (Subalgebra.mul_mem _ (Cx.C_mem_unitDenominatorQuotients R' this) hE)
+    exact Subalgebra.mul_mem _ SimpleRootRescaleData.div_pow_mem_adjoin (SimpleRootRescaleData.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Cx.adjoin_root_le_adjoin Cx.D.h'B)))
+  exact Subalgebra.add_mem _ (Subalgebra.one_mem _) (Subalgebra.mul_mem _ (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' this) hE)
 
 theorem map_mem_unitDenominatorQuotients_of_mem (R' : Subalgebra k K') {z : K} (hz : z ∈ s) : ψ (i z) ∈
     unitDenominatorQuotients R' (polynomialSubalgebra (Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N})) σ ⊔
@@ -212,8 +215,8 @@ theorem map_mem_unitDenominatorQuotients_of_mem (R' : Subalgebra k K') {z : K} (
       inv_mul_cancel₀ Cx.map_ne_zero, one_pow, one_mul, mul_comm (((i h)⁻¹) ^ m)]
   rw [e3, Cx.scale_mul_mul_inv_pow m (by have := Cx.hN; omega)]
   refine Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hUi _) (Subalgebra.add_mem _
-    (Cx.C_mem_unitDenominatorQuotients R' (Cx.map_mem_adjoin (Algebra.subset_adjoin hz))) (Subalgebra.mul_mem _ (Cx.C_mem_unitDenominatorQuotients R' ?_) hE))
-  exact Subalgebra.mul_mem _ Cx.div_pow_mem_adjoin (Cx.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Cx.adjoin_root_le_adjoin Cx.D.h'B)))
+    (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' (SimpleRootRescaleData.map_mem_adjoin (Algebra.subset_adjoin hz))) (Subalgebra.mul_mem _ (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' ?_) hE))
+  exact Subalgebra.mul_mem _ SimpleRootRescaleData.div_pow_mem_adjoin (SimpleRootRescaleData.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _) (Cx.adjoin_root_le_adjoin Cx.D.h'B)))
 
 theorem le_comap_unitDenominatorQuotients (R' : Subalgebra k K') :
     Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) ≤
@@ -242,7 +245,7 @@ theorem le_comap_unitDenominatorQuotients (R' : Subalgebra k K') :
     rw [Cx.map_div_pow_eq]
     obtain ⟨hU, hU1⟩ := Cx.C_inv_mul_mem_and_constantCoeff_eq_one
     obtain ⟨hUi, -⟩ := inv_mem_unitDenominatorQuotients (Cx.C_inv_mul_map_mem_unitDenominatorQuotients R') (by rw [hU1]; exact isUnitIn_one R')
-    exact Subalgebra.mul_mem _ (Cx.C_mem_unitDenominatorQuotients R' Cx.div_pow_mem_adjoin) (Subalgebra.pow_mem _ hUi _)
+    exact Subalgebra.mul_mem _ (SimpleRootRescaleData.C_mem_unitDenominatorQuotients R' SimpleRootRescaleData.div_pow_mem_adjoin) (Subalgebra.pow_mem _ hUi _)
 
 end SimpleRootRescaleData
 

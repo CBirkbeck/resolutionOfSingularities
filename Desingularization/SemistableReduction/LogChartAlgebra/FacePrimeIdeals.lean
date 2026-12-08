@@ -15,7 +15,7 @@ noncomputable def faceProjectionRingHom : monomialSubalgebra (k := k) e Q y W �
   map_one' := by
     show faceProjection hL F 1 = 1
     rw [← monomialFamily_zero e Q y W, faceProjection_monomialFamily_of_mem hL F 0 (by simp)]
-  map_mul' x z := faceProjection_mul hL hFQ hface (mem_span_monomialFamily_of_mem k e Q y W x.2) (mem_span_monomialFamily_of_mem k e Q y W z.2)
+  map_mul' x z := faceProjection_mul hL hface (mem_span_monomialFamily_of_mem k e Q y W x.2) (mem_span_monomialFamily_of_mem k e Q y W z.2)
   map_zero' := faceProjection_zero hL F
   map_add' x z := faceProjection_add hL F (mem_span_monomialFamily_of_mem k e Q y W x.2) (mem_span_monomialFamily_of_mem k e Q y W z.2)
 
@@ -41,11 +41,11 @@ theorem sub_faceProjection_mem_map_span_nonFaceMonomials {z : K} (hz : z ∈ Sub
   | smul a z hz ih =>
     rw [faceProjection_smul hL F a hz, ← smul_sub]; exact Submodule.smul_mem _ a ih
 
-include hL hFQ hface in
+include hL hface in
 theorem exists_isPrime_laurentMonomial_mem_iff_not_mem_face : ∃ pF : Ideal (monomialSubalgebra (k := k) e Q y W), pF.IsPrime ∧
     (∀ a (ha : a ∈ Q), (⟨laurentMonomial e a, laurentMonomial_mem_monomialSubalgebra k e Q y W ha⟩ : monomialSubalgebra (k := k) e Q y W) ∈ pF ↔ a ∉ F) ∧
     pF ≤ Ideal.span (nonFaceMonomials k e Q y W F) := by
-  refine ⟨RingHom.ker (faceProjectionRingHom hL hFQ hface), RingHom.ker_isPrime _, fun a ha => ?_, fun x hx => ?_⟩
+  refine ⟨RingHom.ker (faceProjectionRingHom hL hface), RingHom.ker_isPrime _, fun a ha => ?_, fun x hx => ?_⟩
   · rw [RingHom.mem_ker]
     have h := faceProjection_monomialFamily_eq_or hL F (⟨a, ha⟩, 0)
     have h1 : monomialFamily e Q y W (⟨a, ha⟩, 0) = laurentMonomial e a := by simp [monomialFamily]

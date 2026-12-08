@@ -13,6 +13,7 @@ def UnitPolydiscAut : Type u := {τ : Fin j → PolydiscSeries j P // IsPolydisc
 
 variable {j P}
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_isAdmissibleSubst_of_isPolydiscAutomorphism {τ σ' : Fin j → PolydiscSeries j P} (hτ : IsPolydiscAutomorphism τ) (hσ : IsPolydiscAutomorphism σ') :
     ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ IsAdmissibleSubst ρ τ ∧ IsAdmissibleSubst ρ σ' := by
   obtain ⟨ρ1, h10, h11, ha1⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism hτ

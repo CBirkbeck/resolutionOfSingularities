@@ -100,11 +100,12 @@ theorem mul_mem_sup_adjoin : e * u ∈ K ⊔ k⟮u⟯ := by
   · simpa using mem_sup_adjoin u
   · simpa using neg_mem (mem_sup_adjoin u)
 
+omit he in
 theorem norm_adjoined_eq : ‖u‖ = r := (norm_eq_and_norm_coeff_le_of_isGaussTuple H.gauss).1 0
 
 theorem norm_mul_lt_one : ‖e * u‖ < 1 := by
   have h1 : ‖e‖ = 1 := by rcases he with rfl | rfl <;> simp
-  rw [norm_mul, h1, one_mul, norm_adjoined_eq H he]
+  rw [norm_mul, h1, one_mul, norm_adjoined_eq H]
   exact_mod_cast H.r1
 
 omit [Field k] [Algebra k κ] H in
@@ -122,7 +123,7 @@ theorem apply_mul_adjoined (P : (K ⊔ k⟮u⟯ : IntermediateField k (Desingula
     rw [this, map_neg]; ring
 
 theorem ActsThroughHenselianFunction.adjoined : ActsThroughHenselianFunction Ch j r u e u := by
-  have hu1 : ‖u‖ ≤ 1 := by rw [norm_adjoined_eq H he]; exact_mod_cast H.r1.le
+  have hu1 : ‖u‖ ≤ 1 := by rw [norm_adjoined_eq H]; exact_mod_cast H.r1.le
   refine ⟨mem_sup_adjoin u, hu1, fun π => π (C (toInteger u (mem_sup_adjoin u) hu1)), Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply _, fun P s hP hs => ?_⟩
   beta_reduce
   rw [evalPoint_restrictPoint_C]

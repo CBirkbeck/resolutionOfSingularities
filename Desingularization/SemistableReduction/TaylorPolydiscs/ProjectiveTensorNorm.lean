@@ -115,7 +115,7 @@ theorem norm_coeff_le_projectiveTensorNorm {a : ℕ} (v : Fin a → E) (hv : IsN
   le_csInf (projectiveTensorNorm_boundSet_nonempty z) fun _ ⟨hC, _, y, n, h', hb⟩ =>
     norm_coeff_le_of_tmul_sum_eq hE hN hsph hon v hv mm y n (h.symm.trans h') hC hb r
 
-omit [IsUltrametricDist N] [IsUltrametricDist P] in
+omit [IsUltrametricDist N] [IsUltrametricDist P] hN in
 theorem exists_isNormOrthonormal_tmul_sum_eq (z : E ⊗[P] N) : ∃ (d : ℕ) (v : Fin d → E) (mm : Fin d → N),
     IsNormOrthonormal (P := P) v ∧ z = ∑ r, v r ⊗ₜ[P] mm r := by
   obtain ⟨m, y, n, rfl⟩ := exists_fin_tmul_sum_eq z

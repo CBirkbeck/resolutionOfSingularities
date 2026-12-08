@@ -77,7 +77,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hX : ∀ b, HasWeightInLocalization (weightSubgroup p C C.xs r' 𝒜 wS wL) τE.h 0
       (-algebraMap _ (Localization.Away τE.h) (X b : MvPolynomial (Fin nB) (TorsorAlgebra p C C.xs r'))) := by
     intro b
-    refine hasWeightInLocalization_neg hmul hh' τE.h0 (hasWeightInLocalization_algebraMap hmul hh' τE.h0 fun d => ?_)
+    refine hasWeightInLocalization_neg (hasWeightInLocalization_algebraMap fun d => ?_)
     classical
     rw [coeff_X]; split_ifs
     · exact one_mem_grade_zero hh' τE.h0
@@ -90,7 +90,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h2 := hasWeightInLocalization_prod_of_weight_zero hmul hh' τE.h0 d.support
       (fun i => (-algebraMap _ (Localization.Away τE.h) (X i : MvPolynomial (Fin nB) (TorsorAlgebra p C C.xs r'))) ^ d i)
       (fun i _ => by simpa using hasWeightInLocalization_pow hmul hh' τE.h0 (hX i) (d i))
-    simpa using hasWeightInLocalization_mul hmul hh' τE.h0 h1 h2
+    simpa using hasWeightInLocalization_mul hmul h1 h2
   obtain ⟨k, nn, hnn, hk⟩ := hist
   obtain ⟨hn0, rest⟩ := InvolutionOfAdditive.exists_involution_of_additive τE.h τE.h0 τE.tau hT hA k nn hk
   exact ⟨nn, hn0, hnn, rest⟩

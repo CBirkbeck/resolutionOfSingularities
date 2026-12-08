@@ -59,6 +59,7 @@ structure AwayPullbackData (𝒢₁ : GradedModPowers S₁ (Ideal.span {(p : S�
   gu : ∀ i ∈ D.c.C.xs, ∃ z ∈ 𝒢₁.𝒜 0, ∃ k : ℕ, u0 i * a g ^ k = a z
   eu : ∀ i ∈ D.c.C.xs, ∃ w z, ZeroSection.zeroSectionModMonomial G₀ w ∉ (⊥ : Ideal _) ∧ ZeroSection.zeroSectionModMonomial G₀ z = ZeroSection.zeroSectionModMonomial G₀ w ∧ u0 i * a w = a z
 
+omit [Fact p.Prime] in
 theorem AwayPullbackData.map {𝒢₁ g} {W W' : Type u} [CommRing W] [CommRing W'] {a : S₁ →+* W} {tA u0}
     (h : AwayPullbackData D G₀ 𝒢₁ g a tA u0) (f : W →+* W') : AwayPullbackData D G₀ 𝒢₁ g (f.comp a) (f.comp tA) fun i => f (u0 i) where
   unit i hi := (h.unit i hi).map f

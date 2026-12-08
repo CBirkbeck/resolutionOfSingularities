@@ -139,6 +139,7 @@ theorem imageChartCorrespondence : ImageChartCorrespondence k := by
   intro K _ _ Ω _ _ _ _ η P L C C' hP _ hrel
   exact ⟨MonomialCoordinates.isMonomial_iff hP hrel, MonomialCoordinates.isAdaptedMonomial_iff hP hrel, MonomialCoordinates.hasMonomialDenominators_iff hP hrel⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pointIsValuation : PointIsValuation k := by
   intro K _ _ η hR
   have hmem : ∀ x, x ∈ η.R := fun x => hR ▸ Algebra.mem_top

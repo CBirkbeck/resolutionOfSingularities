@@ -69,12 +69,12 @@ theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfe
     rintro (i | m)
     · exact hKK₀ (C₀.mem_of_mem_centerRing (C₀.x_mem i).1)
     · exact (le_sup_right : adjoin k (range T) ≤ adjoinTuple K T) (subset_adjoin k _ ⟨m, rfl⟩)
-  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem hu huL j
-  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem hu huL l
+  have hx''K : ∀ j, D.shiftedSmallMonomial j ∈ adjoinTuple K T := fun j => D.shiftedSmallMonomial_mem huL j
+  have hζK : ∀ l, D.unitMonomial l ∈ adjoinTuple K T := fun l => D.unitMonomial_mem huL l
   have hζ1 : ∀ l, normValuation Ω (D.unitMonomial l) = 1 := D.heq1
   have hx'' : ∀ j, normValuation Ω (D.shiftedSmallMonomial j) < 1 := fun j => by
     show ‖D.shiftedSmallMonomial j‖₊ < 1
-    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one hu j
+    rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one j
   have hux : ∀ (α : Fin C₀.r → ℤ) (β : Fin jT → ℤ), laurentMonomial (Sum.elim C₀.x T) (Sum.elim α β) = laurentMonomial C₀.x α * laurentMonomial T β :=
     fun α β => by rw [laurentMonomial_sum_eq_prod_mul_prod]; rfl
   have hζw : ∀ E : Fin D.c' → ℤ, normValuation Ω (∏ l, D.unitMonomial l ^ E l) = 1 := fun E => by

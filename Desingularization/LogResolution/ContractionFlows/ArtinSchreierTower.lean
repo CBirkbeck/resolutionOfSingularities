@@ -41,6 +41,7 @@ lemma coeffNormLeOne_map_and_constantCoeff_map_eq_zero {g : P →+* P} (hg : IsI
     ∀ m, CoeffNormLeOne (map g (w m)) ∧ constantCoeff (map g (w m)) = 0 :=
   fun m => ⟨coeffNormLeOne_map hg (hw m).1, constantCoeff_map_eq_zero g (hw m).2⟩
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma exists_lt_one_isAdmissibleSubst_three {τ₁ τ₂ τ₃ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₁) (h₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₂) (h₃ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism τ₃) :
     ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₁ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₂ ∧ Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ₃ := by
   obtain ⟨ρ₁, h01, h11, a₁⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_isAdmissibleSubst_of_isPolydiscAutomorphism h₁

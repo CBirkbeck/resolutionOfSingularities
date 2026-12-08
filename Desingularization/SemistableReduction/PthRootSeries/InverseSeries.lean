@@ -63,7 +63,7 @@ lemma hasOrderAtLeast_inverseSeries_sub_inverseIterate (n : ℕ) : HasOrderAtLea
     rw [h1, h2]
   · rw [show I.degree = n by omega]
 
-omit [Fintype σ] in
+omit [Fintype σ] hu0 hu in
 lemma constantCoeff_inverseSeries : constantCoeff (inverseSeries i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_inverseSeries]
   simp [inverseIterate]
@@ -82,7 +82,7 @@ lemma coeff_single_one_inverseSeries : coeff (Finsupp.single i 1) (inverseSeries
   simp
 
 lemma subst_inverseSeries_X_add : subst (replaceVariable i (inverseSeries i u)) (X i + u) = X i := by
-  have hs := hasSubst_replaceVariable (i := i) (constantCoeff_inverseSeries hu0 hu)
+  have hs := hasSubst_replaceVariable (i := i) (constantCoeff_inverseSeries (i := i) (u := u))
   have hx : subst (replaceVariable i (inverseSeries i u)) (X i : MvPowerSeries σ R) = inverseSeries i u := by
     rw [subst_X hs]; simp [replaceVariable]
   rw [subst_add hs, hx]
@@ -94,7 +94,7 @@ lemma subst_inverseSeries_X_add : subst (replaceVariable i (inverseSeries i u)) 
         (inverseIterate i u (n + 1) - inverseIterate i u n) := by
     rw [inverseIterate]; ring
   rw [e]
-  exact ((hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n).add ((hasOrderAtLeast_subst_replaceVariable_sub i u hu (constantCoeff_inverseSeries hu0 hu) (constantCoeff_inverseIterate hu0 n)
+  exact ((hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n).add ((hasOrderAtLeast_subst_replaceVariable_sub i u hu (constantCoeff_inverseSeries) (constantCoeff_inverseIterate hu0 n)
     (hasOrderAtLeast_inverseSeries_sub_inverseIterate hu0 hu n)).mono (by omega))).sub (hasOrderAtLeast_inverseIterate_succ_sub hu0 hu n)
 
 end

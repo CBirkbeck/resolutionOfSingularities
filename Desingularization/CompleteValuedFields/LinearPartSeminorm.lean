@@ -40,10 +40,10 @@ omit hX hp [IsUltrametricDist P] in
 lemma linearPartSeminorm_le {y : Fin n → P} {c : ℝ} (h : c ∈ linearPartCosts v Θ p y) : linearPartSeminorm v Θ p y ≤ c :=
   csInf_le (bddBelow_linearPartCosts y) h
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma linearPartSeminorm_nonneg (y : Fin n → P) : 0 ≤ linearPartSeminorm v Θ p y := le_csInf (linearPartCosts_nonempty hX y) fun _ hc => hc.1
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma mem_linearPartCosts_of_linearPartSeminorm_lt {y : Fin n → P} {c : ℝ} (h : linearPartSeminorm v Θ p y < c) : c ∈ linearPartCosts v Θ p y := by
   obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX y) h
   exact ⟨h0.trans hlt.le, f, hf.mono hlt.le, hf0, hf1⟩
@@ -53,32 +53,32 @@ lemma linearPartSeminorm_le_of_forall_lt {y : Fin n → P} {a : ℝ} (_ : 0 ≤ 
     linearPartSeminorm v Θ p y ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => linearPartSeminorm_le (h c hc)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma linearPartSeminorm_smul_le (b : P) (y : Fin n → P) : linearPartSeminorm v Θ p (b • y) ≤ ‖b‖ * linearPartSeminorm v Θ p y := by
-  refine linearPartSeminorm_le_of_forall_lt (by have := linearPartSeminorm_nonneg hX hp y; positivity) fun c hc => ?_
+  refine linearPartSeminorm_le_of_forall_lt (by have := linearPartSeminorm_nonneg (p := p) hX y; positivity) fun c hc => ?_
   rcases eq_or_ne b 0 with rfl | hb
   · refine ⟨(by rw [norm_zero, zero_mul] at hc; exact hc.le), 0, HasBoxPresentationLE.zero 1 c, by simp,
       fun l => by simp⟩
   have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb
   obtain ⟨h0, f, hf, hf0, hf1⟩ :=
-    mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (y := y) (c := c / ‖b‖) (by rwa [lt_div_iff₀ hb', mul_comm])
-  refine ⟨(lt_of_le_of_lt (by have := linearPartSeminorm_nonneg hX hp y; positivity) hc).le, b • f, ?_,
+    mem_linearPartCosts_of_linearPartSeminorm_lt hX (y := y) (c := c / ‖b‖) (by rwa [lt_div_iff₀ hb', mul_comm])
+  refine ⟨(lt_of_le_of_lt (by have := linearPartSeminorm_nonneg (p := p) hX y; positivity) hc).le, b • f, ?_,
     by simp [hf0], fun l => by simp [hf1]⟩
   have := hf.smul b
   rwa [mul_div_cancel₀ _ hb'.ne'] at this
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma isUltrametricSeminorm_linearPartSeminorm : IsUltrametricSeminorm (P := P) (linearPartSeminorm v Θ p) where
-  add y z := linearPartSeminorm_le_of_forall_lt (le_max_of_le_left (linearPartSeminorm_nonneg hX hp y)) fun c hc => by
-    obtain ⟨h0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt (le_max_left _ _) hc)
-    obtain ⟨-, g, hg, hg0, hg1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt (le_max_right _ _) hc)
+  add y z := linearPartSeminorm_le_of_forall_lt (le_max_of_le_left (linearPartSeminorm_nonneg hX y)) fun c hc => by
+    obtain ⟨h0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX (lt_of_le_of_lt (le_max_left _ _) hc)
+    obtain ⟨-, g, hg, hg0, hg1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX (lt_of_le_of_lt (le_max_right _ _) hc)
     exact ⟨h0, f + g, hf.add hg, by simp [hf0, hg0], fun l => by simp [hf1, hg1]⟩
   smul b y := by
-    refine le_antisymm (linearPartSeminorm_smul_le hX hp b y) ?_
+    refine le_antisymm (linearPartSeminorm_smul_le hX b y) ?_
     rcases eq_or_ne b 0 with rfl | hb
     · simp only [norm_zero, zero_mul]
-      exact linearPartSeminorm_nonneg hX hp _
-    have := linearPartSeminorm_smul_le hX hp b⁻¹ (b • y)
+      exact linearPartSeminorm_nonneg hX _
+    have := linearPartSeminorm_smul_le (p := p) hX b⁻¹ (b • y)
     rw [smul_smul, inv_mul_cancel₀ hb, one_smul, norm_inv] at this
     rwa [le_inv_mul_iff₀ (norm_pos_iff.2 hb)] at this
 
@@ -100,7 +100,7 @@ theorem exists_orthonormal_basis_linearPartSeminorm (hP : Desingularization.Abso
     ∃ x : Fin n → (Fin n → P), (∀ m, linearPartSeminorm v Θ p (x m) ≤ 1) ∧
       ∀ (c : Fin n → P) (m : Fin n), ‖c m‖ ≤ linearPartSeminorm v Θ p (∑ j, c j • x j) := by
   classical
-  obtain ⟨f, hspan, hlow⟩ := exists_orthogonal_spanning_family hP (isUltrametricSeminorm_linearPartSeminorm hX hp) n (fun i => Pi.single i (1 : P))
+  obtain ⟨f, hspan, hlow⟩ := exists_orthogonal_spanning_family hP (isUltrametricSeminorm_linearPartSeminorm hX) n (fun i => Pi.single i (1 : P))
   have htop : Submodule.span P
       (Set.range fun i : Fin n => (Pi.single i (1 : P) : Fin n → P)) = ⊤ := by
     have := (Pi.basisFun P (Fin n)).span_eq
@@ -119,10 +119,10 @@ theorem exists_orthonormal_basis_linearPartSeminorm (hP : Desingularization.Abso
     have h1 : 0 < ‖f i l‖ := norm_pos_iff.2 hl
     by_contra h2
     push Not at h2
-    nlinarith [linearPartSeminorm_nonneg hX hp (f i)]
+    nlinarith [linearPartSeminorm_nonneg (p := p) hX (f i)]
   choose b hb using fun i => honto (linearPartSeminorm v Θ p (f i))⁻¹ (inv_nonneg.2 (hpos i).le)
   refine ⟨fun i => b i • f i, fun m => ?_, fun c m => ?_⟩
-  · rw [(isUltrametricSeminorm_linearPartSeminorm hX hp).smul, hb, inv_mul_cancel₀ (hpos m).ne']
+  · rw [(isUltrametricSeminorm_linearPartSeminorm hX).smul, hb, inv_mul_cancel₀ (hpos m).ne']
   · have h := hlow (fun j => c j * b j) m
     have heq : ∑ j, (c j * b j) • f j = ∑ j, c j • b j • f j := by simp [smul_smul]
     rw [heq, norm_mul, hb, mul_assoc, inv_mul_cancel₀ (hpos m).ne', mul_one] at h

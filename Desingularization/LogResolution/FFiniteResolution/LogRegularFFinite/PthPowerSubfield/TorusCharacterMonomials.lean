@@ -266,6 +266,7 @@ theorem nonUnits_eq_spanIn_maximalIdealGenerators (hB : LocalizationAxioms k) (h
     rw [← hB.nonU_add hL]
     exact Submodule.span_mono (maximalIdealGenerators_subset_nonUnits D ψ Q'' hmem) ht
 
+omit hmem in
 theorem character_eq_laurentMonomial_of_snd_eq_zero (a : D.wt.ker) (ha2 : (ψ a).2 = 0) : character D a = LogCharts.laurentMonomial (basisCoordUnit D ψ) (ψ a).1 := by
   have h : ψ.symm ((ψ a).1, 0) = a := by rw [← ha2, Prod.mk.eta, ψ.symm_apply_apply]
   rw [← character_symm_inl, h]
@@ -287,7 +288,7 @@ noncomputable def logCoordOfCharacter (hB : LocalizationAxioms k) (hL : IsLocalS
   maxl := nonUnits_eq_spanIn_maximalIdealGenerators D ψ Q'' hmem hB hL
   res := D.res
   dim := by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.add_eq_add_of_ker_addEquiv D.wt D.m₁ D.hm.2.2 ψ]; exact D.dim
-  bdry := ⟨(ψ a).1, ha1, hun, by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.radical_spanIn, character_eq_laurentMonomial_of_snd_eq_zero D ψ Q'' hmem a ha2]; rfl⟩
+  bdry := ⟨(ψ a).1, ha1, hun, by rw [Desingularization.LogResolution.Torification.TorificQuotientUnramified.radical_spanIn, character_eq_laurentMonomial_of_snd_eq_zero D ψ a ha2]; rfl⟩
 end
 
 theorem exists_finite_le_adjoin_union_character {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra k K']

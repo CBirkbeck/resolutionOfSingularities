@@ -110,8 +110,8 @@ theorem exists_normalized_coeff_norm_le_one {d : ℕ} (v : Fin d → E) (hv : Is
 
 theorem le_projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projectiveTensorNorm P z * projectiveTensorNorm P z' ≤ projectiveTensorNorm P (z * z') := by
   classical
-  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z
-  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hN hsph hon z'
+  obtain ⟨d, v, mm, hv, rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hsph hon z
+  obtain ⟨d', v', mm', hv', rfl⟩ := exists_isOrthonormal_eq_sum_tmul hE hsph hon z'
   by_cases h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) = 0
   · rw [h0, zero_mul]; exact projectiveTensorNorm_nonneg _
   by_cases h0' : projectiveTensorNorm P (∑ t, v' t ⊗ₜ[P] mm' t) = 0
@@ -136,7 +136,7 @@ theorem le_projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
   push Not at hlt
   have hAle : ∀ k j, ‖A k j‖ ≤ 1 := fun k j => by
     have := hw.2 (A k) j
-    rw [hA k, norm_mul, hv.norm_eq_one hE, hv'.norm_eq_one hE, mul_one] at this
+    rw [hA k, norm_mul, hv.norm_eq_one, hv'.norm_eq_one, mul_one] at this
     exact this
   have hsmall : ∀ j, ‖∑ k, A k j • ((algebraMap P N l⁻¹ * mm (finProdFinEquiv.symm k).1) *
       (algebraMap P N l'⁻¹ * mm' (finProdFinEquiv.symm k).2))‖ < 1 := by

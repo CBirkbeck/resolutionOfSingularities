@@ -96,6 +96,7 @@ omit [Algebra κ B] [IsScalarTower κ B R] in
 lemma prodTruncatedExp_neg_mul (h : IsAdaptedNilpotentFiltration p L K ι b) (t : (Σ k, ι k) → B) : prodTruncatedExp p κ b (-t) * prodTruncatedExp p κ b t = 1 := by
   rw [← prodTruncatedExp_add h, neg_add_cancel, prodTruncatedExp_zero]
 
+omit [CharP κ p] in
 lemma prodTruncatedExp_sub_one_sub_sum_mem (h : IsAdaptedNilpotentFiltration p L K ι b) (k : Fin K) (t : (Σ k, ι k) → B)
     (ht : ∀ i : (Σ k, ι k), (i.1 : ℕ) < k → t i = 0) :
     prodTruncatedExp p κ b t - 1 - ∑ j, t ⟨k, j⟩ • b k j ∈ L (k + 2) := by
@@ -121,13 +122,13 @@ lemma prodTruncatedExp_sub_one_sub_sum_mem (h : IsAdaptedNilpotentFiltration p L
     · exact Submodule.zero_mem _
   · intro i _
     split_ifs with hik
-    · have := hL.truncatedExp_sub_one_sub_mem (κ := κ) (hmem i)
+    · have := hL.truncatedExp_sub_one_sub_mem (p := p) (κ := κ) (hmem i)
       have hik' : ((i.1 : Fin K) : ℕ) = k := by rw [hik]
       rw [hik'] at this
       exact hL.antitone (by omega) this
     · rcases lt_or_gt_of_ne hik with h' | h'
       · rw [ht i h', map_zero, zero_mul, truncatedExp_zero]; simp
-      · have := hL.truncatedExp_sub_one_mem (κ := κ) (hmem i)
+      · have := hL.truncatedExp_sub_one_mem (p := p) (κ := κ) (hmem i)
         rw [sub_zero]
         exact hL.antitone (by have : (k : ℕ) < i.1 := h'; omega) this
 

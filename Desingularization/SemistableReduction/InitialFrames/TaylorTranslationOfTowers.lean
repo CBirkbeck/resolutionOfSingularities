@@ -91,7 +91,7 @@ theorem isArtinSchreierTower_map_taylorSubConst (hO : ∀ f, f ∈ O ↔ Desingu
         mapEvaluation O ξ (taylorSubConst (fun m => subst w (subst (UniversalPolydiscs.artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m))) m) =
           subst (fun b => mapEvaluation O ξ (taylorSubConst w b))
             (subst (UniversalPolydiscs.artinSchreierSubst p a (ξ (algebraMap P O π)) : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q)
-              (mapEvaluation O ξ (taylorAtSubSubst (constantCoeff_artinSchreierComp hw0 a π) (v m)))) := by
+              (mapEvaluation O ξ (taylorAtSubSubst (constantCoeff_artinSchreierComp (p := p) hw0 a π) (v m)))) := by
       intro m
       rw [taylorSubConst_subst_artinSchreierSubst hw0 a π v m]
       obtain ⟨h1, e1⟩ := coeffsMemSubring_subst_and_mapEvaluation_subst O ξ (constantCoeff_artinSchreierSubstSeries (p := p) a π) (coeffsMemSubring_artinSchreierSubstSeries O a π) (hV.1 m)

@@ -66,14 +66,16 @@ variable {β : Fin j → PolydiscSeries j F} (hβ : ∀ m, HasBoundedCoeffs (β 
   {κ : F} (hκ : κ ≠ 0) {s : Fin j → PolydiscSeries j F} (hs0 : ∀ m, constantCoeff (s m) = 0)
 include hβ hc hfib hκ hs0
 
+omit hκ hs0 in
 lemma hasSubst_C_mul_recenterSubConstantCoeff : HasSubst fun a => C κ * recenterSubConstantCoeff β c a :=
   hasSubst_of_constantCoeff_zero fun a => by
     rw [map_mul, constantCoeff_recenterSubConstantCoeff hβ hc hfib, mul_zero]
 
-omit [IsUltrametricDist F] [CompleteSpace F] in
+omit [IsUltrametricDist F] [CompleteSpace F] hβ hc hfib hκ hs0 in
 lemma hasSubst_C_mul_subConstantCoeff : HasSubst fun a => C κ * subConstantCoeff β a :=
   hasSubst_of_constantCoeff_zero fun a => by rw [map_mul, constantCoeff_subConstantCoeff, mul_zero]
 
+omit hc hfib hκ hs0 in
 lemma comp_eq_self_iff_subst_nonconstantPart_eq {δ : Fin j → PolydiscSeries j F} (hδ : IsIntegralConstantCoeffLtOne δ) (hδc : ∀ m, constantCoeff (δ m) = c m) (m : Fin j) :
     comp δ (β m) = β m ↔ subst (nonconstantPart δ) (recenterSubConstantCoeff β c m) = subConstantCoeff β m := by
   have hcd : (fun m => constantCoeff (δ m)) = c := funext hδc
@@ -83,32 +85,34 @@ lemma comp_eq_self_iff_subst_nonconstantPart_eq {δ : Fin j → PolydiscSeries j
   · intro h; rw [h]
   · intro h; exact sub_left_injective h
 
+omit hκ hs0 in
 lemma eq_add_subst_subConstantCoeff_of_comp_eq_self (hinv : ∀ m, subst (fun a => C κ * recenterSubConstantCoeff β c a) (s m) = X m)
     {δ : Fin j → PolydiscSeries j F} (hδ : IsIntegralConstantCoeffLtOne δ) (hδc : ∀ m, constantCoeff (δ m) = c m)
     (hdeck : ∀ m, comp δ (β m) = β m) (m : Fin j) :
     δ m = C (c m) + subst (fun a => C κ * subConstantCoeff β a) (s m) := by
   have hS : HasSubst (nonconstantPart δ) := hasSubst_of_constantCoeff_zero (constantCoeff_nonconstantPart δ)
   have h1 : ∀ a, subst (nonconstantPart δ) (C κ * recenterSubConstantCoeff β c a) = C κ * subConstantCoeff β a := fun a => by
-    rw [subst_mul hS, subst_C, (comp_eq_self_iff_subst_nonconstantPart_eq hβ hc hfib hκ hs0 hδ hδc a).1 (hdeck a)]
+    rw [subst_mul hS, subst_C, (comp_eq_self_iff_subst_nonconstantPart_eq hβ hδ hδc a).1 (hdeck a)]
   have h2 : nonconstantPart δ m = subst (fun a => C κ * subConstantCoeff β a) (s m) := by
     calc nonconstantPart δ m = subst (nonconstantPart δ) (X m) := (subst_X hS m).symm
       _ = subst (nonconstantPart δ) (subst (fun a => C κ * recenterSubConstantCoeff β c a) (s m)) := by rw [hinv]
       _ = _ := by
-        rw [subst_comp_subst_apply (hasSubst_C_mul_recenterSubConstantCoeff hβ hc hfib hκ hs0) hS]
+        rw [subst_comp_subst_apply (hasSubst_C_mul_recenterSubConstantCoeff hβ hc hfib) hS]
         simp only [h1]
   rw [← h2, nonconstantPart, hδc]; ring
 
+omit hc hfib in
 lemma comp_subst_subConstantCoeff_eq_self (hinv2 : ∀ m, subst s (C κ * recenterSubConstantCoeff β c m) = X m)
     (hD : IsIntegralConstantCoeffLtOne fun m => C (c m) + subst (fun a => C κ * subConstantCoeff β a) (s m)) (m : Fin j) :
     comp (fun m => C (c m) + subst (fun a => C κ * subConstantCoeff β a) (s m)) (β m) = β m := by
   set D : Fin j → PolydiscSeries j F := fun m => C (c m) + subst (fun a => C κ * subConstantCoeff β a) (s m) with hDdef
-  have hh := hasSubst_C_mul_subConstantCoeff hβ hc hfib hκ hs0
+  have hh := hasSubst_C_mul_subConstantCoeff (β := β) (κ := κ)
   have hD0 : ∀ m, constantCoeff (subst (fun a => C κ * subConstantCoeff β a) (s m)) = 0 := fun m =>
     constantCoeff_subst_eq_zero hh (fun a => by rw [map_mul, constantCoeff_subConstantCoeff, mul_zero]) (hs0 m)
   have hDc : ∀ m, constantCoeff (D m) = c m := fun m => by simp [hDdef, hD0 m]
   have hdz : nonconstantPart D = fun m => subst (fun a => C κ * subConstantCoeff β a) (s m) := by
     funext m; show D m - C (constantCoeff (D m)) = _; rw [hDc m]; simp [hDdef]
-  refine (comp_eq_self_iff_subst_nonconstantPart_eq hβ hc hfib hκ hs0 hD hDc m).2 ?_
+  refine (comp_eq_self_iff_subst_nonconstantPart_eq hβ hD hDc m).2 ?_
   have hS0 : HasSubst s := hasSubst_of_constantCoeff_zero hs0
   have hS : HasSubst (nonconstantPart D) := hasSubst_of_constantCoeff_zero (constantCoeff_nonconstantPart D)
   have h1 : subst (nonconstantPart D) (C κ * recenterSubConstantCoeff β c m) = C κ * subConstantCoeff β m := by

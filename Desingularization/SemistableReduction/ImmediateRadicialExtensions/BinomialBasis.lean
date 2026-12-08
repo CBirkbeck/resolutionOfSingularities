@@ -49,7 +49,7 @@ lemma IsSmallPeriodicSubstitution.isIntegral_b (H : IsSmallPeriodicSubstitution 
     exact (mul_le_of_le_one_left (norm_nonneg _) (norm_natCast_le_one k)).trans H.lt.le
   · rw [norm_inv, Desingularization.NonarchimedeanAnalysis.DividedDifferenceEstimates.norm_natCast_eq_one (Desingularization.NonarchimedeanAnalysis.DividedDifferenceStructure.DividedDifferenceData.isUnit_factorial_of_lt (A := P) (p := p) hm).ne_zero, inv_one]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.isIntegral_iterate_differenceOperator_D (H : IsSmallPeriodicSubstitution p τ a₀) (k : ℕ) (f : BoundedSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs ((H.differenceOperator.D^[k] f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   induction k generalizing f with

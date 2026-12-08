@@ -43,7 +43,7 @@ omit [FaithfulSMul Λ K] in
 theorem continuous_logIdealNorm : ∀ {i} (J : LevelIdeal F i), @Continuous _ _ (levelTopology F i) _ (levelLogNorm J)
   | 0, J => h.2.2.1 J
   | _+1, _ => continuous_bot
-include hP hM in
+include hP in
 theorem logIdealNorm_nonpos : ∀ {i} (J : LevelIdeal F i) w, levelLogNorm J w ≤ 0
   | 0, J, w => logNorm_nonpos hP J w
   | _+1, _, w => (w : PEmpty).elim
@@ -84,7 +84,6 @@ include hP in
 theorem logIdealNorm_one : ∀ i (w : LevelSpace F i), levelLogNorm (levelIdealOne hM i) w = 0
   | 0, w => logNorm_rationalIdealOne hP hM w
   | _+1, w => (w : PEmpty).elim
-include hP in
 theorem logIdealNorm_boundaryIdeal : ∀ i (w : LevelSpace F i), levelLogNorm (levelBoundaryIdeal hM i) w = -1
   | 0, w => logNorm_boundaryRationalIdeal hM w
   | _+1, w => (w : PEmpty).elim
@@ -160,7 +159,7 @@ noncomputable def germOfNormSphere (F : EquivariantBoundaryVariety Λ K 0) (h : 
   LogFunctionIndex := LevelIdeal F
   lg := levelLogNorm
   lg_cont := continuous_logIdealNorm h
-  lg_nonpos := logIdealNorm_nonpos hP hM
+  lg_nonpos := logIdealNorm_nonpos hP
   one := levelIdealOne hM
   pi := levelBoundaryIdeal hM
   mul := levelIdealMul hM
@@ -169,7 +168,7 @@ noncomputable def germOfNormSphere (F : EquivariantBoundaryVariety Λ K 0) (h : 
   mu _ := PUnit.unit
   pull _ := PUnit.unit
   lg_one := logIdealNorm_one hP hM
-  lg_pi := logIdealNorm_boundaryIdeal hP hM
+  lg_pi := logIdealNorm_boundaryIdeal hM
   lg_mul := logIdealNorm_mul hP hM
   lg_sup := logIdealNorm_sup hP hM
   lg_pow := logIdealNorm_pow hP hM

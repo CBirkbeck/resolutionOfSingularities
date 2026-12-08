@@ -19,6 +19,7 @@ theorem rootSumCoeff_one_pow_char (N : ℕ) (S : C[X]) (hS : S.coeff (p ^ N) = 0
   rw [Finset.sum_range_succ', Finset.sum_range_succ]
   simp only [one_mul, pow_zero, coeff_one_pow_eq_zero, pPowRoot_zero, add_zero, hS, coeff_pow_char_pow_succ, pPowRoot_succ_pow_char]
 
+omit [IsAlgClosed C] [CharP C p] in
 theorem natDegree_le_of_natDegree_pow_sub_self_le {N : ℕ} (R : C[X]) (h : (R ^ p - R).natDegree ≤ N) : R.natDegree ≤ N := by
   by_cases h0 : R.natDegree = 0
   · omega
@@ -89,7 +90,7 @@ theorem artinSchreierReduction_of_prime (p : ℕ) [hp : Fact p.Prime] : ArtinSch
       with hQ
     refine ⟨fun j => pPowRoot p j ((taylor c' Q).coeff (p ^ j)), ?_, fun j => by rw [pPowRoot_pow, taylor_coeff]⟩
     have hRdeg : R.natDegree ≤ N := by
-      refine natDegree_le_of_natDegree_pow_sub_self_le R ?_
+      refine natDegree_le_of_natDegree_pow_sub_self_le (p := p) R ?_
       have : R ^ p - R = P - Q := by rw [hR]; abel
       rw [this]
       exact (natDegree_sub_le _ _).trans (max_le hPN (natDegree_sum_C_mul_X_sub_C_pow_le N _ c))

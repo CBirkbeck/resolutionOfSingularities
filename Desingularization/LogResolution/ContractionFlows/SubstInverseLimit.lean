@@ -63,7 +63,7 @@ lemma coeffEqZeroBelowTotalDegree_substInverseLimit_sub (n : ℕ) : CoeffEqZeroB
     rw [h1, h2]
   · rw [show I.degree = n by omega]
 
-omit [Fintype σ] in
+omit [Fintype σ] hu0 hu in
 lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
   simp [substInverseIterate]
@@ -82,7 +82,7 @@ lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInve
   simp
 
 lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInverseLimit i u)) (X i + u) = X i := by
-  have hs := hasSubst_updateVariable (i := i) (constantCoeff_substInverseLimit hu0 hu)
+  have hs := hasSubst_updateVariable (i := i) (constantCoeff_substInverseLimit (i := i) (u := u))
   have hx : subst (updateVariable i (substInverseLimit i u)) (X i : MvPowerSeries σ R) = substInverseLimit i u := by
     rw [subst_X hs]; simp [updateVariable]
   rw [subst_add hs, hx]
@@ -94,7 +94,7 @@ lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInv
         (substInverseIterate i u (n + 1) - substInverseIterate i u n) := by
     rw [substInverseIterate]; ring
   rw [e]
-  exact ((coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n).add ((coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseLimit hu0 hu) (constantCoeff_substInverseIterate hu0 n)
+  exact ((coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n).add ((coeffEqZeroBelowTotalDegree_subst_updateVariable_sub i u hu (constantCoeff_substInverseLimit) (constantCoeff_substInverseIterate hu0 n)
     (coeffEqZeroBelowTotalDegree_substInverseLimit_sub hu0 hu n)).mono (by omega))).sub (coeffEqZeroBelowTotalDegree_substInverseIterate_succ_sub hu0 hu n)
 
 end

@@ -57,7 +57,7 @@ lemma thetaCoeffField_mem_closureConstAdjoinDiffQuotient (hz1 : ∀ m, ‖1 + (z
   have hA : perfectFieldComap T ⊔ Subfield.closure (Set.range z) ≤ B1.comap (thetaCoeffField T G G' tay' htl) := by
     refine sup_le (fun y hy => ?_) (Subfield.closure_le.mpr ?_)
     · change thetaCoeffField T G G' tay' htl y ∈ B1
-      rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl hte htc y hy]
+      rw [thetaCoeffField_of_mem_perfectField T G G' tay' htl htc y hy]
       exact (le_sup_left : constField T G G' ≤ B1) (constMap_mem_constField T G G' _)
     · rintro _ ⟨m, rfl⟩
       change thetaCoeffField T G G' tay' htl (z m) ∈ B1

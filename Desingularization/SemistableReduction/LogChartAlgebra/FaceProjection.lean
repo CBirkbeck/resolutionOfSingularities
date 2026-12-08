@@ -40,16 +40,19 @@ theorem faceProjection_faceProjection {x : K} (hx : x ∈ Submodule.span k (Set.
 variable (hFQ : F ≤ Q) (hface : ∀ a ∈ Q, ∀ b ∈ Q, a + b ∈ F → a ∈ F)
 include hFQ hface
 
-theorem faceProjectionRingHom_mem_monomialSubalgebra (x : monomialSubalgebra (k := k) e Q y W) : FaceProjection.faceProjectionRingHom hL hFQ hface x ∈ monomialSubalgebra (k := k) e Q y W := by
+omit hFQ in
+theorem faceProjectionRingHom_mem_monomialSubalgebra (x : monomialSubalgebra (k := k) e Q y W) : FaceProjection.faceProjectionRingHom hL hface x ∈ monomialSubalgebra (k := k) e Q y W := by
   have := faceProjection_mem_span hL (F := F) (FaceProjection.mem_span_monomialFamily_of_mem k e Q y W x.2)
   rw [FaceProjection.span_monomialFamily_eq_toSubmodule] at this; exact this
 
 noncomputable def faceProjectionEndo : monomialSubalgebra (k := k) e Q y W →+* monomialSubalgebra (k := k) e Q y W :=
-  (FaceProjection.faceProjectionRingHom hL hFQ hface).codRestrict (monomialSubalgebra (k := k) e Q y W) (faceProjectionRingHom_mem_monomialSubalgebra hL hFQ hface)
+  (FaceProjection.faceProjectionRingHom hL hface).codRestrict (monomialSubalgebra (k := k) e Q y W) (faceProjectionRingHom_mem_monomialSubalgebra hL hface)
 
-theorem coe_faceProjectionEndo (x : monomialSubalgebra (k := k) e Q y W) : (faceProjectionEndo hL hFQ hface x : K) = FaceProjection.faceProjectionRingHom hL hFQ hface x := rfl
+omit hFQ in
+theorem coe_faceProjectionEndo (x : monomialSubalgebra (k := k) e Q y W) : (faceProjectionEndo hL hface x : K) = FaceProjection.faceProjectionRingHom hL hface x := rfl
 
-theorem faceProjectionEndo_sub_mem_ker (x : monomialSubalgebra (k := k) e Q y W) : faceProjectionEndo hL hFQ hface x - x ∈ RingHom.ker (FaceProjection.faceProjectionRingHom hL hFQ hface) := by
+omit hFQ in
+theorem faceProjectionEndo_sub_mem_ker (x : monomialSubalgebra (k := k) e Q y W) : faceProjectionEndo hL hface x - x ∈ RingHom.ker (FaceProjection.faceProjectionRingHom hL hface) := by
   rw [RingHom.mem_ker, map_sub, sub_eq_zero]
   exact faceProjection_faceProjection hL (FaceProjection.mem_span_monomialFamily_of_mem k e Q y W x.2)
 end

@@ -26,9 +26,10 @@ noncomputable def liftedRepMatrix (i i' : Fin F.m) : integralSubring U :=
 
 include hred hL hφ
 
+omit hL in
 lemma reductionHom_liftedRepMatrix (hY : ∀ i, reduceIntegral U.K' (Yx i) = F.y i) (i i' : Fin F.m) :
     reductionHom hred (liftedRepMatrix Dh F l Yx i i') = coeffPairing φ₁ (l i') (linearSubst Dh.residueMatrix (map φ₂ (F.y i))) := by
-  rw [liftedRepMatrix, coeffPairing, Finsupp.sum, RingHom.map_finsetSum, ← hY i, ← Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL]
+  rw [liftedRepMatrix, coeffPairing, Finsupp.sum, RingHom.map_finsetSum, ← hY i, ← Dh.map_reductionHom_eq_residueMatrix hred]
   refine Finset.sum_congr rfl fun β _ => ?_
   simp only []
   rw [map_mul, coeff_map, reductionHom_apply, coe_taylorHom, ← hφ, residue_residueLift]
@@ -41,11 +42,11 @@ theorem norm_ringEquiv_sub_liftedRepMatrix_sum_lt_one (hI : DescribesIdeal U.K' 
   let T : MvPolynomial (Fin U.M) (integralSubring U) :=
     substitutedPolynomial Dh.Θ Dh.cc (Yx i) - ∑ i', C (liftedRepMatrix Dh F l Yx i i') * map (taylorHom U) (Yx i')
   have hmem : map (reductionHom hred) T ∈ U.I.map (map φ₁) := by
-    simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred φ₁ hL, map_reductionHom_map_taylorHom hred φ₁ hφ, hY,
-      reductionHom_liftedRepMatrix Dh hred φ₁ hL hφ F l Yx hY, ← hΘ']
+    simp only [T, RingHom.map_sub, RingHom.map_finsetSum, map_mul, map_C, Dh.map_reductionHom_eq_residueMatrix hred, map_reductionHom_map_taylorHom hred φ₁ hφ, hY,
+      reductionHom_liftedRepMatrix Dh hred φ₁ hφ F l Yx hY, ← hΘ']
     exact h3 i
   have hT := (norm_eval₂_lt_one_iff_map_mem hred φ₁ hL T).2 hmem
-  simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial_eq_ringEquiv hred φ₁ hL, eval₂_map_taylorHom] at hT
+  simp only [T, eval₂_sub, eval₂_sum, eval₂_mul, eval₂_C, Dh.eval₂_substitutedPolynomial_eq_ringEquiv, eval₂_map_taylorHom] at hT
   have hc : ∀ i, ‖((evalFrame U (Yx i) - yt i : U.AA) : P)‖ < 1 := fun i => by
     push_cast; rw [coe_evalFrame]
     have h1 := IsLiftModIdeal.evalIntegral_reduceIntegral hI (Yx i)

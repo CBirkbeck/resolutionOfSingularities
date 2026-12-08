@@ -72,6 +72,7 @@ variable (γ : R →ₐ[κ] R[X]) (h0 : ∀ g, (γ g).coeff 0 = g)
   (hit : ∀ g l m, (γ ((γ g).coeff m)).coeff l = ((l + m).choose l : R) * (γ g).coeff (l + m))
 include h0 hit
 
+omit h0 in
 lemma natDegree_coeff_natDegree_sub_prime_pow (g : R) (a r : ℕ) (hr : ¬ p ∣ r) (hn : (γ g).natDegree = p ^ a * r) (hpos : 0 < r) :
     (γ ((γ g).coeff ((γ g).natDegree - p ^ a))).natDegree = p ^ a := by
   have hg : γ g ≠ 0 := by

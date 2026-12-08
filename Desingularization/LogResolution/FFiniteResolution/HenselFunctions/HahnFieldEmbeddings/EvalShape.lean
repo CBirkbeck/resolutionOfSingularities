@@ -87,11 +87,13 @@ variable {k g K κ I : Type*} [Field k] [Field g] [Field K] [Field κ] [Algebra 
   {N nS : ℕ} {E : I → Type*} [∀ i, NormedField (E i)] [∀ i, Algebra k (E i)] {T : ∀ i, Desingularization.AbsorbingWords.GaussFamily k (E i) v N}
   {S : Desingularization.AbsorbingWords.MoveSystem ι₀.fieldRange κ (isometriesFixingResidue k κ ι₀.fieldRange) (PointClassOver K v ι₀) (GradedClassOver K v ι₀) I N nS} {i₀ : I} {j₀ : Fin N}
 
+omit [IsScalarTower k g K] in
 theorem index_eq_of_sameGraded (hc : IsAttachedSystem T S) {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ v} {hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v}
     {gP : HasResidueMap ι₀ P} {gQ : HasResidueMap ι₀ Q} (h : Desingularization.AbsorbingWords.SameGraded P Q) :
     S.xi (pointClass v Q hQ gQ) = S.xi (pointClass v P hP gP) :=
   Subtype.ext (by rw [hc.1, hc.1]; exact Quotient.sound h.symm)
 
+omit [IsScalarTower k g K] in
 theorem sameGraded_of_index_eq (hc : IsAttachedSystem T S) {P Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {hP : P ∈ Desingularization.AbsorbingWords.pointsOver k κ v} {hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v}
     {gP : HasResidueMap ι₀ P} {gQ : HasResidueMap ι₀ Q} (h : S.xi (pointClass v Q hQ gQ) = S.xi (pointClass v P hP gP)) : Desingularization.AbsorbingWords.SameGraded P Q := by
   have h1 := congrArg Subtype.val h

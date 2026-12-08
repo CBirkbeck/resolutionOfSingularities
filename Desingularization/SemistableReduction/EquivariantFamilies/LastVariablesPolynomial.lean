@@ -90,7 +90,7 @@ theorem laurentMonomial_sumElim_monomialExponent (m : Fin D.c' →₀ ℕ) : lau
 
 theorem norm_laurentMonomial_monomialExponent (m : Fin D.c' →₀ ℕ) : ‖laurentMonomial (Sum.elim x T) (monomialExponent D m)‖ = 1 := by
   rw [← prod_unitMonomial_pow_eq_laurentMonomial D hu, norm_prod]
-  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial hu l, one_pow]
+  exact Finset.prod_eq_one fun l _ => by rw [norm_pow, D.norm_unitMonomial l, one_pow]
 
 theorem monomialExponent_inr_injective (hVx : Desingularization.MultiplicativelyIndependentValues (normValuation (Ω)) x) {m m' : Fin D.c' →₀ ℕ}
     (h : (fun i => monomialExponent D m (Sum.inr i)) = (fun i => monomialExponent D m' (Sum.inr i))) : m = m' := by
@@ -142,7 +142,7 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
     intro i
     refine Fin.addCases (fun j => ?_) (fun l => ?_) i
     · rw [Fin.append_left]; exact TranslatedPoint.norm_le_one_of_mem_localRing C₀ (C₀.W_mem j)
-    · rw [Fin.append_right, D.norm_unitMonomial hu l]
+    · rw [Fin.append_right, D.norm_unitMonomial l]
   have hup := norm_aeval_le_one htriv hY P
   set Q := toPolynomialInLastVariables k P with hQ
   have hQ0 : Q ≠ 0 := toPolynomialInLastVariables_ne_zero hP

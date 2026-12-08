@@ -804,6 +804,7 @@ lemma norm_pow_le_norm_sum_mul_digitMonomial (hu : Desingularization.Nonarchimed
   have hpos : 0 < ‖aeval w Q‖ ^ (p ^ a) := pow_pos (norm_pos_iff.2 hQ) _
   exact le_of_mul_le_mul_right (h.trans_eq (mul_comm _ _)) hpos
 
+omit [IsUltrametricDist E] in
 lemma exists_approx_sum_digitMonomial (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a r : ℕ} (β : Fin r → E) (y : E)
     (hy : ∀ ε : ℝ, 0 < ε → ∃ (A : Fin r → MvPolynomial (Fin m) K') (h : MvPolynomial (Fin m) K'),
       ‖aeval w h‖ = 1 ∧ ‖y - ∑ i, β i * aeval w (A i) / aeval w h‖ < ε) :

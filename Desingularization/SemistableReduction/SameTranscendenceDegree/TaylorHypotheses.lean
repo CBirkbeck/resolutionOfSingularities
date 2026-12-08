@@ -70,6 +70,7 @@ namespace TaylorHypotheses
 variable (h : TaylorHypotheses S θ G i w₀ θ₀ U')
 include h
 
+omit h in
 theorem valuation_coordinates_le_one (j : S.CoordinateIndex) : w (S.coordinates j) ≤ 1 := S.valuation_le_one (S.coordinates_mem j)
 
 theorem root_mem_localRing : θ ∈ S.R := by
@@ -82,10 +83,10 @@ theorem valuation_replacementCoord_le_one : w w₀ ≤ 1 := by
   rcases boundaryScaleAt_eq_or_eq_one S i w₀ with hn | hn <;> rw [hn] at hti
   · have : w (S.coordinates i) = w w₀ := by
       rw [hti, show w₀ + w₀ * U' = w₀ * (1 + U') by ring, map_mul, w.map_one_add_of_lt h.U1, mul_one]
-    rw [← this]; exact h.valuation_coordinates_le_one i
+    rw [← this]; exact TaylorHypotheses.valuation_coordinates_le_one i
   · have : w₀ = S.coordinates i - U' := by rw [hti]; ring
     rw [this]
-    exact (w.map_sub _ _).trans (max_le (h.valuation_coordinates_le_one i) h.U1.le)
+    exact (w.map_sub _ _).trans (max_le (TaylorHypotheses.valuation_coordinates_le_one i) h.U1.le)
 
 theorem valuation_boundaryScaleAt_le_one : w (boundaryScaleAt S i w₀) ≤ 1 := by
   rcases boundaryScaleAt_eq_or_eq_one S i w₀ with hn | hn <;> rw [hn]
@@ -104,7 +105,7 @@ theorem valuation_updatedRoot_le_one : w θ₀ ≤ 1 := by
 theorem valuation_updateCoord_le_one (j : S.CoordinateIndex) : w (updateCoord S i w₀ j) ≤ 1 := by
   by_cases hj : j = i
   · subst hj; rw [updateCoord_self]; exact h.valuation_replacementCoord_le_one
-  · rw [updateCoord_of_ne S w₀ hj]; exact h.valuation_coordinates_le_one j
+  · rw [updateCoord_of_ne S w₀ hj]; exact TaylorHypotheses.valuation_coordinates_le_one j
 
 theorem valuation_coordinates_sub_updateCoord_lt_one (j : S.CoordinateIndex) : w (S.coordinates j - updateCoord S i w₀ j) < 1 := by
   by_cases hj : j = i
@@ -113,7 +114,7 @@ theorem valuation_coordinates_sub_updateCoord_lt_one (j : S.CoordinateIndex) : w
 
 theorem valuation_evalPoint_sub_updateCoord_lt_one (hw : ImmediateExtensions.IsTrivialOnBase k Ω w) (H : (MvPolynomial S.CoordinateIndex k)[X]) :
     w (evalPoint S.coordinates θ H - evalPoint (updateCoord S i w₀) θ₀ H) < 1 :=
-  valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => h.valuation_coordinates_le_one j) (fun j => h.valuation_updateCoord_le_one j) h.valuation_root_le_one h.valuation_updatedRoot_le_one
+  valuation_evalPoint_sub_lt_one (valuationSubalgebra hw) (fun _ hx => hx) (fun j => TaylorHypotheses.valuation_coordinates_le_one j) (fun j => h.valuation_updateCoord_le_one j) h.valuation_root_le_one h.valuation_updatedRoot_le_one
     h.valuation_coordinates_sub_updateCoord_lt_one h.dθ H
 
 theorem valuation_evalPoint_updateCoord_eq_one (hw : ImmediateExtensions.IsTrivialOnBase k Ω w) {H : (MvPolynomial S.CoordinateIndex k)[X]} (h1 : w (evalPoint S.coordinates θ H) = 1) :

@@ -231,13 +231,13 @@ omit [Fact (Nat.Prime p)] [CharP k p] p n hE in
 theorem logChartResidueFieldSeparable : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordinates.LogChartResidueFieldSeparable k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logChartResidueFieldSeparable_of_subalgebraSpectrumProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k)
-omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
+omit [Fact (Nat.Prime p)] [CharP k p] p hE n [Desingularization.PerfectBaseField k] in
 theorem gaussNormProperties : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.gaussNormProperties k
 omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] p hE n in
 theorem existsLogCoordinatesWithResidueParameter : Desingularization.SemistableReduction.BallFamilies.ExistsLogCoordinatesWithResidueParameter k := by
   exact Desingularization.SemistableReduction.BallFamilies.existsLogCoordinatesWithResidueParameter k
-omit [Fact (Nat.Prime p)] [CharP k p] p hE n in
+omit [Fact (Nat.Prime p)] [CharP k p] p hE n [Desingularization.PerfectBaseField k] in
 theorem inducedPresentationProperties : Desingularization.SemistableReduction.BallFamilies.ResidueMapInducedPresentationProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.inducedPresentationProperties k
 omit hE n [Field k] [Desingularization.PerfectBaseField k] [CharP k p] k [Fact p.Prime] p in
@@ -501,7 +501,7 @@ theorem carrierOfBirationalCharts : Desingularization.SemistableReduction.BallFa
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.etaleOfFormallyUnramifiedOverNormalDomain)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.denominatorsAlongUnitSection k)
-omit hE n p in
+omit hE n p [Desingularization.PerfectBaseField k] in
 theorem carrierOfBall : Desingularization.SemistableReduction.BallFamilies.CarrierOfBall k := by
   exact Desingularization.SemistableReduction.BallFamilies.carrierOfBall_of_carrierOfBirationalCharts k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k)
@@ -643,7 +643,7 @@ theorem logSubmersiveTaylorSubstitution : Desingularization.SemistableReduction.
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsUniqueTaylorMapAtPoint k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.taylorStableIdealMonomial k)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.monoidMonomialsAreMonomial k)
-omit hE p n in
+omit hE p n [Desingularization.PerfectBaseField k] in
 theorem carrierBaseChange : Desingularization.SemistableReduction.BallFamilies.CarrierBaseChange k := by
   exact Desingularization.SemistableReduction.BallFamilies.carrierBaseChange_of_carrierOfBirationalCharts k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierOfBirationalCharts k)

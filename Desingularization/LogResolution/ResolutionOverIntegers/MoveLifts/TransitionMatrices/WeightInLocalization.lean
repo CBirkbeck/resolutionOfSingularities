@@ -55,6 +55,7 @@ omit hmul in
 theorem one_mem_grade_zero : (1 : A) ∈ H 0 := by
   have := hh 0; rwa [← constantCoeff_eq, h0] at this
 
+omit hmul hh h0 [AddCommGroup W] in
 theorem hasWeightInLocalization_algebraMap {w₀ : W} {P : MvPolynomial σ A} (hP : HasCoeffsOfWeight H w₀ P) : HasWeightInLocalization H h w₀ (algebraMap _ _ P) :=
   ⟨0, P, hP, by simp⟩
 
@@ -65,20 +66,24 @@ theorem hasWeightInLocalization_add {w₀ : W} {y y' : Localization.Away h} (hy 
     (by simpa using hasCoeffsOfWeight_mul hmul hP' (hasCoeffsOfWeight_pow hmul (one_mem_grade_zero hh h0) hh m)), ?_⟩
   rw [map_add, map_mul, map_mul, map_pow, map_pow, ← e, ← e']; ring
 
+omit hh h0 in
 theorem hasWeightInLocalization_mul {w₁ w₂ : W} {y y' : Localization.Away h} (hy : HasWeightInLocalization H h w₁ y) (hy' : HasWeightInLocalization H h w₂ y') : HasWeightInLocalization H h (w₁ + w₂) (y * y') := by
   obtain ⟨m, P, hP, e⟩ := hy
   obtain ⟨m', P', hP', e'⟩ := hy'
   refine ⟨m + m', P * P', hasCoeffsOfWeight_mul hmul hP hP', ?_⟩
   rw [map_mul, ← e, ← e']; ring
 
+omit hmul hh h0 [AddCommGroup W] in
 theorem hasWeightInLocalization_neg {w₀ : W} {y : Localization.Away h} (hy : HasWeightInLocalization H h w₀ y) : HasWeightInLocalization H h w₀ (-y) := by
   obtain ⟨m, P, hP, e⟩ := hy
   exact ⟨m, -P, hasCoeffsOfWeight_neg hP, by rw [map_neg, ← e]; ring⟩
 
+omit hmul hh h0 [AddCommGroup W] in
 theorem hasWeightInLocalization_zero (w₀ : W) : HasWeightInLocalization H h w₀ 0 := ⟨0, 0, hasCoeffsOfWeight_zero w₀, by simp⟩
 
+omit hmul in
 theorem hasWeightInLocalization_one : HasWeightInLocalization H h 0 1 := by
-  have := hasWeightInLocalization_algebraMap hmul hh h0 (P := 1) (fun d => by
+  have := hasWeightInLocalization_algebraMap (h := h) (P := 1) (fun d => by
     classical
     rw [coeff_one]; split_ifs
     · exact one_mem_grade_zero hh h0
@@ -87,14 +92,14 @@ theorem hasWeightInLocalization_one : HasWeightInLocalization H h 0 1 := by
 
 theorem hasWeightInLocalization_pow {w₀ : W} {y : Localization.Away h} (hy : HasWeightInLocalization H h w₀ y) (k : ℕ) : HasWeightInLocalization H h (k • w₀) (y ^ k) := by
   induction k with
-  | zero => simpa using hasWeightInLocalization_one hmul hh h0
-  | succ k ih => rw [pow_succ, succ_nsmul]; exact hasWeightInLocalization_mul hmul hh h0 ih hy
+  | zero => simpa using hasWeightInLocalization_one hh h0
+  | succ k ih => rw [pow_succ, succ_nsmul]; exact hasWeightInLocalization_mul hmul ih hy
 
 theorem hasWeightInLocalization_sum {ι : Type*} (s : Finset ι) {w₀ : W} (f : ι → Localization.Away h) (hf : ∀ i ∈ s, HasWeightInLocalization H h w₀ (f i)) :
     HasWeightInLocalization H h w₀ (∑ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hasWeightInLocalization_zero hmul hh h0 w₀
+  | empty => simpa using hasWeightInLocalization_zero w₀
   | insert a s ha ih =>
     rw [Finset.sum_insert ha]
     exact hasWeightInLocalization_add hmul hh h0 (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
@@ -103,10 +108,10 @@ theorem hasWeightInLocalization_prod_of_weight_zero {ι : Type*} (s : Finset ι)
     HasWeightInLocalization H h 0 (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using hasWeightInLocalization_one hmul hh h0
+  | empty => simpa using hasWeightInLocalization_one hh h0
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
-    simpa using hasWeightInLocalization_mul hmul hh h0 (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
+    simpa using hasWeightInLocalization_mul hmul (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 end
 

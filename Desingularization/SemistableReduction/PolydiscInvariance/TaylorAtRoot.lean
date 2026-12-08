@@ -61,12 +61,12 @@ theorem cofactor_ne_zero : h' ≠ 0 := by intro h0; apply Cx.D.h0; rw [Cx.D.hh, 
 
 theorem map_derivative_eval_mem : i (Polynomial.eval θ (Polynomial.derivative g)) ∈
     Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
-  Cx.map_mem_adjoin (Cx.adjoin_root_le_adjoin Cx.derivative_eval_mem)
+  SimpleRootRescaleData.map_mem_adjoin (Cx.adjoin_root_le_adjoin Cx.derivative_eval_mem)
 
 theorem scale_mem : i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N) ∈
     Algebra.adjoin k (i '' (Algebra.adjoin k (s : Set K) : Set K) ∪ {v / i h ^ N}) :=
-  Subalgebra.mul_mem _ (Cx.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _)
-    (Subalgebra.pow_mem _ (Cx.adjoin_root_le_adjoin Cx.D.h'B) _))) Cx.div_pow_mem_adjoin
+  Subalgebra.mul_mem _ (SimpleRootRescaleData.map_mem_adjoin (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ Cx.mem_adjoin_finset _)
+    (Subalgebra.pow_mem _ (Cx.adjoin_root_le_adjoin Cx.D.h'B) _))) SimpleRootRescaleData.div_pow_mem_adjoin
 
 theorem scale_ne_zero : i (h ^ (N - 2) * h' ^ 2) * (v / i h ^ N) ≠ 0 := by
   refine mul_ne_zero ?_ Cx.div_pow_ne_zero

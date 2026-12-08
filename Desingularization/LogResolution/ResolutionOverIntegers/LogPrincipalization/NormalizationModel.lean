@@ -113,7 +113,7 @@ theorem exists_sectionsToField_normalizationModel_eq_of_isIntegral (hU : IsAffin
   rw [this]
   exact e.apply_symm_apply z
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [QuasiSeparatedSpace S] in
 theorem fromNormalization_app_bijective_of_isIntegrallyClosed (M : FunctionFieldModel S k K) (hU : IsAffineOpen U) (hne : genericPoint S ∈ U) (hic : IsIntegrallyClosed Γ(S, U)) : Function.Bijective ((fromNormalization S).app U).hom := by
   let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   let := (sectionsToField M hne).toAlgebra

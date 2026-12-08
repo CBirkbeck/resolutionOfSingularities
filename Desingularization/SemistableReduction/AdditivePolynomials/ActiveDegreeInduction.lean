@@ -46,6 +46,7 @@ lemma additivePolyEval_eq_zero_of_not_variableOccurs (d : Fin s → ℕ) (α : F
     by_contra hc; exact h l ⟨i, Nat.lt_succ_iff.1 (Finset.mem_range.1 hi), hc⟩
   rw [this, map_zero, zero_mul]
 
+omit [CharP κ p] in
 lemma coeff_single_additivePolyEval_X (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) (i : ℕ) (hi : i ≤ d l) :
     coeff (Finsupp.single l (p ^ i)) (additivePolyEval p d α (X : Fin s → MvPolynomial (Fin s) κ)) = α l i := by
   classical
@@ -72,11 +73,12 @@ lemma coeff_single_additivePolyEval_X (d : Fin s → ℕ) (α : Fin s → ℕ �
     · exact hq _ h
   · intro h; exact absurd (Finset.mem_univ l) h
 
+omit [CharP κ p] in
 lemma additivePolyEval_X_ne_zero (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (l : Fin s) (h : VariableOccurs d α l) :
     additivePolyEval p d α (X : Fin s → MvPolynomial (Fin s) κ) ≠ 0 := by
   obtain ⟨i, hi, hne⟩ := h
   intro h0; apply hne
-  rw [← coeff_single_additivePolyEval_X d α l i hi, h0, MvPolynomial.coeff_zero_apply]
+  rw [← coeff_single_additivePolyEval_X (p := p) d α l i hi, h0, MvPolynomial.coeff_zero_apply]
 
 theorem hasAnisotropicNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : Fin s → ℕ) (α : Fin s → ℕ → κ), activeDegreeSum d α ≤ n → (∃ l, VariableOccurs d α l) →
     HasAnisotropicNormalForm p (additivePolyEval p d α (X : Fin s → MvPolynomial (Fin s) κ)) := by
@@ -107,7 +109,7 @@ theorem hasAnisotropicNormalForm_of_exists_variableOccurs : ∀ (n : ℕ) (d : F
       by_contra hno
       push Not at hno
       obtain ⟨l, hl⟩ := hnz
-      apply additivePolyEval_X_ne_zero d α l hl
+      apply additivePolyEval_X_ne_zero (p := p) d α l hl
       rw [← hback, additivePolyEval_eq_zero_of_not_variableOccurs _ _ hno, map_zero]
     have hG := ih _ (lt_of_lt_of_le hlt hμ) _ _ le_rfl hnz₂
     have hG2 := hasAnisotropicNormalForm_aeval_of_isAdditive p _ hG (coordChangeInv p d x l₀) (coordChange p d x l₀) (aeval_coordChange_coordChangeInv d x l₀ hxl₀)

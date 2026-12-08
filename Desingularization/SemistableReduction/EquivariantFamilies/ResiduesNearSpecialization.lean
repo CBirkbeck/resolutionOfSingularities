@@ -63,14 +63,14 @@ theorem exists_algebraicIndependentResidues_near_specialization [CompleteSpace �
     · exact hKL (X.C₁.mem_field_of_mem_localRing (X.C₁.x_mem i).1)
     · rw [← hadj]; exact (le_sup_right : adjoin k _ ≤ adjoinTuple K T) (subset_adjoin k _ ⟨m, rfl⟩)
   have hWL : ∀ j, X.C₁.W j ∈ L := fun j => hKL (X.C₁.mem_field_of_mem_localRing (X.C₁.W_mem j))
-  have hζL0 : ∀ l, D.unitMonomial l ∈ L := fun l => D.unitMonomial_mem hu huL l
+  have hζL0 : ∀ l, D.unitMonomial l ∈ L := fun l => D.unitMonomial_mem huL l
   have hFL : ∀ l, Fin.append X.C₁.W D.unitMonomial l ∈ L := fun l => by
     refine Fin.addCases (fun l => ?_) (fun l => ?_) l
     · rw [Fin.append_left]; exact hWL l
     · rw [Fin.append_right]; exact hζL0 l
   have le2 : X.C₁.s + D.c' ≤ Desingularization.residueTrdeg k (Desingularization.restrict (normValuation Ω) L) := le_resTrdeg_of_resIndep hw hAbh hLe hFL hAppendResIndep
   have le1 : D.r' ≤ Desingularization.rationalRank (Desingularization.restrict (normValuation Ω) L) :=
-    le_ratRank_of_valIndep hw hAbh hLe (fun j => D.shiftedSmallMonomial_mem hu huL j) (D.multiplicativelyIndependentValues_shiftedSmallMonomial hu)
+    le_ratRank_of_valIndep hw hAbh hLe (fun j => D.shiftedSmallMonomial_mem huL j) (D.multiplicativelyIndependentValues_shiftedSmallMonomial hu)
   obtain ⟨-, hrs⟩ := MonomialRefinement.trdeg_adjoinTuple_and_rank_add_residueTrdeg_of_isGaussTuple hw K hK (Z.m + 1) T hG hT0
   rw [hadj] at hrs
   have hr0 := X.C₁.r_eq
@@ -120,7 +120,7 @@ theorem exists_algebraicIndependentResidues_near_specialization [CompleteSpace �
       have h1 : ‖Z.Qb (ζL j)‖ = 1 := by
         rw [hq, norm_laurentMonomial]
         simp only [hn]
-        rw [← norm_laurentMonomial]; exact D.norm_unitMonomial hu j
+        rw [← norm_laurentMonomial]; exact D.norm_unitMonomial j
       exact hM.mem_localRing_of_valuation_eq_one (normValuation_eq_one_of_norm_eq_one h1)
   · refine Fin.addCases (fun j' => ?_) (fun j' => ?_) l
     · simp only [F, Fin.append_left]
@@ -140,7 +140,7 @@ theorem exists_algebraicIndependentResidues_near_specialization [CompleteSpace �
       rw [hq, hζL']
       simp only [hϑ]
       rw [laurentMonomial_mul]
-      refine norm_mul_sub_self_lt_one (D.norm_unitMonomial hu j') (norm_laurentMonomial_sub_one_lt_one ?_ _)
+      refine norm_mul_sub_self_lt_one (D.norm_unitMonomial j') (norm_laurentMonomial_sub_one_lt_one ?_ _)
       rintro (i | i)
       · exact hy i
       · simp

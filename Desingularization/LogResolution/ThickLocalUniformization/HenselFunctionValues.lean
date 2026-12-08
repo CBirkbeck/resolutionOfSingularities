@@ -98,6 +98,7 @@ variable {k g K κ : Type u} [Field k] [Field g] [Field K] [Field κ] [Algebra k
   {S : Desingularization.AbsorbingWords.MoveSystem ι₀.fieldRange κ (isometriesFixingResidue k κ ι₀.fieldRange) (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.PointClassOver K v ι₀) (GradedClassOver K v ι₀) I N nS} {i₀ : I} {j₀ : Fin N}
   (R : S.AdditiveFamily i₀ j₀) {M : ℕ}
 
+omit [IsScalarTower k g K] in
 theorem exists_moveChain_evalShape_of_hasResidueMap (hc : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.IsAttachedSystem T S) {P₀ : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hP₀g : HasResidueMap ι₀ P₀) (α₀ : Fin (M * N) → κ)
     (dv : Fin N → κ) (hdv : ∀ y : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.PointClassOver K v ι₀, S.L (S.xi y) ≤ residueSubfieldOver hP₀g α₀ → S.IsLegal y dv) :
     ∀ (l : List (((I × Bool) × Fin M) ⊕ Bool)) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (hg : HasResidueMap ι₀ Q),

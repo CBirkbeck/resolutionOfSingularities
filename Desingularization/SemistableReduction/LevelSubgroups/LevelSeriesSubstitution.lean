@@ -48,7 +48,7 @@ include hw
 omit [Fact (Nat.Prime p)] [CharP P p] hw in
 lemma comp_levelSeries_eq_subst (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w G = subst Y.w G := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_levelSeries Y) G
 
-include Fr in
+include U in
 lemma eq_zero_of_subst_coordSeries_extendVars_eq_zero {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (h : subst Y.c (extendVars hj F) = 0) : F = 0 := by
   have := completeSpace_of_frameSetting U
   obtain ⟨winv, hwinv, h1, h2⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_inverse_of_isPolydiscAutomorphism hw
@@ -96,7 +96,7 @@ theorem fiberCoeff_taylorCompleted_eq_comp_taylor (hKj : Y.Kj = Y.T.K')
   have key : subst Y.c (extendVars hj (frameCoeff hj (Y.tayj x') 0 - Desingularization.NonarchimedeanAnalysis.Polydisc.comp Y.w ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) = 0 := by
     rw [extendVars_sub, ← coe_substAlgHom (hasSubst_coordSeries Y), map_sub, coe_substAlgHom, ← h4, ← h3, ← h1, hc, h2,
       subst_setting_toDisc, comp_levelSeries_eq_subst Y, sub_self]
-  exact sub_eq_zero.1 (eq_zero_of_subst_coordSeries_extendVars_eq_zero Y Fr hw (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb1 hb2) key)
+  exact sub_eq_zero.1 (eq_zero_of_subst_coordSeries_extendVars_eq_zero (U := U) Y hw (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hb1 hb2) key)
 
 end
 end Desingularization.SemistableReduction.AnalyticFrames.CloseSubgroup

@@ -89,7 +89,7 @@ theorem exists_best_approximation (hsph : Desingularization.AbsorbingWords.Spher
   rw [this] at h
   exact h
 
-omit [IsUltrametricDist P] [IsUltrametricDist E] in
+omit [IsUltrametricDist P] [IsUltrametricDist E] hE in
 theorem IsNormOrthonormal.norm_eq_one {ι : Type*} [Fintype ι] [DecidableEq ι] {v : ι → E} (hv : IsNormOrthonormal (P := P) v) (i : ι) :
     ‖v i‖ = 1 := by
   refine le_antisymm (hv.1 i) ?_

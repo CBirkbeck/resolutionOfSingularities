@@ -101,7 +101,7 @@ lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx :
   · rw [coeff_truncBox, ite_eq_right hJ]
   · rw [truncTensorSeminorm_congr (coeffEqOnBox_truncBox p 1 _)]
     refine le_of_forall_gt_imp_ge_of_dense fun c hc => ?_
-    obtain ⟨hc0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt hx hc)
+    obtain ⟨hc0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX (lt_of_le_of_lt hx hc)
     have hs : x0 - truncBox p 1 f ∈ monomialSpan S := by
       refine mem_monomialSpan_of_coeff_eq_zero fun J hJ => ?_
       rw [map_sub, coeff_truncBox]

@@ -24,6 +24,7 @@ lemma inOpenUnitPolydisc_comp {x : Fin j → P} (hx : Desingularization.Nonarchi
   rw [hg]
   exact hx m
 
+omit [CompleteSpace P] in
 include hτ in
 lemma inOpenUnitPolydisc_transport {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (transport g τ x) :=
   inOpenUnitPolydisc_evalTsum_of_isPolydiscAutomorphism hτ (inOpenUnitPolydisc_comp hg hx)

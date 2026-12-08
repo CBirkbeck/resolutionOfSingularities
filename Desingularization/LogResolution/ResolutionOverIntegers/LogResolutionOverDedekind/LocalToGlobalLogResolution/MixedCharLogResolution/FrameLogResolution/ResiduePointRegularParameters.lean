@@ -27,10 +27,10 @@ instance instIsNoetherianRingPoint : IsNoetherianRing d.R := Desingularization.L
 
 def regularParameters : Fin d.C.r ⊕ Fin d.C.c → d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.maximalIdealGenerators d.C d.boundaryEquation_mem
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem coordinates_mem_maximalIdeal : ∀ j, d.regularParameters j ∈ maximalIdeal d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal d.C d.hS
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem span_range_coordinates_eq_maximalIdeal : Ideal.span (Set.range d.regularParameters) = maximalIdeal d.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.span_maximalIdealGenerators d.C d.hS
 
 def residueRingHom : d.R →+* d.residuePoint := restrictResidueMap h.ρ d.hRO
@@ -47,14 +47,14 @@ theorem residueHom_boundaryEquation (l : Fin d.C.r) : ((d.residueRingHom (d.regu
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueHom_parameter (j : Fin d.C.c) : ((d.residueRingHom (d.regularParameters (Sum.inr j)) : d.residuePoint) : h.KH) = d.residueParameter j := rfl
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem isLocalRing_residuePoint : IsLocalSubalgebra d.residuePoint := ResidueMapLift.isLocalSubalgebra_residueSubalgebra h.res d.hRO (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.RestrictResidueMap.isLocalSubalgebra_of_mem (isNormalVariety_modelSpace h) d.hRW)
 
 instance instIsLocalRingResiduePoint : IsLocalRing d.residuePoint := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.ChartLocalizationAway.isLocalRing_of_isLocalSubalgebra d.isLocalRing_residuePoint
 
 instance instIsNoetherianRingResiduePoint : IsNoetherianRing d.residuePoint := isNoetherianRing_of_surjective d.R d.residuePoint d.residueRingHom d.residueHom_surjective
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem residueBoundaryEquation_ne_zero {l : Fin d.C.r} (hl : l ≠ d.i) : d.residueBoundaryEquation l ≠ 0 := by
   intro h0
   have hk : d.regularParameters (Sum.inl l) ∈ RingHom.ker d.residueRingHom := by
@@ -63,7 +63,7 @@ theorem residueBoundaryEquation_ne_zero {l : Fin d.C.r} (hl : l ≠ d.i) : d.res
   apply Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {d.i}) (i := l) (by simpa using hl)
   rwa [Set.image_singleton]
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem maximalIdeal_residuePoint_eq_span_image : maximalIdeal d.residuePoint = Ideal.span (d.residueRingHom '' Set.range d.regularParameters) := by
   have : IsLocalHom d.residueRingHom := IsLocalHom.of_surjective _ d.residueHom_surjective
   rw [← Ideal.map_span, d.span_range_coordinates_eq_maximalIdeal, ← IsLocalRing.maximalIdeal_comap d.residueRingHom,
@@ -72,7 +72,7 @@ theorem maximalIdeal_residuePoint_eq_span_image : maximalIdeal d.residuePoint = 
 def maximalIdealGenerators : Set d.residuePoint :=
   Set.range (fun k => d.residueRingHom (d.regularParameters (Sum.inl (d.otherIndexEquiv k)))) ∪ Set.range (fun j => d.residueRingHom (d.regularParameters (Sum.inr j)))
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem span_generators_eq_maximalIdeal : Ideal.span d.maximalIdealGenerators = maximalIdeal d.residuePoint := by
   rw [d.maximalIdeal_residuePoint_eq_span_image]
   apply le_antisymm
@@ -96,7 +96,7 @@ theorem val_image_generators : Subtype.val '' d.maximalIdealGenerators = Set.ran
   rw [maximalIdealGenerators, Set.image_union, ← Set.range_comp, ← Set.range_comp]
   rfl
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem nonUnitsIn_residuePoint_eq_spanIn : nonUnitsIn d.residuePoint = spanIn d.residuePoint (Set.range d.residueOtherBoundaryEquation ∪ Set.range d.residueParameter) := by
   rw [← d.val_image_generators]
   ext z
@@ -119,7 +119,7 @@ namespace TraceLocalData
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem krullDim_residuePoint_le : ringKrullDim d.residuePoint ≤ ((d.C.r - 1 + d.C.c : ℕ) : WithBot ℕ∞) := by
   refine (ringKrullDim_le_spanFinrank_maximalIdeal d.residuePoint).trans ?_
   have hle : (maximalIdeal d.residuePoint).spanFinrank ≤ d.C.r - 1 + d.C.c := by
@@ -132,7 +132,7 @@ theorem krullDim_residuePoint_le : ringKrullDim d.residuePoint ≤ ((d.C.r - 1 +
       exact (Set.ncard_image_le (Set.toFinite _)).trans (by simp [Set.ncard_univ])
   exact_mod_cast hle
 
-omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] in
 theorem le_krullDim_residuePoint : ((d.C.r - 1 + d.C.c : ℕ) : WithBot ℕ∞) ≤ ringKrullDim d.residuePoint := by
   apply Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular.natCast_le_of_add_le_add_right (d.C.r - 1 + d.C.c) 1
   have hr : 1 + (d.C.r - 1 + d.C.c) = d.C.r + d.C.c := by have := d.i.2; omega

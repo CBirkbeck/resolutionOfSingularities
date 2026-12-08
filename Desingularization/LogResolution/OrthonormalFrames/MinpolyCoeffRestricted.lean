@@ -118,7 +118,6 @@ lemma sum_evalTsum_mul_pow_eq_zero (hAc : IsClosed (A : Set P)) (hw : ∀ l, ‖
   have := congrArg (fun a : A => (a : P)) hsum
   simpa using this
 
-include hζ in
 omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma eq_one_of_evalTsum_map_eq_one {E : Type u} [NormedField E] (j : E →+* H) (hG : IsGaussVariables (carrierImage hO ζ) (basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA)))
     (hj : ∀ x, j x ∈ carrierImage hO ζ) (hjn : ∀ x, ‖j x‖ = ‖x‖)
