@@ -57,6 +57,7 @@ theorem isStable_roundIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hcu
   exact (hops _ _ (isStable_pullbackIdeal_of_isCubeOneVariable Fm hcube hs) (hops _ _ (isStable_pullbackIdeal_of_isCubeOneVariable Fm hcube (hA _ _ ha (hA _ _ hb hc).1).1)
     (isStable_wallIdeal Fm C hcube ha hb M)).1).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup_roundIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) {s a b c : IdealSheaf k A.K}
     (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) (M : ℕ) {z : Subalgebra k B.K}
     (hz : z ∈ normalizedBlowup B.space (roundIdeal A B i T s a b c M)) :

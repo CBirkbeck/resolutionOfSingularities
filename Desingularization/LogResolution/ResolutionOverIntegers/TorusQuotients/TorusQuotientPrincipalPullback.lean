@@ -33,6 +33,7 @@ theorem mul_mem_nonUnitsIn {L : Subalgebra k K} (hL : IsLocalSubalgebra L) {r x 
 omit [FaithfulSMul k K] in
 theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := ⟨zero_mem _, fun h => h.2.1 rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spanIn_eq_spanIn_singleton {L : Subalgebra k K} (hL : IsLocalSubalgebra L) {T : Set K} {g : K}
     (hg : g ≠ 0) (h : spanIn L T = spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn L T = spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :

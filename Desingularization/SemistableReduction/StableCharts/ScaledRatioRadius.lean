@@ -63,6 +63,7 @@ theorem isGaussTuple_scaledRatio (Y : PushedEmbedding X) : IsGaussTuple (normVal
 omit [CompleteSpace Ω] in
 theorem norm_scaledRatio (Y : PushedEmbedding X) (i : Fin X.e) : ‖scaledRatio Y i‖ = radius Y := (norm_eq_and_norm_coeff_le_of_isGaussTuple (isGaussTuple_scaledRatio Y)).1 i
 
+omit [CompleteSpace Ω] in
 theorem norm_scaledRatio_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖scaledRatio Y i‖ ≤ 1 := by
   rw [norm_scaledRatio]; exact_mod_cast radius_le_one Y
 

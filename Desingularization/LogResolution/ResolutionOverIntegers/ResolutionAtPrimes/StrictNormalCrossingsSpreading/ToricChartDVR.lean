@@ -21,6 +21,7 @@ theorem exists_isUnitIn_div_pow {x : K} (hx : x ∈ ξ) (hx0 : x ≠ 0) : ∃ n 
   exact hn
 
 include hgξ hg0 hgu hall in
+omit [FaithfulSMul k K] in
 theorem isDiscreteValuationRing : IsDiscreteValuationRing ξ := by
   apply IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization
   have hval : ∀ x : ξ, x ≠ 0 → ∃ n : ℕ, ∃ u : ξˣ, (x : K) = (u : K) * g ^ n := by

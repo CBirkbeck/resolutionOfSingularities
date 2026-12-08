@@ -101,8 +101,10 @@ noncomputable def restrictToLocalization : LocalSeminorm k K where
       refine ⟨hx, ?_, inv_mem_localizationAt w A hA hx h0⟩
       rintro rfl; exact h0 (toFun_zero w)
 
+omit [FaithfulSMul k K] in
 theorem restrictToLocalization_point : (restrictToLocalization w A hA).R = localizationAt A (supportIdeal w A hA) := rfl
 
+omit [FaithfulSMul k K] in
 theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := ite_eq_left hx
 
 theorem restrictToLocalization_isCentredAt {R : Subalgebra k K} (hRL : R ≤ localizationAt A (supportIdeal w A hA)) (c : w.IsCentredAt R) :

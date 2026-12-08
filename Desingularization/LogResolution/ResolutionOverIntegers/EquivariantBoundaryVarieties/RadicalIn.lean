@@ -115,6 +115,7 @@ theorem not_mem_of_isUnitIn_localizationAt {A : Subalgebra k K} {P : Ideal A} (h
   rw [this]
   exact P.mul_mem_right a hcP
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_of_isLocalizationOf {A R : Subalgebra k K} (span_loc : ∀ {S : Set K} {x : K}, (x ∈ spanIn R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ spanIn A S))
     (hAR : IsLocalizationOf A R) {T : Set K} (hT : T ⊆ A) : radicalIn R (spanIn R T) = spanIn R (radicalIn A T) := by
   rw [radicalIn_spanIn]

@@ -99,12 +99,14 @@ omit [FaithfulSMul k K] in
 theorem fieldTwist_coeRingHom (t : Fin j → kˣ) (r : HomogeneousDirectSum G) : fieldTwist G t (coeRingHom G r) = coeRingHom G (twist G t r) :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_of_mem_piece (t : Fin j → kˣ) {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : fieldTwist G t y = character l t • y := by
   have := fieldTwist_coeRingHom G t (of (fun l => G.pc l) l ⟨y, hy⟩)
   rw [coeRingHom_of, twist_of, coeRingHom_of] at this
   rw [this]
   rfl
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_fieldTwist_inv (t : Fin j → kˣ) (x : K) : fieldTwist G t (fieldTwist G t⁻¹ x) = x := by
   have : (fieldTwist G t).comp (fieldTwist G t⁻¹) = RingHom.id K := by
     apply IsFractionRing.ringHom_ext (A := HomogeneousDirectSum G)

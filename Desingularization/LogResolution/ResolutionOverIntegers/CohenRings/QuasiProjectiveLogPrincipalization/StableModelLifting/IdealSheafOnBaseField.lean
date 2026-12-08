@@ -93,6 +93,7 @@ theorem isCosupportedIn_idealSheafOnBaseField (hId : IdealSheafProperties k) (b 
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.radicalIn_mapToExtensionField] at h
   exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.image_algebraMap_subset_iff.1 h
 
+omit [IsLocalRing k] in
 theorem exists_stableModel_pullback_eq_idealMul_idealSheafOnBase (hMd : ModelProperties k) (hId : IdealSheafProperties k) (hCGn : ExtensionByClosure k) (hBC : BlowupBlowupEqBlowupMul k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K) (hBI : IsBaseIn F b I) (rB : CubeStableModel b.V t b.B b.T 0) :
     ∃ (r : StableModel F) (d : ℕ), (∀ R ∈ b.B.F.X, pullback F.X r.1 R = idealMul (idealPow (pullback F.X I) d) (idealSheafOnBaseField b rB.1) R) ∧
       normalizedBlowup F.X r.1 = normalizedBlowup (normalizedBlowup F.X I) (extendByClosure b.B.F.X (idealSheafOnBaseField b rB.1)) ∧

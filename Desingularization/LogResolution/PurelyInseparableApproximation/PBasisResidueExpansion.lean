@@ -48,6 +48,7 @@ omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_pBasisElem_le_one (hp : 0 < p) (i : Fin j) : ‖((pBasisElem T i : T.KK) : P)‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp⟩)).2 i
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma exists_residue_eq_sum_pBasisElem_mul_pow (hp : 0 < p) {x : T.KK} (hxK : (x : P) ∈ T.K') (hx : ‖(x : P)‖ ≤ 1) :
     ∃ a : (Fin j → Fin p) → T.KK, (∀ I, (a I : P) ∈ T.K' ∧ ‖(a I : P)‖ ≤ 1) ∧
       residue T E x = ∑ I, (∏ i, residue T E (pBasisElem T i) ^ (I i : ℕ)) * residue T E (a I) ^ p := by

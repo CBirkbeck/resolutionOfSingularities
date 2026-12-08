@@ -77,6 +77,7 @@ theorem dominates_of_mem_normalizedBlowup (L : LocalAlgebraInputs k) {s : Desing
   have := L.var.dom_eq A.F.var hR₂ hR₁ (isLocalSubalgebra_comap hzl) (dominates_trans (dominates_comap_of_dominates_map hyz) hd) (dominates_comap_of_dominates_map h1)
   rw [← this]; exact hd
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_expand_of_isBallPresentation (L : LocalAlgebraInputs k) (FC : FamilyResults k) (Fm : CubeTorusBallProperties k) (hcube : IsOneVariableCube A B i T N) {s : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {y : Subalgebra k A.K} (hyV : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) (hyPt : BirationalAlgebra.IsPoint y) {p : LocalPresentation k B.K}
     (hp : IsBallPresentation i A.uniformizerIdeal y ![T] T p) {z : Subalgebra k B.K} (hzPt : BirationalAlgebra.IsPoint z) (hyz : Desingularization.LogRegularModels.Dominates z (y.map i))

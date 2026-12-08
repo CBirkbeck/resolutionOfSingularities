@@ -109,6 +109,7 @@ lemma evalPolynomialAtGenerators_mem_closureAdjoinRange (F : FrobeniusFiniteFram
   · unfold Finsupp.prod
     exact Subring.prod_mem _ fun j _ => Subring.pow_mem _ (by rw [mem_closedSubring_iff]; exact evalFrame_mem_closureAdjoinRange ι x _) _
 
+omit [IsUltrametricDist Pf] in
 lemma evalPolynomialAtGenerators_X (F : FrobeniusFiniteFrame p E κ) (ι : E →+* Pf) (x : Fin F.m → Pf) (j : Fin F.m ⊕ Fin F.M1) :
     evalPolynomialAtGenerators F ι x (MvPolynomial.X j) = generatorValue F ι x j := by
   classical
@@ -124,6 +125,7 @@ lemma generatorValue_sumMap {F F' : FrobeniusFiniteFrame p E κ} {ι : E →+* P
   unfold generatorValue
   rw [hh, restrictYZero_rename, evalFrame_rename ι e x x' hx]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_frameCoord {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (hm : 0 < m) (hx0 : x ⟨0, hm⟩ = 1) (l : Fin m) :
     evalFrame ι x (frameCoord l) = x l := by
   unfold frameCoord

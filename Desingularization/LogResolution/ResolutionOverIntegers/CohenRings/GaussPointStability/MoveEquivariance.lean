@@ -51,6 +51,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.stableOn_one {F₀ : EquivariantBoundaryVariety k K 0} (N? : Option ℕ) {l : ℕ} (X' : FrameOverBase F₀ l K') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsStableOn V t N? X' X'.F.X X'.F.X (unitIdeal : IdealSheaf k K') := by
   obtain ⟨h1, h2, h3⟩ := isAdmissibleIdeal_unitIdeal X'.F

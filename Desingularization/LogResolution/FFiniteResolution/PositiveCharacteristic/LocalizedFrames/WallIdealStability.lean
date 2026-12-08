@@ -84,6 +84,7 @@ theorem isDominatedAt_principalIdeal_pow_of_isCubeOneVariable (C : OrderCalculus
   rw [principalIdeal_pow]
   exact ((C.see.ops B s _ _ hs.1 (isStable_principalIdeal_of_isCubeOneVariable Fm hc).1 (isStable_principalIdeal_of_isCubeOneVariable Fm hc).1 u hu).2.2.1 M hM).2 (isDominatedAt_principalIdeal C hs (isStable_principalIdeal_of_isCubeOneVariable Fm hc) hu hg)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_wallIdeal_of_isDominatedAt_pullbackIdeal (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {M : ℕ} (hM : 0 < M) {a b : IdealSheaf k A.K}
     (ha : A.IsStable a) (hb : A.IsStable b) {s : IdealSheaf k B.K} (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space)
     (h1 : B.IsDominatedAt s (pullbackIdeal i A.space a) u) (h2 : B.IsDominatedAt s (pullbackIdeal i A.space b) u) :

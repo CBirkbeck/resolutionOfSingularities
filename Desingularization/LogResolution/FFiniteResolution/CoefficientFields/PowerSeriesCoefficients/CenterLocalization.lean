@@ -149,6 +149,7 @@ theorem centerLocalization_isUnit_iff (hU : w U ≤ 1) (f : centerLocalization p
     show (f : Ω) * (f : Ω)⁻¹ = 1
     exact mul_inv_cancel₀ hf0
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem centerLocalization_isLocalRing (hU : w U ≤ 1) : IsLocalRing (centerLocalization p w C U) := by
   refine IsLocalRing.of_nonunits_add fun a b ha hb => ?_
   rw [mem_nonunits_iff, centerLocalization_isUnit_iff C hU] at ha hb ⊢

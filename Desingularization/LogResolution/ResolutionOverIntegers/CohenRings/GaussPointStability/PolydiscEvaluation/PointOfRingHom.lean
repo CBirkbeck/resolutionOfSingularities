@@ -12,6 +12,7 @@ universe u
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_ringHom_localizationAt_ker_extends {A : Subalgebra k K} {L : Type u} [Field L] (f : A →+* L) :
     ∃ η : localizationAt A (RingHom.ker f) →+* L,
       (∀ (x : localizationAt A (RingHom.ker f)) (a b : A), f b ≠ 0 → (x : K) = a / b → η x = f a / f b) ∧

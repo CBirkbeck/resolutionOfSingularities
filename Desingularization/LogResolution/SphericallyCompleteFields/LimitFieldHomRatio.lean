@@ -15,6 +15,7 @@ variable {M : Type u} [NormedField M] [IsUltrametricDist M] (K1 : Subfield M)
   {KP : Type u} [NormedField KP] [IsUltrametricDist KP] {RP : Subring (∀ n, H n)}
   {πP : RP →+* KP} {m : ℕ}
 
+omit [IsUltrametricDist KM] [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist KP] in
 lemma limitFieldHom_residueFieldHom_id (hcM : ScaledUltralimitData (fun _ => M) t U KM RM πM) (hcP : ScaledUltralimitData H t U KP RP πP)
     (ι : ∀ n, M →+* H n) (hι : ∀ n x, ‖ι n x‖ = ‖x‖) (k : Desingularization.NonarchimedeanAnalysis.NormResidueField M) :
     limitFieldHom hcM hcP ι hι (residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl) k) = residueFieldHom hcP ι hι k := by

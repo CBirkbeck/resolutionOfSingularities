@@ -112,6 +112,7 @@ theorem mem_spec_away_of_isUnitIn {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h
       rw [inv_eq_pow_mul h0 l]
       exact mul_mem (le_localizationAt A _ (pow_mem hf l)) (isUnitIn_localizationAt ha).2.2
 
+omit [FaithfulSMul k K] in
 theorem isNormalAffineChart_away {A : Subalgebra k K} {f : K} (hA : IsNormalAffineChart A) (hf : f ∈ A) (h0 : f ≠ 0) :
     IsNormalAffineChart (away A f) ∧ spec (away A f) = {R ∈ spec A | IsUnitIn R f} := by
   classical

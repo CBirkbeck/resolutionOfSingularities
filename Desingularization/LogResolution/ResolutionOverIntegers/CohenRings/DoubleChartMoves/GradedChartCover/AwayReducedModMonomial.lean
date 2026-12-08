@@ -78,6 +78,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact RingHom.mem_ker.mpr h2
   exact RingHom.mem_ker.mp (hle hz)
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toReducedPoly_eq_reducePoly_of_sub_mem (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) {z : S₁} {y : MvPolynomial (Fin nB) S}
     (hz : z - MvPolynomial.eval₂Hom G.ι₁ G.bv y ∈ Ideal.span {(p : S₁), G.ι₁ C.monomial} ^ 1) :
     toReducedPoly G hN z = reducePoly (C := C) y := by

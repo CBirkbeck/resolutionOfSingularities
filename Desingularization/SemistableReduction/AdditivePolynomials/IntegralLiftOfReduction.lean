@@ -94,6 +94,7 @@ lemma map_evalRingHom_map_valuationRingToSubring (hc : IsGrowthUltralimit H t U 
     map (evalRingHom Rg n) (map (valuationRingToSubring hc T hT) P) = map (T n) (map (normValuationSubring E).subtype P) := by
   rw [map_map, map_map]; rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma map_valuationRingToSubring_eq_map_residueFieldLift (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (P : MvPolynomial (Fin m) (normValuationSubring E)) :
     map π (map (valuationRingToSubring hc T hT) P) = map (residueFieldLift hc T hT) (map (IsLocalRing.residue (normValuationSubring E)) P) := by

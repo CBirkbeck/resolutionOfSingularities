@@ -153,6 +153,7 @@ variable {Λ K K₁ K₂ K₃ : Type u} [CommRing Λ] [Field K] [Field K₁] [Fi
   {lam : Fin r → K₂} {σ₁ : Fin zc₁.n ≃ Fin zc.n ⊕ Fin (e₁ + e₂)}
   {σ₂ : Fin zc₂.n ≃ Fin r ⊕ {l // l ∉ J₁} ⊕ {i // i ∈ I}} {σ₃ : Fin zh.n ≃ Fin zc₂.n ⊕ Fin (e₃ + e₄)}
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_localizedBaseSubalgebra_adjoin_inv_eq (hι : ∀ x : K, ι x = algebraMap K₂ K₃ (algebraMap K₁ K₂ (algebraMap K K₁ x)))
     (hA₁ : zc₁.A = awayMixedLaurentExtension zc.A h f) (hh : h ∈ zc.A) (hh0 : h ≠ 0) (hf0 : ∀ i, f i ≠ 0)
     (hA₁le : A₁ ≤ zc₁.A) (ha : a ∈ A₁) (ha0 : a ≠ 0) (hle₁ : zc₁.A ≤ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a)

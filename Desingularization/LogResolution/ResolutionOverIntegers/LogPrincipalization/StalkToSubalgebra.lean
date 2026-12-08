@@ -20,9 +20,11 @@ theorem stalkToField_mem_point (x : S) (a : S.presheaf.stalk x) : StalkImages.st
 noncomputable def stalkToSubalgebra (x : S) (L : Subalgebra k K) (h : M.point x ≤ L) : S.presheaf.stalk x →+* L :=
   (StalkImages.stalkToField M x).codRestrict L (fun a => h (stalkToField_mem_point M x a))
 
+omit [FaithfulSMul k K] in
 theorem stalkToSubalgebra_val (x : S) (L : Subalgebra k K) (h : M.point x ≤ L) (a : S.presheaf.stalk x) :
     (stalkToSubalgebra M x L h a : K) = StalkImages.stalkToField M x a := rfl
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_nonUnitsIn {x : S} {a : S.presheaf.stalk x} (ha : ¬ IsUnit a) : StalkImages.stalkToField M x a ∈ nonUnitsIn (M.point x) := by
   refine ⟨stalkToField_mem_point M x a, fun hu => ha ?_⟩
   obtain ⟨b, hb⟩ := (mem_point_iff M).mp hu.2.2
@@ -31,6 +33,7 @@ theorem stalkToField_mem_nonUnitsIn {x : S} {a : S.presheaf.stalk x} (ha : ¬ Is
   have e := StalkImages.stalkToField_injective M x this
   exact ⟨⟨a, b, e, by rw [mul_comm]; exact e⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_stalkToField {x : S} {a : S.presheaf.stalk x} (ha : IsUnit a) : IsUnitIn (M.point x) (StalkImages.stalkToField M x a) := by
   obtain ⟨v, rfl⟩ := ha
   have hne : StalkImages.stalkToField M x (v : S.presheaf.stalk x) ≠ 0 := by

@@ -84,6 +84,7 @@ def sectionsIdeal {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) (U : S.Opens) :
     rw [smul_eq_mul, map_mul, map_mul]
     exact mul_mem_of_isSpanAtPoints M hJ x ((mem_point M).2 ⟨_, rfl⟩) (hb x hx)
 
+omit [FaithfulSMul k K] in
 theorem sectionsIdeal_eq_span {J : IdealSheaf k K} (hJ : IsSpanAtPoints M J) {U : S.Opens} (hU : IsAffineOpen U) (hη : genericPoint S ∈ U)
     {T : Set K} (hT : T ⊆ sectionsImage M U hη) (hJEqSpan : ∀ x ∈ U, J (M.point x) = spanIn (M.point x) T) :
     sectionsIdeal M hJ U = Ideal.span (sectionsToField M U hη ⁻¹' T) := by

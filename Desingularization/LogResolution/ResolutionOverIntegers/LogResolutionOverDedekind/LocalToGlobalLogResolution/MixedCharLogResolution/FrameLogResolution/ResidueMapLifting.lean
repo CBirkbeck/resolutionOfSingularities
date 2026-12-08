@@ -118,6 +118,7 @@ theorem liftAlongResidueMap_pointOverResidue (hρ : IsResidueMap O ρ) {Rw : Sub
     (hres : residueSubalgebra O ρ Rw = w'.R) : PointOverResidue O ρ (liftAlongResidueMap hρ hRO hl w' hres) w' :=
   ⟨hRO, hres.symm, fun x hx => liftAlongResidueMap_apply hρ hRO hl w' hres hx⟩
 
+omit [FaithfulSMul k K] in
 theorem liftAlongResidueMap_isCentredAt_of_dominates (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {W : PointSpace k K} (hW : IsNormalVariety W) {Rw : Subalgebra k K}
     (hRwW : Rw ∈ W) (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH) (hres : residueSubalgebra O ρ Rw = w'.R) (hl' : IsLocalSubalgebra w'.R)
     {R : Subalgebra k K} (hR : R ∈ W) (hRO' : R ≤ O) (hlR : IsLocalSubalgebra R) {S : Subalgebra k KH}

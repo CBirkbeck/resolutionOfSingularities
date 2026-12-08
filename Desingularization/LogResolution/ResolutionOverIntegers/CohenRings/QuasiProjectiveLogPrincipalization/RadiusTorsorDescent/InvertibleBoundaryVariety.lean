@@ -14,6 +14,7 @@ def invertibleBoundaryVarietyOfSncBase {k K : Type u} [CommRing k] [Field K] [Al
 section
 variable {k K : Type u} [CommRing k] [IsDomain k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsDomain k] in
 theorem isPrincipalAt_or_isSncAt_pullback_of_liesOver {X V : PointSpace k K} {π : IdealSheaf k K} (hπ : ∀ R ∈ X, IsPrincipalAt π R) (hX : IsNormalVariety X) (hV : IsNormalVariety V)
     (hO : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LiesOver V X) : ∀ R ∈ V, IsPrincipalAt (pullback X π) R ∨ IsSncAt (pullback X π) R := by
   intro R hR

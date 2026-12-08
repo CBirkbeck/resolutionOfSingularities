@@ -45,6 +45,7 @@ end CubeConclusionOfInvariantUnderUnitBall
 
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeConclusionOfInvariantUnderUnitBall_of_gaussExtension (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hG : GaussExtensionProperties k)
     (hGC : CubeGaussPoints k) (hCubeRelabelling : CubeRelabelling k) (hCB : ConstantNormIffBallInUnitBall k) (hRF : RhoCriteria k) (hDE : BallFamilies.ExistsStableIdealNormEq k) : CubeConclusionOfInvariantUnderUnitBall k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hin ⟨r₀, hr₀, ζ₀, h₀, hSA₀⟩

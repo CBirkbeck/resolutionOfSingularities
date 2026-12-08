@@ -42,6 +42,7 @@ theorem pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K'
   · rintro ⟨f, hf, rfl⟩
     exact ⟨R, hR, h, f, hf, rfl⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullback_pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} {X' : Desingularization.LogRegularModels.Model k K'} (hX : Desingularization.LogRegularModels.IsNormalVariety X)
     (hX' : Desingularization.LogRegularModels.IsNormalVariety X') {R : Subalgebra k K} (hR : R ∈ X) {R' : Subalgebra k K'} (hR' : R' ∈ X')
     (hR'd : Desingularization.LogRegularModels.Dominates R' (R.map i)) {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hSR' : Desingularization.LogRegularModels.Dominates S R') (J : Desingularization.LogRegularModels.IdealSheaf k K) :

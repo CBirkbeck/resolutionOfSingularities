@@ -23,6 +23,7 @@ theorem mem_iff_forall_dvr_mem [IsNoetherianRing k] {R : Subalgebra k K} {x : K}
   rw [ha]
   exact a.2
 
+omit [FaithfulSMul k K] in
 theorem finite_setOf_dvr_not_isUnitIn {A : Subalgebra k K} {f : K} (hA : IsNoetherianRing A) (hf : f ∈ A) (hf0 : f ≠ 0) :
     {ξ | ξ ∈ spec A ∧ IsDiscreteValuationRing ξ ∧ ¬ IsUnitIn ξ f}.Finite := by
   obtain ⟨f', rfl⟩ : ∃ f' : A, (f' : K) = f := ⟨⟨f, hf⟩, rfl⟩

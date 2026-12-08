@@ -52,6 +52,7 @@ lemma exists_one_lt_norm_mem_fieldRange (hσ : IsIsometricSubstitution G W σ) (
   obtain ⟨l, hl⟩ := hon 2 (by norm_num)
   exact ⟨gaussFieldConst G l, ⟨gaussFieldConst G l, apply_gaussFieldConst_of_subst hσ.2 l⟩, by rw [norm_gaussFieldConst, hl]; norm_num⟩
 
+omit [IsUltrametricDist P] in
 lemma exists_radicialApprox_fieldRange (hσ : IsIsometricSubstitution G W σ) (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧

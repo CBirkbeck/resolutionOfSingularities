@@ -31,6 +31,7 @@ theorem boundaryGenerator_notMem_of_isPrime {bn : Fin d.C.r → ℕ} {uB : d.R} 
 
 abbrev coordinatePrime (l : Fin d.C.r) : Ideal d.R := (d.residueEquationIdeal l).comap d.residueRingHom
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem coordinatePrime_isPrime (l : Fin d.C.r) : (coordinatePrime d l).IsPrime := Ideal.IsPrime.comap _ (hK := d.residueBoundaryIdeal_isPrime l)
 
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in

@@ -40,6 +40,7 @@ noncomputable def residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (
 omit [CompleteSpace K] in
 theorem coe_residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) : (S.residueOf z hz h1 : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue z := rfl
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueOf (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) :
     (S.residueAlgEquiv σ hσ (S.residueOf z hz h1) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ ⟨z, hz⟩ : K) := S.residueAlgEquiv_apply_residue σ hσ ⟨z, hz⟩ h1
 
@@ -50,6 +51,7 @@ omit [CompleteSpace K] in
 theorem coe_sum_residueIntermediateField {n : ℕ} (f : Fin n → S.residueIntermediateField) : ((∑ i, f i : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ∑ i, (f i : Desingularization.NonarchimedeanAnalysis.NormResidueField K) := by
   simp
 
+omit [CompleteSpace K] in
 theorem linearIndependent_residueOf_of_orthogonal {N : ℕ} (w : Fin N → K) (hwH : ∀ i, w i ∈ S.compositumClosureAdjoinRoot) (hw1 : ∀ i, ‖w i‖ ≤ 1)
     (hworth : ∀ (c : Fin N → S.P) i, ‖(c i : K)‖ ≤ ‖∑ l, (c l : K) * w l‖) :
     LinearIndependent S.perfectResidueField (fun i => S.residueOf (w i) (hwH i) (hw1 i)) := by
@@ -75,6 +77,7 @@ end SimpleRootSetup
 namespace SimpleRootSetup
 variable (S : SimpleRootSetup K)
 
+omit [CompleteSpace K] in
 theorem coe_smul_intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (c : S.intermediateResidueField hPK1) (y : S.residueIntermediateField) :
     ((c • y : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ((c : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) * y := rfl
 

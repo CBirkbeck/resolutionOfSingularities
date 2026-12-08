@@ -73,6 +73,7 @@ theorem isUnitIn_stalkToField_iff {x : S} (a : S.presheaf.stalk x) : IsUnitIn (M
     rw [inv_eq_of_mul_eq_one_right hab]
     exact stalkToField_mem_point M b
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_point (x : S) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra (M.point x) := by
   intro y hy
   obtain ⟨a, rfl⟩ := (mem_point_iff M).1 hy

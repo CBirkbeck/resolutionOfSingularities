@@ -49,6 +49,7 @@ lemma taylorThenCompDeck_eq_compDeckThenTaylor_coord (m : Fin j) : taylorThenCom
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, taylorDisplacement]
   ring
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma taylorThenCompDeck_eq_compDeckThenTaylor_prod_pow (K : Fin j → Fin p) :
     taylorThenCompDeck G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) = compDeckThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) := by
   simp only [map_prod, map_pow, taylorThenCompDeck_eq_compDeckThenTaylor_coord G hρ0 hρ1 hδ hd]

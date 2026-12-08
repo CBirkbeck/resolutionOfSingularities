@@ -79,6 +79,7 @@ theorem coe_sectionShiftedMonomial_of_mem_unitFace {x : Fin r → ℤ} (h : x �
   rw [faceLatticeMap_of_mem κ h]; simp [sectionShiftedMonomial, h]
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebra A Q') (hfu : IsUnitIn (localizationAt A' P') (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e f)) :
     monoidAlgebraLift (constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e)) (localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs) f ≠ 0 := by
   intro h0

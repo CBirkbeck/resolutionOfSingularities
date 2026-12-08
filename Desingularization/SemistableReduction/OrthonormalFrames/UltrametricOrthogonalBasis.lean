@@ -35,6 +35,7 @@ lemma spanInitialSegment_last {d : ℕ} (e : Fin (d + 1) → V) :
   · rintro ⟨i, rfl⟩
     exact ⟨i.castSucc, Fin.castSucc_lt_last i, rfl⟩
 
+omit [IsUltrametricDist P] in
 theorem exists_orthogonal_basis_of_isUltrametric (hP : Desingularization.AbsorbingWords.SphericallyComplete P) {ν : V → ℝ} (h : Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.IsUltrametricSeminorm (P := P) ν) :
     ∀ (d : ℕ) (e : Fin d → V), ∃ f : Fin d → V,
       Submodule.span P (Set.range f) = Submodule.span P (Set.range e) ∧

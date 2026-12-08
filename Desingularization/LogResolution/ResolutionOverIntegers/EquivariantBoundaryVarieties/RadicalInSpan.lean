@@ -73,6 +73,7 @@ theorem radicalIn_spanIn (R : Subalgebra k K) (S : Set K) : radicalIn R (spanIn 
   unfold radicalIn
   rw [e]
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_idem (R : Subalgebra k K) (S : Set K) : radicalIn R (radicalIn R S) = radicalIn R S := by
   apply Set.Subset.antisymm
   · rintro f ⟨hf, n, hn⟩

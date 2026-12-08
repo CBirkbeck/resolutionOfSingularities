@@ -34,6 +34,7 @@ omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem coe_mapToSubalgebra (A₀ : Subalgebra k K) (B : Subalgebra k K') (h : ∀ a ∈ A₀, algebraMap K K' a ∈ B) (a : A₀) :
     (mapToSubalgebra A₀ B h a : K') = algebraMap K K' a := rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem dominates_comapBase_localizationAt {A₀ : Subalgebra k K} {B : Subalgebra k K'} (h : ∀ a ∈ A₀, algebraMap K K' a ∈ B)
     {q : Ideal B} (hq : q.IsPrime) :
     Dominates (comapBase (localizationAt B q)) (localizationAt A₀ (q.comap (mapToSubalgebra A₀ B h))) := by

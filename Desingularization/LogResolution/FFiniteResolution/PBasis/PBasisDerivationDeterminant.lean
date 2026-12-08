@@ -218,6 +218,7 @@ lemma prod_pow_fin_cons {D : ℕ} (τ : Fin (D + 1) → R) (k : Fin p) (I' : Fin
   rw [Fin.prod_univ_succ]
   simp
 
+omit [CharP R p] in
 lemma pow_char_coeff_eq_zero_of_sum_prod_pow_eq_zero : ∀ (D : ℕ) (L : Fin D → Module.End (ZMod p) R) (τ : Fin D → R),
     (∀ i x y, L i (x * y) = x * L i y + y * L i x) → (∀ i (b : R), L i (b ^ p) = 0) →
     (∀ i k, L i (τ k) = if i = k then 1 else 0) → (∀ i (n : ℕ), L i n = 0) →

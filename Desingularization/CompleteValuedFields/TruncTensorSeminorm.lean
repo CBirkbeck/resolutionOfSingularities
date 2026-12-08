@@ -60,6 +60,7 @@ lemma hasBoxPresentationLE_monomial (N : ℕ) (I : Fin n →₀ ℕ) (c : P) : H
 
 noncomputable def truncCostBound (p N : ℕ) (f : MvPowerSeries (Fin n) P) : ℝ := ∑ I ∈ boxExponents p N n, ‖coeff I f‖
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_truncCostBound (N : ℕ) (f : MvPowerSeries (Fin n) P) : HasBoxPresentationLE v Θ p N (truncCostBound p N f) f := by
   refine HasBoxPresentationLE.congr ?_ (coeffEqOnBox_truncBox p N f).symm
   refine HasBoxPresentationLE.sum _ fun I hI => (hasBoxPresentationLE_monomial hX N I _).mono ?_

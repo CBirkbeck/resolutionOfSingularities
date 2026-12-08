@@ -36,6 +36,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
 noncomputable def affineGermImage (I : S.IdealSheafData) (x : S) (U : S.affineOpens) (hx : x ∈ (U : S.Opens)) : Set K :=
   (fun a => M.φ ((stalkToFunctionField x).hom ((S.presheaf.germ (U : S.Opens) x hx).hom a))) '' (I.ideal U : Set Γ(S, (U : S.Opens)))
 
+omit [FaithfulSMul k K] in
 theorem affineGermImage_subset_point (I : S.IdealSheafData) (x : S) (U : S.affineOpens) (hx : x ∈ (U : S.Opens)) :
     affineGermImage M I x U hx ⊆ M.point x := by
   rintro _ ⟨a, -, rfl⟩; exact stalkToField_mem_point M x _

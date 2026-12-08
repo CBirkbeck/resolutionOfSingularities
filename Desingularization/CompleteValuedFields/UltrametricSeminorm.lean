@@ -173,6 +173,7 @@ theorem isSphericallyCompleteOn_span (hP : Desingularization.AbsorbingWords.Sphe
     rw [this, apply_add_smul_eq_max_of_forall_le h W f hmin' _ (W.sub_mem hw' (hwf _ (hS a ha)))]
     exact max_le (hw'T _ ⟨a, ha, rfl⟩) (hl a ha)
 
+omit [IsUltrametricDist P] in
 theorem exists_orthogonal_spanning_family (hP : Desingularization.AbsorbingWords.SphericallyComplete P) {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) :
     ∀ (d : ℕ) (e : Fin d → V), ∃ f : Fin d → V,
       Submodule.span P (Set.range f) = Submodule.span P (Set.range e) ∧

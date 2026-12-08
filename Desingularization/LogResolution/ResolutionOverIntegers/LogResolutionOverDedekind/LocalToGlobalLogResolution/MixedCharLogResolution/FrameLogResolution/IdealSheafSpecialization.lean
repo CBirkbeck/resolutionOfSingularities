@@ -23,6 +23,7 @@ theorem point_le_of_specializes (M : FunctionFieldModel S k K) {x y : S} (h : y 
 
 variable [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem pullback_idealOfSheaf_mono {S' : Scheme.{u}} [IsIntegral S'] (M : FunctionFieldModel S k K) (M' : FunctionFieldModel S' k K) (ν : S' ⟶ S)
     (hdom : ∀ w, Dominates (M'.point w) (M.point (ν.base w))) (I : S.IdealSheafData) {w w' : S'}
     (hle : M'.point w ≤ M'.point w') : pullback M.pointSpace (M.idealOfSheaf I) (M'.point w) ⊆ pullback M.pointSpace (M.idealOfSheaf I) (M'.point w') := by

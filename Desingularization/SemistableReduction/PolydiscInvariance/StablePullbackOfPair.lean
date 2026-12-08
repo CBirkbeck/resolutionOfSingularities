@@ -23,6 +23,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
   {v : ι → B.K} {N : ι → ℕ}
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isStable_pullback_eq_spanIn_pair (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hMonomialIsQuotientOfStable : BallFamilies.MonomialIsQuotientOfStable k) (hc : IsCube A B i v N)
     {s : Desingularization.LogRegularModels.IdealSheaf k A.K} (hs : A.IsStable s) {y : Subalgebra k A.K} (hy : y ∈ Desingularization.LogRegularModels.normalizedBlowup A.space s) {f f' : B.K}
     (hf : ∃ a ∈ Desingularization.LogRegularModels.monomials A.uniformizerIdeal y, ∃ b ∈ Desingularization.LogRegularModels.monomials A.uniformizerIdeal y, ∃ n : ι → ℤ, f = i a / i b * ∏ t, v t ^ n t)

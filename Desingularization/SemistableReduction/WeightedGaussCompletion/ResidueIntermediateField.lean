@@ -29,6 +29,7 @@ theorem intermediateResidueFieldAmbient_le (hPK1 : S.P ≤ S.baseClosureAdjoinRo
 
 noncomputable def intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) : IntermediateField S.perfectResidueField S.residueIntermediateField := IntermediateField.restrict (S.intermediateResidueFieldAmbient_le hPK1)
 
+omit [CompleteSpace K] in
 theorem mem_intermediateResidueField (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (y : S.residueIntermediateField) : y ∈ S.intermediateResidueField hPK1 ↔ (y : Desingularization.NonarchimedeanAnalysis.NormResidueField K) ∈ residueSubfield S.baseClosureAdjoinRoot :=
   IntermediateField.mem_restrict _ y
 

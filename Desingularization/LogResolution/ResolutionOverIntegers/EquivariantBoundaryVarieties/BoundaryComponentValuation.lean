@@ -113,6 +113,7 @@ theorem eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g g
   have := eq_zero_of_isUnitIn_zpow hg.1.1 hg.2.1 h2
   omega
 
+omit [FaithfulSMul k K] in
 theorem ord_eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g x : K} {n : ℤ} (hg : IsMonomialGenerator π ξ g)
     (h : IsUnitIn ξ (x / g ^ n)) : ord π ξ x = n := by
   have hex : ∃ n : ℤ, ∃ g ∈ boundaryMonoid π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
@@ -259,6 +260,7 @@ theorem dominates_refl (R : Subalgebra k K) : Dominates R R := ⟨le_rfl, fun _ 
 omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : IsMonomialGenerator π ξ g) : g ∈ nonUnitsIn ξ := ⟨hg.1.1, hg.2.1⟩
 
+omit [FaithfulSMul k K] in
 theorem subset_nonUnitsIn_of_isBoundaryComponent {π : IdealSheaf k K} {ξ : Subalgebra k K} (hc : IsBoundaryComponent π ξ) : π ξ ⊆ nonUnitsIn ξ := by
   obtain ⟨g, hg⟩ := exists_isMonomialGenerator hc
   exact fun f hf => radicalIn_singleton_subset_nonUnitsIn (mem_nonUnitsIn_of_isMonomialGenerator hg) (hg.1.2.2 hf)

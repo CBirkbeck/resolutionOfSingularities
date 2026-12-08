@@ -105,6 +105,7 @@ theorem isPrime_comap (P : ProductDoubleChartOverData F FGh ι X D zc) {𝔮 : I
 
 variable {AA : Subalgebra Λ Kh} {𝔭 : Ideal AA} {g : AA} {hg0 : (g : Kh) ≠ 0} {hD : D.R = adjoinInverse AA (g : Kh)}
 
+omit [Fact (Nat.Prime p)] in
 theorem mem_localizationAt_comap_iff (hL : ExistsFractionOfGaussContent.{u}) (P : ProductDoubleChartOverData F FGh ι X D zc) (h𝔭 : 𝔭.IsPrime) (hg : g ∉ 𝔭) (y : K) :
     y ∈ localizationAt zc.A (comapZariskiChart P (idealAway 𝔭 g hg0 hD)) ↔ MemLocalization 𝔭 (ι y) := by
   have hq := isPrime_idealAway (hg0 := hg0) (hD := hD) h𝔭 hg

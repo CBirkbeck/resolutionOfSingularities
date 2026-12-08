@@ -146,6 +146,7 @@ theorem ne_zero_of_pullback_eq_spanIn {n : ℕ} (F : EquivariantBoundaryVariety 
   rw [Submodule.span_singleton_eq_bot.2 rfl] at hfp'
   exact hf0 ((Submodule.mem_bot _).1 hfp')
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_adjoinInverse {n : ℕ} (G : TorusGrading k K n) {A : Subalgebra k K} (hA : G.IsHomogeneous A) {g : K} {l : Fin n → ℤ}
     (hg : g ∈ G.pc l) : G.IsHomogeneous (adjoinInverse A g) :=
   Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.GradingProperties.isHomogeneous_away G hA ⟨l, hg⟩

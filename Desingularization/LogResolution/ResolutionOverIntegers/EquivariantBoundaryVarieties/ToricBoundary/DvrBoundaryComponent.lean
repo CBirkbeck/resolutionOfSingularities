@@ -49,6 +49,7 @@ lemma isUnitIn_monomial_of_closure_eq_top {ξ : Subalgebra k K} {r : ℕ} {e : F
   | add a b _ _ iha ihb => rw [monomial_add]; exact isUnitIn_mul iha ihb
   | neg a _ iha => rw [monomial_neg]; exact isUnitIn_inv iha
 
+omit [FaithfulSMul k K] in
 lemma exists_generator_isUnitIn_monomial_div_pow_ord {π : IdealSheaf k K} {ξ : Subalgebra k K} (hξ : IsBoundaryComponent π ξ) {r : ℕ} {e : Fin r → Kˣ}
     {Q : AddSubmonoid (Fin r → ℤ)} (hQ : AddSubgroup.closure (Q : Set (Fin r → ℤ)) = ⊤)
     (hQM : ∀ b ∈ Q, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LocalToricChart.monomial e b ∈ boundaryMonoid π ξ) :

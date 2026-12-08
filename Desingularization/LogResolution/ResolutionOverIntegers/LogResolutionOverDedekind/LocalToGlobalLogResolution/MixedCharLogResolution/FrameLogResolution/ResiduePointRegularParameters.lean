@@ -72,6 +72,7 @@ theorem maximalIdeal_residuePoint_eq_span_image : maximalIdeal d.residuePoint = 
 def maximalIdealGenerators : Set d.residuePoint :=
   Set.range (fun k => d.residueRingHom (d.regularParameters (Sum.inl (d.otherIndexEquiv k)))) ∪ Set.range (fun j => d.residueRingHom (d.regularParameters (Sum.inr j)))
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem span_generators_eq_maximalIdeal : Ideal.span d.maximalIdealGenerators = maximalIdeal d.residuePoint := by
   rw [d.maximalIdeal_residuePoint_eq_span_image]
   apply le_antisymm

@@ -52,6 +52,7 @@ lemma exists_mem_fieldRange_one_lt_norm (hσ : IsIsometricSubstMap G W σ) (hon 
   obtain ⟨l, hl⟩ := hon 2 (by norm_num)
   exact ⟨constantToField G l, ⟨constantToField G l, apply_constantToField hσ.2 l⟩, by rw [norm_constantToField, hl]; norm_num⟩
 
+omit [IsUltrametricDist P] in
 lemma exists_approx_prime_pow_succ_fieldRange (hσ : IsIsometricSubstMap G W σ) (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (hrad : ∃ (e : ℕ) (c : ℝ), c < 1 ∧ ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs g ∧

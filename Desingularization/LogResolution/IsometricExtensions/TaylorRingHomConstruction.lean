@@ -8,6 +8,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] {σ : Type} [Fintype
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
 
+omit [IsUltrametricDist E] in
 lemma eq_sum_monomial_mul_levelComponents_pow (N : ℕ) (x : E) :
     x = ∑ I, monomial u (fun m => (I m : ℕ)) * levelComponents u hu N x I ^ p ^ (N + 1) := eq_sum_boxBasis_mul_levelComponents_pow u hu N x
 

@@ -84,6 +84,7 @@ theorem mem_spanIn_of_one_mem {R : Subalgebra k K} {S : Set K} (h1 : (1:K) ∈ s
   rw [this]
   exact Submodule.smul_mem _ _ h1
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_unitIdeal {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) (R : Subalgebra k K) :
     IsMonomialIdealAt (pullback X π₀) unitIdeal R := by
   apply Set.Subset.antisymm

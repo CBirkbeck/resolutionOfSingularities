@@ -64,6 +64,7 @@ theorem isGaussTuple_scaledParameter (Y : PushedValuation X) : IsGaussTuple (nor
 omit [CompleteSpace Ω] in
 theorem norm_scaledParameter (Y : PushedValuation X) (i : Fin X.e) : ‖scaledParameter Y i‖ = radius Y := (norm_eq_and_le_of_isGaussTuple (isGaussTuple_scaledParameter Y)).1 i
 
+omit [CompleteSpace Ω] in
 theorem norm_scaledParameter_le_one (Y : PushedValuation X) (i : Fin X.e) : ‖scaledParameter Y i‖ ≤ 1 := by
   rw [norm_scaledParameter]; exact_mod_cast radius_le_one Y
 

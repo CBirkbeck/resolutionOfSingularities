@@ -79,6 +79,7 @@ theorem dominates_of_dominates_map (L : CommutativeAlgebraHypotheses k) {s : Ide
   have := L.var.dom_eq A.F.var hR₂ hR₁ (isLocalSubalgebra_comap hzl) (dominates_trans (dominates_comap_of_dominates_map hyz) hd) (dominates_comap_of_dominates_map h1)
   rw [← this]; exact hd
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_expansion_of_mem_dominated (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (Fm : FamilyProperties k) (hcube : IsCubeOneVariable A B i T N) {s : IdealSheaf k A.K}
     {y : Subalgebra k A.K} (hyV : y ∈ normalizedBlowup A.space s) (hyPt : BirationalSubalgebras.IsPoint y) {p : LocalPresentation k B.K}
     (hp : IsBallPresentation i A.boundaryIdeal y ![T] T p) {z : Subalgebra k B.K} (hzPt : BirationalSubalgebras.IsPoint z) (hyz : Dominates z (y.map i))

@@ -85,7 +85,7 @@ lemma memTateSpan_mul_left {a x : E} (ha : MemTateAlgebra K' w a) (h : MemTateSp
   rw [mul_add, Finset.mul_sum]
   simp only [mul_assoc]
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateSpan_zero : MemTateSpan b y K' w 0 :=
   ⟨0, 0, fun _ => memTateAlgebra_zero, memTateAlgebra_zero, by simp⟩
 
@@ -106,7 +106,7 @@ lemma memTateSpan_sub_sum_mul {x : E} (h : MemTateSpan b y K' w x) (β : Fin s �
   simp only [sub_mul, Finset.sum_sub_distrib]
   ring
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateSpan_self : MemTateSpan b y K' w y := ⟨0, 1, fun _ => memTateAlgebra_zero, memTateAlgebra_one, by simp⟩
 
 end

@@ -10,6 +10,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 open Desingularization.LogResolution.PushedBall.StableToricRefinement.FamilyEquivariance.AdditiveSystems.GenericSolution
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem solutionsPreserveGeneric : SolutionsPreserveGeneric (X := X) (Y := Y) := by
   intro Z D J R₀ A₀ hH t _ht g hG s τ hsys
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hGa, hp, hch, -⟩ := id hH

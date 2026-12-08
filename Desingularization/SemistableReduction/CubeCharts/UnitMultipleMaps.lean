@@ -95,6 +95,7 @@ theorem preservesCoeffs_of_isLogTranslation (hL : LocalAlgebraInputs k) {π : De
   subst this
   exact hk₀ (one_mem R)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasCoeffsIn_spanIn_of_isLogTranslation (hL : LocalAlgebraInputs k) (hSA : CoeffSpanProperties k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (hπR : π R ⊆ R)
     (c : Desingularization.LogRegularModels.LogCoordinates R (π R)) (τ : SeriesAlgHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsDeformation τ) (ht : IsLogTranslation c 1 τ)
     {p : K} (hp : π R = Desingularization.LogRegularModels.spanIn R {p}) (hp0 : p ≠ 0) : HasCoeffsIn (Desingularization.LogRegularModels.spanIn R {p}) (τ p) := by

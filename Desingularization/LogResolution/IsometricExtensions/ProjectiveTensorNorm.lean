@@ -110,6 +110,7 @@ theorem norm_coeff_le_of_sum_tmul_eq {a : ℕ} (v : Fin a → E) (hv : IsOrthono
   calc ‖φ (y t)‖ * ‖n t‖ ≤ ‖y t‖ * ‖n t‖ := mul_le_mul_of_nonneg_right hφt (norm_nonneg _)
     _ ≤ C := hb t
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_projectiveTensorNorm {a : ℕ} (v : Fin a → E) (hv : IsOrthonormal (P := P) v) (mm : Fin a → N) {z : E ⊗[P] N}
     (h : z = ∑ r, v r ⊗ₜ[P] mm r) (r : Fin a) : ‖mm r‖ ≤ projectiveTensorNorm P z :=
   le_csInf (projectiveTensorNorm_bound_set_nonempty z) fun _ ⟨hC, _, y, n, h', hb⟩ =>

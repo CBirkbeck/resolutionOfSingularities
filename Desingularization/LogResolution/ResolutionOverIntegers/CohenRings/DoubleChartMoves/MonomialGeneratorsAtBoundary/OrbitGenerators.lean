@@ -44,6 +44,7 @@ abbrev unitLastWeight : ℤ := O.wν (Fin.last j)
 omit [Fact (Nat.Prime p)] in
 theorem coe_orbitUnit : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) = toOrbitRing D M₀ O.ν := IsUnit.unit_spec _
 
+omit [Fact (Nat.Prime p)] in
 theorem orbitUnit_mem_orbitRingGrading : ((orbitUnit D M₀ O : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈ orbitRingGrading D M₀ (unitLastWeight D M₀ O) := by
   rw [coe_orbitUnit]; exact toOrbitRing_mem D M₀ O.hνw
 

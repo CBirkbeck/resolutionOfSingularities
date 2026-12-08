@@ -58,6 +58,7 @@ noncomputable def zeroSectionQuotient (G : EtaleDeformationData p B N S₁) : S�
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
     rw [map_mul, zeroSection_deformedEquation, mul_zero])
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSectionQuotient_mk (G : EtaleDeformationData p B N S₁) (z : S₁) : zeroSectionQuotient G (Ideal.Quotient.mk _ z) = zeroSection G z := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction

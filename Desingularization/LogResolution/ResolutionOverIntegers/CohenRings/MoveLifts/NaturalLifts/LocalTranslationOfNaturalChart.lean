@@ -123,6 +123,7 @@ noncomputable def liftMapModP (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) :
       · rw [Set.mem_singleton_iff] at hx; subst hx; exact liftMap_monomial_eq_zero G r'
     exact fun a ha => hle ha)
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMapModP_mk (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (s : S) : liftMapModP G r' (Ideal.Quotient.mk _ s) = liftMap G r' s :=
   Ideal.Quotient.lift_mk _ _ _
 
@@ -153,6 +154,7 @@ noncomputable abbrev polynomialPart (G : NaturalPolydiscChart p B N S₁) (r' : 
     MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C) →+* Localization.Away (denominatorPoly G r') :=
   MvPolynomial.eval₂Hom (liftMapModP G r') (variableImage G r')
 
+omit [Fact (Nat.Prime p)] in
 theorem isUnit_eval_prod_X_logCoords (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) :
     IsUnit (polynomialPart G r' ((∏ i ∈ C.xs, MvPolynomial.X (Sum.inl i)) * ∏ e : Fin r', MvPolynomial.X (Sum.inr e))) := by
   rw [map_mul, map_prod, map_prod]

@@ -58,6 +58,7 @@ lemma isMonomialValue_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomial
   | zero => rw [pow_zero]; exact isMonomialValue_one
   | succ n ih => rw [pow_succ]; exact isMonomialValue_mul hx ih h
 
+omit [CharP K p] in
 lemma isMonomialValue_inv (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) : IsMonomialValue p v x γ⁻¹ := by
   have h0 := ne_zero_of_isMonomialValue hx h
   obtain ⟨I, c, hc, hγ⟩ := h

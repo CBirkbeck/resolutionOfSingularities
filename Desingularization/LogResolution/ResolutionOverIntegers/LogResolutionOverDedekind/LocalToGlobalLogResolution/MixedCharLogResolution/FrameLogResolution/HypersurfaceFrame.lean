@@ -89,6 +89,7 @@ theorem existsHypersurfaceFrame_of_normalizedClosure (hNV : NormalizedClosureIsN
   obtain ⟨FH, hH, hok⟩ := exists_isComponentFrame_isAdmissibleFrame p hNV hNQ hNR K F hF D hD hS W hW O hO KH ρ hρ
   exact ⟨FH, hH, hok, hNormalizedTransform K F hF D hD hS W hW O hO KH ρ hρ FH hH⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_residueImageRegular_trace (hRH : RealizableDivisorNormalization.{u} p) (hRR : ResidueImageRegularNormalOffBoundary.{u} p) (hTraceFinite : TraceDivisorsFinite.{u} p) (hTS : TraceDivisorsSncOffBoundary.{u} p) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p :=
   existsHypersurfaceFrame_of_normalizedClosure p (normalizedClosureIsNormalVariety p) (normalizedClosureIsQuasiProjective p) (normalizedClosureIsLogRegularOffBoundary_of_residueImage p hRR) (traceDivisorsAreSaturatedDivisorData_of_sncOffBoundary p hRH hRR hTraceFinite hTS)

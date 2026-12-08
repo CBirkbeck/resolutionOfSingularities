@@ -13,6 +13,7 @@ theorem one_mem_monomials_of_subset {K : Type u} [Field K] [Algebra k K] {π' : 
     (1 : K) ∈ Desingularization.LogRegularModels.monomials π' S :=
   ⟨one_mem _, one_ne_zero, fun f hf => ⟨h hf, 1, mem_spanIn_singleton_iff.2 ⟨f, h hf, by ring⟩⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_powIdeal_of_one_mem_monomials (L : LocalAlgebraInputs k) {K : Type u} [Field K] [Algebra k K] {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K}
     {S : Subalgebra k K} (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I : Desingularization.LogRegularModels.IdealSheaf k K} {m : K} (h : IsMonomialGenerators X π I S {m})
     (h1 : (1 : K) ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S) (n : ℕ) : IsMonomialGenerators X π (powIdeal I n) S {m ^ n} := by

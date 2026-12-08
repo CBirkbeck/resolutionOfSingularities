@@ -111,10 +111,12 @@ theorem isOpenSubspace_self {X : PointSpace k K} (h : IsNormalVariety X) : IsOpe
   refine ⟨B, hch B hB, hRB, ?_⟩
   rw [hX]; exact Set.subset_biUnion_of_mem hB
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem_normalizedBlowup {W : PointSpace k K} {J : IdealSheaf k K} {R : Subalgebra k K} (h : R ∈ normalizedBlowup W J) : IsLocalSubalgebra R := by
   obtain ⟨_, _, _, _, _, A, _, ⟨p, hp, rfl⟩, _⟩ := h
   exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_localizationAt hp
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_isNormalVariety {W : PointSpace k K} (h : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨⟨s, -, -, -, hW⟩, -⟩ := h
   rw [hW] at hR

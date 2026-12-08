@@ -70,6 +70,7 @@ omit [CompleteSpace K] in
 theorem coeffNormLe_derivative_liftedDefiningPoly : CoeffNormLe ((derivative S.liftedDefiningPoly).map S.compositumClosure.subtype) 1 := by
   rw [← derivative_map, S.map_liftedDefiningPoly]
   exact coeffNormLe_derivative S.g1
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem derivative_liftedDefiningPoly_coeff_mem_baseClosure (n : ℕ) : ((derivative S.liftedDefiningPoly).coeff n : K) ∈ S.baseClosure := by
   rw [coeff_derivative, Subfield.coe_mul]
   refine S.baseClosure.mul_mem (S.liftedDefiningPoly_coeff_mem_baseClosure _) ?_

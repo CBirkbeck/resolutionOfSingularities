@@ -59,6 +59,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨O, hO, hdO⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS
   exact hX.2 R1 h1 R2 h2 O hO (dominates_trans hdO d1) (dominates_trans hdO d2)
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.pullback_eq_spanIn_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) (J : IdealSheaf k K) {R₀ R : Subalgebra k K} (hR₀ : R₀ ∈ X)
     (hR : IsLocalSubalgebra R) (hd : Dominates R R₀) : pullback X J R = spanIn R (J R₀) := by
   unfold pullback

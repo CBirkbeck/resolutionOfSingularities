@@ -84,6 +84,7 @@ theorem supNorm_pow_le_seriesPBasisSum {a : (Fin j → Fin p) → Polydisc.Polyd
   · push Not at hK
     rw [coeff_pow_of_not_dvd _ _ hK, norm_zero]; exact supNorm_nonneg _
 
+omit [IsUltrametricDist P] in
 theorem exists_eq_seriesPBasisSum [IsAlgClosed P] {f : Polydisc.PolydiscSeries j P} (hf : HasBoundedCoeffs f) :
     ∃ a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P, (∀ I, HasBoundedCoeffs (a I)) ∧ f = seriesPBasisSum a := by
   have hp := (Fact.out : p.Prime)

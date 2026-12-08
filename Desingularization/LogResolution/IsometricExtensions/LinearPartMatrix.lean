@@ -124,6 +124,7 @@ lemma coeff_single_one_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingu
       · exact hI.2 b hb.symm
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I _ (by simpa using this), mul_zero]
 
+omit [IsUltrametricDist E] in
 lemma linearPartMatrix_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) :
     linearPartMatrix (fun a => subst τ (f a)) = linearPartMatrix f * linearPartMatrix τ := by
   ext a m

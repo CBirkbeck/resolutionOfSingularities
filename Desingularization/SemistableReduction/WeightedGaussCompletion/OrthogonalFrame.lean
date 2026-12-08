@@ -35,6 +35,7 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem frameVector_mem (a : Fin F.m) : F.frameVector a ∈ S.compositumClosureAdjoinRoot :=
   Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (F.coeffMatrix_mem a l) (F.gen_mem l)
 
+omit [CompleteSpace K] in
 theorem apply_frameVector_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (a : Fin F.m) :
     (σ ⟨F.frameVector a, F.frameVector_mem a⟩ : K) = ∑ l, (σ ⟨F.M a l, F.coeffMatrix_mem a l⟩ : K) * F.h l := by
   have e : (⟨F.frameVector a, F.frameVector_mem a⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨F.M a l, F.coeffMatrix_mem a l⟩ : S.compositumClosureAdjoinRoot) * ⟨F.h l, F.gen_mem l⟩ :=

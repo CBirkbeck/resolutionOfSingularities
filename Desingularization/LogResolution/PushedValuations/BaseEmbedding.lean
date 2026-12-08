@@ -164,6 +164,7 @@ theorem algebraicIndependent_embeddingCoords (Y : PushedValuationWithFamilies X)
 theorem isValuedFunctionFieldOverGround_embedding (_hB : IsLargeHahnField k Ω) (Y : PushedValuationWithFamilies X) (_h : IsSmallFiniteTypeOverGround κg (adjoinTuple K₀ T)) :
     IsValuedFunctionFieldOverGround Y.pushedGround Y.Q.fieldRange := Y.vff
 
+omit [IsUltrametricDist Ω] in
 theorem exists_algHom_adjoinTuple_extend_of_injective {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (Q : L →ₐ[k] Ω)
     (i1 : Function.Injective (MvPolynomial.eval₂Hom (L.val : L →+* Ω) b))
     (i2 : Function.Injective (MvPolynomial.eval₂Hom (Q : L →+* Ω) b)) :

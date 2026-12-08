@@ -58,6 +58,7 @@ theorem hasValue_tiltCoord_iff_hasValue_coord (i : At.ι) (ζ : Desingularizatio
     rw [e2] at h1
     exact h1
 
+omit [IsLocalRing Λ] in
 theorem liesOver_iff_exists_reduction [FaithfulSMul Λ KV] (hLiesOverIffCompatReduction : LiesOverIffHasCompatibleReduction Vp Λ kb) (F : EquivariantBoundaryVariety Λ KV j) (hSup : TiltStandingHypotheses Vp red F FV V ek)
     (hp : FV.p = p) (i : At.ι) (ζ : TubeTiltPoint Vp (bundledFrame Y.FY c pp)) (P : {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint Vp Λ KV t // P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.boundaryPoints F V})
     (hval : ∀ a : (atlasChartPairData At).A i, ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ.1 a c) :
@@ -83,6 +84,7 @@ theorem liesOver_iff_exists_reduction [FaithfulSMul Λ KV] (hLiesOverIffCompatRe
     exact ⟨j', τ₀, ξ, ξe, ρ, h1, h2, h3, h4, (hasValue_tiltCoord_iff_hasValue_coord Y At lk i ζ.1 ξ ξe).2 h5, h6, h7⟩
 
 include lk in
+omit [IsLocalRing Λ] in
 theorem exists_liesOver [FaithfulSMul Λ KV] (hExO : ExistsPointOverOnChart Vp Λ kb) (hUp : ExistsCentredLiftInCharts Vp Λ kb) (F : EquivariantBoundaryVariety Λ KV j)
     (hSup : TiltStandingHypotheses Vp red F FV V ek) (P : {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint Vp Λ KV t // P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.boundaryPoints F V}) :
     ∃ ζ : TubeTiltPoint Vp (bundledFrame Y.FY c pp), LiesOver TD.T.toCompletionTiltPair TD.ι Y.ib ζ.1 P.1 := by

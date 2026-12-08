@@ -46,6 +46,7 @@ end LocalConclusionMonomial
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem localConclusionMonomial_of_gaussExtensionProperties (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hG : GaussExtensionProperties k)
     (hGC : GaussPointsOfCubes k) (hCubeUniqueUpToRelabelling : CubeUniqueUpToRelabelling k) (hCB : NormConstantOnBallIff k) (hRF : RhoCriteria k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k) : LocalConclusionMonomial k := by
   intro A₀ Ac ι _ ic μ η Ξ J₀ Q hin ⟨r₀, hr₀, ζ₀, h₀, hSA₀⟩

@@ -40,6 +40,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · rintro rfl
     exact ⟨⟨g, hg⟩, rfl, rfl⟩
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.exists_boundaryIdeal_imageInResidueField_eq_span_singleton (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) {R₂ : Subalgebra Λ D.Hp.K} (hR₂ : R₂ ∈ D.blowupSpace) (hR₂η : R₂ ≤ P.η) :
     ∃ g, P.boundaryIdeal (imageInResidueField P.η P.ρ R₂) = spanIn (imageInResidueField P.η P.ρ R₂) {g} := by
   obtain ⟨-, g, hg⟩ := D.snc R₂ hR₂

@@ -102,6 +102,7 @@ omit [Fact (Nat.Prime p)] in
 theorem φ_polydiscVar (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (i : Fin nB) : toReducedPoly G hN (G.bv i) = MvPolynomial.X i := by
   simpa using toReducedPoly_eval₂Hom G hN (MvPolynomial.X i)
 
+omit [Fact (Nat.Prime p)] in
 theorem φ_naturalEquation (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) : toReducedPoly G hN G.FFn = 0 := by
   have h := Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.ZeroSectionRestriction.map_eq_zero_of_mem_span_range (toReducedPoly G hN) _
     (fun i => by rw [map_mul, map_mul, toReducedPoly_chartMap, mk_monomial]; simp) G.hFFmod

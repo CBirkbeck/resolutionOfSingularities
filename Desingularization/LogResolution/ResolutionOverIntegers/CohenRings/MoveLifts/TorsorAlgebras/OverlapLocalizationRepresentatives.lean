@@ -163,6 +163,7 @@ noncomputable def quotientToLocalization : QuotientPMonomial p c₂.C →+* Loca
         IsLocalization.mk'_zero]
     exact hle (mem_span_monomial_of_reductionModPMonomial_eq_zero c₂ ha)⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma quotientToLocalization_reductionModPMonomial (s₂ : c₂.A) : quotientToLocalization hC (reductionModPMonomial c₂ s₂) = chartElementFraction hC s₂ := RingHom.liftOfSurjective_comp_apply _ _ _ _
 
 end

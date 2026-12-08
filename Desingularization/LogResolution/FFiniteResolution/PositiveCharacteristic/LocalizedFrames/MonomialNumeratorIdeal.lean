@@ -14,6 +14,7 @@ theorem one_mem_monomials {K : Type u} [Field K] [Algebra k K] {π' : IdealSheaf
     (1 : K) ∈ monomials π' S :=
   ⟨one_mem _, one_ne_zero, fun f hf => ⟨h hf, 1, mem_spanIn_singleton_iff.2 ⟨f, h hf, by ring⟩⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedByMonomials_powIdeal_singleton_pow (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field K] [Algebra k K] {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K}
     {S : Subalgebra k K} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Dominates S R) {I : IdealSheaf k K} {m : K} (h : IsGeneratedByMonomials X π I S {m})
     (h1 : (1 : K) ∈ monomials (pullback X π) S) (n : ℕ) : IsGeneratedByMonomials X π (powIdeal I n) S {m ^ n} := by

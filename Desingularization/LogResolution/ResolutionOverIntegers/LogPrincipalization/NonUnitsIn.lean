@@ -37,6 +37,7 @@ theorem zero_mem_nonUnitsIn (L : Subalgebra k K) : (0 : K) ∈ nonUnitsIn L := �
 end NonUnits
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.NormalizedBlowupModels.DominatingMorphisms.NonUnits
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spanIn_eq_singleton_of_eq_singleton {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {T : Set K} (hT : T ⊆ L) {g : K}
     (hg : g ≠ 0) (h : spanIn L T = spanIn L {g}) : ∃ t ∈ T, t ≠ 0 ∧ spanIn L T = spanIn L {t} := by
   have hTg : ∀ t ∈ T, t ∈ spanIn L {g} := fun t ht => h ▸ (Submodule.subset_span ht :

@@ -86,6 +86,7 @@ lemma evalFrame_add (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) : evalFrame ι x (G + H) = evalFrame ι x G + evalFrame ι x H := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_add hι norm_one.le hx hG hH
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_sub (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖ ≤ 1) {G H : MvPowerSeries (Fin m) E}
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) : evalFrame ι x (G - H) = evalFrame ι x G - evalFrame ι x H := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_sub hι norm_one.le hx hG hH

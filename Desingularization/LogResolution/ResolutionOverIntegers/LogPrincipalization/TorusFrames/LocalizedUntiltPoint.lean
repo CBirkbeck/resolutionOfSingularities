@@ -136,8 +136,10 @@ noncomputable def localizedUntiltPoint (Q : UntiltPoint Vp Λ K) {R : Subalgebra
     rw [Q.ker]
     exact not_congr (isUnitIn_support_iff_isUnitIn_localizedSubalgebra Q h x.2)
 
+omit [FaithfulSMul Λ K] in
 theorem localizedUntiltPoint_support (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) : (localizedUntiltPoint Q h).R = localizedSubalgebra Q h := rfl
 
+omit [FaithfulSMul Λ K] in
 theorem localizedUntiltPoint_eval (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) {f : K} (hf : f ∈ localizedSubalgebra Q h) :
     (localizedUntiltPoint Q h).η ⟨f, hf⟩ = Q.η ⟨f, localizedSubalgebra_le Q h hf⟩ := rfl
 

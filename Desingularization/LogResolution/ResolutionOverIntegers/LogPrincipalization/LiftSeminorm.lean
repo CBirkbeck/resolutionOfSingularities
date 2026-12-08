@@ -51,6 +51,7 @@ theorem liftSeminorm_toFun (x : e.η) (hx : (x : KY) ∈ RY) : (liftSeminorm e h
   simp only [liftSeminorm, dite_eq_left hx]
 
 include himg in
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem liftSeminorm_isCentredAt_iff {RY' : Subalgebra k KY} (h' : RY' ≤ RY) (hl' : IsLocalSubalgebra RY') :
     (liftSeminorm e hle hl w himg).IsCentredAt RY' ↔ w.IsCentredAt (imageSubalgebra e RY') := by
   constructor

@@ -67,6 +67,7 @@ theorem exists_mvPolynomial_approx_of_isPresentedFunction (hγ : IsGround (groun
   rw [hq0] at this
   exact lt_irrefl _ this
 
+omit [IsAlgClosed F] in
 theorem exists_polynomial_point_norm_isPresentedFunction_eq (hγ : IsGround (groundIn γg v.integer)) {k : Type u} [Field k] [Algebra k F] {ω : F}
     (hω : ∀ g : Polynomial k, g ≠ 0 → ‖Polynomial.aeval ω g‖ = 1) {e : ℕ} (P : K →+* F) (hP : ∀ r, ‖P r‖₊ = v r) (P₀ : v.integer →+* F)
     (hP₀ : P₀ = P.comp v.integer.subtype) (s₀ : Fin e → F) (hs₀ : Desingularization.HenselianFunctions.IsGaussPoint P₀ s₀)

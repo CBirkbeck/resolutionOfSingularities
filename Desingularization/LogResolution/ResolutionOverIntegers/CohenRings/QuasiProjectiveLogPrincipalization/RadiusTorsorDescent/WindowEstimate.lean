@@ -162,6 +162,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.ExistsMutuallyConstantResolvingIdeal.false_of_middleLevel V T i D hCy hWH haM hbM hP hπ hψ hR hc h6 h10).elim
   · exact Or.inl ⟨hR, SetLike.coe_subset_coe.2 h6⟩
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.ExistsMutuallyConstantResolvingIdeal.isSnc_of_isCenter_of_untiltIdealNorm_le [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {Y Vs : PointSpace k D.K₂} {V'' : PointSpace k (T.Kf (i+1))}
     {I₀ : IdealSheaf k D.K₂} (hCy : UntiltFieldIsValued V)
     (hWH : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.WindowHypotheses (p := p) D.X2.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.IsEquivariant V tt D) Y (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.principalIdeal D.Tt) r₀)

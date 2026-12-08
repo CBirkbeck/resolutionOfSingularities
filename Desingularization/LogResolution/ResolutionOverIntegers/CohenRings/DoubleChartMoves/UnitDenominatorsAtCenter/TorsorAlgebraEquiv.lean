@@ -64,6 +64,7 @@ noncomputable def torsorAlgebraEquiv (C₁ : Desingularization.LogResolution.Exi
   IsLocalization.ringEquivOfRingEquiv (TorsorAlgebra p C₁ J r') (TorsorAlgebra p C₂ J r') (mvPolynomialQuotientEquiv p C₁ C₂ eS ht hα _)
     (map_powers_torsorDenominator p C₁ C₂ eS ht hα J r')
 
+omit [Fact (Nat.Prime p)] in
 theorem torsorAlgebraEquiv_algebraMap (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) (J : Finset (Fin n)) (r' : ℕ)
     (x : MvPolynomial (↥J ⊕ Fin r') (QuotientPMonomial p C₁)) :

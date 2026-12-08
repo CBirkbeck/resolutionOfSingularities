@@ -75,6 +75,7 @@ theorem eq_zero_of_mem_monoid_of_one_mem_spanIn {R : Subalgebra k K} {πR : Set 
     show unitMonomial C.e a = unitMonomial C.e a * unitMonomial C.e 0
     rw [unitMonomial_zero, mul_one])
 
+omit [FaithfulSMul k K] in
 theorem exists_logCoordinates_monomial_of_one_mem_spanIn {π : IdealSheaf k K} {R' : Subalgebra k K} (C' : LogCoordinates R' (π R')) (h1 : (1 : K) ∈ spanIn R' (π R'))
     {r : ℕ} (e : Fin r → Kˣ) (Q : AddSubmonoid (Fin r → ℤ)) (hU : ∀ a, IsUnitIn R' (unitMonomial e a)) :
     ∃ (C : LogCoordinates R' (π R')) (φ : (Fin r → ℤ) →+ (Fin C.r → ℤ)), C.Q = Q.map φ ∧

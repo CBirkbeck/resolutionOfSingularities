@@ -51,6 +51,7 @@ lemma eq_of_forall_hasOrderAtLeast_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h
   have := h J.degree m J (Nat.lt_succ_self _)
   rwa [map_sub, sub_eq_zero] at this
 
+omit [IsUltrametricDist K] in
 theorem eq_of_comp_eq_of_det_linearCoeff_ne_zero (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (H : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K)
     (hL : (Matrix.of fun x b => coeff (Finsupp.single b 1) (H x)).det ≠ 0)

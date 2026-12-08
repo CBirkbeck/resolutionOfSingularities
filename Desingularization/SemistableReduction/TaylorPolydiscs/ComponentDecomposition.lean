@@ -142,6 +142,7 @@ lemma constantCoeff_artinSchreierSubst_zero : ∀ m, constantCoeff (artinSchreie
 
 lemma isAdmissible_artinSchreierSubst_zero : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 (artinSchreierSubst p a (0 : P)) := admissible_zero_artinSchreierSubst p hp.out.one_lt.le a (by simp)
 
+omit [IsUltrametricDist P] in
 lemma coeff_exponentScaled_comp_artinSchreierSubst_zero (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (exponentScaled p a d) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a 0) g) = coeff d g := by
   classical
@@ -152,6 +153,7 @@ lemma coeff_exponentScaled_comp_artinSchreierSubst_zero (g : Desingularization.N
   · intro d' hd'; rw [ite_eq_right]; · simp
     intro h; exact hd' (exponentScaled_injective hp.out.pos h).symm
 
+omit [IsUltrametricDist P] in
 lemma coeff_comp_artinSchreierSubst_zero_of_ne (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (L : Fin j →₀ ℕ) (h : ∀ d, exponentScaled p a d ≠ L) :
     coeff L (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a 0) g) = 0 := by
   classical

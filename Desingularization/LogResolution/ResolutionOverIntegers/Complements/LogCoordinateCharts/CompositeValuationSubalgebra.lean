@@ -43,6 +43,7 @@ end
 section
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_finite_subset_isUnitIn_of_isNoetherianRing {A : Subalgebra Λ K} {T : Set K} (hN : IsNoetherianRing A) (hT : T ⊆ A) :
     ∃ T' ⊆ T, T'.Finite ∧ ∀ R ∈ spec A, (∃ f ∈ T, IsUnitIn R f) → ∃ f ∈ T', IsUnitIn R f := by
   obtain ⟨T', hT', hfin, he⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.exists_finite_subset_spanIn_eq hN hT

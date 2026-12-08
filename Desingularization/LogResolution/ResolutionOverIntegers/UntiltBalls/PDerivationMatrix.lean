@@ -66,6 +66,7 @@ theorem notMem_of_indepAt_of_mul_sum_eq (hpz : (p : IntMvPolynomial N) ∈ z) {F
   rw [pow_two]
   exact Ideal.mul_mem_mul hpz ha
 
+omit [z.IsPrime] in
 theorem vecMul_pow_mk_eq_smul_single (hpz : (p : IntMvPolynomial N) ∈ z) {F : Fin c → IntMvPolynomial N} (hF : ∀ j, F j ∈ z) (l : Fin c → IntMvPolynomial N)
     {s a q : IntMvPolynomial N} (hq : q ∈ z ^ 2) (he : s * ∑ j, l j * F j = p * a + q) :
     Matrix.vecMul (fun j => (Ideal.Quotient.mk z (s * l j)) ^ p) (pDerivationMatrix p z F) =

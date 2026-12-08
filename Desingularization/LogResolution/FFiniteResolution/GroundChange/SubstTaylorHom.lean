@@ -176,6 +176,7 @@ omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_substTaylorExtByZero {x : P} (hx : x ∈ Y.T.KK) : constantCoeff (substTaylorExtByZero Y x) = x := by
   rw [substTaylorExtByZero, dite_eq_left hx]; exact constantCoeff_substTaylorHom Y _
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_of_mem_closure {x : P} (hx : x ∈ closure (Y.T.K' : Set P)) (hxK : x ∈ Y.T.KK) : substTaylorExtByZero Y x = C x := by
   classical
   ext I
@@ -203,6 +204,7 @@ lemma mem_ambientField_of_mem_closureRange : ∀ x ∈ closureRange (η := η), 
     closure_minimal (by rintro _ ⟨h, rfl⟩; exact Y.T.L_le h) Y.T.closed
   exact this hx
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_lt_of_mem_closureRange {x : P} (hx : x ∈ closureRange (η := η)) (hx0 : x ≠ 0) (I) (hI : I ≠ 0) :
     ‖coeff I (substTaylorExtByZero Y x)‖ < ‖x‖ := by
   have hxK := mem_ambientField_of_mem_closureRange Y x hx
@@ -409,6 +411,7 @@ lemma residueSeriesHom_eq_zero_of_norm_lt_one (y : unitBallSubring Y.T.KK) (hy :
   rw [coeff_zero, residueSeriesHom, RingHom.comp_apply, coeff_integralSeriesReduction]
   exact (residue_eq_zero_iff_norm_lt_one _).2 ((norm_coeff_substTaylorHom_le Y _ I).trans_lt hy)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_mem_constantsSubring_of_mem_coeffField (y : unitBallSubring Y.T.KK) (hy : (y : P) ∈ Y.T.K') : residueSeriesHom Y y ∈ constantsSubring (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
   classical
   rw [residueSeriesHom_mem_constantsSubring_iff]

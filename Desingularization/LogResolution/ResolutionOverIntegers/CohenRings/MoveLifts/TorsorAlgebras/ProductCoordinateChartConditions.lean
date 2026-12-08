@@ -129,6 +129,7 @@ theorem prime_or_isUnit_map_tiltCoord_of_mem_spec (hTiltCoordPrimeOrUnit : TiltC
   rw [pk.A_eq]
   exact hTiltCoordPrimeOrUnit red t FV TD ek L.doubleChart KY ib N1 β _ hind (aeval_map_ne_zero_of_algebraicIndependent ib β _ hind _ pk.Hne) (aeval_map_mem_adjoin ib β _ _)
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem satisfiesChartConditions_of_tiltCoord_eq (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) (hPte : LiftTransferOfMonomialChart Vp Λ kb) (hAC : MonicPolynomialsHaveRoots Vp) (hτ : L.IsDescendedZeroSectionNbhdMap τ)
     (hα : ∀ k (hk : k ∈ L.doubleChart.P.I), L.doubleChart.zc.C.α (L.doubleChart.P.μ ⟨k, hk⟩).1 = TD.α k) :
     L.HasLiftTransfer pk.πA (fun k => ⟨ib (TD.tiltCoord k), map_tiltCoord_mem pk hX k⟩) pk.bY pk.s (pk.sb.comp τ.tau) :=

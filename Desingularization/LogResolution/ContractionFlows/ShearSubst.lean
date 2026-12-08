@@ -117,6 +117,7 @@ lemma X_dvd_sub_subst_setVarZero (H : Desingularization.NonarchimedeanAnalysis.P
   intro I hI
   rw [map_sub, coeff_subst_setVarZero_of_eq_zero m₀ H I hI, sub_self]
 
+omit [IsUltrametricDist P] in
 lemma X_pow_dvd_of_subst_shear_eq_zero (k : ℕ) : ∀ G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, subst (shear m₀ τ) G = 0 → (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ k ∣ G := by
   induction k with
   | zero => intro G _; simp

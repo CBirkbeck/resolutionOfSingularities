@@ -34,6 +34,7 @@ theorem isStable_of_mem_factorIdeals (hFL : FamilyProperties k) (hC : OrderCalcu
   · exact hCF.2.2.2.1 _ (X.J_st d)
   · exact isStable_monomialIdealSum hFL hC hcube (fun b => v (γ, b)) (fun b => ⟨(γ, b), rfl⟩) X.S X.S_ne X.J X.J_st
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isCenterOnModel_isPrincipalAt (hL : CommutativeAlgebraHypotheses k) (hFL : FamilyProperties k) (hC : OrderCalculus k) (hGC : GaussPointsOfCubes k) {J₀ : IdealSheaf k A₀.K}
     (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K}
     {v : X.Γ × ι → A₁.K} {η₁ : A₁.Point} (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1))

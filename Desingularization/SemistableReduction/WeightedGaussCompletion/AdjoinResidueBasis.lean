@@ -12,6 +12,7 @@ variable {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem mem_compositumClosureAdjoinRoot_of_mem_span {v : K} (hv : v ∈ Submodule.span S.P (Set.range W.w)) : v ∈ S.compositumClosureAdjoinRoot := by
   obtain ⟨e, -, rfl⟩ := W.exists_sum_of_mem_span_image Set.univ (by rwa [Set.image_univ])
   exact Subfield.sum_mem _ fun k _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (e k).2) (W.basis_mem k)

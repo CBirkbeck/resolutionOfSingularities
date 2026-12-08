@@ -47,6 +47,7 @@ theorem exists_eq_div_of_mem_spec {W : PointSpace Λ K} (hW : IsNormalVariety W)
   rw [e₁, e₂, div_div_div_eq, mul_comm s₁ a₂]
 
 variable [FaithfulSMul Λ K] in
+omit [FaithfulSMul Λ K] in
 theorem isNormalAffineChart_of_fg_of_spec_subset {W : PointSpace Λ K} (hW : IsNormalVariety W) {B : Subalgebra Λ K} (hFG : B.FG)
     (hfr : ∀ x : K, ∃ a ∈ B, ∃ b ∈ B, b ≠ 0 ∧ x = a / b) (hsub : spec B ⊆ W) : IsNormalAffineChart B := by
   refine ⟨hFG, hfr, fun x hx => ?_⟩

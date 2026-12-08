@@ -20,6 +20,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem wallTorification_of_torusPresentationProperties (hExtUp : StrictStableIdealExtends k) (hTG : GoodUnderToricMapOnWall k) (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hG : GradedSubalgebraProperties k)
     (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hCF : CubeProperties k) (hChF : ChainProperties k) (hStab : StabilityProperties k) (hK : PreservationProperties k) (hTor : TorusPresentationProperties k)
     (hS : PowerSeriesMapProperties k) (hIcl : IntegralClosureProperties k) (hCG : ClosureExtensionOfIdeal k) : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.WallTorification k := by

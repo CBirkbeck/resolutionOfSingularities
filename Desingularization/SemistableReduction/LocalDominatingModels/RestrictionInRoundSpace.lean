@@ -92,6 +92,7 @@ theorem pullAlong_apply_subset (L : LocalAlgebraInputs k) (hcube : IsOneVariable
   rintro _ ⟨x, hx, rfl⟩
   exact (dominates_trans hd h₀).1 ((apply_mem_map_iff (i := i)).2 (apply_subset_of_isCoherentIdeal L A.F.var hg hR₀ hx))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_restriction_of_mem_tube_roundSpace (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {s H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {V : Desingularization.LogRegularModels.Model k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) {z : Subalgebra k B.K}
     (hz : z ∈ roundSpace A B i T s V a b c M) {u : Desingularization.LogRegularModels.SeminormPoint k B.K} (hu : u ∈ B.F.tube {z}) :

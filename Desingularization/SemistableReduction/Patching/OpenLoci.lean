@@ -5,6 +5,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_and_top_mem_loci (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s a b}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X a → F.IsAdmissibleIdeal F.X b → ∀ V ∈ [{R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) R},
       {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | IsPrincipalAt (Desingularization.LogRegularModels.pullback F.X a) R}, {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s | pullback F.X b R ⊆ Desingularization.LogRegularModels.pullback F.X a R}],

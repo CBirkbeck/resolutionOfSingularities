@@ -635,6 +635,7 @@ theorem exists_ltSeries_substSeries_length_eq (hC : ContainsConstantsAndVariable
   simp
   omega
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (q : Ideal (substSeries F₁ hS a))
     (d d' : ℕ) (h1 : HasDimension hS q d) (h2 : HasDimension hS q d') : d = d' := by
   have key2 : ∀ e e' : ℕ, HasDimension hS q e → HasDimension hS q e' → e' ≤ e := by
@@ -726,6 +727,7 @@ open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalizatio
 
 variable {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem noetherianOfBase_of_isCoefficientField (F₁ : Subfield Ω) (_hF : IsCoefficientField F₁) : NoetherianOfBase F₁ := fun hS hB =>
   isNoetherianRing_substSeries hS hB.2.2.2.2.2.2.2.2 hB.1 hB.2.2.2.2.2.1 hB.2.2.2.2.2.2.2.1
 

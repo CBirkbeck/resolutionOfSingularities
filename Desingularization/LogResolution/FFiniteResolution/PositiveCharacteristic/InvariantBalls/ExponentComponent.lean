@@ -58,6 +58,7 @@ theorem mul_mem_of_isCoherentIdeal (L : CommutativeAlgebraHypotheses k) {Φ : Id
   rw [← e]
   exact mul_mem_spanIn hr (by rw [e]; exact hx)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exponentComponent_isGeneratedOn_homogeneous (L : CommutativeAlgebraHypotheses k) (hCubeChartsOverChart : BallFamilies.CubeChartsOverChart k) (hc : IsCube A B i v N) {Φ : IdealSheaf k B.K} (hΦi : IsCoherentIdeal B.space Φ)
     (hΦv : B.F.G.IsHomogeneousIdeal B.space Φ) (d : ι → ℕ)
     (hcos : ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → i (p ^ K) * ∏ t, v t ^ d t ∈ Φ R'')

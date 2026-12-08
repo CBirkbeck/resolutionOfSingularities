@@ -44,6 +44,7 @@ theorem exists_eq_aevalTuple_div (hL : L = adjoinTuple K z) (f : L) : ∃ F G, a
     exact ⟨0, 1, by simp, Subtype.ext (by simp [e, this])⟩
   · exact ⟨F, G, h, Subtype.ext (by push_cast; rw [coe_aevalTuple, coe_aevalTuple]; exact e)⟩
 
+omit [IsUltrametricDist Ω] in
 theorem algHom_ext_adjoinTuple (hL : L = adjoinTuple K z) {P Q : L →ₐ[k] Ω}
     (h1 : P.comp (inclusion (le_of_eq_adjoinTuple hL)) = Q.comp (inclusion (le_of_eq_adjoinTuple hL)))
     (h2 : ∀ i, P ⟨z i, mem_of_eq_adjoinTuple hL i⟩ = Q ⟨z i, mem_of_eq_adjoinTuple hL i⟩) : P = Q := by

@@ -110,6 +110,7 @@ theorem preserves_of_isLogTaylorTranslation (hL : CommutativeAlgebraHypotheses k
   subst this
   exact hk₀ (one_mem R)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasCoeffsIn_span_apply_generator (hL : CommutativeAlgebraHypotheses k) (hSA : PowerSeriesMapProperties k) {π : IdealSheaf k K} {R : Subalgebra k K} (hR : IsPoint R) (hπR : π R ⊆ R)
     (c : LogCoordinates R (π R)) (τ : PowerSeriesHom k K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (hτ : IsConstantCoeffSection τ) (ht : IsLogTaylorTranslation c 1 τ)
     {p : K} (hp : π R = spanIn R {p}) (hp0 : p ≠ 0) : HasCoeffsIn (spanIn R {p}) (τ p) := by

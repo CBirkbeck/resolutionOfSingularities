@@ -93,6 +93,7 @@ lemma le_rpow_inv_of_pow_le {a B : ℝ} (ha : 0 ≤ a) (hB : 0 ≤ B) (h : a ^ p
   rw [← pow_le_pow_iff_left₀ ha (Real.rpow_nonneg hB _) hp0, Real.rpow_inv_natCast_pow hB hp0]
   exact h
 
+omit [IsUltrametricDist N] in
 lemma isBdd_and_supNorm_pow_le_sumMonomialPow {u : τ → N} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u)
     (f : (τ → Fin p) → (σ → Fin p) → MvPowerSeries σ N) (hS : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (sumMonomialPow u f))
     (I₀ : τ → Fin p) (J₀ : σ → Fin p) :

@@ -67,11 +67,13 @@ omit [FaithfulSMul Λ K₁] in
 theorem prod_pow_mem_of_spec_subset {A : Subalgebra Λ K₂} (hsub : spec A ⊆ spec AA₀) : ∏ i, lam i ^ α i ∈ A :=
   (c.hb.mem_local).2 (fun _ hR => le_of_mem_spec (hsub hR) c.prod_pow_mem)
 
+omit [FaithfulSMul Λ K₁] in
 theorem isCoherentIdeal_monomialIdeal : IsCoherentIdeal (spec AA₀) (monomialIdeal lam α) := by
   intro A _ hsub
   exact ⟨{∏ i, lam i ^ α i}, Set.finite_singleton _, Set.singleton_subset_iff.2 (c.prod_pow_mem_of_spec_subset hsub),
     ⟨_, rfl, c.prod_pow_ne_zero⟩, fun _ _ => rfl⟩
 
+omit [FaithfulSMul Λ K₁] in
 theorem isHomogeneousIdeal_monomialIdeal : G₂.IsHomogeneousIdeal (spec AA₀) (monomialIdeal lam α) := by
   intro A _ _ hsub
   refine ⟨{∏ i, lam i ^ α i}, Set.singleton_subset_iff.2 (c.prod_pow_mem_of_spec_subset hsub), ?_, fun _ _ => rfl⟩

@@ -47,10 +47,12 @@ end
 
 variable {R : Subalgebra k K}
 
+omit [FaithfulSMul k K] in
 theorem torusVar_mem_gaussPoint [IsLocalRing R] (i : Fin j) : torusVar i ∈ gaussPoint (j := j) R := by
   have := div_mem_gaussPoint (j := j) R (a := X i) (reduction_one_ne_zero R)
   rwa [evalPolynomial_X, map_one, div_one] at this
 
+omit [FaithfulSMul k K] in
 theorem inv_torusVar_mem_gaussPoint [IsLocalRing R] (i : Fin j) : (torusVar i)⁻¹ ∈ gaussPoint (j := j) R := by
   have := div_mem_gaussPoint (j := j) R (a := 1) (reduction_X_ne_zero R i)
   rwa [evalPolynomial_X, map_one, one_div] at this

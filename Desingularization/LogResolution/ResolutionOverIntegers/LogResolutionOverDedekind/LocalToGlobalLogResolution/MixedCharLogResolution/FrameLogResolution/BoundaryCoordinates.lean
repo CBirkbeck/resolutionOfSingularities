@@ -92,6 +92,7 @@ theorem boundaryCoord_notMem_span_of_ne {l m : Fin d.C.r} (hml : m ≠ l) : boun
   have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {l}) (i := m) (by simpa using hml)
   rwa [Set.image_singleton] at this
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem exists_component_center_eq_span_of_exponent_eq_zero {bn : Fin d.C.r → ℕ} {uB : d.R} (hu : IsUnit uB) (hg : (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l)
     {l : Fin d.C.r} (hbl : bn l = 0) :
     ∃ j, ∃ O'' ∈ h.D j, d.R ≤ O'' ∧ ∀ z ∈ d.R, z ∈ nonUnitsIn O'' ↔ z ∈ spanIn d.R {d.C.boundaryEquation l} := by

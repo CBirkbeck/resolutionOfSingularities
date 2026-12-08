@@ -76,6 +76,7 @@ universe u
 
 variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [IsDomain Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformIsOpen : NormalizedStrictTransformIsOpen.{u} Λ := by
   intro K KY _ _ _ _ _ _ F FY e J V hJ hV hηV
   have hJX := isCoherentIdeal_imageIdeal e hJ

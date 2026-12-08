@@ -43,6 +43,7 @@ theorem exists_lift_localPresentation (hB : SubalgebraSpectrumProperties k) (hV 
 end IntegralClosurePowers
 
 open Desingularization.SemistableReduction.BallFamilies.IntegralClosurePowers in
+omit [Desingularization.PerfectBaseField k] in
 theorem weightZeroIdealKept (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hN : NormalizedBlowupChartDescription k) (hIc : IntegralClosureProperties k) (hChF : PresentationChainWordProperties k)
     (hSt : StableIdealSheafProperties k) (hCF : CubeProperties k) (hQU : WallQuotientLiesOverOpen k) : WallValuations.WeightZeroIdealKept k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R hR p hp h hh d

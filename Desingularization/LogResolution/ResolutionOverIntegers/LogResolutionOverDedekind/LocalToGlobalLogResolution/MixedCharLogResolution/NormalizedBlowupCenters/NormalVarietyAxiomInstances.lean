@@ -44,6 +44,7 @@ theorem idealSheafAxioms : IdealSheafAxioms Λ := idealSheafAxioms_of_axioms (sp
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem integralClosureAxioms : IntegralClosureAxioms Λ := integralClosureAxioms_of_specAxioms Λ (specAxioms Λ)
 
+omit [IsLocalRing Λ] in
 theorem normalizedBlowupProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupProperties Λ :=
   normalizedBlowupProperties_of_torusGradingAxioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (idealSheafAxioms Λ) (normalizationIsFiniteChart Λ hFN) (normalizationIsHomogeneous Λ hFN)
 

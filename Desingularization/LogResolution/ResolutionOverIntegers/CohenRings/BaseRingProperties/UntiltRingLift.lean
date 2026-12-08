@@ -149,6 +149,7 @@ theorem tiltSide_le_support_and_eq_of_isExtension (po : (tiltSide hB bx h).HasCe
     (IsFractionRing.injective O (FractionRing O) ((hθ ⟨a, ha⟩).trans (hP.2.2 a s (mk_eq_inclusion_iff.1 hs))))]
   exact (hθ x).symm.trans (congrArg _ (E.apply_symm_apply _).symm)
 
+omit [FaithfulSMul Λ K] in
 theorem sameUnitDisk_iff_tiltSide_ball (po : (tiltSide hB bx h).HasCenters V) {P Q : TiltPoint V κ Kb} {j j₂ : D.S →+* WittVector p O}
     (hj : LiesOnChart V (tiltChart D.C) j)
     (hj₂ : LiesOnChart V (tiltChart D.C) j₂) (hP : D.IsChartForm V P ((WittVector.constantCoeff).comp j))

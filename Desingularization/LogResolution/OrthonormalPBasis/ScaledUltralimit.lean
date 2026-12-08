@@ -126,6 +126,7 @@ omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_comp_residue (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖) :
     (residueFieldHom hc T hT).comp (IsLocalRing.residue (normValuationSubring E)) = π.comp (valuationSubringHom hc T hT) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma norm_residueFieldHom_of_ne_zero (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (x : Desingularization.NonarchimedeanAnalysis.NormResidueField E) (hx : x ≠ 0) : ‖residueFieldHom hc T hT x‖ = 1 := by
   obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x

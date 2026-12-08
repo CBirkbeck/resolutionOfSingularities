@@ -39,6 +39,7 @@ lemma norm_evalPolynomialsAtSum_le_one (l : Fin d.i) : ‖evalPolynomialsAtSum T
   exact norm_eval₂_le_one _ _ _ (fun β => d.Y_le l β) (fun a => norm_matrixGenSum_le_one T F Δ a)
 
 include hte in
+omit [CharP P p] in
 theorem norm_coeff_le_norm_eval₂_polynomials (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (G₁ : MvPolynomial (Fin d.i) (extensionHomRange T G G'))
     (β : Fin d.i →₀ ℕ) : ‖G₁.coeff β‖ ≤ ‖MvPolynomial.eval₂ (extensionHomRange T G G').subtype
       (fun l => MvPolynomial.eval₂ (extensionHomRange T G G').subtype (fun a => ∑ l',

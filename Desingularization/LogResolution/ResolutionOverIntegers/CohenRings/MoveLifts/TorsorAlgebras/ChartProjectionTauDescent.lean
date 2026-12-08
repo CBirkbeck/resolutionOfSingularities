@@ -130,9 +130,11 @@ theorem mk_comp_chartSection_comp_chartProjection (C : Desingularization.LogReso
         exact (Ideal.Quotient.eq_zero_iff_mem.mpr hm).symm
     · simp [chartProjection_algebraMap, projectionPolyHom, chartSection_algebraMap, sectionPolyHom, varImage]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartProjection_surjective (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : Function.Surjective (projection p C r') := fun y =>
   ⟨sectionHom p C r' y, by rw [← RingHom.comp_apply, chartProjection_comp_chartSection]; rfl⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem ker_chartProjection (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : RingHom.ker (projection p C r') = unusedVarsIdeal p C r' := by
   apply le_antisymm
   · intro x hx

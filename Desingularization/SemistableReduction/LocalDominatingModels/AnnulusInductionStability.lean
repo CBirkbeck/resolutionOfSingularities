@@ -61,6 +61,7 @@ theorem mem_monomials_pullback_of_mem_monomials (L : LocalAlgebraInputs k) (B : 
   rw [show Desingularization.LogRegularModels.pullback B.space B.F.π R₀ = B.F.π R₀ from L.idls.pull_self B.F.var B.F.idl hR₀]
   exact h.2.2
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_principalIdeal_of_mem_monomials (L : LocalAlgebraInputs k) (B : LocalizedFrame k) {R₀ S : Subalgebra k B.K} (hR₀ : R₀ ∈ B.space) (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hSR₀ : Desingularization.LogRegularModels.Dominates S R₀) {m : B.K} (hm : m ∈ Desingularization.LogRegularModels.monomials B.F.π R₀) : IsMonomialGenerators B.space B.F.π (principalIdeal m) S {m} := by
   obtain ⟨p, hp, -⟩ := exists_isMonomialGenerators_boundaryIdeal L B hR₀ hS hSR₀

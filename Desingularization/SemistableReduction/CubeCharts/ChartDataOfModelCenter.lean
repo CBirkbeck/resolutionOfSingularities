@@ -23,6 +23,7 @@ theorem le_of_mem_spec {K : Type u} [Field K] [Algebra k K] {A R : Subalgebra k 
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_chart_data_of_isModelCenter (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     (hw : w ∈ A.F.tube A.space) {s : Desingularization.LogRegularModels.IdealSheaf k B.K} {R : Subalgebra k B.K} (hR : IsCenterOnNormalizedBlowup B.F s w' R) :

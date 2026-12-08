@@ -204,6 +204,7 @@ lemma eq_of_forall_vanishesToTotalDegree_sub {F G : IteratedPowerSeries j P} (h 
   have := h (I.degree + J.degree) I J le_rfl
   rwa [map_sub, map_sub, sub_eq_zero] at this
 
+omit [IsUltrametricDist P] in
 lemma taylor_mul (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : taylor (f * g) = taylor f * taylor g := by
   refine eq_of_forall_vanishesToTotalDegree_sub fun n => ?_
   have hr := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_sub_truncBox n f

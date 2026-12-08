@@ -89,6 +89,7 @@ end TaylorCoeffSpan
 
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logOrderBoundedOnGoodLocus_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : LogOrderBoundedOnGoodLocus k := Desingularization.SemistableReduction.Cubes.TaylorCoeffSpan.logOrderBoundedOnGoodLocus_of_familyResults L FC
 
 end Desingularization.SemistableReduction.Cubes

@@ -55,6 +55,7 @@ theorem isStable_roundIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k
   exact (hops _ _ (isStable_pullAlong_of_isOneVariableCube Fm hcube hs) (hops _ _ (isStable_pullAlong_of_isOneVariableCube Fm hcube (hA _ _ ha (hA _ _ hb hc).1).1)
     (isStable_wallIdeal Fm C hcube ha hb M)).1).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_of_mem_normalizedBlowup_roundIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {s a b c : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hc : A.IsStable c) (M : ℕ) {z : Subalgebra k B.K}
     (hz : z ∈ Desingularization.LogRegularModels.normalizedBlowup B.space (roundIdeal A B i T s a b c M)) :

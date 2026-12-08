@@ -76,6 +76,7 @@ omit [FaithfulSMul k K] in
 theorem mem_radicalIn_self {R : Subalgebra k K} {T : Set K} {f : K} (hf : f ∈ R) (hT : f ∈ T) : f ∈ radicalIn R T :=
   ⟨hf, 1, by rw [pow_one]; exact Submodule.subset_span hT⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_eq_of_le {R₀ R₁ : Subalgebra k K} (hle : R₀ ≤ R₁) {P : Set K} {g : K} (hP : P ⊆ R₀) (hg : g ∈ R₀)
     (h : radicalIn R₀ P = radicalIn R₀ {g}) : radicalIn R₁ (spanIn R₁ P) = radicalIn R₁ {g} := by
   apply Set.Subset.antisymm

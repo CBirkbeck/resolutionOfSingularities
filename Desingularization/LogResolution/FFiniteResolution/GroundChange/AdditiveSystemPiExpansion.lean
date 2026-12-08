@@ -207,6 +207,7 @@ lemma norm_eval_le (a : S.MonomialAlgebra) {C : ℝ} (hC : 0 ≤ C) (h : ∀ s �
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hC fun s hs => ?_
   rw [norm_mul, S.norm_coeff_eq_one_of_mem_support a s hs, one_mul]; exact h s hs
 
+omit [IsUltrametricDist M'] in
 lemma eval_mem (K : Subfield M') (hF : S.F ≤ K) (hx : ∀ i, S.x i ∈ K) (hπK : ∀ γ, S.piValue γ ∈ K) (a : S.MonomialAlgebra) :
     S.eval a ∈ K := by
   rw [S.eval_eq_sum]
@@ -249,6 +250,7 @@ lemma piCoeff_sum {κ : Type*} (T : Finset κ) (a : κ → S.MonomialAlgebra) (�
   | empty => simp [S.piCoeff_zero]
   | insert k T hk ih => rw [Finset.sum_insert hk, Finset.sum_insert hk, S.piCoeff_add, ih]
 
+omit [IsUltrametricDist M'] in
 lemma eval_eq_sum_piCoeff (a : S.MonomialAlgebra) (T : Finset ℝ) (hT : ∀ s ∈ a.coeff.support, s.2 ∈ T) :
     S.eval a = ∑ γ ∈ T, S.piCoeff a γ * S.piValue γ := by
   classical
@@ -925,6 +927,7 @@ lemma piValue_mem_subringAdjoinPi (γ : ℝ) : S.piValue γ ∈ S.subringAdjoinP
 omit [IsUltrametricDist M'] in
 lemma mem_subringAdjoinPi_of_mem_valueField (m : M') (hm : m ∈ S.M) : m ∈ S.subringAdjoinPi := ⟨single 0 ⟨m, hm⟩, by rw [S.evalPiPolynomial_single, S.piValue_zero, mul_one]⟩
 
+omit [IsUltrametricDist M'] in
 lemma eval_mem_subringAdjoinPi (a : S.MonomialAlgebra) : S.eval a ∈ S.subringAdjoinPi := by
   rw [S.eval_eq_sum]
   refine S.subringAdjoinPi.sum_mem fun s _ => ?_
@@ -953,12 +956,14 @@ omit [IsUltrametricDist M'] in
 lemma eval_single_zero_one_eq_piValue (γ : ℝ) : S.eval (single ((0 : ι → ℤ), γ) 1) = S.piValue γ := by
   rw [S.eval_single]; simp [monomial, zpowMonomial_zero]
 
+omit [IsUltrametricDist M'] in
 lemma exists_norm_eval_mul_eq_one (h0 : S.MonomialAlgebra) (hh : S.eval h0 ≠ 0) : ∃ t : S.MonomialAlgebra, ‖S.eval (h0 * t)‖ = 1 ∧ S.eval t ≠ 0 := by
   refine ⟨single ((0 : ι → ℤ), -Real.log ‖S.eval h0‖) 1, ?_, ?_⟩
   · rw [map_mul, S.eval_single_zero_one_eq_piValue, norm_mul, S.norm_piValue, Real.exp_neg, Real.exp_log (norm_pos_iff.mpr hh)]
     exact mul_inv_cancel₀ (norm_ne_zero_iff.mpr hh)
   · rw [S.eval_single_zero_one_eq_piValue]; exact S.piValue_ne_zero _
 
+omit [IsUltrametricDist M'] in
 lemma closure_le_range_eval :
     Subring.closure ((S.F : Set M') ∪ Set.range S.x ∪ Set.range fun a => ((S.π a : M'ˣ) : M')) ≤
       S.eval.range := by

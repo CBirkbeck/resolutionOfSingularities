@@ -15,6 +15,7 @@ theorem mk_monomial_eq_toQuotient_prod : Ideal.Quotient.mk _ D.c.C.monomial = D.
   rw [StrictLogChart.monomial, map_prod, map_prod]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow, map_pow, D.c.hx]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_chartLift_of_isAdicComplete (hN : 1 ≤ N) (H : AwayPullbackData D G₀ 𝒢₁ g a tA u0) (J : Ideal W) [IsAdicComplete J W]
     (hxJ : a (G₀.ι₁ D.c.C.monomial) ∈ J) (h0 : a G₀.FFn = 0) : ∃ tS : D.c.S →+* W, tS (D.c.C.definingEquation p) = 0 ∧
       (∀ (x : D.c.A) s, Ideal.Quotient.mk _ s = D.c.fch.ι x → tS s = tA x) ∧ tS D.c.C.monomial ∈ J ∧
@@ -75,6 +76,7 @@ theorem zeroSection_comp_chartLift_eq_mk [IsNoetherianRing Λ] (H : AwayPullback
     rw [map_mul, he, he, h2] at h5
     exact mul_right_cancel₀ h1 (h5.trans (one_mul _).symm)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_homogeneous_sub_mem_pow_of_chartLift (H : AwayPullbackData D G₀ 𝒢₁ g a tA u0) (J : Ideal W) (tS : D.c.S →+* W) (htF : tS (D.c.C.definingEquation p) = 0)
     (htS : ∀ (x : D.c.A) s, Ideal.Quotient.mk _ s = D.c.fch.ι x → tS s = tA x) (hx : tS D.c.C.monomial ∈ J) (d s)
     (hs : s ∈ D.𝒢.𝒜 d) (M : ℕ) : ∃ z ∈ 𝒢₁.𝒜 d, ∃ k : ℕ, tS s * a g ^ k - a z ∈ J ^ M := by

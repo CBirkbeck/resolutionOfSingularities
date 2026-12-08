@@ -33,6 +33,7 @@ omit [IsUltrametricDist K] in
 lemma coeff_truncDegreeLe (N : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (I : Fin j →₀ ℕ) :
     coeff I (truncDegreeLe N f) = if I.degree ≤ N then coeff I f else 0 := rfl
 
+omit [IsUltrametricDist K] in
 theorem coeff_mem_range_of_coeff_comp_map_mem_range {ε : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K} (h0 : ∀ m, constantCoeff (ε m) = 0) (H0 : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (hL : (Matrix.of fun x b => coeff (Finsupp.single b 1) (H0 x)).det ≠ 0)
     (he : ∀ x J, coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε (map i (H0 x))) ∈ i.range) : ∀ m J, coeff J (ε m) ∈ i.range := by

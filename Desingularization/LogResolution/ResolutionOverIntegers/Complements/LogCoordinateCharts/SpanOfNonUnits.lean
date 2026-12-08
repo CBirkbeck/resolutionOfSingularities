@@ -24,6 +24,7 @@ lemma eq_maximalIdeal_of_ne_bot {B : Type*} [CommRing B] [IsDomain B] [IsLocalRi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_span_of_not_isUnitIn {x η : Subalgebra k K} (hxη : x ≤ η) (hspec : η ∈ spec x) [IsNoetherianRing η]
     [IsLocalRing η] {f : K} (hf : f ∈ η) (hmax : maximalIdeal η = Ideal.span {(⟨f, hf⟩ : η)})
     (f' : x) (hprime : (Ideal.span {f'}).IsPrime) (hf'0 : f' ≠ 0) (hf'η : ¬ IsUnitIn η (f' : K))

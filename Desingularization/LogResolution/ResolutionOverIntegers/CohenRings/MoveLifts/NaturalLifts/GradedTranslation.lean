@@ -114,6 +114,7 @@ theorem reductionMap_map_mk_hasWeight (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s
   refine ⟨0, _, hasCoeffsOfWeight_coeffwiseGradedProj _ i (MvPolynomial.map (Ideal.Quotient.mk _) y), ?_⟩
   rw [pow_zero, mul_one, ← hΨ, RingHom.comp_apply, ← h1]; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_hasWeight_of_mul_pow_sub_mem (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s ∈ 𝒜₁ i) (hb : ∀ b, G.bv b ∈ 𝒜₁ 0) (hg : G.g ∈ 𝒜₁ 0)
     (hh : HasCoeffsOfWeight (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k})) 0 G.h₀) {i : ι} {z : S₁} (hz : z ∈ 𝒜₁ i) {m : ℕ}
     {x : G.O'} (hx : x * G.φ (Ideal.Quotient.mk _ G.g) ^ m - G.φ (Ideal.Quotient.mk _ z) ∈

@@ -124,14 +124,17 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
     show untiltFieldNorm Vp Q.ξ (Q.η (Subalgebra.inclusion (localizedSupport_le_support Q h) (algebraMap Λ (localizedSupport Q h) c))) ≤ 1
     rw [AlgHom.commutes]; exact Q.bdd c
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.shadow_support (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) : (shadow Q h).R = localizedSupport Q h := rfl
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.shadow_seminorm (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) {f : K} (hf : f ∈ localizedSupport Q h) :
     (shadow Q h).seminorm f = Q.seminorm f := by
   unfold UntiltPoint.seminorm
   rw [dite_eq_left (show f ∈ (shadow Q h).R from hf), dite_eq_left (localizedSupport_le_support Q h hf)]
   rfl
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.shadow_eval (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) {f : K} (hf : f ∈ localizedSupport Q h) :
     (shadow Q h).η ⟨f, hf⟩ = Q.η ⟨f, localizedSupport_le_support Q h hf⟩ := rfl
 

@@ -46,6 +46,7 @@ theorem boundaryStratumIdeal_singleton_subset (i : Fin C.r) : boundaryStratumIde
   refine Submodule.subset_span ⟨Pi.single j 1, by simp, ?_⟩
   simp [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial, Pi.single_apply]
 
+omit [FaithfulSMul k K] in
 theorem mem_boundaryStratumIdeal_singleton_of_pow_mem {i : Fin C.r} {f : K} (hf : f ∈ R) {n : ℕ} (h : f ^ n ∈ boundaryStratumIdeal R C.boundaryEquation {i}) :
     f ∈ boundaryStratumIdeal R C.boundaryEquation {i} := by
   obtain ⟨h1, hp⟩ := boundaryStratumIdeal_isPrime C hS {i}
@@ -57,6 +58,7 @@ theorem mem_boundaryStratumIdeal_singleton_of_pow_mem {i : Fin C.r} {f : K} (hf 
     · exact ih h2
     · exact h2
 
+omit [FaithfulSMul k K] in
 theorem mem_monomialIdeal_forall_of_forall {f : K} (hf : f ∈ R) (hi : ∀ i, f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i}) :
     f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | ∀ i, 1 ≤ a i} := by
   classical

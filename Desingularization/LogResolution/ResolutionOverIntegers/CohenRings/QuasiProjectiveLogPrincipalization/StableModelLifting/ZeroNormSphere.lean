@@ -61,6 +61,7 @@ theorem mem_tube_zero_iff [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : 
     rw [← mapToExtensionField_comapBase b.T.base_bij.2 u.R, boundaryIdeal_zero_mapToExtensionField hI b h1, one_mem_image_algebraMap_iff]
     exact h2
 
+omit [IsLocalRing k] in
 theorem mem_normSphere_zero_iff [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : BaseGermData k p κ t K) (u : LocalSeminorm k (b.T.Kf 0)) :
     u ∈ (b.T.X' 0).F.normSphere ↔ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u ∈ b.B.F.normSphere := by
   unfold EquivariantBoundaryVariety.normSphere

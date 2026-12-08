@@ -37,6 +37,7 @@ theorem isLocalFraction_algebraMap (hq : q.IsPrime) (c : Λ) : IsLocalFraction q
   have := isLocalFraction_coe (B := B) hq (B.algebraMap_mem c)
   simpa using this
 
+omit [FaithfulSMul Λ K] in
 theorem isLocalFraction_inv (hq : q.IsPrime) {r : K} (h : IsLocalFraction q B r) (hr0 : r ≠ 0) (hrR : r ∈ localizationAt A q)
     (hr' : r⁻¹ ∈ localizationAt A q) : IsLocalFraction q B r⁻¹ := by
   obtain ⟨s, t, hs, ht, hsq, e⟩ := h

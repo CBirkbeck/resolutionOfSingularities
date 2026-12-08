@@ -248,6 +248,7 @@ noncomputable def fractionRingHom : L →+* B where
     rw [map_add, map_mul, map_mul, map_mul, div_add_div _ _ hB hB']
     ring
 
+omit [IsUltrametricDist A] in
 lemma norm_fractionRingHom (x : L) : ‖fractionRingHom hσ hGA hGB L hL x‖ = ‖(x : A)‖ := by
   obtain ⟨f, g, hg, hx⟩ := hL x x.2
   show ‖fractionMap (πB := πB) (σ := σ) L hL x‖ = _

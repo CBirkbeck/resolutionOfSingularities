@@ -144,6 +144,7 @@ theorem roundMember_mem_normalizedTube_of_isRestriction (M : RoundMember A B i T
   have hT1 : u.v T = 1 := by rw [hv]; exact g1 hI2
   exact ⟨hT1, e4 hT1, tr I hI hI2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_isWallSeen_of_isSlice (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b)
     {w : A.Point} (hw : w ∈ A.F.normalizedTube)
     (hO : A.IsDominatedAt M.s a w ∧ A.IsDominatedAt M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w)

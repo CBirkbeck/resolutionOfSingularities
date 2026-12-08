@@ -24,6 +24,7 @@ theorem isOpenSubspace_self {W : PointSpace k K} (hW : IsNormalVariety W) : IsOp
   simp only [Set.mem_iUnion, exists_prop]
   exact ⟨A, hAs, hR'⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨⟨s, -, -, -, hWs⟩, -⟩ := hW
   rw [hWs] at hR

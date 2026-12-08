@@ -69,6 +69,7 @@ theorem AwayPullbackData.map {𝒢₁ g} {W W' : Type u} [CommRing W] [CommRing 
   gu i hi := by obtain ⟨z, hz, k, hk⟩ := h.gu i hi; exact ⟨z, hz, k, by simpa using congrArg f hk⟩
   eu i hi := by obtain ⟨w, z, h1, h2, h3⟩ := h.eu i hi; exact ⟨w, z, h1, h2, by simpa using congrArg f h3⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_awayPullbackData_of_injective {𝒢₁ : GradedModPowers S₁ (Ideal.span {(p : S₁), G₀.ι₁ D.c.C.monomial}) l} {g : S₁} {W L : Type u} [CommRing W]
     [Field L] (a : S₁ →+* W) (j : W →+* L) (ιo : S₁ →+* L) (T : K' →+* L) (hj : Function.Injective j)
     (hjm : ∀ z, j (a z) = ιo z) (pre : ∀ (X : L) z (k : ℕ), X * ιo g ^ k = ιo z → ∃ w, j w = X)

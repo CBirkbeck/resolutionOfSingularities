@@ -17,10 +17,12 @@ def IsJointlyGeneric {ι : Type*} [Fintype ι] (S : Set κ) (β : ι → Fin N �
 section
 variable {ι ι' : Type*} [Fintype ι] [Fintype ι'] {S : Set κ}
 
+omit [IsAlgClosed κ] in
 lemma IsJointlyGeneric.aeval_ne_zero (H : GenericAdditiveFamily h u) (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S)
     {β : ι → Fin N → κ} (hβ : IsJointlyGeneric L S β) (j : ι) :
     MvPolynomial.aeval (β j) u ≠ 0 := aeval_ne_zero_of_isGenericTupleOver H (isGenericTupleOver_empty_of_isGenericTuple_family fS hβ j)
 
+omit [IsAlgClosed κ] in
 lemma IsJointlyGeneric.isGenericTupleOver_empty (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {β : ι → Fin N → κ}
     (hβ : IsJointlyGeneric L S β) (j : ι) :
     IsGenericTupleOver L ∅ (β j) := isGenericTupleOver_empty_of_isGenericTuple_family fS hβ j

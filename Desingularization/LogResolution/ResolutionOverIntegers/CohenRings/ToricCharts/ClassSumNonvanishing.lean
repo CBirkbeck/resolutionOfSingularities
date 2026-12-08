@@ -24,6 +24,7 @@ theorem coe_faceUnitOfExponent_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfL
   rw [faceExponentMap_eq_of_mem κ h]; simp [faceUnitOfExponent, h]
 
 open Classical in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebra A Q') (hfu : IsUnitIn (localizationAt A' P') (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.UnitFace.evalMonomials A Q' e f)) :
     monoidAlgebraLift (constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e)) (faceCharacter hA' hP' T hQQ' κ sec hker hκs) f ≠ 0 := by
   intro h0

@@ -80,6 +80,7 @@ lemma hasOrderAtLeast_monomialSubst_sub {κ : Fin j → PolydiscSeries j P} {d :
     · exact hasOrderAtLeast_mono (((hκ a).pow b).mul ih) (by omega)
     · exact hasOrderAtLeast_mono ((hasOrderAtLeast_pow_sub_X_pow hκ hE a b).mul (hasOrderAtLeast_monomialSubst (fun m => hasOrderAtLeast_one_X m) f)) (by omega)
 
+omit [IsUltrametricDist P] in
 theorem eq_X_of_subst_eq_self {κ β : Fin j → PolydiscSeries j P} (hκ0 : ∀ m, constantCoeff (κ m) = 0)
     (hdet : (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0)
     (hfix : ∀ l, subst κ (β l) = β l) : κ = fun m => X m := by

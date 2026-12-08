@@ -189,9 +189,13 @@ noncomputable def productExtension (i : At.ι) : ProductExtension (Y.L (lk.e i))
     rw [firstSectionModUniformizer, RingHom.comp_apply, Y.hsE _ e x h.symm, quotientMap_mk]
     rfl
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_subalgebra (i : At.ι) : (productExtension Y At lk i).A = (atlasChartPairData At).A i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_uniformizer (i : At.ι) : (productExtension Y At lk i).πA = uniformizerOnChart (atlasChartPairData At) i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_sMap (i : At.ι) : (productExtension Y At lk i).sπ = firstSectionModUniformizer Y At lk i := rfl
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem pointExtension_embedding (i : At.ι) : (productExtension Y At lk i).ib = Y.ib := rfl
 
 end

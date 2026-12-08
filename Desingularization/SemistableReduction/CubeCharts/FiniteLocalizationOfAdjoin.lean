@@ -17,6 +17,7 @@ theorem isIntegral_of_le (hL : LocalAlgebraInputs k) {K : Type u} [Field K] [Alg
   rw [hL.base.normal_val] at hz ⊢
   exact fun O hO hBO => hz O hO (h.trans hBO)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_finite_isLocalizationOf_adjoin_union (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) {A₀ A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {υ : Type} [Fintype υ]
     {w : υ → A₁.K} (hc1 : IsCube A₀ A₁ i₁ w (fun _ => 1)) {η : A₀.Point} {η₁ : A₁.Point} (hr1 : IsRestriction i₁ η₁ η)
     {RX : Subalgebra k A₀.K} {px : A₀.K} (hRX : RX ∈ A₀.space) (hcX : η.HasCenter RX)

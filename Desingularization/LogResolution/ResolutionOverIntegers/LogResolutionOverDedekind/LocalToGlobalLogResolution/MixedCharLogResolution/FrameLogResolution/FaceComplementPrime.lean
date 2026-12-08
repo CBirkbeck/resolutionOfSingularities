@@ -11,7 +11,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
   {R : Subalgebra k K} {π : IdealSheaf k K} {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ}
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem exists_unitMonomial_eq_mul_monomial (C : LogCoordinates R (π R)) (t : Fin C.r → Fin r → ℤ) (φs : Fin C.r → ((Fin r → ℤ) →+ ℤ))
     (hCt : ∀ i, IsUnitIn R ((C.e i : K) / unitMonomial e (t i))) (hδ : ∀ i j, φs i (t j) = if i = j then 1 else 0)
     (hφsU : ∀ i, ∀ q ∈ Q, IsUnitIn R (unitMonomial e q) → φs i q = 0)

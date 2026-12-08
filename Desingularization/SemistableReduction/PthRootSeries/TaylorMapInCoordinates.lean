@@ -70,6 +70,7 @@ omit [IsUltrametricDist P] in
 lemma taylorMap_apply (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     taylorMap hJ f = subst (taylorInverseCoords β) (Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried f) := rfl
 
+omit [IsUltrametricDist P] in
 theorem isTaylorExpansionInCoords_taylorMap (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) : IsTaylorExpansionInCoords β (taylorMap hJ) := by
   refine ⟨fun f => ?_, fun m => ?_⟩
   · rw [taylorMap_apply, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_subst_of_constantCoeff_eq_zero (taylorInverseCoords_constantCoeff_and_subst_taylorIncrement hJ).1, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_taylorCurried]

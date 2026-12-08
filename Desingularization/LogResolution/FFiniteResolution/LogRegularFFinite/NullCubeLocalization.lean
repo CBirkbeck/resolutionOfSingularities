@@ -814,6 +814,7 @@ theorem isLogRefinement_oneIdeal_of_isStable (L : CommutativeAlgebraHypotheses k
   rw [L.idls.pull_self C.F.var hsl.1.1 hRX, hslR]
   exact (L.icl.span (R := R) (I := _)).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsNullCubeLocalizationWithTube (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hC1 : ExistsCubeOneVariable k) (hJJ : JacobianIdealStrictlyStable k) (hJJi : FittingIdealTorusInvariant k)
     (hJJloc : FittingIdealIndependentOfPresentation k) (hJm : JacobianIdealMonomialAtGood k) (hGD : GoodDescendsAlongCube k) : ExistsNullCubeLocalizationWithTube k := by
   intro e s δ B D M M₀ N₁ hG _hKT hpow _hM hN

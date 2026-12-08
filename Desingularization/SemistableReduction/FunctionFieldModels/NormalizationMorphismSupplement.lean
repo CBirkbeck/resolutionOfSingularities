@@ -108,6 +108,7 @@ theorem normalizationFunctionFieldToField_bijective : Function.Bijective (normal
   simp only [normalizationFunctionFieldToField, RingHom.comp_apply]
   rw [hc, this]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationFunctionFieldToField_algebraMap (c : k) : normalizationFunctionFieldToField M (((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S).presheaf.germ ⊤ (genericPoint (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S)) trivial).hom
     ((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S ≫ M.s).appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom c))) = algebraMap k K c := by
   rw [← M.kcomp c]

@@ -17,6 +17,7 @@ theorem isUnitIn_div_iff {R : Subalgebra k K} {a b : K} (hb : IsUnitIn R b) :
   · intro h
     rw [div_eq_mul_inv]; exact NormalAffineChart.IsUnitIn.mul h (NormalAffineChart.IsUnitIn.inv hb)
 
+omit [FaithfulSMul k K] in
 theorem exists_algHom_localizationAt_ker {A : Subalgebra k K} {L : Type u} [Field L] [Algebra k L] (f : A →ₐ[k] L) :
     ∃ η : localizationAt A (RingHom.ker f) →ₐ[k] L,
       (∀ (x : localizationAt A (RingHom.ker f)) (a b : A), f b ≠ 0 → (x : K) = a / b → η x = f a / f b) ∧

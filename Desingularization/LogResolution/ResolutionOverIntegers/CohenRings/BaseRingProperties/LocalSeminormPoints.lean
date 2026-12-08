@@ -59,6 +59,7 @@ theorem exists_localSeminorm_eq_untiltFieldNorm : ∃ (E : localizationAt R (Rin
         rw [this, (hC ξ hξ).2.2.2.2.2.1]; exact untiltRingNorm_le_one V hξ _ }
   exact ⟨E, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointSubalgebra.toLocalSeminorm hC P, hE, rfl, fun x => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPointSubalgebra.seminorm_eq_untiltFieldNorm P x.2⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_localSeminorm_point_eq_localizationAt : ∃ w : LocalSeminorm k K, w.R = localizationAt R (RingHom.ker ev) ∧ R ≤ w.R ∧ ∀ a : R, w.v a = untiltRingNorm V ξ (ev a) := by
   obtain ⟨E, w, hE, hw, hv⟩ := exists_localSeminorm_eq_untiltFieldNorm V hξ ev
   refine ⟨w, hw, hw ▸ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.le_localizationAt _ _, fun a => ?_⟩
@@ -110,6 +111,7 @@ theorem isUnitIn_of_toFun_ne_zero {x : K} (hx : x ∈ localizationAt R (RingHom.
   refine ⟨hx, hx0, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).2 ⟨b, a, ha, ?_⟩⟩
   rw [← e]; have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.coe_ne_zero_of_not_mem (q := RingHom.ker ev) hb; field_simp
 
+omit [FaithfulSMul k K] in
 theorem exists_ringHom_untiltRing_of_le_localizationAt {B : Subalgebra k K} (hBq : B ≤ localizationAt R (RingHom.ker ev)) (h1 : ∀ x ∈ B, w.v x ≤ 1) :
     ∃ η : B →+* UntiltRing V ξ, ∀ (a : R) h, η ⟨a, h⟩ = ev a := by
   obtain ⟨E, w₀, hE, hw₀, hv⟩ := exists_localSeminorm_eq_untiltFieldNorm V hξ ev

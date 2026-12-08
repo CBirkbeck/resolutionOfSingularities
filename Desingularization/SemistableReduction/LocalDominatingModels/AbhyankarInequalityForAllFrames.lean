@@ -27,6 +27,7 @@ theorem toFun_inv {K : Type u} [Field K] [Algebra k K] (w : Desingularization.Lo
   rw [mul_inv_cancel₀ hu.2.1, w.one] at e
   exact eq_inv_of_mul_eq_one_right e.symm
 
+omit [Desingularization.PerfectBaseField k] in
 theorem trdeg_eq_effectiveDim_add_rank (L : LocalAlgebraInputs k) (A : LocalizedFrame k) : Algebra.trdeg k A.K = ((A.effectiveDim + A.rank : ℕ) : Cardinal) := by
   have h11 := (L.trdegResidueEqEffPlusRank A.K A.K A.j A.F A.F.G ⊤ (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).toAlgHom
     (NormalizedBlowup.top_mem_variety L A.F) (Subalgebra.topEquiv : (⊤ : Subalgebra k A.K) ≃ₐ[k] A.K).surjective

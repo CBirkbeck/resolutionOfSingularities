@@ -54,9 +54,11 @@ noncomputable def coactionRationalFunctions : Subfield (RationalFunctionField K 
     · exact ⟨0, 1, by rw [map_one]; exact one_ne_zero, by rw [ha, zero_div, inv_zero, map_zero, zero_div]⟩
     · exact ⟨b, a, ha, by rw [inv_div]⟩
 
+omit [FaithfulSMul k K] in
 theorem torusVar_mem_coactionRationalFunctions (i : Fin j) : torusVar i ∈ coactionRationalFunctions G :=
   ⟨X i, 1, by rw [map_one]; exact one_ne_zero, by rw [eval₂Hom_X', map_one, div_one]⟩
 
+omit [FaithfulSMul k K] in
 theorem coaction_mem_coactionRationalFunctions (x : K) : coaction G x ∈ coactionRationalFunctions G :=
   ⟨C x, 1, by rw [map_one]; exact one_ne_zero, by rw [eval₂Hom_C, map_one, div_one]⟩
 

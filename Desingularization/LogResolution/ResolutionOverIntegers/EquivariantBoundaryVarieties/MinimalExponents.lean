@@ -73,6 +73,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   [IsNoetherianRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
 include hS
 
+omit [FaithfulSMul k K] in
 theorem mem_monomialIdeal_exponentUpperSet (f : K) (hf : f ∈ R) : f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation (exponentUpperSet R C.boundaryEquation f) := by
   classical
   have hx := boundaryEquation_mem C hS

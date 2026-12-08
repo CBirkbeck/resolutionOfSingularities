@@ -165,6 +165,7 @@ lemma coeffsNormLeOne_newtonIterate {E : σ → MvPowerSeries σ K} {A B : Matri
     refine coeffsNormLeOne_sum _ _ fun l _ => coeffsNormLeOne_smul (hB m l) (coeffsNormLeOne_sub (coeffsNormLeOne_X l) ?_)
     exact coeffsNormLeOne_subst (vanishesBelowDegree_one_newtonIterate hE0 hE1 k) (coeffsNormLeOne_newtonIterate hE0 hE1 hE hB k) (coeffsNormLeOne_nonlinearPart hE hA l)
 
+omit [DecidableEq σ] in
 lemma coeffsNormLeOne_formalInverse {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
     (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
     (hE : ∀ m, CoeffsNormLeOne (E m)) (hB : ∀ m l, ‖B m l‖ ≤ 1) (m : σ) : CoeffsNormLeOne (formalInverse E A B m) :=

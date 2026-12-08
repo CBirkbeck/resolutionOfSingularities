@@ -47,6 +47,7 @@ theorem boundaryIdealWithDivisors_subset {π : IdealSheaf k K} {m : ℕ} {D : Fi
   rintro f ⟨a, ha, b, hb, rfl⟩
   exact R.mul_mem (hπ ha) hb.1
 
+omit [FaithfulSMul k K] in
 theorem exists_pow_div_mem_of_radicalIn_eq {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} {x g : K}
     (hx0 : x ≠ 0) (hxm : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R ⊆ radicalIn R {x}) (hg : g ∈ R)
     (hrad : radicalIn R (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) = radicalIn R {g}) : ∃ n : ℕ, g ^ n / x ∈ R := by
@@ -65,6 +66,7 @@ theorem exists_pow_div_mem_of_radicalIn_eq {π : IdealSheaf k K} {m : ℕ} {D : 
   show (a : K) * x / x ∈ R
   rw [mul_div_assoc, div_self hx0, mul_one]; exact a.2
 
+omit [FaithfulSMul k K] in
 theorem mem_radicalIn_singleton_trans {R : Subalgebra k K} {f h g : K} (hf : f ∈ radicalIn R {h}) (hh : h ∈ radicalIn R {g}) : f ∈ radicalIn R {g} := by
   have : radicalIn R (spanIn R {h}) ⊆ radicalIn R {g} := ToricLogChart.LogChartCombinatorics.radicalIn_spanIn_subset (by
     rintro y rfl; exact hh)

@@ -15,6 +15,7 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem simpleRootSetup_baseClosure : (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosure = Z.Kc.map (baseFieldEmbedding Z) := topologicalClosure_perfectAdjoinExtensionBasis Z
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
     (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot = K1.map (baseFieldEmbedding Z) := by
   rw [hK1, Subfield.map_sup, RingHom.map_field_closure, Set.image_singleton]

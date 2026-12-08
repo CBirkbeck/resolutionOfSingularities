@@ -37,6 +37,7 @@ variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : Or
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : IdealSheaf k A.K}
 include L Fm Cc h4 h7
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundMember_exists_common_center (M0 Ml : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (hI : A.IsStable I) (ha : A.IsStable a)
     (hb : A.IsStable b) {s10 s1l : IdealSheaf k A.K} (h10 : A.IsStable s10) (h1l : A.IsStable s1l) (l0 : IsLogRefinement A.F M0.s s10)
     (ll : IsLogRefinement A.F Ml.s s1l)

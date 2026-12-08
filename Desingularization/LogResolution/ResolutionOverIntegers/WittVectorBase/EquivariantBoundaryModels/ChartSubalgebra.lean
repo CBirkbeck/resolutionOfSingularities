@@ -44,6 +44,7 @@ theorem coordinateInField_ne_zero (a : Fin (N + 1))
   rw [h, mul_zero] at this
   exact zero_ne_one this
 
+omit [FaithfulSMul (Λ) K] in
 theorem awayToField_coordinateRatio (a i : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : awayToField M j _ ha (coordinateRatio _ N a i) = coordinateInField M j a₀ h₀ i / coordinateInField M j a₀ h₀ a := by

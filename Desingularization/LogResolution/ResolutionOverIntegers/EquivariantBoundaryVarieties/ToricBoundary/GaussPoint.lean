@@ -63,10 +63,12 @@ omit [FaithfulSMul k K] in
 theorem div_mem_gaussPoint {a b : MvPolynomial (Fin j) R} (hb : reduction R b ≠ 0) : evalPolynomial R a / evalPolynomial R b ∈ gaussPoint R :=
   ⟨a, b, hb, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_gaussPoint_div {a b : MvPolynomial (Fin j) R} (ha : reduction R a ≠ 0) (hb : reduction R b ≠ 0) :
     IsUnitIn (gaussPoint R) (evalPolynomial R a / evalPolynomial R b) :=
   ⟨div_mem_gaussPoint R hb, div_ne_zero (evalPolynomial_ne_zero_of_reduction_ne_zero R ha) (evalPolynomial_ne_zero_of_reduction_ne_zero R hb), by rw [inv_div]; exact div_mem_gaussPoint R ha⟩
 
+omit [FaithfulSMul k K] in
 theorem div_mem_nonUnitsIn_gaussPoint {a b : MvPolynomial (Fin j) R} (ha : reduction R a = 0) (hb : reduction R b ≠ 0) :
     evalPolynomial R a / evalPolynomial R b ∈ nonUnitsIn (gaussPoint R) := by
   refine ⟨div_mem_gaussPoint R hb, fun ⟨_, hx0, hinv⟩ => ?_⟩

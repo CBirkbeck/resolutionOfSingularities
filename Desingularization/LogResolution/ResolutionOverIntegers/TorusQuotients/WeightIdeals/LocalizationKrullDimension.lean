@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem mem_nonUnitsIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) {x : K} :
     x ∈ nonUnitsIn (localizationAt A p) ↔ x ∈ spanIn (localizationAt A p) ((fun a : A => (a : K)) '' (p : Set A)) := by
   constructor

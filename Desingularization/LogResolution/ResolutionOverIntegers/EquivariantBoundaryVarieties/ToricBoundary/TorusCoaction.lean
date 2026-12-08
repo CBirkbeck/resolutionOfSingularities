@@ -40,6 +40,7 @@ theorem coaction_homogeneousDirectSum_injective : Function.Injective (coaction G
 
 noncomputable def coaction : K →+* RationalFunctionField K j := IsFractionRing.lift (A := HomogeneousDirectSum G) (K := K) (g := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G) (coaction_homogeneousDirectSum_injective G)
 
+omit [FaithfulSMul k K] in
 theorem coaction_coeRingHom (r : HomogeneousDirectSum G) : coaction G (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G r :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 

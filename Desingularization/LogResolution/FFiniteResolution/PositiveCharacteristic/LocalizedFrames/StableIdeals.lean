@@ -62,6 +62,7 @@ theorem mem_monomials_pullback_of_mem_monomials (L : CommutativeAlgebraHypothese
   rw [show pullback B.space B.F.π R₀ = B.F.π R₀ from L.idls.pull_self B.F.var B.F.idl hR₀]
   exact h.2.2
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem principalIdeal_isGeneratedByMonomials (L : CommutativeAlgebraHypotheses k) (B : LocalizedFrame k) {R₀ S : Subalgebra k B.K} (hR₀ : R₀ ∈ B.space) (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hSR₀ : Dominates S R₀) {m : B.K} (hm : m ∈ monomials B.F.π R₀) : IsGeneratedByMonomials B.space B.F.π (principalIdeal m) S {m} := by
   obtain ⟨p, hp, -⟩ := exists_boundaryIdeal_isGeneratedByMonomials L B hR₀ hS hSR₀

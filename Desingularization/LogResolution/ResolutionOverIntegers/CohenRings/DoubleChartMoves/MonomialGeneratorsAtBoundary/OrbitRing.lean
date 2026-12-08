@@ -76,6 +76,7 @@ theorem monomial_pow_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeig
 omit [Fact (Nat.Prime p)] in
 theorem naturalEquation_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeightGrading D M₀) (toQuotientAway D M₀ D.G.FFn) := ⟨_, toQuotientAway_mem D M₀ D.hFFn0⟩
 
+omit [Fact (Nat.Prime p)] in
 theorem truncationIdealAway_isHomogeneous : (truncationIdealAway D M₀).IsHomogeneous (awayLastWeightGrading D M₀) := by
   rw [truncationIdealAway, truncationIdeal, Ideal.map_span]
   apply Ideal.homogeneous_span
@@ -153,6 +154,7 @@ theorem exists_toOrbitRing_inverted_mul_eq_one : ∃ v ∈ orbitRingGrading D M�
   · simp only [toOrbitRing, toQuotientAway, RingHom.comp_apply]
     rw [← map_mul, mul_comm, IsLocalization.mk'_spec, map_one, map_one]
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_mem_of_pow_mul_sub_mem_truncationIdeal {l : Fin (j + 1) → ℤ} {z z' : D.S₁} {m m' k : ℕ} (hz' : z' ∈ D.𝒢₁.𝒜 l)
     (h : D.G.g ^ k * (z * D.G.g ^ m' - z' * D.G.g ^ m) ∈ truncationIdeal p D M₀) :
     toOrbitRing D M₀ z ∈ orbitRingGrading D M₀ (l (Fin.last j)) := by

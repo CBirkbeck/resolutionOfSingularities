@@ -281,6 +281,7 @@ lemma reindexCoeff_firstVarsExponentZero_eq_add_X_mul {a : ℕ} (g : MvPowerSeri
     have hP : ¬ FirstVarsExponentZero (j + 1) m := fun hP => hm (hP ⟨j, hj⟩ (by simp))
     rw [ite_eq_left hle, ite_eq_right hP, zero_add, tsub_add_cancel_of_le hle]
 
+omit [CompleteSpace Ω] in
 lemma exists_point_mem_iff_eval_eq_zero_of_isMaximal [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁)
     (hFO : PrimeHasDimensionExists hS) {a : ℕ} (m : Ideal (substSeries F₁ hS a)) (hm : m.IsMaximal) :
     ∃ z ∈ OpenUnitPolydisc a, ∀ f : substSeries F₁ hS a, f ∈ m ↔ eval (f : MvPowerSeries (Fin a) Ω) z = 0 := by
@@ -720,6 +721,7 @@ noncomputable def lastVar (a : ℕ) : substSeries F₁ hS (a + 1) := ⟨X (Fin.l
 noncomputable def polynomialEvalXLast (a : ℕ) : Polynomial (substSeries F₁ hS a) →+* substSeries F₁ hS (a + 1) :=
   Polynomial.eval₂RingHom (castSuccRingHom hS a) (lastVar hS hC a)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coe_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a)) :
     (polynomialEvalXLast hS hC a p : MvPowerSeries (Fin (a + 1)) Ω) = ∑ j ∈ Finset.range (p.natDegree + 1),
       castSuccRename a (p.coeff j : MvPowerSeries (Fin a) Ω) * X (Fin.last a) ^ j := by
@@ -753,6 +755,7 @@ lemma degreeLtInLastVar_polynomialEvalXLast {a D : ℕ} (p : Polynomial (substSe
   rw [coeff_polynomialEvalXLast, Polynomial.coeff_eq_zero_of_degree_lt (lt_of_lt_of_le hp (by exact_mod_cast hm))]
   simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coe_polynomialEvalXLast_sum_C_mul_X_pow {a D : ℕ} (cs : Fin D → substSeries F₁ hS a) :
     (polynomialEvalXLast hS hC a (∑ j : Fin D, Polynomial.C (cs j) * Polynomial.X ^ (j : ℕ)) : MvPowerSeries (Fin (a + 1)) Ω) =
       ∑ j : Fin D, castSuccRename a (cs j : MvPowerSeries (Fin a) Ω) * X (Fin.last a) ^ (j : ℕ) := by
@@ -763,6 +766,7 @@ lemma coe_polynomialEvalXLast_sum_C_mul_X_pow {a D : ℕ} (cs : Fin D → substS
 
 noncomputable def constantCoeffRingHom (a : ℕ) : substSeries F₁ hS a →+* Ω := (constantCoeff : MvPowerSeries (Fin a) Ω →+* Ω).comp (substSeries F₁ hS a).subtype
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma evalRingHom_comp_polynomialEvalXLast (hEv : EvalSummableRingHom F₁) {a : ℕ} (t : Ω) (hw : (Fin.snoc (0 : Fin a → Ω) t : Fin (a + 1) → Ω) ∈ OpenUnitPolydisc (a + 1)) :
     (evalRingHom hEv hS _ hw).comp (polynomialEvalXLast hS hC a) = Polynomial.eval₂RingHom (constantCoeffRingHom hS a) t := by
   refine Polynomial.ringHom_ext (fun x => ?_) ?_
@@ -941,6 +945,7 @@ lemma coeff_single_last_X_last_pow {a : ℕ} (D j : ℕ) :
     intro h'
     exact h (by simpa using congrArg (fun m => m (Fin.last a)) h')
 
+omit [CompleteSpace Ω] in
 lemma exists_X_last_pow_eq_mul_add_of_isRegularInLastVar (hF : IsCoefficientField F₁) (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) {a D : ℕ}
     {g : MvPowerSeries (Fin (a + 1)) Ω} {H : MvPowerSeries (Fin (a + 1)) F₁} (hg : MemIntegralSubstSeries F₁ g)
     (hred : ReducesTo F₁ g H) (hreg : IsRegularInLastVar H D) :

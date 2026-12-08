@@ -96,6 +96,7 @@ noncomputable def zeroSection (G : NaturalPolydiscAlgebra p B N S₁) : S₁ →
   haveI : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete
   IsAdicComplete.liftRingHom (Ideal.span {(p : S), C.monomial}) (zeroSectionMod G) (fun hle => factorPow_comp_zeroSectionMod G hle)
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_zeroSection (G : NaturalPolydiscAlgebra p B N S₁) (M : ℕ) (z : S₁) :
     Ideal.Quotient.mk (Ideal.span {(p : S), C.monomial} ^ M) (zeroSection G z) = zeroSectionMod G M z := by
   have : IsAdicComplete (Ideal.span {(p : S), C.monomial}) S := C.complete

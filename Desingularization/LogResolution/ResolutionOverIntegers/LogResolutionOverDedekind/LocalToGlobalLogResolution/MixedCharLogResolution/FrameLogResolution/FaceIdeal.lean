@@ -13,6 +13,7 @@ def faceIdeal (R : Subalgebra k K) {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) 
     (G : AddSubmonoid (Fin r → ℤ)) : Ideal R :=
   Ideal.span {x : R | ∃ a ∈ Q, a ∉ G ∧ (x : K) = unitMonomial e a}
 
+omit [FaithfulSMul k K] in
 theorem exists_spec_of_faceIdeal_isPrime {R : Subalgebra k K} {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (e : Fin r → Kˣ)
     (G : AddSubmonoid (Fin r → ℤ)) (hGQ : G ≤ Q) (hmemR : ∀ a ∈ Q, unitMonomial e a ∈ R)
     (hP : (faceIdeal R Q e G).IsPrime)

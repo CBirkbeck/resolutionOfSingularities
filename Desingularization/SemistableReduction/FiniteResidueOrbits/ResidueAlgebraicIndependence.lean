@@ -23,6 +23,7 @@ theorem baseClosureAdjoinRoot_simpleRootSetup_le (Z : ReductionSetup p KK) (θ :
   obtain ⟨x, -, rfl⟩ := Subfield.mem_map.1 hz
   exact x.2
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isAlgebraic_of_mem_imageSubfield_simpleRootSetup (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic)
     (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1) (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1) :
     ∀ y ∈ (ResidueFieldFrameSetup.simpleRootSetup Z θ g hm hg1 hg0 hgd).L, IsAlgebraic

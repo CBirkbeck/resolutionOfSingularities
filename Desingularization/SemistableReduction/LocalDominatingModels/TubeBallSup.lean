@@ -76,6 +76,7 @@ theorem ballSup_pullAlong_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallPrope
     _ = A.idealNorm c w' * (η.v T) ^ e := hnumA.2.2.2.2.1
     _ = A.idealNorm c w₀ * u.v T ^ e := by rw [ec, hT]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem maxDerivNorm_eq_ballSup_of_eq (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₁.IsStable C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup C σ u) :

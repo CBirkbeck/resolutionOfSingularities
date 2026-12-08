@@ -110,10 +110,12 @@ lemma hasseTaylor_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.P
     hasseTaylor w c hw0 f = MvPowerSeries.optionEquivLeft (Fin j) P (MvPowerSeries.subst (shiftedVariable w c) f) := by
   simp [hasseTaylor, MvPowerSeries.coe_substAlgHom]
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_C (a : P) : hasseTaylor w c hw0 (MvPowerSeries.C a) = PowerSeries.C (MvPowerSeries.C a) := by
   rw [hasseTaylor_apply, MvPowerSeries.subst_C]
   simp
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_X (i : Fin j) :
     hasseTaylor w c hw0 (MvPowerSeries.X i) = w i - PowerSeries.C (MvPowerSeries.C (c i)) := by
   rw [hasseTaylor_apply, MvPowerSeries.subst_X (hasSubst_shiftedVariable w c hw0)]
@@ -124,6 +126,7 @@ lemma hasseTaylor_C_add_X (i : Fin j) :
   rw [map_add, hasseTaylor_C, hasseTaylor_X]
   ring
 
+omit [IsUltrametricDist P] in
 lemma coeff_coeff_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) (I : Fin j →₀ ℕ) :
     MvPowerSeries.coeff I (PowerSeries.coeff n (hasseTaylor w c hw0 f)) =
       ∑ᶠ d, MvPowerSeries.coeff d f •

@@ -179,6 +179,7 @@ theorem unitNorm_one {W : PointSpace k K} {P : UntiltPoint Vp k K t} (h : ∃ R 
   refine ⟨⟨R, hR, hc, 1, R.one_mem, hv.symm⟩, ?_⟩
   rintro r' ⟨R', -, hc', f, hf, rfl⟩
   exact (hc'.2 f hf).1
+omit [FaithfulSMul k K] in
 theorem isStable_one {j : ℕ} (F : EquivariantBoundaryVariety k K j) (om : UntiltPointRel Vp k K t) (V : PointSpace k K) (T : IdealSheaf k K) :
     IsMonomialRadiusStable F om V T V (unitIdeal : IdealSheaf k K) := by
   refine ⟨ToricResolution.SimplicialReduction.isCoherentIdeal_unitIdeal V, invariantIdeal_one F.G V, cosupportedIn_one_pullback F V, ?_⟩

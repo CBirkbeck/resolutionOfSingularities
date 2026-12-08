@@ -89,6 +89,7 @@ theorem adjoinTuple_of_isAffineModel {g : Subfield Ω} {A : Subalgebra k Ω} (hA
       map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
   exact Algebra.EssFiniteType.of_surjective φ fun y => ⟨⟨y, h2 y.2⟩, rfl⟩
 
+omit [IsUltrametricDist Ω] in
 theorem mk_adjoinTuple_lt {c : Cardinal.{u}} (hc : ℵ₀ < c) (hK : #K < c) (hL : L = adjoinTuple K z) : #L < c := by
   choose F G _ e using exists_eq_aevalTuple_div hL
   have h1 : #L ≤ #(MvPolynomial (Fin m) K × MvPolynomial (Fin m) K) :=

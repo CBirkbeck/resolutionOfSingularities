@@ -325,6 +325,7 @@ section
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_roundSpace_iff_exists_isOverWall (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) {s H a b c : IdealSheaf k A.K} {V : BirationalSpace k A.K} {M e : ℕ}
     (hc : IsCubeOneVariable A B i T N) (hr : IsRadiusFunction A s V H a b c M e) {u : B.Point} (hu : u ∈ B.F.tube B.space) {z}
     (hz : IsCenterOnBlowup B.F (roundIdeal A B i T s a b c M) u z) :

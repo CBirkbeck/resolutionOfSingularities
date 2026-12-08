@@ -82,6 +82,7 @@ lemma eq_sum_boxBasis_mul_levelComponents_pow (N : ℕ) (x : E) :
 noncomputable def taylorPolynomial (N : ℕ) (x : E) : MvPowerSeries σ E :=
   ∑ I : σ → Fin (p ^ (N + 1)), addXPow u (fun m => (I m : ℕ)) * C (levelComponents u hu N x I ^ p ^ (N + 1))
 
+omit [IsUltrametricDist E] in
 lemma mk_taylorPolynomial_eq_of_eq_sum (N : ℕ) (x : E) {ι : Type} [Fintype ι] (e : ι → σ → ℕ) (a : ι → E)
     (hx : x = ∑ i, monomial u (e i) * a i ^ p ^ (N + 1)) :
     Ideal.Quotient.mk (powIdeal σ E (p ^ (N + 1))) (taylorPolynomial u hu N x) =

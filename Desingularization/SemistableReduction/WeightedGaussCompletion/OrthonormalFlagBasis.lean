@@ -71,6 +71,7 @@ theorem coeff_mem (i l : Fin N) : W.a i l ∈ S.compositumClosureAdjoinRoot := S
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem gen_mem (l : Fin N) : W.h' l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (W.hL l))
 
+omit [CompleteSpace K] in
 theorem apply_basis_eq_sum {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : σ ∈ imageFixingIsometrySubgroup S) (i : Fin N) :
     (σ ⟨W.w i, W.basis_mem i⟩ : K) = ∑ l, (σ ⟨W.a i l, W.coeff_mem i l⟩ : K) * W.h' l := by
   have e : (⟨W.w i, W.basis_mem i⟩ : S.compositumClosureAdjoinRoot) = ∑ l, (⟨W.a i l, W.coeff_mem i l⟩ : S.compositumClosureAdjoinRoot) * ⟨W.h' l, W.gen_mem l⟩ :=

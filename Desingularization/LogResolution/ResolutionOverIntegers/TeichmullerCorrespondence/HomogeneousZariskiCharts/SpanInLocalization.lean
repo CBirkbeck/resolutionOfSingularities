@@ -100,10 +100,12 @@ theorem mem_of_mem_spanIn_of_isLocalizationOf {A R : Subalgebra Λ K} (hAR : IsL
   rw [hc'] at hc
   exact (hP.mem_or_mem hc).resolve_left (hU ⟨b, hbA⟩ hbU)
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_mem_spanIn_localizationAt_idealSet {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) (hPp : P ≤ p)
     {a : A} (ha : (a : K) ∈ spanIn (localizationAt A p) (idealSet P)) : a ∈ P :=
   mem_of_mem_spanIn_of_isLocalizationOf (NormalAffineChart.isLocalizationOf_localizationAt hp) hP (fun s hs hsP => (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hp s).1 (hPp hsP) hs) ha
 
+omit [FaithfulSMul Λ K] in
 theorem nonUnitsIn_localizationAt {A : Subalgebra Λ K} {P : Ideal A} (hP : P.IsPrime) :
     nonUnitsIn (localizationAt A P) = spanIn (localizationAt A P) (idealSet P) := by
   apply Set.Subset.antisymm

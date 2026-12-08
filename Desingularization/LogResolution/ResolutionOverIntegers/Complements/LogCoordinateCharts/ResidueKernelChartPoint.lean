@@ -14,6 +14,7 @@ theorem isUnitIn_localizationAtResidueKernel_algebraMap {s : K} (h : IsUnitIn η
   ⟨polynomialSubalgebra_le_localizationAtResidueKernel η T ρ T₁ hT (algebraMap_mem_polynomialSubalgebra η T ⟨s, h.1⟩), (_root_.map_ne_zero _).2 h.2.1, by
     rw [← map_inv₀]; exact polynomialSubalgebra_le_localizationAtResidueKernel η T ρ T₁ hT (algebraMap_mem_polynomialSubalgebra η T ⟨_, h.2.2⟩)⟩
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem localizationAtResidueKernel_mem_spec_radiusTorsorChart (hB : ChartAxioms Λ) [FaithfulSMul Λ K] [FaithfulSMul Λ K'] [IsIntegrallyClosed η]
     (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ η, b ≠ 0 ∧ x = a / b) (hK' : IntermediateField.adjoin K {T} = ⊤)
     (hT₁ : Transcendental L T₁) {A : Subalgebra Λ K} (hAη : η ∈ spec A) (r : ℕ) (hr : 0 < r) :

@@ -59,6 +59,7 @@ noncomputable def firstSectionModUniformizer (i : At.ι) := (quotientMapToChart 
 
 noncomputable def secondSectionModUniformizer (i : At.ι) := (quotientMapToChart Y At lk i).comp (Y.tE (lk.e i))
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem sMap_algebraMap (i : At.ι) (c : kb) : firstSectionModUniformizer Y At lk i (residueFieldToTorsorAlgebraOfChart p ek (Y.L (lk.e i)).doubleChart.kap _ _ c) = algebraMap kb _ c := by
   rw [firstSectionModUniformizer, RingHom.comp_apply, Y.hsE _ _ (algebraMap kb _ c) ((Y.L (lk.e i)).doubleChart.q_kb c).symm, quotientMap_mk]
   exact congrArg (Ideal.Quotient.mk _) (Subtype.ext (Y.ib.commutes c))
@@ -81,6 +82,7 @@ theorem coord_mem_chartAlgebra (i : At.ι) (a : Fin (atlasChartPairData At).r) :
   rw [h1, lk.hA]
   exact (Y.XA _ _).2
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem sMap_coord (i : At.ι) (a : Fin (atlasChartPairData At).r) :
     firstSectionModUniformizer Y At lk i (torsorCoord p (Y.L (lk.e i)).doubleChart.zc.C (Y.L (lk.e i)).doubleChart.P.J (labelEquiv Y At lk i) a) =
       Ideal.Quotient.mk _ ⟨(atlasChartPairData At).X a, coord_mem_chartAlgebra Y At lk i a⟩ := by
@@ -133,6 +135,7 @@ theorem secondTheta_mem_chartAlgebra (i : At.ι) (m : Fin ((atlasChartPairData A
   obtain ⟨x, hx, -⟩ := Y.hθB (lk.e i) (Fin.cast lk.hM m)
   rw [← hx]; exact x.2
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem sMap_theta (i : At.ι) (l : Fin (Y.L (lk.e i)).doubleChart.zc.n) :
     firstSectionModUniformizer Y At lk i (torsorRadiusCoord p (Y.L (lk.e i)).doubleChart.zc.C (Y.L (lk.e i)).doubleChart.P.J (Y.L (lk.e i)).doubleChart.P.numUnmatched l) =
       Ideal.Quotient.mk _ ⟨((atlasChartPairData At).CA i).θ (firstRadiusIndexEquiv Y At lk i l), firstTheta_mem_chartAlgebra Y At lk i _⟩ := by
@@ -145,6 +148,7 @@ theorem sMap_theta (i : At.ι) (l : Fin (Y.L (lk.e i)).doubleChart.zc.n) :
   rw [lk.hθA]
   congr 2
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem tMap_theta (i : At.ι) (l : Fin (Y.L (lk.e i)).doubleChart.zc.n) :
     secondSectionModUniformizer Y At lk i (torsorRadiusCoord p (Y.L (lk.e i)).doubleChart.zc.C (Y.L (lk.e i)).doubleChart.P.J (Y.L (lk.e i)).doubleChart.P.numUnmatched l) =
       Ideal.Quotient.mk _ ⟨((atlasChartPairData At).CB i).θ (secondRadiusIndexEquiv Y At lk i l), secondTheta_mem_chartAlgebra Y At lk i _⟩ := by
@@ -177,6 +181,7 @@ theorem coe_secondaryCoord_eq_omega (i : At.ι) (c : Fin (Y.L (lk.e i)).tauData.
   rw [e, Y.ωb]
   congr 2
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem exists_lift_tMap_eq_comp_tau (i : At.ι) : ∃ ev : Localization.Away (Y.τ (lk.e i)).h →+*
     (atlasChartPairData At).A i ⧸ Ideal.span {uniformizerOnChart (atlasChartPairData At) i},
     ev.comp (Y.τ (lk.e i)).baseMap = firstSectionModUniformizer Y At lk i ∧
@@ -187,6 +192,7 @@ theorem exists_lift_tMap_eq_comp_tau (i : At.ι) : ∃ ev : Localization.Away (Y
 
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 600000 in
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem exists_lift_of_tMap_neg (i : At.ι) : ∃ ev' : Localization.Away (Y.τ (lk.e i)).h →+*
     (atlasChartPairData At).A i ⧸ Ideal.span {uniformizerOnChart (atlasChartPairData At) i},
     ev'.comp (Y.τ (lk.e i)).baseMap = secondSectionModUniformizer Y At lk i ∧

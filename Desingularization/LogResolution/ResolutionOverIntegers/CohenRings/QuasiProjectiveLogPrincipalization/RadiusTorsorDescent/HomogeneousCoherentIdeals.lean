@@ -110,6 +110,7 @@ variable {mm : ℕ} {tt : Fin mm → k}
 variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F} {i r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) [FaithfulSMul k D.K₂]
 variable [Fact (BoundaryContainsParameters B.F tt)]
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.isHomogeneousCoherent_cubeVariableIdeal_and_boundaryIdeal {Y : PointSpace k D.K₂} (hY : IsNormalVariety Y) (hinv : D.X2.F.G.IsCoveredByHomogeneousCharts Y)
     (hover : ∀ R ∈ Y, ∃ R₀ ∈ D.X2.F.X, Dominates R R₀) :
     IsHomogeneousCoherent D.X2.F.G Y (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.cubeVariableIdeal D) ∧ IsHomogeneousCoherent D.X2.F.G Y (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) := by

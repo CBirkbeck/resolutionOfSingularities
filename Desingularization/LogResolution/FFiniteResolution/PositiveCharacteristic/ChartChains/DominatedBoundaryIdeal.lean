@@ -24,6 +24,7 @@ theorem le_of_mem_spec {K : Type u} [Field K] [Algebra k K] {A R : Subalgebra k 
   intro x hx
   exact Algebra.subset_adjoin (Or.inl hx)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_dominated_boundaryIdeal_of_isCenterOnModel (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     (hw : w ∈ A.F.tube A.space) {s : IdealSheaf k B.K} {R : Subalgebra k B.K} (hR : IsCenterOnBlowup B.F s w' R) :

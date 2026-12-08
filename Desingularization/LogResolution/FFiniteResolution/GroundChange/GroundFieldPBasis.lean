@@ -552,6 +552,7 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hcoefK k) (Subfield.inv_mem _ hlK)
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hsmall
 
+omit [IsUltrametricDist E] in
 theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (hK : ∀ i, G.coeff i ∈ D.groundField) (hs : ‖G.eval u‖ < 1) :
     D.IsSmallMonicAt u (G * C G.leadingCoeff⁻¹) ∧ (G * C G.leadingCoeff⁻¹).natDegree = G.natDegree := by
   have hl0 : G.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 hG
@@ -560,6 +561,7 @@ theorem isSmallMonicAt_mul_inv_leadingCoeff {u : E} (G : E[X]) (hG : G ≠ 0) (h
   · rw [coeff_mul_C]; exact Subfield.mul_mem _ (hK k) (Subfield.inv_mem _ (hK _))
   · rw [eval_mul, eval_C, norm_mul, norm_inv, hl1, inv_one, mul_one]; exact hs
 
+omit [IsUltrametricDist E] in
 theorem norm_coeff_le_one {g : E[X]} (hK : ∀ i, g.coeff i ∈ D.groundField) (i : ℕ) : ‖g.coeff i‖ ≤ 1 := by
   by_cases h0 : g.coeff i = 0
   · rw [h0, norm_zero]; exact zero_le_one

@@ -21,6 +21,7 @@ theorem normContinuousAlongGaussPoints_of_gaussPointsOfCubes (hL : BallAppending
   · intro s hs
     exact NormContinuousAlongGaussPoints.finite_setOf_isCenterOnModel_radiusBox hL hCubeGradingCharacterization A B i ι v N hcube η hη ζ hG s hs
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem cubeUniqueUpToRelabelling_of_cubeGradingCharacterization (hL : BallAppending.CommutativeAlgebraHypotheses k) (hPowerSeriesHomExtensionLaws : BallFamilies.PowerSeriesHomExtensionLaws k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) : CubeUniqueUpToRelabelling k := by
   intro A B i ι _ v N hcube B' i' ι' _ v' e hcube'
   obtain ⟨κ, hi, hv⟩ :=

@@ -24,6 +24,7 @@ theorem exists_isUnitIn_le_away_of_fg {A B R : Subalgebra k K} (hR : R ∈ spec 
   obtain ⟨f, hf, hu, ht⟩ := exists_isUnitIn_subset_away hR t.finite_toSet (fun x hx => hBR (Algebra.subset_adjoin hx))
   exact ⟨f, hf, hu, Algebra.adjoin_le ht⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_away_eq_away_of_mem_spec {A B R : Subalgebra k K} (hA : IsNormalAffineChart A) (hB : IsNormalAffineChart B) (hRA : R ∈ spec A)
     (hRB : R ∈ spec B) : ∃ f ∈ A, ∃ g ∈ B, IsUnitIn R f ∧ IsUnitIn R g ∧ away A f = away B g := by
   obtain ⟨f1, hf1, hu1, hB1⟩ := exists_isUnitIn_le_away_of_fg hRA hB.1 (le_of_mem_spec hRB)

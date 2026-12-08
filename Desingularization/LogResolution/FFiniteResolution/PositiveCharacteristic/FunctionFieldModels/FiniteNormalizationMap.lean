@@ -121,6 +121,7 @@ theorem sectionsPreimageEquivField_fromSpecFunctionField_app (a : Γ(S, U)) : se
   rw [sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIsoFunctionField_fromSpecFunctionField_app hne a)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationMap_app_finite (M : FunctionFieldModel S k K) (hne : genericPoint S ∈ U) (hNF : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.NormalizationFinite k) (hU : IsAffineOpen U) : ((normalizationMap S).app U).hom.Finite := by
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra

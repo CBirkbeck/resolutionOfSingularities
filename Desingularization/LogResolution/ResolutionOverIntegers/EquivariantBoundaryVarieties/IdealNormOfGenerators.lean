@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_eq_sSup {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (c : w.IsCentredAt R) : idealNorm W J w = sSup (w.v '' J R) := by
   unfold idealNorm
@@ -57,6 +58,7 @@ theorem exists_idealNorm_eq_toFun_and_le {W : PointSpace k K} {J : IdealSheaf k 
   have e := idealNorm_eq_toFun_of_forall_le hW hR c hgJ fun f hf => (hb f (hJ ▸ hf)).2
   exact ⟨⟨g, hg, e⟩, fun f hf => e ▸ (hb f (hJ ▸ hf)).2⟩
 
+omit [FaithfulSMul k K] in
 theorem idealNorm_of_subset {V W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} (hW : IsNormalVariety W) (hVW : V ⊆ W)
     (h : ∃ R ∈ V, w.IsCentredAt R) : idealNorm V J w = idealNorm W J w := by
   obtain ⟨R, hR, c⟩ := h

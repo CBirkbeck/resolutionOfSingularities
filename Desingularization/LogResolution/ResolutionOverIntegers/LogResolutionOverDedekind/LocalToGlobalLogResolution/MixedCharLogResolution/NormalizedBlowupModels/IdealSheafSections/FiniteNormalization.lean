@@ -121,6 +121,7 @@ theorem preimageSectionsEquivField_app_eq_sectionsToField (a : Γ(S, U)) : preim
   rw [preimageSectionsEquivField_apply]
   exact congrArg M.φ (preimageSectionsIso_app_fromSpecFunctionField hne a)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem fromNormalization_app_finite (M : FunctionFieldModel S k K) (hne : genericPoint S ∈ U) (hNF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.NormalizationIsFiniteChart k) (hU : IsAffineOpen U) : ((fromNormalization S).app U).hom.Finite := by
   letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
   letI := (sectionsToField M hne).toAlgebra

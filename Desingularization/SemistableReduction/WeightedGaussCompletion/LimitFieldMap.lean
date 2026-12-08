@@ -56,6 +56,7 @@ lemma limitFieldMap_map_eq_componentwiseMap (hc : IsGrowthUltralimit H t U K Rg 
 
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldLift_eq_of_eqOn_subfield (hc : IsGrowthUltralimit H t U K Rg π) (K1 : Subfield E)
     (himm : ∀ x : E, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (T₁ T₂ : ∀ n, E →+* H n)
     (hT₁ : ∀ n x, ‖T₁ n x‖ = ‖x‖) (hT₂ : ∀ n x, ‖T₂ n x‖ = ‖x‖)
@@ -104,6 +105,7 @@ lemma limitFieldMap_eq_of_eqOn_subfield (hc : IsGrowthUltralimit (fun _ => M) t 
   congr 1
   exact ext_of_evalRingHom_eq fun n => hag n _ (hx n)
 
+omit [IsUltrametricDist K] in
 lemma residueFieldLift_mem_limitSubring (hc : IsGrowthUltralimit (fun _ => M) t U K Rg π)
     (himm : ∀ x : M, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (k : Desingularization.NonarchimedeanAnalysis.NormResidueField M) :
     residueFieldLift hc (fun _ => RingHom.id M) (fun _ _ => rfl) k ∈ limitSubring K1 Rg π := by
@@ -145,6 +147,7 @@ lemma evalRingHom_evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T :
   simp only [evalLiftSequences, evalLift, map_sum, map_mul, map_prod, map_pow]
   rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma eval₂_residueFieldLift_eq_evalLiftSequences (hc : IsGrowthUltralimit H t U K Rg π) (T : ∀ n, M →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (f : MvPolynomial σ (Desingularization.NonarchimedeanAnalysis.NormResidueField M)) (y : σ → Rg) :
     eval₂ (residueFieldLift hc T hT) (fun i => π (y i)) f = π (evalLiftSequences K1 himm hc T hT f y) := by

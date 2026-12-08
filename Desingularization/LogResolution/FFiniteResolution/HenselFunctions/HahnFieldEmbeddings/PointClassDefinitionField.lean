@@ -78,6 +78,7 @@ theorem exists_move_eq_pointClass [IsScalarTower k g K] (hC : IsAttachedSystem T
       S.mv (i, b) (fun j => (A j).coeff 0) (pointClass (normAbsoluteValue K) Q hQ gQ) = pointClass (normAbsoluteValue K) Q' hQ' gQ' :=
   hC.2.2.2.2 i b Q hQ gQ A hA hL
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem move_pointClass [IsScalarTower k g K] (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q) (gQ' : HasResidueMap ι₀ Q') (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.mv (i, b) (fun j => (A j).coeff 0) (pointClass (normAbsoluteValue K) Q hQ gQ) = pointClass (normAbsoluteValue K) Q' (Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h) gQ' := by

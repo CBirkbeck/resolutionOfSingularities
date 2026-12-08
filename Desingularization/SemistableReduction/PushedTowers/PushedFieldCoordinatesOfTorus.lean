@@ -148,6 +148,7 @@ theorem isRankOneFunctionFieldValuation_restrict_embedding (hB : LargeField k Ω
   · rw [hu]; exact ne_of_gt Y.ru_pos
   · rw [hu]; exact ne_of_lt Y.ru_lt
 
+omit [IsUltrametricDist Ω] in
 theorem exists_algHom_adjoin_extending {L : IntermediateField k Ω} {M : ℕ} {b : Fin M → Ω} (Q : L →ₐ[k] Ω)
     (i1 : Function.Injective (MvPolynomial.eval₂Hom (L.val : L →+* Ω) b))
     (i2 : Function.Injective (MvPolynomial.eval₂Hom (Q : L →+* Ω) b)) :

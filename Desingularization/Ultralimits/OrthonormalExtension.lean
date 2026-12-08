@@ -20,6 +20,7 @@ lemma exists_ne_sum_smul_of_lt {k : ℕ} (hk : k < j) (ω : Fin k → Fin j → 
   rw [Set.finrank, htop, finrank_top, Module.finrank_fin_fun, Fintype.card_fin] at h1
   omega
 
+omit [IsUltrametricDist P] in
 lemma exists_isOrthonormal_succ (hN : IsUltrametricNorm N) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     {k : ℕ} (hk : k < j) {ω : Fin k → Fin j → P} (hω : IsOrthonormal N ω) :
     ∃ ω' : Fin (k + 1) → Fin j → P, IsOrthonormal N ω' := by

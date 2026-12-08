@@ -69,6 +69,7 @@ theorem isMonomialGenerator_of_mem_boundaryMonoid {π : IdealSheaf k K} (hgM : g
   exact ⟨n.toNat, by rw [← zpow_natCast, Int.toNat_of_nonneg h]; exact hn⟩
 
 include hgξ hg0 hgu hall in
+omit [FaithfulSMul k K] in
 theorem isBoundaryComponent_of_mem_boundaryMonoid {π : IdealSheaf k K} (hgM : g ∈ boundaryMonoid π ξ) (hgood : IsLogRegular π ξ) : IsBoundaryComponent π ξ := by
   refine ⟨⟨hgood, fun f hf => ⟨hf.1, 1, ?_⟩⟩, g, hgM, hgu, (isMonomialGenerator_of_mem_boundaryMonoid hgξ hgu hall hgM).2.2⟩
   rw [pow_one]

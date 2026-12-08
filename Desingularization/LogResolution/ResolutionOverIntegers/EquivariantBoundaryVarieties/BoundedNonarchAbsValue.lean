@@ -78,6 +78,7 @@ theorem extendDiv_nonneg (hv : IsBoundedNonarchAbsValue v) (x : K) : 0 ≤ exten
   · exact div_nonneg (hv.nonneg _) (hv.nonneg _)
   · exact le_rfl
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_eq_zero_iff (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) :
     extendDiv v x = 0 ↔ ¬ IsUnitIn (localizationAt A (ker hv)) x := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx

@@ -19,6 +19,7 @@ section
 variable {U : S.Opens} (hU : IsAffineOpen U)
 include hU
 
+omit [FaithfulSMul k K] in
 theorem point_fromSpec_eq_localizationAt (y : PrimeSpectrum Γ(S, U)) (hy : hU.fromSpec y ∈ U) :
     M.point (hU.fromSpec y) = localizationAt (sectionsImage M U (genericPoint_mem hy)) (y.asIdeal.comap (sectionsEquivImage M U (genericPoint_mem hy)).symm) := by
   ext r
@@ -95,6 +96,7 @@ theorem isIntegral_mono {A B : Subalgebra k K} (h : A ≤ B) {z : K} (hz : IsInt
   haveI : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hz.tower_top
 
+omit [FaithfulSMul k K] in
 theorem isNormalAffineChart_sectionsImage {U : S.Opens} (hU : IsAffineOpen U) (hη : genericPoint S ∈ U)
     (hN : ∀ x : S, ∀ z : K, IsIntegral (M.point x) z → z ∈ M.point x) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (sectionsImage M U hη) := by
   refine ⟨?_, ?_, ?_⟩

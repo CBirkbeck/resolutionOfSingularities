@@ -68,7 +68,9 @@ lemma isStable_mixedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
 omit [Desingularization.PerfectBaseField k] in
 lemma isStable_termSumIdeal (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (termSumIdeal s g₁ g₂ ν D d) := isStable_partialSumIdeal C (isStable_mixedTerm C S) ν
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_termSumFactorialPow (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (termSumFactorialPow s g₁ g₂ ν D d) := isStable_powIdeal C (isStable_termSumIdeal C S) _
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_balancedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) :
     A.IsStable (balancedTerm D (fun n => cumulativeDegree d ν - d n) s g₂ (termSumIdeal s g₁ g₂ ν D d) ν ν.factorial n) :=
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_termSumIdeal C S) _)
@@ -139,6 +141,7 @@ lemma isMaxOfRange_idealNorm_balancedSumIdeal (L : LocalAlgebraInputs k) (C : No
     (idealNorm_mul_add_pow_integralClosure L (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) S.h2 hx).2.2.1, (idealNorm_mul_add_pow_integralClosure L (isStable_termSumIdeal C S) S.h2 hx).2.2.1,
     (idealNorm_mul_add_pow_integralClosure L (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _) hx).1, idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm L C S hx hG hn, (idealNorm_mul_add_pow_integralClosure L S.h2 S.h2 hx).2.2.1]
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_termSumFactorialPow (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space) :
     A.idealNorm (termSumFactorialPow s g₁ g₂ ν D d) x = A.idealNorm (termSumIdeal s g₁ g₂ ν D d) x ^ ν.factorial :=
   (idealNorm_mul_add_pow_integralClosure L (isStable_termSumIdeal C S) (isStable_termSumIdeal C S) hx).2.2.1 _

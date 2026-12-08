@@ -85,6 +85,7 @@ end TaylorCoeffSpans
 
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logOrderEventuallyEqBound_of_familyHypotheses (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : LogOrderEventuallyEqBound k := TaylorCoeffSpans.logOrderEventuallyEqBound L FC
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending

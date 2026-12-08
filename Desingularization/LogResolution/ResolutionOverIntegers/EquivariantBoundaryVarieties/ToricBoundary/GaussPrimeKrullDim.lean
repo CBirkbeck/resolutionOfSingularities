@@ -48,6 +48,7 @@ noncomputable def evalGaussPoint : MvPolynomial (Fin j) R →+* gaussPoint (j :=
 omit [FaithfulSMul k K] in
 theorem coe_evalGaussPoint (a : MvPolynomial (Fin j) R) : (evalGaussPoint R a : RationalFunctionField K j) = evalPolynomial R a := rfl
 
+omit [FaithfulSMul k K] in
 theorem isUnit_evalGaussPoint_of_mem_primeCompl (b : (gaussPrime (j := j) R).primeCompl) : IsUnit (evalGaussPoint R (b : MvPolynomial (Fin j) R)) := by
   have hb : reduction R (b : MvPolynomial (Fin j) R) ≠ 0 := fun h => b.2 ((mem_gaussPrime_iff R).2 h)
   have hx : evalPolynomial R 1 / evalPolynomial R b ∈ gaussPoint (j := j) R := div_mem_gaussPoint R hb

@@ -52,6 +52,7 @@ lemma isUnit_torsorCoordImage (k : Fin r) : IsUnit (torsorCoordImage hC k) :=
 noncomputable def evalPolynomialToLocalization : MvPolynomial (↥J₂ ⊕ Fin r₂) (QuotientPMonomial p c₂.C) →+* LocalizationAtUnitImage u₁ :=
   MvPolynomial.eval₂Hom (quotientToLocalization hC) (fun v => torsorCoordImage hC (lab₂.symm v))
 
+omit [Fact (Nat.Prime p)] in
 lemma isUnit_evalPolynomialToLocalization_torsorDenominator : IsUnit (evalPolynomialToLocalization hC (torsorDenominator p c₂.C J₂ r₂)) := by
   have hX : ∀ v, IsUnit (evalPolynomialToLocalization hC (MvPolynomial.X v)) := fun v => by
     rw [evalPolynomialToLocalization, MvPolynomial.eval₂Hom_X']; exact isUnit_torsorCoordImage hC _

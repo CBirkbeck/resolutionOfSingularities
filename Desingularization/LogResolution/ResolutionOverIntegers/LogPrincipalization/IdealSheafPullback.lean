@@ -52,6 +52,7 @@ theorem pullback_idealOfSheaf_eq_spanIn (w : S') (hd : Dominates (M'.point w) (M
   show spanIn (M'.point w) {f | ∃ R ∈ M.pointSpace, Dominates (M'.point w) R ∧ f ∈ M.idealOfSheaf I R} = _
   rw [hset, idealOfSheaf_point M I V (ν.base w) hV, spanIn_spanIn_of_le hd.1]
 
+omit [FaithfulSMul k K] in
 theorem mem_pullback_iff_mem_map_germ (hC : IsFunctionFieldCompatible M M' ν) (w : S') (hd : Dominates (M'.point w) (M.point (ν.base w)))
     (I : S.IdealSheafData) (V : S.affineOpens) (hV : ν.base w ∈ (V : S.Opens)) (U : S'.affineOpens)
     (hw : w ∈ (U : S'.Opens)) (e : (U : S'.Opens) ≤ ν ⁻¹ᵁ (V : S.Opens)) (y : S'.presheaf.stalk w) :

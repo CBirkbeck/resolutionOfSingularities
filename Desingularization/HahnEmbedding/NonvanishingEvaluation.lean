@@ -54,6 +54,7 @@ lemma valueWord_eq_one_of_algebraicIndependent (H : GenericAdditiveFamily h u) {
   exact aeval_eq_zero_of_injective_specialization Ψ Ψ' ι₀ hy (fun c => (IsScalarTower.algebraMap_apply L K κ c).symm ▸ by simp [Ψ, ι₀])
     (fun c => (IsScalarTower.algebraMap_apply L K κ c).symm ▸ by simp [Ψ', ι₀]) x f hf
 
+omit [IsAlgClosed κ] in
 lemma isAdditiveToMul_of_aeval_ne_zero (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : GenericAdditiveFamily h u)
     {α : Fin N → κ}
     (hα : MvPolynomial.aeval α u ≠ 0) : IsAdditiveToMul (h α) := by
@@ -72,6 +73,7 @@ lemma isAdditiveToMul_of_aeval_ne_zero (hinf : ¬ (AlgebraicIndependent.matroid 
   rw [← mul_assoc] at this
   exact (mul_inv_eq_one.1 this).symm
 
+omit [IsAlgClosed κ] in
 lemma commute_of_aeval_ne_zero (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : GenericAdditiveFamily h u)
     {α β : Fin N → κ}
     (hα : MvPolynomial.aeval α u ≠ 0) (hβ : MvPolynomial.aeval β u ≠ 0) (s t : κ) :

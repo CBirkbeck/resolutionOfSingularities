@@ -52,6 +52,7 @@ theorem mul_mem_of_isCoherentIdeal (L : LocalAlgebraInputs k) {Φ : Desingulariz
   have e := (L.idls.at_pt (isOpenSubspace_self L B.F.var) hΦi hQ).2.1
   rw [← e]; exact mul_mem_spanIn hr (by rw [e]; exact hx)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isGeneratedOn_exponentComponent_isHomogeneous (L : LocalAlgebraInputs k) (hCubeChartsOverPrincipal : BallFamilies.CubeChartsOverPrincipalChart k) (hc : IsCube A B i v N) {Φ : Desingularization.LogRegularModels.IdealSheaf k B.K} (hΦi : Desingularization.LogRegularModels.IsCoherentIdeal B.space Φ)
     (hΦv : B.F.G.IsInvariantIdeal B.space Φ) (d : ι → ℕ)
     (hcos : ∃ K : ℕ, ∀ R ∈ A.space, ∀ p ∈ A.F.π R, ∀ R'' ∈ B.space, R.map i ≤ R'' → i (p ^ K) * ∏ t, v t ^ d t ∈ Φ R'')

@@ -88,6 +88,7 @@ theorem modelBoundsTaylorNorm_principalIdeal_pow_of_isOneVariableCube (C : NormC
   exact ((C.see.ops B s _ _ hs.1 (isStable_principalIdeal_of_isOneVariableCube Fm hc).1 (isStable_principalIdeal_of_isOneVariableCube Fm hc).1 u hu).2.2.1 M hM).2
     (modelBoundsTaylorNorm_principalIdeal C hs (isStable_principalIdeal_of_isOneVariableCube Fm hc) hu hg)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_wallIdeal (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) {M : ℕ} (hM : 0 < M) {a b : Desingularization.LogRegularModels.IdealSheaf k A.K}
     (ha : A.IsStable a) (hb : A.IsStable b) {s : Desingularization.LogRegularModels.IdealSheaf k B.K} (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space)
     (h1 : B.ModelBoundsTaylorNorm s (pullAlong i A.space a) u) (h2 : B.ModelBoundsTaylorNorm s (pullAlong i A.space b) u) :

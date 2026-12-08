@@ -95,6 +95,7 @@ theorem isSimplicial_of_isSimplicial_strata (hL : ChartToricBoundaryLocalPropert
   have := (hL.ordF K (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) ξ (isChartPoint_of_mem hV hξ.1) hξ.2.2).2 (m' / m) hu' m
   rwa [div_mul_cancel₀ m' hm0] at this
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_logBlowup_minNonSimplicialStrata_eq_empty (hL : ChartToricBoundaryLocalProperties.{u} p) (hP1 : StarSubdivisionRemovesNonSimplicial.{u} p) (hC : LogBlowupTrans.{u} p)
     (F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0) {nD : ℕ} (D : Fin nD → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)) :
     ∀ n : ℕ, ∀ V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K, (minNonSimplicialStrata V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D)).ncard = n → IsGoodChartSpace p F D V →
@@ -114,6 +115,7 @@ theorem exists_logBlowup_minNonSimplicialStrata_eq_empty (hL : ChartToricBoundar
     exact mem_normalizedBlowup_of_one_mem (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.ToricExtensionProperties.normalizedBlowupProperties p) hV hJ hR (hsnc R hR hsR)
   · exact ⟨V, isLogBlowup_refl F D hV, hG, Set.not_nonempty_iff_eq_empty.mp h0, fun R hR _ => hR⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem exists_logBlowup_isSncAt_of_isSimplicial (hP2 : StarSubdivisionLowersMeasure.{u} p) (hC : LogBlowupTrans.{u} p)
     (F : EquivariantBoundaryVariety (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K 0) {nD : ℕ} (D : Fin nD → Set (Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K)) :
     ∀ a : ℕ ×ₗ ℕ, ∀ V : PointSpace (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K, multiplicityMeasure V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) = a → IsGoodChartSpace p F D V →

@@ -138,6 +138,7 @@ omit [FaithfulSMul k K] in
 theorem zero_mem_idealIntegralClosure (R : Subalgebra k K) (I : Set K) : (0 : K) ∈ idealIntegralClosure R I :=
   ⟨1, fun _ => 0, one_pos, fun _ => Submodule.zero_mem _, by simp⟩
 
+omit [FaithfulSMul k K] in
 theorem spanQuotientsUnion_ne_top_of_not_mem {R : Subalgebra k K} {I : Set K} {f : K} {N : Set K} (hN : N ⊆ (R : Set K))
     (hu : ∀ e ∈ Submodule.span R N, IsUnitIn R (1 - e)) (hf : f ∉ idealIntegralClosure R I) : spanQuotientsUnion R I f N ≠ ⊤ := by
   intro hJ

@@ -62,6 +62,7 @@ theorem exists_isUnit_coeff_of_reduction_ne_zero {b : MvPolynomial (Fin j) R} (h
   rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply]
   exact (residue_eq_zero_iff _).2 (h α)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_gaussPoint {x : K} (hx : x ∈ R) : algebraMap K (RationalFunctionField K j) x ∈ gaussPoint (j := j) R := by
   rw [algebraMap_eq_evalPolynomial_div hx]; exact div_mem_gaussPoint R (reduction_one_ne_zero R)
 

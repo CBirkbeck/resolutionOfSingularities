@@ -155,6 +155,7 @@ theorem eq_localizationAt_comapMaximalIdeal {A R : Subalgebra k K} (hR : IsLocal
     have hu : IsUnitIn R (b : K) := by by_contra h'; exact hb ((mem_comapMaximalIdeal_iff hA.1 hR _).2 h')
     rw [div_eq_mul_inv]; exact mul_mem (hA.1 a.2) hu.2.2
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_iff {A R : Subalgebra k K} : R ∈ spec A ↔ IsLocalSubalgebra R ∧ IsLocalizationOf A R := by
   constructor
   · rintro ⟨p, hp, rfl⟩; exact ⟨isLocalSubalgebra_localizationAt hp, isLocalizationOf_localizationAt hp⟩
@@ -329,6 +330,7 @@ theorem isNoetherianRing_and_isIntegrallyClosed_of_isNormalAffineChart [IsNoethe
   have ft : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hfg
   exact ⟨Algebra.FiniteType.isNoetherianRing k A, isFractionRing_of_isFractionField hfr, isIntegrallyClosed_of_isNormal (isFractionRing_of_isFractionField hfr) hn, ft⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_and_isNormal_of_isChartPoint [IsNoetherianRing k] {R : Subalgebra k K} (h : IsChartPoint R) : IsLocalSubalgebra R ∧ IsNormal R ∧ IsFractionField R ∧
     IsNoetherianRing R ∧ IsFractionRing R K ∧ IsIntegrallyClosed R ∧ Algebra.EssFiniteType k R := by
   obtain ⟨A, hA, p, hp, rfl⟩ := h

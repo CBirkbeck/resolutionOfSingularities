@@ -16,6 +16,7 @@ theorem continuousNormsFiniteCenters_of_cubeGaussPoints (hL : Cubes.LocalAlgebra
   · intro s hs
     exact GaussNormsContinuousAndCentersFinite.finite_setOf_isModelCenter_radiusBox hL hCubeGradingDetermined A B i ι v N hcube η hη ζ hG s hs
 
+omit [Desingularization.PerfectBaseField k] in
 theorem cubeRelabelling_of_cubeGradingDetermined (hL : Cubes.LocalAlgebraInputs k) (hDeformationExtensionProperties : BallFamilies.DeformationExtensionProperties k) (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) : CubeRelabelling k := by
   intro A B i ι _ v N hcube B' i' ι' _ v' e hcube'
   obtain ⟨κ, hi, hv⟩ :=

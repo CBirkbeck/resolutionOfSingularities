@@ -72,7 +72,9 @@ lemma isStable_sumTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ 
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_radicalSumIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalSumIdeal s g₁ g₂ ν D d) := isStable_rangeSum C (isStable_sumTerm C S) ν
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_radicalPowIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalPowIdeal s g₁ g₂ ν D d) := isStable_powIdeal C (isStable_radicalSumIdeal C S) _
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_denomTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) :
     A.IsStable (denomTerm D (fun n => partialDegreeSum d ν - d n) s g₂ (radicalSumIdeal s g₁ g₂ ν D d) ν ν.factorial n) :=
   isStable_mulIdeal C (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_radicalSumIdeal C S) _)
@@ -143,6 +145,7 @@ lemma isMaxOfRange_idealNorm_radicalDenomIdeal (L : CommutativeAlgebraHypotheses
     (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) S.h2 hx).2.2.1, (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_radicalSumIdeal C S) S.h2 hx).2.2.1,
     (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _) hx).1, idealNorm_mulIdeal_powIdeal_eq_maxDerivNorm L C S hx hG hn, (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L S.h2 S.h2 hx).2.2.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_radicalPowIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space) :
     A.idealNorm (radicalPowIdeal s g₁ g₂ ν D d) x = A.idealNorm (radicalSumIdeal s g₁ g₂ ν D d) x ^ ν.factorial :=
   (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_radicalSumIdeal C S) (isStable_radicalSumIdeal C S) hx).2.2.1 _

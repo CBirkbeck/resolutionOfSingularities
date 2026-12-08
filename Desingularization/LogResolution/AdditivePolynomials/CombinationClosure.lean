@@ -31,6 +31,7 @@ variable {d : K' →+* K'} (hd : IsIsometricOnCombinations (L := L) d)
 noncomputable def combinationMap (L : Subring P) (d : K' →+* K') : combinationSubring K' L → P := fun x => mapCoeffsOnCombination L d x.1
 
 include hd in
+omit [IsUltrametricDist P] in
 lemma uniformContinuous_combinationMap : UniformContinuous (combinationMap L d) := by
   refine Isometry.uniformContinuous (Isometry.of_dist_eq fun x y => ?_)
   rw [Subtype.dist_eq, dist_eq_norm, dist_eq_norm, combinationMap, combinationMap, ← mapCoeffsOnCombination_sub hd x.2 y.2,

@@ -21,6 +21,7 @@ theorem preservesValuation_of_norm_apply_eq {L : IntermediateField k Ω} {P : L 
   change ‖P x‖₊ = ‖(x : Ω)‖₊
   exact NNReal.eq (by simpa using h x)
 
+omit [IsUltrametricDist Ω] in
 theorem adjoinTuple_algHom_ext {P Q : adjoinTuple K a →ₐ[k] Ω} (hK : ∀ f : K, P (baseInclusion K a f) = Q (baseInclusion K a f))
     (ha : ∀ i, P ⟨a i, mem_adjoinTuple K a i⟩ = Q ⟨a i, mem_adjoinTuple K a i⟩) : P = Q :=
   algHom_ext_of_eq_on_tuple (le_sup_left : K ≤ adjoinTuple K a) (mem_adjoinTuple K a) le_rfl hK ha

@@ -39,6 +39,7 @@ theorem span_le_gaussExtendIdeal (J : Ideal R) :
   rintro _ ⟨_, ⟨i, hi, rfl⟩, rfl⟩
   exact ⟨C i, 1, reduction_one_ne_zero R, Ideal.mem_map_of_mem _ hi, by rw [map_one, div_one, evalPolynomial_C]⟩
 
+omit [FaithfulSMul k K] in
 theorem coeff_mem_of_evalPolynomial_mem_spanIn (J : Ideal R) (F : MvPolynomial (Fin j) R)
     (h : evalPolynomial R F ∈ spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (J : Set R)))) (α : Fin j →₀ ℕ) :
     F.coeff α ∈ J := by

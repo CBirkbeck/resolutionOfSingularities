@@ -199,6 +199,7 @@ lemma derivativeDefect_coordinate (b m : Fin j) : derivativeDefect G b (G.u m) =
   · rw [ite_eq_right, ite_eq_right h, map_zero, sub_zero]
     intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
 
+omit [PerfectRing P p] in
 lemma derivativeDefect_prod_pow (b : Fin j) (e : Fin j → ℕ) : derivativeDefect G b (∏ m, G.u m ^ e m) = 0 := by
   refine Finset.prod_induction _ (fun x => derivativeDefect G b x = 0) (fun x y hx hy => ?_) (derivativeDefect_one G b)
     (fun m _ => ?_)

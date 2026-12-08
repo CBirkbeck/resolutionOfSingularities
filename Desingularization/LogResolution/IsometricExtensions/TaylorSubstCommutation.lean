@@ -49,6 +49,7 @@ lemma taylorThenSubstDeck_coordinate_eq (m : Fin j) : taylorThenSubstDeck G hρ0
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, taylorDeck]
   ring
 
+omit [Fact (Nat.Prime p)] [CharP P p] [PerfectRing P p] in
 lemma taylorThenSubstDeck_prod_coordinate_pow_eq (K : Fin j → Fin p) :
     taylorThenSubstDeck G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) = substThenTaylor G hρ0 hρ1 hδ hd (∏ m, G.u m ^ (K m : ℕ)) := by
   simp only [map_prod, map_pow, taylorThenSubstDeck_coordinate_eq G hρ0 hρ1 hδ hd]

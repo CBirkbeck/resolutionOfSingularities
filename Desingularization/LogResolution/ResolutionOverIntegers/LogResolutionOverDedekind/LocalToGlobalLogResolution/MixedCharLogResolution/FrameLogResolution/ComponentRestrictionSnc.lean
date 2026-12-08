@@ -43,6 +43,7 @@ theorem componentRestrictionSnc_of_pullbackAlongIsCoherentCosupported (hN : Resi
   · intro C hC
     exact isTubeNeighborhood_componentPart hN hQ F hF D hD hDS hW hOD hρ hFH hVW hNV C hC
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem componentRestrictionSnc_of_residueImageNormalOverBoundary (hN : ResidueImageIntegrallyClosedOffBoundary.{u} p) (hS : ResidueImageNormalOverBoundary.{u} p) (hT : TraceDivisorsSncOverBoundary.{u} p) : ComponentRestrictionSnc.{u} p :=
   componentRestrictionSnc_of_pullbackAlongIsCoherentCosupported p hN hS (pullbackAlongIsCoherentCosupported p) hT
 

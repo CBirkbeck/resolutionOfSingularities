@@ -44,6 +44,7 @@ theorem exists_localPresentation_lift (hB : SubalgebraSpecProperties k) (hV : Va
 end StrictlyStableIntegralClosure
 
 open Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.StrictlyStableIntegralClosure in
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem descentIdealPreserved_of_chainProperties (hB : SubalgebraSpecProperties k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hN : NormalizedBlowupProperties k) (hIc : IntegralClosureProperties k) (hChF : ChainProperties k)
     (hSt : StabilityProperties k) (hCF : CubeProperties k) (hQU : QuotientOpenLiesOver k) : DescentIdeals.DescentIdealPreserved k := by
   intro A B i μ N M a b Ξ hc hM ha hb hΞ R hR p hp h hh d

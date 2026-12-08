@@ -153,6 +153,7 @@ lemma exponentOfFin_sub_ne_smul_of_ne {q : ℕ} {I J : Fin n → Fin q} (h : I �
     Nat.mod_eq_of_lt (I m).isLt] at h4
   exact hm (Fin.ext h4.symm)
 
+omit [IsUltrametricDist P] in
 lemma coeff_sumMonomialMulPow (e : ℕ) (h : (Fin n → Fin (p ^ e)) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (J : Fin n → Fin (p ^ e))
     (L : Fin n →₀ ℕ) : coeff (exponentOfFin J + p ^ e • L) (sumMonomialMulPow (p ^ e) h) = coeff L (h J) ^ p ^ e := by
   rw [sumMonomialMulPow, map_sum, Finset.sum_eq_single J]

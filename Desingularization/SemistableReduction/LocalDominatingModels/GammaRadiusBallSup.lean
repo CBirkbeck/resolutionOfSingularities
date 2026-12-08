@@ -142,6 +142,7 @@ theorem maxDerivNorm_eq_ballSup_one_congr {J J' : Desingularization.LogRegularMo
   refine forall_congr' fun r => forall_congr' fun h0 => forall_congr' fun h1 => ?_
   rw [hB r h0 h1, hB 1 zero_le_one le_rfl]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gammaRadius_eq_of_ballSup_eq {J J' : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (hJ' : A.F.IsAdmissibleIdeal A.space J')
     (hB : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ballSup A.F s J r w = ballSup A.F s J' r w) (ν : ℕ) (hν : 1 ≤ ν)
     (hord : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w) :

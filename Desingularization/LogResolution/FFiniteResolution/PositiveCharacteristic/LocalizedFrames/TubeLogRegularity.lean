@@ -76,6 +76,7 @@ theorem ballSup_pullbackIdeal_le (L : CommutativeAlgebraHypotheses k) (Fm : Fami
     _ = A.idealNorm c w' * (η.v T) ^ e := hnumA.2.2.2.2.1
     _ = A.idealNorm c w₀ * u.v T ^ e := by rw [ec, hT]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem maxDerivNorm_pred_eq_ballSup_one (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ : c₁.IsStableIdeal C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter C σ u) :
