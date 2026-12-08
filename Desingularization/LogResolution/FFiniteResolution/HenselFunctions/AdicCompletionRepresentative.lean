@@ -87,7 +87,7 @@ theorem exists_eq_zero_of_newton_estimate [IsAdicComplete J C] {m : ℕ} (H : (F
       ∀ i, (H w i - (M *ᵥ w) i) - (H w' i - (M *ᵥ w') i) ∈ J ^ (n + 1)) :
     ∃ w : Fin m → C, (∀ i, w i ∈ J) ∧ H w = 0 := by
   have hdet : IsUnit M.det := by
-    have := (Ideal.mem_jacobson_bot.mp (IsAdicComplete.le_jacobson_bot (I := J) hu)) 1
+    have := (Ring.mem_jacobson_iff.mp (IsAdicComplete.le_jacobson (I := J) hu)) 1
     simp only [mul_one, sub_add_cancel] at this
     exact isUnit_of_mul_isUnit_right this
   let E : (Fin m → C) → (Fin m → C) := fun w i => H w i - (M *ᵥ w) i

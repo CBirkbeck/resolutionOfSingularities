@@ -19,8 +19,7 @@ theorem moduleFinite_tensor_ideal (A : Type u) (B : Type v) (M : Type w) [CommRi
   let φ : (Fin k → M) →ₗ[B] M ⊗[A] J := ∑ i, (ℓ (s i)) ∘ₗ LinearMap.proj i
   refine Module.Finite.of_surjective φ ?_
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, map_zero _⟩
+  induction z using TensorProduct.inductionOn with
   | tmul m j =>
     have hj : j ∈ Submodule.span A (Set.range s) := hs ▸ Submodule.mem_top
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun A).mp hj
@@ -106,8 +105,7 @@ theorem mem_pow_smul_top_of_rTensor_eq_zero (hT : Function.Injective (I.subtype.
     obtain ⟨j', hj', hj'e⟩ := h2
     rwa [show j' = j from Subtype.ext hj'e] at hj'
   clear hx h1
-  induction y using TensorProduct.induction_on with
-  | zero => simp
+  induction y using TensorProduct.inductionOn with
   | tmul j m0 =>
     rw [LinearMap.rTensor_tmul, Submodule.subtype_apply]
     have := Submodule.mem_map_of_mem (f := (TensorProduct.mk A J M).flip m0) (hJm j j.2)

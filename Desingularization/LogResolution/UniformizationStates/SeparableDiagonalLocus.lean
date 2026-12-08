@@ -23,8 +23,7 @@ theorem apply_nonneg_of_mem_tensorSpectrum {x : N ⊗[C] N → ℝ} (hx : x ∈ 
   exact h1
 
 theorem exists_forall_mem_tensorSpectrum_le (z : N ⊗[C] N) : ∃ M : ℝ, ∀ x ∈ tensorSpectrum C N N, x z ≤ M := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun x hx => (apply_zero_of_mem_tensorSpectrum hx).le⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b => exact ⟨‖a‖ * ‖b‖, fun x hx => (hx.2.2 a b).le⟩
   | add y z hy hz =>
     obtain ⟨M₁, h₁⟩ := hy

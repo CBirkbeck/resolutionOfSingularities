@@ -23,8 +23,7 @@ theorem flatOfFlatModRegularElement : Desingularization.LogResolution.ExistenceO
       TensorProduct.lift ((LinearMap.lsmul R S).comp (Ideal.span {x}).subtype) (g.rTensor S w) =
         algebraMap R S x * TensorProduct.lid R S w := by
     intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
+    induction w using TensorProduct.inductionOn with
     | tmul r s => simp [g, Algebra.smul_def, map_mul, mul_comm, mul_left_comm]
     | add a b ha hb => rw [map_add, map_add, ha, hb, map_add, mul_add]
   intro z1 z2 hz

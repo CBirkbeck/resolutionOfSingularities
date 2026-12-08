@@ -62,8 +62,7 @@ theorem productMap_injective [IsAlgClosed K] (f : P →ₐ[K] κ) (g : Q →ₐ[
     simpa [r] using congrArg (Algebra.TensorProduct.productMap f g) h)
   refine injective_of_indep_image _ (z := l '' u ∪ r '' w) (fun x => ?_) ?_ ?_
   · rw [← coe_closureSubalgebra, SetLike.mem_coe]
-    induction x using TensorProduct.induction_on with
-    | zero => exact zero_mem _
+    induction x using TensorProduct.inductionOn with
     | add a b ha hb => exact add_mem ha hb
     | tmul p q =>
       have : p ⊗ₜ[K] q = l p * r q := by simp [l, r]

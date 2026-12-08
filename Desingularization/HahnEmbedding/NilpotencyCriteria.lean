@@ -28,7 +28,7 @@ lemma top_le_of_le_sup_range_nilpotent {V : Type*} [AddCommGroup V] {s : Set (Mo
         obtain ⟨w, hw, _, ⟨b, rfl⟩, rfl⟩ := Submodule.mem_sup.1 (h1 (Submodule.mem_top (x := a)))
         obtain ⟨w', hw', c, rfl⟩ := ihk b
         refine ⟨w + T w', add_mem hw (hW T (mem_insert _ _) ⟨w', hw', rfl⟩), c, ?_⟩
-        rw [pow_succ', map_add, add_assoc, Module.End.mul_apply]
+        rw [pow_succ', map_add, add_assoc, mul_apply_eq_comp]
     obtain ⟨k, hk⟩ := hn T (mem_insert _ _)
     intro a _
     obtain ⟨w, hw, b, rfl⟩ := h2 k a
@@ -62,7 +62,7 @@ lemma eq_bot_of_le_closure_commutator {Q : Type*} [Group Q] {p m : ℕ} (hp : p.
   have h0 : ((p : ℕ) : Module.End ℤ (Additive A)) ^ m = 0 := by
     rw [← Nat.cast_pow]
     refine LinearMap.ext fun a => ?_
-    rw [Module.End.natCast_apply, LinearMap.zero_apply]
+    rw [natCast_apply_eq_smul, LinearMap.zero_apply]
     apply Additive.toMul.injective
     rw [toMul_nsmul]
     exact Subtype.ext (hexp _)

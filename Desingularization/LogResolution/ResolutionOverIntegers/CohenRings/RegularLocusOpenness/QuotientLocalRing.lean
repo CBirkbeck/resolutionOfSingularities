@@ -66,20 +66,17 @@ theorem injective_lift_lsmul_of_isSMulRegular [IsNoetherianRing A] [Module.Flat 
       simp [π, μ]
   have nat1 : ∀ s, uM (π.lTensor I s) = π (uB s) := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
+    induction s using TensorProduct.inductionOn with
     | tmul a b => simp [uM, uB, π]
     | add x y hx hy => simp only [map_add, hx, hy]
   have nat2 : ∀ s, uB (μ.lTensor I s) = μ (uB s) := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
+    induction s using TensorProduct.inductionOn with
     | tmul a b => simp [uB, μ]
     | add x y hx hy => simp only [map_add, hx, hy]
   have hrange : ∀ s, uB s ∈ J := by
     intro s
-    induction s using TensorProduct.induction_on with
-    | zero => simp
+    induction s using TensorProduct.inductionOn with
     | tmul a b =>
       simp only [uB, lift.tmul, LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.lsmul_apply]
       rw [Algebra.smul_def]

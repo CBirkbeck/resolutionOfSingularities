@@ -78,7 +78,7 @@ theorem exists_letterChainState_of_isActionExtension {j0 jt : 𝒜.ι} {m : ℕ}
       refine hT.2.1 _ (hS.pts π hπ σ hσ) _ fun i => ?_
       simp only [hpdef, nextLetterParameter]
       rw [norm_mul, norm_mul]
-      refine (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ ?_ (norm_nonneg _) (Desingularization.HenselianFunctions.IsHenselianFunction.norm_sub_lt_one_and_norm_le_one haU _ hadm).2)).trans ?_
+      refine (mul_le_of_le_one_left (norm_nonneg _) ((mul_le_of_le_one_left (norm_nonneg _) ?_).trans (Desingularization.HenselianFunctions.IsHenselianFunction.norm_sub_lt_one_and_norm_le_one haU _ hadm).2)).trans ?_
       · simpa [Desingularization.HenselianFunctions.evalPoint] using (hπ.2.1 r).1
       · have : (Desingularization.HenselianFunctions.evalPoint π σ) (∑ l, ((w i l : ℤ) : MvPolynomial (Fin m) (𝒜.R jt)) * X l) =
             ∑ l, ((w i l : ℤ) : F) * σ l := by

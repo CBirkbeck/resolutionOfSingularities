@@ -128,7 +128,7 @@ theorem derivation_eq_zero_of_isSeparable_of_generators (hK1 : IntermediateField
     (IntermediateField.algebra_adjoin_le_adjoin k _).trans hK1
   have hA := derivation_eq_zero_of_generators_eq_zero D hAK (by rintro _ ⟨j, rfl⟩; exact hD j _)
   refine (Desingularization.SemistableReduction.ImmediateExtensions.DerivationBound.exists_extend_and_ext_of_isSeparable hK1 hs).2 D 0 fun a => ?_
-  rw [Derivation.zero_apply]
+  rw [zero_apply]
   obtain ⟨g, hg, h, hh, e⟩ := IntermediateField.mem_adjoin_iff_div.1 a.2
   by_cases h0 : h = 0
   · have : (⟨a, hK1 a.2⟩ : K) = 0 := Subtype.ext (by rw [e, h0, div_zero]; rfl)

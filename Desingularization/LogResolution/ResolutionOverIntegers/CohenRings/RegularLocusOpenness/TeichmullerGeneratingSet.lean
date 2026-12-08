@@ -39,8 +39,7 @@ theorem constantCoeffSurjectiveOnSubrings_of_isTeichmullerGeneratingSet (hG : Is
       exact h2 (Subring.mem_top a)
     obtain ⟨ρ, hρ, hbij⟩ := hR
     obtain ⟨t, rfl⟩ := hbij.2 c
-    induction t using TensorProduct.induction_on with
-    | zero => rw [map_zero]; exact K.zero_mem
+    induction t using TensorProduct.inductionOn with
     | tmul b a =>
       have key : ∀ a : A, ρ (b ⊗ₜ[A] (a : FrobeniusTwist p A)) ∈ K := by
         intro a

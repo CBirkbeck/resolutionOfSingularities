@@ -296,8 +296,8 @@ private theorem ideal_eq_span_of_residue_span (k : Type*) [CommRing k] (A : Type
         rw [hcon]; exact Submodule.mem_top
       have hz : (1 : A) = 0 := by simp at hmem1
       exact one_ne_zero hz
-    exact Submodule.le_of_le_smul_of_le_jacobson_bot hJfg
-      (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge hstep
+    exact Submodule.le_of_le_smul_of_le_jacobson hJfg
+      (((IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge).trans_eq Ideal.jacobson_bot) hstep
   · rw [Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     exact hxJ i

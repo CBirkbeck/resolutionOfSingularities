@@ -27,8 +27,7 @@ theorem funext_tmul_of_map_add {M : Type u} [AddCommGroup M] {f g : A âŠ—[C] B â
   have f0 : f 0 = 0 := by have := hf 0 0; simp at this; exact this
   have g0 : g 0 = 0 := by have := hg 0 0; simp at this; exact this
   funext t
-  induction t using TensorProduct.induction_on with
-  | zero => rw [f0, g0]
+  induction t using TensorProduct.inductionOn with
   | tmul a b => exact h a b
   | add s t hs ht => rw [hf, hg, hs, ht]
 

@@ -112,7 +112,7 @@ theorem exists_monic_aeval_eq_zero_of_mul_mem_span {B A : Type u} [CommRing B] [
         rw [pow_succ, ← mul_assoc, map_mul, aeval_X]
       have e2 : aeval f (C a * X ^ (n + 1)) = aeval f (C a * X ^ n) * f := by
         rw [pow_succ, ← mul_assoc, map_mul, aeval_X]
-      rw [e1, Module.End.mul_apply, ih, hLf, e2, mul_assoc]
+      rw [e1, mul_apply_eq_comp, ih, hLf, e2, mul_assoc]
   refine ⟨p, hpm, ?_⟩
   have := key p ⟨1, h1⟩
   rw [hp, LinearMap.zero_apply, mul_one] at this

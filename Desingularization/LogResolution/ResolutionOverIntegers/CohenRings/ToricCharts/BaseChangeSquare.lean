@@ -59,8 +59,7 @@ theorem tensorProduct_equiv_of_baseChange_square {K K' S A A' B' : Type*} [CommR
     intro z
     obtain ⟨x, rfl⟩ := hrho z
     rw [hInv]
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul a s =>
       rw [hg0, hFwd, hsplit, map_mul, hκ, hpsi]
     | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
@@ -79,8 +78,7 @@ theorem tensorProduct_equiv_of_baseChange_square {K K' S A A' B' : Type*} [CommR
       rfl
   have hIF : ∀ t, Inv (Fwd t) = t := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
+    induction t using TensorProduct.inductionOn with
     | tmul a b =>
       rw [hFwd, map_mul, hIpsi, ← RingHom.comp_apply Inv phi2, hIphi,
         Algebra.TensorProduct.includeLeftRingHom_apply, ← hsplit']
@@ -118,8 +116,7 @@ theorem flat_formallyEtale_and_mem_closure_of_baseChange_square {K K' S A A' B' 
     exact RingHom.FormallyEtale.comp (RingHom.formallyEtale_algebraMap.mpr inferInstance)
       (FaceRetraction.formallyEtale_of_bijective _ hE)
   · obtain ⟨t, rfl⟩ := hE.2 z
-    induction t using TensorProduct.induction_on with
-    | zero => rw [map_zero]; exact zero_mem _
+    induction t using TensorProduct.inductionOn with
     | tmul a b => rw [hEt]; exact AddSubmonoid.subset_closure ⟨(a, b), rfl⟩
     | add x y hx hy => rw [map_add]; exact add_mem hx hy
 

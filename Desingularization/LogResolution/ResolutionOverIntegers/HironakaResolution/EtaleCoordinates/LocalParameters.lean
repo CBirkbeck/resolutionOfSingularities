@@ -17,8 +17,7 @@ private theorem one_tmul_residueField_surjective (A : Type*) [CommRing A] [IsLoc
     (M : Type*) [AddCommGroup M] [Module A M] :
     Function.Surjective (fun x : M => (1 : IsLocalRing.ResidueField A) ⊗ₜ[A] x) := by
   intro z
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a x =>
       obtain ⟨a₀, rfl⟩ := IsLocalRing.residue_surjective a
       refine ⟨a₀ • x, ?_⟩

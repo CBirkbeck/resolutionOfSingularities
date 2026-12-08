@@ -17,8 +17,7 @@ theorem finite_tensorProduct_map (C B K N' : Type u) [Field C] [Field B] [Field 
   rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, eq_top_iff]
   intro z hz
   clear hz
-  induction z using TensorProduct.induction_on with
-  | zero => exact zero_mem _
+  induction z using TensorProduct.inductionOn with
   | tmul k n =>
     have hk := e.sum_repr k
     rw [← hk, TensorProduct.sum_tmul]

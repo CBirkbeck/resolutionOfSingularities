@@ -17,8 +17,7 @@ lemma tensorLiftTangent_tmul (c : P) (h : K) : tensorLiftTangent T (c ⊗ₜ h) 
   simp [tensorLiftTangent, Algebra.smul_def]
 
 lemma isBdd_tensorLiftTangent (x : P ⊗[k] K) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (tensorLiftTangent T x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simpa using Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
+  induction x using TensorProduct.inductionOn with
   | tmul c h =>
     rw [tensorLiftTangent_tmul]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul c (isBounded_tangent T h)
@@ -59,15 +58,13 @@ lemma norm_tensorToField_tensorCongrLeft (g : P ≃ₐ[k] P) (hW : PreservesSupN
 omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_mul (g g' : P ≃ₐ[k] P) (x : P ⊗[k] K) :
     tensorCongrLeft (g * g') x = tensorCongrLeft g (tensorCongrLeft g' x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul c h => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
 omit [IsUltrametricDist P] in
 lemma tensorCongrLeft_one (x : P ⊗[k] K) : tensorCongrLeft (1 : P ≃ₐ[k] P) x = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul c h => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 end

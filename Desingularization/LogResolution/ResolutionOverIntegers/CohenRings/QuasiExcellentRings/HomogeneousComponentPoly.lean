@@ -163,7 +163,7 @@ theorem gradedCompletionIsDomain : GradedCompletionIsDomain.{u} := by
     have h2 := homogeneousComponentPoly_mem_of_mem_map I hI h1 0
     rw [show (1 : MvPowerSeries (Fin N) A) = ((1 : MvPolynomial (Fin N) A) : MvPowerSeries (Fin N) A) from
       MvPolynomial.coe_one.symm, homogeneousComponentPoly_coe, MvPolynomial.homogeneousComponent_zero] at h2
-    simp only [MvPolynomial.coeff_zero_one, map_one] at h2
+    simp only [AddMonoidAlgebra.coeff_one_zero, map_one] at h2
     exact hP.ne_top ((Ideal.eq_top_iff_one I).2 h2)
   · by_contra hcon
     push Not at hcon

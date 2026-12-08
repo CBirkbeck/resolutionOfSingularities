@@ -24,8 +24,7 @@ theorem tensorSpectrum_nonneg {x : N ⊗[C] N → ℝ} (hx : x ∈ tensorSpectru
   exact h1
 
 theorem tensorSpectrum_bddAbove (z : N ⊗[C] N) : ∃ M : ℝ, ∀ x ∈ tensorSpectrum C N N, x z ≤ M := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun x hx => (tensorSpectrum_apply_zero hx).le⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b => exact ⟨‖a‖ * ‖b‖, fun x hx => (hx.2.2 a b).le⟩
   | add y z hy hz =>
     obtain ⟨M₁, h₁⟩ := hy

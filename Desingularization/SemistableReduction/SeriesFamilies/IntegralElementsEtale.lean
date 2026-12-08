@@ -29,8 +29,7 @@ theorem exists_eq_tmul_of_isIntegral_of_smooth [IsIntegrallyClosed P] [Algebra.S
       ((TensorProduct.toIntegralClosure P B (FractionRing P) z : integralClosure B (B ⊗[P] FractionRing P)) :
         B ⊗[P] FractionRing P) = b ⊗ₜ 1 := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction z using TensorProduct.inductionOn with
     | tmul b c =>
       obtain ⟨p, hp⟩ := IsIntegrallyClosed.isIntegral_iff.mp c.2
       refine ⟨p • b, ?_⟩

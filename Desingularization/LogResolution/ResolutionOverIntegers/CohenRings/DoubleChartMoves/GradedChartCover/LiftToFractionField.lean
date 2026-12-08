@@ -37,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     {U : PointSpace Λ K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) [Nontrivial c.S] : Function.Injective c.fch.ι := by
   have : IsNoetherianRing c.A := isNoetherianRing_of_fg c.chart.1
   have hcc : IsAdicComplete c.C.completionIdeal c.S := c.C.complete
-  have hj := IsAdicComplete.le_jacobson_bot c.C.completionIdeal
+  have hj := IsAdicComplete.le_jacobson c.C.completionIdeal
   have hne : Ideal.span {∏ i, c.xA i ^ c.C.α i} ≠ ⊤ := by
     intro h
     have h1 := c.fch.hπ
@@ -52,7 +52,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have h1 : (1 : c.S) ∈ c.C.completionIdeal := by
       have : (1 : c.S) = y * c.C.monomial - z * c.C.definingEquation p := by rw [hz]; ring
       rw [this]; exact Ideal.sub_mem _ (Ideal.mul_mem_left _ _ hx) (Ideal.mul_mem_left _ _ hF)
-    have := Ideal.mem_jacobson_bot.1 (hj h1) (-1)
+    have := Ring.mem_jacobson_iff.1 (hj h1) (-1)
     simp at this
   rw [injective_iff_map_eq_zero]
   intro a ha

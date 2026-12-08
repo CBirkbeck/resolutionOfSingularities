@@ -882,7 +882,7 @@ theorem exists_orthonormal_family_dense_of_sphericallyComplete {p : ℕ} [hp : F
   have hg1 : ∀ k, ‖g k‖ ≤ 1 := by
     intro k
     simp only [g, gx, norm_mul]
-    exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans (mul_le_one₀ (norm_digitMonomial_le_one hu _) (norm_nonneg _) (norm_wMonomial_le_one hw.1 _))
+    exact (mul_le_of_le_one_left (by positivity) (hBD.1 _).2).trans ((mul_le_of_le_one_left (norm_nonneg _) (norm_digitMonomial_le_one hu _)).trans (norm_wMonomial_le_one hw.1 _))
   have hsum : ∀ c : Fin N → E, ∑ k, c k * g k = ∑ x : ι, c (eq x) * gx x := by
     intro c
     rw [← eq.sum_comp]

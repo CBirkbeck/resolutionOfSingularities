@@ -10,8 +10,7 @@ theorem D_eq_zero_of_isRelativelyPerfect {A : Type*} {B : Type*} [CommRing A] [C
     (h : IsRelativelyPerfect p A B) (b : B) : KaehlerDifferential.D A B b = 0 := by
   obtain ⟨ρ, hρ, hbij⟩ := h
   obtain ⟨x, rfl⟩ := hbij.2 b
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul b' a =>
     have key : ∀ a : A, KaehlerDifferential.D A B (ρ (b' ⊗ₜ[A] (a : FrobeniusTwist p A))) = 0 := by
       intro a
@@ -79,8 +78,7 @@ theorem exists_lift_of_sq_eq_bot {A : Type*} {B : Type*} [CommRing A] [CommRing 
   let g₀ : B →+* C := Ψ'.comp e.symm.toRingHom
   have hmk : ∀ x : B ⊗[A] FrobeniusTwist p A, Ideal.Quotient.mk J (Ψ' x) = f (ρ x) := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => rw [map_zero, map_zero, map_zero, map_zero]
+    induction x using TensorProduct.inductionOn with
     | tmul b a =>
       have key : ∀ a : A, Ideal.Quotient.mk J (Ψ' (b ⊗ₜ[A] (a : FrobeniusTwist p A))) =
           f (ρ (b ⊗ₜ[A] (a : FrobeniusTwist p A))) := by

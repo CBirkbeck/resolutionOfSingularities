@@ -107,8 +107,7 @@ theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Pri
   show ‖Φ (tensorProductMap j z)‖ = x z
   rw [← hψ, ← he₀, ← hf₂, ← hh₂]
   congr 1
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b =>
     rw [tensorProductMap_tmul]

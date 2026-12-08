@@ -36,8 +36,7 @@ theorem mul_ne_zero_of_finiteType [IsAlgClosed K] [IsDomain P] [IsDomain Q] [Alg
     Algebra.TensorProduct.productMap ((Algebra.ofId K Q).comp χ) (AlgHom.id K Q)
   have key : ∀ z i, b.repr (θ z) i = χ (B.repr z i) := by
     intro z i
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add a b ha hb => simp [ha, hb]
     | tmul p q =>
       simp only [θ, B, Algebra.TensorProduct.productMap_apply_tmul,
@@ -57,8 +56,7 @@ theorem mul_ne_zero_of_finiteType [IsAlgClosed K] [IsDomain P] [IsDomain Q] [Alg
 theorem exists_finset_mem_range_tensorProduct_map (x : P ⊗[K] Q) : ∃ s : Finset P, ∀ S : Subalgebra K P,
     (s : Set P) ⊆ S → ∃ z, Algebra.TensorProduct.map S.val (AlgHom.id K Q) z = x := by
   classical
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨∅, fun S _ => ⟨0, by simp⟩⟩
+  induction x using TensorProduct.inductionOn with
   | tmul p q => exact ⟨{p}, fun S h => ⟨(⟨p, h (by simp)⟩ : S) ⊗ₜ q, by simp⟩⟩
   | add a b ha hb =>
     obtain ⟨s, hs⟩ := ha

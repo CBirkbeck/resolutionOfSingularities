@@ -270,8 +270,7 @@ theorem exists_mem_tensorSpectrum_comp_eq {R Ω : Type u} [Field R] [NormedField
       rw [hΨ, norm_mul, hH₁, hH₂]⟩, ?_⟩
   funext z
   have key : Ψ (φ z) = d (ψ z) := by
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul a b =>
       rw [hφ, hΨ, h₁, h₂, ← map_mul, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
         one_mul]
@@ -472,8 +471,7 @@ theorem exists_tensorSpectrum_lift_of_mem_separableDiagonalLocus_charZero [CharP
   show ‖Φ (tensorProductMap j z)‖ = x z
   rw [← hψ, ← he₀, ← hf₂, ← hh₂]
   congr 1
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul a b =>
     rw [tensorProductMap_tmul]

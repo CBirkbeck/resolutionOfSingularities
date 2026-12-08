@@ -66,7 +66,7 @@ theorem isSeparable_sup_adjoin_of_dense {k : Type u} [Field k] [Desingularizatio
     have h0 := derivation_eq_zero_of_dense w hDE L M hLM ML hMLM hT hMsep hMh F0 hF0M hd Dk hDM hD0
     ext y
     have := congrArg (fun D' : Derivation k M Ω => D' ⟨y.1, y.2⟩) h0
-    rw [Derivation.zero_apply] at this ⊢
+    rw [zero_apply] at this ⊢
     exact this
   have : Algebra.EssFiniteType k ML := Algebra.EssFiniteType.comp k L ML
   let e : ML ≃ₐ[k] M' :=

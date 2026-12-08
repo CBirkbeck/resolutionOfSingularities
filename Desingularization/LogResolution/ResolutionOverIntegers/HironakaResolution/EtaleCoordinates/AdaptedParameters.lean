@@ -340,8 +340,8 @@ private theorem exists_local_parameters (k : Type*) [CommRing k] (A : Type*) [Co
       have hmem1 : (1 : A) ∈ (⊥ : Ideal A) := by
         rw [hcon]; exact Submodule.mem_top
       simp at hmem1
-    exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge hstep
+    exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge).trans_eq Ideal.jacobson_bot) hstep
 
 private theorem residue_det_ne_zero_of_basis_tmul {A : Type*} [CommRing A] [IsLocalRing A]
     {M : Type*} [AddCommGroup M] [Module A M] {ι : Type*} [Fintype ι] [DecidableEq ι]

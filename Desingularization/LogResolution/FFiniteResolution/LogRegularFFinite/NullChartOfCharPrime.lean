@@ -569,7 +569,7 @@ theorem exists_localPresentation_isAdaptedToChart_normalization (p : ℕ) [Fact 
       · intro d; rw [hPc]; split_ifs
         · exact hCoef f hf d
         · exact nO.zero_mem
-      · exact MvPolynomial.coeff_zero_one
+      · exact AddMonoidAlgebra.coeff_one_zero
       · intro β
         show (if β.degree < 2 * n then 0 else coeff β F / lam ^ n) ∈ nO
         split_ifs with h

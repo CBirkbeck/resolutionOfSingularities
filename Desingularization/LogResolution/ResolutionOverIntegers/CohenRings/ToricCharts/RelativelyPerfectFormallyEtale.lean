@@ -40,8 +40,7 @@ theorem isRelativelyPerfect_of_formallyEtale (hER : EtaleRadicialAlgebraMapBijec
     (by simpa using congrArg ρ h), fun h => by rw [← map_natCast σ, (CharP.cast_eq_zero_iff B p n).mpr h, map_zero]⟩⟩
   have h2 : σ.comp ρ = frobenius (TensorProduct A (FrobeniusTwist p A) B) p := by
     refine RingHom.ext fun z => ?_
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | add x y hx hy => simp only [RingHom.comp_apply, map_add] at hx hy ⊢; rw [hx, hy]
     | tmul x b =>
       let a : A := x

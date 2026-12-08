@@ -61,6 +61,6 @@ theorem henselLemmaForSystems : HenselLemmaForSystems := by
       (Ideal.pow_le_pow_right (Nat.le_succ n) ((hy n).1 i))
     refine SModEq.sub_mem.2 ?_
     simpa using h1
-  · exact isUnit_of_sub_mem (IsAdicComplete.le_jacobson_bot I) hd (det_jacobian_sub_mem I G y₀ L hL0)
+  · exact isUnit_of_sub_mem (((IsAdicComplete.le_jacobson I)).trans_eq Ideal.jacobson_bot.symm) hd (det_jacobian_sub_mem I G y₀ L hL0)
 
 end Desingularization.HenselianFunctions

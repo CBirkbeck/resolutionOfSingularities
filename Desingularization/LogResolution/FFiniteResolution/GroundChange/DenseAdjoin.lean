@@ -94,7 +94,7 @@ theorem isWound_image_linearSubst_diagonal {κ : Type u} [Field κ] (d : Fin m �
     rw [hent, Polynomial.mul_coeff_zero, Polynomial.mul_coeff_zero, this]
     rw [Matrix.one_apply]
     split_ifs with hal
-    · subst hal; rw [mul_one, ← Polynomial.mul_coeff_zero, hinv, Polynomial.coeff_one_zero]
+    · subst hal; rw [mul_one, ← Polynomial.mul_coeff_zero, hinv, AddMonoidAlgebra.coeff_one_zero]
     · rw [mul_zero, zero_mul]
   have h1 := hW γ' hStab h0'
   refine Matrix.ext fun a l => ?_

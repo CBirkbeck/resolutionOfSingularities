@@ -45,8 +45,7 @@ theorem includeMonoidAlgebra_single_inclusion (q : Q) : includeMonoidAlgebra T h
 theorem toricTensor_induction_on {P : ToricTensor T hQ → Prop} (h0 : P 0) (hm : ∀ m a, P (includeMonoidAlgebra T hQ m * includeChart T hQ a))
     (hadd : ∀ x y, P x → P y → P (x + y)) (x : ToricTensor T hQ) : P x := by
   let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ); let := (monoidAlgebraLift (monomialHom T)).toAlgebra
-  induction x using TensorProduct.induction_on with
-  | zero => exact h0
+  induction x using TensorProduct.inductionOn with
   | tmul m a =>
     have := hm m a
     have e : includeMonoidAlgebra T hQ m * includeChart T hQ a = m ⊗ₜ a := by

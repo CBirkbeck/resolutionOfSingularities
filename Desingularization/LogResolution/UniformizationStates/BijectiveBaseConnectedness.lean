@@ -11,8 +11,7 @@ variable {C N N' : Type u} [NormedField C] [NormedField N] [NormedField N'] [IsU
 omit [IsUltrametricDist N'] in
 theorem exists_eq_one_tmul_of_surjective (hs : Function.Surjective (algebraMap C N)) (z : N ⊗[C] N') :
     ∃ b : N', z = (1 : N) ⊗ₜ b := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b =>
     obtain ⟨c, rfl⟩ := hs a
     refine ⟨c • b, ?_⟩

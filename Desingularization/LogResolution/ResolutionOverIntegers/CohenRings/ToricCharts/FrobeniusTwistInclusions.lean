@@ -64,8 +64,7 @@ theorem pow_eq_frobeniusTwistIncludeLeft_relativeFrobenius (x : TensorProduct A 
     x ^ p = frobeniusTwistIncludeLeft (p := p) A C (relativeFrobenius (p := p) A C x) := by
   have hp0 : ((p : ℕ) : TensorProduct A C (FrobeniusTwist p A)) = 0 := by
     rw [← map_natCast (frobeniusTwistIncludeLeft (p := p) A C) p, CharP.cast_eq_zero, map_zero]
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, zero_pow (Fact.out : p.Prime).ne_zero]
+  induction x using TensorProduct.inductionOn with
   | tmul c a =>
     rw [tmul_eq_frobeniusTwistIncludeLeft_mul, mul_pow, map_mul, relativeFrobenius_frobeniusTwistIncludeLeft, relativeFrobenius_frobeniusTwistIncludeRight, map_mul, map_pow, frobeniusTwistIncludeLeft_algebraMap, map_pow]
   | add x y hx hy => rw [add_pow_char_of_natCast_eq_zero hp0, hx, hy, map_add, map_add]
@@ -74,8 +73,7 @@ omit [CharP C p] in
 theorem exists_sub_sum_frobeniusTwistIncludeLeft_mul_mem {ι : Type*} [Fintype ι] (P : Ideal A) (e : ι → A)
     (hA : ∀ a : A, ∃ g : ι → A, a - ∑ i, g i ^ p * e i ∈ P) (x : TensorProduct A C (FrobeniusTwist p A)) :
     ∃ c : ι → C, x - ∑ i, frobeniusTwistIncludeLeft (p := p) A C (c i) * frobeniusTwistIncludeRight (p := p) A C (e i) ∈ P.map (frobeniusTwistIncludeRight (p := p) A C) := by
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
+  induction x using TensorProduct.inductionOn with
   | tmul c0 a =>
     obtain ⟨g, hg⟩ := hA (ofFrobeniusTwist p a)
     refine ⟨fun i => c0 * algebraMap A C (g i), ?_⟩

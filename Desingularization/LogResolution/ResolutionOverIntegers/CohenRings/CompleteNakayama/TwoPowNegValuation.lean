@@ -20,7 +20,7 @@ theorem twoPowNeg_add (a b : ℕ∞) : twoPowNeg (a + b) = twoPowNeg a * twoPowN
   | coe a =>
     induction b using ENat.recTopCoe with
     | top => simp [twoPowNeg_top]
-    | coe b => rw [← ENat.coe_add, twoPowNeg_coe, twoPowNeg_coe, twoPowNeg_coe, pow_add]
+    | coe b => rw [← ENat.natCast_add, twoPowNeg_coe, twoPowNeg_coe, twoPowNeg_coe, pow_add]
 
 theorem twoPowNeg_le_one (a : ℕ∞) : twoPowNeg a ≤ 1 := by
   induction a using ENat.recTopCoe with

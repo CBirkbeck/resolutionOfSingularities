@@ -78,8 +78,7 @@ theorem torOneVanishing_of_exact {N N' N'' : Type u} [AddCommGroup N] [Module A 
 
 theorem rTensor_zero_apply {X Y : Type*} [AddCommGroup X] [Module A X] [AddCommGroup Y]
     [Module A Y] (z : X ⊗[A] M) : ((0 : X →ₗ[A] Y).rTensor M) z = 0 := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
+  induction z using TensorProduct.inductionOn with
   | tmul x m => simp
   | add a b ha hb => rw [map_add, ha, hb, add_zero]
 

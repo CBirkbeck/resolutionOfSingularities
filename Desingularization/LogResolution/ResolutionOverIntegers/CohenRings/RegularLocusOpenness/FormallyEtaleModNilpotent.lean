@@ -208,7 +208,7 @@ theorem formallySmooth_of_nilpotent_kernel_of_flat {k R S R' S' : Type*} [CommRi
     | zero => intro y; simp
     | succ m ih =>
       intro y
-      rw [show e ^ (m + 1) = e * e ^ m from pow_succ' e m, Module.End.mul_apply, pow_succ 𝔍 m,
+      rw [show e ^ (m + 1) = e * e ^ m from pow_succ' e m, mul_apply_eq_comp, pow_succ 𝔍 m,
         Submodule.mul_smul]
       have hm : e ((e ^ m) y) ∈ Submodule.map e (𝔍 ^ m • (⊤ : Submodule S E.Cotangent)) :=
         Submodule.mem_map_of_mem (ih y)

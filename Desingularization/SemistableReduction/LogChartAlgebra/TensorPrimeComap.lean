@@ -17,8 +17,7 @@ theorem exists_smul_eq_algebraMap_of_isIntegral [Algebra.Smooth D B] (q : Ideal 
       algebraMap D _ s * ((TensorProduct.toIntegralClosure D B (FractionRing D) z :
         integralClosure B (B ⊗[D] FractionRing D)) : B ⊗[D] FractionRing D) = algebraMap B _ b := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨1, by rw [map_one]; exact (Ideal.ne_top_iff_one q).1 (Ideal.IsPrime.ne_top ‹_›), 0, by simp⟩
+    induction z using TensorProduct.inductionOn with
     | tmul b c =>
       obtain ⟨s, hs, d, hd⟩ := hN c c.2
       refine ⟨s, hs, algebraMap D B d * b, ?_⟩

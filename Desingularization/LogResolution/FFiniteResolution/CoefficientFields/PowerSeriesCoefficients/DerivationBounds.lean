@@ -322,7 +322,7 @@ theorem derivation_sum_apply {ι : Type*} (s : Finset ι) (D : ι → Derivation
   classical
   induction s using Finset.induction_on with
   | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Derivation.add_apply, ih]
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, add_apply, ih]
 
 end DerivationPBasis
 
@@ -344,16 +344,16 @@ theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivati
   have hDeq : ∀ f, D f = ∑ i, coef i * d i f := by
     intro f
     have h0 := DerivationPBasis.apply_eq_zero_of_isPBasis hB (D - ∑ i, coef i • d i) (fun j => by
-      rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply]
-      simp only [Derivation.smul_apply, smul_eq_mul, hd]
+      rw [sub_apply, DerivationPBasis.derivation_sum_apply]
+      simp only [smul_apply, smul_eq_mul, hd]
       simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, coef]
       by_cases hj : isLog j = true
       · simp only [hj, ite_true]
         rw [div_mul_cancel₀ _ (hlog j hj).2, sub_self]
       · simp only [hj, ite_false, Bool.false_eq_true, mul_one, sub_self])
       f
-    rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply, sub_eq_zero] at h0
-    simpa only [Derivation.smul_apply, smul_eq_mul] using h0
+    rw [sub_apply, DerivationPBasis.derivation_sum_apply, sub_eq_zero] at h0
+    simpa only [smul_apply, smul_eq_mul] using h0
   have hcoef : ∀ i, v (coef i) ≤ c⁻¹ / δ := by
     intro i
     rw [le_div_iff₀ hδpos]

@@ -127,7 +127,7 @@ lemma isWeightedIntegral_of_isIntegral {N : ℕ} {a : L}
   have hs : algebraMap _ L ((homogenization (P s)).coeff ((s - s) * N)) = 1 := by
     have h1 : (p.coeff s : L[X]) = 1 := by
       rw [show p.coeff s = 1 from hp]; rfl
-    rw [Nat.sub_self, zero_mul, ← Polynomial.coeff_map, ← homogenizationRingHom_apply, hP s, h1, Polynomial.coeff_one_zero]
+    rw [Nat.sub_self, zero_mul, ← Polynomial.coeff_map, ← homogenizationRingHom_apply, hP s, h1, AddMonoidAlgebra.coeff_one_zero]
   rw [hs, one_mul, add_comm] at hc
   rw [← hc, Fin.sum_univ_eq_sum_range (fun i => algebraMap _ L ((homogenization (P i)).coeff ((s - i) * N)) * a ^ i)]
 

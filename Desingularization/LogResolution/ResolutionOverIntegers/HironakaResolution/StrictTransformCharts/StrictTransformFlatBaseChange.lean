@@ -101,8 +101,7 @@ theorem map_saturationByPowers_of_flat {A B : Type*} [CommRing A] [CommRing B] [
       TensorProduct.rid A B (LinearMap.lTensor B (LinearMap.ker u).subtype z) ∈
         (saturationByPowers J a).map (algebraMap A B) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul b cc =>
         have hcc : (cc : A) ∈ saturationByPowers J a := ⟨n, (hker _).1 cc.2⟩
         have h2 : algebraMap A B (cc : A) * b ∈ (saturationByPowers J a).map (algebraMap A B) :=

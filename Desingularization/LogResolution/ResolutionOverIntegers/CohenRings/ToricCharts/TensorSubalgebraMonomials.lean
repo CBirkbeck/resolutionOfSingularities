@@ -70,8 +70,7 @@ theorem tensorIncludeLeft_single_appendZeroSubmonoidHom (q : Q) : tensorIncludeL
 theorem tensorSubalgebra_induction {P : TensorSubalgebra T hQ → Prop} (h0 : P 0) (hm : ∀ m a, P (tensorIncludeLeft T hQ m * tensorIncludeRight T hQ a))
     (hadd : ∀ x y, P x → P y → P (x + y)) (x : TensorSubalgebra T hQ) : P x := by
   let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (subalgebraMonomial T)).toAlgebra
-  induction x using TensorProduct.induction_on with
-  | zero => exact h0
+  induction x using TensorProduct.inductionOn with
   | tmul m a =>
     have := hm m a
     have e : tensorIncludeLeft T hQ m * tensorIncludeRight T hQ a = m ⊗ₜ a := by

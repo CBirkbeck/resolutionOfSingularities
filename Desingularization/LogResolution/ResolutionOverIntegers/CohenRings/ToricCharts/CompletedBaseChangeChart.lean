@@ -19,8 +19,7 @@ theorem baseChange_induction (T : ToricFPair p Q c S) (f : Q →+ Q') :
       ∀ x, P x := by
   let := algebraMonoidAlgebra T; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
   intro P h0 hm hadd x
-  induction x using TensorProduct.induction_on with
-  | zero => exact h0
+  induction x using TensorProduct.inductionOn with
   | tmul m s =>
     have := hm m s
     have e : baseChangeIncludeLeft T f m * baseChangeIncludeRight T f s = m ⊗ₜ s := by

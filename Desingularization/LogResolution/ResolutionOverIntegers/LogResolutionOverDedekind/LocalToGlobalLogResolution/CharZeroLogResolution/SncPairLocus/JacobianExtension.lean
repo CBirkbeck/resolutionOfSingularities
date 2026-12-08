@@ -178,8 +178,7 @@ theorem linearIndependent_tmul_of_isRegularParameterSystem (A : Type*) [CommRing
       have hsurj : Function.Surjective
           (TensorProduct.mk A (IsLocalRing.ResidueField A) ↥(IsLocalRing.maximalIdeal A) 1) := by
         intro t
-        induction t using TensorProduct.induction_on with
-        | zero => exact ⟨0, by simp⟩
+        induction t using TensorProduct.inductionOn with
         | tmul a m =>
           obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective a
           refine ⟨a • m, ?_⟩

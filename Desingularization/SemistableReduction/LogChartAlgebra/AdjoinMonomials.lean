@@ -62,8 +62,7 @@ theorem isEtaleInclusion_of_le_adjoin_union (P P' L A A' : Subalgebra k K) (hPP'
   have hι : Function.Injective ι := fun a b hab => Subtype.ext (congrArg Subtype.val hab :)
   have key : ∀ t, (ν t : K) = ν' (LinearMap.rTensor A ι t) := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
+    induction t using TensorProduct.inductionOn with
     | tmul p a => rw [hν, LinearMap.rTensor_tmul, hν']; rfl
     | add t1 t2 h1 h2 => rw [map_add, map_add, map_add, Subalgebra.coe_add, h1, h2]
   have hinj : Function.Injective ν := by

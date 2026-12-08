@@ -61,12 +61,10 @@ theorem nonempty_tensorProduct_ringEquiv_of_baseEquiv {A A' B K : Type u} [CommR
   let L := TensorProduct.equivOfCompatibleSMul A' A A' B K
   refine ⟨{ L.toEquiv with map_add' := L.map_add, map_mul' := fun x y => ?_ }⟩
   show L (x * y) = L x * L y
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | add x x' hx hx' => simp only [add_mul, map_add, hx, hx']
   | tmul b k =>
-    induction y using TensorProduct.induction_on with
-    | zero => simp
+    induction y using TensorProduct.inductionOn with
     | add y y' hy hy' => simp only [mul_add, map_add, hy, hy']
     | tmul b' k' =>
       rw [Algebra.TensorProduct.tmul_mul_tmul]

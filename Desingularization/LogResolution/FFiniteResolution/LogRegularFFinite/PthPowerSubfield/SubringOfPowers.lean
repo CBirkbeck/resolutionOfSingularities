@@ -133,8 +133,8 @@ theorem mem_adjoin_subringOfPowers {R : Type*} [CommRing R] [IsLocalRing R] (p :
     obtain ⟨a, ha, e⟩ := hall N f
     rw [Submodule.mem_sup]
     exact ⟨a, ha, f - a, hJ _ (hN e), by ring⟩
-  have := Submodule.le_of_le_smul_of_le_jacobson_bot (Module.finite_def.1 hfin)
-    (maximalIdeal_le_jacobson ⊥) hNak
+  have := Submodule.le_of_le_smul_of_le_jacobson (Module.finite_def.1 hfin)
+    (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot) hNak
   intro f
   exact this Submodule.mem_top
 

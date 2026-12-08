@@ -45,8 +45,7 @@ theorem hasBoundedTensorDecomposition_mul {x y : A ⊗[R] B} {r s : ℝ} (hx : H
       _ ≤ r * s := mul_le_mul (hb i) (hb' j) (by positivity) hr
 
 theorem exists_hasBoundedTensorDecomposition (x : A ⊗[R] B) : ∃ r, 0 ≤ r ∧ HasBoundedTensorDecomposition x r := by
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨0, le_rfl, hasBoundedTensorDecomposition_zero⟩
+  induction x using TensorProduct.inductionOn with
   | tmul a b => exact ⟨_, by positivity, hasBoundedTensorDecomposition_tmul a b⟩
   | add x y hx hy =>
     obtain ⟨r, hr, hx⟩ := hx

@@ -17,8 +17,8 @@ theorem eq_zero_of_forall_pow_dvd {π : E} (h : IsAdicComplete (Ideal.span {π})
 
 theorem isUnit_one_add_mul {π : E} (h : IsAdicComplete (Ideal.span {π}) E) (c : E) :
     IsUnit (1 + π * c) := by
-  have := Ideal.mem_jacobson_bot.1
-    (IsAdicComplete.le_jacobson_bot (Ideal.span {π}) (Ideal.mem_span_singleton_self π)) c
+  have := Ring.mem_jacobson_iff.1
+    (IsAdicComplete.le_jacobson (Ideal.span {π}) (Ideal.mem_span_singleton_self π)) c
   rwa [add_comm] at this
 
 theorem exists_limit_ringHom {P : Type u} [CommRing P] {π : E} (h : IsAdicComplete (Ideal.span {π}) E)

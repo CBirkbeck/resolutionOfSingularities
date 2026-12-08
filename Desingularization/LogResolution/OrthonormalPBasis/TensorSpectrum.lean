@@ -22,8 +22,7 @@ theorem tensorProductMap_tmul {Ω : Type u} [Field Ω] (ι₁ ι₂ : Kb →+* �
 
 theorem ringHom_tensorProduct_ext {Ω : Type u} [Field Ω] (f g : Kb ⊗[Kc] Kb →+* Ω)
     (h : ∀ a b, f (a ⊗ₜ b) = g (a ⊗ₜ b)) (t : Kb ⊗[Kc] Kb) : f t = g t := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp
+  induction t using TensorProduct.inductionOn with
   | tmul a b => exact h a b
   | add s t hs ht => rw [map_add, map_add, hs, ht]
 

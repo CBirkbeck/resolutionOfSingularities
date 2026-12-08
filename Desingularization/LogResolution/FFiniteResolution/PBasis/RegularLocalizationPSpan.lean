@@ -174,8 +174,8 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
     rw [hsplit]
     exact Submodule.add_mem _ (Submodule.mem_sup_right hg0') (Submodule.mem_sup_left hrest)
   have hmeq : maximalIdeal R = Ideal.span (Set.range uR) :=
-    le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge key) huM
+    le_antisymm (Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge).trans_eq Ideal.jacobson_bot) key) huM
   have hsf : (maximalIdeal R).spanFinrank ≤ d := by
     rw [hmeq]
     refine (Submodule.spanFinrank_span_le_ncard_of_finite (Set.finite_range uR)).trans ?_

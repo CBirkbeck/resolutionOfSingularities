@@ -60,7 +60,7 @@ theorem eq_of_eqOn_of_derivation_eq_zero {σ : Type} (S : Set K) (ψ τ : K →�
       rw [hS s hs, sub_self])
     intro f
     have := congrArg (fun E : Derivation k K K => E f) hD0
-    simp only [Derivation.zero_apply] at this
+    simp only [zero_apply] at this
     exact sub_eq_zero.1 this
   ext f d
   exact key _ d rfl f
@@ -144,7 +144,7 @@ theorem derivation_eq_zero_of_isEtaleOver (P A : Subalgebra k K) (h : P ≤ A) (
   simp only at ha' hb'
   have : D (a / b * b) = D a := by rw [div_mul_cancel₀ a hb0]
   rw [Derivation.leibniz, ha', smul_eq_mul, smul_eq_mul, hb', mul_zero, zero_add] at this
-  simp only [Derivation.zero_apply]
+  simp only [zero_apply]
   exact (mul_eq_zero.1 this).resolve_left hb0
 
 end Desingularization.LogResolution.BirationalAlgebra.LogCharts.GoodLogCharts

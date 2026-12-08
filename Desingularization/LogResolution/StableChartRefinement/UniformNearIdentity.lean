@@ -58,7 +58,7 @@ theorem norm_sub_le_on_centerSubalgebra {R : Subalgebra k Ω} {s : Set Ω} (hR :
   · rw [norm_neg, norm_mul]
     refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans hH
     rw [norm_mul, norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (mul_le_one₀ (h1 _) (norm_nonneg _) (h1 _))).trans (h2 _)
+    exact (mul_le_of_le_one_left (norm_nonneg _) ((mul_le_of_le_one_left (norm_nonneg _) (h1 _)).trans (h1 _))).trans (h2 _)
 
 omit [IsUltrametricDist Ω] in
 theorem exists_lt_one_norm_sub_le_on_union_finite {R : Subalgebra k Ω} (π π' : R →ₐ[k] Ω) (hc : ∀ f, ‖π' f - π f‖ < 1) {κ : Set Ω}

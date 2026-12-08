@@ -15,8 +15,7 @@ theorem contract_tmul (φ : V →ₗ[K] K) (x : V) (w : W) : contract φ (x ⊗�
 
 theorem exists_eq_sum_tmul (z : V ⊗[K] W) :
     ∃ (m : ℕ) (y : Fin m → V) (n : Fin m → W), z = ∑ t, y t ⊗ₜ[K] n t := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, Fin.elim0, Fin.elim0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul a b => exact ⟨1, fun _ => a, fun _ => b, by simp⟩
   | add x y hx hy =>
     obtain ⟨m, y1, n1, rfl⟩ := hx

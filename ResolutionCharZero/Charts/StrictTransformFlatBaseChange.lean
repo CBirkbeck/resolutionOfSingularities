@@ -116,8 +116,7 @@ theorem map_idealSaturateByPow_of_flat {A B : Type*} [CommRing A] [CommRing B] [
       TensorProduct.rid A B (LinearMap.lTensor B (LinearMap.ker u).subtype z) ∈
         (idealSaturateByPow J a).map (algebraMap A B) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul b cc =>
         have hcc : (cc : A) ∈ idealSaturateByPow J a := ⟨n, (hker _).1 cc.2⟩
         have h2 : algebraMap A B (cc : A) * b ∈ (idealSaturateByPow J a).map (algebraMap A B) :=

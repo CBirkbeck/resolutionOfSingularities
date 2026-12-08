@@ -34,8 +34,7 @@ theorem exists_tensorMapLeft_eq_pow_char_pow {p : ℕ} [Fact p.Prime] [CharP C p
     ∃ m : ℕ, ∃ u : N ⊗[C] N', tensorMapLeft f u = z ^ p ^ m := by
   have : CharP (N₂ ⊗[C] N') p :=
     charP_of_injective_algebraMap (algebraMap C (N₂ ⊗[C] N')).injective p
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, 0, by simp⟩
+  induction z using TensorProduct.inductionOn with
   | tmul l b =>
     obtain ⟨m, k, hk⟩ := hp l
     refine ⟨m, k ⊗ₜ (b ^ p ^ m), ?_⟩

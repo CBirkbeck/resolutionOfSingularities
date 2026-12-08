@@ -31,7 +31,7 @@ theorem derivation_eq_zero_of_isGeneratedByPthPowersAndMonomials {k K : Type u} 
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hfrac f
   have h1 : D (a / b * b) = 0 := by rw [div_mul_cancel₀ _ hb0]; exact hA a ha
   rw [Derivation.leibniz, hA b hb, smul_zero, zero_add, smul_eq_mul] at h1
-  rw [Derivation.zero_apply]
+  rw [zero_apply]
   exact (mul_eq_zero.1 h1).resolve_left hb0
 
 theorem logChartRingPointsGood_of_logChartRingPBasisTaylorIntegral (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p]

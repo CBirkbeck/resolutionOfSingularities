@@ -76,11 +76,9 @@ theorem flat_of_flat_of_faithfullyFlat [Module.FaithfullyFlat O' A'] [Module.Fla
   let eP := TensorProduct.AlgebraTensorModule.cancelBaseChange O O' A' A' P
   have key : ∀ x, eP (g.lTensor A' x) = f.lTensor A' (eN x) := by
     intro x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
+    induction x using TensorProduct.inductionOn with
     | tmul a y =>
-      induction y using TensorProduct.induction_on with
-      | zero => simp
+      induction y using TensorProduct.inductionOn with
       | tmul b n =>
         simp [g, eN, eP, TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul]
       | add y z hy hz =>

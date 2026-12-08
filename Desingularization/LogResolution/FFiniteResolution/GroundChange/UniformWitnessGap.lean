@@ -310,8 +310,7 @@ lemma norm_apply_eq_of_tmul (R : GaussRealization D l z) (t : D.KbP ⊗[D.EP] D.
 
 lemma apply_mem_algClosedSubfield_of_tmul (R : GaussRealization D l z) (t : D.KbP ⊗[D.EP] D.KbP →+* R.H)
     (ht : ∀ a b, t (a ⊗ₜ b) = R.ι₁ a * R.ι₂ b) (w : D.KbP ⊗[D.EP] D.KbP) : t w ∈ R.algClosedSubfield := by
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact R.algClosedSubfield.zero_mem
+  induction w using TensorProduct.inductionOn with
   | tmul a b => rw [ht]; exact R.algClosedSubfield.mul_mem (R.mem a).1 (R.mem b).2
   | add a b ha hb => rw [map_add]; exact R.algClosedSubfield.add_mem ha hb
 

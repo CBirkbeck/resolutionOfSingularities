@@ -468,8 +468,8 @@ private theorem exists_ideal_generators_of_isLocalRing (k : Type*) [CommRing k] 
         rw [hcon]
         exact Submodule.mem_top
       simp at hmem1
-    exact Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge hstep
+    exact Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (((IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) hbotne).ge).trans_eq Ideal.jacobson_bot) hstep
 
 theorem exists_generators_of_ideal_in_base (k : Type*) [CommRing k] (S : Type*) [CommRing S]
     [Algebra k S] (q : Ideal S) [q.IsPrime] (A : Type*) [CommRing A] [Algebra S A] [Algebra k A]

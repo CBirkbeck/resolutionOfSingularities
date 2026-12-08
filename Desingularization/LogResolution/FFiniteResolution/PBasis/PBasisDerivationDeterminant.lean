@@ -41,11 +41,11 @@ lemma iterate_mul_eq_sum_choose (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x 
   | 0 => by simp
   | n + 1 => by
     rw [Finset.sum_antidiagonal_choose_succ_nsmul (fun i j => (L ^ i) x * (L ^ j) y)]
-    rw [pow_succ', Module.End.mul_apply, iterate_mul_eq_sum_choose L hL x y n, map_sum, ← Finset.sum_add_distrib]
+    rw [pow_succ', mul_apply_eq_comp, iterate_mul_eq_sum_choose L hL x y n, map_sum, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun ij hij => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
     rw [map_nsmul, hL, ← Nat.choose_symm_of_eq_add hij.symm, ← smul_add]
-    simp only [pow_succ', Module.End.mul_apply]
+    simp only [pow_succ', mul_apply_eq_comp]
     congr 1
     ring
 
@@ -53,7 +53,7 @@ lemma iterate_char_mul (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x 
     (x y : R) : (L ^ p) (x * y) = x * (L ^ p) y + y * (L ^ p) x := by
   rw [iterate_mul_eq_sum_choose L hL x y p, Finset.sum_eq_add_of_mem ((0 : ℕ), p) (p, 0) (by simp) (by simp)
     (by simp [hp.out.ne_zero])]
-  · simp only [Nat.choose_zero_right, Nat.choose_self, one_smul, pow_zero, Module.End.one_apply]
+  · simp only [Nat.choose_zero_right, Nat.choose_self, one_smul, pow_zero, one_apply_eq_self]
     ring
   · rintro ⟨i, j⟩ hij ⟨h1, h2⟩
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
@@ -72,7 +72,7 @@ omit [CharP R p] in
 lemma iterate_pow_self_eq_factorial : ∀ k : ℕ, (L ^ k) (τ ^ k) = (k.factorial : R)
   | 0 => by simp
   | k + 1 => by
-    rw [pow_succ L k, Module.End.mul_apply, apply_pow_eq_mul_pow_sub_one L hL τ (k + 1), hLτ, Nat.add_sub_cancel,
+    rw [pow_succ L k, mul_apply_eq_comp, apply_pow_eq_mul_pow_sub_one L hL τ (k + 1), hLτ, Nat.add_sub_cancel,
       mul_one, ← nsmul_eq_mul, map_nsmul, iterate_pow_self_eq_factorial k, Nat.factorial_succ, Nat.cast_mul,
       nsmul_eq_mul]
 
@@ -81,7 +81,7 @@ omit [CharP R p] in
 lemma iterate_pow_eq_zero_of_lt (k m : ℕ) (h : k < m) : (L ^ m) (τ ^ k) = 0 := by
   obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 + k := ⟨m - k - 1, by omega⟩
   rw [pow_add, pow_succ]
-  simp only [Module.End.mul_apply]
+  simp only [mul_apply_eq_comp]
   rw [iterate_pow_self_eq_factorial L hL τ hLτ, hLnat, map_zero]
 
 end
@@ -114,7 +114,7 @@ lemma iterate_mul_of_apply_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L 
     {c : R} (hc : L c = 0) (x : R) : ∀ n : ℕ, (L ^ n) (x * c) = c * (L ^ n) x
   | 0 => by simp [mul_comm]
   | n + 1 => by
-    rw [pow_succ', Module.End.mul_apply, Module.End.mul_apply, iterate_mul_of_apply_eq_zero L hL hc x n, hL, hc,
+    rw [pow_succ', mul_apply_eq_comp, mul_apply_eq_comp, iterate_mul_of_apply_eq_zero L hL hc x n, hL, hc,
       mul_zero, add_zero]
 
 omit [CharP R p] in
@@ -122,7 +122,7 @@ lemma iterate_mem_subring (A : Subring R) (L : Module.End (ZMod p) R) (hA : ∀ 
     ∀ n : ℕ, ∀ f ∈ A, (L ^ n) f ∈ A
   | 0 => fun f hf => by simpa using hf
   | n + 1 => fun f hf => by
-    rw [pow_succ', Module.End.mul_apply]; exact hA _ (iterate_mem_subring A L hA n f hf)
+    rw [pow_succ', mul_apply_eq_comp]; exact hA _ (iterate_mem_subring A L hA n f hf)
 
 omit [CharP R p] in
 lemma coeff_eq_zero_of_sum_pow_mul_ker_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x)
@@ -165,14 +165,14 @@ lemma exists_eq_sum_pow_mul_ker_of_iterate_eq_zero (A : Subring R) (L : Module.E
   induction n with
   | zero =>
     intro _ f _ hf
-    simp only [pow_zero, Module.End.one_apply] at hf
+    simp only [pow_zero, one_apply_eq_self] at hf
     refine ⟨0, fun k => ⟨A.zero_mem, map_zero L⟩, ?_, fun _ _ => rfl⟩
     simp [hf]
   | succ n ih =>
     intro hn f hfA hf
     have hnp : n < p := by omega
     have hgA : (L ^ n) f ∈ A := iterate_mem_subring A L hA n f hfA
-    have hg : L ((L ^ n) f) = 0 := by rw [← Module.End.mul_apply, ← pow_succ']; exact hf
+    have hg : L ((L ^ n) f) = 0 := by rw [← mul_apply_eq_comp, ← pow_succ']; exact hf
     obtain ⟨w, hw⟩ : ∃ w : R, w * (n.factorial : R) = 1 := ⟨_, (hfact n hnp).val_inv_mul⟩
     have hwp : w ^ p * (n.factorial : R) = 1 := by
       have := congrArg (· ^ p) hw
@@ -319,7 +319,7 @@ lemma derivation_sum_smul_apply (c : Fin D → R) (d : Fin D → Derivation (ZMo
     induction s using Finset.induction_on with
     | empty => simp
     | insert j s hj ih =>
-      rw [Finset.sum_insert hj, Finset.sum_insert hj, Derivation.add_apply, Derivation.smul_apply,
+      rw [Finset.sum_insert hj, Finset.sum_insert hj, add_apply, smul_apply,
         ih, smul_eq_mul]
   exact this _
 
@@ -431,7 +431,7 @@ omit [CharP R p] in
 lemma iterate_eq_zero_of_apply_eq_zero (L : Module.End (ZMod p) R) {y : R} (hy : L y = 0) (n : ℕ) (hn : 1 ≤ n) :
     (L ^ n) y = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  rw [pow_succ, Module.End.mul_apply, hy, map_zero]
+  rw [pow_succ, mul_apply_eq_comp, hy, map_zero]
 
 theorem isPBasisPowUnique_of_isUnit_det {t τ : Fin D → R} (hB : IsPBasisPowUnique p t) (d : Fin D → Derivation (ZMod p) R R)
     (hdt : ∀ i j, d j (t i) = if i = j then 1 else 0)
@@ -464,21 +464,21 @@ theorem isPBasisPowUnique_of_isUnit_det {t τ : Fin D → R} (hB : IsPBasisPowUn
     intro i k f
     have := eq_zero_of_isUnit_jacobian_det hB d hdt hJ (L i * L k - L k * L i) (by
       intro x y
-      simp only [LinearMap.sub_apply, Module.End.mul_apply, hL, map_add]
+      simp only [LinearMap.sub_apply, mul_apply_eq_comp, hL, map_add]
       ring) (by
       intro a
-      simp only [LinearMap.sub_apply, Module.End.mul_apply, hLp, map_zero, sub_zero]) (by
+      simp only [LinearMap.sub_apply, mul_apply_eq_comp, hLp, map_zero, sub_zero]) (by
       intro m
-      simp only [LinearMap.sub_apply, Module.End.mul_apply, hLτ, hconst, sub_zero]) f
+      simp only [LinearMap.sub_apply, mul_apply_eq_comp, hLτ, hconst, sub_zero]) f
     simpa [sub_eq_zero] using this
   have hLpow : ∀ i f, (L i ^ p) f = 0 := by
     intro i
     have hp1 : (L i ^ p) = L i ^ (p - 1) * L i := by
       rw [← pow_succ, Nat.sub_add_cancel hp.out.one_le]
     refine eq_zero_of_isUnit_jacobian_det hB d hdt hJ (L i ^ p) (iterate_char_mul (L i) (hL i)) ?_ ?_
-    · intro a; rw [hp1, Module.End.mul_apply, hLp, map_zero]
+    · intro a; rw [hp1, mul_apply_eq_comp, hLp, map_zero]
     · intro m
-      rw [hp1, Module.End.mul_apply, hLτ]
+      rw [hp1, mul_apply_eq_comp, hLτ]
       exact iterate_eq_zero_of_apply_eq_zero (L i) (hconst i _) (p - 1) (by have := hp.out.two_le; omega)
   have hfact : ∀ n < p, IsUnit (n.factorial : R) := fun n hn =>
     isUnit_natCast_of_not_dvd (by rw [hp.out.dvd_factorial]; omega)

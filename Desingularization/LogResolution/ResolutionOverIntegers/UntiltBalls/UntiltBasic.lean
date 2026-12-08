@@ -6,7 +6,7 @@ import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.RingTheory.AdicCompletion.Basic
-import Mathlib.Data.NNReal.Basic
+import Mathlib.Basic.NNReal.Basic
 namespace Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart
 
 open NNReal

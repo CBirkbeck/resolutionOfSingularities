@@ -129,9 +129,9 @@ theorem hasBoundedDerivations_of_dual_basis (hDerExt : DerivationExtendsToSepara
   let E : Derivation k L Ω := ∑ x ∈ T, D x • dd x
   have hE : ∀ a, E a = ∑ x ∈ T, (D x : Ω) * dd x a := by
     intro a
-    rw [← Derivation.coeFnAddMonoidHom_apply, map_sum, Finset.sum_apply]
+    rw [← FunLike.coeAddMonoidHom_apply, map_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun x _ => ?_
-    rw [Derivation.coeFnAddMonoidHom_apply, Derivation.smul_apply, Algebra.smul_def]
+    rw [FunLike.coeAddMonoidHom_apply, smul_apply, Algebra.smul_def]
     rfl
   have heq : D' = E := by
     apply (hDerExt K0 L hK0L hsep).2.1

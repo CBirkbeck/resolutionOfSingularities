@@ -52,8 +52,7 @@ theorem mem_of_isIntegral_of_isEtaleOver (hB : Desingularization.LogResolution.B
   simp only [TensorProduct.toIntegralClosure, AlgHom.coe_codRestrict] at hv'
   have hmem : ∀ v, μ (Algebra.TensorProduct.map (AlgHom.id A' A') (integralClosure P' L).val v) ∈ A' := by
     intro v
-    induction v using TensorProduct.induction_on with
-    | zero => rw [map_zero, map_zero]; exact A'.zero_mem
+    induction v using TensorProduct.inductionOn with
     | tmul b w =>
       rw [Algebra.TensorProduct.map_tmul, hμ]
       exact A'.mul_mem b.2 (hP'A' (hcl _ w.2))

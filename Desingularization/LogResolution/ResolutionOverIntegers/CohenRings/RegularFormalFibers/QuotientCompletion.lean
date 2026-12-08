@@ -135,8 +135,7 @@ noncomputable def tensorCompletionAlgHom : A' ⊗[A] CohenStructureAndGRings.Loc
 theorem tensorCompletionAlgHom_apply (t : A' ⊗[A] CohenStructureAndGRings.LocalCompletion A) :
     tensorCompletionAlgHom hs t = adicCompletionEquivCompletion hs (AdicCompletion.ofTensorProduct (maximalIdeal A) A'
       (TensorProduct.comm A A' (CohenStructureAndGRings.LocalCompletion A) t)) := by
-  induction t using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, map_zero, adicCompletionEquivCompletion_zero]
+  induction t using TensorProduct.inductionOn with
   | add x y hx hy => rw [map_add, map_add, map_add, adicCompletionEquivCompletion_add, hx, hy]
   | tmul b x =>
     rw [tensorCompletionAlgHom, Algebra.TensorProduct.lift_tmul, TensorProduct.comm_tmul,

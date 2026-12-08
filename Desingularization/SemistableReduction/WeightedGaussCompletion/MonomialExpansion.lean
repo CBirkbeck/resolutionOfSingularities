@@ -98,8 +98,7 @@ theorem exists_tensorEmbedding_eq_sum_evalMonomial_mul_pow (hM : ∀ m : M, ∃ 
   classical
   have : CharP (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.GaussField A hR) p := charP_fractionField hR
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  induction t using TensorProduct.induction_on with
-  | zero => exact ⟨fun _ => 0, by simp [zero_pow hp0]⟩
+  induction t using TensorProduct.inductionOn with
   | tmul m x =>
     obtain ⟨ax, hax, -⟩ := hu x
     obtain ⟨m', hm'⟩ := hM m

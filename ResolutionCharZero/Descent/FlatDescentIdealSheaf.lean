@@ -54,8 +54,7 @@ private theorem one_mem_map_colon {R S : Type u} [CommRing R] [CommRing S] (φ :
         (Submodule.subtype (Submodule.comap (LinearMap.lsmul R R a) L)) u)
       ∈ Ideal.map φ (Submodule.comap (LinearMap.lsmul R R a) L) := by
     intro u
-    induction u using TensorProduct.induction_on with
-    | zero => simp
+    induction u using TensorProduct.inductionOn with
     | tmul s c =>
         rw [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, _root_.Algebra.smul_def, halg]
         exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem φ c.2)

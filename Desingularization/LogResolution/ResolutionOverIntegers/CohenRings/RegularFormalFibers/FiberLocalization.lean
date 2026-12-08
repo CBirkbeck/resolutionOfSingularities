@@ -42,8 +42,7 @@ theorem exists_mul_algebraMap_eq_algebraMap (f : B ⊗[A] P.ResidueField) :
     ∃ (b : B) (t : A), t ∉ P ∧
       f * algebraMap A (B ⊗[A] P.ResidueField) t = algebraMap B (B ⊗[A] P.ResidueField) b := by
   have h1 : (1 : A) ∉ P := fun h => ‹P.IsPrime›.ne_top ((Ideal.eq_top_iff_one _).2 h)
-  induction f using TensorProduct.induction_on with
-  | zero => exact ⟨0, 1, h1, by simp⟩
+  induction f using TensorProduct.inductionOn with
   | tmul b x =>
     obtain ⟨a, t, ht, h⟩ := residueField_exists_mul_algebraMap_eq P x
     refine ⟨a • b, t, ht, ?_⟩

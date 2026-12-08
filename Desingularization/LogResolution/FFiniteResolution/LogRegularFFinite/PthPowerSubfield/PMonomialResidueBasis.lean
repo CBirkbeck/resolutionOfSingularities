@@ -27,8 +27,8 @@ theorem maximalIdeal_eq_bot_of_isPIndependent_residue {C : Type*} [CommRing C] [
       rw [← pow_succ', ← pow_succ']; congr 1; omega
     rw [this]
     exact Ideal.mul_mem_mul (hcm β) (Ideal.mul_mem_right _ _ (hcm β))
-  exact Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _
-    (IsNoetherian.noetherian _) hle (maximalIdeal_le_jacobson ⊥)
+  exact Submodule.eq_bot_of_le_smul_of_le_jacobson _ _
+    (IsNoetherian.noetherian _) hle (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
 
 variable {p : ℕ} [hp : Fact p.Prime]
 

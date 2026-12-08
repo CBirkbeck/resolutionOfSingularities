@@ -24,7 +24,7 @@ theorem eq_zero_of_mul_eq_zero_of_isUnit_coeff : ∀ (n : ℕ) {A : Type*} [Comm
       intro a ha
       apply ih
       have := congrArg (fun P => Polynomial.coeff P (α 0)) ha
-      simpa [Polynomial.coeff_smul, mul_comm] using this
+      simpa [AddMonoidAlgebra.coeff_smul_apply, mul_comm] using this
     have h2 : φ F * φ b = 0 := by rw [← map_mul, hF, map_zero]
     have h3 : φ F = 0 := (mem_nonZeroDivisors_iff.1 hnz).2 _ h2
     exact φ.injective (by rw [h3, map_zero])

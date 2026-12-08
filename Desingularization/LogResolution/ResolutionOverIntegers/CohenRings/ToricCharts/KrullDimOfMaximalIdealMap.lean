@@ -25,7 +25,7 @@ theorem mem_maximalIdeal_of_map_mem (x : R) (h : φ x ∈ maximalIdeal O) : x �
 theorem maximalIdeal_le_of_le_sup_sq [IsNoetherianRing O] (I : Ideal O) (h : maximalIdeal O ≤ I ⊔ maximalIdeal O ^ 2) : maximalIdeal O ≤ I := by
   have hfg : (maximalIdeal O).FG := IsNoetherian.noetherian _
   have hjac : maximalIdeal O ≤ (⊥ : Ideal O).jacobson := (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
-  refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg hjac ?_
+  refine Submodule.le_of_le_smul_of_le_jacobson hfg ((hjac).trans_eq Ideal.jacobson_bot) ?_
   rwa [Ideal.smul_eq_mul, ← pow_two]
 
 omit [IsLocalHom φ] in

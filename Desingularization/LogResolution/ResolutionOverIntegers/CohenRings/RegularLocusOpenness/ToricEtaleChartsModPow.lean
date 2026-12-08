@@ -63,8 +63,7 @@ theorem flat_of_forall_smul_eq_zero {k : Type u} {M : Type w} [CommRing k] [IsPr
   have hmem : a ∈ I := by rw [ha]; exact Submodule.mem_span_singleton_self a
   have hall : ∀ t : I ⊗[k] M, ∃ x : M, t = (⟨a, hmem⟩ : I) ⊗ₜ x := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => exact ⟨0, by simp⟩
+    induction t using TensorProduct.inductionOn with
     | tmul i x =>
       have hi : (i : k) ∈ Submodule.span k {a} := ha ▸ i.2
       obtain ⟨d, hd⟩ := Submodule.mem_span_singleton.1 hi

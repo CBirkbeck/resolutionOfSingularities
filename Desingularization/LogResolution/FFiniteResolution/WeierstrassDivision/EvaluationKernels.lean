@@ -428,7 +428,7 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
   have : P'.FiniteHeight := Ideal.finiteHeight_of_le hP'lt.le hPprime.ne_top
   have e1 := Ideal.height_strict_mono_of_isPrime_of_isPrime hP'lt
   have e2 := Ideal.height_strict_mono_of_isPrime_of_isPrime hP''lt
-  have e3 : P'.height = 0 := ENat.lt_one_iff_eq_zero.1 (lt_of_lt_of_le e1 hK)
+  have e3 : P'.height = 0 := Order.lt_one_iff.1 (lt_of_lt_of_le e1 hK)
   rw [e3] at e2
   exact absurd e2 not_lt_zero
 

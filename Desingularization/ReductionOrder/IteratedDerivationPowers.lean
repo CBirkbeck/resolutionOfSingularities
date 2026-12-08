@@ -8,7 +8,7 @@ section
 variable {O : Type*} [CommRing O] {A : Type*} [CommRing A] [Algebra O A] (v : Derivation O A A)
 
 lemma iterate_eq_pow_apply (k : ℕ) (y : A) : (⇑v)^[k] y = ((v : A →ₗ[O] A) ^ k) y := by
-  rw [Module.End.pow_apply]; rfl
+  rw [pow_apply_eq_iterate]; rfl
 
 lemma iterate_succ_apply (k : ℕ) (y : A) : (⇑v)^[k + 1] y = v ((⇑v)^[k] y) :=
   Function.iterate_succ_apply' _ _ _

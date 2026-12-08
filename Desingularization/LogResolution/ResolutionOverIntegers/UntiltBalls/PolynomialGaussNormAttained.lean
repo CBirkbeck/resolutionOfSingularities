@@ -23,7 +23,7 @@ theorem exists_polynomial_untiltNorm_eq_gaussNorm (V : PerfectCompleteValuation 
     Finset.sup_le fun j _ => by
       rw [map_mul]; exact mul_le_of_le_one_right zero_le (V.le_one _)
   by_cases hS0 : S = 0
-  · refine ⟨1, ⟨0, by rw [MvPolynomial.coeff_zero_one, map_one]⟩, fun β ψ _ hψ => ?_⟩
+  · refine ⟨1, ⟨0, by rw [AddMonoidAlgebra.coeff_one_zero, map_one]⟩, fun β ψ _ hψ => ?_⟩
     rw [hS0]
     exact le_antisymm ((hub _ ψ hψ (hradβ β)).trans hS0.le) zero_le
   have hSpos : 0 < S := pos_iff_ne_zero.2 hS0

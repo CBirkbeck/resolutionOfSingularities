@@ -30,8 +30,7 @@ lemma tensorToField_tmul_eq_mul (c : P) (h : K) : tensorToField T G (c ⊗ₜ h)
 
 include hPc hL in
 lemma tensorToField_mem_closure_union (x : P ⊗[k] K) : tensorToField T G x ∈ Subring.closure ((Pc : Set G.E) ∪ L1) := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact Subring.zero_mem _
+  induction x using TensorProduct.inductionOn with
   | tmul c h =>
     rw [tensorToField_tmul_eq_mul]
     refine Subring.mul_mem _ (Subring.subset_closure (Or.inl ?_)) (Subring.subset_closure (Or.inr ?_))

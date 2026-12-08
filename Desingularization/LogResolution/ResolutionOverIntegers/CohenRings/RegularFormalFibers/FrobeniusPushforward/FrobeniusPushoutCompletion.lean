@@ -55,8 +55,7 @@ theorem bijective_relativeFrobenius_of_faithfullyFlat (hF : (frobenius A p).Fini
     intro n
     have h1 : ∀ y : C ⊗[A] FrobeniusPushforward p A, ∃ a : FrobeniusPushforward p A, y - 1 ⊗ₜ a ∈ (maximalIdeal C ^ n • ⊤ : Submodule C (C ⊗[A] FrobeniusPushforward p A)) := by
       intro y
-      induction y using TensorProduct.induction_on with
-      | zero => exact ⟨0, by simp⟩
+      induction y using TensorProduct.inductionOn with
       | tmul c b =>
         obtain ⟨a, ha⟩ := hd n c
         refine ⟨a • b, ?_⟩

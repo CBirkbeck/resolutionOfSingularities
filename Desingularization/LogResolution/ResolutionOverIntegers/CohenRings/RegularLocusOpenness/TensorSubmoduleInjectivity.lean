@@ -53,8 +53,7 @@ theorem rTensor_subtype_quotient_smul_top_injective (Jb : Ideal (A ⧸ I)) :
   have key : ∀ z, (Jb.subtype.restrictScalars A).rTensor (M ⧸ I • (⊤ : Submodule A M)) z =
       e' (Jb.subtype.rTensor _ (e.symm z)) := by
     intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
+    induction z using TensorProduct.inductionOn with
     | tmul x m => rfl
     | add a b ha hb => rw [map_add, ha, hb, map_add, map_add, map_add]
   intro z1 z2 h

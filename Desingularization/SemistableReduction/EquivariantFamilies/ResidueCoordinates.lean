@@ -126,7 +126,7 @@ theorem norm_translatedPoint_sub_lt_of_norm_sub_le (hS : Charts.ExistsUniquePoin
       rw [h3, norm_neg, norm_div, div_le_iff₀ hfp]; linarith
     have hlt1 : ‖(ζ - 1).eval u‖ < 1 := norm_eval_lt_one_of_weightedCoeff_lt_one hr0 (fun i => by
       rcases Nat.eq_zero_or_pos i with rfl | hi
-      · rw [weightedCoeff, pow_zero, mul_one, coeff_sub, Polynomial.coeff_one_zero]; linarith
+      · rw [weightedCoeff, pow_zero, mul_one, coeff_sub, AddMonoidAlgebra.coeff_one_zero]; linarith
       · rw [weightedCoeff, coeff_sub, coeff_one, ite_eq_right (by omega), sub_zero]
         exact lt_of_le_of_ne (hwt i) (hno i hi)) hu.1
     have hz1' : ‖z - 1‖ = 1 := by

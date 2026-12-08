@@ -118,8 +118,8 @@ theorem CompletionSetting.ringKrullDim_eq (h : CompletionSetting w i j ι z) [Is
       rw [h.mem_maximalIdeal_iff_valuation_lt_one, h.comp] at h1
       exact (h.max _).2 h1
     have hpow : maximalIdeal R ^ c ≤ Ideal.span (T : Set R) := by
-      apply Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-        (maximalIdeal_le_jacobson ⊥)
+      apply Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+        (((maximalIdeal_le_jacobson ⊥)).trans_eq Ideal.jacobson_bot)
       intro x hx
       have hxS : ι x ∈ Ideal.span (s : Set S) := by
         apply hc

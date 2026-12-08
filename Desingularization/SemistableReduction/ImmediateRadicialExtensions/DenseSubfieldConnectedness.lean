@@ -14,8 +14,7 @@ omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem exists_tensorMapLeft_approx (f : N →ₐ[C] N₂) (hd : ∀ l : N₂, ∀ ε : ℝ, 0 < ε → ∃ k : N, ‖l - f k‖ < ε)
     (z : N₂ ⊗[C] N') {ε : ℝ} (hε : 0 < ε) :
     ∃ z' : N ⊗[C] N', ∀ y ∈ tensorSpectrum C N₂ N', y (z - tensorMapLeft f z') ≤ ε := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, fun y hy => by simp [map_zero_of_mem_tensorSpectrum hy, hε.le]⟩
+  induction z using TensorProduct.inductionOn with
   | tmul l b =>
     by_cases hb : b = 0
     · exact ⟨0, fun y hy => by simp [hb, map_zero_of_mem_tensorSpectrum hy, hε.le]⟩

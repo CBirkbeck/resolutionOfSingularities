@@ -31,8 +31,7 @@ noncomputable def tensorInclusion (A B D : Subalgebra k Ω) (hDA : D ≤ A) : D 
 
 theorem mulMap_tensorInclusion (A B D : Subalgebra k Ω) (hDA : D ≤ A) (x : D ⊗[k] B) :
     A.mulMap B (tensorInclusion A B D hDA x) = D.mulMap B x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
+  induction x using TensorProduct.inductionOn with
   | tmul d b => simp [tensorInclusion]
   | add x y hx hy => simp [map_add, hx, hy]
 
@@ -93,8 +92,7 @@ theorem linearDisjoint_of_isAlgebraic (A B D : Subalgebra k Ω) [IsDomain (A ⊗
     simp [hs]
   have halgT : ∀ t : A ⊗[k] B, IsAlgebraic (tensorInclusion A B D hDA).range t := by
     intro t
-    induction t using TensorProduct.induction_on with
-    | zero => exact isAlgebraic_zero
+    induction t using TensorProduct.inductionOn with
     | tmul a b =>
       have e : a ⊗ₜ[k] b = (a ⊗ₜ[k] (1 : B)) * ((1 : A) ⊗ₜ[k] b) := by simp
       rw [e]
