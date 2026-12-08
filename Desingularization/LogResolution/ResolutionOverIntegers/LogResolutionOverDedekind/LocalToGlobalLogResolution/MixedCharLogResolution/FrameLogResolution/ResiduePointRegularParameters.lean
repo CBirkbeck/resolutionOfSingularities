@@ -54,6 +54,7 @@ instance instIsLocalRingResiduePoint : IsLocalRing d.residuePoint := Desingulari
 
 instance instIsNoetherianRingResiduePoint : IsNoetherianRing d.residuePoint := isNoetherianRing_of_surjective d.R d.residuePoint d.residueRingHom d.residueHom_surjective
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueBoundaryEquation_ne_zero {l : Fin d.C.r} (hl : l ≠ d.i) : d.residueBoundaryEquation l ≠ 0 := by
   intro h0
   have hk : d.regularParameters (Sum.inl l) ∈ RingHom.ker d.residueRingHom := by
@@ -62,6 +63,7 @@ theorem residueBoundaryEquation_ne_zero {l : Fin d.C.r} (hl : l ≠ d.i) : d.res
   apply Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {d.i}) (i := l) (by simpa using hl)
   rwa [Set.image_singleton]
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem maximalIdeal_residuePoint_eq_span_image : maximalIdeal d.residuePoint = Ideal.span (d.residueRingHom '' Set.range d.regularParameters) := by
   have : IsLocalHom d.residueRingHom := IsLocalHom.of_surjective _ d.residueHom_surjective
   rw [← Ideal.map_span, d.span_range_coordinates_eq_maximalIdeal, ← IsLocalRing.maximalIdeal_comap d.residueRingHom,
@@ -127,6 +129,7 @@ theorem krullDim_residuePoint_le : ringKrullDim d.residuePoint ≤ ((d.C.r - 1 +
       exact (Set.ncard_image_le (Set.toFinite _)).trans (by simp [Set.ncard_univ])
   exact_mod_cast hle
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem le_krullDim_residuePoint : ((d.C.r - 1 + d.C.c : ℕ) : WithBot ℕ∞) ≤ ringKrullDim d.residuePoint := by
   apply Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular.natCast_le_of_add_le_add_right (d.C.r - 1 + d.C.c) 1
   have hr : 1 + (d.C.r - 1 + d.C.c) = d.C.r + d.C.c := by have := d.i.2; omega

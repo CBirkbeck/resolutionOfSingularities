@@ -9,6 +9,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {X : PointSpace k K} {π₀ : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K}
 
+omit [FaithfulSMul k K] in
 theorem pullback_subset_of_isGoodLogSetting (hGS : IsGoodLogSetting X π₀ V) (R : Subalgebra k K) : pullback X π₀ R ⊆ R :=
   pullback_subset hGS.1 hGS.2.1 R
 

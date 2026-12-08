@@ -111,6 +111,7 @@ theorem chartUniformizer_eq_prod_pow (hX : ∀ a, L.doubleChart.tiltCoord a = TD
   rw [pk.hπA, coe_tiltUniformizer_eq_prod_pow L.doubleChart, map_prod, map_prod]
   exact Finset.prod_congr rfl fun i _ => by rw [map_pow, map_pow]; rfl
 
+omit [IsLocalRing Λ] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isUnit_map_tiltCoord_of_not_mem (hX : ∀ a, L.doubleChart.tiltCoord a = TD.tiltCoord a) (k : Fin TD.r) (hk : k ∉ L.doubleChart.P.I) : IsUnit (⟨ib (TD.tiltCoord k), map_tiltCoord_mem pk hX k⟩ : pk.A) := by
   obtain ⟨y, hy⟩ := (isUnit_coord_of_not_mem L.doubleChart hX k hk).exists_right_inv
   refine IsUnit.of_mul_eq_one (b := (⟨ib (y : TD.Kb), pk.hRb y⟩ : pk.A)) (Subtype.ext ?_)

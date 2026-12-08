@@ -106,6 +106,7 @@ lemma monomialSubst_single (m : Fin j) : Desingularization.NonarchimedeanAnalysi
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst
   rw [Finsupp.prod_single_index (by simp), pow_one]
 
+omit [IsUltrametricDist E] in
 lemma constantCoeff_subst_of_constantCoeff_zero (h0 : ∀ m, constantCoeff (τ m) = 0) (f : MvPowerSeries (Fin j) E) :
     constantCoeff (subst τ f) = constantCoeff f := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_subst_eq_tsum h0, tsum_eq_single 0]
@@ -114,6 +115,7 @@ lemma constantCoeff_subst_of_constantCoeff_zero (h0 : ∀ m, constantCoeff (τ m
     have : 0 < I.degree := Nat.pos_of_ne_zero (by rwa [Ne, Finsupp.degree_eq_zero_iff])
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I 0 (by simpa using this), mul_zero]
 
+omit [IsUltrametricDist E] in
 lemma coeff_single_one_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : MvPowerSeries (Fin j) E) (m : Fin j) :
     coeff (Finsupp.single m 1) (subst τ f) =
       ∑ b, coeff (Finsupp.single b 1) f * coeff (Finsupp.single m 1) (τ b) := by

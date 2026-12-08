@@ -48,6 +48,7 @@ theorem mem_radicalIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {m f : K} (hf
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hn
   exact Submodule.mem_span_singleton.2 ⟨⟨a, h a.2⟩, by rw [← ha, Subalgebra.smul_def, Subalgebra.smul_def]⟩
 
+omit [FaithfulSMul k K] in
 theorem boundaryMonoid_subset_of_eq_spanIn {π : IdealSheaf k K} {R R' : Subalgebra k K} (h : R ≤ R') (hπ : π R' = spanIn R' (π R)) :
     boundaryMonoid π R ⊆ boundaryMonoid π R' := by
   rintro m ⟨hm, hm0, hrad⟩

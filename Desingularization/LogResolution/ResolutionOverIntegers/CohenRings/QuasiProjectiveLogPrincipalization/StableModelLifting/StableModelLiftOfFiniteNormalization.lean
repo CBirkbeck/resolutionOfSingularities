@@ -10,6 +10,7 @@ section
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem isSeenMonomiallyAt_pullToExtension (hNb : NormalizedBlowupProperties k) (hId : IdealSheafProperties k) (hPt : ValuativePointProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K) (hBI : IsBaseIn F b I) (rB : CubeStableModel b.V t b.B b.T 0)
     (r : StableModel F) (d : ℕ) (hpull : ∀ R ∈ b.B.F.X, pullback F.X r.1 R = idealMul (idealPow (pullback F.X I) d) (idealSheafOnBaseField b rB.1) R)
     (u : CubeNormSphere b.T 0) (cB : IdealSheaf k (b.T.Kf 0)) (hPS : IsSeenMonomiallyAt (b.T.X' 0).F cB rB.1 u.1) :

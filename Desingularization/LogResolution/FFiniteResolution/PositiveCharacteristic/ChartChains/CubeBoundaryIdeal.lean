@@ -118,6 +118,7 @@ theorem exists_homogeneous_generator_boundaryIdeal (hL : CommutativeAlgebraHypot
   obtain ⟨t, htS, ht0, ht⟩ := hL.base.gen_of_princ hloc hg0 (by rw [← hS RX hspec, hg])
   exact ⟨RX, t, hRX, hc, hhom t htS, ht0, by rw [hS RX hspec, ht]⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem boundaryIdeal_eq_spanIn_singleton_of_isCube (hL : CommutativeAlgebraHypotheses k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {ι : Type} [Fintype ι]
     {v : ι → B.K} {N : ι → ℕ} (hc : IsCube A B i v N) {w : A.Point} {w' : B.Point} (hr : IsRestriction i w' w)
     {RX : Subalgebra k A.K} (hRX : RX ∈ A.space) (hcX : w.HasCenterOn RX) {px : A.K} (hpx : A.F.π RX = spanIn RX {px})

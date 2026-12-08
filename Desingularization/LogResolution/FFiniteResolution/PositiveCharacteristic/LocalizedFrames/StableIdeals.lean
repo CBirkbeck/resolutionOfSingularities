@@ -46,6 +46,7 @@ theorem ne_zero_of_eq_spanIn_singleton (L : CommutativeAlgebraHypotheses k) {K :
   rw [h0, mul_zero] at e
   exact hf0 e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_boundaryIdeal_isGeneratedByMonomials (L : CommutativeAlgebraHypotheses k) (B : LocalizedFrame k) {R₀ S : Subalgebra k B.K} (hR₀ : R₀ ∈ B.space) (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hSR₀ : Dominates S R₀) : ∃ p, B.F.π R₀ = spanIn R₀ {p} ∧ IsGeneratedByMonomials B.space B.F.π B.F.π S {p} := by
   obtain ⟨p, hp⟩ := B.pp R₀ hR₀
@@ -95,6 +96,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_commonValueAddUniformizer (C : OrderCalculus k) : D.B.IsStable D.coordinateAddBoundaryIdeal := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallLevelIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_wallLevelCenterIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedLevelRefinedIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_weightedIdeal (Fm : FamilyProperties k) (C : OrderCalculus k) (hW : A.IsStable W) : D.B.IsStable D.twistedPullbackWeightIdeal :=

@@ -83,6 +83,7 @@ variable {ι : Type} [DecidableEq ι] [AddCommGroup ι] (𝒜 : ι → AddSubgro
   [GradedRing (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k}))]
   [GradedRing (quotientGrading 𝒜₁ (Ideal.span {(p : S₁), G.ι₁ C.monomial}))]
 
+omit [Fact (Nat.Prime p)] in
 theorem reductionMap_map_mk_hasWeight (hι : ∀ i s, s ∈ 𝒜 i → G.ι₁ s ∈ 𝒜₁ i) (hb : ∀ b, G.bv b ∈ 𝒜₁ 0) {i : ι} {z : S₁} (hz : z ∈ 𝒜₁ i) :
     HasWeightInLocalization (quotientGrading 𝒜 (Ideal.span {(p : S), ∏ k, C.coord k ^ C.α k})) G.h₀ i (reductionMap G (G.φ (Ideal.Quotient.mk _ z))) := by
   let I₁ : Ideal S₁ := Ideal.span {(p : S₁), G.ι₁ C.monomial}

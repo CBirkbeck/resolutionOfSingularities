@@ -60,6 +60,7 @@ theorem mem_boundaryMonoid_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgeb
     rw [e] at hx
     exact ⟨hsub hx, 1, by rw [pow_one]; exact hx⟩
 
+omit [FaithfulSMul Λ K] in
 theorem isMonomialIdealAt_of_eq_spanIn_pow {π : IdealSheaf Λ K} {R : Subalgebra Λ K} {T : K} {r₀ : ℕ} (hr : 0 < r₀) (hT : T ∈ R) (hT0 : T ≠ 0)
     (e : π R = spanIn R {T ^ r₀}) : IsMonomialIdealAt π π R := by
   unfold IsMonomialIdealAt

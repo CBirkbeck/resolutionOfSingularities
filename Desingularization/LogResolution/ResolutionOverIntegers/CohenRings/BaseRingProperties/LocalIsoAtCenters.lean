@@ -17,7 +17,7 @@ theorem DoubleChartSide.isNormalVariety_blowupModel (sd : DoubleChartSide p Cs �
   (sd.b0.normalizedBlowupProperties.var (sd.b0.var.spec_var sd.chart)
     (sd.b0.idls.loc fun _ hR' => ⟨sd.R, sd.T, sd.chart, hR', ⟨sd.hT, fun _ _ => rfl⟩, sd.hT0⟩)).1
 
-omit [FaithfulSMul ks Ks] in
+omit [FaithfulSMul ks Ks] [FaithfulSMul ko Ko] in
 theorem isSncAtCenterOfCorresponding_of_existsLocalIsoAtCenters (hbr : ∀ jo js Ro Rs, AreCorrespondingPoints V b Co Cs jo js → so.IsCenter V jo Ro → ss.IsCenter V js Rs → IsSncAt ss.boundaryIdeal Rs →
     HasLocalIsoAtCenters V b so ss Ro Rs) : IsSncAtCenterOfCorresponding V b so ss := by
   intro jo js Ro Rs h ho hs hsnc

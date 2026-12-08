@@ -10,6 +10,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem existsTranslationBallAtCubeCenter_of_centersOnCubesAndBlowups (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k) (hC : BallAppending.OrderCalculus k) (hRS : RegularChartLogCoord k)
     (hCC : CentersOnCubesAndBlowups k) (hKN : KeepsNormalizationOfKeeps k) : ExistsTranslationBallAtCubeCenter k := by
   intro Ac B υ _ jc v N hcube Ξ₁ ζ' η₀ ζ C y hst hζ' hζ hres hCn hrad hy

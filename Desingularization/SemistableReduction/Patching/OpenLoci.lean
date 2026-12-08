@@ -41,6 +41,7 @@ theorem isOpenSubspace_inter_and_union (L : LocalAlgebraInputs k) : ∀ {K : Typ
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV' R hR
       exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_right⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_setOf_dominates (L : LocalAlgebraInputs k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {s s' V}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X s' → Desingularization.LogRegularModels.IsOpenSubspace V (Desingularization.LogRegularModels.normalizedBlowup F.X s) → F.G.IsCoveredByInvariantCharts V →
     Desingularization.LogRegularModels.IsOpenSubspace {R ∈ Desingularization.LogRegularModels.normalizedBlowup F.X s' | ∃ y ∈ V, Desingularization.LogRegularModels.Dominates R y} (Desingularization.LogRegularModels.normalizedBlowup F.X s') ∧

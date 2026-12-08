@@ -109,6 +109,7 @@ theorem localizedSubalgebra_le (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (
   · exact h hx
   · exact ((notMem_evalKernel_iff Q h b).1 hb).2.2
 
+omit [FaithfulSMul Λ K] in
 theorem isUnitIn_support_iff_isUnitIn_localizedSubalgebra (Q : UntiltPoint Vp Λ K) {R : Subalgebra Λ K} (h : R ≤ Q.R) {x : K} (hx : x ∈ localizedSubalgebra Q h) :
     IsUnitIn Q.R x ↔ IsUnitIn (localizedSubalgebra Q h) x := by
   constructor

@@ -95,6 +95,7 @@ lemma coeffAutOnAdjoin_apply (hG : DeckTransformations.IsGaussVariables P w) (g 
     coeffAutOnAdjoin hG g z = (algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField (coeffAutOnRatFunc g ((algebraicIndependent_of_isGaussVariables P w hG).aevalEquivField.symm z)) :=
   rfl
 
+omit [IsUltrametricDist H] in
 lemma coeffAutOnAdjoin_symm_coeffAutOnAdjoin (hG : DeckTransformations.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinRange P w) : coeffAutOnAdjoin hG g.symm (coeffAutOnAdjoin hG g z) = z := by
   rw [coeffAutOnAdjoin_apply, coeffAutOnAdjoin_apply, AlgEquiv.symm_apply_apply, coeffAutOnRatFunc_symm_coeffAutOnRatFunc, AlgEquiv.apply_symm_apply]
 
@@ -121,6 +122,7 @@ lemma adjoinVariables_eq_adjoinRange : DeckTransformations.adjoinVariables P w =
     · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
   rw [this, Subfield.closure_eq]
 
+omit [IsUltrametricDist H] in
 lemma coeffAutOnAdjoin_eq_self_of_mem_adjoinVariables (hG : DeckTransformations.IsGaussVariables P w) (g : P ≃+* P) (K' : Subfield H) (hK'P : K' ≤ P)
     (hgK : ∀ c : P, (c : H) ∈ K' → ((g c : P) : H) = c) (z : adjoinRange P w)
     (hz : (z : H) ∈ DeckTransformations.adjoinVariables K' w) : coeffAutOnAdjoin hG g z = z := by

@@ -33,6 +33,7 @@ theorem pointwiseLogOrderReductionAt_of_isDominatedAt_self (C : OrderCalculus k)
   · have e := isDominatedAt_self C (hs l) ha hw.1 hO.1
     exact ⟨H a I (s l) ha hI (hs l) w hw hO.1 hO.2.2, e, fun _ => e⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointwiseLogOrderReductionAt_zero (C : OrderCalculus k) (A : LocalizedFrame k) : A.PointwiseLogOrderReduction 0 := by
   refine pointwiseLogOrderReductionAt_of_isDominatedAt_self C A 0 fun a I s ha hI hs w hw hsa hD => ?_
   have hg := isLogRegularAtCenter_of_isDominatedAt C hs ha hw.1 hsa
@@ -40,6 +41,7 @@ theorem pointwiseLogOrderReductionAt_zero (C : OrderCalculus k) (A : LocalizedFr
   have h0 := (hG hg).1
   exact hiff.2 ⟨hg, by rw [← hD, h0]⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pointwiseLogOrderReductionAt_of_codim_zero (C : OrderCalculus k) (Fm : FamilyProperties k) (A : LocalizedFrame k) (hc : A.HasCodimLE 0) (ν : ℕ) : A.PointwiseLogOrderReduction ν :=
   pointwiseLogOrderReductionAt_of_isDominatedAt_self C A ν fun a I s ha hI hs w hw hsa _ =>
     Fm.cod0 A hc s I hs hI w hw.1 (isLogRegularAtCenter_of_isDominatedAt C hs ha hw.1 hsa)

@@ -82,6 +82,7 @@ theorem residueGenerator_mem_comapBase (j : Fin H.ny2) : residueGenerator H j �
 omit [FaithfulSMul k K''] in
 theorem algebraMap_residueGenerator (j : Fin H.ny2) : algebraMap K' K'' (residueGenerator H j) = H.y'' j := (Classical.choose_spec (exists_mem_comapBase_algebraMap_eq_residueGenerators H j)).2
 
+omit [FaithfulSMul k K''] in
 theorem kaehlerDifferential_quotient_mem_span_chart (hT : Transcendental K' T) (hinv : IsWeightInvariant (K' := K') T E) (hmem : KernelChartMonoidSplits H g ψ Q₀) (x : K')
     (hxA : x ∈ comapBase (K := K') (monomialChart H g)) (hfx : f / x ∈ comapBase (K := K') (monomialChart H g)) (hx0 : x ≠ 0)
     (hQA : ∀ q ∈ Q₀, unitMonomial (chartUnit H ψ) q ∈ comapBase (K := K') (monomialChart H g))

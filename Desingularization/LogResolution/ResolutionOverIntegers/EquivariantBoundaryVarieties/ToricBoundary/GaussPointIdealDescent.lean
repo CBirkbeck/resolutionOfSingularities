@@ -8,6 +8,7 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem mem_of_algebraMap_mem_gaussPoint {x : K} (h : algebraMap K (RationalFunctionField K j) x ∈ gaussPoint (j := j) R) : x ∈ R := by
   obtain ⟨a, b, hb, e⟩ := h
   obtain ⟨α, u, hu⟩ := exists_isUnit_coeff_of_reduction_ne_zero R hb

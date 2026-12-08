@@ -8,9 +8,11 @@ omit [FaithfulSMul k K] in
 theorem adjoin_div_le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) :
     Algebra.adjoin k ((A : Set K) ∪ (fun f => f / s) '' S) ≤ normalizedBlowupChart A S s := le_normalization _
 
+omit [FaithfulSMul k K] in
 theorem le_normalizedBlowupChart (A : Subalgebra k K) (S : Set K) (s : K) : A ≤ normalizedBlowupChart A S s := fun _ hx =>
   adjoin_div_le_normalizedBlowupChart A S s (Algebra.subset_adjoin (Or.inl hx))
 
+omit [FaithfulSMul k K] in
 theorem div_mem_normalizedBlowupChart (A : Subalgebra k K) {S : Set K} (s : K) {f : K} (hf : f ∈ S) : f / s ∈ normalizedBlowupChart A S s :=
   adjoin_div_le_normalizedBlowupChart A S s (Algebra.subset_adjoin (Or.inr ⟨f, hf, rfl⟩))
 

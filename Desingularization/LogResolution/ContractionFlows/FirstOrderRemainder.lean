@@ -62,6 +62,7 @@ noncomputable def firstOrderRemainder (X Y : σ → PowerSeries P) (G : MvPowerS
 
 variable {X Y : σ → PowerSeries P}
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_mul (hX : ConstantCoeffsZero X) (G H : MvPowerSeries σ P) :
     linearTerm X Y (G * H) = subst X G * linearTerm X Y H + subst X H * linearTerm X Y G := by
   simp only [linearTerm, formalPartialDeriv_mul, subst_add hX.hasSubst, subst_mul hX.hasSubst, Finset.mul_sum,
@@ -74,12 +75,14 @@ lemma firstOrderRemainder_mul (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZe
   simp only [firstOrderRemainder, linearTerm_mul hX, subst_mul hX.hasSubst, subst_mul (hX.add hY).hasSubst]
   ring
 
+omit [IsUltrametricDist P] in
 lemma linearTerm_one (hX : ConstantCoeffsZero X) : linearTerm X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [linearTerm, formalPartialDeriv_one, subst_zero_of_constantCoeffsZero hX]
 
 lemma firstOrderRemainder_one (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) : firstOrderRemainder X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [firstOrderRemainder, linearTerm_one hX, subst_one_of_constantCoeffsZero hX, subst_one_of_constantCoeffsZero (hX.add hY)]
 
+omit [IsUltrametricDist P] in
 lemma linearTerm_X (hX : ConstantCoeffsZero X) (l : σ) : linearTerm X Y (MvPowerSeries.X l) = Y l := by
   simp only [linearTerm, formalPartialDeriv_X]
   rw [Finset.sum_eq_single l]
@@ -90,6 +93,7 @@ lemma linearTerm_X (hX : ConstantCoeffsZero X) (l : σ) : linearTerm X Y (MvPowe
 lemma firstOrderRemainder_X (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) (l : σ) : firstOrderRemainder X Y (MvPowerSeries.X l) = 0 := by
   simp [firstOrderRemainder, linearTerm_X hX, subst_X hX.hasSubst, subst_X (hX.add hY).hasSubst]
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_add (hX : ConstantCoeffsZero X) (G H : MvPowerSeries σ P) : linearTerm X Y (G + H) = linearTerm X Y G + linearTerm X Y H := by
   simp only [linearTerm, formalPartialDeriv_add, subst_add hX.hasSubst, add_mul, Finset.sum_add_distrib]
 
@@ -97,6 +101,7 @@ lemma firstOrderRemainder_add (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZe
     firstOrderRemainder X Y (G + H) = firstOrderRemainder X Y G + firstOrderRemainder X Y H := by
   simp only [firstOrderRemainder, linearTerm_add hX, subst_add hX.hasSubst, subst_add (hX.add hY).hasSubst]; ring
 
+omit [DecidableEq σ] [IsUltrametricDist P] in
 lemma linearTerm_smul (hX : ConstantCoeffsZero X) (c : P) (G : MvPowerSeries σ P) : linearTerm X Y (c • G) = c • linearTerm X Y G := by
   simp only [linearTerm, formalPartialDeriv_smul, subst_smul hX.hasSubst, Finset.smul_sum, smul_mul_assoc]
 

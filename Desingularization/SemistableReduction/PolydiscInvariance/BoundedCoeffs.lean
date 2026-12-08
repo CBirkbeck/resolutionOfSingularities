@@ -101,6 +101,7 @@ theorem X_mem_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricE
   · exact isAlgebraic_algebraMap (⟨X i, Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩)⟩ :
       polynomialSubalgebra (⊤ : Subalgebra k K) σ)
 
+omit [IsUltrametricDist Ω] in
 theorem polynomialSubalgebra_le_boundedAlgebraicSeriesAlgebra (hR : η.R = ⊤) (hP : IsIsometricEmbedding η P) (S : Subalgebra k K) (σ : Type) :
     polynomialSubalgebra S σ ≤ boundedAlgebraicSeriesAlgebra η σ := by
   refine Algebra.adjoin_le ?_

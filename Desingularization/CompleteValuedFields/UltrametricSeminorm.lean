@@ -105,6 +105,7 @@ lemma mem_span_range_iff_exists_add_smul_last {d : ℕ} (e : Fin (d + 1) → V) 
     refine ⟨Fin.snoc c a, ?_⟩
     rw [Fin.sum_univ_castSucc]; simp
 
+omit [IsUltrametricDist P] in
 theorem isSphericallyCompleteOn_span (hP : Desingularization.AbsorbingWords.SphericallyComplete P) {ν : V → ℝ} (h : IsUltrametricSeminorm (P := P) ν) :
     ∀ (d : ℕ) (e : Fin d → V), IsSphericallyCompleteOn ν (Submodule.span P (Set.range e) : Set V) := by
   intro d

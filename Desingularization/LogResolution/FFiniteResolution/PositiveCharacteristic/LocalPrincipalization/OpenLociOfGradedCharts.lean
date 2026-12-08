@@ -38,6 +38,7 @@ theorem isOpenIn_inter_union_of_isCoveredByGradedCharts (L : CommutativeAlgebraH
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_left⟩
     · obtain ⟨A, hA, hi, hRA, h⟩ := hGV' R hR; exact ⟨A, hA, hi, hRA, h.trans Set.subset_union_right⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isOpenIn_dominating_preimage (L : CommutativeAlgebraHypotheses k) : ∀ {K : Type u} [Field K] [Algebra k K] {j} {F : TorusVarietyWithBoundary k K j} {s s' V}, F.IsAdmissibleIdeal F.X s →
     F.IsAdmissibleIdeal F.X s' → IsOpenIn V (normalizedBlowup F.X s) → F.G.IsCoveredByGradedCharts V →
     IsOpenIn {R ∈ normalizedBlowup F.X s' | ∃ y ∈ V, Dominates R y} (normalizedBlowup F.X s') ∧

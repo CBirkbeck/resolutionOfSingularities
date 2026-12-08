@@ -16,6 +16,7 @@ theorem toFun_eq_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT
   subst this
   rw [hov.2.2 ⟨_, hy⟩ hm, he, (toFun_toLevelField_of_mem_lifts XT j hw' _).1]
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem imageCenter_eq_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w')
     {x : Subalgebra Λ H.K} (cx : wH.IsCentredAt x) {RY : Subalgebra Λ S.KY} (hY : RY ∈ S.FY.X) (hle : RY ≤ ym.η)
     (hm : ∀ z : ym.η, (z : S.KY) ∈ RY → ym.ρ z ∈ x ∧ (¬ IsUnitIn RY (z : S.KY) → ¬ IsUnitIn x (ym.ρ z)))

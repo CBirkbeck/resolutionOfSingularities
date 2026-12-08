@@ -81,6 +81,7 @@ noncomputable def pBasisExpansion (u : τ → N) (f : (τ → Fin p) → (σ →
     MvPowerSeries σ N :=
   ∑ I, ∑ J, C (digitMonomial u I) * (monomial (exponentOfDigits J) (1 : N) * f I J ^ p)
 
+omit [IsUltrametricDist N] in
 lemma coeff_pBasisExpansion (u : τ → N) (f : (τ → Fin p) → (σ → Fin p) → MvPowerSeries σ N) (J' : σ → Fin p)
     (K' : σ →₀ ℕ) : coeff (exponentOfDigits J' + p • K') (pBasisExpansion u f) = ∑ I, digitMonomial u I * coeff K' (f I J') ^ p := by
   simp only [pBasisExpansion, map_sum, coeff_C_mul, coeff_monomial_mul_pow_char]

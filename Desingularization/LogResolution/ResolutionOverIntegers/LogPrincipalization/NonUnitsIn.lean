@@ -17,12 +17,14 @@ theorem mem_spanIn_singleton_iff {L : Subalgebra k K} {x g : K} : x ∈ spanIn L
   · rintro ⟨c, hc, rfl⟩
     exact ⟨⟨c, hc⟩, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem add_mem_nonUnitsIn {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {x y : K} (hx : x ∈ nonUnitsIn L)
     (hy : y ∈ nonUnitsIn L) : x + y ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]
   change _ ∈ Submodule.span L (nonUnitsIn L)
   exact add_mem (Submodule.subset_span hx) (Submodule.subset_span hy)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_nonUnitsIn {L : Subalgebra k K} (hL : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsLocalSubalgebra L) {r x : K} (hr : r ∈ L)
     (hx : x ∈ nonUnitsIn L) : r * x ∈ nonUnitsIn L := by
   rw [← Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.spanIn_nonUnitsIn_eq hL]

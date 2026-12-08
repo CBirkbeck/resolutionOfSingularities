@@ -60,6 +60,7 @@ theorem isPolynomialWithCoeffsIn_coordProd_pow (A : Subalgebra Λ K) (z : Fin r 
   | zero => rw [pow_zero]; exact isPolynomialWithCoeffsIn_one A z
   | succ n ih => rw [pow_succ]; exact isPolynomialWithCoeffsIn_mul (isSubmoduleCarrier_self A) ih (isPolynomialWithCoeffsIn_prod_coord A z _)
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem isPolynomialWithCoeffsIn_mul_coordProd_pow {A : Subalgebra Λ K} {I : Set K} {z : Fin r → K'} (hI : IsSubmoduleCarrier A I) {y : K'}
     (h : IsPolynomialWithCoeffsIn I z y) (n : ℕ) : IsPolynomialWithCoeffsIn I z (y * coordProd z ^ n) := by
   rw [mul_comm]

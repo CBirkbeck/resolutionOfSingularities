@@ -72,6 +72,7 @@ lemma orderGE_pow_sub_pow {d : ℕ} {x y : MvPowerSeries σ R} (hd : OrderGE (d 
     rw [this]
     exact (h1.mono (by omega)).add (h2.mono (by omega))
 
+omit [Fintype σ] in
 lemma orderGE_prod_pow_sub_prod_pow {d : ℕ} {a b : σ → MvPowerSeries σ R}
     (hd : ∀ i, OrderGE (d + 1) (a i - b i)) (ha : ∀ i, OrderGE 1 (a i)) (hb : ∀ i, OrderGE 1 (b i))
     (J : σ →₀ ℕ) (s : Finset σ) :

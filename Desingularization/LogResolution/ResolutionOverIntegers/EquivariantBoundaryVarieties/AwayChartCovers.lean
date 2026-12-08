@@ -17,6 +17,7 @@ theorem le_of_mem_spec {A R : Subalgebra k K} (h : R ∈ spec A) : A ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt A p
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_le_away_of_fg {A B R : Subalgebra k K} (hR : R ∈ spec A) (hB : B.FG) (hBR : B ≤ R) :
     ∃ f ∈ A, IsUnitIn R f ∧ B ≤ away A f := by
   obtain ⟨t, rfl⟩ := hB
@@ -57,6 +58,7 @@ theorem exists_away_eq_away_of_mem_spec {A B R : Subalgebra k K} (hA : IsNormalA
     have : g⁻¹ = f1 ^ (n + 1) * f⁻¹ := by rw [hfd]; field_simp; ring
     rw [this]; exact mul_mem (le_away A f (pow_mem hf1 _)) (inv_mem_away A f)
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_subcover_isUnitIn [IsNoetherianRing k] {A : Subalgebra k K} {T : Set K} (hA : IsNormalAffineChart A) (hT : T ⊆ A) :
     ∃ T' ⊆ T, T'.Finite ∧ ∀ R ∈ spec A, (∃ f ∈ T, IsUnitIn R f) → ∃ f ∈ T', IsUnitIn R f := by
   have hN : IsNoetherianRing A := isNoetherianRing_of_fg hA.1

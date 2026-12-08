@@ -63,6 +63,7 @@ theorem isCoveredByHomogeneousCharts : G₂.IsCoveredByHomogeneousCharts (spec A
   obtain ⟨a, ha⟩ := c.exists_mem_spec_laurentChart hR
   exact ⟨_, (c.isNormalAffineChart_laurentChart_of_isLocalEquationChart (c.isLocalEquationChart a)).1, c.isHomogeneous_laurentChart (c.isLocalEquationChart a), ha, c.spec_laurentChart_subset a⟩
 
+omit [FaithfulSMul Λ K₁] in
 theorem prod_pow_mem_of_spec_subset {A : Subalgebra Λ K₂} (hsub : spec A ⊆ spec AA₀) : ∏ i, lam i ^ α i ∈ A :=
   (c.hb.mem_local).2 (fun _ hR => le_of_mem_spec (hsub hR) c.prod_pow_mem)
 

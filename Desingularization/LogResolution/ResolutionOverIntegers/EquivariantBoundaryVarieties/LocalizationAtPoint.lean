@@ -107,6 +107,7 @@ theorem isUnitIn_localizationAt_div {A : Subalgebra k K} {p : Ideal A} (hp : p.I
   ⟨(mem_localizationAt hp).2 ⟨a, b, hb, rfl⟩, div_ne_zero (coe_ne_zero_of_not_mem ha) (coe_ne_zero_of_not_mem hb),
     (mem_localizationAt hp).2 ⟨b, a, ha, by rw [inv_div]⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isLocalSubalgebra_localizationAt {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) : IsLocalSubalgebra (localizationAt A p) := by
   intro x hx
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt hp).1 hx
@@ -142,6 +143,7 @@ theorem comapMaximalIdeal_isPrime {A R : Subalgebra k K} (h : A ≤ R) (hR : IsL
   show (Ideal.comap (Subalgebra.inclusion h) (IsLocalRing.maximalIdeal R)).IsPrime
   infer_instance
 
+omit [FaithfulSMul k K] in
 theorem eq_localizationAt_comapMaximalIdeal {A R : Subalgebra k K} (hR : IsLocalSubalgebra R) (hA : IsLocalizationOf A R) : R = localizationAt A (comapMaximalIdeal hA.1 hR) := by
   ext x
   rw [mem_localizationAt (comapMaximalIdeal_isPrime hA.1 hR)]
@@ -173,12 +175,14 @@ theorem isLocalization_atPrime_localizationAt {A : Subalgebra k K} {p : Ideal A}
     rw [e, div_mul_cancel₀ _ (coe_ne_zero_of_not_mem hb)]
   · rw [show a = b from Subtype.ext (congrArg Subtype.val e :)]
 
+omit [FaithfulSMul k K] in
 theorem exists_isPrime_eq_localizationAt_of_mem_spec {A R : Subalgebra k K} (h : A ≤ R) (hR : R ∈ spec A) :
     ∃ (p : Ideal A) (_ : p.IsPrime), (∀ a : A, a ∈ p ↔ ¬ IsUnitIn R a) ∧ R = localizationAt A p ∧
       @IsLocalization.AtPrime A _ R _ (Subalgebra.inclusion h).toRingHom.toAlgebra p _ := by
   obtain ⟨p, hp, rfl⟩ := hR
   exact ⟨p, hp, mem_iff_not_isUnitIn_localizationAt hp, rfl, isLocalization_atPrime_localizationAt hp h⟩
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_isUnitIn_iff {A R R' : Subalgebra k K} (hR : R ∈ spec A) (hR' : R' ∈ spec A)
     (h : ∀ a : A, IsUnitIn R (a : K) ↔ IsUnitIn R' (a : K)) : R = R' := by
   obtain ⟨p, hp, rfl⟩ := hR
@@ -278,6 +282,7 @@ theorem mem_span_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x :
     have := mul_mem_span u.2.2 (mem_span_of_le hA.1 m)
     rwa [← mul_assoc, inv_mul_cancel₀ u.2.1, one_mul] at this
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x : K} (hA : IsLocalizationOf A R) :
     (x ∈ spanIn R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ spanIn A S) := mem_span_iff_of_isLocalizationOf hA
 

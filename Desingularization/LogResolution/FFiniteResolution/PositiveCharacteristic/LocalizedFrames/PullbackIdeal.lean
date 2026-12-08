@@ -283,6 +283,7 @@ theorem isPrincipalAt_pullbackIdeal (L : CommutativeAlgebraHypotheses k) {g : Id
   rw [L.idls.pull_at A.F.var h₀ hy hy0] at eh
   exact ⟨i h, by rw [pullbackIdeal_eq_spanIn_image L.var A.F.var h₀ hz (dominates_trans hd (dominates_map hy0))]; exact span_image_eq_span_singleton_of_spanIn_eq hd.1 eh⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_of_isCenterOnModel_roundIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) {s a b c : IdealSheaf k A.K} {M : ℕ}
     (hc : IsCubeOneVariable A B i T N) (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hcc : A.IsStable c) {u : B.Point}
     {z} (hz : IsCenterOnBlowup B.F (roundIdeal A B i T s a b c M) u z) :

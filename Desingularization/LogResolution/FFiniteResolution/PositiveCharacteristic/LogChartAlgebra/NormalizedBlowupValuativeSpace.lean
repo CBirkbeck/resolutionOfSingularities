@@ -44,6 +44,7 @@ theorem varietyProperties : VarietyProperties k := varietyProperties_of_subalgeb
 
 theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_fFiniteCharPos k
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem idealSheafProperties : IdealSheafProperties k := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.idealSheafProperties (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (varietyProperties k)
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
@@ -70,6 +71,7 @@ theorem valuativePointProperties : ValuativePointProperties k := valuativePointP
 
 theorem normalizedBlowupUniversalProperties : NormalizedBlowupUniversalProperties k := normalizedBlowupUniversalProperties_of_valuativePoint k (subalgebraSpecProperties k) (varietyProperties k) (idealSheafProperties k) (integralClosureProperties k) (normalizedBlowupProperties k) (valuativePointProperties k)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem closureExtensionOfIdeal : ClosureExtensionOfIdeal k := closureExtensionOfIdeal_of_gradedSubalgebraProperties k (subalgebraSpecProperties k) (gradedSubalgebraProperties k) (varietyProperties k)
 
 theorem normalizedBlowupCompEqBlowupMul : NormalizedBlowupCompEqBlowupMul k :=

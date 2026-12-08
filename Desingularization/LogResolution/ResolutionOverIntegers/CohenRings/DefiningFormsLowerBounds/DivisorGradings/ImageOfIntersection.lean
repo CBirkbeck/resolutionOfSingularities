@@ -40,6 +40,7 @@ universe u
 section
 variable {k L : Type u} [CommRing k] [Field L] [Algebra k L] [FaithfulSMul k L]
 
+omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.mem_of_isIntegral_of_mem_spec_normalization {A R : Subalgebra k L} (h : R ∈ spec (normalization A)) : ∀ x : L, IsIntegral R x → x ∈ R := by
   obtain ⟨p, hp, rfl⟩ := h
   refine mem_localizationAt_of_isIntegral hp fun x hx => mem_normalization.2 ?_

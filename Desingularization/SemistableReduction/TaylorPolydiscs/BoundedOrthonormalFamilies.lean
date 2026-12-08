@@ -9,6 +9,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs.CoeffNormBoun
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {m : ℕ}
 
+omit [IsUltrametricDist P] in
 theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
     (O : Subalgebra P (MvPowerSeries (Fin m) P)) (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (Em : Type u) [NormedField Em] [IsUltrametricDist Em] (ψ : O →+* Em)

@@ -468,6 +468,7 @@ theorem exists_ringHom_finite_quotient_span_singleton (hC : ContainsConstantsAnd
   rw [this]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span (by simp))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ a, IsNoetherianRing (substSeries F₁ hS a) := by
   intro a
@@ -565,6 +566,7 @@ theorem isMaximal_of_hasDimension_zero {a : ℕ} (q : Ideal (substSeries F₁ hS
   haveI := hq
   exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS hLin))
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem primeChainLengthLE_substSeries (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ d, PrimeChainLengthLE (substSeries F₁ hS d) d := by
   intro d
@@ -659,6 +661,7 @@ theorem eq_bot_of_isPrime_substSeries_zero (q : Ideal (substSeries F₁ hS 0)) (
   obtain ⟨y, hy⟩ := (isField_substSeries_zero hS hLin).mul_inv_cancel hx0
   exact hq.ne_top (Ideal.eq_top_of_isUnit_mem q hx ⟨⟨x, y, hy, by rw [mul_comm]; exact hy⟩, rfl⟩)
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
     ∀ (a : ℕ) (q : Ideal (substSeries F₁ hS a)), q.IsPrime → ∃ d, HasDimension hS q d := by
   have hbot : ∀ (a : ℕ) (q : Ideal (substSeries F₁ hS a)), q = ⊥ → HasDimension hS q a := by

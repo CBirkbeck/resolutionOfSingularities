@@ -36,6 +36,7 @@ omit [FaithfulSMul k K] in
 theorem idealMul_congr_right (I : IdealSheaf k K) {J₁ J₂ : IdealSheaf k K} {R : Subalgebra k K} (h : J₁ R = J₂ R) :
     idealMul I J₁ R = idealMul I J₂ R := by unfold idealMul; rw [h]
 
+omit [FaithfulSMul k K] in
 theorem idealMul_idealMul_idealPow (I J : IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) :
     idealMul I (idealMul (idealPow I n) J) R = idealMul (idealPow I (n + 1)) J R := by
   rw [idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealMul_apply_eq_span_mul, idealPow_apply_eq_span_pow, idealPow_apply_eq_span_pow, span_coe_eq, span_coe_eq, span_coe_eq, pow_succ', mul_assoc]

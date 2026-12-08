@@ -118,9 +118,11 @@ noncomputable def residueFieldHom (hc : ScaledUltralimitData H t U K Rg π) (T :
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) : Desingularization.NonarchimedeanAnalysis.NormResidueField E →+* K :=
   @IsLocalRing.ResidueField.lift _ _ _ _ _ (π.comp (valuationSubringHom hc T hT)) (isLocalHom_comp_valuationSubringHom hc T hT)
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_residue (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖)
     (a : normValuationSubring E) : residueFieldHom hc T hT (IsLocalRing.residue (normValuationSubring E) a) = π (valuationSubringHom hc T hT a) := rfl
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_comp_residue (hc : ScaledUltralimitData H t U K Rg π) (T : ∀ n, E →+* H n) (hT : ∀ n x, ‖T n x‖ = ‖x‖) :
     (residueFieldHom hc T hT).comp (IsLocalRing.residue (normValuationSubring E)) = π.comp (valuationSubringHom hc T hT) := rfl
 

@@ -84,6 +84,7 @@ theorem zeroSectionMod_eq_of_sub_mem_pow (G : NaturalPolydiscAlgebra p B N S₁)
     zeroSectionMod G M z = Ideal.Quotient.mk _ (MvPolynomial.constantCoeff y) :=
   zeroSectionModFun_eq_of_sub_mem_pow G M z y hy
 
+omit [Fact (Nat.Prime p)] in
 theorem factorPow_comp_zeroSectionMod (G : NaturalPolydiscAlgebra p B N S₁) {m M : ℕ} (hle : m ≤ M) :
     (Ideal.Quotient.factorPow (Ideal.span {(p : S), C.monomial}) hle).comp (zeroSectionMod G M) = zeroSectionMod G m := by
   ext z

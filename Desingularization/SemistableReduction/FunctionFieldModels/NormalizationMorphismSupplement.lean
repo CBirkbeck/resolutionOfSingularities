@@ -85,6 +85,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 noncomputable def normalizationFunctionFieldToField : (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S).functionField →+* K :=
   M.φ.comp ((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.stalkNormalizationToFunctionField S).hom.comp ((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S).presheaf.stalkSpecializes (imageOfClosedPoint_specializes_genericPoint S)).hom)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationFunctionFieldToField_stalkMap (x' : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S) (a : S.presheaf.stalk (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S x')) :
     normalizationFunctionFieldToField M ((stalkToFunctionField x').hom ((_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S).stalkMap x' a)) = M.φ ((stalkToFunctionField (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.fromNormalization S x')).hom a) := by
   have := stalkMap_comp_stalkSpecializes_comp_apply S x' ((imageOfClosedPoint_specializes_genericPoint S).trans ((genericPoint_spec (_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.normalization S)).specializes (Set.mem_univ x'))) a
@@ -95,6 +96,7 @@ omit [QuasiSeparatedSpace ↥S] in
 theorem stalkToFunctionField_bijective_of_eq_genericPoint {x : S} (e : x = genericPoint S) : Function.Bijective (stalkToFunctionField x).hom :=
   stalkSpecializes_bijective_of_eq S _ e.symm
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationFunctionFieldToField_bijective : Function.Bijective (normalizationFunctionFieldToField M) := by
   refine ⟨M.bij.1.comp (RingHom.injective _), fun z => ?_⟩
   obtain ⟨w, rfl⟩ := M.bij.2 z

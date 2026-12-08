@@ -32,6 +32,7 @@ variable {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R}
   (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
 include hE0 hE1
 
+omit [DecidableEq σ] in
 lemma vanishesBelowDegree_one_formalInverse (m : σ) : VanishesBelowDegree 1 (formalInverse E A B m) := fun K hK => by
   rw [coeff_formalInverse]; exact vanishesBelowDegree_one_newtonIterate hE0 hE1 _ m K hK
 

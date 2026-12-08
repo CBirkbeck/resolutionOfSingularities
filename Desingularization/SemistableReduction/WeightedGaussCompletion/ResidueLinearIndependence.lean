@@ -37,13 +37,16 @@ variable (S : SimpleRootSetup K)
 
 noncomputable def residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) : S.residueIntermediateField := ⟨residue z, residue_mem_residueSubfield hz h1⟩
 
+omit [CompleteSpace K] in
 theorem coe_residueOf (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) : (S.residueOf z hz h1 : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue z := rfl
 
 theorem residueAlgEquiv_residueOf (σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot) (hσ : IsImageFixingIsometry S σ) (z : K) (hz : z ∈ S.compositumClosureAdjoinRoot) (h1 : ‖z‖ ≤ 1) :
     (S.residueAlgEquiv σ hσ (S.residueOf z hz h1) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = residue (σ ⟨z, hz⟩ : K) := S.residueAlgEquiv_apply_residue σ hσ ⟨z, hz⟩ h1
 
+omit [CompleteSpace K] in
 theorem coe_smul_residueIntermediateField (c : S.perfectResidueField) (y : S.residueIntermediateField) : ((c • y : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = (c : Desingularization.NonarchimedeanAnalysis.NormResidueField K) * y := rfl
 
+omit [CompleteSpace K] in
 theorem coe_sum_residueIntermediateField {n : ℕ} (f : Fin n → S.residueIntermediateField) : ((∑ i, f i : S.residueIntermediateField) : Desingularization.NonarchimedeanAnalysis.NormResidueField K) = ∑ i, (f i : Desingularization.NonarchimedeanAnalysis.NormResidueField K) := by
   simp
 

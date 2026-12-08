@@ -135,6 +135,7 @@ theorem hasDifferentialExpansion_C [Fact p.Prime] (hD : IsDualToCoordinates s t 
   refine hasDifferentialExpansion_add (hasDifferentialExpansion_sum _ _ fun α _ => hasDifferentialExpansion_mul (hasDifferentialExpansion_pow_char _) (hasDifferentialExpansion_prod _ _ fun i _ => ?_)) (hasDifferentialExpansion_natCast_mul _)
   exact hasDifferentialExpansion_pow (hasDifferentialExpansion_differentialCoordinates hD _)
 
+omit [IsScalarTower k (PolynomialModP Λ p N) M] in
 theorem hasDifferentialExpansion_of_isDualToCoordinates [Fact p.Prime] (hD : IsDualToCoordinates s t D)
     (hex : ∀ a : Λ, ∃ c : (Fin (e + m) → Fin p) → Λ, ∃ x : Λ, a = ∑ α, c α ^ p * NilpotentLifting.monomial (Fin.append s t) α + p * x)
     (g : MvPolynomial (Fin N) Λ) : HasDifferentialExpansion p s t D δ g := by

@@ -26,6 +26,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨_, h⟩ := exists_towerResidueMap_coordinate_eq_torusCoordinates D i
   exact h
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.exists_mem_towerGenericPoint_residueMap_mem_piece {RY : Subalgebra Λ D.S.KY} (hle : RY ≤ D.S.e.η)
     (hR : ∀ y ∈ RY, ∃ hy : y ∈ D.ym.η, D.ym.ρ ⟨y, hy⟩ ∈ D.xm.η) {m : Fin D.j → ℤ} {z : D.H.K}
     (hz : z ∈ mulMonomialSubmodule (imageInResidueField D.ym.η D.ym.ρ RY) D.ym.T m) :

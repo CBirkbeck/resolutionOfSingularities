@@ -104,6 +104,7 @@ lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : 
       _ ≤ ‖x‖ * ρ := mul_le_mul_of_nonneg_left (pow_le_of_le_one hρ0 hρ1 hdeg) (norm_nonneg _)
       _ = ρ * ‖x‖ := mul_comm _ _
 
+omit [IsUltrametricDist E] in
 lemma exists_eq_taylorPointHom {p : ℕ} [Fact p.Prime] [CharP E p] (htc : ∀ x, constantCoeff (tay x) = x)
     {u : Fin j → E} (hu : IsOrthonormalPBasis p u) (htu : ∀ m, tay (u m) = C (u m) + X m)
     (T : E →+* H) (hT : ∀ x, ‖T x‖ ≤ ‖x‖) {d : ℝ} (hd0 : 0 ≤ d) (hd1 : d < 1)

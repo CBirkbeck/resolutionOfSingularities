@@ -44,6 +44,7 @@ theorem exists_isNormalAffineChart_localizationAt {W : PointSpace k K} (hW : IsN
   refine ⟨A, hs A hAs, fun R' hR' => ?_, P, hP, rfl⟩
   rw [hWs]; simp only [Set.mem_iUnion, exists_prop]; exact ⟨A, hAs, hR'⟩
 
+omit [FaithfulSMul k K] in
 theorem residueSubalgebra_mem_normalizedClosure (hρ : IsResidueMap O ρ) {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W)
     (hRO : R ≤ O) (hN : IsNormal (residueSubalgebra O ρ R)) : residueSubalgebra O ρ R ∈ normalizedClosure W O ρ := by
   obtain ⟨A, hA, hAW, P, hP, rfl⟩ := exists_isNormalAffineChart_localizationAt hW hR

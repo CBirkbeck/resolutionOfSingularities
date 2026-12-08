@@ -44,6 +44,7 @@ lemma coeff_X_pow_mul_eq_ite (m : ℕ) (H : Desingularization.NonarchimedeanAnal
       if Finsupp.single a m ≤ J then coeff (J - Finsupp.single a m) H else 0 := by
   rw [X_pow_eq, coeff_monomial_mul, one_mul]
 
+omit [IsUltrametricDist P] in
 lemma eq_sum_X_pow_mul_comp_expandVar (hp : 1 ≤ p) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     F = ∑ m ∈ Finset.range p, (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ m * Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandVar p a) (sectionModExponent (p := p) a m F) := by
   classical

@@ -74,6 +74,7 @@ lemma eq_C_constantCoeff_of_fin_zero (g : MvPowerSeries (Fin 0) Ω) : g = C (con
   subst this
   simp [coeff_C]
 
+omit [CompleteSpace Ω] in
 lemma exists_mul_eq_one_of_norm_constantCoeff_eq_one (hF : IsCoefficientField F₁) (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) {a : ℕ}
     {u : MvPowerSeries (Fin a) Ω} (hu : MemIntegralSubstSeries F₁ u) (h1 : ‖constantCoeff u‖ = 1) :
     ∃ q, MemIntegralSubstSeries F₁ q ∧ q * u = 1 := by
@@ -629,6 +630,7 @@ lemma castSuccRename_eq_reindexCoeffs {a : ℕ} (g : MvPowerSeries (Fin a) Ω) :
   classical
   ext m; rw [coeff_castSuccRename, coeff_reindexCoeffs]; split_ifs <;> rfl
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memSubstSeries_castSuccRename {a : ℕ} {g : MvPowerSeries (Fin a) Ω} (hg : MemSubstSeries F₁ g) : MemSubstSeries F₁ (castSuccRename a g) := by
   rw [castSuccRename_eq_reindexCoeffs]; exact memSubstSeries_reindexCoeffs _ _ hg
 
@@ -640,6 +642,7 @@ lemma coeff_coeffLastPow {a : ℕ} (j : ℕ) (u : MvPowerSeries (Fin (a + 1)) Ω
     coeff m (coeffLastPow j u) = coeff (finsuppSnoc m j) u := by
   rw [coeffLastPow, coeff_reindexCoeffs, ite_eq_left trivial]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma memSubstSeries_coeffLastPow {a : ℕ} (j : ℕ) {u : MvPowerSeries (Fin (a + 1)) Ω} (hu : MemSubstSeries F₁ u) : MemSubstSeries F₁ (coeffLastPow j u) :=
   memSubstSeries_reindexCoeffs _ _ hu
 

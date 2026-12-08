@@ -121,6 +121,7 @@ theorem valuation_le_one_of_mem_centerLocalization (hU : w U ≤ 1) (f : centerL
   rw [he, map_div₀, hw, div_one]
   exact valuation_le_one_of_mem_adjoinSubalgebra C hU g hg
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem centerLocalization_isUnit_iff (hU : w U ≤ 1) (f : centerLocalization p w C U) : IsUnit f ↔ w (f : Ω) = 1 := by
   constructor
   · rintro ⟨u, rfl⟩

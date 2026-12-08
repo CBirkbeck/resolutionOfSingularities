@@ -69,6 +69,7 @@ theorem chartSection_algebraMap (C : Desingularization.LogResolution.ExistenceOf
     sectionHom p C r' (algebraMap _ _ q) = sectionPolyHom p C r' q :=
   IsLocalization.Away.lift_eq _ _ q
 
+omit [Fact (Nat.Prime p)] in
 theorem chartProjection_comp_chartSection (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : (projection p C r').comp (sectionHom p C r') = RingHom.id _ := by
   apply IsLocalization.ringHom_ext (Submonoid.powers (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.torsorDenominator p C C.xs r'))
   apply MvPolynomial.ringHom_ext
@@ -88,6 +89,7 @@ variable (p : ℕ) [Fact p.Prime] {n : ℕ} {S : Type u} [CommRing S]
 noncomputable abbrev unusedVarsIdeal (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : Ideal (TorsorCoordRing p C r') :=
   Ideal.span {x | ∃ i ∉ C.xs, x = torsorCoordVar p C r' (Sum.inl i)}
 
+omit [Fact (Nat.Prime p)] in
 theorem isChartProjection_chartProjection (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) : IsStandardProjection p C r' (projection p C r') := by
   refine ⟨fun s => ?_, fun i hi => ?_, fun e => ?_, fun i hi => ?_⟩
   · simp [chartProjection_algebraMap, projectionPolyHom]
@@ -112,6 +114,7 @@ theorem eq_of_isChartProjection {C : Desingularization.LogResolution.ExistenceOf
       · exact (h₁.2.2.2 i hi).trans (h₂.2.2.2 i hi).symm
     · exact (h₁.2.2.1 e).trans (h₂.2.2.1 e).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem mk_comp_chartSection_comp_chartProjection (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) :
     (Ideal.Quotient.mk (unusedVarsIdeal p C r')).comp ((sectionHom p C r').comp (projection p C r')) = Ideal.Quotient.mk (unusedVarsIdeal p C r') := by
   apply IsLocalization.ringHom_ext (Submonoid.powers (torsorDenominator p C r'))

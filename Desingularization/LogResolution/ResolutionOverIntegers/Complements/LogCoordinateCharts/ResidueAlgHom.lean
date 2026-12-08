@@ -16,6 +16,7 @@ noncomputable def residueFun (x : localizationAtResidueKernel η T ρ T₁ hT) :
   residueEvalAtT η ρ T₁ ((mem_localizationAtResidueKernel η T ρ T₁ hT).1 x.2).choose /
     residueEvalAtT η ρ T₁ ((mem_localizationAtResidueKernel η T ρ T₁ hT).1 x.2).choose_spec.choose
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueFun_eq_div (x : localizationAtResidueKernel η T ρ T₁ hT) (a b : η[X]) (hb : residueEvalAtT η ρ T₁ b ≠ 0)
     (hx : (x : K') = evalAtT η T a / evalAtT η T b) : residueFun η T ρ T₁ hT x = residueEvalAtT η ρ T₁ a / residueEvalAtT η ρ T₁ b := by
   obtain ⟨hb', hx'⟩ := ((mem_localizationAtResidueKernel η T ρ T₁ hT).1 x.2).choose_spec.choose_spec
@@ -102,6 +103,7 @@ theorem residueAlgHom_T (x : localizationAtResidueKernel η T ρ T₁ hT) (hx : 
 
 theorem ne_zero_of_transcendental (hT₁ : Transcendental L T₁) : T₁ ≠ 0 := fun h => hT₁ (h ▸ isAlgebraic_zero)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem isUnitIn_localizationAtResidueKernel_T (hT₁ : Transcendental L T₁) : IsUnitIn (localizationAtResidueKernel η T ρ T₁ hT) T := by
   have := isUnitIn_localizationAtResidueKernel η T ρ T₁ hT (b := X) (by rw [residueEvalAtT_X]; exact ne_zero_of_transcendental T₁ hT₁)
   rwa [evalAtT_X] at this

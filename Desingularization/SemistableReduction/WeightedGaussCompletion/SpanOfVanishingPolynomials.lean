@@ -12,6 +12,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (F : AffinoidFrames.Orth
   (hte : ∀ x : T.K', T.taylor ⟨x, T.le₂ x.2⟩ = subst T.st (tay' x))
 
 include hte in
+omit [CharP P p] in
 theorem mem_span_of_totalDegree_le_of_eval₂_eq_zero (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hBA : AlgClosedValuedFields.ExistsBestApproximation.{u})
     (G₁ : MvPolynomial (Fin Δ.Fr.m) (extensionHomRange T G G')) (hdeg : G₁.totalDegree ≤ F.N)
     (hev : MvPolynomial.eval₂ (extensionHomRange T G G').subtype (thetaGen T F Δ G) G₁ = 0) :

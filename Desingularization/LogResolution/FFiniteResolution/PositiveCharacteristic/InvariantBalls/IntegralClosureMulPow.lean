@@ -54,6 +54,7 @@ theorem variable_ne_zero (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProper
 def integralClosureMulPow (B : LocalizedFrame k) {ι : Type} [Fintype ι] (Ξ : IdealSheaf k B.K) (v : ι → B.K) (n : ℕ) : IdealSheaf k B.K :=
   BirationalSubalgebras.integralClosureIdeal (mulIdeal Ξ (principalIdeal ((∏ t, v t) ^ n)))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isCoherentIdeal_integralClosureMulPow (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (FC : FamilyHypotheses k) (C : OrderCalculus k) (hc : IsCube A B i v N) {Ξ : IdealSheaf k B.K}
     (hΞ : B.IsStable Ξ) (n : ℕ) : IsCoherentIdeal B.space (integralClosureMulPow B Ξ v n) ∧ B.F.G.IsHomogeneousIdeal B.space (integralClosureMulPow B Ξ v n) ∧
       ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.Preserves p'.τ (integralClosureMulPow B Ξ v n R'') := by

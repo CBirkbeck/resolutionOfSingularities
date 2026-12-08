@@ -114,6 +114,7 @@ theorem apply_mem_residueSubalgebra {R : Subalgebra k K} (hRO : R ≤ O) {z : K}
     ρ ⟨z, hRO hz⟩ ∈ residueSubalgebra O ρ R :=
   Subalgebra.mem_map.2 ⟨⟨z, hRO hz⟩, hz, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem le_of_residueSubalgebra_le_of_dominates (hρ : IsResidueMap O ρ) (hO : IsValuationSubalgebra O) {W : PointSpace k K} (hW : IsNormalVariety W)
     {R₁ R₂ : Subalgebra k K} (h₁ : R₁ ∈ W) (h₂ : R₂ ∈ W) (h₁O : R₁ ≤ O) (h₂O : R₂ ≤ O) (hl₂ : IsLocalSubalgebra R₂)
     {V : Subalgebra k KH} (hV : IsValuationSubalgebra V) (h₁V : residueSubalgebra O ρ R₁ ≤ V) (h₂V : Dominates V (residueSubalgebra O ρ R₂)) :

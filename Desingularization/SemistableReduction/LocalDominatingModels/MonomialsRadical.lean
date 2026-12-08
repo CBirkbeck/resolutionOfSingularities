@@ -80,6 +80,7 @@ theorem mem_pullback_of_dominates {X : Desingularization.LogRegularModels.Model 
     (hf : f ∈ J R) : f ∈ Desingularization.LogRegularModels.pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_monomials_of_dominates (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R₀ R S : Subalgebra k K} {p m : K}
     (hR₀ : R₀ ∈ X) (hπ : π R₀ = Desingularization.LogRegularModels.spanIn R₀ {p}) (hR : BirationalAlgebra.IsLocalSubalgebra R) (hRR₀ : Desingularization.LogRegularModels.Dominates R R₀) (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hSR : Desingularization.LogRegularModels.Dominates S R) (hm : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) R) : m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π) S := by

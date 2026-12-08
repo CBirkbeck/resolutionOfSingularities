@@ -93,6 +93,7 @@ lemma continuous_frobenius : Continuous (frobenius R p) := by
   convert continuous_pow (M := R) p using 1
   ext x; exact frobenius_def (R := R) (p := p) x
 
+omit [IsUltrametricDist F] in
 theorem evalSeries_eq_sum_pBasisCoeffSeries_pow (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (h1 : ‖(1 : R)‖ ≤ 1) (hw : ∀ a, ‖w a‖ ≤ 1)
     (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) {a : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) :
     evalSeries φ w a = ∑ I, ∑ J : σ → Fin p,

@@ -51,6 +51,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [map_sub, toModMonomial_naturalEquation, zero_sub, neg_eq_zero] at h
   exact h
 
+omit [Fact (Nat.Prime p)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ZeroSection.toModMonomial_chartMap_natCast (G : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.NaturalPolydiscAlgebra p B N S₁) (g : S₁) : toModMonomial G g (G.ι₁ (p : S)) = 0 := by
   have h := toModMonomial_chartMap_definingEquation G g
   simp only [StrictLogChart.definingEquation, StrictLogChart.monomial, map_sub, map_mul, toModMonomial_chartMap_monomial, zero_mul, sub_zero] at h

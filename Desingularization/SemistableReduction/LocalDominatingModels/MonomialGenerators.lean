@@ -78,6 +78,7 @@ theorem isMonomialGenerators_addIdeal (L : LocalAlgebraInputs k) {X : Desingular
     (h₂ : IsMonomialGenerators X π J S T₂) : IsMonomialGenerators X π (addIdeal I J) S (T₁ ∪ T₂) :=
   ⟨Set.union_subset h₁.1 h₂.1, isGeneratedBy_addIdeal L hX hS hb h₁.2 h₂.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_powIdeal (L : LocalAlgebraInputs k) {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {π : Desingularization.LogRegularModels.IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalAlgebra.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Desingularization.LogRegularModels.Dominates S R) {I : Desingularization.LogRegularModels.IdealSheaf k K} {m : K} (h : IsMonomialGenerators X π I S {m}) {n : ℕ}
     (hn : 0 < n) : IsMonomialGenerators X π (powIdeal I n) S {m ^ n} :=

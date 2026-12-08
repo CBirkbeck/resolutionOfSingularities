@@ -83,6 +83,7 @@ theorem isCoherentIdeal_idealSheafOnBaseField (b : BaseGermData k p κ t K) (rB 
   rw [b.T.base_X, ← mapIdealSheaf_idealSheafOnBaseField b rB.1] at h
   exact (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.isCoherentIdeal_mapIdealSheaf_iff b.T.base_bij).1 h
 
+omit [IsLocalRing k] in
 theorem isCosupportedIn_idealSheafOnBaseField (hId : IdealSheafProperties k) (b : BaseGermData k p κ t K) (rB : CubeStableModel b.V t b.B b.T 0) : IsCosupportedIn b.B.F.X (idealSheafOnBaseField b rB.1) b.B.F.π := by
   have := faithfulSMul_field b
   intro R hR

@@ -16,6 +16,7 @@ theorem exists_isUnit_germ_mul_eq_germ {W : S.Opens} (hW : IsAffineOpen W) {x : 
   exact ⟨b, t, IsLocalization.map_units (S.presheaf.stalk x) t,
     IsLocalization.mk'_spec (S.presheaf.stalk x) b t⟩
 
+omit [FaithfulSMul k K] in
 theorem isFractionField_point (x : S) : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField (M.point x) := by
   intro y
   obtain ⟨z, rfl⟩ := M.bij.2 y

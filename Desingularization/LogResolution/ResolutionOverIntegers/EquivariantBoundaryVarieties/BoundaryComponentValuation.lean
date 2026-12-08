@@ -97,6 +97,7 @@ theorem isUnitIn_div_of_isMonomialGenerator {π : IdealSheaf k K} {ξ : Subalgeb
   have ha1 : a = 1 := Nat.eq_one_of_mul_eq_one_right hab
   rw [ha1, pow_one] at ha; exact ha
 
+omit [FaithfulSMul k K] in
 theorem eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g g' x : K} {n n' : ℤ} (hg : IsMonomialGenerator π ξ g)
     (hg' : IsMonomialGenerator π ξ g') (h : IsUnitIn ξ (x / g ^ n)) (h' : IsUnitIn ξ (x / g' ^ n')) : n = n' := by
   have h0 := ne_zero_of_isMonomialGenerator hg; have h0' := ne_zero_of_isMonomialGenerator hg'
@@ -230,6 +231,7 @@ theorem isUnitIn_of_mem_radicalIn {R : Subalgebra k K} {m f : K} (hm : m ∈ R) 
   obtain ⟨r, hr, hr'⟩ := mem_spanIn_singleton.1 hn
   exact isUnitIn_right_of_isUnitIn_mul hr hm (by rw [← hr']; exact isUnitIn_pow hu n)
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_singleton_subset_nonUnitsIn {R : Subalgebra k K} {m : K} (hm : m ∈ nonUnitsIn R) : radicalIn R {m} ⊆ nonUnitsIn R :=
   fun f hf => ⟨hf.1, fun hu => hm.2 (isUnitIn_of_mem_radicalIn hm.1 hf hu)⟩
 

@@ -22,6 +22,7 @@ theorem isLogRegularAtCenter_of_mem_tube (hR : IsBallRound A B i T N s V H a b c
   obtain ⟨y, hyV, hcy⟩ := hx.2.2
   exact ⟨y, ⟨hR.rad.op.1 hyV, hcy⟩, hR.rad.good y hyV⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballSup_pullbackIdeal_le (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (h4 : RoundTubeProperties k)
     (hR : IsBallRound A B i T N s V H a b c M e C c₀ c₁) {σ σ' : IdealSheaf k B.K} (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnBlowup C σ u R ↔ IsCenterOnBlowup B.F σ' u R) (hg : IsLogRegularAtCenter C σ u)

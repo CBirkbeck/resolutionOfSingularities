@@ -60,6 +60,7 @@ theorem exists_taylorCoeffSpanStabilizesFrom_on_normalizedBlowup (L : LocalAlgeb
   obtain ⟨A, hA, hRA⟩ := hRW'
   exact taylorCoeffSpanStabilizesFrom_mono (hNA A hA R hRA hg) (hM ⟨A, hA, rfl⟩)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logOrderBoundedOnGoodLocus_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : LogOrderBoundedOnGoodLocus k := by
   intro K _ _ j F s J hs hJ
   obtain ⟨ν, hν⟩ := exists_taylorCoeffSpanStabilizesFrom_on_normalizedBlowup L FC F hs hJ

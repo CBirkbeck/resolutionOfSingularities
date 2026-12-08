@@ -42,6 +42,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_singleton_of_hasCenter {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenter R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_mem_localizingOpen_isModelCenter (L : LocalAlgebraInputs k) (C : NormCalculus k) {A : LocalizedFrame k} {J a b I₀ s₁ : Desingularization.LogRegularModels.IdealSheaf k A.K} {x : ℝ} {N U U' : ℕ}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.ModelBoundsTaylorNorm I₀ (mulIdeal (mulIdeal J (mulIdeal a b)) (addIdeal (powMulPowUniformizer A.F a N U') (powMulPowUniformizer A.F b N U))) w →

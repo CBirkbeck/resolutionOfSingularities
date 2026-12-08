@@ -77,6 +77,7 @@ theorem generators_union_inv_subset_affineRing (P : ProductDoubleChartOverData F
   · rw [P.hR]
     exact Algebra.subset_adjoin (Or.inr rfl)
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_eq_div_not_mem_of_mul_mem (hL : ExistsFractionOfGaussContent.{u}) (P : ProductDoubleChartOverData F FGh ι X D zc) (𝔮 : Ideal D.R) (h𝔮 : 𝔮.IsPrime)
     (x : K) (w : D.R) (hw : w ∉ 𝔮) (hxw : ι x * (w : Kh) ∈ D.R) :
     ∃ a ∈ zc.A, ∃ b ∈ zc.A, ∃ hb : ι b ∈ D.R, (⟨ι b, hb⟩ : D.R) ∉ 𝔮 ∧ x = a / b :=

@@ -86,6 +86,7 @@ lemma jacobianAtOrigin_ne_zero (hVC : Desingularization.NonarchimedeanAnalysis.I
     rw [tangentDerivation_apply, ← key]
     exact Finset.sum_congr rfl fun m _ => mul_comm _ _
 
+omit [IsUltrametricDist P] in
 theorem isUniversalPolydiscFiber_bot_of_isVirtualCoordinates (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) (T : Set L)
     (hT : T ⊆ ↑(⊥ : IntermediateField k L) ∪ Set.range t)
     (hsep : ∀ g : L, IsSeparable (IntermediateField.adjoin k T) g) : IsUniversalPolydiscFiber ⊥ t η Φ where

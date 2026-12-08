@@ -71,12 +71,16 @@ lemma isBounded_subst {f : Desingularization.NonarchimedeanAnalysis.Polydisc.Pol
 lemma supNorm_subst_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.supNorm (subst w f) ≤ Desingularization.NonarchimedeanAnalysis.supNorm f := by
   rw [hB.subst_eq_comp]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_comp_le hB.admissible_zero le_rfl zero_le_one hf
 
+omit [IsUltrametricDist P] in
 lemma subst_C (a : P) : subst w (C a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by rw [hB.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
+omit [IsUltrametricDist P] in
 lemma subst_one : subst w (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 1 := by rw [hB.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_one]
 
+omit [IsUltrametricDist P] in
 lemma subst_zero : subst w (0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by rw [hB.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 
+omit [IsUltrametricDist P] in
 lemma subst_X (m : Fin j) : subst w (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = w m := by rw [hB.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
 
 variable [CompleteSpace P]

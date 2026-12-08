@@ -21,6 +21,7 @@ theorem isIntegral_of_le {C C' : Subalgebra Λ K} (h : C ≤ C') {x : K} (hx : I
   exact ⟨p.map (Subalgebra.inclusion h).toRingHom, hm.map _, by rw [Polynomial.eval₂_map]; exact hp⟩
 
 variable [FaithfulSMul Λ K] in
+omit [FaithfulSMul Λ K] in
 theorem mem_of_isIntegral_of_isNormalVariety {W : PointSpace Λ K} (hW : IsNormalVariety W) {R : Subalgebra Λ K} (hR : R ∈ W) :
     ∀ x : K, IsIntegral R x → x ∈ R := by
   obtain ⟨⟨S, -, -, hch, hWS⟩, -⟩ := hW

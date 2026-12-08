@@ -48,6 +48,7 @@ theorem isUnitIn_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L
   rw [map_inv_of_isUnitIn hu]
   exact h.2.2
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem isLocalSubalgebra_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {S : Subalgebra k L'} (hS : IsLocalSubalgebra S) :
     IsLocalSubalgebra (preimage η ρ S) := by
   intro z hz
@@ -95,6 +96,7 @@ theorem isUnitIn_of_isUnitIn_map (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η
     have h0 : ρ (1 - x * y) = 0 := by rw [map_sub, map_one, hxy, sub_self]
     exact ((hker _).1 h0) h1
 
+omit [FaithfulSMul k L] [FaithfulSMul k L'] in
 theorem dominates_preimage (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {T : Subalgebra k L} {S : Subalgebra k L'}
     (hT : T ≤ η) (hl : IsLocalSubalgebra T) (hS : S = (T.comap η.val).map ρ) : Dominates (preimage η ρ S) T := by
   have hin : ∀ z ∈ T, z ∈ preimage η ρ S := fun z hz =>

@@ -29,6 +29,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : spanIn S (spanIn R A) = spanIn S A :=
   congrArg (fun M : Submodule S K => (M : Set K)) (span_span_of_le h A)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem pullbackIdeal_apply_eq_spanIn_image (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {R : Subalgebra k K} (hR : R ∈ X)
     {S : Subalgebra k K'} (hS : BirationalSubalgebras.IsLocalSubalgebra S) (h : Dominates S (R.map i)) (J : IdealSheaf k K) :
     pullbackIdeal i X J S = spanIn S (i '' J R) := by

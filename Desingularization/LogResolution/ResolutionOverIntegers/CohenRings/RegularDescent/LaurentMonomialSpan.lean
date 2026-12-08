@@ -8,6 +8,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] [Field K'] [Algebra k K']
   [FaithfulSMul k K'] [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem prod_pow_exponent_mem_pullToExtension {p : ℕ} (F₀ : EquivariantBoundaryVariety k K 0) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p F₀.π F₀.X) {l : ℕ} {v : Fin l → K'}
     (hind : AlgebraicIndependent K v) (p₀ : Ideal c.A) [p₀.IsPrime] :
     algebraMap K K' (((∏ i, c.xA i ^ c.C.α i : c.A)) : K) ∈

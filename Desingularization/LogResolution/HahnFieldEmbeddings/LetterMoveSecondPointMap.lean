@@ -49,6 +49,7 @@ theorem restrictCenterSubring_secondChartPoint_apply [CompleteSpace Ω] (hB : Is
 
 variable {A : Subalgebra k Ω}
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pulledPointFunction_apply_eq_letterMove [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)
     (hGaussAdjoin : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val a 1) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
     (hA : ContainsChartGenerators Y A) (π : centerSubalgebraSupAdjoin Z.R₁ a →ₐ[k] Ω) (hπ : IsCentredPoint (centerSubalgebraSupAdjoin Z.R₁ a) Z.R₁.x π) (Q₀ : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω)

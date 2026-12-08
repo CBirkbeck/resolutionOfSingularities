@@ -59,6 +59,7 @@ lemma vanishesToOrder_one_of_constantCoeff_eq_zero {g : Desingularization.Nonarc
   rw [Nat.lt_one_iff, Finsupp.degree_eq_zero_iff] at hJ
   rw [hJ, coeff_zero_eq_constantCoeff_apply, h]
 
+omit [IsUltrametricDist E] in
 lemma agreesToOrder_monomialSubst {n : ℕ} {u u' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hu : ∀ m, constantCoeff (u m) = 0)
     (hu' : ∀ m, constantCoeff (u' m) = 0) (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (u m - u' m)) (I : Fin j →₀ ℕ) :
     AgreesToOrder n I.degree (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst u I) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst u' I) := by

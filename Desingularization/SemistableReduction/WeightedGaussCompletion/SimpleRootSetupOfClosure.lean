@@ -12,6 +12,7 @@ namespace ResidueFieldFrameSetup
 variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Monic) (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1)
   (hg0 : aeval θ g = 0) (hgd : ‖aeval θ (derivative g)‖ = 1)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem simpleRootSetup_baseClosure : (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosure = Z.Kc.map (baseFieldEmbedding Z) := topologicalClosure_perfectAdjoinExtensionBasis Z
 
 theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
@@ -21,6 +22,7 @@ theorem simpleRootSetup_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z
   rw [simpleRootSetup_baseClosure]
   rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem perfectSubfield_le_baseClosureAdjoinRoot (K1 : Subfield Z.K') (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) :
     (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot := by
   have h1 : (simpleRootSetup Z θ g hm hg1 hg0 hgd).P ≤ perfectAdjoinExtensionBasis Z := by

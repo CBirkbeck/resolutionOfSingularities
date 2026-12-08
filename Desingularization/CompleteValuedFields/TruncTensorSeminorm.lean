@@ -52,6 +52,7 @@ lemma hasBoxPresentationLE_prod_X_pow (N : ℕ) (I : Fin n →₀ ℕ) : HasBoxP
       rw [Finset.prod_insert ha]; simpa using (hpow a (I a)).mul zero_le_one zero_le_one ih
   exact this _
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_monomial (N : ℕ) (I : Fin n →₀ ℕ) (c : P) : HasBoxPresentationLE v Θ p N ‖c‖ (monomial I c) := by
   have : (monomial I c : MvPowerSeries (Fin n) P) = c • ∏ i, X i ^ I i := by
     rw [← monomial_one_eq_prod_X_pow, ← map_smul, smul_eq_mul, mul_one]

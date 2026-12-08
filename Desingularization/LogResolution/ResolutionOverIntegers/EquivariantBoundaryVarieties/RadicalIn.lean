@@ -90,6 +90,7 @@ omit [FaithfulSMul k K] in
 theorem spanIn_subset_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A T ⊆ radicalIn A T :=
   fun x hx => ⟨spanIn_subset hT hx, 1, by simpa using hx⟩
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn {A : Subalgebra k K} {T : Set K} (hT : T ⊆ A) : spanIn A (radicalIn A T) = radicalIn A T := by
   apply Set.Subset.antisymm _ (subset_spanIn _ _)
   intro x hx

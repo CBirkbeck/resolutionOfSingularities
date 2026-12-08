@@ -9,6 +9,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem taylorShift_zero (f : PowerSeries P) : taylorShift 0 f = f := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift]

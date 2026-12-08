@@ -85,6 +85,7 @@ theorem specMap_comp_fromSpecValuationSubring (x : S) (V : ValuationSubring K) (
   rw [fromSpecValuationSubring, ← Category.assoc, ← Spec.map_comp, e]
   simp only [Spec.map_comp, Category.assoc, stalkToFunctionField, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
 
+omit [FaithfulSMul k K] in
 theorem fromSpecValuationSubring_closedPoint (x : S) (O : Subalgebra k K) (h : ∀ z : K, z ∈ O ∨ z⁻¹ ∈ O)
     (hx : Dominates O (M.point x)) (hV : ∀ a, stalkToField M x a ∈ valuationSubringOfSubalgebra O h) :
     fromSpecValuationSubring M x (valuationSubringOfSubalgebra O h) hV (IsLocalRing.closedPoint (valuationSubringOfSubalgebra O h)) = x := by

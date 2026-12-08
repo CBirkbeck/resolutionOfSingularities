@@ -101,6 +101,7 @@ theorem sectionsPreimageIsoFunctionField_fromSpecFunctionField_app (a : Γ(S, U)
   simp only [TopCat.Presheaf.stalkCongr_hom]
   erw [TopCat.Presheaf.germ_stalkSpecializes_apply]
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageEquivField_fromSpecFunctionField_app (a : Γ(S, U)) : _root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [_root_.Desingularization.SemistableReduction.SchemeModels.Normalization.sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIsoFunctionField_fromSpecFunctionField_app hne a)

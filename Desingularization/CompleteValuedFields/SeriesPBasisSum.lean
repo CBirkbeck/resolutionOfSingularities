@@ -49,6 +49,7 @@ lemma exponentFinsupp_sub_ne_smul_of_ne {I J : Fin j → Fin p} (h : I ≠ J) (L
     Nat.mod_eq_of_lt (I m).isLt] at h4
   exact hm (Fin.ext h4.symm)
 
+omit [IsUltrametricDist P] in
 lemma coeff_seriesPBasisSum (a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P) (J : Fin j → Fin p) (L : Fin j →₀ ℕ) :
     coeff (exponentFinsupp J + p • L) (seriesPBasisSum a) = coeff L (a J) ^ p := by
   rw [seriesPBasisSum, map_sum, Finset.sum_eq_single J]

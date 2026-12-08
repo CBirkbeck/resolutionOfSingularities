@@ -30,6 +30,7 @@ lemma norm_coeff_baseTaylor_le (x : Y.KKj) (J : Fin j →₀ ℕ) : ‖coeff J (
 omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma isBounded_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseTaylor Y x) := ⟨_, norm_coeff_baseTaylor_le Y x⟩
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma supNorm_baseTaylor (x : Y.KKj) : Desingularization.NonarchimedeanAnalysis.supNorm (baseTaylor Y x) = ‖(x : P)‖ := by
   apply le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (norm_nonneg _) (norm_coeff_baseTaylor_le Y x))
   have h := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBounded_baseTaylor Y x) 0

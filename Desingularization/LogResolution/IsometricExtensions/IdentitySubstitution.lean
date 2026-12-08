@@ -16,6 +16,7 @@ lemma isPolydiscAutomorphism_X : Desingularization.NonarchimedeanAnalysis.Polydi
 omit [IsUltrametricDist P] in
 lemma isAutFixingOrigin_X : IsAutFixingOrigin (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := ⟨isPolydiscAutomorphism_X, fun m => by simp⟩
 
+omit [IsUltrametricDist P] in
 lemma isArtinSchreierTower_zero_X (p : ℕ) : IsArtinSchreierTower p 0 (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := IsArtinSchreierTower.base _ isAutFixingOrigin_X
 
 omit [IsUltrametricDist P] in

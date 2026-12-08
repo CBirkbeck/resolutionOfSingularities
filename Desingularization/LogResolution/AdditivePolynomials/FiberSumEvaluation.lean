@@ -84,6 +84,7 @@ lemma evalTsum_sum_smul_fiberAt (S : TangentModelData p η t j) (hj : j ≤ n) {
   funext s
   rw [evalTsum_fiberAt hj hy hw (hasBoundedCoeffs_seriesMap S _)]
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_sum_smul_fiberAt (S : TangentModelData p η t j) (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • restrictToFiberAt hj y (S.Φ (h s))) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt hj hy (hasBoundedCoeffs_seriesMap S _))

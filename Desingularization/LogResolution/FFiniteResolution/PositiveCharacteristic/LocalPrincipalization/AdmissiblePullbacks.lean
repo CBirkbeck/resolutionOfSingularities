@@ -46,10 +46,12 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem one_mem_boundaryIdeal_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : (1 : K) ∈ F.π ⊤ :=
   mem_top_of_isCoherentIdeal L F.var F.idl (top_mem_space L F) 1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_of_support_eq_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) {w : SeminormPoint k K} {R} (h : w.R = ⊤) (c : w.HasCenterOn R) :
     w ∈ F.tube {R} :=
   ⟨by rw [h]; exact top_mem_space L F, by rw [h]; exact one_mem_boundaryIdeal_top L F, R, rfl, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegular_pullback_boundaryIdeal_top (L : CommutativeAlgebraHypotheses k) (F : TorusVarietyWithBoundary k K j) : IsLogRegular (pullback F.X F.π) ⊤ := by
   show Nonempty (LogCoordinates ⊤ (pullback F.X F.π ⊤))
   rw [L.idls.pull_self F.var F.idl (top_mem_space L F)]
@@ -101,6 +103,7 @@ theorem toFun_pow (x : K) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, toFun_mul h, ih, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toFun_div {x y : K} (hy : y ≠ 0) : w.v (x / y) = w.v x / w.v y := by
   rw [div_eq_mul_inv, toFun_mul h, toFun_inv h hy, div_eq_mul_inv]
 

@@ -46,6 +46,7 @@ theorem mul_mem_iSup_spanLaurentMonomialsOfDegree (hT0 : T ≠ 0) {x y : K'} (hx
   | zero => rw [zero_mul]; exact Submodule.zero_mem _
   | add a b _ _ ha hb => rw [add_mul]; exact Submodule.add_mem _ ha hb
 
+omit [Algebra k K] [IsScalarTower k K K'] in
 theorem mem_iSup_spanLaurentMonomialsOfDegree_of_mem_adjoin (hT0 : T ≠ 0) (hS : ∀ χ ∈ laurentMonomials S, ∃ a, χ ∈ degreePiece (K := K) T a) {x : K'}
     (hx : x ∈ adjoinLaurentMonomials B₀ S R') : x ∈ ⨆ n, spanLaurentMonomialsOfDegree K T S R' B₀ n := by
   have h1 : (1 : K') ∈ laurentMonomialsOfDegree K T S R' 0 := ⟨one_mem_laurentMonomials, one_mem _, one_mem_degreePiece_zero T⟩

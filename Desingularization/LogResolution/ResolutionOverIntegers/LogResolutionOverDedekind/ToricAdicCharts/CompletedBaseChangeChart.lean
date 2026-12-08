@@ -45,6 +45,7 @@ theorem primeAndMonomialIdeal_baseChange_eq (T : ToricAdicChartPair p Q c S) (f 
   letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [primeAndMonomialIdeal, ToricCompletedBaseChange.baseChangeChart_apply, includeLeft_single_map_eq_includeRight_character]; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem baseChangeToCompletion_quotient_injective (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') (m : ℕ) :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ∀ x : ToricCompletedBaseChange.BaseChange Q Q' S, baseChangeToCompletion T.toToricFPair f (f T.α) x ∈

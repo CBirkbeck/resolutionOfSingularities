@@ -62,6 +62,7 @@ lemma coe_eval₂_coeffFieldInclusion {σ : Type} (Q : MvPolynomial σ T.K') (pt
   have h := MvPolynomial.eval₂_comp_left T.KK.subtype (coeffFieldInclusion T) pt Q
   exact h
 
+omit [CharP P p] in
 theorem norm_le_norm_finset_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {ι : Type} (S : Finset ι) (y : ι → T.KK)
     (hy : ∀ s ∈ S, (y s : P) ∈ T.adjoinClosure ∧ ‖y s‖ ≤ 1)
     (hyo : ∀ c : ι → P, (∀ s ∈ S, c s ∈ T.K') → ∀ s ∈ S, ‖c s‖ ≤ ‖∑ b ∈ S, c b * y b‖)

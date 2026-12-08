@@ -28,6 +28,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem spanIn_spanIn_of_le {R S : Subalgebra k K} (h : R ≤ S) (A : Set K) : Desingularization.LogRegularModels.spanIn S (Desingularization.LogRegularModels.spanIn R A) = Desingularization.LogRegularModels.spanIn S A :=
   congrArg (fun M : Submodule S K => (M : Set K)) (span_coe_span_of_le h A)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem pullAlong_eq_spanIn_image (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {X : Desingularization.LogRegularModels.Model k K} (hX : Desingularization.LogRegularModels.IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X)
     {S : Subalgebra k K'} (hS : BirationalAlgebra.IsLocalSubalgebra S) (h : Desingularization.LogRegularModels.Dominates S (R.map i)) (J : Desingularization.LogRegularModels.IdealSheaf k K) :
     pullAlong i X J S = Desingularization.LogRegularModels.spanIn S (i '' J R) := by

@@ -32,6 +32,7 @@ theorem eq_zero_of_mul_eq_zero_of_isUnit_coeff : ∀ (n : ℕ) {A : Type*} [Comm
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {j : ℕ}
 variable (R : Subalgebra k K) [IsLocalRing R]
 
+omit [FaithfulSMul k K] in
 theorem span_le_gaussExtendIdeal (J : Ideal R) :
     Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (J : Set R))) ≤ gaussExtendIdeal R J := by
   rw [Submodule.span_le]

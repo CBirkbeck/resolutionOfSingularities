@@ -33,6 +33,7 @@ theorem nnnorm_normalizedParameter_le_radius (Y : PushedEmbedding X) (i : Fin X.
   rw [mul_comm]
   exact h.le
 
+omit [CompleteSpace Ω] in
 theorem norm_secondNormalizer_mul_normalizedParameter_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖((X.ν₂ : K) : Ω) * normalizedParameter Y i‖ ≤ 1 := by
   have h1 := X.ν_le.1
   have h2 : ‖((X.ν₂ : K) : Ω) * normalizedParameter Y i‖₊ ≤ 1 := by

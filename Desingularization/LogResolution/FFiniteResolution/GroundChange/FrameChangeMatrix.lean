@@ -184,6 +184,7 @@ lemma frameChangeMatrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd 
   simp only [Matrix.map_apply, matrix_zeroIndex_apply, inv_zeroIndex_row hBt hBd, apply_ite τ, map_one, map_zero, ite_mul,
     one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
+omit [IsUltrametricDist H] in
 lemma changedLinearForms_zeroIndex (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) : changedLinearForms F τ B (zeroIndex F) = 1 := by
   unfold changedLinearForms
   rw [Finset.sum_eq_single (zeroIndex F)]

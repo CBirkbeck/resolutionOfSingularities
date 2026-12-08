@@ -33,6 +33,7 @@ noncomputable abbrev localizedFaceCharacterHom : Multiplicative Q' →* AddMonoi
   faceCharacterHom _ e κ sec (unitMonomial_sub_section_mem_localizationAt hA' hP' hAQ hQQ' κ sec hker hκs) (faceOf_unitExponents hA')
 
 open Classical in
+omit [FaithfulSMul k K] in
 theorem coeff_constantMapOfChart_mul_localizedFaceCharacterHom (a : A) (q : Q') (v : Fin dd → ℤ) :
     (constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e) a * localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs (Multiplicative.ofAdd q)).coeff v
       = if (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceLatticeMap κ (q : Fin r → ℤ) = v then
@@ -50,6 +51,7 @@ theorem coeff_constantMapOfChart_mul_localizedFaceCharacterHom (a : A) (q : Q') 
     simp [h]
 
 include hA' hP' hAQ hQQ' in
+omit [FaithfulSMul k K] in
 theorem localizedFaceCharacterHom_ofAdd_eq_constantMapOfChart (q : Fin r → ℤ) (hq : q ∈ Q) :
     localizedFaceCharacterHom hA' hP' hAQ hQQ' κ sec hker hκs (Multiplicative.ofAdd ⟨q, hQQ' hq⟩) =
       constantMapOfChart (dd := dd) hA' (P' := P') (Q := Q) (e := e) ⟨unitMonomial e q, hAQ q hq⟩ := by
@@ -71,6 +73,7 @@ theorem localizedFaceCharacterHom_ofAdd_eq_constantMapOfChart (q : Fin r → ℤ
     refine Submodule.subset_span ⟨q, hq, rfl, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A _ (hAQ q hq), fun hu => h ?_⟩
     exact (isUnitIn_unitMonomial_contractIdeal_iff hA' hP' hAQ hQQ' hq).1 hu
 
+omit [FaithfulSMul k K] in
 theorem coe_sectionShiftedMonomial_of_mem_unitFace {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') :
     (sectionShiftedMonomial hA' hP' hAQ hQQ' κ sec hker hκs x : K) = unitMonomial e (x - (sec (faceLatticeMap κ x) : Fin r → ℤ)) := by
   rw [faceLatticeMap_of_mem κ h]; simp [sectionShiftedMonomial, h]

@@ -149,6 +149,7 @@ theorem invariantIdeal_one {j : ℕ} (G : TorusGrading k K j) (V : PointSpace k 
   · intro R _
     exact (ToricResolution.SimplicialReduction.spanIn_singleton_one R).symm
 
+omit [FaithfulSMul k K] in
 theorem cosupportedIn_one_pullback {j : ℕ} (F : EquivariantBoundaryVariety k K j) (V : PointSpace k K) :
     IsCosupportedIn V (unitIdeal : IdealSheaf k K) (pullback F.X F.π) := by
   intro R _ f hf

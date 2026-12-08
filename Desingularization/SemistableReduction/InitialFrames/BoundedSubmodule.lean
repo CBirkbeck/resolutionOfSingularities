@@ -14,6 +14,7 @@ section
 variable {F V : Type*} [NormedField F] [IsUltrametricDist F] [AddCommGroup V] [Module F V]
   {N : V → ℝ}
 
+omit [IsUltrametricDist F] in
 theorem exists_orthonormal_family_mem_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hdef : ∀ x, N x = 0 → x = 0)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete F) (hval : ∀ d : ℝ, 0 < d → ∃ μ : F, ‖μ‖ = d) :

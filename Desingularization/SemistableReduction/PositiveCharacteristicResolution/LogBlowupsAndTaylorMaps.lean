@@ -366,6 +366,7 @@ theorem coeffPreservationProperties : Desingularization.SemistableReduction.Ball
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizationFinite k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem normalizationInvariant : Desingularization.SemistableReduction.BirationalAlgebra.NormalizationInvariant k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizationInvariant.normalizationInvariant_of_normalizationFinite
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizationFinite k p n hE)
@@ -408,6 +409,7 @@ theorem existsUniqueTaylorMapAtPoint : Desingularization.SemistableReduction.Bir
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsLogChartNearPoint k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logChartTaylorExistsUnique k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem idealSheaf_properties : Desingularization.SemistableReduction.BirationalAlgebra.CoherentIdealProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.coherentIdealProperties_of_normalVarietyProperties
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -425,6 +427,7 @@ theorem logCoordSeparatingTranscendenceBasis : Desingularization.SemistableReduc
   exact Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.logCoordSeparatingTranscendenceBasis_of_logChart k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsLogChartNearPoint k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem closureExtensionProperties : Desingularization.SemistableReduction.BirationalAlgebra.ClosureExtensionProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.closureExtensionProperties_of_gradingProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -436,10 +439,12 @@ theorem hasTorusPresentations : Desingularization.SemistableReduction.BallFamili
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gradingProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k p n hE)
+omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem cubePointLiesOverUniquePoint : Desingularization.SemistableReduction.BallFamilies.CubePointLiesOverUniquePoint k := by
   exact Desingularization.SemistableReduction.BallFamilies.cubePointLiesOverUniquePoint_of_variety k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem goodDescendsFromGenericTranslate : Desingularization.SemistableReduction.BallFamilies.GoodDescendsFromGenericTranslate k := by
   exact Desingularization.SemistableReduction.BallFamilies.goodDescendsFromGenericTranslate_of_infinitePerfect k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)

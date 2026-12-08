@@ -10,6 +10,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] {j : ℕ}
 
+omit [IsUltrametricDist P] in
 lemma evalTsum_zero (g : PolydiscSeries j P) : evalTsum (fun _ => (0 : P)) g = constantCoeff g := by
   have h := constantCoeff_comp (fun m => (X m : PolydiscSeries j P)) g
   rw [comp_X_self] at h
@@ -82,6 +83,7 @@ theorem jacobian_taylor_eq_taylor_det [CharP P p] (hu : SpansOverPthPowers p u) 
   simp only [Matrix.of_apply, RingHom.mapMatrix_apply, Matrix.map_apply]
   exact formalPartialDeriv_taylor (p := p) K' u tay' hu h5 hc hu' b (xs a)
 
+omit [IsUltrametricDist P] in
 theorem hasConstantNorm_jacobian_of_constantCoeff_ne_zero [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (hle : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖(x : P)‖) (xs : Fin j → K')

@@ -66,6 +66,7 @@ theorem radicalIn_singleton_subset_of_le {R R' : Subalgebra k K} (hle : R ≤ R'
   refine ⟨hle hf, n, Submodule.mem_span_singleton.mpr ⟨⟨r, hle r.2⟩, ?_⟩⟩
   rw [← hr]; rfl
 
+omit [FaithfulSMul k K] in
 theorem boundaryMonoid_subset_of_le {π : IdealSheaf k K} {R R' : Subalgebra k K} (hle : R ≤ R') (hπ : π R' = spanIn R' (π R)) :
     boundaryMonoid π R ⊆ boundaryMonoid π R' := by
   rintro m ⟨hm, hm0, hrad⟩

@@ -100,6 +100,7 @@ theorem exists_subset_eq_spanIn_of_isCoherentIdeal {X : PointSpace k K} (hX : Is
   obtain ⟨S, -, hSA, -, hS⟩ := hπ A (hs A hAs) (by rw [hXs]; exact Set.subset_biUnion_of_mem hAs)
   exact ⟨S, fun x hx => NormalAffineChart.le_of_mem_spec hRA (hSA hx), hS R hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem isNormal_of_mem_of_isNormalVariety {X : PointSpace k K} (hX : IsNormalVariety X) {R : Subalgebra k K} (hR : R ∈ X) : IsNormal R := by
   obtain ⟨⟨s, -, -, hs, hXs⟩, -⟩ := hX
   have hR' := hR

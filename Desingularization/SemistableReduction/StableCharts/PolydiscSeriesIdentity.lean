@@ -12,6 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 namespace MonomialActionSeries
 
+omit [CompleteSpace Ω] in
 theorem norm_fourthNormalizer_mul_normalizedParameter_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖ ≤ 1 := by
   have h1 := X.ν_le.2.2
   have h2 : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖₊ ≤ 1 := by

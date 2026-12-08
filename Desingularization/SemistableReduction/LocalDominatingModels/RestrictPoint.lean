@@ -60,10 +60,12 @@ theorem restrictPoint_eq_of_isRestriction {S T : Finset Desingularization.Patchi
     restrictPoint Fm Y h u = w :=
   Subtype.ext (eq_of_isRestriction (isRestriction_restrictPoint Fm Y h u) hw)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem restrictPoint_self {S : Finset Desingularization.Patching.Variable} (h : S ⊆ S) (z : LocusPoint (Y.A S)) : restrictPoint Fm Y h z = z := by
   refine restrictPoint_eq_of_isRestriction Fm Y h z ⟨?_, fun f => by rw [Y.i_refl]⟩
   ext f; rw [Subalgebra.mem_comap, Y.i_refl]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem restrictPoint_restrictPoint {R S T : Finset Desingularization.Patching.Variable} (h : R ⊆ S) (h' : S ⊆ T) (z : LocusPoint (Y.A T)) :
     restrictPoint Fm Y h (restrictPoint Fm Y h' z) = restrictPoint Fm Y (h.trans h') z := by
   have a := isRestriction_restrictPoint Fm Y h' z
@@ -79,6 +81,7 @@ theorem idealNorm_pullAlong_eq_restrictPoint {S T : Finset Desingularization.Pat
   obtain ⟨w, hw, hr, hπ, hn, -⟩ := hres u.1 u.2.1
   rw [hn J hJ, eq_of_isRestriction hr (isRestriction_restrictPoint Fm Y h u)]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem continuous_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) : Continuous (restrictPoint Fm Y h) := by
   obtain ⟨-, -, -, -, hidl, -⟩ := Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)
   apply continuous_induced_rng.2

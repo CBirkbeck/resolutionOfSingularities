@@ -45,6 +45,7 @@ theorem ne_zero_of_eq_spanIn_singleton (L : LocalAlgebraInputs k) {K : Type u} [
   rw [h0, mul_zero] at e
   exact hf0 e
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isMonomialGenerators_boundaryIdeal (L : LocalAlgebraInputs k) (B : LocalizedFrame k) {R₀ S : Subalgebra k B.K} (hR₀ : R₀ ∈ B.space) (hS : BirationalAlgebra.IsLocalSubalgebra S)
     (hSR₀ : Desingularization.LogRegularModels.Dominates S R₀) : ∃ p, B.F.π R₀ = Desingularization.LogRegularModels.spanIn R₀ {p} ∧ IsMonomialGenerators B.space B.F.π B.F.π S {p} := by
   obtain ⟨p, hp⟩ := B.pp R₀ hR₀
@@ -94,6 +95,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem isStable_commonValueAddUniformizer (C : NormCalculus k) : D.B.IsStable D.commonValueAddUniformizer := isStable_addIdeal C _ D.lam_st (isStable_boundaryIdeal C _)
 omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallLevelIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelIdeal := isStable_mulIdeal C _ (D.isStable_pullbackOfW Fm hW) (D.isStable_levelIdeal C)
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_wallLevelCenterIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.wallLevelCenterIdeal := isStable_mulIdeal C _ (D.isStable_wallLevelIdeal Fm C hW) D.st_s'
 omit [Desingularization.PerfectBaseField k] in
 theorem isStable_weightedIdeal (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hW : A.IsStable W) : D.B.IsStable D.weightedIdeal :=

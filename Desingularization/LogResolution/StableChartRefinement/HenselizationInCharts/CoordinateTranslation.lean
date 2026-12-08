@@ -32,6 +32,7 @@ theorem coe_aevalTuple (hL : L = adjoinTuple K z) (F : MvPolynomial (Fin m) K) :
     (aevalTuple hL F : Ω) = eval₂ (K.val : K →+* Ω) z F :=
   map_aevalTuple hL L.val F
 
+omit [IsUltrametricDist Ω] in
 theorem exists_eq_aevalTuple_div (hL : L = adjoinTuple K z) (f : L) : ∃ F G, aevalTuple hL G ≠ 0 ∧ f = aevalTuple hL F / aevalTuple hL G := by
   have hf : (f : Ω) ∈ K ⊔ adjoin k (Set.range z) := hL ▸ f.2
   rw [← IntermediateField.restrictScalars_adjoin_eq_sup (K := K) (S := Set.range z)] at hf

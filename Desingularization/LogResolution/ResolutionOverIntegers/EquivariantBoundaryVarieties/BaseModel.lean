@@ -81,6 +81,7 @@ theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k :=
     ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 
+omit [FaithfulSMul k K] in
 theorem isAdmissibleIdeal_one : F.IsAdmissibleIdeal F.X fun R => (R : Set K) :=
   ⟨fun A _ _ => ⟨{1}, Set.finite_singleton _, by simp, ⟨1, rfl, one_ne_zero⟩,
       fun R _ => (spanIn_one R).symm⟩,

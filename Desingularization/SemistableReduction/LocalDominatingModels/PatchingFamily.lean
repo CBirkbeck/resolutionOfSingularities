@@ -18,6 +18,7 @@ theorem hasNeighborhoodOnLink_of_mem_interior (P : A.Point → Prop) (S : Set (L
     (h : u ∈ interior S) : HasNeighborhoodOnLink A.F P u.1 :=
   (hasNeighborhoodOnLink_iff_mem_interior P u).2 (interior_mono (by intro u hu; exact hSP u hu) h)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_powIdeal_sub_le_iff (L : LocalAlgebraInputs k) (a b : StableQIdeal A) (w : LocusPoint A) (y : ℝ) :
     A.logNorm (powIdeal a.1.1 b.1.2) w.1 - A.logNorm (powIdeal b.1.1 a.1.2) w.1 ≤ y * ((a.1.2 * b.1.2 : ℕ) : ℝ) ↔
       logNorm a w - logNorm b w ≤ y := by

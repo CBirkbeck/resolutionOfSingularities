@@ -81,6 +81,7 @@ theorem isFractionField_residueSubalgebra {A : Subalgebra (Desingularization.Log
   obtain ⟨a, ha, b, hb', hu, hab⟩ := hl.2 (h.ρ y) (residueMap_mem_residueSubalgebra y y.2)
   exact ⟨a, ha, b, hb', hu.2.1, hab⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isNormalAffineChart_normalization_residueSubalgebra {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAW : spec A ⊆ h.Wa) (hAO : A ≤ h.O) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (normalization (residueSubalgebra h.O h.ρ A)) ∧ ∃ T : Set h.KH, T.Finite ∧
       (normalization (residueSubalgebra h.O h.ρ A) : Set h.KH) = spanIn (residueSubalgebra h.O h.ρ A) T :=

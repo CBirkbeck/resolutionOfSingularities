@@ -67,6 +67,7 @@ theorem mem_spanIn_homogeneousElemsOf_of_mem {mm : Ideal E} (hm : IsGradedMaxima
   rintro _ ⟨⟨w, hw⟩, hwm, rfl⟩
   exact ⟨w, rfl, hw, hwm⟩
 
+omit [FaithfulSMul k K''] in
 theorem mem_spanIn_away_iff_mem {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {G : Set K''}
     (hG : G ⊆ homogeneousElemsOf (K' := K') (T := T) mm) {Tf : Set K''}
     (hTf : spanIn E Tf = spanIn E (homogeneousElemsOf (K' := K') (T := T) mm)) {s : E} (hsm : s ∉ mm)

@@ -9,6 +9,7 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] (p : ℕ) [hp : Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 theorem taylorExpansionAt_zero (f : PowerSeries P) : taylorExpansionAt 0 f = f := by
   apply powerSeriesEquivMvPowerSeriesFinOne.injective
   rw [powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt]

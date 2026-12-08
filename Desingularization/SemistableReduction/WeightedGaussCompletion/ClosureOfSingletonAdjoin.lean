@@ -33,6 +33,7 @@ theorem residue_eval_eq_of_residue_eq {F : K[X]} (hF : CoeffNormLe F 1) {θ θ' 
 theorem norm_sub_lt_one_of_residue_eq {θ θ' : K} (h1 : ‖θ‖ ≤ 1) (h1' : ‖θ'‖ ≤ 1) (hres : residue θ' = residue θ) :
     ‖θ' - θ‖ < 1 := (residue_eq_residue_iff h1' h1).1 hres
 
+omit [IsUltrametricDist K] in
 theorem coe_sup_closure_eq_eval_degree_lt (H : Subfield K) {μ1 : K[X]} (hm : μ1.Monic) (hμH : CoeffsMem H μ1) {θ' : K}
     (h0 : μ1.eval θ' = 0) :
     ((H ⊔ Subfield.closure {θ'} : Subfield K) : Set K) =

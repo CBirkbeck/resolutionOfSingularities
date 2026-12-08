@@ -50,6 +50,7 @@ theorem mvPolynomialQuotientEquiv_torsorDenominator (C₁ : Desingularization.Lo
     mvPolynomialQuotientEquiv p C₁ C₂ eS ht hα _ (torsorDenominator p C₁ J r') = torsorDenominator p C₂ J r' := by
   simp only [torsorDenominator, map_mul, map_prod, mvPolynomialQuotientEquiv_X]
 
+omit [Fact (Nat.Prime p)] in
 theorem map_powers_torsorDenominator (C₁ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₁) (C₂ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S₂) (eS : S₁ ≃+* S₂)
     (ht : ∀ i, eS (C₁.coord i) = C₂.coord i) (hα : ∀ i, C₂.α i = C₁.α i) (J : Finset (Fin n)) (r' : ℕ) :
     (Submonoid.powers (torsorDenominator p C₁ J r')).map (mvPolynomialQuotientEquiv p C₁ C₂ eS ht hα _).toMonoidHom =

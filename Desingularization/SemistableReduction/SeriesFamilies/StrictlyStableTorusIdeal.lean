@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem torusIdealStrictlyStableOnWall (hMu : ExistsMuPowerGrading k) (hGL : MuInvariantChartDescends k) (hWO : WallIsInvariantOpen k) (hWP : WallIdealsPrincipal k)
     (hCF : CubeProperties k) (hChF : PresentationChainWordProperties k) (hStab : StableIdealSheafProperties k) (hK : CoeffPreservationProperties k) (hTor : HasTorusPresentations k)
     (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hGrad : GradingProperties k) (hCoherentIdealProperties : CoherentIdealProperties k) (hNormalizedBlowupChartDescription : NormalizedBlowupChartDescription k)

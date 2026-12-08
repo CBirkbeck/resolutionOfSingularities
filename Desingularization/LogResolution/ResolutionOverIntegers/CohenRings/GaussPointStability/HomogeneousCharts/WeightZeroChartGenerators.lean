@@ -158,6 +158,7 @@ theorem weightZeroCharacter_symm_fst_mem_adjoin {F : Set K'} (G : Set (Fin r₀ 
     have e : ((a + b, (0 : Fin f₀ → ℤ)) : (Fin r₀ → ℤ) × (Fin f₀ → ℤ)) = (a, 0) + (b, 0) := by simp
     rw [e, map_add, weightZeroCharacter_add]; exact Subalgebra.mul_mem _ ha hb
 
+omit [FaithfulSMul k K''] in
 theorem comapBase_monomialChart_fg (hT : Transcendental K' T) (hinv : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.IsWeightInvariant (K' := K') T E) (hE0 : (comapBase (K := K') E).FG)
     (hQfg : Q₀.FG) (hmem : KernelChartMonoidSplits H g ψ Q₀) : (comapBase (K := K') (monomialChart H g)).FG := by
   classical

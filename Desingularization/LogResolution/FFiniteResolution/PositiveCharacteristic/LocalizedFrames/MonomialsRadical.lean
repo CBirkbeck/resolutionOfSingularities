@@ -81,6 +81,7 @@ theorem mem_pullback_of_dominates {X : BirationalSpace k K} {J : IdealSheaf k K}
     (hf : f ∈ J R) : f ∈ pullback X J S :=
   Submodule.subset_span ⟨R, hR, hSR, hf⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_monomials_of_dominates (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K} {R₀ R S : Subalgebra k K} {p m : K}
     (hR₀ : R₀ ∈ X) (hπ : π R₀ = spanIn R₀ {p}) (hR : BirationalSubalgebras.IsLocalSubalgebra R) (hRR₀ : Dominates R R₀) (hS : BirationalSubalgebras.IsLocalSubalgebra S)
     (hSR : Dominates S R) (hm : m ∈ monomials (pullback X π) R) : m ∈ monomials (pullback X π) S := by

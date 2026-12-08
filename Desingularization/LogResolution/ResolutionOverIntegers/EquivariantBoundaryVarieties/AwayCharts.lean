@@ -107,6 +107,7 @@ theorem not_isUnitIn_localizationAt_of_mem {A : Subalgebra k K} {p : Ideal A} (h
   rw [hsac]
   exact p.mul_mem_right _ ha
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime) (a : A) :
     IsUnitIn (localizationAt A p) (a : K) ↔ a ∉ p :=
   ⟨fun h ha => not_isUnitIn_localizationAt_of_mem hp ha h, fun h => isUnitIn_localizationAt h⟩

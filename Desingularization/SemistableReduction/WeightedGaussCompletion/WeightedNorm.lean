@@ -11,6 +11,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.WeightedNorm
 section
 variable {n : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {r : ℝ}
 
+omit [IsUltrametricDist E] in
 lemma weightedNorm_C (hr0 : 0 < r) (hr1 : r ≤ 1) (c : E) : Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm r (C c : MvPowerSeries (Fin n) E) = ‖c‖ := by
   refine le_antisymm (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.weightedSupNorm_le fun I => ?_) ?_
   · rw [coeff_C]

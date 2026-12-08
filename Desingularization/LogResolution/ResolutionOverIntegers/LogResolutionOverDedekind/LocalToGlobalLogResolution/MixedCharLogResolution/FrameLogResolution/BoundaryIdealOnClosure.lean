@@ -48,6 +48,7 @@ theorem pullbackBoundaryGenerators_subset (S : Subalgebra (Desingularization.Log
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryIdealOnClosure_subset (S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH) : h.boundaryIdealOnClosure S ⊆ S := spanIn_subset_of_subset (pullbackBoundaryGenerators_subset h S)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem pullback_conductor_eq_spanIn {S T : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} (hS : S ∈ h.closure) (hT : IsLocalSubalgebra T) (hd : Dominates T S) :
     pullback h.closure conductor T = spanIn T (conductor S) := by
   show spanIn T {f | ∃ R ∈ h.closure, Dominates T R ∧ f ∈ conductor R} = spanIn T (conductor S)
@@ -55,6 +56,7 @@ theorem pullback_conductor_eq_spanIn {S T : Subalgebra (Desingularization.LogRes
   · rintro ⟨R, hR', hdR, hf⟩; rwa [eq_of_mem_closure_of_dominates h hR' hS hT hdR hd] at hf
   · intro hf; exact ⟨S, hS, hd, hf⟩
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem blowupCenterIdeal_subset_radicalIn_boundaryIdealOnClosure {MM : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} {S : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH} :
     h.blowupCenterIdeal MM S ⊆ radicalIn S (h.boundaryIdealOnClosure S) := by
   intro x hx

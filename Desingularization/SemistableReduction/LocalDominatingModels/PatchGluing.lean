@@ -24,6 +24,7 @@ theorem existsPatchGluing : (pointwiseCalculus L Fm C Y).GluingProperty := by
   exact ⟨⟨I, hI⟩, fun w hw' hl => (K w hw').1 ((logNorm_sub_le_iff L a b w y).1 hl),
     fun w hw' hl => (K w hw').2 ((le_logNorm_sub_iff L a b w x).1 hl)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_pullAlong_powIdeal {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (Ξ : StableModel (Y.A T)) (a : StableQIdeal (Y.A S)) {n : ℕ} (hn : 0 < n)
     (u : LocusPoint (Y.A T)) : (Y.A T).ModelBoundsTaylorNorm Ξ.1 (pullAlong (Y.i h) (Y.A S).space a.1.1) u.1 →
     (Y.A T).ModelBoundsTaylorNorm Ξ.1 (pullAlong (Y.i h) (Y.A S).space (powIdeal a.1.1 n)) u.1 := by

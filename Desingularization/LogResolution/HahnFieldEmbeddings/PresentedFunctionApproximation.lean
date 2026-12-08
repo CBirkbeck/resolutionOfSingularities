@@ -44,6 +44,7 @@ end
 variable {K : Type u} [Field K] {γg : Subfield K} (v : Valuation K ℝ≥0)
   {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 
+omit [IsAlgClosed F] in
 theorem exists_mvPolynomial_approx_of_isPresentedFunction (hγ : IsGround (groundIn γg v.integer)) {e : ℕ} (P : K →+* F) (hP : ∀ r, ‖P r‖₊ = v r) (P₀ : v.integer →+* F) (hP₀ : P₀ = P.comp v.integer.subtype)
     (s₀ : Fin e → F) (hs₀ : Desingularization.HenselianFunctions.IsGaussPoint P₀ s₀)
     (f : (MvPolynomial (Fin e) v.integer →+* F) → F) (hf : IsPresentedFunction (PushedBall.groundPolynomial γg v.integer e) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e) f)

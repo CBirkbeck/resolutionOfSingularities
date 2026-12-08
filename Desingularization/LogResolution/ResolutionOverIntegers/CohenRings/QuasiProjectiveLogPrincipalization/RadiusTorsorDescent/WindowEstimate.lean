@@ -136,6 +136,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [e, hsp]
 
 set_option maxRecDepth 2048 in
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.ExistsMutuallyConstantResolvingIdeal.center_mem_upperLevel_or_lowerLevel [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {Y : PointSpace k D.K₂} (hCy : UntiltFieldIsValued V)
     (hWH : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.WindowHypotheses (p := p) D.X2.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.IsEquivariant V tt D) Y (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.principalIdeal D.Tt) r₀)
     (hlev : ∀ R ∈ Y, IsPrincipalAt (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.levelIdeal (boundaryIdeal D) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.cubeVariableIdeal D) unitIdeal 6 16) R ∧

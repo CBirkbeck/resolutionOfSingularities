@@ -110,6 +110,7 @@ variable (C : NormCalculus k) (A : LocalizedFrame k) {s : Desingularization.LogR
   (hw : w ∈ A.F.tube A.space) (hg : IsLogRegularAtCenterOnBlowup A.F s w)
 include C hs hw hg
 
+omit [Desingularization.PerfectBaseField k] in
 theorem gammaRadius_spec {J : Desingularization.LogRegularModels.IdealSheaf k A.K} (hJ : A.F.IsAdmissibleIdeal A.space J) (ν : ℕ) (hν : 1 ≤ ν)
     (hord : maxDerivNorm A.F s J ν w = ballSup A.F s J 1 w) :
     0 < gammaRadius A s J ν w ∧ gammaRadius A s J ν w ≤ 1 ∧ ballSup A.F s J (gammaRadius A s J ν w) w = gammaRadius A s J ν w ^ ν * ballSup A.F s J 1 w ∧

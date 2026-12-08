@@ -102,6 +102,7 @@ omit [IsUltrametricDist P] in
 lemma monoS_single_one (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (b : Fin j) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single b 1) = τ b := by
   unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst; simp
 
+omit [IsUltrametricDist P] in
 theorem eq_X_of_cmp_eq_self_of_det_ne_zero {ρ β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h0 : ∀ m, constantCoeff (ρ m) = 0)
     (hfix : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp ρ (β m) = β m)
     (hdet : (Matrix.of fun a b => coeff (Finsupp.single b 1) (β a)).det ≠ 0) :

@@ -10,6 +10,7 @@ theorem isChartPoint_localizationAt {R : Subalgebra k K} (hR : IsChartPoint R) (
 
 def toLocalization (R : Subalgebra k K) (P : Ideal R) (a : R) : localizationAt R P := ⟨(a : K), le_localizationAt R P a.2⟩
 
+omit [FaithfulSMul k K] in
 theorem not_isUnit_toLocalization_of_mem {R : Subalgebra k K} {P : Ideal R} (hP : P.IsPrime) {a : R} (ha : a ∈ P) :
     ¬ IsUnit (toLocalization R P a) := fun hu => (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hP a).1 ha ((NormalAffineChart.isUnitIn_iff_isUnit (toLocalization R P a)).2 hu)
 

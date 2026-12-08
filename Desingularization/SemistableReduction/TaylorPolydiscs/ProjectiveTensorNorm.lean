@@ -90,6 +90,7 @@ variable (hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖) (hN : ∀ c : P, ‖
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem norm_coeff_le_of_tmul_sum_eq {a : ℕ} (v : Fin a → E) (hv : IsNormOrthonormal (P := P) v) (mm : Fin a → N) {m : ℕ}
     (y : Fin m → E) (n : Fin m → N) (h : ∑ r, v r ⊗ₜ[P] mm r = ∑ t, y t ⊗ₜ[P] n t) {C : ℝ}
     (hC : 0 ≤ C) (hb : ∀ t, ‖y t‖ * ‖n t‖ ≤ C) (r : Fin a) : ‖mm r‖ ≤ C := by

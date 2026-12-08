@@ -99,6 +99,7 @@ theorem isLaurentMonomial_div (c : Desingularization.LogResolution.ExistenceOfRe
   rw [sub_eq_add_neg]
   exact isSupportedOnLogCoords_add hz (isSupportedOnLogCoords_neg hw)
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem isLaurentMonomial_of_mem_blowupChartMonomials (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (Γ : Finset K') {s : K'}
     (hΓ : ∀ γ ∈ Γ, γ ≠ 0 ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v γ) (hs : s ∈ Γ) :
     ∀ χ ∈ blowupChartMonomials v Γ s, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsLaurentMonomial c v χ := by

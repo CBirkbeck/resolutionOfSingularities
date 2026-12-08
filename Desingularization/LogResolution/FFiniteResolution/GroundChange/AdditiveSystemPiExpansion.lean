@@ -186,6 +186,7 @@ lemma weight_pos (s : Exponent ι) : 0 < S.weight s := norm_pos_iff.mpr (S.monom
 omit [IsUltrametricDist M'] in
 lemma weight_add (s t : Exponent ι) : S.weight (s + t) = S.weight s * S.weight t := by simp [weight, S.monomial_add, norm_mul]
 
+omit [IsUltrametricDist M'] in
 lemma weight_nsmul (n : ℕ) (s : Exponent ι) : S.weight (n • s) = S.weight s ^ n := by
   induction n with
   | zero => simp [weight, S.monomial_zero]
@@ -196,6 +197,7 @@ lemma norm_coeff_eq_one_of_mem_support (a : S.MonomialAlgebra) (s : Exponent ι)
   S.hF1 _ (a.coeff s).2 (by
     intro h; exact (Finsupp.mem_support_iff.mp hs) (Subtype.ext h))
 
+omit [IsUltrametricDist M'] in
 lemma eval_eq_sum (a : S.MonomialAlgebra) : S.eval a = ∑ s ∈ a.coeff.support, ((a.coeff s : S.F) : M') * S.monomial s := by
   rw [S.eval_apply]; rfl
 
@@ -803,6 +805,7 @@ lemma exists_leadingTerm_of_mem_zeroDegreeSubring (a : S.MonomialAlgebra) (ha0 :
     rw [zpowMonomial_sub _ S.hx0, norm_div, h', div_self (norm_ne_zero_iff.mpr (zpowMonomial_ne_zero _ S.hx0 _))]
   exact Prod.ext (sub_eq_zero.mp (S.hind _ h1)) (h0t.trans h0s.symm)
 
+omit [IsUltrametricDist M'] in
 lemma closure_le_map_zeroDegreeSubring :
     Subring.closure ((S.F : Set M') ∪ Set.range S.x) ≤ S.zeroDegreeSubring.map S.eval := by
   classical
@@ -946,6 +949,7 @@ lemma exists_sum_piValue_of_mem_subringAdjoinPi (z : M') (hz : z ∈ S.subringAd
   obtain ⟨a, rfl⟩ := hz
   exact ⟨a.coeff.support, fun γ => ((a.coeff γ : S.M) : M'), fun γ => (a.coeff γ).2, S.evalPiPolynomial_eq_sum a⟩
 
+omit [IsUltrametricDist M'] in
 lemma eval_single_zero_one_eq_piValue (γ : ℝ) : S.eval (single ((0 : ι → ℤ), γ) 1) = S.piValue γ := by
   rw [S.eval_single]; simp [monomial, zpowMonomial_zero]
 

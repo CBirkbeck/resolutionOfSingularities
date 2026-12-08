@@ -40,6 +40,7 @@ omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isCoherentIdeal_pullbackBoundaryIdeal (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) : IsCoherentIdeal D.blowupSpace (pullbackBoundaryIdeal D) :=
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hFrobeniusLiftBase).pull_idl D.Hp.F.var (isOpenSubspace_blowupSpace_self hFrobeniusLiftBase hFN D) (blowupSpace_liesOver hFrobeniusLiftBase hFN D) D.Hp.F.idl).1
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.pullbackBoundaryIdeal_subset (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (D : DivisorConstructionData.{u} Λ p e t) {R : Subalgebra Λ D.Hp.K} (hR : R ∈ D.blowupSpace) : pullbackBoundaryIdeal D R ⊆ R :=
   ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hFrobeniusLiftBase).at_pt (isOpenSubspace_blowupSpace_self hFrobeniusLiftBase hFN D) (isCoherentIdeal_pullbackBoundaryIdeal hFrobeniusLiftBase hFN D) hR).1
 
@@ -104,6 +105,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [div_eq_mul_inv]
   exact mul_mem (hAY2 ha) hcu2.2.2
 
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.boundaryIdeal_imageInResidueField_eq_spanIn (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) {D : DivisorConstructionData.{u} Λ p e t} (P : DivisorPointData D) {R₂ : Subalgebra Λ D.Hp.K} (hR₂ : R₂ ∈ D.blowupSpace) (hR₂η : R₂ ≤ P.η)
     {S : Set D.Hp.K} (hS : S ⊆ R₂) (hgen : pullbackBoundaryIdeal D R₂ = spanIn R₂ S) :
     P.boundaryIdeal (imageInResidueField P.η P.ρ R₂) = spanIn (imageInResidueField P.η P.ρ R₂) (imageOfSet P.η P.ρ S) := by

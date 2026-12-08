@@ -48,6 +48,7 @@ theorem logNorm_muQIdeal_eq_restrictPoint {S T : Finset Desingularization.Patchi
     logNorm (muQIdeal L Fm C Y v (h hv)) w = logNorm (muQIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_muQIdeal L Fm C, logNorm_muQIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.Patching.Variable} (s : StableModel (Y.A S)) (v : Desingularization.Patching.Variable) (hv : v ∈ S) :
     dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (muQIdeal L Fm C Y v hv) := by
   intro w hw

@@ -100,6 +100,7 @@ theorem exists_mul_mem_spanIn_of_mem_spanIn_adjoinUnitInverses (hAC : chart.map 
     unfold Desingularization.LogRegularModels.spanIn at *
     exact smul_mem _ _ h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_unit_mul_mem_spanIn_of_forall_mem_spanIn (hB : BirationalAlgebra.SubalgebraSpectrumProperties k) (hR1 : R1 ∈ Desingularization.LogRegularModels.spec chart) (hAC : chart.map i ≤ C) {S : Set K'} {x : K'}
     (hx : ∀ Q ∈ Desingularization.LogRegularModels.spec C, R1.map i ≤ Q → x ∈ Desingularization.LogRegularModels.spanIn Q S) : ∃ s ∈ chart, Desingularization.LogRegularModels.IsUnitIn R1 s ∧ i s * x ∈ Desingularization.LogRegularModels.spanIn C S := by
   apply exists_mul_mem_spanIn_of_mem_spanIn_adjoinUnitInverses hAC

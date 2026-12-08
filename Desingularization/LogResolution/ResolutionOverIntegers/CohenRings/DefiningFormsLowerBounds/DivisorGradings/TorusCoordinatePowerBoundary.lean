@@ -39,6 +39,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 universe u
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ]
 
+omit [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorTorusCoordinates.torusCoordinate_mem_and_boundaryIdeal_eq_spanIn_pow {D : DivisorConstructionData Λ p e t} (P : DivisorPointData D) (R : Subalgebra Λ P.K') (hR : R ∈ P.divisorSpace) (i : Fin (D.j + 1)) :
     P.torusCoordinate i ∈ R ∧ P.boundaryIdeal R = spanIn R {P.torusCoordinate i ^ D.S.radiusExponent} := by
   obtain ⟨RV, hRV, hle, rfl, -⟩ := hR

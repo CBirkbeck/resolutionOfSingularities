@@ -103,6 +103,7 @@ theorem isOpenSubspace_setOf_forall_not_le (hB : ChartAxioms k) {W : PointSpace 
     (fun R' => ∀ O ∈ Ds, ¬ R' ≤ O) hPr
   exact ⟨_, hc, hRa, hsub⟩
 
+omit [FaithfulSMul k K] in
 theorem point_le_of_toFun_eq_zero {W : PointSpace k K} (hW : IsNormalVariety W) {A O : Subalgebra k K} (hAW : spec A ⊆ W) (w : LocalSeminorm k K)
     (hwW : w.R ∈ W) {R : Subalgebra k K} (hRA : R ∈ spec A) (c : w.IsCentredAt R) (hAO : A ≤ O)
     (h0 : ∀ a ∈ A, a ∈ nonUnitsIn O → w.v a = 0) : w.R ≤ O := by

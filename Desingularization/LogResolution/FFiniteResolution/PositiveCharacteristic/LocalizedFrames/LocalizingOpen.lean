@@ -44,6 +44,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem mem_tube_singleton {A : LocalizedFrame k} {w : A.Point} (hw : w ∈ A.F.tube A.space) {R} (c : w.HasCenterOn R) : w ∈ A.F.tube {R} :=
   ⟨hw.1, hw.2.1, R, rfl, c⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_mem_localizingOpen_isCenterOnModel (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) {A : LocalizedFrame k} {J a b I₀ s₁ : IdealSheaf k A.K} {x : ℝ} {N U U' : ℕ}
     (hJ : A.IsStable J) (ha : A.IsStable a) (hb : A.IsStable b) (h₀ : A.IsStable I₀) (h₁ : A.IsStable s₁) (hr : IsLogRefinement A.F I₀ s₁)
     (hst : ∀ w ∈ A.F.tube A.space, A.IsDominatedAt I₀ (mulIdeal (mulIdeal J (mulIdeal a b)) (addIdeal (powMulBoundaryPow A.F a N U') (powMulBoundaryPow A.F b N U))) w →

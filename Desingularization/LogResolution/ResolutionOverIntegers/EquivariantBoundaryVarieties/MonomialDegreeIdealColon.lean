@@ -47,6 +47,7 @@ theorem exists_add_mul_of_mem_monomialDegreeIdeal_insert {t : ι} {V' : Finset �
     obtain ⟨p, hp, q, hq, rfl⟩ := hy
     exact ⟨r * p, Ideal.mul_mem_left _ _ hp, r * q, Ideal.mul_mem_left _ _ hq, by rw [smul_eq_mul]; ring⟩
 
+omit [DecidableEq ι] in
 theorem sum_monomial_mul_mem_sup_monomialDegreeIdeal_succ {J : Ideal A} {V : Finset ι} {n : ℕ} (T : Finset (ι → ℕ)) (c : (ι → ℕ) → A)
     (hT : ∀ a ∈ T, SupportedIn V a ∧ totalDegree a = n) (hc : ∀ a ∈ T, c a ∈ J ⊔ monomialDegreeIdeal x V 1) :
     ∑ a ∈ T, monomial x a * c a ∈ J ⊔ monomialDegreeIdeal x V (n + 1) := by

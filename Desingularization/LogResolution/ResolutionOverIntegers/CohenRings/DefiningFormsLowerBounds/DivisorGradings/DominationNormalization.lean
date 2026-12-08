@@ -30,6 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, hA, hRA, -⟩ := hV.pt hVv hR
   exact (hB.pt ⟨A, hA, hRA⟩).1
 
+omit [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.mem_spec_of_imageInResidueField_le (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) {V : PointSpace Λ F} (hVv : IsNormalVariety V) {η ξ R : Subalgebra Λ F}
     (hξη : ξ ≤ η) {φ : η →ₐ[Λ] F₂} (hker : ∀ y : η, φ y = 0 ↔ ¬ IsUnitIn η (y : F)) (hξ : ξ ∈ V) (hR : R ∈ V)
     (hRη : R ≤ η) (hloc : IsLocalSubalgebra (imageInResidueField η φ ξ)) (hle : imageInResidueField η φ R ≤ imageInResidueField η φ ξ) : ξ ∈ spec R := by
@@ -43,6 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e] at hR1
   exact hR1
 
+omit [FaithfulSMul Λ F₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.eq_of_dominates_imageInResidueField (hB : ChartAxioms Λ) (hV : VarietyProperties Λ) {V : PointSpace Λ F} (hVv : IsNormalVariety V) {η ξ R : Subalgebra Λ F}
     (hξη : ξ ≤ η) {φ : η →ₐ[Λ] F₂} (hker : ∀ y : η, φ y = 0 ↔ ¬ IsUnitIn η (y : F)) (hξ : ξ ∈ V) (hR : R ∈ V)
     (hRη : R ≤ η) (hloc : IsLocalSubalgebra (imageInResidueField η φ ξ)) (hD : Dominates (imageInResidueField η φ ξ) (imageInResidueField η φ R)) : R = ξ := by

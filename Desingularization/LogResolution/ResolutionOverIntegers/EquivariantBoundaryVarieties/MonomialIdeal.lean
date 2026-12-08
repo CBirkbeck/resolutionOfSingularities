@@ -97,6 +97,7 @@ theorem mem_monomialIdeal_inter_of_mem_monomialDegreeIdeal {E : Set (ι → ℕ)
     have := monomial_mul_mem_monomialIdeal_inter_totalDegree x hE (hT a ha).1 (hc a ha)
     rwa [(hT a ha).2, add_comm] at this
 
+omit [DecidableEq ι] in
 theorem coeff_mem_monomialDegreeIdeal_one_of_notMem_of_sum_mem {E : Set (ι → ℕ)} (hE : IsUpperSet E) {n : ℕ} {T : Finset (ι → ℕ)} {c : (ι → ℕ) → A}
     (hT : ∀ a ∈ T, totalDegree a = n) (hs : ∑ a ∈ T, monomial x a * c a ∈ monomialIdeal x E ⊔ monomialDegreeIdeal x Finset.univ (n + 1)) :
     ∀ a ∈ T, a ∉ E → c a ∈ monomialDegreeIdeal x Finset.univ 1 := by

@@ -112,6 +112,7 @@ theorem algebraMap_algebraMap_mem_of_mem (hle₁ : zc₁.A ≤ Desingularization
     algebraMap K₂ K₃ (algebraMap K₁ K₂ x) ∈ zh.A :=
   algebraMap_algebraMap_mem_of_mem_adjoinInverse hA₂ hA₃ (hle₁ hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem map_mem_subalgebra_of_mem (hι : ∀ x : K, ι x = algebraMap K₂ K₃ (algebraMap K₁ K₂ (algebraMap K K₁ x)))
     (hA₁ : zc₁.A = awayMixedLaurentExtension zc.A h f) (hle₁ : zc₁.A ≤ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a)
     (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
@@ -121,6 +122,7 @@ theorem map_mem_subalgebra_of_mem (hι : ∀ x : K, ι x = algebraMap K₂ K₃ 
   refine algebraMap_algebraMap_mem_of_mem hle₁ hA₂ hA₃ ?_
   rw [hA₁]; exact algebraMap_mem_awayMixedLaurentExtension f (HomogeneousOutside.le_adjoinInverse _ _ hx)
 
+omit [Fact (Nat.Prime p)] in
 theorem fiberCoords_mem_subalgebra (hA₁ : zc₁.A = awayMixedLaurentExtension zc.A h f) (hle₁ : zc₁.A ≤ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a)
     (hA₂ : zc₂.A = Algebra.adjoin Λ (((mapToExtensionField (K' := K₂) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A₁ a) : Subalgebra Λ K₂) : Set K₂) ∪
       {x | ∃ i ∈ I, x = lam i ∨ x = (lam i)⁻¹} ∪ {x | ∃ i ∉ I, x = X i ∨ x = (X i)⁻¹}))

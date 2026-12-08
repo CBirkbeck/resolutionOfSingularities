@@ -224,6 +224,7 @@ theorem jacobianAtOrigin_ne_zero_of_isVirtualCoordinates_of_isPBasis [CharP k p]
     simp only [Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply] at this
     rw [linearDerivation_apply, ← this]; exact Finset.sum_congr rfl fun m _ => mul_comm _ _
 
+omit [IsUltrametricDist P] in
 theorem isFiberSystem_of_isVirtualCoordinates_of_isPBasis [CharP k p] (hVC : Desingularization.NonarchimedeanAnalysis.IsVirtualCoordinates p η Φ) (t : Fin n → L) {ι : Type} [Fintype ι]
     [DecidableEq ι] (τ : ι → L) (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ)
     (hT : ∀ j, τ j ∈ (⊥ : IntermediateField k L) ∨ τ j ∈ Set.range t) : IsFiberSystem ⊥ t η Φ where

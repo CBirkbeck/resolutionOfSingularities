@@ -17,6 +17,7 @@ theorem coe_evalIntoClosure (a : MvPolynomial (Fin e) K₀) : ((evalIntoClosure 
   change (closureAdjoinRange K₀ s).subtype (MvPolynomial.eval₂ _ _ a) = _
   rw [MvPolynomial.eval₂_comp_left]; rfl
 
+omit [IsUltrametricDist Ω] in
 theorem algebraMap_comp_evalIntoClosure : (algebraMap (closureAdjoinRange K₀ s) Ω).comp (evalIntoClosure K₀ s) = (MvPolynomial.aeval s).toRingHom :=
   RingHom.ext fun a => coe_evalIntoClosure a
 
@@ -49,6 +50,7 @@ theorem adjoin_root_eq_adjoin_and_linearIndependent_pow [CompleteSpace Ω] [IsAl
     funext k; simp
   rw [he]; exact hli
 
+omit [IsUltrametricDist Ω] in
 theorem linearIndependent_monomialSpanFamily (hG : ∀ G : MvPolynomial (Fin e) Ω, (∀ I, G.coeff I ∈ K₀) → ∀ I, ‖G.coeff I‖ ≤ ‖MvPolynomial.eval s G‖)
     {t : Ω} {n : ℕ} (hγ : LinearIndependent (closureAdjoinRange K₀ s) (fun k : Fin n => t ^ (k : ℕ))) (m : ℕ) :
     LinearIndependent K₀ (monomialSpanFamily s t m n) := by

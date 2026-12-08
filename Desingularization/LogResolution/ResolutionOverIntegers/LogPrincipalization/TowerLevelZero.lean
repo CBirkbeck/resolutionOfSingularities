@@ -61,6 +61,7 @@ theorem prodAffineSpace_fin_zero (X : PointSpace k K) (hX : IsNormalVariety X) (
     obtain ⟨A, hA, hRA, hAX⟩ := ToricResolution.SimplicialReduction.exists_isNormalAffineChart_mem_spec_subset hX hR
     exact ⟨A, hA, hAX, by rw [key]; exact hRA⟩
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_unitIdeal_of_fin_zero (X : PointSpace k K) (hX : IsNormalVariety X) (π : IdealSheaf k K) (hπ : IsCoherentIdeal X π) (v : Fin 0 → K)
     (R' : Subalgebra k K) : IsMonomialIdealAt (productBoundaryIdeal (K' := K) X π v) unitIdeal R' := by
   have hsub : productBoundaryIdeal (K' := K) X π v R' ⊆ R' := by

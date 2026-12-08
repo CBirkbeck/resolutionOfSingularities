@@ -36,6 +36,7 @@ lemma norm_prod_le_one_and_residue_prod {ι : Type*} (s : Finset ι) (x : ι →
     rw [Finset.prod_insert ha, Finset.prod_insert ha]
     exact ⟨by rw [Subfield.coe_mul]; exact norm_mul_le_one hxa h1, by rw [residue_mul T E hxa h1, h2]⟩
 
+omit [LinearOrder (Fin n ⊕ Fin n')] in
 lemma norm_pow_le_one_and_residue_pow (x : T.KK) (hx : ‖(x : P)‖ ≤ 1) (e : ℕ) :
     ‖((x ^ e : T.KK) : P)‖ ≤ 1 ∧ residue T E (x ^ e) = residue T E x ^ e := by
   have := norm_prod_le_one_and_residue_prod T E (Finset.range e) (fun _ => x) (fun _ _ => hx)

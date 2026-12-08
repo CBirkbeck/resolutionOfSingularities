@@ -8,6 +8,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_mapIdeal (hL : BallAppending.CommutativeAlgebraHypotheses k) (hPowerSeriesHomExtensionLaws : BallFamilies.PowerSeriesHomExtensionLaws k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) {A B B' : LocalizedFrame k} {i : A.K →ₐ[k] B.K}
     {i' : A.K →ₐ[k] B'.K} {ι ι' : Type} [Fintype ι] [Fintype ι'] {v : ι → B.K} {v' : ι' → B'.K} {N : ι → ℕ}
     (hcube : IsCube A B i v N) (κ : B.K ≃ₐ[k] B'.K) (e : ι ≃ ι')

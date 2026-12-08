@@ -389,11 +389,13 @@ lemma one_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) : (
   have := prod_pow_mul_prod_pow_mem_monomialSpan (p := p) hu hy (fun _ => 0) (fun _ => 0)
   simpa using this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma mem_monomialSpan_of_mem_pthPowers (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {c : E} (hc : c ∈ pthPowers p Fs) :
     c ∈ monomialSpan (p := p) Fs u y := by
   have := Submodule.smul_mem (monomialSpan (p := p) Fs u y) (⟨c, hc⟩ : pthPowers p Fs) (one_mem_monomialSpan (p := p) hu hy)
   rwa [Subfield.smul_def, smul_eq_mul, mul_one] at this
 
+omit [IsUltrametricDist E] [CompleteSpace E] in
 lemma pow_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) {a : E} (ha : a ∈ monomialSpan (p := p) Fs u y)
     (n : ℕ) : a ^ n ∈ monomialSpan (p := p) Fs u y := by
   induction n with

@@ -36,6 +36,7 @@ lemma weightedSupNorm_nonneg (hr0 : 0 ≤ r) (f : MvPowerSeries (Fin n) E) : 0 �
 omit [IsUltrametricDist E] in
 lemma weightedSupNorm_zero : weightedSupNorm r (0 : MvPowerSeries (Fin n) E) = 0 := by simp [weightedSupNorm]
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_eq_zero {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 < r) (hr1 : r ≤ 1) :
     weightedSupNorm r f = 0 ↔ f = 0 := by
   constructor
@@ -80,6 +81,7 @@ omit [IsUltrametricDist E] in
 lemma weightedSupNorm_one_eq_supNorm (f : MvPowerSeries (Fin n) E) : weightedSupNorm 1 f = supNorm f := by
   simp [weightedSupNorm, supNorm]
 
+omit [IsUltrametricDist E] in
 lemma weightedSupNorm_eq_weightedCoeffNorm {f : MvPowerSeries (Fin n) E} (hf : HasBoundedCoeffs f) (hr0 : 0 < r) (hr1 : r ≤ 1) {I : Fin n →₀ ℕ}
     (hI : ∀ J, weightedCoeffNorm r f J ≤ weightedCoeffNorm r f I) : weightedSupNorm r f = weightedCoeffNorm r f I :=
   le_antisymm (weightedSupNorm_le hI) (le_weightedSupNorm hf hr0.le hr1 I)

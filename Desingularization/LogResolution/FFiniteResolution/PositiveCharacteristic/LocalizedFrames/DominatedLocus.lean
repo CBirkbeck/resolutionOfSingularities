@@ -123,9 +123,11 @@ theorem dominatedLocus_subset_one (s : StableIdeal A) (J : StableRationalIdeal A
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRegularAtCenter_of_mem_dominatedLocus_one {s : StableIdeal A} {w : NormalizedTube A} (h : w ∈ dominatedLocus s (rationalIdealOne C)) : IsLogRegularAtCenter A.F s.1 w.1 := isLogRegularAtCenter_of_mem_dominatedLocus L C h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_toRationalIdeal (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (toRationalIdeal s) := fun w h =>
   ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one L C h)).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_boundary (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (rationalIdealBoundary C) := fun w h =>
   ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one L C h)).2
 

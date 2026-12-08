@@ -57,6 +57,7 @@ omit [IsUltrametricDist K] in
 theorem extension_mem_baseClosure : ∀ z : S.compositumClosure, (z : K) ∈ S.baseClosure → (hγ.extension z : K) ∈ S.baseClosure :=
   extension_mapsTo_closure S.compositum S.Kc0 S.le0 hγ.extension hγ.continuous_extension γ hγ.extension_inclusion fun a ha => hγ.kc a ha
 
+omit [IsUltrametricDist K] in
 theorem extension_symm_mem_baseClosure : ∀ z : S.compositumClosure, (z : K) ∈ S.baseClosure → (hγ.extension.symm z : K) ∈ S.baseClosure :=
   extension_mapsTo_closure S.compositum S.Kc0 S.le0 hγ.extension.symm hγ.continuous_extension_symm γ.symm hγ.extension_symm_inclusion_compositum
     fun a ha => hγ.kc' a ha

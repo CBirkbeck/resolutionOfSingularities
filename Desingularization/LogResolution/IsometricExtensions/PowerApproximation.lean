@@ -25,6 +25,7 @@ lemma apply_constantToField {σ : G.E →+* G.E}
     σ (constantToField G a) = constantToField G a :=
   hσ2 _ _ (by rw [coe_algebraMap_boundedSubalgebra, MvPowerSeries.subst_C])
 
+omit [IsUltrametricDist P] in
 lemma exists_approx_pow_embedding_of_subst {σ : G.E →+* G.E}
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f')

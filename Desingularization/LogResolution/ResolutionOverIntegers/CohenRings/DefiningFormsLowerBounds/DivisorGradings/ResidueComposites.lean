@@ -67,6 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     D.XT.torusCoordinates (D.j + 1) i.castSucc = algebraMap (D.XT.KT D.j) (D.XT.KT (D.j + 1)) (D.XT.torusCoordinates D.j i) := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BlowupTorsorTower.torusCoordinates]
 
+omit [IsNoetherianRing Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.TowerResidueMap.residueComposites_eq_coordinate (i : Fin D.j) (h : D.ym.T i ∈ D.xm.η) : mapViaTorsorResidue P ⟨_, h⟩ = (mapViaLevelResidue (D := D)) ⟨_, h⟩ := by
   obtain ⟨h5, e5⟩ := P.agreeT i.castSucc
   have r2 : (mapViaLevelResidue (D := D)) ⟨_, h⟩ = algebraMap (D.XT.KT D.j) (D.XT.KT (D.j + 1)) (D.XT.torusCoordinates D.j i) := by

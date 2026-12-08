@@ -281,6 +281,7 @@ theorem isPrincipalAt_pullAlong_of_isPrincipalAt_pullback (L : LocalAlgebraInput
   rw [L.idls.pull_at A.F.var h₀ hy hy0] at eh
   exact ⟨i h, by rw [pullAlong_eq_spanIn_image_of_dominates L.var A.F.var h₀ hz (dominates_trans hd (dominates_map hy0))]; exact spanIn_image_eq_of_spanIn_eq_singleton hd.1 eh⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullAlong_of_isModelCenter_roundIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) {s a b c : Desingularization.LogRegularModels.IdealSheaf k A.K} {M : ℕ}
     (hc : IsOneVariableCube A B i T N) (hs : A.IsStable s) (ha : A.IsStable a) (hb : A.IsStable b) (hcc : A.IsStable c) {u : B.Point}
     {z} (hz : IsCenterOnNormalizedBlowup B.F (roundIdeal A B i T s a b c M) u z) :

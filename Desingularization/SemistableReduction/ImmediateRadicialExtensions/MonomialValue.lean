@@ -52,6 +52,7 @@ lemma isMonomialValue_one : IsMonomialValue p v x 1 := by
   have := isMonomialValue_valuation_pow (p := p) (v := v) (x := x) (one_ne_zero (α := K))
   simpa using this
 
+omit [CharP K p] in
 lemma isMonomialValue_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomialValue p v x γ) (n : ℕ) : IsMonomialValue p v x (γ ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact isMonomialValue_one

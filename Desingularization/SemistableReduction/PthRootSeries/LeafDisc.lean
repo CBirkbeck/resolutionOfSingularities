@@ -34,6 +34,7 @@ theorem isUniversalLeafOnDisc_X {U : Fin j → PowerSeries P} (hU : ∀ m, Coeff
   rw [e1, (taylorSubValue_X_and_valueAt_X hS).1, (taylorSubValue_X_and_valueAt_X hS).2]
   exact isLeafDisc_X fun m => ⟨(taylorSubValue_coeffsNormLeOne_and_norm_valueAt_le hS (hU m).1).1, (taylorSubValue_coeffsNormLeOne_and_norm_valueAt_le hS (hU m).1).2.1⟩
 
+omit [CompleteSpace P] in
 theorem isLeafDisc_of_isUniversalLeafOnDisc {F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hF : ∀ m, constantCoeff (F m) = 0) (hU : ∀ m, PowerSeries.constantCoeff (U m) = 0) (h : IsUniversalLeafOnDisc F U u A) :
     IsLeafDisc F U u A := by

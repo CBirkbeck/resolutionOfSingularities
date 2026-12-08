@@ -61,6 +61,7 @@ theorem isGaussTuple_scaledParameter (Y : PushedValuation X) : IsGaussTuple (nor
   · funext i; simp [scaledParameter, div_eq_mul_inv]; ring
   · funext i; simp [radius, nnnorm_gaussVariable Y]
 
+omit [CompleteSpace Ω] in
 theorem norm_scaledParameter (Y : PushedValuation X) (i : Fin X.e) : ‖scaledParameter Y i‖ = radius Y := (norm_eq_and_le_of_isGaussTuple (isGaussTuple_scaledParameter Y)).1 i
 
 theorem norm_scaledParameter_le_one (Y : PushedValuation X) (i : Fin X.e) : ‖scaledParameter Y i‖ ≤ 1 := by

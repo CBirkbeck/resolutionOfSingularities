@@ -80,6 +80,7 @@ theorem norm_coeff_le_norm_eval_extensionBasis (hPB : OrthonormalPBasisTransfer.
   rw [he]
   exact h
 
+omit [CompleteSpace KK] in
 theorem isResiduallyTrivialIsometry_simpleRootSetup (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc)
     (hm : g.Monic) (hg1 : ∀ i, ‖g.coeff i‖ ≤ 1) (hg0 : aeval θ g = 0)
     (hgd : ‖aeval θ (derivative g)‖ = 1) (γ : Z.compositum ≃+* Z.compositum)

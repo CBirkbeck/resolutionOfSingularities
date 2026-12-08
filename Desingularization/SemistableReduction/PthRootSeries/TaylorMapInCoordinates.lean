@@ -66,6 +66,7 @@ noncomputable def taylorMap (hJ : Desingularization.NonarchimedeanAnalysis.Polyd
     rw [algebraMap_eq_C_C, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
       Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried_C, MvPowerSeries.subst_C]
 
+omit [IsUltrametricDist P] in
 lemma taylorMap_apply (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     taylorMap hJ f = subst (taylorInverseCoords β) (Desingularization.NilpotentDerivations.OrderIdeals.taylorCurried f) := rfl
 

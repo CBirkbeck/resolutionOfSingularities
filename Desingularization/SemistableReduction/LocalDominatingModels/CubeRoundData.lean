@@ -88,6 +88,7 @@ theorem isPrincipalAtCenter_refinedTargetIdeal (M : CubeRoundData A B i T N ν I
   have hloc := M.round.set.loc
   exact ⟨R, hR, Cc.cn.pr_up hloc.st.1 M.ext.1.1 (hloc.op.1 hz) hR.1 hd (hJ z hz)⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_link_and_isOverWall_of_isRestriction (M : CubeRoundData A B i T N ν I a b) (hcube : IsOneVariableCube A B i T N) (hI : A.IsStable I) (ha : A.IsStable a) (hb : A.IsStable b)
     {w : A.Point} (hw : w ∈ A.F.link)
     (hO : A.ModelBoundsTaylorNorm M.s a w ∧ A.ModelBoundsTaylorNorm M.s b w ∧ maxDerivNorm A.F M.s I (ν + 1) w = ballSup A.F M.s I 1 w)

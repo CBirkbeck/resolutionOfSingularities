@@ -91,6 +91,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact h hx
   · exact ((notMem_vanishingPrime_iff_isUnitIn Q h b).1 hb).2.2
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.isUnitIn_support_iff_isUnitIn_localizedSupport (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) {x : K} (hx : x ∈ localizedSupport Q h) :
     IsUnitIn Q.R x ↔ IsUnitIn (localizedSupport Q h) x := by
   constructor

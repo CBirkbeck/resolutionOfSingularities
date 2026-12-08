@@ -82,6 +82,7 @@ omit [IsUltrametricDist Q] in
 lemma isBdd_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs H) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst (negNoneSubst (Q := Q)) H) :=
   ⟨Desingularization.NonarchimedeanAnalysis.supNorm H, fun d => by rw [norm_coeff_subst_negNoneSubst]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hH d⟩
 
+omit [IsUltrametricDist Q] in
 lemma supNorm_subst_negNoneSubst {H : MvPowerSeries (Option α) Q} (hH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs H) : Desingularization.NonarchimedeanAnalysis.supNorm (subst (negNoneSubst (Q := Q)) H) = Desingularization.NonarchimedeanAnalysis.supNorm H := by
   refine le_antisymm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) fun d => ?_) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) fun d => ?_)
   · rw [norm_coeff_subst_negNoneSubst]

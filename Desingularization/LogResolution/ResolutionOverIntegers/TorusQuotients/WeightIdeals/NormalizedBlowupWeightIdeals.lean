@@ -48,6 +48,7 @@ theorem one_mem_weightIdealProduct {T : K''} {R : Subalgebra k K''} (hT : IsUnit
       have := Submodule.smul_mem (Submodule.span R _) (⟨_, hu.2.2⟩ : R) hp
       rwa [Subalgebra.smul_def, smul_eq_mul, inv_mul_cancel₀ hu.2.1] at this
 
+omit [Algebra k K'] [IsScalarTower k K' K''] in
 theorem eq_of_mem_normalizedBlowup_of_isUnitIn (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) {E R R'' : Subalgebra k K''} (hch : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart E) (hR : R ∈ spec E)
     {T : K''} {r : ℕ} (hR'' : R'' ∈ normalizedBlowup {R} (weightIdealRangeProduct (K' := K') T r)) (hT : IsUnitIn R T) : R'' = R := by
   obtain ⟨R₀, hR₀, j, hjI, hj0, N, hN, hRN, hdom⟩ := hR''

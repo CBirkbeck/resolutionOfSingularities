@@ -73,6 +73,7 @@ theorem monomial_pow_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeig
   convert h3 using 1
   simp [toQuotientAway, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow]
 
+omit [Fact (Nat.Prime p)] in
 theorem naturalEquation_isHomogeneousElem : SetLike.IsHomogeneousElem (awayLastWeightGrading D M₀) (toQuotientAway D M₀ D.G.FFn) := ⟨_, toQuotientAway_mem D M₀ D.hFFn0⟩
 
 theorem truncationIdealAway_isHomogeneous : (truncationIdealAway D M₀).IsHomogeneous (awayLastWeightGrading D M₀) := by
@@ -95,6 +96,7 @@ instance instIsNoetherianRingOrbitRing : IsNoetherianRing (OrbitRing D M₀) := 
   have : IsNoetherianRing D.S₁ := D.G.noeth
   infer_instance
 
+omit [Fact (Nat.Prime p)] in
 theorem toOrbitRing_mem {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) : toOrbitRing D M₀ z ∈ orbitRingGrading D M₀ (l (Fin.last j)) :=
   map_mem_imageGrading _ _ (toQuotientAway_mem D M₀ hz)
 

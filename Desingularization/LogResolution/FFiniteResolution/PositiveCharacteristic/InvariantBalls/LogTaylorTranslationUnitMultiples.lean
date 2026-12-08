@@ -63,6 +63,7 @@ theorem isUnitMultiple_zpow (hSA : PowerSeriesMapProperties k) {S : Subalgebra k
 theorem laurentMonomial_eq_prod_zpow {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e a = ∏ i, (e i : K) ^ a i := by
   simp [LogCharts.laurentMonomial]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isUnitMultiple_laurentMonomial (hSA : PowerSeriesMapProperties k) {S : Subalgebra k K} {τ : PowerSeriesHom k K σ} {r : ℕ} (e : Fin r → Kˣ)
     (he : ∀ i, IsUnitMultiple (S : Set K) τ (e i)) (a : Fin r → ℤ) : IsUnitMultiple (S : Set K) τ (LogCharts.laurentMonomial e a) := by
   rw [laurentMonomial_eq_prod_zpow]

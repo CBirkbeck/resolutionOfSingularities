@@ -347,6 +347,7 @@ theorem isLocalization_of_forall_eq_div (B : Subalgebra S K) (hfrac : ∀ g : K,
     have : x = y := Subtype.ext h
     rw [this]
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_smul_differentialDefectSubalgebra_eq_zero (hTc : ∀ g, MvPowerSeries.constantCoeff (T g) = g)
     (hτ : ∀ i, T (τ i) = MvPowerSeries.C (τ i) + MvPowerSeries.X i)
     (hdec : ∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p)

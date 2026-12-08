@@ -43,8 +43,10 @@ noncomputable def liftSeminorm (e : ClosedEmbedding F FY) {RY : Subalgebra k KY}
 variable (e : ClosedEmbedding F FY) {RY : Subalgebra k KY} (hle : RY ≤ e.η) (hl : IsLocalSubalgebra RY)
     {w : LocalSeminorm k K} (himg : imageSubalgebra e RY = w.R)
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem liftSeminorm_point : (liftSeminorm e hle hl w himg).R = RY := rfl
 
+omit [FaithfulSMul k K] [FaithfulSMul k KY] in
 theorem liftSeminorm_toFun (x : e.η) (hx : (x : KY) ∈ RY) : (liftSeminorm e hle hl w himg).v (x : KY) = w.v (e.ρ x) := by
   simp only [liftSeminorm, dite_eq_left hx]
 

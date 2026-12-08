@@ -77,6 +77,7 @@ def gaussPointSupport (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) (T : K') (h
     · rw [evalAt_C, evalAt_one, div_one]
       simp [IsScalarTower.algebraMap_apply k K K']
 
+omit [Algebra k K'] [IsScalarTower k K K'] in
 theorem gaussNorm_div_eq_of_evalAt_div_eq (w : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) {T : K'} (hT : Transcendental K T)
     {P₁ Q₁ P₂ Q₂ : (w.R)[X]}
     (h₁ : gaussNorm w t Q₁ ≠ 0) (h₂ : gaussNorm w t Q₂ ≠ 0) (h : evalAt w T P₁ / evalAt w T Q₁ = evalAt w T P₂ / evalAt w T Q₂) :

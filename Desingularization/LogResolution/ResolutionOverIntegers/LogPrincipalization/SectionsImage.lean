@@ -70,6 +70,7 @@ omit [FaithfulSMul k K] in
 theorem sectionsToField_mem_point {U : S.Opens} {x : S} (hx : x ∈ U) (a : Γ(S, U)) : sectionsToField M U (genericPoint_mem hx) a ∈ M.point x :=
   (mem_point M).2 ⟨_, stalkToField_germ M x U hx a⟩
 
+omit [FaithfulSMul k K] in
 theorem sectionsImage_le_point {U : S.Opens} {x : S} (hx : x ∈ U) : sectionsImage M U (genericPoint_mem hx) ≤ M.point x := by
   rintro y ⟨a, rfl⟩; exact sectionsToField_mem_point M hx a
 
@@ -112,6 +113,7 @@ theorem inv_sectionsToField_mem_point (y : PrimeSpectrum Γ(S, U)) (hy : hU.from
   rw [map_mul, map_one, stalkToField_germ] at this
   exact (inv_eq_of_mul_eq_one_right this).symm
 
+omit [FaithfulSMul k K] in
 theorem mem_span_sectionsImage_of_forall_mem_spanIn (hη : genericPoint S ∈ U) {T : Set K} {r : K}
     (h : ∀ x (hx : x ∈ U), r ∈ spanIn (M.point x) T) : r ∈ Submodule.span (sectionsImage M U hη) T := by
   set N := Submodule.span (sectionsImage M U hη) T

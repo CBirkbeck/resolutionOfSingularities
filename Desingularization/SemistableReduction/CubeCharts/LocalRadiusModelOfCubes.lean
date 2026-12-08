@@ -43,6 +43,7 @@ end AdjoinedVariables
 open Desingularization.SemistableReduction.CubeTranslations.AdjoinedVariables
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsLocalRadiusModelUpToDim_of_cubeConclusions (n : ℕ) (h1 : CubeConclusionOfInvariantUnderUnitBall k) (h2 : CubeConclusionOfNotInvariantUnderUnitBall k n) (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k)
     (hC : Cubes.NormCalculus k) (hG : CubeGaussPoints k) (hRho : RhoCriteria k) (hGaussPointUnique : BallPresentations.GaussPointUnique k) (hGaussPointSeparation : BallPresentations.GaussPointSeparation k) :
     Cubes.ExistsLocalRadiusModelUpToDim k n := by

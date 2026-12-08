@@ -41,6 +41,7 @@ theorem algebraMap_mem_localizationAt_adjoinCoords (R : Subalgebra Λ K) (w : Fi
     algebraMap K K₁ a ∈ localizationAt (JouanolouTrick.adjoinCoords R w) P :=
   Algebra.subset_adjoin (Or.inl (algebraMap_mem_adjoinCoords R w ha))
 
+omit [FaithfulSMul Λ K₁] in
 theorem isNoetherianRing_and_extendsToRegularSystem_localizationAt (R : Subalgebra Λ K) [IsLocalRing R] [IsNoetherianRing R] (w : Fin M → K₁)
     (hw : AlgebraicIndependent K w) (P : Ideal (JouanolouTrick.adjoinCoords R w)) [hP : P.IsPrime]
     (hPm : ∀ (a : K) (ha : a ∈ R), (⟨algebraMap K K₁ a, algebraMap_mem_adjoinCoords R w ha⟩ : JouanolouTrick.adjoinCoords R w) ∈ P ↔

@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetheria
 variable {S : EmbeddedPointData.{u} Λ p e t} {XT : BlowupTorsorTower S} {j : ℕ} {H : BundledBoundaryVariety.{u} Λ p t j}
 variable {ym : EquivariantMapToProductAffineSpace S H} {xm : TowerGenericPoint XT H} {w₀ : LocalSeminorm Λ S.K} {w' : LocalSeminorm Λ (XT.KT j)} {wH : LocalSeminorm Λ H.K}
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
 theorem one_mem_boundaryIdeal_of_mem_lifts (hag : AgreeOnGenericPoint ym xm) (hw' : w' ∈ XT.lifts j w₀) (hov : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.PointOverResidue xm.η xm.ρ wH w') (hwH : wH.R ∈ H.F.X)
     (hw₀ : w₀.R ∈ S.F.X) (h1 : (1 : S.K) ∈ S.F.π w₀.R) : (1 : H.K) ∈ H.F.π wH.R := by
   obtain ⟨RY1, hY1, hle1, hm1⟩ := ym.dom wH.R hwH

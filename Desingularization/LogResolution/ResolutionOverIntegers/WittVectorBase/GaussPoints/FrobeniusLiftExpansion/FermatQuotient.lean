@@ -104,6 +104,7 @@ omit [IsDomain Λ] [CharZero Λ] in
 theorem expandMap_sub_pow_mem (a : MvPolynomial (Fin N) Λ) : expandMap (N := N) p φ a - a ^ p ∈ Q := by
   rw [← mul_fermatQuotient hF a]; exact Q.mul_mem_right _ hpQ
 
+omit [IsDomain Λ] [CharZero Λ] in
 theorem expandMap_mem_of_mem {a : MvPolynomial (Fin N) Λ} (ha : a ∈ Q) : expandMap (N := N) p φ a ∈ Q := by
   have h1 := expandMap_sub_pow_mem hF Q hpQ a
   have h2 : a ^ p ∈ Q := Q.pow_mem_of_mem ha _ hp.out.pos

@@ -73,6 +73,7 @@ theorem monomialSpanSupMaxPow_le (I : Ideal A) (n : ℕ) : S.monomialSpanSupMaxP
 
 variable [IsNoetherianRing A]
 
+omit [IsNoetherianRing A] in
 theorem sup_maximalIdeal_pow_le_monomialSpanSupMaxPow_sup (hA : S.ExistsApproxConstantLift) (I : Ideal A) (hI : ∀ N, ∀ f ∈ I, S.D N f ∈ I) (n : ℕ) :
     ∀ j ≤ n, I ⊔ maximalIdeal A ^ n ≤ S.monomialSpanSupMaxPow I n ⊔ maximalIdeal A ^ j := by
   classical

@@ -94,6 +94,7 @@ lemma tsumEval_mul {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTe
   change ∑' K, PowerSeries.coeff K (f * g) * t ^ K = (∑' n, F n) * ∑' n, G n
   rw [e]; exact tsum_congr e2
 
+omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma tsumEval_one (t : P) : tsumEval t (1 : PowerSeries P) = 1 := by simpa using tsumEval_C (1 : P) t
 
 omit [CompleteSpace P] in

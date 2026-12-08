@@ -79,6 +79,7 @@ lemma gaussNorm_le_norm_eval₂_mul_of_isGaussPoint (hι : ∀ x, ‖ι x‖ = �
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] [CompleteSpace Q] in
 lemma inv_eval₂_mem_polynomialClosure_of_norm_lt_roots (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q} (H : P[X])
     (hr : ∀ z ∈ H.roots, ‖t‖ < ‖z‖) : (H.eval₂ ι t)⁻¹ ∈ polynomialClosure ι t := by
   have e := congrArg (fun W : P[X] => W.eval₂ ι t) (eq_C_leadingCoeff_mul_prod_roots H)

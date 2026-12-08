@@ -18,6 +18,7 @@ omit [IsLocalRing Λ] in
 theorem faceExponentMap_eq_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') : faceExponentMap κ x = κ (toSpan h) := by
   simp [faceExponentMap, h]
 
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem coe_faceUnitOfExponent_of_mem {x : Fin r → ℤ} (h : x ∈ unitFaceOfLocalization A' P' e Q') :
     (faceUnitOfExponent hA' hP' T hQQ' κ sec hker hκs x : K) = unitMonomial e (x - (sec (faceExponentMap κ x) : Fin r → ℤ)) := by
   rw [faceExponentMap_eq_of_mem κ h]; simp [faceUnitOfExponent, h]

@@ -20,6 +20,7 @@ theorem spanIn_subset_nonUnitsIn_of_one_not_mem {O : Subalgebra k K} {S : Set K}
   rw [e]
   exact Submodule.smul_mem (Submodule.span O S) _ hx
 
+omit [FaithfulSMul k K] in
 theorem spanIn_subset_nonUnitsIn_of_isLocalSubalgebra {O : Subalgebra k K} (hO : IsLocalSubalgebra O) {S : Set K} (hS : S ⊆ nonUnitsIn O) :
     spanIn O S ⊆ nonUnitsIn O := by
   intro x hx

@@ -155,6 +155,7 @@ lemma coeffNormLeOne_nonlinearPart {E : σ → MvPowerSeries σ K} {A : Matrix �
     (hA : ∀ m l, ‖A m l‖ ≤ 1) (m : σ) : CoeffNormLeOne (nonlinearPart E A m) :=
   coeffNormLeOne_sub (hE m) (coeffNormLeOne_sum _ _ fun l _ => coeffNormLeOne_smul (hA m l) (coeffNormLeOne_X l))
 
+omit [DecidableEq σ] in
 lemma coeffNormLeOne_newtonIterate {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}
     (hE0 : ∀ m, constantCoeff (E m) = 0) (hE1 : ∀ m l, coeff (Finsupp.single l 1) (E m) = A m l)
     (hE : ∀ m, CoeffNormLeOne (E m)) (hB : ∀ m l, ‖B m l‖ ≤ 1) : ∀ k m, CoeffNormLeOne (newtonIterate E A B k m)

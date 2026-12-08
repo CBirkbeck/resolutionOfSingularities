@@ -55,6 +55,7 @@ theorem algebraicIndependent_append_of_isGaussTuple {K₀ L : IntermediateField 
   funext i
   refine Fin.addCases (fun i => ?_) (fun i => ?_) i <;> simp
 
+omit [IsUltrametricDist Ω] in
 theorem trdeg_sup_adjoinTuple_finite {M₀ F L : IntermediateField k Ω} (hM : Algebra.trdeg k M₀ < Cardinal.aleph0)
     (hF : Algebra.EssFiniteType k F) (hL : Algebra.EssFiniteType k L) {N e : ℕ} (a : Fin N → Ω) (x : Fin e → Ω) :
     Algebra.trdeg k (M₀ ⊔ adjoinTuple (adjoinTuple F a) x ⊔ L : IntermediateField k Ω) < Cardinal.aleph0 := by

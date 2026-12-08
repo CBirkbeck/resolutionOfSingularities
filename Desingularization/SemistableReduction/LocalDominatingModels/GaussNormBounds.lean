@@ -99,6 +99,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem taylorBalls_of_familyResults (L : LocalAlgebraInputs k) (FC : FamilyResults k) : BallFamilies.LogChartBallPresentationProperties k :=
   BallFamilies.taylorBall_of_logChartTaylor k L.taylorPt L.sepBasis L.monoForm L.chartTaylor L.chartGood L.base FC.keep FC.hDeformationExtension
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_logCoordinates_of_isBallPresentation (L : LocalAlgebraInputs k) (FC : FamilyResults k) (i : K →ₐ[k] K') (π : Desingularization.LogRegularModels.IdealSheaf k K) {y : Subalgebra k K}
     (hy : BirationalAlgebra.IsPoint y) {T : K'} {p : LocalPresentation k K'} (hp : IsBallPresentation i π y ![T] T p) :
     ∃ (c : Desingularization.LogRegularModels.LogCoordinates y (π y)) (τ₀ : K →ₐ[k] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K)

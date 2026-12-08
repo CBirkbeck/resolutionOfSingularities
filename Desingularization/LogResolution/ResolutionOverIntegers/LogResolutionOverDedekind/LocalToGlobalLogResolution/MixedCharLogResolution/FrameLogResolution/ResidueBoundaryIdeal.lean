@@ -33,6 +33,7 @@ theorem comap_residueBoundaryIdeal (l : Fin d.C.r) :
   rw [e, Ideal.comap_map_of_surjective _ d.residueHom_surjective, ← RingHom.ker_eq_comap_bot, d.ker_residueHom_eq_span, Set.image_pair,
     Ideal.span_insert, sup_comm]
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem residueBoundaryIdeal_isPrime (l : Fin d.C.r) : (d.residueEquationIdeal l).IsPrime := by
   have hP := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isPrime_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim {d.i, l}
   rw [← d.comap_residueBoundaryIdeal l] at hP

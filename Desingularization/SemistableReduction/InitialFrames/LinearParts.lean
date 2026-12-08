@@ -49,6 +49,7 @@ lemma coeff_single_one_subst {ρ : Fin m → Desingularization.NonarchimedeanAna
       rw [show (d.prod fun s e => ρ s ^ e) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ d from rfl,
         coeff_single_one_monomialSubst_eq_zero h0 d b (fun a h => hne a h.symm), smul_zero])
 
+omit [IsUltrametricDist P] in
 lemma linearPart_subst {σ τ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (σ a) = 0) :
     linearPart (fun l => subst σ (τ l)) = linearPart τ * linearPart σ := by
   ext l b
@@ -79,6 +80,7 @@ lemma isIntegral_subst {ρ : Fin m → Desingularization.NonarchimedeanAnalysis.
   have hA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 ρ := fun a => ⟨hi a, by rw [h0, norm_zero]⟩
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_iff_isCoeffBoundedPow.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isCoeffBoundedPow_comp hA le_rfl zero_le_one zero_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasIntegralCoeffs_iff_isCoeffBoundedPow.1 hf))
 
+omit [IsUltrametricDist P] in
 lemma linearPart_eq_one_of_eq_subst {F ρ : Fin m → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P} (h0 : ∀ a, constantCoeff (ρ a) = 0)
     (hF : ∀ l, F l = subst ρ (F l)) (hdet : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian F) ≠ 0) : linearPart ρ = 1 := by
   have hA : linearPart F * 1 = linearPart F * linearPart ρ := by

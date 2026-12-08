@@ -41,6 +41,7 @@ theorem exists_eq_div_of_mem_residueSubalgebra_localizationAt {A : Subalgebra k 
   have hxe : x = ⟨(a : K) / s, by rw [← e]; exact x.2⟩ := Subtype.ext e
   exact ⟨a, s, hs, hsR, hsO, by rw [hxe, map_div_of_isUnitIn (hAO a.2) hsO]⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_prime_localizationAt_eq_residueSubalgebra (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O) {P : Ideal A} (hP : P.IsPrime)
     (hRO : localizationAt A P ≤ O) {B : Subalgebra k KH} (hAB : residueSubalgebra O ρ A ≤ B) (hBR : B ≤ residueSubalgebra O ρ (localizationAt A P)) :
     ∃ Q : Ideal B, Q.IsPrime ∧ localizationAt B Q = residueSubalgebra O ρ (localizationAt A P) := by

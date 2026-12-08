@@ -57,6 +57,7 @@ theorem spanIn_spanIn {R E : Subalgebra Λ K} (h : R ≤ E) (T : Set K) :
   · exact spanIn_subset_spanIn (AwayLocalization.spanIn_mono h T)
   · exact spanIn_subset_spanIn (fun x hx => mem_spanIn_of_mem (mem_spanIn_of_mem hx))
 
+omit [FaithfulSMul Λ K] in
 theorem localizationAt_le_localizationAt_iff {A : Subalgebra Λ K} {p P : Ideal A} (hp : p.IsPrime) (hP : P.IsPrime) :
     localizationAt A p ≤ localizationAt A P ↔ P ≤ p := by
   constructor
@@ -90,6 +91,7 @@ theorem idealSet_subset {A : Subalgebra Λ K} (P : Ideal A) : idealSet P ⊆ (A 
   rintro _ ⟨a, _, rfl⟩
   exact a.2
 
+omit [FaithfulSMul Λ K] in
 theorem mem_of_mem_spanIn_of_isLocalizationOf {A R : Subalgebra Λ K} (hAR : IsLocalizationOf A R) {P : Ideal A} (hP : P.IsPrime)
     (hU : ∀ s : A, IsUnitIn R s → s ∉ P) {a : A} (ha : (a : K) ∈ spanIn R (idealSet P)) : a ∈ P := by
   obtain ⟨b, hbA, hbU, hb⟩ := (NormalAffineChart.mem_span_iff_of_isLocalizationOf hAR).1 ha

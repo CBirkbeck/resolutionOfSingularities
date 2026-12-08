@@ -23,6 +23,7 @@ structure OrthonormalFlagBasis (S : SimpleRootSetup K) (N : ℕ) where
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem basis_mem (i : Fin N) : W.w i ∈ S.compositumClosureAdjoinRoot := by
   rw [W.wdef]
   exact Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (S.perfectSubfield_le_compositumClosureAdjoinRoot (W.aP i l))
@@ -65,6 +66,7 @@ end OrthonormalFlagBasis
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeff_mem (i l : Fin N) : W.a i l ∈ S.compositumClosureAdjoinRoot := S.perfectSubfield_le_compositumClosureAdjoinRoot (W.aP i l)
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem gen_mem (l : Fin N) : W.h' l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (W.hL l))

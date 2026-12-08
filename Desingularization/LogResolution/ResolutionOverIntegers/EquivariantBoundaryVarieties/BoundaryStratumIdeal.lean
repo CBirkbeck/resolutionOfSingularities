@@ -37,6 +37,7 @@ include hS
 omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
 theorem maximalIdealGenerators_inl_eq_boundaryEquation : (fun i => maximalIdealGenerators C (boundaryEquation_mem C hS) (Sum.inl i)) = (fun i => (⟨C.boundaryEquation i, boundaryEquation_mem C hS i⟩ : R)) := rfl
 
+omit [FaithfulSMul k K] in
 theorem monomialIdeal_inter (E E' : Set (Fin C.r → ℕ)) (hE : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUpperSet E) (hE' : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUpperSet E') :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation E ∩ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation E' = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation (E ∩ E') := by
   have hx := boundaryEquation_mem C hS
@@ -63,6 +64,7 @@ theorem monomialIdeal_inter (E E' : Set (Fin C.r → ℕ)) (hE : Desingularizati
       monomialIdeal_mono (fun i => (⟨C.boundaryEquation i, hx i⟩ : R)) (E := E ∩ E') (F := E') Set.inter_subset_right hy
     exact ⟨(mem_spanIn_iff _ _).mpr ⟨y, h1, e⟩, (mem_spanIn_iff _ _).mpr ⟨y, h2, e⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem monomialIdeal_colon_monomial (E : Set (Fin C.r → ℕ)) (a : Fin C.r → ℕ) (hE : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUpperSet E) :
     {f | f ∈ R ∧ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation a * f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation E} = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {b | b + a ∈ E} := by
   have hx := boundaryEquation_mem C hS
@@ -86,6 +88,7 @@ theorem monomialIdeal_colon_monomial (E : Set (Fin C.r → ℕ)) (a : Fin C.r �
     rw [monomialIdeal_eq_spanIn_image_monomial hx E, ← coe_monomial hx a, ← Subalgebra.coe_mul]
     exact (coe_mem_spanIn_iff _ _).mpr (monomial_mul_mem_monomialIdeal_of_mem_preimage_add (fun i => (⟨C.boundaryEquation i, hx i⟩ : R)) (E := E) a hy)
 
+omit [FaithfulSMul k K] in
 theorem boundaryStratumIdeal_isPrime (S : Set (Fin C.r)) : (1 : K) ∉ boundaryStratumIdeal R C.boundaryEquation S ∧
     ∀ f ∈ R, ∀ g ∈ R, f * g ∈ boundaryStratumIdeal R C.boundaryEquation S → f ∈ boundaryStratumIdeal R C.boundaryEquation S ∨ g ∈ boundaryStratumIdeal R C.boundaryEquation S := by
   have hx := boundaryEquation_mem C hS

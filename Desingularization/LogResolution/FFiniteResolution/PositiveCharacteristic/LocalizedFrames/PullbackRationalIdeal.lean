@@ -52,6 +52,7 @@ theorem logNorm_variableRationalIdeal_eq_restrictPoint {S T : Finset Variable} (
     logNorm (variableRationalIdeal L Fm C Y v (h hv)) w = logNorm (variableRationalIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_variableRationalIdeal L Fm C, logNorm_variableRationalIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdeal (Y.A S)) (v : Variable) (hv : v ∈ S) :
     dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (variableRationalIdeal L Fm C Y v hv) := by
   intro w hw

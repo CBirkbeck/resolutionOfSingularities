@@ -58,6 +58,7 @@ omit [IsUltrametricDist P] in
 lemma tupleComp_idTuple (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : tupleComp τ idTuple = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X τ m
 
+omit [IsUltrametricDist P] in
 lemma idTuple_tupleComp (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : tupleComp idTuple τ = τ := by
   funext m; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self (τ m)
 

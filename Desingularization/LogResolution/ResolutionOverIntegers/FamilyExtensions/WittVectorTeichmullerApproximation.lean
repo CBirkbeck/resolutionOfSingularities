@@ -120,6 +120,7 @@ theorem le_max_wittDigitNorm {z : WittVector p K} {t c : ℝ} (h : ∀ a, teichm
     · exact h1
     · exact absurd h1 (not_le.mpr htc')
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_add_le_max (x y : WittVector p K) : wittDigitNorm p V (x + y) ≤ max (wittDigitNorm p V x) (wittDigitNorm p V y) := by
   apply le_max_wittDigitNorm; intro a ha
   rw [max_comm]; apply le_max_wittDigitNorm; intro b hb
@@ -127,6 +128,7 @@ theorem wittDigitNorm_add_le_max (x y : WittVector p K) : wittDigitNorm p V (x +
   · exact (wittDigitNorm_le_of_teichmuller_dvd (dvd_add (dvd_trans (teichmuller_dvd_teichmuller_of_norm_le hab) ha) hb)).trans (le_max_left _ _)
   · exact (wittDigitNorm_le_of_teichmuller_dvd (dvd_add ha (dvd_trans (teichmuller_dvd_teichmuller_of_norm_le hab) hb))).trans (le_max_right _ _)
 
+omit [IsDomain K] [CharP K p] [PerfectRing K p] in
 theorem wittDigitNorm_mul_le (x y : WittVector p K) : wittDigitNorm p V (x * y) ≤ wittDigitNorm p V x * wittDigitNorm p V y := by
   apply le_mul_wittDigitNorm (wittDigitNorm_nonneg x); intro b hb
   rw [mul_comm (wittDigitNorm p V x)]

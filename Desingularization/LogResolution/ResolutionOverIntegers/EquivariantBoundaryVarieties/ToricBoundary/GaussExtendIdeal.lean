@@ -79,6 +79,7 @@ noncomputable def gaussExtendIdeal (I : Ideal R) : Submodule (gaussPoint (j := j
     show evalPolynomial R c / evalPolynomial R d * (evalPolynomial R a / evalPolynomial R b) = _
     rw [map_mul, map_mul, div_mul_div_comm]
 
+omit [FaithfulSMul k K] in
 theorem mem_ideal_of_algebraMap_mem_spanIn_gaussPoint (I : Ideal R) (x : R)
     (h : algebraMap K (RationalFunctionField K j) (x : K) ∈
       spanIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' (I : Set R)))) : x ∈ I := by

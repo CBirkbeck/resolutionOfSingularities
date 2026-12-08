@@ -37,6 +37,7 @@ abbrev boundaryCoord (l : Fin d.C.r) : d.R := d.regularParameters (Sum.inl l)
 omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem coe_boundaryCoord (l : Fin d.C.r) : ((boundaryCoord d l : d.R) : K) = d.C.boundaryEquation l := rfl
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryGenerator_eq_unit_mul_prod_pow : ∃ bn : Fin d.C.r → ℕ, bn d.i = 0 ∧ ∃ uB : d.R, IsUnit uB ∧
     (⟨d.g, d.boundaryGenerator_mem_point⟩ : d.R) = uB * ∏ l, boundaryCoord d l ^ bn l := by
   have hgU := isUnitIn_component_of_pullback_eq_span h d.hRW d.hRO d.hg
@@ -81,10 +82,12 @@ section
 variable {p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] {K : Type u} [Field K] [Algebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K] [FaithfulSMul (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K]
   {h : ComponentSetting p K} [TrivialAlgebraCondition (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) h.KH] (d : TraceLocalData h)
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem span_boundaryCoord_isPrime (l : Fin d.C.r) : (Ideal.span {boundaryCoord d l}).IsPrime := by
   have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.isPrime_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim {l}
   rwa [Set.image_singleton] at this
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem boundaryCoord_notMem_span_of_ne {l m : Fin d.C.r} (hml : m ≠ l) : boundaryCoord d m ∉ Ideal.span {boundaryCoord d l} := by
   have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal.notMem_span_image_comp_inl d.regularParameters d.coordinates_mem_maximalIdeal d.span_range_coordinates_eq_maximalIdeal d.C.dim (S := {l}) (i := m) (by simpa using hml)
   rwa [Set.image_singleton] at this

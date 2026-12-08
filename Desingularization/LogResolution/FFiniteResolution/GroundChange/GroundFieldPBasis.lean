@@ -221,6 +221,7 @@ theorem norm_aeval_unitGenerators (Q : MvPolynomial (Fin D.d) D.κ) (hQ : Q ≠ 
   rw [he, hn, valueMonomial]
   simp [h0]
 
+omit [IsUltrametricDist E] in
 theorem norm_eq_one_of_mem_groundField {f : E} (hf : f ∈ D.groundField) (hf0 : f ≠ 0) : ‖f‖ = 1 := by
   obtain ⟨a, ha, b, hb, rfl⟩ := Subfield.mem_closure_iff.1 hf
   obtain ⟨P, rfl⟩ := D.closure_residueSubfield_unitGenerators_le_range ha

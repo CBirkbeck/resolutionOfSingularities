@@ -35,6 +35,7 @@ theorem gradingProperties : GradingProperties k := gradingProperties_of_subalgeb
 omit [Desingularization.PerfectBaseField k] in
 theorem normalVarietyProperties : NormalVarietyProperties k := normalVarietyProperties_of_gradingProperties k (subalgebraSpectrumProperties k) (gradingProperties k)
 theorem normalizationFinite : NormalizationFinite k := Desingularization.SemistableReduction.BirationalAlgebra.normalizationFinite k
+omit [Desingularization.PerfectBaseField k] in
 theorem idealSheafAxioms : CoherentIdealProperties k := coherentIdealProperties_of_normalVarietyProperties (subalgebraSpectrumProperties k) (gradingProperties k) (normalVarietyProperties k)
 omit [Desingularization.PerfectBaseField k] in
 theorem integralClosureAxioms : IntegralClosureProperties k := integralClosureProperties_of_subalgebraSpectrumProperties k (subalgebraSpectrumProperties k)
@@ -50,6 +51,7 @@ theorem integralClosureInvariant : IntegralClosureInvariant k := integralClosure
 omit [Desingularization.PerfectBaseField k] in
 theorem valuationPointAxioms : SeminormPointProperties k := seminormPointProperties_of_integralClosureProperties k (integralClosureAxioms k)
 theorem normalizedBlowupProperties : NormalizedBlowupProperties k := normalizedBlowupProperties_of_seminormPointProperties k (subalgebraSpectrumProperties k) (normalVarietyProperties k) (idealSheafAxioms k) (integralClosureAxioms k) (normalizedBlowupChartDescription k) (valuationPointAxioms k)
+omit [Desingularization.PerfectBaseField k] in
 theorem closureExtensionProperties : ClosureExtensionProperties k := closureExtensionProperties_of_gradingProperties k (subalgebraSpectrumProperties k) (gradingProperties k) (normalVarietyProperties k)
 theorem normalizedBlowupComp : NormalizedBlowupComp k :=
   Desingularization.SemistableReduction.BirationalAlgebra.normalizedBlowupComp k (subalgebraSpectrumProperties k) (normalVarietyProperties k) (idealSheafAxioms k) (integralClosureAxioms k) (normalizedBlowupChartDescription k) (normalizedBlowupProperties k) (closureExtensionProperties k)

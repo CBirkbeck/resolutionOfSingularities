@@ -55,6 +55,7 @@ theorem cubeCoordinate_ne_zero (L : LocalAlgebraInputs k) (Fm : CubeTorusBallPro
 def integralClosureMulMonomialPow (B : LocalizedFrame k) {ι : Type} [Fintype ι] (Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K) (v : ι → B.K) (n : ℕ) : Desingularization.LogRegularModels.IdealSheaf k B.K :=
   BirationalAlgebra.integralClosureIdeal (mulIdeal Ξ (principalIdeal ((∏ t, v t) ^ n)))
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isCoherentIdeal_integralClosureMulMonomialPow (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (FC : FamilyResults k) (C : NormCalculus k) (hc : IsCube A B i v N) {Ξ : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hΞ : B.IsStable Ξ) (n : ℕ) : Desingularization.LogRegularModels.IsCoherentIdeal B.space (integralClosureMulMonomialPow B Ξ v n) ∧ B.F.G.IsInvariantIdeal B.space (integralClosureMulMonomialPow B Ξ v n) ∧
       ∀ R'' ∈ B.space, ∀ p', BallFamilies.IsMember B.c R'' p' → BallFamilies.PreservesCoeffs p'.τ (integralClosureMulMonomialPow B Ξ v n R'') := by

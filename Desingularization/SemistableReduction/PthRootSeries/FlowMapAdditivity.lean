@@ -72,6 +72,7 @@ section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E] {p : ℕ} [hp : Fact p.Prime] [CharP E p]
   {n : ℕ}
 
+omit [IsUltrametricDist E] in
 theorem coeff_flowMap_coeff_flowMap_eq_choose_mul (T : E →+* MvPowerSeries (Fin n) E) (hT0 : ∀ x, constantCoeff (T x) = x)
     (u : Fin n → E) (hu : ∀ m, T (u m) = C (u m) + X m)
     (hdec : ∀ x : E, ∃ a : (Fin n → Fin p) → E, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)

@@ -21,6 +21,7 @@ theorem evalAtT_mem_spanIn_nonUnitsIn (a : η[X]) (ha : ∀ i, ρ (a.coeff i) = 
   rw [Subalgebra.smul_def] at this
   simpa [mul_comm] using this
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem nonUnitsIn_localizationAtResidueKernel (hB : ChartAxioms Λ) [FaithfulSMul Λ K'] (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K))
     (hT₁ : Transcendental L T₁) :
     nonUnitsIn (localizationAtResidueKernel η T ρ T₁ hT) = spanIn (localizationAtResidueKernel η T ρ T₁ hT) ((algebraMap K K') '' nonUnitsIn η) := by
@@ -47,6 +48,7 @@ theorem nonUnitsIn_localizationAtResidueKernel (hB : ChartAxioms Λ) [FaithfulSM
     · rw [← e]; exact evalAtT_mem_localizationAtResidueKernel η T ρ T₁ hT _
     · rw [← e]; apply not_isUnitIn_localizationAtResidueKernel η T ρ T₁ hT; rw [residueEvalAtT_C, (hρ _).2 hzu, map_zero]
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem comapBase_localizationAtResidueKernel (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K)) (hT₁ : Transcendental L T₁) :
     comapBase (K := K) (localizationAtResidueKernel η T ρ T₁ hT) = η := by
   ext z

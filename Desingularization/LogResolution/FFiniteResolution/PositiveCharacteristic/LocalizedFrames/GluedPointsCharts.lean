@@ -20,6 +20,7 @@ theorem near_of_mem_interior (P : A.Point → Prop) (S : Set (NormalizedTube A))
     (h : u ∈ interior S) : IsEventuallyOnNormalizedTube A.F P u.1 :=
   (near_iff_mem_interior P u).2 (interior_mono (fun z hz => hSP z hz) h)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem log_sub_le_mul_iff_logNorm_sub_le (L : CommutativeAlgebraHypotheses k) (a b : StableRationalIdeal A) (w : NormalizedTube A) (y : ℝ) :
     A.logIdealNorm (powIdeal a.1.1 b.1.2) w.1 - A.logIdealNorm (powIdeal b.1.1 a.1.2) w.1 ≤ y * ((a.1.2 * b.1.2 : ℕ) : ℝ) ↔
       logNorm a w - logNorm b w ≤ y := by

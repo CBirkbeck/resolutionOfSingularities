@@ -80,6 +80,7 @@ theorem exists_not_isNear_act (hne : ∀ y, ∃ s, Θb s y ≠ y) {P : K →ₐ[
   rw [← e1]
   exact (mkPointClassOver_eq_of_isNear hP h1 (isNear_iff.1 hn)).symm
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isNear_act_of_isTransformedEmbedding_of_movePreservesIndex (hC : IsAttachedSystem T S) (t : I) (hgt : S.MovePreservesIndex t)
     (hcomm : ∀ i b s y, S.MovePreservesIndex i → S.IsLegal y b →
       Θb s (S.mv (i, true) b y) = S.mv (i, true) b (Θb s y))
@@ -94,6 +95,7 @@ theorem isNear_act_of_isTransformedEmbedding_of_movePreservesIndex (hC : IsAttac
   refine isNear_iff.2 (isNear_of_mkPointClassOver_eq (hP := hΘQ₁) (hQ := Desingularization.AbsorbingWords.GaussPointIsometries.mem_pointsOver_of_isTransformedEmbedding h2) ?_)
   rw [eΘQ₁, ← m1, hcomm t _ _ _ hgt (isLegal_of_isTransformedEmbedding hC hQ h1), ← eΘQ, m2]
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isNear_act_of_isTransformedEmbedding_of_comm (hC : IsAttachedSystem T S) (t : I) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K))
     {a' : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} {s s' : Fin e → Desingularization.AbsorbingWords.RealHahnSeries κ} (hs : ∀ i, ‖s i‖ ≤ 1) (hs' : ∀ i, ‖s' i‖ ≤ 1)
     (hcm : Θb (fun i => (s i).coeff 0) (S.mv (t, true) (fun j => (a' j).coeff 0) (Desingularization.AbsorbingWords.mkPointClassOver Q hQ)) =

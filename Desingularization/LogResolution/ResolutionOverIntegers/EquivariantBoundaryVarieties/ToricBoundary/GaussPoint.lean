@@ -59,6 +59,7 @@ noncomputable def gaussPoint : Subalgebra k (RationalFunctionField K j) where
   algebraMap_mem' c := ⟨C (algebraMap k R c), 1, by rw [map_one]; exact one_ne_zero, by
     rw [map_one, div_one, evalPolynomial_C, IsScalarTower.algebraMap_apply k K (RationalFunctionField K j)]; rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem div_mem_gaussPoint {a b : MvPolynomial (Fin j) R} (hb : reduction R b ≠ 0) : evalPolynomial R a / evalPolynomial R b ∈ gaussPoint R :=
   ⟨a, b, hb, rfl⟩
 

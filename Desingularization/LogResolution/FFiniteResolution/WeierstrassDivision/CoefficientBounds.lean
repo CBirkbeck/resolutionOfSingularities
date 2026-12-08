@@ -946,6 +946,7 @@ lemma baseChangeLinearMapProd_inr_single (s1 : PolyVecProd F₁ e N →ₗ[F₁]
     zero_add]
   rw [← Pi.basisFun_apply Ω (Fin N) j, Module.Basis.constr_basis]
 
+omit [IsUltrametricDist Ω] in
 lemma koszulMap_baseChangeLinearMapProd_add_baseChange (F : Fin e → MvPolynomial (Fin e) F₁) (w : Fin N → MvPolynomial (Fin e) F₁)
     (s0 : MvPolynomial (Fin e) F₁ →ₗ[F₁] PolyVecProd F₁ e N) (s1 : PolyVecProd F₁ e N →ₗ[F₁] PolyMatrix F₁ e)
     (hK : ∀ x, koszulMap F (s1 x) + s0 (linearCombinationMap F w x) = x) (x : PolyVecProd Ω e N) :

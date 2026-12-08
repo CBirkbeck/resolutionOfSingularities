@@ -43,6 +43,7 @@ theorem eq_on_secondChart_of_eq_on_firstChart (Z : GaussExtension Y) (ϑ : adjoi
     exact LocalHenselizationCharts.ne_zero_of_isMonomial X.C₂ hbm (congrArg Subtype.val this)
   exact mul_right_cancel₀ hb0 h3
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isRestrictionSecondChart_of_near_on_affineModel (hG : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω)
     (π₀ : centerSubalgebraSupAdjoin X.C₂ a →ₐ[k] Ω) (hπ₀ : IsCentredPoint (centerSubalgebraSupAdjoin X.C₂ a) X.C₂.x π₀)
     (hπ₀ϑ : ∀ (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (f₀ : centerSubalgebraSupAdjoin X.C₁ a), (f : Ω) ∈ X.C₁.R → (f : Ω) = f₀ →

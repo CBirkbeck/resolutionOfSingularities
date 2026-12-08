@@ -34,6 +34,7 @@ theorem isUniversalLeaf_X {U : Fin j → PowerSeries P} (hU : ∀ m, CoeffNormLe
   rw [e1, (taylorShiftSubConst_X hS).1, (taylorShiftSubConst_X hS).2]
   exact isUniversalLeafDisc_X fun m => ⟨(coeffNormLeOne_taylorShiftSubConst hS (hU m).1).1, (coeffNormLeOne_taylorShiftSubConst hS (hU m).1).2.1⟩
 
+omit [CompleteSpace P] in
 theorem isUniversalLeafDisc_of_isUniversalLeaf {F : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {U u : Fin j → PowerSeries P} {A : PowerSeries P}
     (hF : ∀ m, constantCoeff (F m) = 0) (hU : ∀ m, PowerSeries.constantCoeff (U m) = 0) (h : IsUniversalLeaf F U u A) :
     IsUniversalLeafDisc F U u A := by

@@ -36,6 +36,7 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 noncomputable def toGaussPoint : R →+* gaussPoint (j := j) R := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPrime.evalGaussPoint R).comp C
 
+omit [FaithfulSMul k K] in
 theorem coe_toGaussPoint (r : R) : (toGaussPoint (j := j) R r : RationalFunctionField K j) = algebraMap K (RationalFunctionField K j) (r : K) := by
   show evalPolynomial R (C r) = _
   exact evalPolynomial_C R r

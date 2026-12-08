@@ -124,6 +124,7 @@ lemma iterate_mem_subring (A : Subring R) (L : Module.End (ZMod p) R) (hA : ∀ 
   | n + 1 => fun f hf => by
     rw [pow_succ', Module.End.mul_apply]; exact hA _ (iterate_mem_subring A L hA n f hf)
 
+omit [CharP R p] in
 lemma coeff_eq_zero_of_sum_pow_mul_ker_eq_zero (L : Module.End (ZMod p) R) (hL : ∀ x y, L (x * y) = x * L y + y * L x)
     (τ : R) (hLτ : L τ = 1) (hLnat : ∀ n : ℕ, L n = 0)
     (hfact : ∀ n < p, IsUnit (n.factorial : R)) :

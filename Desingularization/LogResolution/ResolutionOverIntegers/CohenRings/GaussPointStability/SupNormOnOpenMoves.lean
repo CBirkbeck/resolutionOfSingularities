@@ -19,6 +19,7 @@ variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k 
 variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
+omit [FaithfulSMul k K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.seminorm_div_eq_untiltNorm_of_correspondsToBallPoint (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} (hπ : V.v π₀ < 1)
     {h : MvPowerSeries (Fin n) (WittVector p O)} {A : Subalgebra k K'} {𝔭 : Ideal A} (h𝔭 : 𝔭.IsPrime)
     {G : K' → MvPowerSeries (Fin n) (WittVector p O)} {P Q : UntiltPoint V k K' t} {ε : Fin n → O}

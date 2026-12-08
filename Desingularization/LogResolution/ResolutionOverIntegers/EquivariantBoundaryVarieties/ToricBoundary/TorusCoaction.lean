@@ -20,6 +20,7 @@ theorem inclusionAlgHom_apply (x : K) : inclusionAlgHom (k := k) (j := j) x = al
 
 variable (G : TorusGrading k K j)
 
+omit [FaithfulSMul k K] in
 theorem coaction_homogeneousDirectSum_injective : Function.Injective (coaction G) := by
   classical
   rw [injective_iff_map_eq_zero]

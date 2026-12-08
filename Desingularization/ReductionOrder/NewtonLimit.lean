@@ -72,6 +72,7 @@ lemma hasOrderGE_pow_sub_pow {d : ℕ} {x y : MvPowerSeries σ R} (hd : HasOrder
     rw [this]
     exact (h1.mono (by omega)).add (h2.mono (by omega))
 
+omit [Fintype σ] in
 lemma hasOrderGE_prod_pow_sub_prod_pow {d : ℕ} {a b : σ → MvPowerSeries σ R}
     (hd : ∀ i, HasOrderGE (d + 1) (a i - b i)) (ha : ∀ i, HasOrderGE 1 (a i)) (hb : ∀ i, HasOrderGE 1 (b i))
     (J : σ →₀ ℕ) (s : Finset σ) :
@@ -264,6 +265,7 @@ lemma hasOrderGE_newtonLimit_sub_newtonIterate (j : ℕ) (m : σ) : HasOrderGE (
   intro K hK
   rw [map_sub, coeff_newtonLimit, coeff_newtonIterate_eq_of_degree_lt hE0 hE1 K m (j + 1) (by omega), sub_self]
 
+omit [DecidableEq σ] in
 lemma constantCoeff_newtonLimit (m : σ) : constantCoeff (newtonLimit E A B m) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_newtonLimit]
   simp [coeff_zero_eq_constantCoeff_apply, constantCoeff_newtonIterate hE0 hE1]

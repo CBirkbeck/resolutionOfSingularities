@@ -447,6 +447,7 @@ theorem mem_spec_of_le (L : CommutativeAlgebraHypotheses k) {K : Type u} [Field 
   have e := L.var.dom_eq hW hR (hsub hR') hRl ⟨le_rfl, subset_rfl⟩ hd
   rw [e]; exact hR'
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_chart_nullChartSubalgebra_le (L : CommutativeAlgebraHypotheses k) (hJJloc : FittingIdealIndependentOfPresentation k) {e : ℕ} {s : Fin e → k} {δ : Fin e → Derivation ℤ k k}
     {B C : LocalizedFrame k} {D M N₁ : ℕ} (hG : IsPBasisWithDualDerivations B.K s δ D) {i : B.K →ₐ[k] C.K} {lam : C.K}
     (hcube : IsCubeOneVariable B C i lam N₁) (hJI : IsCoherentIdeal B.space (jacobianIdeal (K := B.K) δ D)) {F' : TorusVarietyWithBoundary k C.K C.j}
@@ -690,6 +691,7 @@ theorem mem_of_mem_normalizedBlowup_one (L : CommutativeAlgebraHypotheses k) {K 
   have hspec := L.base.mid hRA hle hd.1
   exact ((L.var.gen hW hR').1 hspec).1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isLogRefinement_oneIdeal_of_isStable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : OrderCalculus k) (hGD : GoodDescendsAlongCube k) (hJm : JacobianIdealMonomialAtGood k) {e : ℕ}
     {s : Fin e → k} {δ : Fin e → Derivation ℤ k k} {B C : LocalizedFrame k} {D M N₁ : ℕ} (hG : IsPBasisWithDualDerivations B.K s δ D)
     {i : B.K →ₐ[k] C.K} {lam : C.K} (hcube : IsCubeOneVariable B C i lam N₁)

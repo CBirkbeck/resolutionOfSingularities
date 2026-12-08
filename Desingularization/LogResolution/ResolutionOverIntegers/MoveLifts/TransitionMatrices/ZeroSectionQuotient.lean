@@ -46,6 +46,7 @@ omit [Fact (Nat.Prime p)] in
 theorem zeroSection_var (G : EtaleDeformationData p B N S₁) (i : Fin nB) : zeroSection G (G.bv i) = 0 := by
   simp [zeroSection, evalZeroQuotient, quotientInverse_var]
 
+omit [Fact (Nat.Prime p)] in
 theorem zeroSection_deformedEquation (G : EtaleDeformationData p B N S₁) : zeroSection G G.FFn = 0 := by
   have h := map_eq_zero_of_mem_span_range (zeroSection G) _ (fun i => by rw [map_mul, zeroSection_var, mul_zero]) G.hFFmod
   rw [map_sub, zeroSection_structureMap, sub_eq_zero] at h

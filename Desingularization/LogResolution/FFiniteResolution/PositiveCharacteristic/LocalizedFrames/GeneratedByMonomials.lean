@@ -81,6 +81,7 @@ theorem isGeneratedByMonomials_addIdeal (L : CommutativeAlgebraHypotheses k) {X 
     (h₂ : IsGeneratedByMonomials X π J S T₂) : IsGeneratedByMonomials X π (addIdeal I J) S (T₁ ∪ T₂) :=
   ⟨Set.union_subset h₁.1 h₂.1, isGeneratedBy_addIdeal L hX hS hb h₁.2 h₂.2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedByMonomials_powIdeal (L : CommutativeAlgebraHypotheses k) {X : BirationalSpace k K} (hX : IsNormalSeparatedVariety X) {π : IdealSheaf k K} {S : Subalgebra k K}
     (hS : BirationalSubalgebras.IsLocalSubalgebra S) (hb : ∃ R ∈ X, Dominates S R) {I : IdealSheaf k K} {m : K} (h : IsGeneratedByMonomials X π I S {m}) {n : ℕ}
     (hn : 0 < n) : IsGeneratedByMonomials X π (powIdeal I n) S {m ^ n} :=

@@ -250,6 +250,7 @@ lemma jacobian_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P
   rw [hM, Matrix.det_diagonal]
   simp [Finset.prod_ite_eq']
 
+omit [IsUltrametricDist P] in
 lemma isConstantNorm_jacobian_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) {π : P} (hπ : π ≠ 0) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (artinSchreierSubst p a π)) := by
   classical

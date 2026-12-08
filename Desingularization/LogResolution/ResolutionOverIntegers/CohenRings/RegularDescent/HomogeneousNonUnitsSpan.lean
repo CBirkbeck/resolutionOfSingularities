@@ -79,6 +79,7 @@ theorem mem_spanIn_away_of_pow_mul_mem {B : Subalgebra Λ K} {s a : K} (hsB : s 
   rw [e] at this
   exact this
 
+omit [FaithfulSMul Λ K] in
 theorem homogeneousNonUnitsMemSpan_away {n : ℕ} {G : TorusGrading Λ K n} {B x : Subalgebra Λ K} {r : ℕ} {x' : Fin r → K}
     (hN : HomogeneousNonUnitsMemSpan G B x x') {h : K} (hhB : h ∈ B) (hh : IsHomogeneous G h) (hhx : IsUnitIn x h) (hxB : away B h ≤ x) :
     HomogeneousNonUnitsMemSpan G (away B h) x x' := by

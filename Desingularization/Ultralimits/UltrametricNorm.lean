@@ -51,6 +51,7 @@ lemma norm_sub_le_max_of_isOrthonormal (hN : IsUltrametricNorm N) {k : ℕ} {ω 
   rw [e, ← norm_neg, neg_sub] at h
   rw [← h]; exact hN.map_sub_le_max _ _
 
+omit [IsUltrametricDist P] in
 lemma exists_best_approximation_of_isOrthonormal (hN : IsUltrametricNorm N) (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) {k : ℕ} {ω : Fin k → Fin j → P}
     (hω : IsOrthonormal N ω) (v : Fin j → P) :
     ∃ c₀ : Fin k → P, ∀ c : Fin k → P, N (v - ∑ i, c₀ i • ω i) ≤ N (v - ∑ i, c i • ω i) := by

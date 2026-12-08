@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ExistsCellDecomposition.existsCellDecomposition_of_existsHomogeneousSncChart (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (hFC : BallAppending.FamilyHypotheses k) (hGaussBoundRules : GaussBoundRules k) (hGE : GaussExtensionProperties k)
     (hNormContinuousAlongGaussPoints : NormContinuousAlongGaussPoints k) (hGC : GaussPointsOfCubes k) (hSR : BallFamilies.StableSncRefinement k) (hDE : BallFamilies.ExistsIdealOfDerivativeNorm k)
     (hHom : ExistsHomogeneousSncChart k) (hCov : FiniteNetBoundedRatios.{u}) (hWit : ExistsCoordinateNotFixingAtRadius k) : ExistsCellDecomposition k := by

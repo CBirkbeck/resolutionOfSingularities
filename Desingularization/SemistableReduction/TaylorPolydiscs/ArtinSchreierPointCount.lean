@@ -110,6 +110,7 @@ lemma mem_roots_artinSchreierPoly {c y x : P} : x ∈ (artinSchreierPoly p c y).
   rw [Polynomial.mem_roots (artinSchreierPoly_ne_zero c y), Polynomial.IsRoot.def]
   simp [artinSchreierPoly, sub_eq_zero]
 
+omit [IsUltrametricDist P] in
 lemma encard_artinSchreier_solutions_le (c y : P) : {x : P | x ^ p - c * x = y}.encard ≤ p := by
   classical
   have : {x : P | x ^ p - c * x = y} = ((artinSchreierPoly p c y).roots.toFinset : Set P) := by
@@ -118,6 +119,7 @@ lemma encard_artinSchreier_solutions_le (c y : P) : {x : P | x ^ p - c * x = y}.
   exact_mod_cast (Multiset.toFinset_card_le _).trans
     ((Polynomial.card_roots' _).trans (natDegree_artinSchreierPoly (p := p) c y).le)
 
+omit [IsUltrametricDist P] in
 lemma encard_artinSchreier_solutions_eq [IsAlgClosed P] [CharP P p] {c : P} (hc : c ≠ 0) (y : P) :
     {x : P | x ^ p - c * x = y}.encard = p := by
   classical

@@ -66,6 +66,7 @@ lemma isStable_mulIdeal_powIdeal_cumulativeDegree (C : NormCalculus k) (S : Stab
 omit [Desingularization.PerfectBaseField k] in
 lemma isStable_mixedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (mixedTerm D (fun n => cumulativeDegree d ν - d n) s g₁ g₂ ν n) :=
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
+omit [Desingularization.PerfectBaseField k] in
 lemma isStable_termSumIdeal (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (termSumIdeal s g₁ g₂ ν D d) := isStable_partialSumIdeal C (isStable_mixedTerm C S) ν
 lemma isStable_termSumFactorialPow (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) : A.IsStable (termSumFactorialPow s g₁ g₂ ν D d) := isStable_powIdeal C (isStable_termSumIdeal C S) _
 lemma isStable_balancedTerm (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) (n : ℕ) :
@@ -109,6 +110,7 @@ lemma maxDerivNorm_bounds_and_ballSup_eq_max (C : NormCalculus k) (S : StableIde
   refine ⟨fun n => h0.le.trans ?_, fun n => (S.hν x hx hG).symm ▸ hDB n, h0, hrmax⟩
   have := hmon (Nat.zero_le n); simpa using this
 
+omit [Desingularization.PerfectBaseField k] in
 lemma idealNorm_termSumIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (S : StableIdealData A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenterOnBlowup A.F s x) (h2 : 0 < A.idealNorm g₂ x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) :
     A.idealNorm (termSumIdeal s g₁ g₂ ν D d) x = (A.idealNorm s x ^ cumulativeDegree d ν * A.idealNorm g₂ x ^ ν) * ballSup A.F s W' (A.idealNorm g₁ x / A.idealNorm g₂ x) x := by

@@ -49,6 +49,7 @@ omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : b ≠ 0) : evalAtT η T b ≠ 0 :=
   (map_ne_zero_iff _ (evalAtT_injective η T hT)).2 hb
 
+omit [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem exists_eq_evalAtT_div_evalAtT (hfr : ∀ x : K, ∃ a ∈ η, ∃ b ∈ η, b ≠ 0 ∧ x = a / b) (hT : Transcendental K T)
     (hK' : IntermediateField.adjoin K {T} = ⊤) (z : K') :
     ∃ a b : η[X], b ≠ 0 ∧ z = evalAtT η T a / evalAtT η T b := by

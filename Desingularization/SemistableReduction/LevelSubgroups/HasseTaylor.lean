@@ -105,6 +105,7 @@ noncomputable def hasseTaylor : Desingularization.NonarchimedeanAnalysis.Polydis
   (MvPowerSeries.optionEquivLeft (Fin j) P).toRingHom.comp
     (MvPowerSeries.substAlgHom (hasSubst_shiftedVariable w c hw0)).toRingHom
 
+omit [IsUltrametricDist P] in
 lemma hasseTaylor_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseTaylor w c hw0 f = MvPowerSeries.optionEquivLeft (Fin j) P (MvPowerSeries.subst (shiftedVariable w c) f) := by
   simp [hasseTaylor, MvPowerSeries.coe_substAlgHom]

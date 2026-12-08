@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem CellDecompositionExists.cellDecompositionExists_of_homogeneousChart_finiteNet (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (hFC : Cubes.FamilyResults k) (hWeightedBoundProperties : WeightedBoundProperties k) (hGE : GaussExtensionProperties k)
     (hGaussNormsContCentersFinite : GaussNormsContinuousAndCentersFinite k) (hGC : CubeGaussPoints k) (hSR : BallFamilies.ExistsStableSncRefinement k) (hDE : BallFamilies.ExistsStableIdealNormEq k)
     (hHom : ExistsHomogeneousSncChart k) (hCov : FiniteNetBoundedRatios.{u}) (hWit : ExistsCoordinateDeformationNotFixing k) : CellDecompositionExists k := by

@@ -39,6 +39,7 @@ lemma expansion_eq_of_subst_eq (hs : IsIntegralVanishingAtZero hv) (hc : Reducti
     {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (e : subst hv f = Ψ h) : expansion hv Ψ h = f :=
   eq_of_subst_eq hs hc (isRestricted_expansion_and_subst_eq hex h).1 hf (by rw [(isRestricted_expansion_and_subst_eq hex h).2, e])
 
+omit [IsUltrametricDist P] in
 lemma subst_C (hs : IsIntegralVanishingAtZero hv) (a : P) : subst hv (C a : MvPowerSeries (Fin m) P) = C a := by
   rw [hs.subst_eq_comp, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 

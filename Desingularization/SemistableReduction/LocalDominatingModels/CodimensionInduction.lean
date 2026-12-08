@@ -32,6 +32,7 @@ theorem of_modelBoundsTaylorNorm_self (C : NormCalculus k) (A : LocalizedFrame k
   · have e := modelBoundsTaylorNorm_self C (hs l) ha hw.1 hO.1
     exact ⟨H a I (s l) ha hI (hs l) w hw hO.1 hO.2.2, e, fun _ => e⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem at_zero (C : NormCalculus k) (A : LocalizedFrame k) : A.PointwiseOrderReduction 0 := by
   refine of_modelBoundsTaylorNorm_self C A 0 fun a I s ha hI hs w hw hsa hD => ?_
   have hg := isGoodAtCenter_of_modelBoundsTaylorNorm C hs ha hw.1 hsa
@@ -39,6 +40,7 @@ theorem at_zero (C : NormCalculus k) (A : LocalizedFrame k) : A.PointwiseOrderRe
   have h0 := (hG hg).1
   exact hiff.2 ⟨hg, by rw [← hD, h0]⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem of_codim_zero (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (A : LocalizedFrame k) (hc : A.CodimLE 0) (ν : ℕ) : A.PointwiseOrderReduction ν :=
   of_modelBoundsTaylorNorm_self C A ν fun a I s ha hI hs w hw hsa _ =>
     Fm.cod0 A hc s I hs hI w hw.1 (isGoodAtCenter_of_modelBoundsTaylorNorm C hs ha hw.1 hsa)

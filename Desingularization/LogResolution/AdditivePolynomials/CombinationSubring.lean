@@ -97,6 +97,7 @@ lemma mapCoeffsOnCombination_neg {x : P} (hx : x ∈ combinationSubring K' L) : 
     simp [Finset.sum_neg_distrib]
   rw [e, mapCoeffsOnCombination_sum_mul hd, mapCoeffsOnCombination_sum_mul hd]; simp [Finset.sum_neg_distrib]
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_sub {x y : P} (hx : x ∈ combinationSubring K' L) (hy : y ∈ combinationSubring K' L) :
     mapCoeffsOnCombination L d (x - y) = mapCoeffsOnCombination L d x - mapCoeffsOnCombination L d y := by
   rw [sub_eq_add_neg, mapCoeffsOnCombination_add hd hx ((combinationSubring K' L).neg_mem hy), mapCoeffsOnCombination_neg hd hy, ← sub_eq_add_neg]
@@ -125,6 +126,7 @@ lemma mapCoeffsOnCombination_coe_invariant (g : L) : mapCoeffsOnCombination L d 
   have e : (g : P) = ∑ _i : Unit, ((1 : K') : P) * (g : P) := by simp
   rw [e, mapCoeffsOnCombination_sum_mul hd]; simp
 
+omit [IsUltrametricDist P] in
 lemma mapCoeffsOnCombination_one : mapCoeffsOnCombination L d 1 = 1 := by simpa using mapCoeffsOnCombination_coe_scalar hd (1 : K')
 
 omit [IsUltrametricDist P] in

@@ -542,6 +542,7 @@ lemma coeffNormBounded_sum_C_mul_frameCoord {c : Fin F.m → H} {a : ℝ} (ha : 
     CoeffNormBounded (∑ l, C (c l) * frameCoord l : MvPowerSeries (Fin F.m) H) a :=
   coeffNormBounded_sum _ _ ha fun l _ => (coeffNormBounded_mul (coeffNormBounded_C (c l)) (coeffNormBounded_frameCoord F l)).mono (by rw [mul_one]; exact hc l)
 
+omit [IsUltrametricDist H] in
 lemma totalDegreeLE_sum_C_mul_frameCoord (c : Fin F.m → H) : TotalDegreeLE (∑ l, C (c l) * frameCoord l : MvPowerSeries (Fin F.m) H) 1 :=
   totalDegreeLE_sum _ _ fun l _ => by simpa using totalDegreeLE_mul (totalDegreeLE_C (c l) 0) (totalDegreeLE_frameCoord F l)
 

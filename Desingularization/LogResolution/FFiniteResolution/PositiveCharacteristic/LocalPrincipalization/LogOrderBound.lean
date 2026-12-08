@@ -58,6 +58,7 @@ theorem exists_coeffSpansStabilizeFrom_of_isLogRegular (L : CommutativeAlgebraHy
   obtain ⟨A, hA, hRA⟩ := hRW'
   exact coeffSpansStabilizeFrom_mono (hNA A hA R hRA hg) (hM ⟨A, hA, rfl⟩)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logOrderEventuallyEqBound (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : LogOrderEventuallyEqBound k := by
   intro K _ _ j F s J hs hJ
   obtain ⟨ν, hν⟩ := exists_coeffSpansStabilizeFrom_of_isLogRegular L FC F hs hJ

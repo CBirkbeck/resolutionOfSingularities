@@ -17,6 +17,7 @@ lemma isUnitIn_zpow {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℤ) :
   · rw [zpow_negSucc]
     exact isUnitIn_inv (isUnitIn_pow hx _)
 
+omit [FaithfulSMul k K] in
 lemma ord_eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g : K} (hg : g ∈ boundaryMonoid π ξ) (hgU : ¬ IsUnitIn ξ g)
     (hall : ∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) {x : K} {n : ℤ} (hx : IsUnitIn ξ (x / g ^ n)) :
     ord π ξ x = n := by

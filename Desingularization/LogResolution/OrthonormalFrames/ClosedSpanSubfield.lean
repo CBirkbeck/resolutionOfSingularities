@@ -59,6 +59,7 @@ lemma mem_spanSet_of_mem (h1 : (1 : Q) ∈ spanSet N b) {a : Q} (ha : a ∈ N) :
   have := smul_mem_spanSet ha h1
   rwa [mul_one] at this
 
+omit [IsUltrametricDist Q] in
 lemma pow_mem_spanSet (h1 : (1 : Q) ∈ spanSet N b) (hmul : ∀ i j, b i * b j ∈ spanSet N b) {x : Q} (hx : x ∈ spanSet N b)
     (m : ℕ) : x ^ m ∈ spanSet N b := by
   induction m with

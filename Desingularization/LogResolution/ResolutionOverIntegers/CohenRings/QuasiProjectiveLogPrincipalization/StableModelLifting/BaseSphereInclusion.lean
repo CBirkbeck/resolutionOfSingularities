@@ -32,6 +32,7 @@ namespace MappedIdealSheafPullback
 variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p]
   {m : ℕ} {t : Fin m → k} {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [IsLocalRing k] in
 theorem isCoherentIdeal_and_isCosupportedIn_mapIdealSheaf_pullback (hI : IdealSheafProperties k) (hMd : ModelProperties k) (F : EquivariantBoundaryVariety k K 0) (b : BaseGermData k p κ t K) (I : IdealSheaf k K)
     (hBI : IsBaseIn F b I) (J : IdealSheaf k K) (hJ : IsCoherentIdeal F.X J ∧ IsCosupportedIn F.X J F.π) :
     IsCoherentIdeal (b.T.X' 0).F.X (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ReductionToBase.ExtensionFieldEquivalence.mapIdealSheaf (K' := b.T.Kf 0) (pullback F.X J)) ∧

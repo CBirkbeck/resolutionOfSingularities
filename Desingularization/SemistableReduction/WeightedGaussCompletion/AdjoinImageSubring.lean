@@ -78,6 +78,7 @@ lemma sum_map_matrix_mul_thetaGen_eq (a : Fin Δ.Fr.m) :
   rfl
 
 include hte in
+omit [CharP P p] in
 theorem norm_le_norm_sum_mul_matrix_thetaGen (hO : T.OrthonormalPreserved) (hbig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (c : Fin Δ.Fr.m → extensionHomRange T G G') (a : Fin Δ.Fr.m) :
     ‖(c a : G.E)‖ ≤ ‖∑ b, (c b : G.E) *
       ∑ l, ((Δ.Fr.M.map (thetaCoeffField T G G' tay' htl) b l : extensionHomRange T G G') : G.E) * thetaGen T F Δ G l‖ := by

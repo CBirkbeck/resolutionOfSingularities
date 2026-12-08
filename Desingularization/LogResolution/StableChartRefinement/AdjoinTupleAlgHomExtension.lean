@@ -13,6 +13,7 @@ omit [IsUltrametricDist F] in
 theorem mem_adjoinTuple (L : IntermediateField k F) {m : ℕ} (b : Fin m → F) (i : Fin m) : b i ∈ adjoinTuple L b :=
   (le_sup_right : adjoin k (range b) ≤ adjoinTuple L b) (subset_adjoin _ _ ⟨i, rfl⟩)
 
+omit [IsUltrametricDist F] in
 theorem exists_extend_algHom_adjoinTuple_of_injective {L : IntermediateField k F} {m : ℕ} {b b' : Fin m → F} (Q₀ : L →ₐ[k] F)
     (h1 : Function.Injective (eval₂Hom (L.val : L →+* F) b))
     (h2 : Function.Injective (eval₂Hom (Q₀ : L →+* F) b')) :

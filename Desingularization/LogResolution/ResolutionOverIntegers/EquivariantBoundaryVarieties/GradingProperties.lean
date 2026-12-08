@@ -75,6 +75,7 @@ theorem sum_mem_nonUnitsIn (hB : ChartAxioms k) {R : Subalgebra k K} (hR : IsLoc
   rw [← hB.nonU_add hR]
   exact Submodule.sum_mem _ fun i hi => Submodule.subset_span (h i hi)
 
+omit [FaithfulSMul k K] in
 theorem isHomogeneous_away (G : TorusGrading k K j) {A : Subalgebra k K} {f : K} (hA : G.IsHomogeneous A) (hf : IsHomogeneous G f) :
     G.IsHomogeneous (away A f) :=
   isHomogeneous_adjoin_union G hA (fun g hg => by rw [Set.mem_singleton_iff.mp hg]; exact isHomogeneous_inv hf)

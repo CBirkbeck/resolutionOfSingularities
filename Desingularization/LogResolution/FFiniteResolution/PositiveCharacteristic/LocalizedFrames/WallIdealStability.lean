@@ -78,6 +78,7 @@ theorem isDominatedAt_principalIdeal (C : OrderCalculus k) {F : LocalizedFrame k
   obtain ⟨R, hR, -⟩ := id hg
   exact C.cn.pr_see F.pp hs.1 hf.1 hu hg (isPrincipalAtCenter_principalIdeal hR f)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_principalIdeal_pow_of_isCubeOneVariable (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) {M : ℕ} (hM : 0 < M) {s : IdealSheaf k B.K}
     (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space) (hg : IsLogRegularAtCenter B.F s u) : B.IsDominatedAt s (principalIdeal (μ ^ M)) u := by
   rw [principalIdeal_pow]

@@ -124,6 +124,7 @@ lemma artinSchreierSubst_zero_pow (s : Fin j) (n : ℕ) :
       · simp [exponentScaled_apply_of_ne ht]
     rw [e]
 
+omit [IsUltrametricDist P] in
 lemma prod_artinSchreierSubst_zero_pow (d : Fin j →₀ ℕ) :
     (d.prod fun s e => artinSchreierSubst p a (0 : P) s ^ e) = monomial (exponentScaled p a d) 1 := by
   refine Finsupp.induction d ?_ ?_

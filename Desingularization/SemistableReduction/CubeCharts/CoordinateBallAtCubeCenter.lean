@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsCoordinateBallAtCubeCenter_of_centersOnCubesAndBlowups (hL : Cubes.LocalAlgebraInputs k) (hFL : Cubes.CubeTorusBallProperties k) (hFC : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hRS : RegularChartLogCoordCorrespondence k)
     (hCC : CentersOnCubesAndBlowups k) (hKN : PreservesNormalizationLocalizations k) : ExistsCoordinateBallAtCubeCenter k := by
   intro Ac B υ _ jc v N hcube Ξ₁ ζ' η₀ ζ C y hst hζ' hζ hres hCn hrad hy

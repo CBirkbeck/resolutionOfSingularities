@@ -59,6 +59,7 @@ theorem unitMonomial_mem_monomials_of_rad_eq (T : IsMonomialChart A Q e α β) (
   refine ⟨hfS, n * m, LocalToricChart.mem_spanIn_singleton.2 ⟨g ^ m * unitMonomial e (m • β - q), S.mul_mem (S.pow_mem hg m) hb, ?_⟩⟩
   rw [pow_mul, hgf, mul_pow, ← unitMonomial_nsmul, mul_assoc, ← unitMonomial_add, sub_add_cancel]
 
+omit [FaithfulSMul k K] in
 theorem exists_eq_unit_mul_unitMonomial_of_mem_boundaryMonoid (T : IsMonomialChart A Q e α β) (hS : S ∈ spec A) (hαS : unitMonomial e α ∈ nonUnitsIn S) {π' : IdealSheaf k K}
     (hrad : radicalIn S (π' S) = radicalIn S {unitMonomial e β}) {m : K} (hm : m ∈ boundaryMonoid π' S) :
     ∃ q ∈ Q, ∃ u, IsUnitIn S u ∧ m = u * unitMonomial e q := by

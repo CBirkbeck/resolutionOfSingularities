@@ -124,6 +124,7 @@ lemma coeff_single_one_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPower
           exact hI (Finset.mem_image.2 ⟨c, Finset.mem_univ _, rfl⟩)
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I _ (by rw [Finsupp.degree_single]; exact hdeg), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (F : Fin m → MvPowerSeries (Fin m) P) :
     jacobianAtOrigin (fun a => subst τ (F a)) = jacobianAtOrigin F * jacobianAtOrigin τ := by
   unfold jacobianAtOrigin

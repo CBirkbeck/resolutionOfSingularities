@@ -296,6 +296,7 @@ end
 section
 variable {E : Type u} [NormedField E] [IsUltrametricDist E]
 
+omit [IsUltrametricDist E] in
 lemma memWeightedSpace_frameCoordXY {m M1 : ℕ} {R ε : ℝ} (l : Fin m) : MemWeightedSpace R ε (frameCoordXY (E := E) (M1 := M1) l) := by
   unfold frameCoordXY; split_ifs
   · exact MemWeightedSpace.one

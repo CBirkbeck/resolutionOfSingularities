@@ -129,6 +129,7 @@ theorem untiltSide_inUnitBall_iff (po : (untiltSide hB bx h).HasCenters V) {P Q 
     · obtain ⟨c, c0, c1, c2⟩ := hm ⟨μ, hμ.1⟩ (by unfold boundaryMonoid at hμ ⊢; rwa [← eπ])
       exact ⟨c, c0, by rw [← a1 ⟨μ, hμ.1⟩ hf, nrm hP]; exact c1, by rw [← a2 ⟨μ, hμ.1⟩ hf', nrm hQ]; exact c2⟩
 
+omit [FaithfulSMul Λ K] in
 theorem tiltSide_le_support_and_eq_of_isExtension (po : (tiltSide hB bx h).HasCenters V) {P : TiltPoint V κ Kb} {j : D.S →+* WittVector p O}
     (hj : LiesOnChart V (tiltChart D.C) j)
     (hP : D.IsChartForm V P ((WittVector.constantCoeff).comp j)) {R : Subalgebra κ Kb} (hc : (tiltSide hB bx h).IsCenter V j R)

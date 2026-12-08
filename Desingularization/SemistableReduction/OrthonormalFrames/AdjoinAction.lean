@@ -95,6 +95,7 @@ lemma adjoinAction_apply (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+*
     adjoinAction hG g z = (algebraicIndependent P w hG).aevalEquivField (rationalFunctionAction g ((algebraicIndependent P w hG).aevalEquivField.symm z)) :=
   rfl
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_symm_adjoinAction (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (z : adjoinPoint P w) : adjoinAction hG g.symm (adjoinAction hG g z) = z := by
   rw [adjoinAction_apply, adjoinAction_apply, AlgEquiv.symm_apply_apply, rationalFunctionAction_symm_rationalFunctionAction, AlgEquiv.apply_symm_apply]
 
@@ -121,6 +122,7 @@ lemma adjoinSubfield_eq : AffinoidFrames.adjoinSubfield P w = (adjoinPoint P w).
     · intro hx; exact ⟨⟨x, hx⟩, rfl⟩
   rw [this, Subfield.closure_eq]
 
+omit [IsUltrametricDist H] in
 lemma adjoinAction_eq_self_of_mem (hG : AffinoidFrames.IsGaussVariables P w) (g : P ≃+* P) (K' : Subfield H) (hK'P : K' ≤ P)
     (hgK : ∀ c : P, (c : H) ∈ K' → ((g c : P) : H) = c) (z : adjoinPoint P w)
     (hz : (z : H) ∈ AffinoidFrames.adjoinSubfield K' w) : adjoinAction hG g z = z := by

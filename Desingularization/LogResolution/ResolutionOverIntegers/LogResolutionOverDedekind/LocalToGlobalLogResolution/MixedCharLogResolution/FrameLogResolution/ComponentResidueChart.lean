@@ -37,6 +37,7 @@ theorem isFractionField_residueSubalgebra {A : Subalgebra (Desingularization.Log
     IsFractionField (residueSubalgebra h.O h.ρ A) :=
   isFractionField_map_comap h.res.1 (residueMap_eq_zero_iff h) (isLocalizationOf_component hA hAW hAO)
 
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem isNormalAffineChart_normalization_residueSubalgebra {A : Subalgebra (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hAW : spec A ⊆ h.Wa) (hAO : A ≤ h.O) :
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization (residueSubalgebra h.O h.ρ A)) ∧ ∃ T : Set h.KH, T.Finite ∧
       (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization (residueSubalgebra h.O h.ρ A) : Set h.KH) = spanIn (residueSubalgebra h.O h.ρ A) T :=
@@ -149,6 +150,7 @@ theorem isHomogeneousIdeal_pullback_conductor : h.FH.G.IsHomogeneousIdeal h.FH.X
   exact Submodule.mem_iSup_of_mem 0 ⟨mem_piece_zero _ x, hx⟩
 
 variable (h) in
+omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) K] [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem one_mem_pullback_conductor_of_dominates_regular : ∀ S ∈ h.FH.X, (∃ T ∈ h.closure, Dominates S T ∧ IsRegularLocalRing T) →
     (1 : h.KH) ∈ pullback h.closure conductor S := by
   rintro S - ⟨T, hT, hd, hreg⟩

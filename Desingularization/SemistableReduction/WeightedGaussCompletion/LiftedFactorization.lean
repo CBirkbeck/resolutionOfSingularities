@@ -50,6 +50,7 @@ theorem liftedDefiningPoly_eq_closureRootFactor_mul : S.liftedDefiningPoly = S.l
   rw [Polynomial.map_mul, map_liftedDefiningPoly, map_liftedClosureRootFactor, map_liftedClosureCofactor]
   exact S.isUnramifiedFactorization_baseClosure.2.2.2.2.2.2.2.2
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem liftedDefiningPoly_coeff_mem_baseClosure (i : ℕ) : (S.liftedDefiningPoly.coeff i : K) ∈ S.baseClosure := by
   have h := S.gH i
   rw [← S.map_liftedDefiningPoly, coeff_map] at h

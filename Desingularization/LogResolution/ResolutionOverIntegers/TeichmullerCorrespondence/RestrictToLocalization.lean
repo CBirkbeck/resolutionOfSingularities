@@ -53,6 +53,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.Normal
 section
 variable (w : LocalSeminorm k K) (A : Subalgebra k K) (hA : A ≤ w.R)
 
+omit [FaithfulSMul k K] in
 theorem inv_mem_localizationAt {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) (hv : w.v x ≠ 0) :
     x⁻¹ ∈ localizationAt A (supportIdeal w A hA) := by
   obtain ⟨a, b, hb, rfl⟩ := (NormalizedBlowupLocalization.mem_localizationAt_iff (supportIdeal_isPrime w A hA)).1 hx

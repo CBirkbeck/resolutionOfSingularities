@@ -81,6 +81,7 @@ theorem exists_isComponentFrame_isAdmissibleFrame (hNV : NormalizedClosureIsNorm
     ⟨rfl, fun _ _ => rfl, rfl⟩, ?_⟩
   exact ⟨hF.1, hNQ K F hF W hW O hOW hODVR KH ρ hρ, fun _ => htπ, fun h => absurd h (by decide)⟩
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem existsHypersurfaceFrame_of_normalizedClosure (hNV : NormalizedClosureIsNormalVariety.{u} p) (hNQ : NormalizedClosureIsQuasiProjective.{u} p) (hNR : NormalizedClosureIsLogRegularOffBoundary.{u} p) (hNormalizedTransform : TraceDivisorsAreSaturatedDivisorData.{u} p) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.ExistsHypersurfaceFrame.{u} p := by
   intro K _ _ _ F hF m D hD hS W hW O hO KH _ _ ρ hρ

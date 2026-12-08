@@ -73,6 +73,7 @@ theorem one_mem_apply_top (hV : VarietyProperties k) {W : PointSpace k K} (hW : 
     show f⁻¹ * f = 1; exact inv_mul_cancel₀ f0
   rw [e] at this; exact this
 
+omit [FaithfulSMul k K] in
 theorem isCosupportedIn_self {W : PointSpace k K} (hW : IsOpenSubspace W W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) : IsCosupportedIn W J J :=
   fun R hR f hf => ⟨ideal_subset hW hJ hR hf, 1, by rw [pow_one]; exact subset_span hf⟩
 
@@ -82,6 +83,7 @@ omit [FaithfulSMul k K] in
 theorem one_mem_pullback_of_one_mem_boundaryIdeal {R : Subalgebra k K} (hR : R ∈ F.X) (h : (1 : K) ∈ F.π R) : (1 : K) ∈ pullback F.X F.π R :=
   subset_span ⟨R, hR, dominates_refl R, h⟩
 
+omit [FaithfulSMul k K] in
 theorem one_mem_of_one_mem_boundaryIdeal {J : IdealSheaf k K} (hJ : F.IsAdmissibleIdeal F.X J) {R} (hR : R ∈ F.X) (h : (1 : K) ∈ F.π R) : (1 : K) ∈ J R :=
   one_mem_of_one_mem_radicalIn (spanIn_eq_self (isOpenSubspace_self F.var) hJ.1 hR) (hJ.2.2 R hR (one_mem_pullback_of_one_mem_boundaryIdeal hR h))
 

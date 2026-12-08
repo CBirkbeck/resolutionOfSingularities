@@ -59,6 +59,7 @@ theorem exists_monomials_span_torificIdeal (L : LocalAlgebraInputs k) (C : NormC
     · rw [span_le]; rintro _ ⟨q, hq, rfl⟩
       exact subset_span (subset_span ⟨q, fun l => (hq l (Finset.mem_univ _)).1, rfl⟩)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogBlowupPoint_of_wallCenterData (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) {u : B.Point} {w : A.Point} {R₀ R₁ R' R'' : Subalgebra k B.K}
     (t : WallCenterData A B i μ M a b Ξ X₁ X₂ X₃ r u w R₀ R₁ R' R'')

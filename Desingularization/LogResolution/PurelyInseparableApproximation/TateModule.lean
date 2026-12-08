@@ -36,10 +36,10 @@ lemma memTateAlgebra_sub {y y' : E} (h : MemTateAlgebra K' w y) (h' : MemTateAlg
 omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_of_mem {c : E} (hc : c ∈ K') : MemTateAlgebra K' w c := ⟨_, memTateAlgebra_norm_of_mem hc⟩
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_zero : MemTateAlgebra K' w 0 := memTateAlgebra_of_mem K'.zero_mem
 
-omit hw in
+omit hw [IsUltrametricDist E] [CompleteSpace E] in
 lemma memTateAlgebra_one : MemTateAlgebra K' w 1 := memTateAlgebra_of_mem K'.one_mem
 
 lemma memTateAlgebra_sum {ι : Type*} (s : Finset ι) (f : ι → E) (h : ∀ i ∈ s, MemTateAlgebra K' w (f i)) :

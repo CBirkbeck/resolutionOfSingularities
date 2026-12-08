@@ -55,6 +55,7 @@ lemma coeffsNormLeOne_towerMap (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (
   | 0, l, m => coeffsNormLeOne_X m
   | n + 1, l, m => coeffsNormLeOne_subst (constantCoeff_towerStepMap hp T l) (coeffsNormLeOne_towerStepMap hp T l) (coeffsNormLeOne_towerMap hp T n (l + 1) m)
 
+omit [IsUltrametricDist P] in
 lemma levelCoords_add_eq_subst_towerMap (hp : 0 < p) (T : ArtinSchreierTower j P) : ∀ (n l : ℕ) (m : Fin j),
     T.levelCoords p (l + n) m = subst (T.levelCoords p l) (towerMap p T l n m)
   | 0, l, m => by simp only [towerMap, Nat.add_zero]; exact (subst_X (constantCoeff_levelCoords hp T l) m).symm

@@ -41,6 +41,7 @@ lemma coeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀)
   rw [Set.Finite.mem_toFinset] at hK
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 K J (lt_of_not_ge hK), mul_zero]
 
+omit [IsUltrametricDist H] in
 lemma constantCoeff_substScaledTaylor (hΞ : ∀ m, constantCoeff (Ξ m) = 0) (y : H₀) : constantCoeff (substScaledTaylor H₀ T₀ lam Ξ hΞ y) = ((constantCoeff (T₀ y) : H₀) : H) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substScaledTaylor]
   rw [Finset.sum_eq_single 0]

@@ -78,6 +78,7 @@ noncomputable def baseSeriesNegVarSubst (Sy : Fin J → MvPowerSeries (Fin n ⊕
   fun o => o.elim (-(X (Sum.inr 0) : MvPowerSeries (Fin n ⊕ Fin 1) Q))
     fun l => subst (Sum.elim (fun a => (X (Sum.inl a) : MvPowerSeries (Fin n ⊕ Fin 1) Q)) Fin.elim0) (Sy l)
 
+omit [IsUltrametricDist Q] in
 lemma baseSeriesNegVarSubst_eq_subst_liftSubst (Sy : Fin J → MvPowerSeries (Fin n ⊕ Fin 0) Q) (hS0 : ∀ l, constantCoeff (Sy l) = 0)
     (o : Option (Fin J)) : baseSeriesNegVarSubst Sy o = subst (liftSubst fun l => sumFinZeroToFin (Sy l)) (negNoneSubst (Q := Q) o) := by
   have hs : HasSubst (liftSubst fun l => sumFinZeroToFin (Sy l)) :=

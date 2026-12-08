@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem detectsOfCodimZero_of_monomialMemIntegralClosure (hMonomialMemIntegralClosure : MonomialMemIntegralClosure k) (hEU : ExtendStrictlyStableIdeal k) (hCL : ChainLiftsToBlowupOpen k) (hStableIdealSheafProperties : StableIdealSheafProperties k)
     (hLL : LogBlowupLocalProperties k) (hGO : GoodLocusIsOpen k) (hMM : TaylorCoeffIdealMonomial k) (hMS : MonomialIdealBoundsTaylor k) (hB : BirationalAlgebra.SubalgebraSpectrumProperties k)
     (hV : BirationalAlgebra.NormalVarietyProperties k) (hI : BirationalAlgebra.CoherentIdealProperties k) (hNormalizedBlowupChart : BirationalAlgebra.NormalizedBlowupChartDescription k) (hM : BirationalAlgebra.NormalizedBlowupModelProperties k) (hPt : BirationalAlgebra.SeminormPointProperties k)

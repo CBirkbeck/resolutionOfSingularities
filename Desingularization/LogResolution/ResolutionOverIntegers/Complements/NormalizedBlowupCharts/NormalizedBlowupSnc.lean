@@ -77,6 +77,7 @@ omit [FaithfulSMul k K] in
 theorem mem_spanIn_of_mem {R : Subalgebra k K} {S : Set K} {x : K} (h : x ∈ S) : x ∈ spanIn R S :=
   Submodule.subset_span h
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_of_one_mem {π : IdealSheaf k K} {R : Subalgebra k K} [IsRegularLocalRing R] (h1 : (1 : K) ∈ π R)
     (hP : IsPrincipalAt π R) : IsStrictNormalCrossingsPrincipal π R :=
   ⟨isSncAt_of_isLogRegular_of_one_mem_radicalIn (LogRegularFrames.isLogRegular_of_one_mem π R h1)

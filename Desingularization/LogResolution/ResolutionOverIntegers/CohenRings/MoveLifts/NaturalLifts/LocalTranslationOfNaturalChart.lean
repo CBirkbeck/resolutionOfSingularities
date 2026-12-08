@@ -107,6 +107,7 @@ omit [Fact (Nat.Prime p)] in
 theorem liftMap_monomial_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : liftMap G r' (∏ k, C.coord k ^ C.α k) = 0 := by
   rw [liftMap_apply, lift_monomial, map_mul, reductionToAway_chartMap_monomial_eq_zero, zero_mul]
 
+omit [Fact (Nat.Prime p)] in
 theorem liftMap_p_eq_zero (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : liftMap G r' (p : S) = 0 := by
   have h := G.lift_equation
   rw [StrictLogChart.definingEquation, StrictLogChart.monomial, map_sub, map_mul, sub_eq_zero] at h

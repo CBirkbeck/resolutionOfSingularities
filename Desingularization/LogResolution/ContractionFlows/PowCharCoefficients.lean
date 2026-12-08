@@ -78,6 +78,7 @@ lemma coeff_pow_char_eq_zero_of_ne_smul (H : Desingularization.NonarchimedeanAna
 
 variable [IsAlgClosed P]
 
+omit [IsUltrametricDist P] in
 theorem exists_pow_char_eq_of_formalPartialDeriv_eq_zero {G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G) (hpd : ∀ m, Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m G = 0) :
     ∃ G₁ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs G₁ ∧ G₁ ^ p = G := by
   classical

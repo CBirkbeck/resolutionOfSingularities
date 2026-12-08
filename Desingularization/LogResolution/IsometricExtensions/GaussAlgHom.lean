@@ -62,6 +62,7 @@ noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G 
 omit [IsUltrametricDist P] in
 lemma algebraMap_imageSubfield (c : P) : algebraMap P (imageSubfield Ψ G hle) c = gaussRingHomToImage Ψ G hle (algebraMap P (tensorSubalgebra Ψ) c) := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_algebraMap_imageSubfield (c : P) : ‖algebraMap P (imageSubfield Ψ G hle) c‖ = ‖c‖ := by
   rw [algebraMap_imageSubfield, norm_gaussRingHomToImage]
   show Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (MvPowerSeries (Fin m) P) c) = ‖c‖

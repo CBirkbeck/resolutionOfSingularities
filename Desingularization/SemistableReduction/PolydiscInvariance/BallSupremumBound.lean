@@ -52,6 +52,7 @@ theorem pullback_eq_spanIn_of_mem_spec (hL : Cubes.LocalAlgebraInputs k) (A : Lo
   have hJs := (hL.idls.pull_idl hX hos hMod.1 hJ).1
   exact ⟨h.1, h.2, hL.idls.gen hVs hJs hy₀ h.1 h.2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_le_idealNorm_gaussPoint_of_le (hL : Cubes.LocalAlgebraInputs k) (hF : Cubes.FamilyResults k) (hC : Cubes.NormCalculus k) (hTS : TaylorMapsSubstituteAtGeneralization k) (hWeightedBoundProperties : WeightedBoundProperties k) (A : LocalizedFrame k)
     {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (ht : A.IsStable t) (hW : A.IsStable W) {w u : A.Point} (hw : w ∈ A.F.tube A.space) (hgu : A.c.IsGaussPoint w u)
     (hu : u ∈ A.F.tube A.space) {y₀ : Subalgebra k A.K} (hy₀ : IsCenterOnNormalizedBlowup A.F t w y₀) (C₀ : Desingularization.LogRegularModels.LogCoordinates y₀ (A.uniformizerIdeal y₀))

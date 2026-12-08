@@ -100,6 +100,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballTranslationProperties (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) : BallFamilies.BallTranslationProperties k :=
   BallFamilies.ballProperties_of_taylorMap_logChart k L.taylorPt L.sepBasis L.monoForm L.chartTaylor L.chartGood L.base FC.keep FC.hSeriesHomExtension
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_logTaylor_of_isBallPresentation (L : CommutativeAlgebraHypotheses k) (FC : FamilyHypotheses k) (i : K →ₐ[k] K') (π : IdealSheaf k K) {y : Subalgebra k K}
     (hy : BirationalSubalgebras.IsPoint y) {T : K'} {p : LocalPresentation k K'} (hp : IsBallPresentation i π y ![T] T p) :
     ∃ (c : LogCoordinates y (π y)) (τ₀ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) K)

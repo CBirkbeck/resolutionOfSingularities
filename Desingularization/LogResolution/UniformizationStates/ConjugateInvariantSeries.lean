@@ -12,6 +12,7 @@ variable {j : ℕ} {Q : Type u} [NormedField Q] [IsUltrametricDist Q] [CompleteS
 lemma evalTsum_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.IsIntegralConstantCoeffLtOne τ) {a : Fin j → Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a)
     {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.evalTsum a (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) = Desingularization.NonarchimedeanAnalysis.evalTsum (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple τ a) f := Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalTsum_comp hτ ha hf
 
+omit [CompleteSpace Q] in
 lemma inOpenUnitPolydisc_evalAtTuple {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.IsIntegralConstantCoeffLtOne τ) {a : Fin j → Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.evalAtTuple τ a) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.inOpenUnitPolydisc_evalTsum hτ ha
 

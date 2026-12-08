@@ -29,6 +29,7 @@ omit [IsUltrametricDist E] in
 lemma supNorm_le_of_forall_norm_coeff_le {f : MvPowerSeries σ E} {c : ℝ} (h : ∀ I, ‖coeff I f‖ ≤ c) : Desingularization.NonarchimedeanAnalysis.supNorm f ≤ c :=
   ciSup_le h
 
+omit [IsUltrametricDist E] in
 lemma eq_zero_of_supNorm_eq_zero {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : Desingularization.NonarchimedeanAnalysis.supNorm f = 0) : f = 0 := by
   ext I
   have := norm_coeff_le_supNorm hf I

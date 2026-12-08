@@ -18,6 +18,7 @@ section
 variable {k : Type u} [CommRing k] {K : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] {πb : IdealSheaf k K} {T : EtaleChartStructure k}
   {V : PointSpace k K} {η : Subalgebra k K} {w : components V (πb) η → ℚ}
 
+omit [FaithfulSMul k K] in
 theorem one_mem_starIdeal_of_not_le (hGS : StarSubdivisionSetting T πb V η) (N : ℕ) : ∀ R ∈ V, ¬ R ≤ η → (1 : K) ∈ starIdeal V πb η w N R := by
   intro R _ h
   rw [starIdeal_of_not_le (hGS.sub _) h]

@@ -12,6 +12,7 @@ section
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] {z : Subalgebra k K} {u : SeminormPoint k K}
   (τ : K →ₐ[(⊥ : Subfield k)] MvPowerSeries σ K)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_mul_of_mem_mulIdeal (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁) (h₂ : 0 ≤ t₂)
     (hX : ∀ x ∈ X R₀, IsBoundedMove z u τ t₁ x) (hY : ∀ y ∈ Y R₀, IsBoundedMove z u τ t₂ y) :
@@ -20,6 +21,7 @@ theorem isBoundedMove_mul_of_mem_mulIdeal (FC : FamilyHypotheses k) (hN : IsNoet
   rintro _ ⟨x, hx, y, hy, rfl⟩
   exact isBoundedMove_mul τ FC hN hu (hX x hx) (hY y hy)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isBoundedMove_max_of_mem_addIdeal (FC : FamilyHypotheses k) (hN : IsNoetherianRing z) (hu : u.HasCenterOn z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁)
     (hX : ∀ x ∈ X R₀, IsBoundedMove z u τ t₁ x) (hY : ∀ y ∈ Y R₀, IsBoundedMove z u τ t₂ y) :

@@ -36,6 +36,7 @@ omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {w : LocalSeminorm k K} {x : K} (hx : x ∈ w.R) (h : w.v x ≠ 0) : IsUnitIn w.R x := by
   by_contra hn; exact h ((w.supp x hx).2 hn)
 
+omit [FaithfulSMul k K] in
 theorem exists_isNormalAffineChart_localization_of_isCentredAt {W : PointSpace k K} (hW : IsNormalVariety W) (w : LocalSeminorm k K) (hwW : w.R ∈ W) {Rc : Subalgebra k K}
     (hRc : Rc ∈ W) (c : w.IsCentredAt Rc) : ∃ A : Subalgebra k K, IsNormalAffineChart A ∧ A ≤ w.R ∧ (∀ a ∈ A, w.v a ≤ 1) ∧
       ∀ x ∈ w.R, ∃ a ∈ A, ∃ b ∈ A, w.v b ≠ 0 ∧ x = a / b := by

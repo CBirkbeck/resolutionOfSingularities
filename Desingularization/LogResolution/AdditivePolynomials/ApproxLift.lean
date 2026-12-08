@@ -107,6 +107,7 @@ theorem pBasisCoeff_add {y y' : P} (hy : y ∈ A) (hy' : y' ∈ A) :
   simp_rw [add_pow_char, mul_add]
   rw [Finset.sum_add_distrib, ← (pBasisCoeff_mem_and_eq_sum hR hy).2, ← (pBasisCoeff_mem_and_eq_sum hR hy').2]
 
+omit [IsUltrametricDist P] in
 theorem pBasisCoeff_evalMonomial_mul_pow {x : P} (hx : x ∈ A) (K : Fin s → Fin p) :
     pBasisCoeff p A z (evalMonomial z K * x ^ p) = fun I => if I = K then x else 0 := by
   have hm : evalMonomial z K * x ^ p ∈ A := A.mul_mem (inUnitBall_evalMonomial hR K).1 (A.pow_mem hx _)

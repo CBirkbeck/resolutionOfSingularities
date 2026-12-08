@@ -106,6 +106,7 @@ theorem exists_unit_mul_mem_spanIn_of_mem_adjoinInvUnits (hAC : baseAlgebra.map 
     unfold spanIn at *
     exact smul_mem _ _ h
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_unit_mul_mem_spanIn_of_forall_mem_spanIn (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (hR1 : R1 ∈ spec baseAlgebra) (hAC : baseAlgebra.map i ≤ C) {S : Set K'} {x : K'}
     (hx : ∀ Q ∈ spec C, R1.map i ≤ Q → x ∈ spanIn Q S) : ∃ s ∈ baseAlgebra, IsUnitIn R1 s ∧ i s * x ∈ spanIn C S := by
   apply exists_unit_mul_mem_spanIn_of_mem_adjoinInvUnits hAC

@@ -165,6 +165,7 @@ theorem centerRing_eq_centerSubalgebra_map_adjoin {K : IntermediateField k Ω} (
     C'.R = centerSubalgebra (normValuation Ω) ((Algebra.adjoin k (H₀ : Set L)).map ϑ) :=
   SetLike.coe_injective (by rw [hC', map_adjoin_eq_adjoin_image]; rfl)
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem exists_centerRing_algHom_near_of_near {K : IntermediateField k Ω} (C' : ValuationChart (normValuation Ω) K)
     (hC' : (C'.R : Set Ω) = centerLocalization (normValuation Ω) (Algebra.adjoin k ((fun f => ϑ f) '' (H₀ : Set L))))
     (hT : ∀ h ∈ H₀, φ h ∈ T) (Γ : T →ₐ[k] Ω)

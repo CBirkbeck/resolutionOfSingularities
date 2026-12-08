@@ -63,6 +63,7 @@ theorem extendDiv_coe (hv : IsBoundedNonarchAbsValue v) (a : A) : extendDiv v a 
   have := extendDiv_div hv a 1 (by rw [hv.one]; exact one_ne_zero)
   simpa [hv.one] using this
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_one (hv : IsBoundedNonarchAbsValue v) : extendDiv v 1 = 1 := by
   have := extendDiv_coe hv 1
   simpa [hv.one] using this
@@ -96,6 +97,7 @@ theorem extendDiv_eq_zero_iff (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x 
     refine ⟨hx, div_ne_zero (coe_ne_zero_of_ne_zero hv ha) (coe_ne_zero_of_ne_zero hv hb), ?_⟩
     rw [inv_div]; exact (mem_localizationAt_ker_iff hv).2 ⟨b, a, ha, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_mul (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) (y : K) (hy : y ∈ localizationAt A (ker hv)) :
     extendDiv v (x * y) = extendDiv v x * extendDiv v y := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx
@@ -105,6 +107,7 @@ theorem extendDiv_mul (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ loca
     push_cast; rw [div_mul_div_comm]
   rw [e, extendDiv_div hv _ _ hbd, extendDiv_div hv _ _ hb, extendDiv_div hv _ _ hd, hv.mul, hv.mul, div_mul_div_comm]
 
+omit [FaithfulSMul k K] in
 theorem extendDiv_add_le (hv : IsBoundedNonarchAbsValue v) (x : K) (hx : x ∈ localizationAt A (ker hv)) (y : K) (hy : y ∈ localizationAt A (ker hv)) :
     extendDiv v (x + y) ≤ max (extendDiv v x) (extendDiv v y) := by
   obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_ker_iff hv).1 hx

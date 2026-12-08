@@ -81,6 +81,7 @@ noncomputable def sumMonomialPow (u : τ → N) (f : (τ → Fin p) → (σ → 
     MvPowerSeries σ N :=
   ∑ I, ∑ J, C (constMonomial u I) * (monomial (exponentOfFin J) (1 : N) * f I J ^ p)
 
+omit [IsUltrametricDist N] in
 lemma coeff_exponentOfFin_add_smul_sumMonomialPow (u : τ → N) (f : (τ → Fin p) → (σ → Fin p) → MvPowerSeries σ N) (J' : σ → Fin p)
     (K' : σ →₀ ℕ) : coeff (exponentOfFin J' + p • K') (sumMonomialPow u f) = ∑ I, constMonomial u I * coeff K' (f I J') ^ p := by
   simp only [sumMonomialPow, map_sum, coeff_C_mul, coeff_exponentOfFin_add_smul_monomial_mul_pow]

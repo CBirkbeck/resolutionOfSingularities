@@ -34,6 +34,7 @@ theorem spanIn_spanIn_of_le {R₁ R₂ : Subalgebra k K} (h : R₁ ≤ R₂) (T 
   Set.Subset.antisymm (spanIn_subset_of_subset (spanIn_mono_subalgebra h))
     (spanIn_subset_of_subset fun _ ht => mem_spanIn_of_mem (mem_spanIn_of_mem ht))
 
+omit [FaithfulSMul k K] in
 theorem pullback_idealOfSheaf_eq_spanIn (w : S') (hd : Dominates (M'.point w) (M.point (ν.base w))) (I : S.IdealSheafData)
     (V : S.affineOpens) (hV : ν.base w ∈ (V : S.Opens)) :
     pullback M.pointSpace (M.idealOfSheaf I) (M'.point w) =

@@ -50,6 +50,7 @@ theorem spanIn_radicalIn_subset (R : Subalgebra k K) (S : Set K) : spanIn R (rad
       rw [e]
       exact Ideal.mul_mem_left _ _ hx''
 
+omit [FaithfulSMul k K] in
 theorem spanIn_radicalIn (R : Subalgebra k K) (S : Set K) : spanIn R (radicalIn R S) = radicalIn R S :=
   Set.Subset.antisymm (spanIn_radicalIn_subset R S) (fun _ hx => Submodule.subset_span hx)
 

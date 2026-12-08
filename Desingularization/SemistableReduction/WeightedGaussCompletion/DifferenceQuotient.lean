@@ -82,6 +82,7 @@ theorem orthogonalPBasis_thetaDiffQuotient (hz : Desingularization.Nonarchimedea
   field_simp
   ring
 
+omit [CharP P p] in
 lemma thetaCoeffField_eq_constMap_add_mul_thetaDiffQuotient (hz1 : ∀ m, ‖1 + (z m : P)‖ = 1) (m : Fin j) :
     thetaCoeffField T G G' tay' htl (z m) = constMap T G G' (z m) + constMap T G G' (1 + (z m : P)) * thetaDiffQuotient T G G' tay' htl z m := by
   have hz0 : (1 + (z m : P)) ≠ 0 := fun h => by

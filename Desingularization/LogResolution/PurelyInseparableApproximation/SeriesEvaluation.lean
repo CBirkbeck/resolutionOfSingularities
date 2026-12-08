@@ -135,6 +135,7 @@ lemma evalSeriesVia_neg [CompleteSpace R] {a : MvPowerSeries σ F} (ha : Desingu
   rw [← this.tsum_eq]; unfold evalSeriesVia
   congr 1; ext I; simp [neg_mul]
 
+omit [IsUltrametricDist F] in
 lemma evalSeriesVia_sub [CompleteSpace R] {a b : MvPowerSeries σ F} (ha : Desingularization.NonarchimedeanAnalysis.IsRestricted a) (hb : Desingularization.NonarchimedeanAnalysis.IsRestricted b) :
     evalSeriesVia φ w (a - b) = evalSeriesVia φ w a - evalSeriesVia φ w b := by
   rw [sub_eq_add_neg, evalSeriesVia_add hφ h1 hw ha (isRestricted_neg hb), evalSeriesVia_neg hφ h1 hw hb, ← sub_eq_add_neg]

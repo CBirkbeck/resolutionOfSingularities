@@ -75,6 +75,7 @@ omit [IsUltrametricDist M] in
 theorem gaussNorm_eq_zero {x : M ⊗[κ] A} : gaussNorm b x = 0 ↔ x = 0 := by
   unfold gaussNorm; rw [supNorm_eq_zero, LinearEquiv.map_eq_zero_iff]
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_neg (x : M ⊗[κ] A) : gaussNorm b (-x) = gaussNorm b x := by
   rw [← neg_one_smul M x, gaussNorm_smul, nnNorm_neg, nnNorm_one, one_mul]
 
@@ -108,6 +109,7 @@ theorem gaussNorm_one_tmul_of_ne_zero {a : A} (ha : a ≠ 0) : gaussNorm b ((1 :
   rw [baseChangeBasis_repr_one_tmul, htriv _ hi] at h
   exact h
 
+omit [IsUltrametricDist M] in
 theorem gaussNorm_tmul_le (m : M) (a : A) : gaussNorm b (m ⊗ₜ[κ] a) ≤ ‖m‖₊ := by
   have : m ⊗ₜ[κ] a = m • ((1 : M) ⊗ₜ[κ] a) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]

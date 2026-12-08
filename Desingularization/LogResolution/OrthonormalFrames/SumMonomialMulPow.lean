@@ -92,6 +92,7 @@ section
 open Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition Desingularization.NonarchimedeanAnalysis.BoundedSeriesField
 variable {n : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Prime] [CharP P p]
 
+omit [IsUltrametricDist P] in
 lemma coeff_nsmul_pow_char_pow (e : ℕ) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (L : Fin n →₀ ℕ) :
     coeff (p ^ e • L) (g ^ p ^ e) = coeff L g ^ p ^ e := by
   induction e with
@@ -101,6 +102,7 @@ lemma coeff_nsmul_pow_char_pow (e : ℕ) (g : Desingularization.NonarchimedeanAn
     have e2 : g ^ p ^ (e + 1) = (g ^ p ^ e) ^ p := by rw [pow_succ, pow_mul]
     rw [e1, e2, Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.coeff_pow_smul, ih, ← pow_mul, ← pow_succ]
 
+omit [IsUltrametricDist P] in
 lemma coeff_pow_char_pow_eq_zero_of_forall_ne (e : ℕ) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (K : Fin n →₀ ℕ) (hK : ∀ L, K ≠ p ^ e • L) :
     coeff K (g ^ p ^ e) = 0 := by
   induction e generalizing K with

@@ -12,6 +12,7 @@ theorem mem_sup_adjoin_range_self (L : IntermediateField k F) {n : ℕ} (x : Fin
     x i ∈ L ⊔ adjoin k (range x) :=
   (le_sup_right : adjoin k (range x) ≤ L ⊔ adjoin k (range x)) (subset_adjoin k _ ⟨i, rfl⟩)
 
+omit [IsUltrametricDist F] in
 theorem exists_ne_zero_mul_coeff_eq_evalTupleInto {L M : IntermediateField k F} (hM1 : L ≤ M) {n m : ℕ} {x : Fin n → F}
     (hM2 : ∀ i, x i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range x)) (p : MvPolynomial (Fin m) M) :
     ∃ (δ : MvPolynomial (Fin n) L) (q : (Fin m →₀ ℕ) → MvPolynomial (Fin n) L),

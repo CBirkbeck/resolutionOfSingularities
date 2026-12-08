@@ -70,6 +70,7 @@ lemma evalTsum_sum_smul_fiberAt (S : PowerSeriesModel p η t j) (hj : j ≤ n) {
   rw [evalAt_sum_smul hw c _ fun s => hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hy (isBounded_embedding S _)]
   congr 1; funext s; rw [evalTsum_fiberAt hj hy hw (isBounded_embedding S _)]
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_sum_smul_fiberAt (S : PowerSeriesModel p η t j) (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {r : ℕ} (c : Fin r → P)
     (h : Fin r → S.M) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ s, c s • restrictFiberAt hj y (S.Φ (h s))) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun s _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt_of_hasBoundedCoeffs hj hy (isBounded_embedding S _))

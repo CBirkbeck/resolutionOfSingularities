@@ -66,6 +66,7 @@ theorem normalizationFinite : NormalizationFinite k := normalizationFinite_of_is
 
 theorem normalizationInvariant : NormalizationInvariant k := normalizationInvariant_of_isDiscreteValuationRing (k := k) (normalizationFinite k)
 
+omit [CharZero k] in
 theorem idealSheafProperties : IdealSheafProperties k := idealSheafProperties_of_varietyProperties (k := k) (chartAxioms k) (gradingProperties k) (varietyProperties k)
 
 theorem normalizedBlowupProperties : NormalizedBlowupProperties k :=

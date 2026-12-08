@@ -6,6 +6,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem ballAppendCodimBound_of_modelProperties (hb : BirationalSubalgebras.SubalgebraSpecProperties k) (hM : BirationalSubalgebras.ModelProperties k) (hlf : BallAppending.LocalizationProperties k) (hCodimZeroOfUnitRadius : CodimZeroOfUnitRadius k)
     (hrtc : CodimLEOfRankCodim k) (hch : ChainProperties k) (htor : TorusPresentationProperties k) (hA : PowerSeriesMapProperties k) (hadd : RatiosAlgIndependentAppendRatio k) (hAtY : BallRankConditions.RankConditionAtBallPoint k)
     (hToZ : BallRankConditions.RankConditionTransport k) (hBS : BallRankConditions.BallPresentationCoeffSmall k) (hNP : BallRankConditions.AdjoinedPairTranscendental k) : BallAppending.BallAppendCodimBound k :=

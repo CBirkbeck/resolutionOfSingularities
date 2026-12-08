@@ -31,6 +31,7 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem gen_mem (l : Fin F.m) : F.h l ∈ S.compositumClosureAdjoinRoot := S.compositum_le_compositumClosureAdjoinRoot (S.imageSubfield_le_compositum (F.hL l))
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeffMatrix_mem (a l : Fin F.m) : F.M a l ∈ S.compositumClosureAdjoinRoot := S.baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot (F.hK1 a l)
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem frameVector_mem (a : Fin F.m) : F.frameVector a ∈ S.compositumClosureAdjoinRoot :=
   Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (F.coeffMatrix_mem a l) (F.gen_mem l)
 

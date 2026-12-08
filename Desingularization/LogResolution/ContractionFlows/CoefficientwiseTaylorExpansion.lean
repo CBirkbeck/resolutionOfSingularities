@@ -96,6 +96,7 @@ lemma coeffwiseTaylor_X (tay' : K' →+* MvPowerSeries (Fin n) P) :
   apply (optionEquivLeft (Fin n) P).injective
   rw [optionEquivLeft_coeffwiseTaylor, PowerSeries.map_X, optionEquivLeft_X_none]
 
+omit [IsUltrametricDist P] in
 theorem flowInCoords_spec {p : ℕ} [Fact p.Prime] [CharP P p] (tay' : K' →+* MvPowerSeries (Fin n) P)
     (u : Fin n → K') (htc : ∀ x, constantCoeff (tay' x) = (x : P))
     (htu : ∀ m, tay' (u m) = C ((u m : K') : P) + X m)

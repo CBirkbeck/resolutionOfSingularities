@@ -95,6 +95,7 @@ instance instIsFractionRingHomogeneousDirectSum : IsFractionRing (HomogeneousDir
 noncomputable def fieldTwist (t : Fin j → kˣ) : K →+* K :=
   IsFractionRing.lift (A := HomogeneousDirectSum G) (K := K) (g := (coeRingHom G).comp (twist G t)) ((coeRingHom_injective G).comp (twist_injective G t))
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_coeRingHom (t : Fin j → kˣ) (r : HomogeneousDirectSum G) : fieldTwist G t (coeRingHom G r) = coeRingHom G (twist G t r) :=
   IsFractionRing.lift_algebraMap (A := HomogeneousDirectSum G) (K := K) _ r
 

@@ -78,6 +78,7 @@ theorem mem_iff_not_isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} (
     by_contra ha
     exact hn (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.PointLocalization.isUnitIn_localizationAt_of_not_mem ha)
 
+omit [FaithfulSMul k K] in
 theorem ext_of_toFun_eq_on {w w' : LocalSeminorm k K} {A : Subalgebra k K} (h : w.R ∈ spec A) (h' : w'.R ∈ spec A)
     (hv : ∀ f ∈ A, w.v f = w'.v f) : w = w' := by
   obtain ⟨p, hp, e⟩ := h

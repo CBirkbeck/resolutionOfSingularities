@@ -37,6 +37,7 @@ lemma baseToAll_subst_coordChange (G : Desingularization.NonarchimedeanAnalysis.
   unfold baseToAll
   rw [subst_comp_subst_apply (hasSubst_coordChange Y) (hasSubst_X_castLE hj)]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma subst_baseSeries (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst Y.T.st G = subst Y.c (baseToAll hj (subst Y.w G)) := by
   rw [baseToAll_subst_coordChange, subst_comp_subst_apply (hasSubst_baseToAll_coordChange Y) (hasSubst_coordSeries Y)]
   congr 1; funext i; exact Y.w_eq i

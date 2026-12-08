@@ -35,6 +35,7 @@ theorem ideal_subset_of_isCoherentIdeal {W : PointSpace Λ K} (hW : IsNormalVari
   | add a b _ _ ha hb => exact add_mem ha hb
   | smul r a _ ha => rw [Subalgebra.smul_def, smul_eq_mul]; exact mul_mem r.2 ha
 
+omit [FaithfulSMul Λ K] in
 theorem eq_of_dominates {W : PointSpace Λ K} (hW : IsNormalVariety W) {R R' S : Subalgebra Λ K}
     (hR : R ∈ W) (hR' : R' ∈ W) (hS : IsLocalSubalgebra S) (h1 : Dominates S R) (h2 : Dominates S R') : R = R' := by
   obtain ⟨O, hO, hOS⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS
@@ -100,6 +101,7 @@ theorem algebraMap_mem_nonUnitsIn_of_mem_comapBase {R' : Subalgebra Λ K'} {x : 
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K']
 
+omit [FaithfulSMul Λ K'] in
 theorem one_not_mem_pullToExtension {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K}
     {R : Subalgebra Λ K} (hR : R ∈ X) {R' : Subalgebra Λ K'} (hR' : IsLocalSubalgebra R') (hd : Dominates (comapBase R') R)
     (hJn : J R ⊆ nonUnitsIn R) : (1 : K') ∉ pullToExtension X J R' := by

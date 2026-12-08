@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_radii_isCubeModel_of_isGaussExtension (hL : LocalAlgebraInputs k) (hC : NormCalculus k) (hFC : FamilyResults k) (hFL : CubeTorusBallProperties k) (hQ : CubePointLiesOverUniquePoint k) (hG : GaussExtensionProperties k)
     (hR : RegularChartLogCoordCorrespondence k) (hCC : CentersOnCubesAndBlowups k) (hMA : StableIdealOfPreservedIdeal k) (hTK : PreservedByTorusOfBasisTori k) (hGC : CubeGaussPoints k)
     (hNormalizeLocalRingTrans : NormalizeLocalRingTrans k) (hVA : VarsMapAppend k) (hCancel : IsCubeOfComp k) {n : ℕ} (hDirConclInvariantBall : DirectionConclusionOfInvariantBall k n) (hDirConclNotInvariantBall : DirectionConclusionOfNotInvariantBall k n)

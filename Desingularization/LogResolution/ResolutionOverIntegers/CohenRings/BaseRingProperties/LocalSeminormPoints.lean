@@ -19,6 +19,7 @@ theorem exists_mul_eq_of_mem_localizationAt {x : K} (hx : x ∈ localizationAt R
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).1 hx
   exact ⟨a, b, hb, div_mul_cancel₀ _ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.coe_ne_zero_of_not_mem hb)⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_localSeminorm_eq_untiltFieldNorm : ∃ (E : localizationAt R (RingHom.ker ev) →+* UntiltField V ξ) (w : LocalSeminorm k K),
     (∀ (a : R) h, E ⟨a, h⟩ = algebraMap _ _ (ev a)) ∧ w.R = localizationAt R (RingHom.ker ev) ∧
       ∀ x : localizationAt R (RingHom.ker ev), w.v x = untiltFieldNorm V ξ (E x) := by
@@ -82,12 +83,14 @@ theorem toFun_mul_untiltRingNorm_eq {x : K} (hx : x ∈ localizationAt R (RingHo
     w.v x * untiltRingNorm V ξ (ev b) = untiltRingNorm V ξ (ev a) := by
   rw [← hw, ← hw, ← e, w.mul _ (localizationAt_le_point V hξ ev hR hw hx) _ (hR b.2)]
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_of_mem_localizationAt {w' : LocalSeminorm k K} (hR' : R ≤ w'.R) (hw' : ∀ a : R, w'.v a = untiltRingNorm V ξ (ev a)) {x : K}
     (hx : x ∈ localizationAt R (RingHom.ker ev)) : w.v x = w'.v x := by
   obtain ⟨a, b, hb, e⟩ := exists_mul_eq_of_mem_localizationAt V hξ ev hx
   have h0 : (untiltRingNorm V ξ (ev b) : ℝ) ≠ 0 := hw b ▸ toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb
   exact mul_right_cancel₀ h0 ((toFun_mul_untiltRingNorm_eq V hξ ev hR hw hx e).trans (toFun_mul_untiltRingNorm_eq V hξ ev hR' hw' hx e).symm)
 
+omit [FaithfulSMul k K] in
 theorem toFun_eq_untiltRingNorm_extension {B : Subalgebra k K} (hB : R ≤ B) (η : B →+* UntiltRing V ξ) (hη : ∀ (a : R) h, η ⟨a, h⟩ = ev a) (x : B)
     (hx : (x : K) ∈ localizationAt R (RingHom.ker ev)) : w.v x = untiltRingNorm V ξ (η x) := by
   obtain ⟨a, b, hb, e⟩ := exists_mul_eq_of_mem_localizationAt V hξ ev hx
@@ -96,6 +99,7 @@ theorem toFun_eq_untiltRingNorm_extension {B : Subalgebra k K} (hB : R ≤ B) (�
   rw [← NNReal.coe_mul, ← hη b (hB b.2), ← hη a (hB a.2), ← untiltRingNorm_mul V hξ, ← map_mul]
   congr 3; exact Subtype.ext e.symm
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_of_toFun_ne_zero {x : K} (hx : x ∈ localizationAt R (RingHom.ker ev)) (h : w.v x ≠ 0) : IsUnitIn (localizationAt R (RingHom.ker ev)) x := by
   obtain ⟨a, b, hb, e⟩ := exists_mul_eq_of_mem_localizationAt V hξ ev hx
   have ha : a ∉ RingHom.ker ev := fun h0 => by

@@ -33,6 +33,7 @@ theorem exists_eq_div_of_mem_centerLocalization (f : Ω) (hf : f ∈ centerLocal
   have : ‖h‖₊ = 1 := h1
   rw [← coe_nnNorm, this]; rfl
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem norm_le_one_of_mem_localizationAtNormOne (σ₀ : chartSupAdjoinParams Z →ₐ[k] Ω) (hsm : ∀ q : chartSupAdjoinParams Z, ‖(q : Ω)‖ < 1 → ‖σ₀ q‖ < 1) :
     ∀ f ∈ localizationAtNormOne (chartSupAdjoinParams Z) σ₀, ‖f‖ ≤ 1 := fun f hf =>
   norm_le_one_of_mem_centerSubalgebraAdjoin f (localizationAtNormOne_le_centerSubalgebra (fun q => norm_le_one_of_mem_chartSupAdjoinParams q) hsm hf)

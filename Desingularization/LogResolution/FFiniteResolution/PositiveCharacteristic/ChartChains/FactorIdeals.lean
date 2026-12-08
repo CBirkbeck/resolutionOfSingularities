@@ -22,6 +22,7 @@ noncomputable def factorIdeals (X : CellDecomposition A₀ Ac ic μ η Ξ Q) (J�
   pullbackIdeal i₁ A₀.space J₀ :: ((X.S.toList.map fun d => pullbackIdeal i₁ A₀.space (X.J d)) ++
     (Finset.univ.toList.map fun γ => homIdealAt X i₁ v γ))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_of_mem_factorIdeals (hFL : FamilyProperties k) (hC : OrderCalculus k) {J₀ : IdealSheaf k A₀.K} (hin : LocalHypotheses A₀ Ac ic μ η Ξ J₀ Q)
     (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K} {v : X.Γ × ι → A₁.K}
     (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1)) : ∀ I ∈ factorIdeals X J₀ i₁ v, A₁.IsStable I := by

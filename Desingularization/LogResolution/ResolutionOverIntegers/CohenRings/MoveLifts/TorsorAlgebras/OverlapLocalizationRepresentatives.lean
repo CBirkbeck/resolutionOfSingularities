@@ -148,6 +148,7 @@ noncomputable def chartRingToLocalization : c₂.A →+* LocalizationAtUnitImage
       ofChartAlgebra_add, ofChartAlgebra_mul, ofChartAlgebra_mul]
     exact IsLocalization.mk'_add (S := LocalizationAtUnitImage u₁) _ _ _ _
 
+omit [Fact (Nat.Prime p)] in
 lemma chartRingToLocalization_apply (s₂ : c₂.A) : chartRingToLocalization hC s₂ = chartElementFraction hC s₂ := rfl
 
 noncomputable def quotientToLocalization : QuotientPMonomial p c₂.C →+* LocalizationAtUnitImage u₁ :=

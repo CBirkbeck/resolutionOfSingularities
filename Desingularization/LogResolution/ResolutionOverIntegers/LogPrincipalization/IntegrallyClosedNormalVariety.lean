@@ -9,6 +9,7 @@ namespace VarietyCharts
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem isFractionRing_point {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x ∈ U) :
     IsFractionRing (M.point x) K := by
   have hF := isFractionField_chartOfOpen M hU (genericPoint_mem hx)

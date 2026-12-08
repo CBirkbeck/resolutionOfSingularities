@@ -176,6 +176,7 @@ theorem exists_isValuationSubalgebra_dominates (w : LocalSeminorm k K) : ∃ O, 
   have := toFun_eq_one_of_isUnit hfo (hl.map_nonunit _ hU)
   linarith
 
+omit [FaithfulSMul k K] in
 theorem eq_of_isCentredAt {W : PointSpace k K} {w : LocalSeminorm k K} {R R' : Subalgebra k K} (hW : IsNormalVariety W) (hR : R ∈ W)
     (hR' : R' ∈ W) (c : w.IsCentredAt R) (c' : w.IsCentredAt R') : R = R' := by
   obtain ⟨O, hO, hd⟩ := exists_isValuationSubalgebra_dominates w

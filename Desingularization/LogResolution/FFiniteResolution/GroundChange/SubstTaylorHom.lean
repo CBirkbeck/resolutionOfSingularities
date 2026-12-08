@@ -164,12 +164,15 @@ lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : �
   rw [e, substTaylorExtByZero_eq_substTaylorHom, map_sum]
   exact Finset.sum_congr rfl fun i _ => (substTaylorExtByZero_eq_substTaylorHom Y (g i)).symm
 
+omit [Fact (Nat.Prime p)] in
 lemma substTaylorExtByZero_of_mem_coeffField {x : P} (hx : x ∈ Y.T.K') : substTaylorExtByZero Y x = C x := by
   rw [substTaylorExtByZero, dite_eq_left (Y.T.le₂ hx)]; exact substTaylorHom_coeffField Y ⟨x, hx⟩
 
+omit [Fact (Nat.Prime p)] in
 lemma norm_coeff_substTaylorExtByZero_le {x : P} (hx : x ∈ Y.T.KK) (I) : ‖coeff I (substTaylorExtByZero Y x)‖ ≤ ‖x‖ := by
   rw [substTaylorExtByZero, dite_eq_left hx]; exact norm_coeff_substTaylorHom_le Y _ I
 
+omit [Fact (Nat.Prime p)] in
 lemma constantCoeff_substTaylorExtByZero {x : P} (hx : x ∈ Y.T.KK) : constantCoeff (substTaylorExtByZero Y x) = x := by
   rw [substTaylorExtByZero, dite_eq_left hx]; exact constantCoeff_substTaylorHom Y _
 
@@ -395,10 +398,12 @@ noncomputable def integralSubstTaylorHom : unitBallSubring Y.T.KK →+* Desingul
 noncomputable def residueSeriesHom : unitBallSubring Y.T.KK →+* MvPowerSeries (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) :=
   integralSeriesReduction.comp (integralSubstTaylorHom Y)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_mem_constantsSubring_iff (y : unitBallSubring Y.T.KK) :
     residueSeriesHom Y y ∈ constantsSubring (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P) ↔ ∀ I, I ≠ 0 → ‖coeff I (substTaylorHom Y ⟨y.1, y.2.1⟩)‖ < 1 :=
   integralSeriesReduction_mem_constantsSubring_iff (integralSubstTaylorHom Y y)
 
+omit [Fact (Nat.Prime p)] in
 lemma residueSeriesHom_eq_zero_of_norm_lt_one (y : unitBallSubring Y.T.KK) (hy : ‖(y : P)‖ < 1) : residueSeriesHom Y y = 0 := by
   ext I
   rw [coeff_zero, residueSeriesHom, RingHom.comp_apply, coeff_integralSeriesReduction]
@@ -420,6 +425,7 @@ lemma isRestricted_of_mem_span_range_expansion {f : Desingularization.Nonarchime
   | add x y _ _ hx hy => exact isRestricted_add hx hy
   | smul c x _ hx => rw [Subfield.smul_def]; exact isRestricted_smul _ hx
 
+omit [Fact (Nat.Prime p)] in
 lemma exists_substTaylorHom_eq_of_mem_span {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P} (hf : f ∈ Submodule.span Y.T.K' (Set.range Y.T.H.ex)) :
     ∃ y : Y.T.KK, (y : P) ∈ Subring.closure ((Y.T.K' : Set P) ∪ Set.range η) ∧ substTaylorHom Y y = f := by
   induction hf using Submodule.span_induction with

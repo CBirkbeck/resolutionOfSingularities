@@ -64,6 +64,7 @@ theorem isLegal_of_isGaussPoint [IsScalarTower k g K] (hC : IsAttachedSystem T S
     S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0) :=
   algebraicIndependent_of_subset (defField_index_pointClass_subset_residueField hC Q hQ gQ) (Desingularization.AbsorbingWords.GaussPointIsometries.algebraicIndependent_of_isGaussPoint h)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem isLegal_of_isTransformedEmbedding [IsScalarTower k g K] (hC : IsAttachedSystem T S) {i : I} {b : Bool} {A : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ}
     {Q Q' : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) (gQ : HasResidueMap ι₀ Q) (h : (T i).IsTransformedEmbedding b A Q Q') :
     S.IsLegal (pointClass (normAbsoluteValue K) Q hQ gQ) (fun j => (A j).coeff 0) :=

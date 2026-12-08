@@ -52,6 +52,7 @@ lemma norm_evalAt_le {W : Fin j → Desingularization.NonarchimedeanAnalysis.Pol
     {e : Fin j → H} (he : ∀ m, ‖e m‖ ≤ ρ) (m : Fin j) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum e (W m)‖ ≤ ρ :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_apply_le (hW.admissible h0) h0 h1 he m
 
+omit [CompleteSpace H] in
 lemma inOpenPolydisc_evalAt {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => Desingularization.NonarchimedeanAnalysis.evalTsum e (W m) := by
   obtain ⟨ρ, h0, h1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le he

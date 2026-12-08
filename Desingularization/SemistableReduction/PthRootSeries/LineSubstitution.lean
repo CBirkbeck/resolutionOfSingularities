@@ -66,6 +66,7 @@ lemma subst_zero_eq_C_constantCoeff (G : MvPowerSeries σ P) :
     rw [this, map_zero, mul_zero]
   · intro h; exact absurd (Finset.mem_insert_self _ _) h
 
+omit [IsUltrametricDist P] in
 lemma subst_lineSeries_of_isLineFlow {β : σ → MvPowerSeries σ P} {i : σ} {lam : P} {φ : σ → MvPowerSeries (Option σ) P}
     (hF : IsLineFlow β i lam φ) (m : σ) :
     subst (lineSeries φ) (β m) = PowerSeries.C (constantCoeff (β m)) +

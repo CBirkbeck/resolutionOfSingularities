@@ -69,9 +69,11 @@ theorem coeff_transportAlgHom (α : PowerSeriesHom k K Unit) (f : K) (z : L) (hz
   change ((PowerSeries.coeff n (transportRingHom P L hL α z) : L) : Ω) = _
   rw [coeff_transportRingHom, coe_equivImage_apply, equivImage_symm_apply_of_eq P L hL hz]
 
+omit [IsUltrametricDist Ω] in
 theorem isImageDirection_transportAlgHom (α : PowerSeriesHom k K Unit) : IsImageDirection P α (transportAlgHom P L hL α) :=
   fun f z hz n => coeff_transportAlgHom P L hL α f z hz n
 
+omit [IsUltrametricDist Ω] in
 theorem transport_eq_C_of_eq_C (α : PowerSeriesHom k K Unit) (f : K) (z : L) (hz : (z : Ω) = P f) (hf : α f = C f) :
     transportAlgHom P L hL α z = PowerSeries.C z := by
   rw [transportAlgHom_apply, equivImage_symm_apply_of_eq P L hL hz, hf, MvPowerSeries.map_C]
@@ -316,6 +318,7 @@ theorem imageRegularChart_coordinate [Desingularization.LogResolution.FFiniteCha
     (imageRegularChart hP hL C).coordinate i = P (C.coord i) := by
   rcases i with i | i | i <;> rfl
 
+omit [IsUltrametricDist Ω] in
 theorem transportAlgHom_coord_of_isCoordinateTranslation (hL : IsImageOf P L) (C : LogRegularLocalRing η) (l : C.CoordinateIndex) (α : PowerSeriesHom k K Unit) (hax : C.IsCoordinateTranslation l α) (i : C.CoordinateIndex)
     (f n : L) (hf2 : (f : Ω) = P (C.coord i)) (hn : (n : Ω) = Sum.elim (fun i => P (C.x i)) (fun _ => 1) i) :
     transportAlgHom P L hL α f = PowerSeries.C f + (if i = l then PowerSeries.C n * PowerSeries.X else 0) := by

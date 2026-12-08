@@ -81,6 +81,7 @@ theorem modelBoundsTaylorNorm_principalIdeal (C : NormCalculus k) {F : Localized
   obtain ⟨R, hR, -⟩ := id hg
   exact C.cn.pr_see F.pp hs.1 hf.1 hu hg (isPrincipalAtCenter_principalIdeal hR f)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_principalIdeal_pow_of_isOneVariableCube (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) {M : ℕ} (hM : 0 < M) {s : Desingularization.LogRegularModels.IdealSheaf k B.K}
     (hs : B.IsStable s) {u : B.Point} (hu : u ∈ B.F.tube B.space) (hg : IsLogRegularAtCenterOnBlowup B.F s u) : B.ModelBoundsTaylorNorm s (principalIdeal (μ ^ M)) u := by
   rw [principalIdeal_pow]

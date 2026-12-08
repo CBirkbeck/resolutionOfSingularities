@@ -30,6 +30,7 @@ noncomputable def chartToDistinguishedQuotient (hJ : J (c.C.definingEquation p) 
     c.A →+* MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)} :=
   (Ideal.Quotient.lift (Ideal.span {c.C.definingEquation p}) (chartRingToDistinguishedQuotient c J r π₀ h) (chartRingToDistinguishedQuotient_eq_zero_of_mem_span c hJ)).comp c.fch.ι
 
+omit [CharP O p] [PerfectRing O p] in
 theorem chartToDistinguishedQuotient_eq_mk_rescale (hJ : J (c.C.definingEquation p) = distinguishedPowerSeries π₀ h) (a : c.A) (s : c.S)
     (hs : Ideal.Quotient.mk (Ideal.span {c.C.definingEquation p}) s = c.fch.ι a) :
     chartToDistinguishedQuotient c (r := r) hJ a = Ideal.Quotient.mk _ (rescaleByTeichmuller r (J s)) := by
@@ -151,6 +152,7 @@ noncomputable def localizationToDistinguishedQuotient (q : Ideal c.A) (hq : q.Is
   haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt c.A q hq
   IsLocalization.lift (M := q.primeCompl) (g := chartToDistinguishedQuotient c (r := r) hJ) (fun y => hu y y.2)
 
+omit [CharP O p] [PerfectRing O p] in
 theorem localizationToDistinguishedQuotient_algebraMap (q : Ideal c.A) (hq : q.IsPrime) (hu : ∀ a : c.A, a ∉ q → IsUnit (chartToDistinguishedQuotient c (r := r) hJ a))
     (a : c.A) : localizationToDistinguishedQuotient c hJ q hq hu ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ a.2⟩ = chartToDistinguishedQuotient c hJ a := by
   letI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt c.A q

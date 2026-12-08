@@ -116,6 +116,7 @@ noncomputable def sectionsPreimageEquivField : Γ(Spec S.functionField, fromSpec
 omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageEquivField_apply (w : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) : sectionsPreimageEquivField M hne w = M.φ ((sectionsPreimageIsoFunctionField hne).hom.hom w) := rfl
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem sectionsPreimageEquivField_fromSpecFunctionField_app (a : Γ(S, U)) : sectionsPreimageEquivField M hne (((fromSpecFunctionField S).app U).hom a) = sectionsToField M hne a := by
   rw [sectionsPreimageEquivField_apply]
   exact congrArg M.φ (sectionsPreimageIsoFunctionField_fromSpecFunctionField_app hne a)

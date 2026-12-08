@@ -25,6 +25,7 @@ theorem principalGlue_gluedPoints : (toPointwiseCalculus L Fm C Y).GluingPropert
   exact ⟨⟨I, hI⟩, fun w hw' hl => (K w hw').1 ((logNorm_sub_le_iff L a b w y).1 hl),
     fun w hw' hl => (K w hw').2 ((le_logNorm_sub_iff L a b w x).1 hl)⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_pullbackIdeal_powIdeal {S T : Finset Variable} (h : S ⊆ T) (Ξ : StableIdeal (Y.A T)) (a : StableRationalIdeal (Y.A S)) {n : ℕ} (hn : 0 < n)
     (u : NormalizedTube (Y.A T)) : (Y.A T).IsDominatedAt Ξ.1 (pullbackIdeal (Y.i h) (Y.A S).space a.1.1) u.1 →
     (Y.A T).IsDominatedAt Ξ.1 (pullbackIdeal (Y.i h) (Y.A S).space (powIdeal a.1.1 n)) u.1 := by

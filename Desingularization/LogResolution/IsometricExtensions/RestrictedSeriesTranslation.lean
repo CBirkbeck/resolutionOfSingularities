@@ -117,6 +117,7 @@ lemma constantCoeff_comp_translate (b : Fin m → P) (f : Desingularization.Nona
     constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (translate b) f) = Desingularization.NonarchimedeanAnalysis.evalTsum b f := by
   rw [constantCoeff_comp, constantCoeff_translate]
 
+omit [IsUltrametricDist P] in
 lemma constantCoeff_aeval_translate (b : Fin m → P) (p : MvPolynomial (Fin m) P) :
     constantCoeff (MvPolynomial.aeval (translate b) p) = MvPolynomial.eval b p := by
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe, constantCoeff_comp_translate, evalTsum_coe]

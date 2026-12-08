@@ -53,6 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨A, -, hRA, -⟩ := VarietyProperties.exists_chart_mem_spec_subset hX hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.eq_of_dominates_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) {S R1 R2 : Subalgebra k K} (hS : IsLocalSubalgebra S) (h1 : R1 ∈ X)
     (h2 : R2 ∈ X) (d1 : Dominates S R1) (d2 : Dominates S R2) : R1 = R2 := by
   obtain ⟨O, hO, hdO⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates hS

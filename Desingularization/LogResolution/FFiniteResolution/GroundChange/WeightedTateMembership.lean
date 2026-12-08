@@ -506,6 +506,7 @@ end
 section
 variable {p : ℕ} {E : Type u} [NormedField E] [IsUltrametricDist E] {κ : Type u} [Field κ]
 
+omit [IsUltrametricDist E] in
 lemma memWeightedTate_frameCoordInl {m M1 : ℕ} {R ε : ℝ} (l : Fin m) : MemWeightedTate R ε (frameCoordInl (E := E) (M1 := M1) l) := by
   unfold frameCoordInl; split_ifs
   · exact MemWeightedTate.one

@@ -8,6 +8,7 @@ variable {Λ : Type u} [CommRing Λ] {K K' L L₁ : Type u} [Field K] [Field K']
   [Algebra K K'] [IsScalarTower Λ K K'] [Field L] [Field L₁] [Algebra Λ L] [Algebra Λ L₁] [Algebra L L₁]
   [IsScalarTower Λ L L₁] (η : Subalgebra Λ K) (T : K') (ρ : η →ₐ[Λ] L) (T₁ : L₁) (hT : Transcendental K T)
 
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem le_localizationAtResidueKernel (hB : ChartAxioms Λ) [FaithfulSMul Λ K] [FaithfulSMul Λ K'] (hK' : IntermediateField.adjoin K {T} = ⊤)
     (hT₁ : Transcendental L T₁) (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUnitIn η (x : K))
     (R' : Subalgebra Λ K') (hloc : IsLocalSubalgebra R') (hN : IsNormal R') {A : Subalgebra Λ K} {m₁ m₂ : K} {r : ℕ} (hr : 0 < r)

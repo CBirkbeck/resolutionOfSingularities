@@ -21,6 +21,7 @@ theorem isGoodAtCenter_of_mem_tube (hR : IsRoundConstruction A B i T N s V H a b
   obtain ⟨y, hyV, hcy⟩ := hx.2.2
   exact ⟨y, ⟨hR.rad.op.1 hyV, hcy⟩, hR.rad.good y hyV⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem ballSup_pullAlong_le (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup C σ u)

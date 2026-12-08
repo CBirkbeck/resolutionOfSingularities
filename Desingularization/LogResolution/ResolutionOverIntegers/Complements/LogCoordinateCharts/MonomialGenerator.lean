@@ -8,6 +8,7 @@ universe u
 
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_monomial_generator_of_isStrictNormalCrossingsPrincipal (π : IdealSheaf k K) (R : Subalgebra k K) [IsLocalRing R] [IsNoetherianRing R]
     (hπsub : π R ⊆ R) (h : IsStrictNormalCrossingsPrincipal π R) :
     IsRegularLocalRing R ∧ ∃ (s : ℕ) (x : Fin s → R) (α : Fin s → ℕ),

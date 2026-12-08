@@ -127,6 +127,7 @@ theorem mem_span_piece_of_hasWeight (hB : Desingularization.LogResolution.Existe
     exact X''.F.G.mul _ _ _ _ (hca e).1 (X''.F.G.inv _ _ (hcb e₀).1)
   exact Submodule.smul_mem _ (⟨_, hcoef⟩ : R₁) (Submodule.subset_span hgen)
 
+omit [IsScalarTower k K' K''] in
 theorem weightIdeal_eq_of_mem_spec (hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k) (hG : GradingProperties k) {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} {X' : FrameOverBase F₀ l K'}
     (X'' : FrameOverBase F₀ (l + 1) K'') {T : K''} (hv : X''.v = Fin.snoc (fun i => algebraMap K' K'' (X'.v i)) T)
     (hT : Transcendental K' T) {A R₁ : Subalgebra k K''} (hA : X''.F.G.IsHomogeneous A) (hR : R₁ ∈ spec A) (w : ℤ) :

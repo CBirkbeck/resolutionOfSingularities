@@ -120,6 +120,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨a, ha, rfl⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LambdaIdeal.mem_spanIn_singleton.1 hf
   exact S.mul_mem ha hx
 
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.LogBlowupTube.HomogeneousCoherentIdeals.cubeVariableImage_mem_boundaryMonoid [FaithfulSMul k D.K₂] {S : Subalgebra k D.K₂} (hS : ∃ R₀ ∈ D.X2.F.X, Dominates S R₀) :
     cubeVariableImage D ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.boundaryIdeal D) S := by
   obtain ⟨R₀, hR₀, hd⟩ := hS

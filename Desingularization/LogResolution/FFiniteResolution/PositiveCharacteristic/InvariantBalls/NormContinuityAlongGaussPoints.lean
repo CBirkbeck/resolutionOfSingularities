@@ -12,6 +12,7 @@ universe u
 
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem normContinuousAlongGaussPoints_of_gaussPointsOfCubes (hL : BallAppending.CommutativeAlgebraHypotheses k) (hGC : GaussPointsOfCubes k) (hCubeGradingCharacterization : BallFamilies.CubeGradingCharacterization k) : NormContinuousAlongGaussPoints k := by
   intro A B i ι _ v N hcube η hη ζ S hG
   refine ⟨?_, ?_⟩

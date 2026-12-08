@@ -26,6 +26,7 @@ theorem pullback_roundIdeal_eq_spanIn (L : LocalAlgebraInputs k) {y' : Subalgebr
   simp [Set.singleton_mul, Set.image_insert_eq]
   exact Set.pair_comm _ _
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_of_toFun_eq_one (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (Cc : NormCalculus k) (h4 : RoundTubeDescription k)
     (hR : IsRoundConstruction A B i T N s V H a b c M e C c₀ c₁) {σ σ' : Desingularization.LogRegularModels.IdealSheaf k B.K} (hσ : c₁.IsStable C.X σ) (hσ' : B.IsStable σ')
     {u : B.Point} (hu : u ∈ C.tube C.X) (hc : ∀ R, IsCenterOnNormalizedBlowup C σ u R ↔ IsCenterOnNormalizedBlowup B.F σ' u R) (hg : IsLogRegularAtCenterOnBlowup C σ u) (hT : u.v T = 1) :

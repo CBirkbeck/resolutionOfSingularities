@@ -70,6 +70,7 @@ theorem idealNorm_pullToExtension (X₀ : PointSpace k K) (X' : PointSpace k K')
     exact (hb f hf).2
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.toFun_le_of_mem_span c₂' (fun y hy => (hset y hy).1) (w.nonneg g) (fun y hy => (hset y hy).2) h hh).2
 
+omit [FaithfulSMul k K'] in
 theorem idealNorm_eq_of_boundaryIdeal_eq_pullToExtension (hI : IdealSheafProperties k) {j j' : ℕ} (F : EquivariantBoundaryVariety k K j) (F' : EquivariantBoundaryVariety k K' j')
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullToExtension F.X (pullback F.X F.π) R') (hpt : ∀ R' ∈ F'.X, IsLocalSubalgebra R' ∧ comapBase R' ∈ F.X)
     {w' : LocalSeminorm k K'} {w : LocalSeminorm k K} (hc : ∃ R' ∈ F'.X, w'.IsCentredAt R') (hres : w'.RestrictsTo w) :

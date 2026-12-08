@@ -13,6 +13,7 @@ omit [FaithfulSMul k K] in
 theorem mem_point_iff {x : S} {z : K} : z ∈ M.point x ↔ ∃ a, StalkImages.stalkToField M x a = z := by
   rw [StalkImages.point_eq_stalkImage]; exact RingHom.mem_range
 
+omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point (x : S) (a : S.presheaf.stalk x) : StalkImages.stalkToField M x a ∈ M.point x :=
   (mem_point_iff M).mpr ⟨a, rfl⟩
 

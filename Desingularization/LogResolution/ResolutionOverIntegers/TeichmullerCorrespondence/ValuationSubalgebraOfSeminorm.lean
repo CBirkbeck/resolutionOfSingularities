@@ -31,6 +31,7 @@ omit [FaithfulSMul k K] in
 theorem apply_mul_apply_inv {w : LocalSeminorm k K} (hw : w.R = ⊤) {x : K} (hx : x ≠ 0) : w.v x * w.v x⁻¹ = 1 := by
   rw [← w.mul x (mem_point_of_eq_top hw x) x⁻¹ (mem_point_of_eq_top hw _), mul_inv_cancel₀ hx, w.one]
 
+omit [FaithfulSMul k K] in
 theorem isValuationSubalgebra_valuationSubalgebra (w : LocalSeminorm k K) (hw : w.R = ⊤) : IsValuationSubalgebra (valuationSubalgebra w hw) := by
   intro x
   by_cases hx : x = 0
@@ -40,6 +41,7 @@ theorem isValuationSubalgebra_valuationSubalgebra (w : LocalSeminorm k K) (hw : 
     have := apply_mul_apply_inv hw hx
     nlinarith [h.1, h.2]
 
+omit [FaithfulSMul k K] in
 theorem dominates_valuationSubalgebra {w : LocalSeminorm k K} (hw : w.R = ⊤) {R : Subalgebra k K} (hc : w.IsCentredAt R) :
     Dominates (valuationSubalgebra w hw) R := by
   refine ⟨fun x hx => (hc.2 x hx).1, ?_⟩

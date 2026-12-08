@@ -109,6 +109,7 @@ lemma jacobian_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P
   rw [this, Matrix.det_diagonal]
   simp [Finset.prod_ite_eq']
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P) : jacobianAtOrigin (artinSchreierSubst p a π) = -π ^ (p - 1) := by
   rw [jacobianAtOrigin_eq_constantCoeff_jacobian, jacobian_artinSchreierSubst, map_neg, constantCoeff_C]
 

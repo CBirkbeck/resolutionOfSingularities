@@ -66,6 +66,7 @@ theorem spec_away_away_subset_inter (hb : ChartAxioms Λ) (h : AffineCoverData G
   obtain ⟨hR1, hu⟩ := hR
   exact ⟨hR1, (mem_spec_away_iff hb h k).2 ⟨((mem_spec_away_iff hb h j).1 hR1).1, hu⟩⟩
 
+omit [FaithfulSMul Λ K₂] in
 theorem away_laurentChartAway_comm (hb : ChartAxioms Λ) (h : AffineCoverData G A₁ π E α B x lam f c) (j k : Fin m) :
     away (laurentChartAway A₁ x lam f c j) (algebraMap K₁ K₂ (f k)) = away (laurentChartAway A₁ x lam f c k) (algebraMap K₁ K₂ (f j)) := by
   unfold laurentChartAway

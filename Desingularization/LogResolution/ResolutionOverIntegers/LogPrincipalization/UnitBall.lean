@@ -98,6 +98,7 @@ theorem unitBall_dominates_of_isCentredAt {w : LocalSeminorm k K} {R : Subalgebr
   have h2 := hu.2.2.2
   nlinarith [w.nonneg x, w.nonneg x⁻¹]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_isCentredAt {W : PointSpace k K} (hW : IsNormalVariety W) {w : LocalSeminorm k K} {R R' : Subalgebra k K} (hR : R ∈ W)
     (hR' : R' ∈ W) (c : w.IsCentredAt R) (c' : w.IsCentredAt R') : R = R' := by
   obtain ⟨O, hO, hd⟩ := AwayLocalization.exists_isValuationSubalgebra_dominates (isLocalSubalgebra_unitBall w)

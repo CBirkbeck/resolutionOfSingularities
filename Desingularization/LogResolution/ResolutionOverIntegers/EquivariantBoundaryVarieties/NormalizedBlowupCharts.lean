@@ -28,6 +28,7 @@ theorem le_of_mem_spec {B R : Subalgebra k K} (h : R ∈ spec B) : B ≤ R := by
   obtain ⟨p, -, rfl⟩ := h
   exact le_localizationAt B p
 
+omit [FaithfulSMul k K] in
 theorem isNormal_of_mem_spec {B R : Subalgebra k K} (hB : IsNormal B) (h : R ∈ spec B) : IsNormal R := by
   obtain ⟨p, hp, rfl⟩ := h
   exact mem_localizationAt_of_isIntegral hp hB

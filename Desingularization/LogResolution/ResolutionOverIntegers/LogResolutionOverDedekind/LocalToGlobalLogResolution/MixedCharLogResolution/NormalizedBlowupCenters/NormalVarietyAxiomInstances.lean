@@ -38,6 +38,7 @@ omit [IsLocalRing Λ] in
 theorem normalizationIsHomogeneous (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizationIsHomogeneous Λ :=
   normalizationIsHomogeneous_of_isNoetherianRing Λ (normalizationIsFiniteChart Λ hFN)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem idealSheafAxioms : IdealSheafAxioms Λ := idealSheafAxioms_of_axioms (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
 
 omit [IsLocalRing Λ] [IsDomain Λ] in
@@ -61,6 +62,7 @@ theorem localSeminormProperties : LocalSeminormProperties Λ := localSeminormPro
 theorem normalizedBlowupUniversalProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupUniversalProperties Λ :=
   normalizedBlowupUniversalProperties_of_normalizedBlowupProperties Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (normalizedBlowupProperties Λ hFN) (localSeminormProperties Λ)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem extendByClosureIsCoherent : ExtendByClosureIsCoherent Λ := extendByClosureIsCoherent_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
 
 theorem normalizedBlowupOfNormalizedBlowup (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupOfNormalizedBlowup Λ :=
@@ -77,6 +79,7 @@ theorem normalizedBlowupIsNormalVariety (hFN : Desingularization.LogResolution.E
 theorem spaceIsBlowupModel (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : SpaceIsBlowupModel Λ :=
   spaceIsBlowupModel_of_normalizedBlowup (normalizedBlowupIsNormalVariety Λ hFN)
 
+omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem openSubspaceIsNormalVariety : OpenSubspaceIsNormalVariety Λ := (normalVarietyAxioms Λ).openVar
 
 omit [IsLocalRing Λ] [IsDomain Λ] in

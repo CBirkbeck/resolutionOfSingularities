@@ -62,8 +62,11 @@ end IsResiduallyTrivialIsometry
 namespace SimpleRootSetup
 variable (S : SimpleRootSetup K)
 
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem monic_liftedDefiningPoly : S.liftedDefiningPoly.Monic := monic_of_monic_map_subtype S.compositumClosure (S.map_liftedDefiningPoly ▸ S.chartGerm)
+omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem coeffNormLe_liftedDefiningPoly : CoeffNormLe (S.liftedDefiningPoly.map S.compositumClosure.subtype) 1 := S.map_liftedDefiningPoly ▸ S.g1
+omit [CompleteSpace K] in
 theorem coeffNormLe_derivative_liftedDefiningPoly : CoeffNormLe ((derivative S.liftedDefiningPoly).map S.compositumClosure.subtype) 1 := by
   rw [← derivative_map, S.map_liftedDefiningPoly]
   exact coeffNormLe_derivative S.g1

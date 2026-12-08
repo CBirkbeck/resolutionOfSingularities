@@ -13,6 +13,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem eq_of_mem_spec_of_nonUnitsIn_iff {R ξ ξ' : Subalgebra k K} (hξ : ξ ∈ spec R) (hξ' : ξ' ∈ spec R)
     (h : ∀ z ∈ R, z ∈ nonUnitsIn ξ ↔ z ∈ nonUnitsIn ξ') : ξ = ξ' := by
   obtain ⟨P, hP, rfl⟩ := hξ
@@ -213,6 +214,7 @@ theorem hasDualMonomialsAt_self_of_one_mem_pullback (h : IsGoodChartSpace p F D 
     exact isUnitIn_pow (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.CubeMonoid.ToricChartGenerization.isUnitIn_prod _ _ fun i _ => isUnitIn_zpow (hu i) _) n
   exact (subset_nonUnitsIn_of_isBoundaryComponent hξ.2.2 h2).2 h3
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem hasDualMonomialsOffCenter : HasDualMonomialsOffCenter.{u} p := fun _ _ _ _ _ _ _ _ h _ hR _ _ hle h1 =>
   hasDualMonomialsAt_of_le (hasDualMonomialsAt_self_of_one_mem_pullback h hR h1) hle
 

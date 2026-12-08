@@ -39,6 +39,7 @@ theorem extendByZero_of_not_mem (C : Desingularization.LogResolution.ExistenceOf
 
 variable (p : ℕ) [Fact p.Prime]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartProjection_X (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (v : Fin n ⊕ Fin r') :
     projection p C r' (algebraMap _ (TorsorCoordRing p C r') (X v : MvPolynomial (Fin n ⊕ Fin r') (QuotientPMonomial p C))) = varImage p C r' v := by
   simp [chartProjection_algebraMap, projectionPolyHom]
@@ -50,10 +51,12 @@ theorem unitCoordinateLift_sumMap_val (C : Desingularization.LogResolution.Exist
   · simp [varImage, i.2]
   · simp [varImage]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartSection_unitCoordinate (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (v : ↥C.xs ⊕ Fin r') :
     sectionHom p C r' (torsorVar p C C.xs r' v) = torsorCoordVar p C r' (Sum.map Subtype.val id v) := by
   rcases v with i | e <;> simp [chartSection_algebraMap, sectionPolyHom]
 
+omit [Fact (Nat.Prime p)] in
 theorem chartSection_ofBase (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) (r' : ℕ) (s : S) :
     sectionHom p C r' (ofChartRing p C C.xs r' s) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.ofChartRing (p := p) (r' := r') C s := by
   simp [chartSection_algebraMap, sectionPolyHom]

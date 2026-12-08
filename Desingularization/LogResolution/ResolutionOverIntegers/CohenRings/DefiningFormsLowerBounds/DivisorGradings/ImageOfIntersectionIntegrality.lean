@@ -66,11 +66,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h2 : ρ.toRingHom (p.eval₂ ψ x) = 0 := by rw [h0, map_zero]
   exact this.symm.trans h2
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_normalization_le {B : Subalgebra Λ L} (hB : B ≤ ξ) : imageOfInter ρ (normalization B) ≤ normalization (imageOfInter ρ B) := by
   intro y hy
   obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy
   exact mem_normalization.2 (isIntegral_apply ρ hB x (mem_normalization.1 hx))
 
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ L] [FaithfulSMul Λ M] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.mem_preimageOfSubalgebra_of_isIntegral (hξ : ∀ x : L, IsIntegral ξ x → x ∈ ξ) {S : Subalgebra Λ M} (hS : ∀ y : M, IsIntegral S y → y ∈ S) :
     ∀ x : L, IsIntegral (preimageOfSubalgebra ρ S) x → x ∈ preimageOfSubalgebra ρ S := by
   intro x hx

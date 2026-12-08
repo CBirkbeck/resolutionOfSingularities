@@ -54,6 +54,7 @@ theorem exists_point_eq_of_mem_spec (hη : genericPoint S ∈ U) {R : Subalgebra
     rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
   exact congrArg _ this
 
+omit [FaithfulSMul k K] in
 theorem exists_ne_zero_mul_eq_of_mem_point {x : S} (hx : x ∈ U) {r : K} (hr : r ∈ M.point x) :
     ∃ a b, b ≠ 0 ∧ r * sectionsToField M U (genericPoint_mem hx) b = sectionsToField M U (genericPoint_mem hx) a := by
   have key : ∀ z (hz : z ∈ U), z = x → r ∈ M.point z →

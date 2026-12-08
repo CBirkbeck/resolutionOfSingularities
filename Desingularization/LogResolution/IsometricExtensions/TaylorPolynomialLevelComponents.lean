@@ -74,6 +74,7 @@ variable (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthono
 noncomputable def levelComponents (N : ℕ) (x : E) : (σ → Fin (p ^ (N + 1))) → E :=
   Classical.choose ((isPowOrthonormalBasis_boxBasis_pow_succ hu N).span x)
 
+omit [IsUltrametricDist E] in
 lemma eq_sum_boxBasis_mul_levelComponents_pow (N : ℕ) (x : E) :
     x = ∑ I, boxBasis u (p ^ (N + 1)) I * levelComponents u hu N x I ^ p ^ (N + 1) :=
   Classical.choose_spec ((isPowOrthonormalBasis_boxBasis_pow_succ hu N).span x)

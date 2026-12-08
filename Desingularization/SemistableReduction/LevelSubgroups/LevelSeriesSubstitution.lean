@@ -37,6 +37,7 @@ lemma extendVars_subst_levelSeries (G : Desingularization.NonarchimedeanAnalysis
   unfold extendVars
   rw [subst_comp_subst_apply (hasSubst_levelSeries Y) (hasSubst_X_castLE hj)]
 
+omit [Fact (Nat.Prime p)] [CharP P p] in
 lemma subst_setting_toDisc (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : subst Y.T.st G = subst Y.c (extendVars hj (subst Y.w G)) := by
   rw [extendVars_subst_levelSeries, subst_comp_subst_apply (hasSubst_extendVars_levelSeries Y) (hasSubst_coordSeries Y)]
   congr 1; funext i; exact Y.w_eq i

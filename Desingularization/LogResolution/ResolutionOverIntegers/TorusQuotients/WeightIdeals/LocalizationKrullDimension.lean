@@ -21,6 +21,7 @@ theorem mem_nonUnitsIn_localizationAt_iff {A : Subalgebra k K} {p : Ideal A} (hp
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨le_localizationAt A p a.2, (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hp a).1 ha⟩
 
+omit [FaithfulSMul k K] in
 theorem ringKrullDim_localizationAt_add_one_le {A : Subalgebra k K} {p q : Ideal A} (hp : p.IsPrime) (hq : q.IsPrime) (hpq : p < q) :
     ringKrullDim (localizationAt A p) + 1 ≤ ringKrullDim (localizationAt A q) := by
   have h1 := le_localizationAt A p

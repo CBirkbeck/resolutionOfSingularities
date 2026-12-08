@@ -7,6 +7,7 @@ universe u
 namespace SectionsIdeal
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
 
+omit [FaithfulSMul k K] in
 theorem mem_point_of_isIntegral (hV : IsNormalVariety M.pointSpace) (x : S) (z : K) (hz : IsIntegral (M.point x) z) : z ∈ M.point x := by
   obtain ⟨⟨s, -, -, hs, hW⟩, -⟩ := hV
   have hx : M.point x ∈ M.pointSpace := ⟨x, rfl⟩

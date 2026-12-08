@@ -46,6 +46,7 @@ theorem exists_not_mem_isIntegral_mul_of_isIntegral_localizationAt {A : Subalgeb
   obtain ⟨m, hm⟩ := IsIntegral.exists_multiple_integral_of_isLocalization p.primeCompl x hx
   exact ⟨m, m.2, hm⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_isUnitIn_isIntegral_mul_of_mem_spec {A R : Subalgebra k K} (hR : R ∈ spec A) {x : K} (hx : IsIntegral R x) :
     ∃ m ∈ A, IsUnitIn R m ∧ IsIntegral A (m * x) := by
   obtain ⟨p, hp, rfl⟩ := hR

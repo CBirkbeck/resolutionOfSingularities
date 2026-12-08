@@ -203,6 +203,7 @@ theorem exists_eq_evalTupleInto_div {L M : IntermediateField k F} (hM1 : L ≤ M
   rw [hrs, IntermediateField.coe_div, coe_evalTupleInto, coe_evalTupleInto]
   rfl
 
+omit [IsUltrametricDist F] in
 theorem algHom_ext_of_eq_on_tuple {L M : IntermediateField k F} (hM1 : L ≤ M) {b : Fin N → F}
     (hM2 : ∀ i, b i ∈ M) (hM3 : M ≤ L ⊔ adjoin k (range b)) {ψ₁ ψ₂ : M →ₐ[k] F}
     (h1 : ∀ x : L, ψ₁ (IntermediateField.inclusion hM1 x) = ψ₂ (IntermediateField.inclusion hM1 x))

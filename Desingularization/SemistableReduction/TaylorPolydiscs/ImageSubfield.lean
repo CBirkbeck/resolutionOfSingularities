@@ -62,6 +62,7 @@ noncomputable instance instAlgebraImageSubfield : Algebra P (imageSubfield Ψ G 
 omit [IsUltrametricDist P] in
 lemma algebraMap_imageSubfield (c : P) : algebraMap P (imageSubfield Ψ G hle) c = spanToGeneratedSubfield Ψ G hle (algebraMap P (tensorSpectrumSubalgebra Ψ) c) := rfl
 
+omit [IsUltrametricDist P] in
 lemma norm_algebraMap_imageSubfield (c : P) : ‖algebraMap P (imageSubfield Ψ G hle) c‖ = ‖c‖ := by
   rw [algebraMap_imageSubfield, norm_spanToGeneratedSubfield]
   show Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (MvPowerSeries (Fin m) P) c) = ‖c‖

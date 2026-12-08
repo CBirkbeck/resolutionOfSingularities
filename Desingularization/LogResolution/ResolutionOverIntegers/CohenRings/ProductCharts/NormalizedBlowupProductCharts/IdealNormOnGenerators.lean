@@ -75,6 +75,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations
 
 variable {kb K : Type u} [Field kb] [Desingularization.LogResolution.FFiniteCharPos kb] [Field K] [Algebra kb K]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.idealNorm_le_of_toFun_le_on_generators {X : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.BirationalSpace kb K} (hX : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsNormalSeparatedVariety X) {J : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IdealSheaf kb K}
     (hJ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsCoherentIdeal X J) {A : Subalgebra kb K} (hA : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.IsAffineChart A) (hAX : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec A ⊆ X)
     {S : Set K} (hS : ∀ R ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec A, J R = Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn R S)

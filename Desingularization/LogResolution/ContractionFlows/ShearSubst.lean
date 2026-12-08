@@ -111,6 +111,7 @@ lemma coeff_subst_setVarZero_of_eq_zero (H : Desingularization.NonarchimedeanAna
   simp_rw [key, smul_eq_mul, mul_ite, mul_one, mul_zero]
   rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl]
 
+omit [IsUltrametricDist P] in
 lemma X_dvd_sub_subst_setVarZero (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∣ H - subst (setVarZero m₀) H := by
   rw [X_dvd_iff]
   intro I hI

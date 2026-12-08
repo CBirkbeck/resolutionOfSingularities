@@ -65,6 +65,7 @@ theorem boundaryIdeal_subset (L : CommutativeAlgebraHypotheses k) {z : Subalgebr
   rw [show B.boundaryIdeal z = spanIn z (B.F.π R₁) from L.idls.pull_at B.F.var h₁ hz hd]
   exact spanIn_subset_of_subset (fun f hf => hd.1 (apply_subset_of_isCoherentIdeal L B.F.var B.F.idl h₁ hf))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_monomials_of_isCube (L : CommutativeAlgebraHypotheses k) (hc : IsCube A B i v N) {y : Subalgebra k A.K} (hy : BirationalSubalgebras.IsLocalSubalgebra y) {R₀}
     (h₀ : R₀ ∈ A.space) (hy0 : Dominates y R₀) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁} (h₁ : R₁ ∈ B.space)
     (hz1 : Dominates z R₁) (hzy : Dominates z (y.map i)) {a : A.K} (ha : a ∈ monomials A.boundaryIdeal y) : i a ∈ monomials B.boundaryIdeal z := by
@@ -90,6 +91,7 @@ theorem var_mem_monomials (L : CommutativeAlgebraHypotheses k) (Fm : FamilyPrope
   rw [show B.boundaryIdeal z = spanIn z (B.F.π R₁) from L.idls.pull_at B.F.var h₁ hz hz1]
   exact spanIn_subset_radicalIn (hz1.1 hm.1) (fun f hf => radicalIn_subset_of_le hz1.1 (hm.2.2 hf))
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem prod_pow_vars_mem_monomials (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (hc : IsCube A B i v N) {z : Subalgebra k B.K} (hz : BirationalSubalgebras.IsLocalSubalgebra z) {R₁}
     (h₁ : R₁ ∈ B.space) (hz1 : Dominates z R₁) (e : ι → ℕ) : (∏ t, v t ^ e t) ∈ monomials B.boundaryIdeal z := by
   have h1 := one_mem_monomials (boundaryIdeal_subset L hz h₁ hz1)

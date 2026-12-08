@@ -273,10 +273,12 @@ theorem sameGraded_wordPointMap (Λ : List (LetterSetup.Letter ι (M * N))) (x :
   | nil => exact Desingularization.AbsorbingWords.SameGraded.refl Q
   | cons l Λ ih => exact ih.trans (St.sameGraded_pointMove _ _)
 
+omit [IsScalarTower k g K] in
 theorem wordPointMap_mem_pointsOver (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) : St.wordPointMap Λ x Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v := fun f =>
   ((St.sameGraded_wordPointMap Λ x Q).norm_eq f).trans (hQ f)
 
+omit [IsScalarTower k g K] in
 theorem hasResidueMap_wordPointMap (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (gQ : HasResidueMap ι₀ Q) :
     HasResidueMap ι₀ (St.wordPointMap Λ x Q) := ResidueMap.of_sameGraded gQ (St.sameGraded_wordPointMap Λ x Q)
 

@@ -25,6 +25,7 @@ lemma IsJointlyGeneric.isGenericTupleOver_empty (fS : (AlgebraicIndependent.matr
     (hβ : IsJointlyGeneric L S β) (j : ι) :
     IsGenericTupleOver L ∅ (β j) := isGenericTupleOver_empty_of_isGenericTuple_family fS hβ j
 
+omit [IsAlgClosed κ] in
 lemma IsJointlyGeneric.comp_of_injective (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S) {β : ι → Fin N → κ}
     (hβ : IsJointlyGeneric L S β) {f : ι' → ι}
     (hf : Function.Injective f) : IsJointlyGeneric L S (fun j => β (f j)) :=

@@ -9,6 +9,7 @@ section
 variable {j : ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
 variable {N : ℕ} {ε ε' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K}
 
+omit [IsUltrametricDist K] in
 lemma coeff_cmp_sub_coeff_cmp_of_degree_eq (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)
     (hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m)) (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K) (J : Fin j →₀ ℕ) (hJ : J.degree = N + 1) :
     coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε H) - coeff J (Desingularization.NonarchimedeanAnalysis.Polydisc.comp ε' H) =

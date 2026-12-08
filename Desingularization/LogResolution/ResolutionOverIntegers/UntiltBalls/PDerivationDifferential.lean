@@ -87,6 +87,7 @@ theorem deltaDifferential_natCast (hpz : (p : IntMvPolynomial N) ∈ z) : pDeriv
     simp only [pDerivationRow, Fin.cases_succ, Derivation.map_natCast, map_zero, zero_pow hp.out.ne_zero]
     rw [Pi.single_eq_of_ne (Fin.succ_ne_zero i)]
 
+omit [z.IsPrime] in
 theorem deltaDifferential_sum (hpz : (p : IntMvPolynomial N) ∈ z) {c : ℕ} (l F : Fin c → IntMvPolynomial N) (hF : ∀ j, F j ∈ z) :
     pDerivationRow p z (∑ j, l j * F j) = ∑ j, (Ideal.Quotient.mk z (l j)) ^ p • pDerivationRow p z (F j) := by
   classical

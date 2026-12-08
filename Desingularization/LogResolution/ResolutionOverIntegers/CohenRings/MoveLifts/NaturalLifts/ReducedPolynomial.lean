@@ -93,10 +93,12 @@ theorem toReducedPoly_eval₂Hom (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1
   have h0 := Classical.choose_spec (G.c3 1 (MvPolynomial.eval₂Hom G.ι₁ G.bv y))
   exact (reduction_eq_of_eval₂Hom_sub_mem G y _ h0).symm
 
+omit [Fact (Nat.Prime p)] in
 theorem toReducedPoly_chartMap (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (s : S) :
     toReducedPoly G hN (G.ι₁ s) = MvPolynomial.C (Ideal.Quotient.mk _ s) := by
   simpa using toReducedPoly_eval₂Hom G hN (MvPolynomial.C s)
 
+omit [Fact (Nat.Prime p)] in
 theorem φ_polydiscVar (G : NaturalPolydiscAlgebra p B N S₁) (hN : 1 ≤ N) (i : Fin nB) : toReducedPoly G hN (G.bv i) = MvPolynomial.X i := by
   simpa using toReducedPoly_eval₂Hom G hN (MvPolynomial.X i)
 

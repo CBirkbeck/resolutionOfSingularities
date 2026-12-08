@@ -9,6 +9,7 @@ universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 omit [Desingularization.PerfectBaseField k] in
 theorem coeffSpanProperties : CoeffSpanProperties k := Desingularization.SemistableReduction.BallFamilies.coeffSpanProperties k
+omit [Desingularization.PerfectBaseField k] in
 theorem deformationExtensionProperties : DeformationExtensionProperties k := deformationExtensionProperties_of_coeffSpanProperties k (coeffSpanProperties k)
 omit [Desingularization.PerfectBaseField k] in
 theorem gaussNormProperties : GaussNormProperties k := Desingularization.SemistableReduction.BallFamilies.gaussNormProperties k

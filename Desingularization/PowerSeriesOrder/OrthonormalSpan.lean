@@ -100,6 +100,7 @@ lemma exists_best_approximation_span (hadd : ∀ x y : V, N (x + y) ≤ max (N x
     exact hii c q ρ hc.le fun i => hq i c ρ hc.le hρ
   exact hfq.trans (hd c')
 
+omit [IsUltrametricDist F] in
 theorem exists_orthonormal_span_eq (hadd : ∀ x y : V, N (x + y) ≤ max (N x) (N y))
     (hsmul : ∀ (c : F) (x : V), N (c • x) = ‖c‖ * N x) (hsph : Desingularization.AbsorbingWords.SphericallyComplete F)
     (hval : ∀ d : ℝ, 0 < d → ∃ μ : F, ‖μ‖ = d) :

@@ -29,6 +29,7 @@ theorem boundaryIdeal_zero_mapToExtensionField [FaithfulSMul k K] (hI : IdealShe
     (b.T.X' 0).F.π (mapToExtensionField R) = algebraMap K (b.T.Kf 0) '' b.B.F.π R := by
   rw [(b.T.X' 0).piEq _ ((mapToExtensionField_mem_space_zero_iff b).2 hR), pullToExtension_mapToExtensionField, hI.pull_self b.B.F.var b.B.F.idl hR]
 
+omit [IsLocalRing k] in
 theorem idealNorm_boundaryIdeal_zero_eq [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : BaseGermData k p κ t K) (u : LocalSeminorm k (b.T.Kf 0)) :
     idealNorm (b.T.X' 0).F.X (b.T.X' 0).F.π u = idealNorm b.B.F.X b.B.F.π (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u) := by
   rw [b.T.base_X]
@@ -44,6 +45,7 @@ theorem exists_isCentredAt_zero_iff (b : BaseGermData k p κ t K) (u : LocalSemi
   · rintro ⟨R, hR, hc⟩
     exact ⟨_, ⟨R, hR, rfl⟩, restrictToSubfield_isCentredAt_iff.1 hc⟩
 
+omit [IsLocalRing k] in
 theorem mem_tube_zero_iff [FaithfulSMul k K] (hI : IdealSheafProperties k) (b : BaseGermData k p κ t K) (u : LocalSeminorm k (b.T.Kf 0)) :
     u ∈ (b.T.X' 0).F.tube (b.T.X' 0).F.X ↔ Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.restrictToSubfield (K := K) u ∈ b.B.F.tube b.B.F.X := by
   unfold EquivariantBoundaryVariety.tube

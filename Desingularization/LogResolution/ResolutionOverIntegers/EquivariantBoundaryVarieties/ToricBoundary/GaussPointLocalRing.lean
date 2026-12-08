@@ -12,6 +12,7 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 theorem isLocalRing_gaussPoint : IsLocalRing (gaussPoint (j := j) R) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 (isLocalSubalgebra_gaussPoint R)
 
+omit [FaithfulSMul k K] in
 theorem mul_mem_span_maximalIdeal_sq {x y : RationalFunctionField K j}
     (hx : x ∈ Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R))))
     (hy : y ∈ Submodule.span (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' ((↑) '' ((maximalIdeal R : Ideal R) : Set R)))) :

@@ -15,6 +15,7 @@ theorem mem_of_mem_span_of_subset_of_le {R O : Subalgebra k K} (hRO : R ≤ O) {
   | add x y _ _ hx hy => exact P.add_mem hx hy
   | smul r x _ hx => exact P.smul_mem (⟨r, hRO r.2⟩ : O) hx
 
+omit [FaithfulSMul k K] in
 theorem idealIntegralClosure_subset_spanIn {R O : Subalgebra k K} (hO : IsValuationSubalgebra O) (hRO : R ≤ O) (I : Set K) :
     idealIntegralClosure R I ⊆ spanIn O I := fun _ hf => mem_spanIn_of_mem_idealIntegralClosure hf hO hRO
 

@@ -49,10 +49,12 @@ theorem isMonomial_inv (d : RegularLocalChartData p w κ τ) {a : Ω} (ha : IsMo
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [Pi.neg_apply, zpow_neg]
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_zpow (d : RegularLocalChartData p w κ τ) {a : Ω} (ha : IsMonomial d a) : ∀ k : ℤ, IsMonomial d (a ^ k)
   | (k : ℕ) => by simpa using isMonomial_pow d ha k
   | Int.negSucc k => by rw [zpow_negSucc]; exact isMonomial_inv d (isMonomial_pow d ha _)
 
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem isMonomial_prod_pow (d : RegularLocalChartData p w κ τ) {r : ℕ} (y : Fin r → Ω) (hy : ∀ i, IsMonomial d (y i)) (A : Fin r → ℕ) :
     IsMonomial d (∏ i, y i ^ A i) := by
   classical

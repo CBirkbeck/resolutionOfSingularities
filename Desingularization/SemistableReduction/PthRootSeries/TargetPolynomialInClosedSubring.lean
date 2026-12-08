@@ -106,6 +106,7 @@ lemma norm_targetPolynomial_eval₂_le (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : 
 
 variable [CompleteSpace Q]
 
+omit [IsUltrametricDist P] in
 theorem exists_solution_mem_of_isClosed_subring (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ} (β : Fin j → MvPowerSeries (Fin j) P) {B : ℝ}
     (hB1 : 1 ≤ B) (hB : ∀ m I, ‖MvPowerSeries.coeff I (β m)‖ ≤ B) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β))
     (S : Subring Q) (hS : IsClosed (S : Set Q)) (hPS : ∀ c, ι c ∈ S) {π₂ : P} (hπ₂0 : π₂ ≠ 0)

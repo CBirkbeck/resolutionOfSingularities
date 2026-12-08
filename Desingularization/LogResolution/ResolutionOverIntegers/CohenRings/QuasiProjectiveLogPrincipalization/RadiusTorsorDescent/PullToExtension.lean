@@ -151,6 +151,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ⟨Set.singleton_subset_iff.2 hD.2.2.2.1, fun R hR => (hD.2.2.2.2.2.2.2 R hR).1⟩
   rw [(TorsorChart.genOn_torsorChart_pullToExtension (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.krullDomainProperty k) hHX hTt hTK hD hG).2 R' hR', Set.image_singleton]
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.radiusTorsorLogBlowupCondition [FaithfulSMul k K] : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CenteredTubePoints.RestrictionMapsTorsorPointsToCubePoints T i := by
   intro r₀ D w₂ hw
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.CubeQuasiProjectivity.faithfulSMul_cubeTower_field T (i+2)
@@ -213,6 +214,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   by_contra hU
   exact hx ((w.supp x hxR).2 hU)
 
+omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.RadiusTorsorLogBlowup.isAdmissibleIdeal_pullToExtension [FaithfulSMul k K] {r₀ : ℕ} (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.RadiusTorsorFrame T i r₀) {J : IdealSheaf k (T.Kf (i+2))}
     (hJ : (T.X' (i+2)).F.IsAdmissibleIdeal (T.X' (i+2)).F.X J) :
     D.X2.F.IsAdmissibleIdeal D.X2.F.X (pullToExtension (T.X' (i+2)).F.X J) := by

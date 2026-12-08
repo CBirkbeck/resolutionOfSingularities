@@ -62,6 +62,7 @@ theorem pullback_apply_subset {X : PointSpace k K} {J : IdealSheaf k K} (hX : Is
   rintro f ⟨R₀, hR₀, hdom, hf⟩
   exact hdom.1 (isCoherentIdeal_apply_subset hX hJ hR₀ hf)
 
+omit [FaithfulSMul k K] in
 theorem one_mem_boundaryMonoid_pullback {X : PointSpace k K} {π₀ : IdealSheaf k K} (hX : IsNormalVariety X) (hπ : IsCoherentIdeal X π₀) (R : Subalgebra k K) :
     (1 : K) ∈ boundaryMonoid (pullback X π₀) R := by
   refine ⟨R.one_mem, one_ne_zero, fun f hf => ⟨pullback_apply_subset hX hπ R hf, 1, ?_⟩⟩

@@ -98,6 +98,7 @@ lemma coeff_taylorCoeffs (x : E) (J : σ →₀ ℕ) (N : ℕ) (hJ : ∀ m, J m 
     coeff J (taylorCoeffs u hu x) = coeff J (taylorPolynomial u hu N x) :=
   coeff_taylorPolynomial_eq_of_lt u hu _ _ x J (lt_pow_degree_succ J) hJ
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial (N : ℕ) (x : E) (J : σ →₀ ℕ) :
     coeff J (taylorPolynomial u hu N x) = ∑ I, coeff J (addXPow u fun m => (I m : ℕ)) * levelComponents u hu N x I ^ p ^ (N + 1) := by
   simp only [taylorPolynomial, map_sum, coeff_mul_C]

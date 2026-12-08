@@ -50,6 +50,7 @@ noncomputable def quotientMapToChart (i : At.ι) :
     rw [chartAlgebraEquiv_uniformizer]
     exact Ideal.subset_span rfl)
 
+omit [IsLocalRing Λ] [CharP kb p] in
 theorem quotientMap_mk (i : At.ι) (x : Y.A (lk.e i)) :
     quotientMapToChart Y At lk i (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk _ (chartAlgebraEquiv Y At lk i x) :=
   Ideal.quotientMap_mk

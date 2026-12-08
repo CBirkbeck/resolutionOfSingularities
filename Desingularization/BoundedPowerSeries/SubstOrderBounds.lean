@@ -64,6 +64,7 @@ lemma hasOrderAtLeast_pow_sub_X_pow {κ : Fin j → PolydiscSeries j P} {d : ℕ
     have := ((hasOrderAtLeast_one_X a).pow b).mul (hE a)
     exact hasOrderAtLeast_mono this (by omega)
 
+omit [IsUltrametricDist P] in
 lemma hasOrderAtLeast_monomialSubst_sub {κ : Fin j → PolydiscSeries j P} {d : ℕ} (hκ : ∀ m, HasOrderAtLeast 1 (κ m))
     (hE : ∀ m, HasOrderAtLeast d (κ m - X m)) (I : Fin j →₀ ℕ) :
     HasOrderAtLeast (I.degree + d - 1) (monomialSubst κ I - monomialSubst (fun m => X m) I) := by

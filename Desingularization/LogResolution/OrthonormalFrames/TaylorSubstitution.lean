@@ -76,6 +76,7 @@ lemma substHom_apply {B : Fin j → Desingularization.NonarchimedeanAnalysis.Pol
     substHom hB0 f = subst B f := by
   simp [substHom]
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.map_substHom {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) {n : ℕ} {F : IteratedSeries j P}
     (hF : LowDegreeCoeffsVanish n F) : LowDegreeCoeffsVanish n (map (substHom hB0) F) := by
   intro I J h

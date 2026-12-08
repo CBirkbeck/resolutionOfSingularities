@@ -33,6 +33,7 @@ variable (a₀ : Fin (N + 1))
   (h₀ : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a₀))
 
+omit [FaithfulSMul (Λ) K] in
 theorem coordinateInField_ne_zero (a : Fin (N + 1))
     (ha : genericPoint S ∈ j ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : coordinateInField M j a₀ h₀ a ≠ 0 := by

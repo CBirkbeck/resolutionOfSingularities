@@ -132,6 +132,7 @@ noncomputable abbrev faceCharacter : Multiplicative Q' →* AddMonoidAlgebra (lo
   faceCharacterHom _ e κ sec (unitMonomial_sub_section_mem_localizationAt hA' hP' T hQQ' κ sec hker hκs) (faceOf_unitExponents hA')
 
 open Classical in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem coeff_constantRingHom_mul_faceCharacter (a : A) (q : Q') (v : Fin dd → ℤ) :
     (constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e) a * faceCharacter hA' hP' T hQQ' κ sec hker hκs (Multiplicative.ofAdd q)).coeff v
       = if (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceExponentMap κ (q : Fin r → ℤ) = v then
@@ -149,6 +150,7 @@ theorem coeff_constantRingHom_mul_faceCharacter (a : A) (q : Q') (v : Fin dd →
     simp [h]
 
 include hA' hP' T hQQ' in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
 theorem faceCharacter_ofAdd_eq_constantRingHom (q : Fin r → ℤ) (hq : q ∈ Q) :
     faceCharacter hA' hP' T hQQ' κ sec hker hκs (Multiplicative.ofAdd ⟨q, hQQ' hq⟩) =
       constantRingHom (dd := dd) hA' (P' := P') (Q := Q) (e := e) ⟨unitMonomial e q, (T).emem _ hq⟩ := by

@@ -158,6 +158,7 @@ omit [IsUltrametricDist P] in
 lemma taylor_X (b : Fin j) : taylor (X b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (X b) + X b := by
   simpa [taylor_one] using taylor_X_mul (P := P) b 1
 
+omit [IsUltrametricDist P] in
 lemma taylor_coe_mul (p : MvPolynomial (Fin j) P) :
     ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, taylor ((p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * g) = taylor (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * taylor g := by
   induction p using MvPolynomial.induction_on with

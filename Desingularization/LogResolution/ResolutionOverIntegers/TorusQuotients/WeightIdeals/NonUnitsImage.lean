@@ -38,6 +38,7 @@ theorem image_coe_preimage_eq_of_subset (R : Subalgebra k K) (S : Set K) (hS : S
   · intro hx
     exact ⟨⟨x, hS hx⟩, hx, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_or_eq_zero_nonUnitsIn_eq_spanIn_union (R : Subalgebra k K) [IsLocalRing R] [IsNoetherianRing R] (Mk Hk : Set K) {c : ℕ}
     (y : Fin c → K) (hM : Mk ⊆ nonUnitsIn R) (hH : Hk ⊆ nonUnitsIn R) (hy : ∀ i, y i ∈ nonUnitsIn R)
     (h1 : nonUnitsIn R = spanIn R (Mk ∪ Set.range y)) (h2 : nonUnitsIn R = spanIn R Hk) :

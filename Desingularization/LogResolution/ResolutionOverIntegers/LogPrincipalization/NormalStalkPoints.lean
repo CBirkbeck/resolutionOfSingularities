@@ -59,6 +59,7 @@ theorem mem_point_iff {x : S} {y : K} : y ∈ M.point x ↔ ∃ a, stalkToField 
 omit [FaithfulSMul k K] in
 theorem stalkToField_mem_point {x : S} (a : S.presheaf.stalk x) : stalkToField M x a ∈ M.point x := (mem_point_iff M).2 ⟨a, rfl⟩
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_stalkToField_iff {x : S} (a : S.presheaf.stalk x) : IsUnitIn (M.point x) (stalkToField M x a) ↔ IsUnit a := by
   constructor
   · rintro ⟨-, h0, hinv⟩
@@ -88,6 +89,7 @@ noncomputable def stalkEquivPoint (x : S) : S.presheaf.stalk x ≃+* M.point x :
       obtain ⟨a, ha⟩ := (mem_point_iff M).1 y.2
       exact ⟨a, Subtype.ext ha⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isIntegrallyClosed_stalk_iff_point (x : S) : IsIntegrallyClosed (S.presheaf.stalk x) ↔ IsIntegrallyClosed (M.point x) :=
   ⟨fun _ => IsIntegrallyClosed.of_equiv (stalkEquivPoint M x), fun _ => IsIntegrallyClosed.of_equiv (stalkEquivPoint M x).symm⟩
 

@@ -30,6 +30,7 @@ omit [FaithfulSMul (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRi
 theorem boundaryEquation_mem_nonUnitsIn_component : d.C.boundaryEquation d.i ∈ nonUnitsIn h.O :=
   (d.hiff _ (d.boundaryEquation_mem d.i)).2 (Submodule.subset_span rfl)
 
+omit [TrivialAlgebraCondition (ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p) h.KH] in
 theorem prod_residueBoundaryEquation_mem_radical (hgen : pullback h.FH.X h.FH.π d.residuePoint = spanIn d.residuePoint {d.residueBoundaryGenerator}) :
     ∏ k, d.residueOtherBoundaryEquation k ∈ radicalIn d.residuePoint (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback h.FH.X h.FH.π) (traceDivisors h.F h.D h.O h.ρ) d.residuePoint) := by
   have hgU := isUnitIn_component_of_pullback_eq_span h d.hRW d.hRO d.hg

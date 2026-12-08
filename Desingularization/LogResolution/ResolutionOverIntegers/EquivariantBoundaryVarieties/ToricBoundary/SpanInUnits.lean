@@ -61,6 +61,7 @@ theorem isUnitIn_unitMonomial_of_isUnitIn {R : Subalgebra k K} {r : ℕ} {e : Fi
   rw [unitMonomial_sub]
   exact isUnitIn_div (hQ c₁ hc₁) (hQ c₂ hc₂)
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_mem_monoid_of_one_mem_spanIn {R : Subalgebra k K} {πR : Set K} (C : LogCoordinates R πR) (h1 : (1 : K) ∈ spanIn R πR) :
     ∀ a ∈ C.Q, a = 0 := by
   obtain ⟨a₀, ha₀, hord, hrad⟩ := C.bdry

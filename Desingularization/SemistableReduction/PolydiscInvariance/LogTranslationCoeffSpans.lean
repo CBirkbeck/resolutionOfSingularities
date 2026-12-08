@@ -62,6 +62,7 @@ theorem mapsToUnitMultiple_zpow (hSA : CoeffSpanProperties k) {S : Subalgebra k 
 theorem laurentMonomial_eq_prod {r : ℕ} (e : Fin r → Kˣ) (a : Fin r → ℤ) : LogCharts.laurentMonomial e a = ∏ i, (e i : K) ^ a i := by
   simp [LogCharts.laurentMonomial]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsToUnitMultiple_laurentMonomial (hSA : CoeffSpanProperties k) {S : Subalgebra k K} {τ : SeriesAlgHom k K σ} {r : ℕ} (e : Fin r → Kˣ)
     (he : ∀ i, MapsToUnitMultiple (S : Set K) τ (e i)) (a : Fin r → ℤ) : MapsToUnitMultiple (S : Set K) τ (LogCharts.laurentMonomial e a) := by
   rw [laurentMonomial_eq_prod]

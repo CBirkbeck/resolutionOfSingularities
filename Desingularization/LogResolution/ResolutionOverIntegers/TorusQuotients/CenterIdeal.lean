@@ -49,6 +49,7 @@ theorem localSeminorm_eq_one_of_not_mem_centerIdeal {w : LocalSeminorm k L} {B :
   rw [mem_centerIdeal] at h
   exact le_antisymm (hB _ b.2).2 (not_lt.mp h)
 
+omit [FaithfulSMul k L] in
 theorem isCentredAt_localizationAt_centerIdeal (w : LocalSeminorm k L) (B : Subalgebra k L) (hB : ∀ b ∈ B, b ∈ w.R ∧ w.v b ≤ 1) :
     w.IsCentredAt (localizationAt B (centerIdeal w B hB)) := by
   have hp := centerIdeal_isPrime w B hB

@@ -42,6 +42,7 @@ theorem leadingCoeffMatrix_entries_mem_and_norm_le_one (hGK : IsGaussTuple (norm
     ∀ i j, leadingCoeffMatrix X t i j ∈ (FamilyEquivariance.adjoinedField Z).toSubfield ∧ ‖leadingCoeffMatrix X t i j‖ ≤ 1 := fun i j =>
   ⟨coeff_additiveSystem_mem_adjoinedField Z t i _ _, norm_coeff_additiveSystem_le_one hGK t i _ _⟩
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussPointRadiusOne_target_of_source [hp : Fact p.Prime] [CharP Ω p] (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n)
     (σ θ : Fin X.e → Ω) (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0)
     (hσ : ∀ j, ‖σ j‖ ≤ 1) (hθ : ∀ j, ‖θ j‖ ≤ 1) (hG : IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) σ) :
@@ -54,6 +55,7 @@ theorem isGaussPointRadiusOne_target_of_source [hp : Fact p.Prime] [CharP Ω p] 
     (fun i j => ⟨neg_mem (hMi i j).1, by rw [Matrix.neg_apply, norm_neg]; exact (hMi i j).2⟩)
     (by rw [neg_mul_neg, Matrix.mul_nonsing_inv _ (isUnit_det_leadingCoeffMatrix t)]) σ θ ε hσ hε hrel hG
 
+omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem isGaussPointRadiusOne_source_of_target [hp : Fact p.Prime] [CharP Ω p] (hGK : IsGaussTuple (normValuation Ω) K.val a 1) (Z : GaussExtension Y) (t : Fin n)
     (σ θ : Fin X.e → Ω) (h0 : ∀ l, additiveSystemEval p X.D (scaledSourceCoeffTable X Y t) σ l + additiveSystemEval p X.D (scaledTargetCoeffTable X Y t) θ l = 0)
     (hσ : ∀ j, ‖σ j‖ ≤ 1) (hθ : ∀ j, ‖θ j‖ ≤ 1) (hG : IsGaussPointRadiusOne (FamilyEquivariance.adjoinedField Z : Set Ω) θ) :

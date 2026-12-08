@@ -65,6 +65,7 @@ lemma residueFieldHom_eq_of_eqOn_subfield (hc : ScaledUltralimitData H t U K Rg 
   congr 1
   exact ext_evalRingHom fun n => hag n _ (residueLift_mem K1 himm k)
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist K] in
 lemma residueFieldHom_eq_proj_residueLift (hc : ScaledUltralimitData H t U K Rg π) (K1 : Subfield E)
     (himm : ∀ x : E, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (T : ∀ n, E →+* H n)
     (hT : ∀ n x, ‖T n x‖ = ‖x‖) (k : Desingularization.NonarchimedeanAnalysis.NormResidueField E) :

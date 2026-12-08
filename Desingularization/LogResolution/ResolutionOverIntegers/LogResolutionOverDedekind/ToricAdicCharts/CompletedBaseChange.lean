@@ -95,6 +95,7 @@ theorem primeAndMonomialIdeal_eq (T : ToricAdicChartPair p Q c S) (f : Q →+ Q'
   letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [primeAndMonomialIdeal, ToricCompletedBaseChange.baseChangeChart_apply, includeLeft_single_map_eq_includeRight_character]; rfl
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_baseChange_sub_mem_span (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') (m : ℕ) :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ∀ s : AdicCompletion (primeAndMonomialIdeal p T.toToricFPair f (f T.α)) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S), ∃ x : ToricCompletedBaseChange.BaseChange Q Q' S,
@@ -128,6 +129,7 @@ theorem exists_baseChange_sub_mem_span (T : ToricAdicChartPair p Q c S) (f : Q �
   rw [e]
   exact Ideal.add_mem _ hb hx2
 
+omit [Fact (Nat.Prime p)] in
 theorem injective_quotient_baseChangeToCompletion (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') (m : ℕ) :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ∀ x : ToricCompletedBaseChange.BaseChange Q Q' S, baseChangeToCompletion T.toToricFPair f (f T.α) x ∈

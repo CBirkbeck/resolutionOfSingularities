@@ -47,6 +47,7 @@ omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_C {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) (c : E) : evalFrame ι x (C c) = ι c := by
   rw [← MvPolynomial.coe_C, evalFrame_coe, MvPolynomial.eval₂_C]
 
+omit [IsUltrametricDist E] [IsUltrametricDist Pf] in
 lemma evalFrame_one {m : ℕ} (ι : E →+* Pf) (x : Fin m → Pf) : evalFrame ι x 1 = 1 := by
   have := evalFrame_C ι x 1; rwa [map_one, map_one] at this
 
@@ -80,6 +81,7 @@ lemma evalFrame_rename {m m' : ℕ} (ι : E →+* Pf) (f : Fin m ↪ Fin m') (x 
 
 variable [CompleteSpace Pf] {m : ℕ} {ι : E →+* Pf} {x : Fin m → Pf}
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_add (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖ ≤ 1) {G H : MvPowerSeries (Fin m) E}
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) : evalFrame ι x (G + H) = evalFrame ι x G + evalFrame ι x H := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_add hι norm_one.le hx hG hH
@@ -88,6 +90,7 @@ lemma evalFrame_sub (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) : evalFrame ι x (G - H) = evalFrame ι x G - evalFrame ι x H := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_sub hι norm_one.le hx hG hH
 
+omit [IsUltrametricDist E] in
 lemma evalFrame_mul (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖ ≤ 1) {G H : MvPowerSeries (Fin m) E}
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) : evalFrame ι x (G * H) = evalFrame ι x G * evalFrame ι x H := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_mul hι norm_one.le hx hG hH

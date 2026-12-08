@@ -180,6 +180,7 @@ omit [PerfectRing P p] in
 lemma derivativeDefect_pow_char (b : Fin j) (f : G.O) : derivativeDefect G b (f ^ p) = 0 := by
   unfold derivativeDefect; rw [map_pow G.ψ, coeff_single_taylorExpansion_pow_char, partialDeriv_pow_char, map_zero, sub_zero]
 
+omit [PerfectRing P p] in
 lemma derivativeDefect_one (b : Fin j) : derivativeDefect G b 1 = 0 := by
   simpa using derivativeDefect_pow_char G b 1
 

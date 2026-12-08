@@ -91,6 +91,7 @@ lemma norm_evalHom_sub_le {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) {ρ : 
   have h := norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 (norm_extendByZero_le E hρ0 hρ) (norm_nonneg _) (norm_coeff_map_taylorCompleted_le Y E x)
   rwa [constantCoeff_map, Y.tayj_c] at h
 
+omit [CharP k p] in
 lemma evalHom_completedCoords {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) (m : Fin n) :
     evalHom Y E ha (Y.εj m) = E.i (Y.εj m) + extendByZero n a m := by
   rw [evalHom_apply, Y.tayj_ε, map_add, map_C, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add (norm_extendByZero_lt_one E ha) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _),

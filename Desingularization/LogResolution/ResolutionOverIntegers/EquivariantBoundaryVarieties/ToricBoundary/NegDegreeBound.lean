@@ -19,6 +19,7 @@ theorem negDegreeBound_coeff_le_sum (q0 : MvPolynomial (Fin j) (HomogeneousDirec
 theorem laurentMonomial_expToDegree (m : Fin j →₀ ℕ) : (laurentMonomial (expToDegree m) : RationalFunctionField K j) = ∏ i, torusVar i ^ m i := by
   simp [laurentMonomial, expToDegree, zpow_natCast]
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_eval₂_coaction_homogeneousDirectSum (q0 : MvPolynomial (Fin j) (HomogeneousDirectSum G)) (h : q0.eval₂ (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G) torusVar = 0) : q0 = 0 := by
   classical
   set M := ∑ m ∈ q0.support, negDegreeBound G (q0.coeff m) with hM

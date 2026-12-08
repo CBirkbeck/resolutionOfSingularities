@@ -14,6 +14,7 @@ omit [IsAlgClosed κ] in
 lemma isRkFinite_empty : (AlgebraicIndependent.matroid L κ).IsRkFinite (∅ : Set κ) :=
   (AlgebraicIndependent.matroid L κ).isRkFinite_of_finite finite_empty
 
+omit [IsAlgClosed κ] in
 lemma isGenericTupleOver_empty_of_isGenericTuple_family {J : Type*} [Fintype J] {S : Set κ}
     (fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S)
     {y : J → Fin N → κ} (hy : IsGenericTuple L S (fun x : J × Fin N => y x.1 x.2)) (j : J) :

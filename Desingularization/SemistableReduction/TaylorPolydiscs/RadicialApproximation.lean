@@ -25,6 +25,7 @@ lemma apply_gaussFieldConst_of_subst {σ : G.E →+* G.E}
     σ (gaussFieldConst G a) = gaussFieldConst G a :=
   hσ2 _ _ (by rw [coe_algebraMap_eq_C, MvPowerSeries.subst_C])
 
+omit [IsUltrametricDist P] in
 lemma radicialApprox_psi_of_subst {σ : G.E →+* G.E}
     (hb : ∀ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g → Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (subst W g))
     (hσ2 : ∀ f f' : G.O, (f' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst W (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) → σ (G.ψ f) = G.ψ f')

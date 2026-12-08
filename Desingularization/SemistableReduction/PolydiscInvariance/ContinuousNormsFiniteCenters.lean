@@ -7,6 +7,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem continuousNormsFiniteCenters_of_cubeGaussPoints (hL : Cubes.LocalAlgebraInputs k) (hGC : CubeGaussPoints k) (hCubeGradingDetermined : BallFamilies.CubeGradingDetermined k) : GaussNormsContinuousAndCentersFinite k := by
   intro A B i ι _ v N hcube η hη ζ S hG
   refine ⟨?_, ?_⟩

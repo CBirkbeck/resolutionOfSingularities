@@ -90,6 +90,7 @@ theorem move_move_eq_move_of_eq_add (hadd : ∀ P s t, PreservesValuation (normV
   rw [e2, e1, e3, h0, map_add, add_comm (Desingularization.AbsorbingWords.RealHahnSeries.C (a j₀))]
   exact hadd Q _ _ (preservesValuation_of_mem_pointsOver hQ) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
 
+omit [∀ i, IsUltrametricDist (E i)] in
 theorem exists_isLegal_move_ne_of_not_isNear {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (hG : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K.val a 1) (gK : HasResidueMap ι₀ (K.val : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ))
     (hne : ¬ Desingularization.LogResolution.PushedBall.IsNear K.val (ℓ.act K.val ![a j₀])) :
     ∃ y a', S.IsLegal y a' ∧ S.mv (t, true) a' y ≠ y := by

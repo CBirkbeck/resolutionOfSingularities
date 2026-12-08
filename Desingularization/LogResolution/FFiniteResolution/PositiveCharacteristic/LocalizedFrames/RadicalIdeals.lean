@@ -70,6 +70,7 @@ lemma isStable_mulIdeal_powIdeal (C : OrderCalculus k) (S : RadicalHypotheses A 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_sumTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) : A.IsStable (sumTerm D (fun n => partialDegreeSum d ν - d n) s g₁ g₂ ν n) :=
   isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_mulIdeal C (isStable_powIdeal C S.h1 _) (isStable_powIdeal C S.h2 _))
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isStable_radicalSumIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalSumIdeal s g₁ g₂ ν D d) := isStable_rangeSum C (isStable_sumTerm C S) ν
 lemma isStable_radicalPowIdeal (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) : A.IsStable (radicalPowIdeal s g₁ g₂ ν D d) := isStable_powIdeal C (isStable_radicalSumIdeal C S) _
 lemma isStable_denomTerm (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) (n : ℕ) :
@@ -113,6 +114,7 @@ lemma maxDerivNorm_nonneg_and_ballSup_eq_sup (C : OrderCalculus k) (S : RadicalH
   refine ⟨fun n => h0.le.trans ?_, fun n => (S.hν x hx hG).symm ▸ hDB n, h0, hrmax⟩
   have := hmon (Nat.zero_le n); simpa using this
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma idealNorm_radicalSumIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) (h2 : 0 < A.idealNorm g₂ x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) :
     A.idealNorm (radicalSumIdeal s g₁ g₂ ν D d) x = (A.idealNorm s x ^ partialDegreeSum d ν * A.idealNorm g₂ x ^ ν) * ballSup A.F s W' (A.idealNorm g₁ x / A.idealNorm g₂ x) x := by

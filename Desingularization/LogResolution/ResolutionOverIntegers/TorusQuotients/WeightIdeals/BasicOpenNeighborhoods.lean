@@ -51,6 +51,7 @@ theorem hasBasicOpenNeighborhood_true {mm : Ideal E} (hm : IsGradedMaximal (weig
     HasBasicOpenNeighborhood (K' := K') (T := T) mm (fun _ => True) :=
   ⟨1, SetLike.GradedOne.one_mem, fun h => hm.ne_top ((Ideal.eq_top_iff_one _).2 h), trivial⟩
 
+omit [FaithfulSMul k K''] in
 theorem hasBasicOpenNeighborhood_finset_forall {mm : Ideal E} (hm : IsGradedMaximal (weightSubmodule (K' := K') T E) mm) {ι : Type*} (s : Finset ι)
     (Q : ι → Subalgebra k K'' → Prop) (hQm : ∀ i, IsUpwardClosed (Q i))
     (h : ∀ i ∈ s, HasBasicOpenNeighborhood (K' := K') (T := T) mm (Q i)) :

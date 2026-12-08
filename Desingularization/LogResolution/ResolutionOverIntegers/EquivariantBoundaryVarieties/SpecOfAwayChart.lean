@@ -44,6 +44,7 @@ theorem mem_spec_and_isUnitIn_of_mem_spec_away {A : Subalgebra k K} {f : K} (hf 
     · rintro _ ⟨b, hb, rfl⟩
       exact Algebra.subset_adjoin (Or.inr ⟨ι b, fun h => hb (Ideal.mem_comap.2 h), rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem mem_spec_away_of_isUnitIn {A : Subalgebra k K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) {R : Subalgebra k K}
     (hR : R ∈ spec A) (hu : IsUnitIn R f) : R ∈ spec (away A f) := by
   obtain ⟨p, hp, rfl⟩ := hR

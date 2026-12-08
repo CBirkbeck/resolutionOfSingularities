@@ -108,6 +108,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {S : Scheme.{u}} [IsIn
 noncomputable def normalizationFunctionFieldHom : (normalization S).functionField →+* K :=
   M.φ.comp ((stalkClosedPointToFunctionField S).hom.comp ((normalization S).presheaf.stalkSpecializes (imageClosedPoint_specializes_genericPoint S)).hom)
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationFunctionFieldHom_stalkToFunctionField_stalkMap (x' : normalization S) (a : S.presheaf.stalk (normalizationMap S x')) :
     normalizationFunctionFieldHom M ((stalkToFunctionField x').hom ((normalizationMap S).stalkMap x' a)) = M.φ ((stalkToFunctionField (normalizationMap S x')).hom a) := by
   have := stalkClosedPointToFunctionField_stalkSpecializes_stalkMap_apply S x' ((imageClosedPoint_specializes_genericPoint S).trans ((genericPoint_spec (normalization S)).specializes (Set.mem_univ x'))) a
@@ -118,6 +119,7 @@ omit [QuasiSeparatedSpace ↥S] in
 theorem stalkToFunctionField_bijective_of_eq_genericPoint {x : S} (e : x = genericPoint S) : Function.Bijective (stalkToFunctionField x).hom :=
   stalkSpecializes_bijective_of_eq S _ e.symm
 
+omit [QuasiSeparatedSpace ↥S] in
 theorem normalizationFunctionFieldHom_bijective : Function.Bijective (normalizationFunctionFieldHom M) := by
   refine ⟨M.bij.1.comp (RingHom.injective _), fun z => ?_⟩
   obtain ⟨w, rfl⟩ := M.bij.2 z

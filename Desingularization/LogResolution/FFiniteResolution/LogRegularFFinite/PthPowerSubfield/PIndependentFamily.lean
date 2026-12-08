@@ -116,6 +116,7 @@ theorem mul_mem_pMonomialSumSet {x y : A} (hx : x ∈ pMonomialSumSet p t) (hy :
   rw [← mul_assoc, mul_comm x]
   exact mul_pow_mem_pMonomialSumSet t (pMonomial_mul_mem_pMonomialSumSet t I hx) _
 
+omit [CharP A p] in
 theorem mem_pMonomialSumSet (i : ι) : t i ∈ pMonomialSumSet p t := by simpa using family_mul_mem_pMonomialSumSet t i (one_mem_pMonomialSumSet t)
 
 theorem subring_closure_subset_pMonomialSumSet :

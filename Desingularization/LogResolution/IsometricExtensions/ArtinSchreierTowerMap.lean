@@ -110,6 +110,7 @@ lemma map_artinSchreierSubst (i : P →+* Q) (a m : Fin j) (π : P) : map i (art
   · subst h; simp [artinSchreierSubst, map_sub, map_pow, map_mul, map_C]
   · simp [artinSchreierSubst, h]
 
+omit [CompleteSpace P] in
 theorem isArtinSchreierTower_map {i : P →+* Q} (hi : IsIsometric i) {r : ℕ} {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsArtinSchreierTower p r w) :
     IsArtinSchreierTower p r fun m => map i (w m) := by
   induction h with

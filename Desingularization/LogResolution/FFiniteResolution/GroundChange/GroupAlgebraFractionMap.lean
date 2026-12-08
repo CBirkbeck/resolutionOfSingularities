@@ -210,6 +210,7 @@ omit hσ hGA hGB in
 noncomputable def fractionMap (x : L) : B :=
   groupAlgebraHomTarget K πB σ (Classical.choose (hL x x.2)) / groupAlgebraHomTarget K πB σ (Classical.choose (Classical.choose_spec (hL x x.2)))
 
+omit [IsUltrametricDist A] in
 lemma fractionMap_eq_div (x : L) (f g : AddMonoidAlgebra K ℝ) (hg : groupAlgebraHomSource K πA g ≠ 0) (hx : (x : A) = groupAlgebraHomSource K πA f / groupAlgebraHomSource K πA g) :
     fractionMap (πB := πB) (σ := σ) L hL x = groupAlgebraHomTarget K πB σ f / groupAlgebraHomTarget K πB σ g := by
   obtain ⟨hg0, hx0⟩ := Classical.choose_spec (Classical.choose_spec (hL x x.2))

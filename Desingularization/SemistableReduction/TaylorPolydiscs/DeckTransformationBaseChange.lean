@@ -69,6 +69,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p n j : ℕ} {ι : K →ₐ[k] P} {t : Fin n → K}
 
+omit [IsUltrametricDist P] in
 lemma isDeckTransformation_X (S : PowerSeriesModel p ι t j) (hj : j ≤ n) : AffinoidFrames.IsDeckTransformation S hj (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) :=
   ⟨isAut_X, fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _, fun r c h _ => by simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self]⟩
 

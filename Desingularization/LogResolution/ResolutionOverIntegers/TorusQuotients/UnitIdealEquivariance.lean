@@ -16,6 +16,7 @@ section
 variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Algebra k K'] [FaithfulSMul k K']
   [Algebra K K'] [IsScalarTower k K K']
 
+omit [FaithfulSMul k K'] in
 theorem isAdmissibleIdeal_unitIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K' j) : F.IsAdmissibleIdeal F.X (unitIdeal : IdealSheaf k K') := by
   refine ⟨ToricResolution.SimplicialReduction.isCoherentIdeal_unitIdeal _, ?_, ?_⟩
   · intro A _ _ _

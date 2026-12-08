@@ -131,6 +131,7 @@ def leafVarsEquivSum (hj : j + 1 ≤ n) : Fin (n - j) ≃ Unit ⊕ Desingulariza
 
 lemma leafVarsEquivSum_symm_inr (hj : j + 1 ≤ n) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n (j + 1)) : ((leafVarsEquivSum hj).symm (Sum.inr v) : ℕ) = v.1.1 - j := rfl
 
+omit [IsUltrametricDist P] in
 lemma jacobianAtOrigin_compLeafSubstitution_ne_zero (Φ : M →ₐ[k] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (hj : j + 1 ≤ n) (u : Fin (j + 1) → PowerSeries P)
     (hu : ∀ m, PowerSeries.constantCoeff (u m) = 0) (A : PowerSeries P) (lam c : P) (hlam : lam ≠ 0)
     (hA1 : PowerSeries.coeff 1 A ≠ 0) (s : M)

@@ -41,6 +41,7 @@ end CubeExtraVariables
 open Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.CubeExtraVariables
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasLocalCubeCoveringOfDimLE_of_localConclusionMonomial (n : ℕ) (h1 : LocalConclusionMonomial k) (h2 : LocalConclusionNonMonomial k n) (hL : BallAppending.CommutativeAlgebraHypotheses k) (hFL : BallAppending.FamilyProperties k) (hFC : BallAppending.FamilyHypotheses k)
     (hC : BallAppending.OrderCalculus k) (hG : GaussPointsOfCubes k) (hRho : RhoCriteria k) (hGaussPointExistsUnique : GlobalPresentations.GaussPointExistsUnique k) (hGaussPointSeparation : GlobalPresentations.GaussPointSeparation k) :
     BallAppending.HasLocalCubeCoveringOfDimLE k n := by

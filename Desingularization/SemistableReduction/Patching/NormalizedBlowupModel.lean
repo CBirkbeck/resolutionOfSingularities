@@ -45,10 +45,12 @@ omit [Desingularization.PerfectBaseField k] in
 theorem one_mem_boundaryIdeal_top (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : (1 : K) ∈ F.π ⊤ :=
   mem_top_of_isCoherentIdeal L F.var F.idl (top_mem_variety L F) 1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mem_tube_of_ring_eq_top (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) {w : Desingularization.LogRegularModels.SeminormPoint k K} {R} (h : w.R = ⊤) (c : w.HasCenter R) :
     w ∈ F.tube {R} :=
   ⟨by rw [h]; exact top_mem_variety L F, by rw [h]; exact one_mem_boundaryIdeal_top L F, R, rfl, c⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isLogRegular_boundaryIdeal_top (L : LocalAlgebraInputs k) (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : Desingularization.LogRegularModels.IsLogRegular (Desingularization.LogRegularModels.pullback F.X F.π) ⊤ := by
   show Nonempty (Desingularization.LogRegularModels.LogCoordinates ⊤ (Desingularization.LogRegularModels.pullback F.X F.π ⊤))
   rw [L.idls.pull_self F.var F.idl (top_mem_variety L F)]
@@ -99,6 +101,7 @@ theorem toFun_pow (x : K) (n : ℕ) : w.v (x ^ n) = w.v x ^ n := by
   | zero => simp [w.one]
   | succ n ih => rw [pow_succ, toFun_mul h, ih, pow_succ]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem toFun_div {x y : K} (hy : y ≠ 0) : w.v (x / y) = w.v x / w.v y := by
   rw [div_eq_mul_inv, toFun_mul h, toFun_inv h hy, div_eq_mul_inv]
 

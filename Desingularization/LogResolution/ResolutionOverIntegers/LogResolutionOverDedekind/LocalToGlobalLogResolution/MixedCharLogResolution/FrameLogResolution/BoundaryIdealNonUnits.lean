@@ -14,6 +14,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_nonUnitsIn_iff_mem_span_boundaryEquation {R O' : Subalgebra k K} [IsLocalRing R] [IsNoetherianRing R] {πR : Set K}
     (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (hRO : R ≤ O') (hloc : IsLocalizationOf R O')
     (hval : ∀ x : K, x ∈ O' ∨ x⁻¹ ∈ O') (hπ : spanIn R πR ⊆ nonUnitsIn O') :

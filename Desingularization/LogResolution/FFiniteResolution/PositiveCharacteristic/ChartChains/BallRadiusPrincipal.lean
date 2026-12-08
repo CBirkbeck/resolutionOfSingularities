@@ -39,6 +39,7 @@ theorem hasCenter_and_mem_tube_of_mem_normalizedBlowup (hL : BallAppending.Commu
   have hm := (hL.model.var (hL.model.isModel_normalizedBlowup (hL.model.self A.F).1 hW)).2.2.2.2.1
   rw [← hm]; exact ⟨hw.1, hw.2.1, x, hx, hwx⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasBallRadius_of_isPrincipalAtCenter (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (hCB : NormConstantOnBallIff k) (hRF : RhoCriteria k) (A : LocalizedFrame k)
     {t W₁ W J : IdealSheaf k A.K} {D : ℕ → IdealSheaf k A.K} {d : ℕ → ℕ} {ν : ℕ}
     (ht : A.IsStable t) (hW₁ : A.IsStable W₁) (hW : A.IsStable W) (hJ : A.IsStable J) (hD : ∀ n, A.IsStable (D n))

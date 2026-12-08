@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_radii_gaussPointModel_of_isCube (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) (hFC : FamilyHypotheses k) (hFL : FamilyProperties k) (hQ : ExistsUniqueCenterOfMemMonomialCube k) (hG : GaussExtensionProperties k)
     (hR : RegularChartLogCoord k) (hCC : CentersOnCubesAndBlowups k) (hMA : ExistsStableIdealOfDominatedBlowupChartPoint k) (hTK : TorusPreservesSpanOfWeightBasis k) (hGC : GaussPointsOfCubes k)
     (hLocalNormAdjoin : LocalRingOfNormalizationAdjoinTrans k) (hVA : IndependentVarsAppend k) (hCancel : CubeCancellation k) {n : ℕ} (hDirectionConclusion : DirectionConclusionOfBallInvariant k n) (hGaussExtInvariantUnderBall : GaussExtensionInvariantUnderBall k)

@@ -11,6 +11,7 @@ section
 variable {K : Type u} [Field K] [Algebra k K] {σ : Type} [Finite σ] {z : Subalgebra k K} {u : Desingularization.LogRegularModels.SeminormPoint k K}
   (τ : K →ₐ[k] MvPowerSeries σ K)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_mulIdeal (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : Desingularization.LogRegularModels.IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁) (h₂ : 0 ≤ t₂)
     (hX : ∀ x ∈ X R₀, MapsIntoWithGaussNormLE z u τ t₁ x) (hY : ∀ y ∈ Y R₀, MapsIntoWithGaussNormLE z u τ t₂ y) :
@@ -19,6 +20,7 @@ theorem mapsIntoWithGaussNormLE_mulIdeal (FC : FamilyResults k) (hN : IsNoetheri
   rintro _ ⟨x, hx, y, hy, rfl⟩
   exact mapsIntoWithGaussNormLE_mul τ FC hN hu (hX x hx) (hY y hy)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem mapsIntoWithGaussNormLE_addIdeal (FC : FamilyResults k) (hN : IsNoetherianRing z) (hu : u.HasCenter z) {R₀ : Subalgebra k K}
     (hR₀ : ∀ r ∈ R₀, HasCoeffsIn (z : Set K) (τ r)) {X Y : Desingularization.LogRegularModels.IdealSheaf k K} {t₁ t₂ : ℝ} (h₁ : 0 ≤ t₁)
     (hX : ∀ x ∈ X R₀, MapsIntoWithGaussNormLE z u τ t₁ x) (hY : ∀ y ∈ Y R₀, MapsIntoWithGaussNormLE z u τ t₂ y) :

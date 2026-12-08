@@ -49,6 +49,7 @@ end OrbitIdeal
 
 set_option maxHeartbeats 800000 in
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TorusOrbitGenerators.OrbitIdeal in
+omit [Fact (Nat.Prime p)] in
 theorem nonempty_orbitNaturalData (D : NaturalChartAtPoint p F₀ N X' V R)
     (xsR : ∀ i ∈ D.c.C.xs, ((D.c.xA i : D.c.A) : K') ∈ nonUnitsIn R) {x : Subalgebra Λ K'} (hxR : x ≤ R)
     (had : IsOrbitAdaptedAt p (naturalGradedChart p D xsR) x) (M₀ : ℕ) (hM : 1 ≤ M₀) : Nonempty (OrbitNaturalData p D M₀) := by

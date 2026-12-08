@@ -75,6 +75,7 @@ theorem mem_one_sup_positivePart_of_mem_adjoinQuotients {R : Subalgebra k K} {I 
 def spanQuotientsUnion (R : Subalgebra k K) (I : Set K) (f : K) (N : Set K) : Ideal (adjoinQuotients R I f) :=
   Ideal.span {y : adjoinQuotients R I f | (y : K) ∈ (fun x => x / f) '' I ∪ N}
 
+omit [FaithfulSMul k K] in
 theorem mem_span_sup_positivePart_of_mem_spanQuotientsUnion {R : Subalgebra k K} {I : Set K} {f : K} {N : Set K} (hN : N ⊆ (R : Set K)) {y : adjoinQuotients R I f}
     (hy : y ∈ spanQuotientsUnion R I f N) : (y : K) ∈ (Submodule.span R N ⊔ positivePart R I f : Submodule R K) := by
   have hN1 : Submodule.span R N ≤ 1 :=

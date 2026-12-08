@@ -122,9 +122,11 @@ theorem dominatedLocus_subset_oneQIdeal (s : StableModel A) (J : StableQIdeal A)
 omit [Desingularization.PerfectBaseField k] in
 theorem isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal {s : StableModel A} {w : LocusPoint A} (h : w ∈ dominatedLocus s (oneQIdeal C)) : IsLogRegularAtCenterOnBlowup A.F s.1 w.1 := isGoodAtCenter_of_mem_dominatedLocus L C h
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_qIdealOfModel (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (qIdealOfModel s) := fun w h =>
   ((C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.2.2 (isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal L C h)).1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_uniformizerQIdeal (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (uniformizerQIdeal C) := fun w h =>
   ((C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.2.2 (isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal L C h)).2
 

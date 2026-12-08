@@ -155,6 +155,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hc' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ (Y.πA a : KY) c := by rw [← hπ]; exact hc
   exact exists_tubePoint_of_integral_of_uniformizer_lt_one Y a ζ hs' (fun x => hval ⟨x, by rw [hAEq]; exact x.2⟩) c hc' hc0 hc1
 
+omit [CharP kb p] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TubePointExistence.exists_tubePoint_of_tiltFieldEmbedding_eq (Y : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChartProductData TD ek F₀ N X' V r₀ KY) (a : Fin Y.m) (E : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ProductExtension (Y.L a).doubleChart KY) (ζ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb KY)
     (hAEq : E.A = Y.A a) (hib : E.ib = Y.ib) (hZ : E.IsIntegralCentredPoint ζ) : ∃ ζ' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TubePoint Y, ζ'.1 = ζ :=
   exists_tubePoint_of_uniformizer_eq Y a E ζ hAEq (by rw [E.hπA, (Y.hπA a).1, hib]) hZ

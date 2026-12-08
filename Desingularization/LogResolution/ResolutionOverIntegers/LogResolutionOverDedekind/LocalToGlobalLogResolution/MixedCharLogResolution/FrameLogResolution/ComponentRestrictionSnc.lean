@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 variable (p : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.CohenPowerSeriesBase.{u}) [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))]
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem componentRestrictionSnc_of_pullbackAlongIsCoherentCosupported (hN : ResidueImageIntegrallyClosedOffBoundary.{u} p) (hS : ResidueImageNormalOverBoundary.{u} p) (hQ : PullbackAlongIsCoherentCosupported.{u} p) (hT : TraceDivisorsSncOverBoundary.{u} p) :
     ComponentRestrictionSnc.{u} p := by
   intro K _ _ _ F hF m D hD hDS W hW O hOD KH _ _ _ ρ hρ FH hFH V hVW hsnc hprin

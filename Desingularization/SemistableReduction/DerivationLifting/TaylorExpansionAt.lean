@@ -91,6 +91,7 @@ end
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
+omit [CompleteSpace P] in
 theorem coeffsNormLeOne_taylorExpansionAt_sub_constantCoeff {e : PowerSeries P} (he : CoeffsNormLeOne e) {S₀ : P} (hS : ‖S₀‖ < 1) :
     CoeffsNormLeOne (taylorExpansionAt S₀ e - PowerSeries.C (PowerSeries.constantCoeff (taylorExpansionAt S₀ e))) := by
   have h1 := coeffsNormLeOne_taylorExpansionAt hS he

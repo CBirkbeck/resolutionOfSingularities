@@ -64,6 +64,7 @@ theorem mem_radicalIn_of_pow_mem {R : Subalgebra k K} {T : Set K} {f : K} (hf : 
   obtain ⟨-, m, hm⟩ := h
   exact ⟨hf, n * m, by rw [pow_mul]; exact hm⟩
 
+omit [FaithfulSMul k K] in
 theorem radicalIn_spanIn_subset {R : Subalgebra k K} {S T : Set K} (h : S ⊆ radicalIn R T) : radicalIn R (spanIn R S) ⊆ radicalIn R T := by
   rintro f ⟨hf, n, hn⟩
   have hss : spanIn R (spanIn R S) = spanIn R S := by

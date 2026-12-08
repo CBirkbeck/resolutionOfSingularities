@@ -273,6 +273,7 @@ theorem mem_adjoin_of_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j 
       _ ∈ IntermediateField.adjoin K (Set.range s))
   exact this hx
 
+omit [CharP Ω p] in
 theorem mem_span_pMonomial_cons_of_mem_closure_union (K l : Subfield Ω) (hlK : ∀ x ∈ l, x ^ p ∈ K) {m : ℕ} (b : Fin m → l) (hb : PBasisAndFrobeniusFiniteness.IsPBasis p b)
     (U : Ω) (hU : U ^ p ∈ K) :
     ∀ x ∈ Subfield.closure ((l : Set Ω) ∪ {U}),
