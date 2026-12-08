@@ -11,9 +11,9 @@ theorem finite_support_coeff_taylor_term (x : (Fin n →₀ ℕ) → PowerSeries
     (hδ : ∀ i, PowerSeries.constantCoeff (δ i) = 0) (m : ℕ) :
     (Function.support fun d : Fin n →₀ ℕ =>
       PowerSeries.coeff m (x d * d.prod fun i e => δ i ^ e)).Finite := by
-  letI : UniformSpace P := ⊥
-  haveI : DiscreteUniformity P := ⟨rfl⟩
-  haveI : DiscreteTopology P := ⟨rfl⟩
+  let : UniformSpace P := ⊥
+  have : DiscreteUniformity P := ⟨rfl⟩
+  have : DiscreteTopology P := ⟨rfl⟩
   let δ' : Fin n → MvPowerSeries Unit P := δ
   have hE : HasEval δ' := ⟨fun i => isTopologicallyNilpotent_of_constantCoeff_zero (hδ i), by simp⟩
   let F : MvPowerSeries (Fin n) (MvPowerSeries Unit P) := x

@@ -23,12 +23,12 @@ theorem exists_noetherNormalization_reductionSubalgebra [Fact p.Prime] [CharP k 
       Module.Finite (Algebra.adjoin (Desingularization.NilpotentDerivations.Reduction.residueField P) (Set.range wb)) (MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) ∧
       (∀ i, bb i ∈ reductionSubalgebra hR) ∧
       ∀ f ∈ reductionSubalgebra hR, f ∈ Submodule.span (Algebra.adjoin (residueSubfield T.K') (Set.range wb)) (Set.range bb) := by
-  haveI : CharP P p := charP_of_charP_base (k := k)
-  haveI : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField
-  haveI : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
+  have : CharP P p := charP_of_charP_base (k := k)
+  have : CharP (Desingularization.NilpotentDerivations.Reduction.residueField P) p := charP_residueField
+  have : CharP (residueSubfield T.K') p := (CharP.charP_iff_prime_eq_zero (Fact.out)).2
     (Subtype.ext (by push_cast; exact CharP.cast_eq_zero (Desingularization.NilpotentDerivations.Reduction.residueField P) p))
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField (F := P)
+  have : IsAlgClosed P := T.big.ac
+  have : IsAlgClosed (Desingularization.NilpotentDerivations.Reduction.residueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField (F := P)
   exact hIF (residueSubfield T.K') (Desingularization.NilpotentDerivations.Reduction.residueField P) m M (reductionSubalgebra hR) (flagBasisReduction hR hOrthonormalFlag) isFFinite_residueSubfield (flagBasisReduction_mem_reductionSubalgebra hR hOrthonormalFlag)
     (finite_adjoin_flagBasisReduction hR hOrthonormalFlag hReductionFinite) (fun wb hwb hind => exists_bound_not_linearIndependent_reductionSubalgebra hR hOrthonormalFlag wb hwb hind) (not_algebraicIndependent_succ_reductionSubalgebra hR)
 

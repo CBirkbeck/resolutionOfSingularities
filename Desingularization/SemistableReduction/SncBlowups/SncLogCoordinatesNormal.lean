@@ -25,14 +25,14 @@ theorem sncLogCoordIsNormal_of_perfectBaseField (k : Type u) [Field k] [Desingul
     obtain ⟨a, ha, b, hb, hb0, hx⟩ := hA₀frac x
     exact ⟨a, le_sup_left (a := A₀) ha, b, le_sup_left (a := A₀) hb, hb0, hx⟩
   obtain ⟨p, hp, hpU, -, hLoc⟩ := hB.atPrime hAR hRA
-  letI algAR : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-  haveI := hLoc
-  haveI : IsLocalRing R := (hB.loc_iff).mp (hB.spec_iff.mp hRA).1
+  let algAR : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  have := hLoc
+  have : IsLocalRing R := (hB.loc_iff).mp (hB.spec_iff.mp hRA).1
   let tA : CoordIndex C → A := fun i => ⟨coordsInField C i, htA i⟩
   let tR : CoordIndex C → R := fun i => ⟨coordsInField C i, htR i⟩
-  letI algPA : Algebra (MvPolynomial (CoordIndex C) k) A := (MvPolynomial.aeval tA).toRingHom.toAlgebra
-  letI algPR : Algebra (MvPolynomial (CoordIndex C) k) R := (MvPolynomial.aeval tR).toRingHom.toAlgebra
-  letI algPK : Algebra (MvPolynomial (CoordIndex C) k) K := (MvPolynomial.aeval (coordsInField C)).toRingHom.toAlgebra
+  let algPA : Algebra (MvPolynomial (CoordIndex C) k) A := (MvPolynomial.aeval tA).toRingHom.toAlgebra
+  let algPR : Algebra (MvPolynomial (CoordIndex C) k) R := (MvPolynomial.aeval tR).toRingHom.toAlgebra
+  let algPK : Algebra (MvPolynomial (CoordIndex C) k) K := (MvPolynomial.aeval (coordsInField C)).toRingHom.toAlgebra
   have : IsScalarTower k (MvPolynomial (CoordIndex C) k) R := IsScalarTower.of_algebraMap_eq (fun c => by
     change _ = MvPolynomial.aeval tR (MvPolynomial.C c); rw [MvPolynomial.aeval_C])
   have : IsScalarTower k (MvPolynomial (CoordIndex C) k) A := IsScalarTower.of_algebraMap_eq (fun c => by

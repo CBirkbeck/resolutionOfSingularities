@@ -47,7 +47,7 @@ lemma charP_mvPowerSeries : CharP (MvPowerSeries (Fin j) E) p :=
 theorem ringHom_ext_of_isOrthonormalPBasis {u : Fin j → E} (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (φ₁ φ₂ : E →+* MvPowerSeries (Fin j) E)
     (h0 : ∀ x, constantCoeff (φ₁ x) = constantCoeff (φ₂ x)) (hu' : ∀ m, φ₁ (u m) = φ₂ (u m)) :
     φ₁ = φ₂ := by
-  letI := charP_mvPowerSeries (j := j) (E := E) (p := p)
+  let := charP_mvPowerSeries (j := j) (E := E) (p := p)
   have key : ∀ N x, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (φ₁ x - φ₂ x) := by
     intro N
     induction N with

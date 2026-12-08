@@ -86,7 +86,7 @@ lemma isGroupLaw_basisTorusPres (hA : PowerSeriesMapProperties k) (hB : PowerSer
   have hgg : ∀ i, constantCoeff (gg i) = 0 := by intro i; simp [gg, basisTorusPres]
   show compExpansion (basisTorus G hB a) (basisTorus G hB a) f = subst gg (basisTorus G hB a f)
   obtain ⟨τ2, hτ2⟩ := hA.exists_powerSeriesHom_compose (basisTorus G hB a) (basisTorus G hB a)
-  haveI : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
   have hgen : IntermediateField.adjoin k ((degreeZeroAdjoin G : Set K) ∪ Set.range (basisCharacter G)) = ⊤ := by
     have := (isPureTranscendentalBy_basisCharacter G).2
     have e : Set.range (degreeZeroAdjoin G).val = (degreeZeroAdjoin G : Set K) := by ext z; simp

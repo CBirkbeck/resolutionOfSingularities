@@ -125,7 +125,7 @@ theorem distinguishedPowerSeries_mem_span_untiltGenerator (hCy : UntiltFieldIsVa
     have : (⟨_, hm⟩ : Q.R) = 0 := Subtype.ext (by simp)
     rw [this, map_zero]
   rw [h0] at he
-  haveI := (hCy Q.ξ Q.dist).2.1
+  have := (hCy Q.ξ Q.dist).2.1
   have he' := (map_eq_zero_iff _ (IsFractionRing.injective (UntiltRing Vp Q.ξ) (UntiltField Vp Q.ξ))).1 he
   rw [Ideal.Quotient.eq_zero_iff_mem] at he'
   convert he' using 1
@@ -155,14 +155,14 @@ noncomputable def localizationToDistinguishedQuotient (q : Ideal c.A) (hq : q.Is
 omit [CharP O p] [PerfectRing O p] in
 theorem localizationToDistinguishedQuotient_algebraMap (q : Ideal c.A) (hq : q.IsPrime) (hu : ∀ a : c.A, a ∉ q → IsUnit (chartToDistinguishedQuotient c (r := r) hJ a))
     (a : c.A) : localizationToDistinguishedQuotient c hJ q hq hu ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ a.2⟩ = chartToDistinguishedQuotient c hJ a := by
-  letI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt c.A q
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt c.A q hq
+  let := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt c.A q
+  have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt c.A q hq
   exact IsLocalization.lift_eq (M := q.primeCompl) (fun y => hu y y.2) a
 
 theorem readsThroughBallPoint_localizationToDistinguishedQuotient (hL : IsChartLift c (AlgHom.id Λ K) Q ((ψ.comp (DistinguishedPowerSeriesRescaling.scaleAlgHom r)).toRingHom.comp J) τ)
     (hCy : UntiltFieldIsValued Vp) (q : Ideal c.A) (hq : q.IsPrime) (hu : ∀ a : c.A, a ∉ q → IsUnit (chartToDistinguishedQuotient c (r := r) hJ a))
     (x : localizationAt c.A q) : ReadsThroughBallPoint (localizationToDistinguishedQuotient c hJ q hq hu) ψ Q (x : K) x := by
-  haveI := (hCy Q.ξ Q.dist).2.1
+  have := (hCy Q.ξ Q.dist).2.1
   obtain ⟨a, b, hb, e⟩ := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.exists_mul_eq_of_mem_localizationAt c.A q hq x x.2
   obtain ⟨sa, hsa⟩ := Ideal.Quotient.mk_surjective (c.fch.ι a)
   obtain ⟨sb, hsb⟩ := Ideal.Quotient.mk_surjective (c.fch.ι b)

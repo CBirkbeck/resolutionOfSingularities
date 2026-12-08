@@ -11,7 +11,7 @@ theorem approxOfEmbeddingPairInvariance_of_amalgamationProperty {p : ℕ} [Fact 
     ApproxOfEmbeddingPairInvariance.{u} p := by
   intro N _ _ _ K n z hz hz' a r r' hr hrr' hP
   obtain ⟨Ω, _, _, _, _, f, hf⟩ := hAmb N
-  haveI : CharP Ω p := (f.charP_iff_charP p).1 inferInstance
+  have : CharP Ω p := (f.charP_iff_charP p).1 inferInstance
   set r₂ := (r + r') / 2 with hr₂def
   have hr₂ : r < r₂ := by rw [hr₂def]; linarith
   have hr₂' : r₂ < r' := by rw [hr₂def]; linarith

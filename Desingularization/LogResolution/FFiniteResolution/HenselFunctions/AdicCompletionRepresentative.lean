@@ -574,7 +574,7 @@ theorem existsAdicCompletionRepresentative_of_complete {κ : Type u} [Field κ] 
   have hfg : I.FG := IsNoetherian.noetherian I
   set ι := algebraMap A (AdicCompletion I A) with hι
   set J := I.map ι with hJ
-  haveI : IsAdicComplete J (AdicCompletion I A) := AdicCompletion.isAdicComplete_self I hfg
+  have : IsAdicComplete J (AdicCompletion I A) := AdicCompletion.isAdicComplete_self I hfg
   obtain ⟨y, hy, hsol⟩ := exists_solution_equations_of_isAdicComplete J ι (fun a ha => Ideal.mem_map_of_mem _ ha) P
   refine ⟨eval₂ ι (valuesWithPlaceholders J ι P y) z, fun π hπA π' hext => ?_⟩
   obtain ⟨θ, h0, h1, hb⟩ := ExtensionToCompletion.exists_norm_le_pow_of_mem_pow J (hfg.map _) π' hext.2

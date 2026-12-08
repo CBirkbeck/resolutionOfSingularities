@@ -53,7 +53,7 @@ theorem exists_isMaximalFixingPush_of_not_isInvariantUnderPolydisc (hR : Regular
   have hax : ∀ g : Σ γ, (σ γ).CoordinateIndex, ∃ M₀ : ℕ, ∀ M ≥ M₀, PreservesCoeffs (rescaleSeries (fun _ => p ^ M) (α g.1 g.2)) (R : Set K) :=
     fun g => exists_preservesCoeffs_rescaleSeries_pow hD (σ g.1) (hIn.below g.1) _ (hIn.axis g.1 g.2).1 (preservesChart_of_isCoordinateTranslation hR hDeformationExtensionProperties _ (hIn.axis g.1 g.2))
   choose Ma hMa using hax
-  haveI : Finite (Σ γ, (σ γ).CoordinateIndex) := inferInstance
+  have : Finite (Σ γ, (σ γ).CoordinateIndex) := inferInstance
   obtain ⟨Mb, hMb⟩ := exists_forall_le Ma
   set M := max 1 (max Mq Mb) with hMdef
   have hM1 : 1 ≤ M := le_max_left _ _

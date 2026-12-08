@@ -22,7 +22,7 @@ theorem exists_isGradedMaximal_logCoordinates [IsLocalRing k] (hB : Desingulariz
       ∃ C : LogCoordinates (localizationAt E mm) (spanIn (localizationAt E mm) {algebraMap K' K'' f}),
         (∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i) ∧ C.r + C.c ≤ n + m := by
   classical
-  haveI : IsNoetherianRing E := (hB.chart hT.chart).1
+  have : IsNoetherianRing E := (hB.chart hT.chart).1
   have hI0h : (P.homogeneousCore (weightSubmodule (K' := K') T E)).toIdeal.IsHomogeneous (weightSubmodule (K' := K') T E) :=
     (P.homogeneousCore (weightSubmodule (K' := K') T E)).isHomogeneous
   have hI0t : (P.homogeneousCore (weightSubmodule (K' := K') T E)).toIdeal ≠ ⊤ := fun h =>
@@ -91,9 +91,9 @@ theorem weightZeroIsUnitOffCoordinateSpan_of_krullDimLocalizationLe [IsLocalRing
   intro p _ κ _ _ red ee m sb t ph hW hp K' K'' _ _ _ _ _ _ _ _ T E r c f hT hTn R hR hfR
   classical
   obtain ⟨P, hP, rfl⟩ := hR
-  letI := gradedRing E hT.tr hT.inv
+  let := gradedRing E hT.tr hT.inv
   have hT0 : T ≠ 0 := ne_zero_of_transcendental hT.tr
-  haveI : IsNoetherianRing E := (hB.chart hT.chart).1
+  have : IsNoetherianRing E := (hB.chart hT.chart).1
   obtain ⟨mm, hm, hPm, w, hw0, hwr, ν, hν, hνm, hdiv, n, hn, C, hC, hCn⟩ := GradedMaximalLogCoordinates.exists_isGradedMaximal_logCoordinates hB hD hW hp hT hP hfR
   have hp := hm.isPrime
   have hFE : algebraMap K' K'' f ∈ E := hT.f_mem

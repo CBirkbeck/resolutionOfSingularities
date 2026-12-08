@@ -42,8 +42,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hV₀i : (T.X' i).F.G.IsCoveredByHomogeneousCharts (normalizedBlowup (blowupLogRegularLocus (T.X' i).F s₀) m₀)) {mt : IdealSheaf k D.K₂} {Z : PointSpace k D.K₂}
     (hZv : IsNormalVariety Z) (hZo : ToricExtension.LiesOver Z (normalizedBlowup (radiusTorsor (T.X' i).F (normalizedBlowup (blowupLogRegularLocus (T.X' i).F s₀) m₀) r₀ D.Tt) mt)) :
     ∀ R ∈ Z, IsPrincipalAt (pullToExtension (T.X' i).F.X s₀) R := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   intro R hR
   have hZt : ToricExtension.LiesOver Z (radiusTorsor (T.X' i).F (normalizedBlowup (blowupLogRegularLocus (T.X' i).F s₀) m₀) r₀ D.Tt) :=
     liesOver_trans hZo (liesOver_normalizedBlowup _ _)

@@ -130,7 +130,7 @@ theorem mem_coordinateIdealSet_of_numBoundaryCoords_ne_zero (hs : H.s ≠ 0) : a
 
 theorem inv_mem_of_numBoundaryCoords_eq_zero (hs : H.s = 0) : (algebraMap K' K'' f)⁻¹ ∈ E := by
   have hf := H.f_eq
-  haveI : IsEmpty (Fin H.s) := by rw [hs]; infer_instance
+  have : IsEmpty (Fin H.s) := by rw [hs]; infer_instance
   rw [Finset.univ_eq_empty, Finset.prod_empty, one_mul] at hf
   have hν := isUnitIn_zpow H.ν_unit H.b₀
   have e : (algebraMap K' K'' f)⁻¹ = (algebraMap K' K'' f / H.ν ^ H.b₀)⁻¹ * (H.ν ^ H.b₀)⁻¹ := by
@@ -180,13 +180,13 @@ theorem finiteType_weightZeroPart_away [FaithfulSMul Λ K'] [FaithfulSMul Λ K''
     {s1 : K''} (hs1 : s1 ∈ weightZeroPart (K' := K') E) (hs10 : s1 ≠ 0) :
     Algebra.FiniteType Λ (weightZeroPart (K' := K') (away E s1)) := by
   have hT := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.HomogeneousCoordinates.ne_zero_of_transcendental hTS.tr
-  haveI : Algebra.FiniteType Λ (weightZeroPart (K' := K') E) := finiteType_weightZeroPart hB hTS
+  have : Algebra.FiniteType Λ (weightZeroPart (K' := K') E) := finiteType_weightZeroPart hB hTS
   have hBC : weightZeroPart (K' := K') E ≤ weightZeroPart (K' := K') (away E s1) := weightZeroPart_le_away s1
-  letI : Algebra (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) := (Subalgebra.inclusion hBC).toRingHom.toAlgebra
-  haveI : IsScalarTower Λ (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
+  let : Algebra (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) := (Subalgebra.inclusion hBC).toRingHom.toAlgebra
+  have : IsScalarTower Λ (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
     IsScalarTower.of_algebraMap_eq fun x => rfl
-  haveI := isLocalization_away hB hT hs1 hs10 hBC
-  haveI : Algebra.FiniteType (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
+  have := isLocalization_away hB hT hs1 hs10 hBC
+  have : Algebra.FiniteType (weightZeroPart (K' := K') E) (weightZeroPart (K' := K') (away E s1)) :=
     IsLocalization.finiteType_of_monoid_fg (Submonoid.powers (⟨s1, hs1⟩ : weightZeroPart (K' := K') E)) _
   exact Algebra.FiniteType.trans (S := weightZeroPart (K' := K') E) inferInstance inferInstance
 

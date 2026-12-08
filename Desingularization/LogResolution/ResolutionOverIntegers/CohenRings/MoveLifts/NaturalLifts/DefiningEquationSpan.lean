@@ -51,7 +51,7 @@ variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {tt : Fin mt → k}
 theorem sub_mem_span_untiltGenerator_of_isChartLift (hC : UntiltFieldIsValued Vp) {π : IdealSheaf k K} {U : PointSpace k K} {ι : K →ₐ[k] K'} {c : ZariskiChart p π U}
     {Q : UntiltPoint Vp k K' tt} {j j' : c.S →+* WittVector p O} {τ τ' : Fin c.n → O} (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c ι Q j τ)
     (hL' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c ι Q j' τ') (s : c.S) : j' s - j s ∈ Ideal.span {Q.ξ} := by
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨-, hmul, hadd, -, hzero, hle1, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp Q.ξ Q.dist
   have hneg := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.NewtonApproximation.untiltNorm_neg (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp) Q.dist
   set ρ : ℝ≥0 := max (Vp.v (∏ i, τ i ^ c.C.α i)) (Vp.v (∏ i, τ' i ^ c.C.α i)) with hρ

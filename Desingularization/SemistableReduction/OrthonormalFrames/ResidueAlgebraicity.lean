@@ -21,7 +21,7 @@ lemma charP_residueFractionField : CharP (ResidueFractionField σ Q) p := by
   rw [← map_natCast (reduction σ Q), h0, map_zero]
 
 lemma charP_subfield (S : Subfield (ResidueFractionField σ Q)) : CharP S p := by
-  haveI := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
+  have := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
   refine (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 ?_
   exact S.subtype.injective (by rw [map_natCast, map_zero]; exact CharP.cast_eq_zero _ p)
 
@@ -132,7 +132,7 @@ theorem linearIndependent_pow_char [Fact p.Prime] (hp : 0 < p) (T : TangentSetti
     (hb : LinearIndependent (residueSubfield T E T.K' T.le₂) b) :
     LinearIndependent (residueSubfield T E T.K' T.le₂) (fun i => b i ^ p) := by
   classical
-  haveI := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
+  have := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
   rw [Fintype.linearIndependent_iff] at hb ⊢
   intro g hg i
   choose x hxK hx hxe using fun i => (g i).2

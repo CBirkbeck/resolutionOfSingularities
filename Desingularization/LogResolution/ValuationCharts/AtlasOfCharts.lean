@@ -56,7 +56,7 @@ theorem exists_atlasOfCharts : Desingularization.LogResolution.PushedBall.Exists
   have hw : ∀ c : k, c ≠ 0 → w (algebraMap k Ω c) = 1 := LocalUniformizationCharts.valuation_algebraMap_eq_one p hk
   have hN : ChartIsIntegrallyClosed k Ω w := LocalUniformizationCharts.chartIntegrallyClosed_of_charP p hk
   have ha : ∀ i, w (a i) = 1 := hG.1
-  haveI hcL : CharP (adjoinRange K a) p := (RingHom.charP_iff_charP (adjoinRange K a).val.toRingHom p).2 hc
+  have hcL : CharP (adjoinRange K a) p := (RingHom.charP_iff_charP (adjoinRange K a).val.toRingHom p).2 hc
   have hq : ringExpChar (adjoinRange K a) = p :=
     haveI : ExpChar (adjoinRange K a) p := ExpChar.prime hp.out
     ringExpChar.eq _ p
@@ -132,8 +132,8 @@ theorem exists_atlasOfCharts : Desingularization.LogResolution.PushedBall.Exists
         rw [IntermediateField.coe_inv]
         exact inv_mem_centerSubalgebra hf h1
       normal := fun C => by
-        haveI := isIntegrallyClosed_sup_adjoin_of_isGaussTuple C.1 (hN K C.1) hG
-        haveI : IsIntegrallyClosed (productChartSubalgebra C.1 a) := isIntegrallyClosed_centerSubalgebra _
+        have := isIntegrallyClosed_sup_adjoin_of_isGaussTuple C.1 (hN K C.1) hG
+        have : IsIntegrallyClosed (productChartSubalgebra C.1 a) := isIntegrallyClosed_centerSubalgebra _
         exact IsIntegrallyClosed.of_equiv (show productChartSubalgebra C.1 a ≃+* productChartSubring C.1 a from
           { toFun := fun x => ⟨⟨x, mem_adjoinRange_of_mem_productChartSubalgebra C.1 _ x.2⟩, x.2⟩
             invFun := fun x => ⟨((x : adjoinRange K a) : Ω), x.2⟩

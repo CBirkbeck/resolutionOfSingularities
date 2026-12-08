@@ -61,7 +61,7 @@ omit [Desingularization.PerfectBaseField k] in
 theorem eventually_log_sub_mem (L : LocalAlgebraInputs k) {A : LocalizedFrame k} {a b : Desingularization.LogRegularModels.IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {U : Set ℝ} (hU : IsOpen U) (hwU : A.logNorm a w - A.logNorm b w ∈ U) :
     ∃ N, @IsOpen _ A.F.normTopology N ∧ w ∈ N ∧ ∀ w' ∈ N, A.logNorm a w' - A.logNorm b w' ∈ U := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   have hca : Continuous (A.idealNorm a) :=
     continuous_iInf_dom (i := (⟨a, LogNorm.isCoherentIdeal_and_isCosupportedIn ha.1⟩ : {J : Desingularization.LogRegularModels.IdealSheaf k A.K // Desingularization.LogRegularModels.IsCoherentIdeal A.F.X J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom

@@ -33,7 +33,7 @@ theorem artinSchreierSplitsOn_of_preserves {p : ℕ} [Fact p.Prime] [CharP P p] 
     (hxa : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (T.levelCoords p (l + 1) m) = valueAt T₀ (u m))
     (hxa₀ : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (T.levelCoords p (l + 1) m) = valueAt T₀' (u m)) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     ArtinSchreierSplitsOn p (T.π l) (subst u (d (T.a l))) T₀ r → ArtinSchreierSplitsOn p (T.π l) (subst u (d (T.a l))) T₀' r := by
-  haveI : IsAlgClosed P := hM.ac
+  have : IsAlgClosed P := hM.ac
   have hp : 0 < p := (Fact.out : p.Prime).pos
   obtain ⟨hg, hτ, hβτ, hlev⟩ := hK
   have hg' : IsIsometric (g : P →+* P) := fun x => hg x

@@ -31,8 +31,8 @@ theorem mem_span_fractionRelations_of_sum_mul_eq_zero {s : ℕ} {κ : Type} [Fin
   obtain ⟨x, hxP, hx2⟩ := hnorm 2 (by norm_num)
   have hcl0 : IsClosed (Pc : Set H) := by rw [hPc]; exact isClosed_closure
   have h2 : 1 < ‖x‖ := by rw [hx2]; norm_num
-  letI := nontriviallyNormedFieldOfClosure Pc x (subfield_subset_closure_adjoinVariables hPc hxP) h2
-  haveI : CompleteSpace Pc := by exact hcl0.completeSpace_coe
+  let := nontriviallyNormedFieldOfClosure Pc x (subfield_subset_closure_adjoinVariables hPc hxP) h2
+  have : CompleteSpace Pc := by exact hcl0.completeSpace_coe
   have hcl := Submodule.isClosed_of_finiteDimensional (Submodule.span Pc (fractionRelations P w Pc (Sum.elim b t)))
   refine hcl.closure_subset ?_
   rw [Metric.mem_closure_iff]

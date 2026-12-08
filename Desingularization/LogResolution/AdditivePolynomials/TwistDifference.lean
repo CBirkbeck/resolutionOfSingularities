@@ -71,8 +71,8 @@ theorem one_mem_twistDifferenceSet
     (hnf : ∀ u : Fin m → Desingularization.NonarchimedeanAnalysis.NormResidueField P, ∃ σ : S.BaseCombination, ‖σ.value‖ ≤ 1 ∧
       MvPolynomial.eval u (reduction (σ.map hδ).expansion) ≠ MvPolynomial.eval u (reduction σ.expansion)) :
     (1 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ twistDifferenceSet hδ := by
-  haveI : IsAlgClosed P := S.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
+  have : IsAlgClosed P := S.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
   set T : Set (MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :=
     {t | ∃ σ : S.BaseCombination, ‖σ.value‖ ≤ 1 ∧ t = reduction (σ.map hδ).expansion - reduction σ.expansion}
   have hTW : Ideal.span T ≤ twistDifferenceIdeal hA hδ := by

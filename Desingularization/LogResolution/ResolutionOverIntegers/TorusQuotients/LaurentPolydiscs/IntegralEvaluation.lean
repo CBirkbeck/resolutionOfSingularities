@@ -14,13 +14,13 @@ theorem exists_evalToField_eq_of_isIntegral (A : Subalgebra k K) {l : ℕ} (v : 
     (hgen : IntermediateField.adjoin K (Set.range v) = ⊤) (hA : ∀ x : K, IsIntegral A x → x ∈ A) (y : K') :
     (letI := (evalToField A v).toAlgebra; IsIntegral (MvPolynomial (Fin l) A) y) →
       ∃ f : MvPolynomial (Fin l) A, evalToField A v f = y := by
-  letI := (evalToField A v).toAlgebra
+  let := (evalToField A v).toAlgebra
   intro hy
-  letI : Algebra (MvPolynomial (Fin l) K) K' := (MvPolynomial.aeval (R := K) v).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin l) K) K' := (MvPolynomial.aeval (R := K) v).toRingHom.toAlgebra
   have hinj : Function.Injective (algebraMap (MvPolynomial (Fin l) K) K') :=
     algebraicIndependent_iff_injective_aeval.mp hv
-  haveI : FaithfulSMul (MvPolynomial (Fin l) K) K' := (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
-  haveI : IsFractionRing (MvPolynomial (Fin l) K) K' := by
+  have : FaithfulSMul (MvPolynomial (Fin l) K) K' := (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj
+  have : IsFractionRing (MvPolynomial (Fin l) K) K' := by
     apply IsFractionRing.of_field
     intro z
     have hz : z ∈ IntermediateField.adjoin K (Set.range v) := by rw [hgen]; trivial
@@ -29,7 +29,7 @@ theorem exists_evalToField_eq_of_isIntegral (A : Subalgebra k K) {l : ℕ} (v : 
     obtain ⟨f, rfl⟩ := hr
     obtain ⟨g, rfl⟩ := hs
     exact ⟨f, g, rfl⟩
-  haveI : IsScalarTower (MvPolynomial (Fin l) A) (MvPolynomial (Fin l) K) K' :=
+  have : IsScalarTower (MvPolynomial (Fin l) A) (MvPolynomial (Fin l) K) K' :=
     IsScalarTower.of_algebraMap_eq (fun f => by
       change evalToField A v f = _
       rw [evalToField_eq_aeval_comp_map]; rfl)

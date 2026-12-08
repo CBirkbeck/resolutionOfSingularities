@@ -38,7 +38,7 @@ theorem exists_finiteType_isSMulRegular_monomial_quotient_equiv {κ : Type u} [F
     obtain ⟨c, hc⟩ := dvd_trans (dvd_pow_self (algebraMap A R0 (x (ι i0))) (by have := hια i0; omega))
       (Finset.dvd_prod_of_mem (fun j => algebraMap A R0 (x (ι j)) ^ α (ι j)) (Finset.mem_univ i0))
     rw [SetLike.mem_coe, hc]; exact Ideal.mul_mem_right _ _ (hx.1 i0)
-  letI : IsLocalRing (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}) := isLocalRing_quotient_of_le_maximalIdeal _ hyRle
+  let : IsLocalRing (R0 ⧸ Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)}) := isLocalRing_quotient_of_le_maximalIdeal _ hyRle
   have hunitM : ∀ v ∉ q, IsUnit (Ideal.Quotient.mk (Ideal.span {∏ j, algebraMap A R0 (x (ι j)) ^ α (ι j)})
       (algebraMap A R0 v)) :=
     fun v hv => (IsLocalization.map_units R0 (⟨v, hv⟩ : q.primeCompl)).map _

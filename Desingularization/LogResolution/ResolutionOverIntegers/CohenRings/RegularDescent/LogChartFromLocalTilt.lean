@@ -21,8 +21,8 @@ theorem monomial_ne_zero {A : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing
     [Algebra A R0] [IsLocalization.AtPrime R0 q] {r : ℕ} (x : Fin r → A) (α : Fin r → ℕ)
     (hrsop : (Ideal.span (Set.range fun i => algebraMap A R0 (x i)) : Set R0) = nonunits R0)
     (hdim : ringKrullDim R0 = r) : monomial x α ≠ 0 := by
-  haveI : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
-  haveI : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 inferInstance
+  have : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
+  have : IsNoetherianRing R0 := IsLocalization.isNoetherianRing q.primeCompl R0 inferInstance
   intro h0
   obtain ⟨i, -, hi⟩ := Finset.prod_eq_zero_iff.1 h0
   have hxi : x i = 0 := pow_eq_zero_iff'.1 hi |>.1
@@ -52,9 +52,9 @@ theorem logChartExistsAtPrime_of_localTiltExists {Λ : Type u} [CommRing Λ] [Is
     (hReg : ∀ (p : ℕ) [Fact p.Prime], KunzRegularity.{u} p) : LogChartExistsAtPrime Λ := by
   intro p _ κ _ _ red e m s t φ hB A _ _ _ _ q _ R0 _ _ _ r x α g1 hα hpg hsc hrsop hdimR
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
-  haveI : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
   have hκ : (frobenius κ p).Finite :=
     MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ ((isPBasis_iff_isPBasisOfRing _).1 hB.pbasis)
   have hxq : ∀ i, x i ∈ q := by
@@ -76,17 +76,17 @@ theorem logChartExistsAtPrime_of_localTiltExists {Λ : Type u} [CommRing Λ] [Is
       · exact hsc i
     exact hle ha
   obtain ⟨h0, hh0, Rb, _, _, _, X, eb0, hXr, heb0⟩ := hLocalTilt p κ red e m s t φ hB A q R0 r x α hα hmΛ hrsop hdimR
-  haveI : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
+  have : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
   have hXnzd := mem_nonZeroDivisors_of_isSMulRegular hXr
   let B0 := Localization.Away h0
   have hpow : Submonoid.powers h0 ≤ nonZeroDivisors A :=
     powers_le_nonZeroDivisors_of_noZeroDivisors (fun h => hh0 (h ▸ q.zero_mem))
-  haveI : IsDomain B0 := IsLocalization.isDomain_localization hpow
-  haveI : IsNoetherianRing B0 := IsLocalization.isNoetherianRing (Submonoid.powers h0) B0 inferInstance
+  have : IsDomain B0 := IsLocalization.isDomain_localization hpow
+  have : IsNoetherianRing B0 := IsLocalization.isNoetherianRing (Submonoid.powers h0) B0 inferInstance
   have hdisj : Disjoint (Submonoid.powers h0 : Set A) q := by
     rw [Set.disjoint_left]; rintro _ ⟨k, rfl⟩ hk; exact hh0 (Ideal.IsPrime.mem_of_pow_mem ‹_› k hk)
   obtain ⟨Q0, hQ0def⟩ : ∃ Q0 : Ideal B0, Q0 = q.map (algebraMap A B0) := ⟨_, rfl⟩
-  haveI hQ0 : Q0.IsPrime := hQ0def ▸ IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers h0) B0 q ‹_› hdisj
+  have hQ0 : Q0.IsPrime := hQ0def ▸ IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers h0) B0 q ‹_› hdisj
   have hQ0u : Q0.comap (algebraMap A B0) = q := by
     rw [hQ0def]; exact IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers h0) B0 ‹_› hdisj
   let xS : Fin r → B0 := fun i => algebraMap A B0 (x i)
@@ -144,11 +144,11 @@ theorem logChartExistsAtPrime_of_localTiltExists {Λ : Type u} [CommRing Λ] [Is
   intro B _ _ _
   obtain ⟨E, hEp⟩ := hE B
   let Rb1 := Localization.Away g
-  haveI : IsNoetherianRing Rb1 := IsLocalization.isNoetherianRing (Submonoid.powers g) Rb1 inferInstance
-  haveI : IsNoetherianRing B := IsLocalization.isNoetherianRing (Submonoid.powers (h0 * a)) B inferInstance
+  have : IsNoetherianRing Rb1 := IsLocalization.isNoetherianRing (Submonoid.powers g) Rb1 inferInstance
+  have : IsNoetherianRing B := IsLocalization.isNoetherianRing (Submonoid.powers (h0 * a)) B inferInstance
   have hpowB : Submonoid.powers (h0 * a) ≤ nonZeroDivisors A :=
     powers_le_nonZeroDivisors_of_noZeroDivisors (fun h => hh0a (h ▸ q.zero_mem))
-  haveI : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hpowB
+  have : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hpowB
   have hdisjB : Disjoint (Submonoid.powers (h0 * a) : Set A) q := by
     rw [Set.disjoint_left]; rintro _ ⟨k, rfl⟩ hk; exact hh0a (Ideal.IsPrime.mem_of_pow_mem ‹_› k hk)
   have hqB := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers (h0 * a)) B q ‹_› hdisjB
@@ -157,12 +157,12 @@ theorem logChartExistsAtPrime_of_localTiltExists {Λ : Type u} [CommRing Λ] [Is
     apply hqB.ne_top
     rw [eq_top_iff, ← htop, Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_map_of_mem _ (monomial_mem x α hα q hxq)
-  haveI : Nontrivial Rb1 := by
+  have : Nontrivial Rb1 := by
     by_contra hnt
     rw [not_nontrivial_iff_subsingleton] at hnt
     apply (Ideal.Quotient.zero_ne_one_iff.2 hI1)
     rw [← map_zero E, ← map_one E]; congr 1; exact Subsingleton.elim _ _
-  haveI : CharP Rb1 p := charP_of_algebra p (R := κ)
+  have : CharP Rb1 p := charP_of_algebra p (R := κ)
   have hne : algebraMap A B (monomial x α) ≠ 0 := fun h => hxne ((IsLocalization.injective B hpowB) (by rw [h, map_zero]))
   choose wA hwA using fun j => Ideal.Quotient.mk_surjective (E (Ideal.Quotient.mk _ (algebraMap Rb Rb1 (W j))))
   let tA : Fin (r + c) → B := Fin.append (fun i => algebraMap A B (x i)) wA
@@ -187,12 +187,12 @@ theorem logChartExistsAtPrime_of_localTiltExists {Λ : Type u} [CommRing Λ] [Is
     · simp only [ebF, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk, tb, tA, Fin.append_right]
       rw [← hwA j, Ideal.quotEquivOfEq_mk]
   · intro Q _ hQ L _ _ _
-    haveI hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
+    have hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
     have hfQ : algebraMap A B (monomial x α) ∈ Q := htA ▸ hQ
     have hIQ : Ideal.span {algebraMap A B (monomial x α)} ≤ Q := (Ideal.span_singleton_le_iff_mem _).2 hfQ
-    haveI hQ' : (correspondingIdeal E.symm Q).IsPrime := isPrime_correspondingIdeal E.symm Q hIQ
-    haveI : CharP (Localization.AtPrime (correspondingIdeal E.symm Q)) p := charP_of_algebra p (R := Rb1)
-    haveI : CharP (ResidueField (Localization.AtPrime (correspondingIdeal E.symm Q))) p :=
+    have hQ' : (correspondingIdeal E.symm Q).IsPrime := isPrime_correspondingIdeal E.symm Q hIQ
+    have : CharP (Localization.AtPrime (correspondingIdeal E.symm Q)) p := charP_of_algebra p (R := Rb1)
+    have : CharP (ResidueField (Localization.AtPrime (correspondingIdeal E.symm Q))) p :=
       charP_of_algebra p (R := Localization.AtPrime (correspondingIdeal E.symm Q))
     obtain ⟨d, b', hb', hdim'⟩ := exists_isPBasis_residueField_ringKrullDim_add_eq p (hK2 p) (hReg p) κ hκ Rb1 tb hpb (correspondingIdeal E.symm Q)
     have hpQ : (p : B) ∈ Q := by rw [hpB]; exact Ideal.mul_mem_right _ _ hQ

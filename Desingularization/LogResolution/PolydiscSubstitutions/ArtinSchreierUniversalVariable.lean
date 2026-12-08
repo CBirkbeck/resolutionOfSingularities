@@ -14,7 +14,7 @@ theorem isArtinSchreierUniversal_X_of_artinSchreier_eq {π : P} {H y : PowerSeri
   refine ⟨PowerSeries.constantCoeff_X, ?_, ⟨1, by simp⟩, by simp, hy, by rw [PowerSeries.X_subst, hyEq], ?_⟩
   · rw [coeffNormLeOne_powerSeries_iff]; intro n; rw [PowerSeries.coeff_X]; split_ifs <;> simp
   intro Q _ _ i hi σ _ x f hx hx0 hf hf0 hxeq
-  haveI : CharP Q p := charP_of_injective_ringHom i.injective p
+  have : CharP Q p := charP_of_injective_ringHom i.injective p
   have hsf : PowerSeries.HasSubst f := PowerSeries.HasSubst.of_constantCoeff_zero hf0
   refine ⟨f, hf, hf0, by rw [PowerSeries.map_X, PowerSeries.subst_X hsf], ?_⟩
   have hc : i π ^ (p - 1) ≠ 0 := pow_ne_zero _ ((map_ne_zero i).2 hπ)

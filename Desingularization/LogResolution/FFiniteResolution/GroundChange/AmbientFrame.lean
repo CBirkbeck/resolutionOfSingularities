@@ -60,9 +60,9 @@ theorem isWound_of_spanMap_eq_linearSubst {E Kb S M1 : Type u} [NormedField E] [
       linearSubst Qb '' WoundFrames.spanMap (residueFieldMap (g'.comp T) (fun x => by rw [RingHom.comp_apply, hg', hT])) J) :
     IsWound J → IsWound J' := by
   intro hw
-  haveI := charP_normResidueField (E := E) p
-  haveI := charP_normResidueField (E := Kb) p
-  haveI := charP_normResidueField (E := M1) p
+  have := charP_normResidueField (E := E) p
+  have := charP_normResidueField (E := Kb) p
+  have := charP_normResidueField (E := M1) p
   have woundTransfer := Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.woundTransferUnitriangular (p := p)
   set φ := residueFieldMap T hT with hφ
   have hPB1 := isPBasis_residue_pBasisInValuationSubring p hu
@@ -226,7 +226,7 @@ theorem existsAmbientFrame : ExistsAmbientFrame.{u} p := by
   intro E Kb _ _ _ _ _ _ κ _ F T K'' Kc j e e' u'' s b alc ze θ g hIb hwd hON hRel hze hrow hT hsph hP hu
     hus hTu hKc htK halc hs0 hlk hmon hco hev hder hcl1 hsep1 haK1 happ M1 _ _ _ _ f Bm hf hsphM himm hBt hBd hBN
   classical
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   have hPB := orthonormalPBasis_properties (p := p)
   let K1 : Subfield Kb := Kc ⊔ Subfield.closure {θ}
   have hK''c : ∀ x ∈ K'', x ∈ Kc := fun x hx => by
@@ -248,12 +248,12 @@ theorem existsAmbientFrame : ExistsAmbientFrame.{u} p := by
     isOrthonormalPBasis_comp_equiv finSumFinEquiv.symm (Sum.elim (fun a => (u'' a : Kb)) s) hus
   have hz1 := hPB.2.1 Kb Kc K1 (j + e) z hKc1 hz hzc hsep1
   let z1 : Fin (j + e) → K1 := fun i => ⟨z i, hKc1 (z i).2⟩
-  haveI : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
+  have : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
   have hzM := hPB.2.2.2 K1 M1 f (Fin (j + e)) z1 hf hz1 hsphM himm
   obtain ⟨S, _, _, _, f', g', hf', hg', hcomm, hopbS⟩ :=
     existsAmalgamationOrthoPBasis (p := p) K1 M1 Kb f K1.subtype (j + e) z1 (fun x => ⟨hf x, rfl⟩) hz1 hzM hzc
   have hcz : ∀ x : K1, f' (f x) = g' (x : Kb) := fun x => RingHom.congr_fun hcomm x
-  haveI : CharP S p := charP_of_injective_ringHom g'.injective p
+  have : CharP S p := charP_of_injective_ringHom g'.injective p
   set τ : E →+* S := g'.comp T with hτdef
   have hτ : ∀ x, ‖τ x‖ = ‖x‖ := fun x => by rw [hτdef, RingHom.comp_apply, hg', hT]
   have hT0 : ∀ a, F.M a a ≠ 0 := fun a => (F.diag a).2

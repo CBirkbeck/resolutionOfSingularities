@@ -27,7 +27,7 @@ theorem exists_isPolydiscAutomorphism_subst_eq_of_isArtinSchreierTower (hTowerIn
     ∃ σ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism σ ∧ (∀ i, constantCoeff (σ i) = 0) ∧
       ∀ i, subst W (σ i) = subst σ0 (map (g : Q →+* Q) (W i)) := by
   classical
-  haveI : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   have hgi : ∀ x, ‖(g : Q →+* Q) x‖ = ‖x‖ := hg
   have hW0 : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (W m) ∧ constantCoeff (W m) = 0 := hWq.1
   have hWb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (W m) := fun m => ⟨1, (hW0 m).1⟩

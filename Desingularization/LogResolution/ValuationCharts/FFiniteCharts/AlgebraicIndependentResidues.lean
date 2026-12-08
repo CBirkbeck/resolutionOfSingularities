@@ -169,11 +169,11 @@ theorem exists_algebraicIndependentResidues_of_integral (hw : ∀ c : k, c ≠ 0
     have hI : IsIntegral E (ρ f) := ⟨G'.map φ, hm.map φ, by
       rw [eval₂_map, ← hz, eval_map]
       exact (hom_eval₂ G' _ ρ.toRingHom f).symm⟩
-    letI : CommRing E := E.toCommRing
-    letI : Algebra A E := E.algebra
-    letI : Algebra E F := E.toAlgebra
-    letI : Algebra A F := A.toAlgebra
-    letI : IsScalarTower A E F :=
+    let : CommRing E := E.toCommRing
+    let : Algebra A E := E.algebra
+    let : Algebra E F := E.toAlgebra
+    let : Algebra A F := A.toAlgebra
+    let : IsScalarTower A E F :=
       IsScalarTower.of_algebraMap_eq (R := A) (S := E) (A := F) fun _ => rfl
     have hinj : Function.Injective (algebraMap E F) := Subtype.val_injective
     have : Algebra.IsAlgebraic A E := ⟨fun a =>

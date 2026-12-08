@@ -24,7 +24,7 @@ theorem exists_model_sublevel_subset_equivLocus (G : Desingularization.Patching.
   have hSat : Desingularization.Patching.UniformizationData.IsSaturated (G := G) (i := 0) Set.univ := ⟨isCompact_univ, fun _ _ => Set.subset_univ _⟩
   have hWl : Desingularization.Patching.UniformizationData.HasWalls (G := G) Set.univ 0 := by
     refine ⟨Fin.elim0, Fin.elim0, fun l => l.elim0, ?_⟩
-    haveI : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
+    have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
     rw [Fintype.linearIndependent_iff]; intro g hg i
     have hi : i = 0 := Subsingleton.elim _ _
     subst hi
@@ -41,7 +41,7 @@ theorem existsPrincipalLogResolutionExtendingOfPrincipal_zero (p : Desingulariza
     (h3 : GermOfNormSphereGlueAndJoin.{u} p) (h4 : ExistsGluedGermStructure.{u}) (h5 : ExistsLogResolutionExtendingOfMonomiallyBounded.{u} p) : ExistsPrincipalLogResolutionExtendingOfPrincipal.{u} p 0 := by
   intro K _ _ _ F hF D hD hDS a b ha hb q q' hq0 hqq' Ws Vs hS hab l I hI hIV hprin
   obtain rfl : D = fun i : Fin 0 => i.elim0 := funext fun i => i.elim0
-  letI : TopologicalSpace (NormSphere F) := NormSphere.topology F
+  let : TopologicalSpace (NormSphere F) := NormSphere.topology F
   have hπ : ∀ R ∈ F.X, IsPrincipalAt F.π R := fun R hR => (hprin R hR).2.2.1
   have hp : F.p = p := hF.1
   have hQP : IsQuasiProjective F.X := hF.2.1

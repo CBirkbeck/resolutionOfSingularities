@@ -13,25 +13,25 @@ theorem exists_isRegularParameterSystem_append_localization {O O' : Type u} [Com
     IsRegularLocalRing O' ∧ ∃ (r : ℕ) (w : Fin r → O'), Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem O' (K.card + r)
       (Fin.append (fun i => algebraMap O O' (z (K.equivFin.symm i))) w) := by
   classical
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.isRegularRing_of_isRegularLocalRing O
+  have := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.isRegularRing_of_isRegularLocalRing O
   have hreg' : IsRegularLocalRing O' := IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime q) O').toRingEquiv
   refine ⟨hreg', ?_⟩
   obtain ⟨hIreg, hcount⟩ := isRegularLocalRing_quotient_span_spanFinrank_eq hz K
   have hIq : Ideal.span (z '' (K : Set (Fin n))) ≤ q :=
     Ideal.span_le.2 (by rintro _ ⟨k, hk, rfl⟩; exact hK k hk)
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.RegularQuotient.isDomain_of_isRegularLocalRing (O ⧸ Ideal.span (z '' (K : Set (Fin n))))
-  haveI hIp : (Ideal.span (z '' (K : Set (Fin n)))).IsPrime :=
+  have := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.RegularQuotient.isDomain_of_isRegularLocalRing (O ⧸ Ideal.span (z '' (K : Set (Fin n))))
+  have hIp : (Ideal.span (z '' (K : Set (Fin n)))).IsPrime :=
     (Ideal.Quotient.isDomain_iff_prime _).1 inferInstance
   obtain ⟨_, -, hht⟩ := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.RegularQuotient.exists_span_eq_and_le_height_of_spanFinrank_eq_add K.card O _ hcount
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.isRegularRing_of_isRegularLocalRing
+  have := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.FactorialityOfRegularLocalRings.AuslanderBuchsbaumFactoriality.isRegularRing_of_isRegularLocalRing
     (O ⧸ Ideal.span (z '' (K : Set (Fin n))))
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hIq
-  haveI hJreg : IsRegularLocalRing (O' ⧸ (Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O')) :=
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hIq
+  have hJreg : IsRegularLocalRing (O' ⧸ (Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O')) :=
     isRegularLocalRing_quotient_map_of_localization q _ hIq inferInstance
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.RegularQuotient.isDomain_of_isRegularLocalRing
+  have := Desingularization.LogResolution.ExistenceOfResolution.ChowGroupRegularSequence.RegularQuotient.isDomain_of_isRegularLocalRing
     (O' ⧸ (Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O'))
-  haveI hJp : ((Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O')).IsPrime :=
+  have hJp : ((Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O')).IsPrime :=
     (Ideal.Quotient.isDomain_iff_prime _).1 inferInstance
   have hJh : ((Ideal.span (z '' (K : Set (Fin n)))).map (algebraMap O O')).height =
       (Ideal.span (z '' (K : Set (Fin n)))).height :=

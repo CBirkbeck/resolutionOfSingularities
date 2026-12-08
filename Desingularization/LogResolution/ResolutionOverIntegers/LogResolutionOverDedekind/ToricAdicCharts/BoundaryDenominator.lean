@@ -47,7 +47,7 @@ theorem includeMonoidAlgebra_single_one_mul (a b : Q') : includeMonoidAlgebra T 
 
 theorem includeMonoidAlgebra_single_eq_mul_includeChart (q : Q') (c : ULiftInt.{u}) : includeMonoidAlgebra T hQ (AddMonoidAlgebra.single q c) =
     includeMonoidAlgebra T hQ (AddMonoidAlgebra.single q 1) * includeChart T hQ (monoidAlgebraLift (monomialHom T) (AddMonoidAlgebra.single 0 c)) := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
   have e1 : (AddMonoidAlgebra.single q c : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
       algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 c) := by
     show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (AddSubmonoid.inclusion hQ) (AddMonoidAlgebra.single 0 c)

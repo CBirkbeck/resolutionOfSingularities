@@ -72,7 +72,7 @@ theorem henselizationPointExtension_of_charP [CompleteSpace Ω] [IsAlgClosed Ω]
     rw [map_sub, t2, t3] at a2
     rw [show ρ f - π f = (ρ ⟨r, h r.2⟩ - π ⟨r, h r.2⟩) + ((ρ f - ρ ⟨r, h r.2⟩) - (π f - π ⟨r, h r.2⟩)) by ring]
     exact (norm_add_le _ _).trans (add_le_add (hc r) ((DualDerivations.norm_sub_le_of_le a2 a1).trans hN.le))
-  · letI := algebraOfLE hC.hκ
+  · let := algebraOfLE hC.hκ
     obtain ⟨_, F, a, hF, hz⟩ := e.le z.2
     refine ⟨F, a, ?_, hF, fun π hπ => apply_comp_inclusion_eq_of_isPresentedFunctionWithResidue hC hF (dn π) (hdn π hπ) ⟨z, e.le z.2⟩ hz⟩
     rw [hz]; exact ((closedUnderRingOperations κ _).2.2.2.2.1 F a hF _ (isAdmissible_normLtOneIdeal_subtype hC.loc.le)).1

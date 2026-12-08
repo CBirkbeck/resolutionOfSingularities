@@ -17,13 +17,13 @@ theorem isClosed_of_finiteDimensional [CompleteSpace Kb] (hcl : IsClosed (Kc : S
     (hnt : ∃ x ∈ Kc, x ≠ 0 ∧ ‖x‖ ≠ 1) (I : IntermediateField Kc Kb) [FiniteDimensional Kc I] :
     IsClosed (I : Set Kb) := by
   obtain ⟨x, hx, hx0, hx1⟩ := hnt
-  letI : NontriviallyNormedField Kc :=
+  let : NontriviallyNormedField Kc :=
     NontriviallyNormedField.ofNormNeOne ⟨⟨x, hx⟩, fun h => hx0 (congrArg Subtype.val h), hx1⟩
-  haveI : CompleteSpace Kc := hcl.completeSpace_coe
-  letI : NormedSpace Kc Kb :=
+  have : CompleteSpace Kc := hcl.completeSpace_coe
+  let : NormedSpace Kc Kb :=
     { (inferInstance : Module Kc Kb) with
       norm_smul_le := fun c y => by show ‖(c : Kb) * y‖ ≤ ‖c‖ * ‖y‖; rw [norm_mul]; rfl }
-  haveI : FiniteDimensional Kc I.toSubalgebra.toSubmodule := ‹FiniteDimensional Kc I›
+  have : FiniteDimensional Kc I.toSubalgebra.toSubmodule := ‹FiniteDimensional Kc I›
   exact Submodule.isClosed_of_finiteDimensional I.toSubalgebra.toSubmodule
 
 theorem isSeparable_of_mem (I : IntermediateField Kc Kb) [Algebra.IsSeparable Kc I] {x : Kb} (hx : x ∈ I) :
@@ -34,16 +34,16 @@ theorem isSeparable_of_mem (I : IntermediateField Kc Kb) [Algebra.IsSeparable Kc
 
 theorem isSeparable_of_isSeparable_over_adjoin {θ₀ θ₁ : Kb} (h0 : IsSeparable Kc θ₀)
     (h1 : IsSeparable (adjoin Kc {θ₀}).toSubfield θ₁) : IsSeparable Kc θ₁ := by
-  haveI : Algebra.IsSeparable Kc (adjoin Kc {θ₀}) :=
+  have : Algebra.IsSeparable Kc (adjoin Kc {θ₀}) :=
     (isSeparable_adjoin_simple_iff_isSeparable Kc Kb).2 h0
   have h1' : IsSeparable (adjoin Kc {θ₀}) θ₁ := h1
   exact IsSeparable.of_algebra_isSeparable_of_isSeparable Kc h1'
 
 theorem exists_isSeparable_adjoin_eq_adjoin_pair {θ₀ θ₁ : Kb} (h0 : IsSeparable Kc θ₀) (h1 : IsSeparable Kc θ₁) :
     ∃ θ₂ : Kb, IsSeparable Kc θ₂ ∧ adjoin Kc {θ₂} = adjoin Kc {θ₀, θ₁} := by
-  haveI : Algebra.IsSeparable Kc (adjoin Kc {θ₀, θ₁}) :=
+  have : Algebra.IsSeparable Kc (adjoin Kc {θ₀, θ₁}) :=
     isSeparable_adjoin_pair_of_isSeparable Kc Kb h0 h1
-  haveI : FiniteDimensional Kc (adjoin Kc {θ₀, θ₁}) := by
+  have : FiniteDimensional Kc (adjoin Kc {θ₀, θ₁}) := by
     refine finiteDimensional_adjoin fun y hy => ?_
     rcases hy with rfl | hy
     · exact h0.isIntegral

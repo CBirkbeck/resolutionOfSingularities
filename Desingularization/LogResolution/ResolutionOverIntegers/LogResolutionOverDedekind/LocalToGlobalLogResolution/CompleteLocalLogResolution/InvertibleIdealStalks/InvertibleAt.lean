@@ -45,9 +45,9 @@ theorem isIso_restrict_of_isInvertibleAt : IsIsoRestrictOfIsInvertibleAt.{u} := 
 
 theorem isInvertibleAt_of_isIso_restrict : IsInvertibleAtOfIsIsoRestrict.{u} := by
   intro Y W ρ a hb V hV y hy
-  haveI := hV
+  have := hV
   obtain ⟨g, hg, hgρ⟩ := InvertibleIdealPullback.exists_isOpenImmersion_section_of_isIso ρ V
-  haveI := hg
+  have := hg
   have hec : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (a.comap V.ι) := by
     rw [← hgρ, Scheme.IdealSheafData.comap_comp]
     exact hb.1.comap_of_isOpenImmersion g
@@ -56,9 +56,9 @@ theorem isInvertibleAt_of_isIso_restrict : IsInvertibleAtOfIsIsoRestrict.{u} := 
 theorem isInvertibleAt_blowup_comp : IsInvertibleAtBlowupComp.{u} := by
   intro Y W W' _ ρ ρ' a K a' hb hb' hbK y hy hy'
   obtain ⟨V, hyV, hV⟩ := isInvertibleAt_nhds Y a y hy
-  haveI := isIso_restrict_of_isInvertibleAt Y W ρ a hb V hV
+  have := isIso_restrict_of_isInvertibleAt Y W ρ a hb V hV
   obtain ⟨g, hg, hgρ⟩ := InvertibleIdealPullback.exists_isOpenImmersion_section_of_isIso ρ V
-  haveI := hg
+  have := hg
   have hρg : ρ.base (g.base ⟨y, hyV⟩) = y := by
     exact congrArg (fun φ : V.toScheme ⟶ Y => φ.base ⟨y, hyV⟩) hgρ
   have h1 : IsInvertibleAt (a'.comap g) ⟨y, hyV⟩ := (InvertibleIdealPullback.isInvertibleAt_comap_iff g a' _).2 (hy' _ hρg)
@@ -66,7 +66,7 @@ theorem isInvertibleAt_blowup_comp : IsInvertibleAtBlowupComp.{u} := by
   have hec : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (a'.comap (O.ι ≫ g)) := by
     rw [Scheme.IdealSheafData.comap_comp]
     exact InvertibleIdealPullback.isLocallyGeneratedByNonZeroDivisor_comap_of_isInvertibleAt O.ι (a'.comap g) fun o => hO _ o.2
-  haveI := (hb'.pullback_snd_of_isOpenImmersion (O.ι ≫ g)).isIso_of_isLocallyGeneratedByNonZeroDivisor hec
+  have := (hb'.pullback_snd_of_isOpenImmersion (O.ι ≫ g)).isIso_of_isLocallyGeneratedByNonZeroDivisor hec
   have hg2 : (inv (pullback.snd ρ' (O.ι ≫ g)) ≫ pullback.fst ρ' (O.ι ≫ g)) ≫ ρ' ≫ ρ = O.ι ≫ V.ι := by
     simp only [Category.assoc, pullback.condition_assoc, IsIso.inv_hom_id_assoc, hgρ]
   have hecK : Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (K.comap (O.ι ≫ V.ι)) := by

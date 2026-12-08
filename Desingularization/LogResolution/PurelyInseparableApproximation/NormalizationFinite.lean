@@ -15,27 +15,27 @@ theorem normalizationFiniteOfFFinite_of_prime {p : ℕ} [Fact p.Prime] : Normali
   have hKA : K ≤ A := IntermediateField.adjoin_le_iff.2 (Set.range_subset_iff.2 hwA)
   let E := IntermediateField.extendScalars hKA
   let wK : Fin m → K := fun i => ⟨w i, IntermediateField.subset_adjoin κ _ ⟨i, rfl⟩⟩
-  letI : Algebra (MvPolynomial (Fin m) κ) K := (MvPolynomial.aeval wK).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin m) κ) K := (MvPolynomial.aeval wK).toRingHom.toAlgebra
   have hcoe : ∀ g, ((algebraMap (MvPolynomial (Fin m) κ) K g : K) : Ω) = MvPolynomial.aeval w g := by
     intro g
     change K.val (MvPolynomial.aeval wK g) = _
     rw [MvPolynomial.comp_aeval_apply]; rfl
-  haveI : IsFractionRing (MvPolynomial (Fin m) κ) K := by
+  have : IsFractionRing (MvPolynomial (Fin m) κ) K := by
     let h : FractionRing (MvPolynomial (Fin m) κ) ≃ₐ[MvPolynomial (Fin m) κ] K :=
       AlgEquiv.ofRingEquiv (f := hw.aevalEquivField.toRingEquiv) (fun x => by
         apply Subtype.ext
         change ((hw.aevalEquivField (algebraMap _ _ x) : K) : Ω) = _
         rw [AlgebraicIndependent.aevalEquivField_algebraMap_apply_coe, hcoe])
     exact IsLocalization.isLocalization_of_algEquiv (nonZeroDivisors _) h
-  letI : Algebra (MvPolynomial (Fin m) κ) E :=
+  let : Algebra (MvPolynomial (Fin m) κ) E :=
     ((algebraMap K E).comp (algebraMap (MvPolynomial (Fin m) κ) K)).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin m) κ) K E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FiniteDimensional K E := by
-    haveI := FiniteDimensional.span_of_finite K (Set.finite_range e)
+  have : IsScalarTower (MvPolynomial (Fin m) κ) K E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FiniteDimensional K E := by
+    have := FiniteDimensional.span_of_finite K (Set.finite_range e)
     have hle : Subalgebra.toSubmodule E.toSubalgebra ≤ Submodule.span K (Set.range e) :=
       fun x hx => hspanA x hx
     exact Submodule.finiteDimensional_of_le hle
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
   obtain ⟨n, ε, Δ, c0, hΔ, hBasisMulRepr⟩ := Desingularization.FiniteGeneration.WeightedIntegrality.exists_basis_mul_repr_totalDegree_le_of_charP (m := m) bb hbb (K := K) (E := E)
   have hε : ∀ l, ∃ cc : Fin d → K, ∑ i, cc i • e i = ((ε l : E) : Ω) := fun l =>
     (Submodule.mem_span_range_iff_exists_fun K).1 (hspanA _ (ε l).2)

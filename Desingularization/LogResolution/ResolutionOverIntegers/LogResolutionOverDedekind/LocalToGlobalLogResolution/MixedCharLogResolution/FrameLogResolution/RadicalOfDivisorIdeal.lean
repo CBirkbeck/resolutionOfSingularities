@@ -42,7 +42,7 @@ theorem radicalIn_divisorIdeal_eq_prod {X : PointSpace k K} (hX : IsNormalVariet
     obtain ⟨k, hkS, O, hO, hRO, hiO⟩ := (hg (g j)).1 ⟨j, rfl⟩
     obtain ⟨η, hηA, hR₂η, hRη, hjη⟩ := exists_mem_spec_ge_of_mem_nonUnitsIn hQ hcs heA hle hR₂A hj
     obtain ⟨-, ⟨hval, hnoe, -⟩, -⟩ := hDO k O hO
-    haveI := hnoe
+    have := hnoe
     have hOA : O ∈ spec A := hcomp k O hO R hRA hRO
     have hηO : η ≤ O := le_of_chartUnits_mem_nonUnitsIn hRA hpt C hS (g j) hOA hRO hval hiO hηA hRη hjη
     have hR'R₂ : R' ≤ R₂ := le_of_mem_spec hR₂
@@ -54,7 +54,7 @@ theorem radicalIn_divisorIdeal_eq_prod {X : PointSpace k K} (hX : IsNormalVariet
     refine Submodule.subset_span ⟨hPR R' hR', fun O hO hR'O => ?_⟩
     obtain ⟨k, hkS, hOk⟩ := (hmemD O).1 hO
     obtain ⟨-, ⟨hval, hnoe, -⟩, h1⟩ := hDO k O hOk
-    haveI := hnoe
+    have := hnoe
     have hOA : O ∈ spec A := hcomp k O hOk R' hR' hR'O
     have hloc : IsLocalSubalgebra O := (hB.val hval).1
     have heO : ∀ i, (C.e i : K) ∈ O := fun i => hle O hOA (heA i)

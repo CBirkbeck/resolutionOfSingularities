@@ -32,10 +32,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.normalizedClosureCoveredByCharts : NormalizedClosureCoveredByCharts Λ p κ red s t φ := by
   intro hFrobeniusLiftBase _
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
-  haveI := hFrobeniusLiftBase.isDomain
-  haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
+  have := hFrobeniusLiftBase.isDomain
+  have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
+  have := hFrobeniusLiftBase.charZero
   intro L M _ _ _ _ _ _ V ξ ρ hV hξ hs hker
   have hB : ChartAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   have hVr : VarietyProperties Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.varietyProperties Λ

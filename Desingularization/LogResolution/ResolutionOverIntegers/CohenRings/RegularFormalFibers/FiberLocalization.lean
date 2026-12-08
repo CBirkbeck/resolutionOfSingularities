@@ -113,7 +113,7 @@ theorem regularFiberOfRegularLocalizationQuotients : RegularFiberOfRegularLocali
   have hQ' : Q'.comap (algebraMap A B) = P := FiberLocalization.comap_comap_algebraMap_eq P Q
   have hreg := h Q' hQ'
   let φ := FiberLocalization.tensorResidueFieldToLocalizationQuotient P Q' hQ'
-  letI : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
+  let : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) := φ.toRingHom.toAlgebra
   have hker : ∀ z ∈ P.map (algebraMap A B), algebraMap B (B ⊗[A] P.ResidueField) z = 0 := by
     intro z hz

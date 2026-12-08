@@ -305,8 +305,8 @@ theorem existsToricChartSameCoordsOfEssFiniteFFinite_of_residueTrdegLe (hRs : Re
     ExistsToricChartSameCoordsOfEssFiniteFFinite.{u} p := by
   intro Ω _ _ _ w hcw κ₀ K hE hFF N τ d0 hSp hRk hF r' x' A B hVI hlt hA hB
   classical
-  haveI : IsLocalRing d0.R := d0.reg.toIsLocalRing
-  haveI : Algebra.EssFiniteType d0.κ'' d0.R := d0.eft
+  have : IsLocalRing d0.R := d0.reg.toIsLocalRing
+  have : Algebra.EssFiniteType d0.κ'' d0.R := d0.eft
   obtain ⟨G₀, hG₀R, hG₀⟩ := exists_finset_adjoin_center_eq_of_essFiniteType w d0.R d0.dom
   set X : Fin d0.r → Ω := fun i => ((d0.x i : d0.R) : Ω) with hXdef
   have hXlt : ∀ i, w (X i) < 1 := fun i => valuation_boundaryCoord_lt_one d0 i
@@ -363,11 +363,11 @@ theorem existsToricChartSameCoordsOfEssFiniteFFinite_of_residueTrdegLe (hRs : Re
   have h2' : ∀ f ∈ R', Desingularization.restrict w (chartField d0) f = 1 → f⁻¹ ∈ R' := fun f hf hw => by
     show ((f⁻¹ : (chartField d0)) : Ω) ∈ R2
     rw [IntermediateField.coe_inv]; exact h2 _ hf hw
-  haveI : IsLocalRing R' := Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isLocalRing_of_valuation_le_one (w := Desingularization.restrict w (chartField d0)) R' (fun f hf => h1 _ hf) h2'
+  have : IsLocalRing R' := Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isLocalRing_of_valuation_le_one (w := Desingularization.restrict w (chartField d0)) R' (fun f hf => h1 _ hf) h2'
   have hmax' : ∀ f : R', f ∈ IsLocalRing.maximalIdeal R' ↔ Desingularization.restrict w (chartField d0) (f : (chartField d0)) < 1 :=
     Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.mem_maximalIdeal_iff_valuation_lt_one (w := Desingularization.restrict w (chartField d0)) R' (fun f hf => h1 _ hf) h2'
-  haveI : Algebra.EssFiniteType d0.κ'' R' := hEss
-  haveI : IsNoetherianRing R' := Algebra.EssFiniteType.isNoetherianRing d0.κ'' R'
+  have : Algebra.EssFiniteType d0.κ'' R' := hEss
+  have : IsNoetherianRing R' := Algebra.EssFiniteType.isNoetherianRing d0.κ'' R'
   set B' : Subalgebra d0.κ'' (chartField d0) := Bx.comap (chartField d0).val with hB'
   have hB'fg : B'.FG := by
     refine ⟨Gz.subtype (· ∈ chartField d0), ?_⟩
@@ -549,7 +549,7 @@ theorem existsToricChartSameCoordsOfEssFiniteFFinite_of_residueTrdegLe (hRs : Re
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  haveI : IsLocalHom φ := ⟨fun a ha => by
+  have : IsLocalHom φ := ⟨fun a ha => by
     have hw : w ((a : d0.R) : Ω) = 1 :=
       (Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isUnit_iff_valuation_eq_one (w := Desingularization.restrict w (chartField d0)) R' (fun f hf => h1 _ hf) h2' (φ a)).1 ha
     by_contra hn

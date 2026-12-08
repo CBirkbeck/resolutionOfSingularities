@@ -66,7 +66,7 @@ theorem existsIntegrallyClosedEnvelope : ExistsIntegrallyClosedEnvelope (X := X)
   classical
   intro Z j hj D H₀ hctx U hU
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hB, hC, hA, hAk, -, -, hG, hGQ, hR⟩ := hctx
-  haveI := hC; haveI := hA; haveI := hAk
+  have := hC; have := hA; have := hAk
   have hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1 := Desingularization.SemistableReduction.EquivariantActions.ChartExtension.norm_algebraMap_le_one hB
   have h1 : ∀ h ∈ H₀, ‖Z.Qb h‖ ≤ 1 := fun h hh => by
     have : Z.Qb h ∈ (Z.R₁.R : Set Ω) := by

@@ -17,7 +17,7 @@ theorem inter_tube_empty {j} (F : Desingularization.LogRegularModels.TorusInvari
 
 theorem isCompact_inter_tube_of_isModel_of_isOpenIn (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hp : SeminormPointProperties k) (hm : NormalizedBlowupModelProperties k) {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j}
     {W V : Desingularization.LogRegularModels.Model k K} (hM : F.IsNormalizedBlowupModel W) (hVW : Desingularization.LogRegularModels.IsOpenSubspace V W) : @IsCompact _ F.normTopology (F.link ∩ F.tube V) := by
-  letI := F.normTopology
+  let := F.normTopology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [inter_tube_empty]
     exact isCompact_empty
@@ -45,7 +45,7 @@ theorem isCompact_inter_tube_of_isModel_of_isOpenIn (hv : NormalVarietyPropertie
 theorem continuousOn_idealNorm_inter_tube_of_isModel_of_isOpenIn (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hp : SeminormPointProperties k) (hm : NormalizedBlowupModelProperties k) (hsep : TubePointsSeparatedByIdealNorms k) {j}
     {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {W V : Desingularization.LogRegularModels.Model k K} {J : Desingularization.LogRegularModels.IdealSheaf k K} (hM : F.IsNormalizedBlowupModel W) (hVW : Desingularization.LogRegularModels.IsOpenSubspace V W)
     (hJ : Desingularization.LogRegularModels.IsCoherentIdeal V J) : @ContinuousOn _ _ F.normTopology _ (Desingularization.LogRegularModels.idealNorm V J) (F.link ∩ F.tube V) := by
-  letI := F.normTopology
+  let := F.normTopology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [inter_tube_empty]
     exact continuousOn_empty _
@@ -55,7 +55,7 @@ theorem continuousOn_idealNorm_inter_tube_of_isModel_of_isOpenIn (hv : NormalVar
   have hsub : ∀ A ∈ s, Desingularization.LogRegularModels.spec A ⊆ V := fun A hA => by
     rw [hVe]
     exact Set.subset_biUnion_of_mem (u := Desingularization.LogRegularModels.spec) hA
-  haveI : Finite s := hs.to_subtype
+  have : Finite s := hs.to_subtype
   refine continuousOn_of_finite_compact_cover hv hi hm hsep Set.inter_subset_left (fun A : s => F.link ∩ F.tube (Desingularization.LogRegularModels.spec A.1))
     (fun A => Set.inter_subset_inter_right _ (tube_mono (hsub A.1 A.2))) ?_
     (fun A => isCompactCentredOnChart_of_normalizedBlowupModelProperties k hv hi hp hm hM (hsc A.1 A.2) ((hsub A.1 A.2).trans hVW.1))
@@ -94,7 +94,7 @@ theorem continuousOn_idealNorm_of_isModel (hv : NormalVarietyProperties k) (hi :
 theorem valuationSpaceCompact_of_tubePointsSeparated (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hp : SeminormPointProperties k) (hm : NormalizedBlowupModelProperties k) (hsep : TubePointsSeparatedByIdealNorms k) :
     ValuationSpaceCompact k := by
   intro K _ _ j F
-  letI := F.normTopology
+  let := F.normTopology
   have hX : F.IsNormalizedBlowupModel F.X := (hm.self F).1
   have hXX := isOpenIn_self hv F.var
   refine ⟨?_, ?_, ?_⟩
@@ -103,7 +103,7 @@ theorem valuationSpaceCompact_of_tubePointsSeparated (hv : NormalVarietyProperti
   · intro w hw w' hw' h
     exact eq_of_normFamily_eq hv hi hm hsep hw hw' (h.map (continuous_normFamily F)).eq
   · intro W V hM hVW
-    haveI := hausdorffSpace_subtype_of_subset hv hi hm hsep (F := F) (S := F.link) subset_rfl
+    have := hausdorffSpace_subtype_of_subset hv hi hm hsep (F := F) (S := F.link) subset_rfl
     refine IsCompact.isClosed (Subtype.isCompact_iff.2 ?_)
     rw [Subtype.image_preimage_coe]
     exact isCompact_inter_tube_of_isModel_of_isOpenIn hv hi hp hm hM hVW

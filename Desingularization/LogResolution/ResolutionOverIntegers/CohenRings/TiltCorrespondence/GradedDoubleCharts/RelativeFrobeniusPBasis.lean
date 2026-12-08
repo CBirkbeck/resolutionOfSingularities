@@ -90,7 +90,7 @@ theorem isPBasisOfRing_inclusion_of_eq_adjoinInverse {B B' : Subalgebra κ Kb} (
     (hfb : f ∣ b) {d : ℕ} (t : Fin d → B) (hs : ∀ a : B, ∃ c, f ^ p * a = relFrobenius p t c)
     (hi : ∀ c, relFrobenius p t c = 0 → c = 0) : IsPBasisOfRing p (fun i => Subalgebra.inclusion hle (t i)) := by
   have : CharP B' p := charP_of_injective_algebraMap (algebraMap κ B').injective p
-  letI : Algebra B B' := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra B B' := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   have inv : (b : Kb)⁻¹ ∈ B' := hB'.ge (TiltIntegrality.inv_mem_adjoinInverse _ _)
   have hu : IsUnit (algebraMap B B' b) := IsUnit.of_mul_eq_one ⟨_, inv⟩ (Subtype.ext (mul_inv_cancel₀ hb0))
   have : IsLocalization.Away b B' := IsLocalization.Away.mk _ hu

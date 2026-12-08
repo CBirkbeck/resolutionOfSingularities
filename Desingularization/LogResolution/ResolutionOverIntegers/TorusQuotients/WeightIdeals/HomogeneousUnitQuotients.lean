@@ -39,8 +39,8 @@ theorem exists_homogeneous_mem_isUnitIn_div_chartUnits (hB : Desingularization.L
   classical
   have hp := hm.isPrime
   have hle : E ≤ (localizationAt E mm) := le_localizationAt E mm
-  letI : Algebra E (localizationAt E mm) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI hloc := NormalAffineChart.isLocalization_atPrime_localizationAt hp hle
+  let : Algebra E (localizationAt E mm) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have hloc := NormalAffineChart.isLocalization_atPrime_localizationAt hp hle
   have hpt : IsChartPoint (localizationAt E mm) := ⟨E, hE, mm, hp, rfl⟩
   have hFR : F ∈ (localizationAt E mm) := hle hFE
   obtain ⟨-, -, h3⟩ := hM0 K'' (principalIdeal F) (localizationAt E mm) C hpt hC

@@ -89,7 +89,7 @@ theorem isIntegrallyClosed_mvPolynomial_fin (A : Type u) [CommRing A] [IsDomain 
     ∀ m : ℕ, IsIntegrallyClosed (MvPolynomial (Fin m) A)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyAlgEquiv A (Fin 0)).toRingEquiv.symm
   | m + 1 => by
-    haveI := isIntegrallyClosed_mvPolynomial_fin A m
+    have := isIntegrallyClosed_mvPolynomial_fin A m
     exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv A m).toRingEquiv.symm
 
 theorem isFractionRing_of_spansFractionField {A : Subalgebra k K} (h : SpansFractionField A) : IsFractionRing A K :=
@@ -155,10 +155,10 @@ theorem isChart_adjoinVars (i : K →ₐ[k] K') {S : Subalgebra k K} (hS : Desin
   obtain ⟨hfg, hfr, hn⟩ := hS
   have hfr' := spansFractionField_adjoinVars i hfr v hgen
   refine ⟨fg_adjoinVars i hfg v, hfr', ?_⟩
-  haveI := isIntegrallyClosed_of_isNormal (isFractionRing_of_spansFractionField hfr) hn
-  haveI := isIntegrallyClosed_mvPolynomial_fin S m
-  haveI : IsIntegrallyClosed (adjoinVars i S v) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoinVars i S v hv)
-  haveI := isFractionRing_of_spansFractionField hfr'
+  have := isIntegrallyClosed_of_isNormal (isFractionRing_of_spansFractionField hfr) hn
+  have := isIntegrallyClosed_mvPolynomial_fin S m
+  have : IsIntegrallyClosed (adjoinVars i S v) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoinVars i S v hv)
+  have := isFractionRing_of_spansFractionField hfr'
   intro x hx
   obtain ⟨y, rfl⟩ := (isIntegrallyClosed_iff K').1 inferInstance hx
   exact y.2

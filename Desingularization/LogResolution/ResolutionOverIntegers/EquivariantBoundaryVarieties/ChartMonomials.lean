@@ -59,7 +59,7 @@ theorem monomial_mem_boundaryMonoid {π : IdealSheaf k K} {R : Subalgebra k K} (
 theorem numParameters_eq_zero (hB : ChartAxioms k) {π : IdealSheaf k K} {R : Subalgebra k K} (hp : IsChartPoint R) (C : LogCoordinates R (π R))
     (hst : nonUnitsIn R ⊆ radicalIn R (nonUnitsIn R ∩ boundaryMonoid π R)) : C.c = 0 := by
   classical
-  haveI hloc : IsLocalRing R := hB.loc_iff.1 (hB.pt hp).1
+  have hloc : IsLocalRing R := hB.loc_iff.1 (hB.pt hp).1
   set I := nonUnitMonomialIdeal R C.e C.Q with hI
   have key : ∀ x : R, ¬ IsUnit x → ∃ n : ℕ, x ^ n ∈ I := by
     intro x hx

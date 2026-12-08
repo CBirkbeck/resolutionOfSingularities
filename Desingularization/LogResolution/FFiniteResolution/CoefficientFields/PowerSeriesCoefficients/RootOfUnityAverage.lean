@@ -93,7 +93,7 @@ theorem mem_of_valuationHasSum_eq_mul_eval_monic (p : ℕ) [Fact p.Prime] [CharP
   have hN1 : (N : Ω) = 1 := by rw [hNdef]; push_cast; rw [CharP.cast_eq_zero Ω p]; ring
   have hN0 : (N : Ω) ≠ 0 := by rw [hN1]; exact one_ne_zero
   have hwN : w (N : Ω) = 1 := by rw [hN1, map_one]
-  haveI : NeZero (N : Ω) := ⟨hN0⟩
+  have : NeZero (N : Ω) := ⟨hN0⟩
   have hdN : d < N := by have := hp.one_lt; nlinarith
   obtain ⟨ζ, hζr⟩ := IsAlgClosed.exists_root (cyclotomic N Ω) (degree_cyclotomic_pos N Ω (by omega)).ne'
   have hζ : IsPrimitiveRoot ζ N := isRoot_cyclotomic_iff.1 hζr

@@ -22,7 +22,7 @@ theorem flowStabilizationCorankZeroHahn : FlowStabilizationCorankZeroHahn.{u} :=
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   exact flowStabilizationCorankZero k _ (formalFlowRadiusProperties k _ (existsChartExpNegEpsOneOfNotPosCorank k _)) (scaledCoeffsInChartOfStable_of_isUltrametricDist k _) hasUnitScaledCoeffOfMonomialWitness
@@ -36,7 +36,7 @@ theorem existsStableChartAdaptedToAxes_of_corankSucc_of_induction (hStep : FlowS
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   exact hStableChartOfInduction k κ p hrk hB (flowStabilizationAllCoranks_realHahnSeries flowStabilizationCorankZeroHahn hStep k κ p hrk) (formalFlowRadiusProperties k _ (existsChartExpNegEpsOneOfNotPosCorank k _))
     (Desingularization.SemistableReduction.EquivariantActions.familiesExtendToGaussExtensions k _) (formalFlowExtendsToGauss k _) (existsTranslationDatumOfCoordinateTranslation_of_isAlgClosed k _)
 

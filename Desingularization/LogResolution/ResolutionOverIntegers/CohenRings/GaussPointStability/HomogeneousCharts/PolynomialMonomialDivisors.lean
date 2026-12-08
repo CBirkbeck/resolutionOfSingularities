@@ -107,7 +107,7 @@ theorem divisorOfMonomialEqUnitMulMonomial_of_isUnitOrPrime (k : Type u) [CommRi
     LaurentMonomialUnits.DivisorOfMonomialEqUnitMulMonomial k := by
   intro K K' _ _ _ _ _ _ _ _ p _ π U c l v hv _ R hR _ m hmR hm0 hdiv
   obtain ⟨N, hN⟩ := hdiv
-  letI : BEq (Fin c.n ⊕ Fin l) := instBEqOfDecidableEq
+  let : BEq (Fin c.n ⊕ Fin l) := instBEqOfDecidableEq
   obtain ⟨Q, hQ, rfl⟩ := hR
   set x' : Fin c.n → K' := fun i => algebraMap K K' ((c.xA i : c.A) : K) with hx'
   set f : Fin c.n ⊕ Fin l → K' := Sum.elim x' v with hf

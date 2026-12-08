@@ -170,7 +170,7 @@ theorem finiteNormalization_of_frobeniusLiftBase (p : ℕ) [Fact p.Prime] (κ : 
   have : IsNoetherianRing Λ := hB.noeth
   let eq : ResidueField Λ ≃+* κ :=
     (Ideal.quotEquivOfEq hB.red_ker.symm).trans (RingHom.quotientKerEquivOfSurjective hB.red_surj)
-  haveI : CharP (ResidueField Λ) p :=
+  have : CharP (ResidueField Λ) p :=
     charP_of_injective_ringHom (f := (eq.symm : κ →+* ResidueField Λ)) eq.symm.injective p
   have hκ : IsFrobeniusFinite p κ := FrobeniusLiftBase.FrobeniusFiniteIntegralClosure.isFrobeniusFinite_of_isPBasis p hB.pbasis
   have hF : IsFrobeniusFinite p (ResidueField Λ) := CohenStructureAndGRings.FiniteIntegralClosureOfFiniteType.frobenius_finite_of_ringEquiv p eq.symm hκ

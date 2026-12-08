@@ -8,13 +8,13 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
 theorem toLocalization_mem_maximalIdeal_of_mem {B : Subalgebra k K} (q : Ideal B) [q.IsPrime] {b : B} (hb : b ∈ q) :
     toLocalization B q b ∈ @maximalIdeal (localizationAt B q) _ (isLocalRing_localizationAt q) := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (localizationAt B q) q b).2 hb
 
 theorem mem_of_toLocalization_mem_maximalIdeal {B : Subalgebra k K} (q : Ideal B) [q.IsPrime] {b : B}
     (hb : toLocalization B q b ∈ @maximalIdeal (localizationAt B q) _ (isLocalRing_localizationAt q)) : b ∈ q := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (localizationAt B q) q b).1 hb
 
@@ -28,15 +28,15 @@ theorem isRegularLocalRing_localizationAt_of_homogeneous_le {n : ℕ} (G : Torus
     (hx : IsPartOfRegularSystemOfParameters (fun i => toLocalization B q0 (t i))) :
     ∃ _ : IsRegularLocalRing (localizationAt B q), IsPartOfRegularSystemOfParameters (fun i => toLocalization B q (t i)) := by
   classical
-  haveI : IsLocalRing (localizationAt B q) := isLocalRing_localizationAt q
-  haveI : IsNoetherianRing (localizationAt B q) := isNoetherianRing_localizationAt q
+  have : IsLocalRing (localizationAt B q) := isLocalRing_localizationAt q
+  have : IsNoetherianRing (localizationAt B q) := isNoetherianRing_localizationAt q
   let T0 : Set (localizationAt B q0) := {r | ∃ h : B, IsHomogeneous G (h : K) ∧ h ∈ q0 ∧ toLocalization B q0 h = r}
   have hT0m : T0 ⊆ maximalIdeal (localizationAt B q0) := by
     rintro _ ⟨h, -, hh, rfl⟩
     exact toLocalization_mem_maximalIdeal_of_mem q0 hh
   have hT0 : Ideal.span T0 = maximalIdeal (localizationAt B q0) := by
     apply le_antisymm ((Ideal.span_le).2 hT0m)
-    letI := (toLocalization B q0).toAlgebra
+    let := (toLocalization B q0).toAlgebra
     have := isLocalization_localizationAt B q0
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal q0 (localizationAt B q0), Ideal.map_le_iff_le_comap]
     intro b hb
@@ -152,7 +152,7 @@ theorem isRegularLocalRing_localizationAt_of_homogeneous_le {n : ℕ} (G : Torus
     exact this
   have hdim : ringKrullDim (localizationAt B q) = ((s + c + N : ℕ) : WithBot ℕ∞) :=
     le_antisymm ((ringKrullDim_le_spanFinrank_maximalIdeal _).trans hsf) hge
-  haveI hreg : IsRegularLocalRing (localizationAt B q) :=
+  have hreg : IsRegularLocalRing (localizationAt B q) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (hsf.trans hge)
   have hli := Desingularization.LogResolution.ExistenceOfResolution.StrictNormalCrossings.RegularSystemOfParameters.linearIndependent_toCotangent_of_span_eq_maximalIdeal F hFspan hdim hFm
   let ι : Fin s → Fin (s + c + N) := fun i => Fin.castAdd N (Fin.castAdd c i)

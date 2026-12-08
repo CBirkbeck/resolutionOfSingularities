@@ -147,7 +147,7 @@ theorem exists_isMonomialChartExtension [Desingularization.LogResolution.IsPerfe
       · have hr : 0 < D.r' := by
           by_contra h0
           have h1 := D.one_le_sum_exponentSmall hu hx1 i
-          haveI : IsEmpty (Fin D.r') := ⟨fun j => h0 (lt_of_le_of_lt (Nat.zero_le _) j.2)⟩
+          have : IsEmpty (Fin D.r') := ⟨fun j => h0 (lt_of_le_of_lt (Nat.zero_le _) j.2)⟩
           simp at h1
         have := memIdealSpan_laurentMonomial_mul C₀.y hxR (D.shiftedSmallMonomial_ne_zero hu) (hζP (D.shiftedExponentUnit i)) (D.exponentSmall i) (D.hpos i) ⟨0, hr⟩
         show MemIdealSpan R' _ (C₀.x i)

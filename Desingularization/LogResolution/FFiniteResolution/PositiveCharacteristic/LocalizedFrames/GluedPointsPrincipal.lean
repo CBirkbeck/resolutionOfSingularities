@@ -40,7 +40,7 @@ theorem isDominatedAt_pullbackIdeal_powIdeal {S T : Finset Variable} (h : S ⊆ 
 
 theorem principalSlice_gluedPoints (h2 : PrincipalSliceForAll k) : (toPointwiseCalculus L Fm C Y).SliceGluing := by
   intro S T h v hv hvS hT a b J Ξ s₁ s₂
-  letI := uniqueSdiffOfSingleVar hv hvS hT
+  let := uniqueSdiffOfSingleVar hv hvS hT
   obtain ⟨r, hr, H⟩ := h2 (Y.A S) (Y.A T) (Y.i h) ↥(T \ S) (fun a => Y.μ a.1 (Finset.mem_sdiff.1 a.2).1)
     (fun a => variableExponent a.1) (Y.cube h) (powIdeal a.1.1 b.1.2) (powIdeal b.1.1 a.1.2) J.1.1 s₁.1 s₂.1 (a.1.2 * b.1.2) Ξ.1
     (isStable_powIdeal C a.2.1 _) (isStable_powIdeal C b.2.1 _) J.2.1 s₁.2 s₂.2 (Nat.mul_pos a.2.2 b.2.2) Ξ.2

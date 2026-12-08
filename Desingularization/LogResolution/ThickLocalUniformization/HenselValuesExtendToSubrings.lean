@@ -78,15 +78,15 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem henselValuesExtendToSubrings : HenselValuesExtendToSubrings.{u} := by
   classical
   rintro Ω _ _ _ _ κ R hR _ ⟨h, f, a, hf, rfl⟩
-  letI := algebraOfLE h
+  let := algebraOfLE h
   obtain ⟨U, haU, hU⟩ := LocalHenselization.exists_isPresentedFunctionWithResidue_comap hf
   refine ⟨U.image R.subtype, a, Finset.mem_image_of_mem _ haU, ?_,
     ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.2.2.2.1 f a hf _ (isAdmissible_normLtOneIdeal_subtype hR)).1, fun A hA hUA hz => ?_⟩
   · intro x hx
     obtain ⟨y, -, rfl⟩ := Finset.mem_image.1 hx
     exact y.2
-  · letI := algebraOfLE hA
-    letI := algebraOfLE (le_inf h hA)
+  · let := algebraOfLE hA
+    let := algebraOfLE (le_inf h hA)
     obtain ⟨f', hf', hff⟩ := hU (R ⊓ A : Subring Ω) (Subring.inclusion inf_le_left) (fun _ => rfl)
       (fun x hx => ⟨⟨x, x.2, hUA (Finset.mem_coe.2 (Finset.mem_image_of_mem _ hx))⟩, rfl⟩) ⟨a, a.2, hz⟩ rfl
     refine ⟨_, isPresentedFunctionWithResidue_comp (I' := normLtOneIdeal A) (RingHom.id κ) (Subring.inclusion inf_le_right) (fun _ => rfl)

@@ -23,7 +23,7 @@ include H hst
 lemma exists_eq_add_coord_pow_mul (l : ℕ) (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hx : x ∈ integralOfLevelSubring T i p (N₀ + l)) :
     ∃ c r : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, c ∈ integralOfLevelSubring T i p (N₀ + (l + 1)) ∧ r ∈ integralOfLevelSubring T i p (N₀ + l) ∧
       x = c + L.e L.m₀ ^ p ^ l * r := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   obtain ⟨c, r, hc, hdc, hr, hx'⟩ := exists_eq_add_mul_of_apply_eq_one (integralOfLevelSubring T i p (N₀ + l))
     (normalizedHasseDerivPrimePow T i p (N₀ + l) (L.κ ^ p ^ l)) (normalizedHasseDerivPrimePow_mem _ _ H.isTaylorMap H.uniq (norm_coeff_hasseDerivAlong_le_normalizingConst_pow H i N₀ L hst l))
     (fun x hx y hy => normalizedHasseDerivPrimePow_mul _ _ H.isTaylorMap x y hx hy) (fun x _ => iterate_char_normalizedHasseDerivPrimePow_eq_zero _ _ H.isTaylorMap H.uniq x) _

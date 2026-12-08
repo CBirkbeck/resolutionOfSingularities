@@ -62,7 +62,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hΨ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsStableOnCube V tt B T 0 Ψ) (hsnc : ∀ R ∈ normalizedBlowup (T.X' 0).F.X Ψ, IsStrictNormalCrossingsPrincipal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pulledBoundaryIdeal (T.X' 0)) R) :
     ∀ j, ∀ u ∈ (T.X' j).F.normSphere, IsSeenMonomiallyAt (T.X' j).F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pullbackAlongTower T j Ψ) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.StablePrincipalization.pullbackAlongTower T j Ψ) u
   | 0, u, hu => by
-    haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.MonomialDomination.faithfulSMul_field T 0
+    have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.MonomialDomination.faithfulSMul_field T 0
     have hmod : (T.X' 0).F.IsBlowupModel (normalizedBlowup (T.X' 0).F.X Ψ) := ⟨Ψ, frameIdeal_of_isStableOnCube V T hΨ, rfl⟩
     obtain ⟨R, ⟨hR, hc⟩, -⟩ := hM.centre hmod hu.1
     obtain ⟨C, -⟩ := (hsnc R hR).1

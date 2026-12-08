@@ -21,7 +21,7 @@ theorem isRegular_quotient_monomialIdeal_of_isBoundaryPrime (hL : FlatOfFlatModR
       (∀ q ∈ s, g q ∉ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.definingElement) (nonUnitExponents ULiftInt Q S z)) →
       ((∑ q ∈ s, monomialOrZero ULiftInt Q (LocalizationQuotient z T.definingElement) q * g q) ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.definingElement) E ↔
         ∀ q ∈ s, monomialOrZero ULiftInt Q (LocalizationQuotient z T.definingElement) q ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.definingElement) E)) := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   exact quotientMonomialIdealProperties ULiftInt.{w} Q _ S z T.definingElement (flatToricBoundaryHypothesesOfToricChart_of_flat_regular hL hE p Q S T z h)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts

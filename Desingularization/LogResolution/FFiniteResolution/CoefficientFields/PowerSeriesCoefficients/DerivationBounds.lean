@@ -128,7 +128,7 @@ omit [CharP Ω p] in
 theorem norm_pow_sub_eq_of_mem_aroots_minpoly (F : Subfield (ValuationCompletion w)) [CompleteSpace F] (x0 : F) (h1 : 1 < ‖(x0 : ValuationCompletion w)‖)
     {α : ValuationCompletion w} (hα : IsIntegral F α) {r : ValuationCompletion w} (hr : r ∈ (minpoly F α).aroots (ValuationCompletion w)) (c : F) :
     ‖r ^ p - (c : ValuationCompletion w)‖ = ‖α ^ p - (c : ValuationCompletion w)‖ := by
-  letI : NontriviallyNormedField F :=
+  let : NontriviallyNormedField F :=
     { (inferInstance : NormedField F) with non_trivial := ⟨x0, h1⟩ }
   have hK : ∀ c : F, ‖algebraMap F (ValuationCompletion w) c‖ = ‖c‖ := fun c => rfl
   let σ := (IntermediateField.algHomAdjoinIntegralEquiv F hα).symm ⟨r, hr⟩
@@ -149,11 +149,11 @@ theorem infDist_le_sub_root_of_one_lt [IsAlgClosed Ω] (E : Subfield Ω) (z : Ω
     (hτ : P.eval τ = 0) : infDist w z E ≤ w (z - τ) := by
   by_contra hlt
   push Not at hlt
-  haveI : CharP (ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
+  have : CharP (ValuationCompletion w) p := charP_of_injective_ringHom (toCompletion w).injective p
   let F : Subfield (ValuationCompletion w) := (E.map (toCompletion w)).topologicalClosure
   have hιF : ∀ x ∈ E, toCompletion w x ∈ F := fun x hx =>
     Subfield.le_topologicalClosure _ (Subfield.mem_map.2 ⟨x, hx, rfl⟩)
-  haveI : CompleteSpace F := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : CompleteSpace F := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
   have hl : P.map (toCompletion w) ∈ lifts (algebraMap F (ValuationCompletion w)) := by
     rw [lifts_iff_coeff_lifts]; intro n; rw [coeff_map]; exact ⟨⟨_, hιF _ (hc n)⟩, rfl⟩
   obtain ⟨PF, hPF⟩ := (mem_lifts _).1 hl

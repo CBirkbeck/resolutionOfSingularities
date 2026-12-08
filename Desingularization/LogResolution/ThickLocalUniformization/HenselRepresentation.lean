@@ -35,12 +35,12 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
     (hAG : ∀ a ∈ A, v' a ≤ 1 ∧ B.W₀ a ∈ B.closureSubring ∧ HasHenselRepresentation (g := g) B α a) (x : K)
     (hx : x ∈ Algebra.adjoin g (A : Set K)) : v' x ≤ 1 ∧ x ∈ B.preimageClosure ∧ HasHenselRepresentation (g := g) B α x := by
   classical
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hVg : ∀ c : g, v' (algebraMap g K c) ≤ 1 := fun c => by
     have := gP c; rw [B.adm.norm_Q, hv] at this; exact_mod_cast this
   have hPr : ∀ {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}, (∀ f, ‖P f‖ = v f) → ∀ c : g, ‖P (algebraMap g K c)‖ ≤ 1 := fun hP c => by
     rw [hP, ← B.adm.norm_Q]; exact gP c
-  haveI : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_ringHom
+  have : CharP (Desingularization.AbsorbingWords.RealHahnSeries κ) p := charP_of_injective_ringHom
     (f := (B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K)) ((B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K)).injective p
   have hT : ∀ c : g, B.W₀ (algebraMap g K c) ∈ B.closureSubring :=
     apply_mem_closedSubring_of_pBasis_mem t (Desingularization.AbsorbingWords.ContinuousExtensionToClosure.isClosed_rangeClosure _) (π := (B.P₀ : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K))
@@ -110,7 +110,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   let f : (MvPolynomial (Fin 1) v'.integer →+* Desingularization.AbsorbingWords.RealHahnSeries κ) → Desingularization.AbsorbingWords.RealHahnSeries κ := fun π => G π - π (C ϖ)
   have hf : IsPresentedFunction (groundPolynomial (algebraMap g K).fieldRange v'.integer 1) (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer 1) f :=
     ⟨_, IsPresentedFunction.congr (IsPresentedFunction.add hG (IsPresentedFunction.neg (IsPresentedFunction.const (C ϖ)))) (fun π _ => sub_eq_add_neg _ _)⟩
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hO : PresentedFunctionOverconvergence.{u} := presentedFunctionOverconvergence_of_descendsToCharts fun K _ v γ hγ _ F _ _ _ _ e f hf =>
     Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.Overconvergence.hasOverconvergenceRescaling K v γ hγ F e f hf
   have hVg : ∀ c : g, v' (algebraMap g K c) ≤ 1 := fun c => by

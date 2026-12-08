@@ -58,14 +58,14 @@ theorem exists_isometry_of_isGenericIntegralPoint (hUE : FiberSystems.IsometryEx
   set Mf := Subfield.closure S
   have hle : R ≤ Mf.toSubring := Subfield.subring_closure_le S
   let inc : R →+* Mf := Subring.inclusion hle
-  letI : Algebra R Mf := inc.toAlgebra
-  haveI : FaithfulSMul R Mf :=
+  let : Algebra R Mf := inc.toAlgebra
+  have : FaithfulSMul R Mf :=
     (faithfulSMul_iff_algebraMap_injective R Mf).2 (Subring.inclusion_injective hle)
   have hsurj : ∀ x : Mf, ∃ a b : R, x = algebraMap R Mf a / algebraMap R Mf b := by
     intro x
     obtain ⟨a, ha, b, hb, hab⟩ := Subfield.mem_closure_iff.1 x.2
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, Subtype.ext (by rw [← hab]; rfl)⟩
-  haveI : IsFractionRing R Mf := IsFractionRing.of_field R Mf hsurj
+  have : IsFractionRing R Mf := IsFractionRing.of_field R Mf hsurj
   let φ' : Mf →+* E.Q := IsFractionRing.lift hφinj
   have hφ' : ∀ r : R, φ' (algebraMap R Mf r) = φ r := IsFractionRing.lift_algebraMap hφinj
   have hφ'n : ∀ x : Mf, ‖φ' x‖ = ‖(x : P)‖ := by

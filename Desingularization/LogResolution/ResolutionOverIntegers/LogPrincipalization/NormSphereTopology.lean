@@ -32,13 +32,13 @@ theorem idealNorm_pos (hM : ModelProperties Λ) [FaithfulSMul Λ K] (F : Equivar
   hM.pos (hM.self F).1 (isOpenSubspace_self F.var) hJ.1 hJ.2.2 w.2.1
 
 theorem compactSpace_normSphere (hL : SeminormSpaceCompactTubesClosed Λ) [FaithfulSMul Λ K] (F : EquivariantBoundaryVariety Λ K 0) : @CompactSpace (NormSphere F) (NormSphere.topology F) := by
-  letI := F.topology
+  let := F.topology
   exact isCompact_iff_compactSpace.mp (hL K 0 F).1
 
 theorem normSphere_isHausdorff (hL : SeminormSpaceCompactTubesClosed Λ) [FaithfulSMul Λ K] (F : EquivariantBoundaryVariety Λ K 0) : @T2Space (NormSphere F) (NormSphere.topology F) := by
   have h1 : @R1Space (LocalSeminorm Λ K) F.topology := R1Space.iInf (fun _ => R1Space.induced _)
-  letI := F.topology
-  letI : TopologicalSpace (NormSphere F) := NormSphere.topology F
+  let := F.topology
+  let : TopologicalSpace (NormSphere F) := NormSphere.topology F
   have h2 : R1Space (NormSphere F) := R1Space.induced _
   have h3 : T0Space (NormSphere F) := by
     refine ⟨fun x y hxy => Subtype.ext ?_⟩
@@ -47,8 +47,8 @@ theorem normSphere_isHausdorff (hL : SeminormSpaceCompactTubesClosed Λ) [Faithf
 
 theorem continuous_logNorm (hM : ModelProperties Λ) [FaithfulSMul Λ K] (F : EquivariantBoundaryVariety Λ K 0) (a : RationalIdeal F) :
     @Continuous _ _ (NormSphere.topology F) _ (logNorm a) := by
-  letI := F.topology
-  letI : TopologicalSpace (NormSphere F) := NormSphere.topology F
+  let := F.topology
+  let : TopologicalSpace (NormSphere F) := NormSphere.topology F
   have hc : Continuous (fun w : NormSphere F => idealNorm F.X a.J w.1) :=
     (continuous_idealNorm F a.hJ.1 (isCosupportedIn_boundaryIdeal_of_pullback F a.hJ.2.2)).comp continuous_subtype_val
   unfold logNorm

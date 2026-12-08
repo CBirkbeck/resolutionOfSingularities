@@ -15,7 +15,7 @@ theorem exists_memUnitriangularStabilizer_C_coeff_ne_zero {p : ℕ} [Fact p.Prim
       (c₀ a l).coeff k ≠ 0 ∧ ∀ a' l' k', (c a' l').coeff k' = 0 → (c₀ a' l').coeff k' = 0 := by
   classical
   obtain ⟨EB⟩ := nonempty_reducedEchelonBasis_of_totalDegreeBounded J hJ
-  letI : Algebra κ E := T.toAlgebra
+  let : Algebra κ E := T.toAlgebra
   let s : Finset E := Finset.univ.biUnion fun al : Fin m × Fin m => (c al.1 al.2).coeffs
   let B := Algebra.adjoin κ (s : Set E)
   have hcoef : ∀ a' l' k', (c a' l').coeff k' ∈ B := by

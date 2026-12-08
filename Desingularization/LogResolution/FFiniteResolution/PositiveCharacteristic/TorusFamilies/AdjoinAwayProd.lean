@@ -35,13 +35,13 @@ theorem mem_adjoinAwayProd_of_isIntegral (hB : SubalgebraSpecProperties k) {W : 
     (htop : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤) :
     ∀ x : L, IsIntegral (adjoinAwayProd i W v) x → x ∈ adjoinAwayProd i W v := by
   have hpt := hB.pt hW
-  haveI : IsIntegrallyClosed W := hpt.2.2.2.2.2.1
-  haveI : IsIntegrallyClosed (W.map i) :=
+  have : IsIntegrallyClosed W := hpt.2.2.2.2.2.1
+  have : IsIntegrallyClosed (W.map i) :=
     IsIntegrallyClosed.of_equiv (Subalgebra.equivMapOfInjective W i i.toRingHom.injective).toRingEquiv
-  haveI := isIntegrallyClosed_sup_adjoin_of_algebraicIndependent (W.map i) v (algebraicIndependent_of_le_fieldRange i _ (mem_fieldRange_of_mem_map i W) v hv)
+  have := isIntegrallyClosed_sup_adjoin_of_algebraicIndependent (W.map i) v (algebraicIndependent_of_le_fieldRange i _ (mem_fieldRange_of_mem_map i W) v hv)
   have hm : (∏ a, v a) ∈ W.map i ⊔ Algebra.adjoin k (Set.range v) := prod_mem fun a _ => var_mem_sup_adjoin _ v a
   have hm0 : (∏ a, v a) ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hv.ne_zero a
-  haveI : IsIntegrallyClosed (adjoinAwayProd i W v) := isIntegrallyClosed_localizationAway hB (W.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
+  have : IsIntegrallyClosed (adjoinAwayProd i W v) := isIntegrallyClosed_localizationAway hB (W.map i ⊔ Algebra.adjoin k (Set.range v)) hm hm0
   apply mem_of_isIntegral_of_isIntegrallyClosed (adjoinAwayProd i W v)
   intro z
   obtain ⟨a, ha, b, hb, hb0, rfl⟩ := exists_eq_div_of_adjoin_eq_top i W hpt.2.2.1 v htop z

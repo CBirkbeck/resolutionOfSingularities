@@ -102,7 +102,7 @@ theorem exists_derivations_isEtaleCoordinates (hGC : Desingularization.Semistabl
       refine Algebra.adjoin_le ?_
       rintro g ((⟨a, -, rfl⟩ | ⟨j, rfl⟩) | ⟨l, rfl⟩)
       · show δ' _ = 0
-        haveI : IsEmpty (Fin (forgetBoundary C hC).r) := by rw [free_r]; infer_instance
+        have : IsEmpty (Fin (forgetBoundary C hC).r) := by rw [free_r]; infer_instance
         have hm : Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial (forgetBoundary C hC).e a = 1 := by simp [Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.laurentMonomial]
         rw [hm]; simpa using hdk 1
       · show δ' _ = 0

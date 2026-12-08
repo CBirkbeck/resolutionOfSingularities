@@ -50,18 +50,18 @@ theorem isRegularLocalRing_quotient_of_isRegularFiber (Q' : Ideal B) [Q'.IsPrime
     (h : IsRegularFiber A B P) :
     IsRegularLocalRing (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) := by
-  haveI : Nontrivial (Localization.AtPrime Q' ⧸
+  have : Nontrivial (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) :=
     Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (IsLocalRing.maximalIdeal.isMaximal _).ne_top
       (map_comp_le_maximalIdeal P Q' hQ'))
-  haveI : IsLocalRing (Localization.AtPrime Q' ⧸
+  have : IsLocalRing (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
   let φ := FiberLocalization.tensorResidueFieldToLocalizationQuotient P Q' hQ'
-  letI : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
+  let : Algebra (B ⊗[A] P.ResidueField) (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B))) := φ.toRingHom.toAlgebra
   let Q : Ideal (B ⊗[A] P.ResidueField) := (maximalIdeal _).comap φ.toRingHom
-  haveI : Q.IsPrime := Ideal.comap_isPrime _ _
+  have : Q.IsPrime := Ideal.comap_isPrime _ _
   have hQQ : ∀ b : B, algebraMap B (B ⊗[A] P.ResidueField) b ∈ Q ↔ b ∈ Q' := by
     intro b
     change φ (algebraMap B (B ⊗[A] P.ResidueField) b) ∈ maximalIdeal _ ↔ _
@@ -115,7 +115,7 @@ theorem isRegularLocalRing_quotient_of_isRegularFiber (Q' : Ideal B) [Q'.IsPrime
         exact (IsUnit.mul_left_eq_zero (FiberLocalization.isUnit_algebraMap_of_not_mem P ht)).1 h2
       rw [mul_sub, sub_eq_zero] at key
       exact key
-  haveI := h Q
+  have := h Q
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) (Localization.AtPrime Q' ⧸
       P.map ((algebraMap B (Localization.AtPrime Q')).comp (algebraMap A B)))).toRingEquiv

@@ -92,8 +92,8 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
     {z : Fin j → Q | (∀ m, ‖z m‖ ≤ 1) ∧ ∀ i, evalTsum z (map S (differenceSystem G β π i)) = 0}.Finite ∧
     ∀ z : Fin j → Q, (∀ m, ‖z m‖ ≤ 1) → (∀ i, evalTsum z (map S (differenceSystem G β π i)) = 0) →
       ∀ m, @IsSeparable G.E Q _ _ S.toAlgebra (z m) := by
-  letI : Algebra G.E Q := S.toAlgebra
-  letI : NormedAlgebra G.E Q :=
+  let : Algebra G.E Q := S.toAlgebra
+  let : NormedAlgebra G.E Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]; exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }
   have hmap : (algebraMap G.E Q) = S := rfl

@@ -26,8 +26,8 @@ lemma isSeparable_adjoin_of_adjoin_bot {S : Set M} {g : M}
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI : Algebra F L := φ.toAlgebra
-  haveI : IsScalarTower F L M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra F L := φ.toAlgebra
+  have : IsScalarTower F L M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact IsSeparable.tower_top L h
 
 lemma isSeparatingTranscendenceBasis_of_bot {n : ℕ} {y : Fin n → M} (h : IsSeparatingTranscendenceBasisOver (⊥ : IntermediateField k M) y) :

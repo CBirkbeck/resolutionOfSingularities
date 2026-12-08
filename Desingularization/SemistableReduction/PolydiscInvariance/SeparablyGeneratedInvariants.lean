@@ -76,7 +76,7 @@ theorem exists_isSeparablyGenerated_invariant_algebraicIndependent (hA : CoeffSp
       have := hai.comp (Equiv.sumComm _ _) (Equiv.injective _)
       convert this using 1
       ext (a | a) <;> rfl
-    haveI := hFsep
+    have := hFsep
     have halg : Algebra.IsAlgebraic (Algebra.adjoin k (Set.range (Sum.elim q v))) K :=
       (IntermediateField.isAlgebraic_adjoin_iff_top).1 inferInstance
     have hIsTrBasis : IsTranscendenceBasis k (Sum.elim q v) :=

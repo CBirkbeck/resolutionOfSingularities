@@ -41,7 +41,7 @@ theorem mem_tateAlgebra_of_mul_pow_mem (hP3 : FiberSystems.ApproxByPolynomialsOf
     (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) {Pc : Subfield H}
     (hPc : (Pc : Set H) = closure (adjoinVariables P w : Set H)) {x c : H} (hx : x ∈ Pc)
     (hc : c ∈ tateAlgebra P w) (hc0 : c ≠ 0) (hcx : ∀ n : ℕ, c * x ^ n ∈ tateAlgebra P w) : x ∈ tateAlgebra P w := by
-  letI := normedAlgebraSubfield P
+  let := normedAlgebraSubfield P
   have hR : x ∈ boundedDenominators P w Pc hPc := ⟨hx, c, hc, hc0, hcx⟩
   have hcl : x ∈ closure (IntermediateField.adjoin P (Set.range w) : Set H) := by
     have h1 : (adjoinVariables P w : Set H) ⊆ (IntermediateField.adjoin P (Set.range w) : Set H) := by

@@ -22,7 +22,7 @@ theorem hasNeighborhoodOnLink_modelBoundsTaylorNorm_of_isFrameLocalization (L : 
   rw [lf3] at hw
   rw [((lf6 a ha.1).2.2 w hw.2).1, ((lf6 b hb.1).2.2 w hw.2).1] at hle
   have lt0 := lo w hw.1 hle
-  letI := F'.normTopology
+  let := F'.normTopology
   have mod : F'.IsNormalizedBlowupModel F'.X := (L.model.self F').1
   have cont : ContinuousOn (fun u => Desingularization.LogRegularModels.idealNorm F'.X (Desingularization.LogRegularModels.pullback A.space b') u - Desingularization.LogRegularModels.idealNorm F'.X (Desingularization.LogRegularModels.pullback A.space a') u) F'.link :=
     (L.tubeTopology.cont mod (lf6 b' hb'.1).1.1).sub (L.tubeTopology.cont mod (lf6 a' ha'.1).1.1)

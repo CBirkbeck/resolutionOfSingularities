@@ -32,9 +32,9 @@ theorem isPBasis_of_isPIndependent_of_pSpansWithin (p : ℕ) [hp : Fact p.Prime]
 
 theorem exists_charP_of_isFFiniteSubfield {K : Type u} [Field K] {γ : Subfield K} (h : IsFFiniteSubfield γ) :
     ∃ p : ℕ, p.Prime ∧ CharP K p ∧ ringExpChar K = p := by
-  haveI : Fact (ringChar γ).Prime := ⟨h.2.1⟩
-  haveI := ringChar.charP γ
-  haveI : CharP K (ringChar γ) := (γ.subtype.charP_iff_charP (ringChar γ)).1 inferInstance
+  have : Fact (ringChar γ).Prime := ⟨h.2.1⟩
+  have := ringChar.charP γ
+  have : CharP K (ringChar γ) := (γ.subtype.charP_iff_charP (ringChar γ)).1 inferInstance
   exact ⟨ringChar γ, h.2.1, inferInstance, ringExpChar.eq K _⟩
 
 variable {K : Type u} [Field K] {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
@@ -48,13 +48,13 @@ theorem exists_finset_determining_twisted_ringHom {γ : Subfield K} (hγ : IsFFi
         ∀ π, Desingularization.HenselianFunctions.IsAdmissible I π → ∀ χ' : γ →+* F, (∃ θ : ℝ, θ < 1 ∧ ∀ c : γ, ‖χ' c - π (C ⟨c, h c.2⟩)‖ ≤ θ) →
           (∀ c : γ, (c : K) ∈ s → χ' c = π (C ⟨c, h c.2⟩) + σ c π) → χ π = χ' := by
   classical
-  haveI : Fact (ringChar γ).Prime := ⟨hγ.2.1⟩
-  haveI := ringChar.charP γ
+  have : Fact (ringChar γ).Prime := ⟨hγ.2.1⟩
+  have := ringChar.charP γ
   obtain ⟨n, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField (R := γ) hγ
   refine ⟨Finset.univ.image fun b => (t.s b : K), fun x hx => ?_, fun R h e I σ hσ => ?_⟩
   · obtain ⟨b, -, rfl⟩ := Finset.mem_image.1 hx; exact (t.s b).2
   let ι : γ →+* MvPolynomial (Fin e) R := C.comp (Subring.inclusion h)
-  letI : Algebra γ (MvPolynomial (Fin e) R) := ι.toAlgebra
+  let : Algebra γ (MvPolynomial (Fin e) R) := ι.toAlgebra
   have ha : ∀ c : γ, algebraMap γ (MvPolynomial (Fin e) R) c = C ⟨c, h c.2⟩ := fun _ => rfl
   have hs : ∀ b, IsPresentedFunctionWithResidue (groundPolynomial γ R e) I (σ (t.s b)) 0 := fun b =>
     hσ _ (Finset.mem_image_of_mem _ (Finset.mem_univ b))

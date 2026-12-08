@@ -31,7 +31,7 @@ theorem isClosed_of_finiteDimensional [CompleteSpace Kb] (Kc : Subfield Kb) (hc 
     (h : ∃ x ∈ Kc, 1 < ‖x‖) (W : Submodule Kc Kb) [FiniteDimensional Kc W] :
     IsClosed (W : Set Kb) := by
   refine @Submodule.isClosed_of_finiteDimensional Kc Kb (subfieldNontriviallyNormedField Kc h) ?_ _ _ _ _ _ _ W ?_
-  · letI := subfieldNontriviallyNormedField Kc h
+  · let := subfieldNontriviallyNormedField Kc h
     have hi : Isometry (Subtype.val : Kc → Kb) := Isometry.of_dist_eq fun x y => rfl
     rw [completeSpace_iff_isComplete_range hi.isUniformInducing]
     rw [Subtype.range_coe]
@@ -42,9 +42,9 @@ theorem isClosed_sup_closure_of_isIntegral [CompleteSpace Kb] (Kc : Subfield Kb)
     (h : ∃ x ∈ Kc, 1 < ‖x‖) {θ : Kb} (hθ : IsIntegral Kc θ) :
     IsClosed (((Kc ⊔ Subfield.closure {θ} : Subfield Kb)) : Set Kb) := by
   rw [sup_closure_singleton_eq_adjoin]
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
     IntermediateField.adjoin.finiteDimensional hθ
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule := this
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule := this
   exact isClosed_of_finiteDimensional Kc hc h (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
 
 end Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions

@@ -53,26 +53,26 @@ theorem isRelativelyPerfect_of_formallyEtale (hER : EtaleRadicialAlgebraMapBijec
         rw [Algebra.algebraMap_self, RingHom.id_apply, frobenius_def]
         rfl
       rw [e1, e2, ← TensorProduct.smul_tmul]
-  letI : Algebra (TensorProduct A (FrobeniusTwist p A) B) B := ρ.toAlgebra
-  letI : Algebra (FrobeniusTwist p A) B := inferInstanceAs (Algebra A B)
-  haveI : Algebra.FormallyEtale (FrobeniusTwist p A) B := inferInstanceAs (Algebra.FormallyEtale A B)
-  haveI : IsScalarTower (FrobeniusTwist p A) (TensorProduct A (FrobeniusTwist p A) B) B :=
+  let : Algebra (TensorProduct A (FrobeniusTwist p A) B) B := ρ.toAlgebra
+  let : Algebra (FrobeniusTwist p A) B := inferInstanceAs (Algebra A B)
+  have : Algebra.FormallyEtale (FrobeniusTwist p A) B := inferInstanceAs (Algebra.FormallyEtale A B)
+  have : IsScalarTower (FrobeniusTwist p A) (TensorProduct A (FrobeniusTwist p A) B) B :=
     IsScalarTower.of_algebraMap_eq fun x => by
       show algebraMap A B x = ρ (x ⊗ₜ[A] 1)
       rw [hρ, one_pow, mul_one]
-  haveI hFE : Algebra.FormallyEtale (TensorProduct A (FrobeniusTwist p A) B) B :=
+  have hFE : Algebra.FormallyEtale (TensorProduct A (FrobeniusTwist p A) B) B :=
     Algebra.FormallyEtale.of_restrictScalars (R := FrobeniusTwist p A)
   have eA : (frobenius A p).comp (algebraMap A A) = frobenius A p := by
     rw [Algebra.algebraMap_self, RingHom.comp_id]
-  haveI : Algebra.FiniteType A (FrobeniusTwist p A) := (eA ▸ hFA : ((frobenius A p).comp (algebraMap A A)).FiniteType)
-  haveI : IsNoetherianRing (TensorProduct A B (FrobeniusTwist p A)) := Algebra.FiniteType.isNoetherianRing B _
-  haveI : IsNoetherianRing (TensorProduct A (FrobeniusTwist p A) B) :=
+  have : Algebra.FiniteType A (FrobeniusTwist p A) := (eA ▸ hFA : ((frobenius A p).comp (algebraMap A A)).FiniteType)
+  have : IsNoetherianRing (TensorProduct A B (FrobeniusTwist p A)) := Algebra.FiniteType.isNoetherianRing B _
+  have : IsNoetherianRing (TensorProduct A (FrobeniusTwist p A) B) :=
     isNoetherianRing_of_ringEquiv _ (Algebra.TensorProduct.comm A B (FrobeniusTwist p A)).toRingEquiv
   have hρfin : ρ.Finite := RingHom.Finite.of_comp_finite (h1 ▸ hFB : (ρ.comp σ).Finite)
-  haveI : Algebra.FiniteType (TensorProduct A (FrobeniusTwist p A) B) B := hρfin.finiteType
-  haveI : Algebra.FinitePresentation (TensorProduct A (FrobeniusTwist p A) B) B :=
+  have : Algebra.FiniteType (TensorProduct A (FrobeniusTwist p A) B) B := hρfin.finiteType
+  have : Algebra.FinitePresentation (TensorProduct A (FrobeniusTwist p A) B) B :=
     Algebra.FinitePresentation.of_finiteType.mp inferInstance
-  haveI : Algebra.Etale (TensorProduct A (FrobeniusTwist p A) B) B := ⟨inferInstance, inferInstance⟩
+  have : Algebra.Etale (TensorProduct A (FrobeniusTwist p A) B) B := ⟨inferInstance, inferInstance⟩
   have hbij : Function.Bijective ρ :=
     hER _ B (AssociatedGradedDimension.comap_bijective_of_comp_eq_frobenius σ ρ h1 h2) (fun b => ⟨σ b, by
       show ρ (σ b) = b ^ p
@@ -96,8 +96,8 @@ theorem charP_toricPolynomialRing (Q : AddSubmonoid (Fin r → ℤ)) (c : ℕ) :
 
 theorem frobenius_toricPolynomialRing_finiteType (Q : AddSubmonoid (Fin r → ℤ)) (c : ℕ) (hQ : IsToric Q)
     [CharP (ToricPolynomialRing (ZMod p) Q c) p] : (frobenius (ToricPolynomialRing (ZMod p) Q c) p).FiniteType := by
-  haveI : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr hQ.1
-  haveI : Algebra.FiniteType (ZMod p) (ToricPolynomialRing (ZMod p) Q c) :=
+  have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr hQ.1
+  have : Algebra.FiniteType (ZMod p) (ToricPolynomialRing (ZMod p) Q c) :=
     Algebra.FiniteType.trans (S := AddMonoidAlgebra (ZMod p) Q) inferInstance inferInstance
   have e : (frobenius (ToricPolynomialRing (ZMod p) Q c) p).comp (algebraMap (ZMod p) (ToricPolynomialRing (ZMod p) Q c)) =
       algebraMap (ZMod p) (ToricPolynomialRing (ZMod p) Q c) := Subsingleton.elim _ _

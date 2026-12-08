@@ -7,8 +7,8 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 
 theorem isSncAt_of_specializes (hS : IsSncIdealFamilyLocalization.{u}) (hL : StalkIsLocalizationOfGeneralization.{u}) (hI : StalkIdealGeneralizationEqMap.{u}) : IsSncAtOfSpecializes.{u} := by
   intro Y E ι dd t y h hy
-  letI := (Y.presheaf.stalkSpecializes h).hom.toAlgebra
-  haveI := hL Y t y h
+  let := (Y.presheaf.stalkSpecializes h).hom.toAlgebra
+  have := hL Y t y h
   have key := hS (Y.presheaf.stalk y) (Y.presheaf.stalk t)
     ((maximalIdeal (Y.presheaf.stalk t)).comap (Y.presheaf.stalkSpecializes h).hom) (stalkIdeal E y) ι
     (fun j => stalkIdeal (dd j) y) hy

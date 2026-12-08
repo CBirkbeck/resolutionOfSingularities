@@ -31,8 +31,8 @@ theorem rankCodimAt_of_isRestrictionToClosure (hB : SubalgebraSpecProperties k) 
   have hdom := hbel.2.2
   have hzloc := isLocalSubalgebra_of_mem hB hV A.F.var hzX
   have hz'loc := isLocalSubalgebra_of_mem hB hV F'.var hz'
-  haveI : IsLocalRing z := hB.loc_iff.mp hzloc
-  haveI : IsLocalRing z' := hB.loc_iff.mp hz'loc
+  have : IsLocalRing z := hB.loc_iff.mp hzloc
+  have : IsLocalRing z' := hB.loc_iff.mp hz'loc
   rcases (hCA A m).mp hcod z hzX with ⟨mm, hmm, q, hq, hqu⟩ | ⟨l, hl, N, n, u, n', u', htr, hmem, hR⟩
   · obtain ⟨mm', hmm', hr⟩ := exists_mem_right_of_forall₂ hRes.lifts hmm
     obtain ⟨q', hq', hi⟩ := (hr z' hz' z hbel).2 q hq
@@ -149,7 +149,7 @@ theorem rankCodimAt_of_isRestrictionToClosure (hB : SubalgebraSpecProperties k) 
   · let ψ : z →+* z' := (ρ.toRingHom.comp (Subalgebra.inclusion hzξ).toRingHom).codRestrict z'
       (fun s => hdom.1 (mem_residueImage ρ hzξ s.2))
     have hψ : ∀ s : z, (ψ s : K') = ρ ⟨s, hzξ s.2⟩ := fun s => rfl
-    haveI : IsLocalHom ψ := ⟨fun s hs => by
+    have : IsLocalHom ψ := ⟨fun s hs => by
       have h2 : IsUnitIn z' ((ψ s : z') : K') := (isUnitIn_iff_isUnit z' (ψ s)).mpr hs
       rw [hψ] at h2
       exact (isUnitIn_iff_isUnit z s).mp (isUnitIn_of_dominates ρ hRes.res hzξ hzloc hdom s.2 h2)⟩

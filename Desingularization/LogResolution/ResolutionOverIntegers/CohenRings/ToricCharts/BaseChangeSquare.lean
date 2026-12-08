@@ -18,17 +18,17 @@ theorem tensorProduct_equiv_of_baseChange_square {K K' S A A' B' : Type*} [CommR
     (∀ u v : A' →+* A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}), u.comp κ' = v.comp κ' → u.comp base = v.comp base → u = v) →
     ∃ E : A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}) →+* B',
       Function.Bijective E ∧ ∀ a b, E (a ⊗ₜ b) = phi2 a * psi b := by
-  letI := base.toAlgebra
-  letI := φ.toAlgebra
+  let := base.toAlgebra
+  let := φ.toAlgebra
   intro hcomm hext
-  letI iB : Algebra A B' := (phi2.comp base).toAlgebra
+  let iB : Algebra A B' := (phi2.comp base).toAlgebra
   obtain ⟨Fwd, hFwd⟩ : ∃ Fwd : A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}) →+* B',
       ∀ a b, Fwd (a ⊗ₜ b) = phi2 a * psi b := by
     let F1 : A' →ₐ[A] B' := { phi2 with commutes' := fun _ => rfl }
     let G1 : (S ⧸ Ideal.span {((N : ℕ) : S)}) →ₐ[A] B' := { psi with commutes' := fun a => RingHom.congr_fun hsq a }
     exact ⟨(Algebra.TensorProduct.lift F1 G1 (fun _ _ => Commute.all _ _)).toRingHom,
       fun a b => Algebra.TensorProduct.lift_tmul F1 G1 _ a b⟩
-  letI iKT : Algebra K (A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)})) :=
+  let iKT : Algebra K (A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)})) :=
     ((Algebra.TensorProduct.includeRight (R := A) (A := A')).toRingHom.comp
       ((Ideal.Quotient.mk _).comp (algebraMap K S))).toAlgebra
   obtain ⟨g0, hg0⟩ : ∃ g0 : K' ⊗[K] S →+* A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}),
@@ -101,8 +101,8 @@ theorem flat_formallyEtale_and_mem_closure_of_baseChange_square {K K' S A A' B' 
     (∀ u v : A' →+* A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}), u.comp κ' = v.comp κ' → u.comp base = v.comp base → u = v) →
     (φ.Flat → phi2.Flat) ∧ (φ.FormallyEtale → phi2.FormallyEtale) ∧
       ∀ z : B', z ∈ AddSubmonoid.closure (Set.range fun ab : A' × (S ⧸ Ideal.span {((N : ℕ) : S)}) => phi2 ab.1 * psi ab.2) := by
-  letI := base.toAlgebra
-  letI := φ.toAlgebra
+  let := base.toAlgebra
+  let := φ.toAlgebra
   intro hcomm hext
   obtain ⟨E, hE, hEt⟩ := tensorProduct_equiv_of_baseChange_square N base φ phi2 psi κ' rho hNA hrho hker hpsi hsq hκ hcomm hext
   have hphi : phi2 = E.comp (algebraMap A' (A' ⊗[A] (S ⧸ Ideal.span {((N : ℕ) : S)}))) := by
@@ -110,10 +110,10 @@ theorem flat_formallyEtale_and_mem_closure_of_baseChange_square {K K' S A A' B' 
     show phi2 a = E (a ⊗ₜ 1)
     rw [hEt, map_one, mul_one]
   refine ⟨fun h => ?_, fun h => ?_, fun z => ?_⟩
-  · haveI : Module.Flat A (S ⧸ Ideal.span {((N : ℕ) : S)}) := h
+  · have : Module.Flat A (S ⧸ Ideal.span {((N : ℕ) : S)}) := h
     rw [hphi]
     exact RingHom.Flat.comp (RingHom.flat_algebraMap_iff.mpr inferInstance) (RingHom.Flat.of_bijective hE)
-  · haveI : Algebra.FormallyEtale A (S ⧸ Ideal.span {((N : ℕ) : S)}) := RingHom.formallyEtale_algebraMap.mp h
+  · have : Algebra.FormallyEtale A (S ⧸ Ideal.span {((N : ℕ) : S)}) := RingHom.formallyEtale_algebraMap.mp h
     rw [hphi]
     exact RingHom.FormallyEtale.comp (RingHom.formallyEtale_algebraMap.mpr inferInstance)
       (FaceRetraction.formallyEtale_of_bijective _ hE)

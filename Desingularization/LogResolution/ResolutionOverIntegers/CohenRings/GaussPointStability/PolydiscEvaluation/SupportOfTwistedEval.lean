@@ -17,7 +17,7 @@ theorem sameValueAt_of_eval_eq (hC : UntiltFieldIsValued V) (P Q : Desingulariza
   obtain ⟨ξQ, dQ, RQ, ηQ, kQ⟩ := Q
   simp only at hξ
   subst hξ
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   obtain ⟨⟨o1, o2⟩, hz⟩ := IsLocalization.surj (nonZeroDivisors (UntiltRing V P.ξ)) (P.η ⟨x, hP⟩)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective o1
   obtain ⟨b, hb⟩ := Ideal.Quotient.mk_surjective (o2 : UntiltRing V P.ξ)
@@ -48,7 +48,7 @@ theorem mem_support_iff_mem_localizationAt_and_eval_eq (hC : UntiltFieldIsValued
     (f : K) (e : Fin l →₀ ℤ) (x : K') (hx : x = algebraMap K K' f * laurentMonomial D.v e) :
     (x ∈ P.R ↔ x ∈ localizationAt D.A 𝔮) ∧ ∀ (hP : x ∈ P.R) (hQ : x ∈ localizationAt D.A 𝔮),
       η ⟨x, hQ⟩ = P.η ⟨x, hP⟩ * ((∏ i, γ i ^ e i : (UntiltField V P.ξ)ˣ) : UntiltField V P.ξ) := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   have h𝔮' : 𝔮 = RingHom.ker (D.twistedEval γ) := Ideal.ext fun a => (h𝔮 a).trans RingHom.mem_ker.symm
   subst h𝔮'
   have hp1 := RingHom.ker_isPrime (D.twistedEval 1)

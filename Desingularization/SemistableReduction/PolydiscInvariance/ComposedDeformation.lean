@@ -261,7 +261,7 @@ theorem exists_expand_eq_subst_composedDeformation (hA : CoeffSpanProperties k) 
     split_ifs
     · exact R.one_mem
     · exact R.zero_mem
-  haveI : IsDomain (MvPowerSeries (Fin tor.N) K) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin tor.N) K) := NoZeroDivisors.to_isDomain _
   have hsub : ∀ f, tor.τ f = LocalRingAtCenter.subst c hc E f := by
     have hsa := hasSubst_of_constantCoeff_zero hc
     have := hB.hom_ext _ tor.τ (LocalRingAtCenter.subst c hc E) hgen (by

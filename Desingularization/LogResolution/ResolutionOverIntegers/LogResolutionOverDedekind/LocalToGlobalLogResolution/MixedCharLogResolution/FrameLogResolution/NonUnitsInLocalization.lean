@@ -60,7 +60,7 @@ theorem isLocalization_atPrime_localizationAt {A : Subalgebra k K} {P : Ideal A}
 theorem isNoetherianRing_localizationAt {A : Subalgebra k K} [IsNoetherianRing A] {P : Ideal A} (hp : P.IsPrime) :
     IsNoetherianRing (localizationAt A P) := by
   let _ : Algebra A (localizationAt A P) := (Subalgebra.inclusion (le_localizationAt A P)).toRingHom.toAlgebra
-  haveI := isLocalization_atPrime_localizationAt hp
+  have := isLocalization_atPrime_localizationAt hp
   exact IsLocalization.isNoetherianRing P.primeCompl (localizationAt A P) inferInstance
 
 theorem mul_mem_nonUnitsIn {O : Subalgebra k K} {r x : K} (hr : r ∈ O) (hx : x ∈ nonUnitsIn O) :

@@ -88,7 +88,7 @@ lemma card_isPBasis_eq_of_pow_mem_of_le {K : Type*} [Field K] [CharP K p] (kst k
   classical
   have : CharP kap p := (RingHom.charP_iff_charP kap.subtype p).2 inferInstance
   have : CharP kst p := (RingHom.charP_iff_charP kst.subtype p).2 inferInstance
-  letI : Algebra kst kap := (Subfield.inclusion hle).toAlgebra
+  let : Algebra kst kap := (Subfield.inclusion hle).toAlgebra
   have hR : ∀ (m : ℕ) (c : kap), c ∈ Subring.closure (Set.range (fun x : kap => x ^ p ^ m) ∪ Set.range gs) := by
     intro m
     induction m with
@@ -125,13 +125,13 @@ lemma card_isPBasis_eq_of_pow_mem_of_le {K : Type*} [Field K] [CharP K p] (kst k
         exact Subalgebra.algebraMap_mem _ _
       · exact Algebra.subset_adjoin ⟨i, rfl⟩
     exact hle2 hc
-  haveI : Algebra.FiniteType kst kap := ⟨⟨Finset.univ.image gs, by
+  have : Algebra.FiniteType kst kap := ⟨⟨Finset.univ.image gs, by
     rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; exact htop⟩⟩
-  haveI : Algebra.IsIntegral kst kap := ⟨fun c => ⟨Polynomial.X ^ p ^ a - Polynomial.C ⟨(c : K) ^ p ^ a, hq _ c.2⟩,
+  have : Algebra.IsIntegral kst kap := ⟨fun c => ⟨Polynomial.X ^ p ^ a - Polynomial.C ⟨(c : K) ^ p ^ a, hq _ c.2⟩,
     Polynomial.monic_X_pow_sub_C _ (pow_pos hp.out.pos _).ne', by
       rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, sub_eq_zero]
       exact Subtype.ext (by push_cast; rfl)⟩⟩
-  haveI : Module.Finite kst kap := Algebra.IsIntegral.finite
+  have : Module.Finite kst kap := Algebra.IsIntegral.finite
   obtain ⟨t', ht'⟩ := hasPDegree_of_finiteDimensional p (K := kst) (M := kap) f ⟨ts, hts⟩
   have h1 := (finrank_frobeniusFieldRange_of_isPBasis p t' ht').2
   have h2 := (finrank_frobeniusFieldRange_of_isPBasis p gs hgs).2

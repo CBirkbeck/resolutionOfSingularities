@@ -19,11 +19,11 @@ theorem mem_of_forall_exists_pow_dvd_sub {r : ℕ} (H : AddSubgroup (Fin r → �
       · refine hsat x c.natAbs (by omega) ?_
         have : (c.natAbs : ℤ) = c := by omega
         rw [← natCast_zsmul, this]; exact hz
-  haveI : Module.IsTorsionFree ℤ M := ⟨fun c hc x y hxy => by
+  have : Module.IsTorsionFree ℤ M := ⟨fun c hc x y hxy => by
     have hc0 : c ≠ 0 := hc.ne_zero
     have : c • (x - y) = 0 := by rw [smul_sub]; exact sub_eq_zero.2 hxy
     exact sub_eq_zero.1 (htf c _ hc0 this)⟩
-  haveI : Module.Finite ℤ M := Module.Finite.quotient ℤ H.toIntSubmodule
+  have : Module.Finite ℤ M := Module.Finite.quotient ℤ H.toIntSubmodule
   let b := Module.Free.chooseBasis ℤ M
   suffices hz : (QuotientAddGroup.mk a : M) = 0 from (QuotientAddGroup.eq_zero_iff a).1 hz
   refine b.repr.injective (Finsupp.ext fun i => ?_)

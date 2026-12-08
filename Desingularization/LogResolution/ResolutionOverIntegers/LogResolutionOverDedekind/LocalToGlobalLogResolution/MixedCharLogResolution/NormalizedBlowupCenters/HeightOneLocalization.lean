@@ -18,7 +18,7 @@ theorem isDiscreteValuationRing_localizationAt_of_height_le_one [IsNoetherianRin
     (h0 : P ≠ ⊥) : IsDiscreteValuationRing (localizationAt R P) := by
   obtain ⟨hL, -, -, hN, -, hIC, -⟩ := LocalSubalgebra.isLocalSubalgebra_and_isNoetherianRing_of_isChartPoint (isChartPoint_localizationAt hR P)
   have : IsLocalRing (localizationAt R P) := LocalSubalgebra.isLocalSubalgebra_iff_isLocalRing.1 hL
-  letI : Algebra R (localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
+  let : Algebra R (localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
   have : IsLocalization.AtPrime (localizationAt R P) P := LocalSubalgebra.isLocalization_atPrime_localizationAt hP (le_localizationAt R P)
   have hdim := IsLocalization.AtPrime.ringKrullDim_eq_height P (localizationAt R P)
   have : Ring.KrullDimLE 1 (localizationAt R P) := by

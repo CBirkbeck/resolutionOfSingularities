@@ -70,7 +70,7 @@ theorem exists_degree_bound_of_norm_eval_lt_one (K' : Subfield P) {M : ℕ} (x :
   let ι : MvPolynomial (Fin M) O →+* MvPolynomial (Fin M) P := MvPolynomial.map O.subtype
   let B : Set (MvPolynomial (Fin M) (O ⧸ unitBallMaximalIdeal K')) :=
     {Gb | ∃ G : MvPolynomial (Fin M) O, ‖MvPolynomial.eval x (ι G)‖ < 1 ∧ MvPolynomial.map π G = Gb}
-  letI : Field (O ⧸ unitBallMaximalIdeal K') := Ideal.Quotient.field (unitBallMaximalIdeal K')
+  let : Field (O ⧸ unitBallMaximalIdeal K') := Ideal.Quotient.field (unitBallMaximalIdeal K')
   have : IsNoetherianRing (O ⧸ unitBallMaximalIdeal K') := inferInstance
   have : IsNoetherianRing (MvPolynomial (Fin M) (O ⧸ unitBallMaximalIdeal K')) := MvPolynomial.isNoetherianRing
   obtain ⟨s, hs⟩ := (IsNoetherian.noetherian (Ideal.span B) : (Ideal.span B).FG)

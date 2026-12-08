@@ -79,7 +79,7 @@ theorem exists_algHom_extend_of_pow_eq (ι : M →ₐ[k] M') {z : M'} {f : M} (h
     (hG : G ^ p = φ0 f) : ∃ Ψ' : M' →ₐ[k] S, (∀ h, Ψ' (ι h) = φ0 h) ∧ Ψ' z = G := by
   set E := ι.fieldRange with hE
   let ψE : E →+* S := (φ0 : M →+* S).comp (fieldRangeInvRingHom ι)
-  letI : Algebra E S := ψE.toAlgebra
+  let : Algebra E S := ψE.toAlgebra
   have hint := isIntegral_fieldRange_of_pow_eq hz
   let pb := adjoin.powerBasis hint
   have hroot : aeval G (minpoly E pb.gen) = 0 := by

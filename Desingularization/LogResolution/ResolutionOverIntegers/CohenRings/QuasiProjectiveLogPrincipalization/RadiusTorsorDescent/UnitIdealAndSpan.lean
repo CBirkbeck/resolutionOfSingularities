@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.exists_valuationRing_dominates_of_mem_spec {A R' : Subalgebra k K'} (h : R' ∈ spec A) :
     ∃ O' : Subalgebra k K', (∀ z : K', z ∈ O' ∨ z⁻¹ ∈ O') ∧ Dominates O' R' := by
   obtain ⟨q, hq, rfl⟩ := h
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalRing_localizationAt hq
+  have := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.isLocalRing_localizationAt hq
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.UnitBallSubalgebra.exists_valuationSubalgebra_dominates _
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.pullToExtension_subset_spanIn_of_dominates {X0 : PointSpace k K₀} (hX0 : IsNormalVariety X0) {π₀ : IdealSheaf k K₀} {O' : Subalgebra k K'}

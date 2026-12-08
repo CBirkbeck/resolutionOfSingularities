@@ -15,7 +15,7 @@ theorem exists_derivation_extension_of_isGaussTuple {x : Fin N → Ω} {r : Fin 
       (∀ i (g : adjoinTuple F x), (g : Ω) = x i → D' g = l i * x i) ∧
       ∀ g : adjoinTuple F x, ‖D' g‖₊ ≤ M * ‖(g : Ω)‖₊ := by
   classical
-  letI : Algebra (MvPolynomial (Fin N) F) (adjoinTuple F x) := (evalAdjoin x).toAlgebra
+  let : Algebra (MvPolynomial (Fin N) F) (adjoinTuple F x) := (evalAdjoin x).toAlgebra
   have halg : ∀ p : MvPolynomial (Fin N) F, algebraMap (MvPolynomial (Fin N) F) (adjoinTuple F x) p = evalAdjoin x p :=
     fun _ => rfl
   have hev0 : ∀ p : MvPolynomial (Fin N) F, eval₂ (algebraMap F Ω) x p = 0 → p = 0 :=
@@ -26,9 +26,9 @@ theorem exists_derivation_extension_of_isGaussTuple {x : Fin N → Ω} {r : Fin 
       rw [RingHom.map_sub, ← halg, ← halg, hpq, sub_self]; rfl
     rw [coe_evalAdjoin] at h1
     exact sub_eq_zero.1 (hev0 _ h1)
-  haveI : FaithfulSMul (MvPolynomial (Fin N) F) (adjoinTuple F x) :=
+  have : FaithfulSMul (MvPolynomial (Fin N) F) (adjoinTuple F x) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing (MvPolynomial (Fin N) F) (adjoinTuple F x) := IsFractionRing.of_field _ _ fun z => by
+  have : IsFractionRing (MvPolynomial (Fin N) F) (adjoinTuple F x) := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨p, q, h⟩ := MonomialElements.exists_eq_aeval_div_aeval_of_mem_adjoinTuple x z.2
     refine ⟨p, q, Subtype.ext ?_⟩
     rw [IntermediateField.coe_div, halg, halg, coe_evalAdjoin, coe_evalAdjoin]

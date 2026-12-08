@@ -39,7 +39,7 @@ theorem exists_finiteType_center_with_pBasis (p : ℕ) [Fact p.Prime] [CharP Ω 
         f * b ∈ Algebra.adjoin κ (T₂ : Set Ω) := by
   classical
   have hκF : κ ≤ F := fun c hc => hSLeF c (S.algebraMap_mem ⟨c, hc⟩)
-  letI : Algebra κ F := (Subfield.inclusion hκF).toAlgebra
+  let : Algebra κ F := (Subfield.inclusion hκF).toAlgebra
   let j : F →ₐ[κ] Ω := { F.subtype with commutes' := fun _ => rfl }
   have hj : Function.Injective j := Subtype.val_injective
   let v : Valuation F ℝ≥0 := (normValuation Ω).comap F.subtype

@@ -22,7 +22,7 @@ theorem isRegularRing_quotient_span_of_isPBasisOfRing {B : Type u} [CommRing B] 
   rw [Finset.coe_singleton, Set.image_singleton] at hq
   rcases subsingleton_or_nontrivial (B ⧸ Ideal.span {x i}) with hs | hs
   · exact ⟨fun P hP => absurd (Subsingleton.elim P ⊤) hP.ne_top⟩
-  · haveI : CharP (B ⧸ Ideal.span {x i}) p := (CharP.charP_iff_prime_eq_zero Fact.out).2
+  · have : CharP (B ⧸ Ideal.span {x i}) p := (CharP.charP_iff_prime_eq_zero Fact.out).2
       (by rw [← map_natCast (Ideal.Quotient.mk _), CharP.cast_eq_zero, map_zero])
     exact ⟨fun P _ => FlatnessAndRegularity.kunzRegularity p _ _ _ hq P⟩
 
@@ -31,9 +31,9 @@ theorem tiltCoordPrimeOrUnitOnProductChart (Vp : PerfectCompleteValuation p O) (
   intro red mt t KV _ _ l FV TD ek CD KY _ _ ib N1 β h hind hh0 hh R hR k
   have hXk : (CD.xbD (CD.P.σ.symm (Sum.inl k)) : TD.Kb) = TD.tiltCoord k :=
     (ChartCoordinates.coordinates_compatible CD).1 k
-  haveI : CharP CD.D.Rb p := charP_of_injective_algebraMap (algebraMap kb _).injective _
-  haveI : Algebra.FiniteType kb CD.D.Rb := (Subalgebra.fg_iff_finiteType _).1 (tiltAffineRing_fg_and_exists_eq_div CD).1
-  haveI : IsNoetherianRing CD.D.Rb := Algebra.FiniteType.isNoetherianRing kb _
+  have : CharP CD.D.Rb p := charP_of_injective_algebraMap (algebraMap kb _).injective _
+  have : Algebra.FiniteType kb CD.D.Rb := (Subalgebra.fg_iff_finiteType _).1 (tiltAffineRing_fg_and_exists_eq_div CD).1
+  have : IsNoetherianRing CD.D.Rb := Algebra.FiniteType.isNoetherianRing kb _
   obtain ⟨Dd, hD⟩ := MixedTaylorPresentation.PBasisKaehler.exists_dual_derivations_of_isPBasisOfRing p _ CD.pb
   have key := PrimeCoordinates.prime_or_isUnit_of_mem_spec_productChart ib CD.D.Rb β h hind hh0 hh _
     (isRegularRing_quotient_span_of_isPBasisOfRing CD.pb (CD.P.σ.symm (Sum.inl k))) (fun h0 => by

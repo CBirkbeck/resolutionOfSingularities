@@ -12,7 +12,7 @@ theorem separableExtensionTypeFourHenselization {k : Type u} [Field k] [Desingul
     (hHIso : HenselizationHasIsometricConjugates k Ω w) (hIsoUp : IsometricConjugatesHenselianUp k Ω w) (hT4Facts : TypeFourPointProperties k Ω w)
     (hPGrp : LocalMonomialization.ContainsArtinSchreierExtension k Ω w p) (hASStep : LocalMonomialization.ArtinSchreierTypeFourPoint k Ω w p) : SeparableExtensionTypeFourHenselization k Ω w := by
   intro C F T s hC hT hF hs
-  haveI := hC
+  have := hC
   obtain ⟨M, hM⟩ : ∃ M : IntermediateField k Ω,
       M = (adjoin F (s : Set Ω)).restrictScalars k := ⟨_, rfl⟩
   have hMeq : M = F ⊔ adjoin k (s : Set Ω) := by
@@ -24,7 +24,7 @@ theorem separableExtensionTypeFourHenselization {k : Type u} [Field k] [Desingul
     ext x
     rw [mem_extendScalars, hM]
     exact Iff.rfl
-  haveI : FiniteDimensional F (extendScalars hBaseLe) := by
+  have : FiniteDimensional F (extendScalars hBaseLe) := by
     rw [hext]
     exact finiteDimensional_adjoin fun x hx => (hs x hx).isIntegral
   have hsepM : ∀ a ∈ M, IsSeparable F a := by

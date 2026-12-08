@@ -12,7 +12,7 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem existsHenselFactorOfAction : ExistsHenselFactorOfAction.{u} := by
   intro p e' hp κ _ _ t₀ K _ _ _ v _ hκ hF hx D t ht F _ _ _ e act τ R hR ⟨P₀, s₀, g₀, hG₀⟩ hτ hl h1 h2 x hx0
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
   obtain ⟨s, f, M, h, σ, P, hf, hσ, hP, hfr⟩ := Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentationApprox.exists_generators_frobenius_presentation p κ K hF t ht
   let H : Fin M ⊕ Fin e' → K := Sum.elim h fun b => algebraMap κ K (t₀.s b)
   let P' : Fin M ⊕ Fin e' → (Fin D → Fin p) → MvPolynomial (Fin M) κ :=

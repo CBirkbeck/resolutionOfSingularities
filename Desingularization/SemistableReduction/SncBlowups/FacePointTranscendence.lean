@@ -15,13 +15,13 @@ theorem exists_face_point_trdeg_eq (hDP : Desingularization.SemistableReduction.
         Algebra.trdeg k K = (A.card + B.card : ℕ) + Algebra.trdeg k K' := by
   have hB := subalgebraSpectrumProperties k
   obtain ⟨hloc, -, -, hNoeth, -, -, -⟩ := hB.pt hR
-  haveI : IsLocalRing R := hB.loc_iff.1 hloc
-  haveI : IsNoetherianRing R := hNoeth
+  have : IsLocalRing R := hB.loc_iff.1 hloc
+  have : IsNoetherianRing R := hNoeth
   have hspan := span_range_parameterCoords_eq_maximalIdeal C hC
   have hdim := ringKrullDim_eq_latticeRank_add_numFreeParams hDP C hR
   set S := faceIndices A B with hS
   set p := Ideal.span (parameterCoords C hC '' (S : Set (Fin (C.r + C.c)))) with hpdef
-  haveI hp : p.IsPrime := Desingularization.NormalCrossings.CoordinateIdeals.isPrime_span_image hspan hdim S
+  have hp : p.IsPrime := Desingularization.NormalCrossings.CoordinateIdeals.isPrime_span_image hspan hdim S
   have hle : R ≤ Desingularization.LogRegularModels.localizationAt R p := fun x hx => Algebra.subset_adjoin (Or.inl hx)
   have hU : ∀ a : R, Desingularization.LogRegularModels.IsUnitIn (Desingularization.LogRegularModels.localizationAt R p) (a : K) ↔ a ∉ p := Desingularization.SemistableReduction.BirationalAlgebra.AwaySubalgebras.isUnitIn_localizationAt_iff hp
   refine ⟨Desingularization.LogRegularModels.localizationAt R p, ⟨p, hp, rfl⟩, ?_, ?_, ?_, ?_⟩
@@ -45,10 +45,10 @@ theorem exists_face_point_trdeg_eq (hDP : Desingularization.SemistableReduction.
     simpa [parameterCoords, Fin.append_right] using h1
   · intro K' _ _ ρ hρ
     have hξpt : IsPoint (Desingularization.LogRegularModels.localizationAt R p) := Desingularization.SemistableReduction.BirationalAlgebra.ValuativeCriterion.isPoint_localization hR p
-    haveI : IsLocalRing (Desingularization.LogRegularModels.localizationAt R p) := hB.loc_iff.1 (Desingularization.SemistableReduction.BirationalAlgebra.Localizations.isLocalSubalgebra_localizationAt hp)
+    have : IsLocalRing (Desingularization.LogRegularModels.localizationAt R p) := hB.loc_iff.1 (Desingularization.SemistableReduction.BirationalAlgebra.Localizations.isLocalSubalgebra_localizationAt hp)
     obtain ⟨h, d, hdξ, htr, hsum⟩ := hDP K (Desingularization.LogRegularModels.localizationAt R p) (C.r + C.c + C.d) hξpt C.dim
-    letI : Algebra R (Desingularization.LogRegularModels.localizationAt R p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-    haveI : IsLocalization.AtPrime (Desingularization.LogRegularModels.localizationAt R p) p := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.isLocalizationAtPrime_localizationAt hp hle
+    let : Algebra R (Desingularization.LogRegularModels.localizationAt R p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+    have : IsLocalization.AtPrime (Desingularization.LogRegularModels.localizationAt R p) p := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.isLocalizationAtPrime_localizationAt hp hle
     have hh : ringKrullDim (Desingularization.LogRegularModels.localizationAt R p) = (S.card : ℕ) := by
       rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (Desingularization.LogRegularModels.localizationAt R p), Desingularization.NormalCrossings.CoordinateIdeals.height_span_image_eq_card hspan hdim S]
       rfl

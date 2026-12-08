@@ -66,7 +66,7 @@ theorem flowStabilizationCorankSuccHahn_of_chartOfCorankInduction (hExistsChartO
   intro k κ _ _ _ _ _ p _ _ hrk
   obtain ⟨hB, hC⟩ := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
   have := hC
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ∀ c : k, c ≠ 0 → normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c) = 1 := fun c hc =>
     NNReal.eq (by simpa using hB.triv c hc)
   have hFE : FamiliesExtendToGaussExtensions k (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.SemistableReduction.EquivariantActions.familiesExtendToGaussExtensions k _

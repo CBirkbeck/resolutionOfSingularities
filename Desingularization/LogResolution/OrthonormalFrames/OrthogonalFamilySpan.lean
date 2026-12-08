@@ -30,11 +30,11 @@ omit [IsUltrametricDist E] in
 private theorem inv_mem_adjoin_of_forall_mem_span (Kc : Subfield E) (A : Subring E) {d : ℕ} (b : Fin d → E)
     (hA : ∀ a ∈ A, a ∈ Submodule.span Kc (Set.range b)) {z : E} (hz : z ∈ A) :
     z⁻¹ ∈ Algebra.adjoin Kc (A : Set E) := by
-  haveI : FiniteDimensional Kc (Submodule.span Kc (Set.range b)) :=
+  have : FiniteDimensional Kc (Submodule.span Kc (Set.range b)) :=
     FiniteDimensional.span_of_finite Kc (Set.finite_range b)
-  haveI h1 : FiniteDimensional Kc (Subalgebra.toSubmodule (Algebra.adjoin Kc (A : Set E))) :=
+  have h1 : FiniteDimensional Kc (Subalgebra.toSubmodule (Algebra.adjoin Kc (A : Set E))) :=
     Submodule.finiteDimensional_of_le (adjoin_toSubmodule_le_span_of_forall_mem_span Kc A b hA)
-  haveI : FiniteDimensional Kc (Algebra.adjoin Kc (A : Set E)) :=
+  have : FiniteDimensional Kc (Algebra.adjoin Kc (A : Set E)) :=
     Subalgebra.finiteDimensional_toSubmodule.1 h1
   have hzS : z ∈ Algebra.adjoin Kc (A : Set E) := Algebra.subset_adjoin hz
   have hint : IsIntegral Kc (⟨z, hzS⟩ : Algebra.adjoin Kc (A : Set E)) := Algebra.IsIntegral.isIntegral _
@@ -107,7 +107,7 @@ private theorem exists_mem_norm_sub_mul_lt_one (K' Kc : Subfield E) {m : ℕ} (w
     · rw [norm_mul, ht1, one_mul]
       rcases Nat.eq_zero_or_pos n with hn | hn
       · subst hn; simp
-      · haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+      · have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
         obtain ⟨k, -, hk⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset (Fin n))
           (fun k => (r k - (c k : E)) * (g k : E))
         refine lt_of_le_of_lt hk ?_
@@ -139,7 +139,7 @@ private theorem norm_coeff_le_norm_sum_of_norm_sub_mul_lt_one (Kc : Subfield E) 
     exact h.trans (norm_nonneg _)
   · have hXpos : 0 < ‖X‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hX0)
     have hY : ‖Y‖ < ‖X‖ := by
-      haveI : Nonempty (Fin d) := ⟨i⟩
+      have : Nonempty (Fin d) := ⟨i⟩
       obtain ⟨j, -, hj⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.univ : Finset (Fin d))
         (fun i' => c i' * (e i' - t i' * b i'))
       refine lt_of_le_of_lt hj ?_
@@ -173,7 +173,7 @@ private theorem span_le_span_of_norm_coeff_le (Kc : Subfield E) {d : ℕ} (b e :
     exact Subtype.ext (norm_le_zero_iff.1 h)
   have hU : Submodule.span Kc (Set.range e) ≤ Submodule.span Kc (Set.range b) :=
     Submodule.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hle i)
-  haveI : FiniteDimensional Kc (Submodule.span Kc (Set.range b)) :=
+  have : FiniteDimensional Kc (Submodule.span Kc (Set.range b)) :=
     FiniteDimensional.span_of_finite Kc (Set.finite_range b)
   have h1 := finrank_span_eq_card hli
   have h2 := finrank_range_le_card (R := Kc) b

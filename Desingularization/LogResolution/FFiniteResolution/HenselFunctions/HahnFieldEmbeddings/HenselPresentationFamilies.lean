@@ -68,7 +68,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   have hB1 : ∀ y ∈ B, ‖y‖ ≤ 1 := Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds.norm_le_one_of_mem_localizationAtNormOne R hR1 a ha1
   have hκB : κ₀.toSubring ≤ B := fun c hc =>
     ⟨c, Subring.subset_closure (Or.inl (hmemR c (hle c hc.1) (hn c hc.1))), 1, one_mem _, norm_one, (div_one c).symm⟩
-  letI : Algebra κ₀ B := (Subring.inclusion hκB).toAlgebra
+  let : Algebra κ₀ B := (Subring.inclusion hκB).toAlgebra
   obtain ⟨F0, z₀, hF0, hF0x, -⟩ := hcap R (fun y hy => hmemR y (hS y hy).1 (hS y hy).2) hR1 (fun _ => rfl)
   obtain ⟨P, w, -, hPw⟩ := hF0
   have hadmB : IsAdmissible (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal B) B.subtype := Desingularization.LogResolution.ThickLocalUniformization.henselValues.isAdmissible_normLtOneIdeal_subtype hB1
@@ -105,8 +105,8 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
     exact_mod_cast hn _ hc
   have hGr : Desingularization.LogResolution.PushedBall.IsGround ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) :=
     (IsPresentedFunction.isGround_map_iff _ (C_injective _ _)).2 ((IsPresentedFunction.isGround_groundIn_iff hγV).2 hγF)
-  letI : Field ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) := hGr.1.toField
-  letI : Algebra ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) (MvPolynomial (Option (Fin N)) V) :=
+  let : Field ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) := hGr.1.toField
+  let : Algebra ((groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V)) (MvPolynomial (Option (Fin N)) V) :=
     Algebra.ofSubsemiring _
   let rc : κ₀ → V := fun c => ⟨⟨c, hle c c.2.1⟩, (show ‖(c : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ ≤ 1 by exact_mod_cast hn c c.2.1)⟩
   let θ : κ₀ → (groundIn (groundComapSubfield κg K) V).map (C : V →+* MvPolynomial (Option (Fin N)) V) := fun c =>

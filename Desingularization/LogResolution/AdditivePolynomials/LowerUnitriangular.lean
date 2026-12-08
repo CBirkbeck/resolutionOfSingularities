@@ -81,7 +81,7 @@ theorem map_inv_of_isLowerUnitriangular {R S : Type u} [CommRing R] [CommRing S]
 theorem isLowerUnitriangular_inv {R : Type u} [CommRing R] {g : Matrix (Fin m) (Fin m) R} (hg : IsLowerUnitriangular g) :
     IsLowerUnitriangular g⁻¹ := by
   have hu : IsUnit g.det := by rw [det_eq_one_of_isLowerUnitriangular hg]; exact isUnit_one
-  letI := g.invertibleOfIsUnitDet hu
+  let := g.invertibleOfIsUnitDet hu
   have hb : (g⁻¹).BlockTriangular OrderDual.toDual :=
     Matrix.blockTriangular_inv_of_blockTriangular (isLowerTriangular_of_forall_lt_eq_zero hg.2)
   have hup : ∀ a l, a < l → g⁻¹ a l = 0 := fun a l h => hb h

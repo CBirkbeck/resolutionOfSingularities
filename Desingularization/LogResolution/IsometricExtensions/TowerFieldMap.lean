@@ -9,8 +9,8 @@ theorem existsTowerFieldMap_of_towerProperties {k : Type u} [Field k] {p : ℕ} 
     (hT : TowerProperties.{u} p) : ExistsTowerFieldMap k p := by
   intro j P _ _ _ G hbig r w hw
   have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
+  have : IsAlgClosed P := hbig.ac
+  have : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
   have hM : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   obtain ⟨σ, hσ, hfin, htow⟩ := PartialDerivativeLeibniz.exists_isIsometricSubstMap_finrank_eq_pow (G := G) hT hM hw
   have h0 : ∀ m, constantCoeff ((w m : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 :=

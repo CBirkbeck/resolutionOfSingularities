@@ -98,7 +98,7 @@ theorem scaled_coeff_div_mem_centerRing_of_isFormalFlowAutomorphism [CompleteSpa
   have hcl : g n / μ ∈ centerRingClosure D := by
     refine mem_centerRingClosure_of_mem_localHenselization (κ := κ) D (D.isNoetherianRing_centerRing hk) ?_
     rw [hD, localHenselization_centerSubalgebra]; exact hζ
-  letI : IsLocalRing C.R.toSubring := isLocalRing_chartRing C
+  let : IsLocalRing C.R.toSubring := isLocalRing_chartRing C
   have hmem : ∀ r : C.R.toSubring, r ∈ Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal C.R.toSubring ↔ ‖(r : Ω)‖ < 1 :=
     fun r => Desingularization.LogResolution.ThickLocalUniformization.henselValues.mem_normLtOneIdeal_iff (isValuationLocal_centerRing C).le r
   let c : ℕ → C.R.toSubring := fun e => ⟨z ^ e * A.coeff e n, C.R.mul_mem (C.R.pow_mem hz e) (hSg (A.Sg_co n e hn))⟩

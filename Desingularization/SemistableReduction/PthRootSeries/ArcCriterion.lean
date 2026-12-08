@@ -15,9 +15,9 @@ theorem arcCriterion_of_infinite_perfect {k : Type u} [Field k] [Desingularizati
   intro K P _ _ _ _ _ v η n t s j hj hv fr hs Y W Z T hT N CC hCC hL hpow
   intro φ hφ hKb hη
   classical
-  haveI : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
-  haveI : CompleteSpace Z.E.Q := Desingularization.SemistableReduction.ArtinSchreierDiscs.LineSeriesBound.completeSpace_of_sphericallyComplete Z.E.big.sph
-  haveI : IsAlgClosed Z.E.Q := Z.E.big.ac
+  have : CharP Z.E.Q p := charP_of_injective_algebraMap (algebraMap k Z.E.Q).injective p
+  have : CompleteSpace Z.E.Q := Desingularization.SemistableReduction.ArtinSchreierDiscs.LineSeriesBound.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : IsAlgClosed Z.E.Q := Z.E.big.ac
   have hAC : ∀ y ∈ closureSubring T, y ^ p ^ N ∈ CC := fun y hy => hpow y hy
   set ψ := frobeniusRoot p N hAC φ with hψdef
   have hq : p ^ N ≠ 0 := pow_ne_zero N (Fact.out : p.Prime).ne_zero

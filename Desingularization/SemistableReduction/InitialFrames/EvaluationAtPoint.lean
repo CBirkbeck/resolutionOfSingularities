@@ -14,13 +14,13 @@ variable {σ : Type} [Finite σ] {Q : Type u} [NormedField Q] [IsUltrametricDist
 theorem evalAt_subst {j : ℕ} {w : Fin j → MvPowerSeries σ Q} (h0 : ∀ i, constantCoeff (w i) = 0)
     (h1 : ∀ i, CoeffsNormLeOne (w i)) {b : σ → Q} (hb : ∀ m, ‖b m‖ < 1) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (subst w f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun i => Desingularization.NonarchimedeanAnalysis.evalTsum b (w i)) f := by
-  letI : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel
+  let : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel
   exact Desingularization.SemistableReduction.AffinoidFrames.ShiftedMonomials.evalAt_subst h0 h1 hb hf
 
 omit [CompleteSpace Q] in
 theorem norm_evalAt_lt_one {w : MvPowerSeries σ Q} (h0 : constantCoeff w = 0) (h1 : CoeffsNormLeOne w) {b : σ → Q}
     (hb : ∀ m, ‖b m‖ < 1) : ‖Desingularization.NonarchimedeanAnalysis.evalTsum b w‖ < 1 := by
-  letI : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel
+  let : LinearOrder σ := IsWellOrder.linearOrder WellOrderingRel
   obtain ⟨ρ, r0, r1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hb
   exact (Desingularization.SemistableReduction.AffinoidFrames.ShiftedMonomials.norm_evalAt_le_of_constantCoeff_eq_zero h0 h1 r0 r1.le hr).trans_lt r1
 end

@@ -6,7 +6,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 
 theorem isRegularLocalRingDescendsFlat : IsRegularLocalRingDescendsFlat.{u} := by
   intro A B _ _ _ _ _ _ _ _ hf hB
-  haveI := hf
+  have := hf
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.regularOfFlatLocalHom A B hB
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.RegularFlatDescent

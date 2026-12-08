@@ -45,7 +45,7 @@ theorem ne_zero_of_transcendental {u : K'} (hu : Transcendental K u) : u ≠ 0 :
 theorem isLocalization_laurentAdjoin (A : Subalgebra k K) {u : K'} (hu : Transcendental K u) :
     letI : Algebra (adjoinElement A u) (laurentAdjoin A u) := (Subalgebra.inclusion (adjoinElement_le_laurentAdjoin A u)).toRingHom.toAlgebra
     IsLocalization (Submonoid.powers (⟨u, CubeVariety.mem_adjoinElement_self A u⟩ : adjoinElement A u)) (laurentAdjoin A u) := by
-  letI : Algebra (adjoinElement A u) (laurentAdjoin A u) := (Subalgebra.inclusion (adjoinElement_le_laurentAdjoin A u)).toRingHom.toAlgebra
+  let : Algebra (adjoinElement A u) (laurentAdjoin A u) := (Subalgebra.inclusion (adjoinElement_le_laurentAdjoin A u)).toRingHom.toAlgebra
   have hu0 := ne_zero_of_transcendental hu
   have hunit : IsUnit (⟨u, mem_laurentAdjoin_self A u⟩ : laurentAdjoin A u) :=
     ⟨⟨⟨u, mem_laurentAdjoin_self A u⟩, ⟨u⁻¹, inv_mem_laurentAdjoin A u⟩, Subtype.ext (mul_inv_cancel₀ hu0),
@@ -73,14 +73,14 @@ theorem exists_isPrime_le_comap_toNormalizedLaurentHom_eq {A : Subalgebra k K} (
     ∃ P ≤ Q, P.IsPrime ∧ P.comap (toNormalizedLaurentHom A u) = p := by
   have hA1C : adjoinElement A u ≤ laurentAdjoin A u := adjoinElement_le_laurentAdjoin A u
   have hCB : laurentAdjoin A u ≤ normalization (laurentAdjoin A u) := laurentAdjoin_le_normalization A u
-  letI : Algebra A (adjoinElement A u) := (toAdjoinHom A u).toAlgebra
-  letI : Algebra (adjoinElement A u) (laurentAdjoin A u) := (Subalgebra.inclusion hA1C).toRingHom.toAlgebra
-  letI : Algebra (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := (Subalgebra.inclusion hCB).toRingHom.toAlgebra
-  letI : Algebra (adjoinElement A u) (normalization (laurentAdjoin A u)) := (Subalgebra.inclusion (hA1C.trans hCB)).toRingHom.toAlgebra
-  letI : Algebra A (normalization (laurentAdjoin A u)) := (toNormalizedLaurentHom A u).toAlgebra
-  haveI : IsScalarTower (adjoinElement A u) (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower A (adjoinElement A u) (normalization (laurentAdjoin A u)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsIntegrallyClosed A := CubeVariety.isIntegrallyClosed_of_isNormalAffineChart hA
+  let : Algebra A (adjoinElement A u) := (toAdjoinHom A u).toAlgebra
+  let : Algebra (adjoinElement A u) (laurentAdjoin A u) := (Subalgebra.inclusion hA1C).toRingHom.toAlgebra
+  let : Algebra (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := (Subalgebra.inclusion hCB).toRingHom.toAlgebra
+  let : Algebra (adjoinElement A u) (normalization (laurentAdjoin A u)) := (Subalgebra.inclusion (hA1C.trans hCB)).toRingHom.toAlgebra
+  let : Algebra A (normalization (laurentAdjoin A u)) := (toNormalizedLaurentHom A u).toAlgebra
+  have : IsScalarTower (adjoinElement A u) (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower A (adjoinElement A u) (normalization (laurentAdjoin A u)) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsIntegrallyClosed A := CubeVariety.isIntegrallyClosed_of_isNormalAffineChart hA
   let e := CubeVariety.polynomialEquivAdjoin A hu
   have heC : ∀ a : A, e (Polynomial.C a) = toAdjoinHom A u a := fun a => Subtype.ext (eval₂_C _ _)
   let e' : A[X] ≃ₗ[A] adjoinElement A u :=
@@ -88,29 +88,29 @@ theorem exists_isPrime_le_comap_toNormalizedLaurentHom_eq {A : Subalgebra k K} (
       map_smul' := fun a P => by
         change e (a • P) = toAdjoinHom A u a * e P
         rw [Polynomial.smul_eq_C_mul, map_mul, heC] }
-  haveI : Module.Free A (adjoinElement A u) := Module.Free.of_equiv e'
-  haveI : Algebra.HasGoingDown A (adjoinElement A u) := inferInstance
-  haveI := isLocalization_laurentAdjoin A hu
-  haveI : Module.Flat (adjoinElement A u) (laurentAdjoin A u) :=
+  have : Module.Free A (adjoinElement A u) := Module.Free.of_equiv e'
+  have : Algebra.HasGoingDown A (adjoinElement A u) := inferInstance
+  have := isLocalization_laurentAdjoin A hu
+  have : Module.Flat (adjoinElement A u) (laurentAdjoin A u) :=
     IsLocalization.flat (laurentAdjoin A u) (Submonoid.powers (⟨u, CubeVariety.mem_adjoinElement_self A u⟩ : adjoinElement A u))
-  haveI : IsIntegrallyClosed (adjoinElement A u) := IsIntegrallyClosed.of_equiv e
-  haveI : IsIntegrallyClosed (laurentAdjoin A u) := isIntegrallyClosed_of_isLocalization (laurentAdjoin A u)
+  have : IsIntegrallyClosed (adjoinElement A u) := IsIntegrallyClosed.of_equiv e
+  have : IsIntegrallyClosed (laurentAdjoin A u) := isIntegrallyClosed_of_isLocalization (laurentAdjoin A u)
     (Submonoid.powers (⟨u, CubeVariety.mem_adjoinElement_self A u⟩ : adjoinElement A u)) (by
       rw [Submonoid.powers_le]
       exact mem_nonZeroDivisors_of_ne_zero (fun h => ne_zero_of_transcendental hu (congrArg Subtype.val h)))
-  haveI : Algebra.HasGoingDown (adjoinElement A u) (laurentAdjoin A u) := inferInstance
-  haveI : FaithfulSMul (laurentAdjoin A u) (normalization (laurentAdjoin A u)) :=
+  have : Algebra.HasGoingDown (adjoinElement A u) (laurentAdjoin A u) := inferInstance
+  have : FaithfulSMul (laurentAdjoin A u) (normalization (laurentAdjoin A u)) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (Subalgebra.inclusion_injective hCB)
-  haveI : Algebra.IsIntegral (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := ⟨fun b => by
+  have : Algebra.IsIntegral (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := ⟨fun b => by
     let f : normalization (laurentAdjoin A u) →ₐ[laurentAdjoin A u] K' :=
       { ((normalization (laurentAdjoin A u)).val : normalization (laurentAdjoin A u) →+* K') with commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff f Subtype.val_injective).1 (RadiusTorsor.isIntegral_of_mem_normalization b.2)⟩
-  haveI : Algebra.HasGoingDown (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := inferInstance
-  haveI : Algebra.HasGoingDown (adjoinElement A u) (normalization (laurentAdjoin A u)) :=
+  have : Algebra.HasGoingDown (laurentAdjoin A u) (normalization (laurentAdjoin A u)) := inferInstance
+  have : Algebra.HasGoingDown (adjoinElement A u) (normalization (laurentAdjoin A u)) :=
     Algebra.HasGoingDown.trans (R := adjoinElement A u) (S := laurentAdjoin A u) (normalization (laurentAdjoin A u))
-  haveI : Algebra.HasGoingDown A (normalization (laurentAdjoin A u)) :=
+  have : Algebra.HasGoingDown A (normalization (laurentAdjoin A u)) :=
     Algebra.HasGoingDown.trans (R := A) (S := adjoinElement A u) (normalization (laurentAdjoin A u))
-  haveI : Q.LiesOver (Q.comap (algebraMap A (normalization (laurentAdjoin A u)))) := ⟨rfl⟩
+  have : Q.LiesOver (Q.comap (algebraMap A (normalization (laurentAdjoin A u)))) := ⟨rfl⟩
   obtain ⟨P, hPQ, hP, hPl⟩ := Ideal.exists_ideal_le_liesOver_of_le (p := p) Q hpQ
   exact ⟨P, hPQ, hP, hPl.over.symm⟩
 

@@ -25,10 +25,10 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.divisorTrdegEq (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : DivisorTrdegEq Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
-  haveI := hFrobeniusLiftBase.isDomain
-  haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase
+  have := hFrobeniusLiftBase.isDomain
+  have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase
+  have := hFrobeniusLiftBase.charZero
   intro D P
   obtain ⟨A, hA, -, hηA, -, -⟩ := P.ηhom
   obtain ⟨q, hq, hηq⟩ := hηA

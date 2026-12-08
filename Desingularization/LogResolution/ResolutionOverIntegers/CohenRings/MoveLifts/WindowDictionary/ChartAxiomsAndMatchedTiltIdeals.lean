@@ -18,7 +18,7 @@ theorem chartAxioms_and_properties_of_isNoetherianRing (k : Type u) [CommRing k]
 theorem chartAxioms_and_properties_of_hasWittBaseOver {p : ℕ} [Fact p.Prime] {Λ kb : Type u} [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p]
     {red : Λ →+* kb} {m : ℕ} {t : Fin m → Λ} (h : HasWittBaseOver p red t) : ChartAxioms Λ ∧ VarietyProperties Λ ∧ IdealSheafProperties Λ ∧ ValuativePointProperties Λ := by
   obtain ⟨e, s, φ, hB⟩ := h
-  haveI := hB.noeth
+  have := hB.noeth
   exact chartAxioms_and_properties_of_isNoetherianRing Λ
 
 theorem exists_liesOver_of_corresponds {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {Vp : PerfectCompleteValuation p O}

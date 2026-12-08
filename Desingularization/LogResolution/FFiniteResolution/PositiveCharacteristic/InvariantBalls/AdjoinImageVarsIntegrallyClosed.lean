@@ -31,7 +31,7 @@ theorem exists_eq_div_adjoinImageVars_of_isFractionSubalgebra (A₀ : Subalgebra
 
 theorem isIntegrallyClosed_adjoinImageVars (A₀ : Subalgebra k K) [IsIntegrallyClosed A₀] (i : K →ₐ[k] K') {ι : Type} [Fintype ι]
     (v : ι → K') (hv : AlgebraicIndependent i.fieldRange v) : IsIntegrallyClosed (adjoinImageVars A₀ i v) := by
-  haveI := isIntegrallyClosed_mvPolynomial A₀ ι
+  have := isIntegrallyClosed_mvPolynomial A₀ ι
   let f : MvPolynomial ι A₀ →+* adjoinImageVars A₀ i v :=
     (evalVars A₀ i v).codRestrict (adjoinImageVars A₀ i v) (fun p => (mem_adjoinImageVars_iff_exists_evalVars A₀ i v _).2 ⟨p, rfl⟩)
   have hbij : Function.Bijective f := by
@@ -47,7 +47,7 @@ theorem isIntegrallyClosed_adjoinImageVars (A₀ : Subalgebra k K) [IsIntegrally
 
 theorem isNormal_of_isIntegrallyClosed (A : Subalgebra k K') [IsIntegrallyClosed A]
     (hfrac : ∀ z : K', ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ z = a / b) : IsNormal A := by
-  haveI : IsFractionRing A K' := IsFractionRing.of_field A K' fun z => by
+  have : IsFractionRing A K' := IsFractionRing.of_field A K' fun z => by
     obtain ⟨a, ha, b, hb, -, hz⟩ := hfrac z
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, hz⟩
   intro x hx
@@ -57,13 +57,13 @@ theorem isNormal_of_isIntegrallyClosed (A : Subalgebra k K') [IsIntegrallyClosed
 theorem isIntegrallyClosed_localizationAway (hB : SubalgebraSpecProperties k) (D : Subalgebra k K') [IsIntegrallyClosed D] {m : K'} (hm : m ∈ D) (hm0 : m ≠ 0) :
     IsIntegrallyClosed (localizationAway D m) := by
   have hle : D ≤ localizationAway D m := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  letI : Algebra D (localizationAway D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra D (localizationAway D m) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   let M : Submonoid D := Submonoid.powers ⟨m, hm⟩
   have hM : M ≤ nonZeroDivisors D := by
     rintro _ ⟨n, rfl⟩
     exact mem_nonZeroDivisors_of_ne_zero (pow_ne_zero _ (fun h => hm0 (congrArg Subtype.val h)))
   have hinv : m⁻¹ ∈ localizationAway D m := Algebra.subset_adjoin (Or.inr rfl)
-  haveI : _root_.IsLocalization M (localizationAway D m) := by
+  have : _root_.IsLocalization M (localizationAway D m) := by
     rw [isLocalization_iff]
     refine ⟨fun y => ?_, fun z => ?_, @fun x y hxy => ⟨1, ?_⟩⟩
     · obtain ⟨n, hn⟩ := y.2
@@ -88,15 +88,15 @@ theorem isLocalizationOf_adjoinImageVars_of_mem_spec_normalization {k K K' : Typ
     IsLocalizationOf (adjoinImageVars R i v) Z := by
   classical
   have hp := hB.pt hR
-  haveI : IsIntegrallyClosed R := hp.2.2.2.2.2.1
-  haveI := isIntegrallyClosed_adjoinImageVars R i v hV.1
+  have : IsIntegrallyClosed R := hp.2.2.2.2.2.1
+  have := isIntegrallyClosed_adjoinImageVars R i v hV.1
   have hfr := exists_eq_div_adjoinImageVars_of_isFractionSubalgebra R i v hp.2.2.1 hV.2
   set m : K' := ∏ a, v a with hmdef
   have hv0 : ∀ a, v a ≠ 0 := fun a => (hvZ a).2.1
   have hmA : m ∈ adjoinImageVars R i v := Subalgebra.prod_mem _ fun a _ => var_mem_adjoinImageVars R i v a
   have hm0 : m ≠ 0 := Finset.prod_ne_zero_iff.2 fun a _ => hv0 a
   have hAL : adjoinImageVars R i v ≤ localizationAway (adjoinImageVars R i v) m := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  haveI := isIntegrallyClosed_localizationAway hB (adjoinImageVars R i v) hmA hm0
+  have := isIntegrallyClosed_localizationAway hB (adjoinImageVars R i v) hmA hm0
   have hLn : IsNormal (localizationAway (adjoinImageVars R i v) m) := isNormal_of_isIntegrallyClosed _ fun z => by
     obtain ⟨a, ha, b, hb, hb0, hz⟩ := hfr z
     exact ⟨a, hAL ha, b, hAL hb, hb0, hz⟩

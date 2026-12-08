@@ -134,7 +134,7 @@ theorem existsFrobeniusMinorNotMemOfPMem_of_memSqSupSpanPOfDerivativesMem (hMemS
     have := hBase.frob_lift x; rw [← dvd_neg, neg_sub]; exact this
   have hMemSqOfDerivMemQ := hMemSqSupSpanPOfDerivativesMem Λ κ0 red e m s0 t0 φ hBase D hD N Q hQ hpQ
   classical
-  haveI := hQ
+  have := hQ
   let A := MvPolynomial (Fin N) Λ
   let P := Localization.AtPrime Q
   let kQ := IsLocalRing.ResidueField P

@@ -25,8 +25,8 @@ theorem fiberThroughOrigin_map_eq_image (hFZ : Desingularization.NonarchimedeanA
     (hj : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) (Q : Type u) [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q]
     (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => map i (β m)) = (fun a m => i (a m)) '' Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β := by
-  haveI := completeSpace_of_big hP
-  haveI := hP.ac
+  have := completeSpace_of_big hP
+  have := hP.ac
   ext a
   constructor
   · rintro ⟨ha, hz⟩
@@ -46,8 +46,8 @@ theorem fiberThroughOrigin_map_eq_image (hFZ : Desingularization.NonarchimedeanA
 
 theorem fiberThroughOrigin_norm_le_finite (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m))
     (hj : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) {ρ : ℝ} (hρ : ρ < 1) : {a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin β | ‖a‖ ≤ ρ}.Finite := by
-  haveI := completeSpace_of_big hP
-  haveI := hP.ac
+  have := completeSpace_of_big hP
+  have := hP.ac
   obtain ⟨l, hl0, hρl, hl1⟩ := exists_ne_zero_le_norm_lt_one hP hρ
   refine ((finite_and_exists_lift_of_isAlgClosed hFZ hb hj (RingHom.id P) (fun x => rfl) hl0 hl1).1).subset fun a ha => ?_
   refine ⟨fun m => ((norm_le_pi_norm a m).trans ha.2).trans hρl, fun x => ?_⟩

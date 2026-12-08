@@ -44,14 +44,14 @@ theorem formallyEtale_quotient_of_formallyEtale {A₁ : Type u} {A : Type v} {B 
     (hg : Function.Surjective g) (e : B₁ ≃+* B ⧸ J.map (algebraMap A B))
     (hc : e.toRingHom.comp φ1 = (algebraMap (A ⧸ J) (B ⧸ J.map (algebraMap A B))).comp g) :
     Algebra.FormallyEtale (A ⧸ J) (B ⧸ J.map (algebraMap A B)) := by
-  letI := φ1.toAlgebra
-  letI := g.toAlgebra
-  letI : Algebra A₁ (B ⧸ J.map (algebraMap A B)) := (e.toRingHom.comp φ1).toAlgebra
-  haveI : IsScalarTower A₁ (A ⧸ J) (B ⧸ J.map (algebraMap A B)) := IsScalarTower.of_algebraMap_eq' hc
-  haveI : Algebra.FormallyEtale A₁ B₁ := he
-  haveI : Algebra.FormallyEtale A₁ (B ⧸ J.map (algebraMap A B)) :=
+  let := φ1.toAlgebra
+  let := g.toAlgebra
+  let : Algebra A₁ (B ⧸ J.map (algebraMap A B)) := (e.toRingHom.comp φ1).toAlgebra
+  have : IsScalarTower A₁ (A ⧸ J) (B ⧸ J.map (algebraMap A B)) := IsScalarTower.of_algebraMap_eq' hc
+  have : Algebra.FormallyEtale A₁ B₁ := he
+  have : Algebra.FormallyEtale A₁ (B ⧸ J.map (algebraMap A B)) :=
     Algebra.FormallyEtale.of_equiv (AlgEquiv.ofRingEquiv (f := e) fun _ => rfl)
-  haveI : Algebra.FormallyUnramified A₁ (A ⧸ J) :=
+  have : Algebra.FormallyUnramified A₁ (A ⧸ J) :=
     Algebra.FormallyUnramified.of_surjective (Algebra.ofId A₁ (A ⧸ J)) hg
   exact Algebra.FormallyEtale.of_restrictScalars (R := A₁)
 
@@ -91,8 +91,8 @@ theorem eq_zero_of_pow_mul_eq_zero {p : ℕ} {S : Type w} [CommRing S] (ptf : �
 theorem flat_zmod_pow_quotient_span_pow (p : ℕ) [hp : Fact p.Prime] {S : Type w} [CommRing S] (ptf : ∀ s : S, (p : S) * s = 0 → s = 0) (n : ℕ)
     [Algebra (ZMod (p ^ n)) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)})] :
     Module.Flat (ZMod (p ^ n)) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)}) := by
-  haveI : NeZero (p ^ n) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
-  haveI : IsPrincipalIdealRing (ZMod (p ^ n)) :=
+  have : NeZero (p ^ n) := ⟨pow_ne_zero _ hp.out.ne_zero⟩
+  have : IsPrincipalIdealRing (ZMod (p ^ n)) :=
     IsPrincipalIdealRing.of_surjective (Int.castRingHom (ZMod (p ^ n))) (ZMod.ringHom_surjective _)
   refine flat_of_forall_smul_eq_zero fun a x hx => ?_
   by_cases ha : a = 0
@@ -140,10 +140,10 @@ theorem exists_formallyEtale_toricPolynomialRing_zmod_pow (p : ℕ) [hp : Fact p
   obtain ⟨φ, hφ1, hφ2⟩ := exists_ringHom_toricMonomial_X Q c (p ^ n) h0
     ((Ideal.Quotient.mk (Ideal.span {((p ^ n : ℕ) : S)})).toMonoidHom.comp χ) fun i => Ideal.Quotient.mk _ (y i)
   refine ⟨φ, ⟨hφ1, hφ2⟩, ?_⟩
-  letI := φ.toAlgebra
-  letI : Algebra (ZMod (p ^ n)) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)}) :=
+  let := φ.toAlgebra
+  let : Algebra (ZMod (p ^ n)) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)}) :=
     (φ.comp (algebraMap (ZMod (p ^ n)) (ToricPolynomialRing (ZMod (p ^ n)) Q c))).toAlgebra
-  haveI : IsScalarTower (ZMod (p ^ n)) (ToricPolynomialRing (ZMod (p ^ n)) Q c) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)}) :=
+  have : IsScalarTower (ZMod (p ^ n)) (ToricPolynomialRing (ZMod (p ^ n)) Q c) (S ⧸ Ideal.span {((p ^ n : ℕ) : S)}) :=
     IsScalarTower.of_algebraMap_eq' rfl
   have hI : IsNilpotent (Ideal.span {(p : ZMod (p ^ n))}) := ⟨n, by
     rw [Ideal.span_singleton_pow, ← Nat.cast_pow, ZMod.natCast_self]

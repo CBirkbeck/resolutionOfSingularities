@@ -7,10 +7,10 @@ namespace Desingularization.LogResolution.FiberSystems
 theorem quotientIsTower_of_towerProperties {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hT : TowerProperties.{u} p) (hC : OrderPAutIsTranslation.{u} p) (hD : ConstantDisplacementOnQuotient k p) : QuotientIsTower k p := by
   intro j P _ _ _ hP β Δ ρ hρ hΔ hβ
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  letI := group hΔ
-  haveI : Finite Δ := hΔ.fin.to_subtype
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  let := group hΔ
+  have : Finite Δ := hΔ.fin.to_subtype
   have htriv : ∀ n : ℕ, (n : P) ≠ 0 → ‖(n : P)‖ = 1 := by
     intro n hn
     rw [← map_natCast (algebraMap k P)] at hn ⊢

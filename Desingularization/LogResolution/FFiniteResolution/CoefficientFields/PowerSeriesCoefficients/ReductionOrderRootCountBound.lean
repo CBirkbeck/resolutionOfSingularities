@@ -96,7 +96,7 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
   have hwμ : 0 < w μ := pos_iff_ne_zero.2 ((map_ne_zero w).2 hμ0)
   let O := w.valuationSubring
   let ρ := IsLocalRing.residue O
-  haveI : CharP (IsLocalRing.ResidueField O) p := (CharP.charP_iff_prime_eq_zero Fact.out).2 (by
+  have : CharP (IsLocalRing.ResidueField O) p := (CharP.charP_iff_prime_eq_zero Fact.out).2 (by
     rw [← map_natCast ρ, show ((p : ℕ) : O) = 0 from Subtype.ext (CharP.cast_eq_zero Ω p), map_zero])
   have hρ : ∀ x : O, ρ x = 0 ↔ w ((x : Ω) * μ) < w μ := fun x => by
     rw [IsLocalRing.residue_eq_zero_iff, Valuation.mem_maximalIdeal_iff, map_mul, mul_lt_iff_lt_one_left hwμ]

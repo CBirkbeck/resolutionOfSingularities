@@ -82,7 +82,7 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
   have hC4 := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.logJacobian_and_point_properties_of_perfectField p (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartCoordsSpanPBasis_of_charP (w := normValuation Ω) p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.monomialProperties_of_charP p hk)
     (letI := Desingularization.PerfectBaseField.of_perfectField k; Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.existsUniqueDualDerivations_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.localUniformizationIffMonomialCharts_of_charP p hk) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.chartGroundedOfDenOverOrLE_of_charP p hk)
   obtain ⟨hE1, -, hE3, hE4⟩ := hC4.2.2.1 g K hE C hCG
-  haveI : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
   let y := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.coordInRing C (Sum.inr (Sum.inl j))
   have hy1 : ‖(y : Ω)‖ < 1 := normValuation_lt_iff.1 (C.y_mem j).2
   have hy0 : (y : Ω) ≠ 0 := fun e => FrobeniusComponents.ne_zero_of_isPBasis (p := p) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))

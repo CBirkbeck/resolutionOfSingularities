@@ -122,7 +122,7 @@ lemma eq_zero_of_hasDimension_of_isMaximal (hC : ContainsConstantsAndVariables F
   obtain ⟨h, A, hA, hinj, s, hgen⟩ := hd
   by_contra hd0
   let φ : MvPowerSeries (Fin d) Ω →ₐ[Ω] MvPowerSeries (Fin a) Ω := (linearSubst (A.map (↑))).comp (embedFirstVars h)
-  letI : Field (substSeries F₁ hS a ⧸ m) := Ideal.Quotient.field m
+  let : Field (substSeries F₁ hS a ⧸ m) := Ideal.Quotient.field m
   let T : Subring (substSeries F₁ hS a ⧸ m) :=
   { carrier := {k | ∃ (y : substSeries F₁ hS a) (g : MvPowerSeries (Fin d) Ω), MemSubstSeries F₁ g ∧
         (y : MvPowerSeries (Fin a) Ω) = φ g ∧ Ideal.Quotient.mk m y = k}
@@ -153,9 +153,9 @@ lemma eq_zero_of_hasDimension_of_isMaximal (hC : ContainsConstantsAndVariables F
         (⟨_, hT⟩ : T) • Ideal.Quotient.mk m x := rfl
     rw [this]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, hx, rfl⟩)
-  haveI : Module.Finite T (substSeries F₁ hS a ⧸ m) :=
+  have : Module.Finite T (substSeries F₁ hS a ⧸ m) :=
     ⟨⟨s.image (Ideal.Quotient.mk m), by rw [Finset.coe_image, hspan]⟩⟩
-  haveI : Algebra.IsIntegral T (substSeries F₁ hS a ⧸ m) := Algebra.IsIntegral.of_finite _ _
+  have : Algebra.IsIntegral T (substSeries F₁ hS a ⧸ m) := Algebra.IsIntegral.of_finite _ _
   have hTf : IsField T :=
     isField_of_isIntegral_of_isField (fun x y hxy => Subtype.ext hxy) (Field.toIsField _)
   have hd' : 0 < d := Nat.pos_of_ne_zero hd0
@@ -196,9 +196,9 @@ lemma exists_ringHom_ker_eq_of_hasDimension_zero [IsAlgClosed Ω] (hC : Contains
     ∃ ψ : substSeries F₁ hS a →+* Ω, (∀ c, ψ (constantsRingHom hC hS a c) = c) ∧ ∀ f, f ∈ m ↔ ψ f = 0 := by
   classical
   obtain ⟨h, A, hA, hinj, s, hgen⟩ := hd
-  letI : Field (substSeries F₁ hS a ⧸ m) := Ideal.Quotient.field m
+  let : Field (substSeries F₁ hS a ⧸ m) := Ideal.Quotient.field m
   let j : Ω →+* substSeries F₁ hS a ⧸ m := (Ideal.Quotient.mk m).comp (constantsRingHom hC hS a)
-  letI : Algebra Ω (substSeries F₁ hS a ⧸ m) := j.toAlgebra
+  let : Algebra Ω (substSeries F₁ hS a ⧸ m) := j.toAlgebra
   have e1 : ∀ {b : ℕ} (c : Ω), (algebraMap Ω (MvPowerSeries (Fin b) Ω) c) = C c := fun c => by
     rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
   have hφ : ∀ g : MvPowerSeries (Fin 0) Ω, linearSubst (A.map (↑)) (embedFirstVars h g) = C (constantCoeff g) := by
@@ -219,9 +219,9 @@ lemma exists_ringHom_ker_eq_of_hasDimension_zero [IsAlgClosed Ω] (hC : Contains
       rfl
     rw [hk]
     exact Submodule.sum_mem _ (fun x hx => Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, hx, rfl⟩))
-  haveI : Module.Finite Ω (substSeries F₁ hS a ⧸ m) :=
+  have : Module.Finite Ω (substSeries F₁ hS a ⧸ m) :=
     ⟨⟨s.image (Ideal.Quotient.mk m), by rw [Finset.coe_image, hspan]⟩⟩
-  haveI : Algebra.IsIntegral Ω (substSeries F₁ hS a ⧸ m) := Algebra.IsIntegral.of_finite _ _
+  have : Algebra.IsIntegral Ω (substSeries F₁ hS a ⧸ m) := Algebra.IsIntegral.of_finite _ _
   have hbij : Function.Bijective (algebraMap Ω (substSeries F₁ hS a ⧸ m)) :=
     IsAlgClosed.algebraMap_bijective_of_isIntegral
   let e := RingEquiv.ofBijective (algebraMap Ω (substSeries F₁ hS a ⧸ m)) hbij
@@ -1166,11 +1166,11 @@ lemma uniqueFactorizationMonoid_substSeries [IsAlgClosed Ω] (hF : IsCoefficient
     UniqueFactorizationMonoid (substSeries F₁ hS a) := by
   induction a with
   | zero =>
-    haveI := hN 0
+    have := hN 0
     exact { irreducible_iff_prime := fun {p} =>
       ⟨fun hp => absurd (isUnit_substSeries_zero_of_ne_zero hB.1 hS p hp.ne_zero) hp.not_isUnit, Prime.irreducible⟩ }
   | succ a ih =>
-    haveI := hN (a + 1)
+    have := hN (a + 1)
     exact { irreducible_iff_prime := fun {p} => ⟨prime_of_irreducible hF hS hB p, Prime.irreducible⟩ }
 
 end SubstSeries.DistinguishedSeries
@@ -1179,7 +1179,7 @@ open Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalizatio
 theorem integrallyClosedOfBase_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω]
     [IsAlgClosed Ω] {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : IntegrallyClosedOfBase F₁ := by
   intro hS hB hN _ _ a
-  haveI := uniqueFactorizationMonoid_substSeries hF hS hB hN a
+  have := uniqueFactorizationMonoid_substSeries hF hS hB hN a
   infer_instance
 
 end Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization

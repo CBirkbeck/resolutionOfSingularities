@@ -25,7 +25,7 @@ theorem charP_of_familyExtendsToGaussExtension (p : ℕ) [Fact p.Prime] [CharP k
     (g7' : DirectionExtendsAlongGaussExtension k) (g8 : ChartOverGroundLifts k) (g9 : StableChartKeepsFamilyOfThick k) (hRepExtendsToGaussExt : RepresentationExtendsToGaussExtension k) (hTorusOfVariableIsFamily : TorusOfVariableIsFamily k) : AllDimsOfCharPOfFFiniteGrounds k p := by
   intro hExistsStableTranslationChart hLocalUniformizationThick n
   obtain rfl : p = ringExpChar k := by
-    haveI : ExpChar k p := ExpChar.prime Fact.out
+    have : ExpChar k p := ExpChar.prime Fact.out
     exact (ringExpChar.eq k p).symm
   exact valuationCharts_of_familyExtendsToGaussExtension k hHahnFieldIsLargeComplete (@hFE) g2 (@g7) (@g7') (@g8) (@g9) (@hRepExtendsToGaussExt) (@hTorusOfVariableIsFamily) hExistsStableTranslationChart hLocalUniformizationThick n
 

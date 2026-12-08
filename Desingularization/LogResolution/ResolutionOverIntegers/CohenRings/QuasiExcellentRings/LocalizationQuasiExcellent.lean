@@ -6,7 +6,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 theorem nonempty_localization_atPrime_comap_ringEquiv {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] (M : Submonoid R)
     [IsLocalization M S] (Q : Ideal S) [Q.IsPrime] :
     Nonempty (Localization.AtPrime (Q.comap (algebraMap R S)) ≃+* Localization.AtPrime Q) := by
-  haveI := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (M := M)
+  have := IsLocalization.isLocalization_isLocalization_atPrime_isLocalization (M := M)
     (T := Localization.AtPrime Q) Q
   exact ⟨(IsLocalization.algEquiv (Q.comap (algebraMap R S)).primeCompl _
     (Localization.AtPrime Q)).toRingEquiv⟩
@@ -54,15 +54,15 @@ theorem exists_mul_algebraMap_mem_adjoin {A B C : Type u} [CommRing A] [CommRing
 theorem hasOpenRegularLocusOfFiniteType_of_isLocalization {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
     (M : Submonoid A) [IsLocalization M B] (hA : HasOpenRegularLocusOfFiniteType A) : HasOpenRegularLocusOfFiniteType B := by
   intro C _ _ hft
-  letI : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
-  haveI : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' rfl
+  let : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
+  have : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq' rfl
   obtain ⟨s, hs⟩ := hft.out
   let C₀ : Subalgebra A C := Algebra.adjoin A (s : Set C)
-  haveI : Algebra.FiniteType A C₀ :=
+  have : Algebra.FiniteType A C₀ :=
     (Subalgebra.fg_iff_finiteType C₀).mp (Subalgebra.fg_adjoin_finset s)
   have hC := hA C₀
   let M' : Submonoid C₀ := M.map (algebraMap A C₀)
-  haveI hloc : IsLocalization M' C := by
+  have hloc : IsLocalization M' C := by
     refine ⟨?_, ?_, ?_⟩
     · rintro ⟨y, m, hm, rfl⟩
       show IsUnit (algebraMap B C (algebraMap A B m))

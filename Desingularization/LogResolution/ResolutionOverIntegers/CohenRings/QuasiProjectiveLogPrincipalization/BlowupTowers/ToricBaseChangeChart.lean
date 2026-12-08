@@ -137,7 +137,7 @@ noncomputable def zeroChart (p n : ℕ) (i0 : Fin n) : Desingularization.LogReso
   xs_ne := Finset.singleton_nonempty i0
   τ := MvPolynomial.eval₂Hom (Int.castRingHom _) (fun _ => 0)
   fpair := by
-    haveI := subsingleton_quotient_punit (Ideal.span {(p : PUnit.{u+1})})
+    have := subsingleton_quotient_punit (Ideal.span {(p : PUnit.{u+1})})
     exact ⟨fun a b _ => Subsingleton.elim a b, isAdicComplete_punit _,
       fun a => ⟨fun _ => 0, Subsingleton.elim _ _, fun _ _ => funext fun _ => Subsingleton.elim _ _⟩⟩
   noeth := isNoetherianRing_punit

@@ -20,8 +20,8 @@ theorem index_monomialLattice_lt_of_dominates (hB : ChartAxioms k) (hI : IdealSh
     (hord : ∀ m ∈ boundaryMonoid (pullback X π₀) R, (c : ℚ) * (ord (pullback X π₀) ξ' m : ℚ) = weightedOrderSum V (pullback X π₀) η w m) :
     (monomialLattice W (pullback X π₀) R').FiniteIndex ∧ (monomialLattice W (pullback X π₀) R').index < (monomialLattice V (pullback X π₀) R).index := by
   classical
-  letI : Fintype (components V (pullback X π₀) R) := (hL.fin K X π₀ V hG hτ R hR).fintype
-  letI : Fintype (components W (pullback X π₀) R') := (hL.fin K X π₀ W hGW hτ R' hR').fintype
+  let : Fintype (components V (pullback X π₀) R) := (hL.fin K X π₀ V hG hτ R hR).fintype
+  let : Fintype (components W (pullback X π₀) R') := (hL.fin K X π₀ W hGW hτ R' hR').fintype
   have hsubη : components V (pullback X π₀) η ⊆ components V (pullback X π₀) R := fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩
   obtain ⟨i0, hi0, hi0ρ⟩ := Set.not_subset.1 hnot
   let iC : components V (pullback X π₀) R := ⟨i0, hsubη hi0⟩

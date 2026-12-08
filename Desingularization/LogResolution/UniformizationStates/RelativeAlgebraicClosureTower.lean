@@ -67,7 +67,7 @@ omit [CompleteSpace M] [IsAlgClosed M] in
 theorem tensorSpectrumConnected_of_subset_tower (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) {C : Type u} [NormedField C] [NormedAlgebra C M]
     (C₁ : IntermediateField C M) (K : IntermediateField C M) (E : IntermediateField C₁ M)
     (h : ∀ x ∈ K, x ∈ E) (hE : letI := normedAlgebraIntermediateFieldTower C₁ E; TensorSpectrumConnected C E) : TensorSpectrumConnected C K := by
-  letI := normedAlgebraIntermediateFieldTower C₁ E
+  let := normedAlgebraIntermediateFieldTower C₁ E
   exact isConnected_tensorSpectrum_of_isometry hAm (inclusionOfSubset C₁ K E h) (fun _ => rfl) hE
 
 theorem tensorSpectrumConnected_relativeAlgebraicClosure_fin_succ {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u}) {C : Type u} [NormedField C]
@@ -84,7 +84,7 @@ theorem tensorSpectrumConnected_relativeAlgebraicClosure_fin_succ {p : ℕ} (hAm
     mem_relativeAlgebraicClosure_of_adjoin_le (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) (Set.range a) (Set.range (Fin.tail a))
       (adjoin_range_le_restrictScalars_adjoin_tail (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) a ha0) hx
   refine tensorSpectrumConnected_of_subset_tower hAm (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure C M (Set.range a)) _ memE ?_
-  letI := normedAlgebraIntermediateFieldTower (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
+  let := normedAlgebraIntermediateFieldTower (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (topologicalClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
   exact tensorSpectrumConnected_trans h0 (ih hB₁)
 
 theorem tensorSpectrumConnected_relativeAlgebraicClosure_range {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})

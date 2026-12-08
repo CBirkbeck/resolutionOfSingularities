@@ -14,7 +14,7 @@ theorem exists_isPolydiscAutomorphism_comp_baseMap_eq (hUU : FiberSystems.RingHo
     (hval : IsDeckDisplacementValue Y δ₀ a) :
     ∃ δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ ∧ (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap Y.S hj m) = baseMap Y.S hj m) ∧
       (∀ m, constantCoeff (δ m) = a m) ∧ displacement δ ≤ displacement δ₀ := by
-  haveI := charP_subfield p Y.Kj
+  have := charP_subfield p Y.Kj
   set ρ := displacement δ₀ with hρdef
   have hρ0 : 0 ≤ ρ := Real.iSup_nonneg fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
   have haρ := norm_le_displacement_of_isDeckDisplacementValue Y hδ.1 hval

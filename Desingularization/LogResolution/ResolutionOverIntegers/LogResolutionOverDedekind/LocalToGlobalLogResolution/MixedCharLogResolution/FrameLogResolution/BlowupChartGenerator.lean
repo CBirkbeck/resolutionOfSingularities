@@ -115,7 +115,7 @@ theorem exists_generator_dominates_localizationAt_blowupChart {h : ComponentSett
     show x / j ∈ R''
     rw [e2]; exact mul_mem (hX'' x hx) hjgU.2.2
   have hEq : R' = R'' := NormalizedBlowupProperties.eq_of_mem_spec_of_dominates hb (hb.mid hR' hNjR'' hdR''.1) le_rfl hdR''
-  haveI : IsLocalRing R' := hb.loc_iff.1 hL'
+  have : IsLocalRing R' := hb.loc_iff.1 hL'
   let P : Ideal ((withGenerator c g).blowupChart e) := (IsLocalRing.maximalIdeal R').comap (Subalgebra.inclusion hBR')
   have hP : P.IsPrime := Ideal.comap_isPrime (Subalgebra.inclusion hBR') (IsLocalRing.maximalIdeal R')
   have hPmem : ∀ x : (withGenerator c g).blowupChart e, x ∈ P ↔ ¬ IsUnitIn R' (x : K) := fun x => by

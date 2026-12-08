@@ -25,7 +25,7 @@ theorem dynamicsExists_of_genericDynamicsOfHyps (hTC : ThetaExtensionsCompatible
     (H : GenericDynamicsOfHyps (X := X) (Y := Y)) : DynamicsExists (X := X) (Y := Y) := by
   intro Z hB hC hA hAk hZ hGaussTupleAdjoin hGQ hg
   obtain ⟨h3, h4, h5⟩ := H Z hB hC hA hAk hZ hGaussTupleAdjoin hGQ hg
-  haveI := hC
+  have := hC
   have hL := underPointMemLevelSix hB Z hGaussTupleAdjoin hGQ
   have hK : IsGaussTuple (normValuation Ω) K.val a 1 := isGaussTuple_of_le (le_adjoinTuple_gaussVariable_gaussVars Z) hGaussTupleAdjoin
   obtain ⟨-, -, hGc, hGs, -⟩ := hGa Z hK

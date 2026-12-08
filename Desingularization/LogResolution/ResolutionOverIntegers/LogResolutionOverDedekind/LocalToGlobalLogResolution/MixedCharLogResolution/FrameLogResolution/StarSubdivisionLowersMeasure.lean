@@ -23,7 +23,7 @@ theorem starSubdivisionLowersMeasure_of_monoidPersistsOnBlowup (hL : ChartToricB
   have hnsη : ∀ R ∈ V, R ≤ η → ¬ IsSncAt (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R := by
     intro R hR hRη hsnc
     have htop := (hL.snc K F D V hG R hR).1 hsnc
-    letI : Fintype (components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R) := (hL.fin K F D V hG R hR).fintype
+    let : Fintype (components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R) := (hL.fin K F D V hG R hR).fintype
     have hsubη : components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) η ⊆
         components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R :=
       fun ξ h => ⟨h.1, hRη.trans h.2.1, h.2.2⟩

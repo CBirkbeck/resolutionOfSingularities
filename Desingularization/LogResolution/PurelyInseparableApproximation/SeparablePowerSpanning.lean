@@ -7,8 +7,8 @@ namespace Desingularization.LogResolution.DeckTransformations.DigitMonomials
 variable {E : Type*} [Field E] {p : ℕ} [Fact p.Prime] [CharP E p]
 
 lemma exists_isSeparable_pow (R : Subfield E) (x : E) (hx : IsIntegral R x) : ∃ n, IsSeparable R (x ^ p ^ n) := by
-  haveI : CharP R p := Subfield.charP R p
-  haveI : ExpChar R p := ExpChar.prime (Fact.out)
+  have : CharP R p := Subfield.charP R p
+  have : ExpChar R p := ExpChar.prime (Fact.out)
   obtain ⟨g, hg, n, hgn⟩ := (minpoly.irreducible hx).hasSeparableContraction p
   refine ⟨n, ?_⟩
   have hroot : aeval (x ^ p ^ n) g = 0 := by rw [← expand_aeval, hgn, minpoly.aeval]
@@ -39,9 +39,9 @@ theorem exists_spanning_family_pow_mem_of_isSeparable (R F : Subfield E) (hRF : 
     { carrier := F, add_mem' := F.add_mem, zero_mem' := F.zero_mem,
       smul_mem' := fun c y hy => by rw [Algebra.smul_def]; exact F.mul_mem (hRF c.2) hy }
   have hle : Fm ≤ Submodule.span R (Set.range θs) := fun y hy => hspan y hy
-  haveI : FiniteDimensional R (Submodule.span R (Set.range θs)) :=
+  have : FiniteDimensional R (Submodule.span R (Set.range θs)) :=
     FiniteDimensional.span_of_finite R (Set.finite_range θs)
-  haveI : FiniteDimensional R Fm := Submodule.finiteDimensional_of_le hle
+  have : FiniteDimensional R Fm := Submodule.finiteDimensional_of_le hle
   let b := Module.finBasis R Fm
   let f : Fin (Module.finrank R Fm) → E := fun r => (b r : E)
   have hfF : ∀ r, f r ∈ F := fun r => (b r).2
@@ -62,9 +62,9 @@ theorem exists_spanning_family_pow_mem_of_isSeparable (R F : Subfield E) (hRF : 
   have hsep : ∀ r, IsSeparable R (f r ^ p ^ a) := fun r =>
     isSeparable_pow_of_le R (f r) (Finset.le_sup (f := n) (Finset.mem_univ r)) (hn r)
   let L := IntermediateField.adjoin R (Set.range fun r => f r ^ p ^ a)
-  haveI : FiniteDimensional R L := IntermediateField.finiteDimensional_adjoin (by
+  have : FiniteDimensional R L := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨r, rfl⟩; exact (hsep r).isIntegral)
-  haveI : Algebra.IsSeparable R L := (IntermediateField.isSeparable_adjoin_iff_isSeparable R E).2 (by
+  have : Algebra.IsSeparable R L := (IntermediateField.isSeparable_adjoin_iff_isSeparable R E).2 (by
     rintro _ ⟨r, rfl⟩; exact hsep r)
   obtain ⟨α, hα⟩ := Field.exists_primitive_element R L
   refine ⟨_, f, a, (α : E), hfF, hspanf, ?_, ?_⟩

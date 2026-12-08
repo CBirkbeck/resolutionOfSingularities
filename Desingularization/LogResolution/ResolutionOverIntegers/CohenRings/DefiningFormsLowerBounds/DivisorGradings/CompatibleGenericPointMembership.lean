@@ -26,7 +26,7 @@ theorem forall_mem_genericPoint_of_compatible {XT : Desingularization.LogResolut
   let Φ : MvPolynomial (Fin c) ym.η →+* xm.η := MvPolynomial.eval₂Hom ρ' (fun i => ⟨ym.T i, hTm i⟩)
   let κ : ym.η →+* XT.KT 0 :=
     XT.base.toRingEquiv.toRingHom.comp (S.e.ρ.toRingHom.comp (Subalgebra.inclusion hle).toRingHom)
-  letI := algebraBaseLevel XT c
+  let := algebraBaseLevel XT c
   have hχ : (xm.ρ.toRingHom).comp Φ = MvPolynomial.eval₂Hom ((algebraMap (XT.KT 0) (XT.KT c)).comp κ) (XT.torusCoordinates c) := by
     apply MvPolynomial.ringHom_ext
     · intro a

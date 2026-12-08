@@ -22,8 +22,8 @@ theorem normalizationModel_point_dominates (x' : normalization S) : Dominates ((
 omit [QuasiSeparatedSpace ↥S] in
 theorem isIntegral_point_of_isIntegral_sections {x : S} {U : S.Opens} (hx : x ∈ U) (w : K)
     (hw : letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra; IsIntegral Γ(S, U) w) : IsIntegral (M.point x) w := by
-  letI := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra
-  letI : Algebra Γ(S, U) (M.point x) := ((sectionsToField M (genericPoint_mem_of_mem hx)).codRestrict (M.point x).toSubring fun a => by
+  let := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra
+  let : Algebra Γ(S, U) (M.point x) := ((sectionsToField M (genericPoint_mem_of_mem hx)).codRestrict (M.point x).toSubring fun a => by
     rw [← stalkToField_germ M hx a]; exact stalkToField_mem_point M _).toAlgebra
   have : IsScalarTower Γ(S, U) (M.point x) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hw.tower_top
@@ -31,13 +31,13 @@ theorem isIntegral_point_of_isIntegral_sections {x : S} {U : S.Opens} (hx : x �
 theorem exists_unit_mul_eq_sectionsToField_normalizationModel {x : S} {U : S.Opens} (hU : IsAffineOpen U) (hx : x ∈ U) (z : K) (hz : IsIntegral (M.point x) z) :
     ∃ m : Γ(S, U), IsUnit ((S.presheaf.germ U x hx).hom m) ∧
       ∃ b : Γ(normalization S, fromNormalization S ⁻¹ᵁ U), sectionsToField M (genericPoint_mem_of_mem hx) m * z = sectionsToField (normalizationModel M hNF) (genericPoint_normalization_mem_preimage (genericPoint_mem_of_mem hx)) b := by
-  letI : Algebra Γ(S, U) (S.presheaf.stalk x) := (S.presheaf.germ U x hx).hom.toAlgebra
+  let : Algebra Γ(S, U) (S.presheaf.stalk x) := (S.presheaf.germ U x hx).hom.toAlgebra
   have := hU.isLocalization_stalk ⟨x, hx⟩
-  letI : Algebra (S.presheaf.stalk x) K := (stalkToField M x).toAlgebra
-  letI : Algebra Γ(S, U) K := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra
+  let : Algebra (S.presheaf.stalk x) K := (stalkToField M x).toAlgebra
+  let : Algebra Γ(S, U) K := (sectionsToField M (genericPoint_mem_of_mem hx)).toAlgebra
   have : IsScalarTower Γ(S, U) (S.presheaf.stalk x) K :=
     IsScalarTower.of_algebraMap_eq fun a => (stalkToField_germ M hx a).symm
-  letI : Algebra (S.presheaf.stalk x) (M.point x) := (stalkEquivPoint M x).toRingHom.toAlgebra
+  let : Algebra (S.presheaf.stalk x) (M.point x) := (stalkEquivPoint M x).toRingHom.toAlgebra
   have : IsScalarTower (S.presheaf.stalk x) (M.point x) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.IsIntegral (S.presheaf.stalk x) (M.point x) := ⟨fun y => by
     obtain ⟨a, rfl⟩ := (stalkEquivPoint M x).surjective y

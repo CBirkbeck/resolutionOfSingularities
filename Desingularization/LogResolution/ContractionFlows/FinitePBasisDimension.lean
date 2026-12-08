@@ -13,7 +13,7 @@ theorem finiteDimensional_of_hasFinitePBasis {k M' : Type u} [Field k] [Field M'
     (hfin : Desingularization.LogResolution.AlgClosedValuedFields.HasFinitePBasis M') {a : ℕ} (N : IntermediateField k M') (hpow : ∀ g : M', g ^ p ^ a ∈ N) :
     FiniteDimensional N M' := by
   obtain ⟨n, τ, hτ⟩ := hfin
-  haveI : ExpChar M' p := ExpChar.prime hp.out
+  have : ExpChar M' p := ExpChar.prime hp.out
   have hτ' : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p τ := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar τ).1 hτ
     rwa [ringExpChar.eq M' p] at this
@@ -46,7 +46,7 @@ theorem finiteDimensional_of_hasFinitePBasis {k M' : Type u} [Field k] [Field M'
     rintro _ ⟨i, rfl⟩
     exact ⟨Polynomial.X ^ (p ^ a) - Polynomial.C ⟨τ i ^ p ^ a, hpow (τ i)⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ hp.out.ne_zero), by simp⟩
-  haveI := IntermediateField.finiteDimensional_adjoin hint
+  have := IntermediateField.finiteDimensional_adjoin hint
   rw [show IntermediateField.adjoin N (Set.range τ) = ⊤ from htop] at this
   exact (IntermediateField.topEquiv (F := N) (E := M')).toLinearEquiv.finiteDimensional
 

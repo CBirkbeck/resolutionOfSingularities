@@ -13,7 +13,7 @@ lemma exists_isRoot_of_maximal [CompleteSpace E₁] [CompleteSpace E₂] [IsAlgC
     {A : Subfield E₁} (hA : IsClosed (A : Set E₁)) (hAalg : IsRelativelyAlgClosed A)
     {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) (p : G[X]) (hp : 0 < p.natDegree) :
     ∃ c : G, p.IsRoot c := by
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   have hp0 : p ≠ 0 := ne_zero_of_natDegree_gt hp
   obtain ⟨b, hb⟩ := IsAlgClosed.exists_eval₂_eq_zero (graphFst G) p
     (by rw [degree_eq_natDegree hp0]; exact_mod_cast hp.ne')

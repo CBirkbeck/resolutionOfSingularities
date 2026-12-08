@@ -20,7 +20,7 @@ theorem exists_isBlowupAlongIdealSheaf_integralClosureIdeal_pow [IsFinite ν] (D
       (letI := ((ν ≫ b).app U).hom.toAlgebra
       integralClosureIdeal ((K.ideal U).map (algebraMap Γ(S, U)
         (integralClosure Γ(S, U) Γ(W, (ν ≫ b) ⁻¹ᵁ (U : S.Opens)))) ^ d))) := by
-  letI := ((ν ≫ b).app U).hom.toAlgebra
+  let := ((ν ≫ b).app U).hom.toAlgebra
   have hGI : ∀ a ∈ G, a ∈ K.ideal U := fun a ha => hG ▸ Ideal.subset_span ha
   have key : ∀ a : Γ(S, U), ∃ e : ℕ, a ∈ G → _ := fun a => by
     by_cases ha : a ∈ G

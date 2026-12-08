@@ -9,7 +9,7 @@ theorem hasOrthonormalPBasisOfLocalization_of_hasPBasis {p : ℕ} [Fact p.Prime]
   have hp : 0 < p := (Fact.out : p.Prime).pos
   have : NeZero p := ⟨hp.ne'⟩
   have hKC : K'.toSubring ≤ C := haff.2.2.1
-  letI : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
+  let : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     (residueMap K' C hKC).toAlgebra
   have hFT : Algebra.FiniteType (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     finiteType_of_isAffinoidGenerated K' C a haff

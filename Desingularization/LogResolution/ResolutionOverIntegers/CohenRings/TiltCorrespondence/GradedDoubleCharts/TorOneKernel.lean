@@ -70,9 +70,9 @@ theorem ker_inf_span_X_le_span_mul_ker_of_isPartRegularSystemOfParameters {O : T
     rw [hf]
     exact Ideal.zero_mem _
   | succ n =>
-    letI := (monomialQuotientAlgHom κ x α).toRingHom.toAlgebra
-    letI : Algebra Q (O ⧸ Ideal.span {∏ i, x i ^ α i}) := π.toAlgebra
-    haveI : IsScalarTower (MvPolynomial (Fin (n + 1)) κ ⧸ Ideal.span {prodXPow κ α}) Q
+    let := (monomialQuotientAlgHom κ x α).toRingHom.toAlgebra
+    let : Algebra Q (O ⧸ Ideal.span {∏ i, x i ^ α i}) := π.toAlgebra
+    have : IsScalarTower (MvPolynomial (Fin (n + 1)) κ ⧸ Ideal.span {prodXPow κ α}) Q
         (O ⧸ Ideal.span {∏ i, x i ^ α i}) :=
       IsScalarTower.of_algebraMap_eq fun p => (hcomp p).symm
     exact ker_inf_span_le_span_mul_ker_of_torOneVanishes (Q := Q) (A := O ⧸ Ideal.span {∏ i, x i ^ α i}) _ hπ

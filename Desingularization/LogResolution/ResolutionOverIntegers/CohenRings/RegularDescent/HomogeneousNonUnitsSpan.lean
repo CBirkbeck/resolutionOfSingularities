@@ -148,7 +148,7 @@ theorem frobenius_quotient_finite (hB : Desingularization.LogResolution.Existenc
     MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ ((isPBasis_iff_isPBasisOfRing _).1 hB.pbasis)
   let eκ : ResidueField Λ ≃+* κ :=
     (Ideal.quotEquivOfEq hB.red_ker.symm).trans (RingHom.quotientKerEquivOfSurjective hB.red_surj)
-  haveI : CharP (ResidueField Λ) p := charP_of_injective_ringHom (f := (eκ.symm : κ →+* ResidueField Λ))
+  have : CharP (ResidueField Λ) p := charP_of_injective_ringHom (f := (eκ.symm : κ →+* ResidueField Λ))
     eκ.symm.injective p
   have hres : (frobenius (ResidueField Λ) p).Finite := frobenius_finite_of_ringEquiv p eκ.symm hκ
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FlatRelativelyPerfectRecognition.frobenius_finite_of_finiteType (p := p) (residueFieldToQuotient I hI) (residueFieldToQuotient_finiteType I hI) hres

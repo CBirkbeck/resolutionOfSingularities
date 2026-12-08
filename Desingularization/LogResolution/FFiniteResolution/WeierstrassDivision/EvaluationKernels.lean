@@ -97,7 +97,7 @@ lemma isIsolatedZero_of_mem_minimalPrimes (hS : SubstSeriesIsSubring F₁) (hC :
     (hM : ∀ f : substSeries F₁ hS a, f ∈ M ↔ eval (f : MvPowerSeries (Fin a) Ω) z = 0) (hmin : M ∈ I.minimalPrimes) :
     IsIsolatedZero (Subtype.val '' (I : Set (substSeries F₁ hS a))) z := by
   classical
-  haveI := hN a
+  have := hN a
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing _ I
   have hzI : z ∈ idealZeroLocus hS I := by
     rw [mem_idealZeroLocus]; exact ⟨hz, fun f hf => (hM f).1 (hmin.1.2 hf)⟩
@@ -137,7 +137,7 @@ lemma isolatedZerosFinite_of_posHasDimNoIsolatedZero (hS : SubstSeriesIsSubring 
     (hFO : PrimeHasDimensionExists hS) (hD0 : HasDimensionZeroIsMaximal hS) (hMax : MaximalIdealsEvalKernels hS) (hP : PosHasDimNoIsolatedZero hS) :
     IsolatedZerosFinite hS := by
   intro a I
-  haveI := hN a
+  have := hN a
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing _ I
   refine (hfin.biUnion (t := fun p => {w | w ∈ idealZeroLocus hS p ∧ p.IsMaximal}) ?_).subset ?_
   · intro p _
@@ -163,7 +163,7 @@ lemma isolatedZerosFinite_of_posHasDimNoIsolatedZero (hS : SubstSeriesIsSubring 
       exact ⟨hz''.1, fun f hf => hz''.2 f (hp.1.2 hf)⟩
     simp only [Set.mem_iUnion]
     refine ⟨p, hp, hzp, ?_⟩
-    haveI := hp.1.1
+    have := hp.1.1
     obtain ⟨e, he⟩ := hFO a p hp.1.1
     rcases Nat.eq_zero_or_pos e with rfl | hpos
     · exact hD0 a p hp.1.1 he
@@ -284,7 +284,7 @@ lemma finite_of_forall_sub_sum_mem {R A : Type*} [CommRing R] [CommRing A] (φ�
     letI := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
     Module.Finite R (A ⧸ q) := by
   classical
-  letI := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
+  let := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
   refine ⟨⟨s.image (Ideal.Quotient.mk q), ?_⟩⟩
   rw [eq_top_iff]
   rintro y -
@@ -343,23 +343,23 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
   have hK : (p.map (Ideal.Quotient.mk q)).height ≤ 1 := Ideal.map_height_le_one_of_mem_minimalPrimes hp
   obtain ⟨hdle, A, hA, hinj, s, hspan⟩ := hdim
   set φ₀ := linearChangeInclRingHom hS hLin hdle A hA with hφ₀
-  letI : Algebra (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
+  let : Algebra (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
   have hinj' : Function.Injective (algebraMap (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q)) := by
     rw [injective_iff_map_eq_zero]
     intro g hg
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem] at hg
     exact Subtype.ext (hinj g g.2 (φ₀ g) rfl hg)
-  haveI : FaithfulSMul (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
+  have : FaithfulSMul (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj'
-  haveI : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := finite_of_forall_sub_sum_mem φ₀ q s (fun f => by
+  have : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := finite_of_forall_sub_sum_mem φ₀ q s (fun f => by
     obtain ⟨c, y, hc, hy, hmem⟩ := hspan f
     refine ⟨fun x => ⟨c x, hc x⟩, ?_⟩
     have e : ∑ x ∈ s, φ₀ ⟨c x, hc x⟩ * x = ∑ x ∈ s, y x * x := Finset.sum_congr rfl fun x _ => by
       rw [show φ₀ ⟨c x, hc x⟩ = y x from Subtype.ext (hy x).symm]
     show f - ∑ x ∈ s, φ₀ ⟨c x, hc x⟩ * x ∈ q
     rw [e]; exact hmem)
-  haveI : IsIntegrallyClosed (substSeries F₁ hS d) := hNorm d
-  haveI : Algebra.HasGoingDown (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := inferInstance
+  have : IsIntegrallyClosed (substSeries F₁ hS d) := hNorm d
+  have : Algebra.HasGoingDown (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := inferInstance
   have hPprime : (p.map (Ideal.Quotient.mk q)).IsPrime :=
     Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective (by rwa [Ideal.mk_ker])
   have hm' : ∀ g : substSeries F₁ hS d, g ∈ (p.map (Ideal.Quotient.mk q)).under (substSeries F₁ hS d) ↔
@@ -385,7 +385,7 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
   have hu : u ∈ (p.map (Ideal.Quotient.mk q)).under (substSeries F₁ hS d) :=
     (hτm u).2 (by rw [← evalRingHom_apply hS hEv hτ, hu_ev hτ, sub_self])
   obtain ⟨P1, hP1, hP1m⟩ := Ideal.exists_minimalPrimes_le ((Ideal.span_singleton_le_iff_mem _).2 hu)
-  haveI := hP1.1.1
+  have := hP1.1.1
   have hP1bot : ⊥ < P1 := by
     refine bot_lt_iff_ne_bot.2 fun hb => ?_
     have hu0 : u = 0 := by
@@ -414,18 +414,18 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
     have h2 := congrFun this i1
     rw [Function.update_self, add_eq_left] at h2
     exact (norm_pos_iff.1 hε0) h2
-  haveI : (p.map (Ideal.Quotient.mk q)).IsPrime := hPprime
-  haveI : ((p.map (Ideal.Quotient.mk q)).under (substSeries F₁ hS d)).IsPrime := hm'max.isPrime
+  have : (p.map (Ideal.Quotient.mk q)).IsPrime := hPprime
+  have : ((p.map (Ideal.Quotient.mk q)).under (substSeries F₁ hS d)).IsPrime := hm'max.isPrime
   obtain ⟨P', hP'lt, hP'prime, hP'over⟩ :=
     Ideal.exists_ideal_lt_liesOver_of_lt (p.map (Ideal.Quotient.mk q)) hP1lt
-  haveI := hP'prime
-  haveI := hP'over
-  haveI : (⊥ : Ideal (substSeries F₁ hS d)).IsPrime := Ideal.isPrime_bot
+  have := hP'prime
+  have := hP'over
+  have : (⊥ : Ideal (substSeries F₁ hS d)).IsPrime := Ideal.isPrime_bot
   obtain ⟨P'', hP''lt, hP''prime, -⟩ := Ideal.exists_ideal_lt_liesOver_of_lt P' hP1bot
-  haveI := hP''prime
-  haveI : (p.map (Ideal.Quotient.mk q)).FiniteHeight :=
+  have := hP''prime
+  have : (p.map (Ideal.Quotient.mk q)).FiniteHeight :=
     ⟨Or.inr (lt_of_le_of_lt hK (WithTop.coe_lt_top 1)).ne⟩
-  haveI : P'.FiniteHeight := Ideal.finiteHeight_of_le hP'lt.le hPprime.ne_top
+  have : P'.FiniteHeight := Ideal.finiteHeight_of_le hP'lt.le hPprime.ne_top
   have e1 := Ideal.height_strict_mono_of_isPrime_of_isPrime hP'lt
   have e2 := Ideal.height_strict_mono_of_isPrime_of_isPrime hP''lt
   have e3 : P'.height = 0 := ENat.lt_one_iff_eq_zero.1 (lt_of_lt_of_le e1 hK)
@@ -499,8 +499,8 @@ lemma exists_isMaximal_of_eval_map_minpoly_eq_zero {R Q : Type*} [CommRing R] [I
       rw [← AdjoinRoot.mk_X, AdjoinRoot.Minpoly.coe_toAdjoin_mk_X]
     simp only [χ₁, RingHom.comp_apply, RingHom.coe_coe, this, χ₀, AdjoinRoot.lift_root]
   have hsurj : Function.Surjective χ₁ := fun c => ⟨algebraMap R B (cst c), by rw [hχ₁R, hcst]⟩
-  haveI hn : (RingHom.ker χ₁).IsMaximal := RingHom.ker_isMaximal_of_surjective χ₁ hsurj
-  haveI : Algebra.IsIntegral B Q := Algebra.IsIntegral.tower_top R
+  have hn : (RingHom.ker χ₁).IsMaximal := RingHom.ker_isMaximal_of_surjective χ₁ hsurj
+  have : Algebra.IsIntegral B Q := Algebra.IsIntegral.tower_top R
   obtain ⟨N, hNmax, hN⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := Q) (RingHom.ker χ₁)
     (by
       intro b hb
@@ -589,26 +589,26 @@ lemma posHasDimNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] [IsAlgC
   rw [mem_idealZeroLocus] at hz₀
   obtain ⟨hdle, A, hA, hinj, s, hspan⟩ := hdim
   set φ₀ := linearChangeInclRingHom hS hLin hdle A hA with hφ₀
-  letI : Algebra (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
-  haveI : IsDomain (MvPowerSeries (Fin d) Ω) := NoZeroDivisors.to_isDomain _
-  haveI : IsDomain (substSeries F₁ hS d) := inferInstance
+  let : Algebra (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := ((Ideal.Quotient.mk q).comp φ₀).toAlgebra
+  have : IsDomain (MvPowerSeries (Fin d) Ω) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (substSeries F₁ hS d) := inferInstance
   have hinj' : Function.Injective (algebraMap (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q)) := by
     rw [injective_iff_map_eq_zero]
     intro g hg
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem] at hg
     exact Subtype.ext (hinj g g.2 (φ₀ g) rfl hg)
-  haveI : FaithfulSMul (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
+  have : FaithfulSMul (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hinj'
-  haveI : Module.IsTorsionFree (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
+  have : Module.IsTorsionFree (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr hinj'
-  haveI : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := finite_of_forall_sub_sum_mem φ₀ q s (fun f => by
+  have : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS a ⧸ q) := finite_of_forall_sub_sum_mem φ₀ q s (fun f => by
     obtain ⟨c, y, hc, hy, hmem⟩ := hspan f
     refine ⟨fun x => ⟨c x, hc x⟩, ?_⟩
     have e : ∑ x ∈ s, φ₀ ⟨c x, hc x⟩ * x = ∑ x ∈ s, y x * x := Finset.sum_congr rfl fun x _ => by
       rw [show φ₀ ⟨c x, hc x⟩ = y x from Subtype.ext (hy x).symm]
     show f - ∑ x ∈ s, φ₀ ⟨c x, hc x⟩ * x ∈ q
     rw [e]; exact hmem)
-  haveI : IsIntegrallyClosed (substSeries F₁ hS d) := hNorm d
+  have : IsIntegrallyClosed (substSeries F₁ hS d) := hNorm d
   let cst : Ω → substSeries F₁ hS d := fun c => ⟨MvPowerSeries.C c, memSubstSeries_C hS c⟩
   have hcst : ∀ {τ : Fin d → Ω} (hτ : τ ∈ OpenUnitPolydisc d) (c : Ω), evalRingHom hS hEv hτ (cst c) = c :=
     fun hτ c => (hEv d _ hτ).2.2.2.1 c
@@ -646,7 +646,7 @@ lemma posHasDimNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] [IsAlgC
     intro τ hτ f ρ hρ
     obtain ⟨N, hNmax, hNr, hNx⟩ :=
       exists_isMaximal_of_eval_map_minpoly_eq_zero (evalRingHom hS hEv hτ) cst (hcst hτ) (Ideal.Quotient.mk q f) ρ hρ
-    haveI := hNmax
+    have := hNmax
     have hmax : (N.comap (Ideal.Quotient.mk q)).IsMaximal :=
       Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective
     obtain ⟨z, hz, hzm⟩ := (hMax a).1 _ hmax
@@ -813,7 +813,7 @@ theorem zeroLocusPropertiesOfRingProperties_of_isCoefficientField {Ω : Type u} 
   obtain ⟨hN, -, -, -, hMax, -, -⟩ := hM
   constructor
   · intro a I
-    haveI := hN a
+    have := hN a
     have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing _ I
     refine ⟨hfin.toFinset, fun p hp => ?_, ?_⟩
     · rw [Set.Finite.mem_toFinset] at hp; exact ⟨hp.1.1, hp.1.2⟩

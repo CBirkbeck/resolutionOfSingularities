@@ -13,8 +13,8 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 omit [IsUltrametricDist Ω] in
 theorem eq_of_hasPDegree_fieldRange (p : ℕ) [Fact p.Prime] [CharP Ω p] {K : IntermediateField k Ω} (ϑ : K →ₐ[k] Ω) {m n : ℕ}
     (h1 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K m) (h2 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p ϑ.fieldRange n) : m = n := by
-  haveI : CharP K p := RingHom.charP K.val.toRingHom Subtype.val_injective p
-  haveI : CharP ϑ.fieldRange p := RingHom.charP ϑ.fieldRange.val.toRingHom Subtype.val_injective p
+  have : CharP K p := RingHom.charP K.val.toRingHom Subtype.val_injective p
+  have : CharP ϑ.fieldRange p := RingHom.charP ϑ.fieldRange.val.toRingHom Subtype.val_injective p
   obtain ⟨t, ht⟩ := h1
   exact (PBasisComponents.hasUniquePDegreeOfFrobeniusFinite (p := p) _ (PBasisComponents.frobeniusFiniteOfHasPDegree (p := p) _ n h2)).2 m n
     ⟨_, ValuationClosure.isPBasis_map_ringEquiv ht ϑ.equivFieldRange.toRingEquiv⟩ h2

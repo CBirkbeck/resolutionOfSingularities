@@ -71,7 +71,7 @@ theorem isWound_initialReductions_iff_of_dist_le_one (hWoundInvariance : WoundIn
   obtain ⟨d, G, β, -, hGle, -, hGsp⟩ := hasPivotBasis_of_finrank_le _ _ (finiteDimensional_comap_linearSubst_span M' hLM' hM'd I hI) le_rfl
   choose Gt hGt using fun s => exists_map_subtype_eq_of_norm_coeff_le_one (G s) (hGle s)
   have hBdd := boundedTotalDegree_initialReductions M' I G Gt β hGt (fun Q hQ => hGsp Q hQ)
-  haveI := charP_residueField (E := E) p
+  have := charP_residueField (E := E) p
   have hu0 := orthogonalPBasis_sum_elim_empty u hu
   have hPB1 := isPBasis_residue_basisInValuationRing p hu
   have hPB2 := isPBasis_residue_basisInValuationRing p hu0

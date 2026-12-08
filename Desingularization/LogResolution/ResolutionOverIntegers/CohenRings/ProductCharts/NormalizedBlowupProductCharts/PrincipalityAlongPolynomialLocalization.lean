@@ -76,7 +76,7 @@ theorem isPrincipalIffAlongPolynomialLocalization : IsPrincipalIffAlongPolynomia
   intro Λ K K' _ _ _ _ _ ι R R' N z Q I _ _ _ hQ hR' hcom _
   have hRR : ∀ x ∈ R, ι x ∈ R' := fun x hx => by rw [← hcom] at hx; exact hx
   have hcom' : ∀ x : K, ι x ∈ R' → x ∈ R := fun x hx => by rw [← hcom]; exact hx
-  haveI : IsLocalRing R' := by subst hR'; exact isLocalRing_localizationAt hQ
+  have : IsLocalRing R' := by subst hR'; exact isLocalRing_localizationAt hQ
   constructor
   · rintro ⟨g, hg⟩
     refine ⟨ι g, ?_⟩

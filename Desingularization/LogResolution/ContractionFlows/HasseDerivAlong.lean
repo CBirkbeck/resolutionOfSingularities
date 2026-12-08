@@ -114,7 +114,7 @@ variable {p : ℕ} [Fact p.Prime] [CharP P p]
 
 lemma hasseDerivAlong_pow_char_pow_mul (i : Fin j) (e n : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseDerivAlong T i (p ^ e * n) (f ^ p ^ e) = (hasseDerivAlong T i n f) ^ p ^ e := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   simp only [hasseDerivAlong, hasseDeriv, map_pow]
   rw [← map_iterateFrobenius_expand p hp (T f) e, coeff_map]
@@ -124,7 +124,7 @@ lemma hasseDerivAlong_pow_char_pow_mul (i : Fin j) (e n : ℕ) (f : Desingulariz
 
 lemma hasseDerivAlong_pow_char_pow_of_not_dvd (i : Fin j) (e m : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (h : ¬ p ^ e ∣ m) :
     hasseDerivAlong T i m (f ^ p ^ e) = 0 := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   simp only [hasseDerivAlong, hasseDeriv, map_pow]
   rw [← map_iterateFrobenius_expand p hp (T f) e, coeff_map,

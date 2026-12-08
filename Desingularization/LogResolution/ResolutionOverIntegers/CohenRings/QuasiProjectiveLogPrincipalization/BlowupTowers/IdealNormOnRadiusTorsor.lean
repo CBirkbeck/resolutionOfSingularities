@@ -30,10 +30,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro K K₂ _ _ _ _ _ _ _ _ j F F₂ O _ _ _ Vp hprem V T r₀ mm If Q Q' hVd _ _ _ _ _ _ _ hIf hres hcQ'
   have hB : FrobeniusLiftBase Λ p κ red s t φ := hprem.1
   have hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero Λ := hB.charZero
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero Λ := hB.charZero
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
   have hVr := BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB
   have hI := BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB
   have hM := BlowupFoundationsOfFrobeniusLift.modelProperties Λ hB hFN

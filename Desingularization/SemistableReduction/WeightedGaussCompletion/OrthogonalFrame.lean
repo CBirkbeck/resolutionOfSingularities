@@ -80,7 +80,7 @@ theorem exists_lowerTriangular_matrix {σ : S.compositumClosureAdjoinRoot ≃+* 
   have hdet : F.M.det ≠ 0 := by
     rw [Matrix.det_of_isLowerTriangular F.M hlow]
     exact Finset.prod_ne_zero_iff.2 fun a _ => F.diag0 a
-  haveI : Invertible F.M := F.M.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hdet)
+  have : Invertible F.M := F.M.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hdet)
   have hMσlow : Mσ.BlockTriangular OrderDual.toDual := fun i j hij => by
     have h0 : (⟨F.M i j, F.coeffMatrix_mem i j⟩ : S.compositumClosureAdjoinRoot) = 0 := Subtype.ext (by
       show F.M i j = ((0 : S.compositumClosureAdjoinRoot) : K)

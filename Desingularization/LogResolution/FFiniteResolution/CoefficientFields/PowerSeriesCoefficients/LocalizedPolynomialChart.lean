@@ -370,9 +370,9 @@ theorem localizedPolynomialChart : LocalizedPolynomialChart.{u} p := by
   have hesymm : ∀ z, ((e.symm z : L) : Ω) = ψ z := fun z => by
     show (((e0 z : ψ.range)) : Ω) = ψ z
     rfl
-  haveI hregL' := hregL
+  have hregL' := hregL
   have hreg2 : IsRegularLocalRing S2 := IsRegularLocalRing.of_ringEquiv e.symm
-  haveI : IsLocalRing S2 := inferInstance
+  have : IsLocalRing S2 := inferInstance
   let mkφ : Sp.S[X] → S2 := fun G => ⟨⟨G.eval₂ ι T, hctrL _ (hφctr G)⟩, hφctr G⟩
   have hemk : ∀ G, e (mkφ G) = algebraMap Sp.S[X] (Localization.AtPrime P) G := by
     intro G

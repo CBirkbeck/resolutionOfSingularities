@@ -168,7 +168,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   exact fun f hf => (key f hf).2
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.isLocalRing_support (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K t) : IsLocalRing P.R := by
-  haveI : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
+  have : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
   by_cases h : P.η a = 0
   · right
@@ -229,7 +229,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.eq_of_isCenter_of_isCenter (hC : UntiltFieldIsValued Vp) {W : PointSpace k K} (hW : IsNormalVariety W) (P : UntiltPoint Vp k K t)
     {R R' : Subalgebra k K} (hR : R ∈ W) (hR' : R' ∈ W) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R)
     (c' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R') : R = R' := by
-  haveI := isLocalRing_unitBall hC P
+  have := isLocalRing_unitBall hC P
   exact eq_of_dominates_of_mem hW hR hR' (dominates_unitBall_of_isCenter hC P c) (dominates_unitBall_of_isCenter hC P c')
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.isCenter_of_dominates (P : UntiltPoint Vp k K t) {R R₀ : Subalgebra k K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R)
@@ -301,7 +301,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.LiftSpecialization.support_mem_spec_of_le (hC : UntiltFieldIsValued Vp) {W : PointSpace k K} (hW : IsNormalVariety W) (P : UntiltPoint Vp k K t)
     (hPW : P.R ∈ W) {A : Subalgebra k K} (hAW : spec A ⊆ W) (hAP : A ≤ P.R) : P.R ∈ spec A := by
-  haveI : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
+  have : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
   let φ : A →+* UntiltField Vp P.ξ := (P.η : P.R →+* UntiltField Vp P.ξ).comp (Subalgebra.inclusion hAP).toRingHom
   let q : Ideal A := RingHom.ker φ
   have hq : q.IsPrime := RingHom.ker_isPrime φ
@@ -324,7 +324,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [← e, mul_inv, mul_comm x⁻¹, ← mul_assoc, mul_inv_cancel₀ hbu.2.1, one_mul]
     rw [ex]
     exact mul_mem (Algebra.subset_adjoin (Or.inl b.2)) (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.inv_mem_localizationAt A q ha)
-  haveI := isLocalRing_support hC P
+  have := isLocalRing_support hC P
   have e := eq_of_dominates_of_mem hW hPW (hAW ⟨q, hq, rfl⟩) ⟨le_rfl, subset_rfl⟩ hdom
   exact ⟨q, hq, e⟩
 

@@ -218,7 +218,7 @@ theorem hasIsometricConjugates_closureSubfield [IsAlgClosed Ω] {p : ℕ} [Fact 
       (fun x => TaylorShiftSummability.mem_closureSubfield_of_mem (w := w) (S := (l : Set Ω)) (l.algebraMap_mem x)) : IntermediateField κ Ω) := by
   set F : IntermediateField κ Ω := Subfield.toIntermediateField (closureSubfield w (l : Set Ω))
       (fun x => TaylorShiftSummability.mem_closureSubfield_of_mem (w := w) (S := (l : Set Ω)) (l.algebraMap_mem x)) with hFdef
-  haveI : CharP κ p := (RingHom.charP_iff (algebraMap κ Ω) (algebraMap κ Ω).injective p).2 inferInstance
+  have : CharP κ p := (RingHom.charP_iff (algebraMap κ Ω) (algebraMap κ Ω).injective p).2 inferInstance
   have hFh : Desingularization.henselization w F = (F : Set Ω) := by
     ext a; constructor
     · rintro ⟨-, hlim⟩
@@ -283,13 +283,13 @@ theorem existsKrasnerApproximationOfUnstableDiscs : ExistsKrasnerApproximationOf
   have hG : HasIsometricConjugates w F := hasIsometricConjugates_closureSubfield (p := p) l
   have hdF : infDist w U (F : Set Ω) = ρ := StrassmannPreparation.infDist_closureSubfield w l U
   have hτF : IsIntegral F τ := hτ
-  haveI : CharP F p := (RingHom.charP_iff (algebraMap F Ω) (algebraMap F Ω).injective p).2 inferInstance
+  have : CharP F p := (RingHom.charP_iff (algebraMap F Ω) (algebraMap F Ω).injective p).2 inferInstance
   obtain ⟨e, hse⟩ := exists_isSeparable_pow_char_pow p hτF
   set r := p ^ e with hr
   set ts := τ ^ r with hts
   let M := adjoinMinpolyRootSet F ts
-  haveI : FiniteDimensional F M := finiteDimensional_adjoinMinpolyRootSet F ts
-  haveI : IsGalois F M := isGalois_adjoinMinpolyRootSet_of_isSeparable F ts hse
+  have : FiniteDimensional F M := finiteDimensional_adjoinMinpolyRootSet F ts
+  have : IsGalois F M := isGalois_adjoinMinpolyRootSet_of_isSeparable F ts hse
   let t : M := ⟨ts, self_mem_adjoinMinpolyRootSet F ts hse⟩
   have hρr : 0 < ρ ^ r := pow_pos hρ r
   let H := subgroupDisplacementLt w hG t (ρ ^ r) hρr

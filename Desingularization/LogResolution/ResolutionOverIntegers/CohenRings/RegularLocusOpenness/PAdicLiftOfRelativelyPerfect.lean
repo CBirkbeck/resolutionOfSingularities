@@ -27,7 +27,7 @@ theorem exists_torsionFree_adicComplete_lift_of_isRelativelyPerfect (p : ℕ) [h
       (∀ q : Q, ψ (Ideal.Quotient.mk _ (χ (Multiplicative.ofAdd q))) =
         algebraMap (ToricPolynomialRing (ZMod p) Q c) B (toricMonomial (ZMod p) Q c q)) ∧
       ∀ i, ψ (Ideal.Quotient.mk _ (y i)) = algebraMap (ToricPolynomialRing (ZMod p) Q c) B (MvPolynomial.X i) := by
-  haveI : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).2 hQ
+  have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).2 hQ
   obtain ⟨G, hG, -⟩ := (AddMonoid.FG.fg_top : (⊤ : AddSubmonoid Q).FG).exists_minimal_closure_eq
   let g : Fin G.card → Q := fun j => (G.equivFin.symm j : Q)
   have hg : AddSubmonoid.closure (Set.range g) = ⊤ := by rw [range_equivFin_symm_eq_coe]; exact hG

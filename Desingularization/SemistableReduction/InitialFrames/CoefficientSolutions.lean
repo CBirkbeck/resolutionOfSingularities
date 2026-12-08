@@ -10,7 +10,7 @@ theorem exists_sum_mul_solutions_of_coeff_mem {P : Type u} [Field P] (S T : Subf
     ∃ (e : ℕ) (a : Fin e → P) (d : Fin e → κ → P), (∀ l, a l ∈ T) ∧ (∀ l j, d l j ∈ S) ∧
       (∀ l i, ∑ j, M i j * d l j = 0) ∧ ∀ j, c j = ∑ l, a l * d l j := by
   classical
-  letI : Algebra S T := (Subfield.inclusion hST).toAlgebra
+  let : Algebra S T := (Subfield.inclusion hST).toAlgebra
   have hsm : ∀ (s : S) (t : T), ((s • t : T) : P) = (s : P) * t := fun s t => rfl
   let b := Module.Basis.ofVectorSpace S T
   let c' : κ → T := fun j => ⟨c j, hc j⟩

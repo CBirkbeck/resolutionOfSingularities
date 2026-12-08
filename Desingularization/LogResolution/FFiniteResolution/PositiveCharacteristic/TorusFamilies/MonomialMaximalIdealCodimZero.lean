@@ -120,13 +120,13 @@ theorem maximalIdealMonomialOfCodimZero (hB : BirationalSubalgebras.SubalgebraSp
       rwa [Subalgebra.smul_def] at this
   have hword := ResidueSeriesAlgebraicity.fixesBaseModSet_wordExpansion z hSA l (fun q hq => ⟨hpk q hq, hsc q hq, hFixesBaseMod q hq⟩)
   have hk : ResidueSeriesAlgebraicity.FixesBaseModMaximal τ hτk := ResidueSeriesAlgebraicity.fixesBaseModMaximal_of_fixesBaseModSet z τ hτk hJ (fun a d => by rw [hτeq]; exact hword a d)
-  haveI : IsLocalRing ξ := hB.loc_iff.1 hξloc
+  have : IsLocalRing ξ := hB.loc_iff.1 hξloc
   obtain ⟨d', W', hW', htrd⟩ := ResidueSeriesAlgebraicity.exists_liftsResidueTranscendenceBasis hB ξ hPξ
   have hρ := ResidueSeriesAlgebraicity.le_card_add_numMonomials_of_ratiosAlgIndependent hB τ π hτk hgen hle C' c' hr hS (fun a ha => (hMonomialsMemMono K π z hPz hπz c' a ha).1)
     (hMonomialDivUnitMulMonomial K π z hPz c') n u n' u' (fun i => ⟨(hdat i).1, (hdat i).2.1, (hdat i).2.2.1, (hdat i).2.2.2.1⟩) hR
     hk W' hW'
   have hCd : C'.d = d' + pDegree k := ResidueSeriesAlgebraicity.card_eq_trdeg_add_pDegree hB ξ hPξ C'.W C'.res htrd
-  haveI := essFiniteType_of_isPoint hB hPξ
+  have := essFiniteType_of_isPoint hB hPξ
   obtain ⟨dK, hdK, hD⟩ := (pDegreeEqTrdegAddPDegree k).hasPDegree_iff_exists_trdeg_eq.1 C'.dim
   rw [hdK] at htr
   have hle' : dK ≤ ρ + 0 := by exact_mod_cast htr

@@ -64,19 +64,19 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
     have hx0 : (x : F) ≠ 0 := by
       intro h0; apply h.ne_zero; exact Subtype.ext (by simpa using h0)
     exact IsUnit.of_mul_eq_one (a := x) ⟨_, hxi⟩ (Subtype.ext (by simp [mul_inv_cancel₀ hx0]))
-  haveI hRloc : IsLocalRing R := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun x => by
+  have hRloc : IsLocalRing R := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun x => by
     rcases IsLocalRing.isUnit_or_isUnit_one_sub_self (Subalgebra.inclusion hRS x) with h | h
     · exact Or.inl ((hunitR x).2 h)
     · exact Or.inr ((hunitR _).2 (by simpa using h))
   have hmR : ∀ x : R, x ∈ maximalIdeal R ↔ Subalgebra.inclusion hRS x ∈ maximalIdeal S := by
     intro x; simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, hunitR]
-  haveI : IsNoetherianRing A' := by
-    haveI := (Subalgebra.fg_iff_finiteType A').1 hfg
+  have : IsNoetherianRing A' := by
+    have := (Subalgebra.fg_iff_finiteType A').1 hfg
     exact Algebra.FiniteType.isNoetherianRing k A'
-  letI : Algebra A' R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  let : Algebra A' R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
   let q : Ideal A' := (maximalIdeal S).comap (Subalgebra.inclusion hAS).toRingHom
-  haveI : q.IsPrime := Ideal.comap_isPrime _ _
-  haveI : IsLocalization q.primeCompl R := by
+  have : q.IsPrime := Ideal.comap_isPrime _ _
+  have : IsLocalization q.primeCompl R := by
     refine ⟨?_, ?_, ?_⟩
     · rintro ⟨y, hy⟩
       apply (hunitR _).2
@@ -96,7 +96,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
       refine ⟨1, ?_⟩
       simp only [OneMemClass.coe_one, one_mul]
       exact Subtype.ext (congrArg (fun z : R => (z : F)) h)
-  haveI : IsNoetherianRing R := IsLocalization.isNoetherianRing q.primeCompl R inferInstance
+  have : IsNoetherianRing R := IsLocalization.isNoetherianRing q.primeCompl R inferInstance
   have hspR : PSpansWithin p (R : Set F) (fun i => ((Fin.append u W i : S) : F)) := by
     intro x hx
     obtain ⟨a, ha, b, hbA, hb, rfl⟩ := (hR x).1 hx
@@ -182,8 +182,8 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
     have hr : Set.range uR = ↑(Finset.univ.image uR) := by simp
     rw [hr, Set.ncard_coe_finset]
     exact Finset.card_image_le.trans (by simp)
-  letI : Algebra R S := (Subalgebra.inclusion hRS).toRingHom.toAlgebra
-  haveI : (maximalIdeal S).LiesOver (maximalIdeal R) := ⟨by ext x; exact hmR x⟩
+  let : Algebra R S := (Subalgebra.inclusion hRS).toRingHom.toAlgebra
+  have : (maximalIdeal S).LiesOver (maximalIdeal R) := ⟨by ext x; exact hmR x⟩
   have hmap : (maximalIdeal R).map (algebraMap R S) = maximalIdeal S := by
     rw [hmeq, Ideal.map_span, ← Set.range_comp, ← hu]
     rfl
@@ -191,7 +191,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
   have hbot : (maximalIdeal S).map (Ideal.Quotient.mk ((maximalIdeal R).map (algebraMap R S))) = ⊥ := by
     rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker, hmap]
   rw [hbot] at hh
-  haveI : Nontrivial (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
+  have : Nontrivial (S ⧸ (maximalIdeal R).map (algebraMap R S)) :=
     Ideal.Quotient.nontrivial_iff.2 (by rw [hmap]; exact Ideal.IsPrime.ne_top')
   have h0 : (⊥ : Ideal (S ⧸ (maximalIdeal R).map (algebraMap R S))).height = 0 :=
     le_antisymm (by simpa [Submodule.spanFinrank_bot] using

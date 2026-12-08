@@ -557,7 +557,7 @@ theorem infiniteFiberPartners_of_taylorSystem_of_algIndep (hV0 : TaylorSystemSol
   let y : Fin A.e'' → Om := fun b => f1 (y0 b)
   have hOmp : CharP Om p := (RingHom.charP_iff_charP ξ p).1 hGp
   obtain ⟨c2, hc2⟩ := hH.big.onto 2 (by norm_num)
-  letI : NontriviallyNormedField Om :=
+  let : NontriviallyNormedField Om :=
     { (inferInstance : NormedField Om) with
       non_trivial := ⟨ξ (G.ψ (algebraMap P G.O c2)), by
         rw [hξ, Desingularization.LogResolution.FiberSystems.FiniteFiberAgreement.norm_embedding_algebraMap, hc2]; norm_num⟩ }
@@ -734,7 +734,7 @@ theorem infiniteFiberPartners_of_taylorSystem_of_algIndep (hV0 : TaylorSystemSol
       (fun b => Y0 b + ι2 (wst b - z T b)) hwn hwg
     exact ⟨Tp, h1, h2, h3⟩
   obtain ⟨T1, hT1⟩ := hwst.nonempty
-  haveI : Nonempty (D.KbP →+* Q) := ⟨(hext T1 hT1).choose⟩
+  have : Nonempty (D.KbP →+* Q) := ⟨(hext T1 hT1).choose⟩
   choose! Φ hΦn hΦe hΦY using hext
   have hΦc : ∀ T ∈ Sc, (Φ T).comp D.emb = ι2.comp T := fun T hT => by
     ext x; exact hΦe T hT x

@@ -213,7 +213,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
   have e0 : Real.exp (-(((0 : ℚ)) : ℝ)) = 1 := by norm_num
   refine ⟨a', b', W'', V'', 1, qa', qb', one_pos, ⟨hW''m, hV''W'', hsnc'', fun R hR => (hpr'' R hR).1, ?_⟩, ?_, hlog'', ?_, ?_⟩
   · obtain ⟨-, O₁, hO₁, hK3O₁, hO₁t⟩ := hNear3
-    letI := c.F.topology
+    let := c.F.topology
     have hcosπ : ∀ {J : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}, c.F.IsAdmissibleIdeal c.F.X J → IsCosupportedIn c.F.X J c.F.π := fun hJ R hR => by
       rw [← hI.pull_self hXv c.F.idl hR]; exact hJ.2.2 R hR
     have hcont : ∀ {J : IdealSheaf (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing.{u} p) c.K}, c.F.IsAdmissibleIdeal c.F.X J → Continuous (idealNorm c.F.X J) :=

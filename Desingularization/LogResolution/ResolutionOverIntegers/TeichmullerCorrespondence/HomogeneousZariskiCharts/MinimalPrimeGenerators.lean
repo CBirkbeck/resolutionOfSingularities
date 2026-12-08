@@ -59,7 +59,7 @@ theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPr
     rw [hJ]
     exact spanIn_subset_spanIn (Set.singleton_subset_iff.2 (prod_pow_mem_spanIn_singleton (fun d => (hx d).1) e hc))
   have hI : idealOfSet A S ≤ contractSpan A (localizationAt A p) hle {x c} := idealOfSet_le fun a ha => hSQ (mem_spanIn_of_mem ha)
-  haveI := hprime
+  have := hprime
   obtain ⟨P, hP, hPC⟩ := Ideal.exists_minimalPrimes_le hI
   have hPp : P ≤ p := by
     intro a ha

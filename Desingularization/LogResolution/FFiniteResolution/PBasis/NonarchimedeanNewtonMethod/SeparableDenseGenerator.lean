@@ -14,7 +14,7 @@ open Desingularization.LogResolution.ThickLocalUniformization
 theorem existsSeparableDenseGenerator (p : ℕ) [hp : Fact p.Prime] : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.ExistsSeparableDenseGenerator.{u} p := by
   intro Ω _ _ _ w hc κ L hFF hValFFinite κ' ι ρ hρ hιρ hκ'triv hκ'L m N t₀ τ hτ ht₀ hτcl
   classical
-  haveI : Algebra.EssFiniteType κ L := hValFFinite.1
+  have : Algebra.EssFiniteType κ L := hValFFinite.1
   obtain ⟨s, f, M, h, σ, P, hsf, hσ, hP, hfrac⟩ := Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentationApprox.exists_generators_frobenius_presentation p κ L hFF τ hτ
   set E0 : IntermediateField κ' Ω := IntermediateField.adjoin κ' (Set.range t₀)
   set K0 : Subfield Ω := E0.toSubfield

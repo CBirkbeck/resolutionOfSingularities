@@ -45,7 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (hLoc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.ExistsNormalChartInSncLocus Λ p κ red s t φ) : DivisorIsNormalVariety Λ p κ red s t φ := by
   classical
   intro hFrobeniusLiftBase D P
-  haveI := hFrobeniusLiftBase.isDomain; haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; haveI := hFrobeniusLiftBase.charZero
+  have := hFrobeniusLiftBase.isDomain; have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; have := hFrobeniusLiftBase.charZero
   obtain ⟨⟨s, hsf, -, hsc, hVLeq⟩, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.isNormalVariety_blowupSpace hFrobeniusLiftBase hFN D
   let sA : Set (Subalgebra Λ D.Hp.K) := {A | A ∈ s ∧ A ≤ P.η}
   let Bi : Subalgebra Λ D.Hp.K → Subalgebra Λ P.K' := fun A => imageInResidueField P.η P.ρ A

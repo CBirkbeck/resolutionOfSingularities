@@ -52,7 +52,7 @@ variable {k : Type u} [CommRing k] [IsLocalRing k] {p : ℕ} [Fact p.Prime] {κ 
 theorem monomialBoundednessLocalOverBase_of_normalizationFinite (hNF : NormalizationFinite k) : MonomialBoundednessLocalOverBase k p κ red s t φ := by
   intro hB K _ _ _ F h hP hM hFX b I hBI c cB a u w ha hw hCA
   classical
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
   have := ExtensionFieldLocalization.faithfulSMul_field b
   have hb := b.T.base_bij
   obtain ⟨R, hRc, hcR, hRB, hcuR⟩ := hCA

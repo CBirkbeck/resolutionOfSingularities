@@ -27,7 +27,7 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_perfect {k : Type u} [Field k] 
     show Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) a₀) = l
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C, ha₀]
   have hroot : ∀ n : ℕ, 0 < n → ∀ c : R.baseSubfield, ∃ d : R.baseSubfield, d ^ n = c := fun n hn c => by
-    haveI := R.isAlgClosed_baseSubfield
+    have := R.isAlgClosed_baseSubfield
     exact IsAlgClosed.exists_pow_nat_eq c hn
   have hOmH₀ : ∀ c ∈ R.baseSubfield, c ∈ H₀ := fun c hc => by
     rw [← SetLike.mem_coe, hH₀]; exact subset_closure (le_sup_left (a := R.baseSubfield) hc)
@@ -124,8 +124,8 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_perfect {k : Type u} [Field k] 
   have hTu : ∀ m, T (G.ψ (G.u m)) = a m + e m := fun m => by
     rw [hPtT, G.taylor_coordinate, map_add, map_C, map_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add he (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C,
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
-  haveI := hFfin
-  haveI := hFsep
+  have := hFfin
+  have := hFsep
   obtain ⟨h1, h2, h4⟩ := isSeparable_and_exists_unique_pPow_basis_expansion hPB hTay hN hroot R.gauss hl0 hl1 hlamO hlaml H₀ hH₀ e he F heF U hUO
     hUi hUx hlin a haO hfa H₁ hH₁
   have hH₀H₁ : ∀ c ∈ H₀, c ∈ H₁ := fun c hc => by rw [hH₁]; exact le_sup_left (a := H₀) hc

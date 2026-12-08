@@ -27,7 +27,7 @@ theorem exists_isAdditiveCover_valueWord (hAdditiveCover : Desingularization.Abs
       ∀ w, Desingularization.AbsorbingWords.IsAdditiveCover p (S.L (S.xi w)) (h w)
         (fun s => Desingularization.AbsorbingWords.valueWord (h w) (fun _ => 1) (fun j i => (ι w (α j i) : κ)) s) := by
   set L := S.L (S.xi y₀) with hLdef
-  letI : Algebra k₀ L := (ι y₀).toAlgebra
+  let : Algebra k₀ L := (ι y₀).toAlgebra
   have hinfL : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ :=
     fun hf => hinf ((Desingularization.AbsorbingWords.isRkFinite_intermediateField_iff (S.L_fin _)).1 hf)
   obtain ⟨e, α, he, hu0, hF0⟩ := hAdditiveCover k₀ L κ p hinfL (FiberGroupWithAutAction S y₀ L le_rfl) n (hasBoundedRankSupport_of_stabilizer y₀) (M * N)

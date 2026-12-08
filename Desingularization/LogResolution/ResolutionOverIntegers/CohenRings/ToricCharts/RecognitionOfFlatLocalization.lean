@@ -15,17 +15,17 @@ open MvPolynomial
 
 theorem relativeFrobeniusBijectiveAtOfFlat : RelativeFrobeniusBijectiveAtOfFlat.{u} p := by
   intro r Q C _ _ χ c' c'' y' y'' z _ _ H hflat
-  letI := (toricPolynomialLift (p := p) χ (Fin.append y' y'')).toAlgebra
-  haveI := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
+  let := (toricPolynomialLift (p := p) χ (Fin.append y' y'')).toAlgebra
+  have := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
   let A := ToricPolynomialRing (ZMod p) Q (c' + c'')
   let D := Localization.AtPrime z
-  letI algAD : Algebra A D := ((algebraMap C D).comp (algebraMap A C)).toAlgebra
-  haveI : @Module.Flat A D _ _ (@Algebra.toModule _ _ _ _ algAD) := hflat
-  haveI := charP_localizationAtPrime (p := p) (z := z)
-  haveI : Module.Finite A (FrobeniusTwist p A) := finite_frobeniusTwist_toricPolynomialRing Q (c' + c'') H.toric
-  haveI : IsNoetherianRing C := H.noeth
-  haveI : IsNoetherianRing (TensorProduct A C (FrobeniusTwist p A)) := IsNoetherianRing.of_finite C _
-  haveI : IsNoetherianRing (FrobeniusTwistLocalization (p := p) A C z) :=
+  let algAD : Algebra A D := ((algebraMap C D).comp (algebraMap A C)).toAlgebra
+  have : @Module.Flat A D _ _ (@Algebra.toModule _ _ _ _ algAD) := hflat
+  have := charP_localizationAtPrime (p := p) (z := z)
+  have : Module.Finite A (FrobeniusTwist p A) := finite_frobeniusTwist_toricPolynomialRing Q (c' + c'') H.toric
+  have : IsNoetherianRing C := H.noeth
+  have : IsNoetherianRing (TensorProduct A C (FrobeniusTwist p A)) := IsNoetherianRing.of_finite C _
+  have : IsNoetherianRing (FrobeniusTwistLocalization (p := p) A C z) :=
     IsLocalization.isNoetherianRing (frobeniusTwistPrimeComplSubmonoid (p := p) A C z) _ inferInstance
   let P : Ideal A := Ideal.comap (algebraMap A D) (maximalIdeal D)
   have hmax : ∀ x : C, x ∈ z → algebraMap C D x ∈ maximalIdeal D := fun x hx =>

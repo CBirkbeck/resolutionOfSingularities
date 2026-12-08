@@ -14,7 +14,7 @@ theorem exists_point_of_lift_doubleChart {P : UntiltPoint Vp Λ KV t} {jz : CD.z
     (hj : IsLift Vp CD.D.C j τ₁) (hd : IsDistinguished Vp (j (CD.D.C.definingEquation p)))
     (hc : ∀ s, j (CD.P.Φ s) - jz s ∈ Ideal.span {j (CD.D.C.definingEquation p)}) :
     ∃ P' : UntiltPoint Vp Λ TD.Kh t, UntiltPointRestriction.IsRestriction TD.ι P' P ∧ CD.D.IsChartLift Vp P' j := by
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp _ P.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp _ P.dist).2.1
   have hdz := liftEquationIsDistinguished Vp _ _ _ jz τ₀ hL.2.1
   have h1 : jz (CD.zc.C.definingEquation p) ∈ Ideal.span {P.ξ} := by
     obtain ⟨h, e⟩ := hL.2.2 0 (CD.zc.C.definingEquation p) (by

@@ -18,8 +18,8 @@ universe u
 theorem isPoint_stalkSubalgebra_of_isRegularLocalRing {k K : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos k] [Field K] [Algebra k K] {X : Scheme.{u}} [IsIntegral X]
     (M : FunctionFieldModel X k K) (x : X) (hreg : IsRegularLocalRing (X.presheaf.stalk x)) : IsPoint (M.stalkSubalgebra x) := by
   have hB := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.StructuralProperties.subalgebraSpecProperties k
-  haveI hRl : IsLocalRing (M.stalkSubalgebra x) := SimpleNormalCrossingsStalks.isLocalRing_stalkSubalgebra M x
-  haveI hRreg : IsRegularLocalRing (M.stalkSubalgebra x) := IsRegularLocalRing.of_ringEquiv (VarietyCharts.stalkEquiv M x)
+  have hRl : IsLocalRing (M.stalkSubalgebra x) := SimpleNormalCrossingsStalks.isLocalRing_stalkSubalgebra M x
+  have hRreg : IsRegularLocalRing (M.stalkSubalgebra x) := IsRegularLocalRing.of_ringEquiv (VarietyCharts.stalkEquiv M x)
   obtain ⟨_, ⟨U, hU, rfl⟩, hyU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   have hRA := SectionSubalgebras.stalkSubalgebra_mem_spec M hU hyU
@@ -29,8 +29,8 @@ theorem isPoint_stalkSubalgebra_of_isRegularLocalRing {k K : Type u} [Field k] [
   have hfrR : IsFractionSubalgebra (M.stalkSubalgebra x) := fun z => by
     obtain ⟨a, ha, b, hb, hb0, rfl⟩ := hfr z
     exact ⟨a, hAR ha, b, hAR hb, hb0, rfl⟩
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.JacobianIffCutOut.isFractionRing_of_isFractionSubalgebra (M.stalkSubalgebra x) hfrR
-  haveI := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.isIntegrallyClosed_of_isRegularLocalRing (M.stalkSubalgebra x)
+  have := Desingularization.LogResolution.FFiniteRings.PDegree.GaussPointCharts.JacobianIffCutOut.isFractionRing_of_isFractionSubalgebra (M.stalkSubalgebra x) hfrR
+  have := Desingularization.LogResolution.FFiniteRings.PDegree.FunctionFieldModels.IntegrallyClosedOfRegularModelPoint.isIntegrallyClosed_of_isRegularLocalRing (M.stalkSubalgebra x)
   have hNR : IsNormal (M.stalkSubalgebra x) := fun z hz => by
     obtain ⟨r, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hz
     exact r.2
@@ -115,9 +115,9 @@ theorem map_germ_eq_span_singleton_of_radical_eq {X : Scheme.{u}} {V : X.Opens} 
       (∀ b ∈ I, ¬ IsUnit ((X.presheaf.germ V y hy).hom b)) ↔ ¬ IsUnit ((X.presheaf.stalkSpecializes h).hom g))
     (hg : (Ideal.span {g}).radical = Ideal.span {g}) :
     Ideal.map (X.presheaf.germ V x hxV).hom I = Ideal.span {g} := by
-  letI : Algebra Γ(X, V) (X.presheaf.stalk x) := (X.presheaf.germ V x hxV).hom.toAlgebra
+  let : Algebra Γ(X, V) (X.presheaf.stalk x) := (X.presheaf.germ V x hxV).hom.toAlgebra
   set p := hV.primeIdealOf ⟨x, hxV⟩ with hp
-  haveI hL : IsLocalization.AtPrime (X.presheaf.stalk x) p.asIdeal := hV.isLocalization_stalk ⟨x, hxV⟩
+  have hL : IsLocalization.AtPrime (X.presheaf.stalk x) p.asIdeal := hV.isLocalization_stalk ⟨x, hxV⟩
   have hmap : Ideal.map (X.presheaf.germ V x hxV).hom I = Ideal.map (algebraMap Γ(X, V) (X.presheaf.stalk x)) I := rfl
   rw [hmap]
   have hJrad : (Ideal.map (algebraMap Γ(X, V) (X.presheaf.stalk x)) I).radical =
@@ -140,9 +140,9 @@ theorem map_germ_eq_span_singleton_of_radical_eq {X : Scheme.{u}} {V : X.Opens} 
     have hsp : hV.fromSpec qq ⤳ x := by
       rw [← hx]
       exact ((PrimeSpectrum.le_iff_specializes qq p).1 hqp).map hV.fromSpec.base.hom.continuous
-    letI : Algebra Γ(X, V) (X.presheaf.stalk (hV.fromSpec qq)) :=
+    let : Algebra Γ(X, V) (X.presheaf.stalk (hV.fromSpec qq)) :=
       (X.presheaf.germ V _ hyV).hom.toAlgebra
-    haveI hLy := hV.isLocalization_stalk' qq hyV
+    have hLy := hV.isLocalization_stalk' qq hyV
     have hunit : ∀ b : Γ(X, V), IsUnit ((X.presheaf.germ V _ hyV).hom b) ↔ b ∉ qq.asIdeal := by
       intro b
       exact @IsLocalization.AtPrime.isUnit_to_map_iff _ _ _ _ (X.presheaf.germ V _ hyV).hom.toAlgebra qq.asIdeal _ hLy b

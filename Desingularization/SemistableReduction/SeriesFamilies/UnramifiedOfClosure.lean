@@ -8,7 +8,7 @@ theorem formallyUnramified_of_closure_eq_top (u : R₀ →+* B) (ι : P →+* A�
     (hι : ι.FormallyUnramified) (hW : ∀ w ∈ W, ∃ e, u e * w = 1)
     (hP : ∀ p, ρ (ι p) ∈ Subring.closure (Set.range u ∪ W))
     (hgen : ∀ b, b ∈ Subring.closure (Set.range u ∪ W ∪ Set.range ρ)) : u.FormallyUnramified := by
-  letI := u.toAlgebra
+  let := u.toAlgebra
   show Algebra.FormallyUnramified R₀ B
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro D _ _ I hI g₁ g₂ he
@@ -26,9 +26,9 @@ theorem formallyUnramified_of_closure_eq_top (u : R₀ →+* B) (ι : P →+* A�
         _ = (g₁ (u e) * g₁ x) * g₂ x := by rw [h3]; ring
         _ = g₂ x := by rw [h1, one_mul]
   have hρ : ∀ a, g₁ (ρ a) = g₂ (ρ a) := by
-    letI : Algebra P A₀ := ι.toAlgebra
-    haveI : Algebra.FormallyUnramified P A₀ := hι
-    letI : Algebra P D := ((g₁.toRingHom.comp ρ).comp ι).toAlgebra
+    let : Algebra P A₀ := ι.toAlgebra
+    have : Algebra.FormallyUnramified P A₀ := hι
+    let : Algebra P D := ((g₁.toRingHom.comp ρ).comp ι).toAlgebra
     let f₁ : A₀ →ₐ[P] D := { (g₁.toRingHom.comp ρ) with commutes' := fun p => rfl }
     let f₂ : A₀ →ₐ[P] D := { (g₂.toRingHom.comp ρ) with
       commutes' := fun p => (hE (hP p) : g₁ (ρ (ι p)) = g₂ (ρ (ι p))).symm }
@@ -50,8 +50,8 @@ theorem finiteType_of_closure_eq_top (u : R₀ →+* B) (ι : P →+* A₀) (ρ 
     (hι : ι.FiniteType) (hWf : W.Finite)
     (hP : ∀ p, ρ (ι p) ∈ Subring.closure (Set.range u ∪ W))
     (hgen : ∀ b, b ∈ Subring.closure (Set.range u ∪ W ∪ Set.range ρ)) : u.FiniteType := by
-  letI := u.toAlgebra
-  letI : Algebra P A₀ := ι.toAlgebra
+  let := u.toAlgebra
+  let : Algebra P A₀ := ι.toAlgebra
   obtain ⟨s, hs⟩ := (hι : Algebra.FiniteType P A₀).out
   classical
   refine ⟨⟨hWf.toFinset ∪ s.image ρ, ?_⟩⟩
@@ -83,16 +83,16 @@ open scoped TensorProduct in
 theorem exists_sum_mul_eq_one_eq_of_formallyUnramified (ι : P →+* A₀) (hι : ι.FormallyUnramified) (hft : ι.FiniteType) :
     ∃ S : Finset (A₀ × A₀), (∑ x ∈ S, x.1 * x.2 = 1) ∧ ∀ {D : Type u} [CommRing D] [IsDomain D]
       (α β : A₀ →+* D), (∀ p, α (ι p) = β (ι p)) → (∑ x ∈ S, α x.1 * β x.2) ≠ 0 → α = β := by
-  letI : Algebra P A₀ := ι.toAlgebra
-  haveI : Algebra.FormallyUnramified P A₀ := hι
-  haveI : Algebra.FiniteType P A₀ := hft
+  let : Algebra P A₀ := ι.toAlgebra
+  have : Algebra.FormallyUnramified P A₀ := hι
+  have : Algebra.FiniteType P A₀ := hft
   obtain ⟨S, hS⟩ := TensorProduct.exists_finset (Algebra.FormallyUnramified.elem P A₀)
   refine ⟨S, ?_, ?_⟩
   · have := Algebra.FormallyUnramified.lmul_elem (R := P) (S := A₀)
     rw [hS, map_sum] at this
     simpa [Algebra.TensorProduct.lmul'_apply_tmul] using this
   · intro D _ _ α β hαβ hne
-    letI : Algebra P D := (α.comp ι).toAlgebra
+    let : Algebra P D := (α.comp ι).toAlgebra
     let αₐ : A₀ →ₐ[P] D := { α with commutes' := fun p => rfl }
     let βₐ : A₀ →ₐ[P] D := { β with commutes' := fun p => (hαβ p).symm }
     let φ := Algebra.TensorProduct.productMap αₐ βₐ

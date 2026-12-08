@@ -27,8 +27,8 @@ theorem mem_closure_of_mem_maxHomogeneousSubideal (hG : GradingProperties k) {j 
       letI : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA; (P.homogeneousCore (LexGrading.lexGrading G A)).toIdeal)) :
     (z : K) ∈ AddSubmonoid.closure {x | x ∈ A ∧ Q x ∧ ∃ l, x ∈ G.pc l} := by
   classical
-  letI : DecidableEq (Lex (Fin j → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
-  letI : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA
+  let : DecidableEq (Lex (Fin j → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
+  let : GradedRing (LexGrading.lexGrading G A) := gradedRingOfIsHomogeneous hG G hA
   have hhom := (P.homogeneousCore (LexGrading.lexGrading G A)).isHomogeneous
   have e := DirectSum.sum_support_decompose (LexGrading.lexGrading G A) z
   have e' : (z : K) = ∑ i ∈ (DirectSum.decompose (LexGrading.lexGrading G A) z).support,

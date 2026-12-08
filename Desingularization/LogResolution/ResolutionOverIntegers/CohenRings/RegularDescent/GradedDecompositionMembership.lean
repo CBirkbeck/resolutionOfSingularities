@@ -46,7 +46,7 @@ theorem sub_sum_pow_mul_monomial_not_mem (mm : Ideal A) [mm.IsPrime] (hmm : mm.I
     s ^ p * ν - ∑ a, g a ^ p * NilpotentLifting.monomial h a ∉ mm := by
   classical
   intro hE
-  haveI : CharP (A ⧸ mm) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (by
+  have : CharP (A ⧸ mm) p := (CharP.charP_iff_prime_eq_zero hp.out).2 (by
     rw [← map_natCast (Ideal.Quotient.mk mm), Ideal.Quotient.eq_zero_iff_mem]; exact hp0)
   obtain ⟨l0, hl0⟩ := exists_decompose_not_mem 𝒜 hs
   set E' : A := (∑ l ∈ (decompose 𝒜 s).support, (decompose 𝒜 s l : A) ^ p * ν) -

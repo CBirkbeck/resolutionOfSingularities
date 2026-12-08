@@ -49,8 +49,8 @@ theorem isLogChart_cubeBase [Desingularization.LogResolution.FFiniteCharPos k] (
           Fintype.prod_eq_single b (fun b' hb' => by simp [Pi.single_apply, hb'])]
         simp
   have hdeg' : HasPDegree (ringExpChar K') K' (r + m + c + d) := by
-    haveI : Algebra.EssFiniteType k K := essFiniteType_of_fg_of_isFractionSubalgebra hch.1 hch.2.1
-    haveI : Algebra.EssFiniteType k K' := essFiniteType_of_fg_of_isFractionSubalgebra hch'.1 hch'.2.1
+    have : Algebra.EssFiniteType k K := essFiniteType_of_fg_of_isFractionSubalgebra hch.1 hch.2.1
+    have : Algebra.EssFiniteType k K' := essFiniteType_of_fg_of_isFractionSubalgebra hch'.1 hch'.2.1
     have e1 : Algebra.trdeg k K' = ((m : ℕ) : Cardinal.{u}) + Algebra.trdeg k K := by
       rw [Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CubeLogSubmersiveOfLogSubmersive.trdeg_eq_add_card_of_algebraicIndependent i v hv hgen, add_comm, Fintype.card_fin]
     have h1 := ((pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (K := K') (K' := K) (n := r + c + d) e1).2 hdeg

@@ -102,7 +102,7 @@ theorem isUnit_quotient_mk_iff (I : Ideal A) (hI : I ≤ maximalIdeal A) (y : A)
 
 omit [IsNoetherianRing A] in
 theorem isLocalRing_quotient (I : Ideal A) (hI : I ≤ maximalIdeal A) : IsLocalRing (A ⧸ I) := by
-  haveI : Nontrivial (A ⧸ I) :=
+  have : Nontrivial (A ⧸ I) :=
     Ideal.Quotient.nontrivial_iff.2 (ne_top_of_le_ne_top (maximalIdeal.isMaximal A).ne_top hI)
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
 
@@ -110,17 +110,17 @@ theorem ringKrullDim_quotient_eq_of_map_maximalIdeal_eq (hDF : RingKrullDimEqAdd
     (hm : (maximalIdeal A).map f = maximalIdeal B) (J : Ideal A) (hJ : J ≤ maximalIdeal A) :
     ringKrullDim (A ⧸ J) = ringKrullDim (B ⧸ J.map f) := by
   have hJB : J.map f ≤ maximalIdeal B := (Ideal.map_mono hJ).trans hm.le
-  haveI := isLocalRing_quotient J hJ
-  haveI := isLocalRing_quotient (J.map f) hJB
+  have := isLocalRing_quotient J hJ
+  have := isLocalRing_quotient (J.map f) hJB
   let g : A ⧸ J →+* B ⧸ J.map f := Ideal.quotientMap (J.map f) f Ideal.le_comap_map
-  haveI : IsLocalHom g := by
+  have : IsLocalHom g := by
     refine ⟨fun a ha => ?_⟩
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
     have h1 : g (Ideal.Quotient.mk J x) = Ideal.Quotient.mk _ (f x) := Ideal.quotientMap_mk
     rw [h1, isUnit_quotient_mk_iff _ hJB] at ha
     exact (isUnit_quotient_mk_iff J hJ x).2 ((isUnit_map_iff f x).1 ha)
   have hg : g.Flat := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.FaceRetraction.flat_quotientMap_map f J hf
-  haveI : IsLocalHom (Ideal.Quotient.mk J) := ⟨fun a ha => (isUnit_quotient_mk_iff J hJ a).1 ha⟩
+  have : IsLocalHom (Ideal.Quotient.mk J) := ⟨fun a ha => (isUnit_quotient_mk_iff J hJ a).1 ha⟩
   have hmg : (maximalIdeal (A ⧸ J)).map g = maximalIdeal (B ⧸ J.map f) := by
     refine le_antisymm (map_maximalIdeal_le g) ?_
     intro o ho

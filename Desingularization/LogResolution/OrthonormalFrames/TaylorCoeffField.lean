@@ -151,7 +151,7 @@ theorem exists_bigIsometricExtension_ringEquiv (hBE : ExistsBigIsometricExtensio
     ∃ (E : BigIsometricExtension k P) (jj : H →+* E.Q) (γ : E.Q ≃+* E.Q), IsIsometric jj ∧ IsIsometric γ ∧
       (∀ x : P, E.i x = jj (T₁ (G.ψ (algebraMap P G.O x)))) ∧
       ∀ x : Y.T.K', γ (E.i x) = jj (T₁ (compTaylorHom Y G x)) := by
-  letI alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
+  let alg : Algebra k H := (((T₁.comp G.ψ).comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
   obtain ⟨Q, nfQ, umQ, algQ, jj, hbigQ, hisoJ, hcard⟩ := hBE H (fun c hc => by
       rw [RingHom.algebraMap_toAlgebra]
       simp only [RingHom.comp_apply]

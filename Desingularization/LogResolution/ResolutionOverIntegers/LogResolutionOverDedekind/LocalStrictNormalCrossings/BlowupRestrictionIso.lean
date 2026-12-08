@@ -20,8 +20,8 @@ theorem isLocallyGeneratedByNonZeroDivisor_comap {X W : Scheme.{u}} [IsIntegral 
   let a := (f.appLE U.1 V hle).hom s
   have hid : (I.comap f).ideal ⟨V, hV⟩ = Ideal.span {a} := by
     rw [Scheme.IdealSheafData.comap_ideal_eq_span_image I f U ⟨V, hV⟩ hle {s} hIU, Set.image_singleton]
-  haveI : Nonempty U.1 := ⟨⟨f.base w, hxU⟩⟩
-  haveI : Nonempty V := ⟨⟨w, hwV⟩⟩
+  have : Nonempty U.1 := ⟨⟨f.base w, hxU⟩⟩
+  have : Nonempty V := ⟨⟨w, hwV⟩⟩
   have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
   have hbo : (X.basicOpen s : Set X).Nonempty := by
     rw [Set.nonempty_iff_ne_empty]
@@ -61,7 +61,7 @@ theorem exists_preimage_of_isIso_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (U : 
 theorem preimage_nonempty_of_isBlowupAlongIdealSheaf {X X₁ : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (π : X₁ ⟶ X)
     (J : X.IdealSheafData) (hπ : Desingularization.Blowup.IsBlowupAlongIdealSheaf π J) (hJ : (J.support : Set X) ≠ Set.univ)
     (V : X.Opens) (hV : (V : Set X).Nonempty) : ((π ⁻¹ᵁ V : X₁.Opens) : Set X₁).Nonempty := by
-  haveI := Desingularization.Blowup.blowupIsIsoOffCenter X X₁ π J hπ
+  have := Desingularization.Blowup.blowupIsIsoOffCenter X X₁ π J hπ
   have hne : ((J.support.compl : X.Opens) : Set X).Nonempty := by
     by_contra hc
     rw [Set.not_nonempty_iff_eq_empty] at hc

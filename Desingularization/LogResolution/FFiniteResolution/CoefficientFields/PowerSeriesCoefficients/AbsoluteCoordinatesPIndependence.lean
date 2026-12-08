@@ -217,7 +217,7 @@ theorem fieldConditions_hold : FieldConditionsForAllStates.{u} p := by
     rw [hTq]
     exact isIntegral_algebraMap (x := (⟨_, hmem⟩ : L0))
   set E : IntermediateField L0 Ω := IntermediateField.adjoin L0 {shiftedCoord σ.toUniformizationState rc} with hEdef
-  haveI : FiniteDimensional L0 E := IntermediateField.adjoin.finiteDimensional hT1int
+  have : FiniteDimensional L0 E := IntermediateField.adjoin.finiteDimensional hT1int
   have hL0l : L0 ≤ (imageAdjoinField σ.toUniformizationState rc).toSubfield :=
     Subfield.closure_le.2 (by rintro _ ⟨g, rfl⟩; exact substitution_mem_imageAdjoinField _ rc g)
   have hEl : E.toSubfield = (imageAdjoinField σ.toUniformizationState rc).toSubfield := by
@@ -245,8 +245,8 @@ theorem fieldConditions_hold : FieldConditionsForAllStates.{u} p := by
         exact hL0E _ (Subfield.subset_closure ⟨g, rfl⟩)
       · exact hL0E _ (Subfield.subset_closure ⟨g, rfl⟩)
       · exact Subfield.subset_closure (Or.inr hx)
-  haveI : CharP L0 p := L0.subtype.charP L0.subtype.injective p
-  haveI : CharP E p := (algebraMap E Ω).charP (algebraMap E Ω).injective p
+  have : CharP L0 p := L0.subtype.charP L0.subtype.injective p
+  have : CharP E p := (algebraMap E Ω).charP (algebraMap E Ω).injective p
   have hEp : PBasisAndFrobeniusFiniteness.HasPDegree p E j0 := Desingularization.LogResolution.PBasisDegree.PDegree.hasPDegree_of_finiteDimensional p (K := L0) (M := E) j0 hL0p
   have hback : ∀ z : Ω, z ∈ (imageAdjoinField σ.toUniformizationState rc).toSubfield → z ∈ E := fun z hz => by
     rw [← hEl] at hz
@@ -345,10 +345,10 @@ theorem fieldConditions_hold : FieldConditionsForAllStates.{u} p := by
   have hinj : Function.Injective rc.sig :=
     injective_of_linearIndependent_pMonomial w rc.Sp.ambientSubring (fun x hx => valuation_le_one_of_mem_ambientSubring rc.Sp hx) rc.sig tS hS hind (w rc.δ₀) hδ hE
   have hvff := isRankOneFunctionFieldValuation_of_injective σ j a rc hH.2.2.1.1 hH.2.2.1.2 hE hinj
-  haveI : Algebra.EssFiniteType (groundImage σ.toUniformizationState rc) (imageAdjoinField σ.toUniformizationState rc) := hvff.1
-  haveI : CharP (groundImage σ.toUniformizationState rc) p :=
+  have : Algebra.EssFiniteType (groundImage σ.toUniformizationState rc) (imageAdjoinField σ.toUniformizationState rc) := hvff.1
+  have : CharP (groundImage σ.toUniformizationState rc) p :=
     (groundImage σ.toUniformizationState rc).subtype.charP (groundImage σ.toUniformizationState rc).subtype.injective p
-  haveI : CharP (imageAdjoinField σ.toUniformizationState rc) p :=
+  have : CharP (imageAdjoinField σ.toUniformizationState rc) p :=
     (algebraMap (imageAdjoinField σ.toUniformizationState rc) Ω).charP (algebraMap (imageAdjoinField σ.toUniformizationState rc) Ω).injective p
   have hke : PBasisAndFrobeniusFiniteness.HasPDegree p (groundImage σ.toUniformizationState rc) e :=
     hasPDegree_of_ringEquiv (groundHom σ.toUniformizationState rc).rangeRestrictFieldEquiv he

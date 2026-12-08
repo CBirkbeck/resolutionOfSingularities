@@ -10,8 +10,8 @@ theorem trdeg_residueField_eq_of_localizationAt (A : Subalgebra Λ L) (hA : Desi
     (ρ : localizationAt A P →ₐ[Λ] K') (hker : ∀ x : localizationAt A P, ρ x = 0 ↔ ¬ IsUnitIn (localizationAt A P) (x : L))
     (hsurj : Function.Surjective ρ) (f : L) (hf0 : f ≠ 0) (hmax : nonUnitsIn (localizationAt A P) = spanIn (localizationAt A P) {f})
     (n : ℕ) (htr : Algebra.trdeg Λ L = n + 1) : Algebra.trdeg Λ K' = n := by
-  letI := FractionRing.liftAlgebra Λ L
-  letI := FractionRing.liftAlgebra Λ K'
+  let := FractionRing.liftAlgebra Λ L
+  let := FractionRing.liftAlgebra Λ K'
   set B := Algebra.adjoin (FractionRing Λ) (A : Set L) with hBdef
   have hAB : ∀ x ∈ A, x ∈ B := fun x hx => Algebra.subset_adjoin hx
   have hBη : ∀ x ∈ B, x ∈ localizationAt A P := mem_of_mem_adjoin_fractionRing hker (fun x hx => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P hx)

@@ -162,7 +162,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.UnitBallPoints.eq_of_isCenter_of_isCenter (hC : UntiltFieldIsValued Vp) {W : PointSpace k K} (hW : IsNormalVariety W) (P : UntiltPoint Vp k K tt)
     {R R' : Subalgebra k K} (hR : R ∈ W) (hR' : R' ∈ W) (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R)
     (c' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R') : R = R' := by
-  haveI := isLocalRing_unitBall hC P
+  have := isLocalRing_unitBall hC P
   exact eq_of_dominates_of_dominates hW hR hR' (unitBall_dominates_of_isCenter hC P c) (unitBall_dominates_of_isCenter hC P c')
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.UnitBallPoints.isCenter_of_dominates (P : UntiltPoint Vp k K tt) {R R₀ : Subalgebra k K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R)

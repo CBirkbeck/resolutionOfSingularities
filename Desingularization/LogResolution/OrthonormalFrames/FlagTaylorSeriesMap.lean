@@ -118,8 +118,8 @@ lemma pointEmbedding_mem_completedFirstVarsField (h : S₀.M) : L.η h ∈ L.KKj
 
 theorem flagTaylor_pointEmbedding_eq_seriesMap [hp : Fact p.Prime] [CharP k p] (hac : IsAlgClosed P) (Y : TaylorData L) (h : S₀.M)
     (h' : Y.S.M) (hh' : (h' : K) = h) : Y.tayj ⟨L.η h, pointEmbedding_mem_completedFirstVarsField h⟩ = Y.S.Φ h' := by
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
   have hac' : ∀ (N : ℕ) (x : P), ∃ y : P, y ^ p ^ N = x := fun N x =>
     IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.out.pos N)
   have hTX : ∀ m, Y.tayj ⟨L.ξ ⟨X m, (L.O_eq _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)⟩, L.O_le _⟩ =

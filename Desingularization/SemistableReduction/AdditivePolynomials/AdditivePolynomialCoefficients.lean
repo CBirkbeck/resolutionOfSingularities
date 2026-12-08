@@ -33,7 +33,7 @@ theorem exists_eq_prime_pow_of_add_one_pow (hp : p.Prime) [CharP κ p] :
   have hlt : k' < p * k' := by
     have : 1 * k' < p * k' := Nat.mul_lt_mul_of_pos_right hp1 (Nat.pos_of_ne_zero hk'0)
     simpa using this
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have e1 : (X + 1 : κ[X]) ^ (p * k') = expand κ p ((X + 1) ^ k') := by
     rw [pow_mul, add_pow_char, one_pow, map_pow, map_add, expand_X, map_one]
   have e2 : (X ^ (p * k') + 1 : κ[X]) = expand κ p (X ^ k' + 1) := by

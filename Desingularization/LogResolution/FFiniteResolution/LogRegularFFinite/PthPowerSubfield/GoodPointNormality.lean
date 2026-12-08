@@ -224,8 +224,8 @@ theorem goodPointIsNormalOfFG_of_charP (k : Type u) [Field k] [Desingularization
 
 theorem goodPointIsNormalOfFG_of_fFiniteCharPos (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k] : GoodPointIsNormalOfFG k := by
   have h := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨h.1⟩
-  haveI : CharP k (ringExpChar k) := h.2
+  have : Fact (ringExpChar k).Prime := ⟨h.1⟩
+  have : CharP k (ringExpChar k) := h.2
   exact goodPointIsNormalOfFG_of_charP k (ringExpChar k)
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite

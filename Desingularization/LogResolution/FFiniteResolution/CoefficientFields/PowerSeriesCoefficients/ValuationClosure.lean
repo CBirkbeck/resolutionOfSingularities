@@ -642,7 +642,7 @@ theorem isClosedForValuation_span (hΩ : ThickLocalUniformization.IsCompleteValu
     (v : ι → Ω) : IsClosedForValuation w (Submodule.span K (Set.range v) : Set Ω) := by
   obtain ⟨b, hbs, hspan, hli⟩ := exists_linearIndependent K (Set.range v)
   have hfin : b.Finite := (Set.finite_range v).subset hbs
-  haveI := hfin.fintype
+  have := hfin.fintype
   set e := Fintype.equivFin b
   have hli' : LinearIndependent K (fun i => ((e.symm i : b) : Ω)) := hli.comp e.symm e.symm.injective
   have hr : Set.range (fun i => ((e.symm i : b) : Ω)) = b := by

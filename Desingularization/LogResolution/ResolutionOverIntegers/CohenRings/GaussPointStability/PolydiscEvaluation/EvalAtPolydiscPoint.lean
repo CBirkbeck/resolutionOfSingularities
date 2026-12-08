@@ -9,7 +9,7 @@ universe u
 
 theorem existsEvalAtPolydiscPoint (k : Type u) [CommRing k] [IsLocalRing k] : ExistsEvalAtPolydiscPoint k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red e₀ mt s₀ t₀ φ₀ _ _ _ F₀ N l X' _ P _ S q hq ξ hξ hΦ
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
   obtain ⟨φS, hφS⟩ : ∃ φS : S.c.S →+* UntiltField V ξ,
       ∀ s, φS s = algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ (q.2.1 (S.J s))) :=
     ⟨(algebraMap (UntiltRing V ξ) (UntiltField V ξ)).comp ((Ideal.Quotient.mk _).comp (q.2.1.toRingHom.comp S.J)),

@@ -9,7 +9,7 @@ namespace MiracleFlatness
 
 theorem maximalIdeal_quotient {A : Type*} [CommRing A] [IsLocalRing A] (K : Ideal A) (hK : K ≤ maximalIdeal A) :
     letI := isLocalRing_quotient_of_le_maximalIdeal K hK; maximalIdeal (A ⧸ K) = (maximalIdeal A).map (Ideal.Quotient.mk K) := by
-  letI := isLocalRing_quotient_of_le_maximalIdeal K hK
+  let := isLocalRing_quotient_of_le_maximalIdeal K hK
   ext y
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective y
   constructor
@@ -32,7 +32,7 @@ theorem flat_of_maximalIdeal_eq_ofList_of_isWeaklyRegular (hLC : LocalFlatnessCr
     intro A _ _ _ B _ _ _ _ _ xs hl hmax _ _
     obtain rfl := List.length_eq_zero_iff.1 hl
     rw [Ideal.ofList_nil] at hmax
-    letI := (IsLocalRing.isField_iff_maximalIdeal_eq.2 hmax).toField
+    let := (IsLocalRing.isField_iff_maximalIdeal_eq.2 hmax).toField
     exact Module.Flat.of_free
   | succ n ih =>
     intro A _ _ _ B _ _ _ _ _ xs hl hmax hA hB
@@ -46,9 +46,9 @@ theorem flat_of_maximalIdeal_eq_ofList_of_isWeaklyRegular (hLC : LocalFlatnessCr
     have hI : I ≤ maximalIdeal A := (Ideal.span_singleton_le_iff_mem _).2 hxm
     set K := I.map (algebraMap A B) with hKdef
     have hK : K ≤ maximalIdeal B := Ideal.map_le_iff_le_comap.2 (fun a ha => map_nonunit _ a (hI ha))
-    letI := isLocalRing_quotient_of_le_maximalIdeal I hI
-    letI := isLocalRing_quotient_of_le_maximalIdeal K hK
-    haveI : IsLocalHom (algebraMap (A ⧸ I) (B ⧸ K)) := by
+    let := isLocalRing_quotient_of_le_maximalIdeal I hI
+    let := isLocalRing_quotient_of_le_maximalIdeal K hK
+    have : IsLocalHom (algebraMap (A ⧸ I) (B ⧸ K)) := by
       refine ⟨fun c hc => ?_⟩
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective c
       rw [Ideal.Quotient.algebraMap_quotient_map_quotient] at hc
@@ -90,7 +90,7 @@ theorem flat_of_maximalIdeal_eq_ofList_of_isWeaklyRegular (hLC : LocalFlatnessCr
       rw [maximalIdeal_quotient I hI, hmax, Ideal.map_ofList, List.map_cons, Ideal.ofList_cons]
       have : mkA x = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self x)
       rw [this, Ideal.span_singleton_eq_bot.2 rfl, bot_sup_eq]
-    haveI := ih (A ⧸ I) (B ⧸ K) (rest.map mkA) (by simp at hl ⊢; omega) hmax' hrA' hrB'
+    have := ih (A ⧸ I) (B ⧸ K) (rest.map mkA) (by simp at hl ⊢; omega) hmax' hrA' hrB'
     exact flat_of_flat_quotient_span_singleton hLC x hxA hxB (map_nonunit _ x hxm) this
 
 end MiracleFlatness

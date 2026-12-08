@@ -48,8 +48,8 @@ theorem existsDescentChartOfLaterExtension_of_genericShift
     exact ChartPushDown.existsDynamics
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y hv ha
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     have hw := ChartSubring.normValuation_algebraMap_eq_one hB
     exact Specialization.existsSpecializationAndChart_of_existsSpecializationChart (henselianValuesMemHenselization_of_isAlgClosed hw)
       (Specialization.existsSpecializationChart_of_existsChartPushDown ha (NormValuationDescent.chartHenselizationClosed_normValuation hw) existsSpecialization existsSpecializationPreservingNorms ChartPushDown.existsChartPushDown
@@ -57,8 +57,8 @@ theorem existsDescentChartOfLaterExtension_of_genericShift
           (hMapsBallInto k κ p hinf K N a n FF nA ℓA X Y hv ha) (hUnderStanding k κ p hinf K N a n FF nA ℓA X Y hv ha)))
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y hv ha
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     have hw := ChartSubring.normValuation_algebraMap_eq_one hB
     exact StableToricRefinement.existsStableToricRefinement_of_ballBound_families_tori (NormValuationDescent.existsStableToricRefinementOfBallBound_normValuation hw (pointsExtendToHenselization hw)) (hBform k κ p hinf K N a n FF nA ℓA X Y hv ha)
       (StableToricRefinement.ballNormTransferTori_of_baseParamGenericAtId StableToricRefinement.baseParamGenericAtId)
@@ -66,23 +66,23 @@ theorem existsDescentChartOfLaterExtension_of_genericShift
     exact StableToricRefinement.baseParamGenericAtId Z
   · intro k κ _ _ _ _ _ p _ _ hinf
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact pointsExtendToHenselization (ChartSubring.normValuation_algebraMap_eq_one hB)
   · intro k κ _ _ _ _ _ p _ _ hinf
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact pointsExtendToToricRefinement_of_perfectBaseField (ChartSubring.normValuation_algebraMap_eq_one hB)
   · intro k κ _ _ _ _ _ p _ _ hinf
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact stabilityCriteriaHold_of_valuation_algebraMap_eq_one (ChartSubring.normValuation_algebraMap_eq_one hB)
   · intro k κ _ _ _ _ _ p _ _ hinf
     obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact existsProductChart (ChartSubring.normValuation_algebraMap_eq_one hB)
 
 theorem existsDescentChartOfLaterExtension_of_thetaCommutes
@@ -141,8 +141,8 @@ theorem existsDescentChartOfLaterExtension_of_thetaInv
   refine existsDescentChartOfLaterExtension_of_thetaCommutes ?_ hAi hB hB' hBform ?_
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y hv ha
     obtain ⟨hBg, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact EquivariantActions.thetaCommutesWithPoint_of_henselianValuesMemHenselization (henselianValuesMemHenselization_of_isAlgClosed (ChartSubring.normValuation_algebraMap_eq_one hBg))
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y _ _
     exact EquivariantActions.existsProductChartOfMonomials

@@ -39,8 +39,8 @@ theorem algebraMap_mem_topologicalClosureAlgebraicClosure (c : C) : j (algebraMa
 theorem mem_topologicalClosureAlgebraicClosure_of_isAlgebraic (a : N) (ha : IsAlgebraic C a) : j a ∈ topologicalClosureAlgebraicClosure (C := C) j := by
   apply relativeAlgebraicClosure_le_topologicalClosureAlgebraicClosure
   rw [mem_relativeAlgebraicClosure_iff]
-  letI := algebraOfEmbedding (C := C) j
-  letI : Algebra N Nh := j.toAlgebra
+  let := algebraOfEmbedding (C := C) j
+  let : Algebra N Nh := j.toAlgebra
   have : IsScalarTower C N Nh := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact (ha.algebraMap : IsAlgebraic C (algebraMap N Nh a))
 
@@ -60,9 +60,9 @@ theorem isCompleteAlgClosedBase_topologicalClosureAlgebraicClosure (p : ℕ) [Fa
     exact ⟨⟨_, algebraMap_mem_topologicalClosureAlgebraicClosure j c⟩, (hnorm c).trans hc⟩
   refine ⟨hcpl, inferInstance, ?_, inferInstance, honto'⟩
   obtain ⟨t, ht⟩ := honto' 2 (by norm_num)
-  letI : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
     NontriviallyNormedField.ofNormNeOne ⟨t, by rintro rfl; simp at ht, by rw [ht]; norm_num⟩
-  letI : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
     (Subfield.inclusion (relativeAlgebraicClosure_le_topologicalClosureAlgebraicClosure (C := C) j)).toAlgebra
   have hL0 : IsAlgClosed (relativeAlgebraicClosure (C := C) j) :=
     (inferInstance : IsAlgClosure C (algebraicClosure C Nh)).isAlgClosed

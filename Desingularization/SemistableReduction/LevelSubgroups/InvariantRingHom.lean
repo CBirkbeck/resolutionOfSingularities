@@ -31,8 +31,8 @@ theorem exists_invariant_ringHom_of_sumOverAutomorphisms_eq_one (hUU : Desingula
     (hχ : sumOverAutomorphisms U E hE χ = 1) : ∃ φ : U.K' →+* U.AA, (∀ δ ∈ E, ∀ g, δ (φ g) = φ g) ∧
       ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ g : U.K', ‖(φ g : P) - g‖ ≤ c * ‖(g : P)‖ := by
   classical
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete U.big.sph
-  haveI : CompleteSpace U.AA := U.aff.2.1.completeSpace_coe
+  have : CompleteSpace P := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete U.big.sph
+  have : CompleteSpace U.AA := U.aff.2.1.completeSpace_coe
   obtain ⟨c, hc0, hc1, hc⟩ := exists_uniform_bound_of_isCloseToIdentityOnBaseField U (automorphismFinset U E hE) (fun δ hδ => hm δ ((mem_automorphismFinset U E hE).1 hδ))
   have hι0 : ∀ x, ‖ofBaseFieldHom U x‖ ≤ ‖x‖ := fun x => le_rfl
   obtain ⟨-, hdisp⟩ := hUU ↥U.K' (Fin j) U.u U.opb ↥U.AA (ofBaseFieldHom U) hι0

@@ -87,7 +87,7 @@ theorem exists_eq_pow_char_of_apply_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p]
     rw [map_zero]
     simp only [map_sub, map_mul]
     linear_combination (aeval (S : Ω) Q) * h2 - (aeval (S : Ω) (derivative Q)) * hPa
-  haveI : CharP C p := charP_of_injective_algebraMap (algebraMap k C).injective p
+  have : CharP C p := charP_of_injective_algebraMap (algebraMap k C).injective p
   obtain ⟨m, rfl⟩ : ∃ m, p = m + 2 := ⟨p - 2, by have := (Fact.out : p.Prime).two_le; omega⟩
   set R := P * Q ^ (m + 1)
   have hQ0 : Q ≠ 0 := fun h => hq (by rw [h, map_zero])
@@ -121,7 +121,7 @@ theorem isSeparable_of_apply_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] (C F :
     IsSeparable (C ⊔ k⟮(S : Ω)⟯ : IntermediateField k Ω) (T : Ω) := by
   set K : IntermediateField k Ω := C ⊔ k⟮(S : Ω)⟯
   have hKF : K ≤ F := sup_le hCF (adjoin_simple_le_iff.2 S.2)
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   by_contra hns
   set m := minpoly K (T : Ω)

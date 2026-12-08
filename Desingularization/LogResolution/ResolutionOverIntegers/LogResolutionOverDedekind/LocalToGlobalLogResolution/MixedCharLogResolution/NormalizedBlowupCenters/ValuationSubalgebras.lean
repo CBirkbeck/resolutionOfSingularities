@@ -88,7 +88,7 @@ theorem isIntegral_iff_forall_isValuationSubalgebra {A : Subalgebra k K} {x : K}
     IsIntegral A x ↔ ∀ O, IsValuationSubalgebra O → A ≤ O → x ∈ O := by
   constructor
   · intro hx O hO hAO
-    letI : Algebra A O := (Subalgebra.inclusion hAO).toRingHom.toAlgebra
+    let : Algebra A O := (Subalgebra.inclusion hAO).toRingHom.toAlgebra
     have : IsScalarTower A O K := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact isNormal_of_isValuationSubalgebra hO x hx.tower_top
   · intro h

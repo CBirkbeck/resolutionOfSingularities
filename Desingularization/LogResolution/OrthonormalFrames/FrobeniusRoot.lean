@@ -66,7 +66,7 @@ noncomputable def frobeniusRootHom : O →+* Q where
       rw [ZeroMemClass.coe_zero, zero_pow (pow_pos hp.out.pos _).ne',
         ← MvPowerSeries.substAlgHom_apply (hasSubst_of_isCoeffwiseInjectiveSubst hc), map_zero]), map_zero, zero_pow (pow_pos hp.out.pos _).ne']
   map_add' f f' := by
-    haveI := charP_polydiscSeries (n := n) (P := P) (p := p)
+    have := charP_polydiscSeries (n := n) (P := P) (p := p)
     apply eq_of_pow_char_pow_eq e
     rw [add_pow_char_pow, frobeniusRoot_pow_eq_of_pow_eq_subst hO hc e hroot ξ (f + f') (frobeniusPreimage hO e hroot f + frobeniusPreimage hO e hroot f') (by
       rw [AddMemClass.coe_add, AddMemClass.coe_add, subst_add (hasSubst_of_isCoeffwiseInjectiveSubst hc), ← pow_eq_subst_frobeniusPreimage, ← pow_eq_subst_frobeniusPreimage,

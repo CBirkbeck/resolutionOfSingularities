@@ -68,7 +68,7 @@ theorem artinSchreier_add_C_sub_constantCoeff {π y₀ : P} {H y : PowerSeries P
     (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) ^ p -
       PowerSeries.C (π ^ (p - 1)) * (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) = H ∧
     PowerSeries.constantCoeff (y + PowerSeries.C (y₀ - PowerSeries.constantCoeff y)) = y₀ := by
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   refine ⟨?_, by simp⟩
   have h0 := congrArg PowerSeries.constantCoeff hy
   simp only [map_sub, map_pow, map_mul, PowerSeries.constantCoeff_C] at h0

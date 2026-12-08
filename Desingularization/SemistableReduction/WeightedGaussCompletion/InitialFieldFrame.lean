@@ -109,7 +109,7 @@ noncomputable def reductionSetup (z : Fin j → Y.T.K')
   K' := Y.T.K'
   L := η.fieldRange.toSubfield
   cpl := by
-    haveI := completeSpace_of_sphericallyComplete Y.T.sph
+    have := completeSpace_of_sphericallyComplete Y.T.sph
     exact completeSpace_coe_iff_isComplete.1 inferInstance
   F := Δ.Fr
   sph := sphericallyComplete_perfectSubfield Y F Δ

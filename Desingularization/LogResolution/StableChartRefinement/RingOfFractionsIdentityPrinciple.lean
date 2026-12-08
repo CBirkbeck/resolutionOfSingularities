@@ -55,7 +55,7 @@ theorem hasIdentityPrinciple_of_isRingOfFractionsIn [Desingularization.LogResolu
   have hAMemAdjoin : ∀ x ∈ A, x ∈ adjoinTuple L d := fun x hx' => by
     obtain ⟨b, hb, hb0, -, hxb⟩ := hA.2 x hx'
     rw [← mul_div_cancel_right₀ x hb0]; exact div_mem (hBE _ hxb) (hBE _ hb)
-  haveI : CharP (adjoinTuple L d) p := (RingHom.charP_iff_charP (adjoinTuple L d).val.toRingHom p).2 inferInstance
+  have : CharP (adjoinTuple L d) p := (RingHom.charP_iff_charP (adjoinTuple L d).val.toRingHom p).2 inferInstance
   let R : Subring (adjoinTuple L d) := A.toSubring.comap ((adjoinTuple L d).val : adjoinTuple L d →+* Ω)
   have hRA : R.map ((adjoinTuple L d).val : adjoinTuple L d →+* Ω) = A.toSubring := by
     ext x

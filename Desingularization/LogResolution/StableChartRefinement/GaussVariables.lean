@@ -38,7 +38,7 @@ theorem numMonomialCoords_pos_of_norm_lt_one {L : IntermediateField k Ω} (C : V
     rw [← Subfield.map_bot (algebraMap k Ω)]; exact ⟨c, Desingularization.LogResolution.IsPerfectPrimeField.prime c, rfl⟩
   obtain ⟨n, hn, α, h⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot hk C f hf h0
   refine Nat.pos_of_ne_zero fun hr => ?_
-  haveI : IsEmpty (Fin C.r) := by rw [hr]; infer_instance
+  have : IsEmpty (Fin C.r) := by rw [hr]; infer_instance
   rw [laurentMonomial, Fintype.prod_empty, map_one] at h
   exact absurd h (pow_lt_one₀ zero_le (show normValuation Ω f < 1 from NNReal.coe_lt_one.1 h1) hn.ne').ne
 

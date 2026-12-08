@@ -195,7 +195,7 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
       rw [hH, ← Finset.mul_prod_erase _ _ (Finset.mem_univ I), e I, ← mul_assoc, div_mul_cancel₀ _ h0]
       exact mul_mem (hn I) (prod_mem fun J _ => hh J)
     choose P hP hd using fun I => hcong _ (hgB I)
-    haveI : CharP l (ringExpChar Ω) := (RingHom.charP_iff_charP l.val.toRingHom (ringExpChar Ω)).2 inferInstance
+    have : CharP l (ringExpChar Ω) := (RingHom.charP_iff_charP l.val.toRingHom (ringExpChar Ω)).2 inferInstance
     let b : (Fin C.s → Fin (ringExpChar Ω)) → l := fun I =>
       ⟨pMonomial (ringExpChar Ω) C.W I, C.mem_of_mem_centerRing (prod_mem fun j _ => pow_mem (C.W_mem j) _)⟩
     let Q : MvPolynomial (Fin N) l := ∑ t : (Fin C.s → Fin (ringExpChar Ω)) × (Fin N → Fin (ringExpChar Ω)),

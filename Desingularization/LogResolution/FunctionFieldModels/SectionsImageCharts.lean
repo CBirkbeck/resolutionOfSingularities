@@ -80,8 +80,8 @@ theorem sectionsToField_structureMorphism_algebraMap (U : S.Opens) (hη : generi
   rfl
 
 theorem isIntegral_of_le {A B : Subalgebra k K} (h : A ≤ B) {z : K} (hz : IsIntegral A z) : IsIntegral B z := by
-  letI : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra A B := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : IsScalarTower A B K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   exact hz.tower_top
 
 theorem isAffineChart_sectionsImage {U : S.Opens} (hU : IsAffineOpen U) (hη : genericPoint S ∈ U)
@@ -94,8 +94,8 @@ theorem isAffineChart_sectionsImage {U : S.Opens} (hU : IsAffineOpen U) (hη : g
       ⟨(Scheme.ΓSpecIso (CommRingCat.of k)).hom.hom t, by
         rw [← CommRingCat.comp_apply, Iso.hom_inv_id]; rfl⟩
     have hι : ι.FiniteType := hft.comp (RingHom.FiniteType.of_surjective _ hsurj)
-    letI : Algebra k Γ(S, U) := ι.toAlgebra
-    haveI : Algebra.FiniteType k Γ(S, U) := hι
+    let : Algebra k Γ(S, U) := ι.toAlgebra
+    have : Algebra.FiniteType k Γ(S, U) := hι
     let f : Γ(S, U) →ₐ[k] K := { sectionsToField M U hη with commutes' := fun c => sectionsToField_structureMorphism_algebraMap M U hη c }
     have hA : sectionsImage M U hη = f.range := by ext z; exact Iff.rfl
     rw [hA, ← Algebra.map_top]

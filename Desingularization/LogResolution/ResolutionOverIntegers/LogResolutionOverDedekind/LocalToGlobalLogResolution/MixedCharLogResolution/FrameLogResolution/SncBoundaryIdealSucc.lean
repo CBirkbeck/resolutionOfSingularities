@@ -70,7 +70,7 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
       ∀ z ∈ R, z ∈ nonUnitsIn O' ↔ z ∈ spanIn R {C.boundaryEquation l} := by
     intro O' hi hRO' l hl z hz
     obtain ⟨hOA, hval, hnoe, -⟩ := hcomp O' hi hRO'
-    haveI := hnoe
+    have := hnoe
     constructor
     · exact mem_spanIn_singleton_of_mem_nonUnitsIn hRO' hval (exists_isUnitIn_mul_mem_of_mem_spec hOA hAR) hl (hx0 l) (hpr l) (hnu l) hz
     · intro h

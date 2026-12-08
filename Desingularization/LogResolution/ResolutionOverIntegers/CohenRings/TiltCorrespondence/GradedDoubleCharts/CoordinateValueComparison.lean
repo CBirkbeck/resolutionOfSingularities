@@ -13,7 +13,7 @@ theorem exists_eq_add_mul_coord_of_mul_coord_eq {n : ℕ} {S : Type u} [CommRing
   have key : ∃ b c, mk β = b * mk (C.coord l) + c * mk (C.coord l') := by
     rcases subsingleton_or_nontrivial (S ⧸ Ideal.span {(p : S)}) with hs | hs
     · exact ⟨0, 0, Subsingleton.elim _ _⟩
-    haveI : CharP (S ⧸ Ideal.span {(p : S)}) p :=
+    have : CharP (S ⧸ Ideal.span {(p : S)}) p :=
       (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (by rw [← map_natCast mk]; exact hp)
     obtain ⟨D, hD⟩ := MixedTaylorPresentation.PBasisKaehler.exists_dual_derivations_of_isPBasisOfRing p (fun i => mk (C.coord i)) C.fpair.2.2
     have e := congrArg (fun x => D l (mk x)) h

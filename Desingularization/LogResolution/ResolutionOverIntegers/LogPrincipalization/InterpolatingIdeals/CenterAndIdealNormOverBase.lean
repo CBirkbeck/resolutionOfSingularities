@@ -79,7 +79,7 @@ theorem exists_dominates_comapBase_of_mem_spec {A : Subalgebra k K} {B : Subalge
   obtain ⟨p, hp, rfl⟩ := hR'
   let φ : A →+* B := ((algebraMap K K').comp A.val.toRingHom).codRestrict B (fun a => hAB a a.2)
   have hφ : ∀ a : A, ((φ a : B) : K') = algebraMap K K' a := fun _ => rfl
-  haveI := hp
+  have := hp
   refine ⟨localizationAt A (p.comap φ), ⟨p.comap φ, Ideal.comap_isPrime φ p, rfl⟩, ?_⟩
   have hle : localizationAt A (p.comap φ) ≤ comapBase (K := K) (localizationAt B p) := by
     refine Algebra.adjoin_le ?_

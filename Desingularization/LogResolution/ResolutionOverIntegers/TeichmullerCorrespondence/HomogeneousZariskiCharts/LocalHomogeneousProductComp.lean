@@ -106,9 +106,9 @@ theorem isLocalHomogeneousProductAt_comp [FaithfulSMul Λ K'] {j j' j'' : ℕ} {
     · exact Algebra.subset_adjoin (Or.inl (Or.inr ⟨Fin.natAdd e₁ i, by rw [hzcn]⟩))
   have hkey : mixedLaurentExtensionAway (f.comp ι) Ach z'' h'' = awayMixedLaurentExtension E h₂ z₂ := le_antisymm hQP hPQ
   refine ⟨Ach, e₁ + e₁', e₂ + e₂', z'', h'', hAch, hInvA, hAX, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · letI : Algebra K K' := ι.toRingHom.toAlgebra
-    letI : Algebra K K'' := (f.comp ι).toRingHom.toAlgebra
-    haveI : IsScalarTower K K' K'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  · let : Algebra K K' := ι.toRingHom.toAlgebra
+    let : Algebra K K'' := (f.comp ι).toRingHom.toAlgebra
+    have : IsScalarTower K K' K'' := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     have hx : AlgebraicIndependent K z := by
       rw [algebraicIndependent_iff]
       intro P hP

@@ -50,7 +50,7 @@ theorem exists_cokernelBoundOnChart [IsLocalRing Λ] {κ : Type u} [Field κ] [C
       ∃ G' ∈ (coordinateEvalHom Λ p t ym b yb ch.A hY hT).range, G' ∉ q ∧ G' * h ∈ (coordinateEvalHom Λ p t ym b yb ch.A hY hT).range) :
     ∃ a' : ℕ, CokernelBoundOnChart Λ p s t ym b a' ch := by
   classical
-  haveI := ch.C.noeth
+  have := ch.C.noeth
   set ι := ch.fch.ι
   let Lt : Fin (e + m) → ch.S := fun i => quotientSurjInv (ι (algebraMap Λ ch.A (Fin.append s t i)))
   let Yt : Fin S.N → ch.S := fun i => quotientSurjInv (ι ⟨ym.ρ (yb (b.succAbove i)), hY _⟩)

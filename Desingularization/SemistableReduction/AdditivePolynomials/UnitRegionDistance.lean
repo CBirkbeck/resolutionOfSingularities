@@ -54,9 +54,9 @@ theorem exists_isSeparable_primitive_element_of_finset {Kb : Type u} [Field Kb] 
     (hs : ∀ a ∈ s, IsSeparable Kc a) : ∃ θ : Kb, IsSeparable Kc θ ∧
       (∀ a ∈ s, a ∈ Kc ⊔ Subfield.closure {θ}) ∧ ∀ x ∈ Kc ⊔ Subfield.closure {θ}, IsSeparable Kc x := by
   set L := IntermediateField.adjoin Kc (s : Set Kb)
-  haveI : FiniteDimensional Kc L :=
+  have : FiniteDimensional Kc L :=
     IntermediateField.finiteDimensional_adjoin fun x hx => (hs x hx).isIntegral
-  haveI : Algebra.IsSeparable Kc L := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc Kb).mpr hs
+  have : Algebra.IsSeparable Kc L := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc Kb).mpr hs
   obtain ⟨α, hα⟩ := Field.exists_primitive_element Kc L
   have hL : IntermediateField.adjoin Kc {(α : Kb)} = L := by
     rw [← IntermediateField.lift_adjoin_simple, hα, IntermediateField.lift_top]

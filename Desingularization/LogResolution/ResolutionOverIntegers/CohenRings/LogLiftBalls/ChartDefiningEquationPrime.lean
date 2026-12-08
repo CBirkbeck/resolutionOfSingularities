@@ -24,7 +24,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hy, hli⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.VanishingLogCoordinates.linearIndependent_toCotangent_natCast_coord p hIL C Q (k := 1) (fun _ => i) (fun a b _ => Subsingleton.elim a b) hp
     (fun _ => ht)
   obtain ⟨_, hreg⟩ := Desingularization.LogResolution.ExistenceOfResolution.SmoothIsRegular.exists_isRegularLocalRing_quotient_span_of_linearIndependent _ hy hli
-  haveI := hreg
+  have := hreg
   have hd := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain
     (Localization.AtPrime Q ⧸ Ideal.span (Set.range (fun j => algebraMap S (Localization.AtPrime Q)
       ((Fin.cases (p : S) (fun _ : Fin 1 => C.coord i) : Fin (1 + 1) → S) j))))

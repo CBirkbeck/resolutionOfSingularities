@@ -240,7 +240,7 @@ theorem twistedCaseListRecordExists_of_existsDominantCoeffInCompletion (hDom : E
         Finset.mem_product.mpr ⟨Finset.mem_range.mpr hk, Finset.mem_range.mpr hi⟩, rfl⟩), h0⟩)
   have hCBS := hCB Ω w σ.κ σ.l σ.ffin σ.vff Sp
   have hinf : infDist w σ.U σ.l ^ p ^ j / w b ^ p ^ j ≤ ⨅ y : σ.l, w ((a - c ^ p ^ j) / b ^ p ^ j - (y : Ω) ^ p) := by
-    haveI : Nonempty σ.l := ⟨0⟩
+    have : Nonempty σ.l := ⟨0⟩
     refine le_ciInf fun y => ?_
     have hmin' : ∀ i < j, ∀ c' ∈ σ.l.toSubfield,
         infDist w σ.U (σ.l.toSubfield : Set Ω) ^ p ^ i ≤ w (σ.U ^ p ^ i - c') := by

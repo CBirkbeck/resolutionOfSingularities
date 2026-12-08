@@ -58,7 +58,7 @@ theorem not_algebraicIndependent_of_card_eq_succ (T : HullSetting p η n n' j m)
     refine sup_le (fun x hx => hK' x hx) ?_
     rintro x ⟨h, rfl⟩
     exact hη h
-  haveI : FaithfulSMul T.K' P := (faithfulSMul_iff_algebraMap_injective _ _).2
+  have : FaithfulSMul T.K' P := (faithfulSMul_iff_algebraMap_injective _ _).2
     (algebraMap T.K' P).injective
   have hI : (AlgebraicIndependent.matroid T.K' P).Indep (Set.range z) :=
     AlgebraicIndependent.matroid_indep_iff.2 hind.to_subtype_range

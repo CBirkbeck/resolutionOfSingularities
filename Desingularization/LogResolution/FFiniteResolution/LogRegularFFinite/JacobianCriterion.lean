@@ -515,7 +515,7 @@ theorem exists_det_ne_zero_of_linearIndependent {l : ℕ} (w : Fin l → ι → 
     apply Submodule.eq_top_of_finrank_eq
     rw [hcol, Module.finrank_fin_fun]
   obtain ⟨b', hb'S, hb'span, hb'li⟩ := exists_linearIndependent κ (Set.range colv)
-  letI : Fintype b' := (hb'li.setFinite).fintype
+  let : Fintype b' := (hb'li.setFinite).fintype
   have hcard : Fintype.card b' = l := by
     have h2 := finrank_span_eq_card hb'li
     rw [Subtype.range_coe, hb'span, htop, finrank_top, Module.finrank_fin_fun] at h2
@@ -540,7 +540,7 @@ theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule 
       Function.Injective C ∧ (Matrix.of fun r j => w r (C j)).det ≠ 0 := by
   classical
   obtain ⟨b, hbS, hbspan, hbli⟩ := exists_linearIndependent κ S
-  letI : Fintype b := (hbli.setFinite).fintype
+  let : Fintype b := (hbli.setFinite).fintype
   let Mb : Matrix b ι κ := fun w c => w.1 c
   have hker : LinearMap.ker Mb.mulVecLin ≤ V := by
     intro a ha
@@ -848,20 +848,20 @@ theorem jacobianCriterion_of_regularIffKaehlerLocallyGenerated (hB : Desingulari
   obtain ⟨p, hpdef⟩ : ∃ p, p = ringExpChar K := ⟨_, rfl⟩
   obtain ⟨hpr, hcharK⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hK1
   rw [← hpdef] at hpr hcharK
-  haveI : Fact p.Prime := ⟨hpr⟩
+  have : Fact p.Prime := ⟨hpr⟩
   have hk1 : 1 < ringExpChar k := hkK ▸ hK1
   obtain ⟨-, hchark0⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hk1
   have hpk' : p = ringExpChar k := hpdef.trans hkK
   rw [← hpk'] at hchark0
-  haveI : CharP k p := hchark0
-  haveI : CharP (Algebra.adjoin k (Set.range θ)) p :=
+  have : CharP k p := hchark0
+  have : CharP (Algebra.adjoin k (Set.range θ)) p :=
     charP_of_injective_algebraMap (algebraMap k (Algebra.adjoin k (Set.range θ))).injective p
   have hpA : (p : Algebra.adjoin k (Set.range θ)) = 0 := CharP.cast_eq_zero _ p
   have hpk : (p : k) = 0 := CharP.cast_eq_zero k p
   have hs : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p s := by rw [hpk']; exact hG.basis
   obtain ⟨-, hfrac, -, hft⟩ := hB.chart hChart
-  haveI := hft
-  haveI := hfrac
+  have := hft
+  have := hfrac
   have hfrob : IsFrobeniusFinite p k := hFF p k e ⟨s, hs⟩
   have hpd : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p (FractionRing (Algebra.adjoin k (Set.range θ))) D := by
     obtain ⟨t, ht⟩ := hG.pdeg
@@ -869,14 +869,14 @@ theorem jacobianCriterion_of_regularIffKaehlerLocallyGenerated (hB : Desingulari
     exact ⟨_, isPBasis_comp_ringEquiv (FractionRing.algEquiv (Algebra.adjoin k (Set.range θ)) K).symm.toRingEquiv t ht⟩
   have hle : Algebra.adjoin k (Set.range θ) ≤ R := (hB.spec_iff.1 hR).2.1
   obtain ⟨P, hP, hPU, -, hloc⟩ := hB.atPrime hle hR
-  haveI := hP
-  letI : Algebra (Algebra.adjoin k (Set.range θ)) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI := hloc
+  have := hP
+  let : Algebra (Algebra.adjoin k (Set.range θ)) R := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have := hloc
   let eR : R ≃+* Localization.AtPrime P :=
     (IsLocalization.algEquiv P.primeCompl R (Localization.AtPrime P)).toRingEquiv
   have hregiff : IsRegularLocalRing R ↔ IsRegularLocalRing (Localization.AtPrime P) :=
-    ⟨fun h => by haveI := h; exact IsRegularLocalRing.of_ringEquiv eR,
-     fun h => by haveI := h; exact IsRegularLocalRing.of_ringEquiv eR.symm⟩
+    ⟨fun h => by have := h; exact IsRegularLocalRing.of_ringEquiv eR,
+     fun h => by have := h; exact IsRegularLocalRing.of_ringEquiv eR.symm⟩
   have hrc := hRC p k (Algebra.adjoin k (Set.range θ)) hfrob D hpd ⟨P, hP⟩
   rw [hregiff, hrc]
   constructor
@@ -962,7 +962,7 @@ theorem isRegularLocalRing_of_one_mem_of_isLogRegular (hB : Desingularization.Lo
   refine ⟨C.dim.1, ?_⟩
   have h1rad : (1 : K) ∈ radicalIn R (π R) := ⟨R.one_mem, 1, by rw [one_pow]; exact Submodule.subset_span h1⟩
   have hsnc := isSimpleNormalCrossingsAt_of_one_mem_radicalIn h1rad ⟨C⟩
-  haveI : IsLocalRing R := hB.loc_iff.1 (hB.spec_iff.1 hR).1
+  have : IsLocalRing R := hB.loc_iff.1 (hB.spec_iff.1 hR).1
   exact ((hSR K π R ⟨A, hA, hR⟩).1 hsnc).1
 
 theorem exists_eq_adjoin_range_of_fg {A : Subalgebra k K} (hA : A.FG) : ∃ (q : ℕ) (θ : Fin q → K), A = Algebra.adjoin k (Set.range θ) := by

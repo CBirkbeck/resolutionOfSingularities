@@ -88,26 +88,26 @@ variable [CompleteSpace Ω] [IsAlgClosed Ω]
 
 theorem norm_le_one_and_exists_close_of_mem (hR : ∀ x ∈ R, ‖x‖ ≤ 1) {x : Ω} (hx : x ∈ henselValues κ R) : ‖x‖ ≤ 1 ∧ ∃ a ∈ R, ‖x - a‖ < 1 := by
   obtain ⟨h, f, a, hf, rfl⟩ := hx
-  letI := algebraOfLE h
+  let := algebraOfLE h
   have := (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.2.2.2.1 f a hf _ (isAdmissible_normLtOneIdeal_subtype hR)
   exact ⟨this.2, a, a.2, this.1⟩
 
 def subring (κ : Subfield Ω) (R : Subring Ω) (h : κ.toSubring ≤ R) : Subring Ω where
   carrier := henselValues κ R
-  one_mem' := by letI := algebraOfLE h; exact ⟨h, _, 1, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 1, rfl⟩
-  zero_mem' := by letI := algebraOfLE h; exact ⟨h, _, 0, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 0, rfl⟩
+  one_mem' := by let := algebraOfLE h; exact ⟨h, _, 1, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 1, rfl⟩
+  zero_mem' := by let := algebraOfLE h; exact ⟨h, _, 0, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 0, rfl⟩
   mul_mem' := by
     rintro _ _ ⟨_, f, a, hf, rfl⟩ ⟨_, g, b, hg, rfl⟩
-    letI := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f g a b hf hg).2.1, rfl⟩
+    let := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f g a b hf hg).2.1, rfl⟩
   add_mem' := by
     rintro _ _ ⟨_, f, a, hf, rfl⟩ ⟨_, g, b, hg, rfl⟩
-    letI := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f g a b hf hg).1, rfl⟩
+    let := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f g a b hf hg).1, rfl⟩
   neg_mem' := by
     rintro _ ⟨_, f, a, hf, rfl⟩
-    letI := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f f a a hf hf).2.2, rfl⟩
+    let := algebraOfLE h; exact ⟨h, _, _, ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.1 f f a a hf hf).2.2, rfl⟩
 
 theorem le_subring (h : κ.toSubring ≤ R) : R ≤ subring κ R h := fun x hx => by
-  letI := algebraOfLE h; exact ⟨h, _, ⟨x, hx⟩, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 _, rfl⟩
+  let := algebraOfLE h; exact ⟨h, _, ⟨x, hx⟩, (henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).1 _, rfl⟩
 
 omit [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem norm_eq_one_of_norm_sub_lt_one {x a : Ω} (hx : ‖x‖ = 1) (h : ‖x - a‖ < 1) : ‖a‖ = 1 := by
@@ -120,7 +120,7 @@ theorem norm_eq_one_of_norm_sub_lt_one {x a : Ω} (hx : ‖x‖ = 1) (h : ‖x -
 theorem isValuationLocal_subring (hR : IsValuationLocal R) (h : κ.toSubring ≤ R) : IsValuationLocal (subring κ R h) := by
   refine ⟨fun x hx => (norm_le_one_and_exists_close_of_mem hR.le hx).1, ?_⟩
   rintro _ ⟨_, f, a, hf, rfl⟩ h1
-  letI := algebraOfLE h
+  let := algebraOfLE h
   have h2 := ((henselValues.closedUnderRingOperations κ (normLtOneIdeal R)).2.2.2.2.1 f a hf _ (isAdmissible_normLtOneIdeal_subtype hR.le)).1
   have ha : ‖(a : Ω)‖ = 1 := norm_eq_one_of_norm_sub_lt_one h1 h2
   have h0 : (a : Ω) ≠ 0 := by rintro h0; simp [h0] at ha
@@ -131,7 +131,7 @@ theorem isValuationLocal_subring (hR : IsValuationLocal R) (h : κ.toSubring ≤
 omit [IsAlgClosed Ω] in
 theorem henselValues_subset_sharpClosure (hR : ∀ x ∈ R, ‖x‖ ≤ 1) (L : Subfield Ω) (hL : ∀ x ∈ R, x ∈ L) : henselValues κ R ⊆ sharpClosure κ L := by
   rintro _ ⟨h, f, a, hf, rfl⟩
-  letI := algebraOfLE h
+  let := algebraOfLE h
   exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.CompositeJacobian.apply_subtype_mem_sharpClosure κ L R (fun _ => rfl) hL hR _ (fun a ha => (mem_normLtOneIdeal_iff hR a).1 ha) f a hf
 
 omit [IsAlgClosed Ω] in
@@ -143,7 +143,7 @@ theorem henselValues_subset_closure (hR : ∀ x ∈ R, ‖x‖ ≤ 1) (L : Subfi
 omit [IsAlgClosed Ω] [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem henselValues_mono {R' : Subring Ω} (hRR : R ≤ R') : henselValues κ R ⊆ henselValues κ R' := by
   rintro _ ⟨h, f, a, hf, rfl⟩
-  letI := algebraOfLE h; letI := algebraOfLE (h.trans hRR)
+  let := algebraOfLE h; let := algebraOfLE (h.trans hRR)
   refine ⟨h.trans hRR, _, _, isPresentedFunctionWithResidue_comp (RingHom.id κ) (Subring.inclusion hRR) (fun _ => rfl) (fun b hb => ?_) hf, rfl⟩
   exact (Ideal.span_le (I := (normLtOneIdeal R').comap (Subring.inclusion hRR))).2
     (fun x hx => Ideal.subset_span (s := {x : R' | ‖(x : Ω)‖ < 1}) hx) hb
@@ -152,7 +152,7 @@ omit [IsAlgClosed Ω] in
 theorem image_henselValues_subset (hR : ∀ x ∈ R, ‖x‖ ≤ 1) (g : Ω →+* Ω) (hg : ∀ x, ‖g x‖ = ‖x‖) {κ' : Subfield Ω} {R' : Subring Ω}
     (hκ : ∀ c ∈ κ, g c ∈ κ') (hRR : ∀ x ∈ R, g x ∈ R') (h' : κ'.toSubring ≤ R') : g '' henselValues κ R ⊆ henselValues κ' R' := by
   rintro _ ⟨_, ⟨h, f, a, hf, rfl⟩, rfl⟩
-  letI := algebraOfLE h; letI := algebraOfLE h'
+  let := algebraOfLE h; let := algebraOfLE h'
   let α : R →+* R' := (g.comp R.subtype).codRestrict R' fun x => hRR x x.2
   let e : κ →+* κ' := (g.comp κ.subtype).codRestrict κ' fun c => hκ c c.2
   refine ⟨h', _, _, isPresentedFunctionWithResidue_comp (I' := normLtOneIdeal R') e α (fun _ => rfl) (fun b hb => Ideal.subset_span ?_) hf, ?_⟩
@@ -165,7 +165,7 @@ theorem apply_mem_of_isPresentedFunctionWithResidue (hR : ∀ x ∈ R, ‖x‖ �
     {f : (A →+* Ω) → Ω} {a₀ : A} (hf : IsPresentedFunctionWithResidue κ I f a₀) (π : A →+* Ω) (hπ : ∀ z, π z ∈ henselValues κ R) (hI : ∀ z ∈ I, ‖π z‖ < 1)
     (hl : IsSmallTwistWithin t (henselValues κ R) (π.comp (algebraMap κ A))) : f π ∈ henselValues κ R := by
   classical
-  letI := algebraOfLE h
+  let := algebraOfLE h
   have hL := henselValues.closedUnderRingOperations (F := Ω) κ (normLtOneIdeal R)
   have hA := isAdmissible_normLtOneIdeal_subtype hR
   obtain ⟨σ, hσ, htw⟩ := hl
@@ -221,7 +221,7 @@ include t in
 theorem henselValues_subset_of_subset (hR : ∀ x ∈ R, ‖x‖ ≤ 1) (h : κ.toSubring ≤ R) {R' : Subring Ω} (hR' : (R' : Set Ω) ⊆ henselValues κ R) :
     henselValues κ R' ⊆ henselValues κ R := by
   rintro _ ⟨h', f, a, hf, rfl⟩
-  letI := algebraOfLE h'
+  let := algebraOfLE h'
   exact apply_mem_of_isPresentedFunctionWithResidue t hR h hf _ (fun z => hR' z.2) (fun z hz => (mem_normLtOneIdeal_iff (fun x hx => (norm_le_one_and_exists_close_of_mem hR (hR' hx)).1) z).1 hz)
     (isSmallTwistWithin_subtype t (subring κ R h).zero_mem)
 
@@ -229,8 +229,8 @@ theorem henselValues_subset_of_isSmallTwistWithin (hR : ∀ x ∈ R, ‖x‖ ≤
     (hl : IsSmallTwistWithin t (henselValues κ R) (κ'.subtype.comp lam.toRingHom)) {R' : Subring Ω} (hR' : (R' : Set Ω) ⊆ henselValues κ R) :
     henselValues κ' R' ⊆ henselValues κ R := by
   rintro _ ⟨h', f, a, hf, rfl⟩
-  letI := algebraOfLE h'
-  letI : Algebra κ R' := ((algebraMap κ' R').comp lam.toRingHom).toAlgebra
+  let := algebraOfLE h'
+  let : Algebra κ R' := ((algebraMap κ' R').comp lam.toRingHom).toAlgebra
   have hf' := isPresentedFunctionWithResidue_comp (κ' := κ) (I' := normLtOneIdeal R') lam.symm.toRingHom (RingHom.id R') (fun c => by
     show _ = algebraMap κ' R' (lam (lam.symm c)); simp) (fun _ hb => hb) hf
   exact apply_mem_of_isPresentedFunctionWithResidue t hR h hf' R'.subtype (fun z => hR' z.2)

@@ -59,8 +59,8 @@ theorem existsMaximalImmediateExtension : ExistsMaximalImmediateExtension.{u} :=
       · have := congrArg NNReal.toReal h
         simpa [normValuation] using this
     obtain ⟨L, _, _, w, ι, hι⟩ := Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.exists_isAlgClosed_valuation_extension (normValuation C) hv
-    letI : Algebra C (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w) := ((Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.diagonalEmbedding w).comp ι).toAlgebra
-    haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w) := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.isAlgClosed_normedUltrapower w
+    let : Algebra C (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w) := ((Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.diagonalEmbedding w).comp ι).toAlgebra
+    have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w) := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.isAlgClosed_normedUltrapower w
     exact Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.exists_sphericallyComplete_immediate_extension C (Ω := Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.NormedUltrapower w) (fun c => by
       show ‖Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.diagonalEmbedding w (ι c)‖ = ‖c‖
       rw [Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.norm_diagonalEmbedding, hι]; rfl) (Desingularization.NonarchimedeanAnalysis.MaximalImmediateExtension.nestedClosedBallsIntersect_normedUltrapower w)

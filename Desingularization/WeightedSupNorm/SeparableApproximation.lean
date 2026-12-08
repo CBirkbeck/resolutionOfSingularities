@@ -26,7 +26,7 @@ omit [IsUltrametricDist Kb] in
 theorem isIntegral_of_mem_sup_closure (Kc : Subfield Kb) {θ : Kb} (hθ : IsIntegral Kc θ) {x : Kb}
     (hx : x ∈ Kc ⊔ Subfield.closure {θ}) : IsIntegral Kc x := by
   rw [sup_closure_singleton_eq_adjoin] at hx
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) :=
     IntermediateField.adjoin.finiteDimensional hθ
   have := (Algebra.IsIntegral.isIntegral (R := Kc)
     (⟨x, hx⟩ : IntermediateField.adjoin Kc {θ})).algebraMap (B := Kb)

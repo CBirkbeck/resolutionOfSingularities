@@ -32,7 +32,7 @@ omit [IsUltrametricDist N] [IsUltrametricDist N₂] [IsUltrametricDist N'] in
 theorem exists_tensorMapLeft_eq_pow_char_pow {p : ℕ} [Fact p.Prime] [CharP C p] [Nontrivial (N₂ ⊗[C] N')] (f : N →ₐ[C] N₂)
     (hp : ∀ l : N₂, ∃ m : ℕ, ∃ k : N, f k = l ^ p ^ m) (z : N₂ ⊗[C] N') :
     ∃ m : ℕ, ∃ u : N ⊗[C] N', tensorMapLeft f u = z ^ p ^ m := by
-  haveI : CharP (N₂ ⊗[C] N') p :=
+  have : CharP (N₂ ⊗[C] N') p :=
     charP_of_injective_algebraMap (algebraMap C (N₂ ⊗[C] N')).injective p
   induction z using TensorProduct.induction_on with
   | zero => exact ⟨0, 0, by simp⟩
@@ -53,7 +53,7 @@ theorem eq_of_comp_tensorMapLeft_eq_of_pow_mem_range {p : ℕ} [Fact p.Prime] [C
     (hp : ∀ l : N₂, ∃ m : ℕ, ∃ k : N, f k = l ^ p ^ m)
     {y₁ y₂ : N₂ ⊗[C] N' → ℝ} (h₁ : y₁ ∈ tensorSpectrum C N₂ N') (h₂ : y₂ ∈ tensorSpectrum C N₂ N')
     (h : (fun t => y₁ (tensorMapLeft f t)) = (fun t => y₂ (tensorMapLeft f t))) : y₁ = y₂ := by
-  haveI : Nontrivial (N₂ ⊗[C] N') := ⟨⟨0, 1, fun e => by
+  have : Nontrivial (N₂ ⊗[C] N') := ⟨⟨0, 1, fun e => by
     have := map_one_of_mem_tensorSpectrum h₁
     rw [← e, map_zero_of_mem_tensorSpectrum h₁] at this
     exact zero_ne_one this⟩⟩

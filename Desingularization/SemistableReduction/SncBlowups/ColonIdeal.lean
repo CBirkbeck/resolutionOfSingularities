@@ -15,13 +15,13 @@ theorem exists_isUnitIn_inclusion_mem_of_forall_prime (hB : SubalgebraSpectrumPr
   push Not at H
   have hAC := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.le_of_mem_spec hC
   obtain ⟨p, hp, hpu, -, -⟩ := hB.atPrime hAC hC
-  letI : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral A N := ⟨fun n => by
+  let : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
+  have : Algebra.IsIntegral A N := ⟨fun n => by
     let g : N →ₐ[A] L :=
       { toFun := fun n => (n : L), map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
         map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
     exact (isIntegral_algHom_iff g Subtype.val_injective).1 (hint n n.2)⟩
-  haveI := hp
+  have := hp
   have hcomap : I.comap (algebraMap A N) ≤ p := by
     intro a ha
     rw [hpu]

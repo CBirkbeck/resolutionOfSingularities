@@ -43,8 +43,8 @@ theorem residue_orbit_finite_of_isWound {p : ℕ} [Fact p.Prime] [CharP K p] (hF
     (hxw : ∀ a, F.residueFrameVector a ∈ IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range W.residueBasis))
     (halg : ∀ i, IsAlgebraic (IntermediateField.adjoin (S.intermediateResidueField hPK1) (Set.range F.residueFrameVector)) (W.residueBasis i)) :
     ∀ i, {y : Desingularization.NonarchimedeanAnalysis.NormResidueField K | ∃ σ ∈ imageFixingIsometrySubgroup S, y = residue (σ ⟨W.w i, W.basis_mem i⟩ : K)}.Finite := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField K) p := Desingularization.SemistableReduction.AdditivePolynomials.PivotBasis.charP_residueField p
-  haveI : IsAlgClosed S.perfectResidueField := isAlgClosed_residueSubfield _ hPac
+  have : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField K) p := Desingularization.SemistableReduction.AdditivePolynomials.PivotBasis.charP_residueField p
+  have : IsAlgClosed S.perfectResidueField := isAlgClosed_residueSubfield _ hPac
   set Γ := S.residueAlgEquivHom.range
   have hcond : ∀ g ∈ Γ, (∀ y ∈ S.intermediateResidueField hPK1, g y = y) ∧
       (∀ i, g (W.residueBasis i) - W.residueBasis i ∈ Submodule.span S.perfectResidueField (W.residueBasis '' {i' | i' < i})) ∧

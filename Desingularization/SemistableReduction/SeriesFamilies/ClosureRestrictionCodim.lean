@@ -29,8 +29,8 @@ theorem codimLEAt_of_isRestrictionToClosure (hB : SubalgebraSpectrumProperties k
   have hdom := hbel.2.2
   have hzloc := isLocalSubalgebra_of_mem hB hV A.F.var hzX
   have hz'loc := isLocalSubalgebra_of_mem hB hV F'.var hz'
-  haveI : IsLocalRing z := hB.loc_iff.mp hzloc
-  haveI : IsLocalRing z' := hB.loc_iff.mp hz'loc
+  have : IsLocalRing z := hB.loc_iff.mp hzloc
+  have : IsLocalRing z' := hB.loc_iff.mp hz'loc
   obtain ⟨l, hl, N, n, u, n', u', htr, hmem, hR⟩ := (hCA A m).mp hcod z hzX
   obtain ⟨l', hl', e, hcoef⟩ := hWR A K' F' c' ξ ρ φ hRes z' hz' z hbel l hl
   obtain ⟨T, hT, -⟩ := hSA.word_hom l
@@ -144,7 +144,7 @@ theorem codimLEAt_of_isRestrictionToClosure (hB : SubalgebraSpectrumProperties k
   · let ψ : z →+* z' := (ρ.toRingHom.comp (Subalgebra.inclusion hzξ).toRingHom).codRestrict z'
       (fun s => hdom.1 (mem_residueImage ρ hzξ s.2))
     have hψ : ∀ s : z, (ψ s : K') = ρ ⟨s, hzξ s.2⟩ := fun s => rfl
-    haveI : IsLocalHom ψ := ⟨fun s hs => by
+    have : IsLocalHom ψ := ⟨fun s hs => by
       have h2 : Desingularization.LogRegularModels.IsUnitIn z' ((ψ s : z') : K') := (isUnitIn_iff_isUnit z' (ψ s)).mpr hs
       rw [hψ] at h2
       exact (isUnitIn_iff_isUnit z s).mp (isUnitIn_of_dominates_residueImage ρ hRes.res hzξ hzloc hdom s.2 h2)⟩

@@ -41,9 +41,9 @@ lemma isClosed_and_isOrthonormalPBasis_subfieldAdjoin (hFB : OrthoPBasisPreserve
   have hSπ : S π ≠ 0 := by
     rw [← norm_pos_iff, hS]
     exact hπ0
-  letI nnf : NontriviallyNormedField G.E :=
+  let nnf : NontriviallyNormedField G.E :=
     NontriviallyNormedField.ofNormNeOne ⟨π, norm_pos_iff.mp hπ0, hπ1.ne⟩
-  letI : Algebra G.E Q := S.toAlgebra
+  let : Algebra G.E Q := S.toAlgebra
   set z := scaledDifference S T π with hz
   have hzz := zero_differenceSystem_of_close β hS π hπ0 T (fun x => (hT x).le) hd0 hd1 hd hβ hr
   have hsep : ∀ m, @IsSeparable G.E Q _ _ S.toAlgebra (z m) :=
@@ -57,7 +57,7 @@ lemma isClosed_and_isOrthonormalPBasis_subfieldAdjoin (hFB : OrthoPBasisPreserve
   have hTL : ∀ x, T x ∈ subfieldAdjoin S z := fun x =>
     mem_of_isClosed_of_norm_sub_le G.opb T S (fun x => (hT x).le) hd0 hd1 hd (subfieldAdjoin S z) hcl (apply_mem_subfieldAdjoin S T π) hTu x
   refine ⟨hTL, hcl, ?_⟩
-  letI : NormedAlgebra G.E Q :=
+  let : NormedAlgebra G.E Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }

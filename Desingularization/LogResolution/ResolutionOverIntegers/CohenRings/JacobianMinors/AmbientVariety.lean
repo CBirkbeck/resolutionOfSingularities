@@ -112,7 +112,7 @@ noncomputable def ambientVariety (hs : ∀ a, s a ≠ 0) (hXo : IsOpenSubspace F
       have hP := hR.1
       simp only [projectiveClosure, Set.mem_iUnion] at hP
       obtain ⟨c, hc⟩ := hP
-      haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isRegularLocalRing_of_mem_spec_projChart hc
+      have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts.isRegularLocalRing_of_mem_spec_projChart hc
       exact isLogRegular_of_one_mem _ R h1)
     F.p F.p_prime F.p_nonunit (fun R hR => natCast_residueChar_mem_liftedBoundaryIdeal F hR)
     (fun R hR => by

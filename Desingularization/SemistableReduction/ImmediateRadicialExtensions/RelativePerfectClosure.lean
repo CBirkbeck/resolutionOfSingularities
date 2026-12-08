@@ -51,8 +51,8 @@ theorem almostInvariantNearPerfectClosure_of_isometryExtension {k : Type u} [Fie
       ImmediateExtensions.IsTrivialOnBase k Ω w → LocalMonomialization.FrobeniusApproxOfStableDiscs k Ω w p)
     (hU : IsometryExtensionProperty.{u}) : AlmostInvariantNearPerfectClosure k p := by
   intro P _ _ _ hBig M τ r r' hrr hyp
-  haveI := hBig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have := hBig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   let w := NormedField.valuation (K := P)
   have hw : ImmediateExtensions.IsTrivialOnBase k P w := fun c hc =>
     NNReal.eq (by rw [valuation_eq_norm, NNReal.coe_one]; exact hBig.triv c hc)

@@ -176,7 +176,7 @@ lemma val_one (hΔ : IsFreeAutGroup Δ ρ) : letI := compGroup hΔ; (1 : Δ).1 =
 
 lemma comp_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (n : ℕ) :
     letI := compGroup hΔ; Desingularization.NonarchimedeanAnalysis.Polydisc.comp (x ^ n).1 f = (Desingularization.NonarchimedeanAnalysis.Polydisc.comp x.1)^[n] f := by
-  letI := compGroup hΔ
+  let := compGroup hΔ
   induction n generalizing f with
   | zero => rw [pow_zero, val_one, Function.iterate_zero, id]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self f
   | succ n ih =>
@@ -185,7 +185,7 @@ lemma comp_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) {f : Desingularization.Nona
 
 lemma pointMap_pow (hΔ : IsFreeAutGroup Δ ρ) (x : Δ) (n : ℕ) :
     letI := compGroup hΔ; pointMap (x ^ (n + 1)).1 0 = pointMap x.1 (pointMap (x ^ n).1 0) := by
-  letI := compGroup hΔ
+  let := compGroup hΔ
   rw [pow_succ, val_mul, pointMap_tupleComp (isIntegralOpenDiscTuple_of_mem hΔ (x ^ n).2) (isIntegralOpenDiscTuple_of_mem hΔ x.2) inDisc_zero]
 
 noncomputable def stabilizer (hΔ : IsFreeAutGroup Δ ρ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : @Subgroup Δ (compGroup hΔ) := by

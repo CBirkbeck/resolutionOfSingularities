@@ -16,7 +16,7 @@ theorem expansionCoeff_mem_of_mem (p : ℕ) [hp : Fact p.Prime] [CharP K p] (U :
     (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (tt : Fin D → K) (hτt : ∀ i, τ (tt i) ∈ coeffSubring U)
     (hsp : ∀ f : K, (f : Ω) ∈ U → ∃ c : (Fin D → Fin p) → K, (∀ I, ((c I : K) : Ω) ∈ U) ∧
       f = ∑ I, (∏ i, tt i ^ (I i : ℕ)) * c I ^ p) (f : K) (hf : (f : Ω) ∈ U) (e : ℕ) : expansionCoeff τ e f ∈ U := by
-  haveI : CharP (PowerSeries K) p := charP_of_injective_ringHom (PowerSeries.C_injective (R := K)) p
+  have : CharP (PowerSeries K) p := charP_of_injective_ringHom (PowerSeries.C_injective (R := K)) p
   have key : ∀ n : ℕ, ∀ f : K, (f : Ω) ∈ U → ∃ P ∈ coeffSubring (K := K) U, PowerSeries.X ^ (n + 1) ∣ τ f - P := by
     intro n
     induction n with
@@ -98,11 +98,11 @@ open Desingularization.LogResolution.LocalMonomialization Desingularization.LogR
 theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
     (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) : ExistsTranslationOfChartTranslation k Ω := by
   have hq : p = ringExpChar Ω := by
-    haveI : ExpChar Ω p := ExpChar.prime Fact.out
+    have : ExpChar Ω p := ExpChar.prime Fact.out
     exact (ringExpChar.eq Ω p).symm
   subst hq
   intro K Ax
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP K.val.toRingHom _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP K.val.toRingHom _).2 inferInstance
   let idx : Fin (Fintype.card Ax.σ.CoordIndex) ≃ Ax.σ.CoordIndex := (Fintype.equivFin _).symm
   let tI : Ax.σ.CoordIndex → K := fun i => ⟨Ax.σ.coords i, mem_field_of_mem_ring Ax.σ (coords_mem_ring Ax.σ i)⟩
   let ttK : Fin (Fintype.card Ax.σ.CoordIndex) → K := tI ∘ idx

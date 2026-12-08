@@ -41,8 +41,8 @@ theorem height_map_mk_span_add_one [IsNoetherianRing S] {f : S} (hf : f ∈ nonZ
   have hIP : Ideal.span {f} ≤ P := (Ideal.span_singleton_le_iff_mem _).2 hfP
   have := isPrime_map_quotient_mk hIP
   let L := Localization.AtPrime P
-  haveI : IsNoetherianRing L := IsLocalization.isNoetherianRing P.primeCompl L inferInstance
-  haveI := isLocalization_atPrime_quotient hIP L
+  have : IsNoetherianRing L := IsLocalization.isNoetherianRing P.primeCompl L inferInstance
+  have := isLocalization_atPrime_quotient hIP L
   have h1 := IsLocalization.AtPrime.ringKrullDim_eq_height (P.map (Ideal.Quotient.mk (Ideal.span {f})))
     (L ⧸ (Ideal.span {f}).map (algebraMap S L))
   have h2 := IsLocalization.AtPrime.ringKrullDim_eq_height P L
@@ -88,7 +88,7 @@ theorem height_correspondingIdeal [IsNoetherianRing S] [IsNoetherianRing T] {f :
     (hf' : f' ∈ nonZeroDivisors T) (e : S ⧸ Ideal.span {f} ≃+* T ⧸ Ideal.span {f'}) (P : Ideal S) [P.IsPrime]
     (hfP : f ∈ P) : (correspondingIdeal e P).height = P.height := by
   have hIP : Ideal.span {f} ≤ P := (Ideal.span_singleton_le_iff_mem _).2 hfP
-  haveI := isPrime_correspondingIdeal e P hIP
+  have := isPrime_correspondingIdeal e P hIP
   have h1 := height_map_mk_span_add_one hf P hfP
   have h2 := height_map_mk_span_add_one hf' (correspondingIdeal e P) (le_correspondingIdeal e P (Ideal.mem_span_singleton_self f'))
   rw [height_map_correspondingIdeal] at h2

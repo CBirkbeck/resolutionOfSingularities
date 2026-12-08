@@ -35,8 +35,8 @@ theorem isSeparable_of_mem_span_range_pow (p : ℕ) [Fact p.Prime] [CharP E p] [
     (h : ∀ y : E, y ∈ Submodule.span F (Set.range fun w : E => w ^ p)) :
     Algebra.IsSeparable F E := by
   set S := separableClosure F E
-  haveI : FiniteDimensional S E := Module.Finite.of_restrictScalars_finite F S E
-  haveI : ExpChar S p := IntermediateField.expChar' (p := p) S
+  have : FiniteDimensional S E := Module.Finite.of_restrictScalars_finite F S E
+  have : ExpChar S p := IntermediateField.expChar' (p := p) S
   set N := IsPurelyInseparable.exponent S E
   rw [← separableClosure.eq_top_iff, eq_top_iff]
   intro y _

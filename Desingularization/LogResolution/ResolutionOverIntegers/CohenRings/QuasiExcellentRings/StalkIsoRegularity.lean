@@ -9,7 +9,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 theorem isIso_stalkMap_of_flat_of_isPreimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsPreimmersion f]
     (x : X) : IsIso (f.stalkMap x) := by
   have hsurj : Function.Surjective (f.stalkMap x).hom := f.stalkMap_surjective x
-  letI : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
+  let : Algebra (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   have : Module.Flat (Y.presheaf.stalk (f x)) (X.presheaf.stalk x) := Flat.stalkMap f x
   have : IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     inferInstanceAs (IsLocalHom (f.stalkMap x).hom)
@@ -26,7 +26,7 @@ theorem instFlatFromSpecStalkOfScheme (X : Scheme.{u}) (x : X) : Flat (X.fromSpe
   unfold IsAffineOpen.fromSpecStalk
   have hfl : Flat (Spec.map (X.presheaf.germ U x hxU)) := by
     rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
+    let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
     have hloc := hU.isLocalization_stalk ⟨x, hxU⟩
     exact IsLocalization.flat (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
   have h2 : Flat hU.fromSpec := inferInstance
@@ -107,7 +107,7 @@ theorem isReduced_of_isBlowupAlongIdealSheaf {X X₁ : Scheme.{u}} [AlgebraicGeo
   have : ∀ y : X₁, _root_.IsReduced (X₁.presheaf.stalk y) := by
     intro y
     obtain ⟨V, hyV, hV⟩ := hsec y
-    letI : Algebra Γ(X₁, V) (X₁.presheaf.stalk y) := (X₁.presheaf.germ V y hyV).hom.toAlgebra
+    let : Algebra Γ(X₁, V) (X₁.presheaf.stalk y) := (X₁.presheaf.germ V y hyV).hom.toAlgebra
     have hloc := V.2.isLocalization_stalk ⟨y, hyV⟩
     exact isReduced_localizationPreserves (V.2.primeIdealOf ⟨y, hyV⟩).asIdeal.primeCompl _ hV
   exact isReduced_of_isReduced_stalk X₁

@@ -137,7 +137,7 @@ theorem four_mul_dim_add_one_le_of_nontrivial_chartRing (hRk : Desingularization
   let φ : zc.A →+* D.R :=
     RingHom.codRestrict ((yy.tiltData.ι : KV →+* yy.tiltData.Kh).comp (zc.A.val : zc.A →+* KV)) D.R (fun a => hsub a a.2)
   have hφ : ∀ a : zc.A, ((φ a : D.R) : yy.tiltData.Kh) = yy.tiltData.ι (a : KV) := fun a => rfl
-  haveI : mm.IsPrime := hm.isPrime
+  have : mm.IsPrime := hm.isPrime
   have hqP : (Ideal.comap φ mm).IsPrime := Ideal.comap_isPrime φ mm
   have hR₀spec : localizationAt zc.A (Ideal.comap φ mm) ∈ spec zc.A := ⟨_, hqP, rfl⟩
   have hR₀V : localizationAt zc.A (Ideal.comap φ mm) ∈ yy.FV.X := zc.sub hR₀spec

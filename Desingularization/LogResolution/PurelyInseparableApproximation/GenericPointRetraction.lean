@@ -72,17 +72,17 @@ variable {κ₀ κ : Type u} [Field κ₀] [Field κ] (ι : κ₀ →+* κ)
 theorem exists_isGenericOver [Infinite κ₀] (hcard : Cardinal.mk κ₀ < Cardinal.mk κ) (m : ℕ) :
     ∃ t : Fin m → κ, IsGenericOver ι t := by
   classical
-  letI := ι.toAlgebra
-  haveI : FaithfulSMul κ₀ κ := (faithfulSMul_iff_algebraMap_injective κ₀ κ).2 ι.injective
+  let := ι.toAlgebra
+  have : FaithfulSMul κ₀ κ := (faithfulSMul_iff_algebraMap_injective κ₀ κ).2 ι.injective
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis κ₀ κ
   have hinf : s.Infinite := by
     intro hfin
-    haveI := hs.isAlgebraic
+    have := hs.isAlgebraic
     have h1 := Algebra.IsAlgebraic.cardinalMk_le_max (Algebra.adjoin κ₀ (Set.range ((↑) : s → κ))) κ
     have h2 : Cardinal.mk (Algebra.adjoin κ₀ (Set.range ((↑) : s → κ))) ≤ Cardinal.mk κ₀ := by
       rw [Algebra.adjoin_range_eq_range_aeval]
       refine (Cardinal.mk_range_le).trans ((MvPolynomial.cardinalMk_le_max).trans ?_)
-      haveI : Finite s := hfin.to_subtype
+      have : Finite s := hfin.to_subtype
       have hs' : Cardinal.mk (↥s) ≤ Cardinal.mk κ₀ :=
         (Cardinal.mk_le_aleph0).trans (Cardinal.aleph0_le_mk κ₀)
       exact max_le (max_le le_rfl hs') (Cardinal.aleph0_le_mk κ₀)
@@ -219,7 +219,7 @@ theorem exists_finite_generators_of_isIntegral (x : Fin M → MvPolynomial (Fin 
       ∃ q : Fin s → MvPolynomial (Fin M) κ₀, G = ∑ i, aeval x (q i) * b i := by
   classical
   set A₀ := Algebra.adjoin κ₀ (Set.range x)
-  haveI : Algebra.IsIntegral A₀ (MvPolynomial (Fin m) κ₀) := by
+  have : Algebra.IsIntegral A₀ (MvPolynomial (Fin m) κ₀) := by
     constructor
     intro G
     induction G using MvPolynomial.induction_on with
@@ -228,9 +228,9 @@ theorem exists_finite_generators_of_isIntegral (x : Fin M → MvPolynomial (Fin 
       rw [this]; exact isIntegral_algebraMap
     | add p q hp hq => exact hp.add hq
     | mul_X p l hp => exact hp.mul (h l)
-  haveI : Algebra.FiniteType A₀ (MvPolynomial (Fin m) κ₀) :=
+  have : Algebra.FiniteType A₀ (MvPolynomial (Fin m) κ₀) :=
     Algebra.FiniteType.of_restrictScalars_finiteType κ₀ A₀ _
-  haveI : Module.Finite A₀ (MvPolynomial (Fin m) κ₀) := Algebra.IsIntegral.finite
+  have : Module.Finite A₀ (MvPolynomial (Fin m) κ₀) := Algebra.IsIntegral.finite
   obtain ⟨s, b, hb⟩ := Module.Finite.exists_fin (R := A₀) (M := MvPolynomial (Fin m) κ₀)
   refine ⟨s, b, fun G => ?_⟩
   have hG : G ∈ Submodule.span A₀ (Set.range b) := by rw [hb]; trivial

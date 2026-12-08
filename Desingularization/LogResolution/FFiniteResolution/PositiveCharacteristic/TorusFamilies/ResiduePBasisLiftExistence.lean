@@ -18,9 +18,9 @@ theorem exists_isResiduePBasisLift_isPBasis (k : Type u) [Field k] [Desingulariz
   have hpk : 1 < ringExpChar k := Desingularization.LogResolution.FFiniteCharPos.pos
   have hKk : ringExpChar K = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k K
   have hκk : ringExpChar (IsLocalRing.ResidueField z) = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k _
-  haveI : Fact (ringExpChar K).Prime := ⟨hKk ▸ (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
-  haveI : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
-  haveI : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
+  have : Fact (ringExpChar K).Prime := ⟨hKk ▸ (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
+  have : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
+  have : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
     rw [hKk]; exact charP_of_injective_algebraMap (algebraMap k (IsLocalRing.ResidueField z)).injective _
   obtain ⟨d, hd⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.exists_trdeg_eq_natCast (k := k) (K := IsLocalRing.ResidueField z)
   obtain ⟨-, t, ht⟩ := Desingularization.LogResolution.FFiniteRings.PDegree.pDegreeEqTrdegAddPDegree k _ d hd
@@ -42,12 +42,12 @@ theorem charP_ringExpChar_and_prime {k : Type u} [Field k] [Desingularization.Lo
       (ringExpChar K).Prime := by
   have hpk : 1 < ringExpChar k := Desingularization.LogResolution.FFiniteCharPos.pos
   have hKk : ringExpChar K = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k K
-  haveI : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
+  have : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
   have hz : CharP z (ringExpChar K) := by
     rw [hKk]; exact charP_of_injective_algebraMap (algebraMap k z).injective _
-  haveI hκ : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
+  have hκ : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
     rw [hKk]; exact charP_of_injective_algebraMap (algebraMap k (IsLocalRing.ResidueField z)).injective _
-  haveI hM : CharP (MvPowerSeries σ (IsLocalRing.ResidueField z)) (ringExpChar K) :=
+  have hM : CharP (MvPowerSeries σ (IsLocalRing.ResidueField z)) (ringExpChar K) :=
     charP_of_injective_algebraMap
       (algebraMap (IsLocalRing.ResidueField z) (MvPowerSeries σ (IsLocalRing.ResidueField z))).injective _
   refine ⟨hz, ?_, hKk ▸ (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩

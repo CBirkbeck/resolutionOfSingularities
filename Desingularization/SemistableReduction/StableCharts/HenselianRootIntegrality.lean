@@ -62,10 +62,10 @@ theorem isIntegral_of_root_of_monic {K : IntermediateField k Ω} (C : MonomialCh
   have hQx : IsIntegral (integralClosure C.R Ω) x :=
     ⟨Q, hQm, by rw [← eval_map, hQ]; exact hx⟩
   let A := integralClosure C.R Ω
-  letI : Algebra A Ω := A.toAlgebra
-  letI : Algebra C.R Ω := C.R.toAlgebra
-  letI : Algebra C.R A := A.algebra
-  letI : IsScalarTower C.R A Ω :=
+  let : Algebra A Ω := A.toAlgebra
+  let : Algebra C.R Ω := C.R.toAlgebra
+  let : Algebra C.R A := A.algebra
+  let : IsScalarTower C.R A Ω :=
     IsScalarTower.of_algebraMap_eq (R := C.R) (S := A) (A := Ω) fun _ => rfl
   exact isIntegral_trans (R := C.R) (A := A) x hQx
 

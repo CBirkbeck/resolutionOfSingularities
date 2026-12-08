@@ -58,7 +58,7 @@ theorem existsRegularCenterMonomializing {k Ω : Type u} [Field k] [Field Ω] [A
   obtain ⟨R, m, z, hRM, hmono⟩ := hn K (Desingularization.restrict w K) hK htr Ψ' h0
   unfold Desingularization.IsRegularLocalModel at hRM
   obtain ⟨hreg, hess, hfrac, hle, hmax, hspan, hdim⟩ := hRM
-  haveI := hreg
+  have := hreg
   let φ : R →ₐ[k] Ω := (IntermediateField.val K).comp R.val
   have hφ : ∀ r : R, φ r = ((r : K) : Ω) := fun r => rfl
   have hinj : Function.Injective φ := fun a b h => Subtype.val_injective (Subtype.val_injective h)

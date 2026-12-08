@@ -128,10 +128,10 @@ end Desingularization.SemistableReduction.LocalRefinement
 
 theorem Desingularization.resolutionOverInfinitePerfectField : _root_.Desingularization.ResolutionOverInfinitePerfectField.{u} := by
   intro k _ _ _ p _ _ X f _ _ _ _
-  haveI : Desingularization.PerfectBaseField k := Desingularization.PerfectBaseField.of_perfectField k
+  have : Desingularization.PerfectBaseField k := Desingularization.PerfectBaseField.of_perfectField k
   exact Desingularization.SemistableReduction.LocalRefinement.exists_resolution k p X f
 
 theorem Desingularization.resolutionOverPerfectField : _root_.Desingularization.ResolutionOverPerfectField.{u} := by
   intro k _ _ p _ _ X f _ _ _ _
-  haveI : Desingularization.PerfectBaseField k := Desingularization.PerfectBaseField.of_perfectField k
+  have : Desingularization.PerfectBaseField k := Desingularization.PerfectBaseField.of_perfectField k
   exact Desingularization.SemistableReduction.LocalRefinement.exists_resolution k p X f

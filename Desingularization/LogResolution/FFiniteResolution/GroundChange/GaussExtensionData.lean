@@ -239,7 +239,7 @@ theorem flowMovingBasisUniformlyBounded_of_existsIsometricTaylorShift [CharP k p
   have : CompleteSpace Z.E.Q := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
   have : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
   have : CompleteSpace Y.T.K' := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Y.T.sph
-  haveI : IsAlgClosed Z.E.Q := Z.E.big.ac
+  have : IsAlgClosed Z.E.Q := Z.E.big.ac
   obtain ⟨i₀, hi₀⟩ := hB
   have hs0 : ∀ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj ∨ (Y.T.an.s0 i : K) ∈ Desingularization.LogResolution.DeckTransformations.baseSubfield k t j := by
     intro i

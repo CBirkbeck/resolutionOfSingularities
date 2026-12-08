@@ -48,7 +48,7 @@ lemma exists_pow_char_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y 
     exact ⟨z, hz, by rw [pow_succ', pow_mul]⟩
 
 lemma taylor_of_mem_perfectField (c : P) (hc : c ∈ U.P₀) : (U.taylor ⟨c, U.le₁ hc⟩ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C c := by
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p :=
     charP_of_injective_algebraMap (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (MvPowerSeries.C_injective (σ := Fin j)) p
   ext I
   by_cases hI : I = 0

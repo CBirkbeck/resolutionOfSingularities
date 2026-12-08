@@ -11,11 +11,11 @@ theorem isClosed_of_finiteDimensional {H : Type u} [NormedField H] [IsUltrametri
     (F : IntermediateField K H) [FiniteDimensional K F] : IsClosed (F : Set H) := by
   have : CompleteSpace K := hK.completeSpace_coe
   obtain ⟨c, hcK, hc0, hc1⟩ := hK1
-  letI : NontriviallyNormedField K :=
+  let : NontriviallyNormedField K :=
     { (inferInstance : NormedField K) with
       non_trivial := ⟨(⟨c, hcK⟩ : K)⁻¹, by
         rw [norm_inv]; exact (one_lt_inv₀ hc0).2 hc1⟩ }
-  letI : NormedSpace K H :=
+  let : NormedSpace K H :=
     { (inferInstance : Module K H) with
       norm_smul_le := fun a x => by rw [Algebra.smul_def, norm_mul]; rfl }
   have : FiniteDimensional K (Subalgebra.toSubmodule F.toSubalgebra) := ‹FiniteDimensional K F›

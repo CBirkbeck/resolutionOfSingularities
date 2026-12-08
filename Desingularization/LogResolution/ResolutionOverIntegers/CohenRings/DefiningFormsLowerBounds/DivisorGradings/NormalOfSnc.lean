@@ -35,8 +35,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hFrobeniusLiftBase
   have hBR := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR
   obtain ⟨q, hq, -, -, hloc⟩ := hb.atPrime hBR hR
-  letI : Algebra B R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
-  haveI := hloc
+  let : Algebra B R := (Subalgebra.inclusion hBR).toRingHom.toAlgebra
+  have := hloc
   exact IsLocalization.isNoetherianRing q.primeCompl R hBn
 
 omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in

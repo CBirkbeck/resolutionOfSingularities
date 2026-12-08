@@ -147,9 +147,9 @@ theorem setOf_smooth_zeros_finite_and_isSeparable {P : Type*} [Field P] [Algebra
       (Matrix.of fun i m => aeval a (pderiv m (g i))).det ≠ 0}.Finite ∧
     ∀ a : Fin j → P, (∀ i, aeval a (g i) = 0) →
       (Matrix.of fun i m => aeval a (pderiv m (g i))).det ≠ 0 → ∀ m, IsSeparable E (a m) := by
-  haveI := formallyUnramified_localizedPolyQuotient g
-  haveI : Module.Finite E (LocalizedPolyQuotient g) := Algebra.FormallyUnramified.finite_of_free E (LocalizedPolyQuotient g)
-  haveI : Algebra.FormallyEtale E (LocalizedPolyQuotient g) := Algebra.FormallyEtale.of_formallyUnramified_of_field E _
+  have := formallyUnramified_localizedPolyQuotient g
+  have : Module.Finite E (LocalizedPolyQuotient g) := Algebra.FormallyUnramified.finite_of_free E (LocalizedPolyQuotient g)
+  have : Algebra.FormallyEtale E (LocalizedPolyQuotient g) := Algebra.FormallyEtale.of_formallyUnramified_of_field E _
   refine ⟨?_, ?_⟩
   · let F : {a : Fin j → P | (∀ i, aeval a (g i) = 0) ∧
         (Matrix.of fun i m => aeval a (pderiv m (g i))).det ≠ 0} → (LocalizedPolyQuotient g →ₐ[E] P) :=
@@ -160,11 +160,11 @@ theorem setOf_smooth_zeros_finite_and_isSeparable {P : Type*} [Field P] [Algebra
       have := congrArg (fun φ => φ (toLocalizedQuotient g (X m))) hab
       simp only [F, evalAtSmoothZero_X] at this
       exact this
-    haveI := Finite.of_injective F hF
+    have := Finite.of_injective F hF
     exact Set.toFinite _
   · intro a ha hJ m
     let φ := evalAtSmoothZero g a ha hJ
-    haveI : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
+    have : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
     have h1 : a m = Ideal.kerLiftAlg φ (Ideal.Quotient.mk _ (toLocalizedQuotient g (X m))) := by
       rw [Ideal.kerLiftAlg_mk, evalAtSmoothZero_X]
     rw [h1]

@@ -70,7 +70,7 @@ theorem nonempty_algClosedValuedExtension (hnt : ∃ f : K, η.v f ≠ 0 ∧ η.
       simp only [gaussValuationFraction_algebraMap, NNReal.coe_one] at this
       rwa [gaussNorm_C hWeightedBoundProperties η hR] at this
   obtain ⟨Ω, _, _, w, ιr, hw⟩ := Desingularization.SemistableReduction.ImmediateExtensions.AlgClosedValuationExtension.exists_isAlgClosed_valuation_extension (gaussValuationFraction hWeightedBoundProperties η hR σ) hv
-  letI alg : Algebra k Ω := (ιr.comp (algebraMap k (BoundedFractionField hWeightedBoundProperties η hR σ))).toAlgebra
+  let alg : Algebra k Ω := (ιr.comp (algebraMap k (BoundedFractionField hWeightedBoundProperties η hR σ))).toAlgebra
   have htriv : ∀ c : k, w (algebraMap k Ω c) ≤ 1 := by
     intro c
     show w (ιr (algebraMap k (BoundedFractionField hWeightedBoundProperties η hR σ) c)) ≤ 1

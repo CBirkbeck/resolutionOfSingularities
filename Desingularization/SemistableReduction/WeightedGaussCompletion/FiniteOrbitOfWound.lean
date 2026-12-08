@@ -127,7 +127,7 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
       ← Finset.mul_prod_erase Finset.univ (fun a => eval (Gk g) (dR a)) (Finset.mem_univ i.1),
       ← mul_assoc, hg i.1 i.2]
   obtain ⟨M, _, _, _, ⟨P⟩⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_isAlgClosed_residueFieldEmbeddingData hA κ
-  letI : Algebra κ M := P.i.toAlgebra
+  let : Algebra κ M := P.i.toAlgebra
   have hR : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.IsTrivialNormWithResidueField κ M := ⟨fun c hc => by
       show ‖P.i c‖₊ = 1
       exact NNReal.coe_injective (by rw [coe_nnNorm]; exact P.triv c hc),
@@ -136,8 +136,8 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
       refine ⟨c, ?_⟩
       show ‖y - P.i c‖₊ < 1
       exact_mod_cast hc⟩
-  haveI : IsDomain (M ⊗[κ] k₁) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR k₁
-  haveI : IsDomain (M ⊗[κ] L) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR L
+  have : IsDomain (M ⊗[κ] k₁) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR k₁
+  have : IsDomain (M ⊗[κ] L) := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.isDomain_tensorProduct hR L
   have hs : ∀ f : Polynomial κ, f ≠ 0 → f.eval₂ (algebraMap κ M) P.s⁻¹ ≠ 0 :=
     eval₂_inv_ne_zero_of_forall_eval₂_ne_zero P.i P.s P.s_tr
   have hs1 : 1 < ‖P.s⁻¹‖ := by

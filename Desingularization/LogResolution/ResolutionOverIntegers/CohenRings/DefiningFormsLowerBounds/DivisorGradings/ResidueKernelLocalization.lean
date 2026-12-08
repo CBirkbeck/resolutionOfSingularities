@@ -30,7 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     X.ξ = localizationAtResidueKernel D.xm.η D.Tp D.xm.ρ (D.XT.T D.j) D.isRadiusTorsorFrame.1 := by
   have hB := chartAxioms_of_isNoetherianRing Λ
   obtain ⟨-, hic, hfr⟩ := genericPoint_isLocal_isIntegrallyClosed_isFractionField Λ p D
-  haveI := hic
+  have := hic
   have hm := X.ξmem
   rw [D.isRadiusTorsorFrame.2.2.1] at hm
   obtain ⟨A, m₁, m₂, hTorsorChart, hsp⟩ := hm

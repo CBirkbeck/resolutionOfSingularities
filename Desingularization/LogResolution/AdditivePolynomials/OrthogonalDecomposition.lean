@@ -26,7 +26,7 @@ theorem exists_isOrthogonal_decomposition (hF : IsComplete (F : Set E)) : ∀ (r
     set D := ⨅ l : S, ‖v - ∑ k, π k * l.1 k‖ with hDdef
     have hbdd : BddBelow (Set.range fun l : S => ‖v - ∑ k, π k * l.1 k‖) :=
       ⟨0, by rintro _ ⟨l, rfl⟩; exact norm_nonneg _⟩
-    haveI hne : Nonempty S := ⟨⟨0, fun k => F.zero_mem⟩⟩
+    have hne : Nonempty S := ⟨⟨0, fun k => F.zero_mem⟩⟩
     have hD0 : 0 ≤ D := le_ciInf fun l => norm_nonneg _
     have hDle : ∀ l : Fin m → E, (∀ k, l k ∈ F) → D ≤ ‖v - ∑ k, π k * l k‖ := fun l hl =>
       ciInf_le hbdd (⟨l, hl⟩ : S)

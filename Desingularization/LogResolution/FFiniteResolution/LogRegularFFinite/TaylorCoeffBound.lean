@@ -641,8 +641,8 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     (hj0 : ((jacobianAt δ θ g).submatrix id (fun i => σv (Sum.inl i))).det ≠ 0) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) (fun i => Sum.elim θ (fun m => algebraMap k K (s m)) (σv (Sum.inr i))) := by
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : ExpChar K p := ExpChar.prime (Fact.out)
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : ExpChar K p := ExpChar.prime (Fact.out)
   have hpd := hG.pdeg
   rw [ringExpChar.eq K p] at hpd ⊢
   obtain ⟨t, ht⟩ := hpd
@@ -711,7 +711,7 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     have := hDK (t i)
     rw [hDc] at this
     simpa [hdt] using this
-  letI : Algebra (ZMod p) K := ZMod.algebra K p
+  let : Algebra (ZMod p) K := ZMod.algebra K p
   have hW : Desingularization.LogResolution.PBasisDerivation.IsPBasisPowUnique p τ :=
     Desingularization.LogResolution.PBasisDerivation.isPBasisPowUnique_of_isUnit_det (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.isPBasisPowUnique_of_isPBasis (Equiv.refl _) t ht')
       (fun j => Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.derivationZModOfInt (d j)) (fun i j => hdt i j) (isUnit_iff_ne_zero.2 hdet)
@@ -755,9 +755,9 @@ theorem charP_of_ringExpChar_prime (hp : (ringExpChar k).Prime) : CharP k (ringE
 
 theorem taylorCoeffBoundOfCharPrime : TaylorCoeffBoundOfCharPrime k := by
   intro hp K L _ _ _ _ e q l D s δ θ g σv lam O N hG _hdim hg v τ j hj0 hA hl hr hmin h0 hτ _hlam f hf β hβ
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
-  haveI : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
-  haveI : CharP L (ringExpChar k) :=
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
+  have : CharP L (ringExpChar k) :=
     charP_of_injective_ringHom ((algebraMap K L).comp (algebraMap k K)).injective (ringExpChar k)
   have hpk : ((ringExpChar k : ℕ) : k) = 0 := CharP.cast_eq_zero k _
   set J := algebraMap K L j with hJdef
@@ -786,8 +786,8 @@ theorem taylorCoeffBoundOfCharPrime : TaylorCoeffBoundOfCharPrime k := by
 theorem pBasisAndCoeffBoundOfMinorNeZero : PBasisAndCoeffBoundOfMinorNeZero k := by
   intro hp K L _ _ _ _ e q l D s δ θ g σv lam O N hG hdim hg hchart v τ j hj0 hA hl hr hmin h0 hτ hlam
   refine ⟨?_, taylorCoeffBoundOfCharPrime k hp K L e q l D s δ θ g σv lam O N hG hdim hg hj0 hA hl hr hmin h0 hτ hlam⟩
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
-  haveI : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : CharP k (ringExpChar k) := charP_of_ringExpChar_prime k hp
   exact RatFuncTaylorDegreeBound.isPBasis_of_jacobianAt_det_ne_zero (ringExpChar k) g σv hG (fun c => (hG.basis c).exists) hg hchart hj0
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes

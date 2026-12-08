@@ -20,11 +20,11 @@ theorem isWound_initialReductions_mapPolynomials (hAmalgOrthoBasis : Amalgamatio
       (∀ a l, a < l → N a l = 0) ∧ MatrixDistLe (N.map f) Bm r ∧ MatrixDistLe (N.map K1.subtype) (F.M.map T) r)
     (hwd : IsWound (initialReductions F.M F.I)) :
     IsWound (initialReductions Bm (mapPolynomials F (f.comp ((T.comp F.B.subtype).codRestrict K1 (fun x => hB1 x x.2))))) := by
-  haveI : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
+  have : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
   obtain ⟨S, _, _, _, f', g', hf', hg', hcomm, hopbS⟩ :=
     hAmalgOrthoBasis K1 M1 Kb f K1.subtype n z1 (fun x => ⟨hf x, rfl⟩) hz1 hzM hzKb
   have hcz : ∀ x : K1, f' (f x) = g' (x : Kb) := fun x => RingHom.congr_fun hcomm x
-  haveI : CharP S p := charP_of_injective_ringHom g'.injective p
+  have : CharP S p := charP_of_injective_ringHom g'.injective p
   have hT0 : ∀ a, F.M a a ≠ 0 := fun a => (F.diag a).2
   have hTM0 : ∀ a, T (F.M a a) ≠ 0 := fun a => (map_ne_zero T).2 (hT0 a)
   have h1 := (hWoundInvariance.1 E Kb T F.j e' F.m F.u b F.M F.I hT F.opb hTu hT0 F.tri F.deg).1 hwd

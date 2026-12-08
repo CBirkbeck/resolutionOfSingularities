@@ -13,8 +13,8 @@ set_option maxHeartbeats 1200000 in
 theorem nonempty_toricAdicChart_away (C : ToricAdicChart p A Q e α β) {f : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     Nonempty (ToricAdicChart p (away A f) Q e α β) := by
   classical
-  letI := awayAlgebra A f
-  haveI := isLocalization_away hf h0
+  let := awayAlgebra A f
+  have := isLocalization_away hf h0
   have hle := le_away A f
   set fA : A := ⟨f, hf⟩ with hfA
   obtain ⟨ft, hft⟩ := Ideal.Quotient.mk_surjective (C.O.ι fA)

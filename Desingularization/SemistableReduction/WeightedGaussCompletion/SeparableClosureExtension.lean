@@ -9,12 +9,12 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvari
 theorem exists_separableClosure_ringEquiv_extending {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂] (e : κ₁ ≃+* κ₂) :
     ∃ f : SeparableClosure κ₁ ≃+* SeparableClosure κ₂,
       ∀ c, f (algebraMap κ₁ _ c) = algebraMap κ₂ _ (e c) := by
-  letI : Algebra κ₁ (SeparableClosure κ₂) :=
+  let : Algebra κ₁ (SeparableClosure κ₂) :=
     ((algebraMap κ₂ (SeparableClosure κ₂)).comp e.toRingHom).toAlgebra
-  haveI : Algebra.IsSeparable κ₁ (SeparableClosure κ₂) :=
+  have : Algebra.IsSeparable κ₁ (SeparableClosure κ₂) :=
     Algebra.IsSeparable.of_equiv_equiv e.symm (RingEquiv.refl _) (by
       ext c; simp [RingHom.algebraMap_toAlgebra])
-  haveI : IsSepClosure κ₁ (SeparableClosure κ₂) := ⟨inferInstance, inferInstance⟩
+  have : IsSepClosure κ₁ (SeparableClosure κ₂) := ⟨inferInstance, inferInstance⟩
   refine ⟨(IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).toRingEquiv,
     fun c => ?_⟩
   have := (IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).commutes c

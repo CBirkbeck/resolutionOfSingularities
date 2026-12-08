@@ -18,7 +18,7 @@ lemma exponentOfFin_apply (J : σ → Fin p) (m : σ) : exponentOfFin J m = J m 
 omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist N] in
 lemma pow_char_eq_map_frobenius_expand (g : MvPowerSeries σ N) :
     g ^ p = map (frobenius N p) (expand p hp.out.ne_zero g) := by
-  haveI : ExpChar N p := ExpChar.prime hp.out
+  have : ExpChar N p := ExpChar.prime hp.out
   exact (map_frobenius_expand p _).symm
 
 omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist N] in

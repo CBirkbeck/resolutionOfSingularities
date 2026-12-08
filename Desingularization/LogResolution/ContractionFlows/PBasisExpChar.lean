@@ -61,8 +61,8 @@ end
 theorem ringExpChar_eq_of_ringHom {K L : Type u} [Field K] [Field L] (f : K →+* L) :
     ringExpChar K = ringExpChar L := by
   have h : ringChar L = ringChar K := by
-    haveI : CharP K (ringChar K) := ringChar.charP K
-    haveI : CharP L (ringChar K) := (RingHom.charP_iff_charP f (ringChar K)).1 inferInstance
+    have : CharP K (ringChar K) := ringChar.charP K
+    have : CharP L (ringChar K) := (RingHom.charP_iff_charP f (ringChar K)).1 inferInstance
     exact ringChar.eq L (ringChar K)
   simp only [ringExpChar, h]
 

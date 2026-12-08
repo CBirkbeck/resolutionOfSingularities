@@ -47,7 +47,7 @@ theorem hasInteriorMonomialDenominator_includeMonoidAlgebra (hB1 : ∀ a ∈ Q',
   | zero => rw [map_zero]; exact hasInteriorMonomialDenominator_zero T hQ
   | add f g hf hg => rw [map_add]; exact hasInteriorMonomialDenominator_add T hQ hf hg
   | single q b =>
-    letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+    let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
     have e1 : (AddMonoidAlgebra.single q b : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
         algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 b) := by
       show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (appendZeroSubmonoidHom hQ) (AddMonoidAlgebra.single 0 b)

@@ -71,7 +71,7 @@ theorem isPresentedFunctionWithResidue_tsum_taylorMap {p e : ℕ} [Fact p.Prime]
       (fun π => ∑' d : Fin e →₀ ℕ, π (C ⟨algebraMap g K (t.T c d), hVg _⟩) * ∏ b, σ b π ^ d b)
       (C ⟨algebraMap g K c, hVg c⟩) := by
   let ι : g →+* v'.integer := (algebraMap g K).codRestrict v'.integer fun x => hVg x
-  letI : Algebra g (MvPolynomial (Fin 1) v'.integer) := (C.comp ι).toAlgebra
+  let : Algebra g (MvPolynomial (Fin 1) v'.integer) := (C.comp ι).toAlgebra
   have hal : ∀ x : g, algebraMap g (MvPolynomial (Fin 1) v'.integer) x = C ⟨algebraMap g K x, hVg x⟩ :=
     fun _ => rfl
   have hle : (algebraMap g K).fieldRange.toSubring ≤ v'.integer := by

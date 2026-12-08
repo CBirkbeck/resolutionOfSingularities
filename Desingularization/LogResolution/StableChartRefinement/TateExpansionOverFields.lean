@@ -13,7 +13,7 @@ open Desingularization.LogResolution.PushedBall.IsPresentedFunction Desingulariz
 theorem presentedFunctionTateExpansion_of_forall_field (hT : ∀ (κ : Type u) [Field κ], HenselianFunctions.HasRestrictedPowerSeriesExpansion κ) : PresentedFunctionTateExpansion.{u} := by
   intro A _ g I F _ _ _ e f b₀ hf
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     obtain ⟨c, h1, h2⟩ := hT g A I F e f b₀ (overField_of_ground_le_range g (by rintro _ ⟨x, hx, rfl⟩; exact ⟨⟨x, hx⟩, rfl⟩) hf)
     exact ⟨c, fun d => (iff_overGroundField_of_isGround h).2 (h1 d), h2⟩
   · obtain ⟨c, h1, h2⟩ := henselianFunctionIsRestrictedPowerSeries A I F e f b₀

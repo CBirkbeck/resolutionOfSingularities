@@ -14,8 +14,8 @@ theorem exists_laurentSubalgebra_lift (A : Subalgebra k K) (πB : A) {l : ℕ} (
     (hπ0 : φA πB ≠ 0) (hw0 : ∀ i, w i ≠ 0) :
     ∃ e : laurentSubalgebra A πB v →+* C, (∀ a : A, e (evalToLaurentSubalgebra A πB v (MvPolynomial.C a)) = φA a) ∧
       ∀ i, e (evalToLaurentSubalgebra A πB v (MvPolynomial.X i)) = w i := by
-  letI := (evalToLaurentSubalgebra A πB v).toAlgebra
-  haveI := isLocalization_laurentSubalgebra A πB v hπ hv
+  let := (evalToLaurentSubalgebra A πB v).toAlgebra
+  have := isLocalization_laurentSubalgebra A πB v hπ hv
   have hU : ∀ y : Submonoid.powers (constMulProdX A πB l),
       IsUnit (MvPolynomial.eval₂Hom φA w (y : MvPolynomial (Fin l) A)) := by
     rintro ⟨_, n, rfl⟩

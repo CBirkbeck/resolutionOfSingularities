@@ -28,7 +28,7 @@ theorem polyActOfInfiniteDecks_of_deckGroup [CharP k p] (hU : ExistsFrameSetting
     (hB : ForallFrameBall k p) (h1 : ExistsDeckGroupAction k p) (h2 : ForallResidueClassesAreDecks k p) (h3 : ForallDeckGroupOfResidueClasses k p) (h4 : ExistsAdaptedSetOfDeckGroup k p)
     (h5 : ApproxSubringWithCurveOfDeckGroupExhaustion k p) (h6 : HasPolynomialFamilyOfApproxSubring k p) : PolyActOfInfiniteDecks k p := by
   intro K P _ _ _ _ _ v η n t s j hj hη fr hs Y d0 d1 hinf ho ⟨F⟩
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   obtain ⟨U, u1, _, u3⟩ := exists_frameSetting_of_hullSetting hU hC hT hK hB Y.T F fr.vff fr.thick hη ho Y.cnt
   obtain ⟨D, hD⟩ := h1 K P v η n t s j hj hη fr hs Y d0 d1 F U u1 hinf
   have c := h2 K P v η n t s j hj hη fr hs Y d0 d1 F U u1 D hD

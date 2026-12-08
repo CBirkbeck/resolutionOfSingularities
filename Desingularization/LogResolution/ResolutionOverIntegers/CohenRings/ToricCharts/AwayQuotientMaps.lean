@@ -57,7 +57,7 @@ omit [FaithfulSMul Λ K] in
 theorem isLocalization_away_awayQuotientMapOfLe (A : Subalgebra Λ K) {s b e : K} (hs : s ∈ A) (hb : b ∈ A) (h0 : s * b ≠ 0) (he : e ∈ away A s) :
     @IsLocalization.Away _ _ (Ideal.Quotient.mk (Ideal.span {(⟨e, he⟩ : away A s)}) ⟨b, AwayLocalization.le_away A s hb⟩) _ _
       (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra := by
-  letI := (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra
+  let := (awayQuotientMapOfLe A (away_le_away_mul hb h0) he).toAlgebra
   have hs0 : s ≠ 0 := left_ne_zero_of_mul h0
   have hb0 : b ≠ 0 := right_ne_zero_of_mul h0
   have hsbA : s * b ∈ A := A.mul_mem hs hb

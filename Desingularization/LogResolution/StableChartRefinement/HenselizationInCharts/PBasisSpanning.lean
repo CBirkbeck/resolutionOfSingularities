@@ -42,7 +42,7 @@ theorem exists_eq_sum_pow_of_pSpansWithin {E : IntermediateField k Ω} {S : Suba
 open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness in
 theorem pSpansWithin_centerSubalgebra [Fact (ringExpChar Ω).Prime] {Y : Subalgebra k Ω} {D : ℕ} {T : Fin D → Ω}
     (h : PSpansWithin (ringExpChar Ω) (Y : Set Ω) T) : PSpansWithin (ringExpChar Ω) ((centerSubalgebra (normValuation Ω) Y : Subalgebra k Ω) : Set Ω) T := by
-  haveI := charP_ringExpChar (Ω := Ω)
+  have := charP_ringExpChar (Ω := Ω)
   refine Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPSpan.pSpansWithin_of_isRingOfFractionsIn (A := Y) ⟨le_centerSubalgebra Y, ?_⟩ fun a ha => ?_
   · rintro _ ⟨g, hg, h, hh, h1, rfl⟩
     have h0 : h ≠ 0 := by rintro rfl; simp at h1
@@ -85,7 +85,7 @@ variable [Fact (ringExpChar Ω).Prime]
 
 theorem isPBasis_extendedCoordinates (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) (extendedCoordinates A b) := by
-  haveI := charP_ringExpChar (Ω := Ω)
+  have := charP_ringExpChar (Ω := Ω)
   have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) L b := by
     refine ⟨fun i h => ?_, fun P d => ?_⟩
     · have := hG.1 i; rw [h, map_zero] at this; exact (hr i).ne this
@@ -96,7 +96,7 @@ theorem isPBasis_extendedCoordinates (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r 
 
 theorem pSpansWithin_extendedCoordinates (A : PowerSeriesFlow L) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PSpansWithin (ringExpChar Ω) ((centerSubalgebra (normValuation Ω) (supAdjoinFamily A b) : Subalgebra k Ω) : Set Ω)
     (fun i => ((extendedCoordinates A b i : adjoinFamily L b) : Ω)) := by
-  haveI := charP_ringExpChar (Ω := Ω)
+  have := charP_ringExpChar (Ω := Ω)
   refine pSpansWithin_centerSubalgebra (Desingularization.LogResolution.ThickLocalUniformization.CenterLocalizationPSpan.pSpansWithin_sup_adjoin (pSpansWithin_axisRing_coords A) (extendedCoordinates_mem A) (fun i => ?_) ?_)
   · rw [range_extendedCoordinates]; exact Or.inl ⟨i, rfl⟩
   · rw [range_extendedCoordinates]; exact Set.subset_union_right

@@ -117,7 +117,7 @@ theorem essFiniteType_overGround (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : S
 
 theorem bddValIndep_of_isAffineModel (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {κ : Subfield Ω} {K : IntermediateField k Ω}
     {A : Subalgebra k Ω} (hA : IsAffineModel κ w K A) : BddValIndep w K := by
-  haveI := essFiniteType_overGround hk hA
+  have := essFiniteType_overGround hk hA
   exact (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues (w := w) (valuation_algebraMap_eq_one_of_isAffineModel hA) (overGround κ K (fun c hc => hA.le_toSubalgebra (hA.ground_subset c hc)))).1
 
 theorem monomialValuesSpan_monomialCoords_of_algebraMap_mem_bot (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {K : IntermediateField k Ω} (C : ValuationChart w K) :

@@ -19,7 +19,7 @@ theorem existsChartOfCompletionData_of_residueLift (hK2 : IsPBasisRegularParamsA
     A hAfg hAfr hAle Ψ h0Ψ A₀ hA₀ hAA₀ hA₀S hden hdens ζ hζS hζ1 hζx x₀ y₀ W₀ hx₀A hy₀A hW₀A hx₀ hy₀ hW₀
     N τ hτ hτA j hjA hj0 hjmono hjτ h hhS hhmono hhτ hΨ
   classical
-  haveI : CharP S p := RingHom.charP (S.val : S →+* Ω) Subtype.val_injective p
+  have : CharP S p := RingHom.charP (S.val : S →+* Ω) Subtype.val_injective p
   let x0S : Fin r → S := fun i => ⟨x₀ i, hA₀S (hx₀A i)⟩
   let y0S : Fin c → S := fun i => ⟨y₀ i, hA₀S (hy₀A i)⟩
   let W0S : Fin e → S := fun l => ⟨W₀ l, hA₀S (hW₀A l)⟩

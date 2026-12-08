@@ -49,7 +49,7 @@ theorem ringHom_eq_of_isPBasis_of_norm_coeff_sub_le {p : ℕ} [Fact p.Prime] [Ch
     [DecidableEq ι] (t : ι → κ) (ht : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) (φ ψ : κ →+* MvPowerSeries σ E)
     (hφ : ∀ c I, ‖MvPowerSeries.coeff I (φ c)‖ ≤ 1) (hψ : ∀ c I, ‖MvPowerSeries.coeff I (ψ c)‖ ≤ 1) {r : ℝ}
     (hr : r < 1) (hd : ∀ c I, ‖MvPowerSeries.coeff I (φ c - ψ c)‖ ≤ r) (h1 : ∀ i, φ (t i) = ψ (t i)) : φ = ψ := by
-  haveI : CharP (MvPowerSeries σ E) p :=
+  have : CharP (MvPowerSeries σ E) p :=
     charP_of_injective_algebraMap (algebraMap E (MvPowerSeries σ E)).injective p
   let φ' : κ →+* integralSeries (σ := σ) (E := E) := φ.codRestrict _ (fun c => hφ c)
   let ψ' : κ →+* integralSeries (σ := σ) (E := E) := ψ.codRestrict _ (fun c => hψ c)
@@ -180,10 +180,10 @@ theorem existsBoundedDegreeLiftOfReducedIdeal [CharP k p] : ExistsBoundedDegreeL
   classical
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn hDk F Δ hO hW B K₂ θ aK haK hB hcl hsep hK₂ hkap
     haK2 AK hAK
-  haveI hCP : CharP P p := charPBigField k p K P v G η n t s e' j hj hη hF hsj Y
-  haveI hCK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI hCK' : CharP Y.T.K' p := WeightedFrameDistance.charP_of_ringHom p Y.T.K'.subtype
-  haveI hCkst : CharP Y.T.an.kst p := RingHom.charP Y.T.an.kst.subtype Subtype.val_injective p
+  have hCP : CharP P p := charPBigField k p K P v G η n t s e' j hj hη hF hsj Y
+  have hCK : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have hCK' : CharP Y.T.K' p := WeightedFrameDistance.charP_of_ringHom p Y.T.K'.subtype
+  have hCkst : CharP Y.T.an.kst p := RingHom.charP Y.T.an.kst.subtype Subtype.val_injective p
   have he'' : Δ.Fr.e'' = 0 := by
     rw [Δ.e''_eq]; exact (numVarPBasisEq k p K P v G η n t s e' j hj hη hF hsj Y hjs hjn).trans he
   have hal : ∀ c : Y.T.an.kst, ((Δ.Fr.al c : Y.T.K') : P) = η (c : K) := by

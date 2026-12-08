@@ -99,9 +99,9 @@ private lemma Desingularization.LogResolution.subfield_map_closure {A B : Type*}
 private lemma Desingularization.LogResolution.finiteDimensional_and_isSeparable_of_separable_generator {E L : Type*} [Field E] [Field L] [Algebra E L] (θ : L) (hs : IsSeparable E θ)
     (htop : ∀ S : Subfield L, Set.range (algebraMap E L) ⊆ S → θ ∈ S → S = ⊤) :
     FiniteDimensional E L ∧ Algebra.IsSeparable E L := by
-  haveI : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
+  have : FiniteDimensional E (IntermediateField.adjoin E {θ}) :=
     IntermediateField.adjoin.finiteDimensional hs.isIntegral
-  haveI : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
+  have : Algebra.IsSeparable E (IntermediateField.adjoin E {θ}) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable E L).2 hs
   have h1 : (IntermediateField.adjoin E {θ}).toSubfield = ⊤ :=
     htop _ (fun _ ⟨c, hc⟩ => hc ▸ IntermediateField.algebraMap_mem _ c)
@@ -532,12 +532,12 @@ set_option maxHeartbeats 1000000 in
 omit [Fact (Nat.Prime p)] in
 theorem existsGaussGeneratorsOfSeparableExtension_of_residueValueBasis [CharP k p] (hResidueValueBasis : ExistsResidueValueBasisOfOrthogonalMonomials.{u} p) (hXL : ExistsGaussLayoutIndependentValues k p) : ExistsGaussGeneratorsOfSeparableExtension k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hF hsj Y he hjs hjn B K₂ θ hB hcl hsep hK₂ hkap h5
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have hK'c : CompleteSpace Y.T.K' := Desingularization.LogResolution.completeSpace_of_sphericallyComplete Y.T.sph
   obtain ⟨tK2, htK2⟩ := h5
-  haveI hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
+  have hKtc : CompleteSpace K₂ := hcl.completeSpace_coe
   set f₂ : K₂ →+* P := Y.T.K'.subtype.comp K₂.subtype with hf₂
-  haveI : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
+  have : CharP K₂ p := (RingHom.charP_iff_charP f₂ p).2 inferInstance
   have hf₂n : ∀ y : K₂, ‖f₂ y‖ = ‖y‖ := fun y => rfl
   obtain ⟨d0, r, hsd, hgs, hind⟩ := hXL K P v G η n t s e' j hj hη hF hsj Y he hjs hjn
   have hj' : j = G.e + d0 + r := hjs.trans hsd

@@ -87,7 +87,7 @@ theorem quotientPointMemBlowup_of_wallPrincipal (hB : SubalgebraSpecProperties k
   choose ge hge using hw
   set T : Set A.K := Set.range (fun t : S => (ge t).1 ^ M * (g₀ / f₀) ^ (-(ge t).2)) with hT
   have hTf : T.Finite := by
-    haveI := hSf.to_subtype
+    have := hSf.to_subtype
     exact Set.finite_range _
   have hTr : T ⊆ DescentIdeals.descentIdeal A B i μ M a b Ξ R₀ := by
     rintro _ ⟨t, rfl⟩

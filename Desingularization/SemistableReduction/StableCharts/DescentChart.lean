@@ -36,8 +36,8 @@ theorem exists_descentChart_of_dynamics
   intro k κ _ _ _ _ _ p _ _ hinf K hvff N a _ ha n FF nA ℓA X Y Z hOK hstar J A₂ hA₂ hC₂A hJ hΘp hTor Ψ hΨ
   obtain ⟨j, hj⟩ := hstar
   obtain ⟨hB, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-  haveI := hcomp
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have := hcomp
   exact exists_stableRefinement_of_hasBallLifting hB (Fact.out) ‹CharP k p› (hD k κ p hinf K N a n FF nA ℓA X Y hvff ha)
     (hS k κ p hinf K N a n FF nA ℓA X Y hvff ha) (hT k κ p hinf K N a n FF nA ℓA X Y hvff ha)
     (hC2 k κ p hinf K N a n FF nA ℓA X Y hvff ha) isGaussTuples (hGI k κ p hinf K N a n FF nA ℓA X Y hvff ha)

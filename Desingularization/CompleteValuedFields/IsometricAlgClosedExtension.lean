@@ -22,7 +22,7 @@ theorem isUltrametricDist_completion (N : Type*) [NormedField N] [IsUltrametricD
 theorem exists_isometric_algClosed_extension (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] : ∃ (L : Type u) (_ : NontriviallyNormedField L) (_ : IsUltrametricDist L)
       (_ : IsAlgClosed L) (f : K →+* L), ∀ x, ‖f x‖ = ‖x‖ := by
-  letI := spectralNorm.nontriviallyNormedField K (AlgebraicClosure K)
+  let := spectralNorm.nontriviallyNormedField K (AlgebraicClosure K)
   refine ⟨AlgebraicClosure K, inferInstance, ?_, inferInstance, algebraMap _ _,
     fun x => spectralNorm_extends x⟩
   exact IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun x y =>
@@ -32,13 +32,13 @@ theorem isAlgClosed_completion (L : Type u) [NontriviallyNormedField L] [IsUltra
     [IsAlgClosed L] : IsAlgClosed (UniformSpace.Completion L) := by
   classical
   set S := UniformSpace.Completion L
-  haveI : IsUltrametricDist S := isUltrametricDist_completion L
+  have : IsUltrametricDist S := isUltrametricDist_completion L
   obtain ⟨x₀, hx₀⟩ := NontriviallyNormedField.non_trivial (α := L)
-  letI : NontriviallyNormedField S := nontriviallyNormedFieldOfNormNeOne S ⟨(x₀ : S), by
+  let : NontriviallyNormedField S := nontriviallyNormedFieldOfNormNeOne S ⟨(x₀ : S), by
     intro h; rw [← UniformSpace.Completion.norm_coe, h, norm_zero] at hx₀; linarith, by
     rw [UniformSpace.Completion.norm_coe]; exact hx₀.ne'⟩
-  letI : NormedField (AlgebraicClosure S) := spectralNorm.normedField S (AlgebraicClosure S)
-  haveI : IsUltrametricDist (AlgebraicClosure S) :=
+  let : NormedField (AlgebraicClosure S) := spectralNorm.normedField S (AlgebraicClosure S)
+  have : IsUltrametricDist (AlgebraicClosure S) :=
     IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun x y =>
       isNonarchimedean_spectralNorm x y
   set ι : S →+* AlgebraicClosure S := algebraMap _ _ with hι
@@ -48,7 +48,7 @@ theorem isAlgClosed_completion (L : Type u) [NontriviallyNormedField L] [IsUltra
   have hiso : Isometry ι := Isometry.of_dist_eq hιd
   set j : L →+* AlgebraicClosure S := ι.comp UniformSpace.Completion.coeRingHom with hj
   set C : Subfield (AlgebraicClosure S) := j.fieldRange
-  haveI : IsAlgClosed C := IsAlgClosed.of_ringEquiv L C j.rangeRestrictFieldEquiv
+  have : IsAlgClosed C := IsAlgClosed.of_ringEquiv L C j.rangeRestrictFieldEquiv
   have hdense : ∀ s : S, ι s ∈ closure (C : Set (AlgebraicClosure S)) := by
     intro s
     rw [Metric.mem_closure_iff]
@@ -107,14 +107,14 @@ theorem existsIsometricCompleteAlgClosed : ExistsIsometricCompleteAlgClosed.{u} 
   intro N _ _
   by_cases h : ∃ x : N, x ≠ 0 ∧ ‖x‖ ≠ 1
   · set K := UniformSpace.Completion N
-    haveI : IsUltrametricDist K := isUltrametricDist_completion N
+    have : IsUltrametricDist K := isUltrametricDist_completion N
     obtain ⟨x, hx0, hx1⟩ := h
-    letI : NontriviallyNormedField K := nontriviallyNormedFieldOfNormNeOne K ⟨(x : K), by
+    let : NontriviallyNormedField K := nontriviallyNormedFieldOfNormNeOne K ⟨(x : K), by
       intro h; rw [← norm_eq_zero, UniformSpace.Completion.norm_coe, norm_eq_zero] at h; exact hx0 h,
       by rw [UniformSpace.Completion.norm_coe]; exact hx1⟩
     obtain ⟨L, _, _, _, f, hf⟩ := exists_isometric_algClosed_extension K
-    haveI : IsUltrametricDist (UniformSpace.Completion L) := isUltrametricDist_completion L
-    haveI := isAlgClosed_completion L
+    have : IsUltrametricDist (UniformSpace.Completion L) := isUltrametricDist_completion L
+    have := isAlgClosed_completion L
     refine ⟨UniformSpace.Completion L, inferInstance, inferInstance, inferInstance, inferInstance,
       (UniformSpace.Completion.coeRingHom.comp f).comp UniformSpace.Completion.coeRingHom,
       fun y => ?_⟩

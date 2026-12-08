@@ -91,7 +91,7 @@ end EmptyOfLowDimension
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.exists_empty_germ (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] {mm : ℕ} {tt : Fin mm → k} [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] (p : ℕ)
     [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : k →+* κ} {eb : ℕ} {sb : Fin eb → k} {φb : k →+* k} : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermEventuallyEmpty k p κ red sb tt φb := by
   intro hB K _ _ _ O _ _ _ V B T h _
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨(by assumption : _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsAdmissibleBase _ p tt B).2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨(by assumption : _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.IsAdmissibleBase _ p tt B).2.1⟩
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.EmptyOfLowDimension.exists_empty_of_ringKrullDim_le hB.dim.le h
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization

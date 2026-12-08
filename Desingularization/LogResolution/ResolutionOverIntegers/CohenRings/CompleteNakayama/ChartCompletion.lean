@@ -196,18 +196,18 @@ theorem bijective_algebraMap_of_isAdicComplete {A A' : Type u} [CommRing A] [IsD
     (hsep : FractionFieldSeparableOfFinite A A')
     (huniq : CentredEmbeddingsUnique A A' C VC) :
     Function.Bijective (algebraMap A A') := by
-  haveI hFin : Module.Finite A A' := completeNakayamaFiniteness.{u} A A' hA hA' hfin hres
+  have hFin : Module.Finite A A' := completeNakayamaFiniteness.{u} A A' hA hA' hfin hres
   have ham' : algebraMap A A' a ∈ maximalIdeal A' := map_nonunit (algebraMap A A') a ham
   have hd : ringKrullDim A' = ringKrullDim A := by
     rw [krullDim_eq_quotient_span_singleton_add_one.{u} A' _ ha0' ham', krullDim_eq_quotient_span_singleton_add_one.{u} A a ha0 ham, hdim]
   have hinj : Function.Injective (algebraMap A A') := injective_of_finite_eq_krullDim.{u} A A' hd
-  haveI : FaithfulSMul A A' := (faithfulSMul_iff_algebraMap_injective A A').mpr hinj
-  haveI : FaithfulSMul A (FractionRing A') := by
+  have : FaithfulSMul A A' := (faithfulSMul_iff_algebraMap_injective A A').mpr hinj
+  have : FaithfulSMul A (FractionRing A') := by
     rw [faithfulSMul_iff_algebraMap_injective, IsScalarTower.algebraMap_eq A A' (FractionRing A')]
     exact (IsFractionRing.injective A' (FractionRing A')).comp hinj
-  letI := FractionRing.liftAlgebra A (FractionRing A')
-  haveI := FractionRing.isScalarTower_liftAlgebra A (FractionRing A')
-  haveI : Algebra.IsSeparable (FractionRing A) (FractionRing A') :=
+  let := FractionRing.liftAlgebra A (FractionRing A')
+  have := FractionRing.isScalarTower_liftAlgebra A (FractionRing A')
+  have : Algebra.IsSeparable (FractionRing A) (FractionRing A') :=
     hsep (ValuationSubringFractionField.finite_fractionField (A := A) (A' := A') (K' := FractionRing A) (L' := FractionRing A'))
   refine bijective_of_finite_separable_uniqueEmbedding.{u} A A' (FractionRing A) (FractionRing A') C VC hVA hVm (fun sg₁ sg₂ h1 h1' h2 h2' => ?_)
   have hag : ∀ (sg : FractionRing A' →ₐ[FractionRing A] C) (x : A),

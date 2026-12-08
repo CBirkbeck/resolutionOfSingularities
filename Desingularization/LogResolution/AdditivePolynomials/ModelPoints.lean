@@ -34,7 +34,7 @@ theorem modelPointsCondition_of_existsVirtualCoordinatesPolydisc (hD0 : ExistsVi
     (hV : ∃ x : K, v x ≠ 0 ∧ v x ≠ 1) (hT : Desingularization.LogResolution.ThickLocalUniformization.IsThick p v) (hiso : ∀ g, ‖η g‖ = v g)
     (hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η)) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingBasis k t) (S : TangentModelData p η t j) :
     ModelPointsCondition S := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨x, hx, -⟩ := Desingularization.LogResolution.AnalyticFrames.FrobeniusPBasis.exists_isPBasis_intermediateField_of_pow_mem (p := p) hj ht S.M S.a S.pow_mem
     (fun m => S.base_mem ⟨Fin.castLE hj m, m.2⟩)
   have hFK : HasFinitePBasis K := ⟨n, t, ht⟩
@@ -136,7 +136,7 @@ theorem exists_isPolydiscAutomorphism_map_seriesMap (hTC : TangentModelsDifferBy
       ∀ h : S.M, map (g : P →+* P) (S.Φ h) = subst τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (S.Φ h)) := by
   obtain ⟨-, h2⟩ := hTC K P v G η hV hT hiso hsm n t j hj hP ht
   obtain ⟨Q, S1, hM, -, hQ, hΦ1⟩ := h2 S a ha
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hQg : Q = (g : P →ₐ[k] P).comp η := by
     apply AlgHom.ext; intro x
     have e1 : Q (x ^ p ^ S.a) = g (η (x ^ p ^ S.a)) := by

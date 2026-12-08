@@ -78,7 +78,7 @@ theorem exists_isIsometryFixing_of_norm_eval_eq (hX : Desingularization.Semistab
   let evA : MvPolynomial ℕ M →+* P := (MvPolynomial.eval a).comp ψ
   let evY : MvPolynomial ℕ M →+* P := (MvPolynomial.eval y).comp ψ
   have hn : ∀ F, ‖evY F‖ = ‖evA F‖ := fun F => hy (ψ F) (hψc F)
-  haveI : (RingHom.ker evA).IsPrime := RingHom.ker_isPrime evA
+  have : (RingHom.ker evA).IsPrime := RingHom.ker_isPrime evA
   have hIY : ∀ F ∈ RingHom.ker evA, evY F = 0 := fun F hF => by
     rw [RingHom.mem_ker] at hF; rw [← norm_eq_zero, hn, norm_eq_zero]; exact hF
   let gA : MvPolynomial ℕ M ⧸ RingHom.ker evA →+* P :=

@@ -10,7 +10,7 @@ universe u
 namespace Desingularization.LogResolution.JacobianResolution.NonRegularLocusBlowup
 
 theorem quasiCompact_of_isOpenImmersion {U Y : Scheme.{u}} [IsNoetherian Y] (j : U ⟶ Y) [IsOpenImmersion j] : QuasiCompact j := by
-  haveI : NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
+  have : NoetherianSpace U := j.isOpenEmbedding.isInducing.noetherianSpace
   infer_instance
 
 end Desingularization.LogResolution.JacobianResolution.NonRegularLocusBlowup

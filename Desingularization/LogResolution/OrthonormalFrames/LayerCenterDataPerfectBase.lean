@@ -25,10 +25,10 @@ theorem layerCenterDataExists_of_perfectBaseField {k : Type u} [Field k] [Desing
     (hVC : FiberSystems.VirtualCoordinatesIsFiberSystem k p) (hFV : FiberSystems.FiberSystemBaseChangeAndVolume k p) (hFiberExtendsInsep : ArtinSchreierFlows.RadicialExtensionFibration k p) (hSep : ArtinSchreierFlows.IntermediateFieldHasRelativePBasis k p)
     (hD0 : AlgClosedValuedFields.ExistsVirtualCoordinatesPolydisc k p) : TaylorCenterDataExists k p := by
   intro K P _ _ _ _ _ v G ι n t s e' j hj S κ w β hv hfr hsj hP hJ hsm _ hst E L
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hP.ac
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : IsAlgClosed E.Q := E.big.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hP.ac
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : IsAlgClosed E.Q := E.big.ac
   obtain ⟨ΦL, c₀, hvc, hrad, hc₀, hlast⟩ := exists_isVirtualCoordinates_extending_seriesMap hSep hVC hFiberExtendsInsep hFV hD0 v ι t G hv hfr hP hsm S
   obtain ⟨e₀, he⟩ := exists_pow_eq_subst_of_isRadicialSubst hrad hP.onto
   set e := max e₀ S.a with he_def
@@ -85,7 +85,7 @@ theorem layerCenterDataExists_of_perfectBaseField {k : Type u} [Field k] [Desing
       exact hle
     · rintro x ⟨cc, hcc, rfl⟩
       exact L.KK.sum_mem fun i _ => L.KK.mul_mem (hKKj (hcc i)) (hmem _)
-  haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+  have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
   have hKKmem : ∀ x, x ∈ L.KK ↔ x ∈ spanSet L.KKj bL := fun x => by
     rw [← hKKeq]; rfl
   let ε : Fin n → L.KK := fun m => ⟨ξL (boundedCoeffsX hO m), hmem _⟩

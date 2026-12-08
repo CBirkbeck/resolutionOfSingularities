@@ -37,10 +37,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.divisorIsHomogeneous_of (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasOpenRegularLocusOfFiniteType Λ) (hLoc : ExistsHomogeneousNormalLocalization Λ p κ red s t φ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorIsHomogeneous Λ p κ red s t φ := by
   intro hM
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hM
-  haveI := hM.isDomain
-  haveI := hM.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hM.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hM
+  have := hM.isDomain
+  have := hM.isNoetherianRing_of_frobeniusLiftBase
+  have := hM.charZero
   intro D P G hG
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   have hne : D.blowupSpace.Nonempty := ⟨P.η, P.ηmem⟩

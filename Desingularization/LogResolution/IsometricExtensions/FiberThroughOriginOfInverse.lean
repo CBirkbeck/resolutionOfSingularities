@@ -15,7 +15,7 @@ theorem exists_evalTsum_map_eq_of_isIntegral_gaussField (G : Desingularization.N
     (hξ : ∀ x, ‖ξ x‖ = ‖x‖) (e : Fin j → H) (hint : ∀ m, @IsIntegral G.E H _ _ T₁.toAlgebra (e m)) :
     ∃ e' : Fin j → Q, (∀ m, ‖e' m‖ = ‖e m‖) ∧ ∀ (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) (c : G.E),
       HasSum (fun I => T₁ (coeff I f) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval e I) (T₁ c) → Desingularization.NonarchimedeanAnalysis.evalTsum e' (map ξ f) = ξ c := by
-  letI : NontriviallyNormedField G.E :=
+  let : NontriviallyNormedField G.E :=
     { (inferInstance : NormedField G.E) with
       non_trivial := ⟨(G.ψ (algebraMap P G.O l))⁻¹, by
         rw [norm_inv, norm_embedding_algebraMap]; exact (one_lt_inv₀ (norm_pos_iff.2 hl0)).2 hl1⟩ }
@@ -31,9 +31,9 @@ theorem exists_mem_fiberThroughOrigin_of_agreeWithinDistance_of_inverse (hFZ : D
     (hH : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β) (H : Type u) [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
     (T₁ T₂ : G.E →+* H) (d : ℝ) (hd : d < 1) (hPt : Desingularization.NonarchimedeanAnalysis.Polydisc.AgreeWithinDistance G β d T₁ T₂) (hne : T₁ ≠ T₂) :
     ∃ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin fun m => (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), a ≠ 0 ∧ ‖a‖ ≤ d := by
-  haveI := charP_of_algebra k P p
-  haveI := hH.big.ac
-  haveI := completeSpace_of_isLargeValuedField hH.big
+  have := charP_of_algebra k P p
+  have := hH.big.ac
+  have := completeSpace_of_isLargeValuedField hH.big
   have hS : ∀ x, ‖T₁ x‖ = ‖x‖ := fun x => (hPt.1.1 x).1
   have hd0 : 0 ≤ d := by have := hPt.2 1; simpa using this
   obtain ⟨e, he_ne, he_le, hzero⟩ := exists_ne_zero_evalTsum_taylor_of_agreeWithinDistance G β T₁ T₂ d hd hPt hne
@@ -46,8 +46,8 @@ theorem exists_mem_fiberThroughOrigin_of_agreeWithinDistance_of_inverse (hFZ : D
     rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, hzero x] at hs
     simpa [coeff_map] using hs
   obtain ⟨Q, _, _, _, ξ, g, τ, hQ, hξ, hτ0, hC⟩ := hH.gen
-  haveI := hQ.ac
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
+  have := hQ.ac
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
   obtain ⟨e', he'n, he'⟩ := exists_evalTsum_map_eq_of_isIntegral_gaussField G hl0 hl1 T₁ hS ξ hξ e hint
   have hB' : ∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum e' (map ξ (G.taylor (G.ψ (β x)))) = ξ (G.ψ (β x)) := fun x =>
     he' _ _ (hHS x)

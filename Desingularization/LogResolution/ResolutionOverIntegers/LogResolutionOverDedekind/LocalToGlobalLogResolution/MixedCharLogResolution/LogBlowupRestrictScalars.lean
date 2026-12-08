@@ -368,9 +368,9 @@ theorem isAdmissibleFrame_baseChange (p : CohenPowerSeriesBase.{u}) [Fact (Desin
     letI := d.fieldAlgebra
     haveI := d.isScalarTower
     ∃ F'' : EquivariantBoundaryVariety (PowerSeriesBaseRing.{u} d.b) K 0, F''.X = spaceRestrictScalars F.X ∧ F''.π = idealSheafBaseChange F.π ∧ IsAdmissibleFrame d.b true F'' := by
-  letI := d.baseAlgebra
-  letI := d.fieldAlgebra
-  haveI := d.isScalarTower
+  let := d.baseAlgebra
+  let := d.fieldAlgebra
+  have := d.isScalarTower
   have h := d.isFiniteLocalBaseChange
   obtain ⟨F'', hX, hπ, hp⟩ := framesRestrictScalars_of_charts_of_spaceNotions chartsRestrictScalars (spaceNotionsRestrictScalars_of_chartsRestrictScalars chartsRestrictScalars) _ _ K h F
   refine ⟨F'', hX, hπ, ?_, ?_, fun _ => ?_, fun hh => by simp at hh⟩
@@ -384,11 +384,11 @@ theorem isAdmissibleFrame_baseChange (p : CohenPowerSeriesBase.{u}) [Fact (Desin
 theorem monomialOfPrincipalOnLogBlowupBaseChange : MonomialOfPrincipalOnLogBlowupBaseChange.{u} := by
   intro hK p _ K _ _ F m D hOK hp hD W V hW hV hS J hJ hC hicl V₁ hV₁ hP R hR
   obtain ⟨d⟩ := nonempty_finiteBaseChangeDatum_of_natCast_ne_zero p K hp
-  letI := d.baseAlgebra
-  letI := d.fieldAlgebra
-  haveI := d.isScalarTower
-  haveI := d.faithfulSMul
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} d.b)) := ⟨Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.toricAdicChart_properties _⟩
+  let := d.baseAlgebra
+  let := d.fieldAlgebra
+  have := d.isScalarTower
+  have := d.faithfulSMul
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} d.b)) := ⟨Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.toricAdicChart_properties _⟩
   have h := d.isFiniteLocalBaseChange
   obtain ⟨F'', hX, hπ, hOK''⟩ := isAdmissibleFrame_baseChange p d F hOK
   have hF : IsFrameRestrictScalars F F'' := isFrameRestrictScalars_of_eq hX hπ

@@ -65,11 +65,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hLC : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.IsLogBlowupTransOfGoodOverBase k t) (hMX : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ExistsPersistentMinimalExpansion k t)
     (hE : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantOpenExtendsToStable k) (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsEquivariantOfStableOnBlowup k) (hBb : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantClosedUnderOpenAndMonomialBlowupOverBase k) : StableStepOnOverFrames k p κ red sd t φ := by
   intro hB K K' _ _ _ _ _ _ _ _ O _ _ _ V F₀ N l X hp hsc hBO hCy hcard hAC _ hBig s J hs hJ
-  haveI : IsDomain k := hB.isDomain
-  haveI : IsNoetherianRing k := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero k := hB.charZero
+  have : IsDomain k := hB.isDomain
+  have : IsNoetherianRing k := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero k := hB.charZero
   have hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ k red e mt sd t φ hB
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) := ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizationFinite k hB hFN⟩
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k) := ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.normalizationFinite k hB hFN⟩
   have hscX : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters X.F t := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hB) hsc X
   obtain ⟨s', m, hs', hm1, hm2, hm3, hUo, hsnc, hpr, htop, hlast⟩ :=
     exists_monomialBlowup_isStrictNormalCrossings_centered hTP hGO hLC X.F hscX (EquivariantNormalizedBlowup.isPrincipalAt_boundaryIdeal_over hBO X) hs.1 hJ.1

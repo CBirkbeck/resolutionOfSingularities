@@ -18,7 +18,7 @@ lemma card_transcendenceBasis_eq (F : Subfield (Desingularization.Nonarchimedean
     (T : Set (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) (hT : IsTranscendenceBasis F (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :
     #T = #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) := by
   refine le_antisymm (Cardinal.mk_set_le T) (not_lt.1 fun h => ?_)
-  haveI := hT.isAlgebraic
+  have := hT.isAlgebraic
   have h1 := Algebra.IsAlgebraic.cardinalMk_le_max
     (Algebra.adjoin F (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)
   have h2 := Algebra.cardinalMk_adjoin_le (R := F) (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))

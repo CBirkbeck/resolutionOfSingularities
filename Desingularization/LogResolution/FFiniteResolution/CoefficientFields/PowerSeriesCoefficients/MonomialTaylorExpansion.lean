@@ -454,7 +454,7 @@ theorem algebraicIndependent_of_hasPDegree_add (K : Subfield Ω) {s m : ℕ} (hK
   have hCL : CharP L p := ⟨fun n => by
     rw [← (algebraMap L Ω).injective.eq_iff, map_natCast, map_zero]; exact CharP.cast_eq_zero_iff Ω p n⟩
   have hfg : L.FG := IntermediateField.fg_adjoin_of_finite (Set.finite_range z)
-  haveI : Algebra.EssFiniteType K L := IntermediateField.essFiniteType_iff.2 hfg
+  have : Algebra.EssFiniteType K L := IntermediateField.essFiniteType_iff.2 hfg
   obtain ⟨D, hD⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 K L)
   have hPDegreeAddTrdeg := Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg p K L s D hK hD
   have hDm : D = m := by have := hasPDegree_unique hPDegreeAddTrdeg hL; omega
@@ -530,7 +530,7 @@ theorem isPBasis_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω} (
     (hres : ∀ f ∈ adicCompletion w S.ambientSubring, ∃ g ∈ κS, w (f - g) < 1) :
     PBasisAndFrobeniusFiniteness.IsPBasis p (fun k => (⟨((S.W k : S.S) : Ω), hW k⟩ : κS)) := by
   classical
-  haveI := charP_subfield (p := p) κS
+  have := charP_subfield (p := p) κS
   obtain ⟨_, _, _, hle, _, _, _⟩ := S.regm
   have hS1 : ∀ x : S.S, w (((x : S.S) : l) : Ω) ≤ 1 := fun x => hle x
   have hW1 : ∀ k, w (((S.W k : S.S) : l) : Ω) ≤ 1 := fun k => hS1 _

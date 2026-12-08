@@ -13,13 +13,13 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] {S : Scheme.{u}} [I
 
 theorem dvrLocalRingsOffClosed_finite [IsNoetherianRing k] (M : FunctionFieldModel S k K) (Z : Closeds S) {m : ℕ} (D : Fin m → Closeds S)
     (hgen : genericPoint S ∉ Z) (hD : ∀ x : S, x ∉ Z → IsStrictNormalCrossingsFamilyAt S D x) (i : Fin m) : (dvrLocalRingsOffClosed M Z D i).Finite := by
-  haveI : IsLocallyNoetherian S := by
-    haveI := M.ft
+  have : IsLocallyNoetherian S := by
+    have := M.ft
     exact LocallyOfFiniteType.isLocallyNoetherian M.s
-  haveI : CompactSpace S := by
-    haveI := M.qc
+  have : CompactSpace S := by
+    have := M.qc
     exact QuasiCompact.compactSpace_of_compactSpace M.s
-  haveI : IsNoetherian S := {}
+  have : IsNoetherian S := {}
   obtain ⟨T, hTf, hTc, hTi, hBT⟩ := NoetherianSpace.exists_finite_set_isClosed_irreducible (D i).2
   let g : T → S := fun t => (hTi t.1 t.2).genericPoint
   have hgsp : ∀ (t : T) {x : S}, x ∈ t.1 → g t ⤳ x := fun t x hx =>
@@ -30,7 +30,7 @@ theorem dvrLocalRingsOffClosed_finite [IsNoetherianRing k] (M : FunctionFieldMod
   have hgB : ∀ t : T, g t ∈ D i := fun t => by
     show g t ∈ (D i).carrier
     rw [hBT]; exact ⟨t.1, t.2, hgt t⟩
-  haveI : Finite T := hTf.to_subtype
+  have : Finite T := hTf.to_subtype
   refine (Set.finite_range fun t => M.point (g t)).subset ?_
   rintro _ ⟨x, hxD, -, hdvr, rfl⟩
   have hx' : x ∈ (D i).carrier := hxD
@@ -59,7 +59,7 @@ theorem isSncWithDivisors_of_not_mem [FaithfulSMul k K] (hK : StalkGeneralizatio
     rw [hK.2.2.2.2 S x y y' h h' ((hpe i y h hy hd).trans (hpe i y' h' hy' hd').symm)]
   set R := M.point x with hR
   set se := AffineCharts.stalkEquivPoint M x
-  haveI : IsRegularLocalRing R := IsRegularLocalRing.of_ringEquiv se
+  have : IsRegularLocalRing R := IsRegularLocalRing.of_ringEquiv se
   let z : Fin n → R := fun i => se (r i)
   have hzspan : Ideal.span (Set.range z) = maximalIdeal R := by
     have h1 : Ideal.map (se : S.presheaf.stalk x →+* R) (Ideal.span (Set.range r)) = Ideal.span (Set.range z) := by

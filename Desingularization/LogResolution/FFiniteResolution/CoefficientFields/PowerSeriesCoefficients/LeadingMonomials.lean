@@ -253,7 +253,7 @@ private theorem exists_linearIndependent_expansion {κ' : Subfield Ω} (A : Inte
       ∀ i, g i = ∑ j, (lam i j : Ω) * bs j := by
   classical
   obtain ⟨b, hbsub, hspan, hli⟩ := exists_linearIndependent κ' (Set.range g)
-  letI : Fintype b := ((Set.finite_range g).subset hbsub).fintype
+  let : Fintype b := ((Set.finite_range g).subset hbsub).fintype
   let eqv := Fintype.equivFin b
   have hmem : ∀ i, ∃ c : b → κ', ∑ j, c j • (j : Ω) = g i := fun i => by
     have : g i ∈ Submodule.span κ' (Set.range (Subtype.val : b → Ω)) := by
@@ -321,8 +321,8 @@ theorem immediateSeparableSubsetClosure : ImmediateSeparableSubsetClosure.{u} p 
   set A : IntermediateField κ' Ω := algebraicClosure κ' Ω with hAdef
   have hAalg : ∀ z ∈ A, IsAlgebraic κ' z := fun z hz => mem_algebraicClosure_iff.1 hz
   have hA1 : ∀ z ∈ A, z ≠ 0 → w z = 1 := fun z hz h0 => valuation_eq_one_of_isIntegral htv (hAalg z hz).isIntegral h0
-  haveI : IsAlgClosed A := IsAlgClosure.isAlgClosed κ'
-  haveI : CharP A p := (RingHom.charP_iff_charP (algebraMap A Ω) p).2 inferInstance
+  have : IsAlgClosed A := IsAlgClosure.isAlgClosed κ'
+  have : CharP A p := (RingHom.charP_iff_charP (algebraMap A Ω) p).2 inferInstance
   have hw : Desingularization.LogResolution.Henselization.IsTrivialOn A Ω w := fun c hc => hA1 (algebraMap A Ω c) c.2 ((map_ne_zero _).2 hc)
   set κ₀ : IntermediateField A Ω := ⊥ with hκ₀def
   have hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1 := by

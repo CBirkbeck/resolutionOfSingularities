@@ -138,7 +138,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hcomp : fκ.comp red = g.comp (algebraMap Λ (MvPolynomial (Fin nB) c.A)) :=
     red.liftOfRightInverse_comp _ _ _
   rw [← hcomp] at hft
-  letI := fκ.toAlgebra
+  let := fκ.toAlgebra
   have : Algebra.FiniteType κ (S₁ ⧸ J) := RingHom.FiniteType.of_comp_finiteType hft
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.completeSeminormIsUntiltNorm Vp Λ κ red s t φ hW hAC hF1 S₁ J (Ideal.subset_span (by simp)) G.complete w hw hw1 hcc
 

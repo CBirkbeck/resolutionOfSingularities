@@ -43,12 +43,12 @@ theorem map_coeff_mul_eq_pow_smul_mul {p : ℕ} [Fact p.Prime] (hS : SeparableSp
     γ.map (fun f => T₂ (f.coeff i)) * A =
       (A l₀ l₀ / A a₀ a₀) ^ i • (A * γ.map fun f => T₁ (f.coeff i)) := by
   classical
-  haveI : Infinite E := by
-    haveI := infinite_of_isSepClosed p κ; exact Infinite.of_injective T₁ T₁.injective
+  have : Infinite E := by
+    have := infinite_of_isSepClosed p κ; exact Infinite.of_injective T₁ T₁.injective
   have hdet : IsUnit A.det := by
     rw [Matrix.det_of_isLowerTriangular A (isLowerTriangular_of_forall_lt_eq_zero hA)]
     exact isUnit_iff_ne_zero.mpr (Finset.prod_ne_zero_iff.mpr fun a _ => hdiag a)
-  letI := A.invertibleOfIsUnitDet hdet
+  let := A.invertibleOfIsUnitDet hdet
   have hAi : ∀ a l, a < l → A⁻¹ a l = 0 := fun a l h =>
     (Matrix.blockTriangular_inv_of_blockTriangular (isLowerTriangular_of_forall_lt_eq_zero hA)) h
   have hAiA : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A hdet

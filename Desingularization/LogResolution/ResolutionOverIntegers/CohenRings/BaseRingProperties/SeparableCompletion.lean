@@ -33,7 +33,7 @@ theorem chartMapsAreRegularLocalIso_of_completionIsSeparable {Λ : Type u} [Comm
   have hle : rd.R₁ ≤ Ro := (hb.spec_iff.1 rf.mem).2.1
   obtain ⟨q, hq, hq1, -, hq2⟩ := hb.atPrime hle rf.mem
   obtain rfl : q = (quotientPrime (sc.twistedChart Co) sc.z).comap rd.ρ := Ideal.ext fun a => (hq1 a).trans (rf.hz a).symm
-  letI : Algebra rd.R₁ Ro := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  let : Algebra rd.R₁ Ro := (Subalgebra.inclusion hle).toRingHom.toAlgebra
   have hq3 : IsLocalization.AtPrime Ro ((quotientPrime (sc.twistedChart Co) sc.z).comap rd.ρ) := hq2
   have hloc : IsLocalRing Ro := IsLocalization.AtPrime.isLocalRing Ro ((quotientPrime (sc.twistedChart Co) sc.z).comap rd.ρ)
   obtain ⟨n1, -, n3, n4⟩ := hb.chart rd.chart

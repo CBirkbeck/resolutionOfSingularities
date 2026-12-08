@@ -31,14 +31,14 @@ variable {p r c : ℕ} {Q F : AddSubmonoid (Fin r → ℤ)} {S : Type w} [CommRi
 theorem algebraMonoidAlgebra_single (T : ToricFPair p Q c S) (q : Q) :
     letI := algebraMonoidAlgebra T
     algebraMap (AddMonoidAlgebra ULiftInt.{w} Q) S (AddMonoidAlgebra.single q 1) = T.χ (Multiplicative.ofAdd q) := by
-  letI : Algebra ULiftInt.{w} S := ((Int.castRingHom S).comp (ULift.ringEquiv.{0, w}).toRingHom).toAlgebra
+  let : Algebra ULiftInt.{w} S := ((Int.castRingHom S).comp (ULift.ringEquiv.{0, w}).toRingHom).toAlgebra
   erw [AddMonoidAlgebra.lift_single]
   rw [Algebra.smul_def, map_one, one_mul]
 
 theorem map_monoidAlgebraFaceComplementIdeal (T : ToricFPair p Q c S) :
     letI := algebraMonoidAlgebra T
     (monoidAlgebraFaceComplementIdeal ULiftInt.{w} Q F).map (algebraMap (AddMonoidAlgebra ULiftInt.{w} Q) S) = faceComplementIdeal T F := by
-  letI := algebraMonoidAlgebra T
+  let := algebraMonoidAlgebra T
   rw [monoidAlgebraFaceComplementIdeal, Ideal.map_span, faceComplementIdeal]
   congr 1
   ext s
@@ -66,7 +66,7 @@ theorem mem_monoidAlgebraFaceComplementIdeal_of_natCast_mul_mem (hp : p ≠ 0) (
 theorem eq_zero_of_natCast_mul_eq_zero_quotient_face_of_flat (hp : p ≠ 0) (T : ToricFPair p Q c S) (hF : IsFace Q F)
     (hfl : letI := algebraMonoidAlgebra T; Module.Flat (AddMonoidAlgebra ULiftInt.{w} Q) S) :
     ∀ x : S ⧸ faceComplementIdeal T F, (p : S ⧸ faceComplementIdeal T F) * x = 0 → x = 0 := by
-  letI := algebraMonoidAlgebra T
+  let := algebraMonoidAlgebra T
   have hinj : Function.Injective (DistribSMul.toLinearMap (AddMonoidAlgebra ULiftInt.{w} Q)
       (AddMonoidAlgebra ULiftInt.{w} Q ⧸ monoidAlgebraFaceComplementIdeal ULiftInt.{w} Q F) (p : AddMonoidAlgebra ULiftInt.{w} Q)) := by
     refine (injective_iff_map_eq_zero _).mpr fun a ha => ?_

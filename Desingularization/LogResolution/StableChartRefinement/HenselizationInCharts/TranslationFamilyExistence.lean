@@ -58,13 +58,13 @@ theorem existsTranslationFamily : ExistsTranslationFamily k Ω := by
     have := congrArg (fun φ => γ.symm (φ f)) h3
     simpa using this.symm
   have hγs : ∀ x, ‖γ.symm x‖ = ‖x‖ := fun x => by rw [← hγ, AlgEquiv.apply_symm_apply]
-  haveI : CharP g p := RingHom.charP g.subtype g.subtype_injective p
+  have : CharP g p := RingHom.charP g.subtype g.subtype_injective p
   have hF : IsFFinite g p := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.frobenius_finite_of_isAffineModel hBa
   obtain ⟨e₀, ⟨t₀⟩⟩ := exists_taylorDatum p g hF
   have htr : ∀ x : g, x ≠ 0 → ‖(x : Ω)‖ = 1 := fun x hx => congrArg NNReal.toReal (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.valuation_algebraMap_eq_one_of_isAffineModel hBa x hx)
-  letI := algebraOfSubfieldLE g L hgL
-  haveI := adjoinTuple_of_isAffineModel hk hBa hL hgL
-  haveI : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
+  let := algebraOfSubfieldLE g L hgL
+  have := adjoinTuple_of_isAffineModel hk hBa hL hgL
+  have : CharP K p := (RingHom.charP_iff_charP K.val.toRingHom p).2 inferInstance
   have hGT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.IsGaussTuple (normValuation Ω) K z := ⟨fun i e => by have := hG.1 i; rw [e, map_zero] at this; exact (hr i).ne this,
     fun F d => by simp only [hG.1]; exact hG.2 F d⟩
   have hpb := (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.isPBasis_append_and_isThick_iff_of_isGaussTuple p hGT hL (le_of_eq_adjoinTuple hL) (mem_of_eq_adjoinTuple hL) _ (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField (p := p) C))).1

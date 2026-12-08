@@ -16,7 +16,7 @@ theorem isFull_of_derivation_det_ne_zero [Fact (ringExpChar Ω).Prime] [CharP Ω
     [DecidableEq ι] (τ : ι → F) (hτ : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) τ) (D : ι → Derivation k F Ω) (C : ℝ≥0)
     (hC : ∀ i (f : F), ‖D i f‖₊ ≤ C * ‖(f : Ω)‖₊) (hdet : (Matrix.of fun i j => D i (τ j)).det ≠ 0) : IsFull (normValuation Ω) F := by
   classical
-  haveI : CharP F (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap F Ω) _).2 inferInstance
+  have : CharP F (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap F Ω) _).2 inferInstance
   let e := Fintype.equivFin ι
   let δ : Fin (Fintype.card ι) → Ω → Ω := fun j x => if h : x ∈ F then D (e.symm j) ⟨x, h⟩ else 0
   have hδ : ∀ j (x : F), δ j x = D (e.symm j) x := fun j x => dite_eq_left x.2

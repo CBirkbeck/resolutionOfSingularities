@@ -27,10 +27,10 @@ theorem ringKrullDim_localizationAt_add_one_le {A : Subalgebra k K} {p q : Ideal
     ringKrullDim (localizationAt A p) + 1 ≤ ringKrullDim (localizationAt A q) := by
   have h1 := le_localizationAt A p
   have h2 := le_localizationAt A q
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion h1).toRingHom.toAlgebra
-  haveI := NormalAffineChart.isLocalization_atPrime_localizationAt hp h1
-  letI : Algebra A (localizationAt A q) := (Subalgebra.inclusion h2).toRingHom.toAlgebra
-  haveI := NormalAffineChart.isLocalization_atPrime_localizationAt hq h2
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion h1).toRingHom.toAlgebra
+  have := NormalAffineChart.isLocalization_atPrime_localizationAt hp h1
+  let : Algebra A (localizationAt A q) := (Subalgebra.inclusion h2).toRingHom.toAlgebra
+  have := NormalAffineChart.isLocalization_atPrime_localizationAt hq h2
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height p (localizationAt A p),
     IsLocalization.AtPrime.ringKrullDim_eq_height q (localizationAt A q)]
   have key := Ideal.height_add_one_le_of_lt_of_isPrime hpq

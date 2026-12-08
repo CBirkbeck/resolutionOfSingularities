@@ -25,12 +25,12 @@ noncomputable abbrev algebraTateIntegers (P : Subfield H) (w : Fin m → H) (Pc 
 
 lemma isScalarTower_tateIntegers (P : Subfield H) (w : Fin m → H) (Pc : Subfield H) :
     @IsScalarTower (tateIntegers P w Pc) Pc H _ _ (algebraTateIntegers P w Pc).toSMul := by
-  letI := algebraTateIntegers P w Pc
+  let := algebraTateIntegers P w Pc
   exact IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
 lemma norm_le_one_of_aeval_monic_eq_zero {Pc : Subfield H} (p : (tateIntegers P w Pc)[X]) (hp : p.Monic) {x : H}
     (hx : @aeval (tateIntegers P w Pc) H _ _ (algebraTateIntegers P w Pc) x p = 0) : ‖x‖ ≤ 1 := by
-  letI := algebraTateIntegers P w Pc
+  let := algebraTateIntegers P w Pc
   by_contra hlt
   push Not at hlt
   set D := p.natDegree
@@ -58,7 +58,7 @@ lemma norm_le_one_of_aeval_monic_eq_zero {Pc : Subfield H} (p : (tateIntegers P 
 lemma exists_mul_pow_mem_tateClosure_of_aeval_monic_eq_zero {Pc : Subfield H} {x : H} (hxF : x ∈ fractionFieldTate P w) (p : (tateIntegers P w Pc)[X])
     (hp : p.Monic) (hx : @aeval (tateIntegers P w Pc) H _ _ (algebraTateIntegers P w Pc) x p = 0) :
     ∃ c ∈ tateClosure P w, c ≠ 0 ∧ ∀ N : ℕ, c * x ^ N ∈ tateClosure P w := by
-  letI := algebraTateIntegers P w Pc
+  let := algebraTateIntegers P w Pc
   obtain ⟨a, ha, d, hd, rfl⟩ := Subfield.mem_closure_iff.1 hxF
   rw [Subring.closure_eq] at ha hd
   by_cases hd0 : d = 0

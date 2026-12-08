@@ -31,7 +31,7 @@ theorem existsPolynomialPBasisAction_of_normalForm_descent (h0 : ExistsInitialSt
     intro Q _ _ _ η j hj κ Y ys ye yk hsj hη hsm
     obtain ⟨o, f⟩ := hA K Q v G η hv hth hη hsm _ _ _ _ Y.T
     obtain ⟨F, -⟩ := f 0 (fun _ => 1) rfl (by
-      haveI : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
+      have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
       rw [linearIndependent_unique_iff]; simp)
     obtain ⟨F', -, ⟨Δ⟩⟩ := hD κ K Q v G η n t s e' j hj hη fr hsj Y ys ye yk F
     refine ⟨o, F', Δ, ?_⟩

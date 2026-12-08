@@ -9,9 +9,9 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRe
 theorem existsFlatLocalBoundaryMap (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsFlatLocalBoundaryMap Λ := by
   intro p _ κ _ _ red ee m sb t ph _hB K _ _ _ A r Q e α β T R hR hN
   obtain ⟨P, hP, rfl⟩ := hR
-  haveI := hP
-  haveI : IsNoetherianRing A := T.noeth
-  haveI : IsNoetherianRing T.S := T.T.noeth
+  have := hP
+  have : IsNoetherianRing A := T.noeth
+  have : IsNoetherianRing T.S := T.T.noeth
   let x : A := ⟨unitMonomial e α, T.emem α T.αmem⟩
   let τ : T.S ⧸ Ideal.span {T.T.boundaryEquation} := Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}) T.T.uniformizerCharacter
   have hxP : x ∈ P := by
@@ -32,27 +32,27 @@ theorem existsFlatLocalBoundaryMap (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] 
   have hflat : T.O.ι.Flat := flat_of_quotient_pow_equiv_of_isAdicComplete T.O.ι x τ T.O.hπ h2 h3 hcomp
   obtain ⟨Z, hZ, hZP, hτZ⟩ := exists_isPrime_comap_eq_and_mem T.O.ι x τ (fun b => by simpa using h2 1 b)
     (fun a ha => by simpa using h3 1 a (by simpa using ha)) P hxP
-  haveI := hZ
+  have := hZ
   refine ⟨Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation})), inferInstance, ⟨?_, hτZ⟩, ?_⟩
   · show Ideal.Quotient.mk _ (p : T.S) ∈ Z
     have hpg : Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}) (p : T.S) = τ * Ideal.Quotient.mk _ T.T.g := by
       rw [← map_mul, Ideal.Quotient.eq]; exact Ideal.subset_span rfl
     rw [hpg]; exact Z.mul_mem_right _ hτZ
-  letI : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
+  let : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
   let e1 : localizationAt A P ≃ₐ[A] Localization.AtPrime P := IsLocalization.algEquiv P.primeCompl _ _
   let L := Localization.localRingHom P Z T.O.ι hZP.symm
-  letI := (quotientToLocalization T.T.boundaryEquation (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation})))).toAlgebra
-  haveI : IsLocalization Z.primeCompl (LocalizationQuotient (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}))) T.T.boundaryEquation) :=
+  let := (quotientToLocalization T.T.boundaryEquation (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation})))).toAlgebra
+  have : IsLocalization Z.primeCompl (LocalizationQuotient (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}))) T.T.boundaryEquation) :=
     isLocalization_quotientToLocalization T.T.boundaryEquation Z
   let e2 : Localization.AtPrime Z ≃ₐ[T.S ⧸ Ideal.span {T.T.boundaryEquation}]
       LocalizationQuotient (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}))) T.T.boundaryEquation :=
     IsLocalization.algEquiv Z.primeCompl _ _
   let f1 : localizationAt A P →+* Localization.AtPrime P := e1.toRingEquiv
   let f2 : Localization.AtPrime Z →+* LocalizationQuotient (Z.comap (Ideal.Quotient.mk (Ideal.span {T.T.boundaryEquation}))) T.T.boundaryEquation := e2.toRingEquiv
-  haveI h1 : IsLocalHom f1 := isLocalHom_ringEquiv e1.toRingEquiv
-  haveI h2' : IsLocalHom f2 := isLocalHom_ringEquiv e2.toRingEquiv
-  haveI hL : IsLocalHom L := Localization.isLocalHom_localRingHom _ _ _ _
+  have h1 : IsLocalHom f1 := isLocalHom_ringEquiv e1.toRingEquiv
+  have h2' : IsLocalHom f2 := isLocalHom_ringEquiv e2.toRingEquiv
+  have hL : IsLocalHom L := Localization.isLocalHom_localRingHom _ _ _ _
   refine ⟨(f2.comp L).comp f1, ?_, ?_, ?_⟩
   · exact RingHom.isLocalHom_comp _ _
   · exact RingHom.Flat.comp (RingHom.Flat.of_bijective e1.toRingEquiv.bijective)

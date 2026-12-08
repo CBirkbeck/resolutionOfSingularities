@@ -32,7 +32,7 @@ theorem isNoetherianRing_and_chevalley_of_isThickPBasisRing {p : ℕ} [Fact p.Pr
     IsNoetherianRing R ∧ ∀ N : ℕ, ∃ ε : ℝ, 0 < ε ∧ ∀ a : R, ‖(a : Ω)‖ < ε → a ∈ normLtOneIdeal R ^ N := by
   subst hR
   let E : R₀ ≃+* R₀.map K.subtype := R₀.equivMapOfInjective K.subtype Subtype.val_injective
-  haveI := hT.noeth
+  have := hT.noeth
   refine ⟨isNoetherianRing_of_ringEquiv R₀ E, fun N => ?_⟩
   let m : Ideal R₀ := (normLtOneIdeal (R₀.map K.subtype)).comap E
   have hm : ∀ r : R₀, r ∈ m ↔ v (r : K) < 1 := fun r => by
@@ -62,8 +62,8 @@ theorem henselProperty_normLtOneIdeal (hC : IsChartRing κ R) {n : ℕ} (f : Fin
       (∀ i, ∃ b ∈ B, Represents (normLtOneIdeal R) (f i) b) ∧ (∀ b ∈ B, ∃ g : (R →+* Ω) → Ω, IsHenselFunction κ (normLtOneIdeal R) g ∧ Represents (normLtOneIdeal R) g b) ∧
       (∀ b c : B, (b : AdicCompletion (normLtOneIdeal R) R) ∣ c → b ∣ c) ∧ ∀ (k : ℕ) (b : B), ∃ r : R,
         b - (algebraMap R _).codRestrict B hB r ∈ ((normLtOneIdeal R).map ((algebraMap R _).codRestrict B hB)) ^ k := by
-  letI := algebraOfLE hC.hκ
-  haveI := isLocalRing_of_isValuationLocal hC.loc; haveI := hC.noeth; haveI := hC.eft
+  let := algebraOfLE hC.hκ
+  have := isLocalRing_of_isValuationLocal hC.loc; have := hC.noeth; have := hC.eft
   have hm := maximalIdeal_eq_normLtOneIdeal hC.loc
   revert hf
   rw [← hm]
@@ -73,12 +73,12 @@ theorem henselProperty_normLtOneIdeal (hC : IsChartRing κ R) {n : ℕ} (f : Fin
 
 theorem henselValues_subset_completionImage (hR : ∀ x ∈ R, ‖x‖ ≤ 1) (hN : IsNoetherianRing R) : henselValues κ R ⊆ completionImage R := by
   rintro _ ⟨h, f, a, hf, rfl⟩
-  letI := algebraOfLE h
+  let := algebraOfLE h
   obtain ⟨c, hc⟩ := existsAdicCompletionRepresentative_forall κ R Ω _ hN f ⟨a, hf⟩
   exact ⟨_, isCompletionExtension_extendPointToCompletion hN _ (isAdmissible_normLtOneIdeal_subtype hR), c, (hc _ (isAdmissible_normLtOneIdeal_subtype hR) _ (isCompletionExtension_extendPointToCompletion hN _ _)).symm⟩
 
 theorem div_mem_henselValues_of_mem_completionImage (hC : IsChartRing κ R) {f b : Ω} (hf : f ∈ henselValues κ R) (hb : b ∈ henselValues κ R) (hq : f / b ∈ completionImage R) : f / b ∈ henselValues κ R := by
-  letI := algebraOfLE hC.hκ
+  let := algebraOfLE hC.hκ
   rcases eq_or_ne b 0 with rfl | hb0
   · rw [div_zero]; exact (subring κ R hC.hκ).zero_mem
   obtain ⟨_, F, a, hF, rfl⟩ := hf
@@ -101,7 +101,7 @@ omit [IsAlgClosed Ω] in
 theorem exists_isPoint_extension_of_subset_completionImage (hC : IsChartRing κ R) {S : Subring Ω} (hS : (S : Set Ω) ⊆ completionImage R) (π : R →+* Ω) (hπ : IsPoint R π) :
     ∃ π' : S →+* Ω, IsPoint S π' ∧ ∀ (z : S) c, extendPointToCompletion hC.noeth _ (isAdmissible_normLtOneIdeal_subtype hC.loc.le) c = z →
       π' z = extendPointToCompletion hC.noeth π ((isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 hπ) c := by
-  haveI := hC.noeth
+  have := hC.noeth
   have hA := (isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 hπ
   let ι := extendPointToCompletion hC.noeth _ (isAdmissible_normLtOneIdeal_subtype hC.loc.le)
   have hι : Function.Injective ι := hC.inj _ (isCompletionExtension_extendPointToCompletion _ _ _)
@@ -132,8 +132,8 @@ variable (hC : IsChartRing κ R)
 theorem apply_comp_inclusion_eq_of_isPresentedFunctionWithResidue {f : (R →+* Ω) → Ω} {a : R} (hf : letI := algebraOfLE hC.hκ; IsPresentedFunctionWithResidue κ (normLtOneIdeal R) f a)
     (π' : subring κ R hC.hκ →+* Ω) (hπ' : IsPoint _ π') (z : subring κ R hC.hκ) (hz : (z : Ω) = f R.subtype) :
     f (π'.comp (Subring.inclusion (le_subring hC.hκ))) = π' z := by
-  letI := algebraOfLE hC.hκ
-  haveI := hC.noeth
+  let := algebraOfLE hC.hκ
+  have := hC.noeth
   set π := π'.comp (Subring.inclusion (le_subring hC.hκ))
   have hA : IsAdmissible (normLtOneIdeal R) π := (isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 fun r => hπ' _
   have hI := isAdmissible_normLtOneIdeal_subtype hC.loc.le

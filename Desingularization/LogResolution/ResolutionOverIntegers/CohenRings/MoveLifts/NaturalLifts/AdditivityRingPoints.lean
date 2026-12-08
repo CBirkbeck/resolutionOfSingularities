@@ -16,8 +16,8 @@ theorem isUnit_of_v_eq_one {x : O} (h : V.v x = 1) : IsUnit x :=
 theorem exists_ringHom_v_eq_one_of_finiteType {κ : Type u} [Field κ] [CharP κ p] (hSeminormsArePullbacks : BoundedSeminormsArePullbacks V κ) {D : Type u} [CommRing D] [IsDomain D]
     (k : κ →+* D) (hk : k.FiniteType) : ∃ ψ : D →+* O, ∀ y, y ≠ 0 → V.v (ψ y) = 1 := by
   classical
-  letI := k.toAlgebra
-  haveI : Algebra.FiniteType κ D := hk
+  let := k.toAlgebra
+  have : Algebra.FiniteType κ D := hk
   obtain ⟨N, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.1 (inferInstance : Algebra.FiniteType κ D)
   obtain ⟨φ, hφ⟩ := PerfectionSeminormExtension.exists_ringHom_seminorm_eq_of_le_one hSeminormsArePullbacks N (fun g => if f g = 0 then 0 else 1)
     ⟨by simp, by simp, fun x y => by by_cases hx : f x = 0 <;> by_cases hy : f y = 0 <;> simp [hx, hy],
@@ -37,10 +37,10 @@ theorem exists_ringHom_map_coordinate_eq_pseudouniformizer {κ : Type u} [Field 
     [IsDomain (modP p S)] (i : Fin n) (hi : i ∈ Ch.xs) (hpr : Prime (coordinate Ch τL i)) :
     ∃ (φ : localizedRing Ch τL →+* O) (ϖ : O), ϖ ≠ 0 ∧ V.v ϖ < 1 ∧ φ (coordinate Ch τL i) = ϖ ∧ ∀ c, ¬ coordinate Ch τL i ∣ c → V.v (φ c) = 1 := by
   classical
-  haveI := charP_modP (p := p) (S := S)
-  haveI hP : (Ideal.span {coordinate Ch τL i}).IsPrime := (Ideal.span_singleton_prime hpr.ne_zero).2 hpr
+  have := charP_modP (p := p) (S := S)
+  have hP : (Ideal.span {coordinate Ch τL i}).IsPrime := (Ideal.span_singleton_prime hpr.ne_zero).2 hpr
   set q : Ideal (modPPolyRing p n r' nB S) := (Ideal.span {coordinate Ch τL i}).comap (algebraMap _ (localizedRing Ch τL)) with hq
-  haveI : q.IsPrime := Ideal.comap_isPrime _ _
+  have : q.IsPrime := Ideal.comap_isPrime _ _
   have hti : (C (Ideal.Quotient.mk _ (Ch.coord i)) : modPPolyRing p n r' nB S) ∈ q := Ideal.mem_span_singleton_self _
   let σ0 : S →+* modPPolyRing p n r' nB S ⧸ q := (Ideal.Quotient.mk q).comp (C.comp (Ideal.Quotient.mk _))
   let σ : QuotientPMonomial p Ch →+* modPPolyRing p n r' nB S ⧸ q := Ideal.Quotient.lift _ σ0 fun a ha => by
@@ -107,9 +107,9 @@ theorem boundaryMonomial_dvd_of_forall_mem_span {κ : Type u} [Field κ] [CharP 
     [IsDomain (modP p S)] [Nontrivial (universalRing τL.h τL.tau)] (hxs : ∀ i ∈ Ch.xs, IsDomain (S ⧸ Ideal.span {(p : S), Ch.coord i}))
     (d : localizedRing Ch τL) (h : ∀ φ : localizedRing Ch τL →+* O, φ (boundaryMonomial Ch τL) ≠ 0 → V.v (φ (boundaryMonomial Ch τL)) < 1 →
       φ d ∈ Ideal.span {φ (boundaryMonomial Ch τL)}) : boundaryMonomial Ch τL ∣ d := by
-  haveI := isDomain_localizedRing Ch τL
-  haveI := Ch.noeth
-  haveI : IsNoetherianRing (localizedRing Ch τL) := IsLocalization.isNoetherianRing (unitPreimageSubmonoid Ch τL) _ inferInstance
+  have := isDomain_localizedRing Ch τL
+  have := Ch.noeth
+  have : IsNoetherianRing (localizedRing Ch τL) := IsLocalization.isNoetherianRing (unitPreimageSubmonoid Ch τL) _ inferInstance
   refine Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.PrimeMultiplicity.prod_pow_dvd_of_emultiplicity_le (fun i : Ch.xs => coordinate Ch τL i.1) (fun i => Ch.α i.1)
     (fun i => prime_or_isUnit_coordinate Ch τL i.1 (hxs i.1 i.2)) Finset.univ _ fun i _ hpi hαi => ?_
   obtain ⟨φ, ϖ, h0, h1, hx, hu⟩ := exists_ringHom_map_coordinate_eq_pseudouniformizer Ch τL hSeminormsArePullbacks kS hft i.1 i.2 hpi

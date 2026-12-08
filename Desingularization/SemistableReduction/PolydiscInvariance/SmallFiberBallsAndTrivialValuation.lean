@@ -38,7 +38,7 @@ variable {k : Type u} [Field k]
 theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundProperties : WeightedBoundProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k) (hTr : TranscendenceBasisExchange k) (hTay : TaylorMapExtension k) : Desingularization.SemistableReduction.CubeTranslations.SmallFiberBallsInvariant k := by
   intro K _ _ σ _ η ω m e q v B hR hω hfix hsep hq hind hball
   classical
-  haveI := Fintype.ofFinite σ
+  have := Fintype.ofFinite σ
   by_cases hnt : ∃ f : K, η.v f ≠ 0 ∧ η.v f ≠ 1
   swap
   · refine ⟨1, one_pos, isInvariantUnderPolydisc_of_trivial_valuation η hR (fun f => ?_) B⟩

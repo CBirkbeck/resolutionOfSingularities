@@ -110,8 +110,8 @@ variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] {p : 
 
 theorem isNoetherianRing_toricTensor (hQ'fg : Q'.FG) : IsNoetherianRing (ToricTensor T hQ) := by
   classical
-  haveI := T.noeth
-  letI : Algebra A (ToricTensor T hQ) := (includeChart T hQ).toAlgebra
+  have := T.noeth
+  let : Algebra A (ToricTensor T hQ) := (includeChart T hQ).toAlgebra
   obtain ⟨s, hs, -⟩ := hQ'fg.exists_minimal_closure_eq
   set gens : Set (ToricTensor T hQ) := (fun v => if h : v ∈ Q' then includeMonoidAlgebra T hQ (AddMonoidAlgebra.single ⟨v, h⟩ 1) else 0) '' ↑s
   have hgf : gens.Finite := s.finite_toSet.image _
@@ -144,7 +144,7 @@ theorem isNoetherianRing_toricTensor (hQ'fg : Q'.FG) : IsNoetherianRing (ToricTe
       | zero => rw [map_zero]; exact Subalgebra.zero_mem _
       | add f g hf hg => rw [map_add]; exact Subalgebra.add_mem _ hf hg
       | single q c =>
-        letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
+        let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
         have e1 : (AddMonoidAlgebra.single q c : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
             algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 c) := by
           show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (AddSubmonoid.inclusion hQ) (AddMonoidAlgebra.single 0 c)
@@ -153,7 +153,7 @@ theorem isNoetherianRing_toricTensor (hQ'fg : Q'.FG) : IsNoetherianRing (ToricTe
         refine Subalgebra.mul_mem _ ?_ (Subalgebra.algebraMap_mem _ _)
         have hq : (q : Fin r → ℤ) ∈ AddSubmonoid.closure (↑s : Set (Fin r → ℤ)) := hs.symm ▸ q.2
         exact hsing _ hq
-  haveI : Algebra.FiniteType A (ToricTensor T hQ) := ⟨Subalgebra.fg_def.mpr ⟨gens, hgf, htop⟩⟩
+  have : Algebra.FiniteType A (ToricTensor T hQ) := ⟨Subalgebra.fg_def.mpr ⟨gens, hgf, htop⟩⟩
   exact Algebra.FiniteType.isNoetherianRing A (ToricTensor T hQ)
 
 end
@@ -170,7 +170,7 @@ theorem mem_span_uniformizerMonomial_pow_of_toAdjoinedChartQuotient (m : ℕ) : 
       Ideal.Quotient.mk (Ideal.span {(adjoinedChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL).boundaryEquation})
         ((adjoinedChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL).uniformizerCharacter ^ m * z)) →
     x ∈ Ideal.span {uniformizerMonomial T hQ} ^ m := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (AddSubmonoid.inclusion hQ)
   exact mem_ideal_of_eq_mk_pow_mul _ _ _ _ (completedBaseChangeChart_boundaryEquation _ _ _ _ _ _ _ _ _).symm (completedBaseChangeChart_uniformizerCharacter _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (AddSubmonoid.inclusion hQ) (AddSubmonoid.inclusion hQ T.T.α)) (toAdjoinedChartQuotient T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL)
     (RingHom.id _) Function.surjective_id (toAdjoinedChartQuotient T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL) (fun _ => rfl) _
@@ -189,7 +189,7 @@ theorem exists_one_sub_mul_uniformizerMonomial_mul_eq_zero (x : ToricTensor T hQ
   have hψ := toAdjoinedChartQuotient_eq_zero_of_toField_eq_zero T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL x hx
   have hmem : ∀ m : ℕ, x ∈ Ideal.span {uniformizerMonomial T hQ} ^ m := fun m =>
     mem_span_uniformizerMonomial_pow_of_toAdjoinedChartQuotient T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL m x ⟨0, by rw [hψ, mul_zero, map_zero]⟩
-  haveI := isNoetherianRing_toricTensor T hQ hQ'T.1
+  have := isNoetherianRing_toricTensor T hQ hQ'T.1
   have hx' : x ∈ (⨅ i : ℕ, (Ideal.span {uniformizerMonomial T hQ}) ^ i • ⊤ : Submodule (ToricTensor T hQ) (ToricTensor T hQ)) := by
     rw [Submodule.mem_iInf]; intro i; rw [Ideal.smul_eq_mul, Ideal.mul_top]; exact hmem i
   obtain ⟨⟨y0, hy0⟩, hrx⟩ := (Ideal.mem_iInf_smul_pow_eq_bot_iff _ x).mp hx'

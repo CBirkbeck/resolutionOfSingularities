@@ -26,7 +26,7 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
     (hrel : ∀ l, θ l ^ p ^ D = ∑ j, N l j * σ j ^ p ^ D + ε l) (hG : IsGaussTupleRadiusOne (S : Set Ω) σ) :
     IsGaussTupleRadiusOne (S : Set Ω) θ := by
   classical
-  haveI : ExpChar Ω p := ExpChar.prime hp.out
+  have : ExpChar Ω p := ExpChar.prime hp.out
   have hq0 : 0 < p ^ D := pow_pos hp.out.pos D
   let A : Subring Ω := S.toSubring ⊓ closedUnitBall Ω
   have hA : ∀ x ∈ A, ‖x‖ ≤ 1 := fun x hx => hx.2

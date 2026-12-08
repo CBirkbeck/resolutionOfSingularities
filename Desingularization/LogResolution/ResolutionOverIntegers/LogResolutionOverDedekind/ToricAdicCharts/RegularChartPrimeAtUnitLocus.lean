@@ -12,48 +12,48 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.ComponentLogReso
 theorem existsRegularChartPrimeAtUnitLocus (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : ExistsRegularChartPrimeAtUnitLocus Λ := by
   intro p _ κ _ _ red ee m₀ sb tb ph hB K _ _ _ π m D V A r Q e α β hnu hV hAV T hBd hSn R hR hαR hCS u hu hRu hαu
   classical
-  haveI : IsNoetherianRing A := T.noeth
-  haveI : IsNoetherianRing T.S := T.T.noeth
+  have : IsNoetherianRing A := T.noeth
+  have : IsNoetherianRing T.S := T.T.noeth
   obtain ⟨PR, hPR, rfl⟩ := id hR
   obtain ⟨Pu, hPu, rfl⟩ := id hu
-  haveI := hPR
-  haveI := hPu
-  letI : Algebra A (localizationAt A PR) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A PR)).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime (localizationAt A PR) PR := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hPR (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A PR)
-  haveI : IsLocalRing (localizationAt A PR) := IsLocalization.AtPrime.isLocalRing (localizationAt A PR) PR
-  haveI : IsNoetherianRing (localizationAt A PR) := IsLocalization.isNoetherianRing PR.primeCompl _ T.noeth
-  letI iAu : Algebra A (localizationAt A Pu) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A Pu)).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime (localizationAt A Pu) Pu := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hPu (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A Pu)
-  haveI : IsLocalRing (localizationAt A Pu) := IsLocalization.AtPrime.isLocalRing (localizationAt A Pu) Pu
-  haveI : IsNoetherianRing (localizationAt A Pu) := IsLocalization.isNoetherianRing Pu.primeCompl _ T.noeth
+  have := hPR
+  have := hPu
+  let : Algebra A (localizationAt A PR) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A PR)).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime (localizationAt A PR) PR := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hPR (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A PR)
+  have : IsLocalRing (localizationAt A PR) := IsLocalization.AtPrime.isLocalRing (localizationAt A PR) PR
+  have : IsNoetherianRing (localizationAt A PR) := IsLocalization.isNoetherianRing PR.primeCompl _ T.noeth
+  let iAu : Algebra A (localizationAt A Pu) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A Pu)).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime (localizationAt A Pu) Pu := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hPu (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A Pu)
+  have : IsLocalRing (localizationAt A Pu) := IsLocalization.AtPrime.isLocalRing (localizationAt A Pu) Pu
+  have : IsNoetherianRing (localizationAt A Pu) := IsLocalization.isNoetherianRing Pu.primeCompl _ T.noeth
   obtain ⟨z, hz, ⟨hpz, hαz⟩, φ, hloc, hflat, hcomp⟩ :=
     existsFlatLocalBoundaryMap Λ p κ red ee m₀ sb tb ph hB K A Q e α β T _ hR hαR
-  haveI := hloc
+  have := hloc
   have hBoundaryPrime : IsBoundaryPrime T.T z := ⟨hpz, hαz⟩
-  letI := algebraMonoidAlgebra T.T.toToricFPair
+  let := algebraMonoidAlgebra T.T.toToricFPair
   have H := boundaryPrimeFlatToricHypotheses p Q T.S T.T z hBoundaryPrime
-  haveI : IsNoetherianRing (LocalizationAt z) := IsLocalization.isNoetherianRing z.primeCompl _ T.T.noeth
-  haveI : IsLocalRing (LocalizationQuotient z T.T.boundaryEquation) := MonomialIdealExpansion.isLocalRing_localizationQuotient H
-  haveI : IsNoetherianRing (LocalizationQuotient z T.T.boundaryEquation) := Ideal.Quotient.isNoetherianRing _
+  have : IsNoetherianRing (LocalizationAt z) := IsLocalization.isNoetherianRing z.primeCompl _ T.T.noeth
+  have : IsLocalRing (LocalizationQuotient z T.T.boundaryEquation) := MonomialIdealExpansion.isLocalRing_localizationQuotient H
+  have : IsNoetherianRing (LocalizationQuotient z T.T.boundaryEquation) := Ideal.Quotient.isNoetherianRing _
   have happ := LogCoordinates.exists_sub_mem_maximalIdeal_sq T PR z hBoundaryPrime φ hcomp
   obtain ⟨⟨s, -, -, hsch, hVeq⟩, -⟩ := hV
   have hRV : localizationAt A PR ∈ V := hAV hR
   rw [hVeq] at hRV
   obtain ⟨A', hA's, hRA'⟩ := Set.mem_iUnion₂.mp hRV
   have hG := isRegularAlgebra_localCompletion_of_mem_spec hB A' (hsch A' hA's) (localizationAt A PR) hRA'
-  letI : Algebra (localizationAt A PR) (localizationAt A Pu) := (Subalgebra.inclusion hRu).toRingHom.toAlgebra
-  haveI := isLocalization_of_localizationAt_le A PR Pu hRu
+  let : Algebra (localizationAt A PR) (localizationAt A Pu) := (Subalgebra.inclusion hRu).toRingHom.toAlgebra
+  have := isLocalization_of_localizationAt_le A PR Pu hRu
   set pp : Ideal (localizationAt A PR) := (maximalIdeal (localizationAt A Pu)).comap (Subalgebra.inclusion hRu).toRingHom with hpp
-  haveI : pp.IsPrime := Ideal.comap_isPrime _ _
+  have : pp.IsPrime := Ideal.comap_isPrime _ _
   have hureg : IsRegularLocalRing (localizationAt A Pu) := Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.GradedChartTransitions.RegularityOfSncCharts.isRegularLocalRing_of_isSncAt (hSn _ hu hαu).1
   have hp : IsRegularLocalRing (Localization.AtPrime pp) :=
     @IsRegularLocalRing.of_ringEquiv _ _ hureg _ _
       (IsLocalization.algEquiv pp.primeCompl (localizationAt A Pu) (Localization.AtPrime pp)).toRingEquiv
   obtain ⟨w, hw, hwp, hwreg⟩ := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.RegularChartPrimeAtUnitLocus.exists_comap_eq_isRegularLocalRing_of_flat φ hflat happ hG pp hp
   let P' : Ideal (LocalizationAt z) := w.comap (Ideal.Quotient.mk (Ideal.span {algebraMap T.S (LocalizationAt z) T.T.boundaryEquation}))
-  haveI hP'p : P'.IsPrime := Ideal.comap_isPrime _ w
-  letI := (AdicQuotientLocalization.quotientToLocalization (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation) P').toAlgebra
-  haveI : IsLocalization w.primeCompl (LocalizationQuotient P' (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) :=
+  have hP'p : P'.IsPrime := Ideal.comap_isPrime _ w
+  let := (AdicQuotientLocalization.quotientToLocalization (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation) P').toAlgebra
+  have : IsLocalization w.primeCompl (LocalizationQuotient P' (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) :=
     AdicQuotientLocalization.isLocalization_quotientToLocalization (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation) w
   have hOO : IsRegularLocalRing (LocalizationQuotient P' (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) :=
     @IsRegularLocalRing.of_ringEquiv _ _ hwreg _ _
@@ -77,11 +77,11 @@ theorem existsRegularChartPrimeAtUnitLocus (Λ : Type u) [CommRing Λ] [IsLocalR
   have hreg : IsSMulRegular (Localization.AtPrime P')
       (algebraMap (LocalizationAt z) (Localization.AtPrime P') (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) :=
     hreg0.of_flat
-  haveI : IsNoetherianRing (Localization.AtPrime P') := IsLocalization.isNoetherianRing P'.primeCompl _ inferInstance
-  haveI : IsLocalRing (LocalizationQuotient P' (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) := hOO.toIsLocalRing
+  have : IsNoetherianRing (Localization.AtPrime P') := IsLocalization.isNoetherianRing P'.primeCompl _ inferInstance
+  have : IsLocalRing (LocalizationQuotient P' (algebraMap T.S (LocalizationAt z) T.T.boundaryEquation)) := hOO.toIsLocalRing
   have hBreg : IsRegularLocalRing (Localization.AtPrime P') := (Desingularization.LogResolution.ExistenceOfResolution.FunctorialResolution.RegularQuotientSpanSingleton.isRegularLocalRing_of_quotient_span_singleton ht hreg hOO).1
   let PS : Ideal T.S := P'.comap (algebraMap T.S (LocalizationAt z))
-  haveI hPS : PS.IsPrime := Ideal.comap_isPrime _ _
+  have hPS : PS.IsPrime := Ideal.comap_isPrime _ _
   refine ⟨PS, hPS, ?_, fun q => ?_⟩
   · exact @IsRegularLocalRing.of_ringEquiv _ _ hBreg _ _
       (IsLocalization.localizationLocalizationAtPrimeIsoLocalization z.primeCompl P').symm.toRingEquiv

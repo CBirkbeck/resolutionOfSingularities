@@ -32,7 +32,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
     restrictToCenterSubring D.baseChart h₁ (algHomOfRingHomOrDefault D.hasSameElements_base (D.m c s (ringHomOfAlgHom D.hasSameElements_base (π.comp (Subalgebra.inclusion h))))
       (π.comp (Subalgebra.inclusion h))) = T (Desingularization.HenselianFunctions.evalPoint (restrictToCenterSubring C h₂ π) fun i => restrictToCenterSubring C h₂ π ⟨ν, hν⟩ * s (idx i)) := by
   have hCt : D.Ctop.IsDominatedBy C := S.isDominatedBy_trans hCν hC
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hCt⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hCt⟩
   have hC1 : S.𝒜.le (D.j 1) (S.index C) := D.chartIndex_le_index_of_isDominatedBy hCt (by norm_num)
   have hR1 : S.𝒜.R (D.j 1) ≤ S.𝒜.R (S.index C) := S.𝒜.le_R _ _ hC1
   have hπC : ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) π ∈ S.𝒜.centredPoints Ω (S.index C) :=

@@ -212,7 +212,7 @@ theorem taylor_first_order_mem_span_C_sup_sq (hF : IsPBasisPair p (Fin.append s 
     simp only [hε', heps]; ring
   set mk := Ideal.Quotient.mk (Ideal.span {ξ}) with hmk
   set πm : MvPowerSeries (Fin n) (WittVector p O) →+* MvPowerSeries (Fin n) (UntiltRing V ξ) := MvPowerSeries.map mk with hπm
-  haveI hH := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates.isHausdorff_span_C_sup_ker_constantCoeff (σ := Fin n) (p : UntiltRing V ξ) (eq_zero_of_forall_mem_span_p_pow V hξ)
+  have hH := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates.isHausdorff_span_C_sup_ker_constantCoeff (σ := Fin n) (p : UntiltRing V ξ) (eq_zero_of_forall_mem_span_p_pow V hξ)
   have hN : ((p : ℕ) : MvPowerSeries (Fin n) (UntiltRing V ξ)) ^ 1 ∈
       Ideal.span {C (p : UntiltRing V ξ)} ⊔ RingHom.ker (constantCoeff (σ := Fin n) (R := UntiltRing V ξ)) := by
     rw [pow_one, ← map_natCast (C (σ := Fin n) (R := UntiltRing V ξ))]

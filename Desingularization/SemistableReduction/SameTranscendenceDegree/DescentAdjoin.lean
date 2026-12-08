@@ -24,8 +24,8 @@ theorem mem_sup_adjoin_of_isIntegral_of_transcendental (l : IntermediateField k 
     g ∈ R ⊔ Algebra.adjoin k {T} := by
   classical
   set A := R ⊔ Algebra.adjoin k {T} with hA
-  letI iRl : Algebra R l := (Subalgebra.inclusion hRl).toRingHom.toAlgebra
-  haveI tRl : IsScalarTower R l Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let iRl : Algebra R l := (Subalgebra.inclusion hRl).toRingHom.toAlgebra
+  have tRl : IsScalarTower R l Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hinjT : Function.Injective (Polynomial.aeval T : l[X] →ₐ[l] Ω) :=
     transcendental_iff_injective.mp hT
   let ι : RatFunc l →ₐ[l] Ω := RatFunc.liftAlgHom (aeval T)
@@ -53,13 +53,13 @@ theorem mem_sup_adjoin_of_isIntegral_of_transcendental (l : IntermediateField k 
     rw [Algebra.smul_def]
     refine Subalgebra.mul_mem _ (Algebra.mem_sup_left (P.coeff i).2) (Subalgebra.pow_mem _ ?_ _)
     exact Algebra.mem_sup_right (Algebra.subset_adjoin rfl)
-  letI : Algebra R[X] l[X] := Polynomial.algebra R l
-  haveI tRlX : IsScalarTower R[X] l[X] (RatFunc l) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI : Algebra R[X] Ω := (aeval T : R[X] →ₐ[R] Ω).toRingHom.toAlgebra
-  letI : Algebra (RatFunc l) Ω := ι.toRingHom.toAlgebra
-  letI : Algebra R[X] A := ((aeval T : R[X] →ₐ[R] Ω).toRingHom.codRestrict A hmem).toAlgebra
-  haveI : IsScalarTower R[X] A Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower R[X] (RatFunc l) Ω := by
+  let : Algebra R[X] l[X] := Polynomial.algebra R l
+  have tRlX : IsScalarTower R[X] l[X] (RatFunc l) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra R[X] Ω := (aeval T : R[X] →ₐ[R] Ω).toRingHom.toAlgebra
+  let : Algebra (RatFunc l) Ω := ι.toRingHom.toAlgebra
+  let : Algebra R[X] A := ((aeval T : R[X] →ₐ[R] Ω).toRingHom.codRestrict A hmem).toAlgebra
+  have : IsScalarTower R[X] A Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower R[X] (RatFunc l) Ω := by
     refine IsScalarTower.of_algebraMap_eq (fun P => ?_)
     change aeval T P = ι (algebraMap R[X] (RatFunc l) P)
     rw [IsScalarTower.algebraMap_apply R[X] l[X] (RatFunc l), hιP]
@@ -75,7 +75,7 @@ theorem mem_sup_adjoin_of_isIntegral_of_transcendental (l : IntermediateField k 
         exact ⟨X, by simp⟩
     obtain ⟨P, hP⟩ := hle ha
     exact ⟨P, Subtype.ext hP⟩
-  haveI : Algebra.IsIntegral R[X] A := Algebra.isIntegral_of_surjective hsurj
+  have : Algebra.IsIntegral R[X] A := Algebra.isIntegral_of_surjective hsurj
   have h1 : IsIntegral R[X] (ι r) := isIntegral_trans _ hi
   have h2 : IsIntegral R[X] r := IsIntegral.tower_bot hι h1
   have h3 : IsIntegral l[X] r := h2.tower_top

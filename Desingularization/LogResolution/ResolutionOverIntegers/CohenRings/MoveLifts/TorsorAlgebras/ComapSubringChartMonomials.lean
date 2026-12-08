@@ -68,7 +68,7 @@ theorem eq_of_dominated_of_isNormalVariety (ι : KV →ₐ[Λ] Kh) {W : PointSpa
     {R₁ R₂ : Subalgebra Λ KV} (h₁ : R₁ ∈ W) (h₂ : R₂ ∈ W)
     (d₁ : (∀ x ∈ R₁, ι x ∈ R) ∧ ∀ x ∈ nonUnitsIn R₁, ι x ∈ nonUnitsIn R)
     (d₂ : (∀ x ∈ R₂, ι x ∈ R) ∧ ∀ x ∈ nonUnitsIn R₂, ι x ∈ nonUnitsIn R) : R₁ = R₂ := by
-  letI := isLocalRing_comapSubring ι R
+  let := isLocalRing_comapSubring ι R
   obtain ⟨B, hB⟩ := (LocalSubring.mk (comapSubring ι R)).exists_le_valuationSubring
   obtain ⟨hle, hlh⟩ := hB
   let Oa : Subalgebra Λ KV :=

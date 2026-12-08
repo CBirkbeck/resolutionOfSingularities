@@ -27,11 +27,11 @@ noncomputable def inclusionLocalRing : C.R →+* K where
 
 theorem exists_extension_of_injective (Q : C.R →ₐ[k] Ω) (hQ : Function.Injective Q) :
     ∃ Q' : K →ₐ[k] Ω, ∀ f : C.R, Q' ⟨f, mem_of_mem_localRing C f.2⟩ = Q f := by
-  letI : Algebra C.R K := (inclusionLocalRing C).toAlgebra
+  let : Algebra C.R K := (inclusionLocalRing C).toAlgebra
   have hinj : Function.Injective (algebraMap C.R K) := fun a b h =>
     Subtype.ext (congrArg (fun x : K => (x : Ω)) h)
-  haveI : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
+  have : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
+  have : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨g, h, e⟩ := exists_eq_div C z
     exact ⟨g, h, Subtype.ext (by rw [e]; rfl)⟩
   let L : K →+* Ω := IsFractionRing.lift (K := K) (g := (Q : C.R →+* Ω)) hQ

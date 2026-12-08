@@ -266,9 +266,9 @@ end LocalTranslationGrading
 
 theorem isGraded_translationOfNaturalChart (k : Type u) [CommRing k] : ExpansionIsHomogeneousOfPosLevel k := by
   intro K K' _ _ _ _ _ _ p _ κ _ _ red mt t F₀ N l X' V O _ _ _ Vp r' R D _ _ hH0 W _ wS wL
-  haveI := LocalTranslationGrading.gradedMonoid_of_gradedRing_quotient_pow D.𝒢.𝒜 D.c.C.completionIdeal D.𝒢.graded D.𝒢.closed
-  letI := LocalTranslationGrading.gradedRingCast D.𝒢.𝒜 (J := Ideal.span {(p : D.c.S), ∏ k, D.c.C.coord k ^ D.c.C.α k}) (pow_one D.c.C.completionIdeal) (D.𝒢.graded 1)
-  letI := LocalTranslationGrading.gradedRingCast D.𝒢₁.𝒜 (pow_one _) (D.𝒢₁.graded 1)
+  have := LocalTranslationGrading.gradedMonoid_of_gradedRing_quotient_pow D.𝒢.𝒜 D.c.C.completionIdeal D.𝒢.graded D.𝒢.closed
+  let := LocalTranslationGrading.gradedRingCast D.𝒢.𝒜 (J := Ideal.span {(p : D.c.S), ∏ k, D.c.C.coord k ^ D.c.C.α k}) (pow_one D.c.C.completionIdeal) (D.𝒢.graded 1)
+  let := LocalTranslationGrading.gradedRingCast D.𝒢₁.𝒜 (pow_one _) (D.𝒢₁.graded 1)
   exact LocalTranslationGrading.isGraded_localTranslation_of_isTauOfNaturalChart D.G D.τL D.isNat D.expansion_fixes_base D.fixu D.𝒢.𝒜 D.𝒢₁.𝒜 D.hι₁ D.hb0 D.hg0 (fun l s h => D.htS l s h 1)
     (fun i h => D.hu0 i h 1) hH0 wS wL
 

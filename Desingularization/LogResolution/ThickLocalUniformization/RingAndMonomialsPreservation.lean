@@ -114,8 +114,8 @@ theorem preservesRingAndMonomialsOfClosure (k : Type u) [Field k] : PreservesRin
     refine ⟨ε, hε, fun r hr => ?_⟩
     have := Ideal.mem_map_of_mem E.symm (h (E r) hr)
     rwa [Ideal.map_pow, E.symm_apply_apply] at this
-  haveI : IsNoetherianRing C.R := (LocalSubalgebras.isLocalSubalgebra_and_essFiniteType_of_isPoint C.pt).2.2.2.1
-  haveI : IsLocalRing C.R := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun r => by
+  have : IsNoetherianRing C.R := (LocalSubalgebras.isLocalSubalgebra_and_essFiniteType_of_isPoint C.pt).2.2.2.1
+  have : IsLocalRing C.R := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun r => by
     by_cases h : r ∈ m
     · refine Or.inr (hu _ fun h' => ?_)
       have := (hm 1).1 (by simpa using m.add_mem h h')

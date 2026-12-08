@@ -56,7 +56,7 @@ theorem C_mul_powerSeriesMap_mem (t : A) (G : MvPowerSeries σ A) : C (t : K) * 
 theorem pow_char_mem_rationalModSubring_pow (q : ℕ) [Fact q.Prime] [CharP K q] {t : A} {F : MvPowerSeries σ K} (hF : F ∈ rationalModSubring A t) :
     F ^ q ∈ rationalModSubring A (t ^ q) := by
   obtain ⟨h, P, G, h1, h2⟩ := hF
-  haveI : CharP (MvPowerSeries σ K) q := charP_of_injective_ringHom (f := C) C_injective q
+  have : CharP (MvPowerSeries σ K) q := charP_of_injective_ringHom (f := C) C_injective q
   refine ⟨h ^ q, P ^ q, G ^ q, by rw [map_pow, h1, one_pow], ?_⟩
   simp only [map_mul, map_add, map_pow] at h2 ⊢
   rw [← mul_pow, h2, add_pow_char, mul_pow]

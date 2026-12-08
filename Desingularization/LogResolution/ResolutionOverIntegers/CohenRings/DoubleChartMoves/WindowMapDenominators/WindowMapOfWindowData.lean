@@ -82,7 +82,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [map_mul, map_pow, ← h4, ← e1, map_mul, map_mul, map_pow, map_pow, h2] at e2
     exact mul_right_cancel₀ (pow_ne_zero d hy) e2
   obtain ⟨w, hw⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.exists_map_monomial_eq_teichmuller_mul hL
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.isAdicComplete_map_idealOfConstAndVars Vp (distinguishedPowerSeries (∏ i, τB i ^ D.cB.C.α i) h) hd _ hL.2.1 hL.2.2
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.isAdicComplete_map_idealOfConstAndVars Vp (distinguishedPowerSeries (∏ i, τB i ^ D.cB.C.α i) h) hd _ hL.2.1 hL.2.2
   obtain ⟨ψ, hψ⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.exists_extend_of_isAdicComplete D.c ((WeightedFiltrationFrobeniusLift.idealOfConstAndVars _ (WittVector.teichmuller p (∏ i, τ₁ i ^ D.c.C.α i))).map
       (Ideal.Quotient.mk (Ideal.span {distinguishedPowerSeries (∏ i, τB i ^ D.cB.C.α i) h}))) κ1 (by
     obtain ⟨g, hg, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.exists_mk_eq_of_constantCoeffQuotientMap_eq ((hA _).trans (by rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.ConstantCoeffQuotient.toQuotient_prod_pow_eq_mk_monomial, hjb]))

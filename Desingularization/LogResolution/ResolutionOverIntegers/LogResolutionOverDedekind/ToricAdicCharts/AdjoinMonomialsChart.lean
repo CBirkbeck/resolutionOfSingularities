@@ -42,7 +42,7 @@ theorem uniformizerCharacter_pow_dvd_image_of_mem_span_pow (m : ℕ) :
         adjoinMonomialsToChartQuotient T hQ hQ'T tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL hker x =
       Ideal.Quotient.mk (Ideal.span {(baseChangeChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).boundaryEquation})
         ((baseChangeChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).uniformizerCharacter ^ m * z) := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
   exact exists_sub_eq_mk_pow_mul_of_baseChange_approx _ _ _ _ (completedBaseChange_boundaryEquation _ _ _ _ _ _ _ _ _).symm (completedBaseChange_uniformizerCharacter _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (adjoinMonomialsToChartQuotient T hQ hQ'T tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL hker)
     (exists_baseChange_sub_mem_span T.T (appendZeroSubmonoidHom hQ) m)
@@ -61,7 +61,7 @@ theorem mem_span_pow_of_uniformizerCharacter_pow_dvd_image (m : ℕ) :
         Ideal.Quotient.mk (Ideal.span {(baseChangeChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).boundaryEquation})
           ((baseChangeChart T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).uniformizerCharacter ^ m * z)) →
       x ∈ Ideal.span {uniformizerMonomial hα' tt} ^ m := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
   exact mem_ideal_of_eq_mk_pow_mul _ _ _ _ (completedBaseChange_boundaryEquation _ _ _ _ _ _ _ _ _).symm (completedBaseChange_uniformizerCharacter _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (adjoinMonomialsToChartQuotient T hQ hQ'T tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL hker)
     (toAdjoinMonomials T hQ tt) (toAdjoinMonomials_surjective T hQ tt) (tensorToChartQuotient T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)

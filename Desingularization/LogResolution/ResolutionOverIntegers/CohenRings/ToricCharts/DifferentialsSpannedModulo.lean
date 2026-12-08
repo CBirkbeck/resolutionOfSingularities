@@ -17,7 +17,7 @@ theorem mem_span_kaehlerD_quotient_of_localization {A A' : Type*} [CommRing A] [
       (D ℤ (A' ⧸ Ideal.span {j g}) '' (Ideal.Quotient.mk (Ideal.span {j g}) '' (j '' M))) := by
   have hII : Ideal.span {g} ≤ (Ideal.span {j g}).comap j := by
     rw [Ideal.span_le, Set.singleton_subset_iff]; exact Ideal.subset_span rfl
-  letI : Algebra (A ⧸ Ideal.span {g}) (A' ⧸ Ideal.span {j g}) := (Ideal.quotientMap _ j hII).toAlgebra
+  let : Algebra (A ⧸ Ideal.span {g}) (A' ⧸ Ideal.span {j g}) := (Ideal.quotientMap _ j hII).toAlgebra
   have hι : ∀ a, algebraMap (A ⧸ Ideal.span {g}) (A' ⧸ Ideal.span {j g}) (Ideal.Quotient.mk _ a) =
       Ideal.Quotient.mk _ (j a) := fun a => Ideal.quotientMap_mk
   have key := mem_span_kaehlerD_image_of_localization (B := A ⧸ Ideal.span {g}) (B' := A' ⧸ Ideal.span {j g}) (Ideal.Quotient.mk _ '' M)
@@ -60,10 +60,10 @@ theorem differentialsSpannedMod_of_numBoundaryCoords_eq_zero {c : K'} (hTS : Inv
     fun h => hTS.f_ne ((map_eq_zero_iff _ (algebraMap K' K'').injective).1 h)
   have hu : IsUnit (⟨_, mem_weightZeroPart_away hTS s⟩ : weightZeroPart (K' := K') (away E s)) :=
     IsUnit.of_mul_eq_one (b := ⟨_, hfi⟩) (Subtype.ext (mul_inv_cancel₀ hf0))
-  haveI : Subsingleton (weightZeroPart (K' := K') (away E s) ⧸
+  have : Subsingleton (weightZeroPart (K' := K') (away E s) ⧸
       Ideal.span {(⟨_, mem_weightZeroPart_away hTS s⟩ : weightZeroPart (K' := K') (away E s))}) :=
     Ideal.Quotient.subsingleton_iff.2 (Ideal.span_singleton_eq_top.2 hu)
-  haveI : Subsingleton Ω[(weightZeroPart (K' := K') (away E s) ⧸
+  have : Subsingleton Ω[(weightZeroPart (K' := K') (away E s) ⧸
       Ideal.span {(⟨_, mem_weightZeroPart_away hTS s⟩ : weightZeroPart (K' := K') (away E s))})⁄ℤ] := Module.subsingleton
     (weightZeroPart (K' := K') (away E s) ⧸ Ideal.span {(⟨_, mem_weightZeroPart_away hTS s⟩ : weightZeroPart (K' := K') (away E s))}) _
   rw [Subsingleton.elim ω 0]; exact zero_mem _

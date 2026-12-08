@@ -195,7 +195,7 @@ theorem isAlgebraic_ballResidue_of_existsReductionRelation [CharP k p] (hExistsR
     IsAlgebraic (residueSubfield T.K') (ballResidue (⟨c0 * η g, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 hx1.le⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P)) := by
   classical
   by_contra htr
-  haveI hPp : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have hPp : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   obtain ⟨hadd, hbdd, hK', -, hrestr⟩ := Desingularization.LogResolution.DeckTransformations.RestrictTaylor.restrictTaylor_spec Desingularization.LogResolution.FiberSystems.existsUniqueTaylorMap T
   have hg0 : g ≠ 0 := by rintro rfl; rw [map_zero, mul_zero, norm_zero] at hx1; exact zero_ne_one hx1
   have hc0 : c0 ≠ 0 := by rintro rfl; rw [zero_mul, norm_zero] at hx1; exact zero_ne_one hx1
@@ -266,12 +266,12 @@ theorem isAlgebraic_ballResidue_of_existsReductionRelation [CharP k p] (hExistsR
       rw [hcoe]
       exact sum_mem fun i _ => mul_mem (le_sup_left (a := T.K') (f l i).2)
         (le_sup_right (a := T.K') (b := η.fieldRange.toSubfield) ⟨_, rfl⟩)
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
-  haveI : CompleteSpace T.KK := T.closed.completeSpace_coe
-  haveI : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
-  haveI : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CompleteSpace T.KK := T.closed.completeSpace_coe
+  have : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
-    haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+    have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
     exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
   obtain ⟨z, hz⟩ := T.ysep
   set e := finSuccEquiv m with he

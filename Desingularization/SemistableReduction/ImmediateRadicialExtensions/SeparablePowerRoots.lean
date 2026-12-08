@@ -11,8 +11,8 @@ variable {p : ℕ} [Fact p.Prime]
 theorem exists_separable_aeval_pow_char_pow_eq_zero {C N : Type u} [Field C] [Field N] [Algebra C N] [CharP C p] (a : N) {x : N}
     (hx : IsAlgebraic (adjoin C {a}) x) :
     ∃ (n : ℕ) (g : (adjoin C {a})[X]), g.Separable ∧ aeval (x ^ p ^ n) g = 0 := by
-  haveI : CharP N p := charP_of_injective_algebraMap (algebraMap C N).injective p
-  haveI : CharP (adjoin C {a}) p :=
+  have : CharP N p := charP_of_injective_algebraMap (algebraMap C N).injective p
+  have : CharP (adjoin C {a}) p :=
     (algebraMap (adjoin C {a}) N).charP (algebraMap (adjoin C {a}) N).injective p
   obtain ⟨n, g, hg, he⟩ := exists_separable_of_irreducible (p := p)
     (minpoly.irreducible hx.isIntegral) (Fact.out : p.Prime).ne_zero

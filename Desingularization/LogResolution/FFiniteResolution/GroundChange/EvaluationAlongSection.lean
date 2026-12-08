@@ -176,7 +176,7 @@ theorem orthogonalPBasisOfSphericallyCompleteImmediate : OrthogonalPBasisOfSpher
   intro MT _ _ _ _ K₂ M n t hKM hcl hpb ht0 horth himm hsph
   classical
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  haveI : NeZero p := ⟨hp0⟩
+  have : NeZero p := ⟨hp0⟩
   set u : Fin n → MT := fun i => (t i : MT) with hu
   have hmon0 : ∀ I, monomial p u I ≠ 0 := fun I =>
     Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (ht0 i)
@@ -625,7 +625,7 @@ theorem normalizedPBasisOrthonormalInSectionClosure : NormalizedPBasisOrthonorma
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   have hpR : (p : ℝ) ≠ 0 := by exact_mod_cast hp0
-  haveI : NeZero p := ⟨hp0⟩
+  have : NeZero p := ⟨hp0⟩
   show Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (normalizedCoord π t)
   set z := normalizedCoord π t with hz
   set C : Subfield NT := N ⊔ Subfield.closure (Set.range fun a => ((π a : NTˣ) : NT)) with hC

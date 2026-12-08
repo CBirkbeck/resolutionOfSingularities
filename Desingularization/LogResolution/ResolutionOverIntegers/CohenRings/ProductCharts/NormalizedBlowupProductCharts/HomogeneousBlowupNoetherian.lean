@@ -16,10 +16,10 @@ theorem isNoetherianRing_of_mem_of_isNormalVariety {Λ K : Type u} [CommRing Λ]
   simp only [Set.mem_iUnion] at hR
   obtain ⟨A, hA, ⟨q, hq, rfl⟩⟩ := hR
   have hfg : A.FG := (hs A hA).1
-  haveI : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hfg
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
-  letI : Algebra A (localizationAt A q) := (Subalgebra.inclusion (le_localizationAt A q)).toRingHom.toAlgebra
-  haveI := isLocalization_atPrime_localizationAt hq
+  have : Algebra.FiniteType Λ A := (Subalgebra.fg_iff_finiteType A).1 hfg
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  let : Algebra A (localizationAt A q) := (Subalgebra.inclusion (le_localizationAt A q)).toRingHom.toAlgebra
+  have := isLocalization_atPrime_localizationAt hq
   exact IsLocalization.isNoetherianRing q.primeCompl (localizationAt A q) inferInstance
 
 theorem isNoetherianLocalOnHomogeneousBlowups_of_isNormalVariety {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [IsNoetherianRing Λ]
@@ -39,7 +39,7 @@ theorem isNoetherianLocalOnHomogeneousBlowups_of_tiltFrame [FaithfulSMul Λ KV] 
     (hstd : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TiltStandingHypotheses Vp red F eqv V Tv r₀ om omD) (yy : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.TiltFrame Vp Λ kb red F V Tv r₀ om)
     (hN : NormalizedBlowupProperties Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.IsNoetherianLocalOnHomogeneousBlowups F V := by
   obtain ⟨e, s, φ, hB⟩ := hstd.1
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.PullbackDomination.isNoetherianLocalOnHomogeneousBlowups_of_isNormalVariety hN F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NormalizedBlowupPolynomialLocalization.isNormalVariety_of_tiltFrame yy)
 
 end

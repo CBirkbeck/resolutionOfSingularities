@@ -95,7 +95,7 @@ lemma exists_isAlgebraicOverImage_norm_sub_lt (hAm : Desingularization.Nonarchim
     mem_nonZeroDivisors_of_ne_zero (hnzb P (nonZeroDivisors.ne_zero hP))
   set gA := RatFunc.liftRingHom ψA hA with hgA
   set gB := RatFunc.liftRingHom ψB hB with hgB
-  letI : NormedField (RatFunc K) := NormedField.induced (RatFunc K) Ω gA gA.injective
+  let : NormedField (RatFunc K) := NormedField.induced (RatFunc K) Ω gA gA.injective
   have hgBn : ∀ x : RatFunc K, ‖gB x‖ = ‖x‖ := by
     intro x
     show ‖gB x‖ = ‖gA x‖

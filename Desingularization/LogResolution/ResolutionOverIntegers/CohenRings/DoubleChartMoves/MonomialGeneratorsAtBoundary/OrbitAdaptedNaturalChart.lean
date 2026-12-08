@@ -22,7 +22,7 @@ theorem exists_gradedChartAtPoint_of_isStable (hB : FrobeniusLiftBase Λ p κ re
     (hS : IsStableUnderHomogeneousAway X'.F.G R P) (hP : P D₀.c.n D₀.c.A D₀.c.xA D₀.c.C.xs D₀.𝒢.wt) :
     ∃ E : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.GradedChartAtPoint p F₀ X' V R, P E.c.n E.c.A E.c.xA E.c.C.xs E.𝒢.wt := by
   classical
-  haveI := hB.noeth
+  have := hB.noeth
   obtain ⟨hsnc, hinv, -, W, hWm, hVW⟩ := id hStd
   have hRW : R ∈ W := hVW.1 hRV
   let F' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K' l p t :=
@@ -95,7 +95,7 @@ theorem exists_naturalChartAtPoint_of_isHomogeneous (hB : FrobeniusLiftBase Λ p
     (hBoundedSeminormsArePullbacks : BoundedSeminormsArePullbacks Vp κ) (hStd : StandingHypotheses p F₀ X' V Vp N) (R : Subalgebra Λ K') (h1 : (1 : K') ∉ pullback X'.F.X X'.F.π R)
     (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.GradedChartAtPoint p F₀ X' V R) (hv : ∀ a, D.B.v a ∈ D.𝒢.𝒜 (Pi.single a 1)) :
     ∃ D' : NaturalChartAtPoint p F₀ N X' V R, D'.toGradedChartAtPoint = D.toGradedChartAtPoint := by
-  haveI := hB.noeth
+  have := hB.noeth
   obtain ⟨S₁, _, G₀, 𝒢₁, hι, hb, hψ, hF⟩ := existsGradedNaturalPolydiscAlgebra Λ p κ red s t φ hB K K' F₀ N X' V R D hN
   have hO := isDomain_quotient_naturalEquation G₀ hN D.domx (span_insert_coord_ne_top D)
   have hdom : IsDomain (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) 1)) :=
@@ -130,7 +130,7 @@ theorem exists_naturalChartAtPoint_of_isHomogeneous (hB : FrobeniusLiftBase Λ p
 
 theorem existsOrbitAdaptedNaturalChart : ExistsOrbitAdaptedNaturalChart Λ p κ red s t φ := by
   intro hB K K' _ _ _ _ _ _ _ _ F₀ N j X' V r hT _ _ _ O _ _ _ Vp hAC hBoundedSeminormsArePullbacks hStd R _ _ x D₀ hx hxR hO
-  haveI := hB.noeth
+  have := hB.noeth
   have hA : IsOrbitAdaptedCoordinates X'.F.G x R D₀.c.n D₀.c.A D₀.c.xA D₀.c.C.xs D₀.𝒢.wt := ⟨⟨D₀.mem, D₀.xsR⟩, hO⟩
   have hxs : ∀ i ∈ D₀.c.C.xs, ((D₀.c.xA i : D₀.c.A) : K') ∈ nonUnitsIn x := by
     obtain ⟨-, -, iν, Io, -, h2, h3, -⟩ := hO

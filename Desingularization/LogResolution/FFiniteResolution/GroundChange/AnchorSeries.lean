@@ -217,19 +217,19 @@ lemma anchorTaylorShift_apply (c : κ) :
 
 lemma anchorTaylorShift_pBasis (i : Fin F.e0 ⊕ Fin F.e'') :
     anchorTaylorShift F al' hal ze' hpt (Sum.elim F.s0 F.ss i) = al' (Sum.elim F.s0 F.ss i) + shiftPoint F ze' i := by
-  letI : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [anchorTaylorShift_apply, map_taylorMap_pBasis, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hpt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
 lemma norm_anchorTaylorShift_le_one (c : κ) : ‖anchorTaylorShift F al' hal ze' hpt c‖ ≤ 1 := by
-  letI : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [anchorTaylorShift_apply]
   refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun s => (hpt s).le) _ (hasBoundedCoeffs_map_taylorMap F al' hal c)).trans ?_
   exact ciSup_le fun I => by rw [coeff_map]; exact hal _
 
 lemma norm_anchorTaylorShift_sub_le {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' ≤ 1) (hpt' : ∀ s, ‖shiftPoint F ze' s‖ ≤ ρ') (c : κ) :
     ‖anchorTaylorShift F al' hal ze' hpt c - al' c‖ ≤ ρ' := by
-  letI : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin F.e0 ⊕ Fin F.e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   have h := norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 hpt' hpt (hasBoundedCoeffs_map_taylorMap F al' hal c) zero_le_one
     (fun I _ => by rw [coeff_map]; exact hal _)
   rw [MvPowerSeries.constantCoeff_map, (taylorMap_spec F).2, one_mul] at h

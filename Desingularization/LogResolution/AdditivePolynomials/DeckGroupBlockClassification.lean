@@ -40,7 +40,7 @@ theorem deckGroupOfBlockClassification_of_isometryExtends {k : Type u} [Field k]
   intro K P _ _ _ _ _ v G η n t s e' j hj hη hfr hsj Y hsF heF hkap _ _ _ F U hUF D hcls
   obtain ⟨hUF⟩ := hUF
   have hKj : Y.Kj = Y.T.K' := (htop K P v G η n t s e' j hj hη hfr hsj Y hsF heF hkap).1
-  haveI : CompleteSpace P := Desingularization.LogResolution.AlgClosedValuedFields.ConvergentArcs.completeSpace_of_sphericallyComplete U.big.sph
+  have : CompleteSpace P := Desingularization.LogResolution.AlgClosedValuedFields.ConvergentArcs.completeSpace_of_sphericallyComplete U.big.sph
   refine ⟨D.iso, D.fixes_embedding, fun δ hδ => ⟨D.d δ, (D.d_lt δ hδ).2, fun y hy => D.base δ hδ y hy⟩,
     fun δ hδ hne => ?_⟩
   exact (GenericExpansion.setupOfDeckAction Y U F hUF hKj D hcls).exists_norm_sum_mul_sub_sub_one_lt_one_of_ne_one hU hδ hne

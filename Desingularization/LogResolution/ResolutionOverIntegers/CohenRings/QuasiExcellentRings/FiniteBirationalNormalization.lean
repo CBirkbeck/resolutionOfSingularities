@@ -12,14 +12,14 @@ open Desingularization.LogResolution.ExistenceOfResolution
 theorem ker_le_ker_of_lift_genericPoint {X Y P : Scheme.{u}} [IsIntegral X] (k : Y ⟶ P) (Φ : X ⟶ P) [QuasiCompact Φ]
     (g : Spec X.functionField ⟶ Y) (h : g ≫ k = X.fromSpecStalk (genericPoint X) ≫ Φ) :
     k.ker ≤ Φ.ker := by
-  haveI : IsDominant (X.fromSpecStalk (genericPoint X)) := ⟨by
+  have : IsDominant (X.fromSpecStalk (genericPoint X)) := ⟨by
     rw [DenseRange, dense_iff_closure_eq, Set.eq_univ_iff_forall]
     intro x
     have hx : genericPoint X ∈ Set.range (X.fromSpecStalk (genericPoint X)) :=
       ⟨closedPoint _, Scheme.fromSpecStalk_closedPoint⟩
     exact closure_mono (Set.singleton_subset_iff.mpr hx)
       (by rw [(genericPoint_spec X).def]; exact Set.mem_univ x)⟩
-  haveI := IsSchemeTheoreticallyDominant.of_isDominant (X.fromSpecStalk (genericPoint X))
+  have := IsSchemeTheoreticallyDominant.of_isDominant (X.fromSpecStalk (genericPoint X))
   calc k.ker ≤ (g ≫ k).ker := g.le_ker_comp k
     _ = (X.fromSpecStalk (genericPoint X) ≫ Φ).ker := by rw [h]
     _ = Φ.ker := by

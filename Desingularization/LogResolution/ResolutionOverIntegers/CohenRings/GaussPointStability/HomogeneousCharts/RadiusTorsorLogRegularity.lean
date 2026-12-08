@@ -19,7 +19,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] {
 
 theorem existsInvariantChartOfRadiusTorsor_of_finiteNormalization (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MonomialChartLogRegularity.ExistsInvariantChartOfRadiusTorsor Λ p red s t φ := by
   intro hWB K K' _ _ _ _ _ _ _ _ j F W V' Nn Dd r T F' Wp Vp hW hV' hne hinv hr hTH hTO hWp hVp hne' hinv' hsnc
-  haveI : CharZero Λ := hWB.charZero
+  have : CharZero Λ := hWB.charZero
   have hB := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hWB
   have hG := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.gradingProperties Λ hWB
   have hV := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hWB

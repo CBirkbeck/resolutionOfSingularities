@@ -12,7 +12,7 @@ theorem existsConvergentStableFamily_of_pBasis_of_taylor {k : Type u} [Field k] 
     (hO : ExistsAlmostOrthogonalPBasis k p) (hT : ExistsTaylorMapWithHasseBound k p) : ExistsConvergentStableFamily k := by
   intro K _ _ v hV hTh hOv S hS0
   obtain ⟨hEss, hk, -⟩ := hV
-  haveI := hEss
+  have := hEss
   obtain ⟨θ, Λ, Λ', A, hFam, hΛΛ', hFG, hfrac, hstab, hover⟩ := hOv
   have hc : ∀ g, coeff 0 (θ g) = g := hFam.const
   have hΛ0 : 0 < Λ := hFam.pos

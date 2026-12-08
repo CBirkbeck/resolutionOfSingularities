@@ -102,8 +102,8 @@ theorem map_differentialCorrection_of_le (B C : Subalgebra k K) (hBC : B ≤ C) 
     KaehlerDifferential.map k k B C (differentialCorrection (T := T) B hτB x hx) =
       differentialCorrection (T := T) C (fun j => hBC (hτB j)) (Subalgebra.inclusion hBC x)
         (fun j => hBC (hx j)) := by
-  letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
-  haveI : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
+  have : IsScalarTower k B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   rw [differentialCorrection, differentialCorrection, map_sub, map_sum, KaehlerDifferential.map_D]
   simp only [map_smul, KaehlerDifferential.map_D]
   rfl

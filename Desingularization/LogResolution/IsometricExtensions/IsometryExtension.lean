@@ -31,10 +31,10 @@ theorem isometryExtends : IsometryExtends.{u} := by
   have eΦ : ∀ f, Φ f = (MvPolynomial.eval₂ M.subtype t f, MvPolynomial.eval₂ σ τ f) :=
     fun f => rfl
   have h1 : Function.Surjective (fstHom G) := by
-    haveI := hT.isAlgebraic
+    have := hT.isAlgebraic
     refine surjective_fstHom_of_isMaximalValuedField hP hP hG (K₁ := Algebra.adjoin (residueFieldOfImage M.subtype)
       (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))) Subtype.val_injective ?_
-    letI : Field G := (isField_of_maximal hG).toField
+    let : Field G := (isField_of_maximal hG).toField
     have hsub : (Algebra.adjoin (residueFieldOfImage M.subtype) (Set.range (Subtype.val : T → Desingularization.NonarchimedeanAnalysis.NormResidueField P))).toSubring ≤
         (residueFieldOfImage (fstHom G)).toSubring := by
       rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]
@@ -48,12 +48,12 @@ theorem isometryExtends : IsometryExtends.{u} := by
     intro r
     exact hsub r.2
   have h2 : Function.Surjective (sndHom G) := by
-    haveI := hT'.isAlgebraic
+    have := hT'.isAlgebraic
     have memS : ∀ f, (Φ f).swap ∈ swap G := fun f => mem_swap.2 (by simpa using memΦ f)
     have h2' : Function.Surjective (fstHom (swap G)) := by
       refine surjective_fstHom_of_isMaximalValuedField hP hP (maximal_swap hG) (K₁ := Algebra.adjoin (residueFieldOfImage σ)
         (Set.range (Subtype.val : T' → Desingularization.NonarchimedeanAnalysis.NormResidueField P))) Subtype.val_injective ?_
-      letI : Field (swap G) := (isField_of_maximal (maximal_swap hG)).toField
+      let : Field (swap G) := (isField_of_maximal (maximal_swap hG)).toField
       have hsub : (Algebra.adjoin (residueFieldOfImage σ) (Set.range (Subtype.val : T' → Desingularization.NonarchimedeanAnalysis.NormResidueField P))).toSubring ≤
           (residueFieldOfImage (fstHom (swap G))).toSubring := by
         rw [Algebra.adjoin_eq_ring_closure, Subring.closure_le]

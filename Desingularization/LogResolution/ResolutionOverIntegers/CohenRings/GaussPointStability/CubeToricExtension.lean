@@ -13,8 +13,8 @@ theorem cubeIsFrameOverBase_of_toricExtensionDominatesUnique (k : Type u) [CommR
     (hP : PullToExtensionTrans k) (hIP : IdealNormPullToExtension k) (hPow : IdealNormPow k) (hL : FramePointsLieOverBase k) (hTr : CubeComapBaseMemOfBoundaryUnit k)
     (hB : CubeOpenInMonomialBlowup k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeIsFrameOverBase k t := by
   intro K K' K'' _ _ _ _ _ _ _ _ _ _ _ _ _ _ F₀ hsc l X' c₀ μ hc hprin₀ hprin htr hadj
-  haveI : FaithfulSMul k K' := faithfulSMul_of_faithfulSMul (K := K)
-  haveI : FaithfulSMul k K'' := faithfulSMul_of_faithfulSMul (K := K')
+  have : FaithfulSMul k K' := faithfulSMul_of_faithfulSMul (K := K)
+  have : FaithfulSMul k K'' := faithfulSMul_of_faithfulSMul (K := K')
   obtain ⟨F'', hX, hπ, hp, hdeg, hμdeg, htube, -, -, hq⟩ :=
     hC K' l X'.F (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PrincipalBoundaryIdeal.boundaryContainsParameters_frameOverBase hBase hsc X') c₀ hc K'' μ htr hadj
   have hXopen : IsOpenSubspace X'.F.X X'.F.X := by

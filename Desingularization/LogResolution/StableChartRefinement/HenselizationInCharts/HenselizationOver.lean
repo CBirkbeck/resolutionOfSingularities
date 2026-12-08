@@ -75,8 +75,8 @@ theorem image_henselizationOver_subset (hκ : IsFFiniteSubfield κ) (h : ∀ c �
     (hL : ∀ x ∈ L, g x ∈ henselizationOver κ (normValuation Ω) L) : g '' henselizationOver κ (normValuation Ω) L ⊆ henselizationOver κ (normValuation Ω) L := by
   obtain ⟨ρ, hρ, hl⟩ := hl
   obtain ⟨e, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField hκ
-  haveI : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
-  haveI : CharP κ (ringChar κ) := ringChar.charP κ
+  have : Fact (ringChar κ).Prime := ⟨hκ.2.1⟩
+  have : CharP κ (ringChar κ) := ringChar.charP κ
   rw [henselizationOver_eq_sharpClosure h] at hL ⊢
   refine NondegenerateZeros.image_sharpClosure_subset_of_isTwist htr t (fun b => g (t.s b) - t.s b) (fun b => ⟨?_, (hl _ (t.s b).2).trans_lt hρ⟩) g.toRingEquiv hg
     ⟨fun b => by simp, ρ, hρ, fun c => hl c c.2⟩ hL
@@ -127,7 +127,7 @@ theorem exists_isPresentedFunctionWithResidue_of_mem [IsAlgClosed Ω] (hκ : IsF
   have hκB : κ.toSubring ≤ B := fun c hc => hmem c (h c hc) (h1 c hc)
   rw [henselizationOver_eq_sharpClosure h] at hz
   obtain ⟨T, hT, hcap⟩ := sharpClosureValueFromFiniteSet Ω κ L.toSubfield h (hasUniqueSolutions κ) (fun c => h1 c c.2) hnt z hz hz1.le
-  letI := algebraOfLE hκB
+  let := algebraOfLE hκB
   obtain ⟨F, z₀, hF, hFz, hzz⟩ := hcap B (fun _ => rfl) hB1 fun x hx => hmem x (hT x hx).1 (hT x hx).2
   have hF' : IsPresentedFunctionWithResidue (groundIn κ B) (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal B) F z₀ := (IsPresentedFunction.groundIn_iff_overField hκ hκB fun _ => rfl).2 hF
   let α : B →+* MvPolynomial (Fin e) V := C.comp ε.symm.toRingHom

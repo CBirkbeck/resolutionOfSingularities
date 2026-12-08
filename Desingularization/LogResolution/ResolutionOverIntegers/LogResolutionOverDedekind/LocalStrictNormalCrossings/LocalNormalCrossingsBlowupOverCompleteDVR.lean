@@ -28,7 +28,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
     have : x ∈ closure (interior ((ν i).base ⁻¹' (Z : Set Y))) := hd.closure_eq ▸ Set.mem_univ x
     exact (closure_minimal interior_subset hc) this
   set q := Sigma.desc ν with hq
-  haveI := hiso
+  have := hiso
   have hφ : IsOpenImmersion ((q ⁻¹ᵁ V).ι ≫ q) := by
     rw [← morphismRestrict_ι]
     infer_instance

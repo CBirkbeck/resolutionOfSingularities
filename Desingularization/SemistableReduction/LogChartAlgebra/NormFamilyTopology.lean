@@ -9,7 +9,7 @@ abbrev NormIndex {j} (F : Desingularization.LogRegularModels.TorusInvariantPair 
 noncomputable def normFamily {j} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) (w : Desingularization.LogRegularModels.SeminormPoint k K) : NormIndex F → ℝ := fun J => Desingularization.LogRegularModels.idealNorm F.X J.1 w
 
 theorem continuous_normFamily {j} (F : Desingularization.LogRegularModels.TorusInvariantPair k K j) : @Continuous _ _ F.normTopology _ (normFamily F) := by
-  letI := F.normTopology
+  let := F.normTopology
   refine continuous_pi fun J => ?_
   exact continuous_iInf_dom (i := J) continuous_induced_dom
 
@@ -27,7 +27,7 @@ theorem eq_of_normFamily_eq (hv : NormalVarietyProperties k) (hi : CoherentIdeal
 
 theorem hausdorffSpace_subtype_of_subset (hv : NormalVarietyProperties k) (hi : CoherentIdealProperties k) (hm : NormalizedBlowupModelProperties k) (hs : TubePointsSeparatedByIdealNorms k) {j} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {S : Set (Desingularization.LogRegularModels.SeminormPoint k K)}
     (hS : S ⊆ F.link) : @T2Space S (@instTopologicalSpaceSubtype _ _ F.normTopology) := by
-  letI := F.normTopology
+  let := F.normTopology
   exact T2Space.of_injective_continuous (f := fun x : S => normFamily F x.1)
     (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtype_val)
 
@@ -35,8 +35,8 @@ theorem continuousOn_range_of_continuous_comp (hv : NormalVarietyProperties k) (
     [TopologicalSpace M] [CompactSpace M] {Φ : M → Desingularization.LogRegularModels.SeminormPoint k K} (hΦ : @Continuous _ _ _ F.normTopology Φ) {P : Set (Desingularization.LogRegularModels.SeminormPoint k K)}
     (hP : Set.range Φ = P) (hPL : P ⊆ F.link) {g : Desingularization.LogRegularModels.SeminormPoint k K → ℝ} (hg : Continuous (g ∘ Φ)) :
     @ContinuousOn _ _ F.normTopology _ g P := by
-  letI := F.normTopology
-  haveI := hausdorffSpace_subtype_of_subset hv hi hm hs hPL
+  let := F.normTopology
+  have := hausdorffSpace_subtype_of_subset hv hi hm hs hPL
   let Ψ : M → P := fun m => ⟨Φ m, hP ▸ Set.mem_range_self m⟩
   have hc : Continuous Ψ := hΦ.subtype_mk _
   have hsurj : Function.Surjective Ψ := by
@@ -49,8 +49,8 @@ theorem continuousOn_of_finite_compact_cover (hv : NormalVarietyProperties k) (h
     (hSL : S ⊆ F.link) {ι : Type*} [Finite ι] (P : ι → Set (Desingularization.LogRegularModels.SeminormPoint k K)) (hP : ∀ i, P i ⊆ S) (hcov : S ⊆ ⋃ i, P i)
     (hc : ∀ i, @IsCompact _ F.normTopology (P i)) {g : Desingularization.LogRegularModels.SeminormPoint k K → ℝ} (hg : ∀ i, @ContinuousOn _ _ F.normTopology _ g (P i)) :
     @ContinuousOn _ _ F.normTopology _ g S := by
-  letI := F.normTopology
-  haveI := hausdorffSpace_subtype_of_subset hv hi hm hs hSL
+  let := F.normTopology
+  have := hausdorffSpace_subtype_of_subset hv hi hm hs hSL
   rw [continuousOn_iff_continuous_domRestrict]
   refine (locallyFinite_of_finite (fun i => ((↑) : S → Desingularization.LogRegularModels.SeminormPoint k K) ⁻¹' P i)).continuous ?_ (fun i => ?_)
     (fun i => ?_)
@@ -65,7 +65,7 @@ theorem continuousOn_apply_of_mem_chart (hv : NormalVarietyProperties k) (hi : C
     {W : Desingularization.LogRegularModels.Model k K} {A : Subalgebra k K} {f : K} (hM : F.IsNormalizedBlowupModel W) (hA : Desingularization.LogRegularModels.IsAffineChart A) (hAW : Desingularization.LogRegularModels.spec A ⊆ W)
     (hf : f ∈ A) : @ContinuousOn _ _ F.normTopology _ (fun w : Desingularization.LogRegularModels.SeminormPoint k K => w.v f) (F.link ∩ F.tube (Desingularization.LogRegularModels.spec A)) := by
   obtain ⟨S, hS, hc, hr⟩ := exists_compact_normalizedSeminorms_range_eq_tube hv hi hp hm hM hA hAW
-  haveI : CompactSpace (normalizedSeminorms A S) := isCompact_iff_compactSpace.1 hS
+  have : CompactSpace (normalizedSeminorms A S) := isCompact_iff_compactSpace.1 hS
   refine continuousOn_range_of_continuous_comp hv hi hm hs hc hr Set.inter_subset_left ?_
   have e : ((fun w : Desingularization.LogRegularModels.SeminormPoint k K => w.v f) ∘ fun v : normalizedSeminorms A S => toPoint v.2.1) = fun v => evalOrZero v.1 f :=
     funext fun v => toPoint_v_eq_evalOrZero v.2.1 hf

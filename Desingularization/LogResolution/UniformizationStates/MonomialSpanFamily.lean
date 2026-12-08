@@ -32,9 +32,9 @@ theorem adjoin_root_eq_adjoin_and_linearIndependent_pow [CompleteSpace Ω] [IsAl
     (closureAdjoinRange K₀ s)⟮t⟯ = (closureAdjoinRange K₀ s)⟮θ⟯ ∧ IsIntegral (closureAdjoinRange K₀ s) t ∧
       LinearIndependent (closureAdjoinRange K₀ s) (fun k : Fin G.natDegree => t ^ (k : ℕ)) := by
   set Kc := closureAdjoinRange K₀ s
-  letI := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
-  haveI : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  let := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
+  have : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
   set P := G.map (evalIntoClosure K₀ s)
   have hPm : P.Monic := hGm.map _
   have hPn : P.natDegree = G.natDegree := hGm.natDegree_map _

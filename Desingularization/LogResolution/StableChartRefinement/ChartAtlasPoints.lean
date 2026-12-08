@@ -241,7 +241,7 @@ theorem exists_ne_zero_mul_mem_chartRing (i : 𝒜.ι) (f : K) : ∃ b ∈ 𝒜.
 omit [NormedField F] [Algebra k F] in
 theorem exists_prime_isThickPBasisRing_chartRing : ∃ p : ℕ, p.Prime ∧ CharP K p ∧ ∀ j, Desingularization.LogResolution.ThickLocalUniformization.IsThickPBasisRing p v (𝒜.R j) (𝒜.t j) := by
   obtain ⟨p, hp, hc, hq⟩ := PBasis.exists_charP_of_isFFiniteSubfield 𝒜.gr_fgr
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   refine ⟨p, hp, hc, fun j => ?_⟩
   have h1 := 𝒜.pb j
   have h2 := 𝒜.thick
@@ -258,7 +258,7 @@ theorem eq_of_isPresentedFunction_of_eq_at_gaussPoint [IsUltrametricDist F] [Com
     (h0 : f (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l) = f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (𝒜.R j)) fun l => P (ν : K) * s l)) :
     ∀ π, Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π → f π = f' π := by
   obtain ⟨p, hp, hc, hT⟩ := exists_prime_isThickPBasisRing_chartRing 𝒜
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact IsPresentedFunction.eq_of_eq_at_gaussPoint p (hT j) (P : K →+* F) hP s ν hν ((v.mem_integer_iff _).1 (𝒜.R_le j ν.2)) hs hf hf' h0
 
 end

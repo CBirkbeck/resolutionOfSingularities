@@ -72,8 +72,8 @@ theorem liftsSncCoordinatesFromClosure_of_regularParameterProperties [Desingular
   have hWfun : (fun l => restrictResidue ρ hBξ (Wt l)) = C'.W := funext hWtρ
   have hres := isResiduePBasisLift_of_isResiduePBasisLift_residueImage hB hρ hBξ Wt (by rw [hWfun]; exact C'.res)
   have hdim2 : HasPDegree (ringExpChar K) K ((r + C'.r) + (c + C'.c) + C'.d) := by
-    haveI := hK
-    haveI : Algebra.EssFiniteType k K' := by
+    have := hK
+    have : Algebra.EssFiniteType k K' := by
       obtain ⟨affineChart, hA0, hf0, -⟩ := hE; exact Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hA0 hf0
     have h1 := ((Desingularization.LogResolution.FFiniteRings.PDegree.pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (n := C'.r + C'.c + C'.d) hdim).2 C'.dim
     rw [show r + C'.r + (c + C'.c) + C'.d = (r + c) + (C'.r + C'.c + C'.d) by ring]; exact h1

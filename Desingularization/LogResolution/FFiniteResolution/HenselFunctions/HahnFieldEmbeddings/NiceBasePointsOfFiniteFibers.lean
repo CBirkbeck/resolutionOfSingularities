@@ -18,7 +18,7 @@ theorem norm_eq_one_of_le_one_of_coeff_zero_ne_zero {x : Desingularization.Absor
 
 theorem exists_grTrivialAut_map_eq_C [IsAlgClosed κ] (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (hg : HasResidueMap ι₀ Q) :
     ∃ ρ ∈ Desingularization.AbsorbingWords.grTrivialAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ c : g, ρ (Q (algebraMap g K c)) = Desingularization.AbsorbingWords.RealHahnSeries.C (ι₀ c) := by
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   let φ : g →+* Desingularization.AbsorbingWords.RealHahnSeries κ := (Q : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp (algebraMap g K)
   let e : g ≃+* φ.fieldRange := RingEquiv.ofBijective φ.rangeRestrictField
     ⟨fun a b h => φ.injective (congrArg Subtype.val h), fun x => by
@@ -73,8 +73,8 @@ theorem exists_grTrivialAut_coeff_mem_closure_of_map_eq_C [IsAlgClosed κ] [Alge
     ∃ ρ ∈ Desingularization.AbsorbingWords.grTrivialAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∃ D : Set κ, D.Finite ∧
       ∀ f γ, (ρ (P f)).coeff γ ∈ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid ι₀.fieldRange κ).closure D := by
   let e : g ≃ₐ[k] ι₀.fieldRange := AlgEquiv.ofInjectiveField ι₀
-  letI : Algebra ι₀.fieldRange g := (e.symm : ι₀.fieldRange →+* g).toAlgebra
-  letI : Algebra ι₀.fieldRange K := ((algebraMap g K).comp (algebraMap ι₀.fieldRange g)).toAlgebra
+  let : Algebra ι₀.fieldRange g := (e.symm : ι₀.fieldRange →+* g).toAlgebra
+  let : Algebra ι₀.fieldRange K := ((algebraMap g K).comp (algebraMap ι₀.fieldRange g)).toAlgebra
   have : IsScalarTower ι₀.fieldRange g K := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.FiniteType ι₀.fieldRange g :=
     Algebra.FiniteType.of_surjective (Algebra.ofId ι₀.fieldRange g) fun c => ⟨e c, e.symm_apply_apply c⟩

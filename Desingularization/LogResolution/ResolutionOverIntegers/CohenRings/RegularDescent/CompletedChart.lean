@@ -88,10 +88,10 @@ theorem exists_chartOfAffine_of_isSMulRegular_monomial (p : ℕ) [Fact p.Prime] 
     ∃ (S : Type u) (_ : CommRing S) (C : StrictLogChart p n S) (E : ChartOfAffine C R (Ideal.span {∏ i, tR i ^ C.α i})),
       C.xs = xs ∧ C.α = α ∧ ∀ i, E.ι (tR i) = Ideal.Quotient.mk _ (C.coord i) := by
   obtain ⟨S0, inst, t0, e0, hF0, hN0, ht0⟩ := exists_isPBasisPair_noetherian_lift p hFL tb htb
-  letI := inst
-  haveI := hN0
+  let := inst
+  have := hN0
   obtain ⟨hF, hN⟩ := isPBasisPair_completedCoord_and_isNoetherianRing p t0 α hCN hF0
-  haveI := hN
+  have := hN
   obtain ⟨ψ, g', hψs, hψt, -, hker⟩ := exists_surjective_adicCompletion_ker_eq_span p (completedCoord p t0 α) hF α (isAdicComplete_completedCoordRing p t0 α) tR g hpg hreg
     (completedRingToQuotient p α tb e0 tR e t0 ht0) (completedRingToQuotient_surjective p α tb e0 tR e t0 ht0) (mem_span_of_completedRingToQuotient_eq_zero p α tb e0 tR e t0 ht0)
     (completedRingToQuotient_completedCoord p α tb e0 tR e t0 ht0 he)

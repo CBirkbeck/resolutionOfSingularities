@@ -14,7 +14,7 @@ theorem exists_algHom_apply_ne_zero [IsAlgClosed K] [IsDomain P] [Algebra.Finite
   rw [Ideal.jacobson, Ideal.mem_sInf] at this
   push Not at this
   obtain ⟨m, ⟨-, hm⟩, ham⟩ := this
-  letI := Ideal.Quotient.field m
+  let := Ideal.Quotient.field m
   have := finite_of_finite_type_of_isJacobsonRing K (P ⧸ m)
   let e : K ≃ₐ[K] (P ⧸ m) := AlgEquiv.ofBijective (Algebra.ofId K (P ⧸ m))
     IsAlgClosed.algebraMap_bijective_of_isIntegral

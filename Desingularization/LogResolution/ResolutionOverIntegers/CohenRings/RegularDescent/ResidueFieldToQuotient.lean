@@ -29,9 +29,9 @@ theorem residueFieldToQuotient_finiteType (I : Ideal A) (hI : ∀ c ∈ maximalI
 
 theorem exists_isMaximal_le_not_mem (q : Ideal A) [hq : q.IsPrime] (hmq : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ q) (F0 : A)
     (hF0 : F0 ∉ q) : ∃ m : Ideal A, m.IsMaximal ∧ q ≤ m ∧ F0 ∉ m := by
-  haveI : IsJacobsonRing (A ⧸ q) := (residueFieldToQuotient_finiteType q hmq).isJacobsonRing
+  have : IsJacobsonRing (A ⧸ q) := (residueFieldToQuotient_finiteType q hmq).isJacobsonRing
   have hrad : (⊥ : Ideal (A ⧸ q)).IsRadical := by
-    haveI : IsDomain (A ⧸ q) := Ideal.Quotient.isDomain q
+    have : IsDomain (A ⧸ q) := Ideal.Quotient.isDomain q
     exact Ideal.isPrime_bot.isRadical
   have hj := IsJacobsonRing.out ‹_› hrad
   have hF : Ideal.Quotient.mk q F0 ∉ (⊥ : Ideal (A ⧸ q)).jacobson := by
@@ -45,7 +45,7 @@ theorem exists_isMaximal_le_not_mem (q : Ideal A) [hq : q.IsPrime] (hmq : ∀ c 
 
 theorem exists_monic_aeval_mem_of_isMaximal (m : Ideal A) [hm : m.IsMaximal] (hmΛ : ∀ c ∈ maximalIdeal Λ, algebraMap Λ A c ∈ m) (a : A) :
     ∃ P : Λ[X], P.Monic ∧ aeval a P ∈ m := by
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
   have hfin : (residueFieldToQuotient m hmΛ).Finite :=
     (RingHom.finite_iff_finiteType_of_isJacobsonRing (f := residueFieldToQuotient m hmΛ)).2 (residueFieldToQuotient_finiteType m hmΛ)
   have hint : ((residueFieldToQuotient m hmΛ).comp (residue Λ)).IsIntegral :=
@@ -78,7 +78,7 @@ theorem isIntegralResidueField_localizationAt (hb : ChartAxioms Λ) {A1 : Subalg
   intro a ha
   obtain ⟨b, hbA, s, hsA, hsu, rfl⟩ := hlo.2 a ha
   have hsm : (⟨s, hsA⟩ : A1) ∉ m := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hm.isPrime ⟨s, hsA⟩).1 hsu
-  letI : Field (A1 ⧸ m) := Ideal.Quotient.field m
+  let : Field (A1 ⧸ m) := Ideal.Quotient.field m
   have hs0 : Ideal.Quotient.mk m ⟨s, hsA⟩ ≠ 0 := by rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
   obtain ⟨c, hc⟩ := Ideal.Quotient.mk_surjective (Ideal.Quotient.mk m ⟨b, hbA⟩ * (Ideal.Quotient.mk m ⟨s, hsA⟩)⁻¹)
   have hcs : c * ⟨s, hsA⟩ - ⟨b, hbA⟩ ∈ m := by

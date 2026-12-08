@@ -36,7 +36,7 @@ theorem existsHahnEmbedding : Desingularization.AbsorbingWords.ExistsHahnEmbeddi
   have hg : ∀ a, ‖g a‖ = v a := fun a => by
     simp only [g, RingHom.comp_apply, hf, Henselization.SpectralValuation.norm_withValuationAbs]
     rfl
-  letI : Algebra k S := (g.comp (algebraMap k K)).toAlgebra
+  let : Algebra k S := (g.comp (algebraMap k K)).toAlgebra
   let gA : K →ₐ[k] S := { g with commutes' := fun c => rfl }
   have hS : ∀ c : k, c ≠ 0 → ‖algebraMap k S c‖ = 1 := fun c hc => by
     change ‖g (algebraMap k K c)‖ = 1

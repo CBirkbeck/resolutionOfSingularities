@@ -13,7 +13,7 @@ theorem flat_quotient_span_singleton_of_isSMulRegular (hLC : LocalFlatnessCriter
     Module.Flat A (B ⧸ Ideal.span {f}) := by
   refine hLC A B (B ⧸ Ideal.span {f}) (maximalIdeal A) ?_ ?_ (injective_lift_lsmul_of_isSMulRegular _ f hf)
   · exact Ideal.map_le_iff_le_comap.2 fun x hx => map_nonunit (algebraMap A B) x hx
-  · letI := Ideal.Quotient.field (maximalIdeal A)
+  · let := Ideal.Quotient.field (maximalIdeal A)
     exact Module.Flat.of_free
 
 theorem ker_mkQ_smul_top_comp_mkQ {B : Type u} [CommRing B] (J : Ideal B) (f : B) :
@@ -61,9 +61,9 @@ theorem flat_quotient_ofList_of_isWeaklyRegular_of_length_eq (hLC : LocalFlatnes
     obtain ⟨hf, hrest⟩ := (isWeaklyRegular_cons_iff _ f rest).1 hreg
     have hfm : f ∈ maximalIdeal B := hm f (by simp)
     have hK : Ideal.span {f} ≤ maximalIdeal B := (Ideal.span_singleton_le_iff_mem _).2 hfm
-    letI := isLocalRing_quotient_of_le_maximalIdeal _ hK
-    haveI := isLocalHom_algebraMap_quotient (A := A) _ hK
-    haveI := flat_quotient_span_singleton_of_isSMulRegular hLC f hf
+    let := isLocalRing_quotient_of_le_maximalIdeal _ hK
+    have := isLocalHom_algebraMap_quotient (A := A) _ hK
+    have := flat_quotient_span_singleton_of_isSMulRegular hLC f hf
     let mk := Ideal.Quotient.mk (Ideal.span {f})
     have hm' : ∀ x ∈ rest.map mk, x ∈ maximalIdeal (B ⧸ Ideal.span {f}) := by
       intro x hx
@@ -93,7 +93,7 @@ theorem flat_quotient_ofList_of_isWeaklyRegular_of_length_eq (hLC : LocalFlatnes
       have h1 := (e1.isWeaklyRegular_congr rest).1 hrest
       have h2 := (isWeaklyRegular_map_algebraMap_iff (B ⧸ Ideal.span {f}) ((B ⧸ Ideal.span {f}) ⧸ J') rest).2 h1
       rwa [Ideal.Quotient.algebraMap_eq] at h2
-    haveI := ih (B ⧸ Ideal.span {f}) (rest.map mk) (by simp at hl ⊢; omega) hm' hreg'
+    have := ih (B ⧸ Ideal.span {f}) (rest.map mk) (by simp at hl ⊢; omega) hm' hreg'
     let q : B →ₗ[A] (B ⧸ Ideal.span {f}) ⧸ Ideal.ofList (rest.map mk) :=
       ((Ideal.Quotient.mkₐ A _).comp (Ideal.Quotient.mkₐ A (Ideal.span {f}))).toLinearMap
     have hq : Function.Surjective q := (Ideal.Quotient.mkₐ_surjective A _).comp (Ideal.Quotient.mkₐ_surjective A _)

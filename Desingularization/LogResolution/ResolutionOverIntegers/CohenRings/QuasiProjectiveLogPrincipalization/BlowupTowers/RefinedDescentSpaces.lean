@@ -48,8 +48,8 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 omit [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.isNormalVariety_of_isSncDomain (hV : VarietyProperties k) (hMo : ModelProperties k) {Y : PointSpace k D.K₂} {eqv : PointSpace k D.K₂ → Prop}
     (hY : IsSncDomain D.X2.F eqv Y) : IsNormalVariety Y := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨⟨Wm, hWm, hVW⟩, hne, -⟩ := hY
   exact (isNormalVariety_of_isOpenSubspace hV hMo hWm hVW hne).1
 
@@ -85,8 +85,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hlift : ∀ w, (w ∈ U₀ ∨ ∃ l, w ∈ U l) → lift w ∈ D.X2.F.normSphere ∧ (lift w).RestrictsTo w)
     (hExistsRefinedDescentSpaces : ExistsRefinedDescentSpaces D V tb s₀ I ψn ψd m₀ Dn Dd a' U₀ U lift) :
     DescentDomains.ExistsDescentDomainsInLogBlowup V tb B T i n s₀ I ψn ψd Dn Dd a' U₀ U m₀ := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨Z0, Z, hZ0d, hZ0p, hZ0c, hZ0t, hZ⟩ := hExistsRefinedDescentSpaces
   obtain ⟨t₀, ht₀, hsub₀, hgood₀, hpr₀⟩ := exists_stableIdeal_descent_forall_principal D V hB hV hMo hUU hDescentAtRadiusVariable hAC hBoundedSeminormsArePullbacks hBE hr₀ hs₀ hZ0d
   choose t ht hsub hgood hpr using fun l => exists_stableIdeal_descent_forall_principal D V hB hV hMo hUU hDescentAtRadiusVariable hAC hBoundedSeminormsArePullbacks hBE hr₀ (hs l) (hZ l).1

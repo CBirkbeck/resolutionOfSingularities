@@ -58,7 +58,7 @@ theorem thetaMapsIntoGaussBall_of_thetaCommutesWithPoint (hGK : IsGaussTuple (no
   intro Z j hj D H₀ hC
   have hC' := hC
   obtain ⟨-, hΘ, -, -, -, -, -, hb1, -, -, hB, hCS, hAC, hAK, -, ⟨g, hg⟩, -, hGQd, hH₀⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAK
+  have := hCS; have := hAC; have := hAK
   have hRd1 : ∀ f ∈ productChartRing Z.R₁ (Fin.append a Y.c), ‖f‖ ≤ 1 := fun f hf =>
     BallPointLevels.norm_le_one_of_mem_productChartRing Z.R₁ hGQd ⟨f, hf⟩
   let T : Finset Ω := H₀.image (fun f => Z.Qb f) ∪ Finset.univ.image Z.R₁.x

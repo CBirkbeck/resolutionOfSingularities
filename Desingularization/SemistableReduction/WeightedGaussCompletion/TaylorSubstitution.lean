@@ -18,7 +18,7 @@ lemma eq_C_of_forall_exists_pow_pow_eq [Fact p.Prime] [CharP P p] {R : Type*} [C
     (ι : R →+* P) (hc : ∀ y, constantCoeff (τ y) = ι y) (x : R) (hx : ∀ N : ℕ, ∃ y, y ^ p ^ N = x) :
     τ x = C (ι x) := by
   classical
-  haveI := charP_mvPowerSeries (σ := σ) (P := P) (p := p)
+  have := charP_mvPowerSeries (σ := σ) (P := P) (p := p)
   ext I
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply, hc, coeff_zero_C]

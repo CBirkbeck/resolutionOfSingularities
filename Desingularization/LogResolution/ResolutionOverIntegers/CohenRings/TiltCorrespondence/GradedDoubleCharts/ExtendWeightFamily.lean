@@ -16,7 +16,7 @@ theorem exists_eq_extendWeight_or_not_tailVanishes {jj r : ℕ} (m : Fin (jj + r
 
 theorem nonempty_gradedRing_familyAlongExtendWeight {S : Type*} [CommRing S] {jj : ℕ} (r : ℕ) (𝒜 : (Fin jj → ℤ) → AddSubgroup S) (hgr : GradedRing 𝒜) :
     Nonempty (GradedRing (familyAlongExtendWeight r 𝒜)) := by
-  letI := hgr
+  let := hgr
   let ρW : S →+* AddMonoidAlgebra S (Fin (jj + r) → ℤ) :=
     (AddMonoidAlgebra.mapDomainRingHom S (zeroExtendAddHom jj r)).comp (ExistsZariskiChartOnPolynomialExtension.gradedCoaction 𝒜)
   have hρ : ∀ l s, s ∈ 𝒜 l → ρW s = single (extendWeight jj r l) s := fun l s hs => by
@@ -68,7 +68,7 @@ theorem isHomogeneousZariskiChart_boundaryVarietyExtendByZero (F : EquivariantBo
   · rcases exists_eq_extendWeight_or_not_tailVanishes m with ⟨l, rfl⟩ | hm
     · rw [familyAlongExtendWeight_extendWeight] at hs ⊢; exact 𝒢.closed l s hs
     · rw [familyAlongExtendWeight, ite_eq_right hm] at hs ⊢
-      haveI : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
+      have : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
       refine IsHausdorff.haus (inferInstance : IsHausdorff zc.C.completionIdeal zc.S) s fun M => ?_
       obtain ⟨s', h0, h⟩ := hs M
       rw [AddSubgroup.mem_bot.1 h0, sub_zero] at h

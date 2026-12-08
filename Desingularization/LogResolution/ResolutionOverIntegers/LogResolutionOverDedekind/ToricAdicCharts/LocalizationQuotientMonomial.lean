@@ -10,7 +10,7 @@ variable {p r c : ℕ} [Fact p.Prime] {Q : AddSubmonoid (Fin r → ℤ)} {S : Ty
 
 omit [Fact (Nat.Prime p)] in
 theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (M : Ideal S) [hM : M.IsMaximal] : IsBoundaryPrime T M := by
-  haveI : IsAdicComplete (Ideal.span {(p : S), T.uniformizerCharacter}) S := T.isAdicComplete
+  have : IsAdicComplete (Ideal.span {(p : S), T.uniformizerCharacter}) S := T.isAdicComplete
   have hjac := IsAdicComplete.le_jacobson_bot (I := Ideal.span {(p : S), T.uniformizerCharacter}) (R := S)
   have hle : (⊥ : Ideal S).jacobson ≤ M := sInf_le ⟨bot_le, hM⟩
   exact ⟨hle (hjac (Ideal.subset_span (by simp))), hle (hjac (Ideal.subset_span (by simp)))⟩
@@ -18,7 +18,7 @@ theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (M : Ideal
 theorem monomial_ne_zero_localizationQuotient (T : ToricAdicChartPair p Q c S) (z : Ideal S) [z.IsPrime] (h : IsBoundaryPrime T z) (q : Q) :
     letI := algebraMonoidAlgebra T.toToricFPair
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q ≠ 0 := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   intro h0
   have hE : IsMonoidIdeal Q (∅ : Set (Fin r → ℤ)) := ⟨Set.empty_subset _, fun a ha => ha.elim⟩
   obtain ⟨f, -, hf⟩ := ((flatness_of_isBoundaryPrime T z h).2.1 ∅ hE q).1 (by rw [h0]; exact Ideal.zero_mem _)
@@ -27,12 +27,12 @@ theorem monomial_ne_zero_localizationQuotient (T : ToricAdicChartPair p Q c S) (
 theorem localizationQuotient_monomial_eq (T : ToricAdicChartPair p Q c S) (z : Ideal S) [z.IsPrime] (q : Q) :
     letI := algebraMonoidAlgebra T.toToricFPair
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q = Ideal.Quotient.mk _ (algebraMap S (LocalizationAt z) (T.χ (Multiplicative.ofAdd q))) := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   rw [← monomial_eq_character T.toToricFPair q, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial, ← IsScalarTower.algebraMap_apply, Ideal.Quotient.mk_algebraMap]
 
 theorem eq_zero_of_character_mul_eq_zero (T : ToricAdicChartPair p Q c S) (q : Q) (x : S ⧸ Ideal.span {T.boundaryEquation})
     (h : Ideal.Quotient.mk _ (T.χ (Multiplicative.ofAdd q)) * x = 0) : x = 0 := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective x
   rw [← map_mul, Ideal.Quotient.eq_zero_iff_mem] at h
   rw [Ideal.Quotient.eq_zero_iff_mem]
@@ -48,7 +48,7 @@ theorem eq_zero_of_character_mul_eq_zero (T : ToricAdicChartPair p Q c S) (q : Q
     rw [hJ, Submodule.mem_colon_singleton, smul_eq_mul]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span rfl))
   have hH := isBoundaryPrime_of_isMaximal T M
-  haveI := (regularity_of_isBoundaryPrime T M hH).1
+  have := (regularity_of_isBoundaryPrime T M hH).1
   have hne := monomial_ne_zero_localizationQuotient T M hH q
   rw [localizationQuotient_monomial_eq] at hne
   have h0 : (Ideal.Quotient.mk (Ideal.span {algebraMap S (LocalizationAt M) T.boundaryEquation})

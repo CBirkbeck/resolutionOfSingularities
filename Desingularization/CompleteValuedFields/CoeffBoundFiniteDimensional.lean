@@ -53,8 +53,8 @@ theorem isClosed_of_finiteDimensional {E P : Type*} [NormedField E] [IsUltrametr
     exact lt_irrefl _ hd2
   · push Not at hE
     obtain ⟨e, he0, he1⟩ := hE
-    letI : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
-    haveI : FiniteDimensional E K.toSubalgebra.toSubmodule := by
+    let : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
+    have : FiniteDimensional E K.toSubalgebra.toSubmodule := by
       change FiniteDimensional E K; infer_instance
     exact Submodule.isClosed_of_finiteDimensional K.toSubalgebra.toSubmodule
 

@@ -63,7 +63,7 @@ theorem exists_isBoundedCloseToInclusion_extension {M D : ℕ} (x : Fin M → P)
       SubmonoidClass.coe_pow]
     exact hz
   have hφint : φ.IsIntegral := by
-    letI := φ.toAlgebra
+    let := φ.toAlgebra
     intro z
     obtain ⟨t, -, hz⟩ := hdecA' z
     have hxi : ∀ a, IsIntegral CC (xA a) := fun a => by

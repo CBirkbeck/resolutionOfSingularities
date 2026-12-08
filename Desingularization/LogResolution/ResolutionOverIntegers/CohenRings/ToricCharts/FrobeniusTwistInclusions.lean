@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime]
 theorem add_pow_char_of_natCast_eq_zero {R : Type*} [CommRing R] (hp0 : (p : R) = 0) (x y : R) : (x + y) ^ p = x ^ p + y ^ p := by
   rcases subsingleton_or_nontrivial R with hR | hR
   · exact Subsingleton.elim _ _
-  · haveI : CharP R p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
+  · have : CharP R p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hp0
     exact add_pow_char (R := R) (p := p) x y
 
 section

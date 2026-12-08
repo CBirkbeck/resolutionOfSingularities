@@ -20,7 +20,7 @@ variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing 
   {mt : ℕ} {tl : Fin mt → Λ}
 
 theorem isLocalRing_R (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K tl) : IsLocalRing P.R := by
-  haveI : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
+  have : IsDomain (UntiltRing Vp P.ξ) := (hC P.ξ P.dist).2.1
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
   by_cases h : P.η a = 0
   · right

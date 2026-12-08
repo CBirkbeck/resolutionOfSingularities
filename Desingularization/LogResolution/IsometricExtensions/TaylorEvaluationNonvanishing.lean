@@ -24,7 +24,7 @@ theorem exists_ne_zero_evalTsum_taylor_of_agreeWithinDistance [CharP P p] (G : D
     (d : ℝ) (hd : d < 1) (hPt : Desingularization.NonarchimedeanAnalysis.Polydisc.AgreeWithinDistance G β d T₁ T₂) (hne : T₁ ≠ T₂) :
     ∃ e : Fin j → H, e ≠ 0 ∧ (∀ m, ‖e m‖ ≤ d) ∧
       ∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum e (map T₁ (G.taylor (G.ψ (β x)))) = T₁ (G.ψ (β x)) := by
-  haveI : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
+  have : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
   obtain ⟨⟨hiso, -, hcβ⟩, hdist⟩ := hPt
   have hS : ∀ x, ‖T₁ x‖ = ‖x‖ := fun x => (hiso x).1
   have hd0 : 0 ≤ d := by have := hdist 1; simpa using this

@@ -19,13 +19,13 @@ theorem existsDescentChartOfLaterExtension_of_thetaMapsGaussBall
   refine TowerExtensions.DescentChart.existsDescentChartOfLaterExtension_of_thetaInv ?_ hB hB' ?_
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y _ _
     obtain ⟨hBg, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact EquivariantActions.thetaInvMapsToBall_of_henselianValuesMemHenselization (henselianValuesMemHenselization_of_isAlgClosed (TowerExtensions.ChartSubring.normValuation_algebraMap_eq_one hBg))
   · intro k κ _ _ _ _ _ p _ _ hinf K N a n FF nA ℓA X Y _ _
     obtain ⟨hBg, hcomp⟩ := largeAndComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     have hw := TowerExtensions.ChartSubring.normValuation_algebraMap_eq_one hBg
     exact StableToricRefinement.stability_of_genericSolution (existsProductChart hw) (NormValuationDescent.chartHenselizationClosed_normValuation hw)
       (StableToricRefinement.varsMemHenselization_of_baseParamGenericAtId (NormValuationDescent.chartHenselizationClosed_normValuation hw) StableToricRefinement.baseParamGenericAtId) (pointsExtendToHenselization hw) (henselianValuesMemHenselization_of_isAlgClosed hw)

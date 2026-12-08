@@ -29,7 +29,7 @@ theorem sub_teichmuller_mem_span_of_isTiltAt (hC : UntiltFieldIsValued Vp) {π :
     {j : c.S →+* WittVector p O} {τ : Fin c.n → O} (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k K') Q j τ) {s : c.S} {f : K'}
     (hs : ∃ a' : c.A, (a' : K') = f ∧ c.fch.ι a' = Ideal.Quotient.mk _ s) {b : O} (ht : IsTiltAt Q f b) :
     j s - WittVector.teichmuller p b ∈ Ideal.span {Q.ξ} := by
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨a', hs, hι⟩ := hs
   obtain ⟨h, e⟩ := hL.2.2 a' s hι.symm
   obtain ⟨h', e'⟩ := ht

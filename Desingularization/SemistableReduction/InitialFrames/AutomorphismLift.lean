@@ -15,9 +15,9 @@ theorem layersHaveAutomorphismLift_of_towerInvariantFactors {k : Type u} [Field 
     (hV : UniversalPolydiscs.VirtualCoordinatesAreUniversalPolydiscFibers k p) (hFV : UniversalPolydiscs.UniversalPolydiscFiberBaseChangeAndVolume k p) : LayersHaveAutomorphismLift k p := by
   intro K P _ _ _ _ _ v ι n t s j hj S κ w β hv hF hsj hP hJ hst E L Y hstY
   refine ⟨fun E' g hg => ?_⟩
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : CharP E'.Q p := charP_of_injective_algebraMap (algebraMap k E'.Q).injective p
-  haveI : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : CharP E'.Q p := charP_of_injective_algebraMap (algebraMap k E'.Q).injective p
+  have : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
   set iR : E.Q →+* E'.Q := (E'.i : E.Q →+* E'.Q) with hiR
   set gR : E'.Q →+* E'.Q := (g : E'.Q →+* E'.Q) with hgR
   have hgη : ∀ h, g (E'.i (L.η h)) = E'.i (L.η h) := fun h => hg.2 _ ⟨h, rfl⟩

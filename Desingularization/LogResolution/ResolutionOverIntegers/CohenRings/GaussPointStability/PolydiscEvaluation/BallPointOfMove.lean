@@ -28,8 +28,8 @@ theorem exists_isOpenUnitBallPoint_correspondsToBallPoint_of_isMove (hac : Monic
     (hu : ∀ b : D.A, b ∉ 𝔭 → untiltFieldNorm V P.ξ (P.η ⟨b, D.subalgebra_le_supportRing b.2⟩) = 1)
     {F₀ : EquivariantBoundaryVariety k K 0} (X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K') (hvX : D.v = X'.v) (Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t₀) (hQ : IsMove none X' P Q true) :
     ∃ ε ψ, IsOpenUnitBallPoint V ε ψ ∧ CorrespondsToBallPoint (localizationAt D.A 𝔭) ((quotientDistinguishedEquiv hξ).symm.toRingHom.comp θL) Q ψ := by
-  haveI := (hC P.ξ P.dist).2.1
-  haveI := (hC Q.ξ Q.dist).2.1
+  have := (hC P.ξ P.dist).2.1
+  have := (hC Q.ξ Q.dist).2.1
   obtain ⟨-, -, ⟨hspan, hK⟩, htilt⟩ := hQ
   choose vb c hvbP hvbQ hc using htilt
   simp only [ite_true] at hc

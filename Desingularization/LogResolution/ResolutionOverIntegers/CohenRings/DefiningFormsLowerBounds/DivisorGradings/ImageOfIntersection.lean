@@ -44,10 +44,10 @@ omit [FaithfulSMul k L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.mem_of_isIntegral_of_mem_spec_normalization {A R : Subalgebra k L} (h : R ∈ spec (normalization A)) : ∀ x : L, IsIntegral R x → x ∈ R := by
   obtain ⟨p, hp, rfl⟩ := h
   refine mem_localizationAt_of_isIntegral hp fun x hx => mem_normalization.2 ?_
-  letI : Algebra A (normalization A) :=
+  let : Algebra A (normalization A) :=
     (Subalgebra.inclusion fun y hy => mem_normalization.2 (isIntegral_algebraMap (R := A) (x := ⟨y, hy⟩))).toRingHom.toAlgebra
-  haveI : IsScalarTower A (normalization A) L := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral A (normalization A) :=
+  have : IsScalarTower A (normalization A) L := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral A (normalization A) :=
     ⟨fun y => (isIntegral_algebraMap_iff (B := L)).1 (mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
 

@@ -59,9 +59,9 @@ theorem existsHomogeneousLogCoord (hB : SubalgebraSpecProperties k) (hGr : Grade
   have hgen := adjoin_residue_generators_eq_top R Tf hTA hloc'
   have hp1 : 1 < ringExpChar K := c.dim.1
   have hkK : ringExpChar K = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k K
-  haveI : Fact (ringExpChar K).Prime := ⟨(Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hp1).1⟩
-  haveI : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos).2
-  haveI : CharP (IsLocalRing.ResidueField R) (ringExpChar K) := by
+  have : Fact (ringExpChar K).Prime := ⟨(Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hp1).1⟩
+  have : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos).2
+  have : CharP (IsLocalRing.ResidueField R) (ringExpChar K) := by
     rw [hkK]
     exact charP_of_injective_algebraMap (algebraMap k (IsLocalRing.ResidueField R)).injective _
   have hSR : (Tf : Set K) ⊆ R := fun t ht => hTA (Algebra.subset_adjoin ht)

@@ -104,7 +104,7 @@ lemma ringHom_ext_of_comp_overlapMap {B : Type u} [CommRing B] (g₁ g₂ : Loca
 
 omit [Fact (Nat.Prime p)] in
 lemma overlapMap_formallyUnramified : (overlapMap hC).FormallyUnramified := by
-  letI := (overlapMap hC).toAlgebra
+  let := (overlapMap hC).toAlgebra
   show Algebra.FormallyUnramified (TorsorAlgebra p c₂.C J₂ r₂) (LocalizationAtUnitImage u₁)
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro B _ _ I hI f₁ f₂ _

@@ -60,7 +60,7 @@ theorem existsGradedTiltOfComponentData (Λ : Type u) [CommRing Λ] [IsNoetheria
   · rw [hxprod]; exact hnuD
   · intro Q hQ
     by_cases hxQ : ∏ i, x i ^ α i ∈ Q
-    · haveI : Q.IsPrime := hQ
+    · have : Q.IsPrime := hQ
       let θ' : PresentationRing Λ r N →+* D := θ.comp (polynomialReduction red)
       have hker' : RingHom.ker (ψ : PresentationRing Λ r N →+* AA) ≤ Q.comap θ' := fun x0 hx0 => by
         have h0 : eD (Ideal.Quotient.mk _ (ψ x0)) = 0 := by

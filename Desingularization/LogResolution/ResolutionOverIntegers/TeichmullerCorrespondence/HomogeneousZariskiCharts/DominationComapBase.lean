@@ -82,7 +82,7 @@ theorem pullToExtension_eq_spanIn {X : PointSpace k K} (hX : IsNormalVariety X) 
     {m : K} (hJ : ∀ R ∈ spec A, J R = spanIn R {m}) {B : Subalgebra k K'} (hAB : ∀ a ∈ A, algebraMap K K' a ∈ B)
     {R' : Subalgebra k K'} (hR' : R' ∈ spec B) : pullToExtension X J R' = spanIn R' {algebraMap K K' m} := by
   obtain ⟨P, hP, rfl⟩ := hR'
-  haveI := isLocalRing_localizationAt hP
+  have := isLocalRing_localizationAt hP
   obtain ⟨R₀, hR₀, hd⟩ := exists_dominates_comapBase_localizationAt hAB hP
   have key : {f | ∃ R ∈ X, Dominates (comapBase (localizationAt B P)) R ∧ f ∈ J R} = J R₀ := by
     ext f

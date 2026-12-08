@@ -123,8 +123,8 @@ theorem exists_solution_linear_sub_higherOrder (H : Fin n → MvPowerSeries (Fin
     calc ‖M i j‖ * ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (H j) - Desingularization.NonarchimedeanAnalysis.evalTsum a' (H j)‖ ≤ β * (r * ‖a - a'‖) :=
           mul_le_mul (hM i j) this (norm_nonneg _) hβ0
       _ = β * r * ‖a - a'‖ := by ring
-  haveI : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
-  haveI : Nonempty S := ⟨⟨0, Metric.mem_closedBall_self hr0⟩⟩
+  have : CompleteSpace S := Metric.isClosed_closedBall.completeSpace_coe
+  have : Nonempty S := ⟨⟨0, Metric.mem_closedBall_self hr0⟩⟩
   let f : S → S := fun a => ⟨T a, hTS a a.2⟩
   have hf : ContractingWith (β * r).toNNReal f := by
     refine ⟨Real.toNNReal_lt_one.2 hβr, LipschitzWith.of_dist_le_mul fun a a' => ?_⟩

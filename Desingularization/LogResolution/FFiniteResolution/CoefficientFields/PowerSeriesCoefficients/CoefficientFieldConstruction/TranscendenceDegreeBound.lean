@@ -6,7 +6,7 @@ namespace Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRe
 
 theorem trdeg_lt_alephZero_of_essFiniteType (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K] :
     Algebra.trdeg k K < ℵ₀ := by
-  haveI : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra k K) K :=
+  have : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra k K) K :=
     IsLocalization.isAlgebraic K (Algebra.EssFiniteType.submonoid k K)
   refine lt_of_le_of_lt (Algebra.IsAlgebraic.trdeg_le_cardinalMk k
     ((Algebra.EssFiniteType.finset k K : Finset K) : Set K) (alg := this)) ?_

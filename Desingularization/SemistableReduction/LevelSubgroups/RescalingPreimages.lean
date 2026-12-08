@@ -17,8 +17,8 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)) {z : Fin j → Q} (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z)
     (hzβ : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (β m)) = i (Desingularization.NonarchimedeanAnalysis.evalTsum 0 (β m))) : ∀ m, ∃ y : P, i y = z m := by
   classical
-  letI alg : Algebra P Q := i.toAlgebra
-  letI : NormedAlgebra P Q := { alg with
+  let alg : Algebra P Q := i.toAlgebra
+  let : NormedAlgebra P Q := { alg with
     norm_smul_le := fun r x => by
       rw [Algebra.smul_def, norm_mul]
       exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hi]) }
@@ -101,7 +101,7 @@ theorem exists_preimage_of_evalAt_map_eq_evalAt_zero {P Q : Type u} [NormedField
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hzD (hβQ l) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, hzβ l, sub_self]
   intro m
   have hsep := hFZ2 w hw1 hw0 m
-  haveI := hac
+  have := hac
   have hdeg := IsAlgClosed.degree_eq_one_of_irreducible P (minpoly.irreducible hsep.isIntegral)
   obtain ⟨y, hy⟩ := minpoly.mem_range_of_degree_eq_one P (w m) hdeg
   refine ⟨lam * y, ?_⟩

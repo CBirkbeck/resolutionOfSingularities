@@ -28,7 +28,7 @@ theorem supNorm_sum_smul_fiberAt_subst_map (hQ : Desingularization.Nonarchimedea
     (hFF : ∀ s, F' s = subst τ (map (g : Q →+* Q) (F s))) (c : Fin r → Q) {a : Fin j → Q} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) :
     Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, c s • AffinoidFrames.restrictFiberAt hj a (F' s)) =
       Desingularization.NonarchimedeanAnalysis.supNorm (∑ s, g.symm (c s) • AffinoidFrames.restrictFiberAt hj (fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a (σ m))) (F s)) := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   have hgs := isIsometric_symm g hg
   have hF' : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (F' s) := fun s => by
     rw [hFF s]; exact isBdd_subst_map hτ hτ0 g hg (hF s)
@@ -88,7 +88,7 @@ theorem discQuotientRel_conj_iff (hQ : Desingularization.NonarchimedeanAnalysis.
     (hβ : ∀ m, AffinoidFrames.baseMap S' hj m = subst σ (map (g : Q →+* Q) (AffinoidFrames.baseMap S hj m))) :
     ∀ κ a a', Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' → (AffinoidFrames.DiscQuotientRel S' hj κ a a' ↔
       AffinoidFrames.DiscQuotientRel S hj κ (fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a (σ m))) fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum a' (σ m))) := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   have hgs := isIsometric_symm g hg
   intro κ a a' ha ha'
   have hs : ∀ x : Fin j → Q, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun m => g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum x (σ m)) := fun x hx m => by

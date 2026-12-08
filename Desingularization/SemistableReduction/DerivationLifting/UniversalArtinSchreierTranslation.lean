@@ -18,7 +18,7 @@ theorem isBounded_X : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs 
 theorem taylorExpansionAt_X_pow_sub_C_mul_X {S₀ : P} (hS : ‖S₀‖ < 1) (γ : P) :
     taylorExpansionAt S₀ (PowerSeries.X ^ p - PowerSeries.C γ * PowerSeries.X) =
       PowerSeries.C (S₀ ^ p - γ * S₀) + (PowerSeries.X ^ p - PowerSeries.C γ * PowerSeries.X) := by
-  haveI : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
+  have : CharP (PowerSeries P) p := charP_mvPowerSeries (σ := Unit) p
   have hbX : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (PowerSeries.X : PowerSeries P) := isBounded_X
   rw [taylorExpansionAt_sub hS (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hbX p) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (isBounded_C γ) hbX), taylorExpansionAt_pow hS hbX, taylorExpansionAt_C_mul hS γ hbX, taylorExpansionAt_X,
     add_pow_char, map_sub, map_pow, map_mul]

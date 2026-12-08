@@ -43,7 +43,7 @@ theorem isPBasisIn_sup_adjoin_of_isGaussTuple {K K' : IntermediateField k Ω} (C
     (hF : ∀ F : Subfield Ω, (∀ j, t' j ∈ F) → (∀ i, C.coords i ∈ F) ∧ ∀ i, a i ∈ F) : IsPBasisIn (ringExpChar Ω) K' t' := by
   have hle : K ≤ K' := hK' ▸ le_sup_left
   have ha : ∀ i, a i ∈ K' := fun i => hK' ▸ (le_sup_right : adjoin k (Set.range a) ≤ _) (subset_adjoin k _ ⟨i, rfl⟩)
-  haveI : CharP K' (ringExpChar Ω) := (RingHom.charP_iff_charP K'.val.toRingHom (ringExpChar Ω)).2 inferInstance
+  have : CharP K' (ringExpChar Ω) := (RingHom.charP_iff_charP K'.val.toRingHom (ringExpChar Ω)).2 inferInstance
   obtain ⟨t, ht, htt⟩ := exists_isPBasis_coords C
   have h1 := (isPBasis_append_and_isThick_iff_of_isGaussTuple (ringExpChar Ω) hG hK' hle ha t ht).1
   let τ : ι → K' := fun j => ⟨t' j, ht' j⟩

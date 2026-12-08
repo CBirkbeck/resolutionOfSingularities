@@ -102,7 +102,7 @@ theorem finiteDimensional_of_pow_mem_fieldRange [Algebra.EssFiniteType k M'] {a 
   have hint : ∀ x ∈ (s : Set M'), IsIntegral N x := fun x _ =>
     ⟨Polynomial.X ^ (p ^ a) - Polynomial.C ⟨x ^ p ^ a, hN (hpow x)⟩,
       Polynomial.monic_X_pow_sub_C _ (pow_ne_zero _ hp.out.ne_zero), by simp⟩
-  haveI := finiteDimensional_adjoin hint
+  have := finiteDimensional_adjoin hint
   have htop : adjoin N (s : Set M') = ⊤ := by
     rw [eq_top_iff]; intro x _
     have hx : x ∈ adjoin k (s : Set M') := by rw [hs]; trivial
@@ -124,7 +124,7 @@ theorem admitsRadicalCoordinates_top [Algebra.EssFiniteType k M'] (hR : FiberSys
   by_cases htop : N = ⊤
   · rw [← htop]; exact hN
   obtain ⟨N', hlt, hN'⟩ := exists_gt_admitsRadicalCoordinates p ι B η Ψ hR hBig hy' hpow N hN htop
-  haveI := finiteDimensional_of_pow_mem_fieldRange p ι hpow N hN.1
+  have := finiteDimensional_of_pow_mem_fieldRange p ι hpow N hN.1
   exact ih _ (hn ▸ finrank_lt_of_gt hlt) N' hN' rfl
 end
 end Desingularization.SemistableReduction.ArtinSchreierDiscs.RadicalCoordinates

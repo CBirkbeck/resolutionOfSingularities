@@ -38,7 +38,7 @@ theorem preservesBallNormsTori_of_isGenericAtIdentity {k : Type u} [Field k] {Ω
   intro Z D J R₀ A₀ hH S S₀ hS hS₀ g hg
   obtain ⟨hL, hT, hTi, -, hE0, hE, hGn, hb, hsm, -, hBig, hC, hAC, hAk, hGa, -, -, -, htor, hBI, -, hA₀, hMono, hC2⟩ :=
     id hH
-  haveI := hC; haveI := hAC; haveI := hAk
+  have := hC; have := hAC; have := hAk
   have hw : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := hBig.triv
   have hw' : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => NNReal.eq (hBig.triv c hc)
   have hP1 : ExistsProductChart k Ω := existsProductChart hw'

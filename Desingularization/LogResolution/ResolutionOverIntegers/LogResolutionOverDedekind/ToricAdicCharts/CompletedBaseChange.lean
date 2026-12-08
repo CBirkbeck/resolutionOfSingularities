@@ -84,7 +84,7 @@ omit [Fact (Nat.Prime p)] in
 theorem natCast_eq_boundaryEquation_add_mul (T : ToricAdicChartPair p Q c S) (f : Q →+ Q') :
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     ((p : ℕ) : ToricCompletedBaseChange.BaseChange Q Q' S) = baseChangeIncludeRight T.toToricFPair f T.boundaryEquation + baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter * baseChangeIncludeRight T.toToricFPair f T.g := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [← map_mul, ← map_add, ToricAdicChartPair.boundaryEquation, sub_add_cancel, map_natCast]
 
 omit [Fact (Nat.Prime p)] in
@@ -92,7 +92,7 @@ theorem primeAndMonomialIdeal_eq (T : ToricAdicChartPair p Q c S) (f : Q →+ Q'
     letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
     primeAndMonomialIdeal p T.toToricFPair f (f T.α) = Ideal.span {((p : ℕ) : ToricCompletedBaseChange.CompletedBaseChange p Q Q' S),
       algebraMap (ToricCompletedBaseChange.BaseChange Q Q' S) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) (baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter)} := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   rw [primeAndMonomialIdeal, ToricCompletedBaseChange.baseChangeChart_apply, includeLeft_single_map_eq_includeRight_character]; rfl
 
 omit [Fact (Nat.Prime p)] in
@@ -101,7 +101,7 @@ theorem exists_baseChange_sub_mem_span (T : ToricAdicChartPair p Q c S) (f : Q �
     ∀ s : AdicCompletion (primeAndMonomialIdeal p T.toToricFPair f (f T.α)) (ToricCompletedBaseChange.CompletedBaseChange p Q Q' S), ∃ x : ToricCompletedBaseChange.BaseChange Q Q' S,
       s - baseChangeToCompletion T.toToricFPair f (f T.α) x ∈ Ideal.span {baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.boundaryEquation),
         (baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter)) ^ m} := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   intro s
   have hR := natCast_eq_boundaryEquation_add_mul T f
   have hS : ((p : ℕ) : ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) =
@@ -136,7 +136,7 @@ theorem injective_quotient_baseChangeToCompletion (T : ToricAdicChartPair p Q c 
       Ideal.span {baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.boundaryEquation),
         (baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter)) ^ m} →
       x ∈ Ideal.span {baseChangeIncludeRight T.toToricFPair f T.boundaryEquation, (baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter) ^ m} := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{w} f
   intro x hx
   have hR := natCast_eq_boundaryEquation_add_mul T f
   have hS : ((p : ℕ) : ToricCompletedBaseChange.CompletedBaseChange p Q Q' S) =
@@ -170,7 +170,7 @@ theorem completedBaseChange_uniformizerCharacter (hp : p.Prime) (hToricFPairFlat
     (hRP : FormallyEtaleOfRelativelyPerfect.{u, u} p) (hCR : AdicCompletionIsRelativelyPerfect.{u} p) (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u})
     (T : ToricAdicChartPair p Q c S) (hQ' : IsToric Q') (f : Q →+ Q') :
     (completedBaseChange hp hToricFPairFlat hCN hRP hCR hFL T hQ' f (f T.α)).uniformizerCharacter = baseChangeToCompletion T.toToricFPair f (f T.α) (baseChangeIncludeRight T.toToricFPair f T.uniformizerCharacter) := by
-  letI := algebraMonoidAlgebra T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
+  let := algebraMonoidAlgebra T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} f
   show baseChangeToCompletion T.toToricFPair f (f T.α)
     (AddMonoidAlgebra.single (f T.α) (1 : ULiftInt.{u}) ⊗ₜ[AddMonoidAlgebra ULiftInt.{u} Q] (1 : S)) = _
   rw [includeLeft_single_map_eq_includeRight_character]; rfl

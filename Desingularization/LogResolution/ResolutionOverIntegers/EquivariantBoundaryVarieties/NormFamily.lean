@@ -10,7 +10,7 @@ noncomputable def normFamily {j} (F : EquivariantBoundaryVariety k K j) (w : Loc
 
 omit [FaithfulSMul k K] in
 theorem continuous_normFamily {j} (F : EquivariantBoundaryVariety k K j) : @Continuous _ _ F.topology _ (normFamily F) := by
-  letI := F.topology
+  let := F.topology
   refine continuous_pi fun J => ?_
   exact continuous_iInf_dom (i := J) continuous_induced_dom
 
@@ -28,7 +28,7 @@ theorem eq_of_normFamily_eq (hv : VarietyProperties k) (hi : IdealSheafPropertie
 
 theorem hausdorff_of_subset_normSphere (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hm : ModelProperties k) (hs : IdealNormsSeparatePoints k) {j} {F : EquivariantBoundaryVariety k K j} {S : Set (LocalSeminorm k K)}
     (hS : S ⊆ F.normSphere) : @T2Space S (@instTopologicalSpaceSubtype _ _ F.topology) := by
-  letI := F.topology
+  let := F.topology
   exact T2Space.of_injective_continuous (f := fun x : S => normFamily F x.1)
     (fun x y h => Subtype.ext (eq_of_normFamily_eq hv hi hm hs (hS x.2) (hS y.2) h)) ((continuous_normFamily F).comp continuous_subtype_val)
 
@@ -36,8 +36,8 @@ theorem continuousOn_range_of_continuous_comp (hv : VarietyProperties k) (hi : I
     [TopologicalSpace M] [CompactSpace M] {Φ : M → LocalSeminorm k K} (hΦ : @Continuous _ _ _ F.topology Φ) {P : Set (LocalSeminorm k K)}
     (hP : Set.range Φ = P) (hPL : P ⊆ F.normSphere) {g : LocalSeminorm k K → ℝ} (hg : Continuous (g ∘ Φ)) :
     @ContinuousOn _ _ F.topology _ g P := by
-  letI := F.topology
-  haveI := hausdorff_of_subset_normSphere hv hi hm hs hPL
+  let := F.topology
+  have := hausdorff_of_subset_normSphere hv hi hm hs hPL
   let Ψ : M → P := fun m => ⟨Φ m, hP ▸ Set.mem_range_self m⟩
   have hc : Continuous Ψ := hΦ.subtype_mk _
   have hsurj : Function.Surjective Ψ := by
@@ -50,8 +50,8 @@ theorem continuousOn_of_finite_compact_cover (hv : VarietyProperties k) (hi : Id
     (hSL : S ⊆ F.normSphere) {ι : Type*} [Finite ι] (P : ι → Set (LocalSeminorm k K)) (hP : ∀ i, P i ⊆ S) (hcov : S ⊆ ⋃ i, P i)
     (hc : ∀ i, @IsCompact _ F.topology (P i)) {g : LocalSeminorm k K → ℝ} (hg : ∀ i, @ContinuousOn _ _ F.topology _ g (P i)) :
     @ContinuousOn _ _ F.topology _ g S := by
-  letI := F.topology
-  haveI := hausdorff_of_subset_normSphere hv hi hm hs hSL
+  let := F.topology
+  have := hausdorff_of_subset_normSphere hv hi hm hs hSL
   rw [continuousOn_iff_continuous_domRestrict]
   refine (locallyFinite_of_finite (fun i => ((↑) : S → LocalSeminorm k K) ⁻¹' P i)).continuous ?_ (fun i => ?_)
     (fun i => ?_)
@@ -66,7 +66,7 @@ theorem continuousOn_toFun_normSphere_inter_tube (hv : VarietyProperties k) (hi 
     {W : PointSpace k K} {A : Subalgebra k K} {f : K} (hM : F.IsBlowupModel W) (hA : IsNormalAffineChart A) (hAW : spec A ⊆ W)
     (hf : f ∈ A) : @ContinuousOn _ _ F.topology _ (fun w : LocalSeminorm k K => w.v f) (F.normSphere ∩ F.tube (spec A)) := by
   obtain ⟨S, hS, hc, hr⟩ := exists_compact_normalizedSeminorms_parametrization hv hi hp hm hM hA hAW
-  haveI : CompactSpace (NormalizedSeminorms A S) := isCompact_iff_compactSpace.1 hS
+  have : CompactSpace (NormalizedSeminorms A S) := isCompact_iff_compactSpace.1 hS
   refine continuousOn_range_of_continuous_comp hv hi hm hs hc hr Set.inter_subset_left ?_
   have e : ((fun w : LocalSeminorm k K => w.v f) ∘ fun v : NormalizedSeminorms A S => toPoint v.2.1) = fun v => evalOrZero v.1 f :=
     funext fun v => toPoint_toFun_eq_evalOrZero v.2.1 hf

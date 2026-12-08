@@ -68,7 +68,7 @@ theorem vanishingIdeal_fromSpec_preimage_isPrime_le_of_isIrreducible {X : Scheme
     change U.2.fromSpec (U.2.primeIdealOf ⟨x, hxU⟩) ∈ (Z : Set X)
     rw [fromSpec_primeIdealOf U hxU]
     exact hx
-  haveI := U.2.isOpenImmersion_fromSpec
+  have := U.2.isOpenImmersion_fromSpec
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply PrimeSpectrum.isIrreducible_iff_vanishingIdeal_isPrime.mp
     exact hZ.preimage U.2.fromSpec.isOpenEmbedding ⟨_, hpx, ⟨_, rfl⟩⟩
@@ -99,8 +99,8 @@ theorem normalCrossingsFamilyAtOfNormalCrossingsAt : NormalCrossingsFamilyAtOfNo
   intro X _ B q L hirr hnest hsub x hsnc hcomp
   obtain ⟨hreg, U, hxU, n, f, J, hrsop, hBU⟩ := hsnc
   refine ⟨hreg, ?_⟩
-  letI : Algebra Γ(X, U.1) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
-  haveI : IsLocalization.AtPrime (X.presheaf.stalk x) (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal :=
+  let : Algebra Γ(X, U.1) (X.presheaf.stalk x) := X.presheaf.algebra_section_stalk ⟨x, hxU⟩
+  have : IsLocalization.AtPrime (X.presheaf.stalk x) (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal :=
     U.2.isLocalization_stalk ⟨x, hxU⟩
   have hstalk : ∀ Z : Closeds X, stalkIdeal (vanishingIdeal Z) x =
       Ideal.map (algebraMap Γ(X, U.1) (X.presheaf.stalk x))
@@ -135,7 +135,7 @@ theorem normalCrossingsFamilyAtOfNormalCrossingsAt : NormalCrossingsFamilyAtOfNo
       exact Ideal.mem_map_of_mem _ hg
     obtain ⟨k, hkJ, hkQ⟩ := (Ideal.IsPrime.prod_mem_iff (hp := hQ)).mp hgQ
     refine ⟨k, hkJ, ?_⟩
-    haveI := hreg
+    have := hreg
     have hr : X.presheaf.germ U.1 x hxU (f k) = algebraMap Γ(X, U.1) (X.presheaf.stalk x) (f k) := rfl
     have hpr := prime_of_isRegularParameterSystem _ hrsop k
     simp only [hr] at hpr

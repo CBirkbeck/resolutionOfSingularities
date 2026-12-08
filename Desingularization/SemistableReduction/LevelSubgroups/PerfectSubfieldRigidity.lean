@@ -21,7 +21,7 @@ lemma apply_eq_C_of_mem_perfectSubfield {P₀ : Subfield P} (hP₀ : ∀ x ∈ P
     (hA : P₀.toSubring ≤ A) (φ : A →+* PowerSeries P)
     (h0 : ∀ y : A, PowerSeries.coeff 0 (φ y) = y) (c : P) (hc : c ∈ P₀) :
     φ ⟨c, hA hc⟩ = PowerSeries.C c := by
-  haveI : CharP (PowerSeries P) p :=
+  have : CharP (PowerSeries P) p :=
     charP_of_injective_algebraMap (R := P) (A := PowerSeries P) PowerSeries.C_injective p
   ext n
   rcases Nat.eq_zero_or_pos n with rfl | hn

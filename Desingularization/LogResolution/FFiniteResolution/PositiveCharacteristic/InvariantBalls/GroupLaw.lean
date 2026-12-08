@@ -68,7 +68,7 @@ theorem compExpansion_eq_subst_groupLaw_of_extension (hSA : PowerSeriesMapProper
     (hi : ∀ f, τ' (i f) = (τ f).map (i : K →+* K'))
     (hv : ∀ a, τ' (v a) = C (v a)) : ∀ f, compExpansion τ' τ' f = subst (groupLaw n (i T) ε) (τ' f) := by
   classical
-  haveI : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
   obtain ⟨φ, hφ⟩ := hSA.exists_powerSeriesHom_compose τ' τ'
   let ψ : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n ⊕ Fin n) K' :=
     ((substAlgHom (groupLaw_hasSubst n (i T) ε)).restrictScalars (⊥ : Subfield k)).comp τ'

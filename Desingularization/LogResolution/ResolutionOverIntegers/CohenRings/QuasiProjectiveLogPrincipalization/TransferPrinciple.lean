@@ -27,7 +27,7 @@ theorem transferPrinciple_of_conditions (hExistsCubeTower : ExistsCubeTower k p 
     (hBk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.LocalSncPrincipalization.StableModelOfBaseLiftsToVariety k p κ red sd td φ) (hLo : MonomialBoundednessLocalOverBase k p κ red sd td φ) :
     TransferToAllBases k p κ red sd td φ := by
   intro hB K _ _ _ F h hP hM hF
-  letI : TopologicalSpace (NormSphere F.toEquivariantBoundaryVariety) := NormSphere.topology F.toEquivariantBoundaryVariety
+  let : TopologicalSpace (NormSphere F.toEquivariantBoundaryVariety) := NormSphere.topology F.toEquivariantBoundaryVariety
   set GX := germOfNormSphere F.toEquivariantBoundaryVariety h hP hM with hGX
   intro Ks hK ψ x y₀ y J s t h0 h1 hs ht
   let a : Fin 3 → RationalIdeal F.toEquivariantBoundaryVariety := ![J, ψ.num, ψ.den]
@@ -91,8 +91,8 @@ theorem transferPrinciple_of_conditions (hExistsCubeTower : ExistsCubeTower k p 
   let ιX : CubeNormSphere b.T 0 → NormSphere F.toEquivariantBoundaryVariety := fun u => ⟨baseSphereInclusion b u, hL u⟩
   have hιc : Continuous ιX := continuous_induced_rng.2 (hBaseSphereInclusionContinuous hB K F h hP hM hF b s'.1 hBIn)
   have hιi : Function.Injective ιX := fun u v e => hSI hB K F h hP hM hF b (congrArg Subtype.val e)
-  haveI : CompactSpace (CubeNormSphere b.T 0) := b.ax.cpt 0
-  haveI : T2Space (NormSphere F.toEquivariantBoundaryVariety) := h.2.1
+  have : CompactSpace (CubeNormSphere b.T 0) := b.ax.cpt 0
+  have : T2Space (NormSphere F.toEquivariantBoundaryVariety) := h.2.1
   have hind : Topology.IsInducing ιX := (hιc.isClosedEmbedding hιi).isInducing
   have hU₀o : IsOpen U₀ := isOpen_interior
   have hU₀r : U₀ ⊆ range ιX := by

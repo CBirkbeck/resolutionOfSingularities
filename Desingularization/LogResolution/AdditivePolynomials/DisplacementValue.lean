@@ -65,7 +65,7 @@ theorem exists_isDeckTransformation_isDeckDisplacementValue (hUU : FiberSystems.
       displacementValue Y δ₀ = (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum 0 (R δ₀ m)) ∧ displacement (R δ₀) ≤ displacement δ₀ := fun δ₀ h => by
     simp only [R, dite_eq_left h]; exact Classical.choose_spec (hR δ₀ h)
   obtain ⟨E, i₀', hiso, hpt⟩ := exists_isometric_embedding_baseField hBE hUE Y
-  haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+  have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
   let E₀ : BigIsometricExtension k Y.P₀ := { Q := E.Q, big := E.big, i := i₀', iso := hiso }
   obtain ⟨S', hS'M, hS'Φ⟩ := exists_baseChange_of_isometry Y.S E.i E.iso (E.i.comp η) (fun g => rfl)
   obtain ⟨S₀'', h''M, h''Φ⟩ := exists_baseChange_of_isometry Y.S₀ i₀' hiso (E₀.i.comp Y.ι₀) (fun g => rfl)

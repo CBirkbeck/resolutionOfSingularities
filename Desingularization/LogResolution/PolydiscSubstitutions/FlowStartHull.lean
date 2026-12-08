@@ -158,7 +158,7 @@ theorem exists_hull_at_flowStart [Desingularization.PerfectBaseField k] [Fact p.
   have hη' : ∀ h, e.symm ((E'.i.comp (Z.E.i.comp η)) h) = (Z'.E.i.comp η) h := fun h => by
     simp only [AlgHom.comp_apply, hei']
   obtain ⟨c, hcA, hc0, hcH⟩ := hOv
-  haveI : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
+  have : CompleteSpace E'.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E'.big.sph
   obtain ⟨d₀, hd₀, hcd₀, hd₀c⟩ := exists_subst_inverse_of_isPolydiscAutomorphism hcA hc0
   have hHex : ∀ h : K, H.ex ⟨h, trivial⟩ =
       subst d₀ (map (E'.i : Z.E.Q →+* E'.Q) (map (Z.E.i : P →+* Z.E.Q) (Ψ h))) := by

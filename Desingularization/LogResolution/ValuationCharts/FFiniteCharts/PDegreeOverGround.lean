@@ -51,9 +51,9 @@ theorem hasPDegree_add_trdeg_overGround (hk : ∀ c : k, algebraMap k Ω c ∈ (
     {A : Subalgebra k Ω} (hA : IsAffineModel κ w K A) {e : ℕ} (he : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) κ e) : ∃ n : ℕ,
     Algebra.trdeg κ (overGround κ K (fun c hc => hA.le_toSubalgebra (hA.ground_subset c hc))) = n ∧
       Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) K (e + n) := by
-  haveI := essFiniteType_overGround hk hA
+  have := essFiniteType_overGround hk hA
   set L := overGround κ K (fun c hc => hA.le_toSubalgebra (hA.ground_subset c hc))
-  haveI : CharP L (ringExpChar Ω) :=
+  have : CharP L (ringExpChar Ω) :=
     (RingHom.charP_iff_charP L.val.toRingHom (ringExpChar Ω)).2 inferInstance
   obtain ⟨n, hn⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat L
   exact ⟨n, hn, Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg (ringExpChar Ω) κ L e n he hn⟩

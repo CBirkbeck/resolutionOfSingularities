@@ -126,7 +126,7 @@ theorem exists_root_mem_adjoin_of_coeff_close {θ : Ω} (hsep : IsSeparable K θ
   refine ⟨θ', hθ'g, ?_⟩
   have hθ'int : IsIntegral K θ' := ⟨g', hm, by rw [← aeval_def]; exact hθ'g⟩
   set L := algebraicClosure K Ω
-  haveI : IsAlgClosed L := IsAlgClosure.isAlgClosed K
+  have : IsAlgClosed L := IsAlgClosure.isAlgClosed K
   have hθL : θ ∈ L := mem_algebraicClosure_iff'.2 hint
   have hθ'L : θ' ∈ L := mem_algebraicClosure_iff'.2 hθ'int
   have mθ : minpoly K (⟨θ, hθL⟩ : L) = g :=
@@ -158,7 +158,7 @@ theorem adjoin_simple_eq_of_mem {θ t : Ω} (hθ : IsIntegral K θ) (P : K[X]) (
     (hdeg : P.natDegree ≤ (minpoly K θ).natDegree) (ht : aeval t P = 0) (hmem : θ ∈ K⟮t⟯) :
     K⟮t⟯ = K⟮θ⟯ ∧ (minpoly K t).natDegree = (minpoly K θ).natDegree := by
   have hti : IsIntegral K t := ⟨P, hP, by rw [← aeval_def]; exact ht⟩
-  haveI := IntermediateField.adjoin.finiteDimensional hti
+  have := IntermediateField.adjoin.finiteDimensional hti
   have hle : K⟮θ⟯ ≤ K⟮t⟯ := IntermediateField.adjoin_simple_le_iff.2 hmem
   have hmt : (minpoly K t).natDegree ≤ P.natDegree :=
     natDegree_le_natDegree (minpoly.degree_le_of_ne_zero K t hP.ne_zero ht)

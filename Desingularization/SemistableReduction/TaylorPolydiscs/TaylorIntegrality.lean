@@ -45,7 +45,7 @@ theorem isIntegral_of_zero_of_taylor (hFZ : Desingularization.NonarchimedeanAnal
     exact h
   have hsep := (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.zeros_differenceSystem_finite_and_isSeparable (β := β) (hS := hS) hFZ hj (G.ψ (algebraMap P G.O l)) hπ0 hπ1).2 _ hz1 hz0
   intro m
-  letI : Algebra G.E H := T₁.toAlgebra
+  let : Algebra G.E H := T₁.toAlgebra
   have hm : e m = algebraMap G.E H (G.ψ (algebraMap P G.O l)) *
       (e m / T₁ (G.ψ (algebraMap P G.O l))) := (congrFun hzp m).symm
   rw [hm]

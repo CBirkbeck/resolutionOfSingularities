@@ -105,7 +105,7 @@ theorem NewtonHypotheses.eq_of_valueVectorAt_eq_zero (h : NewtonHypotheses F M c
   have : ∃ m, b m ≠ a m := by
     by_contra h0; push Not at h0; exact hne (funext fun m => (h0 m).symm)
   obtain ⟨m1, hm1⟩ := this
-  haveI : Nonempty (Fin j) := ⟨m1⟩
+  have : Nonempty (Fin j) := ⟨m1⟩
   obtain ⟨m0, -, hm0⟩ := Finset.exists_max_image Finset.univ (fun m => ‖b m - a m‖)
     Finset.univ_nonempty
   set δ := ‖b m0 - a m0‖

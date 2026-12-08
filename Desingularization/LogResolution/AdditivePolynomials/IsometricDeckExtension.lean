@@ -53,7 +53,7 @@ variable [CompleteSpace P] [CharP P p]
 theorem evalTaylorAtBasePoint_eq_of_isIsometricExtensionOfDeck (hUU : FiberSystems.RingHomUniqueAndDisplaced.{u} p) {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₀) (hdisp : displacement δ₀ < 1)
     {a : Fin j → P} (hval : IsDeckDisplacementValue Y δ₀ a) {d : Y.Kj ≃+* Y.Kj} (hd : IsIsometricExtensionOfDeck Y δ₀ d) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (x : Y.Kj) :
     evalTaylorAtBasePoint Y a ha (Subfield.inclusion Y.Kj_le x) = d x := by
-  haveI := charP_subfield p Y.Kj
+  have := charP_subfield p Y.Kj
   set ρ := displacement δ₀
   have hρ0 : 0 ≤ ρ := Real.iSup_nonneg fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
   let φ : Y.Kj →+* P := Y.Kj.subtype.comp d.toRingHom

@@ -116,7 +116,7 @@ noncomputable def residueFieldMap : Desingularization.NonarchimedeanAnalysis.Nor
 
 theorem residueFieldMap_residue {c : P} (hc : ‖c‖ ≤ 1) : residueFieldMap hE (residue c) = residue (algebraMap P E c) := by
   have hc' : ‖algebraMap P E c‖ ≤ 1 := by rw [hE]; exact hc
-  haveI := isLocalHom_valuationSubringMap hE
+  have := isLocalHom_valuationSubringMap hE
   rw [residue_eq_residue_valuationSubring hc, residue_eq_residue_valuationSubring hc']
   exact IsLocalRing.ResidueField.map_residue (valuationSubringMap hE) _
 

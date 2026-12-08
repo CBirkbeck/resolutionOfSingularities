@@ -127,7 +127,7 @@ theorem exists_eq_sum_pow_mul_monomial_of_span_D {d : ℕ} (t : Fin d → A) (hF
     (hspan : Submodule.span A (Set.range fun i => KaehlerDifferential.D ℤ A (t i)) = ⊤) (a : A) :
     ∃ c : (Fin d → Fin p) → A, a = ∑ α, c α ^ p * NilpotentLifting.monomial t α := by
   classical
-  letI : Algebra (MvPolynomial (Fin d) ℤ) A := (MvPolynomial.aeval t).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin d) ℤ) A := (MvPolynomial.aeval t).toRingHom.toAlgebra
   have ht : ∀ i, t i = algebraMap (MvPolynomial (Fin d) ℤ) A (MvPolynomial.X i) := by
     intro i; simp [RingHom.algebraMap_toAlgebra]
   have hD0 : ∀ x : A, KaehlerDifferential.D (MvPolynomial (Fin d) ℤ) A x = 0 := by

@@ -54,7 +54,7 @@ theorem fiberCloseToConstantOfRelativePBasis_of_fiberSystemEqSubstRestrictToFibe
   obtain ⟨c, hc, hciso, hΨ⟩ := hL K P v G η h1 h2 h3 h4 n t s e' j hj S y Ψ hF hsj hB hRS hFib
   obtain ⟨ρ, hρ, hP⟩ := hH
   have hp : 0 < p := (Fact.out : p.Prime).pos
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   refine ⟨max ρ 0, max_lt hρ one_pos, fun b hb hbe hjb => ?_⟩
   have hc0 : ∀ l, constantCoeff (c l) = 0 := fun l => (hc l).2
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0

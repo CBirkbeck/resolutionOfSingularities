@@ -33,12 +33,12 @@ theorem exists_mul_mem_span_monomialExponentsLE_mul (p : ℕ) (hInt : Coordinate
         Δ * x ∈ Submodule.span κ (Set.range (fun q : (monomialExponentsLE e (m + C)) × Fin f =>
           ((q.1 : Fin e →₀ ℕ).prod fun k d => σ k ^ d) * b q.2)) := by
   classical
-  haveI : CharP κ p := ⟨fun x => by
+  have : CharP κ p := ⟨fun x => by
     rw [← CharP.cast_eq_zero_iff Λ p x, ← map_natCast κ.subtype x]
     exact (map_eq_zero_iff κ.subtype Subtype.val_injective).symm⟩
   let incl : κ →+* Lsub := Subfield.inclusion hκL
   let ψL : MvPolynomial (Fin e) κ →+* Lsub := MvPolynomial.eval₂Hom incl (fun i => ⟨σ i, hσ i⟩)
-  letI : Algebra (MvPolynomial (Fin e) κ) Lsub := ψL.toAlgebra
+  let : Algebra (MvPolynomial (Fin e) κ) Lsub := ψL.toAlgebra
   have hψ : ∀ P, ((ψL P : Lsub) : Λ) = MvPolynomial.aeval σ P := by
     intro P
     rw [MvPolynomial.aeval_def]

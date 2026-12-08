@@ -39,9 +39,9 @@ theorem isUnitIn_localizationAt {A : Subalgebra k K} {p : Ideal A} {b : A} (hb :
 theorem mem_localizationAt_of_isIntegral {A : Subalgebra k K} {p : Ideal A} (hp : p.IsPrime)
     (hA : ∀ x : K, IsIntegral A x → x ∈ A)
     (x : K) (hx : IsIntegral (Desingularization.LogRegularModels.localizationAt A p) x) : x ∈ Desingularization.LogRegularModels.localizationAt A p := by
-  letI : Algebra A (Desingularization.LogRegularModels.localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
-  haveI : IsScalarTower A (Desingularization.LogRegularModels.localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization p.primeCompl (Desingularization.LogRegularModels.localizationAt A p) := by
+  let : Algebra A (Desingularization.LogRegularModels.localizationAt A p) := (Subalgebra.inclusion (le_localizationAt A p)).toRingHom.toAlgebra
+  have : IsScalarTower A (Desingularization.LogRegularModels.localizationAt A p) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization p.primeCompl (Desingularization.LogRegularModels.localizationAt A p) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · have u := isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))
@@ -67,11 +67,11 @@ theorem normalizedBlowupIntegrallyClosed : NormalizedBlowupIntegrallyClosed k :=
   rintro K _ _ W J S ⟨R, -, f, -, -, A, rfl, ⟨p, hp, rfl⟩, -⟩
   refine mem_localizationAt_of_isIntegral hp fun x hx => mem_normalization_iff.2 ?_
   generalize Algebra.adjoin k ((R : Set K) ∪ (fun g => g / f) '' J R) = A at hx
-  letI : Algebra A (Desingularization.LogRegularModels.normalization A) :=
+  let : Algebra A (Desingularization.LogRegularModels.normalization A) :=
     (Subalgebra.inclusion fun y hy =>
       mem_normalization_iff.2 (isIntegral_algebraMap (R := A) (x := ⟨y, hy⟩))).toRingHom.toAlgebra
-  haveI : IsScalarTower A (Desingularization.LogRegularModels.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral A (Desingularization.LogRegularModels.normalization A) :=
+  have : IsScalarTower A (Desingularization.LogRegularModels.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral A (Desingularization.LogRegularModels.normalization A) :=
     ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1 (mem_normalization_iff.1 y.2)⟩
   exact isIntegral_trans x hx
 

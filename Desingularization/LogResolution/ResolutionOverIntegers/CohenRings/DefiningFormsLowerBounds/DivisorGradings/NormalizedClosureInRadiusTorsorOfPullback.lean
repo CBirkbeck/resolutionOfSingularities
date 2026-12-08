@@ -35,10 +35,10 @@ universe u
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedClosureInRadiusTorsor_of_boundaryIdealPullbackToLevel (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hPi : BoundaryIdealPullbackToLevel Λ p κ red s t φ) : NormalizedClosureInRadiusTorsor Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
-  haveI := hMB.isDomain
-  haveI := hMB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
+  have := hMB.isDomain
+  have := hMB.isNoetherianRing_of_frobeniusLiftBase
+  have := hMB.charZero
   intro D P
   have hB : ChartAxioms Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   have hV : VarietyProperties Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.varietyProperties Λ

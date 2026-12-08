@@ -96,23 +96,23 @@ variable {i μ E}
 
 theorem maxHomogeneousSubideal_isPrime (ht : Transcendental i.fieldRange μ) (hinv : IsPowerInvariant i μ E) {p : Ideal E} (hp : p.IsPrime) :
     (maxHomogeneousSubideal i μ E ht hinv p).IsPrime := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   exact Ideal.IsPrime.homogeneousCore hp
 
 theorem maxHomogeneousSubideal_le (ht : Transcendental i.fieldRange μ) (hinv : IsPowerInvariant i μ E) (p : Ideal E) :
     maxHomogeneousSubideal i μ E ht hinv p ≤ p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   exact Ideal.toIdeal_homogeneousCore_le _ _
 
 theorem mem_maxHomogeneousSubideal (ht : Transcendental i.fieldRange μ) (hinv : IsPowerInvariant i μ E) {p : Ideal E} {x : E}
     (hx : IsPowerHomogeneous i μ (x : K')) (hxp : x ∈ p) : x ∈ maxHomogeneousSubideal i μ E ht hinv p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   obtain ⟨n, hn⟩ := hx
   exact Ideal.mem_homogeneousCore_of_homogeneous_of_mem ⟨n, (mem_weightSubmodule_iff i μ E).2 hn⟩ hxp
 
 theorem maxHomogeneousSubideal_le_span_homogeneous (ht : Transcendental i.fieldRange μ) (hinv : IsPowerInvariant i μ E) (p : Ideal E) :
     maxHomogeneousSubideal i μ E ht hinv p ≤ Ideal.span {x : E | IsPowerHomogeneous i μ (x : K') ∧ x ∈ p} := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   show Ideal.span _ ≤ _
   apply Ideal.span_mono
   rintro _ ⟨⟨x, n, hn⟩, hx, rfl⟩
@@ -121,7 +121,7 @@ theorem maxHomogeneousSubideal_le_span_homogeneous (ht : Transcendental i.fieldR
 theorem mem_maxHomogeneousSubideal_of_sum_mem (ht : Transcendental i.fieldRange μ) (hinv : IsPowerInvariant i μ E) {p : Ideal E}
     (s : Finset ℤ) (t : ℤ → E) (hts : ∀ n ∈ s, HasPowerWeight i μ n (t n : K'))
     (hsum : ∑ n ∈ s, t n ∈ maxHomogeneousSubideal i μ E ht hinv p) : ∀ n ∈ s, t n ∈ maxHomogeneousSubideal i μ E ht hinv p := by
-  letI := gradedRing i μ E ht hinv
+  let := gradedRing i μ E ht hinv
   intro m hm
   have hh := (Ideal.homogeneousCore (weightSubmodule i μ E) p).isHomogeneous m hsum
   have e : (DirectSum.decompose (weightSubmodule i μ E) (∑ n ∈ s, t n) m : E) = t m := by

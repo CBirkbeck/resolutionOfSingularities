@@ -66,7 +66,7 @@ theorem imageIdealIsCoherent_of_finiteNormalization (hB : Desingularization.LogR
     have hn' : (F.p : K) ^ n ∈ Submodule.span (imageSubalgebra e RY0) (imageIdeal e J (imageSubalgebra e RY0)) := hn
     rw [hbot2] at hn'
     have hp : (F.p : K) ≠ 0 := by
-      haveI : CharZero Λ := hB.charZero
+      have : CharZero Λ := hB.charZero
       rw [← map_natCast (algebraMap Λ K)]
       exact (map_ne_zero_iff _ (FaithfulSMul.algebraMap_injective Λ K)).2 (Nat.cast_ne_zero.2 F.p_prime.ne_zero)
     exact hp (pow_eq_zero_iff'.1 ((Submodule.mem_bot _).1 hn')).1

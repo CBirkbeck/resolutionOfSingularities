@@ -87,17 +87,17 @@ theorem exists_extend_sameGraded (hL : L = adjoinTuple K z) {rz : Fin m → ℝ�
     simp only [norm_pow, hz]
     refine lt_of_lt_of_le (mul_lt_mul_of_pos_right ?_ (hpos d)) (norm_coeff_mul_prod_pow_le_norm_eval₂ hG F d)
     exact (h _ (mem_support_iff.1 hd)).trans_le (hn _).le
-  letI : Algebra (MvPolynomial (Fin m) K) L := (aevalTuple hL).toRingHom.toAlgebra
-  haveI : IsScalarTower k (MvPolynomial (Fin m) K) L :=
+  let : Algebra (MvPolynomial (Fin m) K) L := (aevalTuple hL).toRingHom.toAlgebra
+  have : IsScalarTower k (MvPolynomial (Fin m) K) L :=
     IsScalarTower.of_algebraMap_eq fun c => ((aevalTuple hL).commutes c).symm
   have hinj : Function.Injective (aevalTuple hL) := (injective_iff_map_eq_zero _).2 fun F e => by
     by_contra hF
     have := hi F hF
     rw [e] at this
     simp at this
-  haveI : FaithfulSMul (MvPolynomial (Fin m) K) L :=
+  have : FaithfulSMul (MvPolynomial (Fin m) K) L :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 hinj
-  haveI : IsFractionRing (MvPolynomial (Fin m) K) L := IsFractionRing.of_field _ _ fun f => by
+  have : IsFractionRing (MvPolynomial (Fin m) K) L := IsFractionRing.of_field _ _ fun f => by
     obtain ⟨F, G, -, e⟩ := exists_eq_aevalTuple_div hL f
     exact ⟨F, G, e⟩
   have hψi : Function.Injective ψ := (injective_iff_map_eq_zero _).2 fun F e => by

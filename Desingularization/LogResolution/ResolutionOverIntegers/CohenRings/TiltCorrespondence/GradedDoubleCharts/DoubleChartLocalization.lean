@@ -58,10 +58,10 @@ theorem exists_isDoubleChartLocalization (D : Desingularization.LogResolution.Ex
   have Hb : IsCompletedLocalization θ D.C.completionIdeal hbS := H.of_sub_mem hcomp (by
     have := D.C.completionIdeal.neg_mem (D.same1 g gb h hbS hh hhb he)
     rwa [neg_sub] at this)
-  letI a1 : Algebra D.R (adjoinInv D.R (g : K)) := adjoinInvAlgebra D.R (g : K)
-  haveI : IsLocalization.Away g (adjoinInv D.R (g : K)) := isLocalization_away_adjoinInv g.2 hg0
-  letI a2 : Algebra D.Rb (adjoinInv D.Rb (gb : Kb)) := adjoinInvAlgebra D.Rb (gb : Kb)
-  haveI : IsLocalization.Away gb (adjoinInv D.Rb (gb : Kb)) := isLocalization_away_adjoinInv gb.2 hb0
+  let a1 : Algebra D.R (adjoinInv D.R (g : K)) := adjoinInvAlgebra D.R (g : K)
+  have : IsLocalization.Away g (adjoinInv D.R (g : K)) := isLocalization_away_adjoinInv g.2 hg0
+  let a2 : Algebra D.Rb (adjoinInv D.Rb (gb : Kb)) := adjoinInvAlgebra D.Rb (gb : Kb)
+  have : IsLocalization.Away gb (adjoinInv D.Rb (gb : Kb)) := isLocalization_away_adjoinInv gb.2 hb0
   obtain ⟨ι', hι, hm⟩ := exists_quotient_map_of_isCompletedLocalization (R' := adjoinInv D.R (g : K)) g (completionIdeal_eq_span_definingEquation_monomial D.C ▸ H) (C'.definingEquation p) hFF D.πR D.ι hh D.modπ
   obtain ⟨ιb', hιb, hmb⟩ := exists_quotient_map_of_isCompletedLocalization (R' := adjoinInv D.Rb (gb : Kb)) gb (ρ := (p : D.S)) (x := D.C.monomial) Hb (p : _)
     (map_natCast θ p).symm D.πRb D.ιb hhb D.modπb

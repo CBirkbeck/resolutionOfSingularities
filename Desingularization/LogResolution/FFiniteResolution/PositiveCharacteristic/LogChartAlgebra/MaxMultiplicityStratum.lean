@@ -51,7 +51,7 @@ theorem exists_stratum_weights_of_monomialLattice_ne_top (hI : IdealSheafPropert
       (∀ ξ, w ξ < 1) ∧ (∀ m ∈ monomials (pullback X π₀) η, ∃ z : ℤ, weightedOrder V (pullback X π₀) η w m = z) ∧
       2 ≤ (components V (pullback X π₀) η).ncard := by
   classical
-  letI : Fintype (components V (pullback X π₀) R₀) := (hL.fin K X π₀ V hG R₀ hR₀).fintype
+  let : Fintype (components V (pullback X π₀) R₀) := (hL.fin K X π₀ V hG R₀ hR₀).fintype
   obtain ⟨w, hwd, hw0, hwb⟩ := exists_integral_weight_mem_unitBox hE (monomialLattice V (pullback X π₀) R₀) hS₀ hne
   obtain ⟨l, hl, hl0, hlT⟩ := exists_mem_nonneg_eq_zero_iff_mem (monomialLattice V (pullback X π₀) R₀) hS₀ {j | w j ≠ 0}
   obtain ⟨m₁, h₁, m₂, h₂, hl12⟩ := exists_monomials_of_mem_monomialLattice hI hL hG hR₀ l hl

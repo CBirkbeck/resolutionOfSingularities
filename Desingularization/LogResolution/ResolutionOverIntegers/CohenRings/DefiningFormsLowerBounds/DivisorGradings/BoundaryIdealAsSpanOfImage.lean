@@ -110,7 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (ha : Ra ∈ D.S.FY.X) (hb : Rb ∈ D.S.FY.X) (haY : Ra ≤ P.ηY) (hbY : Rb ≤ P.ηY)
     (hma : ∀ y : P.ηY, (y : D.S.KY) ∈ Ra → P.ρY y ∈ R) (hmb : ∀ y : P.ηY, (y : D.S.KY) ∈ Rb → P.ρY y ∈ R) :
     ∃ L ∈ D.S.FY.X, Ra ≤ L ∧ Rb ≤ L ∧ ∃ _ : L ≤ P.ηY, ∀ y : P.ηY, (y : D.S.KY) ∈ L → P.ρY y ∈ R := by
-  haveI := AwayLocalization.isLocalRing_of_isLocalSubalgebra hR
+  have := AwayLocalization.isLocalRing_of_isLocalSubalgebra hR
   let Q : Subalgebra Λ D.S.KY := (R.comap P.ρY).map P.ηY.val
   have hQ : Q ≤ P.ηY := by rintro _ ⟨z, _, rfl⟩; exact z.2
   have hρQ : ∀ q : Q, P.ρY (Subalgebra.inclusion hQ q) ∈ R := by

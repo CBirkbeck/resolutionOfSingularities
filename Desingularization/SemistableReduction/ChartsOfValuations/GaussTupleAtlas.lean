@@ -26,8 +26,8 @@ theorem existsAtlasAdjoinGaussTuple_of_chartsIntegrallyClosed (hN : ∀ (k Ω : 
         rw [IntermediateField.coe_inv]
         exact inv_mem_localizationAtCenterSubalgebra hf h1
       normal := fun C => by
-        haveI := isIntegrallyClosed_localRing_sup_adjoin_range C (hN k Ω w hw K C) hG
-        haveI : IsIntegrallyClosed (adjoinChartSubalgebra C a) := isIntegrallyClosed_localizationAtCenterSubalgebra _
+        have := isIntegrallyClosed_localRing_sup_adjoin_range C (hN k Ω w hw K C) hG
+        have : IsIntegrallyClosed (adjoinChartSubalgebra C a) := isIntegrallyClosed_localizationAtCenterSubalgebra _
         exact IsIntegrallyClosed.of_equiv (show adjoinChartSubalgebra C a ≃+* adjoinChartSubring C a from
           { toFun := fun x => ⟨⟨x, mem_supAdjoinRange_of_mem_adjoinChartSubalgebra C _ x.2⟩, x.2⟩
             invFun := fun x => ⟨((x : supAdjoinRange K a) : Ω), x.2⟩

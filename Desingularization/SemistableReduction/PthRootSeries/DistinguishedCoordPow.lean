@@ -75,8 +75,8 @@ lemma mem_integralLevelSubring_base_of_mem_add (l : ℕ) (x : Desingularization.
 
 theorem eq_zero_of_forall_level_of_eq_distinguished_coord_mul (F s : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ l, IsIntegralInLevel T i p (N₀ + l) F) (hs : IsIntegralInLevel T i p N₀ s)
     (hFs : F = L.e L.m₀ * s) : F = 0 := by
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := mvPowerSeries_charP p
   have key : ∀ l, ∃ s', s' ∈ integralLevelSubring T i p (N₀ + l) ∧ F = L.e L.m₀ ^ p ^ l * s' := by
     intro l
     induction l with

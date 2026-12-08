@@ -234,8 +234,8 @@ theorem blowupBallContainsScaledBall_of_frobeniusLiftBase {Λ K : Type u} [CommR
     exists_ballPresentation_of_inBall_mul Vp t F hPt hM hAC hCy V V' I hMW hS hI hCo hO P hP ρ hρ hconst r0 hr0pos hr0le Q hQ
   obtain ⟨q, hq, rfl⟩ := hR'B
   have hu := isUnit_of_not_mem_of_isCenter hv B θ P hΦP rPB q hcR'
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp P.ξ P.dist).2.1
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp Q.ξ Q.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp P.ξ P.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp Q.ξ Q.dist).2.1
   have hPξ' : Ideal.span {P.ξ} = Ideal.span {Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom n (distinguishedPowerSeries π₀ (rescaleByTeichmuller r h))} := hΦP
   have hΦPm : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom n (distinguishedPowerSeries π₀ (rescaleByTeichmuller r h)) ∈ Ideal.span {P.ξ} := by
     rw [hPξ']; exact Ideal.mem_span_singleton_self _

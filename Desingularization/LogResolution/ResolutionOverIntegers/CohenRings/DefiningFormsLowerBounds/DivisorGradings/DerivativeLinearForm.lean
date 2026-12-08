@@ -91,7 +91,7 @@ theorem exists_constantCoeff_eq_mul_class_eq_mulVec (V : PerfectCompleteValuatio
     ∃ r, MvPowerSeries.constantCoeff (J F) = r * MvPowerSeries.constantCoeff Φ ∧
       Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.cotangentClass V Φ (J F) r = Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.cotangentMatrix V Φ (fun i => J (polynomialCoordinates s t N i)) qE Tt qT *ᵥ
         Fin.append (gradientVector V (MvPowerSeries.constantCoeff Φ) jT D F qF) 0 := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonomialSubstitution.isDomain V
+  have := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonomialSubstitution.isDomain V
   have hne : MvPowerSeries.constantCoeff Φ ≠ 0 := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.MonomialSubstitution.ne_zero_of_isDistinguished V hξ
   set ξ := MvPowerSeries.constantCoeff Φ with hξdef
   choose g hg using h0

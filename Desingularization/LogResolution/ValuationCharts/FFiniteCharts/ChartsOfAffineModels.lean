@@ -58,7 +58,7 @@ theorem existsChartOfAffine_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algeb
   have hRK : ∀ f ∈ centerSubalgebra w B, f ∈ K := fun f hf => centerSubalgebra_le_toSubalgebra hB.le_toSubalgebra hf
   have hD : HasPDegree K (r + c + m) := by
     have h1 := ResiduePIndependence.pDegreeFractionRingRegularLocal (p := ringExpChar Ω) (centerSubalgebra w B) hreg hF (r + c) m hdim ⟨tk, htk⟩
-    letI : Algebra (centerSubalgebra w B) K := (Subalgebra.inclusion (T := K.toSubalgebra) hRK).toRingHom.toAlgebra
+    let : Algebra (centerSubalgebra w B) K := (Subalgebra.inclusion (T := K.toSubalgebra) hRK).toRingHom.toAlgebra
     have hc : ∀ f : centerSubalgebra w B, ((algebraMap (centerSubalgebra w B) K f : K) : Ω) = f := fun _ => rfl
     have : FaithfulSMul (centerSubalgebra w B) K := (faithfulSMul_iff_algebraMap_injective _ _).2 fun a b h =>
       Subtype.ext (by rw [← hc, h, hc])

@@ -44,7 +44,7 @@ theorem exists_conj_quotientCoords_of_isBaseChange (hVol : UniversalPolydiscFibe
           (∅ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)))
         ((fun (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) m => map (E.i : P →+* E.Q) (δ m)) ''
           (∅ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) := by
-  haveI : CompleteSpace E.Q := completeSpace_of_sphericallyComplete E.big.sph
+  have : CompleteSpace E.Q := completeSpace_of_sphericallyComplete E.big.sph
   let ι : P →+* E.Q := E.i
   let wt : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q := fun m => map ι (w m)
   let bt : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E.Q := fun m => map ι (β' m)

@@ -99,9 +99,9 @@ theorem memTateAlgebra_one_minpoly_coeff_of_norm_le_one [hp : Fact p.Prime] [Cha
     (hspan : ∀ y ∈ T.toTangentSetting.adjoinClosure, y ∈ Submodule.span Kc (Set.range fun i => (e i : P))) :
     ∀ y ∈ T.toTangentSetting.adjoinClosure, ‖y‖ ≤ 1 → ∀ i, MemTateAlgebra T.K' (fun i => (wK i : P)) 1 ((minpoly Kc y).coeff i : Kc) := by
   classical
-  haveI : CharP P p := charP_of_charP_base (k := k)
-  haveI : IsAlgClosed P := T.big.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CharP P p := charP_of_charP_base (k := k)
+  have : IsAlgClosed P := T.big.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
   set f : Fin m → Desingularization.PowerSeriesHomomorphisms.BoundedSeriesTaylorMap.boundedSeriesSubring m P := fun i => restrictionBounded hR (wK i) with hfdef
   have hf : ∀ i, Desingularization.NilpotentDerivations.Reduction.HasIntegralCoeffs (f i : MvPowerSeries (Fin m) P) := fun i => isIntegralSeries_restriction hR (hw1 i)
   have hfr : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (f i : MvPowerSeries (Fin m) P) := fun i => hR.restr (wK i) (hwA i)

@@ -86,8 +86,8 @@ theorem residueSubalgebra_mem_componentFrame_space {R : Subalgebra (Desingulariz
       residueMap_ne_zero_of_isUnitIn h.res hsU, ?_⟩
     have e : (⟨s * y, hRO hsy⟩ : h.O) = ⟨s, hRO hs⟩ * y := rfl
     rw [e, map_mul, mul_div_cancel_left₀ _ (residueMap_ne_zero_of_isUnitIn h.res hsU)]
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSubalgebra.isFractionRing_of_isFractionField hfrac
-  haveI := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (residueSubalgebra h.O h.ρ R)
+  have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupHypotheses.LocalSubalgebra.isFractionRing_of_isFractionField hfrac
+  have := Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (residueSubalgebra h.O h.ρ R)
   have hnorm : ∀ x : h.KH, IsIntegral (residueSubalgebra h.O h.ρ R) x → x ∈ residueSubalgebra h.O h.ρ R := fun x hx => by
     obtain ⟨y, rfl⟩ := (IsIntegrallyClosed.isIntegral_iff (R := residueSubalgebra h.O h.ρ R) (K := h.KH)).1 hx
     exact y.2

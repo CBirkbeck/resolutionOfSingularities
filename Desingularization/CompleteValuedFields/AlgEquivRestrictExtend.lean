@@ -7,10 +7,10 @@ variable {E P : Type*} [Field E] [Field P] [IsAlgClosed P] [Algebra E P]
 theorem exists_algEquiv_restrict_algebraicClosure_eq (τ : algebraicClosure E P ≃ₐ[E] algebraicClosure E P) :
     ∃ g : P ≃ₐ[E] P, ∀ a : algebraicClosure E P, g a = τ a := by
   let A := algebraicClosure E P
-  haveI : IsAlgClosed A := IsAlgClosure.isAlgClosed E
+  have : IsAlgClosed A := IsAlgClosure.isAlgClosed E
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis A P
   let R := Algebra.adjoin A (Set.range ((↑) : s → P))
-  haveI : IsAlgClosure R P := IsAlgClosed.isAlgClosure_of_transcendence_basis _ hs
+  have : IsAlgClosure R P := IsAlgClosed.isAlgClosure_of_transcendence_basis _ hs
   let e : R ≃+* R := hs.1.aevalEquiv.symm.toRingEquiv.trans
     ((MvPolynomial.mapEquiv s τ.toRingEquiv).trans hs.1.aevalEquiv.toRingEquiv)
   let g0 : P ≃+* P := IsAlgClosure.equivOfEquiv P P e

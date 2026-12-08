@@ -29,7 +29,7 @@ theorem isLocalRing_of_isValuationLocal (hR : IsValuationLocal R) : IsLocalRing 
     · exact Or.inr ((isUnit_iff_norm_eq_one hR _).2 (norm_eq_one_of_norm_sub_lt_one (x := 1) norm_one (by simpa using h)))
 
 theorem maximalIdeal_eq_normLtOneIdeal (hR : IsValuationLocal R) : haveI := isLocalRing_of_isValuationLocal hR; maximalIdeal R = normLtOneIdeal R := by
-  haveI := isLocalRing_of_isValuationLocal hR
+  have := isLocalRing_of_isValuationLocal hR
   ext x
   rw [mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_norm_eq_one hR, mem_normLtOneIdeal_iff hR.le]
   exact ⟨fun h => lt_of_le_of_ne (hR.le x x.2) h, fun h => h.ne⟩
@@ -65,7 +65,7 @@ theorem sub_div_mem_of_isPresentedFunctionWithResidue (hR : IsValuationLocal R) 
   classical
   let S := subring κ R h
   have hS : IsValuationLocal S := isValuationLocal_subring hR h
-  haveI := isLocalRing_of_isValuationLocal hS
+  have := isLocalRing_of_isValuationLocal hS
   have hA : IsAdmissible I π := ⟨fun a => (norm_le_one_and_exists_close_of_mem hR.le (hπ a)).1, hI⟩
   obtain ⟨P, z, hz, hfz⟩ := hf
   obtain ⟨y, hy, hyu⟩ := UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hA

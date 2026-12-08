@@ -108,7 +108,7 @@ theorem hasRelativeFiberData_top [PerfectField k] (hfin : Desingularization.LogR
   by_cases htop : N = ⊤
   · rw [← htop]; exact hN
   obtain ⟨N', hlt, hN'⟩ := exists_gt_hasRelativeFiberData p ι B η Ψ hR hBig hSm hy' hpow N hN htop
-  haveI := FinitePBasisDimension.finiteDimensional_of_hasFinitePBasis hfin N (fun g => hN.1 (hpow g))
+  have := FinitePBasisDimension.finiteDimensional_of_hasFinitePBasis hfin N (fun g => hN.1 (hpow g))
   exact ih _ (hn ▸ finrank_lt_of_gt hlt) N' hN' rfl
 end
 end Desingularization.LogResolution.ArtinSchreierFlows.RelativeFiberData

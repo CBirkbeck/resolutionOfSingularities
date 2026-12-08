@@ -18,14 +18,14 @@ theorem exists_basis_mul_repr_totalDegree_le_of_charP {r : ℕ} (bb : Fin r → 
   classical
   have hp := (Fact.out : p.Prime)
   let L := separableClosure K E
-  letI : Algebra (MvPolynomial (Fin m) κ) L :=
+  let : Algebra (MvPolynomial (Fin m) κ) L :=
     ((algebraMap K L).comp (algebraMap (MvPolynomial (Fin m) κ) K)).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin m) κ) K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FiniteDimensional K L :=
+  have : IsScalarTower (MvPolynomial (Fin m) κ) K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FiniteDimensional K L :=
     Module.Finite.of_injective (L.val.toLinearMap) Subtype.val_injective
-  haveI : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
-  haveI : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  haveI : ExpChar L p := ExpChar.prime hp
+  have : CharP E p := charP_of_injective_algebraMap (algebraMap K E).injective p
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  have : ExpChar L p := ExpChar.prime hp
   obtain ⟨n', fb, cs, hcs⟩ := exists_basis_repr_totalDegree_le_of_isSeparable (κ := κ) (m := m) (K := K) (L := L)
   let ε := Module.finBasis K E
   have hexp : ∀ l, ∃ k, ε l ^ p ^ k ∈ (algebraMap L E).range :=

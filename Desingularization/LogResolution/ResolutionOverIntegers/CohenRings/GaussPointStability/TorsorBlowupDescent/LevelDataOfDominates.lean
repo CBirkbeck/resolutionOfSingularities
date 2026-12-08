@@ -16,7 +16,7 @@ theorem levelData_and_isPrincipalAt_of_dominates [FaithfulSMul k K] (hv : Desing
     (hdom : Dominates R' R) (hl : IsLocalSubalgebra (comapBase (K := T.Kf i) R')) :
     HasLevelDataAt a b w u R' ∧ ∀ J : IdealSheaf k (T.Kf i), IsPrincipalAt (pullToExtension (T.X' i).F.X J) R →
       IsPrincipalAt (pullToExtension (T.X' i).F.X J) R' := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.DescentUnitLocus.faithfulSMul_field T i
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.DescentUnitLocus.faithfulSMul_field T i
   obtain ⟨hμ, a', b', g, ha', hb', hA, hB, hsp, hva, hvb⟩ := hlev
   have ha0 : a' ≠ 0 := by
     intro h0

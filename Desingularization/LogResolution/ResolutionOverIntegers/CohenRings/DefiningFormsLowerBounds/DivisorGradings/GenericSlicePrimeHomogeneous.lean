@@ -71,7 +71,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.genericSlicePrimeHomogeneous_of_modelProperties (hM : ModelProperties Λ) : GenericSlicePrimeHomogeneous Λ p κ red s t φ := by
   intro hFrobeniusLiftBase
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; haveI := hFrobeniusLiftBase.isDomain; haveI := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; haveI := hFrobeniusLiftBase.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hFrobeniusLiftBase; have := hFrobeniusLiftBase.isDomain; have := hFrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase; have := hFrobeniusLiftBase.charZero
   intro D X f hf hgen hf0 hP
   have hG : GradingProperties Λ := gradingProperties_of_chartAxioms Λ (chartAxioms_of_isNoetherianRing Λ)
   set η := TorsorPointExtension.localizationAtForm X f hf.1 with hηdef
@@ -112,8 +112,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro hu
     rw [mul_comm] at hu
     exact hzN.2 (NormalAffineChart.IsUnitIn.of_mul_left hu hzN.1 (hξη hhu.1))
-  letI : DecidableEq (Lex (Fin (D.j + 1) → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
-  letI : GradedRing (LexGrading.lexGrading D.Hp.F.G A) := PrimeParameterIdeals.gradedRingOfIsHomogeneous hG D.Hp.F.G hAinv
+  let : DecidableEq (Lex (Fin (D.j + 1) → ℤ)) := fun a b => LinearOrder.toDecidableEq a b
+  let : GradedRing (LexGrading.lexGrading D.Hp.F.G A) := PrimeParameterIdeals.gradedRingOfIsHomogeneous hG D.Hp.F.G hAinv
   set P := NormalAffineChart.comapMaximalIdeal hAη.1 hloc with hPdef
   have hP'p : ((P.homogeneousCore (LexGrading.lexGrading D.Hp.F.G A)).toIdeal).IsPrime :=
     (NormalAffineChart.comapMaximalIdeal_isPrime hAη.1 hloc).homogeneousCore

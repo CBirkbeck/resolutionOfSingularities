@@ -383,8 +383,8 @@ theorem tensorEntryCoeff_le_one_of_relationDefect_eq_zero (hOm : ExistsGaussNorm
     (hqB : (1 - q) * Real.log S.conditionBound ≤ S.t₀ / 2) (hg : WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀)) :
     ∀ a l I, x (tensorEntryCoeff Kc S.taylor S.frameMatrix a l I) ≤ 1 ∧ x (tensorEntryCoeffSwap Kc S.taylor S.frameMatrix a l I) ≤ 1 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, ι₁, ι₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum Kc hAmb x hx
-  haveI : CharP Kb p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
+  have : CharP Kb p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
   have hagA : ∀ r l I, ι₁ (coeff I (S.taylor (S.T (S.F.a r l)))) = ι₂ (coeff I (S.taylor (S.T (S.F.a r l)))) := by
     intro r l I
     have h0 := hA r l I
@@ -441,8 +441,8 @@ theorem relationDefect_eq_zero_of_weighted_le (hOm : ExistsGaussNormFieldBounded
     (hsm : ∀ r l (I : Fin n →₀ ℕ), x (S.relationDefect r l I) * Real.exp (-μ₁) ^ I.degree ≤ S.ε₁) :
     ∀ r l I, x (S.relationDefect r l I) = 0 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, ι₁, ι₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum Kc hAmb x hx
-  haveI : CharP Kb p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
+  have : CharP Kb p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
   set r := Real.exp (-μ₁) with hr
   have hr0 : 0 < r := Real.exp_pos _
   have hr1 : r ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
@@ -696,11 +696,11 @@ end FrameTensorHypotheses
 theorem isClosed_sup_closure_singleton_of_isIntegral {Kb : Type u} [NormedField Kb] [CompleteSpace Kb] (Kc : Subfield Kb)
     (hKc : IsClosed (Kc : Set Kb)) (hnt : ∃ c : Kc, c ≠ 0 ∧ ‖c‖ ≠ 1) (θ : Kb) (hθ : IsIntegral Kc θ) :
     IsClosed ((Kc ⊔ Subfield.closure {θ} : Subfield Kb) : Set Kb) := by
-  haveI : CompleteSpace Kc := hKc.completeSpace_coe
-  letI iNT : NontriviallyNormedField Kc := NontriviallyNormedField.ofNormNeOne hnt
-  letI iNA : NormedSpace Kc Kb :=
+  have : CompleteSpace Kc := hKc.completeSpace_coe
+  let iNT : NontriviallyNormedField Kc := NontriviallyNormedField.ofNormNeOne hnt
+  let iNA : NormedSpace Kc Kb :=
     { norm_smul_le := fun c x => by rw [Algebra.smul_def, norm_mul]; exact le_rfl }
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) := IntermediateField.adjoin.finiteDimensional hθ
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}) := IntermediateField.adjoin.finiteDimensional hθ
   have hr : Set.range (algebraMap Kc Kb) = (Kc : Set Kb) := by
     ext y
     constructor
@@ -708,7 +708,7 @@ theorem isClosed_sup_closure_singleton_of_isIntegral {Kb : Type u} [NormedField 
     · intro hy; exact ⟨⟨y, hy⟩, rfl⟩
   have hK1 : Kc ⊔ Subfield.closure {θ} = (IntermediateField.adjoin Kc {θ}).toSubfield := by
     rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union, hr, Subfield.closure_eq]
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule :=
     inferInstanceAs (FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}))
   have := Submodule.isClosed_of_finiteDimensional (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
   rw [hK1]
@@ -721,8 +721,8 @@ namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorM
 variable {p : ℕ} [hp : Fact p.Prime]
 
 theorem clopenNbhdDiagonalFinite : LinearCompactness.ClopenNbhdDiagonalFinite.{u} p := by
-  haveI : Fact p.Prime := hp
-  haveI : Desingularization.PerfectBaseField (ULift.{u} (ZMod p)) := ⟨inferInstance⟩
+  have : Fact p.Prime := hp
+  have : Desingularization.PerfectBaseField (ULift.{u} (ZMod p)) := ⟨inferInstance⟩
   exact Desingularization.LogResolution.FiberSystems.FlatDescentAndHulls.clopenNbhdDiagonalFinite (ULift.{u} (ZMod p)) p
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FrameTensorEstimates
@@ -737,7 +737,7 @@ theorem existsSeparableFrameExtensionOfRelation : ExistsSeparableFrameExtensionO
   obtain ⟨C₀, t₀, hC₀, ht₀, hW⟩ := (windowEstimateWithoutPerfectAgreement_iff F e).mp hWin
   obtain ⟨R₁, ε₁, hR₁, hε₁, hR⟩ := (embeddingPairsAgreeOnRelationCoeffs_iff F).mp hRel
   obtain ⟨rl, hrl, hlink⟩ := hlk
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   obtain ⟨tay, htay0, htayz, htay, htayK⟩ := (exists_taylorMap_orthonormalPBasis (p := p)) Kb n (fun s => (z s : Kb)) hzc
   have hrep : ∀ x ∈ Kc, ∃ a : (Fin n → Fin p) → Kb, (∀ I, a I ∈ Kc) ∧
       x = ∑ I, (∏ s, (z s : Kb) ^ (I s : ℕ)) * a I ^ p := by
@@ -755,11 +755,11 @@ theorem existsSeparableFrameExtensionOfRelation : ExistsSeparableFrameExtensionO
       hrl := hrl, hlink := hlink, z := fun s => (z s : Kb), hz := hzc, b := b, hf := hf, taylor := tay,
       htay := htay, htay0 := htay0, htayz := htayz,
       hK := fun x hx I Ω _ ι₁ ι₂ hag => htayK Kc (fun s => (z s).2) hrep x hx I Ω ι₁ ι₂ hag }
-  haveI : CompleteSpace Kc := hKc.completeSpace_coe
-  haveI : CharP Kc p := Kc.subtype.charP Subtype.val_injective p
-  haveI : IsUltrametricDist Kc :=
+  have : CompleteSpace Kc := hKc.completeSpace_coe
+  have : CharP Kc p := Kc.subtype.charP Subtype.val_injective p
+  have : IsUltrametricDist Kc :=
     ⟨fun x y w => IsUltrametricDist.dist_triangle_max (x : Kb) (y : Kb) (w : Kb)⟩
-  letI iNA : NormedAlgebra Kc Kb :=
+  let iNA : NormedAlgebra Kc Kb :=
     { (inferInstance : Algebra Kc Kb) with
       norm_smul_le := fun c x => by rw [Algebra.smul_def, norm_mul]; exact le_rfl }
   have hfull : ∀ r : ℝ, 0 ≤ r → ∃ c : Kc, ‖c‖ = r := by
@@ -877,7 +877,7 @@ theorem totalDegreeBounded_image_map {κ R : Type u} [CommRing κ] [CommRing R] 
 theorem woundTransferUnitriangular [Fact p.Prime] : WoundTransferUnitriangular.{u} p := by
   intro κ κ' κS _ _ _ _ _ φ φ' j j' e e' m u u' b b' J J' g hu hub hu' hub' hJ hJ' hg hext
   have hWoundnessInvariance := (Desingularization.LogResolution.AdditivePolynomials.woundnessInvariance.{u} (p := p))
-  haveI : CharP κS p := charP_of_injective_ringHom φ.injective p
+  have : CharP κS p := charP_of_injective_ringHom φ.injective p
   have h1 := (hWoundnessInvariance κ κS φ j e m u b J hu hub hJ).1
   have h2 := (hWoundnessInvariance κ' κS φ' j' e' m u' b' J' hu' hub' hJ').1
   let v : Fin (j + e) → κS := Sum.elim (fun s => φ (u s)) b ∘ finSumFinEquiv.symm
@@ -1160,8 +1160,8 @@ theorem taylorConjTensor_le_one_of_taylorCoeffTensorDiff_eq_zero (hOm : ExistsGa
     (hqB : (1 - q) * Real.log S.conditionBound ≤ S.t₀ / 2) (hg : WeightedValuesLE EP S.emb S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀)) :
     ∀ a l I, x (taylorConjTensor EP S.emb S.taylor S.frameMatrix a l I) ≤ 1 ∧ x (taylorConjTensorSwap EP S.emb S.taylor S.frameMatrix a l I) ≤ 1 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, i₁, i₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum EP hAmb x hx
-  haveI : CharP Kt p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom (i₁.comp S.emb).injective p
+  have : CharP Kt p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Ω p := charP_of_injective_ringHom (i₁.comp S.emb).injective p
   have hagA : ∀ r l I, (i₁.comp S.emb) (coeff I (S.taylor (S.T (S.F.a r l)))) =
       (i₂.comp S.emb) (coeff I (S.taylor (S.T (S.F.a r l)))) := by
     intro r l I
@@ -1207,13 +1207,13 @@ theorem taylorCoeffTensorDiff_eq_zero_of_weighted_le (hOm : ExistsGaussNormField
     (hsm : ∀ r l (I : Fin n →₀ ℕ), x (S.taylorCoeffTensorDiff r l I) * Real.exp (-μ₁) ^ I.degree ≤ S.ε₁) :
     ∀ r l I, x (S.taylorCoeffTensorDiff r l I) = 0 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, i₁, i₂, h₁', h₂', h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum EP hAmb x hx
-  haveI : CharP Kt p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Kt p := charP_of_injective_ringHom S.T.injective p
   set ι₁ := i₁.comp S.emb
   set ι₂ := i₂.comp S.emb
   have h₁ : ∀ y, ‖ι₁ y‖ = ‖y‖ := fun y => (h₁' _).trans (S.hemb y)
   have h₂ : ∀ y, ‖ι₂ y‖ = ‖y‖ := fun y => (h₂' _).trans (S.hemb y)
   have hagK : ∀ y ∈ Kc, ι₁ y = ι₂ y := fun y hy => h _ (S.hembK y hy)
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
   set r := Real.exp (-μ₁) with hr
   have hr0 : 0 < r := Real.exp_pos _
   have hr1 : r ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
@@ -1548,12 +1548,12 @@ theorem visibilityHypAtMarginOfFrame_of_anchorDistLE (hEx : AnchorDistLEOfRowIde
       htay := htay, htay0 := htay0, htayz := htayz,
       hK := fun x hx I Ω _ ι₁ ι₂ hag => htayK V.E (fun s => (z s).2) hrep x hx I Ω ι₁ ι₂ hag,
       hL := hL }
-  haveI : CharP V.KbP p := charP_of_injective_ringHom V.emb.injective p
-  haveI : CompleteSpace V.EP := hEPc.completeSpace_coe
-  haveI : CharP V.EP p := V.EP.subtype.charP Subtype.val_injective p
-  haveI : IsUltrametricDist V.EP :=
+  have : CharP V.KbP p := charP_of_injective_ringHom V.emb.injective p
+  have : CompleteSpace V.EP := hEPc.completeSpace_coe
+  have : CharP V.EP p := V.EP.subtype.charP Subtype.val_injective p
+  have : IsUltrametricDist V.EP :=
     ⟨fun x y w => IsUltrametricDist.dist_triangle_max (x : V.KbP) (y : V.KbP) (w : V.KbP)⟩
-  letI iNA : NormedAlgebra V.EP V.KbP :=
+  let iNA : NormedAlgebra V.EP V.KbP :=
     { (inferInstance : Algebra V.EP V.KbP) with
       norm_smul_le := fun c x => by rw [Algebra.smul_def, norm_mul]; exact le_rfl }
   have hfull : ∀ r : ℝ, 0 ≤ r → ∃ c : V.EP, ‖c‖ = r := by
@@ -1656,7 +1656,7 @@ theorem exists_norm_eq_forall_pow_root_of_perfectSubfield {E Kb κ : Type u} [No
 theorem existsEtaleFrameExtension_of_movingWindow_of_withinOne (hMovingWindow : MovingWindowOfIsWoundCompleteTargets.{u} p) (hS2 : ExistsFrameWithinOneOverUnramified.{u} p) : ExistsEtaleFrameExtensionOfOrthoBasis.{u} p := by
   intro E Kb _ _ _ _ _ _ κ _ F T K'' Kc j e e' u'' s b alc ze hIb hwd hON hRel hze hrow hT hsph hP hu hus hTu
     hKc htK halc hs0 hlk
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   have hvals := exists_norm_eq_forall_pow_root_of_perfectSubfield F T hT K'' hP
   have hK''c : ∀ x ∈ K'', x ∈ Kc := fun x hx => by
     rw [← SetLike.mem_coe, hKc]; exact subset_closure ((le_sup_left : K'' ≤ K'' ⊔ Subfield.closure (Set.range s)) hx)
@@ -1681,9 +1681,9 @@ theorem existsEtaleFrameExtension_of_movingWindow_of_withinOne (hMovingWindow : 
   obtain ⟨θ, g, heq, hmon, hco, hev, hder⟩ := (Desingularization.LogResolution.AdditivePolynomials.separableExtensionUnramified p) Kb K'' Kc j e u'' s θ₀ hsph hvals hu hus hKc hsep0
   set K1 := Kc ⊔ Subfield.closure {θ} with hK1def
   have hK1eq : K1 = K1₀ := by rw [hK1₀]; exact heq
-  haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ₀}) :=
+  have : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ₀}) :=
     IntermediateField.adjoin.finiteDimensional hsep0.isIntegral
-  haveI : Algebra.IsSeparable Kc (IntermediateField.adjoin Kc {θ₀}) :=
+  have : Algebra.IsSeparable Kc (IntermediateField.adjoin Kc {θ₀}) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable Kc Kb).2 hsep0
   have hK1adj : K1 = (IntermediateField.adjoin Kc {θ₀}).toSubfield := by
     rw [hK1eq, hK1₀, ShrinkingRadius.adjoin_toSubfield_eq_sup_closure]

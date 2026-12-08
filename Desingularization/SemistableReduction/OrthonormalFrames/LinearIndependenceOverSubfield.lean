@@ -31,8 +31,8 @@ lemma exists_nontrivial_relation_in_subfield (hLK : L0 ≤ Kc) {r : ℕ} {β : T
   have hv : (⟨k i0, hk i0⟩ : V) ≠ 0 := fun h => hi0 (congrArg Subtype.val h)
   obtain ⟨ψ, hψ⟩ : ∃ ψ : Module.Dual L0 V, ψ ⟨k i0, hk i0⟩ ≠ 0 := by
     by_contra hcon; push Not at hcon
-    letI : Module.Free L0 V := Module.Free.of_divisionRing (K := L0) (V := V)
-    letI : Module.Projective L0 V := Module.Projective.of_free
+    let : Module.Free L0 V := Module.Free.of_divisionRing (K := L0) (V := V)
+    let : Module.Projective L0 V := Module.Projective.of_free
     exact hv ((Module.forall_dual_apply_eq_zero_iff L0 _).1 hcon)
   refine ⟨fun i => (ψ ⟨k i, hk i⟩ : E), fun i => (ψ _).2, ⟨i0, fun h => hψ (Subtype.ext h)⟩,
     fun b => ?_⟩

@@ -20,7 +20,7 @@ theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras
   obtain ⟨R₀, hR₀, hdom, hloc, hmono, hspan, hER⟩ := exists_dominated_mem_monomials_of_pullback_eq_span hb hV hI hset hE hz hg
   have hg0 : g ≠ 0 := hmono.2.1
   have hgz : g ∈ z := hmono.1
-  haveI : IsLocalRing z := DegreeZeroParts.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing z := DegreeZeroParts.isLocalRing_of_isLocalSubalgebra hloc
   obtain ⟨h, hhz, hfh⟩ := exists_mem_eq_mul_of_forall_tube_le_idealNorm hb hV hI hvt hicl hpt hset hE hz hg hf'
   have hfg : i f = g * h := by rw [hfh, mul_comm]
   have hmod : Cf.IsNormalizedBlowup Cf.X := (hM.self Cf).1

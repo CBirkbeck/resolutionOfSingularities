@@ -61,10 +61,10 @@ theorem radicalOfFaceComplementIsPrime_of_logChartFace (k : Type u) [Field k] [D
     rw [← hRq]; exact (hB.pt hRpt).2.1
   subst hRq
   set P := monomialSubalgebra (k := k) C.e C.Q C.y C.W with hPdef
-  letI : Algebra P A := (Subalgebra.inclusion hPA').toRingHom.toAlgebra
-  haveI : Algebra.Etale P A := hE'
+  let : Algebra P A := (Subalgebra.inclusion hPA').toRingHom.toAlgebra
+  have : Algebra.Etale P A := hE'
   set pF := RingHom.ker (FaceProjection.faceProjectionRingHom hind' hFQ hface) with hpFdef
-  haveI : pF.IsPrime := RingHom.ker_isPrime _
+  have : pF.IsPrime := RingHom.ker_isPrime _
   have hmem : ∀ a (ha : a ∈ C.Q), (⟨laurentMonomial C.e a, FaceProjection.laurentMonomial_mem_monomialSubalgebra k C.e C.Q C.y C.W ha⟩ : P) ∈ pF ↔ a ∉ F := by
     intro a ha
     rw [RingHom.mem_ker]

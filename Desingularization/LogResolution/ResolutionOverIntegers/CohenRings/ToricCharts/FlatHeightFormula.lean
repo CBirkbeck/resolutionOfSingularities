@@ -20,18 +20,18 @@ theorem ringKrullDim_eq_height_add_of_flat (hD : RingKrullDimEqAddClosedFiberOfF
     exact y.2 hm
   let g : A →+* B := IsLocalization.lift (M := w.primeCompl) (S := A) hu
   have hgf : g.comp (algebraMap P A) = f := IsLocalization.lift_comp hu
-  letI : Algebra P B := f.toAlgebra
-  letI : Algebra A B := g.toAlgebra
-  haveI : IsScalarTower P A B :=
+  let : Algebra P B := f.toAlgebra
+  let : Algebra A B := g.toAlgebra
+  have : IsScalarTower P A B :=
     IsScalarTower.of_algebraMap_eq (fun x => (RingHom.congr_fun hgf x).symm)
-  haveI : Module.Flat P B := RingHom.flat_algebraMap_iff.mp hf
-  haveI : Module.Flat A B :=
+  have : Module.Flat P B := RingHom.flat_algebraMap_iff.mp hf
+  have : Module.Flat A B :=
     (Module.flat_iff_of_isLocalization A w.primeCompl B).mpr inferInstance
-  haveI : IsNoetherianRing A := IsLocalization.isNoetherianRing w.primeCompl A inferInstance
+  have : IsNoetherianRing A := IsLocalization.isNoetherianRing w.primeCompl A inferInstance
   have hmax : (maximalIdeal A).map (algebraMap A B) = w.map f := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal, Ideal.map_map]
     exact congrArg (fun φ : P →+* B => w.map φ) hgf
-  haveI : IsLocalHom (algebraMap A B) := by
+  have : IsLocalHom (algebraMap A B) := by
     refine ((local_hom_tfae (algebraMap A B)).out 1 3).mpr ?_
     rw [hmax, Ideal.map_le_iff_le_comap, hw]
   have h := hD A B
@@ -70,8 +70,8 @@ theorem isScalarTower_toricPolynomialEval (T : ToricFPair p Q c S) :
     letI := algebraMonoidAlgebra T
     letI := (toricPolynomialEval T).toAlgebra
     IsScalarTower (AddMonoidAlgebra ULiftInt.{w'} Q) (ToricPolynomialRing ULiftInt.{w'} Q c) S := by
-  letI := algebraMonoidAlgebra T
-  letI := (toricPolynomialEval T).toAlgebra
+  let := algebraMonoidAlgebra T
+  let := (toricPolynomialEval T).toAlgebra
   exact IsScalarTower.of_algebraMap_eq fun a => by
     show _ = toricPolynomialEval T (MvPolynomial.C a)
     simp [toricPolynomialEval]

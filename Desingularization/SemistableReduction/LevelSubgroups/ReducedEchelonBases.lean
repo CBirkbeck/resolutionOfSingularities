@@ -89,7 +89,7 @@ theorem nonempty_reducedEchelonBasis {κ : Type u} [Field κ] (J : Set (MvPolyno
   obtain ⟨N, hN⟩ := hJ
   have hle : Submodule.span κ J ≤ restrictTotalDegree (Fin m) κ N :=
     Submodule.span_le.mpr fun G hG => (mem_restrictTotalDegree _ _ _).mpr (hN G hG)
-  haveI : FiniteDimensional κ (Submodule.span κ J) := Submodule.finiteDimensional_of_le hle
+  have : FiniteDimensional κ (Submodule.span κ J) := Submodule.finiteDimensional_of_le hle
   obtain ⟨S, hSf, hS⟩ := Submodule.fg_def.mp
     ((Submodule.fg_iff_finiteDimensional (Submodule.span κ J)).mpr inferInstance)
   obtain ⟨s, G, β, hmem, hspn, hpiv⟩ := exists_reducedEchelonFamily_of_finset hSf.toFinset

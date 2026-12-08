@@ -93,7 +93,7 @@ theorem isPoint_of_mem_level_zero : ∀ Q ∈ D.level 0, IsCentredPoint (centerS
 theorem comp_inclusion_mem_level_six : ∀ C : ValuationChart (normValuation Ω) K, D.Ctop.IsDominatedBy C → ∀ (h : centerSubalgebraSupAdjoin D.baseChart a ≤ centerSubalgebraSupAdjoin C a) π, IsCentredPoint (centerSubalgebraSupAdjoin C a) C.x π →
     π.comp (Subalgebra.inclusion h) ∈ D.level 6 := by
   intro C hC h π hπ
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
   have hSameElements := S.chartRing_index_eq_centerSubalgebraAdjoin C
   have hp : ringHomOfAlgHom hSameElements π ∈ S.𝒜.centredPoints Ω (S.index C) := (S.mem_points_iff_isPoint_of_range_eq _ hSameElements C.x (S.mem_coordSet_index_iff C) π).2 hπ
   have hle : S.𝒜.le (D.j 30) (S.index C) := by

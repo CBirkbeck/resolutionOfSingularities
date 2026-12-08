@@ -30,11 +30,11 @@ theorem existsNonconstantIntegralClass_of_reductionConstant {k : Type u} [Field 
   classical
   obtain ⟨z, hzo, hz⟩ := hNormalizedCoordsOrthonormal K P v η n t s j hj hv hfr hsj Y hjs
   obtain ⟨D⟩ := separableTranscendenceData_nonempty Y F Δ z hz hfr.sep
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete Y.T.big.sph
-  haveI : CharP P p := charP_of_algebra (k := k) p
-  haveI : IsAlgClosed P := Y.T.big.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField
-  haveI : IsDomain (MvPowerSeries (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) := NoZeroDivisors.to_isDomain _
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete Y.T.big.sph
+  have : CharP P p := charP_of_algebra (k := k) p
+  have : IsAlgClosed P := Y.T.big.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField
+  have : IsDomain (MvPowerSeries (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) := NoZeroDivisors.to_isDomain _
   by_contra hcon
   push Not at hcon
   set Z := reductionSetup Y F Δ z hz hzo D with hZ

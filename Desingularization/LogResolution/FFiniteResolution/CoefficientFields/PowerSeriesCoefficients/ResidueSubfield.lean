@@ -40,10 +40,10 @@ theorem one_le_valuation_sum_mul_pow_of_coeff_eq_one (L : Subfield Ω) {ζ a : �
   rw [not_le] at hlt
   have hp : p.Prime := Fact.out
   let ρ := IsLocalRing.residue w.valuationSubring
-  haveI : CharP (IsLocalRing.ResidueField w.valuationSubring) p := (CharP.charP_iff_prime_eq_zero hp).2 (by
+  have : CharP (IsLocalRing.ResidueField w.valuationSubring) p := (CharP.charP_iff_prime_eq_zero hp).2 (by
     rw [← map_natCast ρ, residue_eq_zero_iff_valuation_lt_one]; simp)
-  haveI : CharP (residueSubfield w L) p := (residueSubfield w L).subtype.charP (residueSubfield w L).subtype.injective p
-  haveI : ExpChar (residueSubfield w L) p := ExpChar.prime hp
+  have : CharP (residueSubfield w L) p := (residueSubfield w L).subtype.charP (residueSubfield w L).subtype.injective p
+  have : ExpChar (residueSubfield w L) p := ExpChar.prime hp
   let z : w.valuationSubring := ⟨ζ, hζ⟩
   have hzp : ∀ n : ℕ, w (ζ ^ n) ≤ 1 := fun n => by rw [map_pow]; exact pow_le_one₀ zero_le hζ
   have ha1 : w a ≤ 1 := by
@@ -135,7 +135,7 @@ theorem valuation_coeff_lt_of_forall_valuation_eq_one [IsAlgClosed Ω] (p : ℕ)
   have hp : p.Prime := Fact.out
   set N := p * (N0 + i + 1) + 1 with hNdef
   have hN1 : (N : Ω) = 1 := by rw [hNdef]; push_cast; rw [CharP.cast_eq_zero Ω p]; ring
-  haveI : NeZero (N : Ω) := ⟨by rw [hN1]; exact one_ne_zero⟩
+  have : NeZero (N : Ω) := ⟨by rw [hN1]; exact one_ne_zero⟩
   have hdN : N0 + i < N := by have := hp.one_lt; nlinarith
   obtain ⟨ζ, hζr⟩ := IsAlgClosed.exists_root (cyclotomic N Ω) (degree_cyclotomic_pos N Ω (by omega)).ne'
   have hζ : IsPrimitiveRoot ζ N := isRoot_cyclotomic_iff.1 hζr

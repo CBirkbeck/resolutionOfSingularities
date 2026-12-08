@@ -118,7 +118,7 @@ open Desingularization.LogResolution.ThickLocalUniformization.AdmissibleGaussIde
 
 theorem completionExtensionInjective : CompletionExtensionInjective.{u} := by
   intro p _ K F _ _ _ _ v R D t h P hP
-  haveI := h.noeth
+  have := h.noeth
   refine ⟨fun m hm π' hπ' => ?_, fun e s r hr hG π' hπ' => ?_⟩
   · refine injective_of_isCompletionExtension m (IsNoetherian.noetherian m) _ π' hπ' fun x θ h0 h1 hb hc N => ?_
     obtain ⟨ε, hε, hch⟩ := exists_pos_forall_valuation_lt_mem_pow h m hm N
@@ -203,7 +203,7 @@ end AdmissibleGaussIdeals
 
 theorem henselFunctionIdentityPrinciple : HenselFunctionIdentityPrinciple.{u} := by
   intro p _ κ K F _ _ _ _ _ _ _ v R _ D t h P hP
-  haveI := h.noeth
+  have := h.noeth
   obtain ⟨hI0, hI1⟩ := completionExtensionInjective p K F v R D t h P hP
   have H2 : ∀ (e : ℕ) (s : Fin e → F) (r : Fin e → ℝ), (∀ i, 0 < r i) → (∀ i, ‖s i‖ ≤ 1) →
       IsGaussWithRadii (P.comp R.subtype) s r → ∀ f : (MvPolynomial (Fin e) R →+* F) → F, IsHenselFunction κ (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v R e) f →

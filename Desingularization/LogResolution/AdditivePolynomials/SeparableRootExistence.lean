@@ -12,7 +12,7 @@ lemma exists_eval_eq_zero_of_aeval_eq_zero_of_isSeparable {κ F K : Type u} [Fie
     ∃ c : ι → κ, ∀ P : MvPolynomial ι κ, MvPolynomial.aeval z P = 0 →
       MvPolynomial.eval c P = 0 := by
   classical
-  haveI := infinite_of_isSepClosed κ
+  have := infinite_of_isSepClosed κ
   set G := minpoly C θ with hG
   obtain ⟨U, V, D, hD, hUV⟩ := exists_bezout_derivative_of_separable (K := K) G (by
     rw [hG, ← minpoly.isIntegrallyClosed_eq_field_fractions' K hθ]; exact hsθ)

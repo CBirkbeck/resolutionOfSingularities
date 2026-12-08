@@ -18,8 +18,8 @@ variable {K : Type u} [Field K] [CharP K p] {v : Valuation K ℝ≥0} {θ : K �
 omit [CharP κ p] in
 theorem charP_fieldQuotient (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring c0) (hDv : DividesUpToIndexZero v θ ρ A.toSubring W) :
     letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); CharP (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) p := by
-  letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
-  haveI : CharP (subalgebraOfSubring p A.toSubring) p :=
+  let := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
+  have : CharP (subalgebraOfSubring p A.toSubring) p :=
     (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
   refine (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 ?_
   rw [← map_natCast (Ideal.Quotient.mk (residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv))) p, CharP.cast_eq_zero, map_zero]
@@ -27,14 +27,14 @@ theorem charP_fieldQuotient (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring 
 theorem hasPDegree_fieldQuotient (hκ : ThickLocalUniformization.IsFFinite κ p) (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring c0) (hDv : DividesUpToIndexZero v θ ρ A.toSubring W)
     (hD : HasBoundedDualDerivations v θ ρ A) :
     letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); ∃ n : ℕ, PBasisAndFrobeniusFiniteness.HasPDegree p (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) n := by
-  letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
-  haveI := charP_fieldQuotient hS hDv
-  letI : Algebra κ (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) :=
+  let := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
+  have := charP_fieldQuotient hS hDv
+  let : Algebra κ (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) :=
     ((residueRingHom hS hDv).comp (algebraMap κ A)).toAlgebra
-  haveI := hD.1
+  have := hD.1
   let f : A →ₐ[κ] subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv) :=
     { residueRingHom hS hDv with commutes' := fun _ => rfl }
-  haveI : Algebra.EssFiniteType κ (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) :=
+  have : Algebra.EssFiniteType κ (subalgebraOfSubring p A.toSubring ⧸ residueZeroIdeal (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) :=
     Algebra.EssFiniteType.of_surjective f (residueRingHom_surjective hS hDv)
   obtain ⟨⟨e, he⟩, -⟩ := PBasisAndFrobeniusFiniteness.PBasisProperties.hasUniquePDegreeOfFrobeniusFinite p κ hκ
   obtain ⟨d, hd⟩ :=
@@ -43,16 +43,16 @@ theorem hasPDegree_fieldQuotient (hκ : ThickLocalUniformization.IsFFinite κ p)
 
 theorem isThick_residueValuation (hκ : ThickLocalUniformization.IsFFinite κ p) (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring c0) (hDv : DividesUpToIndexZero v θ ρ A.toSubring W)
     (hD : HasBoundedDualDerivations v θ ρ A) : letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); ThickLocalUniformization.IsThick p (residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) := by
-  letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
-  haveI := charP_fieldQuotient hS hDv
+  let := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
+  have := charP_fieldQuotient hS hDv
   obtain ⟨n, t, ht⟩ := hasPDegree_fieldQuotient hκ hS hDv hD
   exact isThick_of_isPBasis_of_derivation_bounded (residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) ht (derivation_bounded_residueValuation hS hDv hD)
 
 theorem hasBoundedPBasisDecomposition_of_existsOrthogonalPBasis (hO : ExistsOrthogonalPBasis.{u} p) (hκ : ThickLocalUniformization.IsFFinite κ p) (hS : IsAlmostIterativeAtRadius v θ ρ A.toSubring c0)
     (hDv : DividesUpToIndexZero v θ ρ A.toSubring W) (hD : HasBoundedDualDerivations v θ ρ A) :
     letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv); HasBoundedPBasisDecomposition (p := p) (residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) := by
-  letI := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
-  haveI := charP_fieldQuotient hS hDv
+  let := fieldQuotient (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)
+  have := charP_fieldQuotient hS hDv
   intro c hc
   exact hO _ (residueValuation (weierstrassDivisionData_primeFieldAlgHom_of_dividesUpToIndexZero hS hDv)) (isThick_residueValuation hκ hS hDv hD) (hasPDegree_fieldQuotient hκ hS hDv hD) c hc
 
@@ -62,7 +62,7 @@ variable {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
 theorem existsCoefficientFieldOfGroundMargin_of_existsOrthogonalPBasis (hO : ExistsOrthogonalPBasis.{u} p) (hc : ThickLocalUniformization.IsCompleteValuation w) : ExistsCoefficientFieldOfGroundMargin p Ω w := by
   intro κ L hκ hL _ θ ρ c A W hS hD hDv hs hm
-  haveI : CharP L p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
+  have : CharP L p := (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 (Subtype.ext (by simp))
   have hOH := hasBoundedPBasisDecomposition_of_existsOrthogonalPBasis hO hκ hS hDv hD
   obtain ⟨κ', ι, ρ', l, h1, h2, h3, hF, hE, hK, hV, hC1, hC2, hI, hTh, n, u, hu, huL⟩ :=
     exists_coefficientField_trdeg_lt_of_isFFinite hc κ L hκ hL hS hD hDv hs hm hOH

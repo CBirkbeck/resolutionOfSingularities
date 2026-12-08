@@ -45,7 +45,7 @@ lemma norm_le_supNorm_sum_smul_fiberAt {r r' : ℕ} {h : Fin r → S.M} {A : Mat
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt hj hx (hasBoundedCoeffs_map i hi (hEb a)))
   set bnd := Desingularization.NonarchimedeanAnalysis.supNorm Fx with hbnd
   by_contra hlt; push Not at hlt
-  haveI : Nonempty (Fin r') := ⟨a0⟩
+  have : Nonempty (Fin r') := ⟨a0⟩
   obtain ⟨a1, ha1⟩ := Finite.exists_max fun a => ‖c a‖
   have hM0 : bnd < ‖c a1‖ := hlt.trans_le (ha1 a0)
   have hbnd0 : 0 ≤ bnd := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _

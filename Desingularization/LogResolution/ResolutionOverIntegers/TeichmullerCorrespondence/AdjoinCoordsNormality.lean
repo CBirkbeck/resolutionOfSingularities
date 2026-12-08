@@ -58,7 +58,7 @@ theorem isNormalAffineChart_adjoinCoords (hB : ChartAxioms Λ) {A : Subalgebra �
     have h2 : Set.range w = ((Finset.univ.image w : Finset K₁) : Set K₁) := by simp
     rw [h2]
     exact Subalgebra.fg_adjoin_finset _
-  · haveI := mvPolynomial_isIntegrallyClosed A M
+  · have := mvPolynomial_isIntegrallyClosed A M
     have : IsIntegrallyClosed (adjoinCoords A w) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoin A w hw)
     have : FaithfulSMul (adjoinCoords A w) K₁ :=
       (faithfulSMul_iff_algebraMap_injective _ _).2 Subtype.val_injective

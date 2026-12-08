@@ -17,7 +17,7 @@ lemma isLowerTriangular_mul {A B : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriang
   fun a c hac => (blockTriangular_of_isLowerTriangular hA).mul (blockTriangular_of_isLowerTriangular hB) hac
 
 lemma isLowerTriangular_inv {A : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriangular A) (hd : A.det ≠ 0) : IsLowerTriangular A⁻¹ := by
-  haveI := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hd)
+  have := A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.mpr hd)
   exact fun a c hac => Matrix.blockTriangular_inv_of_blockTriangular (blockTriangular_of_isLowerTriangular hA) hac
 
 lemma mul_diag_of_isLowerTriangular {A B : Matrix (Fin n) (Fin n) K} (hA : IsLowerTriangular A) (hB : IsLowerTriangular B) (a : Fin n) :

@@ -40,7 +40,7 @@ noncomputable def zmodDerivationOfIntDerivation (d : Derivation ℤ R R) : Deriv
     { toFun := d
       map_add' := d.map_add
       map_smul' := fun c x => by
-        haveI : NeZero p := ⟨hp.out.ne_zero⟩
+        have : NeZero p := ⟨hp.out.ne_zero⟩
         have hc : algebraMap (ZMod p) R c = ((c.val : ℕ) : R) := by
           rw [← map_natCast (algebraMap (ZMod p) R), ZMod.natCast_zmod_val]
         simp only [RingHom.id_apply, Algebra.smul_def, hc, Derivation.leibniz, Derivation.map_natCast,
@@ -64,7 +64,7 @@ theorem isPBasis_update_of_dualDerivation_ne_zero {α : Type} [Fintype α] [Deci
     (hf : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation (p := p) (t := τ) hτ a f ≠ 0) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Function.update τ a f) := by
   classical
-  letI : Algebra (ZMod p) M := ZMod.algebra M p
+  let : Algebra (ZMod p) M := ZMod.algebra M p
   set e : Fin (Fintype.card α) ≃ α := (Fintype.equivFin α).symm
   have ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => τ (e i)) := Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_comp_equiv e hτ
   let d : Fin (Fintype.card α) → Derivation (ZMod p) M M := fun j =>
@@ -98,8 +98,8 @@ variable {k M P : Type u} [Field k] [Field M] [Algebra k M] [Field P]
 
 theorem derivation_apply_eq_zero_of_mem_adjoin [PerfectField k] (p : ℕ) [hp : Fact p.Prime] [CharP M p] (D : Derivation ℤ M M) {l : ℕ} (tb : Fin l → M) (h : ∀ i, D (tb i) = 0) :
     ∀ x ∈ IntermediateField.adjoin k (Set.range tb), D x = 0 := by
-  haveI : CharP k p := (algebraMap k M).charP (algebraMap k M).injective p
-  haveI : PerfectRing k p := PerfectField.toPerfectRing p
+  have : CharP k p := (algebraMap k M).charP (algebraMap k M).injective p
+  have : PerfectRing k p := PerfectField.toPerfectRing p
   intro x hx
   induction hx using IntermediateField.adjoin_induction with
   | mem x hx => obtain ⟨i, rfl⟩ := hx; exact h i
@@ -118,7 +118,7 @@ theorem dualDerivation_ne_zero_of_gradientCoords_ne_zero [PerfectField k] {p : �
     (hδB : ∀ j, ∀ b ∈ B, δ j b = 0) (hA : (derivationMatrix y δ).det ≠ 0) {f : M} {a : Fin m} (hla : gradientCoords y δ f a ≠ 0) :
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation (p := p) (t := Sum.elim tb y) hτ (Sum.inr a) f ≠ 0 := by
   classical
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
   set dd := fun i => Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.KaehlerDifferentialPBasis.dualDerivation (p := p) (t := Sum.elim tb y) hτ i with hdd
   have hsep : Desingularization.LogResolution.FiberSystems.IsRelativePBasis B y := ⟨l, tb, hBt, by
     rw [Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar, ringExpChar.eq M p]; exact hτ⟩
@@ -343,8 +343,8 @@ theorem isRelativePBasis_map_update_of_pow_eq [PerfectField k] (ι : M →ₐ[k]
     (htop : ι.fieldRange ⊔ IntermediateField.adjoin k {z} = ⊤) :
     Desingularization.LogResolution.FiberSystems.IsRelativePBasis (B.map ι) (Function.update (fun b => ι (y b)) a z) := by
   classical
-  haveI : ExpChar M p := ExpChar.prime hp.out
-  haveI : ExpChar M' p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M' p := ExpChar.prime hp.out
   obtain ⟨l, tb, hBt, hpb⟩ := hsep
   have hτ : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar _).1 hpb; rwa [ringExpChar.eq M p] at this

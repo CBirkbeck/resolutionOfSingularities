@@ -70,7 +70,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
   {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} {N : ℕ}
 
 theorem isRegularRing_quotient_maximalIdeal : IsRegularRing (Λ ⧸ maximalIdeal Λ) := by
-  letI : Field (Λ ⧸ maximalIdeal Λ) := Ideal.Quotient.field _
+  let : Field (Λ ⧸ maximalIdeal Λ) := Ideal.Quotient.field _
   infer_instance
 
 theorem maximalIdeal_eq_span_primeAndParameters (hB : FrobeniusLiftBase Λ p κ red s t φ) :

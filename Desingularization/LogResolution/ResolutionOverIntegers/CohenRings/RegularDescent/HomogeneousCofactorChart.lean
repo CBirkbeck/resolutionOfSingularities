@@ -55,7 +55,7 @@ theorem span_homogeneousCofactorChart_definingEquation : Ideal.span {(homogeneou
 theorem homogeneousCofactorChart_definingEquation_mem : (homogeneousCofactorChart H).definingEquation p ∈ homogeneousPiece H.toHomogeneousChartData 0 := by
   rw [mem_homogeneousPiece_iff_forall_mk_mem_weightPiece]
   intro N
-  haveI : SetLike.GradedMonoid (fun l => weightPiece (quotientCoaction H.toHomogeneousChartData N) l) :=
+  have : SetLike.GradedMonoid (fun l => weightPiece (quotientCoaction H.toHomogeneousChartData N) l) :=
     { one_mem := one_mem_weightPiece _, mul_mem := fun _ _ _ _ ha hb => mul_mem_weightPiece _ ha hb }
   have hx : Ideal.Quotient.mk (C.completionIdeal ^ N) C.monomial ∈ weightPiece (quotientCoaction H.toHomogeneousChartData N) (∑ i, C.α i • H.wt i) := by
     simp only [StrictLogChart.monomial, map_prod, map_pow]

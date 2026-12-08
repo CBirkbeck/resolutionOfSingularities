@@ -13,8 +13,8 @@ theorem deckValuesEqSameFiber_of_existsDeckExtension {k : Type u} [Field k] [Des
   refine ⟨fun δ₀ a hδ hval =>
     forallLevel_sameFiberNorm_and_norm_eq_displacementNorm hDE hST hFibersPermutedByIsometries hUU hUE K P v η n t s j hj hv hF hsj Y hS₀ δ₀ a hδ hval,
     fun a ha => ?_⟩
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Y.T.big.sph
   have hST' := hST K P v η n t s j hj hv hF hsj Y
   have hT : TaylorProperties Y := ⟨hST'.1, hST'.2.1, hST'.2.2⟩
   have hFiberPreserving : IsFiberPreservingUnderIsometries Y.S hj := hFibersPermutedByIsometries K P v η hF.vff hF.thick hv n t j hj Y.S Y.T.big hF.sep

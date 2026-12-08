@@ -7,11 +7,11 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs
 open Desingularization.SemistableReduction.UniversalPolydiscs.FrobeniusDecomposition in
 theorem hasseDerivNormAtOrigin_of_charP {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] : HasseDerivNormAtOrigin k := by
   intro j P _ _ _ β hBig hb hJ hHom
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : ExpChar P p := ExpChar.prime Fact.out
-  haveI : IsAlgClosed P := hBig.ac
-  haveI : PerfectRing P p := PerfectField.toPerfectRing p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hBig.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : ExpChar P p := ExpChar.prime Fact.out
+  have : IsAlgClosed P := hBig.ac
+  have : PerfectRing P p := PerfectField.toPerfectRing p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hBig.sph
   obtain ⟨T0, hT0, hT0b⟩ := exists_isTaylorExpansionInCoords β hb hJ
   have huniq : ∀ T, IsTaylorExpansionInCoords β T → T = T0 := fun T hT => isTaylorExpansionInCoords_unique p β hJ.1 T T0 hT hT0
   refine ⟨⟨T0, hT0, fun T hT => huniq T hT⟩, fun T hT => ?_⟩

@@ -518,9 +518,9 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
   have hUtr : ∀ P : Polynomial Ω, P ≠ 0 → (∀ i, P.coeff i ∈ E) → P.eval σ.U ≠ 0 :=
     hUC Ω w hcomp κ₀ K₀ n₀ r₀ d₀ ψ σ hK0F
   have hw : Desingularization.LogResolution.Henselization.IsTrivialOn σ.κ Ω w := fun c hc => σ.triv c (fun h => hc (Subtype.ext h))
-  haveI hfl : Algebra.EssFiniteType σ.κ σ.l := σ.vff.1
+  have hfl : Algebra.EssFiniteType σ.κ σ.l := σ.vff.1
   set K : IntermediateField σ.κ Ω := σ.l ⊔ σ.κ⟮σ.U⟯
-  haveI hfK : Algebra.EssFiniteType σ.κ K := Desingularization.LogResolution.LocalUniformizationCharts.HenselizationInvariance.essFiniteType_sup σ.vff.1 σ.U
+  have hfK : Algebra.EssFiniteType σ.κ K := Desingularization.LogResolution.LocalUniformizationCharts.HenselizationInvariance.essFiniteType_sup σ.vff.1 σ.U
   have hlK : ∀ g ∈ L, g ∈ K := fun g hg => (le_sup_left : σ.l ≤ K) hg
   have hUK : σ.U ∈ K := (le_sup_right : σ.κ⟮σ.U⟯ ≤ K) (IntermediateField.mem_adjoin_simple_self _ _)
   by_cases hD : IsDivisibleValue w L (w (σ.U - τ))

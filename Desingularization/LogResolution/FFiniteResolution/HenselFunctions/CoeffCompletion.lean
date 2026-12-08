@@ -269,7 +269,7 @@ theorem exists_tateExpansion_eq_extendToCompletion (A : Type u) [CommRing A] [Al
   set Ch := AdicCompletion J₀ (MvPolynomial (Fin e) A)
   set ι := algebraMap (MvPolynomial (Fin e) A) Ch with hι
   set Jh := J₀.map ι with hJh
-  haveI : IsAdicComplete Jh Ch := AdicCompletion.isAdicComplete_self J₀ hfg
+  have : IsAdicComplete Jh Ch := AdicCompletion.isAdicComplete_self J₀ hfg
   obtain ⟨Y, hY, hsol⟩ := AdicCompleteSolution.exists_solution_equations_of_isAdicComplete Jh ι (fun a ha => Ideal.mem_map_of_mem _ ha) P₀
   set zh : Ch := eval₂ ι (AdicCompleteSolution.valuesWithPlaceholders Jh ι P₀ Y) z with hzh
   obtain ⟨s, hs⟩ := AdicCompletion.mk_surjective J₀ (MvPolynomial (Fin e) A) zh

@@ -15,8 +15,8 @@ include hρ0 hρ1 hδ hd
 lemma isCoeffBoundedPow_supNorm_taylorThenSubstDeck_sub (N : ℕ) : ∀ f : G.O,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsCoeffBoundedPow ρ (Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (p ^ N) (taylorThenSubstDeck G hρ0 hρ1 hδ hd f - substThenTaylor G hρ0 hρ1 hδ hd f) := by
   have hp := (Fact.out : p.Prime)
-  haveI := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.charP_field G
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p := charP_of_injective_ringHom (f := (C : G.E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E))
+  have := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.charP_field G
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p := charP_of_injective_ringHom (f := (C : G.E →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E))
     (fun a b h => by simpa using congrArg (constantCoeff (σ := Fin j) (R := G.E)) h) p
   induction N with
   | zero => intro f; simpa using isCoeffBoundedPow_taylorThenSubstDeck_sub_substThenTaylor G hρ0 hρ1 hδ hd f

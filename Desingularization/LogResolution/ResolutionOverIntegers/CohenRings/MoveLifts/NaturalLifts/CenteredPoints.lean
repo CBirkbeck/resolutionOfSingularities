@@ -110,7 +110,7 @@ theorem norm_sub_lt_one_of_forall_piece (hC : UntiltFieldIsValued Vp) {ξ : Witt
     (hhom : ∀ v (x : K'), x ∈ A' → x ∈ G.pc v →
       ∃ (h₁ : x ∈ R₁) (h₂ : x ∈ R₂), untiltFieldNorm Vp ξ (η₂ ⟨x, h₂⟩ - η₁ ⟨x, h₁⟩) < 1) :
     ∀ a ∈ A', ∃ (h₁ : a ∈ R₁) (h₂ : a ∈ R₂), untiltFieldNorm Vp ξ (η₂ ⟨a, h₂⟩ - η₁ ⟨a, h₁⟩) < 1 := by
-  letI := gradedRing G A' hA'
+  let := gradedRing G A' hA'
   intro a ha
   suffices H : ∀ x : A', ∃ (h₁ : (x : K') ∈ R₁) (h₂ : (x : K') ∈ R₂),
       untiltFieldNorm Vp ξ (η₂ ⟨x, h₂⟩ - η₁ ⟨x, h₁⟩) < 1 from H ⟨a, ha⟩

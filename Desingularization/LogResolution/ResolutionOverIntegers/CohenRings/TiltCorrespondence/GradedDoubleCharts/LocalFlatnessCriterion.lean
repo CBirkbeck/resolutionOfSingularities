@@ -29,7 +29,7 @@ theorem torOneVanishes_quotient_prod_pow_of_isPartRegularSystemOfParameters {O :
     TorOneVanishes (MvPolynomial (Fin (n + 1)) κ ⧸ Ideal.span {prodXPow κ α})
       (O ⧸ Ideal.span {∏ i, x i ^ α i})
       (fun i => Ideal.Quotient.mk (Ideal.span {prodXPow κ α}) (MvPolynomial.X i)) := by
-  letI := (monomialQuotientAlgHom κ x α).toRingHom.toAlgebra
+  let := (monomialQuotientAlgHom κ x α).toRingHom.toAlgebra
   have hsmul : ∀ (p : MvPolynomial (Fin (n + 1)) κ ⧸ Ideal.span {prodXPow κ α})
       (m : O ⧸ Ideal.span {∏ i, x i ^ α i}), p • m = monomialQuotientAlgHom κ x α p * m := fun _ _ => rfl
   have h0 : α 0 - 1 + 1 = α 0 := by have := hα 0; omega

@@ -43,7 +43,7 @@ theorem card_le_of_algebraicIndependentResidues {s : ℕ} (Wb : Fin s → residu
     have e : (fun i => residue hw (W' i)) = fun i => (residueSubfield hw K).val (T i) := rfl
     rw [e, ← DFunLike.congr_fun (MvPolynomial.comp_aeval T (residueSubfield hw K).val) P]
     simp [hP]
-  haveI : FaithfulSMul k (residueSubfield hw K) :=
+  have : FaithfulSMul k (residueSubfield hw K) :=
     (faithfulSMul_iff_algebraMap_injective k _).2 (algebraMap k _).injective
   obtain ⟨f, hf, hfi⟩ := exists_algebraicIndependent_of_isAlgebraic_adjoin (Set.range Wb) T hT
     (fun i => isAlgebraic_adjoin_iff.1 (halg (T i)))

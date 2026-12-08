@@ -47,9 +47,9 @@ theorem formallyUnramified_atPrime_of_uniformizer_mem (hLC : LocalCoordinatesGen
       ((algebraMap _ (Localization.AtPrime Q)).comp (MvPolynomial.aeval (R := ℤ) zB).toRingHom).FormallyUnramified := by
   classical
   intro Q _ hπQ
-  haveI : Algebra.FiniteType kb (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁)) := (Subalgebra.fg_iff_finiteType _).1 hFG
-  letI : Algebra (IntegralCoordinateRing kb TD.r L.doubleChart.zc.n) L.CoordAlgebra := (polynomialToTorsorAlgebra p kb L.doubleChart.zc.C L.doubleChart.P.J L.doubleChart.P.componentLabel).toAlgebra
-  haveI : Algebra.FormallyUnramified (IntegralCoordinateRing kb TD.r L.doubleChart.zc.n) L.CoordAlgebra :=
+  have : Algebra.FiniteType kb (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁)) := (Subalgebra.fg_iff_finiteType _).1 hFG
+  let : Algebra (IntegralCoordinateRing kb TD.r L.doubleChart.zc.n) L.CoordAlgebra := (polynomialToTorsorAlgebra p kb L.doubleChart.zc.C L.doubleChart.P.J L.doubleChart.P.componentLabel).toAlgebra
+  have : Algebra.FormallyUnramified (IntegralCoordinateRing kb TD.r L.doubleChart.zc.n) L.CoordAlgebra :=
     (torsorAlgebraFormallyUnramified (p := p)) kb _ _ L.doubleChart.zc.C L.doubleChart.P.J _ _ L.doubleChart.P.componentLabel (le_of_eq L.hJ)
   have hcoord := ChartCoordinates.coordinates_compatible L.doubleChart
   let X : Fin TD.r → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.productChart ib β L.doubleChart.D.Rb (L.evalAt ib β H₁) := fun a => zB (Sum.inl a)

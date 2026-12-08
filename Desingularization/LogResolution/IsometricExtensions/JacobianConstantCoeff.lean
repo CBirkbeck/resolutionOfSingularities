@@ -47,14 +47,14 @@ theorem isLargeValuedField_of_isometry {k Q : Type u} [Field k] [Algebra k P] [N
     (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (i : P →+* Q) (hi : ∀ x, ‖i x‖ = ‖x‖) (hac : IsAlgClosed Q)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Q) (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : Q, ‖a‖ = r) :
     @IsLargeValuedField k Q _ _ (i.comp (algebraMap k P)).toAlgebra := by
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   obtain ⟨S, hS, hG⟩ := hP.unc
   refine ⟨hac, hsph, honto, fun c hc => ?_, ?_⟩
   · show ‖i (algebraMap k P c)‖ = 1
     rw [hi]; exact hP.triv c hc
   · let e := Equiv.Set.image i S i.injective
     refine ⟨i '' S, fun h => hS ?_, fun G hG0 => ?_⟩
-    · haveI := h.to_subtype
+    · have := h.to_subtype
       exact Set.countable_coe_iff.1 e.injective.countable
     · have hG' : MvPolynomial.rename e.symm G ≠ 0 := by
         intro h0

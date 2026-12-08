@@ -26,9 +26,9 @@ theorem exists_isConjugatePair_taylor_of_isFiberSystem [Desingularization.Perfec
       Desingularization.NonarchimedeanAnalysis.Polydisc.IsConjugatePair g τ (fun m => map ((ξ.comp G.ψ).comp (algebraMap P G.O)) (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
         (fun m => map ξ (G.taylor (G.ψ (β m)))) ∅ ∅ := by
   classical
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hac : IsAlgClosed P := hP.ac
-  letI : Algebra k G.E := ((G.ψ.comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
+  let : Algebra k G.E := ((G.ψ.comp (algebraMap P G.O)).comp (algebraMap k P)).toAlgebra
   have hψC : ∀ x : P, ‖G.ψ (algebraMap P G.O x)‖ = ‖x‖ := by
     intro x
     rw [G.iso]
@@ -39,7 +39,7 @@ theorem exists_isConjugatePair_taylor_of_isFiberSystem [Desingularization.Perfec
     rw [hψC]; exact hP.triv c hc
   obtain ⟨Q, _, _, _, ξA, hQ, hξA, hcard⟩ :=
     hBE G.E htriv (max Cardinal.aleph0 (Cardinal.mk L))
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
   set ξ : G.E →+* Q := (ξA : G.E →+* Q) with hξdef
   have hξ : ∀ x, ‖ξ x‖ = ‖x‖ := hξA
   have hξk : ∀ c : k, ξ (G.ψ (algebraMap P G.O (algebraMap k P c))) = algebraMap k Q c :=

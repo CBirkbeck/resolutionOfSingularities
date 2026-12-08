@@ -19,7 +19,7 @@ theorem exists_preservesNormsOn_thirdChart_mem_centerRing (hB : IsLargeHahnField
     ∃ H : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b), ∀ c ϑ, IsSpecialisationAt Z j c ϑ → PreservesNormsOn Z H ϑ → ∀ C' : ValuationChart (normValuation Ω) ϑ.fieldRange,
       IsImageCenterChart Z H₀ ϑ C' → ∀ (b : centerSubring X.C₃) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b), (f : Ω) = ((b : K) : Ω) → ϑ f ∈ C'.R := by
   classical
-  haveI := hk
+  have := hk
   obtain ⟨B, hB1, hRB⟩ := X.thirdChart_isCenterOfFiniteType
   obtain ⟨s, hs⟩ := hB1.1.2.2
   have hBR : ∀ g ∈ B, g ∈ X.C₃.R := fun g hg => by

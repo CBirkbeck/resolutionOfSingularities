@@ -15,10 +15,10 @@ theorem exists_evalAt_map_eq_of_isIntegral (T : E →+* H) (hT : ∀ x, ‖T x�
     (z : Fin j → H) (hz : ∀ m, @IsIntegral E H _ _ T.toAlgebra (z m)) :
     ∃ z' : Fin j → Q, (∀ m, ‖z' m‖ = ‖z m‖) ∧ ∀ (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E) (c : E),
       HasSum (fun I => T (coeff I f) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval z I) (T c) → Desingularization.NonarchimedeanAnalysis.evalTsum z' (map ξ f) = ξ c := by
-  letI : Algebra E H := T.toAlgebra
-  letI : Algebra E Q := ξ.toAlgebra
+  let : Algebra E H := T.toAlgebra
+  let : Algebra E Q := ξ.toAlgebra
   set K := IntermediateField.adjoin E (Set.range z)
-  haveI : Algebra.IsAlgebraic E K :=
+  have : Algebra.IsAlgebraic E K :=
     IntermediateField.isAlgebraic_adjoin (fun x ⟨m, hm⟩ => hm ▸ hz m)
   let κ : K →ₐ[E] Q := IsAlgClosed.lift
   have hK : ∀ c : E, ‖algebraMap E K c‖ = ‖c‖ := fun c => hT c

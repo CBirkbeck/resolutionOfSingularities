@@ -32,8 +32,8 @@ theorem isAdmissibleIdeal_of_isCosupportedIn (F : EquivariantBoundaryVariety Λ 
 omit [FaithfulSMul Λ K] in
 theorem eq_of_idealNorm_eq {F : EquivariantBoundaryVariety Λ K 0} (h : NormSphereGermAxioms F) {w w' : NormSphere F}
     (H : ∀ J, IsCoherentIdeal F.X J → IsCosupportedIn F.X J F.π → idealNorm F.X J w.1 = idealNorm F.X J w'.1) : w = w' := by
-  letI : TopologicalSpace (NormSphere F) := NormSphere.topology F
-  haveI : T2Space (NormSphere F) := h.2.1
+  let : TopologicalSpace (NormSphere F) := NormSphere.topology F
+  have : T2Space (NormSphere F) := h.2.1
   have e1 : ∀ x : NormSphere F, @nhds (NormSphere F) (NormSphere.topology F) x = Filter.comap (fun y : NormSphere F => (y.1 : LocalSeminorm Λ K)) (@nhds (LocalSeminorm Λ K) F.topology x.1) :=
     fun x => @nhds_induced _ _ F.topology _ _
   have e2 : ∀ x : LocalSeminorm Λ K, @nhds (LocalSeminorm Λ K) F.topology x =

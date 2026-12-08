@@ -9,7 +9,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPr
 theorem existsCanonicalLiftInBoundaryTube (p : ℕ) [Fact p.Prime] (Λ kb : Type u) [CommRing Λ] [IsLocalRing Λ] [Field kb] [CharP kb p] [Desingularization.LogResolution.FFiniteCharPos kb] :
     TiltIdealCorrespondence.ExistsCanonicalLiftInBoundaryTube p Λ kb := by
   intro O _ _ _ Vp red m t KV _ _ _ j F eqv V Tv r₀ om hstd yy P P' τ hPz h1 h3 _hk
-  haveI : FaithfulSMul Λ yy.tiltData.Kh := by
+  have : FaithfulSMul Λ yy.tiltData.Kh := by
     rw [faithfulSMul_iff_algebraMap_injective]
     have e : algebraMap Λ yy.tiltData.Kh = (yy.tiltData.ι : KV →+* yy.tiltData.Kh).comp (algebraMap Λ KV) := by
       ext a; simp

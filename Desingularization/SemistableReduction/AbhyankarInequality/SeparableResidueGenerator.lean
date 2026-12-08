@@ -52,8 +52,8 @@ theorem essFiniteType_residueSubfield (hw : IsTrivialOnBase k Ω w) {R S : ℕ} 
       apply Subtype.ext
       simpa [Algebra.smul_def] using hlt) i0
     exact hres _ hi0 (congrArg Subtype.val this)
-  haveI : Module.Free E₀ κ₁ := Module.Free.of_divisionRing _ _
-  haveI : FiniteDimensional E₀ κ₁ := Module.rank_lt_aleph0_iff.1
+  have : Module.Free E₀ κ₁ := Module.Free.of_divisionRing _ _
+  have : FiniteDimensional E₀ κ₁ := Module.rank_lt_aleph0_iff.1
     (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0 (n := D)))
   set b := Module.finBasis E₀ κ₁
   set t : Finset (ResidueField hw) := Finset.univ.image Wb ∪ Finset.univ.image (fun i => ((b i : κ₁) : ResidueField hw))
@@ -90,9 +90,9 @@ theorem exists_separable_generator_residueSubfield (hw : IsTrivialOnBase k Ω w)
     · rintro ⟨i, rfl⟩; exact (e i).2
     · intro hz; exact ⟨e.symm ⟨z, hz⟩, by simp⟩
   set E' := adjoin k (s : Set (residueSubfield hw K))
-  haveI : Algebra.EssFiniteType E' (residueSubfield hw K) := Algebra.EssFiniteType.of_comp k E' (residueSubfield hw K)
-  haveI : Algebra.IsAlgebraic E' (residueSubfield hw K) := Algebra.IsSeparable.isAlgebraic _ _
-  haveI : FiniteDimensional E' (residueSubfield hw K) := Algebra.finite_of_essFiniteType_of_isAlgebraic
+  have : Algebra.EssFiniteType E' (residueSubfield hw K) := Algebra.EssFiniteType.of_comp k E' (residueSubfield hw K)
+  have : Algebra.IsAlgebraic E' (residueSubfield hw K) := Algebra.IsSeparable.isAlgebraic _ _
+  have : FiniteDimensional E' (residueSubfield hw K) := Algebra.finite_of_essFiniteType_of_isAlgebraic
   obtain ⟨α, hα⟩ := Field.exists_primitive_element E' (residueSubfield hw K)
   refine ⟨s.card, fun i => (e i : residueSubfield hw K), α, hs.1.comp e e.injective, ?_, fun y => ?_,
     fun y => ?_⟩

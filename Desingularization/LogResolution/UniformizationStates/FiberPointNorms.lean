@@ -25,7 +25,7 @@ theorem exists_isometric_factorization_fractionRing {S : Type u} [NormedField S]
     intro t
     simp only [θ, toResidueField, RingHom.comp_apply, IsFractionRing.lift_algebraMap, φb, Ideal.Quotient.lift_mk]
   refine ⟨θ, hθι, fun q => ?_⟩
-  letI := instNormedFieldFractionField hx
+  let := instNormedFieldFractionField hx
   obtain ⟨a, b, -, rfl⟩ := exists_eq_toResidueField_div hx q
   rw [← norm_eq_fractionFieldValue, map_div₀, hθι, hθι, norm_div, norm_div, hφ, hφ, norm_toResidueField, norm_toResidueField]
 
@@ -57,10 +57,10 @@ theorem exists_eq_norm_of_isFiberPoints (hx : x ∈ tensorSpectrum C B N') (hP :
     (hy : y ∈ tensorSpectrum C K N') (hyx : restrictTensor C B K N' y = x) : ∃ j, y = fun t => ‖φ j t‖ := by
   have hx' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx
   have hy' := isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hy
-  letI := instNormedFieldFractionField hx'
-  haveI := instIsUltrametricDistFractionField hx'
-  letI := instNormedFieldFractionField hy'
-  haveI := instIsUltrametricDistFractionField hy'
+  let := instNormedFieldFractionField hx'
+  have := instIsUltrametricDistFractionField hx'
+  let := instNormedFieldFractionField hy'
+  have := instIsUltrametricDistFractionField hy'
   obtain ⟨g₂, hg₂ι, hg₂⟩ := exists_isometric_factorization_fractionRing hx' ψ hP.hψ
   obtain ⟨g₁, hg₁ι, hg₁⟩ := exists_isometric_factorization_fractionRing hx' ((toResidueField hy').comp (tensorInclusion C N').toRingHom) (fun r => by
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, norm_toResidueField]

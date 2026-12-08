@@ -30,7 +30,7 @@ theorem eq_of_dominates_of_standingHypotheses {F₀ : InvertibleBoundaryVariety 
     obtain ⟨A, hAc, hRA, -⟩ := hVM.2 R hR
     exact LiftSpecialization.mem_of_isIntegral_of_mem_spec hAc hRA hx
   intro R hR R' hR' O' hO d d'
-  haveI : IsLocalRing O' := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
+  have : IsLocalRing O' := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     by_cases h0 : (a : K') = 0
     · right; rw [show a = 0 from Subtype.ext h0, sub_zero]; exact isUnit_one
     by_cases h1 : 1 - (a : K') = 0
@@ -51,7 +51,7 @@ theorem untiltIdealNorm_eq_of_isCenter_of_seminorm_eq (hCy : UntiltFieldIsValued
     (hJR : J R = spanIn R {g}) (he : Q.seminorm g = P.seminorm g) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J Q = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J P := by
   have key : ∀ T : UntiltPoint Vp k K' tt, IsCenter T R → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V J T = T.seminorm g := fun T hT => by
     have uT : ∀ R' ∈ V, IsCenter T R' → R' = R := fun R' hR' hc => by
-      haveI := LiftSpecialization.isLocalRing_unitBall hCy T
+      have := LiftSpecialization.isLocalRing_unitBall hCy T
       let L : LocalSubring K' := ⟨(LiftSpecialization.unitBall hCy T).toSubring⟩
       obtain ⟨B, hle, hloc⟩ := L.exists_le_valuationSubring
       let O' : Subalgebra k K' := { B.toSubring with algebraMap_mem' := fun r => hle ((LiftSpecialization.unitBall hCy T).algebraMap_mem r) }

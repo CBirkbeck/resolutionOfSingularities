@@ -460,7 +460,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
   have hBlim' : ∀ s, 1 < s → ∃ k₀, ∀ k, k₀ ≤ k → WeightedClose c ((mmK k).map φ) B s := hBlim
 
   obtain ⟨MT, _, _, _, ι, πT, hιn, hπTn, hGT, hdensT⟩ := hGaussSectionExt M
-  letI : Algebra M MT := ι.toAlgebra
+  let : Algebra M MT := ι.toAlgebra
   have : CharP MT p := charP_of_injective_algebraMap ι.injective p
   let ψ : K₂ →+* MT := ι.comp φ
   have hψ : ∀ x, ‖ψ x‖ = ‖x‖ := fun x => by
@@ -668,7 +668,7 @@ theorem exists_lowerTriangular_isFrameDistLE_diagonal_mul (hUnitriangularApprox 
       have : (fun s => K1T.subtype (z1 s)) = zT := funext hz1c
       rw [this]; exact hzT')
   have : CharP S p := by
-    letI : Algebra MT S := g'.toAlgebra
+    let : Algebra MT S := g'.toAlgebra
     exact charP_of_injective_algebraMap g'.injective p
   have hcp : ∀ y : K1T, f' (f y) = g' (y : MT) := fun y => RingHom.congr_fun hcomp y
   have hfgk : ∀ k : K₂, f' (k : E) = g' (ψ k) := fun k => by

@@ -50,7 +50,7 @@ lemma exists_fstHom_eq_of_maximal {A : Subfield E₁} {G : Subring (E₁ × E₂
     (hval : ∀ b ∈ A, b ≠ 0 → ∃ y : E₂, ‖y‖ = ‖b‖)
     (hres : ∀ u ∈ A, ‖u‖ = 1 → ∃ c : G, ‖u - fstHom G c‖ < 1) (b : E₁) (hb : b ∈ A) :
     ∃ c : G, fstHom G c = b := by
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   by_contra hne
   push Not at hne
   refine false_of_maximal_of_no_best_approximation hG hS hroot b hb fun c => ?_

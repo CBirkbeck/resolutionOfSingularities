@@ -31,8 +31,8 @@ lemma evalTsum_rename_equiv {ι κ : Type} (e : ι ≃ κ) (c : κ → Q) (f : M
 
 omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma evalTsum_X {σ : Type} [Finite σ] (a : σ → Q) (m : σ) : Desingularization.NonarchimedeanAnalysis.evalTsum a (X m : MvPowerSeries σ Q) = a m := by
-  haveI := Fintype.ofFinite σ
-  letI : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
+  have := Fintype.ofFinite σ
+  let : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X a m
 
 omit [CompleteSpace Q] in
@@ -45,8 +45,8 @@ theorem evalTsum_subst {ι σ : Type} [Fintype ι] [Finite σ] {a : ι → MvPow
     {f : MvPowerSeries ι Q} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum b (subst a f) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun i => Desingularization.NonarchimedeanAnalysis.evalTsum b (a i)) f := by
   classical
-  haveI := Fintype.ofFinite σ
-  letI : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
+  have := Fintype.ofFinite σ
+  let : LinearOrder σ := LinearOrder.lift' (Fintype.equivFin σ) (Fintype.equivFin σ).injective
   set e := Fintype.equivFin ι
   have hX : HasSubst (X ∘ e : ι → MvPowerSeries (Fin (Fintype.card ι)) Q) := HasSubst.X_comp _
   have ha' : ∀ i, constantCoeff ((a ∘ e.symm) i) = 0 := fun i => ha0 _

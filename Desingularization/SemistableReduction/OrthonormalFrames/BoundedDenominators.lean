@@ -41,7 +41,7 @@ theorem mem_tateClosure_of_mul_pow_mem (hP3 : UniversalPolydiscs.MemClosurePolyn
     (hnorm : ∀ r : ℝ, 0 ≤ r → ∃ x ∈ P, ‖x‖ = r) {Pc : Subfield H}
     (hPc : (Pc : Set H) = closure (adjoinSubfield P w : Set H)) {x c : H} (hx : x ∈ Pc)
     (hc : c ∈ tateClosure P w) (hc0 : c ≠ 0) (hcx : ∀ n : ℕ, c * x ^ n ∈ tateClosure P w) : x ∈ tateClosure P w := by
-  letI := normedAlgebraSubfield P
+  let := normedAlgebraSubfield P
   have hR : x ∈ boundedDenominators P w Pc hPc := ⟨hx, c, hc, hc0, hcx⟩
   have hcl : x ∈ closure (IntermediateField.adjoin P (Set.range w) : Set H) := by
     have h1 : (adjoinSubfield P w : Set H) ⊆ (IntermediateField.adjoin P (Set.range w) : Set H) := by

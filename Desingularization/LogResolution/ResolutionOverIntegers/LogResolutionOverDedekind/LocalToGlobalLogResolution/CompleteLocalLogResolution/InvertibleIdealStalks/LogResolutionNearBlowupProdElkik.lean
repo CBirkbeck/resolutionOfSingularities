@@ -69,7 +69,7 @@ theorem hasLogResolutionNearOfBlowupProdElkik (hD : ExistsJacobianDvdOfSpanEq.{u
       rw [RingHom.comp_apply, RingHom.comp_apply, ← map_pow]
       exact h1.trans (by rw [map_pow]; exact hg')) hZ
   have : IsNoetherianRing (Localization.Away a) := by
-    letI := (lam.comp β).toAlgebra
+    let := (lam.comp β).toAlgebra
     exact Algebra.FiniteType.isNoetherianRing B _ (h := hL₂.ft)
   have hZ' := hO _ _ (Fin c) _ (hL₂.map_mem_nonZeroDivisors_of_mem_nonZeroDivisors hπ) hZ₁
   let j : Spec (CommRingCat.of (Localization.Away a)) ⟶ Y₁ :=

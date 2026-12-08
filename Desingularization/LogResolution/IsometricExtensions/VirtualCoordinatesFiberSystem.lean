@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.FiberSystems
 
 theorem virtualCoordinatesIsFiberSystem {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] : VirtualCoordinatesIsFiberSystem k p := by
   intro L P _ _ _ _ _ n η Φ hVC _hSm
-  haveI : CharP L p := TwistedDerivationPBasis.charP_of_algebra p k L
+  have : CharP L p := TwistedDerivationPBasis.charP_of_algebra p k L
   refine ⟨?_, ?_⟩
   · intro t ht
     exact TwistedDerivationPBasis.isFiberSystem_of_isVirtualCoordinates_of_isPBasis p hVC t t (TwistedDerivationPBasis.isPBasis_char_of_isPBasis p ht)

@@ -85,7 +85,7 @@ open Desingularization.SemistableReduction.EquivariantActions.TranslatedPoint De
 
 theorem existsGoodRadius : ExistsGoodRadius.{u} := by
   intro k κ _ _ _ _ _ p _ _ hinf K hValuedFunctionField hLocalMonomialization hFull C j
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hw : ImmediateExtensions.IsTrivialOnBase k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) := fun c hc => normValuation_eq_one_iff.2 (norm_algebraMap_realHahnSeries_eq_one c hc)
   have htriv : ∀ c : k, ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1 := fun c => by
     by_cases hc : c = 0

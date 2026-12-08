@@ -174,11 +174,11 @@ noncomputable def dataOfChart (S : CoordinateChart p w κ l) (κ₀ : Subfield �
   res := hres
   reg := isRegularLocalRing_chartSubalgebra S
   eft := essFiniteType_chartSubalgebra S
-  dom := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact valuation_le_one_and_mem_maximalIdeal_iff S
-  rsp := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact span_coords_eq_maximalIdeal_and_ringKrullDim_eq S
+  dom := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact valuation_le_one_and_mem_maximalIdeal_iff S
+  rsp := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact span_coords_eq_maximalIdeal_and_ringKrullDim_eq S
   s := S.s
   W k := chartRingEquivImage p S (S.W k)
-  resP := by letI := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact isPBasis_residue_residueCoord S
+  resP := by let := (isRegularLocalRing_chartSubalgebra S).toIsLocalRing; exact isPBasis_residue_residueCoord S
   rpos := hr
   val := multiplicativelyIndependentValues_boundaryCoord S
   inv := hinv

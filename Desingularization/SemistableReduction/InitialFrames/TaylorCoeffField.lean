@@ -97,7 +97,7 @@ theorem exists_isometric_conj_taylor [CharP P p] (hBig : Desingularization.Nonar
         rw [hTu, map_add]
       rw [hT₀u, map_add, map_C, map_X, h2, hTu, map_add, map_add, G.taylor_coordinate, h1, map_add]
       abel
-  letI : Algebra k G.E := (G.ψ.comp ((algebraMap P G.O).comp (algebraMap k P))).toAlgebra
+  let : Algebra k G.E := (G.ψ.comp ((algebraMap P G.O).comp (algebraMap k P))).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k G.E c‖ = 1 := fun c hc0 => by
     show ‖G.ψ (algebraMap P G.O (algebraMap k P c))‖ = 1
     rw [G.iso, hAlgC, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]

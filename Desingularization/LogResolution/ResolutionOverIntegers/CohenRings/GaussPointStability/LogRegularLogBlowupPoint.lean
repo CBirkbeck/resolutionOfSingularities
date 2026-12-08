@@ -184,7 +184,7 @@ theorem weightedSumModelLocallyEquivalent_of_isLogRegularOfLogBlowupPoint (hB : 
     (hV : VarietyProperties k) (hlb : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogRegularNeighborhood.IsLogRegularOfLogBlowupPoint k t) (hGO : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularLocusOpen k t) [FaithfulSMul k K] {V : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.PerfectCompleteValuation p O}
     {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : CubeTower B.F} (h : BaseGermAxioms V t B T) (hsc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.BoundaryContainsParameters B.F t) : StableModelGluing.WeightedSumModelLocallyEquivalent V t B T := by
   intro i B₁ B₂ α β hB₁ hB₂ hα hβ
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.DescentUnitLocus.faithfulSMul_field T i
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.EquivariantSlice.DescentUnitLocus.faithfulSMul_field T i
   have q : ∀ {J}, IsStableOnCube V t B T i J → (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X J := fun hJ => ⟨hJ.1, hJ.2.1, hJ.2.2.1⟩
   have hπq : IsCoherentIdeal (T.X' i).F.X (pullback (T.X' i).F.X (T.X' i).F.π) := (hM.var (hM.self (T.X' i).F).1).2.2.2.1.1
   obtain ⟨M₁, hM₁⟩ := hIs.pow_le (T.X' i).F.var hB₁.1 hπq hB₁.2.2.1

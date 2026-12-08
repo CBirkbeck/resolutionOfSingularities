@@ -66,11 +66,11 @@ theorem comap_map_toQuotient : (q.map fch.ι).comap fch.ι = q := by
   exact h
 
 theorem height_map_toQuotient [IsNoetherianRing A] : (q.map fch.ι).height = q.height := by
-  letI := fch.ι.toAlgebra
-  haveI := flat_quotient_definingEquation fch hxι
-  haveI := C.noeth
-  haveI := isPrime_map_toQuotient fch hxι q hxq
-  haveI : (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}))).LiesOver q :=
+  let := fch.ι.toAlgebra
+  have := flat_quotient_definingEquation fch hxι
+  have := C.noeth
+  have := isPrime_map_toQuotient fch hxι q hxq
+  have : (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}))).LiesOver q :=
     ⟨(comap_map_toQuotient fch hxι q hxq).symm⟩
   have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown q
     (q.map (algebraMap A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C})))

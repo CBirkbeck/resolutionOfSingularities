@@ -63,7 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hS2a : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianConditionAllLevels k p κ red sb tt φb) (hAsm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTowerRegularityHypotheses k p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.InterpolatingStableIdealExistsAll k p κ red sb tt φb := by
   intro hR K _ _ _ O _ _ _ V B T hA hGV hB
   obtain ⟨hAC, hBoundedSeminormsArePullbacks, -, -, hBig⟩ := id hGV
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨hB.2.1⟩
   have hg := hAsm hR K O V B T hA hGV hB
   exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.monomialComparison_all V T hM hR hA hAC hBoundedSeminormsArePullbacks (fun i => hBig i (T.Kf i) (T.X' i)) hg.1 (h3 hR K O V B T hA hGV hB)
     (h4 hR K O V B T hA hGV hB) (hCubeInterpIdeal hR K O V B T hA hGV hB) (hG2 hR K O V B T hA hGV hB)

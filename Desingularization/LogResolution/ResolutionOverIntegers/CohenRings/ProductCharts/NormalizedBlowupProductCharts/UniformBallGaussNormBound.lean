@@ -64,7 +64,7 @@ universe u
 
 theorem uniformBallGaussNormBound_of_taylorMapPreservesMonomialDivisors (kb : Type u) [Field kb] (hTaylorMapPreservesMonomialDivisors : Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LogCharts.TaylorMapPreservesMonomialDivisors kb) : UniformBallGaussNormBound kb := by
   intro p _ O _ _ _ _ Vp K _ _ π R C τT z ζ hpt h0 hT hco hzζ hc hπR hmz hϖ
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap kb K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap kb K).injective p
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormEqSupOpenMoves.isDomain Vp
   refine ⟨fun ψ hψ f => ?_, fun f c hbd => ?_⟩
   · obtain ⟨ev, hev⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormEqSupOpenMoves.exists_isPowerSeriesEval Vp _ (v_evalPointFin_lt_one Vp C hzζ hc ψ hψ hmz hπR)

@@ -50,7 +50,7 @@ theorem exists_ringHom_comp_eq_of_localization {Bp R L : Type*} [CommRing Bp] [C
     (hinj : Function.Injective ψ) (g : Bp) (hgu : IsUnit (ψ g))
     (hsurj : ∀ z : R, ∃ (F : Bp) (k : ℕ), z * ψ g ^ k = ψ F) (Φ : Bp →+* L) (hΦg : Φ g ≠ 0) :
     ∃ η : R →+* L, η.comp ψ = Φ := by
-  letI : Algebra Bp R := ψ.toAlgebra
+  let : Algebra Bp R := ψ.toAlgebra
   have hloc : IsLocalization (Submonoid.powers g) R := by
     refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
     · rintro ⟨y, k, rfl⟩

@@ -25,7 +25,7 @@ lemma exists_mem_coeffField_norm_eq_forall_exists_pow_eq (T : TangentSetting p �
   exact ⟨y, T.le₁ hy, hye⟩
 
 lemma isClosed_coeffField (T : TangentSetting p η n n' j) : IsClosed (T.K' : Set P) := by
-  haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+  have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
   exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed
 
 end

@@ -27,7 +27,7 @@ theorem exists_isNormalAffineChart_of_isBlowupModel {k K : Type u} [CommRing k] 
   obtain ⟨normalChart, hA0, hRA0, hA0U⟩ := hU.2 R hRU
   have hRpt : IsChartPoint R := ⟨normalChart, hA0, hRA0⟩
   have hloc : IsLocalSubalgebra R := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hRpt).1
-  haveI : IsLocalRing R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 hloc
+  have : IsLocalRing R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_iff.1 hloc
   obtain ⟨R0, hR0, hdom⟩ : ∃ R0 ∈ F.X, Dominates R R0 := by
     obtain ⟨J, -, hWe⟩ := hW
     have h' := hU.1 hRU
@@ -68,9 +68,9 @@ theorem exists_isNormalAffineChart_of_isBlowupModel {k K : Type u} [CommRing k] 
   obtain ⟨-, -, -, hAft⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isNoetherianRing_and_isIntegrallyClosed_of_isNormalAffineChart hA
   have hAR : A ≤ R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hRA
   obtain ⟨q, hq, hqU, -, hqloc⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.exists_isPrime_eq_localizationAt_of_mem_spec hAR hRA
-  letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-  haveI := hq
-  haveI := hqloc
+  let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  have := hq
+  have := hqloc
   let xA : Fin r → A := fun i => ⟨x i, hTA (Or.inl ⟨i, rfl⟩)⟩
   let g1A : A := ⟨g1, hTA (Or.inr rfl)⟩
   have hxR : (fun i => algebraMap A R (xA i)) = x := funext fun i => Subtype.ext rfl
@@ -99,8 +99,8 @@ theorem exists_isNormalAffineChart_of_isBlowupModel {k K : Type u} [CommRing k] 
   have h0 : (h : K) ≠ 0 := hhU.2.1
   have hRA' : R ∈ spec (away A (h : K)) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_away_of_isUnitIn h.2 h0 hRA hhU
   have hA' : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart (away A (h : K)) := (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isNormalAffineChart_away hA h.2 h0).1
-  letI : Algebra A (away A (h : K)) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A (h : K))).toRingHom.toAlgebra
-  haveI : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
+  let : Algebra A (away A (h : K)) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.le_away A (h : K))).toRingHom.toAlgebra
+  have : IsLocalization.Away h (away A (h : K)) := isLocalization_away h.2 h0
   obtain ⟨n, α', tA, g, Rb, i1, i2, i3, tb, eb, hxm, hpg', hreg, htb, heb, hgg, ρ, hρ, hρinj⟩ := hBall (away A (h : K))
   have hsp : ∀ R' ∈ spec (away A (h : K)), R' ∈ spec (away normalChart hc) := fun R' hR' =>
     hspA R' (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.mem_spec_and_isUnitIn_of_mem_spec_away h.2 h0 hR').1
@@ -121,8 +121,8 @@ theorem exists_isNormalAffineChart_of_isBlowupModel {k K : Type u} [CommRing k] 
     apply h1
     rw [hpi, ← hcoe, h1']
     exact mem_spanIn_singleton.2 ⟨1, one_mem _, by simp⟩
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  haveI : IsNoetherianRing R := IsLocalization.isNoetherianRing q.primeCompl R inferInstance
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing R := IsLocalization.isNoetherianRing q.primeCompl R inferInstance
   have hxmR : ∀ i, (x i : R) ∈ maximalIdeal R := fun i => by
     have h3 : (x i : R) ∈ (Ideal.span (Set.range x) : Set R) := Ideal.subset_span ⟨i, rfl⟩
     rw [hnon] at h3; exact h3

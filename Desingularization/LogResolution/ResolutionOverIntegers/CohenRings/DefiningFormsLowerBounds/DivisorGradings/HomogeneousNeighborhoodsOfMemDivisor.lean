@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hVL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.ExistsNormalChartInSncLocus Λ p κ red s t φ) (hCS : MemDivisorOfHomogeneousPart Λ p κ red s t φ) : HomogeneousBasicOpenNeighborhoods Λ p κ red s t φ := by
   classical
   intro hmb
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb; haveI := hmb.isDomain; haveI := hmb.isNoetherianRing_of_frobeniusLiftBase; haveI := hmb.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb; have := hmb.isDomain; have := hmb.isNoetherianRing_of_frobeniusLiftBase; have := hmb.charZero
   intro hJ D P A hAc hAinv hAVL hAη R' hR'X hR'B
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   obtain ⟨f, hfB, hfu, -, hfX⟩ := hVL hmb hJ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.finiteNormalization_of_frobeniusLiftBase hmb) D P A hAc hAVL hAη R' hR'X hR'B

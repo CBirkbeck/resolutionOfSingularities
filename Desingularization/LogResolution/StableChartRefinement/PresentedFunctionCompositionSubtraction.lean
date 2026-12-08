@@ -43,7 +43,7 @@ theorem eq_of_eq_at_restrictPoint (j : 𝒜.ι) {P : K →ₐ[k] F} (hP : IsIsom
     (h0 : f (restrictPoint P (𝒜.R j)) = g (restrictPoint P (𝒜.R j)))
     (π : 𝒜.R j →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible (valuationLtOneIdeal v (𝒜.R j) (𝒜.R_le j)) π) : f π = g π := by
   obtain ⟨p, hp, hc, hT⟩ := exists_prime_isThickPBasisRing_chartRing 𝒜
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have h := (presentedFunction_identityPrinciple p K F v (𝒜.R j) (groundIn 𝒜.gr (𝒜.R j)) _ _ (hT j) (P : K →+* F) hP).1
     (valuationLtOneIdeal v (𝒜.R j) (𝒜.R_le j)) (fun r => Iff.rfl) (fun π => f π + -g π) ⟨_, isPresentedFunctionWithResidue_sub hf hg⟩
     (by change f (restrictPoint P (𝒜.R j)) + -g (restrictPoint P (𝒜.R j)) = 0; simp [h0]) π hπ

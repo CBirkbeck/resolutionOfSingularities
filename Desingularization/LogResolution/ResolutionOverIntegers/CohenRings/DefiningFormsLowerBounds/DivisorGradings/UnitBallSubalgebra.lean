@@ -33,7 +33,7 @@ theorem valuation_add_le_max (hCy : UntiltFieldIsValued V) (P : Desingularizatio
   simpa using h'
 
 theorem valuation_one (hCy : UntiltFieldIsValued V) (P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K t) : P.seminorm 1 = 1 := by
-  haveI := (hCy P.ξ P.dist).2.1
+  have := (hCy P.ξ P.dist).2.1
   have h1 : P.seminorm 1 = P.seminorm 1 * P.seminorm 1 := by
     rw [← valuation_mul hCy P P.R.one_mem P.R.one_mem, one_mul]
   have h0 : P.seminorm 1 ≠ 0 := by

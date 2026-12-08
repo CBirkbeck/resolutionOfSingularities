@@ -117,7 +117,7 @@ theorem isIntegrallyClosed_polynomialFractionRing {hT : Transcendental K T} [IsI
 
 theorem isFractionRing_polynomialFractionRing {hT : Transcendental K T} [IsLocalRing w.R] [IsFractionRing w.R K] (hTK : IntermediateField.adjoin K {T} = ⊤) :
     IsFractionRing (polynomialFractionRing w T ψ W hT) K' := by
-  haveI : FaithfulSMul (polynomialFractionRing w T ψ W hT) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
+  have : FaithfulSMul (polynomialFractionRing w T ψ W hT) K' := ⟨fun {a b} h => Subtype.ext (by simpa using h 1)⟩
   refine IsFractionRing.of_field _ _ (fun z => ?_)
   have hz : z ∈ IntermediateField.adjoin K {T} := by rw [hTK]; exact IntermediateField.mem_top
   obtain ⟨r, s, rfl⟩ := (IntermediateField.mem_adjoin_simple_iff K z).1 hz

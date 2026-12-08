@@ -25,7 +25,7 @@ theorem exists_frame_matrixDistLe_one (hMI : ExistsMaximalImmediateExtension.{u}
     (happ : ∀ ρ : ℝ, 1 < ρ → ∃ M', IsLowerTriangularWithDiagIn (Kc ⊔ Subfield.closure {θ}) (fun a => T (F.M a a)) M' ∧
       MatrixDistLe M' (F.M.map T) ρ) :
     ∃ M', IsLowerTriangularWithDiagIn (Kc ⊔ Subfield.closure {θ}) (fun a => T (F.M a a)) M' ∧ MatrixDistLe M' (F.M.map T) 1 := by
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   set K1 := Kc ⊔ Subfield.closure {θ} with hK1def
   have hvals := exists_norm_eq_with_pPowRoots F T hT K'' hP
   have hK''c : ∀ x ∈ K'', x ∈ Kc := fun x hx => by
@@ -50,12 +50,12 @@ theorem exists_frame_matrixDistLe_one (hMI : ExistsMaximalImmediateExtension.{u}
   have hz1 := hPB.2.1 Kb Kc K1 (j + e) z hKc1 hz hzc hsep1
   let z1 : Fin (j + e) → K1 := fun i => ⟨z i, hKc1 (z i).2⟩
   have hzS1 : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (z1 ∘ finSumFinEquiv) := orthoPBasis_comp_equiv finSumFinEquiv z1 hz1
-  haveI : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
+  have : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
   obtain ⟨M1, _, _, _, hsphM, himm⟩ := hMI K1
   let f : K1 →+* M1 := algebraMap K1 M1
   have hf : ∀ x, ‖f x‖ = ‖x‖ := fun x => norm_algebraMap' M1 x
-  haveI : CharP M1 p := charP_of_injective_ringHom f.injective p
-  haveI : CompleteSpace M1 := completeSpace_of_sphericallyComplete hsphM
+  have : CharP M1 p := charP_of_injective_ringHom f.injective p
+  have : CompleteSpace M1 := completeSpace_of_sphericallyComplete hsphM
   have hzM := hPB.2.2.2 K1 M1 f (Fin (j + e)) z1 hf hz1 hsphM himm
   have hzSM := hPB.2.2.2 K1 M1 f (Fin j ⊕ Fin e) (z1 ∘ finSumFinEquiv) hf hzS1 hsphM himm
   have hclo := isClosed_range_of_isometry hcl1 hf

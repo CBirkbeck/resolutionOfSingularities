@@ -9,16 +9,16 @@ universe w
 
 theorem boundaryKrullDimFormula : BoundaryKrullDimFormula.{w} := by
   intro p _ r c Q S _ T z _ h
-  letI := algebraMonoidAlgebra T.toToricFPair
-  letI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPolynomialReduction.toricPolynomialEval T.toToricFPair).toAlgebra
-  haveI := isScalarTower_toricPolynomialEval T.toToricFPair
-  haveI := T.noeth
-  haveI : IsNoetherianRing ULiftInt.{w} := isNoetherianRing_uLiftInt
-  haveI : IsDomain ULiftInt.{w} := isDomain_uLiftInt
+  let := algebraMonoidAlgebra T.toToricFPair
+  let := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPolynomialReduction.toricPolynomialEval T.toToricFPair).toAlgebra
+  have := isScalarTower_toricPolynomialEval T.toToricFPair
+  have := T.noeth
+  have : IsNoetherianRing ULiftInt.{w} := isNoetherianRing_uLiftInt
+  have : IsDomain ULiftInt.{w} := isDomain_uLiftInt
   have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  haveI hPn : IsNoetherianRing (ToricPolynomialRing ULiftInt.{w} Q c) := isNoetherianRing_toricPolynomialRing ULiftInt.{w} Q c T.toric.1
-  haveI : Module.Flat (ToricPolynomialRing ULiftInt.{w} Q c) S := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPolynomialReduction.flat_toricPolynomialRing Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatOfFlatModRegularElement.{w} hp0 T.toToricFPair
-  haveI : IsScalarTower (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) (LocalizationAt z) :=
+  have hPn : IsNoetherianRing (ToricPolynomialRing ULiftInt.{w} Q c) := isNoetherianRing_toricPolynomialRing ULiftInt.{w} Q c T.toric.1
+  have : Module.Flat (ToricPolynomialRing ULiftInt.{w} Q c) S := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricPolynomialReduction.flat_toricPolynomialRing Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.flatOfFlatModRegularElement.{w} hp0 T.toToricFPair
+  have : IsScalarTower (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) (LocalizationAt z) :=
     IsScalarTower.of_algebraMap_eq fun a => by
       rw [IsScalarTower.algebraMap_apply (AddMonoidAlgebra ULiftInt.{w} Q) S (LocalizationAt z),
         IsScalarTower.algebraMap_apply (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) S,
@@ -101,12 +101,12 @@ theorem boundaryKrullDimFormula : BoundaryKrullDimFormula.{w} := by
   have hIzw : J.map f1 ≤ w0.map f1 := Ideal.map_mono hJw
   have hwmax : w0.map f1 ≤ maximalIdeal (LocalizationAt z) := by rw [Ideal.map_le_iff_le_comap, hw1]
   have hIzmax : J.map f1 ≤ maximalIdeal (LocalizationAt z) := hIzw.trans hwmax
-  haveI : Nontrivial (LocalizationAt z ⧸ J.map f1) :=
+  have : Nontrivial (LocalizationAt z ⧸ J.map f1) :=
     Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal _).ne_top hIzmax)
-  haveI : IsLocalRing (LocalizationAt z ⧸ J.map f1) := .of_surjective' _ Ideal.Quotient.mk_surjective
+  have : IsLocalRing (LocalizationAt z ⧸ J.map f1) := .of_surjective' _ Ideal.Quotient.mk_surjective
   set f2 : ToricPolynomialRing ULiftInt.{w} Q c ⧸ J →+* LocalizationAt z ⧸ J.map f1 := Ideal.quotientMap (J.map f1) f1 Ideal.le_comap_map with hf2
   have hf2f : f2.Flat := flat_quotientMap_map f1 J hf1f
-  haveI := isPrime_map_quotient_mk w0 J hJw
+  have := isPrime_map_quotient_mk w0 J hJw
   have hw2 : (maximalIdeal (LocalizationAt z ⧸ J.map f1)).comap f2 = w0.map (Ideal.Quotient.mk J) := by
     ext x
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -136,7 +136,7 @@ theorem boundaryKrullDimFormula : BoundaryKrullDimFormula.{w} := by
 
 theorem boundaryStratumRegular : BoundaryStratumRegular.{w} := by
   intro p _ r c Q S _ T z _ h
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   have hB := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.MonomialQuotientRegularity.isRegularLocalRing_localizationAt_quotient_monomialIdeal Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.regularOfFlatFormallyEtaleOverRegular.{0, w} T.toToricFPair z h.pz
   exact ⟨@Desingularization.LocalCoordinates.RegularAndNormalCrossings.RegularLocalRing.isDomain _ _ hB, exists_sup_span_eq_maximalIdeal_of_isRegularLocalRing _ hB⟩
 

@@ -96,7 +96,7 @@ theorem exists_affine_chart_span_singleton {Y : Scheme.{u}} (E : Y.IdealSheafDat
     exact Set.mem_iInter.1 h2 j
   refine ⟨Y.affineBasicOpen f, Y.presheaf.map (homOfLE (Y.basicOpen_le f)).op π0,
     fun j => Y.presheaf.map (homOfLE (hle j)).op (fj j), hyf, ?_, ?_, fun j => ?_⟩
-  · letI := (Y.presheaf.map (homOfLE (Y.basicOpen_le f)).op).hom.toAlgebra
+  · let := (Y.presheaf.map (homOfLE (Y.basicOpen_le f)).op).hom.toAlgebra
     have := U0.2.isLocalization_of_eq_basicOpen f (homOfLE (Y.basicOpen_le f)) rfl
     exact IsLocalization.map_nonZeroDivisors_le (Submonoid.powers f) Γ(Y, Y.basicOpen f)
       (Submonoid.mem_map_of_mem (algebraMap Γ(Y, U0.1) Γ(Y, Y.basicOpen f)) hπ0)
@@ -136,9 +136,9 @@ theorem isSncIdealFamily_localization_of_isSncAt {Y : Scheme.{u}} (U : Y.affineO
   have hy : U.2.fromSpec Q ∈ U.1 := by
     have : U.2.fromSpec Q ∈ Set.range U.2.fromSpec := ⟨_, rfl⟩
     rwa [U.2.range_fromSpec] at this
-  letI A : Algebra Γ(Y, U.1) (Y.presheaf.stalk (U.2.fromSpec Q)) :=
+  let A : Algebra Γ(Y, U.1) (Y.presheaf.stalk (U.2.fromSpec Q)) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨U.2.fromSpec Q, hy⟩ : U.1)
-  haveI hl : IsLocalization Q.asIdeal.primeCompl (Y.presheaf.stalk (U.2.fromSpec Q)) :=
+  have hl : IsLocalization Q.asIdeal.primeCompl (Y.presheaf.stalk (U.2.fromSpec Q)) :=
     U.2.isLocalization_stalk' Q hy
   let e' := IsLocalization.algEquiv Q.asIdeal.primeCompl (Y.presheaf.stalk (U.2.fromSpec Q))
     (Localization.AtPrime Q.asIdeal)

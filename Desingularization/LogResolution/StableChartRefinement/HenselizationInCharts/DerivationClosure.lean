@@ -95,7 +95,7 @@ noncomputable def derivationOverGround (p : ℕ) [Fact p.Prime] [CharP Ω p] (hk
   toFun f := (d f : Ω)
   map_add' f g := by simp
   map_smul' c f := by
-    haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+    have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
     have h1 : (algebraMap k L c) ^ p = algebraMap k L c :=
       Subtype.ext (by simpa using (Subfield.mem_bot_iff_pow_eq_self Ω p).1 (hk c))
     have h2 : d (algebraMap k L c) = 0 := by rw [← h1, d.leibniz_pow]; simp
@@ -110,8 +110,8 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
     (h1 : ∀ f, ϑ f ∈ closure (L : Set Ω)) (h2 : ∀ f ∈ L, f ∈ closure (Set.range ϑ)) :
     IsThick p (Desingularization.restrict (normValuation Ω) ϑ.fieldRange) := by
   classical
-  haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
-  haveI : CharP (topologicalClosure L) p := (RingHom.charP_iff_charP (topologicalClosure L).val.toRingHom p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+  have : CharP (topologicalClosure L) p := (RingHom.charP_iff_charP (topologicalClosure L).val.toRingHom p).2 inferInstance
   obtain ⟨d, C, hd, hC⟩ := existsBoundedDualDerivationsOfThick p L _ D t ht hT
   choose D' hD' hb using fun j => exists_derivation_topologicalClosure_extends L (derivationOverGround p hk (d j)) C fun f => hC j f
   let δ : Fin D → Ω → Ω := fun j x => if h : x ∈ topologicalClosure L then D' j ⟨x, h⟩ else 0

@@ -86,7 +86,7 @@ theorem naturalChartsCover_of_frobeniusLiftBase (hH : Desingularization.LogResol
     (Vp : PerfectCompleteValuation p O) (hN : 1 ≤ N) (hOK : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.IsBase F₀.toEquivariantBoundaryVariety (some N)) (hAC : MonicPolynomialsHaveRoots Vp)
     (hBoundedSeminormsArePullbacks : BoundedSeminormsArePullbacks Vp κ) (hStd : StandingHypotheses p F₀ X' V Vp N) : NaturalChartsCoverBoundaryWithWeightZero p F₀ N X' V := by
   intro R hR h1
-  haveI := hB.noeth
+  have := hB.noeth
   obtain ⟨D₀⟩ := gradedChartsCoverBoundary Λ p κ red s t φ hH hB K K' F₀ N X' V O Vp hN hOK hStd R hR h1
   obtain ⟨D, hv⟩ := exists_var_mem_homogeneous_single D₀
   obtain ⟨S₁, _, G₀, 𝒢₁, hι, hb, hψ, hF⟩ := existsGradedNaturalPolydiscAlgebra Λ p κ red s t φ hB K K' F₀ N X' V R D hN

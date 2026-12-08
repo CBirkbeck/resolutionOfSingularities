@@ -15,7 +15,7 @@ theorem existsDvrLocalizationWithNonUnit : ExistsDvrLocalizationWithNonUnit.{u} 
   have hpt : IsChartPoint R' := ⟨B, hB, hR'⟩
   obtain ⟨ξ, hξ, hD, hu⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion.exists_dvr_mem_spec_not_isUnitIn hpt hx hx0
   obtain ⟨P, hP, rfl⟩ := hξ
-  haveI := hP
+  have := hP
   have hR'ξ : R' ≤ localizationAt R' P := le_of_mem_spec ⟨P, hP, rfl⟩
   have hptξ : IsChartPoint (localizationAt R' P) := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ValuativeCriterion.isChartPoint_localizationAt hpt P
   obtain ⟨-, -, hFr, hN, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hptξ

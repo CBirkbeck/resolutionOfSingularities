@@ -27,8 +27,8 @@ theorem exists_orthonormal_frame (hF : ∀ a : F, ‖algebraMap F V a‖ = ‖a�
       ∀ l, e l = ∑ a, B l a • ∑ l', A a l' • e (σ l') := by
   classical
   obtain ⟨κ, aκ, hinj, hspan, hli⟩ := exists_linearIndependent' F e
-  haveI : Finite κ := Finite.of_injective aκ hinj
-  letI := Fintype.ofFinite κ
+  have : Finite κ := Finite.of_injective aκ hinj
+  let := Fintype.ofFinite κ
   set d := Fintype.card κ
   let eκ : Fin d ≃ κ := (Fintype.equivFin κ).symm
   let σ : Fin d → Fin r := aκ ∘ eκ
@@ -86,7 +86,7 @@ theorem norm_le_supNorm_sum_smul_map_of_isometry (ι : P →+* Q) (hι : ∀ x, 
     (hlow : ∀ (y : Fin d → P) a, ‖y a‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, y b • Z b)) (c : Fin d → Q) (a : Fin d) :
     ‖c a‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ b, c b • map ι (Z b)) := by
   classical
-  letI : Algebra P Q := ι.toAlgebra
+  let : Algebra P Q := ι.toAlgebra
   have hF : ∀ x : P, ‖algebraMap P Q x‖ = ‖x‖ := hι
   obtain ⟨f, hfspan, hforth⟩ := Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.exists_orthogonal_spanning_family hsph (isUltrametricSeminorm_norm hF) d c
   have hmem : ∀ b, ∃ lam : Fin d → P, ∑ i, lam i • f i = c b := fun b =>

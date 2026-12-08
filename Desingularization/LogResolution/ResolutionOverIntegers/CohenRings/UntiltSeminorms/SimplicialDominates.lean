@@ -30,8 +30,8 @@ theorem isSimplicial_of_dominates_of_isSimplicial (hB : ChartAxioms k) (hVr : Va
   have hfC' := hL.fin K X π₀ W hGW hτ R' hR'W
   obtain ⟨⟨mρ, hmρ, -, hmρz⟩, hgen⟩ := hL.gen K X π₀ V hG hτ R hRV ρ hρV hRρ
   set π := pullback X π₀ with hπdef
-  letI : Fintype (components V π R) := hfC.fintype
-  letI : Fintype (components W π R') := hfC'.fintype
+  let : Fintype (components V π R) := hfC.fintype
+  let : Fintype (components W π R') := hfC'.fintype
   have hπV : IsCoherentIdeal V π := isCoherentIdeal_pullback hI hX hV hVX hπ₀
   have hπW : IsCoherentIdeal W π := isCoherentIdeal_pullback hI hX hW hWX hπ₀
   have hR'loc : IsLocalSubalgebra R' := VarietyProperties.isLocalSubalgebra_of_mem hB hW hR'W
@@ -70,7 +70,7 @@ theorem isSimplicial_of_dominates_of_isSimplicial (hB : ChartAxioms k) (hVr : Va
         rw [hΦ, hξ]
         show ∑ x, v x * (ord π x.1 m : ℚ) = (ord π ζ m : ℚ)
         have hfη : (components V π η).Finite := hfC.subset hηR
-        letI : Fintype (components V π η) := hfη.fintype
+        let : Fintype (components V π η) := hfη.fintype
         have e1 : ∑ x, v x * (ord π x.1 m : ℚ) =
             ∑ x : components V π R, (if x.1 ∈ components V π η then (1 * (ord π x.1 m : ℚ)) / c else 0) :=
           Finset.sum_congr rfl (fun x _ => by simp only [v]; split_ifs <;> ring)

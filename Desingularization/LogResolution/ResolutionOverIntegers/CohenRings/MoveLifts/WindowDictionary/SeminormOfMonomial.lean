@@ -17,7 +17,7 @@ theorem seminorm_monomial_eq_of_corresponds {p : ℕ} [Fact p.Prime] {O : Type u
     (b : Fin TD.r → ℕ) (hc : D.Corresponds Vp P' τP) :
     P'.seminorm (∏ i, TD.coord i ^ b i) = τP.seminorm (∏ i, TD.tiltCoord i ^ b i) := by
   obtain ⟨jl, τ, hj, hτ, hC⟩ := hc
-  letI := D.instCommRingChartRing
+  let := D.instCommRingChartRing
   obtain ⟨-, ⟨e, hxs, hxX⟩, -⟩ := TD.clauses.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 D hD
   have hi : ∀ i, e i ∈ D.C.xs := fun i => by rw [hxs]; exact Finset.mem_map_of_mem _ (Finset.mem_univ i)
   let x := D.XR

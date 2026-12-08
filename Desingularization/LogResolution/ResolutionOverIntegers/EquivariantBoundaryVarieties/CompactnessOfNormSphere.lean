@@ -16,7 +16,7 @@ theorem normSphere_inter_tube_empty {j} (F : EquivariantBoundaryVariety k K j) :
 
 theorem isCompact_normSphere_inter_tube (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) {j} {F : EquivariantBoundaryVariety k K j}
     {W V : PointSpace k K} (hM : F.IsBlowupModel W) (hVW : IsOpenSubspace V W) : @IsCompact _ F.topology (F.normSphere ∩ F.tube V) := by
-  letI := F.topology
+  let := F.topology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [normSphere_inter_tube_empty]
     exact isCompact_empty
@@ -44,7 +44,7 @@ theorem isCompact_normSphere_inter_tube (hv : VarietyProperties k) (hi : IdealSh
 theorem continuousOn_idealNorm_normSphere_inter_tube (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) (hsep : IdealNormsSeparatePoints k) {j}
     {F : EquivariantBoundaryVariety k K j} {W V : PointSpace k K} {J : IdealSheaf k K} (hM : F.IsBlowupModel W) (hVW : IsOpenSubspace V W)
     (hJ : IsCoherentIdeal V J) : @ContinuousOn _ _ F.topology _ (idealNorm V J) (F.normSphere ∩ F.tube V) := by
-  letI := F.topology
+  let := F.topology
   rcases V.eq_empty_or_nonempty with rfl | hne
   · rw [normSphere_inter_tube_empty]
     exact continuousOn_empty _
@@ -54,7 +54,7 @@ theorem continuousOn_idealNorm_normSphere_inter_tube (hv : VarietyProperties k) 
   have hsub : ∀ A ∈ s, spec A ⊆ V := fun A hA => by
     rw [hVe]
     exact Set.subset_biUnion_of_mem (u := spec) hA
-  haveI : Finite s := hs.to_subtype
+  have : Finite s := hs.to_subtype
   refine continuousOn_of_finite_compact_cover hv hi hm hsep Set.inter_subset_left (fun A : s => F.normSphere ∩ F.tube (spec A.1))
     (fun A => Set.inter_subset_inter_right _ (tube_mono (hsub A.1 A.2))) ?_
     (fun A => chartTubeIsCompact_of_properties k hv hi hp hm hM (hsc A.1 A.2) ((hsub A.1 A.2).trans hVW.1)) (fun A => ?_)
@@ -90,7 +90,7 @@ theorem continuousOn_idealNorm_normSphere (hv : VarietyProperties k) (hi : Ideal
 
 theorem seminormSpaceCompactTubesClosed_of_idealNorms_injective (hv : VarietyProperties k) (hi : IdealSheafProperties k) (hp : ValuativePointProperties k) (hm : ModelProperties k) (hsep : IdealNormsSeparatePoints k) : SeminormSpaceCompactTubesClosed k := by
   intro K _ _ _ j F
-  letI := F.topology
+  let := F.topology
   have hX : F.IsBlowupModel F.X := (hm.self F).1
   have hXX := isOpenSubspace_self hv F.var
   refine ⟨?_, ?_, ?_⟩
@@ -99,7 +99,7 @@ theorem seminormSpaceCompactTubesClosed_of_idealNorms_injective (hv : VarietyPro
   · intro w hw w' hw' h
     exact eq_of_normFamily_eq hv hi hm hsep hw hw' (h.map (continuous_normFamily F)).eq
   · intro W V hM hVW
-    haveI := hausdorff_of_subset_normSphere hv hi hm hsep (F := F) (S := F.normSphere) subset_rfl
+    have := hausdorff_of_subset_normSphere hv hi hm hsep (F := F) (S := F.normSphere) subset_rfl
     refine IsCompact.isClosed (Subtype.isCompact_iff.2 ?_)
     rw [Subtype.image_preimage_coe]
     exact isCompact_normSphere_inter_tube hv hi hp hm hM hVW

@@ -59,7 +59,7 @@ theorem monomialNormEqLiftValue : MonomialNormEqLiftValue.{u} := by
   intro p _ O _ _ _ Vp Λ kb _ _ _ _ _ red m t KV _ _ _ j F eqv V Tv r₀ om hstd yy aa haa b hmp P hP P' D jl hPr hD hj
   classical
   have hCy := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp
-  letI := D.instCommRingChartRing
+  let := D.instCommRingChartRing
   obtain ⟨w', hw'⟩ := OrderReductionOnBalls.PointShadow.exists_localSeminorm_eq P'
   have cy := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp P'.ξ P'.dist
   obtain ⟨hR, -, -, -, hη⟩ := hj

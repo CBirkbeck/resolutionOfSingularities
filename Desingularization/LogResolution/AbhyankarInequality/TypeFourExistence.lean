@@ -60,7 +60,7 @@ theorem exists_isTypeFour_of_finrank_sub_le (hHIso : HenselizationHasIsometricCo
     have hFE' : F ≤ E' := hFE.trans hlt.le
     have hle' : extendScalars hFE' ≤ extendScalars hBaseLe :=
       (extendScalars_le_extendScalars_iff _ _).2 hE'M
-    haveI : FiniteDimensional F (extendScalars hFE') := finiteDimensional_of_le hle'
+    have : FiniteDimensional F (extendScalars hFE') := finiteDimensional_of_le hle'
     have hle : extendScalars hFE ≤ extendScalars hFE' :=
       (extendScalars_le_extendScalars_iff _ _).2 hlt.le
     refine ⟨E', hFE', hE'M, ?_, finrank_le_of_le_right hle', T', hT', hE'⟩

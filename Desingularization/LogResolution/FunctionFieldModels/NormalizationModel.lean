@@ -20,7 +20,7 @@ theorem stalkClosedPointToFunctionField_germ (b : Γ(normalization S, normalizat
     letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
     (stalkClosedPointToFunctionField S).hom (((normalization S).presheaf.germ _ (imageOfClosedPoint S) (imageOfClosedPoint_mem_preimage hne)).hom b) =
       (sectionsPreimageIso hne).hom.hom ((((fromSpecFunctionField S).normalizationObjIso hU).hom.hom b) : Γ(Spec S.functionField, fromSpecFunctionField S ⁻¹ᵁ U)) := by
-  letI := ((fromSpecFunctionField S).app U).hom.toAlgebra
+  let := ((fromSpecFunctionField S).app U).hom.toAlgebra
   have h1 := congrArg (fun φ => φ.hom b) (Scheme.germ_stalkClosedPointTo (toNormalization S) (normalizationMap S ⁻¹ᵁ U) (imageOfClosedPoint_mem_preimage hne))
   have h2 := congrArg (fun φ => φ.hom b) ((fromSpecFunctionField S).normalizationObjIso_hom_val hU)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h1 h2

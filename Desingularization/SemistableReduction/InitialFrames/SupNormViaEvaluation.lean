@@ -13,7 +13,7 @@ variable {k : Type u} [Field k] {Q : Type u} [NormedField Q] [IsUltrametricDist 
 omit [LinearOrder σ] in
 theorem exists_norm_evalAt_gt_of_lt_supN (hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q) {F : MvPowerSeries σ Q} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) {c : ℝ}
     (hc : c < Desingularization.NonarchimedeanAnalysis.supNorm F) : ∃ b : σ → Q, (∀ m, ‖b m‖ < 1) ∧ c < ‖Desingularization.NonarchimedeanAnalysis.evalTsum b F‖ := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   set e : Fin (Fintype.card σ) ≃ σ := (Fintype.equivFin σ).symm
   let F' : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (Fintype.card σ) Q := fun I => coeff (Finsupp.equivMapDomain e I) F
   have hcoeff : ∀ I, coeff I F' = coeff (Finsupp.equivMapDomain e I) F := fun I => rfl
@@ -39,7 +39,7 @@ theorem supN_le_of_forall_norm_evalAt_le (hQ : Desingularization.NonarchimedeanA
     (h : ∀ b : σ → Q, (∀ m, ‖b m‖ < 1) →
       ∃ b' : σ → Q, (∀ m, ‖b' m‖ < 1) ∧ ‖Desingularization.NonarchimedeanAnalysis.evalTsum b F1‖ ≤ ‖Desingularization.NonarchimedeanAnalysis.evalTsum b' F2‖) :
     Desingularization.NonarchimedeanAnalysis.supNorm F1 ≤ Desingularization.NonarchimedeanAnalysis.supNorm F2 := by
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
   by_contra hlt
   push Not at hlt
   obtain ⟨b, hb, hgt⟩ := exists_norm_evalAt_gt_of_lt_supN hQ h1 hlt

@@ -50,8 +50,8 @@ theorem additivityRing_of_additivityOnReductions {p : ℕ} [Fact p.Prime] {O : T
   refine comp_comap_eq_of_universal τL.h τL.tau ?_ D e₁ e₂ e₃ h12 h13 hb
   rcases subsingleton_or_nontrivial (universalRing τL.h τL.tau) with hU0 | hU0
   · exact RingHom.ext fun _ => Subsingleton.elim _ _
-  haveI : IsDomain (modP p S) := hSp
-  haveI := isDomain_localizedRing Ch τL
+  have : IsDomain (modP p S) := hSp
+  have := isDomain_localizedRing Ch τL
   let g₁ : TorsorCoordRing p Ch r' →+* quotientByMonomial Ch τL := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UniversalQuotientRing.universalToQuotient Ch τL).comp ((tauToUniversal τL.h τL.tau).comp τL.tau)
   let g₂ : TorsorCoordRing p Ch r' →+* quotientByMonomial Ch τL := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.UniversalQuotientRing.universalToQuotient Ch τL).comp ((shiftToUniversal τL.h τL.tau).comp τL.tau)
   have key : g₁ = g₂ := by

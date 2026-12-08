@@ -21,7 +21,7 @@ theorem isGoodBoundaryPoint_of_mem_normalizedBlowup (hB : ChartAxioms k) (hVr : 
     (hαN : unitMonomial e α ∈ nonUnitsIn R) (hcent : ∀ q ∈ Q, q ≠ 0 → unitMonomial e q ∈ nonUnitsIn R)
     {R₁ : Subalgebra k K} (hR₁ : R₁ ∈ normalizedBlowup V J) (hdom : Dominates R₁ R) :
     Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.IsGoodBoundaryPoint p π D R₁ ∧ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsLogRegularWithDivisorsPrincipal π D R₁ := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   have hVV : IsOpenSubspace V V := ⟨subset_rfl, fun R' hR' => hVr.pt hVv hR'⟩
   obtain ⟨f, hfA, hfU, hfV⟩ := hVr.basis hVV hR hA hRA
   obtain ⟨hA₁, hsp₁⟩ := hB.away_chart hA hfA hfU.2.1

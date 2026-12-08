@@ -22,9 +22,9 @@ theorem exists_separating_of_isFiberPoints (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ 
   set Lsub := (Subfield.closure (Set.range ψ)).topologicalClosure
   have hFL : ∀ r, ψ r ∈ Lsub := fun r =>
     Subfield.le_topologicalClosure _ (Subfield.subset_closure ⟨r, rfl⟩)
-  haveI : CompleteSpace Lsub := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : CompleteSpace Lsub := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
   obtain ⟨c, hc0, hc1⟩ := hB
-  letI : NontriviallyNormedField Lsub :=
+  let : NontriviallyNormedField Lsub :=
     { (inferInstance : NormedField Lsub) with
       non_trivial := ⟨⟨ψ (c⁻¹ ⊗ₜ 1), hFL _⟩, by
         show 1 < ‖ψ (c⁻¹ ⊗ₜ 1)‖

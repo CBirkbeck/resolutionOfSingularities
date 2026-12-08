@@ -17,9 +17,9 @@ variable [Desingularization.LogResolution.IsPerfectPrimeField k]
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in
 theorem pointsNearExtend : PointsNearExtend (X := X) (Y := Y) := by
   intro Z g E hB hCo hAΩ hAk σ₀ h₀ h₀' π hs t ht
-  haveI := hCo
-  haveI := hAΩ
-  haveI := hAk
+  have := hCo
+  have := hAΩ
+  have := hAk
   exact ChartDynamics.CompatibleAutomorphisms.exists_isPoint_extension_near hB E σ₀ h₀ h₀' π hs t ht
 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] in

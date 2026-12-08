@@ -262,7 +262,7 @@ theorem exists_expansion_eq_compSubst_of_isTorusPresentation (hA : PowerSeriesMa
     split_ifs
     · exact R.one_mem
     · exact R.zero_mem
-  haveI : IsDomain (MvPowerSeries (Fin tor.N) K) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin tor.N) K) := NoZeroDivisors.to_isDomain _
   have hsub : ∀ f, tor.τ f = LocalRingAtCenter.compSubst c hc E f := by
     have hsa := hasSubst_of_constantCoeff_zero hc
     have hK0c : ∀ f ∈ K₀, tor.τ f = LocalRingAtCenter.compSubst c hc E f := fun f hf => by

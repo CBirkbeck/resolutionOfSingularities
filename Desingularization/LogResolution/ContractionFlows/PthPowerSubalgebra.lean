@@ -183,7 +183,7 @@ theorem sum_map_mul_eq_zero_of_isRelativePBasis [PerfectField k] {m : ℕ} {B : 
     simp_rw [sum_pow_char, mul_pow, Finset.mul_sum, hbβ, Finset.sum_mul]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun I _ => by ring
-  haveI : ExpChar L p := ExpChar.prime hp.out
+  have : ExpChar L p := ExpChar.prime hp.out
   have hpb' : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar _).1 hpb
     rwa [ringExpChar.eq L p] at this
@@ -246,7 +246,7 @@ variable {k L : Type u} [Field k] [Field L] [Algebra k L] {p : ℕ} [hp : Fact p
 theorem mem_of_pow_eq_sum_mul_pow [PerfectField k] {m : ℕ} {B : IntermediateField k L} {y : Fin m → L} (hy : Desingularization.LogResolution.FiberSystems.IsRelativePBasis B y)
     (S : IntermediateField k L) (hBS : B ≤ S) {z : L} {r : ℕ} (b : Fin r → B) (x : Fin r → L)
     (hx : ∀ i, x i ∈ S) (hz : z ^ p = ∑ i, (b i : L) * x i ^ p) : z ∈ S := by
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   obtain ⟨μ, hμ, hμ1⟩ := exists_isFrobeniusSemilinear_map_one (p := p) B
   have h := sum_map_mul_eq_zero_of_isRelativePBasis hy hμ (Fin.cons 1 fun i => -b i) (Fin.cons z x) (by
     rw [Fin.sum_univ_succ]

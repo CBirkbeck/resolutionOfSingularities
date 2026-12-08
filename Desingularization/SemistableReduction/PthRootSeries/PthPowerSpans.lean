@@ -211,7 +211,7 @@ lemma sum_mul_eq_zero_of_sum_mul_pow_eq_zero_of_mem_adjoin {m : ℕ} {B : Interm
     (hc : ∀ i, c i ∈ IntermediateField.adjoin B (Set.range y))
     (h : ∑ i, (b i : L) * c i ^ p = 0) : ∑ i, (μ (b i) : L) * c i = 0 := by
   classical
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   have hc' : ∀ i, ∃ P Q : MvPolynomial (Fin m) B, MvPolynomial.aeval y Q ≠ 0 ∧
       c i = MvPolynomial.aeval y P / MvPolynomial.aeval y Q := by
     intro i
@@ -249,11 +249,11 @@ theorem sum_mul_eq_zero_of_sum_mul_pow_eq_zero {m : ℕ} {B : IntermediateField 
     (h : ∑ i, (b i : L) * x i ^ p = 0) : ∑ i, (μ (b i) : L) * x i = 0 := by
   classical
   set L₀ := IntermediateField.adjoin B (Set.range y)
-  haveI : CharP L₀ p := (algebraMap L₀ L).charP (algebraMap L₀ L).injective p
-  haveI : ExpChar L₀ p := ExpChar.prime hp.out
+  have : CharP L₀ p := (algebraMap L₀ L).charP (algebraMap L₀ L).injective p
+  have : ExpChar L₀ p := ExpChar.prime hp.out
   set V := Submodule.span L₀ (Set.range x)
-  haveI : FiniteDimensional L₀ V := FiniteDimensional.span_of_finite L₀ (Set.finite_range x)
-  haveI : Module.Free L₀ V := Module.Free.of_divisionRing L₀ V
+  have : FiniteDimensional L₀ V := FiniteDimensional.span_of_finite L₀ (Set.finite_range x)
+  have : Module.Free L₀ V := Module.Free.of_divisionRing L₀ V
   let bV := Module.finBasis L₀ V
   let e : Fin (Module.finrank L₀ V) → L := fun j => (bV j : L)
   have he : LinearIndependent L₀ e := bV.linearIndependent.map' V.subtype (Submodule.ker_subtype V)
@@ -321,7 +321,7 @@ variable {k L : Type u} [Field k] [Field L] [Algebra k L] {p : ℕ} [hp : Fact p
 theorem mem_of_pow_eq_sum_mul_pow {m : ℕ} {B : IntermediateField k L} {y : Fin m → L} (hy : Desingularization.SemistableReduction.UniversalPolydiscs.IsSeparatingTranscendenceBasisOver B y)
     (S : IntermediateField k L) (hBS : B ≤ S) {z : L} {r : ℕ} (b : Fin r → B) (x : Fin r → L)
     (hx : ∀ i, x i ∈ S) (hz : z ^ p = ∑ i, (b i : L) * x i ^ p) : z ∈ S := by
-  haveI : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
+  have : CharP B p := (algebraMap B L).charP (algebraMap B L).injective p
   obtain ⟨μ, hμ, hμ1⟩ := exists_isPthRootFunctional_one (p := p) B
   have h := sum_mul_eq_zero_of_sum_mul_pow_eq_zero hy hμ (Fin.cons 1 fun i => -b i) (Fin.cons z x) (by
     rw [Fin.sum_univ_succ]

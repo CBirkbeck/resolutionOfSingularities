@@ -110,8 +110,8 @@ theorem mem_intersectionChart_of_isIntegral [IsNoetherianRing Λ] (hb : ChartAxi
   intro z hz
   refine mem_intersectionChart_iff.2 fun j => (isNormalAffineChart_laurentChartAway hb hL h j).1.2.2 z ?_
   have hle : intersectionChart A₁ x lam f c ≤ laurentChartAway A₁ x lam f c j := iInf_le _ j
-  letI : Algebra (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) := (Subalgebra.inclusion hle).toAlgebra
-  haveI : IsScalarTower (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) K₂ :=
+  let : Algebra (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) := (Subalgebra.inclusion hle).toAlgebra
+  have : IsScalarTower (intersectionChart A₁ x lam f c) (laurentChartAway A₁ x lam f c j) K₂ :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact hz.tower_top
 

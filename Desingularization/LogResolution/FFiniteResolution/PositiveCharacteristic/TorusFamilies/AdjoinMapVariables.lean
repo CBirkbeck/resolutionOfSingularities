@@ -85,7 +85,7 @@ theorem isIntegrallyClosed_mvPolynomial (A : Type u) [CommRing A] [IsDomain A] [
     ∀ m : ℕ, IsIntegrallyClosed (MvPolynomial (Fin m) A)
   | 0 => IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyAlgEquiv A (Fin 0)).toRingEquiv.symm
   | m + 1 => by
-    haveI := isIntegrallyClosed_mvPolynomial A m
+    have := isIntegrallyClosed_mvPolynomial A m
     exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv A m).toRingEquiv.symm
 
 theorem isFractionRing_of_isFractionSubalgebra {A : Subalgebra k K} (h : IsFractionSubalgebra A) : IsFractionRing A K :=
@@ -147,10 +147,10 @@ theorem isAffineChart_adjoinMapVars (i : K →ₐ[k] K') {S : Subalgebra k K} (h
   obtain ⟨hfg, hfr, hn⟩ := hS
   have hfr' := isFractionSubalgebra_adjoinMapVars i hfr v hgen
   refine ⟨adjoinMapVars_fg i hfg v, hfr', ?_⟩
-  haveI := isIntegrallyClosed_of_isNormal (isFractionRing_of_isFractionSubalgebra hfr) hn
-  haveI := isIntegrallyClosed_mvPolynomial S m
-  haveI : IsIntegrallyClosed (adjoinMapVars i S v) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoin i S v hv)
-  haveI := isFractionRing_of_isFractionSubalgebra hfr'
+  have := isIntegrallyClosed_of_isNormal (isFractionRing_of_isFractionSubalgebra hfr) hn
+  have := isIntegrallyClosed_mvPolynomial S m
+  have : IsIntegrallyClosed (adjoinMapVars i S v) := IsIntegrallyClosed.of_equiv (mvPolynomialEquivAdjoin i S v hv)
+  have := isFractionRing_of_isFractionSubalgebra hfr'
   intro x hx
   obtain ⟨y, rfl⟩ := (isIntegrallyClosed_iff K').1 inferInstance hx
   exact y.2

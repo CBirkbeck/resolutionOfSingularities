@@ -20,7 +20,7 @@ theorem apply_mem_of_isClosed_subfield {A : Type u} [CommRing A] {gA : Subring A
     f π ∈ E := by
   by_cases hg : IsGround gA
   · rw [IsPresentedFunctionWithResidue, dite_eq_left hg] at hf
-    letI : Field gA := hg.1.toField
+    let : Field gA := hg.1.toField
     exact PushedHenselization.ClosedSubsets.apply_mem_of_isClosed_of_isAdmissible hf E hE π ⟨hπ.1, hπ.2⟩ hπE
   rw [IsPresentedFunctionWithResidue, dite_eq_right hg] at hf
   have : CompleteSpace E := hE.completeSpace_coe

@@ -176,7 +176,7 @@ lemma exists_injective_det_submatrix_ne_zero {j n : ℕ} {F : Type u} [Field F] 
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   obtain ⟨κ, a, ha, hsp', hli⟩ := exists_linearIndependent'.{0} F cols
   have : Finite κ := Finite.of_injective a ha
-  haveI : Fintype κ := Fintype.ofFinite κ
+  have : Fintype κ := Fintype.ofFinite κ
   let b := Module.Basis.mk hli (by rw [hsp', hsp])
   have hcard : Fintype.card κ = j := by
     have := Module.finrank_eq_card_basis b

@@ -44,16 +44,16 @@ theorem exists_algEquiv_of_algebraicIndependent {K₂ : Type u} [Field K₂] [Al
   let φ' : MvPolynomial ι K →+* K₂ := MvPolynomial.eval₂Hom (i' : K →+* K₂) (fun a => v' (e a))
   have hφ : Function.Injective φ := eval₂Hom_injective_of_algebraicIndependent i v hind
   have hφ' : Function.Injective φ' := eval₂Hom_injective_of_algebraicIndependent i' _ (hind'.comp e e.injective)
-  letI : Algebra (MvPolynomial ι K) K' := φ.toAlgebra
-  letI : Algebra (MvPolynomial ι K) K₂ := φ'.toAlgebra
-  haveI : FaithfulSMul (MvPolynomial ι K) K' := (faithfulSMul_iff_algebraMap_injective _ _).2 hφ
-  haveI : FaithfulSMul (MvPolynomial ι K) K₂ := (faithfulSMul_iff_algebraMap_injective _ _).2 hφ'
+  let : Algebra (MvPolynomial ι K) K' := φ.toAlgebra
+  let : Algebra (MvPolynomial ι K) K₂ := φ'.toAlgebra
+  have : FaithfulSMul (MvPolynomial ι K) K' := (faithfulSMul_iff_algebraMap_injective _ _).2 hφ
+  have : FaithfulSMul (MvPolynomial ι K) K₂ := (faithfulSMul_iff_algebraMap_injective _ _).2 hφ'
   have hgen'' : IntermediateField.adjoin k (Set.range i' ∪ Set.range (fun a => v' (e a))) = ⊤ := by
     rw [← hgen']; congr 2; ext y; simp only [Set.mem_range]
     exact ⟨fun ⟨a, h⟩ => ⟨e a, h⟩, fun ⟨a', h⟩ => ⟨e.symm a', by simpa using h⟩⟩
-  haveI : IsFractionRing (MvPolynomial ι K) K' := IsFractionRing.of_field _ _ fun z => by
+  have : IsFractionRing (MvPolynomial ι K) K' := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨P, Q, h⟩ := exists_eq_eval₂Hom_div_of_adjoin_eq_top i v hgen z; exact ⟨P, Q, h⟩
-  haveI : IsFractionRing (MvPolynomial ι K) K₂ := IsFractionRing.of_field _ _ fun z => by
+  have : IsFractionRing (MvPolynomial ι K) K₂ := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨P, Q, h⟩ := exists_eq_eval₂Hom_div_of_adjoin_eq_top i' _ hgen'' z; exact ⟨P, Q, h⟩
   let κR : K' ≃ₐ[MvPolynomial ι K] K₂ := IsLocalization.algEquiv (nonZeroDivisors (MvPolynomial ι K)) K' K₂
   have hκ : ∀ P, κR (φ P) = φ' P := fun P => κR.commutes P

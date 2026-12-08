@@ -46,7 +46,7 @@ theorem fieldDataExists {k : Type u} [Field k] [Desingularization.PerfectBaseFie
     rw [norm_seriesEmbeddingCompletion hj G Gn f' hf'i O2 hO2 ζ hζ, coe_algebraMap_boundedSubalgebra, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
   obtain ⟨S', _, _, _, _, f₁, f₂, hf₁, hf₂, hcompat⟩ :=
     hAm P H2 E₁.Q g₁ E₁.i.toRingHom (fun x => ⟨hg₁ x, E₁.iso x⟩)
-  letI : Algebra k S' := (f₂.comp (algebraMap k E₁.Q)).toAlgebra
+  let : Algebra k S' := (f₂.comp (algebraMap k E₁.Q)).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k S' c‖ = 1 := fun c hc => by
     rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, hf₂, ← E₁.i.commutes, E₁.iso]
     exact hBig.triv c hc

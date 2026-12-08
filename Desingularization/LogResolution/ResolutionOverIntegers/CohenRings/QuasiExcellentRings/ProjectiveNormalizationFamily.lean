@@ -10,23 +10,23 @@ open Desingularization.LogResolution.ExistenceOfResolution Desingularization.Log
 
 theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosure_of_isBirationalOfFiniteOfGenericIso (hG : GradedQuotientFiniteIntegralClosure.{u}) (hFB : IsBirationalOfFiniteOfGenericIso.{u}) : ExistsProjectiveNormalizationFamily.{u} := by
   intro p _ A _ _ _ hA _ hF Y f hred hP
-  haveI := hred
+  have := hred
   have hP' := hP
   obtain ⟨N, j, hj, hjf⟩ := hP
-  haveI := hj
-  haveI : IsNoetherian Y := isNoetherianOfProjective A Y f hP'
-  haveI : IsProper f := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper f hP'
+  have := hj
+  have : IsNoetherian Y := isNoetherianOfProjective A Y f hP'
+  have : IsProper f := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper f hP'
   let ι := ↥(irreducibleComponents Y)
-  haveI hιf : Finite ι := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
+  have hιf : Finite ι := TopologicalSpace.NoetherianSpace.finite_irreducibleComponents.to_subtype
   let Yc := fun c : ι => Y.irreducibleComponent c.1 c.2
   let ιc := fun c : ι => Y.irreducibleComponentι c.1 c.2
-  haveI hYi : ∀ c : ι, IsIntegral (Yc c) := fun c => isIntegral_irreducibleComponent Y c.1 c.2
+  have hYi : ∀ c : ι, IsIntegral (Yc c) := fun c => isIntegral_irreducibleComponent Y c.1 c.2
   have hc : ∀ c : ι, ∃ (W : Scheme.{u}) (π : W ⟶ Yc c), IsIntegral W ∧ IsNormalScheme W ∧ IsFinite π ∧
       IsBirational π ∧ IsProjectiveOver (π ≫ (ιc c ≫ j) ≫ projectiveSpaceOfDim.toSpec A N) := fun c =>
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.GradedNormalization.exists_finite_isBirational_isNormalScheme_of_isClosedImmersion hG hFB p A hA hF N (ιc c ≫ j) inferInstance
   choose Wc πc hWi hWn hWf hWb hWp using hc
-  haveI := hWi
-  haveI := hWf
+  have := hWi
+  have := hWf
   let ν : ∀ c, Wc c ⟶ Y := fun c => πc c ≫ ιc c
   have hνf : ∀ c, ν c ≫ f = πc c ≫ (ιc c ≫ j) ≫ projectiveSpaceOfDim.toSpec A N := fun c => by
     simp only [ν, Category.assoc, hjf]
@@ -76,14 +76,14 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
   have hπι : ∀ c (w : Wc c), π (Sigma.ι Wc c w) = ν c w := by
     intro c w
     rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
-  haveI : ∀ c, CompactSpace (Wc c) := fun c => by
-    haveI := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper _ (hproj c)
+  have : ∀ c, CompactSpace (Wc c) := fun c => by
+    have := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper _ (hproj c)
     exact QuasiCompact.compactSpace_of_compactSpace (ν c ≫ f)
-  haveI : CompactSpace (∐ Wc : Scheme.{u}) := compactSpace_sigma Wc
-  haveI : IsZariskiLocalAtSource @LocallyOfFiniteType := HasRingHomProperty.instIsZariskiLocalAtSource
-  haveI : LocallyOfFiniteType π := IsZariskiLocalAtSource.sigmaDesc (fun c => inferInstance)
-  haveI : IsLocallyNoetherian (∐ Wc : Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian (π ≫ f)
-  haveI : IsProper π := isProper_sigmaDesc Wc _
+  have : CompactSpace (∐ Wc : Scheme.{u}) := compactSpace_sigma Wc
+  have : IsZariskiLocalAtSource @LocallyOfFiniteType := HasRingHomProperty.instIsZariskiLocalAtSource
+  have : LocallyOfFiniteType π := IsZariskiLocalAtSource.sigmaDesc (fun c => inferInstance)
+  have : IsLocallyNoetherian (∐ Wc : Scheme.{u}) := LocallyOfFiniteType.isLocallyNoetherian (π ≫ f)
+  have : IsProper π := isProper_sigmaDesc Wc _
   refine ⟨V, ?_, ?_, ?_⟩
   · rw [dense_iff_closure_eq, Set.eq_univ_iff_forall]
     intro x
@@ -102,7 +102,7 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
     obtain ⟨c, a, rfl⟩ := exists_sigmaι_apply_eq Wc w
     have hS : (Sigma.ι Wc c ⁻¹' (π.base ⁻¹' (V : Set Y))).Nonempty := by
       obtain ⟨y, hyU, hyA⟩ := hne c
-      haveI := hUiso c
+      have := hUiso c
       obtain ⟨w', rfl⟩ := exists_apply_eq_of_isIso_morphismRestrict (πc c) (Uc c) y hyU
       refine ⟨w', ?_⟩
       show π (Sigma.ι Wc c w') ∈ V
@@ -122,7 +122,7 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
       subst hdc
       rw [hν, hν] at h
       have h2 := (ιc d).isEmbedding.injective h
-      haveI := hUiso d
+      have := hUiso d
       rw [eq_of_apply_eq_of_isIso_morphismRestrict (πc d) (Uc d) a b ha h2]
     · intro x hx
       obtain ⟨c, hc⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
@@ -132,14 +132,14 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
       have hy : y ∈ Uc c := by
         have : y ∈ ιc c ⁻¹' t c := hc'.1
         rwa [ht'] at this
-      haveI := hUiso c
+      have := hUiso c
       obtain ⟨w, rfl⟩ := exists_apply_eq_of_isIso_morphismRestrict (πc c) (Uc c) y hy
       exact ⟨Sigma.ι Wc c w, (hπι c w).trans (hν c w)⟩
     · intro w hw
       obtain ⟨c, a, rfl⟩ := exists_sigmaι_apply_eq Wc w
       rw [hπι] at hw
       obtain ⟨ha, hO⟩ := hmemV c a hw
-      haveI := hUiso c
+      have := hUiso c
       have h1 : IsIso ((πc c).stalkMap a) := isIso_stalkMap_of_isIso_morphismRestrict (πc c) (Uc c) a ha
       have h2 : IsIso ((ιc c).stalkMap (πc c a)) := isIso_stalkMap_irreducibleComponentι Y c.1 c.2 _ hO
       have h3 : IsIso ((πc c ≫ ιc c).stalkMap a) := by

@@ -62,11 +62,11 @@ theorem exists_isUnit_det_near_embedding_isAlgebraic [Fact p.Prime] [CharP k p] 
     (alc : Y.T.an.kst →+* Z.Kb) (halc : IsStartAnchor Z F Δ alc) :
     ∃ M' : Matrix (Fin Δ.Fr.m) (Fin Δ.Fr.m) Z.Kb, IsUnit M'.det ∧
       WoundFrames.IsFrameDistLE M' (Δ.Fr.M.map (embeddingHom Z)) 1 ∧ ∀ a l, IsAlgebraic (compositumClosure Z) ((M' a l : Z.Kb) : Z.E.Q) := by
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP Y.T.K' p := Y.T.K'.subtype.charP Subtype.val_injective p
-  haveI : CompleteSpace Z.E.Q := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
-  haveI : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
-  haveI : CompleteSpace Y.T.K' := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Y.T.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP Y.T.K' p := Y.T.K'.subtype.charP Subtype.val_injective p
+  have : CompleteSpace Z.E.Q := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : CompleteSpace Z.Kb := Z.Kb_closed.completeSpace_coe
+  have : CompleteSpace Y.T.K' := Desingularization.LogResolution.FiberSystems.TranslationComposition.completeSpace_of_sphericallyComplete Y.T.sph
   let F' : WoundFrames.FFiniteGroundFrame p Y.T.K' Y.T.an.kst := { Δ.Fr with j := j + 1, u := Y.T.u, opb := Y.T.opb }
   let φ : Y.T.K' →+* coeffFieldImage Z :=
     { toFun := fun x => ⟨kappaHom Z x, kappaHom_mem_coeffFieldImage Z x⟩

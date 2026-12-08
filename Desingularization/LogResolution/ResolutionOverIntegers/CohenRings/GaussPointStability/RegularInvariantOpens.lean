@@ -16,7 +16,7 @@ theorem regularInvariantOpens_of_geometricInputs [IsLocalRing k] [FaithfulSMul k
     {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : CubeTower B.F} (H : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogBlowupEquivariance.EquivarianceFromGeometry.GeometricInputs k t) (hk : FrobeniusLiftBase k p κ red s t φ) (hV : IsGoodPerfectValuation k p κ t V B)
     (hB : IsAdmissibleBase k p t B) : ExistsEquivariantLeaf V t B T := by
   intro i s₀ J hJ
-  haveI := DescentUnitLocus.faithfulSMul_field T i
+  have := DescentUnitLocus.faithfulSMul_field T i
   have C : LogBlowupEquivariance.EquivarianceFromGeometry.FrameOverBaseHypotheses V red s t φ B.F B.N (T.X' i) :=
     ⟨hk, hV.1, hV.2.2.1, hV.2.2.2.1.2, hB.1, hB.2.1, ⟨B.N_pos, B.snc⟩, hV.2.2.2.2 i (T.Kf i) (T.X' i)⟩
   rcases LogBlowupEquivariance.EquivarianceFromGeometry.exists_isRegularInvariantOpenOfModel_of_isStable H C (s := s₀.1) ⟨⟨s₀.2.1, s₀.2.2.1, s₀.2.2.2.1⟩, s₀.2⟩ hJ with

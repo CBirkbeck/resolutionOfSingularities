@@ -90,9 +90,9 @@ theorem nonempty_finiteBaseChangeDatum_of_natCast_ne_zero (p : CohenPowerSeriesB
   obtain ⟨e, sb, hsb⟩ := CohenStructureAndGRings.CohenStructureTheorem.existsFinitePBasis p.p p.κ p.ffin
   obtain ⟨_, red, s, φ, -, hB⟩ := existsFrobeniusLiftBasePowerSeries p.p p.κ e sb hsb p.O p.hO d
   refine ⟨⟨⟨p.p, p.O, p.κ, p.hO, d, red, e, s, φ, hB, p.ffin⟩, ψ, rfl, ?_, ?_⟩⟩
-  · letI : Algebra (MvPowerSeries (Fin d) p.O) (PowerSeriesBaseRing.{u} p) := ψ.toAlgebra
-    letI : Algebra (MvPowerSeries (Fin d) p.O) K := ((algebraMap (PowerSeriesBaseRing.{u} p) K).comp ψ).toAlgebra
-    haveI : IsScalarTower (MvPowerSeries (Fin d) p.O) (PowerSeriesBaseRing.{u} p) K := IsScalarTower.of_algebraMap_eq' rfl
+  · let : Algebra (MvPowerSeries (Fin d) p.O) (PowerSeriesBaseRing.{u} p) := ψ.toAlgebra
+    let : Algebra (MvPowerSeries (Fin d) p.O) K := ((algebraMap (PowerSeriesBaseRing.{u} p) K).comp ψ).toAlgebra
+    have : IsScalarTower (MvPowerSeries (Fin d) p.O) (PowerSeriesBaseRing.{u} p) K := IsScalarTower.of_algebraMap_eq' rfl
     refine (⟨hloc, ?_, BaseChangeDatum.finite_of_finite_comp_quotientKer ψ hfin⟩ : IsFiniteLocalBaseChange (PowerSeriesBaseRing.{u} p) (MvPowerSeries (Fin d) p.O) K)
     rw [injective_iff_map_eq_zero]
     intro x hx
@@ -100,7 +100,7 @@ theorem nonempty_finiteBaseChangeDatum_of_natCast_ne_zero (p : CohenPowerSeriesB
     rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem, RingHom.mem_ker]
     exact hx
   · intro i
-    haveI := hloc
+    have := hloc
     apply map_nonunit ψ
     rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff]
     simp [CohenPowerSeriesBase.parameters]

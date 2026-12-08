@@ -8,12 +8,12 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {A : Loca
 
 omit [Desingularization.PerfectBaseField k] in
 theorem compactSpace_locusPoint (L : LocalAlgebraInputs k) : CompactSpace (LocusPoint A) := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
 
 omit [Desingularization.PerfectBaseField k] in
 theorem hausdorffSpace_locusPoint (L : LocalAlgebraInputs k) : T2Space (LocusPoint A) := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   let ι := {J : Desingularization.LogRegularModels.IdealSheaf k A.K // Desingularization.LogRegularModels.IsCoherentIdeal A.F.X J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.F.X J A.F.π}
   refine T2Space.of_injective_continuous (f := fun (u : LocusPoint A) (J : ι) => Desingularization.LogRegularModels.idealNorm A.space J.1 u.1) ?_
     (continuous_pi fun J => continuous_idealNorm J.1 J.2)

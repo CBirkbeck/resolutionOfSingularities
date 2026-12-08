@@ -110,7 +110,7 @@ lemma agreesWithRescaleBelow_mul {n : ℕ} {F G : MvPowerSeries σ K} (hF : Agre
 
 lemma agreesWithRescaleBelow_pow_char (q : ℕ) [Fact q.Prime] [CharP K q] {n : ℕ} {F : MvPowerSeries σ K}
     (hF : AgreesWithRescaleBelow A T hT n F) : AgreesWithRescaleBelow A T hT (n * q) (F ^ q) := by
-  haveI : CharP (MvPowerSeries σ K) q :=
+  have : CharP (MvPowerSeries σ K) q :=
     charP_of_injective_ringHom (f := (C : K →+* MvPowerSeries σ K))
       (fun a b h => by simpa using congrArg constantCoeff h) q
   obtain ⟨L, H, hH, rfl⟩ := hF
@@ -130,7 +130,7 @@ theorem agreesWithRescaleBelow_expChar_pow_of_isPGenerating {N : ℕ} (A₀ A : 
     ∀ n : ℕ, ∀ f ∈ A₀, AgreesWithRescaleBelow A T hT (ringExpChar K ^ n) (τ f) := by
   obtain ⟨hq1, -, hcl⟩ := hS
   obtain ⟨hqp, hqc⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hq1
-  haveI : Fact (ringExpChar K).Prime := ⟨hqp⟩
+  have : Fact (ringExpChar K).Prime := ⟨hqp⟩
   intro n
   induction n with
   | zero =>

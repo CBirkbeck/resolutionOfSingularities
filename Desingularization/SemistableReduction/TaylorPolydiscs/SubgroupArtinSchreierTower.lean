@@ -11,8 +11,8 @@ theorem exists_subgroup_isArtinSchreierTower {k : Type u} [Field k] {p : ℕ} [F
     (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousEverywhere k β Δ) {N : ℕ} (hN : Nat.card Δ = p ^ N) :
     ∀ n ≤ N, ∃ H : @Subgroup Δ (compGroup hΔ), Nat.card H = p ^ n ∧ ∃ w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P,
       IsArtinSchreierTower p n w ∧ InvariantsGeneratedBy (subgroupTuples hΔ H) w ∧ (n ≠ 0 → ‖jacobianAtOrigin w‖ ≤ ρ ^ (p - 1)) := by
-  letI := compGroup hΔ
-  haveI : Finite Δ := hΔ.fin.to_subtype
+  let := compGroup hΔ
+  have : Finite Δ := hΔ.fin.to_subtype
   have pp : p.Prime := Fact.out
   have hM : IsMaximalValuedField P := ⟨hP.ac, hP.sph, hP.onto⟩
   intro n

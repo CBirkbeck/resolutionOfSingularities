@@ -121,7 +121,7 @@ theorem formallyEtale_and_frobenius_finite_mod_prime {p : ℕ} [Fact p.Prime] (h
       rw [← map_natCast (Ideal.Quotient.mk _), Ideal.Quotient.eq_zero_iff_mem]
       exact Ideal.mem_span_singleton_self _)
   have : IsNoetherianRing (AdicCompletion cc R) := hCN R cc
-  letI := (quotientNatCastToAdicCompletion cc p).toAlgebra
+  let := (quotientNatCastToAdicCompletion cc p).toAlgebra
   obtain ⟨F, hF1, hF2⟩ := hF
   have hFr : frobenius (R ⧸ Ideal.span {((p : ℕ) : R)}) p = F :=
     RingHom.ext fun x => (frobenius_def p x).trans (hF1 x).symm
@@ -142,7 +142,7 @@ theorem formallyEtale_and_frobenius_finite_mod_prime {p : ℕ} [Fact p.Prime] (h
 
 theorem formallyEtale_mod_prime_pow {p : ℕ} (hFL : FormallyEtaleOfFormallyEtaleModNilpotent.{w, w, w}) (h1 : (quotientNatCastToAdicCompletion cc p).FormallyEtale) (n : ℕ) (hn : 0 < n) :
     (quotientNatCastToAdicCompletion cc (p ^ n)).FormallyEtale := by
-  letI := (quotientNatCastToAdicCompletion cc (p ^ n)).toAlgebra
+  let := (quotientNatCastToAdicCompletion cc (p ^ n)).toAlgebra
   have hnil : IsNilpotent (Ideal.span {((p : ℕ) : R ⧸ Ideal.span {((p ^ n : ℕ) : R)})}) := by
     refine ⟨n, ?_⟩
     have h0 : ((p ^ n : ℕ) : R ⧸ Ideal.span {((p ^ n : ℕ) : R)}) = 0 := by

@@ -135,7 +135,7 @@ end SquareZeroExtensionUniqueness
 open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.SquareZeroExtensionUniqueness in
 theorem torsorAlgebraFormallyUnramified : TorsorAlgebraFormallyUnramified.{u} p := by
   intro kb n S _ C J r r' lab _
-  letI := (polynomialToTorsorAlgebra p kb C J lab).toAlgebra
+  let := (polynomialToTorsorAlgebra p kb C J lab).toAlgebra
   show Algebra.FormallyUnramified (IntegralCoordinateRing kb r n) (TorsorAlgebra p C J r')
   rw [Algebra.FormallyUnramified.iff_comp_injective]
   intro B _ _ I hI f₁ f₂ h

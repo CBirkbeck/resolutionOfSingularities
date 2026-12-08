@@ -40,7 +40,7 @@ theorem toQuotient_surjective_mod_interiorCharacter_pow (m : ℕ) :
         adjoinToChartQuotient T hQ hQ'T hα' tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL ht x =
       Ideal.Quotient.mk (Ideal.span {(adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).definingElement})
         ((adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).interiorCharacter ^ m * z) := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
   exact exists_sub_eq_mk_pow_mul_of_baseChange_approx _ _ _ _ (completedBaseChangeChart_definingElement _ _ _ _ _ _ _ _ _ _).symm (completedBaseChangeChart_interiorCharacter _ _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (adjoinToChartQuotient T hQ hQ'T hα' tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL ht)
     (baseChangeToCompletion_surjective_mod_span T.T (appendZeroSubmonoidHom hQ) m)
@@ -59,7 +59,7 @@ theorem mem_span_pow_of_adjoinToChartQuotient_eq_mul (m : ℕ) :
         Ideal.Quotient.mk (Ideal.span {(adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).definingElement})
           ((adjoinCompletedChart T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL).interiorCharacter ^ m * z)) →
       x ∈ Ideal.span {interiorUnitMonomial hα' tt} ^ m := by
-  letI := algebraMonoidAlgebra T.T.toToricFPair; letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+  let := algebraMonoidAlgebra T.T.toToricFPair; let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
   exact mem_ideal_of_eq_mk_pow_mul _ _ _ _ (completedBaseChangeChart_definingElement _ _ _ _ _ _ _ _ _ _).symm (completedBaseChangeChart_interiorCharacter _ _ _ _ _ _ _ _ _ _).symm m
     (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (adjoinToChartQuotient T hQ hQ'T hα' tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL ht)
     (tensorToAdjoin T hQ tt) (tensorToAdjoin_surjective T hQ tt) (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)

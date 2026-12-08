@@ -55,8 +55,8 @@ theorem cubeLogJacobianUnit_of_monomialsMemMono (k : Type u) [Field k] [Desingul
     simpa using this
   have hIsPt : IsPoint R' := isPoint_of_mem_spec_cubeChartOfGenerator hB hNF i v N hQ g hR hR'sp hdom
   have htr : HasPDegree (ringExpChar K') K' (Fintype.card ((Fin c.r ⊕ Fin c.c ⊕ Fin c.d) ⊕ ι)) := by
-    haveI := essFiniteType_of_isPoint hB hR
-    haveI := essFiniteType_of_isPoint hB hIsPt
+    have := essFiniteType_of_isPoint hB hR
+    have := essFiniteType_of_isPoint hB hIsPt
     have e1 : Algebra.trdeg k K' = ((Fintype.card ι : ℕ) : Cardinal.{u}) + Algebra.trdeg k K := by
       rw [trdeg_eq_add_card_of_algebraicIndependent i v hQ.2.1 hQ.2.2, add_comm]
     have h1 := ((pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (K := K') (K' := K) (n := c.r + c.c + c.d) e1).2 c.dim

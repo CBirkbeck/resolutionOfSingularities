@@ -593,7 +593,7 @@ lemma infinite_of_isCoefficientField {Ω : Type u} [NontriviallyNormedField Ω] 
     {F₁ : Subfield Ω} (hF : IsCoefficientField F₁) : Infinite F₁ := by
   by_contra hfin
   rw [not_infinite_iff_finite] at hfin
-  haveI := Fintype.ofFinite F₁
+  have := Fintype.ofFinite F₁
   set q := Fintype.card F₁ with hqdef
   have hq : 1 < q := Fintype.one_lt_card
   obtain ⟨θ, hθ⟩ := IsAlgClosed.exists_root

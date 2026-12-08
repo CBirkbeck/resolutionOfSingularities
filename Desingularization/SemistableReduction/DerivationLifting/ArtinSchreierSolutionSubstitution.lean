@@ -73,8 +73,8 @@ theorem exists_subst_eq_of_artinSchreier_solution {π c β ρ γ κ : P} {H g q 
     (hxeq : x ^ p - MvPowerSeries.C (i π ^ (p - 1)) * x = PowerSeries.subst f (PowerSeries.map i H)) :
     ∃ θ : MvPowerSeries σ Q, CoeffsNormLeOne θ ∧ MvPowerSeries.constantCoeff θ = 0 ∧
       PowerSeries.subst θ (PowerSeries.map i e) = f ∧ PowerSeries.subst θ (PowerSeries.map i y) = x := by
-  haveI : CharP Q p := charP_of_injective_ringHom i.injective p
-  haveI : CharP (MvPowerSeries σ Q) p := charP_mvPowerSeries p
+  have : CharP Q p := charP_of_injective_ringHom i.injective p
+  have : CharP (MvPowerSeries σ Q) p := charP_mvPowerSeries p
   have hβ0 : β ≠ 0 := by rintro rfl; rw [mul_zero] at hγ; exact hρ0 hγ.symm
   have hsf : PowerSeries.HasSubst f := PowerSeries.HasSubst.of_constantCoeff_zero hf0
   have hu : IsUnit (PowerSeries.coeff 1 q) := by

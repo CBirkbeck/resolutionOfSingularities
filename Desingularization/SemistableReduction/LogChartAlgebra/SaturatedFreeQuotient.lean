@@ -49,7 +49,7 @@ theorem exists_saturated_free_quotient_by_face (Q : AddSubmonoid (Fin r → ℤ)
     exact (hGmem _).2 ⟨x + f₂, hzF', f₂, h₂, by abel⟩
   let N : Submodule ℤ (Fin r → ℤ) := AddSubgroup.toIntSubmodule G
   have hN : ∀ x, x ∈ N ↔ x ∈ G := fun x => by rw [← SetLike.mem_coe, AddSubgroup.coe_toIntSubmodule]; rfl
-  haveI : Module.IsTorsionFree ℤ ((Fin r → ℤ) ⧸ N) := Module.IsTorsionFree.of_smul_eq_zero (fun z m hzm => by
+  have : Module.IsTorsionFree ℤ ((Fin r → ℤ) ⧸ N) := Module.IsTorsionFree.of_smul_eq_zero (fun z m hzm => by
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective N m
     rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, hN] at hzm
     by_cases hz : z = 0

@@ -55,7 +55,7 @@ theorem isPresentedFunctionWithResidue_pulledPointFunction [CompleteSpace Ω] [I
       rw [e]
       exact ⟨⟨((r : K) : Ω), (le_sup_left : K ≤ adjoinTuple K ![Y.u]) (r : K).2⟩, hr', rfl⟩
     refine ⟨?_, hmem⟩
-    letI : Field (groundPolynomial (if true then X.Θ else X.Θi).gr (centerSubring X.C₂) X.e) := hgB.1.toField
+    let : Field (groundPolynomial (if true then X.Θ else X.Θi).gr (centerSubring X.C₂) X.e) := hgB.1.toField
     let f := (evalHom hA).restrict _ _ hmem
     have hsurj : Function.Surjective f := by
       rintro ⟨c, hc⟩

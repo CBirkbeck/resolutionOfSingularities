@@ -44,7 +44,7 @@ theorem exists_noetherNormalization_specialFiber {k A : Type*} [CommRing k] [IsD
   classical
   set J := Ideal.span {algebraMap k A ϖ}
   let κ := k ⧸ maximalIdeal k
-  letI : Field κ := Ideal.Quotient.field _
+  let : Field κ := Ideal.Quotient.field _
   have hmax : maximalIdeal k = Ideal.span {ϖ} := hϖ.maximalIdeal_eq
   let ψ : κ →+* A ⧸ J := Ideal.Quotient.lift (maximalIdeal k)
     ((Ideal.Quotient.mk J).comp (algebraMap k A)) (by
@@ -53,7 +53,7 @@ theorem exists_noetherNormalization_specialFiber {k A : Type*} [CommRing k] [IsD
       obtain ⟨c, rfl⟩ := ha
       simp only [RingHom.comp_apply, map_mul]
       rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _), zero_mul])
-  letI : Algebra κ (A ⧸ J) := ψ.toAlgebra
+  let : Algebra κ (A ⧸ J) := ψ.toAlgebra
   have : IsScalarTower k κ (A ⧸ J) := IsScalarTower.of_algebraMap_eq (fun c => rfl)
   have : Algebra.FiniteType κ (A ⧸ J) := by
     have : Algebra.FiniteType k (A ⧸ J) :=

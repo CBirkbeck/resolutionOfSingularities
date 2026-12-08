@@ -41,7 +41,7 @@ theorem hasStructureNearOfNormalizedBlowupSnc_of_finiteNormalization (hFN : Desi
 
 theorem existsOpenNormPowLtIdealNorm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.ExistsOpenNormPowLtIdealNorm Λ p κ red s t φ := by
   intro hB KY _ _ _ FY FN hX hsub w hw hn
-  letI : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
+  let : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
   have hvar := FY.var
   have hI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB
   have hP := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB

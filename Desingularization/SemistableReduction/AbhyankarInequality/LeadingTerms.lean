@@ -25,7 +25,7 @@ theorem hasLeadingTerms_of_isImmediate {T : Set Ω} {K L : IntermediateField k �
 
 theorem exists_isSeparable_pow_pow (p : ℕ) [hp : Fact p.Prime] [CharP k p] (F : IntermediateField k Ω) (a : Ω)
     (ha : IsIntegral F a) : ∃ n : ℕ, IsSeparable F (a ^ p ^ n) := by
-  haveI : CharP F p := charP_of_injective_algebraMap (algebraMap k F).injective p
+  have : CharP F p := charP_of_injective_algebraMap (algebraMap k F).injective p
   obtain ⟨n, g, hg, hgf⟩ := exists_separable_of_irreducible (p := p) (minpoly.irreducible ha)
     hp.out.ne_zero
   refine ⟨n, ?_⟩
@@ -43,19 +43,19 @@ theorem isIntegral_of_isIntegral_tower (K F baseField : IntermediateField k Ω) 
     (a : Ω) (ha : IsIntegral K a) : IsIntegral F a := by
   have hKF : ∀ c ∈ (K : Set Ω), IsIntegral F c := by
     intro c hc
-    letI : Algebra baseField F := (IntermediateField.inclusion hA).toRingHom.toAlgebra
-    haveI : IsScalarTower baseField F Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+    let : Algebra baseField F := (IntermediateField.inclusion hA).toRingHom.toAlgebra
+    have : IsScalarTower baseField F Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
     exact (hK c hc).tower_top
   set KF := IntermediateField.adjoin F (K : Set Ω)
-  haveI : Algebra.IsAlgebraic F KF := isAlgebraic_adjoin hKF
+  have : Algebra.IsAlgebraic F KF := isAlgebraic_adjoin hKF
   let φ : K →+* KF :=
     { toFun := fun c => ⟨c, subset_adjoin F _ c.2⟩
       map_one' := rfl
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  letI : Algebra K KF := φ.toAlgebra
-  haveI : IsScalarTower K KF Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra K KF := φ.toAlgebra
+  have : IsScalarTower K KF Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact isIntegral_trans (R := F) (A := KF) a ha.tower_top
 
 end Desingularization.SemistableReduction.ImmediateExtensions.AbhyankarMonomialValue

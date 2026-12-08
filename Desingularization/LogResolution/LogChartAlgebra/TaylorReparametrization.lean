@@ -118,9 +118,9 @@ theorem taylorMap_eq_subst_taylorReparametrization {σ' : Type} {r' c' d' : ℕ}
 theorem derivation_eq_zero_of_isEtaleOver (P A : Subalgebra k K) (h : P ≤ A) (hE : IsEtaleOver P A h)
     (hfrac : ∀ x : K, ∃ a ∈ A, ∃ b ∈ A, b ≠ 0 ∧ x = a / b)
     (D : Derivation k K K) (hP : ∀ p ∈ P, D p = 0) : D = 0 := by
-  letI : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : Algebra.Etale P A := hE
-  haveI : IsScalarTower P A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : Algebra.Etale P A := hE
+  have : IsScalarTower P A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   let D' : Derivation P A K :=
     { toFun := fun a => D (a : K)
       map_add' := fun a b => by simp

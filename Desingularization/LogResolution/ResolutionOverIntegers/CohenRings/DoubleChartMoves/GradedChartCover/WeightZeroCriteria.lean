@@ -23,14 +23,14 @@ theorem mem_homogeneous_of_forall_mk_mem_pieceModPow {l : Fin J → ℤ} {s : S}
     exact ⟨s', hs', Ideal.Quotient.eq.1 e.symm⟩
 
 theorem one_mem_homogeneous_zero : (1 : S) ∈ 𝒢.𝒜 0 := mem_homogeneous_of_forall_mk_mem_pieceModPow 𝒢 fun M => by
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   rw [map_one]
   exact SetLike.GradedOne.one_mem (A := pieceModPow 𝒢 M)
 
 theorem mul_mem_homogeneous {l l' : Fin J → ℤ} {a b : S} (ha : a ∈ 𝒢.𝒜 l) (hb : b ∈ 𝒢.𝒜 l') :
     a * b ∈ 𝒢.𝒜 (l + l') :=
   mem_homogeneous_of_forall_mk_mem_pieceModPow 𝒢 fun M => by
-    letI := 𝒢.graded M
+    let := 𝒢.graded M
     rw [map_mul]
     exact SetLike.GradedMul.mul_mem (A := pieceModPow 𝒢 M) (mk_mem_pieceModPow 𝒢 M ha) (mk_mem_pieceModPow 𝒢 M hb)
 
@@ -58,7 +58,7 @@ theorem weightZeroOfMulEqWeightZero : WeightZeroOfMulEqWeightZero.{u} := by
   intro J S _ _ I 𝒢 a b v ha hb hreg hab
   obtain ⟨k, hk⟩ := Ideal.exists_pow_inf_eq_pow_smul I (Ideal.span {b} : Submodule S S)
   refine 𝒢.closed 0 v fun M => ?_
-  letI := 𝒢.graded (M + k)
+  let := 𝒢.graded (M + k)
   obtain ⟨s₀, hs₀, e₀⟩ :=
     (DirectSum.decompose (GradingModPowers.pieceModPow 𝒢 (M + k)) (Ideal.Quotient.mk (I ^ (M + k)) v) 0).2
   refine ⟨s₀, hs₀, ?_⟩

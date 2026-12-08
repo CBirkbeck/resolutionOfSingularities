@@ -10,15 +10,15 @@ variable {F : Type u} [Field F] {e q : ℕ}
 theorem exists_eval_xPowAdd_eq [IsAlgClosed F] (g : Fin e → MvPolynomial (Fin e) F) (hg : ∀ l, (g l).totalDegree < q)
     (y : Fin e → F) : ∃ x : Fin e → F, ∀ l, eval x (xPowAdd q g l) = y l := by
   classical
-  haveI := moduleFinite_adjoin_range_xPowAdd g hg
-  haveI : Algebra.IsIntegral (Algebra.adjoin F (Set.range (xPowAdd q g))) (MvPolynomial (Fin e) F) := inferInstance
-  haveI : Algebra.IsAlgebraic (Algebra.adjoin F (Set.range (xPowAdd q g))) (MvPolynomial (Fin e) F) := inferInstance
+  have := moduleFinite_adjoin_range_xPowAdd g hg
+  have : Algebra.IsIntegral (Algebra.adjoin F (Set.range (xPowAdd q g))) (MvPolynomial (Fin e) F) := inferInstance
+  have : Algebra.IsAlgebraic (Algebra.adjoin F (Set.range (xPowAdd q g))) (MvPolynomial (Fin e) F) := inferInstance
   have hB : IsTranscendenceBasis F (xPowAdd q g) :=
     Algebra.IsAlgebraic.isTranscendenceBasis_of_lift_le_trdeg_of_finite F (xPowAdd q g) (by simp)
   have hind : AlgebraicIndependent F (xPowAdd q g) := hB.1
   let ev : Algebra.adjoin F (Set.range (xPowAdd q g)) →ₐ[F] F := (aeval y).comp hind.aevalEquiv.symm.toAlgHom
   have hsurj : Function.Surjective ev := fun c => ⟨algebraMap F _ c, by simp [ev]⟩
-  haveI hm : (RingHom.ker ev).IsMaximal := RingHom.ker_isMaximal_of_surjective ev hsurj
+  have hm : (RingHom.ker ev).IsMaximal := RingHom.ker_isMaximal_of_surjective ev hsurj
   obtain ⟨Q, hQ, hQc⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := MvPolynomial (Fin e) F)
     (RingHom.ker ev) (by
       intro r hr

@@ -61,7 +61,7 @@ theorem exists_monomial_hull_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (
     ∃ E : Finset (Fin C.r → ℕ), ((z : Ω) ≠ 0 → E.Nonempty) ∧
       (∀ b : ℝ, (∀ π, IsInUnitBall C.R C.x π → ‖π z‖ ≤ b) → ∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ b) ∧
       ∀ (μ : Ω) (T' : Subring Ω), C.R.toSubring ≤ T' → (∀ α ∈ E, (∏ i, C.x i ^ α i) / μ ∈ T') → (z : Ω) / μ ∈ T' := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   refine exists_monomial_hull_of_subring (p := p) hk C C.R.toSubring (C.isNoetherianRing_centerRing hk) (isValuationLocal_centerRing C) (RingHom.id C.R) (fun _ => rfl)
     (adaptedCoordinatePoint_of_isPBasis ho C _ (isValuationLocal_centerRing C) (RingHom.id C.R) (fun _ => rfl) (isPBasis_coordInRing C hk) fun s hs => ?_) C.R le_rfl z
   have hm := (mem_maximalIdeal_chartRing_iff C s).2 (normValuation_lt_one_iff.2 hs)
@@ -98,8 +98,8 @@ theorem exists_monomial_hull_of_numParamCoords_eq_zero (hk : ∀ c : k, algebraM
     (hT : ExistsToricRefinement k Ω (normValuation Ω)) (C : ValuationChart (normValuation Ω) K) (hc : C.c = 0) (g : C.R) (hg : (g : Ω) ≠ 0) :
     ∃ E : Finset (Fin C.r → ℕ), E.Nonempty ∧ (∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ ‖(g : Ω)‖) ∧
       ∀ (μ : Ω) (T' : Subring Ω), C.R.toSubring ≤ T' → (∀ α ∈ E, (∏ i, C.x i ^ α i) / μ ∈ T') → (g : Ω) / μ ∈ T' := by
-  letI := isLocalRing_chartRing C
-  haveI := C.isNoetherianRing_centerRing hk
+  let := isLocalRing_chartRing C
+  have := C.isNoetherianRing_centerRing hk
   have hd := adaptedCoordinatePoint_of_isPBasis (p := p) ho C _ (isValuationLocal_centerRing C) (RingHom.id C.R) (fun _ => rfl) (isPBasis_coordInRing C hk) fun s hs => by
     have hm := (mem_maximalIdeal_chartRing_iff C s).2 (normValuation_lt_one_iff.2 hs)
     rw [← span_paramInRing C] at hm
@@ -216,7 +216,7 @@ theorem exists_finset_mem_localHenselization_adjoin (hk : ∀ c : k, algebraMap 
   rw [localHenselization_eq_henselValues, ← e3]
   have hκ' : κ.toSubring ≤ localizationAtNormOne R.toSubring b := fun c hc =>
     ⟨c, Subring.subset_closure (Or.inl (hκ c hc)), 1, one_mem _, norm_one, by simp⟩
-  letI := algebraOfLE hκ'
+  let := algebraOfLE hκ'
   obtain ⟨F, z₀, hF, hz', -⟩ := h R.toSubring hSR hR (fun _ => rfl)
   exact ⟨hκ', F, z₀, hF, hz'.symm⟩
 

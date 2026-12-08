@@ -8,7 +8,7 @@ universe u
 theorem map_smul_D_mem_span_image {B0 B1 : Type*} [CommRing B0] [CommRing B1] (φ : B0 →+* B1) (T0 : Set B0) (g x : B0)
     (h : g • D ℤ B0 x ∈ Submodule.span B0 (D ℤ B0 '' T0)) :
     φ g • D ℤ B1 (φ x) ∈ Submodule.span B1 (D ℤ B1 '' (φ '' T0)) := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   have h1 := kaehlerMap_mem_span_D_image φ T0 _ h
   rw [LinearMap.map_smul, KaehlerDifferential.map_D] at h1
   exact h1
@@ -18,7 +18,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ]
 theorem existsAwayOmegaSpanned : ExistsAwayOmegaSpanned Λ := by
   intro p _ κ _ _ red ee m sb t ph hB K _ _ _ π A P _ Sg r c Q e α y T hA hSg hgen hα hQA hyA hπR hαN hpR htR hU
     hTf hTR
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   have hBase := chartAxioms_of_isNoetherianRing Λ
   have hRA : localizationAt A P ∈ spec A := ⟨P, inferInstance, rfl⟩
   set R := localizationAt A P with hRdef
@@ -86,7 +86,7 @@ theorem existsAwayOmegaSpanned : ExistsAwayOmegaSpanned Λ := by
   have hy1 : ∀ i, y i ∈ away A f1 := fun i => hAA1 (hyA i)
   set J1 := Ideal.span {(⟨unitMonomial e α, hQ1 α hα.1⟩ : away A f1)} with hJ1
   have hft : Algebra.FiniteType Λ (away A f1 ⧸ J1) := by
-    haveI : Algebra.FiniteType Λ (away A f1) := (hBase.chart hA1).2.2.2
+    have : Algebra.FiniteType Λ (away A f1) := (hBase.chart hA1).2.2.2
     exact Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ Λ J1) (Ideal.Quotient.mkₐ_surjective Λ J1)
   have hJmul : ∀ x ∈ away A f1, ∀ z : away A f1, (z : K) = x * unitMonomial e α → z ∈ J1 := by
     intro x hx z hz

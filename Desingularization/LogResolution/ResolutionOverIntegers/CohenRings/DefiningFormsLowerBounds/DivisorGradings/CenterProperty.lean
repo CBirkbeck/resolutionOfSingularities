@@ -48,10 +48,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.centerProperty : TorsorPointHasCenter.{u} Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
-  haveI := hMB.isDomain
-  haveI := hMB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
+  have := hMB.isDomain
+  have := hMB.isNoetherianRing_of_frobeniusLiftBase
+  have := hMB.charZero
   intro D w₀ hw₀ w'' hw'' wH hwH hov hcen wHp hR hres hT
   obtain ⟨R0, hR0, hc⟩ := hcen
   have hin : idealNorm D.S.F.X D.S.F.π w₀ = Real.exp (-1) := (D.nb.1 hw₀).2

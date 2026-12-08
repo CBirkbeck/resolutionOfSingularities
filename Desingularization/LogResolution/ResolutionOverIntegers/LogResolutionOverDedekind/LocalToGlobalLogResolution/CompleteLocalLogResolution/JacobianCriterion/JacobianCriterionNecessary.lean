@@ -40,7 +40,7 @@ theorem eq_zero_of_isPBasis_of_apply_eq_zero {R P : Type u} [CommRing R] [CommRi
 theorem isFrobeniusFinite_of_forall_eq_sum_pMonomial {P : Type u} [CommRing P] [CharP P p] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → P)
     (hs : ∀ f : P, ∃ a : (ι → Fin p) → P, f = ∑ I, pMonomial p t I * a I ^ p) : IsFrobeniusFinite p P := by
   classical
-  letI alg : Algebra P P := (frobenius P p).toAlgebra
+  let alg : Algebra P P := (frobenius P p).toAlgebra
   change @Module.Finite P P _ _ alg.toModule
   refine (@Module.finite_def P P _ _ alg.toModule).2 ⟨Finset.univ.image (pMonomial p t), ?_⟩
   rw [eq_top_iff]

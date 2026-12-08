@@ -87,7 +87,7 @@ theorem exists_multiplicativelyIndependentValues_basis {R : ℕ} {x : Fin R → 
       rcases this with h | h
       · exact h
       · exact absurd h (by exact_mod_cast hN)
-    haveI : Module.Finite ℤ M := Module.Finite.of_basis b
+    have : Module.Finite ℤ M := Module.Finite.of_basis b
     have := hli.fintype_card_le_finrank
     rw [Module.finrank_eq_card_basis b] at this
     simpa using this

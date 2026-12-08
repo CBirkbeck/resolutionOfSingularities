@@ -56,8 +56,8 @@ theorem exists_homogeneous_prime_le (G : TorusGrading k L n) {B : Subalgebra k L
     ∃ q0 : Ideal B, q0.IsPrime ∧ q0 ≤ q ∧ (∀ x : B, (∃ l, (x : L) ∈ G.pc l) → x ∈ q → x ∈ q0) ∧
       ∀ (s : Finset (Fin n → ℤ)) (c : (Fin n → ℤ) → B), (∀ l ∈ s, (c l : L) ∈ G.pc l) →
         ∑ l ∈ s, c l ∈ q0 → ∀ l ∈ s, c l ∈ q0 := by
-  letI : DecidableEq (Lex (Fin n → ℤ)) := LinearOrder.toDecidableEq
-  letI : GradedRing (gradedPiece G B) := gradedRingOfIsHomogeneous G hB
+  let : DecidableEq (Lex (Fin n → ℤ)) := LinearOrder.toDecidableEq
+  let : GradedRing (gradedPiece G B) := gradedRingOfIsHomogeneous G hB
   refine ⟨(q.homogeneousCore (gradedPiece G B)).toIdeal, hq.homogeneousCore, Ideal.toIdeal_homogeneousCore_le _ _, ?_, ?_⟩
   · rintro x ⟨l, hl⟩ hx
     exact Ideal.mem_homogeneousCore_of_homogeneous_of_mem ⟨toLex l, mem_gradedPiece.2 hl⟩ hx

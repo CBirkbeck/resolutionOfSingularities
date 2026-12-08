@@ -80,8 +80,8 @@ theorem exists_additiveSystemRelation_familyPoint_false (hP1 : ExistsProductChar
     ∃ s₀ t', D.Gen Q s₀ ∧ D.Gen (familyPoint Z false t Q) t' ∧ X.Psi t (familyPoint Z false t Q).1 s₀ t' ∧
       ∀ Q' ∈ D.disc Q s₀, ∃ s, X.Psi t (familyPoint Z false t Q').1 s t' ∧ s₀ - s ∈ D.tiny := by
   obtain ⟨hLev, -, -, -, hE0, -, hGen, -, -, htiny, -, -, -, -, hGa, hp, hch, -⟩ := id hH
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hQl : Q.1 ∈ X.Lev 6 := by
     have := D.E0_lev Q hQ; rw [hLev] at this; exact this.1
   rw [hE0] at hQ

@@ -81,7 +81,7 @@ theorem nearSet_modelFrame_of_nearSet (hI : IdealSheafProperties k) (hV : Variet
 omit [FaithfulSMul k K] in
 theorem continuous_idealNorm (F : EquivariantBoundaryVariety k K 0) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) (hJc : IsCosupportedIn F.X J F.π) :
     @Continuous _ _ F.topology _ (idealNorm F.X J) := by
-  letI := F.topology
+  let := F.topology
   exact continuous_iff_le_induced.2
     (iInf_le (fun J : {J : IdealSheaf k K // IsCoherentIdeal F.X J ∧ IsCosupportedIn F.X J F.π} =>
       TopologicalSpace.induced (idealNorm F.X J.1) inferInstance) ⟨J, hJ, hJc⟩)

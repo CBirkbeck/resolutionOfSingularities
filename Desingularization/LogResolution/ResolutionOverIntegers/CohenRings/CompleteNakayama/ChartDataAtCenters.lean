@@ -63,7 +63,7 @@ theorem monomial_ne_zero_of_isPartOfRegularSystemOfParameters {n : ℕ} {S' : Ty
         (Ideal.Quotient.mk _ (C'.coord (ι k))))) :
     algebraMap (ChartQuotient C') (Localization.AtPrime (quotientPrime C' z)) (Ideal.Quotient.mk _ C'.monomial) ≠ 0 := by
   classical
-  haveI : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
+  have : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
     Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (Localization.AtPrime (quotientPrime C' z))
   have hle : Ideal.span {C'.definingEquation p} ≤ z := (Ideal.span_singleton_le_iff_mem _).mpr (definingEquation_mem_of_mem C' z hpz hxz)
   set ι : S' →+* Localization.AtPrime (quotientPrime C' z) :=
@@ -114,9 +114,9 @@ theorem exists_isPrime_isRegularLocalRing_eq_unit_mul_monomial (hAC : MonicPolyn
           w * algebraMap (ChartQuotient C') (Localization.AtPrime (quotientPrime C' z)) (Ideal.Quotient.mk _ (∏ l, C'.coord l ^ μ l)) := by
   classical
   obtain ⟨hN, -, hz, hreg, hrsp⟩ := chartEquationQuotientIsRegularComplete.{u} (p := p) hK n S' C' C'.g z hpz hxz
-  haveI : IsNoetherianRing (ChartQuotient C') := hN
-  haveI : (quotientPrime C' z).IsPrime := hz
-  haveI : IsRegularLocalRing (Localization.AtPrime (quotientPrime C' z)) := hreg
+  have : IsNoetherianRing (ChartQuotient C') := hN
+  have : (quotientPrime C' z).IsPrime := hz
+  have : IsRegularLocalRing (Localization.AtPrime (quotientPrime C' z)) := hreg
   have hFFz := definingEquation_mem_of_mem C' z hpz hxz
   have hle : Ideal.span {C'.definingEquation p} ≤ z := (Ideal.span_singleton_le_iff_mem _).mpr hFFz
   have hγ : ∀ i, i ∉ C.xs → γ i = 0 := by

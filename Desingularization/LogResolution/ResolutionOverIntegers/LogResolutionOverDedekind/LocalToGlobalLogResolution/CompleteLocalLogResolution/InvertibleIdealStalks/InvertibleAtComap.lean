@@ -52,8 +52,8 @@ theorem isInvertibleAt_of_eq_span_nonZeroDivisor {X : Scheme.{u}} (a : X.IdealSh
     (hf : f ∈ nonZeroDivisors Γ(X, U.1)) (hU : a.ideal U = Ideal.span {f}) (x : X) (hx : x ∈ U.1) :
     IsInvertibleAt a x := by
   refine ⟨(X.presheaf.germ U.1 x hx).hom f, ?_, ?_⟩
-  · letI : Algebra Γ(X, U.1) (X.presheaf.stalk x) := (X.presheaf.germ U.1 x hx).hom.toAlgebra
-    haveI := U.2.isLocalization_stalk ⟨x, hx⟩
+  · let : Algebra Γ(X, U.1) (X.presheaf.stalk x) := (X.presheaf.germ U.1 x hx).hom.toAlgebra
+    have := U.2.isLocalization_stalk ⟨x, hx⟩
     exact IsLocalization.nonZeroDivisors_le_comap (U.2.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
       (X.presheaf.stalk x) hf
   · rw [stalkIdeal_eq_map_germ a x U hx, hU, Ideal.map_span, Set.image_singleton]
@@ -64,8 +64,8 @@ theorem exists_affine_span_nonZeroDivisor_of_isInvertibleAt {X : Scheme.{u}} [Is
   obtain ⟨U, hU, hxU, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
   have hU' : U ∈ X.affineOpens := hU
-  haveI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU'⟩
-  letI : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
+  have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU'⟩
+  let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra
   have hloc : IsLocalization (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl (X.presheaf.stalk x) :=
     hU.isLocalization_stalk ⟨x, hxU⟩
   set M := (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl with hMdef
@@ -101,7 +101,7 @@ theorem exists_affine_span_nonZeroDivisor_of_isInvertibleAt {X : Scheme.{u}} [Is
   have hxr : x ∈ X.basicOpen r := by
     rw [X.mem_basicOpen r x hxU]
     exact IsLocalization.map_units (X.presheaf.stalk x) (⟨r, hrM⟩ : M)
-  haveI hlocr := hU.isLocalization_basicOpen r
+  have hlocr := hU.isLocalization_basicOpen r
   refine ⟨X.affineBasicOpen (U := ⟨U, hU'⟩) r, algebraMap Γ(X, U) Γ(X, X.basicOpen r) g, hxr, ?_, ?_⟩
   · show algebraMap Γ(X, U) Γ(X, X.basicOpen r) g ∈ nonZeroDivisors Γ(X, X.basicOpen r)
     rw [mem_nonZeroDivisors_iff_right]

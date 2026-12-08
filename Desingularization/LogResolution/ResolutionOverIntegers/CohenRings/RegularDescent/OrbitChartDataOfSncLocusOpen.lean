@@ -20,7 +20,7 @@ theorem existsOrbitChartData_of_homogeneousLogChart {Λ : Type u} [CommRing Λ] 
     (hRing : HomogeneousLogChartWithResidueCoords Λ) : ExistsOrbitChartData Λ := by
   intro p _ κ _ _ red e m s t φ hB K _ _ _ j F W V R r hW hV hInv hr hu hR hsnc h1 T hT
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
   have hb : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   have hg : GradingProperties Λ := gradingProperties_of_chartAxioms (k := Λ) hb
   obtain ⟨x, y, hZx, hxR, hRx, hTx, hIntx, hmΛx, -, -, ⟨D⟩⟩ :=
@@ -31,13 +31,13 @@ theorem existsOrbitChartData_of_homogeneousLogChart {Λ : Type u} [CommRing Λ] 
   have hyl : IsLocalSubalgebra y := (hb.spec_iff.1 E.yA).1
   have hBy : E.A ≤ y := (hb.spec_iff.1 E.yA).2.1
   have hBc := E.chart
-  haveI : Algebra.FiniteType Λ E.A := (hb.chart hBc).2.2.2
-  haveI : IsNoetherianRing E.A := (hb.chart hBc).1
+  have : Algebra.FiniteType Λ E.A := (hb.chart hBc).2.2.2
+  have : IsNoetherianRing E.A := (hb.chart hBc).1
   obtain ⟨qB, hqB, hqBU, -, hqBloc⟩ := hb.atPrime hBy E.yA
-  haveI : qB.IsPrime := hqB
-  letI : Algebra E.A y := (Subalgebra.inclusion hBy).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime y qB := hqBloc
-  haveI : IsLocalRing y := hb.loc_iff.1 hyl
+  have : qB.IsPrime := hqB
+  let : Algebra E.A y := (Subalgebra.inclusion hBy).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime y qB := hqBloc
+  have : IsLocalRing y := hb.loc_iff.1 hyl
   let _ : GradedAlgebra (subalgebraPiece F.G E.A) := subalgebraGradedAlgebra F.G E.A E.inv
   let xB : Fin E.nr → E.A := fun i => ⟨E.xp i, E.xpA i⟩
   have hxBd : ∀ i, xB i ∈ subalgebraPiece F.G E.A (E.dx i) := fun i => mem_subalgebraPiece_iff.2 (E.xpd i)
@@ -85,13 +85,13 @@ theorem existsOrbitChartData_of_homogeneousLogChart {Λ : Type u} [CommRing Λ] 
     rw [← hmaxy]; ext z; exact IsLocalRing.mem_maximalIdeal z
   have hp0 : (p : E.A) ∈ qB := by
     rw [hpB]; exact Ideal.mul_mem_right _ _ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.PBasisLocalization.monomial_mem xB E.α E.hα qB hxBq)
-  haveI hntq : Nontrivial (E.A ⧸ qB) := Ideal.Quotient.nontrivial_iff.2 hqB.ne_top
-  haveI : CharP (E.A ⧸ qB) p := (@CharP.charP_iff_prime_eq_zero _ _ hntq p Fact.out).2 (by
+  have hntq : Nontrivial (E.A ⧸ qB) := Ideal.Quotient.nontrivial_iff.2 hqB.ne_top
+  have : CharP (E.A ⧸ qB) p := (@CharP.charP_iff_prime_eq_zero _ _ hntq p Fact.out).2 (by
     rw [← map_natCast (Ideal.Quotient.mk qB), Ideal.Quotient.eq_zero_iff_mem]; exact hp0)
   have hmΛB : ∀ c ∈ maximalIdeal Λ, algebraMap Λ E.A c ∈ qB := fun c hc =>
     (hqBU _).2 (fun hu => (hmΛx c hc).2
       ((E.iso 0 _ (E.A.algebraMap_mem c) (algebraMap_mem_piece_zero F.G c)).1 hu))
-  haveI : CharP (ResidueField (Localization.AtPrime qB)) p := (CharP.charP_iff_prime_eq_zero Fact.out).2 (by
+  have : CharP (ResidueField (Localization.AtPrime qB)) p := (CharP.charP_iff_prime_eq_zero Fact.out).2 (by
     have h1' : algebraMap E.A (Localization.AtPrime qB) (p : E.A) ∈ maximalIdeal (Localization.AtPrime qB) :=
       (IsLocalization.AtPrime.to_map_mem_maximal_iff _ qB _).2 hp0
     have h2 := (residue_eq_zero_iff _).2 h1'

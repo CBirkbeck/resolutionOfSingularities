@@ -37,7 +37,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     exact hmem
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent κ (Set.range M)
   let B := Module.Basis.mk hbli (by rw [Subtype.range_coe, hbspan, hspan])
-  haveI : Fintype b := FiniteDimensional.fintypeBasisIndex B
+  have : Fintype b := FiniteDimensional.fintypeBasisIndex B
   have hcard : Fintype.card b = c := by
     rw [← Module.finrank_eq_card_basis B, Module.finrank_fin_fun]
   let e : Fin c ≃ b := (Fintype.equivFinOfCardEq hcard).symm

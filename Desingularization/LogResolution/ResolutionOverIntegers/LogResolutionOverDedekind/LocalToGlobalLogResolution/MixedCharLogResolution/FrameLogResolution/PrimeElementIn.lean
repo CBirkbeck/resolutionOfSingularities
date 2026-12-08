@@ -67,8 +67,8 @@ theorem spanIn_boundaryEquation_eq (C : LogCoordinates R πR) (hS : IsPositiveOr
 omit [FaithfulSMul k K] in
 theorem isPrimeElementIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : IsPrimeElementIn R (C.boundaryEquation i) := by
   intro a b ha hb h
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   have hp := MonomialDegreeIdeal.isPrime_span_image_comp_inl (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS)
     (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim {i}
   rw [Set.image_singleton] at hp
@@ -81,8 +81,8 @@ theorem isPrimeElementIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordin
 omit [FaithfulSMul k K] in
 theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) {i l : Fin C.r} (hil : l ≠ i) :
     C.boundaryEquation l ∉ spanIn R {C.boundaryEquation i} := by
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
-  haveI := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isNoetherianRing_of_isChartPoint hpt
   have h := MonomialDegreeIdeal.notMem_span_image_comp_inl (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS)) (MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS)
     (MonomialDegreeIdeal.span_maximalIdealGenerators C hS) C.dim (S := {i}) (i := l) (by simpa using hil)
   rw [Set.image_singleton] at h
@@ -92,7 +92,7 @@ theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinate
 
 omit [FaithfulSMul k K] in
 theorem boundaryEquation_mem_nonUnitsIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : C.boundaryEquation i ∈ nonUnitsIn R := by
-  haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
+  have := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
   have h := MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS (Sum.inl i)
   refine ⟨MonomialDegreeIdeal.boundaryEquation_mem C hS i, fun hu => ?_⟩
   have h2 := (NormalAffineChart.isUnitIn_iff_isUnit (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl i))).1 hu

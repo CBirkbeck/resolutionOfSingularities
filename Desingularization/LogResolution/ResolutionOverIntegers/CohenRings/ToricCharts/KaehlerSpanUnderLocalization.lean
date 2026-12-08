@@ -21,7 +21,7 @@ theorem mem_spanIn_of_le {A R : Subalgebra Λ K} (h : A ≤ R) (S : Set K) {x : 
 theorem kaehlerMap_mem_span_D_image {B0 B1 : Type*} [CommRing B0] [CommRing B1] (φ : B0 →+* B1) (T0 : Set B0) (ω : Ω[B0⁄ℤ])
     (hω : ω ∈ Submodule.span B0 (D ℤ B0 '' T0)) :
     (letI := φ.toAlgebra; KaehlerDifferential.map ℤ ℤ B0 B1 ω) ∈ Submodule.span B1 (D ℤ B1 '' (φ '' T0)) := by
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   induction hω using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨z, hz, rfl⟩ := hx

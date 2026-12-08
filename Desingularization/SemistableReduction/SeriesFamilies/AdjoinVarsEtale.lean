@@ -7,7 +7,7 @@ universe u
 
 theorem etale_mvPolynomial_map {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) (h : φ.Etale) (σ : Type) :
     (MvPolynomial.map (σ := σ) φ).Etale := by
-  letI : Algebra R S := φ.toAlgebra
+  let : Algebra R S := φ.toAlgebra
   have h1 : (algebraMap (MvPolynomial σ R) (MvPolynomial σ R ⊗[R] S)).Etale :=
     RingHom.Etale.isStableUnderBaseChange.tensorProduct (MvPolynomial σ R) h
   let e : MvPolynomial σ R ⊗[R] S ≃+* MvPolynomial σ S :=

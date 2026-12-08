@@ -56,8 +56,8 @@ theorem isPBasisOfRing_and_algebraMap_of_finiteType (p : ℕ) [Fact p.Prime] (kb
     (hunr : (MvPolynomial.aeval (R := ℤ) z).toRingHom.FormallyUnramified) (z₀ : Fin d → K)
     (hz₀ : IsPBasisOfRing p z₀) :
     IsPBasisOfRing p z ∧ IsPBasisOfRing p (fun i => algebraMap A K (z i)) := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap kb K).injective _
-  haveI : CharP A p := charP_of_injective_algebraMap (algebraMap kb A).injective _
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap kb K).injective _
+  have : CharP A p := charP_of_injective_algebraMap (algebraMap kb A).injective _
   have hA := isPBasisOfRing_of_formallyUnramified p z (frobenius_finite_of_finiteType p (algebraMap kb A) (RingHom.finiteType_algebraMap.2 hft) hk)
     hunr z₀ hz₀
   exact ⟨hA, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.PBasisExamples.isPBasisOfRing_algebraMap_fractionRing hA⟩
@@ -66,8 +66,8 @@ theorem isPBasisOfFormallyUnramified : Desingularization.LogResolution.Existence
   intro kb K _ _ _ _ A d z hfr hunr hfg hz
   obtain ⟨z₀, hz₀⟩ := hz
   obtain ⟨hp, hc⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt kb (Desingularization.LogResolution.FFiniteCharPos.pos (k := kb))
-  haveI : Fact (ringExpChar kb).Prime := ⟨hp⟩
-  haveI : IsFractionRing A K := IsFractionRing.of_field A K fun x => by
+  have : Fact (ringExpChar kb).Prime := ⟨hp⟩
+  have : IsFractionRing A K := IsFractionRing.of_field A K fun x => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hfr x
     exact ⟨⟨a, ha⟩, ⟨b, hb⟩, rfl⟩
   have hk : (frobenius kb (ringExpChar kb)).Finite := by

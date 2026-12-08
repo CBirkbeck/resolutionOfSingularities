@@ -169,8 +169,8 @@ noncomputable def localizationToDistinguishedQuotient (q : Ideal c.A) (hq : q.Is
 omit [CharP O p] [PerfectRing O p] in
 theorem localizationToDistinguishedQuotient_algebraMap (q : Ideal c.A) (hq : q.IsPrime) (hu : ∀ a : c.A, a ∉ q → IsUnit (chartToDistinguishedQuotient c (r := r) hJ a))
     (a : c.A) : localizationToDistinguishedQuotient c hJ q hq hu ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ a.2⟩ = chartToDistinguishedQuotient c hJ a := by
-  letI := algebraLocalizationAt c.A q
-  haveI := isLocalization_localizationAt c.A q hq
+  let := algebraLocalizationAt c.A q
+  have := isLocalization_localizationAt c.A q hq
   exact IsLocalization.lift_eq (M := q.primeCompl) (fun y => hu y y.2) a
 
 theorem readsThroughBallPoint_localizationToDistinguishedQuotient (hL : IsChartLift c (AlgHom.id Λ K) Q ((ψ.comp (DistinguishedPowerSeriesRescaling.scaleAlgHom r)).toRingHom.comp J) τ)

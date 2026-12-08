@@ -102,10 +102,10 @@ theorem supN_le_supN_sum_subst_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
     Desingularization.NonarchimedeanAnalysis.supNorm (c I₀) ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ J ∈ s, subst (fun i => map (E.i : P →+* E.Q) (T.st i)) (c J) *
       ∏ l, map (E.i : P →+* E.Q) (T.taylor (Y l)) ^ J l) := by
   classical
-  letI := linearOrderSum n n'
+  let := linearOrderSum n n'
   have hbig := E.big
-  haveI : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
-  haveI : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E.Q)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hbig
+  have : CompleteSpace E.Q := Desingularization.AbsorbingWords.HahnSeriesApproximation.completeSpace_of_sphericallyComplete hbig.sph
+  have : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E.Q)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hbig
   have hon := hbig.onto
   set ι : P →+* E.Q := (E.i : P →+* E.Q) with hιdef
   have hι : ∀ x, ‖ι x‖ = ‖x‖ := E.iso

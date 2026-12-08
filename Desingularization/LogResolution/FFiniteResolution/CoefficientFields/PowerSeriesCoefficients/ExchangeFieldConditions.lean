@@ -235,7 +235,7 @@ theorem dense_adjoin_nextCoord_of_taylorExpansionHasse (σ : ThickUniformization
   have hl : ∀ x ∈ σ.l, x ∈ valuationClosure w G := by
     intro x hx
     obtain ⟨_, _, hfr, -⟩ := rc.Sp.regm
-    haveI := hfr
+    have := hfr
     obtain ⟨A, B, -, hAB⟩ := IsFractionRing.div_surjective (A := rc.Sp.S) (⟨x, hx⟩ : σ.l)
     have hA : (((A : σ.l) : Ω)) ∈ rc.Sp.ambientSubring := Subalgebra.mem_map.2 ⟨A, A.2, rfl⟩
     have hB : (((B : σ.l) : Ω)) ∈ rc.Sp.ambientSubring := Subalgebra.mem_map.2 ⟨B, B.2, rfl⟩
@@ -488,7 +488,7 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 
 theorem bddAbove_multiplicativelyIndependentValues_card (κ : Subfield Ω) (L : IntermediateField κ Ω) (hv : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) :
     BddAbove {m | ∃ x : Fin m → L, Desingularization.MultiplicativelyIndependentValues (Desingularization.restrict w L) x} := by
-  haveI : Algebra.EssFiniteType κ L := hv.1
+  have : Algebra.EssFiniteType κ L := hv.1
   obtain ⟨N, hN⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 κ L)
   refine ⟨N, ?_⟩
   rintro m ⟨x, hx⟩
@@ -615,7 +615,7 @@ theorem algebraicIndependentResidues_of_close {k₁ k₂ : Subfield Ω} {K₁ : 
 
 theorem bddAbove_algebraicIndependentResidues_card (κ : Subfield Ω) (L : IntermediateField κ Ω) (hv : Desingularization.IsRankOneFunctionFieldValuation κ (Desingularization.restrict w L)) :
     BddAbove {m | ∃ W : Fin m → L, Desingularization.AlgebraicIndependentResidues κ (Desingularization.restrict w L) W} := by
-  haveI : Algebra.EssFiniteType κ L := hv.1
+  have : Algebra.EssFiniteType κ L := hv.1
   obtain ⟨N, hN⟩ := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 κ L)
   refine ⟨N, ?_⟩
   rintro m ⟨W, hW⟩

@@ -121,7 +121,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 theorem existsLogResolutionDominantOverBases_of_realizable (hRR : ∀ p : CohenPowerSeriesBase.{u}, RealizableOfModel.{u} p) (hRH : ∀ p : CohenPowerSeriesBase.{u}, RealizableDivisorNormalization.{u} p) (hRB : RealizableBaseChange.{u})
     (hTS : ∀ (p : CohenPowerSeriesBase.{u}) [Fact (ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} p))], ExistsLogResolutionTrivialOverSncOpen.{u} p) : ExistsLogResolutionDominantOverBases.{u} := by
   intro p
-  haveI : Fact (ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} p)) := ⟨ToricAdicCharts.toricAdicChart_properties _⟩
+  have : Fact (ToricAdicCharts.HasToricAdicChartProperties (PowerSeriesBaseRing.{u} p)) := ⟨ToricAdicCharts.toricAdicChart_properties _⟩
   exact existsLogResolutionDominant_of_principalSaturated p (PrincipalLogResolutionSaturation.existsPrincipalLogResolutionSaturated_of_extendingFaithful p (existsPrincipalLogResolutionOfExtending p) (fun m => existsPrincipalLogResolutionExtendingFaithful_of_realizable hRR hRH hRB hTS m p))
 
 theorem componentLogResolutionMixedChar_of_realizable (hRR : ∀ p : CohenPowerSeriesBase.{u}, RealizableOfModel.{u} p) (hRH : ∀ p : CohenPowerSeriesBase.{u}, RealizableDivisorNormalization.{u} p) (hRB : RealizableBaseChange.{u})

@@ -1005,7 +1005,7 @@ theorem norm_sum_mul_intMonomial_eq_iSup {m : ℕ} (z : Fin m → E) (hz : ∀ j
   classical
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · simp
-  haveI : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
+  have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
   set g : Fin N → ℝ := fun i => ‖(f i : E)‖ * ‖intMonomial z (b i)‖ with hg
   obtain ⟨i0, -, hi0⟩ := Finset.exists_max_image Finset.univ g ⟨⟨0, hN⟩, Finset.mem_univ _⟩
   have hsup : (⨆ i, g i) = g i0 :=
@@ -1112,10 +1112,10 @@ theorem existsResidueValueBasisOfOrthogonalMonomials_of_closureEqOfImmediateSepa
   have hBC : B ≤ C := fun y hy => by
     have : y ∈ closure (D.generatedField : Set K₂) := hBL ▸ hy
     exact closure_mono hLL this
-  letI : Algebra B C := (Subfield.inclusion hBC).toAlgebra
-  haveI : IsScalarTower B C K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FiniteDimensional C K₂ := Module.Finite.of_restrictScalars_finite B C K₂
-  haveI : Algebra.IsSeparable C K₂ := Algebra.isSeparable_tower_top_of_isSeparable B C K₂
+  let : Algebra B C := (Subfield.inclusion hBC).toAlgebra
+  have : IsScalarTower B C K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FiniteDimensional C K₂ := Module.Finite.of_restrictScalars_finite B C K₂
+  have : Algebra.IsSeparable C K₂ := Algebra.isSeparable_tower_top_of_isSeparable B C K₂
   have himm : ∀ y : K₂, y ≠ 0 → ∃ z' ∈ L'', ‖y - z'‖ < ‖y‖ := fun y hy0 => by
     obtain ⟨c, hc⟩ := hzgen y hy0
     have hmc0 : intMonomial x'' c ≠ 0 := GaussPBasisData.intMonomial_ne_zero_of_forall_ne_zero x'' hx0 c

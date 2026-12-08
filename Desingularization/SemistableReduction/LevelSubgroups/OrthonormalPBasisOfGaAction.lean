@@ -9,7 +9,7 @@ theorem existsOrthonormalPBasisOfLocalization_of_gaAction {p : ℕ} [Fact p.Prim
   have hp : 0 < p := (Fact.out : p.Prime).pos
   have : NeZero p := ⟨hp.ne'⟩
   have hKC : K'.toSubring ≤ C := haff.2.2.1
-  letI : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
+  let : Algebra (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     (residueRingMap K' C hKC).toAlgebra
   have hFT : Algebra.FiniteType (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) :=
     finiteType_residueRing K' C a haff

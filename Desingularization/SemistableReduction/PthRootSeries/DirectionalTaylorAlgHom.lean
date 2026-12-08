@@ -148,7 +148,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] {T : Desingularization.Nonarchim
 theorem hasseDerivAlong_hasseDerivAlong {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hT : IsTaylorExpansionInCoords β T) (huniq : ∀ T', IsTaylorExpansionInCoords β T' → T' = T)
     [Infinite P] (i : Fin j) (a b : ℕ) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     hasseDerivAlong T i a (hasseDerivAlong T i b f) = ((a + b).choose a : P) • hasseDerivAlong T i (a + b) f := by
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
   set n := a + b with hn
   let e : ℕ → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun a' =>
     hasseDerivAlong T i a' (hasseDerivAlong T i (n - a') f) - ((n.choose a' : P) • hasseDerivAlong T i n f)

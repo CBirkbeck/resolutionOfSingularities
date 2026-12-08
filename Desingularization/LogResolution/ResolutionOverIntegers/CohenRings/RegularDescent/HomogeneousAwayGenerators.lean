@@ -44,7 +44,7 @@ theorem exists_homogeneous_away_adjoin_eq_top (hW : Desingularization.LogResolut
             (Set.range fun i => Ideal.Quotient.mk (Ideal.span {algebraMap A (Localization.Away h1) y})
               (algebraMap A (Localization.Away h1) (gA i)))) = ⊤ := by
   classical
-  haveI := hW.noeth
+  have := hW.noeth
   obtain ⟨d1, h1, hh1, hh1q, hh1y⟩ := exists_homogeneous_not_mem_mul_maximalIdeal_mem_span 𝒜 q R0 hy hmax
   refine ⟨h1, d1, hh1, hh1q, ?_⟩
   set L := Localization.Away h1
@@ -67,8 +67,8 @@ theorem exists_homogeneous_away_adjoin_eq_top (hW : Desingularization.LogResolut
   set gR : Λ →+* R0 ⧸ Ideal.span {algebraMap A R0 y} :=
     (Ideal.Quotient.mk _).comp ((algebraMap A R0).comp (algebraMap Λ A)) with hgRdef
   have hgR : ∀ a ∈ maximalIdeal Λ, gR a = 0 := fun a ha => Ideal.Quotient.eq_zero_iff_mem.mpr (hmax a ha)
-  letI iC : Algebra κ (L ⧸ Ideal.span {algebraMap A L y}) := (liftResidueField red hW.red_surj hW.red_ker gC hgC).toAlgebra
-  letI iR : Algebra κ (R0 ⧸ Ideal.span {algebraMap A R0 y}) := (liftResidueField red hW.red_surj hW.red_ker gR hgR).toAlgebra
+  let iC : Algebra κ (L ⧸ Ideal.span {algebraMap A L y}) := (liftResidueField red hW.red_surj hW.red_ker gC hgC).toAlgebra
+  let iR : Algebra κ (R0 ⧸ Ideal.span {algebraMap A R0 y}) := (liftResidueField red hW.red_surj hW.red_ker gR hgR).toAlgebra
   have hκC : ∀ c : Λ, algebraMap κ (L ⧸ Ideal.span {algebraMap A L y}) (red c) =
       Ideal.Quotient.mk _ (algebraMap A L (algebraMap Λ A c)) := fun c => liftResidueField_apply red hW.red_surj hW.red_ker gC hgC c
   have hκR : ∀ c : Λ, algebraMap κ (R0 ⧸ Ideal.span {algebraMap A R0 y}) (red c) =

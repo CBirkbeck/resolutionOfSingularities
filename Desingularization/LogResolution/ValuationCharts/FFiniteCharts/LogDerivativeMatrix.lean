@@ -90,7 +90,7 @@ theorem isPBasis_coordInField (C : ValuationChart w K) : Desingularization.LogRe
 
 theorem card_coordinateIndex_eq [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (C C' : ValuationChart w K) :
     Fintype.card C.CoordinateIndex = Fintype.card C'.CoordinateIndex := by
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
   obtain ⟨b, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) K (coordInField C) (isPBasis_coordInField C)
   obtain ⟨b', -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) K (coordInField C') (isPBasis_coordInField C')
   rw [← Module.finrank_eq_card_basis b, ← Module.finrank_eq_card_basis b']

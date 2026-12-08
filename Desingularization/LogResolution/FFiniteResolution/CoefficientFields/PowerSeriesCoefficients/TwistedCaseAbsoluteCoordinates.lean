@@ -45,7 +45,7 @@ theorem exists_mem_valuation_eq_valuation_sub {κ : Subfield Ω} (L : Intermedia
   push Not at hg
   have hne : w (U - c) ≠ infDist w U L := fun h => hn ⟨c, hc, h, fun g hgL => (hg g hgL).symm⟩
   have hlt : (⨅ c' : (L : Set Ω), w (U - c')) < w (U - c) := lt_of_le_of_ne (infDist_le_of_mem w _ hc) (Ne.symm hne)
-  haveI : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
+  have : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
   obtain ⟨⟨c', hc'⟩, hc'lt⟩ := exists_lt_of_ciInf_lt hlt
   refine hg (c' - c) (sub_mem hc' hc) ?_
   have : c' - c = (U - c) - (U - c') := by ring
@@ -54,7 +54,7 @@ theorem exists_mem_valuation_eq_valuation_sub {κ : Subfield Ω} (L : Intermedia
 omit [Fact p.Prime] [CharP Ω p] in
 theorem exists_mem_sub_pow_mul_lt_of_infDist {κ : Subfield Ω} (L : IntermediateField κ Ω) (U : Ω) (Q : ℕ) (δa M : ℝ≥0)
     (h : infDist w U L ^ Q * δa < M) : ∃ c ∈ L, w (U - c) ^ Q * δa < M := by
-  haveI : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
+  have : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
   have hm : Monotone (fun x : ℝ≥0 => x ^ Q * δa) := fun x y hxy =>
     mul_le_mul_of_nonneg_right (pow_le_pow_left₀ zero_le hxy Q) zero_le
   have hcont : ContinuousAt (fun x : ℝ≥0 => x ^ Q * δa) (⨅ c : (L : Set Ω), w (U - c)) :=

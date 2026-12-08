@@ -28,7 +28,7 @@ variable {p : ℕ} [Fact p.Prime] {n J : ℕ} {S : Type u} [CommRing S] {C : Str
 omit [Fact (Nat.Prime p)] in
 theorem induction_homogeneous_of_mem_completionIdeal_pow (M : ℕ) (Q : S → Prop) (hc : ∀ s ∈ C.completionIdeal ^ M, Q s) (hh : ∀ u, ∀ s ∈ 𝒢.𝒜 u, Q s)
     (ha : ∀ a b, Q a → Q b → Q (a + b)) (s : S) : Q s := by
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   have key : ∀ x : S ⧸ C.completionIdeal ^ M, ∀ s, Ideal.Quotient.mk _ s = x → Q s := by
     intro x
     induction x using DirectSum.Decomposition.inductionOn
@@ -54,7 +54,7 @@ theorem exists_gradedTwist_ringHom_of_isAdicComplete {B : Type*} [CommRing B] (I
     (Ideal.pow_right_mono hf M).trans (Ideal.le_comap_pow f M)
   have ex : ∀ M : ℕ, ∃ g : S ⧸ C.completionIdeal ^ M →+* B ⧸ I ^ M, ∀ u s, s ∈ 𝒢.𝒜 u →
       g (Ideal.Quotient.mk _ s) = Ideal.Quotient.mk _ (χ u * f s) := fun M => by
-    letI := 𝒢.graded M
+    let := 𝒢.graded M
     obtain ⟨g, hg⟩ := exists_gradedTwist_ringHom (fun l => (𝒢.𝒜 l).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom)
       (Ideal.quotientMap _ f (hM M)) (fun u => Ideal.Quotient.mk _ (χ u)) (by rw [h0, map_one])
       (fun u v => by rw [hmul, map_mul])
@@ -162,7 +162,7 @@ theorem coe_prod_zpow_add {M : Type*} [CommMonoid M] (c : Fin J → Mˣ) (u v : 
 
 theorem exists_twist_of_isTiltPoint (V : PerfectCompleteValuation p O) {τ : S →+* O} (hτ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.IsTiltPoint V C τ) (g : Fin J → Oˣ) :
     ∃ τc : S →+* O, ∀ u s, s ∈ 𝒢.𝒜 u → τc s = ((∏ k, g k ^ u k : Oˣ) : O) * τ s := by
-  haveI := V.complete _ hτ.1 hτ.2
+  have := V.complete _ hτ.1 hτ.2
   refine exists_gradedTwist_ringHom_of_isAdicComplete 𝒢 (Ideal.span {boundaryMonomialAt C τ}) τ (Ideal.span_le.2 ?_) _ (coe_prod_zpow_zero g) (coe_prod_zpow_add g)
   rintro _ (rfl | rfl)
   · show τ _ ∈ Ideal.span _
@@ -174,7 +174,7 @@ theorem exists_twist_of_isLift (V : PerfectCompleteValuation p O) {j : S →+* W
     (c : Fin J → (WittVector p O)ˣ) :
     ∃ jc : S →+* WittVector p O, ∀ u s, s ∈ 𝒢.𝒜 u →
       jc s = ((∏ k, c k ^ u k : (WittVector p O)ˣ) : WittVector p O) * j s := by
-  haveI := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller V (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete V) _ hj.2.1 hj.2.2
+  have := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller V (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete V) _ hj.2.1 hj.2.2
   refine exists_gradedTwist_ringHom_of_isAdicComplete 𝒢 (Ideal.span ({(p : WittVector p O), WittVector.teichmuller p (∏ i, τ₀ i ^ C.α i)} :
     Set (WittVector p O))) j (Ideal.span_le.2 ?_) _ (coe_prod_zpow_zero c) (coe_prod_zpow_add c)
   rintro _ (rfl | rfl)

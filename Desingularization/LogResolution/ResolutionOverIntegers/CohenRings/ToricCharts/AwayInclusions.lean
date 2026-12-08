@@ -15,9 +15,9 @@ theorem exists_prime_eq_localizationAt_of_mem_spec {A R : Subalgebra Λ K} (hA :
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hAR : A ≤ R := (hB.spec_iff.1 hR).2.1
   obtain ⟨P, hP, hPu, hRP, hloc⟩ := hB.atPrime hAR hR
-  letI : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
-  haveI := hloc
-  haveI : IsNoetherianRing A := (hB.chart hA).1
+  let : Algebra A R := (Subalgebra.inclusion hAR).toRingHom.toAlgebra
+  have := hloc
+  have : IsNoetherianRing A := (hB.chart hA).1
   refine ⟨hAR, P, hP, hRP, IsLocalization.AtPrime.isLocalRing R P, IsLocalization.isNoetherianRing P.primeCompl R
     inferInstance, hPu, fun z => ?_⟩
   obtain ⟨⟨x, s⟩, hxs⟩ := IsLocalization.surj P.primeCompl z

@@ -17,8 +17,8 @@ theorem PartialCohenSubring.exists_ge_residueMap_eq_of_isIntegral [Fact p.Prime]
     (hα : IsIntegral a.residueSubfield α) : ∃ b : PartialCohenSubring p Ω κ B, a ≤ b ∧ ∃ x ∈ b.S, b.ι x = α := by
   classical
   have hp0 : ((p : ℕ) : Ω) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  letI : IsDiscreteValuationRing a.S := a.isDiscreteValuationRing_subring
-  letI : Algebra a.S κ := a.toRingHom.toAlgebra
+  let : IsDiscreteValuationRing a.S := a.isDiscreteValuationRing_subring
+  let : Algebra a.S κ := a.toRingHom.toAlgebra
   let ιk : a.S →+* a.residueSubfield := a.toRingHom.codRestrict a.residueSubfield (fun x => (a.mem_residueSubfield _).2 ⟨x, rfl⟩)
   have hιks : Function.Surjective ιk := by
     rintro ⟨z, hz⟩

@@ -16,8 +16,8 @@ lemma eq_zero_of_isPBasis_sum_eq_zero {K : Type u} [Field K] {j : ℕ} {u : Fin 
 lemma isPBasis_algebraMap_of_isSeparable {K L : Type u} [Field K] [Field L] [Algebra K L] [Algebra.IsSeparable K L] [CharP K p]
     {j : ℕ} (u : Fin j → K) (hu : Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames.IsPBasis p u) : Desingularization.LogResolution.AlgClosedValuedFields.WoundFrames.IsPBasis p (fun s => algebraMap K L (u s)) := by
   classical
-  haveI : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
-  haveI : ExpChar K p := ExpChar.prime (Fact.out : p.Prime)
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap K L).injective p
+  have : ExpChar K p := ExpChar.prime (Fact.out : p.Prime)
   have hmon : ∀ I : Fin j → Fin p, (∏ s, algebraMap K L (u s) ^ (I s : ℕ)) =
       algebraMap K L (∏ s, u s ^ (I s : ℕ)) := fun I => by simp [map_prod, map_pow]
   have hz : ∀ z : (Fin j → Fin p) → L,
@@ -71,10 +71,10 @@ theorem exists_separableClosure_extension_isSeparableHom {κ E : Type u} [Field 
     ∃ φ' : SeparableClosure κ →+* SeparableClosure E, IsSeparableHom p φ' ∧
       ∀ x, φ' (algebraMap κ _ x) = algebraMap E _ (φ x) := by
   classical
-  haveI : CharP E p := charP_of_injective_ringHom φ.injective p
-  haveI : CharP (SeparableClosure E) p :=
+  have : CharP E p := charP_of_injective_ringHom φ.injective p
+  have : CharP (SeparableClosure E) p :=
     charP_of_injective_algebraMap (algebraMap E (SeparableClosure E)).injective p
-  letI : Algebra κ (SeparableClosure E) := ((algebraMap E (SeparableClosure E)).comp φ).toAlgebra
+  let : Algebra κ (SeparableClosure E) := ((algebraMap E (SeparableClosure E)).comp φ).toAlgebra
   let f : SeparableClosure κ →ₐ[κ] SeparableClosure E := IsSepClosed.lift
   have hf : ∀ x, f (algebraMap κ _ x) = algebraMap E _ (φ x) := fun x => f.commutes x
   refine ⟨f.toRingHom, ?_, hf⟩

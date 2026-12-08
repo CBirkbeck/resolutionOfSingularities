@@ -18,7 +18,7 @@ omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem isSeparable_of_mem_sup_closure (Z : ReductionSetup p KK) (θ : Z.K') (hsep : IsSeparable Z.Kc θ) :
     ∀ x ∈ Z.Kc ⊔ Subfield.closure {θ}, IsSeparable Z.Kc x := by
   intro x hx
-  haveI : Algebra.IsSeparable Z.Kc (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')) :=
+  have : Algebra.IsSeparable Z.Kc (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')) :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable _ _).2 hsep
   have hle : Z.Kc ⊔ Subfield.closure {θ} ≤
       (IntermediateField.adjoin Z.Kc ({θ} : Set Z.K')).toSubfield := by
@@ -33,7 +33,7 @@ omit [Fact (Nat.Prime p)] [CompleteSpace KK] in
 theorem isOrthonormalPBasis_extensionBasis_adjoin (hPB : OrthonormalPBasisTransfer.{u} p) (Z : ReductionSetup p KK) (θ : Z.K') (K1 : Subfield Z.K')
     (hK1 : K1 = Z.Kc ⊔ Subfield.closure {θ}) (hle : Z.Kc ≤ K1) (hsep : IsSeparable Z.Kc θ) :
     Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun i => (⟨Z.s i, hle (extensionBasis_mem_closedSubfield Z i)⟩ : K1)) := by
-  haveI : CompleteSpace Z.K' := Z.cpl.completeSpace_coe
+  have : CompleteSpace Z.K' := Z.cpl.completeSpace_coe
   have hP : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Fin.elim0 : Fin 0 → Z.F.P) := isOrthonormalPBasis_empty fun x => by
     obtain ⟨y, hy, hyx⟩ := Z.F.perf x x.2
     exact ⟨⟨y, hy⟩, Subtype.ext hyx⟩

@@ -76,8 +76,8 @@ theorem isLogSmooth_wordExpansion_torus_ball [Desingularization.LogResolution.FF
     exact hasCoeffsIn_mono hsr this
   have htr : HasPDegree (ringExpChar B.K) B.K (Fintype.card (σ ⊕ Unit)) := by
     obtain ⟨affineChart, hA0, hyA0, -⟩ := hS.op.2 y hy
-    haveI := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hB (⟨affineChart, hA0, hyA0⟩ : IsPoint y)
-    haveI := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hB (isPoint_of_mem_of_isNormalSeparatedVariety hV C.var hz)
+    have := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hB (⟨affineChart, hA0, hyA0⟩ : IsPoint y)
+    have := Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.essFiniteType_of_isPoint hB (isPoint_of_mem_of_isNormalSeparatedVariety hV C.var hz)
     have e1 : Algebra.trdeg k B.K = ((1 : ℕ) : Cardinal) + Algebra.trdeg k A.K := by
       rw [trdeg_eq_trdeg_add_one_of_adjoin_eq_top i T hS.cube.indep hS.cube.gen, add_comm, Nat.cast_one]
     have h1 := ((pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add (K := B.K) (K' := A.K) (m := 1) e1).2 hL.card

@@ -50,7 +50,7 @@ theorem exists_orthonormalFlagBasis_span {K : Type u} [NormedField K] [IsUltrame
       exact ⟨k, Finset.mem_univ _, hx⟩) (hTv k)
   obtain ⟨b, hbT, hbspan, hbli⟩ := exists_linearIndependent S.P (T0 : Set K)
   have hbfin : b.Finite := (T0.finite_toSet).subset hbT
-  haveI : Fintype b := hbfin.fintype
+  have : Fintype b := hbfin.fintype
   set eq : Fin (Fintype.card b) ≃ b := (Fintype.equivFin b).symm with heq
   set h' : Fin (Fintype.card b) → K := fun i => (eq i : K) with hh'
   have hind : LinearIndependent S.P h' := hbli.comp eq eq.injective

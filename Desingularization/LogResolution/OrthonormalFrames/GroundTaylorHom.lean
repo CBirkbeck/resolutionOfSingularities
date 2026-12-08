@@ -325,19 +325,19 @@ theorem recentredGroundHom_apply (c : κ) :
 
 theorem recentredGroundHom_sum_elim (i : Fin e0 ⊕ Fin e'') :
     recentredGroundHom s0 ss pbst al hal m_pos ze hpt (Sum.elim s0 ss i) = al (Sum.elim s0 ss i) + recentringPoint e0 m_pos ze i := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [recentredGroundHom_apply, map_taylorMap_eq_C_add_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add hpt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
     (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
 theorem norm_recentredGroundHom_le_one (c : κ) : ‖recentredGroundHom s0 ss pbst al hal m_pos ze hpt c‖ ≤ 1 := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   rw [recentredGroundHom_apply]
   refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_supNorm (fun s => (hpt s).le) _ (hasBoundedCoeffs_map_taylorMap s0 ss pbst al hal c)).trans ?_
   exact ciSup_le fun I => by rw [coeff_map]; exact hal _
 
 theorem norm_recentredGroundHom_sub_le {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' ≤ 1) (hpt' : ∀ s, ‖recentringPoint e0 m_pos ze s‖ ≤ ρ')
     (c : κ) : ‖recentredGroundHom s0 ss pbst al hal m_pos ze hpt c - al c‖ ≤ ρ' := by
-  letI : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
+  let : LinearOrder (Fin e0 ⊕ Fin e'') := LinearOrder.lift' finSumFinEquiv finSumFinEquiv.injective
   have h := Desingularization.LogResolution.FiberSystems.GenericTaylorFiberSystem.norm_evalTsum_sub_constantCoeff_le hρ0 hρ1 hpt' hpt (hasBoundedCoeffs_map_taylorMap s0 ss pbst al hal c)
     zero_le_one (fun I _ => by rw [coeff_map]; exact hal _)
   rw [MvPowerSeries.constantCoeff_map, (taylorMap_apply_and_constantCoeff s0 ss pbst al).2, one_mul] at h

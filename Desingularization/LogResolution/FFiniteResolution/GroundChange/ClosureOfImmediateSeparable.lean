@@ -49,8 +49,8 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     · exact ⟨x' i0, hmem, hgt⟩
   let _ := nontriviallyNormedFieldOfExistsOneLtNorm Kc hnt
   let _ : NormedAlgebra Kc S := normedAlgebraSubfield Kc
-  haveI : CompleteSpace Kc := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : S) b c⟩
+  have : CompleteSpace Kc := (Subfield.isClosed_topologicalClosure _).completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : S) b c⟩
   obtain ⟨δ, hδ, hK⟩ := exists_root_mem_adjoin_of_coeff_close (K := Kc) hsep
   set g := minpoly Kc θ with hg
   set n := g.natDegree with hn
@@ -88,7 +88,7 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     have h2 : Kc⟮θ⟯ ≤ Tk := IntermediateField.adjoin_simple_le_iff.2 hθT
     exact h2 h1
   have hsep' : IsSeparable Kc θ' := by
-    haveI := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (F := Kc) (x := θ)).2 hsep
+    have := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable (F := Kc) (x := θ)).2 hsep
     have h1 : θ' ∈ Kc⟮θ⟯ := hadj ▸ IntermediateField.mem_adjoin_simple_self Kc θ'
     exact IntermediateField.isSeparable_of_mem_isSeparable Kc S h1
   have hint' : IsIntegral Kc θ' := hsep'.isIntegral
@@ -203,7 +203,7 @@ theorem closure_eq_of_immediate_separable (p : ℕ) [Fact p.Prime] : ClosureEqOf
     · rw [hone _ hyz0, hone _ hy0] at hyz
       exact absurd hyz (lt_irrefl _)
   · obtain ⟨S, _, _, _, _, f, hf⟩ := Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed.{u} E
-    haveI : CharP S p := (f.charP_iff_charP p).1 inferInstance
+    have : CharP S p := (f.charP_iff_charP p).1 inferInstance
     have hiso : Isometry f := AddMonoidHomClass.isometry_of_norm f hf
     set κ' : Subfield S := F'.map f with hκ'
     set x' : Fin r → S := fun i => f (x i) with hx'

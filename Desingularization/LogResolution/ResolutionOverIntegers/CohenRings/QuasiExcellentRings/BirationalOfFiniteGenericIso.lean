@@ -10,7 +10,7 @@ theorem exists_ne_zero_pow_mul_mem_range_of_finiteType {B B' : Type u} [CommRing
     (hft : φ.FiniteType) (hfr : ∀ b' : B', ∃ a s : B, s ≠ 0 ∧ φ s * b' = φ a) :
     ∃ s : B, s ≠ 0 ∧ ∀ b' : B', ∃ (n : ℕ) (a : B), φ s ^ n * b' = φ a := by
   classical
-  letI := φ.toAlgebra
+  let := φ.toAlgebra
   obtain ⟨⟨G, hG⟩⟩ := hft
   choose a s hs has using hfr
   set t := ∏ g ∈ G, s g with ht
@@ -38,7 +38,7 @@ theorem exists_ne_zero_pow_mul_mem_range_of_finiteType {B B' : Type u} [CommRing
 open Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.HomogeneousIntegralClosure in
 theorem isBirationalOfFiniteOfGenericIso : IsBirationalOfFiniteOfGenericIso.{u} := by
   intro X' X _ _ π hπ ⟨E, hE⟩
-  haveI := hπ
+  have := hπ
   set e := Spec.preimage E.hom with he
   have hEe : Spec.map e = E.hom := Spec.map_preimage _
   have hpt : π (genericPoint X') = genericPoint X := by
@@ -60,8 +60,8 @@ theorem isBirationalOfFiniteOfGenericIso : IsBirationalOfFiniteOfGenericIso.{u} 
   have hU : IsAffineOpen U := hU
   have hU' : IsAffineOpen (π ⁻¹ᵁ U) := hU.preimage π
   have hη'U : genericPoint X' ∈ π ⁻¹ᵁ U := by show π _ ∈ U; rw [hpt]; exact hηU
-  haveI : Nonempty U := ⟨⟨_, hηU⟩⟩
-  haveI : Nonempty (π ⁻¹ᵁ U) := ⟨⟨_, hη'U⟩⟩
+  have : Nonempty U := ⟨⟨_, hηU⟩⟩
+  have : Nonempty (π ⁻¹ᵁ U) := ⟨⟨_, hη'U⟩⟩
   have hgerm : X.presheaf.germ U _ hηU ≫ e = π.app U ≫ X'.presheaf.germ _ _ hη'U := by
     apply Spec.map_injective
     rw [Spec.map_comp, Spec.map_comp, hEe, ← cancel_mono hU.fromSpec, Category.assoc, ← fromSpecStalk_genericPoint_eq_germ hU hηU, hE,
@@ -85,7 +85,7 @@ theorem isBirationalOfFiniteOfGenericIso : IsBirationalOfFiniteOfGenericIso.{u} 
   have hfr : ∀ b' : Γ(X', π ⁻¹ᵁ U), ∃ a s : Γ(X, U), s ≠ 0 ∧ π.app U s * b' = π.app U a := by
     intro b'
     obtain ⟨z, hz⟩ := he_surj (X'.presheaf.germ _ _ hη'U b')
-    haveI := functionField_isFractionRing_of_isAffineOpen X U hU
+    have := functionField_isFractionRing_of_isAffineOpen X U hU
     obtain ⟨a, s, hs, rfl⟩ := IsFractionRing.div_surjective (A := Γ(X, U)) z
     have hs0 : s ≠ 0 := nonZeroDivisors.ne_zero hs
     refine ⟨a, s, hs0, hg'inj ?_⟩
@@ -109,12 +109,12 @@ theorem isBirationalOfFiniteOfGenericIso : IsBirationalOfFiniteOfGenericIso.{u} 
     (π ⁻¹ᵁ X.basicOpen s).isOpen.dense ⟨genericPoint X', show π _ ∈ X.basicOpen s by rw [hpt]; exact hηV⟩, ?_⟩
   rw [isIso_morphismRestrict_iff_isIso_app π hV]
   let ρ := X.presheaf.map (homOfLE (X.basicOpen_le s) : X.basicOpen s ⟶ U).op
-  letI : Algebra Γ(X, U) Γ(X, X.basicOpen s) := ρ.hom.toAlgebra
-  haveI : IsLocalization.Away s Γ(X, X.basicOpen s) := hU.isLocalization_basicOpen s
+  let : Algebra Γ(X, U) Γ(X, X.basicOpen s) := ρ.hom.toAlgebra
+  have : IsLocalization.Away s Γ(X, X.basicOpen s) := hU.isLocalization_basicOpen s
   have hle' : π ⁻¹ᵁ X.basicOpen s ≤ π ⁻¹ᵁ U := fun x hx => X.basicOpen_le s hx
   let ρ' := X'.presheaf.map (homOfLE hle').op
-  letI : Algebra Γ(X', π ⁻¹ᵁ U) Γ(X', π ⁻¹ᵁ X.basicOpen s) := ρ'.hom.toAlgebra
-  haveI : IsLocalization.Away (π.app U s) Γ(X', π ⁻¹ᵁ X.basicOpen s) :=
+  let : Algebra Γ(X', π ⁻¹ᵁ U) Γ(X', π ⁻¹ᵁ X.basicOpen s) := ρ'.hom.toAlgebra
+  have : IsLocalization.Away (π.app U s) Γ(X', π ⁻¹ᵁ X.basicOpen s) :=
     hU'.isLocalization_of_eq_basicOpen (π.app U s) (homOfLE hle') hpre
   have hnat : ∀ x, π.app (X.basicOpen s) (ρ x) = ρ' (π.app U x) := fun x => by
     have := congrArg (fun f => f.hom x) (π.naturality (homOfLE (X.basicOpen_le s) : X.basicOpen s ⟶ U).op)

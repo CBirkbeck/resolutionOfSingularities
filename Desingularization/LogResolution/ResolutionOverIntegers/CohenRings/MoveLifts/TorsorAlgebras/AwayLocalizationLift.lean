@@ -25,7 +25,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.isLocalization_away {A R : Subalgebra Λ K} {g : A} (hg : (g : K) ≠ 0) (hR : R = Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A g) :
     letI := (Subalgebra.inclusion (le_of_eq_away hR)).toRingHom.toAlgebra
     IsLocalization.Away g R := by
-  letI := (Subalgebra.inclusion (le_of_eq_away hR)).toRingHom.toAlgebra
+  let := (Subalgebra.inclusion (le_of_eq_away hR)).toRingHom.toAlgebra
   have hinv : (g : K)⁻¹ ∈ R := hR ▸ inv_mem_adjoinInverse A g
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
@@ -51,8 +51,8 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.awayLift_inclusion {A R : Subalgebra Λ K} {g : A} (hg : (g : K) ≠ 0) (hR : R = Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A g) {T : Type u}
     [CommRing T] (f : A →+* T) (hf : IsUnit (f g)) (a : A) :
     liftAdjoinInverse hg hR f hf ⟨a, le_of_eq_away hR a.2⟩ = f a := by
-  letI := (Subalgebra.inclusion (le_of_eq_away hR)).toRingHom.toAlgebra
-  haveI := isLocalization_away hg hR
+  let := (Subalgebra.inclusion (le_of_eq_away hR)).toRingHom.toAlgebra
+  have := isLocalization_away hg hR
   exact IsLocalization.Away.lift_eq g hf a
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.LocalizedDoubleChart.awayLift_mul_pow {A R : Subalgebra Λ K} {g : A} (hg : (g : K) ≠ 0) (hR : R = Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.adjoinInverse A g) {T : Type u}

@@ -79,7 +79,7 @@ theorem exists_isBoundaryComponent_of_isFacetFunctional (hSR : IsRegularLocalRin
   have hαu : IsUnitIn ξ (unitMonomial e α) := hunit α T.αmem hφα
   have hfr := isChartPoint_and_exists_eq_div_of_isNormalVariety hV (hAV hξA)
   have hsnc := hUD ξ hξA hαu
-  haveI : IsRegularLocalRing ξ := hSR K (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) ξ hfr.1 hsnc.1
+  have : IsRegularLocalRing ξ := hSR K (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D) ξ hfr.1 hsnc.1
   have hnonspan : ∀ h ∈ ξ, ¬ IsUnitIn ξ h → h ∈ spanIn ξ {unitMonomial e a₁} := by
     intro h hh hhu
     have h1 := hmax h hh hhu

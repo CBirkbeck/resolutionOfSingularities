@@ -30,7 +30,7 @@ theorem exists_finite_cover_logAbs_neg {G : Desingularization.Patching.Uniformiz
 
 theorem hasWalls_zero {G : Desingularization.Patching.UniformizationData.{u}} (K : Set (G.L 0)) : Desingularization.Patching.UniformizationData.HasWalls K 0 := by
   refine ⟨Fin.elim0, Fin.elim0, fun l => l.elim0, ?_⟩
-  letI : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
+  let : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
   rw [linearIndependent_unique_iff]
   exact one_ne_zero
 

@@ -23,7 +23,7 @@ omit [Fact (Nat.Prime p)] in
 theorem finite_of_isDeckSet (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (β : Fin j → G.O)
     (hj : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) {ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     {Δ : Set (Fin j → G.O)} (hΔ : IsDeckSet G β ρ Δ) : Δ.Finite := by
-  haveI := completeSpace_of_isLargeValuedField hP
+  have := completeSpace_of_isLargeValuedField hP
   have hS := finite_fiberThroughOrigin_norm_le hFZ hP (fun m => hasBoundedCoeffs_boundedSubalgebra G (β m)) hj hρ1
   let c : (Fin j → G.O) → (Fin j → P) := fun δ m => constantCoeff (δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
   have hadm : ∀ δ ∈ Δ, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ (fun m => (δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := fun δ hδ =>

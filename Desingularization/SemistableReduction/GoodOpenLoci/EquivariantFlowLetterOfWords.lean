@@ -40,10 +40,10 @@ theorem existsEquivariantFlowLetter_of_existsOneParameterFlowOfWords (hCommuting
     (hB : LargeAndComplete.{u}) : ExistsEquivariantFlowLetter.{u} := by
   intro k κ _ _ _ _ _ p _ _ hinf K hValuedFunctionField N a hG n FF hGrp t₀ j₀ sd ω hωT hωs hωf
   obtain ⟨hBig, hcomp⟩ := hB k κ p hinf
-  haveI := hcomp
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-  haveI : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
-  haveI : Algebra.EssFiniteType k K := hValuedFunctionField.1
+  have := hcomp
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
+  have : Algebra.EssFiniteType k K := hValuedFunctionField.1
   have hw : ImmediateExtensions.IsTrivialOnBase k (Desingularization.AbsorbingWords.RealHahnSeries κ) (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) := fun c hc =>
     NNReal.eq (by change ‖algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ = 1; exact hBig.triv c hc)
   have hb := ImmediateExtensions.henselizationIsImmediateIdempotent_of_isTrivialOnBase hw
@@ -91,7 +91,7 @@ theorem existsEquivariantFlowLetter_of_existsOneParameterFlowOfWords (hCommuting
     · refine ⟨x⁻¹, inv_ne_zero hx, ?_⟩
       rw [map_inv₀]
       exact inv_lt_one_of_one_lt₀ h
-  haveI : Nonempty (Desingularization.AbsorbingWords.PointClassOver k κ (Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.normAbsoluteValue K)) := ⟨Desingularization.AbsorbingWords.mkPointClassOver K.val Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.val_mem_pointsOver⟩
+  have : Nonempty (Desingularization.AbsorbingWords.PointClassOver k κ (Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.normAbsoluteValue K)) := ⟨Desingularization.AbsorbingWords.mkPointClassOver K.val Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.val_mem_pointsOver⟩
   have hT' : ∀ g : Polynomial k, g ≠ 0 → Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.normAbsoluteValue K (Polynomial.aeval ω g) = 1 :=
     fun g hg => by rw [Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.normAbsoluteValue_apply]; exact hωT g hg
   have hχω : ∀ t, ∃ χ : (Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ) → Desingularization.AbsorbingWords.RealHahnSeries κ, ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (Desingularization.SemistableReduction.EquivariantActions.TransformedEmbedding.normAbsoluteValue K), ∀ a' Q',

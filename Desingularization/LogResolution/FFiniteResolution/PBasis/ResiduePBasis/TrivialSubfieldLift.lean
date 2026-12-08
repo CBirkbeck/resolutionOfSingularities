@@ -237,7 +237,7 @@ theorem existsTrivialSubfieldLiftOfCenterResidue : Desingularization.LogResoluti
   set nn := openUnitBallIdeal w A hA with hnn
   have hmax : nn.IsMaximal := openUnitBallIdeal_isMaximal w A hA hinv
   have hchar : CharP (A ⧸ nn) p := charP_quotient_openUnitBallIdeal w p A hA
-  letI : Field (A ⧸ nn) := Ideal.Quotient.field nn
+  let : Field (A ⧸ nn) := Ideal.Quotient.field nn
   set C := closureSubring w A hA with hCdef
   have hC : ∀ x ∈ C, w x ≤ 1 := le_one_of_mem_closureSubring w hA
   let J : ℕ → Ideal C := fun k => closedBallIdeal w C hC (ρ₀ ^ (p ^ k))

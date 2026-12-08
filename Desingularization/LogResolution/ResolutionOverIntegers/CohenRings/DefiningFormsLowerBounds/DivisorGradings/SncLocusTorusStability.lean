@@ -35,10 +35,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) (hJ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasOpenRegularLocusOfFiniteType Λ) (hH : HomogeneousBasicOpenNeighborhoods Λ p κ red s t φ) : SncLocusTorusStable Λ p κ red s t φ := by
   classical
   intro hmb
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb
-  haveI := hmb.isDomain
-  haveI := hmb.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hmb.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hmb
+  have := hmb.isDomain
+  have := hmb.isNoetherianRing_of_frobeniusLiftBase
+  have := hmb.charZero
   intro D P A hAc hAinv hAVL hAη s a hs hD l hl hne R' hR'
   have hb := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.chartAxioms Λ
   obtain ⟨G', hG'⟩ := existsDivisorGrading Λ p κ red _ _ _ hmb D P

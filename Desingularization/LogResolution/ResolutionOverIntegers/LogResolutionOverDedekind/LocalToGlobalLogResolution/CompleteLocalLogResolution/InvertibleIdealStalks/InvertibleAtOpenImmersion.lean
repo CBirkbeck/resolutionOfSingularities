@@ -75,7 +75,7 @@ theorem germ_mem_stalkIdeal_map_of_generalizations [IsLocallyNoetherian Y] (y : 
     let i : ↥(P : Set a.subscheme) → ↥U.1 := fun z => ⟨φ.base z.1, z.2⟩
     have hi : Topology.IsInducing ((Subtype.val : U.1 → Y) ∘ i) :=
       hemb.isInducing.comp Topology.IsInducing.subtypeVal
-    haveI : TopologicalSpace.NoetherianSpace {x // x ∈ ((U : Y.Opens) : Set Y)} := hUN
+    have : TopologicalSpace.NoetherianSpace {x // x ∈ ((U : Y.Opens) : Set Y)} := hUN
     exact ((Topology.IsInducing.subtypeVal).of_comp_iff.1 hi).noetherianSpace
   have hnot : y ∉ closure (φ.base '' B) := by
     intro hyc
@@ -120,7 +120,7 @@ theorem isInvertibleAtMapOfOpenImmersion (hLoc : StalkIsLocalizationOfGeneraliza
     rw [← InvertibleIdealStalks.stalkIdeal_comap j (a.map j) v, Desingularization.LogResolution.ExistenceOfResolution.BlowupFlatBaseChange.comap_map_eq_of_flat_of_mono j a]
   let T := {v : V // j.base v ⤳ y}
   let R : T → Type u := fun t => Y.presheaf.stalk (j.base t.1)
-  letI alg : ∀ t, Algebra (Y.presheaf.stalk y) (R t) := fun t =>
+  let alg : ∀ t, Algebra (Y.presheaf.stalk y) (R t) := fun t =>
     (Y.presheaf.stalkSpecializes t.2).hom.toAlgebra
   let p : T → Ideal (Y.presheaf.stalk y) := fun t =>
     (maximalIdeal (R t)).comap (Y.presheaf.stalkSpecializes t.2).hom

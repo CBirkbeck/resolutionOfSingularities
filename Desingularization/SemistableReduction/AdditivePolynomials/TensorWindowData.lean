@@ -59,8 +59,8 @@ theorem apply_tensorTransitionCoeff_le_one (hOm : ExistsWeightedGaussCompletion.
     (hqB : (1 - q) * Real.log S.entryBound ≤ S.t₀ / 2) (hg : WeightedValuesLe Kc S.taylor S.mappedMatrix x μ₁ (Real.exp S.t₀)) :
     ∀ a l I, x (tensorTransitionCoeff Kc S.taylor S.mappedMatrix a l I) ≤ 1 ∧ x (tensorTransitionCoeffSwap Kc S.taylor S.mappedMatrix a l I) ≤ 1 := by
   obtain ⟨Ω, iΩ, iU, iC, iA, ι₁, ι₂, h₁, h₂, h, hxt⟩ := exists_isometric_embeddings_of_mem_tensorSpectrum Kc hAmb x hx
-  haveI : CharP Kb p := charP_of_injective_ringHom S.T.injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
+  have : CharP Kb p := charP_of_injective_ringHom S.T.injective p
+  have : CharP Ω p := charP_of_injective_ringHom ι₁.injective p
   have st : ∀ μ, 0 ≤ μ → WeightedValuesLe Kc S.taylor S.mappedMatrix x μ (Real.exp S.t₀) →
       WeightedValuesLe Kc S.taylor S.mappedMatrix x μ (Real.exp (S.scaledWindowConstant * μ)) := by
     intro μ hμ hgx

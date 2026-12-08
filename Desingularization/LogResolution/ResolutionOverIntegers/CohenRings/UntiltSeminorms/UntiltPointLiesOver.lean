@@ -30,7 +30,7 @@ theorem exists_untiltPoint_liesOver {m : ℕ} (t : Fin m → Λ) (V : PerfectCom
     (η₀ : A₀ →+* UntiltRing V ξ) (hη : ∀ r : A₀, (untiltRingNorm V ξ (η₀ r) : ℝ) = w.v r) : ∃ P : UntiltPoint V Λ K t, P.LiesOver w := by
   obtain ⟨-, hD, hmul, -, h0, hιn, -⟩ := hC ξ hξ
   have := hD
-  letI : Algebra A₀ w.R := (inclusionRingHom A₀ w.R h1).toAlgebra
+  let : Algebra A₀ w.R := (inclusionRingHom A₀ w.R h1).toAlgebra
   have am : ∀ a : A₀, ((algebraMap A₀ w.R a : w.R) : K) = (a : K) := fun _ => rfl
   have hL : IsLocalization (submonoidOfIsUnitIn A₀ w.R) w.R := by
     rw [isLocalization_iff]

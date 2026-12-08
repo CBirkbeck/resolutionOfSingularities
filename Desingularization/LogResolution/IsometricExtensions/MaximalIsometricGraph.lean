@@ -31,7 +31,7 @@ lemma isComplete_range_fstHom_of_maximal [CompleteSpace E₁] [CompleteSpace E�
     rw [← closure_subset_iff_isClosed]
     intro z hz
     exact h2 hz
-  haveI : CompleteSpace G := hcl.completeSpace_coe
+  have : CompleteSpace G := hcl.completeSpace_coe
   have hiso : Isometry (fstHom G) := Isometry.of_dist_eq fun c d => by
     rw [Subtype.dist_eq, Prod.dist_eq, dist_eq_norm, dist_eq_norm, dist_eq_norm]
     have := norm_fstHom_sub_eq_norm_sndHom_sub hG.prop c d
@@ -61,7 +61,7 @@ lemma norm_eval₂_eq_of_distinct_norm_terms {K : Type*} [CommRing K] (φ : K �
 lemma exists_pow_norm_eq_norm_fstHom_of_maximal {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) (b : E₁)
     (hbA : b ∈ A) (hb : b ≠ 0) (y : E₂) (hy : ‖y‖ = ‖b‖) :
     ∃ n : ℕ, 0 < n ∧ ∃ c : G, ‖b‖ ^ n = ‖fstHom G c‖ := by
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   by_contra hc
   push Not at hc
   have hb0 : 0 < ‖b‖ := norm_pos_iff.2 hb

@@ -121,7 +121,7 @@ theorem tendsto_liftedEquationError_and_dist_embeddings (p : ℕ) [Fact p.Prime]
   have hτ : ∀ n, τs.map (evalRingHom RP n) = Mx.map (ι₁ n) * (Mx.map (ι₂ n))⁻¹ := fun n => by
     ext a l; rfl
   have hS := hStabilizesPairs H t U KP RP πP hcP ι₁ ι₂ hι₁ hι₂ hag τs hτ (fun n a l => norm_embeddingRatioMatrix_apply_le_one K1 Mx hMt hMd happ (P n) a l)
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldHom hcP ι₁ hι₁).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KP := (residueFieldHom hcP ι₁ hι₁).toAlgebra
   have hφ2 : ∀ k, residueFieldHom hcP ι₂ hι₂ k = residueFieldHom hcP ι₁ hι₁ k := fun k =>
     (residueFieldHom_eq_of_eqOn_subfield hcP K1 himm ι₁ ι₂ hι₁ hι₂ hag k).symm
   let j₁ : KM →ₐ[Desingularization.NonarchimedeanAnalysis.NormResidueField M] KP :=
@@ -279,7 +279,7 @@ theorem exists_isLowerUnitriangular_mul_eq_one_of_mem_points (himm : ∀ x : M, 
     ∀ (nT : ℕ) (T : UnipotentCoordinateTower (Desingularization.NonarchimedeanAnalysis.NormResidueField M) m nT) (h : Matrix (Fin m) (Fin m) KM), IsLowerUnitriangular h →
       EntriesMemSubring (limitSubringOfSubfield K1 RM πM) h → A.map πM * h ∈ T.points KM →
       ∃ h' : Matrix (Fin m) (Fin m) KM, IsLowerUnitriangular h' ∧ EntriesMemSubring (limitSubringOfSubfield K1 RM πM) h' ∧ A.map πM * h' = 1 := by
-  haveI := charP_normResidueField (E := M) p
+  have := charP_normResidueField (E := M) p
   obtain ⟨mo, hmo⟩ := hTowerBasis.1 m
   have hk : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k ∈ limitSubringOfSubfield K1 RM πM := fun k => by
     rw [halgM]; exact residueFieldHom_id_mem_limitSubringOfSubfield K1 hcM himm k
@@ -359,7 +359,7 @@ theorem existsFrameWithinOneOfStable_of_characterSplitsAnisotropically (hTowerBa
     (Filter.hyperfilter_le_cofinite.trans Nat.cofinite_eq_atTop.le) (Filter.mem_atTop K)
   obtain ⟨KM, nfM, umM, RM, πM, hsurj, hmem, hlim⟩ := rescaledUltralimitExists (fun _ : ℕ => M) t U htpos
   let hcM : ScaledUltralimitData (fun _ => M) t U KM RM πM := ⟨hmem, hlim, htpos, ht0, hsurj⟩
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
   have halgM : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k =
       residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl) k := fun k => rfl
   choose Ms hMs using fun n => happ (Real.exp (t n))
@@ -449,7 +449,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem existsFrameWithinOneOverUnramified_of_existsFrameWithinOneOfStable (hD : ExistsFrameWithinOneOfStable.{u} p) (hL : LimitFrameDatumWoundStable.{u} p) : ExistsFrameWithinOneOverUnramified.{u} p := by
   intro E Kb _ _ _ _ _ _ κ _ F T K'' Kc j e e' u'' s b alc ze θ g hIb hwd hON hRel hze hrow hT hsph hP hu
     hus hTu hKc htK halc hs0 hlk hmon hco hev hder hcl1 hsep1 haK1 happ
-  haveI : CharP Kb p := charP_of_injective_ringHom T.injective p
+  have : CharP Kb p := charP_of_injective_ringHom T.injective p
   have hPB := orthonormalPBasis_properties (p := p)
   set K1 := Kc ⊔ Subfield.closure {θ} with hK1def
   have hvals := exists_norm_eq_forall_pow_root_of_perfectSubfield F T hT K'' hP
@@ -475,12 +475,12 @@ theorem existsFrameWithinOneOverUnramified_of_existsFrameWithinOneOfStable (hD :
   have hz1 := hPB.2.1 Kb Kc K1 (j + e) z hKc1 hz hzc hsep1
   let z1 : Fin (j + e) → K1 := fun i => ⟨z i, hKc1 (z i).2⟩
   have hzS1 : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (z1 ∘ finSumFinEquiv) := isOrthonormalPBasis_comp_equiv finSumFinEquiv z1 hz1
-  haveI : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
+  have : CharP K1 p := (RingHom.charP_iff K1.subtype K1.subtype_injective p).2 inferInstance
   obtain ⟨M1, _, _, _, hsphM, himm⟩ := existsMaximalImmediate.{u} K1
   let f : K1 →+* M1 := algebraMap K1 M1
   have hf : ∀ x, ‖f x‖ = ‖x‖ := fun x => norm_algebraMap' M1 x
-  haveI : CharP M1 p := charP_of_injective_ringHom f.injective p
-  haveI : CompleteSpace M1 := Desingularization.LogResolution.AdditivePolynomials.ShrinkingRadius.completeSpace_of_sphericallyComplete hsphM
+  have : CharP M1 p := charP_of_injective_ringHom f.injective p
+  have : CompleteSpace M1 := Desingularization.LogResolution.AdditivePolynomials.ShrinkingRadius.completeSpace_of_sphericallyComplete hsphM
   have hzM := hPB.2.2.2 K1 M1 f (Fin (j + e)) z1 hf hz1 hsphM himm
   have hzSM := hPB.2.2.2 K1 M1 f (Fin j ⊕ Fin e) (z1 ∘ finSumFinEquiv) hf hzS1 hsphM himm
   have hclo := isClosed_range_of_isometry hcl1 hf

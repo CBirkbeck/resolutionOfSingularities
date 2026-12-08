@@ -245,8 +245,8 @@ theorem isResiduePBasisLift_pullbackW : IsResiduePBasisLift (preimageSubalgebra 
 
 theorem hasPDegree_add_numCoords [Desingularization.LogResolution.FFiniteCharPos k] : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.HasPDegree (ringExpChar K) K (C'.r + C'.c + C'.s) := by
   obtain ⟨hpr, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hsp := (Desingularization.LogResolution.ThickLocalUniformization.ChartProperties.coordinatesPSpanAndPDegree_of_charP (k := PrimeField Ω) (w := normValuation Ω) (ringExpChar k) (fun c => c.2)) L (toChart C')
   have hd : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar Ω) L (C'.r + C'.c + C'.s) := hsp.2
   let φ : K →+* L := (P : K →+* Ω).codRestrict L (fun f => (hL _).2 ⟨f, rfl⟩)
@@ -277,8 +277,8 @@ variable {k K Ω : Type u} [Field k] [Field K] [Algebra k K] [NormedField Ω] [I
 
 theorem isPoint_preimageSubalgebra [Desingularization.LogResolution.FFiniteCharPos k] {C' : ValuationChart (normValuation Ω) L} (hG : C'.IsCenterOfFiniteType (groundField k Ω)) (hL : IsImageOf P L) : IsPoint (preimageSubalgebra P C' hG) := by
   obtain ⟨hpr, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hG' := hG
   obtain ⟨Bg, hB, hR⟩ := hG'
   have hBL : ∀ z ∈ Bg, z ∈ L := mem_of_mem_of_isAffineModel hB

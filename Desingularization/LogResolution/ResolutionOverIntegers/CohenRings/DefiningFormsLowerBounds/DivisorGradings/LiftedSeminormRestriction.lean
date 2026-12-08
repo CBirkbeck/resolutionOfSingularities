@@ -95,9 +95,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hgr : GradingProperties Λ := gradingProperties_of_chartAxioms Λ hb
   obtain ⟨A, m₁, m₂, hRadiusTorsorChartData, hwA, h12, h21⟩ := exists_isRadiusTorsorChartData_of_one_mem hb hgr D.H.F.inv D.thyp hwH hoff
   obtain ⟨hIL, -, -, -, hFr, hIC, -⟩ := hb.pt ⟨A, hRadiusTorsorChartData.1, hwA⟩
-  haveI : IsLocalRing wH.R := hb.loc_iff.1 hIL
-  haveI := hFr
-  haveI := hIC
+  have : IsLocalRing wH.R := hb.loc_iff.1 hIL
+  have := hFr
+  have := hIC
   obtain ⟨hm₁, hm₂, -, -⟩ := ne_zero_and_div_mem_of_isRadiusTorsorChartData D.thyp.2.2.2.2.2 D.thyp.2.2.2.2.1 hRadiusTorsorChartData hwA
   have hAw : A ≤ wH.R := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hwA
   have hTX : IsUnitIn w'.R (evalTorusCoordinate hov.1 X) := by rw [evalTorusCoordinate, coe_eval₂RingHom, eval₂_X]; exact hTu

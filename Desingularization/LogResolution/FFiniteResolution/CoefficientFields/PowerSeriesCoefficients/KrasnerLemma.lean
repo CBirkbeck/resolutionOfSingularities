@@ -379,7 +379,7 @@ theorem natDegree_minpoly_sub_lt {E E' : Subfield Ω} (hEE : E ≤ E') {c z : Ω
   set L := IntermediateField.adjoin E ({z} : Set Ω) with hLdef
   set K := IntermediateField.adjoin E ({c} : Set Ω) with hKdef
   have hKL : K ≤ L := IntermediateField.adjoin_simple_le_iff.2 hcz
-  haveI : FiniteDimensional E L := IntermediateField.adjoin.finiteDimensional hzi
+  have : FiniteDimensional E L := IntermediateField.adjoin.finiteDimensional hzi
   have hL : Module.finrank E L = (minpoly E z).natDegree := IntermediateField.adjoin.finrank hzi
   have hK : Module.finrank E K = (minpoly E c).natDegree := IntermediateField.adjoin.finrank hci
   have hK2 : 2 ≤ (minpoly E c).natDegree := by
@@ -388,14 +388,14 @@ theorem natDegree_minpoly_sub_lt {E E' : Subfield Ω} (hEE : E ≤ E') {c z : Ω
     have h1' : (minpoly E c).natDegree = 1 := by omega
     obtain ⟨x, hx⟩ := minpoly.natDegree_eq_one_iff.1 h1'
     exact hcE (by rw [← hx]; exact x.2)
-  letI : Algebra K L := (IntermediateField.inclusion hKL).toAlgebra
-  haveI : IsScalarTower E K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : FiniteDimensional K L := FiniteDimensional.right E K L
-  haveI : Module.Free K L := Module.Free.of_divisionRing K L
-  haveI : Module.Free E K := Module.Free.of_divisionRing E K
+  let : Algebra K L := (IntermediateField.inclusion hKL).toAlgebra
+  have : IsScalarTower E K L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : FiniteDimensional K L := FiniteDimensional.right E K L
+  have : Module.Free K L := Module.Free.of_divisionRing K L
+  have : Module.Free E K := Module.Free.of_divisionRing E K
   have htower := Module.finrank_mul_finrank E K L
   have hzL : z ∈ L := IntermediateField.mem_adjoin_simple_self E z
-  haveI : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsScalarTower K L Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hdegK : (minpoly K z).natDegree ≤ Module.finrank K L := by
     have := minpoly.natDegree_le (A := K) (⟨z, hzL⟩ : L)
     rwa [← minpoly.algebraMap_eq (algebraMap L Ω).injective] at this
@@ -404,8 +404,8 @@ theorem natDegree_minpoly_sub_lt {E E' : Subfield Ω} (hEE : E ≤ E') {c z : Ω
   let φ : K →+* E' :=
     { toFun := fun x => ⟨x, hKE' x.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
       map_add' := fun _ _ => rfl }
-  letI : Algebra K E' := φ.toAlgebra
-  haveI : IsScalarTower K E' Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let : Algebra K E' := φ.toAlgebra
+  have : IsScalarTower K E' Ω := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hzK : IsIntegral K z := hzi.tower_top
   have hzE' : IsIntegral E' z := hzK.tower_top
   have hle1 : (minpoly E' z).natDegree ≤ (minpoly K z).natDegree := by
@@ -447,7 +447,7 @@ theorem krasnerLemma : KrasnerLemma.{u} p := by
   set E := closureSubfield w (l : Set Ω) with hEdef
   have hlE : ∀ x ∈ l, x ∈ E := fun x hx => TaylorShiftSummability.mem_closureSubfield_of_mem (w := w) (S := (l : Set Ω)) hx
   let F : IntermediateField κ Ω := Subfield.toIntermediateField E (fun x => hlE _ (l.algebraMap_mem x))
-  haveI : CharP κ p := (RingHom.charP_iff (algebraMap κ Ω) (algebraMap κ Ω).injective p).2 inferInstance
+  have : CharP κ p := (RingHom.charP_iff (algebraMap κ Ω) (algebraMap κ Ω).injective p).2 inferInstance
   have hFh : Desingularization.henselization w F = (F : Set Ω) := by
     ext a; constructor
     · rintro ⟨-, hlim⟩
@@ -468,7 +468,7 @@ theorem krasnerLemma : KrasnerLemma.{u} p := by
   have hFL : F ≤ L := fun x hx => (IntermediateField.mem_restrictScalars κ).2 (L0.algebraMap_mem ⟨x, hx⟩)
   have hLint : ∀ a ∈ L, IsIntegral F a := by
     intro a ha
-    haveI : FiniteDimensional F L0 := IntermediateField.adjoin.finiteDimensional hzF
+    have : FiniteDimensional F L0 := IntermediateField.adjoin.finiteDimensional hzF
     have := IsIntegral.of_finite F (⟨a, (IntermediateField.mem_restrictScalars κ).1 ha⟩ : L0)
     exact this.map (IsScalarTower.toAlgHom F L0 Ω)
   have hisoL := Desingularization.LogResolution.Henselization.IsometricConjugates.hasIsometricConjugates_of_isIntegral hiso hFL hLint

@@ -15,8 +15,8 @@ theorem regularTensorFiniteSeparable : RegularTensorFiniteSeparable.{u} := by
   rw [isRegularRing_iff]
   intro Q _
   let P := Q.comap (algebraMap T (T ⊗[F] E))
-  letI : Q.LiesOver P := ⟨rfl⟩
-  letI := Localization.AtPrime.algebraOfLiesOver P Q
+  let : Q.LiesOver P := ⟨rfl⟩
+  let := Localization.AtPrime.algebraOfLiesOver P Q
   have : IsScalarTower T (Localization.AtPrime P) (Localization.AtPrime Q) := inferInstance
   have : Algebra.FormallyUnramified T (Localization.AtPrime Q) := inferInstance
   have : Algebra.FormallyUnramified (Localization.AtPrime P) (Localization.AtPrime Q) :=

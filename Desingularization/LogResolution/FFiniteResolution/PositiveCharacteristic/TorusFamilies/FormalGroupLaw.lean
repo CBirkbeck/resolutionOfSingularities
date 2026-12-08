@@ -54,7 +54,7 @@ theorem compExpansion_eq_subst_formalGroupLaw (hSA : PowerSeriesMapProperties k)
     (ε : Fin n → Bool) (hp : ∀ f, compExpansion τ τ f = subst (formalGroupLaw n T ε) (τ f)) (hi : ∀ f, τ' (i f) = mapCoeffs i (τ f))
     (hv : ∀ a, τ' (v a) = C (v a)) : ∀ f, compExpansion τ' τ' f = subst (formalGroupLaw n (i T) ε) (τ' f) := by
   classical
-  haveI : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
   obtain ⟨φ, hφ⟩ := hSA.exists_powerSeriesHom_compose τ' τ'
   let ψ : K' →ₐ[(⊥ : Subfield k)] MvPowerSeries (Fin n ⊕ Fin n) K' :=
     ((substAlgHom (formalGroupLaw_hasSubst n (i T) ε)).restrictScalars (⊥ : Subfield k)).comp τ'

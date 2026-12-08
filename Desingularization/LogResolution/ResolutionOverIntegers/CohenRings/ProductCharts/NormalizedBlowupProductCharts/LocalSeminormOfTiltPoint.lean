@@ -85,10 +85,10 @@ theorem exists_inTiltUnitBall_of_isUnitBallPoint (π : IdealSheaf kb Kb) (W : Po
   have hclose : ∀ f : Rb, (fractionNorm Vp (φ f - τ.η (Subalgebra.inclusion hR f)) : ℝ) < 1 := fun f =>
     (hcl0 f).trans_lt (by exact_mod_cast hϖ)
   set P : Ideal Rb := RingHom.ker φ with hPdef
-  haveI hP : P.IsPrime := RingHom.ker_isPrime φ
+  have hP : P.IsPrime := RingHom.ker_isPrime φ
   have hle : Rb ≤ localizationAt Rb P := fun x hx => Algebra.subset_adjoin (Or.inl hx)
-  letI : Algebra Rb (localizationAt Rb P) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI hloc : IsLocalization.AtPrime (localizationAt Rb P) P := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CenterValuationDimension.isLocalization_atPrime_localizationAt hP hle
+  let : Algebra Rb (localizationAt Rb P) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have hloc : IsLocalization.AtPrime (localizationAt Rb P) P := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CenterValuationDimension.isLocalization_atPrime_localizationAt hP hle
   have hunit : ∀ s : P.primeCompl, IsUnit (φ s) := fun s =>
     isUnit_iff_ne_zero.2 fun h0 => s.2 (RingHom.mem_ker.2 h0)
   have hs0 : ∀ s : P.primeCompl, ((s : Rb) : Kb) ≠ 0 := fun s h0 => by

@@ -109,8 +109,8 @@ variable {b}
 
 theorem isFractionRing_adjoinTuple (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) :
     @IsFractionRing (MvPolynomial (Fin m) L) _ (adjoinTuple L b) _ (mvPolynomialAlgebra b) := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinTuple L b) :=
+  let := mvPolynomialAlgebra (L := L) b
+  have : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinTuple L b) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalAtGenerators_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinTuple L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalAtGenerators_div z; ⟨p, q, h⟩
 
@@ -144,8 +144,8 @@ noncomputable def extendedSeriesRingHom (hr : ∀ i, 0 < r i) (hG : IsGaussTuple
   IsLocalization.lift (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (g := seriesMapMvPolynomial b τ) (isUnit_seriesMapMvPolynomial τ hr hG hτ0)
 
 theorem extendedSeriesRingHom_evalAtGenerators (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) : extendedSeriesRingHom τ hr hG hτ0 (evalAtGenerators b p) = seriesMapMvPolynomial b τ p := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI := isFractionRing_adjoinTuple hr hG
+  let := mvPolynomialAlgebra (L := L) b
+  have := isFractionRing_adjoinTuple hr hG
   exact IsLocalization.lift_eq (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (isUnit_seriesMapMvPolynomial τ hr hG hτ0) p
 
 theorem extendedSeriesRingHom_inclusionAdjoin (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f : L) : extendedSeriesRingHom τ hr hG hτ0 (inclusionAdjoin b f) = PowerSeries.map (inclusionAdjoin b) (τ f) := by

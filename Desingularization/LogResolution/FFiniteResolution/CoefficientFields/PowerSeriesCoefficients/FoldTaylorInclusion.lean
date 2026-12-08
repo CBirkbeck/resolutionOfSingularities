@@ -703,9 +703,9 @@ theorem exists_hasPDegree_nextField_add_one_le_of_folded {n : ℕ} (hΩ : ThickL
   have : CharP (nextField σ.toUniformizationState rc) p :=
     (algebraMap (nextField σ.toUniformizationState rc) Ω).charP (algebraMap (nextField σ.toUniformizationState rc) Ω).injective p
   have hke : PBasisAndFrobeniusFiniteness.HasPDegree p (nextGround σ.toUniformizationState rc) e0 := AbsoluteCoordinatePBasis.hasPDegree_of_ringEquiv φ he
-  letI : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
+  let : Algebra (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) :=
     (nextField σ.toUniformizationState rc).toSubalgebra.algebra
-  letI : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) := hess
+  let : Algebra.EssFiniteType (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) := hess
   obtain ⟨d', hd'⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_trdeg_eq_nat (nextField σ.toUniformizationState rc)
   have h1 : PBasisAndFrobeniusFiniteness.HasPDegree p (nextField σ.toUniformizationState rc) (e0 + d') :=
     Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisProperties.pDegreeAddTrdeg p _ _ e0 d' hke hd'

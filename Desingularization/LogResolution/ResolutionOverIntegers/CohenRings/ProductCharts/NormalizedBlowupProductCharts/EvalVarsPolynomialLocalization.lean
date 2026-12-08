@@ -74,7 +74,7 @@ theorem exists_ringEquiv_polynomialLocalization_of_ringEquiv (ι : K →ₐ[Λ] 
     ∃ (P : Ideal (MvPolynomial (Fin N) R)) (_ : P.IsPrime) (φ : PolynomialLocalization R N P ≃+* localizationAt A Q),
       P.comap MvPolynomial.C = maximalIdeal R ∧
       ∀ r : R, ((φ (algebraMap R (PolynomialLocalization R N P) r) : localizationAt A Q) : K') = ι r := by
-  haveI := hQ
+  have := hQ
   have hPc : (Q.comap e).comap MvPolynomial.C = maximalIdeal R := by
     ext r
     simp only [Ideal.mem_comap]

@@ -87,7 +87,7 @@ theorem smallEmbeddingExtendsToRingEquiv : SmallEmbeddingExtendsToRingEquiv.{u} 
     by_cases hx : x = 0
     · left; simp [hx]
     · exact Or.inr (hσ x hx))
-  letI : Field G := (isField_of_maximal hG).toField
+  let : Field G := (isField_of_maximal hG).toField
   let φ : G →+* F := (RingHom.fst F F).comp G.subtype
   let ψ : G →+* F := (RingHom.snd F F).comp G.subtype
   have hP : ∀ x, SameLeadingTerm (φ x) (ψ x) := fun x => hG.prop x.1 x.2

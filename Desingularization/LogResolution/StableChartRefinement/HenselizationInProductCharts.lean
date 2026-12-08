@@ -54,7 +54,7 @@ theorem pointsExtendToHenselization (_hw : ∀ c : k, c ≠ 0 → normValuation 
   obtain ⟨h1, h2, h3⟩ := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.henselizationPointExtension_of_charP p hk κ K C hG hF S h hS
   refine ⟨h1, h2, fun z => ?_⟩
   obtain ⟨hκ, F, z₀, e1, e2, e3⟩ := h3 z
-  letI := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
+  let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
   exact ⟨F, z₀, e1, (IsPresentedFunction.groundIn_iff_overField (isFFiniteSubfield_of_isCenterOfFiniteType hG) hκ fun _ => rfl).2 e2, e3⟩
 
 theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) : HenselianFunctionValuesMemHenselization k Ω := by
@@ -62,9 +62,9 @@ theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → nor
   intro κ K C hG A _ gA I F a₀ π hF hπ hI hl
   by_cases hg : IsGround gA
   · obtain ⟨ι, hι, ρ, hρ, hc⟩ := hl hg
-    letI : Field gA := hg.1.toField
+    let : Field gA := hg.1.toField
     let e : gA ≃+* κ := RingEquiv.ofBijective ι ⟨ι.injective, hι⟩
-    letI : Algebra κ A := (gA.subtype.comp e.symm.toRingHom).toAlgebra
+    let : Algebra κ A := (gA.subtype.comp e.symm.toRingHom).toAlgebra
     refine Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.presentedFunctionMemHenselization p κ K C hG A I F a₀ π
       (IsPresentedFunction.overField_of_ground_le_range κ (fun x hx => ⟨e ⟨x, hx⟩, congrArg Subtype.val (e.symm_apply_apply ⟨x, hx⟩)⟩) hF) hπ hI ⟨ρ, hρ, fun c => ?_⟩
     have := hc (e.symm c)
@@ -75,7 +75,7 @@ theorem henselianFunctionValuesMemHenselization (hw : ∀ c : k, c ≠ 0 → nor
     have hm' : ∀ z : S.toSubring, (z : Ω) ∈ localHenselization κ (normValuation Ω) C.R := fun z => by
       show (z : Ω) ∈ Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.localHenselization κ C.R; rw [← hS]; exact z.2
     have hκ : κ.toSubring ≤ S.toSubring := fun c hc => hle (mem_centerRing_of_isCenterOfFiniteType hG c hc)
-    letI := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
+    let := Desingularization.LogResolution.ThickLocalUniformization.algebraOfLE hκ
     let φ : A →+* S.toSubring := π.codRestrict _ fun z => hm _ (hπ z)
     have hF' : IsPresentedFunctionWithResidue (groundIn κ S.toSubring) (I.map φ) (fun χ => F (χ.comp φ)) (φ a₀) :=
       IsPresentedFunction.comp_ringHom φ (fun x hx => Ideal.mem_map_of_mem φ hx) (fun h => (hg h).elim) hF

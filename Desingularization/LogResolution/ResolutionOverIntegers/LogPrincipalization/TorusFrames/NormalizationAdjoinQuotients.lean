@@ -55,7 +55,7 @@ theorem isFractionRing_of_forall_eq_div (R : Subalgebra Λ K) (h : ∀ x : K, �
 
 theorem isIntegrallyClosed_of_forall_eq_div (R : Subalgebra Λ K) (h : ∀ x : K, ∃ a ∈ R, ∃ b ∈ R, b ≠ 0 ∧ x = a / b)
     (hR : ∀ x : K, IsIntegral R x → x ∈ R) : IsIntegrallyClosed R := by
-  letI := isFractionRing_of_forall_eq_div R h
+  let := isFractionRing_of_forall_eq_div R h
   exact (isIntegrallyClosed_iff K).mpr fun {x} hx => ⟨⟨x, hR x hx⟩, rfl⟩
 
 theorem integrallyClosed_localizationAt (A : Subalgebra Λ K) (hA : ∀ x : K, IsIntegral A x → x ∈ A) (q : Ideal A)

@@ -231,7 +231,7 @@ theorem summand_le_sup_over_moves_of_homogeneous {k : Type u} [CommRing k] [IsLo
   refine Real.sSup_le ?_ hT0
   rintro t ⟨Q, hQ, rfl⟩
   obtain ⟨q, hq, hqr, hγq, hQL⟩ := hopen Q hQ
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Q.ξ Q.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Q.ξ Q.dist).2.1
   let y : (Fin l → ℤ) → UntiltField V Q.ξ := fun d => if h : f d ∈ Q.R then Q.η ⟨f d, h⟩ else 0
   have hfQ : ∀ d ∈ s, f d ∈ Q.R := fun d hd => (hval Q q hq hγq hQL _ (hf d hd).1).1
   have hy : ∀ d (hd : d ∈ s), y d = Q.η ⟨f d, hfQ d hd⟩ := fun d hd => dite_eq_left (hfQ d hd)

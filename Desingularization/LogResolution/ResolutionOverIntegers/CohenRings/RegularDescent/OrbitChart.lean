@@ -42,7 +42,7 @@ theorem exists_isClosedBoundaryPoint_orbitChart {Λ : Type u} [CommRing Λ] [IsL
       IsIntegralResidueField x ∧ (∀ c ∈ maximalIdeal Λ, algebraMap Λ K c ∈ nonUnitsIn x) ∧ y ∈ spec x ∧ IsChartPoint y ∧
       Nonempty (OrbitChart F.toEquivariantBoundaryVariety p V R x y) := by
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
   have hFp : F.p = p := F.pe
   have hb : ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   have hg : GradingProperties Λ := gradingProperties_of_chartAxioms (k := Λ) hb
@@ -144,7 +144,7 @@ theorem exists_isClosedBoundaryPoint_orbitChart {Λ : Type u} [CommRing Λ] [IsL
     refine ⟨1, ?_⟩
     rw [pow_one, hHdef, mul_assoc]
     exact A1.mul_mem HπA1 hgm
-  haveI : IsNoetherianRing Rs := (hb.pt hRspt).2.2.2.1
+  have : IsNoetherianRing Rs := (hb.pt hRspt).2.2.2.1
   have hI0 : (Ideal.span S0').map (algebraMap A1 Rs) = Ideal.span {algebraMap A1 Rs (∏ i, x' i ^ α i)} := by
     rw [hIx, hx'u, Ideal.span_singleton_mul_left_unit uu.isUnit]
   have hxsR : ∀ i, α i ≠ 0 → ((x' i : A1) : K) ∈ nonUnitsIn R := by

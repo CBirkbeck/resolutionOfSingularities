@@ -240,7 +240,7 @@ theorem iteratedTaylorRingHom_eq_shiftedTaylorSubst_of_pBasis (θ : K →ₐ[k] 
     {τ : Fin n → K} (hdec : ∀ g, ∃ a : (Fin n → Fin p) → K, g = ∑ I, evalMonomial τ I * a I ^ p)
     {ε : Fin n → MvPowerSeries (Option Unit) K} (hε0 : ∀ i, MvPowerSeries.constantCoeff (ε i) = 0)
     (h : ∀ i, iteratedTaylorRingHom θ (τ i) = shiftedTaylorSubst θ T ε (τ i)) (g : K) : iteratedTaylorRingHom θ g = shiftedTaylorSubst θ T ε g := by
-  haveI : CharP (MvPowerSeries (Option Unit) K) p :=
+  have : CharP (MvPowerSeries (Option Unit) K) p :=
     charP_of_injective_algebraMap (MvPowerSeries.C_injective (σ := Option Unit) (R := K)) p
   let Φ : K →+* MvPowerSeries (Option Unit) K := iteratedTaylorRingHom θ
   let Ψ : K →+* MvPowerSeries (Option Unit) K := (shiftedTaylorAlgHom θ T hε0 : K →+* MvPowerSeries (Option Unit) K)
@@ -324,7 +324,7 @@ theorem map_differentialDefectSubalgebra (B C : Subalgebra S K) (hBC : B ≤ C) 
     letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
     KaehlerDifferential.map ℤ ℤ B C (differentialDefectSubalgebra T B hτB x hx) =
       differentialDefectSubalgebra T C (fun j => hBC (hτB j)) (Subalgebra.inclusion hBC x) (fun j => hBC (hx j)) := by
-  letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
+  let : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
   rw [differentialDefectSubalgebra, differentialDefectSubalgebra, map_sub, map_sum, KaehlerDifferential.map_D]
   simp only [map_smul, KaehlerDifferential.map_D]
   rfl
@@ -354,8 +354,8 @@ theorem exists_smul_differentialDefectSubalgebra_eq_zero (hTc : ∀ g, MvPowerSe
     (B : Subalgebra S K) (hfrac : ∀ g : K, ∃ a ∈ B, ∃ h ∈ B, g = a / h)
     (hτB : ∀ j, τ j ∈ B) (x : B) (hx : ∀ j, taylorDerivative T j x ∈ B) :
     ∃ m : B, m ≠ 0 ∧ m • differentialDefectSubalgebra T B hτB x hx = 0 := by
-  haveI := isLocalization_of_forall_eq_div B hfrac
-  haveI := KaehlerDifferential.isLocalizedModule_map ℤ B K (nonZeroDivisors B)
+  have := isLocalization_of_forall_eq_div B hfrac
+  have := KaehlerDifferential.isLocalizedModule_map ℤ B K (nonZeroDivisors B)
   obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := nonZeroDivisors B)
     (f := KaehlerDifferential.map ℤ ℤ B K) (x₁ := differentialDefectSubalgebra T B hτB x hx) (x₂ := 0)
     (by rw [kaehlerMap_differentialDefectSubalgebra_eq_zero p hTc hτ hdec, map_zero])
@@ -367,7 +367,7 @@ theorem differentialDefectSubalgebra_eq_zero_of_smul_eq_zero (B C : Subalgebra S
     (hx : ∀ j, taylorDerivative T j x ∈ B) (m : B) (hm : m • differentialDefectSubalgebra T B hτB x hx = 0)
     (hmC : ((m : K))⁻¹ ∈ C) (hm0 : (m : K) ≠ 0) :
     differentialDefectSubalgebra T C (fun j => hBC (hτB j)) (Subalgebra.inclusion hBC x) (fun j => hBC (hx j)) = 0 := by
-  letI : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
+  let : Algebra B C := (Subalgebra.inclusion hBC).toAlgebra
   have h1 := congrArg (KaehlerDifferential.map ℤ ℤ B C) hm
   rw [LinearMap.map_smul, map_zero, map_differentialDefectSubalgebra] at h1
   have hu : IsUnit (Subalgebra.inclusion hBC m) :=
@@ -491,8 +491,8 @@ theorem essFiniteType_strictDenominatorLocalizationOver (θ : K →ₐ[(⊥ : Su
     (A : Subalgebra S K) (ρ : ℝ≥0) (hFG : A.FG) : Algebra.EssFiniteType S (strictDenominatorLocalizationOver (v := v) p θ A ρ) := by
   have hle : A ≤ strictDenominatorLocalizationOver (v := v) p θ A ρ := fun a ha => mem_strictDenominatorLocalization_of_mem (v := v) (θ := θ) (ρ := ρ)
     (show a ∈ toPrimeSubalgebra p A.toSubring from ha)
-  letI : Algebra A (strictDenominatorLocalizationOver (v := v) p θ A ρ) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower S A (strictDenominatorLocalizationOver (v := v) p θ A ρ) :=
+  let : Algebra A (strictDenominatorLocalizationOver (v := v) p θ A ρ) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsScalarTower S A (strictDenominatorLocalizationOver (v := v) p θ A ρ) :=
     IsScalarTower.of_algebraMap_eq (fun c => Subtype.ext rfl)
   let U : Submonoid A :=
     { carrier := {h | ConstantCoeffStrictlyDominates v ρ (θ (h : K))}
@@ -501,7 +501,7 @@ theorem essFiniteType_strictDenominatorLocalizationOver (θ : K →ₐ[(⊥ : Su
       one_mem' := by
         show ConstantCoeffStrictlyDominates v ρ (θ ((1 : A) : K)); rw [OneMemClass.coe_one, map_one]
         exact constantCoeffStrictlyDominates_one ρ }
-  haveI : IsLocalization U (strictDenominatorLocalizationOver (v := v) p θ A ρ) := by
+  have : IsLocalization U (strictDenominatorLocalizationOver (v := v) p θ A ρ) := by
     refine (isLocalization_iff_isLocalizationMap _ _).2 ⟨fun y => ?_, fun z => ?_, fun {x y} h => ?_⟩
     · refine isUnit_iff_exists_inv.2 ⟨⟨((y : A) : K)⁻¹, inv_mem_strictDenominatorLocalization (v := v) (θ := θ)
         (show ((y : A) : K) ∈ toPrimeSubalgebra p A.toSubring from (y : A).2) y.2⟩, ?_⟩
@@ -517,9 +517,9 @@ theorem essFiniteType_strictDenominatorLocalizationOver (θ : K →ₐ[(⊥ : Su
         congrArg (fun z : strictDenominatorLocalizationOver (v := v) p θ A ρ => (z : K)) h
       have : x = y := Subtype.ext h'
       rw [this]
-  haveI : Algebra.EssFiniteType A (strictDenominatorLocalizationOver (v := v) p θ A ρ) :=
+  have : Algebra.EssFiniteType A (strictDenominatorLocalizationOver (v := v) p θ A ρ) :=
     Algebra.EssFiniteType.of_isLocalization (S := strictDenominatorLocalizationOver (v := v) p θ A ρ) U
-  haveI : Algebra.FiniteType S A := (Subalgebra.fg_iff_finiteType A).1 hFG
+  have : Algebra.FiniteType S A := (Subalgebra.fg_iff_finiteType A).1 hFG
   exact Algebra.EssFiniteType.comp S A (strictDenominatorLocalizationOver (v := v) p θ A ρ)
 
 theorem taylorDerivative_mem_strictDenominatorLocalizationOver {k : Type u} [Field k] [Algebra k K] {n : ℕ} {T : K →ₐ[k] MvPowerSeries (Fin n) K}
@@ -887,7 +887,7 @@ variable {p Ω w}
 
 theorem existsBoundedDualDerivations_of_existsOrthoPBasisOfThick (hO : ExistsOrthoPBasisOfThick p Ω w) (hT : ExistsTaylorMapOfOrthoPBasis.{u} p) : ExistsAlmostIterativeModelWithGroundMargin p Ω w := by
   intro κ L hκ hV hTh θ0 Λ Λ' A hOv S hS0
-  haveI : CharP L p := (RingHom.charP_iff_charP (algebraMap L Ω) p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP (algebraMap L Ω) p).2 inferInstance
   obtain ⟨N, hON⟩ := hO κ L hκ hV hTh
   obtain ⟨hEss, hk, -⟩ := hV
   have hdecS : ∃ (m : ℕ) (σ : Fin m → κ), ∀ c : κ, ∃ a : Fin m → κ, c = ∑ i, σ i * a i ^ p :=
@@ -933,9 +933,9 @@ variable {p : ℕ} [Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Val
 
 theorem existsOrthoPBasisOfThick_of_existsOrthogonalPBasis (hO : ExistsOrthogonalPBasis.{u} p) : ExistsOrthoPBasisOfThick p Ω w := by
   intro κ L hκ hV hTh
-  haveI : CharP L p := (RingHom.charP_iff_charP (algebraMap L Ω) p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP (algebraMap L Ω) p).2 inferInstance
   obtain ⟨hEss, -, -⟩ := hV
-  haveI := hEss
+  have := hEss
   obtain ⟨⟨e, he⟩, -⟩ := PBasisAndFrobeniusFiniteness.PBasisProperties.hasUniquePDegreeOfFrobeniusFinite p κ hκ
   have htr : Algebra.trdeg κ L < Cardinal.aleph0 := trdeg_lt_aleph0 κ L
   obtain ⟨d, hd⟩ := Cardinal.lt_aleph0.1 htr

@@ -31,7 +31,7 @@ theorem monomialChartIsLogRegular_of_toricChartCriterion (k : Type u) [CommRing 
     (hCrit : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartCriterionOfFG k) (hNorm : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsNormalOfAway k) (hGood : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricChartIsLogRegular k)
     (hδ : DeltaAtConstantOverParameterLocus k) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MonomialChartLogRegularity.MonomialChartIsLogRegular k := by
   intro p _ κ _ _ red ee m sb t ph hW hp K' K'' _ _ _ _ _ _ _ _ T E r c f hT hTn H g hg R'' hR'' hfR''
-  haveI := hW.isDomain; haveI := hW.noeth; haveI := hW.charZero
+  have := hW.isDomain; have := hW.noeth; have := hW.charZero
   obtain ⟨r', f', ψ, Q'', hQfg, hQsat, hQgen, hmem0, hα2, hα1, hαu⟩ := isSplitWithOrderUnit_torificChartMonoid H hT.pos g hg
   have hmem : TorificMonoidEqProdNat H ψ Q'' g := hmem0
   set α := (ψ ((H.a₀, 0, 0) : ExponentLattice H.s H.cc)).1 with hαdef
@@ -50,7 +50,7 @@ theorem monomialChartIsLogRegular_of_toricChartCriterion (k : Type u) [CommRing 
   have hR₀' := hR₀
   obtain ⟨hL₀, hLoc₀⟩ := hB.spec_iff.1 hR₀
   obtain ⟨P, hP, hR₀P⟩ := hR₀
-  haveI := hP
+  have := hP
   have hAR₀ : A' ≤ R₀ := hLoc₀.1
   have hsub : ∀ {R : Subalgebra k K''}, IsLocalSubalgebra R → ∀ {a : K''}, a ∈ nonUnitsIn R → spanIn R {a} ⊆ nonUnitsIn R := by
     intro R hL a ha z hz

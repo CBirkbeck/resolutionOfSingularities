@@ -86,7 +86,7 @@ theorem exists_isValuationSubalgebra_extension_isUnit (hB : ChartAxioms k) {O : 
   have : FaithfulSMul k K' := RadiusTorsor.faithfulSMul_of_faithfulSMul (k := k) (K := K) (K' := K')
   have hOl : IsLocalSubalgebra O := (hB.val hO).1
   let w : LocalSeminorm k K := trivialPoint hB O hOl
-  haveI : IsLocalRing w.R := hB.loc_iff.1 hOl
+  have : IsLocalRing w.R := hB.loc_iff.1 hOl
   have h1 : (0 : ℝ) < 1 := one_pos
   let w' := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.GaussNorm.gaussPoint w u hu h1
   have hres : w'.RestrictsTo w := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.GaussNorm.gaussPoint_restrictsTo

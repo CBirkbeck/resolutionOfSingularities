@@ -8,7 +8,7 @@ namespace Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents
 lemma norm_eq_spectralValue_minpoly {K H : Type u} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
     [NormedField H] [Algebra K H] (hK : ∀ c : K, ‖algebraMap K H c‖ = ‖c‖) (y : H)
     (hy : IsIntegral K y) : ‖y‖ = spectralValue (minpoly K y) := by
-  haveI := IntermediateField.isAlgebraic_adjoin_simple hy
+  have := IntermediateField.isAlgebraic_adjoin_simple hy
   let f : AbsoluteValue K⟮y⟯ ℝ :=
     { toFun := fun z => ‖(z : H)‖
       map_mul' := fun a b => by simp

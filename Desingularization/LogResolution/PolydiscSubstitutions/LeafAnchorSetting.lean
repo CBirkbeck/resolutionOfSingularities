@@ -24,7 +24,7 @@ theorem existsCompatibleSetting_of_existsLeafAnchor (hBaseSeriesCoordChange : Ex
   obtain ⟨an, hkst, hal, hs0⟩ := hLA K P v G η n t s e' j hj hv hfr hs Y hsF heF hkap F Δ hWd W Z
   have hstZ : ∀ l, baseSeriesAtStart Z l = baseSeriesOfFlow (fun l' => map (Z.E.i : P →+* Z.E.Q) (Y.T.st l'))
       (fun l' => map (Z.E.i : P →+* Z.E.Q) (W.φ l')) χ l := fun l => hχ l _ rfl
-  haveI : CompleteSpace Z.E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
+  have : CompleteSpace Z.E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete Z.E.big.sph
   have hS0 : ∀ l, constantCoeff (map (Z.E.i : P →+* Z.E.Q) (Y.T.st l)) = 0 := fun l => by
     rw [constantCoeff_map, constantCoeff_fieldSetup_baseSeries, map_zero]
   have hφ0 : ∀ l, constantCoeff (W.φ l) = 0 := fun l => (W.flow.1 l).2
@@ -38,7 +38,7 @@ theorem existsCompatibleSetting_of_existsLeafAnchor (hBaseSeriesCoordChange : Ex
       (fun m I => ?_) χ hχA hg
     rw [coeff_map, W.flow.2.1 m I, ← coeff_map, map_X]
   · intro E z hz
-    haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+    have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
     have heχ : IsAutFixingOrigin fun m => map (E.i : Z.E.Q →+* E.Q) (χ m) :=
       ⟨QuotientPolydiscHomogeneity.isPolydiscAutomorphism_map _ E.iso hχA.1, fun m => by rw [constantCoeff_map, hχA.2, map_zero]⟩
     obtain ⟨a, ha, hae⟩ := exists_evalTsum_subst_eq_of_forall_exists_evalTsum_eq (fun l => map ((E.i : Z.E.Q →+* E.Q).comp (Z.E.i : P →+* Z.E.Q)) (Y.T.st l))

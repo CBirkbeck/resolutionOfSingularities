@@ -104,7 +104,7 @@ theorem preserves_torusExpansion_spanIn (hT : TorusPreservesSpanOfWeightBasis k)
   have ttl : ∀ a, tt (Fin.castAdd s a) = ⟨⟨Fin (q a).N, inferInstance⟩, τq a, lq a⟩ := fun a =>
     Fin.addCases_left _
   have ttr : ∀ b, tt (Fin.natAdd j b) = ⟨⟨Unit, inferInstance⟩, tv b, ()⟩ := fun b => Fin.addCases_right _
-  haveI : ∀ a, Finite (tt a).1.1 := fun a => (tt a).1.2
+  have : ∀ a, Finite (tt a).1.1 := fun a => (tt a).1.2
   set χ' : Fin (j + s) → AU.K := Fin.append (fun a => i (χ a)) v' with hχ'
   obtain ⟨σw, hσw⟩ := hc.wt
   refine hT AU.F.G AU.c.tor (K₀.map i) χ' (fun a => (tt a).2.1) (fun a => (tt a).2.2) AU.c.isTor

@@ -27,7 +27,7 @@ theorem coeff_apply_eq_of_ringHom_fixes_coords (p : ℕ) [Fact p.Prime] [CharP P
     (hTb : ∀ f, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∀ K, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (coeff K (T f))) (S : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P →+* Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)
     (hSβ : ∀ m, S ⟨β m, hb m⟩ = ⟨β m, hb m⟩) (f : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) (K : Fin j →₀ ℕ) :
     coeff K (T (S f).1) = (S ⟨coeff K (T f.1), hTb _ f.2 K⟩).1 := by
-  haveI := charP_bounded (j := j) (P := P) (p := p)
+  have := charP_bounded (j := j) (P := P) (p := p)
   have hc0 : ∀ h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P, constantCoeff (boundedLiftRingHom T hTb h) = h := fun h => by
     apply Subtype.ext
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_boundedLiftRingHom, coeff_zero_eq_constantCoeff_apply, hT.1]

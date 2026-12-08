@@ -9,12 +9,12 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem compactSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : CompactSpace (NormalizedTube A) := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact isCompact_iff_compactSpace.mp (L.tubeTopology.lcompact A.K A.j A.F).1
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hausdorffSpace_normalizedTube (L : CommutativeAlgebraHypotheses k) : T2Space (NormalizedTube A) := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   let ι := {J : IdealSheaf k A.K // IsCoherentIdeal A.F.X J ∧ IsCosupportedIn A.F.X J A.F.π}
   refine T2Space.of_injective_continuous (f := fun (u : NormalizedTube A) (J : ι) => idealNorm A.space J.1 u.1) ?_
     (continuous_pi fun J => continuous_idealNorm J.1 J.2)

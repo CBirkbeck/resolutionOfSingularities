@@ -33,7 +33,7 @@ theorem eq_subst_mapCoeffs_of_eq_subst (hPowerSeriesHomExtensionLaws : PowerSeri
     (hv₁ : ∀ a, τ₁' (v a) = C (v a)) (hv₂ : ∀ a, τ₂' (v a) = C (v a)) :
     ∀ f, τ₂' f = subst (fun j => mapCoeffs i (c j)) (τ₁' f) := by
   classical
-  haveI : IsDomain (MvPowerSeries (Fin n') K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin n') K') := NoZeroDivisors.to_isDomain _
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero hc0
   have hs' : HasSubst (fun j => mapCoeffs i (c j)) :=
     hasSubst_of_constantCoeff_zero (fun j => by rw [constantCoeff_mapCoeffs, hc0, map_zero])

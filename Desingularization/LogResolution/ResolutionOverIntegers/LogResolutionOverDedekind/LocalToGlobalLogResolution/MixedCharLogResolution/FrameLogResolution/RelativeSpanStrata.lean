@@ -36,7 +36,7 @@ theorem setOf_isStratum_mem_spec_finite (hB : ChartAxioms k) (hVr : VarietyPrope
     {η | η ∈ spec A ∧ IsStratum bd η}.Finite := by
   classical
   obtain ⟨S, _, hSA, ⟨f, hfS, hf0⟩, hgen⟩ := hπ A hA hAV
-  haveI : IsNoetherianRing A := (hB.chart hA).1
+  have : IsNoetherianRing A := (hB.chart hA).1
   set Ξ : Set (Subalgebra k K) := {ξ | ξ ∈ spec A ∧ IsDiscreteValuationRing ξ ∧ ¬ IsUnitIn ξ f} with hΞdef
   have hΞ : Ξ.Finite := hK.fin (hB.chart hA).1 (hSA hfS) hf0
   let I : Set (Subalgebra k K) → Ideal A := fun T => Ideal.span {a : A | ∃ ξ ∈ T, (a : K) ∈ nonUnitsIn ξ}

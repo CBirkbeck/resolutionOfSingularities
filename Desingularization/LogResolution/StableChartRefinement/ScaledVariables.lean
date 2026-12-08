@@ -41,7 +41,7 @@ theorem eq_of_isPresentedFunction_of_eq_at_gaussPoint [Desingularization.LogReso
     (h0 : f (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (centerSubring C)) fun l => P (ν : K) * s₀ l) = f' (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (centerSubring C)) fun l => P (ν : K) * s₀ l)) :
     ∀ π, Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) K) (centerSubring C) e) π → f π = f' π := by
   obtain ⟨p, _, _, hk⟩ := Desingularization.LogResolution.LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  haveI : CharP K p := (K.val : K →+* Ω).charP (K.val : K →+* Ω).injective p
+  have : CharP K p := (K.val : K →+* Ω).charP (K.val : K →+* Ω).injective p
   exact IsPresentedFunction.eq_of_eq_at_gaussPoint p (R := centerSubring C) (Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.isThickPBasisRing_comap_chartRing p hk C hF) (P : K →+* Ω) hP s₀ ν hν (centerSubring_le_integer C ν.2) hs hf hf' h0
 
 noncomputable def scaleVarsHom {R R' : Subring K} (h : R ≤ R') (r : R') (e : ℕ) :

@@ -35,7 +35,7 @@ theorem existsBoundedSeriesField_of_amalgamationProperty {k : Type u} [Field k] 
   let g₂ : N₀ →+* P := N₀.subtype
   obtain ⟨S, _, _, _, _, f₁, f₂, hf₁, hf₂, hc⟩ :=
     hA N₀ (NormedBoundedFractionField N₀) P g₁ g₂ (fun x => ⟨norm_toNormedFractionField_boundedConst N₀ x, rfl⟩)
-  letI : Algebra k S := (f₂.comp (algebraMap k P)).toAlgebra
+  let : Algebra k S := (f₂.comp (algebraMap k P)).toAlgebra
   obtain ⟨Q, _, _, _, i, hbQ, hiso, hcard⟩ := hB S (fun c hc0 => by
       show ‖f₂ (algebraMap k P c)‖ = 1
       rw [hf₂]; exact hbig.triv c hc0)

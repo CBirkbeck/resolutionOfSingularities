@@ -36,12 +36,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.SliceResidueIsomorphism.genericTorsorPointExists (κ : Type u) [Field κ] [CharP κ p] (red : Λ →+* κ) (s : Fin e → Λ) (φ : Λ →+* Λ) :
     GenericTorsorPointExists Λ p κ red s t φ := by
   intro hW D
-  haveI := hW.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hW.isDomain
+  have := hW.isNoetherianRing_of_frobeniusLiftBase
+  have := hW.isDomain
   have hB := chartAxioms_of_isNoetherianRing Λ
   have hG := gradingProperties_of_chartAxioms (k := Λ) hB
   obtain ⟨hloc, hic, hfr⟩ := genericPoint_isLocal_isIntegrallyClosed_isFractionField Λ p D
-  haveI := hic
+  have := hic
   obtain ⟨A, hA, hAinv, hηA, hAX, S, hSA, hS0, hπS⟩ := D.H.F.πdeg0 D.xm.η D.xm.mem
   have hAη := (hB.spec_iff.1 hηA).2.1
   have h1 : (1 : D.H.K) ∈ spanIn D.xm.η S := by

@@ -38,8 +38,8 @@ theorem exists_isThickPBasisRing_chartRing (hg : IsFFiniteSubfield 𝒜.gr) (j :
     Desingularization.LogResolution.ThickLocalUniformization.IsThickPBasisRing p v (𝒜.R j) (𝒜.t j) := by
   classical
   have hp : (ringChar 𝒜.gr).Prime := hg.2.1
-  haveI : Fact (ringChar 𝒜.gr).Prime := ⟨hp⟩
-  haveI hc : CharP K (ringChar 𝒜.gr) := (𝒜.gr.subtype.charP_iff_charP _).1 (ringChar.charP _)
+  have : Fact (ringChar 𝒜.gr).Prime := ⟨hp⟩
+  have hc : CharP K (ringChar 𝒜.gr) := (𝒜.gr.subtype.charP_iff_charP _).1 (ringChar.charP _)
   have hq : ringExpChar K = ringChar 𝒜.gr := ringExpChar.eq K _
   have hpb := 𝒜.pb j
   have hth := 𝒜.thick

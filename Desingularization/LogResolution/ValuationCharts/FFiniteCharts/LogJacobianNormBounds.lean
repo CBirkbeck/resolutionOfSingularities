@@ -15,7 +15,7 @@ theorem infLogJacobianNorm_eq_sInf (C : ValuationChart w K) : C.infLogJacobianNo
 
 theorem exists_valuation_derivation_le_mul_of_isThick [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] {n : ℕ} (hn : HasPDegree K n) (hT : IsThick w K)
     (D : Derivation k K Ω) : ∃ M : ℝ≥0, ∀ f : K, w (D f) ≤ M * w f := by
-  haveI : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
+  have : CharP K (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap K Ω) _).2 inferInstance
   obtain ⟨t, ht⟩ := hn
   obtain ⟨d, M, hd, hM⟩ := existsBoundedDualDerivationsOfThick (ringExpChar Ω) K (Desingularization.restrict w K) n t ht hT
   have hsp : DualDerivations.SpansByPMonomials (ringExpChar Ω) t := fun f => (ht f).exists

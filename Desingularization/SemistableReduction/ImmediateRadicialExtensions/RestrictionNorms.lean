@@ -25,7 +25,7 @@ theorem exists_lift_fractionRingQuotient_norm_eq {S : Type u} [NormedField S] (�
     intro t
     simp only [θ, toFractionRingQuotient, RingHom.comp_apply, IsFractionRing.lift_algebraMap, φb, Ideal.Quotient.lift_mk]
   refine ⟨θ, hθι, fun q => ?_⟩
-  letI := instNormedFieldFractionRing hx
+  let := instNormedFieldFractionRing hx
   obtain ⟨a, b, -, rfl⟩ := exists_eq_toFractionRingQuotient_div hx q
   rw [← norm_eq_fractionFieldValue, map_div₀, hθι, hθι, norm_div, norm_div, hφ, hφ, norm_toFractionRingQuotient, norm_toFractionRingQuotient]
 
@@ -57,10 +57,10 @@ theorem exists_eq_norm_of_restrictTensor_eq (hx : x ∈ tensorSpectrum C B N') (
     (hy : y ∈ tensorSpectrum C K N') (hyx : restrictTensor C B K N' y = x) : ∃ j, y = fun t => ‖φ j t‖ := by
   have hx' := isMultiplicativeSeminorm_of_mem_tensorSpectrum hx
   have hy' := isMultiplicativeSeminorm_of_mem_tensorSpectrum hy
-  letI := instNormedFieldFractionRing hx'
-  haveI := instIsUltrametricDistFractionRing hx'
-  letI := instNormedFieldFractionRing hy'
-  haveI := instIsUltrametricDistFractionRing hy'
+  let := instNormedFieldFractionRing hx'
+  have := instIsUltrametricDistFractionRing hx'
+  let := instNormedFieldFractionRing hy'
+  have := instIsUltrametricDistFractionRing hy'
   obtain ⟨g₂, hg₂ι, hg₂⟩ := exists_lift_fractionRingQuotient_norm_eq hx' ψ hP.hψ
   obtain ⟨g₁, hg₁ι, hg₁⟩ := exists_lift_fractionRingQuotient_norm_eq hx' ((toFractionRingQuotient hy').comp (includeTensor C N').toRingHom) (fun r => by
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, norm_toFractionRingQuotient]

@@ -122,8 +122,8 @@ theorem unitIdealDominatesOnNullFrame (k : Type u) [Field k] [Desingularization.
   have hlf := Fm.localizationProperties C sl F' c' hloc
   have hcf := Fm.cubeProperties A C i Unit (fun _ => lam) (fun _ => N₁) hcube
   obtain ⟨N, hNo, hwN, hNP⟩ := hN
-  letI tA : TopologicalSpace (SeminormPoint k A.K) := A.F.normTopology
-  letI tF : TopologicalSpace (SeminormPoint k C.K) := F'.normTopology
+  let tA : TopologicalSpace (SeminormPoint k A.K) := A.F.normTopology
+  let tF : TopologicalSpace (SeminormPoint k C.K) := F'.normTopology
   have hLC : ∀ u' ∈ F'.normalizedTube, u' ∈ C.F.normalizedTube := fun u' h => by rw [hlf.2.2.1] at h; exact h.1
   have hex : ∀ u' : F'.normalizedTube, ∃ w' : SeminormPoint k A.K, w' ∈ A.F.normalizedTube ∧ IsRestriction i u'.1 w' := by
     intro u'

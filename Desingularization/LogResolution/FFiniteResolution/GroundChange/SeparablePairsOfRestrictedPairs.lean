@@ -183,7 +183,7 @@ private theorem pairAgreesWithRelationCoeffs_of_eqOn_inf {P : Type u} [NormedFie
   obtain ⟨φ, hφiso, hφ⟩ := (Desingularization.LogResolution.FiberSystems.smallExtensionEmbeds_of_existsIsometricCompleteAlgClosed Desingularization.LogResolution.AlgClosedValuedFields.existsIsometricCompleteAlgClosed) Q hQ K' KK ψ₁ (Subfield.inclusion hle)
     (fun x => (hiso x).1) (fun x => rfl) hcard.1 hcard.2
   have hφψ : φ.comp (Subfield.inclusion hle) = ψ₁ := RingHom.ext hφ
-  letI : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
+  let : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
   have hψ₂B : ∀ b : B, ψ₂ b = ψ₁ b := fun b =>
     (hag b ⟨(le_sup_left : B ≤ K₁) b.2, hBL b.2⟩).symm
   let f₁ : K' →ₐ[B] Q := { ψ₁ with commutes' := fun b => rfl }
@@ -196,10 +196,10 @@ private theorem pairAgreesWithRelationCoeffs_of_eqOn_inf {P : Type u} [NormedFie
     rw [Polynomial.mem_rootSet']
     exact ⟨Polynomial.map_ne_zero hpol0, by rw [Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]⟩
   let E : IntermediateField B Q := IntermediateField.adjoin B ((minpoly B θ₁).rootSet Q)
-  haveI : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
+  have : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
     IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)
-  haveI : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
-  haveI : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
+  have : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
+  have : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
   let xθ : E := ⟨f₁ θ₁, IntermediateField.subset_adjoin B _ (hroot f₁)⟩
   let yθ : E := ⟨f₂ θ₁, IntermediateField.subset_adjoin B _ (hroot f₂)⟩
   have hmpE : ∀ z : E, minpoly B z = minpoly B (z : Q) := fun z =>
@@ -425,7 +425,7 @@ theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClo
       rfl
   · intro Ω _ _ ι₁ ι₂ hiso hag
     let kK : k →+* Y.T.K' := (algebraMap k P).codRestrict Y.T.K' fun c => Y.T.le₁ (Y.T.P₀_k c)
-    letI : Algebra k Ω := (ι₁.comp kK).toAlgebra
+    let : Algebra k Ω := (ι₁.comp kK).toAlgebra
     have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := fun c hc => by
       rw [show algebraMap k Ω c = ι₁ (kK c) from rfl, (hiso _).1]
       exact Y.T.big.triv c hc

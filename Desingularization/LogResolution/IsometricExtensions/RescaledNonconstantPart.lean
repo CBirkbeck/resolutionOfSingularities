@@ -54,8 +54,8 @@ theorem finite_zeros_and_isSeparable_rescaledNonconstPart (hFZ : Desingularizati
     {z : Fin j → Q | (∀ m, ‖z m‖ ≤ 1) ∧ ∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) = 0}.Finite ∧
     ∀ z : Fin j → Q, (∀ m, ‖z m‖ ≤ 1) → (∀ x, Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (rescaledNonconstPart β l x)) = 0) →
       ∀ m, @IsSeparable P Q _ _ i.toAlgebra (z m) := by
-  letI : Algebra P Q := i.toAlgebra
-  letI : NormedAlgebra P Q :=
+  let : Algebra P Q := i.toAlgebra
+  let : NormedAlgebra P Q :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hi]) }
@@ -88,7 +88,7 @@ theorem finite_zeros_and_isSeparable_rescaledNonconstPart (hFZ : Desingularizati
 omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma exists_eq_of_isSeparable_of_isAlgClosed [IsAlgClosed P] (i : P →+* Q) {y : Q}
     (hy : @IsSeparable P Q _ _ i.toAlgebra y) : ∃ c, i c = y := by
-  letI : Algebra P Q := i.toAlgebra
+  let : Algebra P Q := i.toAlgebra
   have hint := hy.isIntegral
   have h1 := IsAlgClosed.degree_eq_one_of_irreducible P (minpoly.irreducible hint)
   have h2 : (minpoly P y).natDegree = 1 := Polynomial.natDegree_eq_of_degree_eq_some h1

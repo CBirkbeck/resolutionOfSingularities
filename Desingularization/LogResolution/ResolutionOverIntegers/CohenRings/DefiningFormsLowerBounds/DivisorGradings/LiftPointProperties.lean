@@ -62,9 +62,9 @@ universe u
 theorem liftPointProperties (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ] [CharP κ p]
     (red : Λ →+* κ) {e m : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (φ : Λ →+* Λ) : LiftPointProperties Λ p κ red s t φ := by
   intro hB S c fd XT j H ym xm C hst w₀ hw₀C w' hw' wH hwH hov
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero Λ := hB.charZero
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero Λ := hB.charZero
   obtain ⟨hN, -, -, -, -, -, -, hag, -, hlift⟩ := hst
   have hwL : w₀ ∈ S.F.normSphere := hN.1 hw₀C
   obtain ⟨wH2, hwH2, hov2, hc2⟩ := hlift w₀ hw₀C w' hw'

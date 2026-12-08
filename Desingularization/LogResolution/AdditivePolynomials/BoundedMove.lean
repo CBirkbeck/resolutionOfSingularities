@@ -90,14 +90,14 @@ noncomputable def compSubstRingHom : U.K' →+* Desingularization.Nonarchimedean
       exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add (isAdmissibleSubst_substSeries hδ) hδ.d0 hδ.d1 (hasBoundedCoeffs_taylor U x) (hasBoundedCoeffs_taylor U y) }
 
 lemma compSubstRingHom_baseCoords (i : Fin j) : compSubstRingHom hδ (U.u i) = ((U.taylor (restrictSubfield hδ (U.u i)) : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
-  haveI := completeSpace_of_framedSeriesSetting U
+  have := completeSpace_of_framedSeriesSetting U
   show Desingularization.NonarchimedeanAnalysis.Polydisc.comp (substSeries hδ) _ = _
   rw [U.taylor_baseCoords, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add (isAdmissibleSubst_substSeries hδ) hδ.d0 hδ.d1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, substSeries]
   ring
 
 theorem comp_substSeries_taylor (x : U.K') :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp (substSeries hδ) ((U.taylor x : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ((U.taylor (restrictSubfield hδ x) : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
-  haveI := completeSpace_of_framedSeriesSetting U
+  have := completeSpace_of_framedSeriesSetting U
   let φ' : U.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := (U.O.val.toRingHom.comp U.taylor).comp (restrictSubfield hδ)
   have h := Desingularization.PolydiscAutomorphisms.UnitPolydiscAutomorphism.ringHom_eq_of_supNorm_sub_le U.opb (compSubstRingHom hδ) φ'
     (fun x => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp (isAdmissibleSubst_substSeries hδ) hδ.d0 hδ.d1.le (hasBoundedCoeffs_taylor U x))
@@ -140,7 +140,7 @@ lemma supNorm_boundedSeriesRingHom_le (f : U.O) : Desingularization.Nonarchimede
 
 lemma supNorm_boundedSeriesRingHom_sub_le (f : U.O) :
     Desingularization.NonarchimedeanAnalysis.supNorm ((boundedSeriesRingHom hδ f - f : U.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ≤ d * Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
-  haveI := completeSpace_of_framedSeriesSetting U
+  have := completeSpace_of_framedSeriesSetting U
   exact Desingularization.PolydiscAutomorphisms.UnitPolydiscAutomorphism.supNorm_comp_sub_le (hasIntegralCoeffs_substSeries hδ) hδ.d0 hδ.d1 (norm_coeff_substSeries_sub_X_le hδ) (hasBoundedCoeffs_boundedSeries U f)
 
 lemma comp_sub_of_hasBoundedCoeffs [CompleteSpace P] {ρ : ℝ} {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ)
@@ -149,7 +149,7 @@ lemma comp_sub_of_hasBoundedCoeffs [CompleteSpace P] {ρ : ℝ} {τ : Fin j → 
   rw [eq_sub_iff_add_eq, ← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg, sub_add_cancel]
 
 theorem boundedSeriesRingHom_symm_apply {d' : ℝ} (hδ' : IsBoundedMove U d' δ.symm) (f : U.O) : boundedSeriesRingHom hδ' (boundedSeriesRingHom hδ f) = f := by
-  haveI := completeSpace_of_framedSeriesSetting U
+  have := completeSpace_of_framedSeriesSetting U
   set ρ := max d d'
   have hρ0 : 0 ≤ ρ := le_max_of_le_left hδ.d0
   have hρ1 : ρ < 1 := max_lt hδ.d1 hδ'.d1

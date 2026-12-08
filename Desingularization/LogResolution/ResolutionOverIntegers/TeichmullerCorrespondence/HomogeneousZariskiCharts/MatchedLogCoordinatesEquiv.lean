@@ -28,10 +28,10 @@ theorem eq_zero_of_eval₂_eq_zero (hι : ∀ x : K, ι x = algebraMap K₂ K₃
       MvPolynomial.eval₂ ι.toRingHom
         (Sum.elim (fun i => algebraMapFamily K₃ lam i.1) (Sum.elim (fun i => algebraMapFamily K₃ X i.1) (fiberCoords K₂ f z))) P = 0 → P = 0 := by
   classical
-  letI i02 : Algebra K K₂ := ((algebraMap K₁ K₂).comp (algebraMap K K₁)).toAlgebra
-  haveI t012 : IsScalarTower K K₁ K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  letI i03 : Algebra K K₃ := ((algebraMap K₂ K₃).comp (algebraMap K K₂)).toAlgebra
-  haveI t023 : IsScalarTower K K₂ K₃ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let i02 : Algebra K K₂ := ((algebraMap K₁ K₂).comp (algebraMap K K₁)).toAlgebra
+  have t012 : IsScalarTower K K₁ K₂ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  let i03 : Algebra K K₃ := ((algebraMap K₂ K₃).comp (algebraMap K K₂)).toAlgebra
+  have t023 : IsScalarTower K K₂ K₃ := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have h1 := hfi.sumElim_comp (A := K₂) hind₂
   have h2 := h1.sumElim_comp (A := K₃) hzi
   let g : ({i // i ∈ I} ⊕ {i // i ∉ I} ⊕ Fin (e₁ + e₂ + (e₃ + e₄))) → (Fin (e₃ + e₄) ⊕ (Fin r ⊕ Fin (e₁ + e₂))) :=

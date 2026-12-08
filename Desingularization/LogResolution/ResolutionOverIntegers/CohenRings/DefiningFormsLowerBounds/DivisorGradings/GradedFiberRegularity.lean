@@ -30,9 +30,9 @@ attribute [local instance 1100] decidableEqLex
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.gradedFiber_isRegular (Λ : Type u) [CommRing Λ] [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] :
     QuotientByHomogeneousPartIsRegular Λ := by
   intro K _ _ _ n G B hfg _ hInv q q0 hq hq0 hle hhom hsum
-  letI : GradedRing (gradedPiece G B) := gradedRingOfIsHomogeneous G hInv
-  haveI : IsNoetherianRing B := by
-    haveI : Algebra.FiniteType Λ B := (Subalgebra.fg_iff_finiteType B).1 hfg
+  let : GradedRing (gradedPiece G B) := gradedRingOfIsHomogeneous G hInv
+  have : IsNoetherianRing B := by
+    have : Algebra.FiniteType Λ B := (Subalgebra.fg_iff_finiteType B).1 hfg
     exact Algebra.FiniteType.isNoetherianRing Λ B
   have hP : q0.IsHomogeneous (gradedPiece G B) := isHomogeneous_of_sum_mem G q0 hsum
   have hPiecesMem : ∀ a : B, (∀ l, (decompose (gradedPiece G B) a l : B) ∈ q) → a ∈ q0 := by

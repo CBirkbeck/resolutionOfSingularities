@@ -100,8 +100,8 @@ theorem correspondsToBallPoint_localizationAt [FaithfulSMul k K'] (hC : UntiltFi
       algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk (Ideal.span {Q.ξ}) x))
     (hR : localizationAt D.A 𝔭 ≤ Q.R) (hQA : ∀ (a : D.A) (h : (a : K') ∈ Q.R), Q.η ⟨a, h⟩ = T (D.twistedEval γ a)) :
     CorrespondsToBallPoint (localizationAt D.A 𝔭) ((quotientDistinguishedEquiv hξ).symm.toRingHom.comp θL) Q ψ := by
-  haveI := (hC P.ξ P.dist).2.1
-  haveI := (hC Q.ξ Q.dist).2.1
+  have := (hC P.ξ P.dist).2.1
+  have := (hC Q.ξ Q.dist).2.1
   refine ⟨(span_apply_distinguishedPowerSeries hξ ψ).trans hspan, hR, fun r g hg hQ => ?_⟩
   obtain ⟨a, b, hb, hr⟩ := (mem_localizationAt h𝔭).1 r.2
   have hk := mk_apply_mul_twistedEval_eq_twistedEval D hC h1 θ hθ θL hθL hξ ψ γ hγ r a b hb hr g hg

@@ -27,7 +27,7 @@ omit [PerfectRing P p] in
 lemma coeff_pow_char_pow_eq_coeff_expand_pow (g : MvPowerSeries (Fin m) P) (L : Fin m →₀ ℕ) :
     coeff L (g ^ p ^ N) = (coeff L (expand (p ^ N)
       (pow_ne_zero N (Fact.out : p.Prime).ne_zero) g)) ^ p ^ N := by
-  haveI : ExpChar P p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar P p := ExpChar.prime (Fact.out : p.Prime)
   rw [← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero g N, coeff_map,
     iterateFrobenius_def]
 
@@ -96,7 +96,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Pr
 omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma coeff_apply_pow_char_pow_eq_zero (tay : E →+* MvPowerSeries (Fin m) E) (N : ℕ) (a : E) (J : Fin m →₀ ℕ)
     (hJ0 : J ≠ 0) (hJ : ∀ l, J l < p ^ N) : coeff J (tay (a ^ p ^ N)) = 0 := by
-  haveI : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
   rw [map_pow, ← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero (tay a) N, coeff_map]
   obtain ⟨l, hl⟩ : ∃ l, J l ≠ 0 := by
     by_contra h; push Not at h; exact hJ0 (Finsupp.ext h)
@@ -164,7 +164,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [Fact p.Pr
 omit [NormedField P] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
 lemma coeff_pow_char_pow_eq_zero (g : MvPowerSeries (Fin m) E) (N : ℕ) (J : Fin m →₀ ℕ)
     (hJ0 : J ≠ 0) (hJ : ∀ l, J l < p ^ N) : coeff J (g ^ p ^ N) = 0 := by
-  haveI : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
+  have : ExpChar E p := ExpChar.prime (Fact.out : p.Prime)
   rw [← map_iterateFrobenius_expand p (Fact.out : p.Prime).ne_zero g N, coeff_map]
   obtain ⟨l, hl⟩ : ∃ l, J l ≠ 0 := by
     by_contra h; push Not at h; exact hJ0 (Finsupp.ext h)

@@ -9,11 +9,11 @@ namespace Desingularization.LogResolution.FiberSystems
 
 theorem tensorNormMultiplicative : TensorNormMultiplicative.{u} := by
   intro P E N _ _ _ _ _ _ i j hP hi hj
-  letI : Algebra P E := i.toAlgebra
-  letI : Algebra P N := j.toAlgebra
+  let : Algebra P E := i.toAlgebra
+  let : Algebra P N := j.toAlgebra
   have hE : ∀ c : P, ‖algebraMap P E c‖ = ‖c‖ := hi
   have hN : ∀ c : P, ‖algebraMap P N c‖ = ‖c‖ := hj
-  haveI := hP.ac
+  have := hP.ac
   obtain ⟨H, nH, uH, ψ, hψ, hcard⟩ := exists_normedField_isometric_ringHom_tensorProduct hE hN hP.sph hP.onto
   refine ⟨H, nH, uH, ψ.comp Algebra.TensorProduct.includeLeftRingHom,
     ψ.comp (Algebra.TensorProduct.includeRight (R := P) (A := E) (B := N)).toRingHom,

@@ -75,8 +75,8 @@ lemma mem_integralOfLevelSubring_of_le_level (l : ℕ) (x : Desingularization.No
 
 theorem eq_zero_of_isIntegralOfLevel_forall_of_eq_coord_mul (F s : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hF : ∀ l, IsIntegralOfLevel T i p (N₀ + l) F) (hs : IsIntegralOfLevel T i p N₀ s)
     (hFs : F = L.e L.m₀ * s) : F = 0 := by
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := NoZeroDivisors.to_isDomain _
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   have key : ∀ l, ∃ s', s' ∈ integralOfLevelSubring T i p (N₀ + l) ∧ F = L.e L.m₀ ^ p ^ l * s' := by
     intro l
     induction l with

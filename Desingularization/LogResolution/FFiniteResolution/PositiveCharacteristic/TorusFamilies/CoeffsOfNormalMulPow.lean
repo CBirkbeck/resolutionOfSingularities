@@ -12,7 +12,7 @@ theorem exists_mul_pow_mem_not_mem [Finite σ] (O : Subring K) {D F : MvPowerSer
     (hF : ¬ HasCoeffsIn (O : Set K) F) (h : ∀ n : ℕ, HasCoeffsIn (O : Set K) (D * F ^ n)) :
     ∃ c x : K, c ≠ 0 ∧ x ∉ O ∧ ∀ n : ℕ, c * x ^ n ∈ O := by
   classical
-  letI : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
+  let : LinearOrder σ := LinearOrder.lift' (Finite.equivFin σ) (Finite.equivFin σ).injective
   have wf : WellFounded (fun a b : σ →₀ ℕ => toLex a < toLex b) :=
     InvImage.wf toLex (Finsupp.Lex.wellFoundedLT_of_finite (α := σ) (N := ℕ))
   let F' : MvPowerSeries σ K := fun d => if coeff d F ∈ O then 0 else coeff d F
@@ -59,10 +59,10 @@ theorem exists_mul_pow_mem_not_mem [Finite σ] (O : Subring K) {D F : MvPowerSer
 
 theorem mem_of_forall_mul_pow_mem {k : Type u} [Field k] [Algebra k K] {N : Subalgebra k K} (hN : IsNoetherianRing N)
     (hn : IsNormal N) {c x : K} (hc : c ≠ 0) (h : ∀ n : ℕ, c * x ^ n ∈ N) : x ∈ N := by
-  haveI := hN
+  have := hN
   apply hn
   let L : Submodule N K := Submodule.span N {c⁻¹}
-  haveI : IsNoetherian N L := isNoetherian_of_fg_of_noetherian L (Submodule.fg_span_singleton _)
+  have : IsNoetherian N L := isNoetherian_of_fg_of_noetherian L (Submodule.fg_span_singleton _)
   have hle : Subalgebra.toSubmodule (Algebra.adjoin N {x}) ≤ L := by
     rw [Algebra.adjoin_eq_span, Submodule.span_le]
     intro y hy

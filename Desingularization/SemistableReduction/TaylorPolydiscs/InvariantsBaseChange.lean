@@ -6,9 +6,9 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs
 
 theorem invariantsBaseChange_of_towerProperties {p : ℕ} [Fact p.Prime] (hT : TowerProperties.{u} p) : InvariantsBaseChange.{u} p := by
   intro j P _ _ _ hP Δ ρ r w hρ hΔ hw hcard hinv Q _ _ i hQ hi
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
-  haveI : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
-  haveI : CharP Q p := charP_of_injective_ringHom i.injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hQ.sph
+  have : CharP Q p := charP_of_injective_ringHom i.injective p
   have hwA : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 w := isAdmissible_of_isArtinSchreierTower hw
   have hwδ : ∀ δ ∈ Δ, ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (w m) = w m := fun δ hδ m =>
     ((hinv (w m) (hwA m).1.hasBoundedCoeffs).2 ⟨X m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m, by rw [subst_eq_comp hwA, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]⟩) δ hδ

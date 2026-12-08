@@ -37,7 +37,7 @@ theorem forall_map_mem_differentialMemSubring {A E0 : Type u} [CommRing A] [Comm
     (hgen : ∀ i, ι (gen i) ∈ TorificChartMonoid.differentialMemSubring I N) : ∀ e, ι e ∈ TorificChartMonoid.differentialMemSubring I N := by
   let φ : E0 ⧸ J →+* A ⧸ I := Ideal.Quotient.lift J ((Ideal.Quotient.mk I).comp ι) hJ
   have hφ : ∀ e, φ (Ideal.Quotient.mk J e) = Ideal.Quotient.mk I (ι e) := fun e => Ideal.Quotient.lift_mk _ _ _
-  letI : Module (E0 ⧸ J) ((Ω[(A ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
+  let : Module (E0 ⧸ J) ((Ω[(A ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
   let Dl : (E0 ⧸ J) →ₗ[ℤ] (Ω[(A ⧸ I)⁄ℤ]) ⧸ N :=
     (N.mkQ.restrictScalars ℤ).comp ((KaehlerDifferential.D ℤ (A ⧸ I)).toLinearMap.comp φ.toIntAlgHom.toLinearMap)
   have hDl : ∀ a, Dl a = N.mkQ (KaehlerDifferential.D ℤ (A ⧸ I) (φ a)) := fun _ => rfl

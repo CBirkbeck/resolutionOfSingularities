@@ -51,7 +51,7 @@ theorem separableExtensionUnramified_of_existsDenseOrthonormalFamily {p : ℕ} [
   have hsepK1 : ∀ x ∈ Kc ⊔ Subfield.closure {θ₁}, IsSeparable Kc x := by
     intro x hx
     rw [hK, Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.sup_closure_singleton_eq_adjoin] at hx
-    haveI : Algebra.IsSeparable Kc (IntermediateField.adjoin Kc {θ₀}) :=
+    have : Algebra.IsSeparable Kc (IntermediateField.adjoin Kc {θ₀}) :=
       (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable Kc Kb).2 hsep
     have h1 := Algebra.IsSeparable.isSeparable Kc (⟨x, hx⟩ : IntermediateField.adjoin Kc {θ₀})
     have h2 : minpoly Kc x = minpoly Kc (⟨x, hx⟩ : IntermediateField.adjoin Kc {θ₀}) :=

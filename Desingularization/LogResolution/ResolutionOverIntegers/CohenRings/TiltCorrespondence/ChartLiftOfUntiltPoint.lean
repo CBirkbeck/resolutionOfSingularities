@@ -157,7 +157,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h1 : untiltRingNorm V P.ξ (η' D.πR) < 1 := by have := hlt; rw [hnorm] at this; exact_mod_cast this
   have hπ0 : η' D.πR ≠ 0 := by
     intro h; rw [h, (UntiltFieldNorm.untiltRingNorm_eq_zero_iff V P.ξ hN hξ 0).2 rfl] at h0; exact lt_irrefl _ h0
-  haveI := isAdicComplete_span_of_untiltRingNorm_lt_one V hN hξ (η' D.πR) h0 h1
+  have := isAdicComplete_span_of_untiltRingNorm_lt_one V hN hξ (η' D.πR) h0 h1
   obtain ⟨ψ, hψ⟩ := exists_extend_of_isAdicComplete D (η' D.πR) η' rfl
   let η2 : D.S →+* UntiltRing V P.ξ := ψ.comp (Ideal.Quotient.mk _)
   have hψα : η2 (∏ i, D.C.coord i ^ D.C.α i) = η' D.πR := by

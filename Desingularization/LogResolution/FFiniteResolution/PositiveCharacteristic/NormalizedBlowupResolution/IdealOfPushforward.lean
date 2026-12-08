@@ -13,8 +13,8 @@ theorem mem_normalization_of_mem_sectionsSubalgebra_preimage {U : S.Opens} (hU :
     z ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.normalization (SectionSubalgebras.sectionsSubalgebra M U hη) := by
   obtain ⟨b, rfl⟩ := hz
   have hi := NormalizationModels.isIntegral_sectionsToField_normalizationModel M hNF hη hU b
-  letI := (NormalizationModels.sectionsToField M hη).toAlgebra
-  letI : Algebra Γ(S, U) (SectionSubalgebras.sectionsSubalgebra M U hη) :=
+  let := (NormalizationModels.sectionsToField M hη).toAlgebra
+  let : Algebra Γ(S, U) (SectionSubalgebras.sectionsSubalgebra M U hη) :=
     ((NormalizationModels.sectionsToField M hη).codRestrict (SectionSubalgebras.sectionsSubalgebra M U hη).toSubring
       fun a => show NormalizationModels.sectionsToField M hη a ∈ (SectionSubalgebras.sectionsSubalgebra M U hη).toSubring from ⟨a, rfl⟩).toAlgebra
   have : IsScalarTower Γ(S, U) (SectionSubalgebras.sectionsSubalgebra M U hη) K := IsScalarTower.of_algebraMap_eq fun _ => rfl

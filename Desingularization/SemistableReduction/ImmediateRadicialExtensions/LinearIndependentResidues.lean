@@ -33,7 +33,7 @@ lemma exists_linearIndependent_subfamily_spanning {V : Type*} [AddCommGroup V] [
   classical
   obtain ⟨b, hb, hspan, hli⟩ := exists_linearIndependent (residueField K') (Set.range W)
   have hfin : b.Finite := (Set.finite_range W).subset hb
-  haveI := hfin.fintype
+  have := hfin.fintype
   set eq := Fintype.equivFin b
   have hch : ∀ q : Fin (Fintype.card b), ∃ i, W i = (eq.symm q).1 := fun q => hb (eq.symm q).2
   choose kk hkk using hch

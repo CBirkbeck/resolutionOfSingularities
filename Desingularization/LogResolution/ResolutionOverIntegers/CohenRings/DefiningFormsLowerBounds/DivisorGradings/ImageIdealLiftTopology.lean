@@ -47,8 +47,8 @@ theorem liftTopologyInduced_of_imageIdeal (hB : Desingularization.LogResolution.
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.pointLiftAllBases Λ K KY F FY ⟨e.η, e.mem, e.ρ, e.surj, e.ker, e.pts, e.π_eq, e.π_pre, e.off⟩ w0 hw0
   let g : F.normSphere → LocalSeminorm Λ KY := fun w0 => Classical.choose (hlift w0.1 w0.2)
   have hg : ∀ w0 : F.normSphere, g w0 ∈ FY.normSphere ∧ e.PointOver (g w0) w0.1 := fun w0 => Classical.choose_spec (hlift w0.1 w0.2)
-  letI tX : TopologicalSpace (LocalSeminorm Λ K) := F.topology
-  letI tY : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
+  let tX : TopologicalSpace (LocalSeminorm Λ K) := F.topology
+  let tY : TopologicalSpace (LocalSeminorm Λ KY) := FY.topology
   have hgc : Continuous g := by
     refine continuous_iInf_rng.2 (fun J => continuous_induced_rng.2 ?_)
     have heq : idealNorm FY.X J.1 ∘ g = idealNorm F.X (imageIdeal e J.1) ∘ Subtype.val := funext fun w0 =>

@@ -198,7 +198,7 @@ namespace MaxIdealPowLimits
 variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 
 theorem infDist_le_of_subset (U : Ω) {A B : Set Ω} (hAB : A ⊆ B) (hA : A.Nonempty) : infDist w U B ≤ infDist w U A := by
-  haveI : Nonempty A := hA.to_subtype
+  have : Nonempty A := hA.to_subtype
   exact le_ciInf fun c => ciInf_le (OrderBot.bddBelow _) (⟨c, hAB c.2⟩ : B)
 
 end MaxIdealPowLimits
@@ -843,8 +843,8 @@ omit [Fact (Nat.Prime p)] in
 theorem adicCompletionIsComplete : AdicCompletionIsComplete.{u} p := by
   intro Ω _ _ _ w hc κ N τ d
   have hw := regularLocalChartData_valuation_le_one d
-  haveI : IsNoetherianRing d.R.toSubring := by
-    haveI := d.reg
+  have : IsNoetherianRing d.R.toSubring := by
+    have := d.reg
     have h : IsNoetherianRing d.R := inferInstance
     exact h
   have hM : ∀ x ∈ Ideal.span {x : d.R.toSubring | w (x : Ω) < 1}, w (x : Ω) < 1 := by
@@ -969,8 +969,8 @@ theorem maximalIdealCompletionLeBoundaryProd_of_generatedByCoords (hG : MaximalI
   intro Ω _ _ _ w hc κ₀ K₀ n r₀ d₀ ψ hψ hE hF σ κ N τ d β hM1 hM3 hCP hβ
   obtain ⟨hbd, hy, hgen⟩ := hG Ω w hc κ₀ K₀ n r₀ d₀ ψ hψ hE hF σ
   have hw := regularLocalChartData_valuation_le_one d
-  haveI : IsNoetherianRing d.R.toSubring := by
-    haveI := d.reg
+  have : IsNoetherianRing d.R.toSubring := by
+    have := d.reg
     have h : IsNoetherianRing d.R := inferInstance
     exact h
   have hM : ∀ x ∈ Ideal.span {x : d.R.toSubring | w (x : Ω) < 1}, w (x : Ω) < 1 := by

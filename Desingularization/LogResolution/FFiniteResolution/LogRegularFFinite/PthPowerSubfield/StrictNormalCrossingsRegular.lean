@@ -88,18 +88,18 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
       Ideal.span (Set.range z) = IsLocalRing.maximalIdeal R ∧ ringKrullDim R = m ∧
       Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {((∏ i ∈ S, z i : R) : K)} := by
   obtain ⟨C, hQ⟩ := hS
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (ResidueField R) p :=
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (ResidueField R) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField R)).injective p
   have hpK : ringExpChar K = p := ringExpChar.eq K p
   have hpt := (Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.subalgebraSpec_properties k).pt hR
-  haveI : IsNoetherianRing R := hpt.2.2.2.1
-  haveI : IsFractionRing R K := isFractionRing_of_isPoint R hR
-  haveI : Algebra.EssFiniteType k R := hpt.2.2.2.2.2.2
-  haveI : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
-  haveI : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
-  haveI : Algebra.EssFiniteType k (ResidueField R) :=
+  have : IsNoetherianRing R := hpt.2.2.2.1
+  have : IsFractionRing R K := isFractionRing_of_isPoint R hR
+  have : Algebra.EssFiniteType k R := hpt.2.2.2.2.2.2
+  have : Algebra.EssFiniteType R K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors R)
+  have : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k R K
+  have : Algebra.EssFiniteType k (ResidueField R) :=
     inferInstanceAs (Algebra.EssFiniteType k (R ⧸ maximalIdeal R))
   obtain ⟨n, hn⟩ : ∃ n : ℕ, Algebra.trdeg k K = n := Cardinal.lt_aleph0.1 (trdeg_lt_aleph0 k K)
   obtain ⟨h, d', hh, hd', hsum⟩ := hDim K R n hR hn

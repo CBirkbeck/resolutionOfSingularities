@@ -10,7 +10,7 @@ universe u
 theorem isPartOfRegularSystemOfParameters_map_ringEquiv {A B : Type u} [CommRing A] [CommRing B] [IsRegularLocalRing A] [IsLocalRing B]
     (e : A ≃+* B) {s : ℕ} (x : Fin s → A) (hx : IsPartOfRegularSystemOfParameters x) : IsPartOfRegularSystemOfParameters (fun l => e (x l)) := by
   classical
-  haveI : IsNoetherianRing B := isNoetherianRing_of_ringEquiv A e
+  have : IsNoetherianRing B := isNoetherianRing_of_ringEquiv A e
   obtain ⟨c, y, -, hspan, hdim⟩ := SncPrincipalIffRegularMonomial.exists_complement_of_isPartOfRegularSystemOfParameters x hx
   let z : Fin s ⊕ Fin c → B := Sum.elim (fun l => e (x l)) (fun j => e (y j))
   have hz : Ideal.span (Set.range z) = maximalIdeal B := by

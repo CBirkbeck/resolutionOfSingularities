@@ -21,7 +21,7 @@ lemma exists_linearIndependent_monomialClass_span (S : Finset (Fin U.M →₀ �
   classical
   obtain ⟨b, hbs, hspan, hli⟩ := exists_linearIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') (monomialClass U '' (S : Set _))
   have hfin : b.Finite := ((S.finite_toSet).image _).subset hbs
-  letI : Fintype b := hfin.fintype
+  let : Fintype b := hfin.fintype
   have hex : ∀ v : b, ∃ β, monomialClass U β = v := fun v => by
     obtain ⟨β, -, hβ⟩ := hbs v.2
     exact ⟨β, hβ⟩
@@ -88,7 +88,7 @@ theorem norm_coeff_le_norm_sum_mul_coordMonomialAffine {ι : Type*} [Fintype ι]
   by_contra hcon
   push Not at hcon
   obtain ⟨i₀, hi₀⟩ := hcon
-  haveI : Nonempty ι := ⟨i₀⟩
+  have : Nonempty ι := ⟨i₀⟩
   obtain ⟨i₁, hi₁⟩ := Finite.exists_max fun i => ‖(c i : P)‖
   set m := c i₁
   have hm : 0 < ‖(m : P)‖ := lt_of_le_of_lt (norm_nonneg _) (hi₀.trans_le (hi₁ i₀))

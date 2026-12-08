@@ -33,7 +33,7 @@ theorem seminorm_add_le_max (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K
   simpa using h'
 
 theorem seminorm_one (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K) : P.seminorm 1 = 1 := by
-  haveI := (hCy P.ξ P.dist).2.1
+  have := (hCy P.ξ P.dist).2.1
   have h1 : P.seminorm 1 = P.seminorm 1 * P.seminorm 1 := by rw [← seminorm_mul hCy P P.R.one_mem P.R.one_mem, one_mul]
   have h0 : P.seminorm 1 ≠ 0 := by
     unfold UntiltPoint.seminorm

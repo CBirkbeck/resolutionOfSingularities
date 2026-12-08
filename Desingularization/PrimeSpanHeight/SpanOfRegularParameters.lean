@@ -23,8 +23,8 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
   classical
   set I := Ideal.span (z '' (S : Set (Fin n))) with hI
   have hIm : I ≤ maximalIdeal R := span_image_le_maximalIdeal hspan S
-  haveI : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.2 (span_image_ne_top hspan S)
-  haveI : IsLocalRing (R ⧸ I) :=
+  have : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.2 (span_image_ne_top hspan S)
+  have : IsLocalRing (R ⧸ I) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hd1 := ringKrullDim_le_ringKrullDim_quotient_add_card (S.image z) (by
     rw [ringJacobson_eq_maximalIdeal]
@@ -79,11 +79,11 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
     (ringKrullDim_le_spanFinrank_maximalIdeal (R := R ⧸ I))
   rw [hm] at hd1
   have hnm : n ≤ m + (S.image z).card := by exact_mod_cast hd1
-  haveI : IsRegularLocalRing (R ⧸ I) :=
+  have : IsRegularLocalRing (R ⧸ I) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le (R ⧸ I) (by
       rw [hm]
       exact_mod_cast (show (maximalIdeal (R ⧸ I)).spanFinrank ≤ m by omega))
-  haveI := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (R ⧸ I)
+  have := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (R ⧸ I)
   exact (Ideal.Quotient.isDomain_iff_prime I).1 this
 
 theorem height_span_image_eq_card (hspan : Ideal.span (Set.range z) = maximalIdeal R) (hdim : ringKrullDim R = n)
@@ -97,8 +97,8 @@ theorem height_span_image_eq_card (hspan : Ideal.span (Set.range z) = maximalIde
   · induction S using Finset.induction_on with
     | empty => simp
     | insert a S ha ih =>
-      haveI := isPrime_span_image hspan hdim S
-      haveI := isPrime_span_image hspan hdim (insert a S)
+      have := isPrime_span_image hspan hdim S
+      have := isPrime_span_image hspan hdim (insert a S)
       have hlt : Ideal.span (z '' (S : Set (Fin n))) <
           Ideal.span (z '' ((insert a S : Finset (Fin n)) : Set (Fin n))) := by
         refine lt_of_le_of_ne (Ideal.span_mono (Set.image_mono (by simp))) ?_

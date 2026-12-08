@@ -15,7 +15,7 @@ theorem isPresentedFunction_eq_zero_of_isThick [CompleteSpace Ω] [IsAlgClosed �
     (hκ : IsFFiniteSubfield κ) (hκA : ∀ c ∈ κ, c ∈ A) (F : (A →+* Ω) → Ω) (hF : IsPresentedFunction (groundSubalgebra κ A) (RelativeHenselization.normLtOneIdeal A) F)
     (h0 : F (A.val : A →+* Ω) = 0) (χ : A →+* Ω) (hχ : Desingularization.HenselianFunctions.IsAdmissible (RelativeHenselization.normLtOneIdeal A) χ) : F χ = 0 := by
   classical
-  haveI : CharP E p := (RingHom.charP_iff_charP E.val.toRingHom p).2 inferInstance
+  have : CharP E p := (RingHom.charP_iff_charP E.val.toRingHom p).2 inferInstance
   let R : Subring E := C.R.toSubring.comap (Ψ : E →+* Ω)
   have hRA : R.map (E.val : E →+* Ω) = A.toSubring := by
     ext x
@@ -48,7 +48,7 @@ theorem isPresentedFunction_eq_zero_of_isThick [CompleteSpace Ω] [IsAlgClosed �
       simp only [hb]
       have := congrArg Subtype.val e
       simpa [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial, coordInRing] using this
-    · haveI := C.isNoetherianRing_centerRing hk
+    · have := C.isNoetherianRing_centerRing hk
       exact isNoetherianRing_of_ringEquiv _ ε.symm
   have h : κ.toSubring ≤ A.toSubring := hκA
   have key : ∀ S : Subring Ω, R.map (E.val : E →+* Ω) = S → ∀ h : κ.toSubring ≤ S, IdentityPrinciple κ S h := by
@@ -111,8 +111,8 @@ theorem exists_finset_norm_lt_one_preserved (hk : ∀ c : k, algebraMap k Ω c �
         show ‖ψ ((c : L) * x)‖ < 1
         rw [map_mul, norm_mul]
         exact (mul_le_of_le_one_left (norm_nonneg _) (hψ _ ((mem_groundAdjoin_iff hk H₀ _).1 c.2))).trans_lt hx }
-  haveI : Algebra.FiniteType _ (groundAdjoin κ H₀) := (Subalgebra.fg_iff_finiteType _).1 ⟨H₀, rfl⟩
-  haveI : IsNoetherianRing (groundAdjoin κ H₀) := Algebra.FiniteType.isNoetherianRing (κ.comap (L.val : L →+* Ω)) _
+  have : Algebra.FiniteType _ (groundAdjoin κ H₀) := (Subalgebra.fg_iff_finiteType _).1 ⟨H₀, rfl⟩
+  have : IsNoetherianRing (groundAdjoin κ H₀) := Algebra.FiniteType.isNoetherianRing (κ.comap (L.val : L →+* Ω)) _
   obtain ⟨G, hG⟩ := (IsNoetherian.noetherian (idl φ hB) : (idl φ hB).FG)
   refine ⟨G.image Subtype.val, fun ϑ hϑ h1 y hy hy1 => ?_⟩
   have hle : idl φ hB ≤ idl ϑ h1 := by
@@ -125,7 +125,7 @@ theorem exists_finset_norm_lt_one_preserved (hk : ∀ c : k, algebraMap k Ω c �
 theorem apply_mem_closure_of_isPresentedFunctionWithResidue [CompleteSpace Ω] [IsAlgClosed Ω] {A : Type u} [CommRing A] [IsNoetherianRing A] {g : Subring A} (hg : IsGround g)
     {I : Ideal A} {F : (A →+* Ω) → Ω} {a : A} (hF : IsPresentedFunctionWithResidue g I F a) (π : A →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) (E : Set Ω)
     (hE : ∀ x, π x ∈ E) : F π ∈ closure E := by
-  letI : Field g := hg.1.toField
+  let : Field g := hg.1.toField
   obtain ⟨s, hs⟩ := LocalHenselization.exists_seq_tendsto_of_isHenselFunction (κ := g) ⟨a, (IsPresentedFunction.iff_overGroundField_of_isGround hg).1 hF⟩
   exact mem_closure_of_tendsto (hs π hπ) (Eventually.of_forall fun n => hE _)
 

@@ -151,7 +151,7 @@ theorem coeff_single_eq_logFactor_mul_partialDeriv {O : Type u} [CommRing O] [Ch
           intro h
           exact hml (Finsupp.single_left_injective one_ne_zero h).symm
         simp [dualNumberMapOfLinearCoeff, G, dualNumberMapOfDerivative, ← MvPowerSeries.c_eq_algebraMap, coeff_X, partialDeriv_coord, hml, h1, coeff_C]
-  haveI : IsHausdorff (DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)})) (TrivSqZeroExt (WittVector p O) (WittVector p O)) :=
+  have : IsHausdorff (DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)})) (TrivSqZeroExt (WittVector p O) (WittVector p O)) :=
     (DerivationOfLift.isAdicComplete_extendedIdealSupEpsilon _ (WittVector.isAdicCompleteIdealSpanP (p := p) (k := O))).toIsHausdorff
   have hp1 : ((p : ℕ) : TrivSqZeroExt (WittVector p O) (WittVector p O)) ^ 1 ∈
       DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)}) := by

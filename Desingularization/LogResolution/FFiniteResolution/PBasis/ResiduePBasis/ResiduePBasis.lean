@@ -147,7 +147,7 @@ theorem residueField_card_le_finrank (hf : Module.Finite (frobeniusFieldRange p 
 theorem exists_isResiduePBasis (hf : Module.Finite (frobeniusFieldRange p K) K) :
     ∃ (a : ℕ) (U : Fin a → v.valuationSubring), IsPBasis p (fun i => residue v.valuationSubring (U i)) ∧
       Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IsResiduePBasis p v (fun i => (U i : K)) := by
-  haveI := charP_residueField p v
+  have := charP_residueField p v
   obtain ⟨a, t, ht⟩ := exists_isPBasis_of_card_le p _ (residueField_card_le_finrank p v hf)
   choose U hU using fun i => residue_surjective (R := v.valuationSubring) (t i)
   have htU : (fun i => residue v.valuationSubring (U i)) = t := funext hU

@@ -32,9 +32,9 @@ theorem derivation_map_eq_sum_coordInField (hD : DualDerivationsExistUnique k Ω
     (hPE : ∀ f, P f ∈ E) (D : Derivation k E Ω) (f : K) :
     D ⟨P f, hPE f⟩ = ∑ l, P (c l f) * D ⟨P (coordInField C l), hPE _⟩ := by
   let Pe : K →ₐ[k] E := P.codRestrict E.toSubalgebra hPE
-  letI : Algebra K E := Pe.toRingHom.toAlgebra
+  let : Algebra K E := Pe.toRingHom.toAlgebra
   have hal : ∀ g, algebraMap K E g = ⟨P g, hPE g⟩ := fun _ => rfl
-  haveI : IsScalarTower k K E := IsScalarTower.of_algebraMap_eq fun c => by
+  have : IsScalarTower k K E := IsScalarTower.of_algebraMap_eq fun c => by
     apply Subtype.ext
     show algebraMap k Ω c = P (algebraMap k K c)
     rw [P.commutes]

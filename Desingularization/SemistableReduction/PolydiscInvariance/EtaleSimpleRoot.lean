@@ -57,8 +57,8 @@ theorem exists_monic_simple_root_of_etale_ringHom (hE : EtaleLocallyGeneratedByS
     (hs : s.Etale) (Q : Ideal B) [Q.IsPrime] : ∃ θ : B, ∃ G : R₀[X], G.Monic ∧ G.eval₂ s θ = 0 ∧
       (Polynomial.derivative G).eval₂ s θ ∉ Q ∧
       ∀ b : B, ∃ P₁ P₂ : R₀[X], P₂.eval₂ s θ ∉ Q ∧ P₂.eval₂ s θ * b = P₁.eval₂ s θ := by
-  letI := s.toAlgebra
-  haveI : Algebra.Etale R₀ B := hs
+  let := s.toAlgebra
+  have : Algebra.Etale R₀ B := hs
   obtain ⟨θ, G, hGm, hG0, hGd, hrep⟩ := hE R₀ B Q
   exact ⟨θ, G, hGm, hG0, hGd, hrep⟩
 

@@ -17,8 +17,8 @@ theorem fillingHypotheses_of_frobeniusLiftBase (Λ : Type u) [CommRing Λ] [IsLo
     (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (h2 : GaussPointStabilityAndGluingProperties Λ p κ red s t φ) (h0 : BlowupFoundationsAndToricResolution Λ t)
     (hT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.ToricClosingProperties Λ t) (hNF : NormalizationFinite Λ) (hW : WindowPropositionWithoutLevelIdeals Λ p κ red s t φ)
     (hPB : BaseGermHasFamilyExtension Λ p κ red s t φ) (hD2n : TorusQuotientNormalizedBlowupIsLogRegular Λ p κ red s t φ) : FillingHypotheses Λ p κ red s t φ := by
-  haveI := hB.isDomain
-  haveI := hB.isNoetherianRing_of_frobeniusLiftBase
+  have := hB.isDomain
+  have := hB.isNoetherianRing_of_frobeniusLiftBase
   obtain ⟨⟨hGaussPointExistsUnique, hGP2, hGaussPointPreservesMonomialNorms, hST, hSTp, hEquivOfStableOnBlowup, -, hD3, hExt, hA, hD2, hGam⟩, hMonomialExt, hEQ, -, hEquivClosedUnderBlowup, -, hGlB, hSlB⟩ := h2
   obtain ⟨hb, hgr, hv, hI, hN, -, -, hk, hni, hTubeCont, -, hp, hm, -⟩ := h0
   have hN2 : NormalizedBlowupCalculus Λ := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalizedBlowupCalculus_of_normalizedBlowupProperties (k := Λ) hb hv hI (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.integralClosureProperties Λ hB) hN hp

@@ -67,7 +67,7 @@ omit [CompleteSpace M] [IsAlgClosed M] in
 theorem isConnectedTensorSpectrum_of_subset_tower (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) {C : Type u} [NormedField C] [NormedAlgebra C M]
     (C₁ : IntermediateField C M) (K : IntermediateField C M) (E : IntermediateField C₁ M)
     (h : ∀ x ∈ K, x ∈ E) (hE : letI := normedAlgebraOfIntermediateFieldTower C₁ E; IsConnectedTensorSpectrum C E) : IsConnectedTensorSpectrum C K := by
-  letI := normedAlgebraOfIntermediateFieldTower C₁ E
+  let := normedAlgebraOfIntermediateFieldTower C₁ E
   exact isConnected_tensorSpectrum_of_isometry hAm (inclusionOfMem C₁ K E h) (fun _ => rfl) hE
 
 theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range_succ {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u}) {C : Type u} [NormedField C]
@@ -84,7 +84,7 @@ theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range_succ {p : ℕ} 
     mem_relativeAlgebraicClosure_of_adjoin_le (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (Set.range a) (Set.range (Fin.tail a))
       (adjoin_range_le_adjoin_tail_restrictScalars (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) a ha0) hx
   refine isConnectedTensorSpectrum_of_subset_tower hAm (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure C M (Set.range a)) _ memE ?_
-  letI := normedAlgebraOfIntermediateFieldTower (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
+  let := normedAlgebraOfIntermediateFieldTower (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) (relativeAlgebraicClosure (intermediateFieldClosure C (relativeAlgebraicClosure C M {a 0})) M (Set.range (Fin.tail a)))
   exact isConnectedTensorSpectrum_trans h0 (ih hB₁)
 
 theorem isConnectedTensorSpectrum_relativeAlgebraicClosure_range {p : ℕ} (hAm : Desingularization.NonarchimedeanAnalysis.AmalgamationProperty.{u}) (hCl : Desingularization.NonarchimedeanAnalysis.IsAlgClosedClosure.{u})

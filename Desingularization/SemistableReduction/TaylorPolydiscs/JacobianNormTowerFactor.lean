@@ -120,8 +120,8 @@ theorem exists_tower_factor_norm_jacobianAtOrigin_le (hBD : Desingularization.No
         ‖jacobianAtOrigin fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ ‖a‖ ^ (p - 1) := by
   classical
   have hbig := hb.big
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hbig.sph
-  haveI : CharP P p := charP_of_algebra k
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hbig.sph
+  have : CharP P p := charP_of_algebra k
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   by_cases hex : ∃ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => (b m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), a ≠ 0
   swap

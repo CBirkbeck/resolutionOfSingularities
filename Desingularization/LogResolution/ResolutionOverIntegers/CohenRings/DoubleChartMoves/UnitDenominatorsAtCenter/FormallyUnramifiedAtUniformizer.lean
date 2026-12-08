@@ -26,7 +26,7 @@ theorem finite_kaehlerDifferential_of_finite_frobenius {P A : Type*} [CommRing P
 
 theorem formallyUnramifiedAtUniformizer : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.FormallyUnramifiedAtUniformizerPrimes.{u} := by
   intro kb _ _ A _ _ _ π r M Eω nB E _ _ _ e τ X θB ω bix s sb sb' hπ hs hsbω hsb' hsb'b hsb's hC _ hX hθ hloc Q _ hπQ
-  letI : Algebra (MvPolynomial (Fin r ⊕ (Fin M ⊕ Fin Eω)) ℤ) A :=
+  let : Algebra (MvPolynomial (Fin r ⊕ (Fin M ⊕ Fin Eω)) ℤ) A :=
     (MvPolynomial.aeval (R := ℤ) (Sum.elim X (Sum.elim θB ω))).toRingHom.toAlgebra
   obtain ⟨hp, _⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt kb (Desingularization.LogResolution.FFiniteCharPos.pos (k := kb))
   have : Fact (ringExpChar kb).Prime := ⟨hp⟩

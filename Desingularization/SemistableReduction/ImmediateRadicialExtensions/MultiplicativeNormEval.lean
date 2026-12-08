@@ -47,9 +47,9 @@ theorem exists_norm_eval_eq_of_multiplicative (hE : Desingularization.Semistable
       simp only [x, map_neg]
       rw [neg_eq_neg_one_mul, ← MvPolynomial.C_1, ← map_neg,
         (h2 _ _ (coeff_C_mem M' (neg_mem (one_mem _))) (hψc a)).1, hC1, one_mul] }
-  haveI := instIsPrimeKerIdeal x hx
-  letI : NormedField (FractionRing (MvPolynomial ℕ M' ⧸ kerIdeal x hx)) := instNormedFieldFractionRing hx
-  haveI : IsUltrametricDist (FractionRing (MvPolynomial ℕ M' ⧸ kerIdeal x hx)) := instIsUltrametricDistFractionRing hx
+  have := instIsPrimeKerIdeal x hx
+  let : NormedField (FractionRing (MvPolynomial ℕ M' ⧸ kerIdeal x hx)) := instNormedFieldFractionRing hx
+  have : IsUltrametricDist (FractionRing (MvPolynomial ℕ M' ⧸ kerIdeal x hx)) := instIsUltrametricDistFractionRing hx
   let j : M' →+* FractionRing (MvPolynomial ℕ M' ⧸ kerIdeal x hx) := (toFractionRingQuotient hx).comp MvPolynomial.C
   have hj : ∀ c : M', ‖j c‖ = ‖c‖ := fun c => by
     simp only [j, RingHom.comp_apply, norm_toFractionRingQuotient, x, hψC]

@@ -22,8 +22,8 @@ theorem eq_one_of_fixes_residue_point (hU : Desingularization.SemistableReductio
       MvPolynomial.eval (fun l => residue (z₀ l)) (reduction (∑ s, (δ (c s) : P) • S.ex (h s))) =
         MvPolynomial.eval (fun l => residue (z₀ l)) (reduction (∑ s, (c s : P) • S.ex (h s)))) : δ = 1 := by
   classical
-  haveI : IsAlgClosed P := S.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
+  have : IsAlgClosed P := S.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
   have hc0 : ℵ₀ ≤ max (Cardinal.mk S.N) ℵ₀ := le_max_right _ _
   have hT₀ : Cardinal.mk ((S.N : Set P) ∪ S.expansionCoeffSet : Set P) ≤ max (Cardinal.mk S.N) ℵ₀ :=
     mk_union_le_of_infinite_cardinal (le_max_left _ _) S.card_expansionCoeffSet_le hc0
@@ -42,7 +42,7 @@ theorem eq_one_of_fixes_residue_point (hU : Desingularization.SemistableReductio
   have hE : Cardinal.mk E ≤ max (Cardinal.mk S.N) ℵ₀ := by
     have hcount : E.Countable := (Set.countable_iUnion fun l => Set.countable_range _).union
       (Set.countable_iUnion fun l => Set.countable_range _)
-    haveI := hcount.to_subtype
+    have := hcount.to_subtype
     exact (Cardinal.mk_le_aleph0_iff.2 inferInstance).trans hc0
   obtain ⟨A, hAT, hgA, hgA', hAc⟩ := exists_subfield_stable_card_le ge (((S.N : Set P) ∪ S.expansionCoeffSet) ∪ E)
   have hA : S.IsSmallSubfield A := S.isSmallSubfield_of_card_le A (fun x hx => hAT (Or.inl (Or.inl hx))) (fun x hx => hAT (Or.inl (Or.inr hx)))

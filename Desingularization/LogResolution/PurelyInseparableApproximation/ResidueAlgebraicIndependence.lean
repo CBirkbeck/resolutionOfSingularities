@@ -22,7 +22,7 @@ lemma charP_residueFractionField : CharP (ResidueFractionField σ Q) p := by
   rw [← map_natCast (reduction σ Q), h0, map_zero]
 
 lemma charP_subfield (S : Subfield (ResidueFractionField σ Q)) : CharP S p := by
-  haveI := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
+  have := charP_residueFractionField (σ := σ) (Q := Q) (p := p)
   refine (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).2 ?_
   exact S.subtype.injective (by rw [map_natCast, map_zero]; exact CharP.cast_eq_zero _ p)
 
@@ -55,12 +55,12 @@ theorem isAlgebraic_residue_of_algebraicIndependent [Fact p.Prime] [CharP P p] (
     convert hopt using 1
     funext o; cases o <;> rfl
   have hind := hopt'.comp (finSuccEquiv m) (finSuccEquiv m).injective
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
-  haveI : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
-  haveI : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
-  haveI : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph
+  have : CompleteSpace T.KK := by exact T.closed.completeSpace_coe
+  have : CharP T.KK p := (RingHom.charP_iff_charP T.KK.subtype p).2 inferInstance
+  have : CharP K p := (RingHom.charP_iff_charP (η : K →+* P) p).2 inferInstance
   have hK'c : IsClosed ((T.K'.comap T.KK.subtype : Subfield T.KK) : Set T.KK) := by
-    haveI : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
+    have : CompleteSpace T.K' := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.sph
     exact (completeSpace_coe_iff_isComplete.1 inferInstance).isClosed.preimage continuous_subtype_val
   obtain ⟨y, hy⟩ := T.ysep
   set a : Fin (m + 1) → T.KK := fun i => zK (finSuccEquiv m i) with ha
@@ -127,7 +127,7 @@ theorem linearIndependent_pow_char [Fact p.Prime] (hp : 0 < p) (T : UltrametricS
     (hb : LinearIndependent (residueSubfield T E T.K' T.le₂) b) :
     LinearIndependent (residueSubfield T E T.K' T.le₂) (fun i => b i ^ p) := by
   classical
-  haveI := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
+  have := charP_residueFractionField (σ := Fin n ⊕ Fin n') (Q := E.Q) (p := p)
   rw [Fintype.linearIndependent_iff] at hb ⊢
   intro g hg i
   choose x hxK hx hxe using fun i => (g i).2

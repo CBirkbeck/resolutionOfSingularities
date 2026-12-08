@@ -90,8 +90,8 @@ lemma exists_bezout_derivative_of_separable {C K : Type*} [CommRing C] [IsDomain
 lemma infinite_of_isSepClosed (κ : Type*) [Field κ] [IsSepClosed κ] : Infinite κ := by
   classical
   by_contra hinf
-  haveI : Finite κ := not_infinite_iff_finite.1 hinf
-  haveI := Fintype.ofFinite κ
+  have : Finite κ := not_infinite_iff_finite.1 hinf
+  have := Fintype.ofFinite κ
   set q := Fintype.card κ
   have hq : 1 < q := Fintype.one_lt_card
   set f : κ[X] := X ^ q - (X + 1)

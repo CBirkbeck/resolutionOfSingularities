@@ -118,7 +118,7 @@ theorem ringHom_eq_of_supNorm_sub_le {E : Type*} [NormedField E] {u : Fin j → 
     (φ φ' : E →+* PolydiscSeries j P) (hb : ∀ x, HasBoundedCoeffs (φ x)) (hb' : ∀ x, HasBoundedCoeffs (φ' x))
     (hu1 : ∀ i, φ (u i) = φ' (u i)) (hui : ∀ i, supNorm (φ (u i)) ≤ 1) {r : ℝ} (hr0 : 0 ≤ r)
     (hr1 : r < 1) (hc : ∀ x, supNorm (φ x - φ' x) ≤ r * ‖x‖) : φ = φ' := by
-  haveI := charP_polydiscSeries (j := j) (P := P) (p := p)
+  have := charP_polydiscSeries (j := j) (P := P) (p := p)
   have key : ∀ e : ℕ, ∀ x, supNorm (φ x - φ' x) ≤ r ^ (p ^ e) * ‖x‖ := by
     intro e
     induction e with

@@ -27,7 +27,7 @@ theorem thetaMapsOntoGaussBall_of_thetaCommutesWithPoint (hSp : HenselianFunctio
   intro Z j hj D H₀ hC
   have hC' := hC
   obtain ⟨hLev, hΘ, -, -, -, -, -, hb1, -, -, hB, hCS, hAC, hAk, hIF, ⟨g, hg⟩, -, hGQd, hH₀⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAk
+  have := hCS; have := hAC; have := hAk
   obtain ⟨hGaussAdjoin, hGQ, -⟩ := isGaussTuples Z hG
   obtain ⟨E⟩ := nonempty_stableHenselization hB Z g hg
   have hvR : ∀ i, parameterAndGaussVariables Z i ∈ Z.R₁.R := variables_mem_chart_localRing Z hIF

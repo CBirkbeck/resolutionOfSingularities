@@ -39,7 +39,7 @@ theorem exists_isAffineModel_of_isGround (hw : ∀ c : k, c ≠ 0 → ‖algebra
   classical
   obtain ⟨h1, h2, h3, S, hS⟩ := h
   let M : IntermediateField κ Ω := adjoin κ (S : Set Ω)
-  haveI : Algebra.EssFiniteType κ M := essFiniteType_iff.2 ⟨S, rfl⟩
+  have : Algebra.EssFiniteType κ M := essFiniteType_iff.2 ⟨S, rfl⟩
   have hKM : ∀ f ∈ K, f ∈ M := fun f hf => (Subfield.closure_le (t := M.toSubfield)).2 (by
     rintro z (hz | hz)
     · exact M.algebraMap_mem ⟨z, hz⟩

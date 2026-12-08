@@ -223,7 +223,7 @@ theorem isOpenImmersion_restrict_of_isIso_desc {Y : Scheme.{u}} {ι : Type u} (X
   have e : Sigma.ι X i ≫ Sigma.desc ν = ν i := Sigma.ι_comp_desc ν i
   have h : IsOpenImmersion ((Sigma.ι X i ≫ Sigma.desc ν) ∣_ U) := by
     rw [morphismRestrict_comp]
-    haveI := hiso
+    have := hiso
     refine @IsOpenImmersion.comp _ _ _ _ _ ?_ inferInstance
     first
       | infer_instance

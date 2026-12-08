@@ -45,7 +45,7 @@ include hρ in
 theorem algebraicIndependentResidues_iff_residueMapOfNormOne {κ₂ : Subfield Ω} (hw2 : ∀ c : κ₂, c ≠ 0 → w (c : Ω) = 1) {m : ℕ} (W : Fin m → valuationSubalgebra hw) :
     letI := (residueMapOfNormOne hw ρ hw2).toAlgebra
     Desingularization.AlgebraicIndependentResidues κ₂ w (fun l => (W l : Ω)) ↔ AlgebraicIndependent κ₂ (fun l => ρ (W l)) := by
-  letI := (residueMapOfNormOne hw ρ hw2).toAlgebra
+  let := (residueMapOfNormOne hw ρ hw2).toAlgebra
   let ι₂ : κ₂ →+* valuationSubalgebra hw :=
     { toFun := fun c => ⟨(c : Ω), by
         show w (c : Ω) ≤ 1
@@ -98,12 +98,12 @@ theorem ratRankEqAndResTrdeg : RatRankEqAndResTrdeg.{u} p := by
   have hw₁ : ∀ c : κ₁, c ≠ 0 → w (algebraMap κ₁ Ω c) = 1 := fun c hc => hL1.2.1 c hc
   have hw₂ : ∀ c : κ₂, c ≠ 0 → w (c : Ω) = 1 := fun c hc => hL2.2.1 c hc
   have hw₂' : ∀ c : κ₂, c ≠ 0 → w (algebraMap κ₂ Ω c) = 1 := hw₂
-  haveI : Algebra.EssFiniteType κ₁ L₁ := hL1.1
-  haveI : Algebra.EssFiniteType κ₂ L₂ := hL2.1
+  have : Algebra.EssFiniteType κ₁ L₁ := hL1.1
+  have : Algebra.EssFiniteType κ₂ L₂ := hL2.1
   obtain ⟨W₁, hW₁⟩ := Desingularization.LogResolution.Henselization.AbhyankarIndependence.exists_algebraicIndependentResidues_residueTrdeg_restrict (w := w) hw₁ L₁
   have hbd₂ := (Desingularization.LogResolution.Henselization.AbhyankarIndependence.bddAbove_card_independent_values_residues (w := w) hw₂' L₂).2
   obtain ⟨κr, _, _, ρ, -, hρ⟩ := Desingularization.LogResolution.LocalMonomialization.exists_surjective_residue_algHom hw₁
-  letI alg2 : Algebra κ₂ κr := (residueMapOfNormOne hw₁ ρ hw₂).toAlgebra
+  let alg2 : Algebra κ₂ κr := (residueMapOfNormOne hw₁ ρ hw₂).toAlgebra
   have hW₂Ω := (Desingularization.LogResolution.Henselization.AbhyankarIndependence.algebraicIndependentResidues_restrict_iff W₂).1 hW₂
   have hW₂1 := Desingularization.LogResolution.LocalMonomialization.ResidueIndependence.valuation_eq_one hW₂Ω
   let V₂ : Fin (Desingularization.residueTrdeg κ₂ (Desingularization.restrict w L₂)) → valuationSubalgebra hw₁ := fun i => ⟨((W₂ i : L₂) : Ω), (hW₂1 i).le⟩

@@ -47,7 +47,7 @@ noncomputable def residueFieldMap : Desingularization.NonarchimedeanAnalysis.Nor
 
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residueFieldMap_residue (c : K1) (hc : ‖c‖ ≤ 1) : residueFieldMap Z K1 (residue c) = residue (subfieldEmbedding Z K1 c) := by
-  letI := (subfieldEmbedding Z K1).toAlgebra; exact Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.residueFieldMap_residue (fun _ => rfl) hc
+  let := (subfieldEmbedding Z K1).toAlgebra; exact Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.residueFieldMap_residue (fun _ => rfl) hc
 
 include hK1 in
 omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in

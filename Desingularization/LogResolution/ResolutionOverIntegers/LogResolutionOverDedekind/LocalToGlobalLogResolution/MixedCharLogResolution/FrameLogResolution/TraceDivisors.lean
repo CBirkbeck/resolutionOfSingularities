@@ -68,7 +68,7 @@ theorem exists_boundaryEquation_mem_nonUnits_of_traceDivisors {R : Subalgebra (D
   have hRR' : R ≤ R' := hcR' ▸ le_center_of_dominates hRA hc hRV hdc
   have hRO' : R ≤ O' := hRR'.trans hR'O'
   obtain ⟨hO'W, hvalO', hnO'⟩ := mem_modelSpace_of_mem_divisors h hO'D
-  haveI := hnO'
+  have := hnO'
   obtain ⟨l, hlO', hiffl, hcenO'⟩ := exists_boundaryEquation_center_of_le (isNormalVariety_modelSpace h) hRW C hS hO'W hvalO' hRO'
     (hπR ▸ spanIn_boundaryIdealWithDivisors_subset_nonUnitsIn hRO' hvalO' hO'D (MonomialBlowupCenter.pullback_boundaryIdeal_subset h.F R))
   refine ⟨l, ?_, ?_⟩

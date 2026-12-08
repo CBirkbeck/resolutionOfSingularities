@@ -27,8 +27,8 @@ theorem exists_monic_simple_root_localRingHom_bijective (R₀ S : Type u) [CommR
   let S'' := R₀[x]
   let Q'' := Q'.under S''
   let f := Localization.localRingHom Q'' Q' S''.val rfl
-  letI : Algebra (Localization.AtPrime Q'') (Localization.AtPrime Q') := f.toAlgebra
-  haveI : IsScalarTower R₀ (Localization.AtPrime Q'') (Localization.AtPrime Q') := by
+  let : Algebra (Localization.AtPrime Q'') (Localization.AtPrime Q') := f.toAlgebra
+  have : IsScalarTower R₀ (Localization.AtPrime Q'') (Localization.AtPrime Q') := by
     refine IsScalarTower.of_algebraMap_eq fun r => ?_
     change algebraMap R₀ (Localization.AtPrime Q') r = f (algebraMap R₀ (Localization.AtPrime Q'') r)
     rw [IsScalarTower.algebraMap_apply R₀ S'' (Localization.AtPrime Q''),

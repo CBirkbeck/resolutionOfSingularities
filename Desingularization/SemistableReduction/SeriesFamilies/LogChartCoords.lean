@@ -24,21 +24,21 @@ theorem isSeparablyGenerated_logChartCoords_of_isEtaleInclusion (hB : Subalgebra
   set P := LogCharts.monomialSubalgebra (k := k) e Q y W
   set F := IntermediateField.adjoin k (Set.range (logChartCoords e y W))
   have hPF : P ≤ F.toSubalgebra := monomialSubalgebra_le_adjoin_logChartCoords e Q y W
-  letI : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
-  haveI : Algebra.Etale P A := het
+  let : Algebra P A := (Subalgebra.inclusion h).toRingHom.toAlgebra
+  have : Algebra.Etale P A := het
   obtain ⟨-, hIF, -, hFT⟩ := hB.chart hA
-  haveI := hIF
-  haveI := hFT
-  haveI : Algebra.FormallyUnramified A K :=
+  have := hIF
+  have := hFT
+  have : Algebra.FormallyUnramified A K :=
     Algebra.FormallyUnramified.of_isLocalization (nonZeroDivisors A)
-  haveI : IsScalarTower P A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.FormallyUnramified P K := Algebra.FormallyUnramified.comp P A K
-  letI : Algebra P F := (Subalgebra.inclusion hPF).toRingHom.toAlgebra
-  haveI : IsScalarTower P F K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.FormallyUnramified F K := Algebra.FormallyUnramified.of_restrictScalars P F K
-  haveI : Algebra.EssFiniteType A K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors A)
-  haveI : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k A K
-  haveI : Algebra.EssFiniteType F K := Algebra.EssFiniteType.of_comp k F K
+  have : IsScalarTower P A K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.FormallyUnramified P K := Algebra.FormallyUnramified.comp P A K
+  let : Algebra P F := (Subalgebra.inclusion hPF).toRingHom.toAlgebra
+  have : IsScalarTower P F K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : Algebra.FormallyUnramified F K := Algebra.FormallyUnramified.of_restrictScalars P F K
+  have : Algebra.EssFiniteType A K := Algebra.EssFiniteType.of_isLocalization K (nonZeroDivisors A)
+  have : Algebra.EssFiniteType k K := Algebra.EssFiniteType.comp k A K
+  have : Algebra.EssFiniteType F K := Algebra.EssFiniteType.of_comp k F K
   have hs := Algebra.FormallyUnramified.isSeparable F K
   exact fun f => hs.isSeparable' f
 

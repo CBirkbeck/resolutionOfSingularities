@@ -810,7 +810,7 @@ theorem existsPthPowerComponentsModRelationsAndUnit (p : ℕ) : ExistsPthPowerCo
       obtain ⟨y, -, hy⟩ := F.perf 0 F.P.zero_mem
       rw [h, pow_zero] at hy
       exact one_ne_zero hy
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact exists_pthPower_decomposition_memRelationIdealWithUnit F hR hε hε1 hρ
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

@@ -109,8 +109,8 @@ variable {b}
 
 theorem isFractionRing_adjoinFamily (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) :
     @IsFractionRing (MvPolynomial (Fin m) L) _ (adjoinFamily L b) _ (mvPolynomialAlgebra b) := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinFamily L b) :=
+  let := mvPolynomialAlgebra (L := L) b
+  have : FaithfulSMul (MvPolynomial (Fin m) L) (adjoinFamily L b) :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (evalFamily_injective hr hG)
   exact IsFractionRing.of_field (R := MvPolynomial (Fin m) L) (K := adjoinFamily L b) fun z => let ⟨p, q, _, h⟩ := exists_eq_evalFamily_div z; ⟨p, q, h⟩
 
@@ -144,8 +144,8 @@ noncomputable def extendedTaylorRingHom (hr : ∀ i, 0 < r i) (hG : IsGaussPoint
   IsLocalization.lift (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (g := taylorOnPolynomials b τ) (isUnit_taylorOnPolynomials τ hr hG hτ0)
 
 theorem extendedTaylorRingHom_evalFamily (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (p : MvPolynomial (Fin m) L) : extendedTaylorRingHom τ hr hG hτ0 (evalFamily b p) = taylorOnPolynomials b τ p := by
-  letI := mvPolynomialAlgebra (L := L) b
-  haveI := isFractionRing_adjoinFamily hr hG
+  let := mvPolynomialAlgebra (L := L) b
+  have := isFractionRing_adjoinFamily hr hG
   exact IsLocalization.lift_eq (M := nonZeroDivisors (MvPolynomial (Fin m) L)) (isUnit_taylorOnPolynomials τ hr hG hτ0) p
 
 theorem extendedTaylorRingHom_inclusion (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r) (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) (f : L) : extendedTaylorRingHom τ hr hG hτ0 (inclusion b f) = PowerSeries.map (inclusion b) (τ f) := by

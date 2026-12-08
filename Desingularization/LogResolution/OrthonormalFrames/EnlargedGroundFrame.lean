@@ -517,12 +517,12 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem frameEnlargesToDatum_of_frameValuesProperties {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (hV : FrameValuesProperties.{u} k p)
     (hN : ExistsNormalFrameExtension.{u} p) (κ : QuotientKind) : FrameEnlargesToDatum k p κ := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hiso hFr hsj Y hsF heF hkap F
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨hFV, hInd, hF0, hAFF, hSph, hTay⟩ := hV K P η n 0 j (n - j) Y.T F
-  haveI := charP_coeffField (T := Y.T.toUltrametricSetting) (p := p)
-  haveI := completeSpace_coeffField (T := Y.T.toUltrametricSetting)
-  haveI : CompleteSpace P := Desingularization.AbsorbingWords.GaussPointIsometries.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have := charP_coeffField (T := Y.T.toUltrametricSetting) (p := p)
+  have := completeSpace_coeffField (T := Y.T.toUltrametricSetting)
+  have : CompleteSpace P := Desingularization.AbsorbingWords.GaussPointIsometries.completeSpace_of_sphericallyComplete Y.T.big.sph
   obtain ⟨F', x', e, e1, ψ, hx'e, hFV', -, -, hiff, hP, hρ, hal, hj', h0', h1', hnt', he0, -, -, -, -, hτ, hψ, hker,
     hlast⟩ := hN Y.T.K' P Y.T.an.kst (fFiniteGroundFrame F) Y.T.K'.subtype F.x hSph (fun _ => rfl) hFV hInd hF0 hAFF
   have H : EnlargedFrame.EnlargedFrameHyp F F' x' e e1 ψ :=

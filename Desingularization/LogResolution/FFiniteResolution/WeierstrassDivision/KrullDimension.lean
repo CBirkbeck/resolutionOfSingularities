@@ -451,7 +451,7 @@ theorem exists_ringHom_finite_quotient_span_singleton (hC : ContainsConstantsAnd
   classical
   obtain ⟨B, hB', n, w, hK⟩ := exists_finite_generators_mod_of_ne_zero hS hLin hC hDiv hPrep f hf
   refine ⟨linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB', ?_⟩
-  letI : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+  let : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
     ((Ideal.Quotient.mk (Ideal.span {f})).comp (linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB')).toAlgebra
   show Module.Finite _ _
   refine ⟨⟨Finset.univ.image (fun i => Ideal.Quotient.mk (Ideal.span {f}) (w i)), ?_⟩⟩
@@ -488,12 +488,12 @@ theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (
     · rw [hI]; exact Submodule.fg_bot
     obtain ⟨f, hfI, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
     obtain ⟨ψ, hψ⟩ := exists_ringHom_finite_quotient_span_singleton hS hLin hC hDiv hPrep f hf0
-    letI : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    let : Algebra (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
-    haveI : Module.Finite (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) := hψ
-    haveI : IsNoetherian (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    have : Module.Finite (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) := hψ
+    have : IsNoetherian (substSeries F₁ hS a) (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       isNoetherian_of_isNoetherianRing_of_finite _ _
-    haveI : IsNoetherianRing (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
+    have : IsNoetherianRing (substSeries F₁ hS (a + 1) ⧸ Ideal.span {f}) :=
       isNoetherian_of_tower (substSeries F₁ hS a) inferInstance
     refine Ideal.fg_of_fg_map_of_fg_inf_ker_of_surjective (f := Ideal.Quotient.mk (Ideal.span {f}))
       (IsNoetherian.noetherian _) ?_ Ideal.Quotient.mk_surjective
@@ -544,7 +544,7 @@ theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSer
   · rw [injective_iff_map_eq_zero]
     intro x hx
     exact hinj x (Ideal.Quotient.eq_zero_iff_mem.mp hx)
-  · letI := ((Ideal.Quotient.mk q).comp (linearChangeInclRingHom hS hLin h A hA)).toAlgebra
+  · let := ((Ideal.Quotient.mk q).comp (linearChangeInclRingHom hS hLin h A hA)).toAlgebra
     show Module.Finite _ _
     refine ⟨⟨s.image (Ideal.Quotient.mk q), ?_⟩⟩
     rw [eq_top_iff]
@@ -561,9 +561,9 @@ theorem exists_injective_finite_of_hasDimension {a d : ℕ} {q : Ideal (substSer
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem isMaximal_of_hasDimension_zero {a : ℕ} (q : Ideal (substSeries F₁ hS a)) (hq : q.IsPrime) (hd : HasDimension hS q 0) : q.IsMaximal := by
   obtain ⟨φ, -, hfin⟩ := exists_injective_finite_of_hasDimension hS hLin hd
-  letI := φ.toAlgebra
-  haveI : Module.Finite (substSeries F₁ hS 0) (substSeries F₁ hS a ⧸ q) := hfin
-  haveI := hq
+  let := φ.toAlgebra
+  have : Module.Finite (substSeries F₁ hS 0) (substSeries F₁ hS a ⧸ q) := hfin
+  have := hq
   exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS hLin))
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
@@ -575,8 +575,8 @@ theorem primeChainLengthLE_substSeries (hC : ContainsConstantsAndVariables F₁)
   | succ d ih =>
     refine primeChainLengthLE_succ fun f hf => ?_
     obtain ⟨ψ, hψ⟩ := exists_ringHom_finite_quotient_span_singleton hS hLin hC hDiv hPrep f hf
-    letI := ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
-    haveI : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS (d + 1) ⧸ Ideal.span {f}) := hψ
+    let := ((Ideal.Quotient.mk (Ideal.span {f})).comp ψ).toAlgebra
+    have : Module.Finite (substSeries F₁ hS d) (substSeries F₁ hS (d + 1) ⧸ Ideal.span {f}) := hψ
     exact primeChainLengthLE_of_isIntegral ih
 
 local instance instIsDomainMvPowerSeriesFin (i : ℕ) : IsDomain (MvPowerSeries (Fin i) Ω) := NoZeroDivisors.to_isDomain _
@@ -643,13 +643,13 @@ theorem hasDimension_unique (hC : ContainsConstantsAndVariables F₁) (hDiv : We
     obtain ⟨φ, -, hφ⟩ := exists_injective_finite_of_hasDimension hS hLin he
     obtain ⟨φ', hinj', hφ'⟩ := exists_injective_finite_of_hasDimension hS hLin he'
     have hb : PrimeChainLengthLE (substSeries F₁ hS a ⧸ q) e := by
-      letI := φ.toAlgebra
-      haveI : Module.Finite (substSeries F₁ hS e) (substSeries F₁ hS a ⧸ q) := hφ
+      let := φ.toAlgebra
+      have : Module.Finite (substSeries F₁ hS e) (substSeries F₁ hS a ⧸ q) := hφ
       exact primeChainLengthLE_of_isIntegral (primeChainLengthLE_substSeries hS hLin hC hDiv hPrep e)
     obtain ⟨p, hp⟩ := exists_ltSeries_substSeries_length_eq hS hLin hC e'
     obtain ⟨p', hp'⟩ : ∃ p' : LTSeries (PrimeSpectrum (substSeries F₁ hS a ⧸ q)), p'.length = p.length := by
-      letI := φ'.toAlgebra
-      haveI : Module.Finite (substSeries F₁ hS e') (substSeries F₁ hS a ⧸ q) := hφ'
+      let := φ'.toAlgebra
+      have : Module.Finite (substSeries F₁ hS e') (substSeries F₁ hS a ⧸ q) := hφ'
       exact exists_ltSeries_length_eq_of_isIntegral hinj' p
     have := hb p'
     omega
@@ -685,7 +685,7 @@ theorem exists_hasDimension_of_isPrime (hC : ContainsConstantsAndVariables F₁)
     obtain ⟨f, hfq, hf0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
     obtain ⟨B, hB', n, w, hK⟩ := exists_finite_generators_mod_of_ne_zero hS hLin hC hDiv hPrep f hf0
     set ψ := linearChangeInclRingHom hS hLin (Nat.le_succ a) B hB' with hψ
-    haveI := hq
+    have := hq
     obtain ⟨d, hd⟩ := ih (q.comap ψ) (Ideal.comap_isPrime _ _)
     obtain ⟨h', A', hA', hinj', s', hs'⟩ := exists_linearChangeInclRingHom_of_hasDimension hS hLin hd
     have hM : IsUnit (blockDiagOne A' * B) := (isUnit_blockDiagOne A' hA').mul hB'

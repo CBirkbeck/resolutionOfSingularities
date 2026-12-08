@@ -20,9 +20,9 @@ theorem finite_kaehler_of_finiteType_of_isPBasis (p : ℕ) [Fact p.Prime] {Λ κ
       rw [RingEquiv.symm_apply_eq, RingHom.quotientKerEquivOfSurjective_apply_mk]
     simp only [ψ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, e,
       Ideal.Quotient.lift_mk]
-  letI : Algebra κ B := ψ.toAlgebra
-  letI : Algebra Λ κ := red.toAlgebra
-  haveI : IsScalarTower Λ κ B := IsScalarTower.of_algebraMap_eq fun l => by
+  let : Algebra κ B := ψ.toAlgebra
+  let : Algebra Λ κ := red.toAlgebra
+  have : IsScalarTower Λ κ B := IsScalarTower.of_algebraMap_eq fun l => by
     show (algebraMap Λ B) l = ψ (red l)
     rw [hψ]
   have hftB : Algebra.FiniteType κ B := Algebra.FiniteType.of_restrictScalars_finiteType Λ κ B

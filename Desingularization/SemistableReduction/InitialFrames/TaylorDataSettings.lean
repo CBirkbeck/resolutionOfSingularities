@@ -19,7 +19,7 @@ noncomputable def tangentSettingOfTaylorData (hbig : Desingularization.Nonarchim
   P₀_k c := ⟨algebraMap k P c, by simp⟩
   P₀_perf := by
     rintro _ ⟨a, rfl⟩
-    haveI := hbig.ac
+    have := hbig.ac
     obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq a hp
     exact ⟨(E.i : P →+* E.Q) z, ⟨z, rfl⟩, by rw [← map_pow, hz]⟩
   P₀_onto r hr := by

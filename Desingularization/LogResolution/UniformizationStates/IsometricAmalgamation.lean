@@ -28,8 +28,8 @@ theorem amalgamationProperty : Desingularization.NonarchimedeanAnalysis.Amalgama
       (isClosed_eq (continuous_norm.comp UniformSpace.Completion.continuous_extension)
         continuous_norm) fun a => ?_
     rw [UniformSpace.Completion.extensionHom_coe, hk, UniformSpace.Completion.norm_coe]
-  letI : Algebra (UniformSpace.Completion N) S₁ := h₁.toAlgebra
-  letI : Algebra (UniformSpace.Completion N) S₂ := h₂.toAlgebra
+  let : Algebra (UniformSpace.Completion N) S₁ := h₁.toAlgebra
+  let : Algebra (UniformSpace.Completion N) S₂ := h₂.toAlgebra
   obtain ⟨K, _, _, fA, fB, hA, hB, hAB⟩ :=
     IsometricAmalgamation.exists_isometric_amalgamation_of_completeSpace (R := UniformSpace.Completion N) (A := S₁) (B := S₂)
       (fun c => hiso k₁ hk₁n hk₁c c) (fun c => hiso k₂ hk₂n hk₂c c)

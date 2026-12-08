@@ -23,7 +23,7 @@ theorem movesFormBallWithoutBase {k : Type u} [CommRing k] [IsLocalRing k] : Mov
   have hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase k hFrobeniusLiftBase
   have hI : IdealSheafProperties k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.idealSheafProperties k hFrobeniusLiftBase
   have hPtF : ValuativePointProperties k := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.BlowupFoundationsOfFrobeniusLift.valuativePointProperties k hFrobeniusLiftBase
-  haveI := (hCy P.ξ P.dist).2.1
+  have := (hCy P.ξ P.dist).2.1
   obtain ⟨a₀, w, ha₀, hw, hξ⟩ := P.dist
   have hξ' : P.ξ = WittVector.teichmuller p a₀ + (p : WittVector p O) * (hw.unit : (WittVector p O)ˣ) := hξ
   obtain ⟨wP, hwP⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.untiltPointHasSeminorm k t₀ K' p O V hCy P
@@ -64,7 +64,7 @@ theorem movesFormBallWithoutBase {k : Type u} [CommRing k] [IsLocalRing k] : Mov
     exact_mod_cast h2
   obtain ⟨θ, hθ⟩ := D.exists_ringHom_lift_laurentToPowerSeries hCy h1
   obtain ⟨θL, hθL⟩ := D.exists_lift_localizationAt hCy θ hθ h𝔭 hu
-  haveI : IsLocalRing P.R := by
+  have : IsLocalRing P.R := by
     have := hPtF.loc wP
     rw [hwP.1] at this
     exact NormalAffineChart.isLocalSubalgebra_iff.1 this

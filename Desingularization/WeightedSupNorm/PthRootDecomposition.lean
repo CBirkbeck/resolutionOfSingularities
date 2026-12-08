@@ -33,7 +33,7 @@ variable {R : Type u} [CommRing R] [CharP R p]
 
 lemma coeff_pow_eq_coeff_expand_pow (g : MvPowerSeries (Fin n) R) (M : Fin n →₀ ℕ) :
     coeff M (g ^ p) = (coeff M (expand p hp.out.ne_zero g)) ^ p := by
-  haveI : ExpChar R p := ExpChar.prime hp.out
+  have : ExpChar R p := ExpChar.prime hp.out
   rw [← map_frobenius_expand p hp.out.ne_zero, coeff_map, frobenius_def]
 
 theorem coeff_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) R) (K : Fin n → Fin p)

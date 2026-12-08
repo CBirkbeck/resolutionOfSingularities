@@ -19,7 +19,7 @@ theorem exists_isConjugatePair_map_baseMap_constantCoeff_eq (hVol : UniversalPol
       Desingularization.NonarchimedeanAnalysis.Polydisc.IsConjugatePair g τ (fun m => map (i : P →+* Q) (AffinoidFrames.baseMap S hj m))
         (fun m => map (i : P →+* Q) (AffinoidFrames.baseMap S hj m))
         ((fun (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) m => map (i : P →+* Q) (δ m)) '' (∅ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) ((fun (δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) m => map (i : P →+* Q) (δ m)) '' (∅ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) := by
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hQ.sph
   obtain ⟨Ψ', hΨ', hF'⟩ := (hVol S.M P n ⊥ (modelBasis S y) _ S.Φ hP hR hF).1 Q i hi
   let a' : Fin n → Q := fun l => if h : (l : ℕ) < j then a ⟨l, h⟩ else 0
   have ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' := by

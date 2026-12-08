@@ -62,7 +62,7 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_isOpen_nhds_sub_mem (L : CommutativeAlgebraHypotheses k) {A : LocalizedFrame k} {a b : IdealSheaf k A.K} (ha : A.IsStable a) (hb : A.IsStable b) {w : A.Point}
     (hw : w ∈ A.F.tube A.space) {U : Set ℝ} (hU : IsOpen U) (hwU : A.logIdealNorm a w - A.logIdealNorm b w ∈ U) :
     ∃ N, @IsOpen _ A.F.normTopology N ∧ w ∈ N ∧ ∀ w' ∈ N, A.logIdealNorm a w' - A.logIdealNorm b w' ∈ U := by
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   have hca : Continuous (A.idealNorm a) :=
     continuous_iInf_dom (i := (⟨a, TubeGluing.isCoherentIdeal_and_isCosupportedIn_of_isAdmissibleIdeal ha.1⟩ : {J : IdealSheaf k A.K // IsCoherentIdeal A.F.X J ∧ IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom

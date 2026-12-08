@@ -408,7 +408,7 @@ theorem exists_koszul_relation_sub_C_of_algebraicIndependent (k0 : Subfield F) (
   obtain ⟨P0, hP0⟩ := exists_map_subtype_eq_of_coeff_mem k0 P hk
   have hι : Function.Injective (aeval ybar : MvPolynomial (Fin e) k0 →ₐ[k0] F).toRingHom :=
     (algebraicIndependent_iff_injective_aeval).mp hy
-  letI : Algebra (FractionRing (MvPolynomial (Fin e) k0)) F :=
+  let : Algebra (FractionRing (MvPolynomial (Fin e) k0)) F :=
     (IsFractionRing.lift (A := MvPolynomial (Fin e) k0) (K := FractionRing (MvPolynomial (Fin e) k0))
       (g := (aeval ybar : MvPolynomial (Fin e) k0 →ₐ[k0] F).toRingHom) hι).toAlgebra
   have hg : ∀ j, map (algebraMap (FractionRing (MvPolynomial (Fin e) k0)) F) (polySubVarFractionRing P0 j) = P j - C (ybar j) :=
@@ -426,7 +426,7 @@ theorem one_notMem_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin
   obtain ⟨P0, hP0⟩ := exists_map_subtype_eq_of_coeff_mem k0 P hk
   have hι : Function.Injective (aeval ybar : MvPolynomial (Fin e) k0 →ₐ[k0] F).toRingHom :=
     (algebraicIndependent_iff_injective_aeval).mp hy
-  letI : Algebra (FractionRing (MvPolynomial (Fin e) k0)) F :=
+  let : Algebra (FractionRing (MvPolynomial (Fin e) k0)) F :=
     (IsFractionRing.lift (A := MvPolynomial (Fin e) k0) (K := FractionRing (MvPolynomial (Fin e) k0))
       (g := (aeval ybar : MvPolynomial (Fin e) k0 →ₐ[k0] F).toRingHom) hι).toAlgebra
   have hg : ∀ j, map (algebraMap (FractionRing (MvPolynomial (Fin e) k0)) F) (polySubVarFractionRing P0 j) = P j - C (ybar j) :=

@@ -11,10 +11,10 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 theorem mem_laurentSubalgebra_of_isIntegral (A : Subalgebra k K) (πB : A) {l : ℕ} (v : Fin l → K') (hπ : (πB : K) ≠ 0)
     (hv : AlgebraicIndependent K v) (hgen : IntermediateField.adjoin K (Set.range v) = ⊤)
     (hA : ∀ x : K, IsIntegral A x → x ∈ A) (x : K') (hx : IsIntegral (laurentSubalgebra A πB v) x) : x ∈ laurentSubalgebra A πB v := by
-  letI := (evalToLaurentSubalgebra A πB v).toAlgebra
-  haveI := isLocalization_laurentSubalgebra A πB v hπ hv
-  letI : Algebra (MvPolynomial (Fin l) A) K' := (evalToField A v).toAlgebra
-  haveI : IsScalarTower (MvPolynomial (Fin l) A) (laurentSubalgebra A πB v) K' :=
+  let := (evalToLaurentSubalgebra A πB v).toAlgebra
+  have := isLocalization_laurentSubalgebra A πB v hπ hv
+  let : Algebra (MvPolynomial (Fin l) A) K' := (evalToField A v).toAlgebra
+  have : IsScalarTower (MvPolynomial (Fin l) A) (laurentSubalgebra A πB v) K' :=
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨⟨m, hm⟩, hmx⟩ :=
     IsIntegral.exists_multiple_integral_of_isLocalization (Submonoid.powers (constMulProdX A πB l)) x hx

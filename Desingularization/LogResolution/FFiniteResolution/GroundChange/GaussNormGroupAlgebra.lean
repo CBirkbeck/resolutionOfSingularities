@@ -1088,7 +1088,7 @@ theorem hasPairApproximation_of_isPBasis (p : ℕ) [Fact p.Prime] (hGaussSection
     HasPairApproximation K₂ := by
   intro a r r' hr hrr hpair
   obtain ⟨NT, _, _, _, ι, π, hιn, hπ, hG, hden⟩ := hGaussSectionExt N
-  haveI : CharP NT p := charP_of_injective_ringHom ι.injective p
+  have : CharP NT p := charP_of_injective_ringHom ι.injective p
   have hιiso : Isometry ι := AddMonoidHomClass.isometry_of_norm ι hιn
   set K₂ι : Subfield NT := K₂.map ι with hK₂ι
   set L : Subfield NT := K₂ι ⊔ Subfield.closure (Set.range fun a => ((π a : NTˣ) : NT)) with hL
@@ -1117,8 +1117,8 @@ theorem hasPairApproximation_of_isPBasis (p : ℕ) [Fact p.Prime] (hGaussSection
     fun c J => PBasisIsometryMap.norm_monomial_mul_pow_le_norm_sum_map_of_isometry ι hιn (fun i => (t i : N)) hort (fun I => (c I : NT))
       (fun I => RingHom.mem_fieldRange.1 (c I).2) J
   have r1 := hO NT ι.fieldRange π n t1 hclN hPB1 hne1 hort1 hπ hG hden
-  haveI : CompleteSpace closureSubfield := (Subfield.isClosed_topologicalClosure L).completeSpace_coe
-  haveI : CharP closureSubfield p := ⟨fun x => by
+  have : CompleteSpace closureSubfield := (Subfield.isClosed_topologicalClosure L).completeSpace_coe
+  have : CharP closureSubfield p := ⟨fun x => by
     rw [← CharP.cast_eq_zero_iff NT p x, ← map_natCast closureSubfield.subtype x]
     exact (map_eq_zero_iff closureSubfield.subtype Subtype.val_injective).symm⟩
   set K₂' : Subfield closureSubfield := K₂ι.comap closureSubfield.subtype with hK₂'

@@ -88,7 +88,7 @@ theorem isFrobeniusFinite_chartRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ 
   have hBR : B ≤ C.R := by rw [hR]; exact le_centerSubalgebra B
   obtain ⟨S, hS⟩ := hB.exists_finset_eq_adjoin_union
   let ι : κ →+* C.R := κ.subtype.codRestrict C.R.toSubring fun c => hBR (hB.ground_subset c c.2)
-  letI : Algebra κ C.R := ι.toAlgebra
+  let : Algebra κ C.R := ι.toAlgebra
   have hSR : ∀ s ∈ S, s ∈ C.R := fun s hs => hBR (hS ▸ Algebra.subset_adjoin (Or.inr hs))
   let σ : Finset C.R := S.attach.image fun s => ⟨s.1, hSR s.1 s.2⟩
   have key : ∀ f (hf : f ∈ Algebra.adjoin κ (S : Set Ω)), ∃ g ∈ Algebra.adjoin κ (σ : Set C.R), (g : Ω) = f := by
@@ -126,7 +126,7 @@ theorem paramToIdx_injective : Function.Injective (paramToIdx C) := by
 theorem params_eq_coords_paramToIdx (j : Fin C.r ⊕ Fin C.c) : C.params j = C.coords (paramToIdx C j) := by rcases j with a | a <;> rfl
 
 theorem span_paramInRing : letI := isLocalRing_chartRing C; Ideal.span (Set.range (paramInRing C)) = IsLocalRing.maximalIdeal C.R := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   have hz : ∀ i, C.params i ∈ C.R := fun i => (C.params_mem_and_valuation_lt_one i).1
   have hr : Set.range (paramInRing C) = Set.range fun i => (⟨C.params i, hz i⟩ : C.R) :=
     (finSumFinEquiv.symm.surjective.range_comp fun i => (⟨C.params i, hz i⟩ : C.R))
@@ -143,7 +143,7 @@ theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (t :
 
 theorem exists_pMonomial_expansion_coordInRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (f : C.R) :
     ∃ a : (C.CoordinateIndex → Fin p) → C.R, f = ∑ I, pMonomial p (coordInRing C) I * a I ^ p := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   let W : Fin C.s → C.R := fun l => ⟨C.W l, C.W_mem l⟩
   have hRS : ResiduePIndependence.IsResiduePSpanning p W := by
     intro f

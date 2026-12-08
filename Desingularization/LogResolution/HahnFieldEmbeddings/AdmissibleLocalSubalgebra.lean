@@ -65,7 +65,7 @@ theorem existsAdmissibleLocalSubalgebra : ExistsAdmissibleLocalSubalgebra (X := 
   classical
   intro Z j hj D H₀ hctx U hU
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hB, hC, hA, hAk, -, -, hG, hGQ, hR⟩ := hctx
-  haveI := hC; haveI := hA; haveI := hAk
+  have := hC; have := hA; have := hAk
   have h1 : ∀ y ∈ Algebra.adjoin k (groundUnion κg H₀), ‖Z.Qb y‖ ≤ 1 := fun y hy =>
     norm_le_one_of_mem_centerRing Z.R₁ _ (GroundAdjunction.mem_centerRing_of_mem_adjoin Z.Qb Z.R₁ H₀ hR hy)
   obtain ⟨pU, qU, hpqU⟩ := exists_aevalOverSubalgebra_div_of_subset Z.R₁ hR (Fin.append a Y.c) U hU

@@ -71,7 +71,7 @@ theorem isPBasis_fieldRange_of_isPBasis {q : ℕ} {E : IntermediateField k Ω} (
 theorem card_sum_fin_eq_card_coordinateIndex [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (X : ChartTower p K a FF ℓA) {m : ℕ}
     {L : IntermediateField k Ω} (τ : X.C₁.CoordinateIndex ⊕ Fin (m + 1) → L) (hτ : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar Ω) τ)
     (R₁ : ValuationChart (normValuation Ω) L) : Fintype.card (X.C₁.CoordinateIndex ⊕ Fin (m + 1)) = Fintype.card R₁.CoordinateIndex := by
-  haveI : CharP L (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap L Ω) _).2 inferInstance
+  have : CharP L (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap L Ω) _).2 inferInstance
   obtain ⟨b, -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) L τ hτ
   obtain ⟨b', -⟩ := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.kaehlerBasisOfPBasis (p := ringExpChar Ω) L _ (LocalUniformizationCharts.LocalUniformizationCharts.LogJacobian.isPBasis_coordInField R₁)
   rw [← Module.finrank_eq_card_basis b, ← Module.finrank_eq_card_basis b']

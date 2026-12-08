@@ -78,7 +78,7 @@ theorem exists_coeffs_eq_sum_of_mem [CompleteSpace Kb] {e r : ℕ} (K'' Kc K1 : 
     (hBD : Desingularization.LogResolution.AlgClosedValuedFields.IsOrthonormalDenseBasis K'' K1 s β) (x : Kb) (hx : x ∈ K1) :
     ∃ c : Fin r → Kb, (∀ i, c i ∈ Kc) ∧ x = ∑ i, β i * c i := by
   set W := Submodule.span Kc (Set.range β)
-  haveI : FiniteDimensional Kc W := FiniteDimensional.span_of_finite Kc (Set.finite_range β)
+  have : FiniteDimensional Kc W := FiniteDimensional.span_of_finite Kc (Set.finite_range β)
   have hW : IsClosed (W : Set Kb) := Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.isClosed_of_finiteDimensional Kc hc hnt W
   have hxW : x ∈ W := by
     rw [← SetLike.mem_coe, ← hW.closure_eq, Metric.mem_closure_iff]

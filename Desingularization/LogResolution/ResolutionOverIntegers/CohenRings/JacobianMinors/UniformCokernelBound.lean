@@ -45,7 +45,7 @@ theorem existsUniformCokernelBound_of_existsChartContainingCoordinates (hCh : Ex
       (hLF hB S c fd XT j H ym xm C hst b yb hyb ch hY hT)⟩
   choose Gch hGx Ga hGa using hG
   let U : Subalgebra Λ H.K → Subalgebra Λ H.K := fun x => if hx : Rel x then (Gch x hx).A else ⊤
-  haveI := hB.noeth
+  have := hB.noeth
   obtain ⟨sQ, hs, hcov⟩ := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.boundaryPointsFiniteChartCover Λ inferInstance H.K j H.F (S.N + 1)
     (fun i => ym.ρ (yb i)) U (by
       intro x hx hZx hρ

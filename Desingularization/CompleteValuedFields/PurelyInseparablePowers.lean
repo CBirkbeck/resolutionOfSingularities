@@ -27,7 +27,7 @@ theorem exists_ringHom_extend_eq_on_isAlgebraic {C N E S : Type*} [Field C] [Fie
       ∀ e : E, (letI := ((algebraMap N E).comp (algebraMap C N)).toAlgebra; IsAlgebraic C e) →
         ρ e = f₁ e := by
   let F := separableClosure C N
-  letI : Algebra F S := (τ₀.comp (algebraMap F N)).toAlgebra
+  let : Algebra F S := (τ₀.comp (algebraMap F N)).toAlgebra
   let M := separableClosure F E
   let B := (IsScalarTower.toAlgHom F N E).fieldRange
   have hMB : M ⊓ B = ⊥ := by
@@ -62,7 +62,7 @@ theorem exists_ringHom_extend_eq_on_isAlgebraic {C N E S : Type*} [Field C] [Fie
       rw [AlgEquiv.symm_apply_apply]; rfl
     rw [e1, e2] at this
     exact this
-  · letI : Algebra C E := ((algebraMap N E).comp (algebraMap C N)).toAlgebra
+  · let : Algebra C E := ((algebraMap N E).comp (algebraMap C N)).toAlgebra
     have : IsScalarTower C F E := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have hCharP : CharP E p := charP_of_injective_algebraMap (algebraMap C E).injective p
     have hCS : CharP S p := charP_of_injective_ringHom f₁.injective p

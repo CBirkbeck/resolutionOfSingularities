@@ -256,7 +256,7 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
       rw [← Finset.prod_coe_sort S', ← S'.equivFin.symm.prod_comp]
       simp only [map_pow, ι]
     rw [hprod, Ideal.span_singleton_mul_right_unit hu]
-  letI alg : Algebra κ (IdempotentComponentModP fb dd p ε) := ((idempotentComponentMk fb dd p ε).comp (algebraMap κ (LocalizedQuotientRing fb dd))).toAlgebra
+  let alg : Algebra κ (IdempotentComponentModP fb dd p ε) := ((idempotentComponentMk fb dd p ε).comp (algebraMap κ (LocalizedQuotientRing fb dd))).toAlgebra
   have hC : ∀ a : κ, componentCoaction w fb dd hf hdd0 p ε hε2 (algebraMap κ (IdempotentComponentModP fb dd p ε) a) =
       single 0 (algebraMap κ (IdempotentComponentModP fb dd p ε) a) := fun a => by
     show componentCoaction w fb dd hf hdd0 p ε hε2 (idempotentComponentMk fb dd p ε (algebraMap κ (LocalizedQuotientRing fb dd) a)) =
@@ -267,7 +267,7 @@ theorem exists_gradedDomain_isSncAtPrime_of_quotientAway_equiv {κ : Type u} [Co
     rw [hθ]; exact (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ComponentModPIsGraded.mem_coactionComponent_iff hC _ _).2 (componentCoaction_of_isWeightedHomogeneous w fb dd hf hdd0 p ε hε2 hy)
   have hθC : ∀ a : κ, θκ (MvPolynomial.C a) = algebraMap κ (IdempotentComponentModP fb dd p ε) a := fun a => by rw [hθ]; rfl
   have hft : Algebra.FiniteType κ (IdempotentComponentModP fb dd p ε) := by
-    haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.finiteType_localizedQuotientRing (Λ := κ) fb dd
+    have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.finiteType_localizedQuotientRing (Λ := κ) fb dd
     let φA : LocalizedQuotientRing fb dd →ₐ[κ] IdempotentComponentModP fb dd p ε := { idempotentComponentMk fb dd p ε with commutes' := fun _ => rfl }
     exact Algebra.FiniteType.of_surjective φA (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.IdempotentsUnderCoaction.idempotentComponentMk_surjective fb dd p ε)
   have hθxa : idempotentComponentMk fb dd p ε (toQuotientAway fb dd xa) = θκ xa := (hθ xa).symm

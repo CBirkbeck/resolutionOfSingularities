@@ -24,8 +24,8 @@ theorem exists_isometry_conj_at_of_det_ne_zero (hV : UniversalPolydiscFiberBaseC
       ‖Desingularization.NonarchimedeanAnalysis.evalTsum a (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun m => map i (β m))‖ =
         ‖(Matrix.of fun m l : Fin j => coeff (Finsupp.single l 1) (β m)).det‖ := by
   classical
-  haveI : CompleteSpace Q := completeSpace_of_sphericallyComplete hsph
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  have : CompleteSpace Q := completeSpace_of_sphericallyComplete hsph
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   have hQ : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k Q := big_comp_of_norm_eq hP i hi hac hsph honto
   let iA : P →ₐ[k] Q := { i with commutes' := fun c => rfl }
   have hiA : IsIsometric (iA : P → Q) := hi

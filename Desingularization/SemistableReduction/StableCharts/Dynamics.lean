@@ -24,7 +24,7 @@ theorem existsDynamics_of_hasGenericShiftDynamics (hTC : TowerExtensionCompatibl
     (H : HasGenericShiftDynamics (X := X) (Y := Y)) : ExistsDynamics (X := X) (Y := Y) := by
   intro Z hB hC hA hAk hZ hGaussTupleAdjoin hGQ hg
   obtain ⟨h3, h4, h5⟩ := H Z hB hC hA hAk hZ hGaussTupleAdjoin hGQ hg
-  haveI := hC
+  have := hC
   have hL := underPointInLevelSix_of_isGaussTuple hB Z hGaussTupleAdjoin hGQ
   have hK : IsGaussTuple (normValuation Ω) K.val a 1 := isGaussTuple_of_le (le_adjoinTuple_gaussVariables Z) hGaussTupleAdjoin
   obtain ⟨-, -, hGc, hGs, -⟩ := hGa Z hK

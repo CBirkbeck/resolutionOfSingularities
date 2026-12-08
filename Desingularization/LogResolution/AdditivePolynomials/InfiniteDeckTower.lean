@@ -12,17 +12,17 @@ theorem existsCurveOfInfiniteDeckTower_of_perfect {k : Type u} [Field k] [Desing
   intro K P _ _ _ _ _ _ v η j U hv hCnt hA
   classical
   obtain ⟨A⟩ := hA
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_normResidueField U
+  have : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_normResidueField U
   let Γ' := (reducedFrameRepresentation U A).range
   have hUT : ∀ g ∈ Γ', IsLowerUnitriangular (g : Matrix (Fin U.M) (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K')) := by
     rintro _ ⟨δ, rfl⟩
     rw [val_reducedFrameRepresentation]
     exact (reducedFrameMatrix_isLowerUnitriangular_and_linearSubst U A (A.Γ.inv_mem δ.2)).1
   have hinf : (Γ' : Set (GL (Fin U.M) (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K'))).Infinite := by
-    haveI : Infinite A.Γ := Set.infinite_coe_iff.2 A.inf
+    have : Infinite A.Γ := Set.infinite_coe_iff.2 A.inf
     rw [MonoidHom.coe_range]
     exact Set.infinite_range_of_injective (reducedFrameRepresentation_injective U A)
-  haveI : Infinite (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') := by
+  have : Infinite (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') := by
     by_contra h
     rw [not_infinite_iff_finite] at h
     exact hinf (Set.toFinite _)

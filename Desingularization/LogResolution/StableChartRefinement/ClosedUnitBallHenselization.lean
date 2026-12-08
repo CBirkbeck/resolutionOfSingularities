@@ -15,7 +15,7 @@ theorem apply_mem_henselizationOver {k Ω : Type u} [Field k] [NormedField Ω] [
     (π : A →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) (M : IntermediateField k Ω) (hM : ∀ z, π z ∈ M)
     (hg : IsGround gA) (hgκ : ∀ c ∈ gA, π c ∈ κg) :
     F π ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.henselizationOver κg (normValuation Ω) M := by
-  letI : Field gA := hg.1.toField
+  let : Field gA := hg.1.toField
   have hf' := (IsPresentedFunction.iff_overGroundField_of_isGround hg).1 hf
   show F π ∈ Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.sharpClosure (κg ⊓ M.toSubfield) M.toSubfield
   exact PushedHenselization.SharpClosure.apply_mem_sharpClosure hf' π hπ (κg ⊓ M.toSubfield) M.toSubfield

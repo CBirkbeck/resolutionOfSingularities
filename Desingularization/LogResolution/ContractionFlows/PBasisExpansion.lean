@@ -123,8 +123,8 @@ theorem hasPBasisExpansion_of_mem_adjoin [PerfectField k] {x : L} (hx : x ∈ ad
     HasPBasisExpansion (p := p) tb (adjoin k (Set.range tb)) x := by
   set B := adjoin k (Set.range tb)
   have htb : ∀ i, tb i ∈ B := fun i => subset_adjoin k _ ⟨i, rfl⟩
-  haveI : CharP k p := (algebraMap k L).charP (algebraMap k L).injective p
-  haveI : PerfectRing k p := PerfectField.toPerfectRing p
+  have : CharP k p := (algebraMap k L).charP (algebraMap k L).injective p
+  have : PerfectRing k p := PerfectField.toPerfectRing p
   induction hx using IntermediateField.adjoin_induction with
   | mem x hx => obtain ⟨i, rfl⟩ := hx; exact hasPBasisExpansion_generator B htb i
   | algebraMap c =>

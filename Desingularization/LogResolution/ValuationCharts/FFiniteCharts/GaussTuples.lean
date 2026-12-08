@@ -164,8 +164,8 @@ theorem isPBasis_append_and_isThick_iff_of_isGaussTuple (p : ℕ) [Fact p.Prime]
     (hle : K ≤ K') (ha : ∀ i, a i ∈ K') {D : ℕ} (t : Fin D → K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Fin.append (fun i => IntermediateField.inclusion hle (t i)) fun i => (⟨a i, ha i⟩ : K')) ∧
       (Desingularization.LogResolution.ThickLocalUniformization.IsThick p (Desingularization.restrict w K) ↔ Desingularization.LogResolution.ThickLocalUniformization.IsThick p (Desingularization.restrict w K')) := by
-  letI : Algebra K K' := (IntermediateField.inclusion hle).toAlgebra
-  haveI : CharP K' p := (RingHom.charP_iff_charP K'.val.toRingHom p).2 inferInstance
+  let : Algebra K K' := (IntermediateField.inclusion hle).toAlgebra
+  have : CharP K' p := (RingHom.charP_iff_charP K'.val.toRingHom p).2 inferInstance
   have hev : ∀ P : MvPolynomial (Fin N) K,
       ((MvPolynomial.aeval (fun i => (⟨a i, ha i⟩ : K')) P : K') : Ω) = MvPolynomial.aeval a P := fun P => by
     induction P using MvPolynomial.induction_on with

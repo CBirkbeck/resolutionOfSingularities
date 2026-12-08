@@ -12,7 +12,7 @@ variable {k : Type u} [Field k] {p : ℕ}
 
 lemma linearIndependent_fin_zero_add_one {F V : Type*} [Field F] [AddCommGroup V] [Module F V] (x : V) (hx : x ≠ 0) :
     LinearIndependent F (fun _ : Fin (0 + 1) => x) := by
-  haveI : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
+  have : Unique (Fin (0 + 1)) := inferInstanceAs (Unique (Fin 1))
   exact linearIndependent_unique_iff.2 hx
 
 theorem hasPolynomialFamily_of_not_isVisible [Desingularization.PerfectBaseField k] [Fact p.Prime] [CharP k p]

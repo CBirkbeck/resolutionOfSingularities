@@ -31,13 +31,13 @@ theorem isNoetherianRing_toricPolynomialRing {r : ℕ} (Q : AddSubmonoid (Fin r 
 theorem existsAwayFlatOfRelativelyPerfect_of_flatOfFormallySmooth (hFS : FlatOfFormallySmoothNoetherian.{0, u}) : ExistsAwayFlatOfRelativelyPerfect.{u} p := by
   intro r Q C _ _ χ c' c'' y' y'' z _ _ H h hh hrel
   refine ⟨h, hh, ?_, hrel⟩
-  haveI := charP_away z h hh
-  letI := (toricPolynomialToAway (p := p) χ (Fin.append y' y'') h).toAlgebra
-  haveI := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
-  haveI : IsNoetherianRing C := H.noeth
-  haveI : IsNoetherianRing (Localization.Away h) :=
+  have := charP_away z h hh
+  let := (toricPolynomialToAway (p := p) χ (Fin.append y' y'') h).toAlgebra
+  have := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) Q (c' + c'')
+  have : IsNoetherianRing C := H.noeth
+  have : IsNoetherianRing (Localization.Away h) :=
     IsLocalization.isNoetherianRing (Submonoid.powers h) _ inferInstance
-  haveI := isNoetherianRing_toricPolynomialRing (p := p) Q H.toric (c' + c'')
+  have := isNoetherianRing_toricPolynomialRing (p := p) Q H.toric (c' + c'')
   exact flat_of_isRelativelyPerfect (p := p) hFS hrel
 
 end FlatnessOfRelativelyPerfect

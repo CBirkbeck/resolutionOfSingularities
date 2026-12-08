@@ -16,8 +16,8 @@ abbrev subfieldAlgebra {κ : Subfield Ω} (hκ : ∀ c ∈ κ, c ∈ L) : Algebr
 
 theorem finiteType_of_isAffineModel (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {κ : Subfield Ω} {B : Subalgebra k Ω}
     (hB : IsAffineModel κ (normValuation Ω) L B) (hκ : ∀ c ∈ κ, c ∈ L) : letI := subfieldAlgebra hκ; Algebra.EssFiniteType κ L := by
-  letI := subfieldAlgebra hκ
-  haveI := GaussExtensions.essFiniteType_overGround hk hB
+  let := subfieldAlgebra hκ
+  have := GaussExtensions.essFiniteType_overGround hk hB
   let f : GaussExtensions.overGround κ L (fun c hc => hB.le_toSubalgebra (hB.ground_subset c hc)) →ₐ[κ] L :=
     { toFun := fun x => ⟨x.1, x.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
       map_add' := fun _ _ => rfl, commutes' := fun _ => rfl }
@@ -57,8 +57,8 @@ theorem mapsTo_sharpClosureOf_and_norm_sub_le (p : ℕ) [Fact p.Prime] [CharP Ω
     rw [hev f hf]
     exact mem_closure_of_tendsto (hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) hβr hr).tendsto_sum_nat
       (Eventually.of_forall fun n => hpart f n)
-  letI := subfieldAlgebra hκL
-  haveI := finiteType_of_isAffineModel hk hB hκL
+  let := subfieldAlgebra hκL
+  have := finiteType_of_isAffineModel hk hB hκL
   have hZ := Desingularization.LogResolution.ThickLocalUniformization.mapMemSharpClosureOfPBasis p e Ω κ (adjoinFamily L a).toSubfield t₀ L hκa (norm_coe_eq_one_of_isAffineModel hB) hff A.D A.tt (isPBasis_coords A p)
     ((g : Ω →+* Ω).comp (L.val : L →+* Ω)) r (by exact_mod_cast hr) (fun c => hlink c c.2)
     (fun x => by

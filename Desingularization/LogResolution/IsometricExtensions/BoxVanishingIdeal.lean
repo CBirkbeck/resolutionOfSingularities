@@ -45,7 +45,7 @@ lemma pow_char_pow_mem_boxVanishingIdeal {p : ℕ} [Fact p.Prime] [CharP R p] (N
 
 lemma pow_char_pow_sub_C_mem_boxVanishingIdeal {p : ℕ} [Fact p.Prime] [CharP R p] (N : ℕ) (a : MvPowerSeries σ R) :
     a ^ p ^ N - C (constantCoeff a ^ p ^ N) ∈ boxVanishingIdeal σ R (p ^ N) := by
-  haveI := charP (σ := σ) (R := R) p
+  have := charP (σ := σ) (R := R) p
   have e : a ^ p ^ N - C (constantCoeff a ^ p ^ N) = (a - C (constantCoeff a)) ^ p ^ N := by
     rw [sub_pow_char_pow, map_pow]
   rw [e]

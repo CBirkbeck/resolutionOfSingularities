@@ -40,7 +40,7 @@ noncomputable def baseChangeChartRingAlgebra : Algebra (ToricPolynomialRing k Q'
 noncomputable instance instAlgebraToricPolynomialRingBaseChangeChartRing : Algebra (ToricPolynomialRing k Q' T.c) (baseChangeChartRing T hQ) := baseChangeChartRingAlgebra T hQ
 
 instance instEtaleToricPolynomialRingBaseChangeChartRing : Algebra.Etale (ToricPolynomialRing k Q' T.c) (baseChangeChartRing T hQ) := by
-  letI := (appendZeroPolyHom k hQ T.c).toAlgebra
+  let := (appendZeroPolyHom k hQ T.c).toAlgebra
   exact Algebra.Etale.baseChange (ToricPolynomialRing k Q T.c) T.S (ToricPolynomialRing k Q' T.c)
 
 end

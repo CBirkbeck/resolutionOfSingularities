@@ -15,7 +15,7 @@ theorem comap_eq_adjoin_and_isPBasis {k K : Type u} [Field k] [Field K] [Algebra
     (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) (Sum.elim tb y)) :
     IntermediateField.comap M.val B₀ = IntermediateField.adjoin k (Set.range tb) ∧
       Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hK : ringExpChar K = p := ringExpChar.eq K p
   refine ⟨?_, by rw [hK] at hpb; exact hpb⟩
   have hmap : (IntermediateField.adjoin k (Set.range tb)).map M.val =
@@ -34,7 +34,7 @@ theorem isRelativePBasis_comap {k K : Type u} [Field k] [Field K] [Algebra k K] 
     (hB : (B₀ : Set K) = (IntermediateField.adjoin k (Set.range fun i => (tb i : K)) : Set K))
     (hpb : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) (Sum.elim tb y)) :
     Desingularization.LogResolution.FiberSystems.IsRelativePBasis (k := k) (IntermediateField.comap M.val B₀) y := by
-  haveI : CharP M p := charP_of_injective_algebraMap (algebraMap k M).injective p
+  have : CharP M p := charP_of_injective_algebraMap (algebraMap k M).injective p
   have hM : ringExpChar M = p := ringExpChar.eq M p
   obtain ⟨h1, h2⟩ := comap_eq_adjoin_and_isPBasis p M B₀ y tb hB hpb
   refine ⟨l, tb, h1, ?_⟩
@@ -48,7 +48,7 @@ theorem existsHull_of_hullExistsOfTriviallyValuedPBasis {k : Type u} [Field k] [
   intro K P _ _ _ _ _ v G η hvff hThick hnorm hSm hPbig M B₀ a m Ψ hpow hPoly hJP hNormCoeffLt κM e0 e'' s0 ss ρ hρ hpb
     hs0 hEssκ hκ hH3
   obtain ⟨y, hyC, l, tb, hB₀, hpbM⟩ := hPoly.et
-  haveI : CharP M p := charP_of_injective_algebraMap (algebraMap k M).injective p
+  have : CharP M p := charP_of_injective_algebraMap (algebraMap k M).injective p
   set η' : M →ₐ[k] P := η.comp M.val with hη'
   set B : IntermediateField k M := IntermediateField.comap M.val B₀ with hB
   have hlin : Desingularization.LogResolution.FiberSystems.jacobianAtOrigin (fun a => Ψ (y a)) ≠ 0 := by

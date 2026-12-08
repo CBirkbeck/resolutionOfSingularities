@@ -85,7 +85,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have : FaithfulSMul k (T.Kf (i+2)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.faithfulSMul_field T (i+2)
   obtain ⟨R, hRA, hc⟩ := hcen
   have hpi := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.isPrincipalAt_boundaryIdeal_of_frameOverBase B (T.X' (i+2))
-  haveI : Fact (BoundaryContainsParameters (T.X' (i+2)).F tt) := inferInstance
+  have : Fact (BoundaryContainsParameters (T.X' (i+2)).F tt) := inferInstance
   set F := (T.X' (i+2)).F with hF
   have ht : F.IsAdmissibleIdeal F.X (pullToExtension (T.X' (i+1)).F.X s) :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isAdmissibleIdeal_of_isStableOn (T.X' (i+2)) (hAx.stab_pull (i+1) s hs)

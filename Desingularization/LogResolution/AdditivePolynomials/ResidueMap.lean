@@ -56,7 +56,7 @@ theorem finiteType_of_isAffinoidGenerated [CompleteSpace P] (K' : Subfield P) (C
     letI := (residueMap K' C haff.2.2.1).toAlgebra
     Algebra.FiniteType (unitBall K'.toSubring ⧸ openUnitBallIdeal K'.toSubring) (unitBall C ⧸ openUnitBallIdeal C) := by
   classical
-  letI := (residueMap K' C haff.2.2.1).toAlgebra
+  let := (residueMap K' C haff.2.2.1).toAlgebra
   let ahat : Fin r → unitBall C := fun ν => ⟨⟨a ν, (haff.1 ν).1⟩, (haff.1 ν).2⟩
   let abar : Fin r → unitBall C ⧸ openUnitBallIdeal C := fun ν => Ideal.Quotient.mk _ (ahat ν)
   refine ⟨⟨Finset.univ.image abar, ?_⟩⟩

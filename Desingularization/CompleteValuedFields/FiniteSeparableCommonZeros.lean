@@ -145,17 +145,17 @@ theorem finiteSeparableCommonZeros : FiniteSeparableCommonZeros.{u} := by
       have h2 := hΦ b m
       rw [hab] at h1
       exact hsub _ _ _ _ (by rw [norm_sub_rev]; exact h2) h1
-    haveI : Finite Zg := hZgfin.to_subtype
-    haveI : Finite Zf := Finite.of_injective Φ hinj
+    have : Finite Zg := hZgfin.to_subtype
+    have : Finite Zf := Finite.of_injective Φ hinj
     exact Set.toFinite Zf
   · intro a ha hz m
     obtain ⟨a', h1, h2, h3⟩ := partner a ha hz
     have hZ := inZg a' h1 h2
     have hsep' := hZgsep a' hZ.1 hZ.2
     let K := IntermediateField.adjoin E (Set.range a')
-    haveI : FiniteDimensional E K := IntermediateField.finiteDimensional_adjoin (by
+    have : FiniteDimensional E K := IntermediateField.finiteDimensional_adjoin (by
       rintro _ ⟨k, rfl⟩; exact (hsep' k).isIntegral)
-    haveI : Algebra.IsSeparable E K :=
+    have : Algebra.IsSeparable E K :=
       (IntermediateField.isSeparable_adjoin_iff_isSeparable E P).2 (by
         rintro _ ⟨k, rfl⟩; exact hsep' k)
     have hKc : IsClosed (K.toSubfield : Set P) := isClosed_of_finiteDimensional K

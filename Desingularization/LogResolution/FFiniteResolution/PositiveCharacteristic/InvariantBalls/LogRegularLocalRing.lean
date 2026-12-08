@@ -30,8 +30,8 @@ theorem LocalRingAtCenter.exists_logRegularLocalRing_adjoin_vars (hB : Subalgebr
         have hess : ∀ {L : Type u} [Field L] [Algebra k L] {R : Subalgebra k L}, IsPoint R →
             Algebra.EssFiniteType k L := fun {L _ _ R} h => by
           obtain ⟨A, hA, -⟩ := h; exact Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hA.1 hA.2.1
-        haveI := hess C.pt
-        haveI := hess (LocalRingAtCenter.isPoint_localRingAtCenter C hres hv hB hV)
+        have := hess C.pt
+        have := hess (LocalRingAtCenter.isPoint_localRingAtCenter C hres hv hB hV)
         have e : Algebra.trdeg k K' = ((s : ℕ) : Cardinal) + Algebra.trdeg k K := by
           rw [LocalRingAtCenter.trdeg_eq_add_of_isPureTranscendentalBy i v hV, add_comm]
         have := ((Desingularization.LogResolution.FFiniteRings.PDegree.pDegreeEqTrdegAddPDegree k).hasPDegree_add_iff_of_trdeg_eq_add e).2 C.dim

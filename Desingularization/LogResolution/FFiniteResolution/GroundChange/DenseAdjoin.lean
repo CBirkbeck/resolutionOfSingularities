@@ -1213,7 +1213,7 @@ theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussH
     [FiniteDimensional C F] (hF : ∀ x ∈ F, x ∈ K1) : Module.finrank C F ≤ Module.finrank E K1 := by
   by_contra hlt
   push Not at hlt
-  letI : Module.Free C F := Module.Free.of_divisionRing C F
+  let : Module.Free C F := Module.Free.of_divisionRing C F
   let b := Module.finBasis C F
   obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (Module.finrank C F) hlt (fun i => ((b i : F) : N)) (fun i => hF _ (b i).2)
   have hb1 : ∀ i, ‖((b i : F) : N)‖ ≤ 1 := fun i => by
@@ -1335,16 +1335,16 @@ theorem DenseGaussHypotheses.exists_isFiniteSeparableInBoth_forall_separable_mem
   have hbdd : BddAbove D := by
     refine ⟨Module.finrank E K1, fun d hd => ?_⟩
     obtain ⟨F, hF, rfl⟩ := hd
-    haveI := hF.2.1
+    have := hF.2.1
     exact H.finrank_le_of_forall_mem_extension F (fun x hx => (hF.1 x hx).1)
   obtain ⟨F, hF, hd⟩ := Nat.sSup_mem hne hbdd
   refine ⟨F, hF, fun c hcK1 hcK' hsep => ?_⟩
-  haveI := hF.2.1
-  haveI := hF.2.2
-  haveI : FiniteDimensional C C⟮c⟯ := IntermediateField.adjoin.finiteDimensional hsep.isIntegral
-  haveI : Algebra.IsSeparable C C⟮c⟯ := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable C N).2 hsep
-  haveI : FiniteDimensional C ↥(F ⊔ C⟮c⟯) := IntermediateField.finiteDimensional_sup _ _
-  haveI : Algebra.IsSeparable C ↥(F ⊔ C⟮c⟯) := IntermediateField.isSeparable_sup _ _ _ _
+  have := hF.2.1
+  have := hF.2.2
+  have : FiniteDimensional C C⟮c⟯ := IntermediateField.adjoin.finiteDimensional hsep.isIntegral
+  have : Algebra.IsSeparable C C⟮c⟯ := (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable C N).2 hsep
+  have : FiniteDimensional C ↥(F ⊔ C⟮c⟯) := IntermediateField.finiteDimensional_sup _ _
+  have : Algebra.IsSeparable C ↥(F ⊔ C⟮c⟯) := IntermediateField.isSeparable_sup _ _ _ _
   have hgood : IsFiniteSeparableInBoth K' C K1 (F ⊔ C⟮c⟯) := by
     refine ⟨?_, inferInstance, inferInstance⟩
     let I0 : IntermediateField C N :=
@@ -1367,8 +1367,8 @@ theorem separableExtOfLaurentClosureIsLaurentOfNormSurjective (p : ℕ) [Fact p.
   intro N _ _ _ _ K' C T es tC tK hK'c hval hCK hC hpb htK hopb hT0 hT1 hG hD E hE K1 hK1c hfd hsep
   have H : DenseGaussHypotheses p K' C T tC tK E K1 := ⟨hK'c, hval, hCK, hC, hpb, htK, hopb, hT0, hT1, hG, hD, hE, hK1c⟩
   obtain ⟨F, hF, hmax⟩ := H.exists_isFiniteSeparableInBoth_forall_separable_mem
-  haveI := hF.2.1
-  haveI := hF.2.2
+  have := hF.2.1
+  have := hF.2.2
   refine ⟨F, fun x hx => (hF.1 x hx).2, inferInstance, inferInstance, ?_⟩
   set S := Subfield.closure ((F : Set N) ∪ {T}) with hS
   have hSle : S ≤ K1.toSubfield :=

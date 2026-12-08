@@ -92,10 +92,10 @@ theorem exists_splitting_span_face : ∃ (rb f : ℕ) (pb : (Fin r → ℤ) →+
     (∀ x, pb x = 0 ↔ x ∈ Submodule.span ℤ (Fc : Set (Fin r → ℤ))) ∧
     Function.Bijective (fun x => (pb x, γ x)) := by
   set G := Submodule.span ℤ (Fc : Set (Fin r → ℤ)) with hGdef
-  letI : IsAddTorsionFree ((Fin r → ℤ) ⧸ G) := isAddTorsionFree_quotient_span_face hQ hFQ hface
-  letI : HasUniqueDiv ((Fin r → ℤ) ⧸ G) :=
+  let : IsAddTorsionFree ((Fin r → ℤ) ⧸ G) := isAddTorsionFree_quotient_span_face hQ hFQ hface
+  let : HasUniqueDiv ((Fin r → ℤ) ⧸ G) :=
     ⟨fun _ hn x y hxy => eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all x y) hxy⟩
-  letI : Module.Free ℤ ((Fin r → ℤ) ⧸ G) := Module.free_of_finite_type_torsion_free'
+  let : Module.Free ℤ ((Fin r → ℤ) ⧸ G) := Module.free_of_finite_type_torsion_free'
   let bM := Module.finBasis ℤ ((Fin r → ℤ) ⧸ G)
   let bG := Module.finBasis ℤ G
   let pbL : (Fin r → ℤ) →ₗ[ℤ] (Fin (Module.finrank ℤ ((Fin r → ℤ) ⧸ G)) → ℤ) :=

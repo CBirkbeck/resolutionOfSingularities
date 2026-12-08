@@ -115,7 +115,7 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       (inv_mem_centerLocalization (le_centerLocalization _ hb) hb1)
   refine ⟨A', t, hfg, hB1.trans h1, hle, fun f hf => hdK f (hA'd hf), ht, htt, hunit', hI, hspR, hKsp, ?_, ?_, fun f hf => hRd hf⟩
   · let R := centerLocalization v A'
-    haveI : IsNoetherianRing R := isNoetherianRing_centerLocalization A' hfg
+    have : IsNoetherianRing R := isNoetherianRing_centerLocalization A' hfg
     let m : Ideal R :=
       { carrier := {f | v (f : F) < 1}
         add_mem' := fun ha hb => lt_of_le_of_lt (v.map_add _ _) (max_lt ha hb)

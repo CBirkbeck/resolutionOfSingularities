@@ -33,7 +33,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
     (hCh : ChartWithBallPoints.ExistsChartWithBallPoints Λ p κ red s t φ) : MonomialNormBound.MonomialNormLeSupOnBall Λ p κ red s t φ := by
   intro hB O _ _ _ Vp hAC hBoundedSeminormsArePullbacks K _ _ _ jF F W V P R C hW hVo hsnc hP hRV hPR hCs f hfR hf0 a ha
   classical
-  haveI := hB.noeth
+  have := hB.noeth
   have hCy := ChartDistanceProperties.untiltFieldIsValued Vp
   obtain ⟨c, jj, τ, e, hRA, hL, he_inj, he_small, he_onto, hxw, hball⟩ :=
     hCh hB O Vp hAC hBoundedSeminormsArePullbacks K jF F W V P R C hW hVo hsnc hP hRV hPR hCs

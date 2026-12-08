@@ -19,7 +19,7 @@ theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.Subalgebra
   obtain ⟨R₀, hR₀, hdom, hloc, hmono, hspan, hER⟩ := exists_dominates_span_eq_of_pull_eq_span hb hV hI hset hE hz hg
   have hg0 : g ≠ 0 := hmono.2.1
   have hgz : g ∈ z := hmono.1
-  haveI : IsLocalRing z := AddedVariables.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing z := AddedVariables.isLocalRing_of_isLocalSubalgebra hloc
   obtain ⟨h, hhz, hfh⟩ := exists_mem_eq_mul_of_valuation_le_idealNorm hb hV hI hvt hicl hpt hset hE hz hg hf'
   have hfg : i f = g * h := by rw [hfh, mul_comm]
   have hmod : Cf.IsNormalizedBlowupModel Cf.X := (hM.self Cf).1

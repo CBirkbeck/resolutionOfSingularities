@@ -23,7 +23,7 @@ theorem image_nonRegularLocus_subset {X X' : Scheme.{u}} {π : X' ⟶ X} {J : X.
   rintro _ ⟨y, hy, rfl⟩
   by_contra hc
   have hnot : π y ∉ J.support := fun h' => hc (hJ h')
-  haveI := isIso_stalkMap_off_center h y hnot
+  have := isIso_stalkMap_off_center h y hnot
   exact hc ((mem_nonRegularLocus_iff_of_isIso π y).mp hy)
 
 theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingularLocusOfFiniteType.{u}) (hCB : BlowupCompIsBlowup.{u})
@@ -58,8 +58,8 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
     first
     | show Flat (Spec.map (X.presheaf.germ U x hxU) ≫ hU.fromSpec)
     | unfold IsAffineOpen.fromSpecStalk
-    letI := (X.presheaf.germ U x hxU).hom.toAlgebra
-    haveI : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
+    let := (X.presheaf.germ U x hxU).hom.toAlgebra
+    have : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
       hU.isLocalization_stalk ⟨x, hxU⟩
     have hflat : (X.presheaf.germ U x hxU).hom.Flat := by
       first
@@ -67,24 +67,24 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
       | exact IsLocalization.flat (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
       | exact IsLocalization.flat (S := X.presheaf.stalk x)
           (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
-    haveI : Flat (Spec.map (X.presheaf.germ U x hxU)) := by
+    have : Flat (Spec.map (X.presheaf.germ U x hxU)) := by
       first
       | exact (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflat
       | exact HasRingHomProperty.Spec_iff.mpr hflat
     infer_instance
-  haveI : Flat g := hgflat
-  haveI : QuasiCompact g := quasiCompact_fromSpecStalk X x
-  haveI : LocallyOfFiniteType π := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ
+  have : Flat g := hgflat
+  have : QuasiCompact g := quasiCompact_fromSpecStalk X x
+  have : LocallyOfFiniteType π := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ
   have hSX' : IsClosed (nonRegularLocus X') := hclosedSing X X' π hexc
   set h := pullback.fst π g with hh
   set b := pullback.snd π g with hb'
   have hb : Desingularization.Blowup.IsBlowupAlongIdealSheaf b (J.comap g) := isBlowupAlongIdealSheaf_pullback_snd_comap_of_flat hπ g
-  haveI : IsReduced (pullback π g) := isReduced_of_isBlowupAlongIdealSheaf hb
-  haveI : IsPreimmersion h := inferInstance
-  haveI : Flat h := inferInstance
+  have : IsReduced (pullback π g) := isReduced_of_isBlowupAlongIdealSheaf hb
+  have : IsPreimmersion h := inferInstance
+  have : Flat h := inferInstance
   have hsingS : nonRegularLocus (pullback π g) = h.base ⁻¹' nonRegularLocus X' := by
     ext p
-    haveI := isIso_stalkMap_of_flat_of_isPreimmersion h p
+    have := isIso_stalkMap_of_flat_of_isPreimmersion h p
     exact mem_nonRegularLocus_iff_of_isIso h p
   have hclS : IsClosed (nonRegularLocus (pullback π g)) := by
     rw [hsingS]; exact hSX'.preimage h.continuous
@@ -106,8 +106,8 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
     rw [← hcond, h5, hg, Scheme.fromSpecStalk_closedPoint]
   obtain ⟨JS, S'', πS, hJS, hπS, hregS⟩ :=
     hLoc (pullback π g) b (J.comap g) hb inferInstance hclS hfib
-  haveI : Mono h := inferInstance
-  haveI : QuasiCompact h := inferInstance
+  have : Mono h := inferInstance
+  have : QuasiCompact h := inferInstance
   set J' := JS.map h with hJ'
   obtain ⟨X'', π', hπ'⟩ := Desingularization.Blowup.exists_isBlowupAlongIdealSheaf X' J'
   have hJ'sing : (J'.support : Set X') ⊆ nonRegularLocus X' := by
@@ -118,14 +118,14 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
     rw [hsingS] at hp'
     exact hp'
   obtain ⟨K, hK, hKsupp⟩ := hCB X X' X'' π π' J J' hπ hπ'
-  haveI : IsProper (π' ≫ π) := Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hK
+  have : IsProper (π' ≫ π) := Desingularization.Blowup.isProper_of_isBlowupAlongIdealSheaf hK
   have hsingcl : IsClosed (nonRegularLocus X'') := hclosedSing X X'' (π' ≫ π) hexc
   have himg := image_nonRegularLocus_subset hπ hJ
   have hsing'' : ∀ w ∈ nonRegularLocus X'', π' w ∈ nonRegularLocus X' := by
     intro w hw
     by_cases hc : π' w ∈ J'.support
     · exact hJ'sing hc
-    · haveI := isIso_stalkMap_off_center hπ' w hc
+    · have := isIso_stalkMap_off_center hπ' w hc
       exact (mem_nonRegularLocus_iff_of_isIso π' w).mp hw
   refine ⟨K, X'', π' ≫ π, ?_, hK, ?_, ?_, ?_⟩
   · intro t ht
@@ -143,12 +143,12 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
       show π (π' w) ⤳ x
       rw [← Scheme.Hom.comp_apply, hwx]
     obtain ⟨q, rfl⟩ := hw'
-    haveI : IsPreimmersion (pullback.fst π' h) := inferInstance
-    haveI : Flat (pullback.fst π' h) := inferInstance
-    haveI := isIso_stalkMap_of_flat_of_isPreimmersion (pullback.fst π' h) q
+    have : IsPreimmersion (pullback.fst π' h) := inferInstance
+    have : Flat (pullback.fst π' h) := inferInstance
+    have := isIso_stalkMap_of_flat_of_isPreimmersion (pullback.fst π' h) q
     rw [← mem_nonRegularLocus_iff_of_isIso] at hw
     apply hw
-    haveI : IsIso (e.hom.stalkMap q) := inferInstance
+    have : IsIso (e.hom.stalkMap q) := inferInstance
     exact isRegularLocalRing_of_isIso e.hom q (hregS _)
   · exact (π' ≫ π).isClosedMap _ hsingcl
 

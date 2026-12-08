@@ -515,8 +515,8 @@ theorem exists_isUnitIn_coeff_expansion_of_ne_zero (hB : SubalgebraSpecPropertie
   classical
   obtain ⟨Lc, a, hdet⟩ := hsub
   have hr := numMonomials_eq_zero_of_one_mem Lc h1
-  haveI : Finite W.σ := W.fin
-  haveI : Fintype W.σ := Fintype.ofFinite _
+  have : Finite W.σ := W.fin
+  have : Fintype W.σ := Fintype.ofFinite _
   let φ0 : S → MvPowerSeries W.σ S := fun s d => ⟨coeff d (W.τ s), hk s s.2 d⟩
   have hmap : ∀ s : S, MvPowerSeries.map (algebraMap S K) (φ0 s) = τh s := by
     intro s; ext d; rw [coeff_map, hτh]; rfl
@@ -586,8 +586,8 @@ theorem gaussPointSupportEqTop (k : Type u) [Field k] : GaussPointSupportEqTop k
   obtain ⟨l', rfl, h2⟩ := hl
   have hSpt := isPoint_of_mem_of_isNormalSeparatedVariety A.F.var hwX
   obtain ⟨hSloc, -, -, hSnoeth, -⟩ := hB.pt hSpt
-  letI : IsLocalRing w.R := hB.loc_iff.1 hSloc
-  haveI : IsNoetherianRing w.R := hSnoeth
+  let : IsLocalRing w.R := hB.loc_iff.1 hSloc
+  have : IsNoetherianRing w.R := hSnoeth
   have h1pull : (1 : A.K) ∈ pullback A.F.X A.F.π w.R :=
     Submodule.subset_span ⟨w.R, hwX, ⟨le_rfl, subset_rfl⟩, h1π⟩
   have hlamU : IsUnitIn w.R lam := by

@@ -40,8 +40,8 @@ theorem exists_isFiberSystem_restrictToFiber [CharP k p] (hVC : Desingularizatio
       simp only [Set.mem_ofPred_eq] at this
       exact absurd this (by simp [e]; omega)
   obtain ⟨l, tb, htb, hpb⟩ := hrel
-  haveI : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
-  haveI : CharP P p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k P
+  have : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
+  have : CharP P p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k P
   have hτ := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.isPBasis_char_of_isPBasis p hpb
   have htbot : ∀ i, tb i ∈ (⊥ : IntermediateField k L) := fun i => by
     have : tb i ∈ IntermediateField.adjoin k (Set.range tb) := IntermediateField.subset_adjoin k _ ⟨i, rfl⟩
@@ -82,7 +82,7 @@ theorem exists_isFiberSystem_restrictToFiber [CharP k p] (hVC : Desingularizatio
   refine ⟨⟨hΨc, fun h I => ?_, hcst⟩, het, ?_⟩
   · rw [hΨ, coeff_killCompl]; exact hVC.contr h _
   · intro Q _ _ _ i hi σ' _ Ψ' hctr
-    haveI : CharP Q p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k Q
+    have : CharP Q p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k Q
     obtain ⟨ρ, hρ1, hρ⟩ := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.exists_subst_eq_of_isPBasis p Ψ η hΨc y het _ hτ Q i Ψ'
       (fun h => hctr.const h)
       (fun z => by

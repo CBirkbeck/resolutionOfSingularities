@@ -60,7 +60,7 @@ theorem coord_mem_homogeneousPiece (i : Fin n) : C.coord i ∈ homogeneousPiece 
   rw [mem_weightPiece_iff, quotientCoaction_mk, liftCoaction_coord]
 
 theorem exists_homogeneousPiece_lift {l : G} {a : R} (ha : a ∈ 𝒜 l) : ∃ s ∈ homogeneousPiece H l, Ideal.Quotient.mk _ s = E.ι a := by
-  haveI := C.noeth
+  have := C.noeth
   obtain ⟨s0, hs0⟩ := Ideal.Quotient.mk_surjective (E.ι a)
   obtain ⟨s, hs, hN⟩ := exists_mem_homogeneousPiece_mk_eq_coeff H l s0
   refine ⟨s, hs, ?_⟩

@@ -28,7 +28,7 @@ lemma sumElim_id_finZeroElim_injective : Function.Injective (Sum.elim id Fin.eli
 omit [IsUltrametricDist Q] in
 lemma coeff_embDomain_sumFinZeroToFin (F : MvPowerSeries (Fin n ⊕ Fin 0) Q) (K : Fin n ⊕ Fin 0 →₀ ℕ) :
     coeff (Finsupp.embDomain ⟨_, sumElim_id_finZeroElim_injective⟩ K) (sumFinZeroToFin F) = coeff K F := by
-  haveI : Filter.TendstoCofinite (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n) :=
+  have : Filter.TendstoCofinite (Sum.elim id Fin.elim0 : Fin n ⊕ Fin 0 → Fin n) :=
     ⟨sumElim_id_finZeroElim_injective.tendsto_cofinite⟩
   rw [sumFinZeroToFin, sumElim_X_finZeroElim_eq_X_comp, ← rename_eq_subst]
   exact coeff_embDomain_rename ⟨_, sumElim_id_finZeroElim_injective⟩ F K

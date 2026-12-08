@@ -98,7 +98,7 @@ theorem isHenselianMap_comp (h : IsHenselianMap g g' J J' κ κ' Ξ) (h' : IsHen
 
 omit [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F] in
 theorem isGround_map [Nontrivial B] (φ : B' →+* B) (hg : IsGround g') : IsGround (g'.map φ) := by
-  letI : Field g' := hg.1.toField
+  let : Field g' := hg.1.toField
   have hi : Function.Injective (φ.restrict g' (g'.map φ) fun x hx => ⟨x, hx, rfl⟩) := RingHom.injective _
   refine RingEquivTransfer.of_ringEquiv (RingEquiv.ofBijective _ ⟨hi, ?_⟩) hg
   rintro ⟨_, x, hx, rfl⟩
@@ -115,7 +115,7 @@ theorem isHenselianMap_comp_ringHom (φ : B' →+* B) (hJ : ∀ b ∈ J', φ b �
     exact ⟨c', by rw [RingHom.comp_apply, hc']⟩
   · by_cases hJt : J = ⊤
     · exact Or.inl hJt
-    haveI : Nontrivial B := by
+    have : Nontrivial B := by
       by_contra hn
       rw [not_nontrivial_iff_subsingleton] at hn
       exact hJt (Subsingleton.elim _ _)

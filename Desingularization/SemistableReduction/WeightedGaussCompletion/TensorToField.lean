@@ -140,8 +140,8 @@ lemma coe_algebraMap_subringAlgebra (r : R) : ((@algebraMap R L _ _ (subringAlge
 
 lemma isFractionRing_subringAlgebra (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b ∈ R, z = a / b) :
     @IsFractionRing R _ L _ (subringAlgebra R L hRL) := by
-  letI := subringAlgebra R L hRL
-  haveI : FaithfulSMul R L := by
+  let := subringAlgebra R L hRL
+  have : FaithfulSMul R L := by
     rw [faithfulSMul_iff_algebraMap_injective]
     intro x y hxy
     apply Subtype.ext
@@ -158,8 +158,8 @@ noncomputable def fractionFieldAutHom (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b �
 
 lemma fractionFieldAutHom_apply_coe (hfrac : ∀ z ∈ L, ∃ a ∈ R, ∃ b ∈ R, z = a / b) (f : R ≃+* R) (r : R) :
     ((fractionFieldAutHom R L hRL hfrac f ⟨r.1, hRL r.1 r.2⟩ : L) : F) = (f r : F) := by
-  letI := subringAlgebra R L hRL
-  haveI := isFractionRing_subringAlgebra R L hRL hfrac
+  let := subringAlgebra R L hRL
+  have := isFractionRing_subringAlgebra R L hRL hfrac
   have e : (⟨r.1, hRL r.1 r.2⟩ : L) = algebraMap R L r := rfl
   rw [e]
   change ((IsFractionRing.ringEquivOfRingEquiv f (algebraMap R L r) : L) : F) = _

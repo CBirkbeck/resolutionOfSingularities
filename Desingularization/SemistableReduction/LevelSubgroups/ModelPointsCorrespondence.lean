@@ -27,7 +27,7 @@ theorem modelPointsCorrespondence_of_existsVirtualCoordinates (hD0 : ExistsVirtu
     (hiso : ∀ g, ‖η g‖ = v g) (hP : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hj : j ≤ n) (ht : IsSeparatingTranscendenceBasis k t) (S : PowerSeriesModel p η t j) :
     ModelPointsCorrespondence S := by
   have hEssFiniteType : Algebra.EssFiniteType k K := hV.1
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨x, hx, -⟩ := FiberBlockHomogeneity.exists_isSeparatingTranscendenceBasis_of_pow_mem (p := p) hj ht S.M S.a S.pow_mem
     (fun m => S.base_mem ⟨Fin.castLE hj m, m.2⟩)
   set w : Valuation S.M ℝ≥0 := v.comap (algebraMap S.M K) with hw
@@ -124,7 +124,7 @@ theorem exists_triangularAut_map_embedding_eq (hTC : StatesDifferByTriangularAut
       ∀ h : S.M, map (g : P →+* P) (S.Φ h) = subst τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) (S.Φ h)) := by
   obtain ⟨-, h2⟩ := hTC K P v η hV hT hiso n t j hj hP ht
   obtain ⟨Q, S1, hM, -, hQ, hΦ1⟩ := h2 S a ha
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hQg : Q = (g : P →ₐ[k] P).comp η := by
     apply AlgHom.ext; intro x
     have e1 : Q (x ^ p ^ S.a) = g (η (x ^ p ^ S.a)) := by

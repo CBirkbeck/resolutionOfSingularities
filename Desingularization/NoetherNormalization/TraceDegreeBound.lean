@@ -17,7 +17,7 @@ lemma exists_trace_totalDegree_le {N : ℕ} {y : L} (hy : IsWeightedIntegral (κ
   have hinj : Function.Injective (algebraMap (MvPolynomial (Fin m) κ) L) := by
     rw [IsScalarTower.algebraMap_eq (MvPolynomial (Fin m) κ) K L]
     exact (algebraMap K L).injective.comp (IsFractionRing.injective _ K)
-  haveI : Module.IsTorsionFree (MvPolynomial (Fin m) κ) L :=
+  have : Module.IsTorsionFree (MvPolynomial (Fin m) κ) L :=
     Module.isTorsionFree_iff_algebraMap_injective.2 hinj
   obtain ⟨Q', hQ'⟩ := minpoly.isIntegrallyClosed_dvd hint hP
   have hmon := minpoly.monic hint

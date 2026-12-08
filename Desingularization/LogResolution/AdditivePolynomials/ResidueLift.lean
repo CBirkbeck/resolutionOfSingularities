@@ -22,7 +22,7 @@ theorem exists_baseField_lift_residue_eq_one {d : ℕ} (w : Fin d → S.BaseComb
     · simp only [W', Fin.cons_succ]; exact hw1 i
   set g : Fin (d + 1) → Desingularization.NonarchimedeanAnalysis.NormResidueField P := fun j => residue (W' j).value with hg
   set V : Submodule κ (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Submodule.span κ (Set.range g)
-  haveI : FiniteDimensional κ V := FiniteDimensional.span_of_finite κ (Set.finite_range g)
+  have : FiniteDimensional κ V := FiniteDimensional.span_of_finite κ (Set.finite_range g)
   set b := Module.Basis.ofVectorSpace κ V
   set e := Fintype.equivFin (Module.Basis.ofVectorSpaceIndex κ V)
   set N := Fintype.card (Module.Basis.ofVectorSpaceIndex κ V)

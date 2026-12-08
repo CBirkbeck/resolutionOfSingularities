@@ -33,7 +33,7 @@ theorem isConnectedTensorSpectrum_of_sphericallyComplete {p : ℕ} (hOne : ConnA
     [NormedAlgebra C S] [IsScalarTower C Ĉ S] (hCĈ : IsConnectedTensorSpectrum C Ĉ) (hB : IsCompleteAlgClosedBase p Ĉ)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Ĉ) (b : S) :
     letI := normedAlgebraIntermediateFieldOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b}); IsConnectedTensorSpectrum C (relativeAlgebraicClosure Ĉ S {b}) := by
-  letI := normedAlgebraIntermediateFieldOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
+  let := normedAlgebraIntermediateFieldOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
   exact isConnectedTensorSpectrum_trans hCĈ (hOne Ĉ (relativeAlgebraicClosure Ĉ S {b}) ⟨b, mem_relativeAlgebraicClosure_singleton_self b⟩ hB (Or.inl hsph) (isAlgebraic_adjoin_singleton_relativeAlgebraicClosure b))
 
 omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in

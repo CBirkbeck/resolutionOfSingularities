@@ -62,16 +62,16 @@ theorem DescentHypotheses.card_derivations_le_numFreeParams_add_numResidueLifts 
   set p := ringExpChar K with hpdef
   have hpk : 1 < ringExpChar k := Desingularization.LogResolution.FFiniteCharPos.pos
   have hKk : ringExpChar K = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k K
-  haveI hfp : Fact p.Prime := ⟨by rw [hpdef, hKk]; exact (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
-  haveI : CharP k p := by rw [hpdef, hKk]; exact (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
-  haveI : CharP z p := charP_of_injective_algebraMap (algebraMap k z).injective p
-  haveI : CharP (ResidueField z) p := charP_quotient_of_le_maximalIdeal p (maximalIdeal z) le_rfl
+  have hfp : Fact p.Prime := ⟨by rw [hpdef, hKk]; exact (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
+  have : CharP k p := by rw [hpdef, hKk]; exact (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
+  have : CharP z p := charP_of_injective_algebraMap (algebraMap k z).injective p
+  have : CharP (ResidueField z) p := charP_quotient_of_le_maximalIdeal p (maximalIdeal z) le_rfl
   have : IsDomain (MvPowerSeries σ (ResidueField z)) := NoZeroDivisors.to_isDomain _
-  haveI : CharP (MvPowerSeries σ (ResidueField z)) p :=
+  have : CharP (MvPowerSeries σ (ResidueField z)) p :=
     charP_of_injective_algebraMap (algebraMap (ResidueField z) (MvPowerSeries σ (ResidueField z))).injective p
   let L := FractionRing (MvPowerSeries σ (ResidueField z))
   have hιinj : Function.Injective (algebraMap (MvPowerSeries σ (ResidueField z)) L) := IsFractionRing.injective _ _
-  haveI : CharP L p := charP_of_injective_algebraMap hιinj p
+  have : CharP L p := charP_of_injective_algebraMap hιinj p
   let ι : MvPowerSeries σ (ResidueField z) →+* L := algebraMap _ L
   let Φ : z →+* L := ι.comp (residueCoeffAlgHom (σ := σ) H.keep).toRingHom
   have hres0 : ∀ x : z, (x : K) ∈ nonUnitsIn z → residue z x = 0 := fun x hx => by

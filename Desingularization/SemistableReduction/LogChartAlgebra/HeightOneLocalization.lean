@@ -17,7 +17,7 @@ theorem isDiscreteValuationRing_localization_of_height_le_one {R : Subalgebra k 
     (h0 : P ≠ ⊥) : IsDiscreteValuationRing (Desingularization.LogRegularModels.localizationAt R P) := by
   obtain ⟨hL, -, -, hN, -, hIC, -⟩ := Localizations.isLocal_isNormal_essFiniteType_of_isPoint (isPoint_localization hR P)
   have : IsLocalRing (Desingularization.LogRegularModels.localizationAt R P) := Localizations.isLocalSubalgebra_iff_isLocalRing.1 hL
-  letI : Algebra R (Desingularization.LogRegularModels.localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
+  let : Algebra R (Desingularization.LogRegularModels.localizationAt R P) := (Subalgebra.inclusion (le_localizationAt R P)).toRingHom.toAlgebra
   have : IsLocalization.AtPrime (Desingularization.LogRegularModels.localizationAt R P) P := Localizations.isLocalizationAtPrime_localizationAt hP (le_localizationAt R P)
   have hdim := IsLocalization.AtPrime.ringKrullDim_eq_height P (Desingularization.LogRegularModels.localizationAt R P)
   have : Ring.KrullDimLE 1 (Desingularization.LogRegularModels.localizationAt R P) := by

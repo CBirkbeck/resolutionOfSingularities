@@ -50,7 +50,7 @@ theorem nonempty_gradedRing_map_weightedLimitSubgroup (hc3 : ∀ (M : ℕ) (z : 
     (hinj : ∀ (M : ℕ) (y : MvPolynomial (Fin nB) S), eval₂Hom ι₁ bv y ∈ (I.map ι₁) ^ M → y ∈ (I.map C) ^ M) (M : ℕ) :
     Nonempty (GradedRing (fun l => (weightedLimitSubgroup 𝒢 ι₁ bv w l).map (Ideal.Quotient.mk ((I.map ι₁) ^ M)).toAddMonoidHom)) := by
   classical
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   set q := Ideal.Quotient.mk ((I.map ι₁) ^ M) with hq
   let T := S₁ ⧸ (I.map ι₁) ^ M
   let jM : S ⧸ I ^ M →+* T := Ideal.quotientMap _ ι₁ (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)

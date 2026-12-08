@@ -117,7 +117,7 @@ theorem isLocalization_laurentSubalgebra (A : Subalgebra k K) (πB : A) {l : ℕ
     (hv : AlgebraicIndependent K v) :
     let _ := (evalToLaurentSubalgebra A πB v).toAlgebra
     IsLocalization (Submonoid.powers (constMulProdX A πB l)) (laurentSubalgebra A πB v) := by
-  letI := (evalToLaurentSubalgebra A πB v).toAlgebra
+  let := (evalToLaurentSubalgebra A πB v).toAlgebra
   have hv0 : ∀ i, v i ≠ 0 := fun i => hv.ne_zero i
   have hπ' : algebraMap K K' (πB : K) ≠ 0 := (map_ne_zero_iff _ (algebraMap K K').injective).mpr hπ
   have hU : IsUnit (evalToLaurentSubalgebra A πB v (constMulProdX A πB l)) := by

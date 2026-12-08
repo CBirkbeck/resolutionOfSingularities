@@ -17,17 +17,17 @@ theorem exists_connected_intermediateField_of_isTypeFour (hAm : Desingularizatio
     ∃ H : IntermediateField C S, T ∈ H ∧ (∀ x ∈ s, x ∈ H) ∧
       ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],
         IsConnected (tensorSpectrum C H N') := by
-  letI : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
-  letI : Algebra (ZMod p) S := ZMod.algebra S p
-  letI : Algebra (ZMod p) C := ZMod.algebra C p
+  let : CharP S p := charP_of_injective_algebraMap (algebraMap C S).injective p
+  let : Algebra (ZMod p) S := ZMod.algebra S p
+  let : Algebra (ZMod p) C := ZMod.algebra C p
   set k := algebraicClosure (ZMod p) S
-  haveI : Desingularization.PerfectBaseField k := @Desingularization.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed k _ (IsAlgClosure.isAlgClosed (ZMod p))
-  haveI : CharP k p := (algebraMap k S).charP (algebraMap k S).injective p
+  have : Desingularization.PerfectBaseField k := @Desingularization.PerfectBaseField.instPerfectBaseFieldOfIsAlgClosed k _ (IsAlgClosure.isAlgClosed (ZMod p))
+  have : CharP k p := (algebraMap k S).charP (algebraMap k S).injective p
   set w : Valuation S ℝ≥0 := NormedField.valuation
   have hw : IsTrivialOn k S w := isTrivialOn_algebraicClosure_zmod (p := p)
   have hTow : SeparableExtensionTypeFourHenselization k S w := separableExtensionTypeFourHenselization hw (HenselizationAndApproximation.henselizationHasIsometricConjugates p hw) (HenselizationAndApproximation.isometricConjugatesHenselianUp hw)
     (HenselizationAndApproximation.typeFourPointProperties hw) (containsArtinSchreierExtension_of_isTrivialOn hw) (HenselizationAndApproximation.artinSchreierTypeFourPoint p hw)
-  haveI hC' : IsAlgClosed (rangeIntermediateField p C S) := isAlgClosed_rangeIntermediateField
+  have hC' : IsAlgClosed (rangeIntermediateField p C S) := isAlgClosed_rangeIntermediateField
   set L := rangeIntermediateField p C S ⊔ IntermediateField.adjoin k {T}
   set F := HenselizationField.henselizationField w L
   have hLF : ∀ y ∈ L, y ∈ F := fun y hy => HenselizationField.self_subset_henselization w L hy
@@ -58,7 +58,7 @@ theorem exists_connected_intermediateField_of_isTypeFour (hAm : Desingularizatio
     have h1 : IsAlgebraic C T₁ := by
       obtain ⟨P, hP, e⟩ := halg
       exact ⟨P, hP, by rw [← hval, e]; rfl⟩
-    haveI : Algebra.IsAlgebraic C (IntermediateField.adjoin C {T₁}) :=
+    have : Algebra.IsAlgebraic C (IntermediateField.adjoin C {T₁}) :=
       isAlgebraic_adjoin_simple h1.isIntegral
     have hbot := IntermediateField.eq_bot_of_isAlgClosed_of_isAlgebraic
       (IntermediateField.adjoin C {T₁})

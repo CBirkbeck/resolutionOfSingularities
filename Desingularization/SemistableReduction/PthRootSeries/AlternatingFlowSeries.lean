@@ -28,7 +28,7 @@ theorem eq_C_of_eq_C_on_pBasis {p : ℕ} [Fact p.Prime] [CharP Q p] {F : Type u}
     (hu : ∀ x : F, ∃ a : (σ → Fin p) → F, x = ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p)
     (hfix : ∀ m, φ (u m) = C (ι (u m))) (x : F) : φ x = C (ι x) := by
   classical
-  haveI := charP_mvPowerSeries (σ := τ) (Q := Q) p
+  have := charP_mvPowerSeries (σ := τ) (Q := Q) p
   have key : ∀ N : ℕ, ∀ x : F, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (φ x - C (ι x)) := by
     intro N
     induction N with

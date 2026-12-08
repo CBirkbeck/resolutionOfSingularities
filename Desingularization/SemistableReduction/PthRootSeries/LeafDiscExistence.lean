@@ -8,8 +8,8 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem leafDiscExists_of_universalSolution_of_towerProperties {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hA : ArtinSchreierUniversalSolutionRecentred k p) (hTL : TowerProperties.{u} p) : LeafDiscExists k p := by
   intro j P _ _ _ T β β' i lam U hP hlam hββ hJ hFO _ hU hline
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
   have hp : 0 < p := (Fact.out : p.Prime).pos
   have hβ' : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β' m) := fun m => (hββ m).1
   have hββ' : ∀ m, β m = subst (T.levelCoords p T.r) (β' m) := fun m => (hββ m).2

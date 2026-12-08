@@ -201,7 +201,7 @@ theorem comp_taylorSubConst_taylor_toGaussField (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1
     rw [mul_comm]
     exact mul_le_mul_of_nonneg_left
       (pow_le_pow_of_le_one hρ0 hρ1.le (Nat.lt_pow_self hp.out.one_lt).le) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
-  letI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p :=
+  let : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) p :=
     charP_of_injective_algebraMap (algebraMap G.E (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E)).injective p
   have sN : ∀ N (g : G.O), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (p ^ N) (A g - B g) := by
     intro N

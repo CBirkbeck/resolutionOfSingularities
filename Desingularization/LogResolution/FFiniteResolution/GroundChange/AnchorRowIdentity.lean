@@ -126,8 +126,8 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
     (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hFB : Desingularization.NonarchimedeanAnalysis.OrthoPBasisPreservedBySeparableAdjoin.{u} p) : SeparatedOfSeparatedAtOne k p := by
   intro j P _ _ _ G β hH An m₀ r M b hFr hWin _hRel hSep1
   have hbig := hH.big
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hbig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have hon := hbig.onto
   have hM : M.det ≠ 0 := det_ne_zero_of_isFramed hFr
   obtain ⟨a₀, C₀, t₀, hC₀, ht₀, hW⟩ := hWin
@@ -149,17 +149,17 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   rcases Nat.eq_zero_or_pos j with hj0 | hj0
   · subst hj0
     exact hne (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.eq_of_norm_sub_le_of_eq_on_basis G.opb T₂ T₁ (fun x => (hT₂ x).le) hd0 hd hPart.2 (fun m => m.elim0)).symm
-  haveI : Nonempty (Fin j) := ⟨⟨0, hj0⟩⟩
+  have : Nonempty (Fin j) := ⟨⟨0, hj0⟩⟩
   have h12 : Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.IsAdmissiblePair G β M b s T₁ T₂ :=
     ⟨hPart.1, ⟨d, hd0, hd, hPart.2⟩, hb, hasPowerBoundedTransition_of_isFramed (s := s) hFr hPart.1 hDl le_rfl hs1.le⟩
   obtain ⟨Q, _, _, _, ξ, g, τ, hQ, hξ, -⟩ := hH.gen
-  haveI : IsAlgClosed Q := hQ.ac
-  haveI : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.completeSpace_of_sphericallyComplete hQ.sph
+  have : IsAlgClosed Q := hQ.ac
+  have : CompleteSpace Q := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.completeSpace_of_sphericallyComplete hQ.sph
   have hAdmissiblePairClosed : ∀ L : Subfield Q, IsClosed (L : Set Q) → ∀ A B : G.E →+* L, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.IsAdmissiblePair G β M b s A B →
       Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun m => A (G.ψ (G.u m))) → Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun m => B (G.ψ (G.u m))) → A = B := by
     intro L hcl A B hAB hoA hoB
-    haveI : CompleteSpace L := hcl.completeSpace_coe
-    haveI : CharP L p := charP_of_injective_ringHom A.injective p
+    have : CompleteSpace L := hcl.completeSpace_coe
+    have : CharP L p := charP_of_injective_ringHom A.injective p
     have hDl1 : Desingularization.NonarchimedeanAnalysis.Polydisc.MatrixDistanceLE G M A B (Real.exp (C₀ * 0)) :=
       hW L A B 0 hAB.1 (isAnchorLinked_of_isAdmissiblePair An hAB) hAB.2.2.1 le_rfl
         (fun T hT x => by
@@ -180,14 +180,14 @@ theorem separatedOfSeparatedAtOne_of_finiteSeparableCommonZeros {k : Type u} [Fi
   obtain ⟨π₀, hπ₀, -⟩ := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.exists_norm_eq_embedding_algebraMap (G := G) hon hρ₀pos.le
   have hπ0 : 0 < ‖π₀‖ := by rw [hπ₀]; exact hρ₀pos
   have hπ1 : ‖π₀‖ < 1 := by rw [hπ₀]; exact hρ₀1
-  letI nnf : NontriviallyNormedField G.E :=
+  let nnf : NontriviallyNormedField G.E :=
     NontriviallyNormedField.ofNormNeOne ⟨π₀, norm_pos_iff.mp hπ0, hπ1.ne⟩
   have hβ21 : ∀ i, T₂ (G.ψ (β i)) = T₁ (G.ψ (β i)) := fun i => (hPart.1.2.2 i).symm
   have hzz := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.zero_differenceSystem_of_close β hT₁ π₀ hπ0 T₂ (fun x => (hT₂ x).le) hd0 hd hPart.2 hβ21
     (fun m => by rw [hπ₀]; exact Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.norm_sub_le_pBasisDist T₁ T₂ m)
   set z : Fin j → H := fun m => (T₂ (G.ψ (G.u m)) - T₁ (G.ψ (G.u m))) / T₁ π₀ with hz
   have hsep := (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.zeros_differenceSystem_finite_and_isSeparable β hT₁ hFZ hH.jc π₀ hπ0 hπ1).2 z hzz.1 hzz.2
-  letI : Algebra G.E H := T₁.toAlgebra
+  let : Algebra G.E H := T₁.toAlgebra
   have hint : ∀ m, IsIntegral G.E (z m) := fun m => (hsep m).isIntegral
   obtain ⟨hcl, -⟩ := Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.isClosed_and_isIntegral_subfieldAdjoin T₁ hT₁ z hint
   have hT₁π : T₁ π₀ ≠ 0 := by rw [← norm_pos_iff, hT₁]; exact hπ0

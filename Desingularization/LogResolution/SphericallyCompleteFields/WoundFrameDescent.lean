@@ -30,7 +30,7 @@ theorem woundFrameDescentImmediate_of_characterSplits {p : ℕ} [Fact p.Prime] (
     (Filter.hyperfilter_le_cofinite.trans Nat.cofinite_eq_atTop.le) (Filter.mem_atTop K)
   obtain ⟨KM, nfM, umM, RM, πM, hsurj, hmem, hlim⟩ := rescaledUltralimitExists (fun _ : ℕ => M) t U htpos
   let hcM : ScaledUltralimitData (fun _ => M) t U KM RM πM := ⟨hmem, hlim, htpos, ht0, hsurj⟩
-  letI : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
+  let : Algebra (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM := (residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl)).toAlgebra
   have halgM : ∀ k, algebraMap (Desingularization.NonarchimedeanAnalysis.NormResidueField M) KM k =
       residueFieldHom hcM (fun _ => RingHom.id M) (fun _ _ => rfl) k := fun k => rfl
   choose Ms hMs using fun n => happ (Real.exp (t n))

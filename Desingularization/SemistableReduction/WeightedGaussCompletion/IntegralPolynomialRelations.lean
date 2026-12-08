@@ -33,7 +33,7 @@ theorem exists_integral_mvPolynomials_norm_coeff_le :
       ∀ (G : MvPolynomial (Fin (n - j)) Y.T.K') β, ‖G.coeff β‖ ≤
         ‖MvPolynomial.eval₂ Y.T.K'.subtype (fun l => MvPolynomial.eval₂ Y.T.K'.subtype
           (fun a => ∑ l', (Δ.Fr.M a l' : P) * η (F.h (Fin.cast Δ.em l'))) (Yp l)) G‖ := by
-  haveI : CompleteSpace P := Desingularization.SemistableReduction.AnalyticFrames.GaussPointCardinality.completeSpace_of_sphericallyComplete Y.T.big.sph
+  have : CompleteSpace P := Desingularization.SemistableReduction.AnalyticFrames.GaussPointCardinality.completeSpace_of_sphericallyComplete Y.T.big.sph
   obtain ⟨ys, hys1, hys2⟩ := Y.T.indep
   choose W hWc hW using fun l => exists_taylorSubst_eq_of_mem_span Y (hys1 l).1
   have hW1 : ∀ l, ‖(W l : P)‖ ≤ 1 := by

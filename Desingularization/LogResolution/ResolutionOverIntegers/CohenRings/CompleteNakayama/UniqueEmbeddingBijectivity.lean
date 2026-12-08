@@ -40,7 +40,7 @@ theorem isLocalization_fractionField :
 include A in
 omit [FaithfulSMul A A'] in
 theorem finite_fractionField [Module.Finite A A'] : Module.Finite K' L' := by
-  haveI := isLocalization_fractionField (A := A) (A' := A') (K' := K') (L' := L')
+  have := isLocalization_fractionField (A := A) (A' := A') (K' := K') (L' := L')
   exact Module.Finite.of_isLocalization A A' (nonZeroDivisors A)
 
 section
@@ -105,8 +105,8 @@ open IsLocalRing Desingularization.LogResolution.ExistenceOfResolution.CohenRing
 
 theorem bijective_of_finite_separable_uniqueEmbedding : BijectiveOfFiniteSeparableUniqueEmbedding.{u} := by
   intro A A' K' L' C _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ VC hA hm huniq
-  haveI : Algebra.IsIntegral A A' := inferInstance
-  haveI : FiniteDimensional K' L' := finite_fractionField (A := A) (A' := A')
+  have : Algebra.IsIntegral A A' := inferInstance
+  have : FiniteDimensional K' L' := finite_fractionField (A := A) (A' := A')
   have hsub : ∀ σ₁ σ₂ : L' →ₐ[K'] C, σ₁ = σ₂ := fun σ₁ σ₂ =>
     huniq σ₁ σ₂ (mem_valuationSubring VC hA σ₁) (fun b hb => valuation_lt_one_of_mem_maximalIdeal VC hA hm σ₁ b hb)
       (mem_valuationSubring VC hA σ₂) (fun b hb => valuation_lt_one_of_mem_maximalIdeal VC hA hm σ₂ b hb)

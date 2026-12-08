@@ -11,31 +11,31 @@ theorem mem_range_of_pow_mem (K : Type u) (L : Type v) [Field K] [CommRing L] [A
   rcases subsingleton_or_nontrivial L with hL | hL
   · exact ⟨0, Subsingleton.elim _ _⟩
   have hinj : Function.Injective (algebraMap K L) := (algebraMap K L).injective
-  haveI hcharL : CharP L p := (CharP.charP_iff_prime_eq_zero hp.out).2 hp0
+  have hcharL : CharP L p := (CharP.charP_iff_prime_eq_zero hp.out).2 hp0
   have hpK : (p : K) = 0 := by
     apply hinj
     rw [map_natCast, hp0, map_zero]
-  haveI : CharP K p := (CharP.charP_iff_prime_eq_zero hp.out).2 hpK
-  haveI : ExpChar K p := ExpChar.prime hp.out
+  have : CharP K p := (CharP.charP_iff_prime_eq_zero hp.out).2 hpK
+  have : ExpChar K p := ExpChar.prime hp.out
   obtain ⟨m, hm⟩ := Ideal.exists_maximal L
-  letI : Field (L ⧸ m) := Ideal.Quotient.field m
-  haveI : Algebra.EssFiniteType K (L ⧸ m) := Algebra.EssFiniteType.comp K L (L ⧸ m)
-  haveI : Algebra.IsSeparable K (L ⧸ m) := Algebra.FormallyUnramified.isSeparable K (L ⧸ m)
+  let : Field (L ⧸ m) := Ideal.Quotient.field m
+  have : Algebra.EssFiniteType K (L ⧸ m) := Algebra.EssFiniteType.comp K L (L ⧸ m)
+  have : Algebra.IsSeparable K (L ⧸ m) := Algebra.FormallyUnramified.isSeparable K (L ⧸ m)
   set y : L ⧸ m := Ideal.Quotient.mk m x with hy
   have hyp : y ^ p = algebraMap K (L ⧸ m) a := by
     rw [hy, ← map_pow, ← ha]
     rfl
-  haveI : IsPurelyInseparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) :=
+  have : IsPurelyInseparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) :=
     (IntermediateField.isPurelyInseparable_adjoin_simple_iff_pow_mem K (L ⧸ m) p).2
       ⟨1, ⟨a, by rw [pow_one, hyp]⟩⟩
-  haveI : Algebra.IsSeparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) := Algebra.isSeparable_tower_bot_of_isSeparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) (L ⧸ m)
+  have : Algebra.IsSeparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) := Algebra.isSeparable_tower_bot_of_isSeparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m))) (L ⧸ m)
   obtain ⟨c, hc⟩ := IsPurelyInseparable.surjective_algebraMap_of_isSeparable K (IntermediateField.adjoin K ({y} : Set (L ⧸ m)))
     ⟨y, IntermediateField.mem_adjoin_simple_self K y⟩
   have hcy : algebraMap K (L ⧸ m) c = y := congrArg Subtype.val hc
   have hcp : c ^ p = a := by
     apply (algebraMap K (L ⧸ m)).injective
     rw [map_pow, hcy, hyp]
-  haveI : IsReduced L := Algebra.FormallyUnramified.isReduced_of_field K L
+  have : IsReduced L := Algebra.FormallyUnramified.isReduced_of_field K L
   have hnil : (x - algebraMap K L c) ^ p = 0 := by
     rw [sub_pow_char, ← map_pow, hcp, ha, sub_self]
   have hz : x - algebraMap K L c = 0 := IsReduced.eq_zero _ ⟨p, hnil⟩
@@ -61,12 +61,12 @@ theorem algebraMap_surjective_of_pow_mem (A : Type u) (B : Type v) [CommRing A] 
       have : (1 : A) ∈ P := by rw [h]; exact Submodule.mem_top
       simpa [hP] using this
     have hPm : P = m := (hm.eq_of_le hPt hmP).symm
-    haveI : P.IsMaximal := hPm ▸ hm
-    letI : Field (A ⧸ P) := Ideal.Quotient.field P
-    haveI : Algebra.FormallyUnramified A (B ⧸ J) := Algebra.FormallyUnramified.quotient J
-    haveI : Algebra.FormallyUnramified (A ⧸ P) (B ⧸ J) :=
+    have : P.IsMaximal := hPm ▸ hm
+    let : Field (A ⧸ P) := Ideal.Quotient.field P
+    have : Algebra.FormallyUnramified A (B ⧸ J) := Algebra.FormallyUnramified.quotient J
+    have : Algebra.FormallyUnramified (A ⧸ P) (B ⧸ J) :=
       Algebra.FormallyUnramified.of_restrictScalars A (A ⧸ P) (B ⧸ J)
-    haveI : Module.Finite (A ⧸ P) (B ⧸ J) := Module.Finite.of_restrictScalars_finite A (A ⧸ P) (B ⧸ J)
+    have : Module.Finite (A ⧸ P) (B ⧸ J) := Module.Finite.of_restrictScalars_finite A (A ⧸ P) (B ⧸ J)
     have hp0' : (p : B ⧸ J) = 0 := by
       rw [← map_natCast (Ideal.Quotient.mk J), hp0, map_zero]
     obtain ⟨a', ha'⟩ := hall b

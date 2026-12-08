@@ -188,7 +188,7 @@ theorem normalCrossingsAtOfFamilyAt : NormalCrossingsAtOfFamilyAt.{u} := by
         Ideal.span {r (e i)} := fun i => by
     rw [← stalkIdeal_eq_map_germ _ U1' x hxU1]; exact hLi i
   have hgerm' : ∀ k, (X.presheaf.germ U1 x hxU1).hom (f k) = r k := fun k => hgerm k
-  letI : Algebra Γ(X, U1) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU1⟩
+  let : Algebra Γ(X, U1) (X.presheaf.stalk x) := TopCat.Presheaf.algebra_section_stalk X.presheaf ⟨x, hxU1⟩
   have := IsAffineOpen.isLocalization_stalk (show IsAffineOpen U1 from hU1) ⟨x, hxU1⟩
   have ham : ∀ a, algebraMap Γ(X, U1) (X.presheaf.stalk x) a = (X.presheaf.germ U1 x hxU1).hom a := fun a => rfl
   have hmap : ∀ I : Ideal Γ(X, U1), I.map (algebraMap Γ(X, U1) (X.presheaf.stalk x)) =

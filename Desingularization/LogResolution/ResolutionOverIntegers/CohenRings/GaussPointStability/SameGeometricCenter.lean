@@ -71,8 +71,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     obtain ⟨hP1, hQ1, -⟩ := hb1 b hb
     have hb0 : (b : K') ≠ 0 := IntegralClosureLocalization.coe_ne_zero_of_notMem hb
     have e : (u : K') / b * b = u := div_mul_cancel₀ _ hb0
-    haveI : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
-    haveI : IsDomain (UntiltRing V P.ξ) := (hCy P.ξ P.dist).2.1
+    have : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
+    have : IsDomain (UntiltRing V P.ξ) := (hCy P.ξ P.dist).2.1
     have NQ := hCy Q.ξ Q.dist
     have hmQ : Q.η ⟨_, hfQ⟩ * Q.η ⟨b, hQ.2.1 b.2⟩ = Q.η ⟨u, hQ.2.1 u.2⟩ := by
       rw [← map_mul]; congr 1; exact Subtype.ext e

@@ -76,7 +76,7 @@ theorem isIntegral_of_mem_adjoin_thetaInChart {C : MonomialChart w K} {θ : Ω} 
     (hg : g ∈ Algebra.adjoin k (insert (thetaInChart hstd) (Set.range (coordsInChart C)))) :
     letI : Algebra (MvPolynomial C.CoordinateIndex k) C.R := (MvPolynomial.aeval (coordsInChart C)).toRingHom.toAlgebra
     IsIntegral (MvPolynomial C.CoordinateIndex k) g := by
-  letI : Algebra (MvPolynomial C.CoordinateIndex k) C.R := (MvPolynomial.aeval (coordsInChart C)).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial C.CoordinateIndex k) C.R := (MvPolynomial.aeval (coordsInChart C)).toRingHom.toAlgebra
   induction hg using Algebra.adjoin_induction with
   | mem x hx =>
     rcases hx with rfl | ⟨j, rfl⟩
@@ -100,7 +100,7 @@ theorem mem_coordIdeal_of_map_coordsUpdateZero_eq_zero (hS : ChartHasMonicStanda
   classical
   obtain ⟨-, θ, G, hstd⟩ := hS K C
   obtain ⟨g, h', hg, -, h1, e⟩ := exists_mul_eq_mem_adjoin_thetaInChart hstd h
-  haveI hI : (coordIdeal C i).IsPrime := coordIdeal_isPrime hCP C i
+  have hI : (coordIdeal C i).IsPrime := coordIdeal_isPrime hCP C i
   have hQx : Q (coordsInChart C (Sum.inl i)) = 0 := by rw [hQ]; simp [coordsUpdateZero]
   have hQg : Q g = 0 := by rw [← e, map_mul, hh, zero_mul]
   have hh' : h' ∉ coordIdeal C i := by
@@ -117,12 +117,12 @@ theorem mem_coordIdeal_of_map_coordsUpdateZero_eq_zero (hS : ChartHasMonicStanda
     · exact H
     · exact absurd H hh'
   by_contra hgI
-  letI : Algebra (MvPolynomial C.CoordinateIndex k) C.R := (MvPolynomial.aeval (coordsInChart C)).toRingHom.toAlgebra
+  let : Algebra (MvPolynomial C.CoordinateIndex k) C.R := (MvPolynomial.aeval (coordsInChart C)).toRingHom.toAlgebra
   obtain ⟨P, hPm, hP⟩ := isIntegral_of_mem_adjoin_thetaInChart hstd hg
-  haveI : IsDomain (C.R ⧸ coordIdeal C i) := (Ideal.Quotient.isDomain_iff_prime _).2 hI
+  have : IsDomain (C.R ⧸ coordIdeal C i) := (Ideal.Quotient.isDomain_iff_prime _).2 hI
   set mk := Ideal.Quotient.mk (coordIdeal C i)
   set p : (C.R ⧸ coordIdeal C i)[X] := P.map (mk.comp (algebraMap (MvPolynomial C.CoordinateIndex k) C.R)) with hpdef
-  haveI : Nontrivial (C.R ⧸ coordIdeal C i) := Ideal.Quotient.nontrivial_iff.2 hI.ne_top
+  have : Nontrivial (C.R ⧸ coordIdeal C i) := Ideal.Quotient.nontrivial_iff.2 hI.ne_top
   have hp0 : p ≠ 0 := (hPm.map _).ne_zero
   have hpg : p.eval (mk g) = 0 := by
     rw [hpdef, Polynomial.eval_map, ← Polynomial.hom_eval₂, hP, map_zero]

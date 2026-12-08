@@ -18,7 +18,7 @@ theorem one_le_of_dimAddPDegreeEq {Λ K : Type u} [CommRing Λ] [Field K] [Algeb
     have hd : (0 : WithBot ℕ∞) ≤ (d : WithBot ℕ∞) := by exact_mod_cast Nat.zero_le d
     calc ringKrullDim R ≤ ringKrullDim R + d := le_add_of_nonneg_right hd
       _ = ((0 : ℕ) : WithBot ℕ∞) := hdim
-  haveI : Ring.KrullDimLE 0 R := (Ring.krullDimLE_iff).2 hR0
+  have : Ring.KrullDimLE 0 R := (Ring.krullDimLE_iff).2 hR0
   have hfield : IsField R := Ring.KrullDimLE.isField_of_isDomain
   have hne : (⟨m, hmR⟩ : R) ≠ 0 := fun h => hm (congrArg Subtype.val h)
   obtain ⟨b, hb⟩ := hfield.mul_inv_cancel hne

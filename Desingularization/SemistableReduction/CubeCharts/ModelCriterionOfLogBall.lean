@@ -105,7 +105,7 @@ theorem modelCriterionOfLogBall_of_rhoCriteria (k : Type u) [Field k] [Desingula
   obtain ⟨⟨g, hg, hqg⟩, -, hLS'⟩ := hFC.logSubmersiveTaylorSubstitution A.uniformizerIdeal y c τ₀ hyPt hπsub hπne hτ₀m hτ₀t S₀ q (fun f => rfl)
     hball.1 hqy hqrad
   obtain ⟨⟨g', hg', hτg'⟩, -⟩ := hLS' hLS
-  haveI : Finite S₀.σ := S₀.fin
+  have : Finite S₀.σ := S₀.fin
   set v := m₁ / m₂ with hvdef
   have hv0 : v ≠ 0 := div_ne_zero hm₁.2.1 hm₂.2.1
   have hyx : y ≤ x := hxy.1

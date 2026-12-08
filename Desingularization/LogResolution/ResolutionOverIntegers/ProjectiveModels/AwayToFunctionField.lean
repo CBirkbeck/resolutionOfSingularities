@@ -54,7 +54,7 @@ theorem fromSpecStalk_genericPoint_comp_eq_awayToFunctionField : Y.fromSpecStalk
 theorem exists_mul_awayToFunctionField_eq (β : Y.functionField) :
     ∃ a b, awayToFunctionField j i hi b ≠ 0 ∧ β * awayToFunctionField j i hi b = awayToFunctionField j i hi a := by
   have hU := (isAffineOpen_basicOpen_X i).preimage j
-  haveI : Nonempty (j ⁻¹ᵁ Proj.basicOpen (totalDegreeGrading R N) (MvPolynomial.X i)) := ⟨⟨_, hi⟩⟩
+  have : Nonempty (j ⁻¹ᵁ Proj.basicOpen (totalDegreeGrading R N) (MvPolynomial.X i)) := ⟨⟨_, hi⟩⟩
   have hfr := functionField_isFractionRing_of_isAffineOpen Y _ hU
   obtain ⟨⟨x, y⟩, hxy⟩ :=
     IsLocalization.surj (nonZeroDivisors Γ(Y, j ⁻¹ᵁ Proj.basicOpen (totalDegreeGrading R N) (MvPolynomial.X i))) β

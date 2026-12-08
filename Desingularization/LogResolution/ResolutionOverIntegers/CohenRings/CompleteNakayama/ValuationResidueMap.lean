@@ -71,8 +71,8 @@ theorem exists_untiltPoint_of_ringHom (V : PerfectCompleteValuation p O) {ξ : W
   have : IsDomain (UntiltRing V ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V ξ hd).2.1
   let q : Ideal R := RingHom.ker φ
   have hq : q.IsPrime := RingHom.ker_isPrime φ
-  letI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt R q
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt R q hq
+  let := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt R q
+  have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt R q hq
   have hu : ∀ y : q.primeCompl, IsUnit (φ y) := fun y =>
     isUnit_iff_ne_zero.2 (fun h => y.2 (RingHom.mem_ker.2 h))
   let ηR : localizationAt R q →+* UntiltField V ξ := IsLocalization.lift (M := q.primeCompl) hu

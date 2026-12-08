@@ -87,9 +87,9 @@ theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : Gr
       · exact hfsq h
       · exact hfTq h
     · exact hprodq h
-  haveI : Algebra.FiniteType Λ A1 := hA1ft
+  have : Algebra.FiniteType Λ A1 := hA1ft
   obtain ⟨m, hm, hqm, hF0m⟩ := exists_isMaximal_le_not_mem q hmq F0 hF0q
-  haveI := hm
+  have := hm
   set x := localizationAt A1 m with hxdef
   have hxA1 : x ∈ spec A1 := ⟨m, hm.isPrime, rfl⟩
   have hA1x : A1 ≤ x := (hb.spec_iff.1 hxA1).2.1

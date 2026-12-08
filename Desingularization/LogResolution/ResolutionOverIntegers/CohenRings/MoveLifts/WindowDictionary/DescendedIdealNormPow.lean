@@ -19,7 +19,7 @@ theorem existsDescendedIdealNormPow_of_liftedIdealNormBounds (p : ℕ) [Fact p.P
   have hCX := isCosupportedIn_liftIdeal hIΛ yy J hC
   obtain ⟨Mx, hPi⟩ := hFB O Vp red t KV F eqv V Tv r₀ om omD hstd yy J ⟨hI, hJinv, hC, hball⟩
   have hBall := hFC O Vp red t KV F eqv V Tv r₀ om omD hstd yy J ⟨hI, hJinv, hC, hball⟩
-  haveI : FaithfulSMul kb yy.tiltData.Kb :=
+  have : FaithfulSMul kb yy.tiltData.Kb :=
     (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap kb yy.tiltData.Kb).injective
   classical
   let G : UntiltPoint Vp Λ yy.tiltData.Kh t → ℝ := fun P => untiltIdealNorm yy.tiltData.T.F.X (liftIdeal yy J) P

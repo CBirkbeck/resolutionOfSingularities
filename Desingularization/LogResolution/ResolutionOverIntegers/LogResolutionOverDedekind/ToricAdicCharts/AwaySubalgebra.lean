@@ -52,7 +52,7 @@ theorem awayAlgebra_apply (A : Subalgebra Λ K) (f : K) (a : A) :
 
 theorem isLocalization_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) :
     @IsLocalization.Away A _ ⟨f, hf⟩ (away A f) _ (awayAlgebra A f) := by
-  letI := awayAlgebra A f
+  let := awayAlgebra A f
   refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, rfl⟩
     rw [map_pow]
@@ -71,8 +71,8 @@ theorem isLocalization_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f
 
 theorem isNoetherianRing_away {A : Subalgebra Λ K} {f : K} (hf : f ∈ A) (h0 : f ≠ 0) (hA : IsNoetherianRing A) :
     IsNoetherianRing (away A f) := by
-  letI := awayAlgebra A f
-  haveI := isLocalization_away hf h0
+  let := awayAlgebra A f
+  have := isLocalization_away hf h0
   exact IsLocalization.isNoetherianRing (Submonoid.powers (⟨f, hf⟩ : A)) (away A f) hA
 
 end

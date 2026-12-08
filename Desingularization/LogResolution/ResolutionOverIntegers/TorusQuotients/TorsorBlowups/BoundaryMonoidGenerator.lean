@@ -25,7 +25,7 @@ theorem exists_boundaryMonoid_generator_of_isPrincipalAt (hb : Desingularization
     (hP : IsPrincipalAt (pullToExtension (K' := K') X J) R) :
     ∃ g ∈ boundaryMonoid (pullback X π) (comapBase (K := K) R'),
       pullback X J (comapBase (K := K) R') = spanIn (comapBase (K := K) R') {g} := by
-  haveI : FaithfulSMul k K' := faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k K' := faithfulSMul_of_isScalarTower (K := K)
   have hDD : Dominates (comapBase (K := K) R') (comapBase (K := K) R) := dominates_comapBase hdom
   have hd1' : Dominates (comapBase (K := K) R') R1 := dominates_trans hDD hd1
   have hu : ∀ R2 ∈ X, Dominates (comapBase (K := K) R) R2 → R2 = R1 :=

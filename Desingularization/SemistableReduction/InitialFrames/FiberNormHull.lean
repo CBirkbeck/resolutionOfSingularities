@@ -11,7 +11,7 @@ theorem fiberNormEqHullSupNorm_of_fiberNormAtOrigin {k : Type u} [Field k] [Desi
     (κ : DiscQuotientKind) (hKj : FiberCombinationSupNormEqLevelHullNorm k p κ) (hRF : RestrictionIsometric k p) : FiberCombinationSupNormEqHullSupNorm k p κ := by
   intro K P _ _ _ _ _ v η n t s j hj hv hfr hsj Y E S' hBC r c h'
   classical
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have htj := (levelTaylorMapProperties (k := k) (p := p) κ K P v η n t s j hj hv hfr hsj Y).2.1
   obtain ⟨hK1, hK2, -⟩ := hKj K P v η n t s j hj hv hfr hsj Y E S' hBC
   obtain ⟨hR1, hR2, hFiberNormCond, -⟩ := hRF K P η n 0 j (n - j) Y.T hfr.vff.1

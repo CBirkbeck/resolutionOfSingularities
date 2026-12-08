@@ -44,7 +44,7 @@ noncomputable def includeSubalgebra : A →+* MonoidAlgebraTensor T hQ :=
   (Algebra.TensorProduct.includeRight (R := AddMonoidAlgebra ULiftInt.{u} Q) (A := AddMonoidAlgebra ULiftInt.{u} Q')).toRingHom
 
 theorem includeMonoidAlgebra_single_appendZero (q : Q) : includeMonoidAlgebra T hQ (AddMonoidAlgebra.single (appendZeroSubmonoidHom hQ q) 1) = includeSubalgebra T hQ (chartMonomialHom T (Multiplicative.ofAdd q)) := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
   show AddMonoidAlgebra.single (appendZeroSubmonoidHom hQ q) 1 ⊗ₜ (1 : A) = (1 : AddMonoidAlgebra ULiftInt.{u} Q') ⊗ₜ chartMonomialHom T (Multiplicative.ofAdd q)
   rw [← ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom_algebraMap_single (appendZeroSubmonoidHom hQ) q, ← monoidAlgebraLift_single (chartMonomialHom T) q, Algebra.algebraMap_eq_smul_one,
     ← RingHom.algebraMap_toAlgebra (monoidAlgebraLift (chartMonomialHom T)), Algebra.algebraMap_eq_smul_one (AddMonoidAlgebra.single q 1),
@@ -52,7 +52,7 @@ theorem includeMonoidAlgebra_single_appendZero (q : Q) : includeMonoidAlgebra T 
 
 theorem monoidAlgebraTensor_induction {P : MonoidAlgebraTensor T hQ → Prop} (h0 : P 0) (hm : ∀ m a, P (includeMonoidAlgebra T hQ m * includeSubalgebra T hQ a))
     (hadd : ∀ x y, P x → P y → P (x + y)) (x : MonoidAlgebraTensor T hQ) : P x := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
   induction x using TensorProduct.induction_on with
   | zero => exact h0
   | tmul m a =>
@@ -85,22 +85,22 @@ noncomputable def tensorLift {Y : Type*} [CommRing Y] (f1 : AddMonoidAlgebra ULi
 
 theorem tensorLift_includeMonoidAlgebra {Y : Type*} [CommRing Y] (f1 : AddMonoidAlgebra ULiftInt.{u} Q' →+* Y) (f2 : A →+* Y) (h) (m) :
     tensorLift T hQ f1 f2 h (includeMonoidAlgebra T hQ m) = f1 m := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
-  letI := (f2.comp (monoidAlgebraLift (chartMonomialHom T))).toAlgebra
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
+  let := (f2.comp (monoidAlgebraLift (chartMonomialHom T))).toAlgebra
   show (Algebra.TensorProduct.lift _ _ _) (m ⊗ₜ 1) = _
   rw [Algebra.TensorProduct.lift_tmul]; simp
 
 theorem tensorLift_includeSubalgebra {Y : Type*} [CommRing Y] (f1 : AddMonoidAlgebra ULiftInt.{u} Q' →+* Y) (f2 : A →+* Y) (h) (a) :
     tensorLift T hQ f1 f2 h (includeSubalgebra T hQ a) = f2 a := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
-  letI := (f2.comp (monoidAlgebraLift (chartMonomialHom T))).toAlgebra
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
+  let := (f2.comp (monoidAlgebraLift (chartMonomialHom T))).toAlgebra
   show (Algebra.TensorProduct.lift _ _ _) (1 ⊗ₜ a) = _
   rw [Algebra.TensorProduct.lift_tmul]; simp
 
 theorem includeMonoidAlgebra_algebraMap (x : AddMonoidAlgebra ULiftInt.{u} Q) :
     letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
     includeMonoidAlgebra T hQ (algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') x) = includeSubalgebra T hQ (monoidAlgebraLift (chartMonomialHom T) x) := by
-  letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); letI := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
+  let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
   show algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') x ⊗ₜ (1 : A) =
     (1 : AddMonoidAlgebra ULiftInt.{u} Q') ⊗ₜ monoidAlgebraLift (chartMonomialHom T) x
   rw [Algebra.algebraMap_eq_smul_one, ← RingHom.algebraMap_toAlgebra (monoidAlgebraLift (chartMonomialHom T)),
@@ -110,7 +110,7 @@ theorem monoidAlgebraLift_single_mem {G : Type*} [AddCommMonoid G] (B : Subalgeb
     (χ : Multiplicative G →* K') (g : G) (b : ULiftInt.{u}) (h : χ (Multiplicative.ofAdd g) ∈ B) :
     monoidAlgebraLift χ (AddMonoidAlgebra.single g b) ∈ B := by
   have e1 : monoidAlgebraLift χ (AddMonoidAlgebra.single g b) = ((b.down : ℤ) : K') * χ (Multiplicative.ofAdd g) := by
-    letI : Algebra ULiftInt.{u} K' := ((Int.castRingHom K').comp (ULift.ringEquiv.{0, u}).toRingHom).toAlgebra
+    let : Algebra ULiftInt.{u} K' := ((Int.castRingHom K').comp (ULift.ringEquiv.{0, u}).toRingHom).toAlgebra
     show (AddMonoidAlgebra.lift ULiftInt.{u} K' G χ) (AddMonoidAlgebra.single g b) = _
     rw [AddMonoidAlgebra.lift_single, Algebra.smul_def]; rfl
   rw [e1]
@@ -238,7 +238,7 @@ theorem hasMonomialDenominator_includeMonoidAlgebra (hq₀ : q₀ ∈ Q) (hD1 : 
   | zero => rw [map_zero]; exact hasMonomialDenominator_zero T hQ hq₀
   | add f g hf hg => rw [map_add]; exact hasMonomialDenominator_add T hQ hq₀ hf hg
   | single q b =>
-    letI := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
+    let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ)
     have e1 : (AddMonoidAlgebra.single q b : AddMonoidAlgebra ULiftInt.{u} Q') = AddMonoidAlgebra.single q 1 *
         algebraMap (AddMonoidAlgebra ULiftInt.{u} Q) (AddMonoidAlgebra ULiftInt.{u} Q') (AddMonoidAlgebra.single 0 b) := by
       show _ = AddMonoidAlgebra.single q 1 * AddMonoidAlgebra.mapDomain (appendZeroSubmonoidHom hQ) (AddMonoidAlgebra.single 0 b)

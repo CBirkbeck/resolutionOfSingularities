@@ -79,7 +79,7 @@ theorem valuation_constantCoeff_coeff_lt_one_of_vanishingLogCoordinates (V : Per
       rw [hJt, hν, h0, map_zero, zero_mul, add_zero, map_zero]
     · have hai : a i = 1 := by rw [ha]; exact ite_eq_right hi
       rw [hJt, map_add, map_mul, rescale_C, rescale_C, rescale_X_of_eq_one a i hai]
-  haveI := UntiltNormEstimates.isHausdorff_span_C_sup_ker_constantCoeff (σ := Fin n) (0 : IsLocalRing.ResidueField O)
+  have := UntiltNormEstimates.isHausdorff_span_C_sup_ker_constantCoeff (σ := Fin n) (0 : IsLocalRing.ResidueField O)
     (fun x hx => zero_dvd_iff.1 (Ideal.mem_span_singleton.1 (by simpa only [pow_one] using hx 1)))
   have hp0 : ((p : ℕ) : MvPowerSeries (Fin n) (IsLocalRing.ResidueField O)) = 0 := by
     rw [← map_natCast (MvPowerSeries.C (σ := Fin n) (R := IsLocalRing.ResidueField O)),

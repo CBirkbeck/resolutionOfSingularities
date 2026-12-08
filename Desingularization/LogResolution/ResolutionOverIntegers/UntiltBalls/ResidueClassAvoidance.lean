@@ -93,8 +93,8 @@ theorem card_resClasses_le (V : PerfectCompleteValuation p O) : #(ResClasses V) 
 theorem exists_forall_valuation_eval_eq_one (V : PerfectCompleteValuation p O) {n : ℕ} {ι : Type u} (g : ι → MvPolynomial (Fin n) O)
     (hg : ∀ i, ∃ I, V.v ((g i).coeff I) = 1) (hcard : #ι < #(ResClasses V)) :
     ∃ β : Fin n → O, ∀ i, V.v (MvPolynomial.eval β (g i)) = 1 := by
-  haveI := isMaximal_valLtOneIdeal V
-  letI : Field (O ⧸ valLtOneIdeal V) := Ideal.Quotient.field _
+  have := isMaximal_valLtOneIdeal V
+  let : Field (O ⧸ valLtOneIdeal V) := Ideal.Quotient.field _
   obtain ⟨x, hx⟩ := exists_forall_eval_ne_zero n (fun i => (g i).map (Ideal.Quotient.mk (valLtOneIdeal V)))
     (fun i h0 => by
       obtain ⟨I, hI⟩ := hg i

@@ -13,7 +13,7 @@ theorem prime_of_mem_maximalIdeal_of_notMem_sq {A : Type u} [CommRing A] [IsRegu
   have hx0 : x ≠ 0 := by
     rintro rfl
     exact hx2 (Submodule.zero_mem _)
-  haveI := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton hx hx2
+  have := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isRegularLocalRing_quotient_span_singleton hx hx2
   have hdom : IsDomain (A ⧸ Ideal.span ({x} : Set A)) := inferInstance
   exact (Ideal.span_singleton_prime hx0).mp ((Ideal.Quotient.isDomain_iff_prime _).mp hdom)
 
@@ -63,7 +63,7 @@ theorem isUnit_of_not_dvd_of_prod_mem_radical {A : Type u} [CommRing A] [IsDomai
   have hprod : (∏ l, x l) ∈ P := (hPp.radical_le_iff.mpr hP.1.2) hrad
   obtain ⟨l, -, hl⟩ := (Ideal.IsPrime.prod_mem_iff (p := P)).mp hprod
   have hle : Ideal.span {x l} ≤ P := (Ideal.span_singleton_le_iff_mem _).mpr hl
-  haveI : (Ideal.span {x l}).IsPrime := (Ideal.span_singleton_prime (hx l).ne_zero).mpr (hx l)
+  have : (Ideal.span {x l}).IsPrime := (Ideal.span_singleton_prime (hx l).ne_zero).mpr (hx l)
   rcases hle.lt_or_eq with hlt | heq
   · have h1 := Ideal.height_add_one_le_of_lt_of_isPrime hlt
     have h2 := Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes (Ideal.span {h}) P hP
@@ -91,7 +91,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 
 theorem unitMulMonomialOfVanishingLocusInParameters : UnitMulMonomialOfVanishingLocusInParameters.{u} := by
   intro A _ _ hreg r x hx g hg hrad
-  haveI := hreg
+  have := hreg
   have hpr := prime_of_isPartOfRegularSystemOfParameters x hx
   obtain ⟨γ, h, hgh, hnd⟩ := exists_eq_mul_prod_pow_not_dvd x hpr g hg
   have hrad' : (∏ l, x l) ∈ (Ideal.span {h}).radical :=

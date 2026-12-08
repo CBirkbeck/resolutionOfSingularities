@@ -49,7 +49,7 @@ theorem preservesBallNorms_of_mapByFamily_eq_mapByAut (hP1 : ExistsProductChart 
     (hconj : ∀ P ∈ D.disc (ChartDynamics.identityPoint Z) (Y.s' / fun _ => Y.u), ∃ P'' ∈ D.disc (ChartDynamics.identityPoint Z) (Y.s' / fun _ => Y.u),
       mapByFamily Z bb t P = mapByAut Z h P'') : PreservesBallNorms R₀ A₀ S S₀ h := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, hPB, hGa, -⟩ := id hH
-  haveI := hPB
+  have := hPB
   have hκ1 : ∀ c ∈ κg, c ∈ centerSubalgebraSupAdjoin X.C₁ a := fun c hc => le_centerSubalgebra _ _ ((le_sup_left : X.C₁.R ≤ _) (mem_centerRing_of_isCenterOfFiniteType X.G₁ c hc))
   obtain ⟨⟨hG₀, hBI⟩, -, hA₀, hMo, hC2⟩ := isUnitBallOfDynamics_and_of_stabilityHypotheses hH
   intro π hπ

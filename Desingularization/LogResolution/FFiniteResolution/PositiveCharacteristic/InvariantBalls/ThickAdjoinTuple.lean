@@ -21,8 +21,8 @@ theorem stableChartKeepsFamilyOfThick (k : Type u) [Field k] [Desingularization.
   classical
   intro K _ _ Ω _ _ _ _ _ N η P L a R₀ S p e g C C' hP hL hT hG hc₀ hF hD hCG hRel hg hRep hst
   obtain ⟨hpr, hcp⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hpr⟩
-  haveI : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
+  have : Fact (ringExpChar k).Prime := ⟨hpr⟩
+  have : CharP Ω (ringExpChar k) := charP_of_injective_algebraMap (algebraMap k Ω).injective _
   have hk : ∀ c : PrimeField Ω, algebraMap (PrimeField Ω) Ω c ∈ (⊥ : Subfield Ω) := fun c => c.2
   let Lk : IntermediateField k Ω := P.fieldRange
   have hLk : IsImageField P Lk := fun z => AlgHom.mem_fieldRange

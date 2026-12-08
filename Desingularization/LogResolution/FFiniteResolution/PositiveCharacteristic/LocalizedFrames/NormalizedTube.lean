@@ -26,7 +26,7 @@ theorem continuous_idealNorm (J : IdealSheaf k A.K) (h : IsCoherentIdeal A.space
   have h1 : @Continuous _ _ A.F.normTopology _ (idealNorm A.space J) :=
     continuous_iInf_dom (i := (⟨J, h⟩ : {J : IdealSheaf k A.K // IsCoherentIdeal A.F.X J ∧ IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact h1.comp continuous_induced_dom
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in

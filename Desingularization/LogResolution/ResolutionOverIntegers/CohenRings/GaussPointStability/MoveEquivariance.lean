@@ -71,7 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.spaceEquivariant_of_openMovesHaveSameCenterAndMonomialNorm [IsLocalRing k] (hA : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenMovesHaveSameCenterAndMonomialNorm k) : GaussPoint.SpaceEquivariant k := by
   intro K K' _ _ _ _ _ _ _ _ p _ O _ _ _ V κ _ _ red eB mt sB t φB hBlowupModel hAC hCy F₀ N l X' hbase _
   have hp : F₀.p = p := F₀.pe
-  haveI : IsNoetherianRing k := hBlowupModel.noeth
+  have : IsNoetherianRing k := hBlowupModel.noeth
   obtain ⟨hb, hg, hv, hi⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveEquivariance.chartAxioms_and_of_isNoetherianRing k
   refine ⟨good_pullback_boundaryIdeal hb hg hv X', fun P hP Q hQ => ?_⟩
   obtain ⟨R, hR, hc⟩ := hP.2.2.1

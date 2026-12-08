@@ -12,8 +12,8 @@ open Desingularization.LogResolution.ThickLocalUniformization.FrobeniusPresentat
 theorem finiteNearbyPointsAgreeingOnPBasis : FiniteNearbyPointsAgreeingOnPBasis.{u, v} := by
   intro p hp κ K Ω _ _ _ _ _ _ _ _ hκ D t ht Q ρ hρ hQ
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
-  haveI : CharP Ω p := charP_of_injective_ringHom Q.injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap κ K).injective p
+  have : CharP Ω p := charP_of_injective_ringHom Q.injective p
   have hp2 : 2 ≤ p := hp.out.two_le
   set S := {Q' : K →+* Ω | (∀ f, ‖Q' f‖ = ‖Q f‖) ∧ (∀ c : κ, ‖Q' (algebraMap κ K c) - Q (algebraMap κ K c)‖ ≤ ρ) ∧
       ∀ i, Q' (t i) = Q (t i)} with hS

@@ -83,7 +83,7 @@ theorem frobenius_finite_of_isPBasisOfRing {K : Type*} [Field K] [CharP K p] {d 
   obtain ⟨c, hc, -⟩ := ht x
   rw [hc]
   refine Submodule.sum_mem _ fun α _ => ?_
-  letI : Module K K := (frobenius K p).toAlgebra.toModule
+  let : Module K K := (frobenius K p).toAlgebra.toModule
   exact Submodule.smul_mem _ (c α)
     (Submodule.subset_span (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (Finset.mem_univ α))))
 
@@ -107,7 +107,7 @@ theorem isPBasisOfRing_rationalFunctionVar : IsPBasisOfRing p (![rationalFunctio
   rfl
 
 instance instFFiniteCharPosRationalFunctionField : Desingularization.LogResolution.FFiniteCharPos (RationalFunctionField p) := by
-  haveI : Desingularization.LogResolution.FrobeniusFinite (RationalFunctionField p) := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius (RationalFunctionField p) p).2 (frobenius_finite_of_isPBasisOfRing (isPBasisOfRing_rationalFunctionVar p))
+  have : Desingularization.LogResolution.FrobeniusFinite (RationalFunctionField p) := (Desingularization.LogResolution.FrobeniusFinite.iff_finite_frobenius (RationalFunctionField p) p).2 (frobenius_finite_of_isPBasisOfRing (isPBasisOfRing_rationalFunctionVar p))
   exact Desingularization.LogResolution.FFiniteCharPos.of_charP_of_frobeniusFinite (RationalFunctionField p) p
 
 end

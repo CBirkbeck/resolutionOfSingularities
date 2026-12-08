@@ -46,7 +46,7 @@ end
 theorem divisorIdealFinitelyGenerated (k : Type u) [CommRing k] [IsNoetherianRing k] : DivisorIdealFinitelyGenerated k := by
   intro K _ _ _ m D A hA hDf hDv
   classical
-  haveI : IsNoetherianRing A := ((chartAxioms_of_isNoetherianRing k).chart hA).1
+  have : IsNoetherianRing A := ((chartAxioms_of_isNoetherianRing k).chart hA).1
   have hUf : (⋃ i, D i).Finite := Set.finite_iUnion hDf
   have hval : ∀ O ∈ ⋃ i, D i, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsValuationSubalgebra O := by
     intro O hO; obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hO; exact (hDv i O hi).1

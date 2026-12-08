@@ -43,7 +43,7 @@ theorem isIntegral_and_isSeparable_of_jacobian_det_ne_zero {K E : Type*} [Field 
   set F := IntermediateField.adjoin K (Set.range x) with hF
   have hx : ∀ i, x i ∈ F := fun i => IntermediateField.subset_adjoin K _ ⟨i, rfl⟩
   set xk : σ → F := fun i => ⟨x i, hx i⟩ with hxk
-  haveI : Algebra.EssFiniteType K F := by
+  have : Algebra.EssFiniteType K F := by
     rw [IntermediateField.essFiniteType_iff]
     exact IntermediateField.fg_def.2 ⟨Set.range x, Set.finite_range x, rfl⟩
   have hval : ∀ P : MvPolynomial σ K, ((aeval xk P : F) : E) = aeval x P := fun P => by
@@ -103,8 +103,8 @@ theorem isIntegral_and_isSeparable_of_jacobian_det_ne_zero {K E : Type*} [Field 
         simpa using hall a
       simpa using hle hm
     rw [key a, key b]
-  haveI : Algebra.FormallyUnramified K F := ⟨hsub⟩
-  haveI : Algebra.IsSeparable K F :=
+  have : Algebra.FormallyUnramified K F := ⟨hsub⟩
+  have : Algebra.IsSeparable K F :=
     (Algebra.FormallyUnramified.iff_isSeparable (K := K) F).1 inferInstance
   intro i
   have h1 : IsSeparable K (xk i) := Algebra.IsSeparable.isSeparable K (xk i)

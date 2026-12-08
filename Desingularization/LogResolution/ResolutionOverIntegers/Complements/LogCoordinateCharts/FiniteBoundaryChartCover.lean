@@ -6,7 +6,7 @@ universe u
 theorem boundaryPointsFiniteChartCover (Λ : Type u) [CommRing Λ] : BoundaryPointsFiniteChartCover Λ := by
   intro hN K _ _ _ j F m h U hU
   classical
-  haveI := hN
+  have := hN
   have hB : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ChartAxioms Λ := chartAxioms_of_isNoetherianRing Λ
   let Zs : Set (Subalgebra Λ K) := {x | x ∈ F.X ∧ (1 : K) ∉ F.π x ∧ ∀ i, h i ∈ x}
   have hU' : ∀ x ∈ Zs, (U x).FG ∧ U x ≤ x := fun x hx => by
@@ -17,7 +17,7 @@ theorem boundaryPointsFiniteChartCover (Λ : Type u) [CommRing Λ] : BoundaryPoi
   have ht : ∀ A ∈ s0, ∃ t : Finset (Subalgebra Λ K), (∀ y ∈ t, y ∈ Zs) ∧
       ∀ x ∈ Zs, x ∈ spec A → ∃ y ∈ t, U y ≤ x := by
     intro A hA
-    haveI : IsNoetherianRing A := (hB.chart (hsc A hA)).1
+    have : IsNoetherianRing A := (hB.chart (hsc A hA)).1
     exact exists_finset_le_of_mem_spec A Zs U hU'
   choose! t htZ htc using ht
   refine ⟨hs0.toFinset.biUnion t, ?_, ?_⟩

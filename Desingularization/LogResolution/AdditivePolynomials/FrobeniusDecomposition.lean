@@ -31,7 +31,7 @@ lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :
 
 lemma pow_char_eq_map_frobenius_expand (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     h ^ p = map (frobenius P p) (expand p hp.out.ne_zero h) := by
-  haveI : ExpChar P p := ExpChar.prime hp.out
+  have : ExpChar P p := ExpChar.prime hp.out
   exact (map_frobenius_expand p hp.out.ne_zero).symm
 
 lemma coeff_nsmul_pow_char (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (K : Fin j →₀ ℕ) : coeff (p • K) (h ^ p) = coeff K h ^ p := by

@@ -14,8 +14,8 @@ theorem existsMonomialGeneratorOfPrincipalOnCube_of_torusDescent [FaithfulSMul k
     (hNV : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizedBlowupIsVariety k) (hD2I : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.WeightIdealProductIsCoherent k) (hD2C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.CubeWeightIdealDescent.CubeWeightIdealBlowupDescends k)
     (hVP : TorusDescentHypothesesOnUnitLocus red s t φ V B T) (hBoundedSeminormsArePullbacks : BoundedSeminormsArePullbacks V κ) : ExistsMonomialGeneratorOfPrincipalOnCube V t B T := by
   intro i a b J W0 hW0 u R hR hc hP
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k (T.Kf (i+1)) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf (i+1)) := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SliceLifting.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨Wp, hD2⟩ := hVP i a b W0 hW0 ⟨R, hR⟩
   have hIdl := hD2I K (T.Kf i) (T.Kf (i+1)) p O V κ red e m s t φ B.F B.N i (T.X' i) (T.X' (i+1)) _ _ _ _ Wp _ hD2
   obtain ⟨hInvI, hCos, -⟩ := hD2C K (T.Kf i) (T.Kf (i+1)) p O V κ red e m s t φ B.F B.N i (T.X' i) (T.X' (i+1)) _ _ _ _ Wp _ 1 hD2

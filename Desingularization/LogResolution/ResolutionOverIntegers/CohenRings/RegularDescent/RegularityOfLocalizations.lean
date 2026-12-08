@@ -99,7 +99,7 @@ theorem linearIndependent_cotangent_of_krullDim_quotient {L : Type*} [CommRing L
     rw [← hspan, ← Submodule.span_union]; exact Submodule.span_mono hsub
   have hsTf : sT.Finite := hTf.preimage Subtype.val_injective.injOn
   have hfT : (m.toCotangent '' sT).Finite := hsTf.image _
-  haveI := hfT.fintype
+  have := hfT.fintype
   have hc1 : Module.finrank (ResidueField L) (Submodule.span (ResidueField L) (m.toCotangent '' sT)) ≤ T.ncard := by
     refine (finrank_span_le_card _).trans ?_
     rw [← Set.ncard_eq_toFinset_card']
@@ -184,7 +184,7 @@ theorem localizationIsRegular_of_localizationAtPrimeIsRegular (hS : Localization
   have hRM : IsRegularLocalRing (Localization.AtPrime M) := isRegularLocalRing_atPrime_of_natCast_mem hK C M (natCast_mem_of_isMaximal C M)
   have hd : Disjoint (M.primeCompl : Set S) z := by
     rw [Set.disjoint_left]; intro a ha haz; exact ha (hzM haz)
-  haveI hq : (z.map (algebraMap S (Localization.AtPrime M))).IsPrime :=
+  have hq : (z.map (algebraMap S (Localization.AtPrime M))).IsPrime :=
     IsLocalization.isPrime_of_isPrime_disjoint M.primeCompl _ z inferInstance hd
   have hcomap : (z.map (algebraMap S (Localization.AtPrime M))).comap (algebraMap S (Localization.AtPrime M)) = z :=
     IsLocalization.under_map_of_isPrime_disjoint M.primeCompl (Localization.AtPrime M) inferInstance hd

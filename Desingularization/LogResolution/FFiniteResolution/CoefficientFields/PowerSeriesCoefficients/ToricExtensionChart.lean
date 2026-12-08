@@ -28,8 +28,8 @@ theorem ringKrullDim_centerSubalgebra_eq_of_trdeg_eq {k L₁ L₂ : Type u} [Fie
       exact ⟨z, Subtype.ext hz⟩
     rw [← ringKrullDim_eq_of_ringEquiv (RingEquiv.ofBijective f hbij),
       IsLocalization.AtPrime.ringKrullDim_eq_height (centerIdeal (w := v) C hC) (Localization.AtPrime (centerIdeal (w := v) C hC))]
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
-  haveI : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
+  have : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
   obtain ⟨s, -, hs⟩ := Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.exists_ringKrullDim_eq_and_trdeg_eq k A
   have hnA : Algebra.trdeg k (FractionRing A) = s := by rw [Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.DimensionFormula.trdeg_fractionRing, hs]
   have hnB : Algebra.trdeg k (FractionRing B) = s := by
@@ -94,7 +94,7 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
   intro Ω _ _ w κ l L C₁ xn htriv hlL hL halg hVI hlt hbd hr hd
   classical
   obtain ⟨hreg1, hEss1, hfr1, hle1, hmax1, hspan1, hdim1⟩ := C₁.regm
-  haveI : IsLocalRing C₁.S := hreg1.toIsLocalRing
+  have : IsLocalRing C₁.S := hreg1.toIsLocalRing
   set xL : Fin (Desingularization.rationalRank (Desingularization.restrict w L)) → Ω := fun j => xn (Fin.cast hr j) with hxLdef
   have hrange : Set.range xL = Set.range xn := by
     ext f; constructor
@@ -180,11 +180,11 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
   have h2' : ∀ f ∈ R', Desingularization.restrict w L f = 1 → f⁻¹ ∈ R' := fun f hf hw => by
     show ((f⁻¹ : L) : Ω) ∈ R2
     rw [IntermediateField.coe_inv]; exact h2 _ hf hw
-  haveI : IsLocalRing R' := Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isLocalRing_of_valuation_le_one (w := Desingularization.restrict w L) R' (fun f hf => h1 _ hf) h2'
+  have : IsLocalRing R' := Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isLocalRing_of_valuation_le_one (w := Desingularization.restrict w L) R' (fun f hf => h1 _ hf) h2'
   have hmax' : ∀ f : R', f ∈ IsLocalRing.maximalIdeal R' ↔ Desingularization.restrict w L (f : L) < 1 :=
     Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.mem_maximalIdeal_iff_valuation_lt_one (w := Desingularization.restrict w L) R' (fun f hf => h1 _ hf) h2'
-  haveI : Algebra.EssFiniteType κ R' := hEss
-  haveI : IsNoetherianRing R' := Algebra.EssFiniteType.isNoetherianRing κ R'
+  have : Algebra.EssFiniteType κ R' := hEss
+  have : IsNoetherianRing R' := Algebra.EssFiniteType.isNoetherianRing κ R'
   set B' : Subalgebra κ L := Bx.comap L.val with hB'
   have hB'fg : B'.FG := by
     refine ⟨Gz.subtype (· ∈ L), ?_⟩
@@ -263,7 +263,7 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
   have htr : Algebra.trdeg κ l = Algebra.trdeg κ L := by
     refine Desingularization.LogResolution.LocalMonomialization.trdeg_eq_of_isIntegral hlL fun a ha => ?_
     let E : IntermediateField l Ω := IntermediateField.adjoin l (Set.range xn)
-    haveI : Algebra.IsAlgebraic l E := IntermediateField.isAlgebraic_adjoin (by
+    have : Algebra.IsAlgebraic l E := IntermediateField.isAlgebraic_adjoin (by
       rintro _ ⟨k, rfl⟩; exact (halg k).isIntegral)
     have hLE : L ≤ E.restrictScalars κ := by
       rw [hL]
@@ -378,7 +378,7 @@ theorem existsToricExtensionChart : ExistsToricExtensionChart.{u} p := by
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
-  haveI : IsLocalHom φ := ⟨fun a ha => by
+  have : IsLocalHom φ := ⟨fun a ha => by
     have hw : w (((a : C₁.S) : l) : Ω) = 1 :=
       (Desingularization.LogResolution.LocalUniformizationCharts.LocalRingOfValuation.isUnit_iff_valuation_eq_one (w := Desingularization.restrict w L) R' (fun f hf => h1 _ hf) h2' (φ a)).1 ha
     by_contra hn

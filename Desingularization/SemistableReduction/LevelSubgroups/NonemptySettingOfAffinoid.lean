@@ -12,9 +12,9 @@ theorem nonemptySetting_of_approxSubringIsAffinoid {k : Type u} [Field k] [Desin
     (hRep : TriangularSubstActsOnEchelonBasis.{u}) (hUE : Desingularization.SemistableReduction.UniversalPolydiscs.IsometryExtends.{u}) : NonemptySettingOfApproxSubringWithCurve k p := by
   intro K P _ _ _ _ _ _ v η j U hv hG
   obtain ⟨G⟩ := hG
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete U.big.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete U.big.sph
   have hI : DescribesIdeal U.K' U.x U.I := ⟨fun a => (U.aff.1 a).2, U.I_eq⟩
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_residueField_subfield U.big.triv U.K'
+  have : CharP (Desingularization.NonarchimedeanAnalysis.NormResidueField U.K') p := charP_residueField_subfield U.big.triv U.K'
   obtain ⟨hcl1, hopb, hP0, hint, ⟨r, gen, haff⟩, hext, hres⟩ := hGA K P v η j U hv G.toApproxSubring
   obtain ⟨E, hE, red, φ₁, hred, hφ₁, ⟨ub, hub, hub₁, hper⟩, hL⟩ := hUT K P v η j U hv
   have hCbI : ∀ Gb ∈ U.I, Gb ∈ G.Cb := fun Gb hGb => by

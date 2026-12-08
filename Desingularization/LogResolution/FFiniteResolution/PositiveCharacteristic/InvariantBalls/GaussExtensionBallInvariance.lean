@@ -114,13 +114,13 @@ theorem pDegree_add_card (i : K →ₐ[k] K') {ι : Type} [Fintype ι] (v : ι �
   have hLn : HasPDegree (ringExpChar i.fieldRange) i.fieldRange n :=
     IsPDegree.of_ringEquiv (AlgEquiv.ofInjectiveField i).toRingEquiv h
   obtain ⟨hp, -⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K h.1
-  haveI : Fact (ringExpChar K).Prime := ⟨hp⟩
+  have : Fact (ringExpChar K).Prime := ⟨hp⟩
   have hc1 := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K' (by rw [hpe]; exact h.1)).2
   rw [hpe] at hc1
-  haveI := hc1
+  have := hc1
   have hc2 := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt i.fieldRange (by rw [hpL]; exact h.1)).2
   rw [hpL] at hc2
-  haveI := hc2
+  have := hc2
   have hL2 : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree (ringExpChar K) i.fieldRange n := by
     have := hLn.2; rwa [hpL] at this
   have htop : IntermediateField.adjoin i.fieldRange ((Finset.univ.image v : Finset K') : Set K') = ⊤ := by

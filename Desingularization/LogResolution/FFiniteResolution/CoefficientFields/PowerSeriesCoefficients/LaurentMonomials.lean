@@ -167,8 +167,8 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
     (MvPolynomial.aeval y).codRestrict R (fun G => le_centerSubalgebra (w := v) _ (aeval_mem_adjoin_range y G))
   have hphi : ∀ G, ((phi G : R) : K) = MvPolynomial.aeval y G := fun _ => rfl
   let P0 : Ideal (MvPolynomial (Fin r) k) := RingHom.ker (MvPolynomial.constantCoeff (R := k) (σ := Fin r))
-  haveI hP0m : P0.IsMaximal := RingHom.ker_isMaximal_of_surjective _ (fun c => ⟨MvPolynomial.C c, MvPolynomial.constantCoeff_C _ _⟩)
-  haveI hP0p : P0.IsPrime := hP0m.isPrime
+  have hP0m : P0.IsMaximal := RingHom.ker_isMaximal_of_surjective _ (fun c => ⟨MvPolynomial.C c, MvPolynomial.constantCoeff_C _ _⟩)
+  have hP0p : P0.IsPrime := hP0m.isPrime
   have hRle : ∀ f : R, v f ≤ 1 := fun f =>
     centerSubalgebra_le_one (AdjoinFractions.valuation_le_one_of_mem_adjoin hk (by rintro _ ⟨j, rfl⟩; exact (hy1 j).le)) _ f.2
   have hunit1 : ∀ f : R, v f = 1 → IsUnit f := by
@@ -189,11 +189,11 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
       have : v (f : K) * v (((u⁻¹ : Rˣ) : R) : K) < 1 :=
         mul_lt_one_of_nonneg_of_lt_one_left zero_le h h2
       exact this.ne h1
-  letI : Algebra (MvPolynomial (Fin r) k) R := phi.toRingHom.toAlgebra
+  let : Algebra (MvPolynomial (Fin r) k) R := phi.toRingHom.toAlgebra
   have halg : ∀ G, algebraMap (MvPolynomial (Fin r) k) R G = phi G := fun _ => rfl
-  haveI : IsScalarTower k (MvPolynomial (Fin r) k) R :=
+  have : IsScalarTower k (MvPolynomial (Fin r) k) R :=
     IsScalarTower.of_algebraMap_eq (fun c => by rw [halg]; exact (phi.commutes c).symm)
-  haveI hloc : IsLocalization.AtPrime R P0 := by
+  have hloc : IsLocalization.AtPrime R P0 := by
     refine (isLocalization_iff _ _).2 ⟨?_, ?_, ?_⟩
     · rintro ⟨G, hG⟩
       refine hunit1 _ ?_
@@ -217,12 +217,12 @@ theorem exists_isRegularLocalRing_centerSubalgebra_adjoin {r : ℕ} (y : Fin r �
       refine ⟨1, ?_⟩
       have : a = b := hinj (by rw [halg, halg] at h; exact congrArg Subtype.val h)
       rw [this]
-  haveI : IsLocalRing R := IsLocalization.AtPrime.isLocalRing R P0
+  have : IsLocalRing R := IsLocalization.AtPrime.isLocalRing R P0
   have hreg : IsRegularLocalRing R :=
     IsRegularLocalRing.of_ringEquiv
       (IsLocalization.algEquiv P0.primeCompl (Localization.AtPrime P0) R).toRingEquiv
   refine ⟨hreg, ?_, hRle, ?_, ?_, ?_⟩
-  · haveI : Algebra.EssFiniteType (MvPolynomial (Fin r) k) R :=
+  · have : Algebra.EssFiniteType (MvPolynomial (Fin r) k) R :=
       Algebra.EssFiniteType.of_isLocalization R P0.primeCompl
     exact Algebra.EssFiniteType.comp k (MvPolynomial (Fin r) k) R
   · exact hmax

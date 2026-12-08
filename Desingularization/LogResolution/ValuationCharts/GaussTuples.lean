@@ -22,10 +22,10 @@ def ringEquivOfMemIff {S T : Type*} [SetLike S Ω] [SubringClass S Ω] [SetLike 
 theorem isIntegrallyClosed_centerRing_of_isIntegral_mem {K : IntermediateField k Ω} (C : ValuationChart w K)
     (hN : ∀ f ∈ K, IsIntegral C.R f → f ∈ C.R) : IsIntegrallyClosed C.R := by
   have hle : C.R ≤ K.toSubalgebra := fun f hf => C.mem_of_mem_centerRing hf
-  letI : Algebra C.R K := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : FaithfulSMul C.R K :=
+  let : Algebra C.R K := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : FaithfulSMul C.R K :=
     (faithfulSMul_iff_algebraMap_injective C.R K).2 (Subalgebra.inclusion_injective hle)
-  haveI : IsFractionRing C.R K := IsFractionRing.of_field C.R K fun z => by
+  have : IsFractionRing C.R K := IsFractionRing.of_field C.R K fun z => by
     obtain ⟨g, hg, h, hh, -, hz⟩ := C.exists_eq_div z.2
     refine ⟨⟨g, hg⟩, ⟨h, hh⟩, Subtype.ext ?_⟩
     rw [hz]; rfl
@@ -73,23 +73,23 @@ theorem mem_adjoin_iff_mem_sup_adjoin (R : Subalgebra k Ω) {N : ℕ} (a : Fin N
 theorem isIntegrallyClosed_sup_adjoin_of_isGaussTuple {K : IntermediateField k Ω} (C : ValuationChart w K)
     (hN : ∀ f ∈ K, IsIntegral C.R f → f ∈ C.R) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple w K.val a 1) :
     IsIntegrallyClosed (C.R ⊔ Algebra.adjoin k (Set.range a) : Subalgebra k Ω) := by
-  haveI := isIntegrallyClosed_centerRing_of_isIntegral_mem C hN
+  have := isIntegrallyClosed_centerRing_of_isIntegral_mem C hN
   have hmv : ∀ e : ℕ, IsIntegrallyClosed (MvPolynomial (Fin e) C.R) := by
     intro e
     induction e with
     | zero =>
       exact IsIntegrallyClosed.of_equiv (MvPolynomial.isEmptyAlgEquiv C.R (Fin 0)).symm.toRingEquiv
     | succ e ih =>
-      haveI := ih
+      have := ih
       exact IsIntegrallyClosed.of_equiv (MvPolynomial.finSuccEquiv C.R e).symm.toRingEquiv
-  haveI := hmv N
-  haveI : IsIntegrallyClosed (Algebra.adjoin C.R (Set.range a)) :=
+  have := hmv N
+  have : IsIntegrallyClosed (Algebra.adjoin C.R (Set.range a)) :=
     IsIntegrallyClosed.of_equiv (algebraicIndependent_of_isGaussTuple C hG).aevalEquiv.toRingEquiv
   exact IsIntegrallyClosed.of_equiv (ringEquivOfMemIff _ _ (mem_adjoin_iff_mem_sup_adjoin C.R a))
 
 theorem isIntegrallyClosed_centerSubalgebra (P : Subalgebra k Ω) [IsIntegrallyClosed P] :
     IsIntegrallyClosed (centerSubalgebra w P) := by
-  letI : Algebra P (centerSubalgebra w P) := (Subalgebra.inclusion (le_centerSubalgebra P)).toRingHom.toAlgebra
+  let : Algebra P (centerSubalgebra w P) := (Subalgebra.inclusion (le_centerSubalgebra P)).toRingHom.toAlgebra
   let M : Submonoid P :=
     { carrier := {h | w (h : Ω) = 1}
       mul_mem' := fun {x y} hx hy => by
@@ -98,7 +98,7 @@ theorem isIntegrallyClosed_centerSubalgebra (P : Subalgebra k Ω) [IsIntegrallyC
       one_mem' := by simp }
   have hM : M ≤ nonZeroDivisors P := fun h hh => mem_nonZeroDivisors_of_ne_zero (by
     rintro rfl; simp [M] at hh)
-  haveI : IsLocalization M (centerSubalgebra w P) := by
+  have : IsLocalization M (centerSubalgebra w P) := by
     rw [isLocalization_iff]
     refine ⟨fun y => ?_, fun z => ?_, @fun x y hxy => ⟨1, ?_⟩⟩
     · have hy : w ((y : P) : Ω) = 1 := y.2

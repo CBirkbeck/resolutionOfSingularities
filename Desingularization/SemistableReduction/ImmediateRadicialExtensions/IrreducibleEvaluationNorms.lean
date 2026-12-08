@@ -14,9 +14,9 @@ variable {L Ω : Type u} [NontriviallyNormedField L] [IsUltrametricDist L] [Comp
 theorem norm_eval₂_eq_of_irreducible_of_roots (i : L →+* Ω) (hi : ∀ c, ‖i c‖ = ‖c‖) {P : L[X]} (hP : Irreducible P) {a b : Ω}
     (ha : P.eval₂ i a = 0) (hb : P.eval₂ i b = 0) (Q : L[X]) :
     ‖Q.eval₂ i a‖ = ‖Q.eval₂ i b‖ := by
-  haveI : Fact (Irreducible P) := ⟨hP⟩
-  haveI : FiniteDimensional L (AdjoinRoot P) := (AdjoinRoot.powerBasis hP.ne_zero).finite
-  haveI : Algebra.IsAlgebraic L (AdjoinRoot P) := Algebra.IsAlgebraic.of_finite L _
+  have : Fact (Irreducible P) := ⟨hP⟩
+  have : FiniteDimensional L (AdjoinRoot P) := (AdjoinRoot.powerBasis hP.ne_zero).finite
+  have : Algebra.IsAlgebraic L (AdjoinRoot P) := Algebra.IsAlgebraic.of_finite L _
   have key : ∀ z : Ω, ∀ hz : P.eval₂ i z = 0,
       ‖Q.eval₂ i z‖ = spectralNorm L (AdjoinRoot P) (AdjoinRoot.mk P Q) := by
     intro z hz

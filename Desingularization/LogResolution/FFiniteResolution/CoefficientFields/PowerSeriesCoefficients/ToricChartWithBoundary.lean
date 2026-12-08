@@ -330,8 +330,8 @@ theorem ringKrullDim_centerSubalgebra_eq_of_valuation_sub_lt_one {k L : Type u} 
       exact ⟨z, Subtype.ext hz⟩
     rw [← ringKrullDim_eq_of_ringEquiv (RingEquiv.ofBijective f hbij),
       IsLocalization.AtPrime.ringKrullDim_eq_height (centerIdeal (w := v) C hC) (Localization.AtPrime (centerIdeal (w := v) C hC))]
-  haveI : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
-  haveI : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
+  have : Algebra.FiniteType k A := (Subalgebra.fg_iff_finiteType A).1 hAfg
+  have : Algebra.FiniteType k B := (Subalgebra.fg_iff_finiteType B).1 hBfg
   have hfA : IsFractionRing A L := isFractionRing_of_forall_eq_div hfrac
   have hfB : IsFractionRing B L := isFractionRing_of_forall_eq_div fun f => by
     obtain ⟨g, hg, h, hh, h0, rfl⟩ := hfrac f

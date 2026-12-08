@@ -21,11 +21,11 @@ theorem DescentHypotheses.exists_isResiduePBasisLift_nonUnitsIn_eq_spanIn [Desin
   classical
   obtain ⟨hloc, -, -, hnoeth, -, -, -⟩ := hB.pt H.pt
   have : IsLocalRing z := hB.loc_iff.mp hloc
-  haveI := hnoeth
+  have := hnoeth
   obtain ⟨d', w, hres, hpb⟩ := exists_isResiduePBasisLift_isPBasis k hB z H.pt
   obtain ⟨hcz, -, hpr⟩ := charP_ringExpChar_and_prime (k := k) z Empty
-  haveI : Fact (ringExpChar K).Prime := ⟨hpr⟩
-  haveI := hcz
+  have : Fact (ringExpChar K).Prime := ⟨hpr⟩
+  have := hcz
   let E' : Set z := {f | (f : K) ∈ E}
   have hmax : ∀ f : z, (f : K) ∈ nonUnitsIn z ↔ f ∈ maximalIdeal z := fun f => by
     rw [mem_maximalIdeal, mem_nonunits_iff, ← hB.isU_iff]

@@ -23,8 +23,8 @@ variable {v p t s B}
 theorem hasPowerSumApproximation_of_ne_zero [CharP K p] (hp : p.Prime) (hgr : Desingularization.NonarchimedeanAnalysis.IsGradedPBasis v p t s) (hB : ∀ m : Desingularization.NonarchimedeanAnalysis.FinBelow n s, t m.1 ∈ B)
     (hmul : ∀ x ∈ B, ∀ y ∈ B, x * y ∈ B) (hpow : ∀ x ∈ B, x ^ p ∈ B) (h1 : (1 : K) ∈ B) :
     ∀ (N : ℕ) (h : K), h ≠ 0 → HasPowerSumApproximation v p B N h := by
-  haveI : ExpChar K p := ExpChar.prime hp
-  haveI := Fact.mk hp
+  have : ExpChar K p := ExpChar.prime hp
+  have := Fact.mk hp
   intro N
   induction N with
   | zero =>

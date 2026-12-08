@@ -38,7 +38,7 @@ theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Pri
     simp only [ι₁, ι₂, RingHom.comp_apply, Algebra.TensorProduct.includeLeftRingHom_apply,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply, h0]
   obtain ⟨S₁, _, _, _, _, f₁, f₂, hf₁, hf₂, hf⟩ := hAm N Nh Ω j ι₁ (fun a => ⟨hj a, hι₁ a⟩)
-  letI : Algebra N Nh := j.toAlgebra
+  let : Algebra N Nh := j.toAlgebra
   let D0 := algebraicClosure N Nh
   have : IsAlgClosed D0 := IsAlgClosure.isAlgClosed N
   obtain ⟨ρ, hρN, hρC⟩ := Desingularization.NonarchimedeanAnalysis.LinearDisjointness.exists_ringHom_extend_eq_on_isAlgebraic (C := C) (N := N) (E := D0) (S := S₁) p
@@ -47,7 +47,7 @@ theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Pri
       rw [← hι a ha]
       exact RingHom.congr_fun hf a)
   obtain ⟨c2, hc2⟩ := honto 2 (by norm_num)
-  letI : NontriviallyNormedField N := NontriviallyNormedField.ofNormNeOne
+  let : NontriviallyNormedField N := NontriviallyNormedField.ofNormNeOne
     ⟨algebraMap C N c2, by rw [ne_eq, ← norm_eq_zero, norm_algebraMap', hc2]; norm_num,
       by rw [norm_algebraMap', hc2]; norm_num⟩
   have hρiso : ∀ e : D0, ‖ρ e‖ = ‖(e : Nh)‖ := by
@@ -78,11 +78,11 @@ theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Pri
   have hagree0 : Set.EqOn σ₁ h₁ (algebraicClosureSubfield (C := C) j : Set Nh) := by
     intro e he
     rw [SetLike.mem_coe, mem_algebraicClosureSubfield_iff] at he
-    letI : Algebra C Nh := algebraOfEmbedding (C := C) j
+    let : Algebra C Nh := algebraOfEmbedding (C := C) j
     have : IsScalarTower C N Nh := IsScalarTower.of_algebraMap_eq fun _ => rfl
     have heN : IsAlgebraic N e := he.tower_top N
     let e' : D0 := ⟨e, mem_algebraicClosure_iff.mpr heN⟩
-    letI : Algebra C D0 := ((algebraMap N D0).comp (algebraMap C N)).toAlgebra
+    let : Algebra C D0 := ((algebraMap N D0).comp (algebraMap C N)).toAlgebra
     let ι : D0 →ₐ[C] Nh := { algebraMap D0 Nh with commutes' := fun _ => rfl }
     have he' : IsAlgebraic C e' := (isAlgebraic_algHom_iff ι Subtype.val_injective).mp he
     have h1 := hρC e' he'
@@ -95,7 +95,7 @@ theorem exists_mem_tensorSpectrum_comp_tensorProductMap_eq (p : ℕ) [Fact p.Pri
     have hc1 : Continuous σ₁ := (AddMonoidHomClass.isometry_of_norm σ₁ hσ₁).continuous
     have hc2 : Continuous h₁ := (AddMonoidHomClass.isometry_of_norm h₁ hh₁).continuous
     exact hagree0.closure hc1 hc2 hs
-  letI : Algebra (algClosureTopologicalClosure (C := C) j) S₂ := (σ₁.comp (algClosureTopologicalClosure (C := C) j).subtype).toAlgebra
+  let : Algebra (algClosureTopologicalClosure (C := C) j) S₂ := (σ₁.comp (algClosureTopologicalClosure (C := C) j).subtype).toAlgebra
   let A₁ : Nh →ₐ[algClosureTopologicalClosure (C := C) j] S₂ := { σ₁ with commutes' := fun _ => rfl }
   let A₂ : Nh →ₐ[algClosureTopologicalClosure (C := C) j] S₂ := { h₁ with commutes' := fun s => (hagree s s.2).symm }
   let Φ := Algebra.TensorProduct.productMap A₁ A₂

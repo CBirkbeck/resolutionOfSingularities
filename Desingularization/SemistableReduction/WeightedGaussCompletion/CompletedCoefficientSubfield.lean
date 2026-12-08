@@ -144,9 +144,9 @@ theorem exists_primitive_element {r : ℕ} (b : Fin r → Y.T.K')
       exact he
     exact ⟨Polynomial.Separable.of_dvd hs₂ (minpoly.dvd _ _ he₂), ⟨_, hm₂, he₂⟩⟩
   set E := IntermediateField.adjoin Kc (Set.range b) with hE
-  haveI : FiniteDimensional Kc E := IntermediateField.finiteDimensional_adjoin (by
+  have : FiniteDimensional Kc E := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨s, rfl⟩; exact (hsep s).2)
-  haveI : Algebra.IsSeparable Kc E := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc Y.T.K').2 (by
+  have : Algebra.IsSeparable Kc E := (IntermediateField.isSeparable_adjoin_iff_isSeparable Kc Y.T.K').2 (by
     rintro _ ⟨s, rfl⟩; exact (hsep s).1)
   obtain ⟨α, hα⟩ := Field.exists_primitive_element Kc E
   refine ⟨E.val α, ?_, fun s => ?_⟩

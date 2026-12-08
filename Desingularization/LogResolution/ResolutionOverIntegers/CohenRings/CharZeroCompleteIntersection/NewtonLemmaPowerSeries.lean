@@ -25,7 +25,7 @@ theorem pow_dvd_sub_of_sub_mem_tIdealOverPowerSeries_pow {π : E} (ψ : MvPolyno
 theorem admitsFirstOrderMoves_agreesOnFieldVarsInSpan {π : E} (hπ : IsAdicComplete (Ideal.span {π}) E) (φ : MvPolynomialOverPowerSeries κ m N →+* E) {l : ℕ} (s : Fin l → Fin m ⊕ Fin N) :
     AdmitsFirstOrderMoves π (AgreesOnFieldVarsInSpan π φ) (pderivOverPowerSeries κ m N ∘ s) := by
   rintro ψ ⟨ht, hc⟩ a ha y
-  haveI := hπ
+  have := hπ
   have hg : ∀ i, substPolynomial (ψ.comp (mapToPowerSeries κ m N)) (fun k => ψ (mapToPowerSeries κ m N (varOverPolynomial κ m N k)) + π ^ a *
       ∑ j, y j * ψ (mapToPowerSeries κ m N ((pderivOverPolynomial κ m N (s j)).1 (varOverPolynomial κ m N k)))) (tVarOverPolynomial κ N i) ∈ Ideal.span {π} := fun i => by
     have e : tVarOverPolynomial κ N i = varOverPolynomial κ m N (Sum.inl i) := rfl

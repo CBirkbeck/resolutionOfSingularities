@@ -51,8 +51,8 @@ theorem almostInvariantNearPerfectClosure_of_powerApproximationOfStableDiscs {k 
       Henselization.IsTrivialOn k Ω w → LocalMonomialization.PowerApproximationOfStableDiscs k Ω w p)
     (hU : IsometricEmbeddingExtends.{u}) : AlmostInvariantNearPerfectClosure k p := by
   intro P _ _ _ hBig M τ r r' hrr hyp
-  haveI := hBig.ac
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have := hBig.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   let w := NormedField.valuation (K := P)
   have hw : Henselization.IsTrivialOn k P w := fun c hc =>
     NNReal.eq (by rw [valuation_eq_norm, NNReal.coe_one]; exact hBig.triv c hc)

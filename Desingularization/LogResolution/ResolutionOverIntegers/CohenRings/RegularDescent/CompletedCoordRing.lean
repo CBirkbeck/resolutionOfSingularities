@@ -12,12 +12,12 @@ theorem exists_isPBasisPair_noetherian_lift (p : ℕ) [Fact p.Prime] (hFL : Flat
     ∃ (S0 : Type u) (_ : CommRing S0) (t0 : Fin n → S0) (e0 : S0 ⧸ Ideal.span {(p : S0)} ≃+* Rb),
       IsPBasisPair p t0 ∧ IsNoetherianRing S0 ∧ ∀ i, e0 (Ideal.Quotient.mk _ (t0 i)) = tb i := by
   obtain ⟨S0, inst, hreg, hc, ⟨e0⟩⟩ := hFL Rb n tb htb
-  letI := inst
+  let := inst
   have hl : ∀ i, ∃ s : S0, e0 (Ideal.Quotient.mk _ s) = tb i := fun i => by
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (e0.symm (tb i))
     exact ⟨s, by rw [hs, RingEquiv.apply_symm_apply]⟩
   choose t0 ht0 using hl
-  haveI : IsNoetherianRing (S0 ⧸ Ideal.span {(p : S0)}) := isNoetherianRing_of_ringEquiv Rb e0.symm
+  have : IsNoetherianRing (S0 ⧸ Ideal.span {(p : S0)}) := isNoetherianRing_of_ringEquiv Rb e0.symm
   exact ⟨S0, inst, t0, e0, ⟨hreg, hc, isPBasisOfRing_of_ringEquiv e0 _ tb ht0 htb⟩,
     isNoetherianRing_of_isAdicComplete_of_quotient _ hc inferInstance, ht0⟩
 

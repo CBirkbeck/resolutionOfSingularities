@@ -116,11 +116,11 @@ theorem exists_finset_closure_pow_of_pow_mem {p : ℕ} [Fact p.Prime] {K : Type 
       · exact IntermediateField.subset_adjoin L Gs (Or.inr hy)
     have hx : x ∈ Subfield.closure ((kap : Set K) ∪ (S : Set K)) := by rw [hS]; trivial
     exact hle hx
-  haveI : Finite Gs := hGfin.to_subtype
+  have : Finite Gs := hGfin.to_subtype
   have hfd : FiniteDimensional L (IntermediateField.adjoin L Gs) :=
     IntermediateField.finiteDimensional_adjoin hint
   rw [htop] at hfd
-  haveI : FiniteDimensional L K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional L K := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
   let M' : IntermediateField L K := M.toIntermediateField (fun x => hLM x.2)
   obtain ⟨T, hT⟩ := IntermediateField.fg_of_noetherian M'
   refine ⟨S.image (fun y => y ^ p ^ a) ∪ T, ?_, ?_⟩

@@ -48,7 +48,7 @@ theorem chartIndex_le_index_of_isDominatedBy {C : ValuationChart (normValuation 
 omit [Desingularization.LogResolution.IsPerfectPrimeField k] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem mem_centerSubalgebraAdjoin_of_isDominatedBy {C : ValuationChart (normValuation Ω) K} (hC : D.Ctop.IsDominatedBy C) : ∀ x ∈ centerSubalgebraSupAdjoin D.baseChart a, x ∈ centerSubalgebraSupAdjoin C a := by
   intro x hx
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
   have h1 := ((D.hasSameElements_base).mem ⟨x, mem_adjoinTuple_of_mem_centerSubalgebraAdjoin _ x hx⟩).2 hx
   have h2 := S.𝒜.le_R _ _ (D.chartIndex_le_index_of_isDominatedBy hC (Nat.zero_le 31)) h1
   exact ((S.chartRing_index_eq_centerSubalgebraAdjoin C).mem _).1 h2
@@ -58,7 +58,7 @@ theorem familyAction_apply_eq_of_isCentredPoint : ∀ C : ValuationChart (normVa
     ∀ b t (f : centerSubalgebraSupAdjoin D.baseChart a) (f' : S'), (f' : Ω) = (if b then (FF t).g else (FF t).g.symm) f →
       D.familyAction b t (π.comp (Subalgebra.inclusion h)) f = π f' := by
   intro C hC S' h hS' π hπ b t f f' hf
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
   have hCS := centerSubalgebraAdjoin_le_of_eq_localHenselization S' hS'
   have hle1 := D.chartIndex_le_index_of_isDominatedBy hC (l := 1) (by norm_num)
   have hp := S.ringHomOfAlgHom_mem_centredPoints S' hCS π hπ

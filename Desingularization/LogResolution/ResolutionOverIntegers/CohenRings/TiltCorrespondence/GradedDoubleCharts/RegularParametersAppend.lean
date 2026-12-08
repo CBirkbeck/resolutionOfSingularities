@@ -57,7 +57,7 @@ theorem isPartOfRegularSystemOfParameters_reduction_X_localization {A : Type u} 
   set P : PresentationRing Λ r N →+* MvPolynomial (Fin r ⊕ Fin N) κ := MvPolynomial.map red with hP
   have hPsurj : Function.Surjective P := MvPolynomial.map_surjective red hred
   set 𝔔 : Ideal (PresentationRing Λ r N) := 𝔓.comap P with h𝔔
-  haveI : 𝔔.IsPrime := Ideal.comap_isPrime _ _
+  have : 𝔔.IsPrime := Ideal.comap_isPrime _ _
   have hred_t : ∀ l, red (t l) = 0 := fun l => by
     rw [← RingHom.mem_ker, hker]; exact Ideal.subset_span (Set.mem_insert_of_mem _ ⟨l, rfl⟩)
   have hXα : P (monomialX α) ∈ 𝔓 := by
@@ -87,7 +87,7 @@ theorem isPartOfRegularSystemOfParameters_reduction_X_localization {A : Type u} 
   set ψr : PresentationRing Λ r N →+* A := ψ.toRingHom with hψr
   have hψrs : Function.Surjective ψr := hψ
   set Q : Ideal A := 𝔔.map ψr with hQdef
-  haveI hQ : Q.IsPrime := Ideal.map_isPrime_of_surjective hψrs hkerQ
+  have hQ : Q.IsPrime := Ideal.map_isPrime_of_surjective hψrs hkerQ
   have hQc : 𝔔 = Q.comap ψr := by
     have h0 := Ideal.comap_map_of_surjective ψr hψrs 𝔔
     rw [← RingHom.ker_eq_comap_bot, sup_eq_left.2 hkerQ] at h0

@@ -58,7 +58,7 @@ theorem compExpand_eq_subst_groupLaw_of_extension (hSA : CoeffSpanProperties k) 
     (ε : Fin n → Bool) (hp : ∀ f, compExpand τ τ f = subst (groupLaw n T ε) (τ f)) (hi : ∀ f, τ' (i f) = mapCoeffs i (τ f))
     (hv : ∀ a, τ' (v a) = C (v a)) : ∀ f, compExpand τ' τ' f = subst (groupLaw n (i T) ε) (τ' f) := by
   classical
-  haveI : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin n ⊕ Fin n) K') := NoZeroDivisors.to_isDomain _
   obtain ⟨φ, hφ⟩ := hSA.exists_powerSeriesHom_compose τ' τ'
   let ψ : K' →ₐ[k] MvPowerSeries (Fin n ⊕ Fin n) K' :=
     ((substAlgHom (groupLaw_hasSubst n (i T) ε)).restrictScalars k).comp τ'

@@ -77,7 +77,7 @@ theorem localPrincipalizationOrCube_of_existsStableChart {k : Type u} [Field k] 
       (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K)).val.toRingHom.injective
     have hlt : Algebra.trdeg k (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K)) < Cardinal.aleph0 :=
       lt_of_le_of_lt h1 (by
-        haveI := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hsetup.fg hsetup.frac
+        have := Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hsetup.fg hsetup.frac
         exact trdeg_lt_aleph0 k A.K)
     have hn' : (Algebra.trdeg k (IntermediateField.adjoin k (A.F.G.pc 0 : Set A.K))).toNat ≤ n := hn
     rw [← Cardinal.cast_toNat_of_lt_aleph0 hlt]

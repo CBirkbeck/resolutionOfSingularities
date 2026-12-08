@@ -87,8 +87,8 @@ theorem norm_sub_pointOnChartSup_lt_one (P P₀ : Z.R₁.R →ₐ[k] Ω) (hP₀ 
 theorem hasIdentityPrinciple_localizationAtNormOne [CompleteSpace Ω] [IsAlgClosed Ω] (σ₀ : chartSupAdjoinParams Z →ₐ[k] Ω) (h1 : ∀ f ∈ localizationAtNormOne (chartSupAdjoinParams Z) σ₀, ‖f‖ ≤ 1) :
     HasIdentityPrinciple Y.pushedGround (localizationAtNormOne (chartSupAdjoinParams Z) σ₀) := by
   obtain ⟨p, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  haveI : IsNoetherianRing Z.R₁.R := Z.R₁.isNoetherianRing_centerRing hk
-  haveI : IsNoetherianRing (chartSupAdjoinParams Z) := LocalHenselizationNorms.isNoetherianRing_sup_adjoin _
+  have : IsNoetherianRing Z.R₁.R := Z.R₁.isNoetherianRing_centerRing hk
+  have : IsNoetherianRing (chartSupAdjoinParams Z) := LocalHenselizationNorms.isNoetherianRing_sup_adjoin _
   exact LocalHenselizationNorms.hasIdentityPrinciple_of_isRingOfFractionsIn Z.R₁ Z.chart_isCenterOfFiniteType Z.isFull_extendedPoint_fieldRange (isGaussTuple_append_of_gaussExtension Z) _ le_localizationAtNormOne_and_exists_mul_mem h1 isNoetherianRing_localizationAtNormOne
 
 end

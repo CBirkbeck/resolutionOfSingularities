@@ -87,7 +87,7 @@ theorem map_mem_span_pair {a b : S} {s : S} (hs : s ∈ Ideal.span {a, b}) : ι 
 
 theorem mem_of_forall_mem_sup_adicIdeal_pow (hL : IsCompletedLocalization C h T ι) [IsNoetherianRing T] (J : Ideal T) (a : T)
     (ha : ∀ m : ℕ, a ∈ J ⊔ adicIdeal C ι ^ m) : a ∈ J := by
-  haveI := hL.complete
+  have := hL.complete
   have hjac := IsAdicComplete.le_jacobson (adicIdeal C ι)
   have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := T ⧸ J) (adicIdeal C ι) hjac
   have hmem : (Ideal.Quotient.mk J a : T ⧸ J) ∈ (⨅ i : ℕ, adicIdeal C ι ^ i • ⊤ : Submodule T (T ⧸ J)) := by
@@ -104,7 +104,7 @@ theorem mem_of_forall_mem_sup_adicIdeal_pow (hL : IsCompletedLocalization C h T 
 
 theorem exists_sub_mem_sup_adicIdeal_pow_of_cauchy (hL : IsCompletedLocalization C h T ι) (J : Ideal T) (f : ℕ → T)
     (hf : ∀ m, f (m + 1) - f m ∈ J ⊔ adicIdeal C ι ^ m) : ∃ a, ∀ m, a - f m ∈ J ⊔ adicIdeal C ι ^ m := by
-  haveI := hL.complete
+  have := hL.complete
   have hd : ∀ m, ∃ j ∈ J, ∃ d ∈ adicIdeal C ι ^ m, j + d = f (m + 1) - f m := fun m => Submodule.mem_sup.mp (hf m)
   choose jj hjj dd hdd hjd using hd
   let g : ℕ → T := fun m => f 0 + ∑ k ∈ Finset.range m, dd k

@@ -11,7 +11,7 @@ theorem infinite_of_isSepClosed (p : ℕ) [Fact p.Prime] (κ : Type u) [Field κ
     [IsSepClosed κ] : Infinite κ := by
   by_contra hinf
   rw [not_infinite_iff_finite] at hinf
-  letI := Fintype.ofFinite κ
+  let := Fintype.ofFinite κ
   set q := Fintype.card κ with hq
   have hq2 : 1 < q := Fintype.one_lt_card
   have hqC : (q : κ) = 0 := FiniteField.cast_card_eq_zero κ

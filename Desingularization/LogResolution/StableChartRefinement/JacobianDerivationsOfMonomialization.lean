@@ -132,8 +132,8 @@ namespace Desingularization.LogResolution.PushedBall
 theorem jacobianDerivationsAmbient : JacobianDerivationsAmbient.{u} := by
   intro k κ _ _ _ _ _ p _ _ hrk κg K _hvff hE N a _ha n FF nA ℓA
   have hB := Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete k κ p hrk
-  haveI : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   exact DerivationExtension.jacobianDerivationsExist_of_hasLocalMonomialization (LogNormalizer.isTrivialOn_of_isLargeHahnField hB.1) hE
 
 end Desingularization.LogResolution.PushedBall

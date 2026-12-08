@@ -70,7 +70,7 @@ theorem isRegularLocalRing_of_isPBasis {R : Type u} [CommRing R] [CharP R p] [Is
   have hsp := ResiduePIndependence.exists_eq_sum_pMonomial_of_sub_mem_span_pow hF (Sum.elim u W) u (fun k => hu ▸ Ideal.subset_span ⟨k, rfl⟩) (ResiduePIndependence.exists_sub_sum_pMonomial_sum_elim_mem_span_pow d R u hu W (isResiduePSpanning_of_isPBasis_residue W hW))
   obtain ⟨b, -⟩ := PBasisComponents.kaehlerBasisOfPBasis (p := p) R v hv
   have hfin : Module.Finite R Ω[R⁄ℤ] := Module.Finite.of_basis b
-  letI : Algebra (ZMod p) R := ZMod.algebra R p
+  let : Algebra (ZMod p) R := ZMod.algebra R p
   have h1 := PBasisComponents.KaehlerDifferentialPBasis.finrank_residueField_tensor_kaehlerDifferential p (PBasisComponents.formallySmoothOfPBasis (p := p)) R _ hW
   rw [PBasisComponents.KaehlerDifferentialPBasis.finrank_kaehlerDifferential_int_of_hasPDegree p (ResidueField R) m ⟨_, hW⟩, finrank_eq_card_basis (b.baseChange (ResidueField R))] at h1
   have hc : Fintype.card (Fin d ⊕ Fin m) = Fintype.card ι := by simp [h1, hd]

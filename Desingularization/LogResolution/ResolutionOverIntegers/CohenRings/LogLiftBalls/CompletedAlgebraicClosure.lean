@@ -119,7 +119,7 @@ theorem exists_complete_valuationDomain_extension (p : ℕ) [Fact p.Prime] {R0 :
       (∀ a b : Ω, nΩ a ≤ nΩ b → b ≠ 0 → b ∣ a) ∧ (∀ a : Ω, nΩ a = 0 → a = 0) ∧
       (∀ ϖ : Ω, ϖ ≠ 0 → nΩ ϖ < 1 → IsAdicComplete (Ideal.span {ϖ}) Ω) ∧
       ∀ g, ∃ y : ℕ → Ω, y 0 = ι g ∧ ∀ k, y (k + 1) ^ p = y k := by
-  haveI : Fact (∃ g, 0 < w g ∧ w g < 1) := ⟨hnt⟩
+  have : Fact (∃ g, 0 < w g ∧ w g < 1) := ⟨hnt⟩
   have hp : 0 < p := (Fact.out : p.Prime).pos
   have hι : ∀ g, coeCompletion w hw (toAlgClosure w hw g) ∈ closedUnitBall (CompletedAlgClosure w hw) := fun g => by
     rw [mem_closedUnitBall, norm_coeCompletion, norm_toAlgClosure]; exact_mod_cast hle g

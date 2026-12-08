@@ -29,8 +29,8 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
     unfold IsSeparatingBasis IsPBasis; rw [ringExpChar.eq K p]; exact hfr.sep
   have hsm : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η) := IsometryResidueCardinal.cardLtResidueField_range Y
   have hPb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P := Y.T.big
-  haveI : CompleteSpace P := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hPb.sph
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hPb
+  have : CompleteSpace P := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hPb.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hPb
   have honto := hPb.onto
   obtain ⟨hHom, hJ, -, hG⟩ := hFiberNormHomogeneity K P v G η hfr.vff hfr.thick hv hsm n t j hj Y.S hPb hsep
   have hE : ExistsDeckAtOrigin Y.S hj := hEx K P v G η n t s e' j hj hv hfr hsj Y hsF heF hkap
@@ -48,12 +48,12 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
     have hacQ := hQ.ac
     have hsphQ := hQ.sph
     have hontoQ := hQ.onto
-    haveI : CompleteSpace Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hsphQ
-    haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hQ
+    have : CompleteSpace Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hsphQ
+    have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hQ
     clear hQ
     obtain ⟨A, η', S'', hB'', hη', -, hM, hΦ⟩ := exists_tangentModelData_map Y.S hPb hacQ hsphQ hontoQ i hi
     clear algQ
-    letI := A
+    let := A
     have hsQ : Desingularization.LogResolution.DeckTransformations.CardLtResidueField (Set.range η') := by
       have h := IsometryResidueCardinal.cardLtResidueField_image_of_isometry i hi hsm
       have he : Set.range η' = i '' Set.range η := by
@@ -63,8 +63,8 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
     obtain ⟨hHom'', -, -, hG''⟩ := hFiberNormHomogeneity K Q v G η' hfr.vff hfr.thick (fun g => by rw [hη', hi, hv]) hsQ n t j hj S''
       hB'' hsep
     exact exists_ringEquiv_isConjugatePair_decks hi hM hΦ honto hsph hontoQ hA hE hPb.ac hFZ hJ hHom'' hG'' ρ ha
-  · haveI : CompleteSpace E.Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete E.big.sph
-    haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField E.big
+  · have : CompleteSpace E.Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete E.big.sph
+    have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField E.big
     have hi : ∀ x, ‖(E.i : P →+* E.Q) x‖ = ‖x‖ := E.iso
     obtain ⟨hHom', -, -, hG'⟩ := hFiberNormHomogeneity K E.Q v G (E.i.comp η) hfr.vff hfr.thick
       (fun g => by rw [AlgHom.comp_apply, E.iso, hv]) (IsometryResidueCardinal.cardLtResidueField_range_comp_of_isometry η E.i E.iso hsm) n t j hj S' E.big hsep

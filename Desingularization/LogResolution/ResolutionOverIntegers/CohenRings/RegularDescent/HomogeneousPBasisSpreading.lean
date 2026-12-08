@@ -20,9 +20,9 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
     HomogeneousLogChartExistsAtPrime Λ := by
   intro p _ κ _ _ red e m s t φ hB A _ _ _ _ j 𝒜 _ q _ hqh R0 _ _ _ r x α g1 dx hxd hα hpg hsc hrsop hdimR
   classical
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
-  haveI : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsLocalRing R0 := IsLocalization.AtPrime.isLocalRing R0 q
   have hκ : (frobenius κ p).Finite :=
     MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ ((isPBasis_iff_isPBasisOfRing _).1 hB.pbasis)
   have hxq : ∀ i, x i ∈ q := by
@@ -45,17 +45,17 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
     exact hle ha
   obtain ⟨h0, dh0, hh0d, hh0, Rb, _, _, _, ℬ, _, X, eb0, hXr, hXd, heb0, hlift, hdeg⟩ :=
     hHomLocalTilt p κ red e m s t φ hB A j 𝒜 q hqh R0 r x α dx hxd hα hmΛ hrsop hdimR
-  haveI : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
+  have : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing κ Rb
   have hXnzd := mem_nonZeroDivisors_of_isSMulRegular hXr
   let B0 := Localization.Away h0
   have hpow : Submonoid.powers h0 ≤ nonZeroDivisors A :=
     powers_le_nonZeroDivisors_of_noZeroDivisors (fun h => hh0 (h ▸ q.zero_mem))
-  haveI : IsDomain B0 := IsLocalization.isDomain_localization hpow
-  haveI : IsNoetherianRing B0 := IsLocalization.isNoetherianRing (Submonoid.powers h0) B0 inferInstance
+  have : IsDomain B0 := IsLocalization.isDomain_localization hpow
+  have : IsNoetherianRing B0 := IsLocalization.isNoetherianRing (Submonoid.powers h0) B0 inferInstance
   have hdisj : Disjoint (Submonoid.powers h0 : Set A) q := by
     rw [Set.disjoint_left]; rintro _ ⟨k, rfl⟩ hk; exact hh0 (Ideal.IsPrime.mem_of_pow_mem ‹_› k hk)
   obtain ⟨Q0, hQ0def⟩ : ∃ Q0 : Ideal B0, Q0 = q.map (algebraMap A B0) := ⟨_, rfl⟩
-  haveI hQ0 : Q0.IsPrime := hQ0def ▸ IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers h0) B0 q ‹_› hdisj
+  have hQ0 : Q0.IsPrime := hQ0def ▸ IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers h0) B0 q ‹_› hdisj
   have hQ0u : Q0.comap (algebraMap A B0) = q := by
     rw [hQ0def]; exact IsLocalization.under_map_of_isPrime_disjoint (Submonoid.powers h0) B0 ‹_› hdisj
   let xS : Fin r → B0 := fun i => algebraMap A B0 (x i)
@@ -107,14 +107,14 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
   obtain ⟨hq', hnt, hXq, hregL, hdimL, hmaxL⟩ := isRegularLocalRing_localization_correspondingIdeal p κ hκ xS α hα hreg Q0 hxQ hht hgen Rb X hXnzd
     (I := Ideal.span {algebraMap A B0 (monomial x α)}) (by rw [hxSm]) rfl eb0 (fun i => heb0 i)
   set q' := correspondingIdeal eb0.symm Q0 with hq'def
-  haveI := hq'
-  haveI := hnt
-  haveI : CharP Rb p := charP_of_algebra p (R := κ)
+  have := hq'
+  have := hnt
+  have : CharP Rb p := charP_of_algebra p (R := κ)
   have hFb : (frobenius Rb p).Finite :=
     LogRegularToricCharts.FlatRelativelyPerfectRecognition.frobenius_finite_of_finiteType (p := p) (algebraMap κ Rb) (RingHom.finiteType_algebraMap.2 inferInstance) hκ
   let L := Localization.AtPrime q'
-  haveI : CharP L p := charP_of_algebra p (R := Rb)
-  haveI : CharP (ResidueField L) p := charP_of_algebra p (R := L)
+  have : CharP L p := charP_of_algebra p (R := Rb)
+  have : CharP (ResidueField L) p := charP_of_algebra p (R := L)
   have hfQ : algebraMap A B0 (monomial x α) ∈ Q0 := hxSm ▸ monomial_mem xS α hα Q0 hxQ
   have hIQ : Ideal.span {algebraMap A B0 (monomial x α)} ≤ Q0 := (Ideal.span_singleton_le_iff_mem _).2 hfQ
   have hmem' : ∀ y : Rb, y ∈ q' ↔ eb0 (Ideal.Quotient.mk _ y) ∈ Q0.map (Ideal.Quotient.mk _) := by
@@ -182,11 +182,11 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
   intro B _ _ _
   obtain ⟨E, hEp⟩ := hE B
   let Rb1 := Localization.Away g
-  haveI : IsNoetherianRing Rb1 := IsLocalization.isNoetherianRing (Submonoid.powers g) Rb1 inferInstance
-  haveI : IsNoetherianRing B := IsLocalization.isNoetherianRing (Submonoid.powers (h0 * a)) B inferInstance
+  have : IsNoetherianRing Rb1 := IsLocalization.isNoetherianRing (Submonoid.powers g) Rb1 inferInstance
+  have : IsNoetherianRing B := IsLocalization.isNoetherianRing (Submonoid.powers (h0 * a)) B inferInstance
   have hpowB : Submonoid.powers (h0 * a) ≤ nonZeroDivisors A :=
     powers_le_nonZeroDivisors_of_noZeroDivisors (fun h => hh0a (h ▸ q.zero_mem))
-  haveI : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hpowB
+  have : IsDomain B := IsLocalization.isDomain_of_le_nonZeroDivisors B hpowB
   have hdisjB : Disjoint (Submonoid.powers (h0 * a) : Set A) q := by
     rw [Set.disjoint_left]; rintro _ ⟨k, rfl⟩ hk; exact hh0a (Ideal.IsPrime.mem_of_pow_mem ‹_› k hk)
   have hqB := IsLocalization.isPrime_of_isPrime_disjoint (Submonoid.powers (h0 * a)) B q ‹_› hdisjB
@@ -195,12 +195,12 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
     apply hqB.ne_top
     rw [eq_top_iff, ← htop, Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mem_map_of_mem _ (monomial_mem x α hα q hxq)
-  haveI : Nontrivial Rb1 := by
+  have : Nontrivial Rb1 := by
     by_contra hnt
     rw [not_nontrivial_iff_subsingleton] at hnt
     apply (Ideal.Quotient.zero_ne_one_iff.2 hI1)
     rw [← map_zero E, ← map_one E]; congr 1; exact Subsingleton.elim _ _
-  haveI : CharP Rb1 p := charP_of_algebra p (R := κ)
+  have : CharP Rb1 p := charP_of_algebra p (R := κ)
   have hne : algebraMap A B (monomial x α) ≠ 0 := fun h => hxne ((IsLocalization.injective B hpowB) (by rw [h, map_zero]))
   generalize hα' : (Fin.append α (fun _ => 0) : Fin (r + d) → ℕ) = α'
   obtain ⟨tb, htbdef⟩ : ∃ tb : Fin (r + d) → Rb1, tb = fun i => algebraMap Rb Rb1 (Fin.append X W i) := ⟨_, rfl⟩
@@ -226,12 +226,12 @@ theorem homogeneousLogChartExistsAtPrime_of_pBasisSpreads (hSp : PBasisSpreadsHo
       simp only [Fin.append_right]
       rw [hEp (W j) (aW j) (haWe j), Ideal.quotEquivOfEq_mk]
   · intro Q _ hQ L _ _ _
-    haveI hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
+    have hLloc : IsLocalRing L := IsLocalization.AtPrime.isLocalRing L Q
     have hfQ : algebraMap A B (monomial x α) ∈ Q := by rw [← hxm]; exact hQ
     have hIQ : Ideal.span {algebraMap A B (monomial x α)} ≤ Q := (Ideal.span_singleton_le_iff_mem _).2 hfQ
-    haveI hQ' : (correspondingIdeal E.symm Q).IsPrime := isPrime_correspondingIdeal E.symm Q hIQ
-    haveI : CharP (Localization.AtPrime (correspondingIdeal E.symm Q)) p := charP_of_algebra p (R := Rb1)
-    haveI : CharP (ResidueField (Localization.AtPrime (correspondingIdeal E.symm Q))) p :=
+    have hQ' : (correspondingIdeal E.symm Q).IsPrime := isPrime_correspondingIdeal E.symm Q hIQ
+    have : CharP (Localization.AtPrime (correspondingIdeal E.symm Q)) p := charP_of_algebra p (R := Rb1)
+    have : CharP (ResidueField (Localization.AtPrime (correspondingIdeal E.symm Q))) p :=
       charP_of_algebra p (R := Localization.AtPrime (correspondingIdeal E.symm Q))
     obtain ⟨d, b', hb', hdim'⟩ := exists_isPBasis_residueField_ringKrullDim_add_eq p (hK2 p) (hReg p) κ hκ Rb1 tb hpb' (correspondingIdeal E.symm Q)
     have hpQ : (p : B) ∈ Q := by rw [hpB]; exact Ideal.mul_mem_right _ _ hfQ

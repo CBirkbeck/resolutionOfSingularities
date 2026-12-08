@@ -24,8 +24,8 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
     (hFiberNormHomogeneity : FiberNormHomogeneity k p) (hAF : HasAnalyticFramesAfterBaseChange k p) (hEx : ExistsDeckTransformationOfSameFiberNorm k p) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) : AffinoidFrames.DeckTransformPropertiesAtAllLevels k p := by
   intro K P _ _ _ _ _ v η n t s j hj hv hfr hsj Y
   have hPb : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P := Y.T.big
-  haveI : CompleteSpace P := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hPb.sph
-  haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hPb
+  have : CompleteSpace P := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hPb.sph
+  have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hPb
   have honto := hPb.onto
   obtain ⟨hHom, hJ, -, hG⟩ := hFiberNormHomogeneity K P v η hfr.vff hfr.thick hv n t j hj Y.S hPb hfr.sep
   have hE : DeckExistsAtOrigin Y.S hj := hEx K P v η n t s j hj hv hfr hsj Y
@@ -43,17 +43,17 @@ theorem deckTransformProperties_of_existsDeckOfSameBlockGeneric {k : Type u} [Fi
     have hacQ := hQ.ac
     have hsphQ := hQ.sph
     have hontoQ := hQ.onto
-    haveI : CompleteSpace Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hsphQ
-    haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hQ
+    have : CompleteSpace Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete hsphQ
+    have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField hQ
     clear hQ
     obtain ⟨A, η', S'', hB'', hη', -, hM, hΦ⟩ := exists_baseChange_powerSeriesModel Y.S hPb hacQ hsphQ hontoQ i hi
     clear algQ
-    letI := A
+    let := A
     obtain ⟨hHom'', -, -, hG''⟩ := hFiberNormHomogeneity K Q v η' hfr.vff hfr.thick (fun g => by rw [hη', hi, hv]) n t j hj S''
       hB'' hfr.sep
     exact exists_ringEquiv_conj_bounded_decks hi hM hΦ honto hsph hontoQ hA hE hPb.ac hFZ hJ hHom'' hG'' ρ ha
-  · haveI : CompleteSpace E.Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete E.big.sph
-    haveI := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField E.big
+  · have : CompleteSpace E.Q := PointwiseOrthonormalFrame.completeSpace_of_sphericallyComplete E.big.sph
+    have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.infinite_residueField_of_isLargeValuedField E.big
     have hi : ∀ x, ‖(E.i : P →+* E.Q) x‖ = ‖x‖ := E.iso
     obtain ⟨hHom', -, -, hG'⟩ := hFiberNormHomogeneity K E.Q v (E.i.comp η) hfr.vff hfr.thick
       (fun g => by rw [AlgHom.comp_apply, E.iso, hv]) n t j hj S' E.big hfr.sep

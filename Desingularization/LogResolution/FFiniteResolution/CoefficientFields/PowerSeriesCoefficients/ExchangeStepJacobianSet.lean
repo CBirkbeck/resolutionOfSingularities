@@ -41,7 +41,7 @@ theorem isUnit_natCast_add_one {m : ℕ} (hm : m + 1 < p) : IsUnit ((m : L) + 1)
 
 theorem exists_sub_C_mem_span_of_derivative_mem (c0 : L) {G : L[X]} (hG : derivative G ∈ Ideal.span {(X ^ p - C c0 : L[X])}) :
     ∃ l : L, G - C l ∈ Ideal.span {(X ^ p - C c0 : L[X])} := by
-  haveI : Nontrivial L := CharP.nontrivial_of_char_ne_one hp.out.ne_one
+  have : Nontrivial L := CharP.nontrivial_of_char_ne_one hp.out.ne_one
   set q : L[X] := X ^ p - C c0 with hq
   have hmon : q.Monic := monic_X_pow_sub_C c0 hp.out.ne_zero
   have hqd : q.natDegree = p := natDegree_X_pow_sub_C _

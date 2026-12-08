@@ -30,7 +30,7 @@ theorem isNoetherianRing_centerRing_and_small_mem_pow (hk : ∀ c : k, algebraMa
 theorem centerRing_over_subfield_of_le (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) {C : ValuationChart (normValuation Ω) K} (hG : C.IsCenterOfFiniteType κ)
     (hκ : κ.toSubring ≤ C.R.toSubring) : letI := algebraOfLE hκ; Algebra.EssFiniteType κ C.R.toSubring := by
   classical
-  letI := algebraOfLE hκ
+  let := algebraOfLE hκ
   obtain ⟨A, hA, hR⟩ := hG
   obtain ⟨S, hS⟩ := hA.exists_finset_eq_adjoin_union
   have hAR : ∀ f ∈ A, f ∈ C.R := fun f hf => by
@@ -72,7 +72,7 @@ variable [CompleteSpace Ω]
 theorem isClosureCompletion_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
     (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : letI := isLocalRing_chartRing C
     ValuationClosure.IsClosureCompletion (normValuation Ω) C.R.val.toRingHom (centerRingClosure C).subtype (toCenterRingClosure C) (paramInRing C) := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   have hm : normLtOneIdeal C.R.toSubring = Ideal.span (Set.range (paramInRing C)) := by
     rw [span_paramInRing C]; ext f
     exact (mem_normLtOneIdeal_iff (isValuationLocal_centerRing C).le f).trans (normValuation_lt_one_iff.symm.trans (mem_maximalIdeal_chartRing_iff C f).symm)
@@ -101,10 +101,10 @@ structure IsNoetherianLocalClosure (p : ℕ) (C : ValuationChart (normValuation 
 
 theorem isNoetherianLocalClosure_centerRing (hk : ∀ c : k, algebraMap k Ω c ∈ (⊥ : Subfield Ω)) (p : ℕ) [Fact p.Prime] [CharP Ω p]
     (C : ValuationChart (normValuation Ω) K) (hT : Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.IsThick (normValuation Ω) K) : IsNoetherianLocalClosure p C := by
-  letI := isLocalRing_chartRing C
+  let := isLocalRing_chartRing C
   have h := isClosureCompletion_centerRing hk p C hT
-  haveI := C.isNoetherianRing_centerRing hk
-  haveI := h.isLocalRing
+  have := C.isNoetherianRing_centerRing hk
+  have := h.isLocalRing
   obtain ⟨c, hc, hb⟩ := AdmissibleGaussIdeals.exists_pos_mul_valuation_pow_le_sum_pMonomial (isThickPBasisRing_comap_chartRing p hk C hT)
   have hp := h.isPBasis_comp (p := p) (coordInRing C ∘ finIdxEquiv C) (isPBasis_comp_equiv _ (isPBasis_coordInRing C hk)) c hc (fun a I => by
     have := hb (fun I => ⟨a I, C.mem_of_mem_centerRing (a I).2⟩) I
@@ -112,7 +112,7 @@ theorem isNoetherianLocalClosure_centerRing (hk : ∀ c : k, algebraMap k Ω c �
     change normValuation Ω _ = normValuation Ω _
     congr 1
     simp [pMonomial, coordInField, coordInRing])
-  haveI : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
+  have : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
   refine ⟨h.isNoetherianRing h.exists_sub_mem_paramIdeal_pow h.isAdicComplete_paramIdeal, ⟨fun x hx => normValuation_le_one_iff.1 (h.le_one ⟨x, hx⟩), fun x hx h1 => ?_⟩, ?_,
     fun s hs => ?_, h.exists_sub_mem_paramIdeal_pow, fun s => (h.exists_sub_lt_one s).imp fun r hr => normValuation_lt_one_iff.1 hr⟩
   · obtain ⟨u, hu⟩ := ((h.isUnit_iff ⟨x, hx⟩).2 (normValuation_eq_one_iff.2 h1)).exists_right_inv
@@ -158,7 +158,7 @@ omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem ringHom_apply_eq_of_mem_bot (p : ℕ) [Fact p.Prime] [CharP Ω p] {T : Type u} [CommRing T] (j σ : T →+* Ω) (hj : Function.Injective j)
     (x : T) (hx : j x ∈ (⊥ : Subfield Ω)) : σ x = j x := by
   obtain ⟨n, hn⟩ : ∃ n : ℤ, (n : Ω) = j x := by
-    letI : Algebra (ZMod p) Ω := ZMod.algebra Ω p
+    let : Algebra (ZMod p) Ω := ZMod.algebra Ω p
     have : (⊥ : Subfield Ω) ≤ (algebraMap (ZMod p) Ω).fieldRange := bot_le
     obtain ⟨c, hc⟩ := this hx
     obtain ⟨n, rfl⟩ := ZMod.intCast_surjective c
@@ -172,8 +172,8 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
     ∃ E : Finset (Fin C.r → ℕ), ((z : Ω) ≠ 0 → E.Nonempty) ∧
       (∀ b : ℝ, (∀ π, IsInUnitBall S C.x π → ‖π z‖ ≤ b) → ∀ α ∈ E, ‖∏ i, C.x i ^ α i‖ ≤ b) ∧
       ∀ (μ : Ω) (T' : Subring Ω), T ≤ T' → (∀ α ∈ E, (∏ i, C.x i ^ α i) / μ ∈ T') → (z : Ω) / μ ∈ T' := by
-  haveI := isLocalRing_of_isValuationLocal hT
-  haveI : CharP T p := RingHom.charP T.subtype Subtype.val_injective p
+  have := isLocalRing_of_isValuationLocal hT
+  have : CharP T p := RingHom.charP T.subtype Subtype.val_injective p
   have hx : ∀ α, ((MonomialBoundsOnBall.xMonomial (fun i => ι (coordInRing C i)) α : T) : Ω) = ∏ i, C.x i ^ α i := fun α => by
     simp only [MonomialBoundsOnBall.xMonomial]; push_cast
     exact Finset.prod_congr rfl fun i _ => congrArg (· ^ α i) (hι _)

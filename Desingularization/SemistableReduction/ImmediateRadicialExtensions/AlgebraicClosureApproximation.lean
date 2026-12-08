@@ -23,7 +23,7 @@ theorem exists_mem_algebraicClosure_norm_sub_le {k : Type u} [Field k] {P : Type
     [Algebra k P] (hBig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (M : IntermediateField k P) (τ : P) (r s : ℝ) (hrs : r < s)
     (hyp : ∀ h : P ≃ₐ[k] P, IsIsometryFixing (M : Set P) h → ‖h τ - τ‖ ≤ r) :
     ∃ c ∈ algebraicClosure M P, ‖τ - c‖ ≤ s := by
-  haveI := hBig.ac
+  have := hBig.ac
   have hr0 : 0 ≤ r := by
     have := hyp AlgEquiv.refl ⟨fun _ => rfl, fun _ _ => rfl⟩
     simpa using this
@@ -32,7 +32,7 @@ theorem exists_mem_algebraicClosure_norm_sub_le {k : Type u} [Field k] {P : Type
   obtain ⟨t, hrt, hts⟩ := exists_between hrs
   obtain ⟨b, hb⟩ := hBig.onto t (hr0.trans hrt.le)
   let C := algebraicClosure M P
-  haveI : IsAlgClosed C := IsAlgClosure.isAlgClosed M
+  have : IsAlgClosed C := IsAlgClosure.isAlgClosed M
   let φ : C →+* P := algebraMap C P
   obtain ⟨L, σ, hσ, ⟨hτL, hστ⟩, hfix⟩ := Desingularization.AbsorbingWords.HahnSeriesApproximation.exists_subfield_ringHom_close φ (b := τ) (b' := τ + b)
     (fun c => by

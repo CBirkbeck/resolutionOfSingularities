@@ -58,8 +58,8 @@ theorem height_succ_le_comap {S : Type u_1} {B : Type u_2} [CommRing S] [CommRin
 theorem height_le_comap_C_add_one {R : Type u_1} [CommRing R] [IsNoetherianRing R] (P : Ideal R[X])
     [hP : P.IsPrime] : P.height ≤ (P.comap C).height + 1 := by
   set p : Ideal R := P.comap C with hp
-  haveI : p.IsPrime := Ideal.comap_isPrime C P
-  haveI : P.LiesOver p := by
+  have : p.IsPrime := Ideal.comap_isPrime C P
+  have : P.LiesOver p := by
     rw [Ideal.liesOver_iff, Ideal.under, Polynomial.algebraMap_eq]
   have h1 := Ideal.height_le_height_add_of_liesOver p P
   rw [Polynomial.algebraMap_eq] at h1
@@ -68,7 +68,7 @@ theorem height_le_comap_C_add_one {R : Type u_1} [CommRing R] [IsNoetherianRing 
   have hIP : I ≤ P := by
     rw [hI, Ideal.map_le_iff_le_comap]
   set Qb : Ideal (R[X] ⧸ I) := Ideal.map (Ideal.Quotient.mk I) P with hQb
-  haveI hQbp : Qb.IsPrime := by
+  have hQbp : Qb.IsPrime := by
     refine Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective ?_
     rw [Ideal.mk_ker]
     exact hIP
@@ -81,7 +81,7 @@ theorem height_le_comap_C_add_one {R : Type u_1} [CommRing R] [IsNoetherianRing 
     rw [Ideal.polynomialQuotientEquivQuotientPolynomial_symm_mk, Polynomial.map_C]
   rw [← RingEquiv.height_comap e Qb]
   set Q : Ideal (R ⧸ p)[X] := Qb.comap e with hQ
-  haveI : Q.IsPrime := Ideal.comap_isPrime _ _
+  have : Q.IsPrime := Ideal.comap_isPrime _ _
   have hComapEqBot : Q.comap C = ⊥ := by
     rw [eq_bot_iff]
     intro d hd
@@ -102,7 +102,7 @@ where
       by_contra hne
       let K := FractionRing D
       let M : Submonoid D[X] := Submonoid.map C (nonZeroDivisors D)
-      letI : Algebra D[X] K[X] := Polynomial.algebra D K
+      let : Algebra D[X] K[X] := Polynomial.algebra D K
       have : IsLocalization M K[X] := Polynomial.isLocalization (nonZeroDivisors D) K
       have hdisj : ∀ J : Ideal D[X], J ≤ Q → Disjoint (M : Set D[X]) (J : Set D[X]) := by
         intro J hJ
@@ -138,9 +138,9 @@ theorem height_le_of_adjoin_one {A : Type u_1} {B : Type u_2} [CommRing A] [IsNo
   intro hs a c hc hx Q _
   set g : A[X] →+* B := eval₂RingHom f x with hg
   set p : Ideal A := RingHom.ker f with hp
-  haveI : p.IsPrime := RingHom.ker_isPrime f
+  have : p.IsPrime := RingHom.ker_isPrime f
   set J : Ideal A[X] := Ideal.map C p with hJ
-  haveI : J.IsPrime := Ideal.isPrime_map_C_of_isPrime
+  have : J.IsPrime := Ideal.isPrime_map_C_of_isPrime
   have hgC : g.comp C = f := by
     ext r
     simp [hg]

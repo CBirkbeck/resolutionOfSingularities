@@ -29,10 +29,10 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
   have := ringChar.charP ℓA.gr
   obtain ⟨D, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField (R := ℓA.gr) hγ
   let ι : ℓA.gr →+* MvPolynomial (Fin n) v.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra ℓA.gr (MvPolynomial (Fin n) v.integer) := ι.toAlgebra
+  let : Algebra ℓA.gr (MvPolynomial (Fin n) v.integer) := ι.toAlgebra
   have ha : ∀ c : ℓA.gr, algebraMap ℓA.gr (MvPolynomial (Fin n) v.integer) c = C ⟨c, hle c.2⟩ := fun _ => rfl
   let ιB : ℓA.gr →+* MvPolynomial (Fin b) v.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra ℓA.gr (MvPolynomial (Fin b) v.integer) := ιB.toAlgebra
+  let : Algebra ℓA.gr (MvPolynomial (Fin b) v.integer) := ιB.toAlgebra
   have haB : ∀ c : ℓA.gr, algebraMap ℓA.gr (MvPolynomial (Fin b) v.integer) c = C ⟨c, hle c.2⟩ := fun _ => rfl
   choose h hh1 hh2 using exists_act_eq_isPresentedFunctionWithResidue ℓA hA P₀ hP₀ σA
   let σt : Fin D → (MvPolynomial (Fin n) v.integer →+* F) → F :=

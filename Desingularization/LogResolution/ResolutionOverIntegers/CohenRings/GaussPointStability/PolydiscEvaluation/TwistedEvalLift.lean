@@ -61,7 +61,7 @@ theorem algebraMap_constantCoeff_lift_eq_eval (θ : D.A →+* MvPowerSeries (Fin
 theorem isUnit_lift_of_untiltFieldNorm_eq_one (hC : UntiltFieldIsValued V) (θ : D.A →+* MvPowerSeries (Fin l) (UntiltRing V P.ξ))
     (hθ : ∀ a, mapUntiltField P l (θ a) = D.laurentToPowerSeries (D.pre a)) (a : D.A) (ha : untiltFieldNorm V P.ξ (P.η ⟨a, D.subalgebra_le_supportRing a.2⟩) = 1) :
     IsUnit (θ a) := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   rw [MvPowerSeries.isUnit_iff_constantCoeff]
   set o := MvPowerSeries.constantCoeff (θ a)
   have ho := algebraMap_constantCoeff_lift_eq_eval D θ hθ a

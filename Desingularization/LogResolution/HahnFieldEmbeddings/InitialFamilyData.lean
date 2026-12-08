@@ -26,8 +26,8 @@ noncomputable def pointMap [Desingularization.LogResolution.IsPerfectPrimeField 
   hf f hf := by
     let φK : g →+* K := g.subtype.codRestrict K.toSubfield.toSubring fun c => hK.mem_of_mem_ground c c.2
     let φV : g →+* (Desingularization.restrict (normValuation Ω) K).integer := φK.codRestrict _ fun c => (hK.norm_le_one _ c.2 : ‖(c : Ω)‖₊ ≤ 1)
-    letI : Algebra g K := φK.toAlgebra
-    letI : Algebra g (Desingularization.restrict (normValuation Ω) K).integer := φV.toAlgebra
+    let : Algebra g K := φK.toAlgebra
+    let : Algebra g (Desingularization.restrict (normValuation Ω) K).integer := φV.toAlgebra
     obtain ⟨c, hc, G, hG, hv⟩ := h (fun _ => rfl) f hf
     exact ⟨c, hc, G, IsPresentedFunction.groundPolynomial_of_overField (κ := g) (v := Desingularization.restrict (normValuation Ω) K) (fun _ => rfl) (isFFiniteSubfield_groundComapSubfield hK.isFFiniteSubfield hK.mem_of_mem_ground)
       (fun c hc => show ‖(c : Ω)‖₊ ≤ 1 from hK.norm_le_one _ hc) (fun c => c.2) hG, hv⟩

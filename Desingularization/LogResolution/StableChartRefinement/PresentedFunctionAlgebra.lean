@@ -13,8 +13,8 @@ theorem RingEquivTransfer.of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] 
   classical
   obtain ⟨h1, h2, s, hs⟩ := h
   have hc : ringChar S = ringChar R := by
-    haveI := ringChar.charP R
-    haveI : CharP S (ringChar R) := charP_of_injective_ringHom (f := (e : R →+* S)) e.injective _
+    have := ringChar.charP R
+    have : CharP S (ringChar R) := charP_of_injective_ringHom (f := (e : R →+* S)) e.injective _
     exact ringChar.eq S _
   refine ⟨MulEquiv.isField h1 e.symm.toMulEquiv, hc ▸ h2, s.image e, fun c => ?_⟩
   obtain ⟨f, hf⟩ := hs (e.symm c)
@@ -57,13 +57,13 @@ theorem overField_of_isHenselianFunctionWithResidue (κ : Type u) [Field κ] [Al
 
 theorem of_isHenselianFunctionWithResidue {f : (A →+* F) → F} {a : A} (hf : Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I f a) : IsPresentedFunctionWithResidue g I f a := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact (iff_overGroundField_of_isGround h).2 (overField_of_isHenselianFunctionWithResidue g hf)
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 hf
 
 theorem of_overField_of_range_le_ground {κ : Type u} [Field κ] [Algebra κ A] (h : IsGround g) (hr : ∀ c, algebraMap κ A c ∈ g)
     {f : (A →+* F) → F} {a : A} (hf : HenselianFunctions.IsPresentedFunctionWithResidue κ I f a) : IsPresentedFunctionWithResidue g I f a := by
-  letI : Field g := h.1.toField
+  let : Field g := h.1.toField
   exact (iff_overGroundField_of_isGround h).2 (Desingularization.LogResolution.ThickLocalUniformization.henselValues.isPresentedFunctionWithResidue_comp (κ' := g) ((algebraMap κ A).codRestrict g hr) (RingHom.id A) (fun _ => rfl)
     (fun _ ha => ha) hf)
 
@@ -72,8 +72,8 @@ theorem overField_of_ground_le_range (κ : Type u) [Field κ] [Algebra κ A] (hr
   by_cases h : IsGround g
   swap
   · exact overField_of_isHenselianFunctionWithResidue κ ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf)
-  letI : Field g := h.1.toField
-  haveI : Nontrivial A := g.subtype_injective.nontrivial
+  let : Field g := h.1.toField
+  have : Nontrivial A := g.subtype_injective.nontrivial
   have hinj : Function.Injective (algebraMap κ A) := (algebraMap κ A).injective
   let e := ((⊤ : Subring κ).equivMapOfInjective (algebraMap κ A) hinj)
   let e' : g →+* κ := (⊤ : Subring κ).subtype.comp ((e.symm : _ →+* _).comp (Subring.inclusion (S := g)
@@ -91,7 +91,7 @@ theorem add {f f' : (A →+* F) → F} {a b : A} (hf : IsPresentedFunctionWithRe
   by_cases h : IsGround g
   swap
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_add ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hg))
-  letI : Field g := h.1.toField
+  let : Field g := h.1.toField
   obtain ⟨P', zf, zg, h1, h2, h3⟩ := HenselianFunctions.RingOperations.exists_implicitPresentation_of_pair ((iff_overGroundField_of_isGround h).1 hf) ((iff_overGroundField_of_isGround h).1 hg)
   refine (iff_overGroundField_of_isGround h).2 ⟨P', zf + zg, ?_, fun π hπ y hy => ?_⟩
   · rw [map_add]; convert I.add_mem h1 h2 using 1; ring
@@ -102,7 +102,7 @@ theorem mul {f f' : (A →+* F) → F} {a b : A} (hf : IsPresentedFunctionWithRe
   by_cases h : IsGround g
   swap
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_mul ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hg))
-  letI : Field g := h.1.toField
+  let : Field g := h.1.toField
   obtain ⟨P', zf, zg, h1, h2, h3⟩ := HenselianFunctions.RingOperations.exists_implicitPresentation_of_pair ((iff_overGroundField_of_isGround h).1 hf) ((iff_overGroundField_of_isGround h).1 hg)
   refine (iff_overGroundField_of_isGround h).2 ⟨P', zf * zg, ?_, fun π hπ y hy => ?_⟩
   · rw [map_mul]
@@ -113,27 +113,27 @@ theorem mul {f f' : (A →+* F) → F} {a b : A} (hf : IsPresentedFunctionWithRe
 
 theorem neg {f : (A →+* F) → F} {a : A} (hf : IsPresentedFunctionWithResidue g I f a) : IsPresentedFunctionWithResidue g I (fun π => - f π) (- a) := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact (iff_overGroundField_of_isGround h).2 (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_neg ((iff_overGroundField_of_isGround h).1 hf))
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_neg ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf))
 
 theorem of_sub_mem {f : (A →+* F) → F} {a b : A} (hf : IsPresentedFunctionWithResidue g I f a) (hab : a - b ∈ I) : IsPresentedFunctionWithResidue g I f b := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact (iff_overGroundField_of_isGround h).2 (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_of_sub_mem ((iff_overGroundField_of_isGround h).1 hf) hab)
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_of_sub_mem ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) hab)
 
 theorem congr {f f' : (A →+* F) → F} {a : A} (hf : IsPresentedFunctionWithResidue g I f a) (h' : ∀ π, Desingularization.HenselianFunctions.IsAdmissible I π → f' π = f π) :
     IsPresentedFunctionWithResidue g I f' a := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact (iff_overGroundField_of_isGround h).2 (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_congr ((iff_overGroundField_of_isGround h).1 hf) h')
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) h')
 
 theorem inv {f : (A →+* F) → F} {a u : A} (hf : IsPresentedFunctionWithResidue g I f a) (hu : u * a - 1 ∈ I) :
     IsPresentedFunctionWithResidue g I (fun π => (f π)⁻¹) u := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact (iff_overGroundField_of_isGround h).2 (HenselianFunctions.RingOperations.isPresentedFunctionWithResidue_inv ((iff_overGroundField_of_isGround h).1 hf) hu)
   · exact (iff_isHenselianFunctionWithResidue_of_not_isGround h).2 (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_inv ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) hu)
 
@@ -166,7 +166,7 @@ variable [IsUltrametricDist F] [CompleteSpace F]
 theorem norm_sub_lt_one_and_norm_le_one {f : (A →+* F) → F} {a : A} (hf : IsPresentedFunctionWithResidue g I f a) (π : A →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) :
     ‖f π - π a‖ < 1 ∧ ‖f π‖ ≤ 1 := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.RingOperations.norm_sub_lt_one_and_norm_le_one (fun P π hπ => (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ).exists) ((iff_overGroundField_of_isGround h).1 hf) π hπ
   · exact Desingularization.HenselianFunctions.IsHenselianFunction.norm_sub_lt_one_and_norm_le_one ((iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf) π hπ
 
@@ -177,7 +177,7 @@ theorem presentedFunctionRingOps : PresentedFunctionRingOps A F g I :=
 theorem presentedFunctionImplicitRoots : PresentedFunctionImplicitRoots A F g I := by
   intro B _ T τ hT m G y₀ hG hU
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     obtain ⟨y, h1, h2⟩ := HenselianFunctions.ImplicitFunctions.closedUnderImplicitFunctions_of_existsUniqueSolution (κ := g) (I := I) (F := F)
       (fun P π hπ => UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ) B T τ (fun b a hb => (iff_overGroundField_of_isGround h).1 (hT b a hb)) m G y₀ hG hU
     exact ⟨y, fun l => (iff_overGroundField_of_isGround h).2 (h1 l), h2⟩
@@ -187,7 +187,7 @@ theorem presentedFunctionImplicitRoots : PresentedFunctionImplicitRoots A F g I 
 theorem comp_isometry {f : (A →+* F) → F} {a : A} (hf : IsPresentedFunctionWithResidue g I f a) (j : F →+* F) (hj : ∀ z, ‖j z‖ = ‖z‖)
     (π : A →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) : f (j.comp π) = j (f π) := by
   by_cases h : IsGround g
-  · letI : Field g := h.1.toField
+  · let : Field g := h.1.toField
     exact Desingularization.LogResolution.ThickLocalUniformization.henselValues.apply_comp_isometry_eq j hj ((iff_overGroundField_of_isGround h).1 hf) π hπ
   obtain ⟨p, z, -, hfz⟩ := (iff_isHenselianFunctionWithResidue_of_not_isGround h).1 hf
   obtain ⟨y, hy, -⟩ := Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π hπ

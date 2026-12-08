@@ -8,9 +8,9 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 theorem artinSchreierUniversalSolutionRecentred_of_reductionOfNonsplit {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
     (hred : UniversalArtinSchreier.ArtinSchreierReductionOfNonsplit k p) : ArtinSchreierUniversalSolutionRecentred k p := by
   intro P _ _ _ hP π y₀ H hπ hH hy₀ hπ1 _ hfin
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
-  haveI : IsAlgClosed P := hP.ac
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : IsAlgClosed P := hP.ac
   by_cases hA : ∀ r : ℝ, 0 < r → r < 1 → ArtinSchreierSplitsOn p π H 0 r
   · exact UniversalArtinSchreier.exists_universalArtinSchreierSolution_of_splitsOn p hP.onto hπ hπ1 hH hy₀ hA
   · have hB : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ ¬ ArtinSchreierSplitsOn p π H 0 r := by

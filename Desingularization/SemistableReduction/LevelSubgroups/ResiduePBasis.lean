@@ -29,7 +29,7 @@ lemma residue_sum_monomial_mul_pow {u : Fin j → F} (hu : ∀ m, ‖u m‖ ≤ 
 
 lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : UnipotentFrames.IsPBasis p (fun i => residue (u i)) := by
   have hp0 : p ≠ 0 := hp.out.ne_zero
-  haveI : NeZero p := ⟨hp0⟩
+  have : NeZero p := ⟨hp0⟩
   have hu : ∀ m, ‖u m‖ ≤ 1 := fun m => (h.2 (fun _ => 0) (fun _ => 0)).2 m
   have hle : ∀ (a : (Fin j → Fin p) → F) J, ‖∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p‖ ≤ 1 → ‖a J‖ ≤ 1 :=
     fun a J hz => (pow_le_one_iff_of_nonneg (norm_nonneg _) hp0).1 ((h.2 a J).1.trans hz)

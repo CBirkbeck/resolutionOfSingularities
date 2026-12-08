@@ -129,8 +129,8 @@ theorem completionPSpannedByCoordinates_of_valuationTopologyFinerThanAdic (hE : 
   have := d.reg
   have hε := hE hc κ K hκ hK hth A₀ hfg hfr hle N τ d hτ hpb hA hsp hrk hD
   have hR := hK2 hc κ K hκ hK hth A₀ hfg hfr hle N τ d hτ hpb hA hsp hrk hD
-  haveI : IsLocalRing d.R.toSubring := inferInstanceAs (IsLocalRing d.R)
-  haveI : IsNoetherianRing d.R.toSubring := inferInstanceAs (IsNoetherianRing d.R)
+  have : IsLocalRing d.R.toSubring := inferInstanceAs (IsLocalRing d.R)
+  have : IsNoetherianRing d.R.toSubring := inferInstanceAs (IsNoetherianRing d.R)
   have hF := CompletionInClosure.adicCompletion_subset_closureSubfield w K A₀ d hD
   refine (completionPBasisOfPBasisOfAdicFiner p Ω w hc d.R.toSubring (fun f => d.dom f) hε _ _ ?_ hR ?_).1
   · intro i

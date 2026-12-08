@@ -8,9 +8,9 @@ theorem mem_away_of_isIntegral {Λ K : Type u} [CommRing Λ] [Field K] [Algebra 
     (x : K) (hx : IsIntegral (away A f) x) : x ∈ away A f := by
   have hle : A ≤ away A f := fun y hy => Algebra.subset_adjoin (Or.inl hy)
   have hfi : f⁻¹ ∈ away A f := Algebra.subset_adjoin (Or.inr rfl)
-  letI : Algebra A (away A f) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsScalarTower A (away A f) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsLocalization (Submonoid.powers (⟨f, hf⟩ : A)) (away A f) := by
+  let : Algebra A (away A f) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsScalarTower A (away A f) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsLocalization (Submonoid.powers (⟨f, hf⟩ : A)) (away A f) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} h => ⟨1, ?_⟩⟩⟩
     · obtain ⟨n, hn⟩ := y.2
       have hy : ((y : A) : K) = f ^ n := by rw [← hn]; rfl

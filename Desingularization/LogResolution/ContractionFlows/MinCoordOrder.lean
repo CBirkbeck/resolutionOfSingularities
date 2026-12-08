@@ -232,7 +232,7 @@ theorem norm_normalizingConst_succ_eq_pow (H : TaylorMapHypotheses β T p) (hord
     ‖(lev (N + 1)).κ‖ = ‖(lev N).κ‖ ^ p := by
   classical
   have hp := (Fact.out : p.Prime)
-  haveI : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
+  have : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) p := charP_mvPowerSeries p
   have hpn : 1 ≤ p * n := Nat.mul_pos hp.pos hn
   have hH0 : ord ((lev N).e (lev N).m₀) = n := by
     obtain ⟨m, hm⟩ := exists_minCoordOrder_eq_order_coord (ord := ord) lev N

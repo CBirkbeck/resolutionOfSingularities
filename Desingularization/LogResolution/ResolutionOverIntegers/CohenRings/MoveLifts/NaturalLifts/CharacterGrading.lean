@@ -98,7 +98,7 @@ open Classical in
 theorem coe_decompose_sum (a : A) :
     letI := gradedRing G A hA
     ∑ v ∈ (DirectSum.decompose (gradingPiece G A) a).support, ((DirectSum.decompose (gradingPiece G A) a v : A) : K') = a := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   classical
   have := congrArg (fun z : A => (z : K')) (DirectSum.sum_support_decompose (gradingPiece G A) a)
   simpa [AddSubmonoidClass.coe_finsetSum] using this
@@ -108,7 +108,7 @@ theorem decompose_add_mul_of_mem_piece {u : Fin l → ℤ} {f : K'} (hf : f ∈ 
     letI := gradedRing G A hA
     f * ((DirectSum.decompose (gradingPiece G A) b w : A) : K') =
       ((DirectSum.decompose (gradingPiece G A) a (u + w) : A) : K') := by
-  letI := gradedRing G A hA
+  let := gradedRing G A hA
   classical
   set da := DirectSum.decompose (gradingPiece G A) a with hda
   set db := DirectSum.decompose (gradingPiece G A) b with hdb

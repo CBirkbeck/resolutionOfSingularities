@@ -67,11 +67,11 @@ include hk in
 theorem adjoinTuple_of_isAffineModel {g : Subfield Ω} {A : Subalgebra k Ω} (hA : IsAffineModel g (normValuation Ω) K A) (hL : L = adjoinTuple K z) (h : ∀ c ∈ g, c ∈ L) :
     letI := algebraOfSubfieldLE g L h; Algebra.EssFiniteType g L := by
   classical
-  letI := algebraOfSubfieldLE g L h
+  let := algebraOfSubfieldLE g L h
   obtain ⟨S, hS⟩ := Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.exists_overGround_eq_adjoin_finset hk hA
   let T : Finset Ω := S ∪ Finset.univ.image z
   let D := IntermediateField.adjoin g (T : Set Ω)
-  haveI : Algebra.EssFiniteType g D := IntermediateField.essFiniteType_iff.2 ⟨T, rfl⟩
+  have : Algebra.EssFiniteType g D := IntermediateField.essFiniteType_iff.2 ⟨T, rfl⟩
   have hSK : ∀ x ∈ S, x ∈ K := fun x hx =>
     (show x ∈ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g K _ from hS ▸ IntermediateField.subset_adjoin g _ hx)
   have h1 : D ≤ Desingularization.LogResolution.LocalUniformizationCharts.LocalUniformizationCharts.GaussExtensions.overGround g L h := IntermediateField.adjoin_le_iff.2 fun x hx => by

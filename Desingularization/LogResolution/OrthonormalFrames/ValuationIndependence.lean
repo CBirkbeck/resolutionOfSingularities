@@ -181,7 +181,7 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
 
 private theorem trdeg_finite_of_essFiniteType {F E : Type u} [Field F] [Field E] [Algebra F E] [Algebra.EssFiniteType F E] :
     Algebra.trdeg F E < Cardinal.aleph0 := by
-  haveI : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra F E) E :=
+  have : Algebra.IsAlgebraic (Algebra.EssFiniteType.subalgebra F E) E :=
     IsLocalization.isAlgebraic E (Algebra.EssFiniteType.submonoid F E)
   refine lt_of_le_of_lt (Algebra.IsAlgebraic.trdeg_le_cardinalMk F
     ((Algebra.EssFiniteType.finset F E : Finset E) : Set E) (alg := this)) ?_
@@ -213,7 +213,7 @@ theorem pos_of_rationalRank_add_residueTrdeg_lt_trdeg {p : ℕ} [Fact p.Prime] [
     {M : ℕ} (hK : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (e + b + c + M)) {W : Fin b → K} {x : Fin c → K} (hW : Desingularization.AlgebraicIndependentResidues kap v W)
     (hx : Desingularization.MultiplicativelyIndependentValues v x) (hcork : ((Desingularization.rationalRank v + Desingularization.residueTrdeg kap v : ℕ) : Cardinal.{u}) < Algebra.trdeg kap K) :
     0 < M := by
-  haveI := essFiniteType_of_exists_finset_closure_eq_top kap hfg
+  have := essFiniteType_of_exists_finset_closure_eq_top kap hfg
   obtain ⟨D, hD⟩ := Cardinal.lt_aleph0.1 (trdeg_finite_of_essFiniteType (F := kap) (E := K))
   have h1 := Desingularization.LogResolution.PBasisDegree.PDegree.pDegreeAddTrdeg p kap K e D hk hD
   have h2 := (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.hasUniquePDegreeOfFrobeniusFinite p K (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.frobeniusFiniteOfHasPDegree p K _ hK)).2 _ _ hK h1

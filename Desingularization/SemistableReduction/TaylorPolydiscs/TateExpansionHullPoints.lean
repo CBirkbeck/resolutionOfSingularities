@@ -8,7 +8,7 @@ namespace Desingularization.SemistableReduction.UniversalPolydiscs
 theorem tateExpansionHullPoints_of_fiberSystemBaseChangeVolume {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hL : Desingularization.AbsorbingWords.SmallEmbeddingExtendsToRingEquiv.{u}) (hvol : UniversalPolydiscFiberBaseChangeAndVolume k p) : TateExpansionHullPoints k := by
   intro L P _ _ _ _ _ m B y η Ψ hBig hR hF H
-  haveI : CompleteSpace P := completeSpace_of_sphericallyComplete hBig.sph
+  have : CompleteSpace P := completeSpace_of_sphericallyComplete hBig.sph
   refine ⟨isFiberSystem_expansion H hF, fun r c h => supNorm_sum_smul_eq_sum_smul_expansion H c h, fun b hb => ?_, fun g hg hfix => ?_,
     fun Q _ _ _ i hi Ψ' hΨ' => exists_tateExpansionHull_map_of_isIsometric H Q i hi Ψ' hΨ'⟩
   · obtain ⟨g, hg, hgη⟩ := exists_algEquiv_apply_eq_evalAt_expansion hL hBig hF H hb

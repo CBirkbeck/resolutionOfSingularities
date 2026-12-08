@@ -56,7 +56,7 @@ theorem exists_subalgebra_quotientHom_of_isChartLift {Λ K : Type u} [CommRing �
       ∀ b : B, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.DistinguishedQuotient.ReadsThroughBallPoint θ (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom c.n) P b b := by
   obtain ⟨⟨W0, hW0, hVW⟩, -, -, -⟩ := hV
   have hdj : IsDistinguished Vp (j (c.C.definingEquation p)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished Vp c.n c.S c.C j τ hChartLiftP.2.1
-  haveI := (hCy _ hdj).2.1
+  have := (hCy _ hdj).2.1
   have hv : Vp.v (∏ i, τ i ^ c.C.α i) < 1 := hChartLiftP.2.1.2.2
   set mP := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.UnitBallSubalgebra.openUnitBallIdeal hCy hdj c.A (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.FrameOrder.UniformCokernelBound.ChartResidue.residueOfChart Vp c j) with hmP
   have hmPp : mP.IsPrime := inferInstance
@@ -108,8 +108,8 @@ theorem exists_subalgebra_quotientHom_of_isChartLift {Λ K : Type u} [CommRing �
     obtain ⟨a, ha, b, hb, hb0, e⟩ := c.chart.2.1 x
     exact ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ ha, b, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ hb, hb0, e⟩
   have hR1int : ∀ x : K, IsIntegral R1 x → x ∈ R1 := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.integrallyClosed_localizationAt c.A c.chart.2.2 mP hmPp
-  letI := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.isFractionRing_of_forall_eq_div R1 hfrac
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
+  let := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.isFractionRing_of_forall_eq_div R1 hfrac
+  have := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
   have hBR' : B ≤ R' := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.BallChartLift.le_of_mem_spec hR'B
   have hle0 : ∀ g ∈ I R1, P.seminorm g ≤ P.seminorm f₀ := by
     intro g hg
@@ -196,7 +196,7 @@ theorem exists_subalgebra_quotientHom_of_isChartLift {Λ K : Type u} [CommRing �
     rw [e2]; exact hκ _ hmem
   have hf0B : (f 0 : K) ∈ normalization (Algebra.adjoin Λ ((R1 : Set K) ∪ (fun g => g / (f 0 : K)) '' I R1)) :=
     Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.NormalizationIntegralClosure.le_normalization_adjoin_union_div R1 _ _ (f 0).2
-  haveI hdomP : IsDomain (UntiltRing Vp P.ξ) := (hCy P.ξ P.dist).2.1
+  have hdomP : IsDomain (UntiltRing Vp P.ξ) := (hCy P.ξ P.dist).2.1
   have rPB : ∀ b : normalization (Algebra.adjoin Λ ((R1 : Set K) ∪ (fun g => g / (f 0 : K)) '' I R1)),
       Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.DistinguishedQuotient.ReadsThroughBallPoint θ (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom c.n) P b b := by
     have hne : ∀ hx : (f 0 : K) ∈ P.R, P.η ⟨f 0, hx⟩ ≠ 0 :=

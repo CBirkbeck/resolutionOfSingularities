@@ -34,11 +34,11 @@ theorem apply_mem_closure_of_isHenselianLetterExtension {e : ℕ} {ℓ : Paramet
     {T : (MvPolynomial (Fin e) (centerSubring C') →+* Ω) → (centerSubring C →+* Ω)} (h : IsHenselianLetterExtension ℓ C C' ν T) (π : MvPolynomial (Fin e) (centerSubring C') →+* Ω)
     (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial (Desingularization.restrict (normValuation Ω) K) (centerSubring C') e) π) (E : Set Ω) (hE : ∀ x, π x ∈ E) (b : centerSubring C) : T π b ∈ closure E := by
   obtain ⟨q, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k Ω
-  haveI : IsNoetherianRing C'.R := C'.isNoetherianRing_centerRing hk
+  have : IsNoetherianRing C'.R := C'.isNoetherianRing_centerRing hk
   let ε : centerSubring C' ≃+* C'.R :=
     { toFun := fun x => ⟨x, x.2⟩, invFun := fun x => ⟨⟨x, C'.mem_of_mem_centerRing x.2⟩, x.2⟩, left_inv := fun _ => rfl, right_inv := fun _ => rfl,
       map_mul' := fun _ _ => rfl, map_add' := fun _ _ => rfl }
-  haveI : IsNoetherianRing (centerSubring C') := isNoetherianRing_of_ringEquiv _ ε.symm
+  have : IsNoetherianRing (centerSubring C') := isNoetherianRing_of_ringEquiv _ ε.symm
   exact GroundAdjunction.apply_mem_closure_of_isPresentedFunctionWithResidue ((IsPresentedFunction.isGround_groundPolynomial_iff (fun c hc => h.le.1.1 (h.gr_le c hc)) e).2 ℓ.gr_ok.1)
     (h.hf b ⟨b, h.le.1.1 b.2⟩ rfl) π hπ E hE
 
@@ -165,7 +165,7 @@ theorem exists_chart_of_ratRank_eq_of_isGaussTuple (hR : PushedRatRankEq (X := X
     exact X.isFull_adjoinTuple hr (isGaussTuple_variables Z)
   have hq := LocalUniformizationCharts.LocalUniformizationCharts.ringExpChar_eq (Ω := Ω) (p := q)
   subst hq
-  haveI : CharP (adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (ringExpChar Ω) :=
+  have : CharP (adjoinTuple (adjoinTuple K ![Y.u]) Z.b) (ringExpChar Ω) :=
     (RingHom.charP_iff_charP (adjoinTuple (adjoinTuple K ![Y.u]) Z.b).val.toRingHom _).2 inferInstance
   exact DerivationClosure.isThick_fieldRange_of_dense _ hk _ (LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_comp_equiv (LocalUniformizationCharts.LocalUniformizationCharts.finIdxEquiv C₂') (LocalUniformizationCharts.LocalUniformizationCharts.isPBasis_coordInField C₂')) hF ϑ (theta_mem_closure_adjoinTuple hB hTC hj hϑ)
     (mem_closure_range_theta hB hTC hj hϑ hThetaInvExt hGa)

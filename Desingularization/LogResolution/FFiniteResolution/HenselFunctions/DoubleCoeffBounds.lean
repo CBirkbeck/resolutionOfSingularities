@@ -470,7 +470,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
   intro K _ v κ hκ F _ _ _ _ e f hf μ hμ0 hμ1
   classical
   obtain ⟨a₀, hf⟩ := hf
-  letI := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
+  let := algebraSubfieldMvPolynomial κ v.integer (toSubring_le_integer_of_valuation_eq_one v κ hκ) e
   obtain ⟨P, z, -, hsol⟩ := hf
   obtain ⟨l, c, M, y₁, hl, hc, hM, hlM, hy₁0, hy₁arg, hdet, θ₀, hθ₀, hov⟩ := exists_overconvergent_truncatedSystem v P μ hμ0 hμ1
   let N := Fintype.card (Σ l : Fin P.r, Fin (P.n l))
@@ -564,7 +564,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
     hsmall _ (by
       rw [map_sub, hGR j, map_mul, map_C, map_C, map_X]
       exact hGs j)
-  letI := algebraSubfieldMvPolynomial κ R hκR e
+  let := algebraSubfieldMvPolynomial κ R hκR e
   let P'' : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.HenselianFunctions.ImplicitPresentation κ (spanSmallConstants v R e) := presentationAtZero (spanSmallConstants v R e) (P.m + N) N (fun k => P.n (eσ.symm k).1)
     (fun k j => finSumFinEquiv (Sum.inr (eσ ⟨(eσ.symm k).1, j⟩)))
     (fun k => Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds.tailSeries M (P.φ (eσ.symm k).1 : (Fin (P.n (eσ.symm k).1) →₀ ℕ) → κ) (eσ.symm k).2)

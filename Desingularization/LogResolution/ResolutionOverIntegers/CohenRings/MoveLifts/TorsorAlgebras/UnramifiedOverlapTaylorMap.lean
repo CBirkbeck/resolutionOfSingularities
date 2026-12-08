@@ -37,7 +37,7 @@ theorem existsUnramifiedOverlapTaylorMap_of_existsOverlapLocalization (Vp : Perf
     (fun i => ⟨e (Sum.inl (Fin.cast (hn a) i)), hθ (Fin.cast (hn a) i)⟩)
   have hnb := hn b
   subst hnb
-  letI : Algebra (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) :=
+  let : Algebra (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) :=
     (ovl.comp (polynomialToTorsorAlgebra p kb (CD b).zc.C (CD b).P.J (CD b).P.componentLabel)).toAlgebra
   have hval : ∀ x, ut (algebraMap (IntegralCoordinateRing kb TD.r (CD b).zc.n) (LocalizationAtUnitImage H) x) =
       torsorAlgebraToResidueQuotient H (CD b) H.tiltAffineRing_right_le (polynomialToTorsorAlgebra p kb (CD b).zc.C (CD b).P.J (CD b).P.componentLabel x) := fun x => by

@@ -30,8 +30,8 @@ theorem exists_additiveSystemRelation_familyPoint_true (hP1 : ExistsProductChart
     ∃ s t₀, D.Gen (familyPoint Z true t P) s ∧ D.Gen P t₀ ∧ X.Psi t P.1 s t₀ ∧
       ∀ P' ∈ D.disc P t₀, ∃ t', X.Psi t P'.1 s t' ∧ t₀ - t' ∈ D.tiny := by
   obtain ⟨hLev, -, -, -, hE0, -, hGen, -, -, htiny, -, -, -, -, hGa, hp, hch, -⟩ := id hH
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
+  have : Fact p.Prime := ⟨hp⟩
+  have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hPl : P.1 ∈ X.Lev 6 := by
     have := D.E0_lev P hP
     rw [hLev] at this

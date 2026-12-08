@@ -61,7 +61,7 @@ theorem exists_inverse_letter_pair_of_isAttachedSystem (hCommutingAction : Exist
             ∀ Q₁ Q₂, (FF t).MovesTo true a K.val Q₁ →
               (FF t).MovesTo true a (Θ.act K.val fun j => z (Sum.inr j)) Q₂ →
               Desingularization.LogResolution.PushedBall.IsNear (Θ.act Q₁ fun j => z (Sum.inl j)) Q₂ := by
-  haveI : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
+  have : CharP κ p := charP_of_injective_algebraMap (algebraMap k κ).injective p
   have hT' : ∀ g : Polynomial k, g ≠ 0 → normAbsoluteValue K (Polynomial.aeval ω g) = 1 :=
     fun g hg => by rw [normAbsoluteValue_apply]; exact hωT g hg
   have htrK : ∀ Q ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K), ∃ g : Desingularization.AbsorbingWords.isometricAut k (Desingularization.AbsorbingWords.RealHahnSeries κ), ∀ f : K, (g : Desingularization.AbsorbingWords.RealHahnSeries κ ≃ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) f = Q f :=
@@ -74,7 +74,7 @@ theorem exists_inverse_letter_pair_of_isAttachedSystem (hCommutingAction : Exist
   have hinf := not_isRkFinite_matroid_fieldRange_of_max_mk_lt (K := K) ι₀ hroom
   obtain ⟨R⟩ := nonemptyAdditiveFamilyOfResiduallyTrivial ι₀.fieldRange κ _ _ _ (Fin n) N nS S hinf t₀ j₀ hgrT
     (move_move_eq_move_of_eq_add hC t₀ j₀ sd.ℓ sd.ℓi hact sd.add) (exists_isLegal_move_ne_of_not_isNear hC t₀ j₀ sd.ℓ sd.ℓi hact hG gK sd.ne)
-  haveI : Nonempty (PointClassOver K (normAbsoluteValue K) ι₀) := ⟨pointClass (normAbsoluteValue K) K.val val_mem_pointsOver gK⟩
+  have : Nonempty (PointClassOver K (normAbsoluteValue K) ι₀) := ⟨pointClass (normAbsoluteValue K) K.val val_mem_pointsOver gK⟩
   obtain ⟨M, sh, u, h, hExt, e, α, Θb, hX', he1, hα, hΘ, hadd, hne, hcomm, hψ⟩ :=
     hCommutingAction ι₀.fieldRange κ _ _ _ (Fin n) p N nS S (RatFunc k) (fun y => ratFuncEmbeddingClass hC hT' y)
       (fun y y' c hyy => ratFuncEmbedding_congr hC hT' y y' c hyy) (fun σ y c => residueAut_ratFuncEmbedding hC hT' σ y c)

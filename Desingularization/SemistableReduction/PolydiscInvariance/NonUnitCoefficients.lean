@@ -98,7 +98,7 @@ theorem hasCoeffsIn_nonUnits_subst_sub_subst (hB : SubalgebraSpectrumProperties 
     (hc : ∀ i, HasCoeffsIn (R : Set K) (c i)) (hc0 : ∀ i, constantCoeff (c i) = 0)
     (hc' : ∀ i, HasCoeffsIn (R : Set K) (c' i)) (hc0' : ∀ i, constantCoeff (c' i) = 0)
     (hcc : ∀ i, HasCoeffsIn (Desingularization.LogRegularModels.nonUnits R) (c i - c' i)) : HasCoeffsIn (Desingularization.LogRegularModels.nonUnits R) (subst c F - subst c' F) := by
-  haveI : IsLocalRing R := hB.loc_iff.mp hR
+  have : IsLocalRing R := hB.loc_iff.mp hR
   have ha : HasSubst (fun i => liftToSubalgebra (c i) (hc i)) := hasSubst_of_constantCoeff_zero fun i => by
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_liftToSubalgebra]; apply Subtype.ext
     show coeff 0 (c i) = 0; rw [coeff_zero_eq_constantCoeff_apply]; exact hc0 i

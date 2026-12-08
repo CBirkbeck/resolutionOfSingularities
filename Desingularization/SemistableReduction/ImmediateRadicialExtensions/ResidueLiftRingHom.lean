@@ -68,13 +68,13 @@ theorem exists_ringHom_isResidueLift [Desingularization.PerfectBaseField k] {p :
   have hϑ1 : ϑ < 1 := max_lt hϑ0 (by norm_num)
   have hϑpos : 0 < ϑ := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
   obtain ⟨c, hc1, hc3⟩ := exists_one_lt_cube_mul_lt_one hϑpos hϑ1
-  letI := fieldQuotient h
+  let := fieldQuotient h
   obtain ⟨n, u, hu, hsep⟩ := hO (A ⧸ residueZeroIdeal h) (residueValuation h) (essFiniteType_quotient_residueZeroIdeal h hD) (hasBoundedDerivations_quotient h hD) c hc1
   let e : A ⧸ residueZeroIdeal h → (Fin n → Fin p) → A ⧸ residueZeroIdeal h := fun y => (hu.2 y).choose
   have he : ∀ y, y = ∑ I, basisMonomial u I * e y I ^ p := fun y => (hu.2 y).choose_spec.1
   have hbd : ∀ y I, residueValuation h (basisMonomial u I * e y I ^ p) ≤ c * residueValuation h y := fun y => (hu.2 y).choose_spec.2
-  haveI : CharP A p := charP_of_injective_algebraMap (algebraMap k A).injective p
-  haveI : CharP (A ⧸ residueZeroIdeal h) p := charP_of_injective_algebraMap (algebraMap k (A ⧸ residueZeroIdeal h)).injective p
+  have : CharP A p := charP_of_injective_algebraMap (algebraMap k A).injective p
+  have : CharP (A ⧸ residueZeroIdeal h) p := charP_of_injective_algebraMap (algebraMap k (A ⧸ residueZeroIdeal h)).injective p
   let σ : A →+* F := σ0.comp (algebraMap A K)
   have hσa : ∀ a : A, σ a = σ0 (a : K) := fun a => rfl
   have hker : ∀ g : A, Ideal.Quotient.mk (residueZeroIdeal h) g = 0 → Desingularization.SemistableReduction.AlgClosedValuedFields.gaussNorm v θ ρ' g ≤ ϑ * Desingularization.SemistableReduction.AlgClosedValuedFields.gaussNorm v θ ρ g :=

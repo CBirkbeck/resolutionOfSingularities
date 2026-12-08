@@ -29,7 +29,7 @@ theorem isPBasis_of_generatesOverPthPowers {σ : Type} [Fintype σ] [DecidableEq
     (ht : HasPDegree (ringExpChar K) K (Fintype.card σ)) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar K) x := by
   obtain ⟨hp, t', ht'⟩ := ht
   obtain ⟨hpp, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt K hp
-  haveI : Fact (ringExpChar K).Prime := ⟨hpp⟩
+  have : Fact (ringExpChar K).Prime := ⟨hpp⟩
   have h := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.PthPowerFiniteness.PthPowerSubfield.isPBasis_of_forall_mem_closure (ringExpChar K) x (Fintype.card σ) rfl ⟨t', ht'⟩ (fun f => by
     refine Subring.closure_mono ?_ (hs.2.2 f Algebra.mem_top)
     rintro _ (⟨g, -, rfl⟩ | h)

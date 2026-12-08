@@ -57,7 +57,7 @@ theorem exists_var_mem_homogeneous_single [IsNoetherianRing Λ] (D : GradedChart
   have := isDomain_chartRing_quotient_span_definingEquation D
   have : Nontrivial D.c.S := (Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p})).domain_nontrivial
   have hinj := ZeroSectionFraction.toQuotient_injective D.c
-  haveI : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
+  have : SetLike.GradedMonoid D.𝒢.𝒜 := gradedMonoid_homogeneous ⟨D.𝒢.𝒜, D.𝒢.graded, D.𝒢.closed⟩
   have key : ∀ a, ∃ u' : D.c.S, IsUnit u' ∧ (∏ i, D.c.C.coord i ^ D.B.av a i) * u' ∈ D.𝒢.𝒜 (Pi.single a 1) ∧
       Ideal.Quotient.mk (Ideal.span {D.c.C.definingEquation p}) ((∏ i, D.c.C.coord i ^ D.B.av a i) * u') = Ideal.Quotient.mk _ (D.B.v a) := fun a => by
     obtain ⟨a', ha1, ha2⟩ := D.hv a

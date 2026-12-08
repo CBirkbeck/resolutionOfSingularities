@@ -27,7 +27,7 @@ theorem isIntegral_proj_range_toUnivariatePolynomial : IsIntegral (Proj (homogen
 theorem mem_basicOpen_imageOfChartVariable : haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
     genericPoint (Proj (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range)) ∈
       Proj.basicOpen (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) (imageOfChartVariable (i := i) (ρ := ρ)) := by
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
   refine genericPoint_mem_of_mem (x := projectiveSpectrumBot _ one_pos imageOfChartVariable_mem imageOfChartVariable_ne_zero) ?_
   show imageOfChartVariable ∉ (⊥ : HomogeneousIdeal _)
   intro h
@@ -48,7 +48,7 @@ theorem fromSpecStalk_genericPoint_proj_comp_eq : haveI := isIntegral_proj_range
     (Proj (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range)).fromSpecStalk (genericPoint _) ≫ projMapToProjectiveSpace (i := i) (ρ := ρ) =
       Spec.map (CommRingCat.ofHom (chartToFunctionField.comp (Away.map (toHomogeneousIntegralClosure (toUnivariatePolynomial i ρ) (toUnivariatePolynomial_mem i ρ)) (MvPolynomial.X i)))) ≫
         Proj.awayι (totalDegreeGrading R N) (MvPolynomial.X i) (X_mem_totalDegreeGrading_one R N i) one_pos := by
-  haveI := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
+  have := isIntegral_proj_range_toUnivariatePolynomial (i := i) (ρ := ρ)
   have hD := Proj.isAffineOpen_basicOpen (homogeneousIntegralClosureGrading (univariateGrading R K) (toUnivariatePolynomial i ρ).range) _ (imageOfChartVariable_mem (i := i) (ρ := ρ)) one_pos
   rw [fromSpecStalk_genericPoint_eq_germ hD mem_basicOpen_imageOfChartVariable, isAffineOpen_basicOpen_fromSpec (imageOfChartVariable_mem (i := i) (ρ := ρ)) one_pos, Category.assoc, Category.assoc,
     ProjMap.awayι_comp_map (toHomogeneousIntegralClosure (toUnivariatePolynomial i ρ) (toUnivariatePolynomial_mem i ρ)) (irrelevant_le_radical_map_irrelevant _ _) one_pos (MvPolynomial.X i) (X_mem_totalDegreeGrading_one R N i),

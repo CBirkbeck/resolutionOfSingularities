@@ -33,7 +33,7 @@ theorem tensorSpectrumConnected_singleton_of_sphericallyComplete {p : ℕ} (hOne
     [NormedAlgebra C S] [IsScalarTower C Ĉ S] (hCĈ : TensorSpectrumConnected C Ĉ) (hB : IsCompleteAlgClosedBase p Ĉ)
     (hsph : Desingularization.AbsorbingWords.SphericallyComplete Ĉ) (b : S) :
     letI := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b}); TensorSpectrumConnected C (relativeAlgebraicClosure Ĉ S {b}) := by
-  letI := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
+  let := normedAlgebraOfScalarTower (C := C) (relativeAlgebraicClosure Ĉ S {b})
   exact tensorSpectrumConnected_trans hCĈ (hOne Ĉ (relativeAlgebraicClosure Ĉ S {b}) ⟨b, mem_relativeAlgebraicClosure_singleton_self b⟩ hB (Or.inl hsph) (isAlgebraic_adjoin_relativeAlgebraicClosure_singleton b))
 
 omit [CompleteSpace M] [IsAlgClosed M] [IsUltrametricDist M] in

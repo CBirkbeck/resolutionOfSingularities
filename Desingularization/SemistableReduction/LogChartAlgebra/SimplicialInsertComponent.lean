@@ -27,8 +27,8 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpectr
   have hfC' := hL.fin K X π₀ W hGW R' hR'W
   obtain ⟨⟨mρ, hmρ, -, hmρz⟩, hgen⟩ := hL.gen K X π₀ V hG R hRV ρ hρV hRρ
   set π := Desingularization.LogRegularModels.pullback X π₀ with hπdef
-  letI : Fintype (components V π R) := hfC.fintype
-  letI : Fintype (components W π R') := hfC'.fintype
+  let : Fintype (components V π R) := hfC.fintype
+  let : Fintype (components W π R') := hfC'.fintype
   have hπV : Desingularization.LogRegularModels.IsCoherentIdeal V π := isIdealSheaf_pullback hI hX hV hVX hπ₀
   have hπW : Desingularization.LogRegularModels.IsCoherentIdeal W π := isIdealSheaf_pullback hI hX hW hWX hπ₀
   have hR'loc : IsLocalSubalgebra R' := NormalVarietyProperties.isLocalSubalgebra_of_mem_variety hB hW hR'W
@@ -67,7 +67,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpectr
         rw [hΦ, hξ]
         show ∑ x, v x * (ord π x.1 m : ℚ) = (ord π ζ m : ℚ)
         have hfη : (components V π η).Finite := hfC.subset hηR
-        letI : Fintype (components V π η) := hfη.fintype
+        let : Fintype (components V π η) := hfη.fintype
         have e1 : ∑ x, v x * (ord π x.1 m : ℚ) =
             ∑ x : components V π R, (if x.1 ∈ components V π η then (1 * (ord π x.1 m : ℚ)) / c else 0) :=
           Finset.sum_congr rfl (fun x _ => by simp only [v]; split_ifs <;> ring)

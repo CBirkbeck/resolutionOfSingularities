@@ -203,7 +203,7 @@ theorem pairAgreesWithRelationCoeffs_of_eq_on_inf {N : Type u} [NormedField N] [
   classical
   have := hQ.ac
   set K₁ : Subfield N := B ⊔ Subfield.closure {θ₁} with hK₁
-  letI : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
+  let : Algebra B Q := (ψ₁.comp B.subtype).toAlgebra
   have hψ₂B : ∀ b : B, ψ₂ b = ψ₁ b := fun b =>
     (hag b ⟨(le_sup_left : B ≤ K₁) b.2, hBL b.2⟩).symm
   let f₁ : N →ₐ[B] Q := { ψ₁ with commutes' := fun b => rfl }
@@ -216,10 +216,10 @@ theorem pairAgreesWithRelationCoeffs_of_eq_on_inf {N : Type u} [NormedField N] [
     rw [Polynomial.mem_rootSet']
     exact ⟨Polynomial.map_ne_zero hpol0, by rw [Polynomial.aeval_algHom_apply, minpoly.aeval, map_zero]⟩
   let E : IntermediateField B Q := IntermediateField.adjoin B ((minpoly B θ₁).rootSet Q)
-  haveI : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
+  have : Polynomial.IsSplittingField B E (minpoly B θ₁) :=
     IntermediateField.adjoin_rootSet_isSplittingField (IsAlgClosed.splits _)
-  haveI : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
-  haveI : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
+  have : FiniteDimensional B E := Polynomial.IsSplittingField.finiteDimensional E (minpoly B θ₁)
+  have : IsGalois B E := IsGalois.of_separable_splitting_field (p := minpoly B θ₁) hsep
   let xθ : E := ⟨f₁ θ₁, IntermediateField.subset_adjoin B _ (hroot f₁)⟩
   let yθ : E := ⟨f₂ θ₁, IntermediateField.subset_adjoin B _ (hroot f₂)⟩
   have hmpE : ∀ z : E, minpoly B z = minpoly B (z : Q) := fun z =>
@@ -659,7 +659,7 @@ theorem existsClosedSeparableSimpleExtensionPairs_of_pairAgreement (hCh : CharPB
   refine ⟨θ₁, hsep₁, hcl₁, ?_⟩
   intro Ω _ _ ι₁ ι₂ hiso hag
   let kK : k →+* Y.T.K' := (algebraMap k P).codRestrict Y.T.K' fun c => Y.T.le₁ (Y.T.P₀_k c)
-  letI : Algebra k Ω := (ι₁.comp kK).toAlgebra
+  let : Algebra k Ω := (ι₁.comp kK).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1 := fun c hc => by
     rw [show algebraMap k Ω c = ι₁ (kK c) from rfl, (hiso _).1]
     exact Y.T.big.triv c hc
@@ -812,7 +812,7 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
     rw [← hK1P] at h; exact h.2
   have hK1Pcl : IsClosed (((Eplus ⊔ Subfield.closure {θ}) ⊓ Nc : Subfield P) : Set P) := by
     rw [Subfield.coe_inf]; exact hcl.inter hNccl
-  haveI : CompleteSpace Nc := completeSpace_coe_iff_isComplete.2 hNccl.isComplete
+  have : CompleteSpace Nc := completeSpace_coe_iff_isComplete.2 hNccl.isComplete
   let K'N : Subfield Nc := Y.T.K'.comap Nc.subtype
   let CN : Subfield Nc := Ep.comap Nc.subtype
   let TN : Nc := ⟨T, hTNc⟩
@@ -848,8 +848,8 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
     · intro hy; exact ⟨⟨y, hEplusNc hy⟩, (hENmem _).2 hy, rfl⟩
   have hsepN : IsSeparable EN θN := (Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.RelationCoeffsAgreement.isSeparable_map_iff Nc.subtype EN θN).2 (by rw [hENmap]; exact hθ')
   let K1N : IntermediateField EN Nc := IntermediateField.adjoin EN {θN}
-  haveI hfd : FiniteDimensional EN K1N := IntermediateField.adjoin.finiteDimensional hsepN.isIntegral
-  haveI hsepK : Algebra.IsSeparable EN K1N :=
+  have hfd : FiniteDimensional EN K1N := IntermediateField.adjoin.finiteDimensional hsepN.isIntegral
+  have hsepK : Algebra.IsSeparable EN K1N :=
     (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable EN Nc).2 hsepN
   have hK1Nmem : ∀ x : Nc, x ∈ K1N ↔ (x : P) ∈ (Eplus ⊔ Subfield.closure {θ}) ⊓ Nc := by
     intro x

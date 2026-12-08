@@ -29,8 +29,8 @@ lemma exists_nontrivial_relation_of_subfield (hLK : L0 ≤ Kc) {r : ℕ} {β : T
         rw [Subfield.smul_def, smul_eq_mul]; exact Kc.mul_mem (hLK l.2) hx }
   obtain ⟨i0, hi0⟩ := hk0
   have hv : (⟨k i0, hk i0⟩ : V) ≠ 0 := fun h => hi0 (congrArg Subtype.val h)
-  letI : Module.Free L0 V := Module.Free.of_divisionRing _ _
-  haveI : Module.Projective L0 V := Module.Projective.of_free
+  let : Module.Free L0 V := Module.Free.of_divisionRing _ _
+  have : Module.Projective L0 V := Module.Projective.of_free
   obtain ⟨ψ, hψ⟩ : ∃ ψ : Module.Dual L0 V, ψ ⟨k i0, hk i0⟩ ≠ 0 := by
     by_contra hcon; push Not at hcon
     exact hv ((Module.forall_dual_apply_eq_zero_iff L0 _).1 hcon)

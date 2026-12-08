@@ -45,8 +45,8 @@ theorem exists_eq_comp_of_isArtinSchreierTower (hT : TowerProperties.{u} p) (hQ 
     (hw : IsArtinSchreierTower p r w) : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f →
       (∀ x y, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y → evalPoint w x = evalPoint w y → Desingularization.NonarchimedeanAnalysis.evalTsum x f = Desingularization.NonarchimedeanAnalysis.evalTsum y f) →
       ∃ g, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f = Desingularization.NonarchimedeanAnalysis.Polydisc.comp w g := by
-  haveI : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q)) := by
-    haveI := hQ.ac; exact infinite_residueField_ringOfIntegers
+  have : Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers Q)) := by
+    have := hQ.ac; exact infinite_residueField_ringOfIntegers
   induction hw with
   | base v hv =>
     intro f hf _

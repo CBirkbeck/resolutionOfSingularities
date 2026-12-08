@@ -68,7 +68,7 @@ theorem exists_powerSeries_algHom_approx_arc {p : ℕ} [Fact p.Prime] [CharP k p
       (∀ g, WeightedCoeffTendstoZero Λ (PowerSeries.map (η : K →+* P) (θ g))) ∧
       ∃ (n : ℕ) (τ : Fin n → K), IsSeparatingBasis k τ ∧ ∀ i, ∃ N, ∀ m, N < m → familyCoeff θ m (τ i) = 0 := by
   classical
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hΛ : 0 < Λ := harc.pos
   obtain ⟨c1, hc1, hrow⟩ := hrows
   set c0 : ℝ≥0 := ⟨max c1 (1 / 2), le_max_of_le_right (by norm_num)⟩ with hc0

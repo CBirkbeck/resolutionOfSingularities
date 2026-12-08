@@ -61,7 +61,7 @@ variable {V : PerfectCompleteValuation p O} {B : Desingularization.LogResolution
 theorem equivarianceForBase_of_geometricInputs (H : GeometricInputs k tp) (hk : FrobeniusLiftBase k p κ red sb tp φ) (h : BaseGermAxioms V tp B T) (hV : IsGoodPerfectValuation k p κ tp V B)
     (hB : IsAdmissibleBase k p tp B) : StableModelGluing.ExistsPrincipalizingStableModels V tp B T := by
   intro i n J s t hJ
-  haveI : FaithfulSMul k (T.Kf i) := faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := faithfulSMul_of_isScalarTower (K := K)
   have C : FrameOverBaseHypotheses V red sb tp φ B.F B.N (T.X' i) :=
     ⟨hk, hV.1, hV.2.2.1, hV.2.2.2.1.2, hB.1, hB.2.1, ⟨B.N_pos, B.snc⟩, hV.2.2.2.2 i (T.Kf i) (T.X' i)⟩
   have stQ : ∀ m : CubeStableModel V tp B T i, IsStableAdmissibleIdeal V tp (some B.N) (T.X' i) m.1 :=

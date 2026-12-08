@@ -114,7 +114,7 @@ theorem isFrobeniusFinite_centerSubalgebra_of_isAffineModel (hk : ∀ c : k, alg
   refine @Module.Finite.of_fg_top _ _ _ _
     ((frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule)
     ⟨Finset.univ.image (pMonomial (ringExpChar Ω) G'), ?_⟩
-  letI : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
+  let : Module (centerSubalgebra w B) (centerSubalgebra w B) := (frobenius (centerSubalgebra w B) (ringExpChar Ω)).toAlgebra.toModule
   rw [eq_top_iff]
   rintro f -
   obtain ⟨a, ha, e⟩ := hsp f f.2

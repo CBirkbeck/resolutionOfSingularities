@@ -54,7 +54,7 @@ theorem exists_near_perfectClosureIn_of_isometry_invariant (hU : UniversalPolydi
     (hK : ∀ c : K, ‖algebraMap K P c‖ = ‖c‖) (x : P)
     (hx : ∀ g : P ≃+* P, UniversalPolydiscs.IsIsometric g → (∀ c : K, g (algebraMap K P c) = algebraMap K P c) → g x = x)
     (r' : ℝ) (hr' : 0 < r') : ∃ t ∈ perfectClosureIn p (algebraMap K P).fieldRange, ‖x - t‖ ≤ r' := by
-  haveI := hmaxi.ac
+  have := hmaxi.ac
   set r := r' / 2 with hrdef
   have hr : 0 < r := by positivity
   have ext : ∀ (M : IntermediateField K P), #M < #(Desingularization.NonarchimedeanAnalysis.NormResidueField P) → ∀ σ : M →ₐ[K] P,

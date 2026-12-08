@@ -15,7 +15,7 @@ variable {p : ℕ} {n : ℕ} {S : Type*} [CommRing S] {C : Desingularization.Log
 theorem mul_mem_homogeneous (𝒢 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GradedChart (p := p) C j) {l l' : Fin j → ℤ} {s s' : S} (hs : s ∈ 𝒢.𝒜 l)
     (hs' : s' ∈ 𝒢.𝒜 l') : s * s' ∈ 𝒢.𝒜 (l + l') := by
   refine 𝒢.closed _ _ (fun M => ?_)
-  letI := 𝒢.graded M
+  let := 𝒢.graded M
   have h : Ideal.Quotient.mk (C.completionIdeal ^ M) s * Ideal.Quotient.mk (C.completionIdeal ^ M) s' ∈
       (𝒢.𝒜 (l + l')).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom :=
     SetLike.mul_mem_graded (A := fun l => (𝒢.𝒜 l).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom) (i := l) (j := l')
@@ -78,7 +78,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
           ∀ (a : zc.A) (a₂ : zc₂.A) (s : zc.S), (a₂ : K) = (a : K) → zc.fch.ι a = Ideal.Quotient.mk _ s →
             zc₂.fch.ι a₂ = Ideal.Quotient.mk _ (e s) := by
   classical
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   obtain ⟨hinv, 𝒢, hxs, hzw, hmap1, hmap2⟩ := hzh
   let Tt : Fin n₁ → zc.S := fun l => zc.C.coord (σ'.symm (Sum.inl l))
   let Zt : Fin r → zc.S := fun i => zc.C.coord (σ'.symm (Sum.inr i))
@@ -88,7 +88,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.definingEquation Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.completionIdeal
     exact Ideal.sub_mem _ (Ideal.subset_span (by simp)) (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
   have hjac : zc.C.definingEquation p ∈ (⊥ : Ideal zc.S).jacobson := by
-    haveI : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
+    have : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
     exact IsAdicComplete.le_jacobson_bot zc.C.completionIdeal hFFcc
   have hSunit : ∀ (a : zc.A) (s : zc.S), IsUnit a → zc.fch.ι a = Ideal.Quotient.mk _ s → IsUnit s := by
     intro a s ha hs

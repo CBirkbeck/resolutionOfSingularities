@@ -162,7 +162,7 @@ theorem level_open_tube_neighborhood : LevelOpenTubeNeighborhood.{u} p := by
   constructor
   · unfold IsTubeNeighborhood at hnear ⊢
     obtain ⟨-, O₁, hO₁, hCO₁, hO₁L⟩ := hnear
-    letI := F.topology
+    let := F.topology
     refine ⟨fun w hw => hw.1, O₁ ∩ {w | idealNorm F.X a w < Real.exp (-((n : ℝ) / r)) * idealNorm F.X b w}, ?_, ?_, ?_⟩
     · exact hO₁.inter (isOpen_lt (NormSphereGermAxioms.continuous_idealNorm F ha.1 (NormSphereGermAxioms.isCosupportedIn_boundaryIdeal_of_pullback F ha.2.2))
         (continuous_const.mul (NormSphereGermAxioms.continuous_idealNorm F hb.1 (NormSphereGermAxioms.isCosupportedIn_boundaryIdeal_of_pullback F hb.2.2))))

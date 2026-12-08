@@ -157,8 +157,8 @@ theorem exists_homogeneous_sub_chartMap_mem (w : Fin l → ℤ) (z : D.S₁) (hz
     · exact Ideal.subset_span (by simp)
   let 𝒜 := fun l => (D.𝒢.𝒜 l).map (Ideal.Quotient.mk (D.c.C.completionIdeal ^ 1)).toAddMonoidHom
   let ℬ := fun l => (D.𝒢₁.𝒜 l).map (Ideal.Quotient.mk (I₁ ^ 1)).toAddMonoidHom
-  letI : GradedRing 𝒜 := D.𝒢.graded 1
-  letI : GradedRing ℬ := D.𝒢₁.graded 1
+  let : GradedRing 𝒜 := D.𝒢.graded 1
+  let : GradedRing ℬ := D.𝒢₁.graded 1
   let ib := Ideal.quotientMap (I₁ ^ 1) D.G.ι₁ hle
   have hcomp : ∀ x, ∃ s ∈ D.𝒢.𝒜 w, (decompose ℬ (ib x) w : D.S₁ ⧸ I₁ ^ 1) = Ideal.Quotient.mk _ (D.G.ι₁ s) := by
     intro x

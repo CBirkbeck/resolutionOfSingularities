@@ -9,7 +9,7 @@ variable {p : ℕ} [Fact p.Prime] {r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)}
 
 omit [Fact (Nat.Prime p)] in
 theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (z : Ideal S) (hz : z.IsMaximal) : IsBoundaryPrime T z := by
-  haveI := T.isAdicComplete
+  have := T.isAdicComplete
   have hJ := IsAdicComplete.le_jacobson_bot (Ideal.span {(p : S), T.χ (Multiplicative.ofAdd T.α)})
   have hle : (⊥ : Ideal S).jacobson ≤ z := by
     show sInf _ ≤ z
@@ -20,7 +20,7 @@ theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (z : Ideal
 theorem mem_span_boundaryEquation_of_character_mul_mem (T : ToricAdicChartPair p Q c S) (q : Q) (y : S)
     (hy : T.χ (Multiplicative.ofAdd q) * y ∈ Ideal.span {T.boundaryEquation}) : y ∈ Ideal.span {T.boundaryEquation} := by
   classical
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   set I : Ideal S := Ideal.span {T.boundaryEquation} with hI
   by_contra hyI
   let J : Ideal S :=
@@ -45,7 +45,7 @@ theorem mem_span_boundaryEquation_of_character_mul_mem (T : ToricAdicChartPair p
     rw [one_mul] at h2
     exact hyI h2
   obtain ⟨z, hz, hJz⟩ := Ideal.exists_le_maximal _ hJ
-  haveI := hz.isPrime
+  have := hz.isPrime
   have hH := isBoundaryPrime_of_isMaximal T z hz
   have hEm : IsMonoidIdeal Q (∅ : Set (Fin r → ℤ)) := ⟨Set.empty_subset _, fun _ h => h.elim⟩
   have hA3 := ((flatness_of_isBoundaryPrime T z hH).2.2.1 ∅ ∅ hEm hEm).2 q

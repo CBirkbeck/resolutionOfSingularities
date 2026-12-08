@@ -66,9 +66,9 @@ omit [CompleteSpace Ω] in
 theorem monomialCoords_dvd_or_dvd_of_dvd_mul (p : ℕ) [Fact p.Prime] [CharP Ω p] (C : ValuationChart (normValuation Ω) K) (hd : IsNoetherianLocalClosure p C) (i : Fin C.r) :
     ∀ a ∈ centerRingClosure C, ∀ b ∈ centerRingClosure C, (∃ y ∈ centerRingClosure C, a * b = C.x i * y) → (∃ y ∈ centerRingClosure C, a = C.x i * y) ∨ ∃ y ∈ centerRingClosure C, b = C.x i * y := by
   classical
-  haveI := hd.noeth
-  haveI := isLocalRing_of_isValuationLocal hd.loc
-  haveI : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
+  have := hd.noeth
+  have := isLocalRing_of_isValuationLocal hd.loc
+  have : CharP (centerRingClosure C) p := RingHom.charP (centerRingClosure C).subtype Subtype.val_injective p
   have hte : coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm) = toCenterRingClosure C ∘ paramInRing C := funext fun j => Subtype.ext (params_eq_coords_paramToIdx C _).symm
   have h := (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem (coordInClosure C) hd.pb (paramToIdx C ∘ finSumFinEquiv.symm) ((paramToIdx_injective C).comp finSumFinEquiv.symm.injective) (by
     rw [hte, maximalIdeal_eq_normLtOneIdeal hd.loc]

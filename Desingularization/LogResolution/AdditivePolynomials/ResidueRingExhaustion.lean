@@ -19,7 +19,7 @@ lemma exists_residueRingMap_exhaustion_eq {θ : U.AA ≃+* U.AA} (hθ : θ ∈ A
     (y : unitBall U) : ∃ ε : A.E n, residueRingMap U θ (A.grp.iso θ hθ) (reduction U y) =
       residueRingMap U ε (isIsometry_of_mem_exhaustion U A n ε ε.2) (reduction U y) := by
   classical
-  letI := (A.fin n).fintype
+  let := (A.fin n).fintype
   set q := orbitCharpoly U (A.E n) (A.fin n) (isIsometry_of_mem_exhaustion U A n) y with hq
   set qb := q.map (reduction U) with hqb
   have h0 : qb.eval (reduction U y) = 0 := by
@@ -45,7 +45,7 @@ theorem mem_exhaustion_of_residueRingMap_reduction_eq [Infinite (Desingularizati
     (hfix : ∀ y : unitBall U, (y : P) ∈ invariantSubring U (A.E n) → residueRingMap U θ (A.grp.iso θ hθ) (reduction U y) = reduction U y) :
     θ ∈ A.E n := by
   classical
-  haveI : Finite (A.E n) := (A.fin n).to_subtype
+  have : Finite (A.E n) := (A.fin n).to_subtype
   let r : Desingularization.NonarchimedeanAnalysis.NormResidueField U.K' → residueRing U := fun t => ∑ a : Fin U.M, residueFieldToResidueRing U t ^ (a : ℕ) * reduction U (frameUnitBall U a)
   choose y hy using fun t => reduction_surjective U (r t)
   choose ε hε using fun t => exists_residueRingMap_exhaustion_eq U A n hθ hfix (y t)

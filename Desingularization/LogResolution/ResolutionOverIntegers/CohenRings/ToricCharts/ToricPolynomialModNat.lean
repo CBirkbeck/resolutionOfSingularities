@@ -78,7 +78,7 @@ noncomputable def toricPolynomialEval (T : ToricFPair p Q c S) : ToricPolynomial
   MvPolynomial.eval₂Hom (algebraMap (AddMonoidAlgebra ULiftInt.{w} Q) S) T.y
 
 theorem toricPolynomialEval_toricMonomial (T : ToricFPair p Q c S) (q : Q) : toricPolynomialEval T (toricMonomial ULiftInt Q c q) = T.χ (Multiplicative.ofAdd q) := by
-  letI : Algebra ULiftInt.{w} S := ((Int.castRingHom S).comp (ULift.ringEquiv.{0, w}).toRingHom).toAlgebra
+  let : Algebra ULiftInt.{w} S := ((Int.castRingHom S).comp (ULift.ringEquiv.{0, w}).toRingHom).toAlgebra
   simp only [toricPolynomialEval, toricMonomial, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
   unfold algebraMonoidAlgebra
   simp only [RingHom.algebraMap_toAlgebra, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
@@ -93,7 +93,7 @@ theorem flat_iff_flat_quotientNatCast (T : ToricFPair p Q c S) (N : ℕ) (φ : T
     letI := (toricPolynomialEval T).toAlgebra
     φ.Flat ↔ Module.Flat (ToricPolynomialRing ULiftInt.{w} Q c ⧸ Ideal.span {((N : ℕ) : ToricPolynomialRing ULiftInt.{w} Q c)})
       (S ⧸ (Ideal.span {((N : ℕ) : ToricPolynomialRing ULiftInt.{w} Q c)}).map (algebraMap (ToricPolynomialRing ULiftInt.{w} Q c) S)) := by
-  letI := (toricPolynomialEval T).toAlgebra
+  let := (toricPolynomialEval T).toAlgebra
   have hI : (Ideal.span {((N : ℕ) : ToricPolynomialRing ULiftInt.{w} Q c)}).map (algebraMap (ToricPolynomialRing ULiftInt.{w} Q c) S) =
       Ideal.span {((N : ℕ) : S)} := by
     rw [Ideal.map_span, Set.image_singleton, map_natCast]
@@ -122,12 +122,12 @@ theorem isSMulRegular_natCast_uLiftInt {p : ℕ} (hp : p ≠ 0) : IsSMulRegular 
 theorem flat_toricPolynomialRing (hL : FlatOfFlatModRegularElement.{w}) (hp : p ≠ 0) (T : ToricFPair p Q c S) :
     letI := (toricPolynomialEval T).toAlgebra
     Module.Flat (ToricPolynomialRing ULiftInt.{w} Q c) S := by
-  letI := (toricPolynomialEval T).toAlgebra
-  haveI : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr T.toric.1
-  haveI : IsNoetherianRing ULiftInt.{w} := isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv.{0, w} (R := ℤ)).symm
-  haveI : IsNoetherianRing (AddMonoidAlgebra ULiftInt.{w} Q) := Algebra.FiniteType.isNoetherianRing ULiftInt.{w} _
-  haveI := T.noeth
-  haveI : Module.Flat ULiftInt.{w} (ToricPolynomialRing ULiftInt.{w} Q c) :=
+  let := (toricPolynomialEval T).toAlgebra
+  have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr T.toric.1
+  have : IsNoetherianRing ULiftInt.{w} := isNoetherianRing_of_ringEquiv ℤ (ULift.ringEquiv.{0, w} (R := ℤ)).symm
+  have : IsNoetherianRing (AddMonoidAlgebra ULiftInt.{w} Q) := Algebra.FiniteType.isNoetherianRing ULiftInt.{w} _
+  have := T.noeth
+  have : Module.Flat ULiftInt.{w} (ToricPolynomialRing ULiftInt.{w} Q c) :=
     Module.Flat.trans ULiftInt.{w} (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c)
   refine hL _ S ((p : ℕ) : ToricPolynomialRing ULiftInt.{w} Q c) ?_ ?_ ?_ ?_
   · have := IsSMulRegular.of_flat (S := ToricPolynomialRing ULiftInt.{w} Q c) (isSMulRegular_natCast_uLiftInt.{w} hp)
@@ -138,7 +138,7 @@ theorem flat_toricPolynomialRing (hL : FlatOfFlatModRegularElement.{w}) (hp : p 
       rw [mul_sub]; exact sub_eq_zero.mpr h
     exact sub_eq_zero.mp (T.ptf _ h')
   · rw [map_natCast]
-    haveI := T.complete
+    have := T.complete
     exact IsAdicComplete.le_jacobson_bot (Ideal.span {((p : ℕ) : S)}) (Ideal.mem_span_singleton_self _)
   · obtain ⟨φ, hc, hfl⟩ := T.flat1
     exact (flat_iff_flat_quotientNatCast T p φ hc).mp hfl
@@ -151,20 +151,20 @@ variable {r c : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {p : ℕ} {S : Type w} [
 theorem toricFPair_flat_monoidAlgebra (hL : FlatOfFlatModRegularElement.{w}) (hp : p ≠ 0) (T : ToricFPair p Q c S) :
     letI := algebraMonoidAlgebra T
     Module.Flat (AddMonoidAlgebra ULiftInt.{w} Q) S := by
-  letI := algebraMonoidAlgebra T
-  letI := (toricPolynomialEval T).toAlgebra
-  haveI : IsScalarTower (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) S :=
+  let := algebraMonoidAlgebra T
+  let := (toricPolynomialEval T).toAlgebra
+  have : IsScalarTower (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) S :=
     IsScalarTower.of_algebraMap_eq fun a => by
       show _ = toricPolynomialEval T (MvPolynomial.C a)
       simp [toricPolynomialEval]
-  haveI := flat_toricPolynomialRing hL hp T
+  have := flat_toricPolynomialRing hL hp T
   exact Module.Flat.trans (AddMonoidAlgebra ULiftInt.{w} Q) (ToricPolynomialRing ULiftInt.{w} Q c) S
 
 theorem toricFPairFlatOverMonoidAlgebra (hL : FlatOfFlatModRegularElement.{w}) : ToricFPairFlatOverMonoidAlgebra.{w} p := by
   intro r c Q S _ T
   rcases eq_or_ne p 0 with rfl | hp
-  · haveI : Subsingleton S := ⟨fun a b => by rw [T.ptf a (by simp), T.ptf b (by simp)]⟩
-    letI := algebraMonoidAlgebra T
+  · have : Subsingleton S := ⟨fun a b => by rw [T.ptf a (by simp), T.ptf b (by simp)]⟩
+    let := algebraMonoidAlgebra T
     infer_instance
   · exact toricFPair_flat_monoidAlgebra hL hp T
 

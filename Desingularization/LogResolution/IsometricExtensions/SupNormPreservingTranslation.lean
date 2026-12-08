@@ -12,7 +12,7 @@ variable {k : Type u} [Field k] {L P : Type u} [Field L] [Algebra k L] [NormedFi
 theorem exists_trivialOnGraded_apply_eq_evalTsum (hL : Desingularization.AbsorbingWords.SmallEmbeddingExtendsToRingEquiv.{u}) (hBig : Desingularization.NonarchimedeanAnalysis.IsLargeValuedField k P) (hF : IsFiberSystem B y η Ψ) (H : Hull η Ψ)
     {b : Fin m → P} (hb : ∀ l, ‖b l‖ ≤ 1) :
     ∃ g : P ≃ₐ[k] P, Desingularization.NonarchimedeanAnalysis.TrivialOnGraded g ∧ ∀ h, g (η h) = Desingularization.NonarchimedeanAnalysis.evalTsum b (H.ex h) := by
-  haveI := hBig.ac
+  have := hBig.ac
   set Qb := evalAlgHom H.ex H.restr b hb
   set f : L →+* P := (η : L →+* P)
   set E := f.rangeRestrictFieldEquiv

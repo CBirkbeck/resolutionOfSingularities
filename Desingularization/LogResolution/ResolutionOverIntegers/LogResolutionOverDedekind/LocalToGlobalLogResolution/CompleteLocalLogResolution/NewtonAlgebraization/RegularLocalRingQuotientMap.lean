@@ -25,8 +25,8 @@ theorem isRegularLocalRing_quotient_span_spanFinrank_eq {O : Type u} [CommRing O
   have hzm : ∀ k, z k ∈ maximalIdeal O := fun k => hz.1 ▸ Ideal.subset_span ⟨k, rfl⟩
   have hIm : I ≤ maximalIdeal O := Ideal.span_le.2 (by rintro _ ⟨k, -, rfl⟩; exact hzm k)
   have hIt : I ≠ ⊤ := ne_top_of_le_ne_top (maximalIdeal.isMaximal O).ne_top hIm
-  haveI : Nontrivial (O ⧸ I) := Ideal.Quotient.nontrivial_iff.2 hIt
-  haveI : IsLocalRing (O ⧸ I) :=
+  have : Nontrivial (O ⧸ I) := Ideal.Quotient.nontrivial_iff.2 hIt
+  have : IsLocalRing (O ⧸ I) :=
     IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hmq : maximalIdeal (O ⧸ I) = (maximalIdeal O).map (Ideal.Quotient.mk I) :=
     Desingularization.LogResolution.ExistenceOfResolution.RegularLocalQuotient.maximalIdeal_quotient_eq_map I
@@ -95,8 +95,8 @@ theorem isLocalization_quotient_map_atPrime {O O' : Type u} [CommRing O] [CommRi
     letI := (quotientToQuotientMap (O' := O') I).toAlgebra
     haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
     IsLocalization (q.map (Ideal.Quotient.mk I)).primeCompl (O' ⧸ I.map (algebraMap O O')) := by
-  letI := (quotientToQuotientMap (O' := O') I).toAlgebra
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
+  let := (quotientToQuotientMap (O' := O') I).toAlgebra
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hle
   have hmem : ∀ a : O, Ideal.Quotient.mk I a ∈ (q.map (Ideal.Quotient.mk I)).primeCompl ↔ a ∉ q := fun a => by
     rw [Ideal.mem_primeCompl_iff, Ideal.mem_quotient_iff_mem hle]
   have hdq : Disjoint (q.primeCompl : Set O) I := Set.disjoint_left.2 fun a ha ha' => ha (hle ha')
@@ -126,16 +126,16 @@ theorem isRegularLocalRing_quotient_map_of_localization {O O' : Type u} [CommRin
     (h : haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
       IsRegularLocalRing (Localization.AtPrime (q.map (Ideal.Quotient.mk I)))) :
     IsRegularLocalRing (O' ⧸ I.map (algebraMap O O')) := by
-  letI := (quotientToQuotientMap (O' := O') I).toAlgebra
-  haveI := Ideal.isPrime_map_quotientMk_of_isPrime hle
-  haveI := isLocalization_quotient_map_atPrime (O' := O') q I hle
+  let := (quotientToQuotientMap (O' := O') I).toAlgebra
+  have := Ideal.isPrime_map_quotientMk_of_isPrime hle
+  have := isLocalization_quotient_map_atPrime (O' := O') q I hle
   exact IsRegularLocalRing.of_ringEquiv (IsLocalization.algEquiv (q.map (Ideal.Quotient.mk I)).primeCompl
     (Localization.AtPrime (q.map (Ideal.Quotient.mk I))) (O' ⧸ I.map (algebraMap O O'))).toRingEquiv
 
 theorem height_add_ringKrullDim_quotient_le {R : Type u} [CommRing R] (J : Ideal R) [hJ : J.IsPrime] :
     (J.height : WithBot ℕ∞) + ringKrullDim (R ⧸ J) ≤ ringKrullDim R := by
   let p : PrimeSpectrum R := ⟨J, hJ⟩
-  haveI : Nonempty (PrimeSpectrum R) := ⟨p⟩
+  have : Nonempty (PrimeSpectrum R) := ⟨p⟩
   have hZ : PrimeSpectrum.zeroLocus (R := R) (J : Set R) = Set.Ici p := by
     ext x
     rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Set.mem_Ici, ← PrimeSpectrum.asIdeal_le_asIdeal]

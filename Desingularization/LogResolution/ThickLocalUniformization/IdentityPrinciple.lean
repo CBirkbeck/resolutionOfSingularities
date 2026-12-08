@@ -11,7 +11,7 @@ open Desingularization.LogResolution.FFiniteRings.SharpClosureProperties Desingu
 theorem existsTwistedRingHomOfHenselValues : ExistsTwistedRingHomOfHenselValues.{u} := by
   classical
   intro Ω _ _ _ _ κ p e _ _ t A h hA hid D _ _ Hs hHs g hg hl χ hχ
-  letI := algebraOfLE h
+  let := algebraOfLE h
   have hL := henselValues.closedUnderRingOperations (F := Ω) κ (normLtOneIdeal A)
   have hAi := isAdmissible_normLtOneIdeal_subtype hA
   obtain ⟨σ, hσ, htw⟩ := hl
@@ -63,9 +63,9 @@ theorem existsTwistedRingHomOfHenselValues : ExistsTwistedRingHomOfHenselValues.
 theorem identityPrinciple_of_isThickPBasisRing (p : ℕ) [Fact p.Prime] {K Ω : Type u} [Field K] [CharP K p] [NormedField Ω] [IsUltrametricDist Ω]
     [CompleteSpace Ω] [IsAlgClosed Ω] (v : Valuation K ℝ≥0) (R : Subring K) {D : ℕ} (t : Fin D → K) (hT : IsThickPBasisRing p v R t)
     (P : K →+* Ω) (hP : ∀ f, ‖P f‖₊ = v f) (κ : Subfield Ω) (h : κ.toSubring ≤ R.map P) : IdentityPrinciple κ (R.map P) h := by
-  letI := algebraOfLE h
+  let := algebraOfLE h
   let ε : R ≃+* R.map P := R.equivMapOfInjective P P.injective
-  letI : Algebra κ R := (ε.symm.toRingHom.comp (algebraMap κ (R.map P))).toAlgebra
+  let : Algebra κ R := (ε.symm.toRingHom.comp (algebraMap κ (R.map P))).toAlgebra
   have hA : ∀ x ∈ R.map P, ‖x‖ ≤ 1 := by
     rintro _ ⟨r, hr, rfl⟩
     have : ‖P r‖₊ ≤ 1 := by rw [hP]; exact hT.le hr

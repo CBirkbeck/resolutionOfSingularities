@@ -53,10 +53,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hR₁eq]; exact NormalizedBlowupLocalization.mem_localizationAt_of_isIntegral hq hA₁.2.2
   have hIsub : J R₁ ⊆ R₁ := TubeSupremum.apply_subset_of_isCoherentIdeal X'.F.var hJ.1 hR₁X
   have hjR₁ : j ∈ R₁ := hIsub hjJ
-  haveI : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
+  have : IsFractionRing R₁ K' := IsFractionRing.of_field _ _ (fun z => by
     obtain ⟨a, ha, b, hb, -, rfl⟩ := hA₁.2.1 z
     exact ⟨⟨a, hA₁R₁ ha⟩, ⟨b, hA₁R₁ hb⟩, rfl⟩)
-  haveI : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
+  have : IsIntegrallyClosed R₁ := (isIntegrallyClosed_iff K').2 (fun {x} hx => ⟨⟨x, hN x hx⟩, rfl⟩)
   obtain ⟨sF, hsF⟩ := hSfin.exists_finset_coe
   set m := sF.card
   let e0 : Fin m → R₁ := fun i => ⟨(sF.equivFin.symm i : K'),

@@ -56,7 +56,7 @@ variable {r₁ b : ℕ} {Q : AddSubmonoid (Fin (r₁ + b) → ℤ)} {Q₁ : AddS
 
 theorem formallyEtale_of_bijective {R : Type u} {S : Type w} [CommRing R] [CommRing S] (f : R →+* S)
     (hf : Function.Bijective f) : f.FormallyEtale := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   show Algebra.FormallyEtale R S
   exact Algebra.FormallyEtale.of_equiv (AlgEquiv.ofBijective (Algebra.ofId R S) hf)
 

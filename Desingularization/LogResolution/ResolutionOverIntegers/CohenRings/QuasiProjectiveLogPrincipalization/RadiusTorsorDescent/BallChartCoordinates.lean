@@ -16,7 +16,7 @@ theorem exists_isUnit_rescaleByTeichmuller_map_monomial_eq {n : ℕ} {S : Type*}
     ∃ U : MvPowerSeries (Fin n) (WittVector p O), IsUnit U ∧
       Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.rescaleTeichmuller ρv (J (∏ l, C.coord l ^ C.α l)) = algebraMap (WittVector p O) _ (WittVector.teichmuller p (∏ l, τ l ^ C.α l)) * U := by
   classical
-  haveI := UntiltDomain.isDomain Vp
+  have := UntiltDomain.isDomain Vp
   choose H hH using fun i => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.CoordinatePowerUnits.exists_formalExpansion_coord_pow_eq_teichmuller_mul hτ hJ i
   have e1 : J (∏ l, C.coord l ^ C.α l) = algebraMap (WittVector p O) _ (WittVector.teichmuller p (∏ l, τ l ^ C.α l)) * ∏ l, H l := by
     rw [map_prod]

@@ -22,16 +22,16 @@ theorem exists_logCoordinates_boundaryIdealWithDivisors {Λ : Type u} [CommRing 
   have hQR : ∀ q ∈ Q, unitMonomial e q ∈ localizationAt A P := fun q hq => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P (T.emem q hq)
   obtain ⟨z, hz, ⟨hpz, hαz⟩, φ, hloc, hflat, hcomp⟩ := existsFlatLocalBoundaryMap Λ p κ red ee m₀ sb t ph hB K A Q e α β T _ hR' hb
   have hBoundaryPrime : IsBoundaryPrime T.T z := ⟨hpz, hαz⟩
-  letI := algebraMonoidAlgebra T.T.toToricFPair
+  let := algebraMonoidAlgebra T.T.toToricFPair
   have H := boundaryPrimeFlatToricHypotheses p Q T.S T.T z hBoundaryPrime
-  letI : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
-  haveI : IsLocalRing (localizationAt A P) := IsLocalization.AtPrime.isLocalRing (localizationAt A P) P
-  haveI : IsNoetherianRing A := T.noeth
-  haveI : IsNoetherianRing (localizationAt A P) := IsLocalization.isNoetherianRing P.primeCompl _ T.noeth
-  haveI : IsNoetherianRing T.S := T.T.noeth
-  haveI : IsNoetherianRing (LocalizationAt z) := IsLocalization.isNoetherianRing z.primeCompl _ T.T.noeth
-  haveI := MonomialIdealExpansion.isLocalRing_localizationQuotient H
+  let : Algebra A (localizationAt A P) := (Subalgebra.inclusion (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime (localizationAt A P) P := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isLocalization_atPrime_localizationAt hP (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt A P)
+  have : IsLocalRing (localizationAt A P) := IsLocalization.AtPrime.isLocalRing (localizationAt A P) P
+  have : IsNoetherianRing A := T.noeth
+  have : IsNoetherianRing (localizationAt A P) := IsLocalization.isNoetherianRing P.primeCompl _ T.noeth
+  have : IsNoetherianRing T.S := T.T.noeth
+  have : IsNoetherianRing (LocalizationAt z) := IsLocalization.isNoetherianRing z.primeCompl _ T.T.noeth
+  have := MonomialIdealExpansion.isLocalRing_localizationQuotient H
   have hchi : ∀ q : Q, φ ⟨unitMonomial e q, hQR q q.2⟩ = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{u} Q (LocalizationQuotient z T.T.boundaryEquation) q := by
     intro q
     rw [hcomp ⟨unitMonomial e q, T.emem q q.2⟩ (hQR q q.2) _ (T.echi q), MonomialIdealExpansion.monomial_localizationQuotient, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial,

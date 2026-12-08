@@ -13,12 +13,12 @@ theorem corankZeroCoeffFieldValueBasis_of_newtonHenselPolynomial {k : Type u} [F
     [IsAlgClosed Ω] {w : Valuation Ω ℝ≥0} (hw : IsTrivialOnBase k Ω w) (hHensel1 : NewtonHenselPolynomial k Ω w) :
     CorankZeroCoeffFieldValueBasis k Ω w := by
   intro K hK hc
-  haveI : Algebra.EssFiniteType k K := hK.1
+  have : Algebra.EssFiniteType k K := hK.1
   obtain ⟨R, S, x0, W0, D, htr, hx0K, hx0, hW0K, hW0, hbound⟩ := exists_hasIndependenceBound_of_not_hasPosCorank hw K hc
   have htor : ∀ a ∈ K, a ≠ 0 → ∃ j, 0 < j ∧ j ≤ D ∧ ∃ γ : Fin R → ℤ, w a ^ j = monomialValue w x0 γ :=
     fun a haK ha => exists_pow_valuation_eq_prod_of_hasIndependenceBound hx0 hW0 hbound a haK ha
   obtain ⟨r, x, hRr, hxK, hx, hspan⟩ := exists_multiplicativelyIndependentValues_basis hx0 hx0K htor
-  haveI : Algebra.EssFiniteType k (residueSubfield hw K) := essFiniteType_residueSubfield hw hx0 hW0 hW0K hbound
+  have : Algebra.EssFiniteType k (residueSubfield hw K) := essFiniteType_residueSubfield hw hx0 hW0 hW0K hbound
   obtain ⟨s, W, θ, hWK, hW, hθh, hθsep, htriv, happ, hSs⟩ := exists_algebraicIndependentResidues_separable_generator hw hHensel1 K
   refine ⟨r, s, x, W, θ, hxK, hx, hWK, hθh, hθsep, htriv, ?_, ?_⟩
   · intro a haK ha0

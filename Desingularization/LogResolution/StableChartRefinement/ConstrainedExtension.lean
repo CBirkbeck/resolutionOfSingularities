@@ -46,7 +46,7 @@ theorem extendsSatisfyingConstraint_of_additiveSystemValue_eq_zero : ∀ C : Val
       ((∀ l, additiveSystemValue p (TH.ψ t l) (fun z => c ((FF t).g.symm z)) s s' = 0) →
         D.ExtendsSatisfyingConstraint t (D.familyAction false t (π.comp (Subalgebra.inclusion h))) s s') := by
   intro C hC S' h hS' π hπ t s s' c hc
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_of_isDominatedBy hC⟩
   have hCS := centerSubalgebraAdjoin_le_of_eq_localHenselization S' hS'
   have hp := S.ringHomOfAlgHom_mem_centredPoints S' hCS π hπ
   have h05 : S.𝒜.R (D.j 0) ≤ S.𝒜.R (D.j 5) := S.𝒜.le_R _ _ (D.le_index_of_le (by norm_num))

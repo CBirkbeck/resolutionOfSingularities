@@ -17,7 +17,7 @@ variable {Vp : PerfectCompleteValuation p O} {mt : ℕ} {tt : Fin mt → k}
 
 theorem one_mem_spanIn_iff_exists_isUnitIn (hC : UntiltFieldIsValued Vp) (P : UntiltPoint Vp k K' tt) {S : Set K'} (hS : S ⊆ P.R) :
     (1 : K') ∈ spanIn P.R S ↔ ∃ s ∈ S, IsUnitIn P.R s := by
-  haveI := LiftSpecialization.isLocalRing_support hC P
+  have := LiftSpecialization.isLocalRing_support hC P
   constructor
   · intro h1
     by_contra hn
@@ -102,7 +102,7 @@ theorem existsTwistedUntiltPointOfStandingHyp (Λ : Type u) [CommRing Λ] [IsLoc
   intro hW K K' _ _ _ _ _ _ _ _ F₀ N l X' V O _ _ _ Vp hs
   intro Q γ hQX hγ
   have hC : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
-  haveI : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing Vp Q.ξ) := (hC Q.ξ Q.dist).2.1
   obtain ⟨A, hAc, hAi, hQA, hAX⟩ := X'.F.inv Q.R hQX
   have hAQ := LiftSpecialization.le_of_mem_spec hQA
   exact ⟨twistedPoint X'.F.G A hAi Q hAQ γ, rfl, hAX ⟨_, inferInstance, rfl⟩,

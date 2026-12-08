@@ -13,7 +13,7 @@ lemma charP_mvPowerSeries {Q : Type u} [Field Q] (p : ℕ) [CharP Q p] (σ : Typ
 
 lemma mvTaylorSubValue_artinSchreierSubst {p : ℕ} [Fact p.Prime] [CharP P p] {x : Fin j → P} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (a : Fin j) {π : P}
     (hπ : ‖π‖ ≤ 1) (n : Fin j) : mvTaylorSubValue x (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = artinSchreierSubst p a π n := by
-  haveI := charP_mvPowerSeries (Q := P) p (Fin j)
+  have := charP_mvPowerSeries (Q := P) p (Fin j)
   unfold artinSchreierSubst
   split_ifs with h
   · have hc : ‖π ^ (p - 1)‖ ≤ 1 := by
@@ -40,7 +40,7 @@ omit [CompleteSpace P] in
 lemma isUniversalArtinSchreierSolution_sub_constantCoeff {p : ℕ} [Fact p.Prime] [CharP P p] {π : P} {H e y : PowerSeries P} (h : IsUniversalArtinSchreierSolution p π H e y) :
     IsUniversalArtinSchreierSolution p π (H - PowerSeries.C (PowerSeries.constantCoeff H)) e (y - PowerSeries.C (PowerSeries.constantCoeff y)) := by
   obtain ⟨he0, heI, heu, he1, hyI, hyeq, hU⟩ := h
-  haveI := charP_mvPowerSeries (Q := P) p Unit
+  have := charP_mvPowerSeries (Q := P) p Unit
   set y0 := PowerSeries.constantCoeff y
   set H0 := PowerSeries.constantCoeff H
   have hy0 : ‖y0‖ ≤ 1 := by
@@ -57,8 +57,8 @@ lemma isUniversalArtinSchreierSolution_sub_constantCoeff {p : ℕ} [Fact p.Prime
   · rw [hsub, ← hyeq, sub_pow_char, ← map_pow, ← hc0, map_sub, map_mul, map_pow]
     ring
   intro Q _ _ i hi σ _ x f hx hx0 hf hf0 hxf
-  haveI : CharP Q p := charP_of_injective_ringHom i.injective p
-  haveI := charP_mvPowerSeries (Q := Q) p σ
+  have : CharP Q p := charP_of_injective_ringHom i.injective p
+  have := charP_mvPowerSeries (Q := Q) p σ
   have hiy0 : ‖i y0‖ ≤ 1 := by
     rw [hi]
     exact hy0

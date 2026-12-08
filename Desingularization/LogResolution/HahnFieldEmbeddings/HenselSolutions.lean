@@ -455,7 +455,7 @@ theorem exists_closureEval_eq_of_isPresentedFunctionWithResidue (hv : ∀ f, v f
     ∃ x : Desingularization.AbsorbingWords.ContinuousExtensionToClosure.rangeClosure (awayLift U P₀ c₀ h₀.evalAt_ne_zero), (x : Desingularization.AbsorbingWords.RealHahnSeries κ) = g (pointAway v' U₁ P₀ c₀) ∧
       ∀ (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ) (h : Desingularization.LogResolution.AdditiveWords.LetterSetup.IsAdmissible v U Q c),
         closureEval h₀ g₀ h x = g (pointAway v' U₁ Q c) := by
-  letI : Field gr := hOK.1.toField
+  let : Field gr := hOK.1.toField
   obtain ⟨p, z, -, hz⟩ := hg
   have hπ₀ := isAdmissible_pointAway hv hU h₀
   have hπ₀' : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.IsAdmissible (residueIdealAway v' U₁) (pointAway v' U₁ P₀ c₀) := ⟨hπ₀.1, hπ₀.2⟩

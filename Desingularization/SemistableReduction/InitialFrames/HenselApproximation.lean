@@ -14,9 +14,9 @@ theorem layersHaveHenselApproximation_of_perfect {k : Type u} [Field k] [Desingu
     LayersHaveHenselApproximation k p := by
   intro K P _ _ _ _ _ v ι n t s j hj S κ w β hv hFr hsj hBig hJ hSt E L Y
   have hn : ∀ x, ‖L.η x‖ = v x := fun x => (Y.iso x).trans (hv x)
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
-  haveI : IsAlgClosed E.Q := E.big.ac
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : IsAlgClosed E.Q := E.big.ac
   refine ⟨?_, ?_⟩
   · intro h N hh
     obtain ⟨r, b, a, hb, hle, hlt⟩ := exists_sum_mul_pow_pow_valuation_sub_lt v hFr.gr (adjoinInitial k t j).toSubalgebra.toSubring

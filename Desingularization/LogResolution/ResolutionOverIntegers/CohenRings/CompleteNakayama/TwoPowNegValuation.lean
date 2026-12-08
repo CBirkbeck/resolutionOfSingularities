@@ -139,8 +139,8 @@ theorem memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm {p : ℕ} [Fact 
     {red : Λ →+* κ} {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} (hB : FrobeniusLiftBase Λ p κ red s t φ)
     (hPT : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.CompleteSeminormIsUntiltNorm V Λ κ red s t φ) : MemSpanOfNormLeAtPoints V Λ κ hB := by
   intro hAC hF1 B _ _ cc hpc hcomp _ _ z _ hcz hdom hic f g hg hall
-  haveI := hdom
-  haveI := hic
+  have := hdom
+  have := hic
   by_contra hf
   by_cases hR : IsField (Localization.AtPrime z)
   · apply hf

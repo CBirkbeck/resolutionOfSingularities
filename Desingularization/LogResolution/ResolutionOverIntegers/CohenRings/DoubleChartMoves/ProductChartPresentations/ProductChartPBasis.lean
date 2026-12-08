@@ -67,11 +67,11 @@ theorem exists_isPBasisRing_prodChart (p : ℕ) [Fact p.Prime] {kb Kb KY : Type 
     (hind : AlgebraicIndependent ib.fieldRange β) (hh : h ≠ 0) :
     ∃ z : Fin (d + N) → productChart ib β Rb (MvPolynomial.aeval β (MvPolynomial.map (ib.toRingHom.comp Rb.val.toRingHom) h)),
       IsPBasisOfRing p z ∧ ∀ i, (z i : KY) = Fin.append (fun i => ib (c i)) (fun b => ∑ b', ib (G b b' : Kb) * β b') i := by
-  haveI : CharP Rb p := charP_of_injective_algebraMap (algebraMap kb _).injective _
+  have : CharP Rb p := charP_of_injective_algebraMap (algebraMap kb _).injective _
   obtain ⟨e, he⟩ := WeightedHomogeneity.awayEquivProductChart kb Kb KY N ib β Rb h hind hh
-  haveI := charP_of_injective_algebraMap (algebraMap kb (productChart ib β Rb
+  have := charP_of_injective_algebraMap (algebraMap kb (productChart ib β Rb
     (MvPolynomial.aeval β (MvPolynomial.map (ib.toRingHom.comp Rb.val.toRingHom) h)))).injective p
-  haveI : CharP (Localization.Away h) p := charP_of_injective_ringHom (f := e.symm.toRingHom) e.symm.injective p
+  have : CharP (Localization.Away h) p := charP_of_injective_ringHom (f := e.symm.toRingHom) e.symm.injective p
   refine ⟨_, (isPBasisOfRing_map_ringEquiv_iff (p := p) e _).2 (CompletedCoordinateChart.PBasisLocalization.isPBasisOfRing_localization (S := Localization.Away h)
     p (Submonoid.powers h) (isPBasisRing_append_matrix_mul_X p hc G hG)), fun i => ?_⟩
   induction i using Fin.addCases with
@@ -93,9 +93,9 @@ theorem exists_pBasis_prodChart (Vp : PerfectCompleteValuation p O) (Λ kb : Typ
   intro red mt t K₀ KV _ _ _ _ _ _ l FV TD ek F₀ N X' V L KY _ _ ib N1 β G h hind htop hh hdet
   obtain ⟨⟨hm, hpb⟩, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.tiltChartEtaleSeparable Vp Λ kb red t FV TD ek L.doubleChart
   have hX := (tiltChartCoordinatesCompatible Vp Λ kb red t FV TD ek L.doubleChart).1
-  have hq : ringExpChar kb = p := by haveI : ExpChar kb p := ExpChar.prime Fact.out; exact ringExpChar.eq kb p
+  have hq : ringExpChar kb = p := by have : ExpChar kb p := ExpChar.prime Fact.out; exact ringExpChar.eq kb p
   rw [hq] at hpb
-  haveI : CharP KY p := charP_of_injective_algebraMap (algebraMap kb _).injective _
+  have : CharP KY p := charP_of_injective_algebraMap (algebraMap kb _).injective _
   obtain ⟨z, h1, hz⟩ := PBasisOfProductChart.exists_isPBasisRing_prodChart p ib L.doubleChart.D.Rb β hpb G hdet h hind hh
   let σ : ∀ r m n : ℕ, Fin (r + (m + n)) ≃ Fin r ⊕ Fin m ⊕ Fin n := fun r m n =>
     finSumFinEquiv.symm.trans (Equiv.sumCongr (Equiv.refl _) finSumFinEquiv.symm)

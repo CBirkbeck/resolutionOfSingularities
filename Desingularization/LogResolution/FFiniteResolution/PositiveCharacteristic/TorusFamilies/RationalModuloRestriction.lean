@@ -201,8 +201,8 @@ theorem isRationalModulo_pow_of_adjoin_eq_top {k K : Type u} [Field k] [Field K]
   have eD := coeffMemAndRationalModPow_mul A hT (coeffMemAndRationalModPow_C A (σ := Fin N) (T := T) hδr) es
   have eN := coeffMemAndRationalModPow_mul A hT (coeffMemAndRationalModPow_C A (σ := Fin N) (T := T) hδs) er
   have hX := hKeep _ hf
-  haveI : Algebra.FiniteType k A := Subalgebra.fg_iff_finiteType A |>.1 hA.1
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : Algebra.FiniteType k A := Subalgebra.fg_iff_finiteType A |>.1 hA.1
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   have hDX : restrictCoeffs A _ eD.1 * restrictCoeffs A _ hX = restrictCoeffs A _ eN.1 := by
     apply eq_of_map_val_eq A
     rw [map_mul, map_val_restrictCoeffs, map_val_restrictCoeffs, map_val_restrictCoeffs]

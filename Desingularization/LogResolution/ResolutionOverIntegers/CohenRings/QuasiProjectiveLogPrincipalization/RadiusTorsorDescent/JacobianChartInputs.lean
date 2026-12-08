@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hZ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.ExistsZariskiChartAt k) (hLL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.LogLiftAlongEmbeddingExists k)
     (hLiesOverStableBlowupAll : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.LiesOverStableBlowupAtAllLevels k p κ red sb tt φb) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.JacobianChartInputsOnAllBases k p κ red sb tt φb := by
   intro hB K _ _ _ O _ _ _ V B T hGerm hG hOK i
-  haveI : Fact (BoundaryContainsParameters B.F tt) := ⟨hOK.2.1⟩
+  have : Fact (BoundaryContainsParameters B.F tt) := ⟨hOK.2.1⟩
   exact ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.StableBlowupLogLiftCharts.existsCompatibleLogLiftCharts_of_liesOverStableBlowup V T hB hOK.1 hZ
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.monomialEqProdChartCoordMulUnit k p κ red sb tt φb (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.logCoordIsUnitOrPrime k)) hLL i
       (hLiesOverStableBlowupAll hB K O V B T hGerm hG hOK i),

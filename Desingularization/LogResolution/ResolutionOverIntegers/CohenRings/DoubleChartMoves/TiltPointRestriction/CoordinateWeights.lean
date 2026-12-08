@@ -79,9 +79,9 @@ theorem tiltCoords_weight_mem_of_lift (CD : TiltChart TD ek) {l : Fin CD.D.n} (h
     (hy : CD.D.ι y = Ideal.Quotient.mk _ (CD.D.C.coord l))
     (hW : y ∈ AddSubgroup.closure {z : CD.D.R | ∃ w ∈ W, (z : TD.Kh) ∈ TD.T.F.G.pc w}) : g ∈ W := by
   classical
-  letI := CD.D.instCommRingChartRing
+  let := CD.D.instCommRingChartRing
   obtain ⟨-, -, 𝒢, h1, h2⟩ := CD.grD
-  letI := 𝒢.graded 1
+  let := 𝒢.graded 1
   have hF : Ideal.span {CD.D.C.definingEquation p} ≤ CD.D.C.completionIdeal ^ 1 := by
     rw [pow_one, Ideal.span_le, Set.singleton_subset_iff]
     exact sub_mem (Ideal.subset_span (by simp)) (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))

@@ -173,7 +173,7 @@ theorem exists_extend_to_chartRing_of_isAdicComplete {n : ℕ} {S' R₁ : Type u
       η s - η₁ r ∈ (Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) (WittVector.teichmuller p ϖ)}) ^ N := by
   classical
   set J : Ideal (UntiltRing V ξ) := Ideal.span {Ideal.Quotient.mk (Ideal.span {ξ}) (WittVector.teichmuller p ϖ)} with hJ
-  haveI : IsAdicComplete J (UntiltRing V ξ) :=
+  have : IsAdicComplete J (UntiltRing V ξ) :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.UntiltPointConstruction.untiltRing_isAdicComplete V (ChartDistanceProperties.untiltNormIsValuation V) (wittIsAdicComplete V) hξ ϖ h0 h1
   set Q : S' →+* S' ⧸ Ideal.span {C'.definingEquation p} := Ideal.Quotient.mk _ with hQ
   set q : ∀ N : ℕ, R₁ →+* (S' ⧸ Ideal.span {C'.definingEquation p}) ⧸ Ideal.span {Q C'.monomial ^ N} :=
@@ -258,9 +258,9 @@ theorem exists_untiltRingHom_centered_monomial_ne_zero (hAC : MonicPolynomialsHa
     (hx0 : algebraMap (ChartQuotient C') (Localization.AtPrime (quotientPrime C' z)) (Ideal.Quotient.mk _ C'.monomial) ≠ 0) :
     ∃ (ξ : WittVector p O) (η₀ : ChartQuotient C' →+* UntiltRing V ξ), IsDistinguished V ξ ∧ (∀ b, b ∈ quotientPrime C' z ↔ untiltRingNorm V ξ (η₀ b) < 1) ∧
       η₀ (Ideal.Quotient.mk _ C'.monomial) ≠ 0 := by
-  haveI : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
+  have : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
     Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (Localization.AtPrime (quotientPrime C' z))
-  haveI : IsIntegrallyClosed (Localization.AtPrime (quotientPrime C' z)) :=
+  have : IsIntegrallyClosed (Localization.AtPrime (quotientPrime C' z)) :=
     Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (Localization.AtPrime (quotientPrime C' z))
   have hVAL := memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm V Λ κ hB (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.completeSeminormIsUntiltNorm V Λ κ red s₀ t₀ φ) hAC hF1 (ChartQuotient C') cc hpc
     hcomp (quotientPrime C' z) hcz inferInstance inferInstance
@@ -298,9 +298,9 @@ theorem ne_zero_and_pow_mem_span_of_untiltNorm_le (hAC : MonicPolynomialsHaveRoo
     algebraMap (ChartQuotient C') (Localization.AtPrime (quotientPrime C' z)) (Ideal.Quotient.mk _ (L.Φ (∏ l, C.coord l ^ γ l) ^ k)) ∈
       Ideal.span {algebraMap (ChartQuotient C') (Localization.AtPrime (quotientPrime C' z)) (Ideal.Quotient.mk _ Del)} := by
   classical
-  haveI : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
+  have : IsDomain (Localization.AtPrime (quotientPrime C' z)) :=
     Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain (Localization.AtPrime (quotientPrime C' z))
-  haveI : IsIntegrallyClosed (Localization.AtPrime (quotientPrime C' z)) :=
+  have : IsIntegrallyClosed (Localization.AtPrime (quotientPrime C' z)) :=
     Desingularization.LogResolution.SchemeModels.IsIntegrallyClosedOfIsRegular.isIntegrallyClosed_of_isRegularLocalRing (Localization.AtPrime (quotientPrime C' z))
   have hVAL := memSpanOfNormLeAtPoints_of_completeSeminormIsUntiltNorm V Λ κ hB (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceBallPoints.completeSeminormIsUntiltNorm V Λ κ red s₀ t₀ φ) hAC hF1 (ChartQuotient C') cc hpc
     hcomp (quotientPrime C' z) hcz inferInstance inferInstance

@@ -29,7 +29,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     {ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O} (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.CorrespondsToBallPoint π₀ h A G Q ψ)
     {b : K'} (hb : b ∈ A) {w k₁ : MvPowerSeries (Fin n) (WittVector p O)} (hw : IsUnit w)
     (hGb : G b = w + distinguishedPowerSeries π₀ h * k₁) : Q.η ⟨b, hQ.2.1 hb⟩ ≠ 0 := by
-  haveI : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
   rw [hQ.2.2 b hb (hQ.2.1 hb), hGb, map_add, map_mul]
   have h0 : Ideal.Quotient.mk (Ideal.span {Q.ξ}) (ψ (distinguishedPowerSeries π₀ h) * ψ k₁) = 0 := by
     apply Ideal.Quotient.eq_zero_iff_mem.2
@@ -48,7 +48,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hι : ∀ (r : localizationAt A 𝔭) (a b : A), b ∉ 𝔭 → (r : K') * b = a → ι r * κA b = κA a)
     {Q : UntiltPoint V k K' tB} {ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O}
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.CorrespondsToBallPoint π₀ h A G Q ψ) : CorrespondsToBallPoint (localizationAt A 𝔭) ι Q ψ := by
-  haveI : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
+  have : IsDomain (UntiltRing V Q.ξ) := (hCy Q.ξ Q.dist).2.1
   have hne : ∀ b : A, b ∉ 𝔭 → Q.η ⟨b, hQ.2.1 b.2⟩ ≠ 0 := fun b hb => by
     obtain ⟨w, k₁, hw, e⟩ := hU b hb
     exact eval_ne_zero_of_isUnit hCy hQ b.2 hw e
@@ -90,8 +90,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have e := seminorm_eq_untiltNorm_of_eval_eq hCy (hcP.2.1 b.2) (hcP.2.2 b b.2 (hcP.2.1 b.2)) hcP.1
     rw [Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.BallSupNorm.apply_eq_constantCoeff_of_isOpenUnitBallPoint_zero V hψ₀, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.BallSupNorm.apply_eq_constantCoeff_of_isOpenUnitBallPoint_zero V hψ₀, hP1] at e
     exact Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.powerSeriesQuotientDistinguishedIsLocal V n π₀ h (G b) hπ (by exact_mod_cast e.symm)
-  letI : Algebra A (localizationAt A 𝔭) := (Subalgebra.inclusion (le_localizationAt A 𝔭)).toRingHom.toAlgebra
-  haveI : IsLocalization 𝔭.primeCompl (localizationAt A 𝔭) := by
+  let : Algebra A (localizationAt A 𝔭) := (Subalgebra.inclusion (le_localizationAt A 𝔭)).toRingHom.toAlgebra
+  have : IsLocalization 𝔭.primeCompl (localizationAt A 𝔭) := by
     refine ⟨⟨fun y => ?_, fun z => ?_, fun {a b} hab => ⟨1, ?_⟩⟩⟩
     · have u := NormalizedBlowupLocalization.isUnitIn_localizationAt y.2
       exact IsUnit.of_mul_eq_one ⟨_, u.2.2⟩ (Subtype.ext (mul_inv_cancel₀ u.2.1))

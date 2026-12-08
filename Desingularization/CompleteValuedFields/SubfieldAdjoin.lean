@@ -18,21 +18,21 @@ include hS
 omit [IsUltrametricDist E] in
 lemma isClosed_and_isIntegral_subfieldAdjoin (hz : ∀ m, @IsIntegral E H _ _ S.toAlgebra (z m)) :
     IsClosed (subfieldAdjoin S z : Set H) ∧ ∀ y ∈ subfieldAdjoin S z, @IsIntegral E H _ _ S.toAlgebra y := by
-  letI : Algebra E H := S.toAlgebra
-  letI : NormedAlgebra E H :=
+  let : Algebra E H := S.toAlgebra
+  let : NormedAlgebra E H :=
     { norm_smul_le := fun r x => by
         rw [Algebra.smul_def, norm_mul]; exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }
   set K := IntermediateField.adjoin E (Set.range z)
   have hK : (K.toSubfield : Set H) = subfieldAdjoin S z := rfl
   have hint : ∀ x ∈ Set.range z, IsIntegral E x := by rintro _ ⟨m, rfl⟩; exact hz m
-  haveI : FiniteDimensional E K := IntermediateField.finiteDimensional_adjoin hint
-  haveI : Algebra.IsAlgebraic E K := IntermediateField.isAlgebraic_adjoin hint
-  letI : NormedSpace E K :=
+  have : FiniteDimensional E K := IntermediateField.finiteDimensional_adjoin hint
+  have : Algebra.IsAlgebraic E K := IntermediateField.isAlgebraic_adjoin hint
+  let : NormedSpace E K :=
     { norm_smul_le := fun r x => by
         show ‖((r • x : K) : H)‖ ≤ ‖r‖ * ‖(x : H)‖
         rw [IntermediateField.coe_smul, Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }
-  haveI : CompleteSpace K := FiniteDimensional.completeSpace E K
+  have : CompleteSpace K := FiniteDimensional.completeSpace E K
   refine ⟨?_, fun y hy => ?_⟩
   · rw [← hK]
     exact (completeSpace_coe_iff_isComplete.mp (by assumption)).isClosed
@@ -44,11 +44,11 @@ lemma exists_isometric_lift_subfieldAdjoin {Q : Type u} [NormedField Q] [IsAlgCl
     (hz : ∀ m, @IsIntegral E H _ _ S.toAlgebra (z m)) :
     ∃ σ : subfieldAdjoin S z →+* Q, (∀ y, ‖σ y‖ = ‖(y : H)‖) ∧
       ∀ x, σ ⟨S x, Subfield.subset_closure (Or.inl ⟨x, rfl⟩)⟩ = ξ x := by
-  letI : Algebra E H := S.toAlgebra
-  letI : Algebra E Q := ξ.toAlgebra
+  let : Algebra E H := S.toAlgebra
+  let : Algebra E Q := ξ.toAlgebra
   set K := IntermediateField.adjoin E (Set.range z)
   have hint : ∀ x ∈ Set.range z, IsIntegral E x := by rintro _ ⟨m, rfl⟩; exact hz m
-  haveI : Algebra.IsAlgebraic E K := IntermediateField.isAlgebraic_adjoin hint
+  have : Algebra.IsAlgebraic E K := IntermediateField.isAlgebraic_adjoin hint
   let σ₀ : K →ₐ[E] Q := IsAlgClosed.lift
   refine ⟨(σ₀ : K →+* Q), fun y => ?_, fun x => ?_⟩
   · let y' : K := ⟨y.1, y.2⟩

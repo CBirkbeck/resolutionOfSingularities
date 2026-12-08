@@ -59,7 +59,7 @@ theorem polyActOfDeckGroup_of_boundedPointIsConjugateHullPoint [CharP k p] (hU :
     (hPt : BoundedPointIsConjugateHullPoint k p) (h1 : ExistsDeckGroupActionOfInfinite k p) (h2 : DeckGroupActionClassifiesBlock k p) (h3 : DeckGroupOfBlockClassification k p) (h4 : NonemptyOfDeckGroup k p)
     (h5 : ExistsCurveOfInfiniteDeckTower k p) (h6 : PolynomialActionOfStableData k p) : PolynomialFamilyOfDeckTransformationProperties k p := by
   intro K P _ _ _ _ _ v G η n t s e' j hj hη fr hs Y hsF heF hkap d0 d1 hinf ho ⟨F⟩
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have hpf : IsPFiniteValued k v := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.isPFiniteValued_of_isLargeValuedField fr Y.T.big η hη
   have hth : HasBoundedDerivations k v := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.hasBoundedDerivations fr

@@ -117,11 +117,11 @@ theorem exists_ringHom_extend_of_inf_eq_bot {Ω : Type*} [Field Ω] [IsAlgClosed
     ∃ ρ : E →+* Ω, (∀ m : M, ρ m = σ m) ∧ ∀ b : B, ρ b = τ b := by
   have hld := linearDisjoint_of_isGalois M B h
   have hT : IsField (M ⊗[F] B) := hld.isField_of_isAlgebraic (Or.inl inferInstance)
-  letI : Field (M ⊗[F] B) := hT.toField
+  let : Field (M ⊗[F] B) := hT.toField
   let μ : M ⊗[F] B →ₐ[F] E := Algebra.TensorProduct.productMap M.val B.val
   let lam : M ⊗[F] B →ₐ[F] Ω := Algebra.TensorProduct.productMap σ τ
-  letI : Algebra (M ⊗[F] B) E := μ.toRingHom.toAlgebra
-  letI : Algebra (M ⊗[F] B) Ω := lam.toRingHom.toAlgebra
+  let : Algebra (M ⊗[F] B) E := μ.toRingHom.toAlgebra
+  let : Algebra (M ⊗[F] B) Ω := lam.toRingHom.toAlgebra
   have hμ : ∀ t, algebraMap (M ⊗[F] B) E t = μ t := fun t => rfl
   have hlam : ∀ t, algebraMap (M ⊗[F] B) Ω t = lam t := fun t => rfl
   have hincl : ∀ b : B, μ (1 ⊗ₜ b) = (b : E) := fun b => by

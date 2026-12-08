@@ -12,8 +12,8 @@ theorem isRegularRingOfSncChart (Λ : Type u) [CommRing Λ] [IsNoetherianRing Λ
   have hpt : IsChartPoint (localizationAt A p) := ⟨A, hA, p, hp, rfl⟩
   have hreg : IsRegularLocalRing (localizationAt A p) :=
     MonomialDegreeIdeal.isRegularLocalRingOfSnc Λ K π (localizationAt A p) hpt (hS _ ⟨p, hp, rfl⟩).1
-  letI : Algebra A (localizationAt A p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
-  haveI : IsLocalization.AtPrime (localizationAt A p) p := NormalAffineChart.isLocalization_atPrime_localizationAt hp hle
+  let : Algebra A (localizationAt A p) := (Subalgebra.inclusion hle).toRingHom.toAlgebra
+  have : IsLocalization.AtPrime (localizationAt A p) p := NormalAffineChart.isLocalization_atPrime_localizationAt hp hle
   exact IsRegularLocalRing.of_ringEquiv
     (IsLocalization.algEquiv p.primeCompl (localizationAt A p) (Localization.AtPrime p)).toRingEquiv
 

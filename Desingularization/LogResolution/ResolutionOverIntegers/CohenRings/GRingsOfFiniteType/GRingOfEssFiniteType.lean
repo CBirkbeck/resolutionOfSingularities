@@ -43,14 +43,14 @@ theorem isGRing_of_essFiniteType_of_isAdicComplete (h4p : EssFiniteTypeOverCompl
     (D : Type u) [CommRing D] [Algebra C D] [Algebra.EssFiniteType C D] : IsGRing D := by
   rcases charZero_or_exists_charP_prime (ResidueField C) with h0 | ⟨p, hp, hcp⟩
   · obtain ⟨h0⟩ := h0
-    haveI : CharZero (ResidueField C) := ⟨fun a b hab => h0.cast_injective hab⟩
+    have : CharZero (ResidueField C) := ⟨fun a b hab => h0.cast_injective hab⟩
     exact hEssFiniteTypeGRingCharZero C hC D
-  · haveI : Fact p.Prime := ⟨hp⟩
+  · have : Fact p.Prime := ⟨hp⟩
     exact h4p p C hC (hF p) D
 
 theorem isNoetherianRing_of_essFiniteType (C D : Type u) [CommRing C] [CommRing D] [Algebra C D] [IsNoetherianRing C]
     [Algebra.EssFiniteType C D] : IsNoetherianRing D := by
-  haveI : IsNoetherianRing (Algebra.EssFiniteType.subalgebra C D) :=
+  have : IsNoetherianRing (Algebra.EssFiniteType.subalgebra C D) :=
     Algebra.FiniteType.isNoetherianRing C _
   exact IsLocalization.isNoetherianRing (Algebra.EssFiniteType.submonoid C D) D inferInstance
 
@@ -64,7 +64,7 @@ theorem finiteTypeIsGRingOfFrobeniusFinite_of_essFiniteTypeOverComplete (h1 : Is
   let R := Localization.AtPrime Q
   let Ah := CohenStructureAndGRings.LocalCompletion (Localization.AtPrime P)
   have hA : IsRegularAlgebra A Ah := h1 A (Localization.AtPrime P) Ah P.primeCompl (hG P)
-  haveI : Algebra.EssFiniteType A R := Algebra.EssFiniteType.comp A B R
+  have : Algebra.EssFiniteType A R := Algebra.EssFiniteType.comp A B R
   have hR : IsRegularAlgebra R (R ⊗[A] Ah) := h2 A R Ah hA
   have hmax : (maximalIdeal R).comap (algebraMap A R) = P := by
     have hQ : (maximalIdeal R).comap (algebraMap B R) = Q := Localization.AtPrime.under_maximalIdeal (I := Q)
@@ -72,20 +72,20 @@ theorem finiteTypeIsGRingOfFrobeniusFinite_of_essFiniteTypeOverComplete (h1 : Is
   obtain ⟨Q', hQ', -, e, he⟩ := h6 A R P hmax
   let C := Localization.AtPrime Q'
   have hC : IsRegularAlgebra R C := h3 R (R ⊗[A] Ah) C Q'.primeCompl hR
-  haveI : IsNoetherianRing (Localization.AtPrime P) := IsLocalization.isNoetherianRing P.primeCompl _ hN
+  have : IsNoetherianRing (Localization.AtPrime P) := IsLocalization.isNoetherianRing P.primeCompl _ hN
   obtain ⟨hAhN, hAhC, ⟨eκ⟩⟩ := completionIsNoetherianComplete (Localization.AtPrime P)
-  haveI := hAhN
+  have := hAhN
   have hFAh : ∀ (p : ℕ) [Fact p.Prime] [CharP (ResidueField Ah) p], IsFrobeniusFinite p (ResidueField Ah) := by
     intro p _ _
-    haveI : CharP P.ResidueField p := charP_of_injective_ringHom (eκ : ResidueField Ah →+* _).injective p
+    have : CharP P.ResidueField p := charP_of_injective_ringHom (eκ : ResidueField Ah →+* _).injective p
     exact ReductionToStalks.isFrobeniusFinite_of_ringEquiv p eκ.symm (hF P p)
   have hD0 : IsGRing (Ah ⊗[A] R) := isGRing_of_essFiniteType_of_isAdicComplete h4p hEssFiniteTypeGRingCharZero Ah hAhC hFAh (Ah ⊗[A] R)
   have hD : IsGRing (R ⊗[A] Ah) := isGRing_of_ringEquiv (Algebra.TensorProduct.comm A Ah R).toRingEquiv hD0
-  haveI : IsNoetherianRing (Ah ⊗[A] R) := isNoetherianRing_of_essFiniteType Ah (Ah ⊗[A] R)
+  have : IsNoetherianRing (Ah ⊗[A] R) := isNoetherianRing_of_essFiniteType Ah (Ah ⊗[A] R)
   have : IsNoetherianRing (R ⊗[A] Ah) :=
     isNoetherianRing_of_ringEquiv _ (Algebra.TensorProduct.comm A Ah R).toRingEquiv
-  haveI : IsNoetherianRing C := IsLocalization.isNoetherianRing Q'.primeCompl _ inferInstance
-  haveI : IsNoetherianRing (CohenStructureAndGRings.LocalCompletion C) := (completionIsNoetherianComplete C).1
+  have : IsNoetherianRing C := IsLocalization.isNoetherianRing Q'.primeCompl _ inferInstance
+  have : IsNoetherianRing (CohenStructureAndGRings.LocalCompletion C) := (completionIsNoetherianComplete C).1
   have hCC : IsRegularAlgebra C (CohenStructureAndGRings.LocalCompletion C) := hD Q'
   have hRC : IsRegularAlgebra R (CohenStructureAndGRings.LocalCompletion C) := h5 R C (CohenStructureAndGRings.LocalCompletion C) hC hCC
   refine ExistsBlowupRegularAtCharZeroPoints.isRegularAlgebra_of_ringEquiv (RingEquiv.refl R) e.symm ?_ hRC

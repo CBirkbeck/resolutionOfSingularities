@@ -50,7 +50,7 @@ theorem exists_maximalIdeal_eq_span_union_of_ringKrullDim_add_card {L : Type u} 
     intro a ha
     have h1 : Ideal.Quotient.mk (spanImage z T) a ∈ J.map (Ideal.Quotient.mk _) := by
       apply hmapJ
-      haveI := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) (spanImage_le z T _ hz)
+      have := isLocalRing_quotient_of_le_maximalIdeal (spanImage z T) (spanImage_le z T _ hz)
       rw [Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.RegularQuotientCotangent.maximalIdeal_quotient_eq_map]; exact Ideal.mem_map_of_mem _ ha
     rw [Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective] at h1
     obtain ⟨b, hb, e⟩ := h1

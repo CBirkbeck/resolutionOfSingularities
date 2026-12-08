@@ -517,10 +517,10 @@ lemma eq_zero_of_sum_mul_pow_eq_zero_of_finite {α : Type} [Fintype α] [Decidab
   by_contra hc0
   obtain ⟨α0, ha⟩ := Function.ne_iff.1 hc0
   obtain ⟨S, hSsub, hSspan, hSind⟩ := exists_linearIndependent L0 (Set.range b)
-  haveI : Fintype S := ((Set.finite_range b).subset hSsub).fintype
+  have : Fintype S := ((Set.finite_range b).subset hSsub).fintype
   have hAspan : ∀ z ∈ A, z ∈ Submodule.span L0 (Set.range (Subtype.val : S → E)) := by
     intro z hz; rw [Subtype.range_coe, hSspan]; exact hspan z hz
-  haveI hne : Nonempty S := by
+  have hne : Nonempty S := by
     by_contra hn
     rw [not_nonempty_iff] at hn
     have h1 := hAspan 1 A.one_mem

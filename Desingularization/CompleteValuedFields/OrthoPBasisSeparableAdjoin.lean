@@ -76,13 +76,13 @@ theorem orthoPBasisPreservedBySeparableAdjoin (p : ℕ) [hp : Fact p.Prime] : Or
   classical
   set H := IntermediateField.adjoin E (Set.range z) with hHdef
   have hzint : ∀ m, IsIntegral E (z m) := fun m => (hz m).1.isIntegral
-  haveI : FiniteDimensional E H :=
+  have : FiniteDimensional E H :=
     IntermediateField.finiteDimensional_adjoin (by rintro _ ⟨m, rfl⟩; exact hzint m)
-  haveI : Algebra.IsSeparable E H :=
+  have : Algebra.IsSeparable E H :=
     (IntermediateField.isSeparable_adjoin_iff_isSeparable E P).2 (by
       rintro _ ⟨m, rfl⟩; exact (hz m).1)
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap E P).injective p
-  haveI : CharP H p := charP_of_injective_algebraMap (algebraMap E H).injective p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap E P).injective p
+  have : CharP H p := charP_of_injective_algebraMap (algebraMap E H).injective p
   let T := H →ₐ[E] P
   have hcard : Fintype.card T = Module.finrank E H :=
     AlgHom.card_of_splits E H P (fun x => IsAlgClosed.splits _)
@@ -145,7 +145,7 @@ theorem orthoPBasisPreservedBySeparableAdjoin (p : ℕ) [hp : Fact p.Prime] : Or
     exact one_le_pow₀ hdet
   have hli : LinearIndependent E w := linearIndependent_of_one_le_norm_det (fun σ => σ) w hw hdet
   have hlip : LinearIndependent E wp := linearIndependent_of_one_le_norm_det (fun σ => σ) wp hwp hdetp
-  haveI : Nonempty T := ⟨H.val⟩
+  have : Nonempty T := ⟨H.val⟩
   let bw := basisOfLinearIndependentOfCardEqFinrank hli hcard
   let bp := basisOfLinearIndependentOfCardEqFinrank hlip hcard
   exact isOrthonormalPBasis_algebraMap_of_basis_pow p w wp bw (by simp [bw]) bp (by simp [bp]) (fun τ => rfl) hw

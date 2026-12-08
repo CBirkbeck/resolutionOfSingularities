@@ -12,7 +12,7 @@ theorem radiusTorsorChart_le_away (hB : ChartAxioms Λ) [FaithfulSMul Λ K] [Fai
     {C : Subalgebra Λ K} (hfr : ∀ x : K, ∃ a ∈ C, ∃ b ∈ C, b ≠ 0 ∧ x = a / b) (hNormal : IsNormal C)
     {A : Subalgebra Λ K} (hAC : A ≤ C) {m₁ m₂ : K} {r : ℕ} (hc1 : m₂ / m₁ ∈ C) (hc2 : (m₂ / m₁)⁻¹ ∈ C) :
     radiusTorsorChart A m₁ m₂ r T ≤ away (polynomialSubalgebra C T) T := by
-  haveI : IsIntegrallyClosed C := NormalAffineChart.isIntegrallyClosed_of_isNormal (NormalAffineChart.isFractionRing_of_isFractionField hfr) hNormal
+  have : IsIntegrallyClosed C := NormalAffineChart.isIntegrallyClosed_of_isNormal (NormalAffineChart.isFractionRing_of_isFractionField hfr) hNormal
   have hT0 : T ≠ 0 := fun h => hT (h ▸ isAlgebraic_zero)
   have hEn := mem_away_of_isIntegral hB (T_mem_polynomialSubalgebra C T) hT0 (mem_polynomialSubalgebra_of_isIntegral C T hfr hT hK')
   have hTiE : T⁻¹ ∈ away (polynomialSubalgebra C T) T := Algebra.subset_adjoin (Or.inr rfl)

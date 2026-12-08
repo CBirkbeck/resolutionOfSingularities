@@ -55,7 +55,7 @@ theorem ballExpansionChartMapExists_of_idealNormPosOfConstantOnBall [FaithfulSMu
     rw [hspan]; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.EvaluationAtCenter.span_untiltGenerator_eq_span_definingEquation hCy hlift
   have hΦmem : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom c.n (distinguishedPowerSeries (∏ i, τ i ^ c.C.α i) (rescaleByTeichmuller ρ hh)) ∈ Ideal.span {P.ξ} := by
     rw [Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.constantCoeffAlgHom_apply, hΦP]; exact Ideal.mem_span_singleton_self _
-  haveI hdomP : IsDomain (UntiltRing Vp P.ξ) := (hCy P.ξ P.dist).2.1
+  have hdomP : IsDomain (UntiltRing Vp P.ξ) := (hCy P.ξ P.dist).2.1
   obtain ⟨𝔭, h𝔭, rfl⟩ := hR'B
   have hunit : ∀ b : B, b ∉ 𝔭 → IsUnit (θ b) := by
     intro b hb
@@ -70,7 +70,7 @@ theorem ballExpansionChartMapExists_of_idealNormPosOfConstantOnBall [FaithfulSMu
       add_zero]
     exact hw.map _
   let _ := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.algebraLocalizationAt B 𝔭
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt B 𝔭 h𝔭
+  have := Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.isLocalization_localizationAt B 𝔭 h𝔭
   let θ' : localizationAt B 𝔭 →+* MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries (∏ i, τ i ^ c.C.α i) (rescaleByTeichmuller ρ hh)} :=
     IsLocalization.lift (M := 𝔭.primeCompl) (g := θ) (fun y => hunit y y.2)
   have hθ'B : ∀ b : B, θ' (algebraMap B _ b) = θ b := fun b => IsLocalization.lift_eq _ _
@@ -215,7 +215,7 @@ theorem ballExpansionChartMapExists_of_idealNormPosOfConstantOnBall [FaithfulSMu
     rw [key]
     exact Ideal.add_mem _ (Ideal.add_mem _ h1 (Ideal.mul_mem_right _ _ hpw)) (Ideal.mul_mem_left _ _ hspanM)
   have hC1 : ∀ s : c.S, ι (Ideal.Quotient.mk _ (L.Φ s)) = Ideal.Quotient.mk _ (rescaleByTeichmuller ρ (J s)) := by
-    haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DistinguishedQuotientHausdorff.isHausdorff_quotient_of_isDistinguished Vp (distinguishedPowerSeries (∏ i, τ i ^ c.C.α i) (rescaleByTeichmuller ρ hh)) hd0
+    have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DistinguishedQuotientHausdorff.isHausdorff_quotient_of_isDistinguished Vp (distinguishedPowerSeries (∏ i, τ i ^ c.C.α i) (rescaleByTeichmuller ρ hh)) hd0
     have hp : ((p : ℕ) : MvPowerSeries (Fin c.n) (WittVector p O) ⧸ Ideal.span {distinguishedPowerSeries (∏ i, τ i ^ c.C.α i) (rescaleByTeichmuller ρ hh)}) ^ 1 ∈
         Ideal.map (Ideal.Quotient.mk _) (Ideal.span {C (p : WittVector p O)} ⊔
           RingHom.ker (constantCoeff (σ := Fin c.n) (R := WittVector p O))) := by

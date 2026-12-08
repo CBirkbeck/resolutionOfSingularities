@@ -11,12 +11,12 @@ theorem exists_isHomogeneous_eq_unit_mul_of_eq_unit_mul_prod_pow (G : TorusGradi
     (hgx : toLocalization B q0 g = u * ∏ l, x0 l ^ α l) (i : Fin s) :
     ∃ t : B, IsHomogeneous G (t : K) ∧ ∃ v : localizationAt B q0, IsUnit v ∧ toLocalization B q0 t = v * x0 i := by
   classical
-  letI := (toLocalization B q0).toAlgebra
+  let := (toLocalization B q0).toAlgebra
   have := isLocalization_localizationAt B q0
   obtain ⟨hp, hnd⟩ := prime_and_not_dvd_of_isPartOfRegularSystemOfParameters x0 hx0
-  letI : DecidableEq (Lex (Fin n → ℤ)) := LinearOrder.toDecidableEq
-  letI : GradedRing (GradedPiece.gradedPiece G B) := GradedPiece.gradedRingOfIsHomogeneous G hB
-  haveI hsp : (Ideal.span {x0 i}).IsPrime := (Ideal.span_singleton_prime (hp i).ne_zero).2 (hp i)
+  let : DecidableEq (Lex (Fin n → ℤ)) := LinearOrder.toDecidableEq
+  let : GradedRing (GradedPiece.gradedPiece G B) := GradedPiece.gradedRingOfIsHomogeneous G hB
+  have hsp : (Ideal.span {x0 i}).IsPrime := (Ideal.span_singleton_prime (hp i).ne_zero).2 (hp i)
   set P := Ideal.comap (algebraMap B (localizationAt B q0)) (Ideal.span {x0 i}) with hPdef
   have hPprime : P.IsPrime := Ideal.comap_isPrime _ _
   have hgP : g ∈ P := by

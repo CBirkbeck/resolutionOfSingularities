@@ -10,7 +10,7 @@ theorem fiberIsPolydisc_of_contractionHigherCoeffNormLt {k : Type u} [Field k] [
     DeckTransformations.FiberIsPolydisc k p := by
   intro K P _ _ _ _ _ v G η _ _ hη hSm n t s e' j _ S hfr hsj hP
   have hsep : IsSeparatingBasis k t := by
-    haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+    have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
     unfold Desingularization.LogResolution.AlgClosedValuedFields.IsSeparatingBasis Desingularization.LogResolution.AlgClosedValuedFields.IsPBasis
     rw [ringExpChar.eq K p]
     exact hfr.sep

@@ -24,7 +24,7 @@ theorem pointwiseCalculus_extensionByVariable (h4 : ExistsModelOnAnnulusOfLowerC
     (by rintro _ ⟨u, hu, rfl⟩; exact ⟨hK hu, hR u hu⟩)
   set v : Desingularization.Patching.Variable := Sum.inr (S.sup (fun x : Desingularization.Patching.Variable => Sum.elim (fun _ => 0) (fun p : ℕ × ℕ => p.1) x) + 1, N - 1) with hv
   have hvS : v ∉ S := inr_sup_add_one_not_mem S N
-  letI := uniqueSdiff (Finset.mem_insert_self v S) hvS (fun x hx => (Finset.mem_insert.1 hx).elim Or.inr Or.inl)
+  let := uniqueSdiff (Finset.mem_insert_self v S) hvS (fun x hx => (Finset.mem_insert.1 hx).elim Or.inr Or.inl)
   have hbd : varExponent v = N := by rw [hv]; show N - 1 + 1 = N; omega
   have hcube : IsCube (Y.A S) (Y.A (insert v S)) (Y.i (Finset.subset_insert v S))
       (fun a : ↥(insert v S \ S) => Y.μ a.1 (Finset.mem_sdiff.1 a.2).1) (fun _ => N) := by

@@ -97,7 +97,7 @@ theorem not_isWound_boundedDegreeRelations (hR : TriangularSubstActsOnEchelonBas
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [map_mul, map_mul, hC, hy]
   apply hγ1
-  letI : Module κ (Polynomial (SeparableClosure κ)) := inferInstance
+  let : Module κ (Polynomial (SeparableClosure κ)) := inferInstance
   have hs : ∀ (c : κ) (r : Polynomial (SeparableClosure κ)), c • r = φ c * r := by
     intro c r; rw [Algebra.smul_def, Polynomial.algebraMap_apply]; rfl
   let B := Module.Basis.ofVectorSpace κ (Polynomial (SeparableClosure κ))

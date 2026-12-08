@@ -8,11 +8,11 @@ omit [FaithfulSMul k K] in
 theorem mem_normalization_of_isIntegral (A : Subalgebra k K) (x : K) (hx : IsIntegral (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) x) :
     x ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A := by
   refine Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_normalization.2 ?_
-  letI : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
+  let : Algebra A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
     (Subalgebra.inclusion fun y hy => Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_normalization.2
       (isIntegral_algebraMap (R := A) (x := (⟨y, hy⟩ : A)))).toRingHom.toAlgebra
-  haveI : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
+  have : IsScalarTower A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : Algebra.IsIntegral A (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A) :=
     ⟨fun y => (isIntegral_algebraMap_iff (B := K)).1
       (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_normalization.1 y.2)⟩
   exact isIntegral_trans x hx
@@ -32,7 +32,7 @@ theorem eq_of_mem_spec_of_dominates {R R' : Subalgebra k K} (hR : Desingularizat
 omit [FaithfulSMul k K] in
 theorem mem_of_isIntegral_of_isIntegrallyClosed {R : Subalgebra k K} (hF : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsFractionField R) (h : IsIntegrallyClosed R)
     (x : K) (hx : IsIntegral R x) : x ∈ R := by
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
+  have := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isFractionRing_of_isFractionField hF
   obtain ⟨y, rfl⟩ := (IsIntegrallyClosed.isIntegral_iff (K := K)).1 hx
   exact y.2
 

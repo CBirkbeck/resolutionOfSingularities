@@ -49,7 +49,7 @@ lemma eq_bot_of_le_closure_commutator {Q : Type*} [Group Q] {p m : ℕ} (hp : p.
     (A : Subgroup Q) [A.Normal] (hA : ⁅A, A⁆ = ⊥) {s : Set Q} (hs : s.Finite)
     (hc : ∀ b ∈ s, ∀ c ∈ s, ∀ a ∈ A, ⁅a, ⁅b, c⁆⁆ = 1)
     (h : A ≤ Subgroup.closure {z | ∃ a ∈ A, ∃ b ∈ s, z = ⁅a, b⁆}) : A = ⊥ := by
-  letI : CommGroup A := { (inferInstance : Group A) with
+  let : CommGroup A := { (inferInstance : Group A) with
     mul_comm := fun a b => Subtype.ext (commutatorElement_eq_one_iff_mul_comm.1
       (Subgroup.mem_bot.1 (hA ▸ Subgroup.commutator_mem_commutator a.2 b.2))) }
   let φ : Q →* Module.End ℤ (Additive A) :=
@@ -119,12 +119,12 @@ lemma eq_bot_of_le_commutator_top {K : Type*} [Group K] [hK : Group.IsSolvable K
     | succ i ih =>
       have : (Subgroup.derivedSeries K (i + 1)).Normal := Subgroup.derivedSeries_normal K _
       set M := ⁅N, Subgroup.derivedSeries K (i + 1)⁆ ⊔ ⁅N, N⁆ with hM
-      haveI : M.Normal := by rw [hM]; infer_instance
+      have : M.Normal := by rw [hM]; infer_instance
       obtain ⟨s, fs, hs, hle⟩ := hfin (Subgroup.derivedSeries K i)
       let f := QuotientGroup.mk' M
       have hf : Function.Surjective f := QuotientGroup.mk'_surjective M
       have hk : f.ker = M := QuotientGroup.ker_mk' M
-      haveI : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
+      have : (N.map f).Normal := Subgroup.Normal.map inferInstance f hf
       have hNN : (⁅N, N⁆ : Subgroup K).map f = ⊥ := by
         rw [Subgroup.map_eq_bot_iff, hk]; exact le_sup_right
       rw [← hk, ← Subgroup.map_eq_bot_iff]

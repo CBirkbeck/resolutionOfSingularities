@@ -11,7 +11,7 @@ lemma exists_linearIndependent_fin_eq_sum_smul {K V : Type*} [Field K] [AddCommG
   classical
   obtain ⟨b, hb, hspan, hli⟩ := exists_linearIndependent K (Set.range w)
   have hfin : b.Finite := (Set.finite_range w).subset hb
-  letI := hfin.fintype
+  let := hfin.fintype
   let eq := Fintype.equivFin b
   have hw : ∀ i, w i ∈ Submodule.span K (Set.range fun k => (eq.symm k : V)) := by
       intro i
@@ -62,8 +62,8 @@ lemma eq_zero_of_isSeparableHom_sum_mul_vector_pow {κ E : Type u} [Field κ] [F
     (hv : ∀ d : Fin t → κ, (∀ m, ∑ i, φ (d i) * v i m = 0) → d = 0) (c : Fin t → κ)
     (hc : ∀ m, ∑ i, φ (c i) * v i m ^ p = 0) : c = 0 := by
   classical
-  haveI : CharP E p := charP_of_injective_ringHom φ.injective p
-  letI : Algebra κ E := φ.toAlgebra
+  have : CharP E p := charP_of_injective_ringHom φ.injective p
+  let : Algebra κ E := φ.toAlgebra
   obtain ⟨r, e, a, he, ha⟩ := exists_linearIndependent_fin_eq_sum_smul (K := κ) (fun im : Fin t × ι => v im.1 im.2)
   have hsm : ∀ (k : κ) (x : E), k • x = φ k * x := fun k x => rfl
   have he' : ∀ c' : Fin r → κ, ∑ k, φ (c' k) * e k = 0 → c' = 0 := by
@@ -103,7 +103,7 @@ lemma eq_zero_of_isSeparableHom_sum_C_mul_polynomial_pow {κ E : Type u} [Field 
     {t : ℕ} (P : Fin t → E[X]) (hP : ∀ d : Fin t → κ, ∑ i, C (φ (d i)) * P i = 0 → d = 0)
     (c : Fin t → κ) (hc : ∑ i, C (φ (c i)) * P i ^ p = 0) : c = 0 := by
   classical
-  haveI : CharP E p := charP_of_injective_ringHom φ.injective p
+  have : CharP E p := charP_of_injective_ringHom φ.injective p
   set N := ∑ i, (P i).natDegree + 1
   have hdeg : ∀ i n, N ≤ n → (P i).coeff n = 0 := fun i n hn =>
     coeff_eq_zero_of_natDegree_lt (lt_of_lt_of_le (by

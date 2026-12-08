@@ -59,7 +59,7 @@ theorem exists_homogeneous_fraction_of_mem_localizationAt [FaithfulSMul k K'] (h
     ∃ (a' b' : D.A) (d : Fin l →₀ ℤ), x * b' = a' ∧ P.η ⟨b', D.subalgebra_le_supportRing b'.2⟩ ≠ 0 ∧
       D.twistedEval γ' b' = P.η ⟨b', D.subalgebra_le_supportRing b'.2⟩ * ((∏ i, γ' i ^ d i : (UntiltField V P.ξ)ˣ) : UntiltField V P.ξ) ∧
       D.twistedEval γ' a' = P.η ⟨a', D.subalgebra_le_supportRing a'.2⟩ * ((∏ i, γ' i ^ (e + d) i : (UntiltField V P.ξ)ˣ) : UntiltField V P.ξ) := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   obtain ⟨a, b, hb, hxab⟩ := (mem_localizationAt (RingHom.ker_isPrime (D.twistedEval γ))).1 hxγ
   have hb' : D.twistedEval γ b ≠ 0 := fun h => hb (RingHom.mem_ker.2 h)
   obtain ⟨d, hd⟩ := exists_eval_homogeneousPart_ne_zero_of_twistedEval_ne_zero D γ b hb'
@@ -77,7 +77,7 @@ theorem exists_homogeneous_fraction_of_mem_localizationAt [FaithfulSMul k K'] (h
 
 theorem support_eq_localizationAt_ker_twistedEval_one [FaithfulSMul k K'] (hC : UntiltFieldIsValued V) {X : PointSpace k K'} (hX : IsNormalVariety X) (hPX : P.R ∈ X)
     (hAX : spec D.A ⊆ X) [IsLocalRing P.R] : P.R = localizationAt D.A (RingHom.ker (D.twistedEval 1)) := by
-  haveI := (hC P.ξ P.dist).2.1
+  have := (hC P.ξ P.dist).2.1
   have hq := RingHom.ker_isPrime (D.twistedEval 1)
   set R₀ := localizationAt D.A (RingHom.ker (D.twistedEval 1))
   have hR₀ : R₀ ∈ X := hAX ⟨_, hq, rfl⟩

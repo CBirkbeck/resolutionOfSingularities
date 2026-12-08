@@ -31,15 +31,15 @@ theorem localToricLiftExists_of_localFlatToricReductionExists (hSp : LocalFlatTo
     (hFL : ∀ (p : ℕ) [Fact p.Prime], ExistsToricLiftOfFlatRelativelyPerfect.{u} p) (hCR : ∀ (p : ℕ) [Fact p.Prime], AdicCompletionIsRelativelyPerfect.{u} p)
     (hFN : FormallyEtaleOfFormallyEtaleModNilpotent.{u, u, u}) : LocalToricLiftExists Λ := by
   intro p _ κ _ _ red ee m sb t ph hB K _ _ _ A R πR hA hR C α hα heN hp ht
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   obtain ⟨s, hsA, hsR, hem, hyA, Rb, _, _, hft, hfl, θ, hθs, hθk, hθχ, -, z, _, y', hz, hθy', hreg, hdim, hrsop⟩ :=
     hSp p κ red ee m sb t ph hB K A R πR hA hR C α hα heN hp ht
-  haveI : Nontrivial Rb := nontrivial_of_isPrime z
-  haveI : CharP Rb p := charP_of_algebra_monoidAlgebra p κ (M := C.Q) Rb
-  haveI : CharP (ResidueField (Localization.AtPrime z)) p :=
+  have : Nontrivial Rb := nontrivial_of_isPrime z
+  have : CharP Rb p := charP_of_algebra_monoidAlgebra p κ (M := C.Q) Rb
+  have : CharP (ResidueField (Localization.AtPrime z)) p :=
     charP_of_injective_ringHom (f := (residue (Localization.AtPrime z)).comp ((algebraMap Rb (Localization.AtPrime z)).comp
       ((algebraMap (AddMonoidAlgebra κ C.Q) Rb).comp (algebraMap κ (AddMonoidAlgebra κ C.Q))))) (RingHom.injective _) p
-  haveI : AddMonoid.FG C.Q := (AddMonoid.fg_iff_addSubmonoid_fg C.Q).mpr C.fg
+  have : AddMonoid.FG C.Q := (AddMonoid.fg_iff_addSubmonoid_fg C.Q).mpr C.fg
   have hffK : (frobenius κ p).Finite := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase.FrobeniusFiniteIntegralClosure.isFrobeniusFinite_of_isPBasis p hB.pbasis
   have hfκQ : (algebraMap κ (AddMonoidAlgebra κ C.Q)).FiniteType := RingHom.finiteType_algebraMap.mpr inferInstance
   have hRbF : (frobenius Rb p).Finite :=
@@ -60,12 +60,12 @@ theorem localToricLiftExists_of_localFlatToricReductionExists (hSp : LocalFlatTo
     FlatRelativelyPerfectRecognition.existsAwayFFiniteFlatRelPerf_of_isToricPBasisChartAt (FlatnessOfRelativelyPerfect.recognitionLemma_of_miracleFlatness (p := p) Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.miracleFlatness hFF) κ C.Q Rb y' y'' z H
   set φ : ToricPolynomialRing (ZMod p) C.Q (C.c + c'') →+* Localization.Away h :=
     (algebraMap Rb (Localization.Away h)).comp (FlatRelativelyPerfectRecognition.toricPolynomialLift (p := p) (FlatRelativelyPerfectRecognition.monomialChar (Q := C.Q) κ Rb) (Fin.append y' y'')) with hφ
-  letI : Algebra (ToricPolynomialRing (ZMod p) C.Q (C.c + c'')) (Localization.Away h) := φ.toAlgebra
-  haveI : CharP (ToricPolynomialRing (ZMod p) C.Q (C.c + c'')) p := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) C.Q (C.c + c'')
-  haveI : CharP (Localization.Away h) p := hBc
-  haveI : IsNoetherianRing (AddMonoidAlgebra κ C.Q) := Algebra.FiniteType.isNoetherianRing κ _
-  haveI : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing (AddMonoidAlgebra κ C.Q) Rb
-  haveI : IsNoetherianRing (Localization.Away h) :=
+  let : Algebra (ToricPolynomialRing (ZMod p) C.Q (C.c + c'')) (Localization.Away h) := φ.toAlgebra
+  have : CharP (ToricPolynomialRing (ZMod p) C.Q (C.c + c'')) p := ToricRelativeFrobenius.charP_toricPolynomialRing (p := p) C.Q (C.c + c'')
+  have : CharP (Localization.Away h) p := hBc
+  have : IsNoetherianRing (AddMonoidAlgebra κ C.Q) := Algebra.FiniteType.isNoetherianRing κ _
+  have : IsNoetherianRing Rb := Algebra.FiniteType.isNoetherianRing (AddMonoidAlgebra κ C.Q) Rb
+  have : IsNoetherianRing (Localization.Away h) :=
     IsLocalization.isNoetherianRing (Submonoid.powers h) _ inferInstance
   obtain ⟨S0, _, T0, ψ, hψχ, hψy⟩ :=
     exists_toricFPair_of_isRelativelyPerfect (hFL p) C.Q (C.c + c'') ⟨C.fg, C.sat, C.gen⟩ (Localization.Away h) hffB hflB hrelB

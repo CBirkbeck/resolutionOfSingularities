@@ -53,7 +53,7 @@ theorem derivation_eq_zero_of_isRelativePBasis {p : ℕ} [hp : Fact p.Prime] [Ch
     (hdB : ∀ b ∈ B, d b = 0) (hdy : ∀ s, d (y s) = 0) : ∀ x ∈ N, d x = 0 := by
   subst hN
   obtain ⟨l, tb, hBt, hpb⟩ := hsep
-  haveI : ExpChar M p := ExpChar.prime hp.out
+  have : ExpChar M p := ExpChar.prime hp.out
   have hpb' : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (Sum.elim tb y) := by
     have := (Desingularization.LogResolution.ArtinSchreierFlows.PBasisRingExpChar.isPBasis_iff_isPBasis_ringExpChar _).1 hpb
     rwa [ringExpChar.eq M p] at this

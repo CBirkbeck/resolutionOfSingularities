@@ -452,7 +452,7 @@ theorem algebraicIndependent_map_of_algebraicIndependent {k K : Type u} [Field k
       simp [φ]
     rw [e1]; rw [e2] at h1; exact h1
   have hall : Algebra.IsAlgebraic A' (MvPolynomial (Fin e) K) := by
-    haveI : IsDomain A' := inferInstance
+    have : IsDomain A' := inferInstance
     let S := Subalgebra.algebraicClosure A' (MvPolynomial (Fin e) K)
     have hS : ∀ x, x ∈ S := by
       intro x
@@ -1145,7 +1145,7 @@ theorem taylorSystem_solutions_finite : TaylorSystemSolutionsFinite.{u} := by
   classical
   intro p _ D hc K1P ρ'' _ L a c hΦ Om _ _ _ _ ξ ξ' y hξ hξ' hclose hy1 hyind
   have hΦ' : PhiResidueIndep D a c := hΦ
-  letI : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
+  let : NontriviallyNormedField Om := { (inferInstance : NormedField Om) with
     non_trivial := ⟨(ξ D.π')⁻¹, by
       rw [norm_inv, hξ, D.π'_norm]; exact (one_lt_inv₀ D.ρ'_pos).mpr D.ρ'_lt⟩ }
   obtain ⟨F₁, -, hF₁⟩ := Desingularization.LogResolution.FFiniteRings.WeierstrassNoetherNormalization.triviallyValuedLeCoefficientField_of_isAlgClosed (Ω := Om) (ξ.comp D.al).fieldRange (by

@@ -19,13 +19,13 @@ theorem hasChartDescent_of_shiftedDynamics
   refine ChartDynamics.ChartDescentCriteria.hasChartDescent_of_inverseDynamics_of_shiftedDynamics ?_ hB hB' ?_
   · intro k κ _ _ _ _ _ p _ _ hinf κg K N a n FF nA ℓA X Y _ _
     obtain ⟨hBg, hcomp⟩ := hahnFieldIsLargeComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     exact AdditiveWords.inverseDynamicsMapsIntoBall_of_henselianFunctionValues (henselianFunctionValuesMemHenselization (ChartDynamics.ChartCompatibility.normValuation_algebraMap_eq_one hBg))
   · intro k κ _ _ _ _ _ p _ _ hinf κg K N a n FF nA ℓA X Y _ _
     obtain ⟨hBg, hcomp⟩ := hahnFieldIsLargeComplete.{u} k κ p hinf
-    haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
-    haveI := hcomp
+    have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+    have := hcomp
     have hw := ChartDynamics.ChartCompatibility.normValuation_algebraMap_eq_one hBg
     have hL := HahnFieldRefinements.chartHenselizationClosed hw
     exact StableToricRefinement.preservesBallNormsFamilies (existsProductChart hw) hL

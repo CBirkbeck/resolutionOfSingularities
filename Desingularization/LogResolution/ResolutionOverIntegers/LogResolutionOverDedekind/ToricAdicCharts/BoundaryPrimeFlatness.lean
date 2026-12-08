@@ -9,7 +9,7 @@ universe w
 
 theorem boundaryPrimeFlatToricHypotheses_of_flatOfFlatModRegularElement (hL : FlatOfFlatModRegularElement.{w}) (hE : RegularOfFlatFormallyEtaleOverRegular.{0, w}) : BoundaryPrimeFlatToricHypotheses.{w} := by
   intro p _ r c Q S _ T z _ h
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   have hαn : ((T.α : Q) : Fin r → ℤ) ∈ nonUnitExponents ULiftInt.{w} Q S z := by
     refine ⟨T.α.2, fun ⟨_, hn⟩ => hn ?_⟩
     rw [monomial_eq_character T.toToricFPair]
@@ -53,7 +53,7 @@ theorem flatness_of_isBoundaryPrime (T : ToricAdicChartPair p Q c S) (z : Ideal 
       (∀ q ∈ s, g q ∉ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.boundaryEquation) (nonUnitExponents ULiftInt Q S z)) →
       ((∑ q ∈ s, monomialOrZero ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q * g q) ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.boundaryEquation) E ↔
         ∀ q ∈ s, monomialOrZero ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal ULiftInt Q (LocalizationQuotient z T.boundaryEquation) E)) := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   exact quotientMonomialIdealProperties ULiftInt.{w} Q _ S z T.boundaryEquation (boundaryPrimeFlatToricHypotheses p Q S T z h)
 
 theorem regularity_of_isBoundaryPrime (T : ToricAdicChartPair p Q c S) (z : Ideal S) [z.IsPrime] (h : IsBoundaryPrime T z) :
@@ -71,7 +71,7 @@ theorem regularity_of_isBoundaryPrime (T : ToricAdicChartPair p Q c S) (z : Idea
           v (∑ q ∈ s, monomialOrZero ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q * g q) = s.inf (fun q => ((lam q : ℤ) : WithTop ℤ))) ∧
     (∀ m m' : LocalizationQuotient z T.boundaryEquation, ∀ q₀ : Q, m * m' = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q₀ →
       ∃ q : Q, ∃ u : (LocalizationQuotient z T.boundaryEquation)ˣ, m = (u : LocalizationQuotient z T.boundaryEquation) * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q) := by
-  letI := algebraMonoidAlgebra T.toToricFPair
+  let := algebraMonoidAlgebra T.toToricFPair
   exact quotientIsDomainWithMonomialValuations ULiftInt.{w} Q _ S z T.boundaryEquation (boundaryPrimeFlatToricHypotheses p Q S T z h)
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts

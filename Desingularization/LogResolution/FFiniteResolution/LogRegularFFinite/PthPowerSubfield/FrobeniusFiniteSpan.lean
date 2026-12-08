@@ -20,7 +20,7 @@ theorem iterateFrobenius_finite (k : Type u) [Field k] [Desingularization.LogRes
 theorem exists_finset_eq_sum_range_mul (k : Type u) [Field k] (f : k →+* k) (hf : f.Finite) :
     ∃ S : Finset k, ∀ c : k, ∃ g : k → k, c = ∑ s ∈ S, f (g s) * s := by
   classical
-  letI i : Algebra k k := f.toAlgebra
+  let i : Algebra k k := f.toAlgebra
   have hfin : @Module.Finite k k _ _ i.toModule := hf
   obtain ⟨S, hS⟩ := @Module.Finite.fg_top k k _ _ i.toModule hfin
   refine ⟨S, fun c => ?_⟩

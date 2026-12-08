@@ -93,7 +93,7 @@ lemma eq_of_evalTsum_map_eq_of_isIsometric (G : Desingularization.Nonarchimedean
     (i : P →+* Q) (hi : IsIsometric i) (a a' : Fin j → Q) (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a) (ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a')
     (h : ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (map i (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = Desingularization.NonarchimedeanAnalysis.evalTsum a' (map i (β m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))) : a = a' := by
   have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hH.big.sph
-  letI : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
+  let : Algebra k Q := (i.comp (algebraMap k P)).toAlgebra
   have htriv : ∀ c : k, c ≠ 0 → ‖algebraMap k Q c‖ = 1 := fun c hc => by
     change ‖i (algebraMap k P c)‖ = 1
     rw [hi]

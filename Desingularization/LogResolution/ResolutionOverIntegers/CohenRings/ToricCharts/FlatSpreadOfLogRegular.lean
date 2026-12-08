@@ -134,7 +134,7 @@ theorem logRegularFlatSpread (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] : Tori
   obtain ⟨v1, hv1⟩ := hψ (Ideal.Quotient.mk _ (⟨s, AwayLocalization.le_away A s hs⟩ ^ N))
   have hle := away_le_away_mul (A := A) hb hsb.2.1
   have hsR2 : away A (s * (s ^ N * β)) ≤ R := AwayLocalization.away_le hloc.1 hsb.2.2
-  letI := (awayQuotientMapOfLe A hle he).toAlgebra
+  let := (awayQuotientMapOfLe A hle he).toAlgebra
   have hAw := isLocalization_away_awayQuotientMapOfLe A hs hb hsb.2.1 he
   have e1 : ψ (u0 * v1) = Ideal.Quotient.mk _ ⟨s ^ N * β, AwayLocalization.le_away A s hb⟩ := by
     rw [map_mul, hv1, ← hβ, ← map_mul]; congr 1; exact Subtype.ext (by simp [mul_comm])

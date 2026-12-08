@@ -106,7 +106,7 @@ theorem isNoetherianRing_adicCompletion_span_singleton {R : Type u} [CommRing R]
     IsNoetherianRing (AdicCompletion (Ideal.span {π}) R) := by
   let Z : Fin 1 → AdicCompletion (Ideal.span {π}) R := fun _ => algebraMap R _ π
   have hZ : Set.range Z = {algebraMap R _ π} := Set.range_const
-  haveI : IsAdicComplete (Ideal.span (Set.range Z)) (AdicCompletion (Ideal.span {π}) R) :=
+  have : IsAdicComplete (Ideal.span (Set.range Z)) (AdicCompletion (Ideal.span {π}) R) :=
     hZ ▸ isAdicComplete_adicCompletion_span_singleton π
   refine Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.AdicApproximationCompletion.CompletionRegularity.isNoetherianRing_of_isAdicComplete_of_forall_sub_mem_pow (algebraMap R _) Z fun N s => ?_
   obtain ⟨r, hr⟩ := exists_pow_dvd_sub_algebraMap π N s
@@ -137,8 +137,8 @@ theorem surjective_of_surjective_mod {C : Type u} [CommRing C] {π : E} {c : C}
     rw [Ideal.map_span, Set.image_singleton]
     exact le_antisymm (Ideal.span_singleton_le_span_singleton.2 ha.symm.dvd)
       (Ideal.span_singleton_le_span_singleton.2 ha.dvd)
-  haveI := hE.toIsPrecomplete
-  haveI : IsHausdorff ((Ideal.span {π}).map g) C := e ▸ hC.toIsHausdorff
+  have := hE.toIsPrecomplete
+  have : IsHausdorff ((Ideal.span {π}).map g) C := e ▸ hC.toIsHausdorff
   refine surjective_of_mk_map_comp_surjective (I := Ideal.span {π}) (f := g) fun y => ?_
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
   obtain ⟨x, hx⟩ := h y

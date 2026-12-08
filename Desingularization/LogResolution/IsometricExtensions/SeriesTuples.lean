@@ -24,7 +24,7 @@ lemma val_mem_seriesTuples_iff (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (g
     exact ⟨x, h, rfl⟩
 
 lemma isFreeAutGroup_seriesTuples (hΔ : IsFreeAutGroup Δ ρ) (H : @Subgroup Δ (group hΔ)) : IsFreeAutGroup (seriesTuples hΔ H) ρ := by
-  letI := group hΔ
+  let := group hΔ
   refine ⟨hΔ.fin.subset (seriesTuples_subset hΔ H), ⟨1, H.one_mem, rfl⟩,
     fun δ hδ => hΔ.aut δ (seriesTuples_subset hΔ H hδ), ?_,
     fun δ hδ h0 => hΔ.free δ (seriesTuples_subset hΔ H hδ) h0⟩
@@ -41,7 +41,7 @@ lemma forall_mem_seriesTuples_comp_eq_iff_le_stabilizer (hΔ : IsFreeAutGroup Δ
 
 lemma invariantsAreSeriesIn_seriesTuples_bot (hΔ : IsFreeAutGroup Δ ρ) :
     InvariantsAreSeriesIn (seriesTuples hΔ (@Bot.bot _ (@Subgroup.instBot Δ (group hΔ)))) (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) := by
-  letI := group hΔ
+  let := group hΔ
   intro f hf
   refine iff_of_true ?_ ⟨f, hf, ?_⟩
   · rintro _ ⟨x, hx, rfl⟩

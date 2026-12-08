@@ -48,8 +48,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hInv : ∀ j ≤ L, RadiusTorsorTower.TowerInvariant D V tb I ψn ψd Dn Dd U₀ U lift (x j) (d 0) (d j))
     (hStep : ∀ j < L, RadiusTorsorTower.IsTowerStep D V tb I (d 0) (d j) (d (j + 1))) (hne : (d L).W0.Nonempty) :
     ExistsRefinedDescentSpaces D V tb s₀ I ψn ψd m₀ Dn Dd a' U₀ U lift := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hπ := isPrincipalAt_boundaryIdeal hB (T.X' i)
   have hr₀ : 0 < r₀ := hC.1
   have hIq := DescentDomains.idealCondition_of_stableOnTower hI'

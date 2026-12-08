@@ -287,7 +287,7 @@ theorem approximantsArePBasis : ApproximantsArePBasis p Ω w := by
       exact sub_eq_zero.1 hz
   have hx0 := regularLocalChartData_boundaryCoord_ne_zero d
   have hμ0 : (∏ i, ((d.x i : d.R) : Ω)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => hx0 i
-  haveI := hreg
+  have := hreg
   let μS : S := ⟨∏ i, ((d.x i : d.R) : Ω), show _ ∈ adicCompletion w d.R.toSubring from
     mem_adicCompletion_of_mem w _ (d.R.toSubring.prod_mem fun i _ => (d.x i).2)⟩
   have hμm : μS ∈ maximalIdeal S := (hmax μS).2 (regularLocalChartData_valuation_prod_lt_one d)

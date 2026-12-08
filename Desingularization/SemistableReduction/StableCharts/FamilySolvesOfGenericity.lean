@@ -18,7 +18,7 @@ theorem familySolves_of_genericityOfSolutions (hP1 : ExistsProductChart k Ω) (h
   have hPN := AdditiveSystems.pointsExtendNearAutomorphism_of_isEquivariantAtIdentity hP1 hLF hPointsExtend hGI hEq
   intro Z D J R₀ A₀ hH t ht g hG
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hAC, -, -, hp, -⟩ := id hH
-  haveI : IsAlgClosed Ω := hAC
+  have : IsAlgClosed Ω := hAC
   have hSys : AdditiveSystems.AdditiveSystemsSolvable p Ω := AdditiveSystems.additiveSystemsSolvable_of_isAlgClosed p hp.two_le
   exact ⟨fun P hP => AdditiveSystems.exists_additiveSystemRelation_familyPoint_true hP1 hLF hSys hGS hPN hGI Z D J R₀ A₀ hH t ht g hG P hP,
     fun Q hQ => AdditiveSystems.exists_additiveSystemRelation_familyPoint_false hP1 hLF hSys hGS hPN hGI Z D J R₀ A₀ hH t ht g hG Q hQ⟩

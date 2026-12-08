@@ -17,7 +17,7 @@ noncomputable def constantCoeffModPrime : polynomialChart A v →+* A ⧸ p₀ :
 noncomputable def adjoinPrime : Ideal (polynomialChart A v) := RingHom.ker (constantCoeffModPrime A hind p₀)
 
 theorem adjoinPrime_isPrime [hp : p₀.IsPrime] : (adjoinPrime A hind p₀).IsPrime := by
-  letI : Nontrivial (A ⧸ p₀) := Ideal.Quotient.nontrivial_iff.mpr hp.ne_top
+  let : Nontrivial (A ⧸ p₀) := Ideal.Quotient.nontrivial_iff.mpr hp.ne_top
   exact RingHom.ker_isPrime (constantCoeffModPrime A hind p₀)
 
 theorem mem_adjoinPrime_algebraMap_iff (a : A) : (⟨algebraMap K K' (a : K), algebraMap_mem_polynomialChart A v a⟩ : polynomialChart A v) ∈ adjoinPrime A hind p₀ ↔ a ∈ p₀ := by

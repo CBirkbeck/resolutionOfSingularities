@@ -36,7 +36,7 @@ theorem isInvertibleIdeal_of_localization_atPrime [IsNoetherianRing O] (I : Idea
     (hmem : ∀ f : O, (∀ t, algebraMap O (R t) f ∈ I.map (algebraMap O (R t))) → f ∈ I)
     (hinv : ∀ t, IsInvertibleIdeal (R t) (I.map (algebraMap O (R t)))) : IsInvertibleIdeal O I := by
   classical
-  letI : NormalizedGCDMonoid O := Classical.arbitrary _
+  let : NormalizedGCDMonoid O := Classical.arbitrary _
   obtain ⟨F, hF⟩ := (IsNoetherian.noetherian I : I.FG)
   have hIg : I ≤ Ideal.span {F.gcd id} := by
     rw [← hF]

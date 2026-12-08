@@ -13,8 +13,8 @@ theorem logChartExistsOverBase_of_frobeniusLiftBase {Λ : Type u} [CommRing Λ] 
     {e m : ℕ} {s : Fin e → Λ} {t : Fin m → Λ} {φ : Λ →+* Λ} (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hLocalTilt : LocalTiltExists Λ)
     (hK2 : PBasisOfRegularLocalRing.{u} p) (hN : PBasisSpreadsOut.{u} p) : LogChartExistsOverBase p Λ := by
   intro A _ _ _ _ q _ R0 _ _ _ r x α g1 hα hpg hnn hrsop hdimR
-  haveI : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
+  have : IsNoetherianRing Λ := FrobeniusLiftBase.isNoetherianRing_of_frobeniusLiftBase hB
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
   have hκ : (frobenius κ p).Finite :=
     MixedTaylorPresentation.PBasisKaehler.finite_frobenius_of_isPBasisOfRing p _ ((isPBasis_iff_isPBasisOfRing _).1 hB.pbasis)
   have hmΛ : ∀ a ∈ maximalIdeal Λ,
@@ -27,7 +27,7 @@ theorem logChartExistsOverBase_of_field {k : Type u} [Field k] [CharP k p] (hk :
     (hK2 : PBasisOfRegularLocalRing.{u} p) (hN : PBasisSpreadsOut.{u} p) : LogChartExistsOverBase p k := by
   intro A _ _ _ _ q _ R0 _ _ _ r x α g1 hα hpg _ hrsop hdimR
   classical
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
+  have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
   let L := Localization.Away (1 : A)
   let eA : A ≃+* L := (IsLocalization.atOne A L).toRingEquiv
   have heA : ∀ a : A, eA a = algebraMap A L a := fun a => (IsLocalization.atOne A L).commutes a

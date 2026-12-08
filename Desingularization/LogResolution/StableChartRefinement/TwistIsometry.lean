@@ -80,8 +80,8 @@ theorem mem_henselizationOver_of_isUniformlyNearId [Desingularization.LogResolut
   have hF := hκ.isFFiniteSubfield
   have h := hκ.mem_of_mem_ground
   obtain ⟨e, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField hF
-  haveI : Fact (ringChar κ).Prime := ⟨hF.2.1⟩
-  haveI : CharP κ (ringChar κ) := ringChar.charP κ
+  have : Fact (ringChar κ).Prime := ⟨hF.2.1⟩
+  have : CharP κ (ringChar κ) := ringChar.charP κ
   rw [henselizationOver_eq_sharpClosure h'] at hL ⊢
   rw [henselizationOver_eq_sharpClosure h]
   intro x hx

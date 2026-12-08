@@ -130,8 +130,8 @@ namespace Desingularization.SemistableReduction.FormalFlows
 theorem existsJacobianDerivationsHahn : ExistsJacobianDerivationsHahn.{u} := by
   intro k κ _ _ _ _ _ p _ _ hrk K _hvff hE N a _ha n FF nA ℓA
   have hB := Desingularization.SemistableReduction.EquivariantActions.largeAndComplete k κ p hrk
-  haveI : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   exact DerivationExtensionClosure.existsJacobianDerivations_of_hasLocalMonomialization (NormValuation.isTrivialOnBase_of_largeField hB.1) hE
 
 end Desingularization.SemistableReduction.FormalFlows

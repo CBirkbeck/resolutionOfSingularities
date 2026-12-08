@@ -82,7 +82,7 @@ theorem existsRadiusElementBoundingPowers_of_extendedPowersBounded (p : ℕ) [Fa
     have hγe : ∀ i, γ' (e i) = γ i := fun i => e.injective.extend_apply _ _ _
     have hγo : ∀ l, (¬ ∃ i, e i = l) → γ' l = 0 := fun l h => Function.extend_apply' _ _ _ h
     refine ⟨zc, x, γ', hHom, hPO, hr₀, fun hS => ?_, hx, ?_, 1, isUnit_one, ?_⟩
-    · haveI := hS
+    · have := hS
       exact UniformizerLocalization.four_mul_dim_add_one_le_of_nontrivial_chartRing hRk hstd yy hD zc hsub
     · intro l
       by_cases h : ∃ i, e i = l

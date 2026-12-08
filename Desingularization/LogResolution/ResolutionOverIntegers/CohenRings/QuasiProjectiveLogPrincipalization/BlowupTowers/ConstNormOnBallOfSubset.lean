@@ -94,8 +94,8 @@ theorem inUnitBallOfConstNormOnBallOfSubset_of_model {Λ K : Type u} [CommRing �
     obtain ⟨a, ha, b, hb, hb0, e⟩ := c.chart.2.1 x
     exact ⟨a, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ ha, b, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ hb, hb0, e⟩
   have hR1int : ∀ x : K, IsIntegral R1 x → x ∈ R1 := integrallyClosed_localizationAt c.A c.chart.2.2 mP hmPp
-  letI := isFractionRing_of_forall_eq_div R1 hfrac
-  haveI := isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
+  let := isFractionRing_of_forall_eq_div R1 hfrac
+  have := isIntegrallyClosed_of_forall_eq_div R1 hfrac hR1int
   have hBR' : B ≤ R' := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.LocalizedUntiltPoint.le_of_mem_spec hR'B
   have hle0 : ∀ g ∈ I R1, P.seminorm g ≤ P.seminorm f₀ := by
     intro g hg

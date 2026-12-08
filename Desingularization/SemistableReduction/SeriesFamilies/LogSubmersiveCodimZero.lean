@@ -12,7 +12,7 @@ theorem codimLEAt_zero_of_isLogSubmersive (hB : SubalgebraSpectrumProperties k) 
     (hsc : ∀ m ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback F.X F.π) z, MapsToUnitMultiple (z : Set K) (composeList l).τ m)
     (hsub : IsLogSubmersive (Desingularization.LogRegularModels.pullback F.X F.π) z (composeList l)) : CodimLEAt c z 0 := by
   classical
-  haveI := (composeList l).fin
+  have := (composeList l).fin
   obtain ⟨L0, a, hdet⟩ := hsub
   obtain ⟨τ, hτ, -⟩ := hSA.word_hom l
   have hmul : ∀ x y, (composeList l).τ (x * y) = (composeList l).τ x * (composeList l).τ y := by

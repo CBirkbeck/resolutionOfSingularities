@@ -23,7 +23,7 @@ theorem exists_parametrizedPointMap_of_gaussBase {k g K κ : Type u} [Field k] [
       ℓ.act P s = B.pointOf h := by
   classical
   obtain ⟨θ, hθ, hl⟩ := hl
-  haveI : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
+  have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hu0 : ((eval α U₀ : v'.integer) : K) ≠ 0 := fun h => by
     rw [h, map_zero] at hα; exact zero_ne_one hα
   let ui : v'.integer := ⟨((eval α U₀ : v'.integer) : K)⁻¹, by

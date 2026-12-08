@@ -41,7 +41,7 @@ theorem exists_isExtension_adjoinFamily [CompleteSpace Ω] (p : ℕ) [Fact p.Pri
         IsGaussPoint (normValuation Ω) (adjoinFamily L b).val a 1 → IsTranslationAutomorphism A z j Φ → (∃ f : L, (f : Ω) = z) → ‖z‖ < 1 →
         (∀ f ∈ L, Φ'.g f = Φ.g f) → (∀ i, Φ'.g (b i) = b i) → IsTranslationAutomorphism A' z j Φ') ∧
       ∀ κ, A.IsLocalRingOfFiniteType κ → A'.IsLocalRingOfFiniteType κ := by
-  haveI := ExpansionCoefficients.fact_ringExpChar_prime (Ω := Ω) p
+  have := ExpansionCoefficients.fact_ringExpChar_prime (Ω := Ω) p
   have hr0 : ∀ i, 0 < r i := fun i => (hr i).1
   have hr1 : ∀ i, r i ≤ 1 := fun i => (hr i).2
   refine ⟨ExpansionCoefficients.extendedTranslation A hr0 hG hr1, ⟨rfl, fun f e => ExpansionCoefficients.expansionCoeff_extendedTaylorAlgHom_inclusion A hr0 hG e f, fun f hf => ?_⟩,
@@ -68,7 +68,7 @@ theorem exists_isTransport_fieldRange [CompleteSpace Ω] (p : ℕ) [Fact p.Prime
         (∀ (f : L) (s : S), (f : Ω) ∈ A.Sg → (s : Ω) = Φ.g f → Φ₁.g (Q f) = π s) →
         (∀ f : Q.fieldRange, (f : Ω) = Q z' → Φ₁.g f = f) → IsTranslationAutomorphism A' (Q z') j Φ₁) ∧
       ∀ κ, A.IsLocalRingOfFiniteType κ → A'.IsLocalRingOfFiniteType (TransportedTaylorExpansion.mappedGround Q κ) := by
-  haveI := ExpansionCoefficients.fact_ringExpChar_prime (Ω := Ω) p
+  have := ExpansionCoefficients.fact_ringExpChar_prime (Ω := Ω) p
   refine ⟨TransportedTaylorExpansion.transportedTranslation Q A hQ hlaw, ⟨rfl, fun f f' e hf' => ?_⟩,
     fun κ B hB hS => ⟨TransportedTaylorExpansion.coe_centerSubalgebra_mappedCenter_eq_centerLocalization Q A hQ hB hS, TransportedTaylorExpansion.isAffineModel_map Q A hQ hB hS⟩,
     fun N a z' j Φ Φ₁ S π hΦ hSgS hΦS hz'S hz' haS htail hπ1 hπc hπa hπQ hΦ₁ hfix =>
@@ -130,8 +130,8 @@ theorem exists_action_hasSum_of_isTranslationAutomorphism [CompleteSpace Ω] (p 
   obtain ⟨B, hB, hBS⟩ := hA
   have hκS := BoundedCoefficients.mem_axisRing_of_mem_subfield A hB hBS
   have hκL : ∀ c ∈ κ, c ∈ L := fun c hc => hB.le_toSubalgebra (hB.ground_subset c hc)
-  letI := BoundedCoefficients.subfieldAlgebra hκL
-  haveI := BoundedCoefficients.finiteType_of_isAffineModel hk hB hκL
+  let := BoundedCoefficients.subfieldAlgebra hκL
+  have := BoundedCoefficients.finiteType_of_isAffineModel hk hB hκL
   have hff : (frobenius κ p).Finite := frobenius_finite_of_isAffineModel hB
   obtain ⟨e', ⟨t₀⟩⟩ := Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.exists_taylorDatum_of_frobenius_finite p κ hff
   let act' : (L →+* Ω) → (Fin 1 → Ω) → (L →+* Ω) := fun P s => (specializeAt H (algHomOfRingHom hk P) s : L →+* Ω)

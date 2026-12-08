@@ -21,12 +21,12 @@ theorem denseOrbitOrigin_map_of_isFiberSystem (hFV : UniversalPolydiscFiberBaseC
     DenseOrbitOrigin B (i.comp η) Ψ' := by
   classical
   intro r c h
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : IsAlgClosed Q := hQ.ac
-  haveI : PerfectRing P p := PerfectField.toPerfectRing p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hbig.ac
+  have : IsAlgClosed Q := hQ.ac
+  have : PerfectRing P p := PerfectField.toPerfectRing p
   obtain ⟨G⟩ := hGaussField m P hbig
-  haveI : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
+  have : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
   have hAtt : SupNormAttained Ψ := supNormAttained_of_hasIndependentSpanCoords B y hy η Ψ hfib.ctr hbig.onto hJ
   have hΨb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h) := fun h => ⟨_, hfib.ctr.contr h⟩
   have hΨO : ∀ h, Ψ h ∈ G.O := fun h => (G.O_eq _).2 (hΨb h)
@@ -52,8 +52,8 @@ theorem denseOrbitOrigin_map_of_isFiberSystem (hFV : UniversalPolydiscFiberBaseC
     rw [e1, G.iso, hsumO]
     obtain ⟨J, hJ'⟩ := ho c0 s
     exact hJ'.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun b _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ ⟨1, h1 b⟩) J)
-  haveI : Infinite (MvPowerSeries (Fin m) P) := by
-    haveI := infinite_fin_finsupp_of_pos hm
+  have : Infinite (MvPowerSeries (Fin m) P) := by
+    have := infinite_fin_finsupp_of_pos hm
     refine Infinite.of_injective (fun I : Fin m →₀ ℕ => (monomial I (1 : P) : MvPowerSeries (Fin m) P))
       fun I J hImageEq => ?_
     have := congrArg (coeff I) hImageEq

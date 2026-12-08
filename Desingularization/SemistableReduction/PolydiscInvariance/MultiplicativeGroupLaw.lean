@@ -85,7 +85,7 @@ lemma grp_torusPresentation (hA : CoeffSpanProperties k) (hB : DeformationExtens
   have hgg : ∀ i, constantCoeff (gg i) = 0 := by intro i; simp [gg, basisTorusPresentation]
   show compExpand (basisTorus G hB a) (basisTorus G hB a) f = subst gg (basisTorus G hB a f)
   obtain ⟨τ2, hτ2⟩ := hA.exists_powerSeriesHom_compose (basisTorus G hB a) (basisTorus G hB a)
-  haveI : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
+  have : IsDomain (MvPowerSeries (Fin 1 ⊕ Fin 1) K) := NoZeroDivisors.to_isDomain _
   have hgen : IntermediateField.adjoin k ((adjoinDegreeZero G : Set K) ∪ Set.range (basisHomogeneousElement G)) = ⊤ := by
     have := (isPureTranscendentalExtension_basisHomogeneousElement G).2
     have e : Set.range (adjoinDegreeZero G).val = (adjoinDegreeZero G : Set K) := by ext z; simp

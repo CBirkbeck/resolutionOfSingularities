@@ -60,8 +60,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← map_pow, ← map_mul]
     exact congrArg P₁.η (Subtype.ext (by simp))
   obtain ⟨c1, c2, -, -, c5, c6, -⟩ := hStd.2.2.2.2.2 P₁.ξ P₁.dist
-  haveI : IsDomain (UntiltRing Vp P₁.ξ) := c2
-  haveI : IsDomain (UntiltField Vp P₁.ξ) := IsFractionRing.isDomain (UntiltRing Vp P₁.ξ)
+  have : IsDomain (UntiltRing Vp P₁.ξ) := c2
+  have : IsDomain (UntiltField Vp P₁.ξ) := IsFractionRing.isDomain (UntiltRing Vp P₁.ξ)
   have hne : P₁.η ⟨f 0, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0)⟩ ≠ 0 := by
     intro h0
     apply hfv (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading.UntiltNorm.baseChartAdjoinVariables_le_support D hL (hfA 0))

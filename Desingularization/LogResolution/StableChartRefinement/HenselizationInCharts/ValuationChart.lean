@@ -54,7 +54,7 @@ theorem frobenius_finite_of_isFFiniteSubfield {K : Type u} [Field K] (p : ℕ) [
 
 theorem exists_expChar_frobenius_finite_of_isFFiniteSubfield {K : Type u} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] {γ : Subfield K} (h : IsFFiniteSubfield γ) :
     ∃ _ : ExpChar γ (ringExpChar K), (frobenius γ (ringExpChar K)).Finite := by
-  haveI : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
+  have : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
   have hq : ringExpChar K = p := ringExpChar.eq K p
   rw [hq]; exact ⟨inferInstance, frobenius_finite_of_isFFiniteSubfield p h⟩
 
@@ -108,8 +108,8 @@ theorem exists_finset_valuationChart_of_norm_eq (p : ℕ) [Fact p.Prime] [CharP 
         C'.IsCenterOfFiniteType ((κ.comap (L.val : L →+* Ω)).map (ϑ : L →+* Ω)) ∧
         ∃ hr : C'.r = R₁.r, ∀ i, ∃ f, Qb f = R₁.x (Fin.cast hr i) ∧ ϑ f = C'.x i := by
   classical
-  haveI : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
-  haveI : CharP (κ.comap (L.val : L →+* Ω)) p := ((κ.comap (L.val : L →+* Ω)).subtype.charP_iff_charP p).2 inferInstance
+  have : CharP L p := (RingHom.charP_iff_charP L.val.toRingHom p).2 inferInstance
+  have : CharP (κ.comap (L.val : L →+* Ω)) p := ((κ.comap (L.val : L →+* Ω)).subtype.charP_iff_charP p).2 inferInstance
   have ht : ∀ i, ∃ f : L, Qb f = R₁.coords i := fun i => R₁.mem_of_mem_centerRing (R₁.coords_mem i)
   choose t ht using ht
   have hcen : ∀ f : L, f ∈ centerLocalizationSet ((normValuation Ω).comap (Qb : L →+* Ω)) (groundAdjoin κ H₀ : Set L) ↔ Qb f ∈ R₁.R := fun f => by

@@ -15,7 +15,7 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
     (σ : subring κ R hC.hκ →+* Ω) (hσ : IsPoint _ σ) (z : subring κ R hC.hκ)
     (hz : (z : Ω) = F ((subring κ R hC.hκ).subtype.comp ψ)) : σ z = F (σ.comp ψ) := by
   classical
-  letI := algebraOfLE hC.hκ
+  let := algebraOfLE hC.hκ
   have hR := hC.loc.le
   let S := subring κ R hC.hκ
   let inc : R →+* S := Subring.inclusion (le_subring hC.hκ)

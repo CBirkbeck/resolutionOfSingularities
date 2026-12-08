@@ -26,22 +26,22 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {V : PerfectCompleteValuation p O} {nb : ℕ} {tb : Fin nb → k} {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K} {T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTower B.F}
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.restrictToSubfield_mem_normSphere {i : ℕ} (hT : IsTranscendentalTowerStep T i) (w : CubeNormSphere T (i+1)) : restrictToSubfield w.1 ∈ (T.X' i).F.normSphere := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   have h := (HasBoundaryVarietyAxioms.cubeTube (k := k)) (T.Kf i) i (T.X' i).F 1 one_pos (T.Kf (i+1)) (T.μ i) hT.1 hT.2.1
     (T.X' (i+1)).F (T.isCube i) hT.2.2
   exact ((h.2 w.1 (restrictToSubfield w.1) (RationalIdeals.restrictsTo_restrictToSubfield w.1)).1 w.2).1
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.idealNorm_pullToExtension_eq {i : ℕ} (hT : IsTranscendentalTowerStep T i) {J : IdealSheaf k (T.Kf i)} (hJ : IsCoherentIdeal (T.X' i).F.X J)
     (w : CubeNormSphere T (i+1)) : idealNorm (T.X' (i+1)).F.X (pullToExtension (T.X' i).F.X J) w.1 = idealNorm (T.X' i).F.X J (restrictToSubfield w.1) := by
-  haveI := faithfulSMul_field T i
-  haveI := faithfulSMul_field T (i+1)
+  have := faithfulSMul_field T i
+  have := faithfulSMul_field T (i+1)
   obtain ⟨R', hR', hc⟩ := exists_isCentredAt_of_mem_normSphere (T.X' (i+1)).F w.2
   exact idealNorm_pullToExtension_of_restrictsTo (HasBoundaryVarietyAxioms.base (k := k)) (HasBoundaryVarietyAxioms.var (k := k)) (HasBoundaryVarietyAxioms.valuation_point (k := k)) (T.X' i).F one_pos
     hT.1 hT.2.1 (T.X' (i+1)).F.var (T.isCube i) hJ hR' hc (RationalIdeals.restrictsTo_restrictToSubfield w.1)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isCoherentIdeal_pullToExtension {i : ℕ} (hT : IsTranscendentalTowerStep T i) {J : IdealSheaf k (T.Kf i)} (hJ : IsCoherentIdeal (T.X' i).F.X J) :
     IsCoherentIdeal (T.X' (i+1)).F.X (pullToExtension (T.X' i).F.X J) := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   obtain ⟨G', hG'⟩ := (HasBoundaryVarietyAxioms.cubeGrad (k := k)) (T.Kf i) i (T.X' i).F.G (T.Kf (i+1)) (T.μ i) hT.1 hT.2.1
   rw [T.isCube i]
   exact ((HasBoundaryVarietyAxioms.cubeIdl (k := k)) (T.Kf i) i (T.X' i).F 1 one_pos (T.Kf (i+1)) (T.μ i) G' hT.1 hT.2.1
@@ -49,7 +49,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.isCosupportedIn_pullToExtension {i : ℕ} (hT : IsTranscendentalTowerStep T i) {J : IdealSheaf k (T.Kf i)} (hJc : IsCosupportedIn (T.X' i).F.X J (T.X' i).F.π) :
     IsCosupportedIn (T.X' (i+1)).F.X (pullToExtension (T.X' i).F.X J) (T.X' (i+1)).F.π := by
-  haveI := faithfulSMul_field T i
+  have := faithfulSMul_field T i
   intro R' hR'
   rw [hT.2.2 R' hR']
   exact boundaryIdeal_subset_radicalIn_pullToExtension (HasBoundaryVarietyAxioms.base (k := k)) (HasBoundaryVarietyAxioms.var (k := k)) (T.X' i).F one_pos hT.1 hT.2.1 hJc R'
@@ -57,15 +57,15 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.BaseGermAxioms.continuous_restrictToSubfield {i : ℕ} (hT : IsTranscendentalTowerStep T i) :
     @Continuous (CubeNormSphere T (i+1)) (LocalSeminorm k (T.Kf i)) (CubeNormSphere.topology T (i+1)) (T.X' i).F.topology (fun w => restrictToSubfield w.1) := by
-  letI : TopologicalSpace (CubeNormSphere T (i+1)) := CubeNormSphere.topology T (i+1)
-  letI : TopologicalSpace (LocalSeminorm k (T.Kf i)) := (T.X' i).F.topology
+  let : TopologicalSpace (CubeNormSphere T (i+1)) := CubeNormSphere.topology T (i+1)
+  let : TopologicalSpace (LocalSeminorm k (T.Kf i)) := (T.X' i).F.topology
   refine continuous_iInf_rng.2 (fun J => continuous_induced_rng.2 ?_)
   have e : (idealNorm (T.X' i).F.X J.1 ∘ fun w : CubeNormSphere T (i+1) => restrictToSubfield w.1) =
       fun w => idealNorm (T.X' (i+1)).F.X (pullToExtension (T.X' i).F.X J.1) w.1 :=
     funext fun w => (idealNorm_pullToExtension_eq hT J.2.1 w).symm
   rw [e]
-  haveI := faithfulSMul_field T (i+1)
-  letI : TopologicalSpace (LocalSeminorm k (T.Kf (i+1))) := (T.X' (i+1)).F.topology
+  have := faithfulSMul_field T (i+1)
+  let : TopologicalSpace (LocalSeminorm k (T.Kf (i+1))) := (T.X' (i+1)).F.topology
   exact (continuous_idealNorm (T.X' (i+1)).F (isCoherentIdeal_pullToExtension hT J.2.1) (isCosupportedIn_pullToExtension hT J.2.2)).comp continuous_subtype_val
 end
 

@@ -61,7 +61,7 @@ theorem sup_untiltNorm_roots_pow_eq_sup_coeff_pow (V : PerfectCompleteValuation 
     (E : ℕ) (hE : ∀ i : Fin D, ((i : ℕ) + 1) ∣ E) :
     (Finset.univ.sup fun k => untiltNorm V ξ (lam k)) ^ E =
       Finset.univ.sup fun i : Fin D => untiltNorm V ξ (b i) ^ (E / ((i : ℕ) + 1)) := by
-  haveI : IsDomain (UntiltRing V ξ) := (hC ξ hξ).2.1
+  have : IsDomain (UntiltRing V ξ) := (hC ξ hξ).2.1
   set av := untiltFieldAbsoluteValue V ξ hC hξ with hav_def
   have hmk : ∀ x : WittVector p O,
       (untiltNorm V ξ x : ℝ) = av (algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x)) :=

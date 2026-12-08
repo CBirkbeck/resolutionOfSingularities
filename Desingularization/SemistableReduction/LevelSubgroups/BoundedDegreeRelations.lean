@@ -24,14 +24,14 @@ theorem exists_fin_generators_of_isIntegral_X (Cb : Subalgebra κ (MvPolynomial 
     (hint : ∀ a, IsIntegral Cb (X a : MvPolynomial (Fin M) κ)) :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin M) κ), (∀ k, g k ∈ Cb) ∧
       ∀ G ∈ Cb, ∃ Q : MvPolynomial (Fin n) κ, G = aeval g Q := by
-  haveI := algebra_isIntegral_of_isIntegral_X Cb hint
-  haveI : Algebra.FiniteType Cb (MvPolynomial (Fin M) κ) :=
+  have := algebra_isIntegral_of_isIntegral_X Cb hint
+  have : Algebra.FiniteType Cb (MvPolynomial (Fin M) κ) :=
     Algebra.FiniteType.of_restrictScalars_finiteType κ Cb _
-  haveI : Module.Finite Cb (MvPolynomial (Fin M) κ) := Algebra.IsIntegral.finite
+  have : Module.Finite Cb (MvPolynomial (Fin M) κ) := Algebra.IsIntegral.finite
   have hfg : (⊤ : Subalgebra κ Cb).FG :=
     fg_of_fg_of_fg κ Cb (MvPolynomial (Fin M) κ) (Algebra.FiniteType.out)
       (Module.finite_def.mp inferInstance) Subtype.val_injective
-  haveI : Algebra.FiniteType κ Cb := ⟨hfg⟩
+  have : Algebra.FiniteType κ Cb := ⟨hfg⟩
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp this
   refine ⟨n, fun k => (f (X k) : MvPolynomial (Fin M) κ), fun k => (f (X k)).2, fun G hG => ?_⟩
   obtain ⟨Q, hQ⟩ := hf ⟨G, hG⟩

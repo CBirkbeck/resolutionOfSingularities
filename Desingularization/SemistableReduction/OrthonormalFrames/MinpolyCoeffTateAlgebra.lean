@@ -16,8 +16,8 @@ theorem minpoly_coeff_memTateAlgebra (hP3 : UniversalPolydiscs.MemClosurePolynom
     (hctl : ∀ y ∈ A, ∃ c : Fin s → H, (∀ i, MemTateAlgebra P w ‖y‖ (c i)) ∧ y = ∑ i, c i * b i)
     {y : H} (hyA : y ∈ A) (hy1 : ‖y‖ ≤ 1) (i : ℕ) :
     MemTateAlgebra P w 1 (((minpoly Pc y).coeff i : Pc) : H) := by
-  letI := algebraTateIntegers P w Pc
-  haveI := isScalarTower_tateIntegers P w Pc
+  let := algebraTateIntegers P w Pc
+  have := isScalarTower_tateIntegers P w Pc
   let Ao : Subalgebra (tateIntegers P w Pc) H :=
     { carrier := {x | x ∈ A ∧ ‖x‖ ≤ 1}
       mul_mem' := fun ha hb => ⟨A.mul_mem ha.1 hb.1, by

@@ -13,7 +13,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 
 theorem exists_uniform_norm_bound_of_isPoint (hC : IsChartRing κ R) (σ : subring κ R hC.hκ →+* Ω) (hσ : IsPoint _ σ) :
     ∃ θ : ℝ, θ < 1 ∧ ∀ z : subring κ R hC.hκ, ‖(z : Ω)‖ < 1 → ‖σ z‖ ≤ θ := by
-  haveI := hC.noeth
+  have := hC.noeth
   let π := σ.comp (Subring.inclusion (le_subring hC.hκ))
   have hπ : IsPoint R π := fun r => hσ _
   have hA := (isAdmissible_normLtOneIdeal_iff_isPoint hC.loc.le π).2 hπ
@@ -68,7 +68,7 @@ theorem exists_eq_apply_of_isPresentedFunctionWithResidue (hC : IsChartRing κ R
     (hl : IsGround gA → ∃ ι : gA →+* κ, Function.Surjective ι ∧ ∀ c : gA, ‖(ρ c : Ω) - ι c‖ < 1) :
     ∃ z : subring κ R hC.hκ, ∀ σ : subring κ R hC.hκ →+* Ω, IsPoint _ σ → F (σ.comp ρ) = σ z := by
   classical
-  letI := algebraOfLE hC.hκ
+  let := algebraOfLE hC.hκ
   let S := subring κ R hC.hκ
   have hS : ∀ x ∈ S, ‖x‖ ≤ 1 := fun x hx => (norm_le_one_and_exists_close_of_mem hC.loc.le hx).1
   let i : R →+* S := Subring.inclusion (le_subring hC.hκ)

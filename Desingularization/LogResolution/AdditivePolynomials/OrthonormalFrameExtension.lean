@@ -45,7 +45,7 @@ theorem exists_orthonormal_frame_extending {r : ℕ} (h : Fin r → M) {d : ℕ}
     · rintro _ ⟨s, rfl⟩; exact mem_span_of_inSpan (hsp s)
   obtain ⟨b, hbsub, hbspan, hbli⟩ := exists_linearIndependent S.K' (Set.range fun s => η (h s))
   have hbfin : b.Finite := (Set.finite_range _).subset hbsub
-  haveI : Fintype b := hbfin.fintype
+  have : Fintype b := hbfin.fintype
   have hcard : Fintype.card b = D := by
     have h1 := finrank_span_eq_card hbli
     have h2 := finrank_span_eq_card (linearIndependent_of_isOrthonormal hx)

@@ -20,7 +20,7 @@ theorem exists_independent_derivations_of_isPBasis [IsNoetherianRing R] (p : ℕ
       (∀ a : Fin (t + d) → ResidueField R, (∀ f, ∑ j, a j * D j f = 0) → a = 0) ∧
       ∃ y : Fin t → R, Ideal.span (E ∪ Set.range y) = maximalIdeal R := by
   classical
-  haveI : CharP (ResidueField R) p := charP_quotient_of_le_maximalIdeal p (maximalIdeal R) le_rfl
+  have : CharP (ResidueField R) p := charP_quotient_of_le_maximalIdeal p (maximalIdeal R) le_rfl
   obtain ⟨ψ, hadd, hmul, hψm, hsurj⟩ := exists_cotangentSpace_derivation_of_isPBasis p w hw
   let E' : Set (maximalIdeal R) := {x | (x : R) ∈ E}
   let V : Submodule (ResidueField R) (CotangentSpace R) :=

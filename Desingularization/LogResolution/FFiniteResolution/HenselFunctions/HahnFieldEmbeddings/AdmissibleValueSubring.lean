@@ -40,10 +40,10 @@ theorem apply_mem_admissibleValueSubring (G : GaussPointContext k κ v v' n) (h�
   have := ringChar.charP γ
   obtain ⟨D, ⟨t⟩⟩ := IsPresentedFunction.exists_taylorDatum_of_isFFiniteField (R := γ) hγ
   let ιR : γ →+* MvPolynomial σ v'.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra γ (MvPolynomial σ v'.integer) := ιR.toAlgebra
+  let : Algebra γ (MvPolynomial σ v'.integer) := ιR.toAlgebra
   have haR : ∀ c : γ, algebraMap γ (MvPolynomial σ v'.integer) c = C ⟨c, hle c.2⟩ := fun _ => rfl
   let ιA : γ →+* MvPolynomial (Option (Fin (n + 1))) v'.integer := C.comp (Subring.inclusion hle)
-  letI : Algebra γ (MvPolynomial (Option (Fin (n + 1))) v'.integer) := ιA.toAlgebra
+  let : Algebra γ (MvPolynomial (Option (Fin (n + 1))) v'.integer) := ιA.toAlgebra
   have haA : ∀ c : γ, algebraMap γ (MvPolynomial (Option (Fin (n + 1))) v'.integer) c = C ⟨c, hle c.2⟩ :=
     fun _ => rfl
   have hfH : HenselianFunctions.IsPresentedFunctionWithResidue γ J f b := (isPresentedFunctionWithResidue_mvPolynomial_iff hγ hle haR).1 hf
@@ -51,7 +51,7 @@ theorem apply_mem_admissibleValueSubring (G : GaussPointContext k κ v v' n) (h�
   let W : Set v'.integer := insert 0 (⋃ x ∈ hSfin.toFinset, (x.coeffs : Set v'.integer))
   have hWfin : W.Finite :=
     (Set.Finite.biUnion hSfin.toFinset.finite_toSet fun x _ => Finset.finite_toSet _).insert 0
-  haveI : Fintype W := hWfin.fintype
+  have : Fintype W := hWfin.fintype
   let ev : MvPolynomial (W ⊕ σ) γ →ₐ[γ] MvPolynomial σ v'.integer :=
     aeval (Sum.elim (fun w : W => (C w.1 : MvPolynomial σ v'.integer)) X)
   have hSr : S ⊆ Set.range ev.toRingHom := fun x hx => by

@@ -88,7 +88,7 @@ theorem isRegularLocalRing_of_isLogRegular_of_one_mem (hb : ChartAxioms Λ) [Fai
     (h1 : (1 : K) ∈ π R) (hg : IsLogRegular π R) : IsRegularLocalRing R := by
   obtain ⟨C⟩ := hg
   have hP := hb.pt hpt
-  haveI := isLocalRing_of_isLocalSubalgebra hP.1
+  have := isLocalRing_of_isLocalSubalgebra hP.1
   have : IsNoetherianRing R := hP.2.2.2.1
   let y' : Fin C.c → R := fun i => ⟨C.y i, C.yR i⟩
   have hmax : IsLocalRing.maximalIdeal R = Ideal.span (Set.range y') := by

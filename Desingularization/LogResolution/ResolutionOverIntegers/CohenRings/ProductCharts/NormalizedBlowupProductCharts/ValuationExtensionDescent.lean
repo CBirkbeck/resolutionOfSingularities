@@ -45,7 +45,7 @@ theorem valuationExtension : ValuationRingExtends.{u} := by
   intro kb Kb K _ _ _ _ _ N ib β hind Ob hOb
   classical
   have hB := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.subalgebraSpec_properties kb
-  letI : IsLocalRing Ob := hB.loc_iff.1 (hB.val hOb).1
+  let : IsLocalRing Ob := hB.loc_iff.1 (hB.val hOb).1
   have hinj := ProductChartLift.evalVarsAlgHom_injective ib β hind Ob
   let e : MvPolynomial (Fin N) Ob ≃ₐ[kb] (ProductChartLift.evalVarsAlgHom ib β Ob).range := AlgEquiv.ofInjective _ hinj
   let J : Ideal (MvPolynomial (Fin N) Ob) := (IsLocalRing.maximalIdeal Ob).comap (MvPolynomial.constantCoeff)

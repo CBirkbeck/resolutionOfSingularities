@@ -21,7 +21,7 @@ theorem arrowTargetMemInverseDomain_of_existsAdmissibleLocalSubalgebra (hSp : Me
   intro Z j hj D H₀ hC Dq hDq
   have hC' := hC
   obtain ⟨-, hΘ, -, -, -, -, -, -, -, -, hB, hCS, hAC, hAk, -, ⟨g, hg⟩, -, hGQd, -⟩ := hC'
-  haveI := hCS; haveI := hAC; haveI := hAk
+  have := hCS; have := hAC; have := hAk
   have hRd1 : ∀ f ∈ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c), ‖f‖ ≤ 1 := fun f hf =>
     SecondChartExtension.norm_le_one_of_mem_centerSubalgebraAdjoin Z.R₁ hGQd ⟨f, hf⟩
   obtain ⟨E⟩ := nonempty_invariantHenselization hB Z g hg

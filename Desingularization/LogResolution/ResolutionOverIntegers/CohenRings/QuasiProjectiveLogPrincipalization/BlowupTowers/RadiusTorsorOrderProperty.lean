@@ -34,10 +34,10 @@ theorem radiusTorsorOrderProperty_of_ballChart (hC : LiftedPointInBallOnTorsorBl
   intro hB
   have hZ : ExistsZariskiChartAt Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CompletedCoordinateChart.existsZariskiChartAt Λ
   have hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ConsOneMulXNormalization.finiteNormalization_of_frobeniusLiftBase p κ Λ red e m s t φ hB
-  haveI : IsDomain Λ := hB.isDomain
-  haveI : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
-  haveI : CharZero Λ := hB.charZero
-  haveI : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
+  have : IsDomain Λ := hB.isDomain
+  have : IsNoetherianRing Λ := hB.isNoetherianRing_of_frobeniusLiftBase
+  have : CharZero Λ := hB.charZero
+  have : Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ) := ⟨BlowupFoundationsOfFrobeniusLift.normalizationFinite Λ hB hFN⟩
   have hT0 : InitialTorsorConditionOnTorusFrames Λ p κ red s t φ :=
     torsorCondition_of_passesToRadiusTorsor Λ p κ red s t φ (BlowupFoundationsOfFrobeniusLift.chartAxioms_of_frobeniusLiftBase Λ hB) (BlowupFoundationsOfFrobeniusLift.varietyProperties Λ hB) (BlowupFoundationsOfFrobeniusLift.idealSheafProperties Λ hB) (BlowupFoundationsOfFrobeniusLift.normalizedBlowupProperties Λ hB hFN) (BlowupFoundationsOfFrobeniusLift.normalizedBlowupCalculus Λ hB hFN)
       (BlowupFoundationsOfFrobeniusLift.valuativePointProperties Λ hB) (BlowupFoundationsOfFrobeniusLift.modelProperties Λ hB hFN) hTR

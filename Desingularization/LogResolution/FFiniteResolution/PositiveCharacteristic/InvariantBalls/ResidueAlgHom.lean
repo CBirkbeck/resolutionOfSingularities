@@ -114,9 +114,9 @@ theorem logCoord_prime {k : Type u} [Field k] [Desingularization.LogResolution.F
       rw [C.maxl, hrange, spanIn_image_coe] at h1
       obtain ⟨x', hx', hxx⟩ := h1
       rwa [← Subtype.coe_injective hxx]
-  haveI : Algebra.EssFiniteType k K := by
+  have : Algebra.EssFiniteType k K := by
     obtain ⟨A, hA, -⟩ := C.pt; exact Desingularization.LogResolution.FFiniteRings.PDegree.essFiniteType_of_fg_of_isFractionSubalgebra hA.1 hA.2.1
-  haveI : Algebra.EssFiniteType k (ResidueField C.R) := by
+  have : Algebra.EssFiniteType k (ResidueField C.R) := by
     obtain ⟨-, -, -, -, -, -, hess⟩ := hB.pt C.pt
     have : Algebra.FiniteType C.R (ResidueField C.R) :=
       Algebra.FiniteType.of_surjective (Algebra.ofId C.R _) residue_surjective

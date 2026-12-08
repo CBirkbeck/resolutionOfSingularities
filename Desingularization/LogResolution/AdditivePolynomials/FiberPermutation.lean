@@ -10,7 +10,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 theorem isometriesPermuteFibersOfSeparatingBasis_of_tangentModels {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [Fact p.Prime] [CharP k p]
     (hTC : TangentModelsDifferByTriangularAut k p) (hD0 : ExistsVirtualCoordinatesPolydisc k p) (hTS : ThickOfPowMem k p) : IsometriesPermuteFibersOfSeparatingBasis k p := by
   intro K P _ _ _ _ _ v G η hV hT hiso hsm n t j hj S hP ht
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hP.sph
   have D := modelPointsCondition_of_existsVirtualCoordinatesPolydisc hD0 hTS G hV hT hiso hsm hP hj ht S
   refine ⟨fun g a hg ha hga => ?_, D.uniq, D.ex⟩
   obtain ⟨θ, hθ, hθu, hθi⟩ := exists_polydisc_map_evalTsum_seriesMap hTC G hV hT hiso hsm hP hj ht S D g hg a ha hga

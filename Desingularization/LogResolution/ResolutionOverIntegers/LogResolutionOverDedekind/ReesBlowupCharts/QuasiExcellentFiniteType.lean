@@ -17,7 +17,7 @@ theorem hasFrobeniusFiniteResidueFields_of_charZero (K : Type u) [Field K] [Char
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.GRingBaseChange.HasFrobeniusFiniteResidueFields A := by
   intro P _ p hp hc
   exfalso
-  haveI : CharZero P.ResidueField :=
+  have : CharZero P.ResidueField :=
     charZero_of_injective_algebraMap (algebraMap K P.ResidueField).injective
   exact hp.out.ne_zero (by exact_mod_cast (CharP.cast_eq_zero P.ResidueField p))
 

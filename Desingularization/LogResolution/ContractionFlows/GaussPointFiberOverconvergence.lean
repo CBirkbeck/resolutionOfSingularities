@@ -29,10 +29,10 @@ theorem overconvergentOfGaussPointFiber_of_almostInvariant {k : Type u} [Field k
     (hI : AlmostInvariantNearPerfectClosure k p) : OverconvergentOfGaussPointFiber k := by
   intro P _ _ _ j β i lam φ hBig hlam0 hbdd hJ hinj hflow E b₀ a hb₀ ha hsol
   classical
-  haveI : IsAlgClosed P := hBig.ac
-  haveI : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hBig.sph
-  haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
-  haveI : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
+  have : IsAlgClosed P := hBig.ac
+  have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete hBig.sph
+  have : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
+  have : CharP E.Q p := charP_of_injective_algebraMap (algebraMap k E.Q).injective p
   set ι : P →+* E.Q := (E.i : P →+* E.Q) with hιdef
   have hι : ∀ x, ‖ι x‖ = ‖x‖ := E.iso
   have hbdd' := hbdd

@@ -13,7 +13,7 @@ theorem eq_iSup_finset_of_le_of_forall_le (T : Finset K) (φ : K → ℝ) (hφ :
     have hlt := h2 (E - 1) (by rw [hT]; simp)
     linarith
   obtain ⟨g, hg, hmax⟩ := T.exists_max_image φ hT
-  haveI : Nonempty K := ⟨g⟩
+  have : Nonempty K := ⟨g⟩
   have hE : E = φ g := le_antisymm (h2 _ hmax) (h1 g hg)
   have hin : ∀ f : K, (⨆ (_ : f ∈ T), φ f) ≤ φ g := by
     intro f

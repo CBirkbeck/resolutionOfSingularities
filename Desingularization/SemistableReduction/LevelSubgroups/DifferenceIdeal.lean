@@ -71,8 +71,8 @@ theorem one_mem_differenceSums
     (hnf : ∀ u : Fin m → Desingularization.NonarchimedeanAnalysis.NormResidueField P, ∃ σ : S.CoeffFieldCombination, ‖σ.value‖ ≤ 1 ∧
       MvPolynomial.eval u (reduction (σ.mapCoeffs hδ).expansion) ≠ MvPolynomial.eval u (reduction σ.expansion)) :
     (1 : MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) ∈ differenceSums hδ := by
-  haveI : IsAlgClosed P := S.ac
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
+  have : IsAlgClosed P := S.ac
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_residueField
   set T : Set (MvPolynomial (Fin m) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) :=
     {t | ∃ σ : S.CoeffFieldCombination, ‖σ.value‖ ≤ 1 ∧ t = reduction (σ.mapCoeffs hδ).expansion - reduction σ.expansion}
   have hTW : Ideal.span T ≤ differenceIdeal hA hδ := by

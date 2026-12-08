@@ -48,8 +48,8 @@ theorem isSeparable_residueField (p : ℕ) [Fact p.Prime] [CharP Kb p] {Kc K1 : 
     {β : Fin r → Kb} (hob : IsIntegralOrthonormalBasis Kc K1 β) {σ : Type} [Fintype σ] [DecidableEq σ] (z : σ → K1)
     (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (hzc : ∀ m, ((z m : K1) : Kb) ∈ Kc) :
     Algebra.IsSeparable (residueSubfield Kc K1 h) (residueField K1) := by
-  haveI := (finrank_residueField_eq h hob).1
-  haveI := charP_residueField p K1
+  have := (finrank_residueField_eq h hob).1
+  have := charP_residueField p K1
   exact Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.isSeparable_of_mem_span_range_pow p (mem_span_pow_of_isOrthonormalPBasis p h z hz hzc)
 
 end Desingularization.LogResolution.AdditivePolynomials.IntegralOrthonormalBasis

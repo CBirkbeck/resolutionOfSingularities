@@ -58,9 +58,9 @@ theorem exists_monic_root_mem_adjoin_of_isSeparable [CompleteSpace Ω] [IsAlgClo
       (G.map (MvPolynomial.aeval s).toRingHom).eval t = 0 ∧ θ ∈ (closureAdjoinRange K₀ s)⟮t⟯ := by
   classical
   set Kc := closureAdjoinRange K₀ s with hKc
-  letI := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
-  haveI : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
-  haveI : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
+  let := nontriviallyNormedFieldOfExistsOneLtNorm Kc (exists_one_lt_norm_mem_closureAdjoinRange honto)
+  have : CompleteSpace Kc := isClosed_closureAdjoinRange.completeSpace_coe
+  have : IsUltrametricDist Kc := ⟨fun a b c => IsUltrametricDist.dist_triangle_max (a : Ω) b c⟩
   obtain ⟨δ, hδ, hK⟩ := exists_root_mem_adjoin_of_coeff_close (K := Kc) hsep
   set g := minpoly Kc θ with hg
   set n := g.natDegree with hn

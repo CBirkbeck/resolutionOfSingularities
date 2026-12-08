@@ -107,13 +107,13 @@ theorem trdeg_adjoinOverGround_movedGround (h : IsSmallFiniteTypeOverGround κ K
   have hφ : Function.Bijective φ := ⟨φ.injective, fun y => by
     obtain ⟨x, hx⟩ := (hm _).1 y.2
     exact ⟨⟨x, (mem_adjoinOverGround_iff h _).2 x.2⟩, Subtype.ext hx⟩⟩
-  letI : Algebra κ (movedGround κ Q) := (groundEquivMap Q h.mem_of_mem_ground).toRingHom.toAlgebra
-  letI : Algebra κ (adjoinOverGround (movedGround κ Q) Q.fieldRange) := ((algebraMap (movedGround κ Q) _).comp (groundEquivMap Q h.mem_of_mem_ground).toRingHom).toAlgebra
-  haveI : IsScalarTower κ (movedGround κ Q) (adjoinOverGround (movedGround κ Q) Q.fieldRange) := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let : Algebra κ (movedGround κ Q) := (groundEquivMap Q h.mem_of_mem_ground).toRingHom.toAlgebra
+  let : Algebra κ (adjoinOverGround (movedGround κ Q) Q.fieldRange) := ((algebraMap (movedGround κ Q) _).comp (groundEquivMap Q h.mem_of_mem_ground).toRingHom).toAlgebra
+  have : IsScalarTower κ (movedGround κ Q) (adjoinOverGround (movedGround κ Q) Q.fieldRange) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let e : adjoinOverGround κ K ≃ₐ[κ] adjoinOverGround (movedGround κ Q) Q.fieldRange :=
     AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective φ hφ) fun c => Subtype.ext rfl
   have h0 : Algebra.trdeg κ (movedGround κ Q) = 0 := by
-    haveI : Algebra.IsAlgebraic κ (movedGround κ Q) := ⟨fun x => by
+    have : Algebra.IsAlgebraic κ (movedGround κ Q) := ⟨fun x => by
       obtain ⟨c, rfl⟩ := (groundEquivMap Q h.mem_of_mem_ground).surjective x; exact isAlgebraic_algebraMap c⟩
     exact trdeg_eq_zero
   have := trdeg_add_trdeg κ (movedGround κ Q) (adjoinOverGround (movedGround κ Q) Q.fieldRange)

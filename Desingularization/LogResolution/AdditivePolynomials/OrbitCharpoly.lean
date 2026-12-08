@@ -58,7 +58,7 @@ lemma orbitCharpoly_monic (y : unitBall U) : (orbitCharpoly U E hE hiso y).Monic
   Polynomial.monic_prod_of_monic _ _ fun _ _ => Polynomial.monic_X_sub_C _
 
 lemma orbitCharpoly_eval_self (y : unitBall U) : (orbitCharpoly U E hE hiso y).eval y = 0 := by
-  letI := hE.fintype
+  let := hE.fintype
   rw [orbitCharpoly, Polynomial.eval_prod]
   apply Finset.prod_eq_zero (Finset.mem_univ (1 : E))
   rw [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, sub_eq_zero]
@@ -66,7 +66,7 @@ lemma orbitCharpoly_eval_self (y : unitBall U) : (orbitCharpoly U E hE hiso y).e
 
 lemma orbitCharpoly_map_unitBallMap {ε : U.AA ≃+* U.AA} (hε : ε ∈ E) (y : unitBall U) :
     (orbitCharpoly U E hE hiso y).map (unitBallMap U ε (hiso ε hε)) = orbitCharpoly U E hE hiso y := by
-  letI := hE.fintype
+  let := hE.fintype
   simp only [orbitCharpoly, Polynomial.map_prod, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
   refine Fintype.prod_equiv (Equiv.mulLeft (⟨ε, hε⟩ : E)) _ _ fun δ => ?_
   congr 2

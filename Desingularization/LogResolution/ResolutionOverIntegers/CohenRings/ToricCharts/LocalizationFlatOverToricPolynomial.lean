@@ -44,13 +44,13 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
   intro r Q C _ _ χ c' c'' y' y'' z _ _ H
   classical
   have : AddMonoid.FG Q := (AddMonoid.fg_iff_addSubmonoid_fg Q).mpr H.toric.1
-  haveI hRn : IsNoetherianRing (AddMonoidAlgebra (ZMod p) Q) := Algebra.FiniteType.isNoetherianRing (ZMod p) _
-  haveI hCn : IsNoetherianRing C := H.noeth
+  have hRn : IsNoetherianRing (AddMonoidAlgebra (ZMod p) Q) := Algebra.FiniteType.isNoetherianRing (ZMod p) _
+  have hCn : IsNoetherianRing C := H.noeth
   set φ := toricPolynomialLift (p := p) χ (Fin.append y' y'') with hφ
   set P0 : Ideal (ToricPolynomialRing (ZMod p) Q (c' + c'')) := z.comap φ with hP0
-  haveI hP0p : P0.IsPrime := Ideal.comap_isPrime φ z
+  have hP0p : P0.IsPrime := Ideal.comap_isPrime φ z
   set m : Ideal (AddMonoidAlgebra (ZMod p) Q) := P0.comap MvPolynomial.C with hm
-  haveI hmp : m.IsPrime := Ideal.comap_isPrime _ P0
+  have hmp : m.IsPrime := Ideal.comap_isPrime _ P0
   have hCφ : φ.comp MvPolynomial.C = monoidAlgebraLift (p := p) χ := by rw [hφ, toricPolynomialLift, eval₂Hom_comp_C]
   have hm' : m = augmentationIdeal p Q := by rw [hm, hP0, Ideal.comap_comap, hCφ, comap_monoidAlgebraLift_eq_augmentationIdeal χ z H.chi_mem]
   have hmaxz : ∀ x : C, algebraMap C (Localization.AtPrime z) x ∈ maximalIdeal (Localization.AtPrime z) ↔ x ∈ z :=
@@ -64,15 +64,15 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
   let Cz := Localization.AtPrime z
   let fAB : A →+* B := Localization.localRingHom m P0 MvPolynomial.C rfl
   let fBC : B →+* Cz := Localization.localRingHom P0 z φ rfl
-  letI : Algebra A B := fAB.toAlgebra
-  letI : Algebra B Cz := fBC.toAlgebra
-  letI : Algebra A Cz := (fBC.comp fAB).toAlgebra
-  haveI : IsScalarTower A B Cz := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsLocalHom (algebraMap A B) := Localization.isLocalHom_localRingHom _ _ _ _
-  haveI : IsLocalHom (algebraMap B Cz) := Localization.isLocalHom_localRingHom _ _ _ _
-  haveI : IsNoetherianRing A := IsLocalization.isNoetherianRing m.primeCompl A hRn
-  haveI : IsNoetherianRing B := IsLocalization.isNoetherianRing P0.primeCompl B inferInstance
-  haveI : IsNoetherianRing Cz := IsLocalization.isNoetherianRing z.primeCompl Cz hCn
+  let : Algebra A B := fAB.toAlgebra
+  let : Algebra B Cz := fBC.toAlgebra
+  let : Algebra A Cz := (fBC.comp fAB).toAlgebra
+  have : IsScalarTower A B Cz := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
+  have : IsLocalHom (algebraMap A B) := Localization.isLocalHom_localRingHom _ _ _ _
+  have : IsLocalHom (algebraMap B Cz) := Localization.isLocalHom_localRingHom _ _ _ _
+  have : IsNoetherianRing A := IsLocalization.isNoetherianRing m.primeCompl A hRn
+  have : IsNoetherianRing B := IsLocalization.isNoetherianRing P0.primeCompl B inferInstance
+  have : IsNoetherianRing Cz := IsLocalization.isNoetherianRing z.primeCompl Cz hCn
   have hAB : ∀ x, fAB (algebraMap _ A x) = algebraMap _ B (MvPolynomial.C x) := fun x =>
     Localization.localRingHom_to_map _ _ _ _ x
   have hBC : ∀ x, fBC (algebraMap _ B x) = algebraMap C Cz (φ x) := fun x =>
@@ -80,19 +80,19 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
   have hR : ∀ x, fBC (fAB (algebraMap _ A x)) = algebraMap C Cz (monoidAlgebraLift (p := p) χ x) := by
     intro x
     rw [hAB, hBC, ← RingHom.comp_apply φ MvPolynomial.C, hCφ]
-  haveI : IsScalarTower (AddMonoidAlgebra (ZMod p) Q) A B := IsScalarTower.of_algebraMap_eq (fun x => by
+  have : IsScalarTower (AddMonoidAlgebra (ZMod p) Q) A B := IsScalarTower.of_algebraMap_eq (fun x => by
     change _ = fAB (algebraMap _ A x)
     rw [hAB, IsScalarTower.algebraMap_apply (AddMonoidAlgebra (ZMod p) Q) (ToricPolynomialRing (ZMod p) Q (c' + c'')) B]
     rfl)
-  haveI : Module.Flat (ToricPolynomialRing (ZMod p) Q (c' + c'')) B := IsLocalization.flat B P0.primeCompl
-  haveI : Module.Flat (AddMonoidAlgebra (ZMod p) Q) B := Module.Flat.trans _ (ToricPolynomialRing (ZMod p) Q (c' + c'')) B
-  haveI hAflB : Module.Flat A B := (Module.flat_iff_of_isLocalization A m.primeCompl B).mpr inferInstance
-  letI : Algebra (AddMonoidAlgebra (ZMod p) Q) Cz := ((algebraMap C Cz).comp (monoidAlgebraLift (p := p) χ)).toAlgebra
-  haveI : IsScalarTower (AddMonoidAlgebra (ZMod p) Q) A Cz := IsScalarTower.of_algebraMap_eq (fun x => (hR x).symm)
+  have : Module.Flat (ToricPolynomialRing (ZMod p) Q (c' + c'')) B := IsLocalization.flat B P0.primeCompl
+  have : Module.Flat (AddMonoidAlgebra (ZMod p) Q) B := Module.Flat.trans _ (ToricPolynomialRing (ZMod p) Q (c' + c'')) B
+  have hAflB : Module.Flat A B := (Module.flat_iff_of_isLocalization A m.primeCompl B).mpr inferInstance
+  let : Algebra (AddMonoidAlgebra (ZMod p) Q) Cz := ((algebraMap C Cz).comp (monoidAlgebraLift (p := p) χ)).toAlgebra
+  have : IsScalarTower (AddMonoidAlgebra (ZMod p) Q) A Cz := IsScalarTower.of_algebraMap_eq (fun x => (hR x).symm)
   have hRC : Module.Flat (AddMonoidAlgebra (ZMod p) Q) Cz := by
     obtain ⟨h0, hh0, hfl0⟩ := H.flat0
     exact flat_atPrime_of_away z h0 hh0 _ hfl0
-  haveI hAflC : Module.Flat A Cz := (Module.flat_iff_of_isLocalization A m.primeCompl Cz).mpr hRC
+  have hAflC : Module.Flat A Cz := (Module.flat_iff_of_isLocalization A m.primeCompl Cz).mpr hRC
   set I : Ideal B := (maximalIdeal A).map (algebraMap A B) with hI
   set J : Ideal Cz := I.map (algebraMap B Cz) with hJdef
   have hJ : J = (nonzeroChartIdeal χ).map (algebraMap C Cz) := by
@@ -107,10 +107,10 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
     rw [e1, ← Ideal.map_map, hm', e2]
   have hImax : I ≤ maximalIdeal B := ((local_hom_tfae (algebraMap A B)).out 1 3).mp (inferInstance : IsLocalHom (algebraMap A B))
   have hJmax : J ≤ maximalIdeal Cz := by rw [hJ, H.rsop]; exact le_sup_left
-  haveI : Nontrivial (B ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal B).ne_top hImax)
-  haveI : Nontrivial (Cz ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal Cz).ne_top hJmax)
-  haveI : IsLocalRing (B ⧸ I) := IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
-  haveI : IsLocalRing (Cz ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
+  have : Nontrivial (B ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal B).ne_top hImax)
+  have : Nontrivial (Cz ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr (ne_top_of_le_ne_top (maximalIdeal.isMaximal Cz).ne_top hJmax)
+  have : IsLocalRing (B ⧸ I) := IsLocalRing.of_surjective' (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
+  have : IsLocalRing (Cz ⧸ J) := IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   let v : Fin c' → B := fun i => algebraMap (ToricPolynomialRing (ZMod p) Q (c' + c'')) B (X (Fin.castAdd c'' i))
   have hmaxB : maximalIdeal B = I ⊔ Ideal.span (Set.range v) := by
     have e3 : fAB.comp (algebraMap _ A) = (algebraMap _ B).comp MvPolynomial.C := RingHom.ext hAB
@@ -132,19 +132,19 @@ theorem localizationFlatOverToricPolynomial (hM : MiracleFlatness.{0, u}) (hF : 
     congr 1
     change _ = fBC (algebraMap _ B _)
     rw [hBC, hφ, toricPolynomialLift, eval₂Hom_X', Fin.append_left]
-  haveI : IsLocalHom (algebraMap (B ⧸ I) (Cz ⧸ J)) :=
+  have : IsLocalHom (algebraMap (B ⧸ I) (Cz ⧸ J)) :=
     ((local_hom_tfae (algebraMap (B ⧸ I) (Cz ⧸ J))).out 1 3).mpr hmaxCbar.ge
   have hdimC : ringKrullDim (Cz ⧸ J) = ((c' : ℕ∞) : WithBot ℕ∞) :=
     (ringKrullDim_eq_of_ringEquiv (Ideal.quotEquivOfEq hJ)).trans H.dim
-  haveI : IsRegularLocalRing (Cz ⧸ J) := by
-    haveI := H.reg
+  have : IsRegularLocalRing (Cz ⧸ J) := by
+    have := H.reg
     exact IsRegularLocalRing.of_ringEquiv (Ideal.quotEquivOfEq hJ).symm
   have hle1 : ringKrullDim (Cz ⧸ J) ≤ ringKrullDim (B ⧸ I) :=
     ringKrullDim_le_of_map_maximalIdeal (algebraMap (B ⧸ I) (Cz ⧸ J)) hmaxCbar.symm
   have hspan : ((maximalIdeal (B ⧸ I)).spanFinrank : WithBot ℕ∞) ≤ ((c' : ℕ∞) : WithBot ℕ∞) := by
     rw [hmaxBbar]
     exact_mod_cast spanFinrank_span_range_le _
-  haveI : IsRegularLocalRing (B ⧸ I) :=
+  have : IsRegularLocalRing (B ⧸ I) :=
     IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (hspan.trans (hdimC ▸ hle1))
   have hdimB : ringKrullDim (B ⧸ I) = ((c' : ℕ∞) : WithBot ℕ∞) :=
     le_antisymm ((ringKrullDim_le_spanFinrank_maximalIdeal (B ⧸ I)).trans hspan) (hdimC ▸ hle1)

@@ -677,12 +677,12 @@ theorem denseOrbit_of_card_lt_normResidueField (hTM : TensorNormMultiplicative.{
     DenseOrbit B (i.comp η) Ψ' := by
   classical
   intro r c h
-  haveI : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
-  haveI : IsAlgClosed P := hbig.ac
-  haveI : IsAlgClosed Q := hQ.ac
-  haveI : PerfectRing P p := PerfectField.toPerfectRing p
+  have : CharP P p := charP_of_injective_algebraMap (algebraMap k P).injective p
+  have : IsAlgClosed P := hbig.ac
+  have : IsAlgClosed Q := hQ.ac
+  have : PerfectRing P p := PerfectField.toPerfectRing p
   obtain ⟨G⟩ := hGaussField m P hbig
-  haveI : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
+  have : CharP G.E p := charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
   have hΨb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h) := fun h => ⟨_, hfib.ctr.contr h⟩
   have hΨO : ∀ h, Ψ h ∈ G.O := fun h => (G.O_eq _).2 (hΨb h)
   let ΨO : L →+* G.O := (Ψ : L →+* MvPowerSeries (Fin m) P).codRestrict G.O hΨO
@@ -707,8 +707,8 @@ theorem denseOrbit_of_card_lt_normResidueField (hTM : TensorNormMultiplicative.{
     rw [e1, G.iso, hsumO]
     obtain ⟨J, hJ'⟩ := ho c0 s
     exact hJ'.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun b _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ ⟨1, h1 b⟩) J)
-  haveI : Infinite (MvPowerSeries (Fin m) P) := by
-    haveI := infinite_finsupp_fin hm
+  have : Infinite (MvPowerSeries (Fin m) P) := by
+    have := infinite_finsupp_fin hm
     refine Infinite.of_injective (fun I : Fin m →₀ ℕ => (MvPowerSeries.monomial I (1 : P) : MvPowerSeries (Fin m) P))
       fun I J hImageEq => ?_
     have := congrArg (coeff I) hImageEq
@@ -1373,7 +1373,7 @@ theorem exists_mvPolynomial_supNorm_sub_aeval_lt {k : Type u} [Field k] {p : ℕ
   have hM : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   obtain ⟨G⟩ := hGaussField m P hbig
   have : CharP G.E p := charP_of_injective_ringHom (hullBaseEmbedding G).injective p
-  letI := hullNormedAlgebra G
+  let := hullNormedAlgebra G
   have hamap : ∀ c : P, algebraMap P G.E c = hullBaseEmbedding G c := fun c => rfl
   have hO : ∀ h, Ψ h ∈ G.O := fun h => (G.O_eq _).2 ⟨_, hctr.contr h⟩
   obtain ⟨κM, e, ss, hpbs, hfg, hal1, ρ0, hρ0, hlnk⟩ := exists_isPBasis_subfield_of_isContractingPolydisc G hctr hO hAP
@@ -1478,7 +1478,7 @@ theorem exists_mvPolynomial_supNorm_sub_aeval_lt {k : Type u} [Field k] {p : ℕ
         rw [Algebra.smul_def, norm_mul]
         exact le_of_eq (by
           rw [show ‖algebraMap P LN c‖ = ‖hullBaseEmbedding G c‖ from rfl, norm_hullBaseEmbedding]) }
-  letI := NA
+  let := NA
   let yL : Fin m → LN := fun i => ⟨v' i, hv'LN i⟩
   have hcoeA : ∀ A : MvPolynomial (Fin m) P,
       ((MvPolynomial.aeval yL A : LN) : G.E) = MvPolynomial.eval₂ (hullBaseEmbedding G) v' A := by

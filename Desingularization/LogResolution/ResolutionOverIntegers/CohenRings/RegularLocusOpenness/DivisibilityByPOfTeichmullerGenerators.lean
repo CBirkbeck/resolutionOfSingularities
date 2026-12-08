@@ -25,12 +25,12 @@ theorem exists_eq_mul_p_of_mem_succ_of_frobenius (hG : IsTeichmullerGeneratingSe
     have h3 := congrArg (fun y : frobeniusTeichmullerSubring p s n => WittVector.constantCoeff (y : WittVector p R)) hz
     beta_reduce at h3
     rw [h2, map_mul, map_natCast, CharP.cast_eq_zero, mul_zero, OneMemClass.coe_one, map_one] at h3
-    haveI : Nontrivial R := CharP.nontrivial_of_char_ne_one (v := p) hp.out.one_lt.ne'
+    have : Nontrivial R := CharP.nontrivial_of_char_ne_one (v := p) hp.out.one_lt.ne'
     exact zero_ne_one h3
-  haveI : Nontrivial (frobeniusTeichmullerSubring p s n ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI1
+  have : Nontrivial (frobeniusTeichmullerSubring p s n ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI1
   have hpD : ((p : ℕ) : frobeniusTeichmullerSubring p s n ⧸ I) = 0 := by
     rw [← map_natCast (Ideal.Quotient.mk I), Ideal.Quotient.eq_zero_iff_mem]; exact hpI
-  haveI : CharP (frobeniusTeichmullerSubring p s n ⧸ I) p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hpD
+  have : CharP (frobeniusTeichmullerSubring p s n ⧸ I) p := (CharP.charP_iff_prime_eq_zero hp.out).mpr hpD
   let frB : frobeniusTeichmullerSubring p s n →+* frobeniusTeichmullerSubring p s n :=
     ((frobenius : WittVector p R →+* WittVector p R).comp (frobeniusTeichmullerSubring p s n).subtype).codRestrict _
       (fun x => frobeniusTeichmullerSubring_succ_le s n (frobenius_mem_frobeniusTeichmullerSubring_succ s x.2))
@@ -68,7 +68,7 @@ theorem exists_eq_mul_p_of_mem_succ_of_frobenius (hG : IsTeichmullerGeneratingSe
         rw [map_pow])
     intro a
     exact h (by rw [hG.gen]; trivial)
-  letI : Algebra A (frobeniusTeichmullerSubring p s n ⧸ I) := ι.toAlgebra
+  let : Algebra A (frobeniusTeichmullerSubring p s n ⧸ I) := ι.toAlgebra
   let φ₁ : R →ₐ[A] FrobeniusTwist p (frobeniusTeichmullerSubring p s n ⧸ I) :=
     { toRingHom := (μ0 : R →+* frobeniusTeichmullerSubring p s n ⧸ I)
       commutes' := fun a => by

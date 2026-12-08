@@ -31,7 +31,7 @@ theorem isLocalRing_quotient_of_le_maximalIdeal {B : Type*} [CommRing B] [IsLoca
 theorem mk_mem_maximalIdeal_quotient {B : Type*} [CommRing B] [IsLocalRing B] (K : Ideal B) (hK : K ≤ maximalIdeal B)
     {x : B} (hx : x ∈ maximalIdeal B) :
     letI := isLocalRing_quotient_of_le_maximalIdeal K hK; Ideal.Quotient.mk K x ∈ maximalIdeal (B ⧸ K) := by
-  letI := isLocalRing_quotient_of_le_maximalIdeal K hK
+  let := isLocalRing_quotient_of_le_maximalIdeal K hK
   exact (mem_maximalIdeal _).2 (not_isUnit_mk_of_mem_maximalIdeal K hK hx)
 
 theorem isLocalHom_algebraMap_quotient {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B] [Algebra A B]

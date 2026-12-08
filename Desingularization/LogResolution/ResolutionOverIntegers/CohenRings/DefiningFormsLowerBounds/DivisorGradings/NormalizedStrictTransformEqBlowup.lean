@@ -45,10 +45,10 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup : NormalizedStrictTransformEqBlowup.{u} Λ p κ red s t φ := by
   intro hMB
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
-  haveI := hMB.isDomain
-  haveI := hMB.isNoetherianRing_of_frobeniusLiftBase
-  haveI := hMB.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hMB
+  have := hMB.isDomain
+  have := hMB.isNoetherianRing_of_frobeniusLiftBase
+  have := hMB.charZero
   intro L M _ _ _ _ _ _ V J ξ ρ hV hJ hξV hrad _ hker
   have h1 : (1 : L) ∈ spanIn ξ (J ξ) := by
     obtain ⟨-, n, hn⟩ := hrad

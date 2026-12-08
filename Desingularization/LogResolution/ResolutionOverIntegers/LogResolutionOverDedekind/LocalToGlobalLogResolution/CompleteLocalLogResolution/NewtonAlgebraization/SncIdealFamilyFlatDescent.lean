@@ -11,10 +11,10 @@ namespace SncFlatDescent
 variable {O O' : Type u} [CommRing O] [CommRing O'] [IsLocalRing O] [IsLocalRing O']
 
 theorem comap_map_eq_of_flat (φ : O →+* O') [IsLocalHom φ] (hf : φ.Flat) (I : Ideal O) : (I.map φ).comap φ = I := by
-  letI := φ.toAlgebra
-  haveI : Module.Flat O O' := hf
-  haveI : IsLocalHom (algebraMap O O') := ‹IsLocalHom φ›
-  haveI : Module.FaithfullyFlat O O' := Module.FaithfullyFlat.of_flat_of_isLocalHom
+  let := φ.toAlgebra
+  have : Module.Flat O O' := hf
+  have : IsLocalHom (algebraMap O O') := ‹IsLocalHom φ›
+  have : Module.FaithfullyFlat O O' := Module.FaithfullyFlat.of_flat_of_isLocalHom
   exact Ideal.comap_map_eq_self_of_faithfullyFlat I
 
 theorem inj (φ : O →+* O') [IsLocalHom φ] (hf : φ.Flat) : Function.Injective φ := by
@@ -27,8 +27,8 @@ theorem inj (φ : O →+* O') [IsLocalHom φ] (hf : φ.Flat) : Function.Injectiv
 
 omit [IsLocalRing O] [IsLocalRing O'] in
 theorem map_mem_nonZeroDivisors_of_flat (φ : O →+* O') (hf : φ.Flat) {f : O} (h : f ∈ nonZeroDivisors O) : φ f ∈ nonZeroDivisors O' := by
-  letI := φ.toAlgebra
-  haveI : Module.Flat O O' := hf
+  let := φ.toAlgebra
+  have : Module.Flat O O' := hf
   have hr : IsSMulRegular O' f := Module.Flat.isSMulRegular_of_nonZeroDivisors h
   rw [mem_nonZeroDivisors_iff_right]
   intro x hx
@@ -140,7 +140,7 @@ theorem ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRi
 
 theorem prod_pow_ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsRegularLocalRing R] {n : ℕ}
     {z : Fin n → R} (hz : Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem R n z) (e : Fin n → ℕ) : ∏ k, z k ^ e k ≠ 0 := by
-  haveI : IsDomain R := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R
+  have : IsDomain R := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain R
   exact Finset.prod_ne_zero_iff.mpr fun k _ => pow_ne_zero _ (ne_zero_of_isRegularParameterSystem hz k)
 
 theorem map_maximalIdeal_eq_of_dense_mod_pow (φ : O →+* O') [IsLocalHom φ] (π : O) (hπ : π ∈ maximalIdeal O)
@@ -197,12 +197,12 @@ theorem isSncIdealFamily_map_of_flat (φ : O →+* O') [IsLocalHom φ] [IsNoethe
     (hπ : π ∈ maximalIdeal O) (hd : ∀ (N : ℕ) (x : O'), ∃ a : O, x - φ a ∈ Ideal.span {φ π ^ N}) (ι : Type)
     (H : ι → Ideal O) (h : IsSncIdealFamily O (Ideal.span {π}) H) : IsSncIdealFamily O' (Ideal.span {φ π}) (fun j => (H j).map φ) := by
   obtain ⟨hreg, n, z, b, a, hz, hP, hH, c1, c2, c3⟩ := h
-  haveI := hreg
+  have := hreg
   have hπ0 : π ≠ 0 := by
     intro h0
     apply prod_pow_ne_zero_of_isRegularParameterSystem hz b
     rw [← Ideal.span_singleton_eq_bot, ← hP, h0, Ideal.span_singleton_eq_bot]
-  haveI : IsDomain O := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain O
+  have : IsDomain O := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain O
   have hdim := ringKrullDim_eq_of_flat_of_dense_mod_pow φ hf π hπ hd (mem_nonZeroDivisors_of_ne_zero hπ0)
   have hz' : Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem O' n (fun k => φ (z k)) := by
     refine ⟨?_, ?_⟩
@@ -216,9 +216,9 @@ theorem isSncIdealFamily_of_isSncIdealFamily_map_of_flat (hI : IsInvertibleIdeal
     (π : O) (hπ : π ∈ maximalIdeal O) (hd : ∀ (N : ℕ) (x : O'), ∃ a : O, x - φ a ∈ Ideal.span {φ π ^ N}) (ι : Type)
     (H : ι → Ideal O) (h : IsSncIdealFamily O' (Ideal.span {φ π}) (fun j => (H j).map φ)) : IsSncIdealFamily O (Ideal.span {π}) H := by
   obtain ⟨hreg, n, z, b, a, hz, hP, hH, c1, c2, c3⟩ := h
-  haveI := hreg
-  haveI : IsDomain O' := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain O'
-  haveI : IsDomain O := Function.Injective.isDomain φ (inj φ hf)
+  have := hreg
+  have : IsDomain O' := Desingularization.RegularLocalRings.Normality.IsRegularLocalRing.isDomain O'
+  have : IsDomain O := Function.Injective.isDomain φ (inj φ hf)
   have hPa : Associated (φ π) (∏ k, z k ^ b k) := Ideal.span_singleton_eq_span_singleton.mp hP
   have hπ0 : π ≠ 0 := by
     intro h0

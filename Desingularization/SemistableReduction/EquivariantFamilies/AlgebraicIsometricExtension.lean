@@ -42,8 +42,8 @@ theorem exists_isometric_extension_adjoin_of_isIntegral [IsAlgClosed F] (L : Int
   have hιS_coe : ∀ a : L, ιS a = (a : S) := fun a =>
     UniformSpace.Completion.extensionHom_coe _ _ a
   have hιF_coe : ∀ a : L, ιF a = σ a := fun a => UniformSpace.Completion.extensionHom_coe _ _ a
-  letI : Algebra C S := ιS.toAlgebra
-  letI : Algebra C F := ιF.toAlgebra
+  let : Algebra C S := ιS.toAlgebra
+  let : Algebra C F := ιF.toAlgebra
   have hsC : IsIntegral C s := by
     obtain ⟨p, pm, pe⟩ := hs
     refine ⟨p.map (UniformSpace.Completion.coeRingHom : L →+* C), pm.map _, ?_⟩
@@ -62,10 +62,10 @@ theorem exists_isometric_extension_adjoin_of_isIntegral [IsAlgClosed F] (L : Int
       rw [minpoly.algHom_eq τ₁ τ₁.injective, ← minpoly.algebraMap_eq (algebraMap C⟮s⟯ S).injective]
       rfl
     by_cases htriv : ∀ c : C, c ≠ 0 → ‖c‖ = 1
-    · letI : NormedAlgebra C S := { (inferInstance : Algebra C S) with
+    · let : NormedAlgebra C S := { (inferInstance : Algebra C S) with
         norm_smul_le := fun c y => le_of_eq (by
           rw [Algebra.smul_def, norm_mul]; exact congrArg (· * ‖y‖) (hιS c)) }
-      letI : NormedAlgebra C F := { (inferInstance : Algebra C F) with
+      let : NormedAlgebra C F := { (inferInstance : Algebra C F) with
         norm_smul_le := fun c y => le_of_eq (by
           rw [Algebra.smul_def, norm_mul]; exact congrArg (· * ‖y‖) (hιF c)) }
       by_cases hzz : z = 0
@@ -75,7 +75,7 @@ theorem exists_isometric_extension_adjoin_of_isIntegral [IsAlgClosed F] (L : Int
         rw [Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros.norm_eq_one_of_isIntegral_of_forall_norm_eq_one htriv hτz h2,
           Desingularization.NonarchimedeanAnalysis.SmoothCommonZeros.norm_eq_one_of_isIntegral_of_forall_norm_eq_one htriv hz h1]
     · push Not at htriv
-      letI : NontriviallyNormedField C := NontriviallyNormedField.ofNormNeOne htriv
+      let : NontriviallyNormedField C := NontriviallyNormedField.ofNormNeOne htriv
       exact Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.norm_eq_of_minpoly_eq (K := C) (fun c => hιS c) (fun c => hιF c)
         (z : S) (τ₁ z) hz hm
   have hsub : ∀ z ∈ IntermediateField.adjoin L {s}, z ∈ C⟮s⟯ := by

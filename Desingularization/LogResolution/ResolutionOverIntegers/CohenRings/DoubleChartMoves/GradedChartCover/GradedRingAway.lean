@@ -41,7 +41,7 @@ theorem nonempty_gradedRing_away {B T : Type u} [CommRing B] [CommRing T] (𝒜 
     (hi : ∀ b, j b = 0 → ∃ k : ℕ, h ^ k * b = 0) (P : (Fin J → ℤ) → AddSubgroup T)
     (hP : ∀ l z, z ∈ P l ↔ ∃ (b : B) (k : ℕ), b ∈ 𝒜 (l + k • d) ∧ z = j b * v ^ k) : Nonempty (GradedRing P) := by
   classical
-  letI : Algebra B T := j.toAlgebra
+  let : Algebra B T := j.toAlgebra
   have hu : IsUnit (j h) := IsUnit.of_mul_eq_one _ hv
   have h1 : ∀ n : ℕ, j h ^ n * v ^ n = 1 := fun n => by rw [← mul_pow, hv, one_pow]
   have : IsLocalization.Away h T := IsLocalization.Away.mk h hu

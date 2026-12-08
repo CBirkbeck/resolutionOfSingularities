@@ -13,7 +13,7 @@ theorem toricChartCriterion_of_existsToricChartOfPrincipal (hE : ExistsToricChar
     (hreg : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.ToricKrullDim.IsDomainOfRegularLocal.{u}) (hS : ExistsAwayOmegaSpanned Λ) (hCS : ToricChartOfRecentredChart Λ) : ToricChartCriterion Λ := by
   intro p _ κ _ _ red ee m sb t ph hB K _ _ _ π A P _ Sg r c Q e α y hpu hA hSg hgen hQ hα hQA hyA hπR hαN hpR
     htR hΔ hU
-  haveI : IsNoetherianRing Λ := hB.noeth
+  have : IsNoetherianRing Λ := hB.noeth
   have hBase := chartAxioms_of_isNoetherianRing Λ
   obtain ⟨s0, hs0A, hs0U, -, hπ0, hQ0, hy0, hU0⟩ := hS p κ red ee m sb t ph hB K π A P Sg Q e α y ∅ hA hSg hgen hα
     hQA hyA hπR hαN hpR htR hU Set.finite_empty (Set.empty_subset _)
@@ -22,7 +22,7 @@ theorem toricChartCriterion_of_existsToricChartOfPrincipal (hE : ExistsToricChar
   have hRA : localizationAt A P ∈ spec A := ⟨P, inferInstance, rfl⟩
   have hR0 : localizationAt A P ∈ spec (away A s0) := by rw [hspec0]; exact ⟨hRA, hs0U⟩
   obtain ⟨hA0R, P0, hP0, hRP0, hRloc, hRnoeth, -, hR0loc⟩ := exists_prime_eq_localizationAt_of_mem_spec hA0 hR0
-  haveI := hRloc; haveI := hRnoeth; haveI := hP0
+  have := hRloc; have := hRnoeth; have := hP0
   set R := localizationAt A P with hRdef
   have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => hA0R (hQ0 q hq)
   have hyR : ∀ j, y j ∈ R := fun j => hA0R (hy0 j)
@@ -92,7 +92,7 @@ theorem toricChartCriterion_of_existsToricChartOfPrincipal (hE : ExistsToricChar
     exact hinj α' hα'Q (pb α) hαb.1 u hu hu'
   subst hα'
   obtain ⟨hA2R, P2, hP2, hRP2, -, -, -, -⟩ := exists_prime_eq_localizationAt_of_mem_spec hA2 hR2
-  haveI := hP2
+  have := hP2
   have hle12 := le_away (away (away A s0) s1) s2
   have hQ2 : ∀ q ∈ Q, unitMonomial e q ∈ away (away (away A s0) s1) s2 := fun q hq => hle12 (hQ1 q hq)
   have hy2 : ∀ j, y j ∈ away (away (away A s0) s1) s2 := fun j => hle12 (hy1 j)

@@ -41,10 +41,10 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
         (∀ i, c''.C.α i = c'.C.α (finCongr h i)) ∧
         ∀ i, ((c''.xA i : c''.A) : K) = ((c'.xA (finCongr h i) : c'.A) : K) := by
   classical
-  haveI hpF : Fact F.p.Prime := ⟨F.p_prime⟩
+  have hpF : Fact F.p.Prime := ⟨F.p_prime⟩
   obtain ⟨q', hq', hR'eq⟩ := hR'
   subst hR'eq
-  haveI : IsLocalRing (localizationAt c'.A q') := isLocalRing_localizationAt hq'
+  have : IsLocalRing (localizationAt c'.A q') := isLocalRing_localizationAt hq'
   choose! a w hwR hwU ha0 hxw using hmono
   set β : Fin c'.n → ℕ := fun l => ∑ i ∈ c.C.xs, c.C.α i * a i l with hβ
   set y' : Fin c'.n → K := fun l => ((c'.xA l : c'.A) : K) with hy'
@@ -114,10 +114,10 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
   have hA1c := isNormalAffineChart_adjoinInv_and_spec_eq c'.chart hfA hf0
   have hR'A1 : localizationAt c'.A q' ∈ spec (adjoinInv c'.A f) := by rw [hA1c.2]; exact ⟨⟨q', hq', rfl⟩, hfU⟩
   obtain ⟨q1, hq1, hR'1⟩ := hR'A1
-  haveI : q1.IsPrime := hq1
+  have : q1.IsPrime := hq1
   have hA1sub : spec (adjoinInv c'.A f) ⊆ spec c'.A := fun R2 hR2 => by rw [hA1c.2] at hR2; exact hR2.1
-  letI alg1 : Algebra c'.A (adjoinInv c'.A f) := adjoinInvAlgebra c'.A f
-  haveI : IsLocalization.Away (⟨f, hfA⟩ : c'.A) (adjoinInv c'.A f) := isLocalization_away_adjoinInv hfA hf0
+  let alg1 : Algebra c'.A (adjoinInv c'.A f) := adjoinInvAlgebra c'.A f
+  have : IsLocalization.Away (⟨f, hfA⟩ : c'.A) (adjoinInv c'.A f) := isLocalization_away_adjoinInv hfA hf0
   obtain ⟨S1, _, C1, E1, θ1, hC1xs, hC1α, hC1t, hC1g, hE1⟩ :=
     exists_chartOfAffine_away_ringHom_cofactor F.p_prime hCN c'.C c'.fch (⟨f, hfA⟩ : c'.A) (adjoinInv c'.A f)
   let yA : Fin c'.n → adjoinInv c'.A f := fun l => algebraMap c'.A (adjoinInv c'.A f) (c'.xA l)
@@ -268,8 +268,8 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
   obtain ⟨h2, hh2⟩ := Ideal.Quotient.mk_surjective (E1.ι aa)
   have haa0 : ((aa : adjoinInv c'.A f) : K) ≠ 0 := coe_ne_zero_of_not_mem haa
   have hA2c := isNormalAffineChart_adjoinInv_and_spec_eq hA1c.1 aa.2 haa0
-  letI alg2 : Algebra (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa : K)) := adjoinInvAlgebra (adjoinInv c'.A f) (aa : K)
-  haveI : IsLocalization.Away aa (adjoinInv (adjoinInv c'.A f) (aa : K)) := isLocalization_away_adjoinInv aa.2 haa0
+  let alg2 : Algebra (adjoinInv c'.A f) (adjoinInv (adjoinInv c'.A f) (aa : K)) := adjoinInvAlgebra (adjoinInv c'.A f) (aa : K)
+  have : IsLocalization.Away aa (adjoinInv (adjoinInv c'.A f) (aa : K)) := isLocalization_away_adjoinInv aa.2 haa0
   obtain ⟨E2, L, hE2, hlift⟩ := exists_chartOfAffine_logLift_refine_away (A2 := adjoinInv (adjoinInv c'.A f) (aa : K)) hCN c.C C1 c.fch _ E1 jA Φ1 hΦ1 a
     (fun i hi l hl => ha0 i hi l (hC1xs ▸ hl)) ũ hũ hΦt wT hwT hmonT v1 hv1.symm aa h2 hh2.symm yy hyy
   have hA2sub : spec (adjoinInv (adjoinInv c'.A f) (aa : K)) ⊆ spec (adjoinInv c'.A f) := fun R2 hR2 => by

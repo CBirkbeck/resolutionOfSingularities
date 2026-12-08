@@ -30,7 +30,7 @@ theorem idealNormPosOfConstantOnBall_of_eqZeroOfVanishesOnBall {κ : Type u} [Fi
   obtain ⟨c, hR1c, -⟩ := hZF V0 V R1 hV0m hVV0 hR1V (hsncV R1 hR1V) h10
   obtain ⟨jl, τ, hChartLiftP⟩ := DistinguishedBallCoordinates.exists_isChartLift_of_isCenter_mem_spec hM hX hAC hCy hV0m hVV0 P hPV R1 hR1V hcP1 c hR1c
   have hdj : IsDistinguished Vp (jl (c.C.definingEquation p)) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished Vp c.n c.S c.C jl τ hChartLiftP.2.1
-  haveI := (hCy _ hdj).2.1
+  have := (hCy _ hdj).2.1
   obtain ⟨J, hGG⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap (p := p) (O := O) c.n c.S c.C jl).1
   obtain ⟨h, hJ⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.formalExpansionEquationIsDistinguishedSeries Vp c.n c.S c.C jl τ J hChartLiftP.2.1 hGG
   have hrpos : 0 < rr.toNNReal := Real.toNNReal_pos.2 hr0

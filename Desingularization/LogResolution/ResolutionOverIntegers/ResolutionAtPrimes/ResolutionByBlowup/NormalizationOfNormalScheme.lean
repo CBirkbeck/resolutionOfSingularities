@@ -69,7 +69,7 @@ theorem bijective_algebraMap_integralClosure_of_isNormalScheme {X W : Scheme.{u}
     (hVn : (V : Set X).Nonempty) :
     letI := (ν.app V).hom.toAlgebra
     Function.Bijective (algebraMap Γ(X, V) (integralClosure Γ(X, V) Γ(W, ν ⁻¹ᵁ V))) := by
-  letI := (ν.app V).hom.toAlgebra
+  let := (ν.app V).hom.toAlgebra
   have gV : genericPoint X ∈ V :=
     ((genericPoint_spec X).mem_open_set_iff V.isOpen).mpr (by simpa using hVn)
   have gU : genericPoint X ∈ U :=

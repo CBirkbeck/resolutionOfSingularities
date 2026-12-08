@@ -10,7 +10,7 @@ theorem weightEchelonBasis_triangular_action : TriangularSubstActsOnEchelonBasis
   obtain ⟨l, hl1, hl2⟩ := exists_coeffFunctional_vanish_ideal_eq_dual F
   refine ⟨l, ?_⟩
   intro R _ φ₁ φ₂ g hg H1 H2 Θ
-  letI : Module κ R := Module.compHom R φ₁
+  let : Module κ R := Module.compHom R φ₁
   have hs : ∀ (c : κ) (r : R), c • r = φ₁ c * r := fun _ _ => rfl
   let B := Module.Basis.ofVectorSpace κ R
   choose e he0 hei heI heL using fun i b => exists_triangular_expansion_basisCoeffComponent_linearSubst F l hl1 hl2 φ₁ φ₂ hs B hg i (H2 i) b

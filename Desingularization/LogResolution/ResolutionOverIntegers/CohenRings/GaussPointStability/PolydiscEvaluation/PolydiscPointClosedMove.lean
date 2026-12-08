@@ -21,7 +21,7 @@ theorem polydiscPointIsClosedMove_of_evalParameterNormLtOne {k : Type u} [CommRi
   have hRL : S.chartRing ≤ laurentSubalgebra (k := k) S.c X'.v := hR K K' p O V κ red e₀ mt s₀ t₀ φ₀ hFrobeniusLiftBase hac hCy F₀ N l X' hb P hP S
   obtain ⟨E, hE⟩ := hL K K' p O V κ red e₀ mt s₀ t₀ φ₀ hFrobeniusLiftBase hac hCy F₀ N l X' hb P hP S
   obtain ⟨hnO, hdom, -, -, -, hOC, hle1⟩ := hCy ξ hξ
-  haveI := hdom
+  have := hdom
   have hu : untiltIdealNorm X'.F.X X'.F.π P = ((V.v (∏ i, S.τ i ^ S.c.C.α i) : NNReal) : ℝ) := by
     have e1 := UntiltChartLift.seminorm_eq_untiltNorm_lift hCy S.lift (boundaryMonomial S.c) S.c.C.monomial (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.toQuotient_boundaryMonomial S.c).symm
     simp only [IsScalarTower.coe_toAlgHom'] at e1

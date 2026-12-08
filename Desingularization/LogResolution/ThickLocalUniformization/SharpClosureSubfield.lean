@@ -25,10 +25,10 @@ theorem mem_sharpClosure_of_nondegenerate_zero_with_params (c : μ → Ω) (hc :
   let ν' : (ρ ⊕ Σ m, Fin (S m).r) → Type := fun l => match l with
     | .inl l => ν l
     | .inr x => Fin ((S x.1).n x.2)
-  letI : ∀ l, Fintype (ν' l) := fun l => match l with
+  let : ∀ l, Fintype (ν' l) := fun l => match l with
     | .inl l => inferInstanceAs (Fintype (ν l))
     | .inr x => inferInstanceAs (Fintype (Fin ((S x.1).n x.2)))
-  letI : ∀ l, DecidableEq (ν' l) := fun l => match l with
+  let : ∀ l, DecidableEq (ν' l) := fun l => match l with
     | .inl l => inferInstanceAs (DecidableEq (ν l))
     | .inr x => inferInstanceAs (DecidableEq (Fin ((S x.1).n x.2)))
   let arg' : ∀ l, ν' l → ι ⊕ Σ m, Fin (S m).m := fun l => match l with

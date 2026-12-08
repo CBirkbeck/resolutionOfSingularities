@@ -34,7 +34,7 @@ theorem mapComapSubfield_le_fieldRange (S : Subfield Kb) : mapComapSubfield K1 f
 
 theorem isClosed_range_of_isometry [CompleteSpace Kb] (hcl : IsClosed (K1 : Set Kb)) (hf : ∀ x, ‖f x‖ = ‖x‖) :
     IsClosed (Set.range f) := by
-  haveI : CompleteSpace K1 := hcl.completeSpace_coe
+  have : CompleteSpace K1 := hcl.completeSpace_coe
   have hi : Isometry f := AddMonoidHomClass.isometry_of_norm f hf
   exact hi.isUniformInducing.isComplete_range.isClosed
 

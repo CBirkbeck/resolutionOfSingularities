@@ -11,9 +11,9 @@ omit [IsUltrametricDist Ω] in
 theorem groundField_frobenius_finite [Desingularization.LogResolution.FFiniteCharPos k] : ∃ _ : ExpChar (groundField k Ω) (ringExpChar Ω), (frobenius (groundField k Ω) (ringExpChar Ω)).Finite := by
   rw [Desingularization.LogResolution.ringExpChar_eq_of_algebra k Ω]
   obtain ⟨hp, hch⟩ := Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k Desingularization.LogResolution.FFiniteCharPos.pos
-  haveI : Fact (ringExpChar k).Prime := ⟨hp⟩
+  have : Fact (ringExpChar k).Prime := ⟨hp⟩
   let e : k ≃+* groundField k Ω := (algebraMap k Ω).rangeRestrictFieldEquiv
-  haveI : CharP (groundField k Ω) (ringExpChar k) := charP_of_injective_ringHom (f := e.toRingHom) e.injective _
+  have : CharP (groundField k Ω) (ringExpChar k) := charP_of_injective_ringHom (f := e.toRingHom) e.injective _
   refine ⟨inferInstance, ?_⟩
   have h : (frobenius k (ringExpChar k)).Finite := (Desingularization.LogResolution.FFiniteRings.FFiniteFrobeniusFinite.fFiniteCharPos_iff_isFFinite k (ringExpChar k)).1 inferInstance
   have e2 : frobenius (groundField k Ω) (ringExpChar k) = e.toRingHom.comp ((frobenius k (ringExpChar k)).comp e.symm.toRingHom) :=

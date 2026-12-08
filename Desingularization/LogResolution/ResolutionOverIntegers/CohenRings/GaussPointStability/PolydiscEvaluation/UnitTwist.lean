@@ -66,7 +66,7 @@ theorem exists_mem_support_eval_eq_of_mul_eq (X Y : Desingularization.LogResolut
   rcases Y with ⟨ξ', d', R', η', k', a', b'⟩
   dsimp only at hξ hα hβ ⊢
   subst hξ
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V X.ξ X.dist).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V X.ξ X.dist).2.1
   obtain ⟨hXα, hYα, zα, eXα, eYα⟩ := hα
   obtain ⟨hXβ, hYβ, zβ, eXβ, eYβ⟩ := hβ
   have hYβ0 : η' ⟨β, hYβ⟩ ≠ 0 := by rw [eYβ, ← eXβ]; exact hβ0 hXβ
@@ -122,7 +122,7 @@ theorem exists_eq_div_of_isSeparatedSpace (X : Desingularization.LogResolution.E
     refine ⟨hyL, hu.2.1, ?_⟩
     rw [hy, inv_div, div_eq_mul_inv]; exact mul_mem (hAL b.2) (hinvL a ha)
   have hdomX : Dominates X.R X.R := ⟨le_rfl, fun y hy => hy⟩
-  haveI := isLocalRing_support X
+  have := isLocalRing_support X
   have heq : X.R = localizationAt A q := Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.UnitBallSubalgebra.eq_of_isSeparatedSpace_of_dominates hU X.R hXU hLU hdomX hdom
   obtain ⟨a, b, hb, rfl⟩ := (AdjoinInverseChart.mem_localizationAt_iff hqp).1 (heq ▸ hx)
   exact ⟨a, a.2, b, b.2, hle b.2, fun h => hb ((hmq b).2 h), rfl⟩

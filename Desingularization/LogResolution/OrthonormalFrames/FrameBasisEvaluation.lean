@@ -37,13 +37,13 @@ lemma frameBasis_zero_eq_one : frameBasis F ⟨0, (fFiniteGroundFrame F).m_pos�
 
 lemma evalMap_setYZero_generatorSeries_inl_frameBasis (l : Fin (fFiniteGroundFrame F).m) :
     Desingularization.LogResolution.AnalyticFrames.WoundSpanEvaluation.evalMap T.K'.subtype (frameBasis F) (setYZero (generatorSeries (fFiniteGroundFrame F).M (fFiniteGroundFrame F).a (Sum.inl l))) = η (F.h l) := by
-  haveI := completeSpace T
+  have := completeSpace T
   rw [evalMap_setYZero_generatorSeries_inl (fFiniteGroundFrame F) T.K'.subtype norm_coeffField_subtype (frameBasis F) (norm_frameBasis_le_one F) (frameBasis_zero_eq_one F) l]
   exact (congrFun (map_generators_eq_invFlagMatrix_mulVec F) l).symm
 
 lemma evalMap_setYZero_generatorSeries_frameBasis (i : Fin (fFiniteGroundFrame F).m ⊕ Fin (fFiniteGroundFrame F).M1) :
     Desingularization.LogResolution.AnalyticFrames.WoundSpanEvaluation.evalMap T.K'.subtype (frameBasis F) (setYZero (generatorSeries (fFiniteGroundFrame F).M (fFiniteGroundFrame F).a i)) = η (Sum.elim F.h F.h1 i) := by
-  haveI := completeSpace T
+  have := completeSpace T
   cases i with
   | inl l => exact evalMap_setYZero_generatorSeries_inl_frameBasis F l
   | inr r =>
@@ -53,8 +53,8 @@ lemma evalMap_setYZero_generatorSeries_frameBasis (i : Fin (fFiniteGroundFrame F
 
 lemma evalMap_setYZero_groundTaylorHom_frameBasis (c : T.an.kst) :
     Desingularization.LogResolution.AnalyticFrames.WoundSpanEvaluation.evalMap T.K'.subtype (frameBasis F) (setYZero ((fFiniteGroundFrame F).alT c)) = η (c : K) := by
-  haveI := completeSpace T
-  haveI := charP_of_algHom (p := p) η
+  have := completeSpace T
+  have := charP_of_algHom (p := p) η
   have : CharP T.an.kst p := RingHom.charP T.an.kst.subtype Subtype.val_injective p
   set ψ := groundEvalHom (fFiniteGroundFrame F) T.K'.subtype norm_coeffField_subtype (frameBasis F) (norm_frameBasis_le_one F) with hψdef
   let φ : T.an.kst →+* P := η.toRingHom.comp T.an.kst.subtype
@@ -126,7 +126,7 @@ theorem evalMap_setYZero_groundTaylorHom (c : T.an.kst) :
 lemma evalMap_setYZero_eval₂_generatorSeries (Q : MvPolynomial (Fin (fFiniteGroundFrame F).m ⊕ Fin (fFiniteGroundFrame F).M1) T.an.kst) :
     Desingularization.LogResolution.AnalyticFrames.WoundSpanEvaluation.evalMap T.K'.subtype (frameBasis F) (setYZero (MvPolynomial.eval₂ (fFiniteGroundFrame F).alT (generatorSeries (fFiniteGroundFrame F).M (fFiniteGroundFrame F).a) Q)) =
       η.toRingHom (MvPolynomial.eval₂ T.an.kst.subtype (Sum.elim F.h F.h1) Q) := by
-  haveI := completeSpace T
+  have := completeSpace T
   rw [Desingularization.LogResolution.AnalyticFrames.WoundSpanEvaluation.GeneratorSeriesEvaluation.evalMap_setYZero_eval₂_generatorSeries (fFiniteGroundFrame F) T.K'.subtype norm_coeffField_subtype (frameBasis F) (norm_frameBasis_le_one F)]
   exact eval₂_eq_ringHom_eval₂ _ _ _ _ _ (evalMap_setYZero_groundTaylorHom_frameBasis F) (evalMap_setYZero_generatorSeries_frameBasis F) Q
 

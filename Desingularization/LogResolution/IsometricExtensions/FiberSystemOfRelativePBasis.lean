@@ -46,8 +46,8 @@ theorem isFiberSystem_of_isRelativePBasis {p : ℕ} [Fact p.Prime] [CharP k p] (
   unfold Desingularization.LogResolution.FiberSystems.jacobianAtOrigin at h0
   obtain ⟨c, hc0, hMc⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
   obtain ⟨l, tb, htb, hpb⟩ := hrel'
-  haveI : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
-  haveI : CharP P p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k P
+  have : CharP L p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k L
+  have : CharP P p := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.charP_of_algebra p k P
   have hτ := Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.isPBasis_char_of_isPBasis p hpb
   have hz : ∀ x, linearDerivation Ψ c x = 0 := by
     refine Desingularization.LogResolution.FiberSystems.TwistedDerivationPBasis.twistedDerivation_eq_zero_of_isPBasis p hτ η (linearDerivation Ψ c) (linearDerivation_mul Ψ η hf.ctr.const c) fun z => ?_

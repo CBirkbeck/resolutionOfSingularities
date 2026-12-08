@@ -7,13 +7,13 @@ universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K]
 
 theorem isLocalRing_localizationAt {B : Subalgebra k K} (q : Ideal B) [q.IsPrime] : IsLocalRing (localizationAt B q) := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact IsLocalization.AtPrime.isLocalRing (localizationAt B q) q
 
 theorem isNoetherianRing_localizationAt {B : Subalgebra k K} [IsNoetherianRing B] (q : Ideal B) [q.IsPrime] :
     IsNoetherianRing (localizationAt B q) := by
-  letI := (toLocalization B q).toAlgebra
+  let := (toLocalization B q).toAlgebra
   have := isLocalization_localizationAt B q
   exact IsLocalization.isNoetherianRing q.primeCompl (localizationAt B q) inferInstance
 

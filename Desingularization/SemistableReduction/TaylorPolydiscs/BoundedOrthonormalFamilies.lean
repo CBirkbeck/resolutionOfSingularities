@@ -21,7 +21,7 @@ theorem exists_orthonormal_family_of_bounded (hsph : Desingularization.Absorbing
       (∀ (c : Fin d → P) b, ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • y b')‖) ∧
       ∀ s, w s = ∑ b, D s b • y b := by
   classical
-  letI : Algebra P Em := (ψ.comp (algebraMap P O)).toAlgebra
+  let : Algebra P Em := (ψ.comp (algebraMap P O)).toAlgebra
   have hAlg : ∀ c : P, algebraMap P Em c = ψ (algebraMap P O c) := fun c => rfl
   have hE : ∀ c : P, ‖algebraMap P Em c‖ = ‖c‖ := by
     intro c; rw [hAlg, hψ]

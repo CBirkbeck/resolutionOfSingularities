@@ -130,7 +130,7 @@ theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : Invari
     exact I.mul_mem_left _ (Ideal.subset_span rfl)
   let φ : weightZeroPart (K' := K') E ⧸ J →+* monomialChart H g ⧸ I := Ideal.Quotient.lift J ((Ideal.Quotient.mk I).comp ι) hJ
   have hφ : ∀ e, φ (Ideal.Quotient.mk J e) = Ideal.Quotient.mk I (ι e) := fun e => Ideal.Quotient.lift_mk _ _ _
-  letI : Module (weightZeroPart (K' := K') E ⧸ J) ((Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
+  let : Module (weightZeroPart (K' := K') E ⧸ J) ((Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N) := Module.compHom _ φ
   let Dl : (weightZeroPart (K' := K') E ⧸ J) →ₗ[ℤ] (Ω[(monomialChart H g ⧸ I)⁄ℤ]) ⧸ N :=
     (N.mkQ.restrictScalars ℤ).comp ((KaehlerDifferential.D ℤ (monomialChart H g ⧸ I)).toLinearMap.comp
       φ.toIntAlgHom.toLinearMap)

@@ -39,8 +39,8 @@ theorem exists_isUnit_det_of_isLocalRing {R : Type*} [CommRing R] [IsLocalRing R
   obtain ⟨s, hsu, hss, hsli⟩ := exists_linearIndependent (IsLocalRing.ResidueField R) (Set.range u)
   rw [hspan] at hss
   let bs := Module.Basis.mk hsli (by rw [Subtype.range_coe, hss])
-  haveI : Finite s := Module.Finite.finite_basis bs
-  haveI : Fintype s := Fintype.ofFinite s
+  have : Finite s := Module.Finite.finite_basis bs
+  have : Fintype s := Fintype.ofFinite s
   have hcard : Fintype.card s = Fintype.card B := by
     have := Module.finrank_eq_card_basis bs
     rw [Module.finrank_fintype_fun_eq_card] at this

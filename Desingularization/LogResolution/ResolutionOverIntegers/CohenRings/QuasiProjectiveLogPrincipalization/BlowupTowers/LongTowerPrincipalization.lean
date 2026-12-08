@@ -32,8 +32,8 @@ variable {B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescen
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TowerLeafDescent.isAdmissibleIdeal_pullToTorsor_of_isNormalVariety (hB : ChartAxioms k) (hV : VarietyProperties k) (hI : IdealSheafProperties k) (hPQ : TorusFrameHypotheses.PullToExtensionIsAdmissible k) (hr₀ : 0 < r₀)
     {I : IdealSheaf k (T.Kf i)} (hIq : (T.X' i).F.IsAdmissibleIdeal (T.X' i).F.X I) {W : PointSpace k D.K₂} (hWv : IsNormalVariety W)
     (hWX : ToricExtension.LiesOver W D.X2.F.X) (hWi : D.X2.F.G.IsCoveredByHomogeneousCharts W) : D.X2.F.IsAdmissibleIdeal W (RadiusTorsorTower.pullToTorsor D I) := by
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   have hπ := isPrincipalAt_boundaryIdeal hB (T.X' i)
   obtain ⟨hq1, hq2⟩ := hPQ (T.Kf i) D.K₂ i (T.X' i).F D.X2.F D.Tt r₀ I D.rad hπ hr₀ hIq
   have h := isAdmissibleIdeal_pullback hB hV hI D.X2.F.var hWv hWX (liesOver_self _) D.X2.F.inv hWi hq1
@@ -50,8 +50,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ∀ R ∈ W L, IsPrincipalAt (pullToExtension (T.X' i).F.X I) R := by
   subst h0
   intro R hR
-  haveI : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
-  haveI : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k (T.Kf i) := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
+  have : FaithfulSMul k D.K₂ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorEquivariance.faithfulSMul_of_isScalarTower (K := K)
   obtain ⟨R0, hR0, hd0⟩ := (hOK L le_rfl).1 R hR
   obtain ⟨⟨Wm, hWm, hVW⟩, -, hinv0, -⟩ := (hOK 0 (Nat.zero_le _)).2.1
   have hWv := isNormalVariety_of_isOpenSubspace hV hMo hWm hVW ⟨R0, hR0⟩

@@ -90,7 +90,7 @@ theorem existsToricChartWithParams : ExistsToricChartWithParams.{u} p := by
       map_add' := fun _ _ => rfl
       commutes' := fun _ => rfl }
   have hreg' : IsRegularLocalRing R' := IsRegularLocalRing.of_ringEquiv e.symm
-  haveI : IsLocalRing R' := inferInstance
+  have : IsLocalRing R' := inferInstance
   set Gz : Finset Ω := G ∪ Finset.univ.image z with hGz
   have hGzc : ((Gz : Set Ω)) = (G : Set Ω) ∪ Set.range z := by
     rw [hGz, Finset.coe_union, Finset.coe_image, Finset.coe_univ, Set.image_univ]

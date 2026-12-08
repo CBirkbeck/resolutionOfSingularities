@@ -25,14 +25,14 @@ noncomputable def toAbsoluteValue : AbsoluteValue F ℝ where
 theorem toNormedField_norm (x : F) : letI := toNormedField v; ‖x‖ = (v x : ℝ) := rfl
 
 theorem isUltrametricDist_toNormedField : letI := toNormedField v; IsUltrametricDist F := by
-  letI := toNormedField v
+  let := toNormedField v
   refine IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun x y => ?_
   have h := v.map_add x y
   show ((v (x + y) : ℝ≥0) : ℝ) ≤ max (v x : ℝ) (v y : ℝ)
   exact_mod_cast h
 
 theorem completeSpace_toNormedField (h : Desingularization.LogResolution.ThickLocalUniformization.IsCompleteValuation v) : letI := toNormedField v; CompleteSpace F := by
-  letI := toNormedField v
+  let := toNormedField v
   refine Metric.complete_of_cauchySeq_tendsto fun x hx => ?_
   rw [Metric.cauchySeq_iff] at hx
   obtain ⟨y, hy⟩ := h x fun ε hε => by
@@ -98,10 +98,10 @@ theorem valuation_le_one_of_isUniformlyClose {C : ValuationChart w K} {P Q : C.R
 theorem valuation_sub_le_of_coordInRing_sub_le [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) {C : ValuationChart w K}
     {P Q : C.R →ₐ[k] F} (hP : ∀ f, v (P f) ≤ 1) (hU : IsUniformlyClose v C P Q) (δ : ℝ≥0)
     (ht : ∀ i, v (Q (coordInRing C i) - P (coordInRing C i)) ≤ δ) (f : C.R) : v (Q f - P f) ≤ δ := by
-  letI := toNormedField v
-  haveI := isUltrametricDist_toNormedField v
-  haveI := charP_centerRing C (ringExpChar Ω)
-  haveI := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
+  let := toNormedField v
+  have := isUltrametricDist_toNormedField v
+  have := charP_centerRing C (ringExpChar Ω)
+  have := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
   have hQ := valuation_le_one_of_isUniformlyClose v hP hU
   obtain ⟨θ, hθ, h⟩ := hU
   have := DualDerivations.normSubLeOfCoordinates (ringExpChar Ω) C.R F (coordInRing C) (spansByPMonomials_coordInRing hS C) (P : C.R →+* F) (Q : C.R →+* F)

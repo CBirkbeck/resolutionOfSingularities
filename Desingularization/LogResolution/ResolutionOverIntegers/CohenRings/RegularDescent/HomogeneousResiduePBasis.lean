@@ -201,13 +201,13 @@ theorem frobenius_finite_of_ringEquiv {K K' : Type*} [Field K] [Field K'] [CharP
 theorem isFiniteOverPthPowers_residueField_of_quotient [CharP (A ⧸ mm) p] (hF : (frobenius (A ⧸ mm) p).Finite) :
     QuasiExcellentResolution.IsFiniteOverPthPowers p (ResidueField L) := by
   have hIP : mm ≤ mm := le_rfl
-  haveI : (mm.map (Ideal.Quotient.mk mm)).IsPrime := isPrime_map_quotient_mk hIP
-  haveI := isLocalization_atPrime_quotient hIP L
-  haveI : IsLocalRing (L ⧸ mm.map (algebraMap A L)) :=
+  have : (mm.map (Ideal.Quotient.mk mm)).IsPrime := isPrime_map_quotient_mk hIP
+  have := isLocalization_atPrime_quotient hIP L
+  have : IsLocalRing (L ⧸ mm.map (algebraMap A L)) :=
     IsLocalization.AtPrime.isLocalRing _ (mm.map (Ideal.Quotient.mk mm))
   let σ' : ResidueField L ≃+* ResidueField (L ⧸ mm.map (algebraMap A L)) :=
     residueFieldEquivOfSurjective _ Ideal.Quotient.mk_surjective
-  haveI : CharP (ResidueField (L ⧸ mm.map (algebraMap A L))) p :=
+  have : CharP (ResidueField (L ⧸ mm.map (algebraMap A L))) p :=
     charP_of_injective_ringHom (f := (σ' : ResidueField L →+* _)) σ'.injective p
   have h1 := isFiniteOverPthPowers_residueField_of_frobenius_finite p hF (mm.map (Ideal.Quotient.mk mm)) (L ⧸ mm.map (algebraMap A L))
   exact (QuasiExcellentResolution.EmbeddedResolutionComparison.isFrobeniusFinite_iff_isFiniteOverPthPowers p _).1 (frobenius_finite_of_ringEquiv p σ'.symm ((QuasiExcellentResolution.EmbeddedResolutionComparison.isFrobeniusFinite_iff_isFiniteOverPthPowers p _).2 h1))

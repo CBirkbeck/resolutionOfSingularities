@@ -30,10 +30,10 @@ omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_liftsResidueTranscendenceBasis (hB : BirationalSubalgebras.SubalgebraSpecProperties k) (z : Subalgebra k K) (hz : IsPoint z) [IsLocalRing z] :
     ∃ (d' : ℕ) (W' : Fin d' → K), LiftsResidueTranscendenceBasis z W' ∧ Algebra.trdeg k (IsLocalRing.ResidueField z) = d' := by
   classical
-  haveI := essFiniteType_residueField_of_isPoint hB hz
+  have := essFiniteType_residueField_of_isPoint hB hz
   obtain ⟨s, hs⟩ := exists_isTranscendenceBasis k (IsLocalRing.ResidueField z)
-  haveI : Finite s := finite_of_isTranscendenceBasis hs
-  haveI : Fintype s := Fintype.ofFinite s
+  have : Finite s := finite_of_isTranscendenceBasis hs
+  have : Fintype s := Fintype.ofFinite s
   let w : Fin (Fintype.card s) → (IsLocalRing.ResidueField z) :=
     fun i => ((Fintype.equivFin s).symm i : _)
   have hw : IsTranscendenceBasis k w := hs.comp_equiv (Fintype.equivFin s).symm
@@ -77,13 +77,13 @@ theorem card_eq_trdeg_add_pDegree (hB : BirationalSubalgebras.SubalgebraSpecProp
     (W : Fin d → K)
     (hW : IsResiduePBasisLift z W) {d' : ℕ} (hd' : Algebra.trdeg k (IsLocalRing.ResidueField z) = d') :
     d = d' + pDegree k := by
-  haveI := essFiniteType_residueField_of_isPoint hB hz
+  have := essFiniteType_residueField_of_isPoint hB hz
   have hpk : 1 < ringExpChar k := Desingularization.LogResolution.FFiniteCharPos.pos
   have hKk : ringExpChar K = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k K
   have hκk : ringExpChar (IsLocalRing.ResidueField z) = ringExpChar k := Desingularization.LogResolution.ringExpChar_eq_of_algebra k _
-  haveI : Fact (ringExpChar K).Prime := ⟨hKk ▸ (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
-  haveI : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
-  haveI : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
+  have : Fact (ringExpChar K).Prime := ⟨hKk ▸ (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).1⟩
+  have : CharP k (ringExpChar k) := (Desingularization.LogResolution.ringExpChar_prime_and_charP_of_one_lt k hpk).2
+  have : CharP (IsLocalRing.ResidueField z) (ringExpChar K) := by
     rw [hKk]
     exact charP_of_injective_algebraMap (algebraMap k (IsLocalRing.ResidueField z)).injective _
   have h1 := ExistsHomogeneousLogCoord.isPBasis_residue_of_isResiduePBasisLift z W hW

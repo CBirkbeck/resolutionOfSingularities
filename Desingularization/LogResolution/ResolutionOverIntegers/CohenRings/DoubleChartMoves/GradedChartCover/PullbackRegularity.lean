@@ -52,7 +52,7 @@ theorem exists_homogeneous_hasPowDenominator (H : PullbackRegularity D G₀ T) (
   classical
   have := isDomain_chartRing_quotient_span_definingEquation D
   have := G₀.complete
-  haveI := gradedMonoid_homogeneous 𝒢₁
+  have := gradedMonoid_homogeneous 𝒢₁
   obtain ⟨Kc⟩ := nonempty_homogeneousComponents 𝒢₁
   have hker : ∀ x, toFractionRingAway G₀ 1 x = 0 → ∀ c, toFractionRingAway G₀ 1 (Kc.cp c x) = 0 := fun x hx c => by
     obtain ⟨k, hk⟩ := (toFractionRingAway_eq_zero_iff G₀ 1 x).1 hx

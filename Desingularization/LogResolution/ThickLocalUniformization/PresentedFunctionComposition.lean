@@ -136,7 +136,7 @@ def seriesTerm (χ : κ →+* F) {N : ℕ} (z : Fin N → F) (ψ : MvPowerSeries
 theorem tsum_seriesTerm_mul (χ : κ →+* F) (hχ : ∀ c, ‖χ c‖ ≤ 1) {N : ℕ} (z : Fin N → F) (hz : ∀ i, ‖z i‖ < 1)
     (φ ψ : MvPowerSeries (Fin N) κ) : ∑' d, seriesTerm χ z (φ * ψ) d = (∑' d, seriesTerm χ z φ d) * ∑' d, seriesTerm χ z ψ d := by
   have hS : ∀ φ : MvPowerSeries (Fin N) κ, Summable (seriesTerm χ z φ) := fun φ => summable_mul_prod_pow (fun d => χ (φ d)) (fun _ => hχ _) z hz
-  haveI : NonarchimedeanRing F := { is_nonarchimedean := NonarchimedeanAddGroup.is_nonarchimedean }
+  have : NonarchimedeanRing F := { is_nonarchimedean := NonarchimedeanAddGroup.is_nonarchimedean }
   rw [(hS φ).tsum_mul_tsum_eq_tsum_sum_antidiagonal (hS ψ) ((hS φ).mul_of_nonarchimedean (hS ψ))]
   congr 1; ext n
   have : (φ * ψ) n = ∑ q ∈ Finset.HasAntidiagonal.antidiagonal n, φ q.1 * ψ q.2 := MvPowerSeries.coeff_mul n φ ψ

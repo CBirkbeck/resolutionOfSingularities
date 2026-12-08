@@ -37,12 +37,12 @@ theorem exists_chart_ratio_mem_centerSubalgebraAdjoin (ν : K) : ∃ Cν : Valua
   set Ψ : Finset (adjoinTuple K a) := (Finset.univ.biUnion fun c : Fin (numLetters n nA) =>
     ({baseInclusion K a ν / (levelZeroElement D c : adjoinTuple K a), (levelZeroElement D c : adjoinTuple K a) / baseInclusion K a ν} : Finset (adjoinTuple K a))).filter (· ≠ 0)
     with hΨ
-  haveI : Fact (D.Ctop.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_dominantChart⟩
+  have : Fact (D.Ctop.IsCenterOfFiniteType κg) := ⟨D.isCenterOfFiniteType_dominantChart⟩
   obtain ⟨j, hle, hj⟩ := S.𝒜.elu (S.index D.Ctop) Ψ (by simp [hΨ])
   refine ⟨S.chart j, ?_, ?_⟩
   · have := (S.chartIndex_le_iff_isDominatedBy _ _).1 hle; rwa [S.chart_index] at this
   intro C hC c
-  haveI : Fact (C.IsCenterOfFiniteType κg) := ⟨S.gLE _ _ (S.isCenterOfFiniteType_chart j) hC⟩
+  have : Fact (C.IsCenterOfFiniteType κg) := ⟨S.gLE _ _ (S.isCenterOfFiniteType_chart j) hC⟩
   have hjC : S.𝒜.le j (S.index C) := S.le_of_isDominatedBy (by rw [S.chart_index]; exact hC)
   have key : ∀ x ∈ Ψ, ‖(x : Ω)‖₊ ≤ 1 → (x : Ω) ∈ centerSubalgebraSupAdjoin C a := fun x hx hv =>
     ((S.chartRing_index_eq_centerSubalgebraAdjoin C).mem x).1 (S.𝒜.le_R _ _ hjC ((hj x hx).1 hv))

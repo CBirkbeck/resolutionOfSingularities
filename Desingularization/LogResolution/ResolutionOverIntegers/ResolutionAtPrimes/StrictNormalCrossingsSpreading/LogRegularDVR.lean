@@ -17,7 +17,7 @@ theorem eq_apply_zero_smul_one (a : Fin 1 → ℤ) : a = a 0 • (fun _ => (1 : 
 
 theorem logRegularOfDVR (k : Type u) [CommRing k] : LogRegularOfDVR k := by
   intro K _ _ _ π ξ g _ hgξ hg0 hgu hall hrad
-  haveI := isDiscreteValuationRing hgξ hg0 hgu hall
+  have := isDiscreteValuationRing hgξ hg0 hgu hall
   let e : Fin 1 → Kˣ := fun _ => Units.mk0 g hg0
   have hprod : ∀ a : Fin 1 → ℤ, ((∏ i, e i ^ a i : Kˣ) : K) = g ^ (a 0) := by
     intro a; simp [e, Fin.prod_univ_one]

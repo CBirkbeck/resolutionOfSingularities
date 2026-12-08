@@ -30,7 +30,7 @@ theorem continuous_idealNorm (J : Desingularization.LogRegularModels.IdealSheaf 
     continuous_iInf_dom
       (i := (⟨J, h⟩ : {J : Desingularization.LogRegularModels.IdealSheaf k A.K // Desingularization.LogRegularModels.IsCoherentIdeal A.F.X J ∧ Desingularization.LogRegularModels.IsCosupportedIn A.F.X J A.F.π}))
       continuous_induced_dom
-  letI : TopologicalSpace A.Point := A.F.normTopology
+  let : TopologicalSpace A.Point := A.F.normTopology
   exact h1.comp continuous_induced_dom
 
 omit [Desingularization.PerfectBaseField k] in

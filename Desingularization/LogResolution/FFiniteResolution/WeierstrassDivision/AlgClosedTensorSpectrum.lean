@@ -40,9 +40,9 @@ theorem completeSpace_isAlgClosed_charP_topologicalClosure {C N Nh : Type u} [No
     show 1 < ‖j (algebraMap C N c)‖
     rw [hnorm]; exact hc
   refine ⟨hcpl, ?_, inferInstance, t, ht⟩
-  letI : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : NontriviallyNormedField (topologicalClosureAlgebraicClosure (C := C) j) :=
     NontriviallyNormedField.ofNormNeOne ⟨t, by rintro h; rw [h, norm_zero] at ht; linarith, ht.ne'⟩
-  letI : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
+  let : Algebra (relativeAlgebraicClosure (C := C) j) (topologicalClosureAlgebraicClosure (C := C) j) :=
     (Subfield.inclusion (relativeAlgebraicClosure_le_topologicalClosureAlgebraicClosure (C := C) j)).toAlgebra
   have hL0 : IsAlgClosed (relativeAlgebraicClosure (C := C) j) :=
     (inferInstance : IsAlgClosure C (algebraicClosure C Nh)).isAlgClosed

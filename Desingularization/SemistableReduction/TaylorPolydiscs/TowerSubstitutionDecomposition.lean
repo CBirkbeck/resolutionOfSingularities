@@ -48,7 +48,7 @@ theorem exists_subst_towerMap_norm_jacobianAtOrigin_le (hBD : Desingularization.
       ∀ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => (S.b m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), a ≠ 0 →
         ‖jacobianAtOrigin fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ ‖a‖ ^ (p - 1) := by
   have hbig := S.hpd.big
-  haveI : CharP P p := charP_of_algebra k
+  have : CharP P p := charP_of_algebra k
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   obtain ⟨r', w', b', htw, hhpd, heq, hlin⟩ := exists_tower_factor_norm_jacobianAtOrigin_le G hBD hQuotientIsTower hQuotientHomogeneous hFE hTL S.b S.hpd
   have hT := hTL j P hmaxi S.r _ S.tower
@@ -78,7 +78,7 @@ theorem exists_jacobianAtOrigin_lower_bound_and_fiber_norm_gt (hTL : TowerProper
     (∃ c : ℝ, 0 < c ∧ ∀ n, c ≤ ‖jacobianAtOrigin fun m => ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖) ∧
     ∀ d : ℝ, d < 1 → ∃ n, ∀ a ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin (fun m => ((sq n).b m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)), a ≠ 0 → d < ‖a‖ := by
   have hbig := hβ.big
-  haveI : CharP P p := charP_of_algebra k
+  have : CharP P p := charP_of_algebra k
   have hmaxi : IsMaximalValuedField P := ⟨hbig.ac, hbig.sph, hbig.onto⟩
   have hT : ∀ n, _ := fun n => hTL j P hmaxi (sq n).r _ (sq n).tower
   have hw0 : ∀ n m, constantCoeff ((sq n).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := fun n m => ((hT n).1.1 m).2

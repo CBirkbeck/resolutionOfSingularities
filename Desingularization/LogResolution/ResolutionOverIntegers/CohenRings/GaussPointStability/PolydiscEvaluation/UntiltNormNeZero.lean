@@ -12,7 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 
 theorem algebraMap_mk_ne_zero_of_untiltNorm_ne_zero (V : PerfectCompleteValuation p O) {ξ x : WittVector p O} (hξ : IsDistinguished V ξ) (hx : untiltNorm V ξ x ≠ 0) :
     algebraMap (UntiltRing V ξ) (UntiltField V ξ) (Ideal.Quotient.mk _ x) ≠ 0 := by
-  haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
+  have := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V ξ hξ).2.1
   rw [Ne, map_eq_zero_iff _ (IsFractionRing.injective _ _), Ideal.Quotient.eq_zero_iff_mem]
   exact fun h => hx (((ChartDistanceProperties.untiltNormIsValuation V ξ hξ).2.2.2.2.1 x).mpr h)
 

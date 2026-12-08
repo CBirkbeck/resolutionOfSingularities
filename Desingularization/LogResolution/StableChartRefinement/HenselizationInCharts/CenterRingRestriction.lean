@@ -53,11 +53,11 @@ theorem exists_eq_toField_div (f : K) : ∃ n d : C.R, (d : Ω) ≠ 0 ∧ f = to
   exact ⟨⟨g, hg⟩, ⟨h, hh⟩, h0, Subtype.ext (by simpa [toField] using e)⟩
 
 theorem exists_restrictToCenterRing_eq (Q : C.R →ₐ[k] Ω) (hQ : ∀ f : C.R, (f : Ω) ≠ 0 → Q f ≠ 0) : ∃ Q' : K →ₐ[k] Ω, restrictToCenterRing C Q' = Q := by
-  letI : Algebra C.R K := (Subalgebra.inclusion (centerRing_le_toSubalgebra C)).toRingHom.toAlgebra
+  let : Algebra C.R K := (Subalgebra.inclusion (centerRing_le_toSubalgebra C)).toRingHom.toAlgebra
   have ha : ∀ f : C.R, algebraMap C.R K f = toField C f := fun _ => rfl
-  haveI : IsScalarTower k C.R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 (Subalgebra.inclusion_injective (centerRing_le_toSubalgebra C))
-  haveI : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
+  have : IsScalarTower k C.R K := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : FaithfulSMul C.R K := (faithfulSMul_iff_algebraMap_injective _ _).2 (Subalgebra.inclusion_injective (centerRing_le_toSubalgebra C))
+  have : IsFractionRing C.R K := IsFractionRing.of_field _ _ fun z => by
     obtain ⟨n, d, -, e⟩ := exists_eq_toField_div C z; exact ⟨n, d, e⟩
   have hi : Function.Injective Q := (injective_iff_map_eq_zero Q).2 fun f h => by
     by_contra h0; exact hQ f (fun e => h0 (Subtype.ext e)) h

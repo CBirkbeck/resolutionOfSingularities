@@ -138,7 +138,7 @@ theorem exists_mem_traceIdeal_mem_basicOpen {Y : Scheme.{u}} [IsAffine Y] [IsDom
   obtain ⟨f, hf, he⟩ := h
   have hU := isAffineOpen_top Y
   let x : (⊤ : Y.Opens) := ⟨y, trivial⟩
-  letI : Algebra Γ(Y, ⊤) (Y.presheaf.stalk y) := (Y.presheaf.germ ⊤ y trivial).hom.toAlgebra
+  let : Algebra Γ(Y, ⊤) (Y.presheaf.stalk y) := (Y.presheaf.germ ⊤ y trivial).hom.toAlgebra
   have hloc : IsLocalization.AtPrime (Y.presheaf.stalk y) (hU.primeIdealOf x).asIdeal :=
     hU.isLocalization_stalk x
   rw [Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.StalkVanishingIdeal.stalkIdeal_eq_map_germ J y ⟨⊤, hU⟩ trivial] at he

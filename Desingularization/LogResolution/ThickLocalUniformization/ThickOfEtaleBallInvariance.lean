@@ -50,7 +50,7 @@ theorem isThickOfInvariantUnderEtaleBall (k : Type u) [Field k] : IsThickOfInvar
   unfold Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.IsThick
   rw [hΩ]
   generalize ringExpChar K = p at *
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   let E : Fin (Fintype.card (Fin n)) ≃ Fin n := finCongr (Fintype.card_fin n)
   let v : Valuation K ℝ≥0 := (normValuation Ω).comap (P : K →+* Ω)
   have hv : ∀ f, (v f : ℝ) = η.v f := fun f => hP.2 f

@@ -33,7 +33,7 @@ theorem ringHom_ext_of_isLift_of_eq_on_homogeneous {n J : ℕ} {S : Type u} [Com
     {f g : S →+* WittVector p O} {τ₀ : Fin n → O} (hf : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp C f τ₀) (hg : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp C g τ₀)
     (h : ∀ u s, s ∈ 𝒢.𝒜 u → f s = g s) : f = g := by
   set I := Ideal.span ({(p : WittVector p O), WittVector.teichmuller p (∏ i, τ₀ i ^ C.α i)} : Set (WittVector p O))
-  haveI : IsAdicComplete I (WittVector p O) := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller Vp (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete Vp) _ hf.2.1 hf.2.2
+  have : IsAdicComplete I (WittVector p O) := TeichmullerAdicCompleteness.isAdicComplete_span_p_teichmuller Vp (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.wittIsAdicComplete Vp) _ hf.2.1 hf.2.2
   have hfI := completionIdeal_le_comap_of_isLift hf
   have hgI := completionIdeal_le_comap_of_isLift hg
   refine RingHom.ext fun s => ?_

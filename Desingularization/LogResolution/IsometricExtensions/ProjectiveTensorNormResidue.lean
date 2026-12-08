@@ -52,7 +52,7 @@ theorem residue_tmul_eq_zero_of_norm_sum_smul_lt_one {ι : Type*} [Fintype ι] {
     (hsmall : ∀ j, ‖∑ k, A k j • Mt k‖ < 1) :
     letI := (residueFieldMap hE).toAlgebra; letI := (residueFieldMap hN).toAlgebra
     ∑ k, residue (∑ j, A k j • U j) ⊗ₜ[Desingularization.NonarchimedeanAnalysis.NormResidueField P] residue (Mt k) = (0 : Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := by
-  letI := (residueFieldMap hE).toAlgebra; letI := (residueFieldMap hN).toAlgebra
+  let := (residueFieldMap hE).toAlgebra; let := (residueFieldMap hN).toAlgebra
   have h1 : ∀ k, residue (∑ j, A k j • U j) = ∑ j, residue (A k j) • residue (U j) := fun k => by
     rw [residue_sum _ _ (fun j _ => by
       rw [norm_smul_eq_mul_norm hE]; exact mul_le_one₀ (hA k j) (norm_nonneg _) (hU j))]
@@ -85,7 +85,7 @@ theorem exists_norm_coeff_eq_projectiveTensorNorm {d : ℕ} (v : Fin d → E) (h
     ∃ s0, ‖mm s0‖ = projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ∧ ∀ s, ‖mm s‖ ≤ ‖mm s0‖ := by
   rcases Nat.eq_zero_or_pos d with hd | hd
   · subst hd; simp [projectiveTensorNorm_zero] at h0
-  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  have : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
   obtain ⟨s0, -, hs0⟩ := Finset.exists_max_image Finset.univ (fun s => ‖mm s‖)
     Finset.univ_nonempty
   exact ⟨s0, le_antisymm (norm_coeff_le_projectiveTensorNorm hE hN hsph hon v hv mm rfl s0)
@@ -154,10 +154,10 @@ theorem le_projectiveTensorNorm_mul [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
       mul_pos (lt_of_le_of_ne (projectiveTensorNorm_nonneg _) (Ne.symm h0)) (lt_of_le_of_ne (projectiveTensorNorm_nonneg _) (Ne.symm h0'))
     rw [← mul_inv, inv_mul_lt_iff₀ hpos, mul_one]
     exact (hbd q).trans_lt hlt
-  letI := (residueFieldMap hE).toAlgebra
-  letI := (residueFieldMap hN).toAlgebra
-  haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
-  haveI : IsDomain (Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := Desingularization.AbsorbingWords.AlgebraicClosureMatroid.isDomain_tensorProduct_of_isAlgClosed
+  let := (residueFieldMap hE).toAlgebra
+  let := (residueFieldMap hN).toAlgebra
+  have : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := isAlgClosed_normResidueField
+  have : IsDomain (Desingularization.NonarchimedeanAnalysis.NormResidueField E ⊗[Desingularization.NonarchimedeanAnalysis.NormResidueField P] Desingularization.NonarchimedeanAnalysis.NormResidueField N) := Desingularization.AbsorbingWords.AlgebraicClosureMatroid.isDomain_tensorProduct_of_isAlgClosed
   have hli : ∀ {d : ℕ} {v : Fin d → E}, IsOrthonormal (P := P) v →
       LinearIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (fun s => residue (v s)) := fun {d v} hv =>
     Fintype.linearIndependent_iff.2 fun g hg s => eq_zero_of_sum_residueFieldMap_mul_residue_eq_zero hE hv g

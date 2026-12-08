@@ -60,7 +60,7 @@ variable (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : ℕ) [Fact p.Prime] (
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.existsTorsorPointOverLift : ExistsTorsorPointOverLift Λ p κ red s t φ := by
   intro hb
-  haveI := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hb; haveI := hb.isDomain; haveI := hb.isNoetherianRing_of_frobeniusLiftBase; haveI := hb.charZero
+  have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum.of_frobeniusLiftBase hb; have := hb.isDomain; have := hb.isNoetherianRing_of_frobeniusLiftBase; have := hb.charZero
   intro D P w₀ hw₀ w' hw'
   obtain ⟨hw'R, w'', hw'', hres, hTv⟩ := hw'
   have hL : w₀ ∈ D.S.F.normSphere := D.nb.1 hw₀

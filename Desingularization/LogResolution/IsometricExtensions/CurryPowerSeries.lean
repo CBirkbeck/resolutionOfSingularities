@@ -14,7 +14,7 @@ lemma formalPartialDeriv_eq_aeval_pderiv_frobeniusDecomposition (N : ℕ) (f : D
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv i f = MvPolynomial.aeval (fun l => (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
       (MvPolynomial.pderiv i (frobeniusDecomposition p (N + 1) f)) := by
   classical
-  haveI := charP (σ := Fin j) (R := P) p
+  have := charP (σ := Fin j) (R := P) p
   conv_lhs => rw [← (isEvalWithPowCoeffs_frobeniusDecomposition (p := p) (N + 1) f).2]
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, derivation_aeval_eq_sum_pderiv_add]
   have h0 : mapCoeffsAdd (MvPowerSeries.pderiv (R := P) i).toLinearMap.toAddMonoidHom (frobeniusDecomposition p (N + 1) f) = 0 := by
@@ -37,7 +37,7 @@ theorem eq_of_isTaylorExpansionInCoords {j : ℕ} {P : Type u} [NormedField P] (
     [PerfectRing P p] (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hJ : constantCoeff (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) ≠ 0)
     (T₁ T₂ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (h₁ : IsTaylorExpansionInCoords β T₁)
     (h₂ : IsTaylorExpansionInCoords β T₂) : T₁ = T₂ := by
-  haveI := charP (σ := Fin j) (R := P) p
+  have := charP (σ := Fin j) (R := P) p
   have hu : IsUnit (constantCoeff (T₁.toRingHom (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β a)).det)) := by
     show IsUnit (constantCoeff (T₁ (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)))
     rw [h₁.1]

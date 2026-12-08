@@ -71,7 +71,7 @@ private theorem exists_mem_spanIn_eq_singleton {P : Subalgebra k K}
       show (a : K) * (a : K)⁻¹ = 1
       exact mul_inv_cancel₀ ha0
     exact ⟨⟨a, ⟨(a : K)⁻¹, hainv⟩, hmul, by rw [mul_comm]; exact hmul⟩, rfl⟩
-  letI : IsLocalRing P := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
+  let : IsLocalRing P := IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => by
     rcases hP a a.2 with h1 | h1
     · exact Or.inl (hunit a h1)
     · exact Or.inr (hunit (1 - a) h1)
@@ -145,7 +145,7 @@ theorem exists_generator_modelOfBirational (hDU : Desingularization.SemistableRe
       spanIn_image_eq_image_ideal_map]
   have hτ : ((ρ' gW : R') : K) ≠ 0 := by
     have hg0 : g ≠ 0 := by
-      haveI : Nonempty (U' : S'.Opens) := ⟨⟨x', hxU'⟩⟩
+      have : Nonempty (U' : S'.Opens) := ⟨⟨x', hxU'⟩⟩
       exact nonZeroDivisors.ne_zero hg
     show (modelOfBirational M f U0 hU0).φ ((stalkToFunctionField x').hom
       ((S'.presheaf.germ (W : S'.Opens) x' hxW).hom gW)) ≠ 0

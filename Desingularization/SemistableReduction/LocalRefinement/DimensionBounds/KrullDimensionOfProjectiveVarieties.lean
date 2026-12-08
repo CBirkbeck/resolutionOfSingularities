@@ -66,8 +66,8 @@ lemma baseFieldToSections_finiteType [LocallyOfFiniteType s] {U : X.Opens} (hU :
 theorem exists_isOpen_mem_topologicalKrullDim_le [LocallyOfFiniteType s] (x : X) :
     ∃ (U : Set X) (m : ℕ), IsOpen U ∧ x ∈ U ∧ topologicalKrullDim U ≤ (m : WithBot ℕ∞) := by
   obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) (by simp)
-  letI := (baseFieldToSections s V).toAlgebra
-  haveI : Algebra.FiniteType k Γ(X, V) := baseFieldToSections_finiteType s hV
+  let := (baseFieldToSections s V).toAlgebra
+  have : Algebra.FiniteType k Γ(X, V) := baseFieldToSections_finiteType s hV
   obtain ⟨m, hm⟩ := exists_ringKrullDim_le_of_finiteType k Γ(X, V)
   refine ⟨V, m, V.isOpen, hxV, ?_⟩
   calc topologicalKrullDim (V : Set X) = topologicalKrullDim (Spec Γ(X, V)) :=
@@ -77,7 +77,7 @@ theorem exists_isOpen_mem_topologicalKrullDim_le [LocallyOfFiniteType s] (x : X)
 
 theorem exists_topologicalKrullDim_le [LocallyOfFiniteType s] [QuasiCompact s] :
     ∃ n : ℕ, topologicalKrullDim X ≤ (n : WithBot ℕ∞) := by
-  haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace s
+  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace s
   choose U m hU hxU hdim using exists_isOpen_mem_topologicalKrullDim_le s
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover U (fun x => (hU x).mem_nhds (hxU x))
   refine ⟨t.sup m, topologicalKrullDim_le_of_forall_exists_isOpen _ fun x => ?_⟩

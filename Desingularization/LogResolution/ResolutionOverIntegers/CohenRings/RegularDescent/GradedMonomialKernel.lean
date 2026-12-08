@@ -53,7 +53,7 @@ theorem exists_ker_eq_sup_span_monomial_isSMulRegular (z : Ideal (MvPolynomial �
     rw [hc]; exact Ideal.mul_mem_right _ _ (hx'.1 j0)
   have hyle : Ideal.span {yO} ≤ maximalIdeal O := by
     rw [Ideal.span_le, Set.singleton_subset_iff, hyy']; exact hy'm
-  letI : IsLocalRing (O ⧸ Ideal.span {yO}) := LocalTiltPresentation.isLocalRing_quotient_of_le_maximalIdeal _ hyle
+  let : IsLocalRing (O ⧸ Ideal.span {yO}) := LocalTiltPresentation.isLocalRing_quotient_of_le_maximalIdeal _ hyle
   obtain ⟨Xb, hXbdef⟩ : ∃ Xb : Fin r → Localization.AtPrime z,
       Xb = fun i => algebraMap (MvPolynomial σ κ) (Localization.AtPrime z) (X (ιX i)) := ⟨_, rfl⟩
   have hπXb : ∀ i, π (Xb i) = Ideal.Quotient.mk _ (x i) := fun i => by rw [hXbdef]; exact hπX i
@@ -97,7 +97,7 @@ theorem exists_ker_eq_sup_span_monomial_isSMulRegular (z : Ideal (MvPolynomial �
   have hpf : IsPartRegularSystemOfParameters (Fin.append fb Xb) := isPartRegularSystemOfParameters_append_comm _ _ hpartB
   have hfpart : IsPartRegularSystemOfParameters fb := isPartRegularSystemOfParameters_of_append_left fb Xb hpf
   obtain ⟨hGreg, hGdim⟩ := regularQuotientOfPartRegularSystem (Localization.AtPrime z) k fb hfpart
-  letI : IsRegularLocalRing (Localization.AtPrime z ⧸ spanRange fb) := hGreg
+  let : IsRegularLocalRing (Localization.AtPrime z ⧸ spanRange fb) := hGreg
   have hXG : IsPartRegularSystemOfParameters (fun i => Ideal.Quotient.mk (spanRange fb) (Xb i)) :=
     partRegularSystemQuotientOfAppend (Localization.AtPrime z) k r fb Xb hpf
   have hfker : spanRange fb ≤ RingHom.ker π.toRingHom :=
@@ -136,9 +136,9 @@ theorem exists_ker_eq_sup_span_monomial_isSMulRegular (z : Ideal (MvPolynomial �
       Finset.card_image_le.trans (by simp)
     exact_mod_cast hc
   have e1eq : Ideal.span {yO} = Ideal.span {∏ j, x (ι j) ^ α (ι j)} := by rw [hyy']
-  letI : IsLocalRing (O ⧸ Ideal.span {∏ j, x (ι j) ^ α (ι j)}) :=
+  let : IsLocalRing (O ⧸ Ideal.span {∏ j, x (ι j) ^ α (ι j)}) :=
     LocalTiltPresentation.isLocalRing_quotient_of_le_maximalIdeal _ (by rw [← e1eq]; exact hyle)
-  letI alg' : Algebra κ (O ⧸ Ideal.span {∏ j, x (ι j) ^ α (ι j)}) :=
+  let alg' : Algebra κ (O ⧸ Ideal.span {∏ j, x (ι j) ^ α (ι j)}) :=
     ((Ideal.quotEquivOfEq e1eq).toRingHom.comp (algebraMap κ (O ⧸ Ideal.span {yO}))).toAlgebra
   obtain ⟨πG0, hπG0mk⟩ : ∃ πG0 : (Localization.AtPrime z ⧸ spanRange fb) →+* O ⧸ Ideal.span {yO},
       ∀ b, πG0 (Ideal.Quotient.mk _ b) = π b :=
@@ -167,7 +167,7 @@ theorem exists_ker_eq_sup_span_monomial_isSMulRegular (z : Ideal (MvPolynomial �
   rw [← hwGdef] at hker hregw
   have hamax : spanRange a ≤ maximalIdeal _ := Ideal.span_le.mpr (by
     rintro _ ⟨j, rfl⟩; exact IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top πG.toRingHom) (ha0 j))
-  letI : IsLocalRing ((Localization.AtPrime z ⧸ spanRange fb) ⧸ spanRange a) := LocalTiltPresentation.isLocalRing_quotient_of_le_maximalIdeal _ hamax
+  let : IsLocalRing ((Localization.AtPrime z ⧸ spanRange fb) ⧸ spanRange a) := LocalTiltPresentation.isLocalRing_quotient_of_le_maximalIdeal _ hamax
   have hwGm : wG ∈ maximalIdeal _ := by
     rw [hwGdef]
     obtain ⟨c, hc⟩ := dvd_trans (dvd_pow_self (Ideal.Quotient.mk (spanRange fb) (Xb (ι j0))) (by have := hια j0; omega))

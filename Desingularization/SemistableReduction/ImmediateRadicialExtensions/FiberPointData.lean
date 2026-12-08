@@ -14,7 +14,7 @@ theorem norm_map_eq_of_norm_map_algebraMap_eq {B K Ω : Type u} [NormedField B] 
     (hB : ∃ c : B, c ≠ 0 ∧ ‖c‖ < 1) (f : K →+* Ω) (hf : ∀ b, ‖f (algebraMap B K b)‖ = ‖b‖)
     (a : K) : ‖f a‖ = ‖a‖ := by
   obtain ⟨c, hc0, hc1⟩ := hB
-  letI : NontriviallyNormedField B :=
+  let : NontriviallyNormedField B :=
     { ‹NormedField B› with
       non_trivial := ⟨c⁻¹, by
         rw [norm_inv]; exact (one_lt_inv₀ (norm_pos_iff.2 hc0)).2 hc1⟩ }
@@ -37,12 +37,12 @@ noncomputable def liftRoot (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
 
 theorem liftRoot_algebraMap (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
     (hz : (minpoly B pb.gen).eval₂ β z = 0) (b : B) : liftRoot pb β z hz (algebraMap B K b) = β b := by
-  letI := β.toAlgebra
+  let := β.toAlgebra
   exact (pb.lift z (by rw [Polynomial.aeval_def]; exact hz)).commutes b
 
 theorem liftRoot_gen (pb : PowerBasis B K) (β : B →+* Ω) (z : Ω)
     (hz : (minpoly B pb.gen).eval₂ β z = 0) : liftRoot pb β z hz pb.gen = z := by
-  letI := β.toAlgebra
+  let := β.toAlgebra
   exact pb.lift_gen z _
 
 end
@@ -71,8 +71,8 @@ theorem exists_isFiberPointData [CompleteSpace B] [FiniteDimensional B K] [Algeb
       (φ : Fin pb.dim → (K ⊗[C] N' →+* Ω)), IsFiberPointData pb x ψ ρ φ := by
   classical
   have hx' := isMultiplicativeSeminorm_of_mem_tensorSpectrum hx
-  letI : NormedField (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instNormedFieldFractionRing hx'
-  haveI : IsUltrametricDist (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instIsUltrametricDistFractionRing hx'
+  let : NormedField (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instNormedFieldFractionRing hx'
+  have : IsUltrametricDist (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx')) := instIsUltrametricDistFractionRing hx'
   obtain ⟨Ω, _, _, _, _, f, hf⟩ := exists_ambient_algClosed_valuedField (FractionRing ((B ⊗[C] N') ⧸ kerIdeal x hx'))
   let ψ := f.comp (toFractionRingQuotient hx')
   have hψ : ∀ r, ‖ψ r‖ = x r := fun r => by simp [ψ, hf, norm_toFractionRingQuotient]

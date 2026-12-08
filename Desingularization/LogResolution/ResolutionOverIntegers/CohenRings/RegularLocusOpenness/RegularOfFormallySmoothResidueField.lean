@@ -47,7 +47,7 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
       rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem _ ha
     have h3 := Ideal.pow_right_mono h1 N h2
     rwa [map_maximalIdeal_pow_eq_bot, Ideal.mem_bot] at h3
-  letI algT : Algebra F (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) :=
+  let algT : Algebra F (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) :=
     ((Ideal.Quotient.mk (mR ^ N)).comp ((algebraMap (MvPolynomial (Fin n) (ResidueField C)) (LocalizationAtVariables (ResidueField C) n)).comp
       ((MvPolynomial.C).comp (algebraMap F (ResidueField C))))).toAlgebra
   let φA : (LocalizationAtVariables (ResidueField C) n ⧸ mR ^ N) →ₐ[F] C ⧸ maximalIdeal C ^ N :=

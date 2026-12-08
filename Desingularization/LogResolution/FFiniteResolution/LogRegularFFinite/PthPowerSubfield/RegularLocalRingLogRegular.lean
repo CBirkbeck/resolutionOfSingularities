@@ -9,7 +9,7 @@ open Desingularization.LogResolution.BallPresentations Desingularization.LogRegu
 private theorem exists_finset_forall_mem_closure_pow_mul (k : Type u) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] :
     ∃ B : Finset k, ∀ l : k, l ∈ AddSubmonoid.closure {x | ∃ μ : k, ∃ b ∈ B, x = μ ^ p * b} := by
   have h := Desingularization.LogResolution.FrobeniusFinite.finite_frobenius_of_charP k p
-  letI M : Module k k := (frobenius k p).toAlgebra.toModule
+  let M : Module k k := (frobenius k p).toAlgebra.toModule
   have h' : @Module.Finite k k _ _ M := h
   obtain ⟨B, hB⟩ := h'.fg_top
   refine ⟨B, fun l => ?_⟩
@@ -240,9 +240,9 @@ theorem exists_pBasis_lifts_hasPDegree_add (p : ℕ) [Fact p.Prime] [CharP k p] 
     (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) (R : Subalgebra k K) (hR : IsPoint R) [hRR : IsRegularLocalRing R] :
     ∃ (d : ℕ) (Wl : Fin d → R), Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (fun i => residue R (Wl i)) ∧
       ∀ n : ℕ, ringKrullDim R = n → HasPDegree (ringExpChar K) K (n + d) := by
-  haveI : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
-  haveI : CharP (ResidueField R) p :=
+  have : CharP R p := charP_of_injective_algebraMap (algebraMap k R).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP (ResidueField R) p :=
     charP_of_injective_algebraMap (algebraMap k (ResidueField R)).injective p
   have hFR := isFrobeniusFinite_of_isPoint p R hR
   have hFk := isFrobeniusFinite_residueField p R hFR
@@ -252,7 +252,7 @@ theorem exists_pBasis_lifts_hasPDegree_add (p : ℕ) [Fact p.Prime] [CharP k p] 
   · have : (fun i => residue R (Wl i)) = Wb := funext hWl
     rw [this]; exact hWb
   · obtain ⟨t, ht⟩ := hReg R hRR hFR n d hn ⟨Wb, hWb⟩
-    haveI := isFractionRing_of_isPoint R hR
+    have := isFractionRing_of_isPoint R hR
     rw [ringExpChar.eq K p]
     exact ⟨_, isPBasis_map_ringEquiv p (FractionRing.algEquiv R K).toRingEquiv t ht⟩
 
@@ -278,7 +278,7 @@ theorem radical_eq_of_one_mem_spanIn (R : Subalgebra k K) (S : Set K) (h : (1 : 
 theorem isLogRegularFFinite_of_isRegularLocalRing_of_one_mem (p : ℕ) [Fact p.Prime] [CharP k p] [Desingularization.LogResolution.FrobeniusFinite k] (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p)
     (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) (π : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) (hR : IsPoint R)
     [IsRegularLocalRing R] (h1 : (1 : K) ∈ π R) : IsLogRegularFFinite π R := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨d, Wl, hW, hcnt⟩ := exists_pBasis_lifts_hasPDegree_add p hReg hFF R hR
   obtain ⟨n, z, hz, hn⟩ := exists_regularSystemOfParameters R
   have hpK : ringExpChar K = p := ringExpChar.eq K p
@@ -401,7 +401,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
     [IsRegularLocalRing R] {m : ℕ} (z : Fin m → R) (S : Finset (Fin m))
     (hz : Ideal.span (Set.range z) = maximalIdeal R) (hd : ringKrullDim R = m)
     (hrad : Desingularization.LogRegularModels.radical R (π R) = Desingularization.LogRegularModels.radical R {((∏ i ∈ S, z i : R) : K)}) : IsStrictNormalCrossingsFFinite π R := by
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
+  have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨d, Wl, hW, hcnt⟩ := exists_pBasis_lifts_hasPDegree_add p hReg hFF R hR
   have hpK : ringExpChar K = p := ringExpChar.eq K p
   have hne : ∀ j, (z j : K) ≠ 0 := fun j h => ne_zero_of_span_eq_maximalIdeal_of_ringKrullDim_eq R z hz hd j (Subtype.ext h)
@@ -506,7 +506,7 @@ theorem regularPointIsGood_of_pDegreeFractionRingRegularLocal (k : Type u) [Fiel
 theorem regularImpliesSnc_of_pDegreeFractionRingRegularLocal (k : Type u) [Field k] [Desingularization.LogResolution.FrobeniusFinite k] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hReg : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PDegreeFractionRingRegularLocal.{u} p) (hFF : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasUniquePDegreeOfFrobeniusFinite.{u} p) : RegularImpliesSnc.{u} k := by
   intro K _ _ π R _ hR h
-  haveI := h.1
+  have := h.1
   obtain ⟨m, z, S, hz, hd, hrad⟩ := h.2
   exact isStrictNormalCrossingsFFinite_of_isRegularLocalRing p hReg hFF π R hR z S hz hd hrad
 

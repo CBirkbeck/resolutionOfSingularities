@@ -42,8 +42,8 @@ theorem exists_isometric_algEquiv_extending {c : Cardinal.{u}} (hB : IsCardinalS
     {a a' : Fin N → Ω} (hG : IsGaussPoint (normValuation Ω) L.val a 1) {φ : L →ₐ[k] Ω} (hφ : ∀ x, ‖φ x‖₊ = ‖(x : Ω)‖₊)
     (hG' : IsGaussPoint (normValuation Ω) φ a' 1) :
     ∃ g : Ω ≃ₐ[k] Ω, (∀ x, ‖g x‖ = ‖x‖) ∧ (∀ f : L, g f = φ f) ∧ ∀ i, g (a i) = a' i := by
-  letI := ExpansionCoefficients.mvPolynomialAlgebra (L := L) a
-  haveI := ExpansionCoefficients.isFractionRing_adjoinFamily (fun _ => one_pos) hG
+  let := ExpansionCoefficients.mvPolynomialAlgebra (L := L) a
+  have := ExpansionCoefficients.isFractionRing_adjoinFamily (fun _ => one_pos) hG
   have hn : ∀ p, ‖MvPolynomial.eval₂ (φ : L →+* Ω) a' p‖₊ = ‖((ExpansionCoefficients.evalFamily a p : adjoinFamily L a) : Ω)‖₊ := fun p => by
     rw [ExpansionCoefficients.coe_evalFamily]
     exact le_antisymm (nnnorm_eval₂_le_of_isGaussPoint hG' hG hφ p) (nnnorm_eval₂_le_of_isGaussPoint hG hG' (fun x => (hφ x).symm) p)

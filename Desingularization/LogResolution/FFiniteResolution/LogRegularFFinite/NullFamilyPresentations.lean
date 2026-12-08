@@ -1478,7 +1478,7 @@ theorem isLogSubmersive_wordExpansion_of_firstOrderCoeff (π : IdealSheaf k L) (
         · subst hba; simp
         · rw [ite_eq_right hba, ite_eq_right, mul_zero]
           intro h; exact hba (Finsupp.single_left_injective one_ne_zero h)
-  haveI : IsLocalRing R := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.AffineChartLocalization.isLocalRing_of_isLocalSubalgebra hloc
+  have : IsLocalRing R := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.AffineChartLocalization.isLocalRing_of_isLocalSubalgebra hloc
   have hyN : ∀ i, c.y i ∈ nonUnitsIn R := by
     intro i; rw [c.maxl]; exact Submodule.subset_span (Or.inr ⟨i, rfl⟩)
   let u : (Fin c.r ⊕ Fin c.c ⊕ Fin c.d) → L := Sum.elim (fun i => (c.e i : L)) (Sum.elim c.y c.W)
@@ -1673,8 +1673,8 @@ theorem coeff_apply_prod_pow_mul_pow (hp : 1 < ringExpChar L) (ψ : L →+* Powe
       (∏ j, if j = i then 1 else t j ^ e j) * (((e i).choose k : L) * t i ^ (e i - k) * μ ^ k) *
         c ^ ringExpChar L := by
   have := charP_ringExpChar_of_one_lt hp
-  haveI : Fact (ringExpChar L).Prime := ⟨prime_ringExpChar_of_one_lt hp⟩
-  haveI : CharP (PowerSeries L) (ringExpChar L) :=
+  have : Fact (ringExpChar L).Prime := ⟨prime_ringExpChar_of_one_lt hp⟩
+  have : CharP (PowerSeries L) (ringExpChar L) :=
     charP_of_injective_algebraMap (algebraMap L (PowerSeries L)).injective _
   have hprod : ψ (∏ j, t j ^ e j) = C (∏ j, if j = i then 1 else t j ^ e j) * (C (t i) + C μ * X) ^ e i := by
     rw [map_prod]
@@ -2184,7 +2184,7 @@ theorem exists_isNullPresentation_on_chart (hp : (ringExpChar k).Prime) (hNF : D
   obtain rfl : l = q + e - D := by omega
   obtain ⟨hKk, hLk, hcK, hcL⟩ := ringExpChar_eq_and_charP_of_prime (K := K) (L := L) hp
   let _ : Algebra K L := i.toRingHom.toAlgebra
-  haveI : IsScalarTower k K L := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
+  have : IsScalarTower k K L := IsScalarTower.of_algebraMap_eq fun c => (i.commutes c).symm
   have hiE : IsScalarTower.toAlgHom k K L = i := AlgHom.ext fun _ => rfl
   have htr' := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartData.ResidueFieldPBasis.transcendental_of_transcendental_fieldRange i lam htr
   have htop' := Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.LogChartRing.FrobeniusFinite.TorificChartData.ResidueFieldPBasis.adjoin_singleton_eq_top i lam htop
@@ -2211,9 +2211,9 @@ theorem exists_isNullPresentation_on_chart (hp : (ringExpChar k).Prime) (hNF : D
   rcases P with ⟨N, τ, id0, T, ε, fixT⟩
   simp only at hT hε hN hτ hGrp hAlg ⊢
   subst hN hT
-  haveI : Fact (ringExpChar K).Prime := ⟨hKk ▸ hp⟩
-  haveI : CharP K (ringExpChar K) := hKk ▸ hcK
-  haveI : CharP L (ringExpChar K) := hKk ▸ hcL
+  have : Fact (ringExpChar K).Prime := ⟨hKk ▸ hp⟩
+  have : CharP K (ringExpChar K) := hKk ▸ hcK
+  have : CharP L (ringExpChar K) := hKk ▸ hcL
   let τB : Fin N → K := fun a => Sum.elim θ (fun m => algebraMap k K (s m)) (σv (Sum.inr a))
   have hτB : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis (ringExpChar K) τB :=
     (Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes.pBasisAndCoeffBoundOfMinorNeZero k hp K K e q (q + e - N) N s δ θ g σv 0 ⊤ (C : K →+* MvPowerSeries (Fin N) K) hG hlD hg hch hj
@@ -2448,8 +2448,8 @@ theorem radius_eq_and_exists_isReparametrization (hp : (ringExpChar k).Prime) {N
   subst hxeq
   obtain ⟨-, -, -, hcL⟩ := ringExpChar_eq_and_charP_of_prime (K := B.K) (L := C.K) hp
   have hLk : ringExpChar C.K = ringExpChar k := (ringExpChar_eq_and_charP_of_prime (K := B.K) (L := C.K) hp).2.1
-  haveI : Fact (ringExpChar C.K).Prime := ⟨hLk ▸ hp⟩
-  haveI : CharP C.K (ringExpChar C.K) := hLk ▸ hcL
+  have : Fact (ringExpChar C.K).Prime := ⟨hLk ▸ hp⟩
+  have : CharP C.K (ringExpChar C.K) := hLk ▸ hcL
   have hl0 : lam ≠ 0 := (hd t).lam0
   obtain ⟨τ, hτA, hb, hτ⟩ := (hd t).basis
   obtain ⟨τ', hτA', hb', hτ'⟩ := (hd u).basis
@@ -2782,7 +2782,7 @@ theorem ringExpChar_prime_and_charP (L : Type u) [Field L] [Algebra k L] (hp : (
 theorem presentationsCommute_torus (hp : (ringExpChar k).Prime) (hcube : IsCubeOneVariable B C i lam N₁') (hloc : IsLocalization C.F F' C.c c' sl)
     (hd : NullChartData δ D M N₁ B C i lam F' A ϖ j O P) (R : Subalgebra k C.K) : PresentationsCommute R c'.tor P := by
   obtain ⟨h1, h2⟩ := ringExpChar_prime_and_charP C.K hp
-  haveI : Fact (ringExpChar C.K).Prime := ⟨h1⟩
+  have : Fact (ringExpChar C.K).Prime := ⟨h1⟩
   obtain ⟨τ, hτA, hb, hτ⟩ := hd.basis
   obtain ⟨s0', hw0, w, hw, -⟩ := exists_coord_weight_zero_and_lam_weight_one hcube hloc
   refine PresentationCommutation.presentationsCommute_of_isTorusPresentation (ringExpChar C.K) R F'.G c'.tor P c'.isTor lam hd.lam0 τ hb hτ hd.Pl
@@ -2796,7 +2796,7 @@ theorem presentationsCommute_of_mem_families (hp : (ringExpChar k).Prime) (hcube
     (hm : m ∈ c'.M) {R : Subalgebra k C.K} (hR : R ∈ spec O) {p : LocalPresentation k C.K} (hpR : p ∈ m.presentationsAt R) :
     PresentationsCommute R p P := by
   obtain ⟨h1, h2⟩ := ringExpChar_prime_and_charP C.K hp
-  haveI : Fact (ringExpChar C.K).Prime := ⟨h1⟩
+  have : Fact (ringExpChar C.K).Prime := ⟨h1⟩
   obtain ⟨-, -, hRF, -, x, -, -, huniq, hAx, hmv, -⟩ := exists_dominated_point_of_mem_spec_nullChartData hcube hloc hsub hd hR
   obtain ⟨hlP, pB, x0, hx0X, hdom0, hkeep0, h, hcoef⟩ := expansion_lam_eq_C_and_exists_presentation_below hcube hloc hm hRF hpR
   obtain rfl : x0 = x := huniq x0 hx0X hdom0

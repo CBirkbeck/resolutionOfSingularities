@@ -176,8 +176,8 @@ theorem existsInitialState_of_existsVirtualCoordinatesPolydisc [Fact p.Prime] [C
       have h1 : a + b + c + ((Fin.natAdd a i : ℕ) - a) = a + (b + (c + (i : ℕ))) := by simp; omega
       simp only [G', Fin.append_right, h1, tt, seqOfFin_finAppend_add, seqOfFin_finAppend_of_lt _ _ _ i.2]
   have hM : 0 < M := by
-    haveI : CharP K p := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.charP_of_charP (k := k)
-    haveI : CharP G.kap p := (RingHom.charP_iff_charP (algebraMap G.kap K) p).2 inferInstance
+    have : CharP K p := Desingularization.LogResolution.FrameConstructions.PFiniteValuedField.charP_of_charP (k := k)
+    have : CharP G.kap p := (RingHom.charP_iff_charP (algebraMap G.kap K) p).2 inferInstance
     have hK : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (a + d + b + c + M) := by
       have h : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.HasPDegree p K (a + (b + (c + (d + M)))) := ⟨tt, hsep⟩
       rwa [show a + (b + (c + (d + M))) = a + d + b + c + M by omega] at h

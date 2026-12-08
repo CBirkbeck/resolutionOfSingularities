@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (τ : Fin c.n → O) (hL : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp c.C j τ) (hD : IsDistinguished Vp (j (c.C.definingEquation p))) :
     ∃ P : UntiltPoint Vp k K t, P ∈ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltTube F V ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c (AlgHom.id k K) P j τ := by
   have hC : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp
-  haveI : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
+  have : IsDomain (UntiltRing Vp (j (c.C.definingEquation p))) := (hC _ hD).2.1
   have hsc' : ∀ R ∈ spec c.A, ∀ i, algebraMap k K (t i) ∈ pullback F.X F.π R := by
     intro R hR i
     obtain ⟨W, ⟨J, -, hWJ⟩, hVW⟩ := hM
@@ -65,10 +65,10 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have := Submodule.smul_mem (Submodule.span P.R {g}) (⟨g⁻¹, hgU.2.2⟩ : P.R) (Submodule.subset_span rfl)
     have e : ((⟨g⁻¹, hgU.2.2⟩ : P.R) : K) * g = 1 := inv_mul_cancel₀ hgU.2.1
     rwa [Subalgebra.smul_def, smul_eq_mul, e] at this
-  haveI := isLocalRing_support hC P
+  have := isLocalRing_support hC P
   obtain ⟨hPX, hP1⟩ := mem_space_of_mem_normalizedBlowup F hJ (S := P.R) (hVW.1 (c.sub hsp)) h1
   have hAball : c.A ≤ unitBall hC P := fun a ha => hA a ha
-  haveI := isLocalRing_unitBall hC P
+  have := isLocalRing_unitBall hC P
   let q' : Ideal c.A := Ideal.comap (Subalgebra.inclusion hAball).toRingHom
     (IsLocalRing.maximalIdeal (unitBall hC P))
   have hq' : q'.IsPrime := Ideal.IsPrime.comap _

@@ -21,18 +21,18 @@ theorem existsUniquePointOfCoords_of_chartCoordsSpanPBasis [PerfectField k] (p :
   have hδi : ∀ i, v (T i - P (coordInRing C i)) ≤ δ := fun i =>
     Finset.le_sup (f := fun i => v (T i - P (coordInRing C i))) (Finset.mem_univ i)
   have ex : ∃ σ : C.R →ₐ[k] F, (∀ i, σ (coordInRing C i) = T i) ∧ ∀ f, v (σ f - P f) ≤ δ := by
-    letI := toNormedField v
-    haveI := isUltrametricDist_toNormedField v
-    haveI := completeSpace_toNormedField v hv
-    haveI := charP_centerRing C (ringExpChar Ω)
-    haveI := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
-    haveI : CharP k (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap k Ω) _).2 inferInstance
+    let := toNormedField v
+    have := isUltrametricDist_toNormedField v
+    have := completeSpace_toNormedField v hv
+    have := charP_centerRing C (ringExpChar Ω)
+    have := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
+    have : CharP k (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap k Ω) _).2 inferInstance
     have hPr : ∀ f, ‖(P : C.R →+* F) f‖ ≤ 1 := fun f => by exact_mod_cast (show v (P f) ≤ 1 from hP1 f)
     obtain ⟨σ, h1, h2, h3⟩ := DualDerivations.existsPointWithCoordinates (ringExpChar Ω) C.R F (coordInRing C) (isPBasis_coordInRing hS C) (P : C.R →+* F) hPr T δ δ.2
       (by exact_mod_cast hδ1) (fun i => by exact_mod_cast (show v (T i - P (coordInRing C i)) ≤ δ from hδi i))
     have hk : DualDerivations.SpansByPMonomials (ringExpChar Ω) (Fin.elim0 : Fin 0 → k) := by
       intro c
-      haveI : ExpChar k (ringExpChar Ω) := ExpChar.prime Fact.out
+      have : ExpChar k (ringExpChar Ω) := ExpChar.prime Fact.out
       obtain ⟨b, hb⟩ := surjective_frobenius k (ringExpChar Ω) c
       exact ⟨fun _ => b, by simp [Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial, ← hb, frobenius_def]⟩
     have hc : σ.comp (algebraMap k C.R) = (P : C.R →+* F).comp (algebraMap k C.R) :=
@@ -113,7 +113,7 @@ theorem uniformlyClose_of_groundClose : UniformlyCloseOfGroundClose k Ω w := by
 theorem isDualDerivations_apply_eq_logNormalizer_mul [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) {K : IntermediateField k Ω}
     (C : ValuationChart w K) {d : C.CoordinateIndex → Derivation k K Ω} (hd : C.IsDualDerivations d) {d' : C.CoordinateIndex → Derivation ℤ C.R C.R}
     (hd' : DualDerivations.IsDualDerivations (coordInRing C) d') (j : C.CoordinateIndex) (f : C.R) : d j ⟨f, C.mem_of_mem_centerRing f.2⟩ = C.logNormalizer j * (d' j f : Ω) := by
-  haveI := charP_centerRing C (ringExpChar Ω)
+  have := charP_centerRing C (ringExpChar Ω)
   let ι : C.R →+* K := (Subalgebra.inclusion (show C.R ≤ K.toSubalgebra from fun f hf => C.mem_of_mem_centerRing hf)).toRingHom
   have hι : ∀ f : C.R, ((ι f : K) : Ω) = f := fun f => rfl
   change d j (ι f) = _
@@ -141,9 +141,9 @@ theorem existsExtendNearOfLE_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [
   rintro K C C' hle hLE J ⟨e, d, τ, hd, hτ, hJ⟩ F _ _ v hv P Q δ hP hx hN hδ
   obtain rfl : τ = coordInField C := funext fun i => Subtype.ext (hτ i)
   have hP1 : ∀ f, v (P f) ≤ 1 := fun f => (hP f).1
-  haveI := charP_centerRing C (ringExpChar Ω)
-  haveI := charP_centerRing C' (ringExpChar Ω)
-  haveI := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
+  have := charP_centerRing C (ringExpChar Ω)
+  have := charP_centerRing C' (ringExpChar Ω)
+  have := charP_field_of_charP (k := k) Ω F (ringExpChar Ω)
   obtain ⟨d', hd'⟩ := DualDerivations.existsDualDerivations (ringExpChar Ω) C'.R (coordInRing C') (isPBasis_coordInRing hS C')
   let φ : C.R →+* C'.R := (Subalgebra.inclusion hle).toRingHom
   let A : Matrix C.CoordinateIndex C.CoordinateIndex C'.R := Matrix.of fun i j =>
@@ -184,9 +184,9 @@ theorem existsExtendNearOfLE_of_chartCoordsSpanPBasis (p : ℕ) [Fact p.Prime] [
   obtain ⟨θ, hθ, hU⟩ := hN.1
   have ex : ∃ Q' : C'.R →+* F, Q'.comp φ = (Q : C.R →+* F) ∧ (∀ f, v (Q' f - P f) * v (P J) ≤ δ) ∧
       ∀ j, v (Q' (coordInRing C' j) - P (coordInRing C' j)) * v (P J) ≤ δ * v (P (nuInRing C' j)) := by
-    letI := toNormedField v
-    haveI := isUltrametricDist_toNormedField v
-    haveI := completeSpace_toNormedField v hv
+    let := toNormedField v
+    have := isUltrametricDist_toNormedField v
+    have := completeSpace_toNormedField v hv
     obtain ⟨Q', h1, -, h3, h4⟩ := DualDerivations.existsLiftInBall (ringExpChar Ω) C.R C'.R F φ (coordInRing C) (nuInRing C) (coordInRing C') (nuInRing C') e d' A
       (spansByPMonomials_coordInRing hS C) (isPBasis_coordInRing hS C') hd' hlog hAe (P : C'.R →+* F) (Q : C.R →+* F) θ δ
       (fun f => by exact_mod_cast (show v (P f) ≤ 1 from hP1 f)) (fun f => by exact_mod_cast (show v (Q f) ≤ 1 from hQ1 f))

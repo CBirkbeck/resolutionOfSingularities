@@ -11,7 +11,7 @@ theorem exists_linearMap_section_ker_eq_span_inter {Q Q' : AddSubmonoid (Fin r �
   set G' := Submodule.span ℤ F'
   set G1 := Submodule.span ℤ {q | q ∈ Q ∧ q ∈ F'}
   let N : Submodule ℤ G' := G1.comap G'.subtype
-  haveI : Module.IsTorsionFree ℤ (G' ⧸ N) := by
+  have : Module.IsTorsionFree ℤ (G' ⧸ N) := by
     refine Module.IsTorsionFree.of_smul_eq_zero ?_
     intro n x hx
     induction x using Submodule.Quotient.induction_on with | H g => ?_

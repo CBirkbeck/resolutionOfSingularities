@@ -78,8 +78,8 @@ theorem pushedBallLemmaOfMemAt_of_isTrivialOn {k : Type u} [Field k] [Desingular
   have hS := TrivialOnGroundField.chartParamsSpanAndTrdeg_of_isTrivialOn hw
   have hM := TrivialOnGroundField.chartMonomialProperties_of_isTrivialOn hw
   have hD := TrivialOnGroundField.dualDerivationsExistUnique_of_isTrivialOn hw
-  haveI := charP_centerRing Xt.C₁ (ringExpChar Ω)
-  haveI := charP_centerRing R₁ (ringExpChar Ω)
+  have := charP_centerRing Xt.C₁ (ringExpChar Ω)
+  have := charP_centerRing R₁ (ringExpChar Ω)
   have hCV : Xt.C₁.R ≤ (adjoinTuple (adjoinTuple K ![Y.u]) b).toSubalgebra := fun f hf =>
     (le_trans le_sup_left le_sup_left : K ≤ adjoinTuple (adjoinTuple K ![Y.u]) b) (Xt.C₁.mem_of_mem_centerRing hf)
   let gV : Xt.C₁.R → adjoinTuple (adjoinTuple K ![Y.u]) b := fun f => ⟨f, hCV f.2⟩
@@ -192,7 +192,7 @@ theorem pushedBallLemmaOfMem : PushedBallLemmaOfMem.{u} := by
   intro k κ _ _ _ _ _ p _ _ hrk κg K _ _ N a _ n FF nA ℓA
   have : IsAlgClosed (Desingularization.AbsorbingWords.RealHahnSeries κ) := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hB := Desingularization.LogResolution.AdditiveWords.hahnFieldIsLargeComplete k κ p hrk
-  haveI : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
+  have : CompleteSpace (Desingularization.AbsorbingWords.RealHahnSeries κ) := hB.2
   exact pushedBallLemmaOfMemAt_of_isTrivialOn (k := k) (Ω := Desingularization.AbsorbingWords.RealHahnSeries κ) hB.1.normValuation_algebraMap_eq_one p K a FF ℓA
 
 end Desingularization.LogResolution.PushedBall.PushedBall

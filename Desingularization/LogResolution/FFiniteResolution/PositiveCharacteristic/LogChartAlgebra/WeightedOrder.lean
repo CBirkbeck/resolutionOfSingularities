@@ -27,7 +27,7 @@ theorem weightedOrder_pow (hfin : (components V π η).Finite) {m : K} (n : ℕ)
 theorem weightedOrder_pos (hfin : (components V π η).Finite) (hw : ∀ ξ, 0 < w ξ) {m : K}
     (h : ∀ ξ : components V π η, 0 ≤ ord π ξ.1 m) (hpos : ∃ ξ : components V π η, 0 < ord π ξ.1 m) :
     0 < weightedOrder V π η w m := by
-  haveI : Fintype (components V π η) := hfin.fintype
+  have : Fintype (components V π η) := hfin.fintype
   unfold weightedOrder
   rw [finsum_eq_sum_of_fintype]
   obtain ⟨ξ, hξ⟩ := hpos
