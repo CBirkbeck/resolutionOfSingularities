@@ -757,7 +757,7 @@ theorem valuation_toUnitBall_le_one {ι : Type} (t : ι → Ω) (i : ι) : w (to
     exact pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ h.le)
   · simpa using not_lt.1 h
 
-omit [CharP Ω p] in
+omit [CharP Ω p] [Fact p.Prime] in
 theorem isPBasis_toUnitBall {k : Subfield Ω} (K : IntermediateField k Ω) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → Ω) (htK : ∀ i, t i ∈ K) (ht : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => (⟨t i, htK i⟩ : K))) :
     ∃ h : ∀ i, toUnitBall p w t i ∈ K, Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => (⟨toUnitBall p w t i, h i⟩ : K)) := by

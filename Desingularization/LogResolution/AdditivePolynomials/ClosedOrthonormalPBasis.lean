@@ -13,7 +13,7 @@ variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {K P : Type u} [Field K
   (hT3 : ∀ x : Y.KKj, (x : P) ∈ Y.Kj → Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (Y.tayj x))
 include hT1 hT2 hT3
 
-omit [Fact (Nat.Prime p)] [CompleteSpace P] [CharP P p] hT1 hT2 hT3 Y η t in
+omit [Fact (Nat.Prime p)] [CompleteSpace P] [CharP P p] hT1 hT2 hT3 Y η t [IsUltrametricDist P] in
 lemma map_extendBaseByZero (g : P ≃+* P) (a : Fin j → P) :
     (fun i => g (extendBaseByZero hj a i)) = extendBaseByZero hj fun m => g (a m) := by
   funext i; unfold extendBaseByZero; split_ifs <;> simp

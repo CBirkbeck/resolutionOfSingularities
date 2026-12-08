@@ -77,6 +77,7 @@ theorem HasPowDenominator.mul {g : S₁} {X Y} (hX : HasPowDenominator G₀ g₀
 omit [Fact (Nat.Prime p)] in
 theorem HasPowDenominator.toFractionRingAway (g z : S₁) : HasPowDenominator G₀ g₀ g (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.AwayPullback.toFractionRingAway G₀ g₀ z) := ⟨z, 0, by simp⟩
 
+omit [Fact p.Prime] in
 theorem exists_mul_toFractionRingAway_eq_of_mul_eq (hg : ZeroSection.zeroSectionModMonomial G₀ g₀ = 1) (X : FractionRing
     (Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)))
     (x y : Localization.Away (Ideal.Quotient.mk (Ideal.span {G₀.FFn}) g₀)) (h : X * algebraMap _ _ y = algebraMap _ _ x) :

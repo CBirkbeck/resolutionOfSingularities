@@ -48,7 +48,7 @@ lemma map_taylorDeck (G : Desingularization.NonarchimedeanAnalysis.Polydisc.Gaus
     map ξ (taylorDeck G δ m) = map ξ (G.taylor (G.ψ (δ m))) - C (ξ (G.ψ (G.u m))) := by
   rw [taylorDeck, map_sub, map_C]
 
-omit [IsUltrametricDist Q] [IsUltrametricDist P] in
+omit [IsUltrametricDist Q] [IsUltrametricDist P] [Fact p.Prime] in
 lemma isBdd_and_supN_map_taylorDeck_sub_X_le (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (δ : Fin j → G.O) (ξ : G.E →+* Q) (hξ : ∀ x, ‖ξ x‖ = ‖x‖)
     {ρ : ℝ} (hdisp : ∀ m, Desingularization.NonarchimedeanAnalysis.supNorm ((δ m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - X m) ≤ ρ) (m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (map ξ (taylorDeck G δ m) - X m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (map ξ (taylorDeck G δ m) - X m) ≤ ρ := by
@@ -74,7 +74,7 @@ lemma eq_of_psi_eq (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussF
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.eq_zero_of_supNorm_eq_zero hb h1
   exact sub_eq_zero.1 (Subtype.ext (by simpa using this))
 
-omit [IsUltrametricDist Q] [IsUltrametricDist P] in
+omit [IsUltrametricDist Q] [IsUltrametricDist P] [Fact p.Prime] in
 lemma eq_of_map_taylorDeck_eq (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (ξ : G.E →+* Q) {δ δ' : Fin j → G.O}
     (h : ∀ m, map ξ (taylorDeck G δ m) = map ξ (taylorDeck G δ' m)) : δ = δ' := by
   funext m

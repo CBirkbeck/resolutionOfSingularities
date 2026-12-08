@@ -351,7 +351,7 @@ variable (h : IsPresentationLift P w J ψ lift θ) [CompleteSpace Ω] {E F' : Ty
   (ΦE : Fin P.r → E) (hΦE : ∀ l, e (ΦE l) = P.seriesValue B.subtype y l)
 include h he hψ hj hy hyE hΦE
 
-omit h he hj hy hyE hΦE J w lift θ j y yE ΦE P in
+omit h he hj hy hyE hΦE J w lift θ j y yE ΦE P [IsUltrametricDist Ω] [CompleteSpace Ω] in
 theorem apply_eval₂_eq_eval₂_subtype_of_map_eq {σ : Type*} {G' : MvPolynomial σ A} {G : MvPolynomial σ B} (hG : map ψ G' = map B.subtype G)
     (vE : σ → E) (v : σ → Ω) (hv : ∀ s, e (vE s) = v s) :
     e (eval₂ ψE vE G') = eval₂ B.subtype v G := by
@@ -368,6 +368,7 @@ theorem sumElim_liftPresentation_seriesValue_eq_comp : (Sum.elim (fun a => j (yE
   | inl a => rfl
   | inr l => exact liftPresentation_seriesValue_eq h e he ψE hψ j hj hy yE hyE ΦE hΦE l
 
+omit [CompleteSpace F'] in
 theorem liftPresentation_isSolutionAt : (liftPresentation h).IsSolutionAt (j.comp ψE) (fun a => j (yE a)) := by
   have hv : ∀ s, e (Sum.elim yE ΦE s) = Sum.elim y (P.seriesValue B.subtype y) s := fun s => by
     cases s with

@@ -75,6 +75,7 @@ theorem exists_span_lastWeightGenerators_of_mem_monomials (l : ℤ) (μ : OrbitR
   · rw [hk']
     linear_combination (-(toOrbitRing D M₀ g')) * hNU + U * e1
 
+omit [Fact p.Prime] in
 include O in
 theorem nonempty_orbitGradedQuotient : Nonempty (OrbitGradedQuotient p D M₀) :=
   ⟨{ A := OrbitRing D M₀

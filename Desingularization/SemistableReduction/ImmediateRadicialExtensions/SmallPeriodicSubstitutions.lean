@@ -50,21 +50,21 @@ omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_differenceOperator_D (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) :
     ((H.differenceOperator.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = differenceQuotient τ (constantCoeff (τ a₀)) f := coe_substDifferenceOperator_D _ _ _ _ _ _ f
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.coe_differenceOperator_D_iterate (H : IsSmallPeriodicSubstitution p τ a₀) (k : ℕ) (f : BoundedSeries j P) :
     ((H.differenceOperator.D^[k] f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = (differenceQuotient τ (constantCoeff (τ a₀)))^[k] (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   induction k generalizing f with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', H.coe_differenceOperator_D, ih]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.differenceOperator_D_algebraMap (H : IsSmallPeriodicSubstitution p τ a₀) (c : P) : H.differenceOperator.D (algebraMap P (BoundedSeries j P) c) = 0 := by
   apply Subtype.ext
   rw [H.coe_differenceOperator_D]
   show differenceQuotient τ _ (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = 0
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]; unfold differenceQuotient; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, sub_self, mul_zero]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma IsSmallPeriodicSubstitution.norm_coeff_differenceOperator_D_le (H : IsSmallPeriodicSubstitution p τ a₀) (f : BoundedSeries j P) (J : Fin j →₀ ℕ) :
     ‖coeff J ((H.differenceOperator.D f : BoundedSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   rw [H.coe_differenceOperator_D]

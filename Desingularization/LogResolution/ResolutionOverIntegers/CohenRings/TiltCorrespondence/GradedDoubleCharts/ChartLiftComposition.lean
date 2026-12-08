@@ -28,7 +28,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     loc D.C.monomial = D'.C.monomial :=
   map_prod_coord_pow_exponent D D' loc e he
 
-omit [CharP O p] [PerfectRing O p] in
+omit [CharP O p] [PerfectRing O p] [Fact p.Prime] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.boundaryMonomialAt_comp (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (e : D.C.xs ≃ D'.C.xs)
     (he : ∀ i : D.C.xs, loc (D.C.coord i.1) = D'.C.coord (e i).1 ∧ D.C.α i.1 = D'.C.α (e i).1) (τ' : D'.S →+* O) :
     boundaryMonomialAt D.C (τ'.comp loc) = boundaryMonomialAt D'.C τ' := by

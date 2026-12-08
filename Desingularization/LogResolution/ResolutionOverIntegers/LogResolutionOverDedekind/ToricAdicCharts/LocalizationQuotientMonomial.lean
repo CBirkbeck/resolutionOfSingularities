@@ -24,6 +24,7 @@ theorem monomial_ne_zero_localizationQuotient (T : ToricAdicChartPair p Q c S) (
   obtain ⟨f, -, hf⟩ := ((flatness_of_isBoundaryPrime T z h).2.1 ∅ hE q).1 (by rw [h0]; exact Ideal.zero_mem _)
   simp at hf
 
+omit [Fact p.Prime] in
 theorem localizationQuotient_monomial_eq (T : ToricAdicChartPair p Q c S) (z : Ideal S) [z.IsPrime] (q : Q) :
     letI := algebraMonoidAlgebra T.toToricFPair
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt Q (LocalizationQuotient z T.boundaryEquation) q = Ideal.Quotient.mk _ (algebraMap S (LocalizationAt z) (T.χ (Multiplicative.ofAdd q))) := by

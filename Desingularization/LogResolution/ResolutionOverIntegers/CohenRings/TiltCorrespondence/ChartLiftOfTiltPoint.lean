@@ -80,6 +80,7 @@ def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis
 
 variable {D}
 
+omit [Fact p.Prime] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_approx (s : D.S) (m : ℕ) : ∃ x, ApproximatesModPAndPow D s m x := by
   obtain ⟨x, y, h⟩ := (D.modπb m).1 s
   exact ⟨x, y, h⟩
