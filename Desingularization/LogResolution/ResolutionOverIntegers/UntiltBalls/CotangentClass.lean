@@ -65,6 +65,13 @@ theorem isRegularLocalRing_of_span_eq_maximalIdeal {m : ℕ} (x : Fin m → R) (
     apply le_of_eq; congr 2; funext i; exact cotangentClass_of_mem (hx i)
   · simp [hfr]
 
+end
+
+section
+
+variable {R : Type*} [CommRing R]
+variable [IsNoetherianRing R]
+
 omit [IsNoetherianRing R] in
 theorem isPrime_span_singleton_of_toCotangent_ne_zero [IsRegularLocalRing R] (r : R) (hr : r ∈ maximalIdeal R)
     (h0 : (maximalIdeal R).toCotangent ⟨r, hr⟩ ≠ 0) : (Ideal.span {r}).IsPrime := by
@@ -76,6 +83,13 @@ theorem isPrime_span_singleton_of_toCotangent_ne_zero [IsRegularLocalRing R] (r 
   rw [e] at hd
   exact (Ideal.Quotient.isDomain_iff_prime _).mp hd
 
+
+end
+
+section
+
+variable {R : Type*} [CommRing R] [IsLocalRing R]
+variable [IsNoetherianRing R]
 omit [IsNoetherianRing R] in
 theorem not_mem_span_singleton_of_linearIndependent_cotangent {m : ℕ} (x : Fin m → R) (hx : ∀ i, x i ∈ maximalIdeal R)
     (hli : LinearIndependent (ResidueField R) (fun i => (maximalIdeal R).toCotangent ⟨x i, hx i⟩))

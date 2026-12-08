@@ -16,7 +16,7 @@ namespace ProjectiveSpaceCharts
 open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ExistsClosedEmbeddingIntoAmbient Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ProjectiveSpaceCharts
 open MvPolynomial
 
-variable (Λ : Type u) [CommRing Λ] [IsDomain Λ] (N : ℕ)
+variable (Λ : Type u) [CommRing Λ] (N : ℕ)
 
 variable {Λ N}
 

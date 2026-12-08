@@ -33,6 +33,12 @@ theorem exists_bound_of_pow_dvd_of_ne_zero {R : Type*} [CommRing R] [IsNoetheria
 section
 variable {T : Type u} [CommRing T] [IsLocalRing T]
 
+end
+
+section
+
+variable {T : Type u} [CommRing T]
+
 theorem ne_zero_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n : ℕ} (w : Fin n → T) (hw : IsPartOfRegularSystemOfParameters T w) (a : Fin n) :
     w a ≠ 0 := by
   intro h0
@@ -45,6 +51,12 @@ theorem ne_zero_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n :
   simp only [Pi.single_eq_same] at h1
   exact (maximalIdeal.isMaximal T).ne_top ((Ideal.eq_top_iff_one _).2 h1)
 
+
+end
+
+section
+
+variable {T : Type u} [CommRing T] [IsLocalRing T]
 theorem mem_maximalIdeal_of_isPartOfRegularSystemOfParameters {n : ℕ} (w : Fin n → T) (hw : IsPartOfRegularSystemOfParameters T w) (a : Fin n) :
     w a ∈ maximalIdeal T := by
   obtain ⟨k, t, ht⟩ := hw

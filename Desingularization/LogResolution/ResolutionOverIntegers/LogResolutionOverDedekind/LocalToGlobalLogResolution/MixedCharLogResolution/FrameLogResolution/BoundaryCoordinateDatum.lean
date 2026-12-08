@@ -14,6 +14,12 @@ open Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModificatio
 section
 variable {T : Type u} [CommRing T] [IsLocalRing T]
 
+end
+
+section
+
+variable {T : Type u} [CommRing T]
+
 theorem not_dvd_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n : ℕ} (w : Fin n → T) (hw : IsPartOfRegularSystemOfParameters T w) {a b : Fin n}
     (hab : a ≠ b) : ¬ w a ∣ w b := by
   rintro ⟨d, hd⟩
@@ -30,6 +36,12 @@ theorem not_dvd_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n :
     simp [hne] at h1
   exact (maximalIdeal.isMaximal T).ne_top ((Ideal.eq_top_iff_one _).2 (by simpa using neg_mem h2))
 
+
+end
+
+section
+
+variable {T : Type u} [CommRing T] [IsLocalRing T]
 omit [IsLocalRing T] in
 theorem one_le_exponent_of_prime_dvd_unit_mul_prod {n : ℕ} (x : Fin n → T) (hpr : ∀ l, Prime (x l)) (hnd : ∀ a b, a ≠ b → ¬ x a ∣ x b)
     (e : Fin n → ℕ) (c : Tˣ) {a : Fin n} (hdvd : x a ∣ (c : T) * ∏ k, x k ^ e k) : 1 ≤ e a := by

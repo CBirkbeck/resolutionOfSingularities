@@ -21,6 +21,13 @@ section
 variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
   [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
 
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A]
+  [IsNoetherianRing A] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
+
 theorem exists_span_singleton_eq_of_radical_map_eq_span [IsRegularLocalRing B] (hFib : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasRegularLocalFibers (algebraMap A B))
     (I : Ideal A) (hI : I.radical = I) (r : B) (hrm : r ∈ maximalIdeal B)
     (hr2 : r ∉ maximalIdeal B ^ 2)
@@ -117,6 +124,13 @@ theorem exists_span_singleton_eq_of_radical_map_eq_span [IsRegularLocalRing B] (
     have hrq' : r ∣ q := (h.dvd_mul_right).mp (hc ▸ dvd_refl r)
     exact dvd_trans hrq' hqb
 
+
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
+  [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
 omit [IsNoetherianRing A] [IsNoetherianRing B] [Module.Flat A B] in
 theorem isRegularLocalRing_closedFiber_of_hasRegularLocalFibers (hFib : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasRegularLocalFibers (algebraMap A B)) :
     IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B)) := by
@@ -142,6 +156,13 @@ theorem mem_maximalIdeal_and_isPrime_of_isRegularParameterSystem {R : Type u} [C
   exact ⟨hI.1 i, IsRegularLocalRing.notMem_maximalIdeal_sq x hI.1 hli i,
     IsRegularLocalRing.isPrime_span_singleton x hI.1 hli i⟩
 
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing B]
+  [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
+
 theorem isRegularLocalRing_and_exists_isRegularParameterSystem_map [IsRegularLocalRing A] (hF : IsRegularLocalRing (B ⧸ (maximalIdeal A).map (algebraMap A B)))
     {ι : Type*} {n : ℕ} (r : Fin n → A) (hr : Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem A n r) (e : ι ↪ Fin n) :
     IsRegularLocalRing B ∧ ∃ (n' : ℕ) (r' : Fin n' → B) (e' : ι ↪ Fin n'),
@@ -159,6 +180,20 @@ theorem isRegularLocalRing_and_exists_isRegularParameterSystem_map [IsRegularLoc
   have hp := (mem_maximalIdeal_and_isPrime_of_isRegularParameterSystem hr' (Fin.castAdd d (e i))).2.2
   simp only [Fin.append_left] at hp
   exact hp.radical
+
+
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
+  [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A]
+  [IsNoetherianRing A] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
 
 theorem exists_isRegularParameterSystem_of_radical_map_eq_span [IsRegularLocalRing B] (hFib : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.HasRegularLocalFibers (algebraMap A B))
     {ι : Type*} [Fintype ι] {n' : ℕ} (r' : Fin n' → B)
@@ -214,6 +249,13 @@ theorem exists_isRegularParameterSystem_of_radical_map_eq_span [IsRegularLocalRi
     simp [Fin.castAddEmb, x]
   rw [hval, hs i]
 
+
+end
+
+section
+
+variable {A B : Type u} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
+  [IsNoetherianRing A] [IsNoetherianRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
 end
 
 section
