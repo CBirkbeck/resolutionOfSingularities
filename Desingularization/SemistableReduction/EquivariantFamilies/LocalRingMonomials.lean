@@ -35,6 +35,7 @@ include hu
 omit hu hCR in
 theorem normValuation_unitMonomial (l : Fin D.c') : normValuation Ω (D.unitMonomial l) = 1 := D.heq1 l
 
+omit hu in
 theorem inv_unitMonomial_mem_localRing (l : Fin D.c') : (D.unitMonomial l)⁻¹ ∈ C.R := C.inv_mem (unitMonomial_mem_localRing C₀ D hCR l) (normValuation_unitMonomial C₀ D l)
 
 omit hu hCR in
@@ -43,24 +44,27 @@ theorem zpow_mem_localRing {z : Ω} (hz : z ∈ C.R) (hz' : z⁻¹ ∈ C.R) (n :
   · rw [zpow_natCast]; exact pow_mem hz _
   · rw [zpow_neg, zpow_natCast, ← inv_pow]; exact pow_mem hz' _
 
+omit hu in
 theorem prod_unitMonomial_zpow_mem_localRing (E : Fin D.c' → ℤ) : (∏ l, D.unitMonomial l ^ E l) ∈ C.R :=
-  prod_mem fun l _ => zpow_mem_localRing (unitMonomial_mem_localRing C₀ D hCR l) (inv_unitMonomial_mem_localRing C₀ D hu hCR l) _
+  prod_mem fun l _ => zpow_mem_localRing (unitMonomial_mem_localRing C₀ D hCR l) (inv_unitMonomial_mem_localRing C₀ D hCR l) _
 
+omit hu hCR in
 theorem normValuation_prod_unitMonomial_zpow (E : Fin D.c' → ℤ) : normValuation Ω (∏ l, D.unitMonomial l ^ E l) = 1 := by
   rw [map_prod]; exact Finset.prod_eq_one fun l _ => by rw [map_zpow₀, normValuation_unitMonomial C₀ D l, one_zpow]
 
+omit hu in
 theorem prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg (A : Fin D.r' → ℤ) (E : Fin D.c' → ℤ) (hA : ∀ j, 0 ≤ A j) :
     (∏ j, D.shiftedSmallMonomial j ^ A j) * ∏ l, D.unitMonomial l ^ E l ∈ C.R := by
-  refine mul_mem (prod_mem fun j _ => ?_) (prod_unitMonomial_zpow_mem_localRing C₀ D hu hCR E)
+  refine mul_mem (prod_mem fun j _ => ?_) (prod_unitMonomial_zpow_mem_localRing C₀ D hCR E)
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le (hA j)
   rw [hn, zpow_natCast]; exact pow_mem (shiftedSmallMonomial_mem_localRing C₀ D hCR j) _
 
 theorem laurentMonomial_mem_localRing_of_basis_repr_nonneg (γ : Fin C₀.r ⊕ Fin jT → ℤ) (hγ : ∀ j, 0 ≤ D.b.repr γ (Sum.inl j)) :
     laurentMonomial (Sum.elim C₀.x T) γ ∈ C.R := by
-  rw [D.laurentMonomial_eq_shiftedSmallMonomial_mul_unitMonomial hu γ]; exact prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hu hCR _ _ hγ
+  rw [D.laurentMonomial_eq_shiftedSmallMonomial_mul_unitMonomial hu γ]; exact prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hCR _ _ hγ
 
 theorem monomialCoordinates_mem_localRing (i : Fin C₀.r) : C₀.x i ∈ C.R := by
-  rw [D.coord_eq_shiftedSmallMonomial_mul_unitMonomial hu i]; exact prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hu hCR _ _ fun j => (D.hpos i j).le
+  rw [D.coord_eq_shiftedSmallMonomial_mul_unitMonomial hu i]; exact prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hCR _ _ fun j => (D.hpos i j).le
 
 variable (hxy : C.HasParameters D.shiftedSmallMonomial C₀.y)
 include hxy
@@ -79,7 +83,7 @@ theorem isMonomial_mul_laurentMonomial (e : Ω) (he : e ∈ C.R) (he1 : normValu
     C.IsMonomial (e * laurentMonomial (Sum.elim C₀.x T) γ) := by
   rw [D.laurentMonomial_eq_shiftedSmallMonomial_mul_unitMonomial hu γ]
   refine (C.isMonomial_of_valuation_eq_one he he1).mul (MonomialChart.IsMonomial.mul (MonomialChart.IsMonomial.prod _ fun j _ =>
-    (isMonomial_shiftedSmallMonomial C₀ D hxy j).zpow _) (C.isMonomial_of_valuation_eq_one (prod_unitMonomial_zpow_mem_localRing C₀ D hu hCR _) (normValuation_prod_unitMonomial_zpow C₀ D hu hCR _)))
+    (isMonomial_shiftedSmallMonomial C₀ D hxy j).zpow _) (C.isMonomial_of_valuation_eq_one (prod_unitMonomial_zpow_mem_localRing C₀ D hCR _) (normValuation_prod_unitMonomial_zpow C₀ D _)))
 
 omit hu hCR in
 theorem prod_monomialCoordinates_eq_prod_shiftedSmallMonomial : ∏ i, C.x i = ∏ j, D.shiftedSmallMonomial j := by
@@ -113,7 +117,7 @@ theorem isAdaptedMonomial_mul_laurentMonomial (e : Ω) (he : e ∈ C.R) (he1 : n
         exact Finset.prod_congr rfl fun j _ => by rw [zpow_sub_one₀ (hx0 j), div_eq_mul_inv]
       rw [this]; ring
     rw [e1]
-    exact mul_mem he (prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hu hCR _ _ fun j => by have := hS h1 j; omega)
+    exact mul_mem he (prod_zpow_mul_prod_zpow_mem_localRing_of_nonneg C₀ D hCR _ _ fun j => by have := hS h1 j; omega)
 
 end
 

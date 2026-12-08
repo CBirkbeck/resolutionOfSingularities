@@ -21,7 +21,7 @@ theorem sub_mem_span_of_isUnitIn_unitMonomial_sub (hM : ToricChartMonomialProper
     (T : SubalgebraToricChart p A Q e α) {R : Subalgebra Λ K} (hR : R ∈ spec A) {q q₀ : Fin r → ℤ} (hq : q ∈ Q) (hq₀ : q₀ ∈ Q)
     (hu : IsUnitIn R (unitMonomial e (q - q₀))) :
     q - q₀ ∈ Submodule.span ℤ {x | x ∈ Q ∧ IsUnitIn R (unitMonomial e x)} := by
-  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec hM hB hpu T hR hq
+  have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => unitMonomial_mem_of_mem_spec T hR hq
   have hF := isFace_setOf_isUnitIn_unitMonomial R e Q hQR
   obtain ⟨-, -, -, hd, -⟩ := hM p κd redd eed md sbd td phd hB K A Q e α hpu T R hR
   have step : ∀ a b : Fin r → ℤ, a ∈ Q → b ∈ Q → IsUnitIn R (unitMonomial e (a - b)) →

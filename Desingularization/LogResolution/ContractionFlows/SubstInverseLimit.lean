@@ -74,7 +74,7 @@ lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   have h2 := hu _ h (by simp)
   simp [Finsupp.degree_single] at h2
 
-omit [Fintype σ] in
+omit [Fintype σ] hu0 in
 lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInverseLimit i u) = 1 := by
   rw [coeff_substInverseLimit, Finsupp.degree_single]
   simp only [substInverseIterate]

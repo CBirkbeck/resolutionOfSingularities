@@ -119,7 +119,7 @@ theorem exists_coordinate_change_pow_eq_subst (rt : P → P) (hrt : ∀ x, rt x 
     charP_of_injective_algebraMap (algebraMap P (MvPowerSeries σ P)).injective p
   refine ⟨c, C (rt κ) * X i + subst (substPowVariable i p) (subst c (pthRootCoeffSeries p rt f)),
     fun m => ⟨hc1 m, hc0 m⟩, ?_, ?_, ?_, ?_⟩
-  · rw [hcd, det_linearCoeff_updateVariable i (substInverseLimit i u) (coeff_single_one_substInverseLimit hu0 hu), norm_one]
+  · rw [hcd, det_linearCoeff_updateVariable i (substInverseLimit i u) (coeff_single_one_substInverseLimit hu), norm_one]
   · refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
       (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := max 1 B) ?_)
     exact norm_coeff_subst_le hφ0 hφ1 (le_trans zero_le_one (le_max_left _ _))
