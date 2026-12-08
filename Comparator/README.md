@@ -1,7 +1,9 @@
 # Resolution of singularities comparator
 
 Run the comparator from the repository root with the pinned Lean toolchain and
-`bubblewrap` installed.
+`bubblewrap` installed. Lake supplies the comparator command; this directory
+supplies the project-specific statements and proofs. It uses the repository's
+root `lean-toolchain` and `lakefile.toml`, with no separate Lake project.
 
 ```sh
 lake exe cache get
@@ -33,15 +35,11 @@ Its Apache 2.0 header is preserved; the upstream licence is included in
 [`LICENSE`](LICENSE). This licence applies to the copied comparison material,
 not to the anonymous resolution archive elsewhere in this repository.
 
-The original comparison is an independent Lake project pinned to Lean 4.33.1.
-It proves `resolution_of_singularities_of_resolutionOverPerfectField` and
+The historical comparison proves
+`resolution_of_singularities_of_resolutionOverPerfectField` and
 `resolution_of_singularities_of_resolutionOverInfinitePerfectField`, the
 implications from resolution over the regular locus to `Scheme.HasResolution`.
-To build and audit that reference, run the following commands from this directory.
-
-```sh
-lake update
-lake exe cache get
-lake build
-lake env lean ReferenceAudit.lean
-```
+`ResolutionComparison.lean` and `ReferenceAudit.lean` are retained as historical
+reference material; they are not targets of the root comparator configuration.
+To reproduce the old standalone comparison with Lean 4.33.1, use the pinned
+upstream repository linked above.
