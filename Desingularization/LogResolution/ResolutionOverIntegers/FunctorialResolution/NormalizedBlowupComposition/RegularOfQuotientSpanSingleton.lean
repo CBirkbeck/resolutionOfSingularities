@@ -78,9 +78,9 @@ theorem isRegularLocalRing_of_quotient_span_singleton {B : Type*} [CommRing B] [
     exact_mod_cast hle1
   refine ⟨hregB, fun ht2 => ?_⟩
   have hle : maximalIdeal B ≤ Ideal.span (s' : Set B) := by
-    apply Submodule.le_of_le_smul_of_le_jacobson_bot (maximalIdeal B).fg_of_isNoetherianRing
+    apply Submodule.le_of_le_smul_of_le_jacobson (maximalIdeal B).fg_of_isNoetherianRing
       (I := maximalIdeal B)
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+    · rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
     · rw [smul_eq_mul, ← pow_two]
       conv_lhs => rw [hmeq]
       exact sup_le_sup_left (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr ht2)) _

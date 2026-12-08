@@ -657,10 +657,10 @@ theorem isPBasis_of_jacobianAt_det_ne_zero (p : ℕ) [Fact p.Prime] [CharP k p] 
     let Dc : Derivation ℤ K K := ∑ j, c j • d j
     have hDc : ∀ x, Dc x = ∑ j, c j * d j x := by
       intro x
-      have := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := ℤ) (A := K) (M := K)) (fun j => c j • d j)
+      have := congrFun (map_sum (FunLike.coeAddMonoidHom (Derivation ℤ K K) K K) (fun j => c j • d j)
         Finset.univ) x
-      simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply] at this
-      rw [this]; exact Finset.sum_congr rfl fun j _ => by rw [Derivation.smul_apply, smul_eq_mul]
+      simp only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply] at this
+      rw [this]; exact Finset.sum_congr rfl fun j _ => by rw [smul_apply, smul_eq_mul]
     have hDτ : ∀ t', Dc (τ t') = 0 := by
       intro t'
       rw [hDc]

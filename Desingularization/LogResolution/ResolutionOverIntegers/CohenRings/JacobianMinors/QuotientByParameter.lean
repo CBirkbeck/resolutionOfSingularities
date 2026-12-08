@@ -18,8 +18,8 @@ theorem quotient_span_singleton_isRegularLocalRing {Q : Type u} [CommRing Q] [Is
     set L : Ideal Q := Ideal.span (z '' ((W.erase i : Finset ι) : Set ι))
     have he : maximalIdeal Q = L ⊔ Ideal.span {z i} := by rw [hm, hWi, Ideal.span_insert, sup_comm]
     have hle : maximalIdeal Q ≤ L := by
-      refine Submodule.le_of_le_smul_of_le_jacobson_bot (I := maximalIdeal Q) (IsNoetherian.noetherian _)
-        (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) ?_
+      refine Submodule.le_of_le_smul_of_le_jacobson (I := maximalIdeal Q) (IsNoetherian.noetherian _)
+        (by rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]) ?_
       conv_lhs => rw [he]
       refine sup_le_sup_left ?_ _
       rw [Ideal.span_le, Set.singleton_subset_iff, smul_eq_mul, ← pow_two]; exact hx2

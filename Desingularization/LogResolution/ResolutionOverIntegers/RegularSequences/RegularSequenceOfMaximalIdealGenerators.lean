@@ -18,10 +18,10 @@ theorem hasRegularSequenceOfLength_self_of_spanFinrank_eq : ∀ (e : ℕ) (R : T
     have hsq : ¬ maximalIdeal R ≤ maximalIdeal R ^ 2 := by
       intro hle
       have hbot : maximalIdeal R = ⊥ := by
-        refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) (maximalIdeal R)
+        refine Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) (maximalIdeal R)
           (IsNoetherian.noetherian _) ?_ ?_
         · rw [smul_eq_mul, ← pow_two]; exact hle
-        · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+        · rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
       rw [hbot, Submodule.spanFinrank_bot] at he
       omega
     obtain ⟨f, hfm, hf2⟩ := Set.not_subset.mp hsq

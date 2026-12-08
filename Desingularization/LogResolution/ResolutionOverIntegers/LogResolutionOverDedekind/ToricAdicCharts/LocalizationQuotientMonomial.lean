@@ -11,7 +11,7 @@ variable {p r c : ℕ} [Fact p.Prime] {Q : AddSubmonoid (Fin r → ℤ)} {S : Ty
 omit [Fact (Nat.Prime p)] in
 theorem isBoundaryPrime_of_isMaximal (T : ToricAdicChartPair p Q c S) (M : Ideal S) [hM : M.IsMaximal] : IsBoundaryPrime T M := by
   have : IsAdicComplete (Ideal.span {(p : S), T.uniformizerCharacter}) S := T.isAdicComplete
-  have hjac := IsAdicComplete.le_jacobson_bot (I := Ideal.span {(p : S), T.uniformizerCharacter}) (R := S)
+  have hjac := (IsAdicComplete.le_jacobson (I := Ideal.span {(p : S), T.uniformizerCharacter}) (R := S)).trans_eq Ideal.jacobson_bot.symm
   have hle : (⊥ : Ideal S).jacobson ≤ M := sInf_le ⟨bot_le, hM⟩
   exact ⟨hle (hjac (Ideal.subset_span (by simp))), hle (hjac (Ideal.subset_span (by simp)))⟩
 

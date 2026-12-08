@@ -1073,15 +1073,15 @@ lemma coeffTendsToZero_iff_mvPowerSeries_isRestricted (f : MvPowerSeries (Fin e)
 
 omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.add {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f + g) := by
-  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.add _ hf hg
+  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact hf.add hg
 omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.neg {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) : CoeffTendsToZero (-f) := by
-  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.neg _ hf
+  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact hf.neg
 omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.sub {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f - g) := by
   rw [sub_eq_add_neg]; exact hf.add hg.neg
 lemma CoeffTendsToZero.mul {f g : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (hg : CoeffTendsToZero g) : CoeffTendsToZero (f * g) := by
-  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact MvPowerSeries.isRestricted.mul _ hf hg
+  rw [coeffTendsToZero_iff_mvPowerSeries_isRestricted] at *; exact hf.mul hg
 omit [IsUltrametricDist Ω] in
 lemma CoeffTendsToZero.smul (c : Ω) {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) : CoeffTendsToZero (c • f) := by
   have := hf.const_mul ‖c‖
@@ -1472,9 +1472,9 @@ theorem coeffTendsToZero_of_finite_support {f : MvPowerSeries (Fin e) Ω} (h : {
 variable (Ω e) in
 def tateAlgebra : Subalgebra Ω (MvPowerSeries (Fin e) Ω) where
   carrier := {f | CoeffTendsToZero f}
-  mul_mem' {a b} ha hb := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted.mul _ ((coeffTendsToZero_iff_isRestricted _).1 ha) ((coeffTendsToZero_iff_isRestricted _).1 hb))
+  mul_mem' {a b} ha hb := (coeffTendsToZero_iff_isRestricted _).2 ((((coeffTendsToZero_iff_isRestricted _).1 ha)).mul ((coeffTendsToZero_iff_isRestricted _).1 hb))
   one_mem' := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted_one _)
-  add_mem' {a b} ha hb := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted.add _ ((coeffTendsToZero_iff_isRestricted _).1 ha) ((coeffTendsToZero_iff_isRestricted _).1 hb))
+  add_mem' {a b} ha hb := (coeffTendsToZero_iff_isRestricted _).2 ((((coeffTendsToZero_iff_isRestricted _).1 ha)).add ((coeffTendsToZero_iff_isRestricted _).1 hb))
   zero_mem' := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted_zero _)
   algebraMap_mem' c := by
     show CoeffTendsToZero _

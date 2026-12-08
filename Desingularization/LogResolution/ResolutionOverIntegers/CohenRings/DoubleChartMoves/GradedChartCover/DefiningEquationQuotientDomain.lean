@@ -106,10 +106,10 @@ theorem exists_var_mem_homogeneous_single [IsNoetherianRing Λ] (D : GradedChart
       have hF : D.c.C.definingEquation p ∈ Ideal.span {(p : D.c.S), ∏ i, D.c.C.τ (MvPolynomial.X i) ^ D.c.C.α i} :=
         sub_mem (Ideal.subset_span (Set.mem_insert _ _))
           (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
-      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := IsAdicComplete.le_jacobson_bot _
-        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2))
+      have hj : u' - D.B.uv a ∈ Ideal.jacobson ⊥ := Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson _
+        ((Ideal.span_singleton_le_iff_mem _).2 hF (Ideal.Quotient.eq.1 h2)))
       obtain ⟨v, hv⟩ := (D.B.uv_unit a).exists_right_inv
-      have := Ideal.mem_jacobson_bot.1 hj v
+      have := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hj) v
       rw [sub_mul, hv, sub_add_cancel] at this
       exact isUnit_of_mul_isUnit_left this
     · have h3 : (∏ i, D.c.C.coord i ^ D.B.av a i) ∈ D.𝒢.𝒜 (∑ i, D.B.av a i • D.𝒢.wt i) :=

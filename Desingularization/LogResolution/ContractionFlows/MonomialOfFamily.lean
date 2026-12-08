@@ -251,15 +251,15 @@ lemma coeffTendstoZero_iff_isRestricted (f : PowerSeries P) : CoeffTendstoZero f
   rw [PowerSeries.isRestricted_iff']; simp [CoeffTendstoZero]
 
 lemma coeffTendstoZero_mul {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f * g) := by
-  rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.mul 1 hf hg
+  rw [coeffTendstoZero_iff_isRestricted] at *; exact hf.mul hg
 
 omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_add {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f + g) := by
-  rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.add 1 hf hg
+  rw [coeffTendstoZero_iff_isRestricted] at *; exact hf.add hg
 
 omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_neg {f : PowerSeries P} (hf : CoeffTendstoZero f) : CoeffTendstoZero (-f) := by
-  rw [coeffTendstoZero_iff_isRestricted] at *; exact PowerSeries.isRestricted.neg 1 hf
+  rw [coeffTendstoZero_iff_isRestricted] at *; exact hf.neg
 
 omit [IsUltrametricDist P] in
 lemma coeffTendstoZero_sub {f g : PowerSeries P} (hf : CoeffTendstoZero f) (hg : CoeffTendstoZero g) : CoeffTendstoZero (f - g) := by

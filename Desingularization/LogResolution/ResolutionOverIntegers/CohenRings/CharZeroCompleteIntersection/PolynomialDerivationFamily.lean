@@ -15,7 +15,7 @@ noncomputable def polynomialDerFamily {ι : Type} (d : ι → IntDerivation R) :
 
 theorem map_mk_eq_zero_iff (q : Ideal R) (z : R[X]) :
     z.map (Ideal.Quotient.mk q) = 0 ↔ ∀ n, z.coeff n ∈ q := by
-  rw [Polynomial.ext_iff]
+  rw [AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
   simp [coeff_map, Ideal.Quotient.eq_zero_iff_mem]
 
 theorem mem_of_coeff_mem_comap_C (Q : Ideal R[X]) (z : R[X]) (hz : ∀ n, z.coeff n ∈ Q.comap C) : z ∈ Q := by

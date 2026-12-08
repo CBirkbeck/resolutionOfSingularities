@@ -100,7 +100,7 @@ theorem exists_toricAdicChart_of_adicComplete_lift {Λ K : Type u} [CommRing Λ]
   have hψt : ψ t = fInCompletion := by rw [ht, hψmk, hFα]
   have : IsNoetherianRing S := T0.noeth
   have hjac : Ideal.span {t} ≤ Ideal.jacobson ⊥ := by
-    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_jacobson_bot]
+    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.jacobson_bot, Ring.mem_jacobson_iff]
     intro yq
     obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective yq
     have hj := IsAdicComplete.le_jacobson (I := Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)})

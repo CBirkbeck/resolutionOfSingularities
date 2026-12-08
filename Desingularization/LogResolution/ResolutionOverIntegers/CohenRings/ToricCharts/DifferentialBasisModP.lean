@@ -26,7 +26,7 @@ theorem isUnit_of_isUnit_quotientMk_of_le_jacobson {I : Ideal S} (hI : I ≤ (�
   obtain ⟨b, hb⟩ := ha.exists_right_inv
   obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
   rw [← map_mul, ← (Ideal.Quotient.mk I).map_one, Ideal.Quotient.eq] at hb
-  exact isUnit_of_mul_isUnit_left (Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hI hb))
+  exact isUnit_of_mul_isUnit_left (Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hI hb)))
 
 theorem map_mem_jacobson_bot_of_surjective {T : Type*} [CommRing T] (f : S →+* T) (hf : Function.Surjective f) (x : S)
     (hx : x ∈ (⊥ : Ideal S).jacobson) : f x ∈ (⊥ : Ideal T).jacobson := by

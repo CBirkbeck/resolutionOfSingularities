@@ -267,8 +267,8 @@ theorem isDomain_of_spanFinrank_maximalIdeal_eq : ∀ (d : ℕ) (S : Type*) [Com
       have ha : a ∈ p := (hpp.mem_or_mem hy).resolve_right (hxp p hpm)
       rw [mul_comm]
       exact Submodule.smul_mem_smul hxm ha
-    have hbot : p = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal S) p
-      p.fg_of_isNoetherianRing hle (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top])
+    have hbot : p = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal S) p
+      p.fg_of_isNoetherianRing hle (by rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top])
     apply isDomain_of_bot_isPrime
     rw [← hbot]; exact hpp
 

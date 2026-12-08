@@ -68,7 +68,7 @@ theorem definingEquation_mem_completionIdeal (C : StrictLogChart p n S) : C.defi
     (Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
 
 theorem completionIdeal_le_jacobson_bot (C : StrictLogChart p n S) : C.completionIdeal ≤ (⊥ : Ideal S).jacobson :=
-  (isAdicComplete_completionIdeal C).le_jacobson_bot
+  (isAdicComplete_completionIdeal C).le_jacobson.trans_eq Ideal.jacobson_bot.symm
 
 theorem formalEtaleTarget_completionIdeal_definingEquation (C : StrictLogChart p n S) : FormalEtaleTarget p C.completionIdeal (Ideal.span {C.definingEquation p}) := by
   have := C.noeth

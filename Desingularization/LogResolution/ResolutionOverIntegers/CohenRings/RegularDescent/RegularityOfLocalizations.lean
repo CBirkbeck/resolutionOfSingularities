@@ -173,7 +173,7 @@ theorem isRegularLocalRing_atPrime_of_natCast_mem (hK : KunzRegularity.{w} p) (C
 omit [Fact (Nat.Prime p)] in
 theorem natCast_mem_of_isMaximal (C : StrictLogChart p n S) (M : Ideal S) [hM : M.IsMaximal] : (p : S) ∈ M := by
   have := C.complete
-  have h := IsAdicComplete.le_jacobson_bot (I := Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) (R := S)
+  have h := (IsAdicComplete.le_jacobson (I := Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) (R := S)).trans_eq Ideal.jacobson_bot.symm
   have hp : (p : S) ∈ (⊥ : Ideal S).jacobson := h (Ideal.subset_span (Set.mem_insert _ _))
   exact (sInf_le (⟨bot_le, hM⟩ : (⊥ : Ideal S) ≤ M ∧ M.IsMaximal) : (⊥ : Ideal S).jacobson ≤ M) hp
 

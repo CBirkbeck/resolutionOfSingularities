@@ -129,7 +129,7 @@ theorem gaussNorm_eq_zero_iff (hρ : 0 < ρ) (P : (w.R)[X]) : gaussNormResidue w
 
 theorem exists_toFun_coeff_ne_zero_of_gaussNorm_ne_zero (hρ : 0 < ρ) {P : (w.R)[X]} (h : gaussNormResidue w ρ P ≠ 0) : ∃ i, w.v (P.coeff i : K) ≠ 0 := by
   rw [Ne, gaussNorm_eq_zero_iff hρ] at h
-  obtain ⟨i, hi⟩ := Polynomial.ext_iff.not.1 h |> not_forall.1
+  obtain ⟨i, hi⟩ := (AddMonoidAlgebra.ext_iff.trans Finsupp.ext_iff).not.1 h |> not_forall.1
   refine ⟨i, fun h0 => hi ?_⟩
   rw [Polynomial.coeff_map, Polynomial.coeff_zero, IsLocalRing.residue_eq_zero_iff]
   exact (toFun_eq_zero_iff w _).1 h0

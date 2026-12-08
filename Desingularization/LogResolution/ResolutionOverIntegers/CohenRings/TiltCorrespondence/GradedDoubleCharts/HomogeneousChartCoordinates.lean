@@ -89,7 +89,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     exact Ideal.sub_mem _ (Ideal.subset_span (by simp)) (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
   have hjac : zc.C.definingEquation p ∈ (⊥ : Ideal zc.S).jacobson := by
     have : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
-    exact IsAdicComplete.le_jacobson_bot zc.C.completionIdeal hFFcc
+    exact Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson zc.C.completionIdeal hFFcc)
   have hSunit : ∀ (a : zc.A) (s : zc.S), IsUnit a → zc.fch.ι a = Ideal.Quotient.mk _ s → IsUnit s := by
     intro a s ha hs
     have hu : IsUnit (Ideal.Quotient.mk (Ideal.span {zc.C.definingEquation p}) s) := by rw [← hs]; exact ha.map _

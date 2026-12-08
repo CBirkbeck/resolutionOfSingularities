@@ -60,13 +60,13 @@ theorem eq_bot_or_eq_span_singleton_of_isPrime_le {S : Type u} [CommRing S] [IsL
   by_cases hzQ : z ∈ Q
   · exact Or.inr (le_antisymm hle ((Ideal.span_singleton_le_iff_mem _).2 hzQ))
   · left
-    refine Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (Ideal.span {z}) Q (IsNoetherian.noetherian Q) ?_ ?_
+    refine Submodule.eq_bot_of_le_smul_of_le_jacobson (Ideal.span {z}) Q (IsNoetherian.noetherian Q) ?_ ?_
     · intro a ha
       obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 (hle ha)
       have hb : b ∈ Q := (hQ.mem_or_mem ha).resolve_right hzQ
       rw [mul_comm, smul_eq_mul]
       exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self z) hb
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top, Ideal.span_singleton_le_iff_mem]
+    · rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top, Ideal.span_singleton_le_iff_mem]
       exact (mem_maximalIdeal z).2 hz
 
 theorem exists_map_eq_span_singleton_of_uniqueFactorizationMonoid {A R S : Type u} [CommRing A] [CommRing R] [CommRing S] [Algebra A R] [Algebra A S] (p q : Ideal A) [p.IsPrime]

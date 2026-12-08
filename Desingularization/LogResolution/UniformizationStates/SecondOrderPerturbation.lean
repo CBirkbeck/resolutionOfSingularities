@@ -14,10 +14,8 @@ noncomputable def derivation : Derivation P (Desingularization.NonarchimedeanAna
 
 omit [IsUltrametricDist P] in
 lemma derivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : derivation τ π f = ∑ c, derivCoeff τ π c * MvPowerSeries.pderiv (R := P) c f := by
-  have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
-    (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
-  simp only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply, smul_apply,
-    smul_eq_mul] at h
+  have h := congrFun (map_sum (FunLike.coeAddMonoidHom (Derivation P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => derivCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
+  simp only [Finset.sum_apply] at h
   exact h
 
 omit [IsUltrametricDist P] in

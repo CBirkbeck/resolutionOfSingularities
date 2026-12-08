@@ -22,8 +22,8 @@ theorem eq_span_singleton_of_le_of_ne_bot [IsNoetherianRing T] {P : Ideal T} (hP
     have hb : b ∈ P := (hP.mem_or_mem ha).resolve_right hxP
     rw [mul_comm]
     exact Submodule.smul_mem_smul hxm hb
-  exact hP0 (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal T) P (IsNoetherian.noetherian P) key
-    (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]))
+  exact hP0 (Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal T) P (IsNoetherian.noetherian P) key
+    (by rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]))
 
 omit [IsLocalRing T] in
 theorem prod_mem_radical_span_unit_mul_prod_pow {r : ℕ} (e : Fin r → T) (c : Tˣ) (na : Fin r → ℕ) (s : Finset (Fin r))

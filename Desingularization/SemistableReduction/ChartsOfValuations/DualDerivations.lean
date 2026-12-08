@@ -315,7 +315,7 @@ theorem dualDerivationsExistUnique_of_monicStandardPresentation {k Ω : Type u} 
   · intro D τ hτ f
     have hsum : ∀ x, (∑ i, (D (τ i) / C.logNormalizer i) • d i) x = ∑ i, D (τ i) / C.logNormalizer i * d i x := by
       intro x
-      show (Derivation.coeFnAddMonoidHom (∑ i, (D (τ i) / C.logNormalizer i) • d i)) x = _
+      show (FunLike.coeAddMonoidHom _ _ _ (∑ i, (D (τ i) / C.logNormalizer i) • d i)) x = _
       rw [map_sum, Finset.sum_apply]
       rfl
     have hz := derivation_eq_zero_of_isSeparable_of_generators hK1 hsep (D - ∑ i, (D (τ i) / C.logNormalizer i) • d i) (fun j h => by

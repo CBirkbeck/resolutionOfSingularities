@@ -139,7 +139,7 @@ theorem flat_toricPolynomialRing (hL : FlatOfFlatModRegularElement.{w}) (hp : p 
     exact sub_eq_zero.mp (T.ptf _ h')
   · rw [map_natCast]
     have := T.complete
-    exact IsAdicComplete.le_jacobson_bot (Ideal.span {((p : ℕ) : S)}) (Ideal.mem_span_singleton_self _)
+    exact Ideal.jacobson_bot.ge (IsAdicComplete.le_jacobson (Ideal.span {((p : ℕ) : S)}) (Ideal.mem_span_singleton_self _))
   · obtain ⟨φ, hc, hfl⟩ := T.flat1
     exact (flat_iff_flat_quotientNatCast T p φ hc).mp hfl
 

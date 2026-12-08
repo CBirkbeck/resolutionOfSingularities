@@ -23,7 +23,7 @@ theorem residueEvalAtT_X : residueEvalAtT η ρ T₁ X = T₁ := by simp [residu
 omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
 theorem residueEvalAtT_eq_zero_iff (hT₁ : Transcendental L T₁) (g : η[X]) :
     residueEvalAtT η ρ T₁ g = 0 ↔ ∀ i, ρ (g.coeff i) = 0 := by
-  rw [residueEvalAtT_eq_aeval, ← map_zero (aeval (R := L) T₁), (transcendental_iff_injective.1 hT₁).eq_iff, Polynomial.ext_iff]
+  rw [residueEvalAtT_eq_aeval, ← map_zero (aeval (R := L) T₁), (transcendental_iff_injective.1 hT₁).eq_iff, AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
   simp [coeff_map]
 
 noncomputable def polynomialEquivSubalgebra (hT : Transcendental K T) : η[X] ≃+* polynomialSubalgebra η T :=

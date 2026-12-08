@@ -19,8 +19,8 @@ theorem span_definingEquation_eq_span_natCast (C : StrictLogChart p n S) (hg : I
     Ideal.span {C.definingEquation p} = Ideal.span {(p : S)} := by
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 (Ideal.Quotient.eq_zero_iff_mem.1 hg)
   have hx : C.monomial ∈ (⊥ : Ideal S).jacobson :=
-    @IsAdicComplete.le_jacobson_bot S _ C.completionIdeal (LogLiftAtBoundaryPoint.isAdicComplete_completionIdeal C) C.monomial
-      (show C.monomial ∈ C.completionIdeal from Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _)))
+    Ideal.jacobson_bot.ge (@IsAdicComplete.le_jacobson S _ C.completionIdeal (LogLiftAtBoundaryPoint.isAdicComplete_completionIdeal C) C.monomial
+      (show C.monomial ∈ C.completionIdeal from Ideal.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
   have hu : IsUnit (C.monomial * a + 1) := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hx) a
   have hFF : C.definingEquation p = (p : S) - C.monomial * C.g := rfl
   have hp : (p : S) = C.definingEquation p * (C.monomial * a + 1) := by linear_combination -hFF - C.monomial * ha
