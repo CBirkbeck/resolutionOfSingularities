@@ -10,6 +10,12 @@ lake exe cache get
 lake comparator --config comparator.json
 ```
 
+To check the same proofs with the external kernels bundled with Lean as well, run
+
+```sh
+lake comparator --config comparator.json --paranoid
+```
+
 The configuration checks both of these theorems.
 
 - `AlgebraicGeometry.resolution_of_singularities` is the positive-characteristic

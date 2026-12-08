@@ -11,12 +11,13 @@ This repository preserves the supplied Lean sources. It is a mirror for inspecti
 | Result | Statement | Proof |
 | --- | --- | --- |
 | Resolution over perfect fields of positive characteristic | [`Desingularization.ResolutionOverPerfectField`](Desingularization/ResolutionOverPerfectFields.lean#L14) | [`Desingularization.resolutionOverPerfectField`](Desingularization/SemistableReduction/LocalRefinement/ResolutionOverPerfectFields.lean#L134) |
+| Resolution of reduced separated schemes of finite type over the integers | [`Desingularization.ResolutionInt`](Desingularization/Statements.lean#L197) | [`Desingularization.resolutionInt`](Desingularization/LogResolution/ResolutionOverIntegers/ResolutionInt.lean) |
 | Characteristic-zero resolution | [`Hironaka.WeakResolutionOfSingularitiesCharZero`](ResolutionCharZero/StatementExtra.lean#L156) | [`Hironaka.weakResolutionOfSingularitiesCharZero_holds`](ResolutionCharZero/MainTheorem.lean#L80) |
 | Strong characteristic-zero resolution, with the stated relative-dimension functoriality | [`Hironaka.StrongResolutionOfSingularitiesCharZeroRelDim`](ResolutionCharZero/StatementExtra.lean#L152) | [`Hironaka.strongResolutionOfSingularitiesCharZeroRelDim_holds`](ResolutionCharZero/MainTheorem.lean#L70) |
 
 The positive-characteristic statement has no dimension bound and no infinite-field hypothesis. It supplies a proper map from an integral scheme with regular stalks, which is an isomorphism over the entire regular locus of the original scheme.
 
-[`Verification/FormalConjecturesResolution.lean`](Verification/FormalConjecturesResolution.lean) proves the positive-characteristic conjecture `resolution_of_singularities` in [Formal Conjectures at revision e1528c8](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean) with no hypotheses. It restates `Scheme.HasResolution` verbatim, so it adds no dependency and imports no conjectural proofs. It uses only `Desingularization.resolutionOverPerfectField` and the source lemma `formallySmooth_localization_of_regular`. With the source build complete, `lake env lean Verification/FormalConjecturesResolution.lean` compiles it and reports only `propext`, `Classical.choice`, and `Quot.sound`. It replaces the earlier adapter `Verification/ResolutionComparison.lean`, which took both inputs as explicit hypotheses.
+[`Verification/FormalConjecturesResolution.lean`](Verification/FormalConjecturesResolution.lean) proves the positive-characteristic conjecture `resolution_of_singularities` in [Formal Conjectures at revision e1528c8](https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/ResolutionOfSingularities.lean). The proof uses `Desingularization.resolutionOverPerfectField` and `formallySmooth_localization_of_regular`. It shares the definition of `Scheme.HasResolution` with the comparator in [Comparator/Statements.lean](Comparator/Statements.lean). With the source build complete, `lake env lean Verification/FormalConjecturesResolution.lean` compiles the proof and reports its axioms. The earlier adapter `Verification/ResolutionComparison.lean` took both inputs as explicit hypotheses.
 
 The [Comparator](Comparator/README.md) checks two challenges against the archive
 with `lake comparator` from the repository root. They are the Formal Conjectures
@@ -29,9 +30,8 @@ The eight `Resolution_partNof8.tar.gz` archives were downloaded from the announc
 
 ## Build
 
-- Lean: `leanprover/lean4:v4.36.0`
-- Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (v4.36.0)
-- Other dependencies: pinned in `lake-manifest.json`.
+Elan reads the Lean version from [lean-toolchain](lean-toolchain).
+Lake records the exact Mathlib revision and other dependency pins in [lake-manifest.json](lake-manifest.json).
 
 With Elan installed, run:
 
