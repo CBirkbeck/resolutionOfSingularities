@@ -62,6 +62,7 @@ theorem isCompact_normalizedSeminorms {S : Set K} (hS : S.Finite) : IsCompact (N
   intro v hv a _
   exact ⟨hv.1.nonneg a, hv.1.le_one a⟩
 
+omit [FaithfulSMul k K] in
 theorem toPoint_toFun_eq_evalOrZero {v : A → ℝ} (hv : IsBoundedNonarchAbsValue v) {t : K} (ht : t ∈ A) : (toPoint hv).v t = evalOrZero v t := by
   rw [evalOrZero_of_mem v ht]; exact toPoint_toFun_coe hv ⟨t, ht⟩
 

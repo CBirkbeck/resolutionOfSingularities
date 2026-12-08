@@ -183,6 +183,7 @@ theorem dominates_top_map_top {K K' : Type u} [Field K] [Algebra k K] [Field K']
   rintro rfl
   simp at h0
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundSpace_isOpenIn_and_isCoveredByGradedCharts (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (hcube : IsCubeOneVariable A B i T N) {s H a b c : IdealSheaf k A.K}
     {V : BirationalSpace k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) :
     IsOpenIn (roundSpace A B i T s V a b c M) (normalizedBlowup B.space (roundIdeal A B i T s a b c M)) ∧

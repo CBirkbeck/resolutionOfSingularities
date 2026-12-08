@@ -69,6 +69,7 @@ universe u
 section
 variable {k K' : Type u} [CommRing k] [Field K'] [Algebra k K'] [FaithfulSMul k K']
 
+omit [FaithfulSMul k K'] in
 theorem isRadiusTorsorChartData_one {j : ℕ} {G : TorusGrading k K' j} {V' : PointSpace k K'} {N D : IdealSheaf k K'} {A : Subalgebra k K'}
     {m₁ m₂ : K'} (h : IsRadiusTorsorChartData G V' N D A m₁ m₂) (h1 : ∀ R ∈ V', (1 : K') ∈ D R) : IsRadiusTorsorChartData G V' N D A m₁ 1 := by
   obtain ⟨hc, hi, hs, h₁, h₂, hd₁, -, hg⟩ := h

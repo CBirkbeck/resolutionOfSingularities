@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.LogResolution.FFiniteCharPos 
 section
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N : ℕ}
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem gaussNorm_expansion_le_idealNorm_roundIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (FC : FamilyHypotheses k) (hcube : IsCubeOneVariable A B i T N)
     {s H a b c : IdealSheaf k A.K} {V : BirationalSpace k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) :
     ∀ z ∈ roundSpace A B i T s V a b c M, ∀ y ∈ V, Dominates z (y.map i) → ∀ p, IsBallPresentation i A.boundaryIdeal y ![T] T p →

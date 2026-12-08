@@ -23,6 +23,7 @@ theorem exists_isAffineOpen_mem (x : S) : ∃ U : S.Opens, IsAffineOpen U ∧ x 
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   exact ⟨V, hV, hxV⟩
 
+omit [FaithfulSMul k K] in
 theorem exists_finite_generators_sectionsImage (J : IdealSheaf k K) (hV : IsNormalVariety M.pointSpace) (hJ : IsCoherentIdeal M.pointSpace J) {U : S.Opens} (hU : IsAffineOpen U)
     (hη : genericPoint S ∈ U) : ∃ T : Set K, T.Finite ∧ T ⊆ sectionsImage M U hη ∧ (∃ f ∈ T, f ≠ 0) ∧
       ∀ x ∈ U, J (M.point x) = spanIn (M.point x) T := by

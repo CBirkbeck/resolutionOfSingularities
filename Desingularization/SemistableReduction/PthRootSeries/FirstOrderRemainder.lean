@@ -196,6 +196,7 @@ omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma monomial_eq_smul_monomial_one (I : σ →₀ ℕ) (c : P) : monomial I c = c • monomial I (1 : P) := by
   rw [← LinearMap.map_smul, smul_eq_mul, mul_one]
 
+omit [IsUltrametricDist P] in
 lemma coeff_firstOrderRemainder_eq_coeff_sum (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (G : MvPowerSeries σ P) (d : ℕ) :
     PowerSeries.coeff d (firstOrderRemainder X Y G) =
       PowerSeries.coeff d (∑ I ∈ multiIndicesDegreeLe σ d, coeff I G • firstOrderRemainder X Y (monomial I (1 : P))) := by
@@ -231,6 +232,7 @@ lemma weightedCoeffBound_firstOrderRemainder {r δ C : ℝ} (hr : 0 < r) (hδ : 
   exact (weightedCoeffBound_mul hr (norm_nonneg _) (by positivity) (weightedCoeffBound_C (r := r) _)
     (weightedCoeffBound_subst_monomial_terms hr hδ hδ1 hX0 hY0 hX hY I).2.2.2).mono (mul_le_mul_of_nonneg_right (hG I) (by positivity))
 
+omit [IsUltrametricDist P] in
 lemma orderAtLeast_firstOrderRemainder {k : ℕ} (hX0 : ConstantCoeffsZero X) (hY0 : ConstantCoeffsZero Y) (hY : ∀ l, OrderAtLeast k (Y l)) (G : MvPowerSeries σ P) :
     OrderAtLeast (2 * k) (firstOrderRemainder X Y G) := by
   intro d hd
@@ -270,6 +272,7 @@ lemma coeff_linearTerm_of_le {k : ℕ} {Z : σ → PowerSeries P} (hX0 : Constan
         rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
         rw [hZ l x.2 (by omega), mul_zero]
 
+omit [IsUltrametricDist P] in
 lemma coeff_subst_add_sub_subst_eq_sum {k : ℕ} (hk : 1 ≤ k) {Z : σ → PowerSeries P} (hX0 : ConstantCoeffsZero X) (hZ0 : ConstantCoeffsZero Z)
     (hZ : ∀ l, OrderAtLeast k (Z l)) (G : MvPowerSeries σ P) :
     OrderAtLeast k (subst (X + Z) G - subst X G) ∧
@@ -282,6 +285,7 @@ lemma coeff_subst_add_sub_subst_eq_sum {k : ℕ} (hk : 1 ≤ k) {Z : σ → Powe
   · rw [e, map_add, hL j hj.le, ite_eq_right hj.ne, hT j (by omega), add_zero]
   · rw [e, map_add, hL k le_rfl, ite_eq_left rfl, hT k (by omega), add_zero]
 
+omit [IsUltrametricDist P] in
 theorem eq_of_subst_eq_of_det_ne_zero {β : σ → MvPowerSeries σ P}
     (hdet : (Matrix.of fun m l => coeff (Finsupp.single l 1) (β m)).det ≠ 0) {X' : σ → PowerSeries P}
     (hX0 : ConstantCoeffsZero X) (hX'0 : ConstantCoeffsZero X') (h : ∀ m, subst X (β m) = subst X' (β m)) : X = X' := by

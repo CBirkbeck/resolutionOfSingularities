@@ -86,6 +86,7 @@ omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) : constantCoeff (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold UniversalPolydiscs.artinSchreierSubst; split_ifs <;> simp [hp.out.ne_zero]
 
+omit [IsUltrametricDist P] in
 lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     taylor (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + artinSchreierSubstSeries p a π b := by
   have := charP_iteratedPowerSeries (j := j) (P := P) (p := p)

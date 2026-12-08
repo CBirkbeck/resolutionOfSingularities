@@ -104,6 +104,7 @@ theorem isLogBlowupPoint_of_isGeneratedByMonomials (C : OrderCalculus k) {j : �
     (hd : Dominates S R) {T : Set K} (hT : IsGeneratedByMonomials F.X F.π s' R T) : IsLogBlowupPoint (pullback F.X F.π) R S :=
   C.lb.mono hs hs' hw hR hS hd hT.1 (by rw [hT.2, integralClosureIdeal_spanIn])
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem map_mem_monomials_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {j j' : ℕ} {F : TorusVarietyWithBoundary k K j} {F' : TorusVarietyWithBoundary k K' j'}
     (hpp : BoundaryIdealPrincipal F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullbackIdeal i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalSubalgebras.IsLocalSubalgebra x)
@@ -125,6 +126,7 @@ theorem map_mem_monomials_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (i 
   refine mem_monomials_of_mem_radicalIn e1 (hxS g hg.1) ((map_ne_zero_iff i i.toRingHom.injective).2 hg.2.1)
     ⟨hxS p hpxx, n, mem_spanIn_singleton_iff.2 ⟨i r, hxS r hr, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isGeneratedByMonomials_pullbackIdeal (L : CommutativeAlgebraHypotheses k) (i : K →ₐ[k] K') {j j' : ℕ} {F : TorusVarietyWithBoundary k K j} {F' : TorusVarietyWithBoundary k K' j'}
     (hpp : BoundaryIdealPrincipal F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullbackIdeal i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalSubalgebras.IsLocalSubalgebra x)

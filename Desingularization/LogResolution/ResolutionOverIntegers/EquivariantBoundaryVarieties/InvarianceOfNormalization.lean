@@ -18,11 +18,13 @@ theorem fieldTwist_sum (t : Fin j → kˣ) (s : Finset (Fin j → ℤ)) (c : (Fi
   rw [map_sum]
   exact Finset.sum_congr rfl fun l _ => fieldTwist_of_mem_piece G t (hc l)
 
+omit [FaithfulSMul k K] in
 theorem fieldTwist_mem_of_isHomogeneous {A : Subalgebra k K} (hA : G.IsHomogeneous A) (t : Fin j → kˣ) {a : K} (ha : a ∈ A) : fieldTwist G t a ∈ A := by
   obtain ⟨s, c, hc, rfl⟩ := exists_sum_piece_of_mem hA ha
   rw [fieldTwist_sum t s c fun l => (hc l).1]
   exact Subalgebra.sum_mem _ fun l _ => A.smul_mem (hc l).2 _
 
+omit [FaithfulSMul k K] in
 theorem isIntegral_fieldTwist {A : Subalgebra k K} (hA : G.IsHomogeneous A) (t : Fin j → kˣ) {x : K} (hx : IsIntegral A x) :
     IsIntegral A (fieldTwist G t x) :=
   IsIntegral.map_of_comp_eq ((fieldTwist G t).restrict A A fun _ ha => fieldTwist_mem_of_isHomogeneous hA t ha) (fieldTwist G t)

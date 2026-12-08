@@ -742,14 +742,17 @@ lemma coeff_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by simp at h; omega)]
     simp
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma coeffLastPow_polynomialEvalXLast {a : ℕ} (p : Polynomial (substSeries F₁ hS a)) (j : ℕ) :
     coeffLastPow j (polynomialEvalXLast hS hC a p : MvPowerSeries (Fin (a + 1)) Ω) = (p.coeff j : MvPowerSeries (Fin a) Ω) := by
   ext m
   rw [coeff_coeffLastPow, coeff_polynomialEvalXLast, finsuppSnoc_last, restrictCastSucc_finsuppSnoc]
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma polynomialEvalXLast_injective {a : ℕ} : Function.Injective (polynomialEvalXLast hS hC a) := fun p q h =>
   Polynomial.ext fun j => Subtype.ext (by rw [← coeffLastPow_polynomialEvalXLast hS hC p, ← coeffLastPow_polynomialEvalXLast hS hC q, h])
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma degreeLtInLastVar_polynomialEvalXLast {a D : ℕ} (p : Polynomial (substSeries F₁ hS a)) (hp : p.degree < D) :
     DegreeLtInLastVar (polynomialEvalXLast hS hC a p : MvPowerSeries (Fin (a + 1)) Ω) D := by
   intro m hm
@@ -800,6 +803,7 @@ lemma finsuppSnoc_zero {a : ℕ} (j : ℕ) : finsuppSnoc (0 : Fin a →₀ ℕ) 
   · simp
   · simp [Finsupp.single_apply, (Fin.castSucc_lt_last i).ne']
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma IsDistinguished.norm_constantCoeffRingHom_coeff_lt_one {a D : ℕ} {Pt : Polynomial (substSeries F₁ hS a)} (hd : IsDistinguished hS hC a D Pt) (j : ℕ) (hj : j < D) :
     ‖constantCoeffRingHom hS a (Pt.coeff j)‖ < 1 := by
   obtain ⟨H, hred, hreg⟩ := hd.red
@@ -826,6 +830,7 @@ lemma exists_eq_mul_add_of_isDistinguished (hDiv : WeierstrassDivisionExists F�
   simp only [rr, smul_eq_C_mul, coe_constantsRingHom]
   ring
 
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma dvd_of_polynomialEvalXLast_dvd (hDU : WeierstrassDivisionUnique F₁) {a D : ℕ} {Pt : Polynomial (substSeries F₁ hS a)} (hd : IsDistinguished hS hC a D Pt)
     (Rt : Polynomial (substSeries F₁ hS a)) (h : polynomialEvalXLast hS hC a Pt ∣ polynomialEvalXLast hS hC a Rt) : Pt ∣ Rt := by
   obtain ⟨H, hred, hreg⟩ := hd.red
@@ -863,6 +868,7 @@ lemma norm_lt_one_of_eval_eq_zero_of_norm_coeff_lt_one {D : ℕ} (p : Polynomial
   rw [norm_pow] at this
   nlinarith
 
+omit [CompleteSpace Ω] in
 lemma not_isUnit_polynomialEvalXLast_of_monic_dvd [IsAlgClosed Ω] (hS : SubstSeriesIsSubring F₁) (hC : ContainsConstantsAndVariables F₁) (hEv : EvalSummableRingHom F₁) {a D : ℕ}
     {Pt : Polynomial (substSeries F₁ hS a)} (hd : IsDistinguished hS hC a D Pt) (A1 : Polynomial (substSeries F₁ hS a)) (hA : A1.Monic)
     (hdeg : 0 < A1.natDegree) (hdvd : A1 ∣ Pt) : ¬ IsUnit (polynomialEvalXLast hS hC a A1) := by
@@ -1062,6 +1068,7 @@ lemma coe_linearChangeRingEquiv (hS : SubstSeriesIsSubring F₁) (hLin : LinearS
 lemma isUnit_of_mul_eq_one {M : Type*} [CommMonoid M] (x y : M) (h : x * y = 1) : IsUnit x :=
   ⟨⟨x, y, h, by rw [mul_comm]; exact h⟩, rfl⟩
 
+omit [CompleteSpace Ω] in
 lemma prime_of_irreducible [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁) {a : ℕ}
     [UniqueFactorizationMonoid (substSeries F₁ hS a)] (f : substSeries F₁ hS (a + 1)) (hf : Irreducible f) : Prime f := by
   classical
@@ -1154,6 +1161,7 @@ lemma isUnit_substSeries_zero_of_ne_zero (hC : ContainsConstantsAndVariables F�
   conv_lhs => arg 1; rw [hp']
   rw [← map_mul, mul_inv_cancel₀ hc, map_one]
 
+omit [CompleteSpace Ω] in
 lemma uniqueFactorizationMonoid_substSeries [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁) (hN : SubstSeriesNoetherian hS) (a : ℕ) :
     UniqueFactorizationMonoid (substSeries F₁ hS a) := by
   induction a with

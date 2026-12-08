@@ -115,6 +115,7 @@ theorem isPrincipalAt_roundIdeal_of_mem_roundSpace (L : CommutativeAlgebraHypoth
 
 end PullbackIdeals
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem roundSameCenterOfSameRadius_of_orderCalculus (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) : RoundSameCenterOfSameRadius k := by
   intro A B i T N s₀ V₀ H₀ a₀ b₀ c₀ s₁ V₁ H₁ a₁ b₁ c₁ M e hc r₀ r₁ y hy pb₀ pc₀ pb₁ pc₁ hn z hz hd
   obtain ⟨hs₀, -, ha₀, hb₀, hc₀⟩ := r₀.st

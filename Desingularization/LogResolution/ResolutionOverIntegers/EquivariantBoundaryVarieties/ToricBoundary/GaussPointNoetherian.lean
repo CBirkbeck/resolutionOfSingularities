@@ -70,6 +70,7 @@ theorem map_toGaussPoint_maximalIdeal : Ideal.map (toGaussPoint (j := j) R) (max
     rw [hxr]
     exact Ideal.mem_map_of_mem _ hr
 
+omit [FaithfulSMul k K] in
 theorem isNoetherianRing_gaussPoint (hN : IsNoetherianRing R) : IsNoetherianRing (gaussPoint (j := j) R) := by
   have : IsNoetherianRing (MvPolynomial (Fin j) R) := isNoetherianRing_fin
   exact isNoetherianRing_of_ringEquiv _

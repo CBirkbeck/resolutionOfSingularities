@@ -32,6 +32,7 @@ theorem dominates_comapBase_comp (hmap : ∀ x : K, algebraMap K K₂ x = algebr
     (h1 : Dominates (comapBase R₁) R) : Dominates (comapBase (K := K) R₂) R :=
   NormalAffineChart.dominates_trans (dominates_comapBase_comapBase hmap h2) h1
 
+omit [FaithfulSMul Λ K₂] in
 theorem hasGenericFibers_comp (hmap : ∀ x : K, algebraMap K K₂ x = algebraMap K₁ K₂ (algebraMap K K₁ x))
     {X : PointSpace Λ K} {X₁ : PointSpace Λ K₁} {X₂ : PointSpace Λ K₂} (hX : IsNormalVariety X) (hX₂ : IsNormalVariety X₂)
     (hG1 : HasGenericFibers X X₁) (hG2 : HasGenericFibers X₁ X₂)

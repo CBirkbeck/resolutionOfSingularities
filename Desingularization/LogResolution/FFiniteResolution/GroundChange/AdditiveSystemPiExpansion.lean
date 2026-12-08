@@ -397,6 +397,7 @@ lemma piSum_sub_eval_eq_sum (GG : Finset ℝ) (m : ℝ → M') (y : S.MonomialAl
     S.piSum GG m - S.eval y = ∑ γ ∈ GG, (m γ - S.piCoeff y γ) * S.piValue γ := by
   rw [piSum, S.eval_eq_sum_piCoeff y GG hy, ← Finset.sum_sub_distrib]; simp only [sub_mul]
 
+omit [IsUltrametricDist M'] in
 lemma norm_mul_exp_le_norm_piSum_sub_eval (GG : Finset ℝ) (m : ℝ → M') (hm : ∀ γ, m γ ∈ S.M) (y : S.MonomialAlgebra) (hy : S.PiExponentsMem GG y)
     (γ : ℝ) (hγ : γ ∈ GG) : ‖m γ - S.piCoeff y γ‖ * Real.exp γ ≤ ‖S.piSum GG m - S.eval y‖ := by
   rw [S.piSum_sub_eval_eq_sum GG m y hy]

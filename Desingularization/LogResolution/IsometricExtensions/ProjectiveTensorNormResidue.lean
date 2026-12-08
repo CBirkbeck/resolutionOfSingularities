@@ -92,6 +92,7 @@ theorem exists_norm_coeff_eq_projectiveTensorNorm {d : ℕ} (v : Fin d → E) (h
     (projectiveTensorNorm_le_of_isOrthonormal hv rfl (norm_nonneg _) fun s => hs0 s (Finset.mem_univ _)),
     fun s => hs0 s (Finset.mem_univ _)⟩
 
+omit [IsUltrametricDist P] in
 theorem exists_normalized_coeff_norm_le_one {d : ℕ} (v : Fin d → E) (hv : IsOrthonormal (P := P) v) (mm : Fin d → N)
     (h0 : projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ≠ 0) :
     ∃ (l : P) (s0 : Fin d), ‖l‖ = projectiveTensorNorm P (∑ s, v s ⊗ₜ[P] mm s) ∧ l ≠ 0 ∧

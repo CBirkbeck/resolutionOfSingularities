@@ -53,6 +53,7 @@ theorem exists_isUnitIn_isIntegral_mul_of_mem_spec {A R : Subalgebra k K} (hR : 
   obtain ⟨m, hm, h⟩ := exists_not_mem_isIntegral_mul_of_isIntegral_localizationAt hp hx
   exact ⟨m, m.2, isUnitIn_localizationAt hm, h⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_of_isIntegral_of_mem_spec_normalization {A R : Subalgebra k K} (hR : R ∈ spec (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.normalization A)) {x : K} (hx : IsIntegral R x) :
     x ∈ R := by
   obtain ⟨m, -, hu, h⟩ := exists_isUnitIn_isIntegral_mul_of_mem_spec hR hx

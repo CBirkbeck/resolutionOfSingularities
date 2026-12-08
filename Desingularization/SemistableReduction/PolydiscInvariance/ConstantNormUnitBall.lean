@@ -8,6 +8,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable (k : Type u) [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem constantNormIffBallInUnitBall_of_normCalculus (hL : Cubes.LocalAlgebraInputs k) (hC : Cubes.NormCalculus k) (hWeightedBoundProperties : WeightedBoundProperties k) (hBU : BoundednessLiftsToBlowup k) (hSA : BallFamilies.CoeffSpanProperties k) :
     ConstantNormIffBallInUnitBall k := by
   intro A t W w x y c τ r ht hW hw hx hy hxy hτ hT hr0 hr1

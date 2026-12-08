@@ -65,6 +65,7 @@ theorem awayToField_mem_chartSubalgebra (hj : j ≫ projectiveSpaceOfDim.toSpec 
   rw [e] at this
   exact this
 
+omit [FaithfulSMul (Λ) K] in
 theorem point_mem_spec_chartSubalgebra [IsImmersion j] (hj : j ≫ projectiveSpaceOfDim.toSpec Λ N = M.s) (x : S) (a : Fin (N + 1))
     (hx : j.base x ∈ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) (Λ))
       (MvPolynomial.X a)) : M.point x ∈ spec (chartSubalgebra M j a₀ h₀ a) := by

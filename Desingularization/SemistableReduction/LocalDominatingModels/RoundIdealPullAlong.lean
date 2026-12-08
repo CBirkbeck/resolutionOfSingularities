@@ -15,6 +15,7 @@ theorem principalIdeal_pow {K : Type u} [Field K] [Algebra k K] (T : K) (M : ℕ
   unfold principalIdeal powIdeal Desingularization.LogRegularModels.spanIn
   rw [Submodule.span_eq, Submodule.span_pow, Set.singleton_pow]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullback_pullAlong_mulIdeal_iff (L : LocalAlgebraInputs k) (C : NormCalculus k) {B B' : LocalizedFrame k} {i' : B.K →ₐ[k] B'.K}
     (hXd : ∀ R' ∈ B'.space, ∃ R ∈ B.space, Desingularization.LogRegularModels.Dominates R' (R.map i')) {s : Desingularization.LogRegularModels.IdealSheaf k B'.K} (hs : B'.F.IsAdmissibleIdeal B'.space s)
     {S : Subalgebra k B'.K} (hS : S ∈ Desingularization.LogRegularModels.normalizedBlowup B'.space s) (hloc : BirationalAlgebra.IsLocalSubalgebra S) {I J : Desingularization.LogRegularModels.IdealSheaf k B.K}

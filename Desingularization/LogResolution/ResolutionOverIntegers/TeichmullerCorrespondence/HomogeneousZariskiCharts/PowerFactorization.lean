@@ -36,6 +36,7 @@ theorem exists_eq_pow_mul_not_dvd {T : Type*} [CommRing T] [IsLocalRing T] [IsNo
 section
 variable {Λ K : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
+omit [FaithfulSMul Λ K] in
 theorem exists_not_dvd_mul_eq_mul_of_radicalIn_eq (R : Subalgebra Λ K) [IsLocalRing R] [IsNoetherianRing R] (hpt : IsChartPoint R) {r : ℕ} (x : Fin r → R)
     (hp : ∀ i, Prime (x i)) (α : Fin r → ℕ) (hα : ∀ i, 1 ≤ α i) (g : K)
     (hrad : radicalIn R (spanIn R {g}) = radicalIn R {((∏ i, x i ^ α i : R) : K)}) (i : Fin r) :

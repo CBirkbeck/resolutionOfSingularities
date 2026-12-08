@@ -26,6 +26,7 @@ theorem toFun_pow {K : Type u} [Field K] [Algebra kb K] (w : SeminormPoint kb K)
   | 0 => by simpa using w.one
   | n + 1 => by rw [pow_succ, w.mul _ (pow_mem hx n) _ hx, toFun_pow w hx n, pow_succ]
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem isPrincipalAt_pullback_of_idealNorm_pow_eq (hL : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.CommutativeAlgebraHypotheses kb) (A : Desingularization.LogResolution.FFiniteRings.PDegree.BallAppending.LocalizedFrame kb) {J₁ J₂ s : IdealSheaf kb A.K} {c d : ℕ}
     (hJ₁ : A.F.IsAdmissibleIdeal A.space J₁) (hJ₂ : A.F.IsAdmissibleIdeal A.space J₂) (hc : 1 ≤ c)
     (h : ∀ w ∈ A.F.tube A.space, A.idealNorm J₁ w ^ c = A.idealNorm J₂ w ^ d) (hs : A.F.IsAdmissibleIdeal A.space s) {R' : Subalgebra kb A.K}

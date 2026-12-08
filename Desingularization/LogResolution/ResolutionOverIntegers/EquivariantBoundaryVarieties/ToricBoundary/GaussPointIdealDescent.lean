@@ -65,6 +65,7 @@ theorem mem_radicalIn_of_algebraMap_mem_radicalIn_gaussPoint {X : Set K} (hX : X
   rw [← map_pow] at hn
   exact ⟨hx, n, mem_spanIn_of_algebraMap_mem_spanIn_gaussPoint R hX (R.pow_mem hx n) hn⟩
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_radicalIn_gaussPoint {X : Set K} {x : K} (hx : x ∈ radicalIn R X) :
     algebraMap K (RationalFunctionField K j) x ∈ radicalIn (gaussPoint (j := j) R) (algebraMap K (RationalFunctionField K j) '' X) := by
   obtain ⟨hxR, n, hn⟩ := hx

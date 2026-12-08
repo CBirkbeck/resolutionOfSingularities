@@ -18,6 +18,7 @@ theorem exists_isNormalAffineChart_mem_spec_subset {W : PointSpace k K} (hW : Is
   obtain ⟨A, hA, hRA⟩ := Set.mem_iUnion₂.1 hR
   exact ⟨A, hc A hA, hRA, by rw [e]; exact Set.subset_biUnion_of_mem hA⟩
 
+omit [FaithfulSMul k K] in
 theorem apply_subset_of_isCoherentIdeal {W : PointSpace k K} (hW : IsNormalVariety W) {J : IdealSheaf k K} (hJ : IsCoherentIdeal W J) {R : Subalgebra k K}
     (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := exists_isNormalAffineChart_mem_spec_subset hW hR
@@ -62,10 +63,12 @@ theorem isCenteredAt_of_dominates {w : LocalSeminorm k K} {R R0 : Subalgebra k K
   · intro h hu; exact h ⟨d.1 hu.1, hu.2.1, d.1 hu.2.2⟩
   · intro h hu; exact (d.2 ⟨hf, h⟩).2 hu
 
+omit [FaithfulSMul k K] in
 theorem bddAbove_toFun_boundaryIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) (w : LocalSeminorm k K) :
     BddAbove {t | ∃ R ∈ F.X, w.IsCentredAt R ∧ ∃ f ∈ F.π R, t = w.v f} :=
   ⟨1, fun _ ⟨R, hR, c, f, hf, ht⟩ => ht ▸ (c.2 f (apply_subset_of_isCoherentIdeal F.var F.idl hR hf)).1⟩
 
+omit [FaithfulSMul k K] in
 theorem mem_boundaryTube_of_mem_space {j : ℕ} (F : EquivariantBoundaryVariety k K j) {w : LocalSeminorm k K} (hw : w ∈ boundaryTube F F.X) : w ∈ TiltPolydisc.boundaryTube F F.X := by
   obtain ⟨⟨h1, h2, R, hR, c⟩, hlt⟩ := hw
   refine ⟨h1, h2, R, ⟨hR, fun h1R => ?_⟩, c⟩

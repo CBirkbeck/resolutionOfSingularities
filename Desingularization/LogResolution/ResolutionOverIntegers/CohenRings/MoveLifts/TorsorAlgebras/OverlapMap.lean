@@ -68,9 +68,11 @@ omit [Fact (Nat.Prime p)] in
 lemma overlapMap_algebraMap (z : MvPolynomial (↥J₂ ⊕ Fin r₂) (QuotientPMonomial p c₂.C)) : overlapMap hC (algebraMap _ _ z) = evalPolynomialToLocalization hC z :=
   IsLocalization.Away.lift_eq _ _ _
 
+omit [Fact (Nat.Prime p)] in
 lemma overlapMap_ofChartAlgebra (s₂ : c₂.A) : overlapMap hC (ofChartAlgebra p c₂ J₂ r₂ s₂) = chartElementFraction hC s₂ := by
   rw [overlapMap_algebraMap, evalPolynomialToLocalization, MvPolynomial.eval₂Hom_C, quotientToLocalization_reductionModPMonomial]
 
+omit [Fact (Nat.Prime p)] in
 lemma overlapMap_torsorVar (k : Fin r) (v : ↥J₂ ⊕ Fin r₂) (h : lab₂ k = v) : overlapMap hC (torsorVar p c₂.C J₂ r₂ v) = torsorCoordImage hC k := by
   rw [overlapMap_algebraMap, evalPolynomialToLocalization, MvPolynomial.eval₂Hom_X', ← h, Equiv.symm_apply_apply]
 
@@ -92,6 +94,7 @@ lemma localizationLift_chartElementFraction (s₂ : c₂.A) : localizationLift u
   show localizationLift u₁ (chartElementFraction hC s₂) * u₁ (ofChartAlgebra p c₁ J₁ r₁ (reprDenominator hC s₂)) = u₂ (ofChartAlgebra p c₂ J₂ r₂ s₂) * _
   rw [← h2]; exact h1
 
+omit [Fact (Nat.Prime p)] in
 lemma localizationLift_comp_overlapMap : (localizationLift u₁).comp (overlapMap hC) = u₂ := by
   apply IsLocalization.ringHom_ext (Submonoid.powers (torsorDenominator p c₂.C J₂ r₂))
   apply MvPolynomial.ringHom_ext

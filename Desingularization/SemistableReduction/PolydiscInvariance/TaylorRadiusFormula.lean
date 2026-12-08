@@ -56,6 +56,7 @@ theorem hasTaylorRadiusFormula_of_isLogBlowupPoint (hL : LocalAlgebraInputs k) (
     ← coeff_bound_iff_ballSup_le_idealNorm hC A ht' hW hwX hwy' c'' τ'' hτ'' hT'' hr0 hr1]
   exact hP2 r hr0 hr1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem hasTaylorRadiusFormula_of_movesVisibly (hL : LocalAlgebraInputs k) (hC : NormCalculus k) (hWeightedBoundProperties : WeightedBoundProperties k) (hBU : BoundednessLiftsToBlowup k) (hSA : CoeffSpanProperties k) :
     ∀ (A : LocalizedFrame k) (t W : Desingularization.LogRegularModels.IdealSheaf k A.K) (z : A.Point) (x y : Subalgebra k A.K) (c : Desingularization.LogRegularModels.LogCoordinates y (A.uniformizerIdeal y))
     (τ : SeriesAlgHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (m₁ m₂ : A.K), A.F.IsAdmissibleIdeal A.space t → A.F.IsAdmissibleIdeal A.space W → z ∈ A.F.tube A.space →

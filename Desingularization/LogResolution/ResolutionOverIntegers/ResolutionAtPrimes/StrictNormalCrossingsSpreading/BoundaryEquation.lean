@@ -51,6 +51,7 @@ theorem spanIn_boundaryEquation_eq (C : LogCoordinates R πR) (hS : IsPositiveOr
     spanIn R {C.boundaryEquation i} = spanIn R (Subtype.val '' ({MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl i)} : Set R)) := by
   rw [Set.image_singleton]; rfl
 
+omit [FaithfulSMul k K] in
 theorem isPrimeSpanIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : IsPrimeSpanIn R (C.boundaryEquation i) := by
   intro a b ha hb h
   haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
@@ -64,6 +65,7 @@ theorem isPrimeSpanIn_boundaryEquation (hpt : IsChartPoint R) (C : LogCoordinate
   · exact Or.inl ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ ⟨a, ha⟩).2 h1)
   · exact Or.inr ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ ⟨b, hb⟩).2 h1)
 
+omit [FaithfulSMul k K] in
 theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) {i l : Fin C.r} (hil : l ≠ i) :
     C.boundaryEquation l ∉ spanIn R {C.boundaryEquation i} := by
   haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
@@ -75,6 +77,7 @@ theorem boundaryEquation_notMem_spanIn (hpt : IsChartPoint R) (C : LogCoordinate
   intro hm
   exact h ((MonomialDegreeIdeal.coe_mem_spanIn_iff _ (MonomialDegreeIdeal.maximalIdealGenerators C (MonomialDegreeIdeal.boundaryEquation_mem C hS) (Sum.inl l))).1 hm)
 
+omit [FaithfulSMul k K] in
 theorem boundaryEquation_mem_nonUnitsIn (hpt : IsChartPoint R) (C : LogCoordinates R πR) (hS : IsPositiveOrthant C) (i : Fin C.r) : C.boundaryEquation i ∈ nonUnitsIn R := by
   haveI := MonomialDegreeIdeal.isLocalRing_of_isChartPoint hpt
   have h := MonomialDegreeIdeal.maximalIdealGenerators_mem_maximalIdeal C hS (Sum.inl i)

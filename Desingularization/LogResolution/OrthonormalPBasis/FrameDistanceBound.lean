@@ -18,6 +18,7 @@ lemma matrix_ext_of_map_evalRingHom {m : ℕ} {A B : Matrix (Fin m) (Fin m) Rg}
   funext a l
   exact ext_evalRingHom fun n => congrFun (congrFun (h n) a) l
 
+omit [∀ n, IsUltrametricDist (H n)] in
 theorem norm_proj_apply_le_one_of_unitriangularTransportIntegral {p : ℕ} [Fact p.Prime] (hP : UnitriangularTransportIntegral.{u} p) {E : Type u} [NormedField E]
     [IsUltrametricDist E] [CharP E p] (F : PerfectPBasisTriangularFrame p E) (hW : IsWound (frameReduction F.M F.I)) {e : ℕ}
     (hc : ScaledUltralimitData H t U K Rg π) (T₁ T₂ : ∀ n, E →+* H n) (b₁ : ∀ n, Fin e → H n) (μ : ℕ → ℝ)

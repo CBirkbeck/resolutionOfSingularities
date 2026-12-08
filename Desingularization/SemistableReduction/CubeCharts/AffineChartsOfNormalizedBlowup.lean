@@ -20,6 +20,7 @@ theorem exists_isAffineChart_of_mem_normalizedBlowup (hL : LocalAlgebraInputs k)
   obtain ⟨B, hB, hinv, hRB, -⟩ := (hL.model.var hmod).2.1 R hR
   exact ⟨B, hB, hinv, hRB⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_and_isLocalizationOf_cellChart (hL : LocalAlgebraInputs k) (hQ : CubePointLiesOverUniquePoint k) (hRS : RegularChartLogCoordCorrespondence k) (hGE : GaussExtensionProperties k) (hGC : CubeGaussPoints k)
     (hin : CubeHypotheses A₀ Ac ic μ η Ξ J₀ Q) (X : CellDecomposition A₀ Ac ic μ η Ξ Q) {A₁ : LocalizedFrame k} {i₁ : A₀.K →ₐ[k] A₁.K}
     {v : X.Γ × ι → A₁.K} {η₁ : A₁.Point} (hcube : IsCube A₀ A₁ i₁ v (fun _ => 1))

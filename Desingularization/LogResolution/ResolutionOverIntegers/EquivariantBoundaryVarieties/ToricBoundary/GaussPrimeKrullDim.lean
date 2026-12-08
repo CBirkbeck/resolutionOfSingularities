@@ -76,6 +76,7 @@ theorem bijective_localizationToGaussPoint : Function.Bijective (localizationToG
     change evalPolynomial R a = evalPolynomial R b * (evalPolynomial R a / evalPolynomial R b)
     rw [mul_div_cancel₀ _ (evalPolynomial_ne_zero_of_reduction_ne_zero R hb)]
 
+omit [FaithfulSMul k K] in
 theorem ringKrullDim_gaussPoint_eq (hN : IsNoetherianRing R) :
     ringKrullDim (gaussPoint (j := j) R) = ringKrullDim R := by
   rw [← ringKrullDim_eq_of_ringEquiv (RingEquiv.ofBijective _ (bijective_localizationToGaussPoint (j := j) R)),

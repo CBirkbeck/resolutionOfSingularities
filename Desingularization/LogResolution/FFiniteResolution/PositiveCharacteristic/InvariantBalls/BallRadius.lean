@@ -57,6 +57,7 @@ theorem hasBallRadius_of_isLogBlowupPoint (hL : CommutativeAlgebraHypotheses k) 
     ← forall_coeff_le_idealNorm_iff_ballSup_le hC A ht' hW hwX hwy' c'' τ'' hτ'' hT'' hr0 hr1]
   exact hP2 r hr0 hr1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem hasBallRadius_of_movesVisibly (hL : CommutativeAlgebraHypotheses k) (hC : OrderCalculus k) (hGaussBoundRules : GaussBoundRules k) (hBU : BoundedPassesToBlowup k) (hSA : PowerSeriesMapProperties k) :
     ∀ (A : LocalizedFrame k) (t W : IdealSheaf k A.K) (z : A.Point) (x y : Subalgebra k A.K) (c : LogCoordinates y (A.boundaryIdeal y))
     (τ : PowerSeriesHom k A.K (Fin c.r ⊕ Fin c.c ⊕ Fin c.d)) (m₁ m₂ : A.K), A.F.IsAdmissibleIdeal A.space t → A.F.IsAdmissibleIdeal A.space W → z ∈ A.F.tube A.space →

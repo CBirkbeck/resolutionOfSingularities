@@ -192,6 +192,7 @@ theorem eq_of_mem_spec_of_isUnitIn_iff {A R R' : Subalgebra k K} (hR : R ∈ spe
   have : p = q := Ideal.ext fun a => by rw [mem_iff_not_isUnitIn_localizationAt hp, mem_iff_not_isUnitIn_localizationAt hq, h]
   subst this; rfl
 
+omit [FaithfulSMul k K] in
 theorem existsUnique_mem_spec_dominates {A S : Subalgebra k K} (hS : IsLocalSubalgebra S) (hAS : A ≤ S) : ∃! R, R ∈ spec A ∧ Dominates S R := by
   have hp := comapMaximalIdeal_isPrime hAS hS
   have key : ∀ a : A, IsUnitIn S (a : K) ↔ IsUnitIn (localizationAt A (comapMaximalIdeal hAS hS)) (a : K) := fun a => by
@@ -292,6 +293,7 @@ omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_of_isLocalizationOf {A R : Subalgebra k K} {S : Set K} {x : K} (hA : IsLocalizationOf A R) :
     (x ∈ spanIn R S ↔ ∃ b ∈ A, IsUnitIn R b ∧ b * x ∈ spanIn A S) := mem_span_iff_of_isLocalizationOf hA
 
+omit [FaithfulSMul k K] in
 theorem mem_spanIn_iff_forall_mem_spec {A : Subalgebra k K} {S : Set K} {x : K} :
     x ∈ spanIn A S ↔ ∀ R ∈ spec A, x ∈ spanIn R S := by
   constructor
@@ -313,6 +315,7 @@ theorem mem_spanIn_iff_forall_mem_spec {A : Subalgebra k K} {S : Set K} {x : K} 
       obtain ⟨b, hb, u, m⟩ := (mem_span_iff_of_isLocalizationOf (isLocalizationOf_localizationAt hM.isPrime)).1 (h _ hR)
       exact absurd u <| (mem_iff_not_isUnitIn_localizationAt hM.isPrime ⟨b, hb⟩).1 (hIM (show (⟨b, hb⟩ : A) ∈ I from m))
 
+omit [FaithfulSMul k K] in
 theorem mem_iff_forall_mem_spec {A : Subalgebra k K} {x : K} : x ∈ A ↔ ∀ R ∈ spec A, x ∈ R := by
   have := mem_spanIn_iff_forall_mem_spec (A := A) (S := {1}) (x := x)
   simp only [spanIn_one, SetLike.mem_coe] at this

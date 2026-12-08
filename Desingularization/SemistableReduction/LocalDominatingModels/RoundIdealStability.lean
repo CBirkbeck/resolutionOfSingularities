@@ -169,6 +169,7 @@ theorem dominates_top_map_top {K K' : Type u} [Field K] [Algebra k K] [Field K']
   refine ⟨trivial, ?_, trivial⟩
   rintro rfl; simp at h0
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isOpenSubspace_roundSpace (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (hcube : IsOneVariableCube A B i T N) {s H a b c : Desingularization.LogRegularModels.IdealSheaf k A.K}
     {V : Desingularization.LogRegularModels.Model k A.K} {M e : ℕ} (hrad : IsRadiusFunction A s V H a b c M e) :
     Desingularization.LogRegularModels.IsOpenSubspace (roundSpace A B i T s V a b c M) (Desingularization.LogRegularModels.normalizedBlowup B.space (roundIdeal A B i T s a b c M)) ∧

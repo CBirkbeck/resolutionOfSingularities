@@ -11,6 +11,7 @@ variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 namespace InductionData
 variable {A : LocalizedFrame k} {t W : Desingularization.LogRegularModels.IdealSheaf k A.K} (D : InductionData A t W)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_isLogRegular_isModelCenter_chain (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (ht : A.IsStable t) (hW : A.IsStable W) {u : D.B.Point}
     (hu : u ∈ D.B.F.tube D.B.space) {z : A.Point} (hz : IsRestriction D.i u z) (hrho : A.HasTaylorRadiusFormula t W z) (hsee : A.ModelBoundsTaylorNorm t A.unitIdeal z) :
     ∃ ys y' x3, IsCenterOnNormalizedBlowup D.B.F D.s u ys ∧ Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal ys ∧ IsCenterOnNormalizedBlowup D.B.F D.s' u y' ∧ Desingularization.LogRegularModels.IsLogRegular D.B.uniformizerIdeal y' ∧ Desingularization.LogRegularModels.Dominates y' ys ∧

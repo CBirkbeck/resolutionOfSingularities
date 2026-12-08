@@ -13,6 +13,7 @@ variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
 noncomputable def residueBasis (i : Fin N) : S.residueIntermediateField := S.residueOf (W.w i) (W.basis_mem i) (W.norm_basis_le_one i)
 
+omit [CompleteSpace K] in
 theorem residueAlgEquiv_residueBasis_sub_mem_span_lower {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (hσ : IsImageFixingIsometry S σ) (i : Fin N) :
     S.residueAlgEquiv σ hσ (W.residueBasis i) - W.residueBasis i ∈ Submodule.span S.perfectResidueField (W.residueBasis '' {i' | i' < i}) := by
   classical

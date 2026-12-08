@@ -101,6 +101,7 @@ theorem isLogBlowupPoint_of_isMonomialGenerators (C : NormCalculus k) {j : ℕ} 
     (hd : Desingularization.LogRegularModels.Dominates S R) {T : Set K} (hT : IsMonomialGenerators F.X F.π s' R T) : IsLogBlowupPoint (Desingularization.LogRegularModels.pullback F.X F.π) R S :=
   C.lb.mono hs hs' hw hR hS hd hT.1 (by rw [hT.2, integralClosureIdeal_spanIn])
 
+omit [Desingularization.PerfectBaseField k] in
 theorem map_mem_monomials_of_dominates_map (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {j j' : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j'}
     (hpp : IsPrincipalUniformizer F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Desingularization.LogRegularModels.Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullAlong i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalAlgebra.IsLocalSubalgebra x)
@@ -120,6 +121,7 @@ theorem map_mem_monomials_of_dominates_map (L : LocalAlgebraInputs k) (i : K →
   refine mem_monomials_of_mem_radical e1 (hxS g hg.1) ((map_ne_zero_iff i i.toRingHom.injective).2 hg.2.1)
     ⟨hxS p hpxx, n, mem_spanIn_singleton_iff.2 ⟨i r, hxS r hr, by rw [← map_pow, e, map_mul]⟩⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isMonomialGenerators_pullAlong (L : LocalAlgebraInputs k) (i : K →ₐ[k] K') {j j' : ℕ} {F : Desingularization.LogRegularModels.TorusInvariantPair k K j} {F' : Desingularization.LogRegularModels.TorusInvariantPair k K' j'}
     (hpp : IsPrincipalUniformizer F) (hXd : ∀ R' ∈ F'.X, ∃ R ∈ F.X, Desingularization.LogRegularModels.Dominates R' (R.map i))
     (hπ : ∀ R' ∈ F'.X, F'.π R' = pullAlong i F.X F.π R') {x R : Subalgebra k K} (hR : R ∈ F.X) (hx : BirationalAlgebra.IsLocalSubalgebra x)

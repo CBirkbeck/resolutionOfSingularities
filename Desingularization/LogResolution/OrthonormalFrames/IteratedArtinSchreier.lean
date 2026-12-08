@@ -86,6 +86,7 @@ omit [IsUltrametricDist P] [CharP P p] in
 lemma constantCoeff_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) : constantCoeff (FiberSystems.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   unfold FiberSystems.artinSchreierSubst; split_ifs <;> simp [hp.out.ne_zero]
 
+omit [IsUltrametricDist P] in
 lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     taylor (FiberSystems.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (FiberSystems.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) + artinSchreierIterated p a π b := by
   have := charP_iteratedSeries (j := j) (P := P) (p := p)

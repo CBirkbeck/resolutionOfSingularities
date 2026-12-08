@@ -188,6 +188,7 @@ omit [IsUltrametricDist P] in
 lemma coeff_residueComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff J (residueComponent p a f m) = coeff (updateMulAdd p a m J) f := rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_updateMulAdd_sumCompMulXPow (G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff (updateMulAdd p a m J) (sumCompMulXPow p a (artinSchreierSubst p a 0) G) = coeff J (G m) := by
   rw [sumCompMulXPow, map_sum, Finset.sum_eq_single m]
@@ -196,9 +197,11 @@ lemma coeff_updateMulAdd_sumCompMulXPow (G : Fin p → Desingularization.Nonarch
     exact coeff_comp_mul_X_pow_of_forall_ne _ _ _ fun J' h => hm' (Fin.ext (eq_and_eq_of_updateMulAdd_eq hp.out.pos m.2 m'.2 h).1.symm)
   · simp
 
+omit [IsUltrametricDist P] in
 lemma residueComponent_sumCompMulXPow_artinSchreierSubst_zero (G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) : residueComponent p a (sumCompMulXPow p a (artinSchreierSubst p a 0) G) m = G m := by
   ext J; rw [coeff_residueComponent, coeff_updateMulAdd_sumCompMulXPow]
 
+omit [IsUltrametricDist P] in
 lemma sumCompMulXPow_artinSchreierSubst_zero_residueComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : sumCompMulXPow p a (artinSchreierSubst p a 0) (residueComponent p a f) = f := by
   ext K
   have hm : K a % p < p := Nat.mod_lt _ hp.out.pos

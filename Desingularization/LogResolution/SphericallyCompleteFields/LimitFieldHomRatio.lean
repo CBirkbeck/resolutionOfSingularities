@@ -27,6 +27,7 @@ lemma map_inv_eq_inv_map {E F : Type u} [Field E] [Field F] (f : E →+* F) (X :
     (hX : X.det ≠ 0) : X⁻¹.map f = (X.map f)⁻¹ :=
   (Matrix.inv_eq_right_inv (map_mul_map_inv_eq_one f X (isUnit_iff_ne_zero.2 hX))).symm
 
+omit [∀ n, IsUltrametricDist (H n)] [IsUltrametricDist KP] in
 theorem memUnitriangularStabilizer_frameReduction_ratio (himm : ∀ x : M, x ≠ 0 → ∃ c ∈ K1, ‖x - c‖ < ‖x‖) (hcP : ScaledUltralimitData H t U KP RP πP) (ι₁ ι₂ : ∀ n, M →+* H n)
     (hι₁ : ∀ n x, ‖ι₁ n x‖ = ‖x‖) (hι₂ : ∀ n x, ‖ι₂ n x‖ = ‖x‖)
     (hag : ∀ n, ∀ x ∈ K1, ι₁ n x = ι₂ n x) (Mx : Matrix (Fin m) (Fin m) M) (hMt : IsLowerTriangular Mx)

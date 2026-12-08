@@ -11,6 +11,7 @@ theorem coe_coactionAlgHom : ((coactionAlgHom G : K →ₐ[k] RationalFunctionFi
 omit [FaithfulSMul k K] in
 theorem coaction_comp_algebraMap : (coaction G).comp (algebraMap (HomogeneousDirectSum G) K) = Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.TorusInvariantNormalization.coaction G := RingHom.ext fun r => coaction_coeRingHom G r
 
+omit [FaithfulSMul k K] in
 theorem eq_zero_of_eval₂_coaction (q : MvPolynomial (Fin j) K) (hq : q.eval₂ (coaction G) torusVar = 0) : q = 0 := by
   classical
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finset (nonZeroDivisors (HomogeneousDirectSum G)) (S := K) q.coeffs
@@ -67,29 +68,34 @@ omit [FaithfulSMul k K] in
 theorem laurentMonomial_mem_coactionRationalFunctions (l : Fin j → ℤ) : laurentMonomial l ∈ coactionRationalFunctions G :=
   Subfield.prod_mem _ fun i _ => Subfield.zpow_mem _ (torusVar_mem_coactionRationalFunctions G i) _
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_coactionRationalFunctions_of_mem_piece {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : algebraMap K (RationalFunctionField K j) y ∈ coactionRationalFunctions G := by
   have e : algebraMap K (RationalFunctionField K j) y = coaction G y * laurentMonomial (-l) := by
     rw [coaction_of_mem_piece G hy, mul_assoc, ← laurentMonomial_add, add_neg_cancel, laurentMonomial_zero, mul_one]
   rw [e]
   exact Subfield.mul_mem _ (coaction_mem_coactionRationalFunctions G y) (laurentMonomial_mem_coactionRationalFunctions G _)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_coeRingHom_mem_coactionRationalFunctions (r : HomogeneousDirectSum G) : algebraMap K (RationalFunctionField K j) (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom G r) ∈ coactionRationalFunctions G := by
   induction r using DirectSum.induction_on with
   | zero => rw [map_zero, map_zero]; exact Subfield.zero_mem _
   | of l y => rw [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of]; exact algebraMap_mem_coactionRationalFunctions_of_mem_piece G y.2
   | add x y hx hy => rw [map_add, map_add]; exact Subfield.add_mem _ hx hy
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mem_coactionRationalFunctions (x : K) : algebraMap K (RationalFunctionField K j) x ∈ coactionRationalFunctions G := by
   obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := HomogeneousDirectSum G) x
   rw [map_div₀]
   exact Subfield.div_mem _ (algebraMap_coeRingHom_mem_coactionRationalFunctions G a) (algebraMap_coeRingHom_mem_coactionRationalFunctions G b)
 
+omit [FaithfulSMul k K] in
 theorem algebraMap_mvPolynomial_mem_coactionRationalFunctions (P : MvPolynomial (Fin j) K) : algebraMap _ (RationalFunctionField K j) P ∈ coactionRationalFunctions G := by
   induction P using MvPolynomial.induction_on with
   | C a => rw [← algebraMap_apply_eq_algebraMap_C]; exact algebraMap_mem_coactionRationalFunctions G a
   | add p q hp hq => rw [map_add]; exact Subfield.add_mem _ hp hq
   | mul_X p i hp => rw [map_mul]; exact Subfield.mul_mem _ hp (torusVar_mem_coactionRationalFunctions G i)
 
+omit [FaithfulSMul k K] in
 theorem mem_coactionRationalFunctions (x : RationalFunctionField K j) : x ∈ coactionRationalFunctions G := by
   obtain ⟨a, b, -, rfl⟩ := IsFractionRing.div_surjective (A := MvPolynomial (Fin j) K) x
   exact Subfield.div_mem _ (algebraMap_mvPolynomial_mem_coactionRationalFunctions G a) (algebraMap_mvPolynomial_mem_coactionRationalFunctions G b)

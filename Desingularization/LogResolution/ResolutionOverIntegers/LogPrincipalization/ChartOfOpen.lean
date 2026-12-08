@@ -81,6 +81,7 @@ theorem point_mem_spec_and_isUnitIn_iff (U : S.Opens) (x : S) (hx : x ∈ U) (P 
   congr 1
   exact IsLocalization.mk'_spec _ a s
 
+omit [FaithfulSMul k K] in
 theorem point_mem_spec_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (x : S) (hx : x ∈ U) :
     M.point x ∈ spec (chartOfOpen M U (genericPoint_mem hx)) :=
   (point_mem_spec_and_isUnitIn_iff M U x hx (hU.primeIdealOf ⟨x, hx⟩).asIdeal (hU.isLocalization_stalk ⟨x, hx⟩)).1
@@ -88,6 +89,7 @@ theorem point_mem_spec_chartOfOpen {U : S.Opens} (hU : IsAffineOpen U) (x : S) (
 noncomputable def sectionsToChart (U : S.Opens) (h : genericPoint S ∈ U) : Γ(S, U) →+* chartOfOpen M U h :=
   (sectionsToField M U h).codRestrict (chartOfOpen M U h) (fun a => (mem_chartOfOpen_iff M).2 ⟨a, rfl⟩)
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_eq_point_of_mem_spec {U : S.Opens} (hU : IsAffineOpen U) (h : genericPoint S ∈ U)
     (R : Subalgebra k K) (hR : R ∈ spec (chartOfOpen M U h)) : ∃ x, x ∈ U ∧ R = M.point x := by
   obtain ⟨p, hp, rfl⟩ := hR

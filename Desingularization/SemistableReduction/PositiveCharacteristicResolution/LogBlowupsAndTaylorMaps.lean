@@ -526,6 +526,7 @@ theorem normalizedBlowupProperties : Desingularization.SemistableReduction.Birat
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.integralClosure_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.valuationPoint_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem integralClosureEqOfNormEq : Desingularization.SemistableReduction.BallPresentations.IntegralClosureEqOfNormEq k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.integralClosureEqOfNormEq k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -545,6 +546,7 @@ theorem taylorStableIdealMonomial : Desingularization.SemistableReduction.Birati
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.deformationExtensionProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem normalizedBlowupComp : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupComp k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.normalizedBlowupComp k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -558,6 +560,7 @@ omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem exists_pow_ideal_le : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.ExistsPowIdealLe k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.existsPowIdealLe_of_coherentIdealProperties
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem pullback_isQuasiCoherent : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.PullbackIsQuasiCoherent k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.pullbackIsQuasiCoherent_of_normalizedBlowupProperties
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -565,6 +568,7 @@ theorem pullback_isQuasiCoherent : Desingularization.SemistableReduction.GermFam
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowupProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem closureExtendsIdeal : Desingularization.SemistableReduction.BallPresentations.ClosureExtendsIdeal k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties.closureExtendsIdeal_of_closureExtensionProperties
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -597,6 +601,7 @@ theorem normalizedBlowupIsVariety : Desingularization.SemistableReduction.BallPr
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.valuationPoint_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem cubeBlowupLiesOverBlowup : Desingularization.SemistableReduction.BallFamilies.CubeBlowupLiesOverBlowup k := by
   exact Desingularization.SemistableReduction.BallFamilies.cubeBlowupLiesOverBlowup_of_infinite_perfect k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.cubePointLiesOverUniquePoint k p n hE)
@@ -627,9 +632,11 @@ theorem wallIsInvariantOpen : Desingularization.SemistableReduction.BallFamilies
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gradingProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem isModel_self : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.IsModelSelf k := by
   exact Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.isModelSelf_of_normalizedBlowupIsVariety
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowupIsVariety k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem exists_mem_ideal_valuation_pos : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.ExistsMemIdealValuationPos k := by
   exact Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.existsMemIdealValuationPos_of_normalizedBlowupIsVariety
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowupIsVariety k p n hE)
@@ -642,6 +649,7 @@ theorem deltaIdealStableGeneratedByMinors : Desingularization.SemistableReductio
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedClosureProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.hasTorusPresentations k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem birationalModel_properties : Desingularization.SemistableReduction.BirationalAlgebra.NormalizedBlowupModelProperties k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.normalizedBlowupModelProperties_of_normalizedBlowupComp k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -735,6 +743,7 @@ theorem goodLocusIsOpen : Desingularization.SemistableReduction.BallPresentation
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.hasTorusPresentations k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.goodDescendsFromGenericTranslate k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem tubePointsSeparatedByIdealNorms : Desingularization.SemistableReduction.BirationalAlgebra.TubePointsSeparatedByIdealNorms k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.tubePointsSeparatedByIdealNorms k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
@@ -775,6 +784,7 @@ theorem ballsPreservePoints : Desingularization.SemistableReduction.BallFamilies
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem familyChainProperties : Desingularization.SemistableReduction.BallFamilies.PresentationChainWordProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.presentationChainWordProperties_of_torusPresentations k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -851,6 +861,7 @@ theorem jacobianCriterionIffCut : Desingularization.SemistableReduction.Singular
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.sncLogCoordProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.dimensionFormula k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem blowupCompositionStable : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.BlowupCompositionStable k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.blowupCompositionStable k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -890,6 +901,7 @@ theorem starSubdivisionCharts : Desingularization.SemistableReduction.Birational
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.sncIffMonoidFree k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logBlowupPointReparametrization k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logChartSaturatedExtension k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem tubeTopology : Desingularization.SemistableReduction.BirationalAlgebra.TubeTopology k := by
   exact Desingularization.SemistableReduction.BirationalAlgebra.tubeTopology_of_tubePointsSeparated k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
@@ -936,6 +948,7 @@ theorem starSubdivisionLowersMultiplicity : Desingularization.SemistableReductio
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionCharts k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsNonzeroBoxPoint k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.starSubdivisionIndexLt k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem isStableUnderIdealOps : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.IsStableUnderIdealOps k := by
   exact Desingularization.SemistableReduction.BallFamilies.BlowupLifts.isStableUnderIdealOps k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.familyChainProperties k p n hE)
@@ -944,6 +957,7 @@ theorem isStableUnderIdealOps : Desingularization.SemistableReduction.GermFamili
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.integralClosure_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem monomialIdealStrictlyStable : Desingularization.SemistableReduction.GermFamilies.ResolutionHypotheses.MonomialIdealStrictlyStable k := by
   exact Desingularization.SemistableReduction.BallFamilies.BlowupLifts.monomialIdealStrictlyStable k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.familyChainProperties k p n hE)
@@ -961,6 +975,7 @@ theorem chainLiftsToEquivariant : Desingularization.SemistableReduction.BallFami
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.carrierBaseChange k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.logSubmersiveOfIsUnitLogJacobian k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem stabilityProperties : Desingularization.SemistableReduction.BallFamilies.StableIdealSheafProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.stableIdealSheafProperties_of_closureExtension k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -973,6 +988,7 @@ theorem stabilityProperties : Desingularization.SemistableReduction.BallFamilies
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.familyChainProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.closureExtensionProperties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem gaussPointProperties : Desingularization.SemistableReduction.BallFamilies.GaussPointGenerizationProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.gaussPointGenerizationProperties_of_goodDescends k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -1102,6 +1118,7 @@ theorem existsStableIdealNormEq : Desingularization.SemistableReduction.BallFami
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.goodLocusIsOpen k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.extendStrictlyStableIdeal k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem codAtOfCodimLE : Desingularization.SemistableReduction.BallFamilies.CodAtOfCodimLE k := by
   exact Desingularization.SemistableReduction.BallFamilies.codAtOfCodimLE_of_gaussNormProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -1116,6 +1133,7 @@ theorem codAtOfCodimLE : Desingularization.SemistableReduction.BallFamilies.CodA
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.idealSheaf_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem gaussPointUnique : Desingularization.SemistableReduction.BallPresentations.GaussPointUnique k := by
   exact Desingularization.SemistableReduction.BallFamilies.gaussPointUnique_of_gaussNormProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffSpanProperties k p n hE)
@@ -1164,6 +1182,7 @@ theorem codimLEOfRestriction : Desingularization.SemistableReduction.BallFamilie
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.sncLogCoordProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedClosureProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.consequencesOfCut k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem codimLEOfDominatingModel : Desingularization.SemistableReduction.BallFamilies.CodimLEOfDominatingModel k := by
   exact Desingularization.SemistableReduction.BallFamilies.liftCodimCondition_of_gaussPointUnique k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -1179,6 +1198,7 @@ theorem codimLEOfDominatingModel : Desingularization.SemistableReduction.BallFam
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussPointUnique k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem cubeCodimLE : Desingularization.SemistableReduction.BallFamilies.CubeCodimLE k := by
   exact Desingularization.SemistableReduction.BallFamilies.cubeCodimCondition_of_gaussPointUnique k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
@@ -1194,6 +1214,7 @@ theorem cubeCodimLE : Desingularization.SemistableReduction.BallFamilies.CubeCod
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedBlowup_basic_properties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussPointUnique k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem cubeProperties : Desingularization.SemistableReduction.Cubes.CubeProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.cubeProperties_of_gaussNormProperties k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.cubeCodimLE k p n hE)
@@ -1211,6 +1232,7 @@ theorem cubeProperties : Desingularization.SemistableReduction.Cubes.CubePropert
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussNormProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem codim_le_dim_add_rank : Desingularization.SemistableReduction.Cubes.CodimLeDimAddRank k := by
   exact Desingularization.SemistableReduction.BallFamilies.codimLeDimAddRank_of_trdegResidueEqEffPlusRank k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.gaussPointUnique k p n hE)
@@ -1332,6 +1354,7 @@ theorem familyResults : Desingularization.SemistableReduction.Cubes.FamilyResult
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsHomogeneousLogCoord k p n hE),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizationFinite k p n hE),
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizationInvariant k p n hE)⟩
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem stableIdealClosureProperties : Desingularization.SemistableReduction.BallPresentations.StableIdealClosureProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.GaussCenters.stableIdealClosureProperties_of_theories k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -1419,6 +1442,7 @@ theorem sncOfFiniteCoverBlowup : Desingularization.SemistableReduction.SingularL
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.varietyProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedClosureProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.existsChartBlowupSnc k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem strictlyStableProperties : Desingularization.SemistableReduction.SingularLocusIdeals.StrictlyStableProperties k := by
   exact Desingularization.SemistableReduction.SingularLocusIdeals.strictlyStableProperties_of_stableIdealClosureProperties
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
@@ -1458,6 +1482,7 @@ theorem existsLogResolutionGoodLocus : Desingularization.SemistableReduction.Sin
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.coeffPreservationProperties k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.hasTorusPresentations k p n hE)
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.birationalModel_properties k p n hE)
+omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem stableIdealsRestrictAndPullBack : Desingularization.SemistableReduction.SingularLocusIdeals.StableIdealsRestrictAndPullBack k := by
   exact Desingularization.SemistableReduction.SingularLocusIdeals.stableIdealsRestrictAndPullBack
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.normalizedClosureProperties k p n hE)

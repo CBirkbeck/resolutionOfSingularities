@@ -23,6 +23,7 @@ theorem mem_spanIn_singleton_of_isPrimeIn {R : Subalgebra Λ K} {x y : K} (hx : 
 section
 variable {A : Subalgebra Λ K} {S : Set K} {p : Ideal A} {n : ℕ} {x : Fin n → K} {e : Fin n → ℕ}
 
+omit [FaithfulSMul Λ K] in
 theorem exists_spanIn_idealSet_eq_of_mem_minimalPrimes (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {P : Ideal A}
@@ -47,6 +48,7 @@ theorem exists_spanIn_idealSet_eq_of_mem_minimalPrimes (hSA : S ⊆ A) (hp : p.I
   have hPC := hP.2 ⟨hprime, hI⟩ hCP
   exact spanIn_subset_spanIn (by rintro _ ⟨a, ha, rfl⟩; exact hPC ha)
 
+omit [FaithfulSMul Λ K] in
 theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {c : Fin n} (hc : e c ≠ 0) :
@@ -74,6 +76,7 @@ theorem exists_mem_minimalPrimes_spanIn_idealSet_eq (hSA : S ⊆ A) (hp : p.IsPr
   rw [he]
   exact Set.Subset.antisymm hsub (spanIn_subset_spanIn (Set.singleton_subset_iff.2 h2))
 
+omit [FaithfulSMul Λ K] in
 theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {r : ℕ} (P : Fin r → Ideal A)
@@ -114,6 +117,7 @@ theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
   rw [e2] at this
   exact this
 
+omit [FaithfulSMul Λ K] in
 theorem exists_homogeneous_generator_spanIn_idealSet {j : ℕ} {G : TorusGrading Λ K j} (hSA : S ⊆ A) (hp : p.IsPrime)
     (hx : ∀ c, x c ∈ localizationAt A p ∧ x c ≠ 0 ∧ IsPrimeIn (localizationAt A p) (spanIn (localizationAt A p) {x c}))
     (hJ : spanIn (localizationAt A p) S = spanIn (localizationAt A p) {∏ c, x c ^ e c}) {P : Ideal A}

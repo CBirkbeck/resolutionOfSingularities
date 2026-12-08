@@ -114,6 +114,7 @@ theorem subset_spanIn_singleton_of_dominates {Q R' : Subalgebra k K} (hQ : Desin
   rw [ejw]
   field_simp
 
+omit [FaithfulSMul k K] in
 theorem dominates_of_mem_spec_of_dominates {R T R0 R' : Subalgebra k K} (hSubalgLe : R ≤ T) (h0 : R0 ∈ spec T) (h1 : Dominates R' R0)
     (h2 : Dominates R' R) : Dominates R0 R := by
   have hle : R ≤ R0 := hSubalgLe.trans (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec h0)

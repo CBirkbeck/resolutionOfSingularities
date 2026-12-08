@@ -18,14 +18,17 @@ theorem subfieldEmbedding_injective : Function.Injective (subfieldEmbedding Z K1
   Subtype.val_injective.comp Subtype.val_injective
 
 include hK1 in
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem subfieldEmbedding_mem_compositumClosureAdjoinRoot (c : K1) : subfieldEmbedding Z K1 c ∈ (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot :=
   (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot_le_compositumClosureAdjoinRoot (subfieldEmbedding_mem_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1 c)
 
 noncomputable def subfieldToAdjoinRoot : K1 →+* (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot :=
   (subfieldEmbedding Z K1).codRestrict (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot (subfieldEmbedding_mem_compositumClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem coe_subfieldToAdjoinRoot (c : K1) : (subfieldToAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1 c : KK) = subfieldEmbedding Z K1 c := rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem exists_lift_of_isImageFixingIsometry {σ : (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot ≃+* (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot}
     (hσ : IsImageFixingIsometry (simpleRootSetup Z θ g hm hg1 hg0 hgd) σ) :
     ∃ τ : K1 →+* K1, ∀ c, subfieldEmbedding Z K1 (τ c) = σ (subfieldToAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1 c) := by

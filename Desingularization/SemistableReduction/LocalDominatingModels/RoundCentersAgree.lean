@@ -114,6 +114,7 @@ theorem isPrincipalAt_pullback_roundIdeal_of_mem_roundSpace (L : LocalAlgebraInp
 
 end RoundIdealPullback
 
+omit [Desingularization.PerfectBaseField k] in
 theorem roundCentersAgreeOfSameRadius_of_normCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) : RoundSpacesAgreeAtCommonPoint k := by
   intro A B i T N s₀ V₀ H₀ a₀ b₀ c₀ s₁ V₁ H₁ a₁ b₁ c₁ M e hc r₀ r₁ y hy pb₀ pc₀ pb₁ pc₁ hn z hz hd
   obtain ⟨hs₀, -, ha₀, hb₀, hc₀⟩ := r₀.st

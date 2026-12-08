@@ -24,10 +24,12 @@ theorem isPrincipalAt_commonValue_of_mem_centerSpace (L : LocalAlgebraInputs k) 
   have hv := (L.resolutionHypotheses_of_logRegularChartProperties.nv _ _ D.B.F D.B.space D.s' D.B.F.var D.B.F.inv D.st_s'.1.1 D.st_s'.1.2.1).1
   exact ⟨D.lam, (isMonomialGenerators_principalIdeal_of_mem_monomials L D.B hR₀ (isLocalSubalgebra_of_mem L hv hy.1) hyR₀ (D.lam_mono R₀ hR₀)).2⟩
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isPrincipalAt_pullAlong_commonValue_of_mem_resultFrame (L : LocalAlgebraInputs k) (h4 : RoundTubeDescription k) : ∀ z ∈ D.Cf.X, IsPrincipalAt (Desingularization.LogRegularModels.pullback D.B'.space (pullAlong D.i' D.B.space (principalIdeal D.lam))) z :=
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.centerSpace D.weightedIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.2.2.1 (principalIdeal D.lam)
     D.lam_st.1 (D.isPrincipalAt_commonValue_of_mem_centerSpace L)
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isStable_pullbackCommonValueIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (h4 : RoundTubeDescription k) : D.roundFrameBallChain.IsStable D.pullbackCommonValueIdeal :=
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.centerSpace D.weightedIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.1 _
     (D.isStable_pullAlong Fm D.lam_st) (D.isPrincipalAt_pullAlong_commonValue_of_mem_resultFrame L h4)
@@ -39,6 +41,7 @@ theorem resultFrame_dominates_roundFrame : ∀ R' ∈ D.Cf.X, ∃ R ∈ D.B'.spa
   rw [D.round.X_eq] at h
   exact exists_dominates_of_mem_normalizedBlowup h.1
 
+omit [Desingularization.PerfectBaseField k] in
 theorem modelBoundsTaylorNorm_of_isLogRegular (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h4 : RoundTubeDescription k) {u' : D.B'.Point}
     (hu'C : u' ∈ D.Cf.tube D.Cf.X) {zc : Subalgebra k D.B'.K} (hzRI : IsCenterOnNormalizedBlowup D.B'.F D.roundIdeal u' zc) (gz : Desingularization.LogRegularModels.IsLogRegular D.B'.uniformizerIdeal zc) :
     D.roundFrameBallChain.ModelBoundsTaylorNorm D.roundFrameBallChain.unitIdeal D.roundFrameBallChain.unitIdeal u' ∧ D.roundFrameBallChain.ModelBoundsTaylorNorm D.roundFrameBallChain.unitIdeal D.pullbackCommonValueIdeal u' := by

@@ -81,6 +81,7 @@ theorem isLogBlowupPoint_of_wallCenterData (L : LocalAlgebraInputs k) (C : NormC
     exact mul_mem_monomials (pow_mem_monomials h1m hgm d) (hT₀ hy)
   exact C.lb.mono m.s2.1 m.s3.1 t.hu t.c2 t.c3 t.d32 hTm hic
 
+omit [Desingularization.PerfectBaseField k] in
 theorem isSlice_of_isWallModelSequence (L : LocalAlgebraInputs k) (C : NormCalculus k) (Fm : CubeTorusBallProperties k) (hc : IsOneVariableCube A B i μ N) (hM : 0 < M)
     (m : IsWallModelSequence A B i μ M a b Ξ X₁ X₂ X₃ d r) : IsSlice A B i μ M a b Ξ r := by
   refine ⟨m.sr, fun u w ws => ?_⟩

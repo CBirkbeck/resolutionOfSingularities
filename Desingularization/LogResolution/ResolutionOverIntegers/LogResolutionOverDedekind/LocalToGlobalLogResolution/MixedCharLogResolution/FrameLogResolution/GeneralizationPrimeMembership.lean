@@ -130,6 +130,7 @@ theorem base_not_mem_of_one_mem_pullback (w : S') (h : (1 : K) ∈ pullback M.po
 
 end
 
+omit [FaithfulSMul k K] in
 theorem exists_regularParameterSystem_of_isSncAt [IsNoetherianRing k] (M : FunctionFieldModel S k K) (π : IdealSheaf k K) (w : S) (hS : IsSncAt π (M.point w)) :
     IsRegularLocalRing (S.presheaf.stalk w) ∧ ∃ (n : ℕ) (r : Fin n → S.presheaf.stalk w),
       Desingularization.LogResolution.CharZeroEmbeddedResolution.IsRegularParameterSystem (S.presheaf.stalk w) n r ∧ (∀ j, Prime (r j)) ∧

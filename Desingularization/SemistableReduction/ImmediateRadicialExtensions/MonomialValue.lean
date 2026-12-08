@@ -80,6 +80,7 @@ lemma isMonomialValue_zpow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (h : IsMonomia
   | ofNat m => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialValue_pow hx h m
   | negSucc m => rw [zpow_negSucc]; exact isMonomialValue_inv hx (isMonomialValue_pow hx h _)
 
+omit [CharP K p] in
 lemma isMonomialValue_of_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (hγ0 : γ ≠ 0) {m : ℕ} (hm0 : 0 < m) (hmp : m < p)
     (h1 : IsMonomialValue p v x (γ ^ m)) (h2 : IsMonomialValue p v x (γ ^ p)) : IsMonomialValue p v x γ := by
   have hcop : Nat.Coprime m p := Nat.Coprime.symm
@@ -94,6 +95,7 @@ lemma isMonomialValue_of_pow (hx : ∀ i, x i ≠ 0) {γ : ℝ≥0} (hγ0 : γ �
   rw [this]
   exact isMonomialValue_mul hx (isMonomialValue_zpow hx h1 _) (isMonomialValue_zpow hx h2 _)
 
+omit [CharP K p] in
 theorem isValueIndependent_snoc (h : IsValueIndependent p v x) {g : K} (hg : g ≠ 0) (hno : ¬ IsMonomialValue p v x (v g)) :
     IsValueIndependent p v (Fin.snoc x g : Fin (a + 1) → K) := by
   have hx := h.1
@@ -209,6 +211,7 @@ omit [CharP K p] in
 lemma isValueIndependent_fin_zero (x : Fin 0 → K) : IsValueIndependent p v x :=
   ⟨fun i => i.elim0, fun _ _ _ _ _ _ _ => Subsingleton.elim _ _⟩
 
+omit [CharP K p] in
 theorem exists_isValueIndependent_forall_isMonomialValue (N : ℕ) (hN : ∀ (m : ℕ) (x : Fin m → K), Desingularization.MultiplicativelyIndependentValues v x → m ≤ N) :
     ∃ (a : ℕ) (x : Fin a → K), IsValueIndependent p v x ∧ ∀ g, g ≠ 0 → IsMonomialValue p v x (v g) := by
   suffices H : ∀ F (a : ℕ) (x : Fin a → K), N - a ≤ F → IsValueIndependent p v x →

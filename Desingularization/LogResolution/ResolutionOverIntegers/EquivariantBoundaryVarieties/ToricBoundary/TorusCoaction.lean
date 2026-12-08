@@ -50,6 +50,7 @@ theorem coaction_of_mem_piece {l : Fin j → ℤ} {y : K} (hy : y ∈ G.pc l) : 
   rw [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of, coaction_of] at this
   rw [this]; rfl
 
+omit [FaithfulSMul k K] in
 theorem coaction_algebraMap (c : k) : coaction G (algebraMap k K c) = algebraMap k (RationalFunctionField K j) c := by
   have h0 : algebraMap k K c ∈ G.pc 0 := by
     rw [Algebra.algebraMap_eq_smul_one]; exact (G.pc 0).smul_mem c G.one
@@ -57,6 +58,7 @@ theorem coaction_algebraMap (c : k) : coaction G (algebraMap k K c) = algebraMap
 
 noncomputable def coactionAlgHom : K →ₐ[k] RationalFunctionField K j := { coaction G with commutes' := coaction_algebraMap G }
 
+omit [FaithfulSMul k K] in
 theorem coactionAlgHom_apply (x : K) : coactionAlgHom G x = coaction G x := rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.GaussPointCoaction

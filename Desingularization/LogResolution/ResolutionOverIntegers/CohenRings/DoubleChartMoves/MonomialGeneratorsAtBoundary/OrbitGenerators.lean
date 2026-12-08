@@ -72,6 +72,7 @@ theorem isHomogeneous_span_orbitGenerators : (Ideal.span (↑(orbitGenerators D 
 omit [Fact (Nat.Prime p)] in
 theorem unitLastWeight_ne_zero : unitLastWeight D M₀ O ≠ 0 := by have := O.hd; unfold unitLastWeight; omega
 
+omit [Fact (Nat.Prime p)] in
 theorem exists_toOrbitRing_sub_mul_orbitUnit_zpow_mem_span {l : Fin (j + 1) → ℤ} {z : D.S₁} (hz : z ∈ D.𝒢₁.𝒜 l) :
     ∃ c₀ ∈ orbitRingGrading D M₀ 0, toOrbitRing D M₀ z - c₀ * ((orbitUnit D M₀ O ^ (l (Fin.last j) / unitLastWeight D M₀ O) : (OrbitRing D M₀)ˣ) : OrbitRing D M₀) ∈
       Ideal.span (↑(orbitGenerators D M₀ O) : Set (OrbitRing D M₀)) := by

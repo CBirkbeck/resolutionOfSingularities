@@ -102,19 +102,23 @@ def logCoordOfRadicalEq {R : Subalgebra k K} {A B : Set K} (hA : A ⊆ R) (h : r
       obtain ⟨a₀, ha, hn, hr⟩ := C.bdry
       exact ⟨a₀, ha, hn, by rw [← h]; exact hr⟩ }
 
+omit [FaithfulSMul k K] in
 theorem isLogRegular_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (h : radicalIn R (π R) = radicalIn R (π' R))
     (hg : IsLogRegular π R) : IsLogRegular π' R := ⟨logCoordOfRadicalEq hA h hg.some⟩
 
+omit [FaithfulSMul k K] in
 theorem isSncAt_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (h : radicalIn R (π R) = radicalIn R (π' R))
     (hs : IsSncAt π R) : IsSncAt π' R := by
   obtain ⟨C, hC⟩ := hs
   exact ⟨logCoordOfRadicalEq hA h C, hC⟩
 
+omit [FaithfulSMul k K] in
 theorem boundaryMonoid_eq_of_radicalIn_eq {π π' : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (hB : π' R ⊆ R)
     (h : radicalIn R (π R) = radicalIn R (π' R)) : boundaryMonoid π R = boundaryMonoid π' R := by
   ext m
   exact ⟨fun ⟨a, b, c⟩ => ⟨a, b, subset_radicalIn_of_radicalIn_eq hB h c⟩, fun ⟨a, b, c⟩ => ⟨a, b, subset_radicalIn_of_radicalIn_eq hA h.symm c⟩⟩
 
+omit [FaithfulSMul k K] in
 theorem isMonomialIdealAt_of_radicalIn_eq {π π' J : IdealSheaf k K} {R : Subalgebra k K} (hA : π R ⊆ R) (hB : π' R ⊆ R)
     (h : radicalIn R (π R) = radicalIn R (π' R)) (hm : IsMonomialIdealAt π J R) : IsMonomialIdealAt π' J R := by
   unfold IsMonomialIdealAt at *

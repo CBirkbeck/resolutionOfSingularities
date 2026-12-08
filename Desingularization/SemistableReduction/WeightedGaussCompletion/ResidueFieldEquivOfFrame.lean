@@ -55,6 +55,7 @@ theorem subfieldEmbedding_mem_baseClosureAdjoinRoot (c : K1) : subfieldEmbedding
   rw [simpleRootSetup_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1]; exact Subfield.mem_map.2 ⟨c, c.2, rfl⟩
 
 include hK1 in
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residueFieldMap_mem (u : Desingularization.NonarchimedeanAnalysis.NormResidueField K1) : residueFieldMap Z K1 u ∈ residueSubfield (simpleRootSetup Z θ g hm hg1 hg0 hgd).baseClosureAdjoinRoot := by
   obtain ⟨c, hc1, rfl⟩ := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.exists_norm_le_one_residue_eq u
   rw [residueFieldMap_residue Z K1 c hc1]
@@ -66,8 +67,10 @@ noncomputable def residueFieldHom : Desingularization.NonarchimedeanAnalysis.Nor
     ((simpleRootSetup Z θ g hm hg1 hg0 hgd).intermediateResidueField (perfectSubfield_le_baseClosureAdjoinRoot Z θ g hm hg1 hg0 hgd K1 hK1)) fun u =>
     ((simpleRootSetup Z θ g hm hg1 hg0 hgd).mem_intermediateResidueField _ _).2 (residueFieldMap_mem Z θ g hm hg1 hg0 hgd K1 hK1 u)
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem residueFieldHom_apply (u : Desingularization.NonarchimedeanAnalysis.NormResidueField K1) : ((residueFieldHom Z θ g hm hg1 hg0 hgd K1 hK1 u : _) : Desingularization.NonarchimedeanAnalysis.NormResidueField KK) = residueFieldMap Z K1 u := rfl
 
+omit [Fact (Nat.Prime p)] [CompleteSpace KK] [CharP KK p] in
 theorem bijective_residueFieldHom : Function.Bijective (residueFieldHom Z θ g hm hg1 hg0 hgd K1 hK1) := by
   refine ⟨(residueFieldHom Z θ g hm hg1 hg0 hgd K1 hK1).injective, fun y => ?_⟩
   obtain ⟨z, hzK, hz1, hzy⟩ := ((simpleRootSetup Z θ g hm hg1 hg0 hgd).mem_intermediateResidueField _ y).1 y.2

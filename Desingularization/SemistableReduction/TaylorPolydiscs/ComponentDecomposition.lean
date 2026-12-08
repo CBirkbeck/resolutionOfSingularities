@@ -188,6 +188,7 @@ omit [IsUltrametricDist P] in
 lemma coeff_decompositionComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff J (decompositionComponent p a f m) = coeff (exponentMulAdd p a m J) f := rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_exponentMulAdd_assembleComponents (G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) (J : Fin j →₀ ℕ) :
     coeff (exponentMulAdd p a m J) (assembleComponents p a (artinSchreierSubst p a 0) G) = coeff J (G m) := by
   rw [assembleComponents, map_sum, Finset.sum_eq_single m]
@@ -196,9 +197,11 @@ lemma coeff_exponentMulAdd_assembleComponents (G : Fin p → Desingularization.N
     exact coeff_comp_mul_X_pow_of_ne _ _ _ fun J' h => hm' (Fin.ext (exponentMulAdd_inj hp.out.pos m.2 m'.2 h).1.symm)
   · simp
 
+omit [IsUltrametricDist P] in
 lemma decompositionComponent_assembleComponents (G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin p) : decompositionComponent p a (assembleComponents p a (artinSchreierSubst p a 0) G) m = G m := by
   ext J; rw [coeff_decompositionComponent, coeff_exponentMulAdd_assembleComponents]
 
+omit [IsUltrametricDist P] in
 lemma assembleComponents_decompositionComponent (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : assembleComponents p a (artinSchreierSubst p a 0) (decompositionComponent p a f) = f := by
   ext K
   have hm : K a % p < p := Nat.mod_lt _ hp.out.pos

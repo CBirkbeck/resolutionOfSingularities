@@ -97,9 +97,11 @@ omit hX [IsUltrametricDist P] in
 lemma truncTensorSeminorm_le {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (hc : 0 ≤ c) (h : HasBoxPresentationLE v Θ p N c f) :
     truncTensorSeminorm v Θ p N f ≤ c := csInf_le (bddBelow_presentationCosts N f) ⟨hc, h⟩
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_nonneg (N : ℕ) (f : MvPowerSeries (Fin n) P) : 0 ≤ truncTensorSeminorm v Θ p N f :=
   le_csInf (presentationCosts_nonempty hX N f) fun _ hc => hc.1
 
+omit [IsUltrametricDist P] in
 lemma hasBoxPresentationLE_of_truncTensorSeminorm_lt {N : ℕ} {c : ℝ} {f : MvPowerSeries (Fin n) P} (h : truncTensorSeminorm v Θ p N f < c) :
     HasBoxPresentationLE v Θ p N c f := by
   obtain ⟨c', ⟨_, hc'⟩, hlt⟩ := exists_lt_of_csInf_lt (presentationCosts_nonempty hX N f) h
@@ -136,6 +138,7 @@ lemma isUltrametricSeminorm_truncTensorSeminorm (N : ℕ) : IsUltrametricSeminor
     rw [smul_smul, inv_mul_cancel₀ hb, one_smul, norm_inv] at this
     rwa [le_inv_mul_iff₀ (norm_pos_iff.2 hb)] at this
 
+omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_mono {N N' : ℕ} (hp : 1 ≤ p) (hN : N ≤ N') (f : MvPowerSeries (Fin n) P) :
     truncTensorSeminorm v Θ p N f ≤ truncTensorSeminorm v Θ p N' f :=
   csInf_le_csInf (bddBelow_presentationCosts N f) (presentationCosts_nonempty hX N' f) fun _ ⟨h0, h1⟩ => ⟨h0, h1.of_level_le hp hN⟩

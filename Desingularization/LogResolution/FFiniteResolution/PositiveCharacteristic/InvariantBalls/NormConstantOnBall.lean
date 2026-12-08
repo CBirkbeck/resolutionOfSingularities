@@ -9,6 +9,7 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 universe u
 variable (k : Type u) [Field k] [Desingularization.LogResolution.FFiniteCharPos k]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem normConstantOnBallIff_of_gaussBoundRules (hL : BallAppending.CommutativeAlgebraHypotheses k) (hC : BallAppending.OrderCalculus k) (hGaussBoundRules : GaussBoundRules k) (hBU : BoundedPassesToBlowup k) (hSA : BallFamilies.PowerSeriesMapProperties k) :
     NormConstantOnBallIff k := by
   intro A t W w x y c τ r ht hW hw hx hy hxy hτ hT hr0 hr1

@@ -82,14 +82,17 @@ theorem specMap_comp_fromSpecStalk_closedPoint {S : Scheme.{u}} {x : S} {R : Com
     [IsLocalHom φ.hom] : (Spec.map φ ≫ S.fromSpecStalk x).base (IsLocalRing.closedPoint R) = x := by
   rw [Scheme.Hom.comp_apply, Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
 
+omit [FaithfulSMul k K] in
 theorem fromSpecDominating_closedPoint : (fromSpecDominating M x L hd).base (IsLocalRing.closedPoint (CommRingCat.of L)) = x := by
   have := isLocalHom_stalkToSubalgebra M hd
   exact specMap_comp_fromSpecStalk_closedPoint (CommRingCat.ofHom (stalkToSubalgebra M x L hd.1))
 
+omit [FaithfulSMul k K] in
 theorem top_le_preimage_fromSpecDominating (V : S.Opens) (hV : x ∈ V) : (⊤ : (Spec (CommRingCat.of L)).Opens) ≤ fromSpecDominating M x L hd ⁻¹ᵁ V := by
   rw [Scheme.preimage_eq_top_of_closedPoint_mem (fromSpecDominating M x L hd) (by rw [fromSpecDominating_closedPoint]; exact hV)]
 
 set_option backward.isDefEq.respectTransparency false in
+omit [FaithfulSMul k K] in
 theorem fromSpecDominating_appLE (V : S.Opens) (hV : x ∈ V) :
     (fromSpecDominating M x L hd).appLE V ⊤ (top_le_preimage_fromSpecDominating M x L hd V hV) ≫ (Scheme.ΓSpecIso (CommRingCat.of L)).hom =
       S.presheaf.germ V x hV ≫ CommRingCat.ofHom (stalkToSubalgebra M x L hd.1) := by
@@ -107,6 +110,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {S : Scheme.{u}} [IsIntegral S] (M : FunctionFieldModel S k K)
   (x : S) (L : Subalgebra k K) [IsLocalRing L] (hd : Dominates L (M.point x))
 
+omit [FaithfulSMul k K] in
 theorem comap_fromSpecDominating_ideal_top (I : S.IdealSheafData) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L)
     (hspan : Ideal.map ((stalkToSubalgebra M x L hd.1).comp (S.presheaf.germ (V : S.Opens) x hV).hom) (I.ideal V) = Ideal.span {j}) :
     (I.comap (fromSpecDominating M x L hd)).ideal ⟨⊤, isAffineOpen_top _⟩ =
@@ -124,6 +128,7 @@ theorem comap_fromSpecDominating_ideal_top (I : S.IdealSheafData) (V : S.affineO
     rw [k']; rfl
   rw [e, ← Ideal.map_map, hspan, Ideal.map_span, Set.image_singleton]
 
+omit [FaithfulSMul k K] in
 theorem isLocallyGeneratedByNonZeroDivisor_comap (I : S.IdealSheafData) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L) (hj : (j : K) ≠ 0)
     (hspan : Ideal.map ((stalkToSubalgebra M x L hd.1).comp (S.presheaf.germ (V : S.Opens) x hV).hom) (I.ideal V) = Ideal.span {j}) :
     Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (I.comap (fromSpecDominating M x L hd)) := by

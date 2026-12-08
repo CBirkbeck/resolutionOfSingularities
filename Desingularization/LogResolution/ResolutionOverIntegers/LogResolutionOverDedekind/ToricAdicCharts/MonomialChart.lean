@@ -102,6 +102,7 @@ section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] {A : Subalgebra k K} {p : ℕ}
   {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} {e : Fin r → Kˣ} {α β : Fin r → ℤ}
 
+omit [FaithfulSMul k K] in
 theorem isUnitIn_unitMonomial_div_pow_ord (T : IsMonomialChart A Q e α β) {π' : IdealSheaf k K} {ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) {g : K} (hg : LocalToricChart.IsMonomialGenerator π' ξ g) (a : Fin r → ℤ) :
     IsUnitIn ξ (unitMonomial e a / g ^ (ord π' ξ (unitMonomial e a))) := by
@@ -120,6 +121,7 @@ theorem isUnitIn_unitMonomial_div_pow_ord (T : IsMonomialChart A Q e α β) {π'
   rw [heq] at h
   rwa [LocalToricChart.ord_eq_of_isUnitIn_div_zpow hg h]
 
+omit [FaithfulSMul k K] in
 theorem exists_isFacetFunctional_ord_of_isBoundaryComponent (T : IsMonomialChart A Q e α β) {π' : IdealSheaf k K} {R ξ : Subalgebra k K} (hξA : ξ ∈ spec A)
     (hαξ : unitMonomial e α ∈ nonUnitsIn ξ) (hradξ : radicalIn ξ (π' ξ) = radicalIn ξ {unitMonomial e β}) (hRξ : R ≤ ξ) (hc : IsBoundaryComponent π' ξ) :
     ∃ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ ∧ (∀ a ∈ Q, IsUnitIn R (unitMonomial e a) → φ a = 0) ∧

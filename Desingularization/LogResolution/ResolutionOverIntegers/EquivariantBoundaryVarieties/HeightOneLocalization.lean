@@ -4,6 +4,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension IsLoca
 universe u
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem isChartPoint_localizationAt {R : Subalgebra k K} (hR : IsChartPoint R) (P : Ideal R) [hP : P.IsPrime] : IsChartPoint (localizationAt R P) := by
   obtain ⟨A, hA, hRA⟩ := hR
   exact ⟨A, hA, NormalAffineChart.mem_spec_trans hRA ⟨P, hP, rfl⟩⟩
@@ -14,6 +15,7 @@ omit [FaithfulSMul k K] in
 theorem not_isUnit_toLocalization_of_mem {R : Subalgebra k K} {P : Ideal R} (hP : P.IsPrime) {a : R} (ha : a ∈ P) :
     ¬ IsUnit (toLocalization R P a) := fun hu => (NormalAffineChart.mem_iff_not_isUnitIn_localizationAt hP a).1 ha ((NormalAffineChart.isUnitIn_iff_isUnit (toLocalization R P a)).2 hu)
 
+omit [FaithfulSMul k K] in
 theorem isDiscreteValuationRing_localizationAt_of_height_le_one [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (P : Ideal R) [hP : P.IsPrime] (hh : P.height ≤ 1)
     (h0 : P ≠ ⊥) : IsDiscreteValuationRing (localizationAt R P) := by
   obtain ⟨hL, -, -, hN, -, hIC, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint (isChartPoint_localizationAt hR P)

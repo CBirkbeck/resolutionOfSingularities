@@ -268,6 +268,7 @@ theorem evaluation_comp_eq_of_section (G : NaturalPolydiscChart p B N S₁) (r' 
       exacts [(map_natCast ((ev.comp (reductionToAway G r')).comp G.φ) p).trans hp0, hx0]
   exact fun x => RingHom.congr_fun key2 x
 
+omit [Fact (Nat.Prime p)] in
 theorem comp_expansionMap_eq_id (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) (ev : Localization.Away (denominatorPoly G r') →+* TorsorCoordRing p C r')
     (hev' : ∀ x, ev (torsorCoordRingToAway G r' x) = x)
     (hb : ∀ b, ev (algebraMap _ _ (MvPolynomial.X b : MvPolynomial (Fin nB) (TorsorCoordRing p C r'))) = 0) :

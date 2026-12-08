@@ -82,6 +82,7 @@ theorem isLogBlowupPoint_of_wallPointCenters (L : CommutativeAlgebraHypotheses k
     exact mul_mem_monomials (pow_mem_monomials h1m hgm d) (hT₀ hy)
   exact C.lb.mono m.s2.1 m.s3.1 t.hu t.c2 t.c3 t.d32 hTm hic
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isSlice_of_memberModels (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M)
     (m : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r) : IsSlice A B i μ M a b Ξ r := by
   refine ⟨m.sr, fun u w ws => ?_⟩

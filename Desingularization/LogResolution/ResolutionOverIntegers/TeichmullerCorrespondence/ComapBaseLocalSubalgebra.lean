@@ -23,6 +23,7 @@ theorem isLocalSubalgebra_of_mem {W : PointSpace Λ K} (hW : IsNormalVariety W) 
   obtain ⟨A, -, hRA, -⟩ := exists_isNormalAffineChart_mem_spec hW hR
   exact (NormalAffineChart.mem_spec_iff.1 hRA).1
 
+omit [FaithfulSMul Λ K] in
 theorem ideal_subset_of_isCoherentIdeal {W : PointSpace Λ K} (hW : IsNormalVariety W) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal W J) {R : Subalgebra Λ K}
     (hR : R ∈ W) : J R ⊆ R := by
   obtain ⟨A, hA, hRA, hAW⟩ := exists_isNormalAffineChart_mem_spec hW hR

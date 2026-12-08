@@ -13,6 +13,7 @@ lemma idealNorm_pos (C : OrderCalculus k) {J : IdealSheaf k A.K} (hs : A.IsStabl
     (hG : IsLogRegularAtCenter A.F s x) : 0 < A.idealNorm J x :=
   ((C.num A.K A.j A.F s J hs.1 hJ.1 x hx).2 hG).2.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma isMaxOfRange_idealNorm_radicalDenomIdeal_ballSup (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) (h2 : 0 < A.idealNorm g₂ x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) :
     IsMaxOfRange (A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ partialDegreeSum d ν * A.idealNorm g₂ x ^ ν) ^ ν.factorial *
@@ -29,6 +30,7 @@ lemma isMaxOfRange_idealNorm_radicalDenomIdeal_ballSup (L : CommutativeAlgebraHy
   conv_rhs => rw [hM, pow_add]
   rw [← hM]; ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 lemma ballSup_le_ballSup_ratio_iff_le (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (S : RadicalHypotheses A s W' g₁ g₂ ν D d) {x : A.Point} (hx : x ∈ A.F.tube A.space)
     (hG : IsLogRegularAtCenter A.F s x) (h12 : A.idealNorm g₁ x ≤ A.idealNorm g₂ x) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (hab : Λ ^ ν.factorial * A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x = A.idealNorm (radicalPowIdeal s g₁ g₂ ν D d) x) {r : ℝ} (hr0 : 0 ≤ r)

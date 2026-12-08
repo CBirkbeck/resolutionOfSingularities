@@ -51,6 +51,7 @@ theorem valuation_lt_one_of_inv_not_mem {V : ValuationSubring K} {x : K} (hx : x
   refine lt_of_le_of_ne ((V.valuation_le_one_iff _).2 hx) fun e => h ?_
   rw [← V.valuation_le_one_iff, map_inv₀, e, inv_one]
 
+omit [FaithfulSMul k K] in
 theorem exists_dvr_dominating_not_mem_of_not_mem [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) {f : K} (hf : f ∉ R) :
     ∃ V : ValuationSubring K, IsDiscreteValuationRing V ∧ (R : Set K) ⊆ V ∧
       (∀ x ∈ R, ¬ IsUnitIn R x → V.valuation x < 1) ∧ f ∉ V := by

@@ -91,6 +91,7 @@ omit [FaithfulSMul k K] in
 theorem le_normalization (A : Subalgebra k K) : A ≤ ToricExtension.normalization A := fun x hx =>
   mem_normalization.2 (isIntegral_algebraMap (R := A) (A := K) (x := ⟨x, hx⟩))
 
+omit [FaithfulSMul k K] in
 theorem exists_subset_eq_spanIn_of_isCoherentIdeal {X : PointSpace k K} (hX : IsNormalVariety X) {π : IdealSheaf k K} (hπ : IsCoherentIdeal X π) {R : Subalgebra k K}
     (hR : R ∈ X) : ∃ S : Set K, S ⊆ R ∧ π R = spanIn R S := by
   obtain ⟨⟨s, -, -, hs, hXs⟩, -⟩ := hX
@@ -110,6 +111,7 @@ theorem isNormal_of_mem_of_isNormalVariety {X : PointSpace k K} (hX : IsNormalVa
   rw [e] at hx ⊢
   exact mem_localizationAt_of_isIntegral hp (hs A hAs).2.2 x hx
 
+omit [FaithfulSMul k K] in
 theorem isStrictNormalCrossingsPrincipal_of_one_mem_pullback {j : ℕ} (F : EquivariantBoundaryVariety k K j) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J)
     (hJc : IsCosupportedIn F.X J (pullback F.X F.π)) {R : Subalgebra k K} (hR : R ∈ normalizedBlowup F.X J)
     (h1 : (1 : K) ∈ pullback F.X F.π R) : IsStrictNormalCrossingsPrincipal (pullback F.X F.π) R := by

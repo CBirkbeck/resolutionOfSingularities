@@ -72,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · intro hf
     exact ⟨R₀, hR₀, hd, hf⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.pullback_eq_of_mem {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} (hJ : IsCoherentIdeal X J) {R : Subalgebra k K}
     (hR : R ∈ X) : pullback X J R = J R := by
   rw [pullback_eq_spanIn_of_dominates hX J hR (isLocalSubalgebra_of_mem hX hR) ⟨le_rfl, subset_rfl⟩]
@@ -85,6 +86,7 @@ omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isOpenSubspace_self {X : PointSpace k K} (hX : IsNormalVariety X) : IsOpenSubspace X X :=
   ⟨subset_rfl, fun _ hR => VarietyProperties.exists_chart_mem_spec_subset hX hR⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.BaseChart.isBlowupModel_self {j : ℕ} (F : EquivariantBoundaryVariety k K j) : F.IsBlowupModel F.X := by
   refine ⟨_, isAdmissibleIdeal_one, Set.Subset.antisymm (fun R hR => ?_) ?_⟩
   · have hn : ∀ x : K, IsIntegral R x → x ∈ R := by

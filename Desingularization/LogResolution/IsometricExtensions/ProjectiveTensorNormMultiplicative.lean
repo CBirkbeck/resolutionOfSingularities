@@ -12,6 +12,7 @@ variable {P E N : Type u} [NormedField P] [IsUltrametricDist P] [NormedField E]
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r)
 include hE hN hsph hon
 
+omit [IsUltrametricDist P] in
 theorem projectiveTensorNorm_one : projectiveTensorNorm P (1 : E ⊗[P] N) = 1 := by
   rw [Algebra.TensorProduct.one_def, projectiveTensorNorm_tmul hE hN hsph hon, norm_one, norm_one, one_mul]
 

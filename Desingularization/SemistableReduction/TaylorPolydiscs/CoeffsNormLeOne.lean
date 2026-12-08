@@ -84,6 +84,7 @@ lemma lt_pow_degree_succ (J : σ →₀ ℕ) (m : σ) : J m < p ^ (J.degree + 1)
   lt_of_le_of_lt (Finsupp.le_degree m J)
     (lt_trans (Nat.lt_succ_self _) (Nat.lt_pow_self hp.out.one_lt))
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorPolynomial_eq_of_lt (N N' : ℕ) (x : E) (J : σ →₀ ℕ) (hJ : ∀ m, J m < p ^ (N + 1))
     (hJ' : ∀ m, J m < p ^ (N' + 1)) : coeff J (taylorPolynomial u hu N x) = coeff J (taylorPolynomial u hu N' x) := by
   rcases le_total N N' with h | h
@@ -94,6 +95,7 @@ lemma coeff_taylorPolynomial_eq_of_lt (N N' : ℕ) (x : E) (J : σ →₀ ℕ) (
 
 noncomputable def taylorFun (x : E) : MvPowerSeries σ E := fun J => coeff J (taylorPolynomial u hu J.degree x)
 
+omit [IsUltrametricDist E] in
 lemma coeff_taylorFun (x : E) (J : σ →₀ ℕ) (N : ℕ) (hJ : ∀ m, J m < p ^ (N + 1)) :
     coeff J (taylorFun u hu x) = coeff J (taylorPolynomial u hu N x) :=
   coeff_taylorPolynomial_eq_of_lt u hu _ _ x J (lt_pow_degree_succ J) hJ

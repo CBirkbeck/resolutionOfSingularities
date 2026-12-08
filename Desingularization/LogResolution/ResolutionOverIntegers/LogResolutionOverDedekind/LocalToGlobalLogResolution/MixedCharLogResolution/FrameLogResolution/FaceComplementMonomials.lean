@@ -63,6 +63,7 @@ theorem faceComplementMonomials_subset_nonUnitsIn_and_radicalIn (T : Desingulari
         exact h4
     exact hspan hk
 
+omit [FaithfulSMul k K] in
 theorem eq_of_ord_eq_isFacetFunctional (T : Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.ToricAdicChart p A Q e α β) {π' : IdealSheaf k K} {R ξ₁ ξ₂ : Subalgebra k K} (hR : R ∈ spec A)
     (h₁A : ξ₁ ∈ spec A) (h₂A : ξ₂ ∈ spec A) (hrad₁ : radicalIn ξ₁ (π' ξ₁) = radicalIn ξ₁ {unitMonomial e β})
     (hrad₂ : radicalIn ξ₂ (π' ξ₂) = radicalIn ξ₂ {unitMonomial e β}) (hR₁ : R ≤ ξ₁) (hR₂ : R ≤ ξ₂) (hc₁ : IsBoundaryComponent π' ξ₁)

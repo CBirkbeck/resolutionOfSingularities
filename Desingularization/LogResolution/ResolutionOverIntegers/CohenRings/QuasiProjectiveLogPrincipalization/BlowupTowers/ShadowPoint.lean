@@ -198,6 +198,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [h0, e, halg, h1, hneg] at hlt
   exact lt_irrefl _ hlt
 
+omit [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.inUnitBall_shadow_of_inIntrinsicUnitBall {π : IdealSheaf Λ K} {W : PointSpace Λ K} {P Q : UntiltPoint Vp Λ K t} {R : Subalgebra Λ K} (hR : R ∈ W)
     (hU : InIntrinsicUnitBall π R P Q) : InUnitBall π W P (shadow Q hU.1.2.1.1) := by
   obtain ⟨hSG, ⟨ηP, ηQ, h1, h2, hN⟩, hmon⟩ := hU

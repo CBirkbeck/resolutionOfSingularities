@@ -25,10 +25,12 @@ theorem isPrincipalAt_coordinate_of_mem_dominatingSpace (L : CommutativeAlgebraH
   have hv := (L.localResolutionHypotheses.nv _ _ D.B.F D.B.space D.s' D.B.F.var D.B.F.inv D.st_s'.1.1 D.st_s'.1.2.1).1
   exact ⟨D.lam, (principalIdeal_isGeneratedByMonomials L D.B hR₀ (isLocalSubalgebra_of_mem L hv hy.1) hyR₀ (D.lam_mono R₀ hR₀)).2⟩
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isPrincipalAt_pullbackIdeal_coordinate (L : CommutativeAlgebraHypotheses k) (h4 : RoundTubeProperties k) : ∀ z ∈ D.Cf.X, IsPrincipalAt (pullback D.B'.space (pullbackIdeal D.i' D.B.space (principalIdeal D.lam))) z :=
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.2.2.1 (principalIdeal D.lam)
     D.lam_st.1 (D.isPrincipalAt_coordinate_of_mem_dominatingSpace L)
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isStable_coordinateIdealOnRounding (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (h4 : RoundTubeProperties k) : D.frameWithBallChain.IsStable D.coordinateIdealOnRounding :=
   (h4 D.B D.B' D.i' D.T D.N' D.s' D.dominatingSpace D.twistedPullbackWeightIdeal D.a D.b D.c D.M 0 D.Cf D.c₀ D.c₁ D.round).2.2.2.1 _
     (D.isStable_pullbackIdeal Fm D.lam_st) (D.isPrincipalAt_pullbackIdeal_coordinate L h4)
@@ -40,6 +42,7 @@ theorem exists_dominates_of_mem_roundingTorusVariety : ∀ R' ∈ D.Cf.X, ∃ R 
   rw [D.round.X_eq] at h
   exact exists_dominates_of_mem_normalizedBlowup h.1
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isDominatedAt_oneIdeal_and_coordinateIdealOnRounding (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) {u' : D.B'.Point}
     (hu'C : u' ∈ D.Cf.tube D.Cf.X) {zc : Subalgebra k D.B'.K} (hzRI : IsCenterOnBlowup D.B'.F D.roundedIdeal u' zc) (gz : IsLogRegular D.B'.boundaryIdeal zc) :
     D.frameWithBallChain.IsDominatedAt D.frameWithBallChain.oneIdeal D.frameWithBallChain.oneIdeal u' ∧ D.frameWithBallChain.IsDominatedAt D.frameWithBallChain.oneIdeal D.coordinateIdealOnRounding u' := by

@@ -45,6 +45,7 @@ end OrthonormalFlagBasis
 namespace OrthonormalFlagBasis
 variable {S : SimpleRootSetup K} {N : ℕ} (W : OrthonormalFlagBasis S N)
 
+omit [CompleteSpace K] in
 theorem residueFrameVector_mem_adjoin_residueBasis (hPK1 : S.P ≤ S.baseClosureAdjoinRoot) (F : OrthogonalFrame S) (a : Fin F.m) {D : ℕ} (n d : Fin D → K)
     (hn : ∀ j, n j ∈ Submodule.span S.P (Set.range W.w))
     (hd : ∀ j, d j ∈ Submodule.span S.P (Set.range W.w)) (hn1 : ∀ j, ‖n j‖ ≤ 1) (hd1 : ∀ j, ‖d j‖ = 1)

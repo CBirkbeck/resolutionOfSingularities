@@ -68,17 +68,22 @@ theorem normalizedBlowupUniversalProperties (hFN : Desingularization.LogResoluti
 omit [IsLocalRing Λ] [IsDomain Λ] in
 theorem extendByClosureIsCoherent : ExtendByClosureIsCoherent Λ := extendByClosureIsCoherent_of_axioms Λ (specAxioms Λ) (torusGradingAxioms Λ) (normalVarietyAxioms Λ)
 
+omit [IsLocalRing Λ] in
 theorem normalizedBlowupOfNormalizedBlowup (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupOfNormalizedBlowup Λ :=
   normalizedBlowupOfNormalizedBlowup_of_axioms Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (normalizedBlowupProperties Λ hFN) (normalizedBlowupUniversalProperties Λ hFN) (extendByClosureIsCoherent Λ)
 
+omit [IsLocalRing Λ] in
 theorem blowupModelProperties (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : BlowupModelProperties Λ :=
   blowupModelProperties_of_specAxioms Λ (specAxioms Λ) (normalVarietyAxioms Λ) (idealSheafAxioms Λ) (integralClosureAxioms Λ) (integralClosureIdealIsHomogeneous Λ hFN) (valuativeCriterion Λ) (normalizedBlowupProperties Λ hFN)
     (normalizedBlowupUniversalProperties Λ hFN) (localSeminormProperties Λ) (extendByClosureIsCoherent Λ) (normalizedBlowupOfNormalizedBlowup Λ hFN)
 
+omit [IsLocalRing Λ] in
 theorem pullbackToOpenIsAdmissibleIdeal (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : PullbackToOpenIsAdmissibleIdeal Λ := (blowupModelProperties Λ hFN).pullbackIdealQuasiCoherent
 
+omit [IsLocalRing Λ] in
 theorem normalizedBlowupIsNormalVariety (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : NormalizedBlowupIsNormalVariety Λ := (normalizedBlowupUniversalProperties Λ hFN).normalizedBlowup_isNormalVariety
 
+omit [IsLocalRing Λ] in
 theorem spaceIsBlowupModel (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) : SpaceIsBlowupModel Λ :=
   spaceIsBlowupModel_of_normalizedBlowup (normalizedBlowupIsNormalVariety Λ hFN)
 

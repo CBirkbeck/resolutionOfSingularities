@@ -85,6 +85,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spec_of_isPrimeSpanIn {A u : Subalgebra k K} (hu : u ∈ spec A) {x : K} (hxn : x ∈ nonUnitsIn u) (hx : IsPrimeSpanIn u x) :
     ∃ O ∈ spec A, u ≤ O ∧ (∀ z ∈ u, z ∈ spanIn u {x} → z ∈ nonUnitsIn O) ∧
       (∀ z ∈ u, z ∉ spanIn u {x} → IsUnitIn O z) := by

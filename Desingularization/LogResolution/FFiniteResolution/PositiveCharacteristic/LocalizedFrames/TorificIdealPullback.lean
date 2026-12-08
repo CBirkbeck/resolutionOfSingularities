@@ -35,6 +35,7 @@ theorem isPrincipalAt_pullback_iff_torificIdeal (L : CommutativeAlgebraHypothese
   have e := exists_spanIn_eq_singleton_iff_of_pow_mul L hN hL hgm.2.1 d hPQ
   unfold IsPrincipalAt; rw [eS]; exact e
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem isEquivalentAt_of_memberModels (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k) (Fm : FamilyProperties k) (hc : IsCubeOneVariable A B i μ N) (hM : 0 < M)
     {a₀ b₀ r₀ a b r : IdealSheaf k A.K} {Ξ₀ Y₁ Y₂ Y₃ Ξ X₁ X₂ X₃ : IdealSheaf k B.K} {d₀ d : ℕ}
     (m0 : MemberModels A B i μ M a₀ b₀ Ξ₀ Y₁ Y₂ Y₃ d₀ r₀) (ml : MemberModels A B i μ M a b Ξ X₁ X₂ X₃ d r)

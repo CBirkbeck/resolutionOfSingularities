@@ -64,18 +64,22 @@ variable (ξ : WittVector p O) (hξ : IsDistinguished V ξ) [IsDomain (UntiltRin
   (t : Fin m → k) (hadm : ∀ i, untiltFieldNorm V ξ (f (algebraMap k A (t i))) < 1)
   (hbdd : ∀ c : k, untiltFieldNorm V ξ (f (algebraMap k A c)) ≤ 1)
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_support : (pointOfRingHom ξ hξ f t hadm hbdd).R = localizationAt A (RingHom.ker f) := rfl
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_eval_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (a b : A) (hb : f b ≠ 0) (hab : x = a / b) :
     (pointOfRingHom ξ hξ f t hadm hbdd).η ⟨x, hx⟩ = f a / f b :=
   (exists_ringHom_localizationAt_ker_extends f).choose_spec.1 ⟨x, hx⟩ a b hb hab
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_seminorm_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (a b : A) (hb : f b ≠ 0) (hab : x = a / b) :
     (pointOfRingHom ξ hξ f t hadm hbdd).seminorm x = (untiltFieldNorm V ξ (f a / f b) : ℝ) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
   rw [dite_eq_left hx]
   exact congrArg (fun z => (untiltFieldNorm V ξ z : ℝ)) (pointOfRingHom_eval_eq_div ξ hξ f t hadm hbdd hx a b hb hab)
 
+omit [FaithfulSMul k K'] in
 theorem pointOfRingHom_eval_eq_of_extension {A' : Subalgebra k K'} (hAA : A ≤ A') (e : A' →+* UntiltField V ξ)
     (hf : ∀ a : A, f a = e ⟨a, hAA a.2⟩) {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (hx' : x ∈ A') :
     (pointOfRingHom ξ hξ f t hadm hbdd).η ⟨x, hx⟩ = e ⟨x, hx'⟩ := by
@@ -98,6 +102,7 @@ theorem untiltFieldNorm_one (hξ' : IsDistinguished V ξ) (hCy : UntiltFieldIsVa
   have h0 : untiltFieldNorm V ξ 1 ≠ 0 := fun h => one_ne_zero ((hz 1).1 h)
   exact (mul_eq_left₀ h0).1 h1.symm
 
+omit [FaithfulSMul k K'] in
 theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V) (hle : ∀ a : A, untiltFieldNorm V ξ (f a) ≤ 1) :
     ∃ m : Ideal A, m.IsPrime ∧ RingHom.ker f ≤ m ∧ (∀ a, a ∈ m ↔ untiltFieldNorm V ξ (f a) < 1) ∧
       IsCenter (pointOfRingHom ξ hξ f t hadm hbdd) (localizationAt A m) := by
