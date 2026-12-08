@@ -29,7 +29,6 @@ theorem isFiniteMonomialSum_single_mul (q : Q') (a : A) : IsFiniteMonomialSum T 
 theorem isFiniteMonomialSum (z : ToricTensor T hQ) : IsFiniteMonomialSum T hQ z := by
   classical
   induction z using toricTensor_induction_on T hQ with
-  | h0 => exact ⟨0, by rw [Finsupp.sum_zero_index]⟩
   | hadd x y hx hy => exact isFiniteMonomialSum_add T hQ hx hy
   | hm m a =>
     induction m using AddMonoidAlgebra.induction_linear with
@@ -43,7 +42,6 @@ theorem toField_mem_adjoin {A' : Subalgebra Λ K} (hA' : A' = Algebra.adjoin Λ 
     (z : ToricTensor T hQ) : toField T hQ z ∈ A' := by
   subst hA'
   induction z using toricTensor_induction_on T hQ with
-  | h0 => rw [map_zero]; exact Subalgebra.zero_mem _
   | hadd x y hx hy => rw [map_add]; exact Subalgebra.add_mem _ hx hy
   | hm m a =>
     rw [map_mul, toField_includeMonoidAlgebra, toField_includeChart]

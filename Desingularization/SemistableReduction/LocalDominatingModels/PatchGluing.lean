@@ -52,7 +52,7 @@ theorem existsPatchOnSlice (h2 : ExistsPatchOnSliceForAllFrames k) : (pointwiseC
       restrictPoint Fm Y h (LocusPoint.mk u hu) = w ∧ (pointwiseCalculus L Fm C Y).lg ((pointwiseCalculus L Fm C Y).mu v hv) (LocusPoint.mk u hu) =
         (pointwiseCalculus L Fm C Y).lg a w - (pointwiseCalculus L Fm C Y).lg b w := fun u hu hr e =>
     ⟨restrictPoint_eq_of_isRestriction Fm Y h (LocusPoint.mk u hu) hr, by
-      show logNorm (muQIdeal L Fm C Y v hv) (LocusPoint.mk u hu) = logNorm a w - logNorm b w
+      show logNorm (muQIdeal Fm Y v hv) (LocusPoint.mk u hu) = logNorm a w - logNorm b w
       rw [logNorm_muQIdeal L Fm C Y, logNorm_sub_eq L a b w]; exact e⟩
   have R := H w.1 w.2 (by rw [← cast_natBound_eq_bound v, ← logNorm_sub_eq L a b w] at *; exact hlo.le)
     (by rw [← logNorm_sub_eq L a b w]; exact hhi.le)

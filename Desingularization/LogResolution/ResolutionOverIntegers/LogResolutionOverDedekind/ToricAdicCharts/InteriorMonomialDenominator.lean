@@ -58,7 +58,6 @@ theorem hasInteriorMonomialDenominator_includeMonoidAlgebra (hB1 : ∀ a ∈ Q',
 theorem hasInteriorMonomialDenominator (hB1 : ∀ a ∈ Q', ∃ b ∈ Q, ∃ n : ℕ, a + n • Fin.append β (0 : Fin l → ℤ) = Fin.append b 0)
     (x : MonoidAlgebraTensor T hQ) : HasInteriorMonomialDenominator T hQ x := by
   induction x using monoidAlgebraTensor_induction T hQ with
-  | h0 => exact hasInteriorMonomialDenominator_zero T hQ
   | hm m a => exact hasInteriorMonomialDenominator_mul_includeSubalgebra T hQ a (hasInteriorMonomialDenominator_includeMonoidAlgebra T hQ hB1 m)
   | hadd x y hx hy => exact hasInteriorMonomialDenominator_add T hQ hx hy
 

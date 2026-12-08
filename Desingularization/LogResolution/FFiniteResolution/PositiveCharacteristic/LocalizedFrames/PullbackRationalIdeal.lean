@@ -31,12 +31,12 @@ theorem isStable_principalIdeal_variable_and_mem_monomials {S : Finset Variable}
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.2.2.2.2.1
     ⟨v, Finset.mem_sdiff.2 ⟨hv, Finset.notMem_empty v⟩⟩
 
-def variableRationalIdeal (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (Y : CubeSystem k) {S : Finset Variable} (v : Variable) (hv : v ∈ S) : StableRationalIdeal (Y.A S) :=
+def variableRationalIdeal (Fm : FamilyProperties k) (Y : CubeSystem k) {S : Finset Variable} (v : Variable) (hv : v ∈ S) : StableRationalIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_variable_and_mem_monomials Fm Y v hv).1, one_pos⟩
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_variableRationalIdeal {S : Finset Variable} (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A S)) :
-    logNorm (variableRationalIdeal L Fm C Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
+    logNorm (variableRationalIdeal Fm Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
   rw [idealNorm_principalIdeal L (isStable_principalIdeal_variable_and_mem_monomials Fm Y v hv).2 w.2.1]
   simp
@@ -50,12 +50,12 @@ theorem logNorm_pullbackRationalIdeal {S T : Finset Variable} (h : S ⊆ T) (a :
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_variableRationalIdeal_eq_restrictPoint {S T : Finset Variable} (h : S ⊆ T) (v : Variable) (hv : v ∈ S) (w : NormalizedTube (Y.A T)) :
-    logNorm (variableRationalIdeal L Fm C Y v (h hv)) w = logNorm (variableRationalIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
+    logNorm (variableRationalIdeal Fm Y v (h hv)) w = logNorm (variableRationalIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_variableRationalIdeal L Fm C, logNorm_variableRationalIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
 omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem dominatedLocus_one_subset_variable {S : Finset Variable} (s : StableIdeal (Y.A S)) (v : Variable) (hv : v ∈ S) :
-    dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (variableRationalIdeal L Fm C Y v hv) := by
+    dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (variableRationalIdeal Fm Y v hv) := by
   intro w hw
   have gd := isLogRegularAtCenter_of_mem_dominatedLocus_one C hw
   obtain ⟨R, c, -⟩ := id gd
@@ -95,7 +95,7 @@ noncomputable def toPointwiseCalculus (L : CommutativeAlgebraHypotheses k) (Fm :
   mul := rationalIdealMul C
   sup := rationalIdealSup C
   pow := rationalIdealPow C
-  mu v hv := variableRationalIdeal L Fm C Y v hv
+  mu v hv := variableRationalIdeal Fm Y v hv
   pull h := pullbackRationalIdeal Fm Y h
   lg_one _ := logNorm_rationalIdealOne L C
   lg_pi _ := logNorm_rationalIdealBoundary C

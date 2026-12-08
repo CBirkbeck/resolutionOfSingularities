@@ -67,7 +67,7 @@ theorem tensorIncludeLeft_single_appendZeroSubmonoidHom (q : Q) : tensorIncludeL
     ← RingHom.algebraMap_toAlgebra (monoidAlgebraLift (subalgebraMonomial T)), Algebra.algebraMap_eq_smul_one (AddMonoidAlgebra.single q 1),
     ← TensorProduct.smul_tmul]
 
-theorem tensorSubalgebra_induction {P : TensorSubalgebra T hQ → Prop} (h0 : P 0) (hm : ∀ m a, P (tensorIncludeLeft T hQ m * tensorIncludeRight T hQ a))
+theorem tensorSubalgebra_induction {P : TensorSubalgebra T hQ → Prop} (hm : ∀ m a, P (tensorIncludeLeft T hQ m * tensorIncludeRight T hQ a))
     (hadd : ∀ x y, P x → P y → P (x + y)) (x : TensorSubalgebra T hQ) : P x := by
   let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (subalgebraMonomial T)).toAlgebra
   induction x using TensorProduct.inductionOn with
@@ -147,7 +147,6 @@ theorem range_tensorToField : Set.range (tensorToField T hQ tt) = (adjoinMonomia
   apply Set.Subset.antisymm
   · rintro _ ⟨x, rfl⟩
     induction x using tensorSubalgebra_induction T hQ with
-    | h0 => simp
     | hadd x y hx hy => rw [map_add]; exact (adjoinMonomials A Q' (appendUnits e tt)).add_mem hx hy
     | hm m a =>
       rw [map_mul, tensorToField_tensorIncludeLeft, tensorToField_tensorIncludeRight]
@@ -274,7 +273,6 @@ theorem hasMonomialNormalForm_tensorIncludeLeft (m : AddMonoidAlgebra ULiftInt.{
 
 theorem hasMonomialNormalForm (x : TensorSubalgebra T hQ) : HasMonomialNormalForm T hQ hQ'T hα' x := by
   induction x using tensorSubalgebra_induction T hQ with
-  | h0 => exact hasMonomialNormalForm_zero T hQ hQ'T hα'
   | hm m a => exact hasMonomialNormalForm_mul_tensorIncludeRight T hQ hQ'T hα' a (hasMonomialNormalForm_tensorIncludeLeft T hQ hQ'T hα' m)
   | hadd x y hx hy => exact hasMonomialNormalForm_add T hQ hQ'T hα' hx hy
 

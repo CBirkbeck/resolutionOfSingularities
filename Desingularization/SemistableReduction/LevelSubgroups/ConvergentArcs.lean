@@ -61,7 +61,7 @@ lemma isConvergentArc_arcAlgHom : IsConvergentArc S.η (arcAlgHom φ₀ (lift_al
 lemma isNonNullArc_arcAlgHom : IsNonNullArc S.η (arcAlgHom φ₀ (lift_algebraMap_eq_C hφ)) ‖S.lam‖ := by
   obtain ⟨u, hu⟩ := exists_isGaussPointOver_universalField S
   refine ⟨S.lam * u, by rw [norm_mul, hu.1, mul_one], fun ⟨c, hc1, hc⟩ => ?_⟩
-  refine not_exists_pointOfLift_close_of_nullArcs hφ S.le₂ S.η S.nn S.ga hu S.hL ⟨c, hc1, fun g => ?_⟩
+  refine not_exists_pointOfLift_close_of_nullArcs hφ S.η S.nn S.ga hu S.hL ⟨c, hc1, fun g => ?_⟩
   have := hc g
   rwa [arcPoint_arcAlgHom, mul_div_cancel_left₀ _ S.lam_mem.2] at this
 

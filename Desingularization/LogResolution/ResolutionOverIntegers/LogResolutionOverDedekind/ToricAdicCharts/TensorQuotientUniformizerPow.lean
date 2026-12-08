@@ -136,7 +136,6 @@ theorem isNoetherianRing_toricTensor (hQ'fg : Q'.FG) : IsNoetherianRing (ToricTe
     intro x hx0
     clear hx0
     induction x using toricTensor_induction_on T hQ with
-    | h0 => exact Subalgebra.zero_mem _
     | hadd x y hx hy => exact Subalgebra.add_mem _ hx hy
     | hm a b =>
       refine Subalgebra.mul_mem _ ?_ (Subalgebra.algebraMap_mem _ b)
@@ -177,7 +176,7 @@ theorem mem_span_uniformizerMonomial_pow_of_toAdjoinedChartQuotient (m : ℕ) : 
     (tensorToQuotientPow T hQ m)
     (exists_baseChange_lift_of_tensor T.T.boundaryEquation _ (baseChangeToCompletion T.T.toToricFPair (AddSubmonoid.inclusion hQ) (AddSubmonoid.inclusion hQ T.T.α)) (baseChangeIncludeLeft T.T.toToricFPair (AddSubmonoid.inclusion hQ))
       (baseChangeIncludeRight T.T.toToricFPair (AddSubmonoid.inclusion hQ)) (toAdjoinedChart T hQ) (fun _ => rfl) (includeMonoidAlgebra T hQ) (includeChart T hQ)
-      (fun P h0 hm hadd => toricTensor_induction_on T hQ (P := P) h0 hm hadd) (RingHom.id _) _ (tensorToQuotientPow T hQ m)
+      (fun P _ hm hadd => toricTensor_induction_on T hQ (P := P) hm hadd) (RingHom.id _) _ (tensorToQuotientPow T hQ m)
       (quotientToAdjoinedChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL) (quotientToAdjoinedChart_mk T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL) T.O.ι
       (toAdjoinedChartQuotient T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL) (toAdjoinedChartQuotient_includeMonoidAlgebra_eq_baseChange T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL)
       (toAdjoinedChartQuotient_includeChart T hQ hQ'T hToricFPairFlat hCN hRP hCR hFL) (tensorToQuotientPow_baseChangeIncludeLeft T hQ m)

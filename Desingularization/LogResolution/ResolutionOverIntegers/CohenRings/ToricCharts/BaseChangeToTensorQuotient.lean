@@ -112,7 +112,6 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
     intro x hx0
     clear hx0
     induction x using tensorSubalgebra_induction T hQ with
-    | h0 => exact Subalgebra.zero_mem _
     | hadd x y hx hy => exact Subalgebra.add_mem _ hx hy
     | hm a b =>
       refine Subalgebra.mul_mem _ ?_ (Subalgebra.algebraMap_mem _ b)
@@ -154,7 +153,7 @@ theorem mem_span_pow_of_tensorToChartQuotient_eq_mul (m : ℕ) : ∀ x : TensorS
     (baseChangeToTensorQuotient T hQ hα' m)
     (exists_baseChange_lift_of_tensor T.T.definingElement _ (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (baseChangeIncludeLeft T.T.toToricFPair (appendZeroSubmonoidHom hQ))
       (baseChangeIncludeRight T.T.toToricFPair (appendZeroSubmonoidHom hQ)) (toCompletedBaseChange T hQ) (fun _ => rfl) (tensorIncludeLeft T hQ) (tensorIncludeRight T hQ)
-      (fun P h0 hm hadd => tensorSubalgebra_induction T hQ (P := P) h0 hm hadd) (RingHom.id _) _ (baseChangeToTensorQuotient T hQ hα' m)
+      (fun P _ hm hadd => tensorSubalgebra_induction T hQ (P := P) hm hadd) (RingHom.id _) _ (baseChangeToTensorQuotient T hQ hα' m)
       (quotientToCompletedQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (quotientToCompletedQuotient_mk T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) T.O.ι
       (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (tensorToChartQuotient_tensorIncludeLeft_eq_baseChange T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)
       (tensorToChartQuotient_tensorIncludeRight T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (baseChangeToTensorQuotient_baseChangeIncludeLeft T hQ hα' m)

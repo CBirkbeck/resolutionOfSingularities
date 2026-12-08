@@ -61,7 +61,7 @@ lemma isConvergentArc : IsConvergentArc S.η (arc φ₀ (lift_algebraMap_eq_C h�
 lemma isNonNullArc : IsNonNullArc S.η (arc φ₀ (lift_algebraMap_eq_C hφ)) ‖S.lam‖ := by
   obtain ⟨u, hu⟩ := exists_isGaussPointOver_ambientSubfield S
   refine ⟨S.lam * u, by rw [norm_mul, hu.1, mul_one], fun ⟨c, hc1, hc⟩ => ?_⟩
-  refine not_exists_lt_one_norm_pointAt_sub_le hφ S.le₂ S.η S.nn S.ga hu S.hL ⟨c, hc1, fun g => ?_⟩
+  refine not_exists_lt_one_norm_pointAt_sub_le hφ S.η S.nn S.ga hu S.hL ⟨c, hc1, fun g => ?_⟩
   have := hc g
   rwa [arcPoint_arc, mul_div_cancel_left₀ _ S.lam_mem.2] at this
 

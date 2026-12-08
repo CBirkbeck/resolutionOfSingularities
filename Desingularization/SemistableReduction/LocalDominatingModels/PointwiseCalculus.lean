@@ -29,12 +29,12 @@ theorem isStable_principalIdeal_var_and_mem_monomials {S : Finset Desingularizat
   (Fm.cubeProperties _ _ _ _ _ _ (Y.cube (Finset.empty_subset S))).2.2.2.2.2.1
     ⟨v, Finset.mem_sdiff.2 ⟨hv, Finset.notMem_empty v⟩⟩
 
-def muQIdeal (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (Y : CubeSystem k) {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) : StableQIdeal (Y.A S) :=
+def muQIdeal (Fm : CubeTorusBallProperties k) (Y : CubeSystem k) {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) : StableQIdeal (Y.A S) :=
   ⟨(principalIdeal (Y.μ v hv), 1), (isStable_principalIdeal_var_and_mem_monomials Fm Y v hv).1, one_pos⟩
 
 omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_muQIdeal {S : Finset Desingularization.Patching.Variable} (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A S)) :
-    logNorm (muQIdeal L Fm C Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
+    logNorm (muQIdeal Fm Y v hv) w = Real.log (w.1.v (Y.μ v hv)) := by
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
   rw [idealNorm_principalIdeal L (isStable_principalIdeal_var_and_mem_monomials Fm Y v hv).2 w.2.1]; simp
 
@@ -46,12 +46,12 @@ theorem logNorm_pullQIdeal {S T : Finset Desingularization.Patching.Variable} (h
 
 omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_muQIdeal_eq_restrictPoint {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (v : Desingularization.Patching.Variable) (hv : v ∈ S) (w : LocusPoint (Y.A T)) :
-    logNorm (muQIdeal L Fm C Y v (h hv)) w = logNorm (muQIdeal L Fm C Y v hv) (restrictPoint Fm Y h w) := by
+    logNorm (muQIdeal Fm Y v (h hv)) w = logNorm (muQIdeal Fm Y v hv) (restrictPoint Fm Y h w) := by
   rw [logNorm_muQIdeal L Fm C, logNorm_muQIdeal L Fm C, ← Y.i_μ h v hv, (isRestriction_restrictPoint Fm Y h w).2]
 
 omit [Desingularization.PerfectBaseField k] in
 theorem dominatedLocus_oneQIdeal_subset_muQIdeal {S : Finset Desingularization.Patching.Variable} (s : StableModel (Y.A S)) (v : Desingularization.Patching.Variable) (hv : v ∈ S) :
-    dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (muQIdeal L Fm C Y v hv) := by
+    dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (muQIdeal Fm Y v hv) := by
   intro w hw
   have gd := isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal C hw
   obtain ⟨R, c, -⟩ := id gd
@@ -91,7 +91,7 @@ noncomputable def pointwiseCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBa
   mul := mulQIdeal C
   sup := supQIdeal C
   pow := ratPowQIdeal C
-  mu v hv := muQIdeal L Fm C Y v hv
+  mu v hv := muQIdeal Fm Y v hv
   pull h := pullQIdeal Fm Y h
   lg_one _ := logNorm_oneQIdeal L C
   lg_pi _ := logNorm_uniformizerQIdeal C

@@ -66,7 +66,7 @@ theorem mem_span_pow_of_adjoinToChartQuotient_eq_mul (m : ℕ) :
     (adjoinToChartQuotient_tensorToAdjoin T hQ hQ'T hα' tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL ht) _ (baseChangeToAdjoinQuotient T hQ hα' tt m)
     (exists_baseChange_lift_of_tensor T.T.definingElement _ (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (baseChangeIncludeLeft T.T.toToricFPair (appendZeroSubmonoidHom hQ))
       (baseChangeIncludeRight T.T.toToricFPair (appendZeroSubmonoidHom hQ)) (toCompletedBaseChange T hQ) (fun _ => rfl) (tensorIncludeLeft T hQ) (tensorIncludeRight T hQ)
-      (fun P h0 hm hadd => tensorSubalgebra_induction T hQ (P := P) h0 hm hadd) (tensorToAdjoin T hQ tt) _ (baseChangeToAdjoinQuotient T hQ hα' tt m)
+      (fun P _ hm hadd => tensorSubalgebra_induction T hQ (P := P) hm hadd) (tensorToAdjoin T hQ tt) _ (baseChangeToAdjoinQuotient T hQ hα' tt m)
       (quotientToCompletedQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (quotientToCompletedQuotient_mk T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) T.O.ι
       (tensorToChartQuotient T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (tensorToChartQuotient_tensorIncludeLeft_eq_baseChange T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)
       (tensorToChartQuotient_tensorIncludeRight T hQ hQ'T hα' hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (baseChangeToAdjoinQuotient_baseChangeIncludeLeft T hQ hα' tt m)

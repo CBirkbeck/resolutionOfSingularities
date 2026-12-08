@@ -77,7 +77,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] {P : Type u} [NormedFi
   [IsUltrametricDist P] [Algebra k P] [CompleteSpace P] {K' N : Subfield P} {CC : Subring P}
   {D : ℕ → CC → CC} {φ₀ : CC →+* PowerSeries P}
 
-lemma not_exists_pointOfLift_close_of_nullArcs (hφ : IsRestrictedSeriesLift K' N CC D φ₀) (hCN : CC ≤ N.toSubring) (η : K →ₐ[k] P)
+lemma not_exists_pointOfLift_close_of_nullArcs (hφ : IsRestrictedSeriesLift K' N CC D φ₀) (η : K →ₐ[k] P)
     (hnn : NullArcsHaveConstantResidue η (K' : Set P) CC) (hga : IsLiftOfGaAction K' CC D) {u : P} (hu : IsGaussPointOver k (N : Set P) u)
     (hL : ∀ g, η g ∈ CC) :
     ¬ ∃ c, c < 1 ∧ ∀ g, ‖pointOfLift hφ u hu.1.le ⟨η g, hL g⟩ - η g‖ ≤ c * ‖η g‖ := by

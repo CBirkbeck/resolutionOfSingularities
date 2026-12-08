@@ -68,7 +68,7 @@ theorem mem_span_pow_of_uniformizerCharacter_pow_dvd_image (m : ℕ) :
     (adjoinMonomialsToChartQuotient_toAdjoinMonomials T hQ hQ'T tt hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL hker) _ (baseChangeToQuotientPow T hQ hα' tt m)
     (exists_baseChange_lift_of_tensor T.T.boundaryEquation _ (baseChangeToCompletion T.T.toToricFPair (appendZeroSubmonoidHom hQ) (appendZeroSubmonoidHom hQ T.T.α)) (baseChangeIncludeLeft T.T.toToricFPair (appendZeroSubmonoidHom hQ))
       (baseChangeIncludeRight T.T.toToricFPair (appendZeroSubmonoidHom hQ)) (toBaseChangeCompletion T hQ) (fun _ => rfl) (includeMonoidAlgebra T hQ) (includeSubalgebra T hQ)
-      (fun P h0 hm hadd => monoidAlgebraTensor_induction T hQ (P := P) h0 hm hadd) (toAdjoinMonomials T hQ tt) _ (baseChangeToQuotientPow T hQ hα' tt m)
+      (fun P _ hm hadd => monoidAlgebraTensor_induction T hQ (P := P) hm hadd) (toAdjoinMonomials T hQ tt) _ (baseChangeToQuotientPow T hQ hα' tt m)
       (quotientToBaseChangeQuotient T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (quotientToBaseChangeQuotient_mk T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) T.O.ι
       (tensorToChartQuotient T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (tensorToChartQuotient_includeMonoidAlgebra_eq_mk T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL)
       (tensorToChartQuotient_includeSubalgebra T hQ hQ'T hToricFPairFlatOverMonoidAlgebra hCN hRP hCR hFL) (baseChangeToQuotientPow_includeLeft T hQ hα' tt m)

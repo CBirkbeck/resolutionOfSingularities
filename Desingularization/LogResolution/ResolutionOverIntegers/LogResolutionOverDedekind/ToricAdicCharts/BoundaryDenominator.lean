@@ -98,7 +98,6 @@ theorem hasBoundaryDenominator_includeMonoidAlgebra (m : AddMonoidAlgebra ULiftI
 
 theorem hasBoundaryDenominator (x : ToricTensor T hQ) : HasBoundaryDenominator T hQ x := by
   induction x using toricTensor_induction_on T hQ with
-  | h0 => exact ⟨0, 0, by rw [mul_zero, map_zero]⟩
   | hadd x y hx hy => exact hasBoundaryDenominator_add T hQ hx hy
   | hm m a => exact hasBoundaryDenominator_mul T hQ (hasBoundaryDenominator_includeMonoidAlgebra T hQ m) (hasBoundaryDenominator_includeChart T hQ a)
 

@@ -50,7 +50,7 @@ theorem includeMonoidAlgebra_single_appendZero (q : Q) : includeMonoidAlgebra T 
     ← RingHom.algebraMap_toAlgebra (monoidAlgebraLift (chartMonomialHom T)), Algebra.algebraMap_eq_smul_one (AddMonoidAlgebra.single q 1),
     ← TensorProduct.smul_tmul]
 
-theorem monoidAlgebraTensor_induction {P : MonoidAlgebraTensor T hQ → Prop} (h0 : P 0) (hm : ∀ m a, P (includeMonoidAlgebra T hQ m * includeSubalgebra T hQ a))
+theorem monoidAlgebraTensor_induction {P : MonoidAlgebraTensor T hQ → Prop} (hm : ∀ m a, P (includeMonoidAlgebra T hQ m * includeSubalgebra T hQ a))
     (hadd : ∀ x y, P x → P y → P (x + y)) (x : MonoidAlgebraTensor T hQ) : P x := by
   let := ToricCompletedBaseChange.monoidAlgebraAlgebraOfHom.{u} (appendZeroSubmonoidHom hQ); let := (monoidAlgebraLift (chartMonomialHom T)).toAlgebra
   induction x using TensorProduct.inductionOn with
@@ -130,7 +130,6 @@ theorem range_toExtensionField : Set.range (toExtensionField T hQ tt) = (adjoinM
   apply Set.Subset.antisymm
   · rintro _ ⟨x, rfl⟩
     induction x using monoidAlgebraTensor_induction T hQ with
-    | h0 => simp
     | hadd x y hx hy => rw [map_add]; exact (adjoinMonomials A Q' (appendUnits e tt)).add_mem hx hy
     | hm m a =>
       rw [map_mul, toExtensionField_includeMonoidAlgebra, toExtensionField_includeSubalgebra]
@@ -247,7 +246,6 @@ theorem hasMonomialDenominator_includeMonoidAlgebra (hq₀ : q₀ ∈ Q) (hD1 : 
 theorem hasMonomialDenominator (hq₀ : q₀ ∈ Q) (hD1 : ∀ a ∈ Q', ∃ b ∈ Q, ∃ s t : ℤ, a = Fin.append (b + s • α + t • q₀) 0)
     (x : MonoidAlgebraTensor T hQ) : HasMonomialDenominator T hQ hq₀ x := by
   induction x using monoidAlgebraTensor_induction T hQ with
-  | h0 => exact hasMonomialDenominator_zero T hQ hq₀
   | hm m a => exact hasMonomialDenominator_mul_includeSubalgebra T hQ hq₀ a (hasMonomialDenominator_includeMonoidAlgebra T hQ hq₀ hD1 m)
   | hadd x y hx hy => exact hasMonomialDenominator_add T hQ hq₀ hx hy
 
