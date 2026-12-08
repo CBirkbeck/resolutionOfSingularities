@@ -119,13 +119,13 @@ theorem isUnitIn_var_of_mem_space (X' : Desingularization.LogResolution.Existenc
     unfold idealNorm
     have hmem : (1 : ℝ) ∈ {t | ∃ R ∈ F₀.X, w₀.IsCentredAt R ∧ ∃ f ∈ F₀.π R, t = w₀.v f} := by
       refine ⟨w₀.R, hw₀.1, ⟨le_rfl, fun f hf => ⟨?_, ?_⟩⟩, 1, hw₀.2.1, w₀.one.symm⟩
-      · rcases hv0 f with h | h <;> rw [h] <;> norm_num
+      · rcases hv0 f with h | h <;> rw [h]; norm_num
       · rw [← w₀.supp f hf]
         rcases hv0 f with h | h <;> rw [h] <;> norm_num
     have hbdd : BddAbove {t | ∃ R ∈ F₀.X, w₀.IsCentredAt R ∧ ∃ f ∈ F₀.π R, t = w₀.v f} :=
       ⟨1, by
         rintro t ⟨-, -, -, f, -, rfl⟩
-        rcases hv0 f with h | h <;> rw [h] <;> norm_num⟩
+        rcases hv0 f with h | h <;> rw [h]; norm_num⟩
     exact lt_of_lt_of_le one_pos (le_csSup hbdd hmem)
   have h2 : (trivialSeminorm R hloc).v (X'.v i) = 0 := trivialSeminorm_eq_zero_of_not_isUnitIn hv
   have := X'.vpos _ _ hpos hcond i

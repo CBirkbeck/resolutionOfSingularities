@@ -26,7 +26,6 @@ theorem exists_pBasisWithDualDerivations (k : Type u) [Field k] [Desingularizati
       simp
     · simp [h, Ne.symm h]
   · first
-    | exact hP
     | exact hP.2
 
 end Desingularization.LogResolution.FFiniteRings.NullAdmissibleCubes

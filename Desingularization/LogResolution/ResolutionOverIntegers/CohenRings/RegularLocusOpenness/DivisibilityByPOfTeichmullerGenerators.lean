@@ -121,7 +121,7 @@ theorem exists_eq_mul_p_of_mem_succ_of_frobenius (hG : IsTeichmullerGeneratingSe
     rw [this, map_zero, map_zero]
   rw [Ideal.Quotient.eq_zero_iff_mem] at hy
   obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.1 hy
-  exact ⟨z.1, z.2, by rw [← hz]; push_cast; rfl⟩
+  exact ⟨z.1, z.2, by rw [← hz]; rfl⟩
 
 theorem constantCoeffZeroDivisibleByP_of_isTeichmullerGeneratingSet (hG : IsTeichmullerGeneratingSet p R m M) (hR : IsRelativelyPerfect p A R) : ConstantCoeffZeroDivisibleByP (p := p) (algebraMapGenerators R m) := by
   intro n

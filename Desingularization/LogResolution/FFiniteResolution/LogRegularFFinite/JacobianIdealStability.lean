@@ -326,7 +326,7 @@ noncomputable def quotientRuleRowOf (a b : MvPolynomial (Fin q) k) (x : K) : Fin
 
 theorem jacobianRow_mul (f g : MvPolynomial (Fin q) k) (c : Fin q ⊕ Fin e) :
     jacobianRow δ θ (f * g) c = aeval θ f * jacobianRow δ θ g c + aeval θ g * jacobianRow δ θ f c := by
-  cases c <;> simp [jacobianRow, Derivation.leibniz, coeffDeriv_mul] <;> ring
+  cases c <;> simp [jacobianRow, Derivation.leibniz, coeffDeriv_mul]; ring
 
 theorem jacobianRow_add (f g : MvPolynomial (Fin q) k) (c : Fin q ⊕ Fin e) :
     jacobianRow δ θ (f + g) c = jacobianRow δ θ f c + jacobianRow δ θ g c := by

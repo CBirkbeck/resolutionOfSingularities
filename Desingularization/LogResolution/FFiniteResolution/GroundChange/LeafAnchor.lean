@@ -63,7 +63,6 @@ theorem fiberCloseToConstantOfRelativePBasis_of_fiberSystemEqSubstRestrictToFibe
   have hbd : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ x - C (η x)) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨‖η x‖, fun I => hFib.ctr.contr _ I⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _)
   have hz : subst c (fiberSubConstant S ⟨_, S.pow_mem x⟩) = Ψ (x ^ p ^ S.a) - C (η (x ^ p ^ S.a)) := by
     rw [fiberSubConstant, ← coe_substAlgHom hs, map_sub, coe_substAlgHom, subst_C, ← hΨ]
-    all_goals rfl
   show Desingularization.NonarchimedeanAnalysis.supNorm (fiberSubConstant S ⟨_, S.pow_mem x⟩) ≤ max ρ 0
   rw [← hciso _ (hasBoundedCoeffs_fiberSubConstant S _), hz, algHom_sub_C_pow_char_pow, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pow hbd]
   have h0 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg (Ψ x - C (η x))

@@ -154,8 +154,8 @@ noncomputable def evalIntoSeriesWithCoeffs (hQR : ∀ f, Q f ∈ seriesWithCoeff
 theorem subtype_comp_evalIntoSeriesWithCoeffs (hQR : ∀ f, Q f ∈ seriesWithCoeffsIn R) (hcR : ∀ i, c i ∈ seriesWithCoeffsIn R) :
     (seriesWithCoeffsIn R).subtype.comp (evalIntoSeriesWithCoeffs R hQR hcR) = evalAtPoint Q c :=
   MvPolynomial.ringHom_ext (fun a => by
-      simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAtPoint_C]; try rfl)
-    (fun i => by simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAtPoint_X]; try rfl)
+      simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAtPoint_C]; rfl)
+    (fun i => by simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAtPoint_X]; rfl)
 
 theorem evalAtPoint_mem_seriesWithCoeffsIn (hQR : ∀ f, Q f ∈ seriesWithCoeffsIn R) (hcR : ∀ i, c i ∈ seriesWithCoeffsIn R) (p : MvPolynomial (Fin N) K) :
     evalAtPoint Q c p ∈ seriesWithCoeffsIn R := by
@@ -167,8 +167,8 @@ theorem mapCoeffsOfSubring_evalAtPoint (hQR : ∀ f, Q f ∈ seriesWithCoeffsIn 
   have h2 : (mapCoeffsOfSubring R φ).comp (evalIntoSeriesWithCoeffs R hQR hcR) =
       evalAtPoint (mapCoeffsComp R φ hφk Q hQR) (fun i => mapCoeffsOfSubring R φ ⟨c i, hcR i⟩) :=
     MvPolynomial.ringHom_ext (fun a => by
-        simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAtPoint_C, mapCoeffsComp_apply]; try rfl)
-      (fun i => by simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAtPoint_X]; try rfl)
+        simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAtPoint_C, mapCoeffsComp_apply]; rfl)
+      (fun i => by simp only [evalIntoSeriesWithCoeffs, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAtPoint_X])
   rw [← h2, RingHom.comp_apply]
   congr 1
   exact Subtype.ext (DFunLike.congr_fun (subtype_comp_evalIntoSeriesWithCoeffs R hQR hcR) p).symm

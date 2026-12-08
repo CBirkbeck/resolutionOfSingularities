@@ -90,17 +90,17 @@ theorem isFamilyAt_torusPresentation (hDeformationExtension : DeformationExtensi
       · exact Subalgebra.zero_mem _
     · refine ⟨0, ?_⟩
       simp only [Polynomial.derivative_X, Polynomial.eval_one, coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
     · refine ⟨0, ?_⟩
       simp only [coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
     · intro d
       simp only [mul_zero, sub_zero, map_zero]
       exact ⟨R'.zero_mem, fun h => h.2.1 rfl⟩
     · refine ⟨τ f, le_sup_left (a := polynomialSubalgebra S (Fin 1)) (hkeep f hf), 1, Subalgebra.one_mem _, ?_, one_mul _⟩
       refine ⟨0, ?_⟩
       simp only [coeff_zero_eq_constantCoeff, map_one]
-      exact ⟨R'.one_mem, one_ne_zero, by simpa using R'.one_mem⟩
+      exact ⟨R'.one_mem, one_ne_zero, by simp⟩
 
 theorem renameEquiv_eq_rename {σ σ' : Type} (e : σ ≃ σ') (F : MvPowerSeries σ K') : renameEquiv K' e F = rename e F := rfl
 

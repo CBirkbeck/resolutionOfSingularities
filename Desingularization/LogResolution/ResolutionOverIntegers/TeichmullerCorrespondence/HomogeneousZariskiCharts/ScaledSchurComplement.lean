@@ -196,7 +196,7 @@ theorem exists_scaledSchurComplement_eq_zero (A : Matrix ι ι K) (hA : A * A = 
     have : IsEmpty {x // x ∈ (∅ : Finset ι)} := ⟨fun x => absurd x.2 (Finset.notMem_empty _)⟩
     rw [Matrix.det_isEmpty]; exact one_ne_zero
   obtain ⟨J, hJ, hmax⟩ := Finset.exists_max_image
-    (Finset.univ.filter fun J : Finset ι => (topLeftBlock A J).det ≠ 0) Finset.card ⟨∅, by simpa using h0⟩
+    (Finset.univ.filter fun J : Finset ι => (topLeftBlock A J).det ≠ 0) Finset.card ⟨∅, by simp⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hJ hmax
   refine ⟨J, hJ, ?_⟩
   by_contra hW

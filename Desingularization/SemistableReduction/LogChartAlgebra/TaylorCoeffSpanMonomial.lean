@@ -18,7 +18,7 @@ theorem hasCoeffsIn_X_mul_X (R : Subalgebra k K) {σ : Type} (a b : σ) :
     HasCoeffsIn (R : Set K) (X a * X b : MvPowerSeries σ K) := by
   classical
   intro d; rw [X_def, X_def, monomial_mul_monomial, coeff_monomial]; split_ifs
-  · simpa using R.one_mem
+  · simp
   · exact R.zero_mem
 
 theorem hasCoeffsIn_add (R : Subalgebra k K) {σ : Type} {F G : MvPowerSeries σ K} (hF : HasCoeffsIn (R : Set K) F)

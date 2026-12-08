@@ -21,7 +21,7 @@ lemma mk_mem_maximalIdeal [IsLocalRing (R ⧸ Ideal.span {x})] (hxm : x ∈ maxi
       ((Ideal.Quotient.eq_zero_iff_mem).mp h1)
   have h3 : (1 : R) ∈ maximalIdeal R := by
     have := Ideal.sub_mem _ (Ideal.mul_mem_right b _ ha) h2
-    simpa using this
+    simp at this
   exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr h3)
 
 lemma mem_maximalIdeal_of_mk_mem_maximalIdeal [IsLocalRing (R ⧸ Ideal.span {x})] {a : R}

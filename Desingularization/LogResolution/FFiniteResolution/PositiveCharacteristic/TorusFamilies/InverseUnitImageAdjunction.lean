@@ -10,7 +10,7 @@ def adjoinInvUnitImages (i : K →ₐ[k] K') (D R₀ : Subalgebra k K) (E : Suba
   Algebra.adjoin k ((E : Set K') ∪ {x | ∃ t ∈ D, IsUnitIn R₀ t ∧ x = (i t)⁻¹})
 
 theorem isUnitIn_one {R : Subalgebra k K} : IsUnitIn R 1 :=
-  ⟨one_mem _, one_ne_zero, by simpa using one_mem R⟩
+  ⟨one_mem _, one_ne_zero, by simp⟩
 
 theorem isUnitIn_mul {R : Subalgebra k K} {x y : K} (hx : IsUnitIn R x) (hy : IsUnitIn R y) : IsUnitIn R (x * y) := by
   refine ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, ?_⟩

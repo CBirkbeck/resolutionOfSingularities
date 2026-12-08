@@ -99,7 +99,7 @@ theorem pow_mul_exp_lt_of_le_mul {X₁ α β : ℝ} {N U U' : ℕ} (hb : 0 < β)
     α ^ N * Real.exp (-1) ^ U' < β ^ N * Real.exp (-1) ^ U := by
   have e1 : Real.exp (-1) < 1 := by
     have h0 := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num)
-    simpa using h0
+    simp
   have p1 : α ^ N ≤ X₁ ^ N * β ^ N := by
     rw [← mul_pow]
     exact pow_le_pow_left₀ ha h N
@@ -118,7 +118,7 @@ theorem lt_mul_of_pow_mul_exp_lt {y α β : ℝ} {N U U' : ℕ} (hb : 0 < β) (h
     (h : α ^ N * Real.exp (-1) ^ U' < β ^ N * Real.exp (-1) ^ U) : α < y * β := by
   have e1 : Real.exp (-1) < 1 := by
     have h0 := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num)
-    simpa using h0
+    simp
   have q : 0 < β ^ N := pow_pos hb N
   have r : 0 < Real.exp (-1) ^ U' := pow_pos (Real.exp_pos _) U'
   have hlt : α ^ N * Real.exp (-1) ^ U' < (y * β) ^ N * Real.exp (-1) ^ U' := by

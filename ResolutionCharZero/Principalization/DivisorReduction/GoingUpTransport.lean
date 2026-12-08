@@ -130,7 +130,7 @@ theorem bdry_prepend_succ {X : Scheme.{u}} (Z : X.IdealSheafData)
       rw [BlowupData.bdry_succ (BlowupData.prepend Z hZ d) E (n + 1),
         BlowupData.bdry_succ d E₁ n, ih, BlowupData.prepend_map_succ Z hZ d n,
         BlowupData.prepend_center_succ Z hZ d n]
-      all_goals rfl
+      rfl
 
 end BlowupData
 

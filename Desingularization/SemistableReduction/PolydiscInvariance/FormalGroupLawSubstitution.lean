@@ -52,7 +52,7 @@ lemma compExpand_of_eq_C_add_X (q : SeriesAlgHom k K σ) (xi : K) (i : σ) (hx :
   rw [coeff_compExpand, hx]
   simp only [map_add, coeff_C, coeff_X, sumFinsuppEquivProdFinsupp_symm_eq_zero_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff]
   by_cases hb : b = 0
-  · subst hb; simp [Ne.symm hs] <;> (try split_ifs) <;> simp_all [coeff_C, coeff_X]
+  · subst hb; simp [Ne.symm hs]; (split_ifs) <;> simp_all [coeff_C, coeff_X]
   · by_cases hb' : b = Finsupp.single i 1
     · subst hb'; simp [hs, coeff_one]
     · simp [hb, hb']
@@ -69,7 +69,7 @@ lemma compExpand_of_eq_C_mul_one_add_X (q : SeriesAlgHom k K σ) (xi : K) (i : �
   rw [coeff_compExpand, hx, hXX]
   simp only [map_add, coeff_C_mul, coeff_X, coeff_one, coeff_monomial, sumFinsuppEquivProdFinsupp_symm_eq_zero_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inr_iff, sumFinsuppEquivProdFinsupp_symm_eq_single_inl_add_single_inr_iff]
   by_cases hb : b = 0
-  · subst hb; simp [Ne.symm hs, mul_add] <;> (try split_ifs) <;> simp_all [coeff_one, coeff_X, coeff_C_mul]
+  · subst hb; simp [Ne.symm hs, mul_add]; (split_ifs) <;> simp_all [coeff_one, coeff_X, coeff_C_mul]
   · by_cases hb' : b = Finsupp.single i 1
     · subst hb'; simp [hs, hx, coeff_C_mul, coeff_X, coeff_one]
     · simp [hb, hb']

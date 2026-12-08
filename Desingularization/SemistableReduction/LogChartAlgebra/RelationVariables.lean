@@ -23,7 +23,7 @@ def relationVariables {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c) : Opt
 
 omit [DecidableEq σ] in
 theorem relationVariables_injective {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) (i : Fin c) : Function.Injective (relationVariables h i) := by
-  rintro (_ | a) (_ | b) e <;> simp [relationVariables] at e ⊢ <;> exact e
+  rintro (_ | a) (_ | b) e <;> simp [relationVariables] at e ⊢; exact e
 
 theorem pderiv_rename_relationVariables_of_ne {c d : ℕ} (h : σ ≃ Fin c ⊕ Fin d) {i l : Fin c} (hil : i ≠ l)
     (P : MvPolynomial (Option (Fin d)) k) : pderiv (h.symm (Sum.inl i)) (rename (relationVariables h l) P) = 0 := by

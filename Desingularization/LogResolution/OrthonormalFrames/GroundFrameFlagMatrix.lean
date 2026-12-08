@@ -206,7 +206,7 @@ lemma range_evalGenerators : (evalGenerators F).range = F.Aring := by
   apply le_antisymm
   · rintro _ ⟨Q, rfl⟩
     induction Q using MvPolynomial.induction_on with
-    | C a => exact Subring.subset_closure (Or.inl (Or.inl (by simpa [evalGenerators] using a.2)))
+    | C a => exact Subring.subset_closure (Or.inl (Or.inl (by simp [evalGenerators])))
     | add f g hf hg => rw [map_add]; exact Subring.add_mem _ hf hg
     | mul_X f i hf =>
       rw [map_mul]

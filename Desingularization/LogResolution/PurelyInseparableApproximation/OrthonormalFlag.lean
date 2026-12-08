@@ -127,7 +127,7 @@ theorem hasOrthonormalFlag_of_linearIndependentOver (hsph : Desingularization.Ab
   | zero => exact hasOrthonormalFlag_zero K' P₀ v
   | succ M ih =>
     refine hasOrthonormalFlag_succ_of_sphericallyComplete hsph hle honto v hind (ih _ fun g hg h0 i => ?_)
-    have := hind (snoc g 0) (fun i => Fin.lastCases (by simpa using K'.zero_mem) (fun i => by simpa using hg i) i)
+    have := hind (snoc g 0) (fun i => Fin.lastCases (by simp) (fun i => by simpa using hg i) i)
       (by rw [Fin.sum_univ_castSucc]; simpa using h0) i.castSucc
     simpa using this
 

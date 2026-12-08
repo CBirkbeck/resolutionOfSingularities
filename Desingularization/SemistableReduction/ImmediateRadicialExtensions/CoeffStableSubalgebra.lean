@@ -97,12 +97,12 @@ theorem inv_mem_coeffStableSubalgebra (θ : K →ₐ[k] PowerSeries K) (hconst :
     {h : K} (hh : h ∈ coeffStableSubalgebra θ A) (hi : h⁻¹ ∈ A) : h⁻¹ ∈ coeffStableSubalgebra θ A := by
   classical
   by_cases h0 : h = 0
-  · subst h0; simpa using Subalgebra.zero_mem (_root_.Desingularization.SemistableReduction.AlgClosedValuedFields.OverconvergentSeries.coeffStableSubalgebra θ A)
+  · subst h0; simp
   refine mem_coeffStableSubalgebra_of_simple_root θ hconst A (Polynomial.C h * Polynomial.X - 1) h⁻¹ (by simp [h0]) (by simp [h0])
     (by simpa using hi) hi ?_
   intro i
   rcases i with _ | _ | i
-  · simpa using Subalgebra.neg_mem _ (Subalgebra.one_mem (_root_.Desingularization.SemistableReduction.AlgClosedValuedFields.OverconvergentSeries.coeffStableSubalgebra θ A))
+  · simp
   · simpa [Polynomial.coeff_one] using hh
   · have : (Polynomial.C h * Polynomial.X - 1).coeff (i + 2) = 0 := by
       rw [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_one]; simp

@@ -70,7 +70,7 @@ theorem exists_unit_series_div_of_isUnitMultiple {σ' : Type} (τ : PowerSeriesH
   obtain ⟨u, hu, hu1, hum⟩ := h1
   obtain ⟨u', hu', hu1', hum'⟩ := h2
   have hU' : IsUnitIn y (constantCoeff u') := by
-    rw [hu1']; exact ⟨y.one_mem, one_ne_zero, by simpa using y.one_mem⟩
+    rw [hu1']; exact ⟨y.one_mem, one_ne_zero, by simp⟩
   obtain ⟨hinv, hmul⟩ := FlattenedPowerSeries.hasCoeffsIn_inv_of_isUnitIn_constantCoeff hu' hU'
   refine ⟨u * u'⁻¹, ?_, ?_, ?_⟩
   · intro d

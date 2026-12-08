@@ -226,7 +226,6 @@ theorem isOpenImmersion_restrict_of_isIso_desc {Y : Scheme.{u}} {ι : Type u} (X
     have := hiso
     refine @IsOpenImmersion.comp _ _ _ _ _ ?_ inferInstance
     first
-      | infer_instance
       | exact IsZariskiLocalAtTarget.restrict (P := @IsOpenImmersion) inferInstance _
   rw [e] at h
   infer_instance

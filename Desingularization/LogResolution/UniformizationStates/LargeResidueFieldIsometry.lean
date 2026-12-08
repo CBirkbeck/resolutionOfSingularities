@@ -25,7 +25,7 @@ theorem exists_isIsometryFixing_tendsto_of_hasLargeResidueField (hE : Desingular
   have hMad : ∀ x ∈ M, x ∈ IntermediateField.adjoin k A := fun x hx =>
     IntermediateField.subset_adjoin k A (hMA hx)
   obtain ⟨y, hy⟩ := exists_norm_eval_eq_of_map_mul_of_map_add_le hE hBig (IntermediateField.adjoin k A) h0 hM' Φ
-    (fun x _ => tendsto_nhds_unique (hΦ _) (by simpa using tendsto_const_nhds))
+    (fun x _ => tendsto_nhds_unique (hΦ _) (by simp))
     (fun F G _ _ => ⟨tendsto_nhds_unique (hΦ (F * G)) (by simpa [map_mul, norm_mul] using (hΦ F).mul (hΦ G)),
       le_of_tendsto_of_tendsto' (hΦ (F + G)) ((hΦ F).max (hΦ G)) fun n => by
         simpa [map_add] using IsUltrametricDist.norm_add_le_max _ _⟩)

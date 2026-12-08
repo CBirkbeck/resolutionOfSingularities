@@ -90,7 +90,7 @@ theorem exists_algHom_eq_fourthExtensionMap (X : ChartTowerData p K a FF ℓA) {
   refine ⟨{ f with commutes' := fun c => ?_ }, hf⟩
   have hm : algebraMap k K c ∈ chartSubring X.C₃ := by
     show ((algebraMap k K c : K) : Ω) ∈ X.C₃.R
-    simpa using X.C₃.R.algebraMap_mem c
+    simp
   have h1 := hf ⟨_, hm⟩
   have h2 := X.h₄.const _ (isAdmissible_evalPoint_restrictPoint X.C₄ hσ1) c ⟨_, hm⟩ (liftToRefinement X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c) = algebraMap k Ω c

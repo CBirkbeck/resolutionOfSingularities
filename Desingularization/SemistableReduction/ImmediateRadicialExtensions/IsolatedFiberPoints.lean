@@ -118,7 +118,7 @@ theorem exists_deck_of_isolated_point (hFB : Desingularization.NonarchimedeanAna
     · rw [hA2]
       have : (⟨ξ (G.ψ (G.u m)), hEH _⟩ : H) = uH m := rfl
       rw [this, hTH.gen]
-      (simp [hB2def, G.taylor_coordinate, map_add, map_C, map_X]) <;> rfl
+      (simp [hB2def, G.taylor_coordinate, map_add, map_C, map_X]); rfl
     · rw [hA2, constantCoeff_map, hTH.const]
       simp [hB2def, constantCoeff_map, G.constantCoeff_taylor]
   have hAB : A = B := by

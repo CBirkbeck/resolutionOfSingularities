@@ -19,7 +19,7 @@ theorem isUnitIn_zpow {x : K} (hx : IsUnitIn R x) (n : ℤ) : IsUnitIn R (x ^ n)
   have hpow : ∀ m : ℕ, IsUnitIn R (x ^ m) := by
     intro m
     induction m with
-    | zero => simpa using isUnitIn_one
+    | zero => simp
     | succ m ih => rw [pow_succ]; exact isUnitIn_mul ih hx
   rcases n with n | n
   · simp only [Int.ofNat_eq_natCast, zpow_natCast]
@@ -31,7 +31,7 @@ theorem isUnitIn_prod {ι : Type*} (s : Finset ι) (f : ι → K) (h : ∀ i ∈
     IsUnitIn R (∏ i ∈ s, f i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using isUnitIn_one
+  | empty => simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact isUnitIn_mul (h a (Finset.mem_insert_self _ _))

@@ -61,7 +61,7 @@ lemma exists_mem_eq_or_leading_term_of_hasLeadingTerms {κ L : IntermediateField
     by_cases hσL : σ ∈ L
     · set g : Ω → Ω := fun x => if w (f x * x) = M then f x - f xs * u x / u xs else f x with hg
       have hgx : ∀ x, g x * x = f x * x - f xs / u xs * e x := by
-        intro x; simp only [hg, he]; split_ifs <;> field_simp <;> ring
+        intro x; simp only [hg, he]; split_ifs <;> field_simp; ring
       have hid : l' + ∑ x ∈ S, f x * x = (l' + f xs * σ / u xs) + ∑ x ∈ S.erase xs, g x * x := by
         have h1 := (Finset.add_sum_erase S (fun x => f x * x) hxsS).symm
         have h2 : σ = e xs + ∑ x ∈ S.erase xs, e x := (Finset.add_sum_erase S e hxsS).symm

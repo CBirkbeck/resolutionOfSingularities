@@ -44,7 +44,7 @@ lemma weightedCoeffBounded_inv_of_mul_eq_one {r : ℝ} (hr : 0 < r) {φ ψ : Pow
         rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
         have hx1 : 1 ≤ x.1 := by
           rcases Nat.eq_zero_or_pos x.1 with h | h
-          · exfalso; apply hx0; ext <;> simp [h] <;> omega
+          · exfalso; apply hx0; ext <;> simp [h]; omega
           · exact h
         rw [le_div_iff₀ (pow_pos hr n), norm_mul, ← hx, pow_add]
         have a1 := hφ x.1 hx1

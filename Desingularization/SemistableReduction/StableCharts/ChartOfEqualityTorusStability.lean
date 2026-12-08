@@ -68,7 +68,7 @@ theorem stableAt_chartOfEq_of_isTorus (hTorStab : StableAtOfTorusComposite k Ω)
         have := hT' (Fin.castAdd 1 i)
         rw [Fin.append_left] at this
         rw [this, ite_eq_right]
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        intro h; have := congrArg Fin.val h; simp at this; omega
     · rw [familyOfEq_toAlgEquiv]
       refine Fin.addCases (fun i' => ?_) (fun i' => ?_) i'
       · obtain rfl : i' = 0 := Subsingleton.elim _ _
@@ -78,7 +78,7 @@ theorem stableAt_chartOfEq_of_isTorus (hTorStab : StableAtOfTorusComposite k Ω)
         simpa using this
       · simp only [Fin.append_right]
         rw [ite_eq_right, h2 i']
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        intro h; have := congrArg Fin.val h; simp at this
   · obtain ⟨τ, ⟨l, hfix, hscale⟩, -⟩ := htori i hN
     refine ⟨familyOfEq hF τ, ⟨l, fun f hf => ?_, fun i' => ?_⟩,
       by rw [familyOfEq_toAlgEquiv]; exact (stableAt_chartOfEq hF C a _).2 (hTor τ i ⟨l, hfix, hscale⟩)⟩
@@ -88,7 +88,7 @@ theorem stableAt_chartOfEq_of_isTorus (hTorStab : StableAtOfTorusComposite k Ω)
       · obtain rfl : i' = 0 := Subsingleton.elim _ _
         simp only [Fin.append_left, Matrix.cons_val_fin_one]
         rw [ite_eq_right, hfix u₀ (mem_adjoinTuple_append_singleton K₀ T u₀)]
-        intro h; have := congrArg Fin.val h; simp at this; try omega
+        intro h; have := congrArg Fin.val h; simp at this; omega
       · simp only [Fin.append_right]
         rw [hscale i']
         simp only [Fin.natAdd_inj]

@@ -305,7 +305,7 @@ theorem exists_refinement_monomial_completion (p : ℕ) [Fact p.Prime] : ExistsR
         have e : (f1 + f2) * b0 ^ (N + M) = f1 * b0 ^ N * b0 ^ M + f2 * b0 ^ M * b0 ^ N := by ring
         rw [e]
         exact B.add_mem (B.mul_mem hN (B.pow_mem hb0 M)) (B.mul_mem hM (B.pow_mem hb0 N))
-      algebraMap_mem' := fun c0 => ⟨0, by simpa using B.algebraMap_mem c0⟩ }
+      algebraMap_mem' := fun c0 => ⟨0, by simp⟩ }
   have hB'P : B' ≤ P := sup_le (fun f hf => ⟨0, by simpa using hf⟩) (Algebra.adjoin_le (by
     rintro _ ⟨a1, ha1, rfl⟩
     exact ⟨1, by rw [pow_one, div_mul_cancel₀ _ hb0ne]; exact hs0 a1 ha1⟩))

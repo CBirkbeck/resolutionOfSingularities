@@ -62,7 +62,7 @@ theorem exists_finset_v_lt_one_pull_subset_spanIn {j : ℕ} (F : EquivariantBoun
       Submodule.span_le.2 fun y hy => Submodule.mem_span_singleton.2
         ⟨⟨y, Algebra.subset_adjoin (Or.inl (hSA hy))⟩, by simp [Subalgebra.smul_def]⟩
     obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 (hle hx)
-    simpa [Subalgebra.smul_def] using a.2
+    simp [Subalgebra.smul_def]
   have hS : {f | ∃ R ∈ F.X, Dominates R' R ∧ f ∈ F.π R} ⊆ (R' : Set K) := by
     rintro f ⟨R, hR, hd, hf⟩; exact hd.1 (hsub R hR hf)
   have hgm : g ∈ pullback F.X F.π R' := by rw [hg]; exact Submodule.subset_span rfl
@@ -76,7 +76,7 @@ theorem exists_finset_v_lt_one_pull_subset_spanIn {j : ℕ} (F : EquivariantBoun
     have hle : Submodule.span R' {f | ∃ R ∈ F.X, Dominates R' R ∧ f ∈ F.π R} ≤ Submodule.span R' {(1 : K)} :=
       Submodule.span_le.2 fun y hy => Submodule.mem_span_singleton.2 ⟨⟨y, hS hy⟩, by simp [Subalgebra.smul_def]⟩
     obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 (hle hgm)
-    rw [← ha]; simpa [Subalgebra.smul_def] using a.2
+    rw [← ha]; simp [Subalgebra.smul_def]
   refine ⟨{g}, fun x hx => ?_, by rw [hg, Finset.coe_singleton]⟩
   rw [Finset.mem_singleton.1 hx]
   exact ⟨hgR, lt_of_le_of_lt hv (max_lt one_pos h1)⟩

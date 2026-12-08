@@ -129,7 +129,6 @@ lemma idealNorm_radicalSumIdeal (L : CommutativeAlgebraHypotheses k) (C : OrderC
   have mx := (isMaxOfRange_mul_pow ht0 ht1 (hrmax _ ht0 ht1).1 (hrmax _ ht0 ht1).2 hDnn hν').const_mul
     (c := A.idealNorm s x ^ partialDegreeSum d ν * A.idealNorm g₂ x ^ ν) (mul_nonneg (pow_nonneg hs0 _) (pow_nonneg h2.le _))
   refine ((isMaxOfRange_idealNorm_rangeSum L C (isStable_sumTerm C S) hx ν).congr fun n hn => ?_).unique mx
-  beta_reduce
   rw [idealNorm_sumTerm L C S hx hG hn, div_pow]
   have : A.idealNorm g₂ x ^ ν = A.idealNorm g₂ x ^ n * A.idealNorm g₂ x ^ (ν - n) := by rw [← pow_add]; congr 1; omega
   rw [this]
@@ -141,7 +140,6 @@ lemma isMaxOfRange_idealNorm_radicalDenomIdeal (L : CommutativeAlgebraHypotheses
     (hG : IsLogRegularAtCenter A.F s x) : IsMaxOfRange (A.idealNorm (radicalDenomIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ partialDegreeSum d ν * maxDerivNorm A.F s W' n x *
       A.idealNorm g₂ x ^ ν) ^ (ν.factorial / n) * A.idealNorm (radicalSumIdeal s g₁ g₂ ν D d) x ^ (ν.factorial - ν.factorial / n)) ν := by
   refine (isMaxOfRange_idealNorm_rangeSum L C (isStable_denomTerm C S) hx ν).congr fun n hn => ?_
-  beta_reduce
   simp only [denomTerm]
   rw [(idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_radicalSumIdeal C S) _) hx).1,
     (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_mulIdeal C (isStable_mulIdeal_powIdeal C S n) (isStable_powIdeal C S.h2 _)) S.h2 hx).2.2.1, (idealNorm_mulIdeal_addIdeal_powIdeal_integralClosureIdeal L (isStable_radicalSumIdeal C S) S.h2 hx).2.2.1,

@@ -318,7 +318,7 @@ theorem jacobianRowInRing_sub {σ : Type} (θ : σ → B) (f g : MvPolynomial σ
 
 theorem jacobianRowInRing_mul {σ : Type} (θ : σ → B) (f g : MvPolynomial σ k) (c : σ ⊕ Fin e) :
     jacobianRowInRing δ θ (f * g) c = aeval θ f * jacobianRowInRing δ θ g c + aeval θ g * jacobianRowInRing δ θ f c := by
-  cases c <;> simp [jacobianRowInRing, Derivation.leibniz, coeffDeriv_mul] <;> ring
+  cases c <;> simp [jacobianRowInRing, Derivation.leibniz, coeffDeriv_mul]; ring
 
 theorem coeffDeriv_X {σ : Type} (m : Fin e) (i : σ) : coeffDeriv (δ m) (X i : MvPolynomial σ k) = 0 := by
   classical

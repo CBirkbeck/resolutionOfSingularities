@@ -60,11 +60,7 @@ theorem isSncWithDivisors_congr {π₁ π₂ : IdealSheaf k K} {m : ℕ} {D : Fi
   refine ⟨?_, h.2⟩
   have h1 := h.1
   first
-    | exact e ▸ h1
-    | (rw [← e]; exact h1)
     | (unfold IsSncAt at h1 ⊢; rw [← e]; exact h1)
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.Snc at h1 ⊢; rw [← e]; exact h1)
-    | simpa [e] using h1
 
 end
 

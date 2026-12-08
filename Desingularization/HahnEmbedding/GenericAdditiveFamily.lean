@@ -145,7 +145,6 @@ lemma wordProduct_update {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, Is
   · intro s t; beta_reduce; rw [hup, isAdditiveToMul_wordProduct_of_commute hA' hC']
   · intro s t; beta_reduce; rw [hup, isAdditiveToMul_wordProduct_of_commute hA hC]
   · intro j s
-    beta_reduce
     by_cases hj : j = l
     · subst hj
       have : Function.update (Pi.single j s : Fin m → κ) j 0 = 0 := by

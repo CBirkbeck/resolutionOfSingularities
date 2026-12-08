@@ -22,7 +22,7 @@ theorem coeffSpan_spanIn_eq_anyField : ∀ {K : Type u} [Field K] [Algebra k K] 
 theorem coeffSpan_compExpand_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} {R : Subalgebra k K} (τ₁ : SeriesAlgHom k K σ) (τ₂ : K → MvPowerSeries σ' K)
     {I : Set K}, PreservesCoeffs τ₁ R → coeffSpan R (compExpand τ₁ τ₂) I = coeffSpan R τ₁ (coeffSpan R τ₂ I) := by
   intros
-  apply coeffSpan_compExpand <;> assumption
+  apply coeffSpan_compExpand; assumption
 
 theorem coeffSpan_subst_subset_anyField : ∀ {K : Type u} [Field K] [Algebra k K] {σ σ' : Type} [Finite σ] {R : Subalgebra k K} {τ : K → MvPowerSeries σ K}
     {τ' : K → MvPowerSeries σ' K} {c : σ → MvPowerSeries σ' K} {I : Set K}, HasZeroConstantCoeffIn R c →

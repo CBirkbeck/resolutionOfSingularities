@@ -92,7 +92,7 @@ theorem quotientMk_prodXPow (t : Fin n → R) (e : Fin n → ℕ) :
   have hk : ∀ i k, quotientMk q t ((X i ^ q) ^ k) = algebraMap R _ (t i) ^ k := fun i k => by rw [map_pow, quotientMk_X_pow]
   simp_rw [map_mul, hk]
   rw [Finset.prod_mul_distrib, mul_comm, prodPow, map_prod, prodXPow, map_prod]
-  try simp only [map_pow]
+  simp only [map_pow]
 
 theorem quotientMk_eq_sum (t : Fin n → R) (f : MvPolynomial (Fin n) R) :
     quotientMk q t f = ∑ e : Fin n → Fin q, reduceCoords q t f e • quotientMk q t (prodXPow (fun i => (e i : ℕ))) := by

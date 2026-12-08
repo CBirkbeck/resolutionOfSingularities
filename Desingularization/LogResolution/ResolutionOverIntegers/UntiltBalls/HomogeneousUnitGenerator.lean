@@ -29,8 +29,8 @@ theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι 
   classical
   induction s using Finset.induction_on with
   | empty =>
-    have h1 : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
-    simpa using h1
+    have h1 : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
+    simp
   | insert a s ha ih =>
     rw [Finset.prod_insert ha]
     exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_mul (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))

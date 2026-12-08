@@ -183,7 +183,6 @@ theorem letterExtendsUpTower : LetterExtendsUpTower.{u} := by
       obtain ⟨P, hP, s₀, hs₀⟩ := exists_isIsometricPoint_with_gaussPoint (e := e) hL
       have h2 := valuation_lt_one_of_norm_lt_one j ⟨ν, hνj⟩ h1 hP hs₀.1 (by
         obtain ⟨θ, hθ, h⟩ := ℓ.lnk P s₀ hP hs₀.1
-        beta_reduce
         rw [hact P s₀ hP hs₀.1 x (hγS x hx), point_C, hxj x (𝒜.gr_mem j x (hsγ x hx)), ← sub_eq_add_neg]
         exact (h x (hℓ ▸ hsγ x hx)).trans_lt hθ)
       exact IsPresentedFunction.of_sub_mem h1 (by rw [sub_zero]; exact Ideal.subset_span ⟨_, h2, rfl⟩))
@@ -193,7 +192,6 @@ theorem letterExtendsUpTower : LetterExtendsUpTower.{u} := by
     obtain ⟨θ, hθ, h⟩ := ℓ.lnk P σ hP hσ
     rw [hχ3 _ (isAdmissible_point j ⟨ν, hνj⟩ hP hσ) ((ℓ.act P σ : K →+* F).comp 𝒜.gr.subtype)
       ⟨θ, hθ, fun c => by rw [point_C]; exact h c (by rw [hℓ]; exact c.2)⟩ (fun c hc => by
-        beta_reduce
         rw [hact P σ hP hσ c (hγS c hc), hxj c (𝒜.gr_mem j c c.2)]
         simp)]
     rfl

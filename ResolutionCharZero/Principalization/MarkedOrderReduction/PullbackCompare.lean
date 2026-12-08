@@ -827,7 +827,7 @@ private theorem concat_step_main (s : BlowupData X) (t : BlowupData (s.obj s.len
           (congrArg s.obj hidxlen) rfl,
         topMap_eq_lowerMap c (congrArg s.obj hidxlen')]
       simp
-      all_goals exact comp_assoc_five _ _ _ _ _
+      exact comp_assoc_five _ _ _ _ _
   · have hge : s'.length ≤ j := not_lt.1 hlt
     obtain ⟨q, rfl⟩ : ∃ q, j = s'.length + q := ⟨j - s'.length, by omega⟩
     have hq1 : q < t'.length := by omega

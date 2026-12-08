@@ -80,7 +80,7 @@ theorem exists_aeval_lt_one_of_eq_residueTrdeg {s : ℕ} (hA : BddAbove {m | ∃
     rw [restrict_apply]
     have e : ((aeval Y p : L) : Ω) = aeval (fun i => ((Y i : L) : Ω)) p := by
       have h := MvPolynomial.comp_aeval_apply (f := Y) (L.val) p
-      simpa using h.symm
+      simp
     rw [e, hY]
     exact le_antisymm (hle p) (hne p hp)
   have : s + 1 ≤ Desingularization.residueTrdeg k (Desingularization.restrict w L) := le_csSup hA ⟨Y, hResiduesAlgIndep⟩

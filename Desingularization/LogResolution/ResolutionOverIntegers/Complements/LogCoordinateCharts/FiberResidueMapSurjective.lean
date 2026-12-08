@@ -16,7 +16,7 @@ theorem fiberResidueMap_apply {D : DivisorData Λ} (P : DivisorPoint D) (x : P.�
     P.fiberResidueMap x = P.ρX ⟨P.ρ ⟨(x : D.Hp.K), P.ξη x.2⟩, ⟨⟨(x : D.Hp.K), P.ξη x.2⟩, x.2, rfl⟩⟩ := rfl
 
 theorem isUnitIn_one {K : Type u} [Field K] [Algebra Λ K] (R : Subalgebra Λ K) : IsUnitIn R (1 : K) :=
-  ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+  ⟨R.one_mem, one_ne_zero, by simp⟩
 
 theorem isUnitIn_mono {K : Type u} [Field K] [Algebra Λ K] {R S : Subalgebra Λ K} (h : R ≤ S) {f : K}
     (hf : IsUnitIn R f) : IsUnitIn S f := ⟨h hf.1, hf.2.1, h hf.2.2⟩

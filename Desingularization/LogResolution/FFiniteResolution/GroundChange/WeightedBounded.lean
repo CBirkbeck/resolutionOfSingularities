@@ -658,7 +658,7 @@ lemma pow_le_weight_finToFinsupp (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (
     calc ∑ i, Sum.elim (fun _ => 0) (fun _ => finToFinsupp S i) i ≤ ∑ _i : Fin F.m ⊕ Fin F.M1, p :=
           Finset.sum_le_sum fun i _ => by
             have : finToFinsupp S i < p := by simp [finToFinsupp]
-            cases i <;> simp <;> omega
+            cases i <;> simp; omega
       _ = p * Fintype.card (Fin F.m ⊕ Fin F.M1) := by simp [mul_comm]
   calc ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤ 1 * ε ^ ((finToFinsupp S).sum fun i n => Sum.elim (fun _ => 0) (fun _ => n) i) := by
         rw [one_mul]; exact pow_le_pow_of_le_one hε.le hε1.le hb

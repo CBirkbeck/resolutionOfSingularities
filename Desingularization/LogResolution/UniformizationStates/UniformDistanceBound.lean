@@ -77,7 +77,7 @@ lemma charP_residueField (p : ℕ) [Fact p.Prime] [CharP M p] : CharP (residueFi
   have h1 : ((p : valuationSubring K') : K') = 0 := by
     have : ((p : K') : M) = 0 := by push_cast; exact CharP.cast_eq_zero M p
     push_cast; exact_mod_cast this
-  have h2 : (p : valuationSubring K') = 0 := Subtype.ext (by simpa using h1)
+  have h2 : (p : valuationSubring K') = 0 := Subtype.ext (by simp)
   rw [← map_natCast (IsLocalRing.residue (valuationSubring K')) p, h2, map_zero]
 
 end Desingularization.LogResolution.AlgClosedValuedFields.UnitFractions

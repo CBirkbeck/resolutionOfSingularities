@@ -40,7 +40,7 @@ lemma coeff_one_add_multiplicativeGroupLaw (d : (Fin 1 ⊕ Fin 1) →₀ ℕ) :
   generalize d (Sum.inl 0) = a
   generalize d (Sum.inr 0) = b
   by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> by_cases hb0 : b = 0 <;> by_cases hb1 : b = 1 <;>
-    simp_all <;> omega
+    simp_all
 end
 
 section

@@ -43,7 +43,7 @@ lemma inv_prod_mem_polynomialClosure (hι : ∀ x, ‖ι x‖ = ‖x‖) {t : Q}
     (s : Multiset P) (hs : ∀ z ∈ s, α z ≠ 0 ∧ ‖β z‖ * ‖t‖ < ‖α z‖) :
     (s.map fun z => ι (α z) + ι (β z) * t).prod⁻¹ ∈ polynomialClosure ι t := by
   induction s using Multiset.induction_on with
-  | empty => simpa using (baseSubalgebra ι t).one_mem
+  | empty => simp
   | cons z s ih =>
     rw [Multiset.map_cons, Multiset.prod_cons, mul_inv]
     refine (polynomialClosure ι t).mul_mem ?_ (ih fun w hw => hs w (Multiset.mem_cons_of_mem hw))

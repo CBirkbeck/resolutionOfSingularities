@@ -35,7 +35,7 @@ theorem mapsToUnitMultiple_inv (hA : CoeffSpanProperties k) {S : Subalgebra k K}
   obtain ⟨u, hu, hu1, hτ⟩ := h
   have hU : Desingularization.LogRegularModels.IsUnitIn S (constantCoeff u) := by
     rw [hu1]
-    exact ⟨S.one_mem, one_ne_zero, by simpa using S.one_mem⟩
+    exact ⟨S.one_mem, one_ne_zero, by simp⟩
   obtain ⟨hinv, hmul⟩ := hA.coefIn_inv (R := S) hu hU
   refine ⟨u⁻¹, hinv, ?_, ?_⟩
   · rw [MvPowerSeries.constantCoeff_inv, hu1, inv_one]

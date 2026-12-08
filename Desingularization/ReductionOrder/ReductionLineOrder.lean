@@ -132,7 +132,7 @@ theorem exists_reductionLineOrder_X_ne_top (hUn : ∃ m n, ‖PowerSeries.coeff 
     by_contra hne
     obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.1 hne
     rw [← ha] at h4
-    exact ENat.natCast_ne_top _ (by rw [← h4]; push_cast; rfl)
+    exact ENat.natCast_ne_top _ (by rw [← h4]; rfl)
   exact absurd hn (ne_of_lt (reductionOrder_eq_top_iff.1 h5 n))
 
 end

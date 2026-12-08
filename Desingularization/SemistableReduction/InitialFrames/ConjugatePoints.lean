@@ -131,7 +131,7 @@ theorem exists_conjugate_point_of_minpoly_root {p : ℕ} [CharP Q p] (hMT : Minp
   set mc : ℕ → MvPowerSeries (Fin m) (baseFieldImage hO ζ) := fun j => map ((eι : Q →+* baseFieldImage hO ζ).comp i) (mk j)
     with hmc_def
   have hmcmap : ∀ j, map (baseFieldImage hO ζ).subtype (mc j) = map ((constEmbedding hO ζ).comp i) (mk j) := by
-    intro j; ext I; simp only [hmc_def, coeff_map]; try rfl
+    intro j; ext I; simp only [hmc_def, coeff_map]; rfl
   have hmc : ∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (mc j) ∧ Desingularization.NonarchimedeanAnalysis.evalTsum (substSeriesImage hO ζ hτR) (map (baseFieldImage hO ζ).subtype (mc j)) =
       ((minpoly (coeffFieldAdjoinClosure i hO ζ ψ hwA (K' := K')) y').coeff j : H) := fun j =>
     ⟨isRestricted_map _ (fun x => (heιn (i x)).trans (hi x)) (hmk j).1, by rw [hmcmap, hev j]⟩

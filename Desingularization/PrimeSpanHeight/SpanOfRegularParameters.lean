@@ -65,7 +65,7 @@ theorem isPrime_span_image (hspan : Ideal.span (Set.range z) = maximalIdeal R) (
         exact sub_eq_zero.2 hy
       have h1 : (1 : R) ∈ maximalIdeal R := by
         have := Ideal.sub_mem _ (Ideal.mul_mem_right y' _ (apply_mem_maximalIdeal hspan l)) (hIm hm)
-        simpa using this
+        simp at this
       exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 h1)
   have hsf : (maximalIdeal (R ⧸ I)).spanFinrank ≤ n - S.card := by
     rw [hmax]

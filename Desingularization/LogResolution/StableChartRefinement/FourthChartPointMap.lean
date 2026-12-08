@@ -93,7 +93,7 @@ theorem exists_algHom_eq_fourthPointMap_of_injective (X : ChartTower p K a FF �
   refine ⟨{ f with commutes' := fun c => ?_ }, hf⟩
   have hm : algebraMap k K c ∈ centerSubring X.C₃ := by
     show ((algebraMap k K c : K) : Ω) ∈ X.C₃.R
-    simpa using X.C₃.R.algebraMap_mem c
+    simp
   have h1 := hf ⟨_, hm⟩
   have h2 := X.h₄.const _ (isAdmissible_evalPoint X.C₄ hσ1) c ⟨_, hm⟩ (liftToFinerChart X ⟨_, hm⟩) rfl rfl
   change f (algebraMap k K c) = algebraMap k Ω c

@@ -75,12 +75,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.isCoherentIdeal_unitIdeal (W : PointSpace k K) : IsCoherentIdeal W (unitIdeal : IdealSheaf k K) := by
   intro A _ _
-  refine ⟨{1}, Set.finite_singleton 1, by simpa using A.one_mem, ⟨1, rfl, one_ne_zero⟩, fun R _ => ?_⟩
+  refine ⟨{1}, Set.finite_singleton 1, by simp, ⟨1, rfl, one_ne_zero⟩, fun R _ => ?_⟩
   exact (spanIn_one R).symm
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.invariant_unitIdeal {j : ℕ} (G : TorusGrading k K j) (W : PointSpace k K) : G.IsHomogeneousIdeal W (unitIdeal : IdealSheaf k K) := by
   intro A _ _ _
-  refine ⟨{1}, by simpa using A.one_mem, fun f hf => ⟨0, by rw [Set.mem_singleton_iff.1 hf]; exact G.one⟩,
+  refine ⟨{1}, by simp, fun f hf => ⟨0, by rw [Set.mem_singleton_iff.1 hf]; exact G.one⟩,
     fun R _ => (spanIn_one R).symm⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.CubeTowerMonomiality.UntiltTubeRestriction.pullback_boundaryIdeal_subset {j : ℕ} (F : EquivariantBoundaryVariety k K j) : ∀ R, pullback F.X F.π R ⊆ R := by

@@ -31,7 +31,6 @@ theorem one_le_of_dimAddPDegreeEq {Λ K : Type u} [CommRing Λ] [Field K] [Algeb
   refine (Submodule.mem_span_singleton).2 ⟨b ^ r₀, ?_⟩
   first
     | exact heq
-    | simpa [Subalgebra.smul_def] using heq
 
 end DimensionPDegree
 

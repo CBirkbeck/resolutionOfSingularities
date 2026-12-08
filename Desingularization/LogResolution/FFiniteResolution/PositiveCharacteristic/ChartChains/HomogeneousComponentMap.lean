@@ -57,7 +57,7 @@ theorem preserves_adjoin_image_union_range (hA : PowerSeriesMapProperties k) (hG
     rw [map_sum, map_sum]
     exact hasCoeffsIn_sum s _ fun l _ => hasCoeffsIn_apply_of_isUnitMultiple_bot (hκE _ (hloc.1 (hc l).2))
       (hsc _ (hκhom _ _ (hc l).1))
-  refine hKeep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) t fun f hf => ?_
+  refine hKeep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) t fun f hf => ?_
   rcases hf with ⟨y, hy, rfl⟩ | ⟨a, rfl⟩
   · obtain ⟨a, ha, b, hb, hu, rfl⟩ := hloc.2 y hy
     have hb0 : b ≠ 0 := hu.2.1

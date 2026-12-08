@@ -204,7 +204,6 @@ theorem exists_eval_chartRing_eq_laurentEval (S : PolydiscData V F₀ N X' P) {E
   have e : Z.η ⟨b, hle (hRL hb)⟩ = _ := hE b hb (hRL hb) q hq Z.ξ Z.dist hmem _ he
   refine ⟨hle (hRL hb), e, ?_⟩
   rw [ChartLiftSeminorm.seminorm_def Z (hle (hRL hb))]
-  change ((untiltFieldNorm V Z.ξ (Z.η ⟨b, hle (hRL hb)⟩) : NNReal) : ℝ) = _
   rw [e, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Z.ξ Z.dist).2.2.2.2.2.1, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Z.ξ Z.dist).1]
 end
 

@@ -99,7 +99,7 @@ theorem exists_retractingPlace_eval {K K' : Type u} [Field K] [Field K'] [Algebr
   have hzi : hz.aevalEquiv (MvPolynomial.X i) = ⟨z i, Algebra.subset_adjoin ⟨i, rfl⟩⟩ := by
     apply Subtype.ext
     have := hz.algebraMap_aevalEquiv (MvPolynomial.X i)
-    simpa using this
+    simp
   have h1 := coe_mem_fractionPlace_carrier (L := L) (φ := φ) ⟨z i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
   have h2 := fractionPlace_residueMap (L := L) (φ := φ) ⟨z i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
   refine ⟨h1, ?_⟩

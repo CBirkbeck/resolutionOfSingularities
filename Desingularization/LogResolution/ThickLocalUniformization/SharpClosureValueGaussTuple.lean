@@ -54,7 +54,7 @@ theorem exists_finset_mem_localizationAtNormOne (K : Subfield Ω) {N : ℕ} (a :
   obtain ⟨P, rfl⟩ := hrng g hg
   obtain ⟨Q, rfl⟩ := hrng h hh
   by_cases hQ : Q = 0
-  · exact ⟨∅, by simp, fun R _ => by rw [hQ]; simpa using zero_mem (_root_.Desingularization.LogResolution.ThickLocalUniformization.localizationAtNormOne R a)⟩
+  · exact ⟨∅, by simp, fun R _ => by rw [hQ]; simp⟩
   obtain ⟨d₀, hd₀, hmax⟩ := Finset.exists_max_image Q.support (fun d => ‖((Q.coeff d : K) : Ω)‖)
     (support_nonempty.2 hQ)
   set c : K := Q.coeff d₀ with hc

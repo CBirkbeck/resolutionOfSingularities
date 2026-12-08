@@ -1106,13 +1106,12 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
     intro i
     simp only [Ψ, RingHom.comp_apply, MvPowerSeries.map_X, AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flatten_X,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, rename_X]
-    try rfl
+    rfl
   have hΨC : ∀ c : L, Ψ (C c) = rename (Equiv.sumComm (Fin Q.N) (Fin P.N)).toEmbedding
       (AdditiveFormalGroupLaw.flatten (C (Q.τ c) : MvPowerSeries (Fin P.N) (MvPowerSeries (Fin Q.N) L))) := by
     intro c
     simp only [Ψ, RingHom.comp_apply, MvPowerSeries.map_C, AdditiveFormalGroupLaw.flattenHom_apply, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe]
-    try rfl
   have hΨl : Ψ (C lam) = C lam := by
     rw [hΨC, hlQ, AdditiveFormalGroupLaw.flatten_C_C, rename_C]
   have hΨt : ∀ a, Ψ (C (τ a)) = C (τ a) + C lam * X (Sum.inr a) := by
@@ -1120,7 +1119,7 @@ theorem presentationsCommute_of_isTorusPresentation (p : ℕ) [Fact p.Prime] [Ch
     rw [hΨC, hτ, map_add, map_mul, ← AdditiveFormalGroupLaw.flattenHom_apply, map_add, map_mul, AdditiveFormalGroupLaw.flattenHom_apply,
       AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flattenHom_apply, AdditiveFormalGroupLaw.flatten_C_C, AdditiveFormalGroupLaw.flatten_C_C, AdditiveFormalGroupLaw.flatten_C_X,
       map_add, map_mul, rename_C, rename_C, rename_X]
-    try rfl
+    rfl
   have hΨW : ∀ n : Fin P.N → ℕ, Ψ (∏ i, (1 + X i) ^ n i) = ιP (∏ i, (1 + X i) ^ n i) := by
     intro n
     rw [map_prod_one_add_X_pow Ψ, map_prod_one_add_X_pow ιP]
@@ -2540,9 +2539,9 @@ theorem lam_mem_spanIn_and_pow_varpi_mem_spanIn (hd : NullChartData δ D M N₁ 
   have e0 : lam = lam / (i j ^ 2 * i ϖ ^ M) * (i j ^ 2 * i ϖ ^ M) := by field_simp
   obtain ⟨m, rfl⟩ : ∃ m, M = m + 1 := ⟨M - 1, by omega⟩
   simp only [Nat.add_sub_cancel]
-  refine ⟨mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) hϖ) (by field_simp; try ring),
-    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) (R.pow_mem hϖ m)) (by field_simp; try ring),
-    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr hj) (R.pow_mem hϖ (m + 1))) (by field_simp; try ring),
+  refine ⟨mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) hϖ) (by field_simp; ring),
+    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr (R.pow_mem hj 2)) (R.pow_mem hϖ m)) (by field_simp; ring),
+    mem_spanIn_singleton_of_eq_mul (R.mul_mem (R.mul_mem hr hj) (R.pow_mem hϖ (m + 1))) (by field_simp),
     mem_spanIn_singleton_of_eq_mul hc (by field_simp [hd.lam0])⟩
 end
 

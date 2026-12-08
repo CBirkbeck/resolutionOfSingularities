@@ -111,7 +111,7 @@ theorem gaussPointSeparation (hB : SubalgebraSpecProperties k) (hV : VarietyProp
     have hη't := (hGaussPointExistsUnique K j F W V c hW ho hI w' hw'.2).2 η' hη'
     have hlt : idealNorm F.X F.π η < 1 := by
       rw [hηt.2.1, hw.1.2]; have h := Real.exp_lt_exp.mpr (show (-1 : ℝ) < 0 by norm_num)
-      simpa using h
+      simp
     have e : η = η' := hSep hW ho hηt.1 hη't.1 hlt (fun J hJ hcos => by
       obtain ⟨Jst, hst, -, hn⟩ := hStableIdealClosure.2.2.1 J hJ hcos
       calc idealNorm V J η = idealNorm V Jst w := (hn w hw.2 η hg).symm

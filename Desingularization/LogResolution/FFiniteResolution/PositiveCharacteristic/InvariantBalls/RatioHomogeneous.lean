@@ -125,7 +125,6 @@ theorem isRatioHomogeneous_add {c c' : ι → ℝ} {x y : K'} (hx : IsRatioHomog
 theorem isRatioHomogeneous_algebraMap (c c' : ι → ℝ) (r : k) : IsRatioHomogeneous i v η c c' (algebraMap k K' r) := by
   refine ⟨MvPolynomial.monomial 0 (algebraMap k K r), 0, coeffsMem_monomial 0 (η.R.algebraMap_mem r), ?_, fun d hd => ?_⟩
   · rw [evalVars_monomial, AlgHom.commutes]
-    try simp [E]
   · rw [eq_of_mem_support_monomial hd]
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.NormContinuousAlongGaussPoints

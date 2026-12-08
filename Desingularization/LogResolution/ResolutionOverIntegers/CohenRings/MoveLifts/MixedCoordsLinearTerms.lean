@@ -54,7 +54,7 @@ theorem linearCoeffDerivation_of_mem_component {j : ℕ} {G : TorusGrading k K j
   push_cast at key
   linear_combination e + f * key
 
-theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+theorem isUnitIn_one (R : Subalgebra k K) : IsUnitIn R 1 := ⟨R.one_mem, one_ne_zero, by simp⟩
 
 theorem mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {x y : K} (hx : x ∈ R) (hy : y ∈ spanIn R S) :
     x * y ∈ spanIn R S :=

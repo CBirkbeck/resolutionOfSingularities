@@ -125,7 +125,6 @@ lemma idealNorm_termSumIdeal (L : LocalAlgebraInputs k) (C : NormCalculus k) (S 
   have mx := (isMaxOfRange_of_le_of_exists_eq ht0 ht1 (hrmax _ ht0 ht1).1 (hrmax _ ht0 ht1).2 hDnn hν').mul_left
     (c := A.idealNorm s x ^ cumulativeDegree d ν * A.idealNorm g₂ x ^ ν) (mul_nonneg (pow_nonneg hs0 _) (pow_nonneg h2.le _))
   refine ((isMaxOfRange_idealNorm_partialSumIdeal L C (isStable_mixedTerm C S) hx ν).congr fun n hn => ?_).unique mx
-  beta_reduce
   rw [idealNorm_mixedTerm L C S hx hG hn, div_pow]
   have : A.idealNorm g₂ x ^ ν = A.idealNorm g₂ x ^ n * A.idealNorm g₂ x ^ (ν - n) := by rw [← pow_add]; congr 1; omega
   rw [this]
@@ -137,7 +136,6 @@ lemma isMaxOfRange_idealNorm_balancedSumIdeal (L : LocalAlgebraInputs k) (C : No
     (hG : IsLogRegularAtCenterOnBlowup A.F s x) : IsMaxOfRange (A.idealNorm (balancedSumIdeal s g₁ g₂ ν D d) x) (fun n => (A.idealNorm s x ^ cumulativeDegree d ν * maxDerivNorm A.F s W' n x *
       A.idealNorm g₂ x ^ ν) ^ (ν.factorial / n) * A.idealNorm (termSumIdeal s g₁ g₂ ν D d) x ^ (ν.factorial - ν.factorial / n)) ν := by
   refine (isMaxOfRange_idealNorm_partialSumIdeal L C (isStable_balancedTerm C S) hx ν).congr fun n hn => ?_
-  beta_reduce
   simp only [balancedTerm]
   rw [(idealNorm_mul_add_pow_integralClosure L (isStable_powIdeal C (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) _) (isStable_powIdeal C (isStable_termSumIdeal C S) _) hx).1,
     (idealNorm_mul_add_pow_integralClosure L (isStable_mulIdeal C (isStable_mulIdeal_powIdeal_cumulativeDegree C S n) (isStable_powIdeal C S.h2 _)) S.h2 hx).2.2.1, (idealNorm_mul_add_pow_integralClosure L (isStable_termSumIdeal C S) S.h2 hx).2.2.1,

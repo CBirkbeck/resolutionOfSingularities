@@ -31,14 +31,14 @@ def perfectClosure (M : IntermediateField k P) (p : ℕ) [Fact p.Prime] [CharP P
     refine ⟨e + f, ?_⟩
     rw [mul_pow]
     exact M.mul_mem (pow_char_pow_add_mem M he f) (by rw [Nat.add_comm]; exact pow_char_pow_add_mem M hf e)
-  one_mem' := ⟨0, by simpa using M.one_mem⟩
+  one_mem' := ⟨0, by simp⟩
   add_mem' := by
     rintro x y ⟨e, he⟩ ⟨f, hf⟩
     refine ⟨e + f, ?_⟩
     rw [add_pow_char_pow]
     exact M.add_mem (pow_char_pow_add_mem M he f) (by rw [Nat.add_comm]; exact pow_char_pow_add_mem M hf e)
-  zero_mem' := ⟨0, by simpa using M.zero_mem⟩
-  algebraMap_mem' r := ⟨0, by simpa using M.algebraMap_mem r⟩
+  zero_mem' := ⟨0, by simp⟩
+  algebraMap_mem' r := ⟨0, by simp⟩
   inv_mem' := by
     rintro x ⟨e, he⟩
     exact ⟨e, by rw [inv_pow]; exact M.inv_mem he⟩

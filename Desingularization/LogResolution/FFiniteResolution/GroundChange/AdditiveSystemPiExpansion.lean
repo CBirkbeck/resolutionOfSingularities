@@ -1323,7 +1323,7 @@ theorem distLtOneOfAdditiveSystem_of_hasLeadingMonomial (hlead : S.HasLeadingMon
     simp only [hξ2, hGk]
     rw [hffl l]
     conv_rhs => rw [← Nat.sub_add_cancel (he1 l), pow_succ]
-    field_simp <;> ring
+    field_simp
   have hξ2SR : ∀ l, ξ2 l ∈ S.subringAdjoinPi := fun l =>
     S.subringAdjoinPi.mul_mem (S.subringAdjoinPi.mul_mem (S.subringAdjoinPi.pow_mem (S.eval_mem_subringAdjoinPi f) _) (hG l)) (S.eval_mem_subringAdjoinPi _)
   have hrep : ∀ l, ∃ (T : Finset ℝ) (m : ℝ → M'), (∀ γ, m γ ∈ S.M) ∧ ξ2 l = ∑ γ ∈ T, m γ * S.piValue γ :=
@@ -1387,7 +1387,7 @@ theorem distLtOneOfAdditiveSystem_of_hasLeadingMonomial (hlead : S.HasLeadingMon
       simp only [hn2, map_mul, map_pow]
       rw [hffb b]
       conv_rhs => rw [← Nat.sub_add_cancel hPpos, pow_succ]
-      field_simp <;> ring
+      field_simp
     have hP1sub := sum_mul_sub_pow_pow_eq_sub p d (fun l i b => S.eval (a l i b)) ξ1 (fun l => ξ1 l - Gk l) b
     simp only [sub_sub_cancel] at hP1sub
     have hsmall : ‖P1 (fun l => ξ1 l - Gk l) b‖ < 1 := by

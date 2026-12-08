@@ -40,10 +40,7 @@ theorem boundaryIdealWithDivisors_removeComponents {m : ℕ} (π : IdealSheaf k 
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π (removeComponents D S) = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   first
-    | rw [iUnion_removeComponents]
     | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal; rw [iUnion_removeComponents])
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal; rw [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SplitChartBlowup.iUnion_removeComponents])
-    | simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.SplitChartBlowup.iUnion_removeComponents]
 
 theorem restrictDivisors_removeComponents {m : ℕ} (D : Fin m → Set (Subalgebra k K)) (S : Finset (Fin m)) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors (removeComponents D S) S = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors D S := by

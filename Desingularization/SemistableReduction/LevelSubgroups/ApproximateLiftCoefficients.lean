@@ -59,7 +59,7 @@ lemma approximatesLiftCoeffs_one : ApproximatesLiftCoeffs D 1 1 := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · rw [hD.zero]; simp
   · rw [Polynomial.coeff_one, ite_eq_right hm.ne', zero_sub, norm_neg]
-    exact hD.base m 1 hm (by simpa using K'.one_mem) (by simp)
+    exact hD.base m 1 hm (by simp) (by simp)
 
 lemma approximatesLiftCoeffs_mul {x y : C} {p p' : Polynomial P} (h : ApproximatesLiftCoeffs D x p) (h' : ApproximatesLiftCoeffs D y p') :
     ApproximatesLiftCoeffs D (x * y) (p * p') := by

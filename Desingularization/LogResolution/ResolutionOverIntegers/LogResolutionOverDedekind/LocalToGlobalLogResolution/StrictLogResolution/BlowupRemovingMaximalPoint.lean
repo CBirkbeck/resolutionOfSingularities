@@ -36,16 +36,6 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
         | (obtain ⟨W, hW, hxW, -⟩ :=
             exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
            exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
-            (X.isBasis_affineOpens).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-           exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
-            (isBasis_affineOpens X).exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
-           exact ⟨W, hW, hxW⟩)
-        | (obtain ⟨y, hy⟩ := X.affineCover.covers x
-           exact ⟨(X.affineCover.map _).opensRange, isAffineOpen_opensRange _, ⟨y, hy⟩⟩)
-        | (obtain ⟨y, hy⟩ := X.affineCover.exists_eq x
-           exact ⟨(X.affineCover.f _).opensRange, isAffineOpen_opensRange _, ⟨y, hy⟩⟩)
     have hflat : (X.presheaf.germ U x hxU').hom.Flat := by
       let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU').hom.toAlgebra
       have hloc : IsLocalization.AtPrime (X.presheaf.stalk x)
@@ -54,24 +44,15 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
       have hfl : Module.Flat Γ(X, U) (X.presheaf.stalk x) := by
         first
           | exact IsLocalization.flat _ (hU'.primeIdealOf ⟨x, hxU'⟩).asIdeal.primeCompl
-          | exact IsLocalization.flat (hU'.primeIdealOf ⟨x, hxU'⟩).asIdeal.primeCompl
-          | exact IsLocalization.flat _ _
-          | exact IsLocalization.flat _
-          | exact IsLocalization.flat
-          | infer_instance
       first
         | exact hfl
-        | exact RingHom.flat_algebraMap_iff.mpr hfl
     have hSpec : Flat (Spec.map (X.presheaf.germ U x hxU')) := by
       first
         | exact (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflat
-        | exact HasRingHomProperty.Spec_iff.mpr hflat
     have heq : g = Spec.map (X.presheaf.germ U x hxU') ≫ hU'.fromSpec := by
       rw [hg, ← hU'.fromSpecStalk_eq_fromSpecStalk hxU']
       first
         | rfl
-        | simp only [IsAffineOpen.fromSpecStalk]
-        | simp [IsAffineOpen.fromSpecStalk]
     rw [heq]
     infer_instance
   have : LocallyOfFiniteType π := Desingularization.Blowup.locallyOfFiniteType_of_isBlowupAlongIdealSheaf hπ
@@ -84,7 +65,6 @@ theorem exists_blowup_removing_maximal_point_invertible_off (hL : StrictNormalCr
   have : Flat h := by
     first
       | infer_instance
-      | exact MorphismProperty.pullback_fst (P := @Flat) _ _ ‹Flat g›
   have : LocallyOfFiniteType b := inferInstance
   have : IsLocallyNoetherian (pullback π g) := LocallyOfFiniteType.isLocallyNoetherian b
   have hcond : ∀ p, π (h p) = g (b p) := by

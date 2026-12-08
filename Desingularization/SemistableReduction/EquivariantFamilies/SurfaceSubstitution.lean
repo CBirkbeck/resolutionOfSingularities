@@ -32,7 +32,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 def constantInChartSubring (C : MonomialChart (normValuation Ω) K) (c : k) : chartSubring C :=
   ⟨algebraMap k K c, by
     show ((algebraMap k K c : K) : Ω) ∈ C.R
-    simpa using C.R.algebraMap_mem c⟩
+    simp⟩
 
 theorem coe_constantInChartSubring (C : MonomialChart (normValuation Ω) K) (c : k) : (((constantInChartSubring C c : chartSubring C) : K) : Ω) = algebraMap k Ω c := by
   simp [constantInChartSubring]

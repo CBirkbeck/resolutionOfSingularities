@@ -43,7 +43,7 @@ theorem quotient_mk_mem_maximalIdeal_iff (Q' : Ideal B) [Q'.IsPrime] (hQ' : Q'.c
       Ideal.mul_mem_right _ _ ((IsLocalRing.mem_maximalIdeal _).2 hx)
     have h3 : (1 : Localization.AtPrime Q') ∈ maximalIdeal (Localization.AtPrime Q') := by
       have := Ideal.sub_mem _ h2 h1
-      simpa using this
+      simp at this
     exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top ((Ideal.eq_top_iff_one _).2 h3)
 
 theorem isRegularLocalRing_quotient_of_isRegularFiber (Q' : Ideal B) [Q'.IsPrime] (hQ' : Q'.comap (algebraMap A B) = P)

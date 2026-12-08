@@ -9,7 +9,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 def adjoinInvUnits (i : K →ₐ[k] K') (D R₀ : Subalgebra k K) (E : Subalgebra k K') : Subalgebra k K' :=
   Algebra.adjoin k ((E : Set K') ∪ {x | ∃ t ∈ D, Desingularization.LogRegularModels.IsUnitIn R₀ t ∧ x = (i t)⁻¹})
 
-theorem isUnit_one {R : Subalgebra k K} : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by simpa using one_mem R⟩
+theorem isUnit_one {R : Subalgebra k K} : Desingularization.LogRegularModels.IsUnitIn R 1 := ⟨one_mem _, one_ne_zero, by simp⟩
 
 theorem isUnit_mul {R : Subalgebra k K} {x y : K} (hx : Desingularization.LogRegularModels.IsUnitIn R x) (hy : Desingularization.LogRegularModels.IsUnitIn R y) : Desingularization.LogRegularModels.IsUnitIn R (x * y) :=
   ⟨mul_mem hx.1 hy.1, mul_ne_zero hx.2.1 hy.2.1, by rw [mul_inv]; exact mul_mem hx.2.2 hy.2.2⟩

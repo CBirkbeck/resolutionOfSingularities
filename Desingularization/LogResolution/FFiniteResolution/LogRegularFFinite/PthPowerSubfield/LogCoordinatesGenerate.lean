@@ -219,14 +219,14 @@ theorem exists_mul_pow_mem_closure_generatingSet_of_mem_away (hB : LocalizationA
         refine ⟨n + m, ?_⟩
         have : x * x' * (b ^ (n + m)) ^ q = (x * (b ^ n) ^ q) * (x' * (b ^ m) ^ q) := by ring
         rw [this]; exact N.mul_mem hn hm
-      one_mem' := ⟨0, by simpa using N.one_mem⟩
+      one_mem' := ⟨0, by simp⟩
       add_mem' := by
         rintro x x' ⟨n, hn⟩ ⟨m, hm⟩
         refine ⟨n + m, ?_⟩
         have : (x + x') * (b ^ (n + m)) ^ q =
             (x * (b ^ n) ^ q) * (b ^ m) ^ q + (x' * (b ^ m) ^ q) * (b ^ n) ^ q := by ring
         rw [this]; exact N.add_mem (N.mul_mem hn (hbp m)) (N.mul_mem hm (hbp n))
-      zero_mem' := ⟨0, by simpa using N.zero_mem⟩
+      zero_mem' := ⟨0, by simp⟩
       neg_mem' := by
         rintro x ⟨n, hn⟩
         exact ⟨n, by rw [neg_mul]; exact N.neg_mem hn⟩ }

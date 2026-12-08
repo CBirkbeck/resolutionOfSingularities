@@ -56,13 +56,13 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) 
     rw [this]; exact R.mul_mem a.2 hx
 
 theorem spanIn_one {R : Subalgebra k K} : spanIn R {1} = (R : Set K) := by
-  apply Set.Subset.antisymm (spanIn_subset_of_subset (by simpa using R.one_mem))
+  apply Set.Subset.antisymm (spanIn_subset_of_subset (by simp))
   intro x hx; exact mem_spanIn_singleton_iff.2 ⟨x, hx, (mul_one x).symm⟩
 
 theorem spanIn_coe_of_le {R S : Subalgebra k K} (h : R ≤ S) : spanIn S (R : Set K) = (S : Set K) := by
   apply Set.Subset.antisymm (spanIn_subset_of_subset (fun x hx => h hx))
   rw [← spanIn_one]
-  exact spanIn_mono (by simpa using R.one_mem)
+  exact spanIn_mono (by simp)
 
 theorem radicalIn_subset_of_le {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : radicalIn R S ⊆ radicalIn ξ S := by
   rintro f ⟨hf, n, hn⟩

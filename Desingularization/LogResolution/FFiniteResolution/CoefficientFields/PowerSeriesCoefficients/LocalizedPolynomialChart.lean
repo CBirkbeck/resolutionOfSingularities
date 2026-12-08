@@ -666,7 +666,6 @@ theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω
       · refine Finset.sum_congr rfl fun i _ => ?_
         simp only [a, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
         field_simp
-        try ring
     have h1 := hno m a ha
     have h2 : w (T ^ m + ∑ i : Fin m, a i * T ^ (i : ℕ)) ≤ 1 := by
       refine le_trans (Valuation.map_add _ _ _) (max_le (by rw [map_pow]; exact pow_le_one' hT1 _) ?_)

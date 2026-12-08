@@ -32,7 +32,7 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
     refine Ideal.pow_mem_pow (mem_map_C_iff.2 fun c => ?_) n
     rw [AddMonoidAlgebra.coeff_sub_apply, hu]
     by_cases h1 : H.coeff c ∈ m
-    · simpa [h1] using h1
+    · simp [h1]
     · simp [h1]
   have h1 : map q M * map q H = 0 := by rw [← map_mul, hz]; exact h
   have h2 : ∀ j : ℕ, map q M * map q Hu ^ j = map q M * map q (Hu - H) ^ j := fun j => by

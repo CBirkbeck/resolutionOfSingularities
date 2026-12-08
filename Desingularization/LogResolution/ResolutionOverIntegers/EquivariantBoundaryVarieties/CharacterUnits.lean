@@ -47,7 +47,7 @@ theorem infinite_units_of_isDiscreteValuationRing [IsDomain k] [IsDiscreteValuat
     refine (IsLocalRing.notMem_maximalIdeal).1 fun h => ?_
     have h1 : (1 : k) ∈ IsLocalRing.maximalIdeal k := by
       have := Ideal.sub_mem _ h (Ideal.mul_mem_left _ (n : k) hm)
-      simpa using this
+      simp at this
     exact (IsLocalRing.maximalIdeal.isMaximal k).ne_top ((Ideal.eq_top_iff_one _).2 h1)
   refine Infinite.of_injective (fun n : ℕ => (hu n).unit) fun a b e => ?_
   have e2 : (1 + (a : k) * ϖ) = 1 + (b : k) * ϖ := congrArg (fun u : kˣ => (u : k)) e

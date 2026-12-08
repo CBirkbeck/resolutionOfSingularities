@@ -81,7 +81,7 @@ theorem ballsPreservePoints_of_ballTranslationProperties (k : Type u) [Field k] 
       (fun f hf => Algebra.subset_adjoin (Or.inl (Or.inl (Subalgebra.mem_map.mpr ⟨f, hf, rfl⟩))))
       (fun _ => Algebra.subset_adjoin (Or.inl (Or.inr ⟨(), rfl⟩)))
   have hR₀keep : ∀ f ∈ R₀, HasCoeffsIn (z : Set B.K) (p.τ f) :=
-    hF.into p.τ _ R₀ z p.id0 hzPt hA₀frac (hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) p.τ hgen) hR₀spec hR₀z
+    hF.into p.τ _ R₀ z p.id0 hzPt hA₀frac (hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)))) p.τ hgen) hR₀spec hR₀z
   obtain ⟨hJsub, -, T₀, hT₀fin, ⟨t₀, ht₀, -⟩, hT₀⟩ := hI.at_pt (isOpenIn_self B.F.var) hBS.loc.st.1.1 hR₀
   have hT₀sub : T₀ ⊆ R₀ := fun t ht => hJsub (by rw [hT₀]; exact Submodule.subset_span ht)
   have hdivz : ∀ f ∈ J' R₀, f / j ∈ z := fun f hf =>
@@ -112,6 +112,6 @@ theorem ballsPreservePoints_of_ballTranslationProperties (k : Type u) [Field k] 
     · exact hasCoeffsIn_expansion_div hS p.τ z hj0 (hdc j hj) (hdc f hf) (p.id0 j)
   have hA₁frac : IsFractionSubalgebra (Algebra.adjoin k ((R₀ : Set B.K) ∪ (fun f => f / j) '' J' R₀)) :=
     isFractionSubalgebra_mono (hB.pt (isPoint_of_mem_variety B.F.var hR₀)).2.2.1 (fun f hf => Algebra.subset_adjoin (Or.inl hf))
-  exact hF.into p.τ _ z z p.id0 hzPt hA₁frac (hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) p.τ hgen2) hzspec le_rfl
+  exact hF.into p.τ _ z z p.id0 hzPt hA₁frac (hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Subalgebra.algebraMap_mem _ c))) p.τ hgen2) hzspec le_rfl
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.TorusActsOnCube

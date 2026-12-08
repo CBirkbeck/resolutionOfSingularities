@@ -21,11 +21,11 @@ theorem isGaussExtension_of_comp (hc : ∀ b, 0 ≤ c b) (hV' : IsPureTranscende
     have hQr := coeffsIn_rename_inl e hQ
     have e1 : i' (MvPolynomial.eval₂ (i : K →+* K') v Q) = MvPolynomial.eval₂ ((i'.comp i : K →ₐ[k] K'') : K →+* K'') v''
         (MvPolynomial.rename (e ∘ Sum.inl) Q) := by
-      rw [eval₂_comp_eq_eval₂_evalSplitRingHom e i v hv1 hv2, evalSplitRingHom_rename_inl, MvPolynomial.eval₂_C] <;> rfl
+      rw [eval₂_comp_eq_eval₂_evalSplitRingHom e i v hv1 hv2, evalSplitRingHom_rename_inl, MvPolynomial.eval₂_C]; rfl
     have hGN := coeffsIn_evalSplitRingHom_and_gaussNorm_eq e i v hc G1 hQr
     rw [e1]
     refine ⟨(toFun_eval₂_eq_gaussNorm_of_isGaussExtension G3 hQr).1, ?_⟩
-    rw [(toFun_eval₂_eq_gaussNorm_of_isGaussExtension G3 hQr).2, ← hGN.2, evalSplitRingHom_rename_inl, gaussNorm_C] <;> rfl
+    rw [(toFun_eval₂_eq_gaussNorm_of_isGaussExtension G3 hQr).2, ← hGN.2, evalSplitRingHom_rename_inl, gaussNorm_C]; rfl
   have hR : η'.R = η''.R.comap i' := by
     ext y; rw [Subalgebra.mem_comap]; constructor
     · intro hy
@@ -106,7 +106,7 @@ theorem isGaussExtension_of_comp (hc : ∀ b, 0 ≤ c b) (hV' : IsPureTranscende
           = η''.v (MvPolynomial.eval₂ (i' : K' →+* K'') v' R) * η''.v (i' (evalAt i v Qb)) := by rw [hβ.2]
         _ = η''.v (MvPolynomial.eval₂ (i' : K' →+* K'') v' R * i' (evalAt i v Qb)) := (η''.mul _ hRm _ hβ.1).symm
         _ = η''.v (MvPolynomial.eval₂ (i' : K' →+* K'') v' (R * MvPolynomial.C (evalAt i v Qb))) := by
-          rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C] <;> rfl
+          rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C]; rfl
         _ = η''.v (MvPolynomial.eval₂ (i' : K' →+* K'') v' (evalSplitRingHom e i v P)) := by rw [hPe]
         _ = η''.v (MvPolynomial.eval₂ ((i'.comp i : K →ₐ[k] K'') : K →+* K'') v'' P) := by
           rw [eval₂_comp_eq_eval₂_evalSplitRingHom e i v hv1 hv2 P]

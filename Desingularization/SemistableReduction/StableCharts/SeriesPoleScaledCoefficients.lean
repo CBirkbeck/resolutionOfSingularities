@@ -98,9 +98,9 @@ theorem norm_map_scaledCoeff_le_norm_map [CompleteSpace Ω] [IsAlgClosed Ω] [De
     rw [map_mul, map_mul, map_pow] at this
     rw [mul_pow]
     linear_combination (b j ^ e) * this
-  try rw [← hZq] at e2
-  try rw [← hA] at e2
-  try rw [← hXq] at e2
+  rw [← hZq] at e2
+  rw [← hA] at e2
+  rw [← hXq] at e2
   simp only [hge] at e2
   rw [← Finset.mul_sum] at e2
   set Sg := ∑ e ∈ Finset.range E, Q ⟨z ^ e * d e / ν, hg e⟩ * b j ^ e with hSg

@@ -58,12 +58,8 @@ theorem isSncWithDivisors_congr {m : ℕ} {π π' : IdealSheaf k K} {D : Fin m �
   have e : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π' D R := by
     first
       | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [h])
-      | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; rw [h])
   first
-    | (rw [← e]; exact hs1)
     | (unfold IsSncAt at *; rw [← e]; exact hs1)
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.Snc at *; rw [← e]; exact hs1)
-    | exact e ▸ hs1
 
 theorem isCoherentIdeal_of_subset {V N : PointSpace k K} {J : IdealSheaf k K} (h : IsCoherentIdeal V J) (hN : N ⊆ V) : IsCoherentIdeal N J :=
   fun A hA hAN => h A hA (hAN.trans hN)

@@ -104,7 +104,7 @@ theorem baseChangeValid : OrderRedFBC.BaseChangeValid.{u} := by
   unfold Hironaka.OrderRedFBC.BaseChangeValid
   intros
   apply MarkedTriple.valid_baseChange
-  all_goals assumption
+  assumption
 
 theorem baseChangeOrder : OrderRedFBC.BaseChangeOrder.{u} := by
   intro T L _ _ f hV y

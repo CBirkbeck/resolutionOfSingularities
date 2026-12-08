@@ -224,7 +224,7 @@ theorem exists_composite_coordEquiv_and_ringHom (hι : ∀ x : K, ι x = algebra
     let a₂ : zc₂.A := ⟨algebraMap K₁ K₂ (a₁ : K₁), m₂ _ a₁.2⟩
     have e₁ := h1m a a₁ s₀ rfl ha
     have e₂ := h2m a₁ a₂ _ rfl e₁
-    have e₃ := h3m a₂ x _ (by rw [hx, hι]; try rfl) e₂
+    have e₃ := h3m a₂ x _ (by rw [hx, hι]) e₂
     rw [e₃]; rfl
   · intro l
     rw [h3x l]

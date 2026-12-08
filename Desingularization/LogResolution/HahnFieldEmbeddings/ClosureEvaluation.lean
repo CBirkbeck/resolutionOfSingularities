@@ -154,8 +154,8 @@ noncomputable def evalCoeffSubring (hQR : ∀ f, Q f ∈ coeffSubring R) (hcR : 
 theorem subtype_comp_evalCoeffSubring (hQR : ∀ f, Q f ∈ coeffSubring R) (hcR : ∀ i, c i ∈ coeffSubring R) :
     (coeffSubring R).subtype.comp (evalCoeffSubring R hQR hcR) = evalAt Q c :=
   MvPolynomial.ringHom_ext (fun a => by
-      simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAt_C]; try rfl)
-    (fun i => by simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAt_X]; try rfl)
+      simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAt_C]; rfl)
+    (fun i => by simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAt_X]; rfl)
 
 theorem evalAt_mem_coeffSubring (hQR : ∀ f, Q f ∈ coeffSubring R) (hcR : ∀ i, c i ∈ coeffSubring R) (p : MvPolynomial (Fin N) K) :
     evalAt Q c p ∈ coeffSubring R := by
@@ -167,8 +167,8 @@ theorem mapCoeffs_evalAt (hQR : ∀ f, Q f ∈ coeffSubring R) (hcR : ∀ i, c i
   have h2 : (mapCoeffs R φ).comp (evalCoeffSubring R hQR hcR) =
       evalAt (mapCoeffsComp R φ hφk Q hQR) (fun i => mapCoeffs R φ ⟨c i, hcR i⟩) :=
     MvPolynomial.ringHom_ext (fun a => by
-        simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAt_C, mapCoeffsComp_apply]; try rfl)
-      (fun i => by simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAt_X]; try rfl)
+        simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_C, evalAt_C, mapCoeffsComp_apply]; rfl)
+      (fun i => by simp only [evalCoeffSubring, RingHom.comp_apply, MvPolynomial.eval₂Hom_X', evalAt_X])
   rw [← h2, RingHom.comp_apply]
   congr 1
   exact Subtype.ext (DFunLike.congr_fun (subtype_comp_evalCoeffSubring R hQR hcR) p).symm

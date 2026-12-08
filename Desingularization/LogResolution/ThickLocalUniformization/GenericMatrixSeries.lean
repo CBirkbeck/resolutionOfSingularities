@@ -157,7 +157,7 @@ theorem hasSum_eval_genericMonomial_matrixEntrySeries (α : κ →+* F) (hα : �
     rw [← Finset.prod_pow_eq_pow_sum]
     have : ∏ q, ‖w q‖ ^ x.2 q ≤ ∏ q, θ ^ x.2 q :=
       Finset.prod_le_prod₀ (fun _ _ => by positivity) fun q _ => pow_le_pow_left₀ (norm_nonneg _) (hθ q) _
-    calc _ ≤ 1 * (1 * ∏ q, θ ^ x.2 q) := by gcongr <;> first | exact hα _ | exact this
+    calc _ ≤ 1 * (1 * ∏ q, θ ^ x.2 q) := by gcongr <;> first | exact hα _
       _ = _ := by ring
   have hfin : ∀ (m N : ℕ), {d : Fin m →₀ ℕ | ∑ i, d i ≤ N}.Finite := fun m N => by
     refine (Finsupp.finite_of_degree_le (σ := Fin m) N).subset fun d hd => ?_

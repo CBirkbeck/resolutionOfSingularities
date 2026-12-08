@@ -54,7 +54,7 @@ theorem existsBigExtension_of_smallExtensionEmbeds {k : Type u} [Field k] (hU : 
   have hX0 : ℵ₀ ≤ #X := by
     have := Cardinal.mk_le_of_injective
       (Sum.inl_injective (α := ULift.{u} ℕ) (β := E ⊕ Quotient.out c))
-    simpa using this
+    simp
   have hXE : #E ≤ #X := Cardinal.mk_le_of_injective
     (Sum.inr_injective.comp Sum.inl_injective : Function.Injective
       (fun e : E => (Sum.inr (Sum.inl e) : X)))

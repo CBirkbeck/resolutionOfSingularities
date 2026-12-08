@@ -107,7 +107,7 @@ private theorem flat_appLE (g : W ⟶ Y) [AlgebraicGeometry.Flat g] (U : Y.affin
     (V : W.affineOpens) (e : (V : W.Opens) ≤ g ⁻¹ᵁ (U : Y.Opens)) :
     RingHom.Flat (g.appLE (U : Y.Opens) (V : W.Opens) e).hom := by
   apply AlgebraicGeometry.HasRingHomProperty.appLE (P := @AlgebraicGeometry.Flat)
-  all_goals assumption
+  assumption
 
 private theorem colon_eq_top_of_comap_le (g : W ⟶ Y) [AlgebraicGeometry.Flat g]
     [AlgebraicGeometry.Surjective g] (I J : Y.IdealSheafData)

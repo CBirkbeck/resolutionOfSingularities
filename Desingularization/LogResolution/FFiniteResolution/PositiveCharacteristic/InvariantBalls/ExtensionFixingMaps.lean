@@ -96,7 +96,7 @@ theorem preserves_adjoin_image_union (hK : PreservationProperties k) (hSA : Powe
     (h3 : ∀ t, IsUnitMultiple ((Algebra.adjoin k (i '' (R : Set K) ∪ E) : Subalgebra k K') : Set K') τ' (v t)) :
     Preserves τ' ((Algebra.adjoin k (i '' (R : Set K) ∪ E) : Subalgebra k K') : Set K') := by
   intro f hf
-  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ' ?_ f hf
+  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) τ' ?_ f hf
   rintro _ (⟨g, hg, rfl⟩ | he)
   · exact h1 g hg
   · rename_i e

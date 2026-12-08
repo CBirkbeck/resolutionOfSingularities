@@ -146,7 +146,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hsub : spanIn R {1} ⊆ (R : Set K) := by
       intro x hx; obtain ⟨c, hc', rfl⟩ := mem_spanIn_singleton_iff.1 hx; rw [mul_one]; exact hc'
     refine ⟨hsub, zero_mem (Submodule.span R _), ?_⟩
-    try simp only [List.foldr_nil, List.map_nil, List.prod_nil]
+    simp only [List.foldr_nil, List.map_nil, List.prod_nil]
     apply IsGreatest.csSup_eq
     have hu : IsUnitIn R (1 : K) := ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
     refine ⟨⟨1, Submodule.subset_span rfl, (GaussPointExistence.seminorm_eq_one_of_isUnitIn hc hu).symm⟩, ?_⟩
@@ -154,7 +154,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact (hc.2 f (hsub hf)).1
   | cons a L ih =>
     obtain ⟨h1, h2, h3⟩ := ih
-    try simp only [List.foldr_cons, List.map_cons, List.prod_cons]
+    simp only [List.foldr_cons, List.map_cons, List.prod_cons]
     refine ⟨idealMul_subset (weightIdeal_subset G a R) h1, zero_mem (Submodule.span R _), ?_⟩
     rw [sSup_valueSet_idealMul hT hCy hc (weightIdeal_subset G a R) h1 (zero_mem (Submodule.span R _)) h2, h3]
 end

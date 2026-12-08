@@ -264,7 +264,7 @@ theorem exists_teichmullerEval_ballGrowthGe_wedgeNorm (hB : FrobeniusLiftBase Λ
     (fun l => by rw [hGG.1, ← hξ]; exact hbT l)
   set cc := (Ideal.Quotient.mk (Ideal.span {ξ}) (j ch.C.monomial)) ^ (a + 1) with hcc
   have hxα : mkS ch.C.monomial = ch.fch.ι (∏ i, ch.xA i ^ ch.C.α i) := by
-    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow, ch.hx] <;> rfl
+    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow, ch.hx]; rfl
   have hvx : P.seminorm (((∏ i, ch.xA i ^ ch.C.α i : ch.A)) : K) = untiltNorm V ξ (j ch.C.monomial) :=
     hval0 _ _ hxα
   have hncc : (untiltRingNorm V ξ cc : ℝ) = P.seminorm (((∏ i, ch.xA i ^ ch.C.α i : ch.A)) : K) ^ (a + 1) := by

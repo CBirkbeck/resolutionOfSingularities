@@ -18,7 +18,7 @@ theorem isUnit_of_isUnit_quotient_mk {R : Type u} [CommRing R] [IsLocalRing R] {
   rw [← map_mul, ← map_one (Ideal.Quotient.mk J), Ideal.Quotient.eq] at hy
   have h1 : x * y0 ∈ maximalIdeal R := Ideal.mul_mem_right _ _ ((mem_maximalIdeal _).mpr hx)
   exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).mpr (by
-    have := Ideal.sub_mem _ h1 (hJ hy); simpa using this))
+    have := Ideal.sub_mem _ h1 (hJ hy); simp at this))
 
 variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 

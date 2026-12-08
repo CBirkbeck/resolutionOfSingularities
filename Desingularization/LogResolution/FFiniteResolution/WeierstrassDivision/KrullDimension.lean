@@ -46,7 +46,7 @@ private theorem substAlgHom_congr {σ τ : Type*} {a b : σ → MvPowerSeries τ
 private theorem substAlgHom_C {σ τ : Type*} {a : σ → MvPowerSeries τ Ω} (ha : HasSubst a) (c : Ω) :
     substAlgHom (R := Ω) ha (C c) = C c := by
   have := (substAlgHom (R := Ω) ha).commutes c
-  simpa [MvPowerSeries.algebraMap_apply] using this
+  simp [MvPowerSeries.algebraMap_apply]
 
 theorem linearSubst_linearSubst {a : ℕ} (M N : Matrix (Fin a) (Fin a) Ω) (f : MvPowerSeries (Fin a) Ω) :
     linearSubst M (linearSubst N f) = linearSubst (N * M) f := by
@@ -153,7 +153,7 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
       intro H
       have := H (Fin.last a) (by
         rintro ⟨i, hi⟩
-        exact Fin.castSucc_ne_last i (by simpa [castLE_le_succ_eq_castSucc] using hi))
+        exact Fin.castSucc_ne_last i (by simp [castLE_le_succ_eq_castSucc] at hi))
       rw [Finsupp.single_le_iff] at h1
       simp at this
       omega

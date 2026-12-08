@@ -156,7 +156,7 @@ theorem coeff_single_eq_logFactor_mul_partialDeriv {O : Type u} [CommRing O] [Ch
   have hp1 : ((p : ℕ) : TrivSqZeroExt (WittVector p O) (WittVector p O)) ^ 1 ∈
       DerivationOfLift.extendedIdealSupEpsilon (Ideal.span {(p : WittVector p O)}) := by
     rw [pow_one]
-    exact DerivationOfLift.mem_extendedIdealSupEpsilon.2 (by simpa using Ideal.mem_span_singleton_self (p : WittVector p O))
+    exact DerivationOfLift.mem_extendedIdealSupEpsilon.2 (by simp)
   have hinj := NilpotentLifting.injective_toReductionWithLiftedGenerators (t := fun i => C.coord i)
     (NilpotentLifting.isPBasisSpanningModPrime_of_isPBasis (show NilpotentLifting.IsPAdicPBasisPair p (fun i => C.coord i) from C.fpair).2.2) _ hp1
     (DerivationOfLift.epsilonIdeal (WittVector p O)) le_sup_right

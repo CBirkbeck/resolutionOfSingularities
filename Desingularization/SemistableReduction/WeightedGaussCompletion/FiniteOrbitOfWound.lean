@@ -293,7 +293,6 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
   have hbound := norm_le_one_of_root_of_stabilized_span hR k₁ hUnitriangularNormLeOne P.vals u J hu hJ hW x A'k hUT hst hrel n f hfn (Ev (WZ i0)) hW'
   have hEvW : Ev (WZ i0) = ∑ l, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.leftToGaussField hR (G' (i0, l)) * Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.rightToGaussField hR (w l) := by
     simp only [hEvdef, hWZdef, map_sum, map_mul, coe_eval₂Hom, eval₂_X, eval₂_C]
-    try exact Finset.sum_congr rfl fun l _ => mul_comm _ _
   have h1 := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_le_norm_sum_of_linearIndependent hR w hwi (fun l => G' (i0, l)) l0
   rw [← hEvW, hG'0] at h1
   linarith

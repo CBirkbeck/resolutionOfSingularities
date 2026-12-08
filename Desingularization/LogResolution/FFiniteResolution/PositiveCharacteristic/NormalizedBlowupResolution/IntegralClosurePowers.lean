@@ -16,7 +16,7 @@ theorem spanIn_subset_spanIn_of_le {R R' : Subalgebra k K} (h : R ≤ R') {T : S
   | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
   | smul r a _ ha =>
     have := Submodule.smul_mem _ (⟨r, h r.2⟩ : R') ha
-    rw [Subalgebra.smul_def] at this ⊢ <;> assumption
+    rw [Subalgebra.smul_def] at this ⊢; assumption
 
 theorem isUnitIn_mono {R T : Subalgebra k K} (h : R ≤ T) {u : K} (hu : IsUnitIn R u) : IsUnitIn T u :=
   ⟨h hu.1, hu.2.1, h hu.2.2⟩

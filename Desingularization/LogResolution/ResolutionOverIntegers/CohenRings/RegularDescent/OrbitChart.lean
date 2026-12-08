@@ -172,7 +172,7 @@ theorem exists_isClosedBoundaryPoint_orbitChart {Λ : Type u} [CommRing Λ] [IsL
     hα := hα
     g1 := (g1' : K)
     g1A := hg1A
-    hpg := by rw [hpK, hm0K]; push_cast; try rfl
+    hpg := by rw [hpK, hm0K]; push_cast; rfl
     hpi := ?_
     hmax := ?_
     hdim := hdim

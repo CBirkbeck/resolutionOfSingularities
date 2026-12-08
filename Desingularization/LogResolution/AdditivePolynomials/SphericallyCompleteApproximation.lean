@@ -77,7 +77,7 @@ lemma exists_orthogonal_normOne_family_spanning : ∀ (t : ℕ) (w : Fin t → M
         | cast i =>
           simp only [Fin.lastCases_castSucc]
           induction l using Fin.lastCases with
-          | last => simpa using K'.zero_mem
+          | last => simp
           | cast l => simpa using ha i l
       · intro c' hc' l'
         rw [Fin.sum_univ_castSucc]

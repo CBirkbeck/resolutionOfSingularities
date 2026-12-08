@@ -99,7 +99,7 @@ theorem coeff_mem_piece_of_evalHom_mem_piece (G : TorusGrading Λ K j) (G' : Tor
   · have hc := congrArg (MvPolynomial.coeff μ) hQ0
     simp only [Q, coeff_sum, coeff_monomial, Finset.sum_ite_eq', ite_eq_left hμ, MvPolynomial.coeff_zero_apply] at hc
     rw [hsplit μ, hc, add_zero]; exact hf μ (c μ)
-  · rw [MvPolynomial.notMem_support_iff.mp hμ]; simpa using zero_mem _
+  · rw [MvPolynomial.notMem_support_iff.mp hμ]; simp
 
 end
 
@@ -259,7 +259,7 @@ theorem isGradedChartMap_awayMixedLaurentExtension (G : TorusGrading Λ K j) (G'
         have hcμ : ((ya.coeff μ : A) : K) ∈ G.pc (l + k • dh - WeightedLimitGrading.monomialWeight w μ) := by
           rw [hya]; split_ifs
           · exact haμ μ
-          · simpa using zero_mem _
+          · simp
         have := G'.mul _ _ _ _ (hgr _ _ hcμ) (prod_pow_mem_piece_monomialWeight G' z w hw μ)
         rwa [sub_add_cancel] at this
       have e3 : ((E r : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.awayMixedLaurentExtension A h z) : K') = evalHom A z ya * (vf⁻¹) ^ k := by

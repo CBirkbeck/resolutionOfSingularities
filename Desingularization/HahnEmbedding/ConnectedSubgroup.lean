@@ -132,7 +132,7 @@ lemma exists_maximal_of_isConnected (hG : IsHomogeneousMatroidAction Γ M) (hF :
 lemma isRkFinite_biUnion_leastSupport (hG : IsHomogeneousMatroidAction Γ M) (hF : HasBoundedRankSupport Γ M G n) {S : Set G} (hS : S.Finite) :
     M.IsRkFinite (⋃ h ∈ S, leastSupport Γ M h) := by
   induction S, hS using Set.Finite.induction_on with
-  | empty => simpa using Matroid.IsRkFinite.empty M
+  | empty => simp
   | insert _ _ ih => rw [biUnion_insert]; exact (isRkFinite_leastSupport hG hF _).union ih
 
 end ConnectedSubgroups

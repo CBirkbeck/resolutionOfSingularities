@@ -203,7 +203,7 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
       intro g hg
       induction hg using Submodule.span_induction with
       | mem x hx' => obtain ⟨α, hα, rfl⟩ := hx'; rw [hx]; exact hE α hα
-      | zero => simpa using T'.zero_mem
+      | zero => simp
       | add x y _ _ ix iy => rw [Subring.coe_add, add_div]; exact add_mem ix iy
       | smul a x _ ix => rw [smul_eq_mul, Subring.coe_mul, mul_div_assoc]; exact mul_mem (hle a.2) ix
     exact this _ h2

@@ -34,8 +34,8 @@ theorem map_laurentMonomial {n : ℕ} {t : Fin n → L} (hu : ∀ i, IsUnitIn η
       ψ ⟨_, h⟩ = ∏ i ∈ s, (ψ ⟨t i, (hu i).1⟩) ^ m i := by
     intro s
     induction s using Finset.induction_on with
-    | empty => exact ⟨by simpa using η.one_mem, by
-        have h0 : (⟨∏ i ∈ (∅ : Finset (Fin n)), t i ^ m i, by simpa using η.one_mem⟩ : η) = 1 :=
+    | empty => exact ⟨by simp, by
+        have h0 : (⟨∏ i ∈ (∅ : Finset (Fin n)), t i ^ m i, by simp⟩ : η) = 1 :=
           Subtype.ext (by simp)
         rw [h0, map_one]; simp⟩
     | insert a s ha ih =>

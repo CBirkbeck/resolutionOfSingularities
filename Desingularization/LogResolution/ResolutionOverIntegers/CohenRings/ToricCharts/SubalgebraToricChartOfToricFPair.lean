@@ -161,7 +161,7 @@ theorem exists_subalgebraToricChart_of_toricFPair {Λ K : Type u} [CommRing Λ] 
     · obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective m
       have hm' : F s ∈ dd := by
         rw [hψmk] at hm
-        first | rwa [hψt] at hm | rwa [hFα] at hm | exact hm
+        first | rwa [hFα] at hm
       have h0 : φ0 s = 0 := by rw [← hFs s]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hm'
       have h2 := hψker (hφ0z s h0)
       have hle : (Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hαint.1⟩)}).map

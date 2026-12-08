@@ -112,8 +112,6 @@ theorem unitPointsOfLargerMonoidChartMemSpec_of_dvr_of_snc (hW : ExistsDvrLocali
         first
           | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul spanIn
              exact Submodule.subset_span ⟨1, h1π, _, hfI, (one_mul _).symm⟩)
-          | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
-             exact Submodule.subset_span ⟨1, h1π, _, hfI, (one_mul _).symm⟩)
       have hfrad : (∏ O ∈ hfin.toFinset, g O) ∈ radicalIn R' (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D R') :=
         ⟨hfR', 1, by rw [pow_one]; exact Submodule.subset_span hfB⟩
       rw [hrad R' hR'] at hfrad

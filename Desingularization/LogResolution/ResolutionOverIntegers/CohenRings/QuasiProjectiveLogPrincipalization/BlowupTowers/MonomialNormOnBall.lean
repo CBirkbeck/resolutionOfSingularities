@@ -69,7 +69,6 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
     rw [hF1, hfeq, Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun b hb => ?_
     have h1 := hG b hb
-    push_cast at h1
     rw [h1, hconv b]
     push_cast
     ring

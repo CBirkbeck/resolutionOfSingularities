@@ -71,7 +71,7 @@ lemma comp_translate_neg_comp_translate {b : Fin m → P} (hb : ∀ l, ‖b l‖
     try dsimp only
     rw [comp_add hτ hf hg, comp_add hτ' (hR hf) (hR hg)]
   · intro p
-    try dsimp only [id]
+    dsimp only [id]
     induction p using MvPolynomial.induction_on with
     | C a => rw [MvPolynomial.coe_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
     | add p q hp hq =>

@@ -143,7 +143,7 @@ lemma exists_mem_purelyInseparableClosure_norm_sub_pow_mul_le (K : Subfield F) (
     obtain ⟨ρ, hρ, rfl⟩ := Multiset.mem_map.1 hδ
     exact hroot ρ hρ
   have := norm_prod_sub_sub_pow_mul_le β hr hrt _ hs
-  rw [Multiset.card_map, hcard] at this ⊢ <;> assumption
+  rw [Multiset.card_map, hcard] at this ⊢; assumption
 
 lemma exists_near_mem_purelyInseparableClosure_of_natDegree_eq_pow (K : Subfield F) (g : F[X]) (s : ℕ) (hg : g.Monic) (hdeg : g.natDegree = p ^ s)
     (hK : ∀ n, g.coeff n ∈ purelyInseparableClosure p K) (α : F) {r r' : ℝ} (hr : 0 ≤ r) (hrr : r < r')

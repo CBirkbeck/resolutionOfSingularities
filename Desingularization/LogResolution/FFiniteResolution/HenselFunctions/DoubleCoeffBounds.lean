@@ -461,7 +461,7 @@ theorem coeff_coeff_mem_of_doubleCoeffValues_subset {τ σ : Type*} (q : MvPolyn
       simp only [doubleCoeffValues, Finset.coe_biUnion, Finset.coe_image, Set.mem_iUnion, Set.mem_image, Finset.mem_coe]
       exact ⟨d, hd, d', hd', rfl⟩
     · rw [notMem_support_iff.1 hd']; exact R.zero_mem
-  · rw [notMem_support_iff.1 hd]; simpa using R.zero_mem
+  · rw [notMem_support_iff.1 hd]; simp
 
 end
 

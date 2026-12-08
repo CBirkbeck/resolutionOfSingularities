@@ -103,7 +103,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         ev.toRingHom := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [ev, ha, haB] <;> rfl
+      simp [ev, ha, haB]
     · rintro (c | j)
       · simp [ev, ai]
       · simp [ev, ai]
@@ -134,7 +134,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         show (ℓA.act P (fun i => s (σA i))) (t.s b') = (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι (t.s b')) +
           (h ⟨t.s b', hle (t.s b').2⟩ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) - (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι (t.s b')))
         rw [← e]; ring
-      · have e : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c) = P c := by simp [ι, Desingularization.HenselianFunctions.evalPoint, restrictPoint] <;> rfl
+      · have e : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c) = P c := by simp [ι, Desingularization.HenselianFunctions.evalPoint, restrictPoint]; rfl
         show ‖(ℓA.act P (fun i => s (σA i))) c - (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s) (ι c)‖ ≤ θ
         rw [e]; exact hθc c c.2
     have hT : (eval₂Hom (χ (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s)) fun i => fi i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P v.integer) s)) =
@@ -145,7 +145,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
         show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint (ℓA.act P (fun i => s (σA i))) v.integer) (fun i => s (σB i))) (ev (C r))
         rw [MvPolynomial.aeval_C]
         show _ = (Desingularization.HenselianFunctions.evalPoint (restrictPoint (ℓA.act P (fun i => s (σA i))) v.integer) (fun i => s (σB i))) (C _)
-        simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint] <;> rfl
+        simp [Desingularization.HenselianFunctions.evalPoint, restrictPoint]; rfl
       · rintro (c | j)
         · rw [coe_eval₂Hom, eval₂_X]
           show h c _ = _

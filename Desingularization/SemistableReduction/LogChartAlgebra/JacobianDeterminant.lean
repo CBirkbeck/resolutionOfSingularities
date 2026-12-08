@@ -144,5 +144,5 @@ theorem isUnitIn_det_coordinateChangeSeries_of_jacobian {π : Desingularization.
       · exact isUnitIn_one R
     · rcases Int.isUnit_iff.1 (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonomialMatrix.isUnit_det_monomialRowMatrix_submatrix P Pinv hP ε) with h1 | h1 <;> rw [h1]
       · simpa using isUnitIn_one R
-      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simpa using R.neg_mem R.one_mem⟩
+      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simp⟩
 end Desingularization.SemistableReduction.BirationalAlgebra.LogCharts.LogCoordinates

@@ -131,7 +131,7 @@ theorem exists_ringEquiv_point_evalTsum_eq_of_isRoot {p : ℕ} [CharP Q p] (hMT 
   set mc : ℕ → MvPowerSeries (Fin m) (carrierImage hO ζ) := fun j => map ((eι : Q →+* carrierImage hO ζ).comp i) (mk j)
     with hmc_def
   have hmcmap : ∀ j, map (carrierImage hO ζ).subtype (mc j) = map ((carrierEmbedding hO ζ).comp i) (mk j) := by
-    intro j; ext I; simp only [hmc_def, coeff_map]; try rfl
+    intro j; ext I; simp only [hmc_def, coeff_map]; rfl
   have hmc : ∀ j, Desingularization.NonarchimedeanAnalysis.IsRestricted (mc j) ∧ Desingularization.NonarchimedeanAnalysis.evalTsum (basisSeriesImage hO ζ hτR) (map (carrierImage hO ζ).subtype (mc j)) =
       ((minpoly (coeffFieldAdjoinClosure i hO ζ ψ hwA (K' := K')) y').coeff j : H) := fun j =>
     ⟨isRestricted_map _ (fun x => (heιn (i x)).trans (hi x)) (hmk j).1, by rw [hmcmap, hev j]⟩

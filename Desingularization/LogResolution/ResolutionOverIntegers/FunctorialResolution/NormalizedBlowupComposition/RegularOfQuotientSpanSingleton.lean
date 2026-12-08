@@ -18,7 +18,7 @@ theorem mk_mem_maximalIdeal_quotient_span {B : Type*} [CommRing B] [IsLocalRing 
   have h3 : y * z' ∈ maximalIdeal B := Ideal.mul_mem_right _ _ hy
   have h4 : (1 : B) ∈ maximalIdeal B := by
     have := sub_mem h3 h2
-    simpa using this
+    simp at this
   exact (maximalIdeal.isMaximal B).ne_top ((Ideal.eq_top_iff_one _).mpr h4)
 
 theorem isRegularLocalRing_of_quotient_span_singleton {B : Type*} [CommRing B] [IsLocalRing B] [IsNoetherianRing B] {t : B}

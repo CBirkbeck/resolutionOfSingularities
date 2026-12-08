@@ -107,7 +107,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hudη : IsUnitIn e.η (⟨d, hdη⟩ : e.η) := NormalAffineChart.IsUnitIn.mono hR1η hud
     have hρd : IsUnitIn R' (e.ρ ⟨d, hdη⟩) :=
       hunit' _ (hρN ⟨d, hdη⟩ hd) (hunit ⟨d, hdη⟩ hud)
-    have hq : (a : e.η) = ⟨(⟨c, hcη⟩ : e.η) / (⟨d, hdη⟩ : e.η), by simpa [← had] using a.2⟩ :=
+    have hq : (a : e.η) = ⟨(⟨c, hcη⟩ : e.η) / (⟨d, hdη⟩ : e.η), by simp [← had]⟩ :=
       Subtype.ext (by simpa using had)
     rw [hq, residueMap_div e ⟨c, hcη⟩ ⟨d, hdη⟩ hudη, div_eq_mul_inv]
     exact mul_mem (hρN ⟨c, hcη⟩ hc) hρd.2.2

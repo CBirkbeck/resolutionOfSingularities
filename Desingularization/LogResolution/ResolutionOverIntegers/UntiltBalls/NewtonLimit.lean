@@ -101,7 +101,7 @@ theorem exists_isOpenUnitBallPoint_sub_mem_span_of_lt_sq {V : PerfectCompleteVal
       (by rw [hmax]; exact hS1) (fun i => WittVector.teichmuller p (ε i)) ε' ψ' h1 h2 h3
     have hfin : S * (S * t ^ j) = r * t ^ (j + 1) := by
       have hmne : m ≠ 0 := hm0.ne'
-      rw [pow_succ, htdef, hSdef]; field_simp; try ring
+      rw [pow_succ, htdef, hSdef]; field_simp
     refine ⟨(ε'', ψ''), ⟨g1, fun k => (g2 k).trans hmax.le, fun i => (g4 i).trans ?_⟩,
       fun k => ?_⟩
     · rw [hmax, hρm, hfin]

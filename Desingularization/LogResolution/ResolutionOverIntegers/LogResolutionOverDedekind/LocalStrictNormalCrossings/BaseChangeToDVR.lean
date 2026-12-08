@@ -94,7 +94,6 @@ theorem bijOn_closedFiber_and_isClosed_image {R O : Type u} [CommRing R] [CommRi
     obtain ⟨za, rfl⟩ := hrange a ha
     obtain ⟨zb, rfl⟩ := hrange b hb
     refine congrArg _ (hemb.injective ?_)
-    change (pullback.fst h Sm ≫ g).base za = (pullback.fst h Sm ≫ g).base zb
     rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply]
     exact hab
   · intro y hy

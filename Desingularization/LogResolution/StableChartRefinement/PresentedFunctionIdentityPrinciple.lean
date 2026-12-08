@@ -40,7 +40,7 @@ theorem isFFiniteSubfield_of_expChar_frobenius_finite {γ : Subfield K} (p : ℕ
   have hq : ringExpChar K = p := ringExpChar.eq K p
   have : CharP γ p := (γ.subtype.charP_iff_charP p).2 inferInstance
   refine isFFiniteSubfield_of_frobenius_finite p ?_
-  convert h <;> exact hq.symm
+  convert h; exact hq.symm
 
 theorem mem_groundPolynomial_iff {γ : Subfield K} {R : Subring K} {e : ℕ} {x : MvPolynomial (Fin e) R} :
     x ∈ groundPolynomial γ R e ↔ ∃ r : R, (r : K) ∈ γ ∧ C r = x := Iff.rfl

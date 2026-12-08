@@ -22,7 +22,7 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero {c : Fin j → Desingularizat
   have h2 : subst c (C (constantCoeff f) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C (constantCoeff f) := by
     have := (substAlgHom ha).commutes (constantCoeff f)
     rw [coe_substAlgHom] at this
-    simpa [MvPowerSeries.algebraMap_apply] using this
+    simp [MvPowerSeries.algebraMap_apply]
   rw [subst_sub ha, h2, map_sub, constantCoeff_C] at h1
   exact sub_eq_zero.1 h1
 

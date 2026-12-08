@@ -86,7 +86,7 @@ theorem summable_and_norm_tsum_sub_lt_one [CompleteSpace F] {n : ℕ} (c : (Fin 
   rw [h0, add_sub_cancel_left]
   refine lt_of_le_of_lt (norm_tsum_le_of_forall_le _ s hr0 fun d => ?_) hr1
   split_ifs with hd
-  · simpa using hr0
+  · simp
   · refine (hb d).trans ?_
     have : 1 ≤ ∑ b, d b := by
       by_contra h

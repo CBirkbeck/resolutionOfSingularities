@@ -61,7 +61,7 @@ lemma coe_aeval_boundedSeriesSubalgebra (P : MvPolynomial (Fin 2) Kj) (x : Fin 2
     ((MvPolynomial.aeval x P : boundedSeriesSubalgebra (σ := σ) Kj) : MvPowerSeries σ Kj) =
       MvPolynomial.aeval (fun i => (x i : MvPowerSeries σ Kj)) P := by
   have := MvPolynomial.comp_aeval_apply (R := Kj) (boundedSeriesSubalgebra (σ := σ) Kj).val (f := x) P
-  simpa using this.symm
+  simp
 
 omit [IsUltrametricDist Q] in
 lemma map_subtype_aeval_homogenize (F : Polynomial Kj) (d : ℕ) (a b : MvPowerSeries σ Kj) :

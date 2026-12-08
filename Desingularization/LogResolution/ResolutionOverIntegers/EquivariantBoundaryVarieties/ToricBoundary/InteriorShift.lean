@@ -9,7 +9,7 @@ theorem exists_add_nsmul_mem_of_isInterior {n : ℕ} {Q : AddSubmonoid (Fin n �
     rw [hQ.2.2]; exact AddSubgroup.mem_top w
   induction hw using AddSubgroup.closure_induction with
   | mem x hx => exact ⟨0, by simpa using hx⟩
-  | zero => exact ⟨0, by simpa using Q.zero_mem⟩
+  | zero => exact ⟨0, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨N, hN⟩ := hx
     obtain ⟨M, hM⟩ := hy

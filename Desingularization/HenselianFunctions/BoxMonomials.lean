@@ -19,7 +19,6 @@ theorem boxMonomials_finite : (boxMonomials F e q).Finite := by
     (monomial (Finsupp.equivFunOnFinite.symm fun l => (β l : ℕ)) (1 : F))).subset ?_
   rintro _ ⟨α, hα, rfl⟩
   refine ⟨fun l => ⟨α l, hα l⟩, ?_⟩
-  congr 1
   ext l; simp
 
 theorem monomial_mem_span_boxMonomials (g : Fin e → MvPolynomial (Fin e) F) (hg : ∀ l, (g l).totalDegree < q) :

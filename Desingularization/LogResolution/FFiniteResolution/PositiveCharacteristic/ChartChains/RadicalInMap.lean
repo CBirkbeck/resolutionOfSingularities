@@ -25,7 +25,7 @@ theorem preserves_adjoin_image_union_of_preserves (hSA : PowerSeriesMapPropertie
   have h1X : ∀ a, HasCoeffsIn (B' : Set K') (1 + X (Sum.inr a) : MvPowerSeries (σ ⊕ υ) K') :=
     fun a => BallPushProperties.hasCoeffsIn_add (hasCoeffsIn_one B') (BallPushProperties.hasCoeffsIn_X B' _)
   intro f hf
-  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) q (B := B') ?_ f hf
+  refine hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩)) q (B := B') ?_ f hf
   rintro _ (⟨g, hg, rfl⟩ | ⟨a, rfl⟩ | ⟨a, rfl⟩)
   · rw [hqi]
     exact hasCoeffsIn_mapInl i hSA hiR (hq0 g hg)

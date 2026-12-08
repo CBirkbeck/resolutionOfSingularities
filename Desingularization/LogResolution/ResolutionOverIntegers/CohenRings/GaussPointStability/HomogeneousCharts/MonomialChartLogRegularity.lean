@@ -101,9 +101,6 @@ theorem monomialChartIsLogRegular_of_toricChartCriterion (k : Type u) [CommRing 
       have h := ψ.toIntLinearEquiv.finrank_eq
       first
         | (simp [ExponentLattice] at h; omega)
-        | (simp at h; omega)
-        | (simp only [_root_.Desingularization.LogResolution.Torification.ExponentLattice, Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_self,
-            Module.finrank_pi, Fintype.card_fin] at h; omega)
     rw [e, ← hR₀P]
     exact hδ p κ red ee m sb t ph hW K'' E A' hT.chart.1 hT.chart.2.1 hfg hfrac R₁ hR₁ R₀ hR₀'
       (hsub hL₁ hfR₁ (hT.p_mem R₁ hR₁)) (fun i => hsub hL₁ hfR₁ (hTn R₁ hR₁ i))

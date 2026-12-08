@@ -51,8 +51,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   classical
   induction s using Finset.induction_on with
   | empty =>
-    refine ⟨by simpa using L.one_mem, ?_⟩
-    have : (⟨∏ i ∈ (∅ : Finset ι), w i, by simpa using L.one_mem⟩ : L) = 1 := Subtype.ext (by simp)
+    refine ⟨by simp, ?_⟩
+    have : (⟨∏ i ∈ (∅ : Finset ι), w i, by simp⟩ : L) = 1 := Subtype.ext (by simp)
     rw [this, map_one, untiltFieldNorm_one hC hN hξ]; simp
   | insert a s ha ih =>
     obtain ⟨hs, hs'⟩ := ih fun i hi => h i (Finset.mem_insert_of_mem hi)

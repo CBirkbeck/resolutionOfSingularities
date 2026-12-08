@@ -21,7 +21,7 @@ lemma exists_bestApproximation_of_sphericallyComplete (hBA : AlgClosedValuedFiel
     simp [Finset.sum_apply, smul_eq_mul]
   rw [e, e] at h
   have n1 : ∀ z : M, ‖(fun _ : Fin 1 => z)‖ = ‖z‖ := fun z => by
-    simpa using (pi_norm_const (ι := Fin 1) z)
+    simp
   rw [n1, n1] at h
   exact h
 

@@ -82,7 +82,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 def centerSubringConstant (C : ValuationChart (normValuation Ω) K) (c : k) : centerSubring C :=
   ⟨algebraMap k K c, by
     show ((algebraMap k K c : K) : Ω) ∈ C.R
-    simpa using C.R.algebraMap_mem c⟩
+    simp⟩
 
 theorem coe_centerSubringConstant (C : ValuationChart (normValuation Ω) K) (c : k) : (((centerSubringConstant C c : centerSubring C) : K) : Ω) = algebraMap k Ω c := by
   simp [centerSubringConstant]

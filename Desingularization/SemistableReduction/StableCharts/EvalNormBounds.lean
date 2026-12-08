@@ -37,20 +37,20 @@ theorem exists_mvPolynomial_eval₂_of_mem_sup_adjoin {K : IntermediateField k �
         refine ⟨C (algebraMap k K c), fun d => ?_, by simp⟩
         rw [coeff_C]
         split_ifs
-        · simpa using Ch.R.algebraMap_mem c
-        · simpa using Ch.R.zero_mem }
+        · simp
+        · simp }
   have h1 : Ch.R ≤ G := fun f hf =>
     ⟨MvPolynomial.C ⟨f, mem_of_mem_localRing Ch hf⟩, fun d => by
       rw [coeff_C]; split_ifs
       · exact hf
-      · simpa using Ch.R.zero_mem, by simp⟩
+      · simp, by simp⟩
   have h2 : Algebra.adjoin k (range a) ≤ G := by
     rw [Algebra.adjoin_le_iff]
     rintro _ ⟨i, rfl⟩
     refine ⟨X i, fun d => ?_, by simp⟩
     rw [coeff_X]; split_ifs
-    · simpa using Ch.R.one_mem
-    · simpa using Ch.R.zero_mem
+    · simp
+    · simp
   exact (sup_le h1 h2) hg
 
 theorem norm_eval₂_le_one_of_norm_coeff_le_one {L : IntermediateField k Ω} (φ : L →ₐ[k] Ω) {N : ℕ} {a : Fin N → Ω} (ha : ∀ i, ‖a i‖ ≤ 1)

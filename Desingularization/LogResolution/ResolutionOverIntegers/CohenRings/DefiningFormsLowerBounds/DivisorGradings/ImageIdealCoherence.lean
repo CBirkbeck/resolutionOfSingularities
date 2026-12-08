@@ -52,7 +52,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro x
   obtain ⟨y, rfl⟩ := e.surj x
   obtain ⟨a, ha, b, hb, hub, hy⟩ := (NormalAffineChart.mem_spec_iff.1 hηA).2.2 _ y.2
-  have hyq : (⟨(⟨a, hAη ha⟩ : e.η) / (⟨b, hAη hb⟩ : e.η), by simpa [← hy] using y.2⟩ : e.η) = y := by
+  have hyq : (⟨(⟨a, hAη ha⟩ : e.η) / (⟨b, hAη hb⟩ : e.η), by simp [← hy]⟩ : e.η) = y := by
     apply Subtype.ext; simpa using hy.symm
   refine ⟨e.ρ ⟨a, hAη ha⟩, residueMap_mem_imageSubalgebra e _ ha, e.ρ ⟨b, hAη hb⟩, residueMap_mem_imageSubalgebra e _ hb, residueMap_ne_zero e hub, ?_⟩
   rw [← hyq]

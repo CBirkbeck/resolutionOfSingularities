@@ -13,15 +13,12 @@ theorem spanIn_boundaryIdealWithDivisors (π : IdealSheaf k K) {m : ℕ} (D : Fi
     spanIn R (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R) = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   first
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; exact _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.DivisorReindexing.spanIn_spanIn _ _)
     | (unfold idealMul; exact DivisorReindexing.spanIn_spanIn _ _)
-    | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.DivisorReindexing.spanIn_spanIn _ _
 
 theorem mul_mem_boundaryIdealWithDivisors {π : IdealSheaf k K} {m : ℕ} {D : Fin m → Set (Subalgebra k K)} {R : Subalgebra k K} {a b : K}
     (ha : a ∈ π R) (hb : b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.allDivisorsIdeal D R) : a * b ∈ Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D R := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors
   first
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.spanIn; exact Submodule.subset_span ⟨a, ha, b, hb, rfl⟩)
     | (unfold idealMul spanIn; exact Submodule.subset_span ⟨a, ha, b, hb, rfl⟩)
 
 theorem radicalIn_singleton_subset {R : Subalgebra k K} {T : Set K} {P : K} (hP : P ∈ radicalIn R T) : radicalIn R {P} ⊆ radicalIn R T := by

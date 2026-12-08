@@ -119,7 +119,7 @@ theorem exists_mul_pow_mem_of_mem_normalize (R1 : Subalgebra Λ K) (hR1 : ∀ x 
         · simp [h0]
         · have e : f0 ^ 1 * (g / f0) = g := by field_simp
           rw [e]; exact hI1 hg
-    | algebraMap c => exact ⟨0, by simpa using R1.algebraMap_mem c⟩
+    | algebraMap c => exact ⟨0, by simp⟩
     | add y z _ _ hy hz =>
       obtain ⟨D1, h1⟩ := hy
       obtain ⟨D2, h2⟩ := hz

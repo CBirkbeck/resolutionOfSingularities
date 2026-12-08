@@ -1010,25 +1010,25 @@ noncomputable def residueLiftHom : liftableResidues ξ hξ F₁ hF →+* Desingu
   map_one' := by
     rw [← residueOfNormLeOne_one, ← map_one D.emb]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF 1) (by simp) ?_
-    rw [residueOfNormLeOne_map_residueLift, map_one]; try simp
+    rw [residueOfNormLeOne_map_residueLift, map_one]; simp
   map_mul' x y := by
     have hx := norm_residueLift_le_one D ξ hξ F₁ hF x; have hy := norm_residueLift_le_one D ξ hξ F₁ hF y
     rw [← residueOfNormLeOne_mul (by rw [D.emb_iso]; exact hx) (by rw [D.emb_iso]; exact hy), ← map_mul]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (by rw [norm_mul]; exact mul_le_one₀ hx (norm_nonneg _) hy) ?_
     rw [residueOfNormLeOne_map_residueLift, map_mul, residueOfNormLeOne_mul (by rw [hξ]; exact hx) (by rw [hξ]; exact hy), residueOfNormLeOne_map_residueLift, residueOfNormLeOne_map_residueLift,
       ← residueOfNormLeOne_mul (norm_le_one_of_mem F₁ hF (x : F₁).2) (norm_le_one_of_mem F₁ hF (y : F₁).2)]
-    try simp
+    simp
   map_zero' := by
     rw [← residueOfNormLeOne_zero, ← map_zero D.emb]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF 0) (by simp) ?_
-    rw [residueOfNormLeOne_map_residueLift, map_zero]; try simp
+    rw [residueOfNormLeOne_map_residueLift, map_zero]; simp
   map_add' x y := by
     have hx := norm_residueLift_le_one D ξ hξ F₁ hF x; have hy := norm_residueLift_le_one D ξ hξ F₁ hF y
     rw [← residueOfNormLeOne_add (by rw [D.emb_iso]; exact hx) (by rw [D.emb_iso]; exact hy), ← map_add]
     refine residueOfNormLeOne_emb_eq_of_eq D ξ hξ (norm_residueLift_le_one D ξ hξ F₁ hF _) (norm_add_le_one hx hy) ?_
     rw [residueOfNormLeOne_map_residueLift, map_add, residueOfNormLeOne_add (by rw [hξ]; exact hx) (by rw [hξ]; exact hy), residueOfNormLeOne_map_residueLift, residueOfNormLeOne_map_residueLift,
       ← residueOfNormLeOne_add (norm_le_one_of_mem F₁ hF (x : F₁).2) (norm_le_one_of_mem F₁ hF (y : F₁).2)]
-    try simp
+    simp
 
 lemma residueLiftHom_apply (x : liftableResidues ξ hξ F₁ hF) : residueLiftHom D ξ hξ F₁ hF x = residueOfNormLeOne (D.emb (residueLift D ξ hξ F₁ hF x)) := rfl
 

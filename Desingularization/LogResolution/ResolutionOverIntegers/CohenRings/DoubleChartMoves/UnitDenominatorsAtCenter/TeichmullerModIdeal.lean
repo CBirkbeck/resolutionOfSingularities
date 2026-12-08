@@ -73,7 +73,7 @@ theorem exists_mul_pow_mem_of_mem_adjoinInverse {AA : Subalgebra Λ K} {h : K} (
     · exact ⟨0, by simpa using hx⟩
     · rw [Set.mem_singleton_iff] at hx
       exact ⟨1, by rw [hx, pow_one, inv_mul_cancel₀ h0]; exact AA.one_mem⟩
-  | algebraMap r => exact ⟨0, by simpa using AA.algebraMap_mem r⟩
+  | algebraMap r => exact ⟨0, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨n, hn⟩ := hx
     obtain ⟨m, hm⟩ := hy

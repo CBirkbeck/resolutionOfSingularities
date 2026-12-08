@@ -43,7 +43,7 @@ theorem one_not_mem_spanIn_of_isLocalSubalgebra (hb : ChartAxioms k) {R Rs : Sub
   have h2 : spanIn Rs S0 ⊆ nonUnitsIn Rs := by
     rw [← hb.nonU_add hRs]
     exact spanIn_subset_of_subset (fun s hs => Submodule.subset_span (hsub hs))
-  exact (h2 h).2 ⟨Rs.one_mem, one_ne_zero, by simpa using Rs.one_mem⟩
+  exact (h2 h).2 ⟨Rs.one_mem, one_ne_zero, by simp⟩
 
 theorem exists_homogeneous_denominator (hg : GradingProperties k) {G : TorusGrading k K j} {A Rs : Subalgebra k K} (hi : G.IsHomogeneous A) (hRs : Rs ∈ spec A)
     {g : K} (hgR : g ∈ Rs) (hgh : IsHomogeneous G g) : ∃ h ∈ A, IsHomogeneous G h ∧ IsUnitIn Rs h ∧ h * g ∈ A := by

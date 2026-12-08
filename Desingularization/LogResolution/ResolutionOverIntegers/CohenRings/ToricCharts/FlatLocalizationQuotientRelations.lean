@@ -38,7 +38,7 @@ theorem mem_sup_span_monomial_of_map_eq_zero (κ : Type w) [Field κ] {O : Type 
       rw [map_sub, map_mul, hy, ← hu, Units.mul_inv, map_one, sub_self]
     have h2 : x * y - 1 ∈ maximalIdeal O := hJm (Ideal.Quotient.eq_zero_iff_mem.mp h1)
     exact (maximalIdeal.isMaximal O).ne_top ((Ideal.eq_top_iff_one _).mpr (by
-      have := Ideal.sub_mem _ (Ideal.mul_mem_right y _ hx) h2; simpa using this))
+      have := Ideal.sub_mem _ (Ideal.mul_mem_right y _ hx) h2; simp at this))
   set fl := List.ofFn f with hfl
   set Rb := Tz ⧸ Ideal.ofList fl
   have hfker : Ideal.ofList fl ≤ RingHom.ker ψz := by
@@ -152,7 +152,7 @@ theorem exists_relations_flat_localization_quotient (hbb : Desingularization.Log
       rw [map_sub, map_mul, hy, ← hu, Units.mul_inv, map_one, sub_self]
     have h2 : x * y - 1 ∈ maximalIdeal O := hJm (Ideal.Quotient.eq_zero_iff_mem.mp h1)
     exact (maximalIdeal.isMaximal O).ne_top ((Ideal.eq_top_iff_one _).mpr (by
-      have := Ideal.sub_mem _ (Ideal.mul_mem_right y _ hx) h2; simpa using this))
+      have := Ideal.sub_mem _ (Ideal.mul_mem_right y _ hx) h2; simp at this))
   set χA : Multiplicative Q →* O ⧸ J := (Ideal.Quotient.mk J).toMonoidHom.comp χ with hχA
   set K := AddMonoidAlgebra κ Q
   have hρof' : ∀ q : Multiplicative Q, ρ (AddMonoidAlgebra.of κ Q q) = χA q := hρof
@@ -175,7 +175,7 @@ theorem exists_relations_flat_localization_quotient (hbb : Desingularization.Log
   have hzK : aaK = z.comap (algebraMap K T) := by
     refine haaK.eq_of_le (fun h => ?_) ?_
     · have : (1 : T) ∈ z := by simpa using (Ideal.eq_top_iff_one _).mp h
-      exact (maximalIdeal.isMaximal (O ⧸ J)).ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa [z] using this))
+      exact (maximalIdeal.isMaximal (O ⧸ J)).ne_top ((Ideal.eq_top_iff_one _).mpr (by simp [z] at this))
     · rw [haaKdef, nonzeroMonomialIdeal, Ideal.span_le]
       rintro _ ⟨q, hq, rfl⟩
       show ψ (algebraMap K T _) ∈ maximalIdeal (O ⧸ J)

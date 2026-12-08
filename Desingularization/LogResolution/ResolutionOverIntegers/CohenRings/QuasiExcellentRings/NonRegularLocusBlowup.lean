@@ -43,34 +43,21 @@ theorem exists_blowup_not_mem_image_nonRegularLocus (hclosedSing : IsClosedSingu
       | (obtain ⟨W, hW, hxW, -⟩ :=
             exists_isAffineOpen_mem_and_subset (show x ∈ (⊤ : X.Opens) from trivial)
          exact ⟨W, hW, hxW⟩)
-      | (obtain ⟨W, hW, hxW, -⟩ := (Opens.isBasis_iff_nbhd.mp (isBasis_affineOpens X))
-            (show x ∈ (⊤ : X.Opens) from trivial)
-         exact ⟨W, hW, hxW⟩)
-      | exact ⟨_, isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x)),
-          X.affineCover.covers x⟩
-      | exact ⟨_, isAffineOpen_opensRange (X.affineCover.map (X.affineCover.f x)),
-          X.affineCover.covers x⟩
     obtain ⟨U, hU, hxU⟩ := hex
     rw [hg]
     first
     | rw [← hU.fromSpecStalk_eq_fromSpecStalk hxU]
-    | rw [← IsAffineOpen.fromSpecStalk_eq_fromSpecStalk hU hxU]
     first
     | show Flat (Spec.map (X.presheaf.germ U x hxU) ≫ hU.fromSpec)
-    | unfold IsAffineOpen.fromSpecStalk
     let := (X.presheaf.germ U x hxU).hom.toAlgebra
     have : IsLocalization.AtPrime (X.presheaf.stalk x) (hU.primeIdealOf ⟨x, hxU⟩).asIdeal :=
       hU.isLocalization_stalk ⟨x, hxU⟩
     have hflat : (X.presheaf.germ U x hxU).hom.Flat := by
       first
       | exact IsLocalization.flat _ (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
-      | exact IsLocalization.flat (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
-      | exact IsLocalization.flat (S := X.presheaf.stalk x)
-          (hU.primeIdealOf ⟨x, hxU⟩).asIdeal.primeCompl
     have : Flat (Spec.map (X.presheaf.germ U x hxU)) := by
       first
       | exact (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflat
-      | exact HasRingHomProperty.Spec_iff.mpr hflat
     infer_instance
   have : Flat g := hgflat
   have : QuasiCompact g := quasiCompact_fromSpecStalk X x

@@ -273,10 +273,9 @@ theorem EtaleChart.coord_restrict {X : Scheme.{u}} {k : Type u} [Field k]
           (X.presheaf.map_comp γ δ))
     exact congrArg (fun g : X.presheaf.obj A ⟶ X.presheaf.obj D => g.hom (f.hom z)) h
   simp [EtaleChart.restrict, EtaleChart.coord]
-  all_goals
-    first
-      | rfl
-      | exact key _ _ _ _ _ _
+  first
+    | rfl
+    | exact key _ _ _ _ _ _
 
 variable {X : Scheme.{u}} {k : Type u} [Field k] {p : X ⟶ Spec (CommRingCat.of k)}
   {U : X.Opens} {m : ℕ}

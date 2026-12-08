@@ -24,7 +24,7 @@ theorem exists_pow_mul_sum_fermatQuotient_sub_mem (hF : ∀ x : Λ, (p : Λ) ∣
     intro i
     rw [← derivativeRowDerivation_apply]
     simp only [f, map_sum, Derivation.leibniz, smul_eq_mul, Finset.sum_add_distrib]
-    refine Q.add_mem ?_ (Q.sum_mem fun k _ => by first | exact Q.mul_mem_left _ (hGQ k) | exact Q.mul_mem_right _ (hGQ k))
+    refine Q.add_mem ?_ (Q.sum_mem fun k _ => by first | exact Q.mul_mem_right _ (hGQ k))
     simpa only [derivativeRowDerivation_apply] using hl i
   obtain ⟨h, hh, t, hq⟩ := hMulMemSqOfDerivMem f hf hd
   set q := h * f - t * (p : MvPolynomial (Fin N) Λ) with hqdef

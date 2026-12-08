@@ -135,7 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hdξ : d ∈ ξ := hR1ξ (NormalAffineChart.le_of_mem_spec hR1B hd)
     have hudξ : IsUnitIn ξ (⟨d, hdξ⟩ : ξ) := NormalAffineChart.IsUnitIn.mono hR1ξ hud
     have hρd : IsUnitIn R' (ρ ⟨d, hdξ⟩) := isUnitIn_of_dominates hdomS (hρN ⟨d, hdξ⟩ hd) (hunit ⟨d, hdξ⟩ hud)
-    have hq : a = ⟨((⟨c, hcξ⟩ : ξ) : L) / ((⟨d, hdξ⟩ : ξ) : L), by simpa [← had] using a.2⟩ :=
+    have hq : a = ⟨((⟨c, hcξ⟩ : ξ) : L) / ((⟨d, hdξ⟩ : ξ) : L), by simp [← had]⟩ :=
       Subtype.ext (by simpa using had)
     rw [hq, apply_div hker ⟨c, hcξ⟩ ⟨d, hdξ⟩ hudξ, div_eq_mul_inv]
     exact mul_mem (hρN ⟨c, hcξ⟩ hc) hρd.2.2

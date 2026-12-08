@@ -45,7 +45,7 @@ theorem isRestricted_jacobian_and_exists_inverse (ex : L →ₐ[k] Desingulariza
     rw [key, Matrix.one_apply]
     have := congrArg (MvPowerSeries.pderiv (R := P) j) (hc l)
     rw [Finsupp.sum, map_sum] at this
-    try simp only [Derivation.map_smul] at this
+    simp only [Derivation.map_smul] at this
     rw [this, MvPowerSeries.pderiv_X, Pi.single_apply]
   have hdet : M.det * J.det = 1 := by rw [← Matrix.det_mul, hMJ, Matrix.det_one]
   refine ⟨?_, M.det, ?_, by rw [hJ, mul_comm, hdet]⟩

@@ -183,7 +183,7 @@ theorem isUnitIn_det_taylorReparametrization {r c d : ℕ} {e : Fin r → Kˣ} {
       · exact isUnitIn_one R
     · rcases Int.isUnit_iff.1 (Desingularization.CommutativeAlgebraAndCones.CommutativeAlgebra.MonomialMatrix.isUnit_det_monomialRowMatrix_submatrix P Pinv hP ε) with h1 | h1 <;> rw [h1]
       · simpa using isUnitIn_one R
-      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simpa using R.neg_mem R.one_mem⟩
+      · simpa using isUnitIn_inv (R := R) (x := -1) ⟨R.neg_mem R.one_mem, by simp, by simp⟩
 
 theorem exists_derivation_prod_pow_eq_sum {k₀ : Type u} [Field k₀] [Algebra k₀ K] (R : Subalgebra k K) {ι : Type} [Fintype ι]
     [DecidableEq ι] (F : Finset ι) (x : ι → K) (hx : ∀ i, x i ∈ R) (n : ι → ℕ) :

@@ -613,7 +613,7 @@ lemma coeff_castSuccRename {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (m : Fin (a 
       refine Fin.lastCases ?_ (fun i => ?_) i
       · rw [h, Finsupp.embDomain_of_notMem_range]
         rintro ⟨j, hj⟩
-        exact (Fin.castSucc_lt_last j).ne (by simpa using hj)
+        exact (Fin.castSucc_lt_last j).ne (by simp at hj)
       · rw [show (Fin.castSucc i) = Fin.castSuccEmb i from rfl, Finsupp.embDomain_apply_self, restrictCastSucc_apply]
         rfl
     conv_lhs => rw [hm]
@@ -623,7 +623,7 @@ lemma coeff_castSuccRename {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (m : Fin (a 
     apply h
     rw [← hx, Finsupp.mapDomain_of_notMem_range]
     rintro ⟨j, hj⟩
-    exact (Fin.castSucc_lt_last j).ne (by simpa using hj)
+    exact (Fin.castSucc_lt_last j).ne (by simp at hj)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma castSuccRename_eq_reindexCoeffs {a : ℕ} (g : MvPowerSeries (Fin a) Ω) :

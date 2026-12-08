@@ -20,7 +20,7 @@ theorem toricMonomial_add {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ)) (a b : Q)
 variable {k c}
 
 def inl (q : Q₁) : Q := ⟨Fin.append q.1 0, by
-  rw [hQ]; refine ⟨by simpa using q.2, fun j => by simp⟩⟩
+  rw [hQ]; refine ⟨by simp, fun j => by simp⟩⟩
 
 def unitVector (j : Fin b) : Q := ⟨Fin.append 0 (Pi.single j 1), by
   rw [hQ]; refine ⟨by simp only [Fin.append_left]; exact Q₁.zero_mem, fun j' => ?_⟩

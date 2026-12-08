@@ -92,7 +92,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨x, hx, rfl⟩ := (mem_imageOfInter_iff ρ).1 hy
   obtain ⟨a, ha, b, hb, hub, hx'⟩ := (NormalAffineChart.mem_spec_iff.1 hR0).2.2 _ hx
   have hbξ : IsUnitIn ξ b := NormalAffineChart.IsUnitIn.mono hR0ξ hub
-  have hq : x = ⟨((⟨a, hA0ξ ha⟩ : ξ) : L) / ((⟨b, hA0ξ hb⟩ : ξ) : L), by simpa [← hx'] using x.2⟩ :=
+  have hq : x = ⟨((⟨a, hA0ξ ha⟩ : ξ) : L) / ((⟨b, hA0ξ hb⟩ : ξ) : L), by simp [← hx']⟩ :=
     Subtype.ext (by simpa using hx')
   rw [hq, apply_div hker ⟨a, hA0ξ ha⟩ ⟨b, hA0ξ hb⟩ hbξ, div_eq_mul_inv]
   exact mul_mem (hA0R (apply_mem_imageOfInter ρ _ ha)) (hu ⟨b, hA0ξ hb⟩ hb hub).2.2

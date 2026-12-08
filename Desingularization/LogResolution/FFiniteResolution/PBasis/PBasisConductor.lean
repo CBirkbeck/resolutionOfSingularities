@@ -95,7 +95,7 @@ theorem exists_ne_zero_pow_mul_mem_range_frobeniusEvalHom (k A : Type u) [Field 
   have G_prod : ∀ (m : ℕ) (s : Finset (Fin n)) (f : Fin n → A), (∀ l, G m (f l)) → G (m * s.card) (∏ l ∈ s, f l) := by
     intro m s f hf
     induction s using Finset.induction_on with
-    | empty => simp only [Finset.card_empty, mul_zero, Finset.prod_empty]; simpa [G] using B.one_mem
+    | empty => simp only [Finset.card_empty, mul_zero, Finset.prod_empty]; simp [G]
     | insert z s hz ih =>
       rw [Finset.prod_insert hz, Finset.card_insert_of_notMem hz,
         show m * (s.card + 1) = m + m * s.card by ring]

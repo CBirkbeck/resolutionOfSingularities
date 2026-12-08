@@ -35,7 +35,7 @@ theorem exists_refine_chartOfAffine_away (C : StrictLogChart p n S) {A : Type u}
       (AdicCompletion.eval (FrobeniusIdealRefinement.refinementIdeal C h) (Localization.Away h) m s)
     have h1 := hcc m (FrobeniusIdealRefinement.sub_algebraMap_mem_of_eval_eq (FrobeniusIdealRefinement.refinementIdeal C h) hfg s s0 hs0.symm)
     obtain ⟨⟨s', ⟨_, k, rfl⟩⟩, hs'⟩ := IsLocalization.mk'_surjective (Submonoid.powers h) s0
-    try dsimp only at hs'
+    dsimp only at hs'
     obtain ⟨r, y, hry⟩ := (E.modπ m).1 s'
     refine ⟨algebraMap A A1 r * (IsLocalization.Away.invSelf f) ^ k, (FrobeniusIdealRefinement.mem_span_monomial_pow_iff _ m _).1 ?_⟩
     have hsplit : Ideal.Quotient.mk (Ideal.span {(FrobeniusIdealRefinement.refine hp hCN C h).definingEquation p}) s -
@@ -70,7 +70,7 @@ theorem exists_refine_chartOfAffine_away (C : StrictLogChart p n S) {A : Type u}
       ((FrobeniusIdealRefinement.refine hp hCN C h).monomial ^ m * y)) → r1 ∈ (πI.map (algebraMap A A1)) ^ m := by
     rintro m r1 ⟨y, hy⟩
     obtain ⟨⟨r, ⟨_, k, rfl⟩⟩, hr⟩ := IsLocalization.mk'_surjective (Submonoid.powers f) r1
-    try dsimp only at hr
+    dsimp only at hr
     have hr' : r1 * algebraMap A A1 (f ^ k) = algebraMap A A1 r := by
       rw [← hr]; exact IsLocalization.mk'_spec A1 r (⟨f ^ k, k, rfl⟩ : Submonoid.powers f)
     obtain ⟨sr, hsr⟩ := Ideal.Quotient.mk_surjective (E.ι r)

@@ -55,7 +55,7 @@ theorem tensorDistEq {p : ℕ} : TensorDistEq p := by
   have hyN : ∀ s, yv s ∈ frobeniusPowImage p (a + e) N := by
     intro s
     refine Fin.cases ?_ (fun i => ?_) s
-    · simpa [yv] using (_root_.Desingularization.LogResolution.AlgClosedValuedFields.frobeniusPowImage p (a + e) N).one_mem
+    · simp [yv]
     · refine mem_frobeniusPowImage.2 ⟨-m i, N.neg_mem (hm i), ?_⟩
       have h := map_neg (iterateFrobenius P p (a + e)) (m i)
       simp only [iterateFrobenius_def] at h

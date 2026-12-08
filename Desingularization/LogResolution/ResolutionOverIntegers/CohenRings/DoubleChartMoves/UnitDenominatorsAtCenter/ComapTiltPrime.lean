@@ -39,7 +39,7 @@ def idealAway (𝔭 : Ideal AA) (g : AA) {D : Subalgebra Λ Kh} (hg0 : (g : Kh) 
     obtain ⟨k, e, he⟩ := exists_mul_pow_eq_of_mem_adjoinInverse hg0 hD c
     refine ⟨k + m, e * a, ?_, 𝔭.mul_mem_left _ ha𝔭⟩
     simp only [smul_eq_mul, Subalgebra.coe_mul]
-    push_cast; rw [← ha, ← he]; ring
+    rw [← ha, ← he]; ring
 
 variable {𝔭 : Ideal AA} {g : AA} {D : Subalgebra Λ Kh} {hg0 : (g : Kh) ≠ 0} {hD : D = adjoinInverse AA (g : Kh)}
 

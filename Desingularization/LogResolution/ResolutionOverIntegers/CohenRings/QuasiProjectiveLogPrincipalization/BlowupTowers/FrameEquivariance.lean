@@ -35,7 +35,7 @@ theorem equivarianceIsPreserved_over_frame {Λ K K' : Type u} [CommRing Λ] [IsL
     have hgood : ∀ R ∈ V', IsLogRegular (pullback X.F.X X.F.π) R := by
       intro R hR
       obtain ⟨C, -⟩ := (hsnc R hR).1
-      all_goals exact ⟨C⟩
+      exact ⟨C⟩
     refine hA K K' p O Vp κ red e mt s t φ hFrobeniusLiftBase hAC hCy F₀ N? l X hBO W V V' I hWm hVW hinvV heqv
       ⟨hTS.1, hTS.2.1, hTS.2.2.1⟩ hV'o hne hinv hgood ⟨hTS.1, hTS.2.1, hTS.2.2.1, ?_⟩
     intro P hP Q hQ
@@ -58,7 +58,6 @@ theorem equivariancePreservedOnFrames_of_modelsAndLogBlowups (Λ : Type u) [Comm
     exact (algebraMap K K₂).injective.comp (FaithfulSMul.algebraMap_injective Λ K)
   let F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K 0 p t := by
     first
-    | exact ⟨B.F, hBO.1, hBO.2.1⟩
     | exact ⟨B.F, hBO.1, hBO.2.1, fun R hR => (B.snc R hR).2⟩
   exact equivarianceIsPreserved_over_frame hFrobeniusLiftBase hA hB V hGV.2.2.1 F₀ (some B.N) X2 ⟨B.N_pos, B.snc⟩
 

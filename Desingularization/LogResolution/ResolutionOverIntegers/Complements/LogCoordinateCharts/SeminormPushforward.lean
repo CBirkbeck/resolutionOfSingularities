@@ -128,7 +128,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
     · exact w.nonneg _
     · exact le_rfl
   one := by
-    rw [← map_one ρ, pushforwardValue_eq hker w hR 1 (by simpa using one_mem w.R)]
+    rw [← map_one ρ, pushforwardValue_eq hker w hR 1 (by simp)]
     simpa using w.one
   mul := by
     intro x hx y hy
@@ -146,7 +146,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
     simpa using w.add _ ha _ hb
   triv := by
     intro c
-    rw [← ρ.commutes c, pushforwardValue_eq hker w hR _ (by simpa using w.R.algebraMap_mem c)]
+    rw [← ρ.commutes c, pushforwardValue_eq hker w hR _ (by simp)]
     simpa using w.triv c
   supp := by
     intro x hx

@@ -41,16 +41,14 @@ theorem divisorTailProperties_of_sncDivisorTailOfPrincipal (hdrop : SncDivisorTa
     have hP : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisorsPrincipal (pullback F.X F.π) D R :=
       ⟨⟨isSncAt_congr (by
           first
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; rw [e0])
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])
-            | simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors, e0]) hsd.1, hsd.2⟩,
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI)
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])) hsd.1, hsd.2⟩,
         ⟨1, by rw [e0, e1, spanIn_singleton_one]⟩⟩
     obtain ⟨hs, hsub⟩ := hdrop K F D hF hD F.X hX R hR hP
     exact ⟨isSncAt_congr (by
           first
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI; rw [e0])
-            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])
-            | simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors, e0]) hs, hsub⟩
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.mulI)
+            | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul; rw [e0])) hs, hsub⟩
   · rintro C Ws Vs ⟨hWs, hop, hsnc, hpr, hnear⟩
     exact ⟨hWs, hop, fun R hR hn => hdrop K F D hF hD Ws hWs R (hop.1 hR) ⟨hsnc R hR hn, hpr R hR⟩, hpr, hnear⟩
 

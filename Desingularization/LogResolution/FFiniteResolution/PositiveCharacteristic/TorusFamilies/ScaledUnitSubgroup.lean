@@ -109,7 +109,7 @@ theorem mem_scaledUnitSubgroup_of_isUnitMultiple (hA : PowerSeriesMapProperties 
     x ∈ scaledUnitSubgroup τ R := by
   obtain ⟨u, hu, hu1, hx⟩ := h
   have hU : IsUnitIn R (constantCoeff u) := by
-    rw [hu1]; exact ⟨R.one_mem, one_ne_zero, by simpa using R.one_mem⟩
+    rw [hu1]; exact ⟨R.one_mem, one_ne_zero, by simp⟩
   obtain ⟨hi, hmi⟩ := hA.coefIn_inv hu hU
   refine ⟨⟨u, u⁻¹, hmi, by rw [mul_comm]; exact hmi⟩, ⟨hu, hi, hu1⟩, hx⟩
 

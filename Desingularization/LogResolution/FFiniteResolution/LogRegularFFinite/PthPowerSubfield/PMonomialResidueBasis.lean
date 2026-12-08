@@ -115,7 +115,7 @@ theorem exists_subset_pMonomial_basis_mod_maximalIdeal {R : Type*} [CommRing R] 
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, h1, map_one, sub_self]
       have h3 : (1 : R) ∈ maximalIdeal R := by
         have := (maximalIdeal R).sub_mem ((maximalIdeal R).mul_mem_right y hx) (hJm h2)
-        simpa using this
+        simp at this
       exact (maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 h3)
   let d := Fintype.card s
   let eq : s ≃ Fin d := Fintype.equivFin s

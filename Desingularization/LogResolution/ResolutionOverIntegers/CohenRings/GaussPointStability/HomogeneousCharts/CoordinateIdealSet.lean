@@ -30,7 +30,6 @@ theorem exists_sub_one_mem_mul_mem_span_monomialGenerators [FaithfulSMul k K'] [
   have := htP (Submodule.smul_mem_pointwise_smul g t P (hP g hg hw))
   first
     | (rwa [smul_eq_coe_mul] at this)
-    | exact this
 
 theorem one_not_mem_coordinateIdealSet : (1 : K'') ∉ coordinateIdealSet H := H.mm_ne
 

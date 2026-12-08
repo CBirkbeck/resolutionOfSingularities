@@ -29,7 +29,7 @@ theorem exists_algHom_eq_scaledSecondExtension [CompleteSpace Ω] (hL : Henselia
   refine ⟨{ f with commutes' := fun c' => ?_ }, hf⟩
   have hm : algebraMap k K c' ∈ chartSubring X.C₁ := by
     show ((algebraMap k K c' : K) : Ω) ∈ X.C₁.R
-    simpa using X.C₁.R.algebraMap_mem c'
+    simp
   have hσ : ∀ i, ‖((X.ν₂ : K) : Ω) * (polynomialConstants Z j c i / Y.u)‖ ≤ 1 := fun i => by
     have e : ((X.ν₂ : K) : Ω) * (polynomialConstants Z j c i / Y.u) = polynomialConstants Z j c i * secondNormalizerRatio Y := by
       simp only [secondNormalizerRatio]; ring

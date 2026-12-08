@@ -61,14 +61,14 @@ theorem spanIn_subset_of_subset {R : Subalgebra k K} {T : Set K} (hT : T ⊆ R) 
     exact R.mul_mem a.2 hx
 
 theorem spanIn_singleton_one {R : Subalgebra k K} : Desingularization.LogRegularModels.spanIn R {1} = (R : Set K) := by
-  apply Set.Subset.antisymm (spanIn_subset_of_subset (by simpa using R.one_mem))
+  apply Set.Subset.antisymm (spanIn_subset_of_subset (by simp))
   intro x hx
   exact mem_spanIn_singleton_iff.2 ⟨x, hx, (mul_one x).symm⟩
 
 theorem spanIn_coe_subalgebra_of_le {R S : Subalgebra k K} (h : R ≤ S) : Desingularization.LogRegularModels.spanIn S (R : Set K) = (S : Set K) := by
   apply Set.Subset.antisymm (spanIn_subset_of_subset (fun x hx => h hx))
   rw [← spanIn_singleton_one]
-  exact spanIn_mono (by simpa using R.one_mem)
+  exact spanIn_mono (by simp)
 
 theorem radical_subset_radical_of_le {R ξ : Subalgebra k K} (h : R ≤ ξ) {S : Set K} : Desingularization.LogRegularModels.radical R S ⊆ Desingularization.LogRegularModels.radical ξ S := by
   rintro f ⟨hf, n, hn⟩

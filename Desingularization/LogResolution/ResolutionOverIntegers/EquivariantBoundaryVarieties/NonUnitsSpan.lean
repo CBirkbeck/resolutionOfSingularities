@@ -54,7 +54,7 @@ theorem nonUnitsIn_eq_spanIn_iff {R : Subalgebra k K} [IsLocalRing R] (S : Set R
 omit [FaithfulSMul k K] in
 theorem isUnitIn_pow {R : Subalgebra k K} {x : K} (h : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
-  | zero => simpa using B.isU_one R
+  | zero => simp
   | succ n ih =>
     rw [pow_succ]
     exact NormalAffineChart.IsUnitIn.mul ih h

@@ -70,7 +70,6 @@ theorem exists_isometry_conj_at_of_det_ne_zero (hV : UniversalPolydiscFiberBaseC
   have hBdet : B.det = ((g : Q →+* Q).comp i) Dβ.det := by
     rw [RingHom.map_det]
     congr 1
-    try (ext m l; simp [hB, hDβ, hβQ, coeff_map])
   have hBne : B.det ≠ 0 := by
     rw [hBdet]; exact (map_ne_zero _).2 hlin
   have hτint : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m) := fun m => (hτ.1 m).1

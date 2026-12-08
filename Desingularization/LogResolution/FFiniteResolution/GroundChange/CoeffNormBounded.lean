@@ -603,8 +603,8 @@ lemma not_isPBasis_zero {κ : Type u} [Field κ] {ι : Type} [Fintype ι] [Decid
   intro h
   obtain ⟨a, ha, huniq⟩ := h 1
   by_cases hι : IsEmpty ι
-  · have h1 := huniq (fun _ => 0) (by simpa using ha)
-    have h2 := huniq (fun _ => 1) (by simpa using ha)
+  · have h1 := huniq (fun _ => 0) (by simp)
+    have h2 := huniq (fun _ => 1) (by simp)
     have := congrFun (h1.trans h2.symm) (fun i => (hι.false i).elim)
     exact zero_ne_one this
   · rw [not_isEmpty_iff] at hι

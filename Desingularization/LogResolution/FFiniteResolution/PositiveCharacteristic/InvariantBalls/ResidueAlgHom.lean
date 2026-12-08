@@ -55,7 +55,7 @@ theorem hasPDegree_residueField_of_isResiduePBasisLift {d : ℕ} (W : Fin d → 
   have hcoe : ∀ c : (Fin d → Fin p) → R, ((∑ β, (∏ i, w i ^ (β i : ℕ)) * c β ^ p : R) : K) =
       ∑ β, (∏ i, W i ^ (β i : ℕ)) * (c β : K) ^ p := fun c => by
     push_cast [w]
-    try rfl
+    rfl
   refine ⟨he ▸ hp, fun i => residue R (w i), fun f => ?_⟩
   obtain ⟨g, rfl⟩ := residue_surjective f
   obtain ⟨c, hcR, hc⟩ := h2 g g.2

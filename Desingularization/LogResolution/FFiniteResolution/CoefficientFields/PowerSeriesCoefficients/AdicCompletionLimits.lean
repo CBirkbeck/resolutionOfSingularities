@@ -628,7 +628,7 @@ theorem closureThick : ClosureThick p Ω w := by
         simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib]
         simp only [PBasisAndFrobeniusFiniteness.pMonomial] at hfa
         rw [← hfa]
-        have : (∑ J, (∏ i, t i ^ (J i : ℕ)) * ((b J : F) : Ω) ^ p) = (f : Ω) := by rw [h2]; push_cast; try rfl
+        have : (∑ J, (∏ i, t i ^ (J i : ℕ)) * ((b J : F) : Ω) ^ p) = (f : Ω) := by rw [h2]; push_cast; rfl
         rw [this, sub_self]
       have := hindF (fun J => ((b J : F) : Ω) - a J) (fun J => F.sub_mem (b J).2 (ha J)) h0 I
       exact sub_eq_zero.mp this

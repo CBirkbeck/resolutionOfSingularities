@@ -346,7 +346,7 @@ lemma inv_mem_adicSeriesSet (hB : ∀ f ∈ B, w f ≤ 1) (hζ : ζ ∈ B) (hζ0
   have hG : (1 + ζ * y)⁻¹ ∈ adicSeriesSet w B ζ := by
     refine mem_adicSeriesSet_of_tendsto w hζ (fun K => ∑ k ∈ Finset.range K, (-(ζ * y)) ^ k) (fun K => (-y) ^ K)
       (by simpa using mem_adicSeriesSet_of_mem_centerLocalization w hB (zero_mem_centerLocalization w))
-      (fun K => ?_) (fun K => by rw [Finset.sum_range_succ]; try ring) _ (fun K => ?_)
+      (fun K => ?_) (fun K => by rw [Finset.sum_range_succ]; ring) _ (fun K => ?_)
     · induction K with
       | zero => simpa using mem_adicSeriesSet_of_mem_centerLocalization w hB (mem_centerLocalization w B.one_mem)
       | succ K ih => rw [pow_succ]; exact mul_mem_adicSeriesSet w hB hζ ih (neg_mem_adicSeriesSet w hyS)

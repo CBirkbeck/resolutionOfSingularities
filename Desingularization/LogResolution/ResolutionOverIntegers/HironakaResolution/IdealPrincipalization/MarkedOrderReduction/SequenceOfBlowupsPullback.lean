@@ -826,7 +826,7 @@ private theorem blowupMorphism_comp_concatMap (s : BlowupSequenceData X) (t : Bl
           (congrArg s.obj hidxlen) rfl,
         lastMap_eq_lowerMap c (congrArg s.obj hidxlen')]
       simp
-      all_goals exact comp_assoc_inner_pair _ _ _ _ _
+      exact comp_assoc_inner_pair _ _ _ _ _
   · have hge : s'.length ≤ j := not_lt.1 hlt
     obtain ⟨q, rfl⟩ : ∃ q, j = s'.length + q := ⟨j - s'.length, by omega⟩
     have hq1 : q < t'.length := by omega

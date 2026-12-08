@@ -121,7 +121,7 @@ lemma exists_coeffs_mem_subfield_of_mem_span (hLK : L0 ≤ Kc)
   have hFK := hclaim F hFA hFL
   obtain ⟨k, hk⟩ := (Submodule.mem_span_range_iff_exists_fun Kc).1 (hspanKc y hy)
   have := hFK (Fin.cons (-1) (fun (i : Fin d) => (k i : E))) (fun (i : Fin (d + 1)) =>
-    Fin.cases (by simpa using Kc.neg_mem Kc.one_mem) (fun (i : Fin d) => by simpa using (k i).2) i) ?_ 0
+    Fin.cases (by simp) (fun (i : Fin d) => by simp) i) ?_ 0
   · simp at this
   · rw [Fin.sum_univ_succ]
     simp only [F, Fin.cons_zero, Fin.cons_succ]

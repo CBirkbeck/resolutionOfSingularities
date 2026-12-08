@@ -41,7 +41,6 @@ theorem exists_algebraicIndependent_subalgebra {k K : Type u} [Field k] [Field K
     constructor
     intro a
     obtain ⟨x, hx⟩ := a
-    change IsAlgebraic D (⟨x, hx⟩ : A)
     have key : ∀ x (hx : x ∈ A), (⟨x, hx⟩ : A) ∈ Subalgebra.algebraicClosure D A := by
       intro x hx
       induction hx using Algebra.adjoin_induction with

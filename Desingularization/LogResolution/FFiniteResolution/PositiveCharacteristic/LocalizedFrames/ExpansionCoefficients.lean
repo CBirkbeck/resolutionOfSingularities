@@ -107,7 +107,7 @@ theorem hasCoeffsIn_expansion_of_mem_dominated (L : CommutativeAlgebraHypotheses
         ((map_mem_map_iff (i := i)).2 hr))))) (IntermediateField.subset_adjoin _ _ (Algebra.subset_adjoin
         (Or.inl (Or.inl ((map_mem_map_iff (i := i)).2 ht)))))
     · exact IntermediateField.subset_adjoin _ _ (Algebra.subset_adjoin (Or.inl (Or.inr ⟨(), rfl⟩)))
-  · apply FC.keep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) p.τ
+  · apply FC.keep.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)))) p.τ
     rintro x ((hx | hx) | hx)
     · obtain ⟨r, hr, rfl⟩ := Subalgebra.mem_map.1 hx
       intro d

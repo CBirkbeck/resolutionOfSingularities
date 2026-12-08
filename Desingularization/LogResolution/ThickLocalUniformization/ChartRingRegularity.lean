@@ -182,7 +182,7 @@ theorem coordinateIdealsPrime_of_charP {k Ω : Type u} [Field k] [Field Ω] [Alg
     constructor
     · rintro ⟨j, hj, rfl⟩; exact ⟨⟨_, hj⟩, rfl⟩
     · rintro ⟨j, rfl⟩
-      exact ⟨finSumFinEquiv j.1, by simpa using j.2, Subtype.ext (by simp [paramInRing])⟩
+      exact ⟨finSumFinEquiv j.1, by simp, Subtype.ext (by simp [paramInRing])⟩
   rw [hset] at hP hN
   have hm : ∀ f : C.R, MemIdealSpan C.R (fun j : J => C.params j) f ↔ f ∈ Ideal.span (Set.range fun j : J => (⟨C.params j, hz j⟩ : C.R)) :=
     fun f => memIdealSpan_iff_mem_span (R := C.R) (z := fun j : J => C.params j) hz f

@@ -36,7 +36,7 @@ theorem exists_isAdditiveRelation_map_shear_degree_lt {n : ℕ} (A : AddSubgroup
   have hQlc : Q.leadingCoeff = -a1 := by
     rw [leadingCoeff_comp (by rw [hLdeg]; exact (pow_pos hp.pos e).ne'), hd2]
     simp only [L, leadingCoeff_C_mul_X_pow]
-    rw [hγ]; field_simp; try rfl
+    rw [hγ]; field_simp; rfl
   have hQ0 : Q ≠ 0 := by
     intro h; rw [h] at hQlc; simp at hQlc; exact ha1 hQlc
   set χ' : Fin n → κ[X] := fun k => χ k + if k = i then Q else 0

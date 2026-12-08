@@ -118,14 +118,14 @@ theorem cubeLogJacobianUnit_of_monomialsMemMono (k : Type u) [Field k] [Desingul
       (if ε r then C (x r)⁻¹ * τ' (x r) else τ' (x r))) = Matrix.fromBlocks (M.map i) 0 0 1 := by
     ext r l
     rcases r with (r | r | r) | b <;> rcases l with l | b'
-    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, map_inv₀] <;> exact W1 _ _
-    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul] <;> exact W2 _ _
-    · simp [x, ε, ha'1, M, hτ'] <;> exact W1 _ _
-    · simp [x, ε, ha'2, M, hτ'] <;> exact W2 _ _
-    · simp [x, ε, ha'1, M, hτ'] <;> exact W1 _ _
-    · simp [x, ε, ha'2, M, hτ'] <;> exact W2 _ _
-    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, hv0] <;> exact W3 _ _
-    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul, Matrix.one_apply] <;>
+    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, map_inv₀]; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul]; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ']; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ']; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ']; exact W1 _ _
+    · simp [x, ε, ha'2, M, hτ']; exact W2 _ _
+    · simp [x, ε, ha'1, M, hτ', MvPowerSeries.coeff_C_mul, hv0]; exact W3 _ _
+    · simp [x, ε, ha'2, M, hτ', MvPowerSeries.coeff_C_mul, Matrix.one_apply];
       exact (congrArg (fun z => (v b)⁻¹ * z) (W4 b b')).trans (by split_ifs <;> simp [hv0 b])
   have hdetU : IsUnitIn R' (Matrix.of fun r l => coeff (Finsupp.single (a' l) 1)
       (if ε r then C (x r)⁻¹ * τ' (x r) else τ' (x r))).det := by

@@ -135,9 +135,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rintro f ⟨R', -, hd', hf⟩
     exact Submodule.mem_span_singleton.2 ⟨⟨f, hd'.1 hf⟩, by
       first
-        | rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundedSubmodule.smul_eq_coe_mul, mul_one]
-        | rw [Subalgebra.smul_def, smul_eq_mul, mul_one]
-        | simp [Subalgebra.smul_def]⟩
+        | rw [Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.BoundedSubmodule.smul_eq_coe_mul, mul_one]⟩
   · rw [Submodule.span_le, Set.singleton_subset_iff]
     exact Submodule.subset_span ⟨R, hR, hd, R.one_mem⟩
 

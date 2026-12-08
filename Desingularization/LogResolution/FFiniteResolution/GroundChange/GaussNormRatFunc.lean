@@ -238,7 +238,7 @@ theorem isometricEmbeddingPair_extends_gauss : IsometricEmbeddingPairExtendsGaus
   have yC : ∀ x : K', ∃ y, gP y = (x : P) ∧ ψ₁ y = c (ι₁ x) ∧ ψ₂ y = c (ι₂ x) := fun x =>
     ⟨algebraMap (Polynomial K') (RatFunc K') (Polynomial.C x), by
       refine ⟨?_, ?_, ?_⟩ <;>
-      simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, RingHom.comp_apply] <;> rfl⟩
+      simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, RingHom.comp_apply]; rfl⟩
   have yX : ∃ y, gP y = T ∧ ψ₁ y = X ∧ ψ₂ y = X :=
     ⟨algebraMap (Polynomial K') (RatFunc K') Polynomial.X, by
       simp only [hgP, hψ₁, hψ₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, and_self]⟩

@@ -118,7 +118,7 @@ theorem gluingMatrix_close_of_power_eq (L₁ L₂ : Desingularization.LogResolut
     rw [← hϖ, hε', ← hη] at h
     have h0 : mk ϖ = 0 := Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
     rw [h0, mul_zero, zero_add] at h
-    first | exact h | (rw [mul_pow]; exact h) | simpa [mul_pow] using h
+    first | exact h
   have hex : ∃ W₀ ∈ s, IsUnit (WittVector.constantCoeff (j W₀.d)) := by
     by_contra hne
     push Not at hne

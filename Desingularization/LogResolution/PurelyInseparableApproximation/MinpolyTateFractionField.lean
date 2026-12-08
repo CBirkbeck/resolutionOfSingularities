@@ -62,7 +62,7 @@ theorem minpoly_coeff_mem_tateFractionField {s : ℕ} (hP : IsClosed (P : Set H)
   have hdeg : μ.natDegree ≤ n := by
     rw [natDegree_le_iff_coeff_eq_zero]
     intro k hk
-    rw [hcoeff, ite_eq_right (by push_cast at hk ⊢; omega)]
+    rw [hcoeff, ite_eq_right (by omega)]
   have hlead : μ.coeff n = 1 := by
     rw [hcoeff, ite_eq_left (Nat.lt_succ_self _)]
     have h1 : ν.coeff n = 1 := hmon

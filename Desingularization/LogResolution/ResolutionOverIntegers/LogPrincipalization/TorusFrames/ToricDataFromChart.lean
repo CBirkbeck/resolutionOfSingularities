@@ -45,8 +45,7 @@ theorem exists_le_away_of_fg_le_localizationAt {A B : Subalgebra Λ K} (hA : A.F
         simp only [Subalgebra.coe_add, Subalgebra.coe_mul]
       algebraMap_mem' := fun r => ⟨algebraMap Λ B r, 1, hone, by
         first
-          | simp
-          | (rw [Subalgebra.coe_one, div_one]; rfl)⟩ }
+          | simp⟩ }
   have hT : ∀ y : K, (∃ a b : B, b ∉ q ∧ y = (a : K) / (b : K)) → y ∈ T := fun y h => h
   have hmem : ∀ y ∈ localizationAt B q, ∃ a b : B, b ∉ q ∧ y = (a : K) / (b : K) := by
     have hle' : localizationAt B q ≤ T := by

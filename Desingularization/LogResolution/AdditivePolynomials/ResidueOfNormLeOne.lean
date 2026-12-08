@@ -80,21 +80,21 @@ lemma residueOfNormLeOne_coe (a : (NormedField.valuation (K := F)).valuationSubr
 lemma residueOfNormLeOne_add {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x + y) = residueOfNormLeOne x + residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_add hx hy), ← map_add]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_mul {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x * y) = residueOfNormLeOne x * residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_mul hx hy), ← map_mul]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_neg {x : F} (hx : ‖x‖ ≤ 1) : residueOfNormLeOne (-x) = -residueOfNormLeOne x := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue (nlo_neg hx), ← map_neg]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_sub {x y : F} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOfNormLeOne (x - y) = residueOfNormLeOne x - residueOfNormLeOne y := by
   rw [residueOfNormLeOne_eq_residue hx, residueOfNormLeOne_eq_residue hy,
     residueOfNormLeOne_eq_residue (nlo_sub hx hy), ← map_sub]
-  all_goals rfl
+  rfl
 
 lemma residueOfNormLeOne_one : residueOfNormLeOne (1 : F) = 1 := by
   rw [residueOfNormLeOne_eq_residue norm_one.le]

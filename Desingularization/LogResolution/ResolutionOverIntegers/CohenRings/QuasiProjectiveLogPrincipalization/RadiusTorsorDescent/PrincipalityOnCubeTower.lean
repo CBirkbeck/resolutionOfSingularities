@@ -110,28 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         Algebra.adjoin k ((R1 : Set (T.Kf (i+1))) ∪ (fun f => f / jj) '' s' R1))))
     rw [hR'eq]
     first
-      | exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.le_locAt' An pn hA
       | exact Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_localizationAt An pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt An pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt (A := An) (P := pn) hA
-      | exact le_locAt' An pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt An pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt pn hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mem_locAt_of_mem hA
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mem_locAt_of_mem pn hA
-      | exact mem_locAt_of_mem hA
-      | exact mem_locAt_of_mem pn hA
-      | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.localizationAt
-         first
-           | exact ⟨f / jj, hA, 1, one_mem _, fun h => hpn.ne_top ((Ideal.eq_top_iff_one _).2 h), by simp⟩
-           | exact ⟨⟨f / jj, hA⟩, 1, fun h => hpn.ne_top ((Ideal.eq_top_iff_one _).2 h), by simp⟩
-           | exact ⟨1, fun h => hpn.ne_top ((Ideal.eq_top_iff_one _).2 h), by simpa using hA⟩
-           | exact Algebra.subset_adjoin (Or.inl hA)
-           | exact Subring.subset_closure (Or.inl hA)
-           | exact Algebra.subset_adjoin (Or.inl ⟨⟨f / jj, hA⟩, rfl⟩))
   have hmap : ∀ x ∈ R', algebraMap (T.Kf (i+2)) D.K₂ (algebraMap (T.Kf (i+1)) (T.Kf (i+2)) x) ∈ R :=
     fun x hx => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.mem_contract.1 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.mem_contract.1 (dR'.1 hx))
   have hchain : ∀ R₂ ∈ D.X2.F.X, Dominates R R₂ → ∀ Rc ∈ (T.X' (i+2)).F.X,

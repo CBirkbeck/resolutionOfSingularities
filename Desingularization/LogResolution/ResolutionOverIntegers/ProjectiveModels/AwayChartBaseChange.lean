@@ -108,7 +108,7 @@ theorem awayBaseChangeToTensor_comp_dehomogenize : (awayBaseChangeToTensor N hy)
       have := IsLocalization.mk'_spec (Localization (Submonoid.powers (mapGradedRingHom (algebraMap R R') N y)))
         (MvPolynomial.X j)
         (⟨mapGradedRingHom (algebraMap R R') N y ^ 1, 1, rfl⟩ : Submonoid.powers (mapGradedRingHom (algebraMap R R') N y))
-      simpa using this
+      simp
     have h2 := congrArg (localizationToTensorAway N hy) key
     rw [map_mul, localizationToTensorAway, IsLocalization.lift_eq, IsLocalization.lift_eq, evalToTensorAway_mapGradedRingHom, mul_one] at h2
     simp only [RingHom.comp_apply, dehomogenize, MvPolynomial.eval₂Hom_X']

@@ -19,7 +19,7 @@ theorem isUnitIn_mul_of_chartAxioms (_hB : ChartAxioms k) {R : Subalgebra k K} {
 omit [FaithfulSMul k K] in
 theorem isUnitIn_pow (hB : ChartAxioms k) {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
-  | zero => simpa using (⟨R.one_mem, one_ne_zero, by simp⟩ : _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsUnitIn R 1)
+  | zero => simp
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul_of_chartAxioms hB ih hx
 
 omit [FaithfulSMul k K] in

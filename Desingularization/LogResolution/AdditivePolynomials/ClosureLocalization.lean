@@ -35,7 +35,7 @@ def localizationSubring (C : Subring P) (f : C) (hf : (f : P) ≠ 0) : Subring P
   add_mem' := by
     rintro _ _ ⟨x, e, rfl⟩ ⟨x', e', rfl⟩
     refine ⟨x * f ^ e' + x' * f ^ e, e + e', ?_⟩
-    push_cast; rw [pow_add]; field_simp; try ring
+    push_cast; rw [pow_add]; field_simp
   zero_mem' := ⟨0, 0, by simp⟩
   neg_mem' := by
     rintro _ ⟨x, e, rfl⟩

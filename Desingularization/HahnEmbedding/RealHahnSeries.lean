@@ -199,7 +199,6 @@ theorem RealHahnSeries.algebraMap_eq_C {k : Type*} [Field k] [Algebra k κ] (a :
     algebraMap k (RealHahnSeries κ) a = RealHahnSeries.C (algebraMap k κ a) := by
   change algebraMap k (HahnSeries ℝ κ) a = HahnSeries.C (algebraMap k κ a)
   first
-    | rfl
     | (rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, HahnSeries.ofPowerSeries_C])
 
 noncomputable def RealHahnSeries.coeffAutEquiv (k : Type*) {κ₀ : Type*} [Field k] [Field κ₀] [Algebra k κ₀]

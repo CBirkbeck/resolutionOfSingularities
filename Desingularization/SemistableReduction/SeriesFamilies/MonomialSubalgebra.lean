@@ -27,7 +27,7 @@ theorem symm_fst_mem_augmentedMonoid (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : (
 
 theorem symm_single_mem_augmentedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single j 1) : D.wt.ker) : ExponentLattice D.r D.c) ∈ augmentedMonoid D.Q D.c := by
   rw [hmem]
-  refine ⟨by simpa using Q''.zero_mem, fun l => ?_⟩
+  refine ⟨by simp, fun l => ?_⟩
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp

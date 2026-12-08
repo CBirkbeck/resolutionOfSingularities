@@ -94,7 +94,7 @@ theorem pow_mul_exp_neg_one_pow_lt_of_le_mul {X₁ α β : ℝ} {N U U' : ℕ} (
     (n₁ : X₁ ^ N * Real.exp (-1) ^ U' ≤ Real.exp (-1) ^ U * Real.exp (-1)) (h : α ≤ X₁ * β) :
     α ^ N * Real.exp (-1) ^ U' < β ^ N * Real.exp (-1) ^ U := by
   have e1 : Real.exp (-1) < 1 := by
-    have hh := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num); simpa using hh
+    have hh := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num); simp
   have p1 : α ^ N ≤ X₁ ^ N * β ^ N := by rw [← mul_pow]; exact pow_le_pow_left₀ ha h N
   have q : 0 < β ^ N := pow_pos hb N
   have r : 0 < Real.exp (-1) ^ U := pow_pos (Real.exp_pos _) U
@@ -109,7 +109,7 @@ theorem lt_mul_of_pow_mul_exp_neg_one_pow_lt {y α β : ℝ} {N U U' : ℕ} (hb 
     (n₂ : Real.exp (-1) ^ U ≤ y ^ N * Real.exp (-1) ^ U' * Real.exp (-1))
     (h : α ^ N * Real.exp (-1) ^ U' < β ^ N * Real.exp (-1) ^ U) : α < y * β := by
   have e1 : Real.exp (-1) < 1 := by
-    have hh := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num); simpa using hh
+    have hh := Real.exp_lt_exp.2 (show (-1 : ℝ) < 0 by norm_num); simp
   have q : 0 < β ^ N := pow_pos hb N
   have r : 0 < Real.exp (-1) ^ U' := pow_pos (Real.exp_pos _) U'
   have key : α ^ N * Real.exp (-1) ^ U' < (y * β) ^ N * Real.exp (-1) ^ U' := by

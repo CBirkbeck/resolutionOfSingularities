@@ -54,7 +54,7 @@ lemma truncatedExp_smul_mul_smul (x : A) (hx : x ^ p = 0) (s s' : κ) :
     have := inv_factorial_mul_choose p (κ := κ) k i hi' hk'
     calc ((k.factorial : κ))⁻¹ * (s ^ i * s' ^ (k - i) * (k.choose i : κ))
         = (((k.factorial : κ))⁻¹ * (k.choose i : κ)) * (s ^ i * s' ^ (k - i)) := by ring
-      _ = _ := by rw [this]; try ring
+      _ = _ := by rw [this]
   rw [rhs, Finset.sum_sigma', Finset.sum_sigma']
   symm
   refine Finset.sum_bij_ne_zero (fun ij _ _ => (⟨ij.2.1, ij.2.2⟩ : Σ _ : ℕ, ℕ)) ?_ ?_ ?_ ?_

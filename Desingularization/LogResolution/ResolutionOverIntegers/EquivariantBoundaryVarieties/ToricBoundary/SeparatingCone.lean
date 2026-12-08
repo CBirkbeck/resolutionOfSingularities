@@ -35,14 +35,14 @@ theorem IsSeparatingCone.nsmul_mem {C : Set (Fin r → ℤ)} (hC : IsSeparatingC
   | succ n ih => rw [succ_nsmul]; exact hC.add _ ih _ hx
 
 theorem isSeparatingCone_monoidSubFace (hF : IsFaceOfSaturated Q F) : IsSeparatingCone Q F (monoidSubFace Q F) where
-  zero := ⟨0, hF.zero, by simpa using Q.zero_mem⟩
+  zero := ⟨0, hF.zero, by simp⟩
   add := by
     rintro x ⟨f, hf, hx⟩ y ⟨g, hg, hy⟩
     refine ⟨f + g, hF.add _ hf _ hg, ?_⟩
     have := Q.add_mem hx hy
     convert this using 1; abel
   hQ := fun q hq => ⟨0, hF.zero, by simpa using hq⟩
-  hF := fun f hf => ⟨f, hf, by simpa using Q.zero_mem⟩
+  hF := fun f hf => ⟨f, hf, by simp⟩
   anti := by
     rintro x ⟨f1, hf1, h1⟩ ⟨f2, hf2, h2⟩
     have hs : (x + f1) + (-x + f2) ∈ F := by

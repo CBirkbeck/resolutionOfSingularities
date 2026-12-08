@@ -19,7 +19,6 @@ lemma isMaxOfRange_idealNorm_balancedSumIdeal_ballSup (L : LocalAlgebraInputs k)
       (maxDerivNorm A.F s W' n x ^ (ν.factorial / n) * ballSup A.F s W' (A.idealNorm g₁ x / A.idealNorm g₂ x) x ^
         (ν.factorial - ν.factorial / n))) ν := by
   refine (isMaxOfRange_idealNorm_balancedSumIdeal L C S hx hG).congr fun n _ => ?_
-  beta_reduce
   rw [idealNorm_termSumIdeal L C S hx hG h2 h12]
   set P := A.idealNorm s x ^ cumulativeDegree d ν * A.idealNorm g₂ x ^ ν
   set M := ν.factorial

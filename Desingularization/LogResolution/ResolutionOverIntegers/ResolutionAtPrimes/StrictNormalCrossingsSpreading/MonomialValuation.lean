@@ -33,7 +33,7 @@ theorem unitMonomial_sum_nsmul {r s : ℕ} (e : Fin r → Kˣ) (z : Fin s → �
 theorem prod_pow_mem_pow_sum {R : Subalgebra k K} (P : Submodule R K) {s : ℕ} (x : Fin s → K) (z : Fin s → ℕ)
     (hx : ∀ j, x j ∈ P) : ∏ j, x j ^ z j ∈ P ^ (∑ j, z j) := by
   induction (Finset.univ : Finset (Fin s)) using Finset.induction_on with
-  | empty => simpa using Submodule.mem_one.2 ⟨1, map_one _⟩
+  | empty => simp
   | insert j t hj ih =>
     rw [Finset.prod_insert hj, Finset.sum_insert hj, pow_add]
     exact Submodule.mul_mem_mul (Submodule.pow_mem_pow P (hx j) (z j)) ih

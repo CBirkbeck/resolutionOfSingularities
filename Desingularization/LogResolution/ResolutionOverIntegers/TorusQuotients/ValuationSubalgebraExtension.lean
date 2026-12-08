@@ -50,7 +50,7 @@ noncomputable def trivialPoint (hB : ChartAxioms k) (O : Subalgebra k K) (hO : I
       by_cases h1 : IsUnitIn O x
       · rw [ite_eq_left h1]; split_ifs <;> norm_num
       · by_cases h2 : IsUnitIn O y
-        · rw [ite_eq_left h2]; split_ifs <;> norm_num
+        · rw [ite_eq_left h2]; split_ifs; norm_num
         · exfalso
           have hs := hB.nonU_add hO
           have hxy : x + y ∈ spanIn O (nonUnitsIn O) :=

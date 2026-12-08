@@ -115,7 +115,7 @@ theorem exists_monomial_hull_of_numParamCoords_eq_zero (hk : ∀ c : k, algebraM
       obtain ⟨α, hα, rfl⟩ := hx'
       rw [hx]
       exact hE α hα
-    | zero => simpa using T'.zero_mem
+    | zero => simp
     | add x y _ _ ix iy =>
       rw [Subalgebra.coe_add, add_div]
       exact add_mem ix iy

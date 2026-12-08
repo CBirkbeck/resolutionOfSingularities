@@ -151,7 +151,7 @@ theorem ord_mul {m m' : K} (hm : m ∈ monomials π ξ) (hm' : m' ∈ monomials 
   ((hL.ordF K π ξ hP hC).1 m hm m' hm').1
 
 theorem ord_one (h1 : (1 : K) ∈ monomials π ξ) : ord π ξ 1 = 0 :=
-  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simpa using ξ.one_mem⟩
+  ((hL.ordF K π ξ hP hC).1 1 h1 1 h1).2.2.2.2 ⟨ξ.one_mem, one_ne_zero, by simp⟩
 
 theorem ord_eq_of_isUnitIn_div {a b : K} (hb : b ≠ 0) (h : IsUnitIn ξ (a / b)) : ord π ξ a = ord π ξ b := by
   have := ord_mul_left_of_isUnitIn hL hP hC h b

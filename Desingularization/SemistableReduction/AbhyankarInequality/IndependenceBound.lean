@@ -24,7 +24,6 @@ theorem isIntegral_adjoin_of_trdeg_le_card {K : IntermediateField k Ω} {n : ℕ
   have h3 := h2.lift_cardinalMk_le_trdeg
   rw [hn] at h3
   simp [Cardinal.mk_fintype] at h3
-  norm_cast at h3
   omega
 
 theorem exists_trdeg_le_of_not_hasPosCorank (hw : IsTrivialOnBase k Ω w) (K : IntermediateField k Ω) [Algebra.EssFiniteType k K]

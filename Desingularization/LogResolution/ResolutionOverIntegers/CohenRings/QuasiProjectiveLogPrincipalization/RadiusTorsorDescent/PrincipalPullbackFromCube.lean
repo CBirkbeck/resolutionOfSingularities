@@ -117,26 +117,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         Algebra.adjoin k ((R1 : Set (T.Kf (i+1))) ∪ (fun f => f / jj) '' s₁ R1))))
     rw [hR'eq]
     first
-      | exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.le_locAt' An pn hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.le_locAt' hmemAn
       | exact Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_localizationAt An pn hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_localizationAt hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt An pn hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.le_locAt hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.self_le_locAt An pn hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.self_le_locAt hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_locAt' An pn hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_locAt' hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt An pn hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.le_localizationAt hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.self_le_locAt An pn hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.self_le_locAt hmemAn
-      | exact Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.mem_locAt_of_mem hmemAn
-      | exact _root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsZariskiChartOnPolynomialExtension.mem_locAt_of_mem hmemAn
-      | exact Algebra.subset_adjoin (Or.inl hmemAn)
-      | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.localizationAt; exact Algebra.subset_adjoin (Or.inl hmemAn))
-      | (simp only [_root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.localizationAt]; exact Algebra.subset_adjoin (Or.inl hmemAn))
-      | (unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.localizationAt; aesop)
   have hmap : ∀ x ∈ R', algebraMap (T.Kf (i+2)) D.K₂ (algebraMap (T.Kf (i+1)) (T.Kf (i+2)) x) ∈ R :=
     fun x hx => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.mem_contract.1
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.RadiusTorsorFrame.Contraction.mem_contract.1 (dR'.1 hx))

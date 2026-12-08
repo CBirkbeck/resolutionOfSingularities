@@ -48,9 +48,9 @@ theorem apply_algebraMap_fractionRing (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnit
   obtain ⟨⟨x, y⟩, rfl⟩ := IsLocalization.mk'_surjective (nonZeroDivisors Λ) c
   have hy : (y : Λ) ≠ 0 := nonZeroDivisors.ne_zero y.2
   have hyL : algebraMap Λ L y ≠ 0 := by
-    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ L) (by simpa using h))
+    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ L) (by simp at h))
   have hyK : algebraMap Λ K' y ≠ 0 := by
-    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ K') (by simpa using h))
+    intro h; exact hy ((FaithfulSMul.algebraMap_injective Λ K') (by simp at h))
   have e : (⟨algebraMap (FractionRing Λ) L (IsLocalization.mk' _ x y), algebraMap_fractionRing_mem hker _⟩ : η) *
       algebraMap Λ η y = algebraMap Λ η x := by
     apply Subtype.ext

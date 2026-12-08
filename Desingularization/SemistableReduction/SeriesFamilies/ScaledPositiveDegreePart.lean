@@ -70,7 +70,7 @@ theorem exists_eq_C_div_mul_of_mapsToUnitMultiple {σ' : Type} (τ : SeriesAlgHo
   obtain ⟨u, hu, hu1, hum⟩ := h1
   obtain ⟨u', hu', hu1', hum'⟩ := h2
   have hU' : Desingularization.LogRegularModels.IsUnitIn y (constantCoeff u') := by
-    rw [hu1']; exact ⟨y.one_mem, one_ne_zero, by simpa using y.one_mem⟩
+    rw [hu1']; exact ⟨y.one_mem, one_ne_zero, by simp⟩
   obtain ⟨hinv, hmul⟩ := FlattenSeries.hasCoeffsIn_inv_of_isUnit hu' hU'
   refine ⟨u * u'⁻¹, ?_, ?_, ?_⟩
   · intro d

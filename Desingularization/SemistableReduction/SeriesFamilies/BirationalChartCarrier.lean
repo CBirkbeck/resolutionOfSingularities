@@ -35,7 +35,7 @@ theorem carrierOfBirationalCharts_of_coeffSpanProperties (hB : BirationalAlgebra
     MvPowerSeries.mul_inv_cancel F (by rw [hF1]; exact one_ne_zero)
   have cinv : ∀ F : MvPowerSeries (Fin p.N) K, HasCoeffsIn (A : Set K) F → constantCoeff F = 1 →
       HasCoeffsIn (A : Set K) F⁻¹ := fun F hF0 hF1 =>
-    (hA.coefIn_inv hF0 (by rw [hF1]; exact ⟨A.one_mem, one_ne_zero, by simpa using A.one_mem⟩)).1
+    (hA.coefIn_inv hF0 (by rw [hF1]; exact ⟨A.one_mem, one_ne_zero, by simp⟩)).1
   obtain ⟨E₁, hE₁, ⟨w₁, hw₁, hEw₁⟩, hz₁⟩ := CarrierOfBirationalCharts.exists_adjoin_eq_localizationAway_of_inv B₁ B₂ he₁ g₁.2 he₂ g₂.2 (inv _ ce₁) (inv _ ce₂)
     (inv _ cg₁) (inv _ cg₂) h21
   obtain ⟨E₂, hE₂, ⟨w₂, hw₂, hEw₂⟩, hz₂⟩ := CarrierOfBirationalCharts.exists_adjoin_eq_localizationAway_of_inv B₂ B₁ he₂ g₂.2 he₁ g₁.2 (inv _ ce₂) (inv _ ce₁)

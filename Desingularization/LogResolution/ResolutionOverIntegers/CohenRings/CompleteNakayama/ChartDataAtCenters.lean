@@ -91,7 +91,7 @@ theorem monomial_ne_zero_of_isPartOfRegularSystemOfParameters {n : ℕ} {S' : Ty
         have h1 : (⟨ι (C'.coord l), by simpa using hm (Lz.equivFin ⟨l, hl⟩)⟩ : IsLocalRing.maximalIdeal _) = 0 :=
           Subtype.ext h0
         convert congrArg (IsLocalRing.maximalIdeal _).toCotangent h1 using 2
-        all_goals simp
+        simp
       · exact pow_ne_zero _ (hunit l hx hl).ne_zero
     · rw [C'.α_zero l hx, pow_zero]; exact one_ne_zero
   change ι (∏ l, C'.coord l ^ C'.α l) ≠ 0

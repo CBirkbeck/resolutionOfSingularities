@@ -34,7 +34,7 @@ theorem exists_add_nsmul_mem_of_mem_saturation {r : ℕ} {Q Q' : AddSubmonoid (F
       rcases hx with hx | ⟨g, hg, rfl⟩
       · exact ⟨0, by simpa using hx⟩
       · exact ⟨1, by simpa using hΓ hg⟩
-    | zero => exact ⟨0, by simpa using Q.zero_mem⟩
+    | zero => exact ⟨0, by simp⟩
     | add x y _ _ hx hy =>
       obtain ⟨c₁, h₁⟩ := hx
       obtain ⟨c₂, h₂⟩ := hy

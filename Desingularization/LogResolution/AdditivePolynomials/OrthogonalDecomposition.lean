@@ -51,8 +51,8 @@ theorem exists_isOrthogonal_decomposition (hF : IsComplete (F : Set E)) : ∀ (r
       · induction k using Fin.lastCases with
         | last =>
           induction s using Fin.lastCases with
-          | last => simpa using F.one_mem
-          | cast s => simpa using F.zero_mem
+          | last => simp
+          | cast s => simp
         | cast k =>
           induction s using Fin.lastCases with
           | last => simpa using l.2 k

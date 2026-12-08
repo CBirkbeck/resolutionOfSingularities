@@ -49,7 +49,7 @@ theorem isNoetherianRing_of_isRingOfFractionsIn {A B : Subalgebra g F} (hA : A.F
       mul_mem' := fun {a b} ha hb => ⟨mul_ne_zero ha.1 hb.1, by
         show ((a : F) * b)⁻¹ ∈ B
         rw [mul_inv]; exact B.mul_mem ha.2 hb.2⟩
-      one_mem' := ⟨one_ne_zero, by simpa using B.one_mem⟩ }
+      one_mem' := ⟨one_ne_zero, by simp⟩ }
   let i : A →+* B := (Subalgebra.inclusion h.1).toRingHom
   have hu : ∀ y : M, IsUnit (i y) := fun y =>
     IsUnit.of_mul_eq_one ⟨_, y.2.2⟩ (Subtype.ext (mul_inv_cancel₀ y.2.1))

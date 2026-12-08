@@ -72,7 +72,7 @@ theorem exists_unit_and_hasCoeffsIn_adjoinQuotientsBy (hSA : PowerSeriesMapPrope
           rw [this, hUU, mul_inv_cancel₀ hj0, map_one, mul_one, mul_one]
       _ = C j⁻¹ * U⁻¹ := by rw [← mul_assoc, h1, one_mul]
   refine ⟨U, hUc, hUi, hUU, hτj, ?_⟩
-  apply hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) τ
+  apply hK.hasCoeffsIn_of_mem_adjoin (by (intro c; first | exact Or.inl (Subalgebra.algebraMap_mem _ c))) τ
   rintro f (hf | ⟨t, ht, rfl⟩)
   · exact hasCoeffsIn_mono (le_adjoinQuotientsBy R₀ T j) (hR₀ f hf)
   · show HasCoeffsIn (B : Set K) (τ (t / j))

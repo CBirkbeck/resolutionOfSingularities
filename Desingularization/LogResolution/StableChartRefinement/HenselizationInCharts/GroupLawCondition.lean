@@ -145,8 +145,6 @@ theorem satisfiesLawAt_of_satisfiesLawAt_pBasis (τ : K →ₐ[k] PowerSeries K)
   have hLR : ∀ x, SatisfiesLawAt T c x → Lh x = Rh x := by
     intro x hx
     ext n e2
-    change ((PowerSeries.coeff e2 (PowerSeries.coeff n (Lh x)) : K) : Ω) =
-      ((PowerSeries.coeff e2 (PowerSeries.coeff n (Rh x)) : K) : Ω)
     rw [hL, hR]; exact hx n e2
   have hEq : Lh = Rh := by
     let E := MvPowerSeries.optionEquivLeft Unit K

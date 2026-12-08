@@ -56,7 +56,7 @@ theorem preserves_normalizedBlowupChart_and_isUnitMultiple (hB : SubalgebraSpecP
       rw [← h1, mul_assoc, huu, mul_one]
     rw [h2]; exact hasCoeffsIn_mul (O := (normalizedBlowupChart A S s).toSubring) hV huinv
   have hgen : ∀ f ∈ B, HasCoeffsIn (GlobalPresentations.normalization B : Set K) (τ f) := by
-    refine hasCoeffsIn_of_mem_adjoin τ (GlobalPresentations.normalization B) (by (intro c; first | exact Subalgebra.algebraMap_mem _ c | exact Or.inl (Subalgebra.algebraMap_mem _ c) | exact Or.inl (Or.inl (Subalgebra.algebraMap_mem _ c)) | exact ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩ | exact Or.inl (Or.inl ⟨_, Subalgebra.algebraMap_mem _ c, AlgHom.commutes _ c⟩) | exact _root_.Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.isIntegral_algebraMap _ c)) ?_
+    refine hasCoeffsIn_of_mem_adjoin τ (GlobalPresentations.normalization B) (by (intro c; first | exact Or.inl (Subalgebra.algebraMap_mem _ c))) ?_
     rintro f (hf | ⟨t, ht, rfl⟩)
     · exact fun d => hBN (hAB (hkA f hf d))
     · exact hdiv t ht

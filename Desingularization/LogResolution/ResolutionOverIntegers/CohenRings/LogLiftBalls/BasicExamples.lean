@@ -46,17 +46,10 @@ instance instIsPrimeSpanX (N : ℕ) (i : Fin N) :
     have he : e (MvPolynomial.X i) = Polynomial.X := by
       first
         | simp [e]
-        | (show MvPolynomial.optionEquivLeft ℤ {j // j ≠ i}
-              (MvPolynomial.rename (Equiv.optionSubtypeNe i).symm (MvPolynomial.X i)) = _
-           rw [MvPolynomial.rename_X, Equiv.optionSubtypeNe_symm_self,
-             MvPolynomial.optionEquivLeft_X_none])
     have hp : Prime (e (MvPolynomial.X i)) := by
       rw [he]; exact Polynomial.prime_X
     first
       | exact (MulEquiv.prime_iff e).mp hp
-      | exact (MulEquiv.prime_iff e).mpr hp
-      | exact (MulEquiv.prime_iff (e : MvPolynomial (Fin N) ℤ ≃* _)).mp hp
-      | exact (MulEquiv.prime_iff (e : MvPolynomial (Fin N) ℤ ≃* _)).mpr hp
   exact (Ideal.span_singleton_prime hX.ne_zero).mpr hX
 
 end

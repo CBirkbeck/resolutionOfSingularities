@@ -15,9 +15,9 @@ theorem exists_eq_pow_of_add_one_pow_eq (hp : p.Prime) [CharP κ p] :
   intro hk
   have hk0 : k ≠ 0 := by
     rintro rfl
-    have h2 : (1 : κ[X]) = 1 + 1 := by simpa using hk
+    have h2 : (1 : κ[X]) = 1 + 1 := by simp at hk
     have : (1 : κ[X]) = 0 := by
-      have := congrArg (fun q => q - 1) h2; simpa using this
+      have := congrArg (fun q => q - 1) h2; simp at this
     exact one_ne_zero this
   have hc := congrArg (fun q => q.coeff 1) hk
   simp only [coeff_X_add_one_pow, Nat.choose_one_right, coeff_add, coeff_X_pow, coeff_one] at hc

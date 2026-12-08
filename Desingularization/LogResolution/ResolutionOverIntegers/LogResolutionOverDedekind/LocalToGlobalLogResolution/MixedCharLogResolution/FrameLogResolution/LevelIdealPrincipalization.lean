@@ -60,7 +60,6 @@ theorem isAdmissibleIdeal_and_isMonomialAt_levelIdeal (c : LevelExtensionData.{u
   have hadd := isMonomialIdealAt_idealAdd mA mBP
   first
     | unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsMonomialAt IsMonomialIdealAt at *
-    | unfold _root_.Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsMonomialAt Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsMonomialIdealAt at *
   unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.NormalizedBlowupProperties.levelIdeal
   rw [oL.2.1]
   exact hadd

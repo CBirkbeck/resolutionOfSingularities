@@ -27,7 +27,7 @@ variable {J nB : ℕ} {S S₁ : Type u} [CommRing S] [CommRing S₁] {I : Ideal 
 def weightedLimitSubgroup (l : Fin J → ℤ) : AddSubgroup S₁ where
   carrier := {z | ∀ M : ℕ, ∃ y : MvPolynomial (Fin nB) S, (∀ d, y.coeff d ∈ 𝒢.𝒜 (l - monomialWeight w d)) ∧
     z - eval₂Hom ι₁ bv y ∈ (I.map ι₁) ^ M}
-  zero_mem' := fun _ => ⟨0, fun _ => by simpa using zero_mem _, by simp⟩
+  zero_mem' := fun _ => ⟨0, fun _ => by simp, by simp⟩
   add_mem' := fun {a b} ha hb M => by
     obtain ⟨y, hy, e⟩ := ha M
     obtain ⟨y', hy', e'⟩ := hb M
@@ -122,7 +122,7 @@ theorem nonempty_gradedRing_map_weightedLimitSubgroup (hc3 : ∀ (M : ℕ) (z : 
       · rw [ite_eq_left h, HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) k, h]; simp only [eq_comm]
       · simp [h])
   have himg : ∀ b l, (ρ b).coeff l ∈ (weightedLimitSubgroup 𝒢 ι₁ bv w l).map q.toAddMonoidHom := ind
-    (fun b => ∀ l, (ρ b).coeff l ∈ (weightedLimitSubgroup 𝒢 ι₁ bv w l).map q.toAddMonoidHom) (fun l => by simpa using zero_mem _)
+    (fun b => ∀ l, (ρ b).coeff l ∈ (weightedLimitSubgroup 𝒢 ι₁ bv w l).map q.toAddMonoidHom) (fun l => by simp)
     (fun x y hx hy l => by rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact add_mem (hx l) (hy l))
     (fun m s d hs l => by
       rw [HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) l]

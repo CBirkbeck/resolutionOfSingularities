@@ -18,7 +18,7 @@ theorem mk_mem_maximalIdeal_quotient {B : Type*} [CommRing B] [IsLocalRing B] (I
   have h1 : b * c' - 1 ∈ I := Ideal.Quotient.eq.mp (by rw [map_mul, hc, map_one])
   have h2 : (1 : B) ∈ maximalIdeal B := by
     have := (maximalIdeal B).sub_mem ((maximalIdeal B).mul_mem_right c' hb) (hI h1)
-    simpa using this
+    simp at this
   exact (maximalIdeal.isMaximal B).ne_top (Ideal.eq_top_of_isUnit_mem _ h2 isUnit_one)
 
 variable {κ : Type u} [Field κ] {B : Type u} [CommRing B] [IsRegularLocalRing B] [Algebra κ B]

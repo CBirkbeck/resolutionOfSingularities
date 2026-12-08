@@ -132,7 +132,7 @@ theorem CompletionSetting.exists_pos_mem_parameterIdeal_pow_of_valuation_lt (h :
     | succ n => rw [hδs]; exact le_trans (min_le_right _ _) (min_le_left _ _)
   have hδh : ∀ n, δ n ≤ (1 / 2) ^ n := by
     intro n; cases n with
-    | zero => rw [hδ0]; simpa using min_le_right _ _
+    | zero => rw [hδ0]; simp
     | succ n => rw [hδs]; exact le_trans (min_le_right _ _) (min_le_right _ _)
   have hδanti : ∀ n, δ (n + 1) ≤ δ n := fun n => by rw [hδs]; exact min_le_left _ _
   refine ⟨δ 0, hδpos 0, fun s hs => ?_⟩

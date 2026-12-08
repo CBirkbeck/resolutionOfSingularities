@@ -94,7 +94,7 @@ theorem linearDisjoint_adjoin_simple_of_isSeparable [IsAlgClosed Ω] (A : Interm
   have hdim : pb.dim = q.natDegree := by rw [hdeg]; rfl
   have := hli.comp (Fin.cast hdim) (Fin.cast_injective hdim)
   convert this using 1
-  all_goals first
+  first
     | rfl
     | (funext i; simp [pb, PowerBasis.coe_basis])
 

@@ -18,7 +18,7 @@ theorem exists_separableClosure_ringEquiv_extending {κ₁ κ₂ : Type u} [Fiel
   refine ⟨(IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).toRingEquiv,
     fun c => ?_⟩
   have := (IsSepClosure.equiv κ₁ (SeparableClosure κ₁) (SeparableClosure κ₂)).commutes c
-  simpa [RingHom.algebraMap_toAlgebra] using this
+  simp [RingHom.algebraMap_toAlgebra]
 
 theorem isWound_map_ringEquiv {κ₁ κ₂ : Type u} [Field κ₁] [Field κ₂] (e : κ₁ ≃+* κ₂) {m : ℕ}
     (J : Set (MvPolynomial (Fin m) κ₁)) (hJ : IsWound J) :

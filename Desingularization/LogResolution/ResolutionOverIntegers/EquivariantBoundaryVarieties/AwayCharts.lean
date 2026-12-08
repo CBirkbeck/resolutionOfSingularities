@@ -33,7 +33,7 @@ theorem mem_away_iff {A : Subalgebra k K} {f x : K} (hf : f ∈ A) (h0 : f ≠ 0
       · exact ⟨0, by rw [pow_zero, one_mul]; exact hx⟩
       · rw [Set.mem_singleton_iff.1 hx]
         exact ⟨1, by rw [pow_one, mul_inv_cancel₀ h0]; exact one_mem _⟩
-    | algebraMap r => exact ⟨0, by simpa using A.algebraMap_mem r⟩
+    | algebraMap r => exact ⟨0, by simp⟩
     | add x y _ _ a b =>
       obtain ⟨n, hn⟩ := a
       obtain ⟨m, hm⟩ := b

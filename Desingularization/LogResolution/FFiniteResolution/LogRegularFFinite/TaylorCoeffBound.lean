@@ -126,11 +126,11 @@ def coeffsBoundedSubring (hJ : J ∈ O) (hrJ : r * J = lam) (n : ℕ) : Subring 
       (by omega) hx h1 h2)
   one_mem' := by
     classical
-    refine ⟨by simpa using O.one_mem, fun β hβ0 _ => ?_⟩
+    refine ⟨by simp, fun β hβ0 _ => ?_⟩
     rw [coeff_one, ite_eq_right hβ0]; exact memDegreeBound_zero _
   add_mem' {u v} hu hv := ⟨by rw [map_add]; exact O.add_mem hu.1 hv.1,
     fun β h h' => by rw [map_add]; exact memDegreeBound_add (hu.2 β h h') (hv.2 β h h')⟩
-  zero_mem' := ⟨by simpa using O.zero_mem, fun β _ _ => by simpa using memDegreeBound_zero (O := O) (lam := lam) (r := r) _⟩
+  zero_mem' := ⟨by simp, fun β _ _ => by simpa using memDegreeBound_zero (O := O) (lam := lam) (r := r) _⟩
   neg_mem' {u} hu := ⟨by rw [map_neg]; exact O.neg_mem hu.1, fun β h h' => by rw [map_neg]; exact memDegreeBound_neg (hu.2 β h h')⟩
 
 theorem coeffsBounded_C (n : ℕ) {x : L} (hx : x ∈ O) : CoeffsBounded O lam r n (C x : MvPowerSeries (Fin D) L) := by
@@ -415,7 +415,7 @@ theorem polynomialLinearTerm_eq_sum_jacobianAt {ρ : ℕ} (h : Fin ρ → MvPoly
 theorem coeffsBounded_C_mul_X (n : ℕ) (_ : lam ∈ O) (t : Fin D) :
     CoeffsBounded O lam r n (MvPowerSeries.C lam * MvPowerSeries.X t : MvPowerSeries (Fin D) L) := by
   classical
-  refine ⟨by simpa using O.zero_mem, fun β hβ0 _ => ?_⟩
+  refine ⟨by simp, fun β hβ0 _ => ?_⟩
   rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
   split_ifs with h
   · subst h

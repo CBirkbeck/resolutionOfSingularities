@@ -16,11 +16,11 @@ lemma sum_antidiagonal_antidiagonal_reindex {R : Type*} [AddCommMonoid R] (n : �
   let F : (_ : ℕ × ℕ) × ((ℕ × ℕ) × (ℕ × ℕ)) → (_ : ℕ × ℕ) × ((ℕ × ℕ) × (ℕ × ℕ)) := fun x =>
     ⟨(x.2.1.1 + x.2.2.1, x.2.1.2 + x.2.2.2), ((x.2.1.1, x.2.2.1), (x.2.1.2, x.2.2.2))⟩
   apply Finset.sum_nbij' F F
-  all_goals (try rintro ⟨⟨a, b⟩, ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩⟩ h)
-  all_goals (try simp only [Finset.mem_sigma, Finset.mem_product, mem_antidiagonal] at h)
-  all_goals (try simp only [F, Finset.mem_sigma, Finset.mem_product, mem_antidiagonal,
+  all_goals (rintro ⟨⟨a, b⟩, ⟨⟨a1, a2⟩, ⟨b1, b2⟩⟩⟩ h)
+  all_goals (simp only [Finset.mem_sigma, Finset.mem_product, mem_antidiagonal] at h)
+  all_goals (simp only [F, Finset.mem_sigma, Finset.mem_product, mem_antidiagonal,
     Sigma.mk.injEq, Prod.mk.injEq, heq_eq_eq])
-  all_goals (try (obtain ⟨h1, h2, h3⟩ := h; simp only [and_true]; first | omega | (constructor <;> omega)))
+  all_goals ((obtain ⟨h1, h2, h3⟩ := h; simp only [and_true]; first | omega))
 
 section
 variable {j : ℕ} {P : Type u} [NormedField P] {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}

@@ -34,7 +34,7 @@ theorem spanIn_mono_subalgebra {R R' : Subalgebra k K} (h : R ≤ R') {T : Set K
   | add a b _ _ ha hb => exact Submodule.add_mem _ ha hb
   | smul r a _ ha =>
     have := Submodule.smul_mem _ (⟨r, h r.2⟩ : R') ha
-    rw [Subalgebra.smul_def] at this ⊢ <;> assumption
+    rw [Subalgebra.smul_def] at this ⊢; assumption
 
 theorem dominates_trans {O R R' : Subalgebra k K} (h1 : Dominates O R) (h2 : Dominates R R') : Dominates O R' :=
   ⟨h2.1.trans h1.1, h2.2.trans h1.2⟩

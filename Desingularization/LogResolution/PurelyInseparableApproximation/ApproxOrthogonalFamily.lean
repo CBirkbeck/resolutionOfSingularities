@@ -38,7 +38,7 @@ lemma hasApproxOrthogonalFamily_of_last_near {r : ℕ} (y : Fin (r + 1) → P) {
     · simpa using hα₀ s'
     · simpa using ha i s'
   · refine Fin.lastCases ?_ (fun i => ?_) s
-    · simpa using A.zero_mem
+    · simp
     · simpa using hb s' i
   · rw [Fin.sum_univ_castSucc]; simp [hy' s']
   · refine Fin.lastCases ?_ (fun i => ?_) s

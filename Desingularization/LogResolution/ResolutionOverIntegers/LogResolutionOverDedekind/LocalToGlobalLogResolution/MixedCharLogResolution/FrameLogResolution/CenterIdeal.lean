@@ -72,7 +72,7 @@ theorem centerIdeal_isPrime (T S : Subalgebra k K) (hv : ∀ x : K, x ∈ S ∨ 
     (centerIdeal T S hv hTS).IsPrime := by
   refine ⟨fun h => ?_, fun {a b} hab => ?_⟩
   · have h1 : (1 : T) ∈ centerIdeal T S hv hTS := h ▸ Submodule.mem_top
-    exact h1.2 ⟨one_mem _, by simp, by simpa using one_mem S⟩
+    exact h1.2 ⟨one_mem _, by simp, by simp⟩
   · by_contra hn
     push Not at hn
     have hua : IsUnitIn S (a : K) := by

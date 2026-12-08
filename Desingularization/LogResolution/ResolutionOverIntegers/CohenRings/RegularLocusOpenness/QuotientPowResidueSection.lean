@@ -152,7 +152,6 @@ theorem ker_localizationToQuotientPow_le_sq [IsNoetherianRing C] (hN2 : 2 ≤ N)
     have h0 : Ideal.Quotient.mk (maximalIdeal C ^ N) (∑ i, a i * x i) = localizationToQuotientPow hN σ hσ x hx f := by
       rw [← hrf, map_sum, map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
-      beta_reduce
       rw [map_mul, map_mul, ha, localizationToQuotientPow_X]
     rw [RingHom.mem_ker.mp hf, Ideal.Quotient.eq_zero_iff_mem] at h0
     exact Ideal.pow_le_pow_right hN2 h0

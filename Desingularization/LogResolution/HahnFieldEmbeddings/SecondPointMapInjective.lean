@@ -29,7 +29,7 @@ theorem exists_algHom_eq_secondPointMapAtIdentity [CompleteSpace Ω] [IsAlgClose
   refine ⟨{ f with commutes' := fun c' => ?_ }, hf⟩
   have hm : algebraMap k K c' ∈ centerSubring X.C₁ := by
     show ((algebraMap k K c' : K) : Ω) ∈ X.C₁.R
-    simpa using X.C₁.R.algebraMap_mem c'
+    simp
   have hσ : ∀ i, ‖((X.ν₂ : K) : Ω) * (constantsAtRatio Z j c i / Y.u)‖ ≤ 1 := fun i => by
     have e : ((X.ν₂ : K) : Ω) * (constantsAtRatio Z j c i / Y.u) = constantsAtRatio Z j c i * secondScaleRatio Y := by simp only [secondScaleRatio]; ring
     rw [e, norm_mul]

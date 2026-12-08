@@ -12,7 +12,7 @@ lemma exists_add_mem_of_mem_closure {r : ℕ} (Q : AddSubmonoid (Fin r → ℤ))
     (hv : v ∈ AddSubgroup.closure (Q : Set (Fin r → ℤ))) : ∃ b ∈ Q, b + v ∈ Q := by
   induction hv using AddSubgroup.closure_induction with
   | mem x hx => exact ⟨0, Q.zero_mem, by simpa using hx⟩
-  | zero => exact ⟨0, Q.zero_mem, by simpa using Q.zero_mem⟩
+  | zero => exact ⟨0, Q.zero_mem, by simp⟩
   | add x y _ _ hx hy =>
     obtain ⟨b, hb, hbx⟩ := hx
     obtain ⟨b', hb', hby⟩ := hy
@@ -52,6 +52,6 @@ lemma hasUnitCoeff_of_constantCoeff_eq_one (z : Subalgebra k K) {σ : Type} {F :
     HasUnitCoeff z F := by
   refine ⟨0, ?_⟩
   rw [coeff_zero_eq_constantCoeff_apply, h]
-  exact ⟨z.one_mem, one_ne_zero, by simpa using z.one_mem⟩
+  exact ⟨z.one_mem, one_ne_zero, by simp⟩
 
 end Desingularization.SemistableReduction.BallFamilies.LogSubmersive

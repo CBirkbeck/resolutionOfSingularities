@@ -105,7 +105,6 @@ theorem exists_isToricRefinement_lift (hE : ChartExtendsSameResidueField k Ω w)
     rintro _ ⟨j, rfl⟩
     refine (hD _).2 ⟨laurentMonomial C.x (fun i => max (-(c j i)) 0), laurentMonomial_mem (fun i => (C.x_mem i).1)
       (fun i => le_max_right _ _), hmonC' _, ?_⟩
-    change x' j * _ ∈ C.R
     rw [hxc, ← laurentMonomial_add hx0]
     exact laurentMonomial_mem (fun i => (C.x_mem i).1) (fun i => by simp only [Pi.add_apply]; omega)
   · rw [hC'R, hR'def, hs_coe]

@@ -141,7 +141,7 @@ theorem ker_faceProjection (hG : IsFace Q G) : RingHom.ker (faceProjection k Q p
   · refine sup_le ?_ ?_
     · rw [Ideal.span_le]
       rintro _ rfl
-      rw [SetLike.mem_coe, RingHom.mem_ker, const_addMonoidAlgebra_eq_single, faceProjection_single, dite_eq_left (by simpa using G.zero_mem)]
+      rw [SetLike.mem_coe, RingHom.mem_ker, const_addMonoidAlgebra_eq_single, faceProjection_single, dite_eq_left (by simp)]
       simp
     · rw [monomialIdeal, Ideal.span_le]
       rintro _ ⟨q, ⟨_, hq⟩, rfl⟩

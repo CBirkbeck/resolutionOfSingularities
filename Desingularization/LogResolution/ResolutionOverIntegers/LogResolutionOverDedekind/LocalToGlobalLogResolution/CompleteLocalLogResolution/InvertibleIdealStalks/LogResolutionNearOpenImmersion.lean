@@ -101,9 +101,8 @@ theorem exists_affine_chart_span_singleton {Y : Scheme.{u}} (E : Y.IdealSheafDat
     exact IsLocalization.map_nonZeroDivisors_le (Submonoid.powers f) Γ(Y, Y.basicOpen f)
       (Submonoid.mem_map_of_mem (algebraMap Γ(Y, U0.1) Γ(Y, Y.basicOpen f)) hπ0)
   · rw [← E.map_ideal (Y.affineBasicOpen_le f), hE0, Ideal.map_span, Set.image_singleton]
-    try rfl
+    rfl
   · rw [← (dd j).map_ideal (hle j), hj j, Ideal.map_span, Set.image_singleton]
-    try rfl
 
 theorem exists_surjective_polynomialRing_vars_eq (κ : Type u) [Field κ] (m : ℕ) {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of (PowerSeriesRing κ m)))
     [LocallyOfFiniteType f] (U : Y.affineOpens) {c : ℕ} (h : Fin c → Γ(Y, U.1)) :

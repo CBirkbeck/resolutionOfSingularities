@@ -23,7 +23,7 @@ lemma activeDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → κ)
     · subst h
       have ha : VariableOccurs d α l := by by_contra hc; exact hxl₀ (hx0 _ hc)
       rw [ite_eq_left ha]
-      split_ifs <;> simp [reducedDegrees] <;> omega
+      split_ifs <;> simp [reducedDegrees]
     · have e1 : VariableOccurs (reducedDegrees d l₀) (reducedCoeffs p d α x l₀) l ↔ VariableOccurs d α l := by simp [VariableOccurs, reducedDegrees, reducedCoeffs, h]
       simp only [e1, reducedDegrees, ite_eq_right h, le_refl]
   · refine ⟨l₀, Finset.mem_univ _, ?_⟩

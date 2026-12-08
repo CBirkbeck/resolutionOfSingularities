@@ -103,7 +103,7 @@ theorem validBaseChange : OrderReductionFieldBaseChange.ValidBaseChange.{u} := b
   unfold Desingularization.LogResolution.CharZeroEmbeddedResolution.OrderReductionFieldBaseChange.ValidBaseChange
   intros
   apply MarkedIdealWithBoundary.isAdmissible_baseChange
-  all_goals assumption
+  assumption
 
 theorem orderAtBaseChangeEq : OrderReductionFieldBaseChange.OrderAtBaseChangeEq.{u} := by
   intro T L _ _ f hV y

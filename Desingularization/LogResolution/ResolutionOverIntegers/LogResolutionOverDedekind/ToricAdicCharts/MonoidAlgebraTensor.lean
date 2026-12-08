@@ -228,7 +228,6 @@ theorem hasMonomialDenominator_single (hq₀ : q₀ ∈ Q) (hD1 : ∀ a ∈ Q', 
   · simp only [Pi.add_apply, Pi.smul_apply, Fin.append_left, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply, Pi.natCast_apply]
     have e1 : (k1 : ℤ) = s + N := Int.toNat_of_nonneg hk1
     have e2 : (k2 : ℤ) = t + N := Int.toNat_of_nonneg hk2
-    push_cast
     rw [e1, e2]; ring
   · simp
 

@@ -20,14 +20,14 @@ theorem isUnitIn_one (R : Subalgebra Λ K) : IsUnitIn R (1 : K) :=
 
 theorem isUnitIn_pow {R : Subalgebra Λ K} {x : K} (hx : IsUnitIn R x) (n : ℕ) : IsUnitIn R (x ^ n) := by
   induction n with
-  | zero => simpa using isUnitIn_one R
+  | zero => simp
   | succ n ih => rw [pow_succ]; exact isUnitIn_mul ih hx
 
 theorem isUnitIn_prod {R : Subalgebra Λ K} {ι : Type*} (s : Finset ι) (g : ι → K) (h : ∀ i ∈ s, IsUnitIn R (g i)) :
     IsUnitIn R (∏ i ∈ s, g i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using isUnitIn_one R
+  | empty => simp
   | insert i s hi ih =>
     rw [Finset.prod_insert hi]
     exact isUnitIn_mul (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))

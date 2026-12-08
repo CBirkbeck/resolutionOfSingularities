@@ -136,7 +136,7 @@ theorem symm_inl_mem_extendedMonoid (a : Fin r₀ → ℤ) (ha : a ∈ Q'') : ((
 
 theorem symm_inr_single_mem_extendedMonoid (j : Fin f) : ((ψ.symm (0, Pi.single j 1) : D.wt.ker) : ExponentLattice D.r D.c) ∈ extendedMonoid D.Q D.c := by
   rw [hmem]
-  refine ⟨by simpa using Q''.zero_mem, fun l => ?_⟩
+  refine ⟨by simp, fun l => ?_⟩
   simp only [AddEquiv.apply_symm_apply]
   by_cases h : l = j
   · subst h; simp

@@ -101,15 +101,15 @@ theorem exists_mul_pow_mem_of_mem_sup_adjoin_div {Ω : Type u} [Field Ω] {κ : 
         refine ⟨k1 + k2, ?_⟩
         have : (z * y) * b ^ (k1 + k2) = (z * b ^ k1) * (y * b ^ k2) := by ring
         rw [this]; exact A.mul_mem h1 h2
-      one_mem' := ⟨0, by simpa using A.one_mem⟩
+      one_mem' := ⟨0, by simp⟩
       add_mem' := by
         rintro z y ⟨k1, h1⟩ ⟨k2, h2⟩
         refine ⟨k1 + k2, ?_⟩
         have : (z + y) * b ^ (k1 + k2) = z * b ^ k1 * b ^ k2 + y * b ^ k2 * b ^ k1 := by ring
         rw [this]
         exact A.add_mem (A.mul_mem h1 (A.pow_mem hb _)) (A.mul_mem h2 (A.pow_mem hb _))
-      zero_mem' := ⟨0, by simpa using A.zero_mem⟩
-      algebraMap_mem' := fun c => ⟨0, by simpa using A.algebraMap_mem c⟩ }
+      zero_mem' := ⟨0, by simp⟩
+      algebraMap_mem' := fun c => ⟨0, by simp⟩ }
   have hAP : A ≤ P := fun z hz => ⟨0, by simpa using hz⟩
   have hadj : Algebra.adjoin κ ((fun a => a / b) '' (s : Set l)) ≤ P := by
     refine Algebra.adjoin_le ?_

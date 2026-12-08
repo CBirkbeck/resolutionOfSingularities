@@ -269,7 +269,7 @@ theorem inseparableRootFreeAndDerivBound : InseparableRootFreeAndDerivBound.{u} 
   have hG'z : (derivative G).eval z = ∑ j : Fin p, ((j : ℕ) : Ω) * c j * z ^ ((j : ℕ) - 1) := by
     simp only [G, derivative_sum, derivative_C_mul_X_pow, eval_finsetSum, eval_mul, eval_C, eval_pow,
       eval_X]
-    refine Finset.sum_congr rfl (fun j _ => by push_cast; ring)
+    refine Finset.sum_congr rfl (fun j _ => by ring)
   rw [← hGz, ← hG'z]
   by_cases hG0 : G = 0
   · simp [hG0]

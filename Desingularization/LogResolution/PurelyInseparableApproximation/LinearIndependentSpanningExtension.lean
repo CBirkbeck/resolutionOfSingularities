@@ -42,12 +42,12 @@ theorem exists_extend_linearIndependentOver_spanning {r : ℕ} (h₀ : Fin r →
         refine Fin.lastCases hl (fun i => ?_) i
         exact hind (fun i => c i.castSucc) (fun i => hc _) h0' i
       · rcases Finset.mem_insert.1 hg' with rfl | hg'
-        · refine ⟨snoc 0 1, fun i => Fin.lastCases (by simpa using K'.one_mem)
-            (fun i => by simpa using K'.zero_mem) i, ?_⟩
+        · refine ⟨snoc 0 1, fun i => Fin.lastCases (by simp)
+            (fun i => by simp) i, ?_⟩
           rw [Fin.sum_univ_castSucc]
           simp
         · obtain ⟨c, hc, hce⟩ := hspan g' hg'
-          refine ⟨snoc c 0, fun i => Fin.lastCases (by simpa using K'.zero_mem)
+          refine ⟨snoc c 0, fun i => Fin.lastCases (by simp)
             (fun i => by simpa using hc i) i, ?_⟩
           rw [Fin.sum_univ_castSucc]
           simp [hce]

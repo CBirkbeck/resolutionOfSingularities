@@ -77,8 +77,6 @@ noncomputable def derivationOfExpansion {σ : Type} (τ : K →ₐ[(⊥ : Subfie
     rw [map_smul]
     first
       | rfl
-      | exact MvPowerSeries.coeff_smul _ _ _
-      | (rw [Algebra.smul_def, Algebra.smul_def, MvPowerSeries.algebraMap_apply]; simp [MvPowerSeries.coeff_C_mul])
   map_one_eq_zero' := by
     classical
     simp [coeff_one]

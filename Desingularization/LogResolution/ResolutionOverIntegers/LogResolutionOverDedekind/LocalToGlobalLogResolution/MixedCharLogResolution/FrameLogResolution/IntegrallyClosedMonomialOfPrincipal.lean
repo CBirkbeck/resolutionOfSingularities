@@ -33,7 +33,6 @@ theorem integrallyClosedMonomialOfPrincipal_of_monomialExpansion (hE : MonomialE
       exact valuativeCriterionIntegralClosure p K V J₀ J hVv hJ₀ hJ R hR f hfR hf
   first
     | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsMonomialAt Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsMonomialIdealAt at hpush ⊢)
-    | (unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsMonomialAt IsMonomialIdealAt at hpush ⊢)
   rw [heq]
   exact hpush
 

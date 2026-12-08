@@ -71,7 +71,7 @@ theorem inv_mem_piece_neg (l : Fin n → ℤ) (x : FractionRing D) (hx : x ∈ p
   obtain ⟨m, a, b, ha, hb, hb0, rfl⟩ := hx
   by_cases ha0 : a = 0
   · subst ha0
-    simpa using (_root_.Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.GradedChartRing.piece 𝒟 (-l)).zero_mem
+    simp
   · exact ⟨l + m, b, a, mem_of_mem_of_eq 𝒟 hb (by abel), ha, ha0, by rw [inv_div]⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.GradedChartRing
