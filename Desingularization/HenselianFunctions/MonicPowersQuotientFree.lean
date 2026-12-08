@@ -112,11 +112,11 @@ theorem linearIndependent_of_hasLeadingMonomial (b : (Fin e →₀ ℕ) → MvPo
     rw [Finsupp.linearCombination_apply, Finsupp.sum, coeff_sum, Finset.sum_eq_single K]
     · have := hb K K le_rfl
       rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_left rfl, sub_eq_zero] at this
-      simp [AddMonoidAlgebra.coeff_smul_apply, this]
+      simp [this]
     · intro d hd hdK
       have := hb d K (hmax d hd)
       rw [AddMonoidAlgebra.coeff_sub_apply, coeff_monomial, ite_eq_right hdK, sub_zero] at this
-      simp [AddMonoidAlgebra.coeff_smul_apply, this]
+      simp [this]
     · intro h; exact absurd hK h
   rw [hl] at hc
   exact (Finsupp.mem_support_iff.mp hK) (by simpa using hc.symm)

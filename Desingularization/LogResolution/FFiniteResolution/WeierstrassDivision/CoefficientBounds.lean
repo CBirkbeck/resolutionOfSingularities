@@ -1171,7 +1171,7 @@ lemma hasSum_sub_succ_of_tendsto_zero {d : ℕ → Ω} (hd : Tendsto d atTop (�
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_smul (c : Ω) (p : MvPolynomial (Fin e) Ω) :
     ((c • p : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) = c • (p : MvPowerSeries (Fin e) Ω) := by
-  ext m; simp [MvPolynomial.coeff_coe, AddMonoidAlgebra.coeff_smul_apply]
+  ext m; simp [MvPolynomial.coeff_coe]
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] in
 lemma mvPolynomial_coe_sum {ι : Type*} (t : Finset ι) (f : ι → MvPolynomial (Fin e) Ω) :
