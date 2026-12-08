@@ -14,7 +14,7 @@ variable (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (Cc : Or
 variable {A B : LocalizedFrame k} {i : A.K →ₐ[k] B.K} {T : B.K} {N ν : ℕ} {I a b : IdealSheaf k A.K}
 include L Fm Cc h4
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] h4 in
 theorem isPrincipalAtCenter_frame_of_isExtension (M : RoundMember A B i T N ν I a b) {σ σ' : IdealSheaf k B.K} (hσ : M.c₁.IsStableIdeal M.C.X σ)
     (ext : IsExtension A B i T M.s₂ M.aG M.bG (mulIdeal I (powIdeal M.s M.d)) M.cG (ν + 1) M.C M.c₀ σ σ')
     {u : B.Point} (hCt : u ∈ M.C.tube M.C.X) {J' : IdealSheaf k B.K} (hJ : ∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space J') z) :
@@ -28,7 +28,7 @@ theorem isPrincipalAtCenter_frame_of_isExtension (M : RoundMember A B i T N ν I
   obtain ⟨g, hg⟩ := Cc.cn.pr_up hloc.st.1 ext.1.1 (hloc.op.1 hz) hRB.1 hd (hJ z hz)
   exact ⟨R, hR, g, hp.trans hg⟩
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem roundMember_isPrincipalAt_pullback_left (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space (pullbackIdeal i A.space a)) z) ∧ M.c₁.IsStableIdeal M.C.X (pullback B.space (pullbackIdeal i A.space a)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
@@ -37,7 +37,7 @@ theorem roundMember_isPrincipalAt_pullback_left (M : RoundMember A B i T N ν I 
     RT.2.2.2.2.2.1 a ha.1 (fun y hy => ((Cc.cn.pr_mul M.hs₂.1 ha.1 hb.1 (M.rad.op.1 hy)).1 (M.prV y hy).1).1)
   exact ⟨hP, RT.2.2.2.1 _ (CF.2.2.2.1 a ha) hP⟩
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem roundMember_isPrincipalAt_pullback_right (M : RoundMember A B i T N ν I a b) (hcube : IsCubeOneVariable A B i T N) (ha : A.IsStable a) (hb : A.IsStable b) :
     (∀ z ∈ M.C.X, IsPrincipalAt (pullback B.space (pullbackIdeal i A.space b)) z) ∧ M.c₁.IsStableIdeal M.C.X (pullback B.space (pullbackIdeal i A.space b)) := by
   have CF := Fm.cubeProperties A B i Unit (fun _ => T) (fun _ => N) hcube
@@ -86,8 +86,8 @@ theorem roundMember_isEquivalentAt_extendedIdeal_of_le (M0 Ml : RoundMember A B 
   have psi : Ml.roundFrame.logIdealNorm (pullback B.space (pullbackIdeal i A.space a)) u - Ml.roundFrame.logIdealNorm (pullback B.space (pullbackIdeal i A.space b)) u = A.logIdealNorm a w' - A.logIdealNorm b w' := by
     show Real.log (idealNorm Ml.C.X _ u) - Real.log (idealNorm Ml.C.X _ u) = _
     rw [nA, nB]
-  obtain ⟨hPa, hSa⟩ := roundMember_isPrincipalAt_pullback_left L Fm Cc h4 Ml hcube ha hb
-  obtain ⟨hPb, hSb⟩ := roundMember_isPrincipalAt_pullback_right L Fm Cc h4 Ml hcube ha hb
+  obtain ⟨hPa, hSa⟩ := roundMember_isPrincipalAt_pullback_left Fm Cc h4 Ml hcube ha hb
+  obtain ⟨hPb, hSb⟩ := roundMember_isPrincipalAt_pullback_right Fm Cc h4 Ml hcube ha hb
   have key : A.logIdealNorm a w' - A.logIdealNorm b w' ≤ x →
       (A.IsDominatedAt M0.s a w' ∧ A.IsDominatedAt M0.s b w' ∧ maxDerivNorm A.F M0.s I (ν + 1) w' = ballSup A.F M0.s I 1 w') ∧
       u.v T = gammaRadius A M0.s₂ I (ν + 1) w' ∧ IsLogRegularAtCenter M0.C M0.σ u ∧ IsLogRegularAtCenter Ml.C τ u ∧ IsLogRegularAtCenter B.F τ' u ∧
@@ -106,8 +106,8 @@ theorem roundMember_isEquivalentAt_extendedIdeal_of_le (M0 Ml : RoundMember A B 
     have gτ' : IsLogRegularAtCenter B.F τ' u := (isLogRegularAtCenter_congr cB).2 (E0.2.1.1 hg0)
     have gτ : IsLogRegularAtCenter Ml.C τ u := Eτ.2.1.2 gτ'
     exact ⟨hO0, hv0, hg0, gτ, gτ', cB,
-      Cc.cn.pr_see Ml.round.pp hτ.1 hSa.1 hCtl gτ (isPrincipalAtCenter_frame_of_isExtension L Fm Cc h4 Ml hτ extτ hCtl hPa),
-      Cc.cn.pr_see Ml.round.pp hτ.1 hSb.1 hCtl gτ (isPrincipalAtCenter_frame_of_isExtension L Fm Cc h4 Ml hτ extτ hCtl hPb)⟩
+      Cc.cn.pr_see Ml.round.pp hτ.1 hSa.1 hCtl gτ (isPrincipalAtCenter_frame_of_isExtension L Fm Cc Ml hτ extτ hCtl hPa),
+      Cc.cn.pr_see Ml.round.pp hτ.1 hSb.1 hCtl gτ (isPrincipalAtCenter_frame_of_isExtension L Fm Cc Ml hτ extτ hCtl hPb)⟩
   have hgl : IsLogRegularAtCenter Ml.C Ml.σ u := by
     by_cases hle : A.logIdealNorm a w' - A.logIdealNorm b w' ≤ x
     · obtain ⟨-, -, -, gτ, -, -, pa, pb⟩ := key hle

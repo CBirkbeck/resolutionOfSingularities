@@ -45,7 +45,7 @@ theorem isDeckTransformation_baseChange_and_sameFiberNorm_iff (hA : HasAnalyticF
   have h0D : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (0 : Fin j → Q) := fun m => by simp
   refine ⟨fun δ' => ⟨fun hδ' => ?_, ?_⟩,
     fun a a' => ⟨fun hs => ⟨hs.1.1, exists_isDeckTransformation_of_sameFiberNorm hontoQ hHom' hG' hE' hs⟩, ?_⟩⟩
-  · obtain ⟨y, hzy, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hsph hontoQ hac hFZ hJ
+  · obtain ⟨y, hzy, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hac hFZ hJ
       (sameFiberNorm_of_isDeckTransformation hontoQ hA' hδ' h0D)
     obtain ⟨δ₀, hδ₀, hc, hβ, hs⟩ := hE y hy
     have hd := isDeckTransformation_of_sameFiberNorm honto hδ₀ hβ hs

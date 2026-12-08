@@ -13,6 +13,7 @@ variable (hb : LocalizationAxioms k) (hG : GradingProperties k) (ht : Transcende
   (hL : ∀ a w, Desingularization.LogRegularModels.IsUnitIn R' a → HasPowerWeight i μ w a → ∃ n : ℤ, w = n * lam)
 include hb hG ht htop hinv hR hp hpU hν hνw hL
 
+omit hG htop in
 theorem exists_pow_mul_sub_mem_nonUnits_of_hasPowerWeight {c : K'} (hcE : c ∈ E) {m : ℤ} (hcw : HasPowerWeight i μ m c) :
     ∃ N₀ : ℕ, ∀ N ≥ N₀, ∃ x' ∈ Algebra.adjoin k (i '' (R'.comap i : Set K) ∪ {ν}),
       ν ^ N * c - x' ∈ Desingularization.LogRegularModels.nonUnits (localizationMaxHomogeneousSubideal ht hinv p) := by
@@ -53,7 +54,7 @@ theorem exists_pow_mul_sub_mem_nonUnits {x : K'} (hx : x ∈ E) :
   induction s using Finset.induction_on with
   | empty => exact ⟨0, fun N _ => ⟨0, Subalgebra.zero_mem _, by simpa using zero_mem_nonUnits _⟩⟩
   | insert a s ha ih =>
-    obtain ⟨N₁, h₁⟩ := exists_pow_mul_sub_mem_nonUnits_of_hasPowerWeight hb hG ht htop hinv hR hp hpU hν hνw hL (hcc a).2
+    obtain ⟨N₁, h₁⟩ := exists_pow_mul_sub_mem_nonUnits_of_hasPowerWeight hb ht hinv hR hp hpU hν hνw hL (hcc a).2
       ((mem_muGrading_component_iff i ht htop a _).1 (hcc a).1)
     obtain ⟨N₂, h₂⟩ := ih
     refine ⟨max N₁ N₂, fun N hN => ?_⟩

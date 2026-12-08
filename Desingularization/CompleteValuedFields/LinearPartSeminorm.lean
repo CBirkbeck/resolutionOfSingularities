@@ -18,7 +18,7 @@ noncomputable def linearPartSeminorm (y : Fin n → P) : ℝ := sInf (linearPart
 variable (hX : HasUnitCostCoordinatePresentation v Θ) (hp : 2 ≤ p)
 include hX hp
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma linearPartCosts_nonempty (y : Fin n → P) : (linearPartCosts v Θ p y).Nonempty := by
   classical
   refine ⟨_, truncCostBound_nonneg 1 (∑ l, y l • X l), ∑ l, y l • X l, hasBoxPresentationLE_truncCostBound hX 1 _, ?_, fun l => ?_⟩
@@ -41,20 +41,21 @@ lemma linearPartSeminorm_le {y : Fin n → P} {c : ℝ} (h : c ∈ linearPartCos
   csInf_le (bddBelow_linearPartCosts y) h
 
 omit [IsUltrametricDist P] in
-lemma linearPartSeminorm_nonneg (y : Fin n → P) : 0 ≤ linearPartSeminorm v Θ p y := le_csInf (linearPartCosts_nonempty hX hp y) fun _ hc => hc.1
+lemma linearPartSeminorm_nonneg (y : Fin n → P) : 0 ≤ linearPartSeminorm v Θ p y := le_csInf (linearPartCosts_nonempty hX y) fun _ hc => hc.1
 
 omit [IsUltrametricDist P] in
 lemma mem_linearPartCosts_of_linearPartSeminorm_lt {y : Fin n → P} {c : ℝ} (h : linearPartSeminorm v Θ p y < c) : c ∈ linearPartCosts v Θ p y := by
-  obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX hp y) h
+  obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX y) h
   exact ⟨h0.trans hlt.le, f, hf.mono hlt.le, hf0, hf1⟩
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hX hp in
 lemma linearPartSeminorm_le_of_forall_lt {y : Fin n → P} {a : ℝ} (_ : 0 ≤ a) (h : ∀ c, a < c → c ∈ linearPartCosts v Θ p y) :
     linearPartSeminorm v Θ p y ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => linearPartSeminorm_le (h c hc)
 
+omit [IsUltrametricDist P] in
 lemma linearPartSeminorm_smul_le (b : P) (y : Fin n → P) : linearPartSeminorm v Θ p (b • y) ≤ ‖b‖ * linearPartSeminorm v Θ p y := by
-  refine linearPartSeminorm_le_of_forall_lt hX hp (by have := linearPartSeminorm_nonneg hX hp y; positivity) fun c hc => ?_
+  refine linearPartSeminorm_le_of_forall_lt (by have := linearPartSeminorm_nonneg hX hp y; positivity) fun c hc => ?_
   rcases eq_or_ne b 0 with rfl | hb
   · refine ⟨(by rw [norm_zero, zero_mul] at hc; exact hc.le), 0, HasBoxPresentationLE.zero 1 c, by simp,
       fun l => by simp⟩
@@ -67,7 +68,7 @@ lemma linearPartSeminorm_smul_le (b : P) (y : Fin n → P) : linearPartSeminorm 
   rwa [mul_div_cancel₀ _ hb'.ne'] at this
 
 lemma isUltrametricSeminorm_linearPartSeminorm : IsUltrametricSeminorm (P := P) (linearPartSeminorm v Θ p) where
-  add y z := linearPartSeminorm_le_of_forall_lt hX hp (le_max_of_le_left (linearPartSeminorm_nonneg hX hp y)) fun c hc => by
+  add y z := linearPartSeminorm_le_of_forall_lt (le_max_of_le_left (linearPartSeminorm_nonneg hX hp y)) fun c hc => by
     obtain ⟨h0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt (le_max_left _ _) hc)
     obtain ⟨-, g, hg, hg0, hg1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt (le_max_right _ _) hc)
     exact ⟨h0, f + g, hf.add hg, by simp [hf0, hg0], fun l => by simp [hf1, hg1]⟩
@@ -83,7 +84,7 @@ lemma isUltrametricSeminorm_linearPartSeminorm : IsUltrametricSeminorm (P := P) 
 lemma norm_le_mul_linearPartSeminorm {C : ℝ} (hC : 0 < C) (hΘb : ∀ g I, ‖coeff I (Θ g)‖ ≤ C ^ I.degree * v g)
     (y : Fin n → P) (l : Fin n) : ‖y l‖ ≤ C * linearPartSeminorm v Θ p y := by
   rw [← div_le_iff₀' hC]
-  refine le_csInf (linearPartCosts_nonempty hX hp y) fun c ⟨hc0, f, ⟨r, h, a, hcost, he⟩, _, hf1⟩ => ?_
+  refine le_csInf (linearPartCosts_nonempty hX y) fun c ⟨hc0, f, ⟨r, h, a, hcost, he⟩, _, hf1⟩ => ?_
   rw [div_le_iff₀' hC, ← hf1 l, he _ (isInBox_one_single hp l), map_sum]
   refine norm_sum_le_of_forall_norm_le _ _ (by positivity) fun s _ => ?_
   rw [coeff_smul, norm_mul]

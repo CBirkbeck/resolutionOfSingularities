@@ -9,6 +9,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit hpf in
 theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x)
     {E : IntermediateField k Ω} (hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootsOfTerms κ₀ p x, w (a - t) < w a)
     (hkE : separableClosureRestrictScalars κ₀ ≤ E) (hnat : ∀ n : ℕ, w (n : Ω) ≤ 1) :

@@ -518,6 +518,7 @@ theorem norm_coeff_map_taylorMap_le_one (c : κ) (d : Fin e0 ⊕ Fin e'' →₀ 
 variable {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' < 1) (hze : ∀ b l, ‖ze b l‖ ≤ ρ')
 include hρ0 hρ1 hze
 
+omit hρ0 in
 theorem norm_coeff_groundTaylorHomOfNormLt_le_one (c : κ) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
     ‖coeff I (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c)‖ ≤ 1 := by
   have hw : ∀ i : Fin m ⊕ Fin M1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) i := fun _ => zero_le_one
@@ -527,6 +528,7 @@ theorem norm_coeff_groundTaylorHomOfNormLt_le_one (c : κ) (I : Fin m ⊕ Fin M1
   rw [weight_const_one, mul_one, one_pow] at h
   rw [groundTaylorHomOfNormLt_apply]; exact h
 
+omit hρ0 hρ1 in
 private lemma weighted_norm_coeff_groundTaylorHomOfNormLt_le (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (c : κ) (I : Fin m ⊕ Fin M1 →₀ ℕ) :
     ‖coeff I (groundTaylorHomOfNormLt s0 ss pbst al hal m_pos ssIdx ze hpt c)‖ *
         monomialWeight (Sum.elim (fun _ : Fin m => R) (fun _ : Fin M1 => ε)) I ≤
@@ -562,7 +564,7 @@ theorem exists_weighted_norm_groundTaylorHomOfNormLt_sub_C_le (R ε : ℝ) (hR :
     exact (norm_recentredGroundHom_sub_le s0 ss pbst al hal m_pos ze hpt hρ0 hρ1.le (norm_recentringPoint_le e0 m_pos hρ0 hze) c).trans
       (le_max_left _ _)
   · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
-    rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+    rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hze R ε hR hε c I with h | h
     · refine h.trans ((pow_le_of_le_one hθ0 hθ1.le ?_).trans (le_max_right _ _))
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)
     · exact absurd h (not_lt.2 hθ1.le)
@@ -576,7 +578,7 @@ theorem memWeightedTate_groundTaylorHomOfNormLt (R ε : ℝ) (hR : 1 ≤ R) (hε
   refine (Finsupp.finite_of_degree_le n).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq] at hI ⊢
   rw [mul_assoc, ← weight_sumElim_const] at hI
-  rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+  rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hze R ε hR hε c I with h | h
   · by_contra hlt
     rw [not_le] at hlt
     have h1 : θ ^ I.degree ≤ θ ^ n :=
@@ -609,7 +611,7 @@ theorem groundTaylorHom_movingBasis (Bm : Matrix (Fin m) (Fin m) E) (htri : ∀ 
   exact groundTaylorHomOfNormLt_movingBasis s0 ss pbst al hal m_pos ssIdx ze _ b
 
 theorem norm_groundTaylorHom_apply_le_one : ∀ c I, ‖groundTaylorHom s0 ss pbst m_pos ssIdx al hal ze hρ0 hρ1 hze c I‖ ≤ 1 :=
-  fun c I => norm_coeff_groundTaylorHomOfNormLt_le_one s0 ss pbst al hal m_pos ssIdx ze _ hρ0 hρ1 hze c I
+  fun c I => norm_coeff_groundTaylorHomOfNormLt_le_one s0 ss pbst al hal m_pos ssIdx ze _ hρ1 hze c I
 
 theorem exists_weighted_norm_groundTaylorHom_sub_C_le : ∀ R ε : ℝ, 1 ≤ R → 0 ≤ ε → ε < 1 → ρ' * R < 1 → ∃ r : ℝ, r < 1 ∧
     ∀ c (I : Fin m ⊕ Fin M1 →₀ ℕ),

@@ -62,6 +62,7 @@ theorem mem_span_face_of_nsmul_mem (x : Fin r → ℤ) (n : ℕ) (hn : 0 < n)
   rw [hxe]
   exact Submodule.sub_mem _ (Submodule.subset_span hxbF) (Submodule.subset_span hb)
 
+omit hQ in
 theorem mem_face_of_mem_span_face (q : Fin r → ℤ) (hq : q ∈ Q)
     (hG : q ∈ Submodule.span ℤ (Fc : Set (Fin r → ℤ))) : q ∈ Fc := by
   obtain ⟨a, ha, b, hb, rfl⟩ := (mem_span_iff_exists_sub Fc _).1 hG
@@ -179,7 +180,7 @@ variable {Q : AddSubmonoid (Fin r → ℤ)} (hQ : IsToric Q) {Fc : AddSubmonoid 
 include hQ hFQ hface hpσ hker
 
 theorem projection_eq_zero_iff_mem_face (q : Fin r → ℤ) (hq : q ∈ Q) : pb q = 0 ↔ q ∈ Fc :=
-  ⟨fun h => mem_face_of_mem_span_face hQ hFQ hface q hq ((hker q).1 h),
+  ⟨fun h => mem_face_of_mem_span_face hFQ hface q hq ((hker q).1 h),
     fun h => (hker q).2 (Submodule.subset_span h)⟩
 
 theorem isToric_map_projection : IsToric (Q.map pb) := by

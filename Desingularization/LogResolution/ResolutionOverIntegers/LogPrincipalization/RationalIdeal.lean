@@ -36,12 +36,13 @@ theorem logNorm_rationalIdealOne (w : NormSphere F) : logNorm (rationalIdealOne 
   show Real.log (idealNorm F.X unitIdeal w.1) / ((1 : ℕ) : ℝ) = 0
   rw [idealNorm_unitIdeal hP hM]; simp
 
+omit hP in
 theorem logNorm_boundaryRationalIdeal (w : NormSphere F) : logNorm (boundaryRationalIdeal hM) w = -1 := by
   show Real.log (idealNorm F.X F.π w.1) / ((1 : ℕ) : ℝ) = -1
   rw [w.2.2]; simp
 
 theorem logNorm_nonpos (a : RationalIdeal F) (w : NormSphere F) : logNorm a w ≤ 0 := by
-  obtain ⟨h0, h1⟩ := idealNorm_nonneg_and_le_one hP hM a.hJ w
+  obtain ⟨h0, h1⟩ := idealNorm_nonneg_and_le_one hP a.hJ w
   exact div_nonpos_iff.2 (Or.inr ⟨Real.log_nonpos h0 h1, Nat.cast_nonneg _⟩)
 
 theorem logNorm_rationalIdealMul (a b : RationalIdeal F) (w : NormSphere F) : logNorm (rationalIdealMul hM a b) w = logNorm a w + logNorm b w := by
@@ -49,7 +50,7 @@ theorem logNorm_rationalIdealMul (a b : RationalIdeal F) (w : NormSphere F) : lo
     Real.log (idealNorm F.X a.J w.1) / a.D + Real.log (idealNorm F.X b.J w.1) / b.D
   have ha := idealNorm_pos_of_isAdmissibleIdeal hM a.hJ w
   have hb := idealNorm_pos_of_isAdmissibleIdeal hM b.hJ w
-  rw [idealNorm_idealMul hP hM ((isAdmissibleIdeal_mul_add_pow hM a.hJ a.hJ).2.2 b.D) ((isAdmissibleIdeal_mul_add_pow hM b.hJ b.hJ).2.2 a.D),
+  rw [idealNorm_idealMul hP ((isAdmissibleIdeal_mul_add_pow hM a.hJ a.hJ).2.2 b.D) ((isAdmissibleIdeal_mul_add_pow hM b.hJ b.hJ).2.2 a.D),
     idealNorm_idealPow hP hM a.hJ, idealNorm_idealPow hP hM b.hJ,
     Real.log_mul (pow_ne_zero _ ha.ne') (pow_ne_zero _ hb.ne'), Real.log_pow, Real.log_pow]
   have := denom_ne_zero a; have := denom_ne_zero b
@@ -61,7 +62,7 @@ theorem logNorm_rationalIdealSup (a b : RationalIdeal F) (w : NormSphere F) : lo
     max (Real.log (idealNorm F.X a.J w.1) / a.D) (Real.log (idealNorm F.X b.J w.1) / b.D)
   have ha := idealNorm_pos_of_isAdmissibleIdeal hM a.hJ w
   have hb := idealNorm_pos_of_isAdmissibleIdeal hM b.hJ w
-  rw [idealNorm_idealAdd hP hM ((isAdmissibleIdeal_mul_add_pow hM a.hJ a.hJ).2.2 b.D) ((isAdmissibleIdeal_mul_add_pow hM b.hJ b.hJ).2.2 a.D),
+  rw [idealNorm_idealAdd hP ((isAdmissibleIdeal_mul_add_pow hM a.hJ a.hJ).2.2 b.D) ((isAdmissibleIdeal_mul_add_pow hM b.hJ b.hJ).2.2 a.D),
     idealNorm_idealPow hP hM a.hJ, idealNorm_idealPow hP hM b.hJ]
   generalize idealNorm F.X a.J w.1 = x at ha ⊢
   generalize idealNorm F.X b.J w.1 = y at hb ⊢

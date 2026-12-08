@@ -664,7 +664,7 @@ lemma pow_le_weight_finToFinsupp (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (
         rw [one_mul]; exact pow_le_pow_of_le_one hε.le hε1.le hb
     _ ≤ _ := mul_le_mul_of_nonneg_right (one_le_pow₀ hR) (by positivity)
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma norm_coeff_pBasisCoeffSeries_mul_weight_pow_le (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (G : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E)
     (S : Fin F.m ⊕ Fin F.M1 → Fin p) (I0 : Fin F.j → Fin p) (N : Fin F.m ⊕ Fin F.M1 →₀ ℕ) :
     (‖coeff N (pBasisCoeffSeries F.opb G I0 S)‖ * weight R ε N) ^ p * ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤

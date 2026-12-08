@@ -68,7 +68,7 @@ theorem exists_localSeminorm_point_eq_localizationAt : ∃ w : LocalSeminorm k K
 variable {w : LocalSeminorm k K} (hR : R ≤ w.R) (hw : ∀ a : R, w.v a = untiltRingNorm V ξ (ev a))
 include hR hw
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] hR in
 theorem toFun_ne_zero_of_eval_ne_zero {b : R} (hb : ev b ≠ 0) : w.v b ≠ 0 := by
   rw [hw]; exact_mod_cast fun h => hb ((untiltRingNorm_eq_zero_iff V hξ _).1 h)
 
@@ -76,7 +76,7 @@ omit [FaithfulSMul k K] in
 theorem localizationAt_le_point : localizationAt R (RingHom.ker ev) ≤ w.R := fun x hx => by
   obtain ⟨a, b, hb, rfl⟩ := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).1 hx
   have hu : IsUnitIn w.R b := by
-    by_contra h; exact toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb ((w.supp _ (hR b.2)).2 h)
+    by_contra h; exact toFun_ne_zero_of_eval_ne_zero V hξ ev hw hb ((w.supp _ (hR b.2)).2 h)
   rw [div_eq_mul_inv]; exact w.R.mul_mem (hR a.2) hu.2.2
 
 omit [FaithfulSMul k K] in
@@ -88,14 +88,14 @@ omit [FaithfulSMul k K] in
 theorem toFun_eq_of_mem_localizationAt {w' : LocalSeminorm k K} (hR' : R ≤ w'.R) (hw' : ∀ a : R, w'.v a = untiltRingNorm V ξ (ev a)) {x : K}
     (hx : x ∈ localizationAt R (RingHom.ker ev)) : w.v x = w'.v x := by
   obtain ⟨a, b, hb, e⟩ := exists_mul_eq_of_mem_localizationAt V hξ ev hx
-  have h0 : (untiltRingNorm V ξ (ev b) : ℝ) ≠ 0 := hw b ▸ toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb
+  have h0 : (untiltRingNorm V ξ (ev b) : ℝ) ≠ 0 := hw b ▸ toFun_ne_zero_of_eval_ne_zero V hξ ev hw hb
   exact mul_right_cancel₀ h0 ((toFun_mul_untiltRingNorm_eq V hξ ev hR hw hx e).trans (toFun_mul_untiltRingNorm_eq V hξ ev hR' hw' hx e).symm)
 
 omit [FaithfulSMul k K] in
 theorem toFun_eq_untiltRingNorm_extension {B : Subalgebra k K} (hB : R ≤ B) (η : B →+* UntiltRing V ξ) (hη : ∀ (a : R) h, η ⟨a, h⟩ = ev a) (x : B)
     (hx : (x : K) ∈ localizationAt R (RingHom.ker ev)) : w.v x = untiltRingNorm V ξ (η x) := by
   obtain ⟨a, b, hb, e⟩ := exists_mul_eq_of_mem_localizationAt V hξ ev hx
-  have h0 : (untiltRingNorm V ξ (ev b) : ℝ) ≠ 0 := hw b ▸ toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb
+  have h0 : (untiltRingNorm V ξ (ev b) : ℝ) ≠ 0 := hw b ▸ toFun_ne_zero_of_eval_ne_zero V hξ ev hw hb
   refine mul_right_cancel₀ h0 ((toFun_mul_untiltRingNorm_eq V hξ ev hR hw hx e).trans ?_)
   rw [← NNReal.coe_mul, ← hη b (hB b.2), ← hη a (hB a.2), ← untiltRingNorm_mul V hξ, ← map_mul]
   congr 3; exact Subtype.ext e.symm
@@ -106,7 +106,7 @@ theorem isUnitIn_of_toFun_ne_zero {x : K} (hx : x ∈ localizationAt R (RingHom.
   have ha : a ∉ RingHom.ker ev := fun h0 => by
     have := toFun_mul_untiltRingNorm_eq V hξ ev hR hw hx e
     rw [show ev a = 0 from h0, (untiltRingNorm_eq_zero_iff V hξ 0).2 rfl, ← hw] at this
-    exact mul_ne_zero h (toFun_ne_zero_of_eval_ne_zero V hξ ev hR hw hb) this
+    exact mul_ne_zero h (toFun_ne_zero_of_eval_ne_zero V hξ ev hw hb) this
   have hx0 : x ≠ 0 := fun h => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.coe_ne_zero_of_not_mem ha (by rw [← e, h, zero_mul])
   refine ⟨hx, hx0, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.mem_localizationAt (ker_isPrime V hξ ev)).2 ⟨b, a, ha, ?_⟩⟩
   rw [← e]; have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartQuotientLift.coe_ne_zero_of_not_mem (q := RingHom.ker ev) hb; field_simp

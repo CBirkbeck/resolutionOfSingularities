@@ -56,17 +56,17 @@ theorem isStable_of_mem_principalizedIdeals (ht : A.IsStable t) (hW₁ : A.IsSta
     · exact isStable_powDivIdeal hC A hD _ _
   · exact isStable_pairIdeal hC A d ht hW₁ hD _ _ _
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem weightedPowIdeal_mem_principalizedIdeals (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : weightedPowIdeal t W₁ d ν.factorial n ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem powDivIdeal_mem_principalizedIdeals (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powDivIdeal D ν.factorial n ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] hC in
 theorem pairIdeal_mem_principalizedIdeals (ν : ℕ) {n m : ℕ} (hn : n ≤ ν) (hm : m ≤ ν) :
     crossSumIdeal t W₁ D d ν.factorial n m ∈ principalizedIdeals t W₁ J D d ν := by
   simp only [principalizedIdeals, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range, List.mem_map]

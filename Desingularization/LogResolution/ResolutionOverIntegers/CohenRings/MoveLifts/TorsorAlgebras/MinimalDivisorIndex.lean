@@ -32,6 +32,7 @@ include hPr
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.coordDvd_symm {l i : Fin r} (h : CoordDvd AA X hX l i) : CoordDvd AA X hX i l :=
   dvd_of_prime_dvd_prime (hPr l) (hPr i) h
 
+omit hPr in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.coordDvd_trans {a b c : Fin r} (h1 : CoordDvd AA X hX a b) (h2 : CoordDvd AA X hX b c) : CoordDvd AA X hX a c :=
   dvd_trans h1 h2
 
@@ -42,7 +43,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.MonomialPullback.isMinimalDivisorIndex_minDivisorIndex (i : Fin r) : IsMinimalDivisorIndex AA X hX (minDivisorIndex AA X hX i) := by
   classical
   intro l hl hd
-  have hli : CoordDvd AA X hX l i := coordDvd_trans hPr hd (coordDvd_minDivisorIndex hPr i)
+  have hli : CoordDvd AA X hX l i := coordDvd_trans hd (coordDvd_minDivisorIndex hPr i)
   unfold minDivisorIndex at hl
   exact WellFounded.not_lt_min _ {l | CoordDvd AA X hX l i} hli hl
 

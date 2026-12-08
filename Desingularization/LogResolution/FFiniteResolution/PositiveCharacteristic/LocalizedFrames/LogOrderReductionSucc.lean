@@ -84,16 +84,16 @@ theorem pointwiseLogOrderReductionSucc_of_rounds_and_slices (L : CommutativeAlge
   obtain ⟨r₀, r, hsl₀, hslr⟩ := h2 A B i T N ((ν + 1).factorial) n aG₀ bG₀ tp₀ aG bG tp hcube (Nat.factorial_pos _)
     rad₀.st.2.2.1 rad₀.st.2.2.2.1 htp₀ (fun l => ⟨(radl l).st.2.2.1, (radl l).st.2.2.2.1, htp l⟩)
   refine ⟨r₀, r, hsl₀.1, fun l => (hslr l).1.1, fun w hw => ⟨fun hO0 => ?_, fun l hOl hyp => ?_⟩⟩
-  · obtain ⟨hV, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm C h4 M0 hI ha hb hw hO0
-    obtain ⟨u, hub, hr, hv⟩ := roundMember_exists_isRestriction L Fm C h4 M0 hcube hw hV
+  · obtain ⟨hV, -⟩ := roundMember_isEquivalentAt_refinedIdeal C M0 hI ha hb hw hO0
+    obtain ⟨u, hub, hr, hv⟩ := roundMember_exists_isRestriction Fm M0 hcube hw hV
     obtain ⟨hBL, hCt, hCL, -, H⟩ := roundMember_mem_normalizedTube_of_isRestriction L Fm C h4 M0 hcube hI ha hb hw hO0 hub hr hv
     have hg : IsLogRegularAtCenter C₀ σ0 u := (C.see.ops M0.roundFrame σ0 M0.roundFrame.oneIdeal M0.roundFrame.oneIdeal hσ0.1 (C.see.st M0.roundFrame).1.1
       (C.see.st M0.roundFrame).1.1 u hCt).2.2.2.1.1 (erp0 u hCL)
     obtain ⟨-, hsa, hsb, hord, -⟩ := H hg
     have hOut := (hIH u hBL).1 ⟨hsa, hsb, hord⟩
     exact (roundMember_isWallSeen_of_isSlice L Fm C h4 M0 hcube hI ha hb hw hO0 hub hr hv hg htp₀ hOut hsl₀).2
-  · obtain ⟨hV, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm C h4 (Ml l) hI ha hb hw hOl
-    obtain ⟨u, hub, hr, hv⟩ := roundMember_exists_isRestriction L Fm C h4 (Ml l) hcube hw hV
+  · obtain ⟨hV, -⟩ := roundMember_isEquivalentAt_refinedIdeal C (Ml l) hI ha hb hw hOl
+    obtain ⟨u, hub, hr, hv⟩ := roundMember_exists_isRestriction Fm (Ml l) hcube hw hV
     obtain ⟨hgl, heqv⟩ := roundMember_isEquivalentAt_extendedIdeal_of_le L Fm C h4 h7 M0 (Ml l) hcube hI ha hb hs1₀ (hs1 l) hl1₀ (hl1 l) (hstar l) erp0
       (hτ l) (extτ l) (agree l) hx2.le (herpl l) hw hOl hyp hub hr hv
     obtain ⟨hBL, -, -, -, H⟩ := roundMember_mem_normalizedTube_of_isRestriction L Fm C h4 (Ml l) hcube hI ha hb hw hOl hub hr hv

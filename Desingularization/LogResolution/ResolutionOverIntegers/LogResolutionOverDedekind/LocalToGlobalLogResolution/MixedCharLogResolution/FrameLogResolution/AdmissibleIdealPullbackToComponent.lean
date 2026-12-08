@@ -58,6 +58,7 @@ theorem isPrincipalAt_pullbackAlong_residueSubalgebra {F : EquivariantBoundaryVa
 
 end
 
+omit [Fact (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.HasToricAdicChartProperties (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.MixedCharacteristic.PowerSeriesBaseRing p))] in
 theorem admissibleIdealPullbackToComponent_of_imagePointNormalOffBoundary (hN : ImagePointNormalOffBoundary.{u} p) : AdmissibleIdealPullbackToComponent.{u} p := by
   intro K _ _ _ F hF m D hDD hDS W hW O hO KH _ _ ρ hρ FH hH J hJ
   obtain ⟨hOX, -, hO1⟩ := (hDD.1 0).2 O hO

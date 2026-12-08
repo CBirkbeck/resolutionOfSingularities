@@ -66,17 +66,18 @@ theorem nonZeroDivisorCondition_comp_inl : NonZeroDivisorCondition (fun i => f (
 theorem isQuasiRegular_comp_inl : IsQuasiRegular (fun i => f (Sum.inl i)) ⊥ Finset.univ :=
   isQuasiRegular_of_nonZeroDivisorCondition _ Finset.univ ⊥ (nonZeroDivisorCondition_comp_inl f hf hspan hdim)
 
+omit hspan hdim in
 theorem mem_of_forall_mem_sup_monomialDegreeIdeal (I : Ideal B) (g : B) (h : ∀ n, g ∈ I ⊔ monomialDegreeIdeal (fun i => f (Sum.inl i)) Finset.univ n) : g ∈ I :=
   mem_of_forall_mem_sup_maximalIdeal_pow I g fun n => sup_le_sup_left (monomialDegreeIdeal_le_maximalIdeal_pow (fun i => hf (Sum.inl i)) n) _ (h n)
 
 theorem mem_monomialIdeal_inter_of_mem_of_mem {E F : Set (Fin r → ℕ)} (hE : IsUpperSet E) (hF : IsUpperSet F) {g : B}
     (hgE : g ∈ monomialIdeal (fun i => f (Sum.inl i)) E) (hgF : g ∈ monomialIdeal (fun i => f (Sum.inl i)) F) :
     g ∈ monomialIdeal (fun i => f (Sum.inl i)) (E ∩ F) :=
-  mem_monomialIdeal_inter _ (isQuasiRegular_comp_inl f hf hspan hdim) (mem_of_forall_mem_sup_monomialDegreeIdeal f hf hspan hdim) hE hF hgE hgF
+  mem_monomialIdeal_inter _ (isQuasiRegular_comp_inl f hf hspan hdim) (mem_of_forall_mem_sup_monomialDegreeIdeal f hf) hE hF hgE hgF
 
 theorem mem_monomialIdeal_shift_of_monomial_mul_mem {E : Set (Fin r → ℕ)} (hE : IsUpperSet E) (b : Fin r → ℕ) {g : B}
     (hg : monomial (fun i => f (Sum.inl i)) b * g ∈ monomialIdeal (fun i => f (Sum.inl i)) E) :
     g ∈ monomialIdeal (fun i => f (Sum.inl i)) {a | a + b ∈ E} :=
-  mem_monomialIdeal_preimage_add_of_monomial_mul_mem _ (isQuasiRegular_comp_inl f hf hspan hdim) (mem_of_forall_mem_sup_monomialDegreeIdeal f hf hspan hdim) hE b hg
+  mem_monomialIdeal_preimage_add_of_monomial_mul_mem _ (isQuasiRegular_comp_inl f hf hspan hdim) (mem_of_forall_mem_sup_monomialDegreeIdeal f hf) hE b hg
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.MonomialDegreeIdeal

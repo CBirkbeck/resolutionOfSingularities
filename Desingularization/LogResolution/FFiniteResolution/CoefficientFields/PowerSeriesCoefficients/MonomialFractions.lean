@@ -153,14 +153,14 @@ theorem isPPowerInvariant_of_closure_div_monomial [IsAlgClosed Ω] (hc : ThickLo
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := exists_prod_pow_mem_pPowerSpan_of_isPPowerInvariant (x := σ.ch.boundary p w) (fun i => boundary_mem_closure_centerLocalization w σ.ch σ.U i) hinv.1
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ (pPowerSpan_mono hHat τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ (pPowerSpan_mono hHat τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized C.ambientSubring hw hμp τ hτC hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μp ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μp ^ k * μ⁻¹) ^ (p * m + 1) := by
         rw [mul_pow, pow_mul, inv_pow]
       rw [e]; exact (completionSubring w C.ambientSubring hw).pow_mem hk _
     have hpow : (μ ^ m) ^ p ∈ L := by
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ ?_
       have := frobenius_mul_mem_pPowerSpan C.ambientSubring hw τ ((pPowerSpanSubring (p := p) C.ambientSubring hw τ hτC).one_mem)
         ((completionSubring w C.ambientSubring hw).pow_mem (hHat (mem_adicCompletion_of_mem w σ.centerSubring hμR)) m)
       simpa using this
@@ -170,7 +170,7 @@ theorem isPPowerInvariant_of_closure_div_monomial [IsAlgClosed Ω] (hc : ThickLo
   have hRL : ∀ f ∈ adicCompletion w σ.centerSubring, f ∈ L := by
     intro f hf
     obtain ⟨K, a, ha, he⟩ := hinv.1 f hf
-    have h1 : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring hw hμp τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
+    have h1 : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan C.ambientSubring τ (pPowerSpan_mono hHat τ ⟨a, ha, he⟩)
     have e : f = (μ⁻¹) ^ (p * K) * (μ ^ (p * K) * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv _) h1
@@ -241,6 +241,7 @@ theorem isMonomialInCompletion_mul {f g : Ω} (hf : IsMonomialInCompletion w R x
       exact Finset.prod_congr rfl fun i _ => by rw [Pi.add_apply, zpow_add₀ (hx0 i)]
     rw [this]; ring
 
+omit hw in
 theorem isMonomialInCompletion_of_inv_mem {h : Ω} (hh : h ∈ R) (hh0 : h ≠ 0) (hhi : h⁻¹ ∈ R) : IsMonomialInCompletion w R x h :=
   ⟨h, mem_adicCompletion_of_mem w R hh, hh0, mem_adicCompletion_of_mem w R hhi, 0, by simp⟩
 
@@ -353,7 +354,7 @@ theorem closure_le_monomialFractions_of_isDenRefinement {κ : Subfield Ω} {l : 
     have e : ((s : l) : Ω) = ((g : l) : Ω) * ((h : l) : Ω)⁻¹ := by
       rw [he, IntermediateField.coe_div, div_eq_mul_inv]
     rw [e]
-    exact T.mul_mem (hB'L hg) (inv_mem_monomialFractions R hw x hx0 A (hB'L hh) (isMonomialInCompletion_of_inv_mem R hw x hhR hh0 hhi))
+    exact T.mul_mem (hB'L hg) (inv_mem_monomialFractions R hw x hx0 A (hB'L hh) (isMonomialInCompletion_of_inv_mem R x hhR hh0 hhi))
   refine Subring.closure_le.2 (Set.union_subset ?_ ?_)
   · intro z hz
     obtain ⟨s, hs, rfl⟩ := Subalgebra.mem_map.1 hz
@@ -375,7 +376,7 @@ theorem exists_eq_div_of_isDenRefinement_of_eq_div_unit_mul_pow {κ : Subfield �
   obtain ⟨a, ha, e, he, hew, N, hm, rfl⟩ := hclosP f hf
   have he0 : e ≠ 0 := fun h0 => by rw [h0, map_zero] at hew; exact zero_ne_one hew
   have hmm : IsMonomialInCompletion w R x (e * b ^ N) :=
-    isMonomialInCompletion_mul R hw x hx0 (isMonomialInCompletion_of_inv_mem R hw x he he0 (hunitR e he hew)) (isMonomialInCompletion_pow R hw x hx0 hb N)
+    isMonomialInCompletion_mul R hw x hx0 (isMonomialInCompletion_of_inv_mem R x he he0 (hunitR e he hew)) (isMonomialInCompletion_pow R hw x hx0 hb N)
   have hT : a / (e * b ^ N) ∈ monomialFractions R hw x hx0 (Subring.closure ((S0.ambientSubring : Set Ω) ∪ {U})) := by
     rw [div_eq_mul_inv]
     exact Subring.mul_mem _ (hle ha) (inv_mem_monomialFractions R hw x hx0 _ (hle hm) hmm)

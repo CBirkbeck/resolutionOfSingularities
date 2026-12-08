@@ -45,6 +45,6 @@ theorem approxSubringIsAffinoid_of_tateDivisionWithBounds {k : Type u} [Field k]
     · exact evalAt_mem_of_isClosed G.subring G.closed a₀ (fun ν => (ha₀ ν).1) _ fun I => hEC (hZc J I).1
     · exact norm_evalAt_le (fun ν => (ha₀ ν).2) (norm_nonneg _) fun I => (hZc J I).2
   · intro x' hx'
-    exact isBoundedCloseToInclusion_comp_inclusion G.le G.ι G.ι_mem hcι hι U.aff.2.2.1 x' hx'
+    exact isBoundedCloseToInclusion_comp_inclusion G.le G.ι hcι hι U.aff.2.2.1 x' hx'
 
 end Desingularization.SemistableReduction.AnalyticFrames

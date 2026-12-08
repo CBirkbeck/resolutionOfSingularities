@@ -66,6 +66,7 @@ theorem coeff_mul_mem_nonUnitsIn {F G : MvPowerSeries σ K} (hF : HasCoeffsIn z 
   rw [coeff_mul]
   exact sum_mem_nonUnitsIn hb hz _ _ fun p _ => mul_mem_nonUnitsIn hb hz (hF _) (hG _)
 
+omit hb hz in
 theorem isCongrModNonUnits_refl {F : MvPowerSeries σ K} (hF : HasCoeffsIn z F) : IsCongrModNonUnits z F F :=
   ⟨hF, hF, fun d => by
     simp only [sub_self, map_zero]
@@ -93,7 +94,7 @@ theorem isCongrModNonUnits_pow {F F' : MvPowerSeries σ K} (hF : IsCongrModNonUn
   induction n with
   | zero =>
     simp only [pow_zero]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       rw [coeff_one]
       split_ifs
       · exact z.one_mem
@@ -109,7 +110,7 @@ theorem isCongrModNonUnits_prod {ι : Type*} (s : Finset ι) (F F' : ι → MvPo
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.prod_empty]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       rw [coeff_one]
       split_ifs
       · exact z.one_mem
@@ -126,7 +127,7 @@ theorem isCongrModNonUnits_sum {ι : Type*} (s : Finset ι) (F F' : ι → MvPow
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    exact isCongrModNonUnits_refl hb hz fun d => by
+    exact isCongrModNonUnits_refl fun d => by
       simp only [map_zero]
       exact z.zero_mem
   | insert a s ha ih =>
@@ -156,7 +157,7 @@ theorem isCongrModNonUnits_homogenizedSum {ρ : ℕ} (q : MvPolynomial (Fin ρ) 
     IsCongrModNonUnits z (homogenizedSum q D F G) (homogenizedSum q D F' G') := by
   unfold homogenizedSum
   refine isCongrModNonUnits_sum hb hz _ _ _ fun α _ =>
-    isCongrModNonUnits_mul hb hz (isCongrModNonUnits_refl hb hz (hasCoeffsIn_C hb hz (hq α))) ?_
+    isCongrModNonUnits_mul hb hz (isCongrModNonUnits_refl (hasCoeffsIn_C hb hz (hq α))) ?_
   exact isCongrModNonUnits_prod hb hz _ _ _ fun i _ =>
     isCongrModNonUnits_mul hb hz (isCongrModNonUnits_pow hb hz (hF i) _) (isCongrModNonUnits_pow hb hz (hG i) _)
 

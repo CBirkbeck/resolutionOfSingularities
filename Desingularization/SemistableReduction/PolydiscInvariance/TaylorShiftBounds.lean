@@ -10,6 +10,7 @@ variable {k K : Type u} [Field k] [Field K] [Algebra k K] (hWeightedBoundPropert
   [Finite σ]
 include hWeightedBoundProperties hR
 
+omit hR in
 theorem isBoundedOnPolydisc_taylorShift {F : MvPowerSeries σ K} {t : ℝ} (h : IsBoundedOnPolydisc η (fun _ => 1) F t) : IsBoundedOnPolydisc η (fun _ => 1) (taylorShift F) t := by
   refine hWeightedBoundProperties.subst (fun _ => zero_le_one) (fun _ => zero_le_one) h (fun i => ⟨by simp [taylorShiftSubst], ?_⟩)
   have hX := (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ ⊕ σ => (1 : ℝ)) (fun _ => zero_le_one)).2
@@ -17,7 +18,7 @@ theorem isBoundedOnPolydisc_taylorShift {F : MvPowerSeries σ K} {t : ℝ} (h : 
 
 theorem isBoundedOnPolydisc_coeffInSecondBlock {F : MvPowerSeries σ K} {t : ℝ} (h : IsBoundedOnPolydisc η (fun _ => 1) F t) (m : σ →₀ ℕ) :
     IsBoundedOnPolydisc η (fun _ => 1) (coeffInSecondBlock (taylorShift F) m) t :=
-  (isBoundedOnPolydisc_one_iff η hR).2 fun d => by rw [coeff_coeffInSecondBlock]; exact (isBoundedOnPolydisc_one_iff η hR).1 (isBoundedOnPolydisc_taylorShift hWeightedBoundProperties η hR h) _
+  (isBoundedOnPolydisc_one_iff η hR).2 fun d => by rw [coeff_coeffInSecondBlock]; exact (isBoundedOnPolydisc_one_iff η hR).1 (isBoundedOnPolydisc_taylorShift hWeightedBoundProperties η h) _
 
 theorem coeffInSecondBlock_taylorShift_mem_boundedSeries {F : MvPowerSeries σ K} (hF : F ∈ boundedSeries hWeightedBoundProperties η hR σ) (m : σ →₀ ℕ) :
     coeffInSecondBlock (taylorShift F) m ∈ boundedSeries hWeightedBoundProperties η hR σ := by

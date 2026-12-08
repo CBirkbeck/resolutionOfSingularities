@@ -46,8 +46,8 @@ theorem pointwiseGlue_of_gluingCondition (h : BaseGermAxioms V tp B T) (H : Stab
   refine ⟨r, fun w h1 h2 h3 => ?_⟩
   have hA := (h.norm_pos i _ a.hJ w).1
   have hB := (h.norm_pos i _ b.hJ w).1
-  have hda := D_pos h a
-  have hdb := D_pos h b
+  have hda := D_pos a
+  have hdb := D_pos b
   have la := log_idealNorm_rescale h a.hJ b.D N U' w
   have lb := log_idealNorm_rescale h b.hJ a.D N U w
   have pa := (h.norm_pos i _ (stable_rescale h a.hJ b.D N U') w).1

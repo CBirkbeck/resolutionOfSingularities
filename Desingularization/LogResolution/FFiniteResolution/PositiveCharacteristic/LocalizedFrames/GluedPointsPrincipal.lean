@@ -19,9 +19,9 @@ theorem principalGlue_gluedPoints : (toPointwiseCalculus L Fm C Y).GluingPropert
     (isStable_powIdeal C b.2.1 _) s.2 t.2 (Real.exp_pos _) (Real.exp_lt_exp.2 (mul_lt_mul_of_pos_right hxy hM))
   have K : ∀ w : NormalizedTube (Y.A S), w ∈ Cs → _ := fun w hw' => hw w.1 w.2
     (fun l => have hl := (logNorm_sub_le_iff L a b w y).2 l
-      ⟨(isDominatedAt_powIdeal_iff L C a.2.1 b.2.2).2 (h1 w hw' hl).1, (isDominatedAt_powIdeal_iff L C b.2.1 a.2.2).2 (h1 w hw' hl).2⟩)
+      ⟨(isDominatedAt_powIdeal_iff C a.2.1 b.2.2).2 (h1 w hw' hl).1, (isDominatedAt_powIdeal_iff C b.2.1 a.2.2).2 (h1 w hw' hl).2⟩)
     (fun l => have hl := (le_logNorm_sub_iff L a b w x).2 l
-      ⟨(isDominatedAt_powIdeal_iff L C a.2.1 b.2.2).2 (h2 w hw' hl).1, (isDominatedAt_powIdeal_iff L C b.2.1 a.2.2).2 (h2 w hw' hl).2⟩)
+      ⟨(isDominatedAt_powIdeal_iff C a.2.1 b.2.2).2 (h2 w hw' hl).1, (isDominatedAt_powIdeal_iff C b.2.1 a.2.2).2 (h2 w hw' hl).2⟩)
     (fun l l' => h3 w hw' ((le_logNorm_sub_iff L a b w x).2 l') ((logNorm_sub_le_iff L a b w y).2 l))
   exact ⟨⟨I, hI⟩, fun w hw' hl => (K w hw').1 ((logNorm_sub_le_iff L a b w y).1 hl),
     fun w hw' hl => (K w hw').2 ((le_logNorm_sub_iff L a b w x).1 hl)⟩
@@ -31,7 +31,7 @@ theorem isDominatedAt_pullbackIdeal_powIdeal {S T : Finset Variable} (h : S ⊆ 
     (u : NormalizedTube (Y.A T)) : (Y.A T).IsDominatedAt Ξ.1 (pullbackIdeal (Y.i h) (Y.A S).space a.1.1) u.1 →
     (Y.A T).IsDominatedAt Ξ.1 (pullbackIdeal (Y.i h) (Y.A S).space (powIdeal a.1.1 n)) u.1 := by
   intro hs
-  have h1 := (isDominatedAt_powIdeal_iff L C (pullbackRationalIdeal Fm Y h a).2.1 hn).2 hs
+  have h1 := (isDominatedAt_powIdeal_iff C (pullbackRationalIdeal Fm Y h a).2.1 hn).2 hs
   have hst := (Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)).2.2.2.1 _ (isStable_powIdeal C a.2.1 n)
   refine isDominatedAt_of_idealNorm_eq L C Ξ (isStable_powIdeal C (pullbackRationalIdeal Fm Y h a).2.1 n).1 hst.1 (fun z => ?_) u h1
   rw [idealNorm_powIdeal L (pullbackRationalIdeal Fm Y h a).2.1.1.1 z.2.1]
@@ -64,7 +64,7 @@ theorem principalSlice_gluedPoints (h2 : PrincipalSliceForAll k) : (toPointwiseC
         isDominatedAt_pullbackIdeal_powIdeal L Fm C Y h Ξ b a.2.2 (NormalizedTube.mk u hu) o2, o3⟩)
   refine ⟨R.1, fun s hs hsa hsb hsE => R.2 s.1
     (hs.elim (fun e => Or.inl (congrArg Subtype.val e)) (fun e => Or.inr (congrArg Subtype.val e)))
-    ((isDominatedAt_powIdeal_iff L C a.2.1 b.2.2).2 hsa) ((isDominatedAt_powIdeal_iff L C b.2.1 a.2.2).2 hsb) (fun u ⟨hu, hr, e⟩ => ?_)⟩
+    ((isDominatedAt_powIdeal_iff C a.2.1 b.2.2).2 hsa) ((isDominatedAt_powIdeal_iff C b.2.1 a.2.2).2 hsb) (fun u ⟨hu, hr, e⟩ => ?_)⟩
   obtain ⟨p, q⟩ := ov u hu hr e
   exact hsE (NormalizedTube.mk u hu) p q
 

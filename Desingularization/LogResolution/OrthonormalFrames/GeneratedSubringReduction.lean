@@ -54,6 +54,7 @@ lemma exists_mvPolynomial_eq_reduction_restrictTaylor {x : T.KK} (hA : (x : P) �
     ∃ G : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P), (G : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor x) :=
   exists_mvPolynomial_eq_reduction_of_isRestricted (hR.restr x hA) (hasIntegralCoeffs_restrictTaylor hR hx)
 
+omit hR in
 lemma restrictTaylor_apply_eq_expansion (g : K) : T.restrictTaylor ⟨η g, T.L_le g⟩ = T.H.ex ⟨g, trivial⟩ := T.lift_L g
 
 end

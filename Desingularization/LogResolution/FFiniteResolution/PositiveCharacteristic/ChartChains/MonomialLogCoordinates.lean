@@ -26,6 +26,7 @@ include hR
 
 theorem prod_logCoord_mem : ∏ i, C.x i ∈ C.R := C.R.prod_mem fun i _ => ((hR.mon C).1 i).1
 
+omit hR in
 theorem isMonomial_prod_logCoord_pow (n : Fin C.r → ℕ) : C.IsMonomial (∏ i, C.x i ^ n i) :=
   ⟨fun i => (n i : ℤ), by
     rw [prod_zpow_natCast, div_self (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (C.x_ne i))]
@@ -42,7 +43,7 @@ theorem exists_div_eq_of_isMonomial {m : K} (hm : C.IsMonomial m) : ∃ a b, C.I
   have hx : ∀ i, C.x i ≠ 0 := C.x_ne
   have hne : ∏ i, C.x i ^ e i ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (hx i)
   set U := m / ∏ i, C.x i ^ e i
-  refine ⟨U * ∏ i, C.x i ^ (e i).toNat, ∏ i, C.x i ^ (-e i).toNat, ?_, isMonomial_prod_logCoord_pow hR C _, ?_, ?_, ?_⟩
+  refine ⟨U * ∏ i, C.x i ^ (e i).toNat, ∏ i, C.x i ^ (-e i).toNat, ?_, isMonomial_prod_logCoord_pow C _, ?_, ?_, ?_⟩
   · refine ⟨fun i => ((e i).toNat : ℤ), ?_⟩
     rw [prod_zpow_natCast, mul_div_assoc,
       div_self (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx i)), mul_one]

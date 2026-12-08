@@ -18,9 +18,9 @@ theorem existsPatchGluing : (pointwiseCalculus L Fm C Y).GluingProperty := by
     (isStable_powIdeal C b.2.1 _) s.2 t.2 (Real.exp_pos _) (Real.exp_lt_exp.2 (mul_lt_mul_of_pos_right hxy hM))
   have K : ∀ w : LocusPoint (Y.A S), w ∈ Cs → _ := fun w hw' => hw w.1 w.2
     (fun l => have hl := (logNorm_sub_le_iff L a b w y).2 l
-      ⟨(modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 b.2.2).2 (h1 w hw' hl).1, (modelBoundsTaylorNorm_powIdeal_iff L C b.2.1 a.2.2).2 (h1 w hw' hl).2⟩)
+      ⟨(modelBoundsTaylorNorm_powIdeal_iff C a.2.1 b.2.2).2 (h1 w hw' hl).1, (modelBoundsTaylorNorm_powIdeal_iff C b.2.1 a.2.2).2 (h1 w hw' hl).2⟩)
     (fun l => have hl := (le_logNorm_sub_iff L a b w x).2 l
-      ⟨(modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 b.2.2).2 (h2 w hw' hl).1, (modelBoundsTaylorNorm_powIdeal_iff L C b.2.1 a.2.2).2 (h2 w hw' hl).2⟩)
+      ⟨(modelBoundsTaylorNorm_powIdeal_iff C a.2.1 b.2.2).2 (h2 w hw' hl).1, (modelBoundsTaylorNorm_powIdeal_iff C b.2.1 a.2.2).2 (h2 w hw' hl).2⟩)
     (fun l l' => h3 w hw' ((le_logNorm_sub_iff L a b w x).2 l') ((logNorm_sub_le_iff L a b w y).2 l))
   exact ⟨⟨I, hI⟩, fun w hw' hl => (K w hw').1 ((logNorm_sub_le_iff L a b w y).1 hl),
     fun w hw' hl => (K w hw').2 ((le_logNorm_sub_iff L a b w x).1 hl)⟩
@@ -30,7 +30,7 @@ theorem modelBoundsTaylorNorm_pullAlong_powIdeal {S T : Finset Desingularization
     (u : LocusPoint (Y.A T)) : (Y.A T).ModelBoundsTaylorNorm Ξ.1 (pullAlong (Y.i h) (Y.A S).space a.1.1) u.1 →
     (Y.A T).ModelBoundsTaylorNorm Ξ.1 (pullAlong (Y.i h) (Y.A S).space (powIdeal a.1.1 n)) u.1 := by
   intro hs
-  have h1 := (modelBoundsTaylorNorm_powIdeal_iff L C (pullQIdeal Fm Y h a).2.1 hn).2 hs
+  have h1 := (modelBoundsTaylorNorm_powIdeal_iff C (pullQIdeal Fm Y h a).2.1 hn).2 hs
   have hst := (Fm.cubeProperties _ _ _ _ _ _ (Y.cube h)).2.2.2.1 _ (isStable_powIdeal C a.2.1 n)
   refine modelBoundsTaylorNorm_congr L C Ξ (isStable_powIdeal C (pullQIdeal Fm Y h a).2.1 n).1 hst.1 (fun z => ?_) u h1
   rw [idealNorm_powIdeal L (pullQIdeal Fm Y h a).2.1.1.1 z.2.1]
@@ -63,7 +63,7 @@ theorem existsPatchOnSlice (h2 : ExistsPatchOnSliceForAllFrames k) : (pointwiseC
         modelBoundsTaylorNorm_pullAlong_powIdeal L Fm C Y h Ξ b a.2.2 (LocusPoint.mk u hu) o2, o3⟩)
   refine ⟨R.1, fun s hs hsa hsb hsE => R.2 s.1
     (hs.elim (fun e => Or.inl (congrArg Subtype.val e)) (fun e => Or.inr (congrArg Subtype.val e)))
-    ((modelBoundsTaylorNorm_powIdeal_iff L C a.2.1 b.2.2).2 hsa) ((modelBoundsTaylorNorm_powIdeal_iff L C b.2.1 a.2.2).2 hsb) (fun u ⟨hu, hr, e⟩ => ?_)⟩
+    ((modelBoundsTaylorNorm_powIdeal_iff C a.2.1 b.2.2).2 hsa) ((modelBoundsTaylorNorm_powIdeal_iff C b.2.1 a.2.2).2 hsb) (fun u ⟨hu, hr, e⟩ => ?_)⟩
   obtain ⟨p, q⟩ := ov u hu hr e
   exact hsE (LocusPoint.mk u hu) p q
 

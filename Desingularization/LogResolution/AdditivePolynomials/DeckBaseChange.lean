@@ -45,7 +45,7 @@ theorem isDeckTransformation_map_iff_and_sameBlock_iff (hA : HasAnalyticFrames S
   have h0D : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (0 : Fin j → Q) := fun m => by simp
   refine ⟨fun δ' => ⟨fun hδ' => ?_, ?_⟩,
     fun a a' => ⟨fun hs => ⟨hs.1.1, exists_isDeckTransformation_of_sameBlock hontoQ hHom' hG' hE' hs⟩, ?_⟩⟩
-  · obtain ⟨y, hzy, hy⟩ := exists_sameBlock_zero_of_sameBlock_map hi hM hΦ honto hsph hontoQ hac hFZ hJ
+  · obtain ⟨y, hzy, hy⟩ := exists_sameBlock_zero_of_sameBlock_map hi hM hΦ honto hac hFZ hJ
       (sameBlock_of_isDeckTransformation hontoQ hA' hδ' h0D)
     obtain ⟨δ₀, hδ₀, hc, hβ, hs⟩ := hE y hy
     have hd := isDeckTransformation_of_sameBlock honto hδ₀ hβ hs

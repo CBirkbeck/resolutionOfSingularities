@@ -94,7 +94,7 @@ theorem residueFunction_eq_mul_unitMonomial_of_mem_piece (dd : Fin l → ℤ) {a
     simp [γ, wittResidue_teichmuller, liftResidueUnit, (Ideal.Quotient.mk_surjective ((t i : ResidueField V))).choose_spec]
   rw [residueFunction_eq_wittResidue_liftResidueUnit S, hres, hw]
   congr 1
-  rw [← residueFunction_residueUnits S hE hEvS hd0 1 a, residueUnits_one]
+  rw [← residueFunction_residueUnits S 1 a, residueUnits_one]
 
 theorem isGradedEvaluation_residueFunction : IsGradedEvaluation S.chartRing X'.F.G (residueFunction V E) :=
   ⟨fun _ ha _ hb t => residueFunction_add S hE hRaL hEvS hd0 ha hb t, fun _ ha _ hb t => residueFunction_mul S hE hRaL hEvS hd0 ha hb t,

@@ -145,7 +145,7 @@ lemma firstHasseDeriv_embedding (m : Fin j) (f : G.O) : firstHasseDeriv G.taylor
       simp only [δ, map_add, firstHasseDeriv_add, this]; abel
     · have : pderivBounded G m (x * y) = x * pderivBounded G m y + y * pderivBounded G m x :=
         Subtype.ext (by simp [pderivBounded, Derivation.leibniz, smul_eq_mul])
-      simp only [δ, map_mul, (isDerivationOver_firstHasseDeriv htc htu m).mul, RingHom.id_apply, this, map_add]; ring
+      simp only [δ, map_mul, (isDerivationOver_firstHasseDeriv htc m).mul, RingHom.id_apply, this, map_add]; ring
   have hu0 : ∀ m', δ (G.u m') = 0 := by
     classical
     intro m'

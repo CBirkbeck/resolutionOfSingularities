@@ -96,7 +96,7 @@ include ha
 omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma evalTsum_eq_substPolynomialsCoeff (G : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a G = substPolynomialsCoeff (fun ν => Polynomial.C (a ν)) G 0 := by
-  rw [substPolynomialsCoeff_zero_eq_evalTsum (fun ν => coeffsNormLeOne_C (ha ν))]; simp
+  rw [substPolynomialsCoeff_zero_eq_evalTsum]; simp
 
 lemma evalTsum_mul {G H : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (G * H) = Desingularization.NonarchimedeanAnalysis.evalTsum a G * Desingularization.NonarchimedeanAnalysis.evalTsum a H := by
@@ -116,7 +116,7 @@ lemma evalTsum_sub {G H : MvPowerSeries σ P} (hG : Desingularization.Nonarchime
 
 omit [CompleteSpace P] in
 lemma evalTsum_smul (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (c • G) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a G := by
-  rw [evalTsum_eq_substPolynomialsCoeff ha, evalTsum_eq_substPolynomialsCoeff ha, substPolynomialsCoeff_smul (fun ν => coeffsNormLeOne_C (ha ν))]
+  rw [evalTsum_eq_substPolynomialsCoeff ha, evalTsum_eq_substPolynomialsCoeff ha, substPolynomialsCoeff_smul]
 
 end
 

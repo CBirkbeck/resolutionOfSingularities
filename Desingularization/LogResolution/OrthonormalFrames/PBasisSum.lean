@@ -80,7 +80,7 @@ lemma prod_basisFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin p) 
     rw [map_prod]; simp only [map_pow]; exact hx
   rw [h1, h2, ← map_mul]; rfl
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma pBasisSum_toCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → boundedSubring σ N) :
     pBasisSum σ N p u (fun I => toCompletion σ N (a I)) =
       toCompletion σ N ⟨pBasisExpansion u (fun I J => (a (Sum.elim I J) : MvPowerSeries σ N)),

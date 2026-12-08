@@ -93,7 +93,7 @@ theorem exists_isMonomialRefinement [Desingularization.PerfectBaseField k] [IsAl
     rw [← NNReal.coe_lt_coe]; simpa using D.norm_shiftedSmallMonomial_lt_one hu j
   obtain ⟨C, hCR, hxy, -⟩ := Charts.TrivialOnBase.chartOfStandardPresentation_of_isTrivialOnBase hw (adjoinTuple K T) D.r' C₀.c (C₀.s + D.c') D.shiftedSmallMonomial C₀.y
     (Fin.append C₀.W D.unitMonomial) θ (G.map (monomialSubstitution C₀ D).toRingHom) hKadj hx'' (fun j => (C₀.y_mem j).2)
-    (D.multiplicativelyIndependentValues_shiftedSmallMonomial hu) hAppendResIndep (map_monomialSubstitution_monic C₀ D hu hstd) (eval_mapped_monomialSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_mapped_eq_one C₀ D hu hstd)
+    (D.multiplicativelyIndependentValues_shiftedSmallMonomial hu) hAppendResIndep (map_monomialSubstitution_monic C₀ D hstd) (eval_mapped_monomialSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_mapped_eq_one C₀ D hu hstd)
     hrat hres hdim
   exact ⟨C, isMonomialRefinement_of_perronBasisData C₀ A₂ hA₂ hC₀ D hu C hCR hxy hTpos hstd Φ hΦ hz⟩
 

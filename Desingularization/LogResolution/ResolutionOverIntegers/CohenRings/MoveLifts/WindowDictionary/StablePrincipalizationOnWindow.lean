@@ -43,7 +43,7 @@ theorem exists_isStable_dominating_on_window (J I₀ a b : IdealSheaf kb A.K) (h
     refine ⟨I, hI, fun w hw _ => ?_⟩
     have e1 : A.idealNorm A.F.π w = Real.exp (-1) := hw.2
     have e2 : A.idealNorm (powIdeal A.F.π 2) w = Real.exp (-1) ^ 2 := by
-      rw [idealNorm_powIdeal_of_isStable hin A hπ w (by norm_num), e1]
+      rw [idealNorm_powIdeal_of_isStable A hπ w (by norm_num), e1]
     have pa := idealNorm_pos hin A ha hw.1
     have pb := idealNorm_pos hin A hb hw.1
     obtain ⟨h1, -⟩ := hprop w hw (fun h => by

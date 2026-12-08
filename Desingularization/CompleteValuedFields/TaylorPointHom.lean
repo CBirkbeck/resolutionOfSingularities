@@ -20,6 +20,7 @@ variable {tay} (htc : ∀ x, constantCoeff (tay x) = x) {u : Fin j → E}
   (htu : ∀ m, tay (u m) = C (u m) + X m)
 include htc htu
 
+omit htu in
 lemma isDerivationOver_firstHasseDeriv (m : Fin j) : IsDerivationOver (RingHom.id E) (firstHasseDeriv tay m) where
   add x y := by simp [firstHasseDeriv]
   mul x y := by simp [firstHasseDeriv, Derivation.leibniz, htc]
@@ -32,7 +33,7 @@ lemma pderiv_taylor_eq_taylor_firstHasseDeriv (hu : IsOrthonormalPBasis p u) (m 
   have hδ : IsDerivationOver tay δ := by
     refine ⟨fun x y => ?_, fun x y => ?_⟩
     · simp only [δ, map_add, firstHasseDeriv_add]; abel
-    · simp only [δ, map_mul, Derivation.leibniz, smul_eq_mul, (isDerivationOver_firstHasseDeriv htc htu m).mul,
+    · simp only [δ, map_mul, Derivation.leibniz, smul_eq_mul, (isDerivationOver_firstHasseDeriv htc m).mul,
         RingHom.id_apply, map_add]; ring
   have h0 : ∀ m', δ (u m') = 0 := by
     classical

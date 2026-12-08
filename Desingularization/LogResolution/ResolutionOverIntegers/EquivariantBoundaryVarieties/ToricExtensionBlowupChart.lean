@@ -58,7 +58,7 @@ theorem toricExtensionBlowupPointMemChart (hB : ChartAxioms k) (hG : GradingProp
   obtain ⟨G', hG'⟩ := toricExtensionGradingExists k K j F.G K' μ htr hadj
   have hCV := toricExtensionIsVariety_of_properties k hB hG hV hI hN
   have hCN := toricExtensionBlowupComm_of_toricExtensionIsVariety k hB hV hI hN hCV K j F c₀ hc K' μ htr hadj J hJ
-  obtain ⟨A, hA, hAi, hRA, hAX, S, hSA, hS0, hSg⟩ := exists_chart_boundaryIdeal_gens_degree_zero hB hV hI hN F hJ R hR
+  obtain ⟨A, hA, hAi, hRA, hAX, S, hSA, hS0, hSg⟩ := exists_chart_boundaryIdeal_gens_degree_zero hB hI hN F hJ R hR
   have hch := (hCV K j (blowupFrame hB hV hI hN F hJ) c₀ hc K' μ G' htr hadj hG').2.2 A S hA hAi hAX hSA hS0 hSg
   have hAR : A ≤ R := le_of_mem_spec hRA
   have hupR : mapToExtensionField (K' := K') R ≤ R' := mapToExtensionField_le_iff.2 hdom.1

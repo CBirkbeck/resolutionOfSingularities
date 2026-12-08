@@ -68,7 +68,7 @@ theorem exists_deckGroupAction_correspondsToDecks (hU : UniversalPolydiscs.Taylo
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     refine ⟨δ₀, ⟨hδ₀, ?_⟩, ?_⟩
     · rw [← displacement_eq_displacementNorm hU hT hK h hδ₀ hi]; exact hle
-    · exact eq_of_isInducedBy hU hT hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
+    · exact eq_of_isInducedBy hU hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
   · have h := (hmem δ).1 hδ
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     have hval : IsDeckValue Y δ₀ (fun m => (deckDifference hK hδ₀ m : P)) := fun m f hf => by

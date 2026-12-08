@@ -21,6 +21,7 @@ variable (A : LocalizedFrame kb)
 theorem isStable_powIdeal {s : IdealSheaf kb A.K} (hs : A.IsStable s) (n : ℕ) : A.IsStable (powIdeal s n) :=
   (((seeingProperties hin).st A).2.2 s s hs hs).2.2 n
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] hin in
 theorem idealNorm_powIdeal_of_isStable {s : IdealSheaf kb A.K} (hs : A.IsStable s) (w : A.Point) {n : ℕ} (hn : 1 ≤ n) :
     A.idealNorm (powIdeal s n) w = A.idealNorm s w ^ n :=
   idealNorm_powIdeal A.F.var hs.1.1 w hn

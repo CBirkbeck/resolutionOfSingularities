@@ -65,12 +65,13 @@ theorem laurentMonomial_mem_centerRing (γ : Fin C₀.r ⊕ Fin jT → ℤ) (hγ
 variable (hxy : C.HasParams D.shiftedSmallMonomial C₀.y)
 include hxy
 
+omit hu hCR in
 theorem exists_shiftedSmallMonomial_eq_monomialCoords (j : Fin D.r') : ∃ i, D.shiftedSmallMonomial j = C.x i := by
   obtain ⟨hr, -, hx, -⟩ := hxy
   exact ⟨Fin.cast hr.symm j, by rw [hx]; simp⟩
 
 theorem isMonomial_shiftedSmallMonomial (j : Fin D.r') : C.IsMonomial (D.shiftedSmallMonomial j) := by
-  obtain ⟨i, hi⟩ := exists_shiftedSmallMonomial_eq_monomialCoords C₀ D hu hCR hxy j
+  obtain ⟨i, hi⟩ := exists_shiftedSmallMonomial_eq_monomialCoords C₀ D hxy j
   rw [hi]
   exact C.isMonomial_monomialCoords i
 
@@ -80,6 +81,7 @@ theorem isMonomial_mul_laurentMonomial (e : Ω) (he : e ∈ C.R) (he1 : normValu
   refine (C.isMonomial_of_valuation_eq_one he he1).mul (ValuationChart.IsMonomial.mul (ValuationChart.IsMonomial.prod _ fun j _ =>
     (isMonomial_shiftedSmallMonomial C₀ D hu hCR hxy j).zpow _) (C.isMonomial_of_valuation_eq_one (prod_unitMonomial_zpow_mem_centerRing C₀ D hu hCR _) (normValuation_prod_unitMonomial_zpow C₀ D hu hCR _)))
 
+omit hu hCR in
 theorem prod_monomialCoords_eq_prod_shiftedSmallMonomial : ∏ i, C.x i = ∏ j, D.shiftedSmallMonomial j := by
   obtain ⟨hr, -, hx, -⟩ := hxy
   simp only [hx]
@@ -99,7 +101,7 @@ theorem isAdaptedMonomial_mul_laurentMonomial (e : Ω) (he : e ∈ C.R) (he1 : n
     · exact (hz h j).ge
   · rw [hw] at h1
     show e * laurentMonomial (Sum.elim C₀.x T) γ / ∏ i, C.x i ∈ C.R
-    rw [prod_monomialCoords_eq_prod_shiftedSmallMonomial C₀ D hu hCR hxy, D.laurentMonomial_eq_prod_mul_prod hu γ]
+    rw [prod_monomialCoords_eq_prod_shiftedSmallMonomial C₀ D hxy, D.laurentMonomial_eq_prod_mul_prod hu γ]
     have hx0 : ∀ j, D.shiftedSmallMonomial j ≠ 0 := D.shiftedSmallMonomial_ne_zero hu
     have e1 : e * ((∏ j, D.shiftedSmallMonomial j ^ D.b.repr γ (Sum.inl j)) *
         ∏ l, D.unitMonomial l ^ (D.b.repr γ (Sum.inr l) + D.exponentShift * ∑ j, D.b.repr γ (Sum.inl j))) / ∏ j, D.shiftedSmallMonomial j =

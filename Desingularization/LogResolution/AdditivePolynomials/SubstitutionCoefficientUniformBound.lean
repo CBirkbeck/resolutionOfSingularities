@@ -22,7 +22,7 @@ lemma exists_norm_substPolynomialsCoeff_le_mul_lt_one (hD : IsLiftedGaAction K' 
   · refine ⟨0, le_rfl, one_pos, fun m => ?_⟩
     have hz : ∀ I, coeff I H = 0 := fun I => norm_le_zero_iff.1 (hs0 ▸ hHs I)
     have : H = 0 := by ext I; simp [hz I]
-    subst this; simp [substPolynomialsCoeff_zero hqle]
+    subst this; simp [substPolynomialsCoeff_zero]
   obtain ⟨lam, hlK, hl⟩ := hnorm s⁻¹ (inv_nonneg.2 hs)
   set H' := lam • H
   have hH' : Desingularization.NonarchimedeanAnalysis.IsRestricted H' := isRestricted_smul lam hH
@@ -42,7 +42,7 @@ lemma exists_norm_substPolynomialsCoeff_le_mul_lt_one (hD : IsLiftedGaAction K' 
   obtain ⟨β, hβ0, hβ1, hβ⟩ := exists_uniform_bound_lt_one_of_tendsto_zero hlt (tendsto_norm_substPolynomialsCoeff hqle hH')
   refine ⟨β, hβ0, hβ1, fun m => ?_⟩
   have hm := hβ m
-  rw [substPolynomialsCoeff_smul hqle lam H m, norm_mul, hl, inv_mul_le_iff₀ hspos] at hm
+  rw [substPolynomialsCoeff_smul lam H m, norm_mul, hl, inv_mul_le_iff₀ hspos] at hm
   rw [mul_comm]; exact hm
 
 theorem exists_uniform_norm_substPolynomialsCoeff_le_lt_one (hT : TateSubmoduleNormedGenerators.{u}) (hK : IsClosed (K' : Set P)) (hD : IsLiftedGaAction K' C D)

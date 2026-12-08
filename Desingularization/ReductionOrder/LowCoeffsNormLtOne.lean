@@ -79,6 +79,7 @@ lemma lineRestriction_zero (hq1 : 1 ≤ q) : IsCloseCoeffwise (lineRestriction w
   have := lineRestriction_C hq hU0 hU hr hc hq1 (a := 0) (by simp)
   rwa [map_zero, zero_pow (by omega), map_zero] at this
 
+omit hU in
 lemma one_le_norm_constantCoeff_lineRestriction_iff (hq1 : 1 ≤ q) {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     1 ≤ ‖PowerSeries.constantCoeff (lineRestriction w U q c f)‖ ↔ ‖constantCoeff f‖ = 1 := by
   have hw := hasIntegralCoeffs_and_constantCoeff_eq_zero_of_isQuotientPolydisc hq

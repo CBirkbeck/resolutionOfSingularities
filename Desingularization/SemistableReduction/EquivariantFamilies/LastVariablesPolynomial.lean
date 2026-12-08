@@ -83,6 +83,7 @@ theorem prod_unitMonomial_pow_eq_laurentMonomial (m : Fin D.c' →₀ ℕ) : ∏
   rw [laurentMonomial_zsmul, zpow_natCast]
   rfl
 
+omit hu in
 theorem laurentMonomial_sumElim_monomialExponent (m : Fin D.c' →₀ ℕ) : laurentMonomial (Sum.elim x T) (monomialExponent D m) =
     laurentMonomial x (fun j => monomialExponent D m (Sum.inl j)) * laurentMonomial T (fun i => monomialExponent D m (Sum.inr i)) := by
   rw [laurentMonomial_eq_prod_inl_mul_prod_inr]; rfl
@@ -97,7 +98,7 @@ theorem monomialExponent_inr_injective (hVx : Desingularization.Multiplicatively
   have hT : ∀ i, T i ≠ 0 := fun i => hu (Sum.inr i)
   have e1 := norm_laurentMonomial_monomialExponent D hu m
   have e2 := norm_laurentMonomial_monomialExponent D hu m'
-  rw [laurentMonomial_sumElim_monomialExponent D hu, norm_mul] at e1 e2
+  rw [laurentMonomial_sumElim_monomialExponent D, norm_mul] at e1 e2
   rw [h] at e1
   have hTn : ‖laurentMonomial T (fun i => monomialExponent D m' (Sum.inr i))‖ ≠ 0 := norm_ne_zero_iff.2 (laurentMonomial_ne_zero hT _)
   have h1 : ‖laurentMonomial x (fun j => monomialExponent D m (Sum.inl j))‖ = ‖laurentMonomial x (fun j => monomialExponent D m' (Sum.inl j))‖ :=
@@ -157,7 +158,7 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
   have hL := norm_coeff_mul_laurentMonomial_le_norm_sum hT0 hG Q.support c (fun m i => MonomialExponent.monomialExponent D m (Sum.inr i)) hβ m₀ hm₀
   have hterm : ∀ m, (c m : Ω) * laurentMonomial T (fun i => MonomialExponent.monomialExponent D m (Sum.inr i)) =
       aeval C₀.W (Q.coeff m) * ∏ l, D.unitMonomial l ^ m l := fun m => by
-    rw [MonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, MonomialExponent.laurentMonomial_sumElim_monomialExponent D hu, ← mul_assoc]
+    rw [MonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, MonomialExponent.laurentMonomial_sumElim_monomialExponent D, ← mul_assoc]
   simp only [hterm] at hL
   rw [hQ, ← aeval_append_eq_sum_toPolynomialInLastVariables C₀.W D.unitMonomial P, ← hQ] at hL
   have hres : ‖aeval C₀.W (Q.coeff m₀)‖ = 1 := by

@@ -33,6 +33,7 @@ section
 variable (g : P ≃+* P) (hg : ∀ x, ‖g x‖ = ‖x‖) {τa : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτa : IsIntegralMapToOpenPolydisc τa)
 include hg hτa
 
+omit hg in
 lemma evalAt_zero_map_symm_cmp {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.evalTsum 0 (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f)) = g.symm (Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint τa 0) f) := by
   rw [eval_zero, ← coeff_zero_eq_constantCoeff_apply, coeff_map,
@@ -86,7 +87,7 @@ theorem exists_invariantDisplacement_eq_at_zero (hinv : AutomorphismHasInverse.{
       ‖Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint σ0 0) (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f)) -
           Desingularization.NonarchimedeanAnalysis.evalTsum 0 (map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τa f))‖
         = ‖Desingularization.NonarchimedeanAnalysis.evalTsum (mapPoint σ a) f - Desingularization.NonarchimedeanAnalysis.evalTsum a f‖ := fun f hf => by
-    rw [evalAt_map_symm_cmp g hg hτa hf hx0, evalAt_zero_map_symm_cmp g hg hτa hf, hpt, hpa, ← map_sub, norm_symm_apply g hg]
+    rw [evalAt_map_symm_cmp g hg hτa hf hx0, evalAt_zero_map_symm_cmp g hτa hf, hpt, hpa, ← map_sub, norm_symm_apply g hg]
   unfold invariantDisplacement
   congr 1
   ext v

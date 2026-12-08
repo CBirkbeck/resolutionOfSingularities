@@ -44,7 +44,7 @@ theorem reductionConstant_of_existsFrameOverEtaleExtension {p : ℕ} [Fact p.Pri
       obtain ⟨x, _, rfl⟩ := Subfield.mem_map.1 hz
       exact hKN x.2
   have hHH : ∀ y : O, (y : KK) ∈ Z.compositum.topologicalClosure → ρ y ∈ C :=
-    reduction_mem_of_mem_topologicalClosure hO hC hsmall Z.compositum hFEN hFE
+    reduction_mem_of_mem_topologicalClosure hO hsmall Z.compositum hFEN hFE
   have hKc : ∀ z : Z.K', z ∈ Z.Kc → (z : KK) ∈ Z.compositum.topologicalClosure := by
     intro z hz
     have hz' : z ∈ closure ((Z.F.P ⊔ Subfield.closure (Set.range Z.s) : Subfield Z.K') : Set Z.K') := by

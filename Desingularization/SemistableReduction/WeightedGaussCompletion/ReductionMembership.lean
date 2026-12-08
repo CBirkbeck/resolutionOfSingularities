@@ -104,7 +104,7 @@ theorem reduction_mem_of_mem_sup (P L : Subfield KK)
   rw [hyw]
   exact C.mul_mem haC w.2
 
-omit [IsDomain D] in
+omit [IsDomain D] hC in
 theorem reduction_mem_of_mem_topologicalClosure (hsmall : ∀ y : O, ‖(y : KK)‖ < 1 → ρ y = 0) (H : Subfield KK) (hHN : H ≤ N)
     (hH : ∀ y : O, (y : KK) ∈ H → ρ y ∈ C) : ∀ y : O, (y : KK) ∈ H.topologicalClosure → ρ y ∈ C := by
   intro y hy

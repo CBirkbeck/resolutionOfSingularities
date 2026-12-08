@@ -58,7 +58,7 @@ lemma comp_deck_baseMap (m : Fin j) : Desingularization.NonarchimedeanAnalysis.P
   rw [hzero x hx, norm_zero] at hgt
   linarith
 
-omit [Infinite (IsLocalRing.ResidueField ↥(ringOfIntegers P))] in
+omit [Infinite (IsLocalRing.ResidueField ↥(ringOfIntegers P))] honto in
 lemma sameBlock_evalTsum_deck (hρ : ∀ a₀ : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀ → ∃ ρ : P ≃+* P, (∀ x, ‖ρ x‖ = ‖x‖) ∧
       ∀ y, ρ (ι y) = Desingularization.NonarchimedeanAnalysis.evalTsum (extendBaseByZero hj a₀) (map ι (T y)))
     {a₀ : Fin j → P} (ha₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) : SameBlock S hj a₀ fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) := by
@@ -100,7 +100,7 @@ theorem exists_deck_of_isometric_taylor (hρ : ∀ a₀ : Fin j → P, Desingula
       ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → SameBlock S hj a fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (δ m) := by
   refine ⟨deck hj ι T a'H, isPolydiscAutomorphism_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι hι T hle hc a'H m,
     ?_⟩, comp_deck_baseMap S hj ι hι T hle hc hiter hΦ a'H ha hsb honto,
-    fun a ha₀ => sameBlock_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb honto hρ ha₀⟩
+    fun a ha₀ => sameBlock_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb hρ ha₀⟩
   refine (supNorm_deck_sub_X_le hj ι hι T hle a'H m).trans ?_
   rw [← hι]
   exact norm_le_pi_norm (fun m => ι (a'H m)) m

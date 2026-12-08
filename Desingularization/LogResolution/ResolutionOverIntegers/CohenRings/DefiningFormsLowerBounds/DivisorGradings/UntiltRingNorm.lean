@@ -66,6 +66,7 @@ variable [IsDomain (UntiltRing V ξ)] {m : ℕ} (t : Fin m → Λ)
   (hadm : ∀ i, untiltFieldNorm V ξ (algebraMap _ (UntiltField V ξ) (e0 (algebraMap Λ R (t i)))) < 1)
   (hbdd : ∀ a : Λ, untiltFieldNorm V ξ (algebraMap _ (UntiltField V ξ) (e0 (algebraMap Λ R a))) ≤ 1)
 
+omit hCy in
 theorem untiltPoint_ring_eq_localizationAt_kernelIdeal : (untiltPointOfLocalization R e0 t hd hadm hbdd).R = localizationAt R (kernelIdeal R e0) := rfl
 
 theorem untiltPoint_valuation_coe (x : R) : (untiltPointOfLocalization R e0 t hd hadm hbdd).seminorm (x : K) = untiltRingNorm V ξ (e0 x) := by

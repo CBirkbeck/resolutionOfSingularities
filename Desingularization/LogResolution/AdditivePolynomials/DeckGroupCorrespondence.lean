@@ -68,7 +68,7 @@ theorem exists_corresponding_deckGroupAction (hU : FiberSystems.RingHomUniqueAnd
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     refine ⟨δ₀, ⟨hδ₀, ?_⟩, ?_⟩
     · rw [← displacement_eq_displacement_of_isInducedByDeck hU hT hK h hδ₀ hi]; exact hle
-    · exact isAdmissibleAut_eq_of_isInducedByDeck hU hT hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
+    · exact isAdmissibleAut_eq_of_isInducedByDeck hU hK hA (hΦ δ₀ hδ₀).1 h hδ₀ (hΦ δ₀ hδ₀).2 hi
   · have h := (hmem δ).1 hδ
     obtain ⟨δ₀, hδ₀, hi⟩ := h.deck
     have hval : IsDeckDisplacementValue Y δ₀ (fun m => (deckShiftSubfield hK hδ₀ m : P)) := fun m f hf => by

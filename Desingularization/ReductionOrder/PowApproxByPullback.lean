@@ -89,6 +89,7 @@ lemma isCloseCoeffwise_subst_of_supNorm_subst_sub_le {a b : PolydiscSeries j P} 
   rw [isCloseCoeffwise_iff_sub]
   simpa only [← MvPowerSeries.substAlgHom_apply hs, map_sub] using this
 
+omit hq in
 include hr in
 lemma hasIntegralCoeffs_lineRestriction {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : HasIntegralCoeffs (lineRestriction w U q c f) :=
   hasIntegralCoeffs_subst_of_norm_coeff_le_one hU0 hU (hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le hr hf).1

@@ -97,14 +97,14 @@ lemma substPowerSeriesCoeff_sub {G H : MvPowerSeries σ P} (hG : Desingularizati
   simp only [map_sub, sub_mul]
   exact (summable_coeff_mul_coeff_monomialEval hq hG m).tsum_sub (summable_coeff_mul_coeff_monomialEval hq hH m)
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] hq in
 lemma substPowerSeriesCoeff_smul (c : P) (G : MvPowerSeries σ P) (m : ℕ) :
     substPowerSeriesCoeff q (c • G) m = c * substPowerSeriesCoeff q G m := by
   unfold substPowerSeriesCoeff
   simp only [coeff_smul, mul_assoc]
   exact tsum_mul_left
 
-omit [CompleteSpace P] [IsUltrametricDist P] in
+omit [CompleteSpace P] [IsUltrametricDist P] hq in
 lemma substPowerSeriesCoeff_C (c : P) (m : ℕ) : substPowerSeriesCoeff q (C c) m = PowerSeries.coeff m (PowerSeries.C c) := by
   classical
   unfold substPowerSeriesCoeff
@@ -114,7 +114,7 @@ lemma substPowerSeriesCoeff_C (c : P) (m : ℕ) : substPowerSeriesCoeff q (C c) 
   · intro I hI
     rw [coeff_C, ite_eq_right hI, zero_mul]
 
-omit [CompleteSpace P] [IsUltrametricDist P] in
+omit [CompleteSpace P] [IsUltrametricDist P] hq in
 lemma substPowerSeriesCoeff_zero_eq_evalAt (G : MvPowerSeries σ P) :
     substPowerSeriesCoeff q G 0 = Desingularization.NonarchimedeanAnalysis.evalTsum (fun ν => (q ν).coeff 0) G := by
   unfold substPowerSeriesCoeff

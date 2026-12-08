@@ -111,7 +111,7 @@ variable (p) in
 noncomputable def artinSchreierSubstSubring (a : Fin j) (π : P) : Fin j → MvPowerSeries (Fin j) O :=
   fun b => if b = a then X b ^ p - C (algebraMap P O (π ^ (p - 1))) * X b else X b
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma map_subringValHom_artinSchreierSubstSubring (a : Fin j) (π : P) (b : Fin j) : map (subringValHom O) (artinSchreierSubstSubring O p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSubring artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, subringValHom_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 

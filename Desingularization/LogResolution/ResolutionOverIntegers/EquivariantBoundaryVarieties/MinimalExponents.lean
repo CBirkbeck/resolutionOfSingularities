@@ -107,7 +107,7 @@ theorem mem_monomialIdeal_exponentUpperSet (f : K) (hf : f ∈ R) : f ∈ Desing
       · subst h; exact fun h' => htE h'.2
       · exact fun h' => hEs a h h'.1
   rw [hmemE]
-  refine mem_of_forall_mem_sup_monomialDegreeIdeal (maximalIdealGenerators C hx) (maximalIdealGenerators_mem_maximalIdeal C hS) (span_maximalIdealGenerators C hS) C.dim _ y fun n => ?_
+  refine mem_of_forall_mem_sup_monomialDegreeIdeal (maximalIdealGenerators C hx) (maximalIdealGenerators_mem_maximalIdeal C hS) _ y fun n => ?_
   have hfin : {a : Fin C.r → ℕ | totalDegree a < n}.Finite := by
     refine (Set.Finite.pi (t := fun _ => Set.Iio n) fun _ => Set.finite_Iio n).subset ?_
     intro a ha i _

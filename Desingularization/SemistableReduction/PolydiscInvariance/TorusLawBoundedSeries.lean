@@ -45,11 +45,11 @@ theorem toFinOne_mem_polynomialSubalgebra_adjoin (S₀ : Subalgebra k K) :
     rw [Algebra.adjoin_le_iff]
     rintro _ (⟨f, hf, rfl⟩ | ⟨b', rfl⟩)
     · change toFinOne τ' (i f) ∈ polynomialSubalgebra S' (Fin 1)
-      rw [toFinOne_map_eq_C hi hv]
+      rw [toFinOne_map_eq_C hi]
       exact C_mem_polynomialSubalgebra (Algebra.subset_adjoin (Or.inl ⟨f, hf, rfl⟩))
     · change toFinOne τ' (v b') ∈ polynomialSubalgebra S' (Fin 1)
       have hvS : v b' ∈ S' := Algebra.subset_adjoin (Or.inr ⟨b', rfl⟩)
-      rw [toFinOne_var hi hv]
+      rw [toFinOne_var hv]
       split_ifs
       · exact Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra hvS)
           (Subalgebra.add_mem _ (Subalgebra.one_mem _) (X_mem_polynomialSubalgebra _ _))
@@ -57,7 +57,7 @@ theorem toFinOne_mem_polynomialSubalgebra_adjoin (S₀ : Subalgebra k K) :
   exact fun f hf => key hf
 
 theorem toFinOne_var_mem_polynomialSubalgebra_top (b' : Fin s) : toFinOne τ' (v b') ∈ polynomialSubalgebra (⊤ : Subalgebra k K') (Fin 1) := by
-  rw [toFinOne_var hi hv]
+  rw [toFinOne_var hv]
   split_ifs
   · exact Subalgebra.mul_mem _ (C_mem_polynomialSubalgebra trivial)
       (Subalgebra.add_mem _ (Subalgebra.one_mem _) (X_mem_polynomialSubalgebra _ _))

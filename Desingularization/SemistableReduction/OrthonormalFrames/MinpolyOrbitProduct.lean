@@ -23,6 +23,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
     (((minpoly Pc y).coeff i : Pc) : H) = Desingularization.NonarchimedeanAnalysis.evalTsum w (MvPowerSeries.map P.subtype (fc i)))
 include hK'P hKc hy hfc
 
+omit hK'P hKc hy in
 lemma minpoly_map_closureRingEquiv_map_trans (g τ : P ≃+* P) (hg : IsIsometricFixing P K' g) (hτ : IsIsometricFixing P K' τ) :
     ((minpoly Pc y).map (closureRingEquiv hG Pc hPc g hg).toRingHom).map (closureRingEquiv hG Pc hPc τ hτ).toRingHom =
       (minpoly Pc y).map (closureRingEquiv hG Pc hPc (g.trans τ) (isIsometricFixing_trans hg hτ)).toRingHom := by
@@ -40,7 +41,7 @@ lemma map_closureRingEquiv_mem_minpolyOrbit (τ : P ≃+* P) (hτ : IsIsometricF
     (hq : q ∈ minpolyOrbit hG hPc hle y (K' := K')) :
     q.map (closureRingEquiv hG Pc hPc τ hτ).toRingHom ∈ minpolyOrbit hG hPc hle y (K' := K') := by
   obtain ⟨g, hg, hq'⟩ := ((mem_minpolyOrbit_iff hG hPc hle y).1 hq).2
-  rw [hq', minpoly_map_closureRingEquiv_map_trans hG hK'P hKc hPc y hy fc hfc g τ hg hτ]
+  rw [hq', minpoly_map_closureRingEquiv_map_trans hG hPc y fc hfc g τ hg hτ]
   exact minpoly_map_closureRingEquiv_mem_minpolyOrbit hG hK'P hKc hPc hle y hy (g.trans τ) (isIsometricFixing_trans hg hτ)
 
 noncomputable def orbitProd : Pc[X] := ∏ q ∈ minpolyOrbit hG hPc hle y (K' := K'), q
@@ -69,6 +70,7 @@ lemma closureRingEquiv_orbitProd_coeff (τ : P ≃+* P) (hτ : IsIsometricFixing
   have := congrArg (fun q : Pc[X] => q.coeff i) (orbitProd_map_closureRingEquiv hG hK'P hKc hPc hle y hy fc hfc τ hτ)
   simpa [coeff_map] using this
 
+omit hK'P hKc hy in
 lemma coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit (q : Pc[X]) (hq : q ∈ minpolyOrbit hG hPc hle y (K' := K')) (i : ℕ) :
     ((q.coeff i : Pc) : H) ∈ tateIntegralSubring P w hG.1 := by
   obtain ⟨g, hg, hq'⟩ := ((mem_minpolyOrbit_iff hG hPc hle y).1 hq).2
@@ -80,7 +82,7 @@ lemma coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit (q : Pc[X]) (hq : q ∈ 
 
 lemma orbitProd_coeff_mem_tateIntegralSubring (i : ℕ) :
     (((orbitProd hG hPc hle y (K' := K')).coeff i : Pc) : H) ∈ tateIntegralSubring P w hG.1 :=
-  coeff_prod_mem_of_forall _ _ _ (fun q hq j => coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit hG hK'P hKc hPc hle y hy fc hfc q hq j) i
+  coeff_prod_mem_of_forall _ _ _ (fun q hq j => coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit hG hPc hle y fc hfc q hq j) i
 
 lemma minpoly_mem_minpolyOrbit : minpoly Pc y ∈ minpolyOrbit hG hPc hle y (K' := K') := by
   have h := minpoly_map_closureRingEquiv_mem_minpolyOrbit hG hK'P hKc hPc hle y hy (RingEquiv.refl P) (isIsometricFixing_refl P K')

@@ -396,6 +396,7 @@ lemma norm_coeff_map_taylorMap_le_one (c : κ) (d : Fin F.e0 ⊕ Fin F.e'' →�
 variable {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hρ1 : ρ' < 1) (hze : ∀ b l, ‖ze' b l‖ ≤ ρ')
 include hρ0 hρ1 hze
 
+omit hρ0 in
 lemma norm_coeff_anchorSeries_le_one (c : κ) (I : Fin F.m ⊕ Fin F.M1 →₀ ℕ) : ‖coeff I (anchorSeries F al' hal ze' hpt c)‖ ≤ 1 := by
   have hw : ∀ i : Fin F.m ⊕ Fin F.M1, (0 : ℝ) ≤ (fun _ => (1 : ℝ)) i := fun _ => zero_le_one
   have h := norm_coeff_subst_mul_monomialWeight_le (substFamily F ze') (hasSubst_substFamily F ze') hw zero_le_one le_rfl
@@ -404,6 +405,7 @@ lemma norm_coeff_anchorSeries_le_one (c : κ) (I : Fin F.m ⊕ Fin F.M1 →₀ �
   rw [monomialWeight_const_one, mul_one, one_pow] at h
   rw [anchorSeries_apply]; exact h
 
+omit hρ0 hρ1 in
 lemma norm_coeff_anchorSeries_mul_monomialWeight_le (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤ ε) (c : κ) (I : Fin F.m ⊕ Fin F.M1 →₀ ℕ) :
     ‖coeff I (anchorSeries F al' hal ze' hpt c)‖ * monomialWeight (Sum.elim (fun _ : Fin F.m => R) (fun _ : Fin F.M1 => ε)) I ≤
       (max (ρ' * R) ε) ^ I.degree ∨ max (ρ' * R) ε > 1 := by
@@ -436,7 +438,7 @@ lemma exists_weighted_norm_coeff_anchorSeries_sub_lt_one (R ε : ℝ) (hR : 1 �
       (taylorMap_spec F).2]
     exact (norm_anchorTaylorShift_sub_le F al' hal ze' hpt hρ0 hρ1.le (norm_shiftPoint_le F hρ0 hze) c).trans (le_max_left _ _)
   · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
-    rcases norm_coeff_anchorSeries_mul_monomialWeight_le F al' hal ze' hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+    rcases norm_coeff_anchorSeries_mul_monomialWeight_le F al' hal ze' hpt hze R ε hR hε c I with h | h
     · refine h.trans ((pow_le_of_le_one hθ0 hθ1.le ?_).trans (le_max_right _ _))
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)
     · exact absurd h (not_lt.2 hθ1.le)
@@ -450,7 +452,7 @@ lemma isWeightedRestricted_anchorSeries (R ε : ℝ) (hR : 1 ≤ R) (hε : 0 ≤
   refine (Finsupp.finite_of_degree_le n).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq] at hI ⊢
   rw [mul_assoc, ← monomialWeight_elim] at hI
-  rcases norm_coeff_anchorSeries_mul_monomialWeight_le F al' hal ze' hpt hρ0 hρ1 hze R ε hR hε c I with h | h
+  rcases norm_coeff_anchorSeries_mul_monomialWeight_le F al' hal ze' hpt hze R ε hR hε c I with h | h
   · by_contra hlt
     rw [not_le] at hlt
     have h1 : θ ^ I.degree ≤ θ ^ n :=
@@ -513,7 +515,7 @@ noncomputable def shiftedFrame (P' : Subfield M1) (hperf : ∀ x ∈ P', ∃ y �
   alT_s0 := anchorSeries_constPBasis F al' hal ze' _
   alT_ss := fun b => by
     rw [anchorSeries_coordPBasis, frameLinearForms_coordPBasisIndex ze' Bm (isUnit_det_of_lowerTriangular Bm htri fun a => (hdiag a).2) htri h00 al' a' hrow b]
-  alT_le := fun c I => norm_coeff_anchorSeries_le_one F al' hal ze' _ hρ0 hρ1 hze c I
+  alT_le := fun c I => norm_coeff_anchorSeries_le_one F al' hal ze' _ hρ1 hze c I
   alT_cong := fun R ε hR hε hε1 hρR => exists_weighted_norm_coeff_anchorSeries_sub_lt_one F al' hal ze' _ hρ0 hρ1 hze R ε hR hε hε1 hρR
   nf := F.nf
   f := F.f

@@ -386,7 +386,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
       refine ⟨S1p.ambientSubring.pow_mem ha p, ?_⟩
       rw [hsigpow a ha p]
       have hy : rc.sig1 a ∈ adicCompletion w R' := mem_adicCompletion_of_mem w R' (MonomialCompletionOfClosure.mem_centerRing_of_mem_ambientSubring (hsigR ⟨a, ha, rfl⟩))
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) hy
       simpa using this
     have hsw1 : rc.sig1 rc.w1 ∈ L := by

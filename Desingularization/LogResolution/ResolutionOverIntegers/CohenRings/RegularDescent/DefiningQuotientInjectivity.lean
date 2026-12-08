@@ -46,6 +46,7 @@ theorem map_completionIdeal_pow_le_span_monomial_pow (M : ℕ) : (C.completionId
   rw [Ideal.map_pow, map_pow, ← Ideal.span_singleton_pow]
   exact Ideal.pow_right_mono h1 M
 
+omit hp in
 theorem quotientToDefiningQuotient_injective (M : ℕ) : Function.Injective (quotientToDefiningQuotient C M) := by
   rw [injective_iff_map_eq_zero]
   intro q hq

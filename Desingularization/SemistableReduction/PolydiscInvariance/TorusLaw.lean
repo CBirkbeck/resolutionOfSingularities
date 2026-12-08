@@ -41,8 +41,10 @@ variable (hi : ∀ f, τ' (i f) = C (i f))
   (hv : ∀ b', τ' (v b') = if b' = b then C (v b') * (1 + X ()) else C (v b'))
 include hi hv
 
+omit hv in
 theorem toFinOne_map_eq_C (f : K) : toFinOne τ' (i f) = C (i f) := toFinOne_eq_C_of_eq_C τ' (hi f)
 
+omit hi in
 theorem toFinOne_var (b' : Fin s) : toFinOne τ' (v b') = if b' = b then C (v b') * (1 + X 0) else C (v b') := by
   split_ifs with h
   · exact toFinOne_eq_C_mul_one_add_X τ' (by rw [hv, ite_eq_left h])
@@ -56,14 +58,14 @@ theorem constantCoeff_toFinOne (hV : IsPureTranscendentalExtension i v) (f : K')
         rw [AlgHom.commutes, MvPowerSeries.algebraMap_apply, constantCoeff_C] }
   refine algHom_ext_of_adjoin_eq_top hV.2 φ (AlgHom.id k K') (fun f => ?_) (fun b' => ?_) f
   · change constantCoeff (toFinOne τ' (i f)) = i f
-    rw [toFinOne_map_eq_C hi hv, constantCoeff_C]
+    rw [toFinOne_map_eq_C hi, constantCoeff_C]
   · change constantCoeff (toFinOne τ' (v b')) = v b'
-    rw [toFinOne_var hi hv]
+    rw [toFinOne_var hv]
     split_ifs <;> simp
 
 theorem mapsToUnitMultiple_bot_toFinOne (a : Fin s) : MapsToUnitMultiple (⊥ : Subalgebra k K') (toFinOne τ') (v a) := by
   classical
-  have ht := toFinOne_var hi hv a
+  have ht := toFinOne_var hv a
   split_ifs at ht
   · refine ⟨1 + X 0, fun d => ?_, by simp, ht⟩
     rw [map_add, coeff_one, coeff_X]
@@ -96,17 +98,17 @@ theorem compExpand_toFinOne_eq_subst_torusLaw (hV : IsPureTranscendentalExtensio
   rw [← hφ, ← hψ]
   refine algHom_ext_of_adjoin_eq_top hV.2 φ ψ (fun f => ?_) (fun b' => ?_) f
   · change flattenMap (toFinOne τ') (toFinOne τ' (i f)) = (substAlgHom hasSubst_torusLaw) (toFinOne τ' (i f))
-    rw [toFinOne_map_eq_C hi hv, hφC, toFinOne_map_eq_C hi hv, flatten_C_C, hψC]
+    rw [toFinOne_map_eq_C hi, hφC, toFinOne_map_eq_C hi, flatten_C_C, hψC]
   · change flattenMap (toFinOne τ') (toFinOne τ' (v b')) = (substAlgHom hasSubst_torusLaw) (toFinOne τ' (v b'))
-    rw [toFinOne_var hi hv]
+    rw [toFinOne_var hv]
     split_ifs with h
-    · rw [map_mul, map_add, map_one, flattenMap_X, hφC, toFinOne_var hi hv, ite_eq_left h, map_mul, map_add, map_one,
+    · rw [map_mul, map_add, map_one, flattenMap_X, hφC, toFinOne_var hv, ite_eq_left h, map_mul, map_add, map_one,
         ← flattenRingHom_apply, map_mul, map_add, map_one, flattenRingHom_apply, flattenRingHom_apply, flatten_C_C, flatten_C_X,
         map_mul, map_add, map_one, hψC, coe_substAlgHom, subst_X hasSubst_torusLaw]
       unfold torusLaw
       simp only [ite_true, map_one, one_mul]
       ring
-    · rw [hφC, toFinOne_var hi hv, ite_eq_right h, flatten_C_C, hψC]
+    · rw [hφC, toFinOne_var hv, ite_eq_right h, flatten_C_C, hψC]
 
 end
 end Desingularization.SemistableReduction.CubeTranslations.TorusLaw

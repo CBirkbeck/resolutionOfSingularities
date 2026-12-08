@@ -66,7 +66,7 @@ theorem tateSpanOfFlagBasis_of_existsOrthonormalBasisOverAdjoin {k : Type u} [Fi
   obtain ⟨W, hW, hWr⟩ := exists_polynomial_lift_of_mem_adjoin_frameVectorReduction hR hFlagBasis wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (frameVectorAmbient hFlagBasis) with hwK
   set w : Fin m → P := fun i => (wK i : P) with hw
-  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_le_one hR hFlagBasis (W i) (hW i)
+  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_le_one hFlagBasis (W i) (hW i)
   have hwS : ∀ i, w i ∈ generatedSubring T.toUltrametricSetting := fun i => evalAmbient_mem_generatedSubring hFlagBasis (W i) _
   have hwA : ∀ i, w i ∈ T.toUltrametricSetting.adjoinRangeClosure := fun i => mem_adjoinRangeClosure_of_mem_generatedSubring (hwS i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)) := fun i => (hWr i).symm

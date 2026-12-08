@@ -56,7 +56,7 @@ lemma isRestr_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
 variable [CompleteSpace E] {q : σ → Polynomial E} (hq : ∀ ν, CoeffNormLeOne (q ν))
 include hq
 
-omit [IsUltrametricDist E] [CompleteSpace E] in
+omit [IsUltrametricDist E] [CompleteSpace E] hq in
 lemma substPowerSeriesCoeff_zero (m : ℕ) : substPowerSeriesCoeff q (0 : MvPowerSeries σ E) m = 0 := by simp [substPowerSeriesCoeff]
 
 lemma substPowerSeriesCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
@@ -64,7 +64,7 @@ lemma substPowerSeriesCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPower
     substPowerSeriesCoeff q (∑ i ∈ s, F i) m = ∑ i ∈ s, substPowerSeriesCoeff q (F i) m := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using substPowerSeriesCoeff_zero hq m
+  | empty => simpa using substPowerSeriesCoeff_zero m
   | insert b s hb ih =>
     have hs := isRestr_sum s F fun i hi => h i (Finset.mem_insert_of_mem hi)
     rw [Finset.sum_insert hb, Finset.sum_insert hb,

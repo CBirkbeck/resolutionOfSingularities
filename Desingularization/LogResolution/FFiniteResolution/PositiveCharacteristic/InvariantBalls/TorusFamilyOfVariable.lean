@@ -109,8 +109,10 @@ variable (hi : ∀ f, τ' (i f) = C (i f))
   (hv : ∀ b', τ' (v b') = if b' = b then C (v b') * (1 + X ()) else C (v b'))
 include hi hv
 
+omit hv in
 theorem compRenameFinOne_algHom_apply (f : K) : compRenameFinOne τ' (i f) = C (i f) := compRenameFinOne_eq_C_of_eq_C τ' (hi f)
 
+omit hi in
 theorem compRenameFinOne_apply_variable (b' : Fin s) : compRenameFinOne τ' (v b') = if b' = b then C (v b') * (1 + X 0) else C (v b') := by
   split_ifs with h
   · exact compRenameFinOne_eq_C_mul_one_add_X τ' (by rw [hv, ite_eq_left h])
@@ -120,14 +122,14 @@ theorem constantCoeff_compRenameFinOne (hV : IsPureTranscendentalBy i v) (f : K'
   refine ringHom_apply_eq_of_adjoin_eq_top hV.2 ((MvPowerSeries.constantCoeff (σ := Fin 1) (R := K')).comp (compRenameFinOne τ').toRingHom)
     (RingHom.id K') (fun f => ?_) (fun b' => ?_) f
   · change constantCoeff (compRenameFinOne τ' (i f)) = i f
-    rw [compRenameFinOne_algHom_apply hi hv, constantCoeff_C]
+    rw [compRenameFinOne_algHom_apply hi, constantCoeff_C]
   · change constantCoeff (compRenameFinOne τ' (v b')) = v b'
-    rw [compRenameFinOne_apply_variable hi hv]
+    rw [compRenameFinOne_apply_variable hv]
     split_ifs <;> simp
 
 theorem isUnitMultiple_bot_compRenameFinOne (a : Fin s) : IsUnitMultiple (⊥ : Subalgebra (Desingularization.LogResolution.primeSubfield k) K') (compRenameFinOne τ') (v a) := by
   classical
-  have ht := compRenameFinOne_apply_variable hi hv a
+  have ht := compRenameFinOne_apply_variable hv a
   split_ifs at ht
   · refine ⟨1 + X 0, fun d => ?_, by simp, ht⟩
     rw [map_add, coeff_one, coeff_X]
@@ -160,17 +162,17 @@ theorem compExpansion_compRenameFinOne_eq_subst_torusLaw (hV : IsPureTranscenden
   rw [← hφ, ← hψ]
   refine ringHom_apply_eq_of_adjoin_eq_top hV.2 φ.toRingHom ψ.toRingHom (fun f => ?_) (fun b' => ?_) f
   · change mapCoeffsFlattenAlgHom (compRenameFinOne τ') (compRenameFinOne τ' (i f)) = (substAlgHom hasSubst_groupLaw) (compRenameFinOne τ' (i f))
-    rw [compRenameFinOne_algHom_apply hi hv, hφC, compRenameFinOne_algHom_apply hi hv, flattenSum_C_C, hψC]
+    rw [compRenameFinOne_algHom_apply hi, hφC, compRenameFinOne_algHom_apply hi, flattenSum_C_C, hψC]
   · change mapCoeffsFlattenAlgHom (compRenameFinOne τ') (compRenameFinOne τ' (v b')) = (substAlgHom hasSubst_groupLaw) (compRenameFinOne τ' (v b'))
-    rw [compRenameFinOne_apply_variable hi hv]
+    rw [compRenameFinOne_apply_variable hv]
     split_ifs with h
-    · rw [map_mul, map_add, map_one, mapCoeffsFlattenAlgHom_X, hφC, compRenameFinOne_apply_variable hi hv, ite_eq_left h, map_mul, map_add, map_one,
+    · rw [map_mul, map_add, map_one, mapCoeffsFlattenAlgHom_X, hφC, compRenameFinOne_apply_variable hv, ite_eq_left h, map_mul, map_add, map_one,
         ← flattenSumRingHom_apply, map_mul, map_add, map_one, flattenSumRingHom_apply, flattenSumRingHom_apply, flattenSum_C_C, flat_C_X,
         map_mul, map_add, map_one, hψC, coe_substAlgHom, subst_X hasSubst_groupLaw]
       unfold torusLaw
       simp only [ite_true, map_one, one_mul]
       ring
-    · rw [hφC, compRenameFinOne_apply_variable hi hv, ite_eq_right h, flattenSum_C_C, hψC]
+    · rw [hφC, compRenameFinOne_apply_variable hv, ite_eq_right h, flattenSum_C_C, hψC]
 
 theorem compRenameFinOne_mem_polynomialSubalgebra (S₀ : Subalgebra k K) :
     ∀ f ∈ Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v),
@@ -183,16 +185,16 @@ theorem compRenameFinOne_mem_polynomialSubalgebra (S₀ : Subalgebra k K) :
       add_mem' := fun {x y} (hx : compRenameFinOne τ' x ∈ polynomialSubalgebra S' (Fin 1)) (hy : compRenameFinOne τ' y ∈ polynomialSubalgebra S' (Fin 1)) =>
         show compRenameFinOne τ' (x + y) ∈ polynomialSubalgebra S' (Fin 1) by rw [map_add]; exact Subalgebra.add_mem _ hx hy
       algebraMap_mem' := fun c => show compRenameFinOne τ' (algebraMap k K' c) ∈ polynomialSubalgebra S' (Fin 1) by
-        rw [← i.commutes c, compRenameFinOne_algHom_apply hi hv]; exact C_mem_coeffSubalgebra (by rw [i.commutes]; exact S'.algebraMap_mem c) }
+        rw [← i.commutes c, compRenameFinOne_algHom_apply hi]; exact C_mem_coeffSubalgebra (by rw [i.commutes]; exact S'.algebraMap_mem c) }
   have : S' ≤ Tq := by
     rw [Algebra.adjoin_le_iff]
     rintro _ (⟨f, hf, rfl⟩ | ⟨b', rfl⟩)
     · change compRenameFinOne τ' (i f) ∈ polynomialSubalgebra S' (Fin 1)
-      rw [compRenameFinOne_algHom_apply hi hv]
+      rw [compRenameFinOne_algHom_apply hi]
       exact C_mem_coeffSubalgebra (Algebra.subset_adjoin (Or.inl ⟨f, hf, rfl⟩))
     · change compRenameFinOne τ' (v b') ∈ polynomialSubalgebra S' (Fin 1)
       have hvS : v b' ∈ S' := Algebra.subset_adjoin (Or.inr ⟨b', rfl⟩)
-      rw [compRenameFinOne_apply_variable hi hv]
+      rw [compRenameFinOne_apply_variable hv]
       split_ifs
       · exact Subalgebra.mul_mem _ (C_mem_coeffSubalgebra hvS)
           (Subalgebra.add_mem _ (Subalgebra.one_mem _) (X_mem_coeffSubalgebra _ _))
@@ -220,7 +222,7 @@ theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i
             ← hτ₁, ← hτ₂]; ring
       algebraMap_mem' := fun c => by
         refine ⟨MvPolynomial.C (algebraMap k K' c), 1, by simp, ?_⟩
-        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, ← i.commutes c, compRenameFinOne_algHom_apply hi hv] }
+        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, ← i.commutes c, compRenameFinOne_algHom_apply hi] }
   refine mem_of_adjoin_eq_top hV.2 S (fun x hx => ?_) (fun f => ?_) (fun b' => ?_) f
   · by_cases h0 : x = 0
     · rw [h0, inv_zero]; exact S.zero_mem
@@ -235,13 +237,13 @@ theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i
     · have h1 : compRenameFinOne τ' x⁻¹ * compRenameFinOne τ' x = 1 := by rw [← map_mul, inv_mul_cancel₀ h0, map_one]
       rw [MvPolynomial.coe_mul, MvPolynomial.coe_mul, MvPolynomial.coe_C, ← hτ]
       linear_combination ((Q : MvPowerSeries (Fin 1) K') * C x⁻¹) * h1
-  · exact ⟨MvPolynomial.C (i f), 1, by simp, by rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_algHom_apply hi hv]⟩
+  · exact ⟨MvPolynomial.C (i f), 1, by simp, by rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_algHom_apply hi]⟩
   · by_cases hb : b' = b
     · refine ⟨MvPolynomial.C (v b') * (1 + MvPolynomial.X 0), 1, by simp, ?_⟩
       rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_mul, MvPolynomial.coe_add, MvPolynomial.coe_one,
-        MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, ite_eq_left hb]
+        MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hv, ite_eq_left hb]
     · exact ⟨MvPolynomial.C (v b'), 1, by simp, by
-        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, ite_eq_right hb]⟩
+        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hv, ite_eq_right hb]⟩
 
 theorem compRenameFinOne_isCarriedBy_adjoin (hV : IsPureTranscendentalBy i v) (hp : 1 < ringExpChar K') (S₀ : Subalgebra k K) (R : Subalgebra k K')
     (hSR : Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v) ≤ R) :
@@ -264,7 +266,7 @@ theorem compRenameFinOne_isCarriedBy_adjoin (hV : IsPureTranscendentalBy i v) (h
       obtain ⟨P, hP, hPe⟩ := exists_mvPolynomial_of_mem_polynomialSubalgebra S' _ (hpoly f hf)
       refine ⟨1, P, 0, h1S, hP, by simp, fun d => by rw [map_zero]; exact S'.zero_mem, ?_⟩
       rw [MvPolynomial.coe_one, one_mul, hPe, sub_self, mul_zero]
-  · rw [← i.commutes c, compRenameFinOne_algHom_apply hi hv, sub_self, mul_zero]
+  · rw [← i.commutes c, compRenameFinOne_algHom_apply hi, sub_self, mul_zero]
   · refine ⟨Set.univ, ⟨hp, fun _ _ => trivial, fun f _ => Subring.subset_closure (Or.inr trivial)⟩,
       fun f _ => ?_⟩
     obtain ⟨Nn, Q, hQ, hτ⟩ := exists_mul_eq_polynomial_compRenameFinOne hi hv hV f
@@ -301,7 +303,7 @@ theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [No
         · rw [map_add, map_add, map_add, map_mul, map_mul, map_mul, ← hg₁, ← hg₂]; ring
       algebraMap_mem' := fun c => by
         refine ⟨MvPolynomial.C (algebraMap k K' c), 1, by simp, ?_, ?_⟩
-        · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, ← i.commutes c, compRenameFinOne_algHom_apply hi hv]
+        · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, ← i.commutes c, compRenameFinOne_algHom_apply hi]
         · change g (P' (algebraMap k K' c)) * ev 1 = ev (MvPolynomial.C (algebraMap k K' c))
           rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, ← i.commutes c, hgi]
           rfl }
@@ -327,18 +329,18 @@ theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [No
       have e1 : g (P' x⁻¹) * g (P' x) = 1 := by rw [← map_mul, ← map_mul, inv_mul_cancel₀ h0, map_one, map_one]
       linear_combination (ev Q * (P' : K' →+* Ω) x⁻¹) * e1
   · refine ⟨MvPolynomial.C (i f), 1, by simp, ?_, ?_⟩
-    · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_algHom_apply hi hv]
+    · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_algHom_apply hi]
     · rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, hgi]
       rfl
   · by_cases hb : b' = b
     · refine ⟨MvPolynomial.C (v b') * (1 + MvPolynomial.X 0), 1, by simp, ?_, ?_⟩
       · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_mul, MvPolynomial.coe_add, MvPolynomial.coe_one,
-          MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, ite_eq_left hb]
+          MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hv, ite_eq_left hb]
       · rw [map_one, mul_one, map_mul, map_add, map_one, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X',
           hgv, ite_eq_left hb]
         rfl
     · refine ⟨MvPolynomial.C (v b'), 1, by simp, ?_, ?_⟩
-      · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, ite_eq_right hb]
+      · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hv, ite_eq_right hb]
       · rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, hgv, ite_eq_right hb]
         rfl
 
@@ -357,7 +359,7 @@ theorem torusOfVariableIsFamily (k : Type u) [Field k] [Desingularization.LogRes
   have hid : ∀ f, constantCoeff (compRenameFinOne τ' f) = f := constantCoeff_compRenameFinOne hi hv hV
   have hT : compRenameFinOne τ' 1 = C 1 := by rw [map_one, map_one]
   have hfix : IsInvariantUnderUnitPolydisc η' (compRenameFinOne τ') :=
-    hG.tor (compRenameFinOne τ') hV hg (fun a => (hc a).1.le) (compRenameFinOne_algHom_apply hi hv) (isUnitMultiple_bot_compRenameFinOne hi hv)
+    hG.tor (compRenameFinOne τ') hV hg (fun a => (hc a).1.le) (compRenameFinOne_algHom_apply hi) (isUnitMultiple_bot_compRenameFinOne hi hv)
   have hS'B : Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v) ≤
       Algebra.adjoin k (i '' (R₀ : Set K) ∪ Set.range v) :=
     Algebra.adjoin_mono (Set.union_subset_union_left _ (Set.image_mono hSR))

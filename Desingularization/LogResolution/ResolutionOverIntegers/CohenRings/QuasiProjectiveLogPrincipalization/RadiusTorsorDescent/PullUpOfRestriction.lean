@@ -22,7 +22,7 @@ variable {K K₂ : Type u} [Field K] [Algebra k K] [FaithfulSMul k K] [Field K�
   [Algebra K K₂] [IsScalarTower k K K₂]
 variable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
 
-omit [IsLocalRing k] in
+omit [IsLocalRing k] [CharZero k] in
 theorem pullUp_of_restriction_radiusTorsor (hGOp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.LogRegularLocusOpen k tt) (hTGp : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.RadiusTorsorIsLogRegular k tt) (hsc : BoundaryContainsParameters F tt)
     (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) (hr : 0 < r₀)
     (hPr : ∀ R ∈ F.X, IsPrincipalAt F.π R) {s J : IdealSheaf k K} (hs : F.IsAdmissibleIdeal F.X s) (hJ : F.IsAdmissibleIdeal F.X J)

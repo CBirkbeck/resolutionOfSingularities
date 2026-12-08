@@ -94,6 +94,7 @@ section
 variable (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
 include H he
 
+omit H in
 theorem mul_mem_sup_adjoin : e * u ∈ K ⊔ k⟮u⟯ := by
   rcases he with rfl | rfl
   · simpa using mem_sup_adjoin u
@@ -106,15 +107,16 @@ theorem norm_mul_lt_one : ‖e * u‖ < 1 := by
   rw [norm_mul, h1, one_mul, norm_adjoined_eq H he]
   exact_mod_cast H.r1
 
+omit [Field k] [Algebra k κ] H in
 theorem norm_mul_le_one_of_norm_le_one {s : Desingularization.AbsorbingWords.RealHahnSeries κ} (hs : ‖s‖ ≤ 1) : ‖e * s‖ ≤ 1 := by
   have h1 : ‖e‖ = 1 := by rcases he with rfl | rfl <;> simp
   rwa [norm_mul, h1, one_mul]
 
 theorem apply_mul_adjoined (P : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
-    P ⟨e * u, mul_mem_sup_adjoin H he⟩ = e * P ⟨u, mem_sup_adjoin u⟩ := by
+    P ⟨e * u, mul_mem_sup_adjoin he⟩ = e * P ⟨u, mem_sup_adjoin u⟩ := by
   rcases he with rfl | rfl
   · simp only [one_mul]
-  · have : (⟨-1 * u, mul_mem_sup_adjoin H (Or.inr rfl)⟩ : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))) =
+  · have : (⟨-1 * u, mul_mem_sup_adjoin (Or.inr rfl)⟩ : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))) =
         -⟨u, mem_sup_adjoin u⟩ := Subtype.ext (by simp)
     rw [this, map_neg]; ring
 
@@ -123,13 +125,13 @@ theorem ActsThroughHenselianFunction.adjoined : ActsThroughHenselianFunction Ch 
   refine ⟨mem_sup_adjoin u, hu1, fun π => π (C (toInteger u (mem_sup_adjoin u) hu1)), Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply _, fun P s hP hs => ?_⟩
   beta_reduce
   rw [evalPoint_restrictPoint_C]
-  exact shiftAction_apply_u H hP (norm_mul_le_one_of_norm_le_one H he hs)
+  exact shiftAction_apply_u H hP (norm_mul_le_one_of_norm_le_one he hs)
 
 theorem shiftAction_coordinates (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ}
     {s : Fin 1 → Desingularization.AbsorbingWords.RealHahnSeries κ} (hP : IsPointOverValuation (valuationAdjoin K u) P) (hs : ‖s 0‖ ≤ 1) :
     shiftAction (C := Ch) (j := j) (r := r) P (e * s 0) ⟨Ch.coordinates l, coordinates_mem_sup_adjoin Ch u l⟩ =
-      Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s (shiftedCoordinates Ch j e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he).le l) := by
-  have h1 := (isShiftFixingGenerator_shiftAction_and_sameGraded H hP (norm_mul_le_one_of_norm_le_one H he hs)).1.1.2 l ⟨Ch.coordinates l, localRing_le_toSubalgebra Ch (coordinates_mem_localRing Ch l)⟩ rfl
+      Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s (shiftedCoordinates Ch j e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he).le l) := by
+  have h1 := (isShiftFixingGenerator_shiftAction_and_sameGraded H hP (norm_mul_le_one_of_norm_le_one he hs)).1.1.2 l ⟨Ch.coordinates l, localRing_le_toSubalgebra Ch (coordinates_mem_localRing Ch l)⟩ rfl
   simp only [AlgHom.comp_apply] at h1
   change shiftAction P (e * s 0) ⟨Ch.coordinates l, coordinates_mem_sup_adjoin Ch u l⟩ = _
   refine h1.trans ?_
@@ -141,7 +143,7 @@ theorem shiftAction_coordinates (l : Ch.CoordinateIndex) {P : (K ⊔ k⟮u⟯ : 
   · rw [map_zero, add_zero, add_zero, evalPoint_restrictPoint_C, e2]
 
 theorem ActsThroughHenselianFunction.coordinates (l : Ch.CoordinateIndex) : ActsThroughHenselianFunction Ch j r u e (Ch.coordinates l) := by
-  refine ⟨coordinates_mem_sup_adjoin Ch u l, norm_coordinates_le_one Ch l, fun π => π (shiftedCoordinates Ch j e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he).le l),
+  refine ⟨coordinates_mem_sup_adjoin Ch u l, norm_coordinates_le_one Ch l, fun π => π (shiftedCoordinates Ch j e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he).le l),
     Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_of_sub_mem (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply _) ?_, fun P s hP hs => shiftAction_coordinates H he l hP hs⟩
   simp only [shiftedCoordinates, coordinatesInInteger, add_sub_cancel_left]
   split_ifs

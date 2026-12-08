@@ -77,6 +77,7 @@ theorem stalkClosedPointTo_eq_stalkToField (x : S) (L : Subalgebra k K) [IsLocal
     rw [← ht', map_div₀]
   rw [hg, eq_div_iff hg2, hβ]
 
+omit [FaithfulSMul k K] in
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_dominates_birationalModel_point_of_map_eq_span (I : S.IdealSheafData) (hf : Desingularization.Blowup.IsBlowupAlongIdealSheaf f I) (x : S) (L : Subalgebra k K) [IsLocalRing L]
     (hd : Dominates L (M.point x)) (V : S.affineOpens) (hV : x ∈ (V : S.Opens)) (j : L) (hj : (j : K) ≠ 0)

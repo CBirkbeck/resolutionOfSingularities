@@ -41,14 +41,14 @@ theorem shiftAction_root (H : ShiftHypotheses Ch j r u) (he : e = 1 ∨ e = -1)
     (P : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (s : Fin 1 → Desingularization.AbsorbingWords.RealHahnSeries κ)
     (hP : IsPointOverValuation (valuationAdjoin K u) P) (hs : ‖s 0‖ ≤ 1) :
     shiftAction (C := Ch) (j := j) (r := r) P (e * s 0) ⟨θ, root_mem_sup_adjoin Ch u hstd⟩ =
-      rootOfPoint (F := Desingularization.AbsorbingWords.RealHahnSeries κ) (shiftedRootPresentation Ch j u htriv hstd e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he)) ⟨0, Nat.zero_lt_one⟩
+      rootOfPoint (F := Desingularization.AbsorbingWords.RealHahnSeries κ) (shiftedRootPresentation Ch j u htriv hstd e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he)) ⟨0, Nat.zero_lt_one⟩
         (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s) := by
-  have hs' : ‖e * s 0‖ ≤ 1 := norm_mul_le_one_of_norm_le_one H he hs
+  have hs' : ‖e * s 0‖ ≤ 1 := norm_mul_le_one_of_norm_le_one he hs
   set Q := shiftAction (C := Ch) (j := j) (r := r) P (e * s 0) with hQ
   have hAdm : Desingularization.HenselianFunctions.IsAdmissible (maxIdealPolynomial K u) (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s) :=
     Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint (valuationAdjoin K u) (valuationAdjoin K u).integer le_rfl (restrictPoint P (valuationAdjoin K u).integer) (fun x => hP x.1) s
       (fun i => by rw [Subsingleton.elim i 0]; exact hs)
-  have hcomp : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s).comp (shiftedCoordinateEval Ch j htriv e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he).le) =
+  have hcomp : (Desingularization.HenselianFunctions.evalPoint (restrictPoint P (valuationAdjoin K u).integer) s).comp (shiftedCoordinateEval Ch j htriv e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he).le) =
       (Q : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)) →+* Desingularization.AbsorbingWords.RealHahnSeries κ).comp
         (aeval (coordinatesInAdjoin Ch u) : MvPolynomial Ch.CoordinateIndex k →ₐ[k] _).toRingHom := by
     refine MvPolynomial.ringHom_ext (fun c => ?_) (fun l => ?_)
@@ -72,7 +72,7 @@ theorem ActsThroughHenselianFunction.root (H : ShiftHypotheses Ch j r u) (he : e
     (htriv : ∀ c : k, ‖Algebra.algebraMap k (Desingularization.AbsorbingWords.RealHahnSeries κ) c‖ ≤ 1) (hstd : Ch.IsStandardEtale θ G)
     (hS : Desingularization.HenselianFunctions.ExistsUniqueHenselSolution (ValuationIntegerPolynomialRing K u) (Desingularization.AbsorbingWords.RealHahnSeries κ) (maxIdealPolynomial K u)) : ActsThroughHenselianFunction Ch j r u e θ :=
   ⟨root_mem_sup_adjoin Ch u hstd, norm_root_le_one Ch hstd,
-    rootOfPoint (F := Desingularization.AbsorbingWords.RealHahnSeries κ) (shiftedRootPresentation Ch j u htriv hstd e (mul_mem_sup_adjoin H he) (norm_mul_lt_one H he)) ⟨0, Nat.zero_lt_one⟩,
+    rootOfPoint (F := Desingularization.AbsorbingWords.RealHahnSeries κ) (shiftedRootPresentation Ch j u htriv hstd e (mul_mem_sup_adjoin he) (norm_mul_lt_one H he)) ⟨0, Nat.zero_lt_one⟩,
     isHenselianFunctionWithResidue_rootOfPoint hS, fun P s hP hs => shiftAction_root H he htriv hstd hS P s hP hs⟩
 
 end Desingularization.SemistableReduction.EquivariantActions.ShiftAction

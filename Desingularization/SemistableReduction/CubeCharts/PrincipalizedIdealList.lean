@@ -58,17 +58,17 @@ theorem isStable_of_mem_principalizedIdealList (ht : A.IsStable t) (hW₁ : A.Is
     · exact isStable_powDivIdeal hC A hD _ _
   · exact isStable_crossSumIdeal hC A d ht hW₁ hD _ _ _
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] hC in
 theorem powMulIdeal_mem_principalizedIdealList (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powMulIdeal t W₁ d ν.factorial n ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] hC in
 theorem powDivIdeal_mem_principalizedIdealList (ν : ℕ) {n : ℕ} (hn : n ≤ ν) : powDivIdeal D ν.factorial n ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range]
   exact Or.inr (Or.inl ⟨n, by omega, by simp⟩)
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] hC in
 theorem crossSumIdeal_mem_principalizedIdealList (ν : ℕ) {n m : ℕ} (hn : n ≤ ν) (hm : m ≤ ν) :
     crossSumIdeal t W₁ D d ν.factorial n m ∈ principalizedIdealList t W₁ J D d ν := by
   simp only [principalizedIdealList, List.mem_cons, List.mem_append, List.mem_flatMap, List.mem_range, List.mem_map]

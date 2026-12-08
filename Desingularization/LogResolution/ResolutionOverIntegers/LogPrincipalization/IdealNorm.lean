@@ -83,15 +83,18 @@ theorem idealNorm_unitIdeal (w : NormSphere F) : idealNorm F.X (unitIdeal : Idea
   exact ((hP.norm_ops F.var (isAdmissibleIdeal_unitIdeal hM).1 (isAdmissibleIdeal_unitIdeal hM).1 ⟨R, hR, hc⟩).2.2.2.2.2.2 R hR hc).2
     (show (1 : K) ∈ (R : Set K) from R.one_mem)
 
+omit hM in
 theorem idealNorm_nonneg_and_le_one {J : IdealSheaf Λ K} (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     0 ≤ idealNorm F.X J w.1 ∧ idealNorm F.X J w.1 ≤ 1 :=
   let h := hP.norm_ops F.var hJ.1 hJ.1 (exists_isCentredAt w)
   ⟨h.2.2.2.2.1, h.2.2.2.2.2.1⟩
 
+omit hM in
 theorem idealNorm_idealMul {I J : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     idealNorm F.X (idealMul I J) w.1 = idealNorm F.X I w.1 * idealNorm F.X J w.1 :=
   (hP.norm_ops F.var hI.1 hJ.1 (exists_isCentredAt w)).1
 
+omit hM in
 theorem idealNorm_idealAdd {I J : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (hJ : F.IsAdmissibleIdeal F.X J) (w : NormSphere F) :
     idealNorm F.X (idealAdd I J) w.1 = max (idealNorm F.X I w.1) (idealNorm F.X J w.1) :=
   (hP.norm_ops F.var hI.1 hJ.1 (exists_isCentredAt w)).2.1

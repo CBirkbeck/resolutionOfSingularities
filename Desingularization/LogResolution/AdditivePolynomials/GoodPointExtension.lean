@@ -126,7 +126,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hm)
   · rw [norm_sub_rev]; exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hm)
 
-omit [IsAlgClosed P] in
+omit [IsAlgClosed P] hιC in
 theorem isGoodPoint_comp_inclusion (hKA : K'.toSubring ≤ AA) (x' : AA →+* P) (hx' : IsGoodPoint K' AA x') :
     IsGoodPoint ι.fieldRange CC (x'.comp (Subring.inclusion hle)) := by
   refine ⟨fun y => hx'.1 _, ?_⟩

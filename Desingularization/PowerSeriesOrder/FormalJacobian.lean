@@ -71,7 +71,7 @@ theorem formalPartialDeriv_taylor [CharP P p] (hu : SpansOverPthPowers p u) (h5 
       rw [map_pow, coeff_single_eq_constantCoeff_formalPartialDeriv, formalPartialDeriv_pow_char, map_zero]
     rw [e, map_zero, sub_zero, map_pow, formalPartialDeriv_pow_char]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 theorem jacobian_taylor_eq_taylor_det [CharP P p] (hu : SpansOverPthPowers p u) (h5 : ∀ x I, coeff I (tay' x) ∈ K')
     (hc : ∀ x, constantCoeff (tay' x) = x) (hu' : ∀ m, tay' (u m) = C (u m : P) + X m)
     (xs : Fin j → K') :

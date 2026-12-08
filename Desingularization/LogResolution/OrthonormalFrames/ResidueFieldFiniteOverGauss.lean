@@ -78,7 +78,7 @@ theorem exists_not_linearIndependent_of_residueFieldFiniteOverGauss [Fact p.Prim
   classical
   obtain ⟨W, hW, hWr⟩ := exists_polynomial_lift_of_mem_adjoin_frameVectorReduction hR hFlagBasis wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (frameVectorAmbient hFlagBasis) with hwK
-  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_le_one hR hFlagBasis (W i) (hW i)
+  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_le_one hFlagBasis (W i) (hW i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restrictTaylor (wK i)) := fun i => (hWr i).symm
   have hG : IsGaussVariables T.K' (fun i => (wK i : P)) := isGaussVariables_of_algebraicIndependent_reduction hR wK hw1 wb hwr hind
   have : CompleteSpace P := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete T.big.sph

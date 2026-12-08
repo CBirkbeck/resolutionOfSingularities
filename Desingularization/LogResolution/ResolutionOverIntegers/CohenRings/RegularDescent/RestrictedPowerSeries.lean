@@ -48,6 +48,7 @@ omit hp in
 theorem natCast_mvPolynomial_quotient_eq_zero : ((p : ℕ) : MvPolynomial (Fin N) (S ⧸ Ideal.span {(p : S)})) = 0 := by
   rw [← map_natCast (C (σ := Fin N)), natCast_quotient_span_self_eq_zero, map_zero]
 
+omit hp in
 theorem map_quotientMk_eq_zero_of_mem_span_natCast (a : MvPolynomial (Fin N) S)
     (ha : a ∈ Ideal.span {((p : ℕ) : MvPolynomial (Fin N) S)}) :
     MvPolynomial.map (Ideal.Quotient.mk (Ideal.span {(p : S)})) a = 0 := by

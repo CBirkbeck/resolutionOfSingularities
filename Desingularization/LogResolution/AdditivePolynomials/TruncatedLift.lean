@@ -74,7 +74,7 @@ theorem existsApproximateLift_of_tateSubmoduleNormedGenerators (hT : TateSubmodu
     refine ⟨⟨fun m => ⟨by rw [coeff_substPolynomials]; exact substPolynomialsCoeff_mem hN hqN (fun I => hKN _ (hK1 I).1) m,
       by rw [coeff_substPolynomials]; exact norm_substPolynomialsCoeff_le hqle zero_le_one (fun I => (hK1 I).2) m⟩,
       by simpa only [coeff_substPolynomials] using tendsto_norm_substPolynomialsCoeff hqle hr⟩, ?_, fun m => ?_⟩
-    · rw [coeff_substPolynomials, substPolynomialsCoeff_zero_eq_evalTsum hqle, hq0, hev]
+    · rw [coeff_substPolynomials, substPolynomialsCoeff_zero_eq_evalTsum, hq0, hev]
     · rw [coeff_substPolynomials]; exact norm_substPolynomialsCoeff_sub_lt_one hD hKC hq hr hK1 y hev.symm m
   · intro y hy y' hy' hy1 hy1'
     have hs := add_mem hy hy'
@@ -127,7 +127,7 @@ theorem existsApproximateLift_of_tateSubmoduleNormedGenerators (hT : TateSubmodu
     have e : substPolynomials q (G c - MvPowerSeries.C c) = substPolynomials q (G c) - PowerSeries.C c := by
       ext m
       simp only [map_sub, coeff_substPolynomials]
-      rw [substPolynomialsCoeff_sub hqle r1 (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C c), substPolynomialsCoeff_C hqle]
+      rw [substPolynomialsCoeff_sub hqle r1 (Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_C c), substPolynomialsCoeff_C]
     rwa [e] at hH
 
 end Desingularization.LogResolution.AnalyticFrames

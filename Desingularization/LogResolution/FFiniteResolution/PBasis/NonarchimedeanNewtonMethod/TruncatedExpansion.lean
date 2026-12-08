@@ -77,7 +77,7 @@ theorem valuation_prod_taylorPoint_pow_sub_le (h0 : ∀ i, w (c0 i : E) ≤ 1) {
       simpa using h)
   simpa using this
 
-omit [Field kst] in
+omit [Field kst] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_truncatedExpansion_sub_le (h1 : ∀ c, w (alK c : E) ≤ 1) (h0 : ∀ i, w (c0 i : E) ≤ 1) {U U' : β → E}
     (hU : ∀ k, w (U k) ≤ 1) (hU' : ∀ k, w (U' k) ≤ 1) {d : ℝ≥0} (hd : ∀ k, w (U k - U' k) ≤ d) (n : ℕ) (c : kst) :
     w (aeval U (truncatedExpansion p K0 eI ex c0 alK n c) - aeval U' (truncatedExpansion p K0 eI ex c0 alK n c)) ≤ d := by

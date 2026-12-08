@@ -46,7 +46,7 @@ lemma isClosed_fieldRange (hσ : IsIsometricSubstMap G W σ) : IsClosed (σ.fiel
   rw [RingHom.coe_fieldRange]
   exact (AddMonoidHomClass.isometry_of_norm σ hσ.1).isUniformInducing.isComplete_range.isClosed
 
-omit [CharP P p] [IsUltrametricDist P] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma exists_mem_fieldRange_one_lt_norm (hσ : IsIsometricSubstMap G W σ) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) :
     ∃ x ∈ σ.fieldRange, 1 < ‖x‖ := by
   obtain ⟨l, hl⟩ := hon 2 (by norm_num)

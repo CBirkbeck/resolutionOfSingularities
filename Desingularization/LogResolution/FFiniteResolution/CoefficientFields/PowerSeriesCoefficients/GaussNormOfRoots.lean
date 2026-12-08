@@ -280,6 +280,7 @@ theorem minpoly_map_ne_zero_coeff_mem_eval_eq_zero : ((minpoly E τ).map E.subty
   · have := minpoly.aeval E τ
     rwa [aeval_def, eval₂_eq_eval_map] at this
 
+omit hmin in
 include hUtr in
 omit [IsAlgClosed Ω] in
 theorem sub_root_ne_zero : U - τ ≠ 0 := by
@@ -291,7 +292,7 @@ include hUtr in
 theorem valuation_eval_eq_gaussNorm_taylor (Q : Polynomial Ω) (hc : ∀ i, IsIntegral E (Q.coeff i)) :
     (w (Q.eval U) : ℝ) = Polynomial.gaussNorm (absoluteValue w) (w (U - τ) : ℝ) (taylor τ Q) := by
   have hpos : 0 < w (U - τ) := by
-    rw [pos_iff_ne_zero, _root_.map_ne_zero]; exact sub_root_ne_zero hτ hmin hUtr
+    rw [pos_iff_ne_zero, _root_.map_ne_zero]; exact sub_root_ne_zero hτ hUtr
   refine valuation_eval_eq_gaussNorm_of_roots_eq_max w (w (U - τ)) hpos τ U Q fun r hr => ?_
   have hQ : Q ≠ 0 := fun h => by rw [h, roots_zero] at hr; exact Multiset.notMem_zero r hr
   have hri : IsIntegral E r := isIntegral_of_isRoot_of_isIntegral_coeff E Q hQ hc r ((mem_roots hQ).1 hr)
@@ -563,7 +564,7 @@ theorem distToAlgebraicNotAttained_of_transcendentalOverClosure (hUC : Transcend
     rw [σ.rr] at hmem
     obtain ⟨xs, hxs⟩ := hmem
     rw [Desingularization.LogResolution.Henselization.AbhyankarIndependence.multiplicativelyIndependentValues_restrict_iff] at hxs
-    have hx0 : w (σ.U - τ) ≠ 0 := (_root_.map_ne_zero w).2 (sub_root_ne_zero hτ hmin hUtr)
+    have hx0 : w (σ.U - τ) ≠ 0 := (_root_.map_ne_zero w).2 (sub_root_ne_zero hτ hUtr)
     have hy0 : y ≠ 0 := by
       intro h; rw [h, map_zero, eq_comm, mul_eq_zero] at hwy
       rcases hwy with h | h

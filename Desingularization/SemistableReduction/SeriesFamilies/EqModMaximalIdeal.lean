@@ -58,6 +58,7 @@ theorem coeff_mul_mem_nonunits {F G : MvPowerSeries σ K} (hF : HasCoeffsIn z F)
   rw [coeff_mul]
   exact nonunit_sum hb hz _ _ fun p _ => nonunit_mul hb hz (hF _) (hG _)
 
+omit hb hz in
 theorem eqModMaximalIdeal_refl {F : MvPowerSeries σ K} (hF : HasCoeffsIn z F) : EqModMaximalIdeal z F F :=
   ⟨hF, hF, fun d => by simp only [sub_self, map_zero]; exact ⟨z.zero_mem, fun h => h.2.1 rfl⟩⟩
 
@@ -80,7 +81,7 @@ theorem eqModMaximalIdeal_pow {F F' : MvPowerSeries σ K} (hF : EqModMaximalIdea
   induction n with
   | zero =>
     simp only [pow_zero]
-    exact eqModMaximalIdeal_refl hb hz fun d => by
+    exact eqModMaximalIdeal_refl fun d => by
       rw [coeff_one]; split_ifs
       · exact z.one_mem
       · exact z.zero_mem
@@ -92,7 +93,7 @@ theorem eqModMaximalIdeal_prod {ι : Type*} (s : Finset ι) (F F' : ι → MvPow
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.prod_empty]
-    exact eqModMaximalIdeal_refl hb hz fun d => by
+    exact eqModMaximalIdeal_refl fun d => by
       rw [coeff_one]; split_ifs
       · exact z.one_mem
       · exact z.zero_mem
@@ -106,7 +107,7 @@ theorem eqModMaximalIdeal_sum {ι : Type*} (s : Finset ι) (F F' : ι → MvPowe
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    exact eqModMaximalIdeal_refl hb hz fun d => by simp only [map_zero]; exact z.zero_mem
+    exact eqModMaximalIdeal_refl fun d => by simp only [map_zero]; exact z.zero_mem
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact eqModMaximalIdeal_add hb hz (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
@@ -129,7 +130,7 @@ theorem eqModMaximalIdeal_homogeneousForm {ρ : ℕ} (q : MvPolynomial (Fin ρ) 
     (F G F' G' : Fin ρ → MvPowerSeries σ K) (hF : ∀ i, EqModMaximalIdeal z (F i) (F' i)) (hG : ∀ i, EqModMaximalIdeal z (G i) (G' i)) :
     EqModMaximalIdeal z (homogeneousForm q D F G) (homogeneousForm q D F' G') := by
   unfold homogeneousForm
-  refine eqModMaximalIdeal_sum hb hz _ _ _ fun α _ => eqModMaximalIdeal_mul hb hz (eqModMaximalIdeal_refl hb hz (hasCoeffsIn_C hb hz (hq α))) ?_
+  refine eqModMaximalIdeal_sum hb hz _ _ _ fun α _ => eqModMaximalIdeal_mul hb hz (eqModMaximalIdeal_refl (hasCoeffsIn_C hb hz (hq α))) ?_
   exact eqModMaximalIdeal_prod hb hz _ _ _ fun i _ => eqModMaximalIdeal_mul hb hz (eqModMaximalIdeal_pow hb hz (hF i) _) (eqModMaximalIdeal_pow hb hz (hG i) _)
 
 theorem ratiosAlgIndependentAt_of_eqModMaximalIdeal {ρ : ℕ} (F G F' G' : Fin ρ → MvPowerSeries σ K) (h : RatiosAlgIndependentAt z F G)

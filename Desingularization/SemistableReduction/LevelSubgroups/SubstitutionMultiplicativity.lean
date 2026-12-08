@@ -96,7 +96,7 @@ include ha
 omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma evalAt_eq_substPowerSeriesCoeff (G : MvPowerSeries σ P) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a G = substPowerSeriesCoeff (fun ν => Polynomial.C (a ν)) G 0 := by
-  rw [substPowerSeriesCoeff_zero_eq_evalAt (fun ν => coeffNormLeOne_C (ha ν))]; simp
+  rw [substPowerSeriesCoeff_zero_eq_evalAt]; simp
 
 lemma evalAt_mul_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) (hH : Desingularization.NonarchimedeanAnalysis.IsRestricted H) :
     Desingularization.NonarchimedeanAnalysis.evalTsum a (G * H) = Desingularization.NonarchimedeanAnalysis.evalTsum a G * Desingularization.NonarchimedeanAnalysis.evalTsum a H := by
@@ -116,7 +116,7 @@ lemma evalAt_sub_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularizat
 
 omit [CompleteSpace P] in
 lemma evalAt_smul_eq_mul (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (c • G) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a G := by
-  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, substPowerSeriesCoeff_smul (fun ν => coeffNormLeOne_C (ha ν))]
+  rw [evalAt_eq_substPowerSeriesCoeff ha, evalAt_eq_substPowerSeriesCoeff ha, substPowerSeriesCoeff_smul]
 
 end
 

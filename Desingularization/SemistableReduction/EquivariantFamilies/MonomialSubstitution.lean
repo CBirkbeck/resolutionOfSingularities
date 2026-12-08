@@ -75,19 +75,21 @@ section
 variable {θ : Ω} {G : Polynomial (MvPolynomial C₀.CoordinateIndex k)} (hstd : C₀.IsStandardEtale θ G)
 include hstd
 
+omit hu in
 theorem map_monomialSubstitution_monic : (G.map (monomialSubstitution C₀ D).toRingHom).Monic := hstd.1.map _
 
+omit hstd in
 theorem aeval_refinedCoordinates_toRingHom_comp_monomialSubstitution : (aeval (refinedCoordinates C₀ D) : MvPolynomial _ k →ₐ[k] Ω).toRingHom.comp (monomialSubstitution C₀ D).toRingHom =
     (aeval C₀.coordinates : MvPolynomial C₀.CoordinateIndex k →ₐ[k] Ω).toRingHom := by
   rw [← aeval_refinedCoordinates_comp_monomialSubstitution C₀ D hu]; rfl
 
 theorem eval_mapped_monomialSubstitution_eq_zero : ((G.map (monomialSubstitution C₀ D).toRingHom).map (aeval (refinedCoordinates C₀ D)).toRingHom).eval θ = 0 := by
-  rw [Polynomial.map_map, aeval_refinedCoordinates_toRingHom_comp_monomialSubstitution C₀ D hu hstd]
+  rw [Polynomial.map_map, aeval_refinedCoordinates_toRingHom_comp_monomialSubstitution C₀ D hu]
   exact hstd.2.2.1
 
 theorem normValuation_derivative_eval_mapped_eq_one : normValuation (Ω) ((Polynomial.derivative
     ((G.map (monomialSubstitution C₀ D).toRingHom).map (aeval (refinedCoordinates C₀ D)).toRingHom)).eval θ) = 1 := by
-  rw [Polynomial.map_map, aeval_refinedCoordinates_toRingHom_comp_monomialSubstitution C₀ D hu hstd]
+  rw [Polynomial.map_map, aeval_refinedCoordinates_toRingHom_comp_monomialSubstitution C₀ D hu]
   exact hstd.2.2.2.1
 
 theorem eq_adjoin_insert_refinedCoordinates (L : IntermediateField k (Ω)) (hL : L = adjoinTuple K₀ T) :

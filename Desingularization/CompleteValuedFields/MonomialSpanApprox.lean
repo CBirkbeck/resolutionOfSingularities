@@ -45,6 +45,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 variable (hX : HasUnitCostCoordinatePresentation v Θ) (hp : 2 ≤ p) (hP : Desingularization.AbsorbingWords.SphericallyComplete P)
 include hX hp hP
 
+omit hp in
 lemma exists_best_approx_monomialSpan (N : ℕ) (S : Finset (Fin n →₀ ℕ)) (x0 : MvPowerSeries (Fin n) P) :
     ∃ s₀ ∈ monomialSpan S, ∀ s ∈ monomialSpan S, truncTensorSeminorm v Θ p N (x0 - s₀) ≤ truncTensorSeminorm v Θ p N (x0 - s) :=
   exists_mem_forall_le_of_isSphericallyCompleteOn (isUltrametricSeminorm_truncTensorSeminorm hX N) _ (isSphericallyCompleteOn_span hP (isUltrametricSeminorm_truncTensorSeminorm hX N) _ _) x0
@@ -87,7 +88,7 @@ lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx :
     intro J hJ
     simp only [S, Finset.mem_filter, mem_boxExponents, not_and_or, not_le] at hJ
     exact hJ
-  obtain ⟨s₀, hs₀, hmin⟩ := exists_best_approx_monomialSpan hX hp hP 1 S x0
+  obtain ⟨s₀, hs₀, hmin⟩ := exists_best_approx_monomialSpan hX hP 1 S x0
   have h0S : (0 : Fin n →₀ ℕ) ∉ S := by simp [S]
   have hlS : ∀ l, Finsupp.single l 1 ∉ S := fun l => by simp [S, Finsupp.degree_single]
   refine ⟨truncBox p 1 (x0 - s₀), ?_, fun l => ?_, fun J hJ => ?_, ?_⟩
@@ -97,7 +98,7 @@ lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx :
   · rw [coeff_truncBox, ite_eq_left (isInBox_one_single hp l), map_sub, coeff_eq_zero_of_mem_monomialSpan hs₀ _ (hlS l), sub_zero,
       coeff_single_sum_smul_X]
   · rw [coeff_truncBox, ite_eq_right hJ]
-  · rw [truncTensorSeminorm_congr hX (coeffEqOnBox_truncBox p 1 _)]
+  · rw [truncTensorSeminorm_congr (coeffEqOnBox_truncBox p 1 _)]
     refine le_of_forall_gt_imp_ge_of_dense fun c hc => ?_
     obtain ⟨hc0, f, hf, hf0, hf1⟩ := mem_linearPartCosts_of_linearPartSeminorm_lt hX hp (lt_of_le_of_lt hx hc)
     have hs : x0 - truncBox p 1 f ∈ monomialSpan S := by
@@ -118,7 +119,7 @@ lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx :
         · obtain ⟨l, rfl⟩ := eq_single_of_degree_eq_one J h1
           rw [coeff_single_sum_smul_X, hf1, sub_self]
     calc truncTensorSeminorm v Θ p 1 (x0 - s₀) ≤ truncTensorSeminorm v Θ p 1 (x0 - (x0 - truncBox p 1 f)) := hmin _ hs
-      _ = truncTensorSeminorm v Θ p 1 f := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr hX (coeffEqOnBox_truncBox p 1 f)
+      _ = truncTensorSeminorm v Θ p 1 f := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr (coeffEqOnBox_truncBox p 1 f)
       _ ≤ c := truncTensorSeminorm_le hc0 hf
 
 lemma exists_succ_level_extension_of_truncTensorSeminorm_le (N : ℕ) (g : MvPowerSeries (Fin n) P) (hsupp : ∀ J, ¬ IsInBox p N J → coeff J g = 0)
@@ -127,13 +128,13 @@ lemma exists_succ_level_extension_of_truncTensorSeminorm_le (N : ℕ) (g : MvPow
       truncTensorSeminorm v Θ p (N + 1) g' ≤ 1 := by
   classical
   set S := (boxExponents p (N + 1) n).filter (fun I => ¬ IsInBox p N I)
-  obtain ⟨s₀, hs₀, hmin⟩ := exists_best_approx_monomialSpan hX hp hP (N + 1) S g
+  obtain ⟨s₀, hs₀, hmin⟩ := exists_best_approx_monomialSpan hX hP (N + 1) S g
   have hmono : ∀ J : Fin n →₀ ℕ, IsInBox p N J → IsInBox p (N + 1) J := fun J hJ i =>
     lt_of_lt_of_le (hJ i) (Nat.pow_le_pow_right (by omega : p > 0) (Nat.le_succ N))
   refine ⟨truncBox p (N + 1) (g - s₀), fun J hJ => ?_, fun J hJ => ?_, ?_⟩
   · rw [coeff_truncBox, ite_eq_left (hmono J hJ), map_sub, coeff_eq_zero_of_mem_monomialSpan hs₀ J (by simp [S, hJ]), sub_zero]
   · rw [coeff_truncBox, ite_eq_right hJ]
-  · rw [truncTensorSeminorm_congr hX (coeffEqOnBox_truncBox p (N + 1) _)]
+  · rw [truncTensorSeminorm_congr (coeffEqOnBox_truncBox p (N + 1) _)]
     refine le_of_forall_gt_imp_ge_of_dense fun c hc => ?_
     have hc0 : 0 ≤ c := by linarith
     obtain ⟨r, h, a, hcost, he⟩ := hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt hnu hc)
@@ -146,7 +147,7 @@ lemma exists_succ_level_extension_of_truncTensorSeminorm_le (N : ℕ) (g : MvPow
       · have hb' : ¬ IsInBox p (N + 1) J := fun h' => hJ (by simp [S, mem_boxExponents, h', hb])
         rw [ite_eq_right hb', hsupp J hb, sub_zero]
     calc truncTensorSeminorm v Θ p (N + 1) (g - s₀) ≤ truncTensorSeminorm v Θ p (N + 1) (g - (g - truncBox p (N + 1) F)) := hmin _ hs
-      _ = truncTensorSeminorm v Θ p (N + 1) F := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr hX (coeffEqOnBox_truncBox _ _ F)
+      _ = truncTensorSeminorm v Θ p (N + 1) F := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr (coeffEqOnBox_truncBox _ _ F)
       _ ≤ c := truncTensorSeminorm_le hc0 ⟨r, h, a, hcost, CoeffEqOnBox.refl _ _ _⟩
 
 theorem exists_lift_of_linearPartSeminorm_le_one (x : Fin n → P) (hx : linearPartSeminorm v Θ p x ≤ 1) :
@@ -194,7 +195,7 @@ theorem exists_lift_of_linearPartSeminorm_le_one (x : Fin n → P) (hx : linearP
       coeff_zero_eq_constantCoeff_apply, hg0c]
   · rw [hE 0 _ (isInBox_one_single hp l), hsq0, hg0l]
   · calc truncTensorSeminorm v Θ p N E ≤ truncTensorSeminorm v Θ p (N + 1) E := truncTensorSeminorm_mono hX (by omega) (Nat.le_succ N) E
-      _ = truncTensorSeminorm v Θ p (N + 1) (sq' N) := truncTensorSeminorm_congr hX (hE N)
+      _ = truncTensorSeminorm v Θ p (N + 1) (sq' N) := truncTensorSeminorm_congr (hE N)
       _ ≤ 1 := (hinv N).1.2
 
 end Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm

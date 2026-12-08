@@ -48,6 +48,7 @@ theorem eq_liftPoint (e : ClosedEmbedding F FY) {wY : LocalSeminorm Λ KY} {w : 
   · exact hov.2.2 ⟨x, hov.1 hx⟩ hx
   · exact wY.junk x hx
 
+omit [FaithfulSMul Λ KY] in
 theorem pointOver_unique (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (e : ClosedEmbedding F FY)
     {w : LocalSeminorm Λ K} {wY1 wY2 : LocalSeminorm Λ KY} (h1 : wY1.R ∈ FY.X) (h2 : wY2.R ∈ FY.X)
     (o1 : e.PointOver wY1 w) (o2 : e.PointOver wY2 w) : wY1 = wY2 := by
@@ -65,6 +66,7 @@ theorem center_iff_center_image (e : ClosedEmbedding F FY) {wY : LocalSeminorm �
   have := liftSeminorm_isCentredAt_iff e hov.1 (isLocalSubalgebra_of_mem FY.var hX) hov.2.1.symm h' hl'
   rwa [← eq_liftPoint e hov hX] at this
 
+omit [FaithfulSMul Λ KY] in
 theorem idealNorm_image_eq (hB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization Λ) (e : ClosedEmbedding F FY)
     {J : IdealSheaf Λ KY} (hJ : IsCoherentIdeal FY.X J) {wY : LocalSeminorm Λ KY} {w : LocalSeminorm Λ K}
     (hov : e.PointOver wY w) (hX : wY.R ∈ FY.X) (hc : ∃ RY0 ∈ FY.X, wY.IsCentredAt RY0) :

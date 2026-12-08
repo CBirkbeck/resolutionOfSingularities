@@ -49,7 +49,7 @@ lemma supNorm_coordinates_le {f : PolydiscSeries j P} (hf : HasBoundedCoeffs f) 
 omit hQ [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_basis_of_isQuotientBasis (hQ : IsQuotientBasis w bas) (t : Fin d) : HasBoundedCoeffs (bas t) := hasBoundedCoeffs_of_hasIntegralCoeffs (hQ.hbas t)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hQ in
 lemma isCoordinates_basis_single (t : Fin d) : IsCoordinates w bas (bas t) (Pi.single t 1) := by
   classical
   refine ⟨fun i => ?_, ?_⟩
@@ -116,7 +116,7 @@ lemma mulMatrix_mul {f h : PolydiscSeries j P} (hf : HasBoundedCoeffs f) (hh : H
 lemma mulMatrix_subst {g : PolydiscSeries j P} (hg : HasBoundedCoeffs g) : mulMatrix w bas (subst w g) = g • (1 : Matrix (Fin d) (Fin d) (PolydiscSeries j P)) := by
   classical
   refine Matrix.ext fun s t => ?_
-  have key := isCoordinates_subst_mul hQ (isCoordinates_basis_single hQ t) hg
+  have key := isCoordinates_subst_mul hQ (isCoordinates_basis_single t) hg
   show coordinates w bas (subst w g * bas t) s = _
   rw [coordinates_eq_of_isCoordinates hQ (hasBoundedCoeffs_mul (hasBoundedCoeffs_subst hQ.hw hg) (hasBoundedCoeffs_basis_of_isQuotientBasis hQ t)) key]
   simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]

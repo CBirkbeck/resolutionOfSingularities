@@ -220,7 +220,7 @@ theorem exists_radii_isCubeModel_of_isGaussExtension (hL : LocalAlgebraInputs k)
   have hgz : i p₀ ∈ C.R := hR'z (hiR _ hRcn_p₀)
   have hxR := prod_monomialCoord_mem_ring hR C
   have hg1 : i p₀ ∈ Desingularization.LogRegularModels.radical C.R {∏ t, C.x t} := by
-    have hxm : ∏ t, C.x t ∈ Desingularization.LogRegularModels.monomials (principalIdeal Pf) C.R := (hmono _ hxR).2 (by simpa using isMonomial_prod_monomialCoord_pow hR C (fun _ => 1))
+    have hxm : ∏ t, C.x t ∈ Desingularization.LogRegularModels.monomials (principalIdeal Pf) C.R := (hmono _ hxR).2 (by simpa using isMonomial_prod_monomialCoord_pow C (fun _ => 1))
     have h1 := ((mem_monomials_principalIdeal_iff hPfz).1 hxm).2.2
     exact mem_radical_singleton_trans (mem_radical_singleton_iff.2 ⟨hgz, mm, r₀, hR'z hr₀R', hpow⟩) h1
   have hg2 : ∏ t, C.x t ∈ Desingularization.LogRegularModels.radical C.R {i p₀} := by

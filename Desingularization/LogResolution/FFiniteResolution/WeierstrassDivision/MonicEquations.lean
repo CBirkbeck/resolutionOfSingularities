@@ -609,6 +609,7 @@ private theorem eval_linearSubstOfFirstVar (hS : SubstSeriesIsSubring F₁) (hLi
   obtain rfl : i = 0 := Subsingleton.elim _ _
   rfl
 
+omit [CompleteSpace Ω] in
 theorem exists_monicEquation_linearForm_of_mem_idealZeroLocus (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁) (hM : SubstSeriesRingProperties hS) {a : ℕ}
     (q : Ideal (substSeries F₁ hS a)) (hq : q.IsPrime) (h1 : 1 ≤ a) (A : Matrix (Fin a) (Fin a) F₁) (hA : IsUnit A)
     (hinj : ∀ g : MvPowerSeries (Fin 1) Ω, MemSubstSeries F₁ g → ∀ x : substSeries F₁ hS a, (x : MvPowerSeries (Fin a) Ω) =

@@ -63,6 +63,7 @@ theorem base_mem_closure_of_isOverClosure {S : Finset Variable} (w : NormalizedT
   show Real.log ((Y.A ∅).idealNorm J.1.1 w') / _ = Real.log ((Y.A ∅).idealNorm J.1.1 w.1) / _
   rw [hw' J.1.1 J.2.1]
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem toPointwiseCalculus_localCubeCharts (n : ℕ) (h7 : HasLocalCubeCoveringOfDimLE k n) (hn : (Y.A ∅).effectiveDim ≤ n) (hA : (Y.A ∅).IsAdmissible) : (toPointwiseCalculus L Fm C Y).LocalCubeCharts := by
   intro i w Ξ J₀ Q B hQ hQn hQr hΞ
   have el : ∀ {S : Finset Variable} (v : Variable) (hv : v ∈ S) (z : NormalizedTube (Y.A S)),

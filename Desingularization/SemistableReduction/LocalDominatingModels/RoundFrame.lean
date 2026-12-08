@@ -54,8 +54,8 @@ theorem gammaRadius_eq_and_exists_common_of_boundsMutually (M0 Ml : CubeRoundDat
       Cc.see.trans A _ _ _ M0.hs Ml.hs hb w hw.1 heq.2 hOl.2.1, ?_⟩
     rw [ev.1 (ν + 1), ev.2 1 zero_le_one le_rfl]
     exact hOl.2.2
-  obtain ⟨hV0, hg0, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 M0 hI ha hb hw hO0
-  obtain ⟨hVl, hgl, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter L Fm Cc h4 Ml hI ha hb hw hOl
+  obtain ⟨hV0, hg0, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter Cc M0 hI ha hb hw hO0
+  obtain ⟨hVl, hgl, -, -, -⟩ := mem_tube_openSet_and_isGoodAtCenter Cc Ml hI ha hb hw hOl
   have e0 := (boundsMutually_and_isGoodAtCenter_of_isLogRefinement Cc A M0.hs h10 l0 hw.1 hg0).1
   have el := (boundsMutually_and_isGoodAtCenter_of_isLogRefinement Cc A Ml.hs h1l ll hw.1 hgl).1
   have e1 : A.BoundsMutually s1l s10 w :=

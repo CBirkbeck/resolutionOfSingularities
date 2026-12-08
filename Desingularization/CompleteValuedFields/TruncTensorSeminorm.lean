@@ -107,12 +107,12 @@ lemma hasBoxPresentationLE_of_truncTensorSeminorm_lt {N : ℕ} {c : ℝ} {f : Mv
   obtain ⟨c', ⟨_, hc'⟩, hlt⟩ := exists_lt_of_csInf_lt (presentationCosts_nonempty hX N f) h
   exact hc'.mono hlt.le
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hX in
 lemma truncTensorSeminorm_le_of_forall_lt {N : ℕ} {a : ℝ} {f : MvPowerSeries (Fin n) P} (ha : 0 ≤ a)
     (h : ∀ c, a < c → HasBoxPresentationLE v Θ p N c f) : truncTensorSeminorm v Θ p N f ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => truncTensorSeminorm_le (ha.trans hc.le) (h c hc)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hX in
 lemma truncTensorSeminorm_congr {N : ℕ} {f g : MvPowerSeries (Fin n) P} (h : CoeffEqOnBox p N f g) :
     truncTensorSeminorm v Θ p N f = truncTensorSeminorm v Θ p N g := by
   unfold truncTensorSeminorm; congr 1; ext c
@@ -121,15 +121,16 @@ lemma truncTensorSeminorm_congr {N : ℕ} {f g : MvPowerSeries (Fin n) P} (h : C
 omit [IsUltrametricDist P] in
 lemma truncTensorSeminorm_smul_le (N : ℕ) (b : P) (f : MvPowerSeries (Fin n) P) :
     truncTensorSeminorm v Θ p N (b • f) ≤ ‖b‖ * truncTensorSeminorm v Θ p N f := by
-  refine truncTensorSeminorm_le_of_forall_lt hX (by have := truncTensorSeminorm_nonneg (p := p) hX N f; positivity) fun c hc => ?_
+  refine truncTensorSeminorm_le_of_forall_lt (by have := truncTensorSeminorm_nonneg (p := p) hX N f; positivity) fun c hc => ?_
   rcases eq_or_ne b 0 with rfl | hb
   · simpa using HasBoxPresentationLE.zero (v := v) (Θ := Θ) (p := p) N c
   have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb
   have := (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (c := c / ‖b‖) (f := f) (by rwa [lt_div_iff₀ hb', mul_comm])).smul b
   rwa [mul_div_cancel₀ _ hb'.ne'] at this
 
+omit [IsUltrametricDist P] in
 lemma isUltrametricSeminorm_truncTensorSeminorm (N : ℕ) : IsUltrametricSeminorm (P := P) (truncTensorSeminorm v Θ p N) where
-  add f g := truncTensorSeminorm_le_of_forall_lt hX (le_max_of_le_left (truncTensorSeminorm_nonneg hX N f)) fun c hc =>
+  add f g := truncTensorSeminorm_le_of_forall_lt (le_max_of_le_left (truncTensorSeminorm_nonneg hX N f)) fun c hc =>
     (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt (le_max_left _ _) hc)).add
       (hasBoxPresentationLE_of_truncTensorSeminorm_lt hX (lt_of_le_of_lt (le_max_right _ _) hc))
   smul b f := by

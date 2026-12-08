@@ -19,19 +19,19 @@ theorem multipleChartOfValueOutsideGroup_of_isTrivialOnBase (hw : IsTrivialOnBas
   multipleChartOfValueOutsideGroup_of_toricRefinement hw (Charts.TrivialOnBase.chartHasMonicStandardPresentation_of_isTrivialOnBase hw) (perronToricCoordinates_of_isTrivialOnBase hw) (expansionInCoordinates_of_isTrivialOnBase p hw) (existsReducedPolynomial_of_isTrivialOnBase p hw) (recenterUnitFiber_of_isTrivialOnBase hw) (exchangedFieldIsState_of_isTrivialOnBase hw)
     (chartUpDownValueOutsideGroup_of_isTrivialOnBase hw) (Charts.TrivialOnBase.toricRefinement_of_isTrivialOnBase hw)
 
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] p in
 theorem descentFromAdjoin_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : DescentFromAdjoin k Ω w :=
   descentFromAdjoin_of_descendChart_of_toricRefinement hw (descendChart_of_isTrivialOnBase hw) (Charts.TrivialOnBase.toricRefinement_of_isTrivialOnBase hw)
 
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] p in
 theorem existsExchangePoint_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : ExistsExchangePoint k Ω w :=
   existsExchangePoint_of_newtonHenselSquareSystem hw (ImmediateExtensions.HenselizationPropositions.newtonHenselSquareSystem_of_isTrivialOnBase hw) isSeparableOfJacobianNeZero (existsFarPrimitiveElement_of_isTrivialOnBase hw)
 
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] p in
 theorem existsTaylorMap_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : ExistsTaylorMap k Ω w :=
   existsTaylorMap hw (topDominantIndexCalculus_of_isTrivialOnBase hw) (Charts.TrivialOnBase.chartMonomialProperties_of_isTrivialOnBase hw)
 
 theorem monomializationOfTerminal_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.MonomializationOfTerminal k Ω w :=
-  monomializationOfTerminal_of_existsExchangePoint_existsTaylorMap p hw (existsExchangePoint_of_isTrivialOnBase p hw) (existsTaylorMap_of_isTrivialOnBase p hw) (multipleChartOfValueOutsideGroup_of_isTrivialOnBase p hw) (descentFromAdjoin_of_isTrivialOnBase p hw)
+  monomializationOfTerminal_of_existsExchangePoint_existsTaylorMap p hw (existsExchangePoint_of_isTrivialOnBase hw) (existsTaylorMap_of_isTrivialOnBase hw) (multipleChartOfValueOutsideGroup_of_isTrivialOnBase p hw) (descentFromAdjoin_of_isTrivialOnBase hw)
 
 end Desingularization.SemistableReduction.GoodCharts.LocalMonomialization

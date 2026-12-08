@@ -126,7 +126,7 @@ theorem exists_isBoundedCloseToInclusion_extension {M D : ℕ} (x : Fin M → P)
     exact this.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hm)
   · rw [norm_sub_rev]; exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hm)
 
-omit [IsAlgClosed P] in
+omit [IsAlgClosed P] hιC in
 theorem isBoundedCloseToInclusion_comp_inclusion (hKA : K'.toSubring ≤ AA) (x' : AA →+* P) (hx' : IsBoundedCloseToInclusion K' AA x') :
     IsBoundedCloseToInclusion ι.fieldRange CC (x'.comp (Subring.inclusion hle)) := by
   refine ⟨fun y => hx'.1 _, ?_⟩

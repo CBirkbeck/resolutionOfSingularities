@@ -55,8 +55,8 @@ theorem roundMember_exists_common_center (M0 Ml : RoundMember A B i T N ν I a b
       Cc.see.trans A _ _ _ M0.hs Ml.hs hb w hw.1 heq.2 hOl.2.1, ?_⟩
     rw [ev.1 (ν + 1), ev.2 1 zero_le_one le_rfl]
     exact hOl.2.2
-  obtain ⟨hV0, hg0, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm Cc h4 M0 hI ha hb hw hO0
-  obtain ⟨hVl, hgl, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal L Fm Cc h4 Ml hI ha hb hw hOl
+  obtain ⟨hV0, hg0, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal Cc M0 hI ha hb hw hO0
+  obtain ⟨hVl, hgl, -, -, -⟩ := roundMember_isEquivalentAt_refinedIdeal Cc Ml hI ha hb hw hOl
   have e0 := (isEquivalentAt_of_isLogRefinement Cc A M0.hs h10 l0 hw.1 hg0).1
   have el := (isEquivalentAt_of_isLogRefinement Cc A Ml.hs h1l ll hw.1 hgl).1
   have e1 : A.IsEquivalentAt s1l s10 w :=

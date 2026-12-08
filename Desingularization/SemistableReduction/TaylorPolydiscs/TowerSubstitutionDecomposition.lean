@@ -40,7 +40,7 @@ lemma jacobianAtOrigin_trivialDecomposition_towerMap (β : Fin j → G.O) (hβ :
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   rw [hM, Matrix.det_one]
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] hp in
 theorem exists_subst_towerMap_norm_jacobianAtOrigin_le (hBD : Desingularization.NonarchimedeanAnalysis.Polydisc.FirstBreakFiniteDeckGroup k p) (hQuotientIsTower : ExistsTowerQuotient k p) (hQuotientHomogeneous : QuotientHomogeneous k p) (hFE : FiberThroughOriginOverExtensions k p)
     (hTL : TowerProperties.{u} p) {β : Fin j → G.O} (S : TowerSubstDecomposition k p G β) :
     ∃ (S' : TowerSubstDecomposition k p G β) (w' : Fin j → G.O) (r' : ℕ), IsArtinSchreierTower p r' (fun m => (w' m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) ∧

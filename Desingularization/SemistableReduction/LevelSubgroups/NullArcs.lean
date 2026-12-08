@@ -95,7 +95,7 @@ lemma not_exists_pointOfLift_close_of_nullArcs (hφ : IsRestrictedSeriesLift K' 
     linarith
   · obtain ⟨g, hg⟩ := hy
     have hyg : y = ⟨η g, hL g⟩ := Subtype.ext hg.symm
-    refine (norm_coeff_le_norm_pointOfLift_sub hφ hCN hu y m hm).trans ?_
+    refine (norm_coeff_le_norm_pointOfLift_sub hφ hu y m hm).trans ?_
     subst hyg
     exact hc g
 

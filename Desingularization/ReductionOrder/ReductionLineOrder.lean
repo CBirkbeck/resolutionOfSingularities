@@ -38,7 +38,7 @@ variable {p : ℕ} [Fact p.Prime] [CharP P p] {k : ℕ} (hq : IsQuotientPolydisc
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1) (hqk : q = p ^ k)
 include hq hU0 hU hr hc hqk
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hq hU0 hU hr hc in
 lemma one_le_q : 1 ≤ q := by
   rw [hqk]; exact Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
 
@@ -46,7 +46,7 @@ lemma lineRestriction_sum {ι : Type*} (s : Finset ι) {F : ι → PolydiscSerie
     IsCloseCoeffwise (lineRestriction w U q c (∑ i ∈ s, F i)) (∑ i ∈ s, lineRestriction w U q c (F i)) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using lineRestriction_zero hq hU0 hU hr hc (one_le_q hq hU0 hU hr hc hqk)
+  | empty => simpa using lineRestriction_zero hq hU0 hU hr hc (one_le_q hqk)
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     have h1 := h a (Finset.mem_insert_self a s)
@@ -63,11 +63,11 @@ lemma lineRestriction_decomp {f : PolydiscSeries j P} (hf : Desingularization.No
   refine (lineRestriction_sum hq hU0 hU hr hc hqk _ hterm).trans (IsCloseCoeffwise.sum _ fun m _ => ?_)
   exact isCloseCoeffwise_lineRestriction_mul hq hU0 hU hr (hasIntegralCoeffs_X m) (hasIntegralCoeffs_divXOfFirstVar hf m) hc
 
-omit [Fact (Nat.Prime p)] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CharP P p] hqk in
 theorem reductionLineOrder_mul {f h : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) :
     reductionLineOrder w U q c (f * h) = reductionLineOrder w U q c f + reductionLineOrder w U q c h := by
   unfold reductionLineOrder
-  rw [reductionOrder_eq_of_isCloseCoeffwise (isCloseCoeffwise_lineRestriction_mul hq hU0 hU hr hf hh hc), reductionOrder_mul (hasIntegralCoeffs_lineRestriction hq hU0 hU hr hf) (hasIntegralCoeffs_lineRestriction hq hU0 hU hr hh)]
+  rw [reductionOrder_eq_of_isCloseCoeffwise (isCloseCoeffwise_lineRestriction_mul hq hU0 hU hr hf hh hc), reductionOrder_mul (hasIntegralCoeffs_lineRestriction hU0 hU hr hf) (hasIntegralCoeffs_lineRestriction hU0 hU hr hh)]
 
 theorem min_reductionLineOrder_le_add {f h : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hh : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs h) :
     min (reductionLineOrder w U q c f) (reductionLineOrder w U q c h) ≤ reductionLineOrder w U q c (f + h) := by
@@ -78,10 +78,10 @@ theorem min_reductionLineOrder_le_add {f h : PolydiscSeries j P} (hf : Desingula
 omit [CharP P p] in
 theorem reductionLineOrder_eq_zero_iff {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) : reductionLineOrder w U q c f = 0 ↔ ‖constantCoeff f‖ = 1 := by
   unfold reductionLineOrder
-  rw [reductionOrder_eq_zero_iff, one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hU hr hc (one_le_q hq hU0 hU hr hc hqk) hf]
+  rw [reductionOrder_eq_zero_iff, one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hr hc (one_le_q hqk) hf]
 
 theorem reductionLineOrder_eq_top_of_forall_norm_coeff_lt_one {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (hs : ∀ I, ‖coeff I f‖ < 1) : reductionLineOrder w U q c f = ⊤ := by
-  have hq1 := one_le_q hq hU0 hU hr hc hqk
+  have hq1 := one_le_q hqk
   have key : ∀ M, ∀ f : PolydiscSeries j P, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f → (∀ I, ‖coeff I f‖ < 1) → LowCoeffsNormLtOne M (lineRestriction w U q c f) := by
     intro M
     induction M with
@@ -99,14 +99,14 @@ theorem reductionLineOrder_eq_top_of_forall_norm_coeff_lt_one {f : PolydiscSerie
       · have hX := hasIntegralCoeffs_X (P := P) m
         have hc0 : ‖PowerSeries.constantCoeff (lineRestriction w U q c (X m))‖ < 1 := by
           by_contra hge; push Not at hge
-          have := (one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hU hr hc hq1 hX).1 hge
+          have := (one_le_norm_constantCoeff_lineRestriction_iff hq hU0 hr hc hq1 hX).1 hge
           rw [constantCoeff_X, norm_zero] at this; exact zero_ne_one this
-        exact lowCoeffsNormLtOne_mul (hasIntegralCoeffs_lineRestriction hq hU0 hU hr hX) hc0 (hasIntegralCoeffs_lineRestriction hq hU0 hU hr (hasIntegralCoeffs_divXOfFirstVar hf m))
+        exact lowCoeffsNormLtOne_mul (hasIntegralCoeffs_lineRestriction hU0 hU hr hX) hc0 (hasIntegralCoeffs_lineRestriction hU0 hU hr (hasIntegralCoeffs_divXOfFirstVar hf m))
           (ih _ (hasIntegralCoeffs_divXOfFirstVar hf m) (norm_coeff_divXOfFirstVar_lt_one hs))
   exact reductionOrder_eq_top_of_forall_lowCoeffsNormLtOne fun M => key M f hf hs
 
 theorem exists_reductionLineOrder_X_ne_top (hUn : ∃ m n, ‖PowerSeries.coeff n (U m)‖ = 1) : ∃ m, reductionLineOrder w U q c (X m) ≠ ⊤ := by
-  have hq1 := one_le_q hq hU0 hU hr hc hqk
+  have hq1 := one_le_q hqk
   by_contra hall; push Not at hall
   have hX0 : ∀ m, IsCloseCoeffwise (lineRestriction w U q c (X m)) 0 := fun m => isCloseCoeffwise_zero_iff.2 (hall m)
   obtain ⟨l, n, hn⟩ := hUn
@@ -119,7 +119,7 @@ theorem exists_reductionLineOrder_X_ne_top (hUn : ∃ m n, ‖PowerSeries.coeff 
     have a1 := lineRestriction_C hq hU0 hU hr hc hq1 (j := j) (a := (0 : P)) (by simp)
     rw [zero_pow (by omega), map_zero] at a1
     have a2 : IsCloseCoeffwise (∑ m, lineRestriction w U q c (X m) * lineRestriction w U q c (divXOfFirstVar m (w l))) 0 := by
-      have := IsCloseCoeffwise.sum Finset.univ (fun m _ => isCloseCoeffwise_zero_mul_of_hasIntegralCoeffs (hX0 m) (hasIntegralCoeffs_lineRestriction hq hU0 hU hr (hasIntegralCoeffs_divXOfFirstVar hwl m)))
+      have := IsCloseCoeffwise.sum Finset.univ (fun m _ => isCloseCoeffwise_zero_mul_of_hasIntegralCoeffs (hX0 m) (hasIntegralCoeffs_lineRestriction hU0 hU hr (hasIntegralCoeffs_divXOfFirstVar hwl m)))
       simpa using this
     simpa using a1.add a2
   have hsw : subst w (X l : PolydiscSeries j P) = w l := subst_X (hasSubst_of_constantCoeff_eq_zero fun m => (hw m).2) l

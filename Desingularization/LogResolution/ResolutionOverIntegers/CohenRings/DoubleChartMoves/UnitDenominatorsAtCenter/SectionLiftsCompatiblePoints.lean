@@ -36,6 +36,7 @@ include hL hX
 theorem mem_localizationAt_comapTiltPrime_iff {c : Fin G.m} (hc : G.A c ≤ R) (y : KV) : y ∈ pointOnChart G R hAAb c ↔ MemLocalization (comapTiltPrime TD (comapMaximalIdeal G R hAAb)) (TD.ι y) :=
   mem_localizationAt_comap_iff hL (G.L c).doubleChart.P (isPrime_comapTiltPrime (isPrime_comapMaximalIdeal G hAAb) hX) (denominator_not_mem_comapTiltPrime G hX hc) y
 
+omit hL in
 theorem isPrime_comap_idealAway_comapTiltPrime {c : Fin G.m} (hc : G.A c ≤ R) :
     (comapZariskiChart (G.L c).doubleChart.P (idealAway (comapTiltPrime TD (comapMaximalIdeal G R hAAb)) (G.L c).doubleChart.g (G.L c).doubleChart.g_ne (G.L c).doubleChart.hR)).IsPrime :=
   isPrime_comap _ (isPrime_idealAway (isPrime_comapTiltPrime (isPrime_comapMaximalIdeal G hAAb) hX) (denominator_not_mem_comapTiltPrime G hX hc))
@@ -53,7 +54,7 @@ theorem exists_mul_eq_of_memLocalization {c : Fin G.m} (hc : G.A c ≤ R) {gR : 
     (hu : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LiftsAlong hc (G.πA c) (G.sE c) gR u) (y : KV) (hy : MemLocalization (comapTiltPrime TD (comapMaximalIdeal G R hAAb)) (TD.ι y)) :
     ∃ s d, IsUnit (u (ofChartAlgebra p (G.L c).doubleChart.zc (G.L c).doubleChart.P.J (G.L c).doubleChart.P.numUnmatched d)) ∧
       y * Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.chartElement (G.L c).doubleChart.zc d = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.chartElement (G.L c).doubleChart.zc s := by
-  obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_iff (isPrime_comap_idealAway_comapTiltPrime G hL hX hc)).1 ((mem_localizationAt_comapTiltPrime_iff G hL hX hc y).2 hy)
+  obtain ⟨a, b, hb, rfl⟩ := (mem_localizationAt_iff (isPrime_comap_idealAway_comapTiltPrime G hX hc)).1 ((mem_localizationAt_comapTiltPrime_iff G hL hX hc y).2 hy)
   exact ⟨a, b, isUnit_lift_apply_of_not_mem_comap G hX hc hu hb rfl, div_mul_cancel₀ _ (coe_ne_zero_of_not_mem hb)⟩
 
 end
@@ -123,16 +124,16 @@ theorem compatiblePoint_of_liftsTo (hL : ExistsFractionOfGaussContent.{u}) (G : 
       have hzO' := (mem_localizationAt_comapTiltPrime_iff G hL hX hi _).2
         (show MemLocalization _ (TD.ι (_ / _)⁻¹) by
           rw [map_inv₀, hιz, mul_inv, inv_inv, mul_comm]; exact memLocalization_mul h𝔭 hLp2' hLp1')
-      obtain ⟨a, b, hb, hzab⟩ := (mem_localizationAt_iff (isPrime_comap_idealAway_comapTiltPrime G hL hX hi)).1 hzO
-      have ha := not_mem_of_inv_mem_localizationAt (isPrime_comap_idealAway_comapTiltPrime G hL hX hi) hz0 hzO' hb hzab
+      obtain ⟨a, b, hb, hzab⟩ := (mem_localizationAt_iff (isPrime_comap_idealAway_comapTiltPrime G hX hi)).1 hzO
+      have ha := not_mem_of_inv_mem_localizationAt (isPrime_comap_idealAway_comapTiltPrime G hX hi) hz0 hzO' hb hzab
       refine ⟨b, a, isUnit_lift_apply_of_not_mem_comap G hX hi hu ha rfl, isUnit_lift_apply_of_not_mem_comap G hX hi hu hb rfl, ?_⟩
       rw [div_eq_iff hx₁, div_mul_eq_mul_div, eq_div_iff (coe_ne_zero_of_not_mem hb)] at hzab
       simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.chartElement]; rw [mul_comm, hzab, mul_comm]
-  · have hpr := isPrime_comap_idealAway_comapTiltPrime G hL hX hi
+  · have hpr := isPrime_comap_idealAway_comapTiltPrime G hX hi
     have heq : pointOnChart G R hAAb i = pointOnChart G R hAAb i' :=
       Subalgebra.ext fun y => (mem_localizationAt_comapTiltPrime_iff G hL hX hi y).trans (mem_localizationAt_comapTiltPrime_iff G hL hX hi' y).symm
     have hs1 : pointOnChart G R hAAb i ∈ spec (G.L i).doubleChart.zc.A := ⟨_, hpr, rfl⟩
-    have hs2 : pointOnChart G R hAAb i ∈ spec (G.L i').doubleChart.zc.A := heq ▸ ⟨_, isPrime_comap_idealAway_comapTiltPrime G hL hX hi', rfl⟩
+    have hs2 : pointOnChart G R hAAb i ∈ spec (G.L i').doubleChart.zc.A := heq ▸ ⟨_, isPrime_comap_idealAway_comapTiltPrime G hX hi', rfl⟩
     have e1 := (G.L i).doubleChart.zc.pi _ hs1
     have e2 := (G.L i').doubleChart.zc.pi _ hs2
     have hmem : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.chartElement (G.L i').doubleChart.zc (∏ j, (G.L i').doubleChart.zc.xA j ^ (G.L i').doubleChart.zc.C.α j) ∈

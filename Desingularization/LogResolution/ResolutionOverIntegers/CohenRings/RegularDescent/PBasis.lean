@@ -115,6 +115,7 @@ theorem isPBasisOfRing_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e :
     (t' : Fin d → B) (ht : ∀ i, e (t i) = t' i) (h : IsPBasisOfRing p t') : IsPBasisOfRing p t :=
   PowerSeriesStrictLogChart.isPBasis_of_ringEquiv e t t' ht h
 
+omit hp in
 theorem isPBasisOfRing_map_ringEquiv_iff {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) {d : ℕ} (t : Fin d → A) :
     IsPBasisOfRing p (fun i => e (t i)) ↔ IsPBasisOfRing p t :=
   ⟨isPBasisOfRing_of_ringEquiv e t _ (fun _ => rfl),

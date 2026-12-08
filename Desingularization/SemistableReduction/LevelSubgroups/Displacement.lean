@@ -54,6 +54,7 @@ lemma displacement_eq_displacementNorm (hK : Y.Kj = U.K') {δ : U.AA ≃+* U.AA}
   congr 1; ext i
   exact norm_apply_levelCoord_sub_of_isInducedBy hK hδ₀ hi i
 
+omit hT in
 lemma eq_of_isInducedBy (hK : Y.Kj = U.K') (hA : combinationClosure U.K' (valueSubring η) = U.AA) {δ δ' : U.AA ≃+* U.AA}
     (h : IsAdmissibleAut Y U δ) (h' : IsAdmissibleAut Y U δ') {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ₀ : IsDeckTransformation Y.S₀ hj δ₀)
     (hi : IsInducedBy Y U δ₀ δ) (hi' : IsInducedBy Y U δ₀ δ') : δ = δ' := by

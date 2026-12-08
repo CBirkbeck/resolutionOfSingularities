@@ -87,7 +87,7 @@ theorem exists_shiftAction_factor_of_actsThroughHenselianFunction {y : Desingula
     ext; rw [valuationAdjoin_apply]; rfl
   have hs0 : ‖s₀ 0‖ ≤ 1 := hs₀.1 0
   have hval := hact _ s₀ isPointOverValuation_val hs0
-  have hsg := sameGraded_shiftAction (C := Ch) (j := j) (r := r) H isPointOverValuation_val (norm_mul_le_one_of_norm_le_one H he hs0)
+  have hsg := sameGraded_shiftAction (C := Ch) (j := j) (r := r) H isPointOverValuation_val (norm_mul_le_one_of_norm_le_one he hs0)
   have hy0' : (⟨y, hx⟩ : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))) ≠ 0 := fun h0 =>
     hy0 (congrArg Subtype.val h0)
   have hθ : ‖f (Desingularization.HenselianFunctions.evalPoint P₀ s₀)‖₊ < valuationAdjoin K u yV := by

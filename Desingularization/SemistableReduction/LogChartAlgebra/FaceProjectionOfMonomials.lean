@@ -134,6 +134,7 @@ variable {F}
 variable (hFQ : F ≤ Q) (hface : ∀ a ∈ Q, ∀ b ∈ Q, a + b ∈ F → a ∈ F)
 include hFQ hface
 
+omit hFQ in
 theorem add_mem_face_iff (s t : Q × ((Fin c ⊕ Fin d) →₀ ℕ)) :
     ((s + t).1 : Fin r → ℤ) ∈ F ↔ (s.1 : Fin r → ℤ) ∈ F ∧ (t.1 : Fin r → ℤ) ∈ F := by
   rw [Prod.fst_add, AddSubmonoid.coe_add]
@@ -150,11 +151,11 @@ theorem faceProjection_monomialFamily_mul (t : Q × ((Fin c ⊕ Fin d) →₀ �
     rw [← monomialFamily_add]
     by_cases h1 : (t.1 : Fin r → ℤ) ∈ F
     · by_cases h2 : (s.1 : Fin r → ℤ) ∈ F
-      · rw [faceProjection_monomialFamily_of_mem hL F _ ((add_mem_face_iff hFQ hface t s).2 ⟨h1, h2⟩), faceProjection_monomialFamily_of_mem hL F _ h1,
+      · rw [faceProjection_monomialFamily_of_mem hL F _ ((add_mem_face_iff hface t s).2 ⟨h1, h2⟩), faceProjection_monomialFamily_of_mem hL F _ h1,
           faceProjection_monomialFamily_of_mem hL F _ h2, monomialFamily_add]
-      · rw [faceProjection_monomialFamily_of_not_mem hL F _ (fun h => h2 ((add_mem_face_iff hFQ hface t s).1 h).2), faceProjection_monomialFamily_of_not_mem hL F _ h2,
+      · rw [faceProjection_monomialFamily_of_not_mem hL F _ (fun h => h2 ((add_mem_face_iff hface t s).1 h).2), faceProjection_monomialFamily_of_not_mem hL F _ h2,
           mul_zero]
-    · rw [faceProjection_monomialFamily_of_not_mem hL F _ (fun h => h1 ((add_mem_face_iff hFQ hface t s).1 h).1), faceProjection_monomialFamily_of_not_mem hL F _ h1,
+    · rw [faceProjection_monomialFamily_of_not_mem hL F _ (fun h => h1 ((add_mem_face_iff hface t s).1 h).1), faceProjection_monomialFamily_of_not_mem hL F _ h1,
         zero_mul]
   | zero => rw [mul_zero, faceProjection_zero, mul_zero]
   | add z w hz hw ihz ihw =>

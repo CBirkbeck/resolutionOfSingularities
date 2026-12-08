@@ -33,6 +33,7 @@ lemma exists_evalAmbient_lift_of_mem_adjoin_flagBasisReduction {r : ℕ} (wb : F
       (fun I => ⟨by rw [MvPolynomial.coeff_map]; exact hQ'K i I,
         by rw [MvPolynomial.coeff_map]; exact Desingularization.NilpotentDerivations.Reduction.norm_coe_unitBall_le_one _⟩) (Q' i) (Q i) rfl (hQ'r i), hQ i]
 
+omit hR in
 lemma norm_evalAmbient_flagBasisAmbient_le_one (W : MvPolynomial (Fin M) P) (hW : ∀ I, W.coeff I ∈ T.K' ∧ ‖W.coeff I‖ ≤ 1) :
     ‖(evalAmbient W (fun I => (hW I).1) (flagBasisAmbient hOrthonormalFlag) : P)‖ ≤ 1 := by
   rw [coe_evalAmbient]
@@ -86,7 +87,7 @@ lemma exists_bound_not_linearIndependent_reductionSubalgebra [Algebra.EssFiniteT
   classical
   obtain ⟨W, hW, hWr⟩ := exists_evalAmbient_lift_of_mem_adjoin_flagBasisReduction hR hOrthonormalFlag wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (flagBasisAmbient hOrthonormalFlag) with hwK
-  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hR hOrthonormalFlag (W i) (hW i)
+  have hw1 : ∀ i, ‖(wK i : P)‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hOrthonormalFlag (W i) (hW i)
   have hG : IsGaussVariables T.K' (fun i => (wK i : P)) :=
     isGaussVariables_of_algebraicIndependent_reduction hR wK hw1 wb (fun i => (hWr i).symm) hind
   set w : Fin m → P := fun i => (wK i : P) with hw

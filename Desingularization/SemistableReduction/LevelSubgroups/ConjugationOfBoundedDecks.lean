@@ -102,7 +102,7 @@ theorem exists_ringEquiv_conj_bounded_decks (hA : HasAnalyticFrames S hj) (hE : 
   · rintro _ ⟨δ', ⟨hδ', hδ'ρ⟩, rfl⟩
     have hE' := isDeckTransformation_map hi hM hΦ honto hsph hontoQ hA hδ'
     have hEs := fun x (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) => sameFiberNorm_of_isDeckTransformation hontoQ hA' hE' hx
-    obtain ⟨hDd, hDeq, hDval⟩ := isDeckTransformation_conj_transport_symm hg hτ hτβ hbl hσ hτσ hστ hontoQ hE'.1 hE'.2.1 hEs
+    obtain ⟨hDd, hDeq, hDval⟩ := isDeckTransformation_conj_transport_symm hg hτ hτβ hbl hσ hστ hontoQ hE'.1 hE'.2.1 hEs
     obtain ⟨δ, hδ, hDδ⟩ := (hbc.1 _).1 hDd
     have hD' : ∀ m, map (g.symm : Q →+* Q) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (fun m => map i (δ' m)) (σ m))) = map i (δ m) :=
       fun m => congr_fun hDδ m

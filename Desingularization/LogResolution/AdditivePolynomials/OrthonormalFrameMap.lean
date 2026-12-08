@@ -30,7 +30,7 @@ theorem isPointwiseOrthonormalFrame_map {r r' : ℕ} {h : Fin r → S.M} {A : Ma
     have e : ∀ a, liftCombination S' hj (fun l => map i (A a l)) (fun l => castModel hM (h l)) = map i (liftCombination S hj (A a) h) :=
       fun a => liftCombination_map hM hΦ (A a) h
     simp only [e]
-    exact ⟨fun hle a => (norm_le_supNorm_sum_smul_fiberAt hi honto hsph hF hx c a).trans hle, supNorm_sum_smul_fiberAt_le hi honto hsph hF hx c hρ⟩
+    exact ⟨fun hle a => (norm_le_supNorm_sum_smul_fiberAt hi honto hsph hF hx c a).trans hle, supNorm_sum_smul_fiberAt_le hi honto hF hx c hρ⟩
 
 omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] in
 include honto in

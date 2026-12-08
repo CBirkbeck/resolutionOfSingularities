@@ -12,7 +12,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   (hfix : ∀ h I, g (coeff I (S.Φ h)) = coeff I (S.Φ h))
 include hg hfix
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] hg in
 lemma map_fiberCoeff_seriesMap (h : S.M) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     map (g : P →+* P) (fiberCoeff hj (S.Φ h) I) = fiberCoeff hj (S.Φ h) I := by
   ext J
@@ -25,7 +25,7 @@ lemma fiberAt_map_eq_map_fiberAt {a₀ : Fin j → P} (ha : Desingularization.No
   rw [coeff_map]
   show Desingularization.NonarchimedeanAnalysis.evalTsum (fun i => g (a₀ i)) (fiberCoeff hj (S.Φ h) I) = g (Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (fiberCoeff hj (S.Φ h) I))
   have key := PointwiseOrthonormalFrame.evalTsum_map (g : P →+* P) hg ha (hasBoundedCoeffs_fiberCoeff_seriesMap S hj h I)
-  rw [map_fiberCoeff_seriesMap S hj g hg hfix] at key
+  rw [map_fiberCoeff_seriesMap S hj g hfix] at key
   exact key
 
 lemma blockNorm_map_eq {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a₀) {r : ℕ} (c : Fin r → P) (h : Fin r → S.M) :
@@ -46,7 +46,7 @@ theorem sameBlock_zero_map {a' : Fin j → P} (hsb : SameBlock S hj 0 a') :
   have ha' : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a' := hsb.1.2.1
   have hga : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc fun i => g (a' i) := fun m => by rw [hg]; exact ha' m
   have hβ : ∀ m, map (g : P →+* P) (baseMap S hj m) = baseMap S hj m := fun m =>
-    map_fiberCoeff_seriesMap S hj g hg hfix _ 0
+    map_fiberCoeff_seriesMap S hj g hfix _ 0
   have hβb : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseMap S hj m) := fun m => hasBoundedCoeffs_fiberCoeff_seriesMap S hj _ 0
   refine ⟨⟨h0, hga, fun m => ?_⟩, fun r c h => ?_⟩
   · have e1 := PointwiseOrthonormalFrame.evalTsum_map (g : P →+* P) hg ha' (hβb m)

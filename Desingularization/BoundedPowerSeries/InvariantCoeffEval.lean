@@ -61,7 +61,7 @@ lemma exists_leadingCoeff_pow_mul_eq_eval (S : R) (hq : 0 < (γ S).natDegree)
       ((γ S).coeff (γ S).natDegree) ^ N * g = P.eval S := by
   set q := (γ S).natDegree with hqdef
   set a := (γ S).coeff q with hadef
-  have hS0 : γ S ≠ 0 := ne_zero_of_natDegree_pos γ h0 hq
+  have hS0 : γ S ≠ 0 := ne_zero_of_natDegree_pos γ hq
   have ha0 : a ≠ 0 := leadingCoeff_ne_zero.2 hS0
   have haI : a ∈ invariants γ := leadingCoeff_mem_invariants γ h0 hit S
   suffices H : ∀ n g, (γ g).natDegree = n → ∃ (N : ℕ) (P : R[X]), (∀ k, P.coeff k ∈ invariants γ) ∧
@@ -78,7 +78,7 @@ lemma exists_leadingCoeff_pow_mul_eq_eval (S : R) (hq : 0 < (γ S).natDegree)
   obtain ⟨m, hm⟩ := natDegree_dvd_natDegree_of_minimal (p := p) γ h0 hit S hq hmin g
   rw [hn] at hm
   set c := (γ g).coeff n with hcdef
-  have hg0 : γ g ≠ 0 := ne_zero_of_natDegree_pos γ h0 (hn ▸ hnpos)
+  have hg0 : γ g ≠ 0 := ne_zero_of_natDegree_pos γ (hn ▸ hnpos)
   have hc0 : c ≠ 0 := by rw [hcdef, ← hn]; exact leadingCoeff_ne_zero.2 hg0
   have hcI : c ∈ invariants γ := by rw [hcdef, ← hn]; exact leadingCoeff_mem_invariants γ h0 hit g
   set h := a ^ m * g - c * S ^ m with hhdef

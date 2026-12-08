@@ -46,7 +46,7 @@ theorem hasRelativeExtension_of_hasRelativeResolution (Y : (boundedDimSystems L 
     (Real.exp (x' * ((a.1.2 * b.1.2 : ℕ) : ℝ))) (Real.exp (x * ((a.1.2 * b.1.2 : ℕ) : ℝ))) J.2.1
     (isStable_powIdeal C a.2.1 _) (isStable_powIdeal C b.2.1 _) s₀.2 (Real.exp_pos _)
     (Real.exp_lt_exp.2 (mul_lt_mul_of_pos_right hx hM)) (fun w hw hle =>
-      near_of_mem_interior _ _ (fun z hz => ⟨hz.1.1, (isDominatedAt_powIdeal_iff L C a.2.1 b.2.2).2 hz.1.2, (isDominatedAt_powIdeal_iff L C b.2.1 a.2.2).2 hz.2⟩)
+      near_of_mem_interior _ _ (fun z hz => ⟨hz.1.1, (isDominatedAt_powIdeal_iff C a.2.1 b.2.2).2 hz.1.2, (isDominatedAt_powIdeal_iff C b.2.1 a.2.2).2 hz.2⟩)
         ⟨w, hw⟩ (hs ⟨w, hw⟩ ((logNorm_sub_le_iff L a b ⟨w, hw⟩ x).2 hle)))
   refine ⟨⟨I, hI⟩, Set.eq_univ_of_forall fun w => h1 w.1 w.2, fun w hw => ?_⟩
   exact mem_interior_of_near _ _ (fun z hz => hz) w (h2 w.1 w.2 ((logNorm_sub_le_iff L a b w x').1 hw))

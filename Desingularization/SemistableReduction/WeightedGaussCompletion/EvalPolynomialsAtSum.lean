@@ -27,12 +27,12 @@ lemma coe_evalPolynomialsAtSum (l : Fin d.i) : (evalPolynomialsAtSum T F Δ d l 
   congr 1
   funext a; exact coe_matrixGenSum_eq_sum T F Δ a
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma evalPolynomialsAtSum_mem_adjoinImageSubring (l : Fin d.i) : (evalPolynomialsAtSum T F Δ d l : P) ∈ adjoinImageSubring T := by
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]
   exact eval₂_mem_subring _ _ _ (fun r => mem_adjoinImageSubring_of_mem_coeffField T r.2) (fun a => matrixGenSum_mem_adjoinImageSubring T F Δ a) _
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma norm_evalPolynomialsAtSum_le_one (l : Fin d.i) : ‖evalPolynomialsAtSum T F Δ d l‖ ≤ 1 := by
   change ‖(evalPolynomialsAtSum T F Δ d l : P)‖ ≤ 1
   rw [evalPolynomialsAtSum, coe_eval₂_coeffFieldInclusion]

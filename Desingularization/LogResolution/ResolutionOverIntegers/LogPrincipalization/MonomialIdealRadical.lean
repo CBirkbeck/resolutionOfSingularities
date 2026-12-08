@@ -37,7 +37,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K] 
   [IsNoetherianRing R] {πR : Set K} (C : LogCoordinates R πR) (hS : IsPositiveOrthant C)
 include hS
 
-omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] in
+omit [FaithfulSMul k K] [IsLocalRing ↥R] [IsNoetherianRing ↥R] hS in
 theorem boundaryStratumIdeal_singleton_subset (i : Fin C.r) : boundaryStratumIdeal R C.boundaryEquation {i} ⊆ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i} := by
   unfold boundaryStratumIdeal Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal spanIn
   intro f hf
@@ -124,7 +124,7 @@ theorem radicalIn_eq_spanIn_prod_boundaryEquation : radicalIn R πR = spanIn R {
   · rintro ⟨hfR, n, hn⟩
     have hi : ∀ i, f ∈ Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomialIdeal R C.boundaryEquation {a | 1 ≤ a i} := by
       intro i
-      refine boundaryStratumIdeal_singleton_subset C hS i (mem_boundaryStratumIdeal_singleton_of_pow_mem C hS hfR (n := n) ?_)
+      refine boundaryStratumIdeal_singleton_subset C i (mem_boundaryStratumIdeal_singleton_of_pow_mem C hS hfR (n := n) ?_)
       refine spanIn_singleton_subset_of_mem ?_ hn
       have e : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation b = C.boundaryEquation i * Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.monomial C.boundaryEquation (b - Pi.single i 1) := by
         have e1 : b = Pi.single i 1 + (b - Pi.single i 1) := by

@@ -123,7 +123,7 @@ lemma minpolyMap_eq_prod_normalizedFactors : minpolyMap hle y = (normalizedFacto
 
 lemma minpolyMap_coeff_mem_tateIntegralSubring (i : ℕ) : (((minpolyMap hle y).coeff i : Pc) : H) ∈ tateIntegralSubring P w hG.1 := by
   rw [minpolyMap_eq_prod_normalizedFactors hle y hy]
-  exact coeff_multiset_prod_mem_of_forall _ _ (fun q hq j => coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit hG hK'P hKc hPc hle y hy fc hfc q
+  exact coeff_multiset_prod_mem_of_forall _ _ (fun q hq j => coeff_mem_tateIntegralSubring_of_mem_minpolyOrbit hG hPc hle y fc hfc q
     (mem_minpolyOrbit_of_mem_normalizedFactors (p := p) hU hmaxi hK'P hsph hcard1 hcard2 hG hKc hPc hle y hy fc hfc q hq) j) i
 
 end

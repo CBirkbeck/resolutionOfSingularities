@@ -105,9 +105,9 @@ theorem exists_blowup_chart_logRegular_of_gaussExtension (hB : SubalgebraSpecPro
         (isUnitMultiple_prod _ _ fun t _ => isUnitMultiple_var_of_isExtensionFixing B0 hext t))
     · obtain ⟨b, rfl⟩ := List.mem_ofFn.1 hq
       refine ⟨(preserves_rename_iff _ _ _).2 (keepsR' _ (hτbmv b) (hasCoeffsIn_map_of_isTorusOfVariable i B0 hiB (hτb b))
-        (fun a _ => isUnitMultiple_map_of_isTorusOfVariable i B0 hiB (hτb b) a) (isUnitMultiple_var_of_isTorusOfVariable B0 (hτb b))), ?_,
+        (fun a _ => isUnitMultiple_map_of_isTorusOfVariable i B0 (hτb b) a) (isUnitMultiple_var_of_isTorusOfVariable B0 (hτb b))), ?_,
         preservesRingAndMonomials_rename C₂ _ _ (hKept12 _ (hτbmv b) (hKtor b _ (hτb b)))⟩
-      exact isUnitMultiple_rename _ _ (isUnitMultiple_mono hB0R' (isUnitMultiple_mul (isUnitMultiple_map_of_isTorusOfVariable i B0 hiB (hτb b) p)
+      exact isUnitMultiple_rename _ _ (isUnitMultiple_mono hB0R' (isUnitMultiple_mul (isUnitMultiple_map_of_isTorusOfVariable i B0 (hτb b) p)
         (isUnitMultiple_prod _ _ fun t _ => isUnitMultiple_var_of_isTorusOfVariable B0 (hτb b) t)))
   have hpu : IsUnitIn η'.R p' := by rw [hη'top]; exact isUnitIn_top hp'0
   have hfrac : ∀ f ∈ η'.R, ∃ b ∈ R', IsUnitIn η'.R b ∧ f * b ∈ R' := by

@@ -25,6 +25,7 @@ lemma map_symm_map (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polydi
 variable (honto : ∀ r : ℝ, 0 ≤ r → ∃ a : P, ‖a‖ = r) [Infinite (IsLocalRing.ResidueField (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P))]
 include honto hg hτ hβ hbl hσ hτσ hστ
 
+omit hτσ in
 theorem isDeckTransformation_conj_transport_symm {E : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hE : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism E) (hEβ : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp E (baseMap S hj m) = baseMap S hj m)
     (hEs : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → HasSameFiberSupNorms S hj x fun m => Desingularization.NonarchimedeanAnalysis.evalTsum x (E m)) :
     IsDeckTransformation S hj (fun m => map (g.symm : P →+* P) (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp E (σ m)))) ∧

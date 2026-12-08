@@ -86,7 +86,7 @@ theorem logIdealNorm_one : ∀ i (w : LevelSpace F i), levelLogNorm (levelIdealO
   | _+1, w => (w : PEmpty).elim
 include hP in
 theorem logIdealNorm_boundaryIdeal : ∀ i (w : LevelSpace F i), levelLogNorm (levelBoundaryIdeal hM i) w = -1
-  | 0, w => logNorm_boundaryRationalIdeal hP hM w
+  | 0, w => logNorm_boundaryRationalIdeal hM w
   | _+1, w => (w : PEmpty).elim
 include hP in
 theorem logIdealNorm_mul : ∀ {i} (a b : LevelIdeal F i) w, levelLogNorm (levelIdealMul hM a b) w = levelLogNorm a w + levelLogNorm b w

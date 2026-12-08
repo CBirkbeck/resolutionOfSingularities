@@ -18,6 +18,7 @@ theorem coordinateMap_X_natAdd (C : StrictLogChart p n S) (γ : Fin n → ℕ) (
     completionChartMap C γ (MvPolynomial.X (Fin.natAdd n i)) = ballCoordinate C γ i := by
   rw [coordinateMap_X]; simp only [chartCoordinates, Fin.append_right]; rfl
 
+omit hp in
 theorem prod_coordinateMap_pow_exponent {M : Type*} [CommMonoid M] (C : StrictLogChart p n S) (γ : Fin n → ℕ) (f : completedBallRing C γ →* M) :
     ∏ k, f (completionChartMap C γ (MvPolynomial.X k)) ^ (Fin.append C.α 0 : Fin (n + n) → ℕ) k =
       ∏ i, f (baseToCompletion C γ (C.coord i)) ^ C.α i := by

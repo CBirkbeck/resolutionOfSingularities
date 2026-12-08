@@ -22,7 +22,7 @@ theorem tateDecompositionOfFlag_of_restrictionIsometric {k : Type u} [Field k] [
   obtain ⟨W, hW, hWr⟩ := exists_evalAmbient_lift_of_mem_adjoin_flagBasisReduction hR hOrthonormalFlag wb hwb
   set wK : Fin m → T.KK := fun i => evalAmbient (W i) (fun I => (hW i I).1) (flagBasisAmbient hOrthonormalFlag) with hwK
   set w : Fin m → P := fun i => (wK i : P) with hw
-  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hR hOrthonormalFlag (W i) (hW i)
+  have hw1 : ∀ i, ‖w i‖ ≤ 1 := fun i => norm_evalAmbient_flagBasisAmbient_le_one hOrthonormalFlag (W i) (hW i)
   have hwS : ∀ i, w i ∈ generatedSubring T.toTangentSetting := fun i => evalAmbient_flagBasisAmbient_mem_generatedSubring hOrthonormalFlag (W i) _
   have hwA : ∀ i, w i ∈ T.toTangentSetting.adjoinClosure := fun i => mem_adjoinClosure_of_mem_generatedSubring (hwS i)
   have hwr : ∀ i, (wb i : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction (wK i)) :=

@@ -50,6 +50,7 @@ lemma restrictionCompletion_mem_closure_adjoinSubfield (wK : Fin m → T.KK) (Kc
   rw [dist_eq_norm] at hd
   exact hd
 
+omit hR in
 lemma mem_ambientField_of_mem_closure_adjoinSubfield (wK : Fin m → T.KK) (Kc : Subfield P)
     (hKc : (Kc : Set P) = closure (adjoinSubfield T.K' (fun i => (wK i : P)) : Set P)) {x : P} (hx : x ∈ Kc) :
     x ∈ T.KK := by
@@ -66,7 +67,7 @@ lemma isAlgebraic_restrictionCompletion (wK : Fin m → T.KK) (Kc : Subfield P)
   have hyN : ((y ^ N : T.KK) : P) ∈ T.toTangentSetting.adjoinClosure := by
     push_cast; exact (adjoinClosureSubring T.toTangentSetting).pow_mem hy N
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hspan _ hyN)
-  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinSubfield hR wK Kc hKc (c i).2
+  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinSubfield wK Kc hKc (c i).2
   have hyN' : y ^ N = ∑ i, (⟨(c i : P), hcK i⟩ : T.KK) * e i := by
     apply Subtype.ext
     rw [← hc]

@@ -140,10 +140,10 @@ theorem isIntegralCoordinates_succ (H : TaylorMapHypotheses β T p) (i : Fin j) 
     split_ifs with hm
     · exact isKilledByHasseDerivatives_pow_char i N _ (isIntegralOfLevel_of_isIntegralCoordinates L.crd m).2
     · exact L.hW m hm
-  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero H.isTaylorMap H.uniq i N f hf.2
+  · obtain ⟨hfN, hf0⟩ := isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero i N f hf.2
     obtain ⟨G, hG, rfl⟩ := L.crd.2.2 f ⟨hf.1, hfN⟩
     have hDe : ∀ m, m ≠ L.m₀ → hasseDerivAlong T i (p ^ N) (L.e m) = 0 := fun m hm =>
-      (isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero H.isTaylorMap H.uniq i N _ (L.hW m hm)).2
+      (isKilledByHasseDerivatives_and_hasseDerivAlong_eq_zero i N _ (L.hW m hm)).2
     have hchain := hasseDerivAlong_subst T H.isTaylorMap.1 i (p ^ N) hq L.e he0 (fun m => (isIntegralOfLevel_of_isIntegralCoordinates L.crd m).2) G
     rw [Finset.sum_eq_single L.m₀ (fun m _ hm => by rw [hDe m hm, mul_zero])
       (fun h => absurd (Finset.mem_univ _) h), L.hH, hf0] at hchain

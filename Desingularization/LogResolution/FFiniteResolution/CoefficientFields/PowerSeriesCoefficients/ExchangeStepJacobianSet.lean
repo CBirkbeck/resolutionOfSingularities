@@ -320,14 +320,14 @@ theorem generators_mem_pPowerSpanLocalized_of_U_mem {κ₀ : Subfield Ω} {K₀ 
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := exists_prod_pow_mem_pPowerSpan_of_isPPowerInvariant hbdRp hinv
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hPH τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hPH τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized R' hw' hμ'h τ hτ' hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μ' ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μ' ^ k * μ⁻¹) ^ (p * m + 1) := by
         rw [mul_pow, pow_mul, inv_pow]
       rw [e]; exact AdicCompletionMembership.mem_adicCompletion_of_mem w R' (R'.pow_mem hk _)
     have hpow : (μ ^ m) ^ p ∈ L := by
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem)
         (hRpH (Rp.pow_mem hμRp m))
       simpa using this
@@ -337,7 +337,7 @@ theorem generators_mem_pPowerSpanLocalized_of_U_mem {κ₀ : Subfield Ω} {K₀ 
   have hPL : ∀ f ∈ Rp, f ∈ L := by
     intro f hf
     obtain ⟨K, a', ha', he⟩ := hinv f (AdicCompletionMembership.mem_adicCompletion_of_mem w Rp hf)
-    have h1' : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hPH τ ⟨a', ha', he⟩)
+    have h1' : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hPH τ ⟨a', ha', he⟩)
     have e : f = (μ⁻¹) ^ (p * K) * (μ ^ (p * K) * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv _) h1'
@@ -387,7 +387,7 @@ theorem generators_mem_pPowerSpanLocalized_of_U_mem {κ₀ : Subfield Ω} {K₀ 
   have hpL : ∀ z : Sp.ambientSubring, sig z ^ p ∈ L := by
     intro z
     have hz : sig z ∈ R' := mem_closure_centerLocalization_of_mem_ambientSubring σ'.ch σ'.U (h21 ⟨z, rfl⟩)
-    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
     have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) (AdicCompletionMembership.mem_adicCompletion_of_mem w R' hz)
     simpa using this
   refine ⟨fun g => ?_, ?_, GU⟩
@@ -512,14 +512,14 @@ theorem U_mem_pPowerSpanLocalized {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r�
   have hμinv : μ⁻¹ ∈ L := by
     obtain ⟨m, hm⟩ := exists_prod_pow_mem_pPowerSpan_of_isPPowerInvariant hbdRp hinv
     obtain ⟨k, hk⟩ := hden
-    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hPH τ hm)
+    have hy : μ ^ (p * m + 1) ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hPH τ hm)
     have hyinv : (μ ^ (p * m + 1))⁻¹ ∈ L := by
       refine inv_mem_pPowerSpanLocalized R' hw' hμ'h τ hτ' hy (pow_ne_zero _ hμ0) (m := k * (p * m + 1)) ?_
       have e : μ' ^ (k * (p * m + 1)) * (μ ^ (p * m + 1))⁻¹ = (μ' ^ k * μ⁻¹) ^ (p * m + 1) := by
         rw [mul_pow, pow_mul, inv_pow]
       rw [e]; exact AdicCompletionMembership.mem_adicCompletion_of_mem w R' (R'.pow_mem hk _)
     have hpow : (μ ^ m) ^ p ∈ L := by
-      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+      refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
       have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem)
         (hRpH (Rp.pow_mem hμRp m))
       simpa using this
@@ -529,7 +529,7 @@ theorem U_mem_pPowerSpanLocalized {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r�
   have hPL : ∀ f ∈ Rp, f ∈ L := by
     intro f hf
     obtain ⟨K, a', ha', he⟩ := hinv f (AdicCompletionMembership.mem_adicCompletion_of_mem w Rp hf)
-    have h1' : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ (pPowerSpan_mono hPH τ ⟨a', ha', he⟩)
+    have h1' : μ ^ (p * K) * f ∈ L := mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ (pPowerSpan_mono hPH τ ⟨a', ha', he⟩)
     have e : f = (μ⁻¹) ^ (p * K) * (μ ^ (p * K) * f) := by
       rw [← mul_assoc, ← mul_pow, inv_mul_cancel₀ hμ0, one_pow, one_mul]
     rw [e]; exact L.mul_mem (L.pow_mem hμinv _) h1'
@@ -649,13 +649,13 @@ theorem U_mem_pPowerSpanLocalized {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r�
   set x := sig wc with hx
   have hxR : x ∈ R' := mem_closure_centerLocalization_of_mem_ambientSubring σ'.ch σ'.U (h21 ⟨wc, rfl⟩)
   have hxp : x ^ p ∈ L := by
-    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
     have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) (AdicCompletionMembership.mem_adicCompletion_of_mem w R' hxR)
     simpa using this
   have hpL : ∀ z : Sp.ambientSubring, sig z ^ p ∈ L := by
     intro z
     have hz : sig z ∈ R' := mem_closure_centerLocalization_of_mem_ambientSubring σ'.ch σ'.U (h21 ⟨z, rfl⟩)
-    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
     have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) (AdicCompletionMembership.mem_adicCompletion_of_mem w R' hz)
     simpa using this
   have hkL : ∀ I, sig (kS I) ∈ L := by

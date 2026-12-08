@@ -64,7 +64,7 @@ lemma evalTsum_map_differenceSystem (π : G.E) {z : Fin j → Q} (hz : ∀ m, �
   rw [differenceSystem, map_rescale, evalTsum_rescale, map_sub, map_C,
     PolydiscSeriesComposition.evalTsum_sub hz (hasBoundedCoeffs_map G.norm_coeff_taylor_le hS _) (PolydiscSeriesComposition.hasBoundedCoeffs_C _), PolydiscSeriesComposition.evalTsum_C, taylorPointHom_apply]
 
-omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] hS in
 lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
     formalPartialDeriv m (differenceSystem G β π i) = C π * rescale π (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i)))) := by
   have := charP_field G
@@ -75,10 +75,10 @@ omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing 
 lemma evalTsum_map_formalPartialDeriv_differenceSystem (π : G.E) {z : Fin j → Q} (i m : Fin j) :
     evalTsum z (map S (formalPartialDeriv m (differenceSystem G β π i))) =
       S π * evalTsum (fun m => S π * z m) (map S (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i))))) := by
-  rw [show formalPartialDeriv m (differenceSystem G β π i) = _ from formalPartialDeriv_differenceSystem β hS π i m, map_mul, map_C, evalTsum_C_mul, map_rescale,
+  rw [show formalPartialDeriv m (differenceSystem G β π i) = _ from formalPartialDeriv_differenceSystem β π i m, map_mul, map_C, evalTsum_C_mul, map_rescale,
     evalTsum_rescale]
 
-omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] in
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] [CharP P p] [PerfectRing P p] [IsUltrametricDist Q] [CompleteSpace Q] hS in
 lemma isRestricted_differenceSystem (π : G.E) (hπ1 : ‖π‖ < 1) (i : Fin j) : IsRestricted (differenceSystem G β π i) := by
   classical
   intro ε hε
@@ -130,7 +130,7 @@ lemma zeros_differenceSystem_finite_and_isSeparable (hFZ : FiniteSeparableCommon
       have : ‖π‖ * ‖δ‖ < ‖δ‖ := by
         have := norm_pos_iff.mpr hδ; nlinarith
       linarith
-  have := hFZ G.E Q j (differenceSystem G β π) (‖π‖ ^ j * ‖δ‖) hc (fun i => isRestricted_differenceSystem β hS π hπ1 i) hjac
+  have := hFZ G.E Q j (differenceSystem G β π) (‖π‖ ^ j * ‖δ‖) hc (fun i => isRestricted_differenceSystem β π hπ1 i) hjac
   rw [hmap] at this
   exact this
 

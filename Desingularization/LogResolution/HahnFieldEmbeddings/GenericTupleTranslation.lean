@@ -77,6 +77,7 @@ theorem move_eq_rhoMove_of_isLegal {y : Y} {a : Fin N → κ} (ha : S.IsLegal y 
       Desingularization.AbsorbingWords.GenericFamilyEvaluation.move_true_move_true_eq_of_add S hinf hT hA (hcl.of_index_eq hw) (ha.of_index_eq hw) (hac.of_index_eq hw) (by simp [add_comm])
     _ = rhoMove S i₀ j₀ hinf (a j₀) y := move_move_eq_translationAction hinf hT hA hac hcl (by simp)
 
+omit hA in
 theorem index_rhoMove (s : κ) (y : Y) : S.xi (rhoMove S i₀ j₀ hinf s y) = S.xi y := by
   have hw := Desingularization.AbsorbingWords.GenericFamilyEvaluation.index_move_false_of_movePreservesIndex S hT (isLegal_genericTuple (S := S) hinf s y)
   exact (hT _ _ ((isLegal_single_add_genericTuple (S := S) (j₀ := j₀) hinf s y).of_index_eq hw)).trans hw
@@ -132,7 +133,7 @@ theorem nonemptyAdditiveFamilyOfResiduallyTrivial : NonemptyAdditiveFamilyOfResi
   exact ⟨{
     rho := GenericTupleMoves.rhoMove S i₀ j₀ hinf
     rho_mv := fun y a ha => GenericTupleMoves.move_eq_rhoMove_of_isLegal hinf hT hA ha
-    rho_xi := GenericTupleMoves.index_rhoMove hinf hT hA
+    rho_xi := GenericTupleMoves.index_rhoMove hinf hT
     rho_zero := GenericTupleMoves.rhoMove_zero hinf hT hA
     rho_add := GenericTupleMoves.translationAction_add hinf hT hA
     rho_smul := GenericTupleMoves.smul_rhoMove hinf hT hA

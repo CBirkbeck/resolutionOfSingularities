@@ -79,7 +79,7 @@ theorem hasTaylorRadiusFormula_of_isPrincipalAtCenter (hL : Cubes.LocalAlgebraIn
     have hQ2 := (hstm _ _ (isStable_powMulIdeal hC A d ht hW₁ L ns) (isStable_powDivIdeal hC A hD L n)).1.1
     have hlev := fun (w' : A.Point) (hw' : w' ∈ A.F.tube {x}) => hC.cn.level (F := A.F) (s := W)
       (a := mulIdeal (powMulIdeal t W₁ d L n) (powDivIdeal D L ns)) (b := mulIdeal (powMulIdeal t W₁ d L ns) (powDivIdeal D L n)) hW.1 hQ1 hQ2 hxc.1
-      (hprin _ (crossSumIdeal_mem_principalizedIdealList hC A d ν hnsν hn)) hw'
+      (hprin _ (crossSumIdeal_mem_principalizedIdealList A d ν hnsν hn)) hw'
     have hζle : A.idealNorm (mulIdeal (powMulIdeal t W₁ d L ns) (powDivIdeal D L n)) ζ ≤ A.idealNorm (mulIdeal (powMulIdeal t W₁ d L n) (powDivIdeal D L ns)) ζ := by
       rw [idealNorm_mulIdeal hL A (hQa ns) (hQb n) hζ, idealNorm_mulIdeal hL A (hQa n) (hQb ns) hζ]
       have := hmin n (by simp only [Finset.mem_range]; omega)
@@ -87,8 +87,8 @@ theorem hasTaylorRadiusFormula_of_isPrincipalAtCenter (hL : Cubes.LocalAlgebraIn
     have := (hlev w hw).1 ((hlev ζ hζx).2 hζle)
     have hwX := (hasCenter_and_mem_tube_of_mem_normalizedBlowup hL A hW.1 hxc.1 hw).2
     exact (idealNorm_mulIdeal hL A (hQa ns) (hQb n) hwX).symm.trans_le (this.trans_eq (idealNorm_mulIdeal hL A (hQa n) (hQb ns) hwX))
-  obtain ⟨m₁, hm₁, -, hm₁n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQa ns) hxc.1 (hprin _ (powMulIdeal_mem_principalizedIdealList hC A d ν hnsν))
-  obtain ⟨m₂, hm₂, -, hm₂n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQb ns) hxc.1 (hprin _ (powDivIdeal_mem_principalizedIdealList hC A d ν hnsν))
+  obtain ⟨m₁, hm₁, -, hm₁n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQa ns) hxc.1 (hprin _ (powMulIdeal_mem_principalizedIdealList A d ν hnsν))
+  obtain ⟨m₂, hm₂, -, hm₂n⟩ := hC.cn.pr_mono (F := A.F) hW.1 (hQb ns) hxc.1 (hprin _ (powDivIdeal_mem_principalizedIdealList A d ν hnsν))
   have hyPt : IsPoint y := isPoint_of_mem (hL.normalizedBlowupChartDescription.var A.F.var ht.1.1).1 hyc.1
   have c : Desingularization.LogRegularModels.LogCoordinates y (A.uniformizerIdeal y) := Classical.choice hyg
   obtain ⟨τ, hτ0, hτT, -⟩ := (hL.taylorPt A.K A.uniformizerIdeal y hyPt c).1 1

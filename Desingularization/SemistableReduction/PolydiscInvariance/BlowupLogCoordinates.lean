@@ -105,9 +105,9 @@ theorem exists_blowup_logCoordinateSystem_of_isGaussExtension (hB : SubalgebraSp
         (mapsToUnitMultiple_prod _ _ fun t _ => mapsToUnitMultiple_var_of_extendsFixing B0 hext t))
     · obtain ⟨b, rfl⟩ := List.mem_ofFn.1 hq
       refine ⟨(preservesCoeffs_rename_iff _ _ _).2 (keepsR' _ (hτbmv b) (hasCoeffsIn_map_of_isVariableTorus i B0 hiB (hτb b))
-        (fun a _ => mapsToUnitMultiple_map_of_isVariableTorus i B0 hiB (hτb b) a) (mapsToUnitMultiple_var_of_isVariableTorus B0 (hτb b))), ?_,
+        (fun a _ => mapsToUnitMultiple_map_of_isVariableTorus i B0 (hτb b) a) (mapsToUnitMultiple_var_of_isVariableTorus B0 (hτb b))), ?_,
         preservesChart_rename C₂ _ _ (hKept12 _ (hτbmv b) (hKtor b _ (hτb b)))⟩
-      exact mapsToUnitMultiple_rename _ _ (mapsToUnitMultiple_mono hB0R' (mapsToUnitMultiple_mul (mapsToUnitMultiple_map_of_isVariableTorus i B0 hiB (hτb b) p)
+      exact mapsToUnitMultiple_rename _ _ (mapsToUnitMultiple_mono hB0R' (mapsToUnitMultiple_mul (mapsToUnitMultiple_map_of_isVariableTorus i B0 (hτb b) p)
         (mapsToUnitMultiple_prod _ _ fun t _ => mapsToUnitMultiple_var_of_isVariableTorus B0 (hτb b) t)))
   have hpu : Desingularization.LogRegularModels.IsUnitIn η'.R p' := by rw [hη'top]; exact isUnitIn_top hp'0
   have hfrac : ∀ f ∈ η'.R, ∃ b ∈ R', Desingularization.LogRegularModels.IsUnitIn η'.R b ∧ f * b ∈ R' := by

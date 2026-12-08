@@ -103,6 +103,7 @@ lemma map_substHom_artinSchreierSubstSeries {B : Fin j → Desingularization.Non
     map (substHom hB0) (artinSchreierSubstSeries p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, substHom_apply]
 
+omit [IsUltrametricDist P] in
 lemma taylorSubConst_subst_artinSchreierSubst_eq_subst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P) (b : Fin j) :
     taylorSubConst (fun b => subst w (UniversalPolydiscs.artinSchreierSubst p a π b : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) b = subst (taylorSubConst w) (artinSchreierSubstSeries p a π b) := by
   have hD := hasSubst_of_constantCoeff_zero (constantCoeff_taylorSubConst w)

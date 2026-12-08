@@ -19,7 +19,7 @@ variable (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : Ge
     IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ) → ∀ s, ∃ z, wordProduct h β z = h α s)
 include hinf H hF he
 
-omit [IsAlgClosed κ] in
+omit [IsAlgClosed κ] hinf hF he in
 lemma aeval_ne_zero_and_isJointlyGeneric_tail {α : Fin N → κ} {β : Fin e → Fin N → κ}
     (hab : IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ)) :
     (∀ j, MvPolynomial.aeval (β j) u ≠ 0) ∧ MvPolynomial.aeval α u ≠ 0 ∧ IsJointlyGeneric L ∅ β := by
@@ -45,7 +45,7 @@ lemma exists_isPolynomialParametrization_wordProduct {α : Fin N → κ} {β : F
     ∃ P Q, IsPolynomialParametrization p (h α) (wordProduct h β) P Q ∧
       CoeffsMem (autClosure L (range α ∪ range fun x : Fin e × Fin N => β x.1 x.2) : Set κ) P ∧
       ∀ l, CoeffsMem (autClosure L (range α ∪ range fun x : Fin e × Fin N => β x.1 x.2) : Set κ) (Q l) := by
-  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail hinf H hF he hab
+  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail H hab
   set S := range α ∪ range fun x : Fin e × Fin N => β x.1 x.2
   have fS : (AlgebraicIndependent.matroid L κ).IsRkFinite S :=
     (isRkFinite_range_of_finite α).union (isRkFinite_range_family β)
@@ -63,7 +63,7 @@ lemma natDegree_le_of_isPolynomialParametrization {α : Fin N → κ} {β : Fin 
     (hab : IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ)) {P : κ[X]} {Q : Fin e → κ[X]}
     (hpar : IsPolynomialParametrization p (h α) (wordProduct h β) P Q) (l : Fin e) : (Q l).natDegree ≤ P.natDegree := by
   classical
-  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail hinf H hF he hab
+  obtain ⟨hUβ, hUα, hβ⟩ := aeval_ne_zero_and_isJointlyGeneric_tail H hab
   by_cases hq : Q l = 0
   · rw [hq, natDegree_zero]; exact Nat.zero_le _
   set γ : Fin (e + 1) → Fin N → κ := Fin.cons α β

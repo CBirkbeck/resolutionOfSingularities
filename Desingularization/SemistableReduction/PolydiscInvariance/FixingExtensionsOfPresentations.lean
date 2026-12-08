@@ -56,6 +56,7 @@ theorem hasCoeffsIn_map_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {b : Fin
   · exact hiB f hf
   · exact B.zero_mem
 
+omit hiB in
 theorem mapsToUnitMultiple_map_of_isVariableTorus {s : ℕ} {v : Fin s → K'} {b : Fin s} {τ' : SeriesAlgHom k K' Unit} (h : IsVariableTorus i v b τ') (a : K) :
     MapsToUnitMultiple (B : Set K') τ' (i a) := ⟨1, fun d => by
   classical

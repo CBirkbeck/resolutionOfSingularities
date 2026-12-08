@@ -367,7 +367,7 @@ theorem foldedNextCoordInInvariantSet_of_completionPBasis (hHat : CompletionPBas
     intro z
     show rc.sig1 (z : Ω) ^ p ∈ L
     have hy : rc.sig1 (z : Ω) ∈ adicCompletion w R' := mem_adicCompletion_of_mem w R' (MonomialCompletionOfClosure.mem_centerRing_of_mem_ambientSubring (hsigR ⟨z, z.2, rfl⟩))
-    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' hw' hμ'h τ ?_
+    refine mem_pPowerSpanLocalized_of_mem_pPowerSpan R' τ ?_
     have := frobenius_mul_mem_pPowerSpan R' hw' τ ((pPowerSpanSubring (p := p) R' hw' τ hτ').one_mem) hy
     simpa using this
   have hcL : ∀ i, S1p.absoluteCoords p w i ≠ rc.w1 →

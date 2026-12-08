@@ -37,6 +37,7 @@ lemma constantCoeff_rescaledTaylorMap (g : K) : constantCoeff (rescaledTaylorMap
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescaledTaylorMap, coeff_zero_eq_constantCoeff_apply, hT0]
   simp
 
+omit hT0 in
 include hT1 in
 lemma rescaledTaylorMap_apply_basisElement (i : Fin n) : rescaledTaylorMap η T τ (τ i) = C (η (τ i)) + η (τ i) • X i := by
   classical
@@ -78,7 +79,7 @@ lemma representsCoordinates_rescaledTaylorMap [IsUltrametricDist P] {v : Valuati
     intro h; have := hη (τ i); rw [h, norm_zero] at this
     exact hτ0 i ((map_eq_zero v).1 (by exact_mod_cast this.symm))
   refine ⟨τ i, (η (τ i))⁻¹, -1, ?_, ?_, by simp⟩
-  · rw [rescaledTaylorMap_apply_basisElement hT0 hT1, smul_add, smul_smul, inv_mul_cancel₀ hne, one_smul, smul_eq_C_mul,
+  · rw [rescaledTaylorMap_apply_basisElement hT1, smul_add, smul_smul, inv_mul_cancel₀ hne, one_smul, smul_eq_C_mul,
       ← map_mul, inv_mul_cancel₀ hne, map_one]
     simp
   · rw [norm_inv, hη, inv_mul_cancel₀]

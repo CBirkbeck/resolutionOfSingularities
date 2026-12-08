@@ -101,6 +101,7 @@ theorem mem_tube_of_idealNorm_le_toFun {w' : LocalSeminorm k K'} (hRX : w'.R ∈
   rw [hCeq] at hR'C'
   exact ⟨hRX, by rw [hF'π _ hRX]; exact h1', R', hF'X ▸ hR'C'.1, hcen⟩
 
+omit hX in
 theorem idealNorm_eq_of_restrictsTo {w' : LocalSeminorm k K'} (hw : w' ∈ F'.tube F'.X) {w : LocalSeminorm k K} (hres : w'.RestrictsTo w) :
     idealNorm F'.X F'.π w' = idealNorm F.X F.π w := by
   have : FaithfulSMul k K' := faithfulSMul_extensionField (K := K)
@@ -145,8 +146,8 @@ theorem toricExtensionTubeEq_of_toricExtensionIsVariety (k : Type u) [CommRing k
   · obtain ⟨h1, h2, h3⟩ := mem_tube_and_idealNorm_le_of_mem_tube hB hV hP hX F hc htr hadj F' hF'X hF'π hw (restrictsTo_restrict w')
     exact ⟨hw.1, restrict w', restrictsTo_restrict w', h1, h2, h3⟩
   · refine ⟨⟨(mem_tube_and_idealNorm_le_of_mem_tube hB hV hP hX F hc htr hadj F' hF'X hF'π hL.1 hres).1, ?_⟩, hL.1⟩
-    rw [← idealNorm_eq_of_restrictsTo hB hV hP hX F hc htr hadj F' hF'X hF'π hL.1 hres]; exact hL.2
+    rw [← idealNorm_eq_of_restrictsTo hB hV hP F hc htr hadj F' hF'X hF'π hL.1 hres]; exact hL.2
   · refine ⟨hwt', ?_⟩
-    rw [idealNorm_eq_of_restrictsTo hB hV hP hX F hc htr hadj F' hF'X hF'π hwt' hres]; exact hL.2
+    rw [idealNorm_eq_of_restrictsTo hB hV hP F hc htr hadj F' hF'X hF'π hwt' hres]; exact hL.2
 
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension

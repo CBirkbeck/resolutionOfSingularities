@@ -56,7 +56,7 @@ lemma isRestricted_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ
 variable [CompleteSpace E] {q : σ → Polynomial E} (hq : ∀ ν, CoeffsNormLeOne (q ν))
 include hq
 
-omit [IsUltrametricDist E] [CompleteSpace E] in
+omit [IsUltrametricDist E] [CompleteSpace E] hq in
 lemma substPolynomialsCoeff_zero (m : ℕ) : substPolynomialsCoeff q (0 : MvPowerSeries σ E) m = 0 := by simp [substPolynomialsCoeff]
 
 lemma substPolynomialsCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPowerSeries σ E)
@@ -64,7 +64,7 @@ lemma substPolynomialsCoeff_sum {ι : Type*} (s : Finset ι) (F : ι → MvPower
     substPolynomialsCoeff q (∑ i ∈ s, F i) m = ∑ i ∈ s, substPolynomialsCoeff q (F i) m := by
   classical
   induction s using Finset.induction_on with
-  | empty => simpa using substPolynomialsCoeff_zero hq m
+  | empty => simpa using substPolynomialsCoeff_zero m
   | insert b s hb ih =>
     have hs := isRestricted_sum s F fun i hi => h i (Finset.mem_insert_of_mem hi)
     rw [Finset.sum_insert hb, Finset.sum_insert hb,

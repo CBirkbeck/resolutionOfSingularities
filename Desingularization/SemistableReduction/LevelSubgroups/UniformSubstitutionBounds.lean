@@ -22,7 +22,7 @@ lemma exists_norm_substPowerSeriesCoeff_le_mul_of_evalAt_eq_zero (hD : IsLiftOfG
   · refine ⟨0, le_rfl, one_pos, fun m => ?_⟩
     have hz : ∀ I, coeff I H = 0 := fun I => norm_le_zero_iff.1 (hs0 ▸ hHs I)
     have : H = 0 := by ext I; simp [hz I]
-    subst this; simp [substPowerSeriesCoeff_zero hqle]
+    subst this; simp [substPowerSeriesCoeff_zero]
   obtain ⟨lam, hlK, hl⟩ := hnorm s⁻¹ (inv_nonneg.2 hs)
   set H' := lam • H
   have hH' : Desingularization.NonarchimedeanAnalysis.IsRestricted H' := isRestricted_smul lam hH
@@ -42,7 +42,7 @@ lemma exists_norm_substPowerSeriesCoeff_le_mul_of_evalAt_eq_zero (hD : IsLiftOfG
   obtain ⟨β, hβ0, hβ1, hβ⟩ := exists_bound_lt_one_of_tendsto_zero hlt (tendsto_norm_substPowerSeriesCoeff hqle hH')
   refine ⟨β, hβ0, hβ1, fun m => ?_⟩
   have hm := hβ m
-  rw [substPowerSeriesCoeff_smul hqle lam H m, norm_mul, hl, inv_mul_le_iff₀ hspos] at hm
+  rw [substPowerSeriesCoeff_smul lam H m, norm_mul, hl, inv_mul_le_iff₀ hspos] at hm
   rw [mul_comm]; exact hm
 
 theorem exists_uniform_norm_substPowerSeriesCoeff_le (hT : TateDivisionWithBounds.{u}) (hK : IsClosed (K' : Set P)) (hD : IsLiftOfGaAction K' C D)

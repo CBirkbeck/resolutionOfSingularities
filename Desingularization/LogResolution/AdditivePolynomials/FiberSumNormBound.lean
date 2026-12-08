@@ -15,7 +15,7 @@ variable {k K P Q : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [A
   (hsph : Desingularization.AbsorbingWords.SphericallyComplete P)
 include hi honto hsph
 
-omit [Algebra k Q] [CompleteSpace Q] in
+omit [Algebra k Q] [CompleteSpace Q] hsph in
 lemma supNorm_sum_smul_fiberAt_le {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hF : IsPointwiseOrthonormalFrame S hj h A B) {x : Fin j → Q} (hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x)
     (c : Fin r' → Q) {ρ : ℝ} (hρ : 0 ≤ ρ) (hc : ∀ a, ‖c a‖ ≤ ρ) :

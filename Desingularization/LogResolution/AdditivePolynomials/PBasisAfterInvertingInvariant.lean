@@ -33,7 +33,7 @@ theorem hasPBasisAfterInvertingInvariant {p : ℕ} [Fact p.Prime] : HasPBasisAft
     have hqS : 0 < (γ S).natDegree := hS ▸ hq
     have hmin : ∀ g, 0 < (γ g).natDegree → (γ S).natDegree ≤ (γ g).natDegree := fun g hg =>
       hS ▸ Nat.find_min' hex ⟨hg, g, rfl⟩
-    have ha0 : (γ S).coeff (γ S).natDegree ≠ 0 := leadingCoeff_ne_zero.2 (Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.ne_zero_of_natDegree_pos γ h0 hqS)
+    have ha0 : (γ S).coeff (γ S).natDegree ≠ 0 := leadingCoeff_ne_zero.2 (Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.ne_zero_of_natDegree_pos γ hqS)
     have haI := Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.leadingCoeff_mem_invariants γ h0 hit S
     obtain ⟨n, x, hxI, haT, hgood⟩ := Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.exists_adjoin_invariants_powMulIsPolynomialIn γ _ S haI (Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.exists_leadingCoeff_pow_mul_eq_eval (p := p) γ h0 hit S hqS hmin)
     have hAdjoinLeInvariants : Algebra.adjoin κ (Set.range x) ≤ Desingularization.PolydiscAutomorphisms.AdditiveGroupInvariants.invariants γ :=

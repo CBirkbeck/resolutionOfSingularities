@@ -54,12 +54,13 @@ noncomputable def quotEquivQuotMap : A ⧸ q ≃+* (S ⧸ Ideal.span {StrictLogC
   (Ideal.quotEquivOfEq (ker_mk_map_comp_toQuotient fch hxι q hxq).symm).trans
     (RingHom.quotientKerEquivOfSurjective (surjective_mk_map_comp_toQuotient fch hxι q hxq))
 
+omit hp in
 theorem isPrime_map_toQuotient : (q.map fch.ι).IsPrime := by
   have : IsDomain ((S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) ⧸ q.map fch.ι) :=
     Function.Injective.isDomain (quotEquivQuotMap fch hxι q hxq).symm.toRingHom (quotEquivQuotMap fch hxι q hxq).symm.injective
   exact (Ideal.Quotient.isDomain_iff_prime _).1 this
 
-omit [q.IsPrime] in
+omit [q.IsPrime] hp in
 theorem comap_map_toQuotient : (q.map fch.ι).comap fch.ι = q := by
   have h := ker_mk_map_comp_toQuotient fch hxι q hxq
   rw [← RingHom.comap_ker, Ideal.mk_ker] at h

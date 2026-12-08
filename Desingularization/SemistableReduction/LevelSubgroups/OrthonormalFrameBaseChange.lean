@@ -30,7 +30,7 @@ theorem isPointwiseOrthonormalFrame_baseChange {r r' : ℕ} {h : Fin r → S.M} 
     have e : ∀ a, extendedCombination S' hj (fun l => map i (A a l)) (fun l => modelCast hM (h l)) = map i (extendedCombination S hj (A a) h) :=
       fun a => extendedCombination_baseChange hM hΦ (A a) h
     simp only [e]
-    exact ⟨fun hle a => (norm_coeff_le_supNorm_frameCombination hi honto hsph hF hx c a).trans hle, supNorm_frameCombination_le hi honto hsph hF hx c hρ⟩
+    exact ⟨fun hle a => (norm_coeff_le_supNorm_frameCombination hi honto hsph hF hx c a).trans hle, supNorm_frameCombination_le hi honto hF hx c hρ⟩
 
 omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] in
 include honto in

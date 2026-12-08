@@ -56,7 +56,7 @@ theorem isDeckTransformation_map (hA : HasAnalyticFrames S hj) {δ : Fin j → D
           congr 1; exact funext e
       _ ≤ _ := tensorSupNorm_comp_map_le hi hM hΦ honto hsph hontoQ hA hσ _ (fun l => isBounded_comp hDA (hc l)) _
 
-omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] in
+omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] hsph hontoQ in
 lemma exists_sameFiberNorm_zero_of_baseChange (hac : IsAlgClosed P) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
     {z : Fin j → Q} (hz : HasSameFiberSupNorms S' hj 0 z) :
     ∃ y : Fin j → P, z = (fun m => i (y m)) ∧ HasSameFiberSupNorms S hj 0 y := by
@@ -74,7 +74,7 @@ lemma exists_sameFiberNorm_zero_of_baseChange (hac : IsAlgClosed P) (hFZ : Desin
 lemma deckExistsAtOrigin_baseChange (hA : HasAnalyticFrames S hj) (hA' : HasPointwiseOrthonormalFrames S' hj) (hE : DeckExistsAtOrigin S hj) (hac : IsAlgClosed P) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u})
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj))) : DeckExistsAtOrigin S' hj := by
   intro z hz
-  obtain ⟨y, rfl, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hsph hontoQ hac hFZ hJ hz
+  obtain ⟨y, rfl, hy⟩ := exists_sameFiberNorm_zero_of_baseChange hi hM hΦ honto hac hFZ hJ hz
   obtain ⟨δ₀, hδ₀, hc, hβ, hs⟩ := hE y hy
   have hd := isDeckTransformation_of_sameFiberNorm honto hδ₀ hβ hs
   have hd' := isDeckTransformation_map hi hM hΦ honto hsph hontoQ hA hd

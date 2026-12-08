@@ -95,7 +95,7 @@ lemma not_exists_lt_one_norm_pointAt_sub_le (hφ : IsPowerSeriesLift K' N CC D �
     linarith
   · obtain ⟨g, hg⟩ := hy
     have hyg : y = ⟨η g, hL g⟩ := Subtype.ext hg.symm
-    refine (norm_coeff_le_norm_pointAt_sub hφ hCN hu y m hm).trans ?_
+    refine (norm_coeff_le_norm_pointAt_sub hφ hu y m hm).trans ?_
     subst hyg
     exact hc g
 

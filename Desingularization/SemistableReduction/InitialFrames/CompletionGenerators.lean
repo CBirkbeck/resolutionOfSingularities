@@ -80,7 +80,7 @@ lemma prod_generatorFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin
     rw [map_prod]; simp only [map_pow]; exact hx
   rw [h1, h2, ← map_mul]; rfl
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma sumMonomialPowCompletion_toCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → boundedSeriesSubring σ N) :
     sumMonomialPowCompletion σ N p u (fun I => toCompletion σ N (a I)) =
       toCompletion σ N ⟨sumMonomialPow u (fun I J => (a (Sum.elim I J) : MvPowerSeries σ N)),

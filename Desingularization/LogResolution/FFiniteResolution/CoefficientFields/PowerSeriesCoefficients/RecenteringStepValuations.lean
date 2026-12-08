@@ -29,6 +29,7 @@ theorem infDist_le_valuation {κ : Subfield Ω} (l : IntermediateField κ Ω) (U
 variable (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1)
 include hw
 
+omit hw in
 theorem div_mem_adicCompletion_of_sub_div_mem {U c : Ω} (hc : c ≠ 0) (h : (U - c) / c ∈ adicCompletion w R) : U / c ∈ adicCompletion w R := by
   have e : U / c = 1 + (U - c) / c := by field_simp; ring
   rw [e]; exact add_mem_adicCompletion w R (mem_adicCompletion_of_mem w R R.one_mem) h
@@ -109,7 +110,7 @@ theorem isMonomialFactorOfU_backwardMonomial_of_isStepFull {σ σ' : ThickUnifor
     have h2 : β' / rc.c ∈ adicCompletion w d.R.toSubring := (hNP _ hpair hc0).1 (by rw [hw', hwc]; exact hlt.le)
     have h1 : (σ.U - rc.c) / β' ∈ adicCompletion w d.R.toSubring := by rw [← hU']; exact hM3'.2.2
     rw [hβ]
-    exact ⟨hwc, div_mem_adicCompletion_of_sub_div_mem _ hw hc0 (div_mem_adicCompletion_of_div_mem_of_valuation_eq _ hw hw' h1 h2)⟩
+    exact ⟨hwc, div_mem_adicCompletion_of_sub_div_mem _ hc0 (div_mem_adicCompletion_of_div_mem_of_valuation_eq _ hw hw' h1 h2)⟩
   · have hk := kind_eq_three_of_isAdjoinRootStep h
     have hβ : backwardMonomial σ rc β' = β' := by simp [backwardMonomial, hk]
     have hU := U_eq_of_isAdjoinRootStep h
@@ -130,7 +131,7 @@ theorem isMonomialFactorOfU_backwardMonomial_of_isStepFull {σ σ' : ThickUnifor
       have hpair : (σ.U - rc.c, rc.c) ∈ stepPairsFull p w σ rc (backwardMonomial σ rc β') β' βb :=
         Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨hk, Or.inl rfl⟩)))))))
       rw [hβ]
-      exact ⟨(valuation_eq_of_valuation_sub_lt_right hlt).symm, div_mem_adicCompletion_of_sub_div_mem _ hw hc ((hNP _ hpair hc).1 hlt.le)⟩
+      exact ⟨(valuation_eq_of_valuation_sub_lt_right hlt).symm, div_mem_adicCompletion_of_sub_div_mem _ hc ((hNP _ hpair hc).1 hlt.le)⟩
   · have hk := kind_eq_two_of_isExchangeStepFull h
     have hb0 := b_ne_zero_of_isExchangeStepFull h
     have hT : (σ.U - rc.c) / rc.b ∈ adicCompletion w d.R.toSubring := hM1'.1 (mem_adicCompletion_of_mem w _ (mem_centerRing_of_mem_ambientSubring (sub_recentre_div_b_mem_of_isExchangeStepFull h)))
@@ -147,7 +148,7 @@ theorem isMonomialFactorOfU_backwardMonomial_of_isStepFull {σ σ' : ThickUnifor
       have hbc : rc.b / rc.c ∈ adicCompletion w d.R.toSubring :=
         (hNP _ hpair hc).1 (by rw [valuation_b_eq_of_isExchangeStepFull h]; exact hlt.le)
       rw [hβ]
-      exact ⟨(valuation_eq_of_valuation_sub_lt_right hlt).symm, div_mem_adicCompletion_of_sub_div_mem _ hw hc (sub_div_mem_adicCompletion_of_mul _ hw hb0 hT hbc)⟩
+      exact ⟨(valuation_eq_of_valuation_sub_lt_right hlt).symm, div_mem_adicCompletion_of_sub_div_mem _ hc (sub_div_mem_adicCompletion_of_mul _ hw hb0 hT hbc)⟩
 
 end RecenteringSteps
 

@@ -42,6 +42,7 @@ variable {k : Type u} [Field k] {P : Type u} [NormedField P] [IsUltrametricDist 
   (hφ : IsPowerSeriesLift K' N CC D φ₀) (hCN : CC ≤ N.toSubring) {u : P} (hu : IsGaussPointOver k (N : Set P) u)
 include hφ hCN hu
 
+omit hCN in
 lemma norm_coeff_le_norm_pointAt_sub (y : CC) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ ≤ ‖pointAt hφ u hu.1.le y - y‖ := by
   rw [pointAt_sub_eq_evalSeries hφ hu.1.le]
@@ -52,6 +53,7 @@ lemma norm_coeff_le_norm_pointAt_sub (y : CC) (m : ℕ) (hm : 0 < m) :
     · exact zero_mem _
     · exact IntermediateField.subset_adjoin k _ (((hφ.1 y).1).1 j).1
 
+omit [Field k] [Algebra k P] hCN hu in
 lemma norm_pointAt_sub_lt {y : CC} (hy : (y : P) ≠ 0)
     (h : ∀ m, 0 < m → ‖PowerSeries.coeff m (φ₀ y)‖ < ‖(y : P)‖) {t : P} (ht : ‖t‖ ≤ 1) :
     ‖pointAt hφ t ht y - y‖ < ‖(y : P)‖ := by

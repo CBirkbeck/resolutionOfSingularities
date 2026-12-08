@@ -43,7 +43,7 @@ lemma norm_pointAt_embedding {t : S.P} (ht : ‖t‖ ≤ 1) (g : K) : ‖pointAt
   by_cases hg : g = 0
   · subst hg; simp
   · obtain ⟨u, hu⟩ := exists_isGaussPointOver_ambientSubfield S
-    have h := norm_pointAt_sub_lt hφ S.le₂ hu (y := codRestrictEmbedding S g) (embedding_ne_zero g hg)
+    have h := norm_pointAt_sub_lt hφ (y := codRestrictEmbedding S g) (embedding_ne_zero g hg)
       (fun m hm => norm_coeff_lt_norm_embedding hφ g hg m hm) ht
     rw [coe_codRestrictEmbedding] at h
     have e : pointAt hφ t ht (codRestrictEmbedding S g) = S.η g + (pointAt hφ t ht (codRestrictEmbedding S g) - S.η g) := by ring

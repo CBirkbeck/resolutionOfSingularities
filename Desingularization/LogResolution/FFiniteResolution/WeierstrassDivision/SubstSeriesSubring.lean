@@ -694,7 +694,7 @@ theorem exists_monic_norm_aeval_eq (x : Ω) {r : F[X]} (hr : r ≠ 0) :
       rw [hn, inv_one]
     rw [this, mul_one]
 
-omit [IsUltrametricDist Ω] in
+omit [IsUltrametricDist Ω] hF in
 theorem norm_eq_one_of_mem_adjoin_of_aeval {x : Ω} (hx : ∀ r : F[X], aeval x r = 0 ∨ ‖aeval x r‖ = 1) :
     ∀ z ∈ (IntermediateField.adjoin F {x}).toSubfield, z ≠ 0 → ‖z‖ = 1 := by
   intro z hz hz0
@@ -801,7 +801,7 @@ theorem triviallyValuedLeCoefficientField_of_isAlgClosed {Ω : Type u} [Nontrivi
   have hFF' : F ≤ F' := by
     intro c hc
     exact IntermediateField.algebraMap_mem (IntermediateField.adjoin F {x}) (⟨c, hc⟩ : F)
-  have hF'S : F' ∈ S := ⟨hF₀F.trans hFF', norm_eq_one_of_mem_adjoin_of_aeval F hF hx⟩
+  have hF'S : F' ∈ S := ⟨hF₀F.trans hFF', norm_eq_one_of_mem_adjoin_of_aeval F hx⟩
   have hxF' : x ∈ F' := IntermediateField.mem_adjoin_simple_self F x
   exact hxF (hFmax.2 hF'S hFF' hxF')
 

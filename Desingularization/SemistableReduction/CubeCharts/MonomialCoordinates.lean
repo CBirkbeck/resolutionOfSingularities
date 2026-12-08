@@ -26,6 +26,7 @@ include hR
 
 theorem prod_monomialCoord_mem_ring : ∏ i, C.x i ∈ C.R := C.R.prod_mem fun i _ => ((hR.mon C).1 i).1
 
+omit hR in
 theorem isMonomial_prod_monomialCoord_pow (n : Fin C.r → ℕ) : C.IsMonomial (∏ i, C.x i ^ n i) :=
   ⟨fun i => (n i : ℤ), by
     rw [prod_zpow_natCast,
@@ -44,7 +45,7 @@ theorem exists_eq_div_of_isMonomial {m : K} (hm : C.IsMonomial m) : ∃ a b, C.I
   have hne : ∏ i, C.x i ^ e i ≠ 0 :=
     Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (hx i)
   set U := m / ∏ i, C.x i ^ e i
-  refine ⟨U * ∏ i, C.x i ^ (e i).toNat, ∏ i, C.x i ^ (-e i).toNat, ?_, isMonomial_prod_monomialCoord_pow hR C _, ?_, ?_, ?_⟩
+  refine ⟨U * ∏ i, C.x i ^ (e i).toNat, ∏ i, C.x i ^ (-e i).toNat, ?_, isMonomial_prod_monomialCoord_pow C _, ?_, ?_, ?_⟩
   · refine ⟨fun i => ((e i).toNat : ℤ), ?_⟩
     rw [prod_zpow_natCast, mul_div_assoc,
       div_self (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hx i)), mul_one]

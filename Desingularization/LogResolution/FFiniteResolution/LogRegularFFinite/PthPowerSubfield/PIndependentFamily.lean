@@ -217,7 +217,7 @@ theorem subfield_closure_subset_pMonomialSumSet {ι : Type} [Fintype ι] [Decida
       rw [inv_pow, hpx, mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ h0), one_mul]
     rw [e]; exact mul_pow_mem_pMonomialSumSet t (pow_mem_pMonomialSumSet_of_mem t hx _) _
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 theorem mem_subfield_closure_of_mem_pMonomialSumSet {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → κ) {x : κ} (hx : x ∈ pMonomialSumSet p t) :
     x ∈ Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t) :=
   mem_subring_of_mem_pMonomialSumSet t (Subfield.closure (Set.range (fun x : κ => x ^ p) ∪ Set.range t)).toSubring

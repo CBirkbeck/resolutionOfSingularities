@@ -41,6 +41,7 @@ variable {T : HullSetting p η n n' j m}
 variable (hR : RestrictionProperties T)
 include hR
 
+omit hR in
 lemma memTateAlgebra_eval_of_coeff_mem [CompleteSpace P] (C' : MvPolynomial (Fin m) P) (hC : ∀ I, C'.coeff I ∈ T.K' ∧ ‖C'.coeff I‖ ≤ 1)
     (w : Fin m → P) : MemTateAlgebra T.K' w 1 (MvPolynomial.eval w C') := by
   refine ⟨C', Desingularization.SemistableReduction.UniversalPolydiscs.TateAlgebraEvaluation.isRestricted_coe C', fun I => ?_, ?_⟩
@@ -76,7 +77,7 @@ lemma exists_memTateAlgebra_combination_norm_sub_lt_one [CompleteSpace P] (wb : 
   have hcK1 : ∀ i, ‖(cK i : P)‖ ≤ 1 := fun i => by
     rw [hcK, coe_evalAmbient]; exact norm_eval_le_of_norm_coeff_le hw1 _ zero_le_one fun I => (hC' i I).2
   refine ⟨fun i => (cK i : P), fun i => ?_, ?_⟩
-  · have := memTateAlgebra_eval_of_coeff_mem hR (C' i) (hC' i) (fun i => (wK i : P))
+  · have := memTateAlgebra_eval_of_coeff_mem (C' i) (hC' i) (fun i => (wK i : P))
     rw [← coe_evalAmbient (C' i) (fun I => (hC' i I).1) wK] at this
     exact this
   set d : T.KK := yK - ∑ i, cK i * yb i with hd

@@ -60,11 +60,13 @@ omit [IsUltrametricDist P] in
 lemma genericTaylorSystem_apply (hac : IsAlgClosed P) (h : L) :
     genericTaylorSystem hj G η Φ hctr ξ hξk hac h = flattenRingHom hj (taylorCoeffHom G ξ) ⟨Φ h, mem_fiberCoeffSubring hj G η Φ hctr h⟩ := rfl
 
+omit [IsUltrametricDist P] in
 lemma coeff_genericTaylorSystem (hac : IsAlgClosed P) (h : L) (K : Fin n →₀ ℕ) :
     coeff K (genericTaylorSystem hj G η Φ hctr ξ hξk hac h) = ξ (coeff (baseExponent hj K)
       (G.taylor (G.ψ ⟨AffinoidFrames.frameCoeff hj (Φ h) (frameExponent j K), mem_fiberCoeffSubring hj G η Φ hctr h (frameExponent j K)⟩))) := by
   rw [genericTaylorSystem_apply, flattenRingHom_apply, coeff_flatten, taylorCoeffHom_apply, coeff_map]; rfl
 
+omit [IsUltrametricDist P] in
 lemma genericTaylorSystem_of_eq_rename (hac : IsAlgClosed P) (h : L) (β : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (hβ : β ∈ G.O)
     (hh : Φ h = rename (baseEmbedding hj) β) :
     genericTaylorSystem hj G η Φ hctr ξ hξk hac h = rename (baseEmbedding hj) (map ξ (G.taylor (G.ψ ⟨β, hβ⟩))) := by

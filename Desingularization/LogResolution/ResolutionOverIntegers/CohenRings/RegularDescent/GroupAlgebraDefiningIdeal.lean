@@ -44,6 +44,7 @@ omit hp in
 theorem chartIdeal_pow_eq_bot (M : ℕ) : chartIdeal C M ^ M = ⊥ := by
   rw [chartIdeal, ← Ideal.map_pow, Ideal.map_quotient_self]
 
+omit hp in
 theorem definingIdeal_le_chartIdeal (M : ℕ) : definingIdeal C M ≤ chartIdeal C M :=
   Ideal.map_mono ((Ideal.span_singleton_le_iff_mem _).2 (definingEquation_mem_completionIdeal C))
 
@@ -121,7 +122,7 @@ def quotientToGroupAlgebra (M : ℕ) : QuotientDefiningMonomialPow C M →+* Quo
     rw [map_mul, ← map_mul]
     simp only [definingQuotientToGroupAlgebra, Ideal.Quotient.lift_mk, RingHom.comp_apply, map_mul, mk_monomial_pow_eq_zero, map_zero, mul_zero])
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem quotientToGroupAlgebra_mk (M : ℕ) (s : S) : quotientToGroupAlgebra C G M (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s)) =
     Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) (Ideal.Quotient.mk _ s)) := rfl
 
@@ -131,7 +132,7 @@ def character (M : ℕ) : Multiplicative G →* QuotientPowGroupAlgebra C G M �
 def groupAlgebraLift (M : ℕ) : AddMonoidAlgebra (QuotientDefiningMonomialPow C M) G →+* QuotientPowGroupAlgebra C G M ⧸ definingIdealGroupAlgebra C G M :=
   AddMonoidAlgebra.liftNCRingHom (quotientToGroupAlgebra C G M) (character C G M) (fun _ _ => Commute.all _ _)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem groupAlgebraLift_single_mk (M : ℕ) (l : G) (s : S) :
     groupAlgebraLift C G M (single l (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s))) =
       Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (single l (Ideal.Quotient.mk _ s)) := by
@@ -147,6 +148,7 @@ variable (hπ : ∃ h : R, πI = Ideal.span {h} ∧ ∃ w : G, h ∈ 𝒜 w)
 
 def coactionQuotient (M : ℕ) : R →+* QuotientPowGroupAlgebra C G M ⧸ definingIdealGroupAlgebra C G M := (groupAlgebraLift C G M).comp ((mapRingHom G (toQuotientMonomialPow C E M)).comp (coaction 𝒜))
 
+omit hp in
 include hπ in
 theorem coactionQuotient_eq_zero_of_mem_ker (M : ℕ) (r : R) (hr : r ∈ RingHom.ker (toQuotientMonomialPow C E M)) : coactionQuotient E G 𝒜 M r = 0 := by
   obtain ⟨h, hh, w, hw⟩ := hπ

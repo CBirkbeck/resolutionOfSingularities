@@ -88,6 +88,7 @@ theorem natCast_mem_span_singleton : (p : A) ∈ Ideal.span {x} := by
   have := mem_span_pow_of_toQuotient_eq_pow_mul fch hxι 1 (p : A) ⟨Ideal.Quotient.mk _ C.g, by rw [map_natCast, pow_one, ← quotientMk_natCast_eq_toQuotient_mul_cofactor fch hxι]; rfl⟩
   rwa [pow_one] at this
 
+omit hp in
 theorem flat_quotient_definingEquation [IsNoetherianRing A] :
     letI := fch.ι.toAlgebra; Module.Flat A (S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) := by
   let := fch.ι.toAlgebra

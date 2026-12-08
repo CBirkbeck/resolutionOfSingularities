@@ -69,7 +69,7 @@ theorem sectionCondition_glue {s : StableModel F} {α β : IdealSheaf Λ K} {w :
 include hP hM in
 theorem idealNorm_level {A : IdealSheaf Λ K} (hA : F.IsAdmissibleIdeal F.X A) (n m : ℕ) (w : NormSphere F) :
     idealNorm F.X (levelIdeal F A n m) w.1 = idealNorm F.X A w.1 ^ n * Real.exp (-1) ^ m := by
-  rw [levelIdeal, idealNorm_idealMul hP hM ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hM hA,
+  rw [levelIdeal, idealNorm_idealMul hP ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hM hA,
     idealNorm_idealPow hP hM (isAdmissibleIdeal_boundaryIdeal hM), w.2.2]
 
 include hM in
@@ -89,7 +89,7 @@ theorem idealNorm_level_lt_of_lt_sub_one (a b : RationalIdeal F) (w : NormSphere
     (hw : (N : ℝ) * (logNorm a w - logNorm b w) < k - 1) :
     idealNorm F.X (levelIdeal F a.J (N * b.D) (U' * (a.D * b.D))) w.1 <
       idealNorm F.X (idealMul (levelIdeal F b.J (N * a.D) (U * (a.D * b.D))) F.π) w.1 := by
-  rw [idealNorm_idealMul hP hM (idealCondition_level hM b.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
+  rw [idealNorm_idealMul hP (idealCondition_level hM b.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
   simp only [← Real.exp_nat_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]
@@ -105,7 +105,7 @@ theorem idealNorm_level_lt_of_add_one_lt (a b : RationalIdeal F) (w : NormSphere
     (hw : (k : ℝ) + 1 < N * (logNorm a w - logNorm b w)) :
     idealNorm F.X (levelIdeal F b.J (N * a.D) (U * (a.D * b.D))) w.1 <
       idealNorm F.X (idealMul (levelIdeal F a.J (N * b.D) (U' * (a.D * b.D))) F.π) w.1 := by
-  rw [idealNorm_idealMul hP hM (idealCondition_level hM a.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
+  rw [idealNorm_idealMul hP (idealCondition_level hM a.hJ _ _) (isAdmissibleIdeal_boundaryIdeal hM), idealNorm_level hP hM a.hJ, idealNorm_level hP hM b.hJ, w.2.2,
     idealNorm_eq_exp_mul hM a, idealNorm_eq_exp_mul hM b]
   simp only [← Real.exp_nat_mul, ← Real.exp_add]
   rw [Real.exp_lt_exp]

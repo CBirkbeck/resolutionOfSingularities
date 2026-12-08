@@ -34,6 +34,7 @@ lemma exists_polynomial_lift_of_mem_adjoin_frameVectorReduction {r : ℕ} (wb : 
       (fun I => ⟨by rw [MvPolynomial.coeff_map]; exact hQ'K i I,
         by rw [MvPolynomial.coeff_map]; exact Desingularization.NilpotentDerivations.Reduction.norm_coe_unitBall_le_one _⟩) (Q' i) (Q i) rfl (hQ'r i), hQ i]
 
+omit hR in
 lemma norm_evalAmbient_le_one (W : MvPolynomial (Fin M) P) (hW : ∀ I, W.coeff I ∈ T.K' ∧ ‖W.coeff I‖ ≤ 1) :
     ‖(evalAmbient W (fun I => (hW I).1) (frameVectorAmbient hOrthonormalFlag) : P)‖ ≤ 1 := by
   rw [coe_evalAmbient]

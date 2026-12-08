@@ -73,7 +73,7 @@ theorem exists_chart_shift_fixing_adjoined_tuple : ExistsChartShiftFixingAdjoine
     rw [normValuation_apply, ← NNReal.coe_lt_coe]; simpa using D.norm_adjustedMonomial_lt_one hu j
   obtain ⟨C, -, ⟨hr, hc, hCx, -⟩, ⟨hs, hCW⟩⟩ := Charts.TrivialOnBase.chartOfStandardPresentation_of_isTrivialOnBase hw K D.r' C₀.c (C₀.s + D.c') D.adjustedMonomial C₀.y
     (Fin.append C₀.W D.unitMonomial) θ (G.map (coordinateSubstitution C₀ D).toRingHom) hKadj hx'' (fun j => (C₀.y_mem j).2)
-    (D.multiplicativelyIndependentValues_adjustedMonomial hu) hAppendResIndep (monic_map_coordinateSubstitution C₀ D hu hstd) (eval_map_coordinateSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_map_substitution_eq_one C₀ D hu hstd)
+    (D.multiplicativelyIndependentValues_adjustedMonomial hu) hAppendResIndep (monic_map_coordinateSubstitution C₀ D hstd) (eval_map_coordinateSubstitution_eq_zero C₀ D hu hstd) (normValuation_derivative_eval_map_substitution_eq_one C₀ D hu hstd)
     hrat hres hdim
   have hc0 : 0 < C.c := by
     rw [hc]

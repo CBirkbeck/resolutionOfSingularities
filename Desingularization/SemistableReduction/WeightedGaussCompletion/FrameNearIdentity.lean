@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.SubfieldImag
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem exists_frame_matrixDistLe_one (hMI : ExistsMaximalImmediateExtension.{u}) (hLimitFrame : ExistsLimitFrameOfSphComplete.{u}) (hAmalgOrthoBasis : AmalgamationPreservesOrthoPBasis.{u} p) (hWoundInvariance : IsWoundInvariance.{u} p)
     (hNW : AdditivePolynomialDistReduction.{u} p) (hD : FrameDescendsFromImmediateExtension.{u} p) (hPB : OrthonormalPBasisTransfer.{u} p)
     (E Kb : Type u) [NormedField E] [IsUltrametricDist E] [CharP E p] [NormedField Kb]

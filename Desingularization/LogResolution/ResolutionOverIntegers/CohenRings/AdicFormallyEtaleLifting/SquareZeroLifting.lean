@@ -38,7 +38,7 @@ variable (hp : p.Prime) (hb : ∀ i, π (b i) = φ (t i))
   (hpM : ∀ m ∈ RingHom.ker π, (p : B) * m = 0)
 include hp hb hM hpM
 
-omit hb hM in
+omit hb hM hp in
 theorem natCast_mul_eq_of_map_eq {x x' : B} (h : π x = π x') : (p : B) * x = p * x' := by
   have := hpM (x - x') (by simp [RingHom.mem_ker, h])
   linear_combination this
@@ -93,11 +93,12 @@ theorem eq_of_hasCompatiblePBasisExpansion (hπ : Function.Surjective π) (hS : 
       rw [hc', hu α]; simp [hc, huh]
     rw [pow_eq_of_map_eq hp hM hpM hl, add_natCast_mul_pow_eq p hp]; ring
   have hpy : (p : B) * yh = (p : B) * (yh' + p * ∑ α, addPrimeMulPowCorrection p (ch α) (uh α) * monomial b α) := by
-    apply natCast_mul_eq_of_map_eq hp hpM
+    apply natCast_mul_eq_of_map_eq hpM
     rw [hy, e4]
     simp only [map_add, map_mul, map_natCast, map_sum, map_addPrimeMulPowCorrection, hc, huh, hy', map_monomial_eq_of_map_eq hb]
   linear_combination -eB + hpy
 
+omit hp hb hM hpM in
 theorem exists_hasCompatiblePBasisExpansion (hπ : Function.Surjective π)
     (hP : IsPBasis p (fun i => Ideal.Quotient.mk (Ideal.span {(p : S)}) (t i))) (s : S) :
     ∃ v, HasCompatiblePBasisExpansion t π φ b p s v := by
@@ -109,7 +110,7 @@ theorem exists_hasCompatiblePBasisExpansion (hπ : Function.Surjective π)
 theorem exists_lift_of_ker_sq_eq_zero (hπ : Function.Surjective π) (hS : IsSMulRegular S (p : S))
     (hP : IsPBasis p (fun i => Ideal.Quotient.mk (Ideal.span {(p : S)}) (t i))) :
     ∃ f : S →+* B, π.comp f = φ ∧ ∀ i, f (t i) = b i := by
-  choose σ hσ using exists_hasCompatiblePBasisExpansion hp hb hM hpM hπ hP
+  choose σ hσ using exists_hasCompatiblePBasisExpansion hπ hP
   have U : ∀ {s : S} {v v' : B}, HasCompatiblePBasisExpansion t π φ b p s v → HasCompatiblePBasisExpansion t π φ b p s v' → v = v' :=
     fun h h' => eq_of_hasCompatiblePBasisExpansion hp hb hM hpM hπ hS hP h h'
   have h1 : HasCompatiblePBasisExpansion t π φ b p (1 : S) (1 : B) := by

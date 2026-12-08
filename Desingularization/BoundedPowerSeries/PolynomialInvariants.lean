@@ -23,7 +23,7 @@ omit [IsDomain R] in
 lemma mem_invariants_of_natDegree_eq_zero {g : R} (h : (γ g).natDegree = 0) : g ∈ invariants γ := by
   rw [mem_invariants_iff, eq_C_of_natDegree_eq_zero h, h0]
 
-omit [IsDomain R] in
+omit [IsDomain R] h0 in
 lemma ne_zero_of_natDegree_pos {g : R} (h : 0 < (γ g).natDegree) : γ g ≠ 0 := by
   intro h'
   rw [h'] at h
@@ -39,6 +39,7 @@ lemma leadingCoeff_mem_invariants (g : R) : (γ g).coeff (γ g).natDegree ∈ in
   · rw [h0, coeff_C_zero]
   · rw [hit, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, ite_eq_right (by omega)]
 
+omit h0 in
 lemma natDegree_coeff_natDegree_sub (g : R) {l : ℕ} (hl : l ≤ (γ g).natDegree) (hc : (((γ g).natDegree.choose l : ℕ) : R) ≠ 0)
     (hg : γ g ≠ 0) : (γ ((γ g).coeff ((γ g).natDegree - l))).natDegree = l := by
   set n := (γ g).natDegree
@@ -74,10 +75,10 @@ include h0 hit
 lemma natDegree_coeff_natDegree_sub_prime_pow (g : R) (a r : ℕ) (hr : ¬ p ∣ r) (hn : (γ g).natDegree = p ^ a * r) (hpos : 0 < r) :
     (γ ((γ g).coeff ((γ g).natDegree - p ^ a))).natDegree = p ^ a := by
   have hg : γ g ≠ 0 := by
-    apply ne_zero_of_natDegree_pos γ h0
+    apply ne_zero_of_natDegree_pos γ
     rw [hn]
     exact Nat.mul_pos (pow_pos hp.out.pos _) hpos
-  apply natDegree_coeff_natDegree_sub γ h0 hit g
+  apply natDegree_coeff_natDegree_sub γ hit g
   · rw [hn]
     exact Nat.le_mul_of_pos_right _ hpos
   · rw [hn, Ne, CharP.cast_eq_zero_iff R p]

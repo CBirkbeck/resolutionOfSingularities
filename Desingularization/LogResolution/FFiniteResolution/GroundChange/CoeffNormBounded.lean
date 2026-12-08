@@ -309,6 +309,7 @@ lemma tsum_sum_antidiagonal_eq_tsum {g : (σ →₀ ℕ) × (σ →₀ ℕ) → 
   exact ((Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd.summable_iff.mpr hg).tsum_sigma'
     (fun n => (hasSum_fintype _).summable)).symm
 
+omit [DecidableEq σ] in
 lemma evalSubst_add (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H} (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) :
     evalSubst (A + B) z = evalSubst A z + evalSubst B z := by
   ext J
@@ -639,7 +640,7 @@ lemma evalSubst_sum_frameChangePoint {ι : Type*} (s : Finset ι) (f : ι → Mv
     rw [Finset.sum_insert hj, Finset.sum_insert hj,
       evalSubst_add hz (hf j) ((weightedNullSubring (H := H) hw).sum_mem fun i _ => hf i), ih]
 
-omit hz [CompleteSpace H] [IsUltrametricDist H] in
+omit hz [CompleteSpace H] [IsUltrametricDist H] hw in
 lemma weightedCoeffTendstoZero_frameCoordInl (l : Fin F.m) : WeightedCoeffTendstoZero w (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) := by
   by_cases h : l = zeroIndex F
   · rw [h, frameCoordInl_zeroIndex]; simpa using weightedCoeffTendstoZero_C (w := w) (1 : H)
@@ -647,7 +648,7 @@ lemma weightedCoeffTendstoZero_frameCoordInl (l : Fin F.m) : WeightedCoeffTendst
 
 omit hz [CompleteSpace H] in
 lemma weightedCoeffTendstoZero_sum_C_mul_frameCoordInl (c : Fin F.m → H) : WeightedCoeffTendstoZero w (∑ l, C (c l) * frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) :=
-  (weightedNullSubring (H := H) hw).sum_mem fun l _ => (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F hw l)
+  (weightedNullSubring (H := H) hw).sum_mem fun l _ => (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F l)
 
 omit hw hz [CompleteSpace H] [IsUltrametricDist H] in
 lemma map_frameLinearForms_inl (l : Fin F.m) : MvPowerSeries.map T₁ (frameLinearForms F.M F.a (Sum.inl l)) =
@@ -668,7 +669,7 @@ lemma weightedCoeffTendstoZero_map_frameLinearForms (j : Fin F.m ⊕ Fin F.M1) :
     exact (weightedNullSubring (H := H) hw).add_mem (weightedCoeffTendstoZero_X _) ((weightedNullSubring (H := H) hw).sum_mem fun l _ =>
       (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (by rw [map_frameLinearForms_inl]; exact weightedCoeffTendstoZero_sum_C_mul_frameCoordInl F hw _))
 
-omit [IsUltrametricDist H] [CompleteSpace H] in
+omit [IsUltrametricDist H] [CompleteSpace H] hw hz in
 lemma evalSubst_one_frameChangePoint : evalSubst (1 : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (frameChangePoint F T₁ T₂) = 1 := by
   simpa using evalSubst_C (z := frameChangePoint F T₁ T₂) (σ := Fin F.m ⊕ Fin F.M1) (1 : H)
 
@@ -676,7 +677,7 @@ omit [IsUltrametricDist H] [CompleteSpace H] in
 lemma evalSubst_frameCoordInl_frameChangePoint (l : Fin F.m) : evalSubst (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (frameChangePoint F T₁ T₂) =
     frameChangeX F T₁ T₂ l := by
   by_cases h : l = zeroIndex F
-  · rw [h, frameCoordInl_zeroIndex, frameChangeX_zeroIndex, evalSubst_one_frameChangePoint F T₁ T₂ hw hz]
+  · rw [h, frameCoordInl_zeroIndex, frameChangeX_zeroIndex, evalSubst_one_frameChangePoint F T₁ T₂]
   · rw [frameCoordInl_of_ne F h, evalSubst_X]; rfl
 
 omit [CompleteSpace H] hw hz [IsUltrametricDist H] in
@@ -702,10 +703,10 @@ lemma map_restrictYZero_frameLinearForms_inl (l : Fin F.m) : MvPowerSeries.map T
 
 lemma evalSubst_map_frameLinearForms_inl (l : Fin F.m) : evalSubst (MvPowerSeries.map T₁ (frameLinearForms F.M F.a (Sum.inl l))) (frameChangePoint F T₁ T₂) =
     inverseFrameLinearForms F T₂ l := by
-  rw [map_frameLinearForms_inl, evalSubst_sum_frameChangePoint F T₁ T₂ hw hz _ _ fun l' => weightedCoeffTendstoZero_mul hw (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F hw l')]
+  rw [map_frameLinearForms_inl, evalSubst_sum_frameChangePoint F T₁ T₂ hw hz _ _ fun l' => weightedCoeffTendstoZero_mul hw (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F l')]
   rw [← sum_matrix_inv_mul_frameChangeX]
   refine Finset.sum_congr rfl fun l' _ => ?_
-  rw [evalSubst_mul hw hz (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F hw l'), evalSubst_C, evalSubst_frameCoordInl_frameChangePoint F T₁ T₂ hw hz]
+  rw [evalSubst_mul hw hz (weightedCoeffTendstoZero_C _) (weightedCoeffTendstoZero_frameCoordInl F l'), evalSubst_C, evalSubst_frameCoordInl_frameChangePoint F T₁ T₂ hw hz]
 
 lemma evalSubst_map_frameLinearForms (j : Fin F.m ⊕ Fin F.M1) : evalSubst (MvPowerSeries.map T₁ (frameLinearForms F.M F.a j)) (frameChangePoint F T₁ T₂) =
     MvPowerSeries.map T₂ (restrictYZero (frameLinearForms F.M F.a j)) := by
@@ -878,7 +879,7 @@ theorem residueNormSubstEqZeroXZeroEqOne (p : ℕ) : ResidueNormSubstEqZeroXZero
         rw [hE5, mul_zero]
     have s3 : evalSubst (MvPowerSeries.map T₁ q0 * (X (Sum.inl ⟨0, F.m_pos⟩) - 1)) (frameChangePoint F T₁ T₂) = 0 := by
       rw [evalSubst_mul hw hz hq0N n3, evalSubst_sub_frameChangePoint F T₁ T₂ hw hz (weightedCoeffTendstoZero_X _) S.one_mem, evalSubst_X,
-        evalSubst_one_frameChangePoint F T₁ T₂ hw hz]
+        evalSubst_one_frameChangePoint F T₁ T₂]
       show _ * (frameChangeX F T₁ T₂ (zeroIndex F) - 1) = 0
       rw [frameChangeX_zeroIndex, sub_self, mul_zero]
     rw [s2, s3, add_zero, add_zero]

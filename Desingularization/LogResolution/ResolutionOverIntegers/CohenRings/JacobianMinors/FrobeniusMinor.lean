@@ -30,7 +30,7 @@ theorem exists_pow_mul_sum_fermatQuotient_sub_mem (hF : ∀ x : Λ, (p : Λ) ∣
   set q := h * f - t * (p : MvPolynomial (Fin N) Λ) with hqdef
   have hfe : h * f = t * p + q := by rw [hqdef]; ring
   refine ⟨h, hh, t, ?_, fun ht => hInd l h hh ?_⟩
-  · have A1 := fermatQuotient_add_sub_sub_mem hF Q hpQ q (Q.mul_mem_left t hpQ)
+  · have A1 := fermatQuotient_add_sub_sub_mem hF Q q (Q.mul_mem_left t hpQ)
     have A2 := fermatQuotient_mem_of_mem_sq hF Q hpQ hq
     have A3 := fermatQuotient_mul_natCast_sub_mem hF Q hpQ t
     have A4 := fermatQuotient_mul_sub_pow_mul_mem hF Q hpQ h hf

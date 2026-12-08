@@ -390,7 +390,7 @@ omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem linearChangeInclRingHom_refl_one_apply {a : ℕ} (x : substSeries F₁ hS a) : linearChangeInclRingHom hS hLin le_rfl 1 isUnit_one x = x :=
   Subtype.ext (by rw [coe_linearChangeInclRingHom_apply, map_coe_one, linearSubst_one, embedFirstVars_refl])
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
   have hC : ∀ x : substSeries F₁ hS 0, (x : MvPowerSeries (Fin 0) Ω) = C (constantCoeff (x : MvPowerSeries (Fin 0) Ω)) := by
     intro x
@@ -411,7 +411,7 @@ theorem isField_substSeries_zero : IsField (substSeries F₁ hS 0) := by
     rw [hC x, ← map_mul, mul_inv_cancel₀ hc, map_one]
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
-theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS hLin)
+theorem primeChainLengthLE_substSeries_zero : PrimeChainLengthLE (substSeries F₁ hS 0) 0 := primeChainLengthLE_zero_of_isField (isField_substSeries_zero hS)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem exists_finite_generators_mod_of_ne_zero (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) {a : ℕ} (f : substSeries F₁ hS (a + 1)) (hf : f ≠ 0) :
@@ -478,7 +478,7 @@ theorem isNoetherianRing_substSeries (hC : ContainsConstantsAndVariables F₁) (
     by_cases hI : I = ⊥
     · rw [hI]; exact Submodule.fg_bot
     · obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
-      obtain ⟨y, hy⟩ := (isField_substSeries_zero hS hLin).mul_inv_cancel hx0
+      obtain ⟨y, hy⟩ := (isField_substSeries_zero hS).mul_inv_cancel hx0
       have : I = ⊤ := Ideal.eq_top_of_isUnit_mem I hx ⟨⟨x, y, hy, by rw [mul_comm]; exact hy⟩, rfl⟩
       rw [this]
       exact Module.finite_def.mp inferInstance
@@ -564,7 +564,7 @@ theorem isMaximal_of_hasDimension_zero {a : ℕ} (q : Ideal (substSeries F₁ hS
   let := φ.toAlgebra
   have : Module.Finite (substSeries F₁ hS 0) (substSeries F₁ hS a ⧸ q) := hfin
   have := hq
-  exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS hLin))
+  exact Ideal.Quotient.maximal_of_isField q (isField_of_isIntegral_of_isField' (R := substSeries F₁ hS 0) (S := substSeries F₁ hS a ⧸ q) (isField_substSeries_zero hS))
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem primeChainLengthLE_substSeries (hC : ContainsConstantsAndVariables F₁) (hDiv : WeierstrassDivisionExists F₁) (hPrep : WeierstrassPreparation F₁) :
@@ -585,7 +585,7 @@ noncomputable def primeKerZeroLastVars (d i : ℕ) (hi : i ≤ d) : PrimeSpectru
   ⟨RingHom.ker (((killCompl (R := Ω) (Fin.castLEEmb hi)).toRingHom).comp (substSeries F₁ hS d).subtype),
     RingHom.ker_isPrime _⟩
 
-omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
+omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] hLin in
 theorem mem_primeKerZeroLastVars {d i : ℕ} (hi : i ≤ d) (x : substSeries F₁ hS d) :
     x ∈ (primeKerZeroLastVars hS d i hi).asIdeal ↔ killCompl (R := Ω) (Fin.castLEEmb hi) x.1 = 0 := by
   simp [primeKerZeroLastVars]
@@ -597,7 +597,7 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
   rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
   let Xi : substSeries F₁ hS d := ⟨X ⟨i, hi⟩, memSubstSeries_of_memIntegralSubstSeries ((hC d).2.2 _)⟩
   refine IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun x hx => ?_, Xi, ?_, ?_⟩
-  · rw [mem_primeKerZeroLastVars hS hLin] at hx ⊢
+  · rw [mem_primeKerZeroLastVars hS] at hx ⊢
     have : killCompl (R := Ω) (Fin.castLEEmb hi.le) x.1 =
         killCompl (R := Ω) (Fin.castLEEmb (Nat.le_succ i))
           (killCompl (R := Ω) (Fin.castLEEmb (show i + 1 ≤ d from hi)) x.1) := by
@@ -608,13 +608,13 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
         ← Finsupp.mapDomain_comp]
       congr 1
     rw [this, hx, map_zero]
-  · rw [mem_primeKerZeroLastVars hS hLin]
+  · rw [mem_primeKerZeroLastVars hS]
     exact killCompl_X_eq_zero (by
       rintro ⟨j, hj⟩
       have := congrArg Fin.val hj
       simp at this
       omega)
-  · rw [mem_primeKerZeroLastVars hS hLin]
+  · rw [mem_primeKerZeroLastVars hS]
     have e : (⟨i, hi⟩ : Fin d) = Fin.castLEEmb (show i + 1 ≤ d from hi) ⟨i, Nat.lt_succ_self i⟩ := rfl
     show killCompl (R := Ω) (Fin.castLEEmb (show i + 1 ≤ d from hi)) (X ⟨i, hi⟩) ≠ 0
     rw [e, killCompl_X]
@@ -659,7 +659,7 @@ omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in
 theorem eq_bot_of_isPrime_substSeries_zero (q : Ideal (substSeries F₁ hS 0)) (hq : q.IsPrime) : q = ⊥ := by
   by_contra hq0
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hq0
-  obtain ⟨y, hy⟩ := (isField_substSeries_zero hS hLin).mul_inv_cancel hx0
+  obtain ⟨y, hy⟩ := (isField_substSeries_zero hS).mul_inv_cancel hx0
   exact hq.ne_top (Ideal.eq_top_of_isUnit_mem q hx ⟨⟨x, y, hy, by rw [mul_comm]; exact hy⟩, rfl⟩)
 
 omit [IsUltrametricDist Ω] [CompleteSpace Ω] [IsAlgClosed Ω] in

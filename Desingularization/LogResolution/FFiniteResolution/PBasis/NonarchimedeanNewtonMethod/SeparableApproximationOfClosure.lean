@@ -25,7 +25,7 @@ theorem valuation_eval₂_le_pow_of_degree_le (χ : kst →+* E) (hχ : ∀ c, w
         (valuation_prod_pow_le_of_sum_le w (V := Sum.elim g (fun _ : Unit => (0 : E))) hB (fun i => by simpa using hg i) m (hdeg m hm))
     _ = B ^ Dm := one_mul _
 
-omit [Fintype γ] [DecidableEq γ] in
+omit [Fintype γ] [DecidableEq γ] [DecidableEq α] [DecidableEq β] in
 theorem valuation_aeval_systemRightSide_sub_self_le_max [hp : Fact p.Prime] [CharP E p] (s : α ⊕ β → kst) (χ : kst →+* E)
     (hex : ∀ c, c = ∑ I, (∏ i, s i ^ eI I i) * ex c I ^ p) {ρ0 : ℝ≥0} (hρ : ρ0 ≤ 1)
     (hcl : ∀ c, w (χ c - alK c) ≤ ρ0) (hc0 : ∀ i, (c0 i : E) = χ (s (Sum.inl i))) (hs1 : ∀ i, w (χ (s i)) ≤ 1)

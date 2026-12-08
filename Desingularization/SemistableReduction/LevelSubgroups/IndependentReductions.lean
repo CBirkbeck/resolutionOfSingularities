@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] {K : Type u} [Field K] [Algebra k K] {P : Type u
   {S : RestrictedExpansionData k P η M m} [CompleteSpace P] {A : Subfield P} (hA : S.IsSmallSubfield A)
 include hA
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] hA in
 lemma single_mem_baseField {d : ℕ} (i j : Fin d) : (Pi.single i (1 : P) : Fin d → P) j ∈ S.K' := by
   classical
   by_cases h : j = i
@@ -22,7 +22,7 @@ theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.CoeffFi
     LinearIndependent (Desingularization.NonarchimedeanAnalysis.NormResidueField P) (fun i => reduction (z i).expansion) := by
   classical
   have hor := isOrthonormal_of_linearIndependent_residue z hz1 hli
-  set ρ : Fin d → S.CoeffFieldCombination := fun i => CoeffFieldCombination.linearCombination (Pi.single i 1) (single_mem_baseField hA i) z
+  set ρ : Fin d → S.CoeffFieldCombination := fun i => CoeffFieldCombination.linearCombination (Pi.single i 1) (single_mem_baseField i) z
   have hy : ∀ i, (ρ i).value = (z i).value := fun i => by
     simp only [ρ, CoeffFieldCombination.linearCombination_value, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
       Finset.mem_univ, ite_true]
@@ -52,7 +52,7 @@ theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.CoeffFi
     rw [← hg]
     exact Finset.sum_congr rfl fun j _ => by
       rw [reduction_smul (hq1 j) (z j).isRestr_expansion ((z j).isIntegralSeries_expansion hA (hz1 j)), hq, MvPolynomial.C_mul']
-  have hlt := supN_lt_one hA hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
+  have hlt := supN_lt_one hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
   have hqi : ‖q i‖ = 1 := (residue_ne_zero_iff (hq1 i)).1 (by rw [hq]; exact hgi)
   have := key q i
   rw [hqi] at this

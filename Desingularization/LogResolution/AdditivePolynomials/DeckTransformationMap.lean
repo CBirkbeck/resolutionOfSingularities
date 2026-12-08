@@ -56,7 +56,7 @@ theorem isDeckTransformation_map (hA : HasAnalyticFrames S hj) {δ : Fin j → D
           congr 1; exact funext e
       _ ≤ _ := tensorNorm_comp_map_le hi hM hΦ honto hsph hontoQ hA hσ _ (fun l => hasBoundedCoeffs_comp hDA (hc l)) _
 
-omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] in
+omit [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] hsph hontoQ in
 lemma exists_sameBlock_zero_of_sameBlock_map (hac : IsAlgClosed P) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u}) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj)))
     {z : Fin j → Q} (hz : SameBlock S' hj 0 z) :
     ∃ y : Fin j → P, z = (fun m => i (y m)) ∧ SameBlock S hj 0 y := by
@@ -74,7 +74,7 @@ lemma exists_sameBlock_zero_of_sameBlock_map (hac : IsAlgClosed P) (hFZ : Desing
 lemma existsDeckAtOrigin_map (hA : HasAnalyticFrames S hj) (hA' : HasPointwiseOrthonormalFrames S' hj) (hE : ExistsDeckAtOrigin S hj) (hac : IsAlgClosed P) (hFZ : Desingularization.NonarchimedeanAnalysis.FiniteSeparableCommonZeros.{u})
     (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj))) : ExistsDeckAtOrigin S' hj := by
   intro z hz
-  obtain ⟨y, rfl, hy⟩ := exists_sameBlock_zero_of_sameBlock_map hi hM hΦ honto hsph hontoQ hac hFZ hJ hz
+  obtain ⟨y, rfl, hy⟩ := exists_sameBlock_zero_of_sameBlock_map hi hM hΦ honto hac hFZ hJ hz
   obtain ⟨δ₀, hδ₀, hc, hβ, hs⟩ := hE y hy
   have hd := isDeckTransformation_of_sameBlock honto hδ₀ hβ hs
   have hd' := isDeckTransformation_map hi hM hΦ honto hsph hontoQ hA hd

@@ -66,6 +66,7 @@ lemma assembleComponents_neg {τ : Fin j → Desingularization.NonarchimedeanAna
   rw [assembleComponents_add (H := -G) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hG m))] at h0
   exact (neg_eq_of_add_eq_zero_right h0).symm
 
+omit hp in
 lemma assembleComponents_sub {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G H : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m))
     (hH : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H m)) : assembleComponents p a τ (G - H) = assembleComponents p a τ G - assembleComponents p a τ H := by
   rw [sub_eq_add_neg, assembleComponents_add (H := -H) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hH m)), assembleComponents_neg hτ hH,

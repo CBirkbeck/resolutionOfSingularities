@@ -78,6 +78,7 @@ theorem move_eq_genericTranslate {y : Y} {a : Fin N → κ} (ha : S.IsLegal y a)
       Desingularization.AbsorbingWords.GenericFamilyEvaluation.move_true_move_true_eq_of_add S hinf hT hA (hcl.of_index_eq hw) (ha.of_index_eq hw) (hac.of_index_eq hw) (by simp [add_comm])
     _ = genericTranslate S i₀ j₀ hinf (a j₀) y := move_move_eq_genericTranslate hinf hT hA hac hcl (by simp)
 
+omit hA in
 theorem index_genericTranslate (s : κ) (y : Y) : S.xi (genericTranslate S i₀ j₀ hinf s y) = S.xi y := by
   have hw := Desingularization.AbsorbingWords.GenericFamilyEvaluation.index_move_false_of_movePreservesIndex S hT (isLegal_genericTuple (S := S) hinf s y)
   exact (hT _ _ ((isLegal_single_add_genericTuple (S := S) (j₀ := j₀) hinf s y).of_index_eq hw)).trans hw
@@ -133,7 +134,7 @@ theorem nonemptyRhoOfAdditive : NonemptyRhoOfAdditive.{u, v, w, x} := by
   exact ⟨{
     rho := GenericTranslate.genericTranslate S i₀ j₀ hinf
     rho_mv := fun y a ha => GenericTranslate.move_eq_genericTranslate hinf hT hA ha
-    rho_xi := GenericTranslate.index_genericTranslate hinf hT hA
+    rho_xi := GenericTranslate.index_genericTranslate hinf hT
     rho_zero := GenericTranslate.genericTranslate_zero hinf hT hA
     rho_add := GenericTranslate.genericTranslate_add hinf hT hA
     rho_smul := GenericTranslate.smul_genericTranslate hinf hT hA

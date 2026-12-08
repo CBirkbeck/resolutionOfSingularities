@@ -32,6 +32,7 @@ include h0 in
 lemma sum_mem_face {ι : Type*} (s : Finset ι) (x : ι → Fin n → ℤ) (hx : ∀ i ∈ s, x i ∈ F) : ∑ i ∈ s, x i ∈ F :=
   Finset.sum_induction x (· ∈ F) (fun _ _ ha hb => add_mem_face g F hFQ hface ha hb) h0 hx
 
+omit hFQ in
 lemma mem_of_sum_nsmul_mem_of_ne_zero (a : Fin m → ℕ) (hq : ∑ i, a i • g i ∈ F) (i : Fin m) (hi : a i ≠ 0) : g i ∈ F := by
   rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)] at hq
   have h1 := ((hface _ (AddSubmonoid.nsmul_mem _ (mem_closure_range g i) _) _
@@ -82,7 +83,7 @@ lemma nonneg_of_nonneg_faceConstraints (y : Fin n → ℤ) (hy : ∀ i, 0 ≤ do
     refine Finset.sum_eq_zero fun i _ => ?_
     by_cases hi : a i = 0
     · simp [hi]
-    · rw [hgF i (mem_of_sum_nsmul_mem_of_ne_zero g F hFQ hface a hq i hi), mul_zero]
+    · rw [hgF i (mem_of_sum_nsmul_mem_of_ne_zero g F hface a hq i hi), mul_zero]
 
 include h0 in
 lemma exists_add_mem_closure_of_nsmul_eq_sum (hsat : ∀ a, ∀ N : ℕ, 0 < N → N • a ∈ AddSubmonoid.closure (Set.range g) →

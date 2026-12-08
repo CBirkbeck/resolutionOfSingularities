@@ -73,7 +73,7 @@ theorem exists_mem_openUnitPolydisc_evalTsum_eq {P : Type u} [NormedField P] [Is
           MvPowerSeries.substAlgHom_apply, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hD0, hΘcc, hΦ.const])
       (fun i => by
         simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
-          MvPowerSeries.substAlgHom_apply, Θc, rescaledTaylor_apply_coord hT0 hT1, subst_add hsD, subst_C, subst_smul hsD,
+          MvPowerSeries.substAlgHom_apply, Θc, rescaledTaylor_apply_coord hT1, subst_add hsD, subst_C, subst_smul hsD,
           subst_X hsD, hΦτ])
   have hΦD : ∀ g, Φ g = subst D (Θc g) := fun g => by
     have := congrArg (fun F : K →ₐ[k] MvPowerSeries (Fin n) P => F g) hU

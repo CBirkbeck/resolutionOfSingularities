@@ -34,6 +34,7 @@ variable {π : IdealSheaf k K} {R R' : Subalgebra k K} (C : LogCoordinates R (π
     ∀ f ∈ R', ∀ g ∈ R', f * g ∈ boundaryStratumIdeal R' C'.boundaryEquation {j} → f ∈ boundaryStratumIdeal R' C'.boundaryEquation {j} ∨ g ∈ boundaryStratumIdeal R' C'.boundaryEquation {j})
 include hs hs' hπR hπR' hπ' hle hloc hspan hnonU hp hp'
 
+omit hπR in
 theorem exists_boundaryEquation_eq_unit_mul (j : Fin C'.r) : ∃ i : Fin C.r, ∃ u, IsUnitIn R' u ∧ C'.boundaryEquation j = u * C.boundaryEquation i := by
   have hej : C'.boundaryEquation j ∈ R' := boundaryEquation_mem C' hs' j
   have hjn := not_isUnitIn_boundaryEquation C' hs' j

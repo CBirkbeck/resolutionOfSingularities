@@ -18,7 +18,7 @@ variable {π : IdealSheaf k K} {R R' : Subalgebra k K} (C : LogCoordinates R (π
 include hs hs' hπR hπR' hπ' hle hloc hspan hnonU hp hp'
 
 theorem exists_eq_unit_mul_monomial_of_mem_boundaryMonoid : ∀ m ∈ boundaryMonoid π R', ∃ b : Fin C.r → ℕ, ∃ u, IsUnitIn R' u ∧ m = u * monomial C.boundaryEquation b := by
-  choose σ v hv he using exists_boundaryEquation_eq_unit_mul C C' hs hs' hπR hπR' hπ' hle hloc hspan hnonU hp hp'
+  choose σ v hv he using exists_boundaryEquation_eq_unit_mul C C' hs hs' hπR' hπ' hle hloc hspan hnonU hp hp'
   intro m hm
   obtain ⟨b, u, hu, rfl⟩ := exists_eq_mul_monomial_of_mem_boundaryMonoid C' hs' hm
   refine ⟨fun i => ∑ j ∈ Finset.univ.filter (fun j => σ j = i), b j, u * ∏ j, v j ^ b j,

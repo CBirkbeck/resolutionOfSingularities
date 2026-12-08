@@ -205,13 +205,13 @@ lemma exists_eq_sum_pow_mul_ker_of_iterate_eq_zero (A : Subring R) (L : Module.E
       rw [Function.update_of_ne (by intro e; subst e; simp at hi)]
       exact hz i (by omega)
 
-omit [CharP R p] [Algebra (ZMod p) R] in
+omit [CharP R p] [Algebra (ZMod p) R] hp in
 lemma sum_eq_sum_sum_fin_cons {D : ℕ} (G : (Fin (D + 1) → Fin p) → R) :
     ∑ I, G I = ∑ k : Fin p, ∑ I' : Fin D → Fin p, G (Fin.cons k I') := by
   rw [← (Fin.consEquiv (fun _ => Fin p)).sum_comp, Fintype.sum_prod_type]
   rfl
 
-omit [CharP R p] [Algebra (ZMod p) R] in
+omit [CharP R p] [Algebra (ZMod p) R] hp in
 lemma prod_pow_fin_cons {D : ℕ} (τ : Fin (D + 1) → R) (k : Fin p) (I' : Fin D → Fin p) :
     (∏ i, τ i ^ ((Fin.cons k I' : Fin (D + 1) → Fin p) i : ℕ))
       = τ 0 ^ (k : ℕ) * ∏ i, τ i.succ ^ (I' i : ℕ) := by

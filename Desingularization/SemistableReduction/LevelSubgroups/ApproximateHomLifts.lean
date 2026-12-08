@@ -74,7 +74,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     refine ⟨⟨fun m => ⟨by rw [coeff_substPowerSeries]; exact substPowerSeriesCoeff_mem hN hqN (fun I => hKN _ (hK1 I).1) m,
       by rw [coeff_substPowerSeries]; exact norm_substPowerSeriesCoeff_le hqle zero_le_one (fun I => (hK1 I).2) m⟩,
       by simpa only [coeff_substPowerSeries] using tendsto_norm_substPowerSeriesCoeff hqle hr⟩, ?_, fun m => ?_⟩
-    · rw [coeff_substPowerSeries, substPowerSeriesCoeff_zero_eq_evalAt hqle, hq0, hev]
+    · rw [coeff_substPowerSeries, substPowerSeriesCoeff_zero_eq_evalAt, hq0, hev]
     · rw [coeff_substPowerSeries]; exact norm_substPowerSeriesCoeff_sub_lt_one hD hKC hq hr hK1 y hev.symm m
   · intro y hy y' hy' hy1 hy1'
     have hs := add_mem hy hy'
@@ -127,7 +127,7 @@ theorem existsApproximateHomLift_of_tateDivisionWithBounds (hT : TateDivisionWit
     have e : substPowerSeries q (G c - MvPowerSeries.C c) = substPowerSeries q (G c) - PowerSeries.C c := by
       ext m
       simp only [map_sub, coeff_substPowerSeries]
-      rw [substPowerSeriesCoeff_sub hqle r1 (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), substPowerSeriesCoeff_C hqle]
+      rw [substPowerSeriesCoeff_sub hqle r1 (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), substPowerSeriesCoeff_C]
     rwa [e] at hH
 
 end Desingularization.SemistableReduction.AnalyticFrames

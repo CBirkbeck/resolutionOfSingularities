@@ -60,6 +60,7 @@ variable (hb : SubalgebraSpectrumProperties k) (hG : GradingProperties k) (ht : 
   (hpU : ∀ a : E, a ∈ p ↔ ¬ Desingularization.LogRegularModels.IsUnitIn R' (a : K'))
 include hb hG ht htop hinv hR hp hpU
 
+omit hb hp hpU in
 theorem exists_isUnit_isMuHomogeneous_mul_mem {x : K'} (hx : IsMuHomogeneous i μ x) (hxR : x ∈ R') : ∃ h ∈ E, IsMuHomogeneous i μ h ∧ Desingularization.LogRegularModels.IsUnitIn R' h ∧ h * x ∈ E := by
   have h1 : x ∈ Desingularization.LogRegularModels.spanIn R' {1} := (mem_spanIn_singleton _ _ _).2 ⟨x, hxR, (mul_one x).symm⟩
   obtain ⟨h, hE, hh, hU, hhx⟩ := hG.denom (G := muGrading i ht htop) (A := E) (R := R') (S := {1})
@@ -94,7 +95,7 @@ theorem isUnit_sum_mul_pow_iff {lam : ℤ} {ν : K'} (hlam0 : lam ≠ 0) (hν : 
   · rintro ⟨n₀, hn₀, hU₀⟩
     by_contra hno
     have hden : ∀ n : ℕ, ∃ h ∈ E, IsMuHomogeneous i μ h ∧ Desingularization.LogRegularModels.IsUnitIn R' h ∧ h * (i (a n) * ν ^ n) ∈ E := fun n =>
-      exists_isUnit_isMuHomogeneous_mul_mem hb hG ht htop hinv hR hp hpU ⟨_, hterm n⟩ (htR n)
+      exists_isUnit_isMuHomogeneous_mul_mem hG ht htop hinv hR ⟨_, hterm n⟩ (htR n)
     choose D hDE hDh hDU hDx using hden
     choose wD hwD using hDh
     set Δ := ∏ n ∈ s, D n with hΔ

@@ -73,8 +73,8 @@ theorem existsPatchingFamily (h3 : ExistsPatchingFamilyOfLowerCodim k) (m : ℕ)
       HasNeighborhoodOnLink (Y.A (Desingularization.Patching.cubeVariables i)).F (fun z => (Y.A (Desingularization.Patching.cubeVariables i)).ModelBoundsTaylorNorm t.1 (powIdeal ψ.num.1.1 ψ.den.1.2) z ∧
         (Y.A (Desingularization.Patching.cubeVariables i)).ModelBoundsTaylorNorm t.1 (powIdeal ψ.den.1.1 ψ.num.1.2) z) u.1 := fun t u hu => by
     rw [← interior_inter] at hu
-    exact hasNeighborhoodOnLink_of_mem_interior _ _ (fun z hz => ⟨(modelBoundsTaylorNorm_powIdeal_iff L C ψ.num.2.1 ψ.den.2.2).2 hz.1,
-      (modelBoundsTaylorNorm_powIdeal_iff L C ψ.den.2.1 ψ.num.2.2).2 hz.2⟩) u hu
+    exact hasNeighborhoodOnLink_of_mem_interior _ _ (fun z hz => ⟨(modelBoundsTaylorNorm_powIdeal_iff C ψ.num.2.1 ψ.den.2.2).2 hz.1,
+      (modelBoundsTaylorNorm_powIdeal_iff C ψ.den.2.1 ψ.num.2.2).2 hz.2⟩) u hu
   obtain ⟨t₀, t, ht₀, ht⟩ := h3 (Y.A (Desingularization.Patching.cubeVariables i)) m (codim_frame_of_codim_frame_empty Fm Y _ hc) (hl _) nn
     ((fun u : LocusPoint (Y.A (Desingularization.Patching.cubeVariables i)) => u.1) '' K₀) (fun l => (fun u : LocusPoint (Y.A (Desingularization.Patching.cubeVariables i)) => u.1) '' K l)
     (powIdeal ψ.num.1.1 ψ.den.1.2) (powIdeal ψ.den.1.1 ψ.num.1.2) I.1.1 s₀.1 (fun l => (s l).1)

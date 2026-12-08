@@ -51,6 +51,7 @@ lemma restrictTaylorCompletion_mem_closure_adjoinVariables (wK : Fin m → T.KK)
   rw [dist_eq_norm] at hd
   exact hd
 
+omit hR in
 lemma mem_ambientField_of_mem_closure_adjoinVariables (wK : Fin m → T.KK) (Kc : Subfield P)
     (hKc : (Kc : Set P) = closure (adjoinVariables T.K' (fun i => (wK i : P)) : Set P)) {x : P} (hx : x ∈ Kc) :
     x ∈ T.KK := by
@@ -67,7 +68,7 @@ lemma isAlgebraic_restrictTaylorCompletion (wK : Fin m → T.KK) (Kc : Subfield 
   have hyN : ((y ^ N : T.KK) : P) ∈ T.toUltrametricSetting.adjoinRangeClosure := by
     push_cast; exact (adjoinRangeClosureSubring T.toUltrametricSetting).pow_mem hy N
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 (hspan _ hyN)
-  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinVariables hR wK Kc hKc (c i).2
+  have hcK : ∀ i, ((c i : Kc) : P) ∈ T.KK := fun i => mem_ambientField_of_mem_closure_adjoinVariables wK Kc hKc (c i).2
   have hyN' : y ^ N = ∑ i, (⟨(c i : P), hcK i⟩ : T.KK) * e i := by
     apply Subtype.ext
     rw [← hc]

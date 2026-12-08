@@ -128,7 +128,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
           substAlgHom_apply, hΦ, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hG0, Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.constantCoeff_subst_of_constantCoeff_eq_zero hD0, hΘc, hΘcc])
         (fun i => by
           simp only [AlgHom.coe_comp, Function.comp_apply, AlgHom.coe_restrictScalars',
-            substAlgHom_apply, Θc, rescaledTaylor_apply_coord hTc0 hTc1, subst_add hsD, subst_C, subst_smul hsD,
+            substAlgHom_apply, Θc, rescaledTaylor_apply_coord hTc1, subst_add hsD, subst_C, subst_smul hsD,
             subst_X hsD, D, smul_smul, mul_inv_cancel₀ (hne i), one_smul]
           ring)
       have := congrArg (fun F : K →ₐ[k] MvPowerSeries (Fin n) P => F g) hU

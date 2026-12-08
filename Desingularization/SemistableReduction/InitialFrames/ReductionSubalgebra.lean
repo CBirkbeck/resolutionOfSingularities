@@ -54,6 +54,7 @@ lemma exists_mvPolynomial_eq_reduction_restriction {x : T.KK} (hA : (x : P) ∈ 
     ∃ G : MvPolynomial (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P), (G : MvPowerSeries (Fin m) (Desingularization.NilpotentDerivations.Reduction.residueField P)) = Desingularization.NilpotentDerivations.Reduction.reduction (T.restriction x) :=
   exists_mvPolynomial_eq_reduction_of_isRestricted (hR.restr x hA) (isIntegralSeries_restriction hR hx)
 
+omit hR in
 lemma restriction_map_eq_hull_expansion (g : K) : T.restriction ⟨η g, T.L_le g⟩ = T.H.ex ⟨g, trivial⟩ := T.lift_L g
 
 end

@@ -79,7 +79,7 @@ lemma taylorRingHom_apply (hK : Y.Kj = U.K') (x : U.K') (x' : Y.KKj) (hx : (x' :
   rw [h]
   rfl
 
-omit [Fact (Nat.Prime p)] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CharP P p] hSt in
 lemma baseTaylor_levelCoord (i : Fin j) : baseTaylor Y ⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ = C (Y.uj i : P) + X i := by
   have h1 : (⟨Y.uj i, Y.Kj_le (Y.uj i).2⟩ : Y.KKj) = Y.εj (Fin.castLE hj i) := by
     apply Subtype.ext

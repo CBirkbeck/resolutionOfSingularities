@@ -83,7 +83,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hs := Submodule.smul_mem (Submodule.span e.η (J e.η)) (⟨_, hu.2.2⟩ : e.η) hn
   simpa [Subalgebra.smul_def] using hs
 
-omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [FaithfulSMul Λ KY] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.StrictTransform.mem_imageIdeal_imageSubalgebra_iff (e : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.ClosedEmbedding F FY) {J : IdealSheaf Λ KY} {R0 : Subalgebra Λ KY} (hR0 : R0 ∈ FY.X) (hle : R0 ≤ e.η)
     {g : K} : g ∈ imageIdeal e J (imageSubalgebra e R0) ↔ ∃ x : e.η, (x : KY) ∈ J R0 ∧ e.ρ x = g := by
   constructor

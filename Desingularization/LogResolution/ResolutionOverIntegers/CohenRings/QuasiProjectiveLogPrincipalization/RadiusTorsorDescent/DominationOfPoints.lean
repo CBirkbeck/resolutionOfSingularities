@@ -72,6 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (fun a ha => Algebra.subset_adjoin (Or.inl (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.algebraMap_mem_mapToExtensionField ha))) P hP
   exact ⟨R, hAX hR, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.dominates_trans (Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.DominatingRestriction.dominates_restrict hd) hd2⟩
 
+omit [FaithfulSMul k K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.DominatingPoints.exists_dominates_of_mem_frameOverBase {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X : FrameOverBase F₀ l K') {R₀ : Subalgebra k K'} (h : R₀ ∈ X.F.X) :
     ∃ RB ∈ F₀.X, Dominates (comapBase (K := K) R₀) RB := by
   obtain ⟨I, -, -, -, hop⟩ := X.exists_isOpenSubspace_normalizedBlowup
