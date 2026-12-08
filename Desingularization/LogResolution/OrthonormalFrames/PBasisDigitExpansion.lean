@@ -12,7 +12,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {N : Type u} [NormedField N] 
 
 noncomputable def exponentOfDigits (J : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (J m : ℕ)
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma exponentOfDigits_apply (J : σ → Fin p) (m : σ) : exponentOfDigits J m = J m := by simp [exponentOfDigits]
 
 omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist N] in
@@ -30,6 +30,7 @@ lemma coeff_pow_char_eq_zero_of_not_dvd (g : MvPowerSeries σ N) {K : σ →₀ 
     coeff K (g ^ p) = 0 := by
   rw [pow_char_eq_map_frobenius_expand, coeff_map, coeff_expand_of_not_dvd _ _ _ h, map_zero]
 
+omit hp in
 lemma eq_of_lt_of_dvd_add_mul_sub {a b c : ℕ} (ha : a < p) (hb : b < p) (hle : a ≤ b + p * c) (hd : p ∣ b + p * c - a) :
     a = b := by
   obtain ⟨e, he⟩ := hd
@@ -131,7 +132,7 @@ lemma hasBoundedCoeffs_monomial (n : σ →₀ ℕ) : Desingularization.Nonarchi
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_of_norm_coeff_le (C := 1) fun K => ?_
   rw [coeff_monomial]; split_ifs <;> simp
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma hasBoundedCoeffs_pBasisExpansion (u : τ → N) (f : (τ → Fin p) → (σ → Fin p) → MvPowerSeries σ N)
     (hf : ∀ I J, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f I J)) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (pBasisExpansion u f) := by
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun I _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun J _ => ?_

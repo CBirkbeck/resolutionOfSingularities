@@ -13,7 +13,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0) {κ : Subfield Ω} 
   [Algebra κ (Desingularization.restrict w L).valuationSubring] [IsScalarTower κ (Desingularization.restrict w L).valuationSubring L]
   (D : Subalgebra κ Ω) (hD : ∀ x ∈ D, x ∈ L ∧ w x ≤ 1)
 
-omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] in
+omit [IsScalarTower ↥κ ↥(restrict w L).valuationSubring ↥L] hp in
 theorem coe_sum_pMonomial_mul_pow_intermediateField {ι : Type} [Fintype ι] [DecidableEq ι]
     (k1 : IntermediateField κ (ResidueField (Desingularization.restrict w L).valuationSubring)) (u : ι → k1)
     (c : (ι → Fin p) → k1) :

@@ -76,7 +76,7 @@ noncomputable def evalCoeffPolynomial (i : P →+* Q) (ω : Fin m → Q) (d : �
     (mk : ℕ → MvPowerSeries (Fin m) P) : Q[X] :=
   ∑ k ∈ Finset.range (d + 1), Polynomial.C (Desingularization.NonarchimedeanAnalysis.evalTsum ω (map i (mk k))) * Polynomial.X ^ k
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma evalCoeffPolynomial_ne_zero (i : P →+* Q) (ω : Fin m → Q) {d : ℕ} {mk : ℕ → MvPowerSeries (Fin m) P}
     (h : mk d = 1) : evalCoeffPolynomial i ω d mk ≠ 0 := by
   intro h0

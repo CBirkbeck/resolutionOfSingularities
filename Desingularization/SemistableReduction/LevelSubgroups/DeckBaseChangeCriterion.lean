@@ -26,6 +26,7 @@ lemma hasPointwiseOrthonormalFrames_baseChange (hA : HasAnalyticFrames S hj) : H
   rw [eh]
   exact ⟨r', _, _, this⟩
 
+omit [IsUltrametricDist P] [IsUltrametricDist Q] in
 include hi hΦ in
 omit [CompleteSpace P] [CompleteSpace Q] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers Q))] in
 lemma constNorm_jacobian_baseMap_baseChange (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S hj))) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (baseMap S' hj)) := by

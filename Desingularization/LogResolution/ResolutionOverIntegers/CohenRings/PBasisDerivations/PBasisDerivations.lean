@@ -16,6 +16,7 @@ theorem isUnit_natCast_of_pos_of_lt_char {m : ℕ} (h0 : 0 < m) (hm : m < p) : I
   have := (isUnit_iff_ne_zero.mpr hz).map (ZMod.castHom (dvd_refl p) A)
   simpa using this
 
+omit hp in
 theorem derivation_apply_pow_char_eq_zero (D : Derivation ℤ A A) (a : A) : D (a ^ p) = 0 := by
   rw [Derivation.leibniz_pow]
   simp [nsmul_eq_mul, CharP.cast_eq_zero]

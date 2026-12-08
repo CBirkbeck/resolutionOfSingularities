@@ -34,7 +34,7 @@ end
 
 variable {n p : ℕ} [hp : Fact p.Prime] {Q : Type u} [NormedField Q] [CharP Q p]
 
-omit [CharP Q p] in
+omit [CharP Q p] hp in
 lemma norm_pow_le_norm_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN)
     (ℓ : (Fin n → Fin p) → Q) (hℓ : ∀ K, ℓ K ∈ N) (K : Fin n → Fin p) :
     ‖ℓ K‖ ^ p ≤ ‖∑ K', Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => (zN m : Q)) K' * ℓ K' ^ p‖ := by
@@ -44,7 +44,7 @@ lemma norm_pow_le_norm_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n �
     simp [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval]
   rw [← e]; exact h
 
-omit [CharP Q p] in
+omit [CharP Q p] hp in
 lemma exists_eq_sum_monomial_mul_pow_prime (N : Subfield Q) (zN : Fin n → N) (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p zN) (x : Q) (hx : x ∈ N) :
     ∃ a : (Fin n → Fin p) → Q, (∀ I, a I ∈ N) ∧
       x = ∑ I, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.monomialEval (fun m => (zN m : Q)) I * a I ^ p := by

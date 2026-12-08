@@ -12,6 +12,7 @@ variable {m p : ℕ} [hp : Fact p.Prime]
 
 noncomputable def multiIndexOfFin (J : Fin m → Fin p) : Fin m →₀ ℕ := Finsupp.equivFunOnFinite.symm fun k => (J k : ℕ)
 
+omit hp in
 lemma multiIndexOfFin_apply (J : Fin m → Fin p) (k : Fin m) : multiIndexOfFin J k = J k := rfl
 
 noncomputable def modAddMulEquiv : (Fin m → Fin p) × (Fin m →₀ ℕ) ≃ (Fin m →₀ ℕ) where

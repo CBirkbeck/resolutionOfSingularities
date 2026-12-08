@@ -66,6 +66,7 @@ theorem IsDoubleChartLocalization.exists_isGradedChartMap {D D' : Desingularizat
         rw [hx, L.chartEquation_eq_map, ← map_pow, ← map_mul, ← map_mul, ← map_add, ← map_add, hr]; congr 1; ring
       exact ⟨r1 + θ r * v ^ n, by linear_combination -e3 - v ^ n * e4⟩
 
+omit hp in
 theorem IsDoubleChartLocalization.monomial_eq {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
     (L : IsDoubleChartLocalization D D' θ h g gb) : D'.C.monomial = θ D.C.monomial := by
   obtain ⟨hn, -, hco⟩ := L.co

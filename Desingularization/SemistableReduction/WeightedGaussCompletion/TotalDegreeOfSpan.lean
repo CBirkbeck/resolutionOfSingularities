@@ -47,7 +47,7 @@ lemma totalDegree_map_le {A B : Type u} [CommRing A] [CommRing B] {σ : Type} (f
     (Q : MvPolynomial σ A) : (MvPolynomial.map f Q).totalDegree ≤ Q.totalDegree :=
   Finset.sup_mono (MvPolynomial.support_map_subset f Q)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma mem_ambientField_of_mem_adjoinImageSubring {x : P} (hx : x ∈ adjoinImageSubring T) : x ∈ T.KK := by
   have : adjoinImageSubring T ≤ T.KK.toSubring := Subring.closure_le.mpr (Set.union_subset (fun x hx => T.le₂ hx)
     (by rintro _ ⟨h, rfl⟩; exact T.L_le h))

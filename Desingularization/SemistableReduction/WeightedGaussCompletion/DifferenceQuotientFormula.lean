@@ -8,7 +8,7 @@ section
 variable {E : Type u} [NormedField E] {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ]
   [DecidableEq τ] {p : ℕ} [hp : Fact p.Prime]
 
-omit [DecidableEq σ] [DecidableEq τ] in
+omit [DecidableEq σ] [DecidableEq τ] hp in
 lemma prod_pow_equiv_eq (e : τ ≃ σ) (z : σ → E) (I : τ → Fin p) :
     (∏ t, z (e t) ^ (I t : ℕ)) = ∏ s, z s ^ (I (e.symm s) : ℕ) :=
   Fintype.prod_equiv e _ _ fun t => by simp

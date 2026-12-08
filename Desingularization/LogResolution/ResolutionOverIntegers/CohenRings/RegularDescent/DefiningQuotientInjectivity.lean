@@ -28,6 +28,7 @@ def quotientToDefiningQuotient (M : ℕ) : QuotientDefiningMonomialPow C M →+*
     rw [← map_mul]
     simp only [Ideal.Quotient.lift_mk, RingHom.comp_apply, map_mul, mk_monomial_pow_eq_zero, map_zero, mul_zero])
 
+omit hp in
 theorem map_completionIdeal_pow_le_span_monomial_pow (M : ℕ) : (C.completionIdeal ^ M).map (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) ≤
     Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) (C.monomial ^ M)} := by
   have h1 : C.completionIdeal.map (Ideal.Quotient.mk (Ideal.span {C.definingEquation p})) ≤ Ideal.span {Ideal.Quotient.mk _ C.monomial} := by

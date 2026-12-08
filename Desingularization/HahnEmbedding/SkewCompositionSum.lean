@@ -119,7 +119,7 @@ def IsPolynomialParametrization (f : κ → G) (Θ : (Fin e → κ) → G) (P : 
 
 variable {p} {Θ : (Fin e → κ) → G}
 
-omit [IsAlgClosed κ] [CharP κ p] in
+omit [IsAlgClosed κ] [CharP κ p] hp in
 lemma eq_of_forall_additivePolyEval_eq (hΘ : IsAdditiveToMul Θ) (hN : NoPolynomialLineInKer p Θ) {R R' : Fin e → κ[X]}
     (h : ∀ t, Θ (fun l => additivePolyEval p (R l) t) = Θ (fun l => additivePolyEval p (R' l) t)) : R = R' := by
   have := hN (R - R') fun t => by

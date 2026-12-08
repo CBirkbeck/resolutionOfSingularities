@@ -67,7 +67,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 omit [IsLocalRing k] [CharZero k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.frame_overBase (hFN : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FiniteNormalization k) (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) : (levelZeroFrameOverBase hFN B).F = B.F := rfl
 
-omit [IsLocalRing k] [CharZero k] in
+omit [IsLocalRing k] [CharZero k] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.CubeTowerFrames.isPrincipalAt_boundaryIdeal_of_over (B : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SncBase k K) {l : ℕ} {K' : Type u} [Field K'] [Algebra k K'] [Algebra K K']
     [IsScalarTower k K K'] (X' : FrameOverBase B.F l K') : ∀ R' ∈ X'.F.X, IsPrincipalAt X'.F.π R' := by
   intro R' hR'

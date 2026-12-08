@@ -9,6 +9,7 @@ open Desingularization.LogResolution.LocalMonomialization
 variable {k : Type u} [Field k] {Ω : Type u} [Field Ω] [Algebra k Ω] {w : Valuation Ω ℝ≥0}
 variable {κ₀ : IntermediateField k Ω} {p : ℕ} [hpf : Fact p.Prime] [CharP k p] {r : ℕ} {x : Fin r → Ω}
 
+omit hpf in
 theorem mem_separableClosureRestrictScalars_of_valuation_eq_one (hκ₀ : ∀ c ∈ κ₀, c ≠ 0 → w c = 1) (hx : Desingularization.MultiplicativelyIndependentValues w x) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) (h1 : w t = 1) : t ∈ separableClosureRestrictScalars κ₀ := by
   obtain ⟨N, hN, c, hc, hc0, a, h⟩ := ht

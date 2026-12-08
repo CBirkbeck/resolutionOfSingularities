@@ -52,6 +52,7 @@ theorem supNorm_le_supNorm_assembleComponents (hπ : ‖π‖ < 1) {G : Fin p �
       nlinarith
     exact this.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
 
+omit hp in
 lemma assembleComponents_add {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G H : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m))
     (hH : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H m)) : assembleComponents p a τ (G + H) = assembleComponents p a τ G + assembleComponents p a τ H := by
   simp only [assembleComponents, Pi.add_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ le_rfl zero_lt_one (hG _) (hH _), add_mul,
@@ -69,7 +70,7 @@ lemma assembleComponents_sub {τ : Fin j → Desingularization.NonarchimedeanAna
   rw [sub_eq_add_neg, assembleComponents_add (H := -H) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hH m)), assembleComponents_neg hτ hH,
     ← sub_eq_add_neg]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma assembleComponents_zero {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} : assembleComponents p a τ (0 : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   simp [assembleComponents, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

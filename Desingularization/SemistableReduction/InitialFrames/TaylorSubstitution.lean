@@ -83,6 +83,7 @@ lemma VanishesToTotalDegree.map_substHom {B : Fin j → Desingularization.Nonarc
   rw [coeff_map, substHom_apply]
   exact hasOrderGe_subst hB0 (hasOrderGe_coeff_of_vanishesToTotalDegree hF h) J (by omega)
 
+omit [IsUltrametricDist P] in
 lemma VanishesToTotalDegree.subst {D : Fin j → IteratedPowerSeries j P} (hD0 : ∀ a, constantCoeff (D a) = 0) {n : ℕ} {G : IteratedPowerSeries j P}
     (hG : VanishesToTotalDegree n G) : VanishesToTotalDegree n (MvPowerSeries.subst D G) := by
   intro I J h

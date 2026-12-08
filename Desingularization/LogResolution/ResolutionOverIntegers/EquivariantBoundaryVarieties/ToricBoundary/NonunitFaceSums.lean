@@ -12,6 +12,7 @@ def nonunitFaceSumSet (k : Type u) [CommRing k] {r : ℕ} (Q : AddSubmonoid (Fin
   | 0 => (Q : Set (Fin r → ℤ))
   | N + 1 => {a | ∃ b ∈ nonUnitExponents k Q S z, ∃ c ∈ nonunitFaceSumSet k Q S z N, a = b + c}
 
+omit hz in
 theorem isMonoidIdeal_nonunitFaceSumSet (N : ℕ) : IsMonoidIdeal Q (nonunitFaceSumSet k Q S z N) := by
   induction N with
   | zero => exact ⟨subset_refl _, fun a ha b hb => Q.add_mem ha hb⟩

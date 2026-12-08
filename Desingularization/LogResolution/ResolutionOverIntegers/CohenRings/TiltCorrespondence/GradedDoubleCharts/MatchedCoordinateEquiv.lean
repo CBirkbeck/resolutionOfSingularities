@@ -51,7 +51,7 @@ omit [Fact (Nat.Prime p)] [Algebra K K₁] [IsScalarTower Λ K K₁] in
 theorem matchedCoordEquiv_apply (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs)
     (l : {l // l ∈ matchedCoords J₁ σ₁}) : ((matchedCoordEquiv hσ₁x hJ₁ l : {l // l ∈ J₁}) : Fin zc₁.n) = σ₁.symm (Sum.inl l.1) := rfl
 
-omit [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] in
+omit [IsScalarTower Λ K₁ K₂] [IsScalarTower Λ K₂ K₃] [IsScalarTower Λ K K₁] in
 theorem exists_equiv_matchedCoords_of_lam (hι : ∀ x : K, ι x = algebraMap K₂ K₃ (algebraMap K₁ K₂ (algebraMap K K₁ x)))
     (hσ₁c : ∀ l l', σ₁ l = Sum.inl l' → l' ∈ zc.C.xs → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ l = algebraMap K K₁ (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc l'))
     (hσ₁x : ∀ l, l ∈ zc₁.C.xs ↔ ∃ l', σ₁ l = Sum.inl l' ∧ l' ∈ zc.C.xs) (hJ₁ : J₁ ⊆ zc₁.C.xs)

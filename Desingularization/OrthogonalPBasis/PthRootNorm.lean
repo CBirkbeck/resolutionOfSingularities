@@ -14,6 +14,7 @@ lemma norm_sub_le_max {M : Type u} [NormedField M] [IsUltrametricDist M] (x y : 
 
 noncomputable def pthRoot (p : ℕ) (r : ℝ) : ℝ := r ^ ((p : ℝ)⁻¹)
 
+omit hp in
 lemma pthRoot_nonneg {r : ℝ} (hr : 0 ≤ r) : 0 ≤ pthRoot p r := Real.rpow_nonneg hr _
 
 lemma le_pthRoot_iff {r t : ℝ} (hr : 0 ≤ r) (ht : 0 ≤ t) : t ≤ pthRoot p r ↔ t ^ p ≤ r := by
@@ -25,7 +26,7 @@ section
 variable {C M : Type u} [NormedField C] [NormedField M] [IsUltrametricDist M] [CharP C p]
   (f : C →+* M) {σ : Type} [Fintype σ] [DecidableEq σ] (z : σ → C)
 
-omit [IsUltrametricDist M] [CharP C p] in
+omit [IsUltrametricDist M] [CharP C p] hp in
 lemma map_sum_basisMonomial_mul_pow (c : (σ → Fin p) → C) :
     f (∑ I, (∏ m, z m ^ (I m : ℕ)) * c I ^ p) = ∑ I, (∏ m, f (z m) ^ (I m : ℕ)) * f (c I) ^ p := by
   simp [map_sum, map_mul, map_prod, map_pow]

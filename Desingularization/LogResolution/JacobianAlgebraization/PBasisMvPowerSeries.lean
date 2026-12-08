@@ -13,6 +13,7 @@ theorem IsPBasis.isPIndependent {R : Type u} [CommRing R] {ι : Type} [Fintype �
   have := (h 0).unique ha.symm h0
   rw [this]; rfl
 
+omit hp in
 theorem isPBasis_comp_equiv {R : Type u} [CommRing R] {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     {t : ι → R} (h : IsPBasis p t) (e : κ ≃ ι) : IsPBasis p (t ∘ e) := by
   let E : (κ → Fin p) ≃ (ι → Fin p) := e.arrowCongr (Equiv.refl _)
@@ -32,7 +33,7 @@ section
 variable {ι σ : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
 
 noncomputable def exponent (J : σ → Fin p) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => (J i : ℕ)
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 @[simp] theorem exponent_apply (J : σ → Fin p) (i : σ) : exponent J i = J i := rfl
 noncomputable def exponentMod (e : σ →₀ ℕ) : σ → Fin p := fun i => ⟨e i % p, Nat.mod_lt _ hp.out.pos⟩
 noncomputable def exponentDiv (p : ℕ) (e : σ →₀ ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun i => e i / p
@@ -46,6 +47,7 @@ omit [DecidableEq σ] in
 theorem exponentDiv_exponent_add_smul (J : σ → Fin p) (d : σ →₀ ℕ) : exponentDiv p (exponent J + p • d) = d := by
   ext i; simp [exponentDiv, Nat.add_mul_div_left _ _ hp.out.pos, Nat.div_eq_of_lt (J i).2]
 
+omit hp in
 open MvPowerSeries in
 omit [CharP A p] in
 theorem pMonomial_mvPowerSeries_eq_monomial (t : ι → A) (K : ι ⊕ σ → Fin p) :

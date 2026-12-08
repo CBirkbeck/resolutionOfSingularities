@@ -76,7 +76,7 @@ section
 variable {Λ K K₂ : Type u} [CommRing Λ] [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite Λ)] [Field K] [Algebra Λ K]
   [FaithfulSMul Λ K] [Field K₂] [Algebra Λ K₂] [FaithfulSMul Λ K₂] [Algebra K K₂] [IsScalarTower Λ K K₂]
 
-omit [FaithfulSMul Λ K₂] in
+omit [FaithfulSMul Λ K₂] [CharZero Λ] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.exists_homogeneous_chart_isGeneratedOn_pullToExtension {j : ℕ} {F : EquivariantBoundaryVariety Λ K j} {F₂ : EquivariantBoundaryVariety Λ K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hTo : IsRadiusTorsorFrame F F.X F.π unitIdeal r₀ T F₂) (hr : 0 < r₀) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal F.X J)
     (hJi : F.G.IsHomogeneousIdeal F.X J) {R' : Subalgebra Λ K₂} (hR' : R' ∈ F₂.X) :

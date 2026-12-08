@@ -87,6 +87,7 @@ lemma isAdmissible_comp {τ σ : Fin j → Desingularization.NonarchimedeanAnaly
   obtain ⟨ρ, h0, h1, hτ', hσ', -⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hσ (inOpenUnitPolydisc_zero (P := P))
   exact isAdmissible_of_isAdmissibleSubst (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_comp hτ' hσ' h0 h1.le) h1
 
+omit [CompleteSpace P] in
 lemma hasBoundedCoeffs_comp {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsAdmissible τ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ f) := by
   obtain ⟨ρ, h0, h1, hτ', -, -⟩ := exists_isAdmissibleSubst_of_isAdmissible hτ hτ (inOpenUnitPolydisc_zero (P := P))
   exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_comp hτ' h0 h1.le hf
@@ -134,7 +135,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isAdmissible_of_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : δ ∈ Δ) : IsAdmissible δ := isAdmissible_of_isPolydiscAutomorphism (hΔ.aut δ h).1
 
 omit [IsUltrametricDist P] [CompleteSpace P] in

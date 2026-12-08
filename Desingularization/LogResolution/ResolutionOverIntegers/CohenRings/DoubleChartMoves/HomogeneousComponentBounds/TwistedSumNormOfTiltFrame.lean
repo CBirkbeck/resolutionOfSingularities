@@ -12,7 +12,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {KV : Type u} [Field KV] [Algebra Λ KV] [FaithfulSMul Λ KV] {j : ℕ} {F : EquivariantBoundaryVariety Λ KV j}
   {V : PointSpace Λ KV} {Tv : IdealSheaf Λ KV} {r₀ : ℕ} {om : UntiltPointRel Vp Λ KV t}
 
-omit [FaithfulSMul Λ KV] in
+omit [FaithfulSMul Λ KV] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem twistedSumNormLeIdealNorm_of_tiltFrame (eqv : PointSpace Λ KV → Prop) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om) : TwistedSumNormLeIdealNorm eqv yy := by
   intro hstd Ib hIi hIinv hIc J d hd hJi hJc hJ Ach L fl w P hA hAinv hAX hfl hsum hwR hPw hwt θ hθ hR
   obtain ⟨⟨e₀, s₀, φ₀, hW⟩, -, -, -, -, -, hAC, -⟩ := id hstd

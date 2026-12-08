@@ -70,7 +70,7 @@ lemma monomialSubst_mapDomain_castLE (hj : j ≤ n) (A : Fin n → Desingulariza
 
 variable [CompleteSpace P]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma compose_baseToAll (hj : j ≤ n) {A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hA : ∀ m, A (Fin.castLE hj m) = baseToAll hj (B m)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp A (baseToAll hj f) = baseToAll hj (Desingularization.NonarchimedeanAnalysis.Polydisc.comp B f) := by

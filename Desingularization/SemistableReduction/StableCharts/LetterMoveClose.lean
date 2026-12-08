@@ -11,7 +11,7 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [CompleteSpace Ω
 variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : Fin n → IsometricFamily K a}
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
-omit [IsAlgClosed Ω] in
+omit [IsAlgClosed Ω] [CompleteSpace Ω] in
 theorem familyMove_symm_letterMove_cancel (X : ChartTowerData p K a FF ℓA) (t : Fin n) (P0 : productChartRing X.C₁ a →ₐ[k] Ω) (hP6 : P0 ∈ X.Lev 6)
     (z σ : Fin X.e → Ω) (hz : ∀ i, ‖z i‖₊ ≤ X.ρ) (hσ : ∀ i, ‖σ i‖₊ ≤ X.ρ) :
     X.mΘ true σ (X.mΘ false σ (X.mφ false t (X.mΘ true z (X.mφ true t (X.mφ false t P0))))) =

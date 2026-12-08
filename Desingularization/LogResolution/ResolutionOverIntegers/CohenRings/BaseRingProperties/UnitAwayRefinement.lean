@@ -49,6 +49,7 @@ theorem dimAddPDegreeEq_of_not_isUnitIn {A R : Subalgebra k K} [IsNoetherianRing
   rw [← ringKrullDim_eq_of_ringEquiv eR]
   exact hdim
 
+omit hp in
 theorem exists_toQuotient_eq_sub_mem_completionIdeal {A : Type u} [CommRing A] {I : Ideal A} (fc : ChartOfAffine C A I) (s : S) :
     ∃ (a : A) (h : S), Ideal.Quotient.mk _ h = fc.ι a ∧ s - h ∈ C.completionIdeal := by
   obtain ⟨a, y, e⟩ := (fc.modπ 1).1 s
@@ -60,6 +61,7 @@ theorem exists_toQuotient_eq_sub_mem_completionIdeal {A : Type u} [CommRing A] {
     Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   simpa using add_mem h1 h2
 
+omit hp in
 theorem toQuotient_prod_pow_exponent_eq_monomial {A : Type u} [CommRing A] {I : Ideal A} (fc : ChartOfAffine C A I) (x : Fin n → A)
     (hx : ∀ i ∈ C.xs, fc.ι (x i) = Ideal.Quotient.mk _ (C.coord i)) :
     fc.ι (∏ i, x i ^ C.α i) = Ideal.Quotient.mk _ C.monomial := by

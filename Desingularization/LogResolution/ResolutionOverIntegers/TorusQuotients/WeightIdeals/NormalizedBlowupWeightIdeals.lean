@@ -8,7 +8,7 @@ section
 variable {k K' K'' : Type u} [CommRing k] [Field K'] [Algebra k K'] [Field K''] [Algebra k K''] [Algebra K' K'']
   [IsScalarTower k K' K''] [FaithfulSMul k K'']
 
-omit [Algebra k K'] [IsScalarTower k K' K''] in
+omit [Algebra k K'] [IsScalarTower k K' K''] [FaithfulSMul k K''] in
 theorem weightIdeal_subset {T : K''} {R : Subalgebra k K''} (l : ℤ) : weightIdeal (K' := K') T l R ⊆ R :=
   WeightIdealProduct.spanIn_subset_of_le le_rfl (fun _ hf => hf.1)
 

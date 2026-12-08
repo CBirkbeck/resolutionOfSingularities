@@ -9,7 +9,7 @@ section
 variable {k : Type u} [Field k] {p : ℕ} [Fact p.Prime] {j : ℕ} {P : Type u}
   [NormedField P] [IsUltrametricDist P]
 
-omit [Fact (Nat.Prime p)] in
+omit [Fact (Nat.Prime p)] [IsUltrametricDist P] in
 lemma norm_embedding_algebraMap (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (l : P) : ‖G.ψ (algebraMap P G.O l)‖ = ‖l‖ := by
   rw [G.iso]
   have : ((algebraMap P G.O l : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C l := by rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]; rfl

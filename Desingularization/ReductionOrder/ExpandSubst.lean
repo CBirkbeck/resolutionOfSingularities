@@ -44,6 +44,7 @@ lemma hasOrderGE_one_expandSubst (s : σ) : HasOrderGE 1 (expandSubst (R := R) p
 
 lemma hasSubst_expandSubst : HasSubst (expandSubst (R := R) p i) := hasSubst_of_hasOrderGE_one (hasOrderGE_one_expandSubst p i)
 
+omit hp in
 lemma finsuppProd_expandSubst_pow (d : σ →₀ ℕ) :
     (d.prod fun s e => expandSubst (R := R) p i s ^ e) = monomial (expandExponent p i d) (1 : R) := by
   rw [Finsupp.prod_fintype _ _ (fun _ => pow_zero _)]
@@ -79,6 +80,7 @@ lemma isUnit_natCast_of_not_dvd {O : Type*} [CommRing O] [CharP O p] (n : ℕ) (
 
 noncomputable def expandPreimage (f : MvPowerSeries σ R) : MvPowerSeries σ R := fun d => coeff (expandExponent p i d) f
 
+omit hp in
 lemma coeff_expandPreimage (f : MvPowerSeries σ R) (d : σ →₀ ℕ) : coeff d (expandPreimage p i f) = coeff (expandExponent p i d) f := by
   rw [coeff_apply (expandPreimage p i f)]; unfold expandPreimage; rfl
 

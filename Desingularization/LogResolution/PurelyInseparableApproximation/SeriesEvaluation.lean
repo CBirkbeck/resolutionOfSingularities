@@ -93,7 +93,7 @@ lemma evalSeriesVia_zero : evalSeriesVia φ w (0 : MvPowerSeries σ F) = 0 := by
 variable (hφ : ∀ c, ‖φ c‖ ≤ ‖c‖) (h1 : ‖(1 : R)‖ ≤ 1) (hw : ∀ a, ‖w a‖ ≤ 1)
 include hφ h1 hw
 
-omit [IsUltrametricDist F] in
+omit [IsUltrametricDist F] [IsUltrametricDist R] in
 lemma norm_mul_monomialValue_le (c : F) (I : σ →₀ ℕ) : ‖φ c * monomialValue w I‖ ≤ ‖c‖ :=
   calc ‖φ c * monomialValue w I‖ ≤ ‖φ c‖ * ‖monomialValue w I‖ := norm_mul_le _ _
     _ ≤ ‖c‖ * 1 := mul_le_mul (hφ c) (norm_monomialValue_le_one h1 hw I) (norm_nonneg _) (norm_nonneg _)

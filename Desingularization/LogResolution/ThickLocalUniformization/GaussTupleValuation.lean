@@ -52,6 +52,7 @@ theorem coeff_sum_monomial_mul_pow [CharP K p] {ι : Type} [Fintype ι] (b : ι 
   simp only [coeff_monomial_mul_pow]
   rw [Finset.sum_ite_eq' Finset.univ J, ite_eq_left (Finset.mem_univ _)]
 
+omit hp in
 theorem aeval_monomial_exponentFinsupp (a : Fin N → K') (J : Fin N → Fin p) (b : K) :
     aeval a (monomial (exponentFinsupp J) b) = algebraMap K K' b * pMonomial p a J := by
   rw [aeval_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero _)]

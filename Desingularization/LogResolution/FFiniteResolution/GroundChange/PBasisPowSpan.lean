@@ -22,7 +22,7 @@ omit [CharP L p] in
 theorem zero_mem_pBasisPowSpan : (0 : L) ∈ pBasisPowSpan p τ R :=
   ⟨fun _ => 0, fun _ => R.zero_mem, by simp [zero_pow hp.out.ne_zero]⟩
 
-omit [CharP L p] in
+omit [CharP L p] hp in
 theorem mul_pow_mem_pBasisPowSpan {f r : L} (hf : f ∈ pBasisPowSpan p τ R) (hr : r ∈ R) : f * r ^ p ∈ pBasisPowSpan p τ R := by
   obtain ⟨e, he, rfl⟩ := hf
   refine ⟨fun I => e I * r, fun I => R.mul_mem (he I) hr, ?_⟩

@@ -15,7 +15,7 @@ structure IsImageFixingIsometry (S : SimpleRootSetup K) (σ : S.compositumClosur
   kmap : ∀ z : S.compositumClosureAdjoinRoot, (z : K) ∈ S.baseClosureAdjoinRoot → (σ z : K) ∈ S.baseClosureAdjoinRoot ∧ (σ.symm z : K) ∈ S.baseClosureAdjoinRoot
   kres : ∀ z : S.compositumClosureAdjoinRoot, (z : K) ∈ S.baseClosureAdjoinRoot → ‖(z : K)‖ ≤ 1 → ‖(σ z : K) - z‖ < 1
 
-omit [CompleteSpace K] in
+omit [CompleteSpace K] [IsUltrametricDist K] in
 theorem IsImageFixingIsometry.symm {S : SimpleRootSetup K} {σ : S.compositumClosureAdjoinRoot ≃+* S.compositumClosureAdjoinRoot} (h : IsImageFixingIsometry S σ) : IsImageFixingIsometry S σ.symm where
   iso := norm_symm_apply_eq h.iso
   lfix z hz := by rw [RingEquiv.symm_apply_eq, h.lfix z hz]

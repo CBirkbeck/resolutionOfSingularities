@@ -504,10 +504,11 @@ end
 section
 variable {p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [Field Ω] [CharP Ω p] {w : Valuation Ω ℝ≥0}
 
+omit hp in
 theorem charP_subfield (K : Subfield Ω) : CharP K p := ⟨fun n => by
   rw [← (algebraMap K Ω).injective.eq_iff, map_natCast, map_zero]; exact CharP.cast_eq_zero_iff Ω p n⟩
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem coe_pMonomial (K : Subfield Ω) {s : ℕ} (t : Fin s → K) (I : Fin s → Fin p) :
     ((PBasisAndFrobeniusFiniteness.pMonomial p t I : K) : Ω) = ∏ k, ((t k : K) : Ω) ^ (I k : ℕ) := by
   simp [PBasisAndFrobeniusFiniteness.pMonomial]

@@ -12,6 +12,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R] [CharP R p] {σ : Type}
 
+omit hp in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries σ R) p := by
   refine charP_of_injective_algebraMap (R := R) ?_ p
   intro a b h
@@ -86,13 +87,16 @@ noncomputable def pointDeriv (T : Desingularization.NonarchimedeanAnalysis.Polyd
 
 variable {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P →ₐ[P] MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)}
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_add (l : Fin m) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) : pointDeriv T l (f + g) = pointDeriv T l f + pointDeriv T l g := by
   simp [pointDeriv]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_mul (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     pointDeriv T l (f * g) = constantCoeff f * pointDeriv T l g + pointDeriv T l f * constantCoeff g := by
   simp only [pointDeriv, map_mul, coeff_single_one_mul, hT0, map_add]
 
+omit hp [CharP P p] [PerfectRing P p] in
 theorem pointDeriv_C (l : Fin m) (c : P) : pointDeriv T l (C c) = 0 := by
   have h : T (C c) = C (C c) := by
     have e1 : (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) = algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) c := by

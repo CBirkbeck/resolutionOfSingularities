@@ -124,6 +124,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 lemma norm_baseCoords_le_one (T : AffinoidFrames.TangentSetting p η n 0 j) (i : Fin j) : ‖(T.u i : P)‖ ≤ 1 :=
   (T.opb.2 (fun _ => 0) (fun _ => ⟨0, hp.out.pos⟩)).2 i
 
+omit hp in
 lemma constantCoeff_toDisc (T : AffinoidFrames.TangentSetting p η n 0 j) (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C, sub_self]
 
@@ -164,7 +165,7 @@ lemma norm_substHom (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingul
   have hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (G'.O_eq f).1 f.2
   rw [substHom_apply, G.iso, G'.iso, supNorm_renameSumEmpty (isBounded_subst (constantCoeff_toDisc T) (norm_coeff_toDisc_le_one T) hf), T.st_iso _ hf]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma psi_injective {m : ℕ} (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) : Function.Injective G'.ψ := by
   rw [injective_iff_map_eq_zero]
   intro f hf

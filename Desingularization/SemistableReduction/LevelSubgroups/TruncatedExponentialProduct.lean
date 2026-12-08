@@ -88,7 +88,7 @@ lemma prodTruncatedExp_add (h : IsAdaptedNilpotentFiltration p L K ι b) (t t' :
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [truncatedExp_mul_add p _ (h.pz _ _), Pi.add_apply, map_add]
 
-omit [Algebra κ B] [IsScalarTower κ B R] in
+omit [Algebra κ B] [IsScalarTower κ B R] [CharP κ p] in
 lemma prodTruncatedExp_zero : prodTruncatedExp p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodTruncatedExp; simp [truncatedExp_zero]
 

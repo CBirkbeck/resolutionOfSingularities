@@ -36,7 +36,7 @@ omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma adm_of_coeffsNormLeOne_of_constantCoeff {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ w := fun m => ⟨fun I => (hw m).1 I, by rw [(hw m).2, norm_zero]; exact hρ⟩
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma coeffsNormLeOne_map_and_constantCoeff_map {g : P →+* P} (hg : IsIsometric g) {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, CoeffsNormLeOne (w m) ∧ constantCoeff (w m) = 0) :
     ∀ m, CoeffsNormLeOne (map g (w m)) ∧ constantCoeff (map g (w m)) = 0 :=
   fun m => ⟨coeffsNormLeOne_map hg (hw m).1, constantCoeff_map_eq_zero g (hw m).2⟩

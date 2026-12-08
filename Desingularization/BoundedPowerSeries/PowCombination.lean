@@ -33,7 +33,7 @@ lemma isPowCombination_sum {s : ℕ} {z : Fin s → R} {A : Subring R} {ι : Typ
     rw [Finset.sum_insert ha]
     exact isPowCombination_add (h a (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 lemma isPowCombination_mul_pow {s : ℕ} {z : Fin s → R} {A : Subring R} {y b : R} (h : IsPowCombination p z A y)
     (hb : b ∈ A) : IsPowCombination p z A (y * b ^ p) := by
   obtain ⟨c, hc, rfl⟩ := h
@@ -111,7 +111,7 @@ lemma apply_mem_powCombinationSubring {s : ℕ} {z : Fin s → R} {A : Subring R
     · simp
   rwa [e, one_pow, mul_one] at h
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 lemma mem_of_isPowCombination {s : ℕ} {z : Fin s → R} {A : Subring R} (hz : ∀ i, z i ∈ A) {y : R}
     (h : IsPowCombination p z A y) : y ∈ A := by
   obtain ⟨c, hc, rfl⟩ := h

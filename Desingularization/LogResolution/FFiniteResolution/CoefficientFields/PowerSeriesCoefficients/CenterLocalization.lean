@@ -578,7 +578,7 @@ omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem mem_centerLocalization_of_mem_adjoinSubalgebra : ∀ x ∈ adjoinSubalgebra p w C U, x ∈ centerLocalization p w C U := fun x hx =>
   Subring.subset_closure ⟨x, hx, 1, Subalgebra.one_mem _, map_one w, (div_one x).symm⟩
 
-omit [Fact (Nat.Prime p)] in
+omit [Fact (Nat.Prime p)] [CharP Ω p] in
 theorem consCoords_mem_centerLocalization : ∀ i, consCoords p w C U i ∈ centerLocalization p w C U := by
   intro i
   refine Fin.cases ?_ (fun j => ?_) i

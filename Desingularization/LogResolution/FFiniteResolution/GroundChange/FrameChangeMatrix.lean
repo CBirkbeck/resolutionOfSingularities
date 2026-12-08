@@ -230,7 +230,7 @@ lemma coeffNormBounded_changedPoint (hQ : ∀ l l', ‖frameChangeMatrix F τ B 
   · exact coeffNormBounded_sum_C_mul_frameCoord F zero_le_one (hQ l)
   · intro J; simp [changedPoint, xWeight]
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma weightedCoeffTendstoZero_xWeight_frameCoordInl (l : Fin F.m) : WeightedCoeffTendstoZero (xWeight F) (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) := by
   by_cases h : l = zeroIndex F
   · rw [h, frameCoordInl_zeroIndex]; simpa using weightedCoeffTendstoZero_C (w := xWeight F) (1 : H)
@@ -248,7 +248,7 @@ lemma weightedCoeffTendstoZero_xWeight_map_frameLinearForms (j : Fin F.m ⊕ Fin
     exact (weightedNullSubring (H := H) hw).add_mem (weightedCoeffTendstoZero_X _) ((weightedNullSubring (H := H) hw).sum_mem fun l _ =>
       (weightedNullSubring (H := H) hw).mul_mem (weightedCoeffTendstoZero_C _) (hlin l))
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma evalSubst_frameCoordInl_changedPoint (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
     evalSubst (frameCoordInl l : MvPowerSeries (Fin F.m ⊕ Fin F.M1) H) (changedPoint F τ B) = changedLinearForms F τ B l := by
   by_cases h : l = zeroIndex F
@@ -296,7 +296,7 @@ section
 variable {p : ℕ} {E κ H : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] [NormedField H]
   [IsUltrametricDist H] [CompleteSpace H] {F : FrobeniusFiniteFrame p E κ} {τ : E →+* H} {B : Matrix (Fin F.m) (Fin F.m) H}
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma weightedCoeffTendstoZero_xWeight_map_approxHomTaylor (hτ : ∀ y, ‖τ y‖ = ‖y‖) (c : κ) : WeightedCoeffTendstoZero (xWeight F) (MvPowerSeries.map τ (F.alT c)) :=
   weightedCoeffTendstoZero_map F τ hτ (weightedCoeffTendstoZero_of_isWeightedRestricted F (F.alT_in 1 0 le_rfl le_rfl zero_lt_one (by rw [mul_one]; exact F.ρ_lt) c))
 

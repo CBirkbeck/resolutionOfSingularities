@@ -48,6 +48,7 @@ omit [FaithfulSMul k K] in
 theorem isOpenSubspace_self {j : ℕ} (F : EquivariantBoundaryVariety k K j) : IsOpenSubspace F.X F.X :=
   ⟨subset_rfl, fun _ hR => LiftedSeminorms.exists_isNormalAffineChart_of_mem F.var hR⟩
 
+omit [FaithfulSMul k K] in
 theorem isCosupportedIn_pullback_boundaryIdeal {j : ℕ} (F : EquivariantBoundaryVariety k K j) : IsCosupportedIn F.X F.π (pullback F.X F.π) := by
   intro R hR f hf
   rw [StrictNormalCrossingsStructure.pullback_space_eq F F.idl hR] at hf

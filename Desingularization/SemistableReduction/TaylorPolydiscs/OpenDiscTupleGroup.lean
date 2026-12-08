@@ -136,7 +136,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isIntegralOpenDiscTuple_of_mem (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : δ ∈ Δ) : IsIntegralOpenDiscTuple δ := isIntegralOpenDiscTuple_of_isAut (hΔ.aut δ h).1
 
 omit [IsUltrametricDist P] [CompleteSpace P] in

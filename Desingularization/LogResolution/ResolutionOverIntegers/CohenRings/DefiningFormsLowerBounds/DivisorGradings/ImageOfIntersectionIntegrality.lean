@@ -84,7 +84,7 @@ section
 variable {ρ} (hker : ∀ x : ξ, ρ x = 0 ↔ ¬ IsUnitIn ξ (x : L))
 include hker
 
-omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ M] in
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.BaseDatum.HasBaseDatum Λ] [FaithfulSMul Λ M] [FaithfulSMul Λ L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.normalizedStrictTransformEqBlowup.imageOfInter_le_of_mem_spec {chart R0 : Subalgebra Λ L} {R : Subalgebra Λ M} (hR0 : R0 ∈ spec chart) (hR0ξ : R0 ≤ ξ)
     (hA0R : imageOfInter ρ chart ≤ R) (hu : ∀ b : ξ, (b : L) ∈ chart → IsUnitIn R0 (b : L) → IsUnitIn R (ρ b)) : imageOfInter ρ R0 ≤ R := by
   have hA0ξ : chart ≤ ξ := (NormalAffineChart.le_of_mem_spec hR0).trans hR0ξ

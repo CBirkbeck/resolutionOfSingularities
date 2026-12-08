@@ -78,7 +78,7 @@ theorem not_isUnitIn_localizationAtResidueKernel (hT : Transcendental K T) {a : 
     ¬ IsUnitIn (localizationAtResidueKernel η T ρ T₁ hT) (evalAtT η T a) :=
   not_isUnitIn_localizationAt_of_mem (residueKernel_isPrime η T ρ T₁ hT) (a := ⟨_, evalAtT_mem η T a⟩) ((mem_residueKernel η T ρ T₁ hT a).2 ha)
 
-omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] in
+omit [Algebra Λ L₁] [IsScalarTower Λ L L₁] [Algebra Λ K'] [IsScalarTower Λ K K'] in
 theorem evalAtT_ne_zero_of_residueEvalAtT_ne_zero (hT : Transcendental K T) {b : η[X]} (hb : residueEvalAtT η ρ T₁ b ≠ 0) : evalAtT η T b ≠ 0 :=
   evalAtT_ne_zero η T hT (fun h => hb (by rw [h, map_zero]))
 

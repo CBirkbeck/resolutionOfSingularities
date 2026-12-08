@@ -69,7 +69,7 @@ end
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma charP_iteratedPowerSeries : CharP (IteratedPowerSeries j P) p :=
   charP_of_injective_ringHom (f := (C : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* IteratedPowerSeries j P).comp (C : P →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P))
     (fun a b h => by simpa using congrArg (fun F => constantCoeff (constantCoeff F)) h) p
@@ -98,7 +98,7 @@ lemma taylor_artinSchreierSubst (a : Fin j) (π : P) (b : Fin j) :
     ring
   · rw [taylor_X]
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma map_substHom_artinSchreierSubstSeries {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (a : Fin j) (π : P) (b : Fin j) :
     map (substHom hB0) (artinSchreierSubstSeries p a π b) = artinSchreierSubstSeries p a π b := by
   unfold artinSchreierSubstSeries; split_ifs <;> simp [map_sub, map_pow, map_mul, map_X, map_C, substHom_apply]

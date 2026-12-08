@@ -43,7 +43,7 @@ lemma formalPartialDeriv_rescaledNonconstPart (β : Fin j → Desingularization.
   rw [Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.formalPartialDeriv_eq_pderiv, rescaledNonconstPart, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.pderiv_rescale, map_sub, MvPowerSeries.pderiv_C, sub_zero,
     ← Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.formalPartialDeriv_eq_pderiv]
 
-omit [IsUltrametricDist Q] [CompleteSpace Q] in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalTsum_map_formalPartialDeriv_rescaledNonconstPart (i : P →+* Q) (β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (l : P) (z : Fin j → Q) (x m : Fin j) :
     Desingularization.NonarchimedeanAnalysis.evalTsum z (map i (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (rescaledNonconstPart β l x))) = i l * Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => i l * z m) (map i (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (β x))) := by
   rw [formalPartialDeriv_rescaledNonconstPart, map_mul, map_C, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.evalTsum_C_mul, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.map_rescale, Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.evalTsum_rescale]

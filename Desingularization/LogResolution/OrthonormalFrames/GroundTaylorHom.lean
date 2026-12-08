@@ -91,7 +91,7 @@ private lemma isHomogeneous_prod {ι : Type*} (s : Finset ι) (f : ι → MvPowe
     rw [Finset.prod_insert hj, Finset.sum_insert hj]
     exact totalDegreeLE_mul (h j (by simp)) (ih fun i hi => h i (by simp [hi]))
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] [IsUltrametricDist H] in
 private lemma isHomogeneous_prod_pow {z : σ → MvPowerSeries τ H} (hz : ∀ i, HasTotalDegreeLE (z i) 1) (I : σ →₀ ℕ) :
     HasTotalDegreeLE (evalMonomial z I) I.degree := by
   have := isHomogeneous_prod I.support (fun i => z i ^ I i) (fun i => I i * 1) fun i _ => isHomogeneous_pow (hz i) _

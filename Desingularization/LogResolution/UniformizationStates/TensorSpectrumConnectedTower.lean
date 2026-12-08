@@ -64,7 +64,7 @@ theorem exists_eq_comp_tensorBaseChangeResidueField {y : E ⊗[C] N' → ℝ} (h
     funext t
     simp only [← RingHom.comp_apply, e, norm_toResidueField]
 
-omit [IsUltrametricDist C₁] [IsUltrametricDist N'] in
+omit [IsUltrametricDist C₁] [IsUltrametricDist N'] [IsUltrametricDist E] in
 theorem fiber_eq_image_tensorBaseChangeResidueField : tensorSpectrum C E N' ∩
     (fun y : E ⊗[C] N' → ℝ => fun t => y (tensorMapLeft (IsScalarTower.toAlgHom C C₁ E) t)) ⁻¹' {x} =
     (fun z : E ⊗[C₁] (FractionRing ((C₁ ⊗[C] N') ⧸ kerIdeal x (isMultiplicativeUltrametricSeminorm_of_mem_tensorSpectrum hx))) → ℝ =>

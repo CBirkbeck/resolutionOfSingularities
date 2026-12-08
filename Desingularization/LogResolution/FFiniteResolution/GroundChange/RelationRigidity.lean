@@ -139,6 +139,7 @@ def FrameDistLinearBound {E κ : Type u} [NormedField E] [IsUltrametricDist E] [
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
 
+omit hp in
 theorem windowEstimateWithoutPerfectAgreement_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : FrobeniusFiniteFrame p E κ) (e : ℕ) :
     F.WindowEstimateWithoutPerfectAgreement e ↔ ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ FrameDistLinearBound F e C₀ t₀ := Iff.rfl
 
@@ -150,9 +151,11 @@ def RelationCoeffsEqOfClose {E κ : Type u} [NormedField E] [IsUltrametricDist E
     (∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ R₁) → (∀ r l, ‖T₁ (F.a r l) - T₂ (F.a r l)‖ ≤ ε₁) →
     ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)
 
+omit hp in
 theorem embeddingPairsAgreeOnRelationCoeffs_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : FrobeniusFiniteFrame p E κ) :
     EmbeddingPairsAgreeOnRelationCoeffs p F ↔ ∃ R₁ ε₁ : ℝ, 1 < R₁ ∧ 0 < ε₁ ∧ RelationCoeffsEqOfClose F R₁ ε₁ := Iff.rfl
 
+omit hp in
 theorem frameDistLinearBound_of_le {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : FrobeniusFiniteFrame p E κ)
     {e : ℕ} {C₀ t₀ t₀' : ℝ} (h : FrameDistLinearBound F e C₀ t₀) (ht : t₀' ≤ t₀) : FrameDistLinearBound F e C₀ t₀' := by
   intro H _ _ T₁ T₂ b₁ b₂ μ hiso ha hl hμ h1 h2 hw
@@ -259,6 +262,7 @@ theorem weightedCoeffBounded_of_frameDistLinearBound {E Kb Ω κ : Type u} [Norm
   exact ⟨(le_ciSup (bddAbove_weighted_coeff_norm_of_hasBoundedCoeffs _ (hasBoundedCoeffs_taylorMatrixQuotientEntry tay htay M ι₁ ι₂ h₁ h₂ a l) hr0.le hr1) I).trans w.1,
     (le_ciSup (bddAbove_weighted_coeff_norm_of_hasBoundedCoeffs _ (hasBoundedCoeffs_taylorMatrixQuotientEntry tay htay M ι₂ ι₁ h₂ h₁ a l) hr0.le hr1) I).trans w.2⟩
 
+omit hp in
 theorem areLinkedOnGround_of_eqOn_subfield {E Kb Ω H κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Kb]
     [NormedField Ω] [IsUltrametricDist Ω] [NormedField H] [IsUltrametricDist H] [Field κ]
     (F : FrobeniusFiniteFrame p E κ) (T : E →+* Kb) (Kc : Subfield Kb) (alc : κ →+* Kb) (halc : ∀ c, alc c ∈ Kc)
@@ -335,6 +339,7 @@ noncomputable def frameMatrix : Matrix (Fin S.F.m) (Fin S.F.m) Kb := S.F.M.map S
 
 noncomputable def conditionBound : ℝ := entryNormBound S.frameMatrix * entryNormBound S.frameMatrix⁻¹
 
+omit hp in
 theorem one_le_conditionBound : 1 ≤ S.conditionBound := one_le_mul_of_one_le_of_one_le (one_le_entryNormBound _) (one_le_entryNormBound _)
 
 noncomputable def scaledConstant : ℝ := S.C₀ * n * p
@@ -342,6 +347,7 @@ noncomputable def scaledConstant : ℝ := S.C₀ * n * p
 noncomputable def relationDefect (r : Fin S.F.M1) (l : Fin S.F.m) (I : Fin n →₀ ℕ) : Kb ⊗[Kc] Kb :=
   coeff I (S.taylor (S.T (S.F.a r l))) ⊗ₜ[Kc] 1 - 1 ⊗ₜ[Kc] coeff I (S.taylor (S.T (S.F.a r l)))
 
+omit hp in
 theorem tensorProductMap_relationDefect {Ω : Type u} [Field Ω] (ι₁ ι₂ : Kb →+* Ω) (h : ∀ y ∈ Kc, ι₁ y = ι₂ y) (r l I) :
     tensorProductMap Kc ι₁ ι₂ h (S.relationDefect r l I) =
       ι₁ (coeff I (S.taylor (S.T (S.F.a r l)))) - ι₂ (coeff I (S.taylor (S.T (S.F.a r l)))) := by
@@ -349,6 +355,7 @@ theorem tensorProductMap_relationDefect {Ω : Type u} [Field Ω] (ι₁ ι₂ : 
 
 noncomputable def relationCoeffBound : ℝ := 1 + ∑ r, ∑ l, ‖S.T (S.F.a r l)‖
 
+omit hp in
 theorem norm_isometry_dependentCoeffs_le (r l) : ‖S.T (S.F.a r l)‖ ≤ S.relationCoeffBound := by
   have h1 : ‖S.T (S.F.a r l)‖ ≤ ∑ l, ‖S.T (S.F.a r l)‖ :=
     Finset.single_le_sum (f := fun l => ‖S.T (S.F.a r l)‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ l)
@@ -357,6 +364,7 @@ theorem norm_isometry_dependentCoeffs_le (r l) : ‖S.T (S.F.a r l)‖ ≤ S.rel
       (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ r)
   unfold relationCoeffBound; linarith
 
+omit hp in
 theorem relationCoeffBound_pos : 0 < S.relationCoeffBound := by
   unfold relationCoeffBound
   have : 0 ≤ ∑ r, ∑ l, ‖S.T (S.F.a r l)‖ :=
@@ -372,6 +380,7 @@ theorem apply_relationDefect_le_relationCoeffBound {x : Kb ⊗[Kc] Kb → ℝ} (
   · rw [TowerConnectedness.apply_neg_of_mem_tensorSpectrum hx, TowerConnectedness.apply_tmul_of_mem_tensorSpectrum hx, norm_one, one_mul]
     exact (S.htay _ _).trans (S.norm_isometry_dependentCoeffs_le r l)
 
+omit hp in
 theorem isUnit_det_frameMatrix : IsUnit S.frameMatrix.det :=
   isUnit_det_of_lowerTriangular S.frameMatrix (fun a => by
       simp only [frameMatrix, Matrix.map_apply]; exact (map_ne_zero S.T).mpr (S.F.diag a).2)
@@ -667,10 +676,12 @@ theorem diag_mem_admissibleSet : (fun t => ‖tensorProductMap Kc (RingHom.id Kb
   · show ‖tensorProductMap Kc _ _ _ (tensorEntryCoeffSwap Kc S.taylor S.frameMatrix a l I)‖ ≤ 1
     rw [tensorProductMap_tensorEntryCoeffSwap, taylorMatrixQuotientEntry_id]; exact key
 
+omit hp in
 theorem tensorEntryCoeff_zero (a l : Fin S.F.m) : tensorEntryCoeff Kc S.taylor S.frameMatrix a l 0 = ∑ c, S.frameMatrix a c ⊗ₜ[Kc] S.frameMatrix⁻¹ c l := by
   unfold tensorEntryCoeff
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem tensorEntryCoeffSwap_zero (a l : Fin S.F.m) : tensorEntryCoeffSwap Kc S.taylor S.frameMatrix a l 0 = ∑ c, S.frameMatrix⁻¹ c l ⊗ₜ[Kc] S.frameMatrix a c := by
   unfold tensorEntryCoeffSwap
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
@@ -959,6 +970,7 @@ theorem weightedValuesLE_iff_weightedCoeffBounded {Ω : Type u} [NormedField Ω]
 
 end
 
+omit hp in
 theorem areLinkedOnGround_of_coeff_bound {E Kb Ω H κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Kb]
     [NormedField Ω] [IsUltrametricDist Ω] [NormedField H] [Field κ]
     (F : FrobeniusFiniteFrame p E κ) (T : E →+* Kb) {n : ℕ}
@@ -1113,12 +1125,14 @@ variable {E Kt N κ : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] 
 
 noncomputable def frameMatrix : Matrix (Fin S.F.m) (Fin S.F.m) Kt := S.F.M.map S.T
 noncomputable def conditionBound : ℝ := entryNormBound S.frameMatrix * entryNormBound S.frameMatrix⁻¹
+omit hp in
 theorem one_le_conditionBound : 1 ≤ S.conditionBound := one_le_mul_of_one_le_of_one_le (one_le_entryNormBound _) (one_le_entryNormBound _)
 noncomputable def scaledConstant : ℝ := S.C₀ * n * p
 
 noncomputable def taylorCoeffTensorDiff (r : Fin S.F.M1) (l : Fin S.F.m) (I : Fin n →₀ ℕ) : N ⊗[EP] N :=
   S.emb (coeff I (S.taylor (S.T (S.F.a r l)))) ⊗ₜ[EP] 1 - 1 ⊗ₜ[EP] S.emb (coeff I (S.taylor (S.T (S.F.a r l))))
 
+omit hp in
 theorem tensorProductMap_taylorCoeffTensorDiff {Ω : Type u} [Field Ω] (ι₁ ι₂ : N →+* Ω) (h : ∀ y ∈ EP, ι₁ y = ι₂ y) (r l I) :
     tensorProductMap EP ι₁ ι₂ h (S.taylorCoeffTensorDiff r l I) =
       ι₁ (S.emb (coeff I (S.taylor (S.T (S.F.a r l))))) - ι₂ (S.emb (coeff I (S.taylor (S.T (S.F.a r l))))) := by
@@ -1126,6 +1140,7 @@ theorem tensorProductMap_taylorCoeffTensorDiff {Ω : Type u} [Field Ω] (ι₁ �
 
 noncomputable def relationCoeffBound : ℝ := 1 + ∑ r, ∑ l, ‖S.T (S.F.a r l)‖
 
+omit hp in
 theorem norm_isometry_dependentCoeffs_le (r l) : ‖S.T (S.F.a r l)‖ ≤ S.relationCoeffBound := by
   have h1 : ‖S.T (S.F.a r l)‖ ≤ ∑ l, ‖S.T (S.F.a r l)‖ :=
     Finset.single_le_sum (f := fun l => ‖S.T (S.F.a r l)‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ l)
@@ -1134,6 +1149,7 @@ theorem norm_isometry_dependentCoeffs_le (r l) : ‖S.T (S.F.a r l)‖ ≤ S.rel
       (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ r)
   unfold relationCoeffBound; linarith
 
+omit hp in
 theorem relationCoeffBound_pos : 0 < S.relationCoeffBound := by
   unfold relationCoeffBound
   have : 0 ≤ ∑ r, ∑ l, ‖S.T (S.F.a r l)‖ :=
@@ -1149,6 +1165,7 @@ theorem apply_taylorCoeffTensorDiff_le_relationCoeffBound {x : N ⊗[EP] N → �
   · rw [TowerConnectedness.apply_neg_of_mem_tensorSpectrum hx, TowerConnectedness.apply_tmul_of_mem_tensorSpectrum hx, norm_one, one_mul, S.hemb]
     exact (S.htay _ _).trans (S.norm_isometry_dependentCoeffs_le r l)
 
+omit hp in
 theorem isUnit_det_frameMatrix : IsUnit S.frameMatrix.det :=
   isUnit_det_of_lowerTriangular S.frameMatrix (fun a => by
       simp only [frameMatrix, Matrix.map_apply]; exact (map_ne_zero S.T).mpr (S.F.diag a).2)
@@ -1441,11 +1458,13 @@ theorem diag_mem_admissibleSet : (fun t => ‖tensorProductMap EP (RingHom.id N)
   · show ‖tensorProductMap EP _ _ _ (taylorConjTensorSwap EP S.emb S.taylor S.frameMatrix a l I)‖ ≤ 1
     rw [tensorProductMap_taylorConjTensorSwap, taylorMatrixQuotientEntry_embedding]; exact key
 
+omit hp in
 theorem taylorConjTensor_zero (a l : Fin S.F.m) :
     taylorConjTensor EP S.emb S.taylor S.frameMatrix a l 0 = ∑ c, S.emb (S.frameMatrix a c) ⊗ₜ[EP] S.emb (S.frameMatrix⁻¹ c l) := by
   unfold taylorConjTensor
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem taylorConjTensorSwap_zero (a l : Fin S.F.m) :
     taylorConjTensorSwap EP S.emb S.taylor S.frameMatrix a l 0 = ∑ c, S.emb (S.frameMatrix⁻¹ c l) ⊗ₜ[EP] S.emb (S.frameMatrix a c) := by
   unfold taylorConjTensorSwap
@@ -1637,6 +1656,7 @@ def ExistsFrameWithinOneOverUnramified : Prop :=
 
 variable {p} [hp : Fact p.Prime]
 
+omit hp in
 theorem exists_norm_eq_forall_pow_root_of_perfectSubfield {E Kb κ : Type u} [NormedField E] [IsUltrametricDist E] [NormedField Kb] [Field κ] (F : FrobeniusFiniteFrame p E κ)
     (T : E →+* Kb) (hT : ∀ x, ‖T x‖ = ‖x‖) (K'' : Subfield Kb) (hP : ∀ x ∈ F.P, T x ∈ K'') :
     ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K'', ‖x‖ = r ∧ ∀ e : ℕ, ∃ y ∈ K'', y ^ p ^ e = x := by

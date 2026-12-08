@@ -80,7 +80,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p]
 variable {Λ K kb Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [CommRing kb] [Field Kb] [Algebra kb Kb]
 
-omit [PerfectRing O p] in
+omit [PerfectRing O p] hp in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.apply_eq_of_quotient_mk_eq (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (τ : D.S →+* O) {s s' : D.S}
     (h : Ideal.Quotient.mk (Ideal.span {(p : D.S)}) s = Ideal.Quotient.mk _ s') : τ s = τ s' := by
   rw [Ideal.Quotient.eq, Ideal.mem_span_singleton] at h
@@ -111,11 +111,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     jτ (∏ i, D.C.coord i ^ D.C.α i) = WittVector.teichmuller p (boundaryMonomialAt D.C τ) := by
   simp only [boundaryMonomialAt, map_prod, map_pow, hT.2]
 
-omit [CharP O p] [PerfectRing O p] in
+omit [CharP O p] [PerfectRing O p] hp in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.apply_prod_pow_exponent_eq_boundaryMonomialAt (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (τ : D.S →+* O) :
     τ (∏ i, D.C.coord i ^ D.C.α i) = boundaryMonomialAt D.C τ := by
   simp only [boundaryMonomialAt, map_prod, map_pow]
 
+omit hp in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.monomial_eq_prod {n : ℕ} {S : Type u} [CommRing S] (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S) : C.monomial = ∏ i, C.coord i ^ C.α i := rfl
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.chartDistance_self {n : ℕ} {S : Type u} [CommRing S] (V : PerfectCompleteValuation p O) (C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S)

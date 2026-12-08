@@ -83,7 +83,7 @@ theorem mem_span_pMonomial_of_mem_adjoin (K : Subfield Ω) {j : ℕ} (s : Fin j 
   have hx' : x ∈ Algebra.adjoin K (Set.range s) := by rw [← h1]; exact hx
   exact (Algebra.adjoin_le (S := monomialSpanSubalgebra K s hs) (by rintro _ ⟨i, rfl⟩; exact mem_span_pMonomial K s i)) hx'
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem pMonomial_cons (x : Ω) {j : ℕ} (s : Fin j → Ω) (I : Fin (j + 1) → Fin p) :
     pMonomial (p := p) (Fin.cons x s : Fin (j + 1) → Ω) I = x ^ (I 0 : ℕ) * pMonomial s (Fin.tail I) := by
   simp [pMonomial, PBasisAndFrobeniusFiniteness.pMonomial, Fin.prod_univ_succ, Fin.tail]
@@ -262,7 +262,7 @@ theorem linearIndependent_of_card_le_of_mem_span (K : Subfield Ω) {ι κ : Type
   rw [linearIndependent_iff_card_eq_finrank_span]
   omega
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem mem_adjoin_of_mem_span_pMonomial (K : Subfield Ω) {j : ℕ} (s : Fin j → Ω) {x : Ω}
     (hx : x ∈ Submodule.span K (Set.range (pMonomial (p := p) s))) : x ∈ IntermediateField.adjoin K (Set.range s) := by
   have : Submodule.span K (Set.range (pMonomial (p := p) s)) ≤
@@ -674,7 +674,7 @@ theorem mem_span_of_inValuationClosure (hΩ : ThickLocalUniformization.IsComplet
 theorem isClosedForValuation_frobeniusImage (hΩ : ThickLocalUniformization.IsCompleteValuation w) (F : Subfield Ω) (hF : IsClosedForValuation w (F : Set Ω)) :
     IsClosedForValuation w (frobeniusImage p F : Set Ω) := isClosedForValuation_map_frobenius w p hΩ F hF
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem mem_span_pMonomial_of_isPBasis (K M : Subfield Ω) (hMK : ∀ x ∈ M, x ^ p ∈ K) {m : ℕ} (t : Fin m → M)
     (ht : PBasisAndFrobeniusFiniteness.IsPBasis p t) : ∀ x ∈ (M : Set Ω), x ∈ Submodule.span K (Set.range (pMonomial (p := p) (fun i => (t i : Ω)))) := by
   intro x hx
@@ -690,7 +690,7 @@ theorem mem_span_pMonomial_of_isPBasis (K M : Subfield Ω) (hMK : ∀ x ∈ M, x
 theorem frobeniusImage_mono {A B : Subfield Ω} (h : A ≤ B) : frobeniusImage p A ≤ frobeniusImage p B := by
   intro x hx; obtain ⟨y, hy, rfl⟩ := mem_frobeniusImage.1 hx; exact pow_mem_frobeniusImage (h hy)
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem pMonomial_mem {F : Subfield Ω} {j : ℕ} (t : Fin j → F) (I : Fin j → Fin p) : pMonomial (p := p) (fun i => (t i : Ω)) I ∈ F :=
   prod_mem fun i _ => pow_mem (t i).2 _
 

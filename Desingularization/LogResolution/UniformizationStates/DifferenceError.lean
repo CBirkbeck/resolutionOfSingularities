@@ -13,7 +13,7 @@ noncomputable def differenceQuotient (f : Desingularization.NonarchimedeanAnalys
 
 noncomputable def differenceError (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := differenceQuotient τ π f - derivation τ π f
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma monomialSubst_X_eq_monomial (I : Fin j →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) I = ((MvPolynomial.monomial I (1 : P) : MvPolynomial (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_coe (fun m => (X m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (MvPolynomial.monomial I (1 : P))

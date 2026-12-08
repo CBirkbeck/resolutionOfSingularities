@@ -6,6 +6,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.SubfieldImag
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem exists_norm_eq_with_pPowRoots {E Kb : Type u} [NormedField E] [NormedField Kb] (F : TriangularFrame p E) (T : E →+* Kb)
     (hT : ∀ x, ‖T x‖ = ‖x‖) (K'' : Subfield Kb) (hP : ∀ x ∈ F.P, T x ∈ K'') :
     ∀ r : ℝ, 0 ≤ r → ∃ x ∈ K'', ‖x‖ = r ∧ ∀ e : ℕ, ∃ y ∈ K'', y ^ p ^ e = x := by

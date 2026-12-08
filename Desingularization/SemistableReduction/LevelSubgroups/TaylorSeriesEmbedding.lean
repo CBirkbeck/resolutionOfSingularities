@@ -36,7 +36,7 @@ lemma supNorm_taylor (a : U.K') : Desingularization.NonarchimedeanAnalysis.supNo
 lemma isIntegral_taylor {a : U.K'} (ha : ‖(a : P)‖ ≤ 1) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (U.taylor a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :=
   fun I => (U.norm_coeff_taylor_le a I).trans ha
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma exists_pow_char_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ p = x) (n : ℕ) :
     ∀ x ∈ P₀, ∃ y ∈ P₀, y ^ (p ^ n) = x := by
   induction n with

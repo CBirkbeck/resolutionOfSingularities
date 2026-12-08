@@ -10,11 +10,12 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} 
 
 noncomputable def toFinsuppExponent (I : Fin j → Fin p) : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit hp in
 @[simp] lemma toFinsuppExponent_apply (I : Fin j → Fin p) (m : Fin j) : toFinsuppExponent I m = (I m : ℕ) := rfl
 
 noncomputable def monomialX (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
-omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] hp in
 lemma monomialX_eq_monomial (I : Fin j → Fin p) : (monomialX I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = monomial (toFinsuppExponent I) 1 := by
   classical
   unfold monomialX

@@ -60,9 +60,11 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
   {p : ℕ} [hp : Fact p.Prime] [CharP P p] (a : Fin j) (π : P)
 
+omit hp in
 lemma translationDifferenceOperator_D_eq (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
     (translationDifferenceOperator (p := p) a π hπ0 hπ).D f = algebraMap P (BoundedSeries j P) π⁻¹ * (translationHom a π hπ f - f) := rfl
 
+omit hp in
 lemma translationDifferenceOperator_T_eq (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (f : BoundedSeries j P) :
     (translationDifferenceOperator (p := p) a π hπ0 hπ).T f = translationHom a π hπ f := rfl
 

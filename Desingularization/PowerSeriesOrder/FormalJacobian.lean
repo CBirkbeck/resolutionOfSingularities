@@ -25,7 +25,7 @@ omit [IsUltrametricDist P] in
 lemma formalPartialDeriv_mul (b : Fin j) (f g : PolydiscSeries j P) : formalPartialDeriv b (f * g) = f * formalPartialDeriv b g + g * formalPartialDeriv b f := by
   rw [formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, formalPartialDeriv_eq_pderiv, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma formalPartialDeriv_pow_char [CharP P p] (b : Fin j) (f : PolydiscSeries j P) : formalPartialDeriv b (f ^ p) = 0 := by
   have : CharP (PolydiscSeries j P) p :=
     charP_of_injective_algebraMap (algebraMap P (PolydiscSeries j P)).injective p

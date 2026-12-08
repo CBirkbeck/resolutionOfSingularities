@@ -44,6 +44,7 @@ omit [IsAlgClosed P] [IsUltrametricDist Q] in
 lemma frobeniusRootRingHom_boundedSubst_boundedX (m : Fin n) : frobeniusRootRingHom hO hc e hroot ξ (boundedSubst hO hc (boundedX hO m)) = ξ (boundedX hO m) :=
   frobeniusRootRingHom_of_eq_subst hO hc e hroot ξ _ _ rfl
 
+omit [IsUltrametricDist Q] in
 include hc in
 omit [IsAlgClosed P] in
 lemma frobeniusRootRingHom_mem_spanSet (N : Subfield Q) (hξN : ∀ f, ξ f ∈ N) {d : ℕ} (bas : Fin d → O)

@@ -108,7 +108,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Complet
   [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
   {ρ : ℝ} {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
 
-omit [CompleteSpace P] [CharP P p] [PerfectRing P p] in
+omit [CompleteSpace P] [CharP P p] [PerfectRing P p] hp in
 lemma isIntegral_unitMonomial (I : Fin j → Fin p) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (unitMonomial G I : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   classical
   simp only [unitMonomial, SubmonoidClass.coe_finsetProd, SubmonoidClass.coe_pow, G.u_eq]

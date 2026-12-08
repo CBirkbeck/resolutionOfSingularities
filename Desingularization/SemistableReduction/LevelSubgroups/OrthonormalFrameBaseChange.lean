@@ -57,7 +57,7 @@ lemma supNorm_sum_comp_mul_le_one {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (
       · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_zero]; exact zero_le_one
   rw [h2, h3] at h1; linarith
 
-omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] [Algebra k Q] [Infinite (IsLocalRing.ResidueField ↥(PolydiscSeriesComposition.ringOfIntegers P))] [IsUltrametricDist P] [CompleteSpace P] in
 lemma extendedCombination_one_sub_mul_eq_zero {r r' : ℕ} {h : Fin r → S.M} {A : Matrix (Fin r') (Fin r) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
     {B : Matrix (Fin r) (Fin r') (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} (hid : ∀ l, S.Φ (h l) = ∑ a, extendVars hj (B l a) * ∑ l', extendVars hj (A a l') * S.Φ (h l'))
     (k0 : Fin r) :

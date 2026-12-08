@@ -672,7 +672,7 @@ theorem valuation_le_one_of_isTriviallyValued {κ'' : Subfield Ω} (ht : IsTrivi
   · rw [h, map_zero]; exact zero_le
   · exact (ht b h).le
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem nonempty_ringEquiv_ground {κ : Subfield Ω} {n : ℕ} {τ : Fin n → Ω} (d : RegularLocalChartData p w κ τ)
     (hκ1 : ∀ c : κ, (c : Ω) ≠ 0 → w (c : Ω) = 1) : Nonempty (κ ≃+* d.κ'') := by
   have hle1 : ∀ c : κ, w (c : Ω) ≤ 1 := fun c => by

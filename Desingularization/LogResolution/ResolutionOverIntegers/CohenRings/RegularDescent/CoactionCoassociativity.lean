@@ -23,7 +23,7 @@ def comultiplication (M : ℕ) : QuotientPowGroupAlgebra C G M →+* IteratedGro
       ((algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M) : QuotientPowGroupAlgebra C G M →+* IteratedGroupAlgebra C G M).toMonoidHom.comp (AddMonoidAlgebra.of (QuotientPow C M) G)))
     (fun _ _ => Commute.all _ _)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem comultiplication_single (M : ℕ) (l : G) (b : QuotientPow C M) :
     comultiplication C G M (single l b) = single l (single l b) := by
   simp [comultiplication, AddMonoidAlgebra.coe_algebraMap, single_mul_single]
@@ -41,7 +41,7 @@ theorem coeff_comultiplication (M : ℕ) (f : QuotientPowGroupAlgebra C G M) (l 
 variable (C G) in
 def definingIdealIterated (M : ℕ) : Ideal (IteratedGroupAlgebra C G M) := (definingIdeal C M).map (algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M))
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem algebraMap_iteratedGroupAlgebra_comp (M : ℕ) : (algebraMap (QuotientPowGroupAlgebra C G M) (IteratedGroupAlgebra C G M)).comp (algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M)) =
     algebraMap (QuotientPow C M) (IteratedGroupAlgebra C G M) := by
   ext b; simp [AddMonoidAlgebra.coe_algebraMap]
@@ -76,7 +76,7 @@ theorem mapRingHom_quotientCoaction_mem_definingIdealIterated (M : ℕ) {x : Quo
     exact Ideal.map_mono (map_definingIdeal_quotientCoaction_le H M)
   exact h1 (Ideal.mem_map_of_mem _ hx)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem comultiplication_mem_definingIdealIterated (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) : comultiplication C G M x ∈ definingIdealIterated C G M := by
   have h1 : (definingIdealGroupAlgebra C G M).map (comultiplication C G M) ≤ definingIdealIterated C G M := by
     rw [definingIdealGroupAlgebra, Ideal.map_map]

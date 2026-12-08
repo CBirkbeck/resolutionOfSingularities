@@ -227,6 +227,7 @@ def evalUpdateEquiv (a : α) : (α → Fin p) × Fin p ≃ Fin p × (α → Fin 
     rcases y with ⟨e, I⟩
     simp [Function.update_idem, Function.update_eq_self]
 
+omit hp in
 theorem sum_sum_update_eq_sum_sum {R : Type*} [AddCommMonoid R] (a : α) (F : Fin p → (α → Fin p) → R) :
     ∑ J : α → Fin p, ∑ d : Fin p, F (J a) (Function.update J a d) = ∑ e : Fin p, ∑ I : α → Fin p, F e I := by
   rw [← Fintype.sum_prod_type', ← Fintype.sum_prod_type']

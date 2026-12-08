@@ -484,7 +484,7 @@ omit [IsUltrametricDist NT] in
 lemma norm_sectionValue (hπ : ∀ a, ‖((π a : NTˣ) : NT)‖ = Real.exp (Multiplicative.toAdd a)) (γ : ℝ) :
     ‖sectionValue π γ‖ = Real.exp γ := by simp [sectionValue, hπ]
 
-omit [Fact (Nat.Prime p)] [CharP NT p] in
+omit [Fact (Nat.Prime p)] [CharP NT p] [IsUltrametricDist NT] in
 lemma monomial_normalizedCoord (I : Fin n → Fin p) : monomial p (normalizedCoord π t) I = monomial p (fun a => (t a : NT)) I * sectionValue π (-logNormMonomial p t I) := by
   unfold monomial normalizedCoord
   simp only [div_pow, Finset.prod_div_distrib]

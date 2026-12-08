@@ -63,7 +63,7 @@ lemma normalizedHasseDerivPrimePow_mul (M : ℕ) (κ : P) (hT : IsTaylorExpansio
   rw [normalizedHasseDerivPrimePow_apply, normalizedHasseDerivPrimePow_apply, normalizedHasseDerivPrimePow_apply, hasseDerivAlong_mul_of_isKilledByHasseDerivatives hT.1 i _ (pow_pos hp.pos M) hx.2 hy.2, smul_add,
     smul_mul_assoc, mul_smul_comm]
 
-omit [Fact (Nat.Prime p)] [CharP P p] [Infinite P] in
+omit [Fact (Nat.Prime p)] [CharP P p] [Infinite P] [IsUltrametricDist P] in
 lemma iterate_normalizedHasseDerivPrimePow (M : ℕ) (κ : P) (_ : IsTaylorExpansionInCoords β T) (_ : ∀ T', IsTaylorExpansionInCoords β T' → T' = T) (k : ℕ)
     (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (normalizedHasseDerivPrimePow T i p M κ)^[k] x = κ⁻¹ ^ k • (hasseDerivAlong T i (p ^ M))^[k] x := by
   induction k generalizing x with

@@ -15,7 +15,7 @@ theorem pow_mem_primeToPRootsOfTerms (hx : Desingularization.MultiplicativelyInd
   | zero => rw [pow_zero]; exact one_mem_primeToPRootsOfTerms
   | succ n ih => rw [pow_succ]; exact mul_mem_primeToPRootsOfTerms hpf.out hx.1 ih ht
 
-omit [CharP k p] in
+omit [CharP k p] hpf in
 theorem isIntegral_of_mem_primeToPRootsOfTerms {F : IntermediateField k Ω} (hκF : κ₀ ≤ F) (hxF : ∀ i, x i ∈ F) {t : Ω}
     (ht : t ∈ primeToPRootsOfTerms κ₀ p x) : IsIntegral F t := by
   obtain ⟨N, hN, c, hc, _, a, h⟩ := ht

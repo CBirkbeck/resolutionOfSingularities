@@ -63,7 +63,7 @@ lemma wordProduct_zero {m : ℕ} {β : Fin m → Fin N → κ} (hA : ∀ j, IsAd
     rw [wordProduct_succ, Pi.zero_apply, (hA 0).map_zero, one_mul]
     exact ih (β := Fin.tail β) fun j => hA j.succ
 
-omit [IsAlgClosed κ] in
+omit [IsAlgClosed κ] [Field κ] in
 lemma commute_wordProduct {m : ℕ} {β : Fin m → Fin N → κ} {z : Fin m → κ} {x : G}
     (hc : ∀ j, Commute x (h (β j) (z j))) : Commute x (wordProduct h β z) := by
   induction m with

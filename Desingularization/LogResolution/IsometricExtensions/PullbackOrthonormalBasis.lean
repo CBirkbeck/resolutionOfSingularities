@@ -8,7 +8,7 @@ namespace Desingularization.LogResolution.FiberSystems.ArtinSchreierTower
 section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isAdmissibleSubst_of_isAutFixingOrigin {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : IsAutFixingOrigin v) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 v :=
   isAdmissibleSubst_zero_iff.2 fun m => ⟨(hv.1.1 m).1, hv.2 m⟩
 

@@ -27,6 +27,7 @@ variable [Fintype σ] (φ : E →+* R) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (u 
   (T : E →+* MvPowerSeries σ E) (hT : IsTaylorMap u T) (z : σ → R) (c : ℝ) (hc0 : 0 ≤ c) (hc : c < 1)
   (hz : ∀ m, ‖z m‖ ≤ c)
 
+omit [IsUltrametricDist R] in
 include hφ hT hc0 hz in
 omit [DecidableEq σ] [Fintype σ] in
 lemma norm_evalTerm_le (x : E) (I : σ →₀ ℕ) : ‖evalTerm φ T z x I‖ ≤ ‖x‖ * c ^ I.degree := by
@@ -59,7 +60,7 @@ lemma summable_evalTerm_mul_evalTerm (x y : E) :
             (norm_nonneg _) (by positivity)
       _ = ‖x‖ * ‖y‖ * (c ^ kl.1.degree * c ^ kl.2.degree) := by ring
 
-omit [Fintype σ] [CompleteSpace R] in
+omit [Fintype σ] [CompleteSpace R] [IsUltrametricDist R] in
 lemma evalTerm_mul (x y : E) (I : σ →₀ ℕ) : evalTerm φ T z (x * y) I =
     ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal I, evalTerm φ T z x kl.1 * evalTerm φ T z y kl.2 := by
   simp only [evalTerm, map_mul, coeff_mul, map_sum, Finset.sum_mul]

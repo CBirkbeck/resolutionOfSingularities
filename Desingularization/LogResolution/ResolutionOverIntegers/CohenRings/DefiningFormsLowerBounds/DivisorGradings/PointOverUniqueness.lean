@@ -19,7 +19,7 @@ omit [IsLocalRing Λ] in
 theorem point_ext {L : Type u} [Field L] [Algebra Λ L] {w w' : LocalSeminorm Λ L} (hR : w.R = w'.R) (hv : w.v = w'.v) : w = w' := by
   cases w; cases w'; cases hR; cases hv; rfl
 
-omit [IsLocalRing Λ] in
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem image_genericPoint_eq_top (e : ClosedEmbedding F FY) : imageSubalgebra e e.η = ⊤ := by
   rw [eq_top_iff]; intro y _
   obtain ⟨x, rfl⟩ := e.surj y
@@ -36,6 +36,7 @@ theorem image_injOn (hB : Desingularization.LogResolution.ExistenceOfResolution.
   have c2 := (liftSeminorm_isCentredAt_iff e le_rfl hl himg h2 (isLocalSubalgebra_of_mem FY.var hRY2)).2 (h ▸ cu)
   exact eq_of_isCentredAt FY.var hRY1 hRY2 c1 c2
 
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 open Classical in
 omit [IsLocalRing Λ] in
 theorem eq_liftPoint (e : ClosedEmbedding F FY) {wY : LocalSeminorm Λ KY} {w : LocalSeminorm Λ K} (hov : e.PointOver wY w) (hX : wY.R ∈ FY.X) :

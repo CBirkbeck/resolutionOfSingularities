@@ -226,10 +226,11 @@ theorem exists_eq_sum_monomial_mul_pow_of_mem_span (F : Subfield Ω) {n : ℕ} (
   rw [← hc]; refine Finset.sum_congr rfl fun J _ => ?_
   rw [subfield_smul_eq_mul, hap J, mul_comm]
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem pIndependentWithin_mono {S T : Set Ω} (hTS : T ⊆ S) {n : ℕ} {t : Fin n → Ω} (h : PIndependentWithin p S t) : PIndependentWithin p T t :=
   fun a ha hs => h a (fun I => hTS (ha I)) hs
 
+omit hp in
 theorem card_fin_fun_fin_eq_pow (n : ℕ) : Fintype.card (Fin n → Fin p) = p ^ n := by simp
 
 end

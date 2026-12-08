@@ -15,7 +15,7 @@ omit [IsUltrametricDist Q] [CompleteSpace Q] in
 lemma isAdmissibleSubst_of_isAdmissibleSubst_zero {ρ : ℝ} (hρ0 : 0 ≤ ρ) {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ V :=
   fun m => ⟨(h m).1, (h m).2.trans hρ0⟩
 
-omit [CompleteSpace Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma comp_eq_subst_of_isAdmissibleSubst_zero {V : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q} (h : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 V) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp V f = subst V f :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (constantCoeff_eq_zero_of_isAdmissibleSubst_zero h) f
 

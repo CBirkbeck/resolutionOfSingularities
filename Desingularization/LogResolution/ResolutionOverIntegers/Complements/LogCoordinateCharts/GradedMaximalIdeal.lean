@@ -45,7 +45,7 @@ end
 section
 variable {k K : Type u} [CommRing k] [IsNoetherianRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem maximalIdeal_eq_span_singleton {R : Subalgebra k K} [IsLocalRing R] {f : K} (hf : f ∈ R) (hmax : nonUnitsIn R = spanIn R {f}) :
     maximalIdeal R = Ideal.span {(⟨f, hf⟩ : R)} := by
   ext y

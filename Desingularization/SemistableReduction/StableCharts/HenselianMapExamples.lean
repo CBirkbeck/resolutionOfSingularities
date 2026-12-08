@@ -10,7 +10,7 @@ variable {K : Type u} [Field K] (v : Valuation K ℝ≥0)
 variable {F : Type u} [NormedField F] [IsUltrametricDist F] [CompleteSpace F] [IsAlgClosed F]
 variable {B B₀ : Type u} [CommRing B] [CommRing B₀]
 
-omit [CompleteSpace F] [IsAlgClosed F] in
+omit [CompleteSpace F] [IsAlgClosed F] [IsUltrametricDist F] in
 theorem isHenselianMap_evalPoint {R : Subring K} (hR : R ≤ v.integer) {J : Ideal B} {κ : B₀ →+* B}
     {Pt : (B →+* F) → (R →+* F)} (hPt : IsHenselianMap J (HenselianExtensionMap.idealValuationLtOne v R hR) κ (RingHom.id R) Pt)
     {e : ℕ} (p : (B →+* F) → Fin e → F) (p₀ : Fin e → B) (hp : ∀ i, Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue J (fun π => p π i) (p₀ i)) :

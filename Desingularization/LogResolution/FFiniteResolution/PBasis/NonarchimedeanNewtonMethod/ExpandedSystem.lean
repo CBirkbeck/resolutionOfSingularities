@@ -48,7 +48,7 @@ theorem pderiv_systemRightSide [CharP E p] (n : ℕ) (j k : γ ⊕ β) : pderiv 
   rw [Derivation.leibniz, Derivation.leibniz_pow, pderiv_C, smul_zero, add_zero, nsmul_eq_mul, hp0, zero_mul,
     smul_zero]
 
-omit [Fintype γ] [DecidableEq γ] in
+omit [Fintype γ] [DecidableEq γ] [DecidableEq α] [DecidableEq β] in
 theorem aeval_systemRightSide_mem (S : Subring E) (hT : ∀ I, (T I : E) ∈ S) (h1 : ∀ c, (alK c : E) ∈ S)
     (h0 : ∀ i, (c0 i : E) ∈ S) {V : γ ⊕ β → E} (hV : ∀ l, V l ∈ S) (n : ℕ) (j : γ ⊕ β) :
     aeval V (systemRightSide p K0 eI ex c0 alK P T n j) ∈ S := by

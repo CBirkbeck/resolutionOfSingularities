@@ -107,7 +107,7 @@ lemma subst_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscS
   | zero => simp [hB.subst_one]
   | succ n ih => rw [pow_succ, hB.subst_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hf n) hf, ih, pow_succ]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma constantCoeff_subst (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (subst w f) = constantCoeff f := by
   rw [hB.subst_eq_comp, Desingularization.LogResolution.ArtinSchreierFlows.BaseChangeConjugation.constantCoeff_comp]
   simp only [(hB.w0 _).2]

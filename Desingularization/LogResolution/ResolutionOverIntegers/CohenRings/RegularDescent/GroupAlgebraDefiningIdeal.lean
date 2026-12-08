@@ -26,16 +26,20 @@ abbrev QuotientDefiningMonomialPow (M : ℕ) : Type u :=
   (S ⧸ Ideal.span {C.definingEquation p}) ⧸ Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) (C.monomial ^ M)}
 def toQuotientMonomialPow (M : ℕ) : R →+* QuotientDefiningMonomialPow C M := (Ideal.Quotient.mk _).comp E.ι
 
+omit hp in
 theorem monomial_mem_completionIdeal : C.monomial ∈ C.completionIdeal := Ideal.subset_span (by simp)
+omit hp in
 theorem natCast_mem_completionIdeal : (p : S) ∈ C.completionIdeal := Ideal.subset_span (by simp)
 theorem definingEquation_mem_completionIdeal : C.definingEquation p ∈ C.completionIdeal := by
   unfold StrictLogChart.definingEquation
   exact sub_mem (natCast_mem_completionIdeal C) (Ideal.mul_mem_right _ _ (monomial_mem_completionIdeal C))
 
+omit hp in
 theorem completionIdeal_fg : C.completionIdeal.FG := by
   classical
   exact ⟨{(p : S), C.monomial}, by simp [StrictLogChart.completionIdeal]⟩
 
+omit hp in
 theorem chartIdeal_pow_eq_bot (M : ℕ) : chartIdeal C M ^ M = ⊥ := by
   rw [chartIdeal, ← Ideal.map_pow, Ideal.map_quotient_self]
 
@@ -57,15 +61,17 @@ theorem definingIdealGroupAlgebra_le_chartIdealGroupAlgebra (M : ℕ) : defining
 theorem mk_monomial_pow_eq_zero (M : ℕ) : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.monomial ^ M) = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.pow_mem_pow (monomial_mem_completionIdeal C) M)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem algebraMap_mem_definingIdealGroupAlgebra {M : ℕ} {b : QuotientPow C M} (hb : b ∈ definingIdeal C M) : algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) b ∈ definingIdealGroupAlgebra C G M :=
   Ideal.mem_map_of_mem _ hb
 
+omit hp in
 theorem mk_definingEquation_mul_mem_definingIdeal (M : ℕ) (s : S) : Ideal.Quotient.mk (C.completionIdeal ^ M) (C.definingEquation p * s) ∈ definingIdeal C M :=
   Ideal.mem_map_of_mem _ (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
 
 variable {C}
 
+omit hp in
 theorem toQuotientMonomialPow_surjective (M : ℕ) : Function.Surjective (toQuotientMonomialPow C E M) := by
   intro q
   obtain ⟨q, rfl⟩ := Ideal.Quotient.mk_surjective q
@@ -76,6 +82,7 @@ theorem toQuotientMonomialPow_surjective (M : ℕ) : Function.Surjective (toQuot
   rw [Ideal.Quotient.eq, ← neg_sub, Ideal.neg_mem_iff, hr, map_mul]
   exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)
 
+omit hp in
 theorem mem_pow_of_toQuotientMonomialPow_eq_zero (M : ℕ) {r : R} (hr : toQuotientMonomialPow C E M r = 0) : r ∈ πI ^ M := by
   simp only [toQuotientMonomialPow, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem] at hr
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.1 hr
@@ -83,6 +90,7 @@ theorem mem_pow_of_toQuotientMonomialPow_eq_zero (M : ℕ) {r : R} (hr : toQuoti
   refine (E.modπ M).2 r ⟨y, ?_⟩
   rw [← ha, map_mul, mul_comm]
 
+omit hp in
 theorem toQuotientMonomialPow_pow_eq_zero (M : ℕ) {h : R} (hh : h ∈ πI) : toQuotientMonomialPow C E M (h ^ M) = 0 := by
   have h1 : E.ι h ∈ Ideal.span {Ideal.Quotient.mk (Ideal.span {C.definingEquation p}) C.monomial} := by
     rw [← E.hπ]; exact Ideal.mem_map_of_mem _ hh

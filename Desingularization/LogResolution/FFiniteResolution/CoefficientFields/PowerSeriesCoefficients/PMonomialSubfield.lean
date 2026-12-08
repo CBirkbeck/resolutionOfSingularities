@@ -26,7 +26,7 @@ namespace PMonomialSubfield
 
 variable {p} {K : Type u} [Field K] [CharP K p]
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem pMonomial_cons {n : ℕ} (g : K) (t : Fin n → K) (j : Fin p) (J : Fin n → Fin p) :
     pMonomial p (Fin.cons g t : Fin (n + 1) → K) (Fin.cons j J) = g ^ (j : ℕ) * pMonomial p t J := by
   simp [pMonomial, Fin.prod_univ_succ]
@@ -159,19 +159,20 @@ theorem exists_isPBasis_last_eq_of_not_mem_frobeniusFieldRange {ι : Type} [Fint
   exact Nat.findGreatest_is_greatest (Nat.lt_succ_self _) hle
     ⟨_, h1, by rw [← Fin.succ_last, Fin.cons_succ]; exact hsa⟩
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem valuation_sum_mul_le (v : Valuation K ℝ≥0) {δ M : ℝ≥0} (hδ : 0 < δ) (x : Fin p → K) (hx : ∀ k, v (x k) * δ ≤ M) :
     v (∑ k, x k) * δ ≤ M := by
   have : v (∑ k, x k) ≤ M / δ := Valuation.map_sum_le v (fun k _ => (le_div_iff₀ hδ).2 (hx k))
   exact (le_div_iff₀ hδ).1 this
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem derivation_sum_mul_pow (D : Derivation ℤ K K) (c : Fin p → K) (y : K) :
     D (∑ k : Fin p, c k * y ^ (k : ℕ)) =
       ∑ k : Fin p, (y ^ (k : ℕ) * D (c k) + c k * (((k : ℕ) : K) * y ^ ((k : ℕ) - 1) * D y)) := by
   rw [map_sum]; refine Finset.sum_congr rfl fun k _ => ?_
   simp only [Derivation.leibniz, Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul]; ring
 
+omit hp in
 theorem derivation_pow_char_eq_zero (D : Derivation ℤ K K) (y : K) : D (y ^ p) = 0 := by
   rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero, zero_smul]
 

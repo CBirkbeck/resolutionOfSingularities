@@ -88,7 +88,7 @@ lemma prodExpFamily_add (h : IsAdaptedFiltration p L K ι b) (t t' : (Σ k, ι k
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [truncatedExp_mul_truncatedExp p _ (h.pz _ _), Pi.add_apply, map_add]
 
-omit [Algebra κ B] [IsScalarTower κ B R] in
+omit [Algebra κ B] [IsScalarTower κ B R] [CharP κ p] in
 lemma prodExpFamily_zero : prodExpFamily p κ b (0 : (Σ k, ι k) → B) = 1 := by
   unfold prodExpFamily; simp [truncatedExp_zero]
 

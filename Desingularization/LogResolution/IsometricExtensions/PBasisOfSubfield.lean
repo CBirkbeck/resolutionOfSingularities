@@ -8,6 +8,7 @@ namespace Desingularization.LogResolution.FiberSystems.PBasisOfSubfield
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasis_map_ringEquiv {R S : Type*} [CommRing R] [CommRing S] (e : R ≃+* S) {ι : Type} [Fintype ι]
     [DecidableEq ι] {t : ι → R} (h : IsPBasis p t) : IsPBasis p (fun i => e (t i)) := by
   have hmon : ∀ I, pMonomial p (fun i => e (t i)) I = e (pMonomial p t I) := fun I => by

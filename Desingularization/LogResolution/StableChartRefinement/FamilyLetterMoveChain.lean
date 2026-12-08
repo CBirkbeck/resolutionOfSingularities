@@ -41,7 +41,7 @@ theorem norm_apply_eq_of_norm_sub_lt {L : IntermediateField k Ω} {P Q : L →�
   have hsg : Desingularization.AbsorbingWords.SameGraded P Q := h
   intro x; rw [hsg.norm_eq, hP]
 
-omit [IsAlgClosed Ω] in
+omit [IsAlgClosed Ω] [CompleteSpace Ω] in
 theorem familyMove_letterMove_chain_eq (X : ChartTower p K a FF ℓA) (t : Fin n) (P0 : centerSubalgebraSupAdjoin X.C₁ a →ₐ[k] Ω) (hP6 : P0 ∈ X.Lev 6)
     (s z : Fin X.e → Ω) (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) (hz : ∀ i, ‖z i‖₊ ≤ X.ρ) :
     X.mφ true t (X.mΘ true z (X.mΘ false z (X.mφ false t (X.mΘ true s (X.mφ true t P0))))) =

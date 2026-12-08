@@ -65,7 +65,7 @@ lemma constantCoeff_subst {w : Fin j → Desingularization.NonarchimedeanAnalysi
   have : (fun m => constantCoeff (w m)) = 0 := funext fun m => (hw m).2
   rw [this, eval_zero]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma mapPoint_zero {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) :
     mapPoint w 0 = 0 := by
   rw [Desingularization.SemistableReduction.UniversalPolydiscs.InvariantDisplacement.mapPoint_zero]

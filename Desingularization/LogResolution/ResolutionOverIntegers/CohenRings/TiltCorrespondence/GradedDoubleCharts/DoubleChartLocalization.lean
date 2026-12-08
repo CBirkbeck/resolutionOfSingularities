@@ -28,6 +28,7 @@ structure IsDoubleChartLocalization (D D' : Desingularization.LogResolution.Exis
   e1 : ∀ (x : D.R) (xb : D.Rb) (x' : D'.R) (xb' : D'.Rb), (x' : K) = x → (xb' : Kb) = xb →
     D.e1 x = Ideal.Quotient.mk _ xb → D'.e1 x' = Ideal.Quotient.mk _ xb'
 
+omit hp in
 theorem completionIdeal_eq_span_definingEquation_monomial {n : ℕ} {S : Type u} [CommRing S] (C : StrictLogChart p n S) : C.completionIdeal = Ideal.span {C.definingEquation p, C.monomial} := by
   have h1 : C.monomial ∈ Ideal.span {C.definingEquation p, C.monomial} := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   have h2 : C.monomial ∈ C.completionIdeal := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
@@ -125,9 +126,11 @@ theorem exists_isDoubleChartLocalization (D : Desingularization.LogResolution.Ex
 namespace IsDoubleChartLocalization
 variable {D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {θ : D.S →+* D'.S} {h : D.S} {g : D.R} {gb : D.Rb}
 
+omit hp in
 theorem affineRing_le (L : IsDoubleChartLocalization D D' θ h g gb) : D.R ≤ D'.R := by
   rw [L.hR]; exact fun _ hx => TiltIntegrality.mem_adjoinInverse_of_mem _ _ hx
 
+omit hp in
 theorem tiltAffineRing_le (L : IsDoubleChartLocalization D D' θ h g gb) : D.Rb ≤ D'.Rb := by
   rw [L.hRb]; exact fun _ hx => TiltIntegrality.mem_adjoinInverse_of_mem _ _ hx
 

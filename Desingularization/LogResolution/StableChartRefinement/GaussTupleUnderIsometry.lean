@@ -92,6 +92,7 @@ theorem exists_algHom_centerSubalgebraAdjoin_of_isometric (C : ValuationChart (n
     rw [hf, norm_div, h1', div_one] at hlt
     exact hlt
 
+omit [IsUltrametricDist Ω] in
 theorem exists_common_denominator {A : Type u} [CommRing A] (ev : A →+* Ω) (F : Set Ω)
     (hfr : ∀ f ∈ F, ∃ g h, ev h ≠ 0 ∧ f = ev g / ev h) {ι : Type*} (S : Finset ι) (c : ι → Ω)
     (hc : ∀ i ∈ S, c i ∈ F) : ∃ h, ev h ≠ 0 ∧ ∀ i ∈ S, ∃ g, c i * ev h = ev g := by

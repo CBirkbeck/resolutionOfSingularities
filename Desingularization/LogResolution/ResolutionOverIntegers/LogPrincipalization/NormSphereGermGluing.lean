@@ -22,6 +22,7 @@ theorem mem_grading_piece_zero (F : EquivariantBoundaryVariety Λ K 0) (x : K) :
   rw [Subsingleton.elim (0 + -0 : Fin 0 → ℤ) 0] at hm
   rwa [div_eq_mul_inv]
 
+omit [FaithfulSMul Λ K] in
 theorem isAdmissibleIdeal_of_isCosupportedIn (F : EquivariantBoundaryVariety Λ K 0) {J : IdealSheaf Λ K} (hJ : IsCoherentIdeal F.X J) (hc : IsCosupportedIn F.X J F.π) :
     F.IsAdmissibleIdeal F.X J := by
   refine ⟨hJ, fun A hA _ hAX => ?_, fun R hR => ?_⟩

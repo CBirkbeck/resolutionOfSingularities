@@ -66,6 +66,7 @@ end
 section
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem orthogonalPBasis_sum_elim_empty {S : Type u} [NormedField S] {n : ℕ} (w : Fin n → S) (hw : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p w) :
     Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim w (Fin.elim0 : Fin 0 → S)) := by
   have := SubfieldImageRadius.orthoPBasis_comp_equiv (Equiv.sumEmpty (Fin n) (Fin 0)) w hw

@@ -106,7 +106,7 @@ lemma summable_coeff_mul_monomialEval {a : σ → P} (ha : ∀ m, ‖a m‖ < 1)
   obtain ⟨ρ, hρ0, hρ1, hρ⟩ := exists_lt_one_forall_norm_le ha
   exact summable_of_norm_le_geometric hρ0 hρ1 (norm_coeff_mul_monomialEval_le hρ0 hρ hf)
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [LinearOrder σ] [Finite σ] in
 lemma norm_evalTsum_le_supNorm {a : σ → P} (ha : ∀ m, ‖a m‖ ≤ 1) (f : MvPowerSeries σ P) (hf : HasBoundedCoeffs f) :
     ‖evalTsum a f‖ ≤ supNorm f :=
   norm_tsum_le_of_forall_norm_le (supNorm_nonneg _) fun I => by

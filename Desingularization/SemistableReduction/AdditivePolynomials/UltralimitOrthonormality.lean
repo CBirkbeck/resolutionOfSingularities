@@ -84,6 +84,7 @@ variable {H : ℕ → Type u} [∀ n, NormedField (H n)] [∀ n, IsUltrametricDi
   {t : ℕ → ℝ} {U : Ultrafilter ℕ} {K : Type u} [NormedField K] [IsUltrametricDist K]
   {Rg : Subring (∀ n, H n)} {π : Rg →+* K} (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 lemma exists_mem_pow_pow_eq_of_exists_pow_eq {E : Type u} [Field E] (P : Subfield E) (perf : ∀ x ∈ P, ∃ y ∈ P, y ^ p = x) :
     ∀ (e : ℕ) (x : E), x ∈ P → ∃ y ∈ P, y ^ p ^ e = x := by
   intro e

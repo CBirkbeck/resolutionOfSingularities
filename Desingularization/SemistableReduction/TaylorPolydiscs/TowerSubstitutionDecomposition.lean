@@ -26,7 +26,7 @@ def trivialDecomposition (β : Fin j → G.O) (hβ : Desingularization.Nonarchim
   hpd := hβ
   eq := fun m => by rw [coe_coordinate_eq_X, subst_X]
 
-omit [Desingularization.PerfectBaseField k] [CharP k p] in
+omit [Desingularization.PerfectBaseField k] [CharP k p] [IsUltrametricDist P] in
 lemma jacobianAtOrigin_trivialDecomposition_towerMap (β : Fin j → G.O) (hβ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsHomogeneousPolydisc k p G β) :
     jacobianAtOrigin (fun m => ((trivialDecomposition G β hβ).w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1 := by
   show jacobianAtOrigin (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = 1

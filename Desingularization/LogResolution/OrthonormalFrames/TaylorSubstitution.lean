@@ -83,6 +83,7 @@ lemma LowDegreeCoeffsVanish.map_substHom {B : Fin j → Desingularization.Nonarc
   rw [coeff_map, substHom_apply]
   exact hasOrderAtLeast_subst hB0 (hasOrderAtLeast_coeff_of_lowDegreeCoeffsVanish hF h) J (by omega)
 
+omit [IsUltrametricDist P] in
 lemma LowDegreeCoeffsVanish.subst {D : Fin j → IteratedSeries j P} (hD0 : ∀ a, constantCoeff (D a) = 0) {n : ℕ} {G : IteratedSeries j P}
     (hG : LowDegreeCoeffsVanish n G) : LowDegreeCoeffsVanish n (MvPowerSeries.subst D G) := by
   intro I J h

@@ -19,13 +19,13 @@ lemma powIndependent_of_isEmpty (A : Set R) : PowIndependent p (Fin.elim0 : Fin 
   rw [hu I]
   exact pow_eq_zero_iff hp.out.ne_zero |>.1 h
 
-omit [IsDomain R] [CharP R p] in
+omit [IsDomain R] [CharP R p] hp in
 lemma monomialProd_cons {s : ℕ} (g : R) (w : Fin s → R) (j : Fin p) (J : Fin s → Fin p) :
     monomialProd (Fin.cons g w : Fin (s + 1) → R) (Fin.cons j J : Fin (s + 1) → Fin p) =
       g ^ (j : ℕ) * monomialProd w J := by
   simp [monomialProd, Fin.prod_univ_succ]
 
-omit [IsDomain R] [CharP R p] in
+omit [IsDomain R] [CharP R p] hp in
 lemma sum_eq_sum_sum_cons {s : ℕ} (f : (Fin (s + 1) → Fin p) → R) :
     ∑ I, f I = ∑ j : Fin p, ∑ J : Fin s → Fin p, f (Fin.cons j J) := by
   rw [← Fintype.sum_prod_type']

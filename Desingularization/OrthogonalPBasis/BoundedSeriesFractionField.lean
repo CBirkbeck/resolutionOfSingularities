@@ -109,7 +109,7 @@ lemma boundedSeriesToNormedFractionField_ne_zero {b : boundedSeriesSubring n Ω}
   rw [h, norm_zero] at this
   exact hb (Subtype.ext (eq_zero_of_supNorm_eq_zero b.2 this.symm))
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 lemma coe_sum_boundedSeriesMonomial_mul_pow (c : (Fin n → Fin p) → boundedSeriesSubring n Ω) :
     ((∑ R, boundedSeriesMonomial R * c R ^ p : boundedSeriesSubring n Ω) : MvPowerSeries (Fin n) Ω) =
       ∑ R, monomial (finsuppOfResidues R) 1 * (c R : MvPowerSeries (Fin n) Ω) ^ p := by

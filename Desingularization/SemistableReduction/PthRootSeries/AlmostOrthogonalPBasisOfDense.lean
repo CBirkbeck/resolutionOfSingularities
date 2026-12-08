@@ -12,6 +12,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {p : ℕ} [hp : Fact
 
 def targetMonomial (w : σ → Q) (I : σ → Fin p) : Q := ∏ m, w m ^ (I m : ℕ)
 
+omit [IsUltrametricDist Q] in
 lemma exists_common_denominator (R : Subring Q) {ι : Type} [Fintype ι] [DecidableEq ι] (a : ι → Q)
     (h : ∀ i, ∃ r ∈ R, ∃ s ∈ R, a i = r / s) : ∃ t ∈ R, t ≠ 0 ∧ ∀ i, a i * t ∈ R := by
   classical

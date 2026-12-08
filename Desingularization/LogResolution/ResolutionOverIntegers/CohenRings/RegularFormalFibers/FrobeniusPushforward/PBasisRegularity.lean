@@ -29,6 +29,7 @@ theorem isRegularLocalRing_of_isPBasis_span_eq_maximalIdeal {R : Type u} [CommRi
   have hge : (d : WithBot ℕ∞) ≤ ringKrullDim R := Order.LTSeries.length_le_krullDim l
   exact IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (hle.trans hge)
 
+omit hp in
 theorem isResiduePSpanning_of_isPBasis_residue {R : Type u} [CommRing R] [IsLocalRing R] {m : ℕ} (W : Fin m → R) (hW : IsPBasis p (residue R ∘ W)) :
     ResiduePIndependence.IsResiduePSpanning p W := fun f => by
   obtain ⟨c, hc, -⟩ := hW (residue R f)

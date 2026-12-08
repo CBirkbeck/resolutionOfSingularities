@@ -277,6 +277,7 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {K : Type u} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 
+omit hp in
 theorem isPBasis_comp_equiv {R : Type u} [CommRing R] {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι']
     [DecidableEq ι'] (σ : ι' ≃ ι) {t : ι → R} (h : Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p t) :
     Desingularization.LogResolution.ThickLocalUniformization.IsPBasis p (fun i => t (σ i)) := by

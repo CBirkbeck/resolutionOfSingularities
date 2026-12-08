@@ -15,6 +15,7 @@ variable {k K K' : Type u} [CommRing k] [Field K] [Algebra k K] [Field K'] [Alge
 omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem restrict_eq_comap (R : Subalgebra k K') : comapBase (K := K) R = R.comap (IsScalarTower.toAlgHom k K K') := rfl
 
+omit [FaithfulSMul k K] in
 theorem exists_mem_spec_dominates_restrict_localizationAt (A : Subalgebra k K) (B : Subalgebra k K') (hAB : ∀ a ∈ A, algebraMap K K' a ∈ B)
     (P : Ideal B) (hP : P.IsPrime) : ∃ R ∈ spec A, Dominates (comapBase (K := K) (localizationAt B P)) R := by
   let φ : A →ₐ[k] B :=

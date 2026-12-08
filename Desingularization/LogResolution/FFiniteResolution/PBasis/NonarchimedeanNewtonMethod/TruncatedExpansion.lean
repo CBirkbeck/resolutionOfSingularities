@@ -46,7 +46,7 @@ theorem valuation_taylorPoint_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) �
   | inl i => exact h0 i
   | inr k => exact hU k
 
-omit [Fintype Jc] in
+omit [Fintype Jc] [DecidableEq α] [DecidableEq β] in
 theorem valuation_prod_taylorPoint_pow_le_one {U : β → E} (h0 : ∀ i, w (c0 i : E) ≤ 1) (hU : ∀ k, w (U k) ≤ 1) (I : Jc) :
     w (∏ i, taylorPoint K0 c0 U i ^ eI I i) ≤ 1 := by
   rw [map_prod]
@@ -63,7 +63,7 @@ theorem valuation_aeval_truncatedExpansion_le_one (h1 : ∀ c, w (alK c : E) ≤
     rw [map_mul, map_pow]
     exact mul_le_one' (valuation_prod_taylorPoint_pow_le_one w h0 hU I) (pow_le_one' (ih _) _)
 
-omit [Fintype Jc] in
+omit [Fintype Jc] [DecidableEq α] [DecidableEq β] in
 theorem valuation_prod_taylorPoint_pow_sub_le (h0 : ∀ i, w (c0 i : E) ≤ 1) {U U' : β → E} (hU : ∀ k, w (U k) ≤ 1) (hU' : ∀ k, w (U' k) ≤ 1)
     {d : ℝ≥0} (hd : ∀ k, w (U k - U' k) ≤ d) (I : Jc) :
     w (∏ i, taylorPoint K0 c0 U i ^ eI I i - ∏ i, taylorPoint K0 c0 U' i ^ eI I i) ≤ d := by

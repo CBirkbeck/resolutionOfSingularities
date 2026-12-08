@@ -77,6 +77,7 @@ theorem residue_eq_zero_iff (a : v.valuationSubring) :
   rw [IsLocalRing.residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff,
     ← (Valuation.isEquiv_valuation_valuationSubring v).lt_one_iff_lt_one]
 
+omit hp in
 theorem coe_sum_pMonomial_mul_pow {ι : Type} [Fintype ι] [DecidableEq ι] (U : ι → v.valuationSubring)
     (A : (ι → Fin p) → v.valuationSubring) :
     ((∑ I, pMonomial p U I * A I ^ p : v.valuationSubring) : K) =

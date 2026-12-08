@@ -88,7 +88,7 @@ section
 variable {p j : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p]
   [PerfectRing P p] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
-omit [IsUltrametricDist P] [PerfectRing P p] in
+omit [IsUltrametricDist P] [PerfectRing P p] hp in
 lemma charP_field : CharP G.E p :=
   charP_of_injective_ringHom (G.ψ.comp (algebraMap P G.O)).injective p
 
@@ -104,7 +104,7 @@ lemma coeff_single_one_C {R : Type u} [CommRing R] (b : Fin j) (c : R) :
 lemma degree_single_one (b : Fin j) : (Finsupp.single b 1 : Fin j →₀ ℕ).degree = 1 := by
   simp [Finsupp.degree_single]
 
-omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] in
+omit [IsUltrametricDist P] [CharP P p] [PerfectRing P p] hp in
 lemma constantCoeff_taylor_sub_C (x : G.E) : constantCoeff (G.taylor x - C x) = 0 := by
   rw [map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self]
 
@@ -136,14 +136,14 @@ lemma coeff_single_taylor_pow_char (b : Fin j) (x : G.E) : coeff (Finsupp.single
 noncomputable def partialDeriv (b : Fin j) (f : G.O) : G.O :=
   ⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), (G.O_eq _).2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv ((G.O_eq _).1 f.2) b)⟩
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma coe_partialDeriv (b : Fin j) (f : G.O) : (partialDeriv G b f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := rfl
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma partialDeriv_add (b : Fin j) (f g : G.O) : partialDeriv G b (f + g) = partialDeriv G b f + partialDeriv G b g :=
   Subtype.ext (by simp only [coe_partialDeriv, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add])
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma partialDeriv_mul (b : Fin j) (f g : G.O) : partialDeriv G b (f * g) = f * partialDeriv G b g + g * partialDeriv G b f :=
   Subtype.ext (by
     simp only [coe_partialDeriv, Subalgebra.coe_mul, Subalgebra.coe_add, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Derivation.leibniz,
@@ -227,7 +227,7 @@ theorem coeff_single_taylor_embedding (b : Fin j) (f : G.O) :
 
 noncomputable def jacobian (U : Fin j → G.O) : G.O := (Matrix.of fun a b => partialDeriv G b (U a)).det
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma coe_jacobian (U : Fin j → G.O) : (jacobian G U : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian fun a => (U a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   unfold jacobian Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   have := RingHom.map_det (G.O.val : G.O →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P).toRingHom (Matrix.of fun a b => partialDeriv G b (U a))

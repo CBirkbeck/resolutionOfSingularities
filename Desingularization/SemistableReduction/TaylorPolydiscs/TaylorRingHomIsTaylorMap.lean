@@ -36,6 +36,7 @@ lemma isTaylorMap_taylorRingHom : IsTaylorMap u (taylorRingHom u hu) := by
         ≤ 1 * ‖x‖ := mul_le_mul h1 h2 (by positivity) zero_le_one
       _ = ‖x‖ := one_mul _
 
+omit [IsUltrametricDist E] in
 lemma coeff_eq_of_isTaylorMap (T' : E →+* MvPowerSeries σ E) (h : IsTaylorMap u T') (x : E) (J : σ →₀ ℕ) :
     coeff J (T' x) = coeff J (taylorRingHom u hu x) := by
   rw [taylorRingHom_apply, coeff_taylorFun u hu x J J.degree (lt_pow_degree_succ J), coeff_taylorPolynomial]

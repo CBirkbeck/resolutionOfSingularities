@@ -55,7 +55,7 @@ lemma eval₂_map_thetaCoeffField {σ : Type} (Q : MvPolynomial σ T.K') (pt : �
   rw [MvPolynomial.eval₂_map, subtype_comp_thetaCoeffField T G G' tay' htl hte, MvPolynomial.eval₂_comp_left]
   rfl
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma coe_eval₂_coeffFieldInclusion {σ : Type} (Q : MvPolynomial σ T.K') (pt : σ → T.KK) :
     ((MvPolynomial.eval₂ (coeffFieldInclusion T) pt Q : T.KK) : P) =
       MvPolynomial.eval₂ T.K'.subtype (fun l => (pt l : P)) Q := by

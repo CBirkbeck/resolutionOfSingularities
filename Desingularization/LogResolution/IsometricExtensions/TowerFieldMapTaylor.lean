@@ -14,12 +14,12 @@ lemma subst_algebraMap {w : Fin j → Desingularization.NonarchimedeanAnalysis.P
     subst w (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) = algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c := by
   rw [← coe_substAlgHom (hasSubst_of_constantCoeff_eq_zero hw0)]; exact AlgHom.commutes _ c
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma apply_embedding_algebraMap_of_isTowerFieldMap {w : Fin j → G.O} (hw0 : ∀ m, constantCoeff (w m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0) {σ : G.E →+* G.E}
     (hσ : IsTowerFieldMap G w σ) (c : P) : σ (G.ψ (algebraMap P G.O c)) = G.ψ (algebraMap P G.O c) :=
   hσ.2.1 _ _ (by rw [Subalgebra.coe_algebraMap]; exact (subst_algebraMap hw0 c).symm)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma isClosed_range_of_isIsometric (σ : G.E →+* G.E) (h : IsIsometric σ) : IsClosed (Set.range σ) :=
   (AddMonoidHomClass.isometry_of_norm σ h).isClosedEmbedding.isClosed_range
 

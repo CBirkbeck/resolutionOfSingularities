@@ -8,12 +8,12 @@ open Desingularization.LogResolution.AlgClosedValuedFields Desingularization.Non
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem coeffWeightedTendstoZero_of_coeffNormLeOne {f : PowerSeries P} (hf : CoeffNormLeOne f) {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
     CoeffWeightedTendstoZero f r :=
   Desingularization.LogResolution.ArtinSchreierFlows.WeightedCoefficientBound.coeffWeightedTendstoZero_of_coeffNormLeOne hf h0 h1
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem coeffWeightedTendstoZero_map {g : P →+* P} (hg : IsIsometric g) {f : PowerSeries P} {r : ℝ} (h : CoeffWeightedTendstoZero f r) :
     CoeffWeightedTendstoZero (PowerSeries.map g f) r :=
   coeffWeightedTendstoZero_map_of_norm_eq hg h

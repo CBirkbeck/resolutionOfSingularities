@@ -13,6 +13,7 @@ namespace PBasisSumCriteria
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem forall_sum_eq_zero_iff_forall_pow_sum_eq_zero {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] (v : ι → R) (P : Set R)
     (hP : ∀ x, x ∈ P ↔ ∃ y, y ^ p = x) :
     (∀ g : ι → P, ∑ i, (g i : R) * v i = 0 → ∀ i, (g i : R) = 0) ↔
@@ -27,6 +28,7 @@ theorem forall_sum_eq_zero_iff_forall_pow_sum_eq_zero {R : Type*} [CommRing R] {
     rw [ha] at this
     exact this
 
+omit hp in
 theorem forall_exists_sum_iff_forall_exists_pow_sum {R : Type*} [CommRing R] {ι : Type*} [Fintype ι] (v : ι → R) (P : Set R)
     (hP : ∀ x, x ∈ P ↔ ∃ y, y ^ p = x) :
     (∀ r : R, ∃ g : ι → P, ∑ i, (g i : R) * v i = r) ↔
@@ -46,6 +48,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PBasi
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_iff_isPBasis {R : Type*} [CommRing R] {d : ℕ} (t : Fin d → R) :
     IsPBasisOfRing p t ↔ PBasisUniqueLifting.IsPBasis R p t := Iff.rfl
 

@@ -11,7 +11,7 @@ noncomputable def pDerivationRow (F : IntMvPolynomial N) : Fin (N + 1) → IntMv
 
 variable {p z}
 
-omit [z.IsPrime] in
+omit [z.IsPrime] hp in
 theorem natCast_quotient_eq_zero (hpz : (p : IntMvPolynomial N) ∈ z) : ((p : ℕ) : IntMvPolynomial N ⧸ z) = 0 := by
   rw [← map_natCast (Ideal.Quotient.mk z)]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hpz
 

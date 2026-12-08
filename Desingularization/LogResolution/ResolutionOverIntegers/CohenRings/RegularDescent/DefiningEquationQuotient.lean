@@ -46,18 +46,21 @@ variable {p : ℕ} [hp : Fact p.Prime] {A S : Type u} [CommRing A] [CommRing S] 
   (fch : ChartOfAffine C A (Ideal.span {x})) (hxι : fch.ι x = Ideal.Quotient.mk _ C.monomial)
 include hxι
 
+omit hp in
 theorem exists_sub_toQuotient_eq_pow_mul (m : ℕ) (b : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}) :
     ∃ (r : A) (y : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}), b - fch.ι r = fch.ι x ^ m * y := by
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
   obtain ⟨r, y, h⟩ := (fch.modπ m).1 s
   exact ⟨r, Ideal.Quotient.mk _ y, by rw [h, hxι, map_mul, map_pow]⟩
 
+omit hp in
 theorem mem_span_pow_of_toQuotient_eq_pow_mul (m : ℕ) (r : A) (h : ∃ y : S ⧸ Ideal.span {StrictLogChart.definingEquation p C}, fch.ι r = fch.ι x ^ m * y) :
     r ∈ Ideal.span {x} ^ m := by
   obtain ⟨y, hy⟩ := h
   obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective y
   exact (fch.modπ m).2 r ⟨y', by rw [hy, hxι, map_mul, map_pow]⟩
 
+omit hp in
 theorem quotientMk_natCast_eq_toQuotient_mul_cofactor : (Ideal.Quotient.mk (Ideal.span {StrictLogChart.definingEquation p C}) (p : S)) =
     fch.ι x * Ideal.Quotient.mk _ C.g := by
   rw [hxι, ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem]

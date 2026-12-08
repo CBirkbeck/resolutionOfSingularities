@@ -14,7 +14,7 @@ noncomputable def subLeadingAdditivityDefect (p : ℕ) (d : Fin r → ℕ) (f : 
 
 variable (d : Fin r → ℕ) (f : Fin r → MvPolynomial (Fin 2) κ) (e : Fin r → κ) (N : ℕ)
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 lemma constantCoeff_subLeadingAdditivityDefect (h0 : ∀ l, constantCoeff (f l) = 0)
     (hE : ∀ l, e l ≠ 0 → p ^ d l * (N / p ^ d l) = N ∧ 1 ≤ N / p ^ d l) (l : Fin r) :
     constantCoeff (subLeadingAdditivityDefect p d f e N l) = 0 := by

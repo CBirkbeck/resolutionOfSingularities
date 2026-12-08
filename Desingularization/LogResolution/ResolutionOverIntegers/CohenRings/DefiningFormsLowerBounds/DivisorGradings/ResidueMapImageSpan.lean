@@ -17,7 +17,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] {p : ℕ} [Fact p.Prime] {
 variable {K KY : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field KY] [Algebra Λ KY] [FaithfulSMul Λ KY]
   {F : EquivariantBoundaryVariety Λ K 0} {FY : EquivariantBoundaryVariety Λ KY 0}
 
-omit [IsLocalRing Λ] in
+omit [IsLocalRing Λ] [FaithfulSMul Λ K] [FaithfulSMul Λ KY] in
 theorem residueMap_image_spanIn (e : ClosedEmbedding F FY) {RY : Subalgebra Λ KY} (hle : RY ≤ e.η) {SY : Set KY} (hS : SY ⊆ RY) :
     {g | ∃ x : e.η, (x : KY) ∈ spanIn RY SY ∧ e.ρ x = g} =
       spanIn (imageSubalgebra e RY) {g | ∃ x : e.η, (x : KY) ∈ SY ∧ e.ρ x = g} := by

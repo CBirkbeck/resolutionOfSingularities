@@ -46,7 +46,7 @@ lemma mem_spanIn_one_iff {R : Subalgebra k K} {z : K} : z ∈ spanIn R {1} ↔ z
 
 variable [IsNoetherianRing k] [FaithfulSMul k K]
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 lemma subset_of_isCoherentIdeal {X : PointSpace k K} (hX : IsNormalVariety X) {π : IdealSheaf k K} (hπ : IsCoherentIdeal X π) {R : Subalgebra k K} (hR : R ∈ X) :
     π R ⊆ R := by
   obtain ⟨A, hA, hRA, hAX⟩ := exists_isNormalAffineChart_mem_spec hX hR

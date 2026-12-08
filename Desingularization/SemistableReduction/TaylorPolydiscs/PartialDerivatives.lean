@@ -135,7 +135,7 @@ noncomputable def partialDeriv (a : Fin j) : G.E →+ G.E where
   map_zero' := by simp
   map_add' x y := by simp
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma partialDeriv_apply (a : Fin j) (x : G.E) : partialDeriv G a x = coeff (Finsupp.single a 1) (G.taylor x) := rfl
 
 omit [IsUltrametricDist P] [CharP P p] in
@@ -147,7 +147,7 @@ lemma partialDeriv_psi_pBasis (a : Fin j) : partialDeriv G a (G.ψ (G.u a)) = 1 
   rw [partialDeriv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
     coeff_X, ite_eq_left rfl]
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma norm_partialDeriv_le (a : Fin j) (x : G.E) : ‖partialDeriv G a x‖ ≤ ‖x‖ := G.norm_coeff_taylor_le x _
 
 lemma constantCoeff_artinSchreierSubst (a : Fin j) {R : Type u} [NormedField R] (π : R) (m : Fin j) :

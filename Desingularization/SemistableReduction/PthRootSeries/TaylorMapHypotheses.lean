@@ -54,7 +54,7 @@ section
 variable {p : ℕ} [Fact p.Prime] [CharP P p] {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
   {T : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] MvPowerSeries (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)}
 
-omit [Fact (Nat.Prime p)] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CharP P p] [IsUltrametricDist P] in
 lemma isIntegralInLevel_of_isIntegralCoordinateSystem {i : Fin j} {N : ℕ} {c : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : IsIntegralCoordinateSystem T i p N c) (m : Fin j) :
     IsIntegralInLevel T i p N (c m) := by
   have := hc.2.1 (X m) (coeffsNormLeOne_X m)

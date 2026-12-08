@@ -58,7 +58,7 @@ lemma isRadicial_comp {w u : Fin j → Desingularization.NonarchimedeanAnalysis.
     exact (pow_le_of_le_one (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (h3.trans h1.2.1.le)
       (pow_ne_zero _ hp.out.ne_zero)).trans (h3.trans (le_max_left _ _))
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma isRadicial_of_isAutFixingOrigin {v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hv : IsAutFixingOrigin v) : IsRadicial p v 0 0 := by
   obtain ⟨u, hu, h1, _⟩ := exists_inverse_of_isAutFixingOrigin hv
   refine ⟨le_rfl, zero_lt_one, fun f hf => ⟨Desingularization.NonarchimedeanAnalysis.Polydisc.comp u f, isIntegral_comp hu hf, ?_⟩⟩
@@ -67,7 +67,7 @@ lemma isRadicial_of_isAutFixingOrigin {v : Fin j → Desingularization.Nonarchim
 
 variable {a : Fin j} {π : P}
 
-omit [CompleteSpace P] [CharP P p] in
+omit [CompleteSpace P] [CharP P p] [IsUltrametricDist P] hp in
 lemma isCoeffClose_X_pow_artinSchreierSubst (a : Fin j) (π : P) : IsCoeffClose (‖π‖ ^ (p - 1)) (X a ^ p) (artinSchreierSubst p a π a) := fun I => by
   classical
   rw [artinSchreierSubst_self, sub_sub_cancel, coeff_C_mul, norm_mul, norm_pow]

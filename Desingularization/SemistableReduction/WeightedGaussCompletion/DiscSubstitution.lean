@@ -162,7 +162,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [Algebra k P]
   [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j : ℕ}
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma constantCoeff_toDisc (T : TangentSetting p η n n' j) (i : Fin j) : constantCoeff (T.st i) = 0 := by
   rw [T.st_eq, map_sub, T.constantCoeff_taylor, constantCoeff_C]; simp
 

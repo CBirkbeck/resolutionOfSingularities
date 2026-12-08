@@ -33,7 +33,7 @@ lemma coeff_eq_of_mk_eq {q : ℕ} {f g : MvPowerSeries σ E}
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 
-omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] in
+omit [IsUltrametricDist E] [Fintype σ] [DecidableEq σ] hp in
 lemma charP_mvPowerSeries : CharP (MvPowerSeries σ E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries σ E))
     (fun a b h => by simpa using congrArg constantCoeff h) p

@@ -8,11 +8,13 @@ open Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations De
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_congr {A : Type*} [CommRing A] {d : ℕ} {t t' : Fin d → A} (ht : IsPBasisOfRing p t) (h : ∀ i, t i = t' i) :
     IsPBasisOfRing p t' := by
   have : t = t' := funext h
   exact this ▸ ht
 
+omit hp in
 theorem map_monomial {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {d : ℕ} (t : Fin d → A) (α : Fin d → Fin p) :
     f (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial t α) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial (fun i => f (t i)) α := by
   simp [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.monomial, map_prod, map_pow]

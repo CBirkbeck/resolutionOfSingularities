@@ -46,11 +46,11 @@ omit [Fintype σ] [DecidableEq σ] [IsUltrametricDist P] in
 lemma ConstantCoeffsZero.add {X Y : σ → PowerSeries P} (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) : ConstantCoeffsZero (X + Y) := fun s => by
   simp [Pi.add_apply, map_add, hX s, hY s]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma subst_one_of_constantCoeffsZero {X : σ → PowerSeries P} (hX : ConstantCoeffsZero X) : subst X (1 : MvPowerSeries σ P) = 1 := by
   rw [← coe_substAlgHom hX.hasSubst, map_one]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma subst_zero_of_constantCoeffsZero {X : σ → PowerSeries P} (hX : ConstantCoeffsZero X) : subst X (0 : MvPowerSeries σ P) = 0 := by
   rw [← coe_substAlgHom hX.hasSubst, map_zero]
 

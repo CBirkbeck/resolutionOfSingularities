@@ -14,6 +14,7 @@ variable {E Kb : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p] [Norm
 def unitRegion : Set (Kb ⊗[Kc] Kb → ℝ) :=
   {x | ∀ a l I, x (tensorTransitionCoeff Kc S.taylor S.mappedMatrix a l I) ≤ 1 ∧ x (tensorTransitionCoeffSwap Kc S.taylor S.mappedMatrix a l I) ≤ 1}
 
+omit hp in
 theorem isUnit_det_mappedMatrix : IsUnit S.mappedMatrix.det :=
   isUnit_det_of_lowerTriangular S.mappedMatrix (fun a => by
       simp only [mappedMatrix, Matrix.map_apply]; exact (map_ne_zero S.T).mpr (S.F.diag a).2)

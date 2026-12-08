@@ -23,7 +23,7 @@ omit [CompleteSpace H] in
 lemma fractionFieldTate_le_closure_adjoinSubfield {Pc : Subfield H} (hPc : (Pc : Set H) = closure (adjoinSubfield P w : Set H)) :
     fractionFieldTate P w ≤ Pc := Subfield.closure_le.2 (tateClosure_subset_closure_adjoinSubfield hPc)
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma exists_div_eq_denom_ne_zero_of_mem_adjoinSubfield {r : H} (hr : r ∈ adjoinSubfield P w) :
     ∃ a ∈ polynomialValues P w, ∃ d ∈ polynomialValues P w, d ≠ 0 ∧ a / d = r := by
   obtain ⟨a, ha, d, hd, rfl⟩ := exists_div_eq_of_mem_adjoinSubfield hr

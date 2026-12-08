@@ -40,7 +40,7 @@ lemma evalMap_sub {G H : MvPowerSeries (Fin m) E} (hG : Desingularization.Nonarc
   unfold evalMap; rw [map_sub]
   exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_sub hx (isRestricted_map ι hι hG) (isRestricted_map ι hι hH)
 
-omit hι hx [IsUltrametricDist E] in
+omit hι hx [IsUltrametricDist E] [IsUltrametricDist Pf] [CompleteSpace Pf] in
 lemma evalMap_C (c : E) : evalMap ι x (C c) = ι c := by
   unfold evalMap; rw [map_C]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C x (ι c)
 
@@ -395,7 +395,7 @@ lemma evalMap_relationSeriesAtYZero_eq_zero [CharP K p] [CharP P p] (i : Fin Δ.
     (setYZero (MvPolynomial.eval₂ Δ.Fr.alT (generatorSeries Δ.Fr.M Δ.Fr.a) (Δ.Fr.f i))) = 0
   rw [evalMap_basis_setYZero_eval₂_generatorSeries F Δ, eval₂_generatorValue_relations F Δ, map_zero]
 
-omit [Fact (Nat.Prime p)] in
+omit [Fact (Nat.Prime p)] [CompleteSpace P] in
 lemma evalMap_X (l : Fin Δ.Fr.m) :
     evalMap T.K'.subtype (fun l => F.x (Fin.cast Δ.em l)) (X l) = F.x (Fin.cast Δ.em l) := by
   unfold evalMap; rw [map_X]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X _ l

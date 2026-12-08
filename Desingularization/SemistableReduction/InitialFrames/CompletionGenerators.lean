@@ -19,12 +19,13 @@ lemma prod_monomial_single (J : σ → ℕ) (s : Finset σ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, monomial_mul_monomial, one_mul]
 
-omit [CharP N p] in
+omit [CharP N p] [IsUltrametricDist N] hp in
 lemma prod_X_pow_eq_monomial (J : σ → Fin p) :
     ∏ m, (X m : MvPowerSeries σ N) ^ (J m : ℕ) = monomial (exponentOfFin J) 1 := by
   simp_rw [X_pow_eq]
   rw [prod_monomial_single (fun m => (J m : ℕ)), exponentOfFin, Finsupp.equivFunOnFinite_symm_eq_sum]
 
+omit hp in
 lemma sum_sumElim {M : Type*} [AddCommMonoid M] (g : (τ ⊕ σ → Fin p) → M) :
     ∑ I, g I = ∑ I : τ → Fin p, ∑ J : σ → Fin p, g (Sum.elim I J) := by
   rw [← Fintype.sum_prod_type']
@@ -42,7 +43,7 @@ omit [DecidableEq σ] in
 lemma norm_toCompletion_constRingHom (a : N) : ‖toCompletion σ N (constRingHom σ N a)‖ = ‖a‖ := by
   rw [norm_toCompletion]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma charP_completedField : CharP (CompletedField σ N) p := by
   have hinj : Function.Injective ((toCompletion σ N).comp (constRingHom σ N)) := by
     rw [injective_iff_map_eq_zero]
@@ -62,7 +63,7 @@ variable (σ N p) in
 noncomputable def sumMonomialPowCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → CompletedField σ N) : CompletedField σ N :=
   ∑ I, (∏ m, generatorFamily σ N u m ^ (I m : ℕ)) * a I ^ p
 
-omit [DecidableEq τ] in
+omit [DecidableEq τ] [CharP N p] in
 lemma prod_generatorFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin p) :
     ∏ m, generatorFamily σ N u m ^ ((Sum.elim I J m : Fin p) : ℕ) =
       toCompletion σ N ⟨C (constMonomial u I) * monomial (exponentOfFin J) (1 : N), mem_boundedSeriesSubring_iff.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (isBdd_monomial _))⟩ := by
@@ -89,7 +90,7 @@ lemma sumMonomialPowCompletion_toCompletion (u : τ → N) (a : (τ ⊕ σ → F
   congr 1; apply Subtype.ext
   simp [sumMonomialPow, mul_assoc]
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma sumMonomialPowCompletion_mul_right (u : τ → N) (a : (τ ⊕ σ → Fin p) → CompletedField σ N) (y : CompletedField σ N) :
     sumMonomialPowCompletion σ N p u (fun I => a I * y) = sumMonomialPowCompletion σ N p u a * y ^ p := by
   simp only [sumMonomialPowCompletion, mul_pow, Finset.sum_mul, mul_assoc]

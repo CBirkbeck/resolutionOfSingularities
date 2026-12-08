@@ -44,7 +44,7 @@ section
 variable {n p : ℕ} [hp : Fact p.Prime] {P : Type u} [NormedField P] [IsUltrametricDist P] [CharP P p]
   {Q : Type u} [NormedField Q] [CharP Q p] {c : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P}
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma charP_mvPowerSeries : CharP (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) p := charP_of_injective_algebraMap (fun a b h => by
     have := congrArg constantCoeff h
     rwa [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, constantCoeff_C, constantCoeff_C] at this) p

@@ -23,7 +23,7 @@ lemma monomial_eq_mul_pow_of_eq_add_mul (n m q : ι → ℕ) (h : ∀ i, n i = m
 
 noncomputable def components (hB : IsPBasis p t) (f : R) : (ι → Fin p) → R := (hB f).exists.choose
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 lemma eq_sum_pMonomial_components (hB : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components hB f I ^ p :=
   (hB f).exists.choose_spec
 

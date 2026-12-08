@@ -65,6 +65,7 @@ lemma extendOnPoly_sub (P Q : K[X]) : extendOnPoly K D z v (P - Q) = extendOnPol
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
+omit hp in
 lemma natCast_char_eq_zero : (p : K) = 0 := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   apply Subtype.ext

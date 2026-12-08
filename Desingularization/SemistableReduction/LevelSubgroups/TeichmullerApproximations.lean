@@ -118,7 +118,7 @@ theorem TeichmullerLiftHypotheses.isApproxHom : IsApproxHom A φ₁ ε where
   mul y y' hy hy' := (isRestrictedGaussNormLE_iff.1 (H.b y hy.1 y' hy'.1 hy.2 hy'.2).2).2
   one := by simpa using (isRestrictedGaussNormLE_iff.1 (H.c 1 P₀.one_mem (by simp))).2
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] in
 theorem TeichmullerLiftHypotheses.inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) : InUnitBall A (pBasisCoeff p A z y I) :=
   Desingularization.SemistableReduction.AnalyticFrames.TeichmullerLift.inUnitBall_pBasisCoeff H.pb hy I (Fact.out : p.Prime).ne_zero
 

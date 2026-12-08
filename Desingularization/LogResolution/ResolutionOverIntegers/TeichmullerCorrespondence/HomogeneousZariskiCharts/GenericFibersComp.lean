@@ -26,7 +26,7 @@ theorem dominates_comapBase_comapBase (hmap : ∀ x : K, algebraMap K K₂ x = a
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K₂]
 
-omit [FaithfulSMul Λ K₂] in
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K] in
 theorem dominates_comapBase_comp (hmap : ∀ x : K, algebraMap K K₂ x = algebraMap K₁ K₂ (algebraMap K K₁ x))
     {R₂ : Subalgebra Λ K₂} {R₁ : Subalgebra Λ K₁} {R : Subalgebra Λ K} (h2 : Dominates (comapBase R₂) R₁)
     (h1 : Dominates (comapBase R₁) R) : Dominates (comapBase (K := K) R₂) R :=

@@ -86,7 +86,7 @@ section
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] {p : ℕ} [hp : Fact p.Prime]
   [CharP P p]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma charP_polydiscSeries : CharP (PolydiscSeries j P) p :=
   charP_of_injective_algebraMap (RingHom.injective (algebraMap P (PolydiscSeries j P))) p
 

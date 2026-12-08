@@ -59,6 +59,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Pe
 theorem isAdicClosed_self {D : Type*} [CommRing D] (dd : Ideal D) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.NilpotentLifting.IsAdicClosed dd dd :=
   le_antisymm (iInf_le_of_le 1 (by rw [pow_one, sup_idem])) (le_iInf fun _ => le_sup_left)
 
+omit hp in
 theorem exists_lift_eval₂Hom_of_span_le_ker (G : NaturalPolydiscAlgebra p B N S₁) {D : Type*} [CommRing D] (dd : Ideal D)
     (φ : MvPolynomial (Fin nB) S →+* D)
     (hφ : Ideal.span {(p : MvPolynomial (Fin nB) S), MvPolynomial.C C.monomial} ≤ RingHom.ker ((Ideal.Quotient.mk dd).comp φ)) :

@@ -46,6 +46,7 @@ section
 
 variable {N : ℕ} {w : MvPolynomial (Fin N) ℤ → ℝ≥0}
 
+omit hp in
 theorem apply_eq_zero_of_forall_p_dvd_coeff (hw : IsMulUltrametricSeminorm w) (hwp : w (p : _) = 0) (h : MvPolynomial (Fin N) ℤ)
     (hd : ∀ m, (p : ℤ) ∣ h.coeff m) : w h = 0 := by
   rw [← mem_seminormKer hw, h.as_sum]

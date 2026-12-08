@@ -37,6 +37,7 @@ theorem isRegularRing_polynomialRingOverPolynomial (κ : Type u) [Field κ] (m N
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem charP_powerSeriesRing (κ : Type u) [Field κ] [CharP κ p] (m : ℕ) : CharP (PowerSeriesRing κ m) p :=
   charP_of_injective_ringHom (f := MvPowerSeries.C) MvPowerSeries.C_injective p
 

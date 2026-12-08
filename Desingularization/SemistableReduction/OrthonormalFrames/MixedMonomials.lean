@@ -39,7 +39,7 @@ lemma norm_mixedMonomial_le_one (u : Fin j → K') (hO : Desingularization.Nonar
   rw [norm_pow]
   exact pow_le_one₀ (norm_nonneg _) (hw k)
 
-omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma exists_eq_sum_subfieldMonomial_mul_pow (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (x : E) (hx : x ∈ K') :
     ∃ a : (Fin j → Fin p) → E, (∀ I, a I ∈ K') ∧ (∀ I, ‖a I‖ ^ p ≤ ‖x‖) ∧
       x = ∑ I, subfieldMonomial u I * a I ^ p := by
@@ -53,7 +53,7 @@ lemma exists_eq_sum_subfieldMonomial_mul_pow (u : Fin j → K') (hO : Desingular
     push_cast
     rfl
 
-omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma norm_pow_le_norm_sum_subfieldMonomial_mul_pow (u : Fin j → K') (hO : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) (a : (Fin j → Fin p) → E) (ha : ∀ I, a I ∈ K')
     (I : Fin j → Fin p) : ‖a I‖ ^ p ≤ ‖∑ I, subfieldMonomial u I * a I ^ p‖ := by
   have h1 := (hO.2 (fun I => ⟨a I, ha I⟩) I).1

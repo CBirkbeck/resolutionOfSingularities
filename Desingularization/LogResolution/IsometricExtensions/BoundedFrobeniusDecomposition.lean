@@ -71,7 +71,7 @@ lemma boundedFormalPartialDeriv_eq_aeval_pderiv (N : ℕ) {g : Desingularization
   rw [boundedSubtype_aeval, ← MvPolynomial.pderiv_map, map_frobeniusDecompositionBounded]
   exact formalPartialDeriv_eq_aeval_pderiv_frobeniusDecomposition N g i
 
-omit [PerfectRing P p] in
+omit [PerfectRing P p] hp in
 lemma charP_boundedSeries : CharP (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) p :=
   charP_of_injective_ringHom (algebraMap P (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P)).injective p
 

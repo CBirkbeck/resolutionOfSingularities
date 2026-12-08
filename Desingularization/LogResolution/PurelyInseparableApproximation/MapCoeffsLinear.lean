@@ -91,7 +91,7 @@ end
 section
 variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m : ℕ}
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma exists_eq_eval_div_eval_of_mem_adjoinVariables {K' : Subfield H} {w : Fin m → H} {x : H} (hx : x ∈ DeckTransformations.adjoinVariables K' w) :
     ∃ U V : MvPolynomial (Fin m) H, (∀ I, U.coeff I ∈ K') ∧ (∀ I, V.coeff I ∈ K') ∧
       MvPolynomial.eval w V ≠ 0 ∧ x = MvPolynomial.eval w U / MvPolynomial.eval w V := by

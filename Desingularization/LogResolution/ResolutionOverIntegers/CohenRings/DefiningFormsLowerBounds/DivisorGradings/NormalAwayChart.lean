@@ -28,7 +28,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {s : Fin e → Λ} {φ : Λ →+* Λ}
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
-omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.mem_away_of_mem_spanIn {B : Subalgebra Λ K} {T : Set K} {h : K} (hT : T ⊆ away B h) {x : K}
     (hx : x ∈ spanIn B T) : x ∈ away B h := by
   unfold spanIn at hx

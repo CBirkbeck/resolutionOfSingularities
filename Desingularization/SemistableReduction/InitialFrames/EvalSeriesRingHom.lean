@@ -10,12 +10,12 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {K
   {M : ℕ} {x : Fin M → P}
   {R : Type u} [NormedField R] [IsUltrametricDist R] [CompleteSpace R] {φ : K' →+* R} {z : Fin M → R}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isRestr_one : Desingularization.NonarchimedeanAnalysis.IsRestricted (1 : MvPowerSeries (Fin M) K') := by
   rw [← MvPolynomial.coe_one]
   exact isRestricted_coe _
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma evalSeries_one {S : Type u} [NormedCommRing S] [IsUltrametricDist S] (ψ : K' →+* S) (w : Fin M → S) :
     evalSeries ψ w (1 : MvPowerSeries (Fin M) K') = 1 := by
   rw [← MvPolynomial.coe_one, evalSeries_coe, MvPolynomial.eval₂_one]

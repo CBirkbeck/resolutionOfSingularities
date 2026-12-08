@@ -23,7 +23,7 @@ theorem isLocalSubalgebra_comapBase {R' : Subalgebra Λ Kh} (hR' : IsLocalSubalg
   · refine Or.inr (toU _ ?_)
     rwa [map_sub, map_one]
 
-omit [FaithfulSMul Λ K] in
+omit [FaithfulSMul Λ K] [FaithfulSMul Λ Kh] in
 theorem adjoinCoords_fg {A : Subalgebra Λ K} (hA : A.FG) {n : ℕ} (z : Fin n → Kh) : (adjoinCoords A z).FG :=
   fg_adjoin_union (hA.map _) (Set.finite_range z)
 

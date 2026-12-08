@@ -11,7 +11,7 @@ section
 variable {F S : Type u} [Field F] [NormedField S] [IsUltrametricDist S] {p : ℕ} [hp : Fact p.Prime]
   [CharP S p] {σ τ : Type} [Fintype σ] [DecidableEq σ] [DecidableEq τ]
 
-omit [IsUltrametricDist S] in
+omit [IsUltrametricDist S] [DecidableEq τ] in
 lemma supported_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries τ S) {n : ℕ}
     (h : ∀ i ∈ s, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (f i)) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast n (∑ i ∈ s, f i) := by
   classical

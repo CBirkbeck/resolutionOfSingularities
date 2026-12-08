@@ -61,7 +61,7 @@ theorem mem_sup_closure_insert {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfie
     θ ∈ F := by
   rw [hF]; exact le_sup_right (a := K') (Subfield.subset_closure (Set.mem_insert _ _))
 
-omit [IsUltrametricDist M] in
+omit [IsUltrametricDist M] [IsUltrametricDist Ω] in
 theorem map_mem_adjoin_of_mem {θ : M} {F : Subfield M} (hF : F = K' ⊔ Subfield.closure (insert θ (Set.range s)))
     {x : M} (hx : x ∈ F) : ι x ∈ (adjoinClosure (K'.map ι) (fun i => ι (s i)))⟮ι θ⟯ := by
   set Kc := adjoinClosure (K'.map ι) (fun i => ι (s i))

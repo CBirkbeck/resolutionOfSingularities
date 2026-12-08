@@ -51,7 +51,7 @@ noncomputable def monomialSeries (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : P
 
 def extendIndex (I₁ : σ → Fin p) (e : Fin p) : σ ⊕ Fin 1 → Fin p := Sum.elim I₁ fun _ => e
 
-omit [Fintype σ] [DecidableEq σ] in
+omit [Fintype σ] [DecidableEq σ] hp in
 lemma extendIndex_inl_inr (I : σ ⊕ Fin 1 → Fin p) : extendIndex (fun i => I (Sum.inl i)) (I (Sum.inr 0)) = I := by
   funext m
   rcases m with i | a
@@ -65,6 +65,7 @@ lemma sum_extendIndex {M : Type*} [AddCommMonoid M] (g : (σ ⊕ Fin 1 → Fin p
     (Equiv.prodCongr (Equiv.refl _) (Equiv.funUnique (Fin 1) (Fin p)))) _ _
     fun I => (congrArg g (extendIndex_inl_inr I)).symm
 
+omit hp in
 lemma not_dvd_sub_of_ne_mod {n e : ℕ} (he : e < p) (hen : e ≤ n) (hne : e ≠ n % p) : ¬ p ∣ n - e := by
   rintro ⟨k, hk⟩
   apply hne
@@ -97,7 +98,7 @@ section
 variable {A : Type u} [NormedField A] [IsUltrametricDist A] {p : ℕ} [hp : Fact p.Prime] [CharP A p]
   {σ : Type} [Fintype σ] [DecidableEq σ]
 
-omit [CharP A p] [DecidableEq σ] in
+omit [CharP A p] [DecidableEq σ] hp in
 lemma hasBoundedCoeffs_monomialSeries (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomialSeries z I) :=
   Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _)
 

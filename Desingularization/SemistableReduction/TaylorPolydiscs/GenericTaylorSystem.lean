@@ -32,7 +32,7 @@ lemma supNorm_fiberCoeff_le {f : MvPowerSeries (Fin n) P} {C : ℝ} (hC : 0 ≤ 
 variable (η : L →ₐ[k] P) (Φ : L →ₐ[k] MvPowerSeries (Fin n) P) (hctr : IsContractivePolydiscMap ⊥ η Φ)
 include hctr
 
-omit [Fact (Nat.Prime p)] [CharP P p] in
+omit [Fact (Nat.Prime p)] [CharP P p] [IsUltrametricDist P] in
 lemma mem_fiberCoeffSubring (h : L) : Φ h ∈ fiberCoeffSubring hj (boundedSubring G) := fun I =>
   (G.O_eq _).2 (hasBoundedCoeffs_fiberCoeff hj (hctr.contr h) I)
 

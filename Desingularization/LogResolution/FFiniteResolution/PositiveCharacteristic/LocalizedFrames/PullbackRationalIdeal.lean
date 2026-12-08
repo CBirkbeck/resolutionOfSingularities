@@ -41,6 +41,7 @@ theorem logNorm_variableRationalIdeal {S : Finset Variable} (v : Variable) (hv :
   rw [idealNorm_principalIdeal L (isStable_principalIdeal_variable_and_mem_monomials L Fm C Y v hv).2 w.2.1]
   simp
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem logNorm_pullbackRationalIdeal {S T : Finset Variable} (h : S ⊆ T) (a : StableRationalIdeal (Y.A S)) (w : NormalizedTube (Y.A T)) :
     logNorm (pullbackRationalIdeal Fm Y h a) w = logNorm a (restrictPoint Fm Y h w) := by
   show Real.log ((Y.A T).idealNorm (pullbackIdeal (Y.i h) (Y.A S).space a.1.1) w.1) / _ = Real.log ((Y.A S).idealNorm a.1.1 _) / _

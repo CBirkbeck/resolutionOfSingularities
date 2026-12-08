@@ -95,7 +95,7 @@ theorem isIntegral_of_mem_radiusTorsorOfIdeals_zero {j : ℕ} {G : TorusGrading 
       exact (algebraicClosure K K₂).inv_mem hb
   exact (hmemL x).1 (hloc hx)
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [IsDomain k] in
 theorem radius_pos_of_isRadiusTorsorVariable {j : ℕ} {F : EquivariantBoundaryVariety k K j} {F₂ : EquivariantBoundaryVariety k K₂ (j + 1)} {T : K₂} {r₀ : ℕ}
     (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) : 0 < r₀ := by
   rcases Nat.eq_zero_or_pos r₀ with h0 | h

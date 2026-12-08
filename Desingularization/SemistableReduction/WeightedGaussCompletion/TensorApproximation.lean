@@ -9,7 +9,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n j : ℕ}
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma constantCoeff_tensorLiftTangent (x : P ⊗[k] K) (r : ℕ) (c : Fin r → P) (h : Fin r → K)
     (hx : x = ∑ a, c a ⊗ₜ h a) : constantCoeff (tensorLiftTangent T x) = ∑ a, c a * η (h a) := by
   rw [hx, map_sum, map_sum]

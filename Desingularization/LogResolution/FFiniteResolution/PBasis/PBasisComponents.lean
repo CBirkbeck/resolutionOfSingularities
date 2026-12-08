@@ -24,7 +24,7 @@ theorem hasPBasisComponentsIn_add {x y : F} (hx : HasPBasisComponentsIn p t B x)
   refine ⟨a + b, fun I => B.add_mem (ha I) (hb I), ?_⟩
   simp only [Pi.add_apply, add_pow_char, mul_add, Finset.sum_add_distrib]
 
-omit [CharP F p] in
+omit [CharP F p] hp in
 theorem hasPBasisComponentsIn_mul_pow {x c : F} (hx : HasPBasisComponentsIn p t B x) (hc : c ∈ B) : HasPBasisComponentsIn p t B (x * c ^ p) := by
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨fun I => a I * c, fun I => B.mul_mem (ha I) hc, ?_⟩

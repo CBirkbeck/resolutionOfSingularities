@@ -77,6 +77,7 @@ theorem charP_valuationResidueField [CharP K p] (v : Valuation K ℝ≥0) : Char
   have : (p : v.valuationSubring) = 0 := Subtype.ext (by simp)
   rw [this, map_zero]
 
+omit hp in
 lemma residue_basisMonomial {b : ℕ} {Y : Fin b → K} (hY : ∀ i, v (Y i) ≤ 1) (I : Fin b → Fin p) :
     residue v (basisMonomial Y I) = basisMonomial (fun i => residue v (Y i)) I := by
   rw [basisMonomial, residue_prod _ _ (fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (hY i))]

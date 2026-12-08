@@ -93,7 +93,7 @@ def fiberInOpenPolydisc (W : Fin j → Desingularization.NonarchimedeanAnalysis.
 
 variable {ι}
 
-omit [IsUltrametricDist E] [CompleteSpace E] in
+omit [IsUltrametricDist E] [CompleteSpace E] [CompleteSpace H] in
 lemma inOpenUnitPolydisc_evalMapped (hι : IsIsometric ι) {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E} (hW : IsIntegralNoConstant W) {e : Fin j → H} (he : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc e) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc (evalMapped ι W e) := inOpenUnitPolydisc_evalTsum (isIntegralNoConstant_map ι hι hW) he
 
@@ -110,7 +110,7 @@ lemma eq_of_evalMapped_eq (hι : IsIsometric ι) {W V : Fin j → Desingularizat
     (hee : evalMapped ι W e = evalMapped ι W e') : e = e' := by
   rw [← evalMapped_evalMapped_of_subst_eq_X hι hW hV h he, ← evalMapped_evalMapped_of_subst_eq_X hι hW hV h he', hee]
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [IsUltrametricDist E] in
 lemma evalMapped_artinSchreierSubst (_hι : IsIsometric ι) (p : ℕ) (a : Fin j) (π : E) {y : Fin j → H} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) :
     evalMapped ι (artinSchreierSubst p a π) y = artinSchreierMap p a (ι π) y := by
   funext m

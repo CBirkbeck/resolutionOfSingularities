@@ -9,7 +9,7 @@ section
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [IsAlgClosed P] [CompleteSpace P]
   [NormedField Q] [IsUltrametricDist Q] [CompleteSpace Q] {ι : P →+* Q}
 
-omit [IsAlgClosed P] [CompleteSpace P] [CompleteSpace Q] in
+omit [IsAlgClosed P] [CompleteSpace P] [CompleteSpace Q] [IsUltrametricDist P] in
 lemma eval₂_mem_polynomialClosure_of_mem {T t : Q} (ht : t ∈ polynomialClosure ι T) (W : P[X]) : W.eval₂ ι t ∈ polynomialClosure ι T := by
   rw [eval₂_eq_sum_range]
   exact (polynomialClosure ι T).sum_mem fun n _ => (polynomialClosure ι T).mul_mem (map_mem_polynomialClosure ι T _) ((polynomialClosure ι T).pow_mem ht n)

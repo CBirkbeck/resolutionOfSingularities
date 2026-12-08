@@ -70,7 +70,7 @@ lemma monomialSubst_mapDomain_castLE (hj : j ≤ n) (A : Fin n → Desingulariza
 
 variable [CompleteSpace P]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma comp_extendVars (hj : j ≤ n) {A : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hA : ∀ m, A (Fin.castLE hj m) = extendVars hj (B m)) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp A (extendVars hj f) = extendVars hj (Desingularization.NonarchimedeanAnalysis.Polydisc.comp B f) := by

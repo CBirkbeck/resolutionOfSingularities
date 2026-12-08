@@ -23,7 +23,7 @@ lemma isAdditive_coordChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l₀ i :
   · exact isAdditive_C_mul (isAdditive_X _) _
   · exact isAdditive_sub (isAdditive_X _) (isAdditive_C_mul (isAdditive_X_pow_prime_pow (p := p) _ _) _)
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 lemma aeval_coordChange_coordChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordChange p d x l₀) (coordChangeInv p d x l₀ i) = X i := by
   have hinv : ∀ q : ℕ, (C (x l₀)⁻¹ : MvPolynomial (Fin s) κ) ^ q * C (x l₀) ^ q = 1 := by
@@ -38,7 +38,7 @@ lemma aeval_coordChange_coordChangeInv (d : Fin s → ℕ) (x : Fin s → κ) (l
     simp only [coordChange, ite_eq_right hi]
     linear_combination (-(C (x i) * X l₀ ^ p ^ (d l₀ - d i))) * hinv (p ^ (d l₀ - d i))
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 lemma aeval_coordChangeInv_coordChange (d : Fin s → ℕ) (x : Fin s → κ) (l₀ : Fin s) (h0 : x l₀ ≠ 0) (i : Fin s) :
     aeval (coordChangeInv p d x l₀) (coordChange p d x l₀ i) = X i := by
   have hc : coordChangeInv p d x l₀ l₀ = C (x l₀)⁻¹ * X l₀ := by simp [coordChangeInv]
@@ -60,7 +60,7 @@ noncomputable def additiveComponent (p : ℕ) (d : Fin s → ℕ) (α : Fin s �
     (t : MvPolynomial (Fin s) κ) : MvPolynomial (Fin s) κ :=
   ∑ i ∈ Finset.range (d l + 1), C (α l i) * t ^ p ^ i
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 lemma additivePolyEval_eq_sum_additiveComponent (d : Fin s → ℕ) (α : Fin s → ℕ → κ) (y : Fin s → MvPolynomial (Fin s) κ) :
     additivePolyEval p d α y = ∑ l, additiveComponent p d α l (y l) := by
   simp [additivePolyEval, additiveComponent, algebraMap_eq]

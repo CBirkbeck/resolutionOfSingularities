@@ -18,6 +18,7 @@ noncomputable def linearPartSeminorm (y : Fin n → P) : ℝ := sInf (linearPart
 variable (hX : HasUnitCostCoordinatePresentation v Θ) (hp : 2 ≤ p)
 include hX hp
 
+omit [IsUltrametricDist P] in
 lemma linearPartCosts_nonempty (y : Fin n → P) : (linearPartCosts v Θ p y).Nonempty := by
   classical
   refine ⟨_, truncCostBound_nonneg 1 (∑ l, y l • X l), ∑ l, y l • X l, hasBoxPresentationLE_truncCostBound hX 1 _, ?_, fun l => ?_⟩
@@ -45,6 +46,7 @@ lemma mem_linearPartCosts_of_linearPartSeminorm_lt {y : Fin n → P} {c : ℝ} (
   obtain ⟨c', ⟨h0, f, hf, hf0, hf1⟩, hlt⟩ := exists_lt_of_csInf_lt (linearPartCosts_nonempty hX hp y) h
   exact ⟨h0.trans hlt.le, f, hf.mono hlt.le, hf0, hf1⟩
 
+omit [IsUltrametricDist P] in
 lemma linearPartSeminorm_le_of_forall_lt {y : Fin n → P} {a : ℝ} (_ : 0 ≤ a) (h : ∀ c, a < c → c ∈ linearPartCosts v Θ p y) :
     linearPartSeminorm v Θ p y ≤ a :=
   le_of_forall_gt_imp_ge_of_dense fun c hc => linearPartSeminorm_le (h c hc)

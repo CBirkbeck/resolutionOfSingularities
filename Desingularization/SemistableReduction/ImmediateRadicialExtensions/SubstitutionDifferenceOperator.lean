@@ -21,7 +21,7 @@ lemma coe_substHom_iterate (hτ : Desingularization.NonarchimedeanAnalysis.Polyd
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', coe_substHom, ih]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma comp_iterate_eq_self_of_iterate_X (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (hper : ∀ m, (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ)^[p] (X m) = X m) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
     (Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ)^[p] f = f := by

@@ -25,7 +25,7 @@ omit [Fintype σ] [IsUltrametricDist P] in
 lemma hasBoundedCoeffs_monomial_one (J : σ →₀ ℕ) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (monomial J (1 : P)) :=
   ⟨1, fun L => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma hasBoundedCoeffs_powerDecompComponent (rt : P → P) (q : ℕ) (hq : 0 < q) (hrt : ∀ x, rt x ^ q = x) {f : MvPowerSeries σ P}
     (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (I : σ → Fin q) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (powerDecompComponent rt q f I) := by
   obtain ⟨C0, hC⟩ := hf

@@ -219,6 +219,7 @@ lemma max_le_mul_sub_of_infDist (E : Set Ω) (z r : Ω) (c' : ℝ≥0) (hc : 1 �
     exact le_mul_of_one_le_left zero_le hc
 end
 
+omit hp in
 theorem polyTermBoundByInfDist_of_existsCompleteAlgClosedIsometricExtension (hA : ExistsCompleteAlgClosedIsometricExtension.{u} p) (h4 : InseparableRootFreeAndDerivBound.{u} p) : PolyTermBoundByInfDist.{u} p := by
   intro H _ _ v E z hzp hpos c' hc hρ b hb j
   classical

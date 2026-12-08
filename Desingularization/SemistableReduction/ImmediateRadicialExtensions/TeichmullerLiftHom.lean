@@ -44,7 +44,7 @@ theorem basisMonomial_zeroExponent : basisMonomial u (zeroExponent (p := p)) = 1
 omit [CharP A p] in
 theorem monomialProd_zeroExponent (ut : Fin n → A) : monomialProd p ut zeroExponent = 1 := by simp [monomialProd, zeroExponent]
 
-omit [CharP F p] in
+omit [CharP F p] [CompleteSpace F] [IsUltrametricDist F] [CharP A p] in
 theorem TeichmullerLimitData.teichmullerApprox_one (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 1 = 1 := by
   have he1 : e 1 = Pi.single zeroExponent 1 := by
     have := pBasisCoeff_basisMonomial_mul_pow J.T.he J.huniq (zeroExponent (p := p)) (1 : H)

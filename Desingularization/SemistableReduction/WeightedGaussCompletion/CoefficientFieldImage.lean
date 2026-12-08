@@ -97,13 +97,14 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p n P) (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P) (tay' : T.K' →+* Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
   (htl : ∀ x I, ‖coeff I (tay' x)‖ ≤ ‖x‖)
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] hp in
 lemma norm_psi_algebraMap {m : ℕ} (G' : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p m P) (c : P) :
     ‖G'.ψ (algebraMap P G'.O c)‖ = ‖c‖ := by
   rw [G'.iso]
   change Desingularization.NonarchimedeanAnalysis.supNorm (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) c) = _
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C]
 
+omit hp in
 include htl in
 omit [CharP P p] in
 lemma mk_baseCoords_eq_algebraMap_add (htu : ∀ m, tay' (T.u m) = C (T.u m : P) + X m) (i : Fin j) :

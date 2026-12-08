@@ -15,16 +15,16 @@ def matrixGenSum (a : Fin Δ.Fr.m) : T.KK := ∑ l, coeffFieldInclusion T (Δ.Fr
 
 def adjoinImageSubring : Subring P := Subring.closure ((T.K' : Set P) ∪ Set.range η)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma mem_adjoinClosure_of_mem_adjoinImageSubring {x : P} (hx : x ∈ adjoinImageSubring T) : x ∈ T.adjoinClosure := subset_closure hx
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma mem_adjoinImageSubring_of_mem_coeffField {x : P} (hx : x ∈ T.K') : x ∈ adjoinImageSubring T := Subring.subset_closure (Or.inl hx)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma eta_mem_adjoinImageSubring (h : K) : η h ∈ adjoinImageSubring T := Subring.subset_closure (Or.inr ⟨h, rfl⟩)
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma coe_matrixGenSum_eq_basis (a : Fin Δ.Fr.m) : (matrixGenSum T F Δ a : P) = F.x (Fin.cast Δ.em a) := by
   rw [F.x_eq, matrixGenSum]
   push_cast

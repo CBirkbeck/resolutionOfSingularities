@@ -17,8 +17,10 @@ theorem monomialIdeal_localizationAt_eq_map (E : Set (Fin r → ℤ)) :
     monomialIdeal k Q (LocalizationAt z) E = (monomialIdeal k Q S E).map (algebraMap S (LocalizationAt z)) := by
   rw [monomialIdeal_eq_map k Q (T := LocalizationAt z), monomialIdeal_eq_map k Q (T := S), Ideal.map_map, ← IsScalarTower.algebraMap_eq]
 
+omit hz in
 theorem unitFace_subset : unitFace k Q S z ⊆ (Q : Set (Fin r → ℤ)) := fun _ ⟨h, _⟩ => h
 
+omit hz in
 theorem mem_unitFace_iff (q : Q) : (q : Fin r → ℤ) ∈ unitFace k Q S z ↔ monomial k Q S q ∉ z :=
   ⟨fun ⟨_, h'⟩ => h', fun h => ⟨q.2, h⟩⟩
 
@@ -31,6 +33,7 @@ theorem add_mem_unitFace {a b : Fin r → ℤ} (ha : a ∈ unitFace k Q S z) (hb
   rw [e, ← monomial_mul]
   exact fun h => (hz.mem_or_mem h).elim hna hnb
 
+omit hz in
 theorem mem_unitFace_of_add_mem_left {a b : Fin r → ℤ} (ha : a ∈ Q) (hb : b ∈ Q) (h : a + b ∈ unitFace k Q S z) :
     a ∈ unitFace k Q S z := by
   obtain ⟨hab, hn⟩ := h
@@ -63,6 +66,7 @@ def saturationModUnitFace (k : Type u) [CommRing k] {r : ℕ} (Q : AddSubmonoid 
 theorem subset_saturationModUnitFace {E : Set (Fin r → ℤ)} (hE : IsMonoidIdeal Q E) : E ⊆ saturationModUnitFace k Q S z E :=
   fun a ha => ⟨hE.1 ha, 0, zero_mem_unitFace, by simpa using ha⟩
 
+omit hz in
 theorem isMonoidIdeal_saturationModUnitFace {E : Set (Fin r → ℤ)} (hE : IsMonoidIdeal Q E) : IsMonoidIdeal Q (saturationModUnitFace k Q S z E) := by
   refine ⟨fun a ha => ha.1, fun a ha b hb => ⟨Q.add_mem ha.1 hb, ?_⟩⟩
   obtain ⟨-, f, hf, hE'⟩ := ha

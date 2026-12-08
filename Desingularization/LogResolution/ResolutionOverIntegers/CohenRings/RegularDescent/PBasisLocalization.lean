@@ -11,6 +11,7 @@ section
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 theorem monomial_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {d : ℕ} (t : Fin d → R) (α : Fin d → Fin p) :
     NilpotentLifting.monomial (p := p) (fun i => f (t i)) α = f (NilpotentLifting.monomial t α) := by
   simp [NilpotentLifting.monomial, map_prod, map_pow]
@@ -77,6 +78,7 @@ theorem isPBasisOfRing_localization {R S : Type*} [CommRing R] [CommRing S] [Cha
   funext α
   exact sub_eq_zero.1 (congrFun hd α)
 
+omit hp in
 theorem isPBasisOfRing_mul_unit_pow {L : Type*} [CommRing L] {d : ℕ} {t : Fin d → L} (ht : IsPBasisOfRing p t)
     (w : Fin d → Lˣ) : IsPBasisOfRing p (fun i => t i * (w i : L) ^ p) := by
   classical

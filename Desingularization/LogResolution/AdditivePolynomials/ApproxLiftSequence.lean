@@ -118,7 +118,7 @@ theorem IsApproxLift.isApproxHom : IsApproxHom A φ₁ ε where
   mul y y' hy hy' := (isRestrictedSeriesLE_iff.1 (H.b y hy.1 y' hy'.1 hy.2 hy'.2).2).2
   one := by simpa using (isRestrictedSeriesLE_iff.1 (H.c 1 P₀.one_mem (by simp))).2
 
-omit [CharP P p] in
+omit [CharP P p] [IsUltrametricDist P] in
 theorem IsApproxLift.inUnitBall_pBasisCoeff {y : P} (hy : InUnitBall A y) (I : Fin s → Fin p) : InUnitBall A (pBasisCoeff p A z y I) :=
   Desingularization.LogResolution.AnalyticFrames.PBasisDigits.inUnitBall_pBasisCoeff H.pb hy I (Fact.out : p.Prime).ne_zero
 

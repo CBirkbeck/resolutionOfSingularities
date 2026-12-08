@@ -23,7 +23,7 @@ omit [CompleteSpace H] in
 lemma tateFractionField_le_closure_adjoinVariables {Pc : Subfield H} (hPc : (Pc : Set H) = closure (adjoinVariables P w : Set H)) :
     tateFractionField P w ≤ Pc := Subfield.closure_le.2 (tateAlgebra_subset_closure_adjoinVariables hPc)
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma exists_div_ne_zero_eq_of_mem_adjoinVariables {r : H} (hr : r ∈ adjoinVariables P w) :
     ∃ a ∈ polynomialValues P w, ∃ d ∈ polynomialValues P w, d ≠ 0 ∧ a / d = r := by
   obtain ⟨a, ha, d, hd, rfl⟩ := exists_div_eq_of_mem_adjoinVariables hr

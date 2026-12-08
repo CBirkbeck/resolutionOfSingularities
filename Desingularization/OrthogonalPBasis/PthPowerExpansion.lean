@@ -151,6 +151,7 @@ noncomputable def basisMonomial (z : Fin n → E) (I : Fin n → Fin p) : E := �
 noncomputable def shiftedMonomialSeries (z : Fin n → E) (I : Fin n → Fin p) : MvPowerSeries (Fin n) E :=
   ∏ m, (C (z m) + X m) ^ (I m : ℕ)
 
+omit hp in
 lemma prod_pow_mul_prod_pow {M : Type*} [CommMonoid M] (w : Fin n → M) (I J : Fin n → Fin p) :
     (∏ m, w m ^ (I m : ℕ)) * (∏ m, w m ^ (J m : ℕ)) =
       (∏ m, w m ^ (((I m : ℕ) + J m) % p)) * (∏ m, w m ^ (((I m : ℕ) + J m) / p)) ^ p := by
@@ -176,7 +177,7 @@ lemma eq_zero_of_sum_basisMonomial_mul_pow_eq_zero (hu : IsOrthonormalPBasis p z
 
 noncomputable def pthPowerExpansion (hu : IsOrthonormalPBasis p z) (x : E) : (Fin n → Fin p) → E := Classical.choose (hu.1 x)
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma eq_sum_pthPowerExpansion (hu : IsOrthonormalPBasis p z) (x : E) : x = ∑ I, basisMonomial z I * pthPowerExpansion hu x I ^ p :=
   Classical.choose_spec (hu.1 x)
 
@@ -214,9 +215,9 @@ noncomputable def truncatedTaylorMap (hu : IsOrthonormalPBasis p z) : ℕ → E 
   | 0, x => C x
   | N + 1, x => ∑ I, shiftedMonomialSeries z I * truncatedTaylorMap hu N (pthPowerExpansion hu x I) ^ p
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma truncatedTaylorMap_zero_eq_C (hu : IsOrthonormalPBasis p z) (x : E) : truncatedTaylorMap hu 0 x = C x := rfl
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma truncatedTaylorMap_succ (hu : IsOrthonormalPBasis p z) (N : ℕ) (x : E) :
     truncatedTaylorMap hu (N + 1) x = ∑ I, shiftedMonomialSeries z I * truncatedTaylorMap hu N (pthPowerExpansion hu x I) ^ p := rfl
 

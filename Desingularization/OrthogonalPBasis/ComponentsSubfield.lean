@@ -43,7 +43,7 @@ lemma hasComponentsIn_add {x y : E} (hx : HasComponentsIn p L z x) (hy : HasComp
   simp only [pow_one] at e
   exact ⟨_, fun I => L.add_mem (ha I) (hb I), e.symm⟩
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma hasComponentsIn_mul_pow {x c : E} (hx : HasComponentsIn p L z x) (hc : c ∈ L) : HasComponentsIn p L z (x * c ^ p) := by
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨fun I => a I * c, fun I => L.mul_mem (ha I) hc, ?_⟩

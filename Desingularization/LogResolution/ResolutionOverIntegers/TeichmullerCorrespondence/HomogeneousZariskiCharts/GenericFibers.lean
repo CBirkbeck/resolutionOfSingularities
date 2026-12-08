@@ -14,7 +14,7 @@ section
 variable {Λ K K' : Type u} [CommRing Λ] [Field K] [Field K'] [Algebra Λ K] [Algebra K K'] [Algebra Λ K']
   [IsScalarTower Λ K K'] [FaithfulSMul Λ K] [FaithfulSMul Λ K'] {jj jj' : ℕ}
 
-omit [FaithfulSMul Λ K'] in
+omit [FaithfulSMul Λ K'] [FaithfulSMul Λ K] in
 theorem exists_greatest_dominating_mem_space_of_le (F : EquivariantBoundaryVariety Λ K jj) (F' : EquivariantBoundaryVariety Λ K' jj') (hT : IsLocallyProductAffineTorusGraded F.G F'.G F.X F'.X)
     {R1 R : Subalgebra Λ K} (hR1 : R1 ∈ F.X) (hR : R ∈ F.X) (hle : R1 ≤ R)
     {R1' : Subalgebra Λ K'} (hR1' : R1' ∈ F'.X) (hd1 : Dominates (comapBase R1') R1) :

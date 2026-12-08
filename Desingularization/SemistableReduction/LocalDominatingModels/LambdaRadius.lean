@@ -6,6 +6,7 @@ open Desingularization.SemistableReduction.BallPresentations Desingularization.L
 universe u
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k]
 
+omit [Desingularization.PerfectBaseField k] in
 theorem existsLambdaRadius_of_existsStableIdealNormEq (L : LocalAlgebraInputs k) (_ : CubeTorusBallProperties k) (C : NormCalculus k) (FC : FamilyResults k) (DE : Desingularization.SemistableReduction.BallFamilies.ExistsStableIdealNormEq k) :
     ExistsLambdaRadius k := by
   intro A s W g₁ g₂ hs hW h1 h2 hg

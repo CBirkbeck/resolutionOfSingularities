@@ -10,6 +10,7 @@ universe u
 section
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasis_map_ringEquiv {A B : Type*} [CommRing A] [CommRing B] {ι' : Type} [Fintype ι'] [DecidableEq ι']
     {t : ι' → A} (ht : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p t) (e : A ≃+* B) : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p (e ∘ t) := by
   have hm : ∀ I, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p (e ∘ t) I = e (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial p t I) := by

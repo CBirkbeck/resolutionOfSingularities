@@ -15,6 +15,7 @@ def WindowEstimate {E : Type u} [NormedField E] (F : PerfectPBasisTriangularFram
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
 
+omit hp in
 theorem matrixStableUnderIsometries_iff_exists_windowEstimate {E : Type u} [NormedField E] (F : PerfectPBasisTriangularFrame p E) (e : ℕ) :
     F.MatrixStableUnderIsometries e ↔ ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ WindowEstimate F e C₀ t₀ := Iff.rfl
 

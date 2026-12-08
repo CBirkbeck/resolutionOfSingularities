@@ -12,7 +12,7 @@ variable (p : ℕ) [hp : Fact p.Prime]
 section
 variable {K : Type u} [Field K] [CharP K p]
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 private theorem isPIndependent_comp_equiv {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (e : κ ≃ ι)
     {t : ι → K} (ht : IsPIndependent p t) : IsPIndependent p (t ∘ e) := by
   let ε : (κ → Fin p) ≃ (ι → Fin p) := e.arrowCongr (Equiv.refl _)
@@ -26,7 +26,7 @@ private theorem isPIndependent_comp_equiv {ι κ : Type} [Fintype ι] [Decidable
       exact (Fintype.sum_equiv ε.symm _ _ (fun I => by simp)).trans rfl) (ε J)
   simpa using this
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 private theorem range_pMonomial_comp_equiv {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (e : κ ≃ ι)
     (t : ι → K) : Set.range (pMonomial p (t ∘ e)) = Set.range (pMonomial p t) := by
   let ε : (κ → Fin p) ≃ (ι → Fin p) := e.arrowCongr (Equiv.refl _)

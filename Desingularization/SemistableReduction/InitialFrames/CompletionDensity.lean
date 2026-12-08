@@ -48,7 +48,7 @@ lemma denseRange_fractionFieldToCompletion : DenseRange (fractionFieldToCompleti
   show Dense (Set.range _)
   rw [this]; exact UniformSpace.Completion.denseRange_coe
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma continuous_sumMonomialPowCompletion (u : τ → N) : Continuous (sumMonomialPowCompletion σ N p u) := by
   unfold sumMonomialPowCompletion
   exact continuous_finsetSum _ fun I _ => continuous_const.mul ((continuous_apply I).pow p)

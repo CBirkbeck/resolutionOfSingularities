@@ -19,6 +19,7 @@ theorem isPBasis_char_of_isPBasis {K : Type u} [Field K] [CharP K p] {ι : Type}
   rw [e] at h
   exact h
 
+omit hp in
 theorem charP_of_algebra (k K : Type u) [Field k] [CharP k p] [Field K] [Algebra k K] : CharP K p :=
   charP_of_injective_algebraMap (algebraMap k K).injective p
 

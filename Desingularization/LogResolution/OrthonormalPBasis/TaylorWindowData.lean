@@ -50,6 +50,7 @@ noncomputable def frameMatrix : Matrix (Fin S.F.m) (Fin S.F.m) Kb := S.F.M.map S
 
 noncomputable def entryBound : ℝ := entryNormBound S.frameMatrix * entryNormBound S.frameMatrix⁻¹
 
+omit hp in
 theorem one_le_entryBound : 1 ≤ S.entryBound := one_le_mul_of_one_le_of_one_le (one_le_entryNormBound _) (one_le_entryNormBound _)
 
 noncomputable def scaledWindowConst : ℝ := S.C₀ * n * p

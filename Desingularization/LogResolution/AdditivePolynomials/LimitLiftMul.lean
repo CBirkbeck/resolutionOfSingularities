@@ -13,7 +13,7 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : IsApproxLift p P₀ N A z zs φ₁ ε)
 include H
 
-omit [CompleteSpace P] [CharP P p] in
+omit [CompleteSpace P] [CharP P p] [IsUltrametricDist P] in
 theorem IsApproxLift.mul_eq_sum_addDigit_addCarry {y y' : P} (hy : InUnitBall A y) (hy' : InUnitBall A y') : y * y' = ∑ I : Fin s → Fin p, ∑ J : Fin s → Fin p,
     evalMonomial z (addDigit (one_lt_prime (p := p)) I J) *
       (evalMonomial z (addCarry (one_lt_prime (p := p)) I J) * (pBasisCoeff p A z y I * pBasisCoeff p A z y' J)) ^ p := by

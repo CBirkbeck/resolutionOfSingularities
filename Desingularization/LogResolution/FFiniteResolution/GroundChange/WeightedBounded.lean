@@ -644,12 +644,12 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
   {κ : Type u} [Field κ] (F : FrobeniusFiniteFrame p E κ) {R ε : ℝ}
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma weightedGaussNorm_nonneg (hR : 0 < R) (hε : 0 < ε) {f : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E} (hf : IsWeightedRestricted R ε f) :
     0 ≤ weightedGaussNorm R ε f :=
   le_trans (mul_nonneg (norm_nonneg _) (weight_pos hR hε 0).le) (le_weightedGaussNorm hf 0)
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma pow_le_weight_finToFinsupp (hR : 1 ≤ R) (hε : 0 < ε) (hε1 : ε < 1) (S : Fin F.m ⊕ Fin F.M1 → Fin p) :
     ε ^ (p * Fintype.card (Fin F.m ⊕ Fin F.M1)) ≤ weight R ε (finToFinsupp S) := by
   unfold weight

@@ -61,6 +61,7 @@ theorem algebraMap_neg_nextCoeff_eq_sum_aroots {K L : Type*} [Field K] [Field L]
   rw [nextCoeff_map (algebraMap K L).injective] at h
   rw [map_neg, h, neg_neg]
 
+omit hp in
 theorem natCast_ne_zero_of_pos_of_lt_char {L : Type*} [Field L] [CharP L p] {m : ℕ} (h0 : 0 < m) (hm : m < p) :
     (m : L) ≠ 0 := by
   rw [Ne, CharP.cast_eq_zero_iff L p]
@@ -124,7 +125,7 @@ theorem isIntegral_of_pow_mem (E : Subfield Ω) {z : Ω} (hzp : z ^ p ∈ E) : I
     have : z ^ p = algebraMap E Ω ⟨z ^ p, hzp⟩ := rfl
     rw [this]; exact isIntegral_algebraMap)
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 theorem norm_pow_sub_eq_of_mem_aroots_minpoly (F : Subfield (ValuationCompletion w)) [CompleteSpace F] (x0 : F) (h1 : 1 < ‖(x0 : ValuationCompletion w)‖)
     {α : ValuationCompletion w} (hα : IsIntegral F α) {r : ValuationCompletion w} (hr : r ∈ (minpoly F α).aroots (ValuationCompletion w)) (c : F) :
     ‖r ^ p - (c : ValuationCompletion w)‖ = ‖α ^ p - (c : ValuationCompletion w)‖ := by

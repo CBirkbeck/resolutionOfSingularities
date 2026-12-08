@@ -33,6 +33,7 @@ theorem eq_of_nsmul_eq {l l' : Fin (j + 1) → ℤ} (h : p • l = p • l') : l
   simp only [Pi.smul_apply, nsmul_eq_mul] at h1
   exact mul_left_cancel₀ (by exact_mod_cast hp.out.ne_zero) h1
 
+omit hp in
 theorem monomial_mem {D : ℕ} (h : Fin D → A) (lh : Fin D → Fin (j + 1) → ℤ) (hh : ∀ i, h i ∈ 𝒜 (lh i))
     (a : Fin D → Fin p) : NilpotentLifting.monomial h a ∈ 𝒜 (∑ i, (a i : ℕ) • lh i) := by
   unfold NilpotentLifting.monomial

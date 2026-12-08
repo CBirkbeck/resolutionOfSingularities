@@ -9,6 +9,7 @@ variable {H : Type u} [NormedField H] [IsUltrametricDist H] [CompleteSpace H] {m
   {P : Subfield H} {w : Fin m → H} (hG : AffinoidFrames.IsGaussVariables P w) (Pc : Subfield H)
   (hPc : (Pc : Set H) = closure (AffinoidFrames.adjoinSubfield P w : Set H))
 
+omit [IsUltrametricDist H] in
 include hPc in
 omit [CompleteSpace H] in
 lemma coe_adjoinPoint_mem_closure (z : adjoinPoint P w) : (z : H) ∈ Pc := by

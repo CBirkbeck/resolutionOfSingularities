@@ -32,7 +32,7 @@ lemma isTaylorMap_apply_algebraMap (p : ℕ) [Fact p.Prime] [CharP E p] [IsAlgCl
     rw [coeff_C, ite_eq_right hK, h1, map_pow, map_pow,
       coeff_pow_expChar_pow_eq_zero_of_not_dvd p _ (K i) (i := i) (not_pow_dvd_self hp.two_le hi)]
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] [IsUltrametricDist P] in
 lemma varsSubset_range_inl_isTaylorMap (p : ℕ) [Fact p.Prime] [CharP P p] [CharP E p] [IsAlgClosed P]
     (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hX : ∀ l, X l ∈ O) (ψ : O →+* E) (z' : Fin m' → E)
     (hT : IsTaylorMap (Sum.elim (fun l => ψ ⟨X l, hX l⟩) z') T) (f : O) :

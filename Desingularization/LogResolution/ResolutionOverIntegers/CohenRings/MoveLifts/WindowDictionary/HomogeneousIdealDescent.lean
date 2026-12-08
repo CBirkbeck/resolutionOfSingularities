@@ -45,7 +45,7 @@ def HomogeneousIdealDescendsAlongProjection (eqv : PointSpace Λ KV → Prop) (y
       ∀ (P : UntiltPoint Vp Λ KV t) (P' : UntiltPoint Vp Λ yy.tiltData.Kh t) (τ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint Vp kb yy.tiltData.Kb), P ∈ boundaryPoints (Vp := Vp) (t := t) F V →
         UntiltPointRestriction.IsRestriction yy.tiltData.ι P' P → yy.tiltData.T.Corresponds P' τ → untiltIdealNorm V J₀ P = untiltIdealNorm yy.tiltData.T.F.X J' P'
 
-omit [FaithfulSMul Λ KV] in
+omit [FaithfulSMul Λ KV] [Desingularization.LogResolution.FFiniteCharPos kb] in
 theorem exists_invariantIdeal_idealNorm_eq_pow_of_tiltFrame {eqv : PointSpace Λ KV → Prop} 
     (hT : ∀ {e : ℕ} {s : Fin e → Λ} {φ : Λ →+* Λ} (hW : FrobeniusLiftBase Λ p kb red s t φ), NormFunctionTransfer Vp Λ kb hW)
     (hstd : TiltStandingHypotheses Vp red F eqv V Tv r₀ om om) (yy : TiltFrame Vp Λ kb red F V Tv r₀ om)

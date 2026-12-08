@@ -36,7 +36,7 @@ section
 variable {E H : Type u} [NormedField E] [NormedField H] [IsUltrametricDist H] [CompleteSpace H]
   (ι : E →+* H)
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsUltrametricDist H] in
 lemma subst_eq_cmp {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (hW : IntegralWithZeroConstantCoeff W) (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) : subst W F = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W F :=
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst (fun m => (hW m).2) F).symm
 

@@ -71,7 +71,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [map_mul]
     exact Submodule.smul_mem _ (⟨_, hc⟩ : R) a
 
-omit [Algebra K K''] [IsScalarTower k K K''] [IsScalarTower K K' K''] in
+omit [Algebra K K''] [IsScalarTower k K K''] [IsScalarTower K K' K''] [FaithfulSMul k K''] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.HomogeneousGeneratorUnits.exists_homogeneous_generator_isUnitIn {F₀ : EquivariantBoundaryVariety k K 0} {l : ℕ} (X' : FrameOverBase F₀ l K') {J : IdealSheaf k K'} (hJ : X'.F.G.IsHomogeneousIdeal X'.F.X J)
     {R : Subalgebra k K''} (hL : IsLocalSubalgebra R) {m : K'} (hm : m ≠ 0)
     (hgen : pullToExtension X'.F.X J R = spanIn R {algebraMap K' K'' m}) :

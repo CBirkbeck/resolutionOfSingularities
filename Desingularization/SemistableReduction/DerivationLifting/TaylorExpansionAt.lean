@@ -29,12 +29,12 @@ theorem taylorExpansionAt_mul {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (
   rw [map_mul, powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt, powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt, powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt, map_mul,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul (admissible_translate_of_norm_lt_one hc) (norm_nonneg c) hc ((isBounded_powerSeriesEquivMvPowerSeriesFinOne_iff f).2 hf) ((isBounded_powerSeriesEquivMvPowerSeriesFinOne_iff g).2 hg)]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem taylorExpansionAt_C (c a : P) : taylorExpansionAt c (PowerSeries.C a) = PowerSeries.C a := by
   apply powerSeriesEquivMvPowerSeriesFinOne.injective
   rw [powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt, powerSeriesEquivMvPowerSeriesFinOne_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem taylorExpansionAt_X (c : P) : taylorExpansionAt c (PowerSeries.X : PowerSeries P) = PowerSeries.C c + PowerSeries.X := by
   apply powerSeriesEquivMvPowerSeriesFinOne.injective
   rw [powerSeriesEquivMvPowerSeriesFinOne_taylorExpansionAt, powerSeriesEquivMvPowerSeriesFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, map_add, powerSeriesEquivMvPowerSeriesFinOne_C, powerSeriesEquivMvPowerSeriesFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]

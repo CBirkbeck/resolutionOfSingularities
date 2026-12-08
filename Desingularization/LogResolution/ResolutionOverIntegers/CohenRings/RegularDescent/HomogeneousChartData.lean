@@ -45,12 +45,13 @@ theorem liftCoaction_sub_single_mem_of_homogeneous (M : ℕ) {l : G} {a : R} (ha
 theorem liftCoaction_definingEquation_mem (M : ℕ) : liftCoaction H M (C.definingEquation p) ∈ definingIdealGroupAlgebra C G M := by
   rw [← Ideal.Quotient.eq_zero_iff_mem, mk_liftCoaction, toGroupAlgebraQuotient_definingEquation]
 
+omit hp in
 theorem prod_coord_pow_mem_and_toQuotient_monomial : (∏ i, H.tR i ^ C.α i) ∈ 𝒜 (∑ i, C.α i • H.wt i) ∧
     Ideal.Quotient.mk _ C.monomial = E.ι (∏ i, H.tR i ^ C.α i) := by
   refine ⟨SetLike.prod_pow_mem_graded _ _ _ _ (fun i _ => H.htR i), ?_⟩
   simp only [map_prod, map_pow, H.hι, StrictLogChart.monomial, StrictLogChart.coord]
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem single_mem_chartIdealGroupAlgebra (M : ℕ) (l : G) {b : QuotientPow C M} (hb : b ∈ chartIdeal C M) : single l b ∈ chartIdealGroupAlgebra C G M := by
   have : single l b = algebraMap (QuotientPow C M) (QuotientPowGroupAlgebra C G M) b * single l 1 := by
     rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, single_mul_single, zero_add, mul_one]; rfl
@@ -116,6 +117,7 @@ theorem ringHom_ext_of_definingEquation_of_monomial_pow (M : ℕ) {X : Type*} [C
   ext s
   rw [← hL1, ← hL2, hL]
 
+omit hp in
 theorem definingIdeal_map_algebraMap_self (M : ℕ) : (definingIdeal C M).map (algebraMap (QuotientPow C M) (QuotientPow C M)) = definingIdeal C M := by
   rw [Algebra.algebraMap_self, Ideal.map_id]
 

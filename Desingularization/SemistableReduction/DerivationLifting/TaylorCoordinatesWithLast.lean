@@ -105,6 +105,7 @@ theorem norm_jacobianAtOrigin_embeddedTaylorCoeffCoordsWithLast : ‖jacobianAtO
   have h3 : 1 = ‖jacobianAtOrigin (coeffTaylorEmbeddedCoordsWithLast Z hT)‖ * ‖jacobianAtOrigin (embeddedTaylorCoeffCoordsWithLast Z hT)‖ := by rw [← norm_mul, ← h, norm_one]
   nlinarith [norm_nonneg (jacobianAtOrigin (embeddedTaylorCoeffCoordsWithLast Z hT)), norm_nonneg (jacobianAtOrigin (coeffTaylorEmbeddedCoordsWithLast Z hT))]
 
+omit hp in
 lemma coeff_single_one_coeffTaylorDiffAtLastZero (a b : Fin (j + 1)) :
     coeff (Finsupp.single b 1) (coeffTaylorDiffAtLastZero Z hT a) = coeff (Finsupp.single (Sum.inl b) 1) (embeddedTaylorCoeffCoordsSubConst Z hT a) := by
   rw [coeffTaylorDiffAtLastZero, coeff_single_one_subst (constantCoeff_lastVariableZeroSubst j Z.E.Q), Fintype.sum_sum_type]

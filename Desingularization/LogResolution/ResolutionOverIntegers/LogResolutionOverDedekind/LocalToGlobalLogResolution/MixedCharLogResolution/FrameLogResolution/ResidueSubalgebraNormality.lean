@@ -23,7 +23,7 @@ theorem exists_eq_div_mem_residueSubalgebra (hρ : IsResidueMap O ρ) {A : Subal
   have e : (⟨s * t, hAO hst⟩ : O) = ⟨s, hAO hsA⟩ * t := rfl
   rw [e, map_mul, mul_div_cancel_left₀ _ hs0]
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem isNormal_residueSubalgebra_of_forall_prime (hρ : IsResidueMap O ρ) {A : Subalgebra k K} (hAO : A ≤ O)
     (hN : ∀ P : Ideal A, P.IsPrime → localizationAt A P ≤ O → IsNormal (residueSubalgebra O ρ (localizationAt A P))) : IsNormal (residueSubalgebra O ρ A) := by
   intro x hx

@@ -16,6 +16,7 @@ def multiIndexMod (K : Fin n →₀ ℕ) : Fin n → Fin p := fun m => ⟨K m % 
 
 noncomputable def multiIndexDiv (p : ℕ) (K : Fin n →₀ ℕ) : Fin n →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => K m / p
 
+omit hp in
 @[simp] lemma finsuppOfResidues_apply (R : Fin n → Fin p) (m : Fin n) : finsuppOfResidues R m = R m := by simp [finsuppOfResidues]
 @[simp] lemma multiIndexDiv_apply (K : Fin n →₀ ℕ) (m : Fin n) : multiIndexDiv p K m = K m / p := by simp [multiIndexDiv]
 
@@ -40,6 +41,7 @@ lemma multiIndexDiv_smul_add (I : Fin n →₀ ℕ) (R : Fin n → Fin p) : mult
   simp only [multiIndexDiv_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, finsuppOfResidues_apply]
   rw [Nat.mul_add_div hp.out.pos, Nat.div_eq_of_lt (R m).2, add_zero]
 
+omit hp in
 lemma prod_X_pow_eq_monomial {Ω : Type u} [CommRing Ω] (R : Fin n → Fin p) :
     (∏ m, (X m : MvPowerSeries (Fin n) Ω) ^ (R m : ℕ)) = monomial (finsuppOfResidues R) 1 := by
   classical
@@ -161,7 +163,7 @@ lemma hasBoundedCoeffs_monomial (K : Fin n →₀ ℕ) : HasBoundedCoeffs (monom
   classical
   exact ⟨1, fun I => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 lemma hasBoundedCoeffs_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (hg : ∀ R, HasBoundedCoeffs (g R)) :
     HasBoundedCoeffs (∑ R, monomial (finsuppOfResidues R) 1 * g R ^ p) :=
   hasBoundedCoeffs_sum _ _ fun R _ => hasBoundedCoeffs_mul (hasBoundedCoeffs_monomial _) (hasBoundedCoeffs_pow (hg R) p)

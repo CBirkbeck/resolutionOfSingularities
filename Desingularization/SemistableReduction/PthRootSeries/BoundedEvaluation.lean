@@ -49,7 +49,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ]
 noncomputable def boundedMonomial (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A :=
   boundedC A (basisMonomial z fun i => I (Sum.inl i)) * boundedX A ^ (I (Sum.inr 0) : ℕ)
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma coe_boundedMonomial (z : σ → A) (I : σ ⊕ Fin 1 → Fin p) : (boundedMonomial z I : PowerSeries A) = seriesMonomial z I := rfl
 
 lemma supNorm_boundedX : Desingularization.NonarchimedeanAnalysis.supNorm ((boundedX A : _root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.boundedSeries A) : PowerSeries A) = 1 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_X _

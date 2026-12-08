@@ -229,7 +229,7 @@ theorem logChartResidueFieldSeparable : Desingularization.SemistableReduction.Bi
 omit [Fact (Nat.Prime p)] [CharP k p] in
 theorem gaussNormProperties : Desingularization.SemistableReduction.BallFamilies.GaussNormProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.gaussNormProperties k
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] in
 theorem existsLogCoordinatesWithResidueParameter : Desingularization.SemistableReduction.BallFamilies.ExistsLogCoordinatesWithResidueParameter k := by
   exact Desingularization.SemistableReduction.BallFamilies.existsLogCoordinatesWithResidueParameter k
 omit [Fact (Nat.Prime p)] [CharP k p] in
@@ -248,10 +248,10 @@ omit [Desingularization.PerfectBaseField k] [Fact (Nat.Prime p)] [CharP k p] in
 theorem wallIdealsPrincipal : Desingularization.SemistableReduction.BallFamilies.WallIdealsPrincipal k := by
   exact Desingularization.SemistableReduction.BallFamilies.wallIdealsPrincipal k
     (Desingularization.SemistableReduction.LocalRefinement.LogRegularChartPropositions.chartSpectrum_properties k p n hE)
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] in
 theorem existsMuPowerGrading : Desingularization.SemistableReduction.BallFamilies.ExistsMuPowerGrading k := by
   exact Desingularization.SemistableReduction.BallFamilies.existsMuPowerGrading k
-omit [Fact (Nat.Prime p)] [CharP k p] in
+omit [Fact (Nat.Prime p)] [CharP k p] [Desingularization.PerfectBaseField k] in
 theorem coeffSpanProperties : Desingularization.SemistableReduction.BallFamilies.CoeffSpanProperties k := by
   exact Desingularization.SemistableReduction.BallFamilies.coeffSpanProperties k
 omit [Fact (Nat.Prime p)] [CharP k p] in

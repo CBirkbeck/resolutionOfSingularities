@@ -27,7 +27,7 @@ lemma add_mem_pthPowerSpan {x y : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) (hy
   refine Finset.sum_congr rfl fun I _ => ?_
   simp only [Pi.add_apply, add_pow_char]; ring
 
-omit [CharP M p] in
+omit [CharP M p] hp in
 lemma mul_pow_mem_pthPowerSpan {x c : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) (hc : c ∈ F0) :
     x * c ^ p ∈ pthPowerSpan (p := p) F0 w := by
   obtain ⟨a, ha, rfl⟩ := hx
@@ -81,7 +81,7 @@ lemma pow_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) {x : M} (hx : x ∈ pthPower
   | zero => simpa using one_mem_pthPowerSpan (p := p) hw
   | succ n ih => rw [pow_succ]; exact mul_mem_pthPowerSpan hw ih hx
 
-omit [CharP M p] in
+omit [CharP M p] hp in
 lemma mem_of_mem_pthPowerSpan (hw : ∀ m, w m ∈ F0) {x : M} (hx : x ∈ pthPowerSpan (p := p) F0 w) : x ∈ F0 := by
   obtain ⟨a, ha, rfl⟩ := hx
   exact F0.sum_mem fun I _ => F0.mul_mem (F0.prod_mem fun m _ => F0.pow_mem (hw m) _)

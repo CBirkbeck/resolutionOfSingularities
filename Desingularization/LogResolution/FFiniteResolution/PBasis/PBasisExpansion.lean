@@ -12,6 +12,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 def exponentCarry (p : ℕ) (I J : ι → Fin p) (i : ι) : ℕ := ((I i : ℕ) + J i) / p
 
+omit hp in
 theorem pMonomial_mul {S : Type*} [CommRing S] (u : ι → S) (I J : ι → Fin p) :
     pMonomial p u I * pMonomial p u J = pMonomial p u (I + J) * (∏ i, u i ^ exponentCarry p I J i) ^ p := by
   unfold pMonomial
@@ -36,6 +37,7 @@ theorem sum_pMonomial_mul_sum_pMonomial {S : Type*} [CommRing S] (u : ι → S) 
   rw [← hMemFilter.2]
   linear_combination (x IJ.1 * y IJ.2) * this
 
+omit hp in
 theorem map_pMonomial {S S' : Type*} [CommRing S] [CommRing S'] (g : S →+* S') (u : ι → S) (I : ι → Fin p) :
     g (pMonomial p u I) = pMonomial p (g ∘ u) I := by simp [pMonomial, map_prod, map_pow]
 
@@ -46,11 +48,11 @@ variable {R : Type u} [CommRing R] [CharP R p] {ι : Type} [Fintype ι] [Decidab
 
 noncomputable def components (ht : IsPBasis p t) (f : R) : (ι → Fin p) → R := (ht f).choose
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 theorem eq_sum_pMonomial_mul_components_pow (ht : IsPBasis p t) (f : R) : f = ∑ I, pMonomial p t I * components ht f I ^ p :=
   (ht f).choose_spec.1
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 theorem components_eq_of_eq_sum (ht : IsPBasis p t) {f : R} {a : (ι → Fin p) → R} (h : f = ∑ I, pMonomial p t I * a I ^ p) :
     components ht f = a := ((ht f).choose_spec.2 a h).symm
 

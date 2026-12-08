@@ -19,6 +19,7 @@ def exponentMod (e : Fin N →₀ ℕ) : Fin N → Fin p := fun i => ⟨e i % p,
 
 def exponentDiv (p : ℕ) (e : Fin N →₀ ℕ) : Fin N →₀ ℕ := Finsupp.equivFunOnFinite.symm (fun i => e i / p)
 
+omit hp in
 @[simp] theorem reducedExponent_apply (δ : Fin N → Fin p) (i : Fin N) : reducedExponent δ i = δ i := rfl
 
 @[simp] theorem exponentDiv_apply (e : Fin N →₀ ℕ) (i : Fin N) : exponentDiv p e i = e i / p := rfl
@@ -57,10 +58,12 @@ def IsPBasisPair (p : ℕ) (t : Fin d → A) (y : Fin N → A) : Prop :=
   ∀ a : A, ∃! c : (Fin d → Fin p) × (Fin N → Fin p) → A,
     a = ∑ γ, c γ ^ p * (NilpotentLifting.monomial t γ.1 * NilpotentLifting.monomial y γ.2)
 
+omit hp in
 theorem monomial_append (t : Fin d → A) (y : Fin N → A) (α : Fin d → Fin p) (δ : Fin N → Fin p) :
     NilpotentLifting.monomial (Fin.append t y) (Fin.append α δ) = NilpotentLifting.monomial t α * NilpotentLifting.monomial y δ := by
   simp [NilpotentLifting.monomial, Fin.prod_univ_add]
 
+omit hp in
 theorem bijective_fin_append :
     Function.Bijective (fun γ : (Fin d → Fin p) × (Fin N → Fin p) => Fin.append γ.1 γ.2) := by
   constructor
@@ -108,6 +111,7 @@ theorem prod_monomial_single (s : Finset (Fin N)) (f : Fin N → ℕ) :
   | empty => simp [monomial_zero_one]
   | insert i s hi ih => rw [Finset.prod_insert hi, Finset.sum_insert hi, ih, monomial_mul_monomial, one_mul]
 
+omit hp in
 theorem monomial_X_mvPowerSeries (δ : Fin N → Fin p) :
     NilpotentLifting.monomial (fun j => (X j : MvPowerSeries (Fin N) B)) δ = monomial (reducedExponent δ) 1 := by
   simp only [NilpotentLifting.monomial, X_pow_eq]
@@ -116,6 +120,7 @@ theorem monomial_X_mvPowerSeries (δ : Fin N → Fin p) :
     ext i; simp [reducedExponent, Finsupp.finsetSum_apply, Finsupp.single_apply]
   rw [hex]
 
+omit hp in
 theorem monomial_C_mvPowerSeries {d : ℕ} (t : Fin d → B) (α : Fin d → Fin p) :
     NilpotentLifting.monomial (fun i => (C (t i) : MvPowerSeries (Fin N) B)) α = C (NilpotentLifting.monomial t α) := by
   simp [NilpotentLifting.monomial, map_prod, map_pow]
@@ -197,17 +202,18 @@ open MvPolynomial
 
 variable {B : Type*} [CommRing B] [CharP B p] {d N : ℕ}
 
-omit [CharP B p] in
+omit [CharP B p] hp in
 theorem monomial_X_mvPolynomial (δ : Fin N → Fin p) :
     NilpotentLifting.monomial (fun j => (X j : MvPolynomial (Fin N) B)) δ = monomial (reducedExponent δ) 1 := by
   rw [monomial_eq, C_1, one_mul, Finsupp.prod_fintype _ _ (by simp)]
   rfl
 
-omit [CharP B p] in
+omit [CharP B p] hp in
 theorem monomial_C_mvPolynomial (t : Fin d → B) (α : Fin d → Fin p) :
     NilpotentLifting.monomial (fun i => (C (t i) : MvPolynomial (Fin N) B)) α = C (NilpotentLifting.monomial t α) := by
   simp [NilpotentLifting.monomial, map_prod, map_pow]
 
+omit hp in
 theorem map_monomial {A A' : Type*} [CommRing A] [CommRing A'] (φ : A →+* A') {n : ℕ} (f : Fin n → A)
     (α : Fin n → Fin p) : φ (NilpotentLifting.monomial f α) = NilpotentLifting.monomial (fun i => φ (f i)) α := by
   simp [NilpotentLifting.monomial, map_prod, map_pow]
@@ -262,6 +268,7 @@ section
 
 open MvPowerSeries
 
+omit hp in
 theorem isPBasis_of_subsingleton {A : Type*} [CommRing A] [Subsingleton A] {n : ℕ} (t : Fin n → A) :
     NilpotentLifting.IsPBasis p t :=
   fun _ => ⟨fun _ => 0, Subsingleton.elim _ _, fun _ _ => funext fun _ => Subsingleton.elim _ _⟩
@@ -273,6 +280,7 @@ theorem isPBasis_mk_of_ker_eq_span {A B : Type*} [CommRing A] [CommRing B] (f : 
   PowerSeriesStrictLogChart.isPBasis_of_ringEquiv ((Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hf))
     _ _ (fun _ => rfl) h
 
+omit hp in
 theorem natCast_quotient_span_self_eq_zero {S : Type*} [CommRing S] : ((p : ℕ) : S ⧸ Ideal.span {(p : S)}) = 0 := by
   rw [← map_natCast (Ideal.Quotient.mk _), Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.mem_span_singleton_self _
@@ -300,6 +308,7 @@ theorem C_dvd_iff_dvd_coeff (a : S) (f : MvPowerSeries (Fin N) S) : C a ∣ f �
     choose q hq using h
     exact ⟨mkPowerSeries q, by ext e; rw [coeff_C_mul, coeff_mkPowerSeries, ← hq e]⟩
 
+omit hp in
 theorem mem_span_natCast_pow_iff_dvd_coeff (n : ℕ) (f : MvPowerSeries (Fin N) S) :
     f ∈ Ideal.span {((p : ℕ) : MvPowerSeries (Fin N) S)} ^ n ↔ ∀ e, (p : S) ^ n ∣ coeff e f := by
   rw [Ideal.span_singleton_pow, Ideal.mem_span_singleton, ← map_natCast (C (σ := Fin N) (R := S)) p, ← map_pow,
@@ -336,6 +345,7 @@ theorem isAdicComplete_mvPowerSeries (hS : IsAdicComplete (Ideal.span {(p : S)})
       exact (smodEq_span_pow_iff_dvd_sub _ _ _ _).1 (hL e n)⟩
   exact {}
 
+omit hp in
 theorem isSMulRegular_mvPowerSeries (hreg : IsSMulRegular S (p : S)) :
     IsSMulRegular (MvPowerSeries (Fin N) S) ((p : ℕ) : MvPowerSeries (Fin N) S) := by
   intro f g h
@@ -348,6 +358,7 @@ abbrev powerSeriesModP (N : ℕ) (S : Type*) [CommRing S] :
     MvPowerSeries (Fin N) S →+* MvPowerSeries (Fin N) (S ⧸ Ideal.span {(p : S)}) :=
   MvPowerSeries.map (Ideal.Quotient.mk _)
 
+omit hp in
 theorem powerSeriesModP_surjective : Function.Surjective (powerSeriesModP (p := p) N S) := by
   intro g
   choose q hq using fun e => Ideal.Quotient.mk_surjective (I := Ideal.span {(p : S)}) (coeff e g)

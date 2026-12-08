@@ -11,7 +11,7 @@ variable {Λ K₂ K₃ : Type u} [CommRing Λ] [Field K₂] [Algebra Λ K₂] [F
   (hmap : ∀ x : AA₀, algebraMap K₂ K₃ (x : K₂) = ((φ x : AA) : K₃))
 include hmap
 
-omit [FaithfulSMul Λ K₂] in
+omit [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem le_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] : AA₀ ≤ comapBase (K := K₂) (localizationAt AA P) := fun x hx => by
   show algebraMap K₂ K₃ x ∈ localizationAt AA P
   rw [show x = ((⟨x, hx⟩ : AA₀) : K₂) from rfl, hmap]
@@ -31,7 +31,7 @@ theorem dominates_comapBase_localizationAt (P : Ideal AA) [hP : P.IsPrime] :
     exact (hd.2 ⟨Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR a.2, hn⟩).2 hu
   rw [e1, LaurentChartExtendedIdeal.isUnitIn_comapBase_iff, hmap, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hP, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.AwayLocalization.isUnitIn_localizationAt_iff hQ, Ideal.mem_comap]
 
-omit [IsScalarTower Λ K₂ K₃] in
+omit [IsScalarTower Λ K₂ K₃] [FaithfulSMul Λ K₂] [FaithfulSMul Λ K₃] in
 theorem isUnitIn_iff_forall_away_mem (h : AA₀) (hh0 : (h : K₂) ≠ 0) {R : Subalgebra Λ K₃} (hR : R ∈ spec AA) :
     IsUnitIn R ((φ h : AA) : K₃) ↔ ∀ a ∈ away AA₀ (h : K₂), algebraMap K₂ K₃ a ∈ R := by
   have hAR := Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.le_of_mem_spec hR

@@ -13,7 +13,7 @@ namespace IsOrthonormalBasisOverSubst
 variable (hB : IsOrthonormalBasisOverSubst w d bas)
 include hB
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma card_pos : 0 < d := by
   rcases Nat.eq_zero_or_pos d with h | h
   · subst h
@@ -21,7 +21,7 @@ lemma card_pos : 0 < d := by
     simp at this
   · exact h
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma one_eq_sum_basisCoeffs : (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = ∑ i, subst w (basisCoeffs hB 1 i) * bas i := hB.eq_sum_basisCoeffs Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one
 
 omit [CompleteSpace P] in

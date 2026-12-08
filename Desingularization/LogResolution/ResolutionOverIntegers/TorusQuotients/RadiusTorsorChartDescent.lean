@@ -42,7 +42,7 @@ theorem exists_radiusTorsorChart_isUnitIn {j : ℕ} {F : EquivariantBoundaryVari
   have hm : m₂ / m₁ ≠ 0 := by intro h; apply hu.2.1; rw [h, map_zero, zero_mul]
   exact ⟨A, m₁, m₂, hRadiusTorsorChartData, hRA, hu, fun h => hm (by rw [h, div_zero]), fun h => hm (by rw [h, zero_div])⟩
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem exists_mem_piece_of_isRadiusTorsorChartData {j : ℕ} {F : EquivariantBoundaryVariety k K j} {V' : PointSpace k K} {Nn Dd : IdealSheaf k K} {r : ℕ} {T : K'}
     {F' : EquivariantBoundaryVariety k K' (j + 1)} (hTO : IsRadiusTorsorFrame F V' Nn Dd r T F') {A : Subalgebra k K} {m₁ m₂ : K}
     (hRadiusTorsorChartData : IsRadiusTorsorChartData F.G V' Nn Dd A m₁ m₂) :

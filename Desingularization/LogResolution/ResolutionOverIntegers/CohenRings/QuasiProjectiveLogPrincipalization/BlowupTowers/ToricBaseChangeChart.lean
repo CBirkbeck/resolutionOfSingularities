@@ -165,12 +165,12 @@ variable {Λ K K₂ : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field K₂
   [IsScalarTower Λ K K₂] [FaithfulSMul Λ K] [FaithfulSMul Λ K₂] [CharZero Λ] {p : ℕ} [Fact p.Prime]
   {π : IdealSheaf Λ K} {U : PointSpace Λ K} (c : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ZariskiChart p π U)
 
-omit [FaithfulSMul Λ K₂] in
+omit [FaithfulSMul Λ K₂] [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem laurentMonomial_neg (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T (-z) = (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z)⁻¹ := by
   rw [← unitMonomial_restrictExponent c T hT _ hz, ← unitMonomial_restrictExponent c T hT _ (fun i hi => by simp [hz i hi]), map_neg, unitMonomial_neg]
 
-omit [FaithfulSMul Λ K₂] in
+omit [FaithfulSMul Λ K₂] [Algebra Λ K₂] [IsScalarTower Λ K K₂] in
 theorem laurentMonomial_ne_zero (T : K₂) (hT : T ≠ 0) (z : (Fin c.n → ℤ) × ℤ) (hz : IsSupportedOnLogCoords c.C.xs z) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LaurentMonomials.laurentMonomial c T z ≠ 0 := by
   rw [← unitMonomial_restrictExponent c T hT _ hz]; exact unitMonomial_ne_zero _ _
 

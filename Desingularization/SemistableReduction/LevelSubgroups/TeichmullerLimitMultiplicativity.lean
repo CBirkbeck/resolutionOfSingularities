@@ -13,7 +13,7 @@ variable [CharP P p] [Fact p.Prime] {P₀ N : Subfield P} {A : Subring P} {s : �
   {zs : Fin s → PowerSeries P} {φ₁ : P → PowerSeries P} {ε : ℝ} (H : TeichmullerLiftHypotheses p P₀ N A z zs φ₁ ε)
 include H
 
-omit [CompleteSpace P] [CharP P p] in
+omit [CompleteSpace P] [CharP P p] [IsUltrametricDist P] in
 theorem TeichmullerLiftHypotheses.mul_eq_sum_digitSum_carry {y y' : P} (hy : InUnitBall A y) (hy' : InUnitBall A y') : y * y' = ∑ I : Fin s → Fin p, ∑ J : Fin s → Fin p,
     basisMonomial z (digitSum (one_lt_of_prime (p := p)) I J) *
       (basisMonomial z (carry (one_lt_of_prime (p := p)) I J) * (pBasisCoeff p A z y I * pBasisCoeff p A z y' J)) ^ p := by

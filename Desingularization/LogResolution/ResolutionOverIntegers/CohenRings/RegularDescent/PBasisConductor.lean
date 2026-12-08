@@ -14,14 +14,17 @@ variable (p : ℕ) [hp : Fact p.Prime] {C : Type*} [CommRing C] {D : ℕ} (t : F
 
 def pBasisSum (c : (Fin D → Fin p) → C) : C := ∑ a, c a ^ p * NilpotentLifting.monomial t a
 
+omit hp in
 theorem isPBasis_iff_existsUnique_pBasisSum : NilpotentLifting.IsPBasis p t ↔ ∀ z : C, ∃! c, z = pBasisSum p t c := Iff.rfl
 
 theorem pBasisSum_zero : pBasisSum p t 0 = 0 := by
   simp [pBasisSum, zero_pow hp.out.ne_zero]
 
+omit hp in
 theorem pBasisSum_smul (r : C) (c : (Fin D → Fin p) → C) : pBasisSum p t (r • c) = r ^ p * pBasisSum p t c := by
   simp only [pBasisSum, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum, mul_assoc]
 
+omit hp in
 theorem pBasisSum_map {C' : Type*} [CommRing C'] (f : C →+* C') (c : (Fin D → Fin p) → C) :
     pBasisSum p (fun i => f (t i)) (fun a => f (c a)) = f (pBasisSum p t c) := by
   simp only [pBasisSum, map_sum, map_mul, map_pow, NilpotentLifting.monomial, map_prod]

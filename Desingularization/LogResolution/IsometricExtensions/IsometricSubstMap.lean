@@ -14,7 +14,7 @@ def IsIsometricSubstMap (W : Fin j → Desingularization.NonarchimedeanAnalysis.
 section
 variable {a : Fin j} {π : P} {σ : G.E →+* G.E}
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma hasBoundedCoeffs_artinSchreierSubst (m : Fin j) : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (artinSchreierSubst p a π m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   unfold artinSchreierSubst
   split_ifs

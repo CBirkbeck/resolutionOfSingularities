@@ -21,12 +21,14 @@ def mappedEquations {E M1 : Type u} [NormedField E] [NormedField M1] (F : Perfec
   {G | ∃ G₀ : MvPolynomial (Fin F.m) F.B, MvPolynomial.map F.B.subtype G₀ ∈ F.I ∧
     G = MvPolynomial.map ψB G₀}
 
+omit hp in
 theorem coeff_mem_fieldRange_of_mem_mappedEquations {E M1 : Type u} [NormedField E] [NormedField M1] (F : PerfectPBasisTriangularFrame p E) (ψB : F.B →+* M1) :
     ∀ G ∈ mappedEquations F ψB, ∀ α, G.coeff α ∈ ψB.fieldRange := by
   rintro G ⟨G₀, -, rfl⟩ α
   rw [MvPolynomial.coeff_map]
   exact ⟨_, rfl⟩
 
+omit hp in
 theorem totalDegreeBounded_mappedEquations {E M1 : Type u} [NormedField E] [NormedField M1] (F : PerfectPBasisTriangularFrame p E) (ψB : F.B →+* M1) :
     TotalDegreeBounded (mappedEquations F ψB) := by
   obtain ⟨N, hN⟩ := F.deg
@@ -36,6 +38,7 @@ theorem totalDegreeBounded_mappedEquations {E M1 : Type u} [NormedField E] [Norm
   rw [← totalDegree_map_of_injective F.B.subtype F.B.subtype_injective G₀]
   exact hN _ hG₀
 
+omit hp in
 theorem totalDegreeBounded_map_image_equations {E S : Type u} [NormedField E] [CommRing S] (F : PerfectPBasisTriangularFrame p E) (k : E →+* S) :
     TotalDegreeBounded (MvPolynomial.map k '' F.I) := by
   obtain ⟨N, hN⟩ := F.deg
@@ -43,6 +46,7 @@ theorem totalDegreeBounded_map_image_equations {E S : Type u} [NormedField E] [C
   rintro _ ⟨G, hG, rfl⟩
   exact (totalDegree_map_le k G).trans (hN G hG)
 
+omit hp in
 theorem map_image_mappedEquations {E M1 S : Type u} [NormedField E] [NormedField M1] [CommRing S] (F : PerfectPBasisTriangularFrame p E)
     (ψB : F.B →+* M1) (h : M1 →+* S) (k : E →+* S) (hc : h.comp ψB = k.comp F.B.subtype) :
     MvPolynomial.map h '' mappedEquations F ψB = MvPolynomial.map k '' F.I := by
@@ -64,6 +68,7 @@ theorem isUnit_det_map_of_lowerTriangular {K L : Type u} [Field K] [Field L] {m 
     IsUnit (M.map φ).det :=
   isUnit_det_of_lowerTriangular _ (fun a => by simpa using hd a) (fun a l h => by simp [ht a l h])
 
+omit hp in
 theorem isOrthonormalPBasis_sum_elim_empty {S : Type u} [NormedField S] {n : ℕ} (w : Fin n → S) (hw : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p w) :
     Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (Sum.elim w (Fin.elim0 : Fin 0 → S)) := by
   have := isOrthonormalPBasis_comp_equiv (Equiv.sumEmpty (Fin n) (Fin 0)) w hw

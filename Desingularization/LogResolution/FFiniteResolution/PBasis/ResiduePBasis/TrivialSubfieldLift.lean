@@ -87,6 +87,7 @@ theorem exists_pow_pow_lt (ρ : ℝ≥0) (hρ : ρ < 1) (ε : ℝ≥0) (hε : 0 
   obtain ⟨n, hn⟩ := NNReal.exists_pow_lt_of_lt_one hε hρ
   exact ⟨n, lt_of_le_of_lt (pow_le_pow_of_le_one zero_le hρ.le (Nat.lt_pow_self hp.out.one_lt).le) hn⟩
 
+omit hp in
 theorem pow_mem_closedBallIdeal_pow_pow_succ (C : Subring Ω) (hC : ∀ x ∈ C, w x ≤ 1) (ρ : ℝ≥0) (k : ℕ) (x : C)
     (hx : x ∈ closedBallIdeal w C hC (ρ ^ (p ^ k))) : x ^ p ∈ closedBallIdeal w C hC (ρ ^ (p ^ (k+1))) := by
   rw [mem_closedBallIdeal] at hx ⊢

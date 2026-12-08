@@ -104,11 +104,11 @@ section
 variable {k : Type u} [Field k] [Desingularization.PerfectBaseField k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
   {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [Algebra k P] (G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P)
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma charP_of_algebra (K : Type u) [Field K] [Algebra K P] [CharP K p] : CharP P p :=
   charP_of_injective_algebraMap (algebraMap K P).injective p
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma coe_coordinate_eq_X : (fun m => (G.u m : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) = fun m => X m := funext G.u_eq
 
 omit [Desingularization.PerfectBaseField k] in

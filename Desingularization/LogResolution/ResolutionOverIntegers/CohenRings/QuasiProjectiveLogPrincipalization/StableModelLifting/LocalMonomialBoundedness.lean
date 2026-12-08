@@ -26,7 +26,7 @@ theorem faithfulSMul_field (b : BaseGermData k p κ t K) : FaithfulSMul k (b.T.K
     rw [IsScalarTower.algebraMap_eq k K (b.T.Kf 0)]
     exact (algebraMap K (b.T.Kf 0)).injective.comp (FaithfulSMul.algebraMap_injective k K))
 
-omit [IsLocalRing k] in
+omit [IsLocalRing k] [FaithfulSMul k K] in
 theorem isLocalSubalgebra_of_mem_isNormalVariety {W : PointSpace k K} (hW : IsNormalVariety W) {R : Subalgebra k K} (hR : R ∈ W) : IsLocalSubalgebra R := by
   obtain ⟨A, -, hA, -⟩ := exists_isNormalAffineChart_of_mem hW hR
   exact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.mem_spec_iff.1 hA).1

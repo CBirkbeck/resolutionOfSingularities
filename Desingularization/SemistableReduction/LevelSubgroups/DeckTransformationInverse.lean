@@ -34,7 +34,7 @@ lemma isBounded_baseMap (S : PowerSeriesModel p ι t j) (hj : j ≤ n) (m : Fin 
   rw [coeff_fiberCoeff]
   exact S.vc.contr _ _
 
-omit [CompleteSpace Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma isDeckTransformation_X (S : PowerSeriesModel p ι t j) (hj : j ≤ n) : IsDeckTransformation S hj (fun m => X m) := by
   refine ⟨⟨fun m => ⟨fun I => ?_, by simp⟩, by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.jacobian_X]; simp⟩, fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X_self _, fun r c h _ => ?_⟩
   · rw [coeff_X]

@@ -27,7 +27,7 @@ theorem hasPBasisExpansion_add {x y : L} (hx : HasPBasisExpansion (p := p) tb B 
   refine Finset.sum_congr rfl fun I _ => ?_
   rw [Pi.add_apply, add_pow_char, mul_add]
 
-omit [CharP L p] in
+omit [CharP L p] hp in
 theorem hasPBasisExpansion_mul_pow {x c : L} (hx : HasPBasisExpansion (p := p) tb B x) (hc : c ∈ B) :
     HasPBasisExpansion (p := p) tb B (x * c ^ p) := by
   obtain ⟨β, hβ, rfl⟩ := hx

@@ -22,6 +22,7 @@ theorem one_not_mem_pullback_of_isCentredAt (hP : ValuativePointProperties k) (h
     rwa [Real.exp_zero] at this
   linarith
 
+omit [FaithfulSMul k K] in
 theorem toFun_le_idealNorm {W : PointSpace k K} {J : IdealSheaf k K} {w : LocalSeminorm k K} {R : Subalgebra k K} (hR : R ∈ W) (c : w.IsCentredAt R)
     (hJ : ∀ R', J R' ⊆ R') {g : K} (hg : g ∈ J R) : w.v g ≤ idealNorm W J w := by
   refine le_csSup ⟨1, ?_⟩ ⟨R, hR, c, g, hg, rfl⟩

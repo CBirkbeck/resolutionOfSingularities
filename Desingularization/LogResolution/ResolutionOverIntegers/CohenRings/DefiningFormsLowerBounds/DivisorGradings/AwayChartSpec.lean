@@ -62,7 +62,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {red : Λ →+* κ} {s : Fin e → Λ} {φ : Λ →+* Λ}
   {K : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K]
 
-omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] in
+omit [IsDomain Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [CharZero Λ] [FaithfulSMul Λ K] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVarietyLocalization.isUnitIn_pow {R : Subalgebra Λ K} {f : K} (h : IsUnitIn R f) (n : ℕ) : IsUnitIn R (f ^ n) := by
   induction n with
   | zero => rw [pow_zero]; exact ⟨one_mem R, one_ne_zero, by simp⟩

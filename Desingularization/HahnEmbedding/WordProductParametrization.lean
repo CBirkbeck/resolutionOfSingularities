@@ -19,6 +19,7 @@ variable (hinf : ¬ (AlgebraicIndependent.matroid L κ).IsRkFinite univ) (H : Ge
     IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ) → ∀ s, ∃ z, wordProduct h β z = h α s)
 include hinf H hF he
 
+omit [IsAlgClosed κ] in
 lemma aeval_ne_zero_and_isJointlyGeneric_tail {α : Fin N → κ} {β : Fin e → Fin N → κ}
     (hab : IsJointlyGeneric L ∅ (Fin.cons α β : Fin (e + 1) → Fin N → κ)) :
     (∀ j, MvPolynomial.aeval (β j) u ≠ 0) ∧ MvPolynomial.aeval α u ≠ 0 ∧ IsJointlyGeneric L ∅ β := by

@@ -12,7 +12,7 @@ noncomputable def xConsC {K : Type*} [Field K] {ι : Type} (t : ι → K) : Opti
 section
 variable {K : Type*} [Field K] [CharP K p] {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → K)
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem pMonomial_xConsC (J : Option ι → Fin p) :
     pMonomial p (xConsC t) J = X ^ (J none : ℕ) * C (pMonomial p t (fun i => J (some i))) := by
   unfold pMonomial

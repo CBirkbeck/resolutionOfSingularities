@@ -39,7 +39,7 @@ noncomputable def evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
 
 noncomputable def valueMonomial (m : Fin D.d ⊕ Fin D.r →₀ ℕ) : E := ∏ l, D.x l ^ m (Sum.inr l)
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
     D.evalGenerators P = ∑ m ∈ P.support, ((P.coeff m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m := by
   classical
@@ -48,7 +48,7 @@ theorem evalGenerators_eq_sum (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) :
   rw [Fintype.prod_sum_type, mul_assoc]
   rfl
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem exists_norm_sum_eq_valueMonomial (S : Finset (Fin D.d ⊕ Fin D.r →₀ ℕ)) (c : (Fin D.d ⊕ Fin D.r →₀ ℕ) → D.κ)
     (hc : ∀ m ∈ S, c m ≠ 0) (hS : S.Nonempty) :
     ∃ m ∈ S, ‖∑ m ∈ S, ((c m : D.κ) : E) * (∏ l, D.W l ^ m (Sum.inl l)) * D.valueMonomial m‖ = ‖D.valueMonomial m‖ ∧
@@ -141,11 +141,11 @@ theorem norm_add_eq_of_norm_lt {x y : E} (h : ‖y‖ < ‖x‖) : ‖x + y‖ =
 theorem norm_sub_eq_of_norm_lt {x y : E} (h : ‖y‖ < ‖x‖) : ‖x - y‖ = ‖x‖ := by
   rw [sub_eq_add_neg]; exact norm_add_eq_of_norm_lt (by rwa [norm_neg])
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem unitGenerators_mem_groundField (l : Fin D.d) : D.W l ∈ D.groundField :=
   Subfield.subset_closure (Or.inr ⟨l, rfl⟩)
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem mem_groundField_of_mem_residueSubfield {y : E} (hy : y ∈ D.κ) : y ∈ D.groundField := Subfield.subset_closure (Or.inl hy)
 
 theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r) D.κ) (hP : P ≠ 0) :
@@ -187,7 +187,7 @@ theorem exists_leadingTerm_evalGenerators (P : MvPolynomial (Fin D.d ⊕ Fin D.r
   · have : D.evalGenerators P - f * ∏ l, D.x l ^ β l = rest := by rw [hsplit]; ring
     rw [this, hn0']; exact hrest
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem closure_residueSubfield_generators_le_range :
     Subring.closure ((D.κ : Set E) ∪ Set.range D.W ∪ Set.range D.x) ≤
       (MvPolynomial.aeval (R := D.κ) (Sum.elim D.W D.x)).range.toSubring := by
@@ -197,7 +197,7 @@ theorem closure_residueSubfield_generators_le_range :
   · exact ⟨MvPolynomial.X (Sum.inl l), by simp⟩
   · exact ⟨MvPolynomial.X (Sum.inr l), by simp⟩
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem closure_residueSubfield_unitGenerators_le_range :
     Subring.closure ((D.κ : Set E) ∪ Set.range D.W) ≤
       (MvPolynomial.aeval (R := D.κ) D.W).range.toSubring := by
@@ -304,7 +304,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametr
 
 def relativeAlgebraicClosure : Subfield E := (algebraicClosure D.groundField E).toSubfield
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem mem_relativeAlgebraicClosure_iff {y : E} : y ∈ D.relativeAlgebraicClosure ↔ IsIntegral D.groundField y := by
   rw [relativeAlgebraicClosure, IntermediateField.mem_toSubfield, mem_algebraicClosure_iff, isAlgebraic_iff_isIntegral]
 
@@ -415,7 +415,7 @@ theorem residuePBasis_ne_zero (i : Fin D.es) : (D.s i : E) ≠ 0 := by
   have := congrFun (h2.trans h1.symm) J
   simp at this
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 theorem norm_unitGenerators (l : Fin D.d) : ‖D.W l‖ = 1 := by
   classical
   have h := D.hgauss 1 (fun _ => 1) (fun _ j => if j = l then 1 else 0) (fun _ _ => 0)

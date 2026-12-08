@@ -8,7 +8,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P]
   {G : Desingularization.NonarchimedeanAnalysis.Polydisc.GaussField p j P}
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] hp in
 lemma coe_algebraMap_boundedSubalgebra (a : P) : ((algebraMap P G.O a : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = C a := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.algebraMap_mvPowerSeries_eq_C]
 

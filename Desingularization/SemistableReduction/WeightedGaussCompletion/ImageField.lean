@@ -16,13 +16,13 @@ def etaToAmbient : K →+* T.KK := (η : K →+* P).codRestrict T.KK T.L_le
 
 noncomputable def thetaImageField : Subfield G.E := ((taylorEmbedding T G).comp (etaToAmbient T)).fieldRange
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma mem_thetaImageField_iff (x : G.E) : x ∈ thetaImageField T G ↔ ∃ h, x = G.ψ ⟨T.Φ h, (G.O_eq _).2 (isBounded_tangent T h)⟩ := by
   constructor
   · rintro ⟨h, rfl⟩; exact ⟨h, taylorEmbedding_algHom T G h⟩
   · rintro ⟨h, rfl⟩; exact ⟨h, taylorEmbedding_algHom T G h⟩
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma thetaGen_mem_thetaImageField (l : Fin Δ.Fr.m) : thetaGen T F Δ G l ∈ thetaImageField T G := ⟨F.h (Fin.cast Δ.em l), rfl⟩
 
 noncomputable def constFieldMap : Subfield G.E := (constField T G G').map (extensionHomRange T G G').subtype

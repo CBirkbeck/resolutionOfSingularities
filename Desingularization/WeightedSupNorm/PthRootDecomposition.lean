@@ -11,6 +11,7 @@ variable {n p : ℕ} [hp : Fact p.Prime]
 noncomputable def reducedExponent (K : Fin n → Fin p) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun s => (K s : ℕ)
 
+omit hp in
 lemma reducedExponent_apply (K : Fin n → Fin p) (s : Fin n) : reducedExponent K s = K s := by simp [reducedExponent]
 
 def exponentMod (M : Fin n →₀ ℕ) : Fin n → Fin p := fun s => ⟨M s % p, Nat.mod_lt _ hp.out.pos⟩
@@ -21,6 +22,7 @@ noncomputable def exponentDiv (p : ℕ) (M : Fin n →₀ ℕ) : Fin n →₀ �
 lemma reducedExponent_exponentMod_add_smul_exponentDiv (M : Fin n →₀ ℕ) : reducedExponent (exponentMod (p := p) M) + p • exponentDiv p M = M := by
   ext s; simp [reducedExponent, exponentMod, exponentDiv, Nat.mod_add_div]
 
+omit hp in
 lemma not_dvd_add_mul_sub {k j l : ℕ} (hk : k < p) (hj : j < p) (hne : k ≠ j) (hjl : j ≤ k + p * l) :
     ¬ p ∣ (k + p * l - j) := by
   rintro ⟨q, hq⟩
@@ -64,7 +66,7 @@ variable {n p : ℕ} [hp : Fact p.Prime] {Ω : Type u} [NormedField Ω] [IsUltra
 noncomputable def pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) :
     MvPowerSeries (Fin n) Ω := fun L => rt (coeff (reducedExponent K + p • L) f)
 
-omit [IsUltrametricDist Ω] [CharP Ω p] in
+omit [IsUltrametricDist Ω] [CharP Ω p] hp in
 lemma coeff_pthRootPart (rt : Ω → Ω) (f : MvPowerSeries (Fin n) Ω) (K : Fin n → Fin p) (L : Fin n →₀ ℕ) :
     coeff L (pthRootPart rt f K) = rt (coeff (reducedExponent K + p • L) f) := rfl
 
@@ -90,7 +92,7 @@ omit [IsUltrametricDist Ω] in
 lemma hasBoundedCoeffs_monomial (e : Fin n →₀ ℕ) : HasBoundedCoeffs (monomial e (1 : Ω)) :=
   ⟨1, fun I => by rw [coeff_monomial]; split_ifs <;> simp⟩
 
-omit [CharP Ω p] in
+omit [CharP Ω p] hp in
 lemma hasBoundedCoeffs_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin n) Ω) (hg : ∀ J, HasBoundedCoeffs (g J)) :
     HasBoundedCoeffs (∑ J, monomial (reducedExponent J) (1 : Ω) * g J ^ p) :=
   hasBoundedCoeffs_sum _ _ fun J _ => hasBoundedCoeffs_mul (hasBoundedCoeffs_monomial _) (hasBoundedCoeffs_pow (hg J) _)

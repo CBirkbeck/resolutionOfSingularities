@@ -9,6 +9,7 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isPBasisOfRing_cast {A : Type u} [CommRing A] {n n' : ℕ} (hn : n = n') {t : Fin n → A} (ht : IsPBasisOfRing p t) :
     IsPBasisOfRing p (fun i => t (Fin.cast hn.symm i)) := by
   subst hn
@@ -25,6 +26,7 @@ variable {Λ K κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field κ]
   (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb) (xb : Fin D.n → D.Rb) (hxb : ∀ l, D.ιb (xb l) = Ideal.Quotient.mk _ (D.C.coord l))
 include hxb
 
+omit hp in
 theorem tiltToChartQuotient_relFrobenius (c : (Fin D.n → Fin p) → D.Rb) : D.ιb (relFrobenius p xb c) =
     relFrobenius p (fun i => Ideal.Quotient.mk (Ideal.span {(p : D.S)}) (D.C.coord i)) fun I => D.ιb (c I) := by
   rw [← FrobeniusIdealRefinement.relFrobenius_map]
@@ -100,7 +102,7 @@ theorem isPBasisOfRing_inclusion_of_eq_adjoinInverse {B B' : Subalgebra κ Kb} (
     (fun a c hac => ⟨0, by rw [Subalgebra.inclusion_injective hle hac]⟩)
   exact isPBasisOfRing_algebraMap_of_isLocalizationAway (R' := B') b f (Subalgebra.inclusion_injective hle) (isUnit_of_dvd_unit (map_dvd _ hfb) hu) t hs hi
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 theorem exists_eq_pow_mul_one_add_uniformizer_mul (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb) (a g gi : D.R) (b hb e₀ : D.Rb) (k : ℕ) (hgi : g * gi = 1)
     (e1 : D.e1 a = Ideal.Quotient.mk _ b) (e2 : D.e1 g = Ideal.Quotient.mk _ hb) (hbk : b = hb ^ k * (1 + D.πRb * e₀)) :
     ∃ z : D.R, a = g ^ k * (1 + D.πR * z) := by
@@ -111,7 +113,7 @@ theorem exists_eq_pow_mul_one_add_uniformizer_mul (D : Desingularization.LogReso
   have : g ^ k * gi ^ k = 1 := by rw [← mul_pow, hgi, one_pow]
   exact ⟨z * gi ^ k, by linear_combination -hz - D.πR * z * this⟩
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 theorem span_tiltUniformizer_ne_top (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb) {R : Subalgebra Λ K} (hR : R ∈ spec D.R)
     (h1 : (1 : K) ∉ spanIn R {((D.πR : D.R) : K)}) : Ideal.span {D.πRb} ≠ ⊤ := fun h => by
   have h2 : (1 : D.R) ∈ RingHom.ker D.e1 := by

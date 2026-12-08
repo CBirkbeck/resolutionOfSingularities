@@ -117,7 +117,7 @@ lemma prodExpBasis_injective (hL : IsNilpotentFiltration p L K) : Function.Injec
     rw [sub_eq_add_neg, prodExpBasis_add hL, h, ← prodExpBasis_add hL, add_neg_cancel, prodExpBasis_zero]
   exact sub_eq_zero.mp (eq_zero_of_prodExpBasis_eq_one hL _ this)
 
-omit [Fact (Nat.Prime p)] [CharP κ p] in
+omit [Fact (Nat.Prime p)] [CharP κ p] [FiniteDimensional κ A] in
 lemma exists_gradedPiece_sub_mem (k : ℕ) (x : A) (hx : x ∈ L (k + 1)) (hL : IsNilpotentFiltration p L K) :
     ∃ w : gradedPiece L k, x - w ∈ L (k + 2) := by
   have htop : x ∈ L (k + 2) ⊔ complLevel L k := by rw [(isCompl_complLevel L k).sup_eq_top]; trivial

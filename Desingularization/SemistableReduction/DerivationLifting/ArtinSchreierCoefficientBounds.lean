@@ -80,6 +80,7 @@ end
 section
 variable {σ : Type} {Q : Type u} [Field Q] (p : ℕ) [hp : Fact p.Prime] [CharP Q p]
 
+omit hp in
 theorem charP_mvPowerSeries : CharP (MvPowerSeries σ Q) p :=
   charP_of_injective_algebraMap (algebraMap Q (MvPowerSeries σ Q)).injective p
 

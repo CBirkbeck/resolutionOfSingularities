@@ -123,10 +123,12 @@ theorem mem_homogeneousModPowSubgroup_of_mem_piece (hInv : Gb.IsHomogeneous D.Rb
 
 def gradedMod : GradedModPowers D.S D.C.completionIdeal j := ⟨𝒢.𝒜, 𝒢.graded, 𝒢.closed⟩
 
+omit hp in
 theorem monomial_pow_mul_mem_completionIdeal_pow (M : ℕ) (y : D.S) : D.C.monomial ^ M * y ∈ D.C.completionIdeal ^ M := by
   have h : D.C.monomial ∈ D.C.completionIdeal := Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
   exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow h M)
 
+omit hp in
 theorem mem_span_natCast_of_forall_sub_mem_completionIdeal_pow (z : D.S) (h : ∀ M, ∃ u : D.S, z - (p : D.S) * u ∈ D.C.completionIdeal ^ M) : z ∈ Ideal.span {(p : D.S)} := by
   have := D.C.noeth
   have hc : IsAdicComplete D.C.completionIdeal D.S := D.C.complete

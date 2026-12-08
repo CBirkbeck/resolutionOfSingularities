@@ -53,7 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨-, -, ⟨R, hR, -⟩, -⟩ := hP
   simp at hR
 
-omit [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [FaithfulSMul k K] [FaithfulSMul k (T.Kf i)] in
+omit [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogGeometryFoundations k] [FaithfulSMul k K] [FaithfulSMul k (T.Kf i)] [IsLocalRing k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.StableExtensionAtLevel.isStableAdmissibleIdeal_stableAtLevel {s : IdealSheaf k (T.Kf i)} (h : IsStableOnCube V tb B T i s) : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.StablePrincipalization.IsStableAdmissibleIdeal (T.X' i).F (stableAtLevel V tb B T i) s :=
   ⟨DescentDomains.idealCondition_of_stableOnTower h, h⟩
 

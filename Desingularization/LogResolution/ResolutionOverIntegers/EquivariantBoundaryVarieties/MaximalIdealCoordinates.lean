@@ -38,7 +38,7 @@ variable {R : Subalgebra k K} {t c : ℕ} (x : Fin t → K) (y : Fin c → K) (h
 
 def coordinateFamily : Fin t ⊕ Fin c → R := Sum.elim (fun i => ⟨x i, hxR i⟩) (fun j => ⟨y j, hyR j⟩)
 
-omit [IsNoetherianRing k] in
+omit [IsNoetherianRing k] [FaithfulSMul k K] in
 theorem span_range_coordinateFamily_eq_maximalIdeal [IsLocalRing R] (hmax : nonUnitsIn R = spanIn R (Set.range x ∪ Set.range y)) :
     Ideal.span (Set.range (coordinateFamily x y hxR hyR)) = maximalIdeal R := by
   ext z

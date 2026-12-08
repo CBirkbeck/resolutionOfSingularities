@@ -157,7 +157,7 @@ lemma coeffWeightedTendstoZero_of_coeff_eq_of_pos {f g : PowerSeries P} {r : ℝ
   filter_upwards [Filter.eventually_gt_atTop 0] with n hn
   rw [h n hn]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma norm_coeff_mul_pow_le_of_coeffNormLeOne {f : PowerSeries P} (hf : CoeffNormLeOne f) (hf0 : PowerSeries.constantCoeff f = 0) {r : ℝ}
     (hr : 0 ≤ r) (hr1 : r ≤ 1) (n : ℕ) : ‖PowerSeries.coeff n f‖ * r ^ n ≤ r := by
   rcases Nat.eq_zero_or_pos n with rfl | hn

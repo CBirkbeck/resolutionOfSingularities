@@ -52,6 +52,7 @@ end FaceComplementIdeal
 namespace FaceComplementIdeal
 section
 variable {p r c : ℕ} [hp : Fact p.Prime] {Q : AddSubmonoid (Fin r → ℤ)} {S : Type w} [CommRing S]
+omit hp in
 theorem exists_toricPolynomialRing_hom_flat_formallyEtale (T : ToricFPair p Q c S) :
     ∃ φ : ToricPolynomialRing (ZMod p) Q c →+* S ⧸ Ideal.span {((p : ℕ) : S)},
       IsToricPolynomialCompatible Q c p T.χ T.y φ ∧ φ.Flat ∧ φ.FormallyEtale := by
@@ -63,6 +64,7 @@ theorem exists_toricPolynomialRing_hom_flat_formallyEtale (T : ToricFPair p Q c 
   obtain ⟨φ', hc', hfe⟩ := h
   have : φ = φ' := ToricPolynomialNilpotentLift.zmod_toricPolynomialRing_ringHom_ext p φ φ' (fun q => by rw [hc.1, hc'.1]) (fun i => by rw [hc.2, hc'.2])
   exact ⟨φ, hc, hfl, this ▸ hfe⟩
+omit hp in
 theorem monomial_eq_character (T : ToricFPair p Q c S) (q : Q) :
     letI := algebraMonoidAlgebra T
     Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial ULiftInt.{w} Q S q = T.χ (Multiplicative.ofAdd q) := algebraMonoidAlgebra_single T q

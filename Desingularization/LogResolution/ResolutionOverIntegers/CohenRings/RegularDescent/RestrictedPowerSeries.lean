@@ -24,6 +24,7 @@ theorem isPBasis_mvPolynomial_of_natCast_eq_zero {Q : Type*} [CommRing Q] (hQ : 
   · have : CharP Q p := (CharP.charP_iff_prime_eq_zero hp.out).2 hQ
     exact isPBasisOfRing_mvPolynomial ht
 
+omit hp in
 theorem isSMulRegular_natCast_mvPolynomial {S : Type*} [CommRing S] (hreg : IsSMulRegular S (p : S)) :
     IsSMulRegular (MvPolynomial (Fin N) S) ((p : ℕ) : MvPolynomial (Fin N) S) := by
   intro f g h

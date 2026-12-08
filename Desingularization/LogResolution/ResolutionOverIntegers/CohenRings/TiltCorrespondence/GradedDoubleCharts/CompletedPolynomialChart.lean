@@ -85,6 +85,7 @@ theorem isSMulRegular_p (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianR
   have : (p : T) * (a - b) = 0 := by rw [mul_sub, hab, sub_self]
   exact sub_eq_zero.mp (eq_zero_of_p_mul_eq_zero hC _ this)
 
+omit hp in
 theorem span_p_le_adicIdeal : Ideal.span {(p : T)} ≤ adicIdeal C ι := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr
   (Ideal.subset_span (by simp)))
 

@@ -96,13 +96,13 @@ theorem coeffNormLeOne_mvTaylorShiftSubConst {x : Fin j → P} (hx : Desingulari
     norm_evalTsum_lt_one hx hF⟩
   rw [mvTaylorShiftSubConst, map_sub, constantCoeff_comp_translateSubst hx (hasBoundedCoeffs_of_coeffNormLeOne hF), constantCoeff_C, sub_self]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem mvTaylorShiftSubConst_X {x : Fin j → P} (_hx : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x) (m : Fin j) : mvTaylorShiftSubConst x (X m) = X m ∧ Desingularization.NonarchimedeanAnalysis.evalTsum x (X m) = x m := by
   refine ⟨?_, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X x m⟩
   rw [mvTaylorShiftSubConst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
   ring
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem mvTaylorShiftSubConst_zero (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : mvTaylorShiftSubConst 0 F = F - C (constantCoeff F) := by
   have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (0 : Fin j → P) = fun m => X m := by
     funext m

@@ -9,7 +9,7 @@ section
 variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P]
   [Algebra k P] {p : ℕ} [hp : Fact p.Prime] [CharP P p] {η : K →ₐ[k] P} {n n' j m : ℕ}
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 theorem hasSubst_originLift (T : HullSetting p η n n' j m) : HasSubst T.lift :=
   hasSubst_of_constantCoeff_zero fun a => (T.lift_int a).2
 
@@ -45,7 +45,7 @@ theorem norm_coeff_taylorSubstLift_le (T : HullSetting p η n n' j m) (x : T.KK)
   exact norm_coeff_subst_le (fun a => (T.lift_int a).2) (fun a => (T.lift_int a).1) (norm_nonneg _)
     (T.norm_coeff_taylor_le x) I
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 theorem sum_mul_mem_ambientField (T : HullSetting p η n n' j m) {r : ℕ} (A : Fin r → P) (hA : ∀ l, A l ∈ T.K') (h : Fin r → K) :
     ∑ l, A l * η (h l) ∈ T.KK :=
   Subfield.sum_mem _ fun l _ => Subfield.mul_mem _ (T.le₂ (hA l)) (T.L_le _)

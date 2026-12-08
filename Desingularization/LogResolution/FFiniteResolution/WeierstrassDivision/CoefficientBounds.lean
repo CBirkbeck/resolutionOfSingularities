@@ -1604,10 +1604,10 @@ theorem evalRestricted_X (b : Fin e) (Y : Fin e → Ω) : evalRestricted (MvPowe
     · simp
   · intro m hm; simp [MvPowerSeries.coeff_X, hm]
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem coeffTendsToZero_C (c : Ω) : CoeffTendsToZero (MvPowerSeries.C c : MvPowerSeries (Fin e) Ω) := (coeffTendsToZero_iff_isRestricted _).2 (isRestricted_C _ _)
 
-omit [CompleteSpace Ω] in
+omit [CompleteSpace Ω] [IsUltrametricDist Ω] in
 theorem coeffTendsToZero_X (b : Fin e) : CoeffTendsToZero (MvPowerSeries.X b : MvPowerSeries (Fin e) Ω) := by
   classical
   refine coeffTendsToZero_of_finite_support ((Set.finite_singleton (Finsupp.single b 1)).subset ?_)

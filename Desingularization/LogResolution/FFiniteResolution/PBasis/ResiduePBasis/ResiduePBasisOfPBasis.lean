@@ -25,6 +25,7 @@ theorem isResiduePBasis_of_isPBasis {K : Type*} [Field K] (v : Valuation K ℝ�
     obtain ⟨c, hc, -⟩ := h f
     exact ⟨c, hc⟩)
 
+omit hp in
 theorem isPIndependent_of_isPIndependent_coe {F E : Type*} [Field F] [Field E] [Algebra F E] (k1 : IntermediateField F E)
     {ι : Type} [Fintype ι] [DecidableEq ι] (u : ι → k1) (h : IsPIndependent p (fun i => (u i : E))) :
     IsPIndependent p u := by

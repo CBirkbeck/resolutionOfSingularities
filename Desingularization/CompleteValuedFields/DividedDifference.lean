@@ -147,7 +147,7 @@ lemma isUnit_factorial_of_lt {m : ℕ} (hm : m < p) : IsUnit ((m.factorial : ℕ
 
 noncomputable def fallingBinomial (h : A) (m : ℕ) : A := S.fallingProduct h m * Ring.inverse ((m.factorial : ℕ) : A)
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 lemma fallingBinomial_zero (h : A) : S.fallingBinomial h 0 = 1 := by simp [fallingBinomial, fallingProduct]
 
 lemma divDiff_fallingBinomial_succ {h : A} (hh : S.D h = 1) {m : ℕ} (hm : m + 1 < p) :
@@ -246,7 +246,7 @@ end DividedDifferenceData
 namespace DividedDifferenceData
 variable {A : Type*} [CommRing A] {p : ℕ} (S : DividedDifferenceData A p) [hp : Fact p.Prime] [CharP A p]
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 lemma divDiff_eq_zero_of_mul_eq_one {y a : A} (h : y * a = 1) (ha : S.D a = 0) : S.D y = 0 := by
   have h1 : S.T y * a = 1 := by rw [← S.endo_eq_self_of_divDiff_eq_zero ha, ← map_mul, h, map_one]
   have h2 : S.T y = y := by

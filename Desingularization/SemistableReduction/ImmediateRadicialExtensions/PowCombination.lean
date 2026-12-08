@@ -153,7 +153,7 @@ lemma isOrthogonal_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] {w : Val
   rw [← Equiv.sum_comp e] at this
   simpa using this
 
-omit [CharP L p] in
+omit [CharP L p] hp in
 lemma basisMonomial_snoc (g : L) (J : Fin (b + 1) → Fin p) :
     basisMonomial (Fin.snoc y g : Fin (b + 1) → L) J = g ^ (J (Fin.last b) : ℕ) * basisMonomial y (Fin.init J) := by
   simp only [basisMonomial, Fin.prod_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, Fin.init]

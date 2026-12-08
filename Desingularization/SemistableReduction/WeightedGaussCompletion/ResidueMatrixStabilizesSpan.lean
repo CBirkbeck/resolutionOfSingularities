@@ -15,6 +15,7 @@ variable (Z : ReductionSetup p KK) (θ : Z.K') (g : Polynomial Z.Kc) (hm : g.Mon
   {M' : Matrix (Fin Z.F.m) (Fin Z.F.m) Z.K'} (hM' : IsLowerTriangularWithDiagIn K1 (fun a => Z.F.M a a) M')
   (hWi : MatrixDistLe M' Z.F.M 1)
 
+omit [CompleteSpace KK] [CharP KK p] in
 set_option synthInstance.maxHeartbeats 400000 in
 set_option maxHeartbeats 800000 in
 theorem stabilizesSpan_reducedRelations_residueMatrix (σ : (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot ≃+* (simpleRootSetup Z θ g hm hg1 hg0 hgd).compositumClosureAdjoinRoot)

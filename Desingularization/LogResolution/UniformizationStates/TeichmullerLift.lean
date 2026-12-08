@@ -95,7 +95,7 @@ theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimit
   le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnNorm fun N => by
     rw [← map_sub]; exact (J.hσ _).trans (J.T.teichmullerApprox_sub_le N y)
 
-omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] in
+omit [CompleteSpace F] [IsUltrametricDist F] [CharP A p] [CharP H p] in
 theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 0 = 0 := by
   induction N with
   | zero => exact J.h0

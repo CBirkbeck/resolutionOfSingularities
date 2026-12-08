@@ -22,7 +22,7 @@ lemma coeff_pow_char_pow_eq_zero_of_lt (N : ℕ) (Q : Desingularization.Nonarchi
   rw [one_mul] at this
   rw [this, coeff_one, ite_eq_right h0, zero_mul]
 
-omit [CharP P p] in
+omit [CharP P p] hp in
 lemma exists_pow_pow_eq_of_mem_perfectSubfield (T : UltrametricSetting p η n n' j) : ∀ N : ℕ, ∀ x ∈ T.P₀, ∃ y ∈ T.P₀, y ^ p ^ N = x
   | 0 => fun x hx => ⟨x, hx, by simp⟩
   | N + 1 => fun x hx => by

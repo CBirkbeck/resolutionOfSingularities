@@ -84,7 +84,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] [LinearOrder σ] {Q : Type u} [NormedField Q]
   [IsUltrametricDist Q] [CompleteSpace Q]
 
-omit [LinearOrder σ] [CompleteSpace Q] [Fintype σ] [DecidableEq σ] in
+omit [LinearOrder σ] [CompleteSpace Q] [Fintype σ] [DecidableEq σ] [IsUltrametricDist Q] in
 lemma weightedCoeffBounded_one_of_coeffNormLeOne {w : σ → PowerSeries Q} (hw : ∀ s, CoeffNormLeOne (w s)) (s : σ) : WeightedCoeffBounded 1 (w s) 1 :=
   fun n => by rw [one_pow, mul_one]; simpa [coeff_unit_eq_powerSeries_coeff] using hw s (Finsupp.single () n)
 

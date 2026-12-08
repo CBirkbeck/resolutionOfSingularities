@@ -104,7 +104,7 @@ theorem algebraMap_mem_nonUnitsIn_of_mem_comapBase {R' : Subalgebra Λ K'} {x : 
 
 variable [FaithfulSMul Λ K] [FaithfulSMul Λ K']
 
-omit [FaithfulSMul Λ K'] in
+omit [FaithfulSMul Λ K'] [FaithfulSMul Λ K] in
 theorem one_not_mem_pullToExtension {X : PointSpace Λ K} (hX : IsNormalVariety X) {J : IdealSheaf Λ K}
     {R : Subalgebra Λ K} (hR : R ∈ X) {R' : Subalgebra Λ K'} (hR' : IsLocalSubalgebra R') (hd : Dominates (comapBase R') R)
     (hJn : J R ⊆ nonUnitsIn R) : (1 : K') ∉ pullToExtension X J R' := by

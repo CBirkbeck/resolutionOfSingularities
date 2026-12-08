@@ -9,7 +9,7 @@ variable {Λ K KY : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [FaithfulSMul
   [FaithfulSMul Λ KY]
 variable {A : Subalgebra Λ K} {q : Ideal A} {B : Subalgebra Λ A}
 
-omit [FaithfulSMul Λ KY] in
+omit [FaithfulSMul Λ KY] [FaithfulSMul Λ K] in
 theorem isLocalFraction_of_mem_localizationAt_projectiveChart (hq : q.IsPrime) {η : Subalgebra Λ KY} (ρ : η →ₐ[Λ] K) {M : ℕ} (s : Fin (M + 1) → KY)
     (hs : ∀ i, s i ≠ 0) (b a : Fin (M + 1)) (yb : Fin (M + 1) → η) (hyb : ∀ i, (yb i : KY) = s i / s b)
     (hgood : ∀ i, IsLocalFraction q B (ρ (yb i)) ∧ ρ (yb i) ∈ localizationAt A q)

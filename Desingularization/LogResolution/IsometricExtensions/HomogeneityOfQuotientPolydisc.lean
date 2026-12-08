@@ -32,6 +32,7 @@ end
 section
 variable {k : Type u} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
+omit hp in
 lemma charP_of_algebra (Q : Type u) [NormedField Q] [Algebra k Q] : CharP Q p :=
   charP_of_injective_algebraMap (algebraMap k Q).injective p
 

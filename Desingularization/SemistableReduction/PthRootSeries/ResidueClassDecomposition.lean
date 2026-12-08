@@ -148,7 +148,7 @@ lemma residueClassTermBound_remainder {δ : ℝ} {c : P} {G : Fin j → P[X]} {H
     rw [e2]; exact (norm_sub_le_max_extension _ _).trans (max_le hs h0)
   · exact hpc c' hc' _ _ _ _ (residueClassDecomposition_of_one_le_norm_sub d hH d' h) m
 
-omit hι hT [IsAlgClosed P] in
+omit hι hT [IsAlgClosed P] [IsUltrametricDist P] in
 lemma card_roots_filter_norm_le_one_lt {c : P} {G : Fin j → P[X]} {H Q₁ H₂ : P[X]} {G₁ G₂ : Fin j → P[X]}
     (d : ResidueClassDecomposition c G H Q₁ H₂ G₁ G₂) (hH : H ≠ 0) (hcH : c ∈ H.roots) (hc : ‖c‖ ≤ 1) :
     Multiset.card (H₂.roots.filter fun z => ‖z‖ ≤ 1) <

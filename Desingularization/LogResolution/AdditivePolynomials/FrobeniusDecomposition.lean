@@ -9,6 +9,7 @@ variable {j : ℕ} {P : Type u} [Field P] {p : ℕ} [hp : Fact p.Prime] [CharP P
 
 noncomputable def toExponent (I : Fin j → Fin p) : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => (I m : ℕ)
 
+omit hp in
 lemma toExponent_apply (I : Fin j → Fin p) (m : Fin j) : toExponent I m = (I m : ℕ) := by simp [toExponent]
 
 lemma prod_X_pow_eq_monomial (e : Fin j → ℕ) :

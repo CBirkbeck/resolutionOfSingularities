@@ -52,6 +52,7 @@ theorem supNorm_le_supNorm_sumCompMulXPow (hπ : ‖π‖ < 1) {G : Fin p → De
       nlinarith
     exact this.trans (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)
 
+omit hp in
 lemma sumCompMulXPow_add {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst 0 τ) {G H : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m))
     (hH : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (H m)) : sumCompMulXPow p a τ (G + H) = sumCompMulXPow p a τ G + sumCompMulXPow p a τ H := by
   simp only [sumCompMulXPow, Pi.add_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ le_rfl zero_lt_one (hG _) (hH _), add_mul,
@@ -69,7 +70,7 @@ lemma sumCompMulXPow_sub {τ : Fin j → Desingularization.NonarchimedeanAnalysi
   rw [sub_eq_add_neg, sumCompMulXPow_add (H := -H) hτ hG (fun m => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_neg (hH m)), sumCompMulXPow_neg hτ hH,
     ← sub_eq_add_neg]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] hp in
 lemma sumCompMulXPow_zero {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} : sumCompMulXPow p a τ (0 : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   simp [sumCompMulXPow, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_zero]
 

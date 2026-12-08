@@ -11,7 +11,7 @@ section
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {P : Type u} [NormedField P] [IsUltrametricDist P]
   [CompleteSpace P]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma det_linearCoeff_ne_zero_of_constantCoeffDominates {β : σ → MvPowerSeries σ P} (hD : ConstantCoeffDominates (Matrix.det (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β a)))) :
     (Matrix.of fun m l => coeff (Finsupp.single l 1) (β m)).det ≠ 0 := by
   have h := RingHom.map_det (constantCoeff (σ := σ) (R := P)) (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β a))

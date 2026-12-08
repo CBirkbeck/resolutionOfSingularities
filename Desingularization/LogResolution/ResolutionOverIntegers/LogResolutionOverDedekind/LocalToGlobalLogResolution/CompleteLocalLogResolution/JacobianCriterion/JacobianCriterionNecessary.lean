@@ -53,6 +53,7 @@ theorem isFrobeniusFinite_of_forall_eq_sum_pMonomial {P : Type u} [CommRing P] [
   change _ = frobenius P p (a I) * pMonomial p t I
   rw [frobenius_def, mul_comm]
 
+omit hp in
 theorem map_sum_pMonomial_mul_pow {R P : Type u} [CommRing R] [CommRing P] (ψ : R →+* P) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (a : (ι → Fin p) → R) :
     ψ (∑ I, pMonomial p t I * a I ^ p) = ∑ I, pMonomial p (ψ ∘ t) I * ψ (a I) ^ p := by

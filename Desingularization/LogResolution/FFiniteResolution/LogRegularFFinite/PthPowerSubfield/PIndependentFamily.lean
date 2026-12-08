@@ -29,7 +29,7 @@ theorem neg_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) : -x �
     rw [neg_pow, neg_one_pow_char A p, neg_one_mul]
   simp only [Pi.neg_apply, hneg, mul_neg, Finset.sum_neg_distrib]
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 theorem mul_pow_mem_pMonomialSumSet {x : A} (hx : x ∈ pMonomialSumSet p t) (c : A) : x * c ^ p ∈ pMonomialSumSet p t := by
   obtain ⟨a, rfl⟩ := hx
   refine ⟨fun I => a I * c, ?_⟩
@@ -133,7 +133,7 @@ theorem subring_closure_subset_pMonomialSumSet :
   | neg x _ hx => exact neg_mem_pMonomialSumSet t hx
   | mul x y _ _ hx hy => exact mul_mem_pMonomialSumSet t hx hy
 
-omit [CharP A p] in
+omit [CharP A p] hp in
 theorem pMonomial_mem_subring (S : Subring A) (ht : ∀ i, t i ∈ S) (I : ι → Fin p) : pMonomial p t I ∈ S :=
   Subring.prod_mem _ fun i _ => Subring.pow_mem _ (ht i) _
 

@@ -19,6 +19,7 @@ variable {P Q H : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P
   (hψK : ∀ x (hx : x ∈ K'), ψ ⟨x, hKA x hx⟩ = algebraMap Q (TateAlgebra m Q) (i x))
   {w : Fin m → P} (hwA : ∀ l, w l ∈ A)
 
+omit [CompleteSpace Q] [CompleteSpace H] in
 include hi hζ in
 omit [CompleteSpace P] in
 lemma cardinal_coeffFieldImage_lt_normResidueField (hcard : Cardinal.mk K' < Cardinal.mk (Desingularization.NonarchimedeanAnalysis.NormResidueField P))

@@ -22,6 +22,7 @@ theorem isPIndependent_left_of_sum_elim {K : Type u} [Field K] [CharP K p] {ι �
   rw [← hcomp]
   exact h.comp ext hext
 
+omit hp in
 theorem isPIndependent_of_map {S K : Type u} [CommRing S] [CommRing K] (f : S →+* K) (hf : Function.Injective f)
     {ι : Type} [Fintype ι] [DecidableEq ι] (b : ι → S) (h : IsPIndependent p (fun i => f (b i))) : IsPIndependent p b := by
   intro a ha I

@@ -28,6 +28,7 @@ theorem idealNorm_commonValue_le_of_log_le (L : LocalAlgebraInputs k) (_ : NormC
   refine this.trans (le_of_eq ?_)
   congr 1; push_cast; ring
 
+omit [Desingularization.PerfectBaseField k] in
 theorem exists_roundFrame_point_boundsMutually (L : LocalAlgebraInputs k) (Fm : CubeTorusBallProperties k) (C : NormCalculus k) (h4 : RoundTubeDescription k) (ht : A.IsStable t) (hW : A.IsStable W)
     {σ : Desingularization.LogRegularModels.IdealSheaf k D.roundFrameBallChain.K}
     (hσspec : ∀ w ∈ D.roundFrameBallChain.F.link, (D.roundFrameBallChain.logNorm D.pullbackCommonValueIdeal w - D.roundFrameBallChain.logNorm D.roundFrameBallChain.unitIdeal w ≤ -((D.M₀ : ℝ) + 1) →

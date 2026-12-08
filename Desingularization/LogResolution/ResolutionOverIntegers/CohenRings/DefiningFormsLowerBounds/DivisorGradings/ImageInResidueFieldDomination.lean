@@ -19,7 +19,7 @@ section
 variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
-omit [FaithfulSMul Λ L'] in
+omit [FaithfulSMul Λ L'] [FaithfulSMul Λ L] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.mem_nonUnitsIn_imageInResidueField (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {R : Subalgebra Λ L} (hR : R ≤ η)
     (hL : IsLocalSubalgebra R) {x : η} (hx : (x : L) ∈ nonUnitsIn R) : ρ x ∈ nonUnitsIn (imageInResidueField η ρ R) := by
   refine ⟨residue_mem_imageInResidueField η ρ hx.1, fun hu => ?_⟩
@@ -53,7 +53,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} [IsDomain 
   {L L' : Type u} [Field L] [Algebra Λ L] [FaithfulSMul Λ L] [Field L'] [Algebra Λ L'] [FaithfulSMul Λ L']
   (η : Subalgebra Λ L) (ρ : η →ₐ[Λ] L')
 
-omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] in
+omit [IsDomain Λ] [IsNoetherianRing Λ] [CharZero Λ] [FaithfulSMul Λ L'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.DivisorVariety.eq_of_dominates_imageInResidueField (hFrobeniusLiftBase : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase Λ p κ red s t φ) (hker : ∀ x : η, ρ x = 0 ↔ ¬ IsUnitIn η (x : L)) {W : PointSpace Λ L} (hW : IsNormalVariety W)
     {R₁ R₂ : Subalgebra Λ L} (h₁ : R₁ ∈ W) (h₂ : R₂ ∈ W) (h₁η : R₁ ≤ η) (h₂η : R₂ ≤ η)
     {O : Subalgebra Λ L'} (hO : IsValuationSubalgebra O) (d₁ : Dominates O (imageInResidueField η ρ R₁))

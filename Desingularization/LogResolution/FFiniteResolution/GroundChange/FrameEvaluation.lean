@@ -101,7 +101,7 @@ lemma evalFrame_sum (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖
     evalFrame ι x (∑ i ∈ s, G i) = ∑ i ∈ s, evalFrame ι x (G i) := by
   simp only [evalFrame_eq_evalSeriesVia]; exact evalSeriesVia_sum hι norm_one.le hx s G hG
 
-omit [CompleteSpace Pf] in
+omit [CompleteSpace Pf] [IsUltrametricDist E] in
 lemma norm_evalFrame_le_supNorm (hι : ∀ y, ‖ι y‖ ≤ ‖y‖) (hx : ∀ l, ‖x l‖ ≤ 1) {G : MvPowerSeries (Fin m) E}
     (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) : ‖evalFrame ι x G‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm G := by
   rw [evalFrame_eq_evalSeriesVia]; exact norm_evalSeriesVia_le hι norm_one.le hx (supNorm_nonneg G) (norm_coeff_le_supNorm hG)

@@ -33,14 +33,16 @@ omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma coeffsNormLeOne_substSeries (hw : ∀ l, ‖w l‖ ≤ 1) (l : Fin m) : CoeffsNormLeOne (substSeries ψ hwA l) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (UniversalPolydiscs.TateAlgebraEvaluation.IsRestricted.isBounded (isRestricted_substSeries ψ hwA l)) I).trans ((hψ _).trans_le (hw l))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_pointEval (x : A) : ‖pointEval hO ζ ψ x‖ = ‖(x : P)‖ := by
   rw [pointEval, RingHom.comp_apply, norm_tateEval hO ζ hζ, hψ]
 
-omit [IsUltrametricDist H] [CompleteSpace H] in
+omit [IsUltrametricDist H] [CompleteSpace H] [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma pointEval_coord (l : Fin m) : pointEval hO ζ ψ ⟨w l, hwA l⟩ = substSeriesImage hO ζ (isRestricted_substSeries ψ hwA) l := rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma pointEval_of_mem_coeffField (x : P) (hx : x ∈ K') : pointEval hO ζ ψ ⟨x, hKA x hx⟩ = constEmbedding hO ζ (i x) := by

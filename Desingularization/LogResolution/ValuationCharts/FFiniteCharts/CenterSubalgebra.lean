@@ -83,17 +83,18 @@ theorem isNoetherianRing_centerSubalgebra (hk : ∀ c : k, algebraMap k Ω c ∈
 section
 variable [hq : Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)]
 
-omit [CharP Ω (ringExpChar Ω)] in
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem coe_sum_pMonomial_mul_pow {R : Subalgebra k Ω} {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → R)
     (a : (ι → Fin (ringExpChar Ω)) → R) :
     ((∑ I, pMonomial (ringExpChar Ω) t I * a I ^ ringExpChar Ω : R) : Ω) =
       ∑ I, pMonomial (ringExpChar Ω) (fun i => (t i : Ω)) I * (a I : Ω) ^ ringExpChar Ω := by
   simp [pMonomial]
 
+omit hq in
 theorem charP_subalgebra (R : Subalgebra k Ω) : CharP R (ringExpChar Ω) :=
   R.val.toRingHom.charP Subtype.val_injective (ringExpChar Ω)
 
-omit [CharP Ω (ringExpChar Ω)] in
+omit [CharP Ω (ringExpChar Ω)] hq in
 theorem isFrobeniusFinite_groundField_of_isAffineModel (hB : IsAffineModel κ w K B) : IsFrobeniusFinite (ringExpChar Ω) κ := by
   obtain ⟨_, h⟩ := hB.1.2.1
   exact h

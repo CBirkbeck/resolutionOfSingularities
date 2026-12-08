@@ -160,6 +160,7 @@ structure IsFrobeniusSemilinear {B : Type u} [Field B] (p : ℕ) (μ : B → B) 
   add : ∀ a b, μ (a + b) = μ a + μ b
   smul : ∀ β b, μ (β ^ p * b) = β * μ b
 
+omit hp in
 lemma IsFrobeniusSemilinear.map_zero {B : Type u} [Field B] {μ : B → B} (h : IsFrobeniusSemilinear p μ) : μ 0 = 0 := by
   have := h.add 0 0; simp at this; exact this
 

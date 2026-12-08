@@ -15,6 +15,7 @@ variable (T : AffinoidFrames.TangentSetting p η n 0 j) (G : Desingularization.N
 noncomputable def thetaDiffQuotient (m : Fin j) : extensionHomRange T G G' :=
   (thetaCoeffField T G G' tay' htl (z m) - constMap T G G' (z m)) / constMap T G G' (1 + (z m : P))
 
+omit hp in
 lemma norm_truncMonomial_le_one {E : Type u} [NormedField E] {σ : Type} [Fintype σ] {w : σ → E}
     (hw : ∀ m, ‖w m‖ ≤ 1) (I : σ → Fin p) : ‖truncMonomial p w I‖ ≤ 1 := by
   unfold truncMonomial

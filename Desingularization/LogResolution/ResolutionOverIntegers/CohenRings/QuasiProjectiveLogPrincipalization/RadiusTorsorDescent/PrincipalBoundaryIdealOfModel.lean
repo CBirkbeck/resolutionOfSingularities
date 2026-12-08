@@ -87,7 +87,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hgm : g ∈ pullback F.X F.π R := by rw [heq]; exact Submodule.subset_span rfl
   exact ⟨hle, hle, g, hgen R₀ hR₀ g hg, hle hgm, heq, heq.le⟩
 
-omit [IsLocalRing k] [CharZero k] in
+omit [IsLocalRing k] [CharZero k] [FaithfulSMul k K₂] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.PullUpTrace.pull_boundaryIdeal_eq_pull_pullUp (hRadiusTorsor : IsRadiusTorsorVariable F F₂ T r₀) :
     pullback F₂.X F₂.π = pullback F₂.X (pullToExtension F.X F.π) := by
   funext R''

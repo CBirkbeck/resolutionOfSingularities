@@ -29,7 +29,7 @@ lemma sum_map_refl_apply {m M1 : ℕ} (i : Fin m ⊕ Fin M1) :
     Sum.map (Function.Embedding.refl (Fin m)) (Function.Embedding.refl (Fin M1)) i = i := by
   rcases i with i | i <;> rfl
 
-omit [CompleteSpace Pf] in
+omit [CompleteSpace Pf] [IsUltrametricDist Pf] in
 theorem frameEnlargement_refl (F : FrobeniusFiniteFrame p E κ) (ι : E →+* Pf) (x : Fin F.m → Pf) (hfv : IsFrameValues p F ι x) :
     FrameEnlargement F ι x F x (Function.Embedding.refl _) (Function.Embedding.refl _) MvPolynomial.X where
   xe _ := rfl

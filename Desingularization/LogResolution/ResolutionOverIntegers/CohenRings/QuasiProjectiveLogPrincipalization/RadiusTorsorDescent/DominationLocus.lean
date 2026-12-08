@@ -42,7 +42,7 @@ universe u
 section
 variable (k : Type u) [CommRing k] [IsDomain k] [IsLocalRing k] [IsNoetherianRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)]
 
-omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.dominationLocusIsOpen : Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.OpenLoci.DominationLocusIsOpen k := by
   intro K _ _ _ j F W Y hW hY
   have hB := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.chartAxioms k
@@ -123,7 +123,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
   · exact Submodule.span_mono (Set.singleton_subset_iff.2 htT)
 
-omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] in
+omit [IsLocalRing k] [CharZero k] [Fact (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationFinite k)] [IsDomain k] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.SncLeaves.SeparatedNormalizedBlowup.pullback_eq_spanIn_of_dominates {X : PointSpace k K} (hX : IsNormalVariety X) {J : IdealSheaf k K} {R' R₀ : Subalgebra k K} (hloc : IsLocalSubalgebra R')
     (hR₀ : R₀ ∈ X) (hd : Dominates R' R₀) : pullback X J R' = spanIn R' (J R₀) := by
   have hv := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.ToricExtension.varietyProperties k

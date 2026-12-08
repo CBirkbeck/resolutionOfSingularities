@@ -30,7 +30,7 @@ theorem inFrobeniusSpan_of_pBasis_span {y : Fin n → K}
       rw [e]
       exact inFrobeniusSpan_monomial_mul_pow (p := p) (D := D + 1) (y := y) (fun m => p * (J m : ℕ)) (c J)
 
-omit [CharP K p] in
+omit [CharP K p] hp in
 theorem eq_sum_prod_pow_mul_pow_equiv {ι ι' : Type} [Fintype ι] [Fintype ι'] [DecidableEq ι] [DecidableEq ι'] (e : ι' ≃ ι)
     (z : ι → K) (f : K) (a : (ι → Fin p) → K) (h : f = ∑ I, (∏ i, z i ^ (I i : ℕ)) * a I ^ p) :
     f = ∑ I' : ι' → Fin p, (∏ i', z (e i') ^ (I' i' : ℕ)) * a (fun i => I' (e.symm i)) ^ p := by

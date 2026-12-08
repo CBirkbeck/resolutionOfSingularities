@@ -39,7 +39,7 @@ section
 variable {p : ℕ} [hp : Fact p.Prime] {E : Type u} [NormedField E] [IsUltrametricDist E] [CharP E p]
   {j : ℕ}
 
-omit [IsUltrametricDist E] in
+omit [IsUltrametricDist E] hp in
 lemma charP_mvPowerSeries : CharP (MvPowerSeries (Fin j) E) p :=
   charP_of_injective_ringHom (f := (C : E →+* MvPowerSeries (Fin j) E))
     (fun a b h => by simpa using congrArg constantCoeff h) p

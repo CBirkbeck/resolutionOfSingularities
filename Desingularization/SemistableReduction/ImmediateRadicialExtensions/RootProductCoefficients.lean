@@ -50,7 +50,7 @@ theorem norm_coeff_mul_pow_le_norm_coeff_zero_of_le_norm (s : ι → Ω) {δ : �
           (prod_nonneg fun i _ => norm_nonneg _)
     _ = ∏ i, ‖s i‖ := prod_mul_prod_compl t _
 
-omit [IsUltrametricDist Ω] in
+omit [IsUltrametricDist Ω] [Fintype ι] in
 theorem prod_norm_lt_of_card_eq_of_ne (s : ι → Ω) {δ : ℝ} (hδ : 0 < δ) {T₀ t : Finset ι}
     (hT : ∀ i, i ∈ T₀ ↔ δ ≤ ‖s i‖) (hc : t.card = T₀.card) (hne : t ≠ T₀) :
     ∏ i ∈ t, ‖s i‖ < ∏ i ∈ T₀, ‖s i‖ := by

@@ -23,6 +23,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
+omit hp in
 set_option synthInstance.maxHeartbeats 400000 in
 theorem firstHasseOperatorIsDerivation : FirstHasseOperatorIsDerivation.{u} p := by
   intro Ω _ _ w κ l S wc wlog DD hH hpres

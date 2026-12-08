@@ -67,7 +67,7 @@ lemma coeffCoords_eq_completedCoords_castLE (m : Fin j) : (Y.uj m : P) = (Y.εj 
 
 variable [CompleteSpace E.Q]
 
-omit [CompleteSpace E.Q] in
+omit [CompleteSpace E.Q] [IsUltrametricDist P] in
 lemma norm_extendByZero_lt_one {a : Fin j → E.Q} (ha : ∀ m, ‖a m‖ < 1) : ∀ m, ‖extendByZero n a m‖ < 1 := by
   obtain ⟨ρ, h0, h1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   exact fun m => (norm_extendByZero_le E h0 hρ m).trans_lt h1

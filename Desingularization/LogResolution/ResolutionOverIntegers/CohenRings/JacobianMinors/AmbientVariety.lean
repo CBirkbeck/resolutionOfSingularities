@@ -87,7 +87,7 @@ theorem isCoherentIdeal_liftedBoundaryIdeal (hs : ∀ a, s a ≠ 0) (hXo : IsOpe
   obtain ⟨A, S, hA, hRA, -, hgen, hf⟩ := exists_isNormalAffineChart_isGeneratedOn_liftedBoundaryIdeal hB hs hXo F.idl hR
   exact ⟨A, S, hA, hRA, hgen, hf⟩
 
-omit [IsRegularLocalRing Λ] in
+omit [IsRegularLocalRing Λ] [FaithfulSMul Λ K] in
 theorem natCast_residueChar_mem_liftedBoundaryIdeal {R : Subalgebra Λ (PolynomialFractionField Λ N)} (hR : R ∈ projectiveLiftSpace s F.X) :
     ((F.p : ℕ) : PolynomialFractionField Λ N) ∈ liftedBoundaryIdeal s F.π R := by
   by_cases h : R ≤ localizationAtKernel s

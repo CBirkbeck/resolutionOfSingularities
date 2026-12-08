@@ -8,6 +8,7 @@ variable {Λ K κ Kb : Type u} [CommRing Λ] [Field K] [Algebra Λ K] [Field κ]
 variable {r : ℕ} (AA : Subalgebra Λ K) (AAb : Subalgebra κ Kb) (α : Fin r → ℕ) (X : Fin r → AA) (Xb : Fin r → AAb)
   (eκ : AA ⧸ Ideal.span {∏ i, X i ^ α i} ≃+* AAb ⧸ Ideal.span {∏ i, Xb i ^ α i})
 
+omit hp in
 theorem exists_mem_piece_modUniformizerMap_eq_of_isDoubleChartOfTilt (G : TorusGrading Λ K j) (Gb : TorusGrading κ Kb j) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb}
     (hT : IsDoubleChartOfTilt AA AAb α X Xb eκ D) (g : AA) (hb : AAb) {l : Fin j → ℤ} (hg : (g : K) ∈ G.pc l)
     (hhb : (hb : Kb) ∈ Gb.pc l) (hg0 : (g : K) ≠ 0) (hb0 : (hb : Kb) ≠ 0) (hR : D.R = adjoinInverse AA (g : K))

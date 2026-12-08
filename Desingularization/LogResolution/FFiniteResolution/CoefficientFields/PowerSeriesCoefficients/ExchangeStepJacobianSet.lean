@@ -23,6 +23,7 @@ theorem exists_pow_sub_C_mem_span_X_pow_sub_C (φ : L →+* Ω) (x : Ω) (c0 : L
     have h := sub_dvd_eval_sub (X ^ p : L[X]) (C c0) (g.map C)
     rwa [eval_map, eval_map, eval₂_at_apply, ← coe_expand] at h
 
+omit hp in
 theorem derivative_mem_span_X_pow_sub_C (c0 : L) {f : L[X]} (hf : f ∈ Ideal.span {(X ^ p - C c0 : L[X])}) :
     derivative f ∈ Ideal.span {(X ^ p - C c0 : L[X])} := by
   obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.1 hf

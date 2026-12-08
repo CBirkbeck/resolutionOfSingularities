@@ -115,7 +115,7 @@ lemma gaussNorm_le_gaussNorm_add_mul {G Q' W : P[X]} (hQm : Q'.Monic) {θ : ℝ}
     refine hWG.le.trans (le_of_eq_of_le ?_ (norm_coeff_le_gaussNorm _ (d + n)))
     rw [coeff_add, hG0, zero_add, hbig]
 
-omit [IsAlgClosed P] in
+omit [IsAlgClosed P] [IsUltrametricDist P] in
 lemma gaussNorm_eq_one_of_monic {Q' : P[X]} (hQm : Q'.Monic) {θ : ℝ} (hθ : θ < 1)
     (hQc : ∀ n < Q'.natDegree, ‖Q'.coeff n‖ ≤ θ) : gaussNorm Q' = 1 := by
   refine le_antisymm (gaussNorm_le fun n => ?_) ?_

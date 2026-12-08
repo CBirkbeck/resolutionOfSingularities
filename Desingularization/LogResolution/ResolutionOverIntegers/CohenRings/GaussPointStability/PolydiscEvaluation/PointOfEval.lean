@@ -25,7 +25,7 @@ theorem var_mem_laurentSubalgebra {π : IdealSheaf k K} {U : PointSpace k K} (c 
 variable {F₀ : EquivariantBoundaryVariety k K 0} {N l : ℕ} {X' : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.FrameOverBase F₀ l K'} {m : ℕ} {t : Fin m → k}
   {P : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t}
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem toExtensionField_mem_chartRing (S : PolydiscData V F₀ N X' P) (a : S.c.A) : toExtensionField (K' := K') S.c a ∈ S.chartRing :=
   le_normalization _ (Algebra.subset_adjoin (Or.inl ⟨_, a.2, rfl⟩))
 
@@ -39,15 +39,15 @@ variable (hadm : ∀ i, untiltFieldNorm V ξ (evalChartRing S hRL ξ e (algebraM
 
 noncomputable def pointOfEval : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t := pointOfRingHom ξ hξ (evalChartRing S hRL ξ e) t hadm hbdd
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_support : (pointOfEval S hRL ξ hξ e hadm hbdd).R = localizationAt S.chartRing (RingHom.ker (evalChartRing S hRL ξ e)) := rfl
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_eval_of_mem_laurentSubalgebra {x : K'} (hx : x ∈ (pointOfEval S hRL ξ hξ e hadm hbdd).R) (hx' : x ∈ laurentSubalgebra (k := k) S.c X'.v) :
     (pointOfEval S hRL ξ hξ e hadm hbdd).η ⟨x, hx⟩ = e ⟨x, hx'⟩ :=
   pointOfRingHom_eval_eq_of_extension ξ hξ _ t hadm hbdd hRL e (fun a => comp_inclusion_apply hRL e a) hx hx'
 
-omit [FaithfulSMul k K] in
+omit [FaithfulSMul k K] [FaithfulSMul k K'] in
 theorem pointOfEval_support_mem_space (hfU : IsUnitIn (pointOfEval S hRL ξ hξ e hadm hbdd).R S.f) : (pointOfEval S hRL ξ hξ e hadm hbdd).R ∈ X'.F.X :=
   S.spec_le _ ⟨_, RingHom.ker_isPrime _, rfl⟩ hfU
 

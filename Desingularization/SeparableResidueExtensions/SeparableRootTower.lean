@@ -72,6 +72,7 @@ end
 section
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
 
+omit hp in
 lemma isSeparable_of_pow_sub_mul_sub_eq_zero {N : IntermediateField F K} {x c b : K} (hc : c ∈ N) (hb : b ∈ N) (hc0 : c ≠ 0)
     (hx : x ^ p - c * x - b = 0) : IsSeparable N x := by
   set q : N[X] := X ^ p - C (⟨c, hc⟩ : N) * X - C ⟨b, hb⟩ with hq

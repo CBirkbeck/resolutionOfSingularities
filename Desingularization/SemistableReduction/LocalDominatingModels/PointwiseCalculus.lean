@@ -38,6 +38,7 @@ theorem logNorm_muQIdeal {S : Finset Desingularization.Patching.Variable} (v : D
   show Real.log ((Y.A S).idealNorm (principalIdeal (Y.μ v hv)) w.1) / ((1 : ℕ) : ℝ) = _
   rw [idealNorm_principalIdeal L (isStable_principalIdeal_var_and_mem_monomials L Fm C Y v hv).2 w.2.1]; simp
 
+omit [Desingularization.PerfectBaseField k] in
 theorem logNorm_pullQIdeal {S T : Finset Desingularization.Patching.Variable} (h : S ⊆ T) (a : StableQIdeal (Y.A S)) (w : LocusPoint (Y.A T)) :
     logNorm (pullQIdeal Fm Y h a) w = logNorm a (restrictPoint Fm Y h w) := by
   show Real.log ((Y.A T).idealNorm (pullAlong (Y.i h) (Y.A S).space a.1.1) w.1) / _ = Real.log ((Y.A S).idealNorm a.1.1 _) / _

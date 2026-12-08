@@ -64,7 +64,7 @@ lemma evalTsum_map_differenceSystem (π : G.E) {z : Fin j → Q} (hz : ∀ m, �
   rw [differenceSystem, map_rescale, evalTsum_rescale, map_sub, map_C,
     PolydiscSeriesComposition.evalTsum_sub hz (hasBoundedCoeffs_map G.norm_coeff_taylor_le hS _) (PolydiscSeriesComposition.hasBoundedCoeffs_C _), PolydiscSeriesComposition.evalTsum_C, taylorPointHom_apply]
 
-omit [IsUltrametricDist Q] [CompleteSpace Q] in
+omit [IsUltrametricDist Q] [CompleteSpace Q] [IsUltrametricDist P] [PerfectRing P p] in
 lemma formalPartialDeriv_differenceSystem (π : G.E) (i m : Fin j) :
     formalPartialDeriv m (differenceSystem G β π i) = C π * rescale π (G.taylor (firstHasseDeriv G.taylor m (G.ψ (β i)))) := by
   have := charP_field G

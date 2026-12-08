@@ -33,14 +33,16 @@ omit [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma coeffNormLeOne_basisSeries (hw : ∀ l, ‖w l‖ ≤ 1) (l : Fin m) : CoeffNormLeOne (basisSeries ψ hwA l) := fun I =>
   (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (FiberSystems.TranslationComposition.IsRestricted.hasBoundedCoeffs (isRestricted_basisSeries ψ hwA l)) I).trans ((hψ _).trans_le (hw l))
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hζ hψ in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma norm_evalMapRestrictTaylorHom (x : A) : ‖evalMapRestrictTaylorHom hO ζ ψ x‖ = ‖(x : P)‖ := by
   rw [evalMapRestrictTaylorHom, RingHom.comp_apply, norm_tateAlgebraHom hO ζ hζ, hψ]
 
-omit [IsUltrametricDist H] [CompleteSpace H] in
+omit [IsUltrametricDist H] [CompleteSpace H] [IsUltrametricDist P] [CompleteSpace P] [CompleteSpace Q] in
 lemma evalMapRestrictTaylorHom_var (l : Fin m) : evalMapRestrictTaylorHom hO ζ ψ ⟨w l, hwA l⟩ = basisSeriesImage hO ζ (isRestricted_basisSeries ψ hwA) l := rfl
 
+omit [CompleteSpace Q] [IsUltrametricDist H] [CompleteSpace H] in
 include hψK in
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma evalMapRestrictTaylorHom_of_mem_coeffField (x : P) (hx : x ∈ K') : evalMapRestrictTaylorHom hO ζ ψ ⟨x, hKA x hx⟩ = carrierEmbedding hO ζ (i x) := by

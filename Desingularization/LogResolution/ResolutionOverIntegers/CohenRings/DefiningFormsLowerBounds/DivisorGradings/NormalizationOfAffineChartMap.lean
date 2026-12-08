@@ -25,7 +25,7 @@ variable {Λ : Type u} [CommRing Λ] {p e m : ℕ} {t : Fin m → Λ} {L K' M : 
   {V : PointSpace Λ L} {η ξ : Subalgebra Λ L} (h : ξ ≤ η) {ρ : η →ₐ[Λ] K'} {ρX : imageInResidueField η ρ ξ →ₐ[Λ] M}
   {X' : PointSpace Λ K'}
 
-omit [FaithfulSMul Λ M] in
+omit [FaithfulSMul Λ M] [FaithfulSMul Λ L] [FaithfulSMul Λ K'] in
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.PowDivisibleLocus.DivisorConstruction.NormalizedClosure.compositeResidueMap_apply (x : ξ) :
     compositeResidueMap h ρ ρX x = ρX ⟨ρ ⟨(x : L), h x.2⟩, mem_imageInResidueField.2 ⟨⟨x, h x.2⟩, x.2, rfl⟩⟩ := rfl
 

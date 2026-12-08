@@ -114,7 +114,7 @@ lemma eq_zero_of_sum_truncMonomial_mul_pow_eq_zero {z : σ → E} (hz : Desingul
   have h2 : ‖e I‖ ^ p = 0 := le_antisymm h1 (by positivity)
   exact norm_eq_zero.mp ((pow_eq_zero_iff hp.out.ne_zero).mp h2)
 
-omit [IsUltrametricDist E] [CharP E p] in
+omit [IsUltrametricDist E] [CharP E p] hp in
 lemma norm_pow_le_norm_sum_truncMonomial {z : σ → E} (hz : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p z) (c : (σ → Fin p) → E) (I : σ → Fin p) :
     ‖c I‖ ^ p ≤ ‖∑ I, truncMonomial p z I * c I ^ p‖ := (hz.2 c I).1
 
@@ -210,7 +210,7 @@ lemma hasPowComponents_of_orthonormalPBasis {z : σ → E} (hz : Desingularizati
   have : 1 < ‖c I‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
   linarith
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma hasPowComponents_map {F : Type u} [NormedField F] [IsUltrametricDist F] (f : E →+* F)
     (hf : ∀ x, ‖f x‖ = ‖x‖) {z : σ → E} {x : E} (h : HasPowComponents p (closedUnitBall E) z x) :
     HasPowComponents p (closedUnitBall F) (fun m => f (z m)) (f x) := by

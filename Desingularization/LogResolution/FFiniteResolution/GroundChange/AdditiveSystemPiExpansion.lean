@@ -471,7 +471,7 @@ variable {N c : ℕ} (d : Fin N → ℕ) (GG : Fin N → Finset ℝ) (m : Fin N 
 
 noncomputable def approxDistance (y : Fin N → S.MonomialAlgebra) : ℝ := ⨆ l, ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l
 
-omit [Fact (Nat.Prime p)] [CharP M' p] in
+omit [Fact (Nat.Prime p)] [CharP M' p] [IsUltrametricDist M'] in
 lemma norm_piSum_sub_eval_pow_le_approxDistance (y : Fin N → S.MonomialAlgebra) (l : Fin N) :
     ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l ≤ S.approxDistance p d GG m y :=
   le_ciSup (f := fun l => ‖S.piSum (GG l) (m l) - S.eval (y l)‖ ^ p ^ d l) (Set.finite_range _).bddAbove l
@@ -527,7 +527,7 @@ lemma additiveSystem_sum (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (T
   | empty => simp [S.additiveSystem_zero]
   | insert k T hk ih => rw [Finset.sum_insert hk, Finset.sum_insert hk, S.additiveSystem_add, ih]
 
-omit [Fact (Nat.Prime p)] [CharP M' p] in
+omit [Fact (Nat.Prime p)] [CharP M' p] [IsUltrametricDist M'] in
 lemma eval_additiveSystem (α : Fin N → ℕ → Fin c → S.MonomialAlgebra) (y : Fin N → S.MonomialAlgebra) (b : Fin c) :
     S.eval (S.additiveSystem p d α y b) = ∑ l, ∑ i ∈ Finset.range (d l + 1), S.eval (α l i b) * S.eval (y l) ^ p ^ i := by
   simp [additiveSystem, map_sum, map_mul, map_pow]

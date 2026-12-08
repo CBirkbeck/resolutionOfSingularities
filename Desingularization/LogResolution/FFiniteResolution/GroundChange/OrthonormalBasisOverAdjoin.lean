@@ -346,7 +346,7 @@ lemma mem_of_mem_monomialSpan (hu : ∀ i, u i ∈ Fs) (hy : ∀ k, y k ∈ Fs) 
   | add x y' _ _ hx hy' => exact Fs.add_mem hx hy'
   | smul c x _ hx => rw [Subfield.smul_def]; exact Fs.mul_mem (pthPowers_le c.2) hx
 
-omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma pow_eq_pow_mod_mul_pow_div_pow (a : E) (n : ℕ) : a ^ n = a ^ (n % p) * (a ^ (n / p)) ^ p := by
   rw [← pow_mul, ← pow_add, mul_comm (n / p) p, Nat.mod_add_div]
 
@@ -563,7 +563,7 @@ variable {E : Type u} [NormedField E] [IsUltrametricDist E] [CompleteSpace E] {p
   [CharP E p]
 open Desingularization.LogResolution.DeckTransformations.PthPowers Desingularization.LogResolution.DeckTransformations.TateSubring
 
-omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] in
+omit [IsUltrametricDist E] [CompleteSpace E] [CharP E p] hp in
 lemma basisVarMonomial_mem_adjoinVariables {K' : Subfield E} {j m : ℕ} (u : Fin j → K') (w : Fin m → E)
     (α : (Fin j → Fin p) × (Fin m → Fin p)) : basisVarMonomial u w α ∈ adjoinVariables K' w := by
   unfold basisVarMonomial basisMonomial

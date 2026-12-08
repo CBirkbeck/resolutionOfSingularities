@@ -19,12 +19,13 @@ lemma prod_monomial_single (J : σ → ℕ) (s : Finset σ) :
   | insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, monomial_mul_monomial, one_mul]
 
-omit [CharP N p] in
+omit [CharP N p] [IsUltrametricDist N] hp in
 lemma prod_X_pow_eq_monomial (J : σ → Fin p) :
     ∏ m, (X m : MvPowerSeries σ N) ^ (J m : ℕ) = monomial (exponentOfDigits J) 1 := by
   simp_rw [X_pow_eq]
   rw [prod_monomial_single (fun m => (J m : ℕ)), exponentOfDigits, Finsupp.equivFunOnFinite_symm_eq_sum]
 
+omit hp in
 lemma sum_sumElim {M : Type*} [AddCommMonoid M] (g : (τ ⊕ σ → Fin p) → M) :
     ∑ I, g I = ∑ I : τ → Fin p, ∑ J : σ → Fin p, g (Sum.elim I J) := by
   rw [← Fintype.sum_prod_type']
@@ -42,7 +43,7 @@ omit [DecidableEq σ] in
 lemma norm_toCompletion_constBounded (a : N) : ‖toCompletion σ N (constBounded σ N a)‖ = ‖a‖ := by
   rw [norm_toCompletion]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_C a
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hp in
 lemma charP_completion : CharP (completion σ N) p := by
   have hinj : Function.Injective ((toCompletion σ N).comp (constBounded σ N)) := by
     rw [injective_iff_map_eq_zero]
@@ -62,7 +63,7 @@ variable (σ N p) in
 noncomputable def pBasisSum (u : τ → N) (a : (τ ⊕ σ → Fin p) → completion σ N) : completion σ N :=
   ∑ I, (∏ m, basisFamily σ N u m ^ (I m : ℕ)) * a I ^ p
 
-omit [DecidableEq τ] in
+omit [DecidableEq τ] [CharP N p] in
 lemma prod_basisFamily_pow (u : τ → N) (I : τ → Fin p) (J : σ → Fin p) :
     ∏ m, basisFamily σ N u m ^ ((Sum.elim I J m : Fin p) : ℕ) =
       toCompletion σ N ⟨C (digitMonomial u I) * monomial (exponentOfDigits J) (1 : N), mem_boundedSubring.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (hasBoundedCoeffs_monomial _))⟩ := by
@@ -89,7 +90,7 @@ lemma pBasisSum_toCompletion (u : τ → N) (a : (τ ⊕ σ → Fin p) → bound
   congr 1; apply Subtype.ext
   simp [pBasisExpansion, mul_assoc]
 
-omit [CharP N p] in
+omit [CharP N p] hp in
 lemma pBasisSum_mul_right (u : τ → N) (a : (τ ⊕ σ → Fin p) → completion σ N) (y : completion σ N) :
     pBasisSum σ N p u (fun I => a I * y) = pBasisSum σ N p u a * y ^ p := by
   simp only [pBasisSum, mul_pow, Finset.sum_mul, mul_assoc]

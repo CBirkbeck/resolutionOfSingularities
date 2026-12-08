@@ -73,7 +73,7 @@ theorem mapRingHom_quotientPowMap_quotientCoaction {M M' : ℕ} (h : M ≤ M') (
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective b
   exact congrArg (fun f => f s) (mapRingHom_quotientPowMap_comp_liftCoaction H h)
 
-omit [DecidableEq G] in
+omit [DecidableEq G] hp in
 theorem coeff_mem_definingIdeal (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (hx : x ∈ definingIdealGroupAlgebra C G M) (k : G) : x.coeff k ∈ definingIdeal C M := by
   have h1 : definingIdealGroupAlgebra C G M ≤ RingHom.ker (mapRingHom G (Ideal.Quotient.mk (definingIdeal C M))) := by
     rw [definingIdealGroupAlgebra, Ideal.map_le_iff_le_comap]
@@ -84,6 +84,7 @@ theorem coeff_mem_definingIdeal (M : ℕ) {x : QuotientPowGroupAlgebra C G M} (h
   simp only [coeff_mapRingHom, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h2
   exact Ideal.Quotient.eq_zero_iff_mem.1 h2
 
+omit hp in
 theorem mem_span_definingEquation_sup_of_mk_mem_definingIdeal (M : ℕ) {t : S} (ht : Ideal.Quotient.mk (C.completionIdeal ^ M) t ∈ definingIdeal C M) :
     t ∈ Ideal.span {C.definingEquation p} ⊔ C.completionIdeal ^ M := by
   obtain ⟨x, hx, hxt⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 ht
@@ -91,6 +92,7 @@ theorem mem_span_definingEquation_sup_of_mk_mem_definingIdeal (M : ℕ) {t : S} 
   have h := Submodule.add_mem_sup hx this
   rwa [add_sub_cancel] at h
 
+omit hp in
 theorem isAdicComplete_completionIdeal : IsAdicComplete C.completionIdeal S := C.complete
 
 theorem exists_mk_eq_coeff_quotientCoaction (l : G) (s0 : S) :

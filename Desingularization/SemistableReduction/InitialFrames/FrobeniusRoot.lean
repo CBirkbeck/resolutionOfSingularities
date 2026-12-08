@@ -17,6 +17,7 @@ noncomputable def frobeniusSubstPreimage (hO : ∀ f, f ∈ O ↔ Desingularizat
 variable (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hc : ArtinSchreierDiscs.IsCoeffwiseInjectiveSubst c) (e : ℕ)
   (hroot : ∀ f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f → ∃ g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g ∧ f ^ p ^ e = subst c g)
 
+omit hp in
 include hO hc in
 omit [CharP P p] in
 lemma frobeniusSubstPreimage_eq (f g : O) (h : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P)) : frobeniusSubstPreimage hO e hroot f = g := by
@@ -25,7 +26,7 @@ lemma frobeniusSubstPreimage_eq (f g : O) (h : (f : Desingularization.Nonarchime
   exact eq_of_subst_eq hc (Classical.choose_spec (hroot f ((hO f).1 f.2))).1 ((hO g).1 g.2)
     (hs.symm.trans h)
 
-omit [IsUltrametricDist P] [CharP P p] in
+omit [IsUltrametricDist P] [CharP P p] hp in
 lemma pow_prime_pow_eq_subst_frobeniusSubstPreimage (f : O) : (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ p ^ e = subst c (frobeniusSubstPreimage hO e hroot f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) :=
   (Classical.choose_spec (hroot f ((hO f).1 f.2))).2
 

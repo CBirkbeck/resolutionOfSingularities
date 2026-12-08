@@ -31,6 +31,7 @@ theorem idealNorm_coordinate_le_of_log_le (L : CommutativeAlgebraHypotheses k) (
   push_cast
   ring
 
+omit [Desingularization.LogResolution.FFiniteCharPos k] in
 theorem exists_lift_of_isDominatedAt_restriction (L : CommutativeAlgebraHypotheses k) (Fm : FamilyProperties k) (C : OrderCalculus k) (h4 : RoundTubeProperties k) (ht : A.IsStable t) (hW : A.IsStable W)
     {σ : IdealSheaf k D.frameWithBallChain.K}
     (hσspec : ∀ w ∈ D.frameWithBallChain.F.normalizedTube, (D.frameWithBallChain.logIdealNorm D.coordinateIdealOnRounding w - D.frameWithBallChain.logIdealNorm D.frameWithBallChain.oneIdeal w ≤ -((D.M₀ : ℝ) + 1) →

@@ -52,7 +52,7 @@ theorem exists_mem_sub_of_isUnitIn_unitMonomial (hM : ToricChartMonomialProperti
     rw [← unitMonomial_add, hbd, sub_add_cancel]
   rw [this]; exact LocalToricChart.isUnitIn_mul hu hub'
 
-omit [IsLocalRing Λ] [Fact (Nat.Prime p)] in
+omit [IsLocalRing Λ] [Fact (Nat.Prime p)] [FaithfulSMul Λ K] in
 theorem unitMonomial_mem_monomials_of_radical_eq (T : SubalgebraToricChart p A Q e α) {S : Subalgebra Λ K} (hS : S ∈ spec A) {π : IdealSheaf Λ K}
     (hrad : radicalIn S (π S) = radicalIn S {unitMonomial e α}) (hπS : π S ⊆ S) {q : Fin r → ℤ} (hq : q ∈ Q) :
     unitMonomial e q ∈ boundaryMonoid π S := by

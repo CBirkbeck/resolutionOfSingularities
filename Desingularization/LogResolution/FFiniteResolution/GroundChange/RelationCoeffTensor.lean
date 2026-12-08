@@ -12,6 +12,7 @@ namespace Desingularization.LogResolution.FFiniteRings.GroundFieldChange.Endpoin
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem isOrthonormalPBasis_comp_equiv {E : Type u} [NormedField E] {σ τ : Type} [Fintype σ] [DecidableEq σ] [Fintype τ]
     [DecidableEq τ] (e : τ ≃ σ) (u : σ → E) (hu : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p u) : Desingularization.NonarchimedeanAnalysis.IsOrthonormalPBasis p (fun s => u (e s)) := by
   have hsum : ∀ a : (σ → Fin p) → E, ∑ I, (∏ m, u m ^ (I m : ℕ)) * a I ^ p =
@@ -32,6 +33,7 @@ theorem isOrthonormalPBasis_comp_equiv {E : Type u} [NormedField E] {σ τ : Typ
     rw [e1, hsum] at h
     convert h.1 using 4; simp
 
+omit hp in
 theorem isAlmostOrthonormalPBasis_pow_mul_of_norm_eq_one {H : Type u} [NormedField H] [CharP H p] {σ : Type} [Fintype σ] [DecidableEq σ]
     (y c : σ → H) (hc : ∀ s, ‖c s‖ = 1) (ρ : ℝ) (h : IsAlmostOrthonormalPBasis p y ρ) :
     IsAlmostOrthonormalPBasis p (fun s => c s ^ p * y s) ρ := by
@@ -58,6 +60,7 @@ theorem isAlmostOrthonormalPBasis_pow_mul_of_norm_eq_one {H : Type u} [NormedFie
     have := h.2.2 (fun I => CI I * a I) J
     simpa [norm_mul, hNormCI] using this
 
+omit hp in
 theorem exists_pow_pow_eq_of_forall_exists_pow_eq {E : Type u} [Field E] (P : Subfield E) (hP : ∀ x ∈ P, ∃ y ∈ P, y ^ p = x) :
     ∀ k : ℕ, ∀ x ∈ P, ∃ w ∈ P, w ^ (p ^ k) = x := by
   intro k
@@ -178,6 +181,7 @@ def FrameDistWindowBound {E κ : Type u} [NormedField E] [IsUltrametricDist E] [
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp t₀) →
     IsFrameDistLE (F.M.map T₁) (F.M.map T₂) (Real.exp (C₀ * μ))
 
+omit hp in
 theorem windowEstimateWithoutPerfectAgreement_zero_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FrobeniusFiniteFrame p E κ) :
     F.WindowEstimateWithoutPerfectAgreement 0 ↔ ∃ C₀ t₀ : ℝ, 0 < C₀ ∧ 0 < t₀ ∧ FrameDistWindowBound F C₀ t₀ := Iff.rfl
 
@@ -189,6 +193,7 @@ def RelationCoeffsEqOfClose {E κ : Type u} [NormedField E] [IsUltrametricDist E
     (∀ l l', ‖((F.M.map T₁) * (F.M.map T₂)⁻¹) l l'‖ ≤ R₁) → (∀ r l, ‖T₁ (F.a r l) - T₂ (F.a r l)‖ ≤ ε₁) →
     ∀ r l, T₁ (F.a r l) = T₂ (F.a r l)
 
+omit hp in
 theorem embeddingPairsAgreeOnRelationCoeffs_iff {E κ : Type u} [NormedField E] [IsUltrametricDist E] [Field κ] (F : Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.FrobeniusFiniteFrame p E κ) :
     EmbeddingPairsAgreeOnRelationCoeffs p F ↔ ∃ R₁ ε₁ : ℝ, 1 < R₁ ∧ 0 < ε₁ ∧ RelationCoeffsEqOfClose F R₁ ε₁ := Iff.rfl
 

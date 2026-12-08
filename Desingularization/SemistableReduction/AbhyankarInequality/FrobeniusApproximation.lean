@@ -66,7 +66,7 @@ theorem infDistLeRootOfPPowApprox_of_isTrivialOnBase (hw : IsTrivialOnBase k Ω 
     omega
   exact absurd (hmin j' hjj a'' ha'') (not_le.mpr hlt'')
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] in
 theorem pPowApproxFarFromPPowers_of_isTrivialOnBase (_ : IsTrivialOnBase k Ω w) : PPowApproxFarFromPPowers k Ω w p := by
   intro E T a j hlt ha hmin b hb
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p

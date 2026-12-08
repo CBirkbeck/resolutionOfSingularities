@@ -31,7 +31,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
   {K Kb : Type u} [Field K] [Algebra Λ K] [FaithfulSMul Λ K] [Field Kb] [Algebra kb Kb] [FaithfulSMul kb Kb]
   {jj : ℕ} (T : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPairWithChartBasis V Λ K kb Kb t jj)
 
-omit [Desingularization.LogResolution.FFiniteCharPos kb] in
+omit [Desingularization.LogResolution.FFiniteCharPos kb] [IsLocalRing Λ] [CharP kb p] [FaithfulSMul kb Kb] in
 theorem exists_isChartLift_liesOver_boundaryTube_seminorm_eq (hB : ChartAxioms Λ) (hVa : VarietyProperties Λ) (hI : IdealSheafProperties Λ) (hPt : ValuativePointProperties Λ) {D : DoubleChart p Λ K kb Kb}
     (hD : D ∈ T.ch) {P : UntiltPoint V Λ K t} {jl : D.S →+* WittVector p O} (h : D.IsChartLift V P jl) :
     ∃ (P' : UntiltPoint V Λ K t) (w : LocalSeminorm Λ K) (R : Subalgebra Λ K), D.IsChartLift V P' jl ∧ P'.LiesOver w ∧

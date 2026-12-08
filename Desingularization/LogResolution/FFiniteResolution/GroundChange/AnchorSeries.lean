@@ -189,7 +189,7 @@ lemma map_taylorMap_pBasis (al' : κ →+* M1) (i : Fin F.e0 ⊕ Fin F.e'') :
 noncomputable def shiftPoint (ze' : Fin F.e'' → Fin F.m → M1) : Fin F.e0 ⊕ Fin F.e'' → M1 :=
   Sum.elim 0 (fun b => ze' b ⟨0, F.m_pos⟩)
 
-omit [CharP E p] [IsUltrametricDist M1] in
+omit [CharP E p] [IsUltrametricDist M1] hp in
 lemma norm_shiftPoint_le {ze' : Fin F.e'' → Fin F.m → M1} {ρ' : ℝ} (hρ0 : 0 ≤ ρ') (hze : ∀ b l, ‖ze' b l‖ ≤ ρ')
     (s : Fin F.e0 ⊕ Fin F.e'') : ‖shiftPoint F ze' s‖ ≤ ρ' := by
   rcases s with i | b

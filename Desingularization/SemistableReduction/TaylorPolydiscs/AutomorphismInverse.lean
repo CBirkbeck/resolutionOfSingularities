@@ -14,7 +14,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 omit [IsUltrametricDist P] [CompleteSpace P] in
 lemma idTuple_eq_X : (idTuple : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = fun m => X m := rfl
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma isIntegralMapToOpenPolydisc_of_mem {Δ : Set (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)} {ρ : ℝ} (hΔ : IsFreeAutGroup Δ ρ) {δ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P}
     (hδ : δ ∈ Δ) : IsIntegralMapToOpenPolydisc δ := isIntegralMapToOpenPolydisc_of_isAutomorphism (hΔ.aut δ hδ).1
 

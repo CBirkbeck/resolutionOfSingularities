@@ -29,12 +29,12 @@ theorem taylorShift_mul {c : P} (hc : ‖c‖ < 1) {f g : PowerSeries P} (hf : D
   rw [map_mul, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_taylorShift, map_mul,
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_mul (isAdmissibleSubst_translateSubst hc) (norm_nonneg c) hc ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff f).2 hf) ((hasBoundedCoeffs_powerSeriesAlgEquivMvFinOne_iff g).2 hg)]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem taylorShift_C (c a : P) : taylorShift c (PowerSeries.C a) = PowerSeries.C a := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem taylorShift_X (c : P) : taylorShift c (PowerSeries.X : PowerSeries P) = PowerSeries.C c + PowerSeries.X := by
   apply powerSeriesAlgEquivMvFinOne.injective
   rw [powerSeriesAlgEquivMvFinOne_taylorShift, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X, map_add, powerSeriesAlgEquivMvFinOne_C, powerSeriesAlgEquivMvFinOne_X, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]

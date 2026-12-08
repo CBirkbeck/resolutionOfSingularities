@@ -7,7 +7,7 @@ namespace Desingularization.SemistableReduction.AdditivePolynomials.AdditivePoly
 
 variable {p : ℕ} [hp : Fact p.Prime] {κ : Type u} [Field κ] [CharP κ p] {r : ℕ}
 
-omit [CharP κ p] in
+omit [CharP κ p] hp in
 lemma exists_eq_smul_of_frobeniusRootCoeff_ne_zero {σ : Type} (k : ℕ) (g : MvPolynomial σ κ) (m : σ →₀ ℕ) (h : frobeniusRootCoeff p k g m ≠ 0) :
     ∃ n, m = p ^ k • n ∧ coeff n g ≠ 0 := by
   unfold frobeniusRootCoeff at h

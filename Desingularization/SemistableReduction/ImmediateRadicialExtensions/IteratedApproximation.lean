@@ -18,13 +18,13 @@ lemma comp_sub_of_admissible {ρ : ℝ} {τ : Fin j → Desingularization.Nonarc
 
 noncomputable def iteratedError (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := (approxError (p := p) a π)^[n] F
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] hp in
 lemma iteratedError_succ (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (n : ℕ) :
     iteratedError (p := p) a π F (n + 1) = approxError (p := p) a π (iteratedError (p := p) a π F n) := by
   unfold iteratedError
   rw [Function.iterate_succ_apply']
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] hp in
 lemma iteratedError_zero (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : iteratedError (p := p) a π F 0 = F := rfl
 
 lemma isBounded_iteratedError_and_supNorm_le (hπ : ‖π‖ < 1) {F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hF : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs F) (n : ℕ) :
@@ -53,7 +53,7 @@ lemma summable_coeff_exponentResiduePart_iteratedError (hπ : ‖π‖ < 1) {F :
   Summable.of_norm_bounded ((summable_geometric_of_lt_one (norm_nonneg _) hπ).mul_left (Desingularization.NonarchimedeanAnalysis.supNorm F))
     (fun n => norm_coeff_exponentResiduePart_iteratedError_le a π hπ hF m n I)
 
-omit [IsUltrametricDist P] [CompleteSpace P] in
+omit [IsUltrametricDist P] [CompleteSpace P] hp in
 lemma coeff_limitCoeff (F : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : ℕ) (I : Fin j →₀ ℕ) :
     coeff I (limitCoeff (p := p) a π F m) = ∑' n, coeff I (exponentResiduePart (p := p) a m (iteratedError (p := p) a π F n)) := rfl
 

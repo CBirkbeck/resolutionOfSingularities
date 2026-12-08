@@ -42,6 +42,7 @@ theorem charP_quotient {R : Type*} [CommRing R] [CharP R p] (J : Ideal R) (hJ : 
     simpa using this
   exact hJ (Ideal.eq_top_of_isUnit_mem _ hx hu)
 
+omit hp in
 theorem map_pMonomial {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {ι : Type} [Fintype ι] [DecidableEq ι]
     (t : ι → R) (I : ι → Fin p) : f (pMonomial p t I) = pMonomial p (fun i => f (t i)) I := by
   simp [pMonomial, map_prod, map_pow]

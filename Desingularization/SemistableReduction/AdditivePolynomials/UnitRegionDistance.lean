@@ -30,10 +30,12 @@ theorem norm_tensorProductLift_id_mem_unitRegion : (fun t => ‖tensorProductLif
   · show ‖tensorProductLift Kc _ _ _ (tensorTransitionCoeffSwap Kc S.taylor S.mappedMatrix a l I)‖ ≤ 1
     rw [tensorProductLift_tensorTransitionCoeffSwap, transitionEntry_id]; exact key
 
+omit hp in
 theorem tensorTransitionCoeff_zero (a l : Fin S.F.m) : tensorTransitionCoeff Kc S.taylor S.mappedMatrix a l 0 = ∑ c, S.mappedMatrix a c ⊗ₜ[Kc] S.mappedMatrix⁻¹ c l := by
   unfold tensorTransitionCoeff
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]
 
+omit hp in
 theorem tensorTransitionCoeffSwap_zero (a l : Fin S.F.m) : tensorTransitionCoeffSwap Kc S.taylor S.mappedMatrix a l 0 = ∑ c, S.mappedMatrix⁻¹ c l ⊗ₜ[Kc] S.mappedMatrix a c := by
   unfold tensorTransitionCoeffSwap
   simp [coeff_zero_eq_constantCoeff_apply, S.htay0]

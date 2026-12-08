@@ -155,7 +155,7 @@ lemma isCoeffBounded_C_add_X {m : Fin n} (hz : ‖z m‖ ≤ 1) : IsCoeffBounded
   rw [map_add, coeff_C, coeff_X]
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_) <;> split_ifs <;> simp [hz]
 
-omit [CharP E p] in
+omit [CharP E p] hp in
 lemma isCoeffBounded_shiftedMonomialSeries (hz : ∀ m, ‖z m‖ ≤ 1) (I : Fin n → Fin p) : IsCoeffBounded 1 (shiftedMonomialSeries z I) := by
   unfold shiftedMonomialSeries
   classical

@@ -75,7 +75,7 @@ lemma eq_single_one_of_degree_lt_two {d : σ →₀ ℕ} {i : σ} (h1 : 1 ≤ d 
 variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P) (i : σ)
 include hrt
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [Fintype σ] [DecidableEq σ] in
 lemma constantCoeff_pthRootRemainder_sub_X : constantCoeff (pthRootRemainder p rt f (coeff (Finsupp.single i 1) f) - X i) = 0 := by
   rw [map_sub, constantCoeff_X, sub_zero, ← coeff_zero_eq_constantCoeff_apply,
     coeff_pthRootRemainder_of_dvd hrt f _ (fun m => by simp)]
@@ -93,7 +93,7 @@ lemma two_le_degree_of_coeff_pthRootRemainder_sub_X_ne_zero (hκ : coeff (Finsup
     simpa using (Fact.out : p.Prime).not_dvd_one
   rw [map_sub, coeff_pthRootRemainder_of_not_dvd f _ hnd, coeff_X, ite_eq_left rfl, inv_mul_cancel₀ hκ, sub_self]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma norm_coeff_pthRootRemainder_le_one (hκ : coeff (Finsupp.single i 1) f ≠ 0)
     (hpd : ∀ m I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f)‖ ≤ ‖coeff (Finsupp.single i 1) f‖)
     (hnat : ∀ n : ℕ, ¬ p ∣ n → ‖(n : P)‖ = 1) :

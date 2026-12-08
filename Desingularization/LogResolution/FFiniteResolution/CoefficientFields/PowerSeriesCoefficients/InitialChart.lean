@@ -658,6 +658,7 @@ section
 open Polynomial
 variable {p : ℕ} [hp : Fact p.Prime]
 
+omit hp in
 theorem eq_of_lt_of_dvd_mul_add_sub {r r0 k : ℕ} (hr : r < p) (hr0 : r0 < p) (h1 : r ≤ k * p + r0) (h2 : p ∣ k * p + r0 - r) :
     r = r0 := by
   have hN : p ∣ k * p := ⟨k, by ring⟩

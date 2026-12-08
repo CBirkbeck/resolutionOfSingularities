@@ -8,12 +8,12 @@ open Desingularization.SemistableReduction.AlgClosedValuedFields Desingularizati
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j : ℕ}
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem coeffTendstoZeroOnClosedDisc_of_coeffsNormLeOne {f : PowerSeries P} (hf : CoeffsNormLeOne f) {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
     CoeffTendstoZeroOnClosedDisc f r :=
   Desingularization.SemistableReduction.ArtinSchreierDiscs.GaussBound.coeffTendstoZeroOnClosedDisc_of_coeffsNormLeOne hf h0 h1
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 theorem coeffTendstoZeroOnClosedDisc_map_of_isIsometric {g : P →+* P} (hg : IsIsometric g) {f : PowerSeries P} {r : ℝ} (h : CoeffTendstoZeroOnClosedDisc f r) :
     CoeffTendstoZeroOnClosedDisc (PowerSeries.map g f) r :=
   coeffTendstoZeroOnClosedDisc_map_of_norm_map_eq hg h

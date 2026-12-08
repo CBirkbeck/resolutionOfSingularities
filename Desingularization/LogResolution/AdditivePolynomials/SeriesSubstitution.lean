@@ -104,7 +104,7 @@ lemma substPolynomialsCoeff_smul (c : P) (G : MvPowerSeries σ P) (m : ℕ) :
   simp only [coeff_smul, mul_assoc]
   exact tsum_mul_left
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma substPolynomialsCoeff_C (c : P) (m : ℕ) : substPolynomialsCoeff q (C c) m = PowerSeries.coeff m (PowerSeries.C c) := by
   classical
   unfold substPolynomialsCoeff
@@ -114,7 +114,7 @@ lemma substPolynomialsCoeff_C (c : P) (m : ℕ) : substPolynomialsCoeff q (C c) 
   · intro I hI
     rw [coeff_C, ite_eq_right hI, zero_mul]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] [IsUltrametricDist P] in
 lemma substPolynomialsCoeff_zero_eq_evalTsum (G : MvPowerSeries σ P) :
     substPolynomialsCoeff q G 0 = Desingularization.NonarchimedeanAnalysis.evalTsum (fun ν => (q ν).coeff 0) G := by
   unfold substPolynomialsCoeff

@@ -36,7 +36,7 @@ structure IsPeriodicContraction (p : ℕ) (τ : Fin j → Desingularization.Nona
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} {a₀ : Fin j}
 
-omit [CompleteSpace P] [CharP P p] in
+omit [CompleteSpace P] [CharP P p] hp in
 lemma IsPeriodicContraction.isAdmissibleSubst (H : IsPeriodicContraction p τ a₀) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ‖constantCoeff (τ a₀)‖ τ := fun m => by
   refine ⟨H.int m, ?_⟩
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (τ m - X m) := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub ⟨1, H.int m⟩ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)

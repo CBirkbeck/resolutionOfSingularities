@@ -32,7 +32,7 @@ theorem sub_mem_pPowerSpan {S : Subfield F} {x y : F} (hx : x ∈ pPowerSpan p t
   refine ⟨fun I => a I - b I, fun I => S.sub_mem (ha I) (hb I), ?_⟩
   simp only [sub_pow_char, mul_sub, Finset.sum_sub_distrib]
 
-omit [CharP F p] in
+omit [CharP F p] hp in
 theorem pow_mul_mem_pPowerSpan {S : Subfield F} {x c : F} (hx : x ∈ pPowerSpan p t S) (hc : c ∈ S) : c ^ p * x ∈ pPowerSpan p t S := by
   obtain ⟨a, ha, rfl⟩ := hx
   refine ⟨fun I => c * a I, fun I => S.mul_mem hc (ha I), ?_⟩
@@ -84,7 +84,7 @@ theorem mul_mem_pPowerSpan {S : Subfield F} (ht : ∀ i, t i ∈ S) {x y : F} (h
   rw [this]
   exact monomial_mul_pow_mem_pPowerSpan K (S.mul_mem (S.mul_mem hc (ha I)) (hb I'))
 
-omit [CharP F p] in
+omit [CharP F p] hp in
 theorem mem_of_mem_pPowerSpan {S : Subfield F} (ht : ∀ i, t i ∈ S) {x : F} (hx : x ∈ pPowerSpan p t S) : x ∈ S := by
   obtain ⟨a, ha, rfl⟩ := hx
   exact sum_mem fun I _ => S.mul_mem (prod_mem fun i _ => pow_mem (ht i) _) (pow_mem (ha I) _)
@@ -132,7 +132,7 @@ end
 section
 variable {p : ℕ} [hp : Fact p.Prime] {F : Type u} [NormedField F] [CharP F p] {j : ℕ} {t : Fin j → F}
 
-omit [CharP F p] in
+omit [CharP F p] hp in
 theorem monomial_ne_zero (hne : ∀ i, t i ≠ 0) (J : Fin j → Fin p) : monomial p t J ≠ 0 :=
   Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (hne i)
 

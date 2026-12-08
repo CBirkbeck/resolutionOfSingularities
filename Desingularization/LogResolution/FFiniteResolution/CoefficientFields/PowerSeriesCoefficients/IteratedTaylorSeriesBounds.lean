@@ -264,7 +264,7 @@ open Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness D
 
 variable {p : ℕ} [hp : Fact p.Prime] {k F : Type u} [Field k] [Field F] [Algebra k F] [CharP k p] [CharP F p]
 
-omit [CharP k p] in
+omit [CharP k p] [CharP F p] in
 theorem hasPBasisComponentsIn_one {N : ℕ} (τ : Fin N → F) (A : Subalgebra k F) (hτA : ∀ i, τ i ∈ A) : HasPBasisComponentsIn p τ A 1 := by
   have := hasPBasisComponentsIn_prod_pow (p := p) τ A hτA (fun _ => 0)
   simpa using this

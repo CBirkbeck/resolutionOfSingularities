@@ -13,7 +13,7 @@ noncomputable def natEquivUnitFinsupp : ℕ ≃ (Unit →₀ ℕ) := (Finsupp.eq
 
 lemma natEquivUnitFinsupp_apply (n : ℕ) : natEquivUnitFinsupp n () = n := by simp [natEquivUnitFinsupp]
 
-omit [CompleteSpace Q] in
+omit [CompleteSpace Q] [IsUltrametricDist Q] in
 lemma coeff_natEquivUnitFinsupp_mul_monomialEval (T₀ : Q) (h : PowerSeries Q) (n : ℕ) :
     coeff (natEquivUnitFinsupp n) h * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun _ : Unit => T₀) (natEquivUnitFinsupp n) = PowerSeries.coeff n h * T₀ ^ n := by
   rw [coeff_unit_eq_powerSeries_coeff, monomialEval_unit, natEquivUnitFinsupp_apply]

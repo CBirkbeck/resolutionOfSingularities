@@ -69,7 +69,7 @@ theorem exists_dual_derivations_of_isPBasisOfRing {e : ℕ} (s : Fin e → R) (h
   choose D hD using key
   exact ⟨D, hD⟩
 
-omit [CharP R p] in
+omit [CharP R p] hp in
 theorem D_monomial_mem_span_D {e : ℕ} (s : Fin e → R) (α : Fin e → Fin p) :
     KaehlerDifferential.D ℤ R (NilpotentLifting.monomial s α) ∈
       Submodule.span R (Set.range fun i => KaehlerDifferential.D ℤ R (s i)) := by

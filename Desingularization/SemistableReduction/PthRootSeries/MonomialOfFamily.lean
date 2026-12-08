@@ -187,7 +187,7 @@ lemma orderAtLeast_prod_sub {ι : Type*} (S : Finset ι) {k : ℕ} (a b : ι →
     rw [zero_add] at h1; rw [add_zero] at h2
     exact orderAtLeast_add h1 h2
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [Fintype σ] [DecidableEq σ] in
 lemma monomialOfFamily_eq_prod_prod (X : σ → PowerSeries P) (I : σ →₀ ℕ) :
     monomialOfFamily X I = ∏ s ∈ I.support, ∏ _j ∈ Finset.range (I s), X s := by
   rw [monomialOfFamily_eq_prod_pow]; simp [Finset.prod_const]
