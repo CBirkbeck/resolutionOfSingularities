@@ -103,9 +103,9 @@ theorem exists_toricAdicChart_of_adicComplete_lift {Λ K : Type u} [CommRing Λ]
     rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_jacobson_bot]
     intro yq
     obtain ⟨y', rfl⟩ := Ideal.Quotient.mk_surjective yq
-    have hj := IsAdicComplete.le_jacobson_bot (I := Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)})
+    have hj := IsAdicComplete.le_jacobson (I := Ideal.span {(p : S), T0.χ (Multiplicative.ofAdd ⟨α, hα⟩)})
       (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
-    rw [Ideal.mem_jacobson_bot] at hj
+    rw [Ring.mem_jacobson_iff] at hj
     have := (hj y').map (Ideal.Quotient.mk (Ideal.span {T.boundaryEquation}))
     simpa [map_add, map_mul, map_one] using this
   have : IsHausdorff (Ideal.span {t}) (S ⧸ Ideal.span {T.boundaryEquation}) := IsHausdorff.of_le_jacobson _ _ (by

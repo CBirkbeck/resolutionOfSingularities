@@ -37,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hc := C.fpair.2.1
   have hpr : (Ideal.span {(p : S)}).IsPrime := (Ideal.Quotient.isDomain_iff_prime _).1 hd
   have hcc : IsAdicComplete C.completionIdeal S := C.complete
-  have hj : C.completionIdeal ≤ (⊥ : Ideal S).jacobson := IsAdicComplete.le_jacobson_bot C.completionIdeal
+  have hj : C.completionIdeal ≤ (⊥ : Ideal S).jacobson := (IsAdicComplete.le_jacobson C.completionIdeal).trans_eq Ideal.jacobson_bot.symm
   have kill : ∀ a : S, a ∉ Ideal.span {(p : S)} → ∀ x, a * x = 0 → x = 0 := by
     intro a ha x hx
     have hn : ∀ m : ℕ, ∀ x, a * x = 0 → x ∈ Ideal.span {(p : S)} ^ m := by
@@ -81,7 +81,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         simp at this
       obtain ⟨g', hg'⟩ := Ideal.mem_span_singleton'.1 ((hpr.mem_or_mem hxg).resolve_left hx)
       have hu : IsUnit (1 - C.monomial * g') := by
-        have := Ideal.mem_jacobson_bot.1 (hj (Ideal.subset_span (by simp) : C.monomial ∈ C.completionIdeal)) (-g')
+        have := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le (hj (Ideal.subset_span (by simp) : C.monomial ∈ C.completionIdeal))) (-g')
         rwa [mul_neg, neg_add_eq_sub] at this
       intro x hx0
       have e : (p : S) * ((1 - C.monomial * g') * x) = 0 := by rw [← hx0, StrictLogChart.definingEquation, ← hg']; ring

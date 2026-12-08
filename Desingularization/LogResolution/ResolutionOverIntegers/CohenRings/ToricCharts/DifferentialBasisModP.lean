@@ -30,7 +30,7 @@ theorem isUnit_of_isUnit_quotientMk_of_le_jacobson {I : Ideal S} (hI : I ≤ (�
 
 theorem map_mem_jacobson_bot_of_surjective {T : Type*} [CommRing T] (f : S →+* T) (hf : Function.Surjective f) (x : S)
     (hx : x ∈ (⊥ : Ideal S).jacobson) : f x ∈ (⊥ : Ideal T).jacobson := by
-  rw [Ideal.mem_jacobson_bot] at hx ⊢
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff] at hx ⊢
   intro y
   obtain ⟨y, rfl⟩ := hf y
   have := (hx y).map f

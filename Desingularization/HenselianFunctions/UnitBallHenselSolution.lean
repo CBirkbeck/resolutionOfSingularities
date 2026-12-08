@@ -39,7 +39,7 @@ theorem norm_eq_one_of_norm_sub_one_lt_one {a : F} (h : ‖a - 1‖ < 1) : ‖a�
   exact le_antisymm h1 h2
 
 theorem mem_jacobson_bot_of_norm_lt_one (x : unitBall F) (h : ‖(x : F)‖ < 1) : x ∈ Ideal.jacobson (⊥ : Ideal (unitBall F)) := by
-  refine Ideal.mem_jacobson_bot.2 fun y => isUnit_of_norm_eq_one _ (norm_eq_one_of_norm_sub_one_lt_one ?_)
+  refine Ideal.jacobson_bot.ge <| Ring.mem_jacobson_iff.2 fun y => isUnit_of_norm_eq_one _ (norm_eq_one_of_norm_sub_one_lt_one ?_)
   have : (((x * y + 1 : unitBall F)) : F) - 1 = x * y := by simp
   rw [this, norm_mul]
   exact lt_of_le_of_lt (mul_le_of_le_one_right (norm_nonneg _) y.2) h

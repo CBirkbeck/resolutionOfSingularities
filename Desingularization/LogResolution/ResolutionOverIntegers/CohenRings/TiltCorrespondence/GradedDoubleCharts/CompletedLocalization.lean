@@ -28,7 +28,7 @@ theorem IsCompletedLocalization.of_sub_mem (H : IsCompletedLocalization θ cc h)
   · have hj : θ (h' - h) ∈ Ideal.jacobson (⊥ : Ideal S') :=
       IsAdicComplete.le_jacobson_bot (cc.map θ) (Ideal.mem_map_of_mem θ hh)
     obtain ⟨u, hu⟩ := H.unit
-    have h1 := Ideal.mem_jacobson_bot.1 hj (↑u⁻¹ : S')
+    have h1 := Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hj) (↑u⁻¹ : S')
     have e : θ h' = (θ (h' - h) * ↑u⁻¹ + 1) * u := by
       rw [add_mul, mul_assoc, Units.inv_mul, mul_one, one_mul, hu, map_sub]; ring
     rw [e]; exact h1.mul u.isUnit

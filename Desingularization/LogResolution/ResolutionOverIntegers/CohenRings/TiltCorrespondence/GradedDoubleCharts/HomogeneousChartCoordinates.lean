@@ -98,7 +98,7 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
     rw [← map_mul, ← map_one (Ideal.Quotient.mk _), Ideal.Quotient.eq] at hv
     have hm : s * s' - 1 ∈ (⊥ : Ideal zc.S).jacobson :=
       Ideal.span_le.2 (Set.singleton_subset_iff.2 hjac) hv
-    have h1 := (Ideal.mem_jacobson_bot.1 hm) 1
+    have h1 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hm)) 1
     rw [mul_one, sub_add_cancel] at h1
     exact isUnit_of_mul_isUnit_left h1
   have hZt : ∀ i, IsUnit (Zt i) := fun i => hSunit _ _ (hunit i) (zc.hx _)

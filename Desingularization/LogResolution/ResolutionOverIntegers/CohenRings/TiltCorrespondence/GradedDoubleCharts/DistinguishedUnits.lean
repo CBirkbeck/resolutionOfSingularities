@@ -174,7 +174,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))
   have hx : C.monomial * y ∈ (⊥ : Ideal S).jacobson :=
     IsAdicComplete.le_jacobson_bot (R := S) (I := Ideal.span {(p : S), ∏ i, C.τ (MvPolynomial.X i) ^ C.α i}) hmem
-  have h1 := (Ideal.mem_jacobson_bot.1 hx) ↑hu.unit⁻¹
+  have h1 := (Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hx)) ↑hu.unit⁻¹
   have e : u + C.monomial * y = u * (C.monomial * y * ↑hu.unit⁻¹ + 1) := by
     rw [mul_add, mul_one, mul_comm u, mul_assoc, IsUnit.val_inv_mul, mul_one, add_comm]
   rw [e]; exact hu.mul h1

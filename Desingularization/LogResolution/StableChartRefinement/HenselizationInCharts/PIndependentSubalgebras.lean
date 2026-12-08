@@ -181,11 +181,11 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
       refine Ideal.mul_mem_left _ _ ?_
       rw [hp1, pow_succ]
       exact Submodule.smul_mem_smul (m.pow_mem_of_mem hI1 _ (by have := hp.out.two_le; omega)) hI1
-    have hjac : m ≤ Ideal.jacobson ⊥ := fun x hx => Ideal.mem_jacobson_bot.2 fun y => by
+    have hjac : m ≤ Ideal.jacobson ⊥ := fun x hx => Ideal.jacobson_bot.ge <| Ring.mem_jacobson_iff.2 fun y => by
       have h1 : v ((x * y + 1 : R) : F) = 1 := by
         rw [add_comm]; exact v.map_one_add_of_lt (hlt _ _ hx (hRS y.2))
       exact isUnit_iff_exists_inv.2 ⟨⟨_, inv_mem_centerLocalization (x * y + 1).2 h1⟩, Subtype.ext (mul_inv_cancel₀ (ne_zero_of_valuation_eq_one h1))⟩
-    have hle' := Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian m) hjac hm
+    have hle' := Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian m) ((hjac).trans_eq Ideal.jacobson_bot) hm
     intro f hf hf1
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hle' (show (⟨f, hf⟩ : R) ∈ m from hf1))
     refine ⟨fun i => if h : i ∈ U then c ⟨i, h⟩ else 0, fun i => by

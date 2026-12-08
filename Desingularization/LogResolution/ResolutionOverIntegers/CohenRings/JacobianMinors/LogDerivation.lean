@@ -43,7 +43,7 @@ theorem logDerivation_monomial (C : StrictLogChart p n S) (hp : p.Prime) (k : Fi
 theorem mk_mem_jacobson_bot_of_isAdicComplete {I : Ideal S} (hI : IsAdicComplete I S) {x : S} (hx : x ∈ I) (J : Ideal S) :
     Ideal.Quotient.mk J x ∈ (⊥ : Ideal (S ⧸ J)).jacobson := by
   have hj : x ∈ (⊥ : Ideal S).jacobson := @IsAdicComplete.le_jacobson_bot S _ I hI x hx
-  rw [Ideal.mem_jacobson_bot] at hj ⊢
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff] at hj ⊢
   intro y
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
   simpa using (hj y).map (Ideal.Quotient.mk J)

@@ -16,7 +16,7 @@ omit [IsUltrametricDist P] in
 lemma displacementDerivation_apply (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : displacementDerivation τ π f = ∑ c, displacementCoeff τ π c * MvPowerSeries.pderiv (R := P) c f := by
   have h := congrFun (map_sum (Derivation.coeFnAddMonoidHom (R := P) (A := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)
     (M := Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) (fun c => displacementCoeff τ π c • MvPowerSeries.pderiv (R := P) c) Finset.univ) f
-  simp only [Derivation.coeFnAddMonoidHom_apply, Finset.sum_apply, Derivation.smul_apply,
+  simp only [FunLike.coeAddMonoidHom_apply, Finset.sum_apply, smul_apply,
     smul_eq_mul] at h
   exact h
 

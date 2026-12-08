@@ -17,7 +17,7 @@ def nonunitsIdeal (hb : LocalizationAxioms k) {R' : Subalgebra k K'} (hloc : IsL
 theorem nonunitsIdeal_le_jacobson_bot (hb : LocalizationAxioms k) {R' : Subalgebra k K'} (hloc : IsLocalSubring R') :
     nonunitsIdeal (i := i) hb hloc ≤ Ideal.jacobson ⊥ := by
   intro x hx
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   have hxy : ((x * y : weightZeroSubalgebra i R') : K') ∈ Desingularization.LogRegularModels.nonUnits R' := by
     push_cast

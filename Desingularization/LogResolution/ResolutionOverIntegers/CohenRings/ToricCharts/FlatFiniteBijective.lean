@@ -10,7 +10,7 @@ variable {p : ℕ} [Fact p.Prime]
 theorem mem_jacobson_bot_of_apply_mem_maximalIdeal {M D : Type*} [CommRing M] [CommRing D] [IsLocalRing D] (ρ : M →+* D) (lf : D →+* M)
     (hfr : ∀ x : M, x ^ p = lf (ρ x)) {x : M} (hx : ρ x ∈ maximalIdeal D) :
     x ∈ Ideal.jacobson (⊥ : Ideal M) := by
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   have h1 : IsUnit (ρ (x * y + 1)) := by
     rw [map_add, map_mul, map_one]
