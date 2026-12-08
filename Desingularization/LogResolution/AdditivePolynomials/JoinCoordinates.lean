@@ -49,7 +49,7 @@ lemma evalTsum_baseToAll (hj : j ≤ n) (b : Fin n → P) (f : Desingularization
     intro I hI
     by_cases hr : SupportInBase j I
     · exact ⟨restrictBase hj I, mapDomain_castLE_restrictBase hj hr⟩
-    · exfalso; apply hI; simp only; rw [coeff_baseToAll, if_neg hr, zero_mul]
+    · exfalso; apply hI; simp only; rw [coeff_baseToAll, ite_eq_right hr, zero_mul]
   rw [← (Finsupp.mapDomain_injective (castLE_injective hj)).tsum_eq hs]
   congr 1; funext d; rw [coeff_mapDomain_castLE_baseToAll, monomialEval_mapDomain_castLE]
 
@@ -69,15 +69,15 @@ lemma joinCoords_self (hj : j ≤ n) (c : Fin n → P) :
     joinCoords hj (fun m => c (Fin.castLE hj m)) (fun v => c v.1) = c := by
   funext i
   by_cases h : (i : ℕ) < j
-  · simp only [joinCoords, dif_pos h]; rfl
-  · simp only [joinCoords, dif_neg h]
+  · simp only [joinCoords, dite_eq_left h]; rfl
+  · simp only [joinCoords, dite_eq_right h]
 
 lemma norm_joinCoords_lt_one (hj : j ≤ n) {y : Fin j → P} (hy : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y) {w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P} (hw : ∀ v, ‖w v‖ < 1) :
     ∀ i, ‖joinCoords hj y w i‖ < 1 := by
   intro i
   by_cases h : (i : ℕ) < j
-  · simp only [joinCoords, dif_pos h]; exact hy _
-  · simp only [joinCoords, dif_neg h]; exact hw _
+  · simp only [joinCoords, dite_eq_left h]; exact hy _
+  · simp only [joinCoords, dite_eq_right h]; exact hw _
 
 lemma monomialEval_joinCoords (hj : j ≤ n) (y : Fin j → P) (w : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (I : Fin n →₀ ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (joinCoords hj y w) I = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y (restrictBase hj I) * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval w (restrictFiber I) := by

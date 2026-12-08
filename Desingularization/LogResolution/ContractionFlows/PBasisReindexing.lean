@@ -89,7 +89,7 @@ theorem isPBasis_of_isRelativePBasis_bot {k M : Type u} [Field k] [Field M] [Alg
       refine hu _ ?_
       beta_reduce
       rw [Fintype.sum_eq_single I0 (fun I hI => by simp [hI, hq0])]
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       rw [Fintype.prod_eq_single (Sum.inl m0) (fun i hi => by simp [I0, Iz, Function.update_of_ne hi])]
       simp [I0]
     have h2 : (fun I => if I = Iz then c else 0) = a := by

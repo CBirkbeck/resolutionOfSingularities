@@ -12,7 +12,7 @@ variable {A : Type*} [CommRing A] {H : Type*} [Field H] {ℓ : H → A} {p : ℕ
   [CharP A p] [Fact p.Prime] [CharP H p] [CharP F p]
 
 theorem nnnorm_sub_le_max (a b : F) : ‖a - b‖₊ ≤ max ‖a‖₊ ‖b‖₊ := by
-  rw [sub_eq_add_neg, ← nnnorm_neg b]; exact IsUltrametricDist.nnnorm_add_le_max _ _
+  rw [sub_eq_add_neg, ← nnNorm_neg b]; exact IsUltrametricDist.nnNorm_add_le_max _ _
 
 theorem TeichmullerLimitData.teichmullerLift_basisMonomial_mul_pow (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (K : Fin n → Fin p) (a : H) :
     teichmullerLift ℓ p u e σ (basisMonomial u K * a ^ p) = σ (monomialProd p (ℓ ∘ u) K) * teichmullerLift ℓ p u e σ a ^ p := by
@@ -71,7 +71,7 @@ theorem TeichmullerLimitData.teichmullerLift_add (J : TeichmullerLimitData ℓ p
       · exact (J.T.hNℓ _).trans ((le_max_left _ _).trans (le_mul_of_one_le_left zero_le J.T.hc))
       · exact (J.T.hNℓ _).trans ((le_max_right _ _).trans (le_mul_of_one_le_left zero_le J.T.hc))
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ h4)
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ h4)
     refine (nnnorm_sub_le_max _ _).trans (max_le ((nnnorm_sub_le_max _ _).trans (max_le ?_ ?_)) ?_)
     · exact (J.nnnorm_teichmullerLift_sub_le _).trans (mul_le_mul' le_rfl hm)
     · exact (J.nnnorm_teichmullerLift_sub_le _).trans (mul_le_mul' le_rfl (le_max_left _ _))
@@ -84,8 +84,8 @@ theorem TeichmullerLimitData.teichmullerLift_add (J : TeichmullerLimitData ℓ p
     rintro ⟨y, z⟩
     simp only
     rw [hstep]
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I _ => ?_
-    rw [nnnorm_mul, nnnorm_pow]
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I _ => ?_
+    rw [nnNorm_mul, nnNorm_pow]
     have h1 := (J.hσ _).trans (monomialProd_le_valuation_basisMonomial (u := u) J.T.hν vH J.T.hνℓ I)
     have h2 := hB (e y I, e z I)
     simp only at h2
@@ -104,7 +104,7 @@ theorem TeichmullerLimitData.teichmullerLift_add (J : TeichmullerLimitData ℓ p
         _ ≤ c * B ^ p * max (vH y) (vH z) := by
           rw [show B ^ p * (c * vH z) = c * B ^ p * vH z by ring]
           exact mul_le_mul' le_rfl (le_max_right _ _)
-  have := nnnorm_eq_zero.1 (hfin y z)
+  have := nnNorm_eq_zero.1 (hfin y z)
   simp only [hD] at this
   linear_combination this
 

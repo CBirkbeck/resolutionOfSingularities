@@ -56,7 +56,7 @@ theorem eval_unknownsBasePoint_pderiv_aeval_scalingSubst (pθ : F) (pt pν : ι 
     eval (unknownsBasePoint pθ) (pderiv o (aeval (scalingSubst pt pν) p)) = aeval (coordinateBasePoint pθ pt) (pderiv o p) * columnScale pν o := by
   rw [pderiv_aeval_scalingSubst, map_sum]
   simp only [map_mul, eval_unknownsBasePoint_aeval_scalingSubst, eval_pderiv_scalingSubst, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true]
+    ite_true]
 
 theorem eval_monomialFactor {r : ℕ} (xi : Fin r → ι) (a : Fin r → ℕ) (y : Unit ⊕ ι → F) :
     eval y (monomialFactor xi a) = ∏ l, (1 + y (.inr (xi l))) ^ a l := by

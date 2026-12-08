@@ -234,7 +234,7 @@ theorem isThick_of_inValuationClosure_of_pBasis {Ω : Type u} [Field Ω] [CharP 
     rw [map_mul, map_pow]
     have hpr : w (∏ i, ((τ₂ i : L₂) : Ω) ^ (J i : ℕ)) ≤ 1 := by
       rw [map_prod]
-      refine Finset.prod_le_one' fun i _ => ?_
+      refine Finset.prod_le_one fun i _ => ?_
       rw [map_pow, ← hτ i]
       exact pow_le_one' (hτ1 i) _
     calc w (∏ i, ((τ₂ i : L₂) : Ω) ^ (J i : ℕ)) * w (a' J - (a J : Ω)) ^ p ≤ 1 * ε ^ p := by

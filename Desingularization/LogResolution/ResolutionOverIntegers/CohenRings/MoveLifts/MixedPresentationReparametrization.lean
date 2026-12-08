@@ -95,7 +95,7 @@ theorem mixedPresentationsReparametrizeOfEqDims_of_uniqueOnPBasis (k : Type u) [
   · intro i l; exact hcR i _
   · ext l l''
     simp only [Matrix.mul_apply, Matrix.of_apply, Matrix.diagonal_apply, mul_ite, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     have h1 : ∀ j, (paramRadius C T e j)⁻¹ * linearCoeffDerivation p.τ p.id0 j (paramCoord C' e' (Fin.cast hN.symm l)) * paramRadius C T e j *
         coeff (Finsupp.single (Fin.cast hN.symm l'') 1) (c j) =
         linearCoeffDerivation p.τ p.id0 j (paramCoord C' e' (Fin.cast hN.symm l)) *
@@ -107,7 +107,7 @@ theorem mixedPresentationsReparametrizeOfEqDims_of_uniqueOnPBasis (k : Type u) [
     rw [hkey]
     by_cases hl : l = l''
     · subst hl; simp
-    · rw [if_neg hl, if_neg (fun h => hl (Fin.cast_injective _ h).symm)]
+    · rw [ite_eq_right hl, ite_eq_right (fun h => hl (Fin.cast_injective _ h).symm)]
   · rw [prod_paramRadius, Fintype.prod_equiv (finCongr hN.symm) (fun l => paramRadius C' T e' (Fin.cast hN.symm l))
       (paramRadius C' T e') (fun _ => rfl), prod_paramRadius, hm]
   · rw [prod_paramRadius]; exact pow_ne_zero _ hT0

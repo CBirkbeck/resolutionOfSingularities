@@ -17,7 +17,7 @@ lemma coeff_liftToUnitBall (f : MvPowerSeries (Fin m) P) (I : Fin m →₀ ℕ) 
 
 lemma map_liftToUnitBall {f : MvPowerSeries (Fin m) P} (hf : CoeffNormLeOne f) : map unitBallInclusion (liftToUnitBall f) = f := by
   ext I
-  rw [coeff_map, coeff_liftToUnitBall, dif_pos (hf I)]; rfl
+  rw [coeff_map, coeff_liftToUnitBall, dite_eq_left (hf I)]; rfl
 
 lemma map_unitBallInclusion_injective :
     Function.Injective (map (unitBallInclusion (P := P)) : MvPowerSeries (Fin m) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers P) → MvPowerSeries (Fin m) P) := by
@@ -54,11 +54,11 @@ lemma map_residue_liftToUnitBall_eq_C {f : MvPowerSeries (Fin m) P} (x : Desingu
   rw [coeff_map, coeff_C, coeff_liftToUnitBall]
   by_cases h : I = 0
   · subst h
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     have e : coeff 0 f = x := by rw [coeff_zero_eq_constantCoeff_apply, h0]
-    rw [dif_pos (by rw [e]; exact norm_coe_le_one x)]
+    rw [dite_eq_left (by rw [e]; exact norm_coe_le_one x)]
     congr 1; exact Subtype.ext e
-  · rw [if_neg h, dif_pos (hI I h).le]
+  · rw [ite_eq_right h, dite_eq_left (hI I h).le]
     exact (ballResidue_eq_zero_iff _).2 (hI I h)
 
 lemma supNorm_lt_one {f : MvPowerSeries (Fin m) P} (hR : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (h : ∀ I, ‖coeff I f‖ < 1) :

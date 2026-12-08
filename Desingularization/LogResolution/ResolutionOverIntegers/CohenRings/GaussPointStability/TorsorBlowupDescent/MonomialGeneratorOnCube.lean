@@ -44,11 +44,11 @@ theorem existsMonomialGeneratorOfPrincipalOnCube_of_torusDescent [FaithfulSMul k
     exact h0 rfl
   obtain ⟨R1, hR1, hd1⟩ : ∃ R1 ∈ (T.X' i).F.X, Dominates (comapBase (K := T.Kf i) R) R1 := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hmem : algebraMap (T.Kf i) (T.Kf (i+1)) m₁ ∈ pullToExtension (T.X' i).F.X (idealPow a.J b.D) R := by
       rw [hm1]; exact Submodule.subset_span rfl
     have hempty : {f | ∃ R2 ∈ (T.X' i).F.X, Dominates (comapBase (K := T.Kf i) R) R2 ∧ f ∈ idealPow a.J b.D R2} = ∅ := by
-      ext f; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      ext f; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨R2, hR2, hd2, -⟩; exact hno R2 hR2 hd2
     unfold pullToExtension at hmem
     rw [hempty, Set.image_empty] at hmem

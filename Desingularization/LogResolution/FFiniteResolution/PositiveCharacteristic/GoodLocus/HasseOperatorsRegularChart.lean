@@ -257,23 +257,23 @@ theorem map_apply_eq_rescale_laurentMonomial_inv (hB : PowerSeriesHomExtensionLa
     by_cases hj : j = l
     · subst hj
       cases hε : C.isLogCoord j
-      · simp only [hε, Bool.false_eq_true, if_false] at he
+      · simp only [hε, Bool.false_eq_true, ite_false] at he
         obtain ⟨g, hg⟩ := he
         rw [hσt g e hg, map_mul αT, apply_laurentMonomial_eq_C αT hαT, hαc, hαt]
-        simp only [if_true, hε, Bool.false_eq_true, if_false, map_add, map_mul, MvPowerSeries.map_C,
+        simp only [ite_true, hε, Bool.false_eq_true, ite_false, map_add, map_mul, MvPowerSeries.map_C,
           MvPowerSeries.map_X, rescale_C, rescale_X, RingHom.coe_coe, hσt g e hg]
         linear_combination (-(X () : MvPowerSeries Unit (FractionRing (MvPolynomial ι K')))) * hL
-      · simp only [hε, if_true] at he
+      · simp only [hε, ite_true] at he
         subst he
         obtain ⟨g, n, hg⟩ := ht j
         have hc : c = 1 := by simp [c, laurentMonomial]
         rw [hσt g n hg, map_mul αT, apply_laurentMonomial_eq_C αT hαT, hαc, hαt, hc]
-        simp only [if_true, hε, map_add, map_mul, map_one, MvPowerSeries.map_C,
+        simp only [ite_true, hε, map_add, map_mul, map_one, MvPowerSeries.map_C,
           MvPowerSeries.map_X, rescale_C, rescale_X, RingHom.coe_coe, hσt g n hg]
         ring
     · obtain ⟨g, n, hg⟩ := ht j
       rw [hσt g n hg, map_mul αT, apply_laurentMonomial_eq_C αT hαT, hαc, hαt]
-      simp only [if_neg hj, map_mul, MvPowerSeries.map_C, rescale_C, RingHom.coe_coe,
+      simp only [ite_eq_right hj, map_mul, MvPowerSeries.map_C, rescale_C, RingHom.coe_coe,
         hσt g n hg]
 
 theorem hasseOperatorsLowerWeight_of_regularChartLogCoord (hB : PowerSeriesHomExtensionLaws k) (hR : RegularChartLogCoord k) : HasseOperatorsLowerWeight k := by

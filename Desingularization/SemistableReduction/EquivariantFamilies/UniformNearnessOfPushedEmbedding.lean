@@ -12,7 +12,7 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
   {ℓA : Fin nA → HenselianPointAction k (Desingularization.restrict (normValuation Ω) K) Ω 1} {X : ChartTowerData p K a FF ℓA}
 
 theorem nnnorm_lt_one_of_norm_lt_one {x : Ω} (h : ‖x‖ < 1) : ‖x‖₊ < 1 := by
-  rw [← NNReal.coe_lt_coe, coe_nnnorm]; exact h
+  rw [← NNReal.coe_lt_coe, coe_nnNorm]; exact h
 
 theorem closeImpliesUniformlyNear_of_pushedEmbeddingSpec [CompleteSpace Ω] [IsAlgClosed Ω]
     (hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1) (hEps : Desingularization.SemistableReduction.Charts.ExpNegEpsMonotoneTendstoOne k Ω (normValuation Ω))
@@ -46,7 +46,7 @@ theorem closeImpliesUniformlyNear_of_pushedEmbeddingSpec [CompleteSpace Ω] [IsA
   have hPnn : ∀ f : R₁.R, ‖P f‖₊ = ‖(f : Ω)‖₊ := fun f => nnnorm_pointOnRange Y Q' hQ' (Subalgebra.inclusion hK f)
   have hP : IsCentredPoint R₁.R R₁.x P := by
     refine ⟨fun f => ⟨?_, fun h => by rw [hPn]; exact h⟩, fun i f hf => by rw [hPn, hf]⟩
-    rw [hPn, ← coe_nnnorm]; exact_mod_cast MonomialElements.nnnorm_le_one_of_mem_localRing R₁ f.2
+    rw [hPn, ← coe_nnNorm]; exact_mod_cast MonomialElements.nnnorm_le_one_of_mem_localRing R₁ f.2
   let J : R₁.R := ⟨Jv, hJmem⟩
   have hPJ : ‖P J‖₊ = ‖Jv‖₊ := hPnn J
   have hPJpos : 0 < ‖P J‖₊ := by rw [hPJ]; exact hεpos.trans_le hE
@@ -77,7 +77,7 @@ theorem closeImpliesUniformlyNear_of_pushedEmbeddingSpec [CompleteSpace Ω] [IsA
     have hq := DerivationExtensionClosure.norm_embedding_of_isMonomial Y ⟨⟨X.C₁.logNormalizer i, hnK⟩, MonomialElements.firstChart_localRing_le_thirdChart_localRing X hnm⟩ (MonomialElements.isMonomial_thirdChart_of_isMonomial_firstChart X (MonomialElements.isMonomial_logNormalizer _ i))
       (IntermediateField.inclusion (adjoinTuple_adjoinTuple_empty_le K Y.u) g') ((coe_inclusion_adjoinTuple_empty Y g').trans (hg'.trans hn))
     have h2 : ‖P G'‖₊ = ‖X.C₁.logNormalizer i‖₊ := by
-      rw [hPnn, hG', restrictAdjoinEmpty_apply, ← NNReal.coe_inj, coe_nnnorm, coe_nnnorm]; exact hq
+      rw [hPnn, hG', restrictAdjoinEmpty_apply, ← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]; exact hq
     rw [hPG g G hG, h2]
     exact hπ2 i f _ hf ((coe_inclusion_adjoinTuple_empty Y g).trans hg)
   let ζ : Fin (0 + 1) → Ω := fun j =>
@@ -88,8 +88,8 @@ theorem closeImpliesUniformlyNear_of_pushedEmbeddingSpec [CompleteSpace Ω] [IsA
     have hmem : (Fin.cons Y.u ![] : Fin (0 + 1) → Ω) j ∈ R₁.R := hG ▸ G.2
     have e' : ζ j = P G := by
       show (if h : (Fin.cons Y.u ![] : Fin (0 + 1) → Ω) j ∈ R₁.R then P ⟨_, h⟩ else 0) = P G
-      rw [dif_pos hmem]; exact congrArg P (Subtype.ext hG.symm)
-    rw [e', sub_self, nnnorm_zero]; exact zero_le
+      rw [dite_eq_left hmem]; exact congrArg P (Subtype.ext hG.symm)
+    rw [e', sub_self, nnNorm_zero]; exact zero_le
   obtain ⟨P', hP'1, -, hP'3, hP'4⟩ := hB X Y 0 ![] (restrictAdjoinEmpty Y) R₁ hR e d τ ν hdual hτ hν hτν hmonoC huM
     (fun i => Fin.elim0 i) J rfl P hP π ζ X.θ hnear ht hζ hδ
   set δ' : ℝ≥0 := X.θ / ‖P J‖₊ with hδ'
@@ -123,7 +123,7 @@ theorem closeImpliesUniformlyNear_of_pushedEmbeddingSpec [CompleteSpace Ω] [IsA
       rw [div_mul_eq_mul_div, le_div_iff₀ hR₁pos]; exact h2
     have h5 : ((‖π f - Q' g‖₊ : ℝ≥0) : ℝ) ≤ ((δ' / R₁.infLogJacobianValuation * ‖Q' g‖₊ : ℝ≥0) : ℝ) := by
       exact_mod_cast h4
-    rw [NNReal.coe_mul, coe_nnnorm, coe_nnnorm] at h5
+    rw [NNReal.coe_mul, coe_nnNorm, coe_nnNorm] at h5
     exact h5
 
 end

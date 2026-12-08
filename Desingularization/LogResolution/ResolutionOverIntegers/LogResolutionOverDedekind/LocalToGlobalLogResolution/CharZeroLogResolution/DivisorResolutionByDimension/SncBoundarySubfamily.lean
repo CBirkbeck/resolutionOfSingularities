@@ -93,7 +93,7 @@ theorem sncBoundaryOfDivisorsOfMembers : SncBoundaryOfDivisorsOfMembers.{u} := b
       · simp [t1] at h1
       · by_cases t2 : stalkIdeal (N j') x = ⊤
         · simp [t2] at h2
-        · simp only [t1, t2, if_false, Option.some.injEq] at h1 h2
+        · simp only [t1, t2, ite_false, Option.some.injEq] at h1 h2
           rw [hg (h1.trans h2.symm)]
     · exact absurd e'.2 (by simp)
     · exact absurd e.2 (by simp)
@@ -106,7 +106,7 @@ theorem sncBoundaryOfDivisorsOfMembers : SncBoundaryOfDivisorsOfMembers.{u} := b
   · rintro (j | e) c h1
     · by_cases t1 : stalkIdeal (N j) x = ⊤
       · simp [t1] at h1
-      · simp only [t1, if_false, Option.some.injEq] at h1
+      · simp only [t1, ite_false, Option.some.injEq] at h1
         subst h1
         exact (key j).resolve_left t1
     · exact absurd e.2 (by simp)

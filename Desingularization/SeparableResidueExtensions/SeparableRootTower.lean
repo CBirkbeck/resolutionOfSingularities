@@ -41,9 +41,9 @@ theorem mem_of_mem_subfieldClosure_of_finite_free_basis (hι : Function.Injectiv
       · exact hy'
       · exact A.zero_mem) (by
       simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum, ← hMe, ite_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, ← hzs]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← hzs]
       ring) k
-  simp only [if_true] at hc
+  simp only [ite_true] at hc
   have hMk : M k = s := by
     apply hι
     have h2 : ι z' * ι (M k - s) = 0 := by

@@ -94,7 +94,7 @@ theorem norm_seriesValue_le_one_and_sub_lt_one (P : ImplicitPresentation κ I) {
     exact (Finset.sup_lt_iff (by simp)).mpr fun i _ => by
       rw [← NNReal.coe_lt_coe]; simpa using hya i
   have hle : ∀ i, ‖y (P.arg l i)‖ ≤ c := fun i => by
-    rw [hc_def, ← coe_nnnorm, NNReal.coe_le_coe]
+    rw [hc_def, ← coe_nnNorm, NNReal.coe_le_coe]
     exact Finset.le_sup (f := fun i => ‖y (P.arg l i)‖₊) (Finset.mem_univ i)
   set t : (Fin (P.n l) →₀ ℕ) → F := fun d =>
     π (algebraMap κ A (P.φ l d)) * ∏ i, y (P.arg l i) ^ d i with ht
@@ -231,7 +231,7 @@ theorem linearCoeff_inl_inl (l : Fin P.r) (a : Fin P.m) : E.linearCoeff (Sum.inl
 
 theorem linearCoeff_inl_inr (l : Fin P.r) (a : Fin E.m₂) : E.linearCoeff (Sum.inl l) (Sum.inr a) = 0 := by
   simp only [linearCoeff]
-  exact Finset.sum_eq_zero fun i _ => if_neg (by simp [argSum])
+  exact Finset.sum_eq_zero fun i _ => ite_eq_right (by simp [argSum])
 
 theorem residualDerivative_rename_inl_apply_inl (p : MvPolynomial (Fin P.m ⊕ Fin P.r) A) (a : Fin P.m) :
     E.residualDerivative (rename (Sum.map Sum.inl Sum.inl) p) (Sum.inl a) =

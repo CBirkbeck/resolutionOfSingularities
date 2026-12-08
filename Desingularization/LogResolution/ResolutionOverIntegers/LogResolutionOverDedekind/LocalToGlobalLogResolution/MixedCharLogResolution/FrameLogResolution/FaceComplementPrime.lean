@@ -79,7 +79,7 @@ theorem isPrime_span_faceComplementMonomials (hpt : IsChartPoint R) (C : LogCoor
       rintro y ⟨j, hj, rfl⟩
       rw [Set.mem_singleton_iff] at hj; subst hj
       have hti : unitMonomial e (t j) ∈ faceComplementMonomials Q e (φs j) := ⟨t j, ht j, fun h => by
-        have h2 := h.2; rw [hδ j j, if_pos rfl] at h2; exact one_ne_zero h2, rfl⟩
+        have h2 := h.2; rw [hδ j j, ite_eq_left rfl] at h2; exact one_ne_zero h2, rfl⟩
       have hxe : (⟨C.boundaryEquation j, hx j⟩ : R) =
           ⟨(C.e j : K) / unitMonomial e (t j), (hCt j).1⟩ * ⟨unitMonomial e (t j), hQR _ (ht j)⟩ := by
         apply Subtype.ext

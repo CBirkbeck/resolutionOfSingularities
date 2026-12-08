@@ -159,7 +159,7 @@ theorem apply_le_apply_sum_of_isInvariantUnderUnitPolydisc {k : Type u} [Field k
     rw [Finset.sum_eq_single l0]
     · simp
     · intro l hl hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hE
       apply hne
       funext x

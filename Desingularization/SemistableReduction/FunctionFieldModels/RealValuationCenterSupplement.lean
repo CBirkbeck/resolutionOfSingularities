@@ -53,7 +53,7 @@ theorem mem_or_inv_mem_integersSubalgebra {w : _root_.Desingularization.LogRegul
   have := v_mul_v_inv hw hx
   change w.v x ≤ 1 ∨ w.v x⁻¹ ≤ 1
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [h.1, h.2]
 
 theorem dominates_integersSubalgebra {w : _root_.Desingularization.LogRegularModels.SeminormPoint k K} (hw : w.R = ⊤) {R : Subalgebra k K} (h : w.HasCenter R) : _root_.Desingularization.LogRegularModels.Dominates (integersSubalgebra w hw) R := by

@@ -31,7 +31,7 @@ lemma isClosed_and_isIntegral_subfieldAdjoin (hz : ∀ m, @IsIntegral E H _ _ S.
         show ‖((r • x : K) : H)‖ ≤ ‖r‖ * ‖(x : H)‖
         rw [IntermediateField.coe_smul, Algebra.smul_def, norm_mul]
         exact le_of_eq (by rw [RingHom.algebraMap_toAlgebra, hS]) }
-  haveI : CompleteSpace K := FiniteDimensional.complete E K
+  haveI : CompleteSpace K := FiniteDimensional.completeSpace E K
   refine ⟨?_, fun y hy => ?_⟩
   · rw [← hK]
     exact (completeSpace_coe_iff_isComplete.mp (by assumption)).isClosed

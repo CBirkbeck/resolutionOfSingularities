@@ -21,7 +21,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ else 0
 
 theorem residue_eq_isLocalRing_residue {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ := by
-  unfold residue; rw [dif_pos h]
+  unfold residue; rw [dite_eq_left h]
 
 theorem isUnit_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -150,7 +150,7 @@ theorem isAlgClosed_residueField [IsAlgClosed F] : IsAlgClosed (Desingularizatio
     simpa [g, Polynomial.eval_finsetSum] using this
   have hα1 : ‖α‖ ≤ 1 := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hS : ‖∑ i : Fin n, lf (q.coeff i) * α ^ (i : ℕ)‖ ≤ ‖α‖ ^ (n - 1) := by
       refine norm_sum_le_of_norm_le _ _ (pow_nonneg (norm_nonneg _) _) fun i _ => ?_
       rw [norm_mul, norm_pow]

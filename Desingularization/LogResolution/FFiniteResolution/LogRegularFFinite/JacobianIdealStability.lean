@@ -413,7 +413,7 @@ theorem quotientRuleRow_sub_quotientRuleRowOf_mem {a b : MvPolynomial (Fin q) k}
     quotientRuleRow δ θ B x - quotientRuleRowOf δ θ a b x ∈ relationSpan δ θ B := by
   have hex : ∃ a b, IsQuotientRepresentation θ B a b x := ⟨a, b, h⟩
   simp only [quotientRuleRow]
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact quotientRuleRowOf_sub_mem_relationSpan hex.choose_spec.choose_spec h
 
 end
@@ -699,7 +699,7 @@ theorem universalDerivation_coeff_variablesWithPBasis (hrep : ∀ x ∈ B, ∃ a
     have h0 : MvPowerSeries.coeff 0 (restrictRingHom B τ hk (variablesWithPBasis hθ s c)) = variablesWithPBasis hθ s c := by
       apply Subtype.ext
       rw [coe_coeff_restrictRingHom, MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hmove]
-    rw [h0, differentialCoeffLift, if_pos rfl]
+    rw [h0, differentialCoeffLift, ite_eq_left rfl]
     cases c with
     | inl i =>
       have hx : aeval θ (X i : MvPolynomial (Fin q) k) ∈ B := by rw [aeval_X]; exact hθ i
@@ -712,7 +712,7 @@ theorem universalDerivation_coeff_variablesWithPBasis (hrep : ∀ x ∈ B, ∃ a
       have := universalDerivation_aeval (δ := δ) hrep (C (s m)) hx
       rw [jacobianRow_C_pBasis δ s hδ] at this
       rw [← this]; congr 1; apply Subtype.ext; simp [variablesWithPBasis]
-  · rw [differentialCoeffLift, if_neg hβ, universalDerivation_apply, coe_coeff_restrictRingHom]
+  · rw [differentialCoeffLift, ite_eq_right hβ, universalDerivation_apply, coe_coeff_restrictRingHom]
 
 include hk in
 theorem coeff_sum_mul_differentialMatrix_mem_relationSpan (hrep : ∀ x ∈ B, ∃ a b, IsQuotientRepresentation θ B a b x) (hmove : ∀ f, MvPowerSeries.constantCoeff (τ f) = f)
@@ -791,7 +791,7 @@ theorem coeff_mem_span_minors_of_mem_minors [DecidableEq σ] (hk : ∀ f ∈ B, 
     intro c c'
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
     show differentialCoeffLift (δ := δ) τ hθ s c 0 c' = _
-    simp only [differentialCoeffLift, if_pos rfl, Pi.single_apply]
+    simp only [differentialCoeffLift, ite_eq_left rfl, Pi.single_apply]
     by_cases h : c = c'
     · subst h; simp
     · simp [h, Ne.symm h]

@@ -33,11 +33,11 @@ theorem teichmullerMonomial_mul_teichmuller [NeZero p] (a : Fin e → Fin p) (i 
     rw [Fin.val_add, Fin.val_one', Nat.mod_eq_of_lt hp.out.one_lt]
   have hlt : (a i : ℕ) < p := (a i).2
   by_cases h : (a i : ℕ) + 1 = p
-  · rw [if_pos h, hv, h, Nat.mod_self, pow_zero]
+  · rw [ite_eq_left h, hv, h, Nat.mod_self, pow_zero]
     have : teichmuller p (s i) ^ p = teichmuller p (s i) ^ (a i : ℕ) * teichmuller p (s i) := by
       rw [← pow_succ]; congr 1; exact h.symm
     rw [this]; ring
-  · rw [if_neg h, hv, Nat.mod_eq_of_lt (by omega), pow_succ]; ring
+  · rw [ite_eq_right h, hv, Nat.mod_eq_of_lt (by omega), pow_succ]; ring
 
 variable (p) in
 def IsFrobeniusNormalForm (n : ℕ) (x : WittVector p R) : Prop :=

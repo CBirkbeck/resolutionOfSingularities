@@ -35,7 +35,7 @@ noncomputable def rescaleRenameAlgHom (i : K →ₐ[k] K') (T : K') {σ : Type} 
   { toRingHom := (rescaleRenameMap i T e).comp τ₀.toRingHom
     commutes' := fun c => by
       ext d
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass,
         RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes]
       rw [coeff_rescaleRenameMap]
       simp only [MvPowerSeries.algebraMap_apply, coeff_C]

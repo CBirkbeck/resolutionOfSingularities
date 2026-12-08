@@ -59,7 +59,7 @@ theorem mulIdeal_eq_mul {I J : IdealSheaf k K} {R : Subalgebra k K} {P Q : Submo
     Submodule.span_eq]
   congr 1
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨x, hx, y, hy, rfl⟩
     exact ⟨x, hx, y, hy, rfl⟩

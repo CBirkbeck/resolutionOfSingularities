@@ -19,8 +19,8 @@ theorem tailVanishes_extendWeight (l : Fin jj → ℤ) : TailVanishes (extendWei
 theorem extendWeight_truncateDegree {m : Fin (jj + r) → ℤ} (h : TailVanishes m) : extendWeight jj r (truncateDegree m) = m := by
   funext l'
   by_cases hl : (l' : ℕ) < jj
-  · simp only [extendWeight, hl, dif_pos, truncateDegree]; rfl
-  · simp only [extendWeight, hl, dif_neg, not_false_eq_true]; exact (h l' hl).symm
+  · simp only [extendWeight, hl, dite_eq_left, truncateDegree]; rfl
+  · simp only [extendWeight, hl, dite_eq_right, not_false_eq_true]; exact (h l' hl).symm
 
 theorem extendWeight_injective : Function.Injective (extendWeight jj r) := fun a b h => by
   rw [← truncateDegree_extendWeight (r := r) a, h, truncateDegree_extendWeight]

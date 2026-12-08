@@ -61,7 +61,7 @@ theorem exists_isTranscendenceBasis_subset_isSeparable {k K ι : Type*} [Field k
   have hns : x ∉ s := fun h => hn (le_restrictScalars_separableClosure _ (subset_adjoin _ _ ⟨x, h, rfl⟩))
   obtain ⟨i, hi₁, hi₂⟩ := exists_isTranscendenceBasis_and_isSeparable_of_linearIndepOn_pow'
     p hp.out (a := a) H s x hs hns
-  refine not_lt_iff_le_imp_ge.mpr (Hs hi₁) (SetLike.lt_iff_le_and_exists.mpr ⟨?_, a x, ?_, hn⟩)
+  refine not_lt_iff_le_imp_ge.mpr (Hs hi₁) (IsConcreteLE.lt_iff_le_and_exists.mpr ⟨?_, a x, ?_, hn⟩)
   · rw [separableClosure_le_separableClosure_iff, adjoin_le_iff]
     rintro _ ⟨j, hj, rfl⟩
     obtain rfl | ne := eq_or_ne j i

@@ -36,11 +36,11 @@ lemma isDerivationAlong_baseCoordDeriv (Y : DescentLevel p η t (j + 1) hj .flat
 
 lemma baseCoordDeriv_baseCoords (Y : DescentLevel p η t (j + 1) hj .flat) (l i : Fin (j + 1)) :
     baseCoordDeriv Y l (Y.T.u i) = if i = l then 1 else 0 := by
-  rw [baseCoordDeriv, Y.tay'_u, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
+  rw [baseCoordDeriv, Y.tay'_u, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
     coeff_X]
   by_cases h : i = l
   · subst h; simp
-  · rw [if_neg h, if_neg]; intro e; exact h (Finsupp.single_left_injective one_ne_zero e).symm
+  · rw [ite_eq_right h, ite_eq_right]; intro e; exact h (Finsupp.single_left_injective one_ne_zero e).symm
 
 lemma coeff_seriesEmbedding_eq_sum_baseCoordDeriv (Y : DescentLevel p η t (j + 1) hj .flat) (a : Fin (j + 1)) (b : Fin n) :
     coeff (Finsupp.single b 1) (Y.T.Φ (t (Fin.castLE hj a))) =
@@ -54,10 +54,10 @@ lemma coeff_seriesEmbedding_eq_sum_baseCoordDeriv (Y : DescentLevel p η t (j + 
   have e3 : Y.T.taylor ⟨η (t (Fin.castLE hj a)), Y.T.L_le _⟩ = Y.T.taylor ⟨(imageGenerators Y a : P), Y.T.le₂ (imageGenerators Y a).2⟩ := rfl
   rw [e3, e2, coeff_single_one_subst h2] at e1
   rw [Finset.sum_eq_single b] at e1
-  · rw [coeff_X, if_pos rfl, mul_one] at e1
+  · rw [coeff_X, ite_eq_left rfl, mul_one] at e1
     rw [← e1]; rfl
   · intro c _ hc
-    rw [coeff_X, if_neg, mul_zero]
+    rw [coeff_X, ite_eq_right, mul_zero]
     intro e; exact hc (Sum.inl_injective (Finsupp.single_left_injective one_ne_zero e)).symm
   · simp
 
@@ -75,8 +75,8 @@ theorem det_baseCoordDeriv_imageGenerators_ne_zero (hVC : VirtualCoordinatesIsFi
     exact this
   · funext b
     simp only [Matrix.vecMul, dotProduct, Matrix.of_apply, Pi.zero_apply]
-    rw [sum_eq_sum_castLE_of_eq_zero hj _ (fun c hc => by rw [dif_neg (by omega), zero_mul])]
-    simp only [Fin.val_castLE, Fin.is_lt, dif_pos, Fin.eta, coeff_seriesEmbedding_eq_sum_baseCoordDeriv, Finset.mul_sum]
+    rw [sum_eq_sum_castLE_of_eq_zero hj _ (fun c hc => by rw [dite_eq_right (by omega), zero_mul])]
+    simp only [Fin.val_castLE, Fin.is_lt, dite_eq_left, Fin.eta, coeff_seriesEmbedding_eq_sum_baseCoordDeriv, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun i _ => ?_
     have := congrFun hyD i
@@ -110,7 +110,7 @@ theorem det_derivMatrix_ne_zero [CharP k p] (hVC : VirtualCoordinatesIsFiberSyst
   have e : (Matrix.of fun a l => baseCoordDeriv Y l (imageGenerators Y a)) = (derivMatrix Y).map Y.T.K'.subtype := by
     ext a l
     rw [Matrix.of_apply, apply_imageGenerators_eq_sum_derivMatrix Y _ _ (isDerivationAlong_baseCoordDeriv Y l) a]
-    simp only [baseCoordDeriv_baseCoords, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [baseCoordDeriv_baseCoords, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Matrix.map_apply]
   have := RingHom.map_det Y.T.K'.subtype (derivMatrix Y)
   rw [RingHom.mapMatrix_apply, h0, map_zero] at this

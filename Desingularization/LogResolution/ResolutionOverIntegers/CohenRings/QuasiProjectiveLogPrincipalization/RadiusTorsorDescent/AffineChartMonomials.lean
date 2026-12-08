@@ -27,15 +27,15 @@ theorem monomial_eq_pow_mul_prod_erase (α : Fin d → Fin (q + 1)) :
 theorem prod_erase_pow_cyclicShiftExponent (α : Fin d → Fin (q + 1)) :
     ∏ i ∈ Finset.univ.erase l, t i ^ (cyclicShiftExponent l α i : ℕ) = ∏ i ∈ Finset.univ.erase l, t i ^ (α i : ℕ) := by
   refine Finset.prod_congr rfl fun i hi => ?_
-  rw [cyclicShiftExponent_apply, if_neg (Finset.ne_of_mem_erase hi)]
+  rw [cyclicShiftExponent_apply, ite_eq_right (Finset.ne_of_mem_erase hi)]
 
 theorem coord_mul_monomial (α : Fin d → Fin (q + 1)) :
     t l * NilpotentLifting.monomial t α = (if α l = Fin.last q then t l else 1) ^ (q + 1) * NilpotentLifting.monomial t (cyclicShiftExponent l α) := by
-  rw [monomial_eq_pow_mul_prod_erase t l α, monomial_eq_pow_mul_prod_erase t l (cyclicShiftExponent l α), prod_erase_pow_cyclicShiftExponent, cyclicShiftExponent_apply, if_pos rfl]
+  rw [monomial_eq_pow_mul_prod_erase t l α, monomial_eq_pow_mul_prod_erase t l (cyclicShiftExponent l α), prod_erase_pow_cyclicShiftExponent, cyclicShiftExponent_apply, ite_eq_left rfl]
   by_cases h : α l = Fin.last q
-  · rw [if_pos h, h, finRotate_last, Fin.val_last, Fin.val_zero, pow_zero]
+  · rw [ite_eq_left h, h, finRotate_last, Fin.val_last, Fin.val_zero, pow_zero]
     ring
-  · rw [if_neg h, one_pow, coe_finRotate_of_ne_last h]
+  · rw [ite_eq_right h, one_pow, coe_finRotate_of_ne_last h]
     ring
 
 theorem prod_pow_eq_pow_mul_monomial_mod (γ : Fin d → ℕ) :
@@ -59,9 +59,9 @@ theorem exists_prod_pow_div_eq_coord_mul (ht : NilpotentLifting.IsPBasis (q + 1)
     c ((cyclicShiftExponent l).symm β) * (if ((cyclicShiftExponent l).symm β) l = Fin.last q then t l else 1)
   have h1 : ∏ j, t j ^ γ j = ∑ α, c1 α ^ (q + 1) * NilpotentLifting.monomial t α := by
     rw [prod_pow_eq_pow_mul_monomial_mod (q := q) t γ, Finset.sum_eq_single α0]
-    · simp only [c1, if_pos rfl]; rfl
+    · simp only [c1, ite_eq_left rfl]; rfl
     · intro b _ hb
-      simp only [c1, if_neg hb, zero_pow (Nat.succ_ne_zero q), zero_mul]
+      simp only [c1, ite_eq_right hb, zero_pow (Nat.succ_ne_zero q), zero_mul]
     · intro h; exact absurd (Finset.mem_univ _) h
   have h2 : ∏ j, t j ^ γ j = ∑ β, c2 β ^ (q + 1) * NilpotentLifting.monomial t β := by
     rw [hz, hc, Finset.mul_sum]
@@ -73,13 +73,13 @@ theorem exists_prod_pow_div_eq_coord_mul (ht : NilpotentLifting.IsPBasis (q + 1)
   have huniq : c1 = c2 := (ht (∏ j, t j ^ γ j)).unique h1 h2
   have hl0 : (cyclicShiftExponent l).symm α0 l = Fin.last q := by
     have e : cyclicShiftExponent l ((cyclicShiftExponent l).symm α0) l = α0 l := by rw [Equiv.apply_symm_apply]
-    rw [cyclicShiftExponent_apply, if_pos rfl] at e
+    rw [cyclicShiftExponent_apply, ite_eq_left rfl] at e
     have e2 : α0 l = 0 := Fin.ext (by simp [α0, hγ])
     rw [e2] at e
     rw [← finRotate_last] at e
     exact (finRotate (q + 1)).injective e
   have := congrFun huniq α0
-  simp only [c1, c2, if_pos rfl, if_pos hl0] at this
+  simp only [c1, c2, ite_eq_left rfl, ite_eq_left hl0] at this
   exact ⟨c ((cyclicShiftExponent l).symm α0), by rw [this, mul_comm]⟩
 
 theorem exists_coord_mul_eq_one_of_dvd_prod_pow (hq : 1 ≤ q) (ht : NilpotentLifting.IsPBasis (q + 1) t) :

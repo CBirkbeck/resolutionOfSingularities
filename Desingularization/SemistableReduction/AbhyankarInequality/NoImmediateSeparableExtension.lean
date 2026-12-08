@@ -55,7 +55,7 @@ theorem noImmediateSeparableExt_of_noImmediateArtinSchreierExt {k : Type u} [Fie
   have hLeadE : ∀ a ∈ E, a ≠ 0 → ∃ t ∈ primeToPRootTerms κ₀ p x, w (a - t) < w a := fun a ha =>
     hLeadL' a (le_sup_right (a := L) ha)
   by_contra hne
-  obtain ⟨a, haL, haF⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hFL (Ne.symm hne))
+  obtain ⟨a, haL, haF⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hFL (Ne.symm hne))
   have haE : a ∉ E := fun h =>
     haF (mem_of_mem_sup_adjoin_primeToPRootTerms hκ₀ hx hFL hT₀F hLead hTermApprox hint haL (hESubSupAdjoin h))
   have hEne : E ≠ L ⊔ E := fun h => haE (by rw [h]; exact le_sup_left (b := E) haL)

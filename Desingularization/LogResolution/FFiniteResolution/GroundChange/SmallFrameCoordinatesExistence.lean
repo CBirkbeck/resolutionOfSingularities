@@ -30,7 +30,7 @@ theorem exists_vecMul_eq_sub_and_norm_le_of_orthonormal {P : Type u} [NormedFiel
     have : ∀ l, (((β l - if l = o then sg else 0 : E)) : P) * y l =
         ((β l : E) : P) * y l - if l = o then (sg : P) * y o else 0 := fun l => by
       split_ifs with h <;> simp [h, sub_mul]
-    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, hy0, mul_one]
+    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hy0, mul_one]
   calc ‖(((w ᵥ* M⁻¹) a : E) : P)‖ ≤ ‖∑ b, (((w ᵥ* M⁻¹) b : E) : P) * x b‖ := horth _ a
     _ = ‖∑ l, ((β l : E) : P) * y l - (sg : P)‖ := by rw [hsum]
     _ ≤ ρ := hss

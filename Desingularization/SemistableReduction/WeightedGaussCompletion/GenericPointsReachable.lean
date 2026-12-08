@@ -88,7 +88,7 @@ theorem genericPointsReachable_of_isometryExtends {k : Type u} [Field k] [Desing
     · exact sub_mem (hNf J) (hNS x hx)
     · rw [sub_zero]; exact hNf J
   have key := norm_coeff_le_norm_evalAt N hz hG hr hcN I
-  rw [map_sub, coeff_C, if_neg hI0, sub_zero, hI1,
+  rw [map_sub, coeff_C, ite_eq_right hI0, sub_zero, hI1,
     Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.evalAt_sub_of_isRestricted hz hfR (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C x), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C] at key
   exact key
 

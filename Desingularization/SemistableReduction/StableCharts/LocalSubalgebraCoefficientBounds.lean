@@ -15,7 +15,7 @@ theorem nnnorm_le_one_of_mem_localizationAtCenter {B : Subalgebra k Ω} (hB : �
     ‖x‖₊ ≤ 1 := by
   obtain ⟨g, hg, h, _, hh, rfl⟩ := hx
   rw [normValuation_apply] at hh
-  rw [nnnorm_div, hh, div_one]
+  rw [nnNorm_div, hh, div_one]
   exact hB g hg
 
 theorem mem_localizationAtCenter_of_mem {B : Subalgebra k Ω} {x : Ω} (hx : x ∈ B) : x ∈ localizationSetAtCenter (normValuation Ω) B :=
@@ -38,7 +38,7 @@ theorem nnnorm_algebraMap_le_one (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω
 
 theorem coeffBounded_sq_of_mul_eq_mem_localSubalgebra (A : FormalFlow L) {g n d : L} (hn : (n : Ω) ∈ A.Sg) (hd : (d : Ω) ∈ A.Sg) (hd0 : (d : Ω) ≠ 0)
     (hgd : g * d = n) (hg1 : ‖(g : Ω)‖₊ ≤ 1) : CoeffBounded A (‖(d : Ω)‖₊ ^ 2) 1 g := by
-  have hdpos : 0 < ‖(d : Ω)‖₊ := nnnorm_pos.mpr hd0
+  have hdpos : 0 < ‖(d : Ω)‖₊ := nnNorm_pos.mpr hd0
   have hdle : ‖(d : Ω)‖₊ ≤ 1 := nnnorm_le_one_of_mem_localSubalgebra A hd
   have h1 : CoeffBounded A ‖(d : Ω)‖₊ (1 / ‖(d : Ω)‖₊) g := by
     refine coeffBounded_of_mul_eq_of_coeff_le_nnnorm A hgd hd0 (fun e he => ?_) (fun e => ?_)
@@ -93,7 +93,7 @@ theorem exists_coeffBounded_of_mem_localizationAtCenter (A : FormalFlow L) (hk :
       rw [e0]; exact coeffBounded_zero A 1
     · have hgL := IsAffineModel.le_toSubalgebra hB hg
       have hhL := IsAffineModel.le_toSubalgebra hB hh
-      refine ⟨‖h‖₊ ^ 2, pow_pos (nnnorm_pos.mpr h0) 2, pow_le_one₀ zero_le (nnnorm_le_one_of_mem_localSubalgebra A (hBS h hh)),
+      refine ⟨‖h‖₊ ^ 2, pow_pos (nnNorm_pos.mpr h0) 2, pow_le_one₀ zero_le (nnnorm_le_one_of_mem_localSubalgebra A (hBS h hh)),
         fun hL => ?_⟩
       refine coeffBounded_sq_of_mul_eq_mem_localSubalgebra A (n := ⟨g, hgL⟩) (d := ⟨h, hhL⟩) (hBS g hg) (hBS h hh) h0 ?_ (hB'.2.1 x hxB')
       ext; simp [hx', h0]

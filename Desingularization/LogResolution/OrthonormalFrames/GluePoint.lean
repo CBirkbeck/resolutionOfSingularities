@@ -15,17 +15,17 @@ def gluePoint (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.Fr
 
 lemma gluePoint_castLE (hj : j ≤ n) (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (m : Fin j) :
     gluePoint a b (Fin.castLE hj m) = a m := by
-  simp only [gluePoint, Fin.coe_castLE, m.2, dif_pos]
+  simp only [gluePoint, Fin.val_castLE, m.2, dite_eq_left]
 
 lemma gluePoint_apply_val (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : gluePoint a b l.1 = b l := by
-  simp only [gluePoint, dif_neg (not_lt.2 l.2)]
+  simp only [gluePoint, dite_eq_right (not_lt.2 l.2)]
 
 lemma eq_gluePoint_castLE (hj : j ≤ n) (x : Fin n → Q) :
     x = gluePoint (fun m => x (Fin.castLE hj m)) (fun l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => x l.1) := by
   funext m
   by_cases h : (m : ℕ) < j
-  · simp only [gluePoint, dif_pos h]; rfl
-  · simp only [gluePoint, dif_neg h]
+  · simp only [gluePoint, dite_eq_left h]; rfl
+  · simp only [gluePoint, dite_eq_right h]
 
 lemma norm_gluePoint_lt_one {a : Fin j → Q} {b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q} (ha : ∀ m, ‖a m‖ < 1) (hb : ∀ l, ‖b l‖ < 1) (m : Fin n) :
     ‖gluePoint a b m‖ < 1 := by

@@ -16,8 +16,8 @@ theorem biSup_coe_eq_coe_finset_sup {ι : Type*} (T : Finset ι) (g : ι → ℝ
   have hi : ∀ i, (⨆ (_ : i ∈ T), ((g i : ℝ≥0) : ℝ)) = (((if i ∈ T then g i else 0) : ℝ≥0) : ℝ) := by
     intro i
     by_cases h : i ∈ T
-    · rw [ciSup_pos h, if_pos h]
-    · rw [ciSup_neg h, Real.sSup_empty, if_neg h, NNReal.coe_zero]
+    · rw [ciSup_pos h, ite_eq_left h]
+    · rw [ciSup_neg h, Real.sSup_empty, ite_eq_right h, NNReal.coe_zero]
   rw [iSup_congr hi, ← NNReal.coe_iSup]
   congr 1
   have hb : BddAbove (Set.range fun i => if i ∈ T then g i else (0 : ℝ≥0)) := by
@@ -33,7 +33,7 @@ theorem biSup_coe_eq_coe_finset_sup {ι : Type*} (T : Finset ι) (g : ι → ℝ
     · exact Finset.le_sup h
     · exact zero_le
   · refine Finset.sup_le fun i hi => ?_
-    exact le_ciSup_of_le hb i (by rw [if_pos hi])
+    exact le_ciSup_of_le hb i (by rw [ite_eq_left hi])
 
 theorem max_finset_sup_eq_max_sup_max {ι : Type*} (T : Finset ι) (g : ι → ℝ≥0) (c : ℝ≥0) :
     max (T.sup g) c = max (T.sup fun i => max (g i) c) c := by

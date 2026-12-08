@@ -215,7 +215,7 @@ theorem existsTranslationFamily : ExistsTranslationFamily k Ω := by
   · obtain ⟨n1, rfl⟩ := mv true a' _ _ hval h1
     obtain ⟨n2, rfl⟩ := mv true a'' _ _ (preservesValuation_of_sameGraded hval (spec hval n1).2) h2
     obtain ⟨-, rfl⟩ := mv true _ _ _ hval h3
-    simp only [if_true]
+    simp only [ite_true]
     rw [addF _ _ _ hval n2 n1]
     exact ⟨0, one_pos, fun f => by simp [add_comm]⟩
   · have := (spec hval (ha1 j₀).le).2 ⟨f, hf⟩ fun e => h (congrArg Subtype.val e)

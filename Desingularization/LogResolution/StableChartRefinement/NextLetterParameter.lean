@@ -36,9 +36,9 @@ theorem nextLetterParameter_evalPoint_eq {jt jc : 𝒜.ι} {m e' : ℕ} {μ ν :
 theorem nnnorm_sum_intCast_mul_le {F : Type u} [NormedField F] [IsUltrametricDist F] {m e' : ℕ} (w : Fin e' → Fin m → ℤ)
     (s : Fin m → F) (c : ℝ≥0) (hs : ∀ l, ‖s l‖₊ ≤ c) (i : Fin e') : ‖∑ l, ((w i l : ℤ) : F) * s l‖₊ ≤ c :=
   nnnorm_sum_le_of_forall_nnnorm_le _ _ c fun l _ => by
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     calc ‖((w i l : ℤ) : F)‖₊ * ‖s l‖₊ ≤ 1 * c :=
-          mul_le_mul' (IsUltrametricDist.nnnorm_intCast_le_one F _) (hs l)
+          mul_le_mul' (IsUltrametricDist.nnNorm_intCast_le_one F _) (hs l)
       _ = c := one_mul c
 
 theorem norm_sum_intCast_mul_le_one {F : Type u} [NormedField F] [IsUltrametricDist F] {m e' : ℕ} (w : Fin e' → Fin m → ℤ)

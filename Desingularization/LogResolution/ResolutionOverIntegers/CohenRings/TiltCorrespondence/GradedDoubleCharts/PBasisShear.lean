@@ -93,9 +93,9 @@ theorem prod_dite_eq_prod_subtype {ι M : Type*} [Fintype ι] [CommMonoid M] (P 
     ∏ x, (if h : P x then g ⟨x, h⟩ else 1) = ∏ x : {x // P x}, g x := by
   rw [← Fintype.prod_subtype_mul_prod_subtype P]
   have h1 : ∏ x : {x // ¬ P x}, (if h : P x.1 then g ⟨x.1, h⟩ else 1) = 1 :=
-    Finset.prod_eq_one fun x _ => dif_neg x.2
+    Finset.prod_eq_one fun x _ => dite_eq_right x.2
   rw [h1, mul_one]
-  exact Finset.prod_congr rfl fun x _ => dif_pos x.2
+  exact Finset.prod_congr rfl fun x _ => dite_eq_left x.2
 
 theorem isPBasis_shear_of_isUnit {t : T ⊕ R → A} (ht : IsPBasis p t) (hz : ∀ i, IsUnit (t (Sum.inr i))) : IsPBasis p (shear μ t) := by
   classical

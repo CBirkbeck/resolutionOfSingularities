@@ -64,7 +64,7 @@ theorem exists_stalkIdeal_strictTransforms_eq_generalizationPrime (hD : ∀ x : 
   have h : η ⤳ w := specializes_iff_mem_closure.mpr hwη
   let T₁ : Closeds S' := ⟨closure {η}, isClosed_closure⟩
   let T₂ : Closeds S' := ⟨⋃ η' ∈ dvrPointsOverSdiff M' ν Z (D i) \ {η}, closure {η'},
-    (hGf.subset Set.diff_subset).isClosed_biUnion fun _ _ => isClosed_closure⟩
+    (hGf.subset Set.sdiff_subset).isClosed_biUnion fun _ _ => isClosed_closure⟩
   have hT : strictTransforms ν (Z : Set S) D i = T₁ ⊔ T₂ := by
     apply SetLike.coe_injective
     rw [hU, Closeds.coe_sup]

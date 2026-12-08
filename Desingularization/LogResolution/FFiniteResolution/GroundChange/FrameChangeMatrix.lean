@@ -167,7 +167,7 @@ lemma inv_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a
   have hu : IsUnit B.det := isUnit_iff_ne_zero.mpr (det_ne_zero_of_lowerTriangular hBt hBd)
   have h := congrFun (congrFun (Matrix.mul_nonsing_inv B hu) (zeroIndex F)) l
   rw [Matrix.mul_apply, Matrix.one_apply] at h
-  simp only [matrix_zeroIndex_row hBt hBd, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h
+  simp only [matrix_zeroIndex_row hBt hBd, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h
   rw [h]; simp only [eq_comm]
 
 lemma frameChangeMatrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) (l : Fin F.m) :
@@ -175,13 +175,13 @@ lemma frameChangeMatrix_zeroIndex_row (hBt : ∀ a l, a < l → B a l = 0) (hBd 
   unfold frameChangeMatrix
   rw [Matrix.mul_apply]
   simp only [Matrix.map_apply, matrix_zeroIndex_apply, inv_zeroIndex_row hBt hBd, apply_ite τ, map_one, map_zero, ite_mul,
-    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 lemma changedLinearForms_zeroIndex (hBt : ∀ a l, a < l → B a l = 0) (hBd : ∀ a, B a a = τ (F.M a a)) : changedLinearForms F τ B (zeroIndex F) = 1 := by
   unfold changedLinearForms
   rw [Finset.sum_eq_single (zeroIndex F)]
-  · rw [frameChangeMatrix_zeroIndex_row hBt hBd, if_pos rfl, map_one, one_mul, frameCoord_zeroIndex]
-  · intro l _ hl; rw [frameChangeMatrix_zeroIndex_row hBt hBd, if_neg hl, map_zero, zero_mul]
+  · rw [frameChangeMatrix_zeroIndex_row hBt hBd, ite_eq_left rfl, map_one, one_mul, frameCoord_zeroIndex]
+  · intro l _ hl; rw [frameChangeMatrix_zeroIndex_row hBt hBd, ite_eq_right hl, map_zero, zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 lemma sum_inv_matrix_mul_changedLinearForms (l : Fin F.m) : ∑ l', C (τ (F.M⁻¹ l l')) * changedLinearForms F τ B l' = invMatrixForms F B l := by

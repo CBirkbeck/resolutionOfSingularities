@@ -115,7 +115,7 @@ theorem mem_adjoin_and_exists_monic_residue_root_of_norm_eq_one [CompleteSpace �
     rw [natDegree_X_pow_add_sum_C_mul_X_pow, coeff_X_pow_add_sum_C_mul_X_pow]
     by_cases hin : i = n
     · subst hin; simp
-    · rw [if_neg hin, zero_add]
+    · rw [ite_eq_right hin, zero_add]
       split_ifs with hlt
       · exact (totalDegree_coeffReduction_le K₀ _).trans (hχdeg i)
       · simp

@@ -26,9 +26,9 @@ theorem isPrime_span_unitMonomial_not_mem_face {A : Subalgebra k K} {r : ℕ} {Q
   obtain ⟨lF, hlF⟩ := exists_functional_exposing_face Q T.toric.1 (F : Set (Fin r → ℤ)) F.zero_mem hFiff
   have hUiff : ∀ a ∈ Q, ∀ b ∈ Q, (a + b ∈ {a | IsUnitIn R (unitMonomial e a)} ↔
       a ∈ {a | IsUnitIn R (unitMonomial e a)} ∧ b ∈ {a | IsUnitIn R (unitMonomial e a)}) := fun a ha b hb => by
-    simp only [Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQR a ha) (hQR b hb)
+    simp only [Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQR a ha) (hQR b hb)
   obtain ⟨mu, hmu⟩ := exists_functional_exposing_face Q T.toric.1 {a | IsUnitIn R (unitMonomial e a)}
-    (by simp only [Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one R) hUiff
+    (by simp only [Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one R) hUiff
   let E : Set (Fin r → ℤ) := {a | a ∈ Q ∧ a ∉ (F : Set (Fin r → ℤ))}
   have hEid : IsMonoidIdeal Q E :=
     ⟨fun a ha => ha.1, fun a ha b hb => ⟨Q.add_mem ha.1 hb, fun h => ha.2 (hface a ha.1 b hb h)⟩⟩

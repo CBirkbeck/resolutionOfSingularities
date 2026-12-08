@@ -27,7 +27,7 @@ theorem eq_spanIn_monomials_of_coeffsIn_taylor {k K : Type u} [Field k] [Field K
     have h := hTay.2.1 j
     rw [hj, map_zero, map_zero, zero_add, map_one, one_mul] at h
     have h2 := congrArg (coeff (Finsupp.single (Sum.inr (Sum.inl j) : Fin L.r ⊕ Fin L.c ⊕ Fin L.d) 1)) h
-    rw [map_zero, coeff_X, if_pos rfl] at h2
+    rw [map_zero, coeff_X, ite_eq_left rfl] at h2
     exact zero_ne_one h2
   have hB := Desingularization.LogResolution.BirationalAlgebra.localizationAxioms k
   have : ExpChar K p := ExpChar.prime (Fact.out : p.Prime)

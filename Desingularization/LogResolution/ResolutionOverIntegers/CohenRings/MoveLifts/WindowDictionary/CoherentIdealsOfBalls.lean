@@ -83,7 +83,7 @@ theorem exists_coherentIdeal_idealNorm_eq_pow_of_ball {red₀ : Λ →+* kb} {e 
     intro P τ h
     have hE : ∃ τ, T.Corresponds P τ := ⟨τ, h⟩
     show (if h : ∃ τ, T.Corresponds P τ then tiltIdealNorm T.Fb.X Ib h.choose else 1) = _
-    rw [dif_pos hE]
+    rw [dite_eq_left hE]
     exact hsame P _ τ hE.choose_spec h
   have hpart : ∀ (P : UntiltPoint V Λ K t) (r : ℝ), T.IsUniformizerNorm P r → ∃ τ, T.Corresponds P τ := by
     rintro P r ⟨D, hD, j, hj, -⟩

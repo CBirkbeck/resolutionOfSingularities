@@ -49,7 +49,7 @@ theorem nonempty_gradedLogLiftAtPoint {F₀ : Desingularization.LogResolution.Ex
       split_ifs with hi
       · rw [hxA i hi]; exact hmono _ _ _ (hu i)
       · exact hz i)
-  have hΦx : ∀ i ∈ cB.C.xs, Φ (cB.C.coord i) = (∏ i', D.c.C.coord i' ^ a i i') * u i := fun i hi => by rw [hΦt, if_pos hi]
+  have hΦx : ∀ i ∈ cB.C.xs, Φ (cB.C.coord i) = (∏ i', D.c.C.coord i' ^ a i i') * u i := fun i hi => by rw [hΦt, ite_eq_left hi]
   have hΦπ : Φ (∏ i, cB.C.coord i ^ cB.C.α i) = (∏ i', D.c.C.coord i' ^ D.c.C.α i') * ∏ i ∈ cB.C.xs, u i ^ cB.C.α i := by
     rw [map_prod]; simp_rw [map_pow]
     rw [prod_pow_eq_monomial_mul_prod cB.C.xs cB.C.α cB.C.α_zero a D.c.C.coord u (fun i => Φ (cB.C.coord i)) hΦx]

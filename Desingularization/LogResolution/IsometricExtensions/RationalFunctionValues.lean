@@ -153,7 +153,7 @@ lemma exists_eq_sum_monomial_mul_pow (hperf : ∀ c : Om, ∃ d : Om, d ^ p = c)
       rw [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, finsuppOfFin_apply]
       show K m % p + p * (K m / p) = K m
       exact Nat.mod_add_div (K m) p
-    rw [Pi.single_eq_same, monomial_pow, monomial_mul, one_mul, hd, hK]
+    rw [Pi.single_eq_same, monomial_pow, monomial_mul_monomial, one_mul, hd, hK]
   | add P Q hP hQ =>
     obtain ⟨G, hG⟩ := hP
     obtain ⟨G', hG'⟩ := hQ

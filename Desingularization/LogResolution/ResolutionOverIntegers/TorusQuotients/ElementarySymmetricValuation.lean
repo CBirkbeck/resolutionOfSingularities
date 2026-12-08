@@ -126,10 +126,10 @@ theorem coeff_eq_neg_one_pow_mul_esymm {R : Type*} [CommRing R] {D : ℕ} (b μ 
   have hc := congrArg (fun f : R[X] => f.coeff (D - 1 - (i : ℕ))) h
   try simp only at hc
   have hi := i.isLt
-  rw [coeff_add, coeff_X_pow, if_neg (by omega), zero_add, finsetSum_coeff] at hc
+  rw [coeff_add, coeff_X_pow, ite_eq_right (by omega), zero_add, finsetSum_coeff] at hc
   rw [Finset.sum_eq_single i (fun i' _ hne => by
-      rw [coeff_C_mul_X_pow, if_neg]; intro he; apply hne; ext; omega)
-    (fun h' => absurd (Finset.mem_univ i) h'), coeff_C_mul_X_pow, if_pos rfl] at hc
+      rw [coeff_C_mul_X_pow, ite_eq_right]; intro he; apply hne; ext; omega)
+    (fun h' => absurd (Finset.mem_univ i) h'), coeff_C_mul_X_pow, ite_eq_left rfl] at hc
   rw [hc, Finset.prod_eq_multiset_prod, show (Finset.univ.val.map fun k => X - C (μ k)) =
     (Finset.univ.val.map μ).map (fun t => X - C t) by rw [Multiset.map_map]; rfl,
     Multiset.prod_X_sub_C_coeff _ (by simp; omega)]

@@ -121,7 +121,7 @@ theorem norm_coeff_le_projectiveTensorNorm_of_lower_bound {r : ℕ} (x : Fin r �
       _ = _ := by rw [sum_sum_smul_tmul_eq_sum_tmul_sum_smul, Fintype.sum_sum_type, Fin.sum_univ_zero, zero_add]; rfl
   have h1 := congrArg (contract (W := N) φ) hrep
   simp only [map_sum, contract_tmul, hφ, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true] at h1
+    Finset.mem_univ, ite_true] at h1
   rw [h1]
   refine norm_sum_le_of_forall_norm_le _ _ (projectiveTensorNorm_nonneg _) fun q _ => ?_
   rw [norm_smul_eq_mul_norm hN]

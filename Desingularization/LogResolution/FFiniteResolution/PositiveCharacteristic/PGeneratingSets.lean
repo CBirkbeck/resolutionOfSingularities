@@ -125,11 +125,11 @@ theorem isUnitIn_of_isResiduePBasisLift (hp : 1 < ringExpChar K) {R : Subalgebra
           · simp [β₀]
           · intro l _ hl; simp [β₀, hl]
           · simp
-        rw [this, if_pos rfl, one_pow, mul_one]; exact ⟨h.1 i, hu⟩
+        rw [this, ite_eq_left rfl, one_pow, mul_one]; exact ⟨h.1 i, hu⟩
       · intro β _ hβ
-        rw [if_neg hβ, zero_pow (by omega), mul_zero]
+        rw [ite_eq_right hβ, zero_pow (by omega), mul_zero]
       · simp) β₀
-  rw [if_pos rfl] at key
+  rw [ite_eq_left rfl] at key
   exact key.2 ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩
 
 theorem isUnitIn_aeval_X_of_isResiduePBasisLift (hp : 1 < ringExpChar K) {R : Subalgebra k K} {d : ℕ} {W : Fin d → K} (h : IsResiduePBasisLift R W) (i : Fin d) :

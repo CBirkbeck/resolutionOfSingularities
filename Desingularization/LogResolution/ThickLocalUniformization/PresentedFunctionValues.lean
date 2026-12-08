@@ -79,7 +79,7 @@ theorem isPresentedFunctionValue_add_mul_of_solution (κ : Subfield Ω) (hsol : 
     intro π hπ y hy
     have hex : ∃ y, P.IsSolutionAt π y := ⟨y, hy⟩
     have : hex.choose = y := (hsol B (normLtOneIdeal B) P π hπ).unique hex.choose_spec hy
-    simp only [F, dif_pos hex, this]
+    simp only [F, dite_eq_left hex, this]
   have hsolY : P.IsSolutionAt B.subtype (Y ∘ e.symm) := by
     rw [h4]
     have he : (Y ∘ e.symm) ∘ e = Y := by funext a; simp

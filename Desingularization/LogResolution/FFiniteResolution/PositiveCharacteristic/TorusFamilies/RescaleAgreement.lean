@@ -266,7 +266,7 @@ theorem mem_range_rescaleMap_of_translates (x : Fin N → K) (ε : Fin N → Boo
     have hy : ∀ i, y i ≠ 0 := by
       intro i
       by_cases h : ε i = true
-      · simp only [y, h, if_true]; exact hx0 i h
+      · simp only [y, h, ite_true]; exact hx0 i h
       · simp only [y, h]; simp
     have hmem : ∀ i, Units.mk0 (y i) (hy i) ∈ unitsScaledByRescaledUnit A T hT τ := by
       intro i
@@ -276,8 +276,8 @@ theorem mem_range_rescaleMap_of_translates (x : Fin N → K) (ε : Fin N → Boo
         refine ⟨hu.unit, ?_⟩
         rw [IsUnit.unit_spec, map_add, map_one, rescaleMap_X]
         have e := hTr i
-        simp only [h, if_true] at e
-        simp only [Units.val_mk0, y, h, if_true]
+        simp only [h, ite_true] at e
+        simp only [Units.val_mk0, y, h, ite_true]
         exact e
       · have e : Units.mk0 (y i) (hy i) = 1 := by
           ext; simp [y, h]

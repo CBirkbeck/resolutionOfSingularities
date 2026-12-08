@@ -161,7 +161,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
     intro j
     simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range]
   have hqdeg : q.degree < N := (degree_lt_iff_coeff_zero q N).2 fun j hj => by
-    rw [hqc, if_neg (by omega)]
+    rw [hqc, ite_eq_right (by omega)]
   have hq0 : q = 0 := by
     by_contra hne
     have := minpoly.degree_le_of_ne_zero K (T : Ω) hne hqa
@@ -171,7 +171,7 @@ theorem isSeparable_sup_adjoin_of_derivation_ne_zero (p : ℕ) [Fact p.Prime] [C
     intro j
     rcases lt_trichotomy j N with h | h | h
     · have := congrArg (fun f => Polynomial.coeff f j) hq0
-      simp only [hqc, if_pos h, coeff_zero] at this
+      simp only [hqc, ite_eq_left h, coeff_zero] at this
       rw [hr j, this]; simp
     · rw [h]; exact htop
     · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero]

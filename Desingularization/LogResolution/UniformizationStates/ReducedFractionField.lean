@@ -88,7 +88,7 @@ lemma IsGaussGenerators.reduceFraction_eq_div (H : IsGaussGenerators K' s) {x : 
     (hh : ‖aeval s h‖ = 1) (hx : x = aeval s a / aeval s h) :
     reduceFraction K' s x = toReducedFractionField K' e (reducePolynomial K' a) / toReducedFractionField K' e (reducePolynomial K' h) := by
   have hin : IsIntegralUnitFraction K' s x := ⟨a, h, ha, hh, hx⟩
-  rw [reduceFraction, dif_pos hin]
+  rw [reduceFraction, dite_eq_left hin]
   obtain ⟨h1, h2, h3⟩ := hin.choose_spec.choose_spec
   exact H.toReducedFractionField_div_eq_of_aeval_div_eq h1 ha h2 hh (h3.symm.trans hx)
 

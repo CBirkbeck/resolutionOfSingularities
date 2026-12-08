@@ -41,7 +41,7 @@ theorem mem_centerSubalgebra_iff (X : Subalgebra k Ω) (y : Ω) : y ∈ centerSu
 
 def unitBall (hk : ∀ c : k, ‖algebraMap k Ω c‖ ≤ 1) : Subalgebra k Ω where
   carrier := {x | ‖x‖ ≤ 1}
-  mul_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
+  mul_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, norm_mul] at *; exact mul_le_one₀ ha (norm_nonneg _) hb
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
   algebraMap_mem' := hk
 

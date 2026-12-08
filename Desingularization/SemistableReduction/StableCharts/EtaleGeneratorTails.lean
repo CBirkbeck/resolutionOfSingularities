@@ -70,7 +70,7 @@ theorem tailsMem_etaleGen [Desingularization.PerfectBaseField k] [CompleteSpace 
       have hu := A.G_unit
       rw [Polynomial.derivative_map] at hu
       rw [Polynomial.derivative_map]
-      simp only [AlgEquiv.coe_algHom] at this
+      simp only [AlgEquiv.coe_toAlgHom] at this
       rw [← this, hg]; exact hu
     have hnearD : ‖(derivative F).eval (jet A z aj A.θ E) - (derivative F).eval (g A.θ)‖ < 1 := by
       rw [← hevd, ← hevd, ← LocalHenselianPoint.eval₂_toMvPolynomial π (fun _ => jet A z aj A.θ E),

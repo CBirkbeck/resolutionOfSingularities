@@ -24,7 +24,7 @@ theorem isClosed_of_finiteDimensional [CompleteSpace Kb] (hcl : IsClosed (Kc : S
     { (inferInstance : Module Kc Kb) with
       norm_smul_le := fun c y => by show ‖(c : Kb) * y‖ ≤ ‖c‖ * ‖y‖; rw [norm_mul]; rfl }
   haveI : FiniteDimensional Kc I.toSubalgebra.toSubmodule := ‹FiniteDimensional Kc I›
-  exact Submodule.closed_of_finiteDimensional I.toSubalgebra.toSubmodule
+  exact Submodule.isClosed_of_finiteDimensional I.toSubalgebra.toSubmodule
 
 theorem isSeparable_of_mem (I : IntermediateField Kc Kb) [Algebra.IsSeparable Kc I] {x : Kb} (hx : x ∈ I) :
     IsSeparable Kc x := by

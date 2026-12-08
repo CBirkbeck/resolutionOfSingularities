@@ -36,7 +36,7 @@ theorem isGaussTuple_baseEmbedding (Y : PushedEmbedding X) (hga : IsGaussTuple (
 
 theorem norm_extraVariables (Y : PushedEmbedding X) (i : Fin X.e) : ‖Y.c i‖ = 1 := by
   have := (nnnorm_pushedEmbedding_variables Y).2.2 i
-  rw [← coe_nnnorm, this]; rfl
+  rw [← coe_nnNorm, this]; rfl
 
 theorem exists_thetaPush_near_shifted_embedding (Y : PushedEmbedding X) (hF : PushedEmbeddingSpec Y) (hM : PushedEmbeddingMovesWithPoint Y) (hN1 : ThetaPushNearShiftedPoint Y) :
     ∃ (Y2 : PushedEmbedding X) (ϑ : K →ₐ[k] Ω) (θ : ℝ), θ < 1 ∧ Y2.u = Y.u ∧ Y2.ru = Y.ru ∧ Y2.c = Y.c ∧

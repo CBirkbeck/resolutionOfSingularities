@@ -40,7 +40,7 @@ lemma coeff_subst_lineThroughOrigin (f : MvPowerSeries (Option σ) R) (n : ℕ) 
         | some x => simp [h x]
       rw [hd', Finsupp.prod_single_index (h := fun s e => lineThroughOrigin σ R s ^ e) (pow_zero _)]
       change _ • PowerSeries.coeff n ((PowerSeries.X : PowerSeries R) ^ d none) = 0
-      rw [PowerSeries.coeff_X_pow, if_neg, smul_zero]
+      rw [PowerSeries.coeff_X_pow, ite_eq_right, smul_zero]
       intro e; apply hd; rw [hd', e]
 
 theorem subst_lineThroughOrigin_of_isFlow [DecidableEq σ] {P : Type u} [NormedField P] (β : σ → MvPowerSeries σ P) (i : σ)

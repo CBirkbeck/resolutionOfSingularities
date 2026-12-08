@@ -40,8 +40,8 @@ lemma coeff_exponentOfFin_add_smul_monomial_mul_pow (J J' : σ → Fin p) (K' : 
   rw [coeff_monomial_mul]
   by_cases hJ : J = J'
   · subst hJ
-    rw [if_pos le_self_add, if_pos rfl, add_tsub_cancel_left, one_mul, coeff_smul_pow_char]
-  · rw [if_neg hJ]
+    rw [ite_eq_left le_self_add, ite_eq_left rfl, add_tsub_cancel_left, one_mul, coeff_smul_pow_char]
+  · rw [ite_eq_right hJ]
     split_ifs with hle
     · obtain ⟨m, hm⟩ := Function.ne_iff.1 hJ
       rw [coeff_pow_char_eq_zero_of_not_dvd (m := m), mul_zero]

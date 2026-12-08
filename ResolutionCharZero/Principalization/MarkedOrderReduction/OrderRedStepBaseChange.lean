@@ -365,7 +365,7 @@ private theorem callStep_eq_self_of_remarkSeq_none (hinv : IsoInvariance.{u})
     callStep hinv T rc s J μ = s := by
   have h1 : callStep hinv T rc s J μ = appendCall hinv s J μ (rc (topTriple T s J μ) hd) := by
     unfold callStep
-    exact dif_pos hd
+    exact dite_eq_left hd
   rw [h1]
   unfold appendCall
   rw [h]
@@ -381,7 +381,7 @@ private theorem callStep_eq_concat_of_remarkSeq_some (hinv : IsoInvariance.{u})
     callStep hinv T rc s J μ = s.concat d hinv := by
   have h1 : callStep hinv T rc s J μ = appendCall hinv s J μ (rc (topTriple T s J μ) hd) := by
     unfold callStep
-    exact dif_pos hd
+    exact dite_eq_left hd
   rw [h1]
   unfold appendCall
   rw [h]
@@ -433,11 +433,11 @@ private theorem nonempty_pullbackComparison_of_remarkSeq {k₁ k₂ : Type u} [F
     · have he : remarkSeq s J μ σ = some ((MarkedBlowupData.ofMarkedSeq σ).toMarkedData
           (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length) hm) := by
         unfold remarkSeq
-        exact dif_pos hm
+        exact dite_eq_left hm
       have he' : remarkSeq s' K ν σ' = some ((MarkedBlowupData.ofMarkedSeq σ').toMarkedData
           (s'.proj s'.length ≫ q) (s'.ideal s'.length) m' (s'.boundary s'.length) hm') := by
         unfold remarkSeq
-        exact dif_pos hm'
+        exact dite_eq_left hm'
       have hdd := Option.some.inj (hrem.symm.trans he)
       have hdd' := Option.some.inj (hrem'.symm.trans he')
       subst hdd
@@ -445,11 +445,11 @@ private theorem nonempty_pullbackComparison_of_remarkSeq {k₁ k₂ : Type u} [F
       exact ⟨PullbackComparison.toData cc⟩
     · have hnone : remarkSeq s' K ν σ' = none := by
         unfold remarkSeq
-        exact dif_neg hm'
+        exact dite_eq_right hm'
       exact absurd (hrem'.symm.trans hnone) (Option.some_ne_none d')
   · have hnone : remarkSeq s J μ σ = none := by
       unfold remarkSeq
-      exact dif_neg hm
+      exact dite_eq_right hm
     exact absurd (hrem.symm.trans hnone) (Option.some_ne_none d)
 
 theorem callStep_nonempty_pullbackComparison (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u})
@@ -673,11 +673,11 @@ theorem callStep_center_miss_of_coSupport_empty (hG : GeomInputs.{u}) (hinv : Is
     · exfalso
       have hrs : remarkSeq s J μ (recCall T A (topTriple T s J μ) hd) = none := by
         unfold remarkSeq
-        exact dif_neg hm
+        exact dite_eq_right hm
       have h1 : callStep hinv T (recCall T A) s J μ
           = appendCall hinv s J μ (recCall T A (topTriple T s J μ) hd) := by
         unfold callStep
-        exact dif_pos hd
+        exact dite_eq_left hd
       have he : callStep hinv T (recCall T A) s J μ = s := by
         rw [h1]
         unfold appendCall
@@ -687,7 +687,7 @@ theorem callStep_center_miss_of_coSupport_empty (hG : GeomInputs.{u}) (hinv : Is
   · exfalso
     have he : callStep hinv T (recCall T A) s J μ = s := by
       unfold callStep
-      exact dif_neg hd
+      exact dite_eq_right hd
     rw [he] at hi
     omega
 
@@ -700,12 +700,12 @@ private theorem callStep_cases (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
         (s.boundary s.length), callStep hinv T rc s J μ = s.concat t hinv := by
   unfold callStep
   by_cases hd : (topTriple T s J μ).dim ≤ T.dim
-  · rw [dif_pos hd]
+  · rw [dite_eq_left hd]
     unfold appendCall
     cases hrem : remarkSeq s J μ (rc (topTriple T s J μ) hd) with
     | none => exact Or.inl rfl
     | some d => exact Or.inr ⟨d, rfl⟩
-  · rw [dif_neg hd]
+  · rw [dite_eq_right hd]
     exact Or.inl rfl
 
 theorem callStep_skip_nonempty_pullbackComparison (hG : GeomInputs.{u}) (hinv : IsoInvariance.{u})

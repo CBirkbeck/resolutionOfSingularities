@@ -26,10 +26,10 @@ theorem norm_variables_lt_one (Z : LaterGaussExtension Y) (i : Fin (Z.m + 1)) : 
     rw [Fin.append_left, Fin.append_left] at this
     have h : ‖Y.u‖₊ = Y.ru := this
     show ‖Y.u‖ < 1
-    rw [← coe_nnnorm, h]; exact_mod_cast Y.ru_lt
+    rw [← coe_nnNorm, h]; exact_mod_cast Y.ru_lt
   · have h : ‖Z.b j‖₊ = Z.r j := Z.gauss.1 j
     show ‖Z.b j‖ < 1
-    rw [← coe_nnnorm, h]; exact_mod_cast (Z.r_mem j).2
+    rw [← coe_nnNorm, h]; exact_mod_cast (Z.r_mem j).2
 
 theorem comp_inclusion_comp_inclusion {A B C : Subalgebra k Ω} (h₁ : A ≤ B) (h₂ : B ≤ C) (π : C →ₐ[k] Ω) :
     (π.comp (Subalgebra.inclusion h₂)).comp (Subalgebra.inclusion h₁) = π.comp (Subalgebra.inclusion (h₁.trans h₂)) :=

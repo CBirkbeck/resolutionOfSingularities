@@ -101,10 +101,10 @@ theorem monomialExpansionMemIffMonomialsMem_of_classSumNotMem (hU : ClassSumNotM
     exact toLex.injective (le_antisymm (not_lt.1 n1) (not_lt.1 n2))
   let φ : (Fin r → ℤ) → (Fin r → ℤ) := fun q => if hq : q ∈ s then (hbelow q hq).choose else q
   have hφT : ∀ q ∈ s, φ q ∈ Tm := fun q hq => by
-    simp only [φ, dif_pos hq]
+    simp only [φ, dite_eq_left hq]
     exact (hbelow q hq).choose_spec.1
   have hφle : ∀ q ∈ s, le (φ q) q := fun q hq => by
-    simp only [φ, dif_pos hq]
+    simp only [φ, dite_eq_left hq]
     exact (hbelow q hq).choose_spec.2
   let H : (Fin r → ℤ) → K := fun t => ∑ q ∈ s.filter (fun q => φ q = t), unitMonomial e (q - t) * h q
   have hHt : ∀ t, H t = ∑ q ∈ s.filter (fun q => φ q = t), unitMonomial e (q - t) * h q := fun t => rfl

@@ -33,7 +33,7 @@ noncomputable def toSeriesFun (G : TorusGrading k K j) (x : K) : MvPowerSeries (
 
 lemma toSeriesFun_directSumToField (G : TorusGrading k K j) (d : Π₀ l, G.pc l) : toSeriesFun G (directSumToField G d) = directSumToSeries G d := by
   have h : ∃ e, directSumToField G e = directSumToField G d := ⟨d, rfl⟩
-  rw [toSeriesFun, dif_pos h, directSumToField_injective G h.choose_spec]
+  rw [toSeriesFun, dite_eq_left h, directSumToField_injective G h.choose_spec]
 
 lemma toSeriesFun_zero (G : TorusGrading k K j) : toSeriesFun G 0 = 0 := by
   have := toSeriesFun_directSumToField G 0

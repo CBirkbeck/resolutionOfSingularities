@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
             (C.τ (MvPolynomial.X j))) β = 0 := by
           unfold NilpotentLifting.monomial
           exact Finset.prod_eq_zero (Finset.mem_univ i)
-            (by simp only [β, if_true]; rw [pow_one]; exact hti)
+            (by simp only [β, ite_true]; rw [pow_one]; exact hti)
         obtain ⟨c, -, hu⟩ := C.fpair.2.2 0
         have e1 := hu 0 (by simp [(show p ≠ 0 by omega)])
         have e2 := hu (Pi.single β 1) (by

@@ -130,7 +130,7 @@ theorem ballEqOfMemBall_of_existsLiftNearOfMemBall (Λ : Type u) [CommRing Λ] [
   have hCy : UntiltFieldIsValued Vp := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace V := BoundaryIdealNormUnderMoves.eq_of_dominates_of_standingHypotheses hS
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hTiltUniformlyNear, hd⟩ := hPQ
-  simp only [Bool.false_eq_true, if_false] at hd
+  simp only [Bool.false_eq_true, ite_false] at hd
   have hr1 : r ≤ 1 := hr.le
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' < 1 := lt_of_le_of_lt hd hr
   have hsym : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' :=
@@ -139,22 +139,22 @@ theorem ballEqOfMemBall_of_existsLiftNearOfMemBall (Λ : Type u) [CommRing Λ] [
   · intro hPQ'
     obtain ⟨j'', τ'', hLQ', hSC', hd'⟩ := hBR K' K' p O Vp hAC hCy _ V hsep (AlgHom.id Λ K') c P Q' j τ r false
       hChartLiftP hr1 (fun _ => hr) hPQ'
-    simp only [Bool.false_eq_true, if_false] at hd'
+    simp only [Bool.false_eq_true, ite_false] at hd'
     have hd1' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j'' < 1 := lt_of_le_of_lt hd' hr
     have hu := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j j' j'' τ τ' τ'' hChartLiftP.2.1 hLQ.2.1 hLQ'.2.1 hTiltUniformlyNear hSC' hd1 hd1').2
     refine ⟨c, j', j'', τ', τ'', hLQ, hLQ', ClosedMoveSupremum.isNear_trans (ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hTiltUniformlyNear) hSC', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.trans (max_le hd hd')
   · intro hQQ'
     obtain ⟨j'', τ'', hLQ', hSC', hd'⟩ := hBR K' K' p O Vp hAC hCy _ V hsep (AlgHom.id Λ K') c Q Q' j' τ' r false
       hLQ hr1 (fun _ => hr) hQQ'
-    simp only [Bool.false_eq_true, if_false] at hd'
+    simp only [Bool.false_eq_true, ite_false] at hd'
     have hd1s : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j < 1 := by rw [hsym]; exact hd1
     have hd1' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j'' < 1 := lt_of_le_of_lt hd' hr
     have hu := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j' j j'' τ' τ τ'' hLQ.2.1 hChartLiftP.2.1 hLQ'.2.1
       (ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hTiltUniformlyNear) hSC' hd1s hd1').2
     refine ⟨c, j, j'', τ, τ'', hChartLiftP, hLQ', ClosedMoveSupremum.isNear_trans hTiltUniformlyNear hSC', ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     exact hu.trans (max_le (by rw [hsym]; exact hd) hd')
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses

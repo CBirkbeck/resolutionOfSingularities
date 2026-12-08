@@ -33,10 +33,10 @@ theorem prod_chartCoordValue_inl_pow {R : Type*} [CommRing R] (t : T → R) (z :
   rw [← Finset.prod_coe_sort J, ← Equiv.prod_comp μ]
   rw [← Finset.prod_mul_prod_compl I]
   have e2 : ∏ i ∈ Iᶜ, (if hi : i ∈ I then t (μ ⟨i, hi⟩).1 ^ α i else 1) = 1 :=
-    Finset.prod_eq_one fun i hi => by rw [dif_neg (Finset.mem_compl.1 hi)]
+    Finset.prod_eq_one fun i hi => by rw [dite_eq_right (Finset.mem_compl.1 hi)]
   rw [e2, mul_one, ← Finset.prod_coe_sort I]
   refine Finset.prod_congr rfl fun i _ => ?_
-  rw [dif_pos i.2, hαm i.1 i.2]
+  rw [dite_eq_left i.2, hαm i.1 i.2]
 
 theorem prod_chartCoordValue_pow_mul_inv_unit {R : Type*} [CommRing R] (t : T → R) (z : Fin r → R) (α : Fin r → ℕ) (α₁ : T → ℕ) (g : R)
     (hαm : ∀ i (hi : i ∈ I), α₁ (μ ⟨i, hi⟩).1 = α i) (W : Rˣ) (hW : (W : R) = ∏ i, z i ^ α i) :

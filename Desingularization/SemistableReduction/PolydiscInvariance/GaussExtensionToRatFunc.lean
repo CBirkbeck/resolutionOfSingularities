@@ -62,7 +62,7 @@ theorem isFamilyAt_torusPresentation (hGE : GaussExtensionProperties k) (hDeform
   · refine hDeformationExtensionProperties.grp (torusPresentation hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc) ![RatFunc.X] (fun a => toRatFunc k K (x a))
       (isSeparablyGenerated_sum_swap (PureTranscendentalExtension.isSeparablyGenerated_sumElim (toRatFunc k K) ![RatFunc.X] x isPureTranscendentalExtension_toRatFunc hx)) (fun a => ?_) (fun b => torusPresentation_expand_algHom hDeformationExtensionProperties isPureTranscendentalExtension_toRatFunc _)
     rw [Fin.fin_one_eq_zero a]
-    simp only [Matrix.cons_val_fin_one, if_true]
+    simp only [Matrix.cons_val_fin_one, ite_true]
     rw [torusPresentation_expand_var, map_one, one_mul]
   · show η₁p.v 1 ≤ 1
     rw [η₁p.one]

@@ -24,7 +24,7 @@ lemma constantCoeff_taylorDifference (m : Fin j) : constantCoeff (taylorDifferen
 
 lemma coeff_single_taylorDifference (m l : Fin j) : coeff (Finsupp.single l 1) (taylorDifference β m) = jacobianMatrix β m l := by
   classical
-  rw [taylorDifference, map_sub, Desingularization.NilpotentDerivations.OrderIdeals.coeff_single_taylorCurried, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
+  rw [taylorDifference, map_sub, Desingularization.NilpotentDerivations.OrderIdeals.coeff_single_taylorCurried, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero]
   rfl
 
 noncomputable def jacobianRightInverse : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β)⁻¹ • (jacobianMatrix β).adjugate

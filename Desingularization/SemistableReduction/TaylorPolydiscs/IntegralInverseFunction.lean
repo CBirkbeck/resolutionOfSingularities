@@ -55,7 +55,7 @@ theorem almostOrthonormalPBasisOverGaussPoint_of_integralInverseFunction {k : Ty
     by_cases hI : I = 0
     · rw [hI, coeff_zero_eq_constantCoeff_apply, map_sub, G.constantCoeff_taylor, constantCoeff_C, sub_self,
         norm_zero]; exact zero_le_one
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact (G.norm_coeff_taylor_le c I).trans hc
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact (G.norm_coeff_taylor_le c I).trans hc
   have hUn : ∀ m, ‖G.ψ (L.U m)‖ ≤ 1 := fun m => by
     rw [G.iso]; exact ArtinSchreierTower.IsIntegral.supNorm_le_one (L.U_int m)
   set bU : Fin j → G.E := fun m => L.σ (G.ψ (L.U m)) with hbU

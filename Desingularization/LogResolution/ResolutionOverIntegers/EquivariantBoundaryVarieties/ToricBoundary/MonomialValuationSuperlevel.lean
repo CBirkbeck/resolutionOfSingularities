@@ -90,7 +90,7 @@ theorem mem_monomialIdeal_superlevelSet_iff_le_monomialValuation (hA : QuotientM
   by_cases hf : f = 0
   · rw [hf, monomialValuation_zero]; simp
   · unfold monomialValuation
-    rw [if_neg hf]
+    rw [ite_eq_right hf]
     obtain ⟨h, hsQ, hsa, hh, hfe⟩ := Classical.choose_spec (exists_isAntichainModFace_monomial_expansion hyp f)
     conv_lhs => rw [hfe]
     rw [sum_mem_monomialIdeal_superlevelSet_iff hA hyp lam hlam0 hlamF hsQ hsa hh t, Finset.le_inf_iff]

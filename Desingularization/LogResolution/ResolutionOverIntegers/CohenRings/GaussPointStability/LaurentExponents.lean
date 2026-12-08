@@ -39,7 +39,7 @@ theorem laurentExponents_spec {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k 
     (h : IsLaurentMonomial c v χ) : SupportedOnLogCoordinates c (laurentExponents c v χ) ∧ χ = laurentMonomial c v (laurentExponents c v χ) := by
   classical
   unfold laurentExponents
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec (Classical.choose_spec h)
 
 theorem laurentMonomial_single {p : ℕ} {π : IdealSheaf k K} {U : PointSpace k K} (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') (i : Fin c.n) :

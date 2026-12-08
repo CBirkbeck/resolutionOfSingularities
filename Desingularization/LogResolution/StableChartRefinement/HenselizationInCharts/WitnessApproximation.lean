@@ -37,15 +37,15 @@ theorem exists_finset_normalizer_le_norm_sub_witnessInChart [IsAlgClosed Ω] (hz
     · rw [hG, truncatedPoly_coeff]; split_ifs
       · exact norm_le_one_of_mem_centerRing C (D.witnessPolyCoeff i).2
       · simp
-    · rw [hG, truncatedPoly_coeff, if_pos (by omega)]; exact D.norm_witnessPolyCoeff_find_eq_one hE
+    · rw [hG, truncatedPoly_coeff, ite_eq_left (by omega)]; exact D.norm_witnessPolyCoeff_find_eq_one hE
   have hlt := D.norm_tsum_witnessPolyCoeff_mul_pow_lt_one hπ hz hz1 hc hmv hball
   let f2 : ℕ → Ω := fun e => if e < N + 1 then (D.witnessPolyCoeff e : Ω) * c ^ e else 0
   have hf2s : Summable f2 := summable_of_ne_finset_zero (s := Finset.range (N + 1))
-    (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])
+    (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [ite_eq_right he])
   have hGe : G.eval c = ∑' e, f2 e := by
     rw [hG, truncatedPoly_eval, tsum_eq_sum (s := Finset.range (N + 1))
-      (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])]
-    exact Finset.sum_congr rfl (fun e he => by simp only [f2, if_pos (Finset.mem_range.1 he)])
+      (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [ite_eq_right he])]
+    exact Finset.sum_congr rfl (fun e he => by simp only [f2, ite_eq_left (Finset.mem_range.1 he)])
   set Bf := (Finset.range (N + 1)).sup' ⟨0, by simp⟩ (fun e => ‖π (D.witnessPolyCoeff e) - D.witnessPolyCoeff e‖) with hBf
   have hBf1 : Bf < 1 := (Finset.sup'_lt_iff _).2 (fun e _ => norm_sub_lt_one_of_isInUnitBall hπ _)
   have hdiff : ‖∑' e, π (D.witnessPolyCoeff e) * c ^ e - G.eval c‖ < 1 := by

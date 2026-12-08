@@ -55,7 +55,7 @@ theorem eq_zero_of_evalAt_eq_constantCoeff {g : Fin j → Desingularization.Nona
 
 lemma pd_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h; have := congrArg (fun F => F b) h; simp at this
 
 lemma jacobian_translate (a : Fin j → P) : Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst a) = 1 := by

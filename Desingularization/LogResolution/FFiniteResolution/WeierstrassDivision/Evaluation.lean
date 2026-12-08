@@ -195,11 +195,11 @@ theorem evalSummableRingHom (hF : IsCoefficientField F₁) : EvalSummableRingHom
     · intro m hm; simp [MvPowerSeries.coeff_C, hm]
   · unfold eval
     rw [tsum_eq_single (Finsupp.single i 1)]
-    · rw [MvPowerSeries.coeff_X, if_pos rfl, one_mul, Finset.prod_eq_single i]
+    · rw [MvPowerSeries.coeff_X, ite_eq_left rfl, one_mul, Finset.prod_eq_single i]
       · simp
       · intro j _ hj; simp [hj]
       · simp
-    · intro m hm; rw [MvPowerSeries.coeff_X, if_neg hm, zero_mul]
+    · intro m hm; rw [MvPowerSeries.coeff_X, ite_eq_right hm, zero_mul]
 
 theorem evalLipschitzBoundNonneg (hF : IsCoefficientField F₁) : EvalLipschitzBoundNonneg F₁ := by
   intro a f hf z hz
@@ -347,7 +347,7 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
     have h6 := congrArg (MvPolynomial.coeff m₀) h
     simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
       Finset.sum_ite_eq'] at h6
-    rw [if_pos ((hS m₀).2 hm₀d)] at h6
+    rw [ite_eq_left ((hS m₀).2 hm₀d)] at h6
     exact hm₀ h6
   obtain ⟨c, hc⟩ : ∃ c : Fin a → F₁, MvPolynomial.eval c P ≠ 0 := by
     by_contra h
@@ -397,24 +397,24 @@ theorem nonzeroReductionSupNormOne (hF : IsCoefficientField F₁) : NonzeroReduc
   let main : (Fin a →₀ ℕ) → Ω := fun m =>
     if m ∈ S then ((MvPowerSeries.coeff m H : F₁) : Ω) * ∏ i, z i ^ m i else 0
   have hmain : ∑' m, main m = t ^ d * ((MvPolynomial.eval c P : F₁) : Ω) := by
-    rw [tsum_eq_sum (s := S) (fun m hm => if_neg hm), hPev]
+    rw [tsum_eq_sum (s := S) (fun m hm => ite_eq_right hm), hPev]
     push_cast
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun m hm => ?_
-    simp only [main, if_pos hm]
+    simp only [main, ite_eq_left hm]
     rw [hzm, (hS m).1 hm]; ring
   have hsf := summable_mul_prod_pow_of_bounded z hzl _ 1 hfc
-  have hsmain : Summable main := summable_of_ne_finset_zero (s := S) (fun m hm => if_neg hm)
+  have hsmain : Summable main := summable_of_ne_finset_zero (s := S) (fun m hm => ite_eq_right hm)
   have hdiff : ‖eval (substPoint F₁ y G) z - t ^ d * ((MvPolynomial.eval c P : F₁) : Ω)‖ ≤
       max ρ (‖t‖ ^ (d + 1)) := by
     unfold eval
     rw [← hmain, ← hsf.tsum_sub hsmain]
     refine norm_tsum_le_of_norm_le _ _ (le_max_of_le_left hρ0) (fun m => ?_)
     by_cases hm : m ∈ S
-    · simp only [main, if_pos hm]
+    · simp only [main, ite_eq_left hm]
       rw [← sub_mul, norm_mul]
       exact le_max_of_le_left ((mul_le_of_le_one_right (norm_nonneg _) (hz1 m)).trans (hgap m))
-    · simp only [main, if_neg hm, sub_zero]
+    · simp only [main, ite_eq_right hm, sub_zero]
       rw [norm_mul]
       rcases lt_or_gt_of_ne (mt (hS m).2 hm) with hlt | hgt
       · have h8 := hgap m

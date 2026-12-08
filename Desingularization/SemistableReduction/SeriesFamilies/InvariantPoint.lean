@@ -112,15 +112,15 @@ theorem isInvariantPoint_iff_isStrictlyStable_closureIdeal (hB : SubalgebraSpect
   constructor
   · intro h
     refine ⟨(hI.closure hv hξ htop).1, fun R hR p hp f hf d => ?_⟩
-    simp only [SingularLocusIdeals.closureIdeal, Set.mem_setOf_eq] at hf ⊢
+    simp only [SingularLocusIdeals.closureIdeal, Set.mem_ofPred_eq] at hf ⊢
     have hk := (hC.mapsCoeffsInto_of_isMember c hv hinv hR hp).1
     exact ⟨hk f hf.1 d, fun hle => h p (isMember_of_le hB c (isLocalSubalgebra_of_mem hB hV hv hξ) hle hp) f (hf.2 hle) d⟩
   · rintro ⟨-, h⟩ p hp f hf d
     have hf' : f ∈ SingularLocusIdeals.closureIdeal ξ ξ := by
-      simp only [SingularLocusIdeals.closureIdeal, Set.mem_setOf_eq]
+      simp only [SingularLocusIdeals.closureIdeal, Set.mem_ofPred_eq]
       exact ⟨hf.1, fun _ => hf⟩
     have := h ξ hξ p hp f hf' d
-    simp only [SingularLocusIdeals.closureIdeal, Set.mem_setOf_eq] at this
+    simp only [SingularLocusIdeals.closureIdeal, Set.mem_ofPred_eq] at this
     exact this.2 le_rfl
 
 theorem isStrictlyStable_complementIdeal (hB : SubalgebraSpectrumProperties k) (hV : NormalVarietyProperties k) (hI : CoherentIdealProperties k) (hT : HasTorusPresentations k) (hK : CoeffPreservationProperties k) (hC : PresentationChainWordProperties k) :
@@ -132,7 +132,7 @@ theorem isStrictlyStable_complementIdeal (hB : SubalgebraSpectrumProperties k) (
   have hone : ∀ R ∈ V, (1 : K) ∈ complementIdeal V U R ↔ R ∈ U := hc.2.1
   have hkeep : ∀ R ∈ V, ∀ p, IsMember c R p → PreservesCoeffs p.τ (complementIdeal V U R) := by
     intro R hR p hp f hf d
-    simp only [complementIdeal, Set.mem_setOf_eq] at hf ⊢
+    simp only [complementIdeal, Set.mem_ofPred_eq] at hf ⊢
     obtain ⟨hfR, hf'⟩ := hf
     have hk := (hC.mapsCoeffsInto_of_isMember c hv hinv hR hp).1
     refine ⟨hk f hfR d, fun R' hR' hle hnot => ?_⟩

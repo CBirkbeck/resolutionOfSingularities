@@ -98,7 +98,7 @@ lemma exists_ringHom_map_basis_add : ∃ φ' : E →+* R, (∀ m, φ' (u m) = φ
     · subst hI
       simp [displacementTerm, finsuppPow_zero, coeff_zero_eq_constantCoeff_apply, hT.const]
       positivity
-    · simp only [if_neg hI, sub_zero]
+    · simp only [ite_eq_right hI, sub_zero]
       calc ‖displacementTerm φ T z x I‖ ≤ ‖x‖ * c ^ I.degree := norm_displacementTerm_le φ hφ u T hT z c hc0 hz x I
         _ ≤ ‖x‖ * c := mul_le_mul_of_nonneg_left
             (pow_le_of_le_one hc0 hc.le (by rwa [Ne, Finsupp.degree_eq_zero_iff])) (norm_nonneg _)

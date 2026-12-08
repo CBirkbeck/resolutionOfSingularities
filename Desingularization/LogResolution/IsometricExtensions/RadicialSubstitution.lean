@@ -102,8 +102,8 @@ lemma isPullbackIsometry_artinSchreierSubst (hπ : ‖π‖ < 1) : IsPullbackIso
   let G : Fin p → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P := fun m => if m = z then g else 0
   have hG : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (G m) := fun m => by
     by_cases h : m = z
-    · simp only [G, if_pos h]; exact hg
-    · simp only [G, if_neg h]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
+    · simp only [G, ite_eq_left h]; exact hg
+    · simp only [G, ite_eq_right h]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
   have e : sumCompMulXPow p a (artinSchreierSubst p a π) G = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (artinSchreierSubst p a π) g := by
     rw [sumCompMulXPow, Finset.sum_eq_single z]
     · simp [G, z]

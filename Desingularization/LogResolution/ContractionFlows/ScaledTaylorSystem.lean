@@ -23,7 +23,7 @@ lemma constantCoeff_scaledSystem (hT : ∀ x, constantCoeff (T x) = x) (κ : E) 
 
 lemma coeff_scaledSystem (κ : E) (m : Fin n) (K : Fin n →₀ ℕ) (hK : K ≠ 0) :
     coeff K (scaledSystem T bv κ m) = κ⁻¹ * coeff K (T (bv m)) := by
-  rw [scaledSystem, coeff_C_mul, taylorSystem, map_sub, coeff_C, if_neg hK, sub_zero]
+  rw [scaledSystem, coeff_C_mul, taylorSystem, map_sub, coeff_C, ite_eq_right hK, sub_zero]
 
 lemma coeff_single_one_scaledSystem (κ : E) (m l : Fin n) :
     coeff (Finsupp.single l 1) (scaledSystem T bv κ m) = (κ⁻¹ • linearPartMatrix T bv) m l := by

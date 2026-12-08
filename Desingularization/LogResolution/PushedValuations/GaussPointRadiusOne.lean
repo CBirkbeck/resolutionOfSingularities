@@ -39,7 +39,7 @@ theorem isGaussPointRadiusOne_of_subset_closure {e : ℕ} {S T : Set Ω} (h0 : (
     exact Finset.sum_ite_eq' _ _ _
   have h1 : ‖q.coeff d‖ ≤ ‖eval x q₀‖ := by
     have := hG q₀ (fun d' => by rw [hq₀]; split_ifs; exacts [hcS d', h0]) d
-    rw [hq₀, if_pos (mem_support_iff.2 h)] at this
+    rw [hq₀, ite_eq_left (mem_support_iff.2 h)] at this
     refine le_trans ?_ this
     have h2 : ‖c d - q.coeff d‖ < ‖q.coeff d‖ := by rw [← norm_neg, neg_sub]; exact hcl d
     exact le_norm_of_norm_sub_lt le_rfl h2

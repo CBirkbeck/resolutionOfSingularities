@@ -100,11 +100,11 @@ lemma supportedBelowWithLeadingOne_C_add_X [Nontrivial R] (c : R) (m : σ) : Sup
   · rw [map_add, coeff_C, coeff_X] at hK
     by_cases h0 : K = 0
     · rw [h0]; exact zero_le
-    · rw [if_neg h0, zero_add] at hK
+    · rw [ite_eq_right h0, zero_add] at hK
       split_ifs at hK with h1
       · rw [h1]
       · exact absurd rfl hK
-  · rw [map_add, coeff_C, coeff_X, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), if_pos rfl,
+  · rw [map_add, coeff_C, coeff_X, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), ite_eq_left rfl,
       zero_add]
 
 lemma supportedBelowWithLeadingOne_prod [Nontrivial R] (c : σ → R) (e : σ → ℕ) (s : Finset σ) :

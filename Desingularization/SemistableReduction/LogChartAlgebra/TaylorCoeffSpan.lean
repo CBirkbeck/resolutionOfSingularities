@@ -26,7 +26,7 @@ theorem exists_taylorCoeffSpan_eq_coeffSpan {π I : Desingularization.LogRegular
     ∃ (C : Desingularization.LogRegularModels.LogCoordinates R (π R)) (τ : K →ₐ[k] MvPowerSeries (Fin C.r ⊕ Fin C.c ⊕ Fin C.d) K),
       IsIntegralTaylorMap π R C τ ∧ taylorCoeffSpan π I R = Desingularization.SemistableReduction.BallFamilies.coeffSpan R τ (I R) := by
   refine ⟨h.choose, h.choose_spec.choose, h.choose_spec.choose_spec, ?_⟩
-  simp only [taylorCoeffSpan, dif_pos h]
+  simp only [taylorCoeffSpan, dite_eq_left h]
 
 def isMultiplicativeCoord {r c d : ℕ} : Fin r ⊕ Fin c ⊕ Fin d → Bool := Sum.elim (fun _ => true) (fun _ => false)
 
@@ -63,11 +63,11 @@ theorem flatten_C_X {σ σ' : Type} (j : σ) :
       · rw [h1]; ext x; simp [Finsupp.single_apply]
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (Desingularization.SemistableReduction.BallFamilies.FlattenSeries.sumExponentAddEquiv σ σ' d).2 = 0
-  · rw [if_pos h2, coeff_X]
+  · rw [ite_eq_left h2, coeff_X]
     by_cases h1 : (Desingularization.SemistableReduction.BallFamilies.FlattenSeries.sumExponentAddEquiv σ σ' d).1 = Finsupp.single j 1
-    · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 end TaylorCoeffSpans
 
@@ -111,19 +111,19 @@ theorem flattenMapAlgHom_coord_eq_subst_formalGroupLaw {σ : Type} [Finite σ] (
       if ε j then C x * (1 + X (Sum.inl j)) else C x + X (Sum.inl j) := by
     rw [hx]
     cases ε j
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       rw [flatten_C_add, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flatten_C_C, flatten_C_X]
-    · simp only [if_true]
+    · simp only [ite_true]
       rw [flatten_C_mul, flatten_C_add, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flatten_C_C, flatten_C_one, flatten_C_X]
   rw [hx]
   cases he : ε j
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [map_add, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flattenMapAlgHom_C, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flattenMapAlgHom_X, hC, he]
-    simp only [Bool.false_eq_true, if_false, subst_add ha, subst_C, subst_X ha, formalGroupLaw, he]
+    simp only [Bool.false_eq_true, ite_false, subst_add ha, subst_C, subst_X ha, formalGroupLaw, he]
     ring
-  · simp only [if_true]
+  · simp only [ite_true]
     rw [map_mul, map_add, map_one, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flattenMapAlgHom_C, Desingularization.SemistableReduction.BallFamilies.FlattenSeries.flattenMapAlgHom_X, hC, he]
-    simp only [if_true, subst_mul ha, subst_add ha, subst_C, subst_X ha, formalGroupLaw, he, h1]
+    simp only [ite_true, subst_mul ha, subst_add ha, subst_C, subst_X ha, formalGroupLaw, he, h1]
     ring
 
 theorem compExpand_eq_subst_formalGroupLaw (hTP : ExistsUniqueTaylorMapAtPoint k) {π : Desingularization.LogRegularModels.IdealSheaf k K} {R : Subalgebra k K} (hpt : IsPoint R) (c : Desingularization.LogRegularModels.LogCoordinates R (π R))

@@ -71,7 +71,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   v := pushforwardValue w ρ
   junk := by
     intro x hx
-    rw [pushforwardValue, dif_neg]
+    rw [pushforwardValue, dite_eq_right]
     exact fun h => hx ((mem_imageInResidueField η ρ).mpr h)
   nonneg := by
     intro x

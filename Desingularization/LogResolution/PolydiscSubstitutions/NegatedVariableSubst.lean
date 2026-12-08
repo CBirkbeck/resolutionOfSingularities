@@ -104,7 +104,7 @@ theorem coeff_someAddSingleNone_zero_subst [Fintype α] {φ : α → MvPowerSeri
     rw [← monomial_one_eq, coeff_monomial]
     split_ifs with h1 h2 h2 <;> first | rfl | (exact absurd h1.symm h2) | (exact absurd h2.symm h1)
   simp_rw [h1, smul_ite, smul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl, smul_eq_mul, mul_one]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl, smul_eq_mul, mul_one]
 
 lemma supNorm_le_supNorm_subst_of_coeff_some_eq_X [Fintype α] {φ : α → MvPowerSeries (Option α) Q}
     (h0 : ∀ m, constantCoeff (φ m) = 0) (hi : ∀ m, CoeffNormLeOne (φ m))

@@ -13,7 +13,7 @@ noncomputable def logRadiusOfAdjoinedVar {υ : Type} [Fintype υ] (N : υ → �
 theorem logRadiusOfAdjoinedVar_adjoinedVar {υ : Type} [Fintype υ] (N : υ → ℕ) (c : υ → ℝ) (a : υ) :
     logRadiusOfAdjoinedVar N c (adjoinedVar N a) = Real.log (c a) := by
   have h : ∃ b, adjoinedVar N b = adjoinedVar N a := ⟨a, rfl⟩
-  simp only [logRadiusOfAdjoinedVar, dif_pos h]
+  simp only [logRadiusOfAdjoinedVar, dite_eq_left h]
   rw [adjoinedVar_injective N h.choose_spec]
 
 theorem eq_of_log_eq_of_pos_lt_one (x y : ℝ) (hx : 0 ≤ x) (hy0 : 0 < y) (hy1 : y < 1) (h : Real.log x = Real.log y) : x = y := by

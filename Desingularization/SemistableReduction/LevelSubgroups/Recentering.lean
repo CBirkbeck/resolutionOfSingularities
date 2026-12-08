@@ -39,7 +39,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P] {j
 
 lemma pderiv_C (l : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h
   have := congrArg (fun F => F l) h
   simp at this
@@ -49,15 +49,15 @@ lemma pderiv_X (l c : Fin j) : Desingularization.NonarchimedeanAnalysis.formalPa
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_X]
   by_cases hlc : l = c
   · subst hlc
-    rw [if_pos rfl, coeff_one]
+    rw [ite_eq_left rfl, coeff_one]
     by_cases hK : K = 0
     · subst hK
       simp
-    · rw [if_neg, if_neg hK, mul_zero]
+    · rw [ite_eq_right, ite_eq_right hK, mul_zero]
       intro h
       apply hK
       simpa using h
-  · rw [if_neg hlc, map_zero, if_neg, mul_zero]
+  · rw [ite_eq_right hlc, map_zero, ite_eq_right, mul_zero]
     intro h
     have := congrArg (fun F => F l) h
     simp [Finsupp.single_apply, Ne.symm hlc] at this
@@ -151,12 +151,12 @@ lemma eq_of_constantCoeff_eq_of_comp_eq {β : Fin j → Desingularization.Nonarc
     intro m l
     have e2 : coeff (Finsupp.single l 1) (F m) =
         constantCoeff (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst b) (β m))) := by
-      rw [hF, map_sub, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero,
+      rw [hF, map_sub, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), sub_zero,
         ← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv]
       simp
     rw [e2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp hRA h0 h1 (hβb m) l]
     simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_add, pderiv_C, zero_add, pderiv_X, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [constantCoeff_comp_recenter hbD (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hβb m) l)]
     rfl
   have hdet : A.det = Desingularization.NonarchimedeanAnalysis.evalTsum b (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β) := by

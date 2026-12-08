@@ -121,7 +121,7 @@ theorem gluingMatrix_close_of_power_eq (L₁ L₂ : Desingularization.LogResolut
     first | exact h | (rw [mul_pow]; exact h) | simpa [mul_pow] using h
   have hex : ∃ W₀ ∈ s, IsUnit (WittVector.constantCoeff (j W₀.d)) := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have h0 : (mk ε * mk η) ^ K = 0 := by
       rw [hpart']
       refine Finset.sum_eq_zero (fun W hW => ?_)

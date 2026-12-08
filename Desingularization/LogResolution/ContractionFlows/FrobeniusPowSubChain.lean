@@ -72,11 +72,11 @@ theorem artinSchreierSolutionCoeff_mul_prime_pow (F : ℕ → P) (c : ℕ → P)
   induction j with
   | zero =>
     simp only [pow_zero, mul_one, pow_one, frobeniusPowSubChain, add_zero]
-    rw [artinSchreierSolutionCoeff_of_pos p K 0 hm0, if_neg hm, hK m hm0, if_neg hm]; ring
+    rw [artinSchreierSolutionCoeff_of_pos p K 0 hm0, ite_eq_right hm, hK m hm0, ite_eq_right hm]; ring
   | succ j ih =>
     have hpos : 0 < m * p ^ (j + 1) := Nat.mul_pos hm0 (pow_pos hp.out.pos _)
     have hdvd : p ∣ m * p ^ (j + 1) := Dvd.dvd.mul_left (dvd_pow_self p (Nat.succ_ne_zero j)) m
-    rw [artinSchreierSolutionCoeff_of_pos p K 0 hpos, if_pos hdvd, hK _ hpos, if_pos hdvd]
+    rw [artinSchreierSolutionCoeff_of_pos p K 0 hpos, ite_eq_left hdvd, hK _ hpos, ite_eq_left hdvd]
     have hdiv : m * p ^ (j + 1) / p = m * p ^ j := by
       rw [pow_succ, ← mul_assoc, Nat.mul_div_cancel _ hp.out.pos]
     rw [hdiv, ih, _root_.add_pow_char, ← pow_mul, ← pow_succ]
@@ -93,7 +93,7 @@ theorem exists_eq_C_add_pow_sub_self_add_of_norm_le [IsAlgClosed P] (hsph : Desi
   set K : ℕ → P := fun n => if n = 0 then 0 else coeff n F - Gc n with hKdef
   have hK : ∀ n, 0 < n → K n = if p ∣ n then coeff n F else -c n := by
     intro n hn
-    simp only [K, Gc, if_neg hn.ne']
+    simp only [K, Gc, ite_eq_right hn.ne']
     split_ifs <;> ring
   have hcn : ∀ n, ‖c n‖ ≤ A := fun n => by simpa [frobeniusPowSubChain] using hc n 0
   refine ⟨mk (artinSchreierSolutionCoeff p K 0), mk Gc, ?_, ?_, ?_, ?_⟩
@@ -103,7 +103,7 @@ theorem exists_eq_C_add_pow_sub_self_add_of_norm_le [IsAlgClosed P] (hsph : Desi
     simp only [map_add, coeff_C, coeff_mk, K, Gc]
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simp
-    · rw [if_neg hn.ne', if_neg hn.ne']; ring
+    · rw [ite_eq_right hn.ne', ite_eq_right hn.ne']; ring
   · intro n
     rw [coeff_mk]
     rcases Nat.eq_zero_or_pos n with rfl | hn

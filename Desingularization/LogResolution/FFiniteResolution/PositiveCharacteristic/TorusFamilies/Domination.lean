@@ -24,7 +24,7 @@ lemma mem_spanIn_of_dominates (hB : SubalgebraSpecProperties k) {R₀ S : Subalg
     have : t = (x / t)⁻¹ * x := by field_simp
     rw [this]
     exact mul_mem_spanIn hu0.2.2 (subset_spanIn hx)
-  · push_neg at hex
+  · push Not at hex
     exfalso
     have hN := hB.nonU_add hS
     have key : ∀ y ∈ spanIn S T, y / t ∈ nonUnitsIn S := by

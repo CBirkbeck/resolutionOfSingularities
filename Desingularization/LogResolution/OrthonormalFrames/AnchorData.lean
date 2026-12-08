@@ -113,7 +113,7 @@ lemma hasseDeriv_sub {σ : Type} [Fintype σ] (I : σ →₀ ℕ) (f g : MvPower
 lemma hasseDeriv_baseToAll_eq_zero (hj : j ≤ n) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (hI : I ≠ 0) :
     hasseDeriv (Finsupp.mapDomain Subtype.val I) (baseToAll hj g) = 0 := by
   ext J
-  rw [coeff_hasseDeriv, AnalyticFrames.BlockHomogeneity.coeff_baseToAll, if_neg, mul_zero, map_zero]
+  rw [coeff_hasseDeriv, AnalyticFrames.BlockHomogeneity.coeff_baseToAll, ite_eq_right, mul_zero, map_zero]
   intro hR
   obtain ⟨a, ha⟩ := Finsupp.ne_iff.1 hI
   have h1 : (J + Finsupp.mapDomain Subtype.val I) a.1 ≠ 0 := by
@@ -285,11 +285,11 @@ theorem fiberCloseToConstant_raiseExponent (hw : ∀ m, Desingularization.Nonarc
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hρ0 fun I => ?_
   rw [map_sub, coeff_C, coeff_restrictToFiber]
   by_cases hI : I = 0
-  · rw [if_pos hI, hI, Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply, (raiseExponent Y.S A.a').vc.const]
+  · rw [ite_eq_left hI, hI, Finsupp.mapDomain_zero, coeff_zero_eq_constantCoeff_apply, (raiseExponent Y.S A.a').vc.const]
     show ‖L.η (t ⟨s + b, hb⟩ ^ p ^ (raiseExponent Y.S A.a').a) - L.η (t ⟨s + b, hb⟩ ^ p ^ (raiseExponent Y.S A.a').a)‖ ≤ A.ρ
     rw [sub_self, norm_zero]
     exact hρ0
-  · rw [if_neg hI, sub_zero]
+  · rw [ite_eq_right hI, sub_zero]
     have hbH : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (hasseDeriv (Finsupp.mapDomain Subtype.val I) (S₀.Φ h₀)) :=
       ⟨‖(ι.comp S₀.M.val) h₀‖, fun J => (norm_coeff_hasseDeriv_le _ J _).trans (S₀.vc.contr h₀ _)⟩
     have key : coeff (Finsupp.mapDomain Subtype.val I)

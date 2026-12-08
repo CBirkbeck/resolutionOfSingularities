@@ -77,9 +77,9 @@ theorem globalSeminorm_map_eq_seminorm_of_restriction {Kb K : Type u} [Field Kb]
   unfold TiltPoint.seminorm
   by_cases hgm : f ∈ τ.R
   · have hg' : ib f ∈ z.R := by rw [hτR] at hgm; exact hgm
-    rw [dif_pos hg', dif_pos hgm, hτη f hgm hg']
+    rw [dite_eq_left hg', dite_eq_left hgm, hτη f hgm hg']
   · have hg' : ib f ∉ z.R := fun h => hgm (by rw [hτR]; exact h)
-    rw [dif_neg hg', dif_neg hgm]
+    rw [dite_eq_right hg', dite_eq_right hgm]
 
 theorem liesOver_restrictPoint {Kb K : Type u} [Field Kb] [Algebra kb Kb] [Field K] [Algebra kb K] (ib : Kb →ₐ[kb] K)
     {z : TiltPoint Vp kb K} {ζ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb K} {τ : TiltPoint Vp kb Kb} (hzw : LiesOverSeminormPoint z ζ) (hτ : TiltPointRestriction.IsRestriction ib z τ) :

@@ -80,7 +80,7 @@ theorem exists_frobenius_decomposition (g : Desingularization.NonarchimedeanAnal
       have := Nat.mod_add_div (K m) p; omega
     rw [Finset.sum_eq_single I₀]
     · show coeff K g = (if toExponent I₀ ≤ K then coeff (K - toExponent I₀) (h I₀ ^ p) else 0)
-      rw [if_pos hle, hsub, coeff_nsmul_pow_char, hh]
+      rw [ite_eq_left hle, hsub, coeff_nsmul_pow_char, hh]
       congr 1
       rw [← hsub, tsub_add_cancel_of_le hle]
     · intro I _ hI

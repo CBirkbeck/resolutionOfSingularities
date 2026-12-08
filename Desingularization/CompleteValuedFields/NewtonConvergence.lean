@@ -103,7 +103,7 @@ theorem NewtonHypotheses.eq_of_valueVectorAt_eq_zero (h : NewtonHypotheses F M c
     (hab : ∀ m, ‖b m - a m‖ * (M * (M ^ j / c)) < 1) : a = b := by
   by_contra hne
   have : ∃ m, b m ≠ a m := by
-    by_contra h0; push_neg at h0; exact hne (funext fun m => (h0 m).symm)
+    by_contra h0; push Not at h0; exact hne (funext fun m => (h0 m).symm)
   obtain ⟨m1, hm1⟩ := this
   haveI : Nonempty (Fin j) := ⟨m1⟩
   obtain ⟨m0, -, hm0⟩ := Finset.exists_max_image Finset.univ (fun m => ‖b m - a m‖)
@@ -123,7 +123,7 @@ theorem NewtonHypotheses.eq_of_valueVectorAt_eq_zero (h : NewtonHypotheses F M c
   have : δ * (M * (M ^ j / c)) ≥ 1 := by
     have e : M ^ j / c * (M * δ ^ 2) = δ * (δ * (M * (M ^ j / c))) := by ring
     rw [e] at hv
-    by_contra hlt; push_neg at hlt
+    by_contra hlt; push Not at hlt
     have := mul_lt_mul_of_pos_left hlt hδpos
     linarith
   linarith

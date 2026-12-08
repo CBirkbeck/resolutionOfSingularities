@@ -23,11 +23,11 @@ theorem nextField_subset_of_generators_subset (σ : UniformizationState p w κ�
 
 theorem nextFieldGenerators_of_not_folded (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) (hf : rc.fold = false) :
     nextFieldGenerators σ rc = (rc.κS : Set Ω) ∪ Set.range rc.xn ∪ Set.range (fun i => ((rc.Sp.y i : rc.Sp.S) : Ω)) := by
-  rw [nextFieldGenerators, if_neg (by simp [hf])]
+  rw [nextFieldGenerators, ite_eq_right (by simp [hf])]
 
 theorem nextCoord_eq_ramifiedUnit_sub_foldCenter (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) (hf : rc.fold = false) :
     nextCoord σ rc = rc.ζ - rc.c2 := by
-  rw [nextCoord, if_neg (by simp [hf])]
+  rw [nextCoord, ite_eq_right (by simp [hf])]
 
 theorem mem_nextField_of_mem_nextFieldGenerators (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) {x : Ω} (hx : x ∈ nextFieldGenerators σ rc) :
     x ∈ nextField σ rc :=

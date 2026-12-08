@@ -107,7 +107,7 @@ theorem coeff_symm_eq_zero_of_mem_piece (hG : GradingProperties k) (G : TorusGra
   have hsum : ∑ e ∈ D, c e = 0 := by
     simp only [c, Finset.sum_sub_distrib]
     rw [Finset.sum_fiberwise_of_maps_to (fun s hs => Finset.mem_insert_of_mem (Finset.mem_image_of_mem deg hs)),
-      Finset.sum_ite_eq' D d, if_pos (Finset.mem_insert_self _ _)]
+      Finset.sum_ite_eq' D d, ite_eq_left (Finset.mem_insert_self _ _)]
     rw [polynomialChart_coe_eq_sum_coeff A hind x]; exact sub_self _
   by_cases hsP : s ∈ P.support
   · have h0 := eq_zero_of_mem_piece_of_sum_eq_zero hG G D c hc hsum (deg s) (Finset.mem_insert_of_mem (Finset.mem_image_of_mem deg hsP))
@@ -118,7 +118,7 @@ theorem coeff_symm_eq_zero_of_mem_piece (hG : GradingProperties k) (G : TorusGra
       · rintro ⟨-, h⟩; exact hdeg h
       · rintro rfl; exact ⟨hsP, rfl⟩
     have hs' : deg s ≠ d := hs
-    simp only [c, hfil, Finset.sum_singleton, if_neg hs', sub_zero] at h0
+    simp only [c, hfil, Finset.sum_singleton, ite_eq_right hs', sub_zero] at h0
     have hv0 : (∏ j, v j ^ s j) ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hind.ne_zero j)
     have h1 : algebraMap K K' ((coeff s P : A) : K) = 0 := (mul_eq_zero.1 h0).resolve_right hv0

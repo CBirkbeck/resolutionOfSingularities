@@ -73,7 +73,7 @@ theorem mem_boundedAlgebraicSeries_of_isBoundedOnPolydisc {η' : Desingularizati
   refine ⟨hb, Polynomial.C b * Polynomial.X - Polynomial.C a, fun h => ?_, fun n => ?_, ?_⟩
   · have h1 := congrArg (fun G => Polynomial.coeff G 1) h
     simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
-      Polynomial.coeff_C, one_ne_zero, if_false, sub_zero, Polynomial.coeff_zero] at h1
+      Polynomial.coeff_C, one_ne_zero, ite_false, sub_zero, Polynomial.coeff_zero] at h1
     exact hb0 h1
   · rw [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X, Polynomial.coeff_C]
     refine Subalgebra.sub_mem _ (Subalgebra.mul_mem _ hb' ?_) ?_

@@ -183,7 +183,7 @@ noncomputable def specialize (F : Set Ω) (t c f : Ω) : Ω := if h : ∃ s, IsR
 
 theorem specialize_eq (hG : IsGaussVariable w F t) {f s : Ω} (h : IsRationalSpecialization F t c f s) : specialize F t c f = s := by
   have he : ∃ s, IsRationalSpecialization F t c f s := ⟨s, h⟩
-  rw [specialize, dif_pos he]; exact isRationalSpecialization_unique hG he.choose_spec h
+  rw [specialize, dite_eq_left he]; exact isRationalSpecialization_unique hG he.choose_spec h
 
 end
 end Approximation

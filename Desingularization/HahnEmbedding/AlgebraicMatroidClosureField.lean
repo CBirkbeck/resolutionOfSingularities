@@ -58,7 +58,7 @@ theorem indepOver_iff_eRk_closureField {A B C : Set κ} (hA : (algebraicMatroid 
   have e1 : (a : ℕ∞) + x + a = (a + a : ℕ) + x := by push_cast; ring
   have e2 : (a : ℕ∞) + y + (a + z) = (a + a : ℕ) + (y + z) := by push_cast; ring
   rw [e1, e2]
-  exact (ENat.add_right_injective_of_ne_top (ENat.coe_ne_top _)).eq_iff
+  exact (ENat.add_right_injective_of_ne_top (ENat.natCast_ne_top _)).eq_iff
 
 theorem indepOver_inter_of_isFiniteRankFlat [IsAlgClosed κ] (A B D C : Set κ) (hA : IsFiniteRankFlat (algebraicMatroid κ₀ κ) A) (hB : IsFiniteRankFlat (algebraicMatroid κ₀ κ) B)
     (hAD : A ⊆ D) (hBD : B ⊆ D) (hDRkFinite : (algebraicMatroid κ₀ κ).IsRkFinite D) (fC : (algebraicMatroid κ₀ κ).IsRkFinite C)

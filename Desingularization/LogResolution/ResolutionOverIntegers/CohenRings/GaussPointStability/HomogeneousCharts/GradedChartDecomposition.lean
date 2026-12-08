@@ -86,7 +86,7 @@ theorem blowupCoveredByMonomialCharts_of_gradedChartDecomposition (k : Type u) [
     intro l hl a ha
     have hlr : l < r := List.mem_range.1 hl
     rw [hwR] at ha
-    have e : cc l = H.χ (g ⟨l, hlr⟩) := dif_pos hlr
+    have e : cc l = H.χ (g ⟨l, hlr⟩) := dite_eq_left hlr
     rw [e]
     refine Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.WeightIdealProduct.div_mem_of_mem_spanIn hLeTarget ?_ a ha
     rintro _ ⟨m, hm, hmw, rfl⟩
@@ -98,7 +98,7 @@ theorem blowupCoveredByMonomialCharts_of_gradedChartDecomposition (k : Type u) [
     refine Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.WeightIdealProduct.prod_mem_weightIdealProduct cc (List.range r) ?_
     intro l hl
     have hlr : l < r := List.mem_range.1 hl
-    have e : cc l = H.χ (g ⟨l, hlr⟩) := dif_pos hlr
+    have e : cc l = H.χ (g ⟨l, hlr⟩) := dite_eq_left hlr
     rw [e]
     apply Submodule.subset_span
     refine ⟨hER (H.χ_mem _ (hgQ _)), ?_⟩
@@ -107,7 +107,7 @@ theorem blowupCoveredByMonomialCharts_of_gradedChartDecomposition (k : Type u) [
   have hPeq : P = H.χ (∑ l, g l) := by
     rw [hPdef, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.WeightedBlowupChart.WeightIdealProduct.list_prod_map_range, WeightIdeal.character_sum, ← Fin.prod_univ_eq_prod_range]
     refine Finset.prod_congr rfl fun l _ => ?_
-    exact dif_pos l.2
+    exact dite_eq_left l.2
   have hP0 : P ≠ 0 := by rw [hPeq]; exact H.χ_ne _
   have hu3 : j / P ∈ R₃ := hdivP j hjI
   have hPj : P / j ∈ R'' := hNR (hXN (Algebra.subset_adjoin (Or.inr ⟨P, hMemWeightProduct, rfl⟩)))

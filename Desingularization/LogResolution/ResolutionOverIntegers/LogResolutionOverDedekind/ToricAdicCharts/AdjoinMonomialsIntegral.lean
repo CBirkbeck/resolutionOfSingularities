@@ -38,7 +38,7 @@ theorem exists_unitMonomial_mul_mem_adjoinMonomials_of_isIntegral (hAn : ∀ x :
   obtain ⟨N₀, hN₀⟩ := exists_pow_mul_mem_of_mem_adjoinInv A hgA (unitMonomial_ne_zero _ _) x h1
   have hAA' : A ≤ Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.MonomialBaseChange.adjoinMonomials A Q' e := le_adjoinMonomials A Q' e
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have heα : unitMonomial e α ∈ Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.MonomialBaseChange.adjoinMonomials A Q' e := Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.MonomialBaseChange.unitMonomial_mem_adjoinMonomials A e (hQQ' hαQ)
   let I : Ideal (Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.MonomialBaseChange.adjoinMonomials A Q' e) :=
     { carrier := {b | (b : K) * x ∈ Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.ToricAdicCharts.MonomialBaseChange.adjoinMonomials A Q' e}

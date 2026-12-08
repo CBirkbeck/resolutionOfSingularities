@@ -45,7 +45,7 @@ theorem inBall_self {π : IdealSheaf Λ K} {U : PointSpace Λ K} {P : UntiltPoin
     (r : NNReal) : InBall (p := p) (π := π) (U := U) (AlgHom.id Λ K) P P r false := by
   obtain ⟨c, jj, τ, hl⟩ := h
   refine ⟨c, jj, jj, τ, τ, hl, hl, near_self Vp c.C jj, ?_⟩
-  simp only [Bool.false_eq_true, if_false, dist_self]
+  simp only [Bool.false_eq_true, ite_false, dist_self]
   exact zero_le
 
 variable {j : ℕ} (F : EquivariantBoundaryVariety Λ K j) (V : PointSpace Λ K) (T : IdealSheaf Λ K)

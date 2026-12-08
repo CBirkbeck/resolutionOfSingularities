@@ -15,7 +15,7 @@ theorem nnnorm_sum_le_of_forall_nnnorm_le {ι : Type*} (S : Finset ι) (f : ι �
   | empty => simp
   | insert a S ha IH =>
     rw [Finset.sum_insert ha]
-    exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans
+    exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans
       (max_le (h a (Finset.mem_insert_self _ _))
         (IH fun i hi => h i (Finset.mem_insert_of_mem hi)))
 

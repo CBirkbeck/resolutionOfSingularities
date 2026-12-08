@@ -150,7 +150,7 @@ lemma taylor_eq_algebraMap_of_forall_exists_pow_eq (a : U.K') (ha : ∀ N, ∃ �
     rw [← SubmonoidClass.coe_pow, ← e] at h2
     have h3 : MvPowerSeries.coeff I ((algebraMap P U.O ((μ ^ p ^ I.degree : U.K') : P) : U.O) :
         Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
-      rw [coe_algebraMap_boundedSeries, MvPowerSeries.coeff_C, if_neg hI]
+      rw [coe_algebraMap_boundedSeries, MvPowerSeries.coeff_C, ite_eq_right hI]
     rw [Subalgebra.coe_sub, map_sub, h3, sub_zero] at h2
     rw [h2, h3]
 

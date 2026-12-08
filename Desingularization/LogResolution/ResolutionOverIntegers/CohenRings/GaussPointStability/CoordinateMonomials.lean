@@ -77,14 +77,14 @@ theorem valuation_chartElement_eq_untiltNorm (hN : UntiltNormIsValuation V) {π 
   have h' : chartElement (K' := K') c a ∈ P.R := h
   refine ⟨h', ?_⟩
   unfold UntiltPoint.seminorm
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have e : P.η ⟨chartElement (K' := K') c a, h'⟩ = P.η ⟨_, h⟩ := rfl
   rw [e, ← hη, UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist, UntiltFieldNorm.untiltRingNorm_mk V P.ξ hN P.dist]
 
 theorem valuation_mul_of_mem (hN : UntiltNormIsValuation V) (P : UntiltPoint V k K' t) {f g : K'} (hf : f ∈ P.R) (hg : g ∈ P.R) :
     P.seminorm (f * g) = P.seminorm f * P.seminorm g := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hf hg), dif_pos hf, dif_pos hg]
+  rw [dite_eq_left (P.R.mul_mem hf hg), dite_eq_left hf, dite_eq_left hg]
   have e : P.η ⟨f * g, P.R.mul_mem hf hg⟩ = P.η ⟨f, hf⟩ * P.η ⟨g, hg⟩ := by
     rw [← map_mul]; rfl
   rw [e, UntiltFieldNorm.untiltFieldNorm_mul V P.ξ hN P.dist, NNReal.coe_mul]

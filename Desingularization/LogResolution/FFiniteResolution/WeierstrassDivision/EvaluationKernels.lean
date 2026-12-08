@@ -111,7 +111,7 @@ lemma isIsolatedZero_of_mem_minimalPrimes (hS : SubstSeriesIsSubring F₁) (hC :
       simp only [T, Finset.mem_filter, Set.Finite.mem_toFinset] at hp
       have : ∃ f : substSeries F₁ hS a, f ∈ p ∧ eval (f : MvPowerSeries (Fin a) Ω) z ≠ 0 := by
         by_contra hcon
-        push_neg at hcon
+        push Not at hcon
         have hpM : p ≤ M := fun f hf => (hM f).2 (hcon f hf)
         exact hp.2 (le_antisymm hpM (hmin.2 hp.1.1 hpM))
       obtain ⟨f, hf, hfz⟩ := this
@@ -430,7 +430,7 @@ lemma hasDimTwoCutNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] (hS 
   have e2 := Ideal.height_strict_mono_of_isPrime_of_isPrime hP''lt
   have e3 : P'.height = 0 := ENat.lt_one_iff_eq_zero.1 (lt_of_lt_of_le e1 hK)
   rw [e3] at e2
-  exact absurd e2 not_lt_zero'
+  exact absurd e2 not_lt_zero
 
 section
 
@@ -458,7 +458,7 @@ lemma exists_mem_roots_norm_sub_pow_le [IsAlgClosed Ω] {P : Polynomial Ω} (hP 
     exact hmin r' hr'
   have h2 : (P.roots.map (fun r => ‖x - r‖₊)).prod = ‖(P.roots.map (fun r => x - r)).prod‖₊ := by
     rw [show (fun r => ‖x - r‖₊) = (fun y => ‖y‖₊) ∘ (fun r => x - r) from rfl, ← Multiset.map_map]
-    exact (map_multiset_prod (nnnormHom : Ω →*₀ NNReal) _).symm
+    exact (map_multiset_prod (nnNormHom : Ω →*₀ NNReal) _).symm
   rw [Multiset.card_map, h2] at h1
   exact_mod_cast h1
 
@@ -756,7 +756,7 @@ lemma posHasDimNoIsolatedZero_of_integrallyClosed [IsUltrametricDist Ω] [IsAlgC
   have hnotcl : ∀ t ∈ T, t ≠ z₀ → ∃ δ > 0, ∀ᶠ n in atTop, ¬ ∀ i, ‖zs n i - t i‖ < δ := by
     intro t ht htne
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hcl : ∀ δ > 0, ∀ N, ∃ n ≥ N, ∀ i, ‖zs n i - t i‖ < δ :=
       fun δ hδ N => Filter.frequently_atTop.1 (hcon δ hδ) N
     have htD : t ∈ OpenUnitPolydisc a := by

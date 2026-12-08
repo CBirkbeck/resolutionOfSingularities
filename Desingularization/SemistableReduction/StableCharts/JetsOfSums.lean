@@ -27,7 +27,7 @@ theorem tailsMem_of_hasSum_of_coeff_eq_zero (R : Subalgebra k Ω) (hRS : ∀ x �
   rw [key]
   refine eval₂_scaled_div_pow_mem_of_coeff_eq_zero R hRS hz hz0 haj _ (coeff_sub_mem R _ _ (coeff_trunc_toPowerSeries_mem (A := A) R f hf _)
     (coeff_trunc_toPowerSeries_mem (A := A) R f hf _)) E fun m hm => ?_
-  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, PowerSeries.coeff_trunc, if_pos (by omega), if_pos hm,
+  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, PowerSeries.coeff_trunc, ite_eq_left (by omega), ite_eq_left hm,
     sub_self]
 
 end JetApproximation

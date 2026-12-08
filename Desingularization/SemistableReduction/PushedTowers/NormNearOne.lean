@@ -70,7 +70,7 @@ theorem norm_sub_lt_norm_of_inUnitBall_isMonomial {L : IntermediateField k Ω} (
   have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
   have hE1 : ‖(e : Ω)‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h
     rw [h, norm_zero] at hE1

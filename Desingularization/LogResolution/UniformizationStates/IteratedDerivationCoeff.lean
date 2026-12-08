@@ -11,15 +11,15 @@ lemma coeff_single_X_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnal
     coeff (Finsupp.single b 1) ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * y) = if b = a then constantCoeff y else 0 := by
   rw [show (X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = X a ^ 1 by rw [pow_one], X_pow_eq, coeff_monomial_mul, one_mul]
   by_cases h : b = a
-  · subst h; rw [if_pos le_rfl, if_pos rfl, tsub_self, coeff_zero_eq_constantCoeff_apply]
-  · rw [if_neg h, if_neg]
+  · subst h; rw [ite_eq_left le_rfl, ite_eq_left rfl, tsub_self, coeff_zero_eq_constantCoeff_apply]
+  · rw [ite_eq_right h, ite_eq_right]
     intro hle
     have := hle a
     simp [Finsupp.single_apply, Ne.symm h] at this
 
 lemma coeff_single_X_sq_mul (a b : Fin j) (y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     coeff (Finsupp.single b 1) ((X a : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ^ 2 * y) = 0 := by
-  rw [X_pow_eq, coeff_monomial_mul, if_neg]
+  rw [X_pow_eq, coeff_monomial_mul, ite_eq_right]
   intro hle
   have := hle a
   simp only [Finsupp.single_eq_same, Finsupp.single_apply] at this

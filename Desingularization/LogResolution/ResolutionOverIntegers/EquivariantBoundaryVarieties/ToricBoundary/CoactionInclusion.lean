@@ -24,7 +24,7 @@ theorem eq_zero_of_sum_eq_zero_of_mem_piece {ι : Type*} (s : Finset ι) (deg : 
     rw [Finset.sum_eq_single ⟨i0, hi0⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro e
       apply hb
       exact Subtype.ext (hinj b.2 hi0 e)

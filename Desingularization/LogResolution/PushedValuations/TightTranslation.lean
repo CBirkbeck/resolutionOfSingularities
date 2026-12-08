@@ -74,8 +74,8 @@ theorem ringConditionsOfTightTranslation_of_flowExtends (hFormalFlowExtends : Fl
   · rw [hcoe]; exact (hCz.1.pow e).mul hcoM
   · rw [hcoe]
     have h1 : ‖z ^ e * A.coeff e f‖₊ = ‖(f : Ω)‖₊ := by
-      rw [nnnorm_mul, nnnorm_pow, hz, mul_comm]; exact hfe
-    rw [← coe_nnnorm, ← coe_nnnorm, h1]
+      rw [nnNorm_mul, nnNorm_pow, hz, mul_comm]; exact hfe
+    rw [← coe_nnNorm, ← coe_nnNorm, h1]
     rfl
 
 end PushedRefinement

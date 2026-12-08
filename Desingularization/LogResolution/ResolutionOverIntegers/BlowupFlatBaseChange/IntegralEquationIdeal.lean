@@ -24,17 +24,17 @@ theorem integralEquationIdeal_mul_ideal_le_succ (I : Ideal R) (h : R) (n : ℕ) 
   obtain ⟨c, hc, rfl⟩ := hx
   refine ⟨fun j => if j < n then c j * y else 0, fun j hj => ?_, ?_⟩
   · by_cases h' : j < n
-    · simp only [if_pos h']
+    · simp only [ite_eq_left h']
       have : n + 1 - j = (n - j) + 1 := by omega
       rw [this, pow_succ]
       exact Ideal.mul_mem_mul (hc j h') hy
-    · simp only [if_neg h']
+    · simp only [ite_eq_right h']
       exact Ideal.zero_mem _
   · rw [Finset.sum_range_succ]
     beta_reduce
-    rw [if_neg (lt_irrefl n), zero_mul, add_zero, Finset.sum_mul]
+    rw [ite_eq_right (lt_irrefl n), zero_mul, add_zero, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j hj => ?_
-    rw [if_pos (Finset.mem_range.mp hj)]
+    rw [ite_eq_left (Finset.mem_range.mp hj)]
     ring
 
 theorem integralEquationIdeal_mul_span_le_succ (I : Ideal R) (h : R) (n : ℕ) :
@@ -44,17 +44,17 @@ theorem integralEquationIdeal_mul_span_le_succ (I : Ideal R) (h : R) (n : ℕ) :
   obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hy
   refine ⟨fun j => if j = 0 then 0 else c (j - 1) * s, fun j hj => ?_, ?_⟩
   · by_cases h' : j = 0
-    · simp only [if_pos h']
+    · simp only [ite_eq_left h']
       exact Ideal.zero_mem _
-    · simp only [if_neg h']
+    · simp only [ite_eq_right h']
       have : n + 1 - j = n - (j - 1) := by omega
       rw [this]
       exact Ideal.mul_mem_right _ _ (hc (j - 1) (by omega))
   · rw [Finset.sum_range_succ']
     beta_reduce
-    rw [if_pos rfl, zero_mul, add_zero, Finset.sum_mul]
+    rw [ite_eq_left rfl, zero_mul, add_zero, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [if_neg (Nat.succ_ne_zero j), Nat.add_sub_cancel, pow_succ]
+    rw [ite_eq_right (Nat.succ_ne_zero j), Nat.add_sub_cancel, pow_succ]
     ring
 
 theorem mul_sup_span_pow_le_integralEquationIdeal (I : Ideal R) (h : R) (d : ℕ) :

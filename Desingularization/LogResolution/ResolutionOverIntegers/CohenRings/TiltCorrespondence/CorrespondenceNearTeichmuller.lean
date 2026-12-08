@@ -124,9 +124,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rw [hdV]
       intro i
       by_cases hi' : i ∈ C.xs
-      · rw [hden, if_pos hi', hjt]
+      · rw [hden, ite_eq_left hi', hjt]
         exact div_le_of_le_mul₀ (by positivity) (by positivity) (hi i hi')
-      · rw [hden, if_neg hi', div_one, hjt]
+      · rw [hden, ite_eq_right hi', div_one, hjt]
         exact (hle _ _).2 (hii _)
   · rintro ⟨⟨ϖ', hϖ', hSC⟩, hd⟩
     rw [hdV] at hd
@@ -136,16 +136,16 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       have := hd i
       rw [hjt] at this
       by_cases hi : i ∈ C.xs
-      · rw [hden, if_pos hi] at this ⊢
+      · rw [hden, ite_eq_left hi] at this ⊢
         exact (div_le_iff₀ (pos_iff_ne_zero.2 (fun h => hτne i hi (V.eq_zero _ h)))).1 this
-      · rw [hden, if_neg hi, div_one] at this
-        rw [hden, if_neg hi, mul_one]
+      · rw [hden, ite_eq_right hi, div_one] at this
+        rw [hden, ite_eq_right hi, mul_one]
         exact this
     have hxs : ∀ i ∈ C.xs, untiltNorm V ξ (j (C.coord i) - WittVector.teichmuller p (τ (C.coord i))) ≤
         V.v ϖ * V.v (τ (C.coord i)) := by
       intro i hi
       have := hnum i
-      rwa [hden, if_pos hi] at this
+      rwa [hden, ite_eq_left hi] at this
     have hcoord : ∀ i, j (C.coord i) - WittVector.teichmuller p (τ (C.coord i)) ∈ I := fun i =>
       (hle _ _).1 ((hnum i).trans (mul_le_of_le_one_right (by positivity) (h1 _)))
     have hq : ∀ i, Ideal.Quotient.mk I (j (C.coord i)) =

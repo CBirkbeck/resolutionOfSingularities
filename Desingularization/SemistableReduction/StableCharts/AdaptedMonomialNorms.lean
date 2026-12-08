@@ -17,7 +17,7 @@ theorem mem_localRing_of_isAdaptedMonomial {K : IntermediateField k Ω} {C : Mon
     ψ ∈ C.R := h.2.1 h1
 
 theorem nnnorm_div_le_one_of_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x / y‖₊ ≤ 1 := by
-  rw [nnnorm_div]
+  rw [nnNorm_div]
   exact div_le_one_of_le₀ h.le zero_le
 
 theorem mem_chartSubring {K : IntermediateField k Ω} {C : MonomialChart (normValuation Ω) K} {ν : K} (h : (ν : Ω) ∈ C.R) : ν ∈ chartSubring C := h

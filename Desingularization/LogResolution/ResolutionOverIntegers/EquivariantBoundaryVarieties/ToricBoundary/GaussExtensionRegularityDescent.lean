@@ -56,7 +56,7 @@ theorem exists_nonUnitsIn_eq_spanIn_of_gaussPoint (R : Subalgebra k K) [IsLocalR
     · exact (z _).2
     · exact zero_mem _
   have hzy : ∀ i : Fin d, ((z i : R) : K) = y' ⟨i, lt_of_lt_of_le i.2 hdc⟩ := fun i => by
-    simp only [y', dif_pos i.2]
+    simp only [y', dite_eq_left i.2]
   have hmeq : maximalIdeal R = I ⊔ Ideal.span (Set.range z) :=
     le_antisymm hmz (sup_le (IsLocalRing.le_maximalIdeal hI)
       (Ideal.span_le.2 (by rintro _ ⟨i, rfl⟩; exact hz i)))
@@ -86,10 +86,10 @@ theorem exists_nonUnitsIn_eq_spanIn_of_gaussPoint (R : Subalgebra k K) [IsLocalR
         exact Ideal.eq_top_of_isUnit_mem _ h1 ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_iff_isUnit _).1 hu)
       · rintro _ ⟨i, rfl⟩
         by_cases h : (i : ℕ) < d
-        · have e : y' i = ((z ⟨i, h⟩ : R) : K) := by simp only [y', dif_pos h]
+        · have e : y' i = ((z ⟨i, h⟩ : R) : K) := by simp only [y', dite_eq_left h]
           rw [e]
           exact ⟨(z _).2, fun hu => (IsLocalRing.mem_maximalIdeal _).1 (hz _) ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalAffineChart.isUnitIn_iff_isUnit _).1 hu)⟩
-        · have e : y' i = 0 := by simp only [y', dif_neg h]
+        · have e : y' i = 0 := by simp only [y', dite_eq_right h]
           rw [e]
           exact ⟨zero_mem _, fun hu => hu.2.1 rfl⟩
   · apply le_antisymm

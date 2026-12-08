@@ -56,7 +56,7 @@ theorem exists_sum_monomialOrZero_eq_sum_erase (hyp : FlatToricBoundaryHypothese
       _ = monomialOrZero k Q (LocalizationQuotient z FF) q' * h q' := by rw [hw, mul_one]
   rw [← Finset.add_sum_erase T0 _ hq']
   simp only [mul_add, Finset.sum_add_distrib, mul_ite, mul_zero]
-  rw [Finset.sum_ite_eq' (T0.erase q') q, if_pos hqe, hkey, add_comm]
+  rw [Finset.sum_ite_eq' (T0.erase q') q, ite_eq_left hqe, hkey, add_comm]
 
 theorem exists_isAntichainModFace_sum_monomialOrZero_eq (hyp : FlatToricBoundaryHypotheses k Q p S z FF) : ∀ (n : ℕ) (T0 : Finset (Fin r → ℤ)), T0.card = n →
     (∀ q ∈ T0, q ∈ Q) → ∀ h : (Fin r → ℤ) → LocalizationQuotient z FF, ∃ T' ⊆ T0, IsAntichainModFace Q (unitFace k Q S z) T' ∧

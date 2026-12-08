@@ -19,7 +19,7 @@ structure IsApproxLocalizationDatum (N K' : Subfield P) (C : Subring P) (φ₁ :
 lemma isRestrictedSeriesLE_extendToLocalization_sub_of_isFracApprox (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y x : P} {e : ℕ} (ha : IsFracApprox C f E y x e) (hy : ‖y‖ ≤ 1) :
     IsRestrictedSeriesLE N E (extendToLocalization C φ₁ f E y - φ₁ x * (φ₁ f)⁻¹ ^ e) := by
   have hex : ∃ x e, IsFracApprox C f E y x e := ⟨x, e, ha⟩
-  rw [extendToLocalization, dif_pos hex]
+  rw [extendToLocalization, dite_eq_left hex]
   exact isRestrictedSeriesLE_sub_of_isFracApprox h.ph h.fC h.f1 h.G h.hE h.hE1.le hex.choose_spec.choose_spec ha hy
 
 lemma exists_isFracApprox (h : IsApproxLocalizationDatum N K' C φ₁ ε f E) {y : P}

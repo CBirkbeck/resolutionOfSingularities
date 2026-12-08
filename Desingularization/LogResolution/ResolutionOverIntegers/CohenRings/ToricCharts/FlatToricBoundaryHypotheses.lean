@@ -32,7 +32,7 @@ theorem monomialIdeal_map_algebraMap {k : Type w} [CommRing k] (T1 T2 : Type w) 
   rw [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomialIdeal, Ideal.map_span]
   congr 1
   ext t
-  simp only [Set.mem_image, Set.mem_setOf_eq]
+  simp only [Set.mem_image, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
     exact ⟨q, hq, by simp [Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.monomial, ← IsScalarTower.algebraMap_apply]⟩
@@ -94,7 +94,7 @@ theorem isDomain_localization_quotient_faceComplementIdeal (hE : RegularOfFlatFo
     rw [h0, Ideal.span_singleton_eq_bot.mpr rfl, bot_sup_eq]
     congr 1
     ext t
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨_, ⟨q, hq, rfl⟩, rfl⟩
       exact ⟨_, ⟨q, hq, rfl⟩, by rw [monomial_eq_character T q]; exact (hc.1 q).symm⟩
@@ -139,7 +139,7 @@ theorem isDomain_localization_quotient_faceComplementIdeal (hE : RegularOfFlatFo
     have hmQ : (m : Fin r → ℤ) ∈ Q := hF.1 m.2
     have he : MvPolynomial.C (AddMonoidAlgebra.single m 1) =
         e (Ideal.Quotient.mk IM (MvPolynomial.C (AddMonoidAlgebra.single ⟨m, hmQ⟩ 1))) := by
-      rw [quotientFaceEquiv_mk, facePolyProjection, MvPolynomial.map_C, faceProjection_single, dif_pos m.2, map_one]
+      rw [quotientFaceEquiv_mk, facePolyProjection, MvPolynomial.map_C, faceProjection_single, dite_eq_left m.2, map_one]
     rw [he, Ideal.mem_map_of_equiv] at hm
     obtain ⟨y, hy, hye⟩ := hm
     rw [e.injective hye] at hy

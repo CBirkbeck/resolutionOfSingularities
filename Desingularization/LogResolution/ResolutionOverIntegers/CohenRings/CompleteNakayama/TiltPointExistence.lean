@@ -24,10 +24,10 @@ theorem exists_tiltPoint_liesOver_of_localizationAt (V : PerfectCompleteValuatio
   refine ⟨⟨w.R, toFractionRingHom V w b τ hτ hrep hb, toFractionRingHom_eq_zero_iff V w b τ hτ hrep hb⟩, rfl, fun f => ?_⟩
   by_cases h : f ∈ w.R
   · simp only [TiltPoint.seminorm]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact (fractionNorm_toFractionRingHom V w b τ hτ hrep hb ⟨f, h⟩).symm
   · simp only [TiltPoint.seminorm]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact w.junk f h
 
 end TiltIntegralClosureOfNormBound

@@ -48,7 +48,7 @@ theorem coeff_mem_of_coeff_mul_mem_of_coeff_notMem {N : ℕ} (m I : Ideal R) (hm
   let o : MonomialOrder (Fin N) := MonomialOrder.lex
   have hne : map q Hu ≠ 0 := fun e => by
     have := congrArg (coeff d₀) e
-    rw [coeff_map, hu, if_pos h0, MvPolynomial.coeff_zero_apply] at this
+    rw [coeff_map, hu, ite_eq_left h0, MvPolynomial.coeff_zero_apply] at this
     exact ((hm _ h0).map q).ne_zero this
   have hlc : IsUnit (o.leadingCoeff (map q Hu)) := by
     have h4 := MonomialOrder.leadingCoeff_ne_zero_iff (m := o) |>.2 hne

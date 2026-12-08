@@ -127,7 +127,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm idealNorm
   congr 1
   ext t
-  simp only [Set.mem_setOf_eq, isCenter_iff_isCenteredAt_of_liesOver V h, h.2]
+  simp only [Set.mem_ofPred_eq, isCenter_iff_isCenteredAt_of_liesOver V h, h.2]
 
 end
 

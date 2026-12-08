@@ -48,8 +48,8 @@ lemma mapDomain_restrictBase_add_mapDomain_restrictFiber (hj : j ≤ n) (I : Fin
   ext x
   rw [Finsupp.add_apply, mapDomain_castLE_apply, mapDomain_subtypeVal_apply]
   by_cases h : (x : ℕ) < j
-  · rw [dif_pos h, dif_neg (by omega), add_zero, restrictBase_apply]; rfl
-  · rw [dif_neg h, dif_pos (by omega), zero_add, restrictFiber_apply]
+  · rw [dite_eq_left h, dite_eq_right (by omega), add_zero, restrictBase_apply]; rfl
+  · rw [dite_eq_right h, dite_eq_left (by omega), zero_add, restrictFiber_apply]
 
 lemma mapDomain_castLE_restrictBase_of_isSupportedBelow (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : IsSupportedBelow j I) :
     Finsupp.mapDomain (Fin.castLE hj) (restrictBase hj I) = I := by
@@ -95,21 +95,21 @@ lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnaly
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictBase hj I)]
-    · rw [if_pos (mapDomain_castLE_restrictBase_of_isSupportedBelow hj hI)]
+    · rw [ite_eq_left (mapDomain_castLE_restrictBase_of_isSupportedBelow hj hI)]
     · intro d hd
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hd
       rw [← h, restrictBase_mapDomain_castLE]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact hI (isSupportedBelow_mapDomain_castLE hj d)
 
 lemma coeff_mapDomain_castLE_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (extendVars hj f) = coeff d f := by
-  rw [coeff_extendVars, if_pos (isSupportedBelow_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
+  rw [coeff_extendVars, ite_eq_left (isSupportedBelow_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
 
 noncomputable def includeVarsAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 

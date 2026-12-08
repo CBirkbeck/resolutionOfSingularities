@@ -32,7 +32,7 @@ theorem mem_span_weightGenerators (i : K →ₐ[k] K') (μ : K') (hμ : μ ≠ 0
     have := congrArg (fun x : K[T;T⁻¹] => x.coeff l) heq
     simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, AddMonoidAlgebra.coeff_single,
       Finsupp.single_apply] at this
-    rw [this, if_pos trivial]
+    rw [this, ite_eq_left trivial]
   have hval : i F * μ ^ l = ∑ α ∈ p.support,
       if w α = l then algebraMap k K' (p.coeff α) * ∏ t, h t ^ α t else 0 := by
     rw [hF, map_sum, Finset.sum_mul]

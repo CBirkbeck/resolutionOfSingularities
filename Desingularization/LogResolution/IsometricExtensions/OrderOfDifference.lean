@@ -64,7 +64,7 @@ lemma coeff_comp_eq_sum_degree_le (h0 : ∀ m, constantCoeff (ε m) = 0) (H : De
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
   apply tsum_eq_sum
   intro I hI
-  rw [Set.Finite.mem_toFinset, Set.mem_setOf_eq, not_le] at hI
+  rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_le] at hI
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I J hI, mul_zero]
 
 lemma exists_eq_single_of_degree_eq_one {I : Fin j →₀ ℕ} (h : I.degree = 1) : ∃ b, I = Finsupp.single b 1 := by

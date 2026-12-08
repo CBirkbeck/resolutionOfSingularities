@@ -25,11 +25,11 @@ theorem exists_ringHom_v_eq_one_of_finiteType {κ : Type u} [Field κ] [CharP κ
         by_cases hx : f x = 0 <;> by_cases hy : f y = 0 <;> simp [hx, hy]
         split_ifs <;> simp⟩ (fun g => by split_ifs <;> simp)
   have hker : RingHom.ker f.toRingHom ≤ RingHom.ker φ := fun g hg =>
-    V.eq_zero _ (by rw [← hφ g, if_pos (show f g = 0 from hg)])
+    V.eq_zero _ (by rw [← hφ g, ite_eq_left (show f g = 0 from hg)])
   refine ⟨f.toRingHom.liftOfSurjective hf ⟨φ, hker⟩, fun y hy => ?_⟩
   obtain ⟨g, rfl⟩ := hf y
   rw [show (f.toRingHom.liftOfSurjective hf ⟨φ, hker⟩) (f g) = φ g from
-    RingHom.liftOfSurjective_comp_apply _ _ _ g, ← hφ g, if_neg hy]
+    RingHom.liftOfSurjective_comp_apply _ _ _ g, ← hφ g, ite_eq_right hy]
 
 variable {n nB r' : ℕ} {S : Type u} [CommRing S] (Ch : StrictLogChart p n S) (τL : LocalTranslation p Ch r' nB)
 
@@ -77,10 +77,10 @@ theorem exists_ringHom_map_coordinate_eq_pseudouniformizer {κ : Type u} [Field 
     (fun k => by
       by_cases h : k = i
       · subst h
-        rw [if_pos rfl, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)]
+        rw [ite_eq_left rfl, Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)]
         show 0 = Ideal.Quotient.mk _ (ψ (Ideal.Quotient.mk q _))
         rw [Ideal.Quotient.eq_zero_iff_mem.2 hti, map_zero, map_zero]
-      · rw [if_neg h]; rfl)
+      · rw [ite_eq_right h]; rfl)
   let φP : modPPolyRing p n r' nB S →+* O := eval₂Hom fS fun v => ψP (X v)
   have hcong : (Ideal.Quotient.mk (Ideal.span {ϖ})).comp φP = (Ideal.Quotient.mk _).comp ψP :=
     MvPolynomial.ringHom_ext (fun a => by
@@ -90,10 +90,10 @@ theorem exists_ringHom_map_coordinate_eq_pseudouniformizer {κ : Type u} [Field 
     have h1 : V.v (ψP y) = 1 := hψ _ fun h => hy (Ideal.Quotient.eq_zero_iff_mem.1 h)
     rw [show φP y = ψP y + c * ϖ by rw [hc]; ring, V.v.map_add_eq_of_lt_left, h1]
     rw [h1, map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le (V.le_one c)) hϖ1
-  have hM : ∀ m : unitPreimageSubmonoid Ch τL, (m : modPPolyRing p n r' nB S) ∉ q := fun m hm => hpr.not_unit
+  have hM : ∀ m : unitPreimageSubmonoid Ch τL, (m : modPPolyRing p n r' nB S) ∉ q := fun m hm => hpr.not_isUnit
     (isUnit_of_dvd_unit (Ideal.mem_span_singleton.1 hm) (IsLocalization.map_units (localizedRing Ch τL) m))
   refine ⟨IsLocalization.lift (M := unitPreimageSubmonoid Ch τL) fun m => isUnit_of_v_eq_one (hv _ (hM m)), ϖ, hϖ0, hϖ1, ?_, fun c hc => ?_⟩
-  · rw [coordinate, IsLocalization.lift_eq]; simp only [φP, eval₂Hom_C]; rw [hft', if_pos rfl]
+  · rw [coordinate, IsLocalization.lift_eq]; simp only [φP, eval₂Hom_C]; rw [hft', ite_eq_left rfl]
   · obtain ⟨⟨y, m⟩, h⟩ := IsLocalization.surj (unitPreimageSubmonoid Ch τL) c
     have hy : y ∉ q := fun hy => by
       have : coordinate Ch τL i ∣ c * algebraMap _ _ (m : modPPolyRing p n r' nB S) := h ▸ Ideal.mem_span_singleton.1 hy
@@ -119,7 +119,7 @@ theorem boundaryMonomial_dvd_of_forall_mem_span {κ : Type u} [Field κ] [CharP 
     refine ⟨_, hf.emultiplicity_eq_multiplicity, ?_⟩
     conv_lhs => rw [hy, map_mul, map_mul, hu y hn, mul_one, map_pow, map_pow, hx]
   by_cases hd : d = 0
-  · rw [hd, emultiplicity_zero]; exact le_top
+  · rw [hd, emultiplicity_zero_right]; exact le_top
   obtain ⟨a, ha, hva⟩ := val _ (boundaryMonomial_ne_zero Ch τL)
   obtain ⟨b, hb, hvb⟩ := val d hd
   have hv0 : 0 < V.v ϖ := pos_iff_ne_zero.2 fun h' => h0 (V.eq_zero _ h')

@@ -31,7 +31,7 @@ lemma hasBoundedCoeffs_powerDecompComponent (rt : P → P) (q : ℕ) (hq : 0 < q
   set x := rt (coeff (exponentOfFin I + q • J) f)
   by_cases h1 : ‖x‖ ≤ 1
   · exact h1.trans (le_max_left _ _)
-  · push_neg at h1
+  · push Not at h1
     have : ‖x‖ ≤ ‖x‖ ^ q := by
       calc ‖x‖ = ‖x‖ ^ 1 := (pow_one _).symm
         _ ≤ ‖x‖ ^ q := pow_le_pow_right₀ h1.le hq

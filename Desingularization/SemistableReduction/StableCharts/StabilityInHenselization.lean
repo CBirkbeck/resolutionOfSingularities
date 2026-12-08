@@ -29,7 +29,7 @@ theorem eqOn_henselization_of_eqOn (g g' : Ω ≃ₐ[k] Ω) (hg : ∀ z, ‖g z�
     (F : IntermediateField k Ω) (hF : ∀ f ∈ F, g f = g' f) : ∀ z ∈ Desingularization.henselization (normValuation Ω) F, g z = g' z := by
   intro z hz
   by_contra hne
-  have hpos : 0 < ‖g z - g' z‖₊ := by rw [nnnorm_pos]; exact sub_ne_zero.mpr hne
+  have hpos : 0 < ‖g z - g' z‖₊ := by rw [nnNorm_pos]; exact sub_ne_zero.mpr hne
   obtain ⟨c, hc, hlt⟩ := hz.2 _ hpos
   have e1 : g z - g' z = g (z - c) - g' (z - c) := by rw [map_sub, map_sub, hF c hc]; ring
   have hle : ‖g z - g' z‖ ≤ max ‖g (z - c)‖ ‖g' (z - c)‖ := by

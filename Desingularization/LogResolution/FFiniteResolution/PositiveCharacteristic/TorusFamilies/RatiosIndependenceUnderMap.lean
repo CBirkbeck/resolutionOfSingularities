@@ -79,7 +79,7 @@ theorem ratiosAlgIndependentAppendVariables : RatiosAlgIndependentAppendVariable
       · exact hqz _
       · exact z.zero_mem
     have hgu : IsUnitIn z ((polynomialOnBox D g).coeff (leftExponent ν₁)) := by
-      rw [coeff_polynomialOnBox, dif_pos hαbox]
+      rw [coeff_polynomialOnBox, dite_eq_left hαbox]
       simp only [hg, hγ, finAppendExponent_leftExponent_rightExponent]
       exact hν₁U.2
     obtain ⟨d, hd⟩ := hR.2 D (polynomialOnBox D g) hgz ⟨leftExponent ν₁, hgu⟩ (degreeOf_polynomialOnBox_le g)

@@ -49,7 +49,7 @@ namespace NormalizedParameterBounds
 theorem norm_le_one_of_isGaussTuple (hga : IsGaussTuple (normValuation Ω) K.val a 1) (i : Fin N) : ‖a i‖ ≤ 1 := by
   have h : normValuation Ω (a i) = 1 := by simpa using hga.1 i
   change ‖a i‖₊ = 1 at h
-  have : ‖a i‖ = 1 := by rw [← coe_nnnorm, h]; rfl
+  have : ‖a i‖ = 1 := by rw [← coe_nnNorm, h]; rfl
   exact this.le
 
 theorem norm_le_one_of_mem_productChartRing (hB : LargeField k Ω) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (X : ChartTowerData p K a FF ℓA) :
@@ -74,14 +74,14 @@ theorem norm_le_one_of_mem_localHenselization (hB : LargeField k Ω) (hga : IsGa
   exact this.trans (max_le hlt'.le h1')
 
 theorem norm_normalizedParameter (Y : PushedEmbedding X) (j : Fin X.e) : ‖normalizedParameter Y j‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
-  rw [← coe_nnnorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
+  rw [← coe_nnNorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
 
 theorem one_le_inv_parameterNorm (Y : PushedEmbedding X) : (1 : ℝ) ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := by
   have : (1 : ℝ≥0) ≤ Y.ru⁻¹ := (one_le_inv₀ Y.ru_pos).2 Y.ru_lt.le
   exact_mod_cast this
 
 theorem nnnorm_le_inv_parameterNorm_of_norm_le (Y : PushedEmbedding X) {z : Ω} (h : ‖z‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ)) : ‖z‖₊ ≤ Y.ru⁻¹ := by
-  rw [← NNReal.coe_le_coe, coe_nnnorm]; exact h
+  rw [← NNReal.coe_le_coe, coe_nnNorm]; exact h
 
 end NormalizedParameterBounds
 end

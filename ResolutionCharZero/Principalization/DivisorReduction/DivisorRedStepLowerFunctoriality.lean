@@ -43,14 +43,14 @@ private theorem take_eraseIdx_append {α : Type*} (A : List α) (e : α) (j n : 
     List.take n ((A ++ [e]).eraseIdx j) = A.eraseIdx j := by
   subst hn
   have hlen : (A.eraseIdx j).length = A.length - 1 := by
-    rw [List.length_eraseIdx, if_pos hj]
+    rw [List.length_eraseIdx, ite_eq_left hj]
   rw [List.eraseIdx_append_of_lt_length hj, ← hlen, List.take_left]
 
 private theorem take_eraseIdx_self {α : Type*} (A : List α) (j n : ℕ) (hj : j < A.length)
     (hn : n = A.length - 1) : List.take n (A.eraseIdx j) = A.eraseIdx j := by
   subst hn
   refine List.take_of_length_le ?_
-  rw [List.length_eraseIdx, if_pos hj]
+  rw [List.length_eraseIdx, ite_eq_left hj]
 
 private theorem top_pow_idealSheaf {Y : Scheme.{u}} (m : ℕ) :
     (⊤ : Y.IdealSheafData) ^ m = ⊤ := by

@@ -80,7 +80,7 @@ theorem isGaussTupleRadiusOne_of_frobenius_relation {p : ℕ} [hp : Fact p.Prime
   have hRe1 : (expand (p ^ D) R).coeff ((p ^ D) • d₁) = R.coeff d₁ := by
     rw [coeff_expand_eq_sum, Finset.sum_eq_single d₁]
     · simp
-    · intro b _ hb; rw [if_neg]; intro h; exact hb (eq_of_smul_eq_smul hq0.ne' h)
+    · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (eq_of_smul_eq_smul hq0.ne' h)
     · intro h; rw [notMem_support_iff.1 h]; simp
   have hG1 := hG _ hReS ((p ^ D) • d₁)
   rw [hRe1, e3, e2] at hG1

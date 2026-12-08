@@ -110,8 +110,8 @@ private theorem prod_comap_ι_transformedBoundary {X X' : Scheme.{u}} (π : X' �
   · refine Finset.prod_congr rfl ?_
     intro j _
     rw [hg1 j]
-    exact congrArg (fun t : ℕ => ((Desingularization.Blowup.strictTransform π Z (L.get j)).comap W.ι) ^ t) (dif_pos j.isLt)
-  · rw [hg2, dif_neg (by simp : ¬ ((Fin.last L.length : Fin (L.length + 1)) : ℕ) < L.length)]
+    exact congrArg (fun t : ℕ => ((Desingularization.Blowup.strictTransform π Z (L.get j)).comap W.ι) ^ t) (dite_eq_left j.isLt)
+  · rw [hg2, dite_eq_right (by simp : ¬ ((Fin.last L.length : Fin (L.length + 1)) : ℕ) < L.length)]
 
 private theorem isMonomialNear_transformedBoundary_of_controlled (hGeom : MonomialGeomInputs.{u})
     {T : MarkedTriple.{u}} (hT : MonomialStep.IsLocallyMonomialTriple T)

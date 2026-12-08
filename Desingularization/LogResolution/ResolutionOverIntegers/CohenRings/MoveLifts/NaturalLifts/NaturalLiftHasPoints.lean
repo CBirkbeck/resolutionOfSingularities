@@ -203,7 +203,7 @@ theorem hasPointLifts {p : ℕ} [hp : Fact p.Prime] {O : Type u} [CommRing O] [C
       hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
     rw [hmt i, hW]
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   have hD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V nB SB CB (J.comp G.ψ) τB hlift
   obtain ⟨v₀, hv₀, hFF⟩ := G.exists_isUnit_baseMap_eq_mul

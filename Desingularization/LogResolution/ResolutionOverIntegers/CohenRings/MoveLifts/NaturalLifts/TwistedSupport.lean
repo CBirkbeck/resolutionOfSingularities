@@ -24,7 +24,7 @@ theorem exists_decompose_notMem (q : Ideal A) {b : A} (hb : b ∉ q) :
   letI := gradedRing G A hA
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   apply hb
   rw [← DirectSum.sum_support_decompose (gradingPiece G A) b]
   exact Ideal.sum_mem _ fun w _ => h w

@@ -62,7 +62,7 @@ theorem supNorm_le_supNorm_sum_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
   set Gd : MvPolynomial (Fin m) E.Q := ∑ J ∈ s, MvPolynomial.monomial J (d J) with hGd
   have hGd0 : MvPolynomial.coeff I₀ Gd = d I₀ := by
     simp only [hGd, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-      if_pos hI₀]
+      ite_eq_left hI₀]
   have hind' := norm_coeff_le_supNorm_aeval_map ι hι y (fun l => isRestricted_of_mem_span_expansion T (hyS l)) hyI hind Gd I₀
   rw [hGd0, hd, hgsn] at hind'
   have hGb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPolynomial.aeval yQ Gd) := hasBoundedCoeffs_aeval (fun l => hasBoundedCoeffs_of_isIntegralSeries (hyQI l)) Gd

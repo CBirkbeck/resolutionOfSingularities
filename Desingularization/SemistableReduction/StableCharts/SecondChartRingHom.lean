@@ -89,7 +89,7 @@ theorem norm_translationVariables (Y : PushedValuation X) (i : Fin X.e) : ‖Y.c
 
 theorem norm_secondChartRingHom_secondNormalizer_mul_le_one [CompleteSpace Ω] (Y : PushedValuation X) (i : Fin X.e) : ‖secondChartRingHom Y X.ν₂ * (Y.c i / Y.u)‖ ≤ 1 := by
   rw [norm_mul, norm_div, norm_secondChartRingHom_secondNormalizer, norm_translationVariables]
-  have hu : ‖Y.u‖ = Y.ru := by rw [← coe_nnnorm, nnnorm_parameter]
+  have hu : ‖Y.u‖ = Y.ru := by rw [← coe_nnNorm, nnnorm_parameter]
   rw [hu]
   have h1 := X.ν_le.1
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos

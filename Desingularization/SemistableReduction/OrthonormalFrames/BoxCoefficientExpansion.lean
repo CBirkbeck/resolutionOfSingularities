@@ -37,7 +37,7 @@ theorem exists_eq_sum_mul_pow_of_linearIndependent_boxCoeff [CharP K p] (vc : De
     simp only [Gm, Em, Matrix.of_apply, Matrix.mul_apply, Matrix.map_apply, hvg J, Finset.sum_apply,
       Pi.smul_apply, smul_eq_mul]
   have hGu : IsUnit Gm := by
-    rw [← Matrix.linearIndependent_rows_iff_isUnit, Fintype.linearIndependent_iff]
+    rw [← Matrix.linearIndependent_row_iff_isUnit, Fintype.linearIndependent_iff]
     intro Y hY
     have := hind Y hY
     exact fun J => congrFun this J

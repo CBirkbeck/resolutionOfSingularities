@@ -122,7 +122,7 @@ theorem exists_pow_mul_mem_nonUnitSpan_sq_sup_span (hB : SubalgebraSpectrumPrope
     · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
       refine ⟨i, hiO, hiR, Submodule.mem_sup_left (Submodule.mul_mem_mul ?_ hm.1)⟩
       exact (mem_nonUnitSpan hξl hOξ).2 ⟨hiO, hOξ hiO, hiξ⟩
-    · push_neg at hc
+    · push Not at hc
       have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
       have hLoc := (hB.spec_iff.1 hR).2
       obtain ⟨y, hcl, hMG⟩ := hloc R hR hRξ hRφ
@@ -175,7 +175,7 @@ theorem exists_pow_mem_spanIn_of_prod_mem_radical (hB : SubalgebraSpectrumProper
   by_cases hc : ∃ i ∈ O, ¬ Desingularization.LogRegularModels.IsUnitIn ξ i ∧ Desingularization.LogRegularModels.IsUnitIn R i
   · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
     exact ⟨i, Or.inr ⟨hiO, hOξ hiO, hiξ⟩, hiR⟩
-  · push_neg at hc
+  · push Not at hc
     have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
     have hLoc := (hB.spec_iff.1 hR).2
     obtain ⟨_, n, w, hw, hn⟩ := mem_radical_singleton.1 (hloc R hR hRξ hRφ)

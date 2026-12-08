@@ -65,7 +65,7 @@ theorem TeichmullerLimitData.cauchySeq_teichmullerApprox (J : TeichmullerLimitDa
     CauchySeq (fun N => σ (teichmullerApprox ℓ p u e N y)) := by
   refine cauchySeq_of_le_geometric ((c * (ϑ * c) ^ (p - 1) : ℝ≥0) : ℝ) ((ϑ * c * vH y : ℝ≥0) : ℝ)
     (by exact_mod_cast J.mul_pow_lt_one) fun N => ?_
-  rw [dist_eq_norm, norm_sub_rev, ← map_sub, ← coe_nnnorm]
+  rw [dist_eq_norm, norm_sub_rev, ← map_sub, ← coe_nnNorm]
   have := (J.hσ _).trans (J.T.teichmullerApprox_succ_sub_le N y)
   calc ((‖σ (teichmullerApprox ℓ p u e (N + 1) y - teichmullerApprox ℓ p u e N y)‖₊ : ℝ≥0) : ℝ)
       ≤ ((ϑ * c * (c * (ϑ * c) ^ (p - 1)) ^ N * vH y : ℝ≥0) : ℝ) := by exact_mod_cast this
@@ -86,7 +86,7 @@ theorem TeichmullerLimitData.teichmullerLift_eq_sum (J : TeichmullerLimitData �
 
 theorem TeichmullerLimitData.nnnorm_teichmullerLift_sub_le (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) :
     ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ ≤ ϑ * c * vH y :=
-  le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnnorm fun N => by
+  le_of_tendsto' ((J.tendsto_teichmullerLift y).sub_const _).nnNorm fun N => by
     rw [← map_sub]; exact (J.hσ _).trans (J.T.teichmullerApprox_sub_le N y)
 
 theorem TeichmullerLimitData.teichmullerApprox_zero (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (N : ℕ) : teichmullerApprox ℓ p u e N 0 = 0 := by
@@ -103,14 +103,14 @@ theorem TeichmullerLimitData.teichmullerLift_zero (J : TeichmullerLimitData ℓ 
 
 theorem TeichmullerLimitData.nnnorm_teichmullerLift (J : TeichmullerLimitData ℓ p u e π ν Nn vH ϑ c σ) (y : H) : ‖teichmullerLift ℓ p u e σ y‖₊ = vH y := by
   by_cases hy : y = 0
-  · rw [hy, J.teichmullerLift_zero, nnnorm_zero, map_zero]
+  · rw [hy, J.teichmullerLift_zero, nnNorm_zero, map_zero]
   have hpos : 0 < vH y := by rw [pos_iff_ne_zero]; exact (Valuation.ne_zero_iff _).2 hy
   have hlt : ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ < ‖σ (ℓ y)‖₊ := by
     rw [J.hσℓ]
     exact lt_of_le_of_lt (J.nnnorm_teichmullerLift_sub_le y) (by
       calc ϑ * c * vH y < 1 * vH y := mul_lt_mul_of_pos_right J.hϑc hpos
         _ = vH y := one_mul _)
-  have := IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm hlt.ne
+  have := IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm hlt.ne
   rw [sub_add_cancel, max_eq_right hlt.le, J.hσℓ] at this
   exact this
 

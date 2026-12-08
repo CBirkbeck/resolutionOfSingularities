@@ -12,13 +12,13 @@ def mapIdeal (κ : K ≃ₐ[k] K') (J : Desingularization.LogRegularModels.Ideal
 variable (κ : K ≃ₐ[k] K')
 
 theorem mapSubalgebra_mem_mapSpace_iff {W : Desingularization.LogRegularModels.Model k K} {R : Subalgebra k K} : mapSubalgebra κ R ∈ mapSpace κ W ↔ R ∈ W := by
-  unfold mapSpace; rw [Set.mem_setOf_eq, mapSubalgebra_symm_mapSubalgebra]
+  unfold mapSpace; rw [Set.mem_ofPred_eq, mapSubalgebra_symm_mapSubalgebra]
 
 theorem mapIdeal_mapSubalgebra (J : Desingularization.LogRegularModels.IdealSheaf k K) (R : Subalgebra k K) : mapIdeal κ J (mapSubalgebra κ R) = (κ : K → K') '' J R := by
   unfold mapIdeal; rw [mapSubalgebra_symm_mapSubalgebra]
 
 theorem mapSpace_symm_mapSpace (W : Desingularization.LogRegularModels.Model k K) : mapSpace κ.symm (mapSpace κ W) = W := by
-  ext R; unfold mapSpace; simp only [Set.mem_setOf_eq, AlgEquiv.symm_symm, mapSubalgebra_symm_mapSubalgebra]
+  ext R; unfold mapSpace; simp only [Set.mem_ofPred_eq, AlgEquiv.symm_symm, mapSubalgebra_symm_mapSubalgebra]
 
 theorem mapIdeal_symm_mapIdeal (J : Desingularization.LogRegularModels.IdealSheaf k K) : mapIdeal κ.symm (mapIdeal κ J) = J := by
   funext R; unfold mapIdeal; simp only [AlgEquiv.symm_symm, mapSubalgebra_symm_mapSubalgebra]; exact image_symm_image κ _
@@ -66,7 +66,7 @@ theorem mapIdeal_pullback (W : Desingularization.LogRegularModels.Model k K) (J 
   rw [mapIdeal, image_spanIn, mapSubalgebra_mapSubalgebra_symm]
   congr 1
   ext y
-  simp only [mem_image_iff_symm_mem, Set.mem_setOf_eq]
+  simp only [mem_image_iff_symm_mem, Set.mem_ofPred_eq]
   constructor
   · rintro ⟨R, hR, hd, hf⟩
     refine ⟨mapSubalgebra κ R, (mapSubalgebra_mem_mapSpace_iff κ).2 hR, ?_, by rw [mapIdeal_mapSubalgebra]; exact (mem_image_iff_symm_mem κ).2 hf⟩

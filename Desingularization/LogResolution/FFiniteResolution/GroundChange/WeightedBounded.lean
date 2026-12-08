@@ -136,7 +136,7 @@ lemma isWeightedRestricted_of_support_subset_finite {f : MvPowerSeries (Fin m �
 lemma isWeightedRestricted_C (c : E) : IsWeightedRestricted R ε (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {0} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_C] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_C] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_zero : IsWeightedRestricted R ε (0 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by simpa using isWeightedRestricted_C (R := R) (ε := ε) (0 : E)
 
@@ -145,12 +145,12 @@ lemma isWeightedRestricted_one : IsWeightedRestricted R ε (1 : MvPowerSeries (F
 lemma isWeightedRestricted_X (v : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X v : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {Finsupp.single v 1} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_X] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_X] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_monomial (d : Fin m ⊕ Fin M1 →₀ ℕ) (c : E) : IsWeightedRestricted R ε (MvPowerSeries.monomial d c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_support_subset_finite {d} (Set.finite_singleton _) fun I hI => ?_
-  rw [coeff_monomial] at hI; by_contra h; exact hI (if_neg h)
+  rw [coeff_monomial] at hI; by_contra h; exact hI (ite_eq_right h)
 
 lemma isWeightedRestricted_add [IsUltrametricDist E] {f g : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : IsWeightedRestricted R ε f) (hg : IsWeightedRestricted R ε g) :
     IsWeightedRestricted R ε (f + g) := by
@@ -414,7 +414,7 @@ lemma sum_matrix_mul_frameLinearForms (l : Fin F.m) : ∑ l', C (F.M l l') * fra
   simp only [← Finset.sum_mul, ← map_sum, ← Matrix.mul_apply, matrix_mul_inv, Matrix.one_apply]
   rw [Finset.sum_eq_single l]
   · simp
-  · intro b _ hb; rw [if_neg (Ne.symm hb), map_zero, zero_mul]
+  · intro b _ hb; rw [ite_eq_right (Ne.symm hb), map_zero, zero_mul]
   · simp
 
 end
@@ -574,7 +574,7 @@ lemma eq_sum_pBasisCoeffSeries_pow (hu : Desingularization.NonarchimedeanAnalysi
       omega
     conv_lhs => rw [eq_sum_mul_pBasisCoords_pow hu (coeff n G)]
     refine Finset.sum_congr rfl fun I0 _ => ?_
-    rw [if_pos hle, hsub, ← map_frobenius_expand p hp0 (f := pBasisCoeffSeries hu G I0 (modMultiIndex n)), coeff_map,
+    rw [ite_eq_left hle, hsub, ← map_frobenius_expand p hp0 (f := pBasisCoeffSeries hu G I0 (modMultiIndex n)), coeff_map,
       coeff_expand_smul, coeff_pBasisCoeffSeries, digitAddPMul_modMultiIndex_divMultiIndex, frobenius_def]
   · intro S _ hS
     apply Finset.sum_eq_zero

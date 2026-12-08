@@ -119,7 +119,7 @@ theorem isAlmostInvariantInUnitBall_of_mem_centerLocalization [CompleteSpace Ω]
     fin_cases i
     exact isAlmostInvariantInUnitBall_gaussVariable Y
   have h1' : ‖h‖₊ = 1 := h1
-  exact isAlmostInvariantInUnitBall_div Y (hle hg) (hle hh) (by rw [← coe_nnnorm, h1', NNReal.coe_one])
+  exact isAlmostInvariantInUnitBall_div Y (hle hg) (hle hh) (by rw [← coe_nnNorm, h1', NNReal.coe_one])
 
 theorem norm_embedding_eq_of_isMonomial_secondChart [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (f : adjoinTuple K ![Y.u]) (hf : X.C₂.IsMonomial (f : Ω)) :
     ‖Y.Q f‖ = ‖(f : Ω)‖ := by
@@ -135,7 +135,7 @@ theorem norm_embedding_eq_of_isMonomial_secondChart [CompleteSpace Ω] (Y : Push
     simp only [map_zpow₀] at h
     exact h
   have hF : f = E * ∏ i, Xi i ^ c i := Subtype.ext (hfe.trans hcoe.symm)
-  have he1' : ‖e‖ = 1 := by have : ‖e‖₊ = 1 := he1; rw [← coe_nnnorm, this, NNReal.coe_one]
+  have he1' : ‖e‖ = 1 := by have : ‖e‖₊ = 1 := he1; rw [← coe_nnNorm, this, NNReal.coe_one]
   have hQE : ‖Y.Q E‖ = ‖e‖ :=
     norm_eq_of_norm_sub_lt (by rw [he1']; exact norm_embedding_sub_lt_one_of_mem_thirdChart Y ⟨⟨e, heK⟩, he3⟩ E rfl)
   have hQX : ∀ i, ‖Y.Q (Xi i)‖ = ‖X.C₂.x i‖ := fun i =>

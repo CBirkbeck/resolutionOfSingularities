@@ -17,7 +17,7 @@ theorem mem_centerRing_of_isAdaptedMonomial {K : IntermediateField k Ω} {C : Va
     ψ ∈ C.R := h.2.1 h1
 
 theorem nnnorm_div_le_one_of_lt {x y : Ω} (h : ‖x‖₊ < ‖y‖₊) : ‖x / y‖₊ ≤ 1 := by
-  rw [nnnorm_div]
+  rw [nnNorm_div]
   exact div_le_one_of_le₀ h.le zero_le
 
 theorem mem_centerSubring_of_mem_centerRing {K : IntermediateField k Ω} {C : ValuationChart (normValuation Ω) K} {ν : K} (h : (ν : Ω) ∈ C.R) : ν ∈ centerSubring C := h

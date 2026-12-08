@@ -38,7 +38,7 @@ theorem seminorm_nonneg (P : UntiltPoint Vp Λ K' t) (x : K') : 0 ≤ P.seminorm
 theorem seminorm_mul (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) {x y : K'} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x * y, P.R.mul_mem hx hy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [this, map_mul, (hCy P.ξ P.dist).2.2.1]
   push_cast; rfl
@@ -46,7 +46,7 @@ theorem seminorm_mul (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t)
 theorem seminorm_add_le_max (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) {x y : K'} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x + y) ≤ max (P.seminorm x) (P.seminorm y) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x + y, P.R.add_mem hx hy⟩ : P.R) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
   rw [this, map_add]
   have h := (hCy P.ξ P.dist).2.2.2.1 (P.η ⟨x, hx⟩) (P.η ⟨y, hy⟩)
@@ -56,7 +56,7 @@ theorem seminorm_add_le_max (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp �
 
 theorem seminorm_zero (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t) : P.seminorm 0 = 0 := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos P.R.zero_mem]
+  rw [dite_eq_left P.R.zero_mem]
   have : (⟨0, P.R.zero_mem⟩ : P.R) = 0 := rfl
   rw [this, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
 
@@ -64,7 +64,7 @@ theorem seminorm_one (hCy : UntiltFieldIsValued Vp) (P : UntiltPoint Vp Λ K' t)
   have h1 : P.seminorm 1 = P.seminorm 1 * P.seminorm 1 := by rw [← seminorm_mul hCy P P.R.one_mem P.R.one_mem, one_mul]
   have h0 : P.seminorm 1 ≠ 0 := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos P.R.one_mem]
+    rw [dite_eq_left P.R.one_mem]
     have : (⟨1, P.R.one_mem⟩ : P.R) = 1 := rfl
     rw [this, map_one]
     intro h

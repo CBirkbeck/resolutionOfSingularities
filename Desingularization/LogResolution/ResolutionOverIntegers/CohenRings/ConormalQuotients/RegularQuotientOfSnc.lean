@@ -43,7 +43,7 @@ theorem isPartRegularSystemOfParameters_comp_injective {R : Type u} [CommRing R]
     simp only [c']
     rw [Finset.sum_eq_single k]
     · simp
-    · intro b _ hb; rw [if_neg (fun h => hb (hf h))]
+    · intro b _ hb; rw [ite_eq_right (fun h => hb (hf h))]
     · intro h; exact absurd (Finset.mem_univ k) h
   rwa [h2] at h1
 

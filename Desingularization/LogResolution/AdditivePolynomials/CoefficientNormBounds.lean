@@ -70,14 +70,14 @@ lemma eq_zero_of_sum_C_mul_basis_mem {M : ℕ} {κ : Type u} [Field κ] {I : Ide
       (if i < i₀ then C (c i / c i₀) * F.y i else 0) + (if i = i₀ then F.y i₀ else 0) := by
     intro i
     rcases lt_trichotomy i i₀ with hlt | heq | hgt'
-    · rw [if_pos hlt, if_neg hlt.ne, add_zero, ← mul_assoc, ← map_mul, div_eq_mul_inv, mul_comm (c i)]
+    · rw [ite_eq_left hlt, ite_eq_right hlt.ne, add_zero, ← mul_assoc, ← map_mul, div_eq_mul_inv, mul_comm (c i)]
     · subst heq
-      rw [if_neg (lt_irrefl _), if_pos rfl, zero_add, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hi₀,
+      rw [ite_eq_right (lt_irrefl _), ite_eq_left rfl, zero_add, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hi₀,
         map_one, one_mul]
-    · rw [if_neg (not_lt.2 hgt'.le), if_neg hgt'.ne', hgt i hgt', map_zero, zero_mul, mul_zero, add_zero]
+    · rw [ite_eq_right (not_lt.2 hgt'.le), ite_eq_right hgt'.ne', hgt i hgt', map_zero, zero_mul, mul_zero, add_zero]
   have hmem : monomial (F.α i₀) 1 - G = C (c i₀)⁻¹ * ∑ i, C (c i) * F.y i := by
     rw [Finset.mul_sum, Finset.sum_congr rfl fun i _ => hterm i, Finset.sum_add_distrib,
-      Finset.sum_ite_eq' Finset.univ i₀, if_pos (Finset.mem_univ _), ← Finset.sum_filter]
+      Finset.sum_ite_eq' Finset.univ i₀, ite_eq_left (Finset.mem_univ _), ← Finset.sum_filter]
     simp only [G]; ring
   exact F.min i₀ G hG (hmem ▸ I.mul_mem_left _ h)
 

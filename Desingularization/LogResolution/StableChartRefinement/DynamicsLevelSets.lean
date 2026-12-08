@@ -59,7 +59,7 @@ theorem isClose_symm (Z : GaussExtension Y) (P P' : Point Z) (h : IsClose Z P P'
   obtain ⟨θ, hθ, a1⟩ := a1
   refine ⟨⟨θ, hθ, fun f => ?_⟩, fun i f hf => ?_, fun i f hf => (a3 i f hf).symm⟩
   · rw [norm_sub_rev]; exact a1 f
-  · rw [← nnnorm_neg, neg_sub]; exact a2 i f hf
+  · rw [← nnNorm_neg, neg_sub]; exact a2 i f hf
 
 theorem isClose_thetaMap_thetaMap_add (Z : GaussExtension Y) (s : Fin X.e → Ω) (hs : s ∈ closedBallSubgroup X.e X.ρ) (c : Fin X.e → Ω)
     (hc : c ∈ closedBallSubgroup X.e X.ρ) (Q : Point Z) (hQ : Q ∈ levelSet Z 3) :

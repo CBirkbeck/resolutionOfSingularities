@@ -26,7 +26,7 @@ theorem norm_monomialCoords_eq (Z : GaussExtension Y) (ϑ : adjoinTuple (adjoinT
   obtain ⟨f, hf1, hf2⟩ := hpsi i
   have hex : ∃ f, Z.Qb f = Z.R₁.x (Fin.cast hr i) := ⟨f, hf1⟩
   have hpre : boundaryParamPreimage Z (Fin.cast hr i) = f := by
-    have e : boundaryParamPreimage Z (Fin.cast hr i) = hex.choose := by simp only [boundaryParamPreimage, dif_pos hex]
+    have e : boundaryParamPreimage Z (Fin.cast hr i) = hex.choose := by simp only [boundaryParamPreimage, dite_eq_left hex]
     rw [e]
     exact (Z.Qb : _ →+* Ω).injective (hex.choose_spec.trans hf1.symm)
   have hmem : f ∈ boundaryParamPreimages Z := by

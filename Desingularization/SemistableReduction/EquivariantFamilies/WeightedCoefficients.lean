@@ -133,7 +133,7 @@ theorem isLargestIndexOfWeightOne_one : IsLargestIndexOfWeightOne (1 : Polynomia
   · unfold weightedCoeff; rw [coeff_one]; split_ifs with h
     · subst h; simp
     · simp
-  · unfold weightedCoeff; rw [coeff_one, if_neg (by omega)]; simp
+  · unfold weightedCoeff; rw [coeff_one, ite_eq_right (by omega)]; simp
 
 theorem IsLargestIndexOfWeightOne.pow (hr : 0 < r) {φ : Polynomial Ω} {a : ℕ} (hφ : IsLargestIndexOfWeightOne φ r a) (n : ℕ) :
     IsLargestIndexOfWeightOne (φ ^ n) r (n * a) := by

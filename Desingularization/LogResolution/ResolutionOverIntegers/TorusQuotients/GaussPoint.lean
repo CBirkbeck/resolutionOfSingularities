@@ -15,7 +15,7 @@ theorem gaussValue_eq_div (w : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) {T : K'
     (hQ : gaussNorm w t Q ≠ 0) (hx : x = evalAt w T P / evalAt w T Q) : gaussValue w t ht T hT x = gaussNorm w t P / gaussNorm w t Q := by
   have hm : x ∈ gaussPointSupport w t ht T hT := ⟨P, Q, hQ, hx⟩
   unfold gaussValue
-  rw [dif_pos hm]
+  rw [dite_eq_left hm]
   obtain ⟨h1, h2⟩ := Classical.choose_spec (Classical.choose_spec hm)
   exact gaussNorm_div_eq_of_evalAt_div_eq w ht hT h1 hQ (h2.symm.trans hx)
 
@@ -25,7 +25,7 @@ theorem gaussNorm_pos_of_ne_zero (w : LocalSeminorm k K) {t : ℝ} (ht : 0 < t) 
 noncomputable def gaussPoint (w : LocalSeminorm k K) (t : ℝ) (ht : 0 < t) (T : K') (hT : Transcendental K T) : LocalSeminorm k K' where
   R := gaussPointSupport w t ht T hT
   v := gaussValue w t ht T hT
-  junk x hx := by unfold gaussValue; rw [dif_neg hx]
+  junk x hx := by unfold gaussValue; rw [dite_eq_right hx]
   nonneg x := by
     unfold gaussValue; split_ifs
     · exact div_nonneg (gaussNorm_nonneg w ht.le _) (gaussNorm_nonneg w ht.le _)

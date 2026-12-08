@@ -22,7 +22,7 @@ theorem spanIn_mul_spanIn {S : Subalgebra k K} (T₁ T₂ : Set K) :
   rw [← Submodule.span_mul_span, Submodule.mul_eq_span_mul_set]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

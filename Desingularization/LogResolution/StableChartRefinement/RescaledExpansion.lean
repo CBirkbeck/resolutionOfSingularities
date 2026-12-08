@@ -28,7 +28,7 @@ theorem IsPrincipalUnit.norm_coeff_le_one {P : PowerSeries Ω} (hP : IsPrincipal
 
 theorem isPrincipalUnit_one : IsPrincipalUnit (1 : PowerSeries Ω) := by
   refine ⟨map_one _, fun n hn => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg hn.ne']
+  rw [PowerSeries.coeff_one, ite_eq_right hn.ne']
   simp
 
 theorem IsPrincipalUnit.mul {P Q : PowerSeries Ω} (hP : IsPrincipalUnit P) (hQ : IsPrincipalUnit Q) : IsPrincipalUnit (P * Q) := by
@@ -89,7 +89,7 @@ theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (C : Valuatio
   obtain ⟨g, hg, h, _, hh, rfl⟩ := hy'
   have h1 : ‖g‖₊ ≤ 1 := hB.2.1 g hg
   have h2 : ‖h‖₊ = 1 := hh
-  have h2' : ‖h‖ = 1 := by rw [← coe_nnnorm, h2, NNReal.coe_one]
+  have h2' : ‖h‖ = 1 := by rw [← coe_nnNorm, h2, NNReal.coe_one]
   rw [norm_div, h2', div_one]
   exact_mod_cast h1
 
@@ -157,7 +157,7 @@ theorem existsScaledCoeffUnitOfMonomialWitness {k : Type u} [Field k] {Ω : Type
   obtain ⟨u, huR, hu1, a, hfa⟩ := hf
   have hu1' : ‖u‖ = 1 := by
     have h : ‖u‖₊ = 1 := hu1
-    rw [← coe_nnnorm, h, NNReal.coe_one]
+    rw [← coe_nnNorm, h, NNReal.coe_one]
   have hu0 : u ≠ 0 := by
     rintro rfl
     simp at hu1'

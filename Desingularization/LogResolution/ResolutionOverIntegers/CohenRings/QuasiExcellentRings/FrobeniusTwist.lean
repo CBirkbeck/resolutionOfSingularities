@@ -131,7 +131,7 @@ theorem isJapaneseOfFrobeniusFinite : IsJapaneseOfFrobeniusFinite.{u} := by
   have hΦ : Function.Injective Φ := (iterateFrobenius L p e).injective
   have hsm : ∀ (r : R) (x : L), Φ (r • x) = iterateFrobenius R p e r • Φ x := by
     intro r x
-    simp only [Φ, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, iterateFrobenius_def,
+    simp only [Φ, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, iterateFrobenius_def,
       Algebra.smul_def, mul_pow, map_pow]
   have hC : ∀ x ∈ C, Φ x ∈ G := by
     intro x hx

@@ -104,7 +104,7 @@ theorem exists_algHom_powerSeries_approx_arc {p : ℕ} (hopb : ExistsAlmostOrtho
     intro i m hm
     rw [familyCoeff, hθ, hT1, subst_add ha, subst_C, subst_X ha]
     change PowerSeries.coeff m (PowerSeries.C (τ i) + a i) = _
-    rw [map_add, PowerSeries.coeff_C, if_neg hm.ne', zero_add]
+    rw [map_add, PowerSeries.coeff_C, ite_eq_right hm.ne', zero_add]
     simp [a]
   let χ : K →ₐ[k] PowerSeries P := (PowerSeries.mapAlgHom η).comp θ
   have hχm : ∀ g, χ g = PowerSeries.map (η : K →+* P) (θ g) := fun g => rfl
@@ -122,14 +122,14 @@ theorem exists_algHom_powerSeries_approx_arc {p : ℕ} (hopb : ExistsAlmostOrtho
   have hδc : ∀ i m, N i ≤ m → 0 < m → PowerSeries.coeff m (δ i) = -PowerSeries.coeff m (φ (τ i)) := by
     intro i m hm hm0
     simp only [δ, map_sub, hχ, hθτ i m hm0, cf]
-    rw [if_neg (by omega), map_zero, zero_sub]
+    rw [ite_eq_right (by omega), map_zero, zero_sub]
   have hδb : ∀ i, GaussBound Λ (δ i) (c0 * v (τ i)) := by
     intro i m
     rcases Nat.eq_zero_or_pos m with rfl | hm0
     · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hδ0]; simp; positivity
     by_cases hmN : m < N i
     · have : PowerSeries.coeff m (δ i) = η (sel (τ i) m) - PowerSeries.coeff m (φ (τ i)) := by
-        simp only [δ, map_sub, hχ, hθτ i m hm0, cf, if_pos (And.intro hm0 hmN)]
+        simp only [δ, map_sub, hχ, hθτ i m hm0, cf, ite_eq_left (And.intro hm0 hmN)]
       rw [this, norm_sub_rev]
       refine (hsel (τ i) m hm0).trans ?_
       rw [hη]
@@ -157,6 +157,6 @@ theorem exists_algHom_powerSeries_approx_arc {p : ℕ} (hopb : ExistsAlmostOrtho
     refine ⟨N i, fun m hm => ?_⟩
     rw [hθτ i m (by omega)]
     simp only [cf]
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.ConvergentArcs

@@ -69,7 +69,7 @@ lemma isKilledByHasseDerivatives_kernelProjection (N : ℕ) (y : U.AA) : IsKille
     have h := congrArg (fun F : Polynomial P => F.coeff r) (sum_choose_mul_pow_truncated_taylor_eq p N (B.b : P) k)
     simp only [Polynomial.finsetSum_coeff, mul_assoc, Polynomial.coeff_C_mul] at h
     rw [h, mul_comm, Polynomial.coeff_C_mul_X_pow]
-    rw [if_neg]
+    rw [ite_eq_right]
     intro he
     rcases Nat.eq_zero_or_pos (k / (p ^ N)) with h0 | h0
     · rw [h0, mul_zero] at he; omega
@@ -91,9 +91,9 @@ lemma isKilledByHasseDerivatives_kernelProjection (N : ℕ) (y : U.AA) : IsKille
   rw [Polynomial.coeff_X_pow_mul']
   by_cases h1 : n ≤ k
   · by_cases h2 : k - n ≤ r
-    · rw [if_pos ⟨h1, h2⟩, if_pos h1, if_pos h2]; simp only [cβ]; ring
-    · rw [if_neg (fun h => h2 h.2), if_pos h1, if_neg h2, mul_zero, mul_zero]
-  · rw [if_neg (fun h => h1 h.1), if_neg h1, mul_zero]
+    · rw [ite_eq_left ⟨h1, h2⟩, ite_eq_left h1, ite_eq_left h2]; simp only [cβ]; ring
+    · rw [ite_eq_right (fun h => h2 h.2), ite_eq_left h1, ite_eq_right h2, mul_zero, mul_zero]
+  · rw [ite_eq_right (fun h => h1 h.1), ite_eq_right h1, mul_zero]
 
 lemma kernelProjection_mem_kernelSubring (N : ℕ) (y : U.AA) : (kernelProjection B N y : P) ∈ kernelSubring B N := (mem_kernelSubring B).2 (isKilledByHasseDerivatives_kernelProjection B N y)
 

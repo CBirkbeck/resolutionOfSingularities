@@ -128,7 +128,7 @@ lemma isWeightedRestricted_C (c : E) : IsWeightedRestricted R ε (C c : MvPowerS
   by_contra h
   have : (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) I = 0 := by
     show coeff I (C c) = 0
-    rw [coeff_C, if_neg (by simpa using h)]
+    rw [coeff_C, ite_eq_right (by simpa using h)]
   rw [this, norm_zero, zero_mul] at hI; linarith
 
 lemma isWeightedRestricted_X (i : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
@@ -140,7 +140,7 @@ lemma isWeightedRestricted_X (i : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε 
   by_contra h
   have : (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) I = 0 := by
     show coeff I (X i) = 0
-    rw [coeff_X, if_neg (by simpa using h)]
+    rw [coeff_X, ite_eq_right (by simpa using h)]
   rw [this, norm_zero, zero_mul] at hI; linarith
 
 lemma isWeightedRestricted_sum {ι : Type*} (s : Finset ι) (f : ι → MvPowerSeries (Fin m ⊕ Fin M1) E)
@@ -232,7 +232,7 @@ lemma restrictYZero_X_inr (r : Fin M1) : restrictYZero (X (Sum.inr r) : MvPowerS
   classical
   ext I
   show coeff (Finsupp.mapDomain Sum.inl I) (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0
-  rw [coeff_X, if_neg]
+  rw [coeff_X, ite_eq_right]
   intro hI
   have := congrArg (fun J : Fin m ⊕ Fin M1 →₀ ℕ => J (Sum.inr r)) hI
   simp [Finsupp.mapDomain_of_notMem_range] at this
@@ -384,7 +384,7 @@ lemma isRestricted_X (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRe
   intro I hI
   simp only [Set.mem_ofPred_eq] at hI
   by_contra h
-  rw [coeff_X, if_neg (by simpa using h), norm_zero] at hI; linarith
+  rw [coeff_X, ite_eq_right (by simpa using h), norm_zero] at hI; linarith
 
 lemma isRestricted_frameCoord (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord (H := K) l) := by
   unfold frameCoord; split_ifs
@@ -678,7 +678,7 @@ theorem anchorsEqOfClosePIndepValues_of_transfer_subst_orthonormal (hTR : Exists
         (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _) (Finset.mem_univ l)
     rw [hBm]; linarith
   have hdet : IsUnit F.M.det := by
-    rw [Matrix.det_of_lowerTriangular F.M (fun i j hij => F.tri i j (OrderDual.toDual_lt_toDual.1 hij))]
+    rw [Matrix.det_of_isLowerTriangular F.M (fun i j hij => F.tri i j (OrderDual.toDual_lt_toDual.1 hij))]
     exact isUnit_iff_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun a _ => (F.diag a).2)
   have hInvMulM : F.M⁻¹ * F.M = 1 := Matrix.nonsing_inv_mul _ hdet
   refine ⟨R', ε₀ / Bm, hR'1, div_pos hε₀ hBm0, ?_⟩
@@ -750,8 +750,8 @@ theorem anchorsEqOfClosePIndepValues_of_transfer_subst_orthonormal (hTR : Exists
     rw [MvPowerSeries.map_X]
     unfold evalAtRing
     refine (tsum_eq_single (Finsupp.single (Sum.inr r) 1) fun I hI => ?_).trans ?_
-    · rw [coeff_X, if_neg hI, zero_mul]
-    · rw [coeff_X, if_pos rfl, one_mul, Finsupp.prod_single_index (by simp), pow_one]
+    · rw [coeff_X, ite_eq_right hI, zero_mul]
+    · rw [coeff_X, ite_eq_left rfl, one_mul, Finsupp.prod_single_index (by simp), pow_one]
   rw [hev] at hYr
   have hres : ∀ δ : ℝ, 0 < δ → F.residueNormModXZeroSubOne T₂ (zs (Sum.inr r)) ≤ δ := fun δ hδ =>
     residueNormModXZeroSubOne_le_of_mk_eq_zero F T₂ hT₂iso _ hYr δ hδ

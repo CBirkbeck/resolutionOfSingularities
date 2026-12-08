@@ -17,9 +17,9 @@ theorem derivation_aeval_eq_sum_pderiv {τz : Type} [Fintype τz] (D : Derivatio
       intro t'
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, MvPolynomial.aeval_X]
       by_cases h : t' = t
-      · subst h; rw [MvPolynomial.pderiv_X_self, map_one, if_pos rfl]; ring
-      · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), map_zero, if_neg h]; ring
-    simp only [e1, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      · subst h; rw [MvPolynomial.pderiv_X_self, map_one, ite_eq_left rfl]; ring
+      · rw [MvPolynomial.pderiv_X_of_ne (Ne.symm h), map_zero, ite_eq_right h]; ring
+    simp only [e1, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [map_mul, MvPolynomial.aeval_X, Derivation.leibniz, hp, smul_eq_mul, smul_eq_mul, Finset.mul_sum]
     rw [add_comm]; congr 1; exact Finset.sum_congr rfl (fun _ _ => by ring)
 

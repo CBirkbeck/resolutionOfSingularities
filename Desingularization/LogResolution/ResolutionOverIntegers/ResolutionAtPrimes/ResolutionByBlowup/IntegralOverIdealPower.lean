@@ -13,7 +13,7 @@ theorem exists_pow_eq_mul_not_mem_of_isIntegralOverIdeal {R S : Type u} [CommRin
     ∃ a ∈ G, ∃ u ∉ q, ψ (a ^ d) = γ * u := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hGq : ∀ a ∈ G, ∀ u, ψ (a ^ d) = γ * u → u ∈ q := fun a ha u hu ↦ by
     by_contra h
     exact hcon a ha u h hu

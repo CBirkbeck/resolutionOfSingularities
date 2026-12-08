@@ -110,7 +110,7 @@ lemma linearPartMatrix_X : linearPartMatrix (fun m => (X m : Desingularization.N
   simp only [linearPartMatrix, Matrix.of_apply, coeff_X, Matrix.one_apply]
   by_cases h : a = b
   · subst h; simp
-  · rw [if_neg, if_neg h]
+  · rw [ite_eq_right, ite_eq_right h]
     intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
 
 lemma norm_det_linearPartMatrix_le_one {τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Q} (h : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (τ m)) : ‖(linearPartMatrix τ).det‖ ≤ 1 := by
@@ -128,7 +128,7 @@ lemma isAutFixingOrigin_of_subst_eq_X {A B : Fin n → Desingularization.Nonarch
   rw [constantCoeff_jac_eq_det_linearPartMatrix]
   refine le_antisymm h2 ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : ‖(linearPartMatrix B).det‖ * ‖(linearPartMatrix A).det‖ < 1 :=
     lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) h1) hlt
   linarith

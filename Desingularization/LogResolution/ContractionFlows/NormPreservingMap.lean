@@ -37,7 +37,7 @@ lemma hasConstantNorm_jacobian_map (hι : ∀ x, ‖ι x‖ = ‖x‖) {j : ℕ}
 
 lemma isClosed_range_of_norm_map_eq [CompleteSpace P] (hι : ∀ x, ‖ι x‖ = ‖x‖) : IsClosed (ι.range : Set Q) := by
   have hiso : Isometry ι := AddMonoidHomClass.isometry_of_norm ι hι
-  exact (hiso.antilipschitz.isComplete_range hiso.uniformContinuous).isClosed
+  exact (hiso.antilipschitzWith.isComplete_range hiso.uniformContinuous).isClosed
 
 lemma norm_evalTsum_sub_le_of_mem_polydisc [CompleteSpace Q] {j : ℕ} {g : MvPowerSeries (Fin j) Q} {B : ℝ} (hB0 : 0 ≤ B)
     (hB : ∀ I, ‖coeff I g‖ ≤ B) {π : Q} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) {x x' : Fin j → Q}

@@ -162,7 +162,7 @@ lemma restrictYZero_rename {m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin M1 �
         exact h k (by rintro ⟨l, rfl⟩; exact ht ⟨Sum.inl l, rfl⟩)
       · exact Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)
   by_cases hc : ∀ k ∉ Set.range e, J k = 0
-  · rw [if_pos (hcond.2 hc), if_pos hc]
+  · rw [ite_eq_left (hcond.2 hc), ite_eq_left hc]
     change _ = coeff (Finsupp.mapDomain Sum.inl _) G
     refine congrArg (fun K => coeff K G) (Finsupp.ext fun i => ?_)
     rcases i with l | r
@@ -171,7 +171,7 @@ lemma restrictYZero_rename {m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin M1 �
       rw [Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
     · rw [Finsupp.comapDomain_apply, Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
       exact (Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)).symm
-  · rw [if_neg (fun h => hc (hcond.1 h)), if_neg hc]
+  · rw [ite_eq_right (fun h => hc (hcond.1 h)), ite_eq_right hc]
 
 end
 

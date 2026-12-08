@@ -48,7 +48,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   calc V.v (τ (C.coord i) ^ γ i) * ∏ l ∈ Finset.univ.erase i, V.v (τ (C.coord l) ^ γ l)
       ≤ V.v (τ (C.coord i) ^ γ i) * 1 := by
         exact mul_le_mul_of_nonneg_left
-          (Finset.prod_le_one' fun l _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _)) zero_le
+          (Finset.prod_le_one fun l _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _)) zero_le
     _ = V.v (τ (C.coord i)) ^ γ i := by rw [mul_one, map_pow]
     _ ≤ V.v (τ (C.coord i)) := pow_le_of_le_one zero_le (V.le_one _) (by have := hγ1 i hi; omega)
     _ < 1 := hvi

@@ -36,7 +36,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hv : ∀ a : c.A, (untiltFieldNorm V P.ξ (g a) : ℝ) = P.seminorm ((a : c.A) : L) := by
     intro a
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hA _ a.2).1]
+    rw [dite_eq_left (hA _ a.2).1]
     rfl
   have hrange : ∀ a, g a ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro a
@@ -109,7 +109,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     refine ⟨P.R.zero_mem, ?_⟩
     have h0 : (⟨(0 : L), P.R.zero_mem⟩ : P.R) = 0 := rfl
     unfold UntiltPoint.seminorm
-    rw [dif_pos P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]
+    rw [dite_eq_left P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]
     exact zero_lt_one
   | add a b _ _ ha hb =>
     exact ⟨P.R.add_mem ha.1 hb.1, lt_of_le_of_lt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.seminorm_add_le_max hCy P ha.1 hb.1) (max_lt ha.2 hb.2)⟩
@@ -127,7 +127,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       (Ideal.Quotient.mk _ (WittVector.teichmuller p c))) < V.v c) : 0 < P.seminorm x := by
   obtain ⟨hN1, -, -, -, hN0, hN6, -⟩ := hCy P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   rcases (show (0 : NNReal) ≤ untiltFieldNorm V P.ξ (P.η ⟨x, hx⟩) from zero_le).lt_or_eq with h0 | h0
   · exact_mod_cast h0
   · exfalso

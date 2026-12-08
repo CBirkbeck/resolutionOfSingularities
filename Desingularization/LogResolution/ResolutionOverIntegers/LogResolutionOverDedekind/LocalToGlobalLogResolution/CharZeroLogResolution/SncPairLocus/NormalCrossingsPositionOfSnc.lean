@@ -35,14 +35,14 @@ theorem exists_isRegularParameterSystem_of_isSncIdealFamily {O : Type u} [CommRi
   have hκ : ∀ j k, (if h : ∃ k, a j k ≠ 0 then some h.choose else none) = some k → a j k ≠ 0 := by
     intro j k hjk
     by_cases h : ∃ k, a j k ≠ 0
-    · rw [dif_pos h] at hjk
+    · rw [dite_eq_left h] at hjk
       exact (Option.some.inj hjk) ▸ h.choose_spec
-    · rw [dif_neg h] at hjk
+    · rw [dite_eq_right h] at hjk
       exact absurd hjk (by simp)
   refine ⟨n, z, hz, fun j => if h : ∃ k, a j k ≠ 0 then some h.choose else none, ?_, ?_, ?_⟩
   · intro j hj
     by_cases h : ∃ k, a j k ≠ 0
-    · simp only [dif_pos h] at hj
+    · simp only [dite_eq_left h] at hj
       exact absurd hj (by simp)
     · push Not at h
       rw [hH j]
@@ -68,14 +68,14 @@ theorem inStrictNormalCrossingPositionAt_of_fin_labels {X : Scheme.{u}} {k : Typ
     (h3 : ∀ i t, opt i = some t → restrictIdeal (L.get i) U = c.coordIdeal {t}) : InStrictNormalCrossingPositionAt p L x := by
   refine ⟨U, hxU, m, c, fun i => if hi : i < L.length then opt ⟨i, hi⟩ else none, ?_, ?_, ?_⟩
   · intro i hi j hj t hit hjt
-    simp only [dif_pos hi] at hit
-    simp only [dif_pos hj] at hjt
+    simp only [dite_eq_left hi] at hit
+    simp only [dite_eq_left hj] at hjt
     exact congrArg Fin.val (h1 _ _ t hit hjt)
   · intro i hi hin
-    simp only [dif_pos hi] at hin
+    simp only [dite_eq_left hi] at hin
     exact h2 ⟨i, hi⟩ hin
   · intro i hi t hit
-    simp only [dif_pos hi] at hit
+    simp only [dite_eq_left hi] at hit
     exact h3 ⟨i, hi⟩ t hit
 
 theorem mem_finset_inf {X : Scheme.{u}} {ι : Type} (s : Finset ι) (W : ι → X.Opens) (x : X) (h : ∀ i ∈ s, x ∈ W i) :
@@ -168,8 +168,8 @@ theorem inStrictNormalCrossingPositionAt_of_boundary {X : Scheme.{u}} {k : Type 
     rw [hW j]
     refine ⟨hxU j, ?_⟩
     by_cases hj : (κ j).isSome
-    · rw [if_pos hj]; exact TopologicalSpace.Opens.mem_top x
-    · rw [if_neg hj]
+    · rw [ite_eq_left hj]; exact TopologicalSpace.Opens.mem_top x
+    · rw [ite_eq_right hj]
       have h0 : κ j = none := by simpa using hj
       intro hmem
       exact (memSupportIffStalkIdealNeTop X (L.get j) x).mp hmem (hnone j h0)
@@ -210,32 +210,32 @@ theorem inStrictNormalCrossingPositionAt_of_boundary {X : Scheme.{u}} {k : Type 
   · intro i j t hi hj
     by_cases hi' : (κ i).isSome
     · by_cases hj' : (κ j).isSome
-      · simp only [dif_pos hi'] at hi
-        simp only [dif_pos hj'] at hj
+      · simp only [dite_eq_left hi'] at hi
+        simp only [dite_eq_left hj'] at hj
         have h3 : σ (e ⟨i, hi'⟩) = σ (e ⟨j, hj'⟩) := (Option.some.inj hi).trans (Option.some.inj hj).symm
         exact congrArg Subtype.val (e.injective (hσ h3))
-      · simp only [dif_neg hj'] at hj
+      · simp only [dite_eq_right hj'] at hj
         exact absurd hj (by simp)
-    · simp only [dif_neg hi'] at hi
+    · simp only [dite_eq_right hi'] at hi
       exact absurd hi (by simp)
   · intro i hi
     have hi' : ¬ (κ i).isSome := by
       intro h
-      simp only [dif_pos h] at hi
+      simp only [dite_eq_left h] at hi
       exact absurd hi (by simp)
     refine (restrictIdeal_eq_top_iff_forall_notMem_support ..).mpr ?_
     intro y hy
     have h4 : y ∈ W i := hVWj i (hle hy)
-    rw [hW i, if_neg hi'] at h4
+    rw [hW i, ite_eq_right hi'] at h4
     exact h4.2
   · intro i t hi
     by_cases hi' : (κ i).isSome
-    · simp only [dif_pos hi'] at hi
+    · simp only [dite_eq_left hi'] at hi
       have ht : σ (e ⟨i, hi'⟩) = t := Option.some.inj hi
       refine restrictIdeal_eq_coordIdeal_of_ideal_eq_span hV' c' (L.get i) {t} ?_
       rw [ideal_eq_span_image_map_of_le (L.get i) hV hV' hle {g i} (hgI i), Set.image_singleton,
         Finset.coe_singleton, Set.image_singleton, ← ht, hc' (e ⟨i, hi'⟩), Equiv.symm_apply_apply]
-    · simp only [dif_neg hi'] at hi
+    · simp only [dite_eq_right hi'] at hi
       exact absurd hi (by simp)
 
 end StrictNormalCrossingPosition

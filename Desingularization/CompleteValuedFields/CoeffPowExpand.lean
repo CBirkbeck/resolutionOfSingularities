@@ -15,7 +15,7 @@ lemma mvPolynomial_coeff_expand_of_not_dvd (t : MvPolynomial (Fin j) P) (K : Fin
   classical
   induction t using MvPolynomial.induction_on' with
   | monomial d r =>
-    rw [MvPolynomial.expand_monomial, MvPolynomial.coeff_monomial, if_neg (Ne.symm (hK d))]
+    rw [MvPolynomial.expand_monomial, MvPolynomial.coeff_monomial, ite_eq_right (Ne.symm (hK d))]
   | add a b ha hb => rw [map_add, MvPolynomial.coeff_add_apply, ha, hb, add_zero]
 
 lemma mvPolynomial_coeff_pow_smul (t : MvPolynomial (Fin j) P) (L : Fin j →₀ ℕ) :
@@ -47,7 +47,7 @@ lemma coeff_pow_smul (g : Polydisc.PolydiscSeries j P) (L : Fin j →₀ ℕ) :
     coeff (p • L) (g ^ p) = coeff L g ^ p := by
   rw [coeff_pow_truncBox g (p • L) (p • L).degree le_rfl, ← MvPolynomial.coe_pow,
     MvPolynomial.coeff_coe, mvPolynomial_coeff_pow_smul, ← MvPolynomial.coeff_coe (truncBox _ g), coeff_truncBox,
-    if_pos]
+    ite_eq_left]
   apply le_boxExponent_of_degree_le
   rw [map_nsmul, smul_eq_mul]
   exact Nat.le_mul_of_pos_left _ (Fact.out : p.Prime).pos

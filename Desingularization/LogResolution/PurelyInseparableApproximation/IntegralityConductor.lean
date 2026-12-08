@@ -106,7 +106,7 @@ theorem existsNormOneRetraction : ExistsNormOneRetraction.{u} := by
     (fun c hcs hch y hy => NormContracting.exists_upperBound_isNormContracting K' c hcs hch y hy) p₀ hc₀
   have htop : q.domain = ⊤ := by
     by_contra hne
-    obtain ⟨x, -, hx⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr hne)
+    obtain ⟨x, -, hx⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hne)
     obtain ⟨t, ht⟩ := NormContracting.exists_norm_sub_le_of_sphericallyComplete K' hK q hq.1 x
     have hc := NormContracting.isNormContracting_supSpanSingleton K' q hq.1 x hx t ht
     have hle : q ≤ q.supSpanSingleton x t hx := LinearPMap.left_le_sup _ _ _

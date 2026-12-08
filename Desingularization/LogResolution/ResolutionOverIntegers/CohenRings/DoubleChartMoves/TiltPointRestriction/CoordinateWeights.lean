@@ -18,9 +18,9 @@ theorem coord_not_mem_completionIdeal {n p : ℕ} {S : Type u} [CommRing S] (hp 
       (by simp) fun i _ => ?_
     by_cases hi : i = l
     · rw [hi, C.α_zero l hl]; simp
-    · rw [Derivation.leibniz_pow, hδ, if_neg hi]; simp
+    · rw [Derivation.leibniz_pow, hδ, ite_eq_right hi]; simp
   have h1 := congrArg δ hab
-  rw [hδ, if_pos rfl, map_add, Derivation.leibniz, Derivation.leibniz, hx, Derivation.map_natCast] at h1
+  rw [hδ, ite_eq_left rfl, map_add, Derivation.leibniz, Derivation.leibniz, hx, Derivation.map_natCast] at h1
   exact hne ((Ideal.eq_top_iff_one _).2 (Ideal.mem_span_pair.2 ⟨δ a, δ b, by
     rw [← h1]; simp only [smul_eq_mul, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial]; ring⟩))
 
@@ -123,8 +123,8 @@ theorem radiusCoord_exists_weight (CD : TiltChart TD ek) (m : Fin CD.zc.n) :
     have key := componentLabel_eq_inl_iff CD b m hm
     simp only [torusWeight, extendWeight, Pi.sub_apply, Fin.val_natAdd]
     by_cases hb : b = (CD.P.μ.symm ⟨m, hm⟩).1
-    · rw [if_pos (key.2 hb), hb]; simp
-    · rw [if_neg (fun h => hb (key.1 h))]
+    · rw [ite_eq_left (key.2 hb), hb]; simp
+    · rw [ite_eq_right (fun h => hb (key.1 h))]
       have hb' : (b : ℕ) ≠ ((CD.P.μ.symm ⟨m, hm⟩).1 : ℕ) := fun h => hb (Fin.ext h)
       simp [hb']
   · have hσ : CD.P.σ (CD.radiusCoordIndex m) = Sum.inr (Sum.inl ⟨m, hm⟩) := by
@@ -148,7 +148,7 @@ theorem radiusCoord_exists_weight (CD : TiltChart TD ek) (m : Fin CD.zc.n) :
       rw [CD.P.hΦ (CD.zc.xA m) _ (CD.zc.C.coord m) rfl (CD.zc.hx m), CD.P.hσy _ _ hσ]
     obtain ⟨l', hl'⟩ := tiltCoords_weight_mem_of_lift CD (not_mem_logCoords_of_coordEquiv_ne_inl CD fun i => by rw [hσ]; simp) hg (Set.range (extendWeight j TD.r)) _ hy hc
     subst hl'
-    rw [if_neg fun ⟨h, _⟩ => hm h]
+    rw [ite_eq_right fun ⟨h, _⟩ => hm h]
     simp [extendWeight]
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.DictionaryWithoutBase.CoordinateWeights

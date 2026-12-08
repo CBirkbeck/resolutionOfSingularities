@@ -29,32 +29,32 @@ open Classical in
 noncomputable def trivialPoint (hB : ChartAxioms k) (O : Subalgebra k K) (hO : IsLocalSubalgebra O) : LocalSeminorm k K where
   R := O
   v x := if IsUnitIn O x then 1 else 0
-  junk x hx := by rw [if_neg (fun h => hx h.1)]
+  junk x hx := by rw [ite_eq_right (fun h => hx h.1)]
   nonneg x := by split_ifs <;> norm_num
-  one := by rw [if_pos (isUnitIn_one O)]
+  one := by rw [ite_eq_left (isUnitIn_one O)]
   mul x hx y hy := by
     by_cases h : IsUnitIn O (x * y)
-    · rw [if_pos h, if_pos (isUnitIn_of_isUnitIn_mul hx hy h), if_pos (isUnitIn_of_isUnitIn_mul hy hx (by rw [mul_comm]; exact h))]; norm_num
-    · rw [if_neg h]
+    · rw [ite_eq_left h, ite_eq_left (isUnitIn_of_isUnitIn_mul hx hy h), ite_eq_left (isUnitIn_of_isUnitIn_mul hy hx (by rw [mul_comm]; exact h))]; norm_num
+    · rw [ite_eq_right h]
       by_cases h1 : IsUnitIn O x
       · by_cases h2 : IsUnitIn O y
         · exact absurd (isUnitIn_mul h1 h2) h
-        · rw [if_neg h2]; norm_num
-      · rw [if_neg h1]; norm_num
+        · rw [ite_eq_right h2]; norm_num
+      · rw [ite_eq_right h1]; norm_num
   add x hx y hy := by
     by_cases h : IsUnitIn O (x + y)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       by_cases h1 : IsUnitIn O x
-      · rw [if_pos h1]; split_ifs <;> norm_num
+      · rw [ite_eq_left h1]; split_ifs <;> norm_num
       · by_cases h2 : IsUnitIn O y
-        · rw [if_pos h2]; split_ifs <;> norm_num
+        · rw [ite_eq_left h2]; split_ifs <;> norm_num
         · exfalso
           have hs := hB.nonU_add hO
           have hxy : x + y ∈ spanIn O (nonUnitsIn O) :=
             add_mem (Submodule.subset_span ⟨hx, h1⟩) (Submodule.subset_span ⟨hy, h2⟩)
           rw [hs] at hxy
           exact hxy.2 h
-    · rw [if_neg h]; split_ifs <;> norm_num
+    · rw [ite_eq_right h]; split_ifs <;> norm_num
   triv c := by split_ifs <;> norm_num
   supp x hx := by split_ifs with h <;> simp [h]
 

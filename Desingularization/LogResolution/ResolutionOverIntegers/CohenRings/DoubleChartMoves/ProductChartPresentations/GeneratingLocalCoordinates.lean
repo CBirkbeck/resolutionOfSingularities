@@ -77,8 +77,8 @@ theorem localCoordinatesGenerateAt (Vp : PerfectCompleteValuation p O) (Λ kb : 
     simp only [e1]
     rw [Finset.sum_comm]
     simp only [← Finset.sum_mul, hcol, Matrix.one_apply]
-    rw [Finset.sum_eq_single b (fun x _ hx => by rw [if_neg (Ne.symm hx), map_zero, zero_mul]) (by simp),
-      if_pos rfl, map_one, one_mul]
+    rw [Finset.sum_eq_single b (fun x _ hx => by rw [ite_eq_right (Ne.symm hx), map_zero, zero_mul]) (by simp),
+      ite_eq_left rfl, map_one, one_mul]
   have hβ : ∀ b, β b ∈ F2 := fun b => by
     rw [hβexp b]
     exact F2.sum_mem fun b' _ => F2.mul_mem (show φ (G⁻¹ b b') ∈ F2 from hib (G⁻¹ b b')) (hω b')

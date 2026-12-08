@@ -38,7 +38,7 @@ theorem nnnorm_fourthScale_lt_gaussRadius (Y : PushedValuation X) : ‖((X.ν₄
   have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
   exact absurd (lt_of_lt_of_le Y.ru_gt (this.trans X.ν_le.2.2)) (lt_irrefl _)
 
-theorem radius_pos (Y : PushedValuation X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnnorm_pos.2 (PushedPoint.fourthScale_ne_zero X))
+theorem radius_pos (Y : PushedValuation X) : 0 < radius Y := mul_pos (inv_pos.2 Y.ru_pos) (nnNorm_pos.2 (PushedPoint.fourthScale_ne_zero X))
 
 theorem radius_le_one (Y : PushedValuation X) : radius Y ≤ 1 := by
   unfold radius

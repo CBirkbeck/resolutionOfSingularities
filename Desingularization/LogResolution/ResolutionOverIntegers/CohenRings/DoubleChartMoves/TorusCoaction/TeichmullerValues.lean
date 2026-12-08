@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hv : Q.seminorm (H.coeff d) ≤ 1 := (hz.2 _ (hcoef d)).1
     have hv' : untiltFieldNorm Vp Q.ξ (Q.η ⟨_, hm⟩) ≤ 1 := by
       unfold UntiltPoint.seminorm at hv
-      rw [dif_pos hm] at hv
+      rw [dite_eq_left hm] at hv
       exact_mod_cast hv
     obtain ⟨x, hx⟩ := (hC.2.2.2.2.2.2 _).1 hv'
     obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective x
@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormLaurent.untiltNorm_eq_one_iff hN Q.dist, ← hC.1 (w d0), ← hC.2.2.2.2.2.1,
       ← hw d0 hm0]
     unfold UntiltPoint.seminorm at hv0
-    rw [dif_pos hm0] at hv0
+    rw [dite_eq_left hm0] at hv0
     exact_mod_cast hv0
   have hd0s : d0 ∈ H.support := by
     rw [MvPolynomial.mem_support_iff]
@@ -109,7 +109,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       WittVector.constantCoeff_apply]
   rw [← hf]
   unfold UntiltPoint.seminorm
-  rw [dif_pos f.2]
+  rw [dite_eq_left f.2]
   simp only [Subtype.coe_eta, hηf]
   rw [hC'.2.2.2.2.2.1, hC'.1, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormLaurent.untiltNorm_eq_one_iff hN Q'.dist W).mpr (hGe ▸ hcG)]
   simp

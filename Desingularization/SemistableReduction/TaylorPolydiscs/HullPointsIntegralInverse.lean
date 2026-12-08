@@ -14,7 +14,7 @@ lemma sum_smul_sum_smul_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1) (
   simp only [← Finset.sum_smul]
   have : ∀ l', ∑ l, A m l * B l l' = (A * B) m l' := fun l' => (Matrix.mul_apply).symm
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 lemma subst_linear_add {τ : Type} {G : σ → MvPowerSeries τ R} (hG : ∀ i, VanishesBelowDegree 1 (G i))
     (c : σ → R) (f : MvPowerSeries σ R) :
@@ -46,7 +46,7 @@ theorem formalInverse_spec {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R
     simp only [h2, sub_zero]
     rw [Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; · simp
+    · intro b _ hb; rw [ite_eq_right]; · simp
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
   · ext K

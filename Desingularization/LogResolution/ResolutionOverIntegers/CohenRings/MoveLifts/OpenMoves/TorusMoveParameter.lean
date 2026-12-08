@@ -54,10 +54,10 @@ theorem gradingIndex_injective (I : CorrespondenceData Vp Λ kb red F V Tv r₀ 
   obtain ⟨w, -, hw⟩ := I.Xw a
   have h1 := hw a
   have h2 := hw a'
-  rw [h, if_pos rfl] at h1
+  rw [h, ite_eq_left rfl] at h1
   rw [h1] at h2
   by_contra hne
-  rw [if_neg hne] at h2
+  rw [ite_eq_right hne] at h2
   exact one_ne_zero h2
 
 open Classical in
@@ -67,7 +67,7 @@ noncomputable def torusMoveParam (I : CorrespondenceData Vp Λ kb red F V Tv r�
 theorem torusMoveParam_gradingIndex (I : CorrespondenceData Vp Λ kb red F V Tv r₀ om) (u : Fin I.D.r → O) (a : Fin I.D.r) :
     torusMoveParam I u (I.chartGerm a) = u a - 1 := by
   have hk : ∃ b, I.chartGerm b = I.chartGerm a := ⟨a, rfl⟩
-  rw [torusMoveParam, dif_pos hk, gradingIndex_injective I hk.choose_spec]
+  rw [torusMoveParam, dite_eq_left hk, gradingIndex_injective I hk.choose_spec]
 
 theorem v_torusMoveParam_lt_one (I : CorrespondenceData Vp Λ kb red F V Tv r₀ om) (u : Fin I.D.r → O) (hu : ∀ a, Vp.v (u a - 1) < 1)
     (k : Fin I.A.j) : Vp.v (torusMoveParam I u k) < 1 := by
@@ -93,12 +93,12 @@ theorem one_add_torusMoveParam_pow_eq_one_of_ne (k : Fin I.A.j) (hk : ∀ a, o =
   unfold torusMoveParam
   split_ifs with hk'
   · have ⟨a, ha⟩ := hk'
-    rw [show w k = w (I.chartGerm a) by rw [ha], hw a, if_neg (fun h => hk a h ha)]
+    rw [show w k = w (I.chartGerm a) by rw [ha], hw a, ite_eq_right (fun h => hk a h ha)]
     simp
   · simp
 
 theorem one_add_torusMoveParam_pow_eq_of_eq_some (a : Fin I.D.r) (ho : o = some a) : (1 + torusMoveParam I u (I.chartGerm a)) ^ (w (I.chartGerm a)).toNat = u a := by
-  rw [torusMoveParam_gradingIndex, hw a, if_pos ho]
+  rw [torusMoveParam_gradingIndex, hw a, ite_eq_left ho]
   simp
 
 theorem prod_one_add_torusMoveParam_pow_cast {N : ℕ} (h : N = I.A.j) :

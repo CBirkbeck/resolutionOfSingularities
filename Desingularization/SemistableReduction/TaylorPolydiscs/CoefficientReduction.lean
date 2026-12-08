@@ -22,7 +22,7 @@ noncomputable def reduction (x : MvPowerSeries (Fin m) P) : MvPowerSeries (Fin m
 lemma coeff_liftToValuationSubring (x : MvPowerSeries (Fin m) P) (I) (h : ‖coeff I x‖ ≤ 1) :
     coeff I (liftToValuationSubring x) = ⟨coeff I x, mem_normValuationSubring_iff.2 h⟩ := by
   show (if h : ‖coeff I x‖ ≤ 1 then _ else _) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 lemma coeff_integralInclusion (s : MvPowerSeries (Fin m) (normValuationSubring P)) (I) : coeff I (integralInclusion s) = ((coeff I s : normValuationSubring P) : P) := by
   simp [integralInclusion, coeff_map]

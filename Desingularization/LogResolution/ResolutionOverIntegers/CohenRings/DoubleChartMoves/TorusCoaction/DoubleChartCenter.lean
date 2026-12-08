@@ -110,7 +110,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [hinv]; exact ha
     have hη : P'.η ⟨_, hmemP⟩ ≠ 0 := fun h => ((P'.ker ⟨_, hmemP⟩).mp h) hU
     have hn := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp P'.ξ P'.dist).2.2.2.2.1 (P'.η ⟨_, hmemP⟩)
-    rw [UntiltPoint.seminorm, dif_pos hmemP]
+    rw [UntiltPoint.seminorm, dite_eq_left hmemP]
     have hne' : untiltFieldNorm Vp P'.ξ (P'.η ⟨_, hmemP⟩) ≠ 0 := fun h => hη (hn.mp h)
     exact_mod_cast pos_iff_ne_zero.mpr hne'
   · by_contra hge

@@ -75,13 +75,13 @@ theorem exists_homogeneous_approx_baseEmbedding [CompleteSpace Ω] (hT : Henseli
         · exact hle.trans (heS d h).le
         · exact hle.trans (by rw [norm_zero]; exact zero_le_one)
     · have := norm_coeff_le_norm_eval hG hs'G hs1 H hHS d₀
-      rwa [hHc, if_pos hd₀S, he0, norm_one] at this
+      rwa [hHc, ite_eq_left hd₀S, he0, norm_one] at this
   have hun : ‖D.Y.u‖ = D.Y.ru := norm_parameter D
   have hru : (0 : ℝ) < D.Y.ru := by exact_mod_cast D.Y.ru_pos
   have hMγ : ‖c d₀‖ * (radius D : ℝ) ^ d₀.degree * (D.Y.ru : ℝ) ^ d₀.degree = ‖γ‖ := by
     rw [hγdef, norm_mul, norm_pow, mul_assoc, ← mul_pow]
     congr 2
-    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnnorm]
+    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnNorm]
     field_simp
   have hγn : 0 < ‖γ‖ := norm_pos_iff.2 hγ0
   have hy : ‖D.Q₀ (b : K) * D.Y.u ^ d₀.degree / γ‖ = 1 := by
@@ -89,10 +89,10 @@ theorem exists_homogeneous_approx_baseEmbedding [CompleteSpace Ω] (hT : Henseli
   let g : (Fin X.e →₀ ℕ) → Ω := fun d => if d ∈ Sf then 0 else c d
   have hfin0 : HasSum (fun d => if d ∈ Sf then c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i else 0)
       (∑ d ∈ Sf, if d ∈ Sf then c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i else 0) :=
-    hasSum_sum_of_ne_finset_zero (fun d hd => if_neg hd)
+    hasSum_sum_of_ne_finset_zero (fun d hd => ite_eq_right hd)
   have hfin : HasSum (fun d => if d ∈ Sf then c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i else 0)
       (∑ d ∈ Sf, c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i) := by
-    rwa [Finset.sum_congr rfl fun d hd => if_pos hd] at hfin0
+    rwa [Finset.sum_congr rfl fun d hd => ite_eq_left hd] at hfin0
   have hT := hs.sub hfin
   have hgf : (fun d => c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i -
       if d ∈ Sf then c d * ∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i else 0) =
@@ -116,8 +116,8 @@ theorem exists_homogeneous_approx_baseEmbedding [CompleteSpace Ω] (hT : Henseli
       ‖c d₀‖ * (radius D : ℝ) ^ d₀.degree := by
     rw [h1]
     by_cases hd1 : d₁ ∈ Sf
-    · simp only [g, if_pos hd1, norm_zero, zero_mul]; exact hMpos
-    · simp only [g, if_neg hd1]
+    · simp only [g, ite_eq_left hd1, norm_zero, zero_mul]; exact hMpos
+    · simp only [g, ite_eq_right hd1]
       exact lt_of_le_of_ne (hdom d₁) (fun h => hd1 ((hmemS d₁).2 h))
   have hsum : eval D.Y.s' H = ∑ d ∈ Sf, c d * (∏ i, (((X.ν₄ : K) : Ω) * D.τ i) ^ d i) * D.Y.u ^ d₀.degree / γ := by
     simp only [H, map_sum, eval_monomial, Finsupp.prod_pow]

@@ -78,7 +78,7 @@ lemma norm_evalTsum_sub_le_of_hasIntegralCoeffs {f : PolydiscSeries j P} (hf : H
   rw [norm_mul]
   by_cases hI : I = 0
   · subst hI; simp [coeff_zero_eq_constantCoeff_apply]; exact hr0
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     have hm := norm_monomialEval_le_pow_degree hr0 hab I
     have hdeg : 1 ≤ I.degree := by
       rw [Nat.one_le_iff_ne_zero]; intro h0; exact hI ((Finsupp.degree_eq_zero_iff I).1 h0)

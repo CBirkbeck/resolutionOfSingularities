@@ -103,7 +103,7 @@ theorem exists_untiltRingNorm_eval_le_mul_of_monic (V : PerfectCompleteValuation
     intro k
     by_cases hk : k = 0
     · subst hk; simp [hu'def, hF0]
-    · simp only [hu'def, if_neg hk]; exact hu k
+    · simp only [hu'def, ite_eq_right hk]; exact hu k
   have huk0 : untiltRingNorm V ξ (u' k0) = 1 := by
     have h := congrArg (untiltRingNorm V ξ) (hu' k0)
     rw [untiltRingNorm_mul V hN hξ, untiltRingNorm_pow V hN hξ, hγ, untiltRingNorm_mul V hN hξ, mul_comm, hk0] at h

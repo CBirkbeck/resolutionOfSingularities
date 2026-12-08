@@ -116,10 +116,10 @@ theorem baseLeMonomialFractionRing_denominatorGenerators_of_isRamifiedStepFull {
   refine ⟨S1, hS1, ?_⟩
   unfold denominatorGenerators
   cases hf : rc.fold
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     exact (hF hf).2.2.2.2.2.2.1
   · obtain ⟨S1p, hS1p, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hDen, -, -, -⟩ := hT hf
-    simp only [if_true, hS1p]
+    simp only [ite_true, hS1p]
     exact hDen
 
 theorem boundaryPSpanningStableUnderStepKind_isRamifiedStepFull_of_jacobianMembership (hHat : CompletionPBasisOfPBasisOfAdicFiner.{u} p) (hSI : CenterRingIsLocalNoetherianAdicWithPBasis.{u} p) (hM1 : MonomialsTransferAlongStep.{u} p)

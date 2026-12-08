@@ -19,35 +19,35 @@ variable (Y : LevelData p η t j hj κ)
 
 lemma seriesEvaluationOrZero_boundedSeries (f : Y.O) : seriesEvaluationOrZero Y f = Y.ξ f := by
   classical
-  rw [seriesEvaluationOrZero, dif_pos ((Y.O_eq f).1 f.2)]
+  rw [seriesEvaluationOrZero, dite_eq_left ((Y.O_eq f).1 f.2)]
 
 lemma seriesEvaluationOrZero_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f + g) = seriesEvaluationOrZero Y f + seriesEvaluationOrZero Y g := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_add]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dite_eq_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_add hf hg), dite_eq_left hf, dite_eq_left hg, ← RingHom.map_add]; rfl
 
 lemma seriesEvaluationOrZero_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f - g) = seriesEvaluationOrZero Y f - seriesEvaluationOrZero Y g := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dif_pos hf, dif_pos hg, ← RingHom.map_sub]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dite_eq_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg), dite_eq_left hf, dite_eq_left hg, ← RingHom.map_sub]; rfl
 
 lemma seriesEvaluationOrZero_mul {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) : seriesEvaluationOrZero Y (f * g) = seriesEvaluationOrZero Y f * seriesEvaluationOrZero Y g := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul hf hg), dif_pos hf, dif_pos hg, ← map_mul]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, seriesEvaluationOrZero, dite_eq_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul hf hg), dite_eq_left hf, dite_eq_left hg, ← map_mul]; rfl
 
 lemma seriesEvaluationOrZero_pow {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (m : ℕ) : seriesEvaluationOrZero Y (f ^ m) = seriesEvaluationOrZero Y f ^ m := by
   classical
-  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hf m), dif_pos hf, ← map_pow]; rfl
+  rw [seriesEvaluationOrZero, seriesEvaluationOrZero, dite_eq_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow hf m), dite_eq_left hf, ← map_pow]; rfl
 
 lemma seriesEvaluationOrZero_one : seriesEvaluationOrZero Y 1 = 1 := by
   classical
-  rw [seriesEvaluationOrZero, dif_pos Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, ← map_one Y.ξ]; rfl
+  rw [seriesEvaluationOrZero, dite_eq_left Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, ← map_one Y.ξ]; rfl
 
 lemma seriesEvaluationOrZero_zero : seriesEvaluationOrZero Y 0 = 0 := by
   classical
-  rw [seriesEvaluationOrZero, dif_pos Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero, ← map_zero Y.ξ]; rfl
+  rw [seriesEvaluationOrZero, dite_eq_left Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero, ← map_zero Y.ξ]; rfl
 
 lemma norm_seriesEvaluationOrZero {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : ‖seriesEvaluationOrZero Y f‖ = Desingularization.NonarchimedeanAnalysis.supNorm f := by
   classical
-  rw [seriesEvaluationOrZero, dif_pos hf, Y.ξ_iso]
+  rw [seriesEvaluationOrZero, dite_eq_left hf, Y.ξ_iso]
 
 lemma seriesEvaluationOrZero_sum {ι : Type*} (s : Finset ι) (f : ι → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n Y.P₀) (h : ∀ i, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (f i)) :
     seriesEvaluationOrZero Y (∑ i ∈ s, f i) = ∑ i ∈ s, seriesEvaluationOrZero Y (f i) := by

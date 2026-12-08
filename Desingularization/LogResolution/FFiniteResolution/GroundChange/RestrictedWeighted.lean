@@ -122,8 +122,8 @@ theorem coeff_truncOn [DecidableEq σ] (S : Finset (σ →₀ ℕ)) (f : MvPower
   rw [MvPolynomial.coeff_coe, truncOn, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
   by_cases hJ : J ∈ S
-  · rw [Finset.sum_eq_single_of_mem J hJ (fun b _ hb => if_neg hb), if_pos rfl, if_pos hJ]
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (fun (e : b = J) => hJ (e ▸ hb))), if_neg hJ]
+  · rw [Finset.sum_eq_single_of_mem J hJ (fun b _ hb => ite_eq_right hb), ite_eq_left rfl, ite_eq_left hJ]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (fun (e : b = J) => hJ (e ▸ hb))), ite_eq_right hJ]
 
 theorem norm_coeff_mul_le_mul {f g : MvPowerSeries σ E} {A B : ℝ} (hA : 0 ≤ A) (hf : ∀ I, ‖f I‖ ≤ A)
     (hg : ∀ I, ‖g I‖ ≤ B) (I : σ →₀ ℕ) : ‖(f * g) I‖ ≤ A * B := by
@@ -317,13 +317,13 @@ theorem exists_truncation_totalDegree_le {m : ℕ} (G : MvPowerSeries (Fin m) E)
       by_contra hn
       apply hc
       have := coeff_truncOn hfin.toFinset G s
-      rw [MvPolynomial.coeff_coe, if_neg hn] at this
+      rw [MvPolynomial.coeff_coe, ite_eq_right hn] at this
       exact this
     exact hfin.mem_toFinset.1 hs'
   · rw [coeff_truncOn]
     by_cases hI : I.degree ≤ d
-    · rw [if_pos (hfin.mem_toFinset.2 hI), if_pos hI]
-    · rw [if_neg (fun h => hI (hfin.mem_toFinset.1 h)), if_neg hI]
+    · rw [ite_eq_left (hfin.mem_toFinset.2 hI), ite_eq_left hI]
+    · rw [ite_eq_right (fun h => hI (hfin.mem_toFinset.1 h)), ite_eq_right hI]
 
 end
 
@@ -429,8 +429,8 @@ theorem exists_lowDegree_lift_add_small_of_isReduction (F : FrobeniusFiniteFrame
   · intro I
     by_cases hd : I.degree ≤ F.dg
     · obtain ⟨a, ha, hres⟩ := hGIsReduction I
-      exact ⟨a, by rw [hG0c I, if_pos hd]; exact ha, hres⟩
-    · refine ⟨0, by rw [hG0c I, if_neg hd]; rfl, ?_⟩
+      exact ⟨a, by rw [hG0c I, ite_eq_left hd]; exact ha, hres⟩
+    · refine ⟨0, by rw [hG0c I, ite_eq_right hd]; rfl, ?_⟩
       rw [map_zero, MvPolynomial.coeff_eq_zero_of_totalDegree_lt
         (by rw [← Finsupp.degree_apply]; exact lt_of_le_of_lt hGbd (not_le.1 hd))]
   · intro R''

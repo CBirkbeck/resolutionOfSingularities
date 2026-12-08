@@ -185,7 +185,7 @@ variable {p : ℕ} [hp : Fact p.Prime] [CharP E p]
 def closedUnitBall (E : Type u) [NormedField E] [IsUltrametricDist E] : Subring E where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, norm_mul] at *
+    simp only [Set.mem_ofPred_eq, norm_mul] at *
     nlinarith [norm_nonneg a, norm_nonneg b]
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
@@ -201,7 +201,7 @@ lemma hasPowComponents_of_orthonormalPBasis {z : σ → E} (hz : Desingularizati
   rw [← hc] at h1
   rw [mem_closedUnitBall]
   by_contra h
-  push_neg at h
+  push Not at h
   have : 1 < ‖c I‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
   linarith
 

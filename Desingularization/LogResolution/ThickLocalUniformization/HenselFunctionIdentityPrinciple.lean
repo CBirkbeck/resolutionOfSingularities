@@ -100,11 +100,11 @@ theorem maximalIdealMvPolynomial_eq_map_C {K : Type u} [Field K] (v : Valuation 
 def valuationLtOneIdeal {K : Type u} [Field K] (v : Valuation K ℝ≥0) (R : Subring K) (hR : R ≤ v.integer) : Ideal R where
   carrier := {r | v (r : K) < 1}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subring.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subring.coe_add] at *
     exact (v.map_add _ _).trans_lt (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, map_mul] at *
     exact (mul_le_of_le_one_left' (hR c.2)).trans_lt hx
 
 theorem valuation_lt_of_norm_lt {K F : Type u} [Field K] [NormedField F] {v : Valuation K ℝ≥0} (P : K →+* F) (hP : ∀ f, ‖P f‖₊ = v f)

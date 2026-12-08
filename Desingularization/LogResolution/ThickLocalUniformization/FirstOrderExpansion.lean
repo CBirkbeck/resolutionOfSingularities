@@ -35,7 +35,7 @@ theorem coeffNormLe_zero {c : ℝ} (h : 0 ≤ c) : CoeffNormLe c (0 : MvPolynomi
 
 theorem coeffNormLe_X (i : σ) : CoeffNormLe 1 (X i : MvPolynomial σ Ω) := fun d => by
   classical
-  rw [coeff_X']; split_ifs <;> simp
+  rw [coeff_X]; split_ifs <;> simp
 
 theorem CoeffNormLe.add {c : ℝ} {P Q : MvPolynomial σ Ω} (h : CoeffNormLe c P) (h' : CoeffNormLe c Q) : CoeffNormLe c (P + Q) := fun d => by
   rw [MvPolynomial.coeff_add_apply]; exact norm_add_le_of_norm_le (h d) (h' d)

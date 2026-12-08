@@ -128,7 +128,7 @@ include hR hv
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_algebraMap_eq_untiltHom (x : D.Rb) : ∃ c : O, algebraMap O (FractionRing O) c = τP.η ⟨x, hR x⟩ := by
   apply exists_algebraMap_eq_of_norm_le_one V
   have h := hv x
-  simp only [TiltPoint.seminorm, dif_pos (hR x)] at h
+  simp only [TiltPoint.seminorm, dite_eq_left (hR x)] at h
   exact_mod_cast h
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.integralEtaFun (x : D.Rb) : O := Classical.choose (exists_algebraMap_eq_untiltHom V D τP hR hv x)
@@ -147,7 +147,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   algebraMap_integralChoice_eq V D τP hR hv x
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.seminorm_coe_eq_valuation (x : D.Rb) : τP.seminorm (x : Kb) = (V.v (integralEtaHom V D τP hR hv x) : ℝ) := by
-  simp only [TiltPoint.seminorm, dif_pos (hR x)]
+  simp only [TiltPoint.seminorm, dite_eq_left (hR x)]
   rw [← algebraMap_integralValue_eq V D τP hR hv x, norm_algebraMap]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.pow_dvd_sub_of_approx {s : D.S} {m : ℕ} {x x' : D.Rb} (h : ApproximatesModPAndPow D s m x) (h' : ApproximatesModPAndPow D s m x') :

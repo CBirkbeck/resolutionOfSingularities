@@ -24,7 +24,7 @@ theorem inverseSolutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.
     (hga : IsGaussTuple (normValuation Ω) K.val a 1) (Y : PushedValuation X) : InverseSolutionIsGeneric Y := by
   intro t σ hs hsR
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
-  have hsR' : ∀ i, ‖σ i‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnnorm]; exact_mod_cast hsR i
+  have hsR' : ∀ i, ‖σ i‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnNorm]; exact_mod_cast hsR i
   have hgs : ∀ z, ‖(FF t).g.symm z‖ = ‖z‖ := fun z => by
     rw [← (FF t).iso, AlgEquiv.apply_symm_apply]
   set E := DerivationExtension.topologicalClosure (adjoinTuple K a) with hE
@@ -38,7 +38,7 @@ theorem inverseSolutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.
   have hq0 : p ^ X.D ≠ 0 := pow_ne_zero _ (by omega)
   have hGy := gaussBound_pow_of_gaussBound ι hq0 (gaussBound_normalizedParameter_topologicalClosure Y)
   have hyn : ∀ i, ‖normalizedParameter Y i ^ p ^ X.D‖ = R ^ p ^ X.D := fun i => by
-    rw [norm_pow, ← coe_nnnorm, nnnorm_normalizedParameter_eq]
+    rw [norm_pow, ← coe_nnNorm, nnnorm_normalizedParameter_eq]
   have hmem : ∀ l j, (FF t).g.symm ((X.ψ t l (Sum.inl j)).coeff X.D) ∈ E := fun l j =>
     toAlgEquiv_symm_mem_closure_adjoinTuple (FF t) (coeff_additiveSystem_mem_adjoinTuple X t l _ X.D)
   let A : Matrix (Fin X.e) (Fin X.e) E := fun l j => ⟨_, hmem l j⟩
@@ -65,7 +65,7 @@ theorem inverseSolutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.
       rw [(X.ψ_lead t).1]; split_ifs <;> simp
     have h2 : ∑ j, (fun z => (FF t).g.symm z) ((X.ψ t l (Sum.inr j)).coeff X.D) * σ j ^ p ^ X.D =
         σ l ^ p ^ X.D := by
-      simp only [hc1, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simp only [hc1, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     have h3 : lam l = ∑ j, ∑ i ∈ Finset.range X.D,
         (fun z => (FF t).g.symm z) ((X.ψ t l j).coeff i) * Sum.elim (normalizedParameter Y) σ j ^ p ^ i := by rw [hlam]
     rw [h2, ← h3] at h
@@ -83,7 +83,7 @@ theorem inverseSolutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.
     exact norm_sum_range_lower_terms_lt_pow hp hR (X.ψ t l) (fun z => (FF t).g.symm z) (fun j i => by rw [hgs]; exact norm_coeff_additiveSystem_le_one hB hga X t l j i)
       (Sum.elim (normalizedParameter Y) σ) (fun j => by
         cases j with
-        | inl j => rw [Sum.elim_inl, ← coe_nnnorm, nnnorm_normalizedParameter_eq]
+        | inl j => rw [Sum.elim_inl, ← coe_nnNorm, nnnorm_normalizedParameter_eq]
         | inr j => exact hsR' j)
   have hδ : ∀ l, ‖∑ j, ι (A⁻¹ l j) * lam j‖ < R ^ p ^ X.D := fun l =>
     norm_sum_lt_of_forall_norm_lt _ _ (pow_pos hR0 _) fun j _ => by

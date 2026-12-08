@@ -64,7 +64,7 @@ theorem component_mem_of_le_homogeneousSubmodule (G : TorusGrading k K j) {N : S
         sub_self])
   intro l hl
   have := key l (Finset.mem_union_left _ hl)
-  simp only [hl, if_true, sub_eq_zero] at this
+  simp only [hl, ite_true, sub_eq_zero] at this
   rw [this]
   exact (hd l).2
 

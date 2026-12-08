@@ -22,7 +22,7 @@ theorem nnnorm_variables (Z : LaterGaussExtension Y) (l : Fin (Z.m + 1)) : ‖pa
 theorem variables_ne_zero (Z : LaterGaussExtension Y) (l : Fin (Z.m + 1)) : parameterAndGaussVariables Z l ≠ 0 := by
   intro h
   have h1 := nnnorm_variables Z l
-  rw [h, nnnorm_zero] at h1
+  rw [h, nnNorm_zero] at h1
   revert h1
   refine Fin.cases ?_ (fun j => ?_) l
   · simp only [Fin.cons_zero]; exact fun h => (ne_of_lt Y.ru_pos) h
@@ -45,7 +45,7 @@ theorem laurentMonomial_mul (Z : LaterGaussExtension Y) (α α' : Fin X.C₂.r �
 theorem laurentMonomial_zero (Z : LaterGaussExtension Y) : laurentMonomial Z 0 0 = 1 := by simp [laurentMonomial]
 
 theorem nnnorm_prod_zpow_secondChart (α : Fin X.C₂.r → ℤ) : ‖∏ j, X.C₂.x j ^ α j‖₊ = ∏ j, normValuation Ω (X.C₂.x j) ^ α j := by
-  rw [nnnorm_prod]; simp_rw [nnnorm_zpow]; rfl
+  rw [nnNorm_prod]; simp_rw [nnNorm_zpow]; rfl
 
 theorem eq_of_norm_laurentMonomial_eq_one (Z : LaterGaussExtension Y) {α α' : Fin X.C₂.r → ℤ} {β : Fin (Z.m + 1) → ℤ}
     (h : ‖laurentMonomial Z α β‖ = 1) (h' : ‖laurentMonomial Z α' β‖ = 1) : α = α' := by
@@ -58,7 +58,7 @@ theorem eq_of_norm_laurentMonomial_eq_one (Z : LaterGaussExtension Y) {α α' : 
   have e' : ‖∏ j, X.C₂.x j ^ α j‖₊ = ‖∏ j, X.C₂.x j ^ α' j‖₊ := NNReal.eq (by simpa using e)
   rw [nnnorm_prod_zpow_secondChart, nnnorm_prod_zpow_secondChart] at e'
   have hx0 : ∀ j, normValuation Ω (X.C₂.x j) ≠ 0 := fun j => by
-    rw [normValuation_apply]; exact nnnorm_ne_zero_iff.2 (secondChart_monomialCoordinates_ne_zero j)
+    rw [normValuation_apply]; exact nnNorm_ne_zero_iff.2 (secondChart_monomialCoordinates_ne_zero j)
   have key : ∏ j, normValuation Ω (X.C₂.x j) ^ (α - α') j = 1 := by
     simp_rw [Pi.sub_apply, zpow_sub₀ (hx0 _), div_eq_mul_inv, Finset.prod_mul_distrib,
       Finset.prod_inv_distrib, e']

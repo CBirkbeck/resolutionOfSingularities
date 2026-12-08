@@ -37,8 +37,8 @@ theorem eq_zero_of_eval_algebraMap_eq_zero [Infinite κ] (P : A[X]) (h : ∀ t :
   by_cases hj : j ≤ P.natDegree
   · have := congrArg (fun Q => Q.coeff j) h0
     simp only [hPl, finsetSum_coeff, Polynomial.coeff_monomial_apply, coeff_zero] at this
-    rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
-      if_pos rfl] at this
+    rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb) (fun hn => absurd (Finset.mem_range.2 (by omega)) hn),
+      ite_eq_left rfl] at this
     exact this
   · rw [coeff_eq_zero_of_natDegree_lt (by omega), map_zero]
 

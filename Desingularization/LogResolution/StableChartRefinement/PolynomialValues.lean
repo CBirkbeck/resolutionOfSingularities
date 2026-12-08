@@ -100,7 +100,7 @@ theorem centerRing_sup_adjoin_le_polynomialValues (C : ValuationChart (normValua
     · simp
   · rintro _ ⟨i, rfl⟩
     refine ⟨X i, fun d => ?_, by simp⟩
-    rw [coeff_X']
+    rw [coeff_X]
     split_ifs
     · simp
     · simp

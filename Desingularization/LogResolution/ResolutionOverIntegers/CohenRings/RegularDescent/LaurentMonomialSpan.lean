@@ -68,7 +68,7 @@ theorem exists_laurentMonomials_span_eq_localizationAt [IsNoetherianRing k] (hB 
       (fun m _ => hBR (prod_pow_mul_prod_pow_mem_polynomialChart c v _ _))
       (fun m hm => by
         have hm' : m ∈ hTf.toFinset := (Set.Finite.mem_toFinset hTf).2 hm
-        rw [if_pos hm]
+        rw [ite_eq_left hm]
         exact ⟨hu m hm', he m hm'⟩)
     rw [this, Finset.coe_image, Set.Finite.coe_toFinset]
 

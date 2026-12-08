@@ -48,8 +48,8 @@ lemma mapDomain_restrictBase_add_mapDomain_restrictFiber (hj : j ≤ n) (I : Fin
   ext x
   rw [Finsupp.add_apply, mapDomain_castLE_apply, mapDomain_subtypeVal_apply]
   by_cases h : (x : ℕ) < j
-  · rw [dif_pos h, dif_neg (by omega), add_zero, restrictBase_apply]; rfl
-  · rw [dif_neg h, dif_pos (by omega), zero_add, restrictFiber_apply]
+  · rw [dite_eq_left h, dite_eq_right (by omega), add_zero, restrictBase_apply]; rfl
+  · rw [dite_eq_right h, dite_eq_left (by omega), zero_add, restrictFiber_apply]
 
 lemma mapDomain_castLE_restrictBase (hj : j ≤ n) {I : Fin n →₀ ℕ} (hI : SupportInBase j I) :
     Finsupp.mapDomain (Fin.castLE hj) (restrictBase hj I) = I := by
@@ -92,14 +92,14 @@ lemma coeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalys
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictBase hj I)]
-    · rw [if_pos (mapDomain_castLE_restrictBase hj hI)]
-    · intro d hd; rw [if_neg]; intro h; apply hd; rw [← h, restrictBase_mapDomain_castLE]
+    · rw [ite_eq_left (mapDomain_castLE_restrictBase hj hI)]
+    · intro d hd; rw [ite_eq_right]; intro h; apply hd; rw [← h, restrictBase_mapDomain_castLE]
   · rw [finsum_eq_zero_of_forall_eq_zero]
-    intro d; rw [if_neg]; rintro rfl; exact hI (supportInBase_mapDomain_castLE hj d)
+    intro d; rw [ite_eq_right]; rintro rfl; exact hI (supportInBase_mapDomain_castLE hj d)
 
 lemma coeff_mapDomain_castLE_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (baseToAll hj f) = coeff d f := by
-  rw [coeff_baseToAll, if_pos (supportInBase_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
+  rw [coeff_baseToAll, ite_eq_left (supportInBase_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
 
 noncomputable def liftAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 
@@ -161,11 +161,11 @@ lemma mapDomain_castLE_apply_castLE (hj : j ≤ n) (d : Fin j →₀ ℕ) (m : F
 
 lemma mapDomain_subtypeVal_apply_castLE (hj : j ≤ n) (e : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain Subtype.val e (Fin.castLE hj m) = 0 := by
-  rw [mapDomain_subtypeVal_apply, dif_neg]; simp
+  rw [mapDomain_subtypeVal_apply, dite_eq_right]; simp
 
 lemma mapDomain_castLE_apply_frameIndex (hj : j ≤ n) (d : Fin j →₀ ℕ) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) :
     Finsupp.mapDomain (Fin.castLE hj) d y.1 = 0 := by
-  rw [mapDomain_castLE_apply, dif_neg]; have := y.2; omega
+  rw [mapDomain_castLE_apply, dite_eq_right]; have := y.2; omega
 
 lemma mapDomain_subtypeVal_apply_frameIndex (e : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : Finsupp.mapDomain Subtype.val e y.1 = e y :=
   Finsupp.mapDomain_apply_of_injective Subtype.val_injective e y

@@ -27,7 +27,7 @@ lemma evalAt_C (z : Fin m → P) (a : P) : Desingularization.NonarchimedeanAnaly
   unfold Desingularization.NonarchimedeanAnalysis.evalTsum
   rw [tsum_eq_single 0]
   · simp
-  · intro I hI; rw [coeff_C, if_neg hI, zero_mul]
+  · intro I hI; rw [coeff_C, ite_eq_right hI, zero_mul]
 
 lemma isRestr_sum_smul {r : ℕ} (c : Fin r → P) (F : Fin r → MvPowerSeries (Fin m) P)
     (hF : ∀ a, Desingularization.NonarchimedeanAnalysis.IsRestricted (F a)) : Desingularization.NonarchimedeanAnalysis.IsRestricted (∑ a, c a • F a) := by

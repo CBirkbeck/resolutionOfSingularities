@@ -39,7 +39,7 @@ noncomputable def residue (x : T.KK) : ResidueFractionField (Fin n ⊕ Fin n') E
   if h : ‖(x : P)‖ ≤ 1 then reduction _ _ ⟨taylorMap T E x, hasCoeffNormLeOne_taylorMap T E h⟩ else 0
 
 lemma residue_eq_reduction_taylorMap {x : T.KK} (h : ‖(x : P)‖ ≤ 1) : residue T E x = reduction _ _ ⟨taylorMap T E x, hasCoeffNormLeOne_taylorMap T E h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 lemma norm_add_le_one {x y : P} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x + y‖ ≤ 1 :=
   (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy)

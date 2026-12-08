@@ -236,7 +236,7 @@ lemma isRestricted_monomial {σ : Type} (a : σ →₀ ℕ) (c : E) : Desingular
   rw [MvPowerSeries.coeff_monomial] at this
   by_contra hne
   have hne' : I ≠ a := fun h => hne (by simp [h])
-  rw [if_neg hne', norm_zero] at this; linarith
+  rw [ite_eq_right hne', norm_zero] at this; linarith
 
 lemma isRestricted_relationsAtZero (i : Fin F.nf) : Desingularization.NonarchimedeanAnalysis.IsRestricted (F.relationsAtZero i) :=
   ResidualIndependence.WeightedTateMembership.isRestricted_restrictYZero_of_memWeightedTate le_rfl (ResidualIndependence.WeightedTateMembership.memWeightedTate_relationSeries F le_rfl le_rfl (by norm_num)
@@ -312,8 +312,8 @@ theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWith
     refine Finset.sum_congr rfl fun r' _ => ?_
     rw [MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_monomial]
     by_cases hJ : J = a r'
-    · rw [if_pos hJ, if_pos hJ.symm, mul_one]
-    · rw [if_neg hJ, if_neg (Ne.symm hJ), mul_zero]
+    · rw [ite_eq_left hJ, ite_eq_left hJ.symm, mul_one]
+    · rw [ite_eq_right hJ, ite_eq_right (Ne.symm hJ), mul_zero]
   let wJ : (Fin F.m →₀ ℕ) → normValuationSubring E := fun J => ∑ r', if a r' = J then w r' else 0
   have hwJ : ∀ J, ((wJ J : normValuationSubring E) : E) = u * MvPowerSeries.coeff J Qs := fun J => by
     rw [hQsJ, Finset.mul_sum]
@@ -365,15 +365,15 @@ theorem norm_le_residueNormModXZeroSubOne_of_not_pivot (h : F.ReducedIdealEqWith
     have : MvPolynomial.coeff (β t) Gb' = 0 := by
       rw [hGb', MvPolynomial.coeff_sum]
       refine Finset.sum_eq_zero fun r' _ => ?_
-      rw [MvPolynomial.coeff_monomial, if_neg (hnp r' t)]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right (hnp r' t)]
     rw [this, zero_smul]
   have hone : MvPolynomial.coeff (a r1) Gb' = 1 := by
     rw [hGb', MvPolynomial.coeff_sum, Finset.sum_eq_single r1]
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
       have : w r1 = 1 := Subtype.ext (by simp [w, hu, inv_mul_cancel₀ hb1])
       rw [this, map_one]
     · intro r' _ hr'
-      rw [MvPolynomial.coeff_monomial, if_neg (fun h => hr' (ha h))]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hr' (ha h))]
     · intro h; exact absurd (Finset.mem_univ r1) h
   rw [hzero, MvPolynomial.coeff_zero_apply] at hone
   exact zero_ne_one hone
@@ -411,9 +411,9 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
   have hinj : Function.Injective β := by
     intro s₁ s₂ h12
     have h1 := hp s₁ s₂
-    rw [← h12, hp s₁ s₁, if_pos rfl] at h1
+    rw [← h12, hp s₁ s₁, ite_eq_left rfl] at h1
     by_contra hne
-    rw [if_neg hne] at h1
+    rw [ite_eq_right hne] at h1
     exact one_ne_zero h1
   set e : Fin d → Fin d → E := fun s s' =>
     MvPolynomial.coeff (β s') (G0 s) - if s = s' then 1 else 0 with he
@@ -435,9 +435,9 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
   have hc1 : c < 1 := by
     rw [hc, ← NNReal.coe_one, NNReal.coe_lt_coe]
     refine (Finset.sup_lt_iff (by norm_num)).2 fun x _ => ?_
-    rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]; exact he1 x.1 x.2
+    rw [← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]; exact he1 x.1 x.2
   have hec : ∀ s s', ‖e s s'‖ ≤ c := fun s s' => by
-    rw [hc, ← coe_nnnorm, NNReal.coe_le_coe]
+    rw [hc, ← coe_nnNorm, NNReal.coe_le_coe]
     exact Finset.le_sup (f := fun x : Fin d × Fin d => ‖e x.1 x.2‖₊) (Finset.mem_univ (s, s'))
   set corr : Fin d → MvPolynomial (Fin m) E := fun s => ∑ s', MvPolynomial.monomial (β s') (e s s')
     with hcorr
@@ -452,7 +452,7 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
     · simpa using hc0
   have hβdeg : ∀ s', ((β s').sum fun _ e => e) ≤ dg := fun s' => by
     refine le_trans (MvPolynomial.le_totalDegree ?_) (hdeg s')
-    rw [MvPolynomial.mem_support_iff, hp, if_pos rfl]; exact one_ne_zero
+    rw [MvPolynomial.mem_support_iff, hp, ite_eq_left rfl]; exact one_ne_zero
   refine ⟨fun s => G0 s - corr s, c, hc0, hc1, fun s => ?_, fun s I => ?_, fun s => ?_, fun s s' => ?_,
     fun s I => ?_, fun s I hI => ?_⟩
   · refine (MvPolynomial.totalDegree_sub _ _).trans (max_le (hG0deg s) ?_)
@@ -470,8 +470,8 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
       exact lt_of_le_of_lt (hcorr_le s I) hc1
   · show MvPolynomial.coeff (β s') (G0 s - corr s) = _
     rw [MvPolynomial.coeff_sub, hcc, Finset.sum_eq_single s']
-    · rw [if_pos rfl, he]; ring
-    · intro s'' _ hs''; rw [if_neg (fun h => hs'' (hinj h))]
+    · rw [ite_eq_left rfl, he]; ring
+    · intro s'' _ hs''; rw [ite_eq_right (fun h => hs'' (hinj h))]
     · intro h; exact absurd (Finset.mem_univ s') h
   · show ‖MvPolynomial.coeff I (G0 s - (G0 s - corr s))‖ ≤ c
     rw [sub_sub_cancel]; exact hcorr_le s I
@@ -480,7 +480,7 @@ theorem exists_pivot_normalized_lift {m d dg : ℕ} (Gb : Fin d → MvPolynomial
       rwa [this] at hI
     rw [hcc] at hI'
     obtain ⟨s', _, hs'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hI'
-    have : β s' = I := by by_contra hne; exact hs' (if_neg hne)
+    have : β s' = I := by by_contra hne; exact hs' (ite_eq_right hne)
     rw [← this]; exact hβdeg s'
 
 end
@@ -725,9 +725,9 @@ lemma memWeightedTate_ofXSeries {R ε : ℝ} {q : MvPowerSeries (Fin m) E} (hq :
   have hc : MvPowerSeries.coeff I (ResidualIndependence.WeightedTateMembership.ofXSeries (M1 := M1) q) =
       if ∀ r, I (Sum.inr r) = 0 then MvPowerSeries.coeff (ResidualIndependence.WeightedTateMembership.restrictX I) q else 0 := rfl
   by_cases hY : ∀ r, I (Sum.inr r) = 0
-  · rw [hc, if_pos hY, ← ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY, radiusEpsWeight_inlMultiIndex, ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY] at hI'
+  · rw [hc, ite_eq_left hY, ← ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY, radiusEpsWeight_inlMultiIndex, ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY] at hI'
     exact ⟨ResidualIndependence.WeightedTateMembership.restrictX I, hI', ResidualIndependence.WeightedTateMembership.inlMultiIndex_restrictX_of_inr_eq_zero I hY⟩
-  · rw [hc, if_neg hY, norm_zero, zero_mul] at hI'; linarith
+  · rw [hc, ite_eq_right hY, norm_zero, zero_mul] at hI'; linarith
 
 lemma isRestrictedRadius_restrictYZero {R ε : ℝ} {f : MvPowerSeries (Fin m ⊕ Fin M1) E} (hf : ResidualIndependence.WeightedTateMembership.MemWeightedTate R ε f) :
     IsRestrictedRadius R (restrictYZero f) := by
@@ -1151,7 +1151,7 @@ theorem norm_coeff_linearSubst_sub_le_of_preservesOrthonormal (hS : ResidueNormS
     intro t
     rw [hremd, MvPolynomial.coeff_sub, MvPolynomial.coeff_sum]
     simp only [MvPolynomial.coeff_smul, MvPolynomial.coeff_map, hpiv, smul_eq_mul, apply_ite T₂, map_one,
-      map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, sub_self]
+      map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, sub_self]
   have hnp : ∀ r t, a r ≠ β' t := fun r t h => by
     have hm : a r ∈ S := (e.symm r).2
     rw [h] at hm; exact (MvPolynomial.mem_support_iff.1 hm) (hpivrem t)

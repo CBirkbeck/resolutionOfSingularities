@@ -36,7 +36,7 @@ theorem exists_mem_fieldRange_near_mul_eval_pow [CompleteSpace Ω] [Desingulariz
     rw [hXα]; exact Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (X.C₃.valIndep.1 i)
   have hXαn : ‖(XαK : Ω)‖ = ‖γ‖ ^ Nn := by
     have h1 := congrArg (fun z : ℝ≥0 => (z : ℝ)) hα
-    simp only [NNReal.coe_pow, coe_nnnorm, NNReal.coe_prod, NNReal.coe_zpow] at h1
+    simp only [NNReal.coe_pow, coe_nnNorm, NNReal.coe_prod, NNReal.coe_zpow] at h1
     rw [hXα, norm_prod]; simp only [norm_zpow]; rw [← h1, hh₀]
   choose hxi ε hε heq using fun i => exists_baseEmbedding_monomialCoordinates_eq_mul D i
   have hQX : D.Q₀ XαK = (XαK : Ω) * ∏ i, ε i ^ α i := by

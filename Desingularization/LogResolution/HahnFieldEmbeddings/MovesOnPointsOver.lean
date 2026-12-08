@@ -10,12 +10,12 @@ universe u
 variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ] {K : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {N : ℕ}
 
 theorem isIsometricPoint_of_mem_pointsOver {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) : IsIsometricPoint (Desingularization.restrict (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K) P :=
-  fun f => NNReal.eq (by rw [coe_nnnorm]; exact h f)
+  fun f => NNReal.eq (by rw [coe_nnNorm]; exact h f)
 
 theorem mem_pointsOver_of_isIsometricPoint {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : IsIsometricPoint (Desingularization.restrict (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K) P) : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K) :=
   fun f => by
     have := congrArg NNReal.toReal (h f)
-    rw [coe_nnnorm] at this
+    rw [coe_nnNorm] at this
     exact this
 
 theorem preservesValuation_of_mem_pointsOver {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) : PreservesValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P :=

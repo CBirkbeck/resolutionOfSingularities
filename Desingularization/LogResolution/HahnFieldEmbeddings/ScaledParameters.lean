@@ -46,7 +46,7 @@ theorem isGaussPoint_integerInclusion_scaledParams (Z : GaussExtension Y) : Desi
   refine ⟨fun i => ?_, fun q d => ?_⟩
   · have := hG.1 i
     rw [NormedField.valuation_apply] at this
-    have h : ‖Y.s' i‖ = 1 := by rw [← coe_nnnorm, this]; simp
+    have h : ‖Y.s' i‖ = 1 := by rw [← coe_nnNorm, this]; simp
     exact h.le
   · have h := hG.2 (MvPolynomial.map (extensionValuation Z).integer.subtype q) d
     rw [coeff_map, eval₂_map] at h

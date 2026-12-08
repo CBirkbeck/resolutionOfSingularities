@@ -21,7 +21,7 @@ theorem sum_tmul_ne_zero_of_linearIndependent {K V W : Type*} [Field K] [AddComm
   intro h
   have h1 := congrArg (contractWithLinearForm (W := W) φ) h
   simp only [map_sum, contractWithLinearForm_tmul, map_zero, hφ, ite_smul, one_smul, zero_smul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h1
   exact hr h1
 
 section
@@ -131,7 +131,7 @@ theorem mul_projectiveTensorNorm_le [IsAlgClosed P] (z z' : E ⊗[P] N) : projec
       projectiveTensorNorm P ((∑ s, v s ⊗ₜ[P] mm s) * (∑ t, v' t ⊗ₜ[P] mm' t)) :=
     fun q => norm_coeff_le_projectiveTensorNorm hE hN hsph hon w (isNormOrthonormal_of_sum_elim_right hw) _ hzz q
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hAle : ∀ k j, ‖A k j‖ ≤ 1 := fun k j => by
     have := hw.2 (A k) j
     rw [hA k, norm_mul, hv.norm_eq_one hE, hv'.norm_eq_one hE, mul_one] at this

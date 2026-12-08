@@ -76,7 +76,7 @@ lemma ne_zero_of_isDistinguished {ξ : WittVector p O} (hξ : IsDistinguished V 
   have hc := congrArg (WittVector.constantCoeff : WittVector p O →+* O) h0
   rw [map_add, map_mul, coeff_zero_teichmuller, coeff_zero_p, zero_mul, add_zero, map_zero] at hc
   rw [hc, WittVector.teichmuller_zero, zero_add] at h0
-  exact WittVector.p_nonzero p O (hw.mul_left_eq_zero.1 h0)
+  exact WittVector.p_ne_zero p O (hw.mul_left_eq_zero.1 h0)
 
 lemma mem_span_teichmuller_of_distinguished_mul_mem (hN : UntiltNormIsValuation V) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) {e : O}
     (he : e ≠ 0) {z : WittVector p O}

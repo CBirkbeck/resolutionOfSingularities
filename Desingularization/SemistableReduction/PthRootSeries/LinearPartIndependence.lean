@@ -26,7 +26,7 @@ theorem algebraicIndependent_of_det_linearPartMatrix_ne_zero {B : IntermediateFi
   have hu0 : ∀ b, constantCoeff (u b) = 0 := fun b => by simp [hu, hc]
   have hlu : linearPartMatrix u = linearPartMatrix fun b => Φ (x b) := by
     ext l m; simp only [linearPartMatrix, Matrix.of_apply, hu, map_sub, coeff_C]
-    rw [if_neg, sub_zero]; intro h; have := congrArg (fun J => J m) h; simp at this
+    rw [ite_eq_right, sub_zero]; intro h; have := congrArg (fun J => J m) h; simp at this
   rw [algebraicIndependent_iff]
   intro Q hQ
   have h1 : Φ (MvPolynomial.aeval x Q) = MvPolynomial.aeval (fun b => Φ (x b)) (Q.map ηB) := by

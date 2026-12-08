@@ -54,7 +54,7 @@ lemma aux_eval₂_le {R : Type*} [CommSemiring R] {σ : Type*} (f : R →+* F) (
 lemma mem_valuationSubring_iff {x : F} : x ∈ (NormedField.valuation (K := F)).valuationSubring ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff]
   show ‖x‖₊ ≤ 1 ↔ _
-  rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 lemma isUnit_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -92,7 +92,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ else 0
 
 lemma residue_eq_residue_mk {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ := by
-  rw [ReductionLiftModIdeal.residue, dif_pos h]
+  rw [ReductionLiftModIdeal.residue, dite_eq_left h]
 
 lemma residue_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residue (a : F) = IsLocalRing.residue _ a := by

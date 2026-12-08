@@ -270,7 +270,7 @@ theorem exists_untiltRingHom_centered_monomial_ne_zero (hAC : MonicPolynomialsHa
     (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime (quotientPrime C' z)) (quotientPrime C' z) _).mpr
       (Ideal.mem_map_of_mem _ hxz)
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hg : ι (q (C'.monomial * C'.monomial)) ≠ 0 := by rw [map_mul, map_mul]; exact mul_ne_zero hx0 hx0
   have hmem := hVAL (q C'.monomial) (q (C'.monomial * C'.monomial)) hg (fun ξ η₀ hd hc => by
     rw [hno ξ η₀ hd hc, (untiltRingNorm_eq_zero_iff V hd 0).2 rfl]; exact bot_le)
@@ -370,11 +370,11 @@ theorem prod_dite_mem_eq_prod_equivFin_symm {M : Type*} [CommMonoid M] {n : ℕ}
       ∏ j : Fin Lz.card, F (Lz.equivFin.symm j) (g j) := by
   classical
   have h1 : ∏ l ∈ Lzᶜ, F l (if h : l ∈ Lz then g (Lz.equivFin ⟨l, h⟩) else 0) = 1 :=
-    Finset.prod_eq_one fun l hl => by rw [dif_neg (Finset.mem_compl.mp hl), hF]
+    Finset.prod_eq_one fun l hl => by rw [dite_eq_right (Finset.mem_compl.mp hl), hF]
   rw [← Finset.prod_mul_prod_compl Lz, h1, mul_one,
     prod_finset_eq_prod_equivFin_symm Lz (fun l => F l (if h : l ∈ Lz then g (Lz.equivFin ⟨l, h⟩) else 0))]
   refine Finset.prod_congr rfl fun j _ => ?_
-  rw [dif_pos (Lz.equivFin.symm j).2]
+  rw [dite_eq_left (Lz.equivFin.symm j).2]
   simp
 
 theorem exists_toRingHom_monomial_eq_monomial_mul_unit {n : ℕ} {S S' : Type u} [CommRing S] [CommRing S'] (C : StrictLogChart p n S) (C' : StrictLogChart p n S')

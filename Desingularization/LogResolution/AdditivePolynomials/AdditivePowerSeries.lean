@@ -23,7 +23,7 @@ theorem coeff_pow_prime_pow (f : E⟦X⟧) (n k : ℕ) :
     ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_iterateFrobenius_expand, Polynomial.coeff_map,
     Polynomial.coeff_expand hpn]
   split_ifs with h
-  · rw [iterateFrobenius_def, coeff_trunc, if_pos]
+  · rw [iterateFrobenius_def, coeff_trunc, ite_eq_left]
     calc k / p ^ n ≤ k := Nat.div_le_self _ _
       _ < k + 1 := Nat.lt_succ_self k
   · simp

@@ -19,9 +19,9 @@ lemma exists_mvPolynomial_fin_one_eval_eq (G : Polynomial P) : ∃ Gm : MvPolyno
     rw [MvPolynomial.coeff_sum]
     simp only [MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single (I 0)]
-    · rw [if_pos hI.symm]
+    · rw [ite_eq_left hI.symm]
     · intro n _ hn
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; apply hn
       have := congrArg (fun J : Fin 1 →₀ ℕ => J 0) h
       simpa using this

@@ -49,7 +49,7 @@ theorem eq_C_mul_one_add_C_mul_rescaleDivSeries (i : K →ₐ[k] K') (T : K') {�
   by_cases hd : d = 0
   · subst hd
     simp [coeff_zero_eq_constantCoeff_apply, hU]
-  · simp only [hd, if_false, zero_add, map_mul]
+  · simp only [hd, ite_false, zero_add, map_mul]
     ring
 
 theorem eq_C_add_C_mul_rescaleDivSeries (i : K →ₐ[k] K') (T : K') {σ' : Type} {N' : ℕ} (e' : Fin N' ≃ σ') (f : K)

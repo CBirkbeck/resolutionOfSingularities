@@ -91,7 +91,7 @@ theorem movesFormBallWithoutBase {k : Type u} [CommRing k] [IsLocalRing k] : Mov
       exact D.exists_mem_pointAndOpenMoves_correspondsToBallPoint hac hCy hPtF h1 θ hθ h𝔭 θL hθL hξ' hu X' rfl hPt hcen hR₁ hAX S hSA
         (fun s hs => exists_algebraMap_eq_of_mem_piece_zero X'.F.G X'.v hv X'.degv X'.deg0 X'.gen (hS0 s hs)) hπS X'.degv X'.deg0 hinj hPR
         hvle ε ψ hψ
-  · push_neg at hvle
+  · push Not at hvle
     obtain ⟨i, hi⟩ := hvle
     obtain ⟨ι, hι⟩ := exists_correspondsToBallPoint_fin_zero hCy (localizationAt A 𝔭) hcen.1 (fun f hf => (hcen.2 f hf).1) hξ'
     refine ⟨0, a₀, _, ι, ha₀, ⟨constantCoeffAlgHom p O 0, ⟨fun j => j.elim0, fun j => j.elim0⟩, hι _⟩, ?_,

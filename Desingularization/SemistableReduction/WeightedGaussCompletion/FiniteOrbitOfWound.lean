@@ -130,7 +130,7 @@ theorem finite_orbit_of_isWound {p : ℕ} [Fact p.Prime] (hUnitriangularNormLeOn
   letI : Algebra κ M := P.i.toAlgebra
   have hR : Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.IsTrivialNormWithResidueField κ M := ⟨fun c hc => by
       show ‖P.i c‖₊ = 1
-      exact NNReal.coe_injective (by rw [coe_nnnorm]; exact P.triv c hc),
+      exact NNReal.coe_injective (by rw [coe_nnNorm]; exact P.triv c hc),
     fun y hy => by
       obtain ⟨c, hc⟩ := P.res y (by exact_mod_cast hy)
       refine ⟨c, ?_⟩

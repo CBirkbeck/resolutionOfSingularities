@@ -74,7 +74,7 @@ lemma homogeneousComponent_mul_of_isHomogeneous {ν : Type*} (c g : MvPolynomial
       simp only [Finset.mem_range, not_lt] at hmem
       omega
   · refine Finset.sum_eq_zero fun i _ => ?_
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
 
 end
 

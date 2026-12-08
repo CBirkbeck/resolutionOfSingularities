@@ -68,7 +68,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.liftFromChartRing_zero (c : ZariskiChart p π U) : liftFromChartRing c 0 = 0 := by
   classical
   unfold liftFromChartRing
-  rw [if_pos (map_zero _)]
+  rw [ite_eq_left (map_zero _)]
 
 noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.evalPolynomial (c : ZariskiChart p π U) {l : ℕ} (v : Fin l → K') : MvPolynomial (Fin l) c.A →+* K' :=
   MvPolynomial.eval₂Hom (chartAlgebraMap c) v

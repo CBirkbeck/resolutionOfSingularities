@@ -90,13 +90,13 @@ theorem exists_spanIn_eq_prod_pow (hSA : S ⊆ A) (hp : p.IsPrime)
   have hfac : ∀ c ∈ Finset.univ, AssociatedIn (localizationAt A p) (x c ^ e c) (∏ i, y i ^ E c i) := by
     intro c _
     by_cases h : e c ≠ 0
-    · have hι : ι c = some (hc c h).choose := dif_pos h
+    · have hι : ι c = some (hc c h).choose := dite_eq_left h
       rw [Finset.prod_eq_single (hc c h).choose]
-      · simp only [E, hι, if_true]
+      · simp only [E, hι, ite_true]
         exact (hc c h).choose_spec.pow _
       · intro i _ hi
         have : ¬ ι c = some i := by rw [hι]; simpa [eq_comm] using hi
-        simp only [E, if_neg this, pow_zero]
+        simp only [E, ite_eq_right this, pow_zero]
       · intro h'
         exact absurd (Finset.mem_univ _) h'
     · have h0 : e c = 0 := not_not.1 h

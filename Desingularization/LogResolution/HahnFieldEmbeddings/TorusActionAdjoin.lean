@@ -107,7 +107,7 @@ theorem exists_isTorusAction_adjoinTuple [Desingularization.LogResolution.IsPerf
       change j₂ (j (b i')) = j₃ (j (b i'))
       rw [hjb i', map_mul, map_mul, hb2, hb3, hjU j₂ hK2, hjU j₃ hj3FixK, hj₂a, hj₃a]
       split_ifs
-      · simp only [c, if_pos rfl]
+      · simp only [c, ite_eq_left rfl]
         push_cast
         ring
       · ring

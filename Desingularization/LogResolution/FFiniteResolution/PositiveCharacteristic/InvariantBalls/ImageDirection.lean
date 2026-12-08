@@ -308,24 +308,24 @@ theorem transportAlgHom_coord_of_isCoordinateTranslation (hL : IsImageOf P L) (C
   have hfe : f = equivImage P L hL (C.coord i) := by rw [← hf', RingEquiv.apply_symm_apply]
   rw [transportAlgHom_apply, hf', hax.2 i]
   by_cases h : i = l
-  · rw [if_pos h, if_pos h]
+  · rw [ite_eq_left h, ite_eq_left h]
     rcases i with i | i | i
-    · rw [if_pos (show C.isLogCoord (Sum.inl i) = true from rfl)]
+    · rw [ite_eq_left (show C.isLogCoord (Sum.inl i) = true from rfl)]
       have hne : n = f := by
         apply Subtype.ext; rw [hn, hf2]; rfl
       rw [hne, map_mul, map_add, map_one, MvPowerSeries.map_C, MvPowerSeries.map_X, mul_add, mul_one, hfe]
       rfl
-    · rw [if_neg (show ¬ (C.isLogCoord (Sum.inr (Sum.inl i)) = true) from Bool.false_ne_true)]
+    · rw [ite_eq_right (show ¬ (C.isLogCoord (Sum.inr (Sum.inl i)) = true) from Bool.false_ne_true)]
       have hne : n = 1 := by
         apply Subtype.ext; rw [hn]; rfl
       rw [hne, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
-    · rw [if_neg (show ¬ (C.isLogCoord (Sum.inr (Sum.inr i)) = true) from Bool.false_ne_true)]
+    · rw [ite_eq_right (show ¬ (C.isLogCoord (Sum.inr (Sum.inr i)) = true) from Bool.false_ne_true)]
       have hne : n = 1 := by
         apply Subtype.ext; rw [hn]; rfl
       rw [hne, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, hfe, map_one, one_mul]
       rfl
-  · rw [if_neg h, if_neg h, add_zero, MvPowerSeries.map_C, hfe]
+  · rw [ite_eq_right h, ite_eq_right h, add_zero, MvPowerSeries.map_C, hfe]
     rfl
 
 noncomputable def imageDirection [Desingularization.LogResolution.FFiniteCharPos k] (hP : IsIsometricEmbedding η P) (hL : IsImageOf P L) (C : LogRegularLocalRing η) (l : C.CoordinateIndex)

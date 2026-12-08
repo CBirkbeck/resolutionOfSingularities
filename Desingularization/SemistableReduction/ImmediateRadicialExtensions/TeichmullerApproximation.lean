@@ -79,7 +79,7 @@ theorem monomialProd_le_valuation_basisMonomial {ν : A → ℝ≥0} (hν : IsUl
     (I : Fin n → Fin p) : ν (monomialProd p (ℓ ∘ u) I) ≤ vH (basisMonomial u I) := by
   refine (hν.prod_le _ _).trans ?_
   rw [basisMonomial, map_prod]
-  exact Finset.prod_le_prod' fun i _ => (hν.pow_le _ _).trans
+  exact Finset.prod_le_prod fun i _ => (hν.pow_le _ _).trans
     (by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hνℓ _) _)
 
 end

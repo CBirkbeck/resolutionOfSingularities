@@ -122,7 +122,7 @@ theorem norm_toField_sub_lt_of_isCenterRingShift {Q : K →ₐ[k] Ω} {b : Ω} {
   have hfK : fK ≠ 0 := fun e => hf (congrArg Subtype.val e)
   let q : Polynomial K := ∑ e ∈ Finset.range (m + 1), monomial e (toField C (F.coeff e) / fK)
   have hqc : q.coeff m = toField C (F.coeff m) / fK := by
-    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_self, if_pos]
+    simp only [q, finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range, Nat.lt_succ_self, ite_eq_left]
   have hqn : ‖((q.coeff m : K) : Ω)‖ * r ^ m = 1 := by
     rw [hqc]; push_cast; rw [norm_div, div_mul_eq_mul_div]; exact (div_eq_one_iff_eq hf0.ne').2 hmeq
   have hqd : q.natDegree = m := natDegree_eq_of_le_of_coeff_ne_zero

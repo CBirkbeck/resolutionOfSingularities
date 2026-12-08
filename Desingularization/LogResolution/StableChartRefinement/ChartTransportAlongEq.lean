@@ -55,14 +55,14 @@ theorem apply_eq_self_of_mem_adjoinTuple (g : Ω ≃ₐ[k] Ω) {K₀ : Intermedi
   let E : IntermediateField k Ω :=
     { carrier := {x | g x = x}
       mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_mul, hx, hy]
       add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_add, hx, hy]
       algebraMap_mem' := fun c => by simp
       inv_mem' := fun x hx => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_inv₀, hx] }
   have hle : adjoinTuple K₀ T ≤ E := sup_le (fun x hx => hK x hx)
     (IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact hT i))

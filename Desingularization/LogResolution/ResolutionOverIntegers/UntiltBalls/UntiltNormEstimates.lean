@@ -115,7 +115,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     intro i
     rw [X_pow_dvd_iff]
     intro m hm
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     omega
   choose q hq using hdvd
@@ -126,7 +126,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
   by_cases hall : ∀ i, m i ≤ N
   · rw [hg m hall, Finset.sum_eq_zero]
     intro i _
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     exact absurd (hall i) (by omega)
   · push Not at hall
@@ -135,9 +135,9 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
       by_contra h
       exact hmin j (by simp only [Set.mem_ofPred_eq]; omega) hj
     rw [Finset.sum_eq_single i0]
-    · rw [hP, if_pos ⟨hi0, hmin'⟩]
+    · rw [hP, ite_eq_left ⟨hi0, hmin'⟩]
     · intro j _ hj
-      rw [hP, if_neg]
+      rw [hP, ite_eq_right]
       rintro ⟨h1, h2⟩
       rcases lt_or_gt_of_ne hj with h | h
       · exact hmin j h1 h
@@ -174,7 +174,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
       if ∀ j < i, m j = 0 then coeff (m + Finsupp.single i 1) g else 0 := fun i m => rfl
   refine ⟨G, ?_, fun i => ?_⟩
   swap
-  · rw [← coeff_zero_eq_constantCoeff_apply, hG, if_pos (fun _ _ => by simp), zero_add]
+  · rw [← coeff_zero_eq_constantCoeff_apply, hG, ite_eq_left (fun _ _ => by simp), zero_add]
   ext m
   rw [map_sum]
   simp_rw [X_def, coeff_monomial_mul, one_mul, hG]
@@ -182,7 +182,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
   · subst hm
     rw [coeff_zero_eq_constantCoeff_apply, hg]
     refine (Finset.sum_eq_zero fun i _ => ?_).symm
-    rw [if_neg]
+    rw [ite_eq_right]
     rw [Finsupp.single_le_iff]
     simp
   · have hne : m.support.Nonempty := Finsupp.support_nonempty_iff.2 hm
@@ -195,7 +195,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
     · have hle : Finsupp.single (m.support.min' hne) 1 ≤ m := by
         rw [Finsupp.single_le_iff]
         omega
-      rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+      rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
       intro j hj
       simp [(ne_of_lt hj).symm, hlt j hj]
     · intro i _ hi
@@ -301,10 +301,10 @@ theorem untiltNorm_sub_sub_linearPart_le {V : PerfectCompleteValuation p O} (hN 
   have hg1 : ∀ i, coeff (Finsupp.single i 1) g = 0 := by
     intro i
     simp only [hgdef, map_sub, map_sum, coeff_C_mul, coeff_X, coeff_C]
-    rw [Finset.sum_eq_single i, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), if_pos rfl]
+    rw [Finset.sum_eq_single i, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), ite_eq_left rfl]
     · ring
     · intro k _ hk
-      rw [if_neg (fun h => hk ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
+      rw [ite_eq_right (fun h => hk ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
       ring
     · simp
   obtain ⟨G, hG, hG0⟩ := exists_eq_sum_X_mul_of_constantCoeff_eq_zero g hg0

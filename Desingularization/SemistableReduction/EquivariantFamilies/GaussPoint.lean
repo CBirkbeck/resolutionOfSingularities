@@ -73,10 +73,10 @@ theorem isGaussPoint_of_isGaussTuple {K : IntermediateField k Ω} {u : Ω} {r : 
     have hinj : ∀ a b : ℕ, Finsupp.single (0 : Fin 1) a = Finsupp.single 0 b → a = b :=
       fun a b e => Finsupp.single_injective (0 : Fin 1) e
     by_cases h : l ∈ Finset.range (q.natDegree + 1)
-    · rw [Finset.sum_eq_single l (fun b _ hb => by rw [if_neg fun e => hb (hinj _ _ e)])
-        (fun h' => absurd h h'), if_pos rfl]
+    · rw [Finset.sum_eq_single l (fun b _ hb => by rw [ite_eq_right fun e => hb (hinj _ _ e)])
+        (fun h' => absurd h h'), ite_eq_left rfl]
     · rw [Finset.sum_eq_zero (fun b hb => by
-        rw [if_neg fun e => h (by rw [← hinj b l e]; exact hb)])]
+        rw [ite_eq_right fun e => h (by rw [← hinj b l e]; exact hb)])]
       simp only [Finset.mem_range, not_lt] at h
       rw [ZeroMemClass.coe_zero, coeff_eq_zero_of_natDegree_lt (by omega)]
   have he : MvPolynomial.eval₂ (K.val : K →+* Ω) ![u] p = q.eval u := by

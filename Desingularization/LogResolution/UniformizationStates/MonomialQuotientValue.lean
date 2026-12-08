@@ -30,7 +30,7 @@ lemma isBoundedDegreeQuotient_monomialQuotientValue {N r t m₀ C m' δ : ℕ} (
     IsBoundedDegreeQuotient K' s (hn * h0 * Δt) δ (m + 1) (m₀ + C) (monomialQuotientValue s lt lev Δt (hn * h0 * Δt) m k l i') := by
   unfold monomialQuotientValue
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok]
+  · rw [ite_eq_left hok]
     refine ⟨monomial (exponentVector k.2) 1 * lt k.1 (finProdFinEquiv (l, i')) * (hn * h0), ?_, ?_⟩
     · have h1 := totalDegree_mul (monomial (exponentVector k.2) (1 : K') * lt k.1 (finProdFinEquiv (l, i')))
         (hn * h0)
@@ -44,7 +44,7 @@ lemma isBoundedDegreeQuotient_monomialQuotientValue {N r t m₀ C m' δ : ℕ} (
       omega
     · rw [div_eq_div_iff (by simp [map_mul, hΔ, hhn, hh0]) (by simp [map_mul, hΔ, hhn, hh0])]
       simp only [map_mul, map_pow]; ring
-  · rw [if_neg hok]; exact isBoundedDegreeQuotient_zero _ _
+  · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
 lemma isIntegralCoeffs_monomial_exponentVector {B : ℕ} (J : Fin e → Fin B) : IsIntegralCoeffs K' (monomial (exponentVector J) (1 : K')) := by
   intro I; rw [coeff_monomial]; split_ifs <;> simp
@@ -68,7 +68,7 @@ lemma IsGaussGenerators.reduceFraction_monomialQuotientValue (H : IsGaussGenerat
       reduceFraction K' s (monomialQuotientValue s lt lev Δt h m k l i') = monomialQuotientResidue K' e lam lev Δ (reducePolynomial K' h) m k l i' := by
   unfold monomialQuotientValue monomialQuotientResidue
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok, if_pos hok]
+  · rw [ite_eq_left hok, ite_eq_left hok]
     have hI := isIntegralCoeffs_mul K' (isIntegralCoeffs_monomial_exponentVector (K' := K') k.2) (hlt k.1 (finProdFinEquiv (l, i'))).1
     have hd : ‖aeval s (Δt * h ^ m)‖ = 1 := by
       rw [map_mul, map_pow, norm_mul, norm_pow, hΔt, hh, one_pow, one_mul]
@@ -77,7 +77,7 @@ lemma IsGaussGenerators.reduceFraction_monomialQuotientValue (H : IsGaussGenerat
     have hIΔ := ((H.norm_aeval_eq_one_iff Δt).1 hΔt).1
     rw [H.reduceFraction_eq_div hI hd rfl, reducePolynomial_mul K' (isIntegralCoeffs_monomial_exponentVector k.2) (hlt _ _).1, reducePolynomial_mul K' hIΔ (isIntegralCoeffs_pow K' hIh m),
       reducePolynomial_pow K' hIh, reducePolynomial_monomial_exponentVector, (hlt _ _).2, hΔr, map_mul, map_mul, map_pow]
-  · rw [if_neg hok, if_neg hok]; exact H.isIntegralUnitFraction_zero
+  · rw [ite_eq_right hok, ite_eq_right hok]; exact H.isIntegralUnitFraction_zero
 
 lemma IsGaussGenerators.norm_sum_pow_monomialQuotientValue_sub_le (H : IsGaussGenerators K' s) {N r t m' : ℕ} {β : Fin r → M} {p : ℕ} [Fact p.Prime] [CharP M p] (d : ℕ)
     (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K') (lev : Fin t → ℕ)
@@ -117,7 +117,7 @@ lemma isBoundedDegreeQuotient_ite_monomial_pow_mul {t m' m m₀ δ : ℕ} (lev :
     IsBoundedDegreeQuotient K' s h δ (D * m) (D * m₀) (if (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m' then
       (aeval s (monomial (exponentVector k.2) (1 : K')) / aeval s h ^ m) ^ D * aeval s πt else 0) := by
   by_cases hok : (∑ a, (k.2 a : ℕ)) + lev k.1 ≤ m'
-  · rw [if_pos hok]
+  · rw [ite_eq_left hok]
     refine ⟨monomial (exponentVector k.2) 1 ^ D * πt, ?_, ?_⟩
     · have h1 := totalDegree_mul (monomial (exponentVector k.2) (1 : K') ^ D) πt
       have h2 := totalDegree_pow (monomial (exponentVector k.2) (1 : K')) D
@@ -127,7 +127,7 @@ lemma isBoundedDegreeQuotient_ite_monomial_pow_mul {t m' m m₀ δ : ℕ} (lev :
       have h4 : D * m' = D * m * δ + D * m₀ := by rw [hm']; ring
       omega
     · rw [map_mul, map_pow, div_pow, ← pow_mul, mul_comm m D]; ring
-  · rw [if_neg hok]; exact isBoundedDegreeQuotient_zero _ _
+  · rw [ite_eq_right hok]; exact isBoundedDegreeQuotient_zero _ _
 
 lemma exists_monomialQuotientValue_eq_aeval_div {N r t m' : ℕ} (lt : Fin t → Fin (N * r) → MvPolynomial (Fin e) K') (lev : Fin t → ℕ)
     (Δt h : MvPolynomial (Fin e) K') (m : ℕ) (k : Fin t × (Fin e → Fin (m' + 1))) (l : Fin N)

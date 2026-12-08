@@ -146,13 +146,13 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
     intro i
     by_cases hi : i ∈ c.C.xs
     · refine isUnit_of_isUnit_mk_definingEquation C1 ?_
-      simp only [ũ, dif_pos hi, hlift]; exact hwunit i hi
-    · simp only [ũ, dif_neg hi]; exact isUnit_one
+      simp only [ũ, dite_eq_left hi, hlift]; exact hwunit i hi
+    · simp only [ũ, dite_eq_right hi]; exact isUnit_one
   let val : Fin c.n → S1 := fun i => if i ∈ c.C.xs then (∏ l, C1.coord l ^ a i l) * ũ i else lift (φ0 (c.C.coord i))
   have hval : ∀ i, Ideal.Quotient.mk _ (val i) = φ0 (c.C.coord i) := by
     intro i
     by_cases hi : i ∈ c.C.xs
-    · simp only [val, if_pos hi, ũ, dif_pos hi, map_mul, map_prod, map_pow, hlift]
+    · simp only [val, ite_eq_left hi, ũ, dite_eq_left hi, map_mul, map_prod, map_pow, hlift]
       rw [hφ0 (c.xA i) (c.C.coord i) (c.hx i hi).symm]
       have hji : jA (c.xA i) = (∏ l, yA l ^ a i l) * ⟨w i, hwA1 i hi⟩ := Subtype.ext (by
         push_cast [hyAK]
@@ -164,13 +164,13 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
       by_cases hl : l ∈ C1.xs
       · rw [hyA l]
       · rw [ha0 i hi l (hC1xs ▸ hl), pow_zero, pow_zero]
-    · simp only [val, if_neg hi, hlift]
+    · simp only [val, ite_eq_right hi, hlift]
   obtain ⟨Φ1, hΦ1c, hΦ1t⟩ := exists_ringHom_lift_of_quotient_map c.C C1 φ0 val hval
   have hΦ1 : ∀ (a0 : c.A) (s : c.S), Ideal.Quotient.mk (Ideal.span {c.C.definingEquation F.p}) s = c.fch.ι a0 →
       Ideal.Quotient.mk _ (Φ1 s) = E1.ι (jA a0) := fun a0 s hs => by
     rw [← hφ0 a0 s hs, ← hΦ1c]; rfl
   have hΦt : ∀ i ∈ c.C.xs, Φ1 (c.C.coord i) = (∏ l, C1.coord l ^ a i l) * ũ i := fun i hi => by
-    rw [hΦ1t]; simp only [val, if_pos hi]
+    rw [hΦ1t]; simp only [val, ite_eq_left hi]
   have hFF0 : Φ1 (c.C.definingEquation F.p) ∈ Ideal.span {C1.definingEquation F.p} := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, hΦ1 0 _ (by
       rw [map_zero, Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.mem_span_singleton_self _), map_zero, map_zero]
@@ -241,7 +241,7 @@ theorem exists_zariskiChart_logLift_of_adicCompletionNoetherian (hCN : AdicCompl
     by_cases hl : l ∈ C1.xs
     · rw [hyA l]
     · have hl0' : l ≠ l0 := fun h => hl (h ▸ hl0x)
-      have : Zexp l = 0 := by simp only [Zexp, if_neg hl0', C1.α_zero l hl]
+      have : Zexp l = 0 := by simp only [Zexp, ite_eq_right hl0', C1.α_zero l hl]
       rw [this, pow_zero, pow_zero]
   have hmem : (1 - aa) * ∏ l, yA l ^ Zexp l ∈
       (Ideal.span {algebraMap c'.A (adjoinInv c'.A f) (∏ l, c'.xA l ^ c'.C.α l)}) ^ 1 := by

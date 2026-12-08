@@ -45,7 +45,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
   set z₂ : Fin F.m → H := fun i => T₂ (ze b i)
   set e0 : Fin F.m → H := Pi.single i0 1
   have hdet : F.M.det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular F.M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => F.tri a c h))]
+    rw [Matrix.det_of_isLowerTriangular F.M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => F.tri a c h))]
     exact Finset.prod_ne_zero_iff.mpr fun a _ => (F.diag a).2
   have hdet2 : M₂.det ≠ 0 := by
     rw [show M₂.det = T₂ F.M.det from (RingHom.map_det T₂ F.M).symm]; exact (map_ne_zero T₂).mpr hdet
@@ -61,7 +61,7 @@ theorem anchorDist_le_of_rowIdentity (p : ℕ) : AnchorDistLEOfRowIdentity.{u} p
         rcases lt_or_gt_of_ne h with h' | h'
         · exact absurd h' (by simp [Fin.lt_def, hi0])
         · exact h'
-      rw [F.tri i0 l hlt, map_zero, Pi.single_apply, if_neg h]
+      rw [F.tri i0 l hlt, map_zero, Pi.single_apply, ite_eq_right h]
   have he0I : Matrix.vecMul e0 M₂⁻¹ = e0 := by
     conv_lhs => rw [← he0M]
     rw [Matrix.vecMul_vecMul, Matrix.mul_nonsing_inv _ hu2, Matrix.vecMul_one]
@@ -95,7 +95,7 @@ variable {p j : ℕ} {P : Type u} [NormedField P] {G : Desingularization.Nonarch
   {M : Matrix (Fin m₀) (Fin m₀) G.E}
 
 private lemma det_ne_zero_of_isFramed (hF : IsFramed G M) : M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
+  rw [Matrix.det_of_isLowerTriangular M (Desingularization.NonarchimedeanAnalysis.FrobeniusRootComponents.blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
   refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
   obtain ⟨c, hc, hM⟩ := hF.2 a
   rw [hM]; exact (map_ne_zero (G.ψ.comp (algebraMap P G.O))).mpr hc

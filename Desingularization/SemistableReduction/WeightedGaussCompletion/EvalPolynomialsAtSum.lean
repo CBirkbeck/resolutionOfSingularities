@@ -64,16 +64,16 @@ theorem norm_coeff_le_norm_eval₂_polynomials (hO : T.OrthonormalPreserved) (hb
     let Q : MvPolynomial (Fin d.i) T.K' := ∑ b ∈ G₁.support, MvPolynomial.monomial b (c' b)
     have hQc : Q.coeff s = c' s := by
       simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      rw [Finset.sum_ite_eq' G₁.support s, if_pos hs]
+      rw [Finset.sum_ite_eq' G₁.support s, ite_eq_left hs]
     have key := d.Y_ind Q s
     rw [hQc] at key
-    simp only [c', dif_pos hs] at key
+    simp only [c', dite_eq_left hs] at key
     refine key.trans (le_of_eq ?_)
     congr 1
     rw [show Q = ∑ b ∈ G₁.support, MvPolynomial.monomial b (c' b) from rfl, MvPolynomial.eval₂_sum]
     refine Finset.sum_congr rfl fun b hb => ?_
     rw [MvPolynomial.eval₂_monomial]
-    simp only [c', dif_pos hb, hy]
+    simp only [c', dite_eq_left hb, hy]
     push_cast
     rw [Finsupp.prod]
     congr 1

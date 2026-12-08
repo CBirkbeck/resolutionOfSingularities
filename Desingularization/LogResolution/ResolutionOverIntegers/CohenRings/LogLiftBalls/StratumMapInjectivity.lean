@@ -75,9 +75,9 @@ theorem valuation_constantCoeff_coeff_lt_one_of_vanishingLogCoordinates (V : Per
       have h0 : φ (j (C.coord i)) = 0 := by
         rw [hres, hw, map_mul, PowerSeriesReductionMap.constantCoeff_teichmuller, map_mul]
         exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le (V.le_one _)) hτ
-      have hν : C.logFactor i = C.coord i := by rw [StrictLogChart.logFactor, if_pos hix]
+      have hν : C.logFactor i = C.coord i := by rw [StrictLogChart.logFactor, ite_eq_left hix]
       rw [hJt, hν, h0, map_zero, zero_mul, add_zero, map_zero]
-    · have hai : a i = 1 := by rw [ha]; exact if_neg hi
+    · have hai : a i = 1 := by rw [ha]; exact ite_eq_right hi
       rw [hJt, map_add, map_mul, rescale_C, rescale_C, rescale_X_of_eq_one a i hai]
   haveI := UntiltNormEstimates.isHausdorff_span_C_sup_ker_constantCoeff (σ := Fin n) (0 : IsLocalRing.ResidueField O)
     (fun x hx => zero_dvd_iff.1 (Ideal.mem_span_singleton.1 (by simpa only [pow_one] using hx 1)))
@@ -103,7 +103,7 @@ theorem valuation_constantCoeff_coeff_lt_one_of_vanishingLogCoordinates (V : Per
     obtain ⟨i, hi, hIi⟩ := hI
     refine Finset.prod_eq_zero (Finsupp.mem_support_iff.mpr hIi) ?_
     rw [ha]
-    simp only [if_pos hi]
+    simp only [ite_eq_left hi]
     exact zero_pow hIi
   rw [h0, zero_mul, hJ1, RingHom.comp_apply, coeff_map] at e
   exact (hres _).mp e.symm

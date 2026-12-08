@@ -57,7 +57,7 @@ theorem exists_C_mul_eq_mul_add_natDegree_lt (q : Ideal R) [q.IsPrime] (g : R[X]
       refine (natDegree_C_mul_le _ _).trans ((natDegree_mul_le).trans ?_)
       rw [natDegree_X_pow, hg]; omega
     have hck : (z₁.map π).coeff k = 0 := by
-      rw [hmap, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', if_pos (by omega),
+      rw [hmap, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', ite_eq_left (by omega),
         show k - (k - n₀) = n₀ by omega, coeff_map, coeff_map]
       ring
     have hlt1 : (z₁.map π).natDegree ≤ N := by

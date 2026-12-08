@@ -56,7 +56,7 @@ lemma Ultralimit.norm_coeff_mul_pow_le_of_mem_limitSubfield (hl : ∀ a m, ‖x 
       · exact hwm J a
       · exact (Om a).zero_mem
     have h := (hg a).2 F hmem I₀
-    rw [hcoeff, if_pos hI₀] at h
+    rw [hcoeff, ite_eq_left hI₀] at h
     rw [hEa]
     convert h using 2
     simp only [F, map_sum, MvPolynomial.eval_monomial]

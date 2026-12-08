@@ -27,7 +27,7 @@ theorem torusAction_mem_disc (hP1 : ExistsProductChart k Ω) (hLF : ChartHenseli
     (hb : D.b1 = TowerExtensions.SameUnitBall Z) (w : Fin (Z.m + 1) → productChartRing X.C₁ a) (g₁ : Ω ≃ₐ[k] Ω) (hg : IsTorusWithMultipliers Z w g₁)
     (s : Fin X.e → Ω) (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) (P₀ P : TowerExtensions.Point Z) (hP₀ : P₀.1 ∈ X.Lev 1)
     (hE1 : TowerExtensions.IsConjugateOfLaterIdentity Z (TowerExtensions.actParameter Z true s P₀)) (hP : P ∈ D.disc P₀ s) : torusAction Z w P ∈ D.disc (torusAction Z w P₀) s := by
-  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_setOf_eq] at hP ⊢
+  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_ofPred_eq] at hP ⊢
   obtain ⟨Q, hQ, rfl⟩ := hP
   have hQ6 : Q ∈ D.Lev 6 := D.b1_lev _ Q (hE ▸ hE1) (hb ▸ hQ)
   rw [hL] at hQ6

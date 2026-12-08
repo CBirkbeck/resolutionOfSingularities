@@ -42,7 +42,7 @@ lemma norm_le_supNorm_sum_smul_fiberAt {r r' : ℕ} {h : Fin r → S.M} {A : Mat
   have hFxb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs Fx := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun a _ =>
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_smul _ (hasBoundedCoeffs_fiberAt hj hx (hasBoundedCoeffs_map i hi (hEb a)))
   set bnd := Desingularization.NonarchimedeanAnalysis.supNorm Fx with hbnd
-  by_contra hlt; push_neg at hlt
+  by_contra hlt; push Not at hlt
   haveI : Nonempty (Fin r') := ⟨a0⟩
   obtain ⟨a1, ha1⟩ := Finite.exists_max fun a => ‖c a‖
   have hM0 : bnd < ‖c a1‖ := hlt.trans_le (ha1 a0)
@@ -94,13 +94,13 @@ lemma norm_le_supNorm_sum_smul_fiberAt {r r' : ℕ} {h : Fin r → S.M} {A : Mat
     rcases u with ⟨I | a | ⟨⟩⟩
     · simp only [α, β, ρ, map_zero, zero_sub, norm_neg]; exact hQ I
     · simp only [α, β, ρ, map_zero, zero_sub, norm_neg, apply_ite i, map_one, ite_mul, one_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       exact hd1 a
     · simp only [α, β, ρ, map_one, apply_ite i, map_zero, ite_mul, one_mul, zero_mul,
-        Finset.sum_ite_eq', Finset.mem_univ, if_true, hda1, sub_self, norm_zero, le_refl]⟩
+        Finset.sum_ite_eq', Finset.mem_univ, ite_true, hda1, sub_self, norm_zero, le_refl]⟩
   have hl1 : lam a1 = 1 := by
     have := hlam ⟨Sum.inr (Sum.inr ())⟩
-    simp only [α, β, ρ, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at this
+    simp only [α, β, ρ, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at this
     have h0 := norm_le_zero_iff.1 this
     exact (sub_eq_zero.1 h0).symm
   have hlI : ∀ I, ‖∑ a, e a I * lam a‖ ≤ s := fun I => by

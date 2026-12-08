@@ -66,7 +66,7 @@ theorem norm_polynomialConstants_le_one (hB : LargeField k Ω) (Z : LaterGaussEx
   have hb : ‖Z.b j‖₊ = Z.r j := Z.gauss.1 j
   have hu : ‖Y.u‖ = Y.ru := norm_parameter Y
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos
-  rw [norm_div, hu, ← coe_nnnorm, hb, hj, div_self hr.ne']
+  rw [norm_div, hu, ← coe_nnNorm, hb, hj, div_self hr.ne']
 
 theorem specializationMap_ofBase_eq_fourthExtensionMap (hB : LargeField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (hk : Desingularization.PerfectBaseField k)
     {Z : LaterGaussExtension Y} {j : Fin Z.m} (hj : Z.r j = Y.ru) {c : Fin X.e → Polynomial k}

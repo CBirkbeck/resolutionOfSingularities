@@ -93,9 +93,9 @@ theorem exists_mvPolynomial_lift_coaction_sum (M : ℕ) (s : Finset (Fin j → �
         coe_of_apply]
       congr 1
       by_cases h : a = exponentToDegree m - constVector M
-      · rw [if_pos h, if_pos]
+      · rw [ite_eq_left h, ite_eq_left]
         apply eq_of_exponentToDegree_eq; rw [exponentToDegree_degreeToExponent ha, h]; abel
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro e; apply h; rw [← e, exponentToDegree_degreeToExponent ha]; abel
     · rw [map_add, h3, Finset.sum_insert has, map_add, eval_monomial, inclusion_of]
       simp

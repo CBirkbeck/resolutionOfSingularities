@@ -96,9 +96,9 @@ theorem mem_maximalIdeal_pow_of_coeff_mem (n : ℕ) (f : PowerSeries R)
     rw [map_add, map_sum]
     simp_rw [PowerSeries.coeff_C_mul_X_pow, PowerSeries.coeff_X_pow_mul']
     rcases lt_or_ge j n with hj | hj
-    · rw [Finset.sum_eq_single j (fun b _ hb => if_neg (Ne.symm hb))
-        (fun h => absurd (Finset.mem_range.2 hj) h), if_pos rfl, if_neg (by omega), add_zero]
-    · rw [Finset.sum_eq_zero (fun b hb => if_neg (by rw [Finset.mem_range] at hb; omega)), if_pos hj,
+    · rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right (Ne.symm hb))
+        (fun h => absurd (Finset.mem_range.2 hj) h), ite_eq_left rfl, ite_eq_right (by omega), add_zero]
+    · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (by rw [Finset.mem_range] at hb; omega)), ite_eq_left hj,
         zero_add, PowerSeries.coeff_mk, Nat.sub_add_cancel hj]
   rw [hsplit]
   refine Ideal.add_mem _ (Ideal.sum_mem _ (fun i hi => ?_))

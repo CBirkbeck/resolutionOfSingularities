@@ -124,7 +124,7 @@ theorem henselianFunctionHensel_of_completeSpace [CompleteSpace F] : HenselianFu
   have hex : ∀ π : A →+* F, IsAdmissible I π → ∃ y, r.IsHenselSolution π y := fun π hπ => (existsUnique_isHenselSolution r π hπ).exists
   let sol : (A →+* F) → Fin r.m → F := fun π => if h : IsAdmissible I π then (hex π h).choose else 0
   have hsolP : ∀ π, IsAdmissible I π → r.IsHenselSolution π (sol π) := fun π h => by
-    simp only [sol, h, dif_pos]
+    simp only [sol, h, dite_eq_left]
     exact (hex π h).choose_spec
   refine ⟨fun π l => sol π (σ l), fun l => ⟨r, X (σ l), by simp [h2], fun π hπ y hy => ?_⟩,
     fun π hπ i => ?_⟩

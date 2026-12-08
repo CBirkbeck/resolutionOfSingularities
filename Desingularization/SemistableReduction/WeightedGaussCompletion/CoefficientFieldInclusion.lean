@@ -70,14 +70,14 @@ theorem norm_le_norm_finset_sum_mul_taylorEmbedding (hO : T.OrthonormalPreserved
     (fun c' hc' b => by
       let c0 : ι → P := fun s => if h : s ∈ S then c' (e ⟨s, h⟩) else 0
       have hc0 : ∀ s ∈ S, c0 s ∈ T.K' := fun s h => by
-        simp only [c0, dif_pos h]
+        simp only [c0, dite_eq_left h]
         exact hc' _
       have hsum : ∑ b ∈ S, c0 b * (y b : P) = ∑ i, c' i * (y (e.symm i) : P) := by
         rw [sum_eq_sum_equivFin_symm]
         refine Fintype.sum_congr _ _ fun i => ?_
-        simp only [c0, dif_pos (e.symm i).2, e, Subtype.coe_eta, Equiv.apply_symm_apply]
+        simp only [c0, dite_eq_left (e.symm i).2, e, Subtype.coe_eta, Equiv.apply_symm_apply]
       have h2 := hyo c0 hc0 _ (e.symm b).2
-      simp only [c0, dif_pos (e.symm b).2] at h2
+      simp only [c0, dite_eq_left (e.symm b).2] at h2
       simp only [Subtype.coe_eta, Equiv.apply_symm_apply] at h2
       rw [← hsum]
       exact h2)

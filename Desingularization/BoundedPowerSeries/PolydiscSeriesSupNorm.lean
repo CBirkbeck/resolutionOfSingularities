@@ -157,7 +157,7 @@ theorem ringHom_eq_of_supNorm_sub_le {E : Type*} [NormedField E] {u : Fin j → 
   have hz : supNorm (φ x - φ' x) = 0 := by
     refine le_antisymm ?_ (supNorm_nonneg _)
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have ht : Tendsto (fun e : ℕ => r ^ e * ‖x‖) atTop (𝓝 (0 * ‖x‖)) :=
       (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr1).mul_const _
     rw [zero_mul] at ht

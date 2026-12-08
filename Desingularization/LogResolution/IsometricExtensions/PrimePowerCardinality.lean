@@ -32,7 +32,7 @@ lemma norm_evalTsum_sub_sub_constantCoeff_le (hΔ : IsFreeAutGroup Δ ρ) {δ : 
         omega
       rw [hdeg, pow_zero, mul_one]
       have : coeff J g = coeff J (δ m - X m) := by
-        rw [hg, map_sub, coeff_C, if_neg hJ, sub_zero]
+        rw [hg, map_sub, coeff_C, ite_eq_right hJ, sub_zero]
       rw [this]
       exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hD J).trans ((hΔ.aut δ hδ).2 m)
   have hev : Desingularization.NonarchimedeanAnalysis.evalTsum y (δ m) = y m + c + Desingularization.NonarchimedeanAnalysis.evalTsum y g := by

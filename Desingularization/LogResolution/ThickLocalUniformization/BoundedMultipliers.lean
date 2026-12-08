@@ -38,7 +38,7 @@ theorem prod_pow_ne_zero_of_isPBasis {t : Fin D → K} (ht : IsPBasis p t) (J : 
   classical
   intro h0
   have := eq_zero_of_ofComponents_eq_zero ht (fun I => if I = J then 1 else 0) (by
-    rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => if_neg hI), h0, zero_mul])
+    rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => ite_eq_right hI), h0, zero_mul])
   have h1 := congrFun this J
   simp at h1
 

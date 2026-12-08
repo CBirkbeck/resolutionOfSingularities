@@ -114,7 +114,7 @@ theorem unionOffBoundaryIsOpen : UnionOffBoundaryIsOpen.{u} p := by
   rcases V.eq_empty_or_nonempty with hE | hne
   · have h0 : {S | S ∈ normalizedBlowup V J ∧ (1 : K) ∈ pullback F.X F.π S} = ∅ := by
       ext S
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨⟨R, hR, -⟩, -⟩
       rw [hE] at hR; exact hR
     rw [h0, Set.union_empty]; exact ⟨hV0n, hV01⟩

@@ -31,7 +31,7 @@ theorem isLift_and_isNear_of_valuation_lt_one (V : PerfectCompleteValuation p O)
     rwa [extendedChart_definingEquation] at h
   refine ⟨⟨fun i hi => ⟨1 + WittVector.teichmuller p (τ (logMonomial C γ) * β i),
       Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.CoordinatePower.isUnit_one_add_teichmuller V _ (lt_of_le_of_lt (hsmall i) h1), ?_⟩, ht.1, ht.2⟩, hD, ?_, ?_⟩
-  · rw [RingHom.comp_apply, lift_shift_coordinate hk hb hj1 hj, StrictLogChart.logFactor, if_pos hi, hj.2]
+  · rw [RingHom.comp_apply, lift_shift_coordinate hk hb hj1 hj, StrictLogChart.logFactor, ite_eq_left hi, hj.2]
     ring
   · refine ⟨τ (logMonomial C γ), h1, fun s => ?_⟩
     have h2 := Ideal.mem_map_of_mem (Ideal.Quotient.mk (Ideal.span {(jτ1.comp (shiftMap hCN C γ)) (C.definingEquation p)}))

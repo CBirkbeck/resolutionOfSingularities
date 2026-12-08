@@ -14,7 +14,7 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type*} [CommRing A] {j : ℕ} {σ : 
 theorem exists_decompose_not_mem {mm : Ideal A} {s : A} (hs : s ∉ mm) : ∃ l, (decompose 𝒜 s l : A) ∉ mm := by
   classical
   by_contra h
-  push_neg at h
+  push Not at h
   apply hs
   rw [← sum_support_decompose 𝒜 s]
   exact Ideal.sum_mem _ fun l _ => h l
@@ -86,9 +86,9 @@ theorem sub_sum_pow_mul_monomial_not_mem (mm : Ideal A) [mm.IsPrime] (hmm : mm.I
   have h1 : GradedRing.proj 𝒜 w0 (∑ l ∈ (decompose 𝒜 s).support, (decompose 𝒜 s l : A) ^ p * ν) =
       (decompose 𝒜 s l0 : A) ^ p * ν := by
     rw [map_sum, Finset.sum_eq_single l0]
-    · rw [proj_apply_of_mem 𝒜 (hterm1 l0), if_pos rfl]
+    · rw [proj_apply_of_mem 𝒜 (hterm1 l0), ite_eq_left rfl]
     · intro l _ hl
-      rw [proj_apply_of_mem 𝒜 (hterm1 l), if_neg]
+      rw [proj_apply_of_mem 𝒜 (hterm1 l), ite_eq_right]
       intro heq
       exact hl (eq_of_nsmul_eq p (add_right_cancel heq))
     · intro h'

@@ -24,7 +24,7 @@ theorem noImmediateArtinSchreierExtension_of_termSumsDense {k : Type u} [Field k
   have hf : ∀ u ∈ s₀, f (w u) = u := by
     intro u hu
     have h : ∃ u' ∈ s₀, w u' = w u := ⟨u, hu, rfl⟩
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact hdist _ h.choose_spec.1 _ hu h.choose_spec.2
   have hsum : ∑ v ∈ s₀.image w, f v = ∑ u ∈ s₀, u := by
     rw [Finset.sum_image (by intro u hu u' hu' e; exact hdist u hu u' hu' e)]

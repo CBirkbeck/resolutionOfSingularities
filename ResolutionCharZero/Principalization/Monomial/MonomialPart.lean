@@ -150,7 +150,7 @@ def componentPart (I D : X.IdealSheafData) (C : Set X) : X.IdealSheafData :=
 
 theorem componentPart_of_not_isDivisorComponent (I D : X.IdealSheafData) {C : Set X}
     (h : ¬ IsDivisorComponent D C) : componentPart I D C = ⊤ :=
-  @dif_neg (IsDivisorComponent D C) (Classical.propDecidable (IsDivisorComponent D C)) h
+  @dite_eq_right (IsDivisorComponent D C) (Classical.propDecidable (IsDivisorComponent D C)) h
     X.IdealSheafData _ _
 
 theorem componentPart_of_isDivisorComponent (I D : X.IdealSheafData) {C : Set X}
@@ -159,7 +159,7 @@ theorem componentPart_of_isDivisorComponent (I D : X.IdealSheafData) {C : Set X}
       Scheme.IdealSheafData.vanishingIdeal (⟨C, h.isClosed⟩ : TopologicalSpace.Closeds ↥X) ^
         orderAlongComponent I h.isIrreducible := by
   unfold componentPart
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem stalkIdeal_componentPart_of_not_mem (I D : X.IdealSheafData) (C : Set X) {x : X}
     (hx : x ∉ C) : stalkIdeal (componentPart I D C) x = ⊤ := by

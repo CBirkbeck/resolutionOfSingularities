@@ -20,7 +20,7 @@ theorem isGaussTuple_of_isGaussPoint {P : K →ₐ[k] Desingularization.Absorbin
     (hb : ∀ i, ‖b i‖ = 1) : IsGaussTuple (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P b 1 := by
   refine ⟨fun i => ?_, fun f d => ?_⟩
   · change ‖b i‖₊ = 1
-    exact NNReal.eq (by rw [coe_nnnorm]; exact hb i)
+    exact NNReal.eq (by rw [coe_nnNorm]; exact hb i)
   · simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one]
     change ‖P (f.coeff d)‖₊ ≤ ‖MvPolynomial.eval₂ (P : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) b f‖₊
     exact_mod_cast h.2 f d
@@ -30,7 +30,7 @@ theorem isGaussPoint_of_isGaussTuple {P : K →ₐ[k] Desingularization.Absorbin
   refine ⟨fun i => ?_, fun f d => ?_⟩
   · have h1 := h.1 i
     change ‖b i‖₊ = 1 at h1
-    rw [← coe_nnnorm, h1]
+    rw [← coe_nnNorm, h1]
     simp
   · have h2 := h.2 f d
     simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h2

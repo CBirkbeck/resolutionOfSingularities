@@ -41,7 +41,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have huniq : ∀ w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.Fb Ob, ∀ τP : TiltPoint V kb Kb, τP.LiesOver w → Gb τP = G' w := by
     intro w hw τP hov
     have hE := hex w hw
-    have hG' : G' w = Gb hE.choose := dif_pos hE
+    have hG' : G' w = Gb hE.choose := dite_eq_left hE
     rw [hG']
     have hov2 := hE.choose_spec
     obtain ⟨hwX, hπ, R, ⟨hRO, hRb⟩, hc⟩ := id hw
@@ -97,7 +97,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have huniq : ∀ w ∈ Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.boundaryTube T.F O', ∀ P : UntiltPoint V Λ K t, P.LiesOver w → G P = G' w := by
     intro w hw P hov
     have hE := hex w hw
-    have hG' : G' w = G hE.choose := dif_pos hE
+    have hG' : G' w = G hE.choose := dite_eq_left hE
     rw [hG']
     have hov2 := hE.choose_spec
     obtain ⟨hwX, hπ, R, ⟨hRO, hRb⟩, hc⟩ := id hw

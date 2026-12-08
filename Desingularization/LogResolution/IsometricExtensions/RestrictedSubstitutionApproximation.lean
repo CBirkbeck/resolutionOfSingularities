@@ -76,7 +76,7 @@ lemma constantCoeff_subst_of_constantCoeff_eq_zero (h0 : ∀ l, constantCoeff (�
   classical
   rw [← Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_eq_subst h0, ← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp,
     tsum_eq_single 0 (fun I hI => ?_)]
-  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_pos rfl, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_left rfl, mul_one, coeff_zero_eq_constantCoeff_apply]
   · have hd : (0 : Fin m →₀ ℕ).degree < I.degree := by
       rw [map_zero]; exact Nat.pos_of_ne_zero (by rwa [Ne, Finsupp.degree_eq_zero_iff])
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I 0 hd, mul_zero]
@@ -111,7 +111,7 @@ lemma coeff_single_one_subst (h0 : ∀ l, constantCoeff (τ l) = 0) (f : MvPower
     exact Finset.sum_congr rfl fun c _ => by rw [monomialSubst_single_one]
   · intro I hI
     rcases eq_or_ne I 0 with rfl | hI0
-    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg (by simp), mul_zero]
+    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right (by simp), mul_zero]
     · have hdeg : 1 < I.degree := by
         rcases Nat.lt_or_ge 1 I.degree with h | h
         · exact h

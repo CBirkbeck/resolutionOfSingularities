@@ -110,7 +110,7 @@ lemma norm_pointAt_sub_le {c : ℝ} (hc0 : 0 ≤ c) (y : C)
   · subst hm
     simp only [map_sub, PowerSeries.coeff_zero_C, (hφ y).2, sub_self, norm_zero]
     positivity
-  · simp only [map_sub, PowerSeries.coeff_C, hm.ne', if_false, sub_zero]
+  · simp only [map_sub, PowerSeries.coeff_C, hm.ne', ite_false, sub_zero]
     exact h m hm
 
 end

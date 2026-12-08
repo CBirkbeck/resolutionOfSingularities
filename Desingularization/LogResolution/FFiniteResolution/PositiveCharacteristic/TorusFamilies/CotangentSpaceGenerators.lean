@@ -80,8 +80,8 @@ theorem exists_span_union_eq_maximalIdeal_of_mem_generators {R : Type*} [CommRin
   have hy'H : ∀ i, y' i ∈ H ∨ y' i = 0 := by
     intro i
     by_cases hi : (i : ℕ) < n
-    · left; simp only [y', dif_pos hi]; exact hgH _ (e.symm ⟨i, hi⟩).2
-    · right; simp only [y', dif_neg hi]
+    · left; simp only [y', dite_eq_left hi]; exact hgH _ (e.symm ⟨i, hi⟩).2
+    · right; simp only [y', dite_eq_right hi]
   refine ⟨y', hy'H, ?_⟩
   have hy'm : M ∪ Set.range y' ⊆ m := by
     refine Set.union_subset hM (Set.range_subset_iff.2 fun i => ?_)
@@ -96,7 +96,7 @@ theorem exists_span_union_eq_maximalIdeal_of_mem_generators {R : Type*} [CommRin
     have hi : ((e ⟨z, hz⟩ : Fin n) : ℕ) < c := lt_of_lt_of_le (e ⟨z, hz⟩).2 hcard
     refine ⟨φ (g z), Submodule.subset_span ⟨g z, Or.inr ⟨⟨_, hi⟩, ?_⟩, rfl⟩, hgz z hz⟩
     simp only [y', Fin.eta, Equiv.symm_apply_apply]
-    rw [dif_pos (e ⟨z, hz⟩).2]
+    rw [dite_eq_left (e ⟨z, hz⟩).2]
   have hmap : Submodule.map W.mkQ S = ⊤ := by
     rw [eq_top_iff, ← ht, ← hbsspan]
     exact Submodule.span_le.2 hbS

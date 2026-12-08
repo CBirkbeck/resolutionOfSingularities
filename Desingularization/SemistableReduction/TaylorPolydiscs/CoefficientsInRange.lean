@@ -48,10 +48,10 @@ theorem coeff_mem_range_of_coeff_cmp_map_mem_range {ε : Fin j → Desingulariza
       have hJe : J.degree = N + 1 := by omega
       set ε' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j K := fun m => truncDegreeLe N (ε m) with hε'
       have h0' : ∀ m, constantCoeff (ε' m) = 0 := fun m => by
-        rw [← coeff_zero_eq_constantCoeff_apply, hε', coeff_truncDegreeLe, if_pos (by simp),
+        rw [← coeff_zero_eq_constantCoeff_apply, hε', coeff_truncDegreeLe, ite_eq_left (by simp),
           coeff_zero_eq_constantCoeff_apply, h0]
       have hd : ∀ m, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast (N + 1) (ε m - ε' m) := fun m J hJ => by
-        rw [map_sub, hε', coeff_truncDegreeLe, if_pos (by omega), sub_self]
+        rw [map_sub, hε', coeff_truncDegreeLe, ite_eq_left (by omega), sub_self]
       have hrng : ∀ m, ε' m ∈ coeffsInRangeSubring i := fun m I => by
         rw [hε', coeff_truncDegreeLe]; split_ifs with h
         · exact ih m I h
@@ -60,7 +60,7 @@ theorem coeff_mem_range_of_coeff_cmp_map_mem_range {ε : Fin j → Desingulariza
         intro x
         have := coeff_cmp_sub_coeff_cmp_of_degree_eq h0 h0' hd (map i (H0 x)) J hJe
         have hz : ∀ b, coeff J (ε b - ε' b) = coeff J (ε b) := fun b => by
-          rw [map_sub, hε', coeff_truncDegreeLe, if_neg hJ', sub_zero]
+          rw [map_sub, hε', coeff_truncDegreeLe, ite_eq_right hJ', sub_zero]
         simp only [hz, coeff_map] at this
         rw [← this]
         refine sub_mem (he x J) ?_

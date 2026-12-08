@@ -123,7 +123,7 @@ theorem isLogRegular_of_mem_normalizedBlowup (hB : SubalgebraSpecProperties k) (
     by_cases h0 : i = 0
     · simp [g, h0, hsT]
     · by_cases h : i - 1 < n
-      · simp only [g, h0, h, if_false, dif_pos]; rw [← hf]; exact Set.mem_range_self _
+      · simp only [g, h0, h, ite_false, dite_eq_left]; rw [← hf]; exact Set.mem_range_self _
       · simp [g, h0, h, hsT]
   have hTg : ∀ t ∈ T, ∃ i ∈ Set.Iic n, g i = t := by
     intro t ht

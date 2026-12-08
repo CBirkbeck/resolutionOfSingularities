@@ -83,7 +83,7 @@ lemma linearIndependentOverSubfield_pow_of_minpoly_coeff_mem (a : E) (hmin : ∀
     simp only [Q, finsetSum_coeff]
     rw [Finset.sum_eq_single j]
     · simp
-    · intro b _ hb; rw [Polynomial.coeff_monomial_apply, if_neg]; exact fun h => hb (Fin.ext h)
+    · intro b _ hb; rw [Polynomial.coeff_monomial_apply, ite_eq_right]; exact fun h => hb (Fin.ext h)
     · simp
   have hQ0 : Q ≠ 0 := by
     intro h; have := hQc j0; rw [h, Polynomial.coeff_zero] at this

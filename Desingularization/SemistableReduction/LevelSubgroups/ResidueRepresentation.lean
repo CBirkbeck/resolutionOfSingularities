@@ -43,7 +43,7 @@ def residueFrameMatrix (δ : U.AA ≃+* U.AA) : Matrix (Fin U.M) (Fin U.M) (Desi
 
 lemma residueFrameMatrix_isUnitriangular_and_linearSubst {δ : U.AA ≃+* U.AA} (h : δ ∈ A.Γ) : IsUnitriangular (residueFrameMatrix U A δ) ∧
     ∀ G, residueRingMap U δ (A.grp.iso δ h) (evalResidueFrame U G) = evalResidueFrame U (linearSubst (residueFrameMatrix U A δ) G) := by
-  rw [residueFrameMatrix, dif_pos h]
+  rw [residueFrameMatrix, dite_eq_left h]
   exact Classical.choose_spec (exists_isUnitriangular_residueRingMap_eq_linearSubst U (A.grp.iso δ h) (A.grp.base δ h) (A.grp.apply_embedding δ h))
 
 lemma residueFrameMatrix_mul {δ ε : U.AA ≃+* U.AA} (hδ : δ ∈ A.Γ) (hε : ε ∈ A.Γ) :

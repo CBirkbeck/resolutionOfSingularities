@@ -81,6 +81,6 @@ theorem isLift_comp_formalExpansionMap (V : PerfectCompleteValuation p O) (C : S
   refine ⟨w * (1 + WittVector.teichmuller p (ε i)),
     hw.mul (CoordinatePower.isUnit_one_add_teichmuller V (ε i) (hψ.1 i)), ?_⟩
   show ψ (J (C.coord i)) = _
-  rw [comp_formalExpansionMap_coord_eq C j J hG ψ hψ i, StrictLogChart.logFactor, if_pos hi, he]; ring
+  rw [comp_formalExpansionMap_coord_eq C j J hG ψ hψ i, StrictLogChart.logFactor, ite_eq_left hi, he]; ring
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltNormEstimates

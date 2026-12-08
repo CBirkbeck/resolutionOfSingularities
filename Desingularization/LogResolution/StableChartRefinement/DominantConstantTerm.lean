@@ -32,7 +32,7 @@ theorem isNear_act_zero_of_dominant_constant_term (D : PushedPointData X L) (hdo
   refine ⟨D.Y.ru, hru1, norm_sub_le_of_le_on_centerSubring X.C₃ _ _ hru0.le hru1 fun b => ?_⟩
   obtain ⟨c, hc, hd⟩ := hdom b
   have hν : ‖((X.ν₄ : K) : Ω)‖ = (radius D : ℝ) * D.Y.ru := by
-    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnnorm]; field_simp
+    simp only [radius, NNReal.coe_mul, NNReal.coe_inv, coe_nnNorm]; field_simp
   have hνs : ∀ i, ‖((X.ν₄ : K) : Ω) * s i‖ ≤ 1 := fun i => by
     rw [norm_mul]
     have := nnnorm_fourthScale_lt_gaussRadius D

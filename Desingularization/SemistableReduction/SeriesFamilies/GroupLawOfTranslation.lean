@@ -48,17 +48,17 @@ theorem isGroupLaw_of_translatesCoords (hA : CoeffSpanProperties k) {K : Type u}
         rw [coeff_compExpand_sumExponentEquiv, hR, hx, coeff_monomial_zero_add_monomial b s hs, map_add, map_add, coeff_sumExponentEquiv_symm_monomial, coeff_sumExponentEquiv_symm_monomial,
           coeff_sumExponentEquiv_symm_monomial]
         by_cases hb0 : b = 0
-        · subst hb0; rw [if_pos rfl, hx, coeff_monomial_zero_add_monomial a s hs]
+        · subst hb0; rw [ite_eq_left rfl, hx, coeff_monomial_zero_add_monomial a s hs]
           by_cases ha0 : a = 0
           · subst ha0; simp [Ne.symm hs]
           · by_cases has : a = s <;> simp [ha0, has, hs, Ne.symm hs]
         · by_cases hbs : b = s
-          · subst hbs; rw [if_neg hb0, if_pos rfl, p.expand_radius, coeff_C]
+          · subst hbs; rw [ite_eq_right hb0, ite_eq_left rfl, p.expand_radius, coeff_C]
             by_cases ha0 : a = 0 <;> simp [ha0, hb0]
-          · rw [if_neg hb0, if_neg hbs, map_zero, map_zero]; simp [hb0, hbs]
+          · rw [ite_eq_right hb0, ite_eq_right hbs, map_zero, map_zero]; simp [hb0, hbs]
       · have hx : p.τ (x i) = monomial 0 (x i) + monomial s (x i * p.T) := by
           rw [htr i, he, monomial_zero_eq_C_apply, C_mul_X_eq_monomial, ← C_mul_X_eq_monomial, ← C_mul_X_eq_monomial]
-          simp only [if_true, map_mul]; ring
+          simp only [ite_true, map_mul]; ring
         have hR : subst L (p.τ (x i)) = monomial ((sumExponentEquiv _).symm (0, 0)) (x i) +
             monomial ((sumExponentEquiv _).symm (s, 0)) (x i * p.T) + monomial ((sumExponentEquiv _).symm (0, s)) (x i * p.T) +
             monomial ((sumExponentEquiv _).symm (s, s)) (x i * p.T * p.T) := by
@@ -68,22 +68,22 @@ theorem isGroupLaw_of_translatesCoords (hA : CoeffSpanProperties k) {K : Type u}
         rw [coeff_compExpand_sumExponentEquiv, hR, hx, coeff_monomial_zero_add_monomial b s hs, map_add, map_add, map_add, coeff_sumExponentEquiv_symm_monomial, coeff_sumExponentEquiv_symm_monomial,
           coeff_sumExponentEquiv_symm_monomial, coeff_sumExponentEquiv_symm_monomial]
         by_cases hb0 : b = 0
-        · subst hb0; rw [if_pos rfl, hx, coeff_monomial_zero_add_monomial a s hs]
+        · subst hb0; rw [ite_eq_left rfl, hx, coeff_monomial_zero_add_monomial a s hs]
           by_cases ha0 : a = 0
           · subst ha0; simp [Ne.symm hs]
           · by_cases has : a = s <;> simp [ha0, has, hs, Ne.symm hs]
         · by_cases hbs : b = s
-          · subst hbs; rw [if_neg hb0, if_pos rfl, map_mul, p.expand_radius, coeff_mul_C, hx, coeff_monomial_zero_add_monomial a _ hs]
+          · subst hbs; rw [ite_eq_right hb0, ite_eq_left rfl, map_mul, p.expand_radius, coeff_mul_C, hx, coeff_monomial_zero_add_monomial a _ hs]
             by_cases ha0 : a = 0
             · subst ha0; simp [hb0, Ne.symm hs]
             · by_cases has : a = s <;> simp [ha0, has, hb0, hs, Ne.symm hs]
-          · rw [if_neg hb0, if_neg hbs, map_zero, map_zero]; simp [hb0, hbs]
+          · rw [ite_eq_right hb0, ite_eq_right hbs, map_zero, map_zero]; simp [hb0, hbs]
     · simp only [Sum.elim_inr, hv b, subst_C]
       refine ext_of_coeff_sumExponentEquiv_symm fun a b' => ?_
       rw [coeff_compExpand_sumExponentEquiv, ← monomial_sumExponentEquiv_symm_zero_zero, coeff_sumExponentEquiv_symm_monomial, hv b, coeff_C]
       by_cases hb : b' = 0
-      · subst hb; rw [if_pos rfl, hv b, coeff_C]; simp
-      · rw [if_neg hb, map_zero, map_zero]; simp [hb]
+      · subst hb; rw [ite_eq_left rfl, hv b, coeff_C]; simp
+      · rw [ite_eq_right hb, map_zero, map_zero]; simp [hb]
   intro f
   rw [← hτd, key, substAlgHomComp_apply]
 

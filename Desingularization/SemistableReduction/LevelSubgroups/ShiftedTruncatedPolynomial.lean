@@ -59,11 +59,11 @@ theorem degreeOf_shiftedTruncatedPolynomial_le {r : ℕ} (b : Fin r → E) (a : 
       rw [degreeOf_C, degreeOf_X]
       simp
     split_ifs with h
-    · rw [if_pos h] at h2
+    · rw [ite_eq_left h] at h2
       calc (k j : ℕ) * degreeOf i (C (b j) + X j : MvPolynomial (Fin r) E) ≤ (k j : ℕ) * 1 :=
             Nat.mul_le_mul_left _ h2
         _ = _ := mul_one _
-    · rw [if_neg h] at h2
+    · rw [ite_eq_right h] at h2
       rw [Nat.le_zero.1 h2, mul_zero]
   calc ∑ j, degreeOf i ((C (b j) + X j) ^ (k j : ℕ)) ≤ ∑ j, (if i = j then (k j : ℕ) else 0) :=
         Finset.sum_le_sum fun j _ => h1 j
@@ -94,11 +94,11 @@ theorem coeff_eq_zero_of_shiftedTruncatedPolynomial_eq_C {r : ℕ} (b : Fin r �
   have h2 : coeff (truncatedExponentFinsupp p k) (aeval σ (shiftedTruncatedPolynomial p b a)) = a k := by
     rw [h1, coeff_sum]
     simp only [coeff_C_mul, coeff_monomial]
-    rw [Finset.sum_eq_single k (fun k' _ hk' => by rw [if_neg (fun h => hk' (truncatedExponentFinsupp_injective p h)), mul_zero])
+    rw [Finset.sum_eq_single k (fun k' _ hk' => by rw [ite_eq_right (fun h => hk' (truncatedExponentFinsupp_injective p h)), mul_zero])
       (by simp)]
     simp
   have h3 : coeff (truncatedExponentFinsupp p k) (aeval σ (C c0 : MvPolynomial (Fin r) E)) = 0 := by
-    rw [aeval_C, algebraMap_eq, coeff_C, if_neg]
+    rw [aeval_C, algebraMap_eq, coeff_C, ite_eq_right]
     intro h0
     apply hk
     apply truncatedExponentFinsupp_injective p

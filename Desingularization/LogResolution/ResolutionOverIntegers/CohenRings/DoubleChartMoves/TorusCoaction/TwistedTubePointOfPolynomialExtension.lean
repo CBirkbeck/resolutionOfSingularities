@@ -159,7 +159,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.AppendedWeights.appendedWeight_castAdd {l r : ℕ} (i : Fin r) : (fun b => torusWeight l r i (Fin.castAdd r b)) = 0 := by
   funext b; simp only [torusWeight, Fin.val_castAdd, Pi.zero_apply]
-  rw [if_neg]; omega
+  rw [ite_eq_right]; omega
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.AppendedWeights.sum_appendedWeight_castAdd {l r : ℕ} (α : Fin r → ℕ) :
     (fun b => (∑ k, α k • torusWeight l r k) (Fin.castAdd r b)) = 0 := by

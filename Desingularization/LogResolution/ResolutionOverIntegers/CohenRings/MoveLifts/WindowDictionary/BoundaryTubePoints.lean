@@ -88,7 +88,7 @@ theorem idealOfLocalChartData_of_existsIdealOfLocalRootsOfMaxNorm (k : Type u) [
   let Gw : LocalSeminorm k K → ℝ := fun w =>
     if h : ∃ P : UntiltPoint Vp k K t, P.LiesOver w ∧ P ∈ boundaryPoints (Vp := Vp) (t := t) F F'.X then G h.choose else 1
   have hGw : ∀ w (h : ∃ P : UntiltPoint Vp k K t, P.LiesOver w ∧ P ∈ boundaryPoints (Vp := Vp) (t := t) F F'.X), Gw w = G h.choose :=
-    fun w h => dif_pos h
+    fun w h => dite_eq_left h
   have key : ∀ R ∈ F'.X, (1 : K) ∉ pullback F.X F.π R → ∃ Ach : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart Ach ∧
       R ∈ spec Ach ∧ spec Ach ⊆ F'.X ∧ ∃ (d : ℕ) (T' : Finset K), 0 < d ∧ (∀ f ∈ T', f ∈ Ach) ∧
         IsCosupportedIn (spec Ach) (fun R' => spanIn R' (T' : Set K)) (pullback F.X F.π) ∧

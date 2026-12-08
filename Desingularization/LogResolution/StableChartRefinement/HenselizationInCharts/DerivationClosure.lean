@@ -85,7 +85,7 @@ theorem exists_derivation_topologicalClosure_extends [CompleteSpace Ω] (L : Int
     rw [this]; exact hEι f
   · show ‖E g‖₊ ≤ M * ‖(g : Ω)‖₊
     refine DenseRange.induction_on hdr (p := fun a : topologicalClosure L => ‖E a‖₊ ≤ M * ‖(a : Ω)‖₊) g
-      (isClosed_le (continuous_nnnorm.comp hEc) (continuous_const.mul (continuous_nnnorm.comp hcv))) ?_
+      (isClosed_le (continuous_nnNorm.comp hEc) (continuous_const.mul (continuous_nnNorm.comp hcv))) ?_
     intro f
     rw [hEι]; exact hD f
 
@@ -114,7 +114,7 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
   obtain ⟨d, C, hd, hC⟩ := existsBoundedDualDerivationsOfThick p L _ D t ht hT
   choose D' hD' hb using fun j => exists_derivation_topologicalClosure_extends L (derivationOverGround p hk (d j)) C fun f => hC j f
   let δ : Fin D → Ω → Ω := fun j x => if h : x ∈ topologicalClosure L then D' j ⟨x, h⟩ else 0
-  have hδ : ∀ j (x : topologicalClosure L), δ j x = D' j x := fun j x => dif_pos x.2
+  have hδ : ∀ j (x : topologicalClosure L), δ j x = D' j x := fun j x => dite_eq_left x.2
   have key : IsThick p ((normValuation Ω).comap (ϑ : L →+* Ω)) := by
     refine thickComapOfBoundedDerivations p L Ω (normValuation Ω) D t ht ⊤ (fun f => ⟨f, trivial, 1, trivial, one_ne_zero, by simp⟩) (fun _ => trivial)
       (ϑ : L →+* Ω) (topologicalClosure L).toSubring (fun f _ => h1 f) δ C (fun j => ⟨fun x hx y hy => ?_, fun x hx y hy => ?_⟩)
@@ -172,9 +172,9 @@ theorem isThick_fieldRange_of_dense [CompleteSpace Ω] (p : ℕ) [Fact p.Prime] 
       (isClosed_eq hcont continuous_const).closure_subset_iff.2 (by rintro _ ⟨f, rfl⟩; exact hall f) hcl
     simp only [Δ] at h0
     rw [Finset.sum_eq_single i (fun j _ hj => by
-      rw [hD' j (t i) _ rfl]; show l j * ((d j (t i) : L) : Ω) = 0; rw [hd, if_neg hj]; simp) (by simp),
+      rw [hD' j (t i) _ rfl]; show l j * ((d j (t i) : L) : Ω) = 0; rw [hd, ite_eq_right hj]; simp) (by simp),
       hD' i (t i) _ rfl] at h0
-    have : (derivationOverGround p hk (d i) (t i)) = 1 := by show ((d i (t i) : L) : Ω) = 1; rw [hd, if_pos rfl]; simp
+    have : (derivationOverGround p hk (d i) (t i)) = 1 := by show ((d i (t i) : L) : Ω) = 1; rw [hd, ite_eq_left rfl]; simp
     rw [this, mul_one] at h0; exact h0
   exact ValuationTransport.isThick_map p (AlgEquiv.ofInjectiveField ϑ).toRingEquiv (fun _ => rfl) key
 

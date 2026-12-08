@@ -126,7 +126,7 @@ theorem completionAlgebraization_of_newtonLiftFixingOtherVariables (hN : NewtonL
       (fun i => pderivOverPolynomial κ m N (Sum.inr (col i)))
       (fun j i => by
         show (pderivOverPolynomial κ m N (s j)).1 (X (col i)) = 0
-        rw [pderivOverPolynomial_X, if_neg (hsc j i)])
+        rw [pderivOverPolynomial_X, ite_eq_right (hsc j i)])
       (fun i i' => by
         show (pderivOverPolynomial κ m N (Sum.inr (col i'))).1 (X (col i)) = _
         rw [pderivOverPolynomial_X]; simp [hcol.eq_iff, eq_comm]), ?_⟩

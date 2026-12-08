@@ -65,21 +65,21 @@ lemma coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnaly
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictBase hj I)]
-    · rw [if_pos (mapDomain_castLE_restrictBase hj hI)]
+    · rw [ite_eq_left (mapDomain_castLE_restrictBase hj hI)]
     · intro d hd
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hd
       rw [← h, restrictBase_mapDomain_castLE]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact hI (supportedInBase_mapDomain_castLE hj d)
 
 lemma coeff_mapDomain_castLE_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (extendVars hj f) = coeff d f := by
-  rw [coeff_extendVars, if_pos (supportedInBase_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
+  rw [coeff_extendVars, ite_eq_left (supportedInBase_mapDomain_castLE hj d), restrictBase_mapDomain_castLE]
 
 noncomputable def baseInclusionAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 
@@ -154,7 +154,7 @@ lemma restrictBase_add_single_castLE (hj : j ≤ n) (I : Fin n →₀ ℕ) (m : 
   congr 1
   by_cases h : m = a
   · subst h; simp
-  · rw [if_neg (fun e => h (castLE_injective hj e)), if_neg h]
+  · rw [ite_eq_right (fun e => h (castLE_injective hj e)), ite_eq_right h]
 
 lemma partialDeriv_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin n) :
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (extendVars hj f) = if h : (m : ℕ) < j then extendVars hj (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv ⟨m, h⟩ f) else 0 := by
@@ -165,13 +165,13 @@ lemma partialDeriv_extendVars (hj : j ≤ n) (f : Desingularization.Nonarchimede
       coeff I (extendVars hj (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv ⟨m, h⟩ f))
     rw [coeff_extendVars, coeff_extendVars]
     by_cases hI : SupportedInBase j I
-    · rw [if_pos ((supportedInBase_add_single_iff hj I h).2 hI), if_pos hI]
+    · rw [ite_eq_left ((supportedInBase_add_single_iff hj I h).2 hI), ite_eq_left hI]
       conv_lhs => rw [← hm, restrictBase_add_single_castLE]
       show _ = ((restrictBase hj I ⟨m, h⟩ + 1 : ℕ) : P) * coeff (restrictBase hj I + Finsupp.single ⟨m, h⟩ 1) f
       rw [restrictBase_apply, hm]
-    · rw [if_neg (fun h' => hI ((supportedInBase_add_single_iff hj I h).1 h')), if_neg hI, mul_zero]
+    · rw [ite_eq_right (fun h' => hI ((supportedInBase_add_single_iff hj I h).1 h')), ite_eq_right hI, mul_zero]
   · show ((I m + 1 : ℕ) : P) * coeff (I + Finsupp.single m 1) (extendVars hj f) = coeff I 0
-    rw [coeff_extendVars, if_neg (not_supportedInBase_add_single I h)]
+    rw [coeff_extendVars, ite_eq_right (not_supportedInBase_add_single I h)]
     simp
 
 end Desingularization.SemistableReduction.AnalyticFrames.FiberBlockHomogeneity

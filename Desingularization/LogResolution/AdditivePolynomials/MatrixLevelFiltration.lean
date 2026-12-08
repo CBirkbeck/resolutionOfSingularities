@@ -75,7 +75,7 @@ lemma finite_of_finite_image_of_fiber_quotients {G β : Type*} [Group G] {S K : 
   refine (hF.biUnion fun b _ => hK.image (fun k => c b * k)).subset ?_
   intro x hx
   have hex : ∃ y ∈ S, φ y = φ x := ⟨x, hx, rfl⟩
-  have hc : c (φ x) = hex.choose := dif_pos hex
+  have hc : c (φ x) = hex.choose := dite_eq_left hex
   obtain ⟨h1, h2⟩ := hex.choose_spec
   refine Set.mem_biUnion (hφ x hx) ⟨(c (φ x))⁻¹ * x, ?_, by simp⟩
   rw [hc]; exact hfib _ h1 _ hx h2

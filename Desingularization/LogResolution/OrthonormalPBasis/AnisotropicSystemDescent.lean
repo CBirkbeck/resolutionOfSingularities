@@ -69,10 +69,10 @@ lemma isAnisotropicSystem_descent [Fact p.Prime] [CharP κ p] [Fintype ι] (hu :
       ← Fintype.sum_subtype_add_sum_subtype (fun l => d l = 0) (fun l => α l b * X l ^ p ^ d l)]
     congr 1
     · refine sum_congr rfl fun l _ => ?_
-      simp only [X, dif_pos l.2, l.2, pow_zero, pow_one, descentDegrees, Sum.elim_inl, mul_sum]
+      simp only [X, dite_eq_left l.2, l.2, pow_zero, pow_one, descentDegrees, Sum.elim_inl, mul_sum]
       refine sum_congr rfl fun I _ => by ring
     · refine sum_congr rfl fun l _ => ?_
-      simp only [X, dif_neg l.2, descentDegrees, Sum.elim_inr]
+      simp only [X, dite_eq_right l.2, descentDegrees, Sum.elim_inr]
       rw [← pow_mul, ← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr l.2)]
   have hX0 := h X hX
   funext q
@@ -80,12 +80,12 @@ lemma isAnisotropicSystem_descent [Fact p.Prime] [CharP κ p] [Fintype ι] (hu :
   | inl lI =>
     obtain ⟨⟨l, hl⟩, I⟩ := lI
     have h1 : X l = 0 := congrFun hX0 l
-    simp only [X, dif_pos hl] at h1
+    simp only [X, dite_eq_left hl] at h1
     exact congrFun (eq_zero_of_isPBasis_of_sum_pBasisMonomial_mul_pow_eq_zero hu (fun I => x (Sum.inl (⟨l, hl⟩, I))) h1) I
   | inr l =>
     obtain ⟨l, hl⟩ := l
     have h1 : X l = 0 := congrFun hX0 l
-    simpa only [X, dif_neg hl, Pi.zero_apply] using h1
+    simpa only [X, dite_eq_right hl, Pi.zero_apply] using h1
 end
 
 end Desingularization.LogResolution.AdditivePolynomials.AnisotropicDescent

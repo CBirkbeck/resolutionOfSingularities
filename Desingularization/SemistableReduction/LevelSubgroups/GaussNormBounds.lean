@@ -154,7 +154,7 @@ lemma isRestrictedGaussNormLE_inv {F : PowerSeries P} (hF : IsRestrictedGaussNor
       obtain ⟨Mk, hMk⟩ := ih
       obtain ⟨M', hM'⟩ := (tendsto_zero_iff_eventually_le_of_nonneg (fun _ => norm_nonneg _)).1 hF.2 (θ ^ (k + 1)) (pow_pos hθ0 _)
       refine ⟨Mk + M' + 1, fun n hn => ?_⟩
-      rw [PowerSeries.coeff_inv, if_neg (by omega), norm_mul, norm_neg, hinv1, one_mul]
+      rw [PowerSeries.coeff_inv, ite_eq_right (by omega), norm_mul, norm_neg, hinv1, one_mul]
       refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (pow_pos hθ0 _).le fun q hq => ?_
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
       split_ifs with hq2

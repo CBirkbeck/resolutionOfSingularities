@@ -24,7 +24,7 @@ theorem existsSpecializationPreservingNorms : ExistsSpecializationPreservingNorm
   refine ⟨c, fun ϑ hϑ h hh => ?_⟩
   have e1 := hc (h, false) (Finset.mem_product.2 ⟨hh, Finset.mem_univ _⟩) ϑ hϑ
   have e2 := hc (h, true) (Finset.mem_product.2 ⟨hh, Finset.mem_univ _⟩) ϑ hϑ
-  simp only [g, Bool.false_eq_true, if_false, if_true] at e1 e2
+  simp only [g, Bool.false_eq_true, ite_false, ite_true] at e1 e2
   rw [hyz h, map_div₀, map_div₀, norm_div, norm_div, e1, e2]
 
 end Desingularization.SemistableReduction.EquivariantActions

@@ -197,16 +197,16 @@ theorem exists_logCoordinatesFFinite_reparametrization {p : ℕ} [hp : Fact p.Pr
           ∑ s : S, (if t = s.1 then coefY j s * D (zK t) else 0) := by
         intro t
         simp only [Jz, Matrix.of_apply, sub_mul, Finset.sum_mul, ite_mul, one_mul, zero_mul]
-      simp only [e3, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp only [e3, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       congr 1
       rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin sg ⊕ Fin c ⊕ Fin d)))]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun s _ => ?_
-      rw [Finset.sum_ite_eq', if_pos (Finset.mem_univ _)]
+      rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _)]
       simp only [coefY, Finset.sum_mul]
     have hJW : ∀ D : Derivation (Desingularization.LogResolution.primeSubfield k) K K, ∀ j, D (W' j) = ∑ t, Jz (Sum.inr j) t * D (zK t) := by
       intro D j
-      simp only [Jz, Matrix.of_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp only [Jz, Matrix.of_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rfl
     let hz : (Fin sg ⊕ Fin c ⊕ Fin d) ≃ (Fin c' ⊕ Fin d') :=
       (Equiv.sumCompl (fun t => t ∈ S)).symm.trans ((Equiv.sumComm _ _).trans (Equiv.sumCongr eqc eqd))
@@ -219,23 +219,23 @@ theorem exists_logCoordinatesFFinite_reparametrization {p : ℕ} [hp : Fact p.Pr
       ext (i | i) (l | l)
       · simp only [Matrix.submatrix_apply, id, Matrix.of_apply, Matrix.fromBlocks_apply₁₁, hzs1, Jz, Matrix.one_apply]
         have h0 : ∀ s : S, ¬ (jk l = s.1) := fun s h => hjkS l (h ▸ s.2)
-        simp only [h0, if_false, Finset.sum_const_zero, sub_zero]
+        simp only [h0, ite_false, Finset.sum_const_zero, sub_zero]
         by_cases h : i = l
         · subst h; simp
-        · rw [if_neg, if_neg h]
+        · rw [ite_eq_right, ite_eq_right h]
           intro h'; apply h; exact (eqc.symm.injective (Subtype.ext h')).symm
       · simp only [Matrix.submatrix_apply, id, Matrix.of_apply, Matrix.fromBlocks_apply₁₂, hzs2, Jz, Matrix.of_apply]
         have h1 : ¬ (sk l = jk i) := fun h => hjkS i (h ▸ hskS l)
-        rw [if_neg h1, zero_sub, Finset.sum_eq_single (eqd.symm l)]
+        rw [ite_eq_right h1, zero_sub, Finset.sum_eq_single (eqd.symm l)]
         · simp [sk]
-        · intro s _ hs; rw [if_neg]; intro h; exact hs (Subtype.ext h).symm
+        · intro s _ hs; rw [ite_eq_right]; intro h; exact hs (Subtype.ext h).symm
         · simp
       · simp only [Matrix.submatrix_apply, id, Matrix.of_apply, Matrix.fromBlocks_apply₂₁, hzs1, Jz, Matrix.zero_apply]
-        rw [if_neg]; intro h; exact hjkS l (h ▸ hskS i)
+        rw [ite_eq_right]; intro h; exact hjkS l (h ▸ hskS i)
       · simp only [Matrix.submatrix_apply, id, Matrix.of_apply, Matrix.fromBlocks_apply₂₂, hzs2, Jz, Matrix.one_apply]
         by_cases h : i = l
         · subst h; simp
-        · rw [if_neg, if_neg h]
+        · rw [ite_eq_right, ite_eq_right h]
           intro h'; apply h; exact (eqd.symm.injective (Subtype.ext h')).symm
     have hJ : Desingularization.LogRegularModels.IsUnitIn R0 (Matrix.det (Jz.submatrix id hz.symm)) := by
       rw [hJs, Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, Matrix.det_one, one_mul]; exact isUnitIn_one _

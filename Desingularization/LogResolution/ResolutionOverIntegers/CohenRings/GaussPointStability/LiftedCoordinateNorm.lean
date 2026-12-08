@@ -21,14 +21,14 @@ theorem exists_isUnit_map_prod_pow_eq_mul {C : Desingularization.LogResolution.E
   have hwu : ∀ i, IsUnit (wf i) := by
     intro i
     by_cases h : i ∈ C.xs
-    · simp only [wf, dif_pos h]; exact (Classical.choose_spec (hl.1 i h)).1
-    · simp only [wf, dif_neg h]; exact isUnit_one
+    · simp only [wf, dite_eq_left h]; exact (Classical.choose_spec (hl.1 i h)).1
+    · simp only [wf, dite_eq_right h]; exact isUnit_one
   have hwe : ∀ i, j (C.coord i) ^ a i =
       WittVector.teichmuller p (τ i) ^ a i * wf i ^ a i := by
     intro i
     by_cases h : i ∈ C.xs
     · have e := (Classical.choose_spec (hl.1 i h)).2
-      simp only [wf, dif_pos h]
+      simp only [wf, dite_eq_left h]
       calc j (C.coord i) ^ a i
           = (WittVector.teichmuller p (τ i) * Classical.choose (hl.1 i h)) ^ a i :=
             congrArg (· ^ a i) e
@@ -84,7 +84,7 @@ theorem untiltNorm_sub_lt_and_valuation_eq_of_chartDistance_lt_one {C : Desingul
   have hterm : untiltNorm V (j' (C.definingEquation p)) (j' (C.coord i) - j (C.coord i)) /
       untiltNorm V (j' (C.definingEquation p)) (j (C.logFactor i)) < 1 :=
     (Finset.sup_lt_iff (show (⊥ : ℝ≥0) < 1 from zero_lt_one)).1 hd i (Finset.mem_univ i)
-  have hν : C.logFactor i = C.coord i := by unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [if_pos hi]
+  have hν : C.logFactor i = C.coord i := by unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [ite_eq_left hi]
   rw [hν] at hterm
   have h1 : untiltNorm V ξ' (j (C.coord i)) = V.v (τ i) := untiltNorm_lift_coord hN hξ' hl hi
   have hpos : 0 < untiltNorm V (j' (C.definingEquation p)) (j (C.coord i)) :=

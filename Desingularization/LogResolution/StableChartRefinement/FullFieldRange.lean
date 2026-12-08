@@ -19,7 +19,7 @@ theorem isFull_of_derivation_det_ne_zero [Fact (ringExpChar Ω).Prime] [CharP Ω
   haveI : CharP F (ringExpChar Ω) := (RingHom.charP_iff_charP (algebraMap F Ω) _).2 inferInstance
   let e := Fintype.equivFin ι
   let δ : Fin (Fintype.card ι) → Ω → Ω := fun j x => if h : x ∈ F then D (e.symm j) ⟨x, h⟩ else 0
-  have hδ : ∀ j (x : F), δ j x = D (e.symm j) x := fun j x => dif_pos x.2
+  have hδ : ∀ j (x : F), δ j x = D (e.symm j) x := fun j x => dite_eq_left x.2
   refine Desingularization.LogResolution.ThickLocalUniformization.thickComapOfBoundedDerivations (ringExpChar Ω) F Ω (normValuation Ω) _ (fun i => τ (e.symm i))
     (Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.isPBasis_comp_equiv_symm (ringExpChar Ω) e hτ) ⊤ (fun f => ⟨f, trivial, 1, trivial, one_ne_zero, by simp⟩)
     (fun _ => trivial) (F.val : F →+* Ω) F.toSubring (fun f _ => f.2) δ C (fun j => ⟨fun x hx y hy => ?_, fun x hx y hy => ?_⟩)
@@ -71,7 +71,7 @@ theorem isFull_fieldRange_of_isGaussTuple [CompleteSpace Ω] [Desingularization.
   · have e : (Matrix.of fun i j => D i (τ j) / (ν j : Ω)) =
         Matrix.of fun i j => (ν j : Ω)⁻¹ * (Matrix.of fun i j => D i (τ j)) i j := by
       ext i j; simp [div_eq_inv_mul]
-    rw [e, Matrix.det_mul_row, h0, mul_zero, nnnorm_zero] at hlow
+    rw [e, Matrix.det_mul_row, h0, mul_zero, nnNorm_zero] at hlow
     exact absurd hlow (not_le.2 hpos)
 
 theorem isGaussTuple_empty (L : IntermediateField k Ω) : IsGaussTuple (normValuation Ω) L.val (Fin.elim0 : Fin 0 → Ω) Fin.elim0 :=

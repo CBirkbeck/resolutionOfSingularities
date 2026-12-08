@@ -193,8 +193,8 @@ theorem isKilledByHasseDerivatives_subst_relNorm {p : ℕ} {w : Fin j → Desing
     intro n hn
     rw [coeff_axisRestrictionRingHom, PowerSeries.coeff_C]
     rcases Nat.eq_zero_or_pos n with rfl | hn0
-    · rw [if_pos rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
-    · rw [if_neg hn0.ne', hk n hn0 hn]
+    · rw [ite_eq_left rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
+    · rw [ite_eq_right hn0.ne', hk n hn0 hn]
   have hβ : ∀ t, π (axisRestrictionRingHom i (T (bas t))) = ∑ s, ω (B s t) * γ s := fun t => by
     rw [axisRestrictionRingHom_apply_basis hQ hTb t, map_sum]
     simp only [map_mul]
@@ -252,7 +252,7 @@ theorem isKilledByHasseDerivatives_subst_relNorm {p : ℕ} {w : Fin j → Desing
     exact hu.mul_right_cancel hdet
   rw [quotient_mk_idealSpanXPow_eq_iff] at hN
   intro n hn0 hnq
-  rw [← coeff_axisRestrictionRingHom, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, if_neg hn0.ne',
+  rw [← coeff_axisRestrictionRingHom, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, ite_eq_right hn0.ne',
     map_zero]
 
 end

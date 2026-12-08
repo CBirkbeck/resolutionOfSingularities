@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [hρ, mul_one, Matrix.one_apply]
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.normalizedLogJacobian
   by_cases hi : i ∈ C.xs
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have h1 : D l ((idLogLift p C).u i) = 0 := by
       show D l 1 = 0
       exact Derivation.map_one_eq_zero _
@@ -73,7 +73,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     by_cases hil : i = l
     · subst hil; simp [hi]
     · simp [hil]
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     have hΦ : (idLogLift p C).Φ (C.coord i) = C.coord i := rfl
     rw [hΦ, hD l i]
     by_cases hil : i = l

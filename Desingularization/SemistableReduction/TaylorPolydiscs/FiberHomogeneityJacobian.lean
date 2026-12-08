@@ -33,7 +33,7 @@ lemma pd_C_add {σ : Type} (b : σ) (c : P) (f : MvPowerSeries σ P) : Desingula
   classical
   ext I
   rw [coeff_pd, coeff_pd, map_add, coeff_C]
-  rw [if_neg (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
+  rw [ite_eq_right (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
 
 lemma jac_C_add {j : ℕ} (a : Fin j → P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun l => C (a l) + τ l) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ := by

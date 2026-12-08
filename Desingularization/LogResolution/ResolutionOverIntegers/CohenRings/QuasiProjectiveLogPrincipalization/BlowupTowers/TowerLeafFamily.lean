@@ -136,9 +136,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine Fin.cases ⟨Yb, hb, hnb, fun h => absurd rfl h⟩ (fun l => ?_) j'
   rw [family_succ_succ]
   by_cases hne : (Yl l).Nonempty
-  · rw [if_pos hne]
+  · rw [ite_eq_left hne]
     exact ⟨Bl l, hl l, hne, fun _ => hpl l⟩
-  · rw [if_neg hne]
+  · rw [ite_eq_right hne]
     exact ⟨Yb, h0, hn0, fun _ => hp0⟩
 
 end

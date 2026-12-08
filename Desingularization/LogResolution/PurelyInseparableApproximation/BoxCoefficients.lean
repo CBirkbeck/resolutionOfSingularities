@@ -37,7 +37,7 @@ lemma boxCoeffs_monomial [DecidableEq (Fin n → Fin (p ^ D))] (I : Fin n → Fi
   simp only [boxCoeffs, coeff_monomial, Pi.single_apply]
   by_cases h : J = I
   · subst h; simp
-  · rw [if_neg (fun e => h (eq_of_boxExponent_eq e)), if_neg h]
+  · rw [ite_eq_right (fun e => h (eq_of_boxExponent_eq e)), ite_eq_right h]
 end
 
 section
@@ -71,7 +71,7 @@ theorem exists_scaled_boxCoeffs_norm_le_norm_sum (vc : Desingularization.Nonarch
     fun I x => if x.1 = I then 1 else 0 with hγ
   have hsum : ∀ I, ∑ x, γ I x • u x = Pi.single I 1 := fun I => by
     rw [Fintype.sum_sigma, Finset.sum_eq_single I]
-    · simp only [hγ, hu, if_true, one_smul]
+    · simp only [hγ, hu, ite_true, one_smul]
       rw [← boxCoeffs_monomial I, ← boxCoeffs_eq_of_coeffEqOnBox (heq I), boxCoeffs_sum]
       exact Finset.sum_congr rfl fun t _ => by rw [boxCoeffs_smul]
     · intro I' _ hI'; simp [hγ, hI']
@@ -81,7 +81,7 @@ theorem exists_scaled_boxCoeffs_norm_le_norm_sum (vc : Desingularization.Nonarch
     fun J => hb _ _, fun Z J => hσ Z J⟩
   have := hσ (Pi.single J 1) J
   simp only [hu, hJ, zero_smul, Pi.single_apply, ite_smul, one_smul, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true, norm_zero] at this
+    ite_true, norm_zero] at this
   simp at this
   linarith
 end

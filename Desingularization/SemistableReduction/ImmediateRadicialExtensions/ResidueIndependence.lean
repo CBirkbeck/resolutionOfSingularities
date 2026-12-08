@@ -92,7 +92,7 @@ theorem linearIndependent_adjoinClosure_of_residue {f : ℕ} (y : Fin f → Ω) 
   rw [Fintype.linearIndependent_iff]
   intro g hg
   by_contra hne
-  push_neg at hne
+  push Not at hne
   obtain ⟨i1, hi1⟩ := hne
   obtain ⟨i0, -, hmax⟩ := (Finset.univ : Finset (Fin f)).exists_max_image
     (fun i => ‖((g i : Kc) : Ω)‖) ⟨i1, Finset.mem_univ _⟩

@@ -35,7 +35,7 @@ theorem nnnorm_scaledParameters_le_radius : ∀ i, ‖scaledParameters Y i‖₊
     rw [Fin.append_left, Fin.append_left] at this
     exact this
   show ‖Y.s' j / Y.u‖₊ ≤ X.ρ
-  rw [nnnorm_div, h1, hu, div_le_iff₀ Y.ru_pos]
+  rw [nnNorm_div, h1, hu, div_le_iff₀ Y.ru_pos]
   exact Y.ru_gt.le
 
 theorem exists_extend_isInUnitBall_localHenselization (hB : IsLargeHahnField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (hPointsExtend : PointsExtendToHenselization k Ω)

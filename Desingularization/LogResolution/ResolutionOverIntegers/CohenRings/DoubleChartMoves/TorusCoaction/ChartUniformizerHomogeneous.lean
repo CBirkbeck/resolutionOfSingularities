@@ -102,7 +102,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hlt : w.v (Y.πA a : KY) < 1 := ((hcen.2 _ hπR).2).2 hnU
     rw [hv] at hlt
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm at hlt
-    rw [dif_pos hmem, hη, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap] at hlt
+    rw [dite_eq_left hmem, hη, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap] at hlt
     exact_mod_cast hlt
 end
 

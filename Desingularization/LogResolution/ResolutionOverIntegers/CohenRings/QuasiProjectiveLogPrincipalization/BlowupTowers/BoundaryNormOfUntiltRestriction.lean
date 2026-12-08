@@ -43,12 +43,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · have hx' : algebraMap K K₂ x ∈ P'.R := by
       rw [hR] at hx
       exact hx
-    rw [dif_pos hx, dif_pos hx', hη x hx hx', untiltFieldNorm_cast hξ]
+    rw [dite_eq_left hx, dite_eq_left hx', hη x hx hx', untiltFieldNorm_cast hξ]
     rfl
   · have hx' : algebraMap K K₂ x ∉ P'.R := by
       rw [hR] at hx
       exact hx
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.UntiltRestriction.isCenter_of_untiltRestrictsTo_of_dominates {P : UntiltPoint Vp Λ K t} {P' : UntiltPoint Vp Λ K₂ t} (h : UntiltRestrictsTo (IsScalarTower.toAlgHom Λ K K₂) P' P)
     {R' : Subalgebra Λ K₂} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P' R') {R₀ : Subalgebra Λ K} (hd : Dominates (comapBase (K := K) R') R₀) :

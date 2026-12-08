@@ -26,7 +26,7 @@ theorem taylor_embedding_algebraMap (hac : IsAlgClosed P) (G : Desingularization
       by_contra h; push Not at h; exact hK (Finsupp.ext h)
     have hlt : K i < p ^ K i := Nat.lt_pow_self hp.one_lt
     obtain ⟨y, hy⟩ := IsAlgClosed.exists_pow_nat_eq x (pow_pos hp.pos (K i))
-    rw [coeff_C, if_neg hK, ← hy, map_pow, map_pow, map_pow,
+    rw [coeff_C, ite_eq_right hK, ← hy, map_pow, map_pow, map_pow,
       ← map_iterateFrobenius_expand p hp.ne_zero, coeff_map,
       coeff_expand_of_not_dvd _ _ _ (i := i) (fun h => absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero hi) h)
         (not_le.2 hlt)), map_zero]
@@ -58,9 +58,9 @@ lemma linearTaylorCoeff_coordinate (G : Desingularization.NonarchimedeanAnalysis
   simp only [linearTaylorCoeff, partialDerivToField, AddMonoidHom.mk'_apply, G.taylor_coordinate, map_add, coeff_single_one_C, zero_add, coeff_X]
   by_cases h : b = m
   · subst h
-    rw [if_pos rfl, ← map_one G.ψ]; congr 1; apply Subtype.ext
+    rw [ite_eq_left rfl, ← map_one G.ψ]; congr 1; apply Subtype.ext
     simp only [partialDeriv, G.u_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X_self, OneMemClass.coe_one]
-  · rw [if_neg (fun e => h (Finsupp.single_left_injective one_ne_zero e)), ← map_zero G.ψ]
+  · rw [ite_eq_right (fun e => h (Finsupp.single_left_injective one_ne_zero e)), ← map_zero G.ψ]
     congr 1; apply Subtype.ext
     simp only [partialDeriv, G.u_eq, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, MvPowerSeries.pderiv_X_of_ne (Ne.symm h),
       ZeroMemClass.coe_zero]

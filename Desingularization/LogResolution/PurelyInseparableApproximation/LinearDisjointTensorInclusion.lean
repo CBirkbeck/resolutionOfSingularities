@@ -106,7 +106,7 @@ theorem linearDisjoint_of_isAlgebraic (A B D : Subalgebra k Ω) [IsDomain (A ⊗
   rw [injective_iff_map_eq_zero]
   intro t ht
   by_contra h0
-  have hI := Ideal.comap_ne_bot_of_algebraic_mem (I := RingHom.ker (A.mulMap B).toRingHom) h0
+  have hI := Ideal.under_ne_bot_of_algebraic_mem (I := RingHom.ker (A.mulMap B).toRingHom) h0
     (by simpa using ht) (halgT t)
   apply hI
   refine le_antisymm ?_ bot_le

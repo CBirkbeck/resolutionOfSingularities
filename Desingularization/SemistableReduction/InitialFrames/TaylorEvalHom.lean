@@ -49,7 +49,7 @@ lemma norm_extendByZero_le {a : Fin j → E.Q} {ρ : ℝ} (hρ0 : 0 ≤ ρ) (ha 
   · simpa using hρ0
 
 lemma extendByZero_castLE (a : Fin j → E.Q) (m : Fin j) : extendByZero n a (Fin.castLE hj m) = a m := by
-  unfold extendByZero; rw [dif_pos (by simp)]; rfl
+  unfold extendByZero; rw [dite_eq_left (by simp)]; rfl
 
 lemma norm_coeff_map_taylorCompleted_le (x : Y.KKj) (I : Fin n →₀ ℕ) : ‖coeff I (map (E.i : P →+* E.Q) (Y.tayj x))‖ ≤ ‖x‖ := by
   rw [coeff_map]; exact (E.iso _).trans_le (Y.tayj_le x I)

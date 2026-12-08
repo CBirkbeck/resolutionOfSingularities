@@ -54,7 +54,7 @@ noncomputable def axisSeriesRingHom [CompleteSpace Ω] : axisRing A →+* Ω whe
   toFun := axisSeriesEval A C hS π₂ ζ
   map_one' := by
     unfold axisSeriesEval
-    rw [tsum_eq_single 0 (fun _ he => by rw [axisCoeffChart_one, if_neg he, map_zero, zero_mul])]
+    rw [tsum_eq_single 0 (fun _ he => by rw [axisCoeffChart_one, ite_eq_right he, map_zero, zero_mul])]
     simp [axisCoeffChart_one]
   map_zero' := by
     unfold axisSeriesEval

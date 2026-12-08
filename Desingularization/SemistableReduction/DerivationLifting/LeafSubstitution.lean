@@ -72,7 +72,7 @@ lemma compLeafSubstitution_eq_C_add_line (Φ : M →ₐ[k] Desingularization.Non
     exact ⟨⟨x, honly K hK x hx⟩, Fin.ext rfl⟩
   have hr : (leafSubstitution hj u ∘ Fin.castLE hj) = fun l => powerSeriesInVariable (leafCoordinate hj) (u l) := by
     funext l
-    simp only [Function.comp, leafSubstitution, Fin.val_castLE, dif_pos l.2]
+    simp only [Function.comp, leafSubstitution, Fin.val_castLE, dite_eq_left l.2]
   rw [hr, hβ, subst_powerSeriesInVariable _ hu, subst_subst_of_constantCoeff_eq_zero hw0 hu]
   simp only [hleaf, powerSeries_subst_eq_subst]
   rw [← subst_subst_of_constantCoeff_eq_zero hU0 (fun _ => hA0), hline m]
@@ -93,13 +93,13 @@ lemma coeff_single_compLeafSubstitution (Φ : M →ₐ[k] Desingularization.Nona
   classical
   rw [compLeafSubstitution_apply, coeff_single_one_subst (constantCoeff_leafSubstitution hj hu), Finset.sum_eq_single (⟨j + b, by omega⟩ : Fin n)]
   · have : leafSubstitution hj u ⟨j + b, by omega⟩ = X b := by
-      unfold leafSubstitution; rw [dif_neg (by simp; omega)]; congr 1; ext; simp
-    rw [this, coeff_X, if_pos rfl, mul_one]
+      unfold leafSubstitution; rw [dite_eq_right (by simp; omega)]; congr 1; ext; simp
+    rw [this, coeff_X, ite_eq_left rfl, mul_one]
   · intro l _ hl
     have : coeff (Finsupp.single b 1) (leafSubstitution hj u l) = 0 := by
       unfold leafSubstitution; split_ifs with h1
-      · rw [coeff_single_one_powerSeriesInVariable, if_neg]; intro e; apply hb; rw [e]; rfl
-      · rw [coeff_X, if_neg]; intro e
+      · rw [coeff_single_one_powerSeriesInVariable, ite_eq_right]; intro e; apply hb; rw [e]; rfl
+      · rw [coeff_X, ite_eq_right]; intro e
         have e2 := Finsupp.single_left_injective one_ne_zero e
         apply hl; apply Fin.ext; have := congrArg Fin.val e2
         simp only [Fin.val_mk] at this ⊢; omega
@@ -114,14 +114,14 @@ def leafVarsEquivSum (hj : j + 1 ≤ n) : Fin (n - j) ≃ Unit ⊕ Desingulariza
   invFun := Sum.elim (fun _ => leafCoordinate hj) fun v => ⟨v.1.1 - j, by have := v.1.2; omega⟩
   left_inv l := by
     by_cases h : (l : ℕ) = 0
-    · simp only [dif_pos h, Sum.elim_inl]; ext; simp [leafCoordinate, h]
-    · simp only [dif_neg h, Sum.elim_inr]; ext; simp
+    · simp only [dite_eq_left h, Sum.elim_inl]; ext; simp [leafCoordinate, h]
+    · simp only [dite_eq_right h, Sum.elim_inr]; ext; simp
   right_inv x := by
     rcases x with ⟨⟩ | ⟨⟨v, hv1⟩, hv2⟩
     · simp [leafCoordinate]
     · have h : ¬ (v - j = 0) := by simp only at hv2; omega
       dsimp only [Sum.elim_inr]
-      rw [dif_neg h]
+      rw [dite_eq_right h]
       simp only [Sum.inr.injEq, Subtype.mk.injEq, Fin.mk.injEq]; simp only at hv2; omega
 
 lemma leafVarsEquivSum_symm_inr (hj : j + 1 ≤ n) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n (j + 1)) : ((leafVarsEquivSum hj).symm (Sum.inr v) : ℕ) = v.1.1 - j := rfl
@@ -137,9 +137,9 @@ lemma jacobianAtOrigin_compLeafSubstitution_ne_zero (Φ : M →ₐ[k] Desingular
   set Mx := Matrix.of fun a b : Fin (n - j) => coeff (Finsupp.single b 1) (compLeafSubstitution Φ hj u hu (separatingBasis hj s yv a))
   have hrow : ∀ b, Mx (leafCoordinate hj) b = lam * if b = leafCoordinate hj then PowerSeries.coeff 1 A else 0 := by
     intro b
-    have hy : separatingBasis hj s yv (leafCoordinate hj) = s := dif_pos rfl
+    have hy : separatingBasis hj s yv (leafCoordinate hj) = s := dite_eq_left rfl
     simp only [Mx, Matrix.of_apply]
-    rw [hy, hs, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul,
+    rw [hy, hs, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul,
       coeff_single_one_powerSeriesInVariable]
   rw [← Matrix.det_reindex_self (leafVarsEquivSum hj), ← Matrix.fromBlocks_toBlocks (Matrix.reindex (leafVarsEquivSum hj) (leafVarsEquivSum hj) Mx)]
   have h12 : (Matrix.reindex (leafVarsEquivSum hj) (leafVarsEquivSum hj) Mx).toBlocks₁₂ = 0 := by
@@ -147,13 +147,13 @@ lemma jacobianAtOrigin_compLeafSubstitution_ne_zero (Φ : M →ₐ[k] Desingular
     simp only [Matrix.toBlocks₁₂, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
       Matrix.zero_apply]
     show Mx (leafCoordinate hj) _ = 0
-    rw [hrow, if_neg, mul_zero]
+    rw [hrow, ite_eq_right, mul_zero]
     intro e; have := congrArg Fin.val e; simp [leafVarsEquivSum, leafCoordinate] at this; have := v.2; simp at this; omega
   rw [h12, Matrix.det_fromBlocks_zero₁₂]
   refine mul_ne_zero ?_ ?_
   · rw [Matrix.det_unique]
     show Mx (leafCoordinate hj) (leafCoordinate hj) ≠ 0
-    rw [hrow, if_pos rfl]; exact mul_ne_zero hlam hA1
+    rw [hrow, ite_eq_left rfl]; exact mul_ne_zero hlam hA1
   · convert hdet using 2
     ext a b
     simp only [Matrix.toBlocks₂₂, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply, Mx]
@@ -166,7 +166,7 @@ lemma jacobianAtOrigin_compLeafSubstitution_ne_zero (Φ : M →ₐ[k] Desingular
       apply Fin.ext; show j + ((leafVarsEquivSum hj).symm (Sum.inr b) : ℕ) = b.1.1
       have e := leafVarsEquivSum_symm_inr hj b; have := b.2; omega
     have ha' : separatingBasis hj s yv ((leafVarsEquivSum hj).symm (Sum.inr a)) = yv a := by
-      simp only [separatingBasis, dif_neg ha]; apply congrArg; apply Subtype.ext; apply Fin.ext
+      simp only [separatingBasis, dite_eq_right ha]; apply congrArg; apply Subtype.ext; apply Fin.ext
       show j + ((leafVarsEquivSum hj).symm (Sum.inr a) : ℕ) = a.1.1
       have e := leafVarsEquivSum_symm_inr hj a; have := a.2; omega
     rw [hb', ha']

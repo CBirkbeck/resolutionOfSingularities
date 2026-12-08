@@ -119,6 +119,6 @@ theorem exists_zariskiChart_isChartLift_of_isRestriction (hAC : Desingularizatio
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (CD.zc.fch.ι ⟨a, ha⟩)
   obtain ⟨h1, h2⟩ := key ⟨a, ha⟩ s hs
   refine ⟨h1, ?_⟩
-  refine (dif_pos h1).le.trans ?_
+  refine (dite_eq_left h1).le.trans ?_
   exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued Vp _ hξ).2.2.2.2.2.2 _).2 ⟨_, h2⟩
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.DictionaryWithoutBase.RestrictionToZariskiChart

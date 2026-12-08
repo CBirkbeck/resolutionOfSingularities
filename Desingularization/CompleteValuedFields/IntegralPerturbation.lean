@@ -94,11 +94,11 @@ lemma monomialSubst_expandVar (hp : 1 ≤ p) (I : Fin j →₀ ℕ) :
     simp only [Finsupp.single_apply, expandExponent, Finsupp.add_apply]
     rw [Finset.sum_ite_eq' I.support b (fun m => if m = a then p * I m else I m)]
     by_cases hb : b ∈ I.support
-    · rw [if_pos hb]
+    · rw [ite_eq_left hb]
       by_cases h1 : b = a
       · subst h1; simp; exact (add_sub_one_mul_self_eq_mul hp _).symm
-      · rw [if_neg h1, if_neg (Ne.symm h1), add_zero]
-    · rw [if_neg hb]
+      · rw [ite_eq_right h1, ite_eq_right (Ne.symm h1), add_zero]
+    · rw [ite_eq_right hb]
       have : I b = 0 := Finsupp.notMem_support_iff.1 hb
       by_cases h2 : a = b
       · subst h2; simp [this]

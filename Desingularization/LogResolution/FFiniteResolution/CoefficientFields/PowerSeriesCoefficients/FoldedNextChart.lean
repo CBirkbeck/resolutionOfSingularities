@@ -144,14 +144,14 @@ theorem valuation_sub_le_max_sub (x y z : Ω) : w (x - z) ≤ max (w (x - y)) (w
 
 theorem nextGround_eq_of_not_folded (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) (hf : rc.fold = false) :
     nextGround σ rc = rc.κ1 := by
-  rw [nextGround, if_neg (by simp [hf])]
+  rw [nextGround, ite_eq_right (by simp [hf])]
 
 theorem nextGround_eq_fieldRange_of_folded (σ : UniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (rc : StepRecord p w σ) (hf : rc.fold = true)
     (S1p : CoordinateChart p w rc.κ1 rc.l1)
     (hm : ∀ f ∈ S1p.ambientSubring, ∀ g ∈ S1p.ambientSubring, rc.sig1 (f * g) = rc.sig1 f * rc.sig1 g ∧ rc.sig1 (f + g) = rc.sig1 f + rc.sig1 g)
     (h1 : rc.sig1 1 = 1) :
     nextGround σ rc = (twistOnGround rc.κ1 S1p.ambientSubring rc.sig1 (fun g hg => ground_mem_ambientSubring S1p ⟨g, hg⟩) hm h1).fieldRange := by
-  rw [nextGround, if_pos hf]
+  rw [nextGround, ite_eq_left hf]
   exact closure_image_eq_fieldRange_twistOnGround _ _ _ _ _ _
 
 theorem exists_ringEquiv_nextGround_close (σ : ThickUniformizationState p w κ₀ K₀ n₀ r₀ d₀ ψ) (j : ℕ) (a : Ω) (rc : StepRecord p w σ.toUniformizationState)
@@ -218,10 +218,10 @@ theorem valuation_fold_sub_lt_one_of_isHasseDerivationAlong {κ : Subfield Ω} {
     rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hδ), map_one]
   have h10 : (1 + δ) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1
   cases hl : wlog
-  · simp only [hl, Bool.false_eq_true, if_false] at hsw ⊢
+  · simp only [hl, Bool.false_eq_true, ite_false] at hsw ⊢
     rw [hsw, show wc - (wc + 1 * δ) = -δ by ring, Valuation.map_neg]
     exact hδ
-  · simp only [hl, if_true] at hsw ⊢
+  · simp only [hl, ite_true] at hsw ⊢
     have hw0 : wc ≠ 0 := by
       rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
       · rw [hi]; exact fun h => S.chart.2.1.1 i (Subtype.ext h)
@@ -237,11 +237,11 @@ theorem valuation_nextCoord_lt_one (σ : ThickUniformizationState p w κ₀ K₀
     hC.1.1
   cases hf : rc.fold with
   | false =>
-    rw [nextCoord, if_neg (by simp [hf])]
+    rw [nextCoord, ite_eq_right (by simp [hf])]
     exact (hnf hf).2
   | true =>
     obtain ⟨S1p, -, -, -, -, -, -, -, -, r8, r9, -, -, -, r13, -, -, -, r17, -⟩ := hfd hf
-    rw [nextCoord, if_pos hf]
+    rw [nextCoord, ite_eq_left hf]
     exact valuation_fold_sub_lt_one_of_isHasseDerivationAlong S1p r9 rc.sig1 r17 r13 r8
 
 theorem valuation_sub_le_of_mem_adicCompletion (R : Subring Ω) (hw : ∀ x : R, w (x : Ω) ≤ 1) {c : ℝ≥0}
@@ -396,7 +396,7 @@ theorem coe_nextField_eq_of_not_folded (σ : UniformizationState p w κ₀ K₀ 
       Set.range (fun i => ((rc.Sp.y i : rc.Sp.S) : Ω))) : Set Ω)) :
     ((nextField σ rc : IntermediateField _ Ω) : Set Ω) = rc.l1 := by
   show ((IntermediateField.adjoin (nextGround σ rc) (nextFieldGenerators σ rc) : IntermediateField _ Ω) : Set Ω) = rc.l1
-  rw [hl1, coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, nextGround_eq_of_not_folded σ rc hf, nextFieldGenerators, if_neg (by simp [hf])]
+  rw [hl1, coe_adjoin_eq_closure_union, coe_adjoin_eq_closure_union, nextGround_eq_of_not_folded σ rc hf, nextFieldGenerators, ite_eq_right (by simp [hf])]
 
 theorem mem_of_mem_ambientSubring {κ : Subfield Ω} {l : IntermediateField κ Ω} (S : CoordinateChart p w κ l) {g : Ω} (hg : g ∈ S.ambientSubring) :
     g ∈ l := by
@@ -511,8 +511,8 @@ theorem existsChart_of_existsChartOfFold (hN : ExistsChartOverAlgebraWithMonomia
       exact fun h => hx (Subtype.ext h)
     · exact ⟨inl _ (mem_of_mem_ambientSubring S1 (ExchangeNextChart.coe_localization_mem_ambientSubring S1 (S1.y i))), ExchangeNextChart.chartParametersNeZero Ω w rc.κ1 rc.l1 S1 i⟩
     · by_cases h0 : rc.c2 = 0
-      · rw [if_pos h0] at hg; exact absurd hg (Finset.notMem_empty _)
-      · rw [if_neg h0, Finset.mem_singleton] at hg
+      · rw [ite_eq_left h0] at hg; exact absurd hg (Finset.notMem_empty _)
+      · rw [ite_eq_right h0, Finset.mem_singleton] at hg
         subst hg
         exact ⟨inl _ hc2l, h0⟩
   obtain ⟨C, hDen, hAC, hMono⟩ := hN Ω w (nextGround σ.toUniformizationState rc) (nextField σ.toUniformizationState rc) hff f1 f2 hEliminationRestricted
@@ -591,12 +591,12 @@ theorem existsChartOfFold_of_twistInjective (hN : ExistsChartOverAlgebraWithMono
   have hgl : ∀ g ∈ S1p.ambientSubring, rc.sig1 g ∈ nextField σ.toUniformizationState rc := fun g hg => by
     apply IntermediateField.subset_adjoin
     show rc.sig1 g ∈ nextFieldGenerators σ.toUniformizationState rc
-    rw [nextFieldGenerators, if_pos hf, hS1p]
+    rw [nextFieldGenerators, ite_eq_left hf, hS1p]
     exact Or.inl ⟨g, hg, rfl⟩
   have hζl : rc.ζ ∈ nextField σ.toUniformizationState rc := by
     apply IntermediateField.subset_adjoin
     show rc.ζ ∈ nextFieldGenerators σ.toUniformizationState rc
-    rw [nextFieldGenerators, if_pos hf]
+    rw [nextFieldGenerators, ite_eq_left hf]
     exact Or.inr rfl
   obtain ⟨s, hs⟩ := S1p.fg
   let t : Finset Ω := s.image (fun z : rc.l1 => rc.sig1 (z : Ω)) ∪ {rc.ζ}
@@ -655,7 +655,7 @@ theorem existsChartOfFold_of_twistInjective (hN : ExistsChartOverAlgebraWithMono
       have hAle := IntermediateField.algebra_adjoin_le_adjoin (nextGround σ.toUniformizationState rc) (t : Set Ω)
       refine IntermediateField.adjoin_le_iff.2 ?_
       intro x hx
-      rw [nextFieldGenerators, if_pos hf, hS1p] at hx
+      rw [nextFieldGenerators, ite_eq_left hf, hS1p] at hx
       rcases hx with ⟨g, hg, rfl⟩ | hx
       · obtain ⟨X, hX, Z, hZ, -, he⟩ := hfrac g hg
         rw [he]; exact div_mem (hAle hX) (hAle hZ)

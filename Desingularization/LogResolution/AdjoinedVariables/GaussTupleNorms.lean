@@ -23,9 +23,9 @@ theorem norm_aeval_div_eq_one_of_isGaussTuple (hk : ∀ c : k, c ≠ 0 → ‖al
   have hu : ‖v i‖₊ = r := (hn i).trans hρi
   have hz : ‖v i'‖₊ = r := (hn i').trans hρi'
   have hu0 : v i ≠ 0 := by
-    intro h; rw [h, nnnorm_zero] at hu; exact hr.ne' hu.symm
+    intro h; rw [h, nnNorm_zero] at hu; exact hr.ne' hu.symm
   have hx : ‖v i' / v i‖ = 1 := by
-    rw [norm_div, ← coe_nnnorm, ← coe_nnnorm (v i), hz, hu, div_self (by exact_mod_cast hr.ne')]
+    rw [norm_div, ← coe_nnNorm, ← coe_nnNorm (v i), hz, hu, div_self (by exact_mod_cast hr.ne')]
   set e := g.natDegree
   have hup : ‖Polynomial.aeval (v i' / v i) g‖ ≤ 1 := by
     rw [Polynomial.aeval_eq_sum_range]
@@ -39,9 +39,9 @@ theorem norm_aeval_div_eq_one_of_isGaussTuple (hk : ∀ c : k, c ≠ 0 → ‖al
   have hcoeff : p.coeff (Finsupp.single i' e) = algebraMap k L g.leadingCoeff := by
     simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single e]
-    · rw [Nat.sub_self, Finsupp.single_zero, add_zero, if_pos rfl]; rfl
+    · rw [Nat.sub_self, Finsupp.single_zero, add_zero, ite_eq_left rfl]; rfl
     · intro a ha hae
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       have h' := congrArg (fun d : Fin m →₀ ℕ => d i) h
       simp [hii] at h'
@@ -67,7 +67,7 @@ theorem norm_aeval_div_eq_one_of_isGaussTuple (hk : ∀ c : k, c ≠ 0 → ‖al
   have hprod : ∏ j, ρ j ^ (Finsupp.single i' e) j = r ^ e := by
     rw [Fintype.prod_eq_single i' (fun j hj => by simp [Ne.symm hj])]
     simp [hρi']
-  rw [h1, one_mul, hprod, normValuation_eq_nnnorm, nnnorm_mul, nnnorm_pow, hu] at hlow
+  rw [h1, one_mul, hprod, normValuation_eq_nnnorm, nnNorm_mul, nnNorm_pow, hu] at hlow
   have hre : (0 : ℝ≥0) < r ^ e := pow_pos hr e
   have : (1 : ℝ≥0) ≤ ‖Polynomial.aeval (v i' / v i) g‖₊ := by
     refine le_of_mul_le_mul_left (a := r ^ e) ?_ hre
@@ -135,12 +135,12 @@ theorem div_mem_localHenselization_of_norm_eq [CompleteSpace Ω] [IsAlgClosed Ω
   have hgX : ‖g‖ = ‖∏ l, C'.x l ^ b l‖ := by
     rw [norm_div, div_eq_one_iff_eq (hXn b)] at hg1; exact hg1
   have hab : a = b := by
-    have h0 : ∀ l, ‖C'.x l‖₊ ≠ 0 := fun l => nnnorm_ne_zero_iff.2 (hx l)
+    have h0 : ∀ l, ‖C'.x l‖₊ ≠ 0 := fun l => nnNorm_ne_zero_iff.2 (hx l)
     have hE : ∏ l, ‖C'.x l‖₊ ^ a l = ∏ l, ‖C'.x l‖₊ ^ b l := by
       have := hfX.symm.trans (hfg.trans hgX)
-      rw [← coe_nnnorm, ← coe_nnnorm] at this
+      rw [← coe_nnNorm, ← coe_nnNorm] at this
       have := NNReal.eq this
-      simpa only [nnnorm_prod, nnnorm_zpow] using this
+      simpa only [nnNorm_prod, nnNorm_zpow] using this
     have : ∏ l, normValuation Ω (C'.x l) ^ (a - b) l = 1 := by
       simp only [normValuation_eq_nnnorm, Pi.sub_apply, zpow_sub₀ (h0 _), Finset.prod_div_distrib, hE]
       exact div_self (Finset.prod_ne_zero_iff.2 fun l _ => zpow_ne_zero _ (h0 l))

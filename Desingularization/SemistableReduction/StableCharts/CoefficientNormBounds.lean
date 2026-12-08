@@ -55,7 +55,7 @@ theorem norm_eq_one_of_norm_coeff_le {e : ℕ} (R0 : Subring Ω) (x : Fin e → 
     rw [coeff_X]; split_ifs
     · exact R0.one_mem
     · exact R0.zero_mem) (Finsupp.single i 1)
-  rwa [coeff_X, if_pos rfl, eval_X, norm_one] at this
+  rwa [coeff_X, ite_eq_left rfl, eval_X, norm_one] at this
 end
 
 end

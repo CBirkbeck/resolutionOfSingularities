@@ -55,7 +55,7 @@ variable (R : Subalgebra k K) [IsLocalRing R]
 
 theorem exists_isUnit_coeff_of_reduction_ne_zero {b : MvPolynomial (Fin j) R} (hb : reduction R b ≠ 0) : ∃ α, IsUnit (b.coeff α) := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hb
   ext α
   rw [reduction, coeff_map, MvPolynomial.coeff_zero_apply]

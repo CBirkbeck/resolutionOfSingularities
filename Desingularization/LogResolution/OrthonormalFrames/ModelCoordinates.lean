@@ -154,7 +154,7 @@ theorem det_linearCoeff_baseMap_ne_zero [Fact p.Prime] [CharP P p] [CharP E.Q p]
       rw [e2, e, coeff_single_subst _ (constantCoeff_modelCoords Y)]
       rw [sum_eq_sum_castLE_of_eq_zero hj _ (fun m hm => by rw [coeff_single_seriesMap_baseElement_of_le Y a m hm, zero_mul])]
       simp_rw [coeff_single_castLE_seriesMap_baseElement]
-    simp only [y', Fin.val_castLE, Fin.is_lt, dif_pos, Fin.eta]
+    simp only [y', Fin.val_castLE, Fin.is_lt, dite_eq_left, Fin.eta]
     simp_rw [hrow, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun m _ => ?_

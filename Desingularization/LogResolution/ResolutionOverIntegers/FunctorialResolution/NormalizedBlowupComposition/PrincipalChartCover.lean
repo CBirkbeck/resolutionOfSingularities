@@ -224,7 +224,7 @@ theorem IsPrincipalChartCover.exists_finset_ideal_le_span [QuasiSeparatedSpace W
     rw [ideal_pow_mul]
     simpa [σ', map_mul, map_pow] using h1
   · intro d hd
-    rw [ideal_pow_mul, C.ideal_eq_span_singleton L hL ha, Ideal.span_singleton_pow, ← hT, Ideal.span_mul_span',
+    rw [ideal_pow_mul, C.ideal_eq_span_singleton L hL ha, Ideal.span_singleton_pow, ← hT, Ideal.span_mul_span,
       Ideal.span_le]
     rintro _ ⟨x, hx, t, ht, rfl⟩
     rw [Set.mem_singleton_iff] at hx

@@ -203,7 +203,7 @@ theorem hasZetaExpansion_coe (a : R) : HasZetaExpansion w R Z ζ b (a : Ω) 0 :=
   refine ⟨fun k => if k = 0 then (a : Ω) else 0, fun k => ?_, fun ε hε => ⟨1, fun M hM => ?_⟩⟩
   · by_cases hk : k = 0
     · subst hk; simpa using coe_mem_adicCompletionOrderGe_zero w (Z := Z) a
-    · beta_reduce; simp only [if_neg hk]; exact zero_mem_adicCompletionOrderGe w _
+    · beta_reduce; simp only [ite_eq_right hk]; exact zero_mem_adicCompletionOrderGe w _
   · obtain ⟨M', rfl⟩ : ∃ M', M = M' + 1 := ⟨M - 1, by omega⟩
     rw [Finset.sum_range_succ']
     have : ∑ i ∈ Finset.range M', (if i + 1 = 0 then (a : Ω) else 0) * ζ ^ (i + 1) = 0 :=
@@ -217,22 +217,22 @@ theorem hasZetaExpansion_mul_zetaPow_succ (hR : ∀ x : R, w (x : Ω) ≤ 1) (hb
   refine ⟨fun k => if B ≤ k then (s : Ω) * Ψ (k - B) else 0, fun k => ?_, ?_⟩
   · beta_reduce
     by_cases hk : B ≤ k
-    · simp only [if_pos hk]
+    · simp only [ite_eq_left hk]
       refine mem_adicCompletionOrderGe_of_le w ?_ (mul_mem_adicCompletionOrderGe_succ w hR s hs (h1 (k - B)))
       have hq : k / b ≤ (k - B) / b + 1 := by
         rw [← Nat.add_div_right _ hb]; exact Nat.div_le_div_right (by omega)
       generalize k / b = q1 at hq
       generalize (k - B) / b = q2 at hq
       omega
-    · simp only [if_neg hk]; exact zero_mem_adicCompletionOrderGe w _
+    · simp only [ite_eq_right hk]; exact zero_mem_adicCompletionOrderGe w _
   · have h3 := AdicExpansion.valuationHasSum_mul_left w ((s : Ω) * ζ ^ B) (WeierstrassPreparation.valuationHasSum_shift w h2 B)
     refine AdicExpansion.valuationHasSum_congr w (fun k => ?_) h3
     show _ = (if B ≤ k then (s : Ω) * Ψ (k - B) else 0) * ζ ^ k
     by_cases hk : B ≤ k
-    · simp only [if_pos hk]
+    · simp only [ite_eq_left hk]
       obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hk
       rw [Nat.add_sub_cancel_left, pow_add]; ring
-    · simp only [if_neg hk]; ring
+    · simp only [ite_eq_right hk]; ring
 
 theorem hasZetaExpansion_of_valuationHasSum (hc : ThickLocalUniformization.IsCompleteValuation w) (hR : ∀ x : R, w (x : Ω) ≤ 1) {δ : ℝ≥0} (hδ : δ < 1)
     (hZ : ∀ k, w (Z k : Ω) ≤ δ) (hζ : w ζ = 1) {f : ℕ → Ω} {F : Ω} {d : ℕ}

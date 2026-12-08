@@ -49,7 +49,7 @@ theorem xi_apply_eq_of_matching (L : Desingularization.LogResolution.ExistenceOf
     (h : (L.doubleChart.P.μ ⟨k, hk⟩).1 = Fin.cast L.hn i) : logCoordValue L φ x i = φ (x k) := by
   have e : L.doubleChart.P.μ.symm ⟨Fin.cast L.hn i, cast_mem_matchedCoords L hi⟩ = ⟨k, hk⟩ := by
     rw [Equiv.symm_apply_eq]; exact Subtype.ext h.symm
-  rw [logCoordValue, dif_pos hi, e]
+  rw [logCoordValue, dite_eq_left hi, e]
 
 theorem span_admissibleMonomial_eq_span_map (L : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ChartGluingConditions.LinkedChart TD ek F₀ N X' V) {C : Type u} [CommRing C] (f : C) (x : Fin TD.r → C)
     (φ : C →+* O) (hf : f = ∏ k, x k ^ TD.α k) (hunit : ∀ k, k ∉ L.doubleChart.P.I → IsUnit (x k))

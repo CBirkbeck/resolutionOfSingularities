@@ -25,7 +25,7 @@ theorem seminorm_logCoord_eq_of_chartDistance_lt_one (hCy : UntiltFieldIsValued 
   have hd' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' < 1 := by exact_mod_cast hd
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance at hd'
   have hi' := (Finset.sup_lt_iff (by simp)).1 hd' i (Finset.mem_univ i)
-  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hi] at hi'
+  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hi] at hi'
   rw [UntiltChartLift.untiltNorm_congr_of_span_eq V hspan, UntiltChartLift.untiltNorm_congr_of_span_eq V hspan, UntiltChartLift.untiltNorm_lift_coord V hP.2.1 Q.dist i hi] at hi'
   have hpos : 0 < V.v (τ i) := pos_iff_ne_zero.2 (UntiltChartLift.v_ne_zero_of_isLift V hP.2.1 i hi)
   have hlt : untiltNorm V Q.ξ (j' (c.C.coord i) - j (c.C.coord i)) < untiltNorm V Q.ξ (j (c.C.coord i)) := by
@@ -39,7 +39,7 @@ theorem seminorm_eq_v_of_isTiltAt (hCy : UntiltFieldIsValued V) {P : UntiltPoint
   obtain ⟨hx, he⟩ := h
   obtain ⟨h1, -, -, -, -, h6, -⟩ := hCy P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, he, h6, h1, (ChartDistanceProperties.untiltNormIsValuation V P.ξ P.dist).1 c]
+  rw [dite_eq_left hx, he, h6, h1, (ChartDistanceProperties.untiltNormIsValuation V P.ξ P.dist).1 c]
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm

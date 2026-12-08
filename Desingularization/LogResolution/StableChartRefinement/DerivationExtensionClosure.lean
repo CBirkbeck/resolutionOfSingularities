@@ -85,7 +85,7 @@ theorem exists_derivation_topologicalClosure_extend [CompleteSpace Ω] (L : Inte
     rw [this]; exact hEι f
   · show ‖E g‖₊ ≤ M * ‖(g : Ω)‖₊
     refine DenseRange.induction_on hdr (p := fun a : topologicalClosure L => ‖E a‖₊ ≤ M * ‖(a : Ω)‖₊) g
-      (isClosed_le (continuous_nnnorm.comp hEc) (continuous_const.mul (continuous_nnnorm.comp hcv))) ?_
+      (isClosed_le (continuous_nnNorm.comp hEc) (continuous_const.mul (continuous_nnNorm.comp hcv))) ?_
     intro f
     rw [hEι]; exact hD f
 

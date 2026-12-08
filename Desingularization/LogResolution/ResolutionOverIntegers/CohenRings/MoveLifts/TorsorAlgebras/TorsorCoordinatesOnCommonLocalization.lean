@@ -62,10 +62,10 @@ theorem embedding_mul_coordFactor (C : TiltChart TD ek) (k : Fin TD.r) : TD.ι (
     obtain ⟨hu, hx, -⟩ := C.P.hlam k hk
     have hne : ((C.P.lam k : C.D.R) : TD.Kh) ≠ 0 := fun h0 => by
       have := hu.map (C.D.R.val); simp [h0] at this
-    rw [e, hx, torsorCoord, if_pos hk, div_mul_cancel₀ _ hne]
+    rw [e, hx, torsorCoord, ite_eq_left hk, div_mul_cancel₀ _ hne]
   · have e : componentEquation C.zc C.P.J C.P.componentLabel k = 1 := by
       unfold componentEquation; rw [label_of_not_mem_matchedSet C k hk]
-    rw [e, map_one, one_mul, torsorCoord, if_neg hk]
+    rw [e, map_one, one_mul, torsorCoord, ite_eq_right hk]
 
 theorem torsorAlgebraToResidueQuotient_ofSubalgebra_mul_eq (H : TwoChartsAtPoint C₁ C₂ R T) : ∀ s₁ d₁ s₂ d₂, chartElement C₁.zc s₁ * chartElement C₂.zc d₂ = chartElement C₂.zc s₂ * chartElement C₁.zc d₁ →
     torsorAlgebraToResidueQuotient H C₁ H.tiltAffineRing_left_le (ofChartAlgebra p C₁.zc C₁.P.J C₁.P.numUnmatched s₁) * torsorAlgebraToResidueQuotient H C₂ H.tiltAffineRing_right_le (ofChartAlgebra p C₂.zc C₂.P.J C₂.P.numUnmatched d₂) =

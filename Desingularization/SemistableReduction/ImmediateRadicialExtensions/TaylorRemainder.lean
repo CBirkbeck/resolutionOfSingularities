@@ -22,7 +22,7 @@ lemma hasOrderGE_mul {a b : ℕ} {f g : MvPowerSeries σ K} (hf : HasOrderGE a f
 lemma hasOrderGE_zero (f : MvPowerSeries σ K) : HasOrderGE 0 f := fun n hn => absurd hn (Nat.not_lt_zero _)
 
 lemma hasOrderGE_sub_truncate (d : ℕ) (f : MvPowerSeries σ K) : HasOrderGE d (f - truncate d f) := fun n hn => by
-  rw [map_sub, coeff_truncate, if_pos hn, sub_self]
+  rw [map_sub, coeff_truncate, ite_eq_left hn, sub_self]
 
 lemma coeff_mul_of_hasOrderGE {d : ℕ} (hd : 1 ≤ d) (g t : MvPowerSeries σ K) (ht : HasOrderGE d t)
     (n : σ →₀ ℕ) (hn : n.degree = d) :
@@ -62,7 +62,7 @@ lemma constantCoeff_truncate {d : ℕ} (hd : 1 ≤ d) (f : MvPowerSeries σ K) :
     MvPowerSeries.constantCoeff (truncate d f) = MvPowerSeries.constantCoeff f := by
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply,
     ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply,
-    coeff_truncate, if_pos (by simp; omega)]
+    coeff_truncate, ite_eq_left (by simp; omega)]
 
 lemma valuation_natCast_le_one (i : ℕ) : v (i : K) ≤ 1 := by
   induction i with

@@ -31,8 +31,8 @@ theorem monomial_mul_pow_mem_pBasisPowSpan (I0 : Fin N → Fin p) {x : L} (hx : 
   classical
   refine ⟨fun I => if I = I0 then x else 0, fun I => ?_, ?_⟩
   · by_cases hI : I = I0
-    · simp only [hI, if_true]; exact hx
-    · simp only [hI, if_false]; exact R.zero_mem
+    · simp only [hI, ite_true]; exact hx
+    · simp only [hI, ite_false]; exact R.zero_mem
   · rw [Finset.sum_eq_single I0 (fun I _ hI => by simp [hI, zero_pow hp.out.ne_zero])
       (fun h => absurd (Finset.mem_univ _) h)]
     simp

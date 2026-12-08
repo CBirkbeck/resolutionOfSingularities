@@ -87,16 +87,16 @@ lemma exists_inverse_of_ultralimitNorm_pos {x : ∀ a, H a} (hx : IsBoundedFamil
   have hy : IsBoundedFamily y := by
     refine ⟨max 1 c⁻¹, fun a => ?_⟩
     by_cases ha : c < ‖x a‖
-    · simp only [y, if_pos ha, norm_inv]
+    · simp only [y, ite_eq_left ha, norm_inv]
       exact (inv_anti₀ hc ha.le).trans (le_max_right _ _)
-    · simp only [y, if_neg ha, norm_one]
+    · simp only [y, ite_eq_right ha, norm_one]
       exact le_max_left _ _
   refine ⟨y, hy, ?_⟩
   rw [ultralimitNorm_congr_of_eventuallyEq U (isBoundedFamily_sub (isBoundedFamily_mul hx hy) isBoundedFamily_one) isBoundedFamily_zero, ultralimitNorm_zero U]
   filter_upwards [hA] with a ha
   have hne : x a ≠ 0 := by
     intro h0; rw [h0, norm_zero] at ha; exact absurd ha (not_lt.2 hc.le)
-  simp only [y, Pi.sub_apply, Pi.mul_apply, Pi.one_apply, Pi.zero_apply, if_pos ha,
+  simp only [y, Pi.sub_apply, Pi.mul_apply, Pi.one_apply, Pi.zero_apply, ite_eq_left ha,
     mul_inv_cancel₀ hne, sub_self]
 
 lemma ultralimitNorm_eq_of_ultralimitNorm_sub_eq_zero {x y : ∀ a, H a} (hx : IsBoundedFamily x) (hy : IsBoundedFamily y)

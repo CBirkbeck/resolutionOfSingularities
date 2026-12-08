@@ -68,7 +68,7 @@ lemma taylor_of_mem_perfectField (c : P) (hc : c ∈ U.P₀) : (U.taylor ⟨c, U
     rw [he, map_pow, SubmonoidClass.coe_pow]
     change T ^ (p ^ n) = _
     rw [show T = C d + g by simp [g], add_pow_char_pow, ← map_pow]
-  rw [hT, map_add, coeff_C, if_neg hI, zero_add]
+  rw [hT, map_add, coeff_C, ite_eq_right hI, zero_add]
   have := (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.HasOrderAtLeast.pow hg (p ^ n)) I (by rw [one_mul]; exact Nat.lt_pow_self hp.out.one_lt)
   exact this
 

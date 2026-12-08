@@ -39,7 +39,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_le_one Vp _ _
   have hPball : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := pullback F.X F.π) (U := V) (AlgHom.id k K) P P r false := by
     refine ⟨c, j, j, τ, τ, hP, hP, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.UntiltSupNormOnBall.isNear_refl Vp c.C j, ?_⟩
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.UntiltSupNormOnBall.chartDistance_self Vp hN hD]; exact zero_le
   have hne : Sset.Nonempty := ⟨_, P, hPball, rfl⟩
   have hbdd : BddAbove Sset := ⟨_, hup⟩

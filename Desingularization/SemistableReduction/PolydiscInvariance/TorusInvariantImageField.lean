@@ -26,7 +26,7 @@ theorem imageField_properties_of_torusInvariantData {K : Type u} [Field K] [Alge
     rw [← (IntermediateField.equivMap K₀ P).trdeg_eq]
     exact hn
   have hne : ∀ i, P (χ i) ≠ 0 := fun i => (map_ne_zero P).2 (hS.vars.1.ne_zero i)
-  exact ⟨hL, hEL, hK₀', GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnnorm_ne_zero_iff.2 (hne i)),
+  exact ⟨hL, hEL, hK₀', GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnNorm_ne_zero_iff.2 (hne i)),
     h5 htr hMonomialChartUniformization (K₀.map P) hK₀' hn', trdeg_lt_alephZero_of_isImageField P _ hL hK,
     GaussTupleEmbedding.isAffineModel_map hP hL A hS.fg hle hS.frac⟩
 

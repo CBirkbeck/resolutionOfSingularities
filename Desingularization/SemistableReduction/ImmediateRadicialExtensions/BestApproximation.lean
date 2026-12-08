@@ -56,17 +56,17 @@ theorem additivePolynomialDistReductionOfOrthonormal_of_bestApprox {p : ℕ} [Fa
       ∑ j, β j * (aeval s (γq i b l i' j) / aeval s h0)‖ ≤ 1 / 2 := by
     intro i hi b l i'
     have := happ2 (⟨i, by omega⟩, b, l, i')
-    simp only [hγqd, dif_pos (show i < d + 1 by omega)]; exact this.le
+    simp only [hγqd, dite_eq_left (show i < d + 1 by omega)]; exact this.le
   set γd : Fin c → Fin N → Fin r → Fin r → M := fun b l i' j =>
     aeval s (γq d b l i' j) / aeval s h0 with hγdd
   have hγdI : ∀ b l i' j, IsIntegralUnitDenominatorFraction K' s (γd b l i' j) := by
     intro b l i' j
     have := hγn1 (⟨d, by omega⟩, b, l, i') j
-    exact H.isIntegralUnitDenominatorFraction_of_norm_le_one ⟨_, _, hh0, rfl⟩ (by simp only [hγdd, hγqd, dif_pos (show d < d + 1 by omega)]; exact this)
+    exact H.isIntegralUnitDenominatorFraction_of_norm_le_one ⟨_, _, hh0, rfl⟩ (by simp only [hγdd, hγqd, dite_eq_left (show d < d + 1 by omega)]; exact this)
   have hγda : ∀ b l i', ‖α l d b * β i' ^ p ^ d - ∑ j, β j * γd b l i' j‖ < 1 := by
     intro b l i'
     have := happ2 (⟨d, by omega⟩, b, l, i')
-    simp only [hγdd, hγqd, dif_pos (show d < d + 1 by omega)]; linarith
+    simp only [hγdd, hγqd, dite_eq_left (show d < d + 1 by omega)]; linarith
   have := charP_residueField K' p
   set A : Fin N → Fin r → Fin c → Fin r → ResidueFunctionField K' e := fun l i' b j => reduceFraction K' s (γd b l i' j)
     with hAd

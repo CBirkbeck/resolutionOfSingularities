@@ -70,7 +70,7 @@ lemma exists_reductionOfSpanOfFirst_succ_le_sup_span (h : ℕ → L) (l : ℕ) :
     ∃ a ∈ reductionOfSpanOfFirst Ψ h (l + 1), reductionOfSpanOfFirst Ψ h (l + 1) ≤ reductionOfSpanOfFirst Ψ h l ⊔ Submodule.span (Desingularization.NonarchimedeanAnalysis.NormResidueField P) {a} := by
   by_cases hsub : reductionOfSpanOfFirst Ψ h (l + 1) ≤ reductionOfSpanOfFirst Ψ h l
   · exact ⟨0, Submodule.zero_mem _, hsub.trans le_sup_left⟩
-  rw [SetLike.not_le_iff_exists] at hsub
+  rw [IsConcreteLE.not_le_iff_exists] at hsub
   obtain ⟨_, ⟨u, hu, hui, rfl⟩, hnot⟩ := hsub
   refine ⟨reduction u, ⟨u, hu, hui, rfl⟩, ?_⟩
   obtain ⟨α, u', hu', hue⟩ := exists_smul_add_of_mem_spanOfFirst_succ Ψ h l hu

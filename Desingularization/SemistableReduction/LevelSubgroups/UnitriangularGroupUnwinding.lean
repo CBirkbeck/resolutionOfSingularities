@@ -44,7 +44,7 @@ theorem unwindingUnitriangularGroup_of_additiveUnwinding (p : ℕ) [Fact p.Prime
     if h : ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t then h.choose else 1
   have hgl : ∀ t ∈ H, gl t ∈ Γ ∧ (gl t : Matrix (Fin M) (Fin M) κ) = E t := by
     intro t ht
-    have : gl t = (show ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t from ht).choose := dif_pos ht
+    have : gl t = (show ∃ g ∈ Γ, (g : Matrix (Fin M) (Fin M) κ) = E t from ht).choose := dite_eq_left ht
     rw [this]; exact ht.choose_spec
   have hgl_add : ∀ t ∈ H, ∀ t' ∈ H, gl (t + t') = gl t * gl t' := fun t ht t' ht' =>
     Units.ext (by rw [(hgl _ (H.add_mem ht ht')).2, Units.val_mul, (hgl t ht).2, (hgl t' ht').2, hEadd])
@@ -57,7 +57,7 @@ theorem unwindingUnitriangularGroup_of_additiveUnwinding (p : ℕ) [Fact p.Prime
     have hφ : ∀ g ∈ E₀, E (φ g) = (g : Matrix (Fin M) (Fin M) κ) := by
       intro g hg
       have h := hEsurj _ ⟨g, hg, rfl⟩
-      have : φ g = h.choose := dif_pos h
+      have : φ g = h.choose := dite_eq_left h
       rw [this]; exact h.choose_spec
     refine Set.infinite_of_injOn_mapsTo (f := φ) (fun g hg g' hg' h => Units.ext ?_) ?_ hE₀inf
     · rw [← hφ g hg, ← hφ g' hg', h]

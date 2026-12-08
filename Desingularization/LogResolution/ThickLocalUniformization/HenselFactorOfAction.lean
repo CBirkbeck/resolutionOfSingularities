@@ -58,8 +58,8 @@ theorem isUniformPolynomialLimit_and_isUniformlyGradedTrivial_of_hasSum {K : Typ
       ‖act P s f - ∑ d ∈ T, P (c d) * ∏ i, s i ^ d i‖ ≤ r := fun T r hr hT P s g => by
     have h1 : HasSum (fun d => if d ∈ T then P (c d) * ∏ i, s i ^ d i else 0) (∑ d ∈ T, P (c d) * ∏ i, s i ^ d i) := by
       have := hasSum_sum_of_ne_finset_zero (s := T) (L := SummationFilter.unconditional _)
-        (f := fun d => if d ∈ T then P (c d) * ∏ i, s i ^ d i else 0) (fun d hd => if_neg hd)
-      rwa [Finset.sum_congr rfl fun d hd => if_pos hd] at this
+        (f := fun d => if d ∈ T then P (c d) * ∏ i, s i ^ d i else 0) (fun d hd => ite_eq_right hd)
+      rwa [Finset.sum_congr rfl fun d hd => ite_eq_left hd] at this
     rw [← ((hs P s g).sub h1).tsum_eq]
     refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hr fun d => ?_
     split_ifs with hd

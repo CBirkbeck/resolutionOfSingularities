@@ -15,7 +15,7 @@ theorem spanIn_union_of_subset {R : Subalgebra k K} {X Y : Set K} (hXY : X ⊆ Y
 theorem setOf_exists_mul_eq_mul (R : Subalgebra k K) (X Y : Set K) :
     {x | ∃ p ∈ X, ∃ q ∈ Y, x = p * q} = X * Y := by
   ext x
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨p, hp, q, hq, rfl⟩
     exact ⟨p, hp, q, hq, rfl⟩

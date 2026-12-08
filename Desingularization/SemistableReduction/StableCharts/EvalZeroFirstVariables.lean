@@ -64,7 +64,7 @@ theorem ker_zeroFirstVars_le_comap_evalZeroFirst (Q : Ideal (MvPolynomial κ k))
 theorem comap_evalZeroFirst_lt {Q Q' : Ideal (MvPolynomial κ k)} (h : Q < Q') :
     Q.comap (evalZeroFirst k r κ) < Q'.comap (evalZeroFirst k r κ) := by
   refine lt_of_le_of_ne (Ideal.comap_mono h.le) fun he => ?_
-  obtain ⟨y, hy', hy⟩ := SetLike.exists_of_lt h
+  obtain ⟨y, hy', hy⟩ := IsConcreteLE.exists_of_lt h
   have : rename Sum.inr y ∈ Q'.comap (evalZeroFirst k r κ) := by rw [Ideal.mem_comap, evalZeroFirst_rename_inr]; exact hy'
   rw [← he, Ideal.mem_comap, evalZeroFirst_rename_inr] at this
   exact hy this
@@ -76,10 +76,10 @@ theorem height_add_le_height_comap_evalZeroFirst [Finite κ] (P' : Ideal (MvPoly
     if hi : i ≤ lp.length then (lp ⟨i, by omega⟩).asIdeal else P'
   have hJlt : ∀ i, i < lp.length → J i < J (i + 1) := by
     intro i hi
-    simp only [J, dif_pos hi.le, dif_pos (show i + 1 ≤ lp.length by omega)]
+    simp only [J, dite_eq_left hi.le, dite_eq_left (show i + 1 ≤ lp.length by omega)]
     exact lp.step ⟨i, hi⟩
   have hJh : J lp.length = P' := by
-    simp only [J, dif_pos le_rfl]
+    simp only [J, dite_eq_left le_rfl]
     have : lp ⟨lp.length, by omega⟩ = lp.last := rfl
     rw [this, hlast]
   have hJp : ∀ i, (J i).IsPrime := by
@@ -94,14 +94,14 @@ theorem height_add_le_height_comap_evalZeroFirst [Finite κ] (P' : Ideal (MvPoly
     · exact Ideal.comap_isPrime _ _
   have hs : ∀ j : Fin (r + lp.length), I j.castSucc < I j.succ := by
     intro j
-    simp only [I, Fin.coe_castSucc, Fin.val_succ]
+    simp only [I, Fin.val_castSucc, Fin.val_succ]
     have hjl := j.2
     rcases lt_trichotomy (j : ℕ) r with hj | hj | hj
-    · rw [if_pos hj.le, if_pos (by omega : (j:ℕ) + 1 ≤ r)]; exact ker_zeroFirstVars_lt_succ hj
-    · rw [if_pos hj.le, if_neg (by omega : ¬ (j:ℕ) + 1 ≤ r), hj]
+    · rw [ite_eq_left hj.le, ite_eq_left (by omega : (j:ℕ) + 1 ≤ r)]; exact ker_zeroFirstVars_lt_succ hj
+    · rw [ite_eq_left hj.le, ite_eq_right (by omega : ¬ (j:ℕ) + 1 ≤ r), hj]
       rw [show r + 1 - r = 0 + 1 by omega]
       exact lt_of_le_of_lt (ker_zeroFirstVars_le_comap_evalZeroFirst _) (comap_evalZeroFirst_lt (hJlt 0 (by omega)))
-    · rw [if_neg (by omega : ¬ (j:ℕ) ≤ r), if_neg (by omega : ¬ (j:ℕ) + 1 ≤ r)]
+    · rw [ite_eq_right (by omega : ¬ (j:ℕ) ≤ r), ite_eq_right (by omega : ¬ (j:ℕ) + 1 ≤ r)]
       rw [show (j:ℕ) + 1 - r = ((j:ℕ) - r) + 1 by omega]
       exact comap_evalZeroFirst_lt (hJlt _ (by omega))
   have hlastI : I (Fin.last _) ≤ P'.comap (evalZeroFirst k r κ) := by

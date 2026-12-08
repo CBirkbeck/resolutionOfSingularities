@@ -28,7 +28,7 @@ theorem eq_C_evalOne_mul_X_pow {n : ℕ} {b : MvPolynomial Unit K} (hb : b ∈ u
     rw [MvPolynomial.coeff_C_mul, MvPolynomial.X_pow_eq_monomial, MvPolynomial.coeff_monomial]
     by_cases he : Finsupp.single () n = e
     · subst he; simp
-    · rw [if_neg he, mul_zero]
+    · rw [ite_eq_right he, mul_zero]
       by_contra hne
       have hw := hb' hne
       apply he

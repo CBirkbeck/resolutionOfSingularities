@@ -43,7 +43,7 @@ noncomputable def toFreeCoord {R : Subalgebra k K} {πR : Set K} (C : LogCoordin
     rw [nonUnitsIn_eq_spanIn_baseUnits_freeParams C hC, range_finAppend]
     congr 1
     ext f
-    simp only [Set.mem_union, Set.mem_setOf_eq, AddSubmonoid.mem_top, true_and]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, AddSubmonoid.mem_top, true_and]
     constructor
     · intro h; exact Or.inr h
     · rintro (⟨a, ha, -⟩ | h)

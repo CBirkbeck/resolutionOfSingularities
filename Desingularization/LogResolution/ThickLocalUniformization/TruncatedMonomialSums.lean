@@ -140,7 +140,7 @@ lemma exists_eq_add_single_of_totalDegree_eq_succ {k : ℕ} (d : Fin k →₀ �
     ∃ i d', d = d' + Finsupp.single i 1 ∧ totalDegree d' = s := by
   obtain ⟨i, hi⟩ : ∃ i, 0 < d i := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have : totalDegree d = 0 := Finset.sum_eq_zero fun i _ => Nat.le_zero.mp (hc i)
     omega
   have hd : d = (d - Finsupp.single i 1) + Finsupp.single i 1 := by
@@ -214,7 +214,7 @@ lemma truncatedSum_sub_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin
   refine Ideal.sum_mem _ fun d hd => Ideal.mul_mem_left _ _ ?_
   simp only [Finset.mem_sdiff, mem_Iic_boxExponent_iff] at hd
   obtain ⟨i, hi⟩ : ∃ i, a < d i := by
-    by_contra hc; push_neg at hc; exact hd.2 hc
+    by_contra hc; push Not at hc; exact hd.2 hc
   exact Ideal.pow_le_pow_right (by have := apply_le_totalDegree d i; omega) (monomialValue_mem_pow_totalDegree J x hx d)
 
 end

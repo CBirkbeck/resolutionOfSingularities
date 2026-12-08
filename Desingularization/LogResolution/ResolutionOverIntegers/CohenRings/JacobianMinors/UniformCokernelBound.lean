@@ -49,17 +49,17 @@ theorem existsUniformCokernelBound_of_existsChartContainingCoordinates (hCh : Ex
     (fun i => ym.ρ (yb i)) U (by
       intro x hx hZx hρ
       have hR : Rel x := ⟨hx, hZx, hρ⟩
-      simp only [U, dif_pos hR]
+      simp only [U, dite_eq_left hR]
       exact ⟨(Gch x hR).chart, (Gch x hR).sub, hGx x hR⟩)
   let f : Subalgebra Λ H.K → ℕ := fun y => if hy : Rel y then Ga y hy else 0
   refine ⟨sQ.sup f, fun x hx hZx hρ => ?_⟩
   obtain ⟨y, hys, hxy⟩ := hcov x hx hZx (hrel x hρ)
   have hy : Rel y := hs y hys
-  have hUy : U y = (Gch y hy).A := by simp only [U, dif_pos hy]
+  have hUy : U y = (Gch y hy).A := by simp only [U, dite_eq_left hy]
   rw [hUy] at hxy
   have hle : Ga y hy ≤ sQ.sup f := by
     have hsup := Finset.le_sup (f := f) hys
-    simp only [f, dif_pos hy] at hsup
+    simp only [f, dite_eq_left hy] at hsup
     exact hsup
   exact ⟨Gch y hy, hxy, cokernelBoundOnChart_mono hle (hGa y hy)⟩
 

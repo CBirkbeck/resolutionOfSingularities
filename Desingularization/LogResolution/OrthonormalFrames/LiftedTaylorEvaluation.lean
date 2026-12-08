@@ -76,8 +76,8 @@ theorem norm_coeff_le_supNorm_aeval_liftedTaylor [Fact p.Prime] [CharP k p] (hJ 
     have hc : ∀ J, G'.coeff J = ∑ b, if Jb b = J then y' b else 0 := fun J => by
       simp only [G', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     have hca : G'.coeff (Jb a) = y' a := by
-      rw [hc, Finset.sum_eq_single a (fun b _ hb => if_neg (fun h => hb (hJinj h)))
-        (fun h => absurd (Finset.mem_univ a) h), if_pos rfl]
+      rw [hc, Finset.sum_eq_single a (fun b _ hb => ite_eq_right (fun h => hb (hJinj h)))
+        (fun h => absurd (Finset.mem_univ a) h), ite_eq_left rfl]
     have hev : MvPolynomial.eval y G' = ∑ b, y' b * ∏ i ∈ (Jb b).support, y i ^ (Jb b) i := by
       simp only [G', map_sum, MvPolynomial.eval_monomial]; rfl
     have := norm_coeff_le_norm_eval_of_mem_firstVarsField hv y hy hON G' (fun J => by

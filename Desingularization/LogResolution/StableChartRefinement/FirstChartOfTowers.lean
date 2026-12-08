@@ -47,7 +47,7 @@ theorem exists_firstChart_forall_exists_chartTower [Desingularization.LogResolut
   have hgA : ∀ l, (ℓA l).gr = groundComapSubfield κg K := fun l => by obtain ⟨t, j, h⟩ := hℓA l; exact h.2.2.2
   have hdense := hDV κg hB K hV hE hF hPC
   obtain ⟨r, hrK, hr1, hr2⟩ := hdense θ₀ (min X₀.θ 1) (lt_min hθ₀X hθ₀) (min_le_right _ _)
-  have hϖ0 : r ≠ 0 := nnnorm_pos.1 (lt_of_le_of_lt zero_le hr1)
+  have hϖ0 : r ≠ 0 := nnNorm_pos.1 (lt_of_le_of_lt zero_le hr1)
   have hϖ : ∀ t, max (G t).θ 0 ≤ ‖((⟨r, hrK⟩ : K) : Ω)‖ := fun t => by
     rw [← Real.coe_toNNReal']
     have h1 : Real.toNNReal (G t).θ ≤ θ₀ := Finset.le_sup (f := fun t => Real.toNNReal (G t).θ) (Finset.mem_univ t)
@@ -69,8 +69,8 @@ theorem exists_firstChart_forall_exists_chartTower [Desingularization.LogResolut
   have hm : max (Finset.univ.sup ρl) (max ρ₀⁻¹ X₀.ρ⁻¹) < 1 :=
     max_lt hρm (max_lt (inv_lt_one_of_one_lt₀ hρ₀) (inv_lt_one_of_one_lt₀ X₀.ρ_gt))
   obtain ⟨rA, hrAK, hrA1, hrA2⟩ := hdense _ 1 hm le_rfl
-  have hνA0 : rA ≠ 0 := nnnorm_pos.1 (lt_of_le_of_lt zero_le hrA1)
-  have hnA : ‖rA‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 hνA0
+  have hνA0 : rA ≠ 0 := nnNorm_pos.1 (lt_of_le_of_lt zero_le hrA1)
+  have hnA : ‖rA‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 hνA0
   have hsup : Finset.univ.sup ρl < ‖rA‖₊ := lt_of_le_of_lt (le_max_left _ _) hrA1
   have hle₀ : ‖rA‖₊⁻¹ ≤ ρ₀ :=
     inv_le_of_inv_le₀ (zero_lt_one.trans hρ₀) (lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) hrA1).le

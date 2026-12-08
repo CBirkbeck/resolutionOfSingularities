@@ -26,7 +26,7 @@ lemma isIntegral_of_mem_span_range {Kc : Subfield E} {d : ℕ} (e : Fin d → E)
       rw [Finset.sum_eq_single i]
       · simp
       · intro b _ hb
-        rw [Polynomial.coeff_monomial_apply, if_neg]
+        rw [Polynomial.coeff_monomial_apply, ite_eq_right]
         exact fun h => hb (Fin.ext h)
       · simp
     have hQ0 : Q ≠ 0 := by
@@ -55,7 +55,7 @@ lemma isIntegral_of_minpoly_coeff_mem {L0 Kc : Subfield E} {a : E} (hint : IsInt
     rw [Finset.sum_eq_single D]
     · simp
     · intro b _ hb
-      rw [Polynomial.coeff_monomial_apply, if_neg hb]
+      rw [Polynomial.coeff_monomial_apply, ite_eq_right hb]
     · intro h
       exact absurd (Finset.mem_range.2 (Nat.lt_succ_self D)) h
   have hP0 : P ≠ 0 := by

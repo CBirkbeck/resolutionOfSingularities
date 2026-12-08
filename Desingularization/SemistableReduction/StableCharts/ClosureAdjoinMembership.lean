@@ -46,7 +46,7 @@ theorem isNullSeriesValue_derivation (hT : HenselianFunctionsAreRestrictedPowerS
   have hw : ∀ i, D ⟨Y.s' i / Y.u, pushVariables_div_parameter_mem_closureAdjoinUAndS Y i⟩ = 0 := by
     intro i
     have hu0 : Y.u ≠ 0 := fun h => by
-      have := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1; rw [h, nnnorm_zero] at this; exact Y.ru_pos.ne this
+      have := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1; rw [h, nnNorm_zero] at this; exact Y.ru_pos.ne this
     have e1 : (⟨Y.s' i / Y.u, pushVariables_div_parameter_mem_closureAdjoinUAndS Y i⟩ : closureAdjoinUAndS Y) * ⟨Y.u, le_topologicalClosure _ (parameter_mem_adjoinUAndS Y)⟩ =
         ⟨Y.s' i, le_topologicalClosure _ (pushVariables_mem_adjoinUAndS Y i)⟩ := Subtype.ext (by simp [div_mul_cancel₀ _ hu0])
     have h2 := congrArg D e1

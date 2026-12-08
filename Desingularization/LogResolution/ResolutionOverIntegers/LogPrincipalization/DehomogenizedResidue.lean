@@ -68,7 +68,7 @@ theorem residue_eq_div {x : PolynomialFractionField Λ N} {a b : AffinePolynomia
     (hx : x = algebraMap (AffinePolynomialRing Λ N) (PolynomialFractionField Λ N) a / algebraMap _ _ b) : residue s x = evalDehomogenized s a / evalDehomogenized s b := by
   have h : x ∈ localizationAtKernel s := ⟨a, b, hb, hx⟩
   unfold residue
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hs := Classical.choose_spec (Classical.choose_spec h)
   exact evalDehomogenized_div_eq_of_div_eq s hs.1 hb (hs.2.symm.trans hx)
 

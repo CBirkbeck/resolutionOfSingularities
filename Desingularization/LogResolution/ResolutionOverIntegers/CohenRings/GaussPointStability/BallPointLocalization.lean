@@ -169,7 +169,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     if hx : x ∈ A then Function.surjInv Ideal.Quotient.mk_surjective (κ ⟨eiso.symm x, hint x hx⟩) else 0 :=
     ⟨_, rfl⟩
   have hGx : ∀ x (hx : x ∈ A), Ideal.Quotient.mk _ (G x) = κ ⟨eiso.symm x, hint x hx⟩ := fun x hx => by
-    rw [hGdef]; simp only [dif_pos hx]; exact Function.surjInv_eq _ _
+    rw [hGdef]; simp only [dite_eq_left hx]; exact Function.surjInv_eq _ _
   have hG : ∀ x ∈ A, ∀ (m' : ℕ) (r : R₁), x * j ^ m' = r →
       Ideal.Quotient.mk _ (G x) * ι ⟨j, hjR₁⟩ ^ m' = ι r := by
     intro x hx m' r hr

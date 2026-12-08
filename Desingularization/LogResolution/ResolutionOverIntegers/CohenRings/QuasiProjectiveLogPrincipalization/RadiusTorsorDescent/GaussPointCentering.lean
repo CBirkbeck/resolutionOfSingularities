@@ -59,7 +59,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization D
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.GaussPoint.gaussPoint_point_eq_top {i : ℕ} {u : LocalSeminorm k (T.Kf i)} (h : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V tt B.N (T.X' i) u g) :
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V tt B.N (T.X' i) u).R = ⊤ := by
-  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint, dif_pos h]; exact h.choose_spec.1
+  simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint, dite_eq_left h]; exact h.choose_spec.1
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.GaussPoint.exists_chart_gaussPoint_isCentredAt_generalization (hloc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red sb tt φb) (hGaussPointExistsUnique : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistsUnique k) (hGaussPointPreservesMonomialNorms : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointPreservesMonomialNorms k) (hPt : ValuativePointProperties k)
     (hV : VarietyProperties k) (hM : ModelProperties k) (i : ℕ) [FaithfulSMul k K] [FaithfulSMul k (T.Kf (i+1))]

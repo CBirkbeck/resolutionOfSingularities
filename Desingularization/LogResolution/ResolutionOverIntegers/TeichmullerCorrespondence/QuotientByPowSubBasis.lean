@@ -36,11 +36,11 @@ theorem prodPow_componentDiv_add_single (t : Fin n → R) (d : Fin n →₀ ℕ)
     intro j
     by_cases hj : j = i
     · subst hj
-      rw [Finsupp.add_apply, Finsupp.single_eq_same, Nat.add_div_right _ (NeZero.pos q), pow_succ, if_pos rfl,
+      rw [Finsupp.add_apply, Finsupp.single_eq_same, Nat.add_div_right _ (NeZero.pos q), pow_succ, ite_eq_left rfl,
         mul_comm]
-    · rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hj, add_zero, if_neg hj, one_mul]
+    · rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hj, add_zero, ite_eq_right hj, one_mul]
   simp_rw [h]
-  rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _)]
+  rw [Finset.prod_mul_distrib, Finset.prod_ite_eq' Finset.univ i, ite_eq_left (Finset.mem_univ _)]
 
 theorem componentMod_add_single (d : Fin n →₀ ℕ) (i : Fin n) : componentMod q (d + Finsupp.single i q) = componentMod q d := by
   funext j
@@ -54,7 +54,7 @@ theorem reduceCoords_mul_X_pow (t : Fin n → R) (i : Fin n) (f : MvPolynomial (
     reduceCoords q t (f * X i ^ q) = t i • reduceCoords q t f := by
   induction f using MvPolynomial.induction_on' with
   | monomial d a =>
-    rw [X_pow_eq_monomial, monomial_mul, mul_one, reduceCoords_monomial, reduceCoords_monomial, prodPow_componentDiv_add_single, componentMod_add_single,
+    rw [X_pow_eq_monomial, monomial_mul_monomial, mul_one, reduceCoords_monomial, reduceCoords_monomial, prodPow_componentDiv_add_single, componentMod_add_single,
       smul_comm (t i) a, mul_smul]
   | add f g hf hg => rw [add_mul, map_add, map_add, hf, hg, smul_add]
 
@@ -100,7 +100,7 @@ theorem quotientMk_eq_sum (t : Fin n → R) (f : MvPolynomial (Fin n) R) :
     conv_lhs => rw [monomial_eq_C_mul_prodXPow, ← smul_eq_C_mul, map_smul, quotientMk_prodXPow]
     rw [smul_smul]
     simp only [Pi.smul_apply, smul_eq_mul, Pi.single_apply, mul_ite, mul_one, mul_zero, ite_smul, zero_smul]
-    rw [Finset.sum_ite_eq' Finset.univ (componentMod q d), if_pos (Finset.mem_univ _)]
+    rw [Finset.sum_ite_eq' Finset.univ (componentMod q d), ite_eq_left (Finset.mem_univ _)]
     rfl
   | add f g hf hg => rw [map_add, hf, hg, map_add, ← Finset.sum_add_distrib]; simp_rw [Pi.add_apply, add_smul]
 

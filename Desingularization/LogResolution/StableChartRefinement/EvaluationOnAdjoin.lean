@@ -39,7 +39,7 @@ theorem evalAt_injective (R : Subalgebra k Ω) (hRL : ∀ f ∈ R, f ∈ L) {N :
   intro Q hQ
   ext d
   have h := nnnorm_coeff_le_of_isGaussTuple R hRL hG Q d
-  rw [← evalAt_apply, hQ, nnnorm_zero, nonpos_iff_eq_zero, nnnorm_eq_zero] at h
+  rw [← evalAt_apply, hQ, nnNorm_zero, nonpos_iff_eq_zero, nnNorm_eq_zero] at h
   rw [MvPolynomial.coeff_zero_apply]; exact_mod_cast h
 
 theorem sup_adjoin_le_range_evalAt (R : Subalgebra k Ω) {N : ℕ} (a : Fin N → Ω) :

@@ -50,7 +50,7 @@ theorem valuation_det_le_pow_card {ι : Type} [Fintype ι] [DecidableEq ι] (B :
   have e : w (Equiv.Perm.sign σ • ∏ i, B (σ i) i) = w (∏ i, B (σ i) i) := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [h]
   rw [e, map_prod, ← Finset.card_univ, ← Finset.prod_const]
-  exact Finset.prod_le_prod' fun i _ => h _ _
+  exact Finset.prod_le_prod fun i _ => h _ _
 
 theorem infLogJacobianNorm_pos [Fact (ringExpChar Ω).Prime] [CharP Ω (ringExpChar Ω)] (hS : ChartCoordsSpanPBasis k Ω w) (hD : ExistsUniqueDualDerivations k Ω w)
     (hT : IsThick w K) (C : ValuationChart w K) : 0 < C.infLogJacobianNorm := by

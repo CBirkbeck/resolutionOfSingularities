@@ -105,7 +105,7 @@ theorem valueGenerators_ne_zero (l : Fin D.r) : D.x l ≠ 0 := by
     refine Finset.sum_eq_zero fun I _ => ?_
     by_cases hI : I = J
     · subst hI
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       refine Finset.prod_eq_zero (i := Sum.inr (Sum.inr l)) (Finset.mem_univ _) ?_
       simp [J, h0]
     · simp [hI, zero_pow hp.out.ne_zero])
@@ -400,7 +400,7 @@ theorem residuePBasis_ne_zero (i : Fin D.es) : (D.s i : E) ≠ 0 := by
     refine Finset.sum_eq_zero fun I _ => ?_
     by_cases hI : I = J
     · subst hI
-      simp only [if_true, one_pow, mul_one]
+      simp only [ite_true, one_pow, mul_one]
       refine Finset.prod_eq_zero (i := i) (Finset.mem_univ _) ?_
       simp [J, h0']
     · simp [hI, zero_pow hp.out.ne_zero])
@@ -414,7 +414,7 @@ theorem norm_unitGenerators (l : Fin D.d) : ‖D.W l‖ = 1 := by
     (fun i j _ => Subsingleton.elim i j)
   simp only [Finset.univ_unique, Finset.sum_singleton, OneMemClass.coe_one, one_mul, pow_zero,
     Finset.prod_const_one, mul_one, norm_one, ciSup_const] at h
-  rwa [Finset.prod_eq_single l (fun j _ hj => by simp [hj]) (by simp), if_pos rfl, pow_one] at h
+  rwa [Finset.prod_eq_single l (fun j _ hj => by simp [hj]) (by simp), ite_eq_left rfl, pow_one] at h
 
 omit [IsUltrametricDist E] in
 theorem norm_groundPBasis (i : Fin D.es ⊕ Fin D.d) : ‖D.groundPBasis i‖ = 1 := by
@@ -454,15 +454,15 @@ theorem exists_sum_pBasis_monomial_of_mem_groundField [CharP E p] {y : E} (hy : 
     if h : ∃ I, D.extendExponent I = J then c h.choose else 0
   have hc'e : ∀ I, c' (D.extendExponent I) = c I := fun I => by
     have h : ∃ I', D.extendExponent I' = D.extendExponent I := ⟨I, rfl⟩
-    simp only [c', dif_pos h, D.extendExponent_injective h.choose_spec]
+    simp only [c', dite_eq_left h, D.extendExponent_injective h.choose_spec]
   refine ⟨c', fun J => ?_, fun J hJ => ?_, ?_⟩
   · simp only [c']; split_ifs with h
     · exact hc _
     · exact D.groundField.zero_mem
-  · simp only [c']; rw [dif_neg (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩))]
+  · simp only [c']; rw [dite_eq_right (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩))]
   · rw [hy]
     refine Fintype.sum_of_injective D.extendExponent D.extendExponent_injective _ _ (fun J hJ => ?_) (fun I => ?_)
-    · simp only [c']; rw [dif_neg (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩)),
+    · simp only [c']; rw [dite_eq_right (fun h => hJ (by obtain ⟨I, hI⟩ := h; exact ⟨I, hI⟩)),
         zero_pow hp.out.ne_zero, mul_zero]
     · rw [D.monomial_pBasis_extendExponent, hc'e]
 
@@ -532,8 +532,8 @@ theorem exists_isSmallMonicAt (B : Subfield E) (hB : (B : Set E) = closure (D.ge
     have := hfc i0; rw [h, zero_mul, sub_zero] at this; exact lt_irrefl _ this
   have hGne : G ≠ 0 := fun h => hf0 (by
     have := hGcoeff i0; rw [h, coeff_zero] at this
-    rw [this, Finset.sum_eq_single i0 (fun j _ hj => if_neg (fun h' => hj (Fin.ext h'.symm))) (by simp),
-      if_pos rfl])
+    rw [this, Finset.sum_eq_single i0 (fun j _ hj => ite_eq_right (fun h' => hj (Fin.ext h'.symm))) (by simp),
+      ite_eq_left rfl])
   have hcoefK : ∀ k, G.coeff k ∈ D.groundField := fun k => by
     rw [hGcoeff]; exact Subfield.sum_mem _ fun i _ => by split_ifs; exacts [hfK i, D.groundField.zero_mem]
   set l := G.leadingCoeff with hl
@@ -619,7 +619,7 @@ theorem norm_eval_derivative_eq_one [CharP E p] {u : E} (hu : ‖u‖ = 1) {g : 
       exact Subfield.sum_mem _ fun j _ => by split_ifs; exacts [hcK _ _, D.groundField.zero_mem]
     have hGc : (G (D.extendExponent I)).coeff n = c n (D.extendExponent I) := by
       simp only [G, finsetSum_coeff, coeff_C_mul_X_pow]
-      rw [Finset.sum_eq_single n (fun j _ hj => if_neg (Ne.symm hj)) (by simp), if_pos rfl]
+      rw [Finset.sum_eq_single n (fun j _ hj => ite_eq_right (Ne.symm hj)) (by simp), ite_eq_left rfl]
     have hGne : G (D.extendExponent I) ≠ 0 := fun h0 => hJ (by rw [← hGc, h0, coeff_zero])
     have hGdeg : (G (D.extendExponent I)).natDegree ≤ n := by
       refine natDegree_sum_le_of_forall_le _ _ fun j hj => ?_
@@ -936,7 +936,7 @@ theorem exists_pow_eq_of_norm_sub_one_lt_one [CompleteSpace E] [CharP E p] {N : 
     rw [hf, coeff_sub, coeff_X_pow, coeff_C]
     rcases eq_or_ne i N with rfl | h1
     · simp [hN0.ne']
-    · rw [if_neg h1, zero_sub, norm_neg]
+    · rw [ite_eq_right h1, zero_sub, norm_neg]
       split_ifs <;> simp [hv1]
   have hd : f.derivative.eval 1 = (N : E) := by simp [f, derivative_X_pow]
   obtain ⟨w, -, hw0, hw1, -, -⟩ := Desingularization.PowerSeriesHomomorphisms.UnramifiedExtensions.exists_root_of_norm_eval_lt_sq (⊤ : Subfield E) (by simp) f hfc (fun _ => trivial) 1

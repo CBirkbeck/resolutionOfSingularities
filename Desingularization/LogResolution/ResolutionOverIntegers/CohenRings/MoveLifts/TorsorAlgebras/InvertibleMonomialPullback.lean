@@ -105,7 +105,7 @@ theorem invertibleMonomialPullbackIsMonomial {p : ℕ} [Fact p.Prime] {O : Type 
     intro e
     by_cases hrep : IsMinimalDivisorIndex TD.AA TD.coord hXA e
     swap
-    · left; rw [hCrep e hrep, hbdef]; simp only [if_neg hrep]
+    · left; rw [hCrep e hrep, hbdef]; simp only [ite_eq_right hrep]
     by_cases hN : TD.coord e ∈ nonUnitsIn R
     swap
     · right
@@ -134,7 +134,7 @@ theorem invertibleMonomialPullbackIsMonomial {p : ℕ} [Fact p.Prime] {O : Type 
       rw [hfacC, ← Finset.mul_prod_erase Finset.univ (fun e' => TD.coord e' ^ C e') (Finset.mem_univ e)]; ring
     have hle0 : ∀ x ∈ R₀, TD.ι x ∈ Re e := fun x hx => hRRe (hup x hx)
     have hex : ∃ n, Pe e n := ⟨C e, R₀, hR₀V, m, _, hle0, hm, hm0, hU', hιm⟩
-    have hbe : b e = Nat.find hex := by rw [hbdef]; simp only [if_pos hrep, dif_pos hex]
+    have hbe : b e = Nat.find hex := by rw [hbdef]; simp only [ite_eq_left hrep, dite_eq_left hex]
     obtain ⟨R₂, hR₂V, m₂, w₂, hle2, hm₂, hm₂0, hw₂, hι2⟩ := Nat.find_spec hex
     have hcmp := isUnitIn_div_of_spanIn_eq_of_dominates hb hsepV hVW.2 haaI (hOval e) hR₀V hR₂V (fun x hx => hle0 x hx) (fun x hx => hle2 x hx)
       hm hm₂ hm0 hm₂0

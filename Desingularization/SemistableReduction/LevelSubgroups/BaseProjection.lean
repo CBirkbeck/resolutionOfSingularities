@@ -42,7 +42,7 @@ lemma baseProjection_castLE (hj : j ≤ n) (m : Fin j) :
     baseProjection (P := P) hj (Fin.castLE hj m) = X (Fin.castLE hj m) := by
   have : baseVars (P := P) hj (Fin.castLE hj m) = X m := by
     unfold baseVars
-    rw [dif_pos (by simp)]
+    rw [dite_eq_left (by simp)]
     rfl
   rw [baseProjection, this, subst_X (hasSubst_X_castLE (P := P) hj)]
 

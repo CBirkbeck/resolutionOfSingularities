@@ -112,7 +112,7 @@ theorem apply_mem_admissibleValueSubring (G : GaussPointContext k κ v v' n) (h�
   let χ : (MvPolynomial (Option (Fin (n + 1))) v'.integer →+* Desingularization.AbsorbingWords.RealHahnSeries κ) → (γ →+* Desingularization.AbsorbingWords.RealHahnSeries κ) := fun π =>
     if hπ' : Desingularization.HenselianFunctions.IsAdmissible IA π then (hexu π hπ').exists.choose else π.comp (algebraMap γ _)
   have hχ : ∀ π (hπ' : Desingularization.HenselianFunctions.IsAdmissible IA π), IsTwist t (π.comp (algebraMap γ _)) (fun b' => σt b' π) (χ π) :=
-    fun π hπ' => by simp only [χ, dif_pos hπ']; exact (hexu π hπ').exists.choose_spec
+    fun π hπ' => by simp only [χ, dite_eq_left hπ']; exact (hexu π hπ').exists.choose_spec
   have hσH : ∀ b', HenselianFunctions.IsPresentedFunctionWithResidue γ IA (σt b') 0 := fun b' => (isPresentedFunctionWithResidue_mvPolynomial_iff hγ hle haA).1 (hσt b')
   have hχc : ∀ c : γ, HenselianFunctions.IsPresentedFunctionWithResidue γ IA (fun π => χ π c) (algebraMap γ (MvPolynomial (Option (Fin (n + 1))) v'.integer) c) := by
     intro c

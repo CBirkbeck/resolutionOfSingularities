@@ -238,7 +238,7 @@ theorem nearAndDistLeOfChartChangeAnyBase_of_kunzRegularity (hK : ∀ (p : ℕ) 
         rw [← heq]; exact mul_le_of_le_one_right bot_le (hle1P _)
       have hπi : V.v (∏ l, τ l ^ c.C.α l) ≤ V.v (τ i) := by
         rw [map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-        refine (mul_le_of_le_one_right bot_le (Finset.prod_le_one' fun l _ => ?_)).trans ?_
+        refine (mul_le_of_le_one_right bot_le (Finset.prod_le_one fun l _ => ?_)).trans ?_
         · rw [map_pow]; exact pow_le_one' (V.le_one _) _
         · rw [map_pow]; exact pow_le_of_le_one bot_le (V.le_one _) hαi
       have hξle : u (j (c.C.definingEquation p)) ≤ V.v (τ i) * V.v cd :=

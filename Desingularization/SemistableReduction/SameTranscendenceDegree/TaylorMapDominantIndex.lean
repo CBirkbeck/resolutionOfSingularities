@@ -77,14 +77,14 @@ theorem isTopDominantIndex_taylorMap_monomialCoordinates (hw : ImmediateExtensio
     apply isTopDominantIndex_of_linear hr hw0 le_rfl
     intro m
     rw [hco]
-    simp only [coordSeries, if_pos hij, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
+    simp only [coordSeries, ite_eq_left hij, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_X]
     rcases m with _ | _ | m <;> simp [ha0, hnu]
   · have ha0 : ((pointCoords S i w₀ θ₀ (Sum.inl j) : pointSubalgebra S i w₀ θ₀) : Ω) = S.x j := by
       simp only [pointCoords]; rw [updateCoord_of_ne S w₀ hij]; rfl
     apply isTopDominantIndex_of_linear hr hx0 (c1 := 0) (by simp)
     intro m
     rw [hco]
-    simp only [coordSeries, if_neg hij, add_zero, PowerSeries.coeff_C]
+    simp only [coordSeries, ite_eq_right hij, add_zero, PowerSeries.coeff_C]
     rcases m with _ | _ | m <;> simp [ha0]
 
 end TaylorHypotheses

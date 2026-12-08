@@ -34,11 +34,11 @@ theorem linearCoeffDerivation_laurentMonomial {r c d : ℕ} {e : Fin r → Kˣ} 
   congr 1
   rcases m with i | t
   · rw [Finset.sum_eq_single i]
-    · rw [linearCoeffDerivation_apply_unit hτ, if_pos rfl, div_self (e i).ne_zero, mul_one]
-    · intro i' _ hi'; rw [linearCoeffDerivation_apply_unit hτ, if_neg (by simpa [eq_comm] using hi'), zero_div, mul_zero]
+    · rw [linearCoeffDerivation_apply_unit hτ, ite_eq_left rfl, div_self (e i).ne_zero, mul_one]
+    · intro i' _ hi'; rw [linearCoeffDerivation_apply_unit hτ, ite_eq_right (by simpa [eq_comm] using hi'), zero_div, mul_zero]
     · simp
   · refine Finset.sum_eq_zero (fun i _ => ?_)
-    rw [linearCoeffDerivation_apply_unit hτ, if_neg (by simp), zero_div, mul_zero]
+    rw [linearCoeffDerivation_apply_unit hτ, ite_eq_right (by simp), zero_div, mul_zero]
 
 theorem isUnitIn_det_of_eq_mul {R : Subalgebra k K} {σ σ' ι : Type} [Fintype σ] [Fintype σ'] [Fintype ι]
     [DecidableEq σ] [DecidableEq σ'] [DecidableEq ι]
@@ -89,7 +89,7 @@ theorem isUnitIn_det_coordinateChangeSeries_of_jacobian {π : Desingularization.
     rw [Matrix.mul_apply, Fintype.sum_sum_type]
     rcases i with j | j | j
     · simp only [X, Y, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply,
-        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+        Matrix.zero_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
         Finset.sum_const_zero, add_zero, Matrix.of_apply]
       rw [coeff_single_coordinateChangeSeries_inl τ hτ.1]; rfl
     · simp only [X, Y, Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply, zero_mul,

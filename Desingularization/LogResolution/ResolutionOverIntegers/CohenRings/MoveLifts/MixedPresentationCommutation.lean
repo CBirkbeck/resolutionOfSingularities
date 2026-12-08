@@ -84,7 +84,7 @@ theorem mixedPresentationsCommute_of_uniqueOnPBasis (κ : Type u) [Field κ] [De
     intro a
     obtain ⟨H, h1, h2, h3⟩ := coeffMapSumSwap_eq_add_C_mul (R := R) q.τ.toRingHom q.id0 T (p.τ (C'.θ a)) (fun d₁ d₂ hd => by
       have h := hmod a d₁ d₂
-      simp only [spanIn, SetLike.mem_coe, map_sub, coeff_C, if_neg hd, sub_zero] at h
+      simp only [spanIn, SetLike.mem_coe, map_sub, coeff_C, ite_eq_right hd, sub_zero] at h
       obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 h
       exact ⟨c, c.2, hc.symm.trans (by rw [Subalgebra.smul_def, smul_eq_mul, mul_comm])⟩)
     refine ⟨H, h1, ?_, h2, h3⟩

@@ -101,7 +101,7 @@ theorem v_eq_one_of_isUnit {x : O} (hx : IsUnit x) : V.v x = 1 := by
   by_contra hne
   have hlt : V.v (u : O) < 1 := lt_of_le_of_ne a hne
   have : V.v (u : O) * V.v ((u⁻¹ : Oˣ) : O) < 1 :=
-    lt_of_lt_of_le (mul_lt_mul_of_lt_of_le_of_nonneg_of_pos hlt b (zero_le') one_pos) (by rw [one_mul])
+    lt_of_lt_of_le (mul_lt_mul_of_lt_of_le_of_nonneg_of_pos hlt b (zero_le) one_pos) (by rw [one_mul])
   rw [h1] at this; exact lt_irrefl _ this
 
 theorem isUnit_of_v_eq_one {x : O} (hx : V.v x = 1) : IsUnit x :=
@@ -125,7 +125,7 @@ theorem v_lt_one_of_sub_mem_span {x y ϖ : O} (hy : ¬ IsUnit y) (hϖ : V.v ϖ <
   rw [e]
   refine lt_of_le_of_lt (V.v.map_add _ _) (max_lt ?_ (v_lt_one_of_not_isUnit V hy))
   rw [map_mul]
-  exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le' (V.le_one c)) hϖ
+  exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le (V.le_one c)) hϖ
 
 end
 

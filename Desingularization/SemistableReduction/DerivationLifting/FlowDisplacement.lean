@@ -49,8 +49,8 @@ lemma flowHom_eq_C_add_C_mul_X (m : Fin (j + 1)) :
     W.ψ (tt m) = PowerSeries.C (tt m) + PowerSeries.C (flowDisplacement (W := W) m) * PowerSeries.X := by
   unfold flowDisplacement
   by_cases h : m = Fin.last j
-  · subst h; rw [if_pos rfl]; exact W.mv _ (htt _)
-  · rw [if_neg h, map_zero, zero_mul, add_zero]
+  · subst h; rw [ite_eq_left rfl]; exact W.mv _ (htt _)
+  · rw [ite_eq_right h, map_zero, zero_mul, add_zero]
     refine W.apply_base_eq_C _ _ ?_ (htt m)
     exact IntermediateField.subset_adjoin k _ ⟨Fin.castLE hj m, Fin.val_lt_last h, rfl⟩
 
@@ -117,7 +117,7 @@ theorem subst_seriesFlowWithZero_betaSeries (m : Fin (j + 1)) :
     funext fun l => by rw [subst_X hG]; rfl
   rw [e3]
   by_cases h : m = Fin.last j
-  · rw [if_pos h, map_mul, map_C, map_X, subst_mul hG, subst_C, subst_X hG]
+  · rw [ite_eq_left h, map_mul, map_C, map_X, subst_mul hG, subst_C, subst_X hG]
     simp [flowDisplacement, h, negLastVariableSubst]
     ring
   · simp [flowDisplacement, h]

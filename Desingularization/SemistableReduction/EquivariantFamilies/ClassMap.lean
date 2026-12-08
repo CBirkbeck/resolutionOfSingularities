@@ -108,10 +108,10 @@ noncomputable def classMap (α : Fin (M * N) → κ) (s : κ) (y : Desingulariza
 
 theorem classMap_of_aeval_ne_zero {α : Fin (M * N) → κ} {y : Desingularization.AbsorbingWords.PointClassOver k κ v} (h : aeval α (St.reducedDenominator hc y) ≠ 0) (s : κ) :
     St.classMap hc α s y = Desingularization.AbsorbingWords.mkPointClassOver (St.B.transportedPoint (St.isAdmissible_constantParameters hc (representative_mem_pointsOver y) (by rw [mkPointClassOver_representative]) s h))
-      (fun f => St.B.norm_transportedPoint _ f) := dif_pos h
+      (fun f => St.B.norm_transportedPoint _ f) := dite_eq_left h
 
 theorem classMap_of_aeval_eq_zero {α : Fin (M * N) → κ} {y : Desingularization.AbsorbingWords.PointClassOver k κ v} (h : aeval α (St.reducedDenominator hc y) = 0) (s : κ) :
-    St.classMap hc α s y = y := dif_neg (not_not.2 h)
+    St.classMap hc α s y = y := dite_eq_right (not_not.2 h)
 
 theorem classMap_eq_mkPointClassOver_transportedPoint {y : Desingularization.AbsorbingWords.PointClassOver k κ v} {α : Fin (M * N) → κ} {s : κ} (h : aeval α (St.reducedDenominator hc y) ≠ 0)
     {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (hy : Desingularization.AbsorbingWords.mkPointClassOver Q hQ = y) {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ}

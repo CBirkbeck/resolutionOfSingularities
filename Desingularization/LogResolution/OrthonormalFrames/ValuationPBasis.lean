@@ -228,7 +228,7 @@ theorem isValuationPBasis_sumElim {ι κ : Type} [Fintype ι] [DecidableEq ι] [
         (if (e (e.symm (I1, I2))).2 = α then z * B (e (e.symm (I1, I2))).1 else 0) ^ p) =
         X * z ^ p * ∑ I, Desingularization.LogResolution.FFiniteRings.GroundFieldChange.monomial p u I * B I ^ p := by
       rw [Finset.sum_eq_single α]
-      · simp only [Equiv.apply_symm_apply, if_true, mul_pow, Finset.mul_sum]
+      · simp only [Equiv.apply_symm_apply, ite_true, mul_pow, Finset.mul_sum]
         refine Finset.sum_congr rfl fun I _ => ?_
         simp only [X, pMonomial, Desingularization.LogResolution.FFiniteRings.GroundFieldChange.monomial]
         ring

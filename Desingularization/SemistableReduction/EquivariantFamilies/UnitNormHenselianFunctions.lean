@@ -17,7 +17,7 @@ theorem norm_le_one_of_mem_productChartRing (f : Ω) (hf : f ∈ productChartRin
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf
   have h1' : ‖h‖ = 1 := by
     have : ‖h‖₊ = 1 := h1
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   rw [norm_div, h1', div_one]
   exact chartSupTranslations_norm_le_one ⟨g, hg⟩
 
@@ -28,7 +28,7 @@ theorem exists_eq_div_of_mem_localizationAtCenter (f : Ω) (hf : f ∈ localizat
   obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf'
   refine ⟨g, hg, h, hh, ?_, rfl⟩
   have : ‖h‖₊ = 1 := h1
-  rw [← coe_nnnorm, this]; rfl
+  rw [← coe_nnNorm, this]; rfl
 
 theorem norm_le_one_of_mem_localizationAtUnitNorm (σ₀ : chartSupTranslations Z →ₐ[k] Ω) (hsm : ∀ q : chartSupTranslations Z, ‖(q : Ω)‖ < 1 → ‖σ₀ q‖ < 1) :
     ∀ f ∈ localizationAtUnitNorm (chartSupTranslations Z) σ₀, ‖f‖ ≤ 1 := fun f hf =>

@@ -19,7 +19,7 @@ theorem exists_mvPolynomial_eval₂_of_mem_adjoin (i : K →ₐ[k] K') (v : Fin 
       · exact hr
       · exact R₀.zero_mem
     · refine ⟨MvPolynomial.X a, fun d => ?_, by rw [MvPolynomial.eval₂_X]⟩
-      rw [MvPolynomial.coeff_X']; split_ifs
+      rw [MvPolynomial.coeff_X]; split_ifs
       · exact R₀.one_mem
       · exact R₀.zero_mem
   | algebraMap r =>

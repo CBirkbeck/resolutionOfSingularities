@@ -42,7 +42,7 @@ theorem nnnorm_coeff_mul_pow_le_nnnorm_evalSeries (A : PowerSeriesFlow L) {t M r
     (hG : IsGaussPoint (normValuation Ω) L.val b (fun _ => s)) (hb : ‖b 0‖₊ ≤ t * r) {f : L} (hf : CoeffBounded A t M f) (e : ℕ) :
     ‖A.coeff e f‖₊ * s ^ e ≤ ‖evalSeries A (b 0) f‖₊ := by
   have hs := hasSum_evalSeries A hf hb hr
-  have ht := (continuous_nnnorm.tendsto _).comp hs.tendsto_sum_nat
+  have ht := (continuous_nnNorm.tendsto _).comp hs.tendsto_sum_nat
   refine ge_of_tendsto ht ?_
   filter_upwards [Filter.eventually_gt_atTop e] with E hE
   have h := hG.2 (truncPolynomial A f E) (Finsupp.single 0 e)
@@ -65,7 +65,7 @@ theorem prod_nnnorm_monomialCoords_le_logNormalizer (C : ValuationChart (normVal
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ j)]
     exact mul_le_of_le_one_right zero_le (Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i)
   · show _ ≤ ‖(1 : Ω)‖₊
-    rw [nnnorm_one]
+    rw [nnNorm_one]
     exact Finset.prod_le_one₀ (fun _ _ => zero_le) fun i _ => hle i
 
 theorem isNormNonincreasingOnDisc_of_isAffineModel (A : PowerSeriesFlow L) {κ : Subfield Ω} {B : Subalgebra k Ω} (hB : IsAffineModel κ (normValuation Ω) L B) {s : ℝ≥0}
@@ -96,8 +96,8 @@ omit [CompleteSpace Ω] in
 theorem norm_algebraMap_eq_one (A : PowerSeriesFlow L) (c : k) (hc : c ≠ 0) : ‖algebraMap k Ω c‖ = 1 := by
   have h1 : ‖algebraMap k Ω c‖₊ ≤ 1 := nnnorm_le_one_of_mem_axisRing A (A.Sg.algebraMap_mem c)
   have h2 : ‖algebraMap k Ω c⁻¹‖₊ ≤ 1 := nnnorm_le_one_of_mem_axisRing A (A.Sg.algebraMap_mem _)
-  have h0 : 0 < ‖algebraMap k Ω c‖₊ := nnnorm_pos.2 (by simpa using hc)
-  rw [map_inv₀, nnnorm_inv, inv_le_one₀ h0] at h2
+  have h0 : 0 < ‖algebraMap k Ω c‖₊ := nnNorm_pos.2 (by simpa using hc)
+  rw [map_inv₀, nnNorm_inv, inv_le_one₀ h0] at h2
   exact congrArg NNReal.toReal (le_antisymm h1 h2)
 
 omit [CompleteSpace Ω] in
@@ -131,7 +131,7 @@ theorem radius_pos [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prim
   have hδ2 : δ < eps ^ 2 := (NNReal.half_lt_self hmin.ne').trans_le (min_le_left _ _)
   have hδ1 : δ ≤ eps := (NNReal.half_le_self _).trans (min_le_right _ _)
   set μ : ℝ≥0 := ∏ j, ‖C.x j‖₊ with hμ_def
-  have hμ : 0 < μ := Finset.prod_pos fun j _ => nnnorm_pos.mpr (C.valIndep.1 j)
+  have hμ : 0 < μ := Finset.prod_pos fun j _ => nnNorm_pos.mpr (C.valIndep.1 j)
   set r : ℝ≥0 := min (δ * μ) (1 / 2) with hr_def
   have hr0 : 0 < r := lt_min (mul_pos hδpos hμ) (by norm_num)
   have hr1 : r < 1 := (min_le_right _ _).trans_lt (by norm_num)
@@ -165,7 +165,7 @@ theorem radius_pos [Desingularization.PerfectBaseField k] (p : ℕ) [Fact p.Prim
       rw [mul_comm]
       gcongr
     have h4 : ‖evalSeries A (b 0) n‖₊ ≤ ‖(n : Ω)‖₊ := by
-      have := IsUltrametricDist.nnnorm_add_le_max (evalSeries A (b 0) n - (n : Ω)) (n : Ω)
+      have := IsUltrametricDist.nnNorm_add_le_max (evalSeries A (b 0) n - (n : Ω)) (n : Ω)
       rw [sub_add_cancel] at this
       exact this.trans (max_le h3 le_rfl)
     exact fun e => (nnnorm_coeff_mul_pow_le_nnnorm_evalSeries A hr1 hb hbn.le hbd e).trans h4

@@ -128,14 +128,14 @@ theorem exists_pow_mul_mem_of_forall_mem_localizationAt {z' : Subalgebra k K} (g
         rw [mul_assoc]
         exact z'.mul_mem c.2 hs }
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hg : g ∉ I.radical := by
     rintro ⟨M, hM⟩
     apply hno M
     have : ((g ^ M : z') : K) * y ∈ z' := hM
     simpa using this
   rw [Ideal.radical_eq_sInf, Submodule.mem_sInf] at hg
-  push_neg at hg
+  push Not at hg
   obtain ⟨J, ⟨hIleJ, hJ⟩, hgJ⟩ := hg
   obtain ⟨a, b, hb, hy⟩ := (mem_localizationAt_iff hJ).1 (h J hJ hgJ)
   apply hb

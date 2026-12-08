@@ -92,7 +92,7 @@ theorem exists_principal_minor_ne_zero (W : Matrix ι ι K) (hW : W * W = W) (h0
     ext k
     rcases k with _ | k
     · simp
-    · rw [coeff_C, if_neg (by omega), hcoeff _ (by omega)]
+    · rw [coeff_C, ite_eq_right (by omega), hcoeff _ (by omega)]
   have e0 := hev 0
   have e1 := hev (-1)
   rw [hpC, eval_C] at e0 e1

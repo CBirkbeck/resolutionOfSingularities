@@ -141,11 +141,11 @@ theorem monoidAlgebraLift_classSum_ne_zero {s : Finset (Fin r → ℤ)} {h : (Fi
     apply Finset.sum_congr rfl; intro x _
     have hxF := hw x x.2
     by_cases hk : faceLatticeMap κ ((x : Fin r → ℤ) - q₀ + w) = v₀
-    · rw [if_pos ⟨hxF, hk⟩, if_pos hk, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
+    · rw [ite_eq_left ⟨hxF, hk⟩, ite_eq_left hk, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
         coe_sectionShiftedMonomial_of_mem_unitFace hA' hP' hAQ hQQ' κ sec hker hκs hxF, hk]
       simp only [D]
       congr 2; abel
-    · rw [if_neg (fun h' => hk h'.2), if_neg hk]; rfl
+    · rw [ite_eq_right (fun h' => hk h'.2), ite_eq_right hk]; rfl
   apply classSum_not_mem_nonunitMonomialIdeal hM hB hpu hA' hP hP' hRR' T hαR hQQ' hEx (c := cv)
     (fun q hq => hcs (Finset.mem_of_mem_filter q hq)) (Finset.mem_filter.2 ⟨hq₀, rfl⟩) hβP D
   · intro q hq

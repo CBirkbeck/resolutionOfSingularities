@@ -32,7 +32,7 @@ theorem isPrincipalAt_idealMul {I J : IdealSheaf k K} {R : Subalgebra k K} (hI :
   refine ⟨g * h, ?_⟩
   have e : {f | ∃ a ∈ I R, ∃ b ∈ J R, f = a * b} = I R * J R := by
     ext f
-    simp only [Set.mem_setOf_eq, Set.mem_mul]
+    simp only [Set.mem_ofPred_eq, Set.mem_mul]
     constructor
     · rintro ⟨a, ha, b, hb, rfl⟩
       exact ⟨a, ha, b, hb, rfl⟩

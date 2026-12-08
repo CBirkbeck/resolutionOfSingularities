@@ -37,9 +37,9 @@ theorem jacobianIdealOfChartIndependence_of_normMonomialNearPoint (hZ : Desingul
   let gen : Subalgebra Λ K → K := fun R =>
     if hR : (R ∈ W ∧ F.p = p ∧ (1 : K) ∉ frameBoundaryIdeal F R) then Classical.choose (hex R hR) else 1
   have hgenP : ∀ R (hR : R ∈ W ∧ F.p = p ∧ (1 : K) ∉ frameBoundaryIdeal F R), IsJacobianNeighborhoodGenerator Vp t F V W R (gen R) := by
-    intro R hR; simp only [gen, dif_pos hR]; exact Classical.choose_spec (hex R hR)
+    intro R hR; simp only [gen, dite_eq_left hR]; exact Classical.choose_spec (hex R hR)
   have hgen1 : ∀ R, ¬ (R ∈ W ∧ F.p = p ∧ (1 : K) ∉ frameBoundaryIdeal F R) → gen R = 1 := by
-    intro R hR; simp only [gen, dif_neg hR]
+    intro R hR; simp only [gen, dite_eq_right hR]
   have hmono : ∀ R ∈ W, gen R ∈ boundaryMonoid (pullback F.X F.π) R := by
     intro R hR
     by_cases hg : (R ∈ W ∧ F.p = p ∧ (1 : K) ∉ frameBoundaryIdeal F R)

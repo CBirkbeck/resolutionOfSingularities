@@ -10,12 +10,12 @@ universe u
 variable {k κ : Type u} [Field k] [Field κ] [Algebra k κ] {K : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ)} {N : ℕ}
 
 theorem isPointOverValuation_of_mem_pointsOver {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) : IsPointOverValuation (Desingularization.restrict (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K) P :=
-  fun f => NNReal.eq (by rw [coe_nnnorm]; exact h f)
+  fun f => NNReal.eq (by rw [coe_nnNorm]; exact h f)
 
 theorem mem_pointsOver_of_isPointOverValuation {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : IsPointOverValuation (Desingularization.restrict (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K) P) : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K) :=
   fun f => by
     have := congrArg NNReal.toReal (h f)
-    rw [coe_nnnorm] at this
+    rw [coe_nnNorm] at this
     exact this
 
 theorem isOverValuation_of_mem_pointsOver {P : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (h : P ∈ Desingularization.AbsorbingWords.pointsOver k κ (normAbsoluteValue K)) : IsOverValuation (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) P :=
@@ -56,7 +56,7 @@ theorem movePreservesIndex_of_preservesGradedFibers [CompleteSpace (Desingulariz
   rw [cB] at he
   rw [he]
   have e := hact hQ hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   subst e
   exact (index_eq_of_sameGraded hC hQ hQ' (hgr Q _ (isPointOverValuation_of_mem_pointsOver hQ) fun i => by
     fin_cases i; exact Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)).symm
@@ -84,7 +84,7 @@ theorem move_move_eq_move_of_add (hadd : ∀ P s t, IsOverValuation (normValuati
   have e1 := hact hQ hm1
   have e2 := hact hQ₁ hm2
   have e3 := hact hQ hm3
-  simp only [if_true] at e1 e2 e3
+  simp only [ite_true] at e1 e2 e3
   rw [e2, e1, e3, h0, map_add, add_comm (Desingularization.AbsorbingWords.RealHahnSeries.C (a j₀))]
   exact hadd Q _ _ (isOverValuation_of_mem_pointsOver hQ) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
 
@@ -100,7 +100,7 @@ theorem exists_move_ne_of_not_isNear {a : Fin N → Desingularization.AbsorbingW
   refine ⟨_, _, hl, fun h => hne ?_⟩
   rw [he] at h
   have e := hact val_mem_pointsOver hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   rw [← e]
   exact (isNear_of_mkPointClassOver_eq h).symm
 

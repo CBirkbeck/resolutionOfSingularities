@@ -116,7 +116,7 @@ theorem mk_comp_chartSection_comp_chartProjection (C : Desingularization.LogReso
     · by_cases hi : i ∈ C.xs
       · simp [chartProjection_algebraMap, projectionPolyHom, chartSection_algebraMap, sectionPolyHom, varImage, hi]
       · have hm : torsorCoordVar p C r' (Sum.inl i) ∈ unusedVarsIdeal p C r' := Ideal.subset_span ⟨i, hi, rfl⟩
-        simp only [RingHom.comp_apply, chartProjection_algebraMap, projectionPolyHom, coe_eval₂Hom, eval₂_X, varImage, hi, dif_neg, not_false_eq_true, map_zero]
+        simp only [RingHom.comp_apply, chartProjection_algebraMap, projectionPolyHom, coe_eval₂Hom, eval₂_X, varImage, hi, dite_eq_right, not_false_eq_true, map_zero]
         exact (Ideal.Quotient.eq_zero_iff_mem.mpr hm).symm
     · simp [chartProjection_algebraMap, projectionPolyHom, chartSection_algebraMap, sectionPolyHom, varImage]
 

@@ -95,7 +95,7 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
           σ d := by
       rw [hσd, TeichmullerLimitData.liftRingHom_apply]; ring
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
     rw [mul_assoc]; exact mul_le_mul' le_rfl (le_mul_of_one_le_left zero_le hc1')
   refine ⟨ρ', ϑ * c, J.liftRingHom, hϑc, ⟨J.nnnorm_teichmullerLift, fun s hs => ?_, fun y δ hδ => ?_, hρ'le, hρ'0, hWlt'⟩, closeLe,
     n, u, hPB, fun i => ⟨residueLift h (u i), (mk_residueLift_and_isIndexZero h _).1, ?_⟩⟩
@@ -106,7 +106,7 @@ theorem exists_isResidueLift {K : Type u} [Field K] [CharP K p] {v : Valuation K
   · obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (J.tendsto_teichmullerLift y) δ (by exact_mod_cast hδ)
     refine ⟨(teichmullerApprox (residueLift h) p u e N y : subalgebraOfSubring p A), map_teichmullerApprox _ T.hπ T.he N y, ?_, ?_⟩
     · have := hN N le_rfl
-      rw [dist_comm, dist_eq_norm, ← coe_nnnorm] at this
+      rw [dist_comm, dist_eq_norm, ← coe_nnNorm] at this
       exact le_of_lt (by exact_mod_cast this)
     · have := T.teichmullerApprox_sub_le N y
       have h3 : gaussNorm v (primeFieldAlgHom p θ) ρ' ((teichmullerApprox (residueLift h) p u e N y : subalgebraOfSubring p A) : K) ≤

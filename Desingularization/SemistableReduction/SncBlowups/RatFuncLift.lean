@@ -8,7 +8,7 @@ variable {k K K' : Type u} [Field k] [Field K] [Algebra k K] [Field K'] [Algebra
 noncomputable def polynomialEval (i : K →ₐ[k] K') (t : K') : K[X] →ₐ[k] K' :=
   { Polynomial.eval₂RingHom (i : K →+* K') t with
     commutes' := fun c => by
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass,
         Polynomial.coe_eval₂RingHom, Polynomial.algebraMap_apply, eval₂_C]
       exact i.commutes c }
 

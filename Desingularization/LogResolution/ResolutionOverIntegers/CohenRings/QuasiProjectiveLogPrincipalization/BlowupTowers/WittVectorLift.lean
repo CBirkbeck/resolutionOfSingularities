@@ -87,7 +87,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.toSupport_eq_mk {X : UntiltPoint Vp Λ K t} {x : K} (h : x ∈ X.R) : toSupport X x = ⟨x, h⟩ := Subtype.ext (coe_toR h)
 
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.seminorm_eq_untiltFieldNorm_eval (X : UntiltPoint Vp Λ K t) {x : K} (h : x ∈ X.R) : X.seminorm x = untiltFieldNorm Vp X.ξ (X.η (toSupport X x)) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos h, toSupport_eq_mk h]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left h, toSupport_eq_mk h]
 
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.eta_sum_mul (X : UntiltPoint Vp Λ K t) (T : Finset K) (a : K → K) (hT : ∀ t ∈ T, t ∈ X.R ∧ a t ∈ X.R) :
     X.η (toSupport X (∑ t ∈ T, a t * t)) = ∑ t ∈ T, X.η (toSupport X (a t)) * X.η (toSupport X t) := by

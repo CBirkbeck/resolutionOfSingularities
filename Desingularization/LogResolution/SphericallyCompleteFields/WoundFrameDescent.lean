@@ -95,9 +95,9 @@ theorem woundFrameDescentImmediate_of_characterSplits {p : ℕ} [Fact p.Prime] (
   have hhsUT : IsLowerUnitriangular hs := by
     refine ⟨fun a => ?_, fun a l hal => ?_⟩
     · show evalRingHom RM n (hsR a a) = 1
-      rw [hsRe, if_pos rfl, map_one]
+      rw [hsRe, ite_eq_left rfl, map_one]
     · show evalRingHom RM n (hsR a l) = 0
-      rw [hsRe, if_neg hal.ne, if_pos hal, map_zero]
+      rw [hsRe, ite_eq_right hal.ne, ite_eq_left hal, map_zero]
   have hhsK : ∀ a l, hs a l ∈ K1 := fun a l => by
     show evalRingHom RM n (hsR a l) ∈ K1
     rw [hsRe]

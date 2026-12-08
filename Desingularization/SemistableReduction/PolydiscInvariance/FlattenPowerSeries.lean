@@ -153,7 +153,7 @@ theorem inlAlgHom_apply (F : MvPowerSeries σ K) : inlAlgHom k σ σ' F = flatte
 theorem coeff_inlAlgHom (F : MvPowerSeries σ K) (e : σ →₀ ℕ) :
     coeff ((sumExponentsAddEquiv σ σ').symm (e, 0)) (inlAlgHom k σ σ' F) = coeff e F := by
   classical
-  rw [inlAlgHom_apply, coeff_flatten, AddEquiv.apply_symm_apply, coeff_C, if_pos rfl]
+  rw [inlAlgHom_apply, coeff_flatten, AddEquiv.apply_symm_apply, coeff_C, ite_eq_left rfl]
 
 theorem inlAlgHom_injective : Function.Injective (inlAlgHom k σ σ' : MvPowerSeries σ K →ₐ[k] MvPowerSeries (σ ⊕ σ') K) := by
   intro F G h

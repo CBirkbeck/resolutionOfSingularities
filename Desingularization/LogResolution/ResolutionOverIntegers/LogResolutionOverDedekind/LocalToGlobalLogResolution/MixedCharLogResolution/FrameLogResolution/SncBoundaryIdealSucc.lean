@@ -90,7 +90,7 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
   have hκ : ∀ O' ∈ T, C.boundaryEquation (κ O') ∈ nonUnitsIn O' := by
     intro O' h
     have he := hmon O' (hTi O' h).1 (hTi O' h).2
-    simp only [κ, dif_pos he]
+    simp only [κ, dite_eq_left he]
     exact he.choose_spec
   have hκj : ∀ O' ∈ T, κ O' ≠ j := by
     intro O' h e
@@ -181,9 +181,9 @@ theorem isSncAt_boundaryIdealWithDivisors_succ_of_isSncAt {X : PointSpace k K} (
         intro i _
         unfold dropCoordinate
         by_cases hij : i = j
-        · rw [if_pos hij]
+        · rw [ite_eq_left hij]
           exact mem_spanIn_singleton_iff.2 ⟨a' * c', hwR, by ring⟩
-        · rw [if_neg hij]
+        · rw [ite_eq_right hij]
           have h1 : (a' * c' * C.boundaryEquation j) ^ n ∈ spanIn R {C.boundaryEquation i} :=
             mem_spanIn_singleton_trans (prod_pow_mem_spanIn_singleton hxR b₀ (hb₀ i)) hn
           rw [mul_pow] at h1

@@ -40,14 +40,14 @@ theorem iUnion_tail_eq_restrictDivisors {m : ℕ} (D : Fin (m + 1) → Set (Suba
   constructor
   · rintro ⟨i, hi⟩
     refine ⟨i.succ, ?_⟩
-    unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [if_pos (by simp [Fin.succ_ne_zero])]; exact hi
+    unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [ite_eq_left (by simp [Fin.succ_ne_zero])]; exact hi
   · rintro ⟨i, hi⟩
     cases i using Fin.cases with
     | zero =>
-      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors at hi; rw [if_neg (by simp)] at hi
+      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors at hi; rw [ite_eq_right (by simp)] at hi
       exact absurd hi (Set.notMem_empty O)
     | succ j =>
-      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors at hi; rw [if_pos (by simp [Fin.succ_ne_zero])] at hi
+      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors at hi; rw [ite_eq_left (by simp [Fin.succ_ne_zero])] at hi
       exact ⟨j, hi⟩
 
 theorem allDivisorsIdeal_tail_eq_restrictDivisors {m : ℕ} (D : Fin (m + 1) → Set (Subalgebra k K)) :
@@ -124,9 +124,9 @@ theorem isLogBlowup_of_isLogBlowup_tail : LogBlowupOfTailDivisors.{u} p := by
     exact ⟨J, hJ, fun R hR => isMonomialIdealAt_of_subset (boundaryIdealWithDivisors_subset_tail π D R) (hmono R hR), hcos, rfl⟩
   · unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsLogBlowup Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsMonomialAt; rw [boundaryIdealWithDivisors_tail_eq_restrictDivisors]
   · have e : ∀ j : Fin m, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors D (Finset.univ.erase 0) j.succ = D j.succ := fun j => by
-      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [if_pos (by simp [Fin.succ_ne_zero])]
+      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [ite_eq_left (by simp [Fin.succ_ne_zero])]
     have e0 : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors D (Finset.univ.erase 0) 0 = ∅ := by
-      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [if_neg (by simp)]
+      unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.restrictDivisors; rw [ite_eq_right (by simp)]
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisorsPrincipal Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsSncWithDivisors
     rw [boundaryIdealWithDivisors_tail_eq_restrictDivisors]
     constructor

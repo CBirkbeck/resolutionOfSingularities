@@ -14,7 +14,7 @@ include p
 theorem exists_natCast_eq_of_mem_primeSubfield (c : primeSubfield k) : ∃ n : ℕ, (c : k) = n := by
   let _ : Algebra (ZMod p) k := ZMod.algebra k p
   have hc : (c : k) ∈ (algebraMap (ZMod p) k).fieldRange := by
-    rw [← Subfield.bot_eq_of_zMod_algebra (K := k) p]
+    rw [← Subfield.bot_eq_of_zmod_algebra (K := k) p]
     exact c.2
   obtain ⟨z, hz⟩ := hc
   refine ⟨z.val, ?_⟩

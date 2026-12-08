@@ -185,7 +185,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨fun a ha => ⟨hAP a ha, ?_⟩, hL, fun a s hs => ⟨hAP _ a.2, ?_⟩⟩
   · show (liftPoint Vp c j hC hL hD t hsc).seminorm a ≤ 1
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hAP _ ha)]
+    rw [dite_eq_left (hAP _ ha)]
     show (untiltFieldNorm Vp _ (liftSpecialization Vp c j ⟨_, Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.ExistsUntiltPointOfChartLift.le_localizationAt _ _ (⟨a, ha⟩ : c.A).2⟩) : ℝ) ≤ 1
     rw [liftSpecialization_mk, (hC _ hD).2.2.2.2.2.1]
     exact_mod_cast untiltRingNorm_le_one Vp c j hC hD _

@@ -94,7 +94,7 @@ theorem gaussNorm_C (f : K) : gaussNorm c w (MvPolynomial.C f : MvPolynomial ι 
     · subst h; rw [radiusPow_zero, mul_one]
     · rw [toFun_zero, zero_mul]; exact w.nonneg f
   · have := coeff_mul_radiusPow_le_gaussNorm c w (MvPolynomial.C f : MvPolynomial ι K) 0
-    rwa [MvPolynomial.coeff_C, if_pos rfl, radiusPow_zero, mul_one] at this
+    rwa [MvPolynomial.coeff_C, ite_eq_left rfl, radiusPow_zero, mul_one] at this
 
 theorem gaussNorm_one : gaussNorm c w (1 : MvPolynomial ι K) = 1 := by
   have := gaussNorm_C c w (1 : K) (ι := ι); rwa [map_one, w.one] at this
@@ -103,11 +103,11 @@ theorem gaussNorm_X (hc : ∀ a, 0 ≤ c a) (a : ι) : gaussNorm c w (MvPolynomi
   classical
   apply le_antisymm
   · refine (gaussNorm_le_iff c w _).2 ⟨hc a, fun d => ?_⟩
-    rw [MvPolynomial.coeff_X']; split_ifs with h
+    rw [MvPolynomial.coeff_X]; split_ifs with h
     · subst h; rw [radiusPow_single, w.one, pow_one, one_mul]
     · rw [toFun_zero, zero_mul]; exact hc a
   · have := coeff_mul_radiusPow_le_gaussNorm c w (MvPolynomial.X a : MvPolynomial ι K) (Finsupp.single a 1)
-    rw [MvPolynomial.coeff_X', if_pos rfl, w.one, one_mul, radiusPow_single, pow_one] at this; exact this
+    rw [MvPolynomial.coeff_X, ite_eq_left rfl, w.one, one_mul, radiusPow_single, pow_one] at this; exact this
 
 end
 

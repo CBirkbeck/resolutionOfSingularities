@@ -357,7 +357,7 @@ private lemma norm_eq_of_gaussNorm {P : Type u} [NormedField P] (K' : Subfield P
     ‖Y‖ = ‖a‖ := by
   have := h 2 fun i => if (i : ℕ) = 1 then 1 else 0
   rw [Fin.sum_univ_two] at this
-  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, if_false, if_true, OneMemClass.coe_one,
+  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, ite_false, ite_true, OneMemClass.coe_one,
     ZeroMemClass.coe_zero, zero_mul, one_mul, pow_one, zero_add] at this
   rw [this]
   have hbdd : BddAbove (Set.range fun i : Fin 2 =>
@@ -403,10 +403,10 @@ theorem triviallyNormedHasOrthonormalPBasis [CharP k p] : TriviallyNormedHasOrth
   have hGe : G.e ≤ j := by omega
   have hsK : ∀ i : Fin G.e, ((tK ⟨i, by omega⟩ : Y.T.K') : P) = η (G.s i : K) := by
     intro i
-    rw [hsI i, if_pos (by omega)]
+    rw [hsI i, ite_eq_left (by omega)]
     show η (t (Fin.castLE hj ⟨i, _⟩)) = η (extendByZero t i)
     unfold extendByZero
-    rw [dif_pos (by omega)]
+    rw [dite_eq_left (by omega)]
     rfl
   set S : Set Y.T.K' := {y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
     {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))} with hSdef

@@ -58,7 +58,7 @@ theorem nonempty_pushedPointData_sup_adjoinTuple [CompleteSpace Ω] [Desingulari
   have hσG : IsGaussTuple (normValuation Ω) K.val (fun i => ((X.ν₄ : K) : Ω) * τ i) (fun _ => ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊) := by
     have := isGaussTuple_mul hτG (fun _ => (X.ν₄ : K))
     simpa [mul_comm] using this
-  have hr0 : 0 < ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_pos (inv_pos.2 hru0) (nnnorm_pos.2 hν0)
+  have hr0 : 0 < ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_pos (inv_pos.2 hru0) (nnNorm_pos.2 hν0)
   have hr1 : ru⁻¹ * ‖((X.ν₄ : K) : Ω)‖₊ ≤ 1 := by
     have h1 := X.ν_le.2.2
     have hρ0 : 0 < X.ρ := zero_lt_one.trans X.ρ_gt

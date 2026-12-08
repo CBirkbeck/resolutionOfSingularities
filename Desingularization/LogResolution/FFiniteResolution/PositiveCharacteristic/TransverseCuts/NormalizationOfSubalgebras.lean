@@ -115,7 +115,7 @@ theorem isNormalSeparatedVariety_restrictSpace (hB : SubalgebraSpecProperties k)
   · rintro _ ⟨A, ⟨hA, hAξ⟩, rfl⟩
     exact (mem_spec_and_isAffineChart_normalization_map hV hN hρ hX hξX (hsc A hA) (hsX A hA) hAξ).2
   · ext R'
-    simp only [Set.mem_iUnion, Set.mem_image, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_image, Set.mem_ofPred_eq, exists_prop]
     constructor
     · intro h
       obtain ⟨R, hb, -⟩ := id h

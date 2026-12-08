@@ -89,7 +89,7 @@ lemma centerIdeal_isPrime : (centerIdeal C hres hv).IsPrime := by
     push_cast at h
     rw [η'.mul a (le_one_of_mem_adjoinVars C hres hv a a.2).1 b (le_one_of_mem_adjoinVars C hres hv b b.2).1] at h
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have ha1 : η'.v a = 1 := le_antisymm (le_one_of_mem_adjoinVars C hres hv a a.2).2 hc.1
     have hb1 : η'.v b = 1 := le_antisymm (le_one_of_mem_adjoinVars C hres hv b b.2).2 hc.2
     rw [ha1, hb1] at h; norm_num at h

@@ -27,7 +27,7 @@ theorem existsDescendedIdealNormPow_of_liftedIdealNormBounds (p : ℕ) [Fact p.P
   have hGb : ∀ P τ, yy.tiltData.T.Corresponds P τ → Gb τ = G P := by
     intro P τ h
     have hex : ∃ P, yy.tiltData.T.Corresponds P τ := ⟨P, h⟩
-    simp only [Gb, dif_pos hex]
+    simp only [Gb, dite_eq_left hex]
     obtain ⟨r, hr, hb⟩ := hCS O Vp red t KV F eqv V Tv r₀ om omD hstd yy _ P τ hex.choose_spec h
     exact (hBall _ _ r hr hb).symm
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hAA, -, hXA, hAAb, -, hXAb, -⟩ := yy.tiltData.clauses

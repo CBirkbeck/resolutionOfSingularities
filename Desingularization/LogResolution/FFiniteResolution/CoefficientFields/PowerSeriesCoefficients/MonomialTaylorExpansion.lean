@@ -480,7 +480,7 @@ theorem algebraicIndependent_of_hasPDegree_add (K : Subfield Ω) {s m : ℕ} (hK
       · intro h0
         have h1 := congrArg (Polynomial.coeff · 1) h0
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, mul_one,
-          Polynomial.coeff_C, if_neg one_ne_zero, sub_zero, Polynomial.coeff_zero] at h1
+          Polynomial.coeff_C, ite_eq_right one_ne_zero, sub_zero, Polynomial.coeff_zero] at h1
         apply hb0
         rw [← hbe]
         have : (b' : L) = 0 := congrArg Subtype.val h1

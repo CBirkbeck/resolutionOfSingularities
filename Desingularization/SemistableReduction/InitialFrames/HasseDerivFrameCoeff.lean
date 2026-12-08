@@ -81,7 +81,7 @@ lemma coeff_frameCoeffSeries {g : Desingularization.NonarchimedeanAnalysis.Polyd
     ((coeff I (frameCoeffSeries L g) : L.Kj) : E.Q) = L.ξ a := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendVars hj (frameCoeff hj g I)) := ha ▸ (L.O_eq a).1 a.2
   show ((frameCoeffSeries L g I : L.Kj) : E.Q) = _
-  rw [frameCoeffSeries, dif_pos hb]
+  rw [frameCoeffSeries, dite_eq_left hb]
   show L.ξ _ = L.ξ a
   congr 1; exact Subtype.ext ha.symm
 

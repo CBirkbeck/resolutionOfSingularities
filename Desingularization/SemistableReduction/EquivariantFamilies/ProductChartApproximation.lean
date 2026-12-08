@@ -19,7 +19,7 @@ theorem map_ne_zero_of_norm_eq_one_centerSubalgebra (B : Subalgebra k Ω) (φ : 
     exact zero_ne_one h1
   have hn1 : ‖h‖ = 1 := by
     have : ‖h‖₊ = 1 := h1
-    rw [← coe_nnnorm, this]
+    rw [← coe_nnNorm, this]
     rfl
   have hg1 : ‖g‖₊ = 1 := by
     have e : g = (f : Ω) * h := by rw [hfe, div_mul_cancel₀ _ h0]
@@ -28,7 +28,7 @@ theorem map_ne_zero_of_norm_eq_one_centerSubalgebra (B : Subalgebra k Ω) (φ : 
     simpa using this
   have g0 : g ≠ 0 := by
     intro e
-    rw [e, nnnorm_zero] at hg1
+    rw [e, nnNorm_zero] at hg1
     exact zero_ne_one hg1
   let fi : localizationAtCenterSubalgebra (normValuation Ω) B := ⟨h / g, h, hh, g, hg, hg1, rfl⟩
   have hm : f * fi = 1 := Subtype.ext (by

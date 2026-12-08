@@ -71,10 +71,10 @@ lemma mapPoint_artinSchreierSubst {p : ℕ} (a : Fin j) (π : P) {b : Fin j → 
   funext m
   by_cases h : m = a
   · subst h
-    simp only [mapPoint, artinSchreierSubst_self, if_true]
+    simp only [mapPoint, artinSchreierSubst_self, ite_true]
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_sub hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _) _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _)),
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_pow hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_mul hb (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X _), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
-  · simp only [mapPoint, artinSchreierSubst_of_ne p π h, if_neg h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
+  · simp only [mapPoint, artinSchreierSubst_of_ne p π h, ite_eq_right h, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X]
 
 end
 

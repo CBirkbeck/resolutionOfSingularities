@@ -57,7 +57,7 @@ lemma exists_prodTruncatedExp_eq_one_add (h : IsAdaptedNilpotentFiltration p L K
         obtain ⟨c, hc⟩ := h.ex kk x hx
         let t₀ : (Σ k, ι k) → B := fun i => if hi : i.1 = kk then c (hi ▸ i.2) else 0
         have ht₀ : ∀ i : (Σ k, ι k), (i.1 : ℕ) < kk → t₀ i = 0 := fun i hi => by
-          simp only [t₀]; rw [dif_neg (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
+          simp only [t₀]; rw [dite_eq_right (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
         have hneg : ∀ i : (Σ k, ι k), (i.1 : ℕ) < kk → (-t₀) i = 0 := fun i hi => by
           simp [ht₀ i hi]
         have ht₀k : ∀ j, t₀ ⟨kk, j⟩ = c j := fun j => by simp [t₀]

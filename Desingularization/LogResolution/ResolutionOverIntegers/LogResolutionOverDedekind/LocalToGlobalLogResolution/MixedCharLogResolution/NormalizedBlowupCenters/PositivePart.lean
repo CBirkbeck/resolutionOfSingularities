@@ -99,7 +99,7 @@ theorem exists_integral_equation_of_mem_positivePart {R : Subalgebra k K} {I : S
         split_ifs with h
         · subst h; exact hx
         · exact Submodule.zero_mem _
-      · dsimp only; rw [if_neg (by omega)]
+      · dsimp only; rw [ite_eq_right (by omega)]
       · simp
     · exact ⟨0, fun _ => 0, fun _ => Submodule.zero_mem _, fun _ _ => rfl, by simp⟩
     · rintro x y ⟨n1, g1, a1, b1, rfl⟩ ⟨n2, g2, a2, b2, rfl⟩
@@ -123,7 +123,7 @@ theorem exists_integral_equation_of_mem_positivePart {R : Subalgebra k K} {I : S
     refine Finset.sum_congr rfl fun i hi => ?_
     have hi' := Finset.mem_range.1 hi
     dsimp only
-    rw [if_neg (by omega), show n - i - 1 = n - 1 - i by omega]
+    rw [ite_eq_right (by omega), show n - i - 1 = n - 1 - i by omega]
     rw [show f ^ n = f ^ (n - i) * f ^ i by rw [← pow_add, Nat.sub_add_cancel hi'.le]]
     ring
 

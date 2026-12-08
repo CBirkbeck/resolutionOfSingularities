@@ -46,9 +46,9 @@ variable {L : IntermediateField k Ω}
 
 theorem nnnorm_add_add_mul_mul_le (c Y X : Ω) (hc : ‖c‖₊ ≤ 1) {ρ : ℝ≥0} (hρ : ρ < 1) (hX : ‖X‖₊ ≤ ρ) (hY : ‖Y‖₊ ≤ ρ) :
     ‖Y + X + c * Y * X‖₊ ≤ ρ := by
-  refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
-  · exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le hY hX)
-  · rw [nnnorm_mul, nnnorm_mul]
+  refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
+  · exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le hY hX)
+  · rw [nnNorm_mul, nnNorm_mul]
     calc ‖c‖₊ * ‖Y‖₊ * ‖X‖₊ ≤ 1 * ρ * ρ := by gcongr
       _ ≤ ρ := by rw [one_mul]; exact mul_le_of_le_one_right zero_le hρ.le
 
@@ -60,7 +60,7 @@ theorem nnnorm_lawTripleFamily_le (A : FormalFlow L) {f : L} (hf : (f : Ω) ∈ 
     ‖lawTripleFamily A f c X Y x‖₊ ≤ μ ^ x.1 * (μ ^ x.2.1 * μ ^ x.2.2) := by
   obtain ⟨n, e₁, e₂⟩ := x
   by_cases hn : n ≤ e₁ + e₂
-  · simp only [lawTripleFamily, nnnorm_mul, nnnorm_pow]
+  · simp only [lawTripleFamily, nnNorm_mul, nnNorm_pow]
     have h1 : ‖A.coeff n f‖₊ ≤ 1 := by simpa using coeffBounded_of_mem_localSubalgebra A hf n
     have h2 := nnnorm_groupLawCoeff_le_one hc n e₁ e₂
     calc ‖A.coeff n f‖₊ * (‖groupLawCoeff c n e₁ e₂‖₊ * ‖Y‖₊ ^ e₁ * ‖X‖₊ ^ e₂)

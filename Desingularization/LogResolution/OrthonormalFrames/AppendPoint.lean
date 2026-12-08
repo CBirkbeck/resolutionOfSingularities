@@ -128,7 +128,7 @@ lemma exists_supNorm_sub_lt_norm_evalTsum (honto : ∀ r : ℝ, 0 ≤ r → ∃ 
     rw [hQc]; split_ifs
     · rw [hna, div_le_one hw1]; exact hmax I
     · simp
-  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, if_pos hI1F, hna, div_self hw1.ne']
+  have hQI1 : ‖Q.coeff I1‖ = 1 := by rw [hQc, ite_eq_left hI1F, hna, div_self hw1.ne']
   obtain ⟨u, hu1, hQu⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Q hQ1 hQI1
   set x : σ → P := fun m => lam * u m with hx
   have hxr : ∀ m, ‖x m‖ ≤ r := fun m => by

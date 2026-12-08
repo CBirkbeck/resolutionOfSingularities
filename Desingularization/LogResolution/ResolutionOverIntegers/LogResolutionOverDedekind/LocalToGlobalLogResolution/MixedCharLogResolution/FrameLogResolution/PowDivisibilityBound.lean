@@ -39,7 +39,7 @@ theorem ne_zero_of_isPartOfRegularSystemOfParameters [IsRegularLocalRing T] {n :
   obtain ⟨k, t, ht⟩ := hw
   have hI := independentInCotangent_of_isRegularParameterSystem _ ht
   have hsum : ∑ i, (Pi.single (Fin.castAdd k a) 1 : Fin (n + k) → T) i * Fin.append w t i = 0 := by
-    simp only [Pi.single_apply, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [Pi.single_apply, ite_mul, zero_mul, one_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Fin.append_left, h0]
   have h1 := hI.2 _ (by rw [hsum]; exact Submodule.zero_mem _) (Fin.castAdd k a)
   simp only [Pi.single_eq_same] at h1

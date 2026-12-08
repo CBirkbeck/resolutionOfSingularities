@@ -73,7 +73,7 @@ lemma eval_zero_eq_constantCoeff (g : Desingularization.NonarchimedeanAnalysis.P
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq, tsum_eq_single 0]
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_zero]
   · intro I hI
-    obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by by_contra hc; push_neg at hc; exact hI (Finsupp.ext hc)
+    obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by by_contra hc; push Not at hc; exact hI (Finsupp.ext hc)
     simp only [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod, Pi.zero_apply]
     rw [Finset.prod_eq_zero (i := m) (Finsupp.mem_support_iff.2 hm) (by simp [zero_pow hm]), mul_zero]
 
@@ -95,7 +95,7 @@ lemma norm_eval_eq_norm_constantCoeff {g : Desingularization.NonarchimedeanAnaly
         rw [Nat.one_le_iff_ne_zero]; intro hd; exact hI ((Finsupp.degree_eq_zero_iff I).1 hd)
       have hm := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree h0 hr I
       have hcI : ‖coeff I (g - C (constantCoeff g))‖ ≤ ‖constantCoeff g‖ := by
-        rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hg.2 I
+        rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hg.2 I
       calc ‖coeff I (g - C (constantCoeff g))‖ * ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval y I‖ ≤ ‖constantCoeff g‖ * ρ ^ I.degree :=
             mul_le_mul hcI hm (norm_nonneg _) hc0.le
         _ ≤ ‖constantCoeff g‖ * ρ := mul_le_mul_of_nonneg_left (pow_le_of_le_one h0 h1.le (by omega)) hc0.le

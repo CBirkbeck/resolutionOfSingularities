@@ -35,7 +35,7 @@ theorem exists_untiltPoint_lies {Vp : PerfectCompleteValuation p O} {Λ kb : Typ
   have hle : ∀ x : (I.prod.tiltChart i).Rb, ∀ c, HasValue Vp ζ.1 (I.ib x) c →
       (tiltPointComap I.ib ζ.1).seminorm (x : I.tiltData.Kb) = (Vp.v c : ℝ) := by
     rintro x c ⟨h, hc⟩
-    rw [hv]; unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dif_pos h, hc, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
+    rw [hv]; unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dite_eq_left h, hc, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
   obtain ⟨hgR', hnu⟩ := not_isU_of_one_not_mem_pullback I.tiltData.T.Fb I.A.F I.ib I.prod.π_eq _ h7 hR'X hR'b
   have hlt := (hc.2 _ hgR').2.2 hnu
   rw [hOv.2] at hlt

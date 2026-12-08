@@ -93,7 +93,7 @@ theorem exists_point_of_isInUnitBall_localHenselization [CompleteSpace Ω] [IsAl
       (mem_closure_of_mem_localHenselization R₀ (by rw [← hS]; exact z.2)) hfz
   · have h : allGaussVars Z i ∈ S := by rw [← hz]; exact z.2
     show (if h : allGaussVars Z i ∈ S then πS ⟨_, h⟩ else allGaussVars Z i) = πS z
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact congrArg πS (Subtype.ext hz.symm)
 
 end

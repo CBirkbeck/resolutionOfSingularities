@@ -45,36 +45,36 @@ open Classical in
 noncomputable def liftSeminorm : LocalSeminorm Λ D.Hp.K where
   R := liftSupport w' hov
   v x := if h : x ∈ P.ξ ∧ x ∈ liftSupport w' hov then w'.v (P.fiberResidueMap ⟨x, h.1⟩) else 0
-  junk x hx := dif_neg (fun h => hx h.2)
+  junk x hx := dite_eq_right (fun h => hx h.2)
   nonneg x := by split_ifs; exacts [w'.nonneg _, le_rfl]
   one := by
-    rw [dif_pos ⟨one_mem _, one_mem _⟩]
+    rw [dite_eq_left ⟨one_mem _, one_mem _⟩]
     have : (⟨1, one_mem _⟩ : P.ξ) = 1 := rfl
     rw [this, map_one, w'.one]
   mul x hx y hy := by
     have hxξ := liftedRing_le_fiberPoint P hov hx
     have hyξ := liftedRing_le_fiberPoint P hov hy
-    rw [dif_pos ⟨mul_mem hxξ hyξ, mul_mem hx hy⟩, dif_pos ⟨hxξ, hx⟩, dif_pos ⟨hyξ, hy⟩]
+    rw [dite_eq_left ⟨mul_mem hxξ hyξ, mul_mem hx hy⟩, dite_eq_left ⟨hxξ, hx⟩, dite_eq_left ⟨hyξ, hy⟩]
     have : (⟨x * y, mul_mem hxξ hyξ⟩ : P.ξ) = ⟨x, hxξ⟩ * ⟨y, hyξ⟩ := rfl
     rw [this, map_mul]
     exact w'.mul _ (fiberResidueMap_mem_point P hov hres hTu hxξ hx) _ (fiberResidueMap_mem_point P hov hres hTu hyξ hy)
   add x hx y hy := by
     have hxξ := liftedRing_le_fiberPoint P hov hx
     have hyξ := liftedRing_le_fiberPoint P hov hy
-    rw [dif_pos ⟨add_mem hxξ hyξ, add_mem hx hy⟩, dif_pos ⟨hxξ, hx⟩, dif_pos ⟨hyξ, hy⟩]
+    rw [dite_eq_left ⟨add_mem hxξ hyξ, add_mem hx hy⟩, dite_eq_left ⟨hxξ, hx⟩, dite_eq_left ⟨hyξ, hy⟩]
     have : (⟨x + y, add_mem hxξ hyξ⟩ : P.ξ) = ⟨x, hxξ⟩ + ⟨y, hyξ⟩ := rfl
     rw [this, map_add]
     exact w'.add _ (fiberResidueMap_mem_point P hov hres hTu hxξ hx) _ (fiberResidueMap_mem_point P hov hres hTu hyξ hy)
   triv c := by
     have h1 : algebraMap Λ D.Hp.K c ∈ P.ξ := Subalgebra.algebraMap_mem _ c
     have h2 : algebraMap Λ D.Hp.K c ∈ liftSupport w' hov := Subalgebra.algebraMap_mem _ c
-    rw [dif_pos ⟨h1, h2⟩]
+    rw [dite_eq_left ⟨h1, h2⟩]
     have : (⟨algebraMap Λ D.Hp.K c, h1⟩ : P.ξ) = algebraMap Λ P.ξ c := rfl
     rw [this, AlgHom.commutes]
     exact w'.triv c
   supp x hx := by
     have hxξ := liftedRing_le_fiberPoint P hov hx
-    rw [dif_pos ⟨hxξ, hx⟩, w'.supp _ (fiberResidueMap_mem_point P hov hres hTu hxξ hx),
+    rw [dite_eq_left ⟨hxξ, hx⟩, w'.supp _ (fiberResidueMap_mem_point P hov hres hTu hxξ hx),
       isUnitIn_liftedRing_iff P hov hres hTu hxξ hx]
 
 lemma liftedSeminorm_point : (liftSeminorm P hov hres hTu).R = liftSupport w' hov := rfl

@@ -25,7 +25,7 @@ theorem evalAtSolution_eq_eval₂ (P : ImplicitPresentation κ I) (w : MvPolynom
   classical
   have h : ∃ y, P.IsSolutionAt π y := ⟨y, hy⟩
   unfold evalAtSolution
-  rw [dif_pos h, (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ).unique h.choose_spec hy]
+  rw [dite_eq_left h, (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ).unique h.choose_spec hy]
 
 theorem isPresentedFunctionWithResidue_evalAtSolution (P : ImplicitPresentation κ I) (w : MvPolynomial (Fin P.m ⊕ Fin P.r) A) :
     IsPresentedFunctionWithResidue κ I (evalAtSolution (F := F) P w) (aeval (Sum.elim P.y₀ fun l => algebraMap κ A (P.φ l 0)) w) :=
@@ -282,10 +282,10 @@ variable {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] {κ₀ : Subfield
 theorem exists_uniform_bound_lt_one {n : ℕ} (z : Fin n → Ω) (hz : ∀ i, ‖z i‖ < 1) : ∃ ρ : ℝ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ i, ‖z i‖ ≤ ρ := by
   refine ⟨((Finset.univ.sup fun i => ‖z i‖₊ : ℝ≥0) : ℝ), NNReal.coe_nonneg _, ?_, fun i => ?_⟩
   · have : (Finset.univ.sup fun i => ‖z i‖₊) < 1 :=
-      (Finset.sup_lt_iff (by simp)).2 fun i _ => by have := hz i; rw [← coe_nnnorm] at this; exact_mod_cast this
+      (Finset.sup_lt_iff (by simp)).2 fun i _ => by have := hz i; rw [← coe_nnNorm] at this; exact_mod_cast this
     exact_mod_cast this
   · have : ‖z i‖₊ ≤ Finset.univ.sup fun i => ‖z i‖₊ := Finset.le_sup (f := fun i => ‖z i‖₊) (Finset.mem_univ i)
-    rw [← coe_nnnorm]; exact_mod_cast this
+    rw [← coe_nnNorm]; exact_mod_cast this
 
 variable (h : IsPresentationLift P w J ψ lift θ) [CompleteSpace Ω] {E F' : Type u} [NormedField E] [NormedField F']
   [IsUltrametricDist F'] [CompleteSpace F'] (e : E →+* Ω) (he : ∀ x, ‖e x‖ = ‖x‖) (ψE : A →+* E)

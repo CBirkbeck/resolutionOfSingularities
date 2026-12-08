@@ -21,7 +21,7 @@ lemma coeff_liftCoeffs {F : IteratedPowerSeries j P} {I : Fin j →₀ ℕ} (h :
     coeff I (liftCoeffs O F) = ⟨coeff I F, h⟩ := by
   classical
   show (if h : coeff I F ∈ O then (⟨coeff I F, h⟩ : O) else 0) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 lemma map_subringValHom_liftCoeffs {F : IteratedPowerSeries j P} (h : CoeffsMemSubring O F) : map (subringValHom O) (liftCoeffs O F) = F := by
   ext I : 1

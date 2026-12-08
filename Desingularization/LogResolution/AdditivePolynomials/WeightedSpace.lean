@@ -146,7 +146,7 @@ lemma MemWeightedSpace.const {R ε : ℝ} (c : E) : MemWeightedSpace R ε (MvPow
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_C]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
 lemma MemWeightedSpace.one {R ε : ℝ} : MemWeightedSpace R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedSpace.const (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
@@ -155,7 +155,7 @@ lemma MemWeightedSpace.monomial_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeigh
   classical
   refine MemWeightedSpace.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_X]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_X]; exact ite_eq_right h)
 
 lemma MemWeightedSpace.sum {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries (Fin m ⊕ Fin M1) E) (h : ∀ i ∈ s, MemWeightedSpace R ε (f i)) : MemWeightedSpace R ε (∑ i ∈ s, f i) := by
@@ -178,7 +178,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
 lemma inlExponent_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlExponent (M1 := M1) J (Sum.inl l) = J l :=
   Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlExponent_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlExponent (M1 := M1) J (Sum.inr r) = 0 :=
-  Finsupp.mapDomain_notin_range _ _ (by simp)
+  Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl
 lemma restrictX_inlExponent (J : Fin m →₀ ℕ) : restrictX (inlExponent (M1 := M1) J) = J := by
   ext l; rw [restrictX_apply, inlExponent_apply_inl]
@@ -215,7 +215,7 @@ lemma setYZero_one : setYZero (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) = 1 := by
   by_cases hJ : J = 0
   · subst hJ; simp [inlExponent]
   · have : inlExponent (M1 := M1) J ≠ 0 := fun h => hJ (inlExponent_injective (h.trans (by simp [inlExponent])))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -223,9 +223,9 @@ lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin 
   rw [coeff_setYZero, MvPowerSeries.coeff_X, MvPowerSeries.coeff_X]
   have hs : inlExponent (M1 := M1) (Finsupp.single l 1) = Finsupp.single (Sum.inl l) 1 := Finsupp.mapDomain_single
   by_cases hJ : J = Finsupp.single l 1
-  · subst hJ; rw [if_pos hs, if_pos rfl]
+  · subst hJ; rw [ite_eq_left hs, ite_eq_left rfl]
   · have : inlExponent (M1 := M1) J ≠ Finsupp.single (Sum.inl l) 1 := fun h => hJ (inlExponent_injective (h.trans hs.symm))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma setYZero_mul (f g : MvPowerSeries (Fin m ⊕ Fin M1) E) : setYZero (f * g) = setYZero f * setYZero g := by
   classical
@@ -278,7 +278,7 @@ lemma isRestricted_one {σ : Type} : Desingularization.NonarchimedeanAnalysis.Is
   refine (Set.finite_singleton 0).subset fun J hJ => ?_
   have hJ' : δ ≤ ‖coeff J (1 : MvPowerSeries σ E)‖ := hJ
   by_contra h
-  rw [MvPowerSeries.coeff_one, if_neg (by simpa using h), norm_zero] at hJ'
+  rw [MvPowerSeries.coeff_one, ite_eq_right (by simpa using h), norm_zero] at hJ'
   linarith
 
 end

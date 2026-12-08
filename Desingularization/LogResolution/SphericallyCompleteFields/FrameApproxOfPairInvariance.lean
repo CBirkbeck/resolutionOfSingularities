@@ -62,7 +62,7 @@ lemma exists_norm_rows_le_succ_of_approxOfEmbeddingPairInvariant (hPairInvarianc
   have hcB : ∀ a, B a a ≠ 0 := fun a => by rw [hdB]; exact (hMd a).2
   obtain ⟨hl, hdiag, hbd⟩ := addRowCombination_isLowerTriangular_and_norm_le (A := M) (B := B) hMl hBl hcB (fun a => (hdB a).symm) T y'
     (fun l hl => by simp [hy', not_lt.2 hl]) (one_le_pow₀ hδ.le) (one_le_pow₀ hδ.le) hG
-    (fun l hl => by simp only [hy', if_pos hl]; exact hy l)
+    (fun l hl => by simp only [hy', ite_eq_left hl]; exact hy l)
   refine ⟨addRowCombination T y' B, hl, ?_, fun a => by rw [hdiag, hdB], ?_⟩
   · refine mul_apply_mem_of_forall_mem K (fun a l => ?_) hBK
     rw [Matrix.add_apply, Matrix.one_apply, Matrix.of_apply]

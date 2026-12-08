@@ -84,7 +84,7 @@ lemma choose_pow_mul_eq_cast (p : ℕ) [Fact p.Prime] [CharP k p] (j m' : ℕ) :
   have h2 : (X + 1 : k[X]) ^ (p ^ j * m') = expand k (p ^ j) ((X + 1) ^ m') := by
     rw [pow_mul, add_pow_char_pow, one_pow, map_pow]
     simp
-  rw [← h1, h2, coeff_expand hq, if_pos dvd_rfl, Nat.div_self hq, coeff_X_add_one_pow,
+  rw [← h1, h2, coeff_expand hq, ite_eq_left dvd_rfl, Nat.div_self hq, coeff_X_add_one_pow,
     Nat.choose_one_right]
 
 lemma infDist_le (E : IntermediateField k Ω) (T c : Ω) (hc : c ∈ E) : LocalMonomialization.infDist w T E ≤ w (T - c) := by

@@ -23,7 +23,7 @@ lemma cast_choose_add_prime_pow_mul (N J K L : ℕ) (hL : L < p ^ N) :
     have hb : b ≠ 0 := by
       rintro rfl; apply hne; simp only at hab; rw [← hab, add_zero]
     have hbL : b < p ^ N := by simp only at hab; omega
-    rw [if_neg (fun hd => hb (Nat.eq_zero_of_dvd_of_lt hd hbL)), mul_zero]
+    rw [ite_eq_right (fun hd => hb (Nat.eq_zero_of_dvd_of_lt hd hbL)), mul_zero]
   · intro h; exact absurd (Finset.HasAntidiagonal.mem_antidiagonal.2 (by simp)) h
 
 end

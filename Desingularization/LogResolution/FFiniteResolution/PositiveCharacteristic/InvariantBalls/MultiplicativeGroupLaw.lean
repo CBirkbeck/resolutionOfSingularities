@@ -36,7 +36,7 @@ lemma coeff_one_add_multiplicativeGroupLaw (d : (Fin 1 ⊕ Fin 1) →₀ ℕ) :
       (if d (Sum.inl 0) = 0 ∨ d (Sum.inl 0) = 1 then 1 else 0) * (if d (Sum.inr 0) = 0 ∨ d (Sum.inr 0) = 1 then 1 else 0) := by
   rw [map_one, one_mul, X_mul_X_eq_monomial, map_add, map_add, map_add, coeff_one, coeff_X, coeff_X, coeff_monomial]
   simp only [finsupp_sum_fin_one_eq_iff, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply, Finsupp.add_apply, Finsupp.coe_add,
-    Pi.add_apply, reduceCtorEq, if_true, if_false, Sum.inl.injEq, Sum.inr.injEq]
+    Pi.add_apply, reduceCtorEq, ite_true, ite_false, Sum.inl.injEq, Sum.inr.injEq]
   generalize d (Sum.inl 0) = a
   generalize d (Sum.inr 0) = b
   by_cases ha0 : a = 0 <;> by_cases ha1 : a = 1 <;> by_cases hb0 : b = 0 <;> by_cases hb1 : b = 1 <;>
@@ -52,12 +52,12 @@ lemma compExpansion_eq_C (τ₁ : PowerSeriesHom k K (Fin 1)) (τ₂ : K → MvP
   show coeff (sumFinsuppEquiv d).1 (τ₁ (coeff (sumFinsuppEquiv d).2 (τ₂ y))) = coeff d (C y)
   rw [h₂, coeff_C, coeff_C]
   by_cases h2 : (sumFinsuppEquiv d).2 = 0
-  · rw [if_pos h2, h₁, coeff_C]
+  · rw [ite_eq_left h2, h₁, coeff_C]
     congr 1
     simp only [finsupp_fin_one_eq_iff, finsupp_sum_fin_one_eq_iff, Finsupp.fst_sumFinsuppEquivProdFinsupp, Finsupp.snd_sumFinsuppEquivProdFinsupp,
       Finsupp.coe_zero, Pi.zero_apply] at h2 ⊢
     simp [h2]
-  · rw [if_neg h2, map_zero, map_zero, if_neg]
+  · rw [ite_eq_right h2, map_zero, map_zero, ite_eq_right]
     rintro rfl; exact h2 (by simp [sumFinsuppEquiv])
 
 lemma compExpansion_eq_C_mul_multiplicativeGroupLaw (τ₁ : PowerSeriesHom k K (Fin 1)) (τ₂ : K → MvPowerSeries (Fin 1) K) (y : K) (h₁ : τ₁ y = C y * (1 + X 0))
@@ -76,8 +76,8 @@ lemma compExpansion_eq_C_mul_multiplicativeGroupLaw (τ₁ : PowerSeriesHom k K 
   have hs2 : (sumFinsuppEquiv d).2 0 = d (Sum.inr 0) := Finsupp.snd_sumFinsuppEquivProdFinsupp d 0
   rw [h₂, coeff_C_mul, coeff_C_mul, coeff_one_add_multiplicativeGroupLaw, cx, hs2]
   by_cases H : d (Sum.inr 0) = 0 ∨ d (Sum.inr 0) = 1
-  · rw [if_pos H, mul_one, mul_one, h₁, coeff_C_mul, cx, hs1]
-  · rw [if_neg H, mul_zero, mul_zero, map_zero, map_zero, mul_zero]
+  · rw [ite_eq_left H, mul_one, mul_one, h₁, coeff_C_mul, cx, hs1]
+  · rw [ite_eq_right H, mul_zero, mul_zero, map_zero, map_zero, mul_zero]
 
 lemma isGroupLaw_basisTorusPres (hA : PowerSeriesMapProperties k) (hB : PowerSeriesHomExtensionLaws k) {j : ℕ} (G : TorusGrading k K j) (a : Fin (weightRank G)) : (basisTorusPres G hB a).IsGroupLaw := by
   intro f
@@ -99,10 +99,10 @@ lemma isGroupLaw_basisTorusPres (hA : PowerSeriesMapProperties k) (hB : PowerSer
     · rw [hτ2, LocalRingAtCenter.compSubst_apply]
       by_cases hba : b = a
       · subst hba
-        have h1 : basisTorus G hB b (basisCharacter G b) = C (basisCharacter G b) * (1 + X 0) := by rw [basisTorus_basisCharacter, if_pos rfl]
+        have h1 : basisTorus G hB b (basisCharacter G b) = C (basisCharacter G b) * (1 + X 0) := by rw [basisTorus_basisCharacter, ite_eq_left rfl]
         rw [compExpansion_eq_C_mul_multiplicativeGroupLaw _ _ _ h1 h1, h1, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one gg hgg]
         simp [gg, basisTorusPres]
-      · have h1 : basisTorus G hB a (basisCharacter G b) = C (basisCharacter G b) := by rw [basisTorus_basisCharacter, if_neg hba]
+      · have h1 : basisTorus G hB a (basisCharacter G b) = C (basisCharacter G b) := by rw [basisTorus_basisCharacter, ite_eq_right hba]
         rw [compExpansion_eq_C _ _ _ h1 h1, h1, subst_C])
   rw [← hτ2, this, LocalRingAtCenter.compSubst_apply]
 end

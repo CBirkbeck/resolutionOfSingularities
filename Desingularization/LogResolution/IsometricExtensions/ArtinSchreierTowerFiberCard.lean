@@ -66,7 +66,7 @@ lemma exists_isArtinSchreierTower_ncard_fiber_lt [CharP k p] [Fact p.Prime] (G :
     rw [hgβ m, evalTsum_subst hw ha'D (hgb m), hpt, constantCoeff_subst hw (hgb m)]
     exact hb.2 m
   have hex : ∃ δ ∈ Δ, δ ≠ fun m => X m := by
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     exact hne (Set.eq_singleton_iff_unique_mem.2 ⟨hone, hc⟩)
   obtain ⟨δ, hδ, hδne⟩ := hex
   obtain ⟨hδA, -, hδβ⟩ := (hiff δ).1 hδ

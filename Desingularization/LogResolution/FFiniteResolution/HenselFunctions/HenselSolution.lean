@@ -206,7 +206,7 @@ lemma exists_eq_single_of_sum_le_one {n : ℕ} (d : Fin n →₀ ℕ) (h0 : d �
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp; omega
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]; have := hle j hj; omega
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]; have := hle j hj; omega
 
 lemma norm_prod_pow_sub_sub_linear_le {R D : ℝ} (hR : 0 < R) (hR1 : R ≤ 1) (hD : 0 ≤ D) {n : ℕ} (x x' : Fin n → F)
     (hx : ∀ i, ‖x i‖ ≤ R) (hx' : ∀ i, ‖x' i‖ ≤ R) (hd : ∀ i, ‖x i - x' i‖ ≤ D) (d : Fin n →₀ ℕ) :
@@ -221,7 +221,7 @@ lemma norm_prod_pow_sub_sub_linear_le {R D : ℝ} (hR : 0 < R) (hR1 : R ≤ 1) (
       simp [Finsupp.single_left_inj one_ne_zero]
     rw [e1, e1, e2, sub_self, norm_zero]; positivity
   · have e2 : (∑ j, if d = Finsupp.single j 1 then x j - x' j else 0) = 0 :=
-      Finset.sum_eq_zero fun j _ => if_neg fun h => hs ⟨j, h⟩
+      Finset.sum_eq_zero fun j _ => ite_eq_right fun h => hs ⟨j, h⟩
     rw [e2, sub_zero]
     by_cases h0 : d = 0
     · subst h0; simp; positivity
@@ -256,7 +256,7 @@ lemma isGoodOnBall_tsum_monomial [CompleteSpace F] (hR0 : 0 < R) (hR1 : R < 1) {
     refine TaylorHom.norm_tsum_le_of_forall_le _ R hR0.le fun d => ?_
     by_cases h0 : d = 0
     · subst h0; simpa using hR0.le
-    · rw [if_neg h0, sub_zero]
+    · rw [ite_eq_right h0, sub_zero]
       refine (hb w hw d).trans (pow_le_of_le_one hR0.le hR1.le ?_)
       intro hz
       exact h0 (Finsupp.ext fun i => by

@@ -81,7 +81,7 @@ theorem residueTrdeg_add_one_le_fieldRange [CompleteSpace Ω] [Desingularization
     have hres3 : ∀ Q : MvPolynomial (Fin s) κg, Q ≠ 0 → ‖aeval W Q‖ = 1 := fun Q hQ => by
       have := hWi Q hQ
       have h2 : ‖aeval W Q‖₊ = 1 := this
-      rw [← coe_nnnorm, h2]; simp
+      rw [← coe_nnNorm, h2]; simp
     have hGc : ∀ j, G.coeff j = aeval W (F.coeff j) := fun j => by simp [G, Polynomial.coeff_map]
     have hGK : ∀ j, G.coeff j ∈ K := fun j => by
       rw [hGc]; exact (mem_adjoinOverGround_iff hK.1 _).1 (aeval_mem_of_forall_mem (K := adjoinOverGround κg K) (fun l => (mem_adjoinOverGround_iff hK.1 _).2 (hWK l)) _)

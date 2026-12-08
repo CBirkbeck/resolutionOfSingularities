@@ -39,10 +39,10 @@ variable (s : BlowupData X) (t : BlowupData (s.obj s.length))
 def concatObj (i : ℕ) : Scheme.{u} :=
   if i ≤ s.length then s.obj i else t.obj (i - s.length)
 
-theorem concatObj_le {i : ℕ} (h : i ≤ s.length) : concatObj s t i = s.obj i := if_pos h
+theorem concatObj_le {i : ℕ} (h : i ≤ s.length) : concatObj s t i = s.obj i := ite_eq_left h
 
 theorem concatObj_gt {i : ℕ} (h : s.length < i) :
-    concatObj s t i = t.obj (i - s.length) := if_neg (not_le.2 h)
+    concatObj s t i = t.obj (i - s.length) := ite_eq_right (not_le.2 h)
 
 theorem concatObj_zero : concatObj s t 0 = s.obj 0 := concatObj_le s t (Nat.zero_le _)
 
@@ -85,9 +85,9 @@ theorem concatMap_isBlowup (i : ℕ) (hi : i < s.length + t.length) :
   rcases lt_trichotomy i s.length with h | h | h
   · have hmap : concatMap s t i =
         eqToHom (concatObj_succ_of_lt s t h) ≫ s.map i ≫
-          eqToHom (concatObj_le s t (le_of_lt h)).symm := dif_pos h
+          eqToHom (concatObj_le s t (le_of_lt h)).symm := dite_eq_left h
     have hcen : concatCenter s t i =
-        (s.center i).comap (eqToHom (concatObj_le s t (le_of_lt h))) := dif_pos h
+        (s.center i).comap (eqToHom (concatObj_le s t (le_of_lt h))) := dite_eq_left h
     rw [hmap, hcen]
     exact IsBlowup.of_eq (s.isBlowup i h) (concatObj_succ_of_lt s t h).symm
       (concatObj_le s t (le_of_lt h)).symm
@@ -97,11 +97,11 @@ theorem concatMap_isBlowup (i : ℕ) (hi : i < s.length + t.length) :
         eqToHom (concatObj_junction_succ s t (rfl : s.length = s.length)) ≫ t.map 0 ≫
           t.isoZero.hom ≫
             eqToHom (concatObj_junction s t (rfl : s.length = s.length)).symm :=
-      (dif_neg (lt_irrefl s.length)).trans (dif_neg (lt_irrefl s.length))
+      (dite_eq_right (lt_irrefl s.length)).trans (dite_eq_right (lt_irrefl s.length))
     have hcen : concatCenter s t s.length =
         ((t.center 0).comap t.isoZero.inv).comap
           (eqToHom (concatObj_junction s t (rfl : s.length = s.length))) :=
-      (dif_neg (lt_irrefl s.length)).trans (dif_neg (lt_irrefl s.length))
+      (dite_eq_right (lt_irrefl s.length)).trans (dite_eq_right (lt_irrefl s.length))
     rw [hmap, hcen, ← Category.assoc (t.map 0) t.isoZero.hom]
     exact IsBlowup.of_eq (Desingularization.Blowup.IsBlowupAlongIdealSheaf.comp_iso_hom (t.isBlowup 0 ht) t.isoZero)
       (concatObj_junction_succ s t (rfl : s.length = s.length)).symm
@@ -110,10 +110,10 @@ theorem concatMap_isBlowup (i : ℕ) (hi : i < s.length + t.length) :
     have hmap : concatMap s t i =
         eqToHom (concatObj_succ_of_gt s t h) ≫ t.map (i - s.length) ≫
           eqToHom (concatObj_gt s t h).symm :=
-      (dif_neg (not_lt.2 (le_of_lt h))).trans (dif_pos h)
+      (dite_eq_right (not_lt.2 (le_of_lt h))).trans (dite_eq_left h)
     have hcen : concatCenter s t i =
         (t.center (i - s.length)).comap (eqToHom (concatObj_gt s t h)) :=
-      (dif_neg (not_lt.2 (le_of_lt h))).trans (dif_pos h)
+      (dite_eq_right (not_lt.2 (le_of_lt h))).trans (dite_eq_left h)
     rw [hmap, hcen]
     exact IsBlowup.of_eq (t.isBlowup (i - s.length) hlt)
       (concatObj_succ_of_gt s t h).symm (concatObj_gt s t h).symm
@@ -162,34 +162,34 @@ theorem concat_map_lt {i : ℕ} (h : i < s.length) :
     (s.concat t).map i =
       eqToHom (concat_obj_succ_of_lt s t h) ≫ s.map i ≫
         eqToHom (concat_obj_le s t (le_of_lt h)).symm := by
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem concat_map_gt {i : ℕ} (h : s.length < i) :
     (s.concat t).map i =
       eqToHom (concat_obj_succ_of_gt s t h) ≫ t.map (i - s.length) ≫
         eqToHom (concat_obj_gt s t h).symm := by
-  exact (dif_neg (not_lt.2 (le_of_lt h))).trans (dif_pos h)
+  exact (dite_eq_right (not_lt.2 (le_of_lt h))).trans (dite_eq_left h)
 
 theorem concat_map_junction :
     (s.concat t).map s.length =
       eqToHom (concat_obj_succ_junction s t) ≫ t.map 0 ≫ t.isoZero.hom ≫
         eqToHom (concat_obj_le s t (le_refl s.length)).symm := by
-  exact (dif_neg (lt_irrefl s.length)).trans (dif_neg (lt_irrefl s.length))
+  exact (dite_eq_right (lt_irrefl s.length)).trans (dite_eq_right (lt_irrefl s.length))
 
 theorem concat_center_lt {i : ℕ} (h : i < s.length) :
     (s.concat t).center i = (s.center i).comap (eqToHom (concat_obj_le s t (le_of_lt h))) := by
-  exact dif_pos h
+  exact dite_eq_left h
 
 theorem concat_center_gt {i : ℕ} (h : s.length < i) :
     (s.concat t).center i =
       (t.center (i - s.length)).comap (eqToHom (concat_obj_gt s t h)) := by
-  exact (dif_neg (not_lt.2 (le_of_lt h))).trans (dif_pos h)
+  exact (dite_eq_right (not_lt.2 (le_of_lt h))).trans (dite_eq_left h)
 
 theorem concat_center_junction :
     (s.concat t).center s.length =
       ((t.center 0).comap t.isoZero.inv).comap
         (eqToHom (concat_obj_le s t (le_refl s.length))) := by
-  exact (dif_neg (lt_irrefl s.length)).trans (dif_neg (lt_irrefl s.length))
+  exact (dite_eq_right (lt_irrefl s.length)).trans (dite_eq_right (lt_irrefl s.length))
 
 theorem concat_proj_le {i : ℕ} (h : i ≤ s.length) :
     proj (s.concat t) i = eqToHom (concat_obj_le s t h) ≫ proj s i := by
@@ -375,13 +375,13 @@ def concatProj (i : ℕ) : (s.concatData t).obj i ⟶ X :=
 
 theorem concatProj_le {i : ℕ} (h : i ≤ s.toBlowupData.length) :
     s.concatProj t i = eqToHom (concatData_obj_le s t h) ≫ s.proj i :=
-  dif_pos h
+  dite_eq_left h
 
 theorem concatProj_gt {i : ℕ} (h : s.toBlowupData.length < i) :
     s.concatProj t i =
       eqToHom (concatData_obj_gt s t h) ≫ t.proj (i - s.toBlowupData.length) ≫
         s.proj s.toBlowupData.length :=
-  dif_neg (not_le.2 h)
+  dite_eq_right (not_le.2 h)
 
 def concatIdeal (i : ℕ) : ((s.concatData t).obj i).IdealSheafData :=
   if h : i ≤ s.toBlowupData.length then
@@ -391,12 +391,12 @@ def concatIdeal (i : ℕ) : ((s.concatData t).obj i).IdealSheafData :=
 
 theorem concatIdeal_le {i : ℕ} (h : i ≤ s.toBlowupData.length) :
     s.concatIdeal t i = (s.ideal i).comap (eqToHom (concatData_obj_le s t h)) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem concatIdeal_gt {i : ℕ} (h : s.toBlowupData.length < i) :
     s.concatIdeal t i =
       (t.ideal (i - s.toBlowupData.length)).comap (eqToHom (concatData_obj_gt s t h)) :=
-  dif_neg (not_le.2 h)
+  dite_eq_right (not_le.2 h)
 
 private theorem comap_eqToHom_congr {A : Scheme.{u}} (F : ℕ → Scheme.{u})
     (G : ∀ n : ℕ, (F n).IdealSheafData) {i j : ℕ} (hij : i = j)
@@ -424,13 +424,13 @@ def concatBoundary (i : ℕ) : List ((s.concatData t).obj i).IdealSheafData :=
 theorem concatBoundary_le {i : ℕ} (h : i ≤ s.toBlowupData.length) :
     s.concatBoundary t i =
       (s.boundary i).map (fun D => D.comap (eqToHom (concatData_obj_le s t h))) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem concatBoundary_gt {i : ℕ} (h : s.toBlowupData.length < i) :
     s.concatBoundary t i =
       (t.boundary (i - s.toBlowupData.length)).map
         (fun D => D.comap (eqToHom (concatData_obj_gt s t h))) :=
-  dif_neg (not_le.2 h)
+  dite_eq_right (not_le.2 h)
 
 private theorem map_comap_eqToHom_congr {A : Scheme.{u}}
     {F : ℕ → Scheme.{u}} (B : ∀ n : ℕ, List (F n).IdealSheafData) (i j : ℕ) (hij : i = j)

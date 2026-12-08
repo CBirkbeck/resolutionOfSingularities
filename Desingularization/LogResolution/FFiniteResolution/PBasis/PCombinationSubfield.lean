@@ -32,7 +32,7 @@ theorem relfinrank_closure_insert_eq_of_notMem (A : Subfield K) (hA : frobeniusF
   have ha : algebraMap A K a = x ^ p := rfl
   have haev : aeval x (X ^ p - C a : A[X]) = 0 := by simp [ha]
   have hirr : Irreducible (X ^ p - C a : A[X]) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hx
     have h1 : (b : K) ^ p = x ^ p := by

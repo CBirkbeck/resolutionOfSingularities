@@ -45,7 +45,7 @@ noncomputable def twist (x : K) : UntiltField Vp P.ξ :=
 
 theorem twist_sumMap (a : Π₀ l, homogeneousPiece G P l) : twist G P χ (sumMap G P a) = twistDirectSum G P χ a := by
   have h := sumMap_mem_gradedSupport G P a
-  rw [twist, dif_pos h]
+  rw [twist, dite_eq_left h]
   congr 1
   exact sumMap_injective G P (Classical.choose_spec (exists_sumMap_eq G P h))
 

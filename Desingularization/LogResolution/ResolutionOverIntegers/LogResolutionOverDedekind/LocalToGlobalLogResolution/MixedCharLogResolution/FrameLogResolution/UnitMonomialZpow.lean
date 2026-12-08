@@ -29,7 +29,7 @@ theorem unitMonomial_add_zsmul_add_zsmul {r : ℕ} (e : Fin r → Kˣ) (b α q�
 
 theorem zpow_mem_of_isUnitIn {R : Subalgebra k K} {x : K} (hx : IsUnitIn R x) (s : ℤ) : x ^ s ∈ R := by
   rcases s with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]; exact R.pow_mem hx.1 n
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact R.pow_mem hx.1 n
   · rw [zpow_negSucc, ← inv_pow]; exact R.pow_mem hx.2.2 _
 
 theorem isUnitIn_of_dominates {R' R'' : Subalgebra k K} (hd : Dominates R' R'') {x : K} (hx : x ∈ R'')
@@ -76,7 +76,7 @@ theorem mem_radicalIn_singleton_of_forall_mem_spec {R : Subalgebra k K} {x g : K
   have hn' : (⟨x, hx⟩ : R) ∉ (Ideal.span {(⟨g, hg⟩ : R)}).radical := by
     intro h'; exact hn ((Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.LogRegularLocus.mem_radicalIn_singleton_iff (⟨g, hg⟩ : R) ⟨x, hx⟩).2 h')
   rw [Ideal.radical_eq_sInf, Ideal.mem_sInf] at hn'
-  push_neg at hn'
+  push Not at hn'
   obtain ⟨P, ⟨hgP, hP⟩, hxP⟩ := hn'
   have hR₂ : localizationAt R P ∈ spec R := ⟨P, hP, rfl⟩
   have hgP' : (⟨g, hg⟩ : R) ∈ P := hgP (Ideal.subset_span rfl)

@@ -13,7 +13,7 @@ lemma supNorm_lt_one_of_pow_mem {f : Desingularization.NonarchimedeanAnalysis.Po
   have h1 := h.2
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_pow hf] at h1
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact absurd h1 (not_lt.2 (one_le_pow₀ hc))
 
 lemma dualDerivation_pow_char {t : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (h : IsDerivationSystem (normLtOneSubgroup j P) t (dualDerivation t) p) (i : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :

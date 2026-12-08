@@ -42,14 +42,14 @@ theorem exists_norm_thetaLetter_familyLetter_commutator_sub_le [Desingularizatio
   have hUU : ∀ x : adjoinTuple K a, ‖U x - R x‖ ≤ θ' * ‖(x : Ω)‖ := by
     intro x
     rw [← hU', hUdef, familyLetter_act_apply Lt false t u₂ JX hJX hJXX, familyLetter_act_apply Lt false t u₂ JY hJY hJYY]
-    simp only [Bool.false_eq_true, if_false]
+    simp only [Bool.false_eq_true, ite_false]
     have hmem := toAlgEquiv_symm_mem_henselization (FF t) (mem_henselization_self hw (adjoinTuple K a) x.2)
     have := norm_sub_le_on_henselization (adjoinTuple K a) (JY : Ω →ₐ[k] Ω) (JX : Ω →ₐ[k] Ω) hJY hJX hθ'0 hθ'1 (fun f hf => by
       change ‖JX f - JY f‖ ≤ θ' * ‖f‖
       rw [hJXX ⟨f, hf⟩, hJYY ⟨f, hf⟩]
       exact (hXY ⟨f, hf⟩).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))) _ hmem
     have hg := norm_toAlgEquiv_or_symm_apply (FF t) false (x : Ω)
-    simp only [Bool.false_eq_true, if_false] at hg
+    simp only [Bool.false_eq_true, ite_false] at hg
     rw [hg] at this
     exact this
   have hNK : IsNear (R.comp (inclusionAdjoin K a)) (U.comp (inclusionAdjoin K a)) :=
@@ -57,7 +57,7 @@ theorem exists_norm_thetaLetter_familyLetter_commutator_sub_le [Desingularizatio
       rw [AlgHom.comp_apply, AlgHom.comp_apply, hR]
       exact hUU _⟩
   rw [hRdef, thetaLetter_act_val_comp_inclusionAdjoin Lt true hs'] at hNK
-  simp only [if_true] at hNK
+  simp only [ite_true] at hNK
   have hΘK : Θ.act K.val s' = R.comp (inclusionAdjoin K a) := by
     rw [hRdef, thetaLetter_act_val_comp_inclusionAdjoin Lt true hs']; simp
   have hc := (TH.cont _ _ s' s' (isOverValuation_of_norm_eq fun f => by rw [hΘK]; exact hR _) hNK hs'

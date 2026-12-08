@@ -59,7 +59,7 @@ theorem dynamicsBallEqUnitBall_of_varsMoveLessOnBallPoints (hL : BallPointsInLev
     have hB1' := Desingularization.UltrametricEstimates.PolynomialNormBounds.norm_aeval_le_one_of_norm_le_one htr (c i) hx0
     have k1 : ‖(Polynomial.aeval (Q.2 j.succ / Q.2 0) (c i) - Polynomial.aeval (Z.b j / Y.u) (c i)) / Q.2 0‖₊
         * Y.ru < 1 := by
-      rw [← nnnorm_gaussVariable Y, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, norm_div, hn0,
+      rw [← nnnorm_gaussVariable Y, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, norm_div, hn0,
         NNReal.coe_one, div_mul_cancel₀ _ hu0.ne']
       exact hAB
     have k2 := nnnorm_div_sub_div_gaussVariable_mul_lt_one Y _ _ hB1' hQ0
@@ -70,14 +70,14 @@ theorem dynamicsBallEqUnitBall_of_varsMoveLessOnBallPoints (hL : BallPointsInLev
     rw [e]
     calc _ ≤ max ‖(Polynomial.aeval (Q.2 j.succ / Q.2 0) (c i) - Polynomial.aeval (Z.b j / Y.u) (c i)) / Q.2 0‖₊
             ‖Polynomial.aeval (Z.b j / Y.u) (c i) / Q.2 0 - Polynomial.aeval (Z.b j / Y.u) (c i) / Y.u‖₊ * Y.ru :=
-          mul_le_mul_of_nonneg_right (IsUltrametricDist.nnnorm_add_le_max _ _) (by positivity)
+          mul_le_mul_of_nonneg_right (IsUltrametricDist.nnNorm_add_le_max _ _) (by positivity)
       _ < 1 := by rw [max_mul_of_nonneg _ _ (by positivity)]; exact max_lt k1 k2
   have hgen : D.Gen (identityPoint Z) (baseParameter Y) := by rw [h7]; exact StableToricRefinement.isGenericAtIdentity Z
   have hE0 : D.E0 (identityPoint Z) := by
     rw [h5]; exact ⟨AlgEquiv.refl, fun z => rfl, fun i => rfl, fun f => rfl, fun i => rfl⟩
   have s0sm : baseParameter Y ∈ D.small := (hsm _).2 fun i => by
     have : (baseParameter Y) i = Y.s' i / Y.u := rfl
-    rw [this]; exact nnnorm_div_le_radius Y _ _ (by rw [← coe_nnnorm, nnnorm_scaledParams Y i]; simp) rfl
+    rw [this]; exact nnnorm_div_le_radius Y _ _ (by rw [← coe_nnNorm, nnnorm_scaledParams Y i]; simp) rfl
   have uid : ∀ i, ‖(identityPoint Z).2 i‖ = ‖allGaussVars Z i‖ := fun _ => rfl
   let Sp : Desingularization.HenselianFunctions.DiscParametrization D (identityPoint Z) :=
     { lc := specializedParameter Z j c

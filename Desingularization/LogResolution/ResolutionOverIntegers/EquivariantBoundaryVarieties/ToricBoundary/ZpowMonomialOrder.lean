@@ -22,7 +22,7 @@ lemma ord_eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} {g
   have h : ∃ n : ℤ, ∃ g ∈ boundaryMonoid π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
       IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, hx⟩
   unfold ord
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨g', hg', hg'U, hall', hxg'⟩ := h.choose_spec
   have hg0 : g ≠ 0 := hg.2.1
   have hg'0 : g' ≠ 0 := hg'.2.1

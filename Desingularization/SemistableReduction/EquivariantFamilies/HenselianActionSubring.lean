@@ -91,7 +91,7 @@ theorem exists_shiftAction_factor_of_actsThroughHenselianFunction {y : Desingula
   have hy0' : (⟨y, hx⟩ : (K ⊔ k⟮u⟯ : IntermediateField k (Desingularization.AbsorbingWords.RealHahnSeries κ))) ≠ 0 := fun h0 =>
     hy0 (congrArg Subtype.val h0)
   have hθ : ‖f (Desingularization.HenselianFunctions.evalPoint P₀ s₀)‖₊ < valuationAdjoin K u yV := by
-    rw [← NNReal.coe_lt_coe, coe_nnnorm, valuationAdjoin_apply]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm, valuationAdjoin_apply]
     have := hsg _ hy0'
     simp only [f, P₀] at this ⊢
     rw [← hval, evalPoint_restrictPoint_C, ← sub_eq_add_neg]

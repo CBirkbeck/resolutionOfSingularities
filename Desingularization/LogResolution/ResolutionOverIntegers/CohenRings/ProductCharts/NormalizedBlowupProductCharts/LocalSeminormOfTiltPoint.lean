@@ -36,7 +36,7 @@ theorem fractionNorm_le_one_and_lt_iff_of_sub_lt {a b : FractionRing O} (h : (fr
 noncomputable def localSeminormOfTiltPoint (τ' : TiltPoint Vp kb Kb) (hlin : ∀ c : kb, τ'.seminorm (algebraMap kb Kb c) ≤ 1) : LocalSeminorm kb Kb where
   R := τ'.R
   v := τ'.seminorm
-  junk x hx := by unfold TiltPoint.seminorm; rw [dif_neg hx]
+  junk x hx := by unfold TiltPoint.seminorm; rw [dite_eq_right hx]
   nonneg := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormWordLeSupOpenMoves.seminorm_nonneg τ'
   one := by
     have h1 : τ'.η ⟨1, τ'.R.one_mem⟩ = algebraMap O (FractionRing O) 1 := by
@@ -44,25 +44,25 @@ noncomputable def localSeminormOfTiltPoint (τ' : TiltPoint Vp kb Kb) (hlin : �
     rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormWordLeSupOpenMoves.seminorm_eq_v_of_residueMap_eq_algebraMap τ' τ'.R.one_mem h1, map_one]; simp
   mul x hx y hy := by
     unfold TiltPoint.seminorm
-    rw [dif_pos (τ'.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (τ'.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have e : τ'.η ⟨x * y, τ'.R.mul_mem hx hy⟩ = τ'.η ⟨x, hx⟩ * τ'.η ⟨y, hy⟩ := map_mul τ'.η ⟨x, hx⟩ ⟨y, hy⟩
     rw [e, NormFunctionTransfer.fractionNorm_mul, NNReal.coe_mul]
   add x hx y hy := by
     unfold TiltPoint.seminorm
-    rw [dif_pos (τ'.R.add_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (τ'.R.add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     have e : τ'.η ⟨x + y, τ'.R.add_mem hx hy⟩ = τ'.η ⟨x, hx⟩ + τ'.η ⟨y, hy⟩ := map_add τ'.η ⟨x, hx⟩ ⟨y, hy⟩
     rw [e]
     exact (NNReal.coe_le_coe.2 (fractionNorm_add_le_max Vp _ _)).trans_eq (NNReal.coe_max _ _)
   triv c := hlin c
   supp x hx := by
     unfold TiltPoint.seminorm
-    rw [dif_pos hx, NNReal.coe_eq_zero, fractionNorm_eq_zero_iff]
+    rw [dite_eq_left hx, NNReal.coe_eq_zero, fractionNorm_eq_zero_iff]
     exact τ'.ker ⟨x, hx⟩
 
 theorem liesOver_localSeminormOfTiltPoint (τ' : TiltPoint Vp kb Kb) (hlin : ∀ c : kb, τ'.seminorm (algebraMap kb Kb c) ≤ 1) : τ'.LiesOver (localSeminormOfTiltPoint τ' hlin) := ⟨rfl, fun _ => rfl⟩
 
 theorem seminorm_eq_fractionNorm_residueMap {τ : TiltPoint Vp kb Kb} {f : Kb} (hf : f ∈ τ.R) : τ.seminorm f = fractionNorm Vp (τ.η ⟨f, hf⟩) := by
-  unfold TiltPoint.seminorm; rw [dif_pos hf]
+  unfold TiltPoint.seminorm; rw [dite_eq_left hf]
 
 theorem coe_isLocalization_mk {Rb : Subalgebra kb Kb} {P : Ideal Rb} [P.IsPrime] (hle : Rb ≤ localizationAt Rb P)
     [Algebra Rb (localizationAt Rb P)] (hA : algebraMap Rb (localizationAt Rb P) = (Subalgebra.inclusion hle).toRingHom)

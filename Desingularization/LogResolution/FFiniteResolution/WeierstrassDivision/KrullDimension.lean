@@ -136,9 +136,9 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
       else 0 := by
   rw [X_pow_eq, coeff_mul_monomial, embedFirstVars_eq_rename]
   by_cases h1 : Finsupp.single (Fin.last a) j ≤ m
-  · rw [if_pos h1, mul_one, coeff_rename_embedding]
+  · rw [ite_eq_left h1, mul_one, coeff_rename_embedding]
     by_cases h2 : m (Fin.last a) = j
-    · rw [if_pos h2, dif_pos]
+    · rw [ite_eq_left h2, dite_eq_left]
       · refine congrArg (fun x => coeff x s) ?_
         ext i
         simp [Finsupp.comapDomain_apply, castLE_le_succ_eq_castSucc, Finsupp.single_apply,
@@ -149,7 +149,7 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
           exact ht ⟨t.castPred hne, by simp [castLE_le_succ_eq_castSucc]⟩
         subst this
         simp [h2]
-    · rw [if_neg h2, dif_neg]
+    · rw [ite_eq_right h2, dite_eq_right]
       intro H
       have := H (Fin.last a) (by
         rintro ⟨i, hi⟩
@@ -157,7 +157,7 @@ theorem coeff_embedFirstVars_mul_X_last_pow {a : ℕ} (s : MvPowerSeries (Fin a)
       rw [Finsupp.single_le_iff] at h1
       simp at this
       omega
-  · rw [if_neg h1, if_neg]
+  · rw [ite_eq_right h1, ite_eq_right]
     intro h2
     exact h1 (Finsupp.single_le_iff.2 h2.ge)
 
@@ -168,7 +168,7 @@ theorem eq_sum_coeffLastVar_mul_X_pow {a : ℕ} (r : MvPowerSeries (Fin (a + 1))
   simp_rw [coeff_embedFirstVars_mul_X_last_pow]
   by_cases hlt : m (Fin.last a) < D
   · rw [Finset.sum_eq_single_of_mem (m (Fin.last a)) (Finset.mem_range.2 hlt)
-      (fun j _ hj => if_neg (Ne.symm hj)), if_pos rfl]
+      (fun j _ hj => ite_eq_right (Ne.symm hj)), ite_eq_left rfl]
     show coeff m r = coeff (Finsupp.embDomain Fin.castSuccEmb
       (m.comapDomain Fin.castSucc (Fin.castSucc_injective a).injOn) +
         Finsupp.single (Fin.last a) (m (Fin.last a))) r
@@ -188,7 +188,7 @@ theorem eq_sum_coeffLastVar_mul_X_pow {a : ℕ} (r : MvPowerSeries (Fin (a + 1))
       simp [Finsupp.single_apply, (Fin.castSucc_ne_last i).symm]
   · rw [Finset.sum_eq_zero, hr m (by omega)]
     intro j hj
-    rw [if_neg]
+    rw [ite_eq_right]
     have := Finset.mem_range.1 hj
     omega
 
@@ -204,7 +204,7 @@ theorem memIntegralSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) {g : MvP
   · rw [coeff_substPoint]
     congr 1
     funext n
-    rw [coeff_rename_embedding, dif_pos]
+    rw [coeff_rename_embedding, dite_eq_left]
     · congr 4
       ext x
       rcases x with i | i <;> simp [Finsupp.comapDomain_apply]
@@ -217,7 +217,7 @@ theorem memIntegralSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) {g : MvP
         exact ht ⟨Sum.inr j, rfl⟩
   · symm
     refine (tsum_congr fun n => ?_).trans tsum_zero
-    rw [coeff_rename_embedding, dif_neg]
+    rw [coeff_rename_embedding, dite_eq_right]
     · simp
     · intro H
       apply hm
@@ -271,7 +271,7 @@ theorem primeChainLengthLE_of_isIntegral [Algebra R S] [Algebra.IsIntegral R S] 
   have hmono : StrictMono (PrimeSpectrum.comap (algebraMap R S)) := by
     intro P Q hPQ
     have h1 : P.asIdeal < Q.asIdeal := hPQ
-    have h2 := Ideal.IsIntegral.comap_lt_comap (R := R) h1
+    have h2 := Ideal.IsIntegral.under_lt_under (R := R) h1
     exact h2
   simpa using h (p.map _ hmono)
 
@@ -293,7 +293,7 @@ theorem primeChainLengthLE_zero_of_isField (h : IsField R) : PrimeChainLengthLE 
   by_contra hne
   have hpos : 0 < p.length := by omega
   have hlt : p (Fin.castSucc ⟨0, hpos⟩) < p (Fin.succ ⟨0, hpos⟩) := p.step ⟨0, hpos⟩
-  obtain ⟨-, x, hx1, hx0⟩ := SetLike.lt_iff_le_and_exists.mp
+  obtain ⟨-, x, hx1, hx0⟩ := IsConcreteLE.lt_iff_le_and_exists.mp
     (show (p (Fin.castSucc ⟨0, hpos⟩)).asIdeal < (p (Fin.succ ⟨0, hpos⟩)).asIdeal from hlt)
   have hx : x ≠ 0 := fun h0 => hx0 (h0 ▸ zero_mem _)
   obtain ⟨y, hy⟩ := h.mul_inv_cancel hx
@@ -306,7 +306,7 @@ theorem primeChainLengthLE_succ {n : ℕ} (H : ∀ f : R, f ≠ 0 → PrimeChain
   by_contra hne
   have hpos : 0 < p.length := by omega
   have hlt : p (Fin.castSucc ⟨0, hpos⟩) < p (Fin.succ ⟨0, hpos⟩) := p.step ⟨0, hpos⟩
-  obtain ⟨-, x, hx1, hx0⟩ := SetLike.lt_iff_le_and_exists.mp
+  obtain ⟨-, x, hx1, hx0⟩ := IsConcreteLE.lt_iff_le_and_exists.mp
     (show (p (Fin.castSucc ⟨0, hpos⟩)).asIdeal < (p (Fin.succ ⟨0, hpos⟩)).asIdeal from hlt)
   have hx : x ≠ 0 := fun h0 => hx0 (h0 ▸ zero_mem _)
   let I := Ideal.span {x}
@@ -578,7 +578,7 @@ theorem primeKerZeroLastVars_succ_lt (hC : ContainsConstantsAndVariables F₁) {
   classical
   rw [← PrimeSpectrum.asIdeal_lt_asIdeal]
   let Xi : substSeries F₁ hS d := ⟨X ⟨i, hi⟩, memSubstSeries_of_memIntegralSubstSeries ((hC d).2.2 _)⟩
-  refine SetLike.lt_iff_le_and_exists.mpr ⟨fun x hx => ?_, Xi, ?_, ?_⟩
+  refine IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun x hx => ?_, Xi, ?_, ?_⟩
   · rw [mem_primeKerZeroLastVars hS hLin] at hx ⊢
     have : killCompl (R := Ω) (Fin.castLEEmb hi.le) x.1 =
         killCompl (R := Ω) (Fin.castLEEmb (Nat.le_succ i))

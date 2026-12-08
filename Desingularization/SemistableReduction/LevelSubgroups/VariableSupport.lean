@@ -40,7 +40,7 @@ lemma onlyIn_C_add_X {S : Set σ} (c : R) {m : σ} (hm : m ∈ S) : Desingulariz
   rw [map_add, coeff_C, coeff_X] at hJ
   by_cases h0 : J = 0
   · subst h0; simp at hl
-  · rw [if_neg h0, zero_add] at hJ
+  · rw [ite_eq_right h0, zero_add] at hJ
     split_ifs at hJ with h1
     · subst h1
       have := Finsupp.support_single_subset hl

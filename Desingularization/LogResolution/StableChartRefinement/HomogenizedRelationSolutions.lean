@@ -24,7 +24,7 @@ theorem isSeenByPoints_pow {j : 𝒜.ι} {ψ : K} (h : IsSeenByPoints F 𝒜 j �
   obtain ⟨hψ, hn⟩ := h
   refine ⟨pow_mem hψ n, fun π hπ => ?_⟩
   have e : (⟨ψ ^ n, pow_mem hψ n⟩ : 𝒜.R j) = ⟨ψ, hψ⟩ ^ n := rfl
-  rw [e, map_pow, nnnorm_pow, hn π hπ, map_pow]
+  rw [e, map_pow, nnNorm_pow, hn π hπ, map_pow]
 
 theorem exists_solution_of_homogenize_relation {R : Subring K} {M M' : ℕ} (μ : R) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R))
@@ -47,7 +47,7 @@ theorem eval_homogenize_relation_eq_zero_of_solution {R : Subring K} {M M' : ℕ
 
 theorem apply_ne_zero_of_isIsometricPoint {P : K →ₐ[k] F} (hP : IsIsometricPoint v P) {μ : K} (hμ0 : μ ≠ 0) : P μ ≠ 0 := fun h => hμ0 (by
   have e := hP μ
-  rw [h, nnnorm_zero] at e
+  rw [h, nnNorm_zero] at e
   exact (map_eq_zero v).1 e.symm)
 
 end

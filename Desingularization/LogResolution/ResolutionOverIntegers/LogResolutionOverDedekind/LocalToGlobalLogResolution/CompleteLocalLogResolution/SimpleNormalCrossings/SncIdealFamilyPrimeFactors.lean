@@ -136,7 +136,7 @@ theorem eq_one_and_eq_of_isSncIdealFamily_top {O : Type u} [CommRing O] [IsLocal
     intro j a ha hj
     have hne : ∃ l, aa j l ≠ 0 := by
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have h1 : H j = ⊤ := by rw [hH j]; simp [hno]
       rw [hj, Ideal.span_singleton_eq_top] at h1
       exact hπu ((isUnit_pow_iff ha).mp h1)

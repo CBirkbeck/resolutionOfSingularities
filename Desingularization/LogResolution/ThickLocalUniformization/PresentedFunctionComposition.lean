@@ -80,7 +80,7 @@ theorem exists_isPresentedFunctionWithResidue_comap {B : Type u} [CommRing B] [A
     eval₂ ρ (Sum.elim (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose (P'.seriesValue ρ (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose)) z' else 0
   have key : ∀ ρ, IsAdmissible (I.comap ev) ρ → ∀ y, P'.IsSolutionAt ρ y → f' ρ = eval₂ ρ (Sum.elim y (P'.seriesValue ρ y)) z' := by
     intro ρ h y hy
-    simp only [f', dif_pos h]
+    simp only [f', dite_eq_left h]
     rw [(UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).unique (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose_spec hy]
   refine ⟨f', ⟨P', z', ?_, key⟩, fun π hπ => ?_⟩
   · show aeval (Sum.elim y' fun l => algebraMap κ B (P.φ l 0)) z' - b ∈ I.comap ev
@@ -171,11 +171,11 @@ theorem evalSeriesHom_C (χ : κ →+* F) (hχ) {N : ℕ} (z : Fin N → F) (hz)
   classical
   rw [evalSeriesHom_apply, tsum_eq_single 0]
   · have : (MvPowerSeries.C c : MvPowerSeries (Fin N) κ) 0 = c := by
-      have := MvPowerSeries.coeff_C (R := κ) (0 : Fin N →₀ ℕ) c; rw [if_pos rfl] at this; exact this
+      have := MvPowerSeries.coeff_C (R := κ) (0 : Fin N →₀ ℕ) c; rw [ite_eq_left rfl] at this; exact this
     simp [this]
   · intro n hn
     have : (MvPowerSeries.C c : MvPowerSeries (Fin N) κ) n = 0 := by
-      have := MvPowerSeries.coeff_C (R := κ) n c; rw [if_neg hn] at this; exact this
+      have := MvPowerSeries.coeff_C (R := κ) n c; rw [ite_eq_right hn] at this; exact this
     simp [this]
 
 theorem evalSeriesHom_X (χ : κ →+* F) (hχ) {N : ℕ} (z : Fin N → F) (hz) (i) : evalSeriesHom χ hχ z hz (MvPowerSeries.X i) = z i := by
@@ -183,7 +183,7 @@ theorem evalSeriesHom_X (χ : κ →+* F) (hχ) {N : ℕ} (z : Fin N → F) (hz)
   have hX : ∀ n, (MvPowerSeries.X i : MvPowerSeries (Fin N) κ) n = if n = Finsupp.single i 1 then 1 else 0 :=
     fun n => MvPowerSeries.coeff_X n i
   rw [evalSeriesHom_apply, tsum_eq_single (Finsupp.single i 1)]
-  · rw [hX, if_pos rfl, map_one, one_mul, Finset.prod_eq_single i] <;> simp +contextual [Finsupp.single_apply, eq_comm]
+  · rw [hX, ite_eq_left rfl, map_one, one_mul, Finset.prod_eq_single i] <;> simp +contextual [Finsupp.single_apply, eq_comm]
   · intro n hn; simp [hX, hn]
 
 theorem apply_eq_tsum_taylorMap_of_isTwist {p e : ℕ} [Fact p.Prime] [CharP κ p] (t : TaylorDatum κ p e) (π : κ →+* F) (hπ : ∀ c, ‖π c‖ ≤ 1)

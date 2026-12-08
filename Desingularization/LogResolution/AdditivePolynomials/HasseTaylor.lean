@@ -205,7 +205,7 @@ lemma coeff_zero_hasseTaylor (f : Desingularization.NonarchimedeanAnalysis.Polyd
       simp
     rw [this, MvPolynomial.coeff_coe, MvPolynomial.coeff_monomial]
   simp only [hm, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl]
 
 end
 

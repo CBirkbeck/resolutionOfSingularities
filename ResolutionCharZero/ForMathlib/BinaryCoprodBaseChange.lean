@@ -28,11 +28,11 @@ private noncomputable def pairInr (X₁ X₂ : Scheme.{u}) : X₂ ⟶ ∐ pairFa
 
 private theorem pairInl_comp_desc {X₁ X₂ Y : Scheme.{u}} (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) :
     pairInl X₁ X₂ ≫ Limits.Sigma.desc (pairDesc f₁ f₂) = f₁ :=
-  Limits.Sigma.ι_desc (pairDesc f₁ f₂) ⟨true⟩
+  Limits.Sigma.ι_comp_desc (pairDesc f₁ f₂) ⟨true⟩
 
 private theorem pairInr_comp_desc {X₁ X₂ Y : Scheme.{u}} (f₁ : X₁ ⟶ Y) (f₂ : X₂ ⟶ Y) :
     pairInr X₁ X₂ ≫ Limits.Sigma.desc (pairDesc f₁ f₂) = f₂ :=
-  Limits.Sigma.ι_desc (pairDesc f₁ f₂) ⟨false⟩
+  Limits.Sigma.ι_comp_desc (pairDesc f₁ f₂) ⟨false⟩
 
 private theorem pairInl_comp_map {X₁ X₂ P₁ P₂ : Scheme.{u}} (a₁ : P₁ ⟶ X₁) (a₂ : P₂ ⟶ X₂) :
     pairInl P₁ P₂ ≫ Limits.Sigma.map (pairMap a₁ a₂) = a₁ ≫ pairInl X₁ X₂ :=

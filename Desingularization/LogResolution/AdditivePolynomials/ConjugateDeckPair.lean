@@ -65,7 +65,7 @@ theorem exists_ringEquiv_isConjugatePair_decks (hA : HasAnalyticFrames S hj) (hE
     rw [h]
     simp
   refine ⟨g.toRingEquiv, τ, fun m => ?_, ⟨hg, hτ, fun m => ?_, ?_, ?_⟩⟩
-  · rw [hτ0 m, hat, dif_pos (by simp)]
+  · rw [hτ0 m, hat, dite_eq_left (by simp)]
     rfl
   · show Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (map i (baseMap S hj m)) = map (g.toRingEquiv : Q →+* Q) (map i (baseMap S hj m))
     rw [← hβeq, hτβ m, hmg]

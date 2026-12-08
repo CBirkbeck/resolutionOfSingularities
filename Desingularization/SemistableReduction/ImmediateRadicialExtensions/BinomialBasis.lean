@@ -72,13 +72,13 @@ lemma IsSmallPeriodicSubstitution.isInt_components_of_eq_sum (H : IsSmallPeriodi
         refine Finset.sum_congr rfl (fun i hi => ?_)
         rw [H.differenceOperator.iterate_divDiff_mul_fallingBinomial hDh (hz i) m (Finset.mem_range.1 hi)]
         by_cases hlt : m < i
-        · rw [if_pos hlt.le, if_pos hlt, if_neg (by omega), add_zero]
+        · rw [ite_eq_left hlt.le, ite_eq_left hlt, ite_eq_right (by omega), add_zero]
         · by_cases heq : i = m
-          · subst heq; rw [if_pos le_rfl, if_neg (lt_irrefl _), if_pos rfl, zero_add, Nat.sub_self,
+          · subst heq; rw [ite_eq_left le_rfl, ite_eq_right (lt_irrefl _), ite_eq_left rfl, zero_add, Nat.sub_self,
               H.differenceOperator.fallingBinomial_zero, mul_one]
-          · rw [if_neg (by omega), if_neg hlt, if_neg heq, add_zero]
+          · rw [ite_eq_right (by omega), ite_eq_right hlt, ite_eq_right heq, add_zero]
       rw [Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) m (fun _ => z m),
-        if_pos (Finset.mem_range.2 h2)] at e1
+        ite_eq_left (Finset.mem_range.2 h2)] at e1
       have e2 : z m = H.differenceOperator.D^[m] x - ∑ i ∈ Finset.range p, (if m < i then z i * H.differenceOperator.fallingBinomial h (i - m) else 0) := by
         rw [e1]; ring
       rw [e2]
@@ -171,13 +171,13 @@ lemma IsSmallPeriodicSubstitution.norm_linearCoeff_decomp_zero_sub_le (H : IsSma
   have hsum : coeff e (z 0 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - (coeff e (x : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) -
       constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (if c = a₀ then 1 else 0)) = ∑ i ∈ Finset.range p, s i := by
     simp only [s, Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) 1,
-      if_pos (Finset.mem_range.2 (show 1 < p by omega))]
+      ite_eq_left (Finset.mem_range.2 (show 1 < p by omega))]
     have : ∑ i ∈ Finset.range p, (if i = 0 then (0 : P) else -t i) = -(∑ i ∈ Finset.range p, t i) + t 0 := by
       rw [← Finset.sum_neg_distrib]
       have hpt : ∀ i ∈ Finset.range p, (if i = 0 then (0 : P) else -t i) = -t i + (if i = 0 then t 0 else 0) :=
         fun i _ => by split_ifs with h <;> simp [h]
       rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, Finset.sum_ite_eq' (Finset.range p) 0,
-        if_pos (Finset.mem_range.2 (by omega))]
+        ite_eq_left (Finset.mem_range.2 (by omega))]
     rw [this, hx, ht0]; ring
   rw [hsum]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (norm_nonneg _) (fun i hi => ?_)
@@ -187,14 +187,14 @@ lemma IsSmallPeriodicSubstitution.norm_linearCoeff_decomp_zero_sub_le (H : IsSma
   · subst h0i; simp
   by_cases h1i : i = 1
   · subst h1i
-    rw [if_neg (by omega), if_pos rfl, hti 1 le_rfl (by omega), (H.constantCoeff_b_eq_zero_and_coeff_single_le hh h0 le_rfl (by omega) c).2.1 rfl]
+    rw [ite_eq_right (by omega), ite_eq_left rfl, hti 1 le_rfl (by omega), (H.constantCoeff_b_eq_zero_and_coeff_single_le hh h0 le_rfl (by omega) c).2.1 rfl]
     rw [show -(constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * coeff e (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P)) +
       constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (if c = a₀ then 1 else 0) =
       -(constantCoeff (z 1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) * (coeff e (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) - (if c = a₀ then 1 else 0))) by ring,
       norm_neg, norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (hzi 1 (by omega)))).trans
       (hlin c)
-  · rw [if_neg h0i, if_neg h1i, add_zero, norm_neg, hti i (by omega) hip, norm_mul]
+  · rw [ite_eq_right h0i, ite_eq_right h1i, add_zero, norm_neg, hti i (by omega) hip, norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_constantCoeff_le_one_of_hasIntegralCoeffs (hzi i hip))).trans
       ((H.constantCoeff_b_eq_zero_and_coeff_single_le hh h0 (by omega) hip c).2.2 (by omega))
 

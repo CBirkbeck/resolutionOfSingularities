@@ -158,12 +158,12 @@ theorem exists_sum_monomial_mul_pow_expChar_pow [IsAlgClosed P] (p : ℕ) [ExpCh
   have hle : exponentOfFin I₀ ≤ J := fun l => Nat.mod_le _ _
   rw [Finset.sum_eq_single I₀]
   · show coeff J f = if exponentOfFin I₀ ≤ J then coeff (J - exponentOfFin I₀) (c I₀ ^ p ^ N) else 0
-    rw [if_pos hle, hcq, if_pos (fun l => by
+    rw [ite_eq_left hle, hcq, ite_eq_left (fun l => by
       rw [Finsupp.tsub_apply]; exact Nat.dvd_sub_mod _), add_tsub_cancel_of_le hle]
   · intro I _ hI
     show (if exponentOfFin I ≤ J then coeff (J - exponentOfFin I) (c I ^ p ^ N) else 0) = 0
     split_ifs with h1
-    · rw [hcq, if_neg]
+    · rw [hcq, ite_eq_right]
       intro hd
       apply hI
       funext l

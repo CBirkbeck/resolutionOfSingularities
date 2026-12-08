@@ -82,7 +82,7 @@ theorem isAlmostOrthogonalPBasis_of_dense_subring (R : Subring Q) (F : Subfield 
     have hG : Continuous G := by fun_prop
     have hcl : IsClosed {b | 0 ≤ G b} := isClosed_le continuous_const hG
     have hsub : Set.pi Set.univ (fun _ => D) ⊆ {b | 0 ≤ G b} := fun b hb => by
-      simp only [Set.mem_setOf_eq, G, sub_nonneg]
+      simp only [Set.mem_ofPred_eq, G, sub_nonneg]
       exact forth b (fun I => hb I (Set.mem_univ _)) J
     have hmem : a ∈ closure (Set.pi Set.univ (fun _ => D)) := by
       rw [closure_pi_set]; exact fun I _ => hFD _ (ha I)

@@ -57,12 +57,12 @@ theorem false_of_maximal_of_dist_not_attained (K : IntermediateField C Ω) (hK :
     (hmax : ∀ K' : IntermediateField C Ω, IsImmediate K' → K ≤ K' → K' ≤ K) (x : Ω) (r : ℝ)
     (hfar : ∀ m ∈ K, r < ‖x - m‖) (happrox : ∀ s, r < s → ∃ m ∈ K, ‖x - m‖ < s) : False := by
   have hr0 : 0 ≤ r := by
-    by_contra hr; push_neg at hr
+    by_contra hr; push Not at hr
     obtain ⟨m, -, hm⟩ := happrox (r / 2) (by linarith)
     linarith [norm_nonneg (x - m)]
   have far_y : ∀ y, ‖y - x‖ ≤ r → ∀ m ∈ K, r < ‖y - m‖ := by
     intro y hy m hm
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     exact absurd (norm_sub_le_of_le_of_le (by rw [norm_sub_rev]; exact hy) hc) (not_le.2 (hfar m hm))
   have approx_y : ∀ y, ‖y - x‖ ≤ r → ∀ s, r < s → ∃ m ∈ K, ‖y - m‖ < s := by
     intro y hy s hs
@@ -95,7 +95,7 @@ theorem false_of_maximal_of_dist_not_attained (K : IntermediateField C Ω) (hK :
       have good : ∀ a : Polynomial K, a % g ≠ 0 →
           ∀ z' ∈ ((a % g).map (algebraMap K Ω)).roots, r < ‖z' - y‖ := by
         intro a ha z' hz'
-        by_contra hc; push_neg at hc
+        by_contra hc; push Not at hc
         have hP := root_in (a % g) y z' ha hy hz' hc
         have h1 := Nat.find_min' hex hP
         have h2 : (a % g).natDegree < g.natDegree :=
@@ -107,7 +107,7 @@ theorem false_of_maximal_of_dist_not_attained (K : IntermediateField C Ω) (hK :
       have good : ∀ a : Polynomial K, a ≠ 0 →
           ∀ z' ∈ (a.map (algebraMap K Ω)).roots, r < ‖z' - x‖ := by
         intro a ha z' hz'
-        by_contra hc; push_neg at hc
+        by_contra hc; push Not at hc
         exact hex ⟨_, root_in a x z' ha (by simpa using hr0) hz' hc⟩
       exact ⟨a, b, good a, good b, rfl⟩
   obtain ⟨y, hy, hrep⟩ := key

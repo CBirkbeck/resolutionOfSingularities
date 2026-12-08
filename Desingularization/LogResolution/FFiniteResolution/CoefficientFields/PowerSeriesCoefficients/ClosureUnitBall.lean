@@ -774,7 +774,7 @@ theorem ne_zero_of_isPBasis {R : Type u} [CommRing R] [Nontrivial R] {N : ℕ} {
   have h1 : (0 : R) = ∑ I, (∏ i, u i ^ (I i : ℕ)) * a' I ^ p := by
     rw [Finset.sum_eq_single I0 (fun I _ hI => by simp [a', hI, zero_pow (Fact.out : p.Prime).ne_zero])
       (by simp)]
-    simp only [a', if_pos rfl, one_pow, mul_one]
+    simp only [a', ite_eq_left rfl, one_pow, mul_one]
     rw [Finset.prod_eq_zero (Finset.mem_univ j) (by simp [I0, hj])]
   have h2 : (0 : R) = ∑ I, (∏ i, u i ^ (I i : ℕ)) * (0 : (Fin N → Fin p) → R) I ^ p := by
     simp [zero_pow (Fact.out : p.Prime).ne_zero]

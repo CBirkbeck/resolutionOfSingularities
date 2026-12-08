@@ -9,7 +9,7 @@ variable {k : Type u} [CommRing k] {r : ℕ} {Q : AddSubmonoid (Fin r → ℤ)} 
 
 theorem monomialOrZero_eq_monomial_of_mem {T : Type u} [CommRing T] [Algebra (AddMonoidAlgebra k Q) T] {a : Fin r → ℤ} (ha : a ∈ Q) :
     monomialOrZero k Q T a = monomial k Q T ⟨a, ha⟩ := by
-  unfold monomialOrZero; rw [dif_pos ha]
+  unfold monomialOrZero; rw [dite_eq_left ha]
 
 theorem monomialIdeal_inf_eq (H : FlatToricBoundaryHypotheses k Q p S z FF) {E E' : Set (Fin r → ℤ)} (hE : IsMonoidIdeal Q E)
     (hE' : IsMonoidIdeal Q E') :

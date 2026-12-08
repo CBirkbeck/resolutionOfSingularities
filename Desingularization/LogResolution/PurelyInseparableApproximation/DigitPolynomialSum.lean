@@ -60,12 +60,12 @@ lemma coeff_digitPolynomialSum (P : DigitExponentIndex j m p a → MvPolynomial 
       simp only [coeff_monomial]
       rw [Finset.sum_eq_single L0]
       · simp
-      · intro L _ hL; rw [if_neg]; intro h; exact hL (eq_and_eq_of_exponentFinsupp_add_smul_eq h).2
-      · intro hL; rw [if_pos rfl, notMem_support_iff.1 hL, zero_pow (p_pow_pos a).ne', mul_zero]
+      · intro L _ hL; rw [ite_eq_right]; intro h; exact hL (eq_and_eq_of_exponentFinsupp_add_smul_eq h).2
+      · intro hL; rw [ite_eq_left rfl, notMem_support_iff.1 hL, zero_pow (p_pow_pos a).ne', mul_zero]
     · intro J _ hJ
       rw [coeff_sum]
       refine Finset.sum_eq_zero fun L _ => ?_
-      rw [coeff_monomial, if_neg]; intro h; exact hJ (eq_and_eq_of_exponentFinsupp_add_smul_eq h).1
+      rw [coeff_monomial, ite_eq_right]; intro h; exact hJ (eq_and_eq_of_exponentFinsupp_add_smul_eq h).1
     · simp
   rw [key]; push_cast; rfl
 

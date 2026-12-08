@@ -69,7 +69,7 @@ theorem dvd_coeff_of_hasSum_of_gaussNorm [IsNoetherianRing R] [IsLocalRing R] {N
     rw [Finset.sum_eq_single e₀]
     · simp
     · intro e _ hne
-      rw [if_neg (fun h => hne (Finsupp.single_injective j h))]
+      rw [ite_eq_right (fun h => hne (Finsupp.single_injective j h))]
     · intro h; exact absurd (Finset.mem_range.2 (lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_right _ _))) h
   rwa [he] at h
 end
@@ -189,7 +189,7 @@ theorem apply_monomialCoords_div_mem_and_inv_mem {L : IntermediateField k Ω} (C
   refine ⟨h1, hinv _ h1 ?_⟩
   show ‖g (C.x i) / C.x i‖₊ = 1
   have hn : ‖g (C.x i)‖₊ = ‖C.x i‖₊ := Subtype.ext (hiso _)
-  rw [nnnorm_div, hn, div_self (nnnorm_ne_zero_iff.2 (C.valIndep.1 i))]
+  rw [nnNorm_div, hn, div_self (nnNorm_ne_zero_iff.2 (C.valIndep.1 i))]
 
 theorem apply_div_self_mem_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (κ : Subfield Ω) (g : Ω ≃ₐ[k] Ω) (hiso : ∀ y, ‖g y‖ = ‖y‖)
     (S : Subalgebra k Ω) (hSe : (S : Set Ω) = Desingularization.LogResolution.ThickLocalUniformization.ToricMonomialization.localHenselization κ (C.R ⊔ Algebra.adjoin k (Set.range a)))

@@ -178,12 +178,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   by_cases hl : l ∈ s ∪ s'
   · exact sub_eq_zero.1 (eq_zero_of_iSupIndep_of_sum_eq_zero G.indep _ d hd hsum hl)
   · rw [Finset.mem_union, not_or] at hl
-    rw [if_neg hl.1, if_neg hl.2]
+    rw [ite_eq_right hl.1, ite_eq_right hl.2]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.sup_nnValue_eq_sup_ite (w : LocalSeminorm k K) {s U : Finset (Fin jj → ℤ)} (c : (Fin jj → ℤ) → K) (hsU : s ⊆ U) :
     s.sup (fun l => nnValue w (c l)) = U.sup (fun l => nnValue w (if l ∈ s then c l else 0)) := by
   apply le_antisymm
-  · exact Finset.sup_le fun l hl => Finset.le_sup_of_le (hsU hl) (by rw [if_pos hl])
+  · exact Finset.sup_le fun l hl => Finset.le_sup_of_le (hsU hl) (by rw [ite_eq_left hl])
   · refine Finset.sup_le fun l _ => ?_
     split_ifs with h
     · exact Finset.le_sup (f := fun l => nnValue w (c l)) h
@@ -199,7 +199,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   classical
   have hex : ∃ s c, IsHomogeneousDecomposition G x s c := ⟨s, c, h⟩
   unfold torusGaussValue
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   have h0 := hex.choose_spec.choose_spec
   rw [sup_nnValue_eq_sup_ite w _ (Finset.subset_union_left (s₂ := s)),
     sup_nnValue_eq_sup_ite w c (Finset.subset_union_right (s₁ := hex.choose))]

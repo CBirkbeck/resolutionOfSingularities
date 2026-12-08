@@ -58,7 +58,7 @@ lemma coeffsBoundedAt_C_add_X (i : Fin n) : CoeffsBoundedAt v τ (MvPowerSeries.
     have hne : (0 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := by
       intro h; have h2 := congrArg (fun f => f i) h; simp at h2
     simp [hne, monomial_zero]
-  · rw [if_neg h0, zero_add]
+  · rw [ite_eq_right h0, zero_add]
     split_ifs with h1
     · subst h1
       have hm : monomial τ ⇑(Finsupp.single i 1) = τ i := by

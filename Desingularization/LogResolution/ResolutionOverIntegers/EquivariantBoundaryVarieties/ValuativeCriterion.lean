@@ -9,7 +9,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 theorem exists_ne_zero_not_isUnitIn_of_ne_top [IsNoetherianRing k] {R : Subalgebra k K} (hR : IsChartPoint R) (hne : R ≠ ⊤) : ∃ g ∈ R, g ≠ 0 ∧ ¬ IsUnitIn R g := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hne
   rw [eq_top_iff]
   intro x _
@@ -78,7 +78,7 @@ theorem mem_idealIntegralClosure_iff_forall_toFun_le [IsNoetherianRing k] (hB : 
     by_contra hf
     obtain ⟨hL, -⟩ := NormalAffineChart.isLocalSubalgebra_and_isNormal_of_isChartPoint hR
     rw [hI.val_dom hL] at hf
-    push_neg at hf
+    push Not at hf
     obtain ⟨O, hO, hdom, hfO⟩ := hf
     obtain ⟨g0, hg0, hsp⟩ := (hB.val hO).2.2 T hT ⟨g1, hg1⟩
     have memsp : ∀ t ∈ T, ∃ o ∈ O, t = o * g0 := fun t ht => by

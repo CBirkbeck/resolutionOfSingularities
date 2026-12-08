@@ -37,7 +37,7 @@ theorem firstBreakFiniteDeckGroup_of_finiteSeparableCommonZeros {k : Type u} [Fi
   have ha1 : ‖a‖ < 1 := (pi_norm_lt_iff one_pos).2 ha.1
   obtain ⟨hF1, hF2, -, -⟩ := hFE j P G β hH
   set S : Set (Fin j → P) := {b ∈ Desingularization.NonarchimedeanAnalysis.Polydisc.fiberThroughOrigin βs | ‖b‖ ≤ ‖a‖} \ {0} with hSdef
-  have hSfin : S.Finite := (hF2 ‖a‖ ha1).subset Set.diff_subset
+  have hSfin : S.Finite := (hF2 ‖a‖ ha1).subset Set.sdiff_subset
   have haS : a ∈ S := ⟨⟨ha, le_rfl⟩, ha0⟩
   obtain ⟨b₀, hb₀S, hb₀min⟩ := Set.exists_min_image S (fun b => ‖b‖) hSfin ⟨a, haS⟩
   set ρ := ‖b₀‖ with hρdef

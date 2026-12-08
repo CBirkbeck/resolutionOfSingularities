@@ -11,10 +11,10 @@ variable {P : Type*} [NormedField P] [IsUltrametricDist P]
 def normLeOneSubring {K : Type*} [Field K] (φ : K →+* P) : Subring K where
   carrier := {a | ‖φ a‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_mul] at *; exact norm_mul_le_one ha hb
+    simp only [Set.mem_ofPred_eq, map_mul] at *; exact norm_mul_le_one ha hb
   one_mem' := by simp
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_add] at *; exact norm_add_le_one ha hb
+    simp only [Set.mem_ofPred_eq, map_add] at *; exact norm_add_le_one ha hb
   zero_mem' := by simp
   neg_mem' {a} ha := by simpa using ha
 

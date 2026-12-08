@@ -44,7 +44,7 @@ theorem fractionValue_add_le (h : IsNonarchimedeanMulSeminorm R ν) {x y : K} (h
 noncomputable def quotientValuationPoint (h : IsNonarchimedeanMulSeminorm R ν) : SeminormPoint k K where
   R := localizationAt R (vanishingIdeal h)
   v := fractionValue R ν
-  junk x hx := by unfold fractionValue; rw [dif_neg (fun hF => hx ((mem_localizationAt_vanishingIdeal_iff h).2 hF))]
+  junk x hx := by unfold fractionValue; rw [dite_eq_right (fun hF => hx ((mem_localizationAt_vanishingIdeal_iff h).2 hF))]
   nonneg x := by
     unfold fractionValue; split_ifs
     · exact div_nonneg (h.nonneg _) (h.nonneg _)

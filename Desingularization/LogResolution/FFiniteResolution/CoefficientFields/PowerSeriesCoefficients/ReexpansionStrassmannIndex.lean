@@ -129,7 +129,7 @@ theorem exists_reexpansion_isStrassmannIndex (p : ℕ) [Fact p.Prime] {Ω : Type
     by_cases hiN : i ≤ N
     · refine le_trans ?_ (le_max_right _ _)
       have := Finset.le_sup (f := fun i => if 1 ≤ i then w (uu i) else 0) (Finset.mem_range.2 (Nat.lt_succ_of_le hiN))
-      simpa [if_pos hi] using this
+      simpa [ite_eq_left hi] using this
     · exact le_trans (hN i (by omega)).le (le_trans (le_max_right _ _) (le_max_left _ _))
   have hdi : ∀ i, 1 ≤ i → w (PowerSeries.coeff 0 (τ (uH i)) * T1 ^ i) ≤ B := fun i hi => by
     rw [map_mul, map_pow]

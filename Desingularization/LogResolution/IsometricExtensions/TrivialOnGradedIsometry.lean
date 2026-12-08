@@ -66,7 +66,7 @@ lemma supNorm_sub_C_lt_norm {B : IntermediateField k L} {η : L →ₐ[k] P} {Ψ
   · subst hI0
     rw [map_sub, coeff_zero_eq_constantCoeff_apply, hctr.const, coeff_zero_C, sub_self, norm_zero]
     exact norm_pos_iff.2 hη
-  · rw [map_sub, coeff_C, if_neg hI0, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI0, sub_zero]
     exact hCC h hh I hI0
 
 end

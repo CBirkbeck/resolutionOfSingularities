@@ -146,7 +146,7 @@ private theorem apply_coeff_eq_of_isIsometryFixing_of_taylor_factor (T : Ultrame
       simp only [N, Finset.sum_mul, mul_assoc]
       rw [Finset.sum_comm]
       simp_rw [← Finset.mul_sum, hBAs, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true]
+        ite_true]
     rw [this]; simp [hN0]
   have hcc := congrArg constantCoeff hd0
   simp only [d, ca, map_sub, Desingularization.LogResolution.DeckTransformations.InverseSeries.constantCoeff_subst_of_constantCoeff_eq_zero hσ0, constantCoeff_map, hc, map_zero] at hcc

@@ -45,7 +45,7 @@ lemma coeff_subst_eq_zero_of_not_dvd_of_pow_eq (hg : g ^ p = subst (substPowVar 
   have hp1 : 1 ≤ p := (Fact.out : p.Prime).one_le
   rw [← coeff_powVarExponent_subst_substPowVar hp1, ← hg]
   apply coeff_pow_eq_zero_of_not_dvd p g (i := l)
-  rwa [powVarExponent_apply hp1, if_neg hl]
+  rwa [powVarExponent_apply hp1, ite_eq_right hl]
 
 lemma coeff_single_subst_eq_pow_of_pow_eq (hg : g ^ p = subst (substPowVar p i) (subst c0 F)) :
     coeff (Finsupp.single i 1) (subst c0 F) = coeff (Finsupp.single i 1) g ^ p := by

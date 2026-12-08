@@ -23,11 +23,11 @@ theorem isGaussTuple_of_isTorusAction {k Ω : Type u} [Field k] [NormedField Ω]
       refine sup_le (fun y hy => hK y hy) ((adjoin_le_iff).2 ?_)
       rintro _ ⟨i', hi', rfl⟩
       show Φ.g (T i') = T i'
-      rw [hT i', if_neg (fun h => hi' (Set.mem_singleton_iff.2 h))]
+      rw [hT i', ite_eq_right (fun h => hi' (Set.mem_singleton_iff.2 h))]
     exact fun y hy => hle hy
   have hTL : T i ∈ adjoinTuple K₀ T :=
     (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨i, rfl⟩)
-  have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, if_pos rfl]
+  have hgt : Φ.g (T i) = T i * (1 + a l) := by rw [hT i, ite_eq_left rfl]
   exact coeff_mul_pow_le_eval_of_apply_eq_mul_one_add (fun c hc => hw c hc) hGa l Φ.g hg hFL hfix hTL hgt G hG e
 
 end TorusGaussTuple

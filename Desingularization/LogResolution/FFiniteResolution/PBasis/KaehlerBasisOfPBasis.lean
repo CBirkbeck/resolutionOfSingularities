@@ -61,12 +61,12 @@ lemma dualDerivationFun_pow_mul_monomial (hB : IsPBasis p t) (j : ι) (c : R) (n
     apply components_eq_of_eq_sum hB
     rw [h0]
     simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true]
+      ite_true]
     ring
   unfold dualDerivationFun
   rw [h2]
   simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true]
+    ite_true]
   have hc : ((m j : ℕ) : R) = (n j : R) := (CharP.cast_eq_mod R p (n j)).symm
   rw [hc]
   by_cases hm : (m j : ℕ) = 0
@@ -79,12 +79,12 @@ lemma dualDerivationFun_pow_mul_monomial (hB : IsPBasis p t) (j : ι) (c : R) (n
       have h1 := hn i
       by_cases hji : j = i
       · subst hji
-        simp only [if_true]
+        simp only [ite_true]
         have : 1 ≤ (m j : ℕ) := Nat.one_le_iff_ne_zero.mpr hm
         generalize (m j : ℕ) = a at h1 this ⊢
         generalize q j * p = b at h1 ⊢
         omega
-      · simp only [hji, if_false, Nat.sub_zero]
+      · simp only [hji, ite_false, Nat.sub_zero]
         exact h1
     rw [hs]; ring
 

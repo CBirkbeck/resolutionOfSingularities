@@ -59,7 +59,7 @@ theorem prod_dropCoordinate_pow_mem_spanIn {r : ℕ} {x : Fin r → K} (hxR : �
     unfold dropCoordinate
     by_cases h : i = j
     · subst h; simp [hbj]
-    · simp only [if_neg h]; rw [← pow_add]; congr 1; have := hle i; omega
+    · simp only [ite_eq_right h]; rw [← pow_add]; congr 1; have := hle i; omega
   rw [← Finset.prod_pow, Finset.prod_congr rfl (fun i _ => key i), Finset.prod_mul_distrib]
   refine mem_spanIn_singleton_iff.2 ⟨u⁻¹ * ∏ i, dropCoordinate x j i ^ (N - b i), R.mul_mem hu.2.2 (Subalgebra.prod_mem _ fun i _ =>
     R.pow_mem (dropCoordinate_mem hxR j i) _), mul_eq_inv_mul_mul hu.2.1⟩

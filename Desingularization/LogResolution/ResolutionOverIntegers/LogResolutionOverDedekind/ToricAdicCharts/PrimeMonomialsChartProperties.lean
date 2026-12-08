@@ -11,7 +11,7 @@ theorem primeMonomialsAtUnitLocus_of_chartMonomialProperties (Λ : Type u) [Comm
   have : IsNoetherianRing Λ := hB.noeth
   have hEu : ∀ q ∈ Q, unitMonomial e q ∈ u := fun q hq => unitMonomial_mem_of_mem_spec T hu hq
   have hEn : ∀ i, unitMonomial e (t i) ∈ nonUnitsIn u := fun i => ⟨hEu _ (ht i), fun hU' => by
-    have := hφu i (t i) (ht i) hU'; rw [hδ i i, if_pos rfl] at this; exact one_ne_zero this⟩
+    have := hφu i (t i) (ht i) hU'; rw [hδ i i, ite_eq_left rfl] at this; exact one_ne_zero this⟩
   have hfac : ∀ i, ∃ η : Subalgebra Λ K, u ≤ η ∧ (∀ a ∈ Q, φ i a = 0 → IsUnitIn η (unitMonomial e a)) ∧
       ¬ IsUnitIn η (unitMonomial e (t i)) ∧
       (∀ R' ∈ spec A, (∀ q ∈ Q, φ i q ≠ 0 → unitMonomial e q ∈ nonUnitsIn R') → R' ≤ η) ∧
@@ -22,7 +22,7 @@ theorem primeMonomialsAtUnitLocus_of_chartMonomialProperties (Λ : Type u) [Comm
       obtain ⟨y, hy, hqy⟩ := exists_unitMonomial_eq_mul_of_facet_ne_zero hEu ht hφu hδ hdec i hq hφq
       rw [hqy] at hU'
       exact (hEn i).2 (isUnitIn_of_isUnitIn_mul (hEu _ (ht i)) hy hU')⟩)
-    have hti : φ i (t i) ≠ 0 := by rw [hδ i i, if_pos rfl]; exact one_ne_zero
+    have hti : φ i (t i) ≠ 0 := by rw [hδ i i, ite_eq_left rfl]; exact one_ne_zero
     refine ⟨η, huη, hU1, hN1 _ (ht i) hti, hle, hsp _ (fun a ha h => ?_)⟩
     obtain ⟨y, hy, hay⟩ := exists_unitMonomial_eq_mul_of_facet_ne_zero hEu ht hφu hδ hdec i ha h
     exact mem_spanIn_singleton.2 ⟨y, huη hy, by rw [hay, mul_comm]⟩
@@ -124,7 +124,7 @@ theorem primeMonomialsAtUnitLocus_of_chartMonomialProperties (Λ : Type u) [Comm
   refine ⟨hprime, fun i i' hii' hmem => ?_⟩
   obtain ⟨η, huη, hU1, htN, -, -⟩ := hfac i'
   obtain ⟨s, hs, hse⟩ := mem_spanIn_singleton.1 hmem
-  have hUi : IsUnitIn η (unitMonomial e (t i)) := hU1 _ (ht i) (by rw [hδ i' i, if_neg (Ne.symm hii')])
+  have hUi : IsUnitIn η (unitMonomial e (t i)) := hU1 _ (ht i) (by rw [hδ i' i, ite_eq_right (Ne.symm hii')])
   rw [hse] at hUi
   exact htN (isUnitIn_of_isUnitIn_mul (huη (hEu _ (ht i'))) (huη hs) (by rw [mul_comm]; exact hUi))
 

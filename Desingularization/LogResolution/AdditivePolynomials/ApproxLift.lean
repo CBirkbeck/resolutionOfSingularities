@@ -65,7 +65,7 @@ include hR
 
 theorem pBasisCoeff_mem_and_eq_sum {y : P} (hy : y ∈ A) : (∀ I, pBasisCoeff p A z y I ∈ A) ∧ y = ∑ I, evalMonomial z I * pBasisCoeff p A z y I ^ p := by
   have h : ∃ c : (Fin s → Fin p) → P, (∀ I, c I ∈ A) ∧ y = ∑ I, evalMonomial z I * c I ^ p := hR.2.1 y hy
-  unfold pBasisCoeff; rw [dif_pos h]; exact h.choose_spec
+  unfold pBasisCoeff; rw [dite_eq_left h]; exact h.choose_spec
 
 theorem inUnitBall_evalMonomial (I : Fin s → Fin p) : InUnitBall A (evalMonomial z I) :=
   InUnitBall.prod _ _ fun i _ => (show InUnitBall A (z i) from ⟨(hR.1 i).1, (hR.1 i).2⟩).pow _

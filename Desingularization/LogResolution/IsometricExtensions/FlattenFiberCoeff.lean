@@ -23,9 +23,9 @@ lemma fiberCoeff_one (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n 
   rw [coeff_fiberCoeff, coeff_one]
   by_cases hI : I = 0
   · subst hI
-    rw [if_pos rfl, coeff_one]
+    rw [ite_eq_left rfl, coeff_one]
     simp only [combineExponents_eq_zero_iff, and_true]
-  · rw [if_neg hI, map_zero, if_neg]
+  · rw [ite_eq_right hI, map_zero, ite_eq_right]
     intro h; exact hI ((combineExponents_eq_zero_iff hj J I).1 h).2
 
 lemma fiberCoeff_zero (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : DeckTransformations.fiberCoeff hj (0 : MvPowerSeries (Fin n) P) I = 0 := by
@@ -61,7 +61,7 @@ lemma fiberCoeff_formalPartialDeriv_frameIndex (f : MvPowerSeries (Fin n) P) (l 
     ext m
     by_cases hm : (m : ℕ) < j
     · have : m = Fin.castLE hj ⟨m, hm⟩ := rfl
-      rw [this, combineExponents_apply_castLE, Finsupp.single_apply, if_neg]
+      rw [this, combineExponents_apply_castLE, Finsupp.single_apply, ite_eq_right]
       · rfl
       · intro h; have := congrArg Fin.val h; simp at this; have := l.2; omega
     · have : m = (⟨m, not_lt.1 hm⟩ : Desingularization.NonarchimedeanAnalysis.FrameIndex n j).1 := rfl
@@ -152,13 +152,13 @@ noncomputable def flattenRingHom : fiberCoeffSubring hj R →+* MvPowerSeries (F
       split_ifs <;> rfl
     rw [h1]
     by_cases hv : verticalExponent j K = 0
-    · rw [if_pos hv, map_one, coeff_one]
+    · rw [ite_eq_left hv, map_one, coeff_one]
       congr 1
       apply propext
       constructor
       · intro hu; rw [← combineExponents_baseExponent_verticalExponent hj K, hu, hv]; simp [combineExponents]
       · intro hK; rw [hK]; exact baseExponent_zero hj
-    · rw [if_neg hv, map_zero, map_zero, if_neg]
+    · rw [ite_eq_right hv, map_zero, map_zero, ite_eq_right]
       intro hK; apply hv; rw [hK]; exact verticalExponent_zero
   map_mul' f g := by
     ext K
@@ -199,7 +199,7 @@ lemma flattenRingHom_rename {β : Desingularization.NonarchimedeanAnalysis.Polyd
     congr 2
     apply Subtype.ext
     simp only [fiberCoeff]
-    rw [hv, fiberCoeff_rename, if_pos rfl]
+    rw [hv, fiberCoeff_rename, ite_eq_left rfl]
   · rw [coeff_rename_baseEmbedding_eq_zero_of_not_isBaseExponent hj _ hK]
     have hv : verticalExponent j K ≠ 0 := by
       intro hv; apply hK; intro x hx
@@ -208,7 +208,7 @@ lemma flattenRingHom_rename {β : Desingularization.NonarchimedeanAnalysis.Polyd
     have : fiberCoeff hj ⟨rename (baseEmbedding hj) β, rename_mem_fiberCoeffSubring hj hβ⟩ (verticalExponent j K) = 0 := by
       apply Subtype.ext
       simp only [fiberCoeff]
-      rw [fiberCoeff_rename, if_neg hv]; rfl
+      rw [fiberCoeff_rename, ite_eq_right hv]; rfl
     rw [this, map_zero, map_zero]
 
 lemma coeff_single_flattenRingHom_base (f : fiberCoeffSubring hj R) (b : Fin j) :
@@ -218,7 +218,7 @@ lemma coeff_single_flattenRingHom_base (f : fiberCoeffSubring hj R) (b : Fin j) 
   have h1 : baseExponent hj (Finsupp.single (Fin.castLE hj b) 1) = Finsupp.single b 1 := baseExponent_single hj b 1
   have h2 : verticalExponent j (Finsupp.single (Fin.castLE hj b) 1) = 0 := by
     ext l
-    rw [verticalExponent_apply, Finsupp.single_apply, if_neg]
+    rw [verticalExponent_apply, Finsupp.single_apply, ite_eq_right]
     · rfl
     · intro h; have := congrArg Fin.val h; have := l.2; simp at *; omega
   rw [h1, h2]
@@ -229,7 +229,7 @@ lemma coeff_single_flattenRingHom_frameIndex (f : fiberCoeffSubring hj R) (l : D
   rw [flattenRingHom_apply, coeff_flatten, ← coeff_zero_eq_constantCoeff_apply]
   have h1 : baseExponent hj (Finsupp.single l.1 1) = 0 := by
     ext m
-    rw [baseExponent_apply, Finsupp.single_apply, if_neg]
+    rw [baseExponent_apply, Finsupp.single_apply, ite_eq_right]
     · rfl
     · intro h; have := congrArg Fin.val h; have := l.2; have := m.2; simp at *; omega
   have h2 : verticalExponent j (Finsupp.single l.1 1) = Finsupp.single l 1 := by

@@ -32,7 +32,7 @@ theorem restrictToCenterSubring_letterMove_eq [CompleteSpace Ω] [IsAlgClosed Ω
   have h12 : X.C₁.R ≤ X.C₂.R := (X.h₂ true).le.1.1
   let b' : centerSubring X.C₂ := ⟨(b : K), h12 b.2⟩
   have hF := (X.h₂ true).hf b b' rfl
-  have hgr : (if true = true then X.Θ else X.Θi).gr = groundComapSubfield κg K := by rw [if_pos rfl]; exact X.grΘ.1
+  have hgr : (if true = true then X.Θ else X.Θi).gr = groundComapSubfield κg K := by rw [ite_eq_left rfl]; exact X.grΘ.1
   rw [hgr] at hF
   have hKle : K ≤ adjoinTuple (adjoinTuple K ![Y.u]) Z.b := le_sup_left.trans le_sup_left
   have hS1 := LocalHenselizationNorms.norm_le_one_of_mem_localHenselization hOK.2.2 hS

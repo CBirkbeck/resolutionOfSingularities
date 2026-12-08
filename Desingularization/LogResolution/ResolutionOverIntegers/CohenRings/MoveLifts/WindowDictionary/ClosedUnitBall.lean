@@ -44,7 +44,7 @@ theorem isUnitIn_closedUnitBall_of_seminorm_eq_one {x : K} (hx : x ∈ closedUni
   have hne : P.η ⟨_, hx'⟩ ≠ 0 := by
     intro h0
     have : P.seminorm x = 0 := by
-      unfold UntiltPoint.seminorm; rw [dif_pos hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
+      unfold UntiltPoint.seminorm; rw [dite_eq_left hx', h0, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl]; rfl
     rw [h1] at this; exact one_ne_zero this
   have hU : IsUnitIn P.R x := by
     by_contra hn; exact hne ((P.ker _).2 hn)

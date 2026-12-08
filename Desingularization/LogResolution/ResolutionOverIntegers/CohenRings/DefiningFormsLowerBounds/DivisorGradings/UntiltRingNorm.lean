@@ -70,7 +70,7 @@ theorem untiltPoint_ring_eq_localizationAt_kernelIdeal : (untiltPointOfLocalizat
 
 theorem untiltPoint_valuation_coe (x : R) : (untiltPointOfLocalization R e0 t hd hadm hbdd).seminorm (x : K) = untiltRingNorm V ξ (e0 x) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos (show (x : K) ∈ (untiltPointOfLocalization R e0 t hd hadm hbdd).R from le_localizationAt _ _ x.2)]
+  rw [dite_eq_left (show (x : K) ∈ (untiltPointOfLocalization R e0 t hd hadm hbdd).R from le_localizationAt _ _ x.2)]
   show ((untiltFieldNorm V ξ (localizationLift R e0 ⟨x, le_localizationAt _ _ x.2⟩) : NNReal) : ℝ) = _
   rw [localizationLift_coe, (hCy ξ hd).2.2.2.2.2.1]
 

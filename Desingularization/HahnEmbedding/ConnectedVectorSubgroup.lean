@@ -126,7 +126,7 @@ lemma memOfCharactersVanishOnSupport_of_not_isRkFinite (hinf : ¬ (AlgebraicInde
   · obtain ⟨χ, h0, hχ⟩ := exists_characterEval_eq_zero_of_not_algebraicIndependent p hinf hB o hx (fun j : s => j) h
     refine mem_of_forall_erase_memOfCharactersVanishOnSupport p hinf (fun i hi => ih _ (Finset.erase_ssubset hi))
       (fun k => if h : k ∈ s then χ ⟨k, h⟩ else 0) (fun h => h0 (funext fun j => ?_))
-      (fun k hk => dif_neg hk) C hC hCs (fun c hc => ?_) z hz
+      (fun k hk => dite_eq_right hk) C hC hCs (fun c hc => ?_) z hz
     · simpa using congrFun h j
     · rw [← hχ c hc, characterEval, characterEval, ← Finset.sum_subset (Finset.subset_univ s)
         (fun k _ hk => by simp [hk]), ← Finset.sum_coe_sort]

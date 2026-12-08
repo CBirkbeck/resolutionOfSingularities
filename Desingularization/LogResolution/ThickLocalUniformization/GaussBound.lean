@@ -49,7 +49,7 @@ theorem exists_isPresentedFunctionWithResidue_eq_eval_at_zero {κ : Type u} [Fie
     intro π hπ y hy
     have hex : ∃ y, P.IsSolutionAt π y := ⟨y, hy⟩
     have : hex.choose = y := (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ).unique hex.choose_spec hy
-    simp only [g, dif_pos hex, this]
+    simp only [g, dite_eq_left hex, this]
   refine ⟨g, ⟨P, zp, ?_, hF⟩, fun π hπ Y hY hz0 => ?_⟩
   · have := aeval_mem_of_forall_coeff_mem I ((Sum.elim P.y₀ fun l => algebraMap κ A (P.φ l 0)) ∘ Sum.map e f) _ hz
     simpa [zp, aeval_rename] using this

@@ -104,7 +104,7 @@ theorem exists_isometricFamily_extending_shiftAction (hBig : LargeField k (Desin
       ‖a' j₀‖ ≤ 1 ∧ ‖a'' j₀‖ ≤ 1 := fun a' a'' hG => by
     have h1 := congrArg (fun x : ℝ≥0 => (x : ℝ)) (hG.1 (Fin.castAdd N j₀))
     have h2 := congrArg (fun x : ℝ≥0 => (x : ℝ)) (hG.1 (Fin.natAdd N j₀))
-    simp only [Fin.append_left, Fin.append_right, normValuation_apply, coe_nnnorm, Pi.one_apply,
+    simp only [Fin.append_left, Fin.append_right, normValuation_apply, coe_nnNorm, Pi.one_apply,
       NNReal.coe_one] at h1 h2
     exact ⟨h1.le, h2.le⟩
   have hgrp : Φ.IsGroupLaw := by

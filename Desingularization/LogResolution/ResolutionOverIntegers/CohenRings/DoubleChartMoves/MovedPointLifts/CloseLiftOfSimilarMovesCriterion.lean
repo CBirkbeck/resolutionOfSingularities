@@ -67,7 +67,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hu : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π q.Q₁ =
         (Vp.v (∏ i, q.τ₁ i ^ q.D₁.c.C.α i) : ℝ) := by
       rw [hU hStd q.D₁.c q.Q₁ q.jQ₁ q.τQ₁ q.hQ₁ q.hjQ₁, hpi]
-    simp only [if_true]
+    simp only [ite_true]
     rw [hu, ← NNReal.coe_pow, Real.toNNReal_coe]
     exact lt_of_le_of_lt hdq (pow_lt_pow_right_of_lt_one₀ hpos hlt1 (Nat.lt_succ_self N))
   obtain ⟨j', τ', hj'⟩ :=

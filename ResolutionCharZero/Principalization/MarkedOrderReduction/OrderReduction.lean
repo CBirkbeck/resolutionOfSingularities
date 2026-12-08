@@ -40,7 +40,7 @@ theorem isMonomialSplitting_splitPair (E : List X.IdealSheafData) (I : X.IdealSh
     (h : ∃ q : X.IdealSheafData × X.IdealSheafData, IsMonomialSplitting E I q.1 q.2) :
     IsMonomialSplitting E I (monomialPart E I) (nonMonomialPart E I) := by
   unfold monomialPart nonMonomialPart splitPair
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 end Splitting

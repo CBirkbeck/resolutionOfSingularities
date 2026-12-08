@@ -17,11 +17,11 @@ def vanishingIdeal (hS : SubstSeriesIsSubring F₁) (hE : EvalSummableRingHom F�
     simpa using this
   add_mem' := fun {f g} hf hg => by
     have := ((hE a z hz).2.2.1 _ _ f.2 g.2).1
-    simp only [Set.mem_setOf_eq] at hf hg ⊢
+    simp only [Set.mem_ofPred_eq] at hf hg ⊢
     rw [Subring.coe_add, this, hf, hg, add_zero]
   smul_mem' := fun c f hf => by
     have := ((hE a z hz).2.2.1 _ _ c.2 f.2).2
-    simp only [Set.mem_setOf_eq, smul_eq_mul] at hf ⊢
+    simp only [Set.mem_ofPred_eq, smul_eq_mul] at hf ⊢
     rw [Subring.coe_mul, this, hf, mul_zero]
 
 theorem linearForm_single_one {a : ℕ} (j : Fin a) (z : Fin a → Ω) :
@@ -55,7 +55,7 @@ theorem false_of_isIsolatedZero_of_tendsto_norm_one (hT : SubstSeriesZeroLocusHa
     exact ⟨⟨q, hq⟩, h⟩
   choose qf hqf using hex
   obtain ⟨q, hq⟩ := Finite.exists_infinite_fiber qf
-  have hinf : (setOf fun ν => qf ν = q).Infinite := Set.infinite_coe_iff.1 hq
+  have hinf : (Set.ofPred fun ν => qf ν = q).Infinite := Set.infinite_coe_iff.1 hq
   let φ : ℕ → ℕ := Nat.nth fun ν => qf ν = q
   have hφ : StrictMono φ := Nat.nth_strictMono hinf
   have hzq : ∀ n, Q (φ n) ∈ idealZeroLocus hS q.1 := fun n => by

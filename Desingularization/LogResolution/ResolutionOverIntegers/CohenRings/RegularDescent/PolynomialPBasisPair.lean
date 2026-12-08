@@ -221,7 +221,7 @@ theorem exists_mvPolynomial_eq_sum_pow_mul_monomial {t : Fin d → B} (ht : Nilp
     simp_rw [monomial_C_mvPolynomial, monomial_X_mvPolynomial, MvPolynomial.C_mul_monomial, mul_one]
     rw [Fintype.sum_prod_type]
     simp only [ite_pow, zero_pow hp.out.ne_zero, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true, monomial_pow, monomial_mul, smul_exponentDiv_add_reducedExponent]
+      ite_true, monomial_pow, monomial_mul_monomial, smul_exponentDiv_add_reducedExponent]
     rw [← map_sum, ← hβ]
   | add a b ha hb =>
     obtain ⟨c1, h1⟩ := ha

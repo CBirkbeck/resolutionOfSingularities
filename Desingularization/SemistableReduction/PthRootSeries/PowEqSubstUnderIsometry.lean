@@ -73,9 +73,9 @@ theorem exists_subst_eq_of_pow_eq_subst_map {n p : ℕ} [Fact p.Prime] [CharP P 
     intro m
     by_cases hm : m = i
     · subst hm
-      simp only [substPowVar, if_true, map_pow, map_X]
+      simp only [substPowVar, ite_true, map_pow, map_X]
       rw [subst_pow hτs, subst_X hτs, hτdef, Function.update_self, hTp]
-    · simp only [substPowVar, if_neg hm, map_X]
+    · simp only [substPowVar, ite_eq_right hm, map_X]
       rw [subst_X hτs, hτdef, Function.update_of_ne hm]
   have key2 : ∀ f : MvPowerSeries (Fin n) P,
       subst τ (map iP (subst (substPowVar p i) f)) = subst τ' (map iP f) := by

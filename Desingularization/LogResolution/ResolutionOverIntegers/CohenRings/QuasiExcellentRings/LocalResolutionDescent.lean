@@ -32,7 +32,7 @@ theorem comap_maximalIdeal_localCompletion :
   exact ((maximalIdeal.isMaximal A).eq_of_le hne hle) ▸ maximalIdeal.isMaximal A
 
 instance instIsLocalHomAlgebraMapCompletion : IsLocalHom (algebraMap A (LocalCompletion A)) :=
-  ((IsLocalRing.local_hom_TFAE (algebraMap A (LocalCompletion A))).out 1 5).mpr comap_maximalIdeal_localCompletion
+  ((IsLocalRing.local_hom_tfae (algebraMap A (LocalCompletion A))).out 1 5).mpr comap_maximalIdeal_localCompletion
 
 theorem faithfullyFlat_localCompletion [Module.Flat A (LocalCompletion A)] : Module.FaithfullyFlat A (LocalCompletion A) :=
   Module.FaithfullyFlat.of_flat_of_isLocalHom

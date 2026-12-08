@@ -76,11 +76,11 @@ theorem exists_collar_superlevel_eq_cube {K₀ : Set (G.L 0)} (hK : IsCompact K�
         simp only at this
         refine ⟨?_, ?_, ?_⟩ <;> linarith [ha1 l, ha2 l, hb1 l, hb2 l]
       · exact this⟩
-    have e1 : ∀ l : Fin (i+1), B'.lo l = a l + f := fun l => if_pos l.2
-    have e2 : ∀ l : Fin (i+1), B'.hi l = b l - f := fun l => if_pos l.2
+    have e1 : ∀ l : Fin (i+1), B'.lo l = a l + f := fun l => ite_eq_left l.2
+    have e2 : ∀ l : Fin (i+1), B'.hi l = b l - f := fun l => ite_eq_left l.2
     have hc : ∀ K, cube K B' (i+1) = superlevel (cube K B (i+1)) ψ f := by
       intro K; ext u
-      simp only [superlevel, mem_setOf_eq, mem_cube_iff, e1, e2]
+      simp only [superlevel, mem_ofPred_eq, mem_cube_iff, e1, e2]
       constructor
       · rintro ⟨hK, h3⟩
         refine ⟨⟨hK, fun l => ⟨?_, ?_⟩⟩, ?_⟩
@@ -97,7 +97,7 @@ theorem exists_collar_superlevel_eq_cube {K₀ : Set (G.L 0)} (hK : IsCompact K�
     refine ⟨B', fun K => ⟨hc K, ?_⟩⟩
     ext u
     rw [mem_cubeBoundary_iff, hc]
-    simp only [superlevel, mem_setOf_eq, e1, e2]
+    simp only [superlevel, mem_ofPred_eq, e1, e2]
     constructor
     · rintro ⟨⟨h3, h4⟩, l, h5⟩
       refine ⟨h3, le_antisymm ?_ h4⟩

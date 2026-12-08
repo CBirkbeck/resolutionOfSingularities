@@ -79,7 +79,7 @@ variable {k N : Type u} [Field k] [Field N] [Algebra k N] {p : ℕ} [hp : Fact p
 lemma minpoly_eq_X_pow_sub_of_forall_pow_mem (G : IntermediateField k N) (hG : ∀ x : N, x ^ p ∈ G) {w : N} (hw : w ∉ G) :
     IsIntegral G w ∧ minpoly G w = X ^ p - C ⟨w ^ p, hG w⟩ ∧ Module.finrank G G⟮w⟯ = p := by
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hG w⟩ : G)) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hw
     have hb' : (b : N) ^ p = w ^ p := by simpa using congrArg Subtype.val hb

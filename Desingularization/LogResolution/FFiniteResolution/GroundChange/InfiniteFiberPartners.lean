@@ -117,7 +117,7 @@ theorem norm_taylorAt_sub_le {K : Type u} [Field K] {n : ℕ} (tk : K →+* MvPo
   · subst hI
     simp [coeff_zero_eq_constantCoeff, htk]
     exact hζ0
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, coeff_map, norm_mul]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, coeff_map, norm_mul]
     have hdeg : 1 ≤ I.degree := by
       rcases Nat.eq_zero_or_pos I.degree with h | h
       · exact absurd ((Finsupp.degree_eq_zero_iff I).1 h) hI

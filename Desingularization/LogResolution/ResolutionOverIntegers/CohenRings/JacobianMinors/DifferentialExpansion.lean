@@ -29,13 +29,13 @@ theorem derivativeRowDerivation_differentialCoordinates {e m N : ℕ} (s : Fin e
   · simp only [derivativeRow, differentialCoordinates, Fin.append_left, coeffDerivative_C, hD i j, Fin.castAdd_inj]
     split_ifs <;> simp
   · simp only [derivativeRow, differentialCoordinates, Fin.append_left, Fin.append_right, coeffDerivative_X]
-    rw [if_neg (fun h => by exact absurd h (castAdd_ne_natAdd _ _))]
+    rw [ite_eq_right (fun h => by exact absurd h (castAdd_ne_natAdd _ _))]
   · simp only [derivativeRow, differentialCoordinates, Fin.append_left, Fin.append_right, pderiv_C]
-    rw [if_neg (fun h => by exact absurd h.symm (castAdd_ne_natAdd _ _))]
+    rw [ite_eq_right (fun h => by exact absurd h.symm (castAdd_ne_natAdd _ _))]
   · simp only [derivativeRow, differentialCoordinates, Fin.append_right, pderiv_X, Fin.natAdd_inj]
     by_cases h : i = j
     · subst h; simp
-    · rw [if_neg h, Pi.single_apply, if_neg (Ne.symm h)]
+    · rw [ite_eq_right h, Pi.single_apply, ite_eq_right (Ne.symm h)]
 
 section
 variable (p : ℕ) {e m N : ℕ} (s : Fin e → Λ) (t : Fin m → Λ) (D : Fin (e + m) → Derivation ℤ Λ Λ)
@@ -87,7 +87,7 @@ theorem hasDifferentialExpansion_pow_char [Fact p.Prime] (g : MvPolynomial (Fin 
 theorem hasDifferentialExpansion_differentialCoordinates (hD : IsDualToCoordinates s t D) (j : Fin (e + m + N)) : HasDifferentialExpansion p s t D δ (differentialCoordinates s t N j) := by
   unfold HasDifferentialExpansion
   simp only [derivativeRowDerivation_differentialCoordinates s t D hD]
-  rw [Finset.sum_eq_single j (fun i _ hi => by rw [if_neg hi, map_zero, zero_smul]) (by simp), if_pos rfl, map_one,
+  rw [Finset.sum_eq_single j (fun i _ hi => by rw [ite_eq_right hi, map_zero, zero_smul]) (by simp), ite_eq_left rfl, map_one,
     one_smul]
   rfl
 

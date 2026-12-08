@@ -31,7 +31,7 @@ def extendedEmbeddingOrZero (Z : LaterGaussExtension Y) (x : Ω) : Ω := by
 
 theorem extendedEmbeddingOrZero_eq (Z : LaterGaussExtension Y) {x : Ω} (hx : x ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) : extendedEmbeddingOrZero Z x = Z.Qb ⟨x, hx⟩ := by
   unfold extendedEmbeddingOrZero
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
 
 theorem chart_localRing_le_productChartRing (Z : LaterGaussExtension Y) : Z.R₁.R ≤ productChartRing Z.R₁ (Fin.append a Y.c) := fun x hx =>
   ⟨x, (le_sup_left : Z.R₁.R ≤ Z.R₁.R ⊔ Algebra.adjoin k (Set.range (Fin.append a Y.c))) hx, 1, one_mem _,

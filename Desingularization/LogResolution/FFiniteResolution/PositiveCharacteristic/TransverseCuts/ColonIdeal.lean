@@ -12,7 +12,7 @@ theorem exists_isUnitIn_mem_ideal_of_forall_dominates (hB : SubalgebraSpecProper
     (hI : ∀ Q : Ideal N, Q.IsPrime → Dominates (localizationAt N Q) C → ¬ I ≤ Q) :
     ∃ m : A, IsUnitIn C (m : L) ∧ Subalgebra.inclusion hAN m ∈ I := by
   by_contra H
-  push_neg at H
+  push Not at H
   have hAC := Desingularization.LogResolution.FFiniteRings.PDegree.BirationalSubalgebras.LocalSubalgebras.le_of_mem_spec hC
   obtain ⟨p, hp, hpu, -, -⟩ := hB.atPrime hAC hC
   letI : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
@@ -85,7 +85,7 @@ theorem preimageIdeal_of_not_le {X : BirationalSpace k K} {J' : IdealSheaf k K'}
 theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O ≤ ξ) (hl : IsLocalizationOf O R) (hR : ¬ R ≤ ξ) :
     ∃ b ∈ O, IsUnitIn R b ∧ ¬ IsUnitIn ξ b := by
   by_contra H
-  push_neg at H
+  push Not at H
   apply hR
   intro x hx
   obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hl.2 x hx

@@ -61,7 +61,7 @@ theorem exists_inDisc_apply_eq_evalAt_of_near {P : Type u} [NormedField P] [IsUl
     intro i J
     by_cases hJ : J = 0
     · subst hJ; rw [coeff_zero_eq_constantCoeff_apply, hD0]; simp
-    · simp only [D, coeff_smul, map_sub, coeff_C, if_neg hJ, sub_zero, smul_eq_mul, norm_mul, norm_inv]
+    · simp only [D, coeff_smul, map_sub, coeff_C, ite_eq_right hJ, sub_zero, smul_eq_mul, norm_mul, norm_inv]
       rw [inv_mul_le_iff₀ (norm_pos_iff.2 (hne i)), mul_one]
       exact hΦ.contr _ J
   have hΦτ : ∀ i, Φ (τ i) = C (η (τ i)) + η (τ i) • D i := fun i => by
@@ -108,7 +108,7 @@ theorem exists_inDisc_apply_eq_evalAt_of_near {P : Type u} [NormedField P] [IsUl
       rw [this]
       by_cases h : m = l
       · subst h; simp
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   choose F hF0 hFb hFL using hgenM
   set M : Matrix (Fin n) (Fin n) P := fun m j => coeff (Finsupp.single j 1) (F m)
@@ -161,7 +161,7 @@ theorem exists_inDisc_apply_eq_evalAt_of_near {P : Type u} [NormedField P] [IsUl
     simp only [← Finset.sum_mul]
     have hLMij : ∀ j, ∑ l, L i l * M l j = (L * M) i j := fun j => (Matrix.mul_apply).symm
     simp only [hLMij, hLM, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     ring
   set Q' := evalAtPolydisc Φ (isBdd_of_isVirtualCoordinates hΦ) a hInD
   have hQτ : ∀ i, Q (τ i) = Q' (τ i) := by

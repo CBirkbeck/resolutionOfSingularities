@@ -129,7 +129,7 @@ theorem smallZeroConstantCoeff_det_one_add_sub_one {n : ℕ} {ρ s : ℝ≥0} (h
 theorem constantCoeffStrictlyDominates_of_smallZeroConstantCoeff {ρ s : ℝ≥0} (hs : s < 1) {f : PowerSeries K} (hf : SmallZeroConstantCoeff v ρ s (f - 1)) :
     ConstantCoeffStrictlyDominates v ρ f := by
   have h0 : coeff 0 f = 1 := by
-    have := hf.1; rw [map_sub, coeff_one, if_pos rfl, sub_eq_zero] at this; exact this
+    have := hf.1; rw [map_sub, coeff_one, ite_eq_left rfl, sub_eq_zero] at this; exact this
   refine ⟨by rw [h0]; exact one_ne_zero, fun m hm => ?_⟩
   rw [weightedCoeff_zero, h0, map_one]
   have := hf.2 m

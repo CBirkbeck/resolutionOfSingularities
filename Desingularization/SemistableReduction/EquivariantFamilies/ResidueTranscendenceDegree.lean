@@ -16,11 +16,11 @@ theorem normValuation_apply (x : Ω) : normValuation Ω x = ‖x‖₊ := rfl
 theorem norm_eq_one_of_normValuation_eq_one {x : Ω} (h : normValuation Ω x = 1) : ‖x‖ = 1 := by
   rw [normValuation_apply] at h
   have h' := congrArg (fun z : ℝ≥0 => (z : ℝ)) h
-  simpa only [coe_nnnorm, NNReal.coe_one] using h'
+  simpa only [coe_nnNorm, NNReal.coe_one] using h'
 
 theorem normValuation_eq_one_of_norm_eq_one {x : Ω} (h : ‖x‖ = 1) : normValuation Ω x = 1 := by
   rw [normValuation_apply]
-  exact NNReal.eq (by simpa only [coe_nnnorm, NNReal.coe_one] using h)
+  exact NNReal.eq (by simpa only [coe_nnNorm, NNReal.coe_one] using h)
 
 theorem norm_eq_one_of_algebraicIndependentResidues {m : ℕ} {F : Fin m → Ω} (hF : Desingularization.AlgebraicIndependentResidues k (normValuation Ω) F) (l : Fin m) :
     ‖F l‖ = 1 := by

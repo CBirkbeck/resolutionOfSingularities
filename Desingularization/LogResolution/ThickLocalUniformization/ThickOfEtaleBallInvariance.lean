@@ -39,7 +39,7 @@ theorem map_frobeniusEval_eq_sum_pderiv {p : ℕ} [Fact p.Prime] {K : Type u} [F
       by_cases hl : l = i
       · subst hl; simp; ring
       · simp [hl, Pi.single_apply, Ne.symm hl]; ring
-    simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum]
+    simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.mul_sum]
 
 theorem isThickOfInvariantUnderEtaleBall (k : Type u) [Field k] : IsThickOfInvariantUnderEtaleBall k := by
   classical

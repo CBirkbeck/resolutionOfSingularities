@@ -71,7 +71,7 @@ theorem comap_lt_comap_of_isIntegral {R D : Subalgebra k Ω} (hRD : R = localiza
     (hint : ∀ x ∈ D, ∀ hx : x ∈ R, IsIntegral P (⟨x, hx⟩ : R))
     (p p' : Ideal R) [p.IsPrime] (hlt : p < p') :
     p.comap (algebraMap P R) < p'.comap (algebraMap P R) := by
-  obtain ⟨f, hf', hf⟩ := SetLike.exists_of_lt hlt
+  obtain ⟨f, hf', hf⟩ := IsConcreteLE.exists_of_lt hlt
   have hfc : (f : Ω) ∈ localizationAtCenterSubalgebra w D := hRD ▸ f.2
   obtain ⟨g, hg, h, hh, hh1, hfe⟩ := hfc
   have hDR : D ≤ R := hRD ▸ le_localizationAtCenterSubalgebra D
@@ -85,7 +85,7 @@ theorem comap_lt_comap_of_isIntegral {R D : Subalgebra k Ω} (hRD : R = localiza
     refine isUnit_iff_exists_inv.2 ⟨⟨h⁻¹, ?_⟩, Subtype.ext ?_⟩
     · rw [hRD]; exact inv_mem_localizationAtCenterSubalgebra (le_localizationAtCenterSubalgebra D hh) hh1
     · exact mul_inv_cancel₀ h0
-  refine Ideal.comap_lt_comap_of_integral_mem_sdiff hlt.le ⟨?_, ?_⟩ (hint g hg (hDR hg))
+  refine Ideal.under_lt_under_of_integral_mem_sdiff hlt.le ⟨?_, ?_⟩ (hint g hg (hDR hg))
   · change gR ∈ p'
     rw [hge]; exact p'.mul_mem_right _ hf'
   · intro hgp

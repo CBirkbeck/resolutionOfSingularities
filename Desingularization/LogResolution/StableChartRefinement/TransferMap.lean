@@ -111,7 +111,7 @@ noncomputable def transferMap (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) : �
 
 theorem transferMap_eq_of_admissible (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π) (f : 𝒜.R i) :
     transferMap D hL π f = transferValue D π f := by
-  simp only [transferMap, dif_pos hπ]; rfl
+  simp only [transferMap, dite_eq_left hπ]; rfl
 
 noncomputable def residueOf (f : 𝒜.R i) : 𝒜.R j :=
   residueEval 𝒜 D.s D.r (numDen D f).1 * ⟨((residueEval 𝒜 D.s D.r (numDen D f).2 : 𝒜.R j) : K)⁻¹,

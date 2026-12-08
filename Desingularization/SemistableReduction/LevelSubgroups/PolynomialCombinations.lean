@@ -37,7 +37,7 @@ lemma isIntegralPolyOver_one : IsIntegralPolyOver E (1 : MvPolynomial σ P) := b
 
 lemma isIntegralPolyOver_X (ν : σ) : IsIntegralPolyOver E (MvPolynomial.X ν : MvPolynomial σ P) := fun α => by
   classical
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs
   · exact ⟨E.one_mem, by simp⟩
   · simp [E.zero_mem]
@@ -97,7 +97,7 @@ lemma isPolynomialCombination_boundedMonomial (J : Fin M → Fin D) : IsPolynomi
     · exact isIntegralPolyOver_one E
     · exact isIntegralPolyOver_zero E
   · simp only [apply_ite (MvPolynomial.eval a₀), map_one, map_zero, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 lemma boundedMonomial_update (J : Fin M → Fin D) (a : Fin M) (v : Fin D) :
     boundedMonomial D x (Function.update J a v) = x a ^ (v : ℕ) * ∏ b ∈ Finset.univ.erase a, x b ^ (J b : ℕ) := by

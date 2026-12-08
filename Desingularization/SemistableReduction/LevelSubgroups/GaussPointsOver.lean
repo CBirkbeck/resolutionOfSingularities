@@ -60,16 +60,16 @@ lemma norm_coeff_le_norm_evalAt {S : Set P} {z : P} (hz : IsGaussPointOver k S z
     intro j
     simp only [G, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hj
-    · rw [Finset.sum_eq_single j (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hj) h),
-        if_pos rfl]
-    · refine Finset.sum_eq_zero fun b hb => if_neg fun e => hj ?_
+    · rw [Finset.sum_eq_single j (fun b _ hb => ite_eq_right hb) (fun h => absurd (Finset.mem_range.2 hj) h),
+        ite_eq_left rfl]
+    · refine Finset.sum_eq_zero fun b hb => ite_eq_right fun e => hj ?_
       rw [← e]; exact Finset.mem_range.1 hb
   have hGe : G.eval z = ∑ m ∈ Finset.range M, PowerSeries.coeff m f * z ^ m := by
     simp [G, Polynomial.eval_finsetSum]
   have hzn : ‖z‖ ≤ 1 := hz.1.le
   have hGi : A ≤ ‖G.eval z‖ := by
     have := hz.2 G (fun j => by rw [hGc]; split_ifs; exacts [hS j, zero_mem _]) i
-    rwa [hGc, if_pos (by omega)] at this
+    rwa [hGc, ite_eq_left (by omega)] at this
   have hs := summable_coeff_mul_pow hf hzn
   have hsplit : evalAt f z = G.eval z + ∑' j, PowerSeries.coeff (j + M) f * z ^ (j + M) := by
     rw [hGe, evalAt, ← hs.sum_add_tsum_nat_add M]

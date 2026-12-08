@@ -103,9 +103,9 @@ theorem mem_integralClosureIdeal_of_mem {R : Subalgebra k K} {I : Set K} {x : K}
   refine ⟨1, fun i => if i = 1 then -x else 0, one_pos, fun i => ?_, by simp⟩
   by_cases h : i = 1
   · subst h
-    simp only [if_true, pow_one]
+    simp only [ite_true, pow_one]
     exact Submodule.neg_mem _ (Submodule.subset_span hx)
-  · simp only [h, if_false]
+  · simp only [h, ite_false]
     exact Submodule.zero_mem _
 
 end

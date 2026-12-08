@@ -80,7 +80,7 @@ lemma coeff_monomial_mul_pow (R : Fin n → Fin p) (g : MvPowerSeries (Fin n) Ω
   · have hle : finsuppOfResidues R ≤ K := fun m => by
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
       simp only [finsuppOfResidues_apply]; rw [← this]; exact Nat.mod_le _ _
-    rw [if_pos hle, if_pos hK, one_mul, coeff_pow_char, if_pos]
+    rw [ite_eq_left hle, ite_eq_left hK, one_mul, coeff_pow_char, ite_eq_left]
     · rw [show multiIndexDiv p (K - finsuppOfResidues R) = multiIndexDiv p K from ?_]
       ext m
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
@@ -92,9 +92,9 @@ lemma coeff_monomial_mul_pow (R : Fin n → Fin p) (g : MvPowerSeries (Fin n) Ω
       have := congrFun hK m; simp only [multiIndexMod, Fin.ext_iff] at this
       simp only [Finsupp.tsub_apply, finsuppOfResidues_apply]
       exact ((mod_eq_iff_le_and_dvd_sub (R m).2).mp this).2
-  · rw [if_neg hK]
+  · rw [ite_eq_right hK]
     split_ifs with hle
-    · rw [one_mul, coeff_pow_char, if_neg]
+    · rw [one_mul, coeff_pow_char, ite_eq_right]
       intro hdiv
       apply hK
       funext m; ext

@@ -88,7 +88,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hterm : Vp.v (s2 (C.coord l) - s1 (C.coord l)) / Vp.v (s1 (C.logFactor l)) ≤ Vp.v (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt C s1) :=
     le_trans (Finset.le_sup (f := fun i => Vp.v (s2 (C.coord i) - s1 (C.coord i)) / Vp.v (s1 (C.logFactor i)))
       (Finset.mem_univ l)) hdB
-  have hν : C.logFactor l = C.coord l := if_pos hl
+  have hν : C.logFactor l = C.coord l := ite_eq_left hl
   rw [hν] at hterm
   have hne : s1 (C.coord l) ≠ 0 := fun h0 => hc1.1.1 (by
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.boundaryMonomialAt

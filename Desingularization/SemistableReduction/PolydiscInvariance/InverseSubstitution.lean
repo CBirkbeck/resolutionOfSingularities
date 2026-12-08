@@ -178,11 +178,11 @@ theorem inverseSubstAfterMap_expand (hG : p.IsGroupLaw) (f : K) : inverseSubstAf
     intro i
     rw [← coe_substAlgHom (hasSubst_pairWithInverse p)]
     by_cases h : p.ε i = true
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       simp only [map_add, map_mul, substAlgHom_X, pairWithInverse, Sum.elim_inl, Sum.elim_inr]
       rw [coe_substAlgHom, subst_C]
       exact X_add_groupInverse_add_mul_eq_zero p h
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       simp only [map_add, add_zero, substAlgHom_X, pairWithInverse, Sum.elim_inl, Sum.elim_inr]
       exact X_add_groupInverse_eq_zero p (by simpa using h)
   have hlaw : HasSubst (fun i => (X (Sum.inl i) + X (Sum.inr i) +

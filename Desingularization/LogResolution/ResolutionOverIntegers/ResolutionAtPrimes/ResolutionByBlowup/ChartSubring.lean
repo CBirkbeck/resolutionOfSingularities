@@ -29,8 +29,8 @@ theorem isIntegralOverIdeal_of_mem {L : Ideal B} {x : B} (hx : x ∈ L) : IsInte
   classical
   refine ⟨1, fun i ↦ if i = 1 then -x else 0, fun i ↦ ?_, ?_⟩
   · by_cases h : i = 1
-    · subst h; simp only [if_true, pow_one]; exact L.neg_mem hx
-    · simp only [h, if_false]; exact Submodule.zero_mem _
+    · subst h; simp only [ite_true, pow_one]; exact L.neg_mem hx
+    · simp only [h, ite_false]; exact Submodule.zero_mem _
   · simp
 
 theorem isIntegralOverIdeal_pow_mul_pow {L : Ideal B} {y t : B} {e d : ℕ} (hy : IsIntegralOverIdeal (L ^ e) y) (ht : t ∈ L) (hed : e ≤ d) :

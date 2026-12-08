@@ -35,7 +35,7 @@ lemma jacobianAtOrigin_towerDecompositionBase (β : Fin j → G.O) (hβ : Desing
     simp only [linearPartMatrix, Matrix.of_apply, coeff_X, Matrix.one_apply]
     by_cases h : a = b
     · subst h; simp
-    · rw [if_neg, if_neg h]
+    · rw [ite_eq_right, ite_eq_right h]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   rw [hM, Matrix.det_one]
 

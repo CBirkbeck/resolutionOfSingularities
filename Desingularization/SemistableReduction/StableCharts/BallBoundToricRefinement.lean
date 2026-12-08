@@ -36,7 +36,7 @@ theorem existsStableToricRefinementOfBallBound_of_pointExtends (hToricRefinement
   refine ⟨C', hTC, fun C'' hC'' t => ?_⟩
   have h1 := hMemLocalHenselization t true
   have h2 := hMemLocalHenselization t false
-  simp only [autOrSymm, if_true, Bool.false_eq_true, if_false] at h1 h2
+  simp only [autOrSymm, ite_true, Bool.false_eq_true, ite_false] at h1 h2
   obtain ⟨hA, hA'⟩ := map_mem_of_isToricRefinement hTC H (g t) (hga t).1 (fun f hf => H.mem_subalgebra_iff.2 (h1.1 f hf))
     (fun i => H.mem_subalgebra_iff.2 (h1.2 i))
   obtain ⟨hB, hB'⟩ := map_mem_of_isToricRefinement hTC H (g t).symm (valuation_symm_apply (hga t).1)

@@ -43,7 +43,7 @@ theorem mem_of_sum_mem_of_le_homogeneousPart (G : TorusGrading Λ K j) {N : Subm
         sub_self])
   intro l hl
   have := key l (Finset.mem_union_left _ hl)
-  simp only [hl, if_true, sub_eq_zero] at this
+  simp only [hl, ite_true, sub_eq_zero] at this
   rw [this]; exact (hd l).2
 
 theorem pow_mem_piece (G : TorusGrading Λ K j) {s : K} {l : Fin j → ℤ} (hs : s ∈ G.pc l) (n : ℕ) : s ^ n ∈ G.pc (n • l) := by

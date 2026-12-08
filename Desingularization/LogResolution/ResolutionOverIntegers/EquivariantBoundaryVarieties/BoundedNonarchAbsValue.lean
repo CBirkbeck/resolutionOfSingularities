@@ -45,7 +45,7 @@ noncomputable def extendDiv (v : A → ℝ) (x : K) : ℝ := by
 theorem extendDiv_div (hv : IsBoundedNonarchAbsValue v) (a b : A) (hb : v b ≠ 0) : extendDiv v ((a : K) / b) = v a / v b := by
   have h : ∃ a' b' : A, v b' ≠ 0 ∧ (a : K) / b = a' / b' := ⟨a, b, hb, rfl⟩
   unfold extendDiv
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨hb', e⟩ := h.choose_spec.choose_spec
   rw [div_eq_div_iff (coe_ne_zero_of_ne_zero hv hb) (coe_ne_zero_of_ne_zero hv hb')] at e
   have e' : a * h.choose_spec.choose = h.choose * b := Subtype.ext (by push_cast; exact e)
@@ -117,7 +117,7 @@ noncomputable def toPoint (hv : IsBoundedNonarchAbsValue v) : LocalSeminorm k K 
   R := localizationAt A (ker hv)
   v := extendDiv v
   junk := fun x hx => by
-    unfold extendDiv; rw [dif_neg]; exact fun h => hx ((mem_localizationAt_ker_iff hv).2 h)
+    unfold extendDiv; rw [dite_eq_right]; exact fun h => hx ((mem_localizationAt_ker_iff hv).2 h)
   nonneg := extendDiv_nonneg hv
   one := extendDiv_one hv
   mul := extendDiv_mul hv

@@ -609,20 +609,20 @@ theorem isClopen_preimage_admissibleSet (hOm : ExistsGaussNormFieldBoundedSeries
     constructor
     · intro hU
       refine ⟨?_, ?_⟩
-      · simp only [V₁, Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq]
+      · simp only [V₁, Set.mem_iInter, Set.mem_inter_iff, Set.mem_ofPred_eq]
         intro a l I _
         exact ⟨lt_of_le_of_lt ((mul_le_of_le_one_right (TowerConnectedness.apply_nonneg_of_mem_tensorSpectrum hx _) (hr _)).trans
             (hU.2 a l I).1) he1,
           lt_of_le_of_lt ((mul_le_of_le_one_right (TowerConnectedness.apply_nonneg_of_mem_tensorSpectrum hx _) (hr _)).trans
             (hU.2 a l I).2) he1⟩
-      · simp only [V₂, Set.mem_iInter, Set.mem_setOf_eq]
+      · simp only [V₂, Set.mem_iInter, Set.mem_ofPred_eq]
         intro r l I _
         rw [hU.1 r l I, zero_mul]; exact S.hε₁
     · intro hV
       have hV1 := hV.1
       have hV2 := hV.2
-      simp only [V₁, Set.mem_iInter, Set.mem_inter_iff, Set.mem_setOf_eq] at hV1
-      simp only [V₂, Set.mem_iInter, Set.mem_setOf_eq] at hV2
+      simp only [V₁, Set.mem_iInter, Set.mem_inter_iff, Set.mem_ofPred_eq] at hV1
+      simp only [V₂, Set.mem_iInter, Set.mem_ofPred_eq] at hV2
       have hg : WeightedTensorCoeffBounded Kc S.taylor S.frameMatrix x μ₁ (Real.exp S.t₀) := by
         intro a l I
         by_cases hI : I.degree ≤ N
@@ -710,7 +710,7 @@ theorem isClosed_sup_closure_singleton_of_isIntegral {Kb : Type u} [NormedField 
     rw [IntermediateField.adjoin_toSubfield, Subfield.closure_union, hr, Subfield.closure_eq]
   haveI : FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule :=
     inferInstanceAs (FiniteDimensional Kc (IntermediateField.adjoin Kc {θ}))
-  have := Submodule.closed_of_finiteDimensional (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
+  have := Submodule.isClosed_of_finiteDimensional (IntermediateField.adjoin Kc {θ}).toSubalgebra.toSubmodule
   rw [hK1]
   exact this
 

@@ -107,7 +107,7 @@ theorem forall_leaf_stable_of_existsRegularLogBlowupPair (hP : ExistsRegularLogB
     · subst h; exact hr
     · exact hWr l
   · dsimp only
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     split_ifs with h
     · subst h
       obtain ⟨R, ⟨hR, -⟩, c⟩ := hWp 0 w hw h0 h1 hc

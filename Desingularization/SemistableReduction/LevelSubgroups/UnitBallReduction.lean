@@ -108,15 +108,15 @@ lemma exists_integers_lift_of_hasReduction (G : MvPolynomial (Fin U.M) U.K') (Gb
   refine ⟨∑ β ∈ G.support, monomial β ⟨coeff β G, mem_valuationSubring_iff_norm_le_one.2 (h β).1⟩, ?_, ?_⟩
   · refine MvPolynomial.ext _ _ fun β => ?_
     rw [coeff_map, coeff_sum, Finset.sum_eq_single β]
-    · rw [coeff_monomial, if_pos rfl]; rfl
-    · intro b _ hb; rw [coeff_monomial, if_neg hb]
-    · intro hβ; rw [coeff_monomial, if_pos rfl]
+    · rw [coeff_monomial, ite_eq_left rfl]; rfl
+    · intro b _ hb; rw [coeff_monomial, ite_eq_right hb]
+    · intro hβ; rw [coeff_monomial, ite_eq_left rfl]
       exact Subtype.ext (notMem_support_iff.1 hβ)
   · refine MvPolynomial.ext _ _ fun β => ?_
     rw [coeff_map, coeff_sum, Finset.sum_eq_single β]
-    · rw [coeff_monomial, if_pos rfl, ← residue_coe]; exact (h β).2
-    · intro b _ hb; rw [coeff_monomial, if_neg hb]
-    · intro hβ; rw [coeff_monomial, if_pos rfl]
+    · rw [coeff_monomial, ite_eq_left rfl, ← residue_coe]; exact (h β).2
+    · intro b _ hb; rw [coeff_monomial, ite_eq_right hb]
+    · intro hβ; rw [coeff_monomial, ite_eq_left rfl]
       exact Subtype.ext (notMem_support_iff.1 hβ)
 
 lemma hasReduction_map_subtype (G' : MvPolynomial (Fin U.M) (integers U)) :

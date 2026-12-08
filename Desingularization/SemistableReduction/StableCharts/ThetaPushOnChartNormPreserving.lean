@@ -90,7 +90,7 @@ theorem thetaPushOnChart_close_add [CompleteSpace Ω] (Y : PushedEmbedding X) (h
     rw [hVA, hVB, norm_sub_rev] at this
     exact this
   · have := h2 i ⟨((b : K) : Ω), localRing_le_productChartRing X.C₁ b.2⟩ hb
-    rw [hVA, hVB, ← nnnorm_neg, neg_sub] at this
+    rw [hVA, hVB, ← nnNorm_neg, neg_sub] at this
     exact this
 
 end

@@ -17,7 +17,7 @@ theorem monomialWeight_add (w : Fin nB → Fin J → ℤ) (d d' : Fin nB →₀ 
 theorem monomialWeight_single (w : Fin nB → Fin J → ℤ) (i : Fin nB) (n : ℕ) : monomialWeight w (Finsupp.single i n) = n • w i := by
   classical
   simp only [monomialWeight, Finsupp.single_apply]
-  rw [Finset.sum_eq_single i (fun j _ hj => by rw [if_neg (Ne.symm hj), zero_smul]) (by simp), if_pos rfl]
+  rw [Finset.sum_eq_single i (fun j _ hj => by rw [ite_eq_right (Ne.symm hj), zero_smul]) (by simp), ite_eq_left rfl]
 end
 
 section
@@ -81,7 +81,7 @@ theorem nonempty_gradedRing_map_weightedLimitSubgroup (hc3 : ∀ (M : ℕ) (z : 
   have hX : ∀ d : Fin nB →₀ ℕ, π (monomial d 1) ∈ HomogeneousChartData.weightPiece ρ (monomialWeight w d) := fun d => by
     induction d using Finsupp.induction_linear with
     | zero => simpa [monomialWeight_zero] using HomogeneousChartData.one_mem_weightPiece ρ
-    | add d d' h h' => simpa [monomial_mul, ← map_mul, monomialWeight_add] using HomogeneousChartData.mul_mem_weightPiece ρ h h'
+    | add d d' h h' => simpa [monomial_mul_monomial, ← map_mul, monomialWeight_add] using HomogeneousChartData.mul_mem_weightPiece ρ h h'
     | single i n =>
       rw [← X_pow_eq_monomial, map_pow, HomogeneousChartData.mem_weightPiece_iff, map_pow, hρ, eval₂Hom_X', AddMonoidAlgebra.single_pow,
         monomialWeight_single]
@@ -119,7 +119,7 @@ theorem nonempty_gradedRing_map_weightedLimitSubgroup (hc3 : ∀ (M : ℕ) (z : 
     (fun m s d hs l k => by
       rw [HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) l]
       by_cases h : m + monomialWeight w d = l
-      · rw [if_pos h, HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) k, h]; simp only [eq_comm]
+      · rw [ite_eq_left h, HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) k, h]; simp only [eq_comm]
       · simp [h])
   have himg : ∀ b l, (ρ b).coeff l ∈ (weightedLimitSubgroup 𝒢 ι₁ bv w l).map q.toAddMonoidHom := ind
     (fun b => ∀ l, (ρ b).coeff l ∈ (weightedLimitSubgroup 𝒢 ι₁ bv w l).map q.toAddMonoidHom) (fun l => by simpa using zero_mem _)
@@ -138,7 +138,7 @@ theorem nonempty_gradedRing_map_weightedLimitSubgroup (hc3 : ∀ (M : ℕ) (z : 
       rw [e', y.as_sum, map_sum]
       exact sum_mem fun d _ => by simpa using hmono (l - monomialWeight w d) _ d (hy d)
     · have := himg b l
-      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hb l, if_pos rfl] at this
+      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hb l, ite_eq_left rfl] at this
   rw [heq]
   exact ⟨HomogeneousChartData.gradedRingOfCoaction hε hco⟩
 

@@ -135,13 +135,13 @@ open Classical in
 noncomputable def substTaylorExtByZero (x : P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P := if h : x ∈ Y.T.KK then substTaylorHom Y ⟨x, h⟩ else 0
 
 lemma substTaylorExtByZero_eq_substTaylorHom (x : Y.T.KK) : substTaylorExtByZero Y x = substTaylorHom Y x := by
-  rw [substTaylorExtByZero, dif_pos x.2]
+  rw [substTaylorExtByZero, dite_eq_left x.2]
 
 lemma substTaylorExtByZero_add {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x + y) = substTaylorExtByZero Y x + substTaylorExtByZero Y y := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.KK.add_mem hx hy), substTaylorExtByZero, dif_pos hx, substTaylorExtByZero, dif_pos hy, ← map_add]; rfl
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.add_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_add]; rfl
 
 lemma substTaylorExtByZero_mul {x y : P} (hx : x ∈ Y.T.KK) (hy : y ∈ Y.T.KK) : substTaylorExtByZero Y (x * y) = substTaylorExtByZero Y x * substTaylorExtByZero Y y := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dif_pos hx, substTaylorExtByZero, dif_pos hy, ← map_mul]; rfl
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.KK.mul_mem hx hy), substTaylorExtByZero, dite_eq_left hx, substTaylorExtByZero, dite_eq_left hy, ← map_mul]; rfl
 
 lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : ∀ i, f i ∈ Y.T.KK) :
     substTaylorExtByZero Y (∑ i, f i) = ∑ i, substTaylorExtByZero Y (f i) := by
@@ -151,20 +151,20 @@ lemma substTaylorExtByZero_sum {ι : Type*} [Fintype ι] (f : ι → P) (hf : �
   exact Finset.sum_congr rfl fun i _ => (substTaylorExtByZero_eq_substTaylorHom Y (g i)).symm
 
 lemma substTaylorExtByZero_of_mem_coeffField {x : P} (hx : x ∈ Y.T.K') : substTaylorExtByZero Y x = C x := by
-  rw [substTaylorExtByZero, dif_pos (Y.T.le₂ hx)]; exact substTaylorHom_coeffField Y ⟨x, hx⟩
+  rw [substTaylorExtByZero, dite_eq_left (Y.T.le₂ hx)]; exact substTaylorHom_coeffField Y ⟨x, hx⟩
 
 lemma norm_coeff_substTaylorExtByZero_le {x : P} (hx : x ∈ Y.T.KK) (I) : ‖coeff I (substTaylorExtByZero Y x)‖ ≤ ‖x‖ := by
-  rw [substTaylorExtByZero, dif_pos hx]; exact norm_coeff_substTaylorHom_le Y _ I
+  rw [substTaylorExtByZero, dite_eq_left hx]; exact norm_coeff_substTaylorHom_le Y _ I
 
 lemma constantCoeff_substTaylorExtByZero {x : P} (hx : x ∈ Y.T.KK) : constantCoeff (substTaylorExtByZero Y x) = x := by
-  rw [substTaylorExtByZero, dif_pos hx]; exact constantCoeff_substTaylorHom Y _
+  rw [substTaylorExtByZero, dite_eq_left hx]; exact constantCoeff_substTaylorHom Y _
 
 lemma substTaylorExtByZero_of_mem_closure {x : P} (hx : x ∈ closure (Y.T.K' : Set P)) (hxK : x ∈ Y.T.KK) : substTaylorExtByZero Y x = C x := by
   classical
   ext I
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_substTaylorExtByZero Y hxK, coeff_zero_C]
-  · rw [coeff_C, if_neg hI]
+  · rw [coeff_C, ite_eq_right hI]
     by_contra hne
     have hpos : 0 < ‖coeff I (substTaylorExtByZero Y x)‖ := norm_pos_iff.2 hne
     obtain ⟨b, hb, hd⟩ := Metric.mem_closure_iff.1 hx _ hpos
@@ -172,7 +172,7 @@ lemma substTaylorExtByZero_of_mem_closure {x : P} (hx : x ∈ closure (Y.T.K' : 
     have e : x = (x - b) + b := by ring
     have h1 : coeff I (substTaylorExtByZero Y x) = coeff I (substTaylorExtByZero Y (x - b)) := by
       conv_lhs => rw [e]
-      rw [substTaylorExtByZero_add Y (Y.T.KK.sub_mem hxK hbK) hbK, map_add, substTaylorExtByZero_of_mem_coeffField Y hb, coeff_C, if_neg hI, add_zero]
+      rw [substTaylorExtByZero_add Y (Y.T.KK.sub_mem hxK hbK) hbK, map_add, substTaylorExtByZero_of_mem_coeffField Y hb, coeff_C, ite_eq_right hI, add_zero]
     have h2 := norm_coeff_substTaylorExtByZero_le Y (Y.T.KK.sub_mem hxK hbK) I
     rw [← h1, ← dist_eq_norm] at h2
     linarith
@@ -339,7 +339,7 @@ lemma norm_coeff_substTaylorExtByZero_sum_lt_one_of_mem_closure {M : ℕ} (hh : 
   have hThV : substTaylorExtByZero Y V = ∑ i, C (π' (γ' i)) * substTaylorExtByZero Y (vv i) := by
     rw [hVF, substTaylorExtByZero_sum Y _ (fun i => Y.T.KK.mul_mem (Y.T.le₂ (hπK _)) (hvK i))]
     exact Finset.sum_congr rfl fun i _ => by rw [substTaylorExtByZero_mul Y (Y.T.le₂ (hπK _)) (hvK i), substTaylorExtByZero_of_mem_coeffField Y (hπK _)]
-  have hTh0 : substTaylorExtByZero Y 0 = 0 := by rw [substTaylorExtByZero, dif_pos Y.T.KK.zero_mem]; exact map_zero (substTaylorHom Y)
+  have hTh0 : substTaylorExtByZero Y 0 = 0 := by rw [substTaylorExtByZero, dite_eq_left Y.T.KK.zero_mem]; exact map_zero (substTaylorHom Y)
   have hcV : ‖coeff I (substTaylorExtByZero Y V)‖ < 1 := by
     rw [hThV, map_sum]
     refine norm_sum_lt_of_forall_norm_lt _ one_pos fun i => ?_
@@ -393,7 +393,7 @@ lemma residueSeriesHom_mem_constantsSubring_of_mem_coeffField (y : unitBallSubri
   classical
   rw [residueSeriesHom_mem_constantsSubring_iff]
   intro I hI
-  rw [show (⟨y.1, y.2.1⟩ : Y.T.KK) = ⟨y.1, Y.T.le₂ hy⟩ from rfl, substTaylorHom_coeffField Y ⟨y.1, hy⟩, coeff_C, if_neg hI,
+  rw [show (⟨y.1, y.2.1⟩ : Y.T.KK) = ⟨y.1, Y.T.le₂ hy⟩ from rfl, substTaylorHom_coeffField Y ⟨y.1, hy⟩, coeff_C, ite_eq_right hI,
     norm_zero]
   exact zero_lt_one
 
@@ -568,13 +568,13 @@ theorem noLowerTriangularFrameNearOfGaussCompositumClosure (k : Type u) [Field k
     refine supNorm_lt_one (isRestricted_sub_C hres _) fun I => ?_
     by_cases hI : I = 0
     · subst hI; simp
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]; exact hlt I hI
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hlt I hI
   have key := hys2 (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)))
     (Finsupp.single ⟨0, hl⟩ 1)
   have hc1 : (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)) :
       MvPolynomial (Fin (n - j)) P).coeff (Finsupp.single ⟨0, hl⟩ 1) = 1 := by
     rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
-      if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, if_pos rfl]
+      ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, ite_eq_left rfl]
   have hae : MvPolynomial.aeval ys (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩))) =
       ys ⟨0, hl⟩ - C (constantCoeff (ys ⟨0, hl⟩)) := by
     rw [map_sub, MvPolynomial.aeval_X, MvPolynomial.aeval_C, MvPowerSeries.algebraMap_apply,

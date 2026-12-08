@@ -175,7 +175,7 @@ private lemma Desingularization.LogResolution.finiteDimensional_and_isSeparable_
 
 private lemma Desingularization.LogResolution.le_of_forall_one_lt_le_mul {X Y : ℝ} (hY : 0 ≤ Y) (h : ∀ c : ℝ, 1 < c → X ≤ c * Y) : X ≤ Y := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   rcases hY.lt_or_eq with hY0 | hY0
   · have h1 := h ((X / Y + 1) / 2) (by
       have : 1 < X / Y := (one_lt_div hY0).2 hlt
@@ -246,13 +246,13 @@ theorem gaussSectionAndNormFormula_of_gaussSectionOfResidueIndependent [CharP k 
       obtain ⟨e0, d0', r', he0, -, -, hsI, -⟩ := hF.lay
       have h1 := hsI i
       have h2 : (i : ℕ) < e0 := by omega
-      rw [if_pos h2] at h1
+      rw [ite_eq_left h2] at h1
       exact h1
     have htK2η : ∀ (m : ℕ) (hm : m < j), f₂ (tK2 ⟨m, hm⟩) = η (extendByZero t m) := by
       intro m hm
       have h1 := htK2.1 ⟨m, hm⟩
       have h2 : extendByZero t m = t (Fin.castLE hj ⟨m, hm⟩) := by
-        unfold extendByZero; rw [dif_pos (by omega)]; rfl
+        unfold extendByZero; rw [dite_eq_left (by omega)]; rfl
       rw [h2]; exact h1
     have hmemR : ∀ c : G.kap, η (c : K) ∈ f₂.fieldRange := fun c => by
       obtain ⟨y, hy, hyη⟩ := hkap c c.2

@@ -142,12 +142,12 @@ private lemma isWeightedRestricted_of_finite_support {R ε : ℝ} {f : MvPowerSe
 private lemma isWeightedRestricted_C {R ε : ℝ} (c : E) : IsWeightedRestricted R ε (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_finite_support {0} (Set.finite_singleton _) fun I hI => ?_
-  exact (by rw [coeff_C, if_neg (Set.mem_singleton_iff.not.1 hI)] : coeff I (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
+  exact (by rw [coeff_C, ite_eq_right (Set.mem_singleton_iff.not.1 hI)] : coeff I (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
 
 private lemma isWeightedRestricted_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : IsWeightedRestricted R ε (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   classical
   refine isWeightedRestricted_of_finite_support {Finsupp.single i 1} (Set.finite_singleton _) fun I hI => ?_
-  exact (by rw [coeff_X, if_neg (Set.mem_singleton_iff.not.1 hI)] : coeff I (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
+  exact (by rw [coeff_X, ite_eq_right (Set.mem_singleton_iff.not.1 hI)] : coeff I (X i : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0)
 
 private lemma isRestricted_renameEquiv {σ τ : Type} (e : σ ≃ τ) {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) :
     Desingularization.NonarchimedeanAnalysis.IsRestricted (renameEquiv E e f) := by
@@ -250,7 +250,7 @@ private lemma restrictYZero_C (c : E) : restrictYZero (C c : MvPowerSeries (Fin 
   · have : Finsupp.mapDomain Sum.inl J ≠ (0 : Fin m ⊕ Fin M1 →₀ ℕ) := by
       intro h'
       exact h (Finsupp.mapDomain_injective Sum.inl_injective (h'.trans Finsupp.mapDomain_zero.symm))
-    rw [if_neg this, if_neg h]
+    rw [ite_eq_right this, ite_eq_right h]
 
 private lemma restrictYZero_X_inl (l : Fin m) :
     restrictYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
@@ -262,7 +262,7 @@ private lemma restrictYZero_X_inl (l : Fin m) :
   · have : Finsupp.mapDomain Sum.inl J ≠ (Finsupp.single (Sum.inl l) 1 : Fin m ⊕ Fin M1 →₀ ℕ) := by
       intro h'
       exact h (Finsupp.mapDomain_injective Sum.inl_injective (h'.trans Finsupp.mapDomain_single.symm))
-    rw [if_neg this, if_neg h]
+    rw [ite_eq_right this, ite_eq_right h]
 
 private lemma restrictYZero_X_inr (r : Fin M1) :
     restrictYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
@@ -274,7 +274,7 @@ private lemma restrictYZero_X_inr (r : Fin M1) :
     have := DFunLike.congr_fun h' (Sum.inr r)
     rw [Finsupp.mapDomain_of_notMem_range _ _ (by simp), Finsupp.single_eq_same] at this
     exact zero_ne_one this
-  rw [if_neg this]
+  rw [ite_eq_right this]
 
 private lemma isRestricted_restrictYZero {R ε : ℝ} (hR : 1 ≤ R) {f : MvPowerSeries (Fin m ⊕ Fin M1) E}
     (hf : IsWeightedRestricted R ε f) : Desingularization.NonarchimedeanAnalysis.IsRestricted (restrictYZero f) := by

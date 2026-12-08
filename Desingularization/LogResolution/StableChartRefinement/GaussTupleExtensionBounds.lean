@@ -37,11 +37,11 @@ theorem norm_eval₂_sub_lt_one_of_near (R : Subalgebra k Ω) (hR : ∀ f ∈ R,
 
 theorem norm_le_one_of_isGaussTuple {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1) (i : Fin N) : ‖a i‖ ≤ 1 := by
   have h : ‖a i‖₊ = 1 := hG.1 i
-  rw [← coe_nnnorm, h]; simp
+  rw [← coe_nnNorm, h]; simp
 
 theorem norm_le_one_of_mem_centerRing (C : ValuationChart (normValuation Ω) L) : ∀ f ∈ C.R, ‖f‖ ≤ 1 := fun f hf => by
   have h := MonomialElements.nnnorm_le_one_of_mem_centerRing C hf
-  rw [← coe_nnnorm]; exact_mod_cast h
+  rw [← coe_nnNorm]; exact_mod_cast h
 
 theorem norm_le_one_of_mem_centerSubalgebraAdjoin (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1)
     (f : Ω) (hf : f ∈ centerSubalgebraSupAdjoin C a) : ‖f‖ ≤ 1 := by
@@ -50,7 +50,7 @@ theorem norm_le_one_of_mem_centerSubalgebraAdjoin (C : ValuationChart (normValua
   have e := (norm_eval₂_sub_lt_one_of_near C.R (norm_le_one_of_mem_centerRing C) a a (norm_le_one_of_isGaussTuple hG) (fun i => by simp) C.R.val
     (fun f => by simp) Q).1
   have hh : ‖h‖₊ = 1 := h1
-  rw [norm_div, ← coe_nnnorm h, hh, NNReal.coe_one, div_one]; exact e
+  rw [norm_div, ← coe_nnNorm h, hh, NNReal.coe_one, div_one]; exact e
 
 theorem exists_extension_to_centerSubalgebraAdjoin (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1)
     (P : C.R →ₐ[k] Ω) (hP : ∀ f : C.R, ‖P f - f‖ < 1) (v : Fin N → Ω) (hv : ∀ i, ‖v i - a i‖ < 1) :
@@ -70,7 +70,7 @@ theorem exists_extension_to_centerSubalgebraAdjoin (C : ValuationChart (normValu
   have hφ0 : ∀ h : B, ‖(h : Ω)‖₊ = 1 → φ h ≠ 0 := by
     intro h h1 e
     have h2 := hφB h
-    have hu : ‖(h : Ω)‖ = 1 := by rw [← coe_nnnorm, h1, NNReal.coe_one]
+    have hu : ‖(h : Ω)‖ = 1 := by rw [← coe_nnNorm, h1, NNReal.coe_one]
     rw [e, zero_sub, norm_neg, hu] at h2
     exact lt_irrefl _ h2
   obtain ⟨φ', hφ'⟩ := MonomialElements.exists_extend_to_centerSubalgebra B φ hφ0
@@ -88,7 +88,7 @@ theorem exists_extension_to_centerSubalgebraAdjoin (C : ValuationChart (normValu
     have h0 : h ≠ 0 := by intro e; rw [e, map_zero] at h1; exact zero_ne_one h1
     have hfg : (f : Ω) * h = g := by rw [hf, div_mul_cancel₀ _ h0]
     have hfe : f * ιB hB = ιB gB := Subtype.ext hfg
-    have hh1 : ‖h‖ = 1 := by have h1' : ‖h‖₊ = 1 := h1; rw [← coe_nnnorm, h1', NNReal.coe_one]
+    have hh1 : ‖h‖ = 1 := by have h1' : ‖h‖₊ = 1 := h1; rw [← coe_nnNorm, h1', NNReal.coe_one]
     have hφh : ‖φ hB‖ = 1 := by
       rw [← hh1]; exact PointExtension.norm_eq_of_norm_sub_lt (by rw [hh1]; exact hφB hB)
     have e1 : φ' f * φ hB = φ gB := by rw [← hφ', ← hφ', ← map_mul]; exact congrArg φ' hfe

@@ -94,14 +94,14 @@ noncomputable def tensorProductMap : N ⊗[C] N →+* Nh ⊗[algClosureTopologic
     { (Algebra.TensorProduct.includeLeftRingHom).comp j with
       commutes' := fun c => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply,
+          MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply,
           Algebra.TensorProduct.includeLeftRingHom_apply]
         rfl }
   let g : N →ₐ[C] Nh ⊗[algClosureTopologicalClosure (C := C) j] Nh :=
     { (Algebra.TensorProduct.includeRight.toRingHom).comp j with
       commutes' := fun c => by
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
+          MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
           RingHom.coe_coe, Algebra.TensorProduct.includeRight_apply]
         exact (coe_tmul_one_eq_one_tmul j (cC c)).symm }
   (Algebra.TensorProduct.lift f g (fun _ _ => Commute.all _ _)).toRingHom

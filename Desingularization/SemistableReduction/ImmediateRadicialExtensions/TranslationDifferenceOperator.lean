@@ -90,7 +90,7 @@ lemma comp_translation_artinSchreierSubst (hπ : ‖π‖ < 1) (m : Fin j) :
     simp only [↓reduceIte]
     rw [comp_sub_of_admissible hA h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_pow (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) p)
       (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m)), comp_pow_of_isAdmissible hA h0 hπ (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_X]
-    simp only [translation, if_true]
+    simp only [translation, ite_true]
     rw [add_pow_char, ← map_pow]
     have : π ^ p = π ^ (p - 1) * π := by
       rw [← pow_succ, Nat.sub_add_cancel hp.out.one_lt.le]

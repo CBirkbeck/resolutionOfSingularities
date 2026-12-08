@@ -130,7 +130,7 @@ theorem norm_coeff_differenceError_le {f : Desingularization.NonarchimedeanAnaly
   classical
   have hA := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg f
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hK : ∀ K, ‖coeff J (differenceError τ π f)‖ ≤ (Desingularization.NonarchimedeanAnalysis.supNorm f * max ‖π‖⁻¹ 1) * ρ ^ K := by
     intro K
     set N := J.degree + K

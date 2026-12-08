@@ -19,7 +19,7 @@ theorem isPerfectPrimeField_bot (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [
   refine ⟨inferInstance, ?_, ?_⟩
   · intro c
     let _ : Algebra (ZMod p) K := ZMod.algebra K p
-    have hb := Subfield.bot_eq_of_zMod_algebra (K := K) p
+    have hb := Subfield.bot_eq_of_zmod_algebra (K := K) p
     have hmem : (c : K) ∈ (algebraMap (ZMod p) K).fieldRange := hb ▸ c.2
     obtain ⟨x, hx⟩ := hmem
     have hc' : c = ((x.val : ℕ) : (⊥ : Subfield K)) := by

@@ -36,7 +36,7 @@ theorem coeff_X_pow_mul_expand (r r0 m : ℕ) (hr : r < p) (hr0 : r0 < p) (H : K
   by_cases hrr : r = r0
   · subst hrr
     simp [Nat.mul_div_cancel_left _ hp.out.pos]
-  · rw [if_neg hrr]
+  · rw [ite_eq_right hrr]
     split_ifs with h1 h2
     · exfalso
       obtain ⟨k, hk⟩ := h2
@@ -75,7 +75,7 @@ theorem isPBasis_xConsC (h : IsPBasis p t) : IsPBasis p (xConsC t) := by
         fun _ _ => rfl
       have hs2 : ∀ (r : Fin p) (I : ι → Fin p),
           (fun i => (Equiv.piOptionEquivProd.symm (r, I) : Option ι → Fin p) (some i)) = I := fun _ _ => rfl
-      simp only [hs1, hs2, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h0
+      simp only [hs1, hs2, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h0
       exact hi _ h0
     intro J
     ext m

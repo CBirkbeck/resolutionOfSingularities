@@ -54,7 +54,7 @@ open Polynomial in
 lemma norm_le_one_of_eval_eq_zero_of_monic (F : Q[X]) (hm : F.Monic) (hF : ∀ i, ‖F.coeff i‖ ≤ 1) {z : Q}
     (hz : F.eval z = 0) : ‖z‖ ≤ 1 := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   rw [eval_eq_sum_range, Finset.sum_range_succ, hm.coeff_natDegree, one_mul] at hz
   have hS : ‖∑ i ∈ Finset.range F.natDegree, F.coeff i * z ^ i‖ < ‖z ^ F.natDegree‖ := by
     refine norm_sum_lt_of_forall_lt _ _ (by rw [norm_pow]; positivity) fun i hi => ?_

@@ -192,7 +192,7 @@ theorem exists_monomial_hull_of_subring (hk : ∀ c : k, algebraMap k Ω c ∈ (
         rw [this, sub_self, norm_zero]; exact norm_pos_iff.2 (C.monomialCoords_ne_zero i)⟩
       rw [← hx]; exact hσ.trans this
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     set m := ‖∏ i, C.x i ^ α i‖
     have hb0 : 0 ≤ b := by simpa using hb' 0 zero_lt_one
     have hm : 0 < m := hb0.trans_lt hlt

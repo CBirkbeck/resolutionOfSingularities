@@ -17,7 +17,7 @@ theorem idealNorm_eq_zero_of_not_isCentredAt {W : PointSpace k K} {J : IdealShea
     idealNorm W J w = 0 := by
   unfold idealNorm
   have : {t | ∃ R ∈ W, w.IsCentredAt R ∧ ∃ f ∈ J R, t = w.v f} = (∅ : Set ℝ) := by
-    ext t; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    ext t; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨R, hR, hc, -⟩; exact h ⟨R, hR, hc⟩
   rw [this, Real.sSup_empty]
 end

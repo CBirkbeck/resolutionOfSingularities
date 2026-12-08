@@ -31,7 +31,7 @@ theorem isMonomialInCompletion_pow {m : Ω} (hm : IsMonomialInCompletion w R x m
 include hw hx0 in
 theorem isMonomialInCompletion_zpow {m : Ω} (hm : IsMonomialInCompletion w R x m) (z : ℤ) : IsMonomialInCompletion w R x (m ^ z) := by
   cases z with
-  | ofNat k => rw [Int.ofNat_eq_coe, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
+  | ofNat k => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
   | negSucc k => rw [zpow_negSucc]; exact isMonomialInCompletion_inv w R x (isMonomialInCompletion_pow w R hw x hx0 hm _)
 
 include hw hx0 in
@@ -164,7 +164,7 @@ theorem sum_range_eq_add_mul_sum_ite {Ω : Type u} [Field Ω] (N k0 : ℕ) (hk :
     · subst h; simp [h0]
     · simp [h, h1 j h]
   rw [Finset.sum_congr rfl (fun j _ => this j), Finset.sum_add_distrib, Finset.sum_ite_eq',
-    if_pos (Finset.mem_range.2 (by omega)), Finset.mul_sum]
+    ite_eq_left (Finset.mem_range.2 (by omega)), Finset.mul_sum]
 
 theorem eval_mem_of_coeff_mem {Ω : Type u} [Field Ω] (T : Subring Ω) (f : Polynomial Ω) (hcoef : ∀ i, f.coeff i ∈ T)
     {z : Ω} (hz : z ∈ T) : f.eval z ∈ T := by

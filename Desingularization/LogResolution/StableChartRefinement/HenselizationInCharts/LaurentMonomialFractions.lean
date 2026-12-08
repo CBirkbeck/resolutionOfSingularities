@@ -64,7 +64,7 @@ theorem coe_ne_zero_of_apply_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 
 
 theorem evalFraction_eq_of_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : Ω) / b) : evalFraction π s = π a / π b := by
   have hg : IsFractionDefinedAt π s := ⟨a, b, hb, hs⟩
-  rw [evalFraction, dif_pos hg]
+  rw [evalFraction, dite_eq_left hg]
   obtain ⟨hb', hs'⟩ := hg.choose_spec.choose_spec
   set a' := hg.choose
   set b' := hg.choose_spec.choose

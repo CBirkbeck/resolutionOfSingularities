@@ -92,7 +92,7 @@ theorem exists_decomposition_map_of_isometry (i : P →+* Q) (hi : ∀ x, ‖i x
     rw [← h1]
     by_cases hKI : K = I
     · subst hKI; simp
-    · rw [if_neg (Ne.symm hKI), if_neg hKI]
+    · rw [ite_eq_right (Ne.symm hKI), ite_eq_right hKI]
   have hsw : ∀ k e, ∑' I, t k e I * β k e = (∑' I, t k e I) * β k e := fun k e => tsum_mul_right
   simp_rw [hcoef, ← hsw]
   have step1 : ∀ k, ∑ e ∈ D, ∑' I, t k e I * β k e = ∑' I, ∑ e ∈ D, t k e I * β k e := fun k =>

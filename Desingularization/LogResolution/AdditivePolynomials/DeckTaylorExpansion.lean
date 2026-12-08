@@ -14,7 +14,7 @@ lemma evalTsum_zero (f : Desingularization.NonarchimedeanAnalysis.Polydisc.Polyd
   · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval]
   · intro I hI
     obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by
-      by_contra hc; push_neg at hc; exact hI (Finsupp.ext hc)
+      by_contra hc; push Not at hc; exact hI (Finsupp.ext hc)
     have : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (0 : Fin j → P) I = 0 := by
       rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval, Finsupp.prod]
       exact Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hm) (by simp [hm])

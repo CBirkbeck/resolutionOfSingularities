@@ -44,11 +44,11 @@ theorem compExpand_C {σ₁ σ₂ : Type} (τ₁ : K →ₐ[k] MvPowerSeries σ�
   ext d
   rw [coeff_compExpand, h₂, coeff_C, coeff_C]
   by_cases hd2 : (Finsupp.sumFinsuppEquivProdFinsupp d).2 = 0
-  · rw [if_pos hd2, h₁, coeff_C]
+  · rw [ite_eq_left hd2, h₁, coeff_C]
     by_cases hd1 : (Finsupp.sumFinsuppEquivProdFinsupp d).1 = 0
-    · rw [if_pos hd1, if_pos ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).2 ⟨hd1, hd2⟩)]
-    · rw [if_neg hd1, if_neg (fun h => hd1 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).1)]
-  · rw [if_neg hd2, map_zero, map_zero, if_neg (fun h => hd2 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).2)]
+    · rw [ite_eq_left hd1, ite_eq_left ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).2 ⟨hd1, hd2⟩)]
+    · rw [ite_eq_right hd1, ite_eq_right (fun h => hd1 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).1)]
+  · rw [ite_eq_right hd2, map_zero, map_zero, ite_eq_right (fun h => hd2 ((eq_zero_iff_sumFinsuppEquivProdFinsupp d).1 h).2)]
 
 theorem compExpand_eq_subst_groupLaw_extension (hSA : CoeffSpanProperties k) (hDeformationExtensionProperties : DeformationExtensionProperties k) (i : K →ₐ[k] K') (v : ι → K')
     (hQ2 : IntermediateField.adjoin k (Set.range i ∪ Set.range v) = ⊤)

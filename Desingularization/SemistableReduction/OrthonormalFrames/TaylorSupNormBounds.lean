@@ -69,7 +69,7 @@ lemma norm_evalAt_sub_constantCoeff_le {b : σ → Q} {r : ℝ} (hr0 : 0 ≤ r) 
       · rw [h, coeff_zero_eq_constantCoeff_apply, sub_self, norm_zero]; exact hB
       · rw [sub_zero]; exact hf I) (fun I hI => by
       have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
-      rw [this, map_sub, coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
+      rw [this, map_sub, coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
   simpa using this
 
 end
@@ -142,7 +142,7 @@ theorem supN_le_supN_sum_subst_mul_prod_taylor_pow (hp : 0 < p) (hTP : TaylorPoi
   set Gd : MvPolynomial (Fin m) E.Q := ∑ J ∈ s, MvPolynomial.monomial J (d J) with hGd
   have hGd0 : MvPolynomial.coeff I₀ Gd = d I₀ := by
     simp only [hGd, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-      if_pos hI₀]
+      ite_eq_left hI₀]
   have hind' := norm_coeff_le_supN_aeval_map ι hι y (fun l => isRestr_of_mem_span_expansion T (hyS l)) hyI hind Gd I₀
   rw [hGd0, hd, hgsn] at hind'
   have hGb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (MvPolynomial.aeval yQ Gd) := isBdd_aeval (fun l => isBdd_of_hasCoeffNormLeOne (hyQI l)) Gd

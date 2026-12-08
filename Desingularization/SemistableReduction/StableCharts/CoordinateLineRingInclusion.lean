@@ -23,7 +23,7 @@ theorem inv_mem_localSubalgebra_of_norm_eq_one {x : Ω} (hx : x ∈ A.Sg) (h1 : 
   obtain ⟨g, hg, h, hh, hh1, rfl⟩ := hx'
   have hh1' : ‖h‖ = 1 := by
     have : ‖h‖₊ = 1 := hh1
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hg1 : ‖g‖ = 1 := by rw [norm_div, hh1', div_one] at h1; exact h1
   have : (g / h)⁻¹ ∈ (A.Sg : Set Ω) := by
     rw [localSubalgebra_eq_localizationAtCenter]
@@ -82,7 +82,7 @@ theorem axisRing_ringHom_ext (ψ₁ ψ₂ : axisRing A →+* Ω) (hk : ∀ c : k
   have hh0 : axisRingInclusion A h' ≠ 0 := by intro h0; rw [h0, map_zero] at hh1; exact zero_ne_one hh1
   have hn1 : ‖axisRingInclusion A h'‖ = 1 := by
     have : ‖axisRingInclusion A h'‖₊ = 1 := hh1
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hinv : (axisRingInclusion A h')⁻¹ ∈ A.Sg := inv_mem_localSubalgebra_of_norm_eq_one A (mem_localSubalgebra_of_mem_adjoin A hhm) hn1
   let hi : axisRing A := ⟨(h' : L)⁻¹, by
     show (((h' : L)⁻¹ : L) : Ω) ∈ A.Sg

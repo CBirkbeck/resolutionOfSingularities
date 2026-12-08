@@ -12,7 +12,7 @@ theorem isAlgebraic_of_forall_eq_div {F E : Type u} [Field F] [Field E] [Algebra
   · refine ⟨C ⟨s, hs⟩ * X - C ⟨r, hr⟩, ?_, ?_⟩
     · intro h0; apply hs0
       have h1 := congrArg (fun q => q.coeff 1) h0
-      simp only [coeff_sub, coeff_C_mul, coeff_X_one, mul_one, coeff_C, one_ne_zero, if_false, sub_zero,
+      simp only [coeff_sub, coeff_C_mul, coeff_X_one, mul_one, coeff_C, one_ne_zero, ite_false, sub_zero,
         coeff_zero] at h1
       exact congrArg Subtype.val h1
     · simp only [map_sub, map_mul, aeval_C, aeval_X]

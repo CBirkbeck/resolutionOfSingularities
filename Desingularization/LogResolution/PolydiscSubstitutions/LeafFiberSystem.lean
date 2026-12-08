@@ -42,7 +42,7 @@ theorem isFiberSystem_leafFiberAlgHom {p : ℕ} (η : K →ₐ[k] P) (Φ : M →
     rw [leafFiberAlgHom_eq_C_add_line Φ hj u hu w β' U A lam hw0 (fun l => (hU l).2) hA0 hline hlw (tb m) m (honly m) (hβ m),
       hcc]
   have hs : leafFiberAlgHom Φ hj u hu (tb (Fin.last j)) = C (η (tb (Fin.last j))) + C lam * toMvPowerSeriesAt (leafCoord hj) A := by
-    rw [hbase, if_pos rfl]
+    rw [hbase, ite_eq_left rfl]
   refine ⟨⟨⟨fun h => ?_, fun h I => ?_, fun b hb => ?_⟩, ?_, ?_⟩, hs⟩
   · rw [leafFiberAlgHom_apply, constantCoeff_subst_of_constantCoeff_eq_zero (constantCoeff_leafSubst hj hu)]; exact hvc.const h
   · rw [leafFiberAlgHom_apply]
@@ -52,7 +52,7 @@ theorem isFiberSystem_leafFiberAlgHom {p : ℕ} (η : K →ₐ[k] P) (Φ : M →
     refine algHom_eq_of_mem_adjoin (leafFiberAlgHom Φ hj u hu)
       ((IsScalarTower.toAlgHom k P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (n - j) P)).comp (η.comp M.val)) _ ?_ b hb
     rintro _ ⟨m, rfl⟩
-    rw [hbase, if_neg (Fin.castSucc_ne_last m), add_zero]
+    rw [hbase, ite_eq_right (Fin.castSucc_ne_last m), add_zero]
     simp [MvPowerSeries.algebraMap_apply]
   · exact jacobianAtOrigin_leafFiberAlgHom_ne_zero Φ hj u hu A lam _ hlam hA1 (tb (Fin.last j)) hs yv hdet
   · intro Q _ _ _ i hi σ' _ Ψ' hΨ'
@@ -151,14 +151,14 @@ theorem isFiberSystem_leafFiberAlgHom {p : ℕ} (η : K →ₐ[k] P) (Φ : M →
       rw [map_subst (hasSubst_of_constantCoeff_eq_zero fun _ => constantCoeff_X _),
         subst_subst_of_constantCoeff_eq_zero (fun _ => by rw [constantCoeff_map, constantCoeff_X, map_zero]) hτc]
       simp only [map_X, subst_X (hasSubst_of_constantCoeff_eq_zero hτc)]
-      have hz : τ (leafCoord hj) = θ := by rw [hτ_def]; exact dif_pos rfl
+      have hz : τ (leafCoord hj) = θ := by rw [hτ_def]; exact dite_eq_left rfl
       rw [hz]
       have := hθu ⟨m, hm⟩
       rw [powerSeries_subst_eq_subst] at this
       exact this
     · rw [map_X, subst_X (hasSubst_of_constantCoeff_eq_zero hτc), hτ_def]
       dsimp only
-      rw [dif_neg (show ¬ ((m : ℕ) - j = 0) by omega)]
+      rw [dite_eq_right (show ¬ ((m : ℕ) - j = 0) by omega)]
       congr 1; apply Fin.ext; show (m : ℕ) = j + ((m : ℕ) - j); omega
 
 end Desingularization.LogResolution.ArtinSchreierFlows.FiberAlgHom

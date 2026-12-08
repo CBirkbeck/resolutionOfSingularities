@@ -48,8 +48,8 @@ lemma mem_span_map_C_of_forall_eval_mem_span {m n : ℕ} (J : Set (MvPolynomial 
     have hc := congrArg (coeff β) hQ
     rw [coeff_sum, MvPolynomial.coeff_zero_apply] at hc
     by_cases hs : β ∈ G.support
-    · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, if_neg hb])
-        (fun h => absurd hs h), coeff_monomial, if_pos rfl] at hc
+    · rw [Finset.sum_eq_single β (fun b _ hb => by rw [coeff_monomial, ite_eq_right hb])
+        (fun h => absurd hs h), coeff_monomial, ite_eq_left rfl] at hc
       exact hℓ hc
     · exact hℓ (by rw [MvPolynomial.notMem_support_iff.mp hs, map_zero])
   have hFG : F = Φ G := by simp [G]

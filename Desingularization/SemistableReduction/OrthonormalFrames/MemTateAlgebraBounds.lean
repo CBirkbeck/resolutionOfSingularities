@@ -35,7 +35,7 @@ lemma memTateAlgebra_var (i : Fin m) : MemTateAlgebra K' w 1 (w i) := by
   · intro δ hδ
     apply (Set.finite_singleton (Finsupp.single i 1)).subset
     intro I hI
-    simp only [Set.mem_setOf_eq] at hI
+    simp only [Set.mem_ofPred_eq] at hI
     rw [coeff_X] at hI
     split_ifs at hI with h
     · exact h

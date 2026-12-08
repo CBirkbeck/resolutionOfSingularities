@@ -103,7 +103,7 @@ theorem of_isAffineModel_of_mapsCenterToHenselization (hB : IsLargeHahnField k �
   obtain ⟨C₀, hG₀, hC₀den, hC₂'LE, hlh, hr, hxr⟩ := HahnFieldRefinements.chartDescendsAlongEmbedding hw κg (adjoinTuple (adjoinTuple K ![Y.u]) Z.b) A₁' A₂' C₂' ϑ C'
     hTh.1 Z.full_adjoinTuple_gaussVars hTh.2.1 (numMonomialCoords_pos_of_norm_lt_one C' (f := Y.u) ⟨⟨Y.u, (le_sup_left : adjoinTuple K ![Y.u] ≤ _) ((le_sup_right : adjoin k _ ≤ _)
       (IntermediateField.subset_adjoin k _ ⟨0, rfl⟩))⟩, hϑv 0 _ rfl⟩
-      (nnnorm_ne_zero_iff.1 (Y.nnnorm_gaussVariable.trans_ne Y.ru_pos.ne')) (norm_variables_lt_one Z 0))
+      (nnNorm_ne_zero_iff.1 (Y.nnnorm_gaussVariable.trans_ne Y.ru_pos.ne')) (norm_variables_lt_one Z 0))
     hTh.2.2 hA₁'aff hA₂'aff hA₂'c hϑA hA₂C' (fun f hf h1 => hfull f hf (normValuation_lt_one_iff.1 h1)) hdenC'
     (fun i => by obtain ⟨e, h1, h2⟩ := hxrat i; exact ⟨e, h1, NNReal.eq (by simpa using h2)⟩)
   have hBall0 : IsUnitBallOfDynamics Z' D C₀ := isUnitBallOfDynamics_of_localHenselization_eq Z' D C₀ C' hG₀ hTh.2.2 hlh hr hxr hballC'

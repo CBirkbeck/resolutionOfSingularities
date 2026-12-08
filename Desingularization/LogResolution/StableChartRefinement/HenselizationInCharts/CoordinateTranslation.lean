@@ -172,7 +172,7 @@ theorem isTranslateByCoord_shiftAction {P : L →ₐ[k] Ω} (hP : PreservesValua
     obtain ⟨Q, rfl, e2, e3⟩ := exists_extend_sameGraded hL hr hG P hP Q₀ h3
     exact ⟨Q, ⟨(isCenterRingShift_norm_radius C j p hk (norm_restrictToCenterRing_apply C (preservesValuation_comp_inclusion hL hP)) (hb.trans_lt hR.2.1) hβ
       ⟨fun f => h1 (toField C f) f.2, fun i => h2 i _ rfl⟩).mono C j hb, e2⟩, e3⟩
-  rw [shiftAction, dif_pos h]
+  rw [shiftAction, dite_eq_left h]
   exact h.choose_spec
 
 theorem IsTranslateByCoord.comp {P Q Q' : L →ₐ[k] Ω} {s t : Ω} (h : IsTranslateByCoord C j r hL i₀ P t Q)

@@ -22,7 +22,7 @@ lemma gaussNorm_X (m : Fin j) : gaussNorm l (MvPolynomial.X m : MvPolynomial (Fi
   apply le_antisymm
   · apply gaussNorm_le_of_forall_weightedCoeffNorm_le
     intro I
-    rw [weightedCoeffNorm, MvPolynomial.coeff_X']
+    rw [weightedCoeffNorm, MvPolynomial.coeff_X]
     split_ifs with h
     · subst h; simp
     · simp

@@ -46,7 +46,7 @@ theorem isGaussPoint_identityPoint (Z : LaterGaussExtension Y) : Desingularizati
   refine ⟨fun i => ?_, fun q d => ?_⟩
   · have := hG.1 i
     rw [NormedField.valuation_apply] at this
-    have h : ‖Y.s' i‖ = 1 := by rw [← coe_nnnorm, this]; simp
+    have h : ‖Y.s' i‖ = 1 := by rw [← coe_nnNorm, this]; simp
     exact h.le
   · have h := hG.2 (MvPolynomial.map (restrictedValuation Z).integer.subtype q) d
     rw [coeff_map, eval₂_map] at h
@@ -60,7 +60,7 @@ noncomputable def parameterInteger (Z : LaterGaussExtension Y) : (restrictedValu
     show ‖Y.u‖ ≤ 1
     have := normValuation_parameter Y
     rw [NormedField.valuation_apply] at this
-    rw [← coe_nnnorm, this]; exact_mod_cast Y.ru_lt.le)⟩
+    rw [← coe_nnNorm, this]; exact_mod_cast Y.ru_lt.le)⟩
 
 theorem nnnorm_identityPoint_parameterInteger (Z : LaterGaussExtension Y) : ‖identityPoint Z (parameterInteger Z)‖₊ = Y.ru := by
   have := normValuation_parameter Y
@@ -70,7 +70,7 @@ theorem nnnorm_identityPoint_parameterInteger (Z : LaterGaussExtension Y) : ‖i
 theorem parameterInteger_ne_zero (Z : LaterGaussExtension Y) : parameterInteger Z ≠ 0 := by
   intro h
   have := nnnorm_identityPoint_parameterInteger Z
-  rw [h, map_zero, nnnorm_zero] at this
+  rw [h, map_zero, nnNorm_zero] at this
   exact (ne_of_lt Y.ru_pos) this
 
 theorem exists_integer_ne_zero_restrictedValuation_lt (Z : LaterGaussExtension Y) : ∀ θ : ℝ, 0 < θ →
@@ -78,7 +78,7 @@ theorem exists_integer_ne_zero_restrictedValuation_lt (Z : LaterGaussExtension Y
   intro θ hθ
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one hθ (show (Y.ru : ℝ) < 1 by exact_mod_cast Y.ru_lt)
   have hv : restrictedValuation Z ((parameterInteger Z ^ (m + 1) : (restrictedValuation Z).integer) : parameterGaussField Z) = Y.ru ^ (m + 1) := by
-    rw [← nnnorm_identityPoint, map_pow, nnnorm_pow, nnnorm_identityPoint_parameterInteger]
+    rw [← nnnorm_identityPoint, map_pow, nnNorm_pow, nnnorm_identityPoint_parameterInteger]
   refine ⟨parameterInteger Z ^ (m + 1), pow_ne_zero _ (parameterInteger_ne_zero Z), ?_, ?_⟩
   · rw [hv, NNReal.coe_pow]
     refine lt_of_le_of_lt ?_ hm
@@ -101,7 +101,7 @@ theorem evalPoint_parameter_mul_pushVariables_injective (Z : LaterGaussExtension
   rw [hq, norm_zero, Desingularization.HenselianFunctions.HenselLemma.coeff_scaleVars, map_mul, norm_mul] at h
   have h1 : ‖identityPoint Z (parameterInteger Z ^ d.degree)‖ ≠ 0 := by
     rw [map_pow, norm_pow]; exact pow_ne_zero _ (by
-      rw [← coe_nnnorm, nnnorm_identityPoint_parameterInteger]; exact_mod_cast (ne_of_gt Y.ru_pos))
+      rw [← coe_nnNorm, nnnorm_identityPoint_parameterInteger]; exact_mod_cast (ne_of_gt Y.ru_pos))
   have h2 : ‖identityPoint Z (q.coeff d)‖ = 0 :=
     (mul_eq_zero.1 (le_antisymm h (by positivity))).resolve_left h1
   rw [norm_eq_zero] at h2

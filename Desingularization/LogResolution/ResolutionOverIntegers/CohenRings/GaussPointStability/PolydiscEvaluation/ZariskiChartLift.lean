@@ -235,11 +235,11 @@ theorem zariskiChartLiftIsClosedMove {k : Type u} [CommRing k] [IsLocalRing k] (
   have hIsChartLiftRestrict := RestrictedUntiltPoint.isChartLift_restrictUntiltPoint S.c S.lift
   have hball : InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom k K K) (RestrictedUntiltPoint.restrictUntiltPoint (K := K) P) QB
       (Real.toNNReal (untiltIdealNorm X'.F.X X'.F.π P ^ N)) false :=
-    ⟨c, j, j', τ, τ', hPB, hQB, hsc, by rw [if_neg Bool.false_ne_true]; exact hd⟩
+    ⟨c, j, j', τ, τ', hPB, hQB, hsc, by rw [ite_eq_right Bool.false_ne_true]; exact hd⟩
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := F₀.var.2
   obtain ⟨j'S, τ'S, hQS, hscS, hdS⟩ := hBR K K p O V hac hCy F₀.π F₀.X hsep _
     S.c (RestrictedUntiltPoint.restrictUntiltPoint (K := K) P) QB S.j S.τ _ false hIsChartLiftRestrict hr1.le (fun _ => hr1) hball
-  rw [if_neg Bool.false_ne_true] at hdS
+  rw [ite_eq_right Bool.false_ne_true] at hdS
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V S.c.C S.j j'S < 1 := hdS.trans_lt hr1
   obtain ⟨ε, ψ, hε, hspan, hdiff⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.ballPointSurjective V S.c.n S.c.S hac S.c.C S.j j'S S.τ τ'S S.J S.lift.2.1 hQS.2.1 S.isFormalExpansionMap hscS hd1

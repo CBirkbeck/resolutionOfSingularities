@@ -25,7 +25,7 @@ theorem mul_mem_spanIn {R : Subalgebra k K} {S : Set K} {c x : K} (hc : c ∈ R)
 
 theorem setOf_exists_mul_eq_mul (I J : Set K) : {f | ∃ a ∈ I, ∃ b ∈ J, f = a * b} = I * J := by
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact ⟨a, ha, b, hb, rfl⟩

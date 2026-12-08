@@ -18,7 +18,7 @@ def radiusBox {A : LocalizedFrame k} {ι : Type} (η : A.Point) (N : ι → ℕ)
 theorem isClosed_radiusBox {A : LocalizedFrame k} {ι : Type} (η : A.Point) (N : ι → ℕ) : IsClosed (radiusBox η N) := by
   have e : radiusBox η N = ⋂ a, ({c : ι → ℝ | A.idealNorm A.F.π η ^ N a ≤ c a} ∩ {c | c a ≤ 1}) := by
     ext c
-    simp only [radiusBox, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_inter_iff]
+    simp only [radiusBox, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_inter_iff]
   rw [e]
   exact isClosed_iInter fun a => (isClosed_le continuous_const (continuous_apply a)).inter
     (isClosed_le (continuous_apply a) continuous_const)

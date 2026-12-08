@@ -42,7 +42,7 @@ theorem exists_isArtinSchreierUniversal_of_artinSchreierSplitsOn (honto : ∀ r 
       eq_of_artinSchreier_eq_of_constantCoeff_eq p (σ := Unit) hc (hyrEq.trans hyEq.symm) (hyr0.trans hy0.symm)
     refine hlim.congr' (eventually_atTop.2 ⟨1, fun m hm => ?_⟩)
     show _ = ‖PowerSeries.coeff m y‖ * r ^ m
-    rw [← heq, map_add, PowerSeries.coeff_C, if_neg (by omega), add_zero]
+    rw [← heq, map_add, PowerSeries.coeff_C, ite_eq_right (by omega), add_zero]
   have hyI : CoeffNormLeOne y := coeffNormLeOne_of_tendsto_norm_coeff_mul_pow p honto hπ1 hH hyEq hconv
   have hyb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs y := hasBoundedCoeffs_of_coeffNormLeOne hyI
   refine ⟨PowerSeries.X, y, PowerSeries.constantCoeff_X, hy0, fun S₀ hS => ?_⟩

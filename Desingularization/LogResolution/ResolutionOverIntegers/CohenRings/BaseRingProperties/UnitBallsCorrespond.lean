@@ -80,7 +80,7 @@ theorem inUnitBall_of_isNear (h₁ : LiesOnChart V C j₁) (h₂ : LiesOnChart V
       ev ▸ key h₁.isDistinguished_definingEquation, ?_⟩
     have h3 := (Finset.le_sup (f := fun i => untiltNorm V (j₂ (C.definingEquation p)) (j₂ (C.coord i) - j₁ (C.coord i)) /
       untiltNorm V (j₂ (C.definingEquation p)) (j₁ (C.logFactor i))) (Finset.mem_univ l)).trans_lt hd
-    simp only [StrictLogChart.logFactor, if_pos hl, untiltNorm_coord_of_isLift V hτ h₂.isDistinguished_definingEquation hl] at h3
+    simp only [StrictLogChart.logFactor, ite_eq_left hl, untiltNorm_coord_of_isLift V hτ h₂.isDistinguished_definingEquation hl] at h3
     have := (ChartDistanceProperties.untiltNormIsValuation V _ h₂.isDistinguished_definingEquation).2.2.1 (j₂ (C.coord l) - j₁ (C.coord l))
       (j₁ (C.coord l) - WittVector.teichmuller p (τ l * WittVector.constantCoeff w))
     rw [sub_add_sub_cancel] at this

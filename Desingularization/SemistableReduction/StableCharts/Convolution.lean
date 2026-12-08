@@ -69,7 +69,7 @@ theorem norm_inverse_lt_one_of_convolution {s t : ℕ → Ω} (hs0 : s 0 = 1) (_
       rw [norm_mul]
       calc ‖s (i + 1)‖ * ‖t (e - (i + 1))‖ ≤ ‖s (i + 1)‖ * 1 := by gcongr; exact (ih _ (by omega)).1
         _ < 1 := by rw [mul_one]; exact hs' _ (Nat.succ_pos i)
-    rw [key, if_neg (by omega), zero_sub, norm_neg]
+    rw [key, ite_eq_right (by omega), zero_sub, norm_neg]
     exact ⟨hsum.le, fun _ => hsum⟩
 
 end

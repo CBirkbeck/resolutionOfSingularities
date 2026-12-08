@@ -15,10 +15,10 @@ theorem coeff_mul_add_of_le_of_le (D : G → L) (hD : Function.Injective D) (had
   classical
   refine ⟨?_, fun a ha => ?_⟩
   · simp_rw [coeff_mul, Finsupp.sum]
-    rw [Finset.sum_eq_single g, Finset.sum_eq_single h, if_pos rfl]
-    · exact fun b _ hne => if_neg fun he => hne (add_left_cancel he)
-    · intro hh; rw [if_pos rfl, Finsupp.notMem_support_iff.1 hh, mul_zero]
-    · refine fun a ha hne => Finset.sum_eq_zero fun b hb => if_neg fun he => ?_
+    rw [Finset.sum_eq_single g, Finset.sum_eq_single h, ite_eq_left rfl]
+    · exact fun b _ hne => ite_eq_right fun he => hne (add_left_cancel he)
+    · intro hh; rw [ite_eq_left rfl, Finsupp.notMem_support_iff.1 hh, mul_zero]
+    · refine fun a ha hne => Finset.sum_eq_zero fun b hb => ite_eq_right fun he => ?_
       have h1 : D a < D g := lt_of_le_of_ne (hx a ha) (hD.ne hne)
       have h2 := add_lt_add_of_lt_of_le h1 (hy b hb)
       rw [← hadd, ← hadd, he] at h2

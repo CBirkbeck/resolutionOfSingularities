@@ -123,7 +123,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.shadow_seminorm (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) {f : K} (hf : f ∈ localizedSupport Q h) :
     (shadow Q h).seminorm f = Q.seminorm f := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (show f ∈ (shadow Q h).R from hf), dif_pos (localizedSupport_le_support Q h hf)]
+  rw [dite_eq_left (show f ∈ (shadow Q h).R from hf), dite_eq_left (localizedSupport_le_support Q h hf)]
   rfl
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.PointShadow.shadow_eval (Q : UntiltPoint Vp Λ K t) {R : Subalgebra Λ K} (h : R ≤ Q.R) {f : K} (hf : f ∈ localizedSupport Q h) :

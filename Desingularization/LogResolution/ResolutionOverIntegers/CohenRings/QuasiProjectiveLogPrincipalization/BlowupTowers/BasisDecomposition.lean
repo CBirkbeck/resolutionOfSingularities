@@ -163,7 +163,7 @@ theorem formallyEtale_polynomialToToric (h : IsBasisDecomposition Q q w) : @Alge
   have halg : ∀ i, h.generatorFamily (toricMonomial Q p c) MvPolynomial.X i =
       algebraMap (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) (ToricPolynomialRing (ZMod p) Q c) (MvPolynomial.X i) := fun i => (polynomialToToric_X h i).symm
   refine Algebra.FormallyEtale.iff_comp_bijective.2 fun B _ _ I hI => ⟨fun f g _ => ?_, fun ψ => ?_⟩
-  · refine AlgHom.coe_ringHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)
+  · refine AlgHom.toRingHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)
     show f _ = g _
     rw [halg, f.commutes, g.commutes]
   · let b : Fin (s' + k + c) → B := fun i => algebraMap (ToricPolynomialRing (ZMod p) trivialMonoid (s' + k + c)) B (MvPolynomial.X i)
@@ -192,7 +192,7 @@ theorem formallyEtale_polynomialToToric (h : IsBasisDecomposition Q q w) : @Alge
         rw [ToricPolynomialNilpotentLift.zmodToricPolynomialLift_X]
     have hc : f.comp (polynomialToToric h p c) = algebraMap _ B := ringHom_ext_X _ _ fun i => by
       rw [RingHom.comp_apply, polynomialToToric_X, hf]
-    refine ⟨{ f with commutes' := fun a => RingHom.congr_fun hc a }, AlgHom.coe_ringHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)⟩
+    refine ⟨{ f with commutes' := fun a => RingHom.congr_fun hc a }, AlgHom.toRingHom_injective (ringHom_ext_of_basisDecomposition h _ _ fun i => ?_)⟩
     show Ideal.Quotient.mk I (f _) = ψ _
     rw [hf, hb]
 

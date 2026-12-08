@@ -61,7 +61,7 @@ lemma mapCoeffsOnCombination_sum_mul (hd : IsIsometricOnCombinations (L := L) d)
   have h : ∃ y, ∃ (ι' : Type) (_ : Fintype ι') (c' : ι' → K') (g' : ι' → L),
       ∑ i, (c i : P) * g i = ∑ i, (c' i : P) * g' i ∧ y = ∑ i, (d (c' i) : P) * g' i :=
     ⟨_, ι, inferInstance, c, g, rfl, rfl⟩
-  rw [mapCoeffsOnCombination, dif_pos h]
+  rw [mapCoeffsOnCombination, dite_eq_left h]
   obtain ⟨ι', _, c', g', h1, h2⟩ := h.choose_spec
   rw [h2]; exact (sum_map_mul_eq_of_sum_mul_eq hd c g c' g' h1).symm
 

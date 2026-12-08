@@ -61,7 +61,7 @@ theorem exists_ideal_pow_mul_le_comap_map (π : W ⟶ X) [QuasiCompact π] [Quas
     rw [ideal_pow_mul, ideal_pow_mul, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' (by omega)]
   rw [hsplit, hL a ha, ← Ideal.map_pow]
   refine (Ideal.mul_mono_right (hgen (d - m₀) (by omega))).trans ?_
-  rw [Ideal.map, Ideal.span_mul_span', Ideal.span_le]
+  rw [Ideal.map, Ideal.span_mul_span, Ideal.span_le]
   rintro _ ⟨p, ⟨y, hy, rfl⟩, q, ⟨σ, hσ, rfl⟩, rfl⟩
   obtain ⟨r, hr⟩ := hm₀ σ hσ y hy
   set e := d - m₀ - d₁ with he

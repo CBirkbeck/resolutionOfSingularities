@@ -65,7 +65,7 @@ lemma sum_shiftedCoeff_mul_pow (k d : ℕ) {T : Type} [Fintype T] (γ : T → M)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [sum_pow_char_pow, Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
-  simp only [shiftedCoeff, Nat.le_add_right, if_true, Nat.add_sub_cancel_left]
+  simp only [shiftedCoeff, Nat.le_add_right, ite_true, Nat.add_sub_cancel_left]
   rw [mul_pow, ← pow_mul, ← pow_add]; ring
 
 lemma sum_shiftedCoeff_last_mul_pow {k d : ℕ} {T : Type} [Fintype T] (γ : T → M) (a : T → M) (f : ℕ → M) :
@@ -73,7 +73,7 @@ lemma sum_shiftedCoeff_last_mul_pow {k d : ℕ} {T : Type} [Fintype T] (γ : T �
       f d * (∑ t, γ t * a t ^ p ^ k) ^ p ^ d := by
   rw [sum_pow_char_pow, Finset.mul_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
-  simp only [shiftedCoeff, Nat.le_add_right, if_true, Nat.add_sub_cancel_left]
+  simp only [shiftedCoeff, Nat.le_add_right, ite_true, Nat.add_sub_cancel_left]
   rw [mul_pow, ← pow_mul, ← pow_add]; ring
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.OrthonormalPowerBasis

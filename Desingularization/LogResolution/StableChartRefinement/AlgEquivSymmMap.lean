@@ -94,14 +94,14 @@ theorem map_symm_toAlgEquiv_of_map_toAlgEquiv (Y : PushedValuation X) (t : Fin n
     · rw [hπ₂app, hg₁n]; exact hπ.1.2 i f hf
   have hfwd : X.mφ true t (π.comp (Subalgebra.inclusion hS1)) = π₂.comp (Subalgebra.inclusion hS1) := by
     ext f
-    rw [X.mφ_eq S hS1 hS π hπ.1 true t f ⟨_, hgS f⟩ (by rw [if_pos rfl]), AlgHom.comp_apply, hπ₂app]
+    rw [X.mφ_eq S hS1 hS π hπ.1 true t f ⟨_, hgS f⟩ (by rw [ite_eq_left rfl]), AlgHom.comp_apply, hπ₂app]
     exact (hRaE f.2).2.2 ⟨_, hgS f⟩ (Subalgebra.inclusion hS1 f) rfl (Subalgebra.coe_inclusion _ _)
   have hinv : X.mφ false t (X.mφ true t (π.comp (Subalgebra.inclusion hS1))) = π.comp (Subalgebra.inclusion hS1) :=
     (X.m_inv _ hP2 true).2 t
   intro f₀ f' hf₀ hf'
   have e1 : X.mφ false t (π₂.comp (Subalgebra.inclusion hS1)) ⟨f₀, hC1Ra _ hf₀⟩ =
       (π.comp (Subalgebra.inclusion hS1)) ⟨f₀, hC1Ra _ hf₀⟩ := by rw [← hfwd, hinv]
-  rw [X.mφ_eq S hS1 hS π₂ hπ₂ false t _ f' (by rw [hf', if_neg Bool.false_ne_true])] at e1
+  rw [X.mφ_eq S hS1 hS π₂ hπ₂ false t _ f' (by rw [hf', ite_eq_right Bool.false_ne_true])] at e1
   rw [hπ₂app, AlgHom.comp_apply] at e1
   exact e1.trans (congrArg π (Subtype.ext (by rw [Subalgebra.coe_inclusion])))
 

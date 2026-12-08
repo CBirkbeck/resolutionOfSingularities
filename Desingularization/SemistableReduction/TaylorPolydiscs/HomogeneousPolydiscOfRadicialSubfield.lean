@@ -46,7 +46,7 @@ theorem existsHomogeneousPolydisc_of_thickOfRadicialSubfield {k : Type u} [Field
     intro m c hc
     have := hβ m
     change coeff _ (Φ (b m)) = 0
-    rw [this, coeff_single_one_rename, dif_neg (by omega)]
+    rw [this, coeff_single_one_rename, dite_eq_right (by omega)]
   have hdet := det_coeff_base_ne_zero (Desingularization.SemistableReduction.AlgClosedValuedFields.AlgClosedValuedFields.existsTaylorMapWithHasseBound p) hj t ht S.M
     (fun m => S.base_mem ⟨Fin.castLE hj m, m.2⟩) η Φ (fun h => S.vc.const h) t' ht' hfib.et hoff
   have hlin : (Matrix.of fun m l : Fin j => coeff (Finsupp.single l 1) (AffinoidFrames.baseMap S hj m)).det ≠ 0 := by

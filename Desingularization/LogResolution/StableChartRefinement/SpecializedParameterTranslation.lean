@@ -44,7 +44,7 @@ theorem specializedParameter_mem_small_and_translate_snd_eq {Z : GaussExtension 
       (by simpa [identityPoint, allGaussVars] using hb0) hQ hb i
     simpa only [Pi.sub_apply] using h
   have : (baseParameter Y) i = Y.s' i / Y.u := rfl
-  rw [this]; exact nnnorm_div_le_radius Y _ _ (by rw [← coe_nnnorm, nnnorm_scaledParams Y i]; simp) rfl
+  rw [this]; exact nnnorm_div_le_radius Y _ _ (by rw [← coe_nnNorm, nnnorm_scaledParams Y i]; simp) rfl
 
 theorem specializedParameter_translateInv {Z : GaussExtension Y} {D : Desingularization.HenselianFunctions.TranslationDynamics (Point Z) (Fin X.e → Ω)} {H₀ : Finset (adjoinTuple (adjoinTuple K ![Y.u]) Z.b)}
     (hc : DynamicsHypotheses Z D H₀) {j : Fin Z.m} (hj : Z.r j = Y.ru) (c : Fin X.e → Polynomial k) (s : Fin X.e → Ω) (Q : Point Z) :

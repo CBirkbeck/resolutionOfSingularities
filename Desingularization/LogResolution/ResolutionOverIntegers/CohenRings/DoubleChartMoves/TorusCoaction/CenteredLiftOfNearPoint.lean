@@ -55,7 +55,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hR] at hx
     exact hx
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, dif_pos hx', hη x hx hx', untiltFieldNorm_cast Vp hξ]
+  rw [dite_eq_left hx, dite_eq_left hx', hη x hx hx', untiltFieldNorm_cast Vp hξ]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.LiftSeminorm.seminorm_eq_one_of_isUnitIn {P : UntiltPoint Vp Λ K t} {z : Subalgebra Λ K} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P z) {b : K} (hb : b ∈ z) (hu : IsUnitIn z b) :
     P.seminorm b = 1 :=

@@ -128,7 +128,7 @@ lemma exists_prodExpBasis_eq_one_add (hL : IsNilpotentFiltration p L K) : ∀ x 
   have hdec : ∀ k x, x ∈ L (k + 1) → x - dec k x ∈ L (k + 2) := by
     intro k x hx
     have h := exists_gradedPiece_sub_mem k x hx hL
-    simp only [dec, dif_pos h]; exact h.choose_spec
+    simp only [dec, dite_eq_left h]; exact h.choose_spec
   have key : ∀ d k, K ≤ k + d → ∀ x ∈ L (k + 1), ∃ t, prodExpBasis p L K t = 1 + x := by
     intro d
     induction d with
@@ -145,11 +145,11 @@ lemma exists_prodExpBasis_eq_one_add (hL : IsNilpotentFiltration p L K) : ∀ x 
       · let kk : Fin K := ⟨k, by omega⟩
         let t₀ : GradedBasisIndex L K → κ := fun i => if i.1 = kk then (gradedPieceBasis L i.1).repr (dec i.1 x) i.2 else 0
         have ht₀ : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < kk → t₀ i = 0 := fun i hi => by
-          simp only [t₀]; rw [if_neg (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
+          simp only [t₀]; rw [ite_eq_right (fun h => by rw [h] at hi; exact lt_irrefl _ hi)]
         have hneg : ∀ i : GradedBasisIndex L K, (i.1 : ℕ) < kk → (-t₀) i = 0 := fun i hi => by
           simp [ht₀ i hi]
         have hw : ((∑ j, t₀ ⟨kk, j⟩ • gradedPieceBasis L kk j : gradedPiece L kk) : A) = dec k x := by
-          simp only [t₀, if_pos rfl]; rw [(gradedPieceBasis L kk).sum_repr]
+          simp only [t₀, ite_eq_left rfl]; rw [(gradedPieceBasis L kk).sum_repr]
         have hw' : ((∑ j, (-t₀) ⟨kk, j⟩ • gradedPieceBasis L kk j : gradedPiece L kk) : A) = - dec k x := by
           simp only [Pi.neg_apply, neg_smul, Finset.sum_neg_distrib, Submodule.coe_neg]; rw [hw]
         have c1 := prodExpBasis_sub_one_sub_gradedPiece_mem hL kk (-t₀) hneg

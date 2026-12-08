@@ -91,7 +91,7 @@ theorem linearIndependent_pMonomial_cons (K : Subfield Ω) {j : ℕ} (s : Fin j 
     exact E.algebraMap_mem (⟨x ^ p, hx⟩ : K)
   set c : E := ⟨x ^ p, hcE⟩ with hc
   have hirr : Irreducible (X ^ p - C c : E[X]) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out (fun b hb => hxE ?_)
+    refine irreducible_X_pow_sub_C_of_prime hp.out (fun b hb => hxE ?_)
     have h1 : (b : Ω) ^ p = x ^ p := by
       have := congrArg (fun z : E => (z : Ω)) hb; simpa [c] using this
     have h2 : (b : Ω) = x := frobenius_inj Ω p (by simpa [frobenius_def] using h1)
@@ -399,7 +399,7 @@ theorem invSucc_pos (n : ℕ) : 0 < invSucc n := by unfold invSucc; positivity
 theorem invSucc_le_one (n : ℕ) : invSucc n ≤ 1 := by
   unfold invSucc
   rw [div_le_one (by positivity)]
-  exact le_add_of_nonneg_left zero_le'
+  exact le_add_of_nonneg_left zero_le
 
 theorem tendsToZero_invSucc : TendsToZero invSucc := by
   intro ε hε
@@ -437,7 +437,7 @@ theorem exists_limit_of_tendsToZero_bound (hΩ : ThickLocalUniformization.IsComp
   refine ⟨y, fun n => ?_⟩
   by_contra h
   push Not at h
-  have he : 0 < w (x n - y) := lt_of_le_of_lt zero_le' h
+  have he : 0 < w (x n - y) := lt_of_le_of_lt zero_le h
   obtain ⟨N, hN⟩ := hy _ he
   obtain ⟨N', hN'⟩ := hr _ he
   have h1 := valuation_sub_le_max_sub w (x n) (x (max N N')) y
@@ -473,9 +473,9 @@ theorem isClosedForValuation_map_frobenius (hΩ : ThickLocalUniformization.IsCom
     have h3 : w (g n - g m) ^ p ≤ (max (invSucc n) (invSucc m)) ^ p := by
       rw [h1]
       refine le_trans h2 (max_le ?_ ?_)
-      · exact le_trans (le_of_lt (hg n)) (pow_le_pow_left₀ zero_le' (le_max_left _ _) _)
-      · exact le_trans (le_of_lt (hg m)) (pow_le_pow_left₀ zero_le' (le_max_right _ _) _)
-    exact (pow_le_pow_iff_left₀ zero_le' zero_le' hp0).1 h3
+      · exact le_trans (le_of_lt (hg n)) (pow_le_pow_left₀ zero_le (le_max_left _ _) _)
+      · exact le_trans (le_of_lt (hg m)) (pow_le_pow_left₀ zero_le (le_max_right _ _) _)
+    exact (pow_le_pow_iff_left₀ zero_le zero_le hp0).1 h3
   obtain ⟨y, hy⟩ := exists_limit_of_tendsToZero_bound w hΩ g invSucc tendsToZero_invSucc hcau
   have hyF : y ∈ F := mem_of_tendsto_of_isClosedForValuation w hF g hgF y invSucc tendsToZero_invSucc hy
   refine Subfield.mem_map.2 ⟨y, hyF, ?_⟩
@@ -485,11 +485,11 @@ theorem isClosedForValuation_map_frobenius (hΩ : ThickLocalUniformization.IsCom
     have h1 := valuation_sub_le_max_sub w (y ^ p) (g n ^ p) f
     have h2 : w (y ^ p - g n ^ p) = w (g n - y) ^ p := by
       rw [← sub_pow_char, map_pow, Valuation.map_sub_swap]
-    have h3 : w (g n - y) ^ p ≤ invSucc n := le_trans (pow_le_pow_left₀ zero_le' (hy n) _)
-      (pow_le_of_le_one zero_le' (invSucc_le_one n) hp0)
+    have h3 : w (g n - y) ^ p ≤ invSucc n := le_trans (pow_le_pow_left₀ zero_le (hy n) _)
+      (pow_le_of_le_one zero_le (invSucc_le_one n) hp0)
     have h4 : w (g n ^ p - f) ≤ invSucc n := by
       rw [Valuation.map_sub_swap]
-      exact le_trans (le_of_lt (hg n)) (pow_le_of_le_one zero_le' (invSucc_le_one n) hp0)
+      exact le_trans (le_of_lt (hg n)) (pow_le_of_le_one zero_le (invSucc_le_one n) hp0)
     rw [h2] at h1
     exact le_trans h1 (max_le h3 h4)
   exact sub_eq_zero.1 ((Valuation.zero_iff w).1 h0)
@@ -539,7 +539,7 @@ theorem isClosedForValuation_span_and_exists_coeff_bound (hΩ : ThickLocalUnifor
     have key : ∀ (a : K) (y : Ω), y ∈ W → δ * w (a : Ω) ≤ w (a • v 0 + y) := by
       intro a y hy
       by_cases ha : (a : Ω) = 0
-      · rw [ha, map_zero, mul_zero]; exact zero_le'
+      · rw [ha, map_zero, mul_zero]; exact zero_le
       have hmem : -((a⁻¹ : K) • y) ∈ W := W.neg_mem (W.smul_mem _ hy)
       have h1 := hδ _ hmem
       have h2 : a • v 0 + y = (a : Ω) * (v 0 - -((a⁻¹ : K) • y)) := by
@@ -613,7 +613,7 @@ theorem isClosedForValuation_span_and_exists_coeff_bound (hΩ : ThickLocalUnifor
           have := Valuation.map_sub w (c 0 • v 0 + y) (c 0 • v 0)
           rwa [add_sub_cancel_left] at this
         refine le_trans h1 (max_le ?_ ?_)
-        · exact le_mul_of_one_le_right zero_le' hM1
+        · exact le_mul_of_one_le_right zero_le hM1
         · rw [smul_eq_coe_mul, map_mul]
           calc w (c 0 : Ω) * w (v 0) ≤ w (c 0 • v 0 + y) / δ * w (v 0) := mul_le_mul_left hc0 _
             _ = w (c 0 • v 0 + y) * (w (v 0) / δ) := by rw [div_mul_eq_mul_div, mul_div_assoc]

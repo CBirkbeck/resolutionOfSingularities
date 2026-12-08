@@ -95,13 +95,13 @@ lemma setYZero_C {m M1 : ℕ} (c : E) : setYZero (C c : MvPowerSeries (Fin m ⊕
   · subst hJ; simp [WeightedEvaluation.WeightedSpace.inlExponent]
   · have : WeightedEvaluation.WeightedSpace.inlExponent (M1 := M1) J ≠ 0 := fun h =>
       hJ (WeightedEvaluation.WeightedSpace.inlExponent_injective (h.trans (by simp [WeightedEvaluation.WeightedSpace.inlExponent])))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 omit [IsUltrametricDist E] in
 lemma setYZero_X_inr {m M1 : ℕ} (r : Fin M1) : setYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
   classical
   ext J
-  rw [WeightedEvaluation.WeightedSpace.coeff_setYZero, coeff_X, if_neg]
+  rw [WeightedEvaluation.WeightedSpace.coeff_setYZero, coeff_X, ite_eq_right]
   · rfl
   · intro h
     have := congrArg (fun I : Fin m ⊕ Fin M1 →₀ ℕ => I (Sum.inr r)) h
@@ -121,7 +121,7 @@ lemma isRestricted_X {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAna
   intro I hI
   simp only [Set.mem_ofPred_eq] at hI
   by_contra h
-  rw [coeff_X, if_neg (by simpa using h), norm_zero] at hI; linarith
+  rw [coeff_X, ite_eq_right (by simpa using h), norm_zero] at hI; linarith
 
 lemma isRestricted_frameCoord {m : ℕ} (l : Fin m) : Desingularization.NonarchimedeanAnalysis.IsRestricted (frameCoord (H := E) l) := by
   unfold frameCoord; split_ifs
@@ -338,7 +338,7 @@ lemma groundEvalHom_subground_eq [CharP K p] [CharP P p] (c : T.an.kst) :
       rw [hψdef, groundEvalHom_apply, Δ.Fr.alT_ss, evalMap_basis_setYZero_generatorSeries F Δ, generatorValue, Δ.ss_idx, hs]
       rfl
   have key := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHomEqOfUltrametricNormCloseOnPBasis p T.an.kst P (Sum.elim Δ.Fr.s0 Δ.Fr.ss) Δ.Fr.pbst (fun y => ‖y‖₊)
-    hadd (fun a b => (nnnorm_mul a b).le) (fun a => (nnnorm_pow a p).le) (fun a h => nnnorm_eq_zero.1 h)
+    hadd (fun a b => (nnNorm_mul a b).le) (fun a => (nnNorm_pow a p).le) (fun a h => nnNorm_eq_zero.1 h)
     φ ψ ρ hρ hφ hψ hd hag
   exact (RingHom.congr_fun key c).symm
 

@@ -22,8 +22,8 @@ lemma jacobian_X : Matrix.of (fun l k => Desingularization.NonarchimedeanAnalysi
   rw [Matrix.of_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_eq_pderiv, Matrix.one_apply]
   by_cases h : l = k
   · subst h
-    rw [pderiv_X_self, if_pos rfl]
-  · rw [pderiv_X_of_ne h, if_neg h]
+    rw [pderiv_X_self, ite_eq_left rfl]
+  · rw [pderiv_X_of_ne h, ite_eq_right h]
 end
 
 section

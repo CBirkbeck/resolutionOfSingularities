@@ -49,7 +49,7 @@ theorem projection_mem_coneVanishingOn (hgQ : ∀ l, g l ∈ augmentedMonoid Q c
     · simp only [Prod.snd_sub, Prod.fst_sub, Prod.snd_sum, Prod.fst_sum, Finset.sum_apply, Prod.smul_snd,
         Prod.smul_fst, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, regularBasisVector, Pi.single_apply, mul_ite, mul_one,
         mul_zero, Finset.sum_ite_eq]
-      rw [if_pos (Finset.mem_coe.1 hi), sub_self]
+      rw [ite_eq_left (Finset.mem_coe.1 hi), sub_self]
   · have : x.2.1 j • shiftedGenerator wt g q hM j = (x.2.1 j).toNat • shiftedGenerator wt g q hM j := by
       rw [← natCast_zsmul, Int.toNat_of_nonneg (hx.2 j)]
     rw [this]; exact AddSubmonoid.nsmul_mem _ (shiftedGenerator_mem_coneVanishingOn Q wt g q hM hgQ j) _

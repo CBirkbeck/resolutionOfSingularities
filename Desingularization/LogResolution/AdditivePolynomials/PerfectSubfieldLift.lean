@@ -34,7 +34,7 @@ lemma map_eq_C_of_mem_perfectSubfield {P₀ : Subfield P} (hP₀ : ∀ x ∈ P�
   obtain ⟨g, hg⟩ := hX
   have hφ : φ ⟨d, hdA⟩ = PowerSeries.C d + PowerSeries.X * g := by rw [← hg]; ring
   rw [he, map_pow, hφ, add_pow_char_pow, mul_pow, ← map_pow, map_add, PowerSeries.coeff_C,
-    if_neg hn.ne', zero_add, PowerSeries.coeff_X_pow_mul',
-    if_neg (not_le.2 (Nat.lt_pow_self (Fact.out : p.Prime).one_lt))]
+    ite_eq_right hn.ne', zero_add, PowerSeries.coeff_X_pow_mul',
+    ite_eq_right (not_le.2 (Nat.lt_pow_self (Fact.out : p.Prime).one_lt))]
 
 end Desingularization.LogResolution.AnalyticFrames.LocalizationExtension

@@ -38,7 +38,7 @@ theorem approxSubringWithCurveOfDeckGroupExhaustion_of_perfect {k : Type u} [Fie
     intro g hg
     obtain ⟨δ, hδg, hδm⟩ := Classical.choose_spec (hlev g hg)
     refine ⟨δ, hδg, A.mono ?_ hδm⟩
-    have : M₀ g = Classical.choose (hlev g hg) := dif_pos hg
+    have : M₀ g = Classical.choose (hlev g hg) := dite_eq_left hg
     rw [← this]; exact Finset.le_sup hg
   have hisoE := isIsometry_of_mem_finiteSubgroup U A n
   have hmE : ∀ δ ∈ A.E n, IsCloseToIdentityOnBaseField U δ := fun δ h => A.grp.base δ (A.le n h)
@@ -112,7 +112,7 @@ theorem approxSubringWithCurveOfDeckGroupExhaustion_of_perfect {k : Type u} [Fie
       have hδ : (δ : U.AA ≃+* U.AA) ∈ A.E n := by
         simpa using (A.E n).inv_mem hθ
       refine ⟨δ, hδ, ?_⟩
-      simp only [f, dif_pos δ.2]
+      simp only [f, dite_eq_left δ.2]
   · intro h hh
     obtain ⟨H, σ, hIs, hY⟩ := A.act h hh
     refine ⟨H, σ, hIs, ?_⟩

@@ -13,9 +13,9 @@ lemma coeff_expandExponent_comp_expandVar (hp : 1 ≤ p) (G : Desingularization.
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
   rw [tsum_eq_single I]
-  · rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, if_pos rfl, mul_one]
+  · rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, ite_eq_left rfl, mul_one]
   · intro I' hI'
-    rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, if_neg (fun h => hI' (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent_injective p a hp h).symm), mul_zero]
+    rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, ite_eq_right (fun h => hI' (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent_injective p a hp h).symm), mul_zero]
 
 lemma expandExponent_apply_self (I : Fin j →₀ ℕ) (hp : 1 ≤ p) : Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a I a = p * I a := by
   simp [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent, Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.add_sub_one_mul_self_eq_mul hp]
@@ -25,7 +25,7 @@ lemma coeff_comp_expandVar_eq_zero_of_not_dvd (hp : 1 ≤ p) (G : Desingularizat
   classical
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
   have : ∀ I, coeff I G * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandVar p a) I) = 0 := fun I => by
-    rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, if_neg, mul_zero]
+    rw [Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.monomialSubst_expandVar p a hp, coeff_monomial, ite_eq_right, mul_zero]
     intro h; apply hJ; rw [h, expandExponent_apply_self a I hp]; exact dvd_mul_right _ _
   simp [this]
 
@@ -55,7 +55,7 @@ lemma eq_sum_X_pow_mul_comp_expandVar (hp : 1 ≤ p) (F : Desingularization.Nona
       intro b; simp only [Finsupp.single_apply]; split_ifs with h
       · subst h; omega
       · exact Nat.zero_le _
-    rw [if_pos hle]
+    rw [ite_eq_left hle]
     have hI0 : J - Finsupp.single a r = Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent p a (J.update a q) := by
       refine Finsupp.ext fun (b : Fin j) => ?_
       simp only [Finsupp.tsub_apply, Finsupp.single_apply, Desingularization.NonarchimedeanAnalysis.IntegralPerturbation.expandExponent, Finsupp.add_apply,

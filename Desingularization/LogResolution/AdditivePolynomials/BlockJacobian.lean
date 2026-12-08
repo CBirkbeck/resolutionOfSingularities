@@ -62,13 +62,13 @@ lemma jacobian_eq_blockDet_mul_baseToAll (hj : j ≤ n) (F : Fin n → Desingula
     congr 1
     refine Matrix.ext fun m m' => ?_
     show Desingularization.NonarchimedeanAnalysis.formalPartialDeriv (Fin.castLE hj m') (F (Fin.castLE hj m)) = includeBaseAlgHom hj (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m' (β m))
-    rw [hF, formalPartialDeriv_baseToAll, dif_pos (by simp), baseToAllHom_apply]
+    rw [hF, formalPartialDeriv_baseToAll, dite_eq_left (by simp), baseToAllHom_apply]
     rfl
   · intro i hi c hc
     have hi' : (i : ℕ) < j := by omega
     have : i = Fin.castLE hj ⟨i, hi'⟩ := Fin.ext rfl
     simp only [Matrix.of_apply]
-    rw [this, hF, formalPartialDeriv_baseToAll, dif_neg (by omega)]
+    rw [this, hF, formalPartialDeriv_baseToAll, dite_eq_right (by omega)]
 end
 
 section

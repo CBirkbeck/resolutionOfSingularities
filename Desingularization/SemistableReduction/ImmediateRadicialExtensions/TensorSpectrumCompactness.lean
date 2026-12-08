@@ -88,7 +88,7 @@ theorem exists_separable_finset_of_isClopen (U : Set (N ⊗[C] N → ℝ)) (hU :
     · exact fun x hx => (memO x hx.1).mp (h hx)
     · exact absurd hx0U ((memO' x0 hx0.1).mp (h hx0))
   by_contra hne
-  push_neg at hne
+  push Not at hne
   let ι := {a : N // IsSeparable C a}
   let t : ι → Set (N ⊗[C] N → ℝ) := fun a => {x | x (a.1 ⊗ₜ 1 - 1 ⊗ₜ a.1) = 0}
   have hK : IsCompact (tensorSpectrum C N N ∩ F') := isCompact_tensorSpectrum.inter_right hF'

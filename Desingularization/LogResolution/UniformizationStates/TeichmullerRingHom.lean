@@ -132,14 +132,14 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
       · refine (J.T.hN.mul _ _).trans ((mul_le_mul' (J.T.hNℓ _) (J.T.hNℓ _)).trans ?_)
         exact le_mul_of_one_le_left zero_le J.T.hc
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ h4)
-    refine (nnnorm_sub_le_max _ _).trans (max_le ?_ ((IsUltrametricDist.nnnorm_add_le_max _ _).trans
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ h4)
+    refine (nnnorm_sub_le_max _ _).trans (max_le ?_ ((IsUltrametricDist.nnNorm_add_le_max _ _).trans
       (max_le ?_ ?_)))
     · exact (J.nnnorm_teichmullerLift_sub_le _).trans (by rw [map_mul])
-    · rw [nnnorm_mul, J.nnnorm_teichmullerLift]
+    · rw [nnNorm_mul, J.nnnorm_teichmullerLift]
       calc ‖teichmullerLift ℓ p u e σ y - σ (ℓ y)‖₊ * vH z ≤ ϑ * c * vH y * vH z := mul_le_mul' (J.nnnorm_teichmullerLift_sub_le y) le_rfl
         _ = _ := by ring
-    · rw [nnnorm_mul, J.hσℓ]
+    · rw [nnNorm_mul, J.hσℓ]
       calc vH y * ‖teichmullerLift ℓ p u e σ z - σ (ℓ z)‖₊ ≤ vH y * (ϑ * c * vH z) := mul_le_mul' le_rfl (J.nnnorm_teichmullerLift_sub_le z)
         _ = _ := by ring
   have hfin : ∀ y z, ‖D y z‖₊ = 0 := by
@@ -150,9 +150,9 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
     rintro ⟨y, z⟩
     simp only
     rw [hstep]
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I _ => ?_
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I' _ => ?_
-    rw [nnnorm_mul, nnnorm_pow]
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I _ => ?_
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I' _ => ?_
+    rw [nnNorm_mul, nnNorm_pow]
     have hK := (J.hσ _).trans (apply_ringMonomial_le_evalMonomial (u := u) J.T.hν vH J.T.hνℓ (addDigit I I'))
     have hE := (J.hσ _).trans (apply_ringMonomial_le_evalMonomial (u := u) J.T.hν vH J.T.hνℓ (addCarry I I'))
     have h1 := hB (evalMonomial u (addCarry I I'), e y I * e z I')
@@ -160,9 +160,9 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
     simp only at h1 h2
     have hin : ‖D (evalMonomial u (addCarry I I')) (e y I * e z I') + σ (ringMonomial p ut (addCarry I I')) * D (e y I) (e z I')‖₊
         ≤ B * vH (evalMonomial u (addCarry I I')) * (vH (e y I) * vH (e z I')) := by
-      refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+      refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
       · refine h1.trans (le_of_eq ?_); rw [map_mul]; ring
-      · rw [nnnorm_mul]
+      · rw [nnNorm_mul]
         refine (mul_le_mul' hE h2).trans (le_of_eq ?_); ring
     have hcar : vH (evalMonomial u I) * vH (evalMonomial u I') = vH (evalMonomial u (addDigit I I')) * vH (evalMonomial u (addCarry I I')) ^ p := by
       rw [← map_mul, evalMonomial_mul_evalMonomial, map_mul, map_pow]
@@ -178,7 +178,7 @@ theorem TeichmullerLimitData.teichmullerLift_mul (J : TeichmullerLimitData ℓ p
           linear_combination (B ^ p * vH (e y I) ^ p * vH (e z I') ^ p) * hcar.symm
       _ ≤ B ^ p * ((c * vH y) * (c * vH z)) := mul_le_mul' le_rfl (mul_le_mul' hy hz)
       _ = c ^ 2 * B ^ p * (vH y * vH z) := by ring
-  have := nnnorm_eq_zero.1 (hfin y z)
+  have := nnNorm_eq_zero.1 (hfin y z)
   simp only [hD] at this
   linear_combination this
 

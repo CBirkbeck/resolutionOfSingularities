@@ -53,7 +53,7 @@ theorem v_coeff_coeff_zero_le_of_untiltNorm_le (V : PerfectCompleteValuation p O
       (fun i => (hε i).trans_lt (by rw [hρ', hτ]; exact hr₂a)) (totalDegree I + N)
       (G - (MvPowerSeries.trunc' (WittVector p O) (boxIndex n (totalDegree I + N)) G :
         MvPowerSeries (Fin n) (WittVector p O)))
-      (fun J hJ => by rw [coeff_sub_trunc, if_pos hJ])
+      (fun J hJ => by rw [coeff_sub_trunc, ite_eq_left hJ])
     have heq : WittVector.teichmuller p
         (MvPolynomial.eval ε (MvPowerSeries.trunc' O (boxIndex n (totalDegree I + N)) (zerothWittCoeff G))) =
         ψ G + (-(ψ (G - (MvPowerSeries.trunc' (WittVector p O) (boxIndex n (totalDegree I + N)) G :
@@ -68,7 +68,7 @@ theorem v_coeff_coeff_zero_le_of_untiltNorm_le (V : PerfectCompleteValuation p O
       rw [hmul]
       exact (mul_le_of_le_one_left zero_le (hle1 _)).trans (hp.trans hπa)
   have key := hP _ a₁ ρ' hbound I
-  rw [MvPowerSeries.coeff_trunc', if_pos hIb, coeff_zerothWittCoeff, hρ'] at key
+  rw [MvPowerSeries.coeff_trunc', ite_eq_left hIb, coeff_zerothWittCoeff, hρ'] at key
   calc s * V.v ((MvPowerSeries.coeff I G).coeff 0)
       ≤ t ^ totalDegree I * V.v ((MvPowerSeries.coeff I G).coeff 0) := mul_le_mul_left hts _
     _ = V.v ((MvPowerSeries.coeff I G).coeff 0) * t ^ (I.sum fun _ k => k) := mul_comm _ _

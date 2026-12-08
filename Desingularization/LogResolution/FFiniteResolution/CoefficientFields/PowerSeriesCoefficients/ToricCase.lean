@@ -605,7 +605,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
       ec ∈ adicCompletion w Sp₁.ambientSubring ∧ ec ≠ 0 ∧ ec⁻¹ ∈ adicCompletion w Sp₁.ambientSubring ∧ c = ec * ∏ i, x i ^ γ i := by
     by_cases h0 : c = 0
     · exact ⟨1, 0, fun h => absurd h0 h⟩
-    · obtain ⟨ec, hec, hec0, heci, γ, hγ⟩ := StepCompletionInclusions.isMonomialInCompletion_of_isMonomialInChart Sp₁ le_rfl (hMl c (by rw [if_neg h0]; simp))
+    · obtain ⟨ec, hec, hec0, heci, γ, hγ⟩ := StepCompletionInclusions.isMonomialInCompletion_of_isMonomialInChart Sp₁ le_rfl (hMl c (by rw [ite_eq_right h0]; simp))
       exact ⟨ec, γ, fun _ => ⟨hec, hec0, heci, hγ⟩⟩
   have hw1 : ∀ y : Sp₁.ambientSubring, w (y : Ω) ≤ 1 := valuation_ambientSubring_le_one Sp₁
   have hunitval : ∀ y : Ω, y ≠ 0 → y ∈ adicCompletion w Sp₁.ambientSubring → y⁻¹ ∈ adicCompletion w Sp₁.ambientSubring → w y = 1 := by
@@ -936,7 +936,7 @@ theorem toric_case_conclusion : ConclusionOfToricCase.{u} p := by
       rw [e1, Valuation.map_add_eq_of_lt_left _ (hcc hc0)]
     have hUc : σ.U / c ∈ adicCompletion w C.ambientSubring := by
       have e1 : σ.U / c = 1 + ec⁻¹ * (ec * (U₀ / c)) := by rw [hU₀]; field_simp; ring
-      obtain ⟨Nn, Bn, hNB⟩ := hTd tc (Finset.mem_union_right _ (by rw [if_neg hc0]; exact Finset.mem_singleton_self _))
+      obtain ⟨Nn, Bn, hNB⟩ := hTd tc (Finset.mem_union_right _ (by rw [ite_eq_right hc0]; exact Finset.mem_singleton_self _))
       rw [e1, ← htc hc0, hNB]
       exact HC.add_mem HC.one_mem (HC.mul_mem (hhat1C heci)
         (AdicCompletionMembership.mem_adicCompletion_of_mem w _ (mul_mem (prod_mem fun k _ => pow_mem (hxnC k) _) (zpow_mem_of_mem_of_inv_mem C.ambientSubring hζC hζiC _))))

@@ -27,8 +27,8 @@ theorem isGaussTuple_fin_one_of_isGaussVariable {K : IntermediateField k Ω} {a 
   have hK : ∀ m, G.coeff m ∈ K := fun m => by
     rw [hc]; exact sum_mem fun e _ => by split_ifs; exacts [(P.coeff e).2, zero_mem _]
   have h1 : G.coeff (d 0) = (P.coeff d : K) := by
-    rw [hc, Finset.sum_eq_single d (fun e _ he => if_neg fun h => he (Finsupp.ext fun i => by
-      rw [Subsingleton.elim i 0]; exact h.symm)) (fun h => absurd hd h), if_pos rfl]
+    rw [hc, Finset.sum_eq_single d (fun e _ he => ite_eq_right fun h => he (Finsupp.ext fun i => by
+      rw [Subsingleton.elim i 0]; exact h.symm)) (fun h => absurd hd h), ite_eq_left rfl]
   have h2 : G.eval a = MvPolynomial.aeval (fun _ : Fin 1 => a) P := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_eq']
     simp [G, eval_finsetSum]

@@ -61,7 +61,7 @@ lemma coeff_mapDomain_inl_subst_X_inl (f : MvPowerSeries (Fin n) R) (K : Fin n �
   rw [finsum_eq_single _ K]
   · simp
   · intro d hd
-    rw [if_neg]
+    rw [ite_eq_right]
     · simp
     intro h
     exact hd (Finsupp.mapDomain_injective Sum.inl_injective h).symm

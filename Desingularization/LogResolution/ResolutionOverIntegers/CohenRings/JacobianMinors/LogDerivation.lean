@@ -28,8 +28,8 @@ theorem logDerivation_monomial (C : StrictLogChart p n S) (hp : p.Prime) (k : Fi
       (fun a b => by simp [Derivation.leibniz]) _ _ fun i hi => ?_
     have hik : i ≠ k := Finset.ne_of_mem_erase hi
     show C.logDerivation hp k (C.coord i ^ C.α i) = 0
-    rw [Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, if_neg hik, smul_zero, smul_zero]
-  rw [hsplit, Derivation.leibniz, hrest, smul_zero, zero_add, Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, if_pos rfl,
+    rw [Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, ite_eq_right hik, smul_zero, smul_zero]
+  rw [hsplit, Derivation.leibniz, hrest, smul_zero, zero_add, Derivation.leibniz_pow, StrictLogChart.logDerivation_coord, ite_eq_left rfl,
     smul_eq_mul, smul_eq_mul, nsmul_eq_mul]
   unfold StrictLogChart.logFactor
   split_ifs with hk

@@ -40,7 +40,7 @@ theorem isFacetFunctional_evalNatAdd_of_isProdNatOrthant {r₁ b : ℕ} {Q : Add
     Desingularization.LogResolution.BirationalAlgebra.ToricFans.IsFacetFunctional (Q : Set (Fin (r₁ + b) → ℤ)) (Pi.evalAddMonoidHom (fun _ => ℤ) (Fin.natAdd r₁ j)) := by
   refine ⟨fun a ha => ((hQ a).1 ha).2 j, ⟨natAddUnitVector j, natAddUnitVector_mem hQ j, ?_⟩, fun x hx => ?_⟩
   · show natAddUnitVector j (Fin.natAdd r₁ j) = 1
-    rw [natAddUnitVector_natAdd, if_pos rfl]
+    rw [natAddUnitVector_natAdd, ite_eq_left rfl]
   · have hx' : x (Fin.natAdd r₁ j) = 0 := hx
     have hcl : x ∈ AddSubgroup.closure (Q : Set (Fin (r₁ + b) → ℤ)) := by
       rw [hT.2.2]; exact AddSubgroup.mem_top x
@@ -52,10 +52,10 @@ theorem isFacetFunctional_evalNatAdd_of_isProdNatOrthant {r₁ b : ℕ} {Q : Add
     refine ⟨a - (a (Fin.natAdd r₁ j)).toNat • natAddUnitVector j, sub_toNat_smul_natAddUnitVector_mem hQ j ha,
       c - (c (Fin.natAdd r₁ j)).toNat • natAddUnitVector j, sub_toNat_smul_natAddUnitVector_mem hQ j hc, ?_, ?_, ?_⟩
     · show (a - (a (Fin.natAdd r₁ j)).toNat • natAddUnitVector j : Fin (r₁ + b) → ℤ) (Fin.natAdd r₁ j) = 0
-      rw [Pi.sub_apply, Pi.smul_apply, natAddUnitVector_natAdd, if_pos rfl, nsmul_eq_mul, Int.toNat_of_nonneg ha0, mul_one,
+      rw [Pi.sub_apply, Pi.smul_apply, natAddUnitVector_natAdd, ite_eq_left rfl, nsmul_eq_mul, Int.toNat_of_nonneg ha0, mul_one,
         sub_self]
     · show (c - (c (Fin.natAdd r₁ j)).toNat • natAddUnitVector j : Fin (r₁ + b) → ℤ) (Fin.natAdd r₁ j) = 0
-      rw [Pi.sub_apply, Pi.smul_apply, natAddUnitVector_natAdd, if_pos rfl, nsmul_eq_mul, Int.toNat_of_nonneg hc0, mul_one,
+      rw [Pi.sub_apply, Pi.smul_apply, natAddUnitVector_natAdd, ite_eq_left rfl, nsmul_eq_mul, Int.toNat_of_nonneg hc0, mul_one,
         sub_self]
     · rw [hac]; abel
 
@@ -78,7 +78,7 @@ theorem monomialNotNonUnitAtOtherFacets_of_proportionalAtDVR (h : NonunitMonomia
   have hcoord := unitMonomial_mem_nonUnitsIn_of_natAdd_ne_zero hQ T hAO j hjN
   have huv0 : (Pi.evalAddMonoidHom (fun _ => ℤ) (Fin.natAdd r₁ j)) (natAddUnitVector j) ≠ 0 := by
     show natAddUnitVector j (Fin.natAdd r₁ j) ≠ 0
-    rw [natAddUnitVector_natAdd, if_pos rfl]; exact one_ne_zero
+    rw [natAddUnitVector_natAdd, ite_eq_left rfl]; exact one_ne_zero
   obtain ⟨η, _, hOη, hRη, hηN⟩ := hCS.2.2 (Pi.evalAddMonoidHom (fun _ => ℤ) (Fin.natAdd r₁ j))
     (isFacetFunctional_evalNatAdd_of_isProdNatOrthant hQ T.toric j).1 ⟨natAddUnitVector j, natAddUnitVector_mem hQ j, huv0⟩ O hOs (fun q hq hq0 => hcoord q hq hq0)
   have hηO : η ≤ O := by
@@ -97,7 +97,7 @@ theorem monomialNotNonUnitAtOtherFacets_of_proportionalAtDVR (h : NonunitMonomia
     by_contra h0
     exact (hcoord f hf h0).2 hU
   have hj' := congrFun heq (Fin.natAdd r₁ j)
-  rw [Pi.add_apply, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, natAddUnitVector_natAdd, if_pos rfl, Fin.append_right,
+  rw [Pi.add_apply, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, natAddUnitVector_natAdd, ite_eq_left rfl, Fin.append_right,
     Pi.zero_apply, hf f₁ hf₁ hu₁, hf f₂ hf₂ hu₂] at hj'
   simp at hj'
   omega

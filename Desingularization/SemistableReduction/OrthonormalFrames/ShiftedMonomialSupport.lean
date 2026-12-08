@@ -68,7 +68,7 @@ lemma supportLe_pow {T : σ →₀ ℕ} {g : MvPowerSeries σ Q} (hg : SupportLe
     refine ⟨fun A hA => ?_, ?_⟩
     · simp only [pow_zero, zero_smul] at hA ⊢
       rw [coeff_one] at hA
-      by_contra h; exact hA (if_neg (fun e => h (le_of_eq e)))
+      by_contra h; exact hA (ite_eq_right (fun e => h (le_of_eq e)))
     · simp
   | succ n ih =>
     obtain ⟨h1, h2⟩ := supportLe_mul ih.1 hg
@@ -85,7 +85,7 @@ lemma supportLe_prod {ι : Type*} (s : Finset ι) (T : ι → σ →₀ ℕ) (g 
     refine ⟨fun A hA => ?_, ?_⟩
     · simp only [Finset.prod_empty, Finset.sum_empty] at hA ⊢
       rw [coeff_one] at hA
-      by_contra h; exact hA (if_neg (fun e => h (le_of_eq e)))
+      by_contra h; exact hA (ite_eq_right (fun e => h (le_of_eq e)))
     · simp
   | insert a s ha ih =>
     obtain ⟨h1, h2⟩ := supportLe_mul (hg a) ih.1
@@ -102,7 +102,7 @@ lemma supportLe_C_add_X [DecidableEq σ] (c : Q) (i : σ) :
     by_cases h1 : A = Finsupp.single i 1
     · rw [h1]
     · simp [h0, h1] at hA
-  · rw [map_add, coeff_C, coeff_X, if_neg, if_pos rfl, zero_add]
+  · rw [map_add, coeff_C, coeff_X, ite_eq_right, ite_eq_left rfl, zero_add]
     exact (Finsupp.single_ne_zero.2 one_ne_zero)
 
 end

@@ -97,11 +97,11 @@ theorem moveRespectsSimilarity {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O
     rw [← e, hl, hl1] at h
     refine h.trans (max_le le_rfl ?_)
     have h2 := hdiff₂ i
-    simp only [hνn, if_pos hi] at h2
+    simp only [hνn, ite_eq_left hi] at h2
     exact h2.trans (mul_le_of_le_one_left zero_le hB1)
   have hπ₂ : V.v (∏ i, τ₂ i ^ CB.α i) ≤ r := by
     rw [hr, map_prod, map_prod]
-    refine Finset.prod_le_prod' fun i _ => ?_
+    refine Finset.prod_le_prod fun i _ => ?_
     rw [map_pow, map_pow]
     by_cases hi : i ∈ CB.xs
     · exact pow_le_pow_left₀ zero_le (hτle i hi) _
@@ -120,7 +120,7 @@ theorem moveRespectsSimilarity {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O
     intro i
     have h2 := hdiff₂ i
     by_cases hi : i ∈ CB.xs
-    · simp only [hνn, if_pos hi] at h2 ⊢
+    · simp only [hνn, ite_eq_left hi] at h2 ⊢
       obtain ⟨w₁, hw₁, e₁⟩ := hj₁.1 i hi
       obtain ⟨w₂, hw₂, e₂⟩ := hj₂.1 i hi
       obtain ⟨e, hee⟩ := V.dvd_of_le (τ₂ i) (τ₁ i) (hτle i hi)
@@ -129,7 +129,7 @@ theorem moveRespectsSimilarity {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O
         rw [e₁, e₂, hee, map_mul]; ring
       rw [hdd] at h2 ⊢
       exact UntiltChange.untiltNorm_teichmuller_mul_le_of_change_untilt V _ _ hF₂ hD₂ B (τ₁ i) _ (hτ0 i hi) h2 hξξ
-    · simp only [hνn, if_neg hi] at h2 ⊢
+    · simp only [hνn, ite_eq_right hi] at h2 ⊢
       rw [mul_one] at h2 ⊢
       exact ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormSymmUltrametric V _ _ hD₂ hF₂).2 _).trans (max_le h2 hξξ)
   have hTle : ∀ i, untiltNorm V (jβ₂ (CB.definingEquation p)) (j₂ (CB.coord i) - j₁ (CB.coord i)) ≤ B := fun i =>
@@ -140,9 +140,9 @@ theorem moveRespectsSimilarity {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O
   have hνd : ∀ i, untiltNorm V (jβ₂ (CB.definingEquation p)) (j₂ (CB.logFactor i) - j₁ (CB.logFactor i)) ≤ B * νn i := by
     intro i
     by_cases hi : i ∈ CB.xs
-    · have e : CB.logFactor i = CB.coord i := by unfold StrictLogChart.logFactor; rw [if_pos hi]
+    · have e : CB.logFactor i = CB.coord i := by unfold StrictLogChart.logFactor; rw [ite_eq_left hi]
       rw [e]; exact hT i
-    · have e : CB.logFactor i = 1 := by unfold StrictLogChart.logFactor; rw [if_neg hi]
+    · have e : CB.logFactor i = 1 := by unfold StrictLogChart.logFactor; rw [ite_eq_right hi]
       rw [e, map_one, map_one, sub_self, (hzero 0).2 (Ideal.zero_mem _)]; exact zero_le
   have hjν : ∀ i, untiltNorm V (jβ₂ (CB.definingEquation p)) (j₁ (CB.logFactor i)) = νn i := MoveIndependentOfLiftAndModulus.untiltNorm_logFactor V CB j₁ τ₁ hj₁ _ hD₂
   have hden : ∀ i, untiltNorm V (jβ₂ (CB.definingEquation p)) (jβ₁ (CB.logFactor i)) = νn i := MoveIndependentOfLiftAndModulus.untiltNorm_logFactor V CB jβ₁ τ₁ hL₁ _ hD₂

@@ -84,7 +84,7 @@ theorem exists_extension_adjoin_of_isSeparable (E0 : IntermediateField k Ω) (ρ
       commutes' := fun a => by
         have : r1 (algebraMap k _ a) = algebraMap E0 F1 (algebraMap k E0 a) := rfl
         simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-          MonoidHom.coe_coe, RingHom.comp_apply, this, hν0, AlgHom.commutes] }
+          MonoidHom.coe_ofClass, RingHom.comp_apply, this, hν0, AlgHom.commutes] }
   have hνE0 : ∀ x (hx : x ∈ E0), ∀ hx1, ν ⟨x, hx1⟩ = ρ ⟨x, hx⟩ := by
     intro x hx hx1
     exact hν0 ⟨x, hx⟩

@@ -50,7 +50,7 @@ theorem isSeparable_of_derivation_eq_zero {x : M'} (halg : IsAlgebraic F x)
   have hD : ∀ r : F[X], D (aeval x r) = aeval x (derivative r) := by
     intro r
     have h : ∃ r' : F[X], aeval x r' = aeval x r := ⟨r, rfl⟩
-    simp only [D, dif_pos h]
+    simp only [D, dite_eq_left h]
     have h0 : aeval x (h.choose - r) = 0 := by rw [map_sub, h.choose_spec, sub_self]
     obtain ⟨s, hs⟩ := minpoly.dvd F x h0
     have h1 : aeval x (derivative (h.choose - r)) = 0 := by

@@ -55,7 +55,7 @@ lemma exists_X_pow_sub_subst_supNorm_le (hw : ∀ m, Desingularization.Nonarchim
     rw [coeff_zero_eq_constantCoeff_apply, map_add, map_sub, map_pow, constantCoeff_X,
       zero_pow hpe, Desingularization.NilpotentDerivations.OrderIdeals.constantCoeff_subst_of_constantCoeff_eq_zero hw0, constantCoeff_C]
     simpa using hc0
-  · rw [map_add, coeff_C, if_neg hK, add_zero]
+  · rw [map_add, coeff_C, ite_eq_right hK, add_zero]
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hrb K).trans hgc
 
 lemma norm_coeff_coord_monomial_le_pow (hw : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (w m) ∧ constantCoeff (w m) = 0) [Fact p.Prime] [CharP P p]

@@ -105,7 +105,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       · obtain ⟨R, hR, -⟩ := hU₀c w hw
         rw [hV0e] at hR; exact absurd hR (Set.notMem_empty R)
       · obtain ⟨h, hc⟩ := hcl l w hw
-        dsimp only; rw [if_pos h]; exact hc
+        dsimp only; rw [ite_eq_left h]; exact hc
       · obtain ⟨-, -, -, -, -, -, hOl0, -, -, hOlc⟩ := hleaf l
         obtain ⟨R, hR, -⟩ := hOlc w hw hlg
         have h0 := hOl0.1 hR
@@ -121,9 +121,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hVs0 : Vs 0 = normalizedBlowup (radiusTorsor (T.X' i).F (normalizedBlowup (blowupLogRegularLocus (T.X' i).F s₀) m₀) r₀ D.Tt) m0 := rfl
     have hIs0 : Is 0 = J0 := rfl
     have hVsS : ∀ l, (Vl l).Nonempty → Vs l.succ = normalizedBlowup (radiusTorsor (T.X' i).F (Vl l) r₀ D.Tt) (ml l) := fun l h => by
-      simp only [Vs, Fin.cases_succ, if_pos h]
+      simp only [Vs, Fin.cases_succ, ite_eq_left h]
     have hIsS : ∀ l, (Vl l).Nonempty → Is l.succ = Jl l := fun l h => by
-      simp only [Is, Fin.cases_succ, if_pos h]
+      simp only [Is, Fin.cases_succ, ite_eq_left h]
     have hyp : ∀ l, D.X2.F.IsAdmissibleIdeal D.X2.F.X (Is l) ∧ IsOpenSubspace (Vs l) (normalizedBlowup D.X2.F.X (Is l)) ∧ (Vs l).Nonempty ∧
         D.X2.F.G.IsCoveredByHomogeneousCharts (Vs l) ∧ ∀ R ∈ Vs l, IsStrictNormalCrossingsPrincipal (pullback D.X2.F.X D.X2.F.π) R := by
       intro l
@@ -131,7 +131,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       · exact properties_of_isRegularLogResolutionOfTorsor D h0
       · by_cases h : (Vl l).Nonempty
         · rw [hVsS l h, hIsS l h]; exact properties_of_isRegularLogResolutionOfTorsor D (hml l h)
-        · simp only [Vs, Is, Fin.cases_succ, if_neg h]; exact properties_of_isRegularLogResolutionOfTorsor D h0
+        · simp only [Vs, Is, Fin.cases_succ, ite_eq_right h]; exact properties_of_isRegularLogResolutionOfTorsor D h0
     obtain ⟨Vst, hmm, hop, hcen⟩ := hEQ D.K₂ (i + 1) D.X2.F hsc2 n Is Vs hyp
     obtain ⟨mm0, hmm01, hmm02, hmm03, hVst0, hsnc0⟩ := hmm 0
     rw [hVs0] at hmm01 hmm02 hmm03 hVst0
@@ -185,7 +185,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · obtain ⟨R, hR, hc, -⟩ := hU₀c w hw
       exact (hc0 w (hU₀ hw) ⟨R, hR, hc⟩).2
     · have h := (hcl l w hw).1
-      dsimp only; rw [if_pos h]; exact hcS l h w hw
+      dsimp only; rw [ite_eq_left h]; exact hcS l h w hw
     · obtain ⟨-, hVlo, -, hVlinv, -, -, hOl0, hOll, hOlinv, hOlc⟩ := hleaf l
       obtain ⟨R, hR, hc⟩ := hOlc w hw hlg
       have h : (Vl l).Nonempty := ⟨R, hOll.1 hR⟩
@@ -216,7 +216,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         exact ⟨hL2.1.1, hL2.1.2.1, R', hR', hc'⟩
       have hce := hcen l.succ (lift w) hL2 ht0 htl
       rw [hIs0, hIsS l h] at hce
-      dsimp only; rw [if_pos h]
+      dsimp only; rw [ite_eq_left h]
       exact hce hps1 hps2
 end
 

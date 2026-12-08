@@ -55,14 +55,14 @@ theorem coeff_subst_powVarSubst {σ : Type} [Finite σ] [DecidableEq σ] {R : Ty
   simp only [finsuppProd_powVarSubst_pow, coeff_monomial]
   split_ifs with hd
   · rw [finsum_eq_single _ (Finsupp.update L m₀ (L m₀ / p))]
-    · rw [if_pos, smul_eq_mul, mul_one]
+    · rw [ite_eq_left, smul_eq_mul, mul_one]
       ext t
       rw [Finsupp.update_apply, Finsupp.update_apply]
       by_cases ht : t = m₀
       · subst ht; simp [Nat.mul_div_cancel' hd]
       · simp [ht]
     · intro d hne
-      rw [if_neg, smul_zero]
+      rw [ite_eq_right, smul_zero]
       intro hL
       apply hne
       have hm : L m₀ = p * d m₀ := by rw [hL]; simp
@@ -70,10 +70,10 @@ theorem coeff_subst_powVarSubst {σ : Type} [Finite σ] [DecidableEq σ] {R : Ty
       rw [Finsupp.update_apply]
       by_cases ht : t = m₀
       · subst ht; simp [hm, Nat.mul_div_cancel_left _ hp]
-      · simp only [ht, if_false]; rw [hL]; simp [ht]
+      · simp only [ht, ite_false]; rw [hL]; simp [ht]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg, smul_zero]
+    rw [ite_eq_right, smul_zero]
     intro hL
     apply hd
     rw [hL]; simp
@@ -100,20 +100,20 @@ theorem exists_eq_sum_subst_powVarSubst_mul_pow {σ : Type} [Finite σ] [Decidab
   · simp only
     have hle : L m₀ % p ≤ L m₀ := Nat.mod_le _ _
     have hsub : (L - Finsupp.single m₀ (L m₀ % p)) m₀ = L m₀ - L m₀ % p := by simp
-    rw [if_pos hle, hsub, if_pos (Nat.dvd_sub_mod _)]
+    rw [ite_eq_left hle, hsub, ite_eq_left (Nat.dvd_sub_mod _)]
     refine congrArg (fun K => coeff K G) ?_
     ext t
     simp only [Finsupp.update_apply]
     by_cases ht : t = m₀
     · subst ht
-      simp only [if_true]
+      simp only [ite_true]
       have := Nat.div_mul_cancel (Nat.dvd_sub_mod (n := p) (L t))
       rw [Nat.mul_comm] at this
       omega
     · simp [ht, Finsupp.single_apply, Ne.symm ht]
   · intro a _ hne
     by_cases h1 : (a : ℕ) ≤ L m₀
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       have hsub : (L - Finsupp.single m₀ (a : ℕ)) m₀ = L m₀ - a := by simp
       rw [hsub]
       by_cases h2 : p ∣ L m₀ - a
@@ -124,8 +124,8 @@ theorem exists_eq_sum_subst_powVarSubst_mul_pow {σ : Type} [Finite σ] [Decidab
         ext
         simp only
         rw [hL, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt a.2]
-      · rw [if_neg h2]
-    · rw [if_neg h1]
+      · rw [ite_eq_right h2]
+    · rw [ite_eq_right h1]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem isCoeffwiseInjectiveSubst_powVarSubst {j : ℕ} {P : Type u} [NormedField P] (p : ℕ) (hp : 0 < p) (m₀ : Fin j) :
@@ -181,8 +181,8 @@ theorem subst_update_bijective_and_exists_inverse {O : Type*} [CommRing O] {p : 
     funext s
     unfold powVarSubst
     by_cases hs : s = m₀
-    · rw [if_pos hs, subst_pow he, subst_X he, hs, Function.update_self, hwm]
-    · rw [if_neg hs, subst_X he, Function.update_of_ne hs]
+    · rw [ite_eq_left hs, subst_pow he, subst_X he, hs, Function.update_self, hwm]
+    · rw [ite_eq_right hs, subst_X he, Function.update_of_ne hs]
   have hsum : ∀ Gs : Fin p → MvPowerSeries σ O,
       subst (Function.update w m₀ h) (∑ a, subst (powVarSubst (R := O) p m₀) (Gs a) * X m₀ ^ (a : ℕ)) =
         ∑ a, subst w (Gs a) * h ^ (a : ℕ) := by

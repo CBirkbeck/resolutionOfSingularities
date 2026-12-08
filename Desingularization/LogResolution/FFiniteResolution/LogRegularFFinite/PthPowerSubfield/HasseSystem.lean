@@ -62,7 +62,7 @@ theorem maximalIdeal_eq_span_monomial : maximalIdeal Q.R = Ideal.span {x | ∃ p
     by_cases hb : (fun i => p (Sum.inl i)) = 0
     · have : ∃ j, p (Sum.inr (Sum.inl j)) ≠ 0 := by
         by_contra h
-        push_neg at h
+        push Not at h
         apply hp0; funext i
         rcases i with a | j | j
         · exact congrFun hb a
@@ -174,7 +174,7 @@ theorem hasseSystem_existsApproxConstantLift (p : ℕ) [Fact p.Prime] [CharP K p
       rw [coe_hasseDeriv]
       have h1 := hl N (lt_trans hdeg (Nat.lt_pow_self (Fact.out : p.Prime).one_lt))
       have hExpZeroOnWVars : ∀ i, Q.isWVar i = true → N i = 0 := hNW
-      rw [map_sub, coeff_taylorKillW, if_pos hExpZeroOnWVars, coeff_C, if_neg hN0, sub_zero] at h1
+      rw [map_sub, coeff_taylorKillW, ite_eq_left hExpZeroOnWVars, coeff_C, ite_eq_right hN0, sub_zero] at h1
       rw [ZeroMemClass.coe_zero]; exact h1
     show Q.hasseDeriv N l ∈ _
     rw [hD]; exact Ideal.zero_mem _

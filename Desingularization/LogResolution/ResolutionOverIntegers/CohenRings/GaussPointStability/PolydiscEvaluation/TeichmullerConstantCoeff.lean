@@ -45,7 +45,7 @@ theorem v_eq_one_of_v_sub_one_lt_one {c : O} (hc : V.v (c - 1) < 1) : V.v c = 1 
   have h1 : V.v c ≤ 1 := V.le_one c
   refine le_antisymm h1 ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have h2 : V.v (1 : O) = 1 := V.v.map_one
   have h3 := V.v.map_sub c (c - 1)
   rw [sub_sub_cancel, h2] at h3

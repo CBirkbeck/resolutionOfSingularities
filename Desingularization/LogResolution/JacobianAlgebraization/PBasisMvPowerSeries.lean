@@ -136,19 +136,19 @@ theorem isPBasis_mvPolynomial {t : ι → A} (h : IsPBasis p t) : IsPBasis p (Su
       by_cases h1 : e = exponent (exponentMod (p := p) e') + p • exponentDiv p e'
       · have h2 : exponentMod (p := p) e' = exponentMod e := by rw [h1, exponentMod_exponent_add_smul]
         have h3 : exponentDiv p e = exponentDiv p e' := by rw [h1, exponentDiv_exponent_add_smul]
-        rw [if_pos h1]
+        rw [ite_eq_left h1]
         rw [hb]
         refine Finset.sum_congr rfl fun I _ => ?_
-        rw [if_pos ((hs I).trans h2), coeff_monomial, if_pos h3]; rfl
-      · rw [if_neg h1]
+        rw [ite_eq_left ((hs I).trans h2), coeff_monomial, ite_eq_left h3]; rfl
+      · rw [ite_eq_right h1]
         symm
         refine Finset.sum_eq_zero fun I _ => ?_
         by_cases h2 : (fun j => exponentMod (p := p) e' j) = exponentMod e
-        · rw [if_pos ((hs I).trans h2), coeff_monomial, if_neg, zero_pow hp.out.ne_zero, mul_zero]
+        · rw [ite_eq_left ((hs I).trans h2), coeff_monomial, ite_eq_right, zero_pow hp.out.ne_zero, mul_zero]
           intro h3
           apply h1
           rw [show exponentMod (p := p) e' = exponentMod e from h2, ← h3]; exact exponent_exponentMod_add_smul_exponentDiv e
-        · rw [if_neg (fun h => h2 ((hs I).symm.trans h)), MvPolynomial.coeff_zero_apply, zero_pow hp.out.ne_zero, mul_zero]
+        · rw [ite_eq_right (fun h => h2 ((hs I).symm.trans h)), MvPolynomial.coeff_zero_apply, zero_pow hp.out.ne_zero, mul_zero]
     | add f g hf hg =>
       obtain ⟨a, ha⟩ := hf
       obtain ⟨b, hb⟩ := hg

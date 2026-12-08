@@ -15,11 +15,11 @@ theorem sigmaDesc_comp_eq_sigmaMap_comp {ι : Type u} {Y : Scheme.{u}} {X W : ι
     Sigma.desc (fun i => ρ i ≫ ν i) = Limits.Sigma.map ρ ≫ Sigma.desc ν := by
   apply Sigma.hom_ext
   intro i
-  rw [Sigma.ι_desc, Sigma.ι_map_assoc, Sigma.ι_desc]
+  rw [Sigma.ι_comp_desc, Sigma.ι_map_assoc, Sigma.ι_comp_desc]
 
 theorem base_eq_sigmaDesc_base_ι {ι : Type u} {Y : Scheme.{u}} {X : ι → Scheme.{u}} (ν : ∀ i, X i ⟶ Y) (i : ι) (x : X i) :
     (ν i).base x = (Sigma.desc ν).base ((Sigma.ι X i).base x) := by
-  rw [← Scheme.Hom.comp_apply, Sigma.ι_desc]
+  rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.CohenStructureAndGRings.ConductorBlowupOfNormalization
 
@@ -119,7 +119,7 @@ theorem conductorBlowupOfNormalization_of_sigmaDesc (hN : NormalizationIsoNearRe
         refine isLocallyPrincipalNonZeroDivisor_mul ?_ hMb.1
         refine hE ι W _ fun i => ?_
         have e : Sigma.ι W i ≫ Limits.Sigma.map ρ ≫ q = ρ i ≫ ν i := by
-          rw [Sigma.ι_map_assoc, hq, Sigma.ι_desc]
+          rw [Sigma.ι_map_assoc, hq, Sigma.ι_comp_desc]
         rw [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp, Category.assoc, e,
           Scheme.IdealSheafData.comap_comp]
         exact hcc i

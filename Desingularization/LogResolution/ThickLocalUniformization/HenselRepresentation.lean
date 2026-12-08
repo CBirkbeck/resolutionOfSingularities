@@ -57,7 +57,7 @@ theorem valuation_le_one_and_mem_preimageClosure_of_mem_adjoin [IsAlgClosed κ] 
   have h₁ := isAdmissible_chartParams hv U₀ α hα B.adm.norm_Q (B.adm.norm_c (Fin.last n))
   have hσm : ∀ b, a b + -C ⟨algebraMap g K (t.s b), hVg _⟩ ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer 1 := fun b => by
     have hP₀ : ∀ r : v'.integer, ‖restrictPoint B.P₀ v'.integer r‖₊ = v' r := fun r =>
-      NNReal.eq (by rw [coe_nnnorm]; exact (B.adm.norm_Q r).trans (hv r))
+      NNReal.eq (by rw [coe_nnNorm]; exact (B.adm.norm_Q r).trans (hv r))
     refine mem_maximalIdealMvPolynomial_of_isGaussPoint _ hP₀ _ (isGaussPoint_restrictPoint_baseParams_last B) (hσ b) ?_
     have e1 : σ b (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n)) =
         B.pointOf h₁ (algebraMap g K (t.s b)) - B.P₀ (algebraMap g K (t.s b)) := by
@@ -124,10 +124,10 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   have hγV : (algebraMap g K).fieldRange.toSubring ≤ v'.integer := by
     rintro _ ⟨c, rfl⟩; exact hVg c
   have hP₀ : ∀ r : v'.integer, ‖restrictPoint B.P₀ v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (B.adm.norm_Q r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (B.adm.norm_Q r).trans (hv r))
   have h₁ := isAdmissible_chartParams hv U₀ α hα B.adm.norm_Q (B.adm.norm_c (Fin.last n))
   have hθ' : ‖f (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n))‖₊ ≤ ‖B.W₀ x - B.P₀ x‖₊ := by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
     have e : f (Desingularization.HenselianFunctions.evalPoint (restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n)) = B.pointOf h₁ x - B.P₀ x := by
       simp only [f]
       rw [← hGv B.P₀ _ h₁]
@@ -135,7 +135,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
     rw [e]
     exact norm_pointOf_sub_le_of_endPoint_mem (k := k) B hMemPreimageClosure h₁
   have hθϖ : ‖B.W₀ x - B.P₀ x‖₊ < v' (ϖ : K) := by
-    rw [← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm]
     have := B.sg x hx0
     rwa [B.adm.norm_Q, hv] at this
   obtain ⟨ρ, hρ, hν⟩ := hO K v' (algebraMap g K).fieldRange hγ (Desingularization.AbsorbingWords.RealHahnSeries κ) 1 f hf _ _ _ ϖ hP₀ (isGaussPoint_restrictPoint_baseParams_last B) hθ'
@@ -144,7 +144,7 @@ theorem exists_pointOf_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (hv : ∀ f
   obtain ⟨f', hf'0, hf'⟩ := hR v'.integer le_rfl hγV (fun r hr => hS r hr)
   refine ⟨f', hf'0, fun P s hP hs => ?_⟩
   have hiso : ∀ r : v'.integer, ‖restrictPoint P v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (hP r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (hP r).trans (hv r))
   have hs' : ∀ i, ‖s i‖ ≤ 1 := fun i => by
     have : i = 0 := Subsingleton.elim _ _
     subst this; exact hs

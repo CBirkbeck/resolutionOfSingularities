@@ -68,11 +68,11 @@ theorem shiftAction_theta_mem_henselization (hHenselizationIsImmediateIdempotent
     nlinarith [norm_nonneg (π c), norm_nonneg (π ((Polynomial.derivative Gp).eval (C (rootInInteger Ch u hstd))))]
   obtain ⟨θ', hθ', hroot', hnear⟩ := (hHF L).2.2.1 (Gp.map π) θ hc1 (hLh hθL) hθ1 (by
     rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe]
-    simp only [coe_nnnorm, NNReal.coe_pow]
+    simp only [coe_nnNorm, NNReal.coe_pow]
     rw [hder]; simpa using hval)
   have hnear' : ‖θ' - π (C (rootInInteger Ch u hstd))‖ < 1 := by
     rw [hθπ]
-    rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm, hder] at hnear
+    rw [normValuation_apply, normValuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm, hder] at hnear
     exact hnear
   unfold shiftedRootPresentation
   rw [rootOfPoint_eq hS π hAdm θ' hroot' hnear']

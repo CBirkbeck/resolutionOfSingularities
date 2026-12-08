@@ -96,8 +96,8 @@ theorem isLeafDisc_subst_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) (F' v d : 
   have K1 : ∀ n, subst u (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (ut n) := fun n => by
     rw [subst_artinSchreierSubst hu0]
     split_ifs with h
-    · subst h; simp only [hu, if_pos rfl]; exact hyeq
-    · simp only [hu, if_neg h]; rfl
+    · subst h; simp only [hu, ite_eq_left rfl]; exact hyeq
+    · simp only [hu, ite_eq_right h]; rfl
   have K2 : ∀ m, subst u (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
     unfold artinSchreierLevelMap
     rw [subst_subst (constantCoeff_artinSchreierSubst hp a π) hu0, funext K1, ← subst_subst hut0 he0', hut, ← subst_subst hd0 hu'0, hdv m, subst_X hu'0]
@@ -127,17 +127,17 @@ theorem isLeafDisc_subst_artinSchreierLevelMap {p : ℕ} (hp : 0 < p) (F' v d : 
   have hxa : x a ^ p - C (i π ^ (p - 1)) * x a =
       PowerSeries.subst θ₁ (PowerSeries.map i (subst u' (d a))) := by
     have := K4 a
-    rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, if_pos rfl] at this
+    rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, ite_eq_left rfl] at this
     exact this
   obtain ⟨θ, hθI, hθ0, hθe, hθy⟩ := hEuniv Q i hi σ (x a) θ₁ (hx a).1
     (by rw [hy0, map_zero]; exact hx0 a) hθ₁I hθ₁0 hxa
   refine ⟨θ, hθI, hθ0, ?_, fun m => ?_⟩
   · rw [← hθ₁f, ← hθe, powerSeries_subst_map_subst i he0 hθ0]
   · by_cases h : m = a
-    · subst h; simp only [hu, if_pos rfl]; exact hθy.symm
-    · simp only [hu, if_neg h]
+    · subst h; simp only [hu, ite_eq_left rfl]; exact hθy.symm
+    · simp only [hu, ite_eq_right h]
       have := K4 m
-      rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, if_neg h] at this
+      rw [map_artinSchreierSubst, subst_artinSchreierSubst hx0, ite_eq_right h] at this
       rw [this, powerSeries_subst_map_subst i he0 hθ0, hθe]; rfl
 
 end

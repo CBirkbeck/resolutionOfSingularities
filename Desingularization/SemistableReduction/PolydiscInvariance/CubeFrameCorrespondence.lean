@@ -22,7 +22,7 @@ theorem mapSubalgebra_mem_cubeExtensionSpace_iff (hB : SubalgebraSpectrumPropert
     (π : Desingularization.LogRegularModels.IdealSheaf k K) (N : ι → ℕ) {R' : Subalgebra k K₁} :
     mapSubalgebra κ R' ∈ cubeExtensionSpace i' V π v' (fun a => N (e.symm a)) ↔ R' ∈ cubeExtensionSpace i V π v N := by
   unfold cubeExtensionSpace
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   refine exists_congr fun R => and_congr_right fun _ => and_congr (dominates_mapSubalgebra_map_iff κ hi) ?_
   rw [← mapSubalgebra_mem_spec_iff κ hB, mapSubalgebra_normalization κ hB, mapSubalgebra_adjoin]
   suffices hS : (κ : K₁ → K₂) '' ((R.map i : Set K₁) ∪ Set.range v ∪ ⋃ a, (fun f => i f / v a) '' powIdeal π (N a) R) =
@@ -45,7 +45,7 @@ theorem mapSubalgebra_mem_cubeExtensionSpace_iff (hB : SubalgebraSpectrumPropert
 theorem pullAlong_mapSubalgebra (hi : ∀ f, κ (i f) = i' f) (V : Desingularization.LogRegularModels.Model k K) (J : Desingularization.LogRegularModels.IdealSheaf k K) (R' : Subalgebra k K₁) :
     pullAlong i' V J (mapSubalgebra κ R') = (κ : K₁ → K₂) '' pullAlong i V J R' := by
   unfold pullAlong; rw [image_spanIn]; congr 1
-  ext y; simp only [Set.mem_setOf_eq, Set.mem_image]
+  ext y; simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨R, hR, hd, f, hf, rfl⟩
     exact ⟨i f, ⟨R, hR, (dominates_mapSubalgebra_map_iff κ hi).1 hd, f, hf, rfl⟩, hi f⟩

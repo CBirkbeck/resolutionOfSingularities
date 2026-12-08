@@ -17,10 +17,10 @@ theorem norm_sub_lt_of_norm_sub_lt {x y z : Ω} {r : ℝ} (h1 : ‖x - y‖ < r)
 
 theorem nnnorm_sub_le_of_nnnorm_sub_le {x y z : Ω} {r : ℝ≥0} (h1 : ‖x - y‖₊ ≤ r) (h2 : ‖y - z‖₊ ≤ r) : ‖x - z‖₊ ≤ r := by
   have e : x - z = (x - y) + (y - z) := by ring
-  rw [e, ← NNReal.coe_le_coe, coe_nnnorm]
+  rw [e, ← NNReal.coe_le_coe, coe_nnNorm]
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [← coe_nnnorm]; exact_mod_cast h1
-  · rw [← coe_nnnorm]; exact_mod_cast h2
+  · rw [← coe_nnNorm]; exact_mod_cast h1
+  · rw [← coe_nnNorm]; exact_mod_cast h2
 
 theorem norm_eq_of_norm_sub_le_mul {x y : Ω} {θ : ℝ} (hθ : θ < 1) (h : ‖x - y‖ ≤ θ * ‖y‖) : ‖x‖ = ‖y‖ := by
   by_cases h0 : y = 0

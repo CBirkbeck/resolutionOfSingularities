@@ -103,7 +103,7 @@ noncomputable def pointAction (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) (
 
 theorem pointAction_eq_seriesAlgHom (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : IsOverValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
     pointAction H P s = seriesAlgHom H P hP (P z' * s 0) (norm_map_mul_le hP hs) := by
-  rw [pointAction, dif_pos ⟨hP, hs⟩]
+  rw [pointAction, dite_eq_left ⟨hP, hs⟩]
 
 end HenselianPresentation
 end Desingularization.SemistableReduction.FormalFlows

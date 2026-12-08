@@ -134,9 +134,9 @@ lemma coeff_zero_monomialPow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, const
 lemma coeff_zero_subst (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z) (hZ0 : ∀ s, constantCoeff (Z s) = 0)
     (f : MvPowerSeries σ H) : coeff 0 (subst Z f) = constantCoeff f := by
   rw [coeff_subst hZ, finsum_eq_single _ 0]
-  · rw [prod_pow_eq_monomialPow, coeff_zero_monomialPow Z hZ0, if_pos rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · rw [prod_pow_eq_monomialPow, coeff_zero_monomialPow Z hZ0, ite_eq_left rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
   · intro d hd
-    rw [prod_pow_eq_monomialPow, coeff_zero_monomialPow Z hZ0, if_neg hd, smul_zero]
+    rw [prod_pow_eq_monomialPow, coeff_zero_monomialPow Z hZ0, ite_eq_right hd, smul_zero]
 
 end
 
@@ -282,7 +282,7 @@ lemma vecMul_single_zero_eq (Bm : Matrix (Fin F.m) (Fin F.m) M1) (htri : ∀ a l
     Matrix.vecMul (Pi.single ⟨0, F.m_pos⟩ 1 : Fin F.m → M1) Bm = Pi.single ⟨0, F.m_pos⟩ 1 := by
   funext l
   simp only [Matrix.vecMul, dotProduct, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   split_ifs with h
   · subst h; exact h00
   · exact htri _ _ (by rw [Fin.lt_def]; exact Nat.pos_of_ne_zero fun h' => h (Fin.ext h'))
@@ -406,11 +406,11 @@ lemma exists_weighted_norm_coeff_anchorSeries_sub_lt_one (R ε : ℝ) (hR : 1 �
   rw [mul_assoc, ← monomialWeight_elim]
   by_cases hI : I = 0
   · subst hI
-    rw [monomialWeight_zero, mul_one, map_sub, coeff_C, if_pos rfl, anchorSeries_apply,
+    rw [monomialWeight_zero, mul_one, map_sub, coeff_C, ite_eq_left rfl, anchorSeries_apply,
       coeff_zero_subst _ (hasSubst_substFamily F ze') (constantCoeff_substFamily F ze'), MvPowerSeries.constantCoeff_map,
       (taylorMap_spec F).2]
     exact (norm_anchorTaylorShift_sub_le F al' hal ze' hpt hρ0 hρ1.le (norm_shiftPoint_le F hρ0 hze) c).trans (le_max_left _ _)
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     rcases norm_coeff_anchorSeries_mul_monomialWeight_le F al' hal ze' hpt hρ0 hρ1 hze R ε hR hε c I with h | h
     · refine h.trans ((pow_le_of_le_one hθ0 hθ1.le ?_).trans (le_max_right _ _))
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)

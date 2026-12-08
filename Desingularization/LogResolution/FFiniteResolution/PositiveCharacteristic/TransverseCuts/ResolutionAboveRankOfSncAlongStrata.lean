@@ -28,7 +28,7 @@ theorem strictResolutionAboveRank_of_sncAlongStrata (hS : ResolveDeepStrataInduc
     rintro r ⟨ξ, hsr, hξ, hn'⟩
     refine ⟨ξ, ⟨⟨r, hsr, hξ⟩, hn'⟩, ?_⟩
     have h : ∃ r, IsStratumGenericPoint A φ ξ r := ⟨r, hξ⟩
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact huniq ξ _ _ (Classical.choose_spec h) hξ)
   have hUne : (strataOutside A φ s D).Nonempty := Set.nonempty_of_ncard_ne_zero (by omega)
   obtain ⟨ξ0, ⟨r0, hsr0, hξ0⟩, hn0⟩ := hUne

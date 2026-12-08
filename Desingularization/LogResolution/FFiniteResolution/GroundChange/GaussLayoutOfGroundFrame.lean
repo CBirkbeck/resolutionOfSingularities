@@ -56,7 +56,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
       rw [hc, Finsupp.finsetSum_apply, Finset.sum_eq_single i]
       · simp
       · intro j _ hji
-        rw [Finsupp.single_apply, if_neg (fun h => hji (hkinj h))]
+        rw [Finsupp.single_apply, ite_eq_right (fun h => hji (hkinj h))]
       · simp
     have hcsupp : ∀ ab, c ab ≠ 0 → ∃ i, key i = ab := by
       intro ab hab0
@@ -64,7 +64,7 @@ theorem exists_gaussLayout_of_gaussAndValueIndependence {K P : Type u} [Field K]
       push Not at hno
       apply hab0
       rw [hc, Finsupp.finsetSum_apply]
-      exact Finset.sum_eq_zero fun i _ => by rw [Finsupp.single_apply, if_neg (hno i)]
+      exact Finset.sum_eq_zero fun i _ => by rw [Finsupp.single_apply, ite_eq_right (hno i)]
     have hcmem : ∀ ab, c ab ∈ G.kap := by
       intro ab
       rw [hc, Finsupp.finsetSum_apply]

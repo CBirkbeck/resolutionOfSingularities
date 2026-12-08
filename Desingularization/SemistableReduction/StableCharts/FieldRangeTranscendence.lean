@@ -60,11 +60,11 @@ theorem isRankOneFunctionFieldValuation_fieldRange_embedding (hB : LargeField k 
     Desingularization.IsRankOneFunctionFieldValuation k (Desingularization.restrict (normValuation Ω) D.Y.Q.fieldRange) := by
   refine ⟨essFiniteType_fieldRange_embedding D hK.1, fun c hc => isTrivialOnBase_of_largeField hB c hc, ⟨D.Y.u, parameter_mem_fieldRange_embedding D⟩, ?_, ?_⟩
   · show ‖D.Y.u‖₊ ≠ 0
-    rw [ne_eq, nnnorm_eq_zero]; exact parameter_ne_zero D
+    rw [ne_eq, nnNorm_eq_zero]; exact parameter_ne_zero D
   · show ‖D.Y.u‖₊ ≠ 1
     intro h
     have := congrArg (fun z : ℝ≥0 => (z : ℝ)) h
-    simp only [coe_nnnorm, norm_parameter D, NNReal.coe_one] at this
+    simp only [coe_nnNorm, norm_parameter D, NNReal.coe_one] at this
     exact absurd D.Y.ru_lt (by rw [← NNReal.coe_lt_coe, this]; simp)
 
 end PushedEmbedding

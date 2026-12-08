@@ -15,28 +15,28 @@ noncomputable def liftSeminorm (e : ClosedEmbedding F FY) {RY : Subalgebra k KY}
     (w : LocalSeminorm k K) (himg : imageSubalgebra e RY = w.R) : LocalSeminorm k KY where
   R := RY
   v x := if h : x ∈ RY then w.v (e.ρ ⟨x, hle h⟩) else 0
-  junk x hx := dif_neg hx
+  junk x hx := dite_eq_right hx
   nonneg x := by split_ifs <;> simp [w.nonneg]
   one := by
-    rw [dif_pos (one_mem _)]
+    rw [dite_eq_left (one_mem _)]
     rw [show (⟨1, hle (one_mem _)⟩ : e.η) = 1 from rfl, map_one, w.one]
   mul x hx y hy := by
-    rw [dif_pos (mul_mem hx hy), dif_pos hx, dif_pos hy,
+    rw [dite_eq_left (mul_mem hx hy), dite_eq_left hx, dite_eq_left hy,
       show (⟨x * y, hle (mul_mem hx hy)⟩ : e.η) = ⟨x, hle hx⟩ * ⟨y, hle hy⟩ from rfl, map_mul]
     exact w.mul _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hx) _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hy)
   add x hx y hy := by
-    rw [dif_pos (add_mem hx hy), dif_pos hx, dif_pos hy,
+    rw [dite_eq_left (add_mem hx hy), dite_eq_left hx, dite_eq_left hy,
       show (⟨x + y, hle (add_mem hx hy)⟩ : e.η) = ⟨x, hle hx⟩ + ⟨y, hle hy⟩ from rfl, map_add]
     exact w.add _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hx) _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hy)
   triv c := by
-    rw [dif_pos (RY.algebraMap_mem c),
+    rw [dite_eq_left (RY.algebraMap_mem c),
       show (⟨algebraMap k KY c, hle (RY.algebraMap_mem c)⟩ : e.η) = algebraMap k e.η c from rfl,
       AlgHom.commutes]
     exact w.triv c
   supp x hx := by
     have h := isUnitIn_imageSubalgebra_iff e hle hl ⟨x, hle hx⟩ hx
     rw [himg] at h
-    rw [dif_pos hx, w.supp _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hx)]
+    rw [dite_eq_left hx, w.supp _ (residueMap_mem_point_of_imageSubalgebra_eq e himg _ hx)]
     exact not_congr h
 
 variable (e : ClosedEmbedding F FY) {RY : Subalgebra k KY} (hle : RY ≤ e.η) (hl : IsLocalSubalgebra RY)
@@ -45,7 +45,7 @@ variable (e : ClosedEmbedding F FY) {RY : Subalgebra k KY} (hle : RY ≤ e.η) (
 theorem liftSeminorm_point : (liftSeminorm e hle hl w himg).R = RY := rfl
 
 theorem liftSeminorm_toFun (x : e.η) (hx : (x : KY) ∈ RY) : (liftSeminorm e hle hl w himg).v (x : KY) = w.v (e.ρ x) := by
-  simp only [liftSeminorm, dif_pos hx]
+  simp only [liftSeminorm, dite_eq_left hx]
 
 include himg in
 theorem liftSeminorm_isCentredAt_iff {RY' : Subalgebra k KY} (h' : RY' ≤ RY) (hl' : IsLocalSubalgebra RY') :

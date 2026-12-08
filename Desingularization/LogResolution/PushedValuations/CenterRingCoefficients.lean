@@ -64,7 +64,7 @@ def evalAlgHom : A'.Sg →ₐ[k] Ω where
     rw [tsum_eq_single 0 (fun e he => ?_)]
     · have : coeffInCenterRing A' R hSR 0 (algebraMap k A'.Sg 1) = 1 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap]; simp)
       rw [this, map_one, pow_zero, mul_one]
-    · have : coeffInCenterRing A' R hSR e (algebraMap k A'.Sg 1) = 0 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap, if_neg he]; rfl)
+    · have : coeffInCenterRing A' R hSR e (algebraMap k A'.Sg 1) = 0 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap, ite_eq_right he]; rfl)
       rw [this, map_zero, zero_mul]
   map_mul' f g := by
     simp only [evalSeries]
@@ -87,7 +87,7 @@ def evalAlgHom : A'.Sg →ₐ[k] Ω where
     rw [evalSeries, tsum_eq_single 0 (fun e he => ?_)]
     · have : coeffInCenterRing A' R hSR 0 (algebraMap k A'.Sg r) = algebraMap k R.R r := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap]; simp)
       rw [this, AlgHom.commutes, pow_zero, mul_one]
-    · have : coeffInCenterRing A' R hSR e (algebraMap k A'.Sg r) = 0 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap, if_neg he]; rfl)
+    · have : coeffInCenterRing A' R hSR e (algebraMap k A'.Sg r) = 0 := Subtype.ext (by rw [coe_coeffInCenterRing_algebraMap, ite_eq_right he]; rfl)
       rw [this, map_zero, zero_mul]
 
 theorem evalAlgHom_apply (f : A'.Sg) : evalAlgHom A' R hSR hπ ht f = evalSeries A' R hSR π t f := rfl
@@ -104,7 +104,7 @@ theorem flowTranslateTransfer_false_of_flowLetterEval (h : FlowLetterEvalAtAdmis
   unfold FlowTranslateTransfer
   intro κg _ _ _ hB K p N n nA a FF ℓA X i A z hser hB₀ hzM hzρ hνρ hzν F R emb Zs A' hemb hmono hco hSg hZs hSR hZR
     zR ez π π' c c'' hez hπ hπ' hc hzc
-  rw [if_neg Bool.false_ne_true]
+  rw [ite_eq_right Bool.false_ne_true]
   intro hAx
   classical
   obtain ⟨B₀, -, hSgB, hden⟩ := hB₀
@@ -213,11 +213,11 @@ theorem flowTranslateTransfer_false_of_flowLetterEval (h : FlowLetterEvalAtAdmis
       have hfix := hZs (CenterRingSeries.toField A' R hSR ⟨y, hy⟩) hyZ
       rw [CenterRingSeries.evalSeries, tsum_eq_single 0 (fun e he => ?_)]
       · have : CenterRingSeries.coeffInCenterRing A' R hSR 0 ⟨y, hy⟩ = ⟨y, hSR' hy⟩ := Subtype.ext (by
-          rw [CenterRingSeries.coe_coeffInCenterRing, RingFormIffBallForm.coeff_of_expansion_eq_C _ _ _ hfix, if_pos rfl]; rfl)
+          rw [CenterRingSeries.coe_coeffInCenterRing, RingFormIffBallForm.coeff_of_expansion_eq_C _ _ _ hfix, ite_eq_left rfl]; rfl)
         rw [this, pow_zero, mul_one]
         exact (hAx.1 ⟨y, hSR' hy⟩ hyZ).symm
       · have : CenterRingSeries.coeffInCenterRing A' R hSR e ⟨y, hy⟩ = 0 := Subtype.ext (by
-          rw [CenterRingSeries.coe_coeffInCenterRing, RingFormIffBallForm.coeff_of_expansion_eq_C _ _ _ hfix, if_neg he]; rfl)
+          rw [CenterRingSeries.coe_coeffInCenterRing, RingFormIffBallForm.coeff_of_expansion_eq_C _ _ _ hfix, ite_eq_right he]; rfl)
         rw [this, map_zero, zero_mul]
   refine ⟨hAx.1, fun f f' hf hff' => ?_⟩
   let fs : A'.Sg := ⟨f, hf⟩

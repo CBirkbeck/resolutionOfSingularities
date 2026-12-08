@@ -35,9 +35,9 @@ theorem seminorm_monomial_eq_of_corresponds {p : ℕ} [Fact p.Prime] {O : Type u
   have cy := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp P'.ξ P'.dist
   have UN := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp P'.ξ P'.dist
   have hv1 : P'.seminorm (∏ i, TD.coord i ^ b i) = (untiltNorm Vp P'.ξ (jl (∏ i, D.C.coord (e i) ^ b i)) : ℝ) := by
-    rw [← hm]; unfold UntiltPoint.seminorm; rw [dif_pos (hR _), hη _ _ hιm.symm, cy.2.2.2.2.2.1, cy.1]
+    rw [← hm]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hR _), hη _ _ hιm.symm, cy.2.2.2.2.2.1, cy.1]
   have hv2 : τP.seminorm (∏ i, TD.tiltCoord i ^ b i) = (Vp.v (τ (∏ i, D.C.coord (e i) ^ b i)) : ℝ) := by
-    rw [← hmb]; unfold TiltPoint.seminorm; rw [dif_pos (hRb _), hηb _ _ hιbm.symm]
+    rw [← hmb]; unfold TiltPoint.seminorm; rw [dite_eq_left (hRb _), hηb _ _ hιbm.symm]
     exact congrArg _ (Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.FractionFieldNormTransfer.fractionFieldNorm_algebraMap Vp _)
   rw [hv1, hv2]
   congr 1

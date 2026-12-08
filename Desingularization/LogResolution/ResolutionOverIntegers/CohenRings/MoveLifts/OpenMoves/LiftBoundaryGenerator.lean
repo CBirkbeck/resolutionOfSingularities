@@ -37,7 +37,7 @@ theorem v_eq_uNorm_of_isLift (hC : UntiltFieldIsValued Vp) {D : Desingularizatio
   obtain ⟨h, -, -, -, hη⟩ := hL
   have e := hη x s hs
   unfold UntiltPoint.seminorm
-  rw [dif_pos (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
+  rw [dite_eq_left (h x), e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
 
 theorem mem_and_v_le_one_of_isLift (hC : UntiltFieldIsValued Vp) {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb} {P : UntiltPoint Vp Λ K tl}
     {j : D.S →+* WittVector p O} (hL : D.IsChartLift Vp P j) : ∀ x ∈ D.R, x ∈ P.R ∧ P.seminorm x ≤ 1 := by

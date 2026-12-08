@@ -11,7 +11,7 @@ open Classical in
 noncomputable def degreeRatio (d : Fin l →₀ ℤ) : κ := if h : ∃ w, IsDegreeDifference C d w then h.choose.2.2.1 / h.choose.2.2.2 else 1
 
 theorem exists_isDegreeDifference_and_degreeRatio_eq {d : Fin l →₀ ℤ} (h : ∃ w, IsDegreeDifference C d w) : ∃ w, IsDegreeDifference C d w ∧ degreeRatio C d = w.2.2.1 / w.2.2.2 :=
-  ⟨h.choose, h.choose_spec, by rw [degreeRatio, dif_pos h]⟩
+  ⟨h.choose, h.choose_spec, by rw [degreeRatio, dite_eq_left h]⟩
 
 theorem degreeRatio_ne_zero (d : Fin l →₀ ℤ) : degreeRatio C d ≠ 0 := by
   unfold degreeRatio
@@ -74,7 +74,7 @@ theorem homogeneousProjection_add_mul_of_mem_coeffSet {d e : Fin l →₀ ℤ} {
   unfold homogeneousProjection
   by_cases hd : ∃ w, IsDegreeDifference C d w
   · have hde := hh.mpr hd
-    rw [if_pos hde, if_pos hd]
+    rw [ite_eq_left hde, ite_eq_left hd]
     obtain ⟨⟨d₁, d₂, a, b⟩, ⟨ha, ha0, hb, hb0, hdd⟩, hl⟩ := exists_isDegreeDifference_and_degreeRatio_eq C hd
     obtain ⟨⟨f₁, f₂, a', b'⟩, ⟨ha', ha0', hb', hb0', hdd'⟩, hl'⟩ := exists_isDegreeDifference_and_degreeRatio_eq C hde
     simp only at hdd hdd' hl hl' ha ha0 hb hb0 ha' ha0' hb' hb0'
@@ -90,7 +90,7 @@ theorem homogeneousProjection_add_mul_of_mem_coeffSet {d e : Fin l →₀ ℤ} {
       field_simp
     rw [hx, hφ.smul _ hk, hl, hl']
     field_simp
-  · rw [if_neg (mt hh.mp hd), if_neg hd, zero_mul]
+  · rw [ite_eq_right (mt hh.mp hd), ite_eq_right hd, zero_mul]
 
 omit hφ in
 variable (C) in
@@ -142,7 +142,7 @@ theorem laurentRetraction_one : laurentRetraction hφ 1 = 1 := by
   congr 1
   have h0 : ∃ w, IsDegreeDifference C 0 w := ⟨⟨0, 0, 1, 1⟩, C.one, one_ne_zero, C.one, one_ne_zero, by simp⟩
   unfold homogeneousProjection
-  rw [if_pos h0]
+  rw [ite_eq_left h0]
   obtain ⟨⟨d₁, d₂, a, b⟩, ⟨ha, ha0, hb, hb0, hdd⟩, hl⟩ := exists_isDegreeDifference_and_degreeRatio_eq C h0
   simp only at hdd hl ha ha0 hb hb0
   have hd : d₁ = d₂ := (sub_eq_zero.mp hdd.symm)
@@ -168,7 +168,7 @@ theorem exists_isNonzeroCoeffMonomial_mul_laurentRetraction (y : LaurentPolynomi
     rw [laurentRetraction_single]
     unfold homogeneousProjection
     by_cases hd : ∃ w, IsDegreeDifference C d w
-    · rw [if_pos hd]
+    · rw [ite_eq_left hd]
       obtain ⟨⟨d₁, d₂, a, b⟩, ⟨ha, ha0, hb, hb0, hdd⟩, hl⟩ := exists_isDegreeDifference_and_degreeRatio_eq C hd
       simp only at hdd hl ha ha0 hb hb0
       obtain ⟨e, ν, ν', h1, h2, h3, he⟩ := hφ.mem (x / degreeRatio C d)
@@ -178,7 +178,7 @@ theorem exists_isNonzeroCoeffMonomial_mul_laurentRetraction (y : LaurentPolynomi
       have hv : b * ν' * (a / b * (ν / ν')) = a * ν := by field_simp
       rw [hdeg, hv]
       exact coeffsMem_single C (C.mul _ _ _ _ ha h1)
-    · rw [if_neg hd, single_zero]
+    · rw [ite_eq_right hd, single_zero]
       exact ⟨1, isNonzeroCoeffMonomial_one, by rw [mul_zero]; exact coeffsMem_zero C⟩
 
 omit hφ in

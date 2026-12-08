@@ -48,8 +48,8 @@ theorem coeff_eq_zero_of_sum_laurentMonomial_eq_zero (v : ι → K') (hv : Algeb
   have h0 := congrArg (MvPolynomial.coeff (d e)) hp0
   rw [MvPolynomial.coeff_zero_apply] at h0
   simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial] at h0
-  rw [Finset.sum_eq_single e (fun e' he' hne => if_neg (fun h => hne (hd e' he' e he h)))
-    (fun h => absurd he h), if_pos rfl] at h0
+  rw [Finset.sum_eq_single e (fun e' he' hne => ite_eq_right (fun h => hne (hd e' he' e he h)))
+    (fun h => absurd he h), ite_eq_left rfl] at h0
   exact h0
 end
 

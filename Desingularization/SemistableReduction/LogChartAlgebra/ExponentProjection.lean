@@ -61,7 +61,7 @@ theorem exponentProjection_monomialFamily_of_mem (S : Set (Fin r → ℤ)) (t : 
   have h : monomialFamily e Q y W t ∈ Submodule.span k (Set.range (monomialFamily e Q y W)) := Submodule.subset_span ⟨t, rfl⟩
   have h2 : (⟨monomialFamily e Q y W t, h⟩ : Submodule.span k (Set.range (monomialFamily e Q y W))) = Module.Basis.span hL t := by
     ext; rw [Module.Basis.span_apply]
-  rw [exponentProjection, dif_pos h, h2, exponentProjectionLinear, Module.Basis.constr_basis]
+  rw [exponentProjection, dite_eq_left h, h2, exponentProjectionLinear, Module.Basis.constr_basis]
   simp [ht]
 
 theorem exponentProjection_monomialFamily_of_not_mem (S : Set (Fin r → ℤ)) (t : Q × ((Fin c ⊕ Fin d) →₀ ℕ)) (ht : (t.1 : Fin r → ℤ) ∉ S) :
@@ -69,20 +69,20 @@ theorem exponentProjection_monomialFamily_of_not_mem (S : Set (Fin r → ℤ)) (
   have h : monomialFamily e Q y W t ∈ Submodule.span k (Set.range (monomialFamily e Q y W)) := Submodule.subset_span ⟨t, rfl⟩
   have h2 : (⟨monomialFamily e Q y W t, h⟩ : Submodule.span k (Set.range (monomialFamily e Q y W))) = Module.Basis.span hL t := by
     ext; rw [Module.Basis.span_apply]
-  rw [exponentProjection, dif_pos h, h2, exponentProjectionLinear, Module.Basis.constr_basis]
+  rw [exponentProjection, dite_eq_left h, h2, exponentProjectionLinear, Module.Basis.constr_basis]
   simp [ht]
 
 theorem exponentProjection_add (S : Set (Fin r → ℤ)) {x z : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W)))
     (hz : z ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
     exponentProjection hL S (x + z) = exponentProjection hL S x + exponentProjection hL S z := by
-  rw [exponentProjection, exponentProjection, exponentProjection, dif_pos hx, dif_pos hz, dif_pos (add_mem hx hz), ← map_add]; rfl
+  rw [exponentProjection, exponentProjection, exponentProjection, dite_eq_left hx, dite_eq_left hz, dite_eq_left (add_mem hx hz), ← map_add]; rfl
 
 theorem exponentProjection_smul (S : Set (Fin r → ℤ)) (a : k) {x : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
     exponentProjection hL S (a • x) = a • exponentProjection hL S x := by
-  rw [exponentProjection, exponentProjection, dif_pos hx, dif_pos (Submodule.smul_mem _ a hx), ← map_smul]; rfl
+  rw [exponentProjection, exponentProjection, dite_eq_left hx, dite_eq_left (Submodule.smul_mem _ a hx), ← map_smul]; rfl
 
 theorem exponentProjection_zero (S : Set (Fin r → ℤ)) : exponentProjection hL S (0 : K) = 0 := by
-  rw [exponentProjection, dif_pos (zero_mem _)]; convert map_zero (exponentProjectionLinear hL S)
+  rw [exponentProjection, dite_eq_left (zero_mem _)]; convert map_zero (exponentProjectionLinear hL S)
 
 theorem exponentProjection_eq_zero_of_forall_not_mem (S : Set (Fin r → ℤ)) (hS : ∀ t : Q × ((Fin c ⊕ Fin d) →₀ ℕ), (t.1 : Fin r → ℤ) ∉ S)
     {x : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) : exponentProjection hL S x = 0 := by
@@ -104,7 +104,7 @@ theorem exponentProjection_eq_faceProjection (F : AddSubmonoid (Fin r → ℤ)) 
     | zero => rw [exponentProjection_zero, faceProjection_zero]
     | add x z hx hz ihx ihz => rw [exponentProjection_add hL _ hx hz, faceProjection_add hL F hx hz, ihx, ihz]
     | smul a x hx ih => rw [exponentProjection_smul hL _ a hx, faceProjection_smul hL F a hx, ih]
-  · rw [exponentProjection, FaceProjection.faceProjection, dif_neg hx, dif_neg hx]
+  · rw [exponentProjection, FaceProjection.faceProjection, dite_eq_right hx, dite_eq_right hx]
 
 theorem exponentProjection_mul_monomialFamily (S : Set (Fin r → ℤ)) (s : Q × ((Fin c ⊕ Fin d) →₀ ℕ)) {x : K}
     (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
@@ -143,7 +143,7 @@ theorem exists_mem_face_add_sub_mem_of_mul_laurentMonomial_eq (F : AddSubmonoid 
   · have hset : {b : Fin r → ℤ | b + ((⟨a1, ha1⟩, (0 : (Fin c ⊕ Fin d) →₀ ℕ)) : Q × _).1.1 ∈
         {x | x - a1 ∈ F ∧ x - a2 ∉ Q}} = (F : Set (Fin r → ℤ)) := by
       ext b
-      simp only [Set.mem_setOf_eq, add_sub_cancel_right, SetLike.mem_coe]
+      simp only [Set.mem_ofPred_eq, add_sub_cancel_right, SetLike.mem_coe]
       exact ⟨fun h => h.1, fun hb => ⟨hb, hcon b hb⟩⟩
     rw [hset, exponentProjection_eq_faceProjection] at key
     exact hF ((mul_eq_zero.1 key).resolve_right (by rw [← hm1]; exact laurentMonomial_ne_zero e a1))

@@ -88,9 +88,9 @@ theorem familyLetter_act_eq_of_eq_tuple (hB : IsLargeHahnField k Ω) (hK : IsSma
   rw [Lt.hφ b t P s j hj hjP f, ← hjP f, hf]
   congr 1
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [AlgEquiv.symm_apply_eq]; exact ((FF t).apply_param_eq i).symm
-  · simp only [if_true]; exact (FF t).apply_param_eq i
+  · simp only [ite_true]; exact (FF t).apply_param_eq i
 
 namespace ChartTower
 variable [CompleteSpace Ω] [IsAlgClosed Ω] {S : ProductChartAtlas κg K a} {TH : ShiftLetterData k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTower S TH Lt)

@@ -14,7 +14,7 @@ theorem isIso_stalkMap_off_center {X X' : Scheme.{u}} {π : X' ⟶ X} {J : X.Ide
 
 theorem mem_nonRegularLocus_iff_of_isIso {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) [IsIso (f.stalkMap x)] :
     x ∈ nonRegularLocus X ↔ f x ∈ nonRegularLocus Y := by
-  simp only [nonRegularLocus, Set.mem_setOf_eq]
+  simp only [nonRegularLocus, Set.mem_ofPred_eq]
   exact not_congr ⟨isRegularLocalRing_image_of_isIso f x, isRegularLocalRing_of_isIso f x⟩
 
 theorem image_nonRegularLocus_subset {X X' : Scheme.{u}} {π : X' ⟶ X} {J : X.IdealSheafData}

@@ -75,7 +75,7 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
   let π : (∐ Wc : Scheme.{u}) ⟶ Y := Sigma.desc ν
   have hπι : ∀ c (w : Wc c), π (Sigma.ι Wc c w) = ν c w := by
     intro c w
-    rw [← Scheme.Hom.comp_apply, Sigma.ι_desc]
+    rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   haveI : ∀ c, CompactSpace (Wc c) := fun c => by
     haveI := Desingularization.LogResolution.ExistenceOfResolution.NormalizationAndResolution.projOverIsProper _ (hproj c)
     exact QuasiCompact.compactSpace_of_compactSpace (ν c ≫ f)
@@ -145,7 +145,7 @@ theorem existsProjectiveNormalizationFamily_of_gradedQuotientFiniteIntegralClosu
       have h3 : IsIso ((πc c ≫ ιc c).stalkMap a) := by
         rw [Scheme.Hom.stalkMap_comp]; exact IsIso.comp_isIso' h2 h1
       have h4 : IsIso ((Sigma.ι Wc c ≫ π).stalkMap a) := by
-        rw [Scheme.Hom.stalkMap_congr_hom _ _ (Sigma.ι_desc _ c) a]
+        rw [Scheme.Hom.stalkMap_congr_hom _ _ (Sigma.ι_comp_desc _ c) a]
         exact IsIso.comp_isIso' inferInstance h3
       exact IsIso.of_isIso_fac_right (hh := h4) (Scheme.Hom.stalkMap_comp (Sigma.ι Wc c) π a).symm
 

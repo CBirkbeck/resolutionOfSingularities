@@ -102,7 +102,7 @@ theorem exists_residue_evalTsum_div_mem_adjoin (B : Subfield Q) (S : MvPowerSeri
     simp only [hPol, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
       Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single I₁] at hc
-    · simp only [if_true, mul_one] at hc
+    · simp only [ite_true, mul_one] at hc
       have hc' := congrArg Subtype.val hc
       exact (residue_ne_zero_iff (hqn I₁ hI₁A).le).2 (hqn I₁ hI₁A) hc'
     · intro I hI hne
@@ -117,7 +117,7 @@ theorem exists_residue_evalTsum_div_mem_adjoin (B : Subfield Q) (S : MvPowerSeri
       (pow_nonneg hr0.le _))) fun I => ?_
     by_cases hI : I ∈ A
     · simp [htA, hI]; exact (le_max_left _ _).trans' (mul_nonneg (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _) (pow_nonneg hr0.le _))
-    · simp only [htA, hI, if_false, sub_zero, htt, norm_mul]
+    · simp only [htA, hI, ite_false, sub_zero, htt, norm_mul]
       refine le_trans ?_ (hbound I hI)
       exact mul_le_mul_of_nonneg_left (norm_monomialEval_le_pow_degree hr0.le hnt I) (norm_nonneg _)
   have hev : ‖evalTsum t S‖ = M := by

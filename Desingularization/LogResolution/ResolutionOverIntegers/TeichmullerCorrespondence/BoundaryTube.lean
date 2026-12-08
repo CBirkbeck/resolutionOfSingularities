@@ -88,8 +88,8 @@ open Classical in
 theorem iSup_mem_eq_ite {α : Type*} (T : Finset α) (g : α → ℝ) (f : α) :
     (⨆ (_ : f ∈ T), g f) = if f ∈ T then g f else 0 := by
   by_cases hf : f ∈ T
-  · rw [if_pos hf]; have : Nonempty (f ∈ T) := ⟨hf⟩; exact ciSup_const
-  · rw [if_neg hf]; have : IsEmpty (f ∈ T) := ⟨hf⟩; exact Real.iSup_of_isEmpty _
+  · rw [ite_eq_left hf]; have : Nonempty (f ∈ T) := ⟨hf⟩; exact ciSup_const
+  · rw [ite_eq_right hf]; have : IsEmpty (f ∈ T) := ⟨hf⟩; exact Real.iSup_of_isEmpty _
 
 open Classical in
 theorem bddAbove_range_iSup_mem {α : Type*} (T : Finset α) (g : α → ℝ) :
@@ -105,7 +105,7 @@ theorem bddAbove_range_iSup_mem {α : Type*} (T : Finset α) (g : α → ℝ) :
 open Classical in
 theorem le_biSup_of_mem {α : Type*} (T : Finset α) (g : α → ℝ) {f : α} (hf : f ∈ T) : g f ≤ ⨆ f ∈ T, g f := by
   have := le_ciSup (bddAbove_range_iSup_mem T g) f
-  rw [iSup_mem_eq_ite, if_pos hf] at this
+  rw [iSup_mem_eq_ite, ite_eq_left hf] at this
   exact this
 
 open Classical in

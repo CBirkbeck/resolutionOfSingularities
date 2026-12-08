@@ -21,7 +21,7 @@ variable {Z : GaussExtension Y} {g : Ω ≃ₐ[k] Ω}
 
 theorem normValuation_algebraMap_eq_one (hB : IsLargeHahnField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   show ‖algebraMap k Ω c‖₊ = 1
-  rw [← NNReal.coe_eq_one, coe_nnnorm]
+  rw [← NNReal.coe_eq_one, coe_nnNorm]
   exact hB.triv c hc
 
 theorem apply_append_eq_of_isCompatibleAutomorphism (hg : IsCompatibleAutomorphism Z g) (i : Fin (N + X.e)) : g (Fin.append a Y.c i) = Fin.append a Y.c i := by

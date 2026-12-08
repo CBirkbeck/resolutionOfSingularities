@@ -18,7 +18,7 @@ lemma hasSubst_coordChange : HasSubst Y.w := hasSubst_of_constantCoeff_zero (con
 
 lemma constantCoeff_baseToAll (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (baseToAll hj f) = constantCoeff f := by
   have h0 : SupportInBase j (0 : Fin n →₀ ℕ) := fun m hm => by simp at hm
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_baseToAll, if_pos h0,
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_baseToAll, ite_eq_left h0,
     ← coeff_zero_eq_constantCoeff_apply]
   congr 1; ext m; simp [restrictBase]
 

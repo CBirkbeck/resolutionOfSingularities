@@ -29,7 +29,7 @@ theorem exists_isRegularParameterSystem_associated_of_isSnc {O : Type u} [CommRi
   have hex : ∀ i, ∃ k, a (σ i) k ≠ 0 := by
     intro i
     by_contra hk
-    push_neg at hk
+    push Not at hk
     have h0 : Ideal.span {y (σ i)} = ⊤ := by
       have h5 := hH (σ i)
       dsimp only at h5
@@ -70,12 +70,12 @@ theorem isCotangentLinearIndependent_of_associated {O : Type u} [CommRing O] [Is
     simp only [hR, Finset.sum_mul, ite_mul, zero_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i' _ => ?_
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ _), ← hu i']
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ _), ← hu i']
     ring
   have hRi := hz'.2 R (by rw [hsum]; exact hr) (k i)
   have hRk : R (k i) = r i * u i := by
     simp only [hR]
-    rw [Finset.sum_eq_single i (fun i' _ hi' => by rw [if_neg (fun h => hi' (hk h))]) (by simp)]
+    rw [Finset.sum_eq_single i (fun i' _ hi' => by rw [ite_eq_right (fun h => hi' (hk h))]) (by simp)]
     simp
   rw [hRk] at hRi
   exact (Ideal.mul_unit_mem_iff_mem _ (u i).isUnit).1 hRi
@@ -165,7 +165,7 @@ theorem elkikIdealWithVarsNotLeOfRegular (p : ℕ) [Fact p.Prime] : ElkikIdealWi
       simp at h3
       have := j.2
       omega
-    rw [if_neg h2] at h1
+    rw [ite_eq_right h2] at h1
     simpa [g] using h1
   have hfI : ∀ i, ∃ xx : RingHom.ker φ × q.primeCompl, (f i : P) * algebraMap R P xx.2 = algebraMap R P xx.1 := fun i =>
     (IsLocalization.mem_map_algebraMap_iff q.primeCompl P).1 (show (f i : P) ∈ Ik from hf ▸ Ideal.subset_span ⟨i, rfl⟩)

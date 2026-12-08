@@ -144,30 +144,30 @@ theorem powerSeriesCoeff_coeff_seriesExtensionAlgHom_eq_sum (A : FormalFlow L) (
       change ((PowerSeries.coeff e2 (PowerSeries.coeff n (Lh (adjoinedElement b i))) : adjoinTuple L b) : Ω) =
         ((PowerSeries.coeff e2 (PowerSeries.coeff n (Rh (adjoinedElement b i))) : adjoinTuple L b) : Ω)
       rw [hL, hR, Finset.sum_eq_single 0]
-      · rw [powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, if_pos rfl, hT, seriesExtensionAlgHom_adjoinedElement, PowerSeries.coeff_C]
+      · rw [powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, ite_eq_left rfl, hT, seriesExtensionAlgHom_adjoinedElement, PowerSeries.coeff_C]
         simp only [groupLawCoeff, pow_zero, MvPolynomial.coeff_one]
         by_cases hn : n = 0
         · subst hn
-          rw [if_pos rfl, powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement]
+          rw [ite_eq_left rfl, powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement]
           by_cases he : e2 = 0
           · subst he
             simp
-          · rw [if_neg he, if_neg]
+          · rw [ite_eq_right he, ite_eq_right]
             · simp
             intro h
             apply he
             have := congrArg (fun x => x 1) h
             simpa using this.symm
-        · rw [if_neg hn]
+        · rw [ite_eq_right hn]
           have : powerSeriesCoeff T e2 0 = 0 := by simp [powerSeriesCoeff]
-          rw [this, if_neg]
+          rw [this, ite_eq_right]
           · simp
           intro h
           apply hn
           have := congrArg (fun x => x 0) h
           simpa using this.symm
       · intro e _ he
-        rw [powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, if_neg he, zero_mul]
+        rw [powerSeriesCoeff_seriesExtensionAlgHom_adjoinedElement, ite_eq_right he, zero_mul]
       · intro h
         simp at h
   have key := congrArg (fun F => ((PowerSeries.coeff e₂ (PowerSeries.coeff e₁ F) : adjoinTuple L b) : Ω))

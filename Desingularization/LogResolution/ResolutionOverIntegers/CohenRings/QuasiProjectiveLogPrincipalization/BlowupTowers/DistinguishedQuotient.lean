@@ -74,14 +74,14 @@ theorem seminorm_eq_untiltNorm_untiltGenerator (hCy : UntiltFieldIsValued Vp) {x
     {g : MvPowerSeries (Fin n) (WittVector p O)} (hg : Ideal.Quotient.mk _ g = θ tt) :
     Q.seminorm x = (untiltNorm Vp Q.ξ (ψ g) : ℝ) := by
   obtain ⟨hx, fr⟩ := hr
-  unfold UntiltPoint.seminorm; rw [dif_pos hx, ← fr g hg]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx, ← fr g hg]
   obtain ⟨h1, -, -, -, -, halg, -⟩ := hCy Q.ξ Q.dist
   rw [halg, h1]
 
 theorem eval_ne_zero_of_seminorm_ne_zero (hCy : UntiltFieldIsValued Vp) (Q : UntiltPoint Vp Λ K t) {x : K} (hx : x ∈ Q.R) (hv : Q.seminorm x ≠ 0) :
     Q.η ⟨x, hx⟩ ≠ 0 := by
   intro h0; apply hv
-  unfold UntiltPoint.seminorm; rw [dif_pos hx, h0]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left hx, h0]
   obtain ⟨-, -, -, -, hz, -, -⟩ := hCy Q.ξ Q.dist
   rw [(hz 0).2 rfl]; rfl
 

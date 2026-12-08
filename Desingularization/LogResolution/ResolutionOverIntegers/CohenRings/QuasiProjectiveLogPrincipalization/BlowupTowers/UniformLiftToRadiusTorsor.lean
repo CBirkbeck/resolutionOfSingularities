@@ -153,7 +153,7 @@ theorem existsUniformLiftToRadiusTorsor_of_frobeniusLiftBase {Λ : Type u} [Comm
   refine ⟨fun w => if h : w ∈ F.normSphere then
     (exists_lift_centered_on_radiusTorsor Λ p hB hb hgr hv hm hk hnf hI hN hp F F₂ T r₀ hr hRad hPr w h).choose
       else Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.RadiusTorsorCentering.trivialSeminorm K₂, fun w hw => ?_⟩
-  simp only [dif_pos hw]
+  simp only [dite_eq_left hw]
   exact (exists_lift_centered_on_radiusTorsor Λ p hB hb hgr hv hm hk hnf hI hN hp F F₂ T r₀ hr hRad hPr w hw).choose_spec
 
 end RadiusTorsorExistence

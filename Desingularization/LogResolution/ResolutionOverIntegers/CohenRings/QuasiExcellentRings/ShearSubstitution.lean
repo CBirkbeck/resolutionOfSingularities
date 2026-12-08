@@ -141,12 +141,12 @@ theorem subst_X_pow_weights_ne_zero_of_unique_min {K : Type*} [CommRing K] (F : 
   intro h0
   have h1 := congrArg (coeff (Finsupp.single () (∑ i, w i * α i))) h0
   rw [coeff_subst hs, map_zero, finsum_eq_single _ α] at h1
-  · rw [hprod, coeff_X_pow, if_pos rfl, smul_eq_mul, mul_one] at h1
+  · rw [hprod, coeff_X_pow, ite_eq_left rfl, smul_eq_mul, mul_one] at h1
     exact hα h1
   · intro d hd
     by_cases hF : coeff d F = 0
     · rw [hF, zero_smul]
-    · rw [hprod, coeff_X_pow, if_neg, smul_zero]
+    · rw [hprod, coeff_X_pow, ite_eq_right, smul_zero]
       intro heq
       have := Finsupp.single_injective () heq
       have := huniq d hF hd

@@ -72,13 +72,13 @@ lemma composedDeformation_eq_ite_of_single_scaling (y : K) (b : Fin r) (hy : ∀
     rw [composedDeformation_succ θ m h, ih (by omega)]
     by_cases hb : b.val < m
     · have hne : (⟨m, h⟩ : Fin r) ≠ b := by intro e; rw [← e] at hb; simp at hb
-      rw [if_pos hb, if_pos (by omega), map_mul, map_add, map_one, hX, hy, if_neg hne]
-    · rw [if_neg hb]
+      rw [ite_eq_left hb, ite_eq_left (by omega), map_mul, map_add, map_one, hX, hy, ite_eq_right hne]
+    · rw [ite_eq_right hb]
       by_cases hb' : b.val = m
       · have he : (⟨m, h⟩ : Fin r) = b := Fin.ext hb'.symm
-        rw [hy, if_pos he, if_pos (by omega)]
+        rw [hy, ite_eq_left he, ite_eq_left (by omega)]
       · have hne : (⟨m, h⟩ : Fin r) ≠ b := by intro e; rw [← e] at hb'; simp at hb'
-        rw [hy, if_neg hne, if_neg (by omega)]
+        rw [hy, ite_eq_right hne, ite_eq_right (by omega)]
 
 lemma mapsToUnitMultiple_composedDeformation (R : Subalgebra k K) (t' : Fin r → SeriesAlgHom k K (Fin r))
     (hC : ∀ a f, θ a (C f) = t' a f) (hθ : ∀ a F, HasCoeffsIn (R : Set K) F → HasCoeffsIn (R : Set K) (θ a F))
@@ -221,9 +221,9 @@ theorem exists_expand_eq_subst_composedDeformation (hA : CoeffSpanProperties k) 
     simp only [t']; rw [LocalRingAtCenter.subst_apply, (ht a).2 b]
     by_cases hab : a = b
     · subst hab
-      rw [if_pos rfl, if_pos rfl, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one _ (hca a)]
+      rw [ite_eq_left rfl, ite_eq_left rfl, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one _ (hca a)]
       simp [ca]
-    · rw [if_neg (Ne.symm hab), if_neg hab, subst_C]
+    · rw [ite_eq_right (Ne.symm hab), ite_eq_right hab, subst_C]
   have ht'move : ∀ a, IsDeformation (t' a) := fun a => LocalRingAtCenter.isDeformation_subst _ _ _ (hmove a)
   have ht'keep : ∀ (R : Subalgebra k K) (I : Set K) a, PreservesCoeffs (t a) (Desingularization.LogRegularModels.spanIn R I) → PreservesCoeffs (t' a) (Desingularization.LogRegularModels.spanIn R I) := by
     intro R I a hk f hf
@@ -236,7 +236,7 @@ theorem exists_expand_eq_subst_composedDeformation (hA : CoeffSpanProperties k) 
   have hEχ : ∀ b, E (χ b) = C (χ b) * (1 + X b) := by
     intro b
     have := composedDeformation_eq_ite_of_single_scaling θ (χ b) b (fun a => by rw [(hθ a).2.2.1, ht'χ]) (fun a i => (hθ a).2.1 i) r le_rfl
-    rw [if_pos b.2] at this; exact this
+    rw [ite_eq_left b.2] at this; exact this
   choose wt hwt using hχ
   obtain ⟨hN, htor⟩ := expand_eq_C_mul_prod_oneAddXUnit_zpow G tor hT
   let c : Fin r → MvPowerSeries (Fin tor.N) K := fun b =>

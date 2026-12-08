@@ -225,8 +225,8 @@ lemma isAlgebraic_of_forall_pow_mem_span (L : Subfield P) {D : ℕ} (θ : Fin D 
   · intro h0
     have hc := congrArg (Polynomial.coeff · (i0 : ℕ)) h0
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at hc
-    rw [Finset.sum_eq_single i0 (fun j _ hj => if_neg (fun h => hj (Fin.ext h)))
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at hc
+    rw [Finset.sum_eq_single i0 (fun j _ hj => ite_eq_right (fun h => hj (Fin.ext h)))
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl] at hc
     exact hi0 hc
   · rw [map_sum]
     simp only [Polynomial.aeval_monomial]

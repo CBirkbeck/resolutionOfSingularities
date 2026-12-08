@@ -32,10 +32,10 @@ theorem isGround_map_iff {B : Type u} [CommRing B] (φ : A →+* B) (hφ : Funct
 
 theorem iff_overGroundField_of_isGround (h : IsGround g) {f : (A →+* F) → F} {a : A} :
     IsPresentedFunctionWithResidue g I f a ↔ (letI : Field g := h.1.toField; HenselianFunctions.IsPresentedFunctionWithResidue g I f a) := by
-  unfold IsPresentedFunctionWithResidue; rw [dif_pos h]
+  unfold IsPresentedFunctionWithResidue; rw [dite_eq_left h]
 
 theorem iff_isHenselianFunctionWithResidue_of_not_isGround (h : ¬ IsGround g) {f : (A →+* F) → F} {a : A} : IsPresentedFunctionWithResidue g I f a ↔ Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I f a := by
-  unfold IsPresentedFunctionWithResidue; rw [dif_neg h]
+  unfold IsPresentedFunctionWithResidue; rw [dite_eq_right h]
 
 theorem overField_of_isHenselianFunctionWithResidue (κ : Type u) [Field κ] [Algebra κ A] {f : (A →+* F) → F} {a : A} (hf : Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue I f a) :
     HenselianFunctions.IsPresentedFunctionWithResidue κ I f a := by

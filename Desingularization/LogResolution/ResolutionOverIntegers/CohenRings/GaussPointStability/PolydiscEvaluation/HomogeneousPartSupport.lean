@@ -30,7 +30,7 @@ theorem twistedEval_homogeneousPart (hinj : Function.Injective (laurentEval (com
 theorem exists_eval_homogeneousPart_ne_zero_of_twistedEval_ne_zero (γ : Fin l → (UntiltField V P.ξ)ˣ) (b : D.A) (hb : D.twistedEval γ b ≠ 0) :
     ∃ d, P.η ⟨D.homogeneousPart b d, D.subalgebra_le_supportRing (D.hterm b d)⟩ ≠ 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   apply hb
   rw [twistedEval_eq_sum]
   exact Finset.sum_eq_zero fun d _ => by rw [h d, zero_mul]

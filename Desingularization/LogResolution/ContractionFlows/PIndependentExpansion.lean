@@ -117,7 +117,7 @@ theorem eq_zero_of_eval_eq_zero_of_isUnit_det (p : ℕ) [CharP P p] (β : Fin n 
       rw [MvPolynomial.coeff_C]
       by_cases hI : I = 0
       · subst hI; simp
-      · rw [if_neg (Ne.symm hI)]
+      · rw [ite_eq_right (Ne.symm hI)]
         by_contra h; exact hI (hsupp I (MvPolynomial.mem_support_iff.2 h))
     rw [hC, MvPolynomial.eval_C] at h0
     rw [hC, h0, map_zero]
@@ -141,13 +141,13 @@ theorem eq_zero_of_sum_evalMonomial_mul_pow_eq_zero (p : ℕ) [Fact p.Prime] [Ch
     intro J; simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
   have hcI : ∀ I, G.coeff (e I) = T (a I) ^ p := by
     intro I
-    rw [hcoeff, Finset.sum_eq_single I (fun J _ hJ => if_neg (fun h' => hJ (he h')))
-      (by simp), if_pos rfl]
+    rw [hcoeff, Finset.sum_eq_single I (fun J _ hJ => ite_eq_right (fun h' => hJ (he h')))
+      (by simp), ite_eq_left rfl]
   have hsupp : ∀ J ∈ G.support, ∃ I, e I = J := by
     intro J hJ
     by_contra hne; push Not at hne
     apply MvPolynomial.mem_support_iff.1 hJ
-    rw [hcoeff]; exact Finset.sum_eq_zero fun I _ => if_neg (hne I)
+    rw [hcoeff]; exact Finset.sum_eq_zero fun I _ => ite_eq_right (hne I)
   have hev : MvPolynomial.eval (fun i => T (tt i)) G = 0 := by
     have h' := congrArg T h
     rw [map_zero, map_sum] at h'

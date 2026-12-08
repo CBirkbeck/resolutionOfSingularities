@@ -59,24 +59,24 @@ theorem coeff_polynomialOnBox {D : ℕ} (g : exponentBox ρ D → K) (β : Fin �
   · rw [Finset.sum_eq_single ⟨β, h⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hb'
       exact hb (Subtype.ext hb')
     · intro h'
       exact absurd (Finset.mem_univ _) h'
   · apply Finset.sum_eq_zero
     intro b _
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact h b.2
 
 theorem coeff_polynomialOnBox_coe {D : ℕ} (g : exponentBox ρ D → K) (a : exponentBox ρ D) : (polynomialOnBox D g).coeff a.1 = g a := by
-  rw [coeff_polynomialOnBox, dif_pos a.2]
+  rw [coeff_polynomialOnBox, dite_eq_left a.2]
 
 theorem support_polynomialOnBox_subset {D : ℕ} (g : exponentBox ρ D → K) : (polynomialOnBox D g).support ⊆ exponentBox ρ D := by
   intro β hβ
   by_contra h
-  rw [MvPolynomial.mem_support_iff, coeff_polynomialOnBox, dif_neg h] at hβ
+  rw [MvPolynomial.mem_support_iff, coeff_polynomialOnBox, dite_eq_right h] at hβ
   exact hβ rfl
 
 theorem degreeOf_polynomialOnBox_le {D : ℕ} (g : exponentBox ρ D → K) (i : Fin ρ) : (polynomialOnBox D g).degreeOf i ≤ D := by

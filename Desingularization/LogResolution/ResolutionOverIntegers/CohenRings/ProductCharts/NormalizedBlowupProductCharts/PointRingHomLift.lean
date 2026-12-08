@@ -76,7 +76,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [yy.prod.A_eq i]; exact Algebra.subset_adjoin (Or.inl (Or.inr ⟨b, rfl⟩))
   have hφv : ∀ y (hy : y ∈ (yy.prod.tiltChart i).Rb), (Vp.v (φ ⟨yy.ib y, hibA y hy⟩) : ℝ) = wb.v y := fun y hy => by
     rw [← hτv, ← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap, hφy y hy]
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dif_pos (hRτ hy)]
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dite_eq_left (hRτ hy)]
   obtain ⟨γ, hαγ, hTeq⟩ := yy.prod.T_eq
   have hXb : ∀ a, yy.tiltData.tiltCoord a ∈ (yy.prod.tiltChart i).Rb := fun a => le_tiltAffineRing yy.tiltData hDC (yy.tiltData.XbA a).2
   set g' : yy.tiltData.Kb := ∏ a, yy.tiltData.tiltCoord a ^ γ a with hg'
@@ -159,7 +159,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       obtain ⟨c₁, hc₁, c₂, hc₂, hv2, hxc⟩ := hφloc x hx2
       have hc2U : IsUnitIn τ.R c₂ := by
         refine (hτU _ (hRτ hc₂)).1 fun h0 => hv2 ?_
-        unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dif_pos (hRτ hc₂), h0, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_eq_zero_iff Vp (0 : FractionRing O)).2 rfl]; rfl
+        unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm; rw [dite_eq_left (hRτ hc₂), h0, (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_eq_zero_iff Vp (0 : FractionRing O)).2 rfl]; rfl
       have hx' : x = c₁ * c₂⁻¹ := by rw [← hxc, mul_inv_cancel_right₀ hc2U.2.1]
       rw [hx']; exact τ.R.mul_mem (hRτ hc₁) hc2U.2.2
   have hrestr : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltPointRestriction.IsRestriction yy.ib ζ' τ := by

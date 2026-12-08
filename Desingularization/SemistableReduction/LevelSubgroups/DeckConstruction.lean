@@ -65,7 +65,7 @@ lemma isAut_deck (ha : ∀ m, ‖a'H m‖ < 1) : Desingularization.Nonarchimedea
       congr 1
       by_cases hab : a = b
       · subst hab; simp
-      · rw [if_neg (fun h => hab (Finsupp.single_left_injective one_ne_zero h).symm), if_neg hab]
+      · rw [ite_eq_right (fun h => hab (Finsupp.single_left_injective one_ne_zero h).symm), ite_eq_right hab]
     rw [e]
     exact FiberAtZeroTaylorSeries.norm_det_one_add_eq_one _ fun a b => (hco a _).trans_lt (ha a)
 

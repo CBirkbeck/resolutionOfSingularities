@@ -76,10 +76,10 @@ theorem algebraicIndependent_residue_of_orthonormal (F : Subfield Q) {s : ℕ} (
     intro c
     by_cases h : c = 0
     · subst h
-      simp only [L, if_pos rfl]
+      simp only [L, ite_eq_left rfl]
       exact ⟨F.zero_mem, by simp, by rw [residue_zero]; rfl⟩
     · have hs := Classical.choose_spec ((mem_residueSubfield_iff _ _).1 c.2)
-      simp only [L, if_neg h]
+      simp only [L, ite_eq_right h]
       exact ⟨(Classical.choose ((mem_residueSubfield_iff _ _).1 c.2)).2, hs.1, hs.2⟩
   have hL0 : L 0 = 0 := by simp [L]
   let G : MvPolynomial (Fin s) Q := ∑ e ∈ p.support, MvPolynomial.monomial e (L (p.coeff e))

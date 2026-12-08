@@ -89,7 +89,7 @@ lemma coeffEqBelowPow_succ_pow_zero {N : ℕ} {h : MvPowerSeries (Fin n) R} (hh 
     intro J hJ
     rw [map_sub, hP, map_sum, Finset.sum_eq_single J]
     · simp
-    · intro K _ hK; rw [coeff_monomial, if_neg (Ne.symm hK)]
+    · intro K _ hK; rw [coeff_monomial, ite_eq_right (Ne.symm hK)]
     · intro hJ'; exact absurd (Finset.mem_Iic.mpr hJ) hJ'
   have hsplit : h ^ p = P ^ p + (h - P) ^ p := by
     rw [← add_pow_char]; ring

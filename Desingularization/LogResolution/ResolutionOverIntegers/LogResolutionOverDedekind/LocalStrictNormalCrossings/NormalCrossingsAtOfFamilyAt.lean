@@ -33,7 +33,7 @@ theorem zero_not_dvd_succ_of_linearIndependentCotangent {n : ℕ} (z : Fin (n + 
   have h0 : ∑ i, (Pi.single j.succ 1 - Pi.single 0 c : Fin (n + 1) → R) i * z i ∈ maximalIdeal R ^ 2 := by
     have : ∑ i, (Pi.single j.succ 1 - Pi.single 0 c : Fin (n + 1) → R) i * z i = 0 := by
       simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Pi.single_apply, ite_mul, one_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [hc]; ring
     rw [this]; exact Ideal.zero_mem _
   have := hz.2 _ h0 j.succ

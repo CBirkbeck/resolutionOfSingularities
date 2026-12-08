@@ -29,7 +29,7 @@ theorem isFrobeniusMonomialExpansion_pow_mul_prod (s : ℕ) (y : B) (e : Fin n �
   let a : Fin n → Fin (p ^ s) := fun i => ⟨e i % p ^ s, Nat.mod_lt _ hq⟩
   refine ⟨fun a' => if a' = a then y * ∏ i, t i ^ (e i / p ^ s) else 0, ?_⟩
   rw [Finset.sum_eq_single a (fun b _ hb => by simp [hb, zero_pow hq.ne']) (by simp)]
-  simp only [if_true]
+  simp only [ite_true]
   have hti : ∀ i, t i ^ e i = (t i ^ (e i / p ^ s)) ^ (p ^ s) * t i ^ ((a i : ℕ)) := by
     intro i
     rw [← pow_mul, ← pow_add]; congr 1; exact (Nat.div_add_mod' _ _).symm

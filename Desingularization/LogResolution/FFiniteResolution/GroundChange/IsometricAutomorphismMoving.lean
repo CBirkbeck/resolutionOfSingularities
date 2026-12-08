@@ -51,7 +51,7 @@ theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Algebra A 
   · intro h
     have := congrArg (fun q => q.coeff j₀) h
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
-      if_pos hj₀, Polynomial.coeff_zero] at this
+      ite_eq_left hj₀, Polynomial.coeff_zero] at this
     have h2 := ha j₀
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
@@ -160,20 +160,20 @@ theorem norm_sum_mul_pow_eq_of_transcendental (K K1 : Subfield N) (hK1 : ∀ y �
   set u : ℕ → N := fun i => if i < n then b i / b j else 0 with hu_def
   have hu : ∀ i, ‖u i‖ ≤ 1 := by
     intro i; by_cases hi : i < n
-    · simp only [hu_def, if_pos hi, norm_div]; exact div_le_one_of_le₀ (hmax i hi) (norm_nonneg _)
+    · simp only [hu_def, ite_eq_left hi, norm_div]; exact div_le_one_of_le₀ (hmax i hi) (norm_nonneg _)
     · simp [hu_def, hi]
-  have hu1 : ‖u j‖ = 1 := by simp only [hu_def, if_pos hj, norm_div]; exact div_self hbj.ne'
+  have hu1 : ‖u j‖ = 1 := by simp only [hu_def, ite_eq_left hj, norm_div]; exact div_self hbj.ne'
   have huA : ∀ i, ∃ a : algebraicClosure (residueSubfield K) (Desingularization.NonarchimedeanAnalysis.NormResidueField N), algebraMap _ (Desingularization.NonarchimedeanAnalysis.NormResidueField N) a = residue (u i) := by
     intro i
     have hmem : u i ∈ K1 := by
       by_cases hi : i < n
-      · simp only [hu_def, if_pos hi]; exact K1.div_mem (hb i) (hb j)
-      · simp only [hu_def, if_neg hi]; exact K1.zero_mem
+      · simp only [hu_def, ite_eq_left hi]; exact K1.div_mem (hb i) (hb j)
+      · simp only [hu_def, ite_eq_right hi]; exact K1.zero_mem
     exact ⟨⟨residue (u i), mem_algebraicClosure_iff.2 (isAlgebraic_residue_of_isAlgebraic K (hK1 _ hmem) (hu i))⟩, rfl⟩
   have hsum : ∑ i ∈ Finset.range n, u i * s ^ i = (b j)⁻¹ * ∑ i ∈ Finset.range n, b i * s ^ i := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i hi => ?_
-    simp only [hu_def, if_pos (Finset.mem_range.1 hi), div_eq_mul_inv]; ring
+    simp only [hu_def, ite_eq_left (Finset.mem_range.1 hi), div_eq_mul_inv]; ring
   exact htr.algebraicClosure (isAlgebraic_residue_of_norm_sum_lt_one n u s hs hu huA j hj hu1 (by
     rw [hsum, norm_mul, norm_inv, inv_mul_lt_iff₀ hbj, mul_one]; exact hlt))
 

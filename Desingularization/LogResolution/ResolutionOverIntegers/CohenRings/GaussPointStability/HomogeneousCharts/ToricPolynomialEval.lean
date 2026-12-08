@@ -134,7 +134,7 @@ theorem kaehlerDifferential_quotient_mem_span_chart (hT : Transcendental K' T) (
     · intro a ha
       rw [← RingHom.mem_ker]
       revert a
-      rw [← SetLike.le_def, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
+      rw [← IsConcreteLE.le_iff, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
       have e2 : ι ⟨algebraMap K' K'' f, hfE0⟩ = ⟨f / x, hfx⟩ * ⟨x, hxA⟩ := by
         refine hιeq _ _ ?_
         rw [MulMemClass.coe_mul]

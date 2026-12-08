@@ -533,7 +533,7 @@ theorem monomialChartUniformization_of_multiplicativelyIndependentValues (hk : �
       rcases ha with ha | ha | ⟨h, rfl⟩
       · exact Finset.mem_union_left _ (Finset.mem_union_left _ ha)
       · exact Finset.mem_union_left _ (Finset.mem_union_right _ ha)
-      · exact Finset.mem_union_right _ (by rw [if_pos h]; exact Finset.mem_singleton_self _)
+      · exact Finset.mem_union_right _ (by rw [ite_eq_left h]; exact Finset.mem_singleton_self _)
     have hpP : ∀ γ ∈ (P f).support, γ ≠ dα (P f) → ∀ j, 0 ≤ ρ (toIntExponents γ - toIntExponents (dα (P f))) j :=
       fun γ hγ hne j => (hinS _ (Or.inl (Finset.mem_image.2 ⟨γ, Finset.mem_erase.2 ⟨hne, hγ⟩, rfl⟩)) j).le
     have hpQ : ∀ γ ∈ (Q f).support, γ ≠ dα (Q f) → ∀ j, 0 ≤ ρ (toIntExponents γ - toIntExponents (dα (Q f))) j :=

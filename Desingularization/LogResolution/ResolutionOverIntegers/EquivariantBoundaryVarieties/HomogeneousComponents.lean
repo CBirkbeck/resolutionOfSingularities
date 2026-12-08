@@ -44,7 +44,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       obtain ⟨j', hj, hj0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hi0
       have hij : i + j' = a := by
         by_contra hc
-        exact hj0 (if_neg hc)
+        exact hj0 (ite_eq_right hc)
       rw [← hij, succ_nsmul, toLex_add, toLex_add]
       exact add_le_add (ih1 i hi) (hL j' hj)
     · rw [hmul, succ_nsmul, pow_succ]
@@ -52,9 +52,9 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       rw [Finset.sum_eq_single (n • L)]
       · dsimp only
         rw [Finset.sum_eq_single L]
-        · rw [if_pos rfl, ih2]
+        · rw [ite_eq_left rfl, ih2]
         · intro b hb hbL
-          rw [if_neg]
+          rw [ite_eq_right]
           intro e
           have hb' : toLex b < toLex L := lt_of_le_of_ne (hL b hb) fun e' => hbL (toLex.injective e')
           have := add_lt_add_of_le_of_lt (le_refl (toLex (n • L))) hb'
@@ -66,7 +66,7 @@ theorem pow_apply_nsmul_of_forall_toLex_le (r : HomogeneousDirectSum G) (L : Fin
       · intro i hi hin
         refine Finset.sum_eq_zero fun b hb => ?_
         dsimp only
-        rw [if_neg]
+        rw [ite_eq_right]
         intro e
         have hi' : toLex i < toLex (n • L) := lt_of_le_of_ne (ih1 i hi) fun e' => hin (toLex.injective e')
         have := add_lt_add_of_lt_of_le hi' (hL b hb)

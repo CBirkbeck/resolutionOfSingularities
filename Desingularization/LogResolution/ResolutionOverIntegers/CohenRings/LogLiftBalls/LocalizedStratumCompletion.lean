@@ -66,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hJt : ∀ i ∈ C.xs, J (C.coord i) =
       MvPowerSeries.C (WittVector.teichmuller p (τ₀ i) * W i) * (1 + X i) := by
     intro i hi
-    rw [hG.2 i, StrictLogChart.logFactor, if_pos hi, (hW i hi).2, ← c_eq_algebraMap]
+    rw [hG.2 i, StrictLogChart.logFactor, ite_eq_left hi, (hW i hi).2, ← c_eq_algebraMap]
     ring
   have hJx : ∀ a ∈ E, J (∏ i, C.coord i ^ a i) =
       MvPowerSeries.C (WittVector.teichmuller p (∏ i, τ₀ i ^ a i)) *

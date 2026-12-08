@@ -85,7 +85,7 @@ theorem exists_homogeneous_generators_isUnitIn_div_chartUnits (hB : Desingulariz
       rintro _ (⟨a, ha, ha0, rfl⟩ | ⟨j, rfl⟩)
       · obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
           by_contra h
-          push_neg at h
+          push Not at h
           exact ha0 (funext h)
         have hai : 1 ≤ a i := by
           have := (hC a).1 ha i

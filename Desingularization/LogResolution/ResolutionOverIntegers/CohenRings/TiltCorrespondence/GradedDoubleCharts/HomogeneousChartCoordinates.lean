@@ -36,8 +36,8 @@ theorem chartCoordValue_mem_of_mul_mem {S : Type*} [CommRing S] {j : ℕ} (𝒜 
     (hz : ∀ i, z i ∈ 𝒜 (wz i)) (v : Fin r ⊕ {l // l ∉ J} ⊕ {i // i ∈ I}) : Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue μ t z v ∈ 𝒜 (productCoordWeights μ wt wz v) := by
   rcases v with i | l | i
   · by_cases hi : i ∈ I
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_pos hi]; exact hmul (ht _) (hz i)
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_neg hi]; exact hz i
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_left hi]; exact hmul (ht _) (hz i)
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_right hi]; exact hz i
   · exact ht _
   · exact hz _
 
@@ -277,9 +277,9 @@ theorem exists_homogeneousZariskiChart_chartCoordValue {j : ℕ} (F : Equivarian
       (productCoordWeights μ (fun l => 𝒢.wt (σ'.symm (Sum.inl l))) (fun i => 𝒢.wt (σ'.symm (Sum.inr i))) (eι.symm k))
     rw [hi]
     by_cases h : i ∈ I
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_pos h, Subalgebra.coe_mul]
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_left h, Subalgebra.coe_mul]
       exact F.G.mul _ _ _ _ (hxs _ (hμxs i h)) (hzw i)
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dif_neg h]
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.TiltPolydisc.TorsorProductCharts.chartCoordValue, productCoordWeights, dite_eq_right h]
       exact hzw i
   have gmap₂ : IsGradedChartMap 𝒢₂ F.G zc.A (C₂.definingEquation p) ι₂ := by
     refine ⟨fun l a ha => ?_, fun l s hs M => ?_⟩

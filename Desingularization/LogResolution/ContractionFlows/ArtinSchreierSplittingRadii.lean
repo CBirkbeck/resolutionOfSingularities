@@ -139,7 +139,7 @@ theorem finite_setOf_artinSchreierSplitsOn_radii {p : ℕ} [Fact p.Prime] [CharP
     obtain ⟨τ₂, hK₂, hinv⟩ := exists_preservesLevels_symm hβ hK hW
     have hτa₂ := hinv (pt e₀') (pt e₀) (hpt e₀' h').1 (hpt e₀ h).1 hτa
     ext r
-    simp only [hRs, Set.mem_setOf_eq]
+    simp only [hRs, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨r0, r1, hs⟩
       exact ⟨r0, r1, artinSchreierSplitsOn_of_splitsOn_of_preservesLevels hTL hM T hβ' hββ hJ hlam hU hline hl hG hd hvd hdv hK h h' (hpt e₀ h).1
@@ -155,7 +155,7 @@ theorem finite_setOf_artinSchreierSplitsOn_radii {p : ℕ} [Fact p.Prime] [CharP
   obtain ⟨a₀, ha₀S, g, τ, hK, hτa⟩ := hS (pt e₀) ⟨e₀, he₀, rfl⟩
   refine ⟨a₀, ha₀S, ?_⟩
   have hex : ∃ e₀' : P, ‖e₀'‖ < 1 ∧ pt e₀' = a₀ := hSL ha₀S
-  simp only [f, dif_pos hex]
+  simp only [f, dite_eq_left hex]
   obtain ⟨h1, h2⟩ := Classical.choose_spec hex
   refine (key e₀ _ he₀ h1 g τ hK ?_).symm
   rw [h2]; exact hτa

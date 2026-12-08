@@ -40,7 +40,7 @@ theorem existsOrthonormalPBasisOfLocalization_of_gaAction {p : ℕ} [Fact p.Prim
     fun i => (z0 i : C).2, ?_⟩
   · have h1 := congrArg (fun q => Polynomial.coeff q m) hγf
     simp only [hγ] at h1
-    rw [coeff_residueAction, Polynomial.coeff_C, if_neg hm.ne', residueActionCoeff_mk, mk_eq_zero_iff_norm_lt_one, coe_actionCoeffUnitBall] at h1
+    rw [coeff_residueAction, Polynomial.coeff_C, ite_eq_right hm.ne', residueActionCoeff_mk, mk_eq_zero_iff_norm_lt_one, coe_actionCoeffUnitBall] at h1
     exact h1
   refine isOrthonormalPBasis_closureAway P₀ K' C a u hsc hP0 hopb haff f0 hf1 _ (fun i => (z0 i : C).2)
     (fun i => (z0 i).2) ?_ ?_ hf

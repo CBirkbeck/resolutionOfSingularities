@@ -49,11 +49,11 @@ theorem exists_nnnorm_sub_mul_sub_le_and_gaussNorm_le (hσ0 : ∀ x, ‖σ0 x‖
         σ0 ((g1 : K) - W * x) + (σ0 (a : K) - jH (Ideal.Quotient.mk (residueZeroIdeal h) g)) := by
       rw [hg1, show ((g - a : A) : K) = (g : K) - (a : K) from rfl]; simp only [map_sub]; ring
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
     · rw [hσ0]
       exact (valuation_le_gaussNorm h.const (h.conv _ (A.sub_mem g1.2 (A.mul_mem h.WA hx)))).trans
         (hsmall.trans (min_le_left _ _))
-    · rw [← nnnorm_neg, neg_sub]; exact ha2.trans (min_le_left _ _)
+    · rw [← nnNorm_neg, neg_sub]; exact ha2.trans (min_le_left _ _)
   · have h1 := SN'.sub_le_max g1 ⟨(g1 : K) - W * x, A.sub_mem g1.2 (A.mul_mem h.WA hx)⟩
     simp only at h1
     have h2 : ((g1 - ⟨(g1 : K) - W * x, A.sub_mem g1.2 (A.mul_mem h.WA hx)⟩ : A) : K) = W * x := by
@@ -105,8 +105,8 @@ theorem exists_nnnorm_sub_sum_sub_pow_mul_le (hσ0 : ∀ x, ‖σ0 x‖₊ = v x
             σ0 W ^ M * (σ0 ((x : K) - W * x') - jH (Ideal.Quotient.mk (residueZeroIdeal h) x)) := by
         rw [hs]; simp only [map_sub, map_mul, map_pow]; ring
       rw [e1]
-      refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le h1 ?_)
-      rw [nnnorm_mul, nnnorm_pow, hσ0]
+      refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le h1 ?_)
+      rw [nnNorm_mul, nnNorm_pow, hσ0]
       calc v W ^ M * ‖σ0 ((x : K) - W * x') - jH (Ideal.Quotient.mk (residueZeroIdeal h) x)‖₊
           ≤ v W ^ M * (δ / v W ^ M) := mul_le_mul' le_rfl h3
         _ = δ := mul_div_cancel₀ δ hWM.ne'
@@ -132,7 +132,7 @@ theorem exists_nnnorm_sub_sum_pow_mul_lt (hσ0 : ∀ x, ‖σ0 x‖₊ = v x) (O
   have e1 : σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) =
       (σ0 g - ∑ i ∈ Finset.range M, σ0 W ^ i * jH (ys i) - σ0 (W ^ M * x)) + σ0 (W ^ M * x) := by ring
   rw [e1]
-  refine lt_of_le_of_lt (IsUltrametricDist.nnnorm_add_le_max _ _) (max_lt (lt_of_le_of_lt h1
+  refine lt_of_le_of_lt (IsUltrametricDist.nnNorm_add_le_max _ _) (max_lt (lt_of_le_of_lt h1
     (half_lt_self hε)) ?_)
   rw [hσ0, map_mul, map_pow]
   have hx := valuation_le_gaussNorm h.const ((h.conv _ x.2).mono O.rle)

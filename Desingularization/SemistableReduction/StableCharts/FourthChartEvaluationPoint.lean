@@ -27,7 +27,7 @@ theorem isAdmissible_evalPoint : Desingularization.HenselianFunctions.IsAdmissib
   · have h1 := nnnorm_baseParam_le_radius (Y := Y) i
     have h2 := X.ν_le.2.2
     have h3 : ‖((X.ν₄ : K) : Ω) * (Y.s' i / Y.u)‖₊ ≤ 1 := by
-      rw [nnnorm_mul]
+      rw [nnNorm_mul]
       calc ‖((X.ν₄ : K) : Ω)‖₊ * ‖Y.s' i / Y.u‖₊ ≤ ‖((X.ν₄ : K) : Ω)‖₊ * X.ρ := by
             gcongr; exact h1
         _ = X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_comm _ _

@@ -92,7 +92,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨S1, _, C1, E1, θ, hxs, hα, ht, -, -, -, hE, -, hs, -⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.GradedChartAway.exists_chartAway_of_dvd_logCoords c' ⟨f, hfA⟩ hf0 fS hfS ∅ (by simp) (by simpa using c'.C.xs_ne)
   rw [Finset.sdiff_empty] at hxs
-  have hα' : ∀ l, C1.α l = c'.C.α l := fun l => (hα l).trans (if_neg (Finset.notMem_empty _))
+  have hα' : ∀ l, C1.α l = c'.C.α l := fun l => (hα l).trans (ite_eq_right (Finset.notMem_empty _))
   let y : Fin c'.n → Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c'.A f := fun l => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.GradedChartAway.toAdjoinInv c'.A f (c'.xA l)
   have hyE : ∀ l, E1.ι (y l) = Ideal.Quotient.mk _ (C1.coord l) := fun l => by rw [ht]; exact (hE _ _ (c'.hx l).symm).symm
   have hyK : ∀ e : Fin c'.n → ℕ, ((∏ l, y l ^ e l : Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.adjoinInv c'.A f) : K) = ∏ l, y' l ^ e l := fun e => by
@@ -102,9 +102,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨C'', E'', L, hxs'', hα'', ht'', hE1, hL⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.LogLiftRefinement.exists_chart_logLift_of_monomial_associated c.C C1 c.fch c.hx E1 hyE
     (Subalgebra.inclusion hAA1).toRingHom a (fun i => if h : i ∈ c.C.xs then ⟨w i, hwA1 i h⟩ else 1)
     (fun i hi => by
-      rw [dif_pos hi]
+      rw [dite_eq_left hi]
       exact IsUnit.of_mul_eq_one ⟨_, hwiA1 i hi⟩ (Subtype.ext (mul_inv_cancel₀ (hwU i hi).2.1)))
-    (fun i hi => Subtype.ext (by rw [dif_pos hi, MulMemClass.coe_mul, hyK]; exact hxw i hi))
+    (fun i hi => Subtype.ext (by rw [dite_eq_left hi, MulMemClass.coe_mul, hyK]; exact hxw i hi))
     β (fun _ => rfl) (fun l hl => hxs ▸ hβxs l hl)
     (by
       by_contra hn

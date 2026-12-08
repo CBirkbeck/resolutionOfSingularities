@@ -57,7 +57,7 @@ theorem lt_norm_parameters_of_shiftMovesLessThanNormOnDisc (hS : Charts.ExistsUn
   have := h (-C.y j) (by rw [norm_neg]; exact hle) ⟨C.y j, (C.y_mem j).1⟩ hy0
   have e := translatedPoint_coordinates (hS := hS) (j := j) hb (Sum.inr (Sum.inl j))
   have e2 : (⟨C.y j, (C.y_mem j).1⟩ : C.R) = ⟨C.coordinates (Sum.inr (Sum.inl j)), coordinates_mem_localRing C _⟩ := rfl
-  rw [e2, e, translatedCoordinates, if_pos rfl] at this
+  rw [e2, e, translatedCoordinates, ite_eq_left rfl] at this
   change ‖C.y j + -C.y j - C.y j‖ < ‖C.y j‖ at this
   rw [add_neg_cancel, zero_sub, norm_neg] at this
   exact lt_irrefl _ this

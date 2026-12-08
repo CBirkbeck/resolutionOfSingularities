@@ -86,7 +86,7 @@ theorem exists_isHomogeneous_away_hasUnitOfEachUnitWeight (hb : ChartAxioms Λ) 
     fun i => hΦ _ (g i).2
   choose w hw using fun i => (hg' i).2.1
   by_contra hno
-  push_neg at hno
+  push Not at hno
   have hsplit : a = ∑ i ∈ Finset.univ.filter (fun i => w i = l), f i • (g i : K) := by
     have hD : a - ∑ i ∈ Finset.univ.filter (fun i => w i = l), f i • (g i : K) =
         ∑ i ∈ Finset.univ.filter (fun i => w i ≠ l), f i • (g i : K) := by

@@ -55,7 +55,7 @@ lemma norm_evalCoeffField_map_subtype_le_one (hx : ∀ a, ‖x a‖ ≤ 1) (G0 :
       fun i _ => by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) (hx i))
   have := (G0.coeff d).2
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one] at this
+    coe_nnNorm, NNReal.coe_one] at this
   exact this
 
 lemma evalCoeffField_mul (G H : MvPolynomial (Fin M) K') : evalCoeffField K' x (G * H) = evalCoeffField K' x G * evalCoeffField K' x H := by

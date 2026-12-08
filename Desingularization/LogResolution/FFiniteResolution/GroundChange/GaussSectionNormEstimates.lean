@@ -103,9 +103,9 @@ private lemma norm_coeff_mul_exp_le_norm_sum_monomial (π : Multiplicative ℝ �
     have h1 : G.coeff (b y0) = f y0 := by
       rw [hG, MvPolynomial.coeff_sum]
       rw [Finset.sum_eq_single y0]
-      · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+      · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
       · intro y hy hne
-        rw [MvPolynomial.coeff_monomial, if_neg]
+        rw [MvPolynomial.coeff_monomial, ite_eq_right]
         intro hb
         have hy' := Finset.mem_filter.1 hy
         exact hne (hinj y hy'.1 y0 hy0s hb (hy'.2.2.trans hy0m))

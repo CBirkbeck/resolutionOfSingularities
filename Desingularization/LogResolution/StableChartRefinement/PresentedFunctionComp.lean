@@ -63,8 +63,8 @@ theorem exists_taylorDatum_of_isFFiniteField {R : Type u} [Field R] (h : IsFFini
   rw [h1, map_add, MvPowerSeries.coeff_X, MvPowerSeries.algebraMap_apply, MvPowerSeries.coeff_C]
   by_cases h0 : n = 0
   · subst h0
-    rw [if_pos rfl, if_pos rfl, if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
-  · rw [if_neg h0, if_neg h0, zero_add]
+    rw [ite_eq_left rfl, ite_eq_left rfl, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm]; simp
+  · rw [ite_eq_right h0, ite_eq_right h0, zero_add]
 
 variable [IsUltrametricDist F] [CompleteSpace F]
 

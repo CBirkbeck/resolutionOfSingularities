@@ -25,7 +25,7 @@ theorem norm_secondNormalizer_mul_div_parameter_le_one (Z : LaterGaussExtension 
   have h1 : ‖polynomialConstants Z j c i / Y.u‖₊ ≤ X.ρ := nnnorm_div_le_radius Y _ _ hcn rfl
   have h2 : X.ρ * ‖((X.ν₂ : K) : Ω)‖₊ ≤ 1 := X.ν_le.1
   have h3 : ‖restrictPoint K.val (chartSubring X.C₂) X.ν₂ * (polynomialConstants Z j c i / Y.u)‖₊ ≤ 1 := by
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     calc ‖restrictPoint K.val (chartSubring X.C₂) X.ν₂‖₊ * ‖polynomialConstants Z j c i / Y.u‖₊
         ≤ ‖((X.ν₂ : K) : Ω)‖₊ * X.ρ := mul_le_mul_of_nonneg_left h1 zero_le
       _ ≤ 1 := by rw [mul_comm]; exact h2

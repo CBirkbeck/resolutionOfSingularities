@@ -59,15 +59,15 @@ theorem nonempty_chartCombinatorialData (hI : CoherentIdealProperties k) (hL : L
   have hwpos : ∀ i, 0 < wt i ↔ f i ∈ components V (Desingularization.LogRegularModels.pullback X π₀) η := by
     intro i
     by_cases h : f i ∈ components V (Desingularization.LogRegularModels.pullback X π₀) η
-    · simp only [wt, dif_pos h, h, iff_true]
+    · simp only [wt, dite_eq_left h, h, iff_true]
       exact hw _
     · simp [wt, h]
   have hwnn : ∀ i, 0 ≤ wt i := by
     intro i
     by_cases h : f i ∈ components V (Desingularization.LogRegularModels.pullback X π₀) η
-    · simp only [wt, dif_pos h]
+    · simp only [wt, dite_eq_left h]
       exact (hw _).le
-    · simp only [wt, dif_neg h, le_refl]
+    · simp only [wt, dite_eq_right h, le_refl]
   have hcR : components V (Desingularization.LogRegularModels.pullback X π₀) η ⊆ components V (Desingularization.LogRegularModels.pullback X π₀) R :=
     fun ξ hξ => ⟨hξ.1, hRη.trans hξ.2.1, hξ.2.2⟩
   have hsumE : ∀ a, weightedOrderSum V (Desingularization.LogRegularModels.pullback X π₀) η w (laurentMonomial e a) = ∑ i, wt i * (φ i a : ℚ) := by
@@ -75,8 +75,8 @@ theorem nonempty_chartCombinatorialData (hI : CoherentIdealProperties k) (hL : L
     rw [weightedOrderSum_eq_sum_fin w _ hcR f hfinj hfs]
     refine Finset.sum_congr rfl fun i _ => ?_
     by_cases h : f i ∈ components V (Desingularization.LogRegularModels.pullback X π₀) η
-    · simp only [wt, dif_pos h, hφE]
-    · simp only [wt, dif_neg h, zero_mul]
+    · simp only [wt, dite_eq_left h, hφE]
+    · simp only [wt, dite_eq_right h, zero_mul]
   refine ⟨⟨Nat.card (components V (Desingularization.LogRegularModels.pullback X π₀) R), f, φ, wt, hfm, hfs, hφE, fun a _ => hsumE a, hwnn, hwpos, ?_, ?_,
     ?_, fun i => (hφf (f i) (hfm i)).1, ?_, ?_, ?_⟩⟩
   · intro a

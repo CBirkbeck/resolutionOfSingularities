@@ -17,7 +17,7 @@ theorem norm_le_one_of_mem_productChartRing (hw : ∀ c : k, c ≠ 0 → ‖alge
   let O : Subalgebra k Ω :=
     { carrier := {x | ‖x‖ ≤ 1}
       mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq, norm_mul] at *; exact mul_le_one₀ hx (norm_nonneg _) hy
+        simp only [Set.mem_ofPred_eq, norm_mul] at *; exact mul_le_one₀ hx (norm_nonneg _) hy
       add_mem' := fun {x y} hx hy => (IsUltrametricDist.norm_add_le_max x y).trans (max_le hx hy)
       algebraMap_mem' := fun c => by
         by_cases hc : c = 0

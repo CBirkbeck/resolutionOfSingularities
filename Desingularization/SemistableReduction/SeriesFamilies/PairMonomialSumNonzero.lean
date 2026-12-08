@@ -35,7 +35,7 @@ theorem sum_mul_pow_mul_pow_ne_zero (f g : R) (hbf : b (b f) = b f) (hbg : b (b 
     have hc : pp.coeff j₀ = c j₀ := by
       simp only [pp, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
       rw [Finset.sum_ite_eq]
-      rw [if_pos (Finset.mem_range.mpr (Nat.lt_succ_of_le hj₀))]
+      rw [ite_eq_left (Finset.mem_range.mpr (Nat.lt_succ_of_le hj₀))]
     rw [h0, Polynomial.coeff_zero] at hc
     have : (c j₀ : R) = 0 := by rw [← hc]; rfl
     exact mul_ne_zero ha₀ (pow_ne_zero _ hg0) this

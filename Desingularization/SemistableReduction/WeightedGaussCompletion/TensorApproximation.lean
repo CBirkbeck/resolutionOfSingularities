@@ -119,7 +119,7 @@ theorem exists_finset_norm_sub_lt_one_of_supNorm_le_one (hFin : FiniteOrbitsOnRe
   have hex : ∃ γ : Γ, ‖((A γ ⟨tensorToField T G x₀, hmem x₀⟩ : ↥(constFieldMap T G G' ⊔ thetaImageField T G)) : G.E) - t‖ < 1 :=
     ⟨⟨g, hg⟩, hlt⟩
   refine ⟨f t, Finset.mem_image_of_mem f ht, ?_⟩
-  have hft : f t = ∑ a, (hex.choose : P ≃ₐ[k] P) (c a) * η (h a) := dif_pos hex
+  have hft : f t = ∑ a, (hex.choose : P ≃ₐ[k] P) (c a) * η (h a) := dite_eq_left hex
   rw [hft]
   have h2 := hex.choose_spec
   have e1 := supFieldAutHom_apply_tensorToField T G _ _ hPc hL Γ hΓW ⟨g, hg⟩ x₀ (hmem x₀)

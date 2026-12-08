@@ -143,9 +143,9 @@ theorem coeff_homogenize (N : ℕ) (P : MvPolynomial (Fin (e + 1)) κ) (h : P.to
   classical
   rw [homogenize, coeff_sum]
   rw [Finset.sum_eq_single d]
-  · rw [coeff_monomial, if_pos rfl]
+  · rw [coeff_monomial, ite_eq_left rfl]
   · intro d' hd' hne
-    rw [coeff_monomial, if_neg]
+    rw [coeff_monomial, ite_eq_right]
     intro hh
     exact hne (eq_of_homogenizeExponent_eq N ((totalDegree_le_of_mem_support hd').trans h) ((totalDegree_le_of_mem_support hd).trans h) hh)
   · intro hn; exact absurd hd hn

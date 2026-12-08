@@ -124,10 +124,10 @@ theorem laurentEval_injective {lam : Fin r → K₂} (hind : AlgebraicIndependen
   have hks : k ∈ s := Finsupp.mem_support_iff.2 hk
   have := congrArg (MvPolynomial.coeff (d k)) hP0
   rw [MvPolynomial.coeff_sum, Finset.sum_eq_single k] at this
-  · simp only [MvPolynomial.coeff_monomial, if_true, MvPolynomial.coeff_zero_apply] at this
+  · simp only [MvPolynomial.coeff_monomial, ite_true, MvPolynomial.coeff_zero_apply] at this
     exact hk this
   · intro k' hk' hne
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     exact fun h => hne (hd k' hk' k hks h)
   · intro h; exact absurd hks h
 

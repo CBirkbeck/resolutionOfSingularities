@@ -99,7 +99,7 @@ theorem isNoetherianRing_tensorSubalgebra (hQ'fg : Q'.FG) : IsNoetherianRing (Te
       apply Algebra.subset_adjoin
       refine ⟨v, hv, ?_⟩
       simp only
-      rw [dif_pos (hs ▸ AddSubmonoid.subset_closure hv)]
+      rw [dite_eq_left (hs ▸ AddSubmonoid.subset_closure hv)]
     | zero =>
       have : (⟨0, hs ▸ AddSubmonoid.zero_mem _⟩ : Q') = 0 := rfl
       rw [this, ← AddMonoidAlgebra.one_def, map_one]; exact Subalgebra.one_mem _

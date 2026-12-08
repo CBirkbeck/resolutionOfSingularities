@@ -7,13 +7,13 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.
 
 theorem isNoetherianRing_of_faithfullyFlat (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     [Module.FaithfullyFlat A B] [IsNoetherianRing B] : IsNoetherianRing A := by
-  have hB : WellFoundedGT (Ideal B) := isNoetherian_iff'.1 (isNoetherianRing_iff.1 inferInstance)
+  have hB : WellFoundedGT (Ideal B) := isNoetherian_iff.1 (isNoetherianRing_iff.1 inferInstance)
   have hm : StrictMono (fun I : Ideal A => I.map (algebraMap A B)) := by
     intro I J hIltJ
     refine lt_of_le_of_ne (Ideal.map_mono hIltJ.le) ?_
     intro h
     exact hIltJ.ne (Ideal.map_injective_of_faithfullyFlat (A := A) (B := B) h)
-  exact isNoetherianRing_iff.2 (isNoetherian_iff'.2 hm.wellFoundedGT)
+  exact isNoetherianRing_iff.2 (isNoetherian_iff.2 hm.wellFoundedGT)
 
 theorem isRegularRing_of_faithfullyFlat (hD : RegularOfFlatLocalHom.{u}) (A B : Type u) [CommRing A]
     [CommRing B] [Algebra A B] [Module.FaithfullyFlat A B] [IsRegularRing B] : IsRegularRing A := by

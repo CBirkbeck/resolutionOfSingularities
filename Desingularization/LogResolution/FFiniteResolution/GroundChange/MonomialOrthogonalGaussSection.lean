@@ -245,7 +245,7 @@ theorem isGaussSection_of_isMonomialOrthogonal (K₂ K' : Subfield P) (hle : K�
       (fun i => (a i).2) γ hlt
   have hδ : γ i - γ i' ≠ 0 := sub_ne_zero.2 fun h => hii (hγ h)
   have hEle : E (i, i') ≤ Finset.univ.sup E := Finset.le_sup (Finset.mem_univ _)
-  have hEq : E (i, i') = Classical.choose (hsep _ hδ) := dif_pos hδ
+  have hEq : E (i, i') = Classical.choose (hsep _ hδ) := dite_eq_left hδ
   rw [hEq] at hEle
   exact Classical.choose_spec (hsep _ hδ) _ hEle z hz hz0 hlog
 
@@ -448,7 +448,7 @@ theorem separableExtensionGaussIsometric [CharP k p] : SeparableExtensionGaussIs
       rcases hx with ⟨x', hx', hxe⟩ | ⟨i, hi1, hi2, hxe⟩
       · exact ⟨MvPolynomial.C ⟨x', hx'⟩, by rw [hxe, MvPolynomial.eval₂_C]; rfl⟩
       · have htn : t (Fin.castLE hj i) = extendByZero t i := by
-          rw [extendByZero, dif_pos (by omega)]; rfl
+          rw [extendByZero, dite_eq_left (by omega)]; rfl
         by_cases hl : (i : ℕ) - G.e < d0
         · refine ⟨MvPolynomial.X (Sum.inl ⟨(i : ℕ) - G.e, hl⟩), ?_⟩
           rw [hxe, MvPolynomial.eval₂_X, layoutGenerators, Sum.elim_inl, htn]

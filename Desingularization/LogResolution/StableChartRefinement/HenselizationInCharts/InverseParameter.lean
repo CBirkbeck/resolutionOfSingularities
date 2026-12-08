@@ -43,21 +43,21 @@ noncomputable def inverseParameter : Ω := -((z' : Ω) * a j) / (1 + (A.lawc : �
 include hG hz in
 theorem nnnorm_one_add_lawConst_mul_eq_one : ‖1 + (A.lawc : Ω) * ((z' : Ω) * a j)‖₊ = 1 := by
   have h : ‖(A.lawc : Ω) * ((z' : Ω) * a j)‖₊ < 1 := by
-    rw [nnnorm_mul, nnnorm_mul_coord_eq hG]
+    rw [nnNorm_mul, nnnorm_mul_coord_eq hG]
     calc ‖(A.lawc : Ω)‖₊ * ‖(z' : Ω)‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by gcongr; exact nnnorm_lawConst_le_one A
       _ < 1 := by rw [one_mul]; exact nnnorm_param_lt_one A z' hz
-  rw [IsUltrametricDist.nnnorm_add_eq_max_of_nnnorm_ne_nnnorm (by rw [nnnorm_one]; exact h.ne'), nnnorm_one]
+  rw [IsUltrametricDist.nnNorm_add_eq_max_of_nnNorm_ne_nnNorm (by rw [nnNorm_one]; exact h.ne'), nnNorm_one]
   exact max_eq_left h.le
 
 include hG hz in
 theorem nnnorm_inverseParameter_le : ‖inverseParameter A z' j (a := a)‖₊ ≤ ‖(z' : Ω)‖₊ := by
   unfold inverseParameter
-  rw [nnnorm_div, nnnorm_neg, nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz, div_one, nnnorm_mul_coord_eq hG]
+  rw [nnNorm_div, nnNorm_neg, nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz, div_one, nnnorm_mul_coord_eq hG]
 
 include hG hz in
 theorem inverseParameter_law_eq_zero : inverseParameter A z' j (a := a) + (z' : Ω) * a j + (A.lawc : Ω) * inverseParameter A z' j (a := a) * ((z' : Ω) * a j) = 0 := by
   have h1 : (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) ≠ 0 := by
-    intro h; have := nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz; rw [h, nnnorm_zero] at this; exact zero_ne_one this
+    intro h; have := nnnorm_one_add_lawConst_mul_eq_one A hG z' j hz; rw [h, nnNorm_zero] at this; exact zero_ne_one this
   have h2 : inverseParameter A z' j (a := a) * (1 + (A.lawc : Ω) * ((z' : Ω) * a j)) = -((z' : Ω) * a j) := by
     unfold inverseParameter; exact div_mul_cancel₀ _ h1
   calc inverseParameter A z' j (a := a) + (z' : Ω) * a j + (A.lawc : Ω) * inverseParameter A z' j (a := a) * ((z' : Ω) * a j)

@@ -122,7 +122,7 @@ lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPoly
   induction p using MvPolynomial.induction_on with
   | C a =>
     rw [MvPolynomial.aeval_C, MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self,
-      RingHom.id_apply, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero),
+      RingHom.id_apply, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero),
       MvPolynomial.pderiv_C, map_zero]
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, map_add]
   | mul_X p l hp =>
@@ -133,10 +133,10 @@ lemma coeff_single_one_aeval_translate (b : Fin m → P) (k : Fin m) (p : MvPoly
     rw [show (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) = monomial (Finsupp.single l 1) 1 from rfl, coeff_mul_monomial]
     by_cases hl : l = k
     · subst hl
-      rw [if_pos le_rfl, tsub_self, coeff_zero_eq_constantCoeff_apply, constantCoeff_aeval_translate,
+      rw [ite_eq_left le_rfl, tsub_self, coeff_zero_eq_constantCoeff_apply, constantCoeff_aeval_translate,
         Pi.single_eq_same, map_one]
       ring
-    · rw [if_neg, Pi.single_eq_of_ne hl, map_zero]
+    · rw [ite_eq_right, Pi.single_eq_of_ne hl, map_zero]
       · ring
       · intro h; have := h l; simp [Finsupp.single_apply, hl] at this
 

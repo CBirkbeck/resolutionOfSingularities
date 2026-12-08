@@ -35,11 +35,11 @@ lemma isDerivationAlong_partialDerivAlongBaseCoord (Y : LevelData p η t (j + 1)
 
 lemma partialDerivAlongBaseCoord_baseCoords (Y : LevelData p η t (j + 1) hj .flat) (l i : Fin (j + 1)) :
     partialDerivAlongBaseCoord Y l (Y.T.u i) = if i = l then 1 else 0 := by
-  rw [partialDerivAlongBaseCoord, Y.tay'_u, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
+  rw [partialDerivAlongBaseCoord, Y.tay'_u, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
     coeff_X]
   by_cases h : i = l
   · subst h; simp
-  · rw [if_neg h, if_neg]; intro e; exact h (Finsupp.single_left_injective one_ne_zero e).symm
+  · rw [ite_eq_right h, ite_eq_right]; intro e; exact h (Finsupp.single_left_injective one_ne_zero e).symm
 
 lemma coeff_tangent_eq_sum_partialDeriv (Y : LevelData p η t (j + 1) hj .flat) (a : Fin (j + 1)) (b : Fin n) :
     coeff (Finsupp.single b 1) (Y.T.Φ (t (Fin.castLE hj a))) =
@@ -53,10 +53,10 @@ lemma coeff_tangent_eq_sum_partialDeriv (Y : LevelData p η t (j + 1) hj .flat) 
   have e3 : Y.T.taylor ⟨η (t (Fin.castLE hj a)), Y.T.L_le _⟩ = Y.T.taylor ⟨(baseParameters Y a : P), Y.T.le₂ (baseParameters Y a).2⟩ := rfl
   rw [e3, e2, coeff_single_one_subst h2] at e1
   rw [Finset.sum_eq_single b] at e1
-  · rw [coeff_X, if_pos rfl, mul_one] at e1
+  · rw [coeff_X, ite_eq_left rfl, mul_one] at e1
     rw [← e1]; rfl
   · intro c _ hc
-    rw [coeff_X, if_neg, mul_zero]
+    rw [coeff_X, ite_eq_right, mul_zero]
     intro e; exact hc (Sum.inl_injective (Finsupp.single_left_injective one_ne_zero e)).symm
   · simp
 
@@ -74,8 +74,8 @@ theorem det_partialDerivAlongBaseCoord_ne_zero (hVC : VirtualCoordinatesAreUnive
     exact this
   · funext b
     simp only [Matrix.vecMul, dotProduct, Matrix.of_apply, Pi.zero_apply]
-    rw [sum_eq_sum_castLE hj _ (fun c hc => by rw [dif_neg (by omega), zero_mul])]
-    simp only [Fin.val_castLE, Fin.is_lt, dif_pos, Fin.eta, coeff_tangent_eq_sum_partialDeriv, Finset.mul_sum]
+    rw [sum_eq_sum_castLE hj _ (fun c hc => by rw [dite_eq_right (by omega), zero_mul])]
+    simp only [Fin.val_castLE, Fin.is_lt, dite_eq_left, Fin.eta, coeff_tangent_eq_sum_partialDeriv, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun i _ => ?_
     have := congrFun hyD i
@@ -109,7 +109,7 @@ theorem det_derivMatrix_ne_zero [CharP k p] (hVC : VirtualCoordinatesAreUniversa
   have e : (Matrix.of fun a l => partialDerivAlongBaseCoord Y l (baseParameters Y a)) = (derivMatrix Y).map Y.T.K'.subtype := by
     ext a l
     rw [Matrix.of_apply, apply_baseParameters_eq_sum_derivMatrix Y _ _ (isDerivationAlong_partialDerivAlongBaseCoord Y l) a]
-    simp only [partialDerivAlongBaseCoord_baseCoords, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [partialDerivAlongBaseCoord_baseCoords, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Matrix.map_apply]
   have := RingHom.map_det Y.T.K'.subtype (derivMatrix Y)
   rw [RingHom.mapMatrix_apply, h0, map_zero] at this

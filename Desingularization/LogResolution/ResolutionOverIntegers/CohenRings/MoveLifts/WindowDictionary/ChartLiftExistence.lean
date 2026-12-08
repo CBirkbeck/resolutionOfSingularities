@@ -32,7 +32,7 @@ theorem exists_isChartLift_of_pos_of_lt_one (hX : ChartPointExtendsAlongChartMap
   have hv : ∀ a : c.A, (untiltFieldNorm Vp P.ξ (g a) : ℝ) = P.seminorm (ι ((a : c.A) : K)) := by
     intro a
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hA _ a.2).1]
+    rw [dite_eq_left (hA _ a.2).1]
     rfl
   have hrange : ∀ a, g a ∈ (algebraMap (UntiltRing Vp P.ξ) (UntiltField Vp P.ξ)).range := by
     intro a

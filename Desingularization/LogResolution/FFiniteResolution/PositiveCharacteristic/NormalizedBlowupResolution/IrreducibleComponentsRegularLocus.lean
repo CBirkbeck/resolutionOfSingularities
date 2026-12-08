@@ -87,7 +87,7 @@ theorem isIntegral_components_and_isRegularLocalRing_iff [Desingularization.LogR
     have htop : (⨆ i, Z i) = ⊤ := by
       refine eq_top_iff.2 (fun x _ => ?_)
       obtain ⟨i, hi⟩ := hcov x
-      exact SetLike.le_def.1 (le_iSup Z i) hi
+      exact IsConcreteLE.le_iff.1 (le_iSup Z i) hi
     rw [hq, ← Scheme.IdealSheafData.vanishingIdeal_iSup, htop, Scheme.IdealSheafData.vanishingIdeal_top,
       Scheme.nilradical_eq_bot]
   let U : Fin m → X.Opens := fun i => ⟨(⋃ j, ⋃ (_ : j ≠ i), (Z j : Set X))ᶜ,

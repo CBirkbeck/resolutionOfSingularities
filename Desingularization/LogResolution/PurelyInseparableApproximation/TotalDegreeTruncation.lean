@@ -69,7 +69,7 @@ theorem evalTsum_subst {a : Fin j → MvPowerSeries σ Q} (ha0 : ∀ i, constant
     · simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg]
     · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm hc I
   have hRz : ∀ I : Fin j →₀ ℕ, I.degree < N + 1 → coeff I R = 0 := fun I hI => by
-    rw [hR, coeff_sub_truncTotalDegree, if_pos (by omega)]
+    rw [hR, coeff_sub_truncTotalDegree, ite_eq_left (by omega)]
   have hRb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs R := ⟨Desingularization.NonarchimedeanAnalysis.supNorm c, hRc⟩
   have hpb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) := by
     have : (p : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) = c - R := by rw [hR]; abel

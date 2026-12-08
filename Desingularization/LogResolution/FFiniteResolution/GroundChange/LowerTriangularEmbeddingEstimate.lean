@@ -58,7 +58,7 @@ private theorem norm_embedding_sub_le_of_lowerTriangular {P Ω : Type u} [Normed
     split_ifs <;> ring
   have he2 : e ᵥ* mm.map i₂ = e := by
     funext l
-    simp only [Matrix.vecMul, dotProduct, he, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Matrix.vecMul, dotProduct, he, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [hmm_r]
     by_cases hl : l = o
     · subst hl; rw [inv_mul_cancel₀ ((map_ne_zero i₂).2 (hMne _))]; simp
@@ -73,7 +73,7 @@ private theorem norm_embedding_sub_le_of_lowerTriangular {P Ω : Type u} [Normed
       Matrix.mul_nonsing_inv _ (hdet i₂), Matrix.vecMul_one]
   have hd' : d = (u i₁ ᵥ* (mm.map i₁ * (mm.map i₂)⁻¹)) o - u i₂ o := by
     have := congrFun hkey o
-    simp only [Pi.sub_apply, he, if_true] at this
+    simp only [Pi.sub_apply, he, ite_true] at this
     exact this.symm
   have hρ : 0 ≤ ρ := le_trans (norm_nonneg _) (hζρ o)
   have hM0 : ‖((M o o : E) : P)‖ = 1 := by rw [M00]; simp
@@ -115,7 +115,7 @@ private theorem exists_coeffs_mul_eq_sub_and_norm_le {P : Type u} [NormedField P
     have : ∀ l, (((β l - if l = o then sg else 0 : E)) : P) * y l =
         ((β l : E) : P) * y l - if l = o then (sg : P) * y o else 0 := fun l => by
       split_ifs with h <;> simp [h, sub_mul]
-    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true, hy0, mul_one]
+    simp_rw [this, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true, hy0, mul_one]
   calc ‖(((w ᵥ* M⁻¹) a : E) : P)‖ ≤ ‖∑ b, (((w ᵥ* M⁻¹) b : E) : P) * x b‖ := horth _ a
     _ = ‖∑ l, ((β l : E) : P) * y l - (sg : P)‖ := by rw [hsum]
     _ ≤ ρ := hss

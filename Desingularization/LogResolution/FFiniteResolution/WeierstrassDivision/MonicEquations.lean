@@ -92,10 +92,10 @@ theorem memSubstSeries_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeri
   · rw [coeff_substPoint]
     congr 1
     funext n
-    rw [coeff_rename, dif_pos ((hsupp n).2 hs), hcomap n hs]
+    rw [coeff_rename, dite_eq_left ((hsupp n).2 hs), hcomap n hs]
   · symm
     refine (tsum_congr fun n => ?_).trans tsum_zero
-    rw [coeff_rename, dif_neg (fun H => hs ((hsupp n).1 H))]
+    rw [coeff_rename, dite_eq_right (fun H => hs ((hsupp n).1 H))]
     simp
 
 theorem eval_embedFirstVars {d a : ℕ} (h : d ≤ a) (c : MvPowerSeries (Fin d) Ω) (w : Fin a → Ω) :
@@ -442,8 +442,8 @@ theorem exists_norm_pow_eq_norm_pow_of_monicEquation (hF : IsCoefficientField F�
       · subst hjn; simp [htdef]
       · have hjn' : j < n := lt_of_le_of_ne hj hjn
         have htj : ‖t j‖ = ‖eval (b j) (fun _ => τ)‖ * ‖x‖ ^ j := by
-          simp only [htdef, if_neg hjn, norm_mul, norm_pow]
-        rw [if_neg hjn, htj]
+          simp only [htdef, ite_eq_right hjn, norm_mul, norm_pow]
+        rw [ite_eq_right hjn, htj]
         rcases hr j hjn' with hs | hg
         · exfalso
           have : ‖t j‖ ≤ R := by
@@ -461,7 +461,7 @@ theorem exists_norm_pow_eq_norm_pow_of_monicEquation (hF : IsCoefficientField F�
     have hin : i ≠ n := (lt_of_lt_of_le hik hkn).ne
     have hi := hform i (hik.le.trans hkn) rfl
     have hk := hform k hkn heq.symm
-    rw [if_neg hin] at hi
+    rw [ite_eq_right hin] at hi
     set e := if k = n then 0 else κ k with hedef
     have hiK : κ i ≤ K := hK i (lt_of_lt_of_le hik hkn)
     obtain ⟨d, rfl⟩ : ∃ d, k = i + d := ⟨k - i, by omega⟩

@@ -62,7 +62,7 @@ theorem NormalizedCoeffsMem.pow {g : L} (hg : NormalizedCoeffsMem A z C g) (n : 
 
 theorem NormalizedCoeffsMem.zpow {g : L} (hg : NormalizedCoeffsMem A z C g) (n : ℤ) : NormalizedCoeffsMem A z C (g ^ n) := by
   rcases n with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]; exact hg.pow A z C n
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact hg.pow A z C n
   · rw [zpow_negSucc]; exact (hg.pow A z C _).inv A z C
 
 theorem NormalizedCoeffsMem.prod {ι : Type} (s : Finset ι) {F : ι → L} (h : ∀ i ∈ s, NormalizedCoeffsMem A z C (F i)) :

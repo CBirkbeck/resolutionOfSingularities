@@ -141,11 +141,11 @@ theorem exists_formalFlow_extension_liftsMoves [Desingularization.LogResolution.
     rw [h]; exact (Z.r_mem i).2
   have hnormu : ‖Y.u‖₊ < 1 := by rw [(MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]; exact Y.ru_lt
   have hνne : ((X.νA : adjoinTuple K₀ T) : Ω) ≠ 0 := by
-    intro h; rw [h, nnnorm_zero, mul_zero] at hνA; exact zero_ne_one hνA
+    intro h; rw [h, nnNorm_zero, mul_zero] at hνA; exact zero_ne_one hνA
   have hνinv : ‖((X.νA : adjoinTuple K₀ T) : Ω)‖₊ = X.ρA⁻¹ := eq_inv_of_mul_eq_one_right hνA
   have hzν' : ∃ zν : Desingularization.LogResolution.PushedBall.centerSubring X.C₂, ((zν : adjoinTuple K₀ T) : Ω) * ((X.νA : adjoinTuple K₀ T) : Ω) = ((⟨z, hzK⟩ : adjoinTuple K₀ T) : Ω) := by
     have hn : ‖z / ((X.νA : adjoinTuple K₀ T) : Ω)‖₊ ≤ 1 := by
-      rw [nnnorm_div, hνinv, div_eq_mul_inv, inv_inv]; exact hzρ.le
+      rw [nnNorm_div, hνinv, div_eq_mul_inv, inv_inv]; exact hzρ.le
     have hmem : z / ((X.νA : adjoinTuple K₀ T) : Ω) ∈ X.C₂.R := hzν.2.1 hn
     have hK : z / ((X.νA : adjoinTuple K₀ T) : Ω) ∈ adjoinTuple K₀ T := div_mem hzK (X.νA : adjoinTuple K₀ T).2
     exact ⟨⟨⟨_, hK⟩, hmem⟩, div_mul_cancel₀ _ hνne⟩

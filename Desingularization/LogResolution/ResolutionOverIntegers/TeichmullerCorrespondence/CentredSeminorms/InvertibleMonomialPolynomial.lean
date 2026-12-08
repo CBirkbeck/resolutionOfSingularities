@@ -45,7 +45,7 @@ theorem isLaurentPolynomial_inv {s : σ} (hs : inv s) (hv : v s ≠ 0) : IsLaure
   refine ⟨1, ∏ t ∈ Finset.univ.erase s, if inv t then X t else 1, ?_⟩
   rw [pow_one, eval₂_prod]
   unfold invertibleMonomial
-  rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ s), if_pos hs, mul_comm, ← mul_assoc,
+  rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ s), ite_eq_left hs, mul_comm, ← mul_assoc,
     inv_mul_cancel₀ hv, one_mul]
   refine Finset.prod_congr rfl fun t _ => ?_
   split_ifs <;> simp

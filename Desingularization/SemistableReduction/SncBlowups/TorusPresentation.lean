@@ -28,7 +28,7 @@ theorem isCoordinateTorus_torusPresentation_last {j : ℕ} {K₀ : IntermediateF
     refine Fin.lastCases ?_ (fun a => ?_) i'
     · simp only [snocCoords_last]; exact h2
     · have hne : Fin.castSucc a ≠ Fin.last j := (Fin.castSucc_lt_last a).ne
-      simp only [snocCoords_castSucc, if_neg hne]
+      simp only [snocCoords_castSucc, ite_eq_right hne]
       exact h1 _
 
 theorem hasCoeffsIn_bot_one_add_X {σ : Type} (s : σ) : HasCoeffsIn ((⊥ : Subalgebra k K') : Set K') (1 + X s : MvPowerSeries σ K') := by
@@ -76,7 +76,7 @@ theorem isFamilyAt_torusPresentation (hDeformationExtension : DeformationExtensi
     have ha : a = (0 : Fin 1) := Subsingleton.elim _ _
     subst ha
     show τ u = (if true = true then C u * (1 + C (1 : K') * X (0 : Fin 1)) else C u + C (1 : K') * X (0 : Fin 1))
-    rw [if_pos rfl, map_one, one_mul]; exact h2
+    rw [ite_eq_left rfl, map_one, one_mul]; exact h2
   · show η₁'.v 1 ≤ 1
     rw [η₁'.one]
   · refine hG.tor τ hV hg hc0 h1 (fun a => ?_)

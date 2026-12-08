@@ -61,7 +61,7 @@ theorem linearIndependent_monomialSpanningFamily (hG : ∀ G : MvPolynomial (Fin
     simp only [a, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     rw [Finset.sum_eq_single I]
     · simp
-    · intro J _ hJ; rw [if_neg]; exact fun h => hJ (Subtype.ext h)
+    · intro J _ hJ; rw [ite_eq_right]; exact fun h => hJ (Subtype.ext h)
     · simp
   have hsum : ∑ i : Fin n, (evalAdjoinClosure K₀ s (a i)) • t ^ (i : ℕ) = 0 := by
     rw [← hc, Fintype.sum_prod_type, Finset.sum_comm]

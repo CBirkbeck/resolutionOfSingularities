@@ -57,7 +57,7 @@ lemma apply_not_mem_of_isPBasis_subfield {K : Type*} [Field K] [CharP K p] (kap 
     refine Finset.prod_congr rfl fun i _ => ?_
     have hex : ∃ i', idx i' = idx i := ⟨i, rfl⟩
     have hJi : J I (idx i) = I i := by
-      simp only [J, dif_pos hex]
+      simp only [J, dite_eq_left hex]
       rw [hidx hex.choose_spec]
     rw [hJi, hg]
   have hJm : ∀ I, J I m = ⟨0, hp.out.pos⟩ := by
@@ -189,9 +189,9 @@ theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSu
       rw [hGs x]
       by_cases hx : (x : ℕ) < e0
       · have : (x : ℕ) < n := by omega
-        simp only [hx, if_true, extendByZero, this, dif_pos, idx]
+        simp only [hx, ite_true, extendByZero, this, dite_eq_left, idx]
       · have : j + ((x : ℕ) - e0) < n := by have := x.2; omega
-        simp only [hx, if_false, extendByZero, this, dif_pos, idx]
+        simp only [hx, ite_false, extendByZero, this, dite_eq_left, idx]
     · intro x hx
       have hx2 := x.2
       have hv2 := congrArg Fin.val hx
@@ -250,12 +250,12 @@ theorem gaussNormLowerBoundOverSubground [CharP k p] : GaussNormLowerBoundOverSu
     · refine Finset.prod_congr rfl fun i _ => ?_
       have hlt : e0 + (i : ℕ) < n := by omega
       rw [hψ1, htbj]
-      simp only [extendByZero, dif_pos hlt]
+      simp only [extendByZero, dite_eq_left hlt]
       congr 2
     · refine Finset.prod_congr rfl fun i _ => ?_
       have hlt : e0 + d0 + (i : ℕ) < n := by omega
       rw [hψ2, htbj]
-      simp only [extendByZero, dif_pos hlt]
+      simp only [extendByZero, dite_eq_left hlt]
       congr 2
   let Qf : (Fin (e0 + d0 + r) →₀ ℕ) →₀ Y.T.an.kst := AddMonoidAlgebra.coeff Q
   have hQS' : (↑Qf.support : Set _) ⊆ S := hQS

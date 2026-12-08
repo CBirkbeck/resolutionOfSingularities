@@ -49,7 +49,7 @@ lemma coeff_truncBox (p N : ℕ) (f : MvPowerSeries (Fin n) P) (J : Fin n →₀
   simp only [mem_boxExponents]
 
 lemma coeffEqOnBox_truncBox (p N : ℕ) (f : MvPowerSeries (Fin n) P) : CoeffEqOnBox p N (truncBox p N f) f := fun J hJ => by
-  rw [coeff_truncBox, if_pos hJ]
+  rw [coeff_truncBox, ite_eq_left hJ]
 
 end
 

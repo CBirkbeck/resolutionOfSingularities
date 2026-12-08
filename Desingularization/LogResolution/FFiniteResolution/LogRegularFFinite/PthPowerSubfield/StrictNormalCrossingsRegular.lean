@@ -148,7 +148,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
       rintro f (⟨a, ha, ha0, rfl⟩ | ⟨j, rfl⟩)
       · have ha' := (hQ a).1 ha
         obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-          by_contra h0; push_neg at h0; exact ha0 (funext h0)
+          by_contra h0; push Not at h0; exact ha0 (funext h0)
         set b : Fin C.r → ℤ := a - Pi.single i 1 with hb
         have hb0 : ∀ l, 0 ≤ b l := by
           intro l
@@ -187,7 +187,7 @@ theorem isRegularLocalRing_of_isStrictNormalCrossingsFFinite (p : ℕ) [Fact p.P
     simp only [Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same, nsmul_eq_mul] at this
     have h0 := ha₀' i
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : a₀ i = 0 := by omega
     simp [this] at *
   have hE : ((∏ i ∈ Finset.univ.image (Fin.castAdd C.c), z i : R) : K) =

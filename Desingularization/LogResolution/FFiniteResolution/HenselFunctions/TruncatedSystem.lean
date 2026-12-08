@@ -115,8 +115,8 @@ theorem coeff_truncatedSeries_of_le (P : HenselianFunctions.ImplicitPresentation
   classical
   rw [truncatedSeries, coeff_sum]
   refine (Finset.sum_eq_single_of_mem d (mem_exponentBox.2 hd) fun b _ hb => ?_).trans ?_
-  · rw [coeff_monomial, if_neg hb]
-  · rw [coeff_monomial, if_pos rfl]
+  · rw [coeff_monomial, ite_eq_right hb]
+  · rw [coeff_monomial, ite_eq_left rfl]
 
 noncomputable def truncationSubst (P : HenselianFunctions.ImplicitPresentation κ I) (M : ℕ) : Fin P.m ⊕ Fin P.r → MvPolynomial (Fin P.m) A :=
   Sum.elim X fun l => bind₁ (fun i => X (P.arg l i)) (MvPolynomial.map (algebraMap κ A) (truncatedSeries P M l))
@@ -136,11 +136,11 @@ theorem pderiv_bind₁ {σ τ R : Type*} [CommRing R] [Fintype σ] [DecidableEq 
       intro v
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, bind₁_X_right]
       by_cases h : v = w
-      · subst h; rw [pderiv_X_self, map_one, if_pos rfl]; ring
+      · subst h; rw [pderiv_X_self, map_one, ite_eq_left rfl]; ring
       · have : pderiv v (X w : MvPolynomial σ R) = 0 := by simp [pderiv_X, Ne.symm h]
-        rw [this, map_zero, if_neg h]; ring
+        rw [this, map_zero, ite_eq_right h]; ring
     rw [Finset.sum_congr rfl fun v _ => e1 v, Finset.sum_add_distrib, ← Finset.mul_sum, ← hp,
-      Finset.sum_ite_eq' Finset.univ w, if_pos (Finset.mem_univ w), map_mul, bind₁_X_right, Derivation.leibniz,
+      Finset.sum_ite_eq' Finset.univ w, ite_eq_left (Finset.mem_univ w), map_mul, bind₁_X_right, Derivation.leibniz,
       smul_eq_mul, smul_eq_mul]
     ring
 
@@ -152,7 +152,7 @@ theorem constantCoeff_pderiv {σ R : Type*} [CommRing R] (i : σ) (p : MvPolynom
     rw [pderiv_monomial, constantCoeff_monomial, coeff_monomial]
     by_cases hs : s = Finsupp.single i 1
     · subst hs; simp
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
       split_ifs with h
       · have : s i = 0 := by
           by_contra hne
@@ -161,8 +161,8 @@ theorem constantCoeff_pderiv {σ R : Type*} [CommRing R] (i : σ) (p : MvPolynom
           have hk := congrArg (fun f => f k) h
           simp only [Finsupp.tsub_apply, Finsupp.coe_zero, Pi.zero_apply, Finsupp.single_apply] at hk
           by_cases hki : i = k
-          · subst hki; simp only [if_true] at hk; simp; omega
-          · simp only [if_neg hki] at hk; simp [hki]; omega
+          · subst hki; simp only [ite_true] at hk; simp; omega
+          · simp only [ite_eq_right hki] at hk; simp [hki]; omega
         simp [this]
       · rfl
   | add p q hp hq => simp [hp, hq]
@@ -439,7 +439,7 @@ theorem exists_aeval_add_eq_add_sum_pderiv (J : Ideal C) (y δ : Fin m → C) (h
       by_cases h : k = j
       · subst h; simp; ring
       · simp [h]; ring
-    simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+    simp only [h1, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, ite_true,
       ← Finset.sum_mul]
     rw [map_mul, map_mul, e, aeval_X, aeval_X, Pi.add_apply]; ring
 

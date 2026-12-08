@@ -29,7 +29,7 @@ theorem exists_chart_monomial_isUnitIn_of_not_le (hL : LocalToricStructure k) (h
   obtain ⟨⟨m, hm, hmu, hmc⟩, -⟩ := hL.gen K X π₀ V hGS R hRV ρ₁ hρ₁V hRρ₁
   have hclaim : ∃ ξ₀ ∈ components V (Desingularization.LogRegularModels.pullback X π₀) η, ¬ ρ₁ ≤ ξ₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨mη, hmη, -, hmηc⟩, -⟩ := hL.gen K X π₀ V hGS R hRV η hηV hRη
     have hmηρ : mη ∈ Desingularization.LogRegularModels.monomials (Desingularization.LogRegularModels.pullback X π₀) ρ₁ := monomials_subset_of_le hI hGS hRV hρ₁V hRρ₁ hmη
     obtain ⟨η'', hη''V, hρη'', hη''S, -, hη''c⟩ := hL.face K X π₀ V hGS ρ₁ hρ₁V mη hmηρ

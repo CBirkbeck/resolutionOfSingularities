@@ -70,7 +70,7 @@ theorem exists_isGenericTranslate (hB : BirationalAlgebra.SubalgebraSpectrumProp
   constructor
   · intro h
     by_contra hn
-    push_neg at hn
+    push Not at hn
     apply h
     ext d
     rw [coeff_zero]

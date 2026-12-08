@@ -47,7 +47,7 @@ theorem C_mem_coeffSubring {R : Subalgebra k K} {σ : Type} {c : K} (hc : c ∈ 
 theorem X_mem_coeffSubring (R : Subalgebra k K) {σ : Type} (b : σ) : MvPolynomial.X b ∈ coeffSubring R σ := by
   classical
   intro d
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs
   · exact R.one_mem
   · exact R.zero_mem

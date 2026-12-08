@@ -51,7 +51,7 @@ theorem exists_isHenselianFunctionWithResidue_eval_root [CompleteSpace F] {I : I
     if h : Desingularization.HenselianFunctions.IsAdmissible I π then (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose else 0
   have hsol : ∀ π (h : Desingularization.HenselianFunctions.IsAdmissible I π) y, p.IsHenselSolution π y → sol π = y := fun π h y hy => by
     have e := (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).unique (Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution p π h).exists.choose_spec hy
-    exact (dif_pos h).trans e
+    exact (dite_eq_left h).trans e
   refine ⟨fun π => eval₂ π (sol π) (toFinOneMvPolynomial z), ⟨p, toFinOneMvPolynomial z, ?_, fun π hπ y hy => ?_⟩, fun π hπ t ht1 ht2 => ?_⟩
   · change aeval (fun _ : Fin 1 => y₀) (toFinOneMvPolynomial z) - _ ∈ I
     rw [aeval_toFinOneMvPolynomial, sub_self]; exact I.zero_mem

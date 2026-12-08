@@ -111,7 +111,7 @@ theorem substInl_one {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) :
       Finset.prod_const_one, mul_one]
     split_ifs <;> simp
   · intro n hn
-    rw [MvPowerSeries.coeff_one, if_neg (by rw [sumFinsuppEquivProdFinsupp_symm_eq_zero_iff]; tauto)]; simp
+    rw [MvPowerSeries.coeff_one, ite_eq_right (by rw [sumFinsuppEquivProdFinsupp_symm_eq_zero_iff]; tauto)]; simp
 
 noncomputable def renameInl {ι κ : Type*} {a : ℕ} (e : ι ≃ κ) (G : MvPowerSeries (ι ⊕ Fin a) F₁) :
     MvPowerSeries (κ ⊕ Fin a) F₁ :=
@@ -255,10 +255,10 @@ theorem substInl_X_inl {ι : Type*} [Fintype ι] {a : ℕ} (y : ι → Ω) (i : 
       · simp
     rw [hp]
     by_cases hm : m = 0
-    · rw [if_pos ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mpr ⟨rfl, hm⟩), if_pos hm]; simp
-    · rw [if_neg (fun h => hm ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mp h).2), if_neg hm]; simp
+    · rw [ite_eq_left ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mpr ⟨rfl, hm⟩), ite_eq_left hm]; simp
+    · rw [ite_eq_right (fun h => hm ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mp h).2), ite_eq_right hm]; simp
   · intro n hn
-    rw [MvPowerSeries.coeff_X, if_neg (fun h => hn ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mp h).1)]
+    rw [MvPowerSeries.coeff_X, ite_eq_right (fun h => hn ((sumFinsuppEquivProdFinsupp_symm_eq_single_inl_iff i _ _).mp h).1)]
     simp
 
 noncomputable def extendEmptyInl {a : ℕ} (H : MvPowerSeries (Fin a) F₁) : MvPowerSeries (Fin 0 ⊕ Fin a) F₁ :=

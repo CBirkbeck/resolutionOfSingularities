@@ -129,8 +129,8 @@ theorem toricChartComponents_of_monomial_logRegular (Λ : Type u) [CommRing Λ] 
       (hrad ξ₂ (hspec ξ₂ h₂)) h₁.2.1 h₂.2.1 h₁.2.2 h₂.2.2 heq, fun a ha => ?_⟩
   have hQR : ∀ q ∈ Q, unitMonomial e q ∈ R := fun q hq => Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogRegularToricCharts.BoundaryComponentOrders.unitMonomial_mem_of_mem_spec T hR hq
   obtain ⟨a₁, ha₁, a₂, ha₂, hU, rfl⟩ := convexDualityForFaces r Q {a | IsUnitIn R (unitMonomial e a)} T.toric
-    (by simp only [Set.mem_setOf_eq, unitMonomial_zero]; exact isUnitIn_one R)
-    (fun a ha b hb => by simp only [Set.mem_setOf_eq, unitMonomial_add]; exact isUnitIn_mul_iff (hQR a ha) (hQR b hb)) a
+    (by simp only [Set.mem_ofPred_eq, unitMonomial_zero]; exact isUnitIn_one R)
+    (fun a ha b hb => by simp only [Set.mem_ofPred_eq, unitMonomial_add]; exact isUnitIn_mul_iff (hQR a ha) (hQR b hb)) a
     (fun φ hφ hφU => by
       obtain ⟨ξ, hξ, hord⟩ := h2 φ hφ (fun u hu huU => hφU u hu huU)
       rw [← hord a]; exact ha ξ hξ)

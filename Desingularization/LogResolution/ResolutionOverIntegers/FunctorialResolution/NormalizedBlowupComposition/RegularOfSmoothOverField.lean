@@ -20,13 +20,13 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 theorem isRegularLocalRing_iff_of_flat_of_regular_closedFiber (hRF : RegularIffOfFlatRegularClosedFiber.{u}) [Module.Flat R S] (p : Ideal R) [p.IsPrime] (Q : Ideal S) [Q.IsPrime]
     [Q.LiesOver p] [Algebra (Localization.AtPrime p) (Localization.AtPrime Q)]
-    [Localization.AtPrime.IsLiesOverAlgebra p Q] [IsNoetherianRing (Localization.AtPrime p)]
+    [IsScalarTower R (Localization.AtPrime p) (Localization.AtPrime Q)] [IsNoetherianRing (Localization.AtPrime p)]
     [IsNoetherianRing (Localization.AtPrime Q)]
     (hfib : IsRegularLocalRing (Localization.AtPrime Q ⧸
       (maximalIdeal (Localization.AtPrime p)).map (algebraMap (Localization.AtPrime p) (Localization.AtPrime Q)))) :
     IsRegularLocalRing (Localization.AtPrime p) ↔ IsRegularLocalRing (Localization.AtPrime Q) := by
   have : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime Q)) := by
-    rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq]; infer_instance
+    rw [Localization.AtPrime.algebraMap_eq]; infer_instance
   exact hRF _ _ hfib
 
 end
@@ -62,7 +62,7 @@ theorem regularOfSmoothOverField (hRF : RegularIffOfFlatRegularClosedFiber.{u}) 
   have : Algebra.FormallyUnramified A (Localization.AtPrime Q') := .comp _ T _
   have : Algebra.FormallyUnramified (Localization.AtPrime p) (Localization.AtPrime Q') := .of_restrictScalars A _ _
   have : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime Q')) := by
-    rw [Localization.AtPrime.IsLiesOverAlgebra.algebraMap_eq]; infer_instance
+    rw [Localization.AtPrime.algebraMap_eq]; infer_instance
   have hfield := Algebra.FormallyUnramified.isField_quotient_map_maximalIdeal
     (R := Localization.AtPrime p) (S := Localization.AtPrime Q')
   let _ := hfield.toField

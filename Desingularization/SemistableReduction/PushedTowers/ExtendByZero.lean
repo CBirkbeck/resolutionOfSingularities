@@ -21,7 +21,7 @@ noncomputable def requiredChartElements (Y : PushedValuation X) : Finset Ω :=
     Finset.univ.image (fun l => extendByZero Y (X.C₃.y l)) ∪ {extendByZero Y ((X.ν₃ : K) : Ω) / Y.u}
 
 theorem extendByZero_eq_restrictToBase (Y : PushedValuation X) {z : Ω} (h : z ∈ K) : extendByZero Y z = restrictToBase Y ⟨z, h⟩ := by
-  unfold extendByZero; rw [dif_pos h]
+  unfold extendByZero; rw [dite_eq_left h]
 
 theorem extendByZero_mem_fieldRange (Y : PushedValuation X) (z : Ω) : extendByZero Y z ∈ Y.Q.fieldRange := by
   unfold extendByZero; split_ifs with h
@@ -168,7 +168,7 @@ theorem extension_maps_thirdChart_of_isAdaptedMonomial [CompleteSpace Ω] (Y : P
       have h2 : 1 < X.ρ * Y.ru := Y.ru_gt
       exact lt_of_mul_lt_mul_left (h1.trans_lt h2) (zero_le : (0 : ℝ≥0) ≤ X.ρ)
     show ‖extendByZero Y ν / Y.u‖₊ < 1
-    rw [nnnorm_div, extendByZero_eq_restrictToBase Y hνK, hn', hu]
+    rw [nnNorm_div, extendByZero_eq_restrictToBase Y hνK, hn', hu]
     exact (div_lt_one Y.ru_pos).2 hlt
 
 end LaterGaussExtension

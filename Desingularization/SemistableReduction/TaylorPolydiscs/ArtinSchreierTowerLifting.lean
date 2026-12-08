@@ -34,7 +34,7 @@ lemma mapPoint_artinSchreierSubst_single_add (a : Fin j) {π : Q} (hπ : ‖π�
   funext m
   by_cases h : m = a
   · subst h
-    simp only [if_pos, Pi.single_eq_same]
+    simp only [ite_eq_left, Pi.single_eq_same]
     rw [add_pow_char]
     have := pow_sub_one_mul hp.out.ne_zero π
     linear_combination (-1 : Q) * this

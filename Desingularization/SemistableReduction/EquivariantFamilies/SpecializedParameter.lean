@@ -20,7 +20,7 @@ theorem nnnorm_specializedParam_le_radius (hB : LargeField k Ω) (Z : LaterGauss
   have h1 : ‖specializedParam Z j c Q i‖ ≤ 1 / Y.ru := by
     rw [← norm_parameter]; exact norm_specializedParam_le hB.triv Z hj c Q h0 hb i
   have h3 : (1 : ℝ) / Y.ru ≤ X.ρ := by rw [div_le_iff₀ hru]; linarith
-  have : (‖specializedParam Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnnorm]; exact h1.trans h3
+  have : (‖specializedParam Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnNorm]; exact h1.trans h3
   exact_mod_cast this
 
 theorem isPointOverComp_actParameter_specializedParam [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianValuesMemHenselization k Ω) (hB : LargeField k Ω) (Z : LaterGaussExtension Y)

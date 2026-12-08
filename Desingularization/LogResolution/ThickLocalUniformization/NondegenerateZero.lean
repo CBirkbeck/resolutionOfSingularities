@@ -133,8 +133,8 @@ theorem jacobian_mulVec (S : PowerSeriesSystem κ L) (y u : Fin S.m → Ω) (j :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (S.arg l i)]
-  · rw [if_pos rfl]; rfl
-  · intro b _ hb; rw [if_neg (Ne.symm hb), zero_mul]
+  · rw [ite_eq_left rfl]; rfl
+  · intro b _ hb; rw [ite_eq_right (Ne.symm hb), zero_mul]
   · simp
 
 theorem isSimpleZero_iff_isNondegenerateZero (S : PowerSeriesSystem κ L) (y : Fin S.m → Ω) :

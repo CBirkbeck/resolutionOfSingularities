@@ -20,7 +20,7 @@ theorem removeComponents_subset {m : ℕ} (D : Fin m → Set (Subalgebra k K)) (
   unfold removeComponents
   split_ifs
   · exact subset_rfl
-  · exact Set.diff_subset
+  · exact Set.sdiff_subset
 
 theorem iUnion_removeComponents {m : ℕ} (D : Fin m → Set (Subalgebra k K)) (S : Finset (Fin m)) :
     (⋃ k, removeComponents D S k) = ⋃ k, D k := by
@@ -34,7 +34,7 @@ theorem iUnion_removeComponents {m : ℕ} (D : Fin m → Set (Subalgebra k K)) (
       · obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hO'
         obtain ⟨hiS, hOi⟩ := Set.mem_iUnion.1 hi
         exact Set.mem_iUnion.2 ⟨i, by simp [removeComponents, hiS, hOi]⟩
-      · exact Set.mem_iUnion.2 ⟨k, by simp only [removeComponents, hkS, if_false]; exact ⟨hk, hO'⟩⟩
+      · exact Set.mem_iUnion.2 ⟨k, by simp only [removeComponents, hkS, ite_false]; exact ⟨hk, hO'⟩⟩
 
 theorem boundaryIdealWithDivisors_removeComponents {m : ℕ} (π : IdealSheaf k K) (D : Fin m → Set (Subalgebra k K)) (S : Finset (Fin m)) :
     Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π (removeComponents D S) = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors π D := by
@@ -59,7 +59,7 @@ theorem isSncWithDivisors_removeComponents {m : ℕ} {π : IdealSheaf k K} {D : 
 theorem disjoint_removeComponents {m : ℕ} (D : Fin m → Set (Subalgebra k K)) (S : Finset (Fin m)) :
     ∀ i ∈ S, ∀ k, k ∉ S → Disjoint (removeComponents D S i) (removeComponents D S k) := by
   intro i hi k hk
-  simp only [removeComponents, hi, hk, if_true, if_false]
+  simp only [removeComponents, hi, hk, ite_true, ite_false]
   rw [Set.disjoint_left]
   intro O hO hO'
   exact hO'.2 (Set.mem_iUnion.2 ⟨i, Set.mem_iUnion.2 ⟨hi, hO⟩⟩)

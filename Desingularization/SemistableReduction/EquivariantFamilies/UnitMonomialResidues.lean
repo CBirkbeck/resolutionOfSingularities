@@ -105,7 +105,7 @@ theorem unitMonomialExponent_inr_injective (hVx : Desingularization.Multiplicati
     rw [hm, norm_mul, norm_inv, h1]
     exact mul_inv_cancel₀ (norm_ne_zero_iff.2 (laurentMonomial_ne_zero hx _))
   have hw : ∏ i, normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (x i) ^ a i = 1 := by
-    have : normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact hn)
+    have : normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact hn)
     rw [← this, laurentMonomial, map_prod]
     exact Finset.prod_congr rfl fun i _ => (map_zpow₀ _ _ _).symm
   have ha0 := hVx.2 a hw
@@ -159,9 +159,9 @@ theorem algebraicIndependentResidues_append_unitMonomial (htriv : ∀ c : k, ‖
   have hres : ‖aeval C₀.W (Q.coeff m₀)‖ = 1 := by
     have := C₀.resIndep (Q.coeff m₀) (MvPolynomial.mem_support_iff.1 hm₀)
     have := congrArg (fun z : ℝ≥0 => (z : ℝ)) this
-    simpa only [normValuation_apply, coe_nnnorm, NNReal.coe_one] using this
+    simpa only [normValuation_apply, coe_nnNorm, NNReal.coe_one] using this
   rw [norm_mul, hres, one_mul, UnitMonomialExponent.prod_unitMonomial_pow_eq_laurentMonomial D hu, UnitMonomialExponent.norm_laurentMonomial_unitMonomialExponent D hu] at hL
   have h1 : ‖aeval (Fin.append C₀.W D.unitMonomial) P‖ = 1 := le_antisymm hup hL
-  exact NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact h1)
+  exact NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact h1)
 
 end Desingularization.SemistableReduction.EquivariantActions.CoordinateSubstitution

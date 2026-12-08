@@ -194,7 +194,7 @@ theorem simpleRootsNearRange_of_series (B : Subfield Q) (N : Set Q) (ζ : MvPowe
     simp only [PolB, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
       Polynomial.coeff_zero] at hc
     rw [Finset.sum_eq_single e] at hc
-    · simp only [if_true, mul_one] at hc
+    · simp only [ite_true, mul_one] at hc
       have hc' := congrArg Subtype.val hc
       simp only [hcoe, map_one, residue_one, ZeroMemClass.coe_zero] at hc'
       exact one_ne_zero hc'

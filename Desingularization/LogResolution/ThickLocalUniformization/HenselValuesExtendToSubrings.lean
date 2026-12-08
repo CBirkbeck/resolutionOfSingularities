@@ -48,7 +48,7 @@ theorem exists_isPresentedFunctionWithResidue_comap {f : (A →+* F) → F} {a :
     eval₂ ρ (Sum.elim (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose (P'.seriesValue ρ (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose)) z' else 0
   have key : ∀ ρ, IsAdmissible (I.comap ev) ρ → ∀ y, P'.IsSolutionAt ρ y → f' ρ = eval₂ ρ (Sum.elim y (P'.seriesValue ρ y)) z' := by
     intro ρ h y hy
-    simp only [f', dif_pos h]
+    simp only [f', dite_eq_left h]
     rw [(UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).unique (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P' ρ h).exists.choose_spec hy]
   refine ⟨f', ⟨P', z', ?_, key⟩, fun π hπ => ?_⟩
   · show aeval (Sum.elim y' fun l => algebraMap κ B (P.φ l 0)) z' - b ∈ I.comap ev

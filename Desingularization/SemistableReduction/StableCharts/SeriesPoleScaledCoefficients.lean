@@ -33,9 +33,9 @@ theorem coeff_sum_C_mul_X_pow_single {R : Type*} [CommRing R] {N : ℕ} (j : Fin
   classical
   rw [MvPolynomial.coeff_sum]
   rw [Finset.sum_eq_single e0]
-  · rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, if_pos rfl, mul_one]
+  · rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, ite_eq_left rfl, mul_one]
   · intro e _ hne
-    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, if_neg, mul_zero]
+    rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_pow, ite_eq_right, mul_zero]
     intro h
     exact hne (Finsupp.single_injective j h)
   · intro h; exact absurd (Finset.mem_range.2 he) h

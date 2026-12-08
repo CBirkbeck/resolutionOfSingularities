@@ -66,7 +66,7 @@ theorem localizedPolyQuotient_algHom_ext {C : Type*} [CommRing C] [Algebra E C] 
       φ₂.comp (IsScalarTower.toAlgHom E (PolyQuotient g) (LocalizedPolyQuotient g)) := by
     apply Ideal.Quotient.algHom_ext
     exact h1
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply IsLocalization.ringHom_ext (Submonoid.powers
     (Ideal.Quotient.mk (Ideal.span (Set.range g)) (jacobianDet g)))
   exact congrArg AlgHom.toRingHom h2

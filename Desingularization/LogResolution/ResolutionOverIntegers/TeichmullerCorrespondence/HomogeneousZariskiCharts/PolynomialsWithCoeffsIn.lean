@@ -24,7 +24,7 @@ theorem isPolynomialWithCoeffsIn_algebraMap {I : Set K} (z : Fin r → K') (hI0 
   ⟨C x, fun m => by rw [coeff_C]; split_ifs <;> assumption, by rw [aeval_C]⟩
 
 theorem isPolynomialWithCoeffsIn_coord (A : Subalgebra Λ K) (z : Fin r → K') (i : Fin r) : IsPolynomialWithCoeffsIn (A : Set K) z (z i) :=
-  ⟨X i, fun m => by rw [coeff_X']; split_ifs; exacts [A.one_mem, A.zero_mem], by rw [aeval_X]⟩
+  ⟨X i, fun m => by rw [coeff_X]; split_ifs; exacts [A.one_mem, A.zero_mem], by rw [aeval_X]⟩
 
 theorem isPolynomialWithCoeffsIn_add {I : Set K} {z : Fin r → K'} (hI : ∀ x ∈ I, ∀ y ∈ I, x + y ∈ I) {y₁ y₂ : K'}
     (h₁ : IsPolynomialWithCoeffsIn I z y₁) (h₂ : IsPolynomialWithCoeffsIn I z y₂) : IsPolynomialWithCoeffsIn I z (y₁ + y₂) := by

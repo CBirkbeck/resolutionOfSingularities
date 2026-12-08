@@ -15,13 +15,13 @@ theorem coeff_rename (e : σ → σ') (F : MvPowerSeries σ K) (d : σ' →₀ �
 
 theorem coeff_rename_mapDomain {e : σ → σ'} (he : Function.Injective e) (F : MvPowerSeries σ K) (d : σ →₀ ℕ) :
     coeff (Finsupp.mapDomain e d) (rename e F) = coeff d F := by
-  rw [coeff_rename, dif_pos ⟨d, rfl⟩]
+  rw [coeff_rename, dite_eq_left ⟨d, rfl⟩]
   exact congrArg (fun d' => coeff d' F)
     (Finsupp.mapDomain_injective he (Exists.choose_spec (⟨d, rfl⟩ : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = Finsupp.mapDomain e d)))
 
 theorem coeff_rename_of_not_exists_mapDomain_eq {e : σ → σ'} (F : MvPowerSeries σ K) {d : σ' →₀ ℕ}
     (h : ¬ ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = d) : coeff d (rename e F) = 0 := by
-  rw [coeff_rename, dif_neg h]
+  rw [coeff_rename, dite_eq_right h]
 
 theorem rename_eq_rename_embedding {e : σ → σ'} (he : Function.Injective e) (F : MvPowerSeries σ K) :
     rename e F = MvPowerSeries.rename (⟨e, he⟩ : σ ↪ σ') F := by

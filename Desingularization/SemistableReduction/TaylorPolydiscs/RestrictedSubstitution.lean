@@ -130,7 +130,7 @@ lemma norm_coeff_le_supNorm_subst (h : IsIntegralVanishingAtZero hv) (hc : Reduc
   set T := hfin.toFinset
   have hIT : I ∈ T := hfin.mem_toFinset.2 (by show ε / 2 ≤ ‖coeff I f‖; linarith)
   set G := truncOn T f
-  have hGI : G.coeff I = coeff I f := by rw [coeff_truncOn, if_pos hIT]
+  have hGI : G.coeff I = coeff I f := by rw [coeff_truncOn, ite_eq_left hIT]
   have hrest : ∀ J, ‖coeff J (f - (G : MvPowerSeries (Fin m) P))‖ ≤ ε / 2 := by
     intro J
     rw [map_sub, MvPolynomial.coeff_coe, coeff_truncOn]

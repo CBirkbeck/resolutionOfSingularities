@@ -30,7 +30,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
   rw [hm.2 i, hW]
   unfold StrictLogChart.logFactor
-  rw [if_pos hi, he]
+  rw [ite_eq_left hi, he]
   ring
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveIndependentOfLiftAndModulus.untiltNorm_logFactor (V : PerfectCompleteValuation p O) (CB : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p nB SB) (j : SB →+* WittVector p O)
@@ -68,7 +68,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have h1 := untiltNorm_logFactor V CB j τ hj _ hF i
   have h2 := untiltNorm_logFactor V CB j₂ τ₂ hj₂ _ hF i
   obtain ⟨-, -, -, -, -, -, hcong, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V _ hF
-  rw [if_pos hi] at h1 h2
+  rw [ite_eq_left hi] at h1 h2
   rw [← h1, ← h2]
   exact hcong _ _ (hjj _)
 

@@ -110,7 +110,7 @@ lemma evalFrame_restrictYZero_relCoeffAddRow_last {m M1 : ℕ} (M : Matrix (Fin 
     simp only [Finset.sum_mul]
     rw [Finset.sum_comm]
     simp only [mul_assoc, ← Finset.mul_sum, ← Matrix.mul_apply, hM, Matrix.one_apply, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have hP : ∀ l', ∑ l, ι (∑ k, β k * M k l) * ι (M⁻¹ l l') = ι (β l') := by
     intro l'; rw [← hE l', map_sum]; simp only [map_mul]
   change evalFrame ι x (restrictYZero ((X (Sum.inr (Fin.last M1)) : MvPowerSeries (Fin m ⊕ Fin (M1 + 1)) E) +

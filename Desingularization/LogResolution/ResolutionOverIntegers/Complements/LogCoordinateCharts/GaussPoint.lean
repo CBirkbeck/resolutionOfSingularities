@@ -78,7 +78,7 @@ variable (w T hT hρ)
 noncomputable def gaussPoint : LocalSeminorm k K' where
   R := gaussPointRing w T hT hρ
   v := gaussSeminorm w T hT hρ
-  junk x hx := by unfold gaussSeminorm; rw [dif_neg hx]
+  junk x hx := by unfold gaussSeminorm; rw [dite_eq_right hx]
   nonneg := gaussSeminorm_nonneg
   one := gaussSeminorm_one
   mul x hx y hy := gaussSeminorm_mul hx hy
@@ -127,7 +127,7 @@ theorem gaussPoint_restrictsTo : (gaussPoint w T hT hρ).RestrictsTo w := by
     · rw [w.junk f hf]
       show 0 = gaussSeminorm w T hT hρ (algebraMap K K' f)
       unfold gaussSeminorm
-      rw [dif_neg (fun h => hf ((algebraMap_mem_gaussPointRing_iff (hT := hT) (hρ := hρ) f).1 h))]
+      rw [dite_eq_right (fun h => hf ((algebraMap_mem_gaussPointRing_iff (hT := hT) (hρ := hρ) f).1 h))]
 
 theorem gaussPoint_apply_T : (gaussPoint w T hT hρ).v T = ρ := by
   show gaussSeminorm w T hT hρ T = ρ

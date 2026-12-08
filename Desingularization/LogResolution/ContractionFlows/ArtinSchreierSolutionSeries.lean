@@ -44,15 +44,15 @@ theorem coeff_pow_char (n : ℕ) : ∀ f : PowerSeries P,
   rw [h2, map_add, coeff_mul_X_pow', coeff_C]
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [hp.out.ne_zero]
-  · rw [if_neg hn.ne', add_zero]
+  · rw [ite_eq_right hn.ne', add_zero]
     by_cases hpn : p ≤ n
-    · rw [if_pos hpn, ih (n - p) (by omega) f₁]
+    · rw [ite_eq_left hpn, ih (n - p) (by omega) f₁]
       have hd : p ∣ n - p ↔ p ∣ n := by
         constructor
         · intro h; have := Nat.dvd_add h (dvd_refl p); rwa [Nat.sub_add_cancel hpn] at this
         · intro h; exact Nat.dvd_sub h (dvd_refl p)
       by_cases h : p ∣ n
-      · rw [if_pos (hd.2 h), if_pos h]
+      · rw [ite_eq_left (hd.2 h), ite_eq_left h]
         obtain ⟨q, rfl⟩ := h
         have hq : 1 ≤ q := by
           rcases Nat.eq_zero_or_pos q with rfl | hq
@@ -63,10 +63,10 @@ theorem coeff_pow_char (n : ℕ) : ∀ f : PowerSeries P,
           exact Nat.mul_div_cancel_left _ (by omega)
         rw [e1, Nat.mul_div_cancel_left _ (by omega)]
         simp only [f₁, coeff_mk, Nat.sub_add_cancel hq]
-      · rw [if_neg (fun h' => h (hd.1 h')), if_neg h]
-    · rw [if_neg hpn]
+      · rw [ite_eq_right (fun h' => h (hd.1 h')), ite_eq_right h]
+    · rw [ite_eq_right hpn]
       have : ¬ p ∣ n := fun h => hpn (Nat.le_of_dvd hn h)
-      rw [if_neg this]
+      rw [ite_eq_right this]
 
 noncomputable def artinSchreierSolutionCoeff (K : ℕ → P) (z0 : P) : ℕ → P
   | 0 => z0

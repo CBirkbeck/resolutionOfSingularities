@@ -45,7 +45,7 @@ theorem exists_isAdditiveRelation_map_shear_degree_lt {n : ℕ} (A : AddSubgroup
       rw [degree_neg, degree_eq_natDegree hi, degree_eq_natDegree hQ0, hd1, hQdeg]
     have hlc : (χ i).leadingCoeff = (-Q).leadingCoeff := by
       rw [leadingCoeff_neg, hQlc, neg_neg]
-    have h3 := degree_sub_lt hdeg hi hlc
+    have h3 := degree_sub_lt_left hdeg hi hlc
     rw [sub_neg_eq_add] at h3
     by_cases h0 : χ i + Q = 0
     · rw [h0, natDegree_zero, hd1]; exact pow_pos hp.pos d1
@@ -58,7 +58,7 @@ theorem exists_isAdditiveRelation_map_shear_degree_lt {n : ℕ} (A : AddSubgroup
     · simpa using hχ.1 k
   · intro h
     have := congrFun h j
-    simp only [χ', if_neg hij.symm, add_zero, Pi.zero_apply] at this
+    simp only [χ', ite_eq_right hij.symm, add_zero, Pi.zero_apply] at this
     exact hj this
   · intro x' hx'
     obtain ⟨x, hx, rfl⟩ := AddSubgroup.mem_map.mp hx'
@@ -76,7 +76,7 @@ theorem exists_isAdditiveRelation_map_shear_degree_lt {n : ℕ} (A : AddSubgroup
       by_cases hk : k = j
       · subst hk; simp [(hχ.1 k).eval_sub]
       · simp [hk]
-    simp only [hQx, hχx, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [hQx, hχx, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       hχ.2.2 x hx]
     ring
   · apply Finset.sum_lt_sum
@@ -85,6 +85,6 @@ theorem exists_isAdditiveRelation_map_shear_degree_lt {n : ℕ} (A : AddSubgroup
       split_ifs with hk
       · subst hk; exact hlt.le
       · simp
-    · exact ⟨i, Finset.mem_univ _, by simp only [χ', if_true]; exact hlt⟩
+    · exact ⟨i, Finset.mem_univ _, by simp only [χ', ite_true]; exact hlt⟩
 
 end Desingularization.NonarchimedeanAnalysis.AdditiveCurves

@@ -106,7 +106,7 @@ theorem thirdExtensionMap_evalPoint_eq_of_inverseLaw (hInv : Desingularization.S
     rw [ez, e4, e3]
     rw [show π₀ (C b') = P (b' : K) from eval₂Hom_C _ _ _]
     show ((if false = true then X.Θ else X.Θi).act P' s₀) (b : K) = P (b' : K)
-    rw [if_neg Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
+    rw [ite_eq_right Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
   have key := ExistsChartTowerInvertingActions.isHenselianFunction_eq_of_eq_at_injective v (chartSubring X.C₄) (chartSubring_le_integer X.C₄) hn4 ⟨_, hG⟩ ⟨_, hF⟩ π₀ hadm0 hinj h0
   let π' := Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i
   have hadm : Desingularization.HenselianFunctions.IsAdmissible I π' := by

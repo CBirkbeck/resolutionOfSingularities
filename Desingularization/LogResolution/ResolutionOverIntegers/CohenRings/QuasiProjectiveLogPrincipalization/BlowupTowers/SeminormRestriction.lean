@@ -83,8 +83,8 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.restrict_seminorm (X : UntiltPoint Vp Λ K₂ t) (f : K) : (restrict (K := K) X).seminorm f = X.seminorm (algebraMap K K₂ f) := by
   unfold UntiltPoint.seminorm
   by_cases h : f ∈ (restrict (K := K) X).R
-  · rw [dif_pos h, dif_pos (show algebraMap K K₂ f ∈ X.R from h)]; rfl
-  · rw [dif_neg h, dif_neg (show algebraMap K K₂ f ∉ X.R from h)]
+  · rw [dite_eq_left h, dite_eq_left (show algebraMap K K₂ f ∈ X.R from h)]; rfl
+  · rw [dite_eq_right h, dite_eq_right (show algebraMap K K₂ f ∉ X.R from h)]
 
 lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialNormOnUnitBall.isCenter_restrict_comapBase {X : UntiltPoint Vp Λ K₂ t} {R' : Subalgebra Λ K₂} (hc : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter X R') :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter (restrict (K := K) X) (comapBase (K := K) R') := by

@@ -225,9 +225,9 @@ theorem artinSchreierSplitsOn_imp_of_isIsometric {p : ℕ} [Fact p.Prime] [CharP
     fun m => ⟨(coeffsNormLeOne_mvTaylorSubValue_and_norm_evalAt_le hx (hd m).1).1, (coeffsNormLeOne_mvTaylorSubValue_and_norm_evalAt_le hx (hd m).1).2.1⟩
   set ξ : Fin j → PowerSeries P := fun m => if m = a then η else
     (subst (fun l => taylorSubValue T₀ (u l)) (mvTaylorSubValue x (d m)) : PowerSeries P) with hξdef
-  have hξa : ξ a = η := if_pos rfl
+  have hξa : ξ a = η := ite_eq_left rfl
   have hξo : ∀ m, m ≠ a → ξ m = (subst (fun l => taylorSubValue T₀ (u l)) (mvTaylorSubValue x (d m)) : PowerSeries P) :=
-    fun m h => if_neg h
+    fun m h => ite_eq_right h
   have hξ0 : ∀ m, PowerSeries.constantCoeff (ξ m) = 0 := fun m => by
     by_cases h : m = a
     · rw [h, hξa]; exact hη0
@@ -261,7 +261,7 @@ theorem artinSchreierSplitsOn_imp_of_isIsometric {p : ℕ} [Fact p.Prime] [CharP
       PowerSeries.C (π ^ (p - 1)) * PowerSeries.map (g.symm : P →+* P) (subst w0 (F a) : PowerSeries P) =
       taylorSubValue T₀' (subst u (d a) : PowerSeries P) := by
     have L1 := (subst_mvTaylorSubValue_eq_iff_artinSchreierSubst hπ1 hv hd hvd hdv hz' hξ'0 (fun m => (hru' m).2)).1 hL' a
-    rw [funext hzx', subst_artinSchreierSubst hξ'0, if_pos rfl] at L1
+    rw [funext hzx', subst_artinSchreierSubst hξ'0, ite_eq_left rfl] at L1
     exact L1.trans RC'.1.symm
   have hs0 : 0 < max sη r := lt_max_of_lt_right hr0
   have hs1 : max sη r < 1 := max_lt hsη1 hr1

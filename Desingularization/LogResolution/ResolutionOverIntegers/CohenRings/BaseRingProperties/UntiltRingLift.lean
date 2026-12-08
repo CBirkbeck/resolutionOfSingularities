@@ -80,7 +80,7 @@ theorem untiltSide_isCenter_and_eq_of_isExtension (po : (untiltSide hB bx h).Has
   obtain ⟨ηP, hηP⟩ := exists_ringHom_lift_of_injective (P.η.comp (Subalgebra.inclusion hu.1).toRingHom) (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ))
     (IsFractionRing.injective _ _) fun x => (h7 _).1 (by
       have := (hu.2 x x.2).1
-      rw [UntiltPoint.seminorm, dif_pos (hu.1 x.2)] at this
+      rw [UntiltPoint.seminorm, dite_eq_left (hu.1 x.2)] at this
       exact_mod_cast this)
   refine ⟨hu, fun x hx => ?_⟩
   rw [po.extUniq j R η _ hP.2.1 hc hη (untiltSide_isExtension_of_eval hB bx h hP fun x _ => hηP x)]
@@ -139,7 +139,7 @@ theorem tiltSide_le_support_and_eq_of_isExtension (po : (tiltSide hB bx h).HasCe
   obtain ⟨θ, hθ⟩ := exists_ringHom_lift_of_injective (P.η.comp (Subalgebra.inclusion hle).toRingHom) (algebraMap O (FractionRing O))
     (IsFractionRing.injective _ _) fun x => (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltIntegrality.exists_eq_algebraMap_of_fractionNorm_le_one V _ (by
       have := (c.2 x x.2).1
-      rw [hw.2, TiltPoint.seminorm, dif_pos (hle x.2)] at this
+      rw [hw.2, TiltPoint.seminorm, dite_eq_left (hle x.2)] at this
       exact_mod_cast this)).imp fun _ e => e.symm
   let E := RingEquiv.ofBijective _ (untiltRingLiftOfEqP_bijective (V := V) (map_definingEquation_tiltChart D.C j))
   refine ⟨hle, fun x hx => ?_⟩
@@ -155,7 +155,7 @@ theorem sameUnitDisk_iff_tiltSide_ball (po : (tiltSide hB bx h).HasCenters V) {P
     InTiltUnitBall (V := V) (pullback Fb.X Fb.π) (normalizedBlowup (spec D.Rb) fun R' => spanIn R' (Tb : Set Kb)) P Q ↔ (tiltSide hB bx h).InUnitBall V R j j₂ := by
   have eπ := pullback_eq_boundaryIdeal_of_mem_blowupModel (tiltSide hB bx h) Fb h.subb h.pib po hc.1
   have val : ∀ {P : TiltPoint V κ Kb} {x : Kb} (hx : x ∈ P.R) {a : O}, P.η ⟨x, hx⟩ = algebraMap O _ a → P.seminorm x = V.v a :=
-    fun {P x} hx a e => by rw [TiltPoint.seminorm, dif_pos hx, e, NormFunctionTransfer.fractionNorm_algebraMap]
+    fun {P x} hx a e => by rw [TiltPoint.seminorm, dite_eq_left hx, e, NormFunctionTransfer.fractionNorm_algebraMap]
   have tm : ∀ {ξ : WittVector p O} (e : ξ = p) (x : UntiltRing V ξ) (c : O),
       untiltRingNorm V ξ (x - Ideal.Quotient.mk _ (WittVector.teichmuller p c)) = V.v (untiltRingLiftOfEqP V e x - c) := fun e x c => by
     rw [untiltRingNorm_eq_valuation_untiltRingLiftOfEqP e, map_sub, show untiltRingLiftOfEqP V e (Ideal.Quotient.mk _ (WittVector.teichmuller p c)) = c from

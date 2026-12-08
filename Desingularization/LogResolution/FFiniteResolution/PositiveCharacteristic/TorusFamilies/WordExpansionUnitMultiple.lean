@@ -49,7 +49,7 @@ theorem inv_mul_coeff_wordExpansion_mem_nonUnitsIn (hb : BirationalSubalgebras.S
     rw [mul_comm]
     exact mul_mem_nonUnitsIn hb hzl hc ⟨hTz, hT⟩
   · have hpT : p.T = T := hp.1.choose_spec.2.1
-    rw [mul_one, hnT, ← hpT, p.apply_radius, coeff_C, if_neg hd₂, hWe, map_zero, map_zero, mul_zero]
+    rw [mul_one, hnT, ← hpT, p.apply_radius, coeff_C, ite_eq_right hd₂, hWe, map_zero, map_zero, mul_zero]
     exact ⟨z.zero_mem, fun h => h.2.1 rfl⟩
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.CongruenceModNonUnits

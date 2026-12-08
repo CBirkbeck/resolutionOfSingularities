@@ -37,7 +37,7 @@ theorem isRegularStalkPullbackIff_of_stalkMap (hF : StalkMapHasRegularLocalFiber
   have hfl : φ.Flat := Flat.stalkMap g x
   have hQ := hF A B hreg S' b x (maximalIdeal ((pullback b (specMap A B)).presheaf.stalk x))
   have hcm : (maximalIdeal ((pullback b (specMap A B)).presheaf.stalk x)).comap φ = maximalIdeal _ :=
-    ((local_hom_TFAE φ).out 1 5).mp (inferInstance : IsLocalHom φ)
+    ((local_hom_tfae φ).out 1 5).mp (inferInstance : IsLocalHom φ)
   rw [hcm] at hQ
   let e := IsLocalization.atUnits ((pullback b (specMap A B)).presheaf.stalk x)
     (maximalIdeal ((pullback b (specMap A B)).presheaf.stalk x)).primeCompl

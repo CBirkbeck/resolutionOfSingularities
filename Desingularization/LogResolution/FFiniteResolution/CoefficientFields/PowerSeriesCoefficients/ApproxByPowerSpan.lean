@@ -42,8 +42,8 @@ lemma inSpan_succ_of_inSpan {n : ℕ} {y : Ω} (hy : InSpan F e n y) : InSpan F 
   obtain ⟨a, ha, rfl⟩ := hy
   refine ⟨fun i => if i < n then a i else 0, fun i => by dsimp only; split_ifs; exacts [ha i, F.zero_mem], ?_⟩
   rw [Finset.sum_range_succ]
-  simp only [lt_irrefl, if_false, zero_mul, add_zero]
-  exact Finset.sum_congr rfl (fun i hi => by rw [if_pos (Finset.mem_range.1 hi)])
+  simp only [lt_irrefl, ite_false, zero_mul, add_zero]
+  exact Finset.sum_congr rfl (fun i hi => by rw [ite_eq_left (Finset.mem_range.1 hi)])
 
 lemma inSpan_basis_of_lt {n i : ℕ} (hi : i < n) : InSpan F e n (e i) := by
   classical

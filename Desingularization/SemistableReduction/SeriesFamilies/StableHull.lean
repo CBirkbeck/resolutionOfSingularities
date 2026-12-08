@@ -121,7 +121,7 @@ theorem isIdealSheaf_stableHull (hB : SubalgebraSpectrumProperties k) (hV : Norm
       intro x hx
       exact spanIn_subset_of_le hle subset_spanIn (hTspan ▸ subset_spanIn hx)
   · by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have h0 : coeff 0 (W.τ f₀) ∈ Desingularization.LogRegularModels.spanIn A' T := by rw [hTspan]; exact subset_spanIn (coeff_mem_coeffSet hf₀ 0)
     rw [MvPowerSeries.coeff_zero_eq_constantCoeff_apply, isDeformation_composeList hA] at h0
     have hbot : Submodule.span A' T = ⊥ := Submodule.span_eq_bot.2 hcon

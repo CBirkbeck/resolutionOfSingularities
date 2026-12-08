@@ -15,12 +15,12 @@ noncomputable def substOfEmbedding (t : τ) : MvPowerSeries σ R :=
 
 lemma substOfEmbedding_apply (s : σ) : substOfEmbedding (R := R) e (e s) = X s := by
   have h : ∃ s', e s' = e s := ⟨s, rfl⟩
-  rw [substOfEmbedding, dif_pos h]
+  rw [substOfEmbedding, dite_eq_left h]
   congr 1
   exact e.injective (Classical.choose_spec h)
 
 lemma substOfEmbedding_of_not_mem_range (t : τ) (h : t ∉ Set.range e) : substOfEmbedding (R := R) e t = 0 := by
-  rw [substOfEmbedding, dif_neg]
+  rw [substOfEmbedding, dite_eq_right]
   rintro ⟨s, rfl⟩
   exact h ⟨s, rfl⟩
 
@@ -57,7 +57,7 @@ theorem killCompl_eq_subst_substOfEmbedding [Finite τ] (f : MvPowerSeries τ R)
   · intro d hd
     by_cases hr : d ∈ Set.range (Finsupp.embDomain e)
     · obtain ⟨d', rfl⟩ := hr
-      rw [prod_substOfEmbedding_embDomain, coeff_monomial, if_neg, smul_zero]
+      rw [prod_substOfEmbedding_embDomain, coeff_monomial, ite_eq_right, smul_zero]
       rintro rfl
       exact hd rfl
     · rw [prod_substOfEmbedding_of_not_mem_range e d hr, map_zero, smul_zero]

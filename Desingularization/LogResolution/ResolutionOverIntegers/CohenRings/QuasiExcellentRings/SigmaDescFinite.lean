@@ -13,7 +13,7 @@ theorem of_isAffine {ι : Type u} [Finite ι] {Y : Scheme.{u}} [IsAffine Y] {X :
   have key : Sigma.desc ν = Limits.Sigma.map (fun i => (X i).isoSpec.hom) ≫ sigmaSpec R ≫
       Spec.map (CommRingCat.ofHom φ) ≫ Y.isoSpec.inv := by
     refine Sigma.hom_ext _ _ fun i => ?_
-    rw [Sigma.ι_desc, Sigma.ι_map_assoc, ι_sigmaSpec_assoc, ← Spec.map_comp_assoc]
+    rw [Sigma.ι_comp_desc, Sigma.ι_map_assoc, ι_sigmaSpec_assoc, ← Spec.map_comp_assoc]
     have hev : CommRingCat.ofHom φ ≫ CommRingCat.ofHom (Pi.evalRingHom (fun i => R i) i) =
         (ν i).appTop := by
       ext x; rfl
@@ -64,11 +64,11 @@ theorem isFinite_sigmaDesc_restrict {ι : Type u} [Finite ι] {Y : Scheme.{u}} {
     have h := hc.comp_coconePointUniqueUpToIso_hom (coproductIsCoproduct _) ⟨i⟩
     simp only [Cofan.mk_pt, Cofan.mk_ι_app] at h
     simp only [Cofan.mk_pt, e]
-    rw [cofan_mk_inj, reassoc_of% h, Sigma.ι_desc]
+    rw [cofan_mk_inj, reassoc_of% h, Sigma.ι_comp_desc]
   have hi : ∀ i, IsFinite ((Sigma.ι X i ∣_ ((Sigma.desc ν) ⁻¹ᵁ U)) ≫ Sigma.desc ν ∣_ U) := by
     intro i
     rw [← morphismRestrict_comp]
-    have : IsFinite (Sigma.ι X i ≫ Sigma.desc ν) := by rw [Sigma.ι_desc]; exact hν i
+    have : IsFinite (Sigma.ι X i ≫ Sigma.desc ν) := by rw [Sigma.ι_comp_desc]; exact hν i
     exact IsZariskiLocalAtTarget.restrict (P := @IsFinite) this U
   have : IsFinite (Sigma.desc fun i => (Sigma.ι X i ∣_ ((Sigma.desc ν) ⁻¹ᵁ U)) ≫ Sigma.desc ν ∣_ U) :=
     of_isAffine _ hi

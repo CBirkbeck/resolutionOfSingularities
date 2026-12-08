@@ -11,13 +11,13 @@ def extendFiberPoint (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n 
 
 lemma extendFiberPoint_castLE (hj : j ≤ n) (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (m : Fin j) : extendFiberPoint v (Fin.castLE hj m) = 0 := by
   simp only [extendFiberPoint, Fin.castLE, Fin.val_mk]
-  rw [dif_neg (not_le.2 m.2)]
+  rw [dite_eq_right (not_le.2 m.2)]
 
 lemma evalTsum_extendFiberPoint (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : Desingularization.NonarchimedeanAnalysis.evalTsum (extendFiberPoint v) f = Desingularization.NonarchimedeanAnalysis.evalTsum v (restrictToFrameVariables (j := j) f) := by
   have h1 : extendFiberPoint v ∘ Subtype.val = v := funext fun i => by simp [extendFiberPoint, i.2]
   rw [Desingularization.PolydiscAutomorphisms.SeriesInTwoVariableSets.evalTsum_eq_evalTsum_comp_of_injective Subtype.val_injective _ (fun i hi => ?_) f, h1]
   · rfl
-  · unfold extendFiberPoint; rw [dif_neg]; intro h; exact hi ⟨⟨i, h⟩, rfl⟩
+  · unfold extendFiberPoint; rw [dite_eq_right]; intro h; exact hi ⟨⟨i, h⟩, rfl⟩
 
 lemma norm_extendFiberPoint_lt_one {v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → P} (hv : ∀ i, ‖v i‖ < 1) (i : Fin n) : ‖extendFiberPoint v i‖ < 1 := by
   unfold extendFiberPoint; split_ifs

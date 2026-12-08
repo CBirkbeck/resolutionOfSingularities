@@ -34,9 +34,9 @@ theorem exists_artinSchreierTower_levelCoords_eq (hj : 0 < j) (π₀ : P) (hπ�
       fun i => by split_ifs; exacts [hv, T.aut i],
       fun i => by split_ifs; exacts [⟨hπ, hπ1⟩, T.π_lt i]⟩
     have hag : ∀ l ≤ r, T'.levelCoords p l = T.levelCoords p l := levelCoords_congr T' T r
-      (fun i hi => by simp only [T', if_neg (show i ≠ r + 1 by omega)])
-      (fun i hi => by simp only [T', if_neg (show i ≠ r by omega)])
-      (fun i hi => by simp only [T', if_neg (show i ≠ r by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r + 1 by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r by omega)])
+      (fun i hi => by simp only [T', ite_eq_right (show i ≠ r by omega)])
     have htop : T'.levelCoords p (r + 1) =
         fun m => (subst w (subst (artinSchreierSubst p a π : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (v m) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
       funext m

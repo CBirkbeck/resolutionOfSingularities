@@ -80,7 +80,7 @@ theorem exists_isOpenMove_seminorm_eq (V : PerfectCompleteValuation p O) (A : Su
   refine ⟨ζ', ⟨hA, le_localizationAt A P, hco, a, ψ, ha, hψ, fun f hf => ⟨expansionSeries V A q ζ hA hO hco ⟨f, hf⟩,
     fun d hd => (coeff_expansionSeries V A q ζ hA hO hco ⟨f, hf⟩ d hd).symm, fun hf' => hval ⟨f, hf⟩⟩⟩, fun f => ?_⟩
   unfold TiltPoint.seminorm
-  rw [dif_pos (le_localizationAt A P f.2), hval f, ExistsChartFormOfTiltPoint.norm_algebraMap]
+  rw [dite_eq_left (le_localizationAt A P f.2), hval f, ExistsChartFormOfTiltPoint.norm_algebraMap]
   rfl
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GaussNormEqSupOpenMoves

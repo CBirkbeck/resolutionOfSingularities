@@ -34,7 +34,7 @@ def weightFiltration (χ : Multiplicative M →* O) (lam : M →+ ℕ) : IdealFi
   anti := fun a b h => Ideal.span_mono fun x ⟨q, hq, e⟩ => ⟨q, h.trans hq, e⟩
   mul := fun i j => by
     unfold weightIdeal
-    rw [Ideal.span_mul_span', Ideal.span_le]
+    rw [Ideal.span_mul_span, Ideal.span_le]
     rintro _ ⟨_, ⟨q, hq, rfl⟩, _, ⟨q', hq', rfl⟩, rfl⟩
     refine Ideal.subset_span ⟨q + q', by simp; omega, ?_⟩
     rw [ofAdd_add, map_mul]

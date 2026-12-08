@@ -12,10 +12,10 @@ lemma not_isWound_of_stabilizesSpan_of_infinite {m n : ℕ} [Infinite κ] (J : S
     (h0 : f.map (eval 0) = 1) (hne : f ≠ 1) : ¬ IsWound J := by
   classical
   obtain ⟨a, l, hal⟩ : ∃ a l, f a l ≠ (1 : Matrix (Fin m) (Fin m) (MvPolynomial (Fin n) κ)) a l := by
-    by_contra h; push_neg at h; exact hne (Matrix.ext h)
+    by_contra h; push Not at h; exact hne (Matrix.ext h)
   obtain ⟨v, hv⟩ : ∃ v : Fin n → κ, eval v (f a l) ≠
       eval v ((1 : Matrix (Fin m) (Fin m) (MvPolynomial (Fin n) κ)) a l) := by
-    by_contra h; push_neg at h; exact hal (MvPolynomial.funext h)
+    by_contra h; push Not at h; exact hal (MvPolynomial.funext h)
   set ι := algebraMap κ (SeparableClosure κ)
   let ρ : MvPolynomial (Fin n) κ →+* Polynomial (SeparableClosure κ) :=
     eval₂Hom (Polynomial.C.comp ι) (fun j => Polynomial.C (ι (v j)) * Polynomial.X)

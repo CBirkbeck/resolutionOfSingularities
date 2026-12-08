@@ -13,11 +13,11 @@ variable {F : Type*} [NormedField F] [IsUltrametricDist F]
 def normLEIdeal (S : Subring F) (hS : ∀ x ∈ S, ‖x‖ ≤ 1) (t : ℝ) (ht : 0 ≤ t) : Ideal S where
   carrier := {x | ‖(x : F)‖ ≤ t}
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, Subring.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subring.coe_add] at *
     exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha hb)
   zero_mem' := by simpa using ht
   smul_mem' := fun c x hx => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subring.coe_mul, norm_mul] at *
     exact (mul_le_of_le_one_left (norm_nonneg _) (hS _ c.2)).trans hx
 
 theorem mem_normLEIdeal {S : Subring F} {hS : ∀ x ∈ S, ‖x‖ ≤ 1} {t : ℝ} {ht : 0 ≤ t} {x : S} :
@@ -384,11 +384,11 @@ theorem isAdmissible_pointAway (hv : ∀ f, v f = v' f) (hU : U = map v'.integer
   let J : Ideal (MvPolynomial (Option (Fin N)) v'.integer) :=
     { carrier := {a | ‖pointAway v' U₁ Q c a‖ < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, map_add] at *
         exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ha hb)
       zero_mem' := by simp
       smul_mem' := fun c' x hx => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, norm_mul] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, norm_mul] at *
         exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (hb c')) hx }
   have hJ : residueIdealAway v' U₁ ≤ J := by
     refine Ideal.span_le.2 ?_

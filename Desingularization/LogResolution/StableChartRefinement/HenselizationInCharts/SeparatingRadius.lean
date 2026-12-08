@@ -93,14 +93,14 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
     obtain ⟨b, hG⟩ := exists_isGaussOfRadius hB hK hs.1
     obtain ⟨Q, h⟩ := exists_isCenterRingShift C j p hk hs.2.1 hG
     have := hs.2.2 _ _ b (norm_restrictToCenterRing_val C) hG.1.le h y hy0
-    rw [h.2, if_pos rfl, add_sub_cancel_left, hG.1] at this
+    rw [h.2, ite_eq_left rfl, add_sub_cancel_left, hG.1] at this
     exact this.le
   have hdown : ∀ s ∈ A, ∀ s', s' ≤ s → ShiftsOfRadiusAreGradedTrivial C j s' := fun s hs s' h P Q b hP hb h' =>
     hs.2.2 P Q b hP (hb.trans h) (h'.mono C j h)
   have hne : A.Nonempty := by
     have e0 : (0 : ℝ≥0) < C.infLogJacobianNorm ^ 2 := pow_pos (hE3 hT) 2
     obtain ⟨δ, h0, hδ⟩ := exists_between e0
-    have hδ1 : (δ : ℝ) < 1 := by exact_mod_cast hδ.trans_le (pow_le_one₀ zero_le' hE1)
+    have hδ1 : (δ : ℝ) < 1 := by exact_mod_cast hδ.trans_le (pow_le_one₀ zero_le hE1)
     obtain ⟨b, hG⟩ := exists_isGaussOfRadius hB hK (s := δ) (by exact_mod_cast h0)
     obtain ⟨Q, h⟩ := exists_isCenterRingShift C j p hk hδ1 hG
     refine ⟨δ, by exact_mod_cast h0, hδ1, shiftsOfRadiusAreGradedTrivial_of_isCenterRingShift C j p hk hδ1 hG h fun f hf => ?_⟩
@@ -137,7 +137,7 @@ theorem existsSeparatingRadius : ExistsSeparatingRadius k Ω := by
     obtain ⟨Q', h'⟩ := exists_isCenterRingShift C j p hk (hs.2.trans hr1) hG'
     have := norm_coeff_mul_pow_le_of_isGaussOfRadius C (isGaussOfRadius_restrictToCenterRing C hG') h0 (((hF _ _ b' r hr1 hone (h'.mono C j hs.2.le))).trans hN.le)
       (hlt s hs.2 _ _ b' (norm_restrictToCenterRing_val C) hG'.1.le h' f hf).le e
-    rwa [coeff_sub, coeff_C_ne_zero he.ne', sub_zero] at this
+    rwa [coeff_sub, coeff_C_of_ne_zero he.ne', sub_zero] at this
   have hisoR : ∀ f : C.R, ‖Q (toField C f)‖ = ‖(f : Ω)‖ := fun f => by
     by_cases hf : (f : Ω) = 0
     · rw [show toField C f = 0 from Subtype.ext hf, map_zero, hf]

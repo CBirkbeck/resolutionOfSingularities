@@ -111,7 +111,7 @@ theorem inverseLaw_of_isGaussTuple (hB : LargeField k Ω) (hK : Desingularizatio
     intro b
     have h3 := congrArg (fun g => g b) e2
     exact h3.symm.trans ((hQv _).trans (hι₁K (b : K)))
-  simp only [if_neg Bool.false_ne_true] at hC1
+  simp only [ite_eq_right Bool.false_ne_true] at hC1
   ext f
   obtain ⟨g, h, rfl⟩ := ProductChartPushforward.ThetaPushExtension.exists_eq_div_chartSubring X.C₁ f
   rw [map_div₀, map_div₀, hC1, hC1]

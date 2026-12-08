@@ -183,7 +183,7 @@ theorem apply_mem_of_isPresentedFunctionWithResidue (hR : ∀ x ∈ R, ‖x‖ �
     (twistExistsUnique t Ω (ρ.comp (algebraMap κ R)) (fun b => g b ρ) (fun _ => hρ.1 _) (hgs ρ hρ)).exists.choose
     else ρ.comp (algebraMap κ R)
   have hχ : ∀ ρ, IsAdmissible (normLtOneIdeal R) ρ → IsTwist t (ρ.comp (algebraMap κ R)) (fun b => g b ρ) (χ ρ) := fun ρ hρ => by
-    simp only [χ, dif_pos hρ]; exact Exists.choose_spec _
+    simp only [χ, dite_eq_left hρ]; exact Exists.choose_spec _
   have hs : ∀ ρ, IsAdmissible (normLtOneIdeal R) ρ → ∀ b, χ ρ (t.s b) - ρ (algebraMap κ R (t.s b)) = g b ρ := fun ρ hρ b => by
     rw [(hχ ρ hρ).1 b]; simp
   choose _ fa ra hfa hv using hπ

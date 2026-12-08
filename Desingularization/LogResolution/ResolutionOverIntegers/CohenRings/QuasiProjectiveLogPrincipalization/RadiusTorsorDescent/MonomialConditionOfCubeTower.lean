@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hpi : (T.X' (n+1)).F.π R = pullToExtension (T.X' n).F.X (T.X' n).F.π R := (T.isCubeOf n).2.2.2.1 R hR
     obtain ⟨-, R₀, hR₀, hR₀le⟩ := Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.mem_and_exists_liesOver_of_mem_cube hcube
     refine Fin.lastCases ?_ (fun l' => ?_) l
-    · rw [T.v_last, boundaryMonoid, Set.mem_setOf_eq, hpi]
+    · rw [T.v_last, boundaryMonoid, Set.mem_ofPred_eq, hpi]
       have hμ0 : T.μ n ≠ 0 := fun h => (T.isCubeOf n).1 (h ▸ isAlgebraic_zero)
       exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.CubeChartTower.mem_boundaryMonoid_pullToExtension_of_mem_cube hμ0 hcube
     · rw [T.v_cast]

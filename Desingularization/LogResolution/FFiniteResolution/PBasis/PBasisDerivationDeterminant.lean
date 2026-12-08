@@ -356,7 +356,7 @@ lemma mul_derivation_pow {t : Fin D → R} (d : Fin D → Derivation (ZMod p) R 
   · subst h
     rcases n with _ | m
     · simp
-    · simp only [if_true, smul_eq_mul, nsmul_eq_mul, mul_one, Nat.add_sub_cancel, pow_succ]
+    · simp only [ite_true, smul_eq_mul, nsmul_eq_mul, mul_one, Nat.add_sub_cancel, pow_succ]
       ring
   · simp [h, Ne.symm h]
 
@@ -393,7 +393,7 @@ lemma exists_eq_pow_of_forall_derivation_eq_zero {t : Fin D → R} (hB : IsPBasi
       rw [(d j).leibniz, derivation_pow_char, smul_eq_mul, smul_eq_mul, mul_zero, zero_add,
         mul_left_comm, mul_derivation_finset_prod_pow d hdt j (fun i => (I i : ℕ)) Finset.univ, mul_pow,
         natCast_pow_char]
-      simp only [Finset.mem_univ, if_true]
+      simp only [Finset.mem_univ, ite_true]
       ring
     rw [e, hf, mul_zero]
   have hcoef : ∀ I : Fin D → Fin p, I ≠ 0 → a I ^ p = 0 := by

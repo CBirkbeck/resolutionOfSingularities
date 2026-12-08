@@ -50,7 +50,7 @@ lemma enlargedMatrix_mul_enlargedMatrixInv {M N : Matrix (Fin m) (Fin m) E} (hM 
   refine Fin.lastCases ?_ (fun i0 => ?_) i <;> refine Fin.lastCases ?_ (fun j0 => ?_) j
   · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, hc]
   · simp only [Matrix.mul_apply, Fin.sum_univ_castSucc, enlargedMatrix_last_castSucc, enlargedMatrixInv_castSucc_castSucc, enlargedMatrix_last_last, enlargedMatrixInv_last_castSucc, Matrix.one_apply,
-      if_neg (Fin.castSucc_lt_last j0).ne']
+      ite_eq_right (Fin.castSucc_lt_last j0).ne']
     simp only [neg_mul, mul_assoc, Finset.sum_neg_distrib, ← Finset.mul_sum, hsum]
     ring
   · simp [Matrix.mul_apply, Fin.sum_univ_castSucc, Matrix.one_apply]
@@ -68,8 +68,8 @@ lemma rename_frameCoordInl {m M1 m' M1' : ℕ} (e : Fin m ↪ Fin m') (e1 : Fin 
     rename (e.sumMap e1) (frameCoordInl (E := E) (M1 := M1) l) = frameCoordInl (M1 := M1') (e l) := by
   unfold frameCoordInl
   by_cases hl : (l : ℕ) = 0
-  · rw [if_pos hl, if_pos (h0.2 hl), map_one]
-  · rw [if_neg hl, if_neg (fun h => hl (h0.1 h)), rename_X]
+  · rw [ite_eq_left hl, ite_eq_left (h0.2 hl), map_one]
+  · rw [ite_eq_right hl, ite_eq_right (fun h => hl (h0.1 h)), rename_X]
     rfl
 
 lemma frameLinearForms_enlargedMatrix_inl_castSucc {m M1 : ℕ} (M : Matrix (Fin m) (Fin m) E) (a : Matrix (Fin M1) (Fin m) E) (β : Fin m → E) (c : E)

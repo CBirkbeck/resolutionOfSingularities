@@ -215,6 +215,6 @@ theorem bijective_algebraMap_of_isAdicComplete {A A' : Type u} [CommRing A] [IsD
     change sg (algebraMap A' (FractionRing A') (algebraMap A A' x)) = _
     rw [← IsScalarTower.algebraMap_apply A A' (FractionRing A'),
       IsScalarTower.algebraMap_apply A (FractionRing A) (FractionRing A'), AlgHom.commutes]
-  exact AlgHom.coe_ringHom_injective (huniq sg₁.toRingHom sg₂.toRingHom (hag sg₁) (hag sg₂) h1 h1' h2 h2')
+  exact AlgHom.toRingHom_injective (huniq sg₁.toRingHom sg₂.toRingHom (hag sg₁) (hag sg₂) h1 h1' h2 h2')
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.JacobianPolydiscComparison

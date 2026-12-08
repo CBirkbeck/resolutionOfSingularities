@@ -29,9 +29,9 @@ theorem seminorm_apply_of_isRestriction {ι : KV →ₐ[Λ] Kh} {P' : Desingular
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
   by_cases hf : f ∈ P.R
   · have hf' : ι f ∈ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltFieldNorm_cast h]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltFieldNorm_cast h]
   · have hf' : ι f ∉ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem isUnitIn_comap_iff (ι : KV →ₐ[Λ] Kh) (R : Subalgebra Λ Kh) (f : KV) :
     IsUnitIn (R.comap ι) f ↔ IsUnitIn R (ι f) := by

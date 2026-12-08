@@ -12,7 +12,7 @@ lemma exists_finset_mul_pow_degree_le {C r : ℝ} (hC : 0 ≤ C) (hr0 : 0 ≤ r)
     ∃ F : Finset (Fin j →₀ ℕ), ∀ I ∉ F, C * r ^ I.degree ≤ ε := by
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε (by linarith : (0:ℝ) < C + 1)) hr
   refine ⟨(Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) N).toFinset, fun I hI => ?_⟩
-  simp only [Set.Finite.mem_toFinset, Set.mem_setOf_eq, not_le] at hI
+  simp only [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_le] at hI
   have h1 : r ^ I.degree ≤ r ^ N := pow_le_pow_of_le_one hr0 hr.le hI.le
   have h2 : (C + 1) * r ^ N < ε := by rwa [lt_div_iff₀' (by linarith)] at hN
   nlinarith [pow_nonneg hr0 I.degree, pow_nonneg hr0 N]

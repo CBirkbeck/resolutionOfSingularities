@@ -27,7 +27,7 @@ theorem exists_isDualToCoordinates (hB : FrobeniusLiftBase Λ p κ red s t φ) :
   rw [hD i j]
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 theorem ballGrowthGe_of_le {O : Type u} [CommRing O] [CharP O p] [PerfectRing O p] {V : PerfectCompleteValuation p O} {L : Type u} [Field L]
     [Algebra Λ L] {π : IdealSheaf Λ L} {U : PointSpace Λ L} {fI : IdealSheaf Λ L} {P : UntiltPoint V Λ L t} {c c' : ℝ}

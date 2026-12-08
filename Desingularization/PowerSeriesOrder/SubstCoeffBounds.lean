@@ -139,7 +139,7 @@ lemma coeff_subst_of_degree_eq_one (A : ι → MvPowerSeries σ R) (hA : ∀ i, 
     · have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
       subst this
       have hJ0 : J ≠ 0 := by rintro rfl; simp at hJ
-      rw [Finsupp.prod_zero_index, coeff_one, if_neg hJ0, smul_zero]
+      rw [Finsupp.prod_zero_index, coeff_one, ite_eq_right hJ0, smul_zero]
     · rw [hasOrderAtLeast_prod_pow A hA I J (by omega), smul_zero]
 
 lemma coeff_subst_sub_coeff_subst (A B : ι → MvPowerSeries σ R) (hA : ∀ i, constantCoeff (A i) = 0)

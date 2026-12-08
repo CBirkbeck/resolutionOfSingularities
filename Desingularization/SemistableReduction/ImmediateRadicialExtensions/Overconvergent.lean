@@ -46,7 +46,7 @@ lemma exists_lt_weightedCoeffsBounded_map_sub_C [Fintype σ] (ψ : K →+* MvPow
   · rw [map_sub, MvPowerSeries.coeff_C]
     by_cases hn : n = 0
     · subst hn; simp [coeff_zero_map_of_isConvergentTaylorMap ψ hG]
-    · rw [if_neg hn, sub_zero]
+    · rw [ite_eq_right hn, sub_zero]
       by_cases hd : n.degree ≤ N
       · exact le_max_of_le_right (Finset.le_sup (f := F) (Finset.mem_filter.2 ⟨hS n hd, hn⟩))
       · exact le_max_of_le_left (hN n (by omega))

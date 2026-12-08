@@ -60,7 +60,7 @@ theorem comapBase_localizationAtResidueKernel (hρ : ∀ x, ρ x = 0 ↔ ¬ IsUn
       rw [map_mul, aeval_C, e1]
     have e3 := (transcendental_iff_injective.1 hT) e2
     obtain ⟨i, hi⟩ : ∃ i, ρ (b.coeff i) ≠ 0 := by
-      by_contra h; push_neg at h; exact hb ((residueEvalAtT_eq_zero_iff η ρ T₁ hT₁ b).2 h)
+      by_contra h; push Not at h; exact hb ((residueEvalAtT_eq_zero_iff η ρ T₁ hT₁ b).2 h)
     have hu : IsUnitIn η ((b.coeff i : η) : K) := by
       by_contra h; exact hi ((hρ _).2 h)
     have e4 := congrArg (fun p => p.coeff i) e3

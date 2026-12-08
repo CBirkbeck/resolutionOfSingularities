@@ -109,7 +109,7 @@ theorem isTight_radius_or_radius_eq_radiusBound [Desingularization.PerfectBaseFi
         have := nnnorm_axisSeries_sub_le A hbd hbn.le hr1
         simpa [mul_comm] using this
       · have hn1 : (n : Ω) = 1 := hn
-        rw [hn1, nnnorm_one, mul_one]
+        rw [hn1, nnNorm_one, mul_one]
         exact hQ f
   obtain ⟨Q', hQ'1, hQ'2⟩ := Desingularization.SemistableReduction.Charts.TrivialOnBase.existsLiftOfNearPoint_of_isTrivialOnBase hw L hE C hK Ω (normValuation Ω) L.val Q r (fun f => rfl) hNear
     (by rw [heps, one_pow]; exact hr1)
@@ -126,7 +126,7 @@ theorem isTight_radius_or_radius_eq_radiusBound [Desingularization.PerfectBaseFi
     have h3 : ‖axisSeries A (b 0) n - (n : Ω)‖₊ ≤ ‖(n : Ω)‖₊ :=
       h2.trans (mul_le_of_le_one_left zero_le hr1.le)
     have h4 : ‖axisSeries A (b 0) n‖₊ ≤ ‖(n : Ω)‖₊ := by
-      have := IsUltrametricDist.nnnorm_add_le_max (axisSeries A (b 0) n - (n : Ω)) (n : Ω)
+      have := IsUltrametricDist.nnNorm_add_le_max (axisSeries A (b 0) n - (n : Ω)) (n : Ω)
       rw [sub_add_cancel] at this
       exact this.trans (max_le h3 le_rfl)
     exact fun e => (nnnorm_coeff_mul_pow_le_of_isGaussTuple A hr1 hb hbn.le hbd e).trans h4

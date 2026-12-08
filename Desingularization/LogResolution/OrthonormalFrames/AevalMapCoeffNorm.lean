@@ -50,7 +50,7 @@ theorem exists_norm_coeff_le_norm_coeff_aeval_map (i : P →+* Q) (hi : ∀ x, �
     rw [MvPolynomial.mem_support_iff, hGp, MvPolynomial.coeff_sum] at hd
     apply hd
     refine Finset.sum_eq_zero fun d' hd'' => ?_
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     rintro rfl; exact hd' hd''
   have hI : I ∈ G₁.support := by rw [MvPolynomial.mem_support_iff, h1]; exact one_ne_zero
   obtain ⟨I', hI'⟩ := hJ Gp I

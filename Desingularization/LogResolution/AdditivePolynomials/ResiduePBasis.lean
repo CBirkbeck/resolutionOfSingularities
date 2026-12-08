@@ -61,7 +61,7 @@ lemma isPBasis_residue {u : Fin j → F} (h : Desingularization.NonarchimedeanAn
   have hJ : ‖a J - b' J‖ < 1 := by
     have h1 : ‖a J - b' J‖ ^ p < 1 := lt_of_le_of_lt (h.2 (fun I => a I - b' I) J).1 hlt
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact absurd h1 (not_lt.2 (one_le_pow₀ hc))
   rw [← hb'2 J]
   exact (residue_congr (hab J) (hb'1 J) hJ).symm

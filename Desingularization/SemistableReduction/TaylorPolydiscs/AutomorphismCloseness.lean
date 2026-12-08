@@ -23,7 +23,7 @@ lemma constantCoeff_jac_taylor_sub_C_eq_toGaussField (w : Fin j → G.O) :
   congr 1; ext a b
   simp only [RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.of_apply, M0]
   rw [← coeff_zero_eq_constantCoeff_apply, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, zero_add, map_sub, coeff_C,
-    if_neg (by simp [Finsupp.single_eq_zero])]
+    ite_eq_right (by simp [Finsupp.single_eq_zero])]
   have := coeff_single_taylor_toGaussField G (isBounded_coe G (w a)) b
   rw [sub_zero]
   simp only [Finsupp.coe_zero, Pi.zero_apply, zero_add, Nat.cast_one, one_mul]

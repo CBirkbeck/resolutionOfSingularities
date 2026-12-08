@@ -14,7 +14,7 @@ lemma coeff_additiveComp_monomial_add (j : ℕ) (c : κ) (b : κ[X]) (k : ℕ) :
 lemma coeff_additiveComp_monomial_of_lt (j : ℕ) (c : κ) (b : κ[X]) {k : ℕ} (h : k < j) :
     (additiveComp p (monomial j c) b).coeff k = 0 := by
   rw [additiveComp, sum_monomial_index _ _ (by simp), mul_assoc, coeff_C_mul, coeff_X_pow_mul',
-    if_neg h.not_ge, mul_zero]
+    ite_eq_right h.not_ge, mul_zero]
 
 def DegreeLT {ι : Type*} (d : ℕ) (χ : ι → κ[X]) : Prop := ∀ i k, d ≤ k → (χ i).coeff k = 0
 

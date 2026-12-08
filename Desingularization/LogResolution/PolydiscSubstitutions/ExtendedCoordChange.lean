@@ -118,7 +118,7 @@ lemma single_inr_not_mem_range_mapDomain : (Finsupp.single (Sum.inr 0) 1 : Fin n
   rintro ⟨K, hK⟩
   have := congrArg (fun L => L (Sum.inr 0)) hK
   simp only [Finsupp.single_eq_same] at this
-  rw [Finsupp.mapDomain_notin_range] at this
+  rw [Finsupp.mapDomain_of_notMem_range] at this
   · exact zero_ne_one this
   · rintro ⟨v, hv⟩
     rcases v with a | a
@@ -145,13 +145,13 @@ theorem norm_det_extendedCoordChange :
       exact coeff_renameSumFinZeroFinOne_of_not_mem_range _ single_inr_not_mem_range_mapDomain
     · rw [Matrix.fromBlocks_apply₂₁, Matrix.zero_apply]
       simp only [Matrix.of_apply, extendedCoordChange, Sum.elim_inr, coeff_C_mul, coeff_X]
-      rw [if_neg, mul_zero]
+      rw [ite_eq_right, mul_zero]
       intro h
       have := congrArg (fun L => L (Sum.inl b)) h
       simp at this
     · rw [Matrix.fromBlocks_apply₂₂]
       simp only [Matrix.of_apply, extendedCoordChange, Sum.elim_inr, coeff_C_mul, coeff_X, D]
-      rw [Subsingleton.elim b 0, if_pos rfl, mul_one]
+      rw [Subsingleton.elim b 0, ite_eq_left rfl, mul_one]
   have hA : (Matrix.of fun l m => coeff (Finsupp.single m 1) (τ₀ l)).det = A.det := by
     rw [← Matrix.det_reindex_self (Equiv.sumEmpty (Fin n) (Fin 0))]
     congr 1

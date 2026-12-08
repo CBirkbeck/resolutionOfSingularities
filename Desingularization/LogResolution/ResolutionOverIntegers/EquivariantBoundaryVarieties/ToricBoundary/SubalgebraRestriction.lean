@@ -186,7 +186,7 @@ lemma isUnitIn_of_ord_eq_zero {π : IdealSheaf k K} {ξ : Subalgebra k K} (hξ :
   have h : ∃ n : ℤ, ∃ g ∈ boundaryMonoid π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
       IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, by rw [zpow_natCast]; exact hn⟩
   unfold ord at h0
-  rw [dif_pos h] at h0
+  rw [dite_eq_left h] at h0
   obtain ⟨g', -, -, -, hxg⟩ := h.choose_spec
   rw [h0, zpow_zero, div_one] at hxg
   exact hxg

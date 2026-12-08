@@ -87,12 +87,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         MvPolynomial.constantCoeff_X, map_zero]
       have h0 := hβ0 b
       unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm at h0
-      rw [dif_pos (show β b ∈ z.R by rw [← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom_X ib β Rb]; exact hmem _)] at h0
+      rw [dite_eq_left (show β b ∈ z.R by rw [← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom_X ib β Rb]; exact hmem _)] at h0
       exact (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_eq_zero_iff Vp _).1 (by exact_mod_cast h0)
   have e := congrArg (fun f => f Q) hf
   simp only [f1, f2, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at e
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-  rw [dif_pos (hmem Q), dif_pos (hRb (MvPolynomial.coeff 0 Q).2)]
+  rw [dite_eq_left (hmem Q), dite_eq_left (hRb (MvPolynomial.coeff 0 Q).2)]
   have e2 : ((Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom ib β Rb).codRestrict z.R hmem Q) = ⟨Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.ProductChartLift.evalVarsAlgHom ib β Rb Q, hmem Q⟩ := rfl
   rw [e2] at e
   rw [e]

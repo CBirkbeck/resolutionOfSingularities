@@ -47,8 +47,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := frameBoundaryIdeal F) (U := W) (AlgHom.id Λ K) P Q r false := by
   obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := h
   refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-  simp only [if_true] at h4
-  simp only [Bool.false_eq_true, if_false]
+  simp only [ite_true] at h4
+  simp only [Bool.false_eq_true, ite_false]
   exact h4.le
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TorusFrameOrderReduction.supIdealNormOnBall_nonneg {W A : PointSpace Λ K} {g : IdealSheaf Λ K} {P : UntiltPoint Vp Λ K t} {r : ℝ} {b : Bool} :

@@ -131,6 +131,6 @@ theorem isClosed_setOf_eval_of_norm_coeff_le [CompleteSpace K] (H : Subfield K) 
       exact tendsto_finsetSum _ fun i _ => (hc i).mul_const _
     rw [eval_eq_sum_range_of_degree_lt (degree_polynomialOfCoeffs_lt c d), tendsto_nhds_unique hlim h1]
     refine Finset.sum_congr rfl fun i hi => ?_
-    rw [coeff_polynomialOfCoeffs, if_pos (Finset.mem_range.1 hi)]
+    rw [coeff_polynomialOfCoeffs, ite_eq_left (Finset.mem_range.1 hi)]
 
 end Desingularization.SemistableReduction.AdditivePolynomials.NearlyInvariantElements

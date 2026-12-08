@@ -67,7 +67,7 @@ theorem gaussSeminorm_eq_div {hT : Transcendental K T} {hρ : 0 < ρ} {x : K'} {
     (hx : x = evalAtT w T P / evalAtT w T Q) : gaussSeminorm w T hT hρ x = gaussNormResidue w ρ P / gaussNormResidue w ρ Q := by
   have h : x ∈ gaussPointRing w T hT hρ := ⟨P, Q, hQ, hx⟩
   unfold gaussSeminorm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨hQ0, hx0⟩ := h.choose_spec.choose_spec
   set P0 := h.choose
   set Q0 := h.choose_spec.choose

@@ -229,8 +229,8 @@ theorem ideal_le_pow_ideal_of_chart {X : Scheme.{u}} {k : Type u} [Field k] [Cha
       · intro hh
         rw [hh]
     by_cases hij : i = j
-    · rw [if_pos (hiff.mpr hij), if_pos hij]
-    · rw [if_neg (fun hh => hij (hiff.mp hh)), if_neg hij]
+    · rw [ite_eq_left (hiff.mpr hij), ite_eq_left hij]
+    · rw [ite_eq_right (fun hh => hij (hiff.mp hh)), ite_eq_right hij]
   have hrange : Set.range xs = c.coord '' (S : Set (Fin n)) := by
     ext y
     constructor

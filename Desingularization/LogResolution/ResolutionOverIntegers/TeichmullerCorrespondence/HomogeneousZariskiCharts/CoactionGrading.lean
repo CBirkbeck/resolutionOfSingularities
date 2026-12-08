@@ -100,8 +100,8 @@ theorem coeff_coactionGrading_coeAddMonoidHom (d : DirectSum Γ (fun l => coacti
     rw [DirectSum.coeAddMonoidHom_of, show ρ (x : T) = single i (x : T) from x.2, coeff_single,
       Finsupp.single_apply]
     by_cases h : i = l
-    · subst h; rw [if_pos rfl, DirectSum.of_eq_same]
-    · rw [if_neg h, DirectSum.of_eq_of_ne]
+    · subst h; rw [ite_eq_left rfl, DirectSum.of_eq_same]
+    · rw [ite_eq_right h, DirectSum.of_eq_of_ne]
       · rfl
       · exact Ne.symm h
   | add a b ha hb =>

@@ -26,7 +26,7 @@ theorem eventually_forall_le_exp_neg_of_tendsto {ι : Type} [Finite ι] {t : ℕ
   · apply hS
     have hSu : S = Set.univ := by
       ext n
-      simp only [hSdef, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [hSdef, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       intro Q i
       exact isEmptyElim i
     rw [hSu]
@@ -34,7 +34,7 @@ theorem eventually_forall_le_exp_neg_of_tendsto {ι : Type} [Finite ι] {t : ℕ
   have hSc : Sᶜ ∈ U := Ultrafilter.compl_mem_iff_notMem.2 hS
   have hbad : ∀ n, n ∉ S → ∃ Q : IsometricEmbeddingPair M K1, ∃ i, Real.exp (-C * t n) < e i n Q := by
     intro n hn
-    simp only [hSdef, Set.mem_setOf_eq, not_forall, not_le] at hn
+    simp only [hSdef, Set.mem_ofPred_eq, not_forall, not_le] at hn
     exact hn
   let P : ℕ → IsometricEmbeddingPair M K1 := fun n =>
     if h : n ∈ S then IsometricEmbeddingPair.id K1 else (hbad n h).choose
@@ -45,7 +45,7 @@ theorem eventually_forall_le_exp_neg_of_tendsto {ι : Type} [Finite ι] {t : ℕ
         exact ⟨i, Or.inl h⟩
       · obtain ⟨i, hi⟩ := (hbad n h).choose_spec
         refine ⟨i, Or.inr ?_⟩
-        simp only [P, dif_neg h]
+        simp only [P, dite_eq_right h]
         exact hi)
   have hU : {n | Real.exp (-C * t n) < e i n (P n)} ∈ U := by
     filter_upwards [hi, hSc] with n h1 h2

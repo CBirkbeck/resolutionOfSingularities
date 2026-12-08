@@ -46,7 +46,7 @@ theorem monomialHull_eq_monomialHullInChart (hm1 : MonomialExpansionMinimalExpon
     fun C' hs' f hf hf0 => (hm1 K (pullback F.X F.π) R C' hpt hs' f hf hf0).2.1
   have hex : ∃ C : LogCoordinates R (pullback F.X F.π R), IsPositiveOrthant C := ⟨C, hs⟩
   unfold monomialHull
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   exact monomialHullInChart_eq_of_isPositiveOrthant hex.choose C hex.choose_spec hs (pullback_boundaryIdeal_subset F R) (h1 _ hex.choose_spec) (h1 C hs)
     (subset_of_isCoherentIdeal hI ⟨A, hA, hRA, hAV⟩)
 

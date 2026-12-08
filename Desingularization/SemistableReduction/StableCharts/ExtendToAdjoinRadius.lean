@@ -11,12 +11,12 @@ variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m �
 theorem isNormNonincreasingOnDisc_iff {K : IntermediateField k Ω} (A : FormalFlow K) (t : ℝ≥0) :
     A.IsNormNonincreasingOnDisc t ↔ ∀ f e, ‖powerSeriesCoeff A.τ e f‖ * (t : ℝ) ^ e ≤ ‖(f : Ω)‖ := by
   unfold FormalFlow.IsNormNonincreasingOnDisc FormalFlow.coeff
-  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
 theorem isTight_iff {K : IntermediateField k Ω} (A : FormalFlow K) (t : ℝ≥0) :
     A.IsTight t ↔ ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖powerSeriesCoeff A.τ e f‖ * (t : ℝ) ^ e = ‖(f : Ω)‖ := by
   unfold FormalFlow.IsTight FormalFlow.coeff
-  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
 section
 variable (A : FormalFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussTuple (normValuation Ω) L.val b r)
@@ -91,7 +91,7 @@ theorem extendToAdjoin_isNormNonincreasingOnDisc_iff (t : ℝ≥0) : (extendToAd
 theorem extendToAdjoin_radius : (extendToAdjoin A hr hG hr1).radius = A.radius := by
   unfold FormalFlow.radius
   have : {t | t ≤ 1 ∧ (extendToAdjoin A hr hG hr1).IsNormNonincreasingOnDisc t} = {t | t ≤ 1 ∧ A.IsNormNonincreasingOnDisc t} := by
-    ext t; simp only [Set.mem_setOf_eq, extendToAdjoin_isNormNonincreasingOnDisc_iff]
+    ext t; simp only [Set.mem_ofPred_eq, extendToAdjoin_isNormNonincreasingOnDisc_iff]
   rw [this]; rfl
 
 theorem extendToAdjoin_isTight_iff (t : ℝ≥0) (hfix : A.IsNormNonincreasingOnDisc t) : (extendToAdjoin A hr hG hr1).IsTight t ↔ A.IsTight t := by

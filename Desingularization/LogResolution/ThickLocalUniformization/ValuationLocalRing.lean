@@ -72,10 +72,10 @@ theorem sub_div_mem_of_isPresentedFunctionWithResidue (hR : IsValuationLocal R) 
   have hyS : ∀ a, y a ∈ S := fun a => by
     have h1 : IsPresentedFunctionWithResidue κ I (fun ρ : A →+* Ω => if hρ : IsAdmissible I ρ then (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).exists.choose a else 0) (P.y₀ a) :=
       ⟨P, X (Sum.inl a), by simp, fun ρ hρ y' hy' => by
-        simp only [dif_pos hρ, eval₂_X, Sum.elim_inl]
+        simp only [dite_eq_left hρ, eval₂_X, Sum.elim_inl]
         rw [(UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).unique (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P ρ hρ).exists.choose_spec hy']⟩
     have h2 := apply_mem_of_isPresentedFunctionWithResidue t hR.le h h1 π hπ hI hl
-    simp only [dif_pos hA] at h2
+    simp only [dite_eq_left hA] at h2
     rwa [hyu _ (UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hA).exists.choose_spec] at h2
   let ι : A →+* S := π.codRestrict S hπ
   let χ := π.comp (algebraMap κ A)

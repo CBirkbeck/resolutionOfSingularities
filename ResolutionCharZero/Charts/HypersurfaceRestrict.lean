@@ -494,13 +494,13 @@ private theorem restrictIdeal_comap_eq_of_blowupChart {X X₁ : Scheme.{u}} {k :
           ((Desingularization.Blowup.strictTransform π Z H).subschemeι ⁻¹ᵁ B.domain) = ⊤ := by
         refine restrictIdeal_comap_subschemeι_eq_top (Desingularization.Blowup.strictTransform π Z H) B.domain
           (Desingularization.Blowup.strictTransform π Z D) ?_
-        rw [B.restrictIdeal_strictTransform_coordIdeal Z D hs hZ b hDb, if_pos hbs]
+        rw [B.restrictIdeal_strictTransform_coordIdeal Z D hs hZ b hDb, ite_eq_left hbs]
       have hR : restrictIdeal (Desingularization.Blowup.strictTransform q (Z.comap H.subschemeι) (D.comap H.subschemeι))
           ((Desingularization.Blowup.strictTransform π Z H).subschemeι ⁻¹ᵁ B.domain) = ⊤ := by
         have h := (B.restrictToStrictTransform hU hB Z H hs hZ a ha has hH s'
             hs' q hq).restrictIdeal_strictTransform_coordIdeal (Z.comap H.subschemeι)
             (D.comap H.subschemeι) hs'S hZ' b' hRD
-        rw [if_pos (hiff.mp hbs)] at h
+        rw [ite_eq_left (hiff.mp hbs)] at h
         exact h
       rw [hL, hR]
     · have hL : restrictIdeal ((Desingularization.Blowup.strictTransform π Z D).comap (Desingularization.Blowup.strictTransform π Z H).subschemeι)
@@ -508,7 +508,7 @@ private theorem restrictIdeal_comap_eq_of_blowupChart {X X₁ : Scheme.{u}} {k :
           = (B.chart.restrictToSubscheme hB (Desingularization.Blowup.strictTransform π Z H) {a} hFa).coordIdeal {b'} := by
         refine EtaleChart.restrictToSubscheme_coordIdeal_singleton B.chart hB
           (Desingularization.Blowup.strictTransform π Z H) {a} hFa b' (Desingularization.Blowup.strictTransform π Z D) ?_
-        rw [B.restrictIdeal_strictTransform_coordIdeal Z D hs hZ b hDb, if_neg hbs, hb']
+        rw [B.restrictIdeal_strictTransform_coordIdeal Z D hs hZ b hDb, ite_eq_right hbs, hb']
       have hR : restrictIdeal (Desingularization.Blowup.strictTransform q (Z.comap H.subschemeι) (D.comap H.subschemeι))
           ((Desingularization.Blowup.strictTransform π Z H).subschemeι ⁻¹ᵁ B.domain)
           = (B.restrictToStrictTransform hU hB Z H hs hZ a ha has hH s'
@@ -516,7 +516,7 @@ private theorem restrictIdeal_comap_eq_of_blowupChart {X X₁ : Scheme.{u}} {k :
         have h := (B.restrictToStrictTransform hU hB Z H hs hZ a ha has hH s'
             hs' q hq).restrictIdeal_strictTransform_coordIdeal (Z.comap H.subschemeι)
             (D.comap H.subschemeι) hs'S hZ' b' hRD
-        rw [if_neg (fun hxx => hbs (hiff.mpr hxx))] at h
+        rw [ite_eq_right (fun hxx => hbs (hiff.mpr hxx))] at h
         exact h
       rw [hL, hR]
       exact coordIdeal_congr_of_map_eq

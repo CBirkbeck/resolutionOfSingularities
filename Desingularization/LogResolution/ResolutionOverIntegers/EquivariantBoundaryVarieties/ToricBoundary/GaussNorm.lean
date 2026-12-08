@@ -14,7 +14,7 @@ noncomputable def gaussNorm (hR : HasMonomialExpansions R Q e) (W : (Fin r → �
 
 theorem gaussNorm_zero (hR : HasMonomialExpansions R Q e) (W : (Fin r → ℤ) → ℝ) : gaussNorm hR W 0 = 0 := by
   unfold gaussNorm
-  rw [dif_neg (fun h => h.2 rfl)]
+  rw [dite_eq_right (fun h => h.2 rfl)]
 
 theorem exists_isReducedMonomialExpansion_gaussNorm_eq_maxWeight (hR : HasMonomialExpansions R Q e) (W : (Fin r → ℤ) → ℝ) {f : K} (hf : f ∈ R) (hf0 : f ≠ 0) :
     ∃ (s : Finset (Fin r → ℤ)) (h : (Fin r → ℤ) → K), IsReducedMonomialExpansion R e Q s h ∧ f = ∑ q ∈ s, unitMonomial e q * h q ∧
@@ -22,7 +22,7 @@ theorem exists_isReducedMonomialExpansion_gaussNorm_eq_maxWeight (hR : HasMonomi
   obtain ⟨h, hE, hfe⟩ := (hR.exp f hf hf0).choose_spec
   refine ⟨_, h, hE, hfe, ?_⟩
   unfold gaussNorm
-  rw [dif_pos ⟨hf, hf0⟩]
+  rw [dite_eq_left ⟨hf, hf0⟩]
 
 theorem sum_mem_of_isReducedMonomialExpansion (hR : HasMonomialExpansions R Q e) {s : Finset (Fin r → ℤ)} {h : (Fin r → ℤ) → K} (hE : IsReducedMonomialExpansion R e Q s h) :
     (∑ q ∈ s, unitMonomial e q * h q) ∈ R :=

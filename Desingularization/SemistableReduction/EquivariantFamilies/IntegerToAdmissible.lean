@@ -18,7 +18,7 @@ def MapsIntegerToAdmissible (Q : K →ₐ[k] Desingularization.AbsorbingWords.Re
 
 include G in
 theorem isPointOverValuation_of_mem_pointsOver {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) : FormalFlows.IsPointOverValuation v' Q := fun f => by
-  ext; simp only [coe_nnnorm]; rw [hQ f, G.hv f]
+  ext; simp only [coe_nnNorm]; rw [hQ f, G.hv f]
 
 include G in
 theorem valuation_integer_le_one (a : v'.integer) : v (a : K) ≤ 1 := by rw [G.hv]; exact_mod_cast a.2

@@ -605,7 +605,7 @@ theorem exists_monic_valuation_lt_one_of_residueTrdeg_eq {Ω : Type u} [Field Ω
     ∃ (n : ℕ) (a : Fin n → Ω), (∀ i, a i ∈ Sp.ambientSubring) ∧ w (T ^ n + ∑ i, a i * T ^ (i : ℕ)) < 1 := by
   classical
   by_contra hno
-  push_neg at hno
+  push Not at hno
   set d := Desingularization.residueTrdeg κ (Desingularization.restrict w l) with hdd
   obtain ⟨W0, hW0⟩ := Sp.chart.2.2
   obtain ⟨hregS, -, -, hleS, hmaxS, -, -⟩ := Sp.regm

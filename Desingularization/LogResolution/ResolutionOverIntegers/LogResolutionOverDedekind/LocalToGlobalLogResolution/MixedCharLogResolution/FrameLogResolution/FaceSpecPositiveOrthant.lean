@@ -61,7 +61,7 @@ theorem exists_spec_face_of_isPositiveOrthant {π : IdealSheaf k K} {R : Subalge
         have h3 := congrArg (fun f : Fin C₀.r → ℕ => ∑ j, f j) (eq_sub_single_add_single hi)
         simp only [Pi.add_apply, Finset.sum_add_distrib] at h3
         rw [Finset.sum_pi_single'] at h3
-        simp only [Finset.mem_univ, if_true] at h3
+        simp only [Finset.mem_univ, ite_true] at h3
         omega
       have hb'G := ih (c - Pi.single i 1) hsum
         (fun j hj => hS j (fun h0 => hj (by simp [h0]))) b' hb' v hv hc'

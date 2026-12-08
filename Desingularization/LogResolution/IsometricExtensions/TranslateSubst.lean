@@ -13,7 +13,7 @@ variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteS
 
 lemma formalPartialDeriv_add_C (c : Fin j) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (x : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c (f + C x) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv c f := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_add, coeff_C, if_neg, add_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_add, coeff_C, ite_eq_right, add_zero]
   intro h
   have := congrArg (fun I : Fin j →₀ ℕ => I c) h
   simp at this

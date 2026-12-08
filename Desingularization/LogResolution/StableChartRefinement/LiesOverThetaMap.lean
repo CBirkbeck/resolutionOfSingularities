@@ -37,7 +37,7 @@ theorem liesOver_compAutomorphism_thetaMap (hB : IsLargeHahnField k Ω) [Complet
       norm_map_eq_of_isMonomial Z.R₁ (centerRing_chart_le_centerSubalgebraAdjoin Z) (inv_mem_centerSubalgebraAdjoin Z.R₁) (E.restrictToAdjoin σ) (fun f => (hσ'.1 f).1) hσ'.2 _ (variables_isMonomial Z 0)]
     simp [variables_zero]
   have hu0 : Y.u ≠ 0 := by
-    intro h; have hn := nnnorm_gaussVariable Y; rw [h, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    intro h; have hn := nnnorm_gaussVariable Y; rw [h, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   have hP0 : P.2 0 ≠ 0 := by
     intro h; rw [h, norm_zero] at hun; exact hu0 (norm_eq_zero.1 hun.symm)
   have ht : ∀ i, σ (scaledParameter E i) = ((σ : E.S →+* Ω).comp (pointCodRestrict E)) X.ν₂ * s i := by

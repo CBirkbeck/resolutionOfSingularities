@@ -15,7 +15,7 @@ theorem isUnitIn_or_isUnitIn_of_isUnitIn_add (hB : SubalgebraSpecProperties k) {
     (h : IsUnitIn R ((a + b : A) : K)) : IsUnitIn R (a : K) ∨ IsUnitIn R (b : K) := by
   obtain ⟨p, -, hmem, -, -⟩ := hB.atPrime (hB.spec_iff.1 hR).2.1 hR
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact (hmem (a + b)).1 (p.add_mem ((hmem a).2 hc.1) ((hmem b).2 hc.2)) h
 
 theorem isUnitIn_right_of_isUnitIn_mul (hB : SubalgebraSpecProperties k) {A R : Subalgebra k K} (hR : R ∈ spec A) (c a : A)

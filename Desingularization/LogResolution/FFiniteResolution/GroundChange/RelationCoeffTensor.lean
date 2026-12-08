@@ -83,7 +83,7 @@ theorem map_eq_C_of_forall_exists_pow_pow_eq {E : Type u} [Field E] [CharP E p] 
     have hg0 : constantCoeff g = 0 := by rw [hg, map_sub, htay0, constantCoeff_C, sub_self]
     have e : tay (w ^ p ^ k) = C (w ^ p ^ k) + g ^ p ^ k := by
       rw [map_pow, show tay w = C w + g by rw [hg]; ring, add_pow_char_pow, map_pow]
-    rw [e, map_add, coeff_C, if_neg hI, zero_add]
+    rw [e, map_add, coeff_C, ite_eq_right hI, zero_add]
     apply coeff_of_lt_order
     refine lt_of_lt_of_le ?_ (le_order_pow_of_constantCoeff_eq_zero (p ^ k) hg0)
     exact_mod_cast hk
@@ -543,12 +543,12 @@ theorem boundedTaylorEmbedding_scale_mul_eq_rescaled_of_mem (ι₁ ι₂ : N →
   · subst h0
     have : (0 : Fin S.F.j →₀ ℕ) ≠ Finsupp.single s 1 := fun h => by
       have := congrArg (fun f => f s) h; simp at this
-    simp only [if_true, if_neg this, mul_zero, add_zero, S.scalePow_zero, inv_one, mul_one, map_one, one_mul]
+    simp only [ite_true, ite_eq_right this, mul_zero, add_zero, S.scalePow_zero, inv_one, mul_one, map_one, one_mul]
     exact h _ hK
   · by_cases h1 : I = Finsupp.single s 1
     · subst h1
       have e : S.scalePow (Finsupp.single s 1) = S.lam s := by simp [scalePow, Finsupp.prod_single_index]
-      simp only [if_neg h0, if_true, zero_add, mul_one, e, mul_inv_cancel₀ (S.hlam s), map_one]
+      simp only [ite_eq_right h0, ite_true, zero_add, mul_one, e, mul_inv_cancel₀ (S.hlam s), map_one]
     · simp [h0, h1]
 
 end

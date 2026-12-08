@@ -23,7 +23,7 @@ lemma norm_evalTsum_eq_of_hasConstantNorm {J : Desingularization.NonarchimedeanA
     rw [norm_mul]
     by_cases hI : I = 0
     · subst hI; simp [coeff_zero_eq_constantCoeff_apply]; exact mul_nonneg hpos.le h0
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
       have hdeg : 1 ≤ I.degree := by
         rw [Nat.one_le_iff_ne_zero]; intro h; exact hI ((Finsupp.degree_eq_zero_iff I).1 h)
       exact mul_le_mul (hJ.2 I) ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree h0 hr I).trans (pow_le_of_le_one h0 h1.le (by omega)))
@@ -47,8 +47,8 @@ lemma formalPartialDeriv_comp_translateSubst {c : Fin j → F} (hc : Desingulari
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c) g) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b g) := by
   obtain ⟨ρ, h0, h1, hr⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le hc
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.isAdmissibleSubst_translateSubst h1.le hr) h0 h1 hg, Finset.sum_eq_single b]
-  · rw [formalPartialDeriv_translateSubst, if_pos rfl, mul_one]
-  · intro a _ hab; rw [formalPartialDeriv_translateSubst, if_neg hab, mul_zero]
+  · rw [formalPartialDeriv_translateSubst, ite_eq_left rfl, mul_one]
+  · intro a _ hab; rw [formalPartialDeriv_translateSubst, ite_eq_right hab, mul_zero]
   · simp
 
 lemma evalTsum_det {c : Fin j → F} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c) (M : Matrix (Fin j) (Fin j) (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F))
@@ -68,7 +68,7 @@ lemma jacobianAtOrigin_recenterSubConstantCoeff_ne_zero {β : Fin j → Desingul
       κ • (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (β a)).map (Desingularization.NonarchimedeanAnalysis.evalTsum c) := by
     ext a b
     simp only [Matrix.of_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul]
-    rw [coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, map_sub, coeff_C, if_neg (by simp), sub_zero, coeff_single_eq_constantCoeff_formalPartialDeriv,
+    rw [coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, map_sub, coeff_C, ite_eq_right (by simp), sub_zero, coeff_single_eq_constantCoeff_formalPartialDeriv,
       formalPartialDeriv_comp_translateSubst hc (hβ a), Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.constantCoeff_comp (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_translateSubst hc) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hβ a) b)]
     congr 2; funext l; simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
   rw [Desingularization.LogResolution.FiberSystems.jacobianAtOrigin, hent, Matrix.det_smul,

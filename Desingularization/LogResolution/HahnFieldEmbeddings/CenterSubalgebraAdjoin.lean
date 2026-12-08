@@ -30,7 +30,7 @@ def extendedPointFun (Z : GaussExtension Y) (x : Ω) : Ω := by
 
 theorem extendedPointFun_eq (Z : GaussExtension Y) {x : Ω} (hx : x ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b) : extendedPointFun Z x = Z.Qb ⟨x, hx⟩ := by
   unfold extendedPointFun
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
 
 theorem chart_centerRing_le_centerSubalgebraAdjoin (Z : GaussExtension Y) : Z.R₁.R ≤ centerSubalgebraSupAdjoin Z.R₁ (Fin.append a Y.c) := fun x hx =>
   ⟨x, (le_sup_left : Z.R₁.R ≤ Z.R₁.R ⊔ Algebra.adjoin k (Set.range (Fin.append a Y.c))) hx, 1, one_mem _,

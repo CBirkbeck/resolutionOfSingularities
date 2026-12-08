@@ -56,7 +56,7 @@ theorem isGaussTuple_coeff_le_eval {L : IntermediateField k Ω} {N : ℕ} {a : F
     rw [Finset.sum_eq_single m]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hb (Finsupp.single_injective l h)
     · intro h
@@ -126,7 +126,7 @@ theorem coeff_mul_pow_le_eval_of_map_eq_mul_one_add (hw : ∀ c : k, c ≠ 0 →
           mul_le_mul_of_nonneg_left (hint m e) bot_le
       _ = w (H.coeff m) := mul_one _
       _ ≤ _ := isGaussTuple_coeff_le_eval hG l H hCoeffsIn m
-  rw [hHe, hg, hG'c, if_pos (Finset.mem_range.2 (by omega)), map_mul, map_pow] at hle
+  rw [hHe, hg, hG'c, ite_eq_left (Finset.mem_range.2 (by omega)), map_mul, map_pow] at hle
   exact hle
 
 end TorusInvariantField

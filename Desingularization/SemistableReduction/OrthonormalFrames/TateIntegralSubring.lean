@@ -86,7 +86,7 @@ lemma norm_coeff_le_norm_evalAt (hG : AffinoidFrames.IsGaussVariables P w) {c : 
     rw [coeff_truncate]; split_ifs
     · exact hP J
     · exact P.zero_mem) I0
-  rw [coeff_truncate, if_pos (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
+  rw [coeff_truncate, ite_eq_left (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
     eval_truncate] at hgauss
   have h1 : ‖∑ I ∈ S, coeff I c * monomialValue w I‖ ≤ ε := by
     have e : ∑ I ∈ S, coeff I c * monomialValue w I = ev - (ev - ∑ I ∈ S, coeff I c * monomialValue w I) := by ring

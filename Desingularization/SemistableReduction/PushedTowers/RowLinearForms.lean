@@ -24,7 +24,7 @@ theorem rowLinearForm_one {R : Type*} [CommRing R] {e : ℕ} (l : Fin e) : rowLi
   rw [Finset.sum_eq_single l]
   · simp
   · intro b _ hb
-    rw [if_neg (Ne.symm hb), map_zero, zero_mul]
+    rw [ite_eq_right (Ne.symm hb), map_zero, zero_mul]
   · intro h
     exact absurd (Finset.mem_univ l) h
 

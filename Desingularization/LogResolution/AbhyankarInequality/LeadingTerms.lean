@@ -65,7 +65,7 @@ lemma exists_mem_eq_or_leading_term_of_hasLeadingTerms {κ L : IntermediateField
       have hid : l' + ∑ x ∈ S, f x * x = (l' + f xs * σ / u xs) + ∑ x ∈ S.erase xs, g x * x := by
         have h1 := (Finset.add_sum_erase S (fun x => f x * x) hxsS).symm
         have h2 : σ = e xs + ∑ x ∈ S.erase xs, e x := (Finset.add_sum_erase S e hxsS).symm
-        have h3 : e xs = u xs * xs := by simp only [he]; exact if_pos hM.symm
+        have h3 : e xs = u xs * xs := by simp only [he]; exact ite_eq_left hM.symm
         rw [h1, h2, h3]
         simp only [hgx, Finset.sum_sub_distrib, ← Finset.mul_sum]
         field_simp; ring

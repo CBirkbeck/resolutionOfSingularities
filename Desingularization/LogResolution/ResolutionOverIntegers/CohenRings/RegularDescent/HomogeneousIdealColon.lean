@@ -90,7 +90,7 @@ theorem exists_isWeightedHomogeneous_mem_not_mem {J : Ideal (MvPolynomial σ κ)
     (z : Ideal (MvPolynomial σ κ)) (hJz : ¬ J ≤ z) :
     ∃ s ∈ J, s ∉ z ∧ ∃ l, IsWeightedHomogeneous w s l := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   apply hJz
   rw [eq_span_isWeightedHomogeneous_of_isHomogeneous w hJ, Ideal.span_le]
   rintro g ⟨hgJ, l, hl⟩

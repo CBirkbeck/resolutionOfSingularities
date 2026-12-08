@@ -79,7 +79,7 @@ variable {k N : Type u} [Field k] [Field N] [Algebra k N] {p : ℕ} [hp : Fact p
 lemma isIntegral_minpoly_finrank_of_pow_mem (G : IntermediateField k N) (hG : ∀ x : N, x ^ p ∈ G) {w : N} (hw : w ∉ G) :
     IsIntegral G w ∧ minpoly G w = X ^ p - C ⟨w ^ p, hG w⟩ ∧ Module.finrank G G⟮w⟯ = p := by
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hG w⟩ : G)) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hw
     have hb' : (b : N) ^ p = w ^ p := by simpa using congrArg Subtype.val hb
@@ -179,11 +179,11 @@ lemma coeff_nsmul_pow_char {σ : Type} {B : Type u} [Field B] [CharP B p] (P : M
   by_cases hJ : J ∈ P.support
   · rw [Finset.sum_eq_single J]
     · simp
-    · intro K _ hK; rw [if_neg]; exact fun h => hK (eq_of_nsmul_eq_nsmul h)
+    · intro K _ hK; rw [ite_eq_right]; exact fun h => hK (eq_of_nsmul_eq_nsmul h)
     · intro h; exact absurd hJ h
   · rw [Finset.sum_eq_zero]
     · rw [MvPolynomial.notMem_support_iff.1 hJ, zero_pow hp.out.ne_zero]
-    · intro K hK; rw [if_neg]; rintro h; rw [eq_of_nsmul_eq_nsmul h] at hK; exact hJ hK
+    · intro K hK; rw [ite_eq_right]; rintro h; rw [eq_of_nsmul_eq_nsmul h] at hK; exact hJ hK
 
 lemma sum_C_mul_eq_zero_of_sum_C_mul_pow_eq_zero {σ : Type} {B : Type u} [Field B] [CharP B p] {μ : B → B} (hμ : IsPthRootFunctional p μ) {r : ℕ}
     (b : Fin r → B) (P : Fin r → MvPolynomial σ B)

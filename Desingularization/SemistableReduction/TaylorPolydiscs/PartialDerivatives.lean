@@ -139,8 +139,8 @@ lemma partialDeriv_mul (a : Fin j) (x y : G.E) : partialDeriv G a (x * y) = x * 
   simp only [partialDeriv_apply, map_mul, coeff_single_one_mul, constantCoeff_taylor]; ring
 
 lemma partialDeriv_psi_pBasis (a : Fin j) : partialDeriv G a (G.ψ (G.u a)) = 1 := by
-  rw [partialDeriv_apply, G.taylor_coordinate, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
-    coeff_X, if_pos rfl]
+  rw [partialDeriv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add,
+    coeff_X, ite_eq_left rfl]
 
 lemma norm_partialDeriv_le (a : Fin j) (x : G.E) : ‖partialDeriv G a x‖ ≤ ‖x‖ := G.norm_coeff_taylor_le x _
 
@@ -157,13 +157,13 @@ lemma coeff_single_artinSchreierSubst (a b : Fin j) {R : Type u} [NormedField R]
   unfold artinSchreierSubst
   split_ifs with h
   · subst h
-    rw [map_sub, X_pow_eq, coeff_monomial, if_neg, coeff_C_mul, coeff_X, if_pos rfl]
+    rw [map_sub, X_pow_eq, coeff_monomial, ite_eq_right, coeff_C_mul, coeff_X, ite_eq_left rfl]
     · ring
     · intro h2
       have := congrArg (fun f => f b) h2
       simp at this
       exact hp.out.one_lt.ne this
-  · rw [coeff_X, if_neg]
+  · rw [coeff_X, ite_eq_right]
     intro h2
     exact h (Finsupp.single_left_injective one_ne_zero h2.symm)
 

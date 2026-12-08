@@ -44,7 +44,7 @@ theorem gauss_C_of_toFun_eq_one {σ : Type} (w : SeminormPoint k K) (x : K) (hx 
   · have hb : BddAbove (Set.range fun d => w.v (coeff d (C x : MvPowerSeries σ K))) :=
       ⟨1, by rintro _ ⟨d, rfl⟩; exact hle d⟩
     refine le_ciSup_of_le hb 0 ?_
-    rw [coeff_C, if_pos rfl, hx]
+    rw [coeff_C, ite_eq_left rfl, hx]
 
 theorem lcIndep_zero {σ : Type} (w : SeminormPoint k K) (F G : Fin 0 → MvPowerSeries σ K) : LeadingCoeffsAlgIndependent w F G := by
   intro D q _ hα _

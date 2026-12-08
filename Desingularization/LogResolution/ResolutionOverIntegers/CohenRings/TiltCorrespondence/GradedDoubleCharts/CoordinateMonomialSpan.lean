@@ -53,7 +53,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro i
     rw [← mul_pow]
     congr 1
-    simp only [hax, hlam, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dif_pos i.2]
+    simp only [hax, hlam, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dite_eq_left i.2]
     exact mul_div_cancel₀ _ ((map_ne_zero _).2 (hx0 i.1 i.2))
   have E : algebraMap K₁ K₂ (∏ l, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc l ^ zc.C.α l) * c = (∏ i, X i ^ α i) * d := by
     rw [map_prod]

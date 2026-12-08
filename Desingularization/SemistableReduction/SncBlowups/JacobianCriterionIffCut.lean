@@ -81,7 +81,7 @@ theorem jacobianCriterionIffCut_of_dimensionFormula {k : Type u} [Field k] (hS :
         rw [Matrix.of_apply, ← ht i, hc3, Matrix.one_apply]
         by_cases h : i = l
         · subst h; simp
-        · rw [if_neg h, if_neg]
+        · rw [ite_eq_right h, ite_eq_right]
           intro h'
           apply h
           have := congrArg Fin.val h'

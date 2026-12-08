@@ -112,7 +112,7 @@ theorem exists_finsupp_sum_eq_of_mem_iSup (Q : (Fin n → ℤ) → Submodule k L
   · refine ⟨Finsupp.single m x, fun m' => ?_, by simp⟩
     by_cases h : m = m'
     · subst h; simpa using hx
-    · rw [Finsupp.single_apply, if_neg h]; exact Submodule.zero_mem _
+    · rw [Finsupp.single_apply, ite_eq_right h]; exact Submodule.zero_mem _
   · obtain ⟨f, hf, rfl⟩ := hx
     obtain ⟨g, hg, rfl⟩ := hy
     refine ⟨f + g, fun m => ?_, ?_⟩

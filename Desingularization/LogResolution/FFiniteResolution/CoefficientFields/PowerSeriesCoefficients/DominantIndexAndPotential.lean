@@ -559,7 +559,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
   have htoppos : 0 < w ((Pk k).eval β) * (r ^ q) ^ k :=
     lt_of_lt_of_le (mul_pos ((Valuation.pos_iff w).2 hβK) (pow_pos (pow_pos hr _) _)) (htop.2.1 K le_rfl)
   have hn : Q.coeff (q * k) = (Pk k).eval β := by
-    have := hcoef k 0 hq0; rw [add_zero] at this; rw [this, if_pos htop.1, hA0]
+    have := hcoef k 0 hq0; rw [add_zero] at this; rw [this, ite_eq_left htop.1, hA0]
   have hpowr : ∀ k' i, r ^ (q * k' + i) = r ^ i * (r ^ q) ^ k' := fun k' i => by
     rw [← pow_mul, ← pow_add]; ring_nf
   have hval : ∀ idx, w (Q.coeff idx) * r ^ idx ≤ w (Q.coeff (q * k)) * r ^ (q * k) ∧
@@ -572,7 +572,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
     rw [hn, show r ^ (q * k) = (r ^ q) ^ k from pow_mul r q k]
     rw [hdm, hcoef k' i hi, hpowr k' i]
     by_cases hk' : k' ≤ K
-    · rw [if_pos hk']
+    · rw [ite_eq_left hk']
       by_cases hP : Pk k' = 0
       · have : A k' = 0 := by simp [hAdef, hP]
         rw [this, coeff_zero, map_zero, zero_mul]
@@ -595,7 +595,7 @@ theorem card_roots_comp_X_add_C_of_isLargestDominantIndex (Pk : ℕ → Polynomi
           rw [hkeq] at hd2 ⊢
           rw [← mul_assoc]
           exact mul_lt_mul_of_pos_right (hd2 i hipos) (pow_pos (pow_pos hr _) _)
-    · rw [if_neg hk', map_zero, zero_mul]; exact ⟨zero_le, fun _ => htoppos⟩
+    · rw [ite_eq_right hk', map_zero, zero_mul]; exact ⟨zero_le, fun _ => htoppos⟩
   have hQ0 : Q ≠ 0 := fun h0 => by
     have := htoppos; rw [← hn, h0, coeff_zero, map_zero, zero_mul] at this; exact lt_irrefl _ this
   have hcard := ((Desingularization.LogResolution.Henselization.HenselizationField.newtonPolygonRootCount w) Q r (q * k) hQ0 hr (fun i => (hval i).1)).1 (fun i hi => (hval i).2 hi)

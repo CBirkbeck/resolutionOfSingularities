@@ -60,7 +60,7 @@ theorem ratRankAdjoinLe : RatRankAdjoinLe (X := X) (Y := Y) := by
   have hu0 : Y.u ≠ 0 := by
     intro h
     have h2 : ‖Y.u‖₊ = Y.ru := (MonomialElements.nnnorm_parameter_and_nnnorm_pushVariables Y).1
-    rw [h, nnnorm_zero] at h2
+    rw [h, nnNorm_zero] at h2
     exact (ne_of_lt Y.ru_pos) h2
   have huV : logValue (normValuation Ω) Y.u ∈ V := by
     have huK : Y.u ∈ adjoinTuple K ![Y.u] := (le_sup_right : IntermediateField.adjoin k (Set.range ![Y.u]) ≤ adjoinTuple K ![Y.u])

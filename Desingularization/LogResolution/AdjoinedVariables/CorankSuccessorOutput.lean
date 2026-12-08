@@ -108,7 +108,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
       X.C₂.IsMonomial ((St.Ax (lA i)).coeff e f) := fun i hi => by
     obtain ⟨f, e, t, ht, hft, h1, h2⟩ := hWu (lA i) hi
     have hc0 : (St.Ax (lA i)).coeff e f ≠ 0 := by
-      intro h0; rw [h0, nnnorm_zero, zero_mul] at hft; exact absurd hft (not_lt.2 zero_le)
+      intro h0; rw [h0, nnNorm_zero, zero_mul] at hft; exact absurd hft (not_lt.2 zero_le)
     have hf0 : (f : Desingularization.AbsorbingWords.RealHahnSeries κ) ≠ 0 := by
       intro h0
       have : f = 0 := Subtype.ext h0
@@ -229,7 +229,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
     have hzK : T (St.var (lA i)) ∈ adjoinTuple K₀ T :=
       (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨_, rfl⟩)
     have hz0 : T (St.var (lA i)) ≠ 0 := by
-      intro h0; have h := St.var_norm (lA i); rw [h0, nnnorm_zero] at h
+      intro h0; have h := St.var_norm (lA i); rw [h0, nnNorm_zero] at h
       exact absurd h.symm (ne_of_gt (hthpos (lA i)))
     have hzm : X.C₂.IsMonomial (T (St.var (lA i))) := (hEs _ (memE _ hz0 (Or.inr (Or.inl ⟨_, rfl⟩)))).1
     have hzρ : ‖T (St.var (lA i))‖₊ * X.ρA < 1 := by rw [St.var_norm, hXρ]; exact hthρ _
@@ -252,7 +252,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
   choose A' iz hExt hGA hSgR hA0 hM hcap hth using hball
   have hzb0 : ∀ i, Z.b i ≠ 0 := fun i h0 => by
     have h := Z.gauss.1 i
-    rw [show normValuation _ (Z.b i) = ‖Z.b i‖₊ from rfl, h0, nnnorm_zero] at h
+    rw [show normValuation _ (Z.b i) = ‖Z.b i‖₊ from rfl, h0, nnNorm_zero] at h
     exact absurd h.symm (ne_of_gt (Z.r_mem i).1)
   have hmemZ : ∀ y ∈ insert Y.u (Set.range Z.b), y ∈ adjoinTuple (adjoinTuple (adjoinTuple K₀ T) ![Y.u]) Z.b := by
     intro y hy
@@ -299,7 +299,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
     fun Φ i hΦ => hCKst N a _ hGsw Φ.iso Φ.apply_param_eq hCG Φ.linked (hTorf Φ i hΦ), fun l => ?_⟩
   by_cases hl : ∃ i, lA i = l
   · obtain ⟨i, hi1, hi2⟩ : ∃ i, hl.choose = i ∧ lA i = l := ⟨_, rfl, hl.choose_spec⟩
-    rw [hzf l, dif_pos hl, hi1]
+    rw [hzf l, dite_eq_left hl, hi1]
     subst hi2
     have hval : Fin.append T (Fin.append ![Y.u] Z.b) (Fin.natAdd j (Fin.natAdd 1 (iz i))) = Z.b (iz i) := by
       rw [Fin.append_right, Fin.append_right]
@@ -309,7 +309,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
     have hT := ScaledCoefficients.scaledCoeffs_chartOfEq_of_isExtensionTo (Fin.append ![Y.u] Z.b) hLeq (St.Ax (lA i)) _ _ hRuf.symm (A' i) (hExt i) A'' hA''
       C' (Z.b (iz i))
     exact ⟨hT.1 (hRC' i).1, fun hlt => hT.2 ((hRC' i).2 hlt)⟩
-  · rw [hzf l, dif_neg hl]
+  · rw [hzf l, dite_eq_right hl]
     have hval : Fin.append T (Fin.append ![Y.u] Z.b) (Fin.castAdd (1 + Z.m) (St.var l)) = T (St.var l) :=
       Fin.append_left _ _ _
     rw [hval]
@@ -319,7 +319,7 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
     have hzK : T (St.var l) ∈ adjoinTuple K₀ T :=
       (le_sup_right : adjoin k (Set.range T) ≤ adjoinTuple K₀ T) (subset_adjoin k _ ⟨_, rfl⟩)
     have hz0 : T (St.var l) ≠ 0 := by
-      intro h0; have h := St.var_norm l; rw [h0, nnnorm_zero] at h; exact absurd h.symm (ne_of_gt hth0)
+      intro h0; have h := St.var_norm l; rw [h0, nnNorm_zero] at h; exact absurd h.symm (ne_of_gt hth0)
     have hz1 : ‖T (St.var l)‖₊ < 1 := by
       rw [St.var_norm]
       calc (St.Ax l).radius = (St.Ax l).radius * 1 := (mul_one _).symm
@@ -329,8 +329,8 @@ theorem existsStabilizingChart_of_isSemiInvariant_norm_aeval (hTP : ExistsLetter
       fun _ => rfl, Or.inl ⟨_, St.var_mem l, rfl⟩, ?_⟩
     obtain ⟨f, e, he, hf0, heq, hfW, hcoW⟩ := (hWt l) htight
     have hco0 : (St.Ax l).coeff e f ≠ 0 := by
-      intro h0; rw [h0, nnnorm_zero, zero_mul] at heq
-      exact hf0 (nnnorm_eq_zero.1 heq.symm)
+      intro h0; rw [h0, nnNorm_zero, zero_mul] at heq
+      exact hf0 (nnNorm_eq_zero.1 heq.symm)
     exact ScaledCoefficients.scaledCoeffsIntegral_of_reflTransGen_isToricRefinement hTA hCK hB (adjoinTuple K₀ T) (St.Ax l) N a (T (St.var l)) (St.par l) (St.family (St.fam l))
       (Fin.append ![Y.u] Z.b) rf (StabilizingChartTheoremCorankSucc.chartOfEq hLeq R₀) (StabilizingChartTheoremCorankSucc.chartOfEq hLeq C') (FFf (St.fam l)) hchf (St.axG l) hSmallFiniteType hFull hGa hrf
       (MonomialElements.isGaussTuple_of_le le_sup_right hGfin) (St.isAx l) (St.var_norm l)

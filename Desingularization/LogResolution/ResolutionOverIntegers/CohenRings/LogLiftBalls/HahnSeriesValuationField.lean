@@ -47,7 +47,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   map_mul' x y := by simp
   map_add_le_max' x y := by
     show ‖((x : Desingularization.AbsorbingWords.RealHahnSeries L) + (y : Desingularization.AbsorbingWords.RealHahnSeries L))‖₊ ≤ max ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ ‖(y : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊
-    exact IsUltrametricDist.nnnorm_add_le_max _ _
+    exact IsUltrametricDist.nnNorm_add_le_max _ _
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.PerfectCompleteValuationField.normValuation_apply (x : ClosedUnitBall L) : normValuation x = ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ := rfl
 

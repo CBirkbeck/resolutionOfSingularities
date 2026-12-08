@@ -33,7 +33,7 @@ theorem norm_det_submatrix_eq_one_and_det_mul_eq (A B : Matrix (Fin j) (Fin j) Q
     ext m b
     rw [Matrix.mul_apply]
     have := H m (baseEmbedding hj b)
-    rw [dif_pos (show ((baseEmbedding hj b : Fin n) : ℕ) < j from b.2)] at this
+    rw [dite_eq_left (show ((baseEmbedding hj b : Fin n) : ℕ) < j from b.2)] at this
     exact this
   have hdet : A.det * Tu.det = B.det := by rw [← Matrix.det_mul, hAB]
   refine ⟨?_, hdet⟩
@@ -47,7 +47,7 @@ theorem norm_det_submatrix_eq_one_and_det_mul_eq (A B : Matrix (Fin j) (Fin j) Q
       ext m u
       rw [Matrix.mul_apply]
       have := H m b
-      rw [dif_neg hb] at this
+      rw [dite_eq_right hb] at this
       exact this
     have : v = 0 := by
       rw [← Matrix.nonsing_inv_mul_cancel_left A v hA, hv, Matrix.mul_zero]

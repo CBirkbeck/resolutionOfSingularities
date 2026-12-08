@@ -45,7 +45,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
         (by
           show (∏ m, τ m ^ L.a i m) ^ CB.α i = 0
           rw [h0', zero_pow (by have := CB.α_pos i hi; omega)])
-    have hν : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, if_pos hi]
+    have hν : CB.logFactor i = CB.coord i := by simp only [StrictLogChart.logFactor, ite_eq_left hi]
     have hle : untiltNorm Vp ξ ((jQ.comp L.Φ) (CB.coord i) - jb (CB.coord i)) / untiltNorm Vp ξ (jb (CB.logFactor i)) ≤
         Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp CB jb (jQ.comp L.Φ) :=
       Finset.le_sup (f := fun i => untiltNorm Vp ξ ((jQ.comp L.Φ) (CB.coord i) - jb (CB.coord i)) /

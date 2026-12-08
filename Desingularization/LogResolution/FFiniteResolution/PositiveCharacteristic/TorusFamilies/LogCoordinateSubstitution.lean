@@ -59,7 +59,7 @@ theorem coeff_subst_mem_of_hasZeroConstantCoeffIn (hBallTranslationProperties : 
     (hF : ∀ d, d ≠ 0 → coeff d F ∈ S) (d' : Fin N' →₀ ℕ) (hd' : d' ≠ 0) : coeff d' (subst c F) ∈ S := by
   have hs : HasSubst c := hasSubst_of_constantCoeff_zero fun a => (hc a).2
   have hsplit : F = C (constantCoeff F) + (F - C (constantCoeff F)) := by ring
-  rw [hsplit, subst_add hs, subst_C, map_add, coeff_C, if_neg hd', zero_add]
+  rw [hsplit, subst_add hs, subst_C, map_add, coeff_C, ite_eq_right hd', zero_add]
   have h1 := hBallTranslationProperties.deg (R := z) c (F - C (constantCoeff F)) hc d'
   unfold spanIn at h1
   have hle : Submodule.span z {g | ∃ d, Finsupp.degree d ≤ Finsupp.degree d' ∧
@@ -69,7 +69,7 @@ theorem coeff_subst_mem_of_hasZeroConstantCoeffIn (hBallTranslationProperties : 
     by_cases h0 : d = 0
     · subst h0
       simp [S.zero_mem]
-    · rw [map_sub, coeff_C, if_neg h0, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right h0, sub_zero]
       exact hF d h0
   exact hle h1
 end

@@ -104,8 +104,8 @@ theorem exists_away_forall_eq_spanIn_singleton (hB : ChartAxioms k) {π : IdealS
   refine ⟨f, hfB, hfu, fun R' hR' => ?_⟩
   have h0 := hf R' hR' 0 (by simp)
   have h1 := hf R' hR' 1 (by simp)
-  simp only [if_true] at h0
-  simp only [one_ne_zero, if_false] at h1
+  simp only [ite_true] at h0
+  simp only [one_ne_zero, ite_false] at h1
   have hR'B : R' ∈ spec B := by
     rw [(hB.away_chart hBc hfB hfu.2.1).2] at hR'
     exact hR'.1

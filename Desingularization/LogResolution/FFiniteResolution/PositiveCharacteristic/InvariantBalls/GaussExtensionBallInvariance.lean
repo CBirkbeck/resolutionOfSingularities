@@ -202,7 +202,7 @@ theorem gaussExtensionInvariantUnderBall_of_gaussBoundRules (hGaussBoundRules : 
           rw [hqa, hq]; simp [map_C, map_X]
         rw [apply_eq_C_add_X_inl qe tor _ a (hti' _) h1, hsub2, map_one, one_mul]
         simp [he]
-    · simp only [Sum.elim_inr, if_true]
+    · simp only [Sum.elim_inr, ite_true]
       rw [hQ, hD, apply_eq_C_mul_one_add_X_inr qe tor (v b) b (htv b) (hqeE.2 b), hsub1, map_one, one_mul]
   · intro j hj
     obtain ⟨j', rfl⟩ := e.surjective j

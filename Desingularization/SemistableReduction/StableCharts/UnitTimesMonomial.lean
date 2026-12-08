@@ -56,7 +56,7 @@ theorem IsUnitTimesMonomial.mem_of_norm_eq_one {z : Ω} (h : IsUnitTimesMonomial
   rw [norm_mul, h1, one_mul] at hz
   have hz' : ∏ l, normValuation Ω (C.x l) ^ e l = 1 := by
     have : ‖∏ l, C.x l ^ e l‖₊ = 1 := NNReal.eq (by simpa using hz)
-    rw [nnnorm_prod] at this; simp_rw [nnnorm_zpow] at this; exact this
+    rw [nnNorm_prod] at this; simp_rw [nnNorm_zpow] at this; exact this
   have he := C.valIndep.2 e hz'
   subst he
   simpa using hU

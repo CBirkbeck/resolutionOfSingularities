@@ -13,7 +13,7 @@ theorem artinSchreierSubextensionExists_of_isTrivialOnBase {k : Type u} [Field k
     (hw : IsTrivialOnBase k Ω w) : LocalMonomialization.ArtinSchreierSubextensionExists k Ω w p := by
   intro E L hG hEL hsep hne hdiv hres
   have hp := hpf.out
-  obtain ⟨a, haL, haE⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hEL hne)
+  obtain ⟨a, haL, haE⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hEL hne)
   have has : IsSeparable E a := hsep a haL
   have hai : IsIntegral E a := has.isIntegral
   set f := minpoly E a with hf

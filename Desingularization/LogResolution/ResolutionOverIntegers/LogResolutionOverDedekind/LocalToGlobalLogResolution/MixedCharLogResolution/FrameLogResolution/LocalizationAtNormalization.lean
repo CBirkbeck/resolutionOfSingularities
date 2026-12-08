@@ -80,7 +80,7 @@ theorem dominates_localizationAt_normalization_of_isMaximal (hb : Desingularizat
         (normalization S).val.toRingHom (Polynomial.eval₂ f y q) := rfl
     rw [e, Polynomial.hom_eval₂]
     exact hq0
-  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal' f hf M
+  have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal f hf M
   have : IsLocalRing S := hb.loc_iff.1 hS
   have heq := IsLocalRing.eq_maximalIdeal hmax
   have hxm : (⟨x, hx.1⟩ : S) ∈ IsLocalRing.maximalIdeal S := by

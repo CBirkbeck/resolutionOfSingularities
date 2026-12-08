@@ -232,7 +232,7 @@ theorem isAlgebraic_residueOfNormLeOne_of_monic (E₀ : Subring D.Kb) (hPf : ∀
     have h1 := congrArg (fun r : Polynomial L => ((r.coeff f.natDegree : L) : Desingularization.NonarchimedeanAnalysis.NormResidueField D.KbP)) hq
     simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at h1
     rw [Finset.sum_ite_eq] at h1
-    simp only [Finset.mem_range, Nat.lt_succ_self, if_true, cf, hf.coeff_natDegree, residueOfNormLeOne_one] at h1
+    simp only [Finset.mem_range, Nat.lt_succ_self, ite_true, cf, hf.coeff_natDegree, residueOfNormLeOne_one] at h1
     exact one_ne_zero h1
   · simp only [q, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     have h0 : residueOfNormLeOne (f.eval w) = 0 := (residueOfNormLeOne_eq_zero_iff hlt.le).2 hlt
@@ -252,7 +252,7 @@ theorem norm_coeff_le_norm_sum_gaussVar_monomials (π'' : D.Kb) (hπ : ‖π''�
     ∑ d ∈ S, MvPolynomial.monomial d (x d * (π'' ^ d.degree)⁻¹)
   have hcoeff : F.coeff d0 = x d0 * (π'' ^ d0.degree)⁻¹ := by
     simp only [F, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq' S d0, if_pos hd0]
+    rw [Finset.sum_ite_eq' S d0, ite_eq_left hd0]
   have hev : MvPolynomial.eval₂ D.emb D.Y F =
       ∑ d ∈ S, D.emb (x d) * d.prod (fun i n => (D.Y i / D.emb π'') ^ n) := by
     simp only [F, MvPolynomial.eval₂_sum, MvPolynomial.eval₂_monomial]
@@ -365,7 +365,7 @@ theorem existsAlgIndepReductionsCharP_of_coordQuotientIsIntegralCharP (hII : Coo
     rw [e1, Fintype.sum_sigma]
     simp only [apply_ite D.emb, map_zero, ite_mul, zero_mul]
     rw [Finset.sum_eq_single i]
-    · simp only [if_true]
+    · simp only [ite_true]
     · intro j _ hj; simp [hj]
     · simp
   refine ⟨∑ i, n i, A, C, fun i l => ?_, fun i => by rw [hsum i, hz1 i], fun F hF1 hF => ?_⟩
@@ -391,7 +391,7 @@ theorem existsAlgIndepReductionsCharP_of_coordQuotientIsIntegralCharP (hII : Coo
       intro hP0
       have h1 := congrArg (fun Q : MvPolynomial (Fin D.e'') (baseResidueField D) => ((Q.coeff I0 : baseResidueField D) : Desingularization.NonarchimedeanAnalysis.NormResidueField D.KbP)) hP0
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply] at h1
-      rw [Finset.sum_ite_eq' F.support I0, if_pos hI0s] at h1
+      rw [Finset.sum_ite_eq' F.support I0, ite_eq_left hI0s] at h1
       have : ‖D.emb (F.coeff I0)‖ < 1 := (residueOfNormLeOne_eq_zero_iff (hx I0 hI0s)).1 h1
       rw [D.emb_iso, hI0] at this; exact lt_irrefl _ this
     exact hP0 ((algebraicIndependent_iff.1 hφ) P hP)
@@ -566,7 +566,7 @@ theorem algebraicIndependent_of_norm_eval_eq_one (ξ : Kb →+* Om) (hξ : ∀ x
       intro h; apply hd0; exact Subtype.ext (Subtype.ext h)
     rw [← hξ]; exact norm_eq_one_of_norm_sub_lt_one (hF _ (G.coeff d0).1.2 hne) (by rw [hξ]; exact hz1 d0) (hz2 d0)
   have h1 := hind F (fun I => by rw [hcoeff]; split_ifs; exacts [hz1 I, by simp])
-    ⟨d0, by rw [hcoeff, if_pos hd0s, hzd0]⟩
+    ⟨d0, by rw [hcoeff, ite_eq_left hd0s, hzd0]⟩
   have hev : MvPolynomial.eval₂ ξ y F = ∑ d ∈ G.support, ξ (z d) * d.prod (fun i n => y i ^ n) := by
     simp only [F, MvPolynomial.eval₂_sum, MvPolynomial.eval₂_monomial]
   have hag : (((MvPolynomial.aeval ybar G : F₁)) : Om) =
@@ -792,9 +792,9 @@ lemma norm_taylorEval_sub_anchor_le (c : D.kst) : ‖taylorEval D c - D.emb (D.a
   rw [map_sub, coeff_C]
   by_cases h0 : I = 0
   · subst h0
-    rw [if_pos rfl, coeff_taylorSeries]
+    rw [ite_eq_left rfl, coeff_taylorSeries]
     simp [coeff_zero_eq_constantCoeff_apply, D.tk_c, D.ρ'_pos.le]
-  · rw [if_neg h0, sub_zero]
+  · rw [ite_eq_right h0, sub_zero]
     refine (norm_coeff_taylorSeries_le D c I).trans (pow_le_of_le_one D.ρ'_pos.le D.ρ'_lt.le ?_)
     rwa [Ne, Finsupp.degree_eq_zero_iff]
 
@@ -916,7 +916,7 @@ lemma norm_coeff_le_norm_evalTsum_gaussVar (G : MvPowerSeries (Fin D.e'') D.KbP)
     rw [MvPolynomial.eval₂_monomial, hg]; rfl
   have hcF : F.coeff μ = g μ := by
     rw [MvPolynomial.coeff_sum]; simp only [MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq', if_pos hμ]
+    rw [Finset.sum_ite_eq', ite_eq_left hμ]
   have hge : t ≤ ‖∑ I ∈ s, coeff I G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (gaussVar D) I‖ := by
     rw [hfin]; have := norm_coeff_le_norm_eval₂_gaussVar D F μ; rwa [hcF, ← D.emb_iso, ← hg] at this
   have htail : ‖∑' x : {x // x ∉ s}, coeff x.1 G * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (gaussVar D) x.1‖ < t := by
@@ -965,7 +965,7 @@ lemma sum_emb_mul_taylorAnchor_eq_evalTsum_phiSeries [Fact p.Prime] [CharP D.Kb 
 lemma norm_sum_emb_mul_taylorAnchor_eq_one (hΦ : PhiResidueIndep D a c) (i : Fin D.e'') : ‖∑ l, D.emb (a i l) * D.alP (c l)‖ = 1 := by
   classical
   have := hΦ (MvPolynomial.X i) (fun I => by
-      rw [MvPolynomial.coeff_X']; split_ifs <;> simp)
+      rw [MvPolynomial.coeff_X]; split_ifs <;> simp)
     ⟨Finsupp.single i 1, by rw [MvPolynomial.coeff_X]; simp⟩
   rwa [MvPolynomial.eval₂_X] at this
 
@@ -1107,7 +1107,7 @@ theorem algebraicIndependent_of_norm_coeff_sub_lt_one [Fact p.Prime] [CharP D.Kb
     obtain ⟨ν, hν'⟩ := MvPolynomial.ne_zero_iff.mp hG0
     have hν : ν ∈ G.support := MvPolynomial.mem_support_iff.mpr hν'
     refine ⟨ν, ?_⟩
-    rw [hcF, if_pos hν]
+    rw [hcF, ite_eq_left hν]
     have hne : ((G.coeff ν : liftableResidues ξ hξ F₁ hF) : F₁) ≠ 0 := by
       intro h; exact (MvPolynomial.mem_support_iff.mp hν) (Subtype.ext (by simpa using h))
     have h1 : ‖(((G.coeff ν : liftableResidues ξ hξ F₁ hF) : F₁) : Om)‖ = 1 :=

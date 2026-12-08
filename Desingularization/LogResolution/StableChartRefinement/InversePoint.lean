@@ -26,7 +26,7 @@ theorem exists_subalgebra_eq_localHenselization (hB : IsLargeHahnField k Ω) (hc
   obtain ⟨S, hS, hRS, h1, hinv⟩ := (HahnFieldRefinements.chartHenselizationClosed (normValuation_algebraMap_eq_one hB) κ L C hG).1
   refine ⟨S, hS, hRS, fun f hf => ?_, fun f hf hn => hinv f hf ?_⟩
   · have := h1 f hf; rw [normValuation_eq_nnnorm] at this; exact_mod_cast this
-  · rw [normValuation_eq_nnnorm]; exact NNReal.eq (by rw [coe_nnnorm]; exact hn)
+  · rw [normValuation_eq_nnnorm]; exact NNReal.eq (by rw [coe_nnNorm]; exact hn)
 
 noncomputable def inversePoint (Y : PushedValuationWithFamilies X) (w : Fin X.e → Ω) : MvPolynomial (Fin X.e) (centerSubring X.C₃) →+* Ω :=
   Desingularization.HenselianFunctions.evalPoint (X.T₄ (pointAtParameter Y w)) fun i => X.T₄ (pointAtParameter Y w) X.ν₃ * parameterDivUnit Y w i

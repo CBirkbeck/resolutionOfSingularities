@@ -94,19 +94,19 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
       · simp only [norm_zero]; positivity
   have hsplit : ∀ d, f d = (if d ∈ box n M then f d else 0) + ∑ i, g i d := fun d => by
     by_cases hd : d ∈ box n M
-    · rw [if_pos hd, Finset.sum_eq_zero, add_zero]
+    · rw [ite_eq_left hd, Finset.sum_eq_zero, add_zero]
       intro i _
-      exact if_neg fun h => absurd (mem_box_iff.1 hd i) (not_le.2 h.lt_apply)
+      exact ite_eq_right fun h => absurd (mem_box_iff.1 hd i) (not_le.2 h.lt_apply)
     · have h : ∃ j, M < d j := by
         by_contra h; push Not at h; exact hd (mem_box_iff.2 h)
-      rw [if_neg hd, zero_add, Finset.sum_eq_single (Classical.choose h)]
-      · exact (if_pos ⟨h, rfl⟩).symm
-      · intro i _ hi; exact if_neg fun ⟨_, h'⟩ => hi h'.symm
+      rw [ite_eq_right hd, zero_add, Finset.sum_eq_single (Classical.choose h)]
+      · exact (ite_eq_left ⟨h, rfl⟩).symm
+      · intro i _ hi; exact ite_eq_right fun ⟨_, h'⟩ => hi h'.symm
       · simp
   have hb : HasSum (fun d => if d ∈ box n M then f d else 0) (∑ d ∈ box n M, f d) := by
     have := hasSum_sum_of_ne_finset_zero (f := fun d => if d ∈ box n M then f d else 0) (s := box n M)
-      (fun d hd => if_neg hd) (L := SummationFilter.unconditional _)
-    rwa [Finset.sum_congr rfl fun d hd => if_pos hd] at this
+      (fun d hd => ite_eq_right hd) (L := SummationFilter.unconditional _)
+    rwa [Finset.sum_congr rfl fun d hd => ite_eq_left hd] at this
   have hall : HasSum f (∑ d ∈ box n M, f d + ∑ i, ∑' d, g i d) := by
     have := hb.add (hasSum_sum (s := Finset.univ) fun i _ => (hgs i).hasSum)
     rwa [← funext hsplit] at this
@@ -132,7 +132,7 @@ theorem tsum_eq_sum_box_add_tailSeries {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) 
     · simp
   · intro d hd
     have hp : IsChosenExceedingIndex M d i := by
-      by_contra h; exact hd (if_neg h)
+      by_contra h; exact hd (ite_eq_right h)
     refine ⟨d - Finsupp.single i (M + 1), ?_⟩
     exact tsub_add_cancel_of_le (Finsupp.single_le_iff.2 hp.lt_apply)
 

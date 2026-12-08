@@ -78,8 +78,8 @@ theorem exists_lift_totalDegree_le_of_mem_reducedIdeal (hI : F.ReducedIdealEqWit
   · intro J
     by_cases hJ : J.degree ≤ F.dg
     · obtain ⟨a, ha, hb⟩ := hRed J
-      exact ⟨a, by rw [ha, coeff_coe_truncTotalDegree, if_pos hJ], hb⟩
-    · refine ⟨0, by rw [coeff_coe_truncTotalDegree, if_neg hJ]; rfl, ?_⟩
+      exact ⟨a, by rw [ha, coeff_coe_truncTotalDegree, ite_eq_left hJ], hb⟩
+    · refine ⟨0, by rw [coeff_coe_truncTotalDegree, ite_eq_right hJ]; rfl, ?_⟩
       rw [map_zero, MvPolynomial.coeff_eq_zero_of_totalDegree_lt (lt_of_le_of_lt hdeg (not_le.1 hJ))]
   · rw [← hGe, map_sub, coeff_coe_truncTotalDegree]
     split_ifs with hJ
@@ -252,7 +252,7 @@ theorem mem_spanMap_reducedIdeal_of_residueNorm_lt_one [CompleteSpace H] (hI : F
     intro t
     rw [hremcoeff]
     simp only [hpiv', apply_ite τ, map_one, map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true, hcs, sub_self]
+      Finset.mem_univ, ite_true, hcs, sub_self]
   have hremdeg : rem.totalDegree ≤ F.dg := by
     rw [hrem]
     refine (MvPolynomial.totalDegree_sub _ _).trans (max_le hgd ?_)

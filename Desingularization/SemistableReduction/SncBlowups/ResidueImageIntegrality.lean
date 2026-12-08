@@ -101,7 +101,7 @@ theorem exists_pow_mul_mem_residueImage_of_mem_normalization (hB : SubalgebraSpe
       · obtain ⟨i, hiO, hiξ, hiR⟩ := hc
         refine ⟨i, ⟨hOξ hiO, hiO, ?_⟩, hiR⟩
         rw [map_eq_zero_of_not_isUnitIn hρ (b := ⟨i, hOξ hiO⟩) hiξ, zero_mul]; exact Subalgebra.zero_mem _
-      · push_neg at hc
+      · push Not at hc
         have hRξ := le_of_forall_not_isUnitIn hB hR hOξ (fun i hi h1 h2 => hc i hi h1 h2)
         have hτR : τ ∈ residueImage ρ R :=
           hnorm R hR hRξ hRφ τ (isIntegral_of_le hB (residueImage_mono (le_of_mem_spec hR)) hint)

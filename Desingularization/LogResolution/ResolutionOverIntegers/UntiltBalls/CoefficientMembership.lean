@@ -81,11 +81,11 @@ theorem eval_trunc_rescaleByTeichmuller {n : ℕ} (N : ℕ) (ρ : O) (β : Fin n
       (MvPowerSeries.trunc' (WittVector p O) (boxIndex n N) H).coeff d = 0 := by
     intro H d hd
     rw [Finset.mem_Iic] at hd
-    rw [MvPowerSeries.coeff_trunc', if_neg hd]
+    rw [MvPowerSeries.coeff_trunc', ite_eq_right hd]
   rw [eval_eq_sum_coeff_mul_prod _ _ _ (hz _), eval_eq_sum_coeff_mul_prod _ _ _ (hz _)]
   refine Finset.sum_congr rfl fun d hd => ?_
   rw [Finset.mem_Iic] at hd
-  rw [MvPowerSeries.coeff_trunc', MvPowerSeries.coeff_trunc', if_pos hd, if_pos hd, coeff_rescaleByTeichmuller]
+  rw [MvPowerSeries.coeff_trunc', MvPowerSeries.coeff_trunc', ite_eq_left hd, ite_eq_left hd, coeff_rescaleByTeichmuller]
   simp only [map_mul, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
   have : totalDegree d = ∑ i, d i := by unfold totalDegree; exact Finsupp.sum_fintype _ _ (by simp)
   rw [this]

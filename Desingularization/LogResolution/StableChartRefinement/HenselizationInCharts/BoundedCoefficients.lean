@@ -28,11 +28,11 @@ theorem coeff_zero_apply (A : PowerSeriesFlow L) (f : L) : A.coeff 0 f = f := by
 
 theorem nnnorm_sum_le_of_forall_le {ι : Type*} (s : Finset ι) (x : ι → Ω) (C : ℝ≥0) (h : ∀ i ∈ s, ‖x i‖₊ ≤ C) :
     ‖∑ i ∈ s, x i‖₊ ≤ C :=
-  IsUltrametricDist.nnnorm_sum_le_of_forall_le h
+  IsUltrametricDist.nnNorm_sum_le_of_forall_le h
 
 theorem nnnorm_le_of_hasSum_of_le {x : ℕ → Ω} {s : Ω} (hs : HasSum x s) (C : ℝ≥0) (h : ∀ i, ‖x i‖₊ ≤ C) :
     ‖s‖₊ ≤ C := by
-  have ht := ((continuous_nnnorm.tendsto s).comp hs.tendsto_sum_nat)
+  have ht := ((continuous_nnNorm.tendsto s).comp hs.tendsto_sum_nat)
   exact le_of_tendsto' ht fun n => nnnorm_sum_le_of_forall_le _ _ C fun i _ => h i
 
 def CoeffBounded (A : PowerSeriesFlow L) (t M : ℝ≥0) (f : L) : Prop := ∀ e, ‖A.coeff e f‖₊ * t ^ e ≤ M
@@ -52,7 +52,7 @@ theorem coeffBounded_mul (A : PowerSeriesFlow L) {t M₁ M₂ : ℝ≥0} {f g : 
   apply nnnorm_sum_mul_le_of_forall_le
   intro p hp
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
-  rw [nnnorm_mul, ← hp, pow_add]
+  rw [nnNorm_mul, ← hp, pow_add]
   calc ‖A.coeff p.1 f‖₊ * ‖A.coeff p.2 g‖₊ * (t ^ p.1 * t ^ p.2)
       = (‖A.coeff p.1 f‖₊ * t ^ p.1) * (‖A.coeff p.2 g‖₊ * t ^ p.2) := by ring
     _ ≤ M₁ * M₂ := mul_le_mul' (hf _) (hg _)
@@ -99,7 +99,7 @@ theorem coeffBounded_of_mul_eq_of_coeff_le (A : PowerSeriesFlow L) {t M : ℝ≥
       · exfalso; apply hne; ext <;> simp_all
       · exact h0
     have h1 : p.1 < e := by omega
-    rw [nnnorm_mul, ← hpe, pow_add]
+    rw [nnNorm_mul, ← hpe, pow_add]
     calc ‖A.coeff p.1 q‖₊ * ‖A.coeff p.2 d‖₊ * (t ^ p.1 * t ^ p.2)
         = (‖A.coeff p.1 q‖₊ * t ^ p.1) * (‖A.coeff p.2 d‖₊ * t ^ p.2) := by ring
       _ ≤ M * ‖(d : Ω)‖₊ := mul_le_mul' (ih p.1 h1) (hd p.2 h2)
@@ -111,19 +111,19 @@ theorem coeffBounded_of_mul_eq_of_coeff_le (A : PowerSeriesFlow L) {t M : ℝ≥
           A.coeff p.1 q * A.coeff p.2 d‖₊ * t ^ e := by
             gcongr
             rw [sub_eq_add_neg]
-            exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans (by rw [nnnorm_neg])
+            exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (by rw [nnNorm_neg])
       _ = max (‖A.coeff e n‖₊ * t ^ e) (‖∑ p ∈ (Finset.HasAntidiagonal.antidiagonal e).erase (e, 0),
           A.coeff p.1 q * A.coeff p.2 d‖₊ * t ^ e) := max_mul_of_nonneg _ _ zero_le
       _ ≤ _ := max_le (hn e) hrest
-  have hdpos : 0 < ‖(d : Ω)‖₊ := nnnorm_pos.mpr hd0
-  rw [nnnorm_mul, mul_right_comm] at hCoeffMulBound
+  have hdpos : 0 < ‖(d : Ω)‖₊ := nnNorm_pos.mpr hd0
+  rw [nnNorm_mul, mul_right_comm] at hCoeffMulBound
   exact le_of_mul_le_mul_right hCoeffMulBound hdpos
 
 theorem coeffBounded_nnnorm_of_mul_eq (A : PowerSeriesFlow L) {t : ℝ≥0} {q d n : L} (hqd : q * d = n) (hd0 : (d : Ω) ≠ 0)
     (hd : CoeffBounded A t ‖(d : Ω)‖₊ d) (hn : CoeffBounded A t ‖(n : Ω)‖₊ n) : CoeffBounded A t ‖(q : Ω)‖₊ q := by
   refine coeffBounded_of_mul_eq_of_coeff_le A hqd hd0 (fun e _ => hd e) fun e => ?_
   have h' : (q : Ω) * d = n := by rw [← hqd]; push_cast; rfl
-  rw [← nnnorm_mul, h']; exact hn e
+  rw [← nnNorm_mul, h']; exact hn e
 
 theorem coeffBounded_inv (A : PowerSeriesFlow L) {t : ℝ≥0} {h : L} (hb : CoeffBounded A t 1 h) (h1 : ‖(h : Ω)‖₊ = 1)
     (hk : ‖algebraMap k Ω 1‖₊ ≤ 1) : CoeffBounded A t 1 h⁻¹ := by

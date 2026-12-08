@@ -70,8 +70,8 @@ theorem coeff_coordPolynomial (H : MvPolynomial Z L) (b : ι) (β : Z →₀ ℕ
   classical
   simp only [coordPolynomial, coeff_sum, coeff_monomial]
   by_cases hβ : β ∈ H.support
-  · rw [Finset.sum_eq_single β (fun b' _ hb => if_neg hb) (fun h => absurd hβ h), if_pos rfl]
-  · rw [Finset.sum_eq_zero (fun b' hb' => if_neg (fun h : b' = β => hβ (h ▸ hb'))),
+  · rw [Finset.sum_eq_single β (fun b' _ hb => ite_eq_right hb) (fun h => absurd hβ h), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun b' hb' => ite_eq_right (fun h : b' = β => hβ (h ▸ hb'))),
       MvPolynomial.notMem_support_iff.mp hβ, map_zero, Finsupp.zero_apply]
 
 open Classical in

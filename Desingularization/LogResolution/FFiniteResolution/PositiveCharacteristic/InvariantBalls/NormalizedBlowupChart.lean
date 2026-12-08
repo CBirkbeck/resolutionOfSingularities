@@ -13,7 +13,7 @@ theorem isMonomial_logCoord {η : SeminormPoint k K} (C0 : LogRegularLocalRing �
   have : ∏ i, C0.x i ^ (if l = i then (1 : ℤ) else 0) = C0.x l := by
     rw [Finset.prod_eq_single l]
     · simp
-    · intro j _ hj; rw [if_neg (Ne.symm hj), zpow_zero]
+    · intro j _ hj; rw [ite_eq_right (Ne.symm hj), zpow_zero]
     · intro h; exact absurd (Finset.mem_univ l) h
   rw [this, div_self (C0.x_ne l)]
   exact isUnitIn_one _

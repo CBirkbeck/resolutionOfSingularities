@@ -101,10 +101,10 @@ lemma substPolynomialsCoeff_C (c : P) (m : ℕ) : substPolynomialsCoeff q (C c) 
   classical
   unfold substPolynomialsCoeff
   rw [tsum_eq_single 0]
-  · rw [coeff_C, if_pos rfl, substMonomial_zero, Polynomial.coeff_one, PowerSeries.coeff_C]
+  · rw [coeff_C, ite_eq_left rfl, substMonomial_zero, Polynomial.coeff_one, PowerSeries.coeff_C]
     split_ifs <;> simp
   · intro I hI
-    rw [coeff_C, if_neg hI, zero_mul]
+    rw [coeff_C, ite_eq_right hI, zero_mul]
 
 lemma substPolynomialsCoeff_zero_eq_evalTsum (G : MvPowerSeries σ P) :
     substPolynomialsCoeff q G 0 = Desingularization.NonarchimedeanAnalysis.evalTsum (fun ν => (q ν).coeff 0) G := by

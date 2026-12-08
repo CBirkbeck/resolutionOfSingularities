@@ -17,7 +17,7 @@ lemma coeff_single_monomialSubst_eq_zero {ρ : Fin m → Desingularization.Nonar
     coeff (Finsupp.single b 1) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst ρ d) = 0 := by
   by_cases hd0 : d = 0
   · subst hd0
-    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg]
+    rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right]
     exact Finsupp.single_ne_zero.2 one_ne_zero
   · apply Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 d
     rw [Finsupp.degree_single]

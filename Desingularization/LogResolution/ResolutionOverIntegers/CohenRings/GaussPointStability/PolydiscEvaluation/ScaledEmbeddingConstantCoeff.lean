@@ -22,7 +22,7 @@ theorem isMove_self (S : PolydiscData V F₀ N X' P) (hP : P ∈ untiltTube X'.F
   refine ⟨hP, hP, ?_, fun i => ⟨S.vb i, 1, S.tilt i, by simpa using S.tilt i, by simp⟩⟩
   dsimp only
   refine ⟨S.c, S.j, S.j, S.τ, S.τ, S.lift, S.lift, ⟨S.tiltUniformizer, v_tiltUniformizer_lt_one S, fun s => by simp⟩, ?_⟩
-  simp only [Bool.false_eq_true, if_false]
+  simp only [Bool.false_eq_true, ite_false]
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance
   exact Finset.sup_le fun i _ => by simp [untiltNorm_zero]
 

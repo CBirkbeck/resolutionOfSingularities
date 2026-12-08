@@ -20,7 +20,7 @@ lemma pderiv_rescale (π : E) (g : MvPowerSeries (Fin j) E) (m : Fin j) :
   rw [coeff_pderiv, coeff_C_mul, coeff_rescale, coeff_rescale, coeff_pderiv, map_add]
   have : Finsupp.degree (Finsupp.single m 1) = 1 := by
     show ∑ i ∈ (Finsupp.single m 1).support, (Finsupp.single m 1) i = 1
-    rw [Finsupp.support_single_ne_zero _ one_ne_zero]; simp
+    rw [Finsupp.support_single _ one_ne_zero]; simp
   rw [this, pow_succ]
   ring
 

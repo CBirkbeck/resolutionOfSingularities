@@ -67,10 +67,10 @@ theorem generator_ne_zero {p : ℕ} [Fact p.Prime] {n : ℕ} {S : Type u} [CommR
 theorem mul_prod_pow_ite_sub_one {M : Type*} [CommMonoid M] {n : ℕ} (z : Fin n → M) (α : Fin n → ℕ) (l0 : Fin n)
     (h : 1 ≤ α l0) : z l0 * ∏ l, z l ^ (if l = l0 then α l - 1 else α l) = ∏ l, z l ^ α l := by
   rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ l0),
-    ← Finset.mul_prod_erase Finset.univ (fun l => z l ^ α l) (Finset.mem_univ l0), if_pos rfl, ← mul_assoc,
+    ← Finset.mul_prod_erase Finset.univ (fun l => z l ^ α l) (Finset.mem_univ l0), ite_eq_left rfl, ← mul_assoc,
     ← pow_succ', Nat.sub_add_cancel h]
   congr 1
-  exact Finset.prod_congr rfl fun l hl => by rw [if_neg (Finset.ne_of_mem_erase hl)]
+  exact Finset.prod_congr rfl fun l hl => by rw [ite_eq_right (Finset.ne_of_mem_erase hl)]
 
 end LogLiftAtBoundaryPoint
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis

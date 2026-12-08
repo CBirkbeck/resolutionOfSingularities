@@ -19,7 +19,7 @@ noncomputable def mapAlgHom (g : P ≃ₐ[k] P) : MvPowerSeries (Fin n) P →ₐ
   { MvPowerSeries.map (g : P →+* P) with
     commutes' := fun c => by
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe, MvPowerSeries.algebraMap_apply, map_C]
+        MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, map_C]
       congr 1
       exact g.commutes c }
 

@@ -41,7 +41,7 @@ lemma residueTaylor_mem_constants_of_mem_coeffField (y : unitBall Y.T.KK) (hy : 
   classical
   rw [residueTaylor_mem_constants_iff]
   intro I hI
-  rw [taylorSubst_of_mem_coeffField Y (x := ⟨y.1, y.2.1⟩) hy, coeff_C, if_neg hI, norm_zero]
+  rw [taylorSubst_of_mem_coeffField Y (x := ⟨y.1, y.2.1⟩) hy, coeff_C, ite_eq_right hI, norm_zero]
   exact zero_lt_one
 
 end

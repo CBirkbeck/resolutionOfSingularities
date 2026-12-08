@@ -146,9 +146,9 @@ theorem eq_zero_of_sum_eq_zero_of_hasWeight {T : K''} (hT : Transcendental K' T)
   have hco := congrArg (fun Q : Polynomial K' => Q.coeff (n i)) hP0
   simp only [hP, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at hco
   rw [Finset.sum_eq_single i] at hco
-  · rw [hc i hi]; simp only [if_true] at hco; rw [hco, map_zero, zero_mul]
+  · rw [hc i hi]; simp only [ite_true] at hco; rw [hco, map_zero, zero_mul]
   · intro j hj hji
-    rw [if_neg]; intro h; exact hji (hninj hj hi h.symm)
+    rw [ite_eq_right]; intro h; exact hji (hninj hj hi h.symm)
   · intro h; exact absurd hi h
 
 end

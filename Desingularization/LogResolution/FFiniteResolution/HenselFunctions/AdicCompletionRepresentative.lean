@@ -140,7 +140,7 @@ lemma exists_eq_add_single_of_exponentDegree_eq_succ {k : ℕ} (d : Fin k →₀
     ∃ i d', d = d' + Finsupp.single i 1 ∧ exponentDegree d' = s := by
   obtain ⟨i, hi⟩ : ∃ i, 0 < d i := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have : exponentDegree d = 0 := Finset.sum_eq_zero fun i _ => Nat.le_zero.mp (hc i)
     omega
   have hd : d = (d - Finsupp.single i 1) + Finsupp.single i 1 := by
@@ -214,7 +214,7 @@ lemma boxPartialSum_sub_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fi
   refine Ideal.sum_mem _ fun d hd => Ideal.mul_mem_left _ _ ?_
   simp only [Finset.mem_sdiff, mem_Iic_constFinsupp_iff] at hd
   obtain ⟨i, hi⟩ : ∃ i, a < d i := by
-    by_contra hc; push_neg at hc; exact hd.2 hc
+    by_contra hc; push Not at hc; exact hd.2 hc
   exact Ideal.pow_le_pow_right (by have := apply_le_exponentDegree d i; omega) (monomialEval_mem_pow_exponentDegree J x hx d)
 
 end
@@ -237,7 +237,7 @@ noncomputable def seriesEval {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k
 
 lemma boxPartialSum_sub_seriesEval_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k → C) (h : ∀ i, x i ∈ J) (N : ℕ) :
     boxPartialSum c x N - seriesEval J c x ∈ J ^ N := by
-  unfold seriesEval; rw [dif_pos h]
+  unfold seriesEval; rw [dite_eq_left h]
   exact Classical.choose_spec (exists_sub_mem_pow_of_cauchy J (fun N => boxPartialSum c x N) (boxPartialSum_sub_mem_pow J c x h)) N
 
 omit [IsPrecomplete J C] in
@@ -270,7 +270,7 @@ lemma boxPartialSum_sub_sub_linear_mem_pow_succ {k : ℕ} (c : (Fin k →₀ ℕ
     simp only [ℓ, Finset.mul_sum, mul_ite, mul_zero]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq', if_pos]
+    rw [Finset.sum_ite_eq', ite_eq_left]
     rw [mem_Iic_constFinsupp_iff]; intro j; simp only [Finsupp.single_apply]; split_ifs <;> omega
   rw [hs]
   unfold boxPartialSum
@@ -289,13 +289,13 @@ lemma boxPartialSum_sub_sub_linear_mem_pow_succ {k : ℕ} (c : (Fin k →₀ ℕ
       simp only [ℓ, zero_add]
       rw [Finset.sum_eq_single i]
       · simp
-      · intro j _ hj; rw [if_neg]; intro h
+      · intro j _ hj; rw [ite_eq_right]; intro h
         exact hj ((Finsupp.single_left_inj one_ne_zero).mp h).symm
       · simp
     rw [hl, monomialEval_add_single, monomialEval_add_single, monomialEval_zero, monomialEval_zero, one_mul, one_mul, sub_self]
     exact Ideal.zero_mem _
   · have hl : ℓ d = 0 := by
-      refine Finset.sum_eq_zero fun i _ => if_neg fun h => ?_
+      refine Finset.sum_eq_zero fun i _ => ite_eq_right fun h => ?_
       have := exponentDegree_single i; rw [← h] at this; omega
     rw [hl, sub_zero]
     exact Ideal.pow_le_pow_right (by omega) (monomialEval_sub_mem_pow J x x' hx hx' n hd (s + 1) d hdeg)

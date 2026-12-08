@@ -122,7 +122,7 @@ theorem HasChartCoeffsNormLtOne.inv {g : L} (hg : HasChartCoeffsNormLtOne A z C 
 
 theorem HasChartCoeffsNormLtOne.one : HasChartCoeffsNormLtOne A z C 1 := by
   refine ⟨Desingularization.SemistableReduction.FormalFlows.ScaledCoeffsInChartIffBall.NormalizedCoeffsMem.one A z C, fun n hn => ?_⟩
-  rw [normalizedCoeff_one, if_neg (by omega), norm_zero]; exact one_pos
+  rw [normalizedCoeff_one, ite_eq_right (by omega), norm_zero]; exact one_pos
 
 theorem HasChartCoeffsNormLtOne.pow {g : L} (hg : HasChartCoeffsNormLtOne A z C g) (n : ℕ) : HasChartCoeffsNormLtOne A z C (g ^ n) := by
   induction n with
@@ -157,7 +157,7 @@ theorem hasChartCoeffsNormLtOne_of_isMonomial (hα : ScaledCoeffsInChart A C z) 
     rfl
   have hE1 : ‖e‖ = 1 := by
     have : ‖e‖₊ = 1 := hw
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have hE : HasChartCoeffsNormLtOne A z C eL := by
     refine ⟨normalizedCoeffsMem_of_isMonomial A C z hα eL (MonomialChart.isMonomial_of_valuation_eq_one C he hw), fun n hn => ?_⟩
     have hle : ‖z ^ n * A.coeff n eL‖ ≤ 1 := norm_le_one_of_mem_localRing C (hα.1 eL he n)

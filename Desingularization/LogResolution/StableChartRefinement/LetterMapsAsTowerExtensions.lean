@@ -50,7 +50,7 @@ theorem restrictToCenterSubring_action_eq_of_ratio_mem (D : ChartTower S TH Lt) 
     intro l
     rw [norm_mul, hn']
     have := hsν l
-    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, NNReal.coe_one] at this
+    rw [← NNReal.coe_le_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, NNReal.coe_one] at this
     linarith [mul_comm ‖(ν : Ω)‖ ‖s l‖]
   have hb₀ : ∀ l, ‖ringHomOfAlgHom (S.chartRing_index_eq_centerSubalgebraAdjoin C) π (Subring.inclusion hR1 (levelZeroElement D c)) * s l‖ ≤ 1 :=
     fun l => D.norm_mul_le_one (hπν _ hπ₁) hρν (hs l)

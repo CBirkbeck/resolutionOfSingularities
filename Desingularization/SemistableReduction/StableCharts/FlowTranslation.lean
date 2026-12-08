@@ -53,7 +53,7 @@ noncomputable def translateAlongFlowAlgHom (hnull : ∀ f : C.R, TendsToZero (fu
   map_one' := by
     have h1 := translateAlongFlow_eq_self_of_scaledCoeff_eq_zero A C z hα (c := c) 1 (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e 1
-      rw [map_one, if_neg he] at this; exact this)
+      rw [map_one, ite_eq_right he] at this; exact this)
     rw [h1]; rfl
   map_mul' := fun f g => by
     simp only [translateAlongFlow]
@@ -69,7 +69,7 @@ noncomputable def translateAlongFlowAlgHom (hnull : ∀ f : C.R, TendsToZero (fu
   commutes' := fun r => by
     have h1 := translateAlongFlow_eq_self_of_scaledCoeff_eq_zero A C z hα (c := c) (algebraMap k C.R r) (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e r
-      rw [if_neg he] at this; exact this)
+      rw [ite_eq_right he] at this; exact this)
     show translateAlongFlow A C z hα (c := c) (algebraMap k C.R r) = _
     rw [h1]; rfl
 

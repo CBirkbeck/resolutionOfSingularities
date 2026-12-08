@@ -72,10 +72,10 @@ theorem isNear_act_of_lipschitz [CompleteSpace (Desingularization.AbsorbingWords
   have hθs : θs < 1 := by
     have : (Finset.univ.sup fun i => ‖s' i - s i‖₊) < 1 :=
       (Finset.sup_lt_iff (by simp)).2 fun i _ => by
-        have := hs' i; rw [← coe_nnnorm] at this; exact_mod_cast this
+        have := hs' i; rw [← coe_nnNorm] at this; exact_mod_cast this
     exact_mod_cast this
   have hle : ∀ i, ‖s' i - s i‖ ≤ θs := fun i => by
-    rw [← coe_nnnorm, hθsd, NNReal.coe_le_coe]
+    rw [← coe_nnNorm, hθsd, NNReal.coe_le_coe]
     exact Finset.le_sup (f := fun i => ‖s' i - s i‖₊) (Finset.mem_univ i)
   set θ' := max (max θ θs) 0
   have hθ'1 : θ' < 1 := max_lt (max_lt hθ hθs) one_pos

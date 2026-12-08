@@ -328,7 +328,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine ⟨w, hw, ?_⟩
   have ht := (he (e.symm ⟨i, hi⟩)).1
   rw [Equiv.apply_symm_apply] at ht
-  rw [← ht, hj's, hw']; simp only [dif_pos hi]
+  rw [← ht, hj's, hw']; simp only [dite_eq_left hi]
 
 end DoubleChartLocalization
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence

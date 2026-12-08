@@ -92,7 +92,7 @@ theorem exists_lt_norm_evalTsum_of_surjective_norm (honto : ∀ r : ℝ, 0 ≤ r
       rw [hQc]; split_ifs with h
       · exact (hqn I h).le
       · simp)
-    (I₀ := I₁) (by rw [hQc, if_pos hI₁A, hqn I₁ hI₁A])
+    (I₀ := I₁) (by rw [hQc, ite_eq_left hI₁A, hqn I₁ hI₁A])
   set a : Fin j → P := fun m => π * u' m with ha
   have hna : ∀ m, ‖a m‖ ≤ r := fun m => by
     rw [ha, norm_mul, hπ]; exact mul_le_of_le_one_right hr0.le (hu'1 m)
@@ -121,7 +121,7 @@ theorem exists_lt_norm_evalTsum_of_surjective_norm (honto : ∀ r : ℝ, 0 ≤ r
       (pow_nonneg hr0.le _))) fun I => ?_
     by_cases hI : I ∈ A
     · simp [htA, hI]; exact (le_max_left _ _).trans' (mul_nonneg (supNorm_nonneg _) (pow_nonneg hr0.le _))
-    · simp only [htA, hI, if_false, sub_zero, ht, norm_mul]
+    · simp only [htA, hI, ite_false, sub_zero, ht, norm_mul]
       refine le_trans ?_ (hbound I hI)
       exact mul_le_mul_of_nonneg_left (norm_monomialEval_le_pow_degree hr0.le hna I) (norm_nonneg _)
   rw [hsplit]

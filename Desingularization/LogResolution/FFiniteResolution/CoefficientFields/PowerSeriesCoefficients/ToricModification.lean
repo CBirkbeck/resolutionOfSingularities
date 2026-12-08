@@ -96,7 +96,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
   have haψ : ∀ J, a (ψ J) = q J * b J := by
     intro J
     have h : ∃ J', ψ J' = ψ J := ⟨J, rfl⟩
-    simp only [a, dif_pos h]
+    simp only [a, dite_eq_left h]
     rw [hψ h.choose_spec]
   have ha : ∀ I, a I ∈ F := by
     intro I
@@ -108,7 +108,7 @@ theorem pIndependentWithin_of_injective_pMonomial_change (F : Subfield Ω) {n n'
     have hout : ∀ I ∉ Finset.univ.image ψ, (∏ i, t i ^ (I i : ℕ)) * a I ^ p = 0 := by
       intro I hI
       have : ¬ ∃ J, ψ J = I := fun ⟨J, hJ⟩ => hI (Finset.mem_image.2 ⟨J, Finset.mem_univ _, hJ⟩)
-      simp only [a, dif_neg this, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
+      simp only [a, dite_eq_right this, zero_pow (Fact.out : p.Prime).ne_zero, mul_zero]
     rw [← Finset.sum_subset (Finset.subset_univ _) (fun I _ hI => hout I hI),
       Finset.sum_image (fun J _ J' _ h => hψ h)]
     rw [← hsum]
@@ -257,7 +257,7 @@ theorem pBasis_blockCoords_of_monomialChange (F : Subfield Ω) {r c s : ℕ} (X 
         intro j
         rw [← hBA j k, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by ring
-      simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp_rw [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     have hψ : Function.Injective ψ := by
       intro J J' h
       have hl : ∀ i, v J i % (p : ℤ) = v J' i % (p : ℤ) := by

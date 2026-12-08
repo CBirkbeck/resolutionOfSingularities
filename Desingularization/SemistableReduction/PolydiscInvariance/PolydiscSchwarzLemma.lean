@@ -21,7 +21,7 @@ lemma coeff_renameInl (F : MvPowerSeries α K) (a : α →₀ ℕ) (b : β →�
       ext (j | j)
       · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inl]
         exact (Finsupp.embDomain_apply_self (Function.Embedding.inl : α ↪ α ⊕ β) a j).symm
-      · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inr, Finsupp.embDomain_notin_range]
+      · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inr, Finsupp.embDomain_of_notMem_range]
         · rfl
         · rintro ⟨i, hi⟩; cases hi
     rw [this]; exact coeff_embDomain_rename _ F a
@@ -29,7 +29,7 @@ lemma coeff_renameInl (F : MvPowerSeries α K) (a : α →₀ ℕ) (b : β →�
     rintro ⟨d, hd⟩
     apply hb; ext j
     have := DFunLike.congr_fun hd (Sum.inr j)
-    rw [Finsupp.mapDomain_notin_range] at this
+    rw [Finsupp.mapDomain_of_notMem_range] at this
     · simpa using this.symm
     · rintro ⟨i, hi⟩; cases hi
 
@@ -42,7 +42,7 @@ lemma coeff_renameInr (F : MvPowerSeries β K) (a : α →₀ ℕ) (b : β →�
   · subst ha
     have : Finsupp.sumFinsuppEquivProdFinsupp.symm ((0 : α →₀ ℕ), b) = Finsupp.embDomain (Function.Embedding.inr : β ↪ α ⊕ β) b := by
       ext (j | j)
-      · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inl, Finsupp.embDomain_notin_range]
+      · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inl, Finsupp.embDomain_of_notMem_range]
         · rfl
         · rintro ⟨i, hi⟩; cases hi
       · rw [Finsupp.sumFinsuppEquivProdFinsupp_symm_inr]
@@ -52,7 +52,7 @@ lemma coeff_renameInr (F : MvPowerSeries β K) (a : α →₀ ℕ) (b : β →�
     rintro ⟨d, hd⟩
     apply ha; ext j
     have := DFunLike.congr_fun hd (Sum.inl j)
-    rw [Finsupp.mapDomain_notin_range] at this
+    rw [Finsupp.mapDomain_of_notMem_range] at this
     · simpa using this.symm
     · rintro ⟨i, hi⟩; cases hi
 

@@ -133,7 +133,7 @@ theorem coeff_scaleAddIndex_sum_monomialOfRem_mul_expand (q : ℕ) (hq : q ≠ 0
     coeff (scaleAddIndex q s I) (∑ r, monomialOfRem q r * expand q hq (g r)) = coeff I (g s) := by
   classical
   rw [map_sum, Finset.sum_eq_single s]
-  · rw [coeff_monomialOfRem_mul_expand, if_pos]
+  · rw [coeff_monomialOfRem_mul_expand, ite_eq_left]
     · have hI : (Finsupp.equivFunOnFinite.symm fun i => (scaleAddIndex q s I) i / q) = I := by
         ext i; simp only [scaleAddIndex, Finsupp.coe_equivFunOnFinite_symm, Finsupp.coe_add, Finsupp.coe_smul,
           Pi.add_apply, Pi.smul_apply, smul_eq_mul]
@@ -141,7 +141,7 @@ theorem coeff_scaleAddIndex_sum_monomialOfRem_mul_expand (q : ℕ) (hq : q ≠ 0
       rw [hI]
     · intro i; simp [scaleAddIndex, Nat.mod_eq_of_lt (s i).2]
   · intro r _ hr
-    rw [coeff_monomialOfRem_mul_expand, if_neg]
+    rw [coeff_monomialOfRem_mul_expand, ite_eq_right]
     intro h; apply hr; funext i; apply Fin.ext
     have := h i; simp [scaleAddIndex, Nat.mod_eq_of_lt (s i).2] at this; omega
   · simp

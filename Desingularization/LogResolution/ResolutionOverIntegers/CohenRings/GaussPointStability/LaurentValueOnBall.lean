@@ -54,7 +54,7 @@ theorem exists_nat_exponents_eq_add_shift {r : ℕ} {n : ℕ} (xs : Finset (Fin 
       rw [hb]
       linarith
     · simp [bN, hi, he0 m i hi]
-  refine ⟨bN, fun m i => (e m i + (bN i : ℤ)).toNat, fun i hi => if_neg hi, fun m i hi => ?_,
+  refine ⟨bN, fun m i => (e m i + (bN i : ℤ)).toNat, fun i hi => ite_eq_right hi, fun m i hi => ?_,
     fun m i => Int.toNat_of_nonneg (hae m i)⟩
   simp [bN, hi, he0 m i hi]
 

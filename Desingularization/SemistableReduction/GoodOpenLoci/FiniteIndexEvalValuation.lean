@@ -12,13 +12,13 @@ def evalSubValuationLt (A B : Fin 2 → Ω) (r : ℝ≥0) (hr : 0 < r) : AddSubg
   zero_mem' := by simpa using hr
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq, map_add] at *
+    simp only [Set.mem_ofPred_eq, map_add] at *
     have e : aeval A a + aeval A b - (aeval B a + aeval B b) =
         (aeval A a - aeval B a) + (aeval A b - aeval B b) := by ring
     rw [e]; exact lt_of_le_of_lt (w.map_add _ _) (max_lt ha hb)
   neg_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq, map_neg] at *
+    simp only [Set.mem_ofPred_eq, map_neg] at *
     have e : -aeval A a - -aeval B a = -(aeval A a - aeval B a) := by ring
     rw [e, Valuation.map_neg]; exact ha
 
@@ -27,11 +27,11 @@ def evalValuationLtOne (A : Fin 2 → Ω) : AddSubgroup (MvPolynomial (Fin 2) k)
   zero_mem' := by simp
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq, map_add] at *
+    simp only [Set.mem_ofPred_eq, map_add] at *
     exact lt_of_le_of_lt (w.map_add _ _) (max_lt ha hb)
   neg_mem' := by
     intro a ha
-    simp only [Set.mem_setOf_eq, map_neg, Valuation.map_neg] at *
+    simp only [Set.mem_ofPred_eq, map_neg, Valuation.map_neg] at *
     exact ha
 
 theorem exists_mem_add_not_mem_of_not_finiteIndex {G : Type*} [AddCommGroup G] (I : AddSubgroup G) (g₀ : G) {ι : Type*} (s : Finset ι)
@@ -46,7 +46,7 @@ theorem exists_mem_add_not_mem_of_not_finiteIndex {G : Type*} [AddCommGroup G] (
     refine Set.eq_univ_of_forall fun x => ?_
     obtain ⟨i, hi, hx⟩ := hc x x.2
     have hex : ∃ y : I, g₀ + (y : G) ∈ H i := ⟨x, hx⟩
-    have hg : g i = hex.choose := dif_pos hex
+    have hg : g i = hex.choose := dite_eq_left hex
     have hy := hex.choose_spec
     refine Set.mem_biUnion hi ?_
     rw [mem_leftAddCoset_iff, SetLike.mem_coe, AddSubgroup.mem_addSubgroupOf, hg]

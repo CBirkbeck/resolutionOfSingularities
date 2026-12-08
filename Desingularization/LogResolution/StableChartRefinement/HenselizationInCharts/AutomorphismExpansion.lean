@@ -32,7 +32,7 @@ theorem map_aut_eq_evalSeries_of_fixing (Φ : IsometricAutFixing L a) (hΦ : ∀
     {f : L} (hf : (f : Ω) ∈ A.Sg) : J (Φ.g f) = evalSeries A ((z' : Ω) * J (a j)) f := by
   have h1 := hasSum_map_aut A hG z' j hz Φ hΦ J hJ L.val (fun f => by simpa using hP f) (by simp) hf
   have hb' : ‖(z' : Ω) * J (a j)‖₊ ≤ 1 * ‖(z' : Ω)‖₊ := by
-    rw [nnnorm_mul, one_mul, mul_comm]
+    rw [nnNorm_mul, one_mul, mul_comm]
     exact mul_le_of_le_one_left zero_le hb
   have h2 := hasSum_evalSeries A (coeffBounded_of_mem_axisRing A hf) hb' (nnnorm_param_lt_one A z' hz)
   simp only [IntermediateField.coe_val, coe_coeffElem] at h1
@@ -62,12 +62,12 @@ theorem respectsLaw_of_aut_eq_specializationAlgHom (hzfix : A.τ z' = PowerSerie
   have ha'' : ‖a'' j‖₊ = 1 := by
     have := hG2.1 (Fin.natAdd N j); rw [Fin.append_right] at this; simpa [normValuation_apply] using this
   have hQ1 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₁ f = evalSeries A ((z' : Ω) * a' j) f := fun f hf => by
-    rw [hQ₁ f, if_pos rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₁ hj₁ (fun f => by simpa using hP₁ f)
+    rw [hQ₁ f, ite_eq_left rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₁ hj₁ (fun f => by simpa using hP₁ f)
       (by rw [ha₁, ha']) hf, ha₁]
   have hQ1z : Q₁ z' = z' := by
-    rw [hQ₁, if_pos rfl, hΦ, specializationAlgHom_of_toPowerSeries_eq_C A hG z' j hz hzfix, hP₁]; rfl
-  have hX : ‖(z' : Ω) * a' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnnorm_mul, ha', mul_one]
-  have hY : ‖(z' : Ω) * a'' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnnorm_mul, ha'', mul_one]
+    rw [hQ₁, ite_eq_left rfl, hΦ, specializationAlgHom_of_toPowerSeries_eq_C A hG z' j hz hzfix, hP₁]; rfl
+  have hX : ‖(z' : Ω) * a' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnNorm_mul, ha', mul_one]
+  have hY : ‖(z' : Ω) * a'' j‖₊ ≤ ‖(z' : Ω)‖₊ := by rw [nnNorm_mul, ha'', mul_one]
   have hQ2 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₂ f = evalSeries A ((z' : Ω) * a'' j + (z' : Ω) * a' j +
       (A.lawc : Ω) * ((z' : Ω) * a'' j) * ((z' : Ω) * a' j)) f := fun f hf => by
     have h := hasSum_map_aut A hG z' j hz Φ hΦ j₂ hj₂ Q₁ hP₂ hQ1z hf
@@ -76,19 +76,19 @@ theorem respectsLaw_of_aut_eq_specializationAlgHom (hzfix : A.τ z' = PowerSerie
         fun e => evalSeries A ((z' : Ω) * a' j) (coeffElem A e f) * ((z' : Ω) * a'' j) ^ e :=
       funext fun e => by rw [hQ1 (coeffElem A e f) (A.Sg_co f e hf)]
     rw [hfun] at h
-    rw [hQ₂ f, if_pos rfl]
+    rw [hQ₂ f, ite_eq_left rfl]
     exact h.unique (hasSum_evalSeries_coeffElem_law A hf hz1 hX hY)
   have ha3 : j₃ (a j) = a' j + a'' j + (z' : Ω) * (A.lawc : Ω) * a' j * a'' j := by
     rw [ha₃ j]; simp
   have hb3 : ‖j₃ (a j)‖₊ ≤ 1 := by
     rw [ha3]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ?_ ?_)
-    · refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le ha'.le ha''.le)
-    · rw [nnnorm_mul, nnnorm_mul, nnnorm_mul, ha', ha'', mul_one, mul_one]
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ?_ ?_)
+    · refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le ha'.le ha''.le)
+    · rw [nnNorm_mul, nnNorm_mul, nnNorm_mul, ha', ha'', mul_one, mul_one]
       exact mul_le_one' hz1.le (nnnorm_lawConst_le_one A)
   have hQ3 : ∀ f : L, (f : Ω) ∈ A.Sg → Q₃ f = evalSeries A ((z' : Ω) * a'' j + (z' : Ω) * a' j +
       (A.lawc : Ω) * ((z' : Ω) * a'' j) * ((z' : Ω) * a' j)) f := fun f hf => by
-    rw [hQ₃ f, if_pos rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₃ hj₃ (fun f => by simpa using hP₃ f) hb3 hf, ha3]
+    rw [hQ₃ f, ite_eq_left rfl, map_aut_eq_evalSeries_of_fixing A hG z' j hz Φ hΦ j₃ hj₃ (fun f => by simpa using hP₃ f) hb3 hf, ha3]
     congr 1; ring
   have hsg : ∀ f : L, (f : Ω) ∈ A.Sg → Q₂ f = Q₃ f := fun f hf => by rw [hQ2 f hf, hQ3 f hf]
   have heq : ∀ f : L, Q₂ f = Q₃ f := by

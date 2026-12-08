@@ -24,7 +24,7 @@ theorem exists_ringHom_untiltRing_extends_eval (c : ZariskiChart p π U) (ι : K
   have hf₀ : ∀ x : c.A, f₀ x = P.η ⟨ι (x : K), (hA x x.2).1⟩ := fun x => rfl
   have hnC : ∀ x : c.A, P.seminorm (ι (x : K)) = (untiltFieldNorm V P.ξ (f₀ x) : ℝ) := by
     intro x
-    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dif_pos (hA x x.2).1, hf₀]
+    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dite_eq_left (hA x x.2).1, hf₀]
   have hrange : ∀ x, f₀ x ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro x
     have h1 := (hA x x.2).2
@@ -113,7 +113,7 @@ theorem exists_isChartLift_coord_eq_span_eq (c : ZariskiChart p π U) (ι : K �
     simp only [map_prod, map_pow, c.hx]
   obtain ⟨h0, e0⟩ := hread _ _ hιx.symm
   have hv : P.seminorm (ι ((∏ i, c.xA i ^ c.C.α i : c.A) : K)) = (V.v (∏ i, τ₀ i ^ c.C.α i) : ℝ) := by
-    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dif_pos h0, ← e0, hUntiltDist, hC1, hu]
+    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dite_eq_left h0, ← e0, hUntiltDist, hC1, hu]
   rw [hv] at hpos hlt
   have hLift : IsLift V c.C j τ₀ := by
     refine ⟨fun i hi => ?_, fun h => ?_, by exact_mod_cast hlt⟩

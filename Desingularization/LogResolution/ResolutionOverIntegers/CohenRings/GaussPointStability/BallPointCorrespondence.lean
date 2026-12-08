@@ -33,7 +33,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hη : Q.η ⟨x, hx⟩ = algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ y)) {ξ' : WittVector p O}
     (hs : Ideal.span {ξ'} = Ideal.span {Q.ξ}) : Q.seminorm x = untiltNorm V ξ' y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, hη, (hCy Q.ξ Q.dist).2.2.2.2.2.1, (hCy Q.ξ Q.dist).1, SchwarzLemma.untiltNorm_congr_of_span_eq V hs.symm]
+  rw [dite_eq_left hx, hη, (hCy Q.ξ Q.dist).2.2.2.2.2.1, (hCy Q.ξ Q.dist).1, SchwarzLemma.untiltNorm_congr_of_span_eq V hs.symm]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.OpenUnitBallPoint.isCenter_of_correspondsToBallPoint (hCy : UntiltFieldIsValued V) {n : ℕ} {π₀ : O} (hπ : V.v π₀ < 1)
     {h : MvPowerSeries (Fin n) (WittVector p O)} {R₁ : Subalgebra k K'}
@@ -115,7 +115,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Q.η ⟨x, hx⟩ ≠ 0 := by
   intro h0
   unfold UntiltPoint.seminorm at hv
-  rw [dif_pos hx, h0, ((hCy Q.ξ Q.dist).2.2.2.2.1 0).2 rfl] at hv
+  rw [dite_eq_left hx, h0, ((hCy Q.ξ Q.dist).2.2.2.2.1 0).2 rfl] at hv
   exact lt_irrefl _ hv
 
 set_option maxHeartbeats 1600000 in
@@ -264,7 +264,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     if hx : x ∈ A then Function.surjInv Ideal.Quotient.mk_surjective (κ ⟨eiso.symm x, hint x hx⟩) else 0 :=
     ⟨_, rfl⟩
   have hGx : ∀ x (hx : x ∈ A), Ideal.Quotient.mk _ (G x) = κ ⟨eiso.symm x, hint x hx⟩ := fun x hx => by
-    rw [hGdef]; simp only [dif_pos hx]; exact Function.surjInv_eq _ _
+    rw [hGdef]; simp only [dite_eq_left hx]; exact Function.surjInv_eq _ _
   have hG : ∀ x ∈ A, ∀ (m' : ℕ) (r : R₁), x * j ^ m' = r →
       Ideal.Quotient.mk _ (G x) * ι ⟨j, hjR₁⟩ ^ m' = ι r := by
     intro x hx m' r hr

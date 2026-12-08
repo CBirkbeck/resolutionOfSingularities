@@ -20,7 +20,7 @@ theorem gaussBound_normalizedParameter_topologicalClosure [CompleteSpace Ω] (Y 
     (map ((DerivationExtensionClosure.topologicalClosure (adjoinTuple K a)).val : DerivationExtensionClosure.topologicalClosure (adjoinTuple K a) →+* Ω) P)
     (fun d => by rw [coeff_map]; exact (P.coeff d).2) d
   rw [coeff_map, eval_map] at h
-  have hn : ∀ i, ‖normalizedParameter Y i‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnnorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
+  have hn : ∀ i, ‖normalizedParameter Y i‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnNorm, nnnorm_normalizedParameter_eq_inv_parameterNorm]
   rw [norm_prod] at h
   simpa [norm_pow, hn] using h
 
@@ -36,7 +36,7 @@ theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ
       rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj])
         (by simp)]
       simp
-    rw [e1, coeff_X, if_pos rfl, eval₂_X, map_one, norm_one, one_mul] at h
+    rw [e1, coeff_X, ite_eq_left rfl, eval₂_X, map_one, norm_one, one_mul] at h
     exact h
   refine Desingularization.SemistableReduction.EquivariantActions.ShiftAction.isGaussTuple_of_norm hsn fun P d => ?_
   obtain ⟨P', hP'⟩ := PushedEmbedding.exists_map_eq_of_coeff_mem (K := E) (map (ρ : L →+* Ω) P)

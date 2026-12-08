@@ -26,7 +26,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.NormalizedBlowupCenterSeminorm.seminorm_mul (hCy : UntiltFieldIsValued V) (P : UntiltPoint V k K' t) {x y : K'} (hx : x ∈ P.R) (hy : y ∈ P.R) :
     P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (P.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (P.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have : (⟨x * y, P.R.mul_mem hx hy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [this, map_mul, (hCy P.ξ P.dist).2.2.1]
   push_cast; rfl

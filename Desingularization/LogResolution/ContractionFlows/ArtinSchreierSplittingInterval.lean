@@ -16,7 +16,7 @@ theorem exists_lt_le_of_lt (a : ℕ → ℝ) (ε : ℝ) (S : ℕ → Prop) (h : 
       fun n hn hn0 => ?_⟩
     rcases Nat.lt_succ_iff_lt_or_eq.1 hn with hn | rfl
     · exact (hδN n hn hn0).trans (le_max_left _ _)
-    · exact le_max_of_le_right (by rw [if_pos hn0])
+    · exact le_max_of_le_right (by rw [ite_eq_left hn0])
 
 section
 variable {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]
@@ -110,7 +110,7 @@ theorem artinSchreierSplitsOn_radii_eq_Ioo [IsAlgClosed P] {π : P} (hπ : π �
         _ < ‖coeff m G‖ * s ^ (m - 1) := by rw [one_mul]; exact h2
   have hsM : s / M < s := div_lt_self hs0 hM
   ext r
-  simp only [Set.mem_setOf_eq, Set.mem_Ioo]
+  simp only [Set.mem_ofPred_eq, Set.mem_Ioo]
   constructor
   · rintro ⟨hr0, hr1, hsp⟩
     refine ⟨hr0, ?_⟩

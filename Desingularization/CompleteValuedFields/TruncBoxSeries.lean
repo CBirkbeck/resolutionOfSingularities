@@ -57,7 +57,7 @@ lemma norm_coeff_sub_truncBox_le (N : ℕ) (f : Polydisc.PolydiscSeries j P) (I 
 
 lemma hasOrderAtLeast_sub_truncBox (N : ℕ) (f : Polydisc.PolydiscSeries j P) : HasOrderAtLeast (N + 1) (f - truncBox N f : Polydisc.PolydiscSeries j P) := by
   intro I hI
-  rw [map_sub, coeff_truncBox, if_pos (le_boxExponent_of_degree_le (by omega)), sub_self]
+  rw [map_sub, coeff_truncBox, ite_eq_left (le_boxExponent_of_degree_le (by omega)), sub_self]
 
 variable [IsUltrametricDist P]
 

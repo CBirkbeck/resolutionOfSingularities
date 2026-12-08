@@ -52,11 +52,11 @@ theorem coeff_substFirstVariable (f : PowerSeries K) (D : Option (Fin n) →₀ 
   · rw [Finsupp.prod_single_index (by simp), X_pow_eq, coeff_monomial, smul_eq_mul, coeff_unit_eq_powerSeries_coeff]
     simp only [Finsupp.single_eq_same]
     by_cases h : D.some = 0
-    · rw [if_pos, if_pos h, mul_one]
+    · rw [ite_eq_left, ite_eq_left h, mul_one]
       rw [← optionElim_none_some_eq_self D, h]
       ext o
       cases o <;> simp
-    · rw [if_neg, if_neg h, mul_zero]
+    · rw [ite_eq_right, ite_eq_right h, mul_zero]
       intro hD
       apply h
       rw [hD]
@@ -65,7 +65,7 @@ theorem coeff_substFirstVariable (f : PowerSeries K) (D : Option (Fin n) →₀ 
   · intro D' hD'
     rw [smul_eq_mul]
     have : D' = Finsupp.single () (D' ()) := by ext; simp
-    rw [this, Finsupp.prod_single_index (by simp), X_pow_eq, coeff_monomial, if_neg, mul_zero]
+    rw [this, Finsupp.prod_single_index (by simp), X_pow_eq, coeff_monomial, ite_eq_right, mul_zero]
     rintro rfl
     apply hD'
     rw [this]
@@ -119,7 +119,7 @@ theorem exists_eq_single_of_degree_eq_one (F : Fin n →₀ ℕ) (h : F.degree =
   by_cases hij : i = j
   · subst hij
     simp [hj1]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hij)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hij)]
     exact hrest i (Finset.mem_erase.2 ⟨hij, Finset.mem_univ _⟩)
 
 theorem coeff_substFirstVariable_mul_X (f : PowerSeries K) (j : Fin n) (D : Option (Fin n) →₀ ℕ) :
@@ -129,7 +129,7 @@ theorem coeff_substFirstVariable_mul_X (f : PowerSeries K) (j : Fin n) (D : Opti
   classical
   rw [X, coeff_mul_monomial, mul_one]
   by_cases h1 : 1 ≤ D (some j)
-  · rw [if_pos (Finsupp.single_le_iff.2 h1), coeff_substFirstVariable]
+  · rw [ite_eq_left (Finsupp.single_le_iff.2 h1), coeff_substFirstVariable]
     have hs : ((D - Finsupp.single (some j) 1).some = 0) ↔
         (D (some j) = 1 ∧ ∀ i, i ≠ j → D (some i) = 0) := by
       rw [some_eq_zero_iff]
@@ -147,13 +147,13 @@ theorem coeff_substFirstVariable_mul_X (f : PowerSeries K) (j : Fin n) (D : Opti
           simp [ha]
         · simp [Finsupp.single_apply, hij, Ne.symm hij, hb i hij]
     by_cases h2 : D (some j) = 1 ∧ ∀ i, i ≠ j → D (some i) = 0
-    · rw [if_pos (hs.2 h2), if_pos ⟨h1, h2.2⟩, if_pos h2.1]
+    · rw [ite_eq_left (hs.2 h2), ite_eq_left ⟨h1, h2.2⟩, ite_eq_left h2.1]
       simp
-    · rw [if_neg (fun h => h2 (hs.1 h))]
+    · rw [ite_eq_right (fun h => h2 (hs.1 h))]
       by_cases h3 : ∀ i, i ≠ j → D (some i) = 0
-      · rw [if_pos ⟨h1, h3⟩, if_neg (fun h => h2 ⟨h, h3⟩)]
-      · rw [if_neg (fun h => h3 h.2)]
-  · rw [if_neg (fun h => h1 (Finsupp.single_le_iff.1 h)), if_neg (fun h => h1 h.1)]
+      · rw [ite_eq_left ⟨h1, h3⟩, ite_eq_right (fun h => h2 ⟨h, h3⟩)]
+      · rw [ite_eq_right (fun h => h3 h.2)]
+  · rw [ite_eq_right (fun h => h1 (Finsupp.single_le_iff.1 h)), ite_eq_right (fun h => h1 h.1)]
 
 theorem coeff_linearPart_of_eq_single (θ : K →ₐ[k] PowerSeries K) (T : K →ₐ[k] MvPowerSeries (Fin n) K)
     (τ : Fin n → K) (i j : Fin n) (D : Option (Fin n) →₀ ℕ) (hD : D.some = Finsupp.single j 1) :
@@ -167,15 +167,15 @@ theorem coeff_linearPart_of_eq_single (θ : K →ₐ[k] PowerSeries K) (T : K �
     by_cases h : i' = j
     · subst h
       simp
-    · rw [if_neg (Ne.symm h), if_neg h]
+    · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
   rw [linearPart, map_sum, Finset.sum_eq_single j]
-  · rw [coeff_substFirstVariable_mul_X, if_pos ⟨by simp [hD'], fun i' hi' => by simp [hD', hi']⟩,
-      if_pos (by simp [hD'])]
+  · rw [coeff_substFirstVariable_mul_X, ite_eq_left ⟨by simp [hD'], fun i' hi' => by simp [hD', hi']⟩,
+      ite_eq_left (by simp [hD'])]
   · intro j' _ hj'
-    rw [coeff_substFirstVariable_mul_X, if_neg]
+    rw [coeff_substFirstVariable_mul_X, ite_eq_right]
     intro h
     have := h.1
-    rw [hD' j', if_neg hj'] at this
+    rw [hD' j', ite_eq_right hj'] at this
     omega
   · simp
 
@@ -215,9 +215,9 @@ theorem coeff_higherPart_of_degree_le_one (θ : K →ₐ[k] PowerSeries K) (T : 
   rw [higherPart, map_sub, coeff_partInvolvingX]
   rcases Nat.lt_or_ge D.some.degree 1 with h0 | h1
   · have hz : D.some = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
-    rw [if_pos ((some_eq_zero_iff D).1 hz), coeff_linearPart_of_degree_ne_one θ T τ i D (by omega), sub_zero]
+    rw [ite_eq_left ((some_eq_zero_iff D).1 hz), coeff_linearPart_of_degree_ne_one θ T τ i D (by omega), sub_zero]
   · obtain ⟨j, hj⟩ := exists_eq_single_of_degree_eq_one D.some (by omega)
-    rw [if_neg, coeff_linearPart_of_eq_single θ T τ i j D hj, coeff_composedTaylorRingHom, hj, coeff_coeffwiseDerivative]
+    rw [ite_eq_right, coeff_linearPart_of_eq_single θ T τ i j D hj, coeff_composedTaylorRingHom, hj, coeff_coeffwiseDerivative]
     · exact sub_self _
     · intro h
       have := (some_eq_zero_iff D).2 h
@@ -234,7 +234,7 @@ theorem mvWeightedValue_higherPart_le (θ : K →ₐ[k] PowerSeries K) (T : K �
   · rw [mvWeightedValue, coeff_higherPart_of_degree_le_one θ T τ i D hD]
     simp
   push Not at hD
-  rw [mvWeightedValue, higherPart, map_sub, coeff_linearPart_of_degree_ne_one θ T τ i D (by omega), sub_zero, coeff_partInvolvingX, if_neg]
+  rw [mvWeightedValue, higherPart, map_sub, coeff_linearPart_of_degree_ne_one θ T τ i D (by omega), sub_zero, coeff_partInvolvingX, ite_eq_right]
   swap
   · intro h
     have := (some_eq_zero_iff D).2 h

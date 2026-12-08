@@ -38,7 +38,7 @@ def frameMatrix : Matrix (Fin U.M) (Fin U.M) U.K' := fun a l => ⟨U.A a l, U.A_
 lemma frameMatrix_apply_eq_zero_of_lt : ∀ a l, a < l → frameMatrix U a l = 0 := fun a l h => Subtype.ext (U.tri a l h)
 
 lemma frameMatrix_det_ne_zero : (frameMatrix U).det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular (frameMatrix U) (fun i j h => frameMatrix_apply_eq_zero_of_lt U i j h)]
+  rw [Matrix.det_of_isLowerTriangular (frameMatrix U) (fun i j h => frameMatrix_apply_eq_zero_of_lt U i j h)]
   exact Finset.prod_ne_zero_iff.2 fun a _ h => (U.diag a).2 (congrArg Subtype.val h)
 
 lemma inv_frameMatrix_mul_frameMatrix : (frameMatrix U)⁻¹ * frameMatrix U = 1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 (frameMatrix_det_ne_zero U))

@@ -37,7 +37,7 @@ theorem exists_isRestricted_evalMap_eq_of_mem : ∀ y ∈ adjoinRangeClosure T.K
     exact hc' I
   refine ⟨c', fun ε hε => ?_, fun I => ?_, ?_⟩
   · refine (hcR ε hε).subset fun I hI => ?_
-    simp only [Set.mem_setOf_eq] at hI ⊢
+    simp only [Set.mem_ofPred_eq] at hI ⊢
     exact hI
   · exact (hcK I).2
   · unfold evalMap

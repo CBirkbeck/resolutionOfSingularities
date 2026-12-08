@@ -186,7 +186,7 @@ theorem exists_orthonormal_flag_basis {M : Type u} [NormedField M] [IsUltrametri
             · exact mul_mem_lowerSpan P h i (cc l).2 (hwS i l (Fin.lt_def.mpr (hi ▸ hl)))
             · exact zero_mem_lowerSpan P h i
           rw [Finset.sum_congr rfl (fun l _ => hpt l), Finset.sum_add_distrib,
-            Finset.sum_ite_eq' Finset.univ i, if_pos (Finset.mem_univ _)]
+            Finset.sum_ite_eq' Finset.univ i, ite_eq_left (Finset.mem_univ _)]
           set T := ∑ l : Fin N, if (l : ℕ) < k then (cc l : M) * w l else 0 with hTdef
           have hci : ‖(cc i : M)‖ ≤ ‖T + (cc i : M) * w i‖ := by
             by_cases hc0 : (cc i : M) = 0

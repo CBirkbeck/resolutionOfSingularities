@@ -29,7 +29,7 @@ theorem expansionCoeff_zero (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f)
 theorem mul_expansionCoeff_inv_succ (hτ0 : ∀ f, PowerSeries.constantCoeff (τ f) = f) {f : E} (hf : f ≠ 0) (n : ℕ) :
     (f : Ω) * expansionCoeff τ (n + 1) f⁻¹ = - ∑ i ∈ Finset.range (n + 1), expansionCoeff τ (i + 1) f * expansionCoeff τ (n - i) f⁻¹ := by
   have h := expansionCoeff_mul_eq_sum_range τ (n + 1) f f⁻¹
-  rw [mul_inv_cancel₀ hf, expansionCoeff_one, if_neg (Nat.succ_ne_zero n), Finset.sum_range_succ'] at h
+  rw [mul_inv_cancel₀ hf, expansionCoeff_one, ite_eq_right (Nat.succ_ne_zero n), Finset.sum_range_succ'] at h
   simp only [Nat.succ_sub_succ, Nat.sub_zero, expansionCoeff_zero τ hτ0] at h
   linear_combination -h
 

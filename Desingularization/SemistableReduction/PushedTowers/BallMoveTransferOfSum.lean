@@ -35,7 +35,7 @@ theorem ballMoveTransfer_true_of_hasSumCoordinateSeries {k Ω : Type u} [Field k
     (h : HasSumCoordinateSeriesLetterExtension k Ω) : BallMoveTransfer k Ω true := by
   intro _ _ _ hBig K p N n nA a FF ℓA X i A z hser hB₀ hzm hzρ hρν hzν F R emb Zs A' hC2R hmono hco hA'Sg
     hZsτ hA'R hZsR zR ez π π' c c'' hez hπ hπ' hc hcc
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
   rintro ⟨hMZ, hMS⟩
   refine ⟨hMZ, fun π₂ hπ₂ => ?_⟩
   obtain ⟨B₀, hB₀aff, hSgB₀, hDen⟩ := hB₀
@@ -69,7 +69,7 @@ theorem ballMoveTransfer_true_of_hasSumCoordinateSeries {k Ω : Type u} [Field k
   have hzνK : ((zν : K) * (X.νA : K) : K) = z := Subtype.ext hzν
   have hzν1 : ‖((zν : K) : Ω)‖ < 1 := by
     have e1 : ‖((zν : K) : Ω)‖₊ = ‖(z : Ω)‖₊ * X.ρA := by
-      rw [← hzν, nnnorm_mul, mul_assoc, mul_comm ‖((X.νA : K) : Ω)‖₊, hρν, mul_one]
+      rw [← hzν, nnNorm_mul, mul_assoc, mul_comm ‖((X.νA : K) : Ω)‖₊, hρν, mul_one]
     have : ‖((zν : K) : Ω)‖₊ < 1 := e1 ▸ hzρ
     exact_mod_cast this
   have hez' : π ez = π₂ zν * π₂ X.νA := by

@@ -60,7 +60,7 @@ theorem exists_one_le_norm_det_monomial_of_separated {T : Type*} [Fintype T] [De
         rw [norm_sub_rev, h0, norm_zero] at this
         linarith
     · apply Finset.prod_eq_zero (Finset.mem_univ σ)
-      rw [dif_neg hst, sub_self, zero_mul]
+      rw [dite_eq_right hst, sub_self, zero_mul]
   let s : Finset (Fin N →₀ ℕ) := Finset.univ.biUnion fun τ => (Q τ).support
   let A : Matrix T s P := fun σ a => ∏ i, y σ i ^ (a : Fin N →₀ ℕ) i
   let B : Matrix s T P := fun a τ => ((MvPolynomial.coeff (a : Fin N →₀ ℕ) (Q τ) : O) : P)

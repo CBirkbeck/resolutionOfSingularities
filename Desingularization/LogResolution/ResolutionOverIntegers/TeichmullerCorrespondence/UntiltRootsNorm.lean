@@ -41,11 +41,11 @@ theorem untiltFieldAbsoluteValue_algebraMap_mk (V : PerfectCompleteValuation p O
 theorem coeff_X_pow_add_sum_C_mul_X_pow {R : Type*} [CommRing R] {D : ℕ} (c : Fin D → R) (i : Fin D) :
     (X ^ D + ∑ j : Fin D, C (c j) * X ^ (D - 1 - (j : ℕ)) : R[X]).coeff (D - 1 - (i : ℕ)) = c i := by
   have hi := i.2
-  rw [coeff_add, coeff_X_pow, if_neg (by omega), zero_add, finsetSum_coeff,
+  rw [coeff_add, coeff_X_pow, ite_eq_right (by omega), zero_add, finsetSum_coeff,
     Finset.sum_eq_single i]
-  · rw [coeff_C_mul_X_pow, if_pos rfl]
+  · rw [coeff_C_mul_X_pow, ite_eq_left rfl]
   · intro j _ hji
-    rw [coeff_C_mul_X_pow, if_neg]
+    rw [coeff_C_mul_X_pow, ite_eq_right]
     intro h
     apply hji
     apply Fin.ext

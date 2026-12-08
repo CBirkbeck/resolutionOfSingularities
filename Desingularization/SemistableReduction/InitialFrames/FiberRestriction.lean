@@ -15,12 +15,12 @@ noncomputable def substKillingOutsideRange (t : τ) : MvPowerSeries σ R :=
 
 lemma substKillingOutsideRange_apply (s : σ) : substKillingOutsideRange (R := R) e (e s) = X s := by
   have h : ∃ s', e s' = e s := ⟨s, rfl⟩
-  rw [substKillingOutsideRange, dif_pos h]
+  rw [substKillingOutsideRange, dite_eq_left h]
   congr 1
   exact e.injective (Classical.choose_spec h)
 
 lemma substKillingOutsideRange_of_not_mem_range (t : τ) (h : t ∉ Set.range e) : substKillingOutsideRange (R := R) e t = 0 := by
-  rw [substKillingOutsideRange, dif_neg]
+  rw [substKillingOutsideRange, dite_eq_right]
   rintro ⟨s, rfl⟩
   exact h ⟨s, rfl⟩
 
@@ -57,7 +57,7 @@ theorem killOutsideRange_eq_subst [Finite τ] (f : MvPowerSeries τ R) :
   · intro d hd
     by_cases hr : d ∈ Set.range (Finsupp.embDomain e)
     · obtain ⟨d', rfl⟩ := hr
-      rw [prod_substKillingOutsideRange_embDomain, coeff_monomial, if_neg, smul_zero]
+      rw [prod_substKillingOutsideRange_embDomain, coeff_monomial, ite_eq_right, smul_zero]
       rintro rfl
       exact hd rfl
     · rw [prod_substKillingOutsideRange_of_not_mem_range e d hr, map_zero, smul_zero]

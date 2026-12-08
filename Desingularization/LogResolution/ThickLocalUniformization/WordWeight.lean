@@ -56,13 +56,13 @@ theorem moveChain_mul_wordWeight_eq {OK : (K →ₐ[k] Desingularization.Absorbi
     rcases x with ⟨⟨i, b⟩, j⟩ | b
     · cases b
       · have e := hχ i Q₁ hQ₁ _ _ (isTransformedEmbedding_symm (T i) hs)
-        simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight, if_true, if_false] at ih1 ih2 ⊢
-        simp only [Bool.false_eq_true, if_false, one_mul] at ih2 ⊢
+        simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight, ite_true, ite_false] at ih1 ih2 ⊢
+        simp only [Bool.false_eq_true, ite_false, one_mul] at ih2 ⊢
         refine ⟨?_, ih2⟩
         rw [e, mul_left_comm, ih1]; ring
       · have e := hχ i Q hQ _ _ hs
         simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight] at ih1 ih2 ⊢
-        simp only [Bool.true_eq_false, if_false, if_true, one_mul] at ih2 ⊢
+        simp only [Bool.true_eq_false, ite_false, ite_true, one_mul] at ih2 ⊢
         refine ⟨by rw [ih1, e]; ring, fun hf => mul_ne_zero ?_ (ih2 hf)⟩
         intro h0
         exact hne Q₁ hQ₁ hf (by rw [e, h0, mul_zero])
@@ -72,8 +72,8 @@ theorem moveChain_mul_wordWeight_eq {OK : (K →ₐ[k] Desingularization.Absorbi
         exact (T i₀).Φ.symm_apply_apply _
       have e : Q₁ f = Q f := by
         rw [h4, ← h2]; cases b
-        · simp only [Bool.false_eq_true, if_false]; rw [hΦs]
-        · simp only [if_true]; rw [hΦ]
+        · simp only [Bool.false_eq_true, ite_false]; rw [hΦs]
+        · simp only [ite_true]; rw [hΦ]
       simp only [wordWeight, List.map_cons, List.prod_cons, letterWeight, one_mul] at ih1 ih2 ⊢
       exact ⟨by rw [ih1, e], ih2⟩
 

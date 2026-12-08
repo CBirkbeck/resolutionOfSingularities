@@ -27,7 +27,7 @@ theorem residue_eval {G : K[X]} (hG : CoeffNormLe G 1) {r : K} (hr : ‖r‖ ≤
 theorem norm_root_le_one {G : K[X]} (hm : G.Monic) (hG : CoeffNormLe G 1) {r : K} (h0 : G.eval r = 0) :
     ‖r‖ ≤ 1 := by
   by_contra hr
-  push_neg at hr
+  push Not at hr
   set n := G.natDegree
   have hsplit : G.eval r = r ^ n + ∑ i ∈ Finset.range n, G.coeff i * r ^ i := by
     rw [eval_eq_sum_range, Finset.sum_range_succ, hm.coeff_natDegree, one_mul, add_comm]
@@ -61,7 +61,7 @@ theorem coeff_polynomialOfCoeffs (z : ℕ → K) (n i : ℕ) : (polynomialOfCoef
 
 theorem degree_polynomialOfCoeffs_lt (z : ℕ → K) (n : ℕ) : (polynomialOfCoeffs z n).degree < n := by
   rw [degree_lt_iff_coeff_zero]
-  intro m hm; rw [coeff_polynomialOfCoeffs, if_neg (by exact_mod_cast (not_lt.2 hm))]
+  intro m hm; rw [coeff_polynomialOfCoeffs, ite_eq_right (by exact_mod_cast (not_lt.2 hm))]
 
 theorem exists_lift_residuePolynomial (S : Subfield K) (P : (Desingularization.NonarchimedeanAnalysis.NormResidueField K)[X]) (hP : ∀ i, P.coeff i ∈ residueSubfield S) :
     ∃ F : K[X], CoeffsMem S F ∧ CoeffNormLe F 1 ∧ residuePolynomial F = P ∧ F.degree < (P.natDegree + 1 : ℕ) := by

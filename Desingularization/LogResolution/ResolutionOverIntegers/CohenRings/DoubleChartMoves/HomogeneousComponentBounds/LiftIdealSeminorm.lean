@@ -38,14 +38,14 @@ theorem exists_mem_boundaryPoints_untiltIdealNorm_eq [FaithfulSMul Λ K] (hC : U
   obtain ⟨h1, -, -, -, hz, halg, -⟩ := hC Q.ξ Q.dist
   have heta : Q.η ⟨m, hmQ'⟩ = algebraMap (UntiltRing Vp Q.ξ) (UntiltField Vp Q.ξ) (Ideal.Quotient.mk _ (jz s0)) := he.symm
   have hQm : Q.seminorm m = (Vp.v (∏ i, τ i ^ c.C.α i) : ℝ) := by
-    unfold UntiltPoint.seminorm; rw [dif_pos hmQ', heta, halg, h1, GradedChartHypotheses.TwistedMoveLift.untiltNorm_map_prod_coord_pow Q.dist c.C hQ.2.1]
+    unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', heta, halg, h1, GradedChartHypotheses.TwistedMoveLift.untiltNorm_map_prod_coord_pow Q.dist c.C hQ.2.1]
   have hpos : (0 : ℝ) < Vp.v (∏ i, τ i ^ c.C.α i) := by
     have h0 := hQ.2.1.2.1
     exact_mod_cast (pos_iff_ne_zero.2 fun e => h0 (Vp.eq_zero _ e))
   have hlt1 : (Vp.v (∏ i, τ i ^ c.C.α i) : ℝ) < 1 := by exact_mod_cast hQ.2.1.2.2
   have hne : Q.η ⟨m, hmQ'⟩ ≠ 0 := by
     intro e
-    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dif_pos hmQ', e, (hz 0).2 rfl]; rfl
+    have : Q.seminorm m = 0 := by unfold UntiltPoint.seminorm; rw [dite_eq_left hmQ', e, (hz 0).2 rfl]; rfl
     linarith
   have hnq : (⟨m, hmA⟩ : c.A) ∉ vanishingPrime Q h := (notMem_vanishingPrime_iff_isUnitIn Q h _).2 ((eval_ne_zero_iff_isUnitIn Q ⟨m, hmQ'⟩).1 hne)
   have hmU : IsUnitIn (localizedSupport Q h) m := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.TiltChartDomination.isUnit_localization_iff (vanishingPrime_isPrime Q h) ⟨m, hmA⟩).2 hnq
@@ -106,7 +106,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift (hC : UntiltFieldIsValued Vp) {D :
     (hs : Ideal.Quotient.mk _ s = D.ι x) : P.seminorm (x : K) = (untiltNorm Vp P.ξ (jP s) : ℝ) := by
   obtain ⟨hmem, -, -, -, hη⟩ := hP
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hmem x)]
+  rw [dite_eq_left (hmem x)]
   have e := hη x s hs
   rw [e, (hC P.ξ P.dist).2.2.2.2.2.1, (hC P.ξ P.dist).1]
 
@@ -115,7 +115,7 @@ theorem seminorm_le_one_of_isChartLift (hC : UntiltFieldIsValued Vp) {D : Double
   obtain ⟨hmem, -, -, -, hη⟩ := hP
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι x)
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hmem x)]
+  rw [dite_eq_left (hmem x)]
   have e := hη x s hs
   rw [e]
   exact_mod_cast ((hC P.ξ P.dist).2.2.2.2.2.2 _).2 ⟨_, rfl⟩

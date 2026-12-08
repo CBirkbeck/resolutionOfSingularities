@@ -63,11 +63,11 @@ lemma ActionLiftHypotheses.aeval_coeff_sub_mem (Q Q' : MvPolynomial (Fin F.m) (D
 lemma ActionLiftHypotheses.isLiftModIdeal_liftedCoeff (z : CC) (hz : ‖(z : P)‖ ≤ 1) (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K'))
     (hQ : IsLiftModIdeal K' x I z (aeval F.y Q)) (m : ℕ) : IsLiftModIdeal K' x I (H.liftedCoeff m z) (aeval F.y ((matrixLinearSubstitution γ Q).coeff m)) := by
   have hQz : IsLiftModIdeal K' x I z (aeval F.y (H.reductionPolynomial z)) := by
-    rw [ActionLiftHypotheses.reductionPolynomial, dif_pos hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
+    rw [ActionLiftHypotheses.reductionPolynomial, dite_eq_left hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
   by_cases hm : m = 0
   · subst hm
-    rw [ActionLiftHypotheses.liftedCoeff, if_pos rfl, matrixLinearSubstitution_coeff_zero γ H.one.1]; exact hQ
-  · rw [ActionLiftHypotheses.liftedCoeff, if_neg hm, if_pos hz]
+    rw [ActionLiftHypotheses.liftedCoeff, ite_eq_left rfl, matrixLinearSubstitution_coeff_zero γ H.one.1]; exact hQ
+  · rw [ActionLiftHypotheses.liftedCoeff, ite_eq_right hm, ite_eq_left hz]
     refine (Classical.choose_spec (H.exists_lift_aeval ((matrixLinearSubstitution γ (H.reductionPolynomial z)).coeff m))).of_sub_mem H.hI ?_
     exact H.aeval_coeff_sub_mem Q (H.reductionPolynomial z) (hQ.sub_mem H.hI hQz) m
 end
@@ -134,7 +134,7 @@ theorem ActionLiftHypotheses.isLiftOfGaAction (K'' : Subfield P)
     obtain ⟨c, hc⟩ := hbase z hz hz1
     have hc' : IsLiftModIdeal K' x I z (aeval F.y (C c)) := by rwa [aeval_C, MvPolynomial.algebraMap_eq]
     refine H.norm_liftedCoeff_lt_one z hz1 _ hc' m ?_
-    rw [matrixLinearSubstitution_C, Polynomial.coeff_C, if_neg hm.ne', map_zero]; exact I.zero_mem
+    rw [matrixLinearSubstitution_C, Polynomial.coeff_C, ite_eq_right hm.ne', map_zero]; exact I.zero_mem
   ne := by
     obtain ⟨n, a, hn, hnot⟩ := exists_aeval_basis_coeff_not_mem_of_ne_one F γ H.one.1 H.ne1
     obtain ⟨z, hz⟩ := H.exists_lift_aeval (X a)

@@ -34,7 +34,7 @@ lemma eq_sum_monomial_mul_rootComponent_pow (N : ℕ) (root : R → R) (hroot : 
   rw [Finset.sum_eq_single J₀]
   · have hle : exponentFinsupp J₀ ≤ L := Finsupp.le_def.2 fun i => by
       rw [exponentFinsupp_apply]; exact Nat.mod_le _ _
-    rw [coeff_monomial_mul, if_pos hle, one_mul]
+    rw [coeff_monomial_mul, ite_eq_left hle, one_mul]
     set K₀ : σ →₀ ℕ := Finsupp.mapRange (fun e => e / p ^ N) (by simp) L with hK₀
     have hK : L - exponentFinsupp J₀ = p ^ N • K₀ := by
       ext i
@@ -110,7 +110,7 @@ lemma hasseDeriv_monomial_mul_pow_char_pow (N : ℕ) (J L : σ →₀ ℕ) (hL :
   ext M
   rw [coeff_hasseDeriv, coeff_monomial_mul, one_mul]
   by_cases hA : L ≤ J
-  · rw [if_pos hA, coeff_C_mul, coeff_monomial_mul, one_mul]
+  · rw [ite_eq_left hA, coeff_C_mul, coeff_monomial_mul, one_mul]
     have hA' := Finsupp.le_def.1 hA
     by_cases hB : J ≤ M + L
     · have hB' := Finsupp.le_def.1 hB
@@ -118,7 +118,7 @@ lemma hasseDeriv_monomial_mul_pow_char_pow (N : ℕ) (J L : σ →₀ ℕ) (hL :
       have hle : J - L ≤ M := Finsupp.le_def.2 fun s => by
         have := hB' s; have := hA' s
         simp only [Finsupp.coe_tsub, Pi.sub_apply]; omega
-      rw [if_pos hB, if_pos hle]
+      rw [ite_eq_left hB, ite_eq_left hle]
       have hD : M + L - J = M - (J - L) := by
         ext s
         have := hA' s
@@ -142,12 +142,12 @@ lemma hasseDeriv_monomial_mul_pow_char_pow (N : ℕ) (J L : σ →₀ ℕ) (hL :
         have := Finsupp.le_def.1 h s; have := hA' s
         simp only [Finsupp.coe_tsub, Pi.sub_apply] at *
         simp only [Finsupp.coe_add, Pi.add_apply]; omega)
-      rw [if_neg hB, if_neg hle, mul_zero, mul_zero]
-  · rw [if_neg hA, coeff_zero]
+      rw [ite_eq_right hB, ite_eq_right hle, mul_zero, mul_zero]
+  · rw [ite_eq_right hA, coeff_zero]
     obtain ⟨s₀, hs₀⟩ : ∃ s, J s < L s := by
       by_contra hc; push Not at hc; exact hA (Finsupp.le_def.2 hc)
     by_cases hB : J ≤ M + L
-    · rw [if_pos hB]
+    · rw [ite_eq_left hB]
       by_cases hd : ∀ s, p ^ N ∣ (M + L - J) s
       · obtain ⟨c, hc⟩ := hd s₀
         have h1 := Finsupp.le_def.1 hB s₀
@@ -159,7 +159,7 @@ lemma hasseDeriv_monomial_mul_pow_char_pow (N : ℕ) (J L : σ →₀ ℕ) (hL :
       · push Not at hd
         obtain ⟨s, hs⟩ := hd
         rw [coeff_pow_char_pow_eq_zero_of_not_dvd (p := p) g N (i := s) hs, mul_zero]
-    · rw [if_neg hB, mul_zero]
+    · rw [ite_eq_right hB, mul_zero]
 
 end
 end Desingularization.LogResolution.AnalyticFrames.RootComponentDecomposition

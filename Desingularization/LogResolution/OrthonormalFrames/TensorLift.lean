@@ -44,7 +44,7 @@ variable {Q : Type u} [NormedField Q] [IsUltrametricDist Q] {σ : Type}
 lemma isRestricted_zero : Desingularization.NonarchimedeanAnalysis.IsRestricted (0 : MvPowerSeries σ Q) := fun ε hε => by
   apply Set.finite_empty.subset
   intro I hI
-  simp only [Set.mem_setOf_eq, map_zero, norm_zero] at hI
+  simp only [Set.mem_ofPred_eq, map_zero, norm_zero] at hI
   exact absurd hI (not_le.2 hε)
 
 lemma isRestricted_finset_sum {ι : Type} [DecidableEq ι] (s : Finset ι) (f : ι → MvPowerSeries σ Q)

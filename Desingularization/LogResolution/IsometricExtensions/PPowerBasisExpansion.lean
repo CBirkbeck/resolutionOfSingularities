@@ -56,7 +56,7 @@ theorem isSeparable_and_exists_unique_pPow_basis_expansion (hPB : AlmostOrthonor
   have hΞi : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Ξ m) := fun m I => by
     by_cases hI : I = 0
     · rw [hI, coeff_zero_eq_constantCoeff_apply, hΞ0, norm_zero]; exact zero_le_one
-    · rw [hΞ, map_sub, coeff_C, if_neg hI, sub_zero]; exact hRi m I
+    · rw [hΞ, map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hRi m I
   set φ₀ := substInvScaledComp H₀ T₀ lam Ξ hΞ0 with hφ₀
   have hφ₀c : ∀ y, constantCoeff (φ₀ y) = (y : H) := fun y => by
     rw [hφ₀, constantCoeff_substInvScaledComp, hT₀.const]

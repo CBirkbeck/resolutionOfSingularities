@@ -10,7 +10,7 @@ theorem finsuppProd_zero_pow_eq_ite {γ M : Type*} [CommMonoidWithZero M] [Decid
     y.prod (fun _ n => (0 : M) ^ n) = if y = 0 then 1 else 0 := by
   by_cases hy : y = 0
   · subst hy; simp
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.2 hy
     exact Finset.prod_eq_zero hi (zero_pow (Finsupp.mem_support_iff.1 hi))
 
@@ -39,7 +39,7 @@ theorem coeff_subst_setFirstBlockZero [Finite α] [Finite β] (G : MvPowerSeries
     simp only [Function.comp_def, setFirstBlockZero, Sum.elim_inl, Sum.elim_inr]
     rw [prod_X_pow_eq_monomial, finsuppProd_zero_pow_eq_ite]
   rw [coeff_subst hasSubst_setFirstBlockZero, finsum_eq_single _ (Finsupp.sumFinsuppEquivProdFinsupp.symm (0, e))]
-  · rw [hp, splitSum_sumFinsuppEquivProdFinsupp_symm, if_pos rfl, one_mul, coeff_monomial_same, smul_eq_mul, mul_one]
+  · rw [hp, splitSum_sumFinsuppEquivProdFinsupp_symm, ite_eq_left rfl, one_mul, coeff_monomial_same, smul_eq_mul, mul_one]
   · intro d hd
     rw [hp]
     by_cases h1 : (splitSum d).1 = 0
@@ -48,8 +48,8 @@ theorem coeff_subst_setFirstBlockZero [Finite α] [Finite β] (G : MvPowerSeries
         rw [← Finsupp.sumFinsuppEquivProdFinsupp.symm_apply_apply d]
         show Finsupp.sumFinsuppEquivProdFinsupp.symm (splitSum d) = _
         rw [← h1, ← h2]
-      rw [if_pos h1, one_mul, coeff_monomial, if_neg (Ne.symm h2), smul_zero]
-    · rw [if_neg h1, zero_mul, map_zero, smul_zero]
+      rw [ite_eq_left h1, one_mul, coeff_monomial, ite_eq_right (Ne.symm h2), smul_zero]
+    · rw [ite_eq_right h1, zero_mul, map_zero, smul_zero]
 
 theorem coeff_smul_subst_zero_X_pow [Finite α] [Finite β] (Q : ℕ) (hQ : Q ≠ 0) (G : MvPowerSeries (α ⊕ β) R) (e : β →₀ ℕ) :
     coeff (Q • e) (subst (Sum.elim (fun _ => (0 : MvPowerSeries β R)) (fun j => X j ^ Q)) G) =

@@ -58,7 +58,7 @@ lemma partialDeriv_apply_of_artinSchreierSubst [PerfectRing P p] (hσ : IsIsomet
   classical
   rw [partialDeriv_apply, taylor_map_eq_subst σ y, coeff_single_one_subst]
   · simp only [taylor_sub_C_of_artinSchreierSubst hσ, coeff_single_artinSchreierSubst, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true, coeff_map, partialDeriv_apply]
+      ite_true, coeff_map, partialDeriv_apply]
   · intro m
     rw [taylor_sub_C_of_artinSchreierSubst hσ]
     exact constantCoeff_artinSchreierSubst a _ m

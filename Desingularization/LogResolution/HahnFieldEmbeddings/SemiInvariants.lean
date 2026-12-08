@@ -43,7 +43,7 @@ theorem exists_mul_character_of_isSemiInvariant (E : IntermediateField k (Desing
   obtain ⟨j, hj1, hj2, hj3, hj4⟩ := hm
   have hex : ∃ j : E →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ, ∀ i, j (aE i) = a' i := ⟨j, hj3⟩
   show Q' f = Q f * (if h : ∃ j : E →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ, ∀ i, j (aE i) = a' i then h.choose cE else 0)
-  rw [dif_pos hex, hj4]
+  rw [dite_eq_left hex, hj4]
   have e1 : ((if true then (familyOnHenselization E hE hKE hd hG Φ).Φ else (familyOnHenselization E hE hKE hd hG Φ).Φ.symm)
       ((familyOnHenselization E hE hKE hd hG Φ).ι f)) = (familyOnHenselization E hE hKE hd hG Φ).ι f * cE :=
     Subtype.ext hgc

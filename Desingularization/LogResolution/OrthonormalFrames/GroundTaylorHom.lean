@@ -215,9 +215,9 @@ private lemma coeff_zero_prod_pow (Z : σ → MvPowerSeries τ H) (hZ0 : ∀ s, 
 private lemma coeff_zero_subst (Z : σ → MvPowerSeries τ H) (hZ : HasSubst Z)
     (hZ0 : ∀ s, constantCoeff (Z s) = 0) (f : MvPowerSeries σ H) : coeff 0 (subst Z f) = constantCoeff f := by
   rw [coeff_subst hZ, finsum_eq_single _ 0]
-  · rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, if_pos rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
+  · rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, ite_eq_left rfl, smul_eq_mul, mul_one, coeff_zero_eq_constantCoeff_apply]
   · intro d hd
-    rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, if_neg hd, smul_zero]
+    rw [finsuppProd_pow_eq_prodPow, coeff_zero_prod_pow Z hZ0, ite_eq_right hd, smul_zero]
 
 end
 
@@ -381,7 +381,7 @@ theorem single_zero_vecMul_of_lowerTriangular (Bm : Matrix (Fin m) (Fin m) E) (h
     Matrix.vecMul (Pi.single ⟨0, m_pos⟩ 1 : Fin m → E) Bm = Pi.single ⟨0, m_pos⟩ 1 := by
   funext l
   simp only [Matrix.vecMul, dotProduct, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   split_ifs with h
   · subst h; exact h00
   · exact htri _ _ (by rw [Fin.lt_def]; exact Nat.pos_of_ne_zero fun h' => h (Fin.ext h'))
@@ -519,12 +519,12 @@ theorem exists_weighted_norm_groundTaylorHomOfNormLt_sub_C_le (R ε : ℝ) (hR :
   rw [mul_assoc, ← weight_sumElim_const]
   by_cases hI : I = 0
   · subst hI
-    rw [weight_zero, mul_one, map_sub, coeff_C, if_pos rfl, groundTaylorHomOfNormLt_apply,
+    rw [weight_zero, mul_one, map_sub, coeff_C, ite_eq_left rfl, groundTaylorHomOfNormLt_apply,
       coeff_zero_subst _ (hasSubst_taylorSubstFamily ssIdx ze) (constantCoeff_taylorSubstFamily ssIdx ze), MvPowerSeries.constantCoeff_map,
       (taylorMap_apply_and_constantCoeff s0 ss pbst al).2]
     exact (norm_recentredGroundHom_sub_le s0 ss pbst al hal m_pos ze hpt hρ0 hρ1.le (norm_recentringPoint_le e0 m_pos hρ0 hze) c).trans
       (le_max_left _ _)
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     rcases weighted_norm_coeff_groundTaylorHomOfNormLt_le s0 ss pbst al hal m_pos ssIdx ze hpt hρ0 hρ1 hze R ε hR hε c I with h | h
     · refine h.trans ((pow_le_of_le_one hθ0 hθ1.le ?_).trans (le_max_right _ _))
       exact fun h0 => hI ((Finsupp.degree_eq_zero_iff I).1 h0)

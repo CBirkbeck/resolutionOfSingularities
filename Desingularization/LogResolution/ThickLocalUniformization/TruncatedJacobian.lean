@@ -135,9 +135,9 @@ theorem tendsto_truncatedJacobian (hc : ∀ c : κ, ‖(c : Ω)‖ ≤ 1) {θ : 
   · simp only [truncatedLinearTerms, Sum.elim_inr, chainRuleValue]
     refine tendsto_finsetSum _ fun i _ => ?_
     by_cases h : S.arg l i = a
-    · simp only [if_pos h, h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
+    · simp only [ite_eq_left h, h, Pi.single_eq_same, mul_one, eval_pderiv_truncatedSeries]
       exact (summable_coeff_mul_prod_pow_sub_single h0 h1 (fun d => (S.φ l d : Ω)) (fun d => hc _) (y ∘ S.arg l) (hy l) i).hasSum.comp (tendsto_box_atTop _)
-    · simp only [if_neg h, Pi.single_eq_of_ne' h, mul_zero]
+    · simp only [ite_eq_right h, Pi.single_eq_of_ne' h, mul_zero]
       exact tendsto_const_nhds
 
 end Desingularization.LogResolution.ThickLocalUniformization.CoefficientNormBounds

@@ -12,7 +12,7 @@ theorem prod_lt_one_of_forall_lt_one {r : ℕ} (hr : 0 < r) (f : Fin r → ℝ�
   obtain ⟨n, rfl⟩ : ∃ n, r = n + 1 := ⟨r - 1, by omega⟩
   rw [Fin.prod_univ_succ]
   exact mul_lt_one_of_nonneg_of_lt_one_left (zero_le) (h 0)
-    (Finset.prod_le_one' fun i _ => (h _).le)
+    (Finset.prod_le_one fun i _ => (h _).le)
 
 theorem isIntegral_of_mem_adjoin_of_isIntegral (F : IntermediateField k Ω) (T : Set Ω) (hT : ∀ t ∈ T, IsIntegral F t) :
     ∀ a ∈ IntermediateField.adjoin k T, IsIntegral F a := by

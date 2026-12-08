@@ -103,7 +103,7 @@ theorem isWound_image_linearSubst_diagonal {κ : Type u} [Field κ] (d : Fin m �
   rw [Matrix.one_apply]
   split_ifs with hal
   · subst hal; exact hS.1.1 a
-  · rw [if_neg hal] at this
+  · rw [ite_eq_right hal] at this
     rcases mul_eq_zero.1 this with h | h
     · rcases mul_eq_zero.1 h with h' | h'
       · exact absurd h' (hφ0 _ (hd a))
@@ -560,12 +560,12 @@ theorem exists_simpleRoot_mem_norm_sub_lt_one (p : ℕ) [Fact p.Prime] [Complete
     have hJ0 : hJp ≠ 0 := by
       intro h
       have := hcoef q.natDegree
-      rw [h, coeff_zero, if_pos (Nat.lt_succ_self _)] at this
+      rw [h, coeff_zero, ite_eq_left (Nat.lt_succ_self _)] at this
       exact hJ this.symm
     have hJdeg : hJp.natDegree ≤ q.natDegree := by
       rw [natDegree_le_iff_coeff_eq_zero]
       intro m hm
-      rw [hcoef, if_neg]
+      rw [hcoef, ite_eq_right]
       have : q.natDegree < m := by exact_mod_cast hm
       omega
     have hJe : (hJp.map ι).eval a = s J := by
@@ -1114,7 +1114,7 @@ theorem polyOfCoeffs_coeff (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : �
   simp only [polyOfCoeffs, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
   rw [Finset.sum_eq_single i]
   · simp
-  · intro j _ hj; rw [if_neg (fun h => hj (Fin.ext h))]
+  · intro j _ hj; rw [ite_eq_right (fun h => hj (Fin.ext h))]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 theorem polyOfCoeffs_eval (C : Subfield N) {m : ℕ} (c : Fin m → N) (hc : ∀ i, c i ∈ C) (y : N) :
@@ -1194,7 +1194,7 @@ variable {p : ℕ} [Fact p.Prime] [CompleteSpace N] [CharP N p] {K' C : Subfield
 theorem DenseGaussHypotheses.finrank_le_of_forall_mem_extension (H : DenseGaussHypotheses p K' C T tC tK E K1) [FiniteDimensional E K1] (F : IntermediateField C N)
     [FiniteDimensional C F] (hF : ∀ x ∈ F, x ∈ K1) : Module.finrank C F ≤ Module.finrank E K1 := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   letI : Module.Free C F := Module.Free.of_divisionRing C F
   let b := Module.finBasis C F
   obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (Module.finrank C F) hlt (fun i => ((b i : F) : N)) (fun i => hF _ (b i).2)
@@ -1223,7 +1223,7 @@ theorem DenseGaussHypotheses.exists_norm_eq_norm_zpow_of_mem (H : DenseGaussHypo
   have hxpos : 0 < ‖x‖ := norm_pos_iff.2 hx0
   have hex : ∃ j, 1 ≤ j ∧ ∃ k : ℤ, ‖x‖ ^ j = ‖T‖ ^ k := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     obtain ⟨e, heE, he0, hs⟩ := exists_nontrivial_relation_of_finrank_lt K1 (n + 1) (Nat.lt_succ_self _) (fun i => x ^ (i : ℕ)) (fun i => pow_mem hx _)
     refine sum_ne_zero_of_norm_ne (fun i => e i * x ^ (i : ℕ)) ?_ ?_ hs
     · obtain ⟨i, hi⟩ := he0; exact ⟨i, mul_ne_zero hi (pow_ne_zero _ hx0)⟩

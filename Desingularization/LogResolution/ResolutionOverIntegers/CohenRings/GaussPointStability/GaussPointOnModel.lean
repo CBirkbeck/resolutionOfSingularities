@@ -84,7 +84,7 @@ theorem gaussPointHomogeneousSummandLe [IsLocalRing k] (hL : GaussPointLaurentMo
     if h : f d ∈ X'.F.G.pc d then Classical.choose (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.GradedPieceMonomials.exists_eq_algebraMap_mul_prod_var_of_mem_piece X' h) else 0
   have hfe : ∀ d ∈ s, f d = algebraMap K K' (hfun d) * ∏ i, X'.v i ^ d i := by
     intro d hd
-    simp only [hfun, dif_pos (hf d hd)]
+    simp only [hfun, dite_eq_left (hf d hd)]
     exact Classical.choose_spec (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.GradedPieceMonomials.exists_eq_algebraMap_mul_prod_var_of_mem_piece X' (hf d hd))
   rw [Finset.sum_congr rfl hfe, hfe d hd]
   exact hL K K' p O V κ red eB mB sB tB φB hBlowupModel hac hCy F₀ N l X' hb hbig P hP g hg s hfun d hd

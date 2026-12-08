@@ -92,9 +92,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     unfold UntiltPoint.seminorm
     by_cases hf : f ∈ P₁.R
     · have hf' : restrictionHom D f ∈ P.R := by rw [hR] at hf; exact hf
-      rw [dif_pos hf', dif_pos hf, hη f hf hf', untiltFieldNorm_cast V hξ]
+      rw [dite_eq_left hf', dite_eq_left hf, hη f hf hf', untiltFieldNorm_cast V hξ]
     · have hf' : restrictionHom D f ∉ P.R := by rw [hR] at hf; exact hf
-      rw [dif_neg hf', dif_neg hf]
+      rw [dite_eq_right hf', dite_eq_right hf]
   refine ⟨⟨hPR, h1, R, hRY, hcR⟩, ⟨⟨hPR, h1, ?_⟩, hpi⟩, ⟨hRR ▸ hP1R, hRR ▸ h11, R₁, hR1, ?_⟩, fun R h => h⟩
   · by_contra hno
     have : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm D.X2.F.X D.X2.F.π P = 0 := by

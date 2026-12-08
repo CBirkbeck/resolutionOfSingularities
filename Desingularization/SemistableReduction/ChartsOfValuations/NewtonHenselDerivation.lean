@@ -62,7 +62,7 @@ theorem derivation_aeval_eq_of_aeval_eq_zero {K : IntermediateField k Ω} (D : D
     intro q
     rw [derivation_aeval_eq_sum_pderiv D τK q, Fintype.sum_sum_type]
     simp only [Finset.univ_unique, Finset.sum_singleton, hDt, smul_ite, smul_zero, Finset.sum_ite_eq,
-      Finset.mem_univ, if_true, Algebra.smul_def, IntermediateField.algebraMap_apply, mul_ite, mul_zero]
+      Finset.mem_univ, ite_true, Algebra.smul_def, IntermediateField.algebraMap_apply, mul_ite, mul_zero]
   have h0 := key Γ
   rw [hΓ, map_zero, hγ] at h0
   rw [key p]

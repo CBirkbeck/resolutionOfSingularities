@@ -41,7 +41,7 @@ theorem apply_ne_zero_of_norm_eq_one {L : IntermediateField k Ω} (C : Valuation
   obtain ⟨g, hg, h, hh, hn, hf⟩ := (f.2 : (f : Ω) ∈ centerLocalization (normValuation Ω) (C.R ⊔ Algebra.adjoin k (Set.range a)))
   have hn' : ‖h‖ = 1 := by
     have e : ‖h‖₊ = 1 := hn
-    rw [← coe_nnnorm, e]
+    rw [← coe_nnNorm, e]
     rfl
   have h0 : h ≠ 0 := by
     rintro rfl

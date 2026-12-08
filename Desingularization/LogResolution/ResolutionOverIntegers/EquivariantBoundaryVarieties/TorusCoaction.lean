@@ -93,9 +93,9 @@ theorem exists_polynomial_coaction_sum_eq (M : ℕ) (s : Finset (Fin j → ℤ))
         of_apply_coe]
       congr 1
       by_cases h : a = expToDegree m - constDegree M
-      · rw [if_pos h, if_pos]
+      · rw [ite_eq_left h, ite_eq_left]
         apply expToDegree_inj; rw [expToDegree_degreeToExp ha, h]; abel
-      · rw [if_neg h, if_neg]
+      · rw [ite_eq_right h, ite_eq_right]
         intro e; apply h; rw [← e, expToDegree_degreeToExp ha]; abel
     · rw [map_add, h3, Finset.sum_insert has, map_add, eval_monomial, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.NormalizationInvariant.coeRingHom_of]
       simp

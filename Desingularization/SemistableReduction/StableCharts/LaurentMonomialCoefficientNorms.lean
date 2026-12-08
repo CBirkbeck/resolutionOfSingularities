@@ -53,7 +53,7 @@ theorem norm_coeff_le_norm_sum_laurentMonomial (Z : LaterGaussExtension Y) (s : 
   let xa : Ω → K := fun z => if h : z ∈ s then ⟨c z * ∏ j, X.C₂.x j ^ α z j,
     mul_mem (hc z h) (prod_mem fun j _ => zpow_mem (secondChart_monomialCoordinates_mem j) _)⟩ else 0
   have hxa : ∀ z ∈ s, ((xa z : K) : Ω) = c z * ∏ j, X.C₂.x j ^ α z j := fun z hz => by
-    simp only [xa, dif_pos hz]
+    simp only [xa, dite_eq_left hz]
   let P : MvPolynomial (Fin (Z.m + 1)) K := ∑ z ∈ s, MvPolynomial.monomial (D z) (xa z)
   have hev : MvPolynomial.eval₂ (K.val : K →+* Ω) (parameterAndGaussVariables Z) P = (∑ z ∈ s, c z * z) * V := by
     rw [← MvPolynomial.coe_eval₂Hom, map_sum, Finset.sum_mul]
@@ -65,19 +65,19 @@ theorem norm_coeff_le_norm_sum_laurentMonomial (Z : LaterGaussExtension Y) (s : 
   intro z₀ hz₀
   have hco : P.coeff (D z₀) = xa z₀ := by
     simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_eq_single z₀ (fun z hz hne => if_neg (fun h => hne (hDinj z hz z₀ hz₀ h)))
-      (fun h => absurd hz₀ h), if_pos rfl]
+    rw [Finset.sum_eq_single z₀ (fun z hz hne => ite_eq_right (fun h => hne (hDinj z hz z₀ hz₀ h)))
+      (fun h => absurd hz₀ h), ite_eq_left rfl]
   have hG := (isGaussTuple_variables Z).2 P (D z₀)
   rw [hco, hev] at hG
   have hlhs : (normValuation Ω) (K.val (xa z₀)) * ∏ i, (Fin.cons Y.ru Z.r : Fin (Z.m + 1) → ℝ≥0) i ^ (D z₀ i) =
       ‖c z₀ * z₀ * V‖₊ := by
-    rw [← hterm z₀ hz₀, nnnorm_mul, nnnorm_prod]
-    simp_rw [nnnorm_pow, nnnorm_variables]
+    rw [← hterm z₀ hz₀, nnNorm_mul, nnNorm_prod]
+    simp_rw [nnNorm_pow, nnnorm_variables]
     rw [← hxa z₀ hz₀]; rfl
-  rw [hlhs, normValuation_apply, nnnorm_mul, nnnorm_mul, nnnorm_mul] at hG
+  rw [hlhs, normValuation_apply, nnNorm_mul, nnNorm_mul, nnNorm_mul] at hG
   have hz1 : ‖z₀‖₊ = 1 := NNReal.eq (by simpa using (hs z₀ hz₀).1)
   rw [hz1, mul_one] at hG
-  have hV0 : ‖V‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 (Finset.prod_ne_zero_iff.2 (fun l _ => pow_ne_zero _ (variables_ne_zero Z l)))
+  have hV0 : ‖V‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 (Finset.prod_ne_zero_iff.2 (fun l _ => pow_ne_zero _ (variables_ne_zero Z l)))
   have := le_of_mul_le_mul_right hG (pos_iff_ne_zero.2 hV0)
   exact_mod_cast this
 

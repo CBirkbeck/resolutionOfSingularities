@@ -39,12 +39,12 @@ theorem hasCompleteExtensionWithCompatibleRoots_of_prime (p : ℕ) [Fact p.Prime
     simp
   · intro x y
     show ‖((x : CompletedAlgClosure w hw) + (y : CompletedAlgClosure w hw))‖₊ ≤ max ‖(x : CompletedAlgClosure w hw)‖₊ ‖(y : CompletedAlgClosure w hw)‖₊
-    exact IsUltrametricDist.nnnorm_add_le_max _ _
+    exact IsUltrametricDist.nnNorm_add_le_max _ _
   · intro a
-    rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
     exact a.2
   · intro g
-    exact NNReal.coe_injective (by rw [coe_nnnorm]; exact norm_mapCompletedAlgClosure w hw g)
+    exact NNReal.coe_injective (by rw [coe_nnNorm]; exact norm_mapCompletedAlgClosure w hw g)
   · refine isAdicComplete_closedUnitBall _ (fun e => ?_) (by rw [hnp]; exact_mod_cast h1)
     have h := hnp
     rw [e, ZeroMemClass.coe_zero, norm_zero] at h

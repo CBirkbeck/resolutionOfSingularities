@@ -221,7 +221,7 @@ lemma norm_coeff_taylorOfOrthonormalPBasis_sub_C_le (x : E) (I : σ →₀ ℕ) 
   classical
   by_cases hI : I = 0
   · subst hI; simp [constantCoeff_taylorOfOrthonormalPBasis]
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact norm_coeff_taylorOfOrthonormalPBasis_le hT E u hu x I
 
 end

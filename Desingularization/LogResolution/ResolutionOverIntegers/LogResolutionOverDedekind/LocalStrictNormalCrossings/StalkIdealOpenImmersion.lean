@@ -220,7 +220,7 @@ theorem strictTransform_inter_compl_preimage {W X : Scheme.{u}} (ν : W ⟶ X) (
 theorem isOpenImmersion_restrict_of_isIso_desc {Y : Scheme.{u}} {ι : Type u} (X : ι → Scheme.{u}) (ν : ∀ i, X i ⟶ Y)
     (U : Y.Opens) (hiso : IsIso ((Sigma.desc ν) ∣_ U)) (i : ι) : IsOpenImmersion ((ν i ⁻¹ᵁ U).ι ≫ ν i) := by
   rw [← morphismRestrict_ι]
-  have e : Sigma.ι X i ≫ Sigma.desc ν = ν i := Sigma.ι_desc ν i
+  have e : Sigma.ι X i ≫ Sigma.desc ν = ν i := Sigma.ι_comp_desc ν i
   have h : IsOpenImmersion ((Sigma.ι X i ≫ Sigma.desc ν) ∣_ U) := by
     rw [morphismRestrict_comp]
     haveI := hiso

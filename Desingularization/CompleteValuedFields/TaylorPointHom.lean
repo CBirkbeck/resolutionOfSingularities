@@ -91,7 +91,7 @@ lemma norm_taylorPointHom_sub_le (htc : ∀ x, constantCoeff (tay x) = x) {ρ : 
   by_cases hI : I = 0
   · subst hI
     simp [coeff_zero_eq_constantCoeff_apply, htc]; positivity
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, coeff_map, norm_mul, hS]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, coeff_map, norm_mul, hS]
     have hdeg : I.degree ≠ 0 := by
       intro h; exact hI ((Finsupp.degree_eq_zero_iff I).mp h)
     calc ‖coeff I (tay x)‖ * ‖PolydiscSeriesComposition.monomialEval a I‖ ≤ ‖x‖ * ρ ^ I.degree :=

@@ -94,9 +94,9 @@ lemma fiberCoeff_one (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n 
   refine MvPowerSeries.ext fun J => ?_
   rw [coeff_fiberCoeff, coeff_one]
   split_ifs with h1 h2 h2
-  · rw [coeff_one, if_pos ((combinedExponent_eq_zero_iff hj J I).1 h1).1]
+  · rw [coeff_one, ite_eq_left ((combinedExponent_eq_zero_iff hj J I).1 h1).1]
   · exact absurd ((combinedExponent_eq_zero_iff hj J I).1 h1).2 h2
-  · rw [coeff_one, if_neg]; intro hJ; exact h1 ((combinedExponent_eq_zero_iff hj J I).2 ⟨hJ, h2⟩)
+  · rw [coeff_one, ite_eq_right]; intro hJ; exact h1 ((combinedExponent_eq_zero_iff hj J I).2 ⟨hJ, h2⟩)
   · simp
 
 lemma fiberCoeff_mul (f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
@@ -138,8 +138,8 @@ lemma fiberCoeff_extendVars (g : Desingularization.NonarchimedeanAnalysis.Polydi
     · rintro rfl
       rw [combinedExponent, Finsupp.mapDomain_zero, add_zero]; exact supportedInBase_mapDomain_castLE hj J
   by_cases h : I = 0
-  · rw [if_pos (hR.2 h), if_pos h, restrictBase_combinedExponent]
-  · rw [if_neg (fun h' => h (hR.1 h')), if_neg h]; simp
+  · rw [ite_eq_left (hR.2 h), ite_eq_left h, restrictBase_combinedExponent]
+  · rw [ite_eq_right (fun h' => h (hR.1 h')), ite_eq_right h]; simp
 
 lemma fiberCoeff_X_vertical (v : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) (I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     frameCoeff hj (X v.1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) I = if I = Finsupp.single v 1 then 1 else 0 := by
@@ -149,14 +149,14 @@ lemma fiberCoeff_X_vertical (v : Desingularization.NonarchimedeanAnalysis.FrameI
   have hc : combinedExponent hj 0 (Finsupp.single v 1) = Finsupp.single v.1 1 := by
     simp [combinedExponent, Finsupp.mapDomain_single]
   by_cases h : combinedExponent hj J I = Finsupp.single v.1 1
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     rw [← hc] at h
     obtain ⟨rfl, rfl⟩ := eq_and_eq_of_combinedExponent_eq hj h
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     split_ifs with h2
     · subst h2
-      rw [coeff_one, if_neg]
+      rw [coeff_one, ite_eq_right]
       rintro rfl; exact h hc
     · simp
 

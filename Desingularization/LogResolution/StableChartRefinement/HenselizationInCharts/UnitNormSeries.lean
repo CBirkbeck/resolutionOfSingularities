@@ -31,16 +31,16 @@ theorem exists_norm_eq_one_norm_tsum_eq_one [IsAlgClosed Ω] (β : ℕ → Ω) (
       split_ifs
       · exact hβ1 i
       · simp
-    · rw [hGc, if_pos (by omega)]
+    · rw [hGc, ite_eq_left (by omega)]
       exact hβe
   let f2 : ℕ → Ω := fun e => if e < N + 1 then β e * γ ^ e else 0
   have hf2s : Summable f2 := summable_of_ne_finset_zero (s := Finset.range (N + 1))
-    (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])
+    (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [ite_eq_right he])
   have hGe : G.eval γ = ∑' e, f2 e := by
     rw [tsum_eq_sum (s := Finset.range (N + 1))
-      (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [if_neg he])]
+      (fun e he => by simp only [f2, Finset.mem_range] at he ⊢; rw [ite_eq_right he])]
     simp only [G, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X]
-    exact Finset.sum_congr rfl (fun e he => by simp only [f2, if_pos (Finset.mem_range.1 he)])
+    exact Finset.sum_congr rfl (fun e he => by simp only [f2, ite_eq_left (Finset.mem_range.1 he)])
   have hdiff : ‖∑' e, β e * γ ^ e - G.eval γ‖ ≤ max θ 0 := by
     rw [hGe, ← (hs γ hγ).tsum_sub hf2s]
     refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg (le_max_right _ _) (fun e => ?_)

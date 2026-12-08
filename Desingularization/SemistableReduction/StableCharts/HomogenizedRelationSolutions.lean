@@ -24,7 +24,7 @@ theorem normSeenInChart_pow {j : 𝒜.ι} {ψ : K} (h : NormSeenInChart F 𝒜 j
   obtain ⟨hψ, hn⟩ := h
   refine ⟨pow_mem hψ n, fun π hπ => ?_⟩
   have e : (⟨ψ ^ n, pow_mem hψ n⟩ : 𝒜.R j) = ⟨ψ, hψ⟩ ^ n := rfl
-  rw [e, map_pow, nnnorm_pow, hn π hπ, map_pow]
+  rw [e, map_pow, nnNorm_pow, hn π hπ, map_pow]
 
 theorem exists_solution_of_homogenized_relation {R : Subring K} {M M' : ℕ} (μ : R) {q : ℕ}
     (Lo : Fin M' → MvPolynomial (Fin M') (MvPolynomial (Fin M) R))
@@ -47,7 +47,7 @@ theorem eval₂Hom_pow_add_homogenize_eq_zero {R : Subring K} {M M' : ℕ} (μ :
 
 theorem apply_ne_zero_of_isPointOverValuation {P : K →ₐ[k] F} (hP : IsPointOverValuation v P) {μ : K} (hμ0 : μ ≠ 0) : P μ ≠ 0 := fun h => hμ0 (by
   have e := hP μ
-  rw [h, nnnorm_zero] at e
+  rw [h, nnNorm_zero] at e
   exact (map_eq_zero v).1 e.symm)
 
 end

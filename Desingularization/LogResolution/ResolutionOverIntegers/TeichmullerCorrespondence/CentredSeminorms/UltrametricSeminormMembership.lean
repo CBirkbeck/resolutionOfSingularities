@@ -15,7 +15,7 @@ theorem halfPowENat_add (a b : ℕ∞) : halfPowENat (a + b) = halfPowENat a * h
   by_cases hb : b = ⊤
   · simp [hb]
   have hab : a + b ≠ ⊤ := by simp [ha, hb]
-  rw [if_neg hab, if_neg ha, if_neg hb, ENat.toNat_add ha hb, pow_add]
+  rw [ite_eq_right hab, ite_eq_right ha, ite_eq_right hb, ENat.toNat_add ha hb, pow_add]
 
 theorem halfPowENat_le_one (a : ℕ∞) : halfPowENat a ≤ 1 := by
   unfold halfPowENat
@@ -26,9 +26,9 @@ theorem halfPowENat_le_one (a : ℕ∞) : halfPowENat a ≤ 1 := by
 theorem halfPowENat_le_of_le {a b : ℕ∞} (h : a ≤ b) : halfPowENat b ≤ halfPowENat a := by
   unfold halfPowENat
   by_cases hb : b = ⊤
-  · rw [if_pos hb]; exact zero_le
+  · rw [ite_eq_left hb]; exact zero_le
   have ha : a ≠ ⊤ := ne_top_of_le_ne_top hb h
-  rw [if_neg hb, if_neg ha]
+  rw [ite_eq_right hb, ite_eq_right ha]
   exact pow_le_pow_of_le_one (zero_le) (by norm_num) (ENat.toNat_le_toNat h hb)
 
 theorem halfPowENat_eq_zero_iff {a : ℕ∞} : halfPowENat a = 0 ↔ a = ⊤ := by

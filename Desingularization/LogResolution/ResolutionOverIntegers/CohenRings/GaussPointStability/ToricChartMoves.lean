@@ -98,7 +98,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hvQv : ∀ i, wQ.v (X'.v i) = wP.v (X'.v i) := by
     intro i
     obtain ⟨vb, cc, htP, htQ, hcc⟩ := htilt i
-    rw [if_neg Bool.false_ne_true] at hcc
+    rw [ite_eq_right Bool.false_ne_true] at hcc
     rw [hwQ.2, hwP.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htP, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LogCoordinateSeminorm.seminorm_eq_v_of_isTiltAt hCy htQ, map_mul, hcc, mul_one]
   have hvQ : ∀ i, IsUnitIn wQ.R (X'.v i) := by
     intro i

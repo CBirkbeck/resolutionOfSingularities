@@ -42,7 +42,7 @@ theorem v_neg {y : K'} (hy : y ∈ R) : v (-y) = v y := by
 include hmul htop hnn in
 theorem v_le_v_mul_of_isIntegral {x E : K'} (hE : E ∈ R) (hEx : E * x ∈ R) (hx : IsIntegral R x) : v E ≤ v (E * x) := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set f := E * x with hf
   have hf0 : f ≠ 0 := by
     intro h

@@ -53,7 +53,7 @@ private theorem isAlgebraic_residue_of_norm_sum_lt_one {A : Type*} [Field A] [Al
   · intro h
     have := congrArg (fun q => q.coeff j₀) h
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq', Finset.mem_range,
-      if_pos hj₀, Polynomial.coeff_zero] at this
+      ite_eq_left hj₀, Polynomial.coeff_zero] at this
     have h2 := ha j₀
     rw [this, map_zero] at h2
     exact ((residue_ne_zero_iff (hu j₀)).2 hu1) h2.symm
@@ -189,7 +189,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
   set u : ℕ → P := fun j => if h : j < m then δ * (g ⟨j, h⟩ : P) * c ^ j else 0 with hu_def
   have hun : ∀ i : Fin m, ‖u i‖ = M⁻¹ * (‖(g i : P)‖ * ρ ^ (i : ℕ)) := by
     intro i
-    simp only [hu_def, dif_pos i.2, norm_mul, norm_pow, hδn, hcn]
+    simp only [hu_def, dite_eq_left i.2, norm_mul, norm_pow, hδn, hcn]
     ring
   have hu : ∀ j, ‖u j‖ ≤ 1 := by
     intro j
@@ -205,7 +205,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
       have hgA := hL _ (g ⟨j, hj⟩).2
       have hd : δ * c ^ j ∈ K' := K'.mul_mem hδ (K'.pow_mem hc _)
       have hd0 : δ * c ^ j ≠ 0 := mul_ne_zero hδ0 (pow_ne_zero _ hc0)
-      have hbd : (g ⟨j, hj⟩ : P) * (δ * c ^ j) = u j := by simp only [hu_def, dif_pos hj]; ring
+      have hbd : (g ⟨j, hj⟩ : P) * (δ * c ^ j) = u j := by simp only [hu_def, dite_eq_left hj]; ring
       have := isAlgebraic_residue_mul_of_isAlgebraic K' E hval ha hgA hd hd0 (by rw [hbd]; exact h1)
       rw [hbd] at this
       exact ⟨⟨residue (u j), mem_algebraicClosure_iff.2 this⟩, rfl⟩
@@ -216,7 +216,7 @@ private theorem norm_sum_mul_pow_eq_iSup_of_isAlgebraic (K' E L : Subfield P) (h
   have hsum : ∑ j ∈ Finset.range m, u j * (Z / c) ^ j = δ * ∑ i, (g i : P) * Z ^ (i : ℕ) := by
     rw [Finset.mul_sum, ← Fin.sum_univ_eq_sum_range (fun j => u j * (Z / c) ^ j) m]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [hu_def, dif_pos i.2]
+    simp only [hu_def, dite_eq_left i.2]
     rw [div_pow, div_eq_mul_inv]
     have : δ * (g i : P) * c ^ (i : ℕ) * (Z ^ (i : ℕ) * (c ^ (i : ℕ))⁻¹) =
         δ * ((g i : P) * Z ^ (i : ℕ)) * (c ^ (i : ℕ) * (c ^ (i : ℕ))⁻¹) := by ring

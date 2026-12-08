@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     {τ₀ : Fin n → O} (hj : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j τ₀) {i : Fin n} (hi : i ∈ C.xs) :
     untiltNorm V ξ (j (C.coord i)) = V.v (τ₀ i) := by
   have := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.untiltNorm_logFactor_eq_coordinateNormAtCenter V hN hξ hj i
-  rwa [show C.logFactor i = C.coord i from if_pos hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.coordinateNormAtCenter, if_pos hi] at this
+  rwa [show C.logFactor i = C.coord i from ite_eq_left hi, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ChartDistanceUltrametric.coordinateNormAtCenter, ite_eq_left hi] at this
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.PolynomialCorrespondence.valuation_liftCoord_eq_of_corresponds (hN : UntiltNormIsValuation V) {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {j : S →+* WittVector p O}
     {τ₀ : Fin n → O}

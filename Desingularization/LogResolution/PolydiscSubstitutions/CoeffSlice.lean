@@ -53,7 +53,7 @@ lemma coeff_inlAddSingleInr_rename (G : MvPowerSeries β Q) (K : β →₀ ℕ) 
     rintro ⟨K', hK'⟩
     have := congrArg (fun L => L (Sum.inr 0)) hK'
     simp only [inlAddSingleInr_apply_inr] at this
-    rw [Finsupp.mapDomain_notin_range] at this
+    rw [Finsupp.mapDomain_of_notMem_range] at this
     · exact he this.symm
     · simp
 
@@ -73,13 +73,13 @@ lemma coeff_inlAddSingleInr_X_pow_mul_rename (G : MvPowerSeries β Q) (K : β �
       rcases x with m | a
       · simp [inlAddSingleInr_apply_inl]
       · rw [Subsingleton.elim a 0]; simp [inlAddSingleInr_apply_inr]
-    rw [if_pos h1, h2, one_mul, coeff_inlAddSingleInr_rename]
+    rw [ite_eq_left h1, h2, one_mul, coeff_inlAddSingleInr_rename]
     by_cases he : e' = e
     · simp [he]
-    · rw [if_neg (by omega), if_neg he]
+    · rw [ite_eq_right (by omega), ite_eq_right he]
   · have h1 : ¬ Finsupp.single (Sum.inr 0) e' ≤ inlAddSingleInr K e := by
       intro h; have := h (Sum.inr 0); rw [inlAddSingleInr_apply_inr, Finsupp.single_eq_same] at this; omega
-    rw [if_neg h1, if_neg (by omega)]
+    rw [ite_eq_right h1, ite_eq_right (by omega)]
 
 end
 
@@ -143,7 +143,7 @@ theorem coeff_inlAddSingleInr_subst_liftSubst (S : α → MvPowerSeries β Q) (h
   simp_rw [h1]
   rw [finsum_comp_of_injective_of_support_subset (someAddSingleNone_injective e) (g := someAddSingleNone e)]
   · refine finsum_congr fun I => ?_
-    rw [if_pos (someAddSingleNone_none e I), coeff_coeffSlice]
+    rw [ite_eq_left (someAddSingleNone_none e I), coeff_coeffSlice]
     congr 1
     rw [Finsupp.prod_fintype _ _ (fun l => pow_zero _)]
     simp only [someAddSingleNone_some]

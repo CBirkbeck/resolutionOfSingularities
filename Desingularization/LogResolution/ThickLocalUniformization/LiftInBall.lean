@@ -147,7 +147,7 @@ theorem existsLiftInBall (p : ℕ) [Fact p.Prime] : ExistsLiftInBall.{u} p := by
     have := normSubLeOfCoordinates p R F t ht Q ((σ z).comp φ) hQ (fun f => h2 _) (max θ r) 0 hm le_rfl (fun f => by
       have : (σ z).comp φ f - Q f = (σ z (φ f) - P (φ f)) - (Q f - P (φ f)) := by simp
       rw [this]; exact norm_sub_le_of_le ((h3 _).trans (le_max_right _ _)) ((hQP f).trans (le_max_left _ _))) (fun i => by
-      have := (div_left_inj' (hν0 i)).1 (congrFun hG i)
+      have := (div_left_inj₀ (hν0 i)).1 (congrFun hG i)
       rw [RingHom.comp_apply, sub_left_inj.1 this]; simp) f
     exact sub_eq_zero.1 (norm_le_zero_iff.1 this)
   · rw [← hrd]; exact mul_le_mul_of_nonneg_right (h3 f) hj0.le

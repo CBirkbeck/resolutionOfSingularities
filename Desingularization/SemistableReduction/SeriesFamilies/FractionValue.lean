@@ -73,7 +73,7 @@ theorem div_eq_div_of_frac_eq (h : IsNonarchimedeanMulSeminorm R ν) {a b a' b' 
 theorem fractionValue_div (h : IsNonarchimedeanMulSeminorm R ν) {a b : K} (ha : a ∈ R) (hb : b ∈ R) (hb0 : ν b ≠ 0) : fractionValue R ν (a / b) = ν a / ν b := by
   have hF : IsFractionNonzeroDenom R ν (a / b) := ⟨a, b, ha, hb, hb0, rfl⟩
   unfold fractionValue
-  rw [dif_pos hF]
+  rw [dite_eq_left hF]
   obtain ⟨ha', hb', hb0', he⟩ := hF.choose_spec.choose_spec
   exact (div_eq_div_of_frac_eq h ha hb hb0 ha' hb' hb0' he).symm
 

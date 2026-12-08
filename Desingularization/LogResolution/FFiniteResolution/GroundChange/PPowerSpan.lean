@@ -199,7 +199,7 @@ theorem ne_zero_of_isPBasis {K : Type u} [Field K] {n : ℕ} {t : Fin n → K} (
     rw [Finset.sum_eq_single s (fun b _ hb => by simp [hb, zero_pow hp.out.ne_zero]) (by simp)]
     have := monomial_single (p := p) t i
     simp only [monomial] at this
-    rw [if_pos rfl, one_pow, mul_one]
+    rw [ite_eq_left rfl, one_pow, mul_one]
     exact (this.trans h0).symm)
   have := congrFun (e2.trans e1.symm) s
   simp at this
@@ -241,7 +241,7 @@ theorem separableExtensionHasOrthoPBasis_of_isOrthoPBasis [CharP k p] (hO : IsOr
   subst he
   have hGe : G.e ≤ j := by omega
   have hGs' : ∀ i : Fin G.e, (G.s i : K) = t (Fin.castLE hj (Fin.castLE hGe i)) := fun i => by
-    rw [hGs i, if_pos (by omega), extendByZero, dif_pos (by omega)]
+    rw [hGs i, ite_eq_left (by omega), extendByZero, dite_eq_left (by omega)]
     rfl
   set S : Set Y.T.K' := {y : Y.T.K' | ∃ x ∈ G.kap, (y : P) = η x} ∪
     {y : Y.T.K' | ∃ i : Fin j, G.e ≤ (i : ℕ) ∧ (i : ℕ) < s ∧ (y : P) = η (t (Fin.castLE hj i))} with hSdef

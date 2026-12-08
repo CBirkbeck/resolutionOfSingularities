@@ -138,7 +138,7 @@ theorem normalCrossingsStrictTransformsOfNormalization : NormalCrossingsStrictTr
   have hc : ∀ i w, (Sigma.desc fun i => ρ i ≫ ν i).base ((Sigma.ι W i).base w) =
       (ν i).base ((ρ i).base w) := by
     intro i w
-    rw [← Scheme.Hom.comp_apply, Sigma.ι_desc, Scheme.Hom.comp_apply]
+    rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc, Scheme.Hom.comp_apply]
   have hinj : ∀ i, Function.Injective (Sigma.ι W i).base :=
     fun i => (Sigma.ι W i).isOpenEmbedding.injective
   let N := Nat.card (Σ i, Fin (q i))

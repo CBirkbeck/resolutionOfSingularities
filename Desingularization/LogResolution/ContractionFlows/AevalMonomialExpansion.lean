@@ -64,7 +64,7 @@ theorem exists_norm_coeff_le_aeval_map_of_isometry {P Q : Type u} [NormedField P
     have h1 : Gc.coeff α = c α := by
       rw [hGc, MvPolynomial.coeff_sum]
       simp only [MvPolynomial.coeff_monomial]
-      rw [Finset.sum_ite_eq' G.support α, if_pos hα]
+      rw [Finset.sum_ite_eq' G.support α, ite_eq_left hα]
     have h2 : coeff I' (MvPolynomial.aeval y Gc) = ∑ β ∈ G.support, c β * f β I' := by
       rw [hGc, map_sum, map_sum]
       refine Finset.sum_congr rfl fun β _ => ?_

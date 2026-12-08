@@ -55,10 +55,10 @@ theorem map_residue_liftCoeffs_inrDegreeZeroPart {σ β : Type} (F : MvPowerSeri
     congr 1
     apply Subtype.ext
     show coeff d (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.inrDegreeZeroPart F) = coeff d F
-    rw [inrDegreeZeroPart_eq_of_field, coeff_inrDegreeZeroPart, if_pos h]
+    rw [inrDegreeZeroPart_eq_of_field, coeff_inrDegreeZeroPart, ite_eq_left h]
   · have e : (⟨coeff d (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.inrDegreeZeroPart F), h1 d⟩ : z) = 0 := Subtype.ext (by
       show coeff d (Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.inrDegreeZeroPart F) = 0
-      rw [inrDegreeZeroPart_eq_of_field, coeff_inrDegreeZeroPart, if_neg h])
+      rw [inrDegreeZeroPart_eq_of_field, coeff_inrDegreeZeroPart, ite_eq_right h])
     rw [e, map_zero]
 
 end

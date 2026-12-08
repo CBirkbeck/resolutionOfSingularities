@@ -93,11 +93,11 @@ theorem TiltChart.doubleChart_tie (CD : TiltChart TD ek) : TD.IsGradedDoubleChar
       · exact h2 ▸ neg_mem hl'
       · exact zero_mem _)
     (by
-      rw [Finset.sum_pair hll, if_pos rfl, if_neg hll.symm, if_pos rfl]
+      rw [Finset.sum_pair hll, ite_eq_left rfl, ite_eq_right hll.symm, ite_eq_left rfl]
       exact Submodule.mem_span_singleton.2 ⟨c, by
         rw [← sub_eq_add_neg]
         exact congrArg Subtype.val hc⟩) l (Finset.mem_insert_self _ _)
-  rw [if_pos rfl] at key
+  rw [ite_eq_left rfl] at key
   obtain ⟨d, hd⟩ := Submodule.mem_span_singleton.1 key
   have hb0 : Ideal.Quotient.mk (Ideal.span {∏ i, TD.XbA i ^ TD.α i}) b = 0 :=
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton'.2 ⟨d, Subtype.ext hd⟩)

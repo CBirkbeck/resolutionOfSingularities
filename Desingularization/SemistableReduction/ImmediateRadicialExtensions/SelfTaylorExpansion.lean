@@ -122,9 +122,9 @@ theorem subst_embedSeries (δ : Fin n → PowerSeries P) (hδ : ∀ i, constantC
   · rw [coeff_embedSeries]
     have hs : (Finsupp.single none (e ()) : Option (Fin n) →₀ ℕ).some = 0 := by
       ext i; simp
-    rw [if_pos hs, Finsupp.prod_single_index (by simp)]
+    rw [ite_eq_left hs, Finsupp.prod_single_index (by simp)]
     simp only [Finsupp.single_eq_same, substVariableAndShift, Option.elim]
-    rw [← PowerSeries.coeff_def (s := e) rfl, PowerSeries.coeff_X_pow, if_pos rfl, smul_eq_mul,
+    rw [← PowerSeries.coeff_def (s := e) rfl, PowerSeries.coeff_X_pow, ite_eq_left rfl, smul_eq_mul,
       mul_one]
   · intro d hd
     rw [coeff_embedSeries]
@@ -135,7 +135,7 @@ theorem subst_embedSeries (δ : Fin n → PowerSeries P) (hδ : ∀ i, constantC
         | some i => simpa [Finsupp.some_apply] using congrArg (· i) h0
       rw [hd', Finsupp.prod_single_index (by simp)]
       simp only [Finsupp.single_eq_same, substVariableAndShift, Option.elim]
-      rw [← PowerSeries.coeff_def (s := e) rfl, PowerSeries.coeff_X_pow, if_neg, smul_zero]
+      rw [← PowerSeries.coeff_def (s := e) rfl, PowerSeries.coeff_X_pow, ite_eq_right, smul_zero]
       intro hc
       exact hd (hd'.trans (by rw [hc]))
     · simp

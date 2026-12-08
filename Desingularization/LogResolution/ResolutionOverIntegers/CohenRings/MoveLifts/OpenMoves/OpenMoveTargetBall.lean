@@ -138,12 +138,12 @@ theorem hasValue_of_isOpenMove_of_expansion_eq_C {A : Subalgebra kb K} {q : Loca
       rw [← e, ← ex]
       congr 1
       exact Subtype.ext (show coeff 0 (q.τ f) = f by rw [hq, coeff_zero_C])
-    · have hm : coeff d (q.τ f) ∈ ζ.R := by rw [hq, coeff_C, if_neg hd]; exact zero_mem _
+    · have hm : coeff d (q.τ f) ∈ ζ.R := by rw [hq, coeff_C, ite_eq_right hd]; exact zero_mem _
       have e := hcf d hm
-      rw [coeff_C, if_neg hd]
+      rw [coeff_C, ite_eq_right hd]
       apply IsFractionRing.injective O (FractionRing O)
       rw [← e, map_zero]
-      have h0 : (⟨coeff d (q.τ f), hm⟩ : ζ.R) = 0 := Subtype.ext (show coeff d (q.τ f) = (0 : K) by rw [hq, coeff_C, if_neg hd])
+      have h0 : (⟨coeff d (q.τ f), hm⟩ : ζ.R) = 0 := Subtype.ext (show coeff d (q.τ f) = (0 : K) by rw [hq, coeff_C, ite_eq_right hd])
       rw [h0, map_zero]
   refine ⟨hAR' hf, ?_⟩
   rw [hv (hAR' hf), hcC, hψ.2.1 x]
@@ -331,6 +331,6 @@ theorem ballStepsOfOpenMoveTarget (Vp : PerfectCompleteValuation p O) (Λ kb : T
     push_cast at e1
     exact (pow_left_inj₀ (untiltIdealNorm_nonneg _ _ _) (NNReal.coe_nonneg _) (by omega)).mp e1.symm
   exact Relation.ReflTransGen.tail hPQ (Or.inl ⟨OpenMoveValueTransport.restrictedZariskiChart I i, jQ, j₂, τQ, τ₂, OpenMoveValueTransport.isChartLift_restrictedZariskiChart I i hLQ,
-    OpenMoveValueTransport.isChartLift_restrictedZariskiChart I i hL', hsame, by rw [if_pos rfl, hQn, Real.toNNReal_coe]; exact lt_of_le_of_lt hdV hlt⟩)
+    OpenMoveValueTransport.isChartLift_restrictedZariskiChart I i hL', hsame, by rw [ite_eq_left rfl, hQn, Real.toNNReal_coe]; exact lt_of_le_of_lt hdV hlt⟩)
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence

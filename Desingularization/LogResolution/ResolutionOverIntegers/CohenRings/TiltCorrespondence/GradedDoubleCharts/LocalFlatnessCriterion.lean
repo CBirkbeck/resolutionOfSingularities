@@ -52,7 +52,7 @@ theorem torOneVanishes_quotient_prod_pow_of_isPartRegularSystemOfParameters {O :
   set b : Fin (n + 1) → O := fun i => a' i - if i = 0 then h * w else 0 with hbdef
   have hb : ∑ i, b i * x i = 0 := by
     simp only [b, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     rw [← hh, hw]; ring
   obtain ⟨c, hc⟩ := exists_eq_sum_sub_mul_of_sum_mul_eq_zero x hx b hb
   have key : a = (∑ j, ∑ k, fun i => ((if i = j then Ideal.Quotient.mk (Ideal.span {prodXPow κ α})
@@ -65,7 +65,7 @@ theorem torOneVanishes_quotient_prod_pow_of_isPartRegularSystemOfParameters {O :
     simp only [Finset.sum_apply, Pi.add_apply, hsmul, map_sub, apply_ite (monomialQuotientAlgHom κ x α),
       map_zero, monomialQuotientAlgHom_X, hfW, sub_mul, ite_mul, zero_mul, Finset.sum_sub_distrib,
       Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     rw [← ha' i]
     have e : a' i = b i + if i = 0 then h * w else 0 := by simp only [b, sub_add_cancel]
     rw [e, hc i]
@@ -78,9 +78,9 @@ theorem torOneVanishes_quotient_prod_pow_of_isPartRegularSystemOfParameters {O :
   refine Submodule.add_mem _ (Submodule.sum_mem _ fun j _ => Submodule.sum_mem _ fun k _ =>
     Submodule.subset_span ⟨_, _, ?_, rfl⟩) (Submodule.subset_span ⟨_, _, ?_, rfl⟩)
   · simp only [sub_mul, ite_mul, zero_mul, Finset.sum_sub_distrib, Finset.sum_ite_eq',
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     ring
-  · simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  · simp only [ite_mul, zero_mul, Finset.sum_ite_eq', Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [← map_mul, mul_comm, ← hW]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
 

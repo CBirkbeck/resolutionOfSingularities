@@ -281,7 +281,7 @@ theorem exists_pos_exponent_of_valuation_lt_one {r r' : ℕ} (X : Fin r → Ω) 
     (hA : ∀ i, X i = ∏ j, x' j ^ A i j) (w : Valuation Ω ℝ≥0) (hlt : ∀ i, w (X i) < 1) (i : Fin r) :
     ∃ j, 0 < A i j := by
   by_contra h
-  push_neg at h
+  push Not at h
   have h1 : X i = 1 := by
     rw [hA i]; exact Finset.prod_eq_one fun j _ => by rw [Nat.le_zero.1 (h j), pow_zero]
   have h2 := hlt i

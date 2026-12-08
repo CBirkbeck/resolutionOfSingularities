@@ -31,7 +31,7 @@ theorem exists_homogeneousPiece_mk_eq_of_mem_weightPiece (M : ℕ) {l : G} {b : 
   obtain ⟨s0, rfl⟩ := Ideal.Quotient.mk_surjective b
   obtain ⟨s, hs, hN⟩ := exists_mem_homogeneousPiece_mk_eq_coeff H l s0
   refine ⟨s, hs, ?_⟩
-  rw [hN M, coeff_of_mem_weightPiece hb, if_pos rfl]
+  rw [hN M, coeff_of_mem_weightPiece hb, ite_eq_left rfl]
 
 theorem map_homogeneousPiece_eq_weightPiece (M : ℕ) (l : G) :
     (homogeneousPiece H l).map (Ideal.Quotient.mk (C.completionIdeal ^ M)).toAddMonoidHom = weightPiece (quotientCoaction H M) l := by
@@ -69,7 +69,7 @@ theorem exists_homogeneousPiece_lift {l : G} {a : R} (ha : a ∈ 𝒜 l) : ∃ s
     rw [← hcl]
     refine Ideal.mem_iInf.2 fun N => ?_
     have h1 := coeff_mem_definingIdeal N (liftCoaction_sub_single_mem_of_homogeneous H N ha hs0) l
-    rw [coeff_sub, Finsupp.sub_apply, coeff_single, Finsupp.single_apply, if_pos rfl, ← quotientCoaction_mk, ← hN N,
+    rw [coeff_sub, Finsupp.sub_apply, coeff_single, Finsupp.single_apply, ite_eq_left rfl, ← quotientCoaction_mk, ← hN N,
       ← map_sub] at h1
     exact mem_span_definingEquation_sup_of_mk_mem_definingIdeal N h1
   rw [← hs0, Ideal.Quotient.eq]

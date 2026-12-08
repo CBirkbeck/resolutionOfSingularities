@@ -96,7 +96,7 @@ theorem seminorm_eq_of_hasValue {K : Type u} [Field K] [Algebra kb K] (ζ : Tilt
     ζ.seminorm f = (Vp.v c : ℝ) := by
   obtain ⟨hf, he⟩ := h
   unfold TiltPoint.seminorm
-  rw [dif_pos hf, he, NormFunctionTransfer.fractionNorm_algebraMap]
+  rw [dite_eq_left hf, he, NormFunctionTransfer.fractionNorm_algebraMap]
 
 theorem subalgebra_le_of_mem_spec {K : Type u} [Field K] [Algebra kb K] {A R : Subalgebra kb K} (h : R ∈ Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec A) :
     A ≤ R := by

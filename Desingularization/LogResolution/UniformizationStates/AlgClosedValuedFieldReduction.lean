@@ -101,7 +101,7 @@ theorem purelyInsepDistBound_of_henselization (hHBasic : HenselizationBasicPrope
   rcases eq_zero_or_pos (LocalMonomialization.valDist w z E) with h0 | hpos
   · have hzτ : z = τ := sub_eq_zero.mp ((Valuation.zero_iff w).mp (h0 ▸ heq).symm)
     have hirr : Irreducible (X ^ p - C (⟨z ^ p, hzp⟩ : E)) := by
-      refine X_pow_sub_C_irreducible_of_prime hp fun b hb => hz ?_
+      refine irreducible_X_pow_sub_C_of_prime hp fun b hb => hz ?_
       have h5 : (b : Ω) ^ p = z ^ p := by simpa using congrArg Subtype.val hb
       have h6 : ((b : Ω) - z) ^ p = 0 := by rw [sub_pow_char, h5, sub_self]
       have h7 : (b : Ω) = z := sub_eq_zero.mp ((pow_eq_zero_iff hp.ne_zero).mp h6)

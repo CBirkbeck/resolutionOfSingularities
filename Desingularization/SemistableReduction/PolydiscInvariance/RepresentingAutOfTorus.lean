@@ -42,11 +42,11 @@ theorem representingAutOfTorusIsTorus_of_isometricEvaluationExists (hEv : Isomet
     split_ifs with h
     · have hτ : (⟨p.τ (χ i'), hRep.1 _⟩ : boundedAlgebraicSeriesAlgebra η (Fin p.N)) =
           ⟨C (χ i'), C_mem_boundedAlgebraicSeriesAlgebra hR hP _⟩ * (1 + ⟨X l, X_mem_boundedAlgebraicSeriesAlgebra hR hP l⟩) :=
-        Subtype.ext ((hχ i').trans (if_pos h))
+        Subtype.ext ((hχ i').trans (ite_eq_left h))
       rw [hτ, map_mul, map_add, map_one, hι.1, hι.2.1]
     · have hτ : (⟨p.τ (χ i'), hRep.1 _⟩ : boundedAlgebraicSeriesAlgebra η (Fin p.N)) =
           ⟨C (χ i'), C_mem_boundedAlgebraicSeriesAlgebra hR hP _⟩ :=
-        Subtype.ext ((hχ i').trans (if_neg h))
+        Subtype.ext ((hχ i').trans (ite_eq_right h))
       rw [hτ]
       exact hι.1 _ _
 

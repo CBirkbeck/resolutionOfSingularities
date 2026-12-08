@@ -21,7 +21,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
   refine ⟨s, ?_⟩
   have hli' : LinearIndependent K (Matrix.of fun j k => M j (s k)).col :=
     hli.comp e.symm e.symm.injective
-  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_cols_iff_isUnit.mp hli')).ne_zero
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_col_iff_isUnit.mp hli')).ne_zero
 
 theorem D_algebraMap_eq_sum_pderiv_smul {R σ S : Type*} [CommRing R] [CommRing S] [Fintype σ]
     [Algebra (MvPolynomial σ R) S] [Algebra R S] [IsScalarTower R (MvPolynomial σ R) S]

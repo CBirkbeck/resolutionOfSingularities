@@ -58,7 +58,7 @@ theorem exists_isUnit_det_of_isLocalRing {R : Type*} [CommRing R] [IsLocalRing R
       rfl
     rw [this]
     exact hsli.comp eq eq.injective
-  have hu := Matrix.linearIndependent_rows_iff_isUnit.1 hli
+  have hu := Matrix.linearIndependent_row_iff_isUnit.1 hli
   rw [Matrix.isUnit_iff_isUnit_det] at hu
   have : (Matrix.of fun β b => r (h b (e β))) = r.mapMatrix (Matrix.of fun β b => h b (e β)) := by
     ext; rfl

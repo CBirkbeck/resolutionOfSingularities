@@ -107,9 +107,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [hxy]
     exact isHomogeneousDecomposition_single G G.one
   have hu := isHomogeneousDecomposition_unique G (isHomogeneousDecomposition_mul G hx hy) h1 (a0 + b0)
-  rw [if_pos (Finset.mem_image.2 ⟨(a0, b0), Finset.mem_product.2 ⟨ha0, hb0⟩, rfl⟩), hpe] at hu
+  rw [ite_eq_left (Finset.mem_image.2 ⟨(a0, b0), Finset.mem_product.2 ⟨ha0, hb0⟩, rfl⟩), hpe] at hu
   by_contra hne
-  rw [if_neg (by simpa using hne)] at hu
+  rw [ite_eq_right (by simpa using hne)] at hu
   exact mul_ne_zero hc hd hu
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_mem_piece_of_mul_eq_one (G : TorusGrading k K jj) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l)

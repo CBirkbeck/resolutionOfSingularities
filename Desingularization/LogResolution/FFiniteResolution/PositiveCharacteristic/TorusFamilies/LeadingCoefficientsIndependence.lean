@@ -41,7 +41,7 @@ theorem leadingCoeffsAlgIndependent_of_ratiosAlgIndependent {σ : Type} {w : Sem
       rw [Finset.sum_eq_single b]
       · simp
       · intro b' _ hb'
-        rw [if_neg (fun h => hb' (boxExponent_injective h))]
+        rw [ite_eq_right (fun h => hb' (boxExponent_injective h))]
       · simp
     have hqc0 : ∀ α, (∀ b : Fin ρ → Fin (D + 1), boxExponent b ≠ α) → qc.coeff α = 0 := by
       intro α hα
@@ -115,7 +115,7 @@ theorem leadingCoeffsAlgIndependent_of_ratiosAlgIndependent {σ : Type} {w : Sem
       rw [← hadj b₀ b, Finset.mul_sum]
       exact Finset.sum_congr rfl fun β _ => by ring
     simp_rw [this]
-    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+    simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     ring
   have hv1 : w.v (((P.det : z) : K) * q.coeff (boxExponent b₀)) = 1 := by
     rw [w.mul _ (hc.1 hdetU.1) _ (hq _).1, apply_eq_one_of_isUnitIn hc hdetU, hb₀, hα₀, one_mul]

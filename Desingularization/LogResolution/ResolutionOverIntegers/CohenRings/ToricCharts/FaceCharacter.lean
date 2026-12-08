@@ -139,7 +139,7 @@ theorem coeff_constantRingHom_mul_faceCharacter (a : A) (q : Q') (v : Fin dd →
   by_cases h : (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q'
   · rw [faceCharacter_of_mem _ _ _ _ _ h, quotientSingleHom_apply, AddMonoidAlgebra.single_mul_single, zero_add,
       AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-    simp only [faceExponentMap, faceUnitOfExponent, dif_pos h, h, true_and, map_mul, UnitFace.unitResidue]
+    simp only [faceExponentMap, faceUnitOfExponent, dite_eq_left h, h, true_and, map_mul, UnitFace.unitResidue]
     rfl
   · rw [faceCharacter_of_not_mem _ _ _ _ _ h, mul_zero, AddMonoidAlgebra.coeff_zero]
     simp [h]

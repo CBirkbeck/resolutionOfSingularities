@@ -71,7 +71,7 @@ theorem exists_ker_generators_with_rightInverse {r r' : ℕ} (φ : (Fin r → �
       have := congrArg (fun x => φ x j) hcf
       simp only [map_add, map_sum, map_zsmul, vv, Sum.elim_inl, Sum.elim_inr, hb, hg0, smul_zero,
         Finset.sum_const_zero, add_zero, map_zero, Pi.zero_apply, Finset.sum_apply, Pi.smul_apply,
-        Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at this
+        Pi.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at this
       simpa [Finset.sum_ite_eq] using this
     have h2 : ∑ l, cf (Sum.inr l) • gB l = 0 := by
       apply Subtype.ext

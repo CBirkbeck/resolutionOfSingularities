@@ -101,7 +101,7 @@ theorem exists_isEtaleCoordinates_allCoords (hGC : Desingularization.LogResoluti
   have hDt : ∀ l m, D l (allCoords C m) = if l = m then 1 else 0 := by
     intro l m
     show coeff (Finsupp.single (freeChartIndex C l) 1) (τ (allCoords C m)) = _
-    rw [isTaylorMap_apply_allCoords C hC τ hT m, map_add, coeff_C, coeff_X, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+    rw [isTaylorMap_apply_allCoords C hC τ hT m, map_add, coeff_C, coeff_X, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
     simp only [zero_add, Finsupp.single_left_inj (one_ne_zero' ℕ), (freeChartIndex_injective C).eq_iff]
   refine ⟨D, allCoords_mem C hC, ?_, hDt, ?_⟩
   · intro m g hg

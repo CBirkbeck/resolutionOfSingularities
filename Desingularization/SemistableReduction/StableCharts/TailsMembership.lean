@@ -43,10 +43,10 @@ theorem tailsMem_algebraMap (c : k) : TailsMem A g z aj S (algebraMap k L c) := 
   simp only [ScaledCoeffsInChartIffBall.coeff_algebraMap, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_range]
   have hc : ((algebraMap k L c : L) : Ω) = algebraMap k Ω c := rfl
   rcases Nat.eq_zero_or_pos E with rfl | hE
-  · simp only [lt_self_iff_false, if_false, sub_zero, pow_zero, div_one]
+  · simp only [lt_self_iff_false, ite_false, sub_zero, pow_zero, div_one]
     rw [hc, AlgEquiv.commutes]
     exact algebraMap_mem S c
-  · rw [if_pos hE, pow_zero, mul_one, hc, AlgEquiv.commutes, sub_self, zero_div]
+  · rw [ite_eq_left hE, pow_zero, mul_one, hc, AlgEquiv.commutes, sub_self, zero_div]
     exact zero_mem _
 
 theorem tailsMem_inv (h : L) (hh : ∀ e, A.coeff e h ∈ R) (hhi : ∀ e, A.coeff e h⁻¹ ∈ R) (Th : TailsMem A g z aj S h)

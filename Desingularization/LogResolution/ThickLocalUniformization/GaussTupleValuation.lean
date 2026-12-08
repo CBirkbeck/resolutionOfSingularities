@@ -31,17 +31,17 @@ theorem coeff_monomial_mul_pow [CharP K p] (J J' : Fin N → Fin p) (e : Fin N �
     coeff (exponentFinsupp J + p • e) (monomial (exponentFinsupp J') b * P ^ p) = if J' = J then b * coeff e P ^ p else 0 := by
   classical
   conv_lhs => rw [P.as_sum, sum_pow_char, Finset.mul_sum]
-  simp only [monomial_pow, monomial_mul, coeff_sum, coeff_monomial]
+  simp only [monomial_pow, monomial_mul_monomial, coeff_sum, coeff_monomial]
   by_cases hJ : J' = J
   · subst hJ
-    rw [if_pos rfl, Finset.sum_eq_single e]
-    · rw [if_pos rfl]
+    rw [ite_eq_left rfl, Finset.sum_eq_single e]
+    · rw [ite_eq_left rfl]
     · intro e' _ hne
-      exact if_neg fun h => hne (eq_and_eq_of_exponentFinsupp_add_nsmul_eq h).2
+      exact ite_eq_right fun h => hne (eq_and_eq_of_exponentFinsupp_add_nsmul_eq h).2
     · intro he
-      rw [if_pos rfl, notMem_support_iff.1 he, zero_pow hp.out.ne_zero, mul_zero]
-  · rw [if_neg hJ]
-    exact Finset.sum_eq_zero fun e' _ => if_neg fun h => hJ (eq_and_eq_of_exponentFinsupp_add_nsmul_eq h).1
+      rw [ite_eq_left rfl, notMem_support_iff.1 he, zero_pow hp.out.ne_zero, mul_zero]
+  · rw [ite_eq_right hJ]
+    exact Finset.sum_eq_zero fun e' _ => ite_eq_right fun h => hJ (eq_and_eq_of_exponentFinsupp_add_nsmul_eq h).1
 
 theorem coeff_sum_monomial_mul_pow [CharP K p] {ι : Type} [Fintype ι] (b : ι → K) (C : ι × (Fin N → Fin p) → MvPolynomial (Fin N) K)
     (J : Fin N → Fin p) (e : Fin N →₀ ℕ) :
@@ -50,7 +50,7 @@ theorem coeff_sum_monomial_mul_pow [CharP K p] {ι : Type} [Fintype ι] (b : ι 
   rw [coeff_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [coeff_monomial_mul_pow]
-  rw [Finset.sum_ite_eq' Finset.univ J, if_pos (Finset.mem_univ _)]
+  rw [Finset.sum_ite_eq' Finset.univ J, ite_eq_left (Finset.mem_univ _)]
 
 theorem aeval_monomial_exponentFinsupp (a : Fin N → K') (J : Fin N → Fin p) (b : K) :
     aeval a (monomial (exponentFinsupp J) b) = algebraMap K K' b * pMonomial p a J := by

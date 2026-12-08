@@ -306,7 +306,7 @@ theorem orderRedAlg_equiv_of_boundary_nil (hG : GeomInputs.{u}) (hinv : IsoInvar
     have hAlg : orderRedAlg hinv T (recCall T A)
         = (orderRedData hinv T (recCall T A)).toMarkedSeq := by
       unfold orderRedAlg
-      rw [if_neg hcs]
+      rw [ite_eq_right hcs]
     rw [hAlg]
     have e1 : ((orderRedData hinv T (recCall T A)).toMarkedSeq).toBlowupSeq.Equiv
         ((phaseTwo hinv T (recCall T A)).toMarkedSeq).toBlowupSeq := by

@@ -69,9 +69,9 @@ theorem X_sub_one_pow_mul_dvd_of_choose_sum_eq_zero {κ : Type*} [Field κ] (p :
         omega
       have := le_abs_self s
       omega
-    rw [Finset.sum_eq_single t, if_pos ht]
+    rw [Finset.sum_eq_single t, ite_eq_left ht]
     · intro t' _ hne
-      refine if_neg fun h => hne ?_
+      refine ite_eq_right fun h => hne ?_
       have : (e : ℤ) * ((t' : ℤ) - s) = e * ((t : ℤ) - s) := by linarith
       have := mul_left_cancel₀ (by omega) this
       omega
@@ -104,9 +104,9 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
     rw [map_mul]; exact mul_le_of_le_one_left' x.2
   let c : ℕ → O := fun j => if h : j ≤ J then ⟨psc j * u ^ j / μ, by
     show w _ ≤ 1
-    rw [map_div₀]; exact div_le_one_of_le₀ (hle j h) zero_le'⟩ else 0
+    rw [map_div₀]; exact div_le_one_of_le₀ (hle j h) zero_le⟩ else 0
   have hc : ∀ j ≤ J, (c j : Ω) * μ = psc j * u ^ j := fun j h => by
-    simp only [c, dif_pos h]; exact div_mul_cancel₀ _ hμ0
+    simp only [c, dite_eq_left h]; exact div_mul_cancel₀ _ hμ0
   have hnat : ∀ n : ℕ, w (n : Ω) ≤ 1 := fun n => (n : O).2
   have hD0 : ∀ ε : ℝ≥0, 0 < ε → ∃ N, ∀ j, N ≤ j → w (D j) < ε := fun ε hε => by
     obtain ⟨N, hN⟩ := hsum ε hε
@@ -150,7 +150,7 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
   have hQ0 : Q ≠ 0 := fun h => by
     have h1 := congrArg (fun P => P.coeff j0) h
     simp only [hQ, finsetSum_coeff, coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
-      Finset.mem_range, Nat.lt_succ_iff, hj0, if_true, coeff_zero] at h1
+      Finset.mem_range, Nat.lt_succ_iff, hj0, ite_true, coeff_zero] at h1
     rw [hρ, hc j0 hj0] at h1
     exact lt_irrefl _ h1
   let τ : ℕ → O := fun i => ∑ j ∈ Finset.range (J + 1), (j.choose i : O) * c j
@@ -173,7 +173,7 @@ theorem mul_le_rootCountInDisc_of_choose_sum_lt {Ω : Type u} [Field Ω] [IsAlgC
   have hQ1 : Q.comp (X + C 1) ≠ 0 := by rw [← taylor_apply]; exact (taylor_eq_zero _ _).not.2 hQ0
   set n := (Q.comp (X + C 1)).natTrailingDegree with hn
   have hn1 : w ((τ n : Ω) * μ) = w μ := le_antisymm (hO _) (not_lt.1 fun h => by
-    rw [← hρ, hτ] at h; exact (trailingCoeff_nonzero_iff_nonzero.2 hQ1) h)
+    rw [← hρ, hτ] at h; exact (trailingCoeff_ne_zero.2 hQ1) h)
   rw [NonarchimedeanRouche.rootCountInDisc_eq w psc J u (pos_iff_ne_zero.2 ((map_ne_zero w).2 hu)) n (fun h => by
       have := hτ' n
       rw [h, coeff_zero, map_zero, zero_mul, hn1] at this

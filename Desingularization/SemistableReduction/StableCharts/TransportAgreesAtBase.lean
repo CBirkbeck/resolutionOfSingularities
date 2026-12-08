@@ -23,7 +23,7 @@ theorem transportAgreesAtBase_of_largeField (hB : LargeField k Ω) (hT : Henseli
     intro s hs
     have e₂ := congrArg (fun g => g b) ((X.h₂ true).act K.val s hiso hs)
     have e₄ := congrArg (fun g => g b₃) (X.h₄.act K.val s hiso hs)
-    simp only [if_true] at e₂
+    simp only [ite_true] at e₂
     exact e₂.trans e₄.symm
   have hc := MonomialActionSeries.mul_pow_degree_eq_of_hasSum_eq_on_polydisc hB hG X c₂ c₄ ((X.ν₂ : K) : Ω) ((X.ν₄ : K) : Ω) (X.ν₂ : K).2 (X.ν₄ : K).2
     (norm_le_one_of_mem_localRing X.C₂ X.ν₂.2) (norm_le_one_of_mem_localRing X.C₄ X.ν₄.2) ht₂ ht₄ hm₂ hm₄

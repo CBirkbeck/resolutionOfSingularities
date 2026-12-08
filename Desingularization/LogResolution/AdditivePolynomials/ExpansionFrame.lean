@@ -95,7 +95,7 @@ theorem norm_coeff_le_supNorm_of_isOrthonormal {A : Subfield P} (hA : S.IsSmallS
   have := S.norm_le_supNorm_sum_smul_frameRow h' Am hAm hx q' (Fin.castLE hd k)
   have hq' : q' (Fin.castLE hd k) = q k := by
     simp only [q']
-    rw [Finset.sum_eq_single k (fun b _ hb => if_neg fun h => hb (Fin.castLE_injective hd h)) (by simp)]
+    rw [Finset.sum_eq_single k (fun b _ hb => ite_eq_right fun h => hb (Fin.castLE_injective hd h)) (by simp)]
     simp
   rwa [hq'] at this
 

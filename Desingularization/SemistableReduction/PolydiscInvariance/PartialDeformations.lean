@@ -20,7 +20,7 @@ def ExistsPartialDeformation (k : Type u) [Field k] [Algebra k K] (x : σ → K)
 
 theorem existsPartialDeformation_zero (hG : WeightedBoundProperties k) (x : σ → K) (ε : σ → Bool) (α : σ → SeriesAlgHom k K Unit) : ExistsPartialDeformation k x ε α 0 (Nat.zero_le _) := by
   refine ⟨constAlgHom k (Fin 0), fun f => by rw [constAlgHom_apply, constantCoeff_C], fun i => ?_, ?_, ?_⟩
-  · rw [constAlgHom_apply, dif_neg (Nat.not_lt_zero _)]
+  · rw [constAlgHom_apply, dite_eq_right (Nat.not_lt_zero _)]
   · intro w ρ hρ _ f hf
     rw [constAlgHom_apply]
     exact (hG.const (ρ := fun j : Fin 0 => ρ ((Fintype.equivFin σ).symm (Fin.castLE (Nat.zero_le _) j)))
@@ -48,16 +48,16 @@ theorem existsPartialDeformation_succ (hA : CoeffSpanProperties k) (hG : Weighte
   · by_cases hil : i = l
     · subst hil
       have hτl : τ (x l) = C (x l) := by
-        rw [hτx, dif_neg]; rw [hel]; exact lt_irrefl n
-      rw [hτ', compExpand_eq_rename_inl_of_eq_C (α l) τ (x l) (x l) hτl, (hα l).2 l, if_pos rfl, rename_rename, rename_translate,
-        rename_X, dif_pos (by rw [hel]; exact Nat.lt_succ_self n)]
+        rw [hτx, dite_eq_right]; rw [hel]; exact lt_irrefl n
+      rw [hτ', compExpand_eq_rename_inl_of_eq_C (α l) τ (x l) (x l) hτl, (hα l).2 l, ite_eq_left rfl, rename_rename, rename_translate,
+        rename_X, dite_eq_left (by rw [hel]; exact Nat.lt_succ_self n)]
       congr 2
       apply Fin.ext
       simp [unitSumFinEquiv, hel]
     · have hE : ∀ e, α l (coeff e (τ (x i))) = C (coeff e (τ (x i))) := by
         let E := AlgHom.equalizer (α l) (constAlgHom k Unit)
         have hxE : x i ∈ E := by
-          rw [AlgHom.mem_equalizer, (hα l).2 i, if_neg hil, constAlgHom_apply]
+          rw [AlgHom.mem_equalizer, (hα l).2 i, ite_eq_right hil, constAlgHom_apply]
         have hcoef : HasCoeffsIn (E : Set K) (τ (x i)) := by
           rw [hτx]; split_ifs
           · exact hasCoeffsIn_translate_X E hxE _ _
@@ -69,9 +69,9 @@ theorem existsPartialDeformation_succ (hA : CoeffSpanProperties k) (hG : Weighte
       have hne : ((Fintype.equivFin σ i : Fin _) : ℕ) ≠ n := fun h => hil ((Equiv.eq_symm_apply _).2 (Fin.ext h))
       rw [hτ', compExpand_eq_rename_inr_of_coeff_invariant (α l) τ (x i) hE, rename_rename, hτx]
       by_cases h : ((Fintype.equivFin σ i : Fin _) : ℕ) < n
-      · rw [dif_pos h, dif_pos (by omega), rename_translate, rename_X]
+      · rw [dite_eq_left h, dite_eq_left (by omega), rename_translate, rename_X]
         congr 2
-      · rw [dif_neg h, dif_neg (by omega), rename_C]
+      · rw [dite_eq_right h, dite_eq_right (by omega), rename_C]
   · intro w ρ hρ hfix f hf
     show IsBoundedOnPolydisc w _ (τ' f) (w.v f)
     rw [hτ']

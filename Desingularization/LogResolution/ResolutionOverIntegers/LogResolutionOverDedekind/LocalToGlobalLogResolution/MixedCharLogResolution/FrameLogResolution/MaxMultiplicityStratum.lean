@@ -163,15 +163,15 @@ theorem finiteIndex_and_index_lt_of_dominates (hL : ChartToricBoundaryLocalPrope
     intro m hm ξ
     by_cases hξ : ξ = o
     · subst hξ
-      simp only [Φ, if_true, v]
+      simp only [Φ, ite_true, v]
       have h1 := hord m hm
       rw [weightedOrderSum_eq_sum_extendWeightByZero (W := V) (R := R) hsubη] at h1
       have e : ∑ x : components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R, extendWeightByZero w x / (c : ℚ) * (ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) x.1 m : ℚ) =
           (∑ x : components V (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R, extendWeightByZero w x * (ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) x.1 m : ℚ)) / c := by
         rw [Finset.sum_div]; apply Finset.sum_congr rfl; intro x _; ring
       rw [e, ← h1, mul_div_cancel_left₀ _ hcq]
-    · simp only [Φ, hξ, if_false, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true]
+    · simp only [Φ, hξ, ite_false, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
+        ite_true]
       rw [hgval ξ hξ]
   have hdecomp : ∀ m' ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R', ∃ m₁ ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R, ∃ m₂ ∈ boundaryMonoid (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R,
       ∀ ξ : components W (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) R', ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) ξ.1 m' = ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) ξ.1 m₁ - ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) ξ.1 m₂ := by
@@ -247,7 +247,7 @@ theorem finiteIndex_and_index_lt_of_dominates (hL : ChartToricBoundaryLocalPrope
     obtain ⟨m, hm, rfl⟩ := hs
     refine ⟨ord (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors (pullback F.X F.π) D) ξ' m, ?_⟩
     have := hphi m hm o
-    simp only [Φ, if_true] at this
+    simp only [Φ, ite_true] at this
     exact this.symm
   · intro j
     have h0 : 0 ≤ extendWeightByZero w j := by

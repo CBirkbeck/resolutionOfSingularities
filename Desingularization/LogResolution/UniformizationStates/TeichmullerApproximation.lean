@@ -78,7 +78,7 @@ theorem apply_ringMonomial_le_evalMonomial {ν : A → ℝ≥0} (hν : IsUltrame
     (I : Fin n → Fin p) : ν (ringMonomial p (ℓ ∘ u) I) ≤ vH (evalMonomial u I) := by
   refine (hν.apply_prod_le _ _).trans ?_
   rw [evalMonomial, map_prod]
-  exact Finset.prod_le_prod' fun i _ => (hν.apply_pow_le _ _).trans
+  exact Finset.prod_le_prod fun i _ => (hν.apply_pow_le _ _).trans
     (by rw [map_pow]; exact pow_le_pow_left₀ zero_le (hνℓ _) _)
 
 end

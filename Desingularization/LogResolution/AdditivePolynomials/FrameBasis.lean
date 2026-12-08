@@ -20,7 +20,7 @@ lemma det_frameMatrix_ne_zero : (frameMatrix U).det ≠ 0 := by
   have hT : (frameMatrix U).BlockTriangular OrderDual.toDual := by
     intro i l hil
     exact Subtype.ext (U.tri i l hil)
-  rw [Matrix.det_of_lowerTriangular _ hT, Finset.prod_ne_zero_iff]
+  rw [Matrix.det_of_isLowerTriangular _ hT, Finset.prod_ne_zero_iff]
   intro a _ h0
   exact (U.diag a).2 (congrArg Subtype.val h0)
 

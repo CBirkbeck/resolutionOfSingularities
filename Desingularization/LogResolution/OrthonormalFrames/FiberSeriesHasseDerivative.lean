@@ -81,7 +81,7 @@ lemma coeff_fiberSeries {g : Desingularization.NonarchimedeanAnalysis.Polydisc.P
     ((coeff I (fiberSeries L g) : L.Kj) : E.Q) = L.ξ a := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj (fiberCoeff hj g I)) := ha ▸ (L.O_eq a).1 a.2
   show ((fiberSeries L g I : L.Kj) : E.Q) = _
-  rw [fiberSeries, dif_pos hb]
+  rw [fiberSeries, dite_eq_left hb]
   show L.ξ _ = L.ξ a
   congr 1; exact Subtype.ext ha.symm
 

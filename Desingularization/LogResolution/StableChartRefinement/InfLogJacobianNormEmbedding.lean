@@ -54,9 +54,9 @@ theorem infLogJacobianNorm_le_nnnorm_det_embedding (hD : DualDerivationsExistUni
     have h2 : ‖thetaAtZero X (nuInField X.C₁ j)‖ = ‖X.C₁.logNormalizer j‖ := Desingularization.HenselianFunctions.DualNumberJacobian.norm_eq_of_norm_sub_le_mul hθ1 (hP _)
     exact NNReal.eq (by simp [h1, h2])
   have hprod : ‖∏ j, (Y.Q (qn j))⁻¹‖₊ = ‖∏ j, (thetaAtZero X (nuInField X.C₁ j))⁻¹‖₊ := by
-    simp only [nnnorm_prod, nnnorm_inv, hnorm]
-  rw [nnnorm_mul, hprod]
-  rw [nnnorm_mul] at h0
+    simp only [nnNorm_prod, nnNorm_inv, hnorm]
+  rw [nnNorm_mul, hprod]
+  rw [nnNorm_mul] at h0
   refine h0.trans (mul_le_mul_of_nonneg_left ?_ bot_le)
   have : ‖det (of fun i j => Dr i ⟨thetaAtZero X (coordInField X.C₁ j), hPE _⟩)‖ ≤
       ‖det (of fun i j => Dr i ⟨Y.Q (qt j), fieldRange_embedding_le_closureAdjoinParameters hT Y ⟨qt j, rfl⟩⟩)‖ := hge

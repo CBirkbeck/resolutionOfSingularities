@@ -72,7 +72,7 @@ theorem boundedSeminormsArePullbacks_of_exists_valuationEmbedding {κ' L : Type 
       ((algebraMap (QuotientBySupport w hw) (QuotientFractionField w hw)).comp (Ideal.Quotient.mk _)))
   have hg : ∀ a, ‖g a‖ = w a := fun a => by
     show ‖Desingularization.AbsorbingWords.RealHahnSeries.map ι (P (algebraMap (QuotientBySupport w hw) (QuotientFractionField w hw) (Ideal.Quotient.mk _ a)))‖ = w a
-    rw [Desingularization.AbsorbingWords.RealHahnSeries.norm_map, ← coe_nnnorm, hP, fractionFieldValuation_algebraMap_mk]
+    rw [Desingularization.AbsorbingWords.RealHahnSeries.norm_map, ← coe_nnNorm, hP, fractionFieldValuation_algebraMap_mk]
   refine ⟨g.codRestrict (closedUnitBallSubring L) (fun a => by rw [mem_closedUnitBallSubring, hg]; exact_mod_cast hw1 a), fun a => ?_⟩
   apply NNReal.coe_injective
   rw [perfectCompleteValuation_v_eq, coe_normValuation, ← hg a]

@@ -86,7 +86,7 @@ lemma norm_coeff_le_norm_evalTsum (hG : DeckTransformations.IsGaussVariables P w
     rw [coeff_truncFinset]; split_ifs
     · exact hP J
     · exact P.zero_mem) I0
-  rw [coeff_truncFinset, if_pos (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
+  rw [coeff_truncFinset, ite_eq_left (Finset.mem_union_right _ (Finset.mem_singleton_self _)),
     eval_truncFinset] at hgauss
   have h1 : ‖∑ I ∈ S, coeff I c * monomialValue w I‖ ≤ ε := by
     have e : ∑ I ∈ S, coeff I c * monomialValue w I = ev - (ev - ∑ I ∈ S, coeff I c * monomialValue w I) := by ring

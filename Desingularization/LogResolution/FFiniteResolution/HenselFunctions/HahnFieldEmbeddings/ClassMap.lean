@@ -119,10 +119,10 @@ noncomputable def classMap (α : Fin (M * N) → κ) (s : κ) (y : PointClassOve
 
 theorem classMap_eq_of_aeval_ne_zero {α : Fin (M * N) → κ} {y : PointClassOver K v ι₀} (h : aeval α (St.reducedDenominator hc y) ≠ 0) (s : κ) :
     St.classMap hc α s y = pointClass v (St.B.pointOf (St.isAdmissible_constParams hc (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.representative_mem_pointsOver y) (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.hasResidueMap_representative y) (by rw [Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.pointClass_representative]) s h))
-      (fun f => St.B.norm_pointOf _ f) (ResidueMap.of_sameGraded (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.hasResidueMap_representative y) (St.B.sameGraded_pointOf _)) := dif_pos h
+      (fun f => St.B.norm_pointOf _ f) (ResidueMap.of_sameGraded (Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.PointClasses.ShapeEvaluation.hasResidueMap_representative y) (St.B.sameGraded_pointOf _)) := dite_eq_left h
 
 theorem classMap_of_aeval_eq_zero {α : Fin (M * N) → κ} {y : PointClassOver K v ι₀} (h : aeval α (St.reducedDenominator hc y) = 0) (s : κ) :
-    St.classMap hc α s y = y := dif_neg (not_not.2 h)
+    St.classMap hc α s y = y := dite_eq_right (not_not.2 h)
 
 theorem classMap_eq_pointClass_of_isAdmissible {y : PointClassOver K v ι₀} {α : Fin (M * N) → κ} {s : κ} (h : aeval α (St.reducedDenominator hc y) ≠ 0)
     {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) (gQ : HasResidueMap ι₀ Q) (hy : pointClass v Q hQ gQ = y)
@@ -245,12 +245,12 @@ noncomputable def pointMove (Q : K →ₐ[k] Desingularization.AbsorbingWords.Re
   if h : LetterSetup.IsAdmissible v St.denominator Q c then St.B.pointOf h else Q
 
 theorem pointMove_eq_pointOf {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : LetterSetup.IsAdmissible v St.denominator Q c) :
-    St.pointMove Q c = St.B.pointOf h := dif_pos h
+    St.pointMove Q c = St.B.pointOf h := dite_eq_left h
 
 theorem sameGraded_pointMove (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ) : Desingularization.AbsorbingWords.SameGraded Q (St.pointMove Q c) := by
   by_cases h : LetterSetup.IsAdmissible v St.denominator Q c
   · rw [St.pointMove_eq_pointOf h]; exact St.B.sameGraded_pointOf h
-  · rw [pointMove, dif_neg h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
+  · rw [pointMove, dite_eq_right h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
 
 noncomputable def wordPointMap (Λ : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ :=

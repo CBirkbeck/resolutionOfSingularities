@@ -23,13 +23,13 @@ theorem isTorus_append_right {K L : IntermediateField k Ω} {N p q : ℕ} {a : F
   refine Fin.addCases (fun i1 => ?_) (fun i1 => ?_) i'
   · have hne : Fin.castAdd q i1 ≠ Fin.natAdd p i0 := by
       intro he; have := congrArg Fin.val he; simp at this; omega
-    rw [if_neg hne, Fin.append_left]
+    rw [ite_eq_right hne, Fin.append_left]
     exact hK _ (apply_mem_adjoinTuple K x i1)
   · rw [Fin.append_right, hy i1]
     by_cases he : i1 = i0
     · subst he; simp
     · have : Fin.natAdd p i1 ≠ Fin.natAdd p i0 := fun h' => he (by simpa using h')
-      rw [if_neg he, if_neg this]
+      rw [ite_eq_right he, ite_eq_right this]
 
 theorem isTorus_append_left {K L : IntermediateField k Ω} {N p q : ℕ} {a : Fin N → Ω} {x : Fin p → Ω} {y : Fin q → Ω}
     (Ψ : AutomorphismFamily κg L a) (g : Ω ≃ₐ[k] Ω) {i0 : Fin p}
@@ -43,10 +43,10 @@ theorem isTorus_append_left {K L : IntermediateField k Ω} {N p q : ℕ} {a : Fi
     by_cases he : i1 = i0
     · subst he; simp
     · have : Fin.castAdd q i1 ≠ Fin.castAdd q i0 := fun h' => he (by simpa using h')
-      rw [if_neg he, if_neg this]
+      rw [ite_eq_right he, ite_eq_right this]
   · have hne : Fin.natAdd p i1 ≠ Fin.castAdd q i0 := by
       intro he; have := congrArg Fin.val he; simp at this; omega
-    rw [if_neg hne, Fin.append_right, hy i1]
+    rw [ite_eq_right hne, Fin.append_right, hy i1]
 
 section
 variable {L : IntermediateField k Ω}
@@ -58,8 +58,8 @@ theorem expansion_eq_C_of_coeff (A : FormalFlow L) {f : L} (h : ∀ e, A.coeff e
   simp only [FormalFlow.coeff, axisCoeff] at this
   rw [PowerSeries.coeff_C]
   split_ifs with he
-  · exact this.trans (if_pos he)
-  · exact this.trans (by rw [if_neg he]; rfl)
+  · exact this.trans (ite_eq_left he)
+  · exact this.trans (by rw [ite_eq_right he]; rfl)
 
 theorem coeffBoundedAtRadius_iff (A : FormalFlow L) (t : ℝ≥0) :
     A.NormNonincreasingOnDisc t ↔ ∀ (f : L) (e : ℕ), ‖((PowerSeries.coeff e (A.τ f) : L) : Ω)‖ * (t : ℝ) ^ e ≤ ‖(f : Ω)‖ := by

@@ -19,7 +19,7 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
   by_cases hmn : m = n
   · subst hmn
     simp only [add_tsub_cancel_right, Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
-      if_true, Nat.cast_add, Nat.cast_one]
+      ite_true, Nat.cast_add, Nat.cast_one]
     by_cases h0 : J m = 0
     · simp [h0]
     · have hJ : J = (J - Finsupp.single m 1) + Finsupp.single m 1 := by
@@ -31,7 +31,7 @@ theorem leibniz_monomialEval_add_single (x : Fin j → K) (J : Fin j →₀ ℕ)
       rw [this]; ring
   · have hc : (J + Finsupp.single n 1 : Fin j →₀ ℕ) m = J m := by
       simp [Finsupp.single_apply, Ne.symm hmn]
-    rw [hc, if_neg hmn, add_zero]
+    rw [hc, ite_eq_right hmn, add_zero]
     by_cases h0 : J m = 0
     · simp [h0]
     · have hJ : J + Finsupp.single n 1 - Finsupp.single m 1 =

@@ -42,7 +42,7 @@ theorem existsGradingOfChartAlgebra (Vp : PerfectCompleteValuation p O) (Λ kb :
     (extendWeightAddMonoidHom l TD.r) (extendedVariableWeight L)
   have hTH : IsHomogeneousExpansionOnUsedCoords p L.tauData.c.C L.doubleChart.P.numUnmatched L.tauData.𝒢.𝒜 (extendWeightAddMonoidHom l TD.r) (variableWeight L ∘ variableEquiv L) τ0 :=
     tauDescentHomogeneous p _ _ _ _ _ L.tauData.c.C L.doubleChart.P.numUnmatched L.tauData.𝒢.𝒜 (extendWeightAddMonoidHom l TD.r) (extendedVariableWeight L) (variableWeight L ∘ variableEquiv L) L.tauData.τL pr τ0
-      (fun i => by simp only [extendedVariableWeight, Sum.elim_inl, dif_pos i.2, Function.comp_apply]) (fun e => rfl) hpr hdesc hLH
+      (fun i => by simp only [extendedVariableWeight, Sum.elim_inl, dite_eq_left i.2, Function.comp_apply]) (fun e => rfl) hpr hdesc hLH
   obtain ⟨h'0, hcc, hw0, hinv⟩ := invertible_of_weightZero_cofactor p _ _ _ _ _ L.tauData.c.C L.doubleChart.P.numUnmatched L.tauData.𝒢.𝒜 (extendWeightAddMonoidHom l TD.r)
     (variableWeight L ∘ variableEquiv L) τ0 (hT0' hT0) (hADD' hADD) hTH
   obtain ⟨hone, hmul⟩ := weightedPiece_mul_mem_graded p _ _ _ _ L.tauData.c.C L.tauData.c.C.xs L.doubleChart.P.numUnmatched L.tauData.𝒢.𝒜 (extendWeightAddMonoidHom l TD.r) (variableWeight L ∘ variableEquiv L)

@@ -37,7 +37,7 @@ theorem weightLt_sub_C_coeff_mul (N a : ℕ) (G R : MvPolynomial (Fin M) κ) (β
       · simp [hRβ] at hγ
       · have := hR.2 β (mem_support_iff.mpr hRβ)
         omega
-    · rw [if_neg hγβ, zero_add] at hγ
+    · rw [ite_eq_right hγβ, zero_add] at hγ
       by_cases hRγ : R.coeff γ = 0
       · rw [hRγ, mul_zero, sub_zero] at hγ
         have hs := mem_support_iff.mpr hγ

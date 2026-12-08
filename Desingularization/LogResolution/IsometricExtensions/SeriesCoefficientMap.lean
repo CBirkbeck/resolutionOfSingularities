@@ -101,7 +101,7 @@ lemma norm_evalTsum_of_hasConstantNorm {f : Desingularization.NonarchimedeanAnal
     · subst hJ
       simp [coeff_zero_eq_constantCoeff_apply]
       positivity
-    · rw [if_neg hJ, sub_zero]
+    · rw [ite_eq_right hJ, sub_zero]
       have : 1 - J.degree = 0 := by
         have : J.degree ≠ 0 := fun h => hJ ((Finsupp.degree_eq_zero_iff J).1 h)
         omega

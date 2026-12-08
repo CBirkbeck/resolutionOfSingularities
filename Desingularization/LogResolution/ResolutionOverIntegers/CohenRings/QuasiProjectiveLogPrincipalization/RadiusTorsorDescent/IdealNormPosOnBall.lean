@@ -54,7 +54,7 @@ theorem idealNormPosOfConstantOnBall_of_eqZeroOfVanishesOnBall {κ : Type u} [Fi
   have hdV' := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ballPointIsLiftWithDistEqRadius Vp c.n c.S c.C jl τ J _ _ hChartLiftP.2.1 hGG hb').2
   have hin : InBall (p := p) (π := frameBoundaryIdeal F.toEquivariantBoundaryVariety) (U := V) (AlgHom.id Λ K) P Q1 rr.toNNReal true :=
     ⟨c, jl, _, τ, τ, hChartLiftP, hLQ1, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ballPointIsNear Vp c.n c.S c.C jl J _ _ hGG hb', by
-      simp only [if_true]; rw [hdV', ← hr]; exact hrad'⟩
+      simp only [ite_true]; rw [hdV', ← hr]; exact hrad'⟩
   have hc1 := hball Q1 hin
   have hle : Q1.seminorm f ≤ untiltIdealNorm V I Q1 := by
     refine le_csSup ⟨1, ?_⟩ ⟨_, c.sub hR1sp, hcQ1, f, hfI, rfl⟩

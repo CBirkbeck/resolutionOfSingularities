@@ -538,7 +538,7 @@ theorem toricRefinement : ToricRefinement k := by
         show m0 = u0 * ∏ i, C.x i
         rw [hm0e]; field_simp [hu0U.2.1]
       rw [hm, Submodule.span_singleton_smul_eq hu]; rfl
-    ext f; simp only [radicalIn, Set.mem_setOf_eq, hsp]
+    ext f; simp only [radicalIn, Set.mem_ofPred_eq, hsp]
   obtain ⟨L, hLr, -, -, hLQ, hLe, -, -⟩ := hRS.toLog C (π C.R) hrad
   obtain ⟨s, hsA, hsU, a₀, hLC⟩ := hGC K π A C.R hA hRs
     ⟨{m0}, Set.finite_singleton _, Set.singleton_subset_iff.2 hm0A, fun R _ => rfl⟩ L
@@ -610,7 +610,7 @@ theorem toricRefinement : ToricRefinement k := by
           refine ⟨0, C.R.zero_mem, ?_⟩
           rw [sub_zero]
           exact spanIn_mono le_rfl (fun z hz => mem_spanIn_of_mem (Or.inl hz)) (laurentMonomial_mem_spanIn hx'0 hx'R hc hj)
-        · push_neg at hz
+        · push Not at hz
           have h0 : co c = 0 := funext fun j => le_antisymm (hz j) (hc j)
           refine ⟨1, C.R.one_mem, ?_⟩
           rw [h0, laurentMonomial_zero, sub_self]; exact zero_mem_spanIn)

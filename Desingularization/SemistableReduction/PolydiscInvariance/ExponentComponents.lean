@@ -78,7 +78,7 @@ theorem exists_isGeneratedOn_exponentComponent_isHomogeneous (L : LocalAlgebraIn
         convert this using 2
         exact h.symm
       · exact zero_mem _
-    have hc'W : ∀ l, c' (W l) = i (c l) * vd := by intro l; simp only [c', hWi, if_true]
+    have hc'W : ∀ l, c' (W l) = i (c l) * vd := by intro l; simp only [c', hWi, ite_true]
     have hsum : ∑ w ∈ s.image W, c' w = i (∑ l ∈ s, c l) * vd := by
       rw [Finset.sum_image (fun x _ y _ hxy => by rw [← hWi x, ← hWi y, hxy])]
       simp only [hc'W, map_sum, Finset.sum_mul]

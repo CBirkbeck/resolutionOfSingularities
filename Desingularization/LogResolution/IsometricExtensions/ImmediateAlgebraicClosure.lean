@@ -58,12 +58,12 @@ theorem immediateAlgebraicMemClosure_of_existsDenseOrthonormalFamily {p : ℕ} [
       obtain ⟨I0, hI0⟩ := exists_norm_aeval_le_norm_coeff y hy Q
       have h2 := horth (fun i' => if i' = i1 then MvPolynomial.map (algebraMap P E).rangeRestrictField Q
         else if i' = i0 then -MvPolynomial.map (algebraMap P E).rangeRestrictField A else 0) i1 I0
-      simp only [if_true] at h2
+      simp only [ite_true] at h2
       rw [coeff_map_rangeRestrictField, norm_algebraMap'] at h2
       have hsum : (∑ i', β i' * aeval y (if i' = i1 then MvPolynomial.map (algebraMap P E).rangeRestrictField Q
           else if i' = i0 then -MvPolynomial.map (algebraMap P E).rangeRestrictField A else 0)) = β i1 * aeval y Q - β i0 * aeval y A := by
         rw [Finset.sum_eq_add i1 i0 hne (fun c _ hc => by simp [hc.1, hc.2]) (by simp) (by simp)]
-        simp only [if_true, if_neg hne.symm, map_neg, aeval_map_rangeRestrictField]
+        simp only [ite_true, ite_eq_right hne.symm, map_neg, aeval_map_rangeRestrictField]
         ring
       rw [hsum] at h2
       linarith

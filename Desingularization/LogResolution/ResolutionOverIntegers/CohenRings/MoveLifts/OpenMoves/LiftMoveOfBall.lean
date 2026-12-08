@@ -72,7 +72,7 @@ theorem existsLiftMoveOfMemBall_of_existsReduction (Vp : PerfectCompleteValuatio
   obtain ⟨j2, τ₂, hL2, hSC, hd⟩ := hBR KV KV p O Vp hAC hCy (Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.pullback F.X F.π) V (isSeparatedSpace I) (AlgHom.id Λ KV)
     (restrictedZariskiChart I i) P.1 P'.1 j1 τ₀ (Real.toNNReal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V Tv P.1)) true hL (by rw [hu]; exact ht1.le)
     (fun h => absurd h (by decide)) hPP'
-  rw [if_pos rfl, hu] at hd
+  rw [ite_eq_left rfl, hu] at hd
   obtain ⟨ϖ'', hϖ⟩ := Vp.exists_val (max (Vp.v (admissibleMonomial (I.zc i).C ξ)) (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp (I.zc i).C j1 j2))
     (lt_max_of_lt_left hv0) ((max_lt hvt hd).trans ht1).le
   have hmt : Vp.v ϖ'' < Vp.v t := by rw [hϖ]; exact max_lt hvt hd

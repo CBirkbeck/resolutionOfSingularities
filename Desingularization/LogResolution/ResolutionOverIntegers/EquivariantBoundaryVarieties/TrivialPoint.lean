@@ -9,7 +9,7 @@ open Classical in
 noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
   R := w.R
   v x := if w.v x = 0 then 0 else 1
-  junk x hx := if_pos (w.junk x hx)
+  junk x hx := ite_eq_left (w.junk x hx)
   nonneg x := by split_ifs <;> norm_num
   one := by simp [w.one]
   mul x hx y hy := by rw [w.mul x hx y hy]; by_cases a : w.v x = 0 <;> by_cases b : w.v y = 0 <;> simp [a, b]
@@ -24,8 +24,8 @@ noncomputable def trivialPoint (w : LocalSeminorm k K) : LocalSeminorm k K where
 theorem trivialPoint_isCentredAt_point (w : LocalSeminorm k K) : (trivialPoint w).IsCentredAt w.R := by
   refine ⟨le_rfl, fun f hf => ?_⟩
   by_cases a : w.v f = 0
-  · simp only [trivialPoint, a, if_true]; exact ⟨zero_le_one, by rw [← w.supp f hf, a]; simp⟩
-  · simp only [trivialPoint, a, if_false]; exact ⟨le_rfl, by rw [← w.supp f hf]; simp [a]⟩
+  · simp only [trivialPoint, a, ite_true]; exact ⟨zero_le_one, by rw [← w.supp f hf, a]; simp⟩
+  · simp only [trivialPoint, a, ite_false]; exact ⟨le_rfl, by rw [← w.supp f hf]; simp [a]⟩
 
 theorem toFun_zero (w : LocalSeminorm k K) : w.v 0 = 0 :=
   (w.supp 0 (zero_mem _)).2 fun hu => hu.2.1 rfl

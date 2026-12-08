@@ -42,8 +42,8 @@ lemma taylorCurried_C (a : P) : taylorCurried (C a : MvPowerSeries (Fin j) P) = 
   classical
   rw [coeff_C, coeff_C]
   by_cases hI : I = 0
-  · subst hI; rw [if_pos rfl, coeff_C, prodChoose_zero, one_mul, add_zero]
-  · rw [if_neg hI, map_zero, if_neg, mul_zero]
+  · subst hI; rw [ite_eq_left rfl, coeff_C, prodChoose_zero, one_mul, add_zero]
+  · rw [ite_eq_right hI, map_zero, ite_eq_right, mul_zero]
     intro h; apply hI
     exact (add_eq_zero.1 h).2
 

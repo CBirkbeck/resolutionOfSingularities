@@ -25,7 +25,7 @@ theorem existsChartLiftAndExpansion (Λ : Type u) [CommRing Λ] [IsLocalRing Λ]
   have hv : ∀ a : c.A, (untiltFieldNorm V P.ξ (g a) : ℝ) = P.seminorm (ι ((a : c.A) : K)) := by
     intro a
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hA _ a.2).1]
+    rw [dite_eq_left (hA _ a.2).1]
     rfl
   obtain ⟨g₀, hg₀⟩ := Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.IdealNormLowerBound.exists_factor_untiltRing_of_untiltFieldNorm_le_one P.dist g fun a => by
     have h1 : (untiltFieldNorm V P.ξ (g a) : ℝ) ≤ 1 := by rw [hv]; exact (hA _ a.2).2

@@ -32,12 +32,12 @@ theorem IsTotalDegreeCoeffBound.weighted {p : ℕ} {F : K → ℕ → ℝ≥0} (
     have := h.one n
     split_ifs at this ⊢ with hn
     · subst hn; simpa using this
-    · have : F 1 n = 0 := le_antisymm this zero_le'
+    · have : F 1 n = 0 := le_antisymm this zero_le
       simp [this]
   · exact mul_le_mul' (h.neg x n) le_rfl
   · unfold Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.TotalDegreeCoeffBound.weighted
     calc F (x + y) n * ρ ^ n ≤ max (F x n) (F y n) * ρ ^ n := mul_le_mul' (h.add x y n) le_rfl
-      _ = max (F x n * ρ ^ n) (F y n * ρ ^ n) := max_mul_of_nonneg _ _ zero_le'
+      _ = max (F x n * ρ ^ n) (F y n * ρ ^ n) := max_mul_of_nonneg _ _ zero_le
   · unfold Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.TotalDegreeCoeffBound.weighted
     obtain ⟨q, hq, hqe⟩ := Finset.exists_mem_eq_sup (Finset.HasAntidiagonal.antidiagonal n)
       ⟨(0, n), by simp⟩ (fun q => F x q.1 * F y q.2)
@@ -58,7 +58,7 @@ theorem IsTotalDegreeCoeffBound.weighted {p : ℕ} {F : K → ℕ → ℝ≥0} (
         rw [Nat.mul_div_cancel_left k hp] at this ⊢
         calc F (x ^ p) (p * k) * ρ ^ (p * k) ≤ F x k ^ p * ρ ^ (p * k) := mul_le_mul' this le_rfl
           _ = (F x k * ρ ^ k) ^ p := by rw [mul_pow, ← pow_mul, mul_comm k p]
-    · have : F (x ^ p) n = 0 := le_antisymm this zero_le'
+    · have : F (x ^ p) n = 0 := le_antisymm this zero_le
       simp [this]
 
 section
@@ -72,7 +72,7 @@ private theorem coeff_pow_eq_ite_dvd (f : PowerSeries R) (k : ℕ) :
     ← Polynomial.coe_pow, Polynomial.coeff_coe]
   rw [← Polynomial.map_frobenius_expand, Polynomial.coeff_map, Polynomial.coeff_expand hp.out.pos]
   split_ifs with hd
-  · rw [frobenius_def, PowerSeries.coeff_trunc, if_pos]
+  · rw [frobenius_def, PowerSeries.coeff_trunc, ite_eq_left]
     calc k / p ≤ k := Nat.div_le_self _ _
       _ < k + 1 := Nat.lt_succ_self k
   · simp
@@ -110,7 +110,7 @@ theorem isTotalDegreeCoeffBound_totalDegreeCoeffSup (p : ℕ) [Fact p.Prime] [Ch
     have hqn := Finset.HasAntidiagonal.mem_antidiagonal.1 hq
     split_ifs with h2 hn hn
     · rw [PowerSeries.coeff_one]; split_ifs <;> simp
-    · rw [PowerSeries.coeff_one, if_neg (by omega)]; simp
+    · rw [PowerSeries.coeff_one, ite_eq_right (by omega)]; simp
     · simp
     · simp
   · refine Finset.sup_le fun q hq => ?_
@@ -143,7 +143,7 @@ theorem isTotalDegreeCoeffBound_totalDegreeCoeffSup (p : ℕ) [Fact p.Prime] [Ch
       · rw [coeff_pow_eq_ite_dvd p]
         split_ifs with h1
         · rw [map_pow]
-          refine pow_le_pow_left₀ zero_le' ?_ p
+          refine pow_le_pow_left₀ zero_le ?_ p
           obtain ⟨a, ha⟩ := h1
           obtain ⟨b, hb⟩ := h2
           have hp0 : 0 < p := (Fact.out : p.Prime).pos
@@ -189,7 +189,7 @@ theorem isBoundedWithTailUpTo_of_mem_subringClosure (κ' G : Set K) :
     · refine h.trans ?_
       rw [pow_zero]; split_ifs <;> simp
     · rw [zero_mul] at hn
-      rw [if_neg (by omega)] at h
+      rw [ite_eq_right (by omega)] at h
       exact h.trans zero_le
   | add x y _ _ ihx ihy =>
     obtain ⟨dx, hdx⟩ := ihx
@@ -261,7 +261,7 @@ private theorem isOneBoundedWithTailUpTo_one {p : ℕ} {F : K → ℕ → ℝ≥
   rcases Nat.eq_zero_or_pos n with h0 | h0
   · subst h0
     refine ⟨by simpa using h, fun h' => by omega, fun h' => by omega⟩
-  · rw [if_neg (by omega)] at h
+  · rw [ite_eq_right (by omega)] at h
     have h0' : F 1 n = 0 := le_antisymm h (zero_le)
     refine ⟨by rw [h0']; exact zero_le, fun _ => by rw [h0']; exact zero_le, fun _ => by rw [h0']; exact zero_le⟩
 
@@ -347,7 +347,7 @@ theorem exists_isOneBoundedWithTailUpTo_of_pBasis_span {p : ℕ} [Fact p.Prime] 
       have hfr := hF.frob (a I) k
       by_cases hd : p ∣ k
       · obtain ⟨k', rfl⟩ := hd
-        rw [if_pos (dvd_mul_right p k'), Nat.mul_div_cancel_left k' hp0] at hfr
+        rw [ite_eq_left (dvd_mul_right p k'), Nat.mul_div_cancel_left k' hp0] at hfr
         have hk'n : k' = 0 ∨ (1 ≤ k' ∧ k' < n) := by
           rcases Nat.eq_zero_or_pos k' with h | h
           · exact Or.inl h
@@ -393,7 +393,7 @@ theorem exists_isOneBoundedWithTailUpTo_of_pBasis_span {p : ℕ} [Fact p.Prime] 
             rw [← pow_mul, ← pow_succ] at hP
             calc _ ≤ 1 * max ε (σ ^ p ^ (t + 1)) := mul_le_mul' hX.1 (hfr.trans hP)
               _ = _ := one_mul _
-      · rw [if_neg hd] at hfr
+      · rw [ite_eq_right hd] at hfr
         have h0 : F (a I ^ p) k = 0 := le_antisymm hfr (zero_le)
         rw [h0, mul_zero]
         exact ⟨zero_le, fun _ => zero_le, fun _ _ => zero_le⟩
@@ -470,7 +470,7 @@ theorem iteratedTaylorSeriesBounded_of_ringHomDoubleSeriesBounded (hG : RingHomD
     intro m l g
     simp only [doubleCoeff, Φ₁, RingHom.comp_apply, PowerSeries.coeff_map, PowerSeries.coeff_C, powerSeriesCoeff]
   obtain ⟨Λ₁, hΛ₁, hB1⟩ := hG κ L hκ hv1 N τ A hAfg hτA hspan Φ₁ Λ hfam.pos
-    (by intro g; rw [cc1, if_pos rfl, hc0])
+    (by intro g; rw [cc1, ite_eq_left rfl, hc0])
     (by
       intro g _ ε hε
       obtain ⟨L0, hL0⟩ := eventually_atTop.1 ((hconv g).eventually (gt_mem_nhds hε))
@@ -501,9 +501,9 @@ theorem iteratedTaylorSeriesBounded_of_ringHomDoubleSeriesBounded (hG : RingHomD
         rw [zero_add]
         by_cases hl : l ≤ M
         · exact Finset.single_le_sum (f := fun l => Desingularization.restrict w L (powerSeriesCoeff θ l (τ i)) * (Λ + 1) ^ l)
-            (fun _ _ => zero_le') (Finset.mem_range.2 (by omega))
+            (fun _ _ => zero_le) (Finset.mem_range.2 (by omega))
         · have : powerSeriesCoeff θ l (τ i) = 0 := hM l (by omega)
-          rw [this, map_zero, zero_mul]; exact zero_le'
+          rw [this, map_zero, zero_mul]; exact zero_le
       · simp)
   let Φ₂ : L →+* PowerSeries (PowerSeries L) := (PowerSeries.map θ).comp θ
   have cc2 : ∀ m l g, doubleCoeff Φ₂ m l g = powerSeriesCoeff θ m (powerSeriesCoeff θ l g) := by
@@ -514,7 +514,7 @@ theorem iteratedTaylorSeriesBounded_of_ringHomDoubleSeriesBounded (hG : RingHomD
     obtain ⟨C, hC⟩ := hB1 a ha
     refine ⟨C, fun m => ?_⟩
     have := hC 0 m
-    rwa [cc1, if_pos rfl, zero_add] at this
+    rwa [cc1, ite_eq_left rfl, zero_add] at this
   obtain ⟨Λ₂, hΛ₂, hB2⟩ := hG κ L hκ hv1 N τ A hAfg hτA hspan Φ₂ Λ hfam.pos
     (by intro g; rw [cc2, hc0, hc0])
     (by
@@ -549,7 +549,7 @@ theorem iteratedTaylorSeriesBounded_of_ringHomDoubleSeriesBounded (hG : RingHomD
       · calc Desingularization.restrict w L (powerSeriesCoeff θ m (powerSeriesCoeff θ l (τ i))) * Λ₁ ^ (m + l)
             = (Desingularization.restrict w L (powerSeriesCoeff θ m (powerSeriesCoeff θ l (τ i))) * Λ₁ ^ m) * Λ₁ ^ l := by ring
           _ ≤ Cl l * Λ₁ ^ l := mul_le_mul' (hCl l m) le_rfl
-          _ ≤ _ := Finset.single_le_sum (f := fun l => Cl l * Λ₁ ^ l) (fun _ _ => zero_le')
+          _ ≤ _ := Finset.single_le_sum (f := fun l => Cl l * Λ₁ ^ l) (fun _ _ => zero_le)
               (Finset.mem_range.2 (by omega))
       · have : powerSeriesCoeff θ l (τ i) = 0 := hM l (by omega)
         rw [this]; simp [powerSeriesCoeff])
@@ -763,7 +763,7 @@ theorem exists_larger_radius_bounded_on_subringClosure {p : ℕ} [Fact p.Prime] 
       · rw [hwρ]
         calc F (s k) n * Λ ^ n * r ^ n ≤ σ₀ * r ^ M₂ := mul_le_mul' (hσ₀ k n hk) hrn
           _ ≤ σ' := hrσ
-    · push_neg at hn
+    · push Not at hn
       obtain ⟨hGenv, hκenv⟩ := mk (n - 1) (fun i hi => ih i (by omega))
       have haenv : ∀ g ∈ G, ∀ I, IsBoundedWithTailUpTo (weighted F ρ) (n - 1) (B ^ D) ε (D * Mm) (a g I) := fun g hg I =>
         isBoundedWithTailUpTo_mono (hdd g hg I (weighted F ρ) hW (n - 1) ε B Mm hε1 hB1 hκenv hGenv)

@@ -62,13 +62,13 @@ theorem foldReexpansionIndex : FoldReexpansionIndex.{u} p := by
     exact h2.trans_lt hsq
   have hco : ∀ i, 1 ≤ i → w (PowerSeries.coeff i (PowerSeries.C (rc.ζ ^ p ^ rc.j1) - τ aH)) =
       w (PowerSeries.coeff i (τ aH)) := fun i hi => by
-    rw [map_sub, PowerSeries.coeff_C, if_neg (by omega), zero_sub, Valuation.map_neg]
+    rw [map_sub, PowerSeries.coeff_C, ite_eq_right (by omega), zero_sub, Valuation.map_neg]
   have hGt : Desingularization.LogResolution.GoodCharts.IsLastDominantIndex w (w U) (PowerSeries.C (rc.ζ ^ p ^ rc.j1) - τ aH) 1 (w (rc.ζ ^ p ^ rc.j1 - rc.a1)) := by
     rw [hval]
     refine ⟨by rw [hco 1 le_rfl, c1, one_mul, pow_one], fun i => ?_, fun i hi => ?_⟩
     · rcases Nat.lt_or_ge i 2 with h | h
       · interval_cases i
-        · rw [map_sub, PowerSeries.coeff_C, if_pos rfl, c0, sub_self, map_zero, zero_mul]; exact zero_le
+        · rw [map_sub, PowerSeries.coeff_C, ite_eq_left rfl, c0, sub_self, map_zero, zero_mul]; exact zero_le
         · rw [hco 1 le_rfl, c1, one_mul, pow_one]
       · rw [hco i (by omega)]; exact ((hbig i h).trans_lt hsq).le
     · rw [hco i hi.le]; exact (hbig i hi).trans_lt hsq

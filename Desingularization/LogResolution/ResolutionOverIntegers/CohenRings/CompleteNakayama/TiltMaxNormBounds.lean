@@ -91,11 +91,11 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hlt : ∀ i, (V.v (boundaryMonomialAt C σ) : ℝ) < (fun i => if i ∈ I then (g : ℝ) else 1) i := by
     intro i
     by_cases hi : i ∈ I
-    · simp only [hi, if_true]
+    · simp only [hi, ite_true]
       have hc : 1 ≤ I.card := Finset.card_pos.2 ⟨i, hi⟩
       rw [hvx]
       exact_mod_cast pow_lt_self_of_lt_one₀ hg0 hg1 (by omega)
-    · simp only [hi, if_false]; exact_mod_cast hx1
+    · simp only [hi, ite_false]; exact_mod_cast hx1
   refine ⟨⟨hTiltUniformlyNear, fun i => ?_⟩, fun i => ?_⟩
   · have hν : 0 < V.v (σ (C.logFactor i)) := by
       unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor
@@ -112,8 +112,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     calc (V.v (τ' (C.coord i) - σ (C.coord i)) : ℝ) ≤ (V.v (boundaryMonomialAt C σ) : ℝ) * V.v (σ (C.logFactor i)) := hle'
       _ < _ := mul_lt_mul_of_pos_right (hlt i) (by exact_mod_cast hν)
   · by_cases hi : i ∈ I
-    · simp only [hi, if_true]; exact ⟨by exact_mod_cast hg0, by exact_mod_cast hg1.le⟩
-    · simp only [hi, if_false]; exact ⟨one_pos, le_rfl⟩
+    · simp only [hi, ite_true]; exact ⟨by exact_mod_cast hg0, by exact_mod_cast hg1.le⟩
+    · simp only [hi, ite_false]; exact ⟨one_pos, le_rfl⟩
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltReesConditionOfUntilt.untiltNorm_constCoeff_eq_prod_untiltNorm_roots (V : PerfectCompleteValuation p O) (hN : UntiltNormIsValuation V) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) (D0 : ℕ) (hD0 : 1 ≤ D0)
     (b lam : Fin D0 → WittVector p O)

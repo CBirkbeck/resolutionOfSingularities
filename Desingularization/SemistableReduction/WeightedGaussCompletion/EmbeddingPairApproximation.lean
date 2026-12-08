@@ -37,7 +37,7 @@ theorem approxOfEmbeddingPairInvariance_of_amalgamationProperty {p : ℕ} [Fact 
     lt_of_le_of_lt (norm_sub_conjugate_le_max hAm E hIso f hf K hKE a hP τ τ' hint h) (max_lt hr₂ hτ)
   set R : NNReal := r₂.toNNReal with hR
   have hwR : ∀ x : Ω, w x < R ↔ ‖x‖ < r₂ := fun x => by
-    rw [hw, NormedField.valuation_apply, hR, Real.lt_toNNReal_iff_coe_lt, coe_nnnorm]
+    rw [hw, NormedField.valuation_apply, hR, Real.lt_toNNReal_iff_coe_lt, coe_nnNorm]
   have hdE : Desingularization.SemistableReduction.LocalMonomialization.infDist w (f a) E < R := by
     by_contra hcon
     push Not at hcon

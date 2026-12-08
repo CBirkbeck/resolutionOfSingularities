@@ -27,11 +27,11 @@ theorem exists_map_eq_of_evalTsum_map_eq {P Q : Type u} [NormedField P] [IsUltra
   have hs1 : (s : ℝ) < 1 := by
     have : s < 1 := (Finset.sup_lt_iff (by simp)).2 fun m _ => by
       have := hz m
-      rw [← coe_nnnorm] at this
+      rw [← coe_nnNorm] at this
       exact_mod_cast this
     exact_mod_cast this
   have hzs : ∀ m, ‖z m‖ ≤ s := fun m => by
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast Finset.le_sup (f := fun m => ‖z m‖₊) (Finset.mem_univ m)
   set r : ℝ := max (s : ℝ) (1 / 2) with hrdef
   have hr0 : 0 < r := lt_max_of_lt_right (by norm_num)
@@ -53,9 +53,9 @@ theorem exists_map_eq_of_evalTsum_map_eq {P Q : Type u} [NormedField P] [IsUltra
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε (by linarith : (0:ℝ) < M + 1)) hr1
     apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) N).subset
     intro I hI
-    simp only [Set.mem_setOf_eq] at hI ⊢
+    simp only [Set.mem_ofPred_eq] at hI ⊢
     by_contra hdeg
-    push_neg at hdeg
+    push Not at hdeg
     have h1 : ‖coeff I (f l)‖ ≤ M * r ^ I.degree := by
       rw [hf, coeff_rescale, norm_mul, norm_pow, hlam]
       exact mul_le_mul_of_nonneg_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hbd l) I) (pow_nonneg hr0.le _)

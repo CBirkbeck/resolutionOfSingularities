@@ -106,10 +106,10 @@ theorem nnnorm_chain_sub_le_on_integral_solutions (hS₁ : LetterChainState (F :
     have h1 := (nnnorm_roots_le_iff_nnnorm_coeff_le Nd (fun i => d i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R j5)) fun l => P₀ ν'' * z₀ l)) 0).1
       (fun w hw => by
         obtain ⟨χ, hχ, rfl⟩ := (hdroot _ hπ₀.1 w).1 hw
-        rw [hΦ0 χ hχ, nnnorm_zero]) i
+        rw [hΦ0 χ hχ, nnNorm_zero]) i
     rw [zero_pow (by omega)] at h1
     have h2 : d i (Desingularization.HenselianFunctions.evalPoint (restrictPoint P₀ (𝒜.R j5)) fun l => P₀ ν'' * z₀ l) = 0 :=
-      nnnorm_eq_zero.1 (le_antisymm h1 zero_le)
+      nnNorm_eq_zero.1 (le_antisymm h1 zero_le)
     exact isHenselianFunction_eq_of_eq_at_injective v (𝒜.R j5) (𝒜.R_le j5) (𝒜.normal j5) (hd i) (g := fun _ => 0)
       ⟨0, Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_congr (Desingularization.HenselianFunctions.IsHenselianFunction.isHenselianFunctionWithResidue_apply 0) fun _ _ => by simp⟩ _ hπ₀.1 hπ₀.2 (by rw [h2])
   intro ρ hρ hρν π hπ z z' hz hz' hrel h0
@@ -126,7 +126,7 @@ theorem nnnorm_chain_sub_le_on_integral_solutions (hS₁ : LetterChainState (F :
   have hcbr : ∀ j : Fin N, ‖cb j (Desingularization.HenselianFunctions.evalPoint π fun i => π ν5 * z i)‖₊ ≤ (v ϖ) ^ (N - j) := by
     intro j
     simp only [cb]
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     have e1 : ‖(Desingularization.HenselianFunctions.evalPoint π fun i => π ν5 * z i) (C ⟨ϖ ^ (N - j), pow_mem hϖm _⟩)‖₊ = v ϖ ^ (N - j) := by
       have := (normSeenInChart_pow 𝒜 ⟨hϖm, hϖn⟩ (N - j)).2 π hπ
       simpa [Desingularization.HenselianFunctions.evalPoint, map_pow] using this

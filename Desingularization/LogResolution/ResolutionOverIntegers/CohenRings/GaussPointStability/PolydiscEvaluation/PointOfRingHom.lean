@@ -71,7 +71,7 @@ theorem pointOfRingHom_eval_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f
 theorem pointOfRingHom_seminorm_eq_div {x : K'} (hx : x ∈ (pointOfRingHom ξ hξ f t hadm hbdd).R) (a b : A) (hb : f b ≠ 0) (hab : x = a / b) :
     (pointOfRingHom ξ hξ f t hadm hbdd).seminorm x = (untiltFieldNorm V ξ (f a / f b) : ℝ) := by
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact congrArg (fun z => (untiltFieldNorm V ξ z : ℝ)) (pointOfRingHom_eval_eq_div ξ hξ f t hadm hbdd hx a b hb hab)
 
 theorem pointOfRingHom_eval_eq_of_extension {A' : Subalgebra k K'} (hAA : A ≤ A') (e : A' →+* UntiltField V ξ)
@@ -104,13 +104,13 @@ theorem exists_isPrime_ker_le_center_pointOfRingHom (hCy : UntiltFieldIsValued V
   let m : Ideal A :=
     { carrier := {a | untiltFieldNorm V ξ (f a) < 1}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add] at *
+        simp only [Set.mem_ofPred_eq, map_add] at *
         exact lt_of_le_of_lt (hadd _ _) (max_lt ha hb)
       zero_mem' := by
-        simp only [Set.mem_setOf_eq, map_zero]
+        simp only [Set.mem_ofPred_eq, map_zero]
         rw [(hz 0).2 rfl]; exact zero_lt_one
       smul_mem' := fun c a ha => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at *
         rw [hmul]
         exact lt_of_le_of_lt (mul_le_of_le_one_left bot_le (hle c)) ha }
   have hmem : ∀ a, a ∈ m ↔ untiltFieldNorm V ξ (f a) < 1 := fun _ => Iff.rfl

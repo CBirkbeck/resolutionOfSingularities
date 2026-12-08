@@ -74,9 +74,9 @@ theorem jet_mul_sub_jet_mul_div_pow_mem (f h : L) (hf : ∀ e, A.coeff e f ∈ R
   intro m hm
   have h1 := congrArg (fun p => Polynomial.coeff p m)
     (PowerSeries.trunc_trunc_mul_trunc (n := E) (A.τ f) (A.τ h))
-  simp only [PowerSeries.coeff_trunc, if_pos hm] at h1
+  simp only [PowerSeries.coeff_trunc, ite_eq_left hm] at h1
   rw [← Polynomial.coe_mul, Polynomial.coeff_coe] at h1
-  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, if_pos hm, map_mul, h1, sub_self]
+  rw [Polynomial.coeff_sub, PowerSeries.coeff_trunc, ite_eq_left hm, map_mul, h1, sub_self]
 
 end JetApproximation
 end Desingularization.SemistableReduction.FormalFlows

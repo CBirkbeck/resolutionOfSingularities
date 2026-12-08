@@ -128,9 +128,9 @@ theorem familyPreservesGenericPoints_of_existsPointOfHenselization (hP1 : Exists
       have hφa : ((Subalgebra.inclusion hRa2 f₀ : S₂) : Ω) = (if b then (FF t).g else (FF t).g.symm) (f₀ : Ω) := by
         simp only [Subalgebra.coe_inclusion, h0]
         cases b
-        · simp only [Bool.false_eq_true, if_false]
+        · simp only [Bool.false_eq_true, ite_false]
           exact ((AlgEquiv.symm_apply_eq _).2 ((FF t).apply_param_eq i).symm).symm
-        · simp only [if_true]
+        · simp only [ite_true]
           exact ((FF t).apply_param_eq i).symm
       rw [hQ1, X.mφ_eq S₂ hRa2 hS₂ π hπ b t f₀ _ hφa]
       simp only [AlgHom.comp_apply, Subalgebra.coe_val, AlgEquiv.coe_toAlgHom, AlgEquiv.trans_apply, π]

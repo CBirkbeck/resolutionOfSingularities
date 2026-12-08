@@ -67,7 +67,7 @@ theorem restrictSupport_support (hC : UntiltFieldIsValued Vp) (Q : UntiltPoint V
 theorem restrictSupport_seminorm (hC : UntiltFieldIsValued Vp) (Q : UntiltPoint Vp k K tt) {A : Subalgebra k K} (hA : A ≤ Q.R) {f : K}
     (hf : f ∈ (restrictSupport hC Q hA).R) : (restrictSupport hC Q hA).seminorm f = Q.seminorm f := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos hf, dif_pos (localizationAt_kernelOn_le_support Q hA hf)]
+  rw [dite_eq_left hf, dite_eq_left (localizationAt_kernelOn_le_support Q hA hf)]
   rfl
 
 theorem isCenter_restrictSupport_iff (hC : UntiltFieldIsValued Vp) (Q : UntiltPoint Vp k K tt) {A : Subalgebra k K} (hA : A ≤ Q.R)

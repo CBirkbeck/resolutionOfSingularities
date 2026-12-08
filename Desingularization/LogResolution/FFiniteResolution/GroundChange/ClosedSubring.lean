@@ -109,7 +109,7 @@ lemma evalPolynomialAtGenerators_X (F : FrobeniusFiniteFrame p E κ) (ι : E →
     evalPolynomialAtGenerators F ι x (MvPolynomial.X j) = generatorValue F ι x j := by
   classical
   unfold evalPolynomialAtGenerators coeffValue
-  rw [MvPolynomial.support_X, Finset.sum_singleton, MvPolynomial.coeff_X', if_pos rfl, map_one, restrictYZero_eq_setYZeroRingHom,
+  rw [MvPolynomial.support_X, Finset.sum_singleton, MvPolynomial.coeff_X, ite_eq_left rfl, map_one, restrictYZero_eq_setYZeroRingHom,
     map_one, evalFrame_one, one_mul, Finsupp.prod_single_index (by simp), pow_one]
 
 lemma generatorValue_sumMap {F F' : FrobeniusFiniteFrame p E κ} {ι : E →+* Pf} {x : Fin F.m → Pf} {x' : Fin F'.m → Pf}

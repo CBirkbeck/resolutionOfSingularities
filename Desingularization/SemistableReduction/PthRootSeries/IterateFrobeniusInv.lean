@@ -72,7 +72,7 @@ theorem coeff_single_one_mul (F G : MvPowerSeries (Fin m) R) (l : Fin m) :
     simp [F1, coeff_C, hs]
   have cG : coeff (Finsupp.single l 1) G1 = coeff (Finsupp.single l 1) G := by
     simp [G1, coeff_C, hs]
-  rw [e, map_add, map_add, map_add, h12, coeff_C, if_neg hs, coeff_C_mul, coeff_C_mul, cF, cG]
+  rw [e, map_add, map_add, map_add, h12, coeff_C, ite_eq_right hs, coeff_C_mul, coeff_C_mul, cF, cG]
   ring
 end
 
@@ -133,7 +133,7 @@ theorem pointDeriv_eq_sum_coeff_single (hT0 : ∀ f, constantCoeff (T f) = f) (l
     intro k'; simp only [S]
     rw [Finset.sum_eq_single k']
     · simp [coeff_X]
-    · intro b _ hb; rw [coeff_X, if_neg, mul_zero]
+    · intro b _ hb; rw [coeff_X, ite_eq_right, mul_zero]
       intro h; exact hb (Finsupp.single_left_injective one_ne_zero h)
     · simp
   have hpow : ∀ f, S f → ∀ e : ℕ, S (f ^ e) := by
@@ -174,10 +174,10 @@ theorem exists_linearPart_mul_eq_one_of_isTaylorExpansionInCoords {β : Fin m �
   have hd : ∀ l l', pointDeriv T l (β l') = if l = l' then 1 else 0 := by
     intro l l'
     have hs : Finsupp.single l 1 ≠ (0 : Fin m →₀ ℕ) := by simp
-    simp only [pointDeriv, hT.2, map_add, coeff_C, if_neg hs, map_zero, zero_add, coeff_X]
+    simp only [pointDeriv, hT.2, map_add, coeff_C, ite_eq_right hs, map_zero, zero_add, coeff_X]
     by_cases h : l = l'
     · subst h; simp
-    · rw [if_neg, if_neg h, map_zero]
+    · rw [ite_eq_right, ite_eq_right h, map_zero]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
   have hMA : M * A.transpose = 1 := by
     ext l l'

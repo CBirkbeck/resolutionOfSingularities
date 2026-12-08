@@ -47,8 +47,8 @@ theorem weightZeroIdealLocallyHomogeneouslyGenerated_of_gradingProperties (hb : 
       · have e : (Fin.snoc (Fin.init m) 0 : Fin (j + 1) → ℤ) = m := by rw [← hm]; exact Fin.snoc_init_self m
         have := hup _ _ (hc (Fin.init m)).1
         rw [e] at this
-        simpa only [c', hm, if_true] using this
-      · simp only [c', hm, if_false]; exact Submodule.zero_mem _
+        simpa only [c', hm, ite_true] using this
+      · simp only [c', hm, ite_false]; exact Submodule.zero_mem _
     have hsum : ∑ m ∈ s.image (fun l => (Fin.snoc l 0 : Fin (j + 1) → ℤ)), c' m = algebraMap K K' (∑ l ∈ s, c l) := by
       rw [Finset.sum_image (fun a _ b _ h => by simpa using congrArg Fin.init h), map_sum]
       refine Finset.sum_congr rfl fun l _ => ?_

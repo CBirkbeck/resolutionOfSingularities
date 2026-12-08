@@ -65,7 +65,7 @@ lemma coeff_taylorAtSubSubst {B : Fin j → Desingularization.NonarchimedeanAnal
 
 lemma constantCoeff_taylorAtSubSubst {B : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hB0 : ∀ a, constantCoeff (B a) = 0) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     constantCoeff (taylorAtSubSubst hB0 f) = 0 := by
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorAtSubSubst, hasseDeriv_zero_apply, if_pos rfl, sub_self]
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_taylorAtSubSubst, hasseDeriv_zero_apply, ite_eq_left rfl, sub_self]
 
 theorem taylorSubConst_subst_artinSchreierSubst {w : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hw0 : ∀ m, constantCoeff (w m) = 0) (a : Fin j) (π : P)
     (v : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (m : Fin j) :

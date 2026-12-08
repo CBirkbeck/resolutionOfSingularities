@@ -35,14 +35,14 @@ noncomputable def pullbackImageSubring (g : P ≃+* P) (τ W : Fin j → Desingu
 
 lemma mem_compImageSubring {W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hW : IsIntegralOpenDiscTuple W) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} :
     y ∈ compImageSubring W ↔ ∃ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs h ∧ y = Desingularization.NonarchimedeanAnalysis.Polydisc.comp W h := by
-  rw [compImageSubring, dif_pos hW, RingHom.mem_range]
+  rw [compImageSubring, dite_eq_left hW, RingHom.mem_range]
   constructor
   · rintro ⟨x, rfl⟩; exact ⟨x, x.2, rfl⟩
   · rintro ⟨h, hh, rfl⟩; exact ⟨⟨h, hh⟩, rfl⟩
 
 lemma mem_pullbackImageSubring {g : P ≃+* P} {τ W : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hτ : IsIntegralOpenDiscTuple τ) (hW : IsIntegralOpenDiscTuple W) {y : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} :
     y ∈ pullbackImageSubring g τ W ↔ ∃ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs h ∧ y = pullbackSeries g τ (Desingularization.NonarchimedeanAnalysis.Polydisc.comp W h) := by
-  rw [pullbackImageSubring, dif_pos ⟨hτ, hW⟩, Subring.mem_map]
+  rw [pullbackImageSubring, dite_eq_left ⟨hτ, hW⟩, Subring.mem_map]
   constructor
   · rintro ⟨x, hx, rfl⟩
     rw [Subring.mem_comap, mem_compImageSubring hW] at hx

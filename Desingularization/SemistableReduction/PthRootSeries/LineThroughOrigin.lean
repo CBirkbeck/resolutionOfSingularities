@@ -155,7 +155,7 @@ lemma exists_norm_coeff_le_coeff_subst_lineThroughOrigin [Infinite (IsLocalRing.
     intro I; rw [hQ]; split_ifs with h
     · rw [norm_div, div_le_one (norm_pos_iff.2 h0)]; exact hmax I h
     · simp
-  have hQs : ‖Q.coeff Is‖ = 1 := by rw [hQ, if_pos hIsD, div_self h0, norm_one]
+  have hQs : ‖Q.coeff Is‖ = 1 := by rw [hQ, ite_eq_left hIsD, div_self h0, norm_one]
   obtain ⟨z, hz, hzQ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Q hQ1 hQs
   refine ⟨z, hz, ?_⟩
   have hcoeff : PowerSeries.coeff d (subst (lineThroughOrigin fun l => π * z l) f : PowerSeries E) =
@@ -164,7 +164,7 @@ lemma exists_norm_coeff_le_coeff_subst_lineThroughOrigin [Infinite (IsLocalRing.
     simp only [Q, map_sum, MvPolynomial.eval_monomial, Finset.mul_sum]
     refine Finset.sum_congr rfl fun I hI => ?_
     have hId : I.degree = d := (memD I).1 hI
-    rw [if_pos hId, finsuppProd_mul_pow, hId]
+    rw [ite_eq_left hId, finsuppProd_mul_pow, hId]
     field_simp
   rw [hcoeff, norm_mul, norm_mul, hzQ, mul_one, norm_pow]
   exact mul_le_mul_of_nonneg_left (hmax I₀ hI₀D) (by positivity)

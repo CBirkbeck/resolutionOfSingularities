@@ -69,7 +69,7 @@ theorem linearPart_mul_linearPart_eq_one_of_subst_subst (hA : PowerSeriesMapProp
   rw [← e2]
   by_cases hm : i = m
   · subst hm; simp
-  · rw [if_neg hm, if_neg]
+  · rw [ite_eq_right hm, ite_eq_right]
     intro hh
     exact hm ((Finsupp.single_left_inj one_ne_zero).1 hh).symm
 

@@ -76,7 +76,7 @@ theorem valuation_boundaryMonomialAt_eq_of_tiltDist_lt_one {C : Desingularizatio
     have hle : V.v (τ' (C.coord i) - τ (C.coord i)) / V.v (τ (C.logFactor i)) ≤ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.tiltDist V C τ τ' :=
       Finset.le_sup (f := fun i => V.v (τ' (C.coord i) - τ (C.coord i)) / V.v (τ (C.logFactor i)))
         (Finset.mem_univ i)
-    have hν : C.logFactor i = C.coord i := if_pos hi
+    have hν : C.logFactor i = C.coord i := ite_eq_left hi
     rw [hν] at hle
     exact Valuation.map_eq_of_sub_lt _ ((div_lt_one hpos).1 (hle.trans_lt hB))
   · rw [C.α_zero i hi, pow_zero, pow_zero]

@@ -39,7 +39,7 @@ theorem pderivDerivation_apply_generator (i : ι) (c : Ω) (j : ι) (h : t j ∈
   rw [repr_generator_eq_X, MvPolynomial.pderiv_X]
   by_cases hji : j = i
   · subst hji; simp
-  · rw [Pi.single_eq_of_ne hji, if_neg hji]; simp
+  · rw [Pi.single_eq_of_ne hji, ite_eq_right hji]; simp
 
 include hind in
 theorem exists_derivation_adjoin_apply_generator (i : ι) (c : Ω) : ∃ D : Derivation k (IntermediateField.adjoin k (Set.range t)) Ω,
@@ -319,7 +319,7 @@ theorem dualDerivationsExistUnique_of_monicStandardPresentation {k Ω : Type u} 
       rfl
     have hz := derivation_eq_zero_of_isSeparable_of_generators hK1 hsep (D - ∑ i, (D (τ i) / C.logNormalizer i) • d i) (fun j h => by
       rw [Derivation.sub_apply, hsum, Finset.sum_eq_single j
-        (fun i _ hij => by rw [hd i j _ rfl, if_neg hij, mul_zero]) (by simp), hd j j _ rfl, if_pos rfl,
+        (fun i _ hij => by rw [hd i j _ rfl, ite_eq_right hij, mul_zero]) (by simp), hd j j _ rfl, ite_eq_left rfl,
         div_mul_cancel₀ _ (hnu0 j)]
       have : τ j = ⟨t j, h⟩ := Subtype.ext (hτ j)
       rw [this, sub_self])

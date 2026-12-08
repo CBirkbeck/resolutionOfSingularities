@@ -26,7 +26,7 @@ theorem isLocalization_fractionField :
     exact hinj c (nonZeroDivisors.ne_zero hc)
   · obtain ⟨⟨a, s⟩, hz⟩ := IsLocalization.surj (nonZeroDivisors A') z
     have hs : (s : A') ≠ 0 := nonZeroDivisors.ne_zero s.2
-    have hne := Ideal.comap_ne_bot_of_integral_mem (R := A) hs (Ideal.mem_span_singleton_self (s : A'))
+    have hne := Ideal.under_ne_bot_of_integral_mem (R := A) hs (Ideal.mem_span_singleton_self (s : A'))
       (Algebra.IsIntegral.isIntegral (s : A'))
     obtain ⟨c, hc, hc0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
     rw [Ideal.mem_comap, Ideal.mem_span_singleton] at hc

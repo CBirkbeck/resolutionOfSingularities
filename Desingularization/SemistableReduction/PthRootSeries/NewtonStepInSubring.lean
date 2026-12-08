@@ -88,7 +88,7 @@ lemma norm_evalAt_sub_constantCoeff_lt {g : MvPowerSeries (Fin j) Q} (hg : Desin
         norm_zero]
       exact mul_nonneg hc.le (pow_nonneg hρ0 _)
     · have : J.degree ≠ 0 := fun h0 => hJ ((Finsupp.degree_eq_zero_iff _).1 h0)
-      rw [show 1 - J.degree = 0 by omega, pow_zero, mul_one, hg', map_sub, coeff_C, if_neg hJ,
+      rw [show 1 - J.degree = 0 by omega, pow_zero, mul_one, hg', map_sub, coeff_C, ite_eq_right hJ,
         sub_zero]
       exact hg.2 J
   have htail : ‖Desingularization.NonarchimedeanAnalysis.evalTsum z g'‖ < ‖constantCoeff g‖ :=
@@ -102,7 +102,7 @@ lemma evalAt_smul (c : Q) (g : MvPowerSeries (Fin j) Q) (a : Fin j → Q) :
   exact tsum_mul_left
 
 lemma pd_C (m : Fin j) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (C c : MvPowerSeries (Fin j) Q) = 0 := by
-  ext I; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  ext I; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h; have := congrArg (fun J => J m) h; simp at this
 
 end

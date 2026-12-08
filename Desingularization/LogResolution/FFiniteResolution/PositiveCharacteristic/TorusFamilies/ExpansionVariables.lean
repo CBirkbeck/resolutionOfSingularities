@@ -12,7 +12,7 @@ theorem ne_zero_of_isAlgIndepGenerators (i : K →ₐ[k] K') (T : K') (hv : IsAl
 theorem apply_ne_zero_of_isLogCoordinateSystem (i : K →ₐ[k] K') (π : IdealSheaf k K) (y : Subalgebra k K) {σ : Type} [Fintype σ] (x : σ → K)
     (ε : σ → Bool) (τ₀ : PowerSeriesHom k K σ) (hL : IsLogCoordinateSystem π y x ε τ₀) (a : σ) (hε : ε a = true) : i (x a) ≠ 0 := by
   have hmem := hL.mem a
-  rw [if_pos hε] at hmem
+  rw [ite_eq_left hε] at hmem
   obtain ⟨m, hm, m', hm', hxm⟩ := hmem
   intro h
   apply div_ne_zero hm.2.1 hm'.2.1

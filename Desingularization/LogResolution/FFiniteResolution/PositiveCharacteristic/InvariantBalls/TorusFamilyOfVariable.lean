@@ -50,11 +50,11 @@ theorem flat_C_X {A : Type*} [CommRing A] {σ σ' : Type} (j : σ) :
       · rw [h1]; ext x; simp [Finsupp.single_apply]
       · rw [h2]; ext x; simp [Finsupp.single_apply]
   by_cases h2 : (sumExponentEquiv σ σ' d).2 = 0
-  · rw [if_pos h2, coeff_X]
+  · rw [ite_eq_left h2, coeff_X]
     by_cases h1 : (sumExponentEquiv σ σ' d).1 = Finsupp.single j 1
-    · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-    · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-  · rw [if_neg h2, map_zero, if_neg (fun h => h2 (key.1 h).2)]
+    · rw [ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+  · rw [ite_eq_right h2, map_zero, ite_eq_right (fun h => h2 (key.1 h).2)]
 
 noncomputable def torusLaw : Fin 1 → MvPowerSeries (Fin 1 ⊕ Fin 1) K' :=
   fun j => X (Sum.inl j) + X (Sum.inr j) + (if (fun _ => true : Fin 1 → Bool) j then C 1 * X (Sum.inl j) * X (Sum.inr j) else 0)
@@ -97,7 +97,7 @@ theorem exists_mvPolynomial_of_mem_polynomialSubalgebra {σ : Type} (S : Subalge
       · exact hx
       · exact S.zero_mem
     · refine ⟨MvPolynomial.X j, fun d => ?_, MvPolynomial.coe_X _⟩
-      rw [MvPolynomial.coeff_X']; split_ifs
+      rw [MvPolynomial.coeff_X]; split_ifs
       · exact S.one_mem
       · exact S.zero_mem
   exact hle hF
@@ -113,8 +113,8 @@ theorem compRenameFinOne_algHom_apply (f : K) : compRenameFinOne τ' (i f) = C (
 
 theorem compRenameFinOne_apply_variable (b' : Fin s) : compRenameFinOne τ' (v b') = if b' = b then C (v b') * (1 + X 0) else C (v b') := by
   split_ifs with h
-  · exact compRenameFinOne_eq_C_mul_one_add_X τ' (by rw [hv, if_pos h])
-  · exact compRenameFinOne_eq_C_of_eq_C τ' (by rw [hv, if_neg h])
+  · exact compRenameFinOne_eq_C_mul_one_add_X τ' (by rw [hv, ite_eq_left h])
+  · exact compRenameFinOne_eq_C_of_eq_C τ' (by rw [hv, ite_eq_right h])
 
 theorem constantCoeff_compRenameFinOne (hV : IsPureTranscendentalBy i v) (f : K') : constantCoeff (compRenameFinOne τ' f) = f := by
   refine ringHom_apply_eq_of_adjoin_eq_top hV.2 ((MvPowerSeries.constantCoeff (σ := Fin 1) (R := K')).comp (compRenameFinOne τ').toRingHom)
@@ -133,8 +133,8 @@ theorem isUnitMultiple_bot_compRenameFinOne (a : Fin s) : IsUnitMultiple (⊥ : 
     rw [map_add, coeff_one, coeff_X]
     by_cases h0 : d = 0
     · have hne : d ≠ Finsupp.single 0 1 := by rw [h0]; exact (Finsupp.single_ne_zero.2 one_ne_zero).symm
-      rw [if_pos h0, if_neg hne, add_zero]; exact Subalgebra.one_mem _
-    · rw [if_neg h0, zero_add]
+      rw [ite_eq_left h0, ite_eq_right hne, add_zero]; exact Subalgebra.one_mem _
+    · rw [ite_eq_right h0, zero_add]
       split_ifs
       · exact Subalgebra.one_mem _
       · exact Subalgebra.zero_mem _
@@ -164,13 +164,13 @@ theorem compExpansion_compRenameFinOne_eq_subst_torusLaw (hV : IsPureTranscenden
   · change mapCoeffsFlattenAlgHom (compRenameFinOne τ') (compRenameFinOne τ' (v b')) = (substAlgHom hasSubst_groupLaw) (compRenameFinOne τ' (v b'))
     rw [compRenameFinOne_apply_variable hi hv]
     split_ifs with h
-    · rw [map_mul, map_add, map_one, mapCoeffsFlattenAlgHom_X, hφC, compRenameFinOne_apply_variable hi hv, if_pos h, map_mul, map_add, map_one,
+    · rw [map_mul, map_add, map_one, mapCoeffsFlattenAlgHom_X, hφC, compRenameFinOne_apply_variable hi hv, ite_eq_left h, map_mul, map_add, map_one,
         ← flattenSumRingHom_apply, map_mul, map_add, map_one, flattenSumRingHom_apply, flattenSumRingHom_apply, flattenSum_C_C, flat_C_X,
         map_mul, map_add, map_one, hψC, coe_substAlgHom, subst_X hasSubst_groupLaw]
       unfold torusLaw
-      simp only [if_true, map_one, one_mul]
+      simp only [ite_true, map_one, one_mul]
       ring
-    · rw [hφC, compRenameFinOne_apply_variable hi hv, if_neg h, flattenSum_C_C, hψC]
+    · rw [hφC, compRenameFinOne_apply_variable hi hv, ite_eq_right h, flattenSum_C_C, hψC]
 
 theorem compRenameFinOne_mem_polynomialSubalgebra (S₀ : Subalgebra k K) :
     ∀ f ∈ Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v),
@@ -239,9 +239,9 @@ theorem exists_mul_eq_polynomial_compRenameFinOne (hV : IsPureTranscendentalBy i
   · by_cases hb : b' = b
     · refine ⟨MvPolynomial.C (v b') * (1 + MvPolynomial.X 0), 1, by simp, ?_⟩
       rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_mul, MvPolynomial.coe_add, MvPolynomial.coe_one,
-        MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, if_pos hb]
+        MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, ite_eq_left hb]
     · exact ⟨MvPolynomial.C (v b'), 1, by simp, by
-        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, if_neg hb]⟩
+        rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, ite_eq_right hb]⟩
 
 theorem compRenameFinOne_isCarriedBy_adjoin (hV : IsPureTranscendentalBy i v) (hp : 1 < ringExpChar K') (S₀ : Subalgebra k K) (R : Subalgebra k K')
     (hSR : Algebra.adjoin k (i '' (S₀ : Set K) ∪ Set.range v) ≤ R) :
@@ -333,13 +333,13 @@ theorem exists_mul_eq_polynomial_compRenameFinOne_of_ringEquiv {Ω : Type u} [No
   · by_cases hb : b' = b
     · refine ⟨MvPolynomial.C (v b') * (1 + MvPolynomial.X 0), 1, by simp, ?_, ?_⟩
       · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_mul, MvPolynomial.coe_add, MvPolynomial.coe_one,
-          MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, if_pos hb]
+          MvPolynomial.coe_C, MvPolynomial.coe_X, compRenameFinOne_apply_variable hi hv, ite_eq_left hb]
       · rw [map_one, mul_one, map_mul, map_add, map_one, MvPolynomial.eval₂Hom_C, MvPolynomial.eval₂Hom_X',
-          hgv, if_pos hb]
+          hgv, ite_eq_left hb]
         rfl
     · refine ⟨MvPolynomial.C (v b'), 1, by simp, ?_, ?_⟩
-      · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, if_neg hb]
-      · rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, hgv, if_neg hb]
+      · rw [MvPolynomial.coe_one, mul_one, MvPolynomial.coe_C, compRenameFinOne_apply_variable hi hv, ite_eq_right hb]
+      · rw [map_one, mul_one, MvPolynomial.eval₂Hom_C, hgv, ite_eq_right hb]
         rfl
 
 end

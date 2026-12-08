@@ -12,7 +12,7 @@ theorem norm_algebraMap_le_one (hw : ImmediateExtensions.IsTrivialOnBase k Ω (n
   · simp [hc]
   · have h1 := hw c hc
     have h2 : ‖algebraMap k Ω c‖₊ = 1 := h1
-    rw [← coe_nnnorm, h2]
+    rw [← coe_nnNorm, h2]
     simp
 
 theorem norm_aeval_sub_aeval_lt_one (hw : ImmediateExtensions.IsTrivialOnBase k Ω (normValuation Ω)) {m : ℕ} {x x' : Fin m → Ω} (hx : ∀ i, ‖x i‖ ≤ 1)

@@ -55,7 +55,7 @@ lemma prodTaylorVarPow_add_single (d : σ →₀ ℕ) (s : σ) : prodTaylorVarPo
   congr 1
   rw [Finset.prod_eq_single s]
   · simp
-  · intro t _ ht; rw [if_neg (Ne.symm ht), pow_zero]
+  · intro t _ ht; rw [ite_eq_right (Ne.symm ht), pow_zero]
   · simp
 
 lemma coeff_mul_X_inl (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s : σ) :
@@ -63,31 +63,31 @@ lemma coeff_mul_X_inl (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s
       if 1 ≤ J s then coeff (sumExponentEquiv.symm (J - Finsupp.single s 1, I)) Q else 0 := by
   rw [X_def, coeff_mul_monomial, single_inl_eq_sumExponentEquiv_symm, mul_one]
   by_cases h : 1 ≤ J s
-  · rw [if_pos ((sumExponentEquiv_symm_le_iff J I (Finsupp.single s 1) 0).2 ⟨by simpa [Finsupp.single_le_iff] using h,
-      by simp⟩), if_pos h,
+  · rw [ite_eq_left ((sumExponentEquiv_symm_le_iff J I (Finsupp.single s 1) 0).2 ⟨by simpa [Finsupp.single_le_iff] using h,
+      by simp⟩), ite_eq_left h,
       sumExponentEquiv_symm_sub, tsub_zero]
-  · rw [if_neg (fun h' => h (by
+  · rw [ite_eq_right (fun h' => h (by
       have := ((sumExponentEquiv_symm_le_iff J I (Finsupp.single s 1) 0).1 h').1
-      simpa [Finsupp.single_le_iff] using this)), if_neg h]
+      simpa [Finsupp.single_le_iff] using this)), ite_eq_right h]
 
 lemma coeff_mul_X_inr (Q : MvPowerSeries (σ ⊕ σ) R) (J I : σ →₀ ℕ) (s : σ) :
     coeff (sumExponentEquiv.symm (J, I)) (Q * X (Sum.inr s)) =
       if 1 ≤ I s then coeff (sumExponentEquiv.symm (J, I - Finsupp.single s 1)) Q else 0 := by
   rw [X_def, coeff_mul_monomial, single_inr_eq_sumExponentEquiv_symm, mul_one]
   by_cases h : 1 ≤ I s
-  · rw [if_pos ((sumExponentEquiv_symm_le_iff J I 0 (Finsupp.single s 1)).2 ⟨by simp,
-      by simpa [Finsupp.single_le_iff] using h⟩), if_pos h,
+  · rw [ite_eq_left ((sumExponentEquiv_symm_le_iff J I 0 (Finsupp.single s 1)).2 ⟨by simp,
+      by simpa [Finsupp.single_le_iff] using h⟩), ite_eq_left h,
       sumExponentEquiv_symm_sub, tsub_zero]
-  · rw [if_neg (fun h' => h (by
+  · rw [ite_eq_right (fun h' => h (by
       have := ((sumExponentEquiv_symm_le_iff J I 0 (Finsupp.single s 1)).1 h').2
-      simpa [Finsupp.single_le_iff] using this)), if_neg h]
+      simpa [Finsupp.single_le_iff] using this)), ite_eq_right h]
 
 lemma sub_single_one_apply (J : σ →₀ ℕ) (s t : σ) :
     (J - Finsupp.single s 1 : σ →₀ ℕ) t = if t = s then J t - 1 else J t := by
   rw [Finsupp.tsub_apply, Finsupp.single_apply]
   by_cases h : t = s
   · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h, tsub_zero]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h, tsub_zero]
 
 lemma eq_sub_single_add_iff {d J I : σ →₀ ℕ} {s : σ} (h : 1 ≤ J s) :
     d = J - Finsupp.single s 1 + I ↔ d + Finsupp.single s 1 = J + I := by
@@ -114,7 +114,7 @@ theorem coeff_prodTaylorVarPow : ∀ (n : ℕ) (d J I : σ →₀ ℕ), d.degree
         exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩)
       have h2 : (0 : σ →₀ ℕ) ≠ J + I := fun h' => h (by
         have := (add_eq_zero.1 h'.symm); exact this)
-      rw [if_neg h1, if_neg h2]
+      rw [ite_eq_right h1, ite_eq_right h2]
   | n + 1, d, J, I, hd => by
     obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
       by_contra hc; push Not at hc
@@ -128,32 +128,32 @@ theorem coeff_prodTaylorVarPow : ∀ (n : ℕ) (d J I : σ →₀ ℕ), d.degree
     have IH := coeff_prodTaylorVarPow n d'
     rw [hdd, prodTaylorVarPow_add_single, taylorVar, mul_add, map_add, coeff_mul_X_inl, coeff_mul_X_inr]
     by_cases hE : d' + Finsupp.single s 1 = J + I
-    · rw [if_pos hE]
+    · rw [ite_eq_left hE]
       have hs' : 1 ≤ J s + I s := by
         have := congrArg (fun f => f s) hE; simp at this; omega
       rcases Nat.eq_zero_or_pos (J s) with hJ | hJ <;> rcases Nat.eq_zero_or_pos (I s) with hI | hI <;>
         try replace hJ : 1 ≤ J s := hJ
       all_goals try replace hI : 1 ≤ I s := hI
       · omega
-      · rw [if_neg (by omega), if_pos hI, IH _ _ hdeg, if_pos ((eq_add_sub_single_iff hI).2 hE), zero_add,
+      · rw [ite_eq_right (by omega), ite_eq_left hI, IH _ _ hdeg, ite_eq_left ((eq_add_sub_single_iff hI).2 hE), zero_add,
           prodChoose_eq_mul_prod_erase J I s, prodChoose_eq_mul_prod_erase J (I - Finsupp.single s 1) s,
           prod_erase_choose_congr J I J (I - Finsupp.single s 1) s (fun _ _ => rfl)
-            (fun t ht => by rw [sub_single_one_apply, if_neg ht]), sub_single_one_apply, if_pos rfl, hJ]
+            (fun t ht => by rw [sub_single_one_apply, ite_eq_right ht]), sub_single_one_apply, ite_eq_left rfl, hJ]
         simp
-      · rw [if_pos hJ, if_neg (by omega), IH _ _ hdeg, if_pos ((eq_sub_single_add_iff hJ).2 hE), add_zero,
+      · rw [ite_eq_left hJ, ite_eq_right (by omega), IH _ _ hdeg, ite_eq_left ((eq_sub_single_add_iff hJ).2 hE), add_zero,
           prodChoose_eq_mul_prod_erase J I s, prodChoose_eq_mul_prod_erase (J - Finsupp.single s 1) I s,
           prod_erase_choose_congr J I (J - Finsupp.single s 1) I s
-            (fun t ht => by rw [sub_single_one_apply, if_neg ht]) (fun _ _ => rfl), sub_single_one_apply,
-          if_pos rfl, hI]
+            (fun t ht => by rw [sub_single_one_apply, ite_eq_right ht]) (fun _ _ => rfl), sub_single_one_apply,
+          ite_eq_left rfl, hI]
         simp
-      · rw [if_pos hJ, if_pos hI, IH _ _ hdeg, IH _ _ hdeg, if_pos ((eq_sub_single_add_iff hJ).2 hE),
-          if_pos ((eq_add_sub_single_iff hI).2 hE), prodChoose_eq_mul_prod_erase J I s, prodChoose_eq_mul_prod_erase (J - Finsupp.single s 1) I s,
+      · rw [ite_eq_left hJ, ite_eq_left hI, IH _ _ hdeg, IH _ _ hdeg, ite_eq_left ((eq_sub_single_add_iff hJ).2 hE),
+          ite_eq_left ((eq_add_sub_single_iff hI).2 hE), prodChoose_eq_mul_prod_erase J I s, prodChoose_eq_mul_prod_erase (J - Finsupp.single s 1) I s,
           prodChoose_eq_mul_prod_erase J (I - Finsupp.single s 1) s,
           prod_erase_choose_congr J I (J - Finsupp.single s 1) I s
-            (fun t ht => by rw [sub_single_one_apply, if_neg ht]) (fun _ _ => rfl),
+            (fun t ht => by rw [sub_single_one_apply, ite_eq_right ht]) (fun _ _ => rfl),
           prod_erase_choose_congr J I J (I - Finsupp.single s 1) s (fun _ _ => rfl)
-            (fun t ht => by rw [sub_single_one_apply, if_neg ht]),
-          sub_single_one_apply, if_pos rfl, sub_single_one_apply, if_pos rfl, ← add_mul]
+            (fun t ht => by rw [sub_single_one_apply, ite_eq_right ht]),
+          sub_single_one_apply, ite_eq_left rfl, sub_single_one_apply, ite_eq_left rfl, ← add_mul]
         congr 1
         obtain ⟨a, ha⟩ : ∃ a, J s = a + 1 := ⟨J s - 1, by omega⟩
         obtain ⟨b, hb⟩ : ∃ b, I s = b + 1 := ⟨I s - 1, by omega⟩
@@ -161,14 +161,14 @@ theorem coeff_prodTaylorVarPow : ∀ (n : ℕ) (d J I : σ →₀ ℕ), d.degree
         congr 1
         rw [show a + 1 + (b + 1) = (a + b + 1) + 1 by ring, Nat.choose_succ_succ',
           show a + (b + 1) = a + b + 1 by ring, show a + 1 + b = a + b + 1 by ring, add_comm]
-    · rw [if_neg hE]
+    · rw [ite_eq_right hE]
       have h1 : (if 1 ≤ J s then coeff (sumExponentEquiv.symm (J - Finsupp.single s 1, I)) (prodTaylorVarPow (R := R) d') else 0) = 0 := by
         split_ifs with hJ
-        · rw [IH _ _ hdeg, if_neg (fun h => hE ((eq_sub_single_add_iff hJ).1 h))]
+        · rw [IH _ _ hdeg, ite_eq_right (fun h => hE ((eq_sub_single_add_iff hJ).1 h))]
         · rfl
       have h2 : (if 1 ≤ I s then coeff (sumExponentEquiv.symm (J, I - Finsupp.single s 1)) (prodTaylorVarPow (R := R) d') else 0) = 0 := by
         split_ifs with hI
-        · rw [IH _ _ hdeg, if_neg (fun h => hE ((eq_add_sub_single_iff hI).1 h))]
+        · rw [IH _ _ hdeg, ite_eq_right (fun h => hE ((eq_add_sub_single_iff hI).1 h))]
         · rfl
       rw [h1, h2, add_zero]
 
@@ -176,11 +176,11 @@ theorem coeff_taylorExpansion (f : MvPowerSeries σ R) (J I : σ →₀ ℕ) :
     coeff (sumExponentEquiv.symm (J, I)) (taylorExpansion f) = prodChoose J I * coeff (J + I) f := by
   rw [taylorExpansion, substAlgHom_apply, coeff_subst hasSubst_taylorVar, finsum_eq_single _ (J + I)]
   · rw [show ((J + I).prod fun s e => taylorVar s ^ e) = prodTaylorVarPow (R := R) (J + I) from
-      Finsupp.prod_fintype _ _ (fun _ => pow_zero _), coeff_prodTaylorVarPow _ _ J I rfl, if_pos rfl, smul_eq_mul,
+      Finsupp.prod_fintype _ _ (fun _ => pow_zero _), coeff_prodTaylorVarPow _ _ J I rfl, ite_eq_left rfl, smul_eq_mul,
       mul_comm]
   · intro d hd
     rw [show (d.prod fun s e => taylorVar s ^ e) = prodTaylorVarPow (R := R) d from
-      Finsupp.prod_fintype _ _ (fun _ => pow_zero _), coeff_prodTaylorVarPow _ _ J I rfl, if_neg hd, smul_zero]
+      Finsupp.prod_fintype _ _ (fun _ => pow_zero _), coeff_prodTaylorVarPow _ _ J I rfl, ite_eq_right hd, smul_zero]
 
 end
 

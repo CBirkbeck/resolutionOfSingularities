@@ -75,7 +75,7 @@ theorem exists_eq_apply_of_isPresentedFunctionWithResidue (hC : IsChartRing κ R
   obtain ⟨res, hres⟩ := exists_residueMap_eq_mk_iff_norm_sub_lt_one hC
   let ext : (R →+* Ω) → (S →+* Ω) := fun π => if h : IsPoint R π then (existsUnique_isPoint_extension hC π h).exists.choose else S.subtype
   have hext : ∀ π, IsPoint R π → IsPoint S (ext π) ∧ (ext π).comp i = π := fun π h => by
-    simp only [ext, dif_pos h]; exact (existsUnique_isPoint_extension hC π h).exists.choose_spec
+    simp only [ext, dite_eq_left h]; exact (existsUnique_isPoint_extension hC π h).exists.choose_spec
   have hext' : ∀ σ : S →+* Ω, IsPoint S σ → ext (σ.comp i) = σ := fun σ h =>
     (existsUnique_isPoint_extension hC (σ.comp i) fun r => h _).unique (hext _ fun r => h _) ⟨h, rfl⟩
   have hT : ∀ b a, Ideal.Quotient.mk (Desingularization.LogResolution.ThickLocalUniformization.normLtOneIdeal R) a = (res.comp ρ) b →

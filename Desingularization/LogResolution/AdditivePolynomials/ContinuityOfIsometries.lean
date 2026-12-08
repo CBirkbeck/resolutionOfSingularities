@@ -18,7 +18,7 @@ lemma eq_of_continuous_of_eqOn_generators (φ₁ φ₂ : U.OO →+* U.OO) (h1 : 
     y = ∑ i, U.jO (c i) * U.jA ⟨η (g i), U.hL (g i)⟩}
   have hS : S ⊆ {y | φ₁ y = φ₂ y} := by
     rintro _ ⟨s, c, g, rfl⟩
-    simp only [Set.mem_setOf_eq, map_sum, map_mul, hO, hA]
+    simp only [Set.mem_ofPred_eq, map_sum, map_mul, hO, hA]
   have hx : x ∈ closure S := Metric.mem_closure_iff.2 fun ε hε => by
     obtain ⟨s, c, g, hlt⟩ := U.dense x ε hε
     exact ⟨_, ⟨s, c, g, rfl⟩, by rw [dist_eq_norm]; exact hlt⟩

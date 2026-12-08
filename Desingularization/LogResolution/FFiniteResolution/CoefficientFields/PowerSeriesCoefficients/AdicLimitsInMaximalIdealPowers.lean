@@ -103,14 +103,14 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
   rw [hc, hasseDeriv_one] at hc1
   rw [hc, hasseDeriv_zero, LinearMap.id_apply, hfa] at hc0
   have hm1 : m ≤ 1 := by
-    by_contra hm; rw [if_neg hm, mul_zero] at hc1; exact hd hc1
+    by_contra hm; rw [ite_eq_right hm, mul_zero] at hc1; exact hd hc1
   have hLM : g.leadingCoeff * M ≠ 0 := by
     intro h0'; rw [h0', zero_mul] at hc1; exact hd hc1
   have hm0 : m ≠ 0 := by
-    intro hm; rw [hm, if_pos le_rfl, Nat.sub_zero, hP0, mul_one] at hc0; exact hLM hc0.symm
+    intro hm; rw [hm, ite_eq_left le_rfl, Nat.sub_zero, hP0, mul_one] at hc0; exact hLM hc0.symm
   have hm : m = 1 := by omega
   refine ⟨g.leadingCoeff * M, es, ?_, ?_, ?_⟩
-  · rw [hc1, hm, if_pos le_rfl, Nat.sub_self, hP0, mul_one]
+  · rw [hc1, hm, ite_eq_left le_rfl, Nat.sub_self, hP0, mul_one]
   · intro e he
     obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 he
     have hz' := Multiset.mem_filter.1 hz
@@ -119,7 +119,7 @@ theorem exists_hasseDeriv_eval_eq_mul_coeff_prod [IsAlgClosed Ω] (f : Polynomia
     have := hr.eq_zero
     rwa [hgdef, taylor_eval] at this
   · intro k
-    rw [← hc, hcoef, hm, if_pos (by omega), Nat.add_sub_cancel]
+    rw [← hc, hcoef, hm, ite_eq_left (by omega), Nat.add_sub_cancel]
 
 set_option maxHeartbeats 600000 in
 theorem valuation_pow_mul_hasseDeriv_le_derivative [IsAlgClosed Ω] (f : Polynomial Ω) (a t : Ω) (r : ℝ≥0) (hfa : f.eval a = 0)
@@ -284,14 +284,14 @@ theorem valuation_sub_head_le_of_valuationHasSum {a : ℕ → Ω} {s g : Ω} (hs
     (hb : ∀ i, 1 ≤ i → w (a i) ≤ c) : w (s - g) ≤ c := by
   have hg : ValuationHasSum w (fun i => if i = 0 then g else 0) g := by
     intro ε hε; refine ⟨1, fun M hM => ?_⟩
-    rw [Finset.sum_ite_eq' (Finset.range M) 0 (fun _ => g), if_pos (Finset.mem_range.2 (by omega)), sub_self,
+    rw [Finset.sum_ite_eq' (Finset.range M) 0 (fun _ => g), ite_eq_left (Finset.mem_range.2 (by omega)), sub_self,
       map_zero]
     exact hε
   have h2 := ValuationSummation.valuationHasSum_sub w hs hg
   refine ValuationSummation.valuation_le_of_valuationHasSum w h2 fun i => ?_
   rcases Nat.eq_zero_or_pos i with rfl | hi
   · simp [h0]
-  · simp only [if_neg (by omega : i ≠ 0), sub_zero]; exact hb i hi
+  · simp only [ite_eq_right (by omega : i ≠ 0), sub_zero]; exact hb i hi
 
 end MaxIdealPowLimits
 
@@ -717,7 +717,7 @@ theorem powSubDivMemOfAdjoinExchange_of_adicCompletionIsComplete (hC : AdicCompl
       exact ⟨by rw [eU]; ring, by rw [eU, Valuation.map_neg]⟩
     · have e := valuationHasSum_eq_add_of_two_le w (hsig rcn.wc) fun i hi => by rw [H7 i hi, zero_mul]
       rw [H1 _ (mem_adicCompletion_of_mem w _ rcn.wc.2), H6, hlog] at e
-      simp only [if_true, pow_zero, mul_one, pow_one] at e
+      simp only [ite_true, pow_zero, mul_one, pow_one] at e
       have hwc0 : (rcn.wc : Ω) ≠ 0 := by
         intro h0
         have := σnn.hU

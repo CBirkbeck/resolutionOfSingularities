@@ -32,7 +32,7 @@ theorem ringKrullDim_quotient_eq_of_flat {O A : Type u} [CommRing O] [IsLocalRin
     rw [← h1, ← h2, ← hm, Ideal.map_map, Ideal.map_map]
     congr 1
   have : IsLocalHom (algebraMap (O ⧸ I) (A ⧸ I.map (algebraMap O A))) :=
-    ((IsLocalRing.local_hom_TFAE _).out 1 3).2 h3.le
+    ((IsLocalRing.local_hom_tfae _).out 1 3).2 h3.le
   have h := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FlatnessAndRegularity.ringKrullDim_eq_add_closedFiber_of_flat (O ⧸ I) (A ⧸ I.map (algebraMap O A))
   rw [h, h3]
   have hF := Ideal.Quotient.field (maximalIdeal (A ⧸ I.map (algebraMap O A)))

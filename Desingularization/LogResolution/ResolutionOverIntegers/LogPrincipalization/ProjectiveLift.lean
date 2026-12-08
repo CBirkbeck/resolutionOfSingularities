@@ -18,11 +18,11 @@ noncomputable def liftedBoundaryIdeal (π : IdealSheaf Λ K) : IdealSheaf Λ (Po
 theorem liftedBoundaryIdeal_of_le {π : IdealSheaf Λ K} {R : Subalgebra Λ (PolynomialFractionField Λ N)} (h : R ≤ localizationAtKernel s) :
     liftedBoundaryIdeal s π R = {x | x ∈ R ∧ x ∈ localizationAtKernel s ∧ residue s x ∈ π (residueImage s R)} := by
   unfold liftedBoundaryIdeal
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem liftedBoundaryIdeal_of_not_le {π : IdealSheaf Λ K} {R : Subalgebra Λ (PolynomialFractionField Λ N)} (h : ¬ R ≤ localizationAtKernel s) : liftedBoundaryIdeal s π R = (R : Set (PolynomialFractionField Λ N)) := by
   unfold liftedBoundaryIdeal
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem spanIn_eq_of_isUnitIn {L : Type u} [Field L] [Algebra Λ L] {R : Subalgebra Λ L} {S : Set L} (hS : S ⊆ R)
     {g : L} (hg : g ∈ S) (hgU : IsUnitIn R g) : spanIn R S = (R : Set L) := by

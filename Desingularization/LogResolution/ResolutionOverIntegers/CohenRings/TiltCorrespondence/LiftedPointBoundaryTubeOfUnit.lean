@@ -38,7 +38,7 @@ theorem exists_liftedUntiltPoint_mem_boundaryTube_of_isUnitIn (hB : ChartAxioms 
     intro a
     rw [hPw.2 a]
     unfold UntiltPoint.seminorm
-    rw [dif_pos (hA a.2)]
+    rw [dite_eq_left (hA a.2)]
     rfl
   classical
   obtain ⟨t, ht1, htP⟩ := exists_forall_eval_eq_one_mvPolynomial hna (infiniteResidueField_untiltFieldAbsoluteValue V hC P'.dist hN hS) n

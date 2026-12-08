@@ -43,7 +43,7 @@ theorem exists_preservesNormsOn_thirdChart_mem_centerRing (hB : IsLargeHahnField
   obtain ⟨fh, hfh, hfh0⟩ := hBT hh
   have hfh' : (fh : Ω) = h := hfh0
   have hfg2 : (fg : Ω) = g := hfg'
-  have hhn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_eq_nnnorm, hh1]; rfl
+  have hhn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_eq_nnnorm, hh1]; rfl
   let bh : centerSubring X.C₃ := ⟨⟨h, hBK h hh⟩, hBR h hh⟩
   have eth := apply_eq_fourthPointMap_of_isSpecialisationAt hB hc hΩ hk hj hϑ bh fh hfh'
   have hcl := (norm_fourthPointMap_constantsAtRatio_sub_lt_one (Y := Y) hB hc hΩ hj c bh).1

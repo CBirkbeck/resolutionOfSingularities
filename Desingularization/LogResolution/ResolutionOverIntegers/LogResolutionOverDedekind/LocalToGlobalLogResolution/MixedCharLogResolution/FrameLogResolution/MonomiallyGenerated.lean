@@ -109,7 +109,7 @@ theorem idealMul_powAddDivisorIdeal_eq (JJ : IdealSheaf k K) (Ds : Set (Subalgeb
       (Submodule.span R (JJ R) ^ e ⊔ Submodule.span R (Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal Ds R)) : Submodule R K) : Set K) := by
   have hset : {f | ∃ a ∈ JJ R, ∃ b ∈ powAddDivisorIdeal JJ Ds e R, f = a * b} = JJ R * powAddDivisorIdeal JJ Ds e R := by
     ext f
-    simp only [Set.mem_setOf_eq, Set.mem_mul]
+    simp only [Set.mem_ofPred_eq, Set.mem_mul]
     constructor
     · rintro ⟨a, ha, b, hb, rfl⟩
       exact ⟨a, ha, b, hb, rfl⟩

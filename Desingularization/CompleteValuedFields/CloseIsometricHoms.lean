@@ -73,7 +73,7 @@ lemma finite_setOf_close_isometric_homs (hFZ : FiniteSeparableCommonZeros.{u}) (
     have hu : ∀ m, T (G.ψ (G.u m)) = T' (G.ψ (G.u m)) := fun m => by
       have := congrFun hf m
       simp only [f] at this
-      rw [div_left_inj' hSπ] at this
+      rw [div_left_inj₀ hSπ] at this
       exact sub_left_injective this
     refine eq_of_norm_sub_le_of_eq_on_basis G.opb T T' (fun x => (hT x).le) (le_max_of_le_left hd0) (max_lt hd1 hd1')
       (fun x => ?_) hu

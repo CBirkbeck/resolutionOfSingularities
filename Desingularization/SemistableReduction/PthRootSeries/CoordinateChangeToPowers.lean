@@ -34,11 +34,11 @@ lemma coeff_single_one_subst_substXPow {i : σ} {p : ℕ} (hp : 2 ≤ p) (H : Mv
     intro s _
     unfold substXPow
     split_ifs <;> simp [pow_mul]
-  rw [e, prod_X_pow_eq_monomial, coeff_monomial, if_neg, smul_zero]
+  rw [e, prod_X_pow_eq_monomial, coeff_monomial, ite_eq_right, smul_zero]
   intro h
   have := congrArg (fun K : σ →₀ ℕ => K i) h
   simp only [Finsupp.single_eq_same, Finsupp.finsetSum_apply, Finsupp.single_apply] at this
-  rw [Finset.sum_eq_single i (fun b _ hb => if_neg hb) (by simp), if_pos rfl, if_pos rfl] at this
+  rw [Finset.sum_eq_single i (fun b _ hb => ite_eq_right hb) (by simp), ite_eq_left rfl, ite_eq_left rfl] at this
   rcases Nat.eq_zero_or_pos (d i) with h0 | h0
   · rw [h0] at this
     simp at this
@@ -55,11 +55,11 @@ lemma det_linearCoeff_replaceVariable (i : σ) (y : MvPowerSeries σ P) (hy : co
       rw [Matrix.updateRow_self]
       simp [replaceVariable, Matrix.one_apply]
     · rw [Matrix.updateRow_ne hl]
-      simp only [Matrix.of_apply, replaceVariable, if_neg hl, coeff_X, Matrix.one_apply]
+      simp only [Matrix.of_apply, replaceVariable, ite_eq_right hl, coeff_X, Matrix.one_apply]
       by_cases hlm : l = m
       · subst hlm
         simp
-      · rw [if_neg hlm, if_neg]
+      · rw [ite_eq_right hlm, ite_eq_right]
         intro h
         exact hlm ((Finsupp.single_left_inj one_ne_zero).1 h).symm
   rw [hM, Matrix.det_updateRow_sum, Matrix.det_one, smul_eq_mul, mul_one]
@@ -126,7 +126,7 @@ theorem exists_coordChange_pow_eq_subst_X_pow (rt : P → P) (hrt : ∀ x, rt x 
     rw [add_pow_char, mul_pow, ← map_pow, hrt, hcf, subst_add hφs, subst_mul hφs, subst_pow hφs,
       subst_C, subst_X hφs]
     simp [substXPow]
-  · rw [map_add, coeff_single_one_subst_substXPow hp2, add_zero, coeff_C_mul, coeff_X, if_pos rfl, mul_one]
+  · rw [map_add, coeff_single_one_subst_substXPow hp2, add_zero, coeff_C_mul, coeff_X, ite_eq_left rfl, mul_one]
     intro h
     apply hκ
     rw [← hrt κ, h, zero_pow hp0]

@@ -31,7 +31,7 @@ theorem coeff_subst_subst_eq_mul_nonUnit (hSA : CoeffSpanProperties k) (hb : Bir
     · subst hd
       rw [hΦdef, map_sub, coeff_zero_eq_constantCoeff_apply, coeff_zero_C, sub_self]
       exact PolynomialsOnBoxes.zero_mem_nonunits z
-    · rw [hΦdef, map_sub, coeff_C, if_neg hd, sub_zero]
+    · rw [hΦdef, map_sub, coeff_C, ite_eq_right hd, sub_zero]
       exact ⟨hF d, hno d hd⟩
   have hspan : Desingularization.LogRegularModels.spanIn z (Desingularization.LogRegularModels.nonUnits z) = Desingularization.LogRegularModels.nonUnits z := hb.nonU_add hz
   have ha' : HasSubst c' := hasSubst_of_constantCoeff_zero (fun a => (hc' a).2)
@@ -44,7 +44,7 @@ theorem coeff_subst_subst_eq_mul_nonUnit (hSA : CoeffSpanProperties k) (hb : Bir
     rw [hΦdef, subst_sub ha', subst_mul ha', subst_C, subst_C, subst_sub ha₁, subst_mul ha₁, subst_C, subst_C]
   intro d hd
   have hx := h1 d
-  rw [e, map_sub, coeff_C_mul, coeff_C, if_neg hd, sub_zero] at hx
+  rw [e, map_sub, coeff_C_mul, coeff_C, ite_eq_right hd, sub_zero] at hx
   exact ⟨_, hx, by rw [← mul_assoc, mul_inv_cancel₀ hg0, one_mul]⟩
 
 end

@@ -115,8 +115,8 @@ theorem onePlusMulXZpow_mul_neg (T : K) (i : σ) (n : ℤ) : onePlusMulXZpow T i
   by_cases h : 0 ≤ n <;> by_cases h' : 0 ≤ -n
   · have : n = 0 := by omega
     subst this; simp
-  · rw [if_pos h, if_neg h', neg_neg, ← mul_pow, one_add_C_mul_X_mul_invOnePlusMulX, one_pow]
-  · rw [if_neg h, if_pos h', ← mul_pow, mul_comm (invOnePlusMulX T i), one_add_C_mul_X_mul_invOnePlusMulX, one_pow]
+  · rw [ite_eq_left h, ite_eq_right h', neg_neg, ← mul_pow, one_add_C_mul_X_mul_invOnePlusMulX, one_pow]
+  · rw [ite_eq_right h, ite_eq_left h', ← mul_pow, mul_comm (invOnePlusMulX T i), one_add_C_mul_X_mul_invOnePlusMulX, one_pow]
   · omega
 
 theorem map_zpow_of_eq_C_mul_one_add (τ : K →ₐ[k] MvPowerSeries σ K) (T y : K) (i : σ) (hy : y ≠ 0)

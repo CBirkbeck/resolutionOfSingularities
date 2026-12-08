@@ -111,7 +111,7 @@ theorem rowsOrthonormal_map_of_isometry [DecidableEq ι] [IsUltrametricDist P] (
         have e3 : ∑ β ∈ s', c'' β * f β I = ∑ β ∈ s', c' β * f β I :=
           Finset.sum_congr rfl fun β hβ => by simp [c'', Finset.ne_of_mem_erase hβ]
         rw [e3]
-        simp only [c'', if_pos rfl, f', mul_sub, Finset.sum_sub_distrib]
+        simp only [c'', ite_eq_left rfl, f', mul_sub, Finset.sum_sub_distrib]
         have e4 : ∑ β ∈ s', c' β * (f β I₀ / d * f α₀ I) = ∑ β ∈ s', c' β * (f β I₀ / d) * f α₀ I :=
           Finset.sum_congr rfl fun β _ => by ring
         rw [e4, ← Finset.sum_mul]; ring
@@ -266,7 +266,7 @@ lemma polyCoeffsNormLeOne_one : PolyCoeffsNormLeOne (1 : MvPolynomial σ Q) := b
 
 lemma polyCoeffsNormLeOne_X (m : σ) : PolyCoeffsNormLeOne (MvPolynomial.X m : MvPolynomial σ Q) := fun I => by
   classical
-  rw [MvPolynomial.coeff_X']; split_ifs <;> simp
+  rw [MvPolynomial.coeff_X]; split_ifs <;> simp
 
 lemma polyCoeffsNormLeOne_sum {ι : Type*} (s : Finset ι) (G : ι → MvPolynomial σ Q) (h : ∀ i ∈ s, PolyCoeffsNormLeOne (G i)) :
     PolyCoeffsNormLeOne (∑ i ∈ s, G i) := fun I => by

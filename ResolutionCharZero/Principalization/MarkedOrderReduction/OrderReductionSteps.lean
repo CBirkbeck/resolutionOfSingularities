@@ -234,7 +234,7 @@ theorem callStep_eq_appendCall (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
     (hd : (topTriple T s J μ).dim ≤ T.dim) :
     callStep hinv T rc s J μ = appendCall hinv s J μ (callSeq T rc s J μ hd) := by
   unfold callStep callSeq
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
 
 theorem callStep_eq_self_of_not_dim (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → S.Seq)
@@ -243,7 +243,7 @@ theorem callStep_eq_self_of_not_dim (hinv : IsoInvariance.{u}) (T : MarkedTriple
     (hd : ¬ (topTriple T s J μ).dim ≤ T.dim) :
     callStep hinv T rc s J μ = s := by
   unfold callStep
-  rw [dif_neg hd]
+  rw [dite_eq_right hd]
 
 theorem callStep_eq_concat (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → S.Seq)
@@ -261,7 +261,7 @@ theorem callStep_eq_concat (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
       some ((MarkedBlowupData.ofMarkedSeq (callSeq T rc s J μ hd)).toBlowupData.toMarkedData
         (s.proj s.length ≫ T.structMap) (s.ideal s.length) T.mult (s.boundary s.length) hm) := by
     unfold remarkSeq
-    exact dif_pos hm
+    exact dite_eq_left hm
   rw [callStep_eq_appendCall hinv T rc s J μ hd]
   unfold appendCall
   rw [hr]
@@ -288,12 +288,12 @@ theorem phaseOneLoop_zero :
 theorem phaseOneLoop_succ_of_cont (f : ℕ) (h : PhaseOneCont T (phaseOneLoop hinv T rc f)) :
     phaseOneLoop hinv T rc (f + 1) = phaseOneStep hinv T rc (phaseOneLoop hinv T rc f) := by
   rw [phaseOneLoop]
-  exact if_pos h
+  exact ite_eq_left h
 
 theorem phaseOneLoop_succ_of_not_cont (f : ℕ) (h : ¬ PhaseOneCont T (phaseOneLoop hinv T rc f)) :
     phaseOneLoop hinv T rc (f + 1) = phaseOneLoop hinv T rc f := by
   rw [phaseOneLoop]
-  exact if_neg h
+  exact ite_eq_right h
 
 theorem phaseOneLoop_eq_of_not_cont (f : ℕ) (h : ¬ PhaseOneCont T (phaseOneLoop hinv T rc f)) :
     ∀ g, f ≤ g → phaseOneLoop hinv T rc g = phaseOneLoop hinv T rc f := by
@@ -329,14 +329,14 @@ theorem phaseTwoLoop_succ_of_cont (s₀ : MarkedBlowupData T.structMap T.ideal T
     phaseTwoLoop hinv T rc s₀ (f + 1) =
       phaseTwoStep hinv T rc (phaseTwoLoop hinv T rc s₀ f) := by
   rw [phaseTwoLoop]
-  exact if_pos h
+  exact ite_eq_left h
 
 theorem phaseTwoLoop_succ_of_not_cont
     (s₀ : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
     (f : ℕ) (h : ¬ PhaseTwoCont T (phaseTwoLoop hinv T rc s₀ f)) :
     phaseTwoLoop hinv T rc s₀ (f + 1) = phaseTwoLoop hinv T rc s₀ f := by
   rw [phaseTwoLoop]
-  exact if_neg h
+  exact ite_eq_right h
 
 theorem phaseTwoLoop_eq_of_not_cont
     (s₀ : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
@@ -380,7 +380,7 @@ theorem orderRedData_eq :
 theorem orderRedAlg_eq (h : (coSupport T.ideal T.mult).Nonempty) :
     orderRedAlg hinv T rc = (orderRedData hinv T rc).toMarkedSeq := by
   unfold orderRedAlg
-  rw [if_neg h.ne_empty]
+  rw [ite_eq_right h.ne_empty]
 
 end Loops
 

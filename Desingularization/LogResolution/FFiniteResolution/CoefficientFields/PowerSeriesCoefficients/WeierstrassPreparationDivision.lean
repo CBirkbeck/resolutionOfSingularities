@@ -157,9 +157,9 @@ theorem exists_adicExpansion_of_monic {R : Type*} [CommRing R] [IsDomain R] (G :
   by_cases hlt : P.natDegree < G.natDegree
   · refine ⟨0, fun k => if k = 0 then P else 0, fun k => ?_, fun k hk => ?_, by simpa using hP, by simp⟩
     · by_cases hk : k = 0
-      · simp only [if_pos hk]; exact hlt
-      · simp only [if_neg hk, natDegree_zero]; omega
-    · simp only [if_neg (Nat.pos_iff_ne_zero.1 hk)]
+      · simp only [ite_eq_left hk]; exact hlt
+      · simp only [ite_eq_right hk, natDegree_zero]; omega
+    · simp only [ite_eq_right (Nat.pos_iff_ne_zero.1 hk)]
   · push Not at hlt
     have hG1' : G ≠ 1 := by
       intro h; rw [h, natDegree_one] at hG1; omega
@@ -176,12 +176,12 @@ theorem exists_adicExpansion_of_monic {R : Type*} [CommRing R] [IsDomain R] (G :
     obtain ⟨K', Qk, h1, h2, h3, h4⟩ := ih Q.natDegree (by omega) Q rfl hQm
     refine ⟨K' + 1, fun k => if k = 0 then r else Qk (k - 1), fun k => ?_, fun k hk => ?_, ?_, ?_⟩
     · by_cases hk : k = 0
-      · simp only [if_pos hk]; exact hrd
-      · simp only [if_neg hk]; exact h1 _
-    · simp only [if_neg (show k ≠ 0 by omega)]; exact h2 _ (by omega)
+      · simp only [ite_eq_left hk]; exact hrd
+      · simp only [ite_eq_right hk]; exact h1 _
+    · simp only [ite_eq_right (show k ≠ 0 by omega)]; exact h2 _ (by omega)
     · simpa using h3
     · rw [Finset.sum_range_succ', ← hPQ, h4, Finset.mul_sum]
-      simp only [if_pos, pow_zero, mul_one, if_neg (Nat.succ_ne_zero _), Nat.add_sub_cancel]
+      simp only [ite_eq_left, pow_zero, mul_one, ite_eq_right (Nat.succ_ne_zero _), Nat.add_sub_cancel]
       rw [add_comm]
       congr 1
       refine Finset.sum_congr rfl fun k _ => ?_
@@ -406,9 +406,9 @@ theorem valuationHasSum_shift {b : ℕ → Ω} {s : Ω} (hs : ValuationHasSum w 
         ∑ i ∈ Finset.range M', (if n ≤ i then b (i - n) else 0) := by
       refine Finset.sum_congr rfl fun i _ => ?_
       by_cases h : n ≤ i
-      · rw [if_pos (by omega), if_pos h]; congr 1; omega
-      · rw [if_neg (by omega), if_neg h]
-    rw [e, if_neg (by omega), add_zero]
+      · rw [ite_eq_left (by omega), ite_eq_left h]; congr 1; omega
+      · rw [ite_eq_right (by omega), ite_eq_right h]
+    rw [e, ite_eq_right (by omega), add_zero]
     exact hN M' (by omega)
 
 noncomputable def mulPolynomialCoeff (F : ℕ → Ω) (P : Polynomial Ω) (m : ℕ) : Ω :=
@@ -430,14 +430,14 @@ theorem mulPolynomialCoeff_monomial (F : ℕ → Ω) (n : ℕ) (a : Ω) (m : ℕ
     mulPolynomialCoeff F (monomial n a) m = if n ≤ m then a * F (m - n) else 0 := by
   simp only [mulPolynomialCoeff, Polynomial.coeff_monomial_apply]
   by_cases h : n ≤ m
-  · rw [if_pos h, Finset.sum_eq_single n]
-    · rw [if_pos rfl]
-    · intro k _ hk; rw [if_neg (Ne.symm hk), zero_mul]
+  · rw [ite_eq_left h, Finset.sum_eq_single n]
+    · rw [ite_eq_left rfl]
+    · intro k _ hk; rw [ite_eq_right (Ne.symm hk), zero_mul]
     · intro hn; exact absurd (Finset.mem_range.2 (by omega)) hn
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     refine Finset.sum_eq_zero fun k hk => ?_
     rw [Finset.mem_range] at hk
-    rw [if_neg (by omega), zero_mul]
+    rw [ite_eq_right (by omega), zero_mul]
 
 theorem valuationHasSum_mulPolynomialCoeff_mul_pow {F : ℕ → Ω} {s z : Ω} (hs : ValuationHasSum w (fun i => F i * z ^ i) s) (P : Polynomial Ω) :
     ValuationHasSum w (fun m => mulPolynomialCoeff F P m * z ^ m) (s * P.eval z) := by
@@ -451,10 +451,10 @@ theorem valuationHasSum_mulPolynomialCoeff_mul_pow {F : ℕ → Ω} {s z : Ω} (
     refine valuationHasSum_congr w (fun m => ?_) (by rw [show a * z ^ n * s = s * (a * z ^ n) by ring] at h; exact h)
     rw [mulPolynomialCoeff_monomial]
     by_cases hnm : n ≤ m
-    · rw [if_pos hnm, if_pos hnm]
+    · rw [ite_eq_left hnm, ite_eq_left hnm]
       obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hnm
       rw [Nat.add_sub_cancel_left, pow_add]; ring
-    · rw [if_neg hnm, if_neg hnm]; ring
+    · rw [ite_eq_right hnm, ite_eq_right hnm]; ring
 
 theorem valuation_mulPolynomialCoeff_le {F : ℕ → Ω} {P : Polynomial Ω} {a b : ℝ≥0} (hF : ∀ i, w (F i) ≤ a) (hP : ∀ i, w (P.coeff i) ≤ b)
     (m : ℕ) : w (mulPolynomialCoeff F P m) ≤ b * a :=
@@ -481,7 +481,7 @@ theorem mulPolynomialCoeff_indicator_zero (P : Polynomial Ω) (m : ℕ) : mulPol
   · simp
   · intro k hk hkm
     rw [Finset.mem_range] at hk
-    rw [if_neg (by omega), mul_zero]
+    rw [ite_eq_right (by omega), mul_zero]
   · intro h; exact absurd (Finset.self_mem_range_succ m) h
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.WeierstrassPreparation
@@ -498,7 +498,7 @@ variable {Ω : Type u} [Field Ω] (w : Valuation Ω ℝ≥0)
 theorem valuationHasSum_single (m : ℕ) (c : Ω) : ValuationHasSum w (fun n => if n = m then c else 0) c := by
   intro ε hε
   refine ⟨m + 1, fun M hM => ?_⟩
-  rw [Finset.sum_ite_eq', if_pos (Finset.mem_range.2 (by omega)), sub_self, map_zero]; exact hε
+  rw [Finset.sum_ite_eq', ite_eq_left (Finset.mem_range.2 (by omega)), sub_self, map_zero]; exact hε
 
 theorem exists_quotient_remainder_of_monic (hc : ThickLocalUniformization.IsCompleteValuation w) (A : Subring Ω) (hA1 : ∀ a ∈ A, w a ≤ 1)
     (hAcl : ∀ (f : ℕ → Ω) (x : Ω), (∀ n, f n ∈ A) →
@@ -539,8 +539,8 @@ theorem exists_quotient_remainder_of_monic (hc : ThickLocalUniformization.IsComp
     intro m
     simp only [r, finsetSum_coeff, coeff_C_mul_X_pow, Finset.sum_ite_eq, Finset.mem_range]
     by_cases hm : m < D
-    · rw [if_pos hm]
-    · rw [if_neg hm, hrc0 m (by omega)]; rfl
+    · rw [ite_eq_left hm]
+    · rw [ite_eq_right hm, hrc0 m (by omega)]; rfl
   refine ⟨q, r, hqA, fun i => ?_, fun ε hε => ?_, ?_, fun i => ?_, fun m => ?_⟩
   · exact valuation_le_of_valuationHasSum w (hq i) fun n => by
       rw [map_mul]; exact (mul_le_of_le_one_right zero_le (hA1 _ ((Q n).coeff i).2)).trans (heβ n)
@@ -580,7 +580,7 @@ theorem exists_quotient_remainder_of_monic (hc : ThickLocalUniformization.IsComp
       rw [e2, hAΩ]
       by_cases hnm : n = m
       · subst hnm; simp
-      · rw [if_neg hnm, if_neg (Ne.symm hnm)]; simp
+      · rw [ite_eq_right hnm, ite_eq_right (Ne.symm hnm)]; simp
     rw [valuationHasSum_unique w h2 h1, hrco]
     congr 1
     simp only [mulPolynomialCoeff, coeff_map, Subring.coe_subtype]
@@ -715,7 +715,7 @@ theorem degree_sum_monomial_lt {A : Subring Ω} (D : ℕ) (a : ℕ → A) :
   intro m hm
   rw [finsetSum_coeff]
   refine Finset.sum_eq_zero fun k hk => ?_
-  rw [coeff_C_mul_X_pow, if_neg]
+  rw [coeff_C_mul_X_pow, ite_eq_right]
   have := Finset.mem_range.1 hk; omega
 
 theorem monicOfCoeffs_monic {A : Subring Ω} (D : ℕ) (a : ℕ → A) : (monicOfCoeffs D a).Monic := monic_X_pow_add (degree_sum_monomial_lt D a)
@@ -731,8 +731,8 @@ theorem monicOfCoeffs_coeff {A : Subring Ω} (D : ℕ) (a : ℕ → A) (m : ℕ)
   simp only [coeff_C_mul_X_pow]
   rw [Finset.sum_ite_eq]
   by_cases h1 : m < D
-  · rw [if_pos (Finset.mem_range.2 h1), if_pos h1, if_neg (by omega), zero_add]
-  · rw [if_neg (fun h => h1 (Finset.mem_range.1 h)), if_neg h1, add_zero]
+  · rw [ite_eq_left (Finset.mem_range.2 h1), ite_eq_left h1, ite_eq_right (by omega), zero_add]
+  · rw [ite_eq_right (fun h => h1 (Finset.mem_range.1 h)), ite_eq_right h1, add_zero]
 
 theorem eq_zero_of_valuation_lt_of_pos {x : Ω} (h : ∀ ε : ℝ≥0, 0 < ε → w x < ε) : x = 0 := by
   by_contra hx
@@ -756,16 +756,16 @@ theorem exists_monic_weierstrassPreparation (hc : ThickLocalUniformization.IsCom
       · exact A.one_mem
       · exact A.zero_mem
     · show w (if n = 0 then (1 : Ω) else 0) < ε
-      rw [if_neg (by omega), map_zero]; exact hε
+      rw [ite_eq_right (by omega), map_zero]; exact hε
     · show w (f m - mulPolynomialCoeff (fun i => if i = 0 then (1 : Ω) else 0) ((monicOfCoeffs D fun k => ⟨f k, hfA k⟩).map A.subtype) m)
         ≤ δ ^ (0 + 1)
       rw [mulPolynomialCoeff_indicator_zero, coeff_map, monicOfCoeffs_coeff, zero_add, pow_one]
       by_cases h1 : m < D
-      · rw [if_pos h1]; simp
-      · rw [if_neg h1]
+      · rw [ite_eq_left h1]; simp
+      · rw [ite_eq_right h1]
         by_cases h2 : m = D
-        · rw [if_pos h2, h2, hfD]; simp
-        · rw [if_neg h2]; simpa using hfδ m (by omega)
+        · rw [ite_eq_left h2, h2, hfD]; simp
+        · rw [ite_eq_right h2]; simpa using hfδ m (by omega)
   have hstep := fun n (x : (ℕ → Ω) × Polynomial A) (hx : IsPreparationApprox w A f δ D n x) =>
     exists_isPreparationApprox_succ w hc A hA1 hAcl hfA hfs hδ hx
   choose S hS1 hS2 hS3 using hstep
@@ -799,13 +799,13 @@ theorem exists_monic_weierstrassPreparation (hc : ThickLocalUniformization.IsCom
     show w ((((seq n).1.2.coeff i : A) : Ω) - (((monicOfCoeffs D fun k => ⟨c k, hcA k⟩).coeff i : A) : Ω)) ≤ _
     rw [monicOfCoeffs_coeff]
     by_cases h1 : i < D
-    · rw [if_pos h1, Valuation.map_sub_swap]; exact hcl i n
-    · rw [if_neg h1]
+    · rw [ite_eq_left h1, Valuation.map_sub_swap]; exact hcl i n
+    · rw [ite_eq_right h1]
       by_cases h2 : i = D
-      · rw [if_pos h2, h2]
+      · rw [ite_eq_left h2, h2]
         generalize (seq n).1.2 = P at hm hd ⊢
         rw [← hd, hm.coeff_natDegree]; simp
-      · rw [if_neg h2, coeff_eq_zero_of_natDegree_lt (by omega)]; simp
+      · rw [ite_eq_right h2, coeff_eq_zero_of_natDegree_lt (by omega)]; simp
   refine ⟨u, Pl, huA, fun ε hε => ?_, fun i => ?_, monicOfCoeffs_monic _ _, fun m => ?_⟩
   · obtain ⟨n, hn⟩ := hrate ε hε
     obtain ⟨N, hN⟩ := (seq n).2.2.1 ε hε
@@ -879,13 +879,13 @@ theorem tate_weierstrass_preparation : TateWeierstrassPreparation.{u} := by
     (fun k hk => by rw [hwf]; exact hgδ k hk)
   have hu0 : w (u 0) = 1 := by
     have h := huδ 0
-    simp only [if_pos rfl] at h
+    simp only [ite_eq_left rfl] at h
     have e : u 0 = 1 + (u 0 - 1) := by ring
     rw [e]; exact Valuation.map_one_add_of_lt w (h.trans_lt hδ)
   refine ⟨fun i => g D * u i, Pi, fun i => A.mul_mem (hgA D) (huA i), ?_, fun i hi => ?_, ?_, hPim, fun z hz => ?_⟩
   · rw [map_mul, hwD, hu0, one_mul]
   · have h := huδ i
-    rw [if_neg (by omega), sub_zero] at h
+    rw [ite_eq_right (by omega), sub_zero] at h
     rw [map_mul, hwD, one_mul]; exact h.trans_lt hδ
   · rw [tendsto_order]
     refine ⟨fun a ha => absurd ha (not_lt.2 zero_le), fun a ha => Filter.eventually_atTop.2 ?_⟩

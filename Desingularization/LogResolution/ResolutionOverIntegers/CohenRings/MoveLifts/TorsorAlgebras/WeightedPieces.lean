@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro b
     refine hasWeightInLocalization_neg hmul hh' τE.h0 (hasWeightInLocalization_algebraMap hmul hh' τE.h0 fun d => ?_)
     classical
-    rw [coeff_X']; split_ifs
+    rw [coeff_X]; split_ifs
     · exact one_mem_grade_zero hmul hh' τE.h0
     · exact zero_mem _
   have hist : HasWeightInLocalization (weightSubgroup p C C.xs r' 𝒜 wS wL) τE.h 0

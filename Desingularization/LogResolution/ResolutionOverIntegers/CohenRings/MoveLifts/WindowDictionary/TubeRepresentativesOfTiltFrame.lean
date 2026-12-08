@@ -19,9 +19,9 @@ theorem seminorm_eq_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint V 
   unfold UntiltPoint.seminorm
   by_cases hx : x ∈ P.R
   · have hx' : ι x ∈ P'.R := by rw [hR] at hx; exact (Subalgebra.mem_comap _ _ _).1 hx
-    rw [dif_pos hx, dif_pos hx', hη x hx hx', NormDescentAlongLocallyProductMap.untiltFieldNorm_cast h.symm]
+    rw [dite_eq_left hx, dite_eq_left hx', hη x hx hx', NormDescentAlongLocallyProductMap.untiltFieldNorm_cast h.symm]
   · have hx' : ι x ∉ P'.R := fun h' => hx (by rw [hR]; exact (Subalgebra.mem_comap _ _ _).2 h')
-    rw [dif_neg hx, dif_neg hx']
+    rw [dite_eq_right hx, dite_eq_right hx']
 
 end
 
@@ -56,7 +56,7 @@ theorem exists_isChartLift_liesOver_boundaryTube_seminorm_eq (hB : ChartAxioms �
       by_contra hU
       have h0 := (P.ker ⟨b, hbP⟩).2 hU
       have : wP.v (b : K) = 0 := by
-        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dif_pos hbP, h0]
+        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dite_eq_left hbP, h0]
         exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.2.2.1 0).2 rfl
       rw [hP1] at this; exact one_ne_zero this
     exact ⟨hbP, hU.2.1, hU.2.2, hP1, hw1⟩

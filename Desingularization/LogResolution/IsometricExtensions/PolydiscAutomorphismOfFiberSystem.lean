@@ -62,7 +62,7 @@ theorem exists_polydiscAutomorphism_comp_eq_map_of_isFiberSystem (hV : FiberSyst
     intro l
     rw [hτ', constantCoeff_killCompl, hτc]
     simp only [ha']
-    rw [dif_pos (show ((baseEmbedding hj l : Fin n) : ℕ) < j from l.2)]; rfl
+    rw [dite_eq_left (show ((baseEmbedding hj l : Fin n) : ℕ) < j from l.2)]; rfl
   set T : Matrix (Fin n) (Fin n) Q := Matrix.of fun l c => coeff (Finsupp.single c 1) (τ l) with hT
   have hTint : ∀ l c, ‖T l c‖ ≤ 1 := fun l c => (hτ.1 l).1 _
   have hdT : ‖T.det‖ = 1 := by rw [hT, ← constantCoeff_jacobian]; exact hτ.2
@@ -79,7 +79,7 @@ theorem exists_polydiscAutomorphism_comp_eq_map_of_isFiberSystem (hV : FiberSyst
   have hτlt : ∀ m, ‖constantCoeff (τ m)‖ < 1 := fun m => (hτ.1 m).2
   have hca : (fun m => constantCoeff (τ (baseEmbedding hj m))) = a := by
     funext m
-    rw [hτc]; simp only [ha']; rw [dif_pos (show ((baseEmbedding hj m : Fin n) : ℕ) < j from m.2)]; rfl
+    rw [hτc]; simp only [ha']; rw [dite_eq_left (show ((baseEmbedding hj m : Fin n) : ℕ) < j from m.2)]; rfl
   have H : ∀ m (c : Fin n), ∑ l, A m l * T (baseEmbedding hj l) c =
       if h : (c : ℕ) < j then B m ⟨c, h⟩ else 0 := by
     intro m c

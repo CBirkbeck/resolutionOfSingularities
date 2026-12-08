@@ -92,8 +92,8 @@ theorem nonempty_orbitNaturalData (D : NaturalChartAtPoint p F₀ N X' V R)
   have hwX : ∀ y, (∃ i, y = D.G.ι₁ (D.c.C.coord i) ∧ wX y = D.𝒢.wt i) ∨
       (wX y = 0 ∧ ¬ ∃ i, y = D.G.ι₁ (D.c.C.coord i)) := fun y => by
     by_cases h : ∃ i, y = D.G.ι₁ (D.c.C.coord i)
-    · exact Or.inl ⟨h.choose, h.choose_spec, dif_pos h⟩
-    · exact Or.inr ⟨dif_neg h, h⟩
+    · exact Or.inl ⟨h.choose, h.choose_spec, dite_eq_left h⟩
+    · exact Or.inr ⟨dite_eq_right h, h⟩
   have htu : IsUnit (D.c.C.coord iν) := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.isUnit_of_isUnit_mk_definingEquation D.c.C (by
     rw [← D.c.hx, ← hν]; exact ν.isUnit.map _)
   obtain ⟨t', ht'⟩ := htu.exists_right_inv

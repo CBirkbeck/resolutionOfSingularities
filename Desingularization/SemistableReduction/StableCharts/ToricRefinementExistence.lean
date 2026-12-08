@@ -12,7 +12,7 @@ variable {L : IntermediateField k Ω} (A : FormalFlow L) (C : MonomialChart (nor
 
 theorem normValuation_algebraMap_eq_one_of_largeField (hB : LargeField k Ω) : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
   rw [normValuation_apply]
-  exact NNReal.coe_injective (by rw [coe_nnnorm, hB.triv c hc, NNReal.coe_one])
+  exact NNReal.coe_injective (by rw [coe_nnNorm, hB.triv c hc, NNReal.coe_one])
 
 theorem exists_isToricRefinement_scaledCoeffsInChart [Desingularization.PerfectBaseField k] [IsAlgClosed Ω] (hB : LargeField k Ω) (Z : Set Ω) (hSg : (A.Sg : Set Ω) ⊆ C.R)
     (hz0 : (z : Ω) ≠ 0) (hz1 : ‖(z : Ω)‖ < 1) (hzM : C.IsMonomial (z : Ω))

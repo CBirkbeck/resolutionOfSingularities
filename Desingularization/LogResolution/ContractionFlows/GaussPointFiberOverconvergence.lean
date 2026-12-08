@@ -17,7 +17,7 @@ lemma evalTsum_zero_eq_constantCoeff {σ : Type} {P : Type u} [NormedField P] (f
   · intro I hI
     obtain ⟨m, hm⟩ : ∃ m, I m ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       exact hI (Finsupp.ext h)
     have hmono : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun _ => (0 : P)) I = 0 := by
       unfold Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval

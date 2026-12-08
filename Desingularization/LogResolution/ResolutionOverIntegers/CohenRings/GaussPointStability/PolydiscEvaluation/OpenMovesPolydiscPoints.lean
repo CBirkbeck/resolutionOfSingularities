@@ -90,7 +90,7 @@ theorem openMovesArePolydiscPoints_of_formalExpansionMap {k : Type u} [CommRing 
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := F₀.var.2
   obtain ⟨j', τ', hj', hsc, hd⟩ := hB K K' p O V hac hCy F₀.π F₀.X hsep _ S.c P Q S.j S.τ _ true
     S.lift hr1.le (fun _ => hr1) hball
-  rw [if_pos rfl] at hd
+  rw [ite_eq_left rfl] at hd
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V S.c.C S.j j' < 1 := hd.trans hr1
   obtain ⟨ε, ψ, hε, hspan, hdiff⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.ballPointSurjective V S.c.n S.c.S hac S.c.C S.j j' S.τ τ' S.J S.lift.2.1 hj'.2.1 S.isFormalExpansionMap
@@ -107,7 +107,7 @@ theorem openMovesArePolydiscPoints_of_formalExpansionMap {k : Type u} [CommRing 
   have hγ : ∀ i, ∃ g : Oˣ, V.v ((g : O) - 1) < 1 ∧ IsTiltAt Q (X'.v i) (S.vb i * (g : O)) := by
     intro i
     obtain ⟨vb', c, h1P, h1Q, hc1⟩ := htilt i
-    rw [if_pos rfl] at hc1
+    rw [ite_eq_left rfl] at hc1
     obtain ⟨u, hu, hu1⟩ :=
       ClosedOpenMoves.exists_eq_mul_valuation_eq_one_of_valuation_eq V (ClosedOpenMoves.valuationEqOfIsTiltAt k K' p O V hCy P (X'.v i) _ _ (S.tilt i) h1P)
     have hvb : V.v (S.vb i) ≠ 0 := by

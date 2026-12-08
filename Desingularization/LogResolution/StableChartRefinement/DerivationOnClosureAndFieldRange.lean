@@ -33,7 +33,7 @@ theorem gaussVariable_mem_fieldRange_embedding (Y : PushedValuation X) : Y.u ∈
 
 theorem gaussVariable_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := fun h => by
   have := (PushedFamilies.nnnorm_gaussVariable_scaledParams_familyParams Y).1
-  rw [h, nnnorm_zero] at this
+  rw [h, nnNorm_zero] at this
   exact Y.ru_pos.ne this
 
 end Desingularization.LogResolution.PushedBall.DerivationExtension

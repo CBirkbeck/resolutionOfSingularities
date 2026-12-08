@@ -58,7 +58,7 @@ lemma artinSchreierCoord_ne_zero (p : ℕ) [hp : Fact p.Prime] (a : Fin j) {π :
     have := congrArg (fun I => I a) e
     simp only [Finsupp.single_eq_same] at this
     exact hp.out.one_lt.ne' this
-  rw [artinSchreierCoord, map_sub, X_pow_eq, coeff_monomial, if_neg hne.symm, coeff_C_mul, coeff_X, if_pos rfl,
+  rw [artinSchreierCoord, map_sub, X_pow_eq, coeff_monomial, ite_eq_right hne.symm, coeff_C_mul, coeff_X, ite_eq_left rfl,
     map_zero] at h1
   simp only [zero_sub, mul_one, neg_eq_zero] at h1
   exact pow_ne_zero _ hπ h1

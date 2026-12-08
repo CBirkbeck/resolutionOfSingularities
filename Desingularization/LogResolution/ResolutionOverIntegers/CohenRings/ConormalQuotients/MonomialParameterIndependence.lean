@@ -112,7 +112,7 @@ lemma pderiv_monomialX_inr {r N : ℕ} (α : Fin r → ℕ) (y : Fin N) :
     (fun i _ => ?_)
   · rw [Derivation.leibniz, ha, hb, smul_zero, smul_zero, add_zero]
   · exact MvPolynomial.pderiv_one
-  · rw [Derivation.leibniz_pow, MvPolynomial.pderiv_X, Pi.single_apply, if_neg Sum.inl_ne_inr, smul_zero, smul_zero]
+  · rw [Derivation.leibniz_pow, MvPolynomial.pderiv_X, Pi.single_apply, ite_eq_right Sum.inl_ne_inr, smul_zero, smul_zero]
 
 lemma pderiv_monomialParameterFamily {r N m : ℕ} (p : ℕ) (α : Fin r → ℕ) (t : Fin m → Λ) (y₀ : Fin N) (y' : Fin m → Fin N)
     (hinj : Function.Injective (Fin.append ![y₀] y' : Fin (1 + m) → Fin N)) (i j : Fin (1 + m)) :
@@ -126,7 +126,7 @@ lemma pderiv_monomialParameterFamily {r N m : ℕ} (p : ℕ) (α : Fin r → ℕ
   · subst h; simp
   · have : (Sum.inr (Fin.append ![y₀] y' j) : Fin r ⊕ Fin N) ≠ Sum.inr (Fin.append ![y₀] y' i) :=
       fun e => h (hinj (Sum.inr_injective e)).symm
-    rw [if_neg this, if_neg h]; simp
+    rw [ite_eq_right this, ite_eq_right h]; simp
 
 theorem isRegularLocalRing_and_isPartOfRegularSystemOfParameters {m : ℕ} [IsLocalRing Λ] [IsNoetherianRing Λ] (p : Λ) (t : Fin m → Λ)
     (hmax : maximalIdeal Λ = Ideal.span (insert p (Set.range t)))
@@ -282,7 +282,7 @@ theorem independentInCotangentSpace_monomialParameterFamily [IsLocalRing Λ] [Is
       unfold monomialX
       rw [map_prod]
       exact Finset.prod_eq_zero (Finset.mem_univ i) (by
-        rw [map_pow, MvPolynomial.aeval_X, if_pos rfl, zero_pow hα])
+        rw [map_pow, MvPolynomial.aeval_X, ite_eq_left rfl, zero_pow hα])
     refine independentInCotangentSpace_of_isLocalHom (Localization.localRingHom Q Q ev.toRingHom hevQ) _
       (fun j => (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime Q) Q _).2 (hQ j)) ?_
     have hc := independentInCotangentSpace_C_of_mem_prime (r := r) (N := N) (p₀ : Λ) t hmax hdim Q hconst
@@ -292,9 +292,9 @@ theorem independentInCotangentSpace_monomialParameterFamily [IsLocalRing Λ] [Is
     change ev _ = _
     rw [monomialParameterFamily_apply, map_sub, map_mul, hevX, zero_mul, sub_zero, hevC]
   · exact independentInCotangentSpace_of_derivation Q _ hQ (fun i => MvPolynomial.pderiv (Sum.inr (Fin.append ![y₀] y' i)))
-      (fun i j h => by rw [pderiv_monomialParameterFamily p₀ α t y₀ y' hinj, if_neg h]; exact Q.zero_mem)
+      (fun i j h => by rw [pderiv_monomialParameterFamily p₀ α t y₀ y' hinj, ite_eq_right h]; exact Q.zero_mem)
       (fun i => by
-        rw [pderiv_monomialParameterFamily p₀ α t y₀ y' hinj, if_pos rfl]
+        rw [pderiv_monomialParameterFamily p₀ α t y₀ y' hinj, ite_eq_left rfl]
         exact fun h => hX (by simpa using h))
 
 end

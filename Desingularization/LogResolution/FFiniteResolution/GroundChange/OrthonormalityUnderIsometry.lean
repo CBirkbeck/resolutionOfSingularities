@@ -80,7 +80,7 @@ private lemma isRestricted_one : Desingularization.NonarchimedeanAnalysis.IsRest
   refine (Set.finite_singleton (0 : σ →₀ ℕ)).subset fun I hI => ?_
   simp only [Set.mem_ofPred_eq, coeff_one] at hI
   by_contra h
-  rw [if_neg (by simpa using h), norm_zero] at hI
+  rw [ite_eq_right (by simpa using h), norm_zero] at hI
   exact absurd hI (not_le.2 hε)
 
 private lemma isRestricted_mapCoeff (Λ : H →+ E) {K : ℝ} (hK : 0 < K) (hΛ : ∀ y, ‖Λ y‖ ≤ ‖y‖ * K)
@@ -134,7 +134,7 @@ theorem orthonormalXZeroEqOneOfIsometry (p : ℕ) : OrthonormalXZeroEqOneOfIsome
         isRestricted_zero⟩
     have hsum : (∑ i', (if i' = i then (1 : MvPowerSeries (Fin F.m) E) else 0) *
         MvPowerSeries.map (RingHom.id E) (F.relationsAtZero i')) = F.relationsAtZero i := by
-      simp only [ite_mul, one_mul, zero_mul, map_id, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+      simp only [ite_mul, one_mul, zero_mul, map_id, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     simp only [hsum, zero_mul, add_zero] at hle
     have hgb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (∑ r', C (1 : E) * c r') :=
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sum _ _ fun r' _ => Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_mul (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_C _) (hasBoundedCoeffs_of_isRestricted (hc r').2)

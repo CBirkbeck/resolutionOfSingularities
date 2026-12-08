@@ -105,7 +105,7 @@ theorem nonunits_eq_spanIn {R : Subalgebra k K} {πR : Set K} (C : Desingulariza
     rintro f (⟨a, ha, h0, rfl⟩ | ⟨l, rfl⟩)
     · have hnn := (hC a).1 ha
       obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-        by_contra h; push_neg at h; exact h0 (funext h)
+        by_contra h; push Not at h; exact h0 (funext h)
       have hpos : 1 ≤ a i := lt_of_le_of_ne (hnn i) (Ne.symm hi)
       have hsplit : a = Pi.single i 1 + (a - Pi.single i 1) := by abel
       have hnn' : ∀ j, 0 ≤ (a - Pi.single i 1 : Fin C.r → ℤ) j := by
@@ -133,7 +133,7 @@ theorem one_le_of_forall_nsmul_sub_mem {R : Subalgebra k K} {πR : Set K} (C : D
   obtain ⟨n, hn⟩ := h _ ((hC _).2 (single_one_nonneg i))
   have := (hC _).1 hn i
   simp at this
-  by_contra hc; push_neg at hc
+  by_contra hc; push Not at hc
   have : (n : ℤ) * a₀ i ≤ 0 := by
     rcases le_or_gt (a₀ i) 0 with h1 | h1
     · exact mul_nonpos_of_nonneg_of_nonpos (by positivity) h1

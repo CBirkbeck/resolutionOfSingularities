@@ -24,8 +24,8 @@ theorem exists_finset_le_one_eq_div_adjoin (k K : Type*) [Field k] [Field K] [Al
   refine ⟨s.image g, fun a ha => ?_, fun z => ?_⟩
   · obtain ⟨b, -, rfl⟩ := Finset.mem_image.1 ha
     by_cases h : v b ≤ 1
-    · simp only [g, if_pos h]; exact h
-    · simp only [g, if_neg h, map_inv₀]
+    · simp only [g, ite_eq_left h]; exact h
+    · simp only [g, ite_eq_right h, map_inv₀]
       exact inv_le_one_of_one_le₀ (le_of_lt (not_le.1 h))
   · have hsub : (s : Set K) ⊆ IntermediateField.adjoin k ((s.image g : Finset K) : Set K) := by
       intro b hb
@@ -33,8 +33,8 @@ theorem exists_finset_le_one_eq_div_adjoin (k K : Type*) [Field k] [Field K] [Al
       have hgb : g b ∈ IntermediateField.adjoin k ((s.image g : Finset K) : Set K) :=
         IntermediateField.subset_adjoin k _ (Finset.mem_coe.2 (Finset.mem_image_of_mem g hb))
       by_cases h : v b ≤ 1
-      · simpa only [g, if_pos h] using hgb
-      · simp only [g, if_neg h] at hgb
+      · simpa only [g, ite_eq_left h] using hgb
+      · simp only [g, ite_eq_right h] at hgb
         simpa using inv_mem hgb
     have : z ∈ IntermediateField.adjoin k ((s.image g : Finset K) : Set K) := by
       have h1 : IntermediateField.adjoin k (s : Set K) ≤

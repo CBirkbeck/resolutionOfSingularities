@@ -56,7 +56,7 @@ lemma isOpenIn_wallQuotientOpen (hI : CoherentIdealProperties k) (hV : NormalVar
   have := hV.inter o1 o2
   convert this using 1
   ext R
-  simp only [wallQuotientOpen, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [wallQuotientOpen, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_ofPred_eq]
   tauto
 
 end Desingularization.SemistableReduction.BallFamilies.WallQuotient

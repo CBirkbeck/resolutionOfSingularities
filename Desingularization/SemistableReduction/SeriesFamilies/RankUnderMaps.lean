@@ -78,7 +78,7 @@ theorem rankInRenameAddVariables : RankInRenameAddVariables k := by
       · exact hqz _
       · exact z.zero_mem
     have hgu : Desingularization.LogRegularModels.IsUnitIn z ((polynomialOnBox D g).coeff (leftExponents ν₁)) := by
-      rw [coeff_polynomialOnBox, dif_pos hαbox]
+      rw [coeff_polynomialOnBox, dite_eq_left hαbox]
       simp only [hg, hγ, appendExponents_leftExponents_rightExponents]
       exact hν₁U.2
     obtain ⟨d, hd⟩ := hR.2 D (polynomialOnBox D g) hgz ⟨leftExponents ν₁, hgu⟩ (degreeOf_polynomialOnBox_le g)

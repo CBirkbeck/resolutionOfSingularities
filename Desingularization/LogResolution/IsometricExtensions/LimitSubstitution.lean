@@ -38,7 +38,7 @@ lemma coeff_single_one_sum_C_mul_X (v : Fin j → P) (b : Fin j) :
   simp_rw [coeff_C_mul, coeff_X]
   rw [Finset.sum_eq_single b]
   · simp
-  · intro c _ hc; rw [if_neg, mul_zero]
+  · intro c _ hc; rw [ite_eq_right, mul_zero]
     intro h; exact hc (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 

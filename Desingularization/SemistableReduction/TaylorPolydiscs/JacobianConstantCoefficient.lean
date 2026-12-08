@@ -116,7 +116,7 @@ lemma coeff_single_one_rename (f : Desingularization.NonarchimedeanAnalysis.Poly
   · have hb : b = baseEmbedding hj ⟨b, h⟩ := rfl
     have hB : InBaseVariables (j := j) (Finsupp.single b 1) := by
       intro x hx
-      rw [Finsupp.single_apply, if_neg]
+      rw [Finsupp.single_apply, ite_eq_right]
       rintro rfl; omega
     rw [coeff_rename_of_inBaseVariables hj _ hB]
     have hu : baseExponent hj (Finsupp.single b 1) = Finsupp.single ⟨b, h⟩ 1 := by

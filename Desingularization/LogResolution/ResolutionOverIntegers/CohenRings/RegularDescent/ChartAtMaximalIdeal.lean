@@ -66,7 +66,7 @@ theorem exists_chart_localization_at_isMaximal_le (hb : ChartAxioms Λ) (hg : Gr
   set I0 : Ideal A1 := Ideal.span {a : A1 | (a : K) ∈ S0} with hI0
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing (R := A1) I0
   have hbad : ∀ P ∈ I0.minimalPrimes, ¬ P ≤ q → ∃ f ∈ P, f ∉ q := fun P _ hP => by
-    by_contra h; push_neg at h; exact hP h
+    by_contra h; push Not at h; exact hP h
   choose! fP hfPP hfPq using hbad
   set Bad := hfin.toFinset.filter (fun P => ¬ P ≤ q) with hBad
   set F0 : A1 := ⟨fs, hfsA⟩ * ⟨fT, hfTA⟩ * ∏ P ∈ Bad, fP P with hF0

@@ -67,7 +67,7 @@ theorem of_towerExtensionInverse (hTowerExtensionInverse : TowerExtensionInverse
     have h0 := Y.gauss.1 (Fin.castAdd (X.e + X.e) 0)
     simp only [Fin.append_left] at h0
     have h0' : ‖Y.u‖₊ = Y.ru := h0
-    rw [← coe_nnnorm, ← coe_nnnorm Y.u, h1, h0']
+    rw [← coe_nnNorm, ← coe_nnNorm Y.u, h1, h0']
   have hom : Z.b j₀ / Y.u ∈ C'.R := by
     have := (Desingularization.SemistableReduction.OneParameterFlows.UnitBallValuation.div_mem_and_eq_one_of_isMonomial C' (hmono j₀.succ) (hmono 0) (by
       rw [Desingularization.SemistableReduction.OneParameterFlows.UnitBallValuation.normValuation_apply_eq_nnnorm, Desingularization.SemistableReduction.OneParameterFlows.UnitBallValuation.normValuation_apply_eq_nnnorm]; exact NNReal.eq (by simpa using hbu))).1

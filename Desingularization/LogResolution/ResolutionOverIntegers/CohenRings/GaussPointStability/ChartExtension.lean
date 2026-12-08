@@ -111,7 +111,7 @@ theorem pointChartExtension (k : Type u) [CommRing k] : PointExtendsToCompletedC
   have hf₀ : ∀ x : c.A, f₀ x = P.η ⟨algebraMap K K' (x : K), (hA x x.2).1⟩ := fun x => rfl
   have hnC : ∀ x : c.A, P.seminorm (algebraMap K K' (x : K)) = (untiltFieldNorm V P.ξ (f₀ x) : ℝ) := by
     intro x
-    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dif_pos (hA x x.2).1, hf₀]
+    rw [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm, dite_eq_left (hA x x.2).1, hf₀]
   have hrange : ∀ x, f₀ x ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro x
     have h1 := (hA x x.2).2

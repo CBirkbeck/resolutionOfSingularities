@@ -98,7 +98,7 @@ lemma apply_eq_sum_derivation_smul {n : ℕ} {s : Fin n → L} (hs : IsSeparatin
   · exact sub_eq_zero.1 H
   · intro l
     simp only [hd, ite_smul, one_smul, zero_smul]
-    rw [Finset.sum_ite_eq Finset.univ l (fun x => δ (s x)), if_pos (Finset.mem_univ _), sub_self]
+    rw [Finset.sum_ite_eq Finset.univ l (fun x => δ (s x)), ite_eq_left (Finset.mem_univ _), sub_self]
 
 end IsLeibnizMap
 end
@@ -171,7 +171,7 @@ lemma exists_injective_det_submatrix_ne_zero {j n : ℕ} {F : Type u} [Field F] 
       have : ∀ l, ∑ i, W i l * v l * A m i = (A * W) m l * v l := by
         intro l; rw [Matrix.mul_apply, Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring
       simp_rw [this, h, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
-        if_true]
+        ite_true]
     rw [hv]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
   obtain ⟨κ, a, ha, hsp', hli⟩ := exists_linearIndependent'.{0} F cols
@@ -187,7 +187,7 @@ lemma exists_injective_det_submatrix_ne_zero {j n : ℕ} {F : Type u} [Field F] 
     have : (A.submatrix id (a ∘ eq.symm)).col = (cols ∘ a) ∘ eq.symm := by
       funext c m; rfl
     rw [this]; exact hli.comp _ eq.symm.injective
-  have hu := Matrix.linearIndependent_cols_iff_isUnit.1 hli2
+  have hu := Matrix.linearIndependent_col_iff_isUnit.1 hli2
   exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
 
 theorem eq_zero_of_det_ne_zero {L N ι : Type*} [Field L] [AddCommGroup N] [Module L N] [Fintype ι] [DecidableEq ι]

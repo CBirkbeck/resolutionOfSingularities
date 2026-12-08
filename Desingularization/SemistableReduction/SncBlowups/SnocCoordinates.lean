@@ -63,13 +63,13 @@ theorem isCoordinateTorus_snocCoords_castSucc {j : ℕ} {K₀ : IntermediateFiel
     · have := hv 0
       simp only [Matrix.cons_val_zero] at this
       have hne : Fin.last j ≠ Fin.castSucc l := (Fin.castSucc_lt_last l).ne'
-      simp only [snocCoords_last, if_neg hne]
+      simp only [snocCoords_last, ite_eq_right hne]
       exact this
     · simp only [snocCoords_castSucc]
       rw [apply_eq_map_of_extendsFixing hE, h1 a]
       by_cases hal : a = l
       · subst hal; simp
-      · rw [if_neg hal, if_neg (fun h => hal (Fin.castSucc_injective _ h)), map_C]; rfl
+      · rw [ite_eq_right hal, ite_eq_right (fun h => hal (Fin.castSucc_injective _ h)), map_C]; rfl
 
 end
 end Desingularization.SemistableReduction.SingularLocusIdeals.ExistsChartAtPushedValuation

@@ -45,9 +45,9 @@ theorem exists_isBoundaryCoordinateDatum_of_isLabelledSncCoordinates {k KH : Typ
   have hy_of : ∀ k i, τ k = some i → y i = e k := by
     intro k i hk
     have hi : ∃ k, τ k = some i := ⟨k, hk⟩
-    simp only [y, dif_pos hi]
+    simp only [y, dite_eq_left hi]
     rw [huniq _ _ _ hi.choose_spec hk]
-  have hy_none : ∀ i, (¬ ∃ k, τ k = some i) → y i = 1 := fun i hi => by simp only [y, dif_neg hi]
+  have hy_none : ∀ i, (¬ ∃ k, τ k = some i) → y i = 1 := fun i hi => by simp only [y, dite_eq_right hi]
   have hσ : ∀ j, y (σ j) = e (eD.symm j).1 := fun j => hy_of _ _ (hidx (eD.symm j))
   have hprodZ : ∏ l, x l = ∏ k ∈ Finset.univ.filter (fun k => τ k = none), e k := by
     rw [Finset.prod_subtype (p := fun k => τ k = none) (Finset.univ.filter (fun k => τ k = none))

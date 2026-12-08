@@ -31,7 +31,7 @@ theorem exists_liesOver_of_corresponds {p : ℕ} [Fact p.Prime] {O : Type u} [Co
   let x : D.Rb := ⟨algebraMap kb Kb c, D.Rb.algebraMap_mem c⟩
   obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ιb x)
   unfold TiltPoint.seminorm
-  rw [dif_pos (hmem x)]
+  rw [dite_eq_left (hmem x)]
   have e := hη x s hs
   simp only [x] at e
   rw [e, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]

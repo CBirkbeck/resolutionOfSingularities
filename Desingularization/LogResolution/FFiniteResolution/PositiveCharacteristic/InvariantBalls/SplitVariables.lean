@@ -87,8 +87,8 @@ theorem splitVarsRingHom_monomial_one (m : ι'' →₀ ℕ) :
   | zero => rw [leftExponent_zero, rightExponent_zero]; simp
   | add f g hf hg =>
     have h1 : (MvPolynomial.monomial (f + g) (1 : K)) = MvPolynomial.monomial f 1 * MvPolynomial.monomial g 1 := by
-      rw [MvPolynomial.monomial_mul, one_mul]
-    rw [h1, map_mul, hf, hg, MvPolynomial.monomial_mul, MvPolynomial.monomial_mul, one_mul, leftExponent_add, rightExponent_add]
+      rw [MvPolynomial.monomial_mul_monomial, one_mul]
+    rw [h1, map_mul, hf, hg, MvPolynomial.monomial_mul_monomial, MvPolynomial.monomial_mul_monomial, one_mul, leftExponent_add, rightExponent_add]
   | single b n =>
     rw [← MvPolynomial.X_pow_eq_monomial, map_pow]
     obtain ⟨s, rfl⟩ := e.surjective b
@@ -117,11 +117,11 @@ theorem coeff_coeff_splitVarsRingHom (P : MvPolynomial ι'' K) (d : ι →₀ �
       ⟨by rintro rfl; exact ⟨leftExponent_joinExponents e d d', rightExponent_joinExponents e d d'⟩, by rintro ⟨rfl, rfl⟩; exact (joinExponents_leftExponent_rightExponent e m).symm⟩
     rw [splitVarsRingHom_monomial, MvPolynomial.coeff_monomial, MvPolynomial.coeff_monomial]
     by_cases h2 : rightExponent e m = d'
-    · rw [if_pos h2, MvPolynomial.coeff_monomial]
+    · rw [ite_eq_left h2, MvPolynomial.coeff_monomial]
       by_cases h1 : leftExponent e m = d
-      · rw [if_pos h1, if_pos (key.2 ⟨h1, h2⟩)]
-      · rw [if_neg h1, if_neg (fun h => h1 (key.1 h).1)]
-    · rw [if_neg h2, MvPolynomial.coeff_zero_apply, if_neg (fun h => h2 (key.1 h).2)]
+      · rw [ite_eq_left h1, ite_eq_left (key.2 ⟨h1, h2⟩)]
+      · rw [ite_eq_right h1, ite_eq_right (fun h => h1 (key.1 h).1)]
+    · rw [ite_eq_right h2, MvPolynomial.coeff_zero_apply, ite_eq_right (fun h => h2 (key.1 h).2)]
   | add p q hp hq => rw [map_add, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_add_apply, hp, hq, MvPolynomial.coeff_add_apply]
 
 theorem splitVarsRingHom_injective : Function.Injective (splitVarsRingHom e K) := by

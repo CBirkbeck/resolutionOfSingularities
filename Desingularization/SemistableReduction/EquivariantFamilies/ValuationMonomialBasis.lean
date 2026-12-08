@@ -59,7 +59,7 @@ theorem eq_prod_adjustedMonomial_mul_prod_unitMonomial (i : Fin r₀) :
 
 theorem norm_unitMonomial (l) : ‖D.unitMonomial l‖ = 1 := by
   have h := congrArg (fun z : ℝ≥0 => (z : ℝ)) (D.heq1 l)
-  simp only [normValuation_apply, coe_nnnorm, NNReal.coe_one] at h
+  simp only [normValuation_apply, coe_nnNorm, NNReal.coe_one] at h
   exact h
 
 theorem norm_prod_unitMonomial : ‖∏ l, D.unitMonomial l‖ = 1 := by
@@ -73,7 +73,7 @@ theorem norm_adjustedMonomial_lt_one (j) : ‖D.adjustedMonomial j‖ < 1 := by
   rw [D.norm_adjustedMonomial hu]
   have h := D.hlt j
   rw [normValuation_apply, ← NNReal.coe_lt_coe] at h
-  simp only [coe_nnnorm, NNReal.coe_one] at h
+  simp only [coe_nnNorm, NNReal.coe_one] at h
   exact h
 
 theorem one_le_sum_monomialExponent_of_norm_lt_one (hx : ∀ i, ‖x i‖ < 1) (i : Fin r₀) : 1 ≤ ∑ j, D.monomialExponent i j := by
@@ -133,7 +133,7 @@ theorem multiplicativelyIndependentValues_adjustedMonomial : Desingularization.M
   have e : ∀ j, normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (D.adjustedMonomial j) = normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ) (laurentMonomial (Sum.elim x T) (D.b (Sum.inl j))) :=
     fun j => by
       ext
-      simp only [normValuation_apply, coe_nnnorm]
+      simp only [normValuation_apply, coe_nnNorm]
       exact D.norm_adjustedMonomial hu j
   simpa only [e] using ha
 

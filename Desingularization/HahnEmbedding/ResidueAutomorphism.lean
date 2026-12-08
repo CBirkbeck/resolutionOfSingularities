@@ -176,7 +176,7 @@ theorem exists_grTrivialAut_coeff_mem_closure_finite [IsAlgClosed κ] {n : ℕ} 
       obtain ⟨γ, h1, h2⟩ := exists_grTrivialAut_map_eq_of_coeff_not_mem_closure k h
       let b' : RealHahnSeries κ := RealHahnSeries.mk (fun δ => if δ ≤ γ then (ρ₀ (P a)).coeff δ else 0)
         ((ρ₀ (P a)).isWF_support_coeff.mono fun δ hδ e => hδ (by simp [e]))
-      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => if_pos hδ
+      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => ite_eq_left hδ
       have hsub : (algebraicMatroid k κ).closure S ⊆ (algebraicMatroid k κ).closure (insert ((ρ₀ (P a)).coeff γ) S) :=
         (algebraicMatroid k κ).closure_subset_closure (subset_insert _ _)
       refine ⟨ρ * ρ₀, mul_mem hρ hρ₀, insert ((ρ₀ (P a)).coeff γ) S, hS.insert _,

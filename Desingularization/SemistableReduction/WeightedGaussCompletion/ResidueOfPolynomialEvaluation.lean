@@ -69,8 +69,8 @@ theorem mapCoeffs_coeff {σ R S : Type*} [CommSemiring R] [CommSemiring S] (f : 
   rw [MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
   by_cases hd : d ∈ p.support
-  · rw [Finset.sum_eq_single d (fun b _ hb => if_neg hb) (fun h => absurd hd h), if_pos rfl]
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (fun (h : b = d) => hd (h ▸ hb))),
+  · rw [Finset.sum_eq_single d (fun b _ hb => ite_eq_right hb) (fun h => absurd hd h), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (fun (h : b = d) => hd (h ▸ hb))),
       MvPolynomial.notMem_support_iff.1 hd, hf0]
 
 theorem algebraicIndependent_residue_of_norm_coeff_le {K : Type u} [NormedField K] [IsUltrametricDist K] (K' : Subfield K) {m i : ℕ}
@@ -94,7 +94,7 @@ theorem algebraicIndependent_residue_of_norm_coeff_le {K : Type u} [NormedField 
     refine residue_eval₂_eq_aeval_residue K' (Y l) _ x hx (hY l) fun d => ?_
     rw [mapCoeffs_coeff f hf0]
     simp only [f]
-    rw [dif_pos (hY l d)]
+    rw [dite_eq_left (hY l d)]
   refine ⟨?_, fun l => ?_⟩
   · rw [algebraicIndependent_iff]
     intro Gb hGb

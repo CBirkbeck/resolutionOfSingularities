@@ -72,7 +72,7 @@ theorem hasLogResolutionInvertibleOfLocal_of_existsBlowup (hK : ExistsBlowupRemo
       (StrictNormalCrossingsReduction.isOpenStrictNormalCrossingsLocusOfQuasiExcellent X X'' π'' hQE (preimageCloseds π'' B)).isClosed_compl
     have hcl : IsClosed (π''.base '' nonStrictNormalCrossingsLocus π'' B) := π''.isClosedMap _ hTcl
     refine hmin ⟨_, hcl⟩ ⟨hsub.trans hZPhi, K, X'', π'', hKs, hb, hE'', subset_rfl, hInv''⟩ ?_
-    exact SetLike.lt_iff_le_and_exists.mpr ⟨fun t ht => hsub ht, x, hxZ, hx⟩
+    exact IsConcreteLE.lt_iff_le_and_exists.mpr ⟨fun t ht => hsub ht, x, hxZ, hx⟩
   · have hZe : (Z : Set X) = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
     have hsnc : ∀ y : X', AdmissibleModification.IsStrictNormalCrossingsDivisorAt (Scheme.IdealSheafData.vanishingIdeal (preimageCloseds π B)) y := by
       intro y

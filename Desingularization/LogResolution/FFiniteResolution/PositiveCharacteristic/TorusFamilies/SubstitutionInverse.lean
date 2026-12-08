@@ -51,7 +51,7 @@ theorem exists_leftInverse_subst_of_det_inv_mem {σ σ' : Type*} [Fintype σ] [D
     · split_ifs <;> simp [coeff_X]
     · intro l _ hlm
       split_ifs
-      · rw [coeff_X, if_neg]; intro h; exact hlm (Finsupp.single_left_injective one_ne_zero h).symm
+      · rw [coeff_X, ite_eq_right]; intro h; exact hlm (Finsupp.single_left_injective one_ne_zero h).symm
       · simp
     · simp
   have hρs : HasSubst ρ := hasSubst_of_constantCoeff_zero hρ0

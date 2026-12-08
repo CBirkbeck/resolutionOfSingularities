@@ -147,7 +147,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine Finset.prod_congr rfl fun l _ => ?_
   rw [map_pow, map_pow, map_pow]
   by_cases hl : l ∈ C'.xs
-  · rw [hJ'.2 l, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, if_pos hl, ← mul_pow]
+  · rw [hJ'.2 l, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor, ite_eq_left hl, ← mul_pow]
     congr 1
     ring
   · rw [ha l hl, pow_zero, pow_zero, pow_zero, mul_one]

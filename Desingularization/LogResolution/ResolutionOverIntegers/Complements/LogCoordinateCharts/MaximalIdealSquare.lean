@@ -23,6 +23,6 @@ theorem mul_nonUnitsIn_eq_image_maximalIdeal_mul (R : Subalgebra Λ K) [IsLocalR
 
 theorem mem_spanIn_mul_nonUnitsIn_iff_mem_maximalIdeal_sq (R : Subalgebra Λ K) [IsLocalRing R] (x : R) :
     (x : K) ∈ spanIn R {z : K | ∃ x ∈ nonUnitsIn R, ∃ y ∈ nonUnitsIn R, z = x * y} ↔ x ∈ IsLocalRing.maximalIdeal R ^ 2 := by
-  rw [mul_nonUnitsIn_eq_image_maximalIdeal_mul, coe_mem_spanIn_image_iff, ← Ideal.span_mul_span', Ideal.span_eq, pow_two]
+  rw [mul_nonUnitsIn_eq_image_maximalIdeal_mul, coe_mem_spanIn_image_iff, ← Ideal.span_mul_span, Ideal.span_eq, pow_two]
 
 end Desingularization.LogResolution.ExistenceOfResolution.NormalizedBlowupCharts.DivisorConstruction.MaximalIdealSquare

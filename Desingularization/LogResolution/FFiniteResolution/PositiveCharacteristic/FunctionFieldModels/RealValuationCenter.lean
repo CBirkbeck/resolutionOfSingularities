@@ -132,7 +132,7 @@ theorem mem_or_inv_mem_valuationSubalgebra {w : SeminormPoint k K} (hw : w.R = �
   have := toFun_mul_toFun_inv_of_support_eq_top hw hx
   change w.v x ≤ 1 ∨ w.v x⁻¹ ≤ 1
   by_contra h
-  push_neg at h
+  push Not at h
   nlinarith [h.1, h.2]
 
 theorem dominates_valuationSubalgebra {w : SeminormPoint k K} (hw : w.R = ⊤) {R : Subalgebra k K} (h : w.HasCenterOn R) : Dominates (valuationSubalgebra w hw) R := by

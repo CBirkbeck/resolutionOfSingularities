@@ -111,7 +111,7 @@ noncomputable def extensionMap (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) : 
 
 theorem extensionMap_eq_extensionValue (π : MvPolynomial (Fin e) (𝒜.R j) →+* F) (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) π) (f : 𝒜.R i) :
     extensionMap D hL π f = extensionValue D π f := by
-  simp only [extensionMap, dif_pos hπ]; rfl
+  simp only [extensionMap, dite_eq_left hπ]; rfl
 
 noncomputable def extensionResidue (f : 𝒜.R i) : 𝒜.R j :=
   evalResidues 𝒜 D.s D.r (numDen D f).1 * ⟨((evalResidues 𝒜 D.s D.r (numDen D f).2 : 𝒜.R j) : K)⁻¹,

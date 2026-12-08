@@ -122,7 +122,7 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
   obtain ⟨u, hu⟩ := hφ (cu : S)
   have hunit : IsUnit u := isUnit_of_isUnit_map_of_ker_eq_span φ hφ (hf _) hker (by rw [hu]; exact cu.isUnit)
   let γ' : Fin r → ℕ := fun l => if h : l = i then 0 else γ (σ.symm ⟨l, h⟩)
-  refine ⟨γ', u, hunit, dif_pos rfl, ?_⟩
+  refine ⟨γ', u, hunit, dite_eq_left rfl, ?_⟩
   rw [map_mul, hu, map_prod, hg]
   congr 1
   simp_rw [map_pow]
@@ -131,7 +131,7 @@ theorem exists_unit_mul_monomial_map_eq [IsNoetherianRing B] {r c : ℕ} (f : Fi
   apply Finset.prod_congr rfl
   intro k _
   have hk : (σ k).1 ≠ i := (σ k).2
-  simp only [γ', xs, dif_neg hk]
+  simp only [γ', xs, dite_eq_right hk]
   simp
 
 end

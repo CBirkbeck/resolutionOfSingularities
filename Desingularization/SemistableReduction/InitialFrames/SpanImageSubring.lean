@@ -15,7 +15,7 @@ lemma norm_ofPolynomial_sum_C_mul_X_le (c : Fin M → F) {ρ : ℝ} (hρ : 0 ≤
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hρ fun I => ?_
   rw [MvPolynomial.coeff_coe, MvPolynomial.coeff_sum]
   refine IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hρ fun a _ => ?_
-  rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X]
   split_ifs
   · rw [mul_one]; exact hc a
   · rw [mul_zero, norm_zero]; exact hρ

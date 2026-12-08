@@ -34,7 +34,7 @@ lemma eq_sum_X_mul_divXOfLeadingVar (f : MvPowerSeries (Fin n) R) (hf : constant
   · subst hJ
     rw [coeff_zero_eq_constantCoeff_apply, hf]
     refine (Finset.sum_eq_zero fun m _ => ?_).symm
-    rw [if_neg]
+    rw [ite_eq_right]
     rw [Finsupp.single_le_iff]
     simp
   · have hne : J.support.Nonempty := Finsupp.support_nonempty_iff.mpr hJ
@@ -44,25 +44,25 @@ lemma eq_sum_X_mul_divXOfLeadingVar (f : MvPowerSeries (Fin n) R) (hf : constant
     rw [Finset.sum_eq_single m0]
     · have hle : Finsupp.single m0 1 ≤ J := by
         rw [Finsupp.single_le_iff]; omega
-      rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+      rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
       intro l hl
-      rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_gt hl), Nat.sub_zero]
+      rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_gt hl), Nat.sub_zero]
       by_contra hc
       have := Finset.min'_le J.support l (Finsupp.mem_support_iff.mpr hc)
       rw [← hm0] at this
       exact absurd hl (not_lt.mpr this)
     · intro m _ hm
       by_cases hle : Finsupp.single m 1 ≤ J
-      · rw [if_pos hle, if_neg]
+      · rw [ite_eq_left hle, ite_eq_right]
         intro hall
         have hmJ : m ∈ J.support := by
           rw [Finsupp.mem_support_iff]; rw [Finsupp.single_le_iff] at hle; omega
         have h1 : m0 ≤ m := Finset.min'_le _ _ hmJ
         have h2 : m0 < m := lt_of_le_of_ne h1 (Ne.symm hm)
         have := hall m0 h2
-        rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_gt h2), Nat.sub_zero] at this
+        rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_gt h2), Nat.sub_zero] at this
         exact hm0J this
-      · rw [if_neg hle]
+      · rw [ite_eq_right hle]
     · intro h; exact absurd (Finset.mem_univ m0) h
 
 lemma eq_sum_X_mul_X_mul_divXOfLeadingVar (H : MvPowerSeries (Fin n) R) (h0 : constantCoeff H = 0)
@@ -71,7 +71,7 @@ lemma eq_sum_X_mul_X_mul_divXOfLeadingVar (H : MvPowerSeries (Fin n) R) (h0 : co
   conv_lhs => rw [eq_sum_X_mul_divXOfLeadingVar H h0]
   refine Finset.sum_congr rfl fun m _ => ?_
   have hq : constantCoeff (divXOfLeadingVar H m) = 0 := by
-    rw [← coeff_zero_eq_constantCoeff_apply, coeff_divXOfLeadingVar, if_pos (by simp), zero_add, h1]
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_divXOfLeadingVar, ite_eq_left (by simp), zero_add, h1]
   conv_lhs => rw [eq_sum_X_mul_divXOfLeadingVar (divXOfLeadingVar H m) hq]
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun k _ => by ring
@@ -90,7 +90,7 @@ lemma mul_derivation_prod_pow_eq (D : Derivation ℤ S S) (t : Fin n → S) (a :
     rw [Derivation.leibniz_pow, hD]
     by_cases hlm : l = m
     · subst hlm
-      rw [if_pos rfl, if_pos rfl]
+      rw [ite_eq_left rfl, ite_eq_left rfl]
       rcases hν with h | h
       · simp [h]
       · rw [h]
@@ -98,7 +98,7 @@ lemma mul_derivation_prod_pow_eq (D : Derivation ℤ S S) (t : Fin n → S) (a :
         · simp [h0]
         · obtain ⟨k, hk⟩ : ∃ k, a l = k + 1 := ⟨a l - 1, by omega⟩
           rw [hk]; simp [smul_eq_mul, pow_succ]; ring
-    · rw [if_neg hlm, if_neg hlm]; simp
+    · rw [ite_eq_right hlm, ite_eq_right hlm]; simp
   have key : ∀ s : Finset (Fin n), ν * D (∏ m ∈ s, t m ^ a m) =
       (if l ∈ s then (a l : S) else 0) * ∏ m ∈ s, t m ^ a m := by
     intro s
@@ -113,7 +113,7 @@ lemma mul_derivation_prod_pow_eq (D : Derivation ℤ S S) (t : Fin n → S) (a :
       by_cases hlm : l = m
       · subst hlm
         simp [hm]; ring
-      · simp only [Finset.mem_insert, hlm, false_or, if_false]
+      · simp only [Finset.mem_insert, hlm, false_or, ite_false]
         split_ifs <;> ring
   simpa using key Finset.univ
 

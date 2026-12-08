@@ -574,7 +574,7 @@ theorem hasCaptureDecomposition : HasCaptureDecomposition.{u} := by
   let sol : (MvPolynomial (Fin e) R →+* F) → Fin P''.m → F := fun π =>
     if h : IsAdmissible (spanSmallConstants v R e) π then (hS'' π h).exists.choose else 0
   have hsolS : ∀ π (h : IsAdmissible (spanSmallConstants v R e) π), P''.IsSolutionAt π (sol π) := fun π h => by
-    simp only [sol, dif_pos h]; exact (hS'' π h).exists.choose_spec
+    simp only [sol, dite_eq_left h]; exact (hS'' π h).exists.choose_spec
   refine ⟨fun π => eval₂ π (Sum.elim (sol π) (P''.seriesValue π (sol π))) ZR,
     aeval (Sum.elim P''.y₀ fun k => algebraMap κ _ (P''.φ k 0)) ZR,
     ⟨P'', ZR, by rw [sub_self]; exact Ideal.zero_mem _, fun π hπ y hy => by

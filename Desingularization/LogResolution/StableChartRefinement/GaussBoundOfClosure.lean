@@ -20,7 +20,7 @@ theorem gaussBound_normalizedParameter_topologicalClosure [CompleteSpace Ω] (Y 
   have h := Desingularization.LogResolution.AdditiveWords.SurfaceSubstitution.norm_coeff_mul_prod_pow_le_norm_eval_of_mem_closure hG (fun _ => inv_pos.2 Y.ru_pos)
     (map ((DerivationExtension.topologicalClosure (adjoinTuple K a)).val : DerivationExtension.topologicalClosure (adjoinTuple K a) →+* Ω) P) (fun d => by rw [coeff_map]; exact (P.coeff d).2) d
   rw [coeff_map, eval_map] at h
-  have hn : ∀ i, ‖normalizedParameter Y i‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnnorm, nnnorm_normalizedParameter_eq]
+  have hn : ∀ i, ‖normalizedParameter Y i‖ = ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by rw [← coe_nnNorm, nnnorm_normalizedParameter_eq]
   rw [norm_prod] at h
   simpa [norm_pow, hn] using h
 
@@ -36,7 +36,7 @@ theorem isGaussTuple_of_gaussBound {L E : IntermediateField k Ω} (ρ : L →ₐ
       rw [Finset.prod_eq_single i (fun j _ hj => by simp [Finsupp.single_apply, Ne.symm hj])
         (by simp)]
       simp
-    rw [e1, coeff_X, if_pos rfl, eval₂_X, map_one, norm_one, one_mul] at h
+    rw [e1, coeff_X, ite_eq_left rfl, eval₂_X, map_one, norm_one, one_mul] at h
     exact h
   refine Desingularization.LogResolution.AdditiveWords.GaussTupleEvaluation.isGaussTuple_of_norm hsn fun P d => ?_
   obtain ⟨P', hP'⟩ := PushedPoint.exists_map_eq_of_coeff_mem (K := E) (map (ρ : L →+* Ω) P) (fun d => by rw [coeff_map]; exact hρ _)

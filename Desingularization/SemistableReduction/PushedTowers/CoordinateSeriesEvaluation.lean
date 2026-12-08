@@ -64,7 +64,7 @@ def axisSeriesEvalAlgHom : A'.Sg →ₐ[k] Ω where
     rw [tsum_eq_single 0 (fun e he => ?_)]
     · have : coeffInChartRing A' R hSR 0 (algebraMap k A'.Sg 1) = 1 := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap]; simp)
       rw [this, map_one, pow_zero, mul_one]
-    · have : coeffInChartRing A' R hSR e (algebraMap k A'.Sg 1) = 0 := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap, if_neg he]; rfl)
+    · have : coeffInChartRing A' R hSR e (algebraMap k A'.Sg 1) = 0 := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap, ite_eq_right he]; rfl)
       rw [this, map_zero, zero_mul]
   map_mul' f g := by
     simp only [axisSeriesEval]
@@ -87,7 +87,7 @@ def axisSeriesEvalAlgHom : A'.Sg →ₐ[k] Ω where
     rw [axisSeriesEval, tsum_eq_single 0 (fun e he => ?_)]
     · have : coeffInChartRing A' R hSR 0 (algebraMap k A'.Sg r) = algebraMap k R.R r := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap]; simp)
       rw [this, AlgHom.commutes, pow_zero, mul_one]
-    · have : coeffInChartRing A' R hSR e (algebraMap k A'.Sg r) = 0 := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap, if_neg he]; rfl)
+    · have : coeffInChartRing A' R hSR e (algebraMap k A'.Sg r) = 0 := Subtype.ext (by rw [coe_coeffInChartRing_algebraMap, ite_eq_right he]; rfl)
       rw [this, map_zero, zero_mul]
 
 theorem axisSeriesEvalAlgHom_apply (f : A'.Sg) : axisSeriesEvalAlgHom A' R hSR hπ ht f = axisSeriesEval A' R hSR π t f := rfl
@@ -104,7 +104,7 @@ theorem ballMoveTransfer_false_of_hasSumCoordinateSeries (h : HasSumCoordinateSe
   unfold BallMoveTransfer
   intro _ _ _ hB K p N n nA a FF ℓA X i A z hser hB₀ hzM hzρ hνρ hzν F R emb Zs A' hemb hmono hco hSg hZs hSR hZR
     zR ez π π' c c'' hez hπ hπ' hc hzc
-  rw [if_neg Bool.false_ne_true]
+  rw [ite_eq_right Bool.false_ne_true]
   intro hAx
   classical
   obtain ⟨B₀, -, hSgB, hden⟩ := hB₀
@@ -213,11 +213,11 @@ theorem ballMoveTransfer_false_of_hasSumCoordinateSeries (h : HasSumCoordinateSe
       have hfix := hZs (CoordinateSeriesEvaluation.coeToField A' R hSR ⟨y, hy⟩) hyZ
       rw [CoordinateSeriesEvaluation.axisSeriesEval, tsum_eq_single 0 (fun e he => ?_)]
       · have : CoordinateSeriesEvaluation.coeffInChartRing A' R hSR 0 ⟨y, hy⟩ = ⟨y, hSR' hy⟩ := Subtype.ext (by
-          rw [CoordinateSeriesEvaluation.coe_coeffInChartRing, ScaledCoeffsInChartIffBall.coeff_of_toPowerSeries_eq_C _ _ _ hfix, if_pos rfl]; rfl)
+          rw [CoordinateSeriesEvaluation.coe_coeffInChartRing, ScaledCoeffsInChartIffBall.coeff_of_toPowerSeries_eq_C _ _ _ hfix, ite_eq_left rfl]; rfl)
         rw [this, pow_zero, mul_one]
         exact (hAx.1 ⟨y, hSR' hy⟩ hyZ).symm
       · have : CoordinateSeriesEvaluation.coeffInChartRing A' R hSR e ⟨y, hy⟩ = 0 := Subtype.ext (by
-          rw [CoordinateSeriesEvaluation.coe_coeffInChartRing, ScaledCoeffsInChartIffBall.coeff_of_toPowerSeries_eq_C _ _ _ hfix, if_neg he]; rfl)
+          rw [CoordinateSeriesEvaluation.coe_coeffInChartRing, ScaledCoeffsInChartIffBall.coeff_of_toPowerSeries_eq_C _ _ _ hfix, ite_eq_right he]; rfl)
         rw [this, map_zero, zero_mul]
   refine ⟨hAx.1, fun f f' hf hff' => ?_⟩
   let fs : A'.Sg := ⟨f, hf⟩

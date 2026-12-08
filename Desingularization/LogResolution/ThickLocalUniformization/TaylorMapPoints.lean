@@ -104,7 +104,7 @@ theorem mem_maximalIdealMvPolynomial_of_isGaussPoint {gr : Subring (MvPolynomial
     (hQ : ∀ r : v'.integer, ‖Q r‖₊ = v' r) (s : Fin e → F) (hG : Desingularization.HenselianFunctions.IsGaussPoint Q s)
     {f : (MvPolynomial (Fin e) v'.integer →+* F) → F} {a : MvPolynomial (Fin e) v'.integer}
     (hf : IsPresentedFunctionWithResidue gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e) f a) (hs : ‖f (Desingularization.HenselianFunctions.evalPoint Q s)‖ < 1) : a ∈ Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e := by
-  have hQr : ∀ r : v'.integer, ‖Q r‖ = v' r := fun r => by rw [← coe_nnnorm, hQ r]
+  have hQr : ∀ r : v'.integer, ‖Q r‖ = v' r := fun r => by rw [← coe_nnNorm, hQ r]
   have hadm : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v' v'.integer e) (Desingularization.HenselianFunctions.evalPoint Q s) :=
     PointExtension.isAdmissible_evalPoint_of_norm_le_one (v := v') v'.integer Q (fun r => ⟨by rw [hQr]; exact_mod_cast r.2,
       fun h => by rw [hQr]; exact_mod_cast h⟩) s hG.1

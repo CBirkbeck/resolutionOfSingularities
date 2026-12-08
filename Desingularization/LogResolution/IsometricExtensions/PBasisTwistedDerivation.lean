@@ -58,7 +58,7 @@ theorem algHom_eq_of_eq_on_isPBasis {k L R : Type u} [CommRing k] [CommRing L] [
     [Algebra k R] [CharP R p] {ι : Type} [Fintype ι] [DecidableEq ι] {τ : ι → L}
     (hτ : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis p τ) {σ : Type} (α β : L →ₐ[k] MvPowerSeries σ R)
     (h0 : ∀ x, constantCoeff (α x) = constantCoeff (β x)) (h1 : ∀ i, α (τ i) = β (τ i)) : α = β :=
-  AlgHom.coe_ringHom_injective (ringHom_eq_of_isPBasis p hτ (α : L →+* MvPowerSeries σ R) β h0 h1)
+  AlgHom.toRingHom_injective (ringHom_eq_of_isPBasis p hτ (α : L →+* MvPowerSeries σ R) β h0 h1)
 
 end
 
@@ -133,7 +133,7 @@ theorem eq_zero_of_linearDerivation_isPBasis_eq_zero [CharP L p] [CharP P p] (Φ
     have : ∀ m', ∑ s, a s * (c m' * coeff (Finsupp.single m' 1) (Φ (h s))) =
         c m' * (if m' = m then 1 else 0) := fun m' => by
       rw [← hh m', Finset.mul_sum]; exact Finset.sum_congr rfl fun s _ => by ring
-    simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [this, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [← e]; simp [hz]
 
 end

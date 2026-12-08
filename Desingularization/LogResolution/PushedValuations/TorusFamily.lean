@@ -38,18 +38,18 @@ theorem mapsTo_adjoinTuple_of_isTorusAction {L : IntermediateField k Ω} {m N : 
   let E : IntermediateField k Ω :=
     { carrier := {x | g x ∈ M ∧ g.symm x ∈ M}
       mul_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_mul, map_mul]
         exact ⟨mul_mem hx.1 hy.1, mul_mem hx.2 hy.2⟩
       add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_add, map_add]
         exact ⟨add_mem hx.1 hy.1, add_mem hx.2 hy.2⟩
       algebraMap_mem' := fun c => by
-        simp only [Set.mem_setOf_eq, AlgEquiv.commutes]
+        simp only [Set.mem_ofPred_eq, AlgEquiv.commutes]
         exact ⟨M.algebraMap_mem c, M.algebraMap_mem c⟩
       inv_mem' := fun x hx => by
-        simp only [Set.mem_setOf_eq] at *
+        simp only [Set.mem_ofPred_eq] at *
         rw [map_inv₀, map_inv₀]
         exact ⟨inv_mem hx.1, inv_mem hx.2⟩ }
   have hM : M ≤ E := by

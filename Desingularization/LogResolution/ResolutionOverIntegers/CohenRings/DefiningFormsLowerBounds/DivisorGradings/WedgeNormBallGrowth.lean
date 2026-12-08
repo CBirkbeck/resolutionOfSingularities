@@ -107,7 +107,7 @@ variable {Λ : Type u} [CommRing Λ] {K : Type u} [Field K] [Algebra Λ K] {m : 
 theorem seminorm_ne_zero_of_isUnitIn {P : UntiltPoint V Λ K t} {f : K} (hf : IsUnitIn P.R f) : P.seminorm f ≠ 0 := by
   have hc := ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos hf.1]
+  rw [dite_eq_left hf.1]
   intro h0
   have : P.η ⟨f, hf.1⟩ = 0 := (hc.2.2.2.2.1 _).1 (NNReal.coe_eq_zero.1 h0)
   exact (P.ker ⟨f, hf.1⟩).1 this hf
@@ -131,7 +131,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift (ch : Desingularization.LogResolut
   simp only [AlgHom.id_apply] at h he
   have hc := ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   change ((untiltFieldNorm V P.ξ (P.η ⟨_, h⟩) : NNReal) : ℝ) = _
   rw [← he, hc.2.2.2.2.2.1, hc.1, LogCoordinateNorm.untiltNorm_eq_of_span_eq V hsp]
 

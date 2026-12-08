@@ -96,7 +96,7 @@ lemma hasUnitCoeff_homogeneousForm_of_isUnitIn_det (hB : SubalgebraSpectrumPrope
     intro h0
     have h3 : MvPolynomial.coeff α₀ qb = IsLocalRing.residue z (c α₀) := by
       simp only [qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      rw [Finset.sum_ite_eq' q.support α₀, if_pos hmem]
+      rw [Finset.sum_ite_eq' q.support α₀, ite_eq_left hmem]
     have h4 : IsUnit (c α₀) := (hB.isU_iff (c α₀)).1 hα₀
     rw [h0, MvPolynomial.coeff_zero_apply] at h3
     exact (IsLocalRing.residue_ne_zero_iff_isUnit _).2 h4 h3.symm

@@ -66,12 +66,12 @@ lemma lineTaylorCoeff_algebraMap (i : Fin j) (s c : P) (n : ℕ) :
   unfold lineTaylorCoeff
   by_cases hn : n = 0
   · subst hn; simp [hasseDerivAlong_algebraMap]
-  · rw [if_neg hn]
+  · rw [ite_eq_right hn]
     refine Finset.sum_eq_zero (fun x hx => ?_)
     rw [mem_antidiagonal] at hx
     rw [hasseDerivAlong_algebraMap]
     split_ifs with h1
-    · rw [hasseDerivAlong_algebraMap, if_neg (by omega), smul_zero]
+    · rw [hasseDerivAlong_algebraMap, ite_eq_right (by omega), smul_zero]
     · rw [hasseDerivAlong_zero, smul_zero]
 
 lemma lineTaylorCoeff_zero_eq_self (hT : ∀ f, constantCoeff (T f) = f) (i : Fin j) (s : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :

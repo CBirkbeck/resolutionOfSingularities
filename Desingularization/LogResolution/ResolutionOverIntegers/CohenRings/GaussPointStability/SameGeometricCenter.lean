@@ -87,7 +87,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hnb : untiltFieldNorm V Q.ξ (algebraMap (UntiltRing V Q.ξ) (UntiltField V Q.ξ) (Ideal.Quotient.mk _ (ψ (G b)))) = 1 := by
       have := hQ1
       unfold UntiltPoint.seminorm at this
-      rw [dif_pos (hQ.2.1 b.2), hQ.2.2 b b.2] at this
+      rw [dite_eq_left (hQ.2.1 b.2), hQ.2.2 b b.2] at this
       exact_mod_cast this
     have hnz := congrArg (untiltFieldNorm V Q.ξ) hz
     rw [NQ.2.2.1, hnb, mul_one, NQ.2.2.2.2.2.1, NQ.1, SchwarzLemma.untiltNorm_congr_of_span_eq V hQ.1.symm] at hnz

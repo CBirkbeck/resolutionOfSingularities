@@ -304,7 +304,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
       (fun y hy hy0 ⟨m, hm⟩ => hinvL y hy hy0 ⟨m, mem_adicCompletion_of_mem w R' hm⟩) hDen hXL
     refine ⟨fun x hx => hκ1L x (hκ' ▸ hx), fun S1 hS1 x hx => ?_, ?_⟩
     · rw [show S1 = S1₀ from Option.some.inj (hS1.symm.trans hS1₀)] at hx
-      simp only [denominatorGenerators, hf, Bool.false_eq_true, if_false] at hx
+      simp only [denominatorGenerators, hf, Bool.false_eq_true, ite_false] at hx
       exact hXL x hx
     · rw [hU']; exact L.sub_mem hζL (hchL _ hc2R)
   · obtain ⟨S1p, hS1p, hrefp, -, -, -, -, -, -, hw1S, hHas, -, -, -, hsigW, hsigHom, hsig1, -, -, -, hS1ph, hκ', -, hU0, hU1, hsigR, -, -,
@@ -448,7 +448,7 @@ theorem jacobianMembership_of_foldedNextCoordInInvariantSet (hHat : CompletionPB
     refine ⟨fun x hx => ?_, fun S1 hS1 x hx => ?_, ?_⟩
     · obtain ⟨g, hg, rfl⟩ := (hκ' x).1 hx
       exact hsigL g (hS1pr _ (StepCompletionInclusions.coe_mem_ambientSubring S1₀ ⟨g, hg⟩))
-    · simp only [denominatorGenerators, hf, if_true, hS1p] at hx
+    · simp only [denominatorGenerators, hf, ite_true, hS1p] at hx
       rcases hx with ⟨z, hz, rfl⟩ | hx
       · exact hsigL z (mem_ambientSubring_of_mem_map_base S1p hz)
       · rw [Set.mem_singleton_iff.mp hx]; exact hζL

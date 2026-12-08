@@ -120,7 +120,7 @@ theorem thirdPointMap_evalPoint_fourthPointMap_apply_eq (hInv : Desingularizatio
     rw [ez, e4, e3]
     rw [show π₀ (C b') = P (b' : K) from eval₂Hom_C _ _ _]
     show ((if false = true then X.Θ else X.Θi).act P' s₀) (b : K) = P (b' : K)
-    rw [if_neg Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
+    rw [ite_eq_right Bool.false_ne_true, hP', hInv P hP s₀ hs₀.1, hbb]
   have key := eq_of_isPresentedFunction_of_eq_at_gaussPoint X.C₄ X.full hP hs₀ X.ν₄ hν4K ⟨_, hG⟩ ⟨_, hF⟩ h0
   let π' := Desingularization.HenselianFunctions.evalPoint π fun i => π X.ν₄ * s i
   have hadm : Desingularization.HenselianFunctions.IsAdmissible I π' := by

@@ -10,7 +10,7 @@ variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDis
 theorem normValuation_apply (x : Ω) : normValuation Ω x = ‖x‖₊ := rfl
 
 theorem normValuation_lt_one_iff (a : Ω) : normValuation Ω a < 1 ↔ ‖a‖ < 1 := by
-  rw [normValuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [normValuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem mem_of_mem_centerRing {L : IntermediateField k Ω} (C : ValuationChart (normValuation Ω) L) {y : Ω} (hy : y ∈ C.R) : y ∈ L := by
   obtain ⟨κ, B, hB, hR⟩ := C.aff
@@ -26,7 +26,7 @@ theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (C : Valuatio
   obtain ⟨g, hg, h, _, hh, rfl⟩ := hy'
   have h1 : ‖g‖₊ ≤ 1 := hB.2.1 g hg
   have h2 : ‖h‖₊ = 1 := hh
-  have h2' : ‖h‖ = 1 := by rw [← coe_nnnorm, h2, NNReal.coe_one]
+  have h2' : ‖h‖ = 1 := by rw [← coe_nnNorm, h2, NNReal.coe_one]
   rw [norm_div, h2', div_one]
   exact_mod_cast h1
 

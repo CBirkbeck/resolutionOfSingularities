@@ -64,7 +64,7 @@ lemma eq_single_one_of_degree_lt_two {d : σ →₀ ℕ} {i : σ} (h1 : 1 ≤ d 
   ext m
   by_cases hm : m = i
   · subst hm; simp; omega
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hm)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
     exact hz m (Finset.mem_erase.2 ⟨hm, Finset.mem_univ _⟩)
 
 variable {rt : P → P} (hrt : ∀ x, rt x ^ p = x) (f : MvPowerSeries σ P) (i : σ)
@@ -85,7 +85,7 @@ lemma two_le_degree_of_coeff_pthRootRemainder_sub_X_ne_zero (hκ : coeff (Finsup
   apply hd
   have hnd : ¬ p ∣ (Finsupp.single i 1 : σ →₀ ℕ) i := by
     simpa using (Fact.out : p.Prime).not_dvd_one
-  rw [map_sub, coeff_pthRootRemainder_of_not_dvd f _ hnd, coeff_X, if_pos rfl, inv_mul_cancel₀ hκ, sub_self]
+  rw [map_sub, coeff_pthRootRemainder_of_not_dvd f _ hnd, coeff_X, ite_eq_left rfl, inv_mul_cancel₀ hκ, sub_self]
 
 lemma norm_coeff_pthRootRemainder_le_one (hκ : coeff (Finsupp.single i 1) f ≠ 0)
     (hpd : ∀ m I, ‖coeff I (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m f)‖ ≤ ‖coeff (Finsupp.single i 1) f‖)

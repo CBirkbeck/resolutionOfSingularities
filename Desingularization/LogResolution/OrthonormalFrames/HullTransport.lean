@@ -286,14 +286,14 @@ theorem supNorm_sub_C_pow_pBasis_le {p : ℕ} {v : Valuation K ℝ≥0} (G : Gro
     IntermediateField.subset_adjoin k _ ⟨m, hm, rfl⟩
   have hg := hGs b
   by_cases hb0 : (b : ℕ) < e0
-  · rw [if_pos hb0] at hg
+  · rw [ite_eq_left hb0] at hg
     have hbn : (b : ℕ) < n := by omega
-    have hgt : (G.s b : K) = t ⟨b, hbn⟩ := hg.trans (dif_pos hbn)
+    have hgt : (G.s b : K) = t ⟨b, hbn⟩ := hg.trans (dite_eq_left hbn)
     rw [hgt]
     exact hB _ (hmemB _ (by simp only; omega))
-  · rw [if_neg hb0] at hg
+  · rw [ite_eq_right hb0] at hg
     have hbn : s + ((b : ℕ) - e0) < n := by have := b.2; omega
-    have hgt : (G.s b : K) = t ⟨s + ((b : ℕ) - e0), hbn⟩ := hg.trans (dif_pos hbn)
+    have hgt : (G.s b : K) = t ⟨s + ((b : ℕ) - e0), hbn⟩ := hg.trans (dite_eq_left hbn)
     rw [hgt]
     by_cases hj' : s + ((b : ℕ) - e0) < j
     · exact hB _ (hmemB _ hj')

@@ -26,7 +26,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hP : ∀ i m, coeff m (P i) = if 0 < m i ∧ ∀ j < i, m j = 0 then coeff m F else 0 :=
     fun _ _ => rfl
   have hdvd : ∀ i, (X i : MvPowerSeries (Fin N) R) ∣ P i := by
-    intro i; rw [X_dvd_iff]; intro m hm; rw [hP, if_neg]; rintro ⟨h1, -⟩; omega
+    intro i; rw [X_dvd_iff]; intro m hm; rw [hP, ite_eq_right]; rintro ⟨h1, -⟩; omega
   choose G hG using hdvd
   refine ⟨G, ?_, ?_⟩
   · rw [← Finset.sum_congr rfl (fun i _ => hG i)]
@@ -34,15 +34,15 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [show coeff m (Finset.univ.sum P) = ∑ i, coeff m (P i) from map_sum _ _ _]
     by_cases h0 : ∀ i, m i = 0
     · rw [hF m (by simp [h0]), Finset.sum_eq_zero]
-      intro i _; rw [hP, if_neg]; rintro ⟨h1, -⟩; rw [h0 i] at h1; exact lt_irrefl _ h1
+      intro i _; rw [hP, ite_eq_right]; rintro ⟨h1, -⟩; rw [h0 i] at h1; exact lt_irrefl _ h1
     · push Not at h0
       obtain ⟨i0, hi0, hmin⟩ := WellFounded.has_min wellFounded_lt {i | m i ≠ 0} h0
       have hmin' : ∀ j < i0, m j = 0 := fun j hj => by
         by_contra h; exact hmin j h hj
       rw [Finset.sum_eq_single i0]
-      · rw [hP, if_pos ⟨Nat.pos_of_ne_zero hi0, hmin'⟩]
+      · rw [hP, ite_eq_left ⟨Nat.pos_of_ne_zero hi0, hmin'⟩]
       · intro j _ hj
-        rw [hP, if_neg]
+        rw [hP, ite_eq_right]
         rintro ⟨h1, h2⟩
         rcases lt_or_gt_of_ne hj with h | h
         · exact hmin j (Nat.pos_iff_ne_zero.mp h1) h

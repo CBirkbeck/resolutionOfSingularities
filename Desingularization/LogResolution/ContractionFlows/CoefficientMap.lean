@@ -57,7 +57,7 @@ theorem exists_addMonoidHom_norm_le_norm_apply_eq (i : P →+* Q) (hi : ∀ x, �
   have hu : ‖u‖ = 1 := by
     by_cases hx : x = 0
     · simp [u, hx]
-    · simp only [u, if_neg hx, norm_div, hi, ha]
+    · simp only [u, ite_eq_right hx, norm_div, hi, ha]
       exact div_self (norm_ne_zero_iff.2 hx)
   have pre : ∀ z : i.fieldRange, ∃ b, i b = z := fun z => RingHom.mem_fieldRange.1 z.2
   choose pr hpr using pre
@@ -84,7 +84,7 @@ theorem exists_addMonoidHom_norm_le_norm_apply_eq (i : P →+* Q) (hi : ∀ x, �
     · subst hx
       simp
     · have : u * x = ((⟨i a, a, rfl⟩ : i.fieldRange) : Q) := by
-        simp only [u, if_neg hx]
+        simp only [u, ite_eq_right hx]
         field_simp
       rw [this, hπc, hi, ha]
 

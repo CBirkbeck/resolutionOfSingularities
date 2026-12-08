@@ -105,7 +105,7 @@ lemma setYZero_C (c : E) : setYZero (C c : MvPowerSeries (Fin m ⊕ Fin M1) E) =
   by_cases h : J = 0
   · subst h; simp [mapDomainInl]
   · have : mapDomainInl (M1 := M1) J ≠ 0 := fun h' => h (mapDomainInl_injective (h'.trans (by simp [mapDomainInl])))
-    rw [if_neg this, if_neg h]
+    rw [ite_eq_right this, ite_eq_right h]
 
 lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -113,9 +113,9 @@ lemma setYZero_X_inl (l : Fin m) : setYZero (X (Sum.inl l) : MvPowerSeries (Fin 
   rw [coeff_setYZero, coeff_X, coeff_X]
   have hs : mapDomainInl (M1 := M1) (Finsupp.single l 1) = Finsupp.single (Sum.inl l) 1 := Finsupp.mapDomain_single
   by_cases h : J = Finsupp.single l 1
-  · subst h; rw [if_pos hs, if_pos rfl]
+  · subst h; rw [ite_eq_left hs, ite_eq_left rfl]
   · have : mapDomainInl (M1 := M1) J ≠ Finsupp.single (Sum.inl l) 1 := fun h' => h (mapDomainInl_injective (h'.trans hs.symm))
-    rw [if_neg this, if_neg h]
+    rw [ite_eq_right this, ite_eq_right h]
 
 lemma setYZero_X_inr (r : Fin M1) : setYZero (X (Sum.inr r) : MvPowerSeries (Fin m ⊕ Fin M1) E) = 0 := by
   classical
@@ -126,7 +126,7 @@ lemma setYZero_X_inr (r : Fin M1) : setYZero (X (Sum.inr r) : MvPowerSeries (Fin
     have := DFunLike.congr_fun h' (Sum.inr r)
     rw [mapDomainInl_inr, Finsupp.single_eq_same] at this
     exact zero_ne_one this
-  rw [if_neg this]
+  rw [ite_eq_right this]
 
 noncomputable def setYZeroHom : MvPowerSeries (Fin m ⊕ Fin M1) E →+* MvPowerSeries (Fin m) E where
   toFun := setYZero
@@ -216,7 +216,7 @@ theorem evalSeriesVia_groundTaylorHom_eq_and_relations_vanish (Δ : FrobeniusFin
     have : i < l := hil
     exact Δ.Fr.tri i l this
   have hdet : Δ.Fr.M.det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular _ htri]
+    rw [Matrix.det_of_isLowerTriangular _ htri]
     exact Finset.prod_ne_zero_iff.2 fun a _ => (Δ.Fr.diag a).2
   have hinv : Δ.Fr.M⁻¹ * Δ.Fr.M = 1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hdet)
   have hinvA : ∀ (vv : Fin Δ.Fr.m → H) (l : Fin Δ.Fr.m),
@@ -392,7 +392,7 @@ theorem extendsToBoundedHom_of_charP {k : Type u} [Field k] {p : ℕ} [Fact p.Pr
     rw [Δ.Fr.M00, ha0'] at this
     rw [← this]; rfl
   have hrow : ∀ l, l ≠ a0 → F.A a0 l = 0 := fun l hl =>
-    F.tri a0 l (Fin.lt_iff_val_lt_val.2 (by
+    F.tri a0 l (Fin.lt_def.2 (by
       have : (l : ℕ) ≠ 0 := fun h => hl (Fin.ext (h.trans ha0.symm))
       omega))
   have hz0 : z a0 = 1 := by
@@ -475,7 +475,7 @@ theorem extendsToBoundedHom_of_charP {k : Type u} [Field k] {p : ℕ} [Fact p.Pr
     have : i < l := hil
     exact Subtype.ext (F.tri i l this)
   have hdet : Ak.det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular _ htri]
+    rw [Matrix.det_of_isLowerTriangular _ htri]
     refine Finset.prod_ne_zero_iff.2 fun a _ => ?_
     intro h
     exact (F.diag a).2 (congrArg Subtype.val h)

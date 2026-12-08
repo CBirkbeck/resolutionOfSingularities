@@ -52,7 +52,7 @@ theorem forall_le_of_isReducedMonomialExpansion_of_unit_mul_mem (hB : ChartAxiom
   obtain ⟨st, ht', hexpt, htsum⟩ := hA t htR ht0
   have hq0 : ∃ q0 ∈ st, IsUnitIn R' (unitMonomial e q0) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hmem : t ∈ spanIn R' (nonUnitsIn R') := by
       rw [htsum]
       refine Submodule.sum_mem _ fun q hq => ?_

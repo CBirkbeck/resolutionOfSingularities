@@ -36,12 +36,12 @@ theorem flowMovesApproxHomBounded_of_normFlowParamLtOne [CharP k p] (hF0 : NormF
     intro i ρ hρ hl m hm
     rcases hs0 i with h | h
     · rw [W.mv _ (by rw [Y.T.an.al_s0 i]; exact congrArg η h)]
-      rw [map_add, coeff_C, if_neg (by omega), zero_add, ← pow_one (X : PowerSeries Y.T.K'),
+      rw [map_add, coeff_C, ite_eq_right (by omega), zero_add, ← pow_one (X : PowerSeries Y.T.K'),
         coeff_C_mul_X_pow]
       split_ifs
       · exact hl h
       · rw [norm_zero]; exact hρ
-    · rw [W.apply_eq_C_of_base _ _ h (Y.T.an.al_s0 i), coeff_C, if_neg (by omega), norm_zero]
+    · rw [W.apply_eq_C_of_base _ _ h (Y.T.an.al_s0 i), coeff_C, ite_eq_right (by omega), norm_zero]
       exact hρ
   have hal : ∀ c, ‖Y.T.an.al c‖ ≤ 1 := fun c => Y.T.an.al_le c
   by_cases hB : ∃ i, (Y.T.an.s0 i : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj
@@ -155,7 +155,7 @@ theorem normFlowParamLtOne_of_existsGoodFiberSystem [CharP k p] (hLF : Desingula
     rintro rfl
     simp [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement] at hI
   have hcoef : ‖MvPowerSeries.coeff I (Ψ x)‖ = ‖((W.lam : Y.T.K') : P)‖ := by
-    rw [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement, MvPowerSeries.coeff_smul, map_sub, MvPowerSeries.coeff_C, if_neg hI0, sub_zero,
+    rw [Desingularization.LogResolution.ArtinSchreierFlows.normalizedDisplacement, MvPowerSeries.coeff_smul, map_sub, MvPowerSeries.coeff_C, ite_eq_right hI0, sub_zero,
       norm_mul, norm_inv] at hI
     have h0 : 0 < ‖((W.lam : Y.T.K') : P)‖ := norm_pos_iff.2 hl0
     field_simp at hI

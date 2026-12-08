@@ -46,7 +46,7 @@ lemma exists_mem_polydisc_supNorm_sub_lt_supNorm_fiberAt (hj : j ≤ n) {F : Des
     ∃ x : Fin j → P, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x ∧ Desingularization.NonarchimedeanAnalysis.supNorm F - ε < Desingularization.NonarchimedeanAnalysis.supNorm (restrictFiberAt hj x F) := by
   by_cases hs : Desingularization.NonarchimedeanAnalysis.supNorm F - ε < 0
   · exact ⟨0, fun m => by simp, hs.trans_le (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _)⟩
-  push_neg at hs
+  push Not at hs
   obtain ⟨K0, hK0⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_norm_coeff_of_lt_supNorm hF (c := Desingularization.NonarchimedeanAnalysis.supNorm F - ε / 2) (by linarith)
   rw [coeff_eq_coeff_restrictBase_fiberCoeff hj] at hK0
   have hg := hasBoundedCoeffs_fiberCoeff_of_hasBoundedCoeffs hj hF (restrictFrameIndex K0)
@@ -59,7 +59,7 @@ lemma exists_mem_polydisc_supNorm_sub_lt_supNorm_fiberAt (hj : j ≤ n) {F : Des
 
 lemma tensorSupNorm_le_of_fiberNorm_le {r : ℕ} {c : Fin r → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hc : ∀ s, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (c s)) (h : Fin r → S.M) {W : ℝ}
     (hW : ∀ x, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc x → fiberCombinationSupNorm S hj x (fun s => Desingularization.NonarchimedeanAnalysis.evalTsum x (c s)) h ≤ W) : tensorSupNorm S hj c h ≤ W := by
-  by_contra hlt; push_neg at hlt
+  by_contra hlt; push Not at hlt
   obtain ⟨x, hx, hgt⟩ := exists_mem_polydisc_supNorm_sub_lt_supNorm_fiberAt honto hj (isBounded_extendedCombination (hj := hj) hc h) (ε := tensorSupNorm S hj c h - W) (by linarith)
   have := hW x hx
   rw [fiberNorm_eval_eq_supNorm_fiberAt hx hc] at this

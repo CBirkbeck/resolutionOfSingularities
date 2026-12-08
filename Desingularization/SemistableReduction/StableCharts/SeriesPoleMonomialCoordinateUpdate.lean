@@ -76,7 +76,7 @@ theorem scaledCoeff_div_monomialCoordinate_mem [CompleteSpace Ω] [IsAlgClosed �
       · exact MonomialElements.monomialCoordinates_ne_zero C l
     have hQρx : Qρ ⟨C.x i, (C.x_mem i).1⟩ = ρ := by
       have := hQρt (Sum.inl i)
-      rw [if_pos rfl] at this
+      rw [ite_eq_left rfl] at this
       exact this
     have hmi := norm_map_scaledCoeff_le_norm_map hB C j hGa hz hz1 hd hsum htail hν (C.x_mem i).1 hF hg Qρ hQρ (hQν Qρ hQx)
       (by rw [hQρx]; exact hρ0) e
@@ -90,7 +90,7 @@ theorem scaledCoeff_div_monomialCoordinate_mem [CompleteSpace Ω] [IsAlgClosed �
       split_ifs
       · rw [zero_sub]
         show ‖-ρ‖₊ ≤ ‖ρ‖₊
-        rw [nnnorm_neg]
+        rw [nnNorm_neg]
       · rw [sub_self, map_zero]
         exact zero_le
     have hlip := sub_le_of_coordsInChart_sub_le (normValuation Ω) Qρ Q0 hstd hP1 hQP ‖ρ‖₊ ht h

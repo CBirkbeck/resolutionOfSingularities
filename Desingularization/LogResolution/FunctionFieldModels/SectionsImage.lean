@@ -108,10 +108,10 @@ theorem mem_span_sectionsImage_of_forall_mem_spanIn (hη : genericPoint S ∈ U)
   let c : Ideal Γ(S, U) :=
     { carrier := {b | sectionsToField M U hη b * r ∈ N}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, map_add, add_mul] at *; exact N.add_mem ha hb
+        simp only [Set.mem_ofPred_eq, map_add, add_mul] at *; exact N.add_mem ha hb
       zero_mem' := by simp
       smul_mem' := fun a b hb => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul, mul_assoc] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul, mul_assoc] at *
         exact N.smul_mem (⟨sectionsToField M U hη a, ⟨a, rfl⟩⟩ : sectionsImage M U hη) hb }
   by_contra hr
   have hc : c ≠ ⊤ := fun e => hr (by

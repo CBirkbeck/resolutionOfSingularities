@@ -25,7 +25,7 @@ theorem laurentOfPolynomial_castExponents (c : ZariskiChart p π U) (J : c.S →
   rw [Finsupp.finsetSum_apply]
   rw [Finset.sum_eq_single m]
   · simp
-  · intro b _ hb; rw [Finsupp.single_apply, if_neg (fun h => hb (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSectionEvaluation.castExponents_injective h))]
+  · intro b _ hb; rw [Finsupp.single_apply, ite_eq_right (fun h => hb (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.Polydisc.LaurentSectionEvaluation.castExponents_injective h))]
   · intro hm; rw [MvPolynomial.mem_support_iff, not_not] at hm; simp [hm, liftFromChartRing_zero]
 
 theorem evalLaurent_laurentOfPolynomial (c : ZariskiChart p π U) (J : c.S →+* MvPowerSeries (Fin c.n) (WittVector p O)) {l : ℕ}

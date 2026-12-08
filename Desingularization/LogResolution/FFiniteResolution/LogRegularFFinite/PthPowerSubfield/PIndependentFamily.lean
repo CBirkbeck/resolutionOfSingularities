@@ -216,7 +216,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (L : Subfield κ) (w : κ) (hw
   classical
   open Polynomial in
   have hirr : Irreducible (X ^ p - C (⟨w ^ p, hwp⟩ : L)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out (fun b hb => hw ?_)
+    refine irreducible_X_pow_sub_C_of_prime hp.out (fun b hb => hw ?_)
     have hb' : ((b : κ)) ^ p = w ^ p := by
       have := congrArg Subtype.val hb; simpa using this
     have : (b : κ) = w := frobenius_inj κ p hb'
@@ -240,7 +240,7 @@ theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (L : Subfield κ) (w : κ) (hw
     simp only [f, finsetSum_coeff, coeff_monomial_apply]
     rw [Finset.sum_eq_single k]
     · simp
-    · intro j _ hj; rw [if_neg (fun e => hj (Fin.ext e))]
+    · intro j _ hj; rw [ite_eq_right (fun e => hj (Fin.ext e))]
     · simp
   open Polynomial in
   have hf0 : f = 0 := by

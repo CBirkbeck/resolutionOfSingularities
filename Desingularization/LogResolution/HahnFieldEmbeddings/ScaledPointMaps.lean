@@ -16,7 +16,7 @@ theorem norm_le_norm_gaussVariable_of_radius_mul_le_one {ν : K} (hν : X.ρ * �
     rwa [NormedField.valuation_apply] at this
   have h : X.ρ * ‖(ν : Ω)‖₊ < X.ρ * Y.ru := lt_of_le_of_lt hν Y.ru_gt
   have h2 : ‖(ν : Ω)‖₊ < Y.ru := lt_of_mul_lt_mul_left h (by positivity)
-  rw [← coe_nnnorm, ← coe_nnnorm (Y.u), hu]
+  rw [← coe_nnNorm, ← coe_nnNorm (Y.u), hu]
   exact_mod_cast h2.le
 
 noncomputable def secondScaleDivGaussVariable (Z : GaussExtension Y) : (extensionValuation Z).integer := divGaussVariable Z (X.ν₂ : K) (norm_le_norm_gaussVariable_of_radius_mul_le_one X.ν_le.1)

@@ -32,7 +32,7 @@ theorem exists_isTranslationBall_of_isPureTranscendentalBy [Fintype σ] [Fintype
       show renameInlMap i σ υ (q₀ (x l)) = _
       rw [hb.2.2.2.1 l]
       by_cases h : ε l = true <;> simp [h, map_mul, map_add, map_one, mapInl_C, mapInl_X]
-    · simp only [Sum.elim_inr, if_true]
+    · simp only [Sum.elim_inr, ite_true]
       rw [hqv]; simp
   · rintro (l | a) h
     · exact (map_ne_zero i).2 (hb.2.2.2.2 l h)

@@ -119,7 +119,7 @@ theorem evalSeries_eq_sum_pBasisCoeffSeries_pow (hφ : ∀ c, ‖φ c‖ ≤ ‖
         ext K
         simp [modIndex_addMulIndex]
       · intro K hK
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro rfl
         exact hK ⟨divIndex p K, addMulIndex_modIndex_divIndex K⟩
     convert hasSum_sum (s := Finset.univ) fun J _ => hg J using 1

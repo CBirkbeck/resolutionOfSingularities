@@ -89,8 +89,8 @@ theorem exists_v_sum_mul_prod_pow_eq_one (V : PerfectCompleteValuation p O) {l :
   let Qb := MvPolynomial.map mk Q
   have hcoeff : Qb.coeff (shiftedExponent S J0) = mk (a J0) := by
     simp only [Qb, MvPolynomial.coeff_map, Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_eq_single J0 (fun J hJ hne => if_neg (fun h => hne (shiftedExponent_injOn S hJ hJ0 h)))
-      (fun h => absurd hJ0 h), if_pos rfl]
+    rw [Finset.sum_eq_single J0 (fun J hJ hne => ite_eq_right (fun h => hne (shiftedExponent_injOn S hJ hJ0 h)))
+      (fun h => absurd hJ0 h), ite_eq_left rfl]
   have hQb : Qb ≠ 0 := fun h => by
     have h0 : mk (a J0) = 0 := by rw [← hcoeff, h, MvPolynomial.coeff_zero_apply]
     rw [Ideal.Quotient.eq_zero_iff_mem, mem_valLtOneIdeal_iff, ha] at h0

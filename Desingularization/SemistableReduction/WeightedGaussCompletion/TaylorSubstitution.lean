@@ -22,7 +22,7 @@ lemma eq_C_of_forall_exists_pow_pow_eq [Fact p.Prime] [CharP P p] {R : Type*} [C
   ext I
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply, hc, coeff_zero_C]
-  rw [coeff_C, if_neg hI]
+  rw [coeff_C, ite_eq_right hI]
   obtain ⟨y, hy⟩ := hx I.degree
   have hp : 1 < p := (Fact.out : p.Prime).one_lt
   have hdeg : I.degree < p ^ I.degree := Nat.lt_pow_self hp
@@ -37,7 +37,7 @@ lemma eq_C_of_forall_exists_pow_pow_eq [Fact p.Prime] [CharP P p] {R : Type*} [C
   rw [one_mul] at hpow
   have : τ x = C (ι y) ^ p ^ I.degree + g ^ p ^ I.degree := by
     rw [← hy, map_pow, ← add_pow_char_pow, hg, add_sub_cancel]
-  rw [this, map_add, ← map_pow, coeff_C, if_neg hI, zero_add, hpow I hdeg]
+  rw [this, map_add, ← map_pow, coeff_C, ite_eq_right hI, zero_add, hpow I hdeg]
 
 end
 
@@ -68,7 +68,7 @@ lemma constantCoeff_taylorSubst (x : Y.T.KK) : constantCoeff (taylorSubst Y x) =
   · simp [Y.T.constantCoeff_taylor x]
   · intro d hd
     have : ∃ s, d s ≠ 0 := by
-      by_contra h; push_neg at h; exact hd (Finsupp.ext h)
+      by_contra h; push Not at h; exact hd (Finsupp.ext h)
     obtain ⟨s, hs⟩ := this
     simp only [smul_eq_mul]
     convert mul_zero _

@@ -95,7 +95,7 @@ theorem isIdealSheaf_taylorCoeffSpan (hB : SubalgebraSpectrumProperties k) (hSA 
     rw [hsec R hR, ← spanIn_spanIn_of_le hAR, ← hT0, spanIn_spanIn_of_le hAR]
   refine ⟨T0, hT0f, fun x hx => hSxA (hT0S hx), ?_, hgen⟩
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have htop : (⊤ : Subalgebra k K) ∈ Desingularization.LogRegularModels.spec chart := hB.top hA0.2.1
   obtain ⟨SI, -, -, ⟨f, hfS, hf0⟩, hSI⟩ := hIV chart hA0 hA0V
   have hf : f ∈ I ⊤ := by

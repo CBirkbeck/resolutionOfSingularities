@@ -105,7 +105,7 @@ lemma reducedAction_reduction (hb : ∀ h, Desingularization.NonarchimedeanAnaly
     {x : MvPowerSeries (Fin m) P} (hx : x ∈ tensorSpan Ψ) (hxi : CoeffsNormLeOne x) :
     reducedAction Ψ g (reduction x) = reduction (automorphismAction Ψ g x) := by
   have h : ∃ x', x' ∈ tensorSpan Ψ ∧ CoeffsNormLeOne x' ∧ reduction x' = reduction x := ⟨x, hx, hxi, rfl⟩
-  rw [reducedAction, dif_pos h]
+  rw [reducedAction, dite_eq_left h]
   obtain ⟨h1, h2, h3⟩ := Classical.choose_spec h
   exact reduction_automorphismAction_eq_of_reduction_eq hb hAtt hg h1 h2 hx hxi h3
 

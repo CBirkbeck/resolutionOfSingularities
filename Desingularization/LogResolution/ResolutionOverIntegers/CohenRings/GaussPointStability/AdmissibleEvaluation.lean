@@ -12,11 +12,11 @@ theorem mem_of_forall_mem_spec {k K : Type u} [CommRing k] [Field K] [Algebra k 
   let I : Ideal A :=
     { carrier := {a | (a : K) * x ∈ A}
       add_mem' := fun {a b} ha hb => by
-        simp only [Set.mem_setOf_eq, Subalgebra.coe_add, add_mul] at *
+        simp only [Set.mem_ofPred_eq, Subalgebra.coe_add, add_mul] at *
         exact A.add_mem ha hb
       zero_mem' := by simp
       smul_mem' := fun c a ha => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul, mul_assoc] at *
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul, mul_assoc] at *
         exact A.mul_mem c.2 ha }
   by_contra hxA
   have hI : I ≠ ⊤ := by

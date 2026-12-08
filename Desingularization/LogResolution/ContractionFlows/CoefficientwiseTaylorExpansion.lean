@@ -110,12 +110,12 @@ theorem flowInCoords_spec {p : ℕ} [Fact p.Prime] [CharP P p] (tay' : K' →+* 
   have h0 : ∀ i I, coeff (I.optionElim 0) (flowInCoords tay' ψ u i) =
       coeff I (X i : MvPowerSeries (Fin n) P) := by
     intro i I
-    rw [coeff_optionElim_flowInCoords, if_pos rfl, hψc, htu, map_add]
+    rw [coeff_optionElim_flowInCoords, ite_eq_left rfl, hψc, htu, map_add]
     ring
   have hpos : ∀ i m I, 0 < m → coeff (I.optionElim m) (flowInCoords tay' ψ u i) =
       coeff I (tay' (PowerSeries.coeff m (ψ (u i)))) := by
     intro i m I hm
-    rw [coeff_optionElim_flowInCoords, if_neg hm.ne', sub_zero]
+    rw [coeff_optionElim_flowInCoords, ite_eq_right hm.ne', sub_zero]
   have hcc : ∀ i, constantCoeff (flowInCoords tay' ψ u i) = 0 := by
     intro i
     rw [← coeff_zero_eq_constantCoeff_apply, zero_eq_optionElim_zero, h0,

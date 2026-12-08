@@ -33,7 +33,7 @@ theorem mem_span_fractionRelations_of_sum_mul_eq_zero {s : ℕ} {κ : Type} [Fin
   have h2 : 1 < ‖x‖ := by rw [hx2]; norm_num
   letI := nontriviallyNormedField Pc x (subfield_subset_closure_adjoinSubfield hPc hxP) h2
   haveI : CompleteSpace Pc := by exact hcl0.completeSpace_coe
-  have hcl := Submodule.closed_of_finiteDimensional (Submodule.span Pc (fractionRelations P w Pc (Sum.elim b t)))
+  have hcl := Submodule.isClosed_of_finiteDimensional (Submodule.span Pc (fractionRelations P w Pc (Sum.elim b t)))
   refine hcl.closure_subset ?_
   rw [Metric.mem_closure_iff]
   intro ε hε

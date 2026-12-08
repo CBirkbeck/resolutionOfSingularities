@@ -25,7 +25,7 @@ theorem sub_mul_not_mem_maximalIdeal_sq {B : Type u} [CommRing B] [IsLocalRing B
     rfl
   have := (linearIndependent_iff'.1 hli) {Sum.inl a, Sum.inl b}
     (fun j => if j = Sum.inl a then 1 else -(algebraMap B (ResidueField B) s))
-    (by rw [Finset.sum_pair hne]; simp only [if_pos rfl, if_neg hne.symm]; exact h0) (Sum.inl a) (by simp)
+    (by rw [Finset.sum_pair hne]; simp only [ite_eq_left rfl, ite_eq_right hne.symm]; exact h0) (Sum.inl a) (by simp)
   simp at this
 
 end Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.LabelledSncCoordinates

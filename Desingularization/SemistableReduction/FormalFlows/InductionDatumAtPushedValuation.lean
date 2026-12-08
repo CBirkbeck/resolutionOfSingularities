@@ -129,9 +129,9 @@ theorem existsInductionDatumAtPushedValuation_of_torus_and_series (h1 : PushedFi
         refine isTorus_append_left _ Φu.g ⟨Fin.castAdd X.e lu, hK₀fix, fun i' => ?_⟩
           (fun f hf => hExtL _ f (hadj ▸ hf)) (fun i => (hExt _).2.1 i)
         refine Fin.addCases (fun i3 => ?_) (fun i3 => ?_) i'
-        · rw [if_neg (hne i3)]; exact hΦufix _ (hTMemQRange i3)
+        · rw [ite_eq_right (hne i3)]; exact hΦufix _ (hTMemQRange i3)
         · obtain rfl : i3 = 0 := Subsingleton.elim _ _
-          rw [if_pos rfl, Fin.append_left, hT₀u]; exact hΦuu
+          rw [ite_eq_left rfl, Fin.append_left, hT₀u]; exact hΦuu
     · obtain ⟨l, hLfix, hbsc⟩ := (hτB i0).1
       refine ⟨Fin.castAdd nA (Fin.natAdd (n + 2) i0), ?_⟩
       rw [hFamilyAppendRight]
@@ -205,8 +205,8 @@ theorem existsInductionDatumAtPushedValuation_of_torus_and_series (h1 : PushedFi
   · obtain ⟨l, hLfix, hbsc⟩ := (hτB i).1
     refine ⟨Fin.castAdd nA (Fin.natAdd (n + 2) i), l, fun f hf => ?_, ?_, fun i' hi' => ?_⟩
     · rw [hSFF, hFamilyAppendRight, hτBag i f (mem_adjoinTuple_of_mem _ b hf)]; exact hLfix f hf
-    · rw [hSFF, hFamilyAppendRight, hτBag i _ (mem_adjoinTuple _ b i), hbsc i, if_pos rfl]
-    · rw [hSFF, hFamilyAppendRight, hτBag i _ (mem_adjoinTuple _ b i'), hbsc i', if_neg hi']
+    · rw [hSFF, hFamilyAppendRight, hτBag i _ (mem_adjoinTuple _ b i), hbsc i, ite_eq_left rfl]
+    · rw [hSFF, hFamilyAppendRight, hτBag i _ (mem_adjoinTuple _ b i'), hbsc i', ite_eq_right hi']
   · obtain ⟨hv, hcap, hth, hSg', hco, hτ⟩ := hSAx i'
     refine ⟨hv, by rw [hcap, (hA' _).1.1, hA₁cap], ?_, ?_, fun f₀ f g f' e hf hg hf' => ?_, ?_, fun f' hf' => ?_⟩
     · show (A₁ (em i')).radius = _

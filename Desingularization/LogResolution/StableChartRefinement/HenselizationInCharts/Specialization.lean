@@ -20,8 +20,8 @@ include hG hz in
 theorem evalSeries_ne_zero_of_mem_axisRing {d : L} (hd : (d : Ω) ∈ A.Sg) (hd0 : (d : Ω) ≠ 0) : evalSeries A ((z' : Ω) * a j) d ≠ 0 := by
   intro h
   have := nnnorm_evalSeries_of_mem_axisRing A hG z' j hz hd
-  rw [h, nnnorm_zero] at this
-  exact hd0 (nnnorm_eq_zero.mp this.symm)
+  rw [h, nnNorm_zero] at this
+  exact hd0 (nnNorm_eq_zero.mp this.symm)
 
 theorem mul_mem_axisRing {f g : L} (hf : (f : Ω) ∈ A.Sg) (hg : (g : Ω) ∈ A.Sg) : ((f * g : L) : Ω) ∈ A.Sg := by
   push_cast; exact mul_mem hf hg
@@ -93,8 +93,8 @@ theorem specializationAlgHom_of_mem_axisRing {f : L} (hf : (f : Ω) ∈ A.Sg) : 
 
 theorem nnnorm_specializationAlgHom (f : L) : ‖specializationAlgHom A hG z' j hz f‖₊ = ‖(f : Ω)‖₊ := by
   obtain ⟨n, d, hn, hd, h0, e⟩ := exists_num_den_mem_axisRing A f
-  rw [specializationAlgHom_apply, specializationFun_eq_div A hG z' j hz hn hd h0 e, nnnorm_div, nnnorm_evalSeries_of_mem_axisRing A hG z' j hz hn, nnnorm_evalSeries_of_mem_axisRing A hG z' j hz hd]
-  rw [← e]; push_cast; rw [nnnorm_mul, mul_div_cancel_right₀ _ (nnnorm_ne_zero_iff.mpr h0)]
+  rw [specializationAlgHom_apply, specializationFun_eq_div A hG z' j hz hn hd h0 e, nnNorm_div, nnnorm_evalSeries_of_mem_axisRing A hG z' j hz hn, nnnorm_evalSeries_of_mem_axisRing A hG z' j hz hd]
+  rw [← e]; push_cast; rw [nnNorm_mul, mul_div_cancel_right₀ _ (nnNorm_ne_zero_iff.mpr h0)]
 
 end
 end BoundedCoefficients

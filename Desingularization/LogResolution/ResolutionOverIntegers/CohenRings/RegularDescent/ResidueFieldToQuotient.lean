@@ -36,7 +36,7 @@ theorem exists_isMaximal_le_not_mem (q : Ideal A) [hq : q.IsPrime] (hmq : ∀ c 
   have hF : Ideal.Quotient.mk q F0 ∉ (⊥ : Ideal (A ⧸ q)).jacobson := by
     rw [hj, Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem]; exact hF0
   rw [Ideal.jacobson, Ideal.mem_sInf] at hF
-  push_neg at hF
+  push Not at hF
   obtain ⟨M, ⟨-, hM⟩, hFinsetMem⟩ := hF
   refine ⟨M.comap (Ideal.Quotient.mk q), Ideal.comap_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective,
     fun a ha => ?_, hFinsetMem⟩

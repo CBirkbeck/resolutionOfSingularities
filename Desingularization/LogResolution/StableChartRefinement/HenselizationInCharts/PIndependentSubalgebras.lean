@@ -190,8 +190,8 @@ theorem exists_fg_subalgebra_isPIndependent_spanning (p : ℕ) [hp : Fact p.Prim
     obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 (hle' (show (⟨f, hf⟩ : R) ∈ m from hf1))
     refine ⟨fun i => if h : i ∈ U then c ⟨i, h⟩ else 0, fun i => by
       by_cases h : i ∈ U
-      · simp only [dif_pos h]; exact (c _).2
-      · simp only [dif_neg h]; exact zero_mem _, ?_⟩
+      · simp only [dite_eq_left h]; exact (c _).2
+      · simp only [dite_eq_right h]; exact zero_mem _, ?_⟩
     rw [← Finset.sum_attach, show f = _ from (congrArg Subtype.val hc).symm]
     simp [tR]
   · rintro b hbR ⟨u, hu, hu1, α, hb⟩

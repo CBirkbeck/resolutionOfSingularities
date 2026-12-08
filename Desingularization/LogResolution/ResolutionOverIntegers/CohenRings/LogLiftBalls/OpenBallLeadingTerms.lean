@@ -187,10 +187,10 @@ theorem openBallIffSameLeadingTerms (V : PerfectCompleteValuation p O) (n : ℕ)
     (fun i hi => ne_zero_of_prod_pow_ne_zero hj.2.1 i (C.α_pos i hi))
   · intro i hi
     obtain ⟨w, hw, he⟩ := hj.1 i hi
-    simp only [StrictLogChart.logFactor, if_pos hi, he]
+    simp only [StrictLogChart.logFactor, ite_eq_left hi, he]
     exact untiltNorm_teichmuller_mul_unit V hN hξ' _ hw
   · intro i hi
-    simp only [StrictLogChart.logFactor, if_neg hi, map_one]
+    simp only [StrictLogChart.logFactor, ite_eq_right hi, map_one]
     exact (hN _ hξ').2.2.2.2.2.2.2.2.2.1 1 isUnit_one
   · intro i
     exact v_coeff_zero_lt_one_of_untiltNorm_lt_one V hN hξ' _ ((BallRadius.untiltNorm_le_of_mem_span V (hs (C.coord i))).trans_lt hϖ)

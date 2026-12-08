@@ -67,7 +67,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
     intro i
     rw [MvPowerSeries.X_pow_dvd_iff]
     intro m hm
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     omega
   choose q hq using hdvd
@@ -79,7 +79,7 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
   by_cases hall : ∀ i, m i ≤ N
   · rw [hg m hall, Finset.sum_eq_zero]
     intro i _
-    rw [hP, if_neg]
+    rw [hP, ite_eq_right]
     rintro ⟨h1, -⟩
     exact absurd (hall i) (by omega)
   · push Not at hall
@@ -88,9 +88,9 @@ theorem exists_eq_sum_X_pow_mul_of_coeff_eq_zero {R : Type*} [CommRing R] {n : �
       by_contra h
       exact hmin j (by simp only [Set.mem_ofPred_eq]; omega) hj
     rw [Finset.sum_eq_single i0]
-    · rw [hP, if_pos ⟨hi0, hmin'⟩]
+    · rw [hP, ite_eq_left ⟨hi0, hmin'⟩]
     · intro j _ hj
-      rw [hP, if_neg]
+      rw [hP, ite_eq_right]
       rintro ⟨h1, h2⟩
       rcases lt_or_gt_of_ne hj with h | h
       · exact hmin j h1 h

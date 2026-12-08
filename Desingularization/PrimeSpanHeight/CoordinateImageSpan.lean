@@ -39,7 +39,7 @@ theorem apply_notMem_span_image_of_notMem (hspan : Ideal.span (Set.range z) = ma
       refine Ideal.span_mono ?_ h
       apply Set.image_mono
       intro x hx
-      simp only [Finset.coe_erase, Finset.coe_univ, Set.mem_diff, Set.mem_univ, Set.mem_singleton_iff, true_and]
+      simp only [Finset.coe_erase, Finset.coe_univ, Set.mem_sdiff, Set.mem_univ, Set.mem_singleton_iff, true_and]
       rintro rfl; exact hj hx
     · exact Ideal.subset_span ⟨l, by simp [hl], rfl⟩
   have heq : maximalIdeal R = Ideal.span E :=

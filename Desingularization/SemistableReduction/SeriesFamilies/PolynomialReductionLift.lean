@@ -43,10 +43,10 @@ theorem coeff_reducePolynomial {ρ : ℕ} (q : MvPolynomial (Fin ρ) K) (hq : �
   simp only [MvPolynomial.coeff_monomial]
   by_cases hα : α ∈ q.support
   · rw [Finset.sum_eq_single α]
-    · rw [if_pos rfl, dif_pos (hq α)]
-    · intro b _ hb; rw [if_neg hb]
+    · rw [ite_eq_left rfl, dite_eq_left (hq α)]
+    · intro b _ hb; rw [ite_eq_right hb]
     · intro h; exact absurd hα h
-  · rw [Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = α) => hα (h ▸ hb))]
+  · rw [Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = α) => hα (h ▸ hb))]
     have h0 : q.coeff α = 0 := MvPolynomial.notMem_support_iff.mp hα
     have : (⟨q.coeff α, hq α⟩ : z) = 0 := Subtype.ext h0
     rw [this, map_zero]
@@ -59,7 +59,7 @@ theorem support_reducePolynomial_subset {ρ : ℕ} (q : MvPolynomial (Fin ρ) K)
   apply hα
   unfold reducePolynomial
   rw [MvPolynomial.coeff_sum]
-  exact Finset.sum_eq_zero fun b hb => by rw [MvPolynomial.coeff_monomial, if_neg (fun (h' : b = α) => h (h' ▸ hb))]
+  exact Finset.sum_eq_zero fun b hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right (fun (h' : b = α) => h (h' ▸ hb))]
 
 noncomputable def liftPolynomial {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) : MvPolynomial (Fin ρ) K :=
   ∑ α ∈ qb.support, MvPolynomial.monomial α
@@ -74,10 +74,10 @@ theorem coeff_liftPolynomial {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing
   simp only [MvPolynomial.coeff_monomial]
   split_ifs with hα
   · rw [Finset.sum_eq_single α]
-    · rw [if_pos rfl]
-    · intro b _ hb; rw [if_neg hb]
+    · rw [ite_eq_left rfl]
+    · intro b _ hb; rw [ite_eq_right hb]
     · intro h; exact absurd hα h
-  · exact Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = α) => hα (h ▸ hb))
+  · exact Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = α) => hα (h ▸ hb))
 
 theorem coeff_liftPolynomial_mem {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) (α : Fin ρ →₀ ℕ) :
     (liftPolynomial z qb).coeff α ∈ z := by
@@ -90,16 +90,16 @@ theorem coeff_eq_residue_coeff_liftPolynomial {ρ : ℕ} (qb : MvPolynomial (Fin
   classical
   by_cases hα : α ∈ qb.support
   · have e : (⟨(liftPolynomial z qb).coeff α, coeff_liftPolynomial_mem z qb α⟩ : z) = (IsLocalRing.residue_surjective (R := z) (qb.coeff α)).choose :=
-      Subtype.ext (by show (liftPolynomial z qb).coeff α = _; rw [coeff_liftPolynomial, if_pos hα])
+      Subtype.ext (by show (liftPolynomial z qb).coeff α = _; rw [coeff_liftPolynomial, ite_eq_left hα])
     rw [e, (IsLocalRing.residue_surjective (R := z) (qb.coeff α)).choose_spec]
-  · have e : (⟨(liftPolynomial z qb).coeff α, coeff_liftPolynomial_mem z qb α⟩ : z) = 0 := Subtype.ext (by show (liftPolynomial z qb).coeff α = ((0 : z) : K); rw [coeff_liftPolynomial, if_neg hα]; rfl)
+  · have e : (⟨(liftPolynomial z qb).coeff α, coeff_liftPolynomial_mem z qb α⟩ : z) = 0 := Subtype.ext (by show (liftPolynomial z qb).coeff α = ((0 : z) : K); rw [coeff_liftPolynomial, ite_eq_right hα]; rfl)
     rw [e, map_zero, MvPolynomial.notMem_support_iff.mp hα]
 
 theorem support_liftPolynomial_subset {ρ : ℕ} (qb : MvPolynomial (Fin ρ) (IsLocalRing.ResidueField z)) :
     (liftPolynomial z qb).support ⊆ qb.support := by
   intro α hα
   by_contra h
-  rw [MvPolynomial.mem_support_iff, coeff_liftPolynomial, if_neg h] at hα
+  rw [MvPolynomial.mem_support_iff, coeff_liftPolynomial, ite_eq_right h] at hα
   exact hα rfl
 
 theorem ratiosAlgebraicallyIndependent_reduction_of_ratiosAlgIndependentAt {ρ : ℕ} {F G : Fin ρ → MvPowerSeries σ K} (h : RatiosAlgIndependentAt z F G) :

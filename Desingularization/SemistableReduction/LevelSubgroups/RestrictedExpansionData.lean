@@ -57,7 +57,7 @@ lemma isRestricted_C (a : P) : Desingularization.NonarchimedeanAnalysis.IsRestri
   (Set.finite_singleton (0 : Fin m →₀ ℕ)).subset fun I hI => by
     by_contra h
     simp only [Set.mem_singleton_iff] at h
-    simp only [Set.mem_ofPred_eq, coeff_C, if_neg h, norm_zero] at hI
+    simp only [Set.mem_ofPred_eq, coeff_C, ite_eq_right h, norm_zero] at hI
     linarith
 
 lemma norm_coeff_expansion_le_norm (h : M) (I : Fin m →₀ ℕ) (hI : I ≠ 0) : ‖coeff I (S.ex h)‖ ≤ ‖η h‖ := by
@@ -81,7 +81,7 @@ lemma near_evalAt_expansion_of_mem_openPolydisc {z : Fin m → P} (hz : ∀ l, �
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (mul_nonneg hρ0 (norm_nonneg _)) fun I => ?_
   by_cases hI : I = 0
   · subst hI; simp [S.const]; positivity
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero, norm_mul]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero, norm_mul]
     have h1 := S.norm_coeff_expansion_le_norm h I hI
     have h2 := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 (fun l => hρ l) I
     have hd : 1 ≤ I.degree := by

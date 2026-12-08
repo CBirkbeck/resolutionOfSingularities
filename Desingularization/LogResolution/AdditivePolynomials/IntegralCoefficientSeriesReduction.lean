@@ -27,7 +27,7 @@ noncomputable def reduction (f : MvPowerSeries (Fin m) P) : MvPolynomial (Fin m)
 
 lemma coeff_reduction {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (I : Fin m →₀ ℕ) :
     (reduction f).coeff I = residue (coeff I f) := by
-  rw [reduction, dif_pos hf]; exact (exists_mvPolynomial_coeff_eq_residue hf).choose_spec I
+  rw [reduction, dite_eq_left hf]; exact (exists_mvPolynomial_coeff_eq_residue hf).choose_spec I
 
 lemma hasIntegralCoeffs_smul {c : P} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries (Fin m) P} (hf : HasIntegralCoeffs f) : HasIntegralCoeffs (c • f) := fun I => by
   rw [map_smul, smul_eq_mul, norm_mul]; nlinarith [norm_nonneg c, norm_nonneg (coeff I f), hf I]
@@ -80,10 +80,10 @@ lemma reduction_X (l : Fin m) : reduction (X l : MvPowerSeries (Fin m) P) = MvPo
   have hr : Desingularization.NonarchimedeanAnalysis.IsRestricted (X l : MvPowerSeries (Fin m) P) := by
     have := isRestricted_coe_mvPolynomial (P := P) (MvPolynomial.X l); simpa using this
   ext I
-  rw [coeff_reduction hr, MvPolynomial.coeff_X', coeff_X]
+  rw [coeff_reduction hr, MvPolynomial.coeff_X, coeff_X]
   by_cases h : I = Finsupp.single l 1
   · subst h; simp [residue_one]
-  · rw [if_neg h, if_neg (Ne.symm h), residue_zero]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), residue_zero]
 
 lemma reduction_C (c : P) : reduction (C c : MvPowerSeries (Fin m) P) = MvPolynomial.C (residue c) := by
   classical
@@ -93,7 +93,7 @@ lemma reduction_C (c : P) : reduction (C c : MvPowerSeries (Fin m) P) = MvPolyno
   rw [coeff_reduction hr, MvPolynomial.coeff_C, coeff_C]
   by_cases h : I = 0
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h), residue_zero]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), residue_zero]
 
 lemma reduction_eq_zero_iff {f : MvPowerSeries (Fin m) P} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (hf1 : HasIntegralCoeffs f) :
     reduction f = 0 ↔ ∀ I, ‖coeff I f‖ < 1 := by

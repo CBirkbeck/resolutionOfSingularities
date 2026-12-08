@@ -42,7 +42,7 @@ theorem chartProperty_of_laurentPolynomialValueConstOnBall [IsLocalRing k] (hTC 
   have hr1 := ClosedMoveCenterChart.untiltIdealNorm_boundaryIdeal_pow_lt_one (N := N) (X' := X') hb.1 hP
   obtain ⟨j', τ', hlQ, hsc, hd⟩ :=
     hBR K K' p O V hac hCy F₀.π F₀.X (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_of_isNormalVariety F₀.var) _ c P Q j τ _ false hlP hr1.le (fun _ => hr1) hball
-  rw [if_neg Bool.false_ne_true] at hd
+  rw [ite_eq_right Bool.false_ne_true] at hd
   have hd1 : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' : ℝ) < 1 := by exact_mod_cast hd.trans_lt hr1
   obtain ⟨wQ, hwQ⟩ := hT mt t K' p O V hCy Q
   have hmR : ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ R₀ := (hB.spec_iff.1 hR₀A).2.1 (∏ i, c.xA i ^ c.C.α i : c.A).2
@@ -87,7 +87,7 @@ theorem chartProperty_of_laurentPolynomialValueConstOnBall [IsLocalRing k] (hTC 
   have hvQv : ∀ i, wQ.v (X'.v i) = wP.v (X'.v i) := by
     intro i
     obtain ⟨vb, cc, htP, htQ, hcc⟩ := htilt i
-    rw [if_neg Bool.false_ne_true] at hcc
+    rw [ite_eq_right Bool.false_ne_true] at hcc
     rw [hwQ.2, hwP.2, seminorm_eq_v_of_isTiltAt hCy htP, seminorm_eq_v_of_isTiltAt hCy htQ, map_mul, hcc, mul_one]
   have hvQ : ∀ i, IsUnitIn wQ.R (X'.v i) := by
     intro i

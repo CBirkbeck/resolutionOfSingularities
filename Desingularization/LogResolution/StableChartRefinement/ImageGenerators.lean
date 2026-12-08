@@ -138,13 +138,13 @@ theorem hasLocalMonomialization_fieldRange_of_isTorusAction [Desingularization.L
       · obtain ⟨x, rfl⟩ := AlgHom.mem_fieldRange.1 hf
         exact hfix _ ((le_sup_left : K₀ ≤ adjoinTuple K₀ T) x.2)
       · refine Fin.lastCases ?_ (fun i'' => ?_) i'
-        · rw [if_pos rfl, imageGeneratorsSnocParameter_last]; exact hl
-        · rw [if_neg (Fin.castSucc_ne_last i''), imageGeneratorsSnocParameter_castSucc]
+        · rw [ite_eq_left rfl, imageGeneratorsSnocParameter_last]; exact hl
+        · rw [ite_eq_right (Fin.castSucc_ne_last i''), imageGeneratorsSnocParameter_castSucc]
           exact hfix _ (Desingularization.LogResolution.AdditiveWords.GaussTupleAppend.apply_mem_sup_adjoin_range K₀ T i'')
     · obtain ⟨Φ, ⟨l, hK, hT⟩, hu⟩ := htor i₀
       refine ⟨castOfFieldEq heq.symm Φ, l, hK, fun i' => ?_⟩
       refine Fin.lastCases ?_ (fun i'' => ?_) i'
-      · rw [if_neg (Fin.castSucc_ne_last i₀).symm, imageGeneratorsSnocParameter_last]; exact hu
+      · rw [ite_eq_right (Fin.castSucc_ne_last i₀).symm, imageGeneratorsSnocParameter_last]; exact hu
       · simp only [imageGeneratorsSnocParameter_castSucc, Fin.castSucc_inj]
         exact hT i''
   have hthick : Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.IsThick (normValuation _) (baseFieldImage Y) := by

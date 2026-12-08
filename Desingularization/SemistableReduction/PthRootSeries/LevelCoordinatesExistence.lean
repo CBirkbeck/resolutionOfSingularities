@@ -167,7 +167,7 @@ theorem isIntegralCoordinateSystem_succ_frobeniusSubst (H : TaylorMapHypotheses 
           ext m
           by_cases hm : m = L.m₀
           · subst hm; simp [Nat.mul_div_cancel' hdvd]
-          · rw [Finsupp.update_apply, if_neg hm, Finsupp.update_apply, if_neg hm]
+          · rw [Finsupp.update_apply, ite_eq_right hm, Finsupp.update_apply, ite_eq_right hm]
         rw [hidx]
       · have hK0 : K L.m₀ ≠ 0 := fun h0 => hdvd (by rw [h0]; exact dvd_zero p)
         set K' := K - Finsupp.single L.m₀ 1 with hK'

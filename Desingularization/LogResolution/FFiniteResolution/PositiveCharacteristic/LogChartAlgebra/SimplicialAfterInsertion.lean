@@ -63,7 +63,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpecPr
       refine ⟨hmRR' hm, funext fun ξ => ?_⟩
       show ∑ x, Φ ξ x * (ord π x.1 m : ℚ) = (ord π ξ.1 m : ℚ)
       by_cases hξ : ξ = o
-      · have hΦ : Φ ξ = v := if_pos hξ
+      · have hΦ : Φ ξ = v := ite_eq_left hξ
         rw [hΦ, hξ]
         show ∑ x, v x * (ord π x.1 m : ℚ) = (ord π ζ m : ℚ)
         have hfη : (components V π η).Finite := hfC.subset hηR
@@ -77,7 +77,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpecPr
         rw [← e2, ← hord m hm]
         have : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
         field_simp
-      · have hΦ : Φ ξ = Pi.single (g ξ) 1 := if_neg hξ
+      · have hΦ : Φ ξ = Pi.single (g ξ) 1 := ite_eq_right hξ
         rw [hΦ]
         simp [Pi.single_apply, hg ξ hξ]
     · intro m' hm'
@@ -94,7 +94,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpecPr
         have := h1x.2.1; have := h2x.2.1; field_simp
       rw [this]; exact isUnitIn_of_le hx.2.1 hu
   have h2 : IsStarSubdivisionCone Φ o g v := by
-    refine ⟨if_pos rfl, fun ξ hξ => if_neg hξ, fun ξ ξ₂ hξ hξ₂ he => ?_, hv0⟩
+    refine ⟨ite_eq_left rfl, fun ξ hξ => ite_eq_right hξ, fun ξ ξ₂ hξ hξ₂ he => ?_, hv0⟩
     apply Subtype.ext; rw [← hg ξ hξ, ← hg ξ₂ hξ₂, he]
   let e : {ξ : components W π R' // ξ ≠ o} ≃ components W π ρ :=
     { toFun := fun ξ => ⟨ξ.1.1, by rw [hρeq]; exact memρ ξ.1 ξ.2⟩
@@ -115,7 +115,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpecPr
     · intro m hm
       refine ⟨monomials_subset_of_le hI hV hπV hRV hρV hRρ hm, funext fun ξ => ?_⟩
       show ∑ x, Φ ξ.1 x * (ord π x.1 m : ℚ) = (ord π ξ.1.1 m : ℚ)
-      have hΦ : Φ ξ.1 = Pi.single (g ξ.1) 1 := if_neg ξ.2
+      have hΦ : Φ ξ.1 = Pi.single (g ξ.1) 1 := ite_eq_right ξ.2
       rw [hΦ]
       simp [Pi.single_apply, hg ξ.1 ξ.2]
     · intro m' hm'
@@ -140,7 +140,7 @@ theorem isSimplicial_of_dominates_of_components_eq_insert (hB : SubalgebraSpecPr
         exact_mod_cast ord_nonneg hL (isPoint_of_mem hV x.2.1) x.2.2.2 (hmx _ x.2 hmρ)
       · refine ⟨⟨j, hjR⟩, Finset.mem_univ _, ?_⟩
         show 0 < v ⟨j, hjR⟩ * (ord π j mρ : ℚ)
-        have hv : v ⟨j, hjR⟩ = 1 / c := if_pos hjη
+        have hv : v ⟨j, hjR⟩ = 1 / c := ite_eq_left hjη
         have hne : ord π j mρ ≠ 0 := fun h0 => hjρ ⟨hjη.1, (hmρz j hjR).2 h0, hjη.2.2⟩
         have hnn := ord_nonneg hL (isPoint_of_mem hV hjR.1) hjR.2.2 (hmx _ hjR hmρ)
         rw [hv]

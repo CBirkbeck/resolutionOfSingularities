@@ -81,7 +81,7 @@ theorem exists_finite_generators_componentPreimage_of_le {A : Subalgebra (Desing
         exact ⟨hx, fun h' => absurd h' hRO⟩
     rw [hpre]
     have h1 : (1 : K) ∈ spanIn R (L ∪ Gm) := by
-      obtain ⟨x, hxR, hxO⟩ := SetLike.not_le_iff_exists.1 hRO
+      obtain ⟨x, hxR, hxO⟩ := IsConcreteLE.not_le_iff_exists.1 hRO
       obtain ⟨a, ha, b, hbA, hbu, rfl⟩ := (hb.spec_iff.1 hRA).2.2 x hxR
       have hbO : b ∈ h.O := hAO hbA
       have hρb : h.ρ ⟨b, hbO⟩ = 0 := by

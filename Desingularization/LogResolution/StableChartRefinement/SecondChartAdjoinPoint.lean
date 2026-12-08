@@ -35,7 +35,7 @@ theorem apply_evalThroughSecondChart_ne_zero [CompleteSpace Ω] (hB : IsLargeHah
     (h1 : ‖eval₂ (X.C₂.R.val : X.C₂.R →+* Ω) a Pg‖₊ = 1) : π ⟨evalThroughSecondChart Z Pg, evalThroughSecondChart_mem_centerSubalgebraAdjoin Z Pg⟩ ≠ 0 := by
   have hu := nnnorm_evalThroughSecondChart_eq_one hB Z hGQ Pg h1
   have hw : normValuation Ω (evalThroughSecondChart Z Pg) = 1 := by rw [normValuation_apply]; exact hu
-  have h0 : evalThroughSecondChart Z Pg ≠ 0 := by intro h; rw [h, nnnorm_zero] at hu; exact zero_ne_one hu
+  have h0 : evalThroughSecondChart Z Pg ≠ 0 := by intro h; rw [h, nnNorm_zero] at hu; exact zero_ne_one hu
   exact map_ne_zero_of_inv_mem π _ (inv_mem_centerSubalgebra (evalThroughSecondChart_mem_centerSubalgebraAdjoin Z Pg) hw) h0
 
 theorem norm_apply_evalThroughSecondChart_eq_one [CompleteSpace Ω] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y) (hGQ : IsGaussTuple (normValuation Ω) Z.Qb.fieldRange.val a 1)
@@ -72,7 +72,7 @@ theorem norm_extendedSecondChartPoint_le_one_and_lt_one (hπ : IsCentredPoint (c
   intro z
   obtain ⟨g, hg, h, hh, h1, hz⟩ := z.2
   have h1' : ‖h‖₊ = 1 := by rw [← normValuation_apply]; exact h1
-  have h0 : h ≠ 0 := by intro h0; rw [h0, nnnorm_zero] at h1'; exact zero_ne_one h1'
+  have h0 : h ≠ 0 := by intro h0; rw [h0, nnNorm_zero] at h1'; exact zero_ne_one h1'
   obtain ⟨Pg, hPg⟩ := MonomialElements.exists_eval₂_eq_of_mem_sup_adjoin X.C₂.R a hg
   obtain ⟨Ph, hPh⟩ := MonomialElements.exists_eval₂_eq_of_mem_sup_adjoin X.C₂.R a hh
   have hgR : g ∈ centerSubalgebraSupAdjoin X.C₂ a := Desingularization.LogResolution.LocalMonomialization.le_centerSubalgebra _ hg
@@ -93,7 +93,7 @@ theorem norm_extendedSecondChartPoint_le_one_and_lt_one (hπ : IsCentredPoint (c
   apply norm_evalThroughSecondChart_lt_one Z hGaussTupleAdjoin Pg
   rw [← hPg]
   have : ‖g‖ = ‖(z : Ω)‖ := by
-    have hn : ‖h‖ = 1 := by rw [← coe_nnnorm, h1']; rfl
+    have hn : ‖h‖ = 1 := by rw [← coe_nnNorm, h1']; rfl
     rw [hz, norm_div, hn, div_one]
   rw [this]; exact hlt
 end

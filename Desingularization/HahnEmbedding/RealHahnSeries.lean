@@ -68,7 +68,7 @@ theorem ite_exp_neg_order_add_le_max (x y : RealHahnSeries κ) :
   · simp [hx]
   by_cases hy : y = 0
   · simp [hy]
-  rw [if_neg hx, if_neg hy]
+  rw [ite_eq_right hx, ite_eq_right hy]
   split_ifs with h
   · exact le_max_of_le_left (Real.exp_pos _).le
   · have := HahnSeries.min_order_le_order_add (x := x.toHahnSeries) (y := y.toHahnSeries) h
@@ -86,7 +86,7 @@ noncomputable def RealHahnSeries.absoluteValue : AbsoluteValue (RealHahnSeries �
     · simp [hx]
     by_cases hy : y = 0
     · simp [hy]
-    rw [if_neg hx, if_neg hy, if_neg (mul_ne_zero hx hy), ← Real.exp_add, ← neg_add]
+    rw [ite_eq_right hx, ite_eq_right hy, ite_eq_right (mul_ne_zero hx hy), ← Real.exp_add, ← neg_add]
     exact congrArg (fun r => Real.exp (-r)) (RealHahnSeries.order_mul hx hy)
   nonneg' := fun x => by
     dsimp only
@@ -105,7 +105,7 @@ open Classical in
 theorem RealHahnSeries.norm_def (x : RealHahnSeries κ) : ‖x‖ = if x = 0 then 0 else Real.exp (-x.order) := rfl
 
 theorem RealHahnSeries.norm_of_ne_zero {x : RealHahnSeries κ} (hx : x ≠ 0) : ‖x‖ = Real.exp (-x.order) := by
-  rw [RealHahnSeries.norm_def, if_neg hx]
+  rw [RealHahnSeries.norm_def, ite_eq_right hx]
 
 instance instIsUltrametricDistRealHahnSeries : IsUltrametricDist (RealHahnSeries κ) :=
   IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm HahnSeriesApproximation.ite_exp_neg_order_add_le_max

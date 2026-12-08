@@ -196,21 +196,21 @@ theorem existsDominantCoeffInCompletion : ExistsDominantCoeffInCompletion.{u} p 
     · have h1 : e j ∈ Hs := ClosedBallIdeal.adicCompletion_mono w hle' (he j hj).1
       have h2 : (e j0)⁻¹ ∈ Hs := ClosedBallIdeal.adicCompletion_mono w hle' (he j0 hj0).2.2.1
       have h3 : ((monl j / monl j0 : l) : Ω) ∈ Hs := AdicCompletionMembership.mem_adicCompletion_of_mem w _ (hratio j hj)
-      have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := if_pos hj
+      have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := ite_eq_left hj
       rw [this]
       exact Hs.mul_mem (Hs.mul_mem h1 h2) h3
-    · have : q j = 0 := if_neg hj
+    · have : q j = 0 := ite_eq_right hj
       rw [this]
       exact Hs.zero_mem
   have hφq : ∀ j : Fin (N + 1), φ j = q j * φ j0 := by
     intro j
     by_cases hj : (j : ℕ) ∈ J
-    · have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := if_pos hj
+    · have : q j = e j * (e j0)⁻¹ * ((monl j / monl j0 : l) : Ω) := ite_eq_left hj
       rw [this, (he j hj).2.2.2, (he j0 hj0).2.2.2, ← hmonl, ← hmonl, IntermediateField.coe_div]
       have h1 : (e j0) ≠ 0 := (he j0 hj0).2.1
       have h2 : ((monl j0 : l) : Ω) ≠ 0 := fun h => hmonl0 j0 (Subtype.ext h)
       field_simp
-    · have : q j = 0 := if_neg hj
+    · have : q j = 0 := ite_eq_right hj
       rw [this, zero_mul, hJ0 j hj]
   refine ⟨S'', hCS'', fun x hx => hS'S'' (hS1S' hx), j0, (Finset.mem_filter.1 hj0).2,
     hMh2 _ (Finset.mem_image.2 ⟨j0, hj0, rfl⟩), fun k => ?_⟩

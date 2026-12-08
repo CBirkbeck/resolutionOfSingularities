@@ -25,7 +25,7 @@ noncomputable def translateAlgHom (hπ : IsInUnitBall C.R C.x π) (hc : ‖c‖ 
   map_one' := by
     have h1 := translateEval_eq_of_scaledCoeff_eq_zero A C z hα (π := π) (c := c) 1 (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e 1
-      rw [map_one, if_neg he] at this; exact this)
+      rw [map_one, ite_eq_right he] at this; exact this)
     rw [h1, map_one]
   map_mul' := fun f g => by
     simp only [translateEval]
@@ -41,7 +41,7 @@ noncomputable def translateAlgHom (hπ : IsInUnitBall C.R C.x π) (hc : ‖c‖ 
   commutes' := fun r => by
     have h1 := translateEval_eq_of_scaledCoeff_eq_zero A C z hα (π := π) (c := c) (algebraMap k C.R r) (fun e he => by
       have := scaledCoeff_algebraMap A C z hα e r
-      rw [if_neg he] at this; exact this)
+      rw [ite_eq_right he] at this; exact this)
     show translateEval A C z hα (π := π) (c := c) (algebraMap k C.R r) = _
     rw [h1, AlgHom.commutes]
 

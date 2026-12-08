@@ -92,7 +92,7 @@ theorem eq_X_of_subst_eq_self {κ β : Fin j → PolydiscSeries j P} (hκ0 : ∀
       rw [Finset.sum_eq_single m']
       · simp [hL]
       · intro m _ hm
-        rw [if_neg (fun h => hm ((Finsupp.single_left_inj one_ne_zero).1 h).symm), mul_zero]
+        rw [ite_eq_right (fun h => hm ((Finsupp.single_left_inj one_ne_zero).1 h).symm), mul_zero]
       · simp
   have hsubst : ∀ f : PolydiscSeries j P, subst κ f = MvPowerSeries.substAlgHom (R := P) hS f := fun f => by rw [coe_substAlgHom]
   have hkey : ∀ l, ∑ m, C (L l m) * (κ m - X m) + (subst κ (R l) - R l) = 0 := by

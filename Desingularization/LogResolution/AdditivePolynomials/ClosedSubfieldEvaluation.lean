@@ -9,7 +9,7 @@ variable {E P : Type u} [NontriviallyNormedField E] [CompleteSpace E]
   [NormedField P] [NormedAlgebra E P]
 
 lemma isClosed_of_finiteDimensional (L : IntermediateField E P) [FiniteDimensional E L] : IsClosed (L : Set P) :=
-  Submodule.closed_of_finiteDimensional (Subalgebra.toSubmodule L.toSubalgebra)
+  Submodule.isClosed_of_finiteDimensional (Subalgebra.toSubmodule L.toSubalgebra)
 
 end
 

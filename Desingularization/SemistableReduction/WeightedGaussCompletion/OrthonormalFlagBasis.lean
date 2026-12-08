@@ -38,7 +38,7 @@ theorem exists_sum_of_mem_span_image (T : Set (Fin N)) {v : K} (hv : v ∈ Submo
     obtain ⟨k, hk, rfl⟩ := hx
     refine ⟨fun k' => if k' = k then 1 else 0, fun k' hk' => ?_, ?_⟩
     · show (if k' = k then (1 : S.P) else 0) = 0
-      rw [if_neg]; rintro rfl; exact hk' hk
+      rw [ite_eq_right]; rintro rfl; exact hk' hk
     · rw [Finset.sum_eq_single k]
       · simp
       · intro b _ hb; simp [hb]
@@ -122,13 +122,13 @@ theorem exists_map_basis_sub_eq_sum_lower_add_small {σ : S.compositumClosureAdj
     have hsum : ∑ k', (e' k' : K) * W.w k' = (σ ⟨W.w i, W.basis_mem i⟩ : K) - W.w i := by
       rw [hδ, ← Finset.add_sum_erase _ _ (Finset.mem_univ i), ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
       have hei : e i = 0 := he i (lt_irrefl i)
-      simp only [e', if_pos rfl, hei, ZeroMemClass.coe_zero, zero_mul, zero_add]
+      simp only [e', ite_eq_left rfl, hei, ZeroMemClass.coe_zero, zero_mul, zero_add]
       rw [add_comm]; congr 1
       refine Finset.sum_congr rfl fun k' hk' => ?_
-      rw [if_neg (Finset.ne_of_mem_erase hk')]
+      rw [ite_eq_right (Finset.ne_of_mem_erase hk')]
     have h1 := W.orth e' k
     rw [hsum] at h1
-    have hek : e' k = e k := if_neg (ne_of_lt hk)
+    have hek : e' k = e k := ite_eq_right (ne_of_lt hk)
     rw [hek] at h1
     refine h1.trans ?_
     have := IsUltrametricDist.norm_add_le_max (σ ⟨W.w i, W.basis_mem i⟩ : K) (-W.w i)

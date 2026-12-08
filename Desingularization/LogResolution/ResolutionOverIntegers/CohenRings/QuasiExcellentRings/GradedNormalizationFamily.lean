@@ -194,11 +194,11 @@ theorem finiteType_homogeneousIntegralClosure_and_finite_zero (hG : GradedQuotie
         by_cases hn : n ≤ 0
         · have hn0 : n = 0 := Nat.le_zero.1 hn
           subst hn0
-          rw [if_pos le_rfl, Nat.sub_zero]
+          rw [ite_eq_left le_rfl, Nat.sub_zero]
           obtain ⟨r, hr⟩ := exists_decompose_zero_inclusion_eq_algebraMap (c x)
           rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, hr, ← Algebra.smul_def]
           exact Submodule.smul_mem _ r (Submodule.subset_span (Finset.mem_filter.2 ⟨hx, hxn⟩))
-        · rw [if_neg hn]; exact zero_mem _
+        · rw [ite_eq_right hn]; exact zero_mem _
       · rw [Submodule.span_le]
         intro x hx
         exact (Finset.mem_filter.1 hx).2

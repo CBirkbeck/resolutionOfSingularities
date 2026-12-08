@@ -33,8 +33,8 @@ lemma formalPartialDeriv_comp_translateSubst {x : Fin j → P} (hx : Desingulari
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) F) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   obtain ⟨ρ, h0, h1, hA, -⟩ := exists_isAdmissibleSubst_translateSubst hx
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp hA h0 h1 hF b, Finset.sum_eq_single b]
-  · rw [formalPartialDeriv_translateSubst, if_pos rfl, mul_one]
-  · intro a _ hab; rw [formalPartialDeriv_translateSubst, if_neg hab, mul_zero]
+  · rw [formalPartialDeriv_translateSubst, ite_eq_left rfl, mul_one]
+  · intro a _ hab; rw [formalPartialDeriv_translateSubst, ite_eq_right hab, mul_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
 lemma coeff_single_one_eq_constantCoeff_formalPartialDeriv (b : Fin j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -45,7 +45,7 @@ theorem coeff_single_one_mvTaylorShiftSubConst {x : Fin j → P} (hx : Desingula
     coeff (Finsupp.single b 1) (mvTaylorShiftSubConst x F) = Desingularization.NonarchimedeanAnalysis.evalTsum x (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   classical
   have hne : (Finsupp.single b 1 : Fin j →₀ ℕ) ≠ 0 := by simp
-  rw [mvTaylorShiftSubConst, map_sub, coeff_C, if_neg hne, sub_zero, coeff_single_one_eq_constantCoeff_formalPartialDeriv,
+  rw [mvTaylorShiftSubConst, map_sub, coeff_C, ite_eq_right hne, sub_zero, coeff_single_one_eq_constantCoeff_formalPartialDeriv,
     formalPartialDeriv_comp_translateSubst hx (hasBoundedCoeffs_of_coeffNormLeOne hF), constantCoeff_comp_translateSubst hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (hasBoundedCoeffs_of_coeffNormLeOne hF) b)]
 
 end

@@ -52,13 +52,13 @@ theorem exists_index_of_extendsFixing_isCoordinateTorus {i : K →ₐ[k] K'} {u 
     rw [extendsFixing_apply_eq_map hx, h0 g hg, map_C]; rfl
   · induction i' using Fin.lastCases with
     | last =>
-      rw [Fin.snoc_last, if_neg (Fin.castSucc_ne_last b).symm]
+      rw [Fin.snoc_last, ite_eq_right (Fin.castSucc_ne_last b).symm]
       have := hx.2 0; simpa using this
     | cast a =>
       rw [Fin.snoc_castSucc, extendsFixing_apply_eq_map hx, h1 a]
       by_cases hab : a = b
       · subst hab; simp [map_C]
-      · rw [if_neg hab, if_neg (fun h => hab (Fin.castSucc_injective _ h)), map_C]; rfl
+      · rw [ite_eq_right hab, ite_eq_right (fun h => hab (Fin.castSucc_injective _ h)), map_C]; rfl
 
 theorem isCoordinateTorus_extendPresentation (hG : GaussExtensionProperties k) {i : K →ₐ[k] K'} {u : K'} (hV : IsPureTranscendentalExtension i ![u]) {j : ℕ} (K₀ : IntermediateField k K)
     (χ : Fin j → K) (b : Fin j) (q : LocalPresentation k K) (hq : IsCoordinateTorus K₀ χ b q) :

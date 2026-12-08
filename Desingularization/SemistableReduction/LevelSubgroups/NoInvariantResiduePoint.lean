@@ -49,7 +49,7 @@ theorem exists_sum_mul_sub_close_to_one_of_no_invariant_point {A : Subfield P} (
         ((δ ⟨(σ i).value, (σ i).value_mem_actionRing⟩ : P) - (σ i).value) = ∑ i, x i * (w i).value := by
       refine Finset.sum_congr rfl fun i _ => ?_
       simp only [w]
-      rw [CoeffFieldCombination.mul_value, CoeffFieldCombination.sub_value, CoeffFieldCombination.mapCoeffs_value, applyOrZero, dif_pos (σ i).value_mem_actionRing]; ring
+      rw [CoeffFieldCombination.mul_value, CoeffFieldCombination.sub_value, CoeffFieldCombination.mapCoeffs_value, applyOrZero, dite_eq_left (σ i).value_mem_actionRing]; ring
     rw [hsum]
     have hle : ‖∑ i, x i * (w i).value‖ ≤ 1 :=
       IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => by

@@ -26,8 +26,8 @@ lemma pow_eq_sum_eval_powDivisionCoeff_mul_pow (F : Polynomial P) {e' : ℕ} (he
       = t ^ (e' + 1) := by
     simp only [eval_sub, eval_C, apply_ite (eval b), eval_mul, eval_X, eval_zero, sub_mul,
       Finset.sum_sub_distrib]
-    rw [Finset.sum_eq_single 0 (fun a _ ha => by rw [if_neg ha, zero_mul])
-      (fun h => absurd (Finset.mem_range.2 (Nat.succ_pos _)) h), if_pos rfl, pow_zero, mul_one, hb]
+    rw [Finset.sum_eq_single 0 (fun a _ ha => by rw [ite_eq_right ha, zero_mul])
+      (fun h => absurd (Finset.mem_range.2 (Nat.succ_pos _)) h), ite_eq_left rfl, pow_zero, mul_one, hb]
     simp only [mul_assoc, ← Finset.mul_sum]
     field_simp
     ring

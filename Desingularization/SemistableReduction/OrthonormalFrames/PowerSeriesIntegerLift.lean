@@ -29,7 +29,7 @@ lemma linearIndependent_map_mvPowerSeries {K L : Type*} [Field K] [Field L] (φ 
     simp only [Submodule.coe_sum, Submodule.coe_smul] at h2
     rw [← h2]
     refine Finset.sum_congr rfl fun β _ => ?_
-    simp only [c, dif_pos hi, Algebra.smul_def]
+    simp only [c, dite_eq_left hi, Algebra.smul_def]
     rfl
   have hbli : LinearIndependent K (fun β => (b β : L)) :=
     b.linearIndependent.map' W.subtype (Submodule.ker_subtype W)
@@ -141,13 +141,13 @@ lemma exists_norm_coeff_eq_one {m : ℕ} {f : Desingularization.NonarchimedeanAn
     · refine ⟨1 / 2, by norm_num, fun J => ?_⟩
       by_contra h; push Not at h
       have : J ∈ S := by
-        simp only [S, Set.Finite.mem_toFinset, Set.mem_setOf_eq]; exact h.le
+        simp only [S, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]; exact h.le
       rw [hS] at this; simp at this
     · obtain ⟨J₀, hJ₀, hmax⟩ := S.exists_max_image (fun J => ‖coeff J f‖) hS
       refine ⟨max (1 / 2) ‖coeff J₀ f‖, max_lt (by norm_num) (hlt J₀), fun J => ?_⟩
       by_cases h : 1 / 2 ≤ ‖coeff J f‖
       · exact le_max_of_le_right
-          (hmax J (by simp only [S, Set.Finite.mem_toFinset, Set.mem_setOf_eq]; exact h))
+          (hmax J (by simp only [S, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]; exact h))
       · push Not at h; exact le_max_of_le_left h.le
   have := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le (le_trans (norm_nonneg _) (hδ 0)) hδ
   linarith
@@ -171,7 +171,7 @@ lemma linearIndependent_seriesMonomial_of_aeval_eq_zero {R : Type*} [CommRing R]
     rw [Algebra.smul_def, seriesMonomial, Finsupp.prod_pow]
   have h0 := congrArg (MvPolynomial.coeff I) (h G hG)
   simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
-    if_pos hI, MvPolynomial.coeff_zero_apply] at h0
+    ite_eq_left hI, MvPolynomial.coeff_zero_apply] at h0
   exact h0
 
 variable {P Q : Type u} [NormedField P] [IsUltrametricDist P] [NormedField Q] [IsUltrametricDist Q]

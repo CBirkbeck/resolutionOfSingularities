@@ -29,7 +29,7 @@ theorem cardinal_pUnit_lt_resClasses : Cardinal.mk PUnit.{u + 1} < Cardinal.mk (
     have := congrArg Subtype.val he
     simp only at this
     rw [← this]; simp
-  simp only [Set.mem_setOf_eq, zero_sub, Valuation.map_neg] at hmem
+  simp only [Set.mem_ofPred_eq, zero_sub, Valuation.map_neg] at hmem
   rw [sub_zero] at h1
   exact absurd h1 (ne_of_lt hmem)
 

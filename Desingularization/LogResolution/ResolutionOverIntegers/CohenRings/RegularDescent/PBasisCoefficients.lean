@@ -97,11 +97,11 @@ theorem pow_mul_monomial_mul_eq_rotateExponent (t : ι → B) (j : ι) (c : (ι 
       (if (rotateExponent j β) j = 0 then c β * t j else c β) ^ (q+1) * monomial t (rotateExponent j β) := by
   rw [monomial_eq_pow_mul_prod_compl t j β, monomial_eq_pow_mul_prod_compl t j (rotateExponent j β), prod_rotateExponent_compl, rotateExponent_self]
   by_cases hb : β j = Fin.last q
-  · rw [hb, finRotate_last, if_pos rfl, Fin.val_last, Fin.val_zero, pow_zero, one_mul]; ring
+  · rw [hb, finRotate_last, ite_eq_left rfl, Fin.val_last, Fin.val_zero, pow_zero, one_mul]; ring
   · have h1 : ((finRotate (q+1) (β j) : Fin (q+1)) : ℕ) = β j + 1 := coe_finRotate_of_ne_last hb
     have h2 : finRotate (q+1) (β j) ≠ 0 := by
       intro h0; rw [h0] at h1; simp at h1
-    rw [if_neg h2, h1]; ring
+    rw [ite_eq_right h2, h1]; ring
 
 theorem pBasisCoeff_mul (h : IsPBasis (q+1) t) (r : B) (j : ι) :
     pBasisCoeff h (r * t j) = fun α =>
@@ -122,7 +122,7 @@ theorem pBasisCoeff_mem_span [Fact (q+1).Prime] [CharP B (q+1)] (h : IsPBasis (q
       intro r
       rw [pBasisCoeff_mul h r j]
       dsimp only
-      rw [if_pos (hα j hj)]
+      rw [ite_eq_left (hα j hj)]
       exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, hj, rfl⟩)
     | zero => intro r; rw [mul_zero, pBasisCoeff_zero]; exact Ideal.zero_mem _
     | add y z _ _ hy hz => intro r; rw [mul_add, pBasisCoeff_add]; exact Ideal.add_mem _ (hy r) (hz r)
@@ -187,12 +187,12 @@ theorem pBasisCoeff_sum_extendByZero {t : ι → B} (h : IsPBasis p t) (c' : ({i
   let e : (ι → Fin p) → B := fun α => if hα : ∀ j ∈ J, α j = 0 then c' (fun i => α i.1) else 0
   have he : ∀ γ, e (extendByZero J γ) = c' γ := by
     intro γ
-    simp only [e, dif_pos (fun j hj => extendByZero_apply_of_mem J hj), extendByZero_val]
+    simp only [e, dite_eq_left (fun j hj => extendByZero_apply_of_mem J hj), extendByZero_val]
   have hy : (∑ γ, c' γ ^ p * monomial t (extendByZero J γ)) = ∑ α, e α ^ p * monomial t α := by
     apply Fintype.sum_of_injective (extendByZero J) (extendByZero_injective J)
     · intro α hα
       have : ¬ ∀ j ∈ J, α j = 0 := fun h' => hα ⟨_, (eq_extendByZero_of_eq_zero_on J h').symm⟩
-      simp only [e, dif_neg this, zero_pow (NeZero.ne p), zero_mul]
+      simp only [e, dite_eq_right this, zero_pow (NeZero.ne p), zero_mul]
     · intro γ; rw [he]
   rw [pBasisCoeff_eq_of_eq_sum h hy, he]
 
@@ -361,7 +361,7 @@ theorem eq_zero_of_mul_eq_zero_of_isPBasis [Fact p.Prime] [CharP B p] (h : IsPBa
     have hne : rotateExponent i β i ≠ 0 := by
       rw [rotateExponent_self]; intro h0
       exact hβ ((finRotate (q+1)).injective (h0.trans (finRotate_last).symm))
-    simp only [if_neg hne, Equiv.symm_apply_apply, Pi.zero_apply] at this
+    simp only [ite_eq_right hne, Equiv.symm_apply_apply, Pi.zero_apply] at this
     exact this.symm
   have hdvd : t i ∣ b := by
     rw [eq_sum_pBasisCoeff_pow_mul_monomial h b]

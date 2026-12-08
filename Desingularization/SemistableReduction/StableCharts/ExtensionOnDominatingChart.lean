@@ -110,11 +110,11 @@ theorem existsExtensionOnDominatingChart : ExistsExtensionOnDominatingChart.{u} 
       z g π = π (C ⟨g, 𝒜.le_R i j hij (hS'R g hg)⟩) * (π (C ⟨_, hcj g hg⟩) + f' g hg π) :=
     ⟨fun g π => if hg : g ∈ S' then
       π (C ⟨g, 𝒜.le_R i j hij (hS'R g hg)⟩) * (π (C ⟨_, hcj g hg⟩) + f' g hg π) else 0,
-      fun g hg π => dif_pos hg⟩
+      fun g hg π => dite_eq_left hg⟩
   obtain ⟨r, hrdef⟩ : ∃ r : K → 𝒜.R j, ∀ g (hg : g ∈ S'),
       r g = ⟨g, 𝒜.le_R i j hij (hS'R g hg)⟩ * ⟨_, hcj g hg⟩ :=
     ⟨fun g => if hg : g ∈ S' then ⟨g, 𝒜.le_R i j hij (hS'R g hg)⟩ * ⟨_, hcj g hg⟩ else 0,
-      fun g hg => dif_pos hg⟩
+      fun g hg => dite_eq_left hg⟩
   have hz : ∀ g ∈ S', Desingularization.HenselianFunctions.IsHenselianFunctionWithResidue (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v (𝒜.R j) e) (z g) (C (r g)) := by
     intro g hg
     have h1 := hRj.1 (C ⟨g, 𝒜.le_R i j hij (hS'R g hg)⟩)
@@ -136,7 +136,7 @@ theorem existsExtensionOnDominatingChart : ExistsExtensionOnDominatingChart.{u} 
     refine ⟨hxS, fun π hπ σ hσ => ?_⟩
     have hadm := isAdmissible_evalPoint_of_mem_centredPoints 𝒜 hπ σ hσ
     have hC : ∀ a, Desingularization.HenselianFunctions.evalPoint π σ (C a) = π a := fun a => by simp [Desingularization.HenselianFunctions.evalPoint]
-    rw [hzdef x hxS, hC, hC, nnnorm_mul]
+    rw [hzdef x hxS, hC, hC, nnNorm_mul]
     obtain ⟨u, hu, hv, a, hxa⟩ := 𝒜.le_X i j hij x hx
     rw [nnnorm_apply_eq_valuation_of_eq_unit_mul_monomial 𝒜 hπ _ hu hv a hxa]
     have hc1 := norm_apply_eq_one_of_valuation_eq_one 𝒜 hπ (hcj x hxS) (hc x)

@@ -42,7 +42,7 @@ theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundPrope
   by_cases hnt : ∃ f : K, η.v f ≠ 0 ∧ η.v f ≠ 1
   swap
   · refine ⟨1, one_pos, isInvariantUnderPolydisc_of_trivial_valuation η hR (fun f => ?_) B⟩
-    push_neg at hnt
+    push Not at hnt
     by_cases h : η.v f = 0
     · exact Or.inl h
     · exact Or.inr (hnt f h)
@@ -108,7 +108,7 @@ theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundPrope
   refine ⟨r ^ Q, pow_pos hr Q, fun f _ => ⟨fun d => by simp [hR], fun d => ?_⟩⟩
   rw [radiusPow_sumElim_zero]
   by_cases h1 : (splitSum d).1 = 0
-  · rw [if_pos h1, one_mul]
+  · rw [ite_eq_left h1, one_mul]
     have hd : d = Finsupp.sumFinsuppEquivProdFinsupp.symm (0, (splitSum d).2) := by
       conv_lhs => rw [← Finsupp.sumFinsuppEquivProdFinsupp.symm_apply_apply d]
       show Finsupp.sumFinsuppEquivProdFinsupp.symm (splitSum d) = _
@@ -117,7 +117,7 @@ theorem smallFiberBallsInvariant_of_weightedBoundProperties (hWeightedBoundPrope
     rw [hψ₁, coeff_smul_subst_zero_X_pow Q hQ0, coeff_map, ← hd, valuation_contractionEmbedding hWeightedBoundProperties η hR A ω hω hfix, hWeightedBoundProperties.rp_const, map_nsmul,
       smul_eq_mul, pow_mul] at h2
     exact h2
-  · rw [if_neg h1, zero_mul, mul_zero]
+  · rw [ite_eq_right h1, zero_mul, mul_zero]
     exact η.nonneg f
 
 end SmallFiberBallsInvariant

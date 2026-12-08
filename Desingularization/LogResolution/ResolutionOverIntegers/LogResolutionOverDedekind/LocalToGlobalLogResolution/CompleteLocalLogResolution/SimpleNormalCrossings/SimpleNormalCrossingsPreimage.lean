@@ -138,7 +138,7 @@ theorem isOpen_of_mem_irreducibleComponents_of_isDomain_stalk {Y : Scheme.{u}} [
     hfin.isClosed_biUnion (fun C' h => isClosed_of_mem_irreducibleComponents C' h.1)
   have heq : Cᶜ = ⋃ C' ∈ {C' : Set Y | C' ∈ irreducibleComponents Y ∧ C' ≠ C}, C' := by
     ext x
-    simp only [Set.mem_compl_iff, Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_compl_iff, Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     constructor
     · intro hx
       refine ⟨irreducibleComponent x, ⟨irreducibleComponent_mem_irreducibleComponents x, ?_⟩,

@@ -36,16 +36,16 @@ theorem isOpenMoveSymmetric (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : �
       (if true then Vp.v (c - 1) < 1 else Vp.v c = 1) := by
     intro i
     obtain ⟨vb, cc, h1, h2, h3⟩ := hv i
-    simp only [if_true] at h3
+    simp only [ite_true] at h3
     have hVEqOne := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.v_eq_one_of_v_sub_one_lt_one h3
     obtain ⟨w, hw, hw1⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedOpenMoves.exists_mul_eq_one_of_valuation_eq_one Vp hVEqOne
     refine ⟨vb * cc, w, h2, ?_, ?_⟩
     · rw [mul_assoc, hw, mul_one]
       exact h1
-    · simp only [if_true]
+    · simp only [ite_true]
       exact BoundaryIdealNormUnderMoves.v_sub_one_lt_one_of_mul_eq_one Vp hw hw1 h3
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hTiltUniformlyNear, hdV⟩ := hmid
-  simp only [if_true] at hdV
+  simp only [ite_true] at hdV
   have hr0 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.MoveSeminorm.untiltIdealNorm_nonneg X'.F.X X'.F.π P
   have hr1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P < 1 := hP.2.2.2
   have hdR : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' : ℝ) < Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P ^ N := by
@@ -60,7 +60,7 @@ theorem isOpenMoveSymmetric (Λ : Type u) [CommRing Λ] [IsLocalRing Λ] (p : �
   have hsym : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j' j = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C j j' :=
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric Vp c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j j' j' τ τ' τ' hChartLiftP.2.1 hLQ.2.1 hLQ.2.1 hTiltUniformlyNear hTiltUniformlyNear hd1 hd1).1
   refine ⟨hQ, hP, ⟨c, j', j, τ', τ, hLQ, hChartLiftP, ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hTiltUniformlyNear, ?_⟩, hvs⟩
-  simp only [if_true]
+  simp only [ite_true]
   rw [hsym, hπ]
   exact hdV
 

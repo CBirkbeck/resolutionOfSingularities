@@ -56,7 +56,7 @@ theorem liftResidue_spec {a : Fin N → Desingularization.AbsorbingWords.RealHah
   by_cases h1 : c = 1
   · subst h1; rw [liftResidue_one]; exact ⟨one_mem _, by simp, Desingularization.AbsorbingWords.GaussPointIsometries.coeff_zero_one⟩
   have hc' : c ∈ residueFieldOfAdjoin K a ∧ c ≠ 0 ∧ c ≠ 1 := ⟨hc, h0, h1⟩
-  have e : liftResidue K a c = Classical.choose hc'.1 := by simp only [liftResidue, dif_pos hc']
+  have e : liftResidue K a c = Classical.choose hc'.1 := by simp only [liftResidue, dite_eq_left hc']
   rw [e]
   exact Classical.choose_spec hc'.1
 

@@ -15,7 +15,7 @@ variable {A : Type u} [CommRing A] [IsNoetherianRing A]
 lemma height_le_length_of_mem_minimalPrimes_ofList (l : List A) {K : Ideal A} (hK : K ∈ (ofList l).minimalPrimes) :
     K.height ≤ l.length := by
   classical
-  have h1 := Ideal.height_le_card_of_mem_minimalPrimes_span (s := {r | r ∈ l})
+  have h1 := Ideal.height_le_ncard_of_mem_minimalPrimes_span (s := {r | r ∈ l})
     (List.finite_toSet l) hK
   refine h1.trans ?_
   rw [← List.coe_toFinset, Set.ncard_coe_finset]

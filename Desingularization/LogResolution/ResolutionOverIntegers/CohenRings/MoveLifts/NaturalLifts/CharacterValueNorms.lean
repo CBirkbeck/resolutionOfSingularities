@@ -75,12 +75,12 @@ theorem twistedPoint_of_mem_piece (hC : UntiltFieldIsValued Vp) (hQA : Q.R ∈ s
   · by_cases h : f ∈ Q.R
     · have h₀ := hiff.2 h
       unfold UntiltPoint.seminorm
-      rw [dif_pos h₀, dif_pos h]
+      rw [dite_eq_left h₀, dite_eq_left h]
       show ((untiltFieldNorm Vp Q.ξ (twistedSpecialization G A hA Q hAQ γ ⟨f, h₀⟩) : ℝ)) = _
       rw [hrel h h₀, (hC Q.ξ Q.dist).2.2.1, untiltFieldNorm_characterValue hC Q γ u, one_mul]
     · have h₀ : f ∉ (twistedPoint G A hA Q hAQ γ).R := fun h' => h (hiff.1 h')
       unfold UntiltPoint.seminorm
-      rw [dif_neg h₀, dif_neg h]
+      rw [dite_eq_right h₀, dite_eq_right h]
   · show _ ↔ twistedSpecialization G A hA Q hAQ γ ⟨f, h₀⟩ = algebraMap (UntiltRing Vp Q.ξ) (UntiltField Vp Q.ξ)
       (Ideal.Quotient.mk _ ((teichmullerCharacter p γ u : WittVector p O) * x))
     rw [hrel h h₀, map_mul, map_mul, ← characterValue_teichmullerUnits]

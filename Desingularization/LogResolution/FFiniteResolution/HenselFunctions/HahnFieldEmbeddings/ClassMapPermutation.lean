@@ -60,11 +60,11 @@ noncomputable def classMapElement (y₀ : PointClassOver K v ι₀) (α : Fin (M
 
 theorem classMapElement_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0) (s : κ)
     (y : S.Fiber y₀) : ((St.classMapElement hc hsh hinf hN y₀ α s).1 y).1 = St.classMap hc α s y.1 := by
-  rw [classMapElement, dif_pos hα]; rfl
+  rw [classMapElement, dite_eq_left hα]; rfl
 
 theorem classMapElement_inv_apply {y₀ : PointClassOver K v ι₀} {α : Fin (M * N) → κ} (hα : aeval α (St.reducedDenominator hc y₀) ≠ 0)
     (s : κ) (y : S.Fiber y₀) : (((St.classMapElement hc hsh hinf hN y₀ α s)⁻¹).1 y).1 = St.classMap hc α (-s) y.1 := by
-  rw [classMapElement, dif_pos hα]; rfl
+  rw [classMapElement, dite_eq_left hα]; rfl
 
 theorem wordClassMap_append {ι : Type} (A B : List (LetterSetup.Letter ι (M * N))) (x : ι → κ) (y : PointClassOver K v ι₀) :
     St.wordClassMap hc (A ++ B) x y = St.wordClassMap hc A x (St.wordClassMap hc B x y) := List.foldr_append ..
@@ -98,9 +98,9 @@ theorem classMapElement_zpow_apply {y₀ : PointClassOver K v ι₀} {α : Fin (
     (((St.classMapElement hc hsh hinf hN y₀ α s) ^ n).1 y).1 =
       (St.classMap hc α (if n < 0 then -s else s))^[n.natAbs] y.1 := by
   rcases n with k' | k'
-  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.classMapElement_pow_apply hc hsh hinf hN hα, if_neg (by omega)]
+  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.classMapElement_pow_apply hc hsh hinf hN hα, ite_eq_right (by omega)]
     rfl
-  · rw [zpow_negSucc, ← inv_pow, St.classMapElement_inv_pow_apply hc hsh hinf hN hα, if_pos (Int.negSucc_lt_zero k')]
+  · rw [zpow_negSucc, ← inv_pow, St.classMapElement_inv_pow_apply hc hsh hinf hN hα, ite_eq_left (Int.negSucc_lt_zero k')]
     rfl
 
 theorem list_prod_classMapElement_apply {m : ℕ} (ε : Fin m → ℤ) {y₀ : PointClassOver K v ι₀} (α : Fin m → Fin (M * N) → κ) (s : Fin m → κ)

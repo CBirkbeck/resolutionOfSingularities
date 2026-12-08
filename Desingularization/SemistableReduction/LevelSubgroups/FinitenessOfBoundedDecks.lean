@@ -34,7 +34,7 @@ lemma evalAt_C_mul (a : Fin j → P) (c : P) (g : Desingularization.Nonarchimede
 
 lemma pderiv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, if_neg, sub_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]
   intro h
   have := congrArg (fun F => F m) h
   simp at this
@@ -79,9 +79,9 @@ theorem finite_isDeckTransformation_displacementNorm_le (hFZ : Desingularization
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (div_pos hε (by linarith : (0:ℝ) < M + 1)) hr1
     apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) N).subset
     intro I hI
-    simp only [Set.mem_setOf_eq] at hI ⊢
+    simp only [Set.mem_ofPred_eq] at hI ⊢
     by_contra hdeg
-    push_neg at hdeg
+    push Not at hdeg
     have h1 : ‖coeff I (f i)‖ ≤ M * r ^ I.degree := by
       rw [hf, coeff_rescale, norm_mul, norm_pow, hlam]
       exact mul_le_mul_of_nonneg_right (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hbd i) I) (pow_nonneg hr0.le _)
@@ -129,7 +129,7 @@ theorem finite_isDeckTransformation_displacementNorm_le (hFZ : Desingularization
       (fun m => ?_)
     have := congr_fun he m
     simp only [hF] at this
-    exact (div_left_inj' hlam0).1 this
+    exact (div_left_inj₀ hlam0).1 this
 
 end
 end Desingularization.SemistableReduction.AnalyticFrames.PointwiseOrthonormalFrame

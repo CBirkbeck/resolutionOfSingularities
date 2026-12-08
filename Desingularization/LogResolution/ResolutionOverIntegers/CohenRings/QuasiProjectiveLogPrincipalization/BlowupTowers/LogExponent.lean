@@ -49,7 +49,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogLattice.LocalMonomialHypotheses.exists_unit_laurentMonomial_eq_mul_logExponent (H : LocalMonomialHypotheses R π xs x T α r₀ w₁) (C : LogCoordinates R (π R)) (hQ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i)
     {e : (Fin n → ℤ) × ℤ} (he : IsInLogLattice xs e) : ∃ u : K, IsUnitIn R u ∧ laurentMonomial x T e = u * unitMonomial C.e (H.logExponent C hQ e) := by
-  unfold LocalMonomialHypotheses.logExponent; rw [dif_pos he]; exact (H.exists_unit_laurentMonomial_eq_mul_unitMonomial C hQ he).choose_spec
+  unfold LocalMonomialHypotheses.logExponent; rw [dite_eq_left he]; exact (H.exists_unit_laurentMonomial_eq_mul_unitMonomial C hQ he).choose_spec
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.LogLattice.LocalMonomialHypotheses.logExponent_eq_of_eq_mul (H : LocalMonomialHypotheses R π xs x T α r₀ w₁) (C : LogCoordinates R (π R)) (hQ : ∀ a, a ∈ C.Q ↔ ∀ i, 0 ≤ a i)
     {e : (Fin n → ℤ) × ℤ} (he : IsInLogLattice xs e) {a : Fin C.r → ℤ} {u : K} (hu : IsUnitIn R u)

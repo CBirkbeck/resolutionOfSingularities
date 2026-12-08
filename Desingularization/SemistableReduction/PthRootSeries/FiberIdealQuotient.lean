@@ -21,7 +21,7 @@ lemma fiberIdeal_ne_top {z : Fin j → P} (hz : Desingularization.Nonarchimedean
   have := hB.evalTsum_basisCoeffs_eq_zero_of_mem_fiberIdeal hz hb ⟨0, hB.card_pos⟩
   simp only [boundedBasis] at this
   rw [hB.basisCoeffs_basis] at this
-  simp only [if_true, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_one] at this
+  simp only [ite_true, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_one] at this
   exact one_ne_zero this
 
 lemma sub_sum_evalTsum_smul_mem_fiberIdeal {z : Fin j → P} (hz : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc z) (x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) :

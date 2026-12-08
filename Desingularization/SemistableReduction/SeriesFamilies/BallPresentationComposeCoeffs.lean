@@ -49,7 +49,7 @@ theorem coeff_composeList_ballPresentation_mem_nonunits (hb : BirationalAlgebra.
     rw [mul_comm]
     exact nonunit_mul hb hzl hc ⟨hTz, hT⟩
   · have hpT : p.T = T := hp.1.choose_spec.2.1
-    rw [mul_one, hnT, ← hpT, p.expand_radius, coeff_C, if_neg hd₂, hWe, map_zero, map_zero, mul_zero]
+    rw [mul_one, hnT, ← hpT, p.expand_radius, coeff_C, ite_eq_right hd₂, hWe, map_zero, map_zero, mul_zero]
     exact ⟨z.zero_mem, fun h => h.2.1 rfl⟩
 
 end Desingularization.SemistableReduction.BallFamilies.BallCodimension

@@ -193,14 +193,14 @@ theorem exists_norm_coeff_eq_one_of_relation {x : Fin m → MvPowerSeries (Fin m
         rw [this, norm_zero]; exact hcpos.le
     · simp
   · refine ⟨q.1, Finset.mem_range.1 (Finset.mem_sigma.1 hq).1, q.2, ?_⟩
-    rw [if_pos (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), MvPolynomial.coeff_smul, smul_eq_mul,
+    rw [ite_eq_left (Finset.mem_range.1 (Finset.mem_sigma.1 hq).1), MvPolynomial.coeff_smul, smul_eq_mul,
       norm_mul, norm_inv, inv_mul_cancel₀ hcpos.ne']
   · have : ∑ i ∈ Finset.range n, MvPolynomial.aeval x
         (if i < n then ((G q.1).coeff q.2)⁻¹ • G i else 0) * w ^ i =
         ((G q.1).coeff q.2)⁻¹ • ∑ i ∈ Finset.range n, MvPolynomial.aeval x (G i) * w ^ i := by
       rw [Finset.smul_sum]
       refine Finset.sum_congr rfl fun i hi => ?_
-      rw [if_pos (Finset.mem_range.1 hi), map_smul, smul_mul_assoc]
+      rw [ite_eq_left (Finset.mem_range.1 hi), map_smul, smul_mul_assoc]
     rw [this, hrel, smul_zero]
 
 end

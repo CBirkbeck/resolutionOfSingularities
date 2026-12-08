@@ -65,7 +65,7 @@ theorem pointOfEval_mem_untiltTube [IsLocalRing k] (hBase : Desingularization.Lo
     OpenMoveReflexivity.idealNorm_boundaryIdeal_eq_seminorm_monomial hBase hPt S.c hlQ (by show comapBase w'.R = comapBase _; rw [hw'.1]) (fun g => hw'.2 _)]
   show (pointOfEval S hRL ξ hξ e hadm hbdd).seminorm (toExtensionField S.c (boundaryMonomial S.c)) < 1
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos (hRaQ (toExtensionField_mem_chartRing S _)), pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd _ (toExtensionField_mem_laurentSubalgebra S.c X'.v _)]
+  rw [dite_eq_left (hRaQ (toExtensionField_mem_chartRing S _)), pointOfEval_eval_of_mem_laurentSubalgebra S hRL ξ hξ e hadm hbdd _ (toExtensionField_mem_laurentSubalgebra S.c X'.v _)]
   show ((untiltFieldNorm V ξ (e ⟨toExtensionField S.c (boundaryMonomial S.c), toExtensionField_mem_laurentSubalgebra S.c X'.v _⟩) : NNReal) : ℝ) < 1
   rw [hnπ]
   exact_mod_cast S.lift.2.1.2.2

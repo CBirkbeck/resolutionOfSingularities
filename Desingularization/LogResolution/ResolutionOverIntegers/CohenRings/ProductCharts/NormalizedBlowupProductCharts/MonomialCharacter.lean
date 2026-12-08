@@ -131,7 +131,7 @@ noncomputable def monomialCharacter (q : Fin C.r → ℤ) : FractionRing O :=
   if hq : q ∈ C.Q then ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ else 1
 
 theorem monomialCharacter_eq_div {q : Fin C.r → ℤ} (hq : q ∈ C.Q) :
-    monomialCharacter Vp C hRz ψ q = ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ := dif_pos hq
+    monomialCharacter Vp C hRz ψ q = ψ ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ / z.η ⟨laurentMonomial C q, hRz (laurentMonomial_mem C hq)⟩ := dite_eq_left hq
 
 theorem laurentMonomial_add_mk {q q' : Fin C.r → ℤ} (hq : q ∈ C.Q) (hq' : q' ∈ C.Q) :
     (⟨laurentMonomial C (q + q'), laurentMonomial_mem C (C.Q.add_mem hq hq')⟩ : R) = ⟨laurentMonomial C q, laurentMonomial_mem C hq⟩ * ⟨laurentMonomial C q', laurentMonomial_mem C hq'⟩ :=

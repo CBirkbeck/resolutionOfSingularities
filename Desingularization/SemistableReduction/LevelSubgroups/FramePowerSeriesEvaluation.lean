@@ -90,10 +90,10 @@ lemma coeffNormLtOne_flow_evalFrame_sub (G : MvPolynomial (Fin U.M) (Desingulari
     rw [evalFrame, coe_eval₂Hom, eval₂_C, map_C, UnipotentFrames.linearSubst, aeval_C, evalFramePowerSeries, coe_eval₂Hom,
       algebraMap_eq, eval₂_C, PowerSeries.map_C, map_sub, PowerSeries.coeff_C]
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · rw [B.zero, if_pos rfl]
+    · rw [B.zero, ite_eq_left rfl]
       show ‖(integersSubtype U.K' o) - integersSubtype U.K' o‖ < 1
       rw [sub_self, norm_zero]; exact one_pos
-    · rw [if_neg hn.ne', sub_zero]
+    · rw [ite_eq_right hn.ne', sub_zero]
       exact norm_coeff_flow_ofBaseField_lt_one B (o : U.K') (norm_integersSubtype_le_one o) n hn
   | add G G' hG hG' =>
     rw [map_add, map_add, map_add, map_add, map_add, add_sub_add_comm]

@@ -39,7 +39,7 @@ theorem tiltCoordPrimeOrUnitOnProductChart (Vp : PerfectCompleteValuation p O) (
     (isRegularRing_quotient_span_of_isPBasisOfRing CD.pb (CD.P.σ.symm (Sum.inl k))) (fun h0 => by
       have h1 := hD (CD.P.σ.symm (Sum.inl k)) (CD.P.σ.symm (Sum.inl k))
       rw [show CD.xbD (CD.P.σ.symm (Sum.inl k)) = 0 from Subtype.ext h0, map_zero,
-        if_pos rfl] at h1
+        ite_eq_left rfl] at h1
       exact zero_ne_one h1) R hR
   rw [hXk] at key
   exact key

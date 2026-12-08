@@ -102,7 +102,7 @@ theorem exists_eq_isUnitIn_mul_monomial_one_le (hF : F ∈ R) (hF0 : F ≠ 0) :
   simp only [Pi.smul_apply, nsmul_eq_mul, Pi.add_apply] at hi
   have := hb i
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : (N : ℤ) * a i ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) (by omega)
   omega
 

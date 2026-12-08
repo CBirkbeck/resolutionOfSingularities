@@ -57,7 +57,7 @@ def IsUniformlyLinkedOnGround (Q : K →ₐ[k] Desingularization.AbsorbingWords.
 include G in
 theorem isIsometricPoint_of_mem_pointsOver {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} (hQ : Q ∈ Desingularization.AbsorbingWords.pointsOver k κ v) : PushedBall.IsIsometricPoint v' Q := fun f => by
   ext
-  simp only [coe_nnnorm]
+  simp only [coe_nnNorm]
   rw [hQ f, G.hv f]
 
 include G in

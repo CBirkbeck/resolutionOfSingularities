@@ -46,7 +46,7 @@ theorem unitMonomialExponent_injective (hVx : Desingularization.Multiplicatively
     rw [hm, norm_mul, norm_inv, h1]
     exact mul_inv_cancel₀ (norm_ne_zero_iff.2 (laurentMonomial_ne_zero hx _))
   have hw : ∏ i, normValuation (Ω) (x i) ^ a i = 1 := by
-    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnnorm, NNReal.coe_one]; exact hn)
+    have : normValuation (Ω) (laurentMonomial x a) = 1 := NNReal.eq (by rw [normValuation_apply, coe_nnNorm, NNReal.coe_one]; exact hn)
     rw [← this, laurentMonomial, map_prod]
     exact Finset.prod_congr rfl fun i _ => (map_zpow₀ _ _ _).symm
   have ha0 := hVx.2 a hw

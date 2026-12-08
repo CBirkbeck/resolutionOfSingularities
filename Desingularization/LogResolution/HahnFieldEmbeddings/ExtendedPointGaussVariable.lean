@@ -28,7 +28,7 @@ theorem extendedPoint_gaussVariable (Z : GaussExtension Y) : Z.Qb ⟨Y.u, gaussV
 theorem extendedPoint_coe_eq_embedding (Z : GaussExtension Y) (f : K) : Z.Qb ⟨(f : Ω), le_adjoinTuple_gaussVars Z f.2⟩ =
     Y.Q ⟨(f : Ω), (le_sup_left : K ≤ adjoinTuple K ![Y.u]) f.2⟩ := Z.Qb_Q _ _ rfl
 
-theorem norm_gaussVariable (Y : PushedValuationWithFamilies X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnnorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]
+theorem norm_gaussVariable (Y : PushedValuationWithFamilies X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnNorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]
 
 theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 := by
   intro h
@@ -79,7 +79,7 @@ theorem exists_norm_secondScale_div_eq_norm_monomial [CompleteSpace Ω] (hM : De
   have hq2 : ‖Z.Qb n2‖ = ‖ν2‖ := by
     rw [hn2, extendedPoint_coe_eq_embedding Z (X.ν₂ : K)]
     exact MonomialElements.norm_embedding_eq_of_isMonomial Y ⟨(X.ν₂ : K), h23⟩ hm2 _ rfl
-  have hε1' : ‖ε‖ = 1 := by have h : ‖ε‖₊ = 1 := hε1; rw [← coe_nnnorm, h]; rfl
+  have hε1' : ‖ε‖ = 1 := by have h : ‖ε‖₊ = 1 := hε1; rw [← coe_nnNorm, h]; rfl
   have e1 : ‖Z.Qb (n2 / uu)‖ = ‖ν2 / Y.u‖ := by
     rw [map_div₀, norm_div, norm_div, hq2, huu, extendedPoint_gaussVariable]
   rw [← e1, hγ', norm_mul, hε1', one_mul]

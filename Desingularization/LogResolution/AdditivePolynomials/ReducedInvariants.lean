@@ -39,7 +39,7 @@ lemma exists_evalReducedFrame_eq_reduction (y : unitBall U) : ∃ Gb, evalReduce
     refine lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (C := 1 / 2) (by norm_num) fun I => ?_)
       (by norm_num)
     have hI : (I : Fin U.M →₀ ℕ) ∉ F := I.2
-    rw [Set.Finite.mem_toFinset, Set.mem_setOf_eq, not_le] at hI
+    rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, not_le] at hI
     rw [norm_mul]
     calc ‖MvPowerSeries.coeff (I : Fin U.M →₀ ℕ) c‖ * ‖(I : Fin U.M →₀ ℕ).prod fun m e => U.x m ^ e‖
         ≤ ‖MvPowerSeries.coeff (I : Fin U.M →₀ ℕ) c‖ * 1 :=

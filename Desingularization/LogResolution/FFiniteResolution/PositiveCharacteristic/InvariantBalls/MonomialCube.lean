@@ -23,7 +23,7 @@ theorem mapSubalgebra_mem_monomialCube_iff (hB : SubalgebraSpecProperties k) (hi
     (π : IdealSheaf k K) (N : ι → ℕ) {R' : Subalgebra k K₁} :
     mapSubalgebra κ R' ∈ monomialCube i' V π v' (fun a => N (e.symm a)) ↔ R' ∈ monomialCube i V π v N := by
   unfold monomialCube
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   refine exists_congr fun R => and_congr_right fun _ => and_congr (dominates_mapSubalgebra_map_iff κ hi) ?_
   rw [← mapSubalgebra_mem_spec_iff κ hB, mapSubalgebra_normalization κ hB, mapSubalgebra_adjoin]
   suffices hS : (κ : K₁ → K₂) '' ((R.map i : Set K₁) ∪ Set.range v ∪ ⋃ a, (fun f => i f / v a) '' powIdeal π (N a) R) =
@@ -46,7 +46,7 @@ theorem mapSubalgebra_mem_monomialCube_iff (hB : SubalgebraSpecProperties k) (hi
 theorem pullbackIdeal_mapSubalgebra (hi : ∀ f, κ (i f) = i' f) (V : BirationalSpace k K) (J : IdealSheaf k K) (R' : Subalgebra k K₁) :
     pullbackIdeal i' V J (mapSubalgebra κ R') = (κ : K₁ → K₂) '' pullbackIdeal i V J R' := by
   unfold pullbackIdeal; rw [image_spanIn]; congr 1
-  ext y; simp only [Set.mem_setOf_eq, Set.mem_image]
+  ext y; simp only [Set.mem_ofPred_eq, Set.mem_image]
   constructor
   · rintro ⟨R, hR, hd, f, hf, rfl⟩
     exact ⟨i f, ⟨R, hR, (dominates_mapSubalgebra_map_iff κ hi).1 hd, f, hf, rfl⟩, hi f⟩

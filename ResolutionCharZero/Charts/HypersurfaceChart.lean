@@ -312,10 +312,10 @@ private theorem blowupChart_restrictToStrictTransform_comm (B : BlowupChart π c
     rw [substMap_appTop_coord, hM i₀, hstar, hkeyfun,
       BlowupChart.appLE_coord B (complEmb m {a} i₀)]
     by_cases hP : complEmb m {a} i₀ ∈ S ∧ complEmb m {a} i₀ ≠ s
-    · rw [if_pos hP, if_pos (hcond.mp hP)]
+    · rw [ite_eq_left hP, ite_eq_left (hcond.mp hP)]
       simp only [map_mul]
       rw [hL i₀, hL s', hs']
-    · rw [if_neg hP, if_neg (fun hh => hP (hcond.mpr hh))]
+    · rw [ite_eq_right hP, ite_eq_right (fun hh => hP (hcond.mpr hh))]
       exact hL i₀
 
 def BlowupChart.restrictToStrictTransform (B : BlowupChart π c S s)

@@ -44,7 +44,7 @@ theorem exists_isChartLift_of_isCentredAt (hI : IdealSheafProperties k) (hAC : M
     intro a s hs
     obtain ⟨h, hh⟩ := hηA a s hs
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-    rw [dif_pos h, ← hh, hN6]
+    rw [dite_eq_left h, ← hh, hN6]
   have hxα : Ideal.Quotient.mk _ c.C.monomial = c.fch.ι mm := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation.LaurentExpansion.toQuotient_boundaryMonomial c).symm
   have hgm : (untiltRingNorm V P.ξ (η c.C.monomial) : ℝ) = w.v ((mm : c.A) : K) := by rw [hvη mm _ hxα, hwv]
   have hgm0 : η c.C.monomial ≠ 0 := by

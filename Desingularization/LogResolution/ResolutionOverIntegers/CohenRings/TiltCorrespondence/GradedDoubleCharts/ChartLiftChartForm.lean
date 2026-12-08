@@ -95,12 +95,12 @@ theorem exists_residueMap_mem_range_of_isTiltIntegral {τP : TiltPoint V κ Kb} 
 
 theorem seminorm_le_one_of_isUntiltIntegral {P : UntiltPoint V Λ K t} {y : K} (h : IsUntiltIntegral P y) : P.seminorm y ≤ 1 := by
   obtain ⟨hx, b, hb⟩ := h
-  rw [UntiltPoint.seminorm, dif_pos hx, hb]
+  rw [UntiltPoint.seminorm, dite_eq_left hx, hb]
   exact_mod_cast (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.UntiltFieldNorm.untiltFieldNorm_le_one_iff V P.ξ (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V) P.dist _).2 ⟨b, rfl⟩
 
 theorem seminorm_le_one_of_isTiltIntegral {τP : TiltPoint V κ Kb} {y : Kb} (h : IsTiltIntegral τP y) : τP.seminorm y ≤ 1 := by
   obtain ⟨hx, b, hb⟩ := h
-  rw [TiltPoint.seminorm, dif_pos hx, hb, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V b]
+  rw [TiltPoint.seminorm, dite_eq_left hx, hb, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V b]
   exact_mod_cast V.le_one b
 
 theorem seminorm_tiltUniformizer_pos_and_lt_one {D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K κ Kb} {τP : TiltPoint V κ Kb} {τ : D.S →+* O} (hτ : D.IsChartForm V τP τ) :
@@ -110,7 +110,7 @@ theorem seminorm_tiltUniformizer_pos_and_lt_one {D : Desingularization.LogResolu
     rw [boundaryMonomialAt, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod]
     simp only [map_pow]
   have e := hηb D.πRb D.C.monomial D.hπb.symm
-  rw [TiltPoint.seminorm, dif_pos (hRb D.πRb), e, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V, hxa]
+  rw [TiltPoint.seminorm, dite_eq_left (hRb D.πRb), e, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap V, hxa]
   refine ⟨?_, by exact_mod_cast h1⟩
   have : V.v (boundaryMonomialAt D.C τ) ≠ 0 := fun h => h0 (V.eq_zero _ h)
   exact_mod_cast pos_iff_ne_zero.2 this

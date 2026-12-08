@@ -165,7 +165,7 @@ theorem exists_isUnitIn_weightedOrderSum_pos_of_not_le (hL : OrdIsMonoidValuatio
   obtain ⟨⟨m, hm, hmu, hmc⟩, -⟩ := hGS.gen R hRV ρ₁ hρ₁V hRρ₁
   have hclaim : ∃ ξ₀ ∈ components V (πb) η, ¬ ρ₁ ≤ ξ₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨mη, hmη, -, hmηc⟩, -⟩ := hGS.gen R hRV η hηV hRη
     have hmηρ : mη ∈ boundaryMonoid (πb) ρ₁ := boundaryMonoid_subset_of_le hI hGS hRV hρ₁V hRρ₁ hmη
     obtain ⟨η'', hη''V, hρη'', hη''S, -, hη''c⟩ := hGS.face ρ₁ hρ₁V mη hmηρ

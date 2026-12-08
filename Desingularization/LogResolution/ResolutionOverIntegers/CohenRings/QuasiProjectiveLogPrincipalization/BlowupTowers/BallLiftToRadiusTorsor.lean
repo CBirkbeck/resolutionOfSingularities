@@ -22,7 +22,7 @@ theorem exists_isTiltAt_of_seminorm_le_one (hcy : UntiltFieldIsValued Vp) (hAC :
     (h1 : P.seminorm x ≤ 1) : ∃ c : O, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P x c := by
   have hv : P.seminorm x = (untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) : ℝ) := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos hx]
+    rw [dite_eq_left hx]
   have hle : untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) ≤ 1 := by
     have h2 : (untiltFieldNorm Vp P.ξ (P.η ⟨x, hx⟩) : ℝ) ≤ 1 := hv ▸ h1
     exact_mod_cast h2

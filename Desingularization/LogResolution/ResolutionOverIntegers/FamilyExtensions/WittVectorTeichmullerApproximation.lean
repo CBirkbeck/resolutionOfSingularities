@@ -99,7 +99,7 @@ theorem teichmuller_dvd_of_eq_teichmuller_add_p_mul {z w : WittVector p K} {a : 
     have e1 : teichmuller p a * s = teichmuller p a * (teichmuller p (s.coeff 0) + (p : WittVector p K) * w') :=
       congrArg _ hw'
     linear_combination e1 - hz
-  exact ⟨w', mul_left_cancel₀ (p_nonzero p K) hpw⟩
+  exact ⟨w', mul_left_cancel₀ (p_ne_zero p K) hpw⟩
 
 theorem le_max_wittDigitNorm {z : WittVector p K} {t c : ℝ} (h : ∀ a, teichmuller p a ∣ z → t ≤ max (V.v a) c) :
     t ≤ max (wittDigitNorm p V z) c := by

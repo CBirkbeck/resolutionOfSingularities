@@ -80,7 +80,7 @@ theorem norm_pow_le_norm_sum_evalMonomial_mul_pow (hκ : ∀ c : κ, ∃ c', c' 
   obtain ⟨r0, hr0⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_supNorm_eq_nnnorm _ hc
   have hr0S : r0 ∈ S := by
     refine Finset.mem_biUnion.mpr ⟨J, Finset.mem_univ _, Finsupp.mem_support_iff.mpr ?_⟩
-    intro h; rw [h, nnnorm_zero] at hr0; exact hc (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.supNorm_eq_zero.mp hr0)
+    intro h; rw [h, nnNorm_zero] at hr0; exact hc (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.supNorm_eq_zero.mp hr0)
   have := horth (J, ⟨r0, hr0S⟩)
   rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField]
   calc ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm b (N J) : NNReal) : ℝ) ^ p = ‖c J r0 ^ p‖ := by

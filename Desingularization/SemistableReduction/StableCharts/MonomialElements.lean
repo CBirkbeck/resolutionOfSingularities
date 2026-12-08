@@ -69,7 +69,7 @@ namespace NormValuationUnitMultiple
 
 theorem normValuation_lt_iff (a b : Ω) : normValuation Ω a < normValuation Ω b ↔ ‖a‖ < ‖b‖ := by
   show ‖a‖₊ < ‖b‖₊ ↔ _
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm]
 
 theorem norm_eq_one_of_normValuation_eq_one {a : Ω} (h : normValuation Ω a = 1) : ‖a‖ = 1 := by
   have := congrArg (fun t : ℝ≥0 => (t : ℝ)) h
@@ -149,7 +149,7 @@ theorem unitBallEq_of_localHenselization_eq (Z : LaterGaussExtension Y) (D : Des
         show C'.x (Fin.cast hr.symm i₀) = C'.x (Fin.cast hr.symm i₀) / C₀.x i₀ * f
         rw [hf, div_mul_cancel₀ _ (C₀.monomialCoordinates_ne_zero i₀)]
       have := (NormValuationUnitMultiple.normValuation_map_sub_lt_iff_of_eq_mul_unit S π h1 f z ε hz hε1).1 (h2 _ z rfl)
-      rwa [hf] at this ⊢
+      rw [hf] at this ⊢ <;> assumption
     · rintro ⟨h1, h2⟩
       refine ⟨h1, fun i f hf => ?_⟩
       obtain ⟨hεL, hε1⟩ := hx i
@@ -159,7 +159,7 @@ theorem unitBallEq_of_localHenselization_eq (Z : LaterGaussExtension Y) (D : Des
         show (f : Ω) = C'.x i / C₀.x (Fin.cast hr i) * C₀.x (Fin.cast hr i)
         rw [hf, div_mul_cancel₀ _ (C₀.monomialCoordinates_ne_zero _)]
       have := (NormValuationUnitMultiple.normValuation_map_sub_lt_iff_of_eq_mul_unit S π h1 y f ε hz hε1).2 (h2 _ y rfl)
-      rwa [hf] at this ⊢
+      rw [hf] at this ⊢ <;> assumption
   exact exists_congr fun π => and_congr_left fun _ => hk π
 
 namespace NormValuationUnitMultiple

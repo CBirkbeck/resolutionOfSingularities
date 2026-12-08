@@ -68,7 +68,7 @@ theorem eq_zero_of_residue_sum_monomial_mul_pow_eq_zero (p : ℕ) {K₀ : Subfie
   have h2 := (hpb2 a haK J).trans_lt hlt
   have h3 : ‖a J‖ < 1 := by
     by_contra h
-    push_neg at h
+    push Not at h
     have := one_le_pow₀ (n := p) h
     linarith
   rw [← hac J]

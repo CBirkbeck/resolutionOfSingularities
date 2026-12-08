@@ -108,7 +108,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨C', E', hxs, hα, ht', hg, hE'⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogLiftAtBoundaryPoint.exists_chartOfAffine_of_associated_monomial C1 E1 β (c.C.xs \ Ud) hne
     (fun l hl => by
       rw [Finset.mem_sdiff] at hl
-      simp only [β, if_neg hl.2]; exact c.C.α_pos l hl.1)
+      simp only [β, ite_eq_right hl.2]; exact c.C.α_pos l hl.1)
     (fun l hl => by
       simp only [β]; split_ifs with hU
       · rfl

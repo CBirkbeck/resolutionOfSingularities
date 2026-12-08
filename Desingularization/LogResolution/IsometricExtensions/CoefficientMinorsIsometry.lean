@@ -62,7 +62,7 @@ theorem reductionsAlgIndependent_map (i : P →+* Q) (hi : ∀ x, ‖i x‖ = �
     intro R _ c b
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single b]
     · simp
-    · intro b' _ hb'; rw [MvPolynomial.coeff_monomial, if_neg (fun h => hb' (hKinj h))]
+    · intro b' _ hb'; rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hb' (hKinj h))]
     · simp
   have hy : ∀ (c : Fin s.card → P) (b : Fin s.card), ∃ J, ‖c b‖ ≤ ‖coeff J (∑ b', c b' • w b')‖ := by
     intro c b

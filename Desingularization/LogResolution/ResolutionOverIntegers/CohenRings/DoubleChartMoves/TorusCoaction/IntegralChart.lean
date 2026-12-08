@@ -37,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact (hRv _ haR).1
   have hn : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fractionNorm Vp (ζ.1.η ⟨a, haζ⟩) ≤ 1 := by
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm at hv
-    rw [dif_pos haζ] at hv
+    rw [dite_eq_left haζ] at hv
     exact_mod_cast hv
   obtain ⟨c, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_algebraMap_eq_of_norm_le_one Vp _ hn
   exact ⟨c, haζ, hc.symm⟩

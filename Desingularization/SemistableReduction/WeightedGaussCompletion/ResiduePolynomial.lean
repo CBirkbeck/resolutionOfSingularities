@@ -162,7 +162,7 @@ theorem coeffNormLe_quotient_and_remainder {Mo Q R F : K[X]} (hM : Mo.Monic) (hM
   by_cases htc : ‖t‖ ≤ c
   · exact ⟨fun i => (hQt i).trans htc, fun i => (hRt i).trans htc⟩
   exfalso
-  push_neg at htc
+  push Not at htc
   have ht0 : t ≠ 0 := by intro h; rw [h, norm_zero] at htc; linarith
   have htn : 0 < ‖t‖ := norm_pos_iff.2 ht0
   set Q' := C t⁻¹ * Q

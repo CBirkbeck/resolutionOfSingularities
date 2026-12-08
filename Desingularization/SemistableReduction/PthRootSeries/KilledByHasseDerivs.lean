@@ -24,7 +24,7 @@ lemma choose_mul_char_pow_add_eq_one (N a b : ℕ) (hb : b < p ^ N) : ((a * p ^ 
   have := congrArg (fun F => Polynomial.coeff F b) h1
   simp only [Polynomial.coeff_one_add_X_pow] at this
   rw [this, h2, add_mul, one_mul, Polynomial.coeff_add, Polynomial.coeff_one_add_X_pow, mul_assoc,
-    Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+    Polynomial.coeff_X_pow_mul', ite_eq_right (by omega)]
   simp
 
 lemma choose_succ_mul_char_pow_eq (N k : ℕ) : (((k + 1) * p ^ N).choose (p ^ N) : R) = k + 1 := by
@@ -160,10 +160,10 @@ lemma isKilledByHasseDerivs_mul (i : Fin j) (q : ℕ) {f g : Desingularization.N
   · rw [hasseDerivAlong_eq_zero_of_isKilledByHasseDerivs hf h (by omega), zero_mul]
 
 lemma isKilledByHasseDerivs_algebraMap (i : Fin j) (q : ℕ) (c : P) : IsKilledByHasseDerivs T i q (algebraMap P (Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) c) :=
-  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_algebraMap, if_neg (by omega)]
+  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_algebraMap, ite_eq_right (by omega)]
 
 lemma isKilledByHasseDerivs_C (i : Fin j) (q : ℕ) (c : P) : IsKilledByHasseDerivs T i q (C c) :=
-  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_C, if_neg (by omega)]
+  fun n h0 _ => by show hasseDerivAlong T i n _ = 0; rw [hasseDerivAlong_C, ite_eq_right (by omega)]
 
 lemma isKilledByHasseDerivs_one (i : Fin j) (q : ℕ) : IsKilledByHasseDerivs T i q (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
   simpa using isKilledByHasseDerivs_algebraMap (T := T) i q 1

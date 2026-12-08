@@ -39,7 +39,7 @@ lemma actOnCombination_sum_smul {g : Q ≃+* Q} (hg : IsNormPreservingGradedTriv
   classical
   have hex : ∃ p : (Σ r : ℕ, (Fin r → Q) × (Fin r → L)), f = ∑ s, p.2.1 s • ex (p.2.2 s) :=
     ⟨⟨r, c, h⟩, hf⟩
-  rw [actOnCombination, dif_pos hex]
+  rw [actOnCombination, dite_eq_left hex]
   set p := hex.choose
   have hp : f = ∑ s, p.2.1 s • ex (p.2.2 s) := hex.choose_spec
   set c'' : Fin (p.1 + r) → Q := Fin.append p.2.1 (-c)

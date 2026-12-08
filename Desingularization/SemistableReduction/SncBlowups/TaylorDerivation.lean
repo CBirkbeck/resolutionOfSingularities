@@ -46,7 +46,7 @@ noncomputable def forgetBoundary {R : Subalgebra k K} {πR : Set K} (C : Desingu
     rw [nonunits_eq_spanIn C hC, range_append]
     congr 1
     ext f
-    simp only [Set.mem_union, Set.mem_setOf_eq, AddSubmonoid.mem_top, true_and]
+    simp only [Set.mem_union, Set.mem_ofPred_eq, AddSubmonoid.mem_top, true_and]
     constructor
     · intro h; exact Or.inr h
     · rintro (⟨a, ha, -⟩ | h)

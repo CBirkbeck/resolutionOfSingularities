@@ -87,7 +87,7 @@ theorem norm_eq_of_minpoly_eq {x y : P} (hx : IsIntegral E x) (h : minpoly E x =
         have := minpoly.aeval E x
         rw [h1, Polynomial.aeval_X] at this; exact hx0 this
       rw [norm_eq_one_of_isIntegral_of_forall_norm_eq_one hE hx hx0, norm_eq_one_of_isIntegral_of_forall_norm_eq_one hE hy hy0]
-  · push_neg at hE
+  · push Not at hE
     obtain ⟨e, he0, he1⟩ := hE
     letI : NontriviallyNormedField E := NontriviallyNormedField.ofNormNeOne ⟨e, he0, he1⟩
     let L := algebraicClosure E P

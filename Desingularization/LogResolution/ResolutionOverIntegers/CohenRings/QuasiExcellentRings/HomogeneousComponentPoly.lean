@@ -150,7 +150,7 @@ theorem mem_map_coe_of_homogeneousComponentPoly_mem [IsNoetherianRing A]
     rw [map_sum, Finset.sum_congr rfl fun g hg => hterm g hg d, ← MvPolynomial.coeff_sum]
     have : ∑ g ∈ G, c d.degree g * g = homogeneousComponentPoly d.degree f := by
       rw [← hcs d.degree]; rfl
-    rw [this, coeff_homogeneousComponentPoly, if_pos rfl]
+    rw [this, coeff_homogeneousComponentPoly, ite_eq_left rfl]
   rw [hfeq]
   exact Ideal.sum_mem _ fun g hg => Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ (hGI g hg))
 

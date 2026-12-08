@@ -37,7 +37,7 @@ lemma constantCoeff_jacobian_map_ne_zero (hι : ∀ x, ‖ι x‖ = ‖x‖) {j 
 
 lemma isClosed_range_of_isometry [CompleteSpace P] (hι : ∀ x, ‖ι x‖ = ‖x‖) : IsClosed (ι.range : Set Q) := by
   have hiso : Isometry ι := AddMonoidHomClass.isometry_of_norm ι hι
-  exact (hiso.antilipschitz.isComplete_range hiso.uniformContinuous).isClosed
+  exact (hiso.antilipschitzWith.isComplete_range hiso.uniformContinuous).isClosed
 
 lemma norm_evalAt_sub_evalAt_le [CompleteSpace Q] {j : ℕ} {g : MvPowerSeries (Fin j) Q} {B : ℝ} (hB0 : 0 ≤ B)
     (hB : ∀ I, ‖coeff I g‖ ≤ B) {π : Q} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) {x x' : Fin j → Q}

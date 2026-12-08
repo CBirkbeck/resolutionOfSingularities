@@ -83,9 +83,9 @@ theorem exists_familyCoeff_ge_of_isNonNullArc [CompleteSpace P] (hη : ∀ g, �
   refine norm_tsumEval_le hΛ.le (by positivity) (fun m => ?_) hb
   have hΛm : 0 ≤ Λ ^ m := pow_nonneg hΛ.le m
   rcases Nat.eq_zero_or_pos m with rfl | hm
-  · rw [map_sub, PowerSeries.coeff_C, if_pos rfl, harc.const, sub_self, norm_zero, zero_mul]
+  · rw [map_sub, PowerSeries.coeff_C, ite_eq_left rfl, harc.const, sub_self, norm_zero, zero_mul]
     positivity
-  rw [map_sub, PowerSeries.coeff_C, if_neg hm.ne', sub_zero]
+  rw [map_sub, PowerSeries.coeff_C, ite_eq_right hm.ne', sub_zero]
   have h2 : ‖η (familyCoeff θ m h)‖ * Λ ^ m ≤ r * v h := by
     by_cases h0 : h = 0
     · simp [h0, familyCoeff]

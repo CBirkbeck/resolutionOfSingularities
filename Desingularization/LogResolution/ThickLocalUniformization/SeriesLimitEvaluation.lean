@@ -18,30 +18,30 @@ theorem exists_eq_C_add_sum_X_mul (φ : MvPowerSeries (Fin N) κ) :
     rw [X_def, coeff_monomial_mul]
     by_cases h1 : 1 ≤ d i
     · have hle : Finsupp.single i 1 ≤ d := Finsupp.single_le_iff.2 h1
-      rw [if_pos hle, one_mul]
+      rw [ite_eq_left hle, one_mul]
       show ψ i (d - Finsupp.single i 1) = _
       have hiff : (∀ j < i, (d - Finsupp.single i 1 : Fin N →₀ ℕ) j = 0) ↔ ∀ j < i, d j = 0 := by
         refine forall_congr' fun j => forall_congr' fun hj => ?_
         rw [Finsupp.tsub_apply, Finsupp.single_eq_of_ne hj.ne, Nat.sub_zero]
       simp only [ψ, hiff, tsub_add_cancel_of_le hle, h1, true_and]
-    · rw [if_neg (fun h => h1 (Finsupp.single_le_iff.1 h)), if_neg (fun h => h1 h.1)]
+    · rw [ite_eq_right (fun h => h1 (Finsupp.single_le_iff.1 h)), ite_eq_right (fun h => h1 h.1)]
   rw [map_add, map_sum]
   simp only [hc]
   by_cases hd : d = 0
   · subst hd
-    rw [coeff_C, if_pos rfl]
+    rw [coeff_C, ite_eq_left rfl]
     simp [coeff_apply]
-  · rw [coeff_C, if_neg hd, zero_add]
+  · rw [coeff_C, ite_eq_right hd, zero_add]
     have hne : d.support.Nonempty := Finsupp.support_nonempty_iff.2 hd
     let i₀ := d.support.min' hne
     have hi₀ : d i₀ ≠ 0 := Finsupp.mem_support_iff.1 (d.support.min'_mem hne)
     have hlt : ∀ j < i₀, d j = 0 := fun j hj => by
       by_contra h
       exact absurd (d.support.min'_le j (Finsupp.mem_support_iff.2 h)) (not_le.2 hj)
-    rw [Finset.sum_eq_single i₀, if_pos ⟨Nat.one_le_iff_ne_zero.2 hi₀, hlt⟩]
+    rw [Finset.sum_eq_single i₀, ite_eq_left ⟨Nat.one_le_iff_ne_zero.2 hi₀, hlt⟩]
     · rfl
     · intro j _ hj
-      rw [if_neg]
+      rw [ite_eq_right]
       rintro ⟨h1, h2⟩
       rcases lt_or_gt_of_ne hj with h | h
       · have := hlt j h; omega
@@ -126,7 +126,7 @@ theorem exists_evalHom_eq_seriesLimit [IsAdicComplete K B] (g : κ →+* B) (x :
         exact (Finsupp.le_degree i d).trans hd.le
       rw [MvPolynomial.coeff_sub, coeff_truncTotal _ hd, sub_eq_zero]
       simp only [p, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-      exact (Finset.sum_eq_single d (fun b _ hbd => if_neg hbd) (fun h => absurd hb h)).trans (if_pos rfl)
+      exact (Finset.sum_eq_single d (fun b _ hbd => ite_eq_right hbd) (fun h => absurd hb h)).trans (ite_eq_left rfl)
     have h1 := eval₂Hom_mem_pow_of_mem_idealOfVars_pow K g x hx n _ hm
     have h2 := truncatedSum_sub_seriesLimit_mem_pow K (fun d => g (φ d)) x hx n
     have e : seriesLimit K (fun d => g (φ d)) x - A (truncTotal n φ) =

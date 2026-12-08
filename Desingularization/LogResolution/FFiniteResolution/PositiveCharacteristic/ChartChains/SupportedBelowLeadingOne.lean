@@ -54,7 +54,7 @@ def IsSupportedBelowWithLeadingOne (k : Type u) [Field k] {K : Type u} [Field K]
   (∀ m, coeff m F ≠ 0 → m ≤ e) ∧ coeff e F = 1 ∧ ∀ m, coeff m F ∈ (⊥ : Subalgebra k K)
 
 theorem isSupportedBelowWithLeadingOne_one : IsSupportedBelowWithLeadingOne k (1 : MvPowerSeries ι K) 0 := by
-  refine ⟨fun m h => ?_, by rw [coeff_one, if_pos rfl], fun m => ?_⟩
+  refine ⟨fun m h => ?_, by rw [coeff_one, ite_eq_left rfl], fun m => ?_⟩
   · rw [coeff_one] at h
     split_ifs at h with h0
     · rw [h0]
@@ -98,9 +98,9 @@ theorem isSupportedBelowWithLeadingOne_one_add_X (a : ι) : IsSupportedBelowWith
     · rw [h1]; exact zero_le
     by_cases h2 : m = Finsupp.single a 1
     · rw [h2]
-    rw [map_add, coeff_one, coeff_X, if_neg h1, if_neg h2, add_zero] at h
+    rw [map_add, coeff_one, coeff_X, ite_eq_right h1, ite_eq_right h2, add_zero] at h
     exact absurd rfl h
-  · rw [map_add, coeff_one, coeff_X, if_neg hs, if_pos rfl, zero_add]
+  · rw [map_add, coeff_one, coeff_X, ite_eq_right hs, ite_eq_left rfl, zero_add]
   · rw [map_add, coeff_one, coeff_X]
     exact Subalgebra.add_mem _ (by split_ifs <;> simp) (by split_ifs <;> simp)
 

@@ -28,7 +28,7 @@ theorem exists_mem_algebraicClosure_norm_sub_le {k : Type u} [Field k] {P : Type
     have := hyp AlgEquiv.refl ⟨fun _ => rfl, fun _ _ => rfl⟩
     simpa using this
   by_contra H
-  push_neg at H
+  push Not at H
   obtain ⟨t, hrt, hts⟩ := exists_between hrs
   obtain ⟨b, hb⟩ := hBig.onto t (hr0.trans hrt.le)
   let C := algebraicClosure M P

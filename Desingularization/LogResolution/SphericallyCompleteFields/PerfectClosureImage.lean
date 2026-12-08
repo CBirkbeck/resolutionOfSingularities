@@ -30,7 +30,7 @@ lemma isTrivialOn_primeSubfield : Desingularization.LogResolution.Henselization.
       (by have := (Fact.out : p.Prime).two_le; omega)).1 this
   rw [NormedField.valuation_apply]
   ext
-  simp only [coe_nnnorm, NNReal.coe_one]
+  simp only [coe_nnNorm, NNReal.coe_one]
   exact hn
 
 variable {Ω} {N : Type u} [NormedField N]

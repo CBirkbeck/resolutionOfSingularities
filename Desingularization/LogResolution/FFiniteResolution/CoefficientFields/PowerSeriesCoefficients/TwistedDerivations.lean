@@ -28,7 +28,7 @@ noncomputable def toPrimeAlgHomPowerSeries (f : K →+* PowerSeries K) : K →�
       have hc : c = (n : (⊥ : Subfield K)) := Subtype.ext (by rw [hn]; simp)
       subst hc
       simp only [map_natCast, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe] }
+        MonoidHom.coe_ofClass] }
 
 noncomputable def toPrimeAlgHomMvPowerSeries {σ : Type*} (f : K →+* MvPowerSeries σ K) :
     K →ₐ[(⊥ : Subfield K)] MvPowerSeries σ K :=
@@ -38,7 +38,7 @@ noncomputable def toPrimeAlgHomMvPowerSeries {σ : Type*} (f : K →+* MvPowerSe
       have hc : c = (n : (⊥ : Subfield K)) := Subtype.ext (by rw [hn]; simp)
       subst hc
       simp only [map_natCast, RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe] }
+        MonoidHom.coe_ofClass] }
 
 @[simp] theorem toPrimeAlgHomPowerSeries_apply (f : K →+* PowerSeries K) (x : K) : toPrimeAlgHomPowerSeries p f x = f x := rfl
 @[simp] theorem toPrimeAlgHomMvPowerSeries_apply {σ : Type*} (f : K →+* MvPowerSeries σ K) (x : K) : toPrimeAlgHomMvPowerSeries p f x = f x := rfl
@@ -215,7 +215,7 @@ theorem coeffwiseDerivative_map_eq_sum_of_pBasis (hc : ∀ g, MvPowerSeries.cons
     show PowerSeries.constantCoeff (coeffwiseDerivative T j (φ x) - ∑ i, φ (taylorDerivative T i x) * coeffwiseDerivative T j (φ (τ i))) = 0
     rw [map_sub, map_sum]
     simp only [map_mul, hcd, hφ, taylorDerivative_coordinate hτ, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true, sub_self]
+      Finset.mem_univ, ite_true, sub_self]
   have hp : ∀ x, ∃ u, E (x ^ p) = E x ^ p * u := fun x => ⟨0, by
     rw [mul_zero, hEv, map_pow, hdP]
     simp [hdT]⟩
@@ -687,7 +687,7 @@ theorem ne_zero_of_isOrthoPBasis (p : ℕ) [Fact p.Prime] {K : Type u} [Field K]
   let a : (Fin n → Fin p) → K := fun I => if I = I0 then 1 else 0
   have hsum : ∑ I, evalMonomial τ I * a I ^ p = 0 := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_true, one_pow, mul_one]
+    · simp only [a, ite_true, one_pow, mul_one]
       unfold evalMonomial
       exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [I0, h0])
     · intro b _ hb; simp [a, hb, zero_pow (Fact.out : p.Prime).ne_zero]

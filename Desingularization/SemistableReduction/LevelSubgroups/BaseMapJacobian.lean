@@ -57,13 +57,13 @@ lemma jacobian_eq_det_toSquareBlock_mul_extendVars (hj : j ≤ n) (F : Fin n →
     congr 1
     refine Matrix.ext fun m m' => ?_
     show Desingularization.NonarchimedeanAnalysis.formalPartialDeriv (Fin.castLE hj m') (F (Fin.castLE hj m)) = baseInclusionAlgHom hj (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m' (β m))
-    rw [hF, partialDeriv_extendVars, dif_pos (by simp), baseInclusionAlgHom_apply]
+    rw [hF, partialDeriv_extendVars, dite_eq_left (by simp), baseInclusionAlgHom_apply]
     rfl
   · intro i hi c hc
     have hi' : (i : ℕ) < j := by omega
     have : i = Fin.castLE hj ⟨i, hi'⟩ := Fin.ext rfl
     simp only [Matrix.of_apply]
-    rw [this, hF, partialDeriv_extendVars, dif_neg (by omega)]
+    rw [this, hF, partialDeriv_extendVars, dite_eq_right (by omega)]
 end
 
 section

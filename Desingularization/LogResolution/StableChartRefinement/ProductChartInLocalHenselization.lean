@@ -58,14 +58,14 @@ theorem productChart_mem_localHenselization_of_isProductChart {κ' : Subfield Ω
   have hCS : ∀ f ∈ C₂'.R, f ∈ S := fun f hf => by
     rw [← SetLike.mem_coe, hC2R] at hf
     obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf
-    have hn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_eq_nnnorm, h1]; rfl
+    have hn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_eq_nnnorm, h1]; rfl
     rw [div_eq_mul_inv]; exact mul_mem (hGS hg) (hSinv h (hGS hh) hn)
   have toL' : ∀ x, x ∈ S → x ∈ localHenselization κ' (normValuation Ω) C'.R := fun x hx => by rw [← hS]; exact hx
   refine ⟨fun f hf => toL' _ (hCS f ?_), fun f hf hf1 => ?_, fun i => ?_⟩
   · rw [← SetLike.mem_coe, hP.2.1]; exact ⟨f, hf, 1, one_mem _, map_one _, (div_one f).symm⟩
   · rw [← SetLike.mem_coe, hC2R] at hf
     obtain ⟨g, hg, h, hh, h1, rfl⟩ := hf
-    have hn : ‖h‖ = 1 := by rw [← coe_nnnorm, ← normValuation_eq_nnnorm, h1]; rfl
+    have hn : ‖h‖ = 1 := by rw [← coe_nnNorm, ← normValuation_eq_nnnorm, h1]; rfl
     have hg1 : ‖g‖ < 1 := by rw [norm_div, hn, div_one] at hf1; exact hf1
     have hAZ : Algebra.adjoin k ((A₂ : Set Ω) ∪ Z₁) ≤ S :=
       Algebra.adjoin_le fun x hx => hx.elim (hA2S x) (fun hx => hMS x (hZ₁M hx))

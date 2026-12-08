@@ -32,7 +32,7 @@ lemma exists_norm_le_pow_of_mem_pow {R : Type u} [CommRing R] (J : Ideal R) (hJ 
     intro b hb
     have hbJ : b ∈ J := by rw [← hs]; exact Ideal.subset_span hb
     have := h.2 b hbJ
-    rw [← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm]
     simpa using this
   refine ⟨((s.sup fun a => ‖ρ a‖₊ : NNReal) : ℝ), NNReal.coe_nonneg _, by exact_mod_cast hlt, ?_⟩
   set θ : ℝ := ((s.sup fun a => ‖ρ a‖₊ : NNReal) : ℝ) with hθ
@@ -43,7 +43,7 @@ lemma exists_norm_le_pow_of_mem_pow {R : Type u} [CommRing R] (J : Ideal R) (hJ 
     intro b hb
     show ‖ρ b‖ ≤ θ
     have : ‖ρ b‖₊ ≤ s.sup fun a => ‖ρ a‖₊ := Finset.le_sup (f := fun a => ‖ρ a‖₊) hb
-    rw [hθ, ← coe_nnnorm]
+    rw [hθ, ← coe_nnNorm]
     exact_mod_cast this
   intro n
   induction n with

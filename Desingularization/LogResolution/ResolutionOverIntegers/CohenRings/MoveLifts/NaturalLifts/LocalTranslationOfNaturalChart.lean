@@ -143,7 +143,7 @@ theorem isUnit_eval_prod_X_logCoords (G : NaturalPolydiscChart p B N S₁) (r' :
     IsUnit (polynomialPart G r' ((∏ i ∈ C.xs, MvPolynomial.X (Sum.inl i)) * ∏ e : Fin r', MvPolynomial.X (Sum.inr e))) := by
   rw [map_mul, map_prod, map_prod]
   refine IsUnit.mul (IsUnit.prod_iff.mpr fun i hi => ?_) (IsUnit.prod_iff.mpr fun e _ => ?_)
-  · rw [MvPolynomial.eval₂Hom_X', variableImage, if_pos hi]
+  · rw [MvPolynomial.eval₂Hom_X', variableImage, ite_eq_left hi]
     exact ((isUnit_lambdaVar_inl r' hi).map _).mul
       (isUnit_reductionToAway_unit G r' hi).ringInverse
   · rw [MvPolynomial.eval₂Hom_X', variableImage]
@@ -175,7 +175,7 @@ theorem isTauOfNaturalChart_toLocalTranslation (G : NaturalPolydiscChart p B N S
     exact hμ _
   · have h2 : ev₀ (G.modπ (Ideal.Quotient.mk _ (G.u i))) = ev (reductionToAway G r' (G.u i)) := (hμ _).symm
     have h4 : expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i)) * reductionToAway G r' (G.u i) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i)) := by
-      rw [expansionMap_lambdaVar, variableImage, if_pos hi, mul_assoc, Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
+      rw [expansionMap_lambdaVar, variableImage, ite_eq_left hi, mul_assoc, Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
     have h3 : ev (expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i))) * ev (reductionToAway G r' (G.u i)) =
         ev (torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i))) := (map_mul ev _ _).symm.trans (congrArg ev h4)
     exact (congrArg (fun t => ev (expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i))) * t) h2).trans h3
@@ -266,8 +266,8 @@ theorem comp_expansionMap_eq_id (G : NaturalPolydiscChart p B N S₁) (r' : ℕ)
         have h2 : ev (Ring.inverse (reductionToAway G r' (G.u i))) = 1 := by
           have := congrArg ev (Ring.inverse_mul_cancel _ (isUnit_reductionToAway_unit G r' hi))
           rwa [map_mul, h1, mul_one, map_one] at this
-        rw [variableImage, if_pos hi, map_mul, h2, mul_one, hev']
-      · rw [variableImage, if_neg hi, hev']
+        rw [variableImage, ite_eq_left hi, map_mul, h2, mul_one, hev']
+      · rw [variableImage, ite_eq_right hi, hev']
     · rw [variableImage, hev']
 
 theorem identityOnZeroSection_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : IdentityOnZeroSection (toLocalTranslation G r') := by
@@ -289,7 +289,7 @@ theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S�
   · show expansionMap G r' (ofChartRing (p := p) (r' := r') C (C.coord i) * lambdaVar (p := p) C r' (Sum.inl i)) =
       torsorCoordRingToAway G r' (ofChartRing (p := p) (r' := r') C (C.coord i) * lambdaVar (p := p) C r' (Sum.inl i))
     have h' : G.tS (C.coord i) = structureMap G (G.ι₁ (C.coord i)) * G.u i := (G.hu i hi).2
-    rw [map_mul, map_mul, expansionMap_ofChartRing, expansionMap_lambdaVar, liftMap_apply, h', map_mul, reductionToAway_chartMap, variableImage, if_pos hi,
+    rw [map_mul, map_mul, expansionMap_ofChartRing, expansionMap_lambdaVar, liftMap_apply, h', map_mul, reductionToAway_chartMap, variableImage, ite_eq_left hi,
       mul_mul_mul_comm, Ring.mul_inverse_cancel _ (isUnit_reductionToAway_unit G r' hi), mul_one]
   · show expansionMap G r' (lambdaVar (p := p) C r' (Sum.inr e)) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inr e))
     rw [expansionMap_lambdaVar, variableImage]
@@ -310,7 +310,7 @@ theorem fixesTorsorCoords_toLocalTranslation (G : NaturalPolydiscChart p B N S�
 theorem fixesUnusedVars_toLocalTranslation (G : NaturalPolydiscChart p B N S₁) (r' : ℕ) : FixesUnusedVars (toLocalTranslation G r') := by
   intro i hi
   show expansionMap G r' (lambdaVar (p := p) C r' (Sum.inl i)) = torsorCoordRingToAway G r' (lambdaVar (p := p) C r' (Sum.inl i))
-  rw [expansionMap_lambdaVar, variableImage, if_neg hi]
+  rw [expansionMap_lambdaVar, variableImage, ite_eq_right hi]
 
 end NaturalChartTranslation
 

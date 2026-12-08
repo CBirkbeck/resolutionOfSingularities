@@ -13,10 +13,10 @@ section
 variable {E : Type*} [NormedField E] [IsUltrametricDist E]
 
 theorem valuation_lt_iff_norm_lt (a : E) (ε : ℝ≥0) : NormedField.valuation a < ε ↔ ‖a‖ < ε := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm]
+  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm]
 
 theorem valuation_le_iff_norm_le (a : E) (ε : ℝ≥0) : NormedField.valuation a ≤ ε ↔ ‖a‖ ≤ ε := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnnorm]
+  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnNorm]
 
 theorem isCompleteValuation_of_completeSpace [CompleteSpace E] : IsCompleteValuation (NormedField.valuation (K := E)) := by
   intro x hx

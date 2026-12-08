@@ -55,9 +55,9 @@ theorem exists_toFun_coeff_pos_of_ne_zero (hRS : RegularChartLogCoordCorresponde
   have hfI : f ∈ I := hSA.subset_coeffSpan (R := Cr.R) (τ := q) hb.1 (Set.mem_singleton f)
   have hex : ∃ m ∈ I, ∃ a ∈ Q, m = LogCharts.laurentMonomial e a := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     have h0 : I ∩ {m | ∃ a ∈ L.Q, m = LogCharts.laurentMonomial L.e a} = ∅ := by
-      ext m; simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+      ext m; simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
       rintro hm ⟨a, ha, rfl⟩; exact hne _ hm a ha rfl
     rw [hMI, h0] at hfI
     change f ∈ Submodule.span Cr.R (∅ : Set K) at hfI
@@ -71,7 +71,7 @@ theorem exists_toFun_coeff_pos_of_ne_zero (hRS : RegularChartLogCoordCorresponde
     rw [Units.val_zpow_eq_zpow_val, he' i]
     exact isUnitIn_zpow (hx i) _
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hz := toFun_eq_zero_of_mem_spanIn η Cr.cen.1 (S := S) (fun s hs => by
     obtain ⟨g, hg, d, rfl⟩ := hs
     rw [Set.mem_singleton_iff] at hg; subst hg

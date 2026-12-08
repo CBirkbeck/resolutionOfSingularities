@@ -12,7 +12,7 @@ lemma coeff_sum_C_mul_X_pow {j : ℕ} (v : Fin j → P) (l0 : Fin j) :
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single l0]
   · simp
   · intro l _ hl
-    rw [Polynomial.coeff_C_mul_X_pow, if_neg]
+    rw [Polynomial.coeff_C_mul_X_pow, ite_eq_right]
     exact fun h => hl (Fin.ext h.symm)
   · simp
 

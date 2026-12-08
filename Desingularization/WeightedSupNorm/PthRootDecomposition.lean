@@ -40,7 +40,7 @@ theorem coeff_sum_monomial_mul_pow (g : (Fin n → Fin p) → MvPowerSeries (Fin
     (L : Fin n →₀ ℕ) :
     coeff (reducedExponent K + p • L) (∑ J, monomial (reducedExponent J) (1 : R) * g J ^ p) = (coeff L (g K)) ^ p := by
   rw [map_sum, Finset.sum_eq_single K]
-  · rw [coeff_monomial_mul, if_pos le_self_add, one_mul, add_tsub_cancel_left, coeff_pow_eq_coeff_expand_pow,
+  · rw [coeff_monomial_mul, ite_eq_left le_self_add, one_mul, add_tsub_cancel_left, coeff_pow_eq_coeff_expand_pow,
       coeff_expand_smul]
   · intro J _ hJK
     rw [coeff_monomial_mul]

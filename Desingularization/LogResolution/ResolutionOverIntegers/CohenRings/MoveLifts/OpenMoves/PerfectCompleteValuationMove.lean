@@ -42,7 +42,7 @@ theorem exists_lt_one_bound_value_sub_of_isOpenMove (Vp : PerfectCompleteValuati
   have hex : ∀ d, d ≠ 0 → ∃ g : O, coeff d cf = t * g := by
     intro d hd
     have h1 := hmod d
-    rw [map_sub, coeff_C, if_neg hd, sub_zero] at h1
+    rw [map_sub, coeff_C, ite_eq_right hd, sub_zero] at h1
     simp only [Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spanIn, SetLike.mem_coe] at h1
     obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.mp h1
     obtain ⟨g, hgs, hg⟩ := hInt s s.2
@@ -68,7 +68,7 @@ theorem exists_lt_one_bound_value_sub_of_isOpenMove (Vp : PerfectCompleteValuati
   refine ⟨ψ G, ?_, ?_⟩
   · rw [hc', hcf, map_add, map_mul, hev.2.1, hev.2.1]
     ring
-  · have hle := hev.2.2 1 G (fun d hd => by rw [hGc, if_pos (VanishingOfSmallSum.eq_zero_of_sum_lt_one d hd)])
+  · have hle := hev.2.2 1 G (fun d hd => by rw [hGc, ite_eq_left (VanishingOfSmallSum.eq_zero_of_sum_lt_one d hd)])
     exact le_trans (by simpa using hle) hb
 
 theorem openMove_of_perfectCompleteValuation (Vp : PerfectCompleteValuation p O) : OpenMoveChangeDvdRadius Vp := fun _ _ _ _ _ A q ζ ζ' T _ hm hI =>

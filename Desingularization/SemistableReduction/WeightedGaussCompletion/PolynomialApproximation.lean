@@ -142,7 +142,7 @@ lemma norm_coeff_le_norm_eval₂_of_norm_sub_le_half {i : ℕ} (K' : Subfield P)
   have hd := norm_eval_sub_eval_le g hgc Z W (by norm_num) hZ hW hWZ
   have hZ1 : 1 ≤ ‖MvPolynomial.eval Z g‖ := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have : ‖MvPolynomial.eval W g‖ < 1 := by
       calc ‖MvPolynomial.eval W g‖ = ‖MvPolynomial.eval Z g - (MvPolynomial.eval Z g - MvPolynomial.eval W g)‖ := by
             ring_nf

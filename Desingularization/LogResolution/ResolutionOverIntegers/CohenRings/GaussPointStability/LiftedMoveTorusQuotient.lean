@@ -51,12 +51,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   unfold UntiltPoint.seminorm
   by_cases h : f ∈ P.R
   · have h'' : algebraMap K' K'' f ∈ P''.R := (algebraMap_mem_iff_of_over hO).2 h
-    rw [dif_pos h'', dif_pos h]
+    rw [dite_eq_left h'', dite_eq_left h]
     have e := hO.2 f h h'' 0
     simp only [map_zero, sub_zero] at e
     rw [e]
   · have h'' : algebraMap K' K'' f ∉ P''.R := fun h' => h ((algebraMap_mem_iff_of_over hO).1 h')
-    rw [dif_neg h'', dif_neg h]
+    rw [dite_eq_right h'', dite_eq_right h]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.BaseRestriction.isUnitIn_comapBase_iff {R : Subalgebra k K''} {f : K'} : IsUnitIn (comapBase (K := K') R) f ↔ IsUnitIn R (algebraMap K' K'' f) := by
   simp only [IsUnitIn, mem_comapBase_iff, map_inv₀, ne_eq, map_eq_zero]

@@ -97,7 +97,7 @@ theorem exists_approx_basisMonomial_append (hx : IsValueIndependent p v x) (hxa 
       (by simp)]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun J _ => ?_
-    simp only [if_true, mul_pow, hm]
+    simp only [ite_true, mul_pow, hm]
     ring
   rw [hsum]
   have : g - m * ∑ J, basisMonomial W J * e J ^ p = m * (g / m - ∑ J, basisMonomial W J * e J ^ p) := by

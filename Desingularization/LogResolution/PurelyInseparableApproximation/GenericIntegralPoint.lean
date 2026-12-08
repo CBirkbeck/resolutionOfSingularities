@@ -20,9 +20,9 @@ lemma exists_polynomial_norm_coeff_sub_lt {f : MvPowerSeries σ E} (hf : f ∈ i
   rw [map_sub, MvPolynomial.coeff_coe, map_sum, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.map_monomial, MvPolynomial.coeff_monomial]
   by_cases hI : I ∈ S
-  · rw [Finset.sum_eq_single I (fun b _ hb => if_neg hb) (fun h => absurd hI h), if_pos rfl]
+  · rw [Finset.sum_eq_single I (fun b _ hb => ite_eq_right hb) (fun h => absurd hI h), ite_eq_left rfl]
     simpa using hδ
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (by intro h; subst h; exact hI hb)), sub_zero]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (by intro h; subst h; exact hI hb)), sub_zero]
     have : ¬ δ ≤ ‖coeff I f‖ := fun h => hI ((Set.Finite.mem_toFinset _).2 h)
     exact not_le.1 this
 
@@ -93,12 +93,12 @@ lemma exists_coeff_ne_zero_norm_coeff_le {σ : Type} {f : MvPowerSeries σ E} (h
     ∃ I₀, coeff I₀ f ≠ 0 ∧ ∀ I, ‖coeff I f‖ ≤ ‖coeff I₀ f‖ := by
   classical
   obtain ⟨I₁, hI₁⟩ : ∃ I, coeff I f ≠ 0 := by
-    by_contra h; push_neg at h; exact h0 (MvPowerSeries.ext fun I => by simp [h I])
+    by_contra h; push Not at h; exact h0 (MvPowerSeries.ext fun I => by simp [h I])
   have hpos : 0 < ‖coeff I₁ f‖ := norm_pos_iff.2 hI₁
   set S := (hf _ hpos).toFinset
-  have hS : S.Nonempty := ⟨I₁, (Set.Finite.mem_toFinset _).2 (Set.mem_setOf.2 le_rfl)⟩
+  have hS : S.Nonempty := ⟨I₁, (Set.Finite.mem_toFinset _).2 (Set.mem_ofPred.2 le_rfl)⟩
   obtain ⟨I₀, hI₀S, hmax⟩ := S.exists_max_image (fun I => ‖coeff I f‖) hS
-  have h₀ : ‖coeff I₁ f‖ ≤ ‖coeff I₀ f‖ := Set.mem_setOf.1 ((Set.Finite.mem_toFinset (hf _ hpos)).1 hI₀S)
+  have h₀ : ‖coeff I₁ f‖ ≤ ‖coeff I₀ f‖ := Set.mem_ofPred.1 ((Set.Finite.mem_toFinset (hf _ hpos)).1 hI₀S)
   refine ⟨I₀, norm_pos_iff.1 (hpos.trans_le h₀), fun I => ?_⟩
   by_cases hI : I ∈ S
   · exact hmax I hI

@@ -83,7 +83,7 @@ theorem mem_coeffStableSubalgebra_of_simple_root (θ : K →ₐ[k] PowerSeries K
   have hcc : MvPowerSeries.constantCoeff (P.derivative.eval (truncate d f)) = Δ := by
     rw [constantCoeff_eval, constantCoeff_truncate hd, hfdef, hP, Polynomial.derivative_map,
       Polynomial.map_map, ← RingHom.comp_apply, hcomp, Polynomial.map_id, RingHom.id_apply]
-  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, if_neg (by omega), sub_zero, map_zero] at h1
+  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, ite_eq_right (by omega), sub_zero, map_zero] at h1
   have h2 : MvPowerSeries.coeff n f = -(Δ⁻¹ * MvPowerSeries.coeff n (P.eval (truncate d f))) := by
     have hΔc : Δ * MvPowerSeries.coeff n f = -MvPowerSeries.coeff n (P.eval (truncate d f)) := by
       linear_combination (-1 : K) * h1

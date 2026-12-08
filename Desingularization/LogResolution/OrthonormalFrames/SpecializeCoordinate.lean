@@ -61,7 +61,7 @@ lemma supNorm_divByXSub_le {f : Desingularization.NonarchimedeanAnalysis.Polydis
 
 lemma free_specializeCoord (a : Fin j) (b : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : IsFreeOfVar a (specializeCoord a b f) := by
   intro I hI
-  rw [coeff_specializeCoord, if_neg hI]
+  rw [coeff_specializeCoord, ite_eq_right hI]
 
 lemma tsum_coeff_add_single_mul_pow_eq {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) {b : P} (hb : ‖b‖ < 1) (I : Fin j →₀ ℕ)
     (a : Fin j) :
@@ -82,7 +82,7 @@ theorem eq_specializeCoord_add_mul_divByXSub {f : Desingularization.Nonarchimede
   · have hle : ¬ Finsupp.single a 1 ≤ I := fun h => by
       have := h a
       simp [hI] at this
-    rw [if_pos hI, if_neg hle, coeff_divByXSub, tsum_coeff_add_single_mul_pow_eq hf hb]
+    rw [ite_eq_left hI, ite_eq_right hle, coeff_divByXSub, tsum_coeff_add_single_mul_pow_eq hf hb]
     ring
   · have hle : Finsupp.single a 1 ≤ I := fun m => by
       rcases eq_or_ne m a with rfl | h
@@ -95,7 +95,7 @@ theorem eq_specializeCoord_add_mul_divByXSub {f : Desingularization.Nonarchimede
       rcases eq_or_ne m a with rfl | h
       · simp; omega
       · simp [Ne.symm h]
-    rw [if_neg hI, if_pos hle, one_mul, coeff_divByXSub]
+    rw [ite_eq_right hI, ite_eq_left hle, one_mul, coeff_divByXSub]
     simp only [key]
     rw [tsum_coeff_add_single_mul_pow_eq hf hb]
     ring

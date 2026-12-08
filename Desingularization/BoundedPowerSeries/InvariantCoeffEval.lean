@@ -92,7 +92,7 @@ lemma exists_leadingCoeff_pow_mul_eq_eval (S : R) (hq : 0 < (γ S).natDegree)
   have hP2ne : C c * (γ S) ^ m ≠ 0 := mul_ne_zero (C_ne_zero.2 hc0) (pow_ne_zero _ hS0)
   have hlt : (γ h).degree < n := by
     rw [hgh]
-    have := degree_sub_lt (p := C a ^ m * γ g) (q := C c * (γ S) ^ m)
+    have := degree_sub_lt_left (p := C a ^ m * γ g) (q := C c * (γ S) ^ m)
       (by rw [degree_eq_natDegree hP1ne, degree_eq_natDegree hP2ne, hP1, hP2]) hP1ne
       (by
         rw [leadingCoeff_mul, leadingCoeff_mul, leadingCoeff_pow, leadingCoeff_pow, leadingCoeff_C,

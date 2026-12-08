@@ -95,7 +95,7 @@ theorem primitiveHenselRootExists_of_existsChartOfAdjoinHenselRoot (hN : ChartsI
     have hlt : w (ρ ⟨(P f).eval (θ f), heM f⟩) < 1 := by
       rw [hval]; exact hPβ f _ (hroot f) hfne
     rw [hΘ, map_prod, map_prod, ← Finset.mul_prod_erase _ _ (Finset.mem_univ f)]
-    exact lt_of_le_of_lt (mul_le_of_le_one_right' (Finset.prod_le_one' fun g _ => hle g)) hlt
+    exact lt_of_le_of_lt (mul_le_of_le_one_right' (Finset.prod_le_one fun g _ => hle g)) hlt
   obtain ⟨t, htint, ht1, htσ⟩ := exists_separating_element_of_le C L M hLM Θ hΘint hΘ1 hΘρ
   obtain ⟨hHt, hKt⟩ := isHenselianRoot_minpoly_and_adjoin_eq hN C L t htint ht1 htσ
   refine ⟨_, 1, t, hHt, ?_, by rw [natDegree_map], ?_⟩

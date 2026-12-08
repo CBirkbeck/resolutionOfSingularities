@@ -63,7 +63,7 @@ theorem exists_sub_frobeniusSum_mem_ker (red : A →+* κ) (s : Fin e → A) (t 
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Fintype.sum_eq_single b0 (fun b hb => by simp [hb, zero_pow (Fact.out : p.Prime).ne_zero])]
   have hm0 : NilpotentLifting.monomial t b0 = 1 := by simp [NilpotentLifting.monomial, b0]
-  simp only [ite_true, if_true, weight]
+  simp only [ite_true, ite_true, weight]
   rw [hm0, mul_one, map_mul, map_pow, hd0, hk]
   simp only [NilpotentLifting.monomial, map_prod, map_pow]
   rfl

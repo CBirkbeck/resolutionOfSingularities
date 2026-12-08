@@ -120,16 +120,16 @@ variable {K : Type u} [Field K]
 lemma seqOfFin_finAppend_of_lt {m m' : ℕ} (x : Fin m → K) (y : Fin m' → K) (i : ℕ) (hi : i < m) :
     seqOfFin (Fin.append x y) i = x ⟨i, hi⟩ := by
   unfold seqOfFin
-  rw [dif_pos (by omega)]
+  rw [dite_eq_left (by omega)]
   exact Fin.append_left x y ⟨i, hi⟩
 
 lemma seqOfFin_finAppend_add {m m' : ℕ} (x : Fin m → K) (y : Fin m' → K) (i : ℕ) :
     seqOfFin (Fin.append x y) (m + i) = seqOfFin y i := by
   unfold seqOfFin
   by_cases hi : i < m'
-  · rw [dif_pos (by omega), dif_pos hi]
+  · rw [dite_eq_left (by omega), dite_eq_left hi]
     exact Fin.append_right x y ⟨i, hi⟩
-  · rw [dif_neg (by omega), dif_neg hi]
+  · rw [dite_eq_right (by omega), dite_eq_right hi]
 end
 
 section
@@ -170,9 +170,9 @@ theorem existsInitialState_of_existsVirtualCoordinatesPolydisc [Fact p.Prime] [C
       if (i : ℕ) < a then seqOfFin tt i else seqOfFin tt (a + b + c + ((i : ℕ) - a)) := by
     intro i
     refine Fin.addCases (fun i => ?_) (fun i => ?_) i
-    · simp only [G', Fin.append_left, Fin.val_castAdd, i.2, if_true, tt, seqOfFin_finAppend_of_lt _ _ _ i.2]
+    · simp only [G', Fin.append_left, Fin.val_castAdd, i.2, ite_true, tt, seqOfFin_finAppend_of_lt _ _ _ i.2]
     · have h0 : ¬ ((Fin.natAdd a i : ℕ) < a) := by simp
-      rw [if_neg h0]
+      rw [ite_eq_right h0]
       have h1 : a + b + c + ((Fin.natAdd a i : ℕ) - a) = a + (b + (c + (i : ℕ))) := by simp; omega
       simp only [G', Fin.append_right, h1, tt, seqOfFin_finAppend_add, seqOfFin_finAppend_of_lt _ _ _ i.2]
   have hM : 0 < M := by
@@ -189,7 +189,7 @@ theorem existsInitialState_of_existsVirtualCoordinatesPolydisc [Fact p.Prime] [C
         ((finSumFinEquiv.symm.trans (Equiv.sumCongr finSumFinEquiv.symm (Equiv.refl _))) j) := by
       have hv : ∀ j : Fin (a + b + c), tt (Fin.castLE hsn j) = seqOfFin tt (j : ℕ) := fun j => by
         unfold seqOfFin
-        rw [dif_pos (lt_of_lt_of_le j.2 hsn)]
+        rw [dite_eq_left (lt_of_lt_of_le j.2 hsn)]
         rfl
       intro j
       rw [hv]

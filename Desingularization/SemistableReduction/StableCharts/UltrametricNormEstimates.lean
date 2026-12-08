@@ -13,11 +13,11 @@ namespace UltrametricNorm
 
 theorem normValuation_lt_iff_norm_lt {a b : Ω} : normValuation Ω a < normValuation Ω b ↔ ‖a‖ < ‖b‖ := by
   show ‖a‖₊ < ‖b‖₊ ↔ _
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm]
+  rw [← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm]
 
 theorem normValuation_lt_one_iff {a : Ω} : normValuation Ω a < 1 ↔ ‖a‖ < 1 := by
   show ‖a‖₊ < 1 ↔ _
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem norm_add_le_max (a b : Ω) : ‖a + b‖ ≤ max ‖a‖ ‖b‖ := IsUltrametricDist.norm_add_le_max a b
 

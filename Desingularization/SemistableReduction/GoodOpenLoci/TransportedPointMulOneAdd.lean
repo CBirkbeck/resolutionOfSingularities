@@ -31,11 +31,11 @@ theorem exists_transportedPoint_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (h
       (fun π _ => sub_eq_add_neg _ _)⟩
   have := Desingularization.AbsorbingWords.hahnSeriesIsAlgClosed κ
   have hP₀ : ∀ r : v'.integer, ‖FormalFlows.restrictPoint B.P₀ v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (B.adm.norm_Q r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (B.adm.norm_Q r).trans (hv r))
   have h₁ := isAdmissible_integerParamsSnoc hv U₀ α hα B.adm.norm_Q (B.adm.norm_c (Fin.last n))
   have hθ : ‖f (Desingularization.HenselianFunctions.evalPoint (FormalFlows.restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n))‖₊ ≤
       ‖B.W₀ x - B.P₀ x‖₊ := by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
     have e : f (Desingularization.HenselianFunctions.evalPoint (FormalFlows.restrictPoint B.P₀ v'.integer) fun _ => B.c₀ (Fin.last n)) =
         B.transportedPoint h₁ x - B.P₀ x := by
       simp only [f]
@@ -44,7 +44,7 @@ theorem exists_transportedPoint_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (h
     rw [e]
     exact norm_transportedPoint_sub_le B h₁ hKS
   have hθϖ : ‖B.W₀ x - B.P₀ x‖₊ < v' (ϖ : K) := by
-    rw [← NNReal.coe_lt_coe, coe_nnnorm]
+    rw [← NNReal.coe_lt_coe, coe_nnNorm]
     have := B.sg x hx0
     rwa [B.adm.norm_Q, hv] at this
   obtain ⟨ρ, hρ, hν⟩ := Desingularization.HenselianFunctions.henselianFunctionOverconvergence_of_closureProperties Desingularization.HenselianFunctions.henselian_function_axioms K v' (Desingularization.AbsorbingWords.RealHahnSeries κ) 1 f hf _ _ _ ϖ hP₀
@@ -53,7 +53,7 @@ theorem exists_transportedPoint_eq_mul_one_add_of_mem_adjoin [IsAlgClosed κ] (h
   obtain ⟨f', hf'0, hf'⟩ := hR v'.integer le_rfl (fun r hr => hS r hr)
   refine ⟨f', hf'0, fun P s hP hs => ?_⟩
   have hiso : ∀ r : v'.integer, ‖FormalFlows.restrictPoint P v'.integer r‖₊ = v' r := fun r =>
-    NNReal.eq (by rw [coe_nnnorm]; exact (hP r).trans (hv r))
+    NNReal.eq (by rw [coe_nnNorm]; exact (hP r).trans (hv r))
   have hs' : ∀ i, ‖s i‖ ≤ 1 := fun i => by
     have : i = 0 := Subsingleton.elim _ _
     subst this; exact hs

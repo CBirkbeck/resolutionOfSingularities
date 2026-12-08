@@ -91,7 +91,7 @@ theorem WoundFrames.existsOneParameterSubgroupOfInfiniteUnitriangular {p : ℕ} 
     have hφ : ∀ g ∈ E₀, E (φ g) = (g : Matrix (Fin N) (Fin N) κ) := by
       intro g hg
       have h := hEsurj _ ⟨g, hg, rfl⟩
-      have : φ g = h.choose := dif_pos h
+      have : φ g = h.choose := dite_eq_left h
       rw [this]; exact h.choose_spec
     refine Set.infinite_of_injOn_mapsTo (f := φ) (fun g hg g' hg' h => Units.ext ?_) ?_ hE₀inf
     · rw [← hφ g hg, ← hφ g' hg', h]

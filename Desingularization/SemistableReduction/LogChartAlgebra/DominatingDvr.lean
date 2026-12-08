@@ -80,13 +80,13 @@ noncomputable def trivialPoint : Desingularization.LogRegularModels.SeminormPoin
   add := fun x _ y _ => by
     by_cases hx : x = 0
     · subst hx; simp
-    · simp only [hx, if_false]
+    · simp only [hx, ite_false]
       split_ifs <;> norm_num
   triv := fun c => by split_ifs <;> norm_num
   supp := fun x _ => by
     by_cases hx : x = 0
-    · simp only [hx, if_true, true_iff]; exact fun h => h.2.1 rfl
-    · simp only [hx, if_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
+    · simp only [hx, ite_true, true_iff]; exact fun h => h.2.1 rfl
+    · simp only [hx, ite_false, one_ne_zero, false_iff, not_not]; exact ⟨Algebra.mem_top, hx, Algebra.mem_top⟩
 
 open Classical in
 theorem trivialPoint_v_le_one (x : K) : (trivialPoint : Desingularization.LogRegularModels.SeminormPoint k K).v x ≤ 1 := by

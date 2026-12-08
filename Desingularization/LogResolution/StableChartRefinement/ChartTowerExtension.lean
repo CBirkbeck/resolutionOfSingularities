@@ -84,9 +84,9 @@ theorem exists_chartTower_extending_chartPointTower [Desingularization.LogResolu
         rw [Finset.mem_singleton] at hψ; subst hψ
         exact ⟨K.div_mem ν₃.2 ν.2, div_ne_zero hν₃0 hν⟩)
   have hν₄0 : (ν₄ : Ω) ≠ 0 := (hSν₄.1).ne_zero
-  have hn2 : ‖(ν₂ : Ω)‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 hν₂0
-  have hn3 : ‖(ν₃ : Ω)‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 hν₃0
-  have hn4 : ‖(ν₄ : Ω)‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 hν₄0
+  have hn2 : ‖(ν₂ : Ω)‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 hν₂0
+  have hn3 : ‖(ν₃ : Ω)‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 hν₃0
+  have hn4 : ‖(ν₄ : Ω)‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 hν₄0
   set ρ : ℝ≥0 := min X₀.ρ (min (‖(ν₂ : Ω)‖₊⁻¹) (min ‖(ν₃ : Ω)‖₊⁻¹ ‖(ν₄ : Ω)‖₊⁻¹)) with hρdef
   have hρ : 1 < ρ :=
     lt_min X₀.ρ_gt (lt_min (one_lt_inv_of_lt_one hn2 hν₂1) (lt_min (one_lt_inv_of_lt_one hn3 hν₃1) (one_lt_inv_of_lt_one hn4 hν₄1)))

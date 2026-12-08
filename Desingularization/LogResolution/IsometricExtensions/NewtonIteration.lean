@@ -118,7 +118,7 @@ theorem map_evalTsum_eq_comp {j : ℕ} {K R : Type u} [NormedField K] [NormedFie
   refine (h.tsum_eq.symm.trans ?_)
   congr 1; funext I
   simp only [Function.comp_apply, g, AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe,
-    RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, map_mul, hf, coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst]
+    RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, map_mul, hf, coeff_C_mul, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst]
   congr 2; simp only [Finsupp.prod, map_prod, map_pow]
 
 variable {j : ℕ} {P : Type u} [NormedField P] [IsUltrametricDist P] [CompleteSpace P]

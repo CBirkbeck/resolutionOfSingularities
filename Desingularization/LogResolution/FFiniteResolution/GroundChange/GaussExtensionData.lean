@@ -467,7 +467,7 @@ theorem flowMovingBasisUniformlyBounded_of_existsIsometricTaylorShift [CharP k p
     intro b m
     by_cases hm : m = 0
     · simp [c, hm]
-    · simp only [c, if_neg hm]
+    · simp only [c, ite_eq_right hm]
       rw [Z.E.iso]
       exact hSg K P v G η n t s e' j hj hη hF hsj Y hs he hkap W ⟨i₀, hi₀⟩ b m (Nat.pos_of_ne_zero hm)
   have hss : ∀ (δ : {δ : Z.E.Q // ‖δ‖ < 1}) b, xd δ (V.al (V.ss b)) =
@@ -485,7 +485,7 @@ theorem flowMovingBasisUniformlyBounded_of_existsIsometricTaylorShift [CharP k p
     hs0mv c hc hss b
   refine ⟨r, hr1, fun m hm => ?_⟩
   have := hr m hm
-  simp only [c, if_neg hm.ne'] at this
+  simp only [c, ite_eq_right hm.ne'] at this
   rwa [Z.E.iso] at this
 
 theorem flowMovingBasisUniformlyBounded_of_existsNormalFormPBasis [Desingularization.PerfectBaseField k] [CharP k p] (hTaylorCoeffUniformBound : TaylorCoeffUniformBound.{u}) (hLF : Desingularization.LogResolution.ArtinSchreierFlows.ExistsGoodFiberSystem k p)

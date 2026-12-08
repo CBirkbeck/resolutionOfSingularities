@@ -66,7 +66,7 @@ theorem exists_finset_determining_twisted_ringHom {γ : Subfield K} (hγ : IsFFi
   let χ : (MvPolynomial (Fin e) R →+* F) → (γ →+* F) := fun π =>
     if hπ : Desingularization.HenselianFunctions.IsAdmissible I π then (hex π hπ).exists.choose else π.comp ι
   have hχ : ∀ π (hπ : Desingularization.HenselianFunctions.IsAdmissible I π), IsTwist t (π.comp ι) (fun b => σ (t.s b) π) (χ π) := fun π hπ => by
-    simp only [χ, dif_pos hπ]; exact (hex π hπ).exists.choose_spec
+    simp only [χ, dite_eq_left hπ]; exact (hex π hπ).exists.choose_spec
   refine ⟨χ, fun c => ?_, fun π hπ => (hχ π hπ).2, fun π hπ χ' h1 h2 => ?_⟩
   · have h1 := Desingularization.LogResolution.ThickLocalUniformization.henselValues.isPresentedFunctionWithResidue_tsum (κ := γ) (I := I) (F := F) t (fun b => σ (t.s b)) (fun _ => 0) (fun _ => I.zero_mem)
       (fun b => (IsPresentedFunction.groundPolynomial_iff_overField hγ h ha).1 (hs b)) (t.T c)

@@ -58,7 +58,7 @@ theorem denseOrbitOrigin_map_of_isFiberSystem (hFV : UniversalPolydiscFiberBaseC
       fun I J hImageEq => ?_
     have := congrArg (coeff I) hImageEq
     simp only at this
-    rw [coeff_monomial, coeff_monomial, if_pos rfl] at this
+    rw [coeff_monomial, coeff_monomial, ite_eq_left rfl] at this
     split_ifs at this with h'
     · exact h'
     · exact absurd this one_ne_zero

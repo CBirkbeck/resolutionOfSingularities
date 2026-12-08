@@ -73,10 +73,10 @@ lemma sum_coeff_mul_pow_eq_descentComponentRoot [Fact p.Prime] [CharP E p] [Fint
     rw [sum_eq_single (0 : Fin e → Fin p)]
     · have hd : p ^ (d l.1 - 1) * p = p ^ d l.1 := by
         rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr l.2)]
-      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, if_pos rfl, ← pow_mul, hd]
+      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, ite_eq_left rfl, ← pow_mul, hd]
       simp [basisMonomial]; ring
     · intro J _ hJ
-      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, if_neg hJ]
+      simp only [Y, descentUnknown, descentDegree, Sum.elim_inr, ite_eq_right hJ]
       rw [zero_pow (pow_ne_zero _ hp), zero_pow hp]; ring
     · simp
 end

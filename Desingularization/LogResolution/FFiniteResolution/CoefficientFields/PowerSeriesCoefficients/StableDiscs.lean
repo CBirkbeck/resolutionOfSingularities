@@ -90,7 +90,7 @@ private lemma valuation_natCast_eq_one_of_ne_zero (p : ℕ) [Fact p.Prime] {Ω :
   have h2 : w (n : Ω) ^ (p - 1) = 1 := by rw [← map_pow, h1, map_one]
   refine le_antisymm (valuation_natCast_le_one w n) ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : w (n : Ω) ^ (p - 1) < 1 := pow_lt_one₀ (by positivity) hlt (by have := hp.two_le; omega)
   rw [h2] at this
   exact lt_irrefl _ this
@@ -197,7 +197,7 @@ theorem existsFrobeniusApproxOfStableDisc : ExistsFrobeniusApproxOfStableDisc.{u
   have hm0 : (minpoly E τ).natDegree ≠ 0 := (minpoly.natDegree_pos hτ).ne'
   refine ⟨(minpoly E τ).natDegree.factorization p, ?_, Nat.ordProj_le p hm0, a, ha, hlt⟩
   by_contra h0'
-  push_neg at h0'
+  push Not at h0'
   have hv : (minpoly E τ).natDegree.factorization p = 0 := by omega
   rw [hv, pow_zero, pow_one, pow_one] at hlt
   exact absurd (RootProximity.infDist_le_valuation_sub w T E a ha) (not_le.mpr hlt)
@@ -205,7 +205,7 @@ theorem existsFrobeniusApproxOfStableDisc : ExistsFrobeniusApproxOfStableDisc.{u
 theorem distToPthPowersOfMinimalFrobenius : DistToPthPowersOfMinimalFrobenius.{u} p := by
   intro Ω _ _ w E T a j hj ha hTa hmin b hb
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
   have h1 : w (T ^ p ^ (i + 1) - b ^ p) < infDist w T E ^ p ^ (i + 1) := by
     have e : T ^ p ^ (i + 1) - b ^ p = (T ^ p ^ (i + 1) - a) + (a - b ^ p) := by ring
@@ -221,7 +221,7 @@ theorem noRootInOpenDiscOfMinimalFrobenius_of_frobeniusApprox (hA1 : ExistsFrobe
   intro Ω _ _ _ w _ E T ρs j h0 hs hstab hex hmin P hP hdeg hcoef τ hτ
   have hp := (Fact.out : p.Prime)
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hlift : P ∈ Polynomial.lifts (algebraMap E Ω) :=
     (Polynomial.lifts_iff_coeff_lifts P).2 fun n => ⟨⟨P.coeff n, hcoef n⟩, rfl⟩
   obtain ⟨P', hP'⟩ := (Polynomial.mem_lifts P).1 hlift
@@ -238,7 +238,7 @@ theorem noRootInOpenDiscOfMinimalFrobenius_of_frobeniusApprox (hA1 : ExistsFrobe
   obtain ⟨j', hj'1, hj'deg, a', ha', hlt'⟩ := hA1 Ω w E T ρ h0 hρ hst τ hint (le_max_right _ _)
   have hjj : j' < j := by
     by_contra hge
-    push_neg at hge
+    push Not at hge
     have := Nat.pow_le_pow_right hp.pos hge
     omega
   exact absurd (hmin j' hjj a' ha') (not_le.mpr hlt')

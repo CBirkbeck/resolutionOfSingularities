@@ -147,7 +147,7 @@ theorem nonempty_gradedRing_polyLimitPiece_quotient_pow (hc3 : ∀ (M : ℕ) (z 
   have hX : ∀ d : Fin nB →₀ ℕ, π (monomial d 1) ∈ HomogeneousChartData.weightPiece ρ 0 := fun d => by
     induction d using Finsupp.induction_linear with
     | zero => simpa using HomogeneousChartData.one_mem_weightPiece ρ
-    | add d d' h h' => simpa [monomial_mul, ← map_mul] using HomogeneousChartData.mul_mem_weightPiece ρ h h'
+    | add d d' h h' => simpa [monomial_mul_monomial, ← map_mul] using HomogeneousChartData.mul_mem_weightPiece ρ h h'
     | single i n =>
       rw [← X_pow_eq_monomial, map_pow, HomogeneousChartData.mem_weightPiece_iff, map_pow, hρ, eval₂Hom_X', AddMonoidAlgebra.single_pow]
       simp [π]
@@ -184,7 +184,7 @@ theorem nonempty_gradedRing_polyLimitPiece_quotient_pow (hc3 : ∀ (M : ℕ) (z 
     (fun m s d hs l k => by
       rw [HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) l]
       by_cases h : m = l
-      · rw [if_pos h, HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) k, h]; simp only [eq_comm]
+      · rw [ite_eq_left h, HomogeneousChartData.coeff_of_mem_weightPiece (hmono m s d hs) k, h]; simp only [eq_comm]
       · simp [h])
   have himg : ∀ b l, (ρ b).coeff l ∈ (polyLimitPiece 𝒢 ι₁ bv l).map q.toAddMonoidHom := ind
     (fun b => ∀ l, (ρ b).coeff l ∈ (polyLimitPiece 𝒢 ι₁ bv l).map q.toAddMonoidHom) (fun l => by simpa using zero_mem _)
@@ -203,7 +203,7 @@ theorem nonempty_gradedRing_polyLimitPiece_quotient_pow (hc3 : ∀ (M : ℕ) (z 
       rw [e', y.as_sum, map_sum]
       exact sum_mem fun d _ => hmono l _ d (hy d)
     · have := himg b l
-      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hb l, if_pos rfl] at this
+      rwa [HomogeneousChartData.coeff_of_mem_weightPiece hb l, ite_eq_left rfl] at this
   rw [heq]
   exact ⟨HomogeneousChartData.gradedRingOfCoaction hε hco⟩
 

@@ -64,10 +64,10 @@ theorem exists_homogeneous_tilt_ideal_with_same_norm (p : ℕ) [Fact p.Prime] (�
   push Not at hlt
   have h0 : 0 ≤ idealNorm yy.tiltData.T.Fb.X Jb w := Real.sSup_nonneg (by rintro _ ⟨R, -, -, f, -, rfl⟩; exact w.nonneg f)
   let c : (Fin (j + yy.tiltData.r) → ℤ) → FractionRing O := fun l' => if h' : fl l' ∈ τ.R then τ.η ⟨fl l', h'⟩ else 0
-  have hc : ∀ l' (h' : fl l' ∈ τ.R), c l' = τ.η ⟨fl l', h'⟩ := fun l' h' => by simp only [c, dif_pos h']
+  have hc : ∀ l' (h' : fl l' ∈ τ.R), c l' = τ.η ⟨fl l', h'⟩ := fun l' h' => by simp only [c, dite_eq_left h']
   have hr : (idealNorm yy.tiltData.T.Fb.X Jb w).toNNReal < fractionNorm Vp (c l) := by
     rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ h0, hc l (hRτ (hAR (hfl l hl).1))]
-    rwa [hτw.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dif_pos (hRτ (hAR (hfl l hl).1))] at hlt
+    rwa [hτw.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dite_eq_left (hRτ (hAR (hfl l hl).1))] at hlt
   obtain ⟨θ, hθ, hgt⟩ := supOverOneUnitsGeCoeffFraction Vp (j + yy.tiltData.r) L c l hl _ hr
   choose gg hgg using fun k => exists_unit_algebraMap_eq_of_fractionNorm_sub_one_lt_one Vp (θ k) (hθ k)
   obtain ⟨τ₀, hL⟩ := hjl.2.1
@@ -94,8 +94,8 @@ theorem exists_homogeneous_tilt_ideal_with_same_norm (p : ℕ) [Fact p.Prime] (�
       obtain ⟨hx', e⟩ := hloc u b (hAR hb') hbu
       refine ⟨hw'.1 ▸ hx', ?_⟩
       have h2 := (hcR.2 b (hAR hb')).1
-      rw [hτw.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dif_pos (hRτ (hAR hb'))] at h2
-      rwa [hw'.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dif_pos hx', e, NormFunctionTransfer.fractionNorm_mul, NormFunctionTransfer.fractionNorm_algebraMap,
+      rw [hτw.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dite_eq_left (hRτ (hAR hb'))] at h2
+      rwa [hw'.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dite_eq_left hx', e, NormFunctionTransfer.fractionNorm_mul, NormFunctionTransfer.fractionNorm_algebraMap,
         Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.PointsOverCharts.TeichmullerTorusLift.v_units_eq_one, one_mul]
     · exact ⟨w'.R.zero_mem, by rw [Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.TranscendentalExtension.localSeminorm_apply_zero]; exact zero_le_one⟩
     · intro x y hx hy
@@ -114,7 +114,7 @@ theorem exists_homogeneous_tilt_ideal_with_same_norm (p : ℕ) [Fact p.Prime] (�
       ∑ l' ∈ L, ((∏ k, θ k ^ l' k : (FractionRing O)ˣ) : FractionRing O) * c l' := by
     rw [e1, map_sum, ← Finset.sum_attach L]
     exact Finset.sum_congr rfl fun x _ => by rw [heq x, algebraMap_prod_zpow_eq θ gg hgg, hc x.1 (hRτ (hAR (hfl x.1 x.2).1))]
-  rw [hnorm, hw'.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dif_pos hfR, hval] at hle
+  rw [hnorm, hw'.2, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm, dite_eq_left hfR, hval] at hle
   have := (Real.toNNReal_lt_iff_lt_coe h0).1 hgt
   linarith
 end IntegralClosureIdealNorm

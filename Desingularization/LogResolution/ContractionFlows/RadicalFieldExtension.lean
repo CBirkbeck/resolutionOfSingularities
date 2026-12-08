@@ -26,7 +26,7 @@ lemma isIntegral_fieldRange_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz
 lemma minpoly_eq_X_pow_sub_C_of_pow_eq {ι : M →ₐ[k] M'} {z : M'} {f : M} (hz : z ^ p = ι f) (hzE : z ∉ ι.fieldRange) :
     minpoly ι.fieldRange z = X ^ p - C ⟨ι f, ⟨f, rfl⟩⟩ := by
   have hp : p.Prime := Fact.out
-  refine (minpoly.eq_of_irreducible_of_monic (X_pow_sub_C_irreducible_of_prime hp (pow_ne_of_not_mem_fieldRange hz hzE))
+  refine (minpoly.eq_of_irreducible_of_monic (irreducible_X_pow_sub_C_of_prime hp (pow_ne_of_not_mem_fieldRange hz hzE))
     ?_ (monic_X_pow_sub_C _ hp.pos.ne')).symm
   rw [aeval_def, eval₂_sub, eval₂_X_pow, eval₂_C, hz]; simp
 

@@ -40,8 +40,8 @@ lemma isRestricted_rescale_of_norm_lt_one {π : Q} (hπ : ‖π‖ < 1) {f : MvP
   intro ε hε
   obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (show 0 < ε / (|B| + 1) by positivity) hπ
   refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) N).subset fun I hI => ?_
-  simp only [Set.mem_setOf_eq, coeff_rescale, norm_mul, norm_pow] at hI ⊢
-  by_contra hlt; push_neg at hlt
+  simp only [Set.mem_ofPred_eq, coeff_rescale, norm_mul, norm_pow] at hI ⊢
+  by_contra hlt; push Not at hlt
   have h1 : ‖π‖ ^ I.degree ≤ ‖π‖ ^ N := pow_le_pow_of_le_one (norm_nonneg _) hπ.le hlt.le
   have h2 : ‖coeff I f‖ * ‖π‖ ^ I.degree ≤ (|B| + 1) * ‖π‖ ^ N :=
     mul_le_mul ((hB I).trans ((le_abs_self B).trans (le_add_of_nonneg_right zero_le_one))) h1
@@ -101,7 +101,7 @@ lemma norm_evalTsum_eq_norm_constantCoeff {g : MvPowerSeries (Fin j) Q} (hg : De
         norm_zero]
       exact mul_nonneg hc.le (pow_nonneg hρ0 _)
     · have : J.degree ≠ 0 := fun h0 => hJ ((Finsupp.degree_eq_zero_iff _).1 h0)
-      rw [show 1 - J.degree = 0 by omega, pow_zero, mul_one, hg', map_sub, coeff_C, if_neg hJ,
+      rw [show 1 - J.degree = 0 by omega, pow_zero, mul_one, hg', map_sub, coeff_C, ite_eq_right hJ,
         sub_zero]
       exact hg.2 J
   have htail : ‖Desingularization.NonarchimedeanAnalysis.evalTsum z g'‖ < ‖constantCoeff g‖ :=

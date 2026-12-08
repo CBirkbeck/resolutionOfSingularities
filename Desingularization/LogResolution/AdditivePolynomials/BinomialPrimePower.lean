@@ -72,7 +72,7 @@ theorem sum_filter_range_choose_mul_X_pow_mul_neg_add_pow (N : ℕ) (b : R) (k :
       rw [sub_eq_iff_eq_add.1 hH, ← C_pow, ← pow_mul]
     have : F = C ((X : R[X]) ^ (q * (k / q))) * G + X ^ q * (H * G) := by
       rw [hF2, hA]; ring
-    rw [this, coeff_add, coeff_C_mul, coeff_X_pow_mul', if_neg (by omega), add_zero]
+    rw [this, coeff_add, coeff_C_mul, coeff_X_pow_mul', ite_eq_right (by omega), add_zero]
   have hGdeg : G.natDegree < q := by
     have : G.natDegree ≤ k % q := by
       simp only [G]

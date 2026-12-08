@@ -37,7 +37,7 @@ theorem isGaussTuple_append {n n' : ℕ} {y : Fin n → Ω} {ry : Fin n → ℝ�
     · simp
     · intro d _ hd
       split_ifs with h
-      · rw [coeff_monomial, if_neg fun e => hd (inj d h e)]
+      · rw [coeff_monomial, ite_eq_right fun e => hd (inj d h e)]
       · rfl
     · intro hD; simp [notMem_support_iff.1 hD]
   have c3 : eval₂ ((adjoinTuple K y).val : adjoinTuple K y →+* Ω) y' G = eval₂ (K.val : K →+* Ω) (Fin.append y y') F := by

@@ -62,7 +62,7 @@ theorem isMonomialIdeal_closure_mulIdeal_powIdeal (hB : SubalgebraSpectrumProper
   have hex : ∀ t ∈ T, ex t ∈ lc.Q ∧ t = laurentMonomial lc.e (ex t) := by
     intro t ht
     have h : ∃ a ∈ lc.Q, t = laurentMonomial lc.e a := (hTSe ht).2
-    simp only [ex, dif_pos h]; exact h.choose_spec
+    simp only [ex, dite_eq_left h]; exact h.choose_spec
   have hτR' : ∀ R' ∈ Desingularization.LogRegularModels.normalizedBlowup V J, R ≤ R' → ∀ x ∈ R', HasCoeffsIn (R' : Set K) (τ x) := by
     intro R' hR' hRR'
     obtain ⟨s, hs, -, hsR'⟩ := (hN.at_pt hVv hJ hR hJRT).mp ⟨hR', hRR'⟩

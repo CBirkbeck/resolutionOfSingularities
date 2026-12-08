@@ -14,7 +14,7 @@ variable {V : PerfectCompleteValuation p O} {m : ℕ} {t : Fin m → k}
 
 theorem seminorm_def (X : UntiltPoint V k K' t) {f : K'} (h : f ∈ X.R) : X.seminorm f = (untiltFieldNorm V X.ξ (X.η ⟨f, h⟩) : ℝ) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem seminorm_nonneg (X : UntiltPoint V k K' t) (f : K') : 0 ≤ X.seminorm f := by
   unfold UntiltPoint.seminorm

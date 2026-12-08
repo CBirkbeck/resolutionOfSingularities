@@ -81,19 +81,19 @@ theorem exists_hasSum_hasseTaylorExpansion_of_completion (hΩ : ThickLocalUnifor
           show DD 1 wc = 1
           rw [hHa.2.2.2.2.2.1, hl]; rfl))
         rw [e1, map_one]
-        simp only [Bool.false_eq_true, if_false]
+        simp only [Bool.false_eq_true, ite_false]
         ring
       · have e1 : D' 1 ⟨wc, hwc⟩ = σ ⟨wc, hhat wc hwc⟩ := congrArg σ (Subtype.ext (by
           show DD 1 wc = wc
           rw [hHa.2.2.2.2.2.1, hl]; rfl))
         rw [e1, hσs wc hwc]
-        simp only [if_true]
+        simp only [ite_true]
         have hw0 : wc ≠ 0 := by
           rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
           · rw [hi]; exact fun h => S.chart.2.1.1 i (Subtype.ext h)
           · rw [hl] at hf; exact absurd hf (by decide)
         have hs0 : s wc ≠ 0 := by
-          rw [hsw, hl, if_pos rfl]
+          rw [hsw, hl, ite_eq_left rfl]
           have h1 : w (1 + δ) = 1 := by
             rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hδ), map_one]
           have h10 : (1 + δ) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1
@@ -175,7 +175,7 @@ theorem hasseTaylorExpansionOfFold : HasseTaylorExpansionOfFold.{u} p := by
   have hEq : S1p' = S1p := Option.some.inj (hS1p'.symm.trans hS1p)
   subst hEq
   exact HigherDerivationExpansion.exists_hasSum_hasseTaylorExpansion_of_completion hΩ S1p' (chartCoordsArePBasis p Ω w rc.κ1 rc.l1 hff hv S1p') hHa rc.sig1 hδ hsig hw1 _
-    (by rw [Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NextChart.nextCoord, if_pos hf])
+    (by rw [Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.NextChart.nextCoord, ite_eq_left hf])
 
 theorem chartRingsSubsetCompletionOfFold : ChartRingsSubsetCompletionOfFold.{u} p := chartRingsSubsetCompletionOfFold_of_hasseTaylor hasseTaylorExpansionOfFold
 

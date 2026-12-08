@@ -45,8 +45,8 @@ theorem isAlgebraic_reduction_substTaylor_of_isAlgebraic_residue (Z : Y.FullHull
     intro i d
     simp only [G, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
     split_ifs with hd
-    · rw [Finset.sum_eq_single d (fun b _ hb => if_neg hb) (fun h => absurd hd h), if_pos rfl]
-    · exact Finset.sum_eq_zero fun b hb => if_neg (fun (h : b = d) => hd (h ▸ hb))
+    · rw [Finset.sum_eq_single d (fun b _ hb => ite_eq_right hb) (fun h => absurd hd h), ite_eq_left rfl]
+    · exact Finset.sum_eq_zero fun b hb => ite_eq_right (fun (h : b = d) => hd (h ▸ hb))
   have hGK : ∀ i d, (G i).coeff d ∈ L.K' := fun i d => by
     rw [hGc]; split_ifs
     · exact hcK i d
@@ -113,8 +113,8 @@ theorem isAlgebraic_reduction_substTaylor_of_isAlgebraic_residue (Z : Y.FullHull
   · intro h0
     have hc := congrArg (fun f => Polynomial.coeff f N) h0
     simp only [Pρ, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at hc
-    rw [Finset.sum_eq_single N (fun b _ hb => if_neg (Ne.symm hb))
-      (fun h => absurd (Finset.self_mem_range_succ N) h), if_pos rfl] at hc
+    rw [Finset.sum_eq_single N (fun b _ hb => ite_eq_right (Ne.symm hb))
+      (fun h => absurd (Finset.self_mem_range_succ N) h), ite_eq_left rfl] at hc
     have hc' : MvPolynomial.aeval ρ ((Qs N).map (residueBaseField L).subtype) = 0 := congrArg Subtype.val hc
     have hQ0 := (algebraicIndependent_iff.1 hAI) _ hc'
     have hQsEqZero : Qs N = 0 := MvPolynomial.map_injective _ Subtype.val_injective (by rw [hQ0, map_zero])

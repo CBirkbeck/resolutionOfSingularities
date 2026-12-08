@@ -63,11 +63,11 @@ lemma ActionLiftConditions.linearSubstOfMatrix_coeff_sub_mem (Q Q' : MvPolynomia
 lemma ActionLiftConditions.isCongrLiftModIdeal_liftedActionCoeff (z : CC) (hz : ‖(z : P)‖ ≤ 1) (Q : MvPolynomial (Fin F.m) (Desingularization.NonarchimedeanAnalysis.NormResidueField K'))
     (hQ : IsCongrLiftModIdeal K' x I z (aeval F.y Q)) (m : ℕ) : IsCongrLiftModIdeal K' x I (H.liftedActionCoeff m z) (aeval F.y ((linearSubstOfMatrix γ Q).coeff m)) := by
   have hQz : IsCongrLiftModIdeal K' x I z (aeval F.y (H.residuePolynomial z)) := by
-    rw [ActionLiftConditions.residuePolynomial, dif_pos hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
+    rw [ActionLiftConditions.residuePolynomial, dite_eq_left hz]; exact Classical.choose_spec (H.exists_aeval_of_norm_le_one z hz)
   by_cases hm : m = 0
   · subst hm
-    rw [ActionLiftConditions.liftedActionCoeff, if_pos rfl, linearSubstOfMatrix_coeff_zero γ H.one.1]; exact hQ
-  · rw [ActionLiftConditions.liftedActionCoeff, if_neg hm, if_pos hz]
+    rw [ActionLiftConditions.liftedActionCoeff, ite_eq_left rfl, linearSubstOfMatrix_coeff_zero γ H.one.1]; exact hQ
+  · rw [ActionLiftConditions.liftedActionCoeff, ite_eq_right hm, ite_eq_left hz]
     refine (Classical.choose_spec (H.exists_isCongrLiftModIdeal_aeval ((linearSubstOfMatrix γ (H.residuePolynomial z)).coeff m))).of_sub_mem H.hI ?_
     exact H.linearSubstOfMatrix_coeff_sub_mem Q (H.residuePolynomial z) (hQ.sub_mem H.hI hQz) m
 end
@@ -134,7 +134,7 @@ theorem ActionLiftConditions.isLiftedGaAction (K'' : Subfield P)
     obtain ⟨c, hc⟩ := hbase z hz hz1
     have hc' : IsCongrLiftModIdeal K' x I z (aeval F.y (C c)) := by rwa [aeval_C, MvPolynomial.algebraMap_eq]
     refine H.norm_liftedActionCoeff_lt_one z hz1 _ hc' m ?_
-    rw [linearSubstOfMatrix_C, Polynomial.coeff_C, if_neg hm.ne', map_zero]; exact I.zero_mem
+    rw [linearSubstOfMatrix_C, Polynomial.coeff_C, ite_eq_right hm.ne', map_zero]; exact I.zero_mem
   ne := by
     obtain ⟨n, a, hn, hnot⟩ := exists_aeval_linearSubstOfMatrix_X_coeff_notMem F γ H.one.1 H.ne1
     obtain ⟨z, hz⟩ := H.exists_isCongrLiftModIdeal_aeval (X a)

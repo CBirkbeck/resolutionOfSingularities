@@ -125,7 +125,7 @@ theorem existsLocalChartDatum_of_componentIdealPrincipal (hP : ComponentIdealPri
     gex := by
       obtain ⟨x, hxJ, hxU⟩ := hG K h j0 MM JJ H R (hAW hR) hRO hRZ (hoff R hR hf1U)
       by_contra hno
-      push_neg at hno
+      push Not at hno
       have hSN : insert aO S0 ⊆ nonUnitsIn h.O := fun s hs =>
         ⟨hbO (Set.insert_subset (hAb haOA) (fun x hx => hAb (hS0A hx)) hs), hno s hs⟩
       rw [hS0 R hR] at hxJ

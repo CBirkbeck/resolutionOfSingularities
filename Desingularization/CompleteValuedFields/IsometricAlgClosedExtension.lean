@@ -55,7 +55,7 @@ theorem isAlgClosed_completion (L : Type u) [NontriviallyNormedField L] [IsUltra
     intro ε hε
     obtain ⟨l, hl⟩ := (UniformSpace.Completion.denseRange_coe (α := L)).exists_dist_lt s hε
     exact ⟨j l, ⟨l, rfl⟩, by rw [hj, RingHom.comp_apply, hιd]; exact hl⟩
-  have hclosed : IsClosed (Set.range ι) := hiso.antilipschitz.isClosed_range hiso.uniformContinuous
+  have hclosed : IsClosed (Set.range ι) := hiso.antilipschitzWith.isClosed_range hiso.uniformContinuous
   have hsub : closure (C : Set (AlgebraicClosure S)) ⊆ Set.range ι := by
     refine closure_minimal ?_ hclosed
     rintro _ ⟨l, rfl⟩
@@ -81,7 +81,7 @@ theorem exists_isometric_complete_algClosed_of_trivial_norm (N : Type u) [Normed
     rw [WithAbs.norm_eq_apply_ofAbs]
     by_cases hx : x = 0
     · simp [hx]
-    · rw [if_neg hx, AbsoluteValue.trivial_apply]; simpa using hx
+    · rw [ite_eq_right hx, AbsoluteValue.trivial_apply]; simpa using hx
   have hult : IsUltrametricDist (WithAbs w) := by
     refine IsUltrametricDist.isUltrametricDist_of_forall_norm_add_le_max_norm fun x y => ?_
     rw [hw, hw, hw]
@@ -100,7 +100,7 @@ theorem exists_isometric_complete_algClosed_of_trivial_norm (N : Type u) [Normed
     (WithAbs.equiv w).symm.toRingHom.comp (algebraMap N K), fun x => ?_⟩
   by_cases hx : x = 0
   · simp [hx]
-  · rw [htriv x hx, hw, if_neg]
+  · rw [htriv x hx, hw, ite_eq_right]
     simpa using hx
 
 theorem existsIsometricCompleteAlgClosed : ExistsIsometricCompleteAlgClosed.{u} := by

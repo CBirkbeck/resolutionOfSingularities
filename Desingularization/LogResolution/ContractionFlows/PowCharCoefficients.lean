@@ -25,14 +25,14 @@ lemma mvPolynomial_coeff_smul_pow_char (T : MvPolynomial (Fin j) P) (I : Fin j �
     smul_right_injective _ hp.out.ne_zero
   by_cases hI : I ∈ T.support
   · rw [Finset.sum_eq_single I]
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
     · intro J _ hJ
-      rw [MvPolynomial.coeff_monomial, if_neg (fun h => hJ (hinj h))]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right (fun h => hJ (hinj h))]
     · intro h
       exact absurd hI h
   · rw [MvPolynomial.notMem_support_iff.1 hI, zero_pow hp.out.ne_zero]
     refine Finset.sum_eq_zero fun J hJ => ?_
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
     rw [hinj h] at hJ
     exact hI hJ
@@ -42,7 +42,7 @@ lemma mvPolynomial_coeff_pow_char_eq_zero_of_ne_smul (T : MvPolynomial (Fin j) P
   classical
   rw [mvPolynomial_pow_char_eq_sum, MvPolynomial.coeff_sum]
   refine Finset.sum_eq_zero fun J _ => ?_
-  rw [MvPolynomial.coeff_monomial, if_neg]
+  rw [MvPolynomial.coeff_monomial, ite_eq_right]
   intro h
   exact hK ⟨J, h.symm⟩
 
@@ -59,7 +59,7 @@ lemma coeff_pow_char_eq_coeff_truncBox_pow (H : Desingularization.Nonarchimedean
     ← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
 
 lemma coeff_smul_pow_char (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (I : Fin j →₀ ℕ) : coeff (p • I) (H ^ p) = coeff I H ^ p := by
-  rw [coeff_pow_char_eq_coeff_truncBox_pow, mvPolynomial_coeff_smul_pow_char, ← MvPolynomial.coeff_coe, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_truncBox, if_pos]
+  rw [coeff_pow_char_eq_coeff_truncBox_pow, mvPolynomial_coeff_smul_pow_char, ← MvPolynomial.coeff_coe, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_truncBox, ite_eq_left]
   rw [Finsupp.le_def]
   intro m
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boxExponent, Finsupp.equivFunOnFinite_symm_apply_apply]

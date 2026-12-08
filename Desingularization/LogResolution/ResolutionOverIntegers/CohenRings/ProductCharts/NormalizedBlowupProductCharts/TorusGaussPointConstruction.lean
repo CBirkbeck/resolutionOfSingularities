@@ -66,7 +66,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
   v := gaussValue H
   junk x hx := by
     unfold gaussValue
-    rw [dif_neg]
+    rw [dite_eq_right]
     rintro ⟨a, s, h⟩
     exact hx (mem_localizationAt_of_isFractionRep H h)
   nonneg x := by

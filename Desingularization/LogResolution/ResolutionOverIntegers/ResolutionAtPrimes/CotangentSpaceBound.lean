@@ -163,7 +163,7 @@ theorem ker_inf_maximalIdeal_sq_le_maximalIdeal_mul_ker {P S : Type*} [CommRing 
     exact hfbJ v
   have hJJ' : RingHom.ker ψ ≤ Ideal.span (AF : Set P) := by
     by_contra hcon
-    obtain ⟨r, hrJ, hrJ'⟩ := SetLike.not_le_iff_exists.mp hcon
+    obtain ⟨r, hrJ, hrJ'⟩ := IsConcreteLE.not_le_iff_exists.mp hcon
     set J' := Ideal.span (AF : Set P) with hJ'def
     have hJ'm : J' ≤ maximalIdeal P := hJ'J.trans (ker_le_maximalIdeal ψ)
     have : Nontrivial (P ⧸ J') :=

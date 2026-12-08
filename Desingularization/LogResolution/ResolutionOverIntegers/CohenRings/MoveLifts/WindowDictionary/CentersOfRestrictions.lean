@@ -25,9 +25,9 @@ theorem seminorm_eq_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint Vp
   · have hf' : ι f ∈ P'.R := by
       rw [hR] at hf
       exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltFieldNorm_cast hξ]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltFieldNorm_cast hξ]
   · have hf' : ι f ∉ P'.R := fun h' => hf (by rw [hR]; exact h')
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem isCenter_of_dominates {P : UntiltPoint Vp Λ K t} {R₀ R₁ : Subalgebra Λ K} (h : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R₀) (hd : Dominates R₀ R₁) :
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsCenter P R₁ := by

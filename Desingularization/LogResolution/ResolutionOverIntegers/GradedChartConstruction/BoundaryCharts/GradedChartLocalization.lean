@@ -24,7 +24,7 @@ noncomputable def removeLogCoords (C : LogChart n S) (U : Finset (Fin n)) : LogC
   α := fun i => if i ∈ U then 0 else C.α i
   α_pos := fun i hi => by
     rw [Finset.mem_sdiff] at hi
-    rw [if_neg hi.2]; exact C.α_pos i hi.1
+    rw [ite_eq_right hi.2]; exact C.α_pos i hi.1
   α_zero := fun i hi => by
     split_ifs with h
     · rfl

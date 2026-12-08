@@ -50,7 +50,7 @@ theorem exists_monicRelationWithDescents_of_letterChainState (hS₁ : LetterChai
   refine ⟨ρb, fun ν'' => if h : ρb < v ν'' ∧ v ν'' ≤ 1 then Classical.choose (hk ν'' h.1 h.2) else ∅,
     hρb, N, c, hSolutionBound, fun ν'' h1 h2 => ?_⟩
   have hh : ρb < v ν'' ∧ v ν'' ≤ 1 := ⟨h1, h2⟩
-  simp only [dif_pos hh]
+  simp only [dite_eq_left hh]
   exact Classical.choose_spec (hk ν'' h1 h2)
 
 end

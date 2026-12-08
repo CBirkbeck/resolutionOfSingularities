@@ -42,9 +42,9 @@ theorem exists_tateExpansionHull_coords_eq {p : ℕ} [CharP k p] (hS : Algebraic
       · rw [coeff_zero_eq_constantCoeff_apply, map_sub, hctr.const h, constantCoeff_C, sub_self,
           norm_zero]
         exact norm_pos_iff.2 (hη0 h hh)
-      · rw [map_sub, coeff_C, if_neg hI0', sub_zero]; exact hcc h hh I0 hI0'
+      · rw [map_sub, coeff_C, ite_eq_right hI0', sub_zero]; exact hcc h hh I0 hI0'
     have e1 : coeff I (ex h) = coeff I (ex h - C (η h)) := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     rw [e1]
     refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (isBdd_of_isRestricted hd) I).trans_lt ?_
     rw [← supNorm_subst_eq hs hc hd, hsd]; exact hlt

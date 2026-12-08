@@ -12,7 +12,7 @@ theorem ne_zero_of_isMonomial {L : IntermediateField k Ω} (C : ValuationChart (
   have hx0 : ∀ i, C.x i ≠ 0 := C.valIndep.1
   have hE1 : ‖(e : Ω)‖ = 1 := by
     have : ‖e‖₊ = 1 := he1
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   have he0 : e ≠ 0 := by
     intro h
     rw [h, norm_zero] at hE1
@@ -23,7 +23,7 @@ theorem nnnorm_mul_div_le_of_nnnorm_le {c'' a b pa pb : Ω} (ρ : ℝ≥0) (hc :
     (h : ‖a‖₊ ≤ ‖b‖₊ * ρ) : ‖c'' * pa / pb‖₊ ≤ ρ := by
   have hb' : 0 < ‖b‖ := norm_pos_iff.2 hb0
   have h' : ‖a‖ ≤ ‖b‖ * ρ := by exact_mod_cast h
-  rw [← NNReal.coe_le_coe, coe_nnnorm, norm_div, norm_mul, ha, hb, div_le_iff₀ hb']
+  rw [← NNReal.coe_le_coe, coe_nnNorm, norm_div, norm_mul, ha, hb, div_le_iff₀ hb']
   calc ‖c''‖ * ‖a‖ ≤ 1 * ‖a‖ := mul_le_mul_of_nonneg_right hc (norm_nonneg _)
     _ = ‖a‖ := one_mul _
     _ ≤ ‖b‖ * ρ := h'

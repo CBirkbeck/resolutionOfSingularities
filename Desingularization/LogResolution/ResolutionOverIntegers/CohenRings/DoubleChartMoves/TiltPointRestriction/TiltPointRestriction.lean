@@ -178,7 +178,7 @@ theorem liesOver_of_reductionLink {p : ℕ} [Fact p.Prime] {O : Type u} [CommRin
     ⟨codRestrictToRing ((restrictTiltPoint E.ib ζ).η.comp (Subalgebra.inclusion fun x hx => hR ⟨x, hx⟩).toRingHom) fun x =>
       (hζ.2.1 ⟨_, hib x⟩).imp fun c h => h.2, fun x => algebraMap_restrictCodomain_eq _ _ x⟩
   have hv : ∀ x : CD.D.Rb, (restrictTiltPoint E.ib ζ).seminorm x = Vp.v (φ x) := fun x => by
-    rw [TiltPoint.seminorm, dif_pos (hR x), ← ExistsChartFormOfTiltPoint.norm_algebraMap, hφ]; rfl
+    rw [TiltPoint.seminorm, dite_eq_left (hR x), ← ExistsChartFormOfTiltPoint.norm_algebraMap, hφ]; rfl
   have val : ∀ (x : CD.D.Rb) (y : K) c, y = E.ib x → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.HasValue Vp ζ y c → φ x = c := by
     rintro x _ c rfl ⟨h, e⟩
     exact inj ((hφ x).trans e)

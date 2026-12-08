@@ -106,7 +106,7 @@ theorem coeff_apply_coeff_mem_nonUnits_of_eq_C_mul (hA : CoeffSpanProperties k) 
     · exact z.zero_mem
   have hfin := coeff_mul_mem_nonUnits_of_map_ne_zero hB hz (monomialFst σ' σ) hRz hSz
     (fun d hd => by
-      rw [coeff_rename_inrEmbedding, if_neg (show ¬ (splitMonomial d).1 = 0 from hd)]; exact zero_mem_nonUnits z)
+      rw [coeff_rename_inrEmbedding, ite_eq_right (show ¬ (splitMonomial d).1 = 0 from hd)]; exact zero_mem_nonUnits z)
     (fun d hd => by
       have := add_mem_nonUnits hB hz (hN d) (hDg d hd)
       rwa [map_sub, sub_add_cancel] at this)

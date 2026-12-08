@@ -41,7 +41,7 @@ theorem norm_fourthScale_mul_scaledParams_div_le_one (Y : PushedValuationWithFam
     push Not at hc
     have h2 : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hc.le zero_le
     exact absurd (lt_of_lt_of_le Y.ru_gt (h2.trans X.ν_le.2.2)) (lt_irrefl 1)
-  rw [← coe_nnnorm, nnnorm_mul, nnnorm_div, hu, hs i, ← mul_div_assoc, mul_one]
+  rw [← coe_nnNorm, nnNorm_mul, nnNorm_div, hu, hs i, ← mul_div_assoc, mul_one]
   exact_mod_cast div_le_one_of_le₀ key zero_le
 
 theorem norm_embedding_eq_of_isMonomial [CompleteSpace Ω] (Y : PushedValuationWithFamilies X) (b : centerSubring X.C₃) (hb : X.C₃.IsMonomial ((b : K) : Ω))

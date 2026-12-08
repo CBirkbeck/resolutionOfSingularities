@@ -47,7 +47,7 @@ theorem IsGradedMaximal.isPrime {mm : Ideal A} (hm : IsGradedMaximal 𝒜 mm) : 
   refine hm.hom.isPrime_of_homogeneous_mem_or_mem hm.ne_top ?_
   rintro x y ⟨i, hx⟩ ⟨j, hy⟩ hxy
   by_contra hc
-  push_neg at hc
+  push Not at hc
   obtain ⟨bx, -, hbx⟩ := hm.inv i x hx hc.1
   obtain ⟨bY, -, hby⟩ := hm.inv j y hy hc.2
   apply hm.ne_top

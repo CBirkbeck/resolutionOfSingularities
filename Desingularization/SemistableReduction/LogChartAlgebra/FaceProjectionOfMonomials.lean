@@ -100,7 +100,7 @@ theorem faceProjection_monomialFamily_eq_or (t : Q × ((Fin c ⊕ Fin d) →₀ 
   have h : monomialFamily e Q y W t ∈ Submodule.span k (Set.range (monomialFamily e Q y W)) := Submodule.subset_span ⟨t, rfl⟩
   have h2 : (⟨monomialFamily e Q y W t, h⟩ : Submodule.span k (Set.range (monomialFamily e Q y W))) = Module.Basis.span hL t := by
     ext; rw [Module.Basis.span_apply]
-  rw [faceProjection, dif_pos h, h2, faceProjectionLinear, Module.Basis.constr_basis]
+  rw [faceProjection, dite_eq_left h, h2, faceProjectionLinear, Module.Basis.constr_basis]
   by_cases ht : (t.1 : Fin r → ℤ) ∈ F
   · left; exact ⟨ht, by simp [ht]⟩
   · right; exact ⟨ht, by simp [ht]⟩
@@ -120,14 +120,14 @@ theorem faceProjection_monomialFamily_of_not_mem (t : Q × ((Fin c ⊕ Fin d) �
 theorem faceProjection_add {x z : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W)))
     (hz : z ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
     faceProjection hL F (x + z) = faceProjection hL F x + faceProjection hL F z := by
-  rw [faceProjection, faceProjection, faceProjection, dif_pos hx, dif_pos hz, dif_pos (add_mem hx hz), ← map_add]; rfl
+  rw [faceProjection, faceProjection, faceProjection, dite_eq_left hx, dite_eq_left hz, dite_eq_left (add_mem hx hz), ← map_add]; rfl
 
 theorem faceProjection_smul (a : k) {x : K} (hx : x ∈ Submodule.span k (Set.range (monomialFamily e Q y W))) :
     faceProjection hL F (a • x) = a • faceProjection hL F x := by
-  rw [faceProjection, faceProjection, dif_pos hx, dif_pos (Submodule.smul_mem _ a hx), ← map_smul]; rfl
+  rw [faceProjection, faceProjection, dite_eq_left hx, dite_eq_left (Submodule.smul_mem _ a hx), ← map_smul]; rfl
 
 theorem faceProjection_zero : faceProjection hL F (0 : K) = 0 := by
-  rw [faceProjection, dif_pos (zero_mem _)]
+  rw [faceProjection, dite_eq_left (zero_mem _)]
   convert map_zero (faceProjectionLinear hL F)
 
 variable {F}

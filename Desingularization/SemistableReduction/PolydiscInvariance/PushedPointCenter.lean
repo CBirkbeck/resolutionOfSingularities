@@ -18,7 +18,7 @@ theorem exists_toFun_coeff_pos (hB : SubalgebraSpectrumProperties k) (hWeightedB
     exact hf0 (zero_div b)
   obtain ⟨d₁, hd₁⟩ := exists_toFun_coeff_pos_of_ne_zero hRS hSA hDeformationExtensionProperties hK hML Cr q hb hx ha ha0
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have hρ : ∀ _ : Cr.CoordinateIndex, (0 : ℝ) ≤ m := fun _ => hm0.le
   have hcm : ∀ e, coeff e (q (a / b)) ∈ η.R := by
     intro e
@@ -68,11 +68,11 @@ lemma not_isInvariantUnderPolydisc_pushedPoint_of_lt (hWeightedBoundProperties :
     (m' : ℝ) (hmm : m < m') (hf1 : IsInvariantUnderPolydisc (P.pushedPoint hWeightedBoundProperties hfr) (fun _ => m') q) : False := by
   obtain ⟨f, hf, hbad⟩ : ∃ f ∈ R, ¬ IsBoundedOnPolydisc η (fun _ => m) (q f) (η.v f) := by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     exact hnf (hWeightedBoundProperties.frac q P.radius_nonneg hb.1 hloc hne)
   obtain ⟨d₁, hd₁⟩ : ∃ d, η.v f < gaussNormTerm η (fun _ => m) (q f) d := by
     by_contra hn
-    push_neg at hn
+    push Not at hn
     exact hbad ⟨fun d => P.coeff_mem_ring f hf d, fun d => hn d⟩
   obtain ⟨d₀, hd₀⟩ := P.exists_gaussNormTerm_eq_gaussNormAtRadius f hf
   have hnu : η.v f < gaussNormAtRadius q η m f := lt_of_lt_of_le hd₁ (P.gaussNormTerm_le_gaussNormAtRadius f hf d₁)

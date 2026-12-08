@@ -215,7 +215,7 @@ noncomputable def spanAction (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) (g : P �
 lemma spanAction_toSeries (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) (ρ : FiniteSumRep L P) :
     spanAction Ψ g (ρ.toSeries Ψ) = ρ.twistedValue Ψ g := by
   have hx : ∃ ρ' : FiniteSumRep L P, ρ'.toSeries Ψ = ρ.toSeries Ψ := ⟨ρ, rfl⟩
-  rw [spanAction, dif_pos hx]
+  rw [spanAction, dite_eq_left hx]
   exact twistedValue_eq_of_toSeries_eq hb hg (Classical.choose_spec hx)
 
 lemma spanAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) {ι : Type}

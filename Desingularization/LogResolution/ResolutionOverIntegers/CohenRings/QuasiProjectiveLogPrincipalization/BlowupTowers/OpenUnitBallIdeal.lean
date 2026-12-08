@@ -64,7 +64,7 @@ theorem seminorm_eq_of_isChartLift (hCy : UntiltFieldIsValued Vp) {c : ZariskiCh
   obtain ⟨h, e⟩ := hL.2.2 a s hs
   have h' : (a : K) ∈ P.R := h
   have e' : P.η ⟨a, h'⟩ = algebraMap (UntiltRing Vp P.ξ) (UntiltField Vp P.ξ) (Ideal.Quotient.mk _ (j s)) := e.symm
-  have hv : P.seminorm (a : K) = untiltFieldNorm Vp P.ξ (P.η ⟨a, h'⟩) := by unfold UntiltPoint.seminorm; rw [dif_pos h']
+  have hv : P.seminorm (a : K) = untiltFieldNorm Vp P.ξ (P.η ⟨a, h'⟩) := by unfold UntiltPoint.seminorm; rw [dite_eq_left h']
   rw [hv, e', Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.UntiltNormLtOneIdeal.untiltFieldNorm_algebraMap hCy P.dist, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.untiltNorm_congr_of_span_eq Vp (span_untiltGenerator_eq_span_definingEquation hCy hL)]
 
 theorem mem_openUnitBallIdeal_iff (hCy : UntiltFieldIsValued Vp) (c : ZariskiChart p π U) {j : c.S →+* WittVector p O}
@@ -127,7 +127,7 @@ theorem isCenter_localizationAt_openUnitBallIdeal_of_isChartLift (hCy : UntiltFi
       exact Subalgebra.mul_mem _ (le_localizationAt _ _ b.2) (inv_mem_localizationAt _ _ ha')
 
 theorem seminorm_eq_untiltFieldNorm_eval (P : UntiltPoint Vp Λ K t) (x : P.R) : P.seminorm (x : K) = untiltFieldNorm Vp P.ξ (P.η x) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos x.2]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left x.2]
 
 theorem untiltFieldNorm_residueOfChart_lt_one_of_hasSameCenter (hCy : UntiltFieldIsValued Vp) {c : ZariskiChart p π U} {P : UntiltPoint Vp Λ K t} {jP jj : c.S →+* WittVector p O}
     {τ : Fin c.n → O} (hL : IsChartLift c (AlgHom.id Λ K) P jP τ) (hSameCenter : HasSameCenter Vp jP jj)

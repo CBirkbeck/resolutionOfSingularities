@@ -96,7 +96,7 @@ theorem yExponent_eq_zero_of_yDegree_eq_zero {N : σ →₀ ℕ} (h : yDegree S.
   simp only [yExponent, Pi.zero_apply]
   split_ifs with hi
   · have := (Finset.sum_eq_zero_iff.1 h) i (Finset.mem_univ i)
-    simp only [hi, if_true] at this
+    simp only [hi, ite_true] at this
     simp [this]
   · rfl
 

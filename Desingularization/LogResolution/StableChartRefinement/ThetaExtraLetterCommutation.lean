@@ -50,14 +50,14 @@ theorem exists_norm_thetaLetter_extraLetter_comm_sub_le (hB : IsLargeHahnField k
   have hM2 := movesTo_update_of_isLetterOfFamily hB hK hG hlet _ hQs (fun i => thetaLetter_act_tuple Lt true isIsometric_val hs i) hL2 hc0
   rw [val_comp_baseInclusion] at hM1
   rw [thetaLetter_act_comp_baseInclusion Lt true hs] at hM2
-  simp only [if_true] at hM2
+  simp only [ite_true] at hM2
   have hN := TH.comm t hlet.1 K.val _ s _ _ preservesValuation_val hs hM1 hM2
   refine exists_lt_one_norm_sub_le_of_nearK hG hY (fun i => ?_) ?_
   · rw [extraLetter_act_tuple Lt l hQs hc, thetaLetter_act_tuple Lt true isIsometric_val hs, thetaLetter_act_tuple Lt true hAc hs, extraLetter_act_tuple Lt l isIsometric_val hc]
   · have e1 : ((Lt.Θ' true).act ((Lt.A' l).act (adjoinTuple K a).val c) s).comp (baseInclusion K a) =
         Θ.act ((ℓA l).act K.val ![c ⟨0, Lt.he⟩]) s := by
       rw [thetaLetter_act_comp_baseInclusion_of_isIsometric Lt true hAc hs]
-      simp only [if_true]
+      simp only [ite_true]
       congr 1
       ext f
       rw [AlgHom.comp_apply, extraLetter_act_baseInclusion Lt l isIsometric_val hc, val_comp_baseInclusion]

@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 def nonnegMonoid : AddSubmonoid (Fin 1 → ℤ) where
   carrier := {a | 0 ≤ a 0}
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, Pi.add_apply] at *; omega
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, Pi.add_apply] at *; omega
   zero_mem' := by simp
 
 theorem mem_nonnegMonoid_iff {a : Fin 1 → ℤ} : a ∈ nonnegMonoid ↔ 0 ≤ a 0 := Iff.rfl

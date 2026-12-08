@@ -106,7 +106,7 @@ lemma natDegree_le_of_isPolynomialParametrization {α : Fin N → κ} {β : Fin 
     exact (mul_inv_cancel_right _ _).symm
   have := natDegree_le_of_isPolynomialParametrization_swap (isAdditiveToMul_wordProduct_of_aeval_ne_zero hinf H hUβ) (noPolynomialLineInKer_wordProduct hinf H hF he hβ) hpar hpar2 l
     (natDegree_map_eq_of_injective σ.injective _)
-    (by simp only [R, if_pos rfl, Pσ]; exact natDegree_map_eq_of_injective σ.injective _)
+    (by simp only [R, ite_eq_left rfl, Pσ]; exact natDegree_map_eq_of_injective σ.injective _)
   exact this
 
 include hL1 in

@@ -36,7 +36,7 @@ theorem existsNonconstantIntegralClass_of_reductionConstant {k : Type u} [Field 
   haveI : IsAlgClosed (Desingularization.NonarchimedeanAnalysis.NormResidueField P) := Desingularization.SemistableReduction.UniversalPolydiscs.ProjectiveTensorNorm.isAlgClosed_residueField
   haveI : IsDomain (MvPowerSeries (Fin (n - j)) (Desingularization.NonarchimedeanAnalysis.NormResidueField P)) := NoZeroDivisors.to_isDomain _
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   set Z := reductionSetup Y F Δ z hz hzo D with hZ
   have hPL : ∀ y : unitBall Y.T.KK,
       (y : P) ∈ Subring.closure ((Z.F.P.map Z.K'.subtype : Set P) ∪ Z.L) →
@@ -122,14 +122,14 @@ theorem existsNonconstantIntegralClass_of_reductionConstant {k : Type u} [Field 
     by_cases hI : I = 0
     · subst hI
       simp
-    · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+    · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
       exact hlt I hI
   have key := hys2 (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)))
     (Finsupp.single ⟨0, hl⟩ 1)
   have hc1 : (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩)) :
       MvPolynomial (Fin (n - j)) P).coeff (Finsupp.single ⟨0, hl⟩ 1) = 1 := by
     rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_C,
-      if_neg (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, if_pos rfl]
+      ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero).symm, sub_zero, ite_eq_left rfl]
   have hae : MvPolynomial.aeval ys
       (MvPolynomial.X ⟨0, hl⟩ - MvPolynomial.C (constantCoeff (ys ⟨0, hl⟩))) =
       ys ⟨0, hl⟩ - C (constantCoeff (ys ⟨0, hl⟩)) := by

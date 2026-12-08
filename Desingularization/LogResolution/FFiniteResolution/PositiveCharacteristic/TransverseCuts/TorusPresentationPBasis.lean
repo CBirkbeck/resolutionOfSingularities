@@ -20,7 +20,7 @@ theorem exists_mvPolynomial_of_mem_polynomialSubalgebra {S : Subalgebra k K} {σ
       · exact hf
       · exact S.zero_mem
     · refine ⟨MvPolynomial.X i, fun d => ?_, MvPolynomial.coe_X i⟩
-      rw [MvPolynomial.coeff_X']
+      rw [MvPolynomial.coeff_X]
       split_ifs
       · exact S.one_mem
       · exact S.zero_mem

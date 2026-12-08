@@ -72,8 +72,8 @@ lemma isUnitriangular_reducedDerivationMatrix : UnipotentFrames.IsUnitriangular 
   · ext n
     rw [coeff_reducedDerivationMatrix, PowerSeries.coeff_one]
     rcases Nat.eq_zero_or_pos n with rfl | hn
-    · rw [derivationMatrixIntegers_zero, if_pos rfl, map_one, if_pos rfl]
-    · rw [derivationMatrixIntegers_self_of_pos B n hn, map_zero, if_neg hn.ne']
+    · rw [derivationMatrixIntegers_zero, ite_eq_left rfl, map_one, ite_eq_left rfl]
+    · rw [derivationMatrixIntegers_self_of_pos B n hn, map_zero, ite_eq_right hn.ne']
   · ext n
     rw [coeff_reducedDerivationMatrix, derivationMatrixIntegers_eq_zero_of_lt B n a l h, map_zero, map_zero]
 

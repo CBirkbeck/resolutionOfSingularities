@@ -170,7 +170,7 @@ theorem exists_isUnit_formalExpansion_prod_coord_pow_exponent (V : PerfectComple
       refine ⟨(algebraMap (WittVector p O) (MvPowerSeries (Fin n) (WittVector p O)) w * (1 + X i)) ^ C.α i,
         ((hw.map _).mul h1).pow _, ?_⟩
       rw [hG.2 i, hν, he]
-      simp only [M, MonoidHom.comp_apply, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, map_pow, map_mul]
+      simp only [M, MonoidHom.comp_apply, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, map_pow, map_mul]
       rw [← mul_pow]; congr 1; ring
     · have h0 : C.α i = 0 := C.α_zero i hx
       exact ⟨1, isUnit_one, by simp [h0]⟩

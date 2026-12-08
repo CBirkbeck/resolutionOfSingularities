@@ -35,7 +35,7 @@ theorem bijective_subst_of_hasOrderGE_two_sub_X (T : σ → MvPowerSeries σ R) 
     rw [h, Matrix.one_apply]
     by_cases hkl : k = l
     · subst hkl; simp
-    · rw [if_neg, if_neg hkl]
+    · rw [ite_eq_right, ite_eq_right hkl]
       intro h'; exact hkl (Finsupp.single_left_injective one_ne_zero h').symm
   obtain ⟨G, hG0, hGl, hGT⟩ := NewtonInverse.exists_subst_eq_X_of_mul_eq_one T 1 1 hT0 hTl (by simp)
   obtain ⟨H, hH0, -, hHG⟩ := NewtonInverse.exists_subst_eq_X_of_mul_eq_one G 1 1 hG0 hGl (by simp)

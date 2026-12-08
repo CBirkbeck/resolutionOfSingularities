@@ -27,7 +27,7 @@ lemma constantCoeff_comp (τ : Fin j → Desingularization.NonarchimedeanAnalysi
 
 lemma partialDeriv_C (b : Fin j) (c : P) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (C c : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = 0 := by
   ext K
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, if_neg, mul_zero, map_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, coeff_C, ite_eq_right, mul_zero, map_zero]
   intro h
   have := congrArg (fun F : Fin j →₀ ℕ => F b) h
   simp at this
@@ -63,7 +63,7 @@ lemma evalAt_ne_zero_of_norm_lt_constantCoeff (f : Desingularization.Nonarchimed
       · subst hJ
         rw [map_sub, coeff_zero_eq_constantCoeff_apply, coeff_zero_C, hc, sub_self, norm_zero]
         exact hB
-      · rw [map_sub, coeff_C, if_neg hJ, sub_zero]; exact hf J
+      · rw [map_sub, coeff_C, ite_eq_right hJ, sub_zero]; exact hf J
     · have hJ0 : J = 0 := by
         have : J.degree = 0 := by omega
         exact (Finsupp.degree_eq_zero_iff J).1 this

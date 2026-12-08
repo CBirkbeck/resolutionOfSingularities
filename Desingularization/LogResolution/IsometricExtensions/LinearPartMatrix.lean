@@ -79,7 +79,7 @@ lemma eq_zero_or_eq_single_of_degree_le_one {J : Fin j →₀ ℕ} (h : J.degree
   refine ⟨b, Finsupp.ext fun c => ?_⟩
   by_cases hc : c = b
   · subst hc; simp [hb1]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hc)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hc)]
     exact (Finset.sum_eq_zero_iff.1 hrest) c (Finset.mem_erase.2 ⟨hc, Finset.mem_univ c⟩)
 
 variable {τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j E}
@@ -105,7 +105,7 @@ lemma coeff_single_one_subst (h0 : ∀ m, constantCoeff (τ m) = 0) (f : Desingu
   classical
   rw [coeff_subst_eq_tsum h0, tsum_eq_sum (s := insert 0 (Finset.univ.image fun b => Finsupp.single b 1))]
   · rw [Finset.sum_insert, Finset.sum_image]
-    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, if_neg (by simp), mul_zero, zero_add]
+    · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, coeff_one, ite_eq_right (by simp), mul_zero, zero_add]
       exact Finset.sum_congr rfl fun b _ => by rw [monomialSubst_single]
     · intro a _ b _ hab; exact Finsupp.single_left_injective one_ne_zero hab
     · simp only [Finset.mem_image, Finset.mem_univ, true_and, not_exists]

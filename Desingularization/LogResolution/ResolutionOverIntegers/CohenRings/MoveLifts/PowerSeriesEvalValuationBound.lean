@@ -89,7 +89,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hdD : d ∈ D := (memD d).2 fun i => by
       have := Finset.single_le_sum (f := fun j => d j) (fun j _ => Nat.zero_le _) (Finset.mem_univ i)
       omega
-    rw [map_sub, hcoH, if_pos hdD, sub_self]
+    rw [map_sub, hcoH, ite_eq_left hdD, sub_self]
   have hTv : V.v (ψ (F - (Hp : MvPowerSeries (Fin N) O))) < M := by
     calc V.v (ψ (F - (Hp : MvPowerSeries (Fin N) O)))
         ≤ (Finset.univ.sup fun i => V.v (ρ * u i)) ^ (n + 1) := hord _ _ hT

@@ -23,12 +23,12 @@ lemma weightedCoeffBounded_inv_of_mul_eq_one {r : ℝ} (hr : 0 < r) {φ ψ : Pow
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
       rw [Finset.HasAntidiagonal.antidiagonal_zero, Finset.sum_singleton, PowerSeries.coeff_one,
-        if_pos rfl] at h1
+        ite_eq_left rfl] at h1
       have h0 : PowerSeries.coeff 0 ψ = c⁻¹ := by
         have h1' : c * PowerSeries.coeff 0 ψ = 1 := by simpa [hcdef] using h1
         exact eq_inv_of_mul_eq_one_right h1'
       rw [h0, norm_inv, pow_zero, mul_one]
-    · rw [PowerSeries.coeff_one, if_neg hn.ne', ← Finset.add_sum_erase _ _
+    · rw [PowerSeries.coeff_one, ite_eq_right hn.ne', ← Finset.add_sum_erase _ _
         (Finset.HasAntidiagonal.mem_antidiagonal.2 (show (0, n).1 + (0, n).2 = n from zero_add n))] at h1
       have hψn : PowerSeries.coeff n ψ = -c⁻¹ * ∑ x ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (0, n),
           PowerSeries.coeff x.1 φ * PowerSeries.coeff x.2 ψ := by

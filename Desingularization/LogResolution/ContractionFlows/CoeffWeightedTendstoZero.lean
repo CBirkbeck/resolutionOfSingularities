@@ -17,7 +17,7 @@ theorem exists_lt_one_le_of_lt_one (a : ℕ → ℝ) (h : ∀ n, 0 < n → a n <
       fun n hn hn0 => ?_⟩
     rcases Nat.lt_succ_iff_lt_or_eq.1 hn with hn | rfl
     · exact (hρN n hn hn0).trans (le_max_left _ _)
-    · exact le_max_of_le_right (by rw [if_pos hn0])
+    · exact le_max_of_le_right (by rw [ite_eq_left hn0])
 
 theorem norm_sub_le_max {P : Type u} [NormedField P] [IsUltrametricDist P] (a b : P) :
     ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
@@ -126,12 +126,12 @@ theorem not_coeffWeightedTendstoZero_of_pow_sub_self_eq {z K : PowerSeries P} (h
     induction j with
     | zero =>
       have := coeff_eq_of_pow_sub_self_eq p hz 1
-      rw [if_neg (Nat.Prime.not_dvd_one hp.out), zero_sub] at this
+      rw [ite_eq_right (Nat.Prime.not_dvd_one hp.out), zero_sub] at this
       simp only [pow_zero, pow_one]
       rw [← h1, this, norm_neg]
     | succ j ih =>
       have := coeff_eq_of_pow_sub_self_eq p hz (p ^ (j + 1))
-      rw [if_pos (dvd_pow_self p (Nat.succ_ne_zero j)), pow_succ, Nat.mul_div_cancel _ hp.out.pos] at this
+      rw [ite_eq_left (dvd_pow_self p (Nat.succ_ne_zero j)), pow_succ, Nat.mul_div_cancel _ hp.out.pos] at this
       have e : coeff (p ^ j * p) z = coeff (p ^ j) z ^ p + -coeff (p ^ j * p) K := by
         rw [this]; ring
       have hN : 1 < p ^ j * p := by nlinarith [Nat.one_le_pow j p hp.out.pos]

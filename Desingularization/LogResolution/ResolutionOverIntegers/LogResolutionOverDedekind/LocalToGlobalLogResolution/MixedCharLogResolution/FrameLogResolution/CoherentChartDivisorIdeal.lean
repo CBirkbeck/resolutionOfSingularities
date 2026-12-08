@@ -19,7 +19,7 @@ theorem not_dvd_of_independentInCotangent {R : Type u} [CommRing R] [IsLocalRing
   have h0 : ∑ l, (Pi.single k 1 - Pi.single i c : Fin n → R) l * z l ∈ maximalIdeal R ^ 2 := by
     have : ∑ l, (Pi.single k 1 - Pi.single i c : Fin n → R) l * z l = 0 := by
       simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Pi.single_apply, ite_mul, one_mul,
-        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+        zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
       rw [hc]; ring
     rw [this]; exact Ideal.zero_mem _
   have := hz.2 _ h0 k

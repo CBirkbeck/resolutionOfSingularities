@@ -84,7 +84,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hη0 := (hGP2 K (T.Kf 0) p O V κ red _ _ sb tt φb hRing hAC hCy hRes.2 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.JacobianCriterion.invertibleBoundaryVarietyOfSncBase B hp) B.N 0 (T.X' 0) hbase hBig w hwz).1
   have hηR : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V tt B.N (T.X' 0) w).R = ⊤ := by
     have hex : ∃ g, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsGaussPoint V tt B.N (T.X' 0) w g := ⟨g, hg⟩
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint; rw [dif_pos hex]; exact hex.choose_spec.1
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint; rw [dite_eq_left hex]; exact hex.choose_spec.1
   set η := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.gaussPoint V tt B.N (T.X' 0) w with hηdef
   have hηL := hLγ hw
   have hηt : η ∈ (T.X' 0).F.tube (T.X' 0).F.X := hηL.1

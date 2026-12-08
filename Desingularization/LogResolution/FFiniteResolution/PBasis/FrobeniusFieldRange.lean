@@ -131,7 +131,7 @@ def pMonomialSubfield (t : ι → k) : Subfield k where
 theorem eq_zero_of_sum_pow_mul_eq_zero_of_not_mem (E : Subfield k) (s : k) (hs : s ∉ E) (hsp : s ^ p ∈ E) (c : Fin p → k)
     (hc : ∀ j, c j ∈ E) (h : ∑ j : Fin p, s ^ (j : ℕ) * c j = 0) : ∀ j, c j = 0 := by
   have hirr : Irreducible (X ^ p - C (⟨s ^ p, hsp⟩ : E)) := by
-    apply X_pow_sub_C_irreducible_of_prime hp.out
+    apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hs
     have h1 : (b : k) ^ p = s ^ p := by simpa using congrArg Subtype.val hb

@@ -109,7 +109,7 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 variable {m : ℕ} {t : Fin m → k}
 
 theorem seminorm_eq_untiltFieldNorm_eval (P : UntiltPoint V k K' t) {x : K'} (h : x ∈ P.R) : P.seminorm x = untiltFieldNorm V P.ξ (P.η ⟨x, h⟩) := by
-  unfold UntiltPoint.seminorm; rw [dif_pos h]
+  unfold UntiltPoint.seminorm; rw [dite_eq_left h]
 
 theorem seminorm_nonneg (P : UntiltPoint V k K' t) (x : K') : 0 ≤ P.seminorm x := by
   unfold UntiltPoint.seminorm; split_ifs <;> simp

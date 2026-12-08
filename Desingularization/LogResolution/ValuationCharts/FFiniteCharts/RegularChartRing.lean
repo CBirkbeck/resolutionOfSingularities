@@ -100,7 +100,7 @@ theorem chartIsRegularLocal_of_charP {k Ω : Type u} [Field k] [Field Ω] [Algeb
         exact (hC K C (J j)).1 a a.2 b b.2 ((hIm j _).1 hab)
     have hs : ∀ j : Fin n, I j.castSucc < I j.succ := by
       intro j
-      rw [SetLike.lt_iff_le_and_exists]
+      rw [IsConcreteLE.lt_iff_le_and_exists]
       refine ⟨?_, ⟨C.params (e j), hz _⟩, ?_, ?_⟩
       · refine Ideal.span_le.2 (Set.range_subset_iff.2 fun i => Ideal.subset_span ⟨⟨i, ?_⟩, rfl⟩)
         have := (hJ _ _).1 i.2

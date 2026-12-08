@@ -35,7 +35,7 @@ theorem liesOver_compAut_actParameter (hB : LargeField k Ω) [CompleteSpace Ω] 
       norm_apply_eq_of_isMonomial Z.R₁ (chart_le_productChartRing Z) (inv_mem_productChartRing Z.R₁) (E.restrictBase σ) (fun f => (hσ'.1 f).1) hσ'.2 _ (isMonomial_variables Z 0)]
     simp [variables_zero]
   have hu0 : Y.u ≠ 0 := by
-    intro h; have hn := nnnorm_parameter Y; rw [h, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+    intro h; have hn := nnnorm_parameter Y; rw [h, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
   have hP0 : P.2 0 ≠ 0 := by
     intro h; rw [h, norm_zero] at hun; exact hu0 (norm_eq_zero.1 hun.symm)
   have ht : ∀ i, σ (scaledParam E i) = ((σ : E.S →+* Ω).comp (pointToHenselization E)) X.ν₂ * s i := by

@@ -17,7 +17,7 @@ lemma sum_smul_sum_smul_eq_of_mul_eq_one {A B : Matrix σ σ R} (hAB : A * B = 1
   simp only [← Finset.sum_smul]
   have : ∀ l', ∑ l, A m l * B l l' = (A * B) m l' := fun l' => (Matrix.mul_apply).symm
   simp only [this, hAB, Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 lemma subst_linear_add {τ : Type} {G : σ → MvPowerSeries τ R} (hG : ∀ i, VanishesBelowDegree 1 (G i))
     (c : σ → R) (f : MvPowerSeries σ R) :

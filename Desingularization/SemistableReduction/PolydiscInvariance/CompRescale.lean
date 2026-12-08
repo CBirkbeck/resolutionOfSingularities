@@ -130,8 +130,8 @@ theorem exists_compRescale_root_eq_add_derivative_mul (q : SeriesAlgHom k K σ) 
     simp only [Polynomial.coeff_monomial_apply]
     rw [Finset.sum_ite_eq']
     by_cases hm : m ∈ Finset.range (T.natDegree + 1)
-    · rw [if_pos hm]
-    · rw [if_neg hm, Polynomial.coeff_eq_zero_of_natDegree_lt (p := T) (by rw [Finset.mem_range] at hm; omega),
+    · rw [ite_eq_left hm]
+    · rw [ite_eq_right hm, Polynomial.coeff_eq_zero_of_natDegree_lt (p := T) (by rw [Finset.mem_range] at hm; omega),
         mul_zero]
   have hQev : Q.eval Z = Z := by
     have : ∑ m ∈ Finset.range (T.natDegree + 1), C (δ ^ m * δ⁻¹ ^ 2) * T.coeff m * Z ^ m =
@@ -164,15 +164,15 @@ theorem exists_compRescale_root_eq_add_derivative_mul (q : SeriesAlgHom k K σ) 
     · intro d
       rw [Polynomial.coeff_X_one, map_sub, coeff_one, coeff_C_mul]
       by_cases hd : d = 0
-      · subst hd; rw [coeff_zero_eq_constantCoeff_apply, hT0, hτ1, if_pos rfl]
+      · subst hd; rw [coeff_zero_eq_constantCoeff_apply, hT0, hτ1, ite_eq_left rfl]
         have : (1 : K) - δ ^ (0 + 1) * δ⁻¹ ^ 2 * δ = 0 := by field_simp; ring
         rw [this]; exact Subalgebra.zero_mem _
       · obtain ⟨a, ha, hae⟩ := hdv 1 d hd
-        rw [if_neg hd, hae, htdef]
+        rw [ite_eq_right hd, hae, htdef]
         have : (0 : K) - δ ^ (0 + 1) * δ⁻¹ ^ 2 * (δ ^ 2 * a) = -(δ * a) := by field_simp; ring
         rw [this]; exact Subalgebra.neg_mem _ (Subalgebra.mul_mem _ hδM ha)
     · intro d
-      rw [Polynomial.coeff_X, if_neg (by omega), zero_sub, map_neg, coeff_C_mul]
+      rw [Polynomial.coeff_X, ite_eq_right (by omega), zero_sub, map_neg, coeff_C_mul]
       have : δ ^ (m + 1 + 1) * δ⁻¹ ^ 2 = δ ^ m := by field_simp; ring
       rw [this]
       exact Subalgebra.neg_mem _ (Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hδM _) ((hTc _).1 d))

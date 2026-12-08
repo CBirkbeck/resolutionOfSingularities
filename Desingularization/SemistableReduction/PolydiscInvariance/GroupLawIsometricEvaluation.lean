@@ -46,9 +46,9 @@ theorem isIsometricEvaluation_apply_groupLaw (hR : η.R = ⊤) {n : ℕ} (b : Fi
   by_cases hε : ε i = true
   · have : (⟨groupLaw T ε i, h⟩ : boundedAlgebraicSeriesAlgebra η (Fin n ⊕ Fin n)) = xL + xR + cT * xL * xR :=
       Subtype.ext (by simp [groupLaw, hε, xL, xR, cT])
-    rw [this, map_add, map_add, map_mul, map_mul, hL, hRr, hc, if_pos hε]
+    rw [this, map_add, map_add, map_mul, map_mul, hL, hRr, hc, ite_eq_left hε]
   · have : (⟨groupLaw T ε i, h⟩ : boundedAlgebraicSeriesAlgebra η (Fin n ⊕ Fin n)) = xL + xR :=
       Subtype.ext (by simp [groupLaw, hε, xL, xR])
-    rw [this, map_add, hL, hRr, if_neg hε, add_zero]
+    rw [this, map_add, hL, hRr, ite_eq_right hε, add_zero]
 
 end Desingularization.SemistableReduction.CubeTranslations.GroupLawSubstitution

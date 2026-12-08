@@ -96,7 +96,7 @@ theorem succ_le_length_quotient_span_of_lt_valuation_chain (hdim : ∀ q : Ideal
   let c : ℕ → C := fun i => if h : i ≤ r then e i h else 0
   have hc : ∀ i ≤ r, v (c i : K) = v (d : K) * v (w i) := by
     intro i hi
-    simp only [c, dif_pos hi, ← he i hi, map_mul]
+    simp only [c, dite_eq_left hi, ← he i hi, map_mul]
   have hvd : 0 < v (d : K) := by
     rw [zero_lt_iff, Valuation.ne_zero_iff]
     exact fun h => hd (Subtype.ext h)
@@ -152,7 +152,7 @@ theorem isDiscreteValuationRing_of_subring_le (hdim : ∀ q : Ideal C, q.IsPrime
     choose w hw using hfT
     let w' : ℕ → K := fun i => if h : i < L + 1 then w ⟨i, h⟩ else 0
     have hw' : ∀ i (h : i < L + 1), v (w' i) = f ⟨i, h⟩ := by
-      intro i h; simp only [w', dif_pos h]; exact (hw _).1
+      intro i h; simp only [w', dite_eq_left h]; exact (hw _).1
     have := succ_le_length_quotient_span_of_lt_valuation_chain hdim hfrac hv _ hx0 L w' ?_ ?_ ?_
     · rw [hL] at this
       have : L + 1 ≤ L := by exact_mod_cast this

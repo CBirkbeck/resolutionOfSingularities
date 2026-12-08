@@ -149,7 +149,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     exact X'.F.pπ R' hR'
   obtain ⟨R₀, hR₀, d₀⟩ : ∃ R₀ ∈ F₀.X, Dominates (comapBase (K := K₀) R') R₀ := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hsub : (algebraMap K₀ K') '' {f | ∃ R ∈ F₀.X, Dominates (comapBase (K := K₀) R') R ∧ f ∈ F₀.π R} ⊆
         ((⊥ : Submodule R' K') : Set K') := by
       rintro y ⟨f, ⟨R, hR, hd, -⟩, rfl⟩

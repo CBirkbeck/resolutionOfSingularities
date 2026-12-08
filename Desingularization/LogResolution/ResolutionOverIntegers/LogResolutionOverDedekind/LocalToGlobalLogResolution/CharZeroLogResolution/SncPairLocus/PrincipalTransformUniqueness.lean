@@ -54,11 +54,11 @@ theorem principalTransformUnique : PrincipalTransformUnique.{u} := by
   refine PrincipalTransformUniqueness.ext_of_stalkIdeal_eq fun x' => ?_
   have h := (h₁ x').symm.trans (h₂ x')
   by_cases hc : stalkIdeal H (f.base x') ≤ stalkIdeal C (f.base x')
-  · rw [if_pos hc] at h
+  · rw [ite_eq_left hc] at h
     obtain ⟨e, he, hE⟩ := PrincipalTransformUniqueness.exists_nonZeroDivisor_stalkIdeal_eq_span hf.1 x'
     rw [hE] at h
     exact PrincipalTransformUniqueness.eq_of_span_singleton_mul_eq he h
-  · rw [if_neg hc] at h
+  · rw [ite_eq_right hc] at h
     simpa using h
 
 end Desingularization.LogResolution.ExistenceOfResolution.ComponentLogResolution.CharacteristicZeroReduction

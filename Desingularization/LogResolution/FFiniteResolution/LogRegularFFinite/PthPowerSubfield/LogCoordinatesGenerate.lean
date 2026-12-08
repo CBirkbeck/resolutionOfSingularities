@@ -146,8 +146,8 @@ theorem exists_sum_component_of_mem_closure_generatingSet (G : Desingularization
       obtain ⟨l, hl⟩ := hh.2
       refine ⟨{l}, fun m => if m = l then h else 0, fun m => ?_, fun m hm => ?_, ?_⟩
       · by_cases hm : m = l
-        · subst hm; simp only [if_true]; exact ⟨hl, hh.1⟩
-        · simp only [hm, if_false]; exact ⟨Submodule.zero_mem _, N.zero_mem⟩
+        · subst hm; simp only [ite_true]; exact ⟨hl, hh.1⟩
+        · simp only [hm, ite_false]; exact ⟨Submodule.zero_mem _, N.zero_mem⟩
       · simp only [Finset.mem_singleton] at hm; simp [hm]
       · simp
     | zero => exact ⟨∅, fun _ => 0, fun m => ⟨Submodule.zero_mem _, N.zero_mem⟩, fun _ _ => rfl, by simp⟩

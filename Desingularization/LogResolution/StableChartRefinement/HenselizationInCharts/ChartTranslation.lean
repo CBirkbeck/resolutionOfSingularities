@@ -117,20 +117,20 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
   have hνl : Ax.τ (νK Ax.l) = PowerSeries.C (νK Ax.l) + PowerSeries.C (c * νK Ax.l) * PowerSeries.X := by
     rcases hl : Ax.l with a | b
     · have := Ax.taylor_coord (Sum.inl a) (νK (Sum.inl a)) (νK (Sum.inl a)) rfl rfl
-      rw [hl, if_pos rfl] at this
+      rw [hl, ite_eq_left rfl] at this
       rw [this]; simp [c, hl]
     · have h1 : νK (Sum.inr b) = 1 := Subtype.ext rfl
       rw [h1]; simp [c, hl]
   have hτt : ∀ i, Ax.τ (ttK i) ∈ coeffSubring Ax.σ.R := by
     intro i
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h]
+    · rw [hcoord, ite_eq_left h]
       intro e; rw [coeff_C_add_C_mul_X]
       split_ifs
       · exact coords_mem_ring Ax.σ _
       · exact monomialCoordsOrOne_mem_ring Ax.σ _
       · exact zero_mem _
-    · rw [hcoord, if_neg h, add_zero]
+    · rw [hcoord, ite_eq_right h, add_zero]
       intro e; rw [PowerSeries.coeff_C]
       split_ifs
       · exact coords_mem_ring Ax.σ _
@@ -140,14 +140,14 @@ theorem existsTranslationOfChartTranslation_of_charP {k Ω : Type u} [Field k] [
     refine ⟨1, fun e he => ?_⟩
     simp only [expansionCoeff]
     by_cases h : idx i = Ax.l
-    · rw [hcoord, if_pos h, coeff_C_add_C_mul_X, if_neg (by omega), if_neg (by omega)]; rfl
-    · rw [hcoord, if_neg h, add_zero, PowerSeries.coeff_C, if_neg (by omega)]; rfl
+    · rw [hcoord, ite_eq_left h, coeff_C_add_C_mul_X, ite_eq_right (by omega), ite_eq_right (by omega)]; rfl
+    · rw [hcoord, ite_eq_right h, add_zero, PowerSeries.coeff_C, ite_eq_right (by omega)]; rfl
   have hlaw : ∀ i, SatisfiesLawAt Ax.τ c (ttK i) := by
     intro i
     by_cases h : idx i = Ax.l
-    · refine satisfiesLawAt_of_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, if_pos h]) ?_
+    · refine satisfiesLawAt_of_eq_C_add_C_mul_X Ax.τ c (ttK i) (νK (idx i)) (by rw [hcoord, ite_eq_left h]) ?_
       rw [h]; exact hνl
-    · exact satisfiesLawAt_of_eq_C Ax.τ c (by rw [hcoord, if_neg h, add_zero])
+    · exact satisfiesLawAt_of_eq_C Ax.τ c (by rw [hcoord, ite_eq_right h, add_zero])
   have hpI : Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.IsPBasis (ringExpChar Ω) tI := by
     intro f
     obtain ⟨a, ⟨ha, hf⟩, hu⟩ := Ax.σ.pb f f.2

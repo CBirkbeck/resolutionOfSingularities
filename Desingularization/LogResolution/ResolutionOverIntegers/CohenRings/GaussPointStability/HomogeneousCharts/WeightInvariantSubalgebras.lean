@@ -116,7 +116,7 @@ theorem trdeg_eq_trdeg_add_one_of_transcendental [IsDomain k] [FaithfulSMul k K'
     · intro hp
       have h1 := congrArg (fun q => Polynomial.coeff q 1) hp
       simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C, Polynomial.coeff_zero] at h1
-      simp only [one_ne_zero, if_false, sub_zero] at h1
+      simp only [one_ne_zero, ite_false, sub_zero] at h1
       exact hb0 (congrArg Subtype.val h1)
     · simp only [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X]
       show Polynomial.aeval T b * (Polynomial.aeval T a / Polynomial.aeval T b) - Polynomial.aeval T a = 0

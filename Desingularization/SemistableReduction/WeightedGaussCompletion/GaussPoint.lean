@@ -83,7 +83,7 @@ theorem exists_gaussPoint_of_card_lt (N : Subfield P) (hN : #N < #(Desingulariza
   let Q : MvPolynomial (Fin m) F := ∑ J ∈ G.support, monomial J (q J)
   have hQ : Q.coeff I₀ = 1 := by
     simp only [Q, coeff_sum, coeff_monomial]
-    rw [Finset.sum_eq_single I₀ (fun J _ hJ => if_neg hJ) (fun h => absurd hI₀ h), if_pos rfl]
+    rw [Finset.sum_eq_single I₀ (fun J _ hJ => ite_eq_right hJ) (fun h => absurd hI₀ h), ite_eq_left rfl]
     apply Subtype.ext
     show residue (c⁻¹ * c) = _
     rw [inv_mul_cancel₀ hc0, residue_one]; rfl

@@ -56,7 +56,7 @@ theorem isSeparable_and_unique_pow_expansion_of_isGaussPoint (hPB : AlmostOrthon
   have hΞi : ∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (Ξ m) := fun m I => by
     by_cases hI : I = 0
     · rw [hI, coeff_zero_eq_constantCoeff_apply, hΞ0, norm_zero]; exact zero_le_one
-    · rw [hΞ, map_sub, coeff_C, if_neg hI, sub_zero]; exact hRi m I
+    · rw [hΞ, map_sub, coeff_C, ite_eq_right hI, sub_zero]; exact hRi m I
   set φ₀ := substScaledTaylor H₀ T₀ lam Ξ hΞ0 with hφ₀
   have hφ₀c : ∀ y, constantCoeff (φ₀ y) = (y : H) := fun y => by
     rw [hφ₀, constantCoeff_substScaledTaylor, hT₀.const]

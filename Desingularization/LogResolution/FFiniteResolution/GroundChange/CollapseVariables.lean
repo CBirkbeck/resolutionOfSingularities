@@ -28,7 +28,7 @@ lemma exists_inl_ne_zero_or_eq_single_inr (d : Fin r ⊕ Fin 1 →₀ ℕ) :
   · refine Or.inr (Finsupp.ext fun a => ?_)
     push Not at h
     rcases a with a | a
-    · rw [h a, Finsupp.single_apply, if_neg (by simp)]
+    · rw [h a, Finsupp.single_apply, ite_eq_right (by simp)]
     · have : a = 0 := Subsingleton.elim _ _
       subst this; simp
 
@@ -47,7 +47,7 @@ lemma coeff_single_subst_collapseVars (f : MvPowerSeries (Fin r ⊕ Fin 1) R) (m
     · rw [hd', Finsupp.prod_single_index (by simp)]
       have hne : d (Sum.inr 0) ≠ m := fun e => hd (by rw [hd', e])
       have h0 : coeff (Finsupp.single () m) ((X () : MvPowerSeries Unit R) ^ d (Sum.inr 0)) = 0 := by
-        rw [coeff_X_pow, if_neg]
+        rw [coeff_X_pow, ite_eq_right]
         intro h
         exact hne (Finsupp.single_injective () h).symm
       simp only [collapseVars, Sum.elim_inr]

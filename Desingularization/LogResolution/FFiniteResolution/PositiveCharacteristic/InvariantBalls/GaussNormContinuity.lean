@@ -79,7 +79,7 @@ theorem coeffsMem_C {f : K} (hf : f ∈ S) : CoeffsMem S (MvPolynomial.C f : MvP
 
 theorem coeffsMem_X (a : ι) : CoeffsMem S (MvPolynomial.X a : MvPolynomial ι K) := fun d => by
   classical
-  rw [MvPolynomial.coeff_X']
+  rw [MvPolynomial.coeff_X]
   split_ifs
   · exact S.one_mem
   · exact S.zero_mem

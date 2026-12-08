@@ -20,8 +20,8 @@ theorem nnnorm_div_le_inv_of_mul_le {x y n : Ω} {δ : ℝ≥0} (hδ : 0 < δ) (
     ‖x / n‖₊ ≤ δ⁻¹ := by
   rcases eq_or_ne n 0 with rfl | hn
   · simp
-  have hn' : 0 < ‖n‖₊ := nnnorm_pos.2 hn
-  rw [nnnorm_div, div_le_iff₀ hn']
+  have hn' : 0 < ‖n‖₊ := nnNorm_pos.2 hn
+  rw [nnNorm_div, div_le_iff₀ hn']
   have h1 : ‖x‖₊ ≤ ‖y‖₊ * δ⁻¹ := by
     rw [← div_eq_mul_inv, le_div_iff₀ hδ]; exact h
   calc ‖x‖₊ ≤ ‖y‖₊ * δ⁻¹ := h1
@@ -80,7 +80,7 @@ theorem nnnorm_det_le_of_chain_rule {F : IntermediateField k Ω} (R₁ : Valuati
     rw [Matrix.submatrix_mul_equiv, Matrix.submatrix_id_id]
   have hBt : B.submatrix e id = (Matrix.of fun i j => d (e j) (τ i) / (ν i : Ω)).transpose := by
     ext i j; rfl
-  rw [hP, hAB, hBt, Matrix.det_mul, Matrix.det_transpose, nnnorm_mul]
+  rw [hP, hAB, hBt, Matrix.det_mul, Matrix.det_transpose, nnNorm_mul]
   refine mul_le_mul_of_nonneg_right (Desingularization.HenselianFunctions.DeterminantNorm.nnnorm_det_le _ δ⁻¹ fun i j => ?_) (by positivity)
   exact nnnorm_div_le_inv_of_mul_le hδ (hD i (τ' (e j))) (nnnorm_coords_le_logNormalizer R₁ (e j))
 

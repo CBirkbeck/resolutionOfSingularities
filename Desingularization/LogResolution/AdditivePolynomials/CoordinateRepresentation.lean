@@ -13,7 +13,7 @@ noncomputable def applyExtendByZero (δ : S.AA ≃+* S.AA) (x : P) : P :=
   by classical exact if hx : x ∈ S.AA then (δ ⟨x, hx⟩ : P) else 0
 
 lemma applyExtendByZero_eq (δ : S.AA ≃+* S.AA) (y : S.AA) : S.applyExtendByZero δ y = δ y := by
-  rw [applyExtendByZero, dif_pos y.2]
+  rw [applyExtendByZero, dite_eq_left y.2]
 
 lemma applyExtendByZero_mem_baseField {δ : S.AA ≃+* S.AA} (hδ : δ ∈ S.Γ) {x : P} (hx : x ∈ S.K') : S.applyExtendByZero δ x ∈ S.K' := by
   have := S.applyExtendByZero_eq δ ⟨x, S.K'_AA x hx⟩

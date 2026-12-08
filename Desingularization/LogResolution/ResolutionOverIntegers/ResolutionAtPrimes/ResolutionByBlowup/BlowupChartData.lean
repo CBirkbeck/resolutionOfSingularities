@@ -29,11 +29,11 @@ theorem nonempty_blowupChartData {S B : Scheme.{u}} {b : B ⟶ S} {K : S.IdealSh
   let Bc : Γ(S, U) → B.Opens := fun a => if ha : a ∈ K.ideal U then
     ιY ''ᵁ (Desingularization.Blowup.affineBlowupChart (K.ideal ⟨U, hU⟩) ⟨a, ha⟩ ''ᵁ ⊤) else ⊥
   have hBc : ∀ a (ha : a ∈ K.ideal U),
-      Bc a = ιY ''ᵁ (Desingularization.Blowup.affineBlowupChart (K.ideal ⟨U, hU⟩) ⟨a, ha⟩ ''ᵁ ⊤) := fun a ha => dif_pos ha
+      Bc a = ιY ''ᵁ (Desingularization.Blowup.affineBlowupChart (K.ideal ⟨U, hU⟩) ⟨a, ha⟩ ''ᵁ ⊤) := fun a ha => dite_eq_left ha
   have hle : ∀ a, Bc a ≤ b ⁻¹ᵁ (U : S.Opens) := fun a => by
     by_cases ha : a ∈ K.ideal U
     · rw [hBc a ha]; exact image_le_preimage_of_range_eq hrange _
-    · simp only [Bc, dif_neg ha]; exact bot_le
+    · simp only [Bc, dite_eq_right ha]; exact bot_le
   refine ⟨⟨Bc, hle, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
   · intro a ha
     rw [hBc a ha]

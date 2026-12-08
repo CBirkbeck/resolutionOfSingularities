@@ -47,7 +47,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have := f2.trans f1.symm
     exact mul_left_cancel₀ hbne this
   unfold UntiltPoint.seminorm
-  rw [dif_pos hQ, dif_pos hP, this]
+  rw [dite_eq_left hQ, dite_eq_left hP, this]
 
 end
 section
@@ -213,7 +213,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [map_zero] at hpos
       unfold UntiltPoint.seminorm at hpos
       have h0 : (⟨(0 : K'), P.R.zero_mem⟩ : P.R) = 0 := rfl
-      rw [dif_pos P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl] at hpos
+      rw [dite_eq_left P.R.zero_mem, h0, map_zero, ((hCy P.ξ P.dist).2.2.2.2.1 0).2 rfl] at hpos
       exact lt_irrefl _ hpos
     have huu : (u : K) * u' = 1 := by
       refine mul_right_cancel₀ hg0 ?_

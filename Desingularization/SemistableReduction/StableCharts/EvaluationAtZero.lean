@@ -87,9 +87,9 @@ theorem phiLetter_act_tuple_eq (hB : LargeField k Ω) (hK : Algebra.EssFiniteTyp
   rw [Lt.hφ b t P s j hj hjP f, ← hjP f, hf]
   congr 1
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [AlgEquiv.symm_apply_eq]; exact ((FF t).apply_param i).symm
-  · simp only [if_true]; exact (FF t).apply_param i
+  · simp only [ite_true]; exact (FF t).apply_param i
 
 namespace ChartTowerData
 variable [CompleteSpace Ω] [IsAlgClosed Ω] {S : ProductChartAtlas K a} {TH : ThetaPushAxioms k Ω p K a FF Θ Θi} {Lt : ExtendedLetters K a FF ℓA Θ Θi} (D : ChartTowerData S TH Lt)

@@ -42,22 +42,22 @@ theorem pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →�
     unfold spanIn
     rw [span_image_span i hd.1]
     have hP : i '' {f | ∃ a ∈ I R, ∃ b ∈ g R, f = a * b} = (i '' I R) * (i '' g R) := by
-      ext x; simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_mul]; constructor
+      ext x; simp only [Set.mem_image, Set.mem_ofPred_eq, Set.mem_mul]; constructor
       · rintro ⟨f, ⟨a, ha, b, hb, rfl⟩, rfl⟩
         exact ⟨i a, ⟨a, ha, rfl⟩, i b, ⟨b, hb, rfl⟩, (map_mul i a b).symm⟩
       · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
         exact ⟨a * b, ⟨a, ha, b, hb, rfl⟩, map_mul i a b⟩
     have hQ : {f | ∃ a ∈ (Submodule.span R0 (i '' I R) : Set K'), ∃ b ∈ (Submodule.span R0 (i '' g R) : Set K'),
         f = a * b} = (Submodule.span R0 (i '' I R) : Set K') * (Submodule.span R0 (i '' g R) : Set K') := by
-      ext x; simp only [Set.mem_setOf_eq, Set.mem_mul]
+      ext x; simp only [Set.mem_ofPred_eq, Set.mem_mul]
       constructor
       · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
       · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
     rw [hP, hQ, ← Submodule.mul_eq_span_mul_set, Submodule.span_mul_span]
-  · push_neg at h
+  · push Not at h
     have e : ∀ J : IdealSheaf k K, pullbackIdeal i X J R0 = spanIn R0 ∅ := fun J => by
       unfold pullbackIdeal; congr 1; ext x
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨R, hR, hd, -⟩; exact h R hR hd
     rw [e (mulIdeal I g)]
     show _ = spanIn R0 {f | ∃ a ∈ pullbackIdeal i X I R0, ∃ b ∈ pullbackIdeal i X g R0, f = a * b}
@@ -65,7 +65,7 @@ theorem pullbackIdeal_mulIdeal (L : CommutativeAlgebraHypotheses k) (i : K →�
     unfold spanIn
     have : {f | ∃ a ∈ (Submodule.span R0 (∅ : Set K') : Set K'), ∃ b ∈ (Submodule.span R0 (∅ : Set K') : Set K'),
         f = a * b} = {0} := by
-      ext x; simp only [Submodule.span_empty, Submodule.bot_coe, Set.mem_singleton_iff, Set.mem_setOf_eq]
+      ext x; simp only [Submodule.span_empty, Submodule.bot_coe, Set.mem_singleton_iff, Set.mem_ofPred_eq]
       constructor
       · rintro ⟨a, rfl, b, rfl, rfl⟩; simp
       · rintro rfl; exact ⟨0, rfl, 0, rfl, by simp⟩
@@ -91,7 +91,7 @@ theorem powIdeal_succ {K : Type u} [Field K] [Algebra k K] (s : IdealSheaf k K) 
   conv_lhs => rw [← Submodule.span_eq ((Submodule.span R (s R)) ^ d)]
   rw [Submodule.span_mul_span]
   congr 2
-  ext x; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  ext x; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

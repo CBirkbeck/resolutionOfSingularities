@@ -67,7 +67,7 @@ theorem nestedClosedBallsIntersect_normedUltrapower : NestedClosedBallsIntersect
     refine apply_sub_le_of_consecutive_le w (fun m => (f m : ℕ → L) k) n (by have := hρ0 n; positivity) (N k) hn ?_
     intro j hj1 hj2
     have h := hN k j hj2
-    simp only [A, Set.mem_setOf_eq] at h
+    simp only [A, Set.mem_ofPred_eq] at h
     refine h.le.trans (add_le_add (hρ hj1) ?_)
     gcongr
   obtain ⟨R0, hR0⟩ := (f 0).2

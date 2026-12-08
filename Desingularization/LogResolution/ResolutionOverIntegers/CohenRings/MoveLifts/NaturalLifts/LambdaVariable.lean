@@ -41,7 +41,7 @@ theorem mem_homogeneousSubgroup_neg_of_lambdaVar_mul_eq_one (v : Fin n ⊕ Fin r
     (hμ : lambdaVar (p := p) C r' v * μ = 1) : μ ∈ homogeneousSubgroup p C r' 𝒜 wS wL (-wL v) := by
   classical
   refine AddSubgroup.subset_closure ⟨0, 1, 0, Pi.single v 1, SetLike.GradedOne.one_mem, fun i hi => ?_, ?_, ?_⟩
-  · rw [Pi.single_apply, if_neg]; rintro rfl; exact hi (hv i rfl)
+  · rw [Pi.single_apply, ite_eq_right]; rintro rfl; exact hi (hv i rfl)
   · simp only [map_zero, zero_add, Pi.zero_apply, Nat.cast_zero, zero_sub]
     rw [Finset.sum_eq_single v (fun b _ hb => by simp [hb]) (fun h => absurd (Finset.mem_univ v) h)]
     simp

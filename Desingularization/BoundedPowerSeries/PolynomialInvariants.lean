@@ -33,7 +33,7 @@ lemma leadingCoeff_mem_invariants (g : R) : (γ g).coeff (γ g).natDegree ∈ in
   ext l
   rcases Nat.eq_zero_or_pos l with rfl | hl
   · rw [h0, coeff_C_zero]
-  · rw [hit, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, if_neg (by omega)]
+  · rw [hit, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, ite_eq_right (by omega)]
 
 lemma natDegree_coeff_natDegree_sub (g : R) {l : ℕ} (hl : l ≤ (γ g).natDegree) (hc : (((γ g).natDegree.choose l : ℕ) : R) ≠ 0)
     (hg : γ g ≠ 0) : (γ ((γ g).coeff ((γ g).natDegree - l))).natDegree = l := by

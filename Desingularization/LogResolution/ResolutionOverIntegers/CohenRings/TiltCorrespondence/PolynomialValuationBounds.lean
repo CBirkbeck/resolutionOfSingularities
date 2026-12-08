@@ -37,7 +37,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   refine V.v.map_sum_le fun I hI => ?_
   rw [map_mul]
   exact (mul_le_of_le_one_right zero_le (by
-    rw [map_prod]; exact Finset.prod_le_one' fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _))).trans (hM I hI)
+    rw [map_prod]; exact Finset.prod_le_one fun i _ => by rw [map_pow]; exact pow_le_one₀ zero_le (V.le_one _))).trans (hM I hI)
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.SupBallNormPowEqTiltMaxNorm.valuation_coeff_le_of_forall_eval_le (V : PerfectCompleteValuation p O) {n : ℕ} (g : MvPolynomial (Fin n) O) (b : ℝ≥0)
     (hb : ∀ β : Fin n → O, V.v (MvPolynomial.eval β g) ≤ b) (I : Fin n →₀ ℕ) :
@@ -65,7 +65,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     calc ∏ j, f j ^ γ j ≤ f i ^ γ i := by
           rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
           exact mul_le_of_le_one_right zero_le
-            (Finset.prod_le_one' fun j _ => pow_le_one₀ zero_le (V.le_one _))
+            (Finset.prod_le_one fun j _ => pow_le_one₀ zero_le (V.le_one _))
       _ ≤ f i := pow_le_of_le_one zero_le (V.le_one _) (by have := hγ1 i hi; omega)
   have hne : ∀ i ∈ C.xs, f i ≠ 0 := by
     intro i hi h
@@ -91,7 +91,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rw [show f i = 1 from le_antisymm (V.le_one _) (hge.trans (hle i hi)), one_pow]
     · rw [C.α_zero i hi, pow_zero]
   · rw [hx, ← Finset.prod_pow_eq_pow_sum]
-    refine Finset.prod_le_prod' fun i _ => ?_
+    refine Finset.prod_le_prod fun i _ => ?_
     by_cases hi : i ∈ C.xs
     · exact pow_le_pow_left₀ zero_le (hle i hi) _
     · rw [C.α_zero i hi, pow_zero, pow_zero]

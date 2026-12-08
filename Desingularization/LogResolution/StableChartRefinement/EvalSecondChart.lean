@@ -93,7 +93,7 @@ noncomputable def evalSecondChart (X : ChartTower p K a FF ℓA) (S : Subalgebra
 
 theorem norm_centerSubring_le_one (X : ChartTower p K a FF ℓA) (b : centerSubring X.C₂) : ‖((b : K) : Ω)‖ ≤ 1 := by
   have h := MonomialElements.nnnorm_le_one_of_mem_centerRing X.C₂ b.2
-  rw [← coe_nnnorm]
+  rw [← coe_nnNorm]
   exact_mod_cast h
 
 theorem coe_evalSecondChart (X : ChartTower p K a FF ℓA) (S : Subalgebra k Ω) (hC2S : X.C₂.R ≤ S) (t : Fin X.e → S)

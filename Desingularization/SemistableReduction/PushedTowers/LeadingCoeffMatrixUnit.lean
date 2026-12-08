@@ -23,7 +23,7 @@ theorem exists_frobenius_relation_of_additiveSystemEval (hp : 1 < p) (hGK : IsGa
     have hA : ∀ j, scaledCoeffTableInl X Y t l j X.D = leadingCoeffMatrix X t l j := fun j => by simp [scaledCoeffTableInl, mappedCoeffTableInl, leadingCoeffMatrix]
     have hB : ∀ j, scaledCoeffTableInr X Y t l j X.D = if l = j then 1 else 0 := fun j => by
       simp [scaledCoeffTableInr, mappedCoeffTableInr, (X.ψ_lead t).1 l j]
-    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h
+    simp only [hA, hB, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h
     simp only [Matrix.neg_apply, neg_mul, Finset.sum_neg_distrib]
     linear_combination h
 

@@ -10,19 +10,19 @@ theorem isUnit_det_of_rows_single_of_block_scalar {ι R : Type*} [Fintype ι] [D
     (h1 : ∀ i, ¬ p i → ∀ j, M i j = if j = i then 1 else 0)
     (h2 : ∀ i j, p i → p j → M i j = if i = j then x else 0) : IsUnit M.det := by
   rw [Matrix.twoBlockTriangular_det M p (fun i hi j hj => by
-    rw [h1 i hi j, if_neg]; rintro rfl; exact hi hj)]
+    rw [h1 i hi j, ite_eq_right]; rintro rfl; exact hi hj)]
   have e1 : toSquareBlockProp M p = x • (1 : Matrix _ _ R) := by
     ext i j
     rw [toSquareBlockProp_def, of_apply, h2 i j i.2 j.2, Matrix.smul_apply, Matrix.one_apply]
     by_cases h : i = j
     · subst h; simp
-    · rw [if_neg (fun e => h (Subtype.ext e)), if_neg h, smul_zero]
+    · rw [ite_eq_right (fun e => h (Subtype.ext e)), ite_eq_right h, smul_zero]
   have e2 : toSquareBlockProp M (fun i => ¬ p i) = 1 := by
     ext i j
     rw [toSquareBlockProp_def, of_apply, h1 i i.2 j, Matrix.one_apply]
     by_cases h : i = j
     · subst h; simp
-    · rw [if_neg (fun e => h (Subtype.ext e.symm)), if_neg h]
+    · rw [ite_eq_right (fun e => h (Subtype.ext e.symm)), ite_eq_right h]
   rw [e1, e2, Matrix.det_smul, Matrix.det_one, Matrix.det_one, mul_one, mul_one]
   exact hx.pow _
 

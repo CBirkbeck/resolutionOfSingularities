@@ -56,7 +56,7 @@ theorem movePreservesIndex_of_preservesResidueClass (hgr : PreservesResidueClass
   rw [cB] at he
   rw [he]
   have e := hact hQ hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   subst e
   exact (index_pointClass_eq_of_sameGraded hC hQ hQ' gQ gQ' (hgr Q _ (isIsometricPoint_of_mem_pointsOver hQ) fun i => by
     fin_cases i; exact Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)).symm
@@ -84,7 +84,7 @@ theorem move_move_eq_move_of_eq_add (hadd : ∀ P s t, PreservesValuation (normV
   have e1 := hact hQ hm1
   have e2 := hact hQ₁ hm2
   have e3 := hact hQ hm3
-  simp only [if_true] at e1 e2 e3
+  simp only [ite_true] at e1 e2 e3
   rw [e2, e1, e3, h0, map_add, add_comm (Desingularization.AbsorbingWords.RealHahnSeries.C (a j₀))]
   exact hadd Q _ _ (preservesValuation_of_mem_pointsOver hQ) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _) (Desingularization.AbsorbingWords.RealHahnSeries.norm_C_le_one _)
 
@@ -98,7 +98,7 @@ theorem exists_isLegal_move_ne_of_not_isNear {a : Fin N → Desingularization.Ab
   refine ⟨_, _, hl, fun h => hne ?_⟩
   rw [he] at h
   have e := hact val_mem_pointsOver hm
-  simp only [if_true] at e
+  simp only [ite_true] at e
   rw [← e]
   exact (isNear_of_pointClass_eq h).symm
 
@@ -116,7 +116,7 @@ theorem movePreservesIndex_of_isResiduallyTrivial (hC : IsAttachedSystem T S) (t
   rw [he]
   refine (index_pointClass_eq_of_sameGraded hC hQ hQ' gQ gQ' fun f hf => ?_).symm
   obtain ⟨j, hj1, hj2, -, hj4⟩ := hT hm
-  rw [hj4, ← hj2, if_pos rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
+  rw [hj4, ← hj2, ite_eq_left rfl, ← map_sub, hj1, hj2, hQ f, normAbsoluteValue_apply]
   exact hΦ f f.2 (by simpa using hf)
 
 theorem movesCompose_of_hasGroupLaw (hC : IsAttachedSystem T S) (t : I) {κg : Subfield (Desingularization.AbsorbingWords.RealHahnSeries κ)} {a : Fin N → Desingularization.AbsorbingWords.RealHahnSeries κ} (Φ : AutomorphismFamily κg K a)

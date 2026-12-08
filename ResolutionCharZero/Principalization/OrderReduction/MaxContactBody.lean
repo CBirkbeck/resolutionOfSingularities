@@ -229,7 +229,7 @@ theorem body_of_coSupport_eq_empty (hinv : IsoInvariance.{u}) (T : MarkedTriple.
     (rc : ∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) (hv : T.Valid)
     (h : coSupport T.ideal T.mult = ∅) : body hinv T rc = emptySeq T := by
   unfold body
-  rw [dif_pos hv, if_pos h]
+  rw [dite_eq_left hv, ite_eq_left h]
 
 def bodyFun (hinv : IsoInvariance.{u}) :
     ∀ T : MarkedTriple.{u}, (∀ S : MarkedTriple.{u}, S.dim ≤ T.dim → ℕ → S.Seq) → T.Seq :=

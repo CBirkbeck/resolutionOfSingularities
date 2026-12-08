@@ -117,7 +117,7 @@ theorem exists_chainState_cons {j0 jt : 𝒜.ι} {m : ℕ} {μ : K} {hμ : μ �
       have hμρ' : ρ * v μ ≤ 1 := (mul_le_mul_of_nonneg_left hμρ ρ.2).trans hρ
       have hσ : ∀ l, ‖π ⟨μ, hμ⟩ * s l‖ ≤ 1 := fun l => by
         rw [norm_mul]
-        have h1 : ‖π ⟨μ, hμ⟩‖ = v μ := by rw [← coe_nnnorm, hμn π hπ]
+        have h1 : ‖π ⟨μ, hμ⟩‖ = v μ := by rw [← coe_nnNorm, hμn π hπ]
         have h2 : ‖s l‖ ≤ ρ := by exact_mod_cast hs l
         calc ‖π ⟨μ, hμ⟩‖ * ‖s l‖ ≤ v μ * ρ := by
               rw [h1]; exact mul_le_mul_of_nonneg_left h2 (by positivity)

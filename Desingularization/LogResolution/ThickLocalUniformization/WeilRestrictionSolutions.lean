@@ -26,8 +26,8 @@ theorem originalValues_restrictedInitialValue : originalValues b p (RingHom.id E
     have : ∀ J, ∑ L, algebraMap A E (b.repr 1 J) * algebraMap A E (algebraMap κ A (if J = L then p.φ l 0 else 0)) * b L =
         algebraMap κ E (p.φ l 0) * (algebraMap A E (b.repr 1 J) * b J) := fun J => by
       rw [Finset.sum_eq_single J]
-      · rw [if_pos rfl, ← IsScalarTower.algebraMap_apply]; ring
-      · intro L _ hL; rw [if_neg (Ne.symm hL)]; simp
+      · rw [ite_eq_left rfl, ← IsScalarTower.algebraMap_apply]; ring
+      · intro L _ hL; rw [ite_eq_right (Ne.symm hL)]; simp
       · simp
     rw [Finset.sum_congr rfl fun J _ => this J, ← Finset.mul_sum, sum_algebraMap_repr_mul, mul_one]
 
@@ -39,7 +39,7 @@ theorem sum_restrictedSeries_linear_coeff (v : RestrictedUnknowns p n → A) (l 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_eq_single (entryEquivFin p n l (i, J, L))]
   · simp
-  · intro q _ hq; rw [if_neg (Ne.symm hq)]; simp
+  · intro q _ hq; rw [ite_eq_right (Ne.symm hq)]; simp
   · simp
 
 theorem differentialAt_add {B : Type u} [CommRing B] {σ : Type} [Fintype σ] (r : σ → B) (P : MvPolynomial σ B) (v w : σ → B) :

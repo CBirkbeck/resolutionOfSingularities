@@ -51,23 +51,23 @@ lemma coeff_mul_X_pow_of_independentOfVar {a : Fin j} {f : Desingularization.Non
   classical
   rw [X_pow_eq, coeff_mul_monomial, mul_one]
   by_cases hle : Finsupp.single a n ≤ I
-  · rw [if_pos hle]
+  · rw [ite_eq_left hle]
     by_cases hn : I a = n
-    · rw [if_pos hn]
+    · rw [ite_eq_left hn]
       have e : I - Finsupp.single a n = I.erase a := by
         ext m
         rcases eq_or_ne m a with rfl | h
         · rw [Finsupp.tsub_apply, Finsupp.single_eq_same, Finsupp.erase_same, hn, Nat.sub_self]
-        · rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (Ne.symm h), Finsupp.erase_ne h,
+        · rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm h), Finsupp.erase_ne h,
             Nat.sub_zero]
       rw [e]
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
       apply hF
       have h1 := hle a
       simp only [Finsupp.single_eq_same] at h1
       simp only [Finsupp.coe_tsub, Pi.sub_apply, Finsupp.single_eq_same]
       omega
-  · rw [if_neg hle, if_neg]
+  · rw [ite_eq_right hle, ite_eq_right]
     intro hn
     apply hle
     intro m

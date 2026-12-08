@@ -59,7 +59,7 @@ variable {w U q c}
 lemma hasIntegralCoeffs_chosenPowApprox_and_supNorm_sub_le (hr : PowApproxByPullback w q c) {f : PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (chosenPowApprox w q c f) ∧ supNorm (f ^ q - subst w (chosenPowApprox w q c f)) ≤ c := by
   have h := hr f hf
-  unfold chosenPowApprox; rw [dif_pos h]; exact Classical.choose_spec h
+  unfold chosenPowApprox; rw [dite_eq_left h]; exact Classical.choose_spec h
 
 variable {p : ℕ} (hq : IsQuotientPolydisc p w) (hU0 : ∀ m, PowerSeries.constantCoeff (U m) = 0)
   (hU : ∀ m, HasIntegralCoeffs (U m)) (hr : PowApproxByPullback w q c) (hc : c < 1)

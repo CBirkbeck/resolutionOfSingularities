@@ -65,8 +65,8 @@ theorem existsLiftNearOfMemBallOfSeparated_of_chartDistanceIndependent (k : Type
   have hC₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.IsCentredAt V c₀ j₀ R := by rw [heq]; exact centeredAt_localization_of_isChartLift hCy c₀ ι P hP₀
   have hdlt : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c₀.C j₀ j₀' < 1 := by
     cases strict
-    · rw [if_neg Bool.false_ne_true] at hd₀; exact lt_of_le_of_lt hd₀ (hstr rfl)
-    · rw [if_pos rfl] at hd₀; exact lt_of_lt_of_le hd₀ hr
+    · rw [ite_eq_right Bool.false_ne_true] at hd₀; exact lt_of_le_of_lt hd₀ (hstr rfl)
+    · rw [ite_eq_left rfl] at hd₀; exact lt_of_lt_of_le hd₀ hr
   obtain ⟨hsc, hdeq⟩ := hChartDistanceIndependent K p π U U c c₀ R hR hR' h1 O V hAC j j' j₀ j₀' τ τ' τ₀ τ₀' hj.2.1 hQ'.2.1
     hP₀.2.1 hQ₀.2.1 hC hC₀ (samePoint_of_isChartLift hCy c c₀ ι P hj hP₀) (samePoint_of_isChartLift hCy c c₀ ι Q hQ' hQ₀) hsc₀ hdlt
   exact ⟨j', τ', hQ', hsc, by rw [hdeq]; exact hd₀⟩

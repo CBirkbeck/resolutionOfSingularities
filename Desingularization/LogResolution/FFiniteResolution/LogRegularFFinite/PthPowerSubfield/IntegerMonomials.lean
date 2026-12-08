@@ -71,7 +71,7 @@ theorem ne_zero_of_isPBasis {t : ι → K} (ht : Desingularization.LogResolution
   have hs1 : (0 : K) = ∑ I, (∏ j, t j ^ (I j : ℕ)) * a1 I ^ p := by
     rw [Finset.sum_eq_single I1 (fun I _ hI => by simp [a1, hI, zero_pow hp.out.ne_zero])
       (fun h => absurd (Finset.mem_univ _) h)]
-    simp only [a1, if_pos rfl, one_pow, mul_one]
+    simp only [a1, ite_eq_left rfl, one_pow, mul_one]
     symm; apply Finset.prod_eq_zero (Finset.mem_univ i)
     simp [I1, h0]
   have hs0 : (0 : K) = ∑ I : ι → Fin p, (∏ j, t j ^ (I j : ℕ)) * (fun _ => (0 : K)) I ^ p := by

@@ -55,7 +55,7 @@ theorem exists_eq_dual_of_isFacetFunctional_of_free {r n : ℕ} (Q : AddSubmonoi
       rw [hb, map_sub, map_zsmul, map_zsmul, smul_eq_mul, smul_eq_mul]; ring
     obtain ⟨x₁, hx₁, x₂, hx₂, h₁, h₂, hbx⟩ := hφ.2.2 b hb0
     have e1 : φs i b = φ (t j) := by
-      rw [hb, map_sub, map_zsmul, map_zsmul, hδ i i, hδ i j, if_pos rfl, if_neg (Ne.symm hj)]
+      rw [hb, map_sub, map_zsmul, map_zsmul, hδ i i, hδ i j, ite_eq_left rfl, ite_eq_right (Ne.symm hj)]
       simp
     have e2 : φs i b = 0 := by
       rw [hbx, map_sub, hzero x₁ hx₁ h₁, hzero x₂ hx₂ h₂, sub_zero]

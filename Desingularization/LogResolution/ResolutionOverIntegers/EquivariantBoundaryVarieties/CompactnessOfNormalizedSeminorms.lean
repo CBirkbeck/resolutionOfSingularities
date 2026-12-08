@@ -9,7 +9,7 @@ noncomputable def evalOrZero (v : A → ℝ) (t : K) : ℝ := by
   exact if h : t ∈ A then v ⟨t, h⟩ else 0
 
 theorem evalOrZero_of_mem (v : A → ℝ) {t : K} (ht : t ∈ A) : evalOrZero v t = v ⟨t, ht⟩ := by
-  unfold evalOrZero; rw [dif_pos ht]
+  unfold evalOrZero; rw [dite_eq_left ht]
 
 theorem continuous_evalOrZero (t : K) : Continuous fun v : A → ℝ => evalOrZero v t := by
   unfold evalOrZero; split_ifs

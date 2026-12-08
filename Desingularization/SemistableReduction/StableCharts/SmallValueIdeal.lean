@@ -17,10 +17,10 @@ def smallValueIdeal {κ : Type} (u : κ → Ω) (hS : ∀ f ∈ Algebra.adjoin k
   carrier := {F | w (aeval u F) < 1}
   zero_mem' := by simp
   add_mem' := fun {a b} ha hb => by
-    simp only [Set.mem_setOf_eq, map_add] at ha hb ⊢
+    simp only [Set.mem_ofPred_eq, map_add] at ha hb ⊢
     exact lt_of_le_of_lt (w.map_add _ _) (max_lt ha hb)
   smul_mem' := fun c {a} ha => by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul] at ha ⊢
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at ha ⊢
     exact lt_of_le_of_lt (mul_le_of_le_one_left (zero_le) (hS _ (aeval_mem_adjoin_range u c))) ha
 
 theorem mem_smallValueIdeal_iff {κ : Type} {u : κ → Ω} {hS : ∀ f ∈ Algebra.adjoin k (Set.range u), w f ≤ 1}

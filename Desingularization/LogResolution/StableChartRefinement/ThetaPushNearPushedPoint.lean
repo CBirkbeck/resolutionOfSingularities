@@ -59,7 +59,7 @@ theorem isGaussTuple_pushedPoint (Y : PushedValuation X) (hga : IsGaussTuple (no
 
 theorem norm_familyParams (Y : PushedValuation X) (i : Fin X.e) : ‖Y.c i‖ = 1 := by
   have := (nnnorm_gaussVariable_scaledParams_familyParams Y).2.2 i
-  rw [← coe_nnnorm, this]; rfl
+  rw [← coe_nnNorm, this]; rfl
 
 theorem exists_thetaPush_near_pushedPoint (Y : PushedValuation X) (hF : PushedHasSmallerCorank Y) (hM : PushedTransportsPoints Y) (hN1 : ThetaPushNearPoint Y) :
     ∃ (Y2 : PushedValuation X) (ϑ : K →ₐ[k] Ω) (θ : ℝ), θ < 1 ∧ Y2.u = Y.u ∧ Y2.ru = Y.ru ∧ Y2.c = Y.c ∧

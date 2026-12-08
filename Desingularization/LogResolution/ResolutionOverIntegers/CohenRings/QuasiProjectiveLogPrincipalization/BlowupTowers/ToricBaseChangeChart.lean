@@ -140,7 +140,7 @@ noncomputable def zeroChart (p n : ℕ) (i0 : Fin n) : Desingularization.LogReso
   noeth := isNoetherianRing_punit
   α := fun i => if i = i0 then 1 else 0
   α_pos := by intro i hi; rw [Finset.mem_singleton.1 hi]; simp
-  α_zero := by intro i hi; rw [if_neg (fun h => hi (Finset.mem_singleton.2 h))]
+  α_zero := by intro i hi; rw [ite_eq_right (fun h => hi (Finset.mem_singleton.2 h))]
   g := 0
   complete := isAdicComplete_punit _
 

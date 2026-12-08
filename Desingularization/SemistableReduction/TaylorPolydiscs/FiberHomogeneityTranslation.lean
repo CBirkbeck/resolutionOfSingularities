@@ -18,9 +18,9 @@ lemma isIntegral_C_add {a : P} (ha : ‖a‖ ≤ 1) {τ : Desingularization.Nona
   rw [map_add, coeff_C]
   by_cases hI : I = 0
   · subst hI
-    rw [if_pos rfl, coeff_zero_eq_constantCoeff_apply, h0, add_zero]
+    rw [ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, h0, add_zero]
     exact ha
-  · rw [if_neg hI, zero_add]
+  · rw [ite_eq_right hI, zero_add]
     exact hτ I
 
 lemma isIntegral_X (l : Fin j) : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs (X l : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) := by
@@ -54,9 +54,9 @@ lemma coeff_single_one_cmp_translate {a : Fin j → P} (ha : ∀ m, ‖a m‖ < 
   obtain ⟨ρ, hρ0, hρ1, hρ⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_lt_one_forall_norm_le ha
   have hs : ∀ c, Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (translate a c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (X c) := fun c => pd_C_add b (a c) (X c)
   rw [← constantCoeff_pd, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp (adm_translate hρ hρ1.le) hρ0 hρ1 hf b, map_sum, Finset.sum_eq_single b]
-  · rw [map_mul, constantCoeff_cmp_translate, hs, constantCoeff_pd, coeff_X, if_pos rfl, mul_one]
+  · rw [map_mul, constantCoeff_cmp_translate, hs, constantCoeff_pd, coeff_X, ite_eq_left rfl, mul_one]
   · intro c _ hcb
-    rw [map_mul, hs, constantCoeff_pd, coeff_X, if_neg, mul_zero]
+    rw [map_mul, hs, constantCoeff_pd, coeff_X, ite_eq_right, mul_zero]
     intro h
     exact hcb (Finsupp.single_left_injective one_ne_zero h).symm
   · intro h

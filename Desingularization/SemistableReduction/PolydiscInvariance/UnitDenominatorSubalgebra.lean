@@ -71,7 +71,7 @@ theorem isLocalSubalgebra_unitDenominatorSubalgebra : IsLocalSubalgebra (unitDen
     have := toFun_add_le_max hw (1 - x) x
     rw [sub_add_cancel, w.one] at this
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact absurd (this.trans (max_le hc.le hx1.le)) (by
       intro h'
       have := max_lt hc hx1

@@ -17,7 +17,7 @@ lemma exists_mul_matrixCoeffField_eq_one (F : OrthonormalFlagFrame T) : ∃ B : 
     have hlt : i < l := hil
     exact Subtype.ext (F.tri i l hlt)
   have hdet : (matrixCoeffField F).det ≠ 0 := by
-    rw [Matrix.det_of_lowerTriangular _ htri]
+    rw [Matrix.det_of_isLowerTriangular _ htri]
     refine Finset.prod_ne_zero_iff.2 fun a _ => ?_
     intro h
     exact (F.diag a).2 (congrArg Subtype.val h)

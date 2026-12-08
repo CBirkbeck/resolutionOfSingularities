@@ -107,7 +107,7 @@ lemma coeffWeightedTendstoZero_one {r : ℝ} (hr : 0 ≤ r) : CoeffWeightedTends
   rw [coeffWeightedTendstoZero_iff hr]
   intro ε hε
   refine ⟨1, fun n hn => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg (by omega)]
+  rw [PowerSeries.coeff_one, ite_eq_right (by omega)]
   simpa using hε.le
 
 lemma coeffWeightedTendstoZero_prod {ι : Type*} (s : Finset ι) (f : ι → PowerSeries P) {r : ℝ} (hr : 0 ≤ r)
@@ -175,7 +175,7 @@ theorem exists_lt_one_weightedCoeff_le_of_artinSchreier {p : ℕ} [hp : Fact p.P
     set k := n0 * p with hk
     have hcoef : PowerSeries.coeff k h =
         PowerSeries.coeff n0 η ^ p - c * PowerSeries.coeff k η := by
-      rw [← he, map_sub, PowerSeries.coeff_C_mul, coeff_pow_char p k η, if_pos (dvd_mul_left p n0),
+      rw [← he, map_sub, PowerSeries.coeff_C_mul, coeff_pow_char p k η, ite_eq_left (dvd_mul_left p n0),
         hk, Nat.mul_div_cancel n0 hp.out.pos]
     have hX : ‖PowerSeries.coeff n0 η ^ p‖ * r ^ k = a n0 ^ p := by
       simp only [a]; rw [norm_pow, hk, pow_mul, ← mul_pow]

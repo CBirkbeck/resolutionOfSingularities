@@ -25,7 +25,7 @@ theorem apply_nonneg_and_eq_zero_of_mem_nonUnitsIn {R O : Subalgebra k K} {r n :
   classical
   obtain ⟨f₁, -, f₂, -, u1, u2, hq⟩ := hrep
   have hsum : ∑ l, (φ l q - if l = i then φ i q else 0) • t l = ∑ l, φ l q • t l - φ i q • t i := by
-    simp only [sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   have hs_eq : q - φ i q • t i = (f₁ - f₂) + ∑ l, (φ l q - if l = i then φ i q else 0) • t l := by
     rw [hsum]
     nth_rewrite 1 [hq]
@@ -35,7 +35,7 @@ theorem apply_nonneg_and_eq_zero_of_mem_nonUnitsIn {R O : Subalgebra k K} {r n :
     refine isUnitIn_mul (isUnitIn_mul (isUnitIn_of_le hRO u1) (isUnitIn_inv (isUnitIn_of_le hRO u2)))
       (isUnitIn_unitMonomial_sum_smul e t _ fun l => ?_)
     by_cases h : l = i
-    · left; rw [if_pos h, h, sub_self]
+    · left; rw [ite_eq_left h, h, sub_self]
     · right; exact hoth l h
   have hsplit : unitMonomial e q = unitMonomial e (q - φ i q • t i) * unitMonomial e (t i) ^ (φ i q) := by
     rw [← unitMonomial_zsmul, ← unitMonomial_add, sub_add_cancel]
@@ -86,7 +86,7 @@ theorem hasLogCoordinatesOnUnitLocus_of_le {π : IdealSheaf k K} {m : ℕ} {D : 
     exact ⟨h.1 (hRO (hA'R (hmem' q hq))), fun hu' => h.2 (isUnitIn_of_le hRO hu')⟩
   refine ⟨C, hCQ, t, φ, fun i => hQQ' (ht i), fun i => ?_, fun i q hq hu' => (hnn i q hq).2 hu', hφt,
     fun a ha => ?_, hCe, hc1, hc2⟩
-  · refine ⟨fun q hq => (hnn i q hq).1, ⟨t i, hQQ' (ht i), by rw [hφt, if_pos rfl]⟩, fun b hb => ?_⟩
+  · refine ⟨fun q hq => (hnn i q hq).1, ⟨t i, hQQ' (ht i), by rw [hφt, ite_eq_left rfl]⟩, fun b hb => ?_⟩
     obtain ⟨a₁, h1, a₂, h2, h3, h4, h5⟩ := (hφF i).2.2 b hb
     exact ⟨a₁, hQQ' h1, a₂, hQQ' h2, h3, h4, h5⟩
   · obtain ⟨f₁, h1, f₂, h2, u1, u2, hx⟩ := hrep a

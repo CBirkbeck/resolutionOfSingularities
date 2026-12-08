@@ -33,7 +33,7 @@ private lemma hasBoundedCoeffs_pow_and_supNorm_pow_le {σ : Type} {E : Type u} [
     exact (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_mul_le ih.1 hf).trans
       (mul_le_mul_of_nonneg_right ih.2 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _))
 
-private lemma extendByZero_of_lt {K : Type u} [Field K] {n : ℕ} (t : Fin n → K) {m : ℕ} (h : m < n) : extendByZero t m = t ⟨m, h⟩ := dif_pos h
+private lemma extendByZero_of_lt {K : Type u} [Field K] {n : ℕ} (t : Fin n → K) {m : ℕ} (h : m < n) : extendByZero t m = t ⟨m, h⟩ := dite_eq_left h
 
 private lemma baseToAll_pow {P : Type u} [NormedField P] {n j : ℕ} (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (N : ℕ) :
     baseToAll hj (f ^ N) = baseToAll hj f ^ N := by
@@ -66,9 +66,9 @@ theorem existsApproxSubgroundHom_of_pBasis_of_radius_of_taylor (k : Type u) [Fie
     have hg := hGs (Fin.cast hE (Fin.castAdd E1 i))
     simp only [Fin.val_cast, Fin.val_castAdd] at hg
     by_cases hi : (i : ℕ) < e0f
-    · rw [if_pos hi] at hg
+    · rw [ite_eq_left hi] at hg
       refine ⟨⟨i, by omega⟩, hg.trans (extendByZero_of_lt t (by omega))⟩
-    · rw [if_neg hi] at hg
+    · rw [ite_eq_right hi] at hg
       refine ⟨⟨s + ((i : ℕ) - e0f), by omega⟩, hg.trans (extendByZero_of_lt t (by omega))⟩
   choose m0 hm0 using hidx0
   have hmin : ∀ b : Fin E1, min e' (j - s) = j - s := fun b => by have := b.2; omega
@@ -76,7 +76,7 @@ theorem existsApproxSubgroundHom_of_pBasis_of_radius_of_taylor (k : Type u) [Fie
     intro b
     have hg := hGs (Fin.cast hE (Fin.natAdd E0 b))
     simp only [Fin.val_cast, Fin.val_natAdd] at hg
-    rw [if_neg (by omega)] at hg
+    rw [ite_eq_right (by omega)] at hg
     refine hg.trans ?_
     have := hmin b
     rw [show s + (E0 + (b : ℕ) - e0f) = j + b by omega]
@@ -176,7 +176,7 @@ variable {k K P : Type u} [Field k] [Field K] [Algebra k K] [NormedField P] [IsU
 
 private lemma fiberCoeff_one_of_ne_zero {hj : j ≤ n} {I : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ} (hI : I ≠ 0) : fiberCoeff hj (1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) I = 0 := by
   ext J
-  rw [coeff_eq_coeff_mapDomain_add_mapDomain, coeff_one, if_neg, map_zero]
+  rw [coeff_eq_coeff_mapDomain_add_mapDomain, coeff_one, ite_eq_right, map_zero]
   intro h
   have h2 : Finsupp.mapDomain Subtype.val I = 0 := by
     have := congrArg (fun x => x) h
@@ -211,7 +211,7 @@ private lemma supNorm_fiberCoeff_le_of_supNorm_restrictToFiber_sub_le [CompleteS
   obtain ⟨g, hg, hgη⟩ := hom z hz
   have hc := conj z g hz (norm_apply_eq_of_trivialOnGraded hg) hgη 2 ![1, -(ι h)] ![h, 1]
   have hzx : (fun m : Fin j => z (Fin.castLE hj m)) = x := by
-    funext m; simp only [z, Fin.val_castLE, dif_pos m.2]
+    funext m; simp only [z, Fin.val_castLE, dite_eq_left m.2]
   rw [hzx] at hc
   have h0 : blockNorm S hj 0 ![1, -(ι h)] ![h, 1] = Desingularization.NonarchimedeanAnalysis.supNorm (restrictToFiber (j := j) (S.Φ h) - C (ι h)) := by
     unfold blockNorm
@@ -225,8 +225,8 @@ private lemma supNorm_fiberCoeff_le_of_supNorm_restrictToFiber_sub_le [CompleteS
       Finsupp.mapDomain_zero, zero_add, coeff_one]
     show restrictToFiber (j := j) (S.Φ h) I + _ = restrictToFiber (j := j) (S.Φ h) I - _
     by_cases hI : I = 0
-    · rw [if_pos (by rw [hI, Finsupp.mapDomain_zero]), if_pos hI]; ring
-    · rw [if_neg, if_neg hI]
+    · rw [ite_eq_left (by rw [hI, Finsupp.mapDomain_zero]), ite_eq_left hI]; ring
+    · rw [ite_eq_right, ite_eq_right hI]
       · ring
       · intro e
         exact hI (Finsupp.mapDomain_injective Subtype.val_injective (e.trans Finsupp.mapDomain_zero.symm))
@@ -283,7 +283,7 @@ theorem existsRadiusFiberCoeffApprox_of_algEquiv_of_blockNormConj (k : Type u) [
   have hgs : (G.s ⟨e0f + ((m : ℕ) - s), by omega⟩ : K) = t m := by
     have hg := hGs ⟨e0f + ((m : ℕ) - s), by omega⟩
     simp only at hg
-    rw [if_neg (by omega), show s + (e0f + ((m : ℕ) - s) - e0f) = m by omega] at hg
+    rw [ite_eq_right (by omega), show s + (e0f + ((m : ℕ) - s) - e0f) = m by omega] at hg
     rw [hg, extendByZero_of_lt t m.2]
   have hle1 : ‖ι₀ (h : K)‖ ≤ 1 := by
     show ‖ι₀ (t m ^ p ^ S₀.a)‖ ≤ 1

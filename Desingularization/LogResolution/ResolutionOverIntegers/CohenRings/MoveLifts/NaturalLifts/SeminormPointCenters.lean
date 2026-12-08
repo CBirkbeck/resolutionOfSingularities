@@ -247,13 +247,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     { carrier := {a | P.seminorm (a : K) < 1}
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq, Subalgebra.coe_add] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq, Subalgebra.coe_add] at ha hb ⊢
         exact lt_of_le_of_lt (seminorm_add_le_max hC P (hA a).1 (hA b).1) (max_lt ha hb)
       zero_mem' := by
-        simp only [Set.mem_setOf_eq, ZeroMemClass.coe_zero, seminorm_zero hC P]; exact zero_lt_one
+        simp only [Set.mem_ofPred_eq, ZeroMemClass.coe_zero, seminorm_zero hC P]; exact zero_lt_one
       smul_mem' := by
         intro r a ha
-        simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul] at ha ⊢
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul] at ha ⊢
         rw [seminorm_mul hC P (hA r).1 (hA a).1]
         exact lt_of_le_of_lt (mul_le_of_le_one_left (seminorm_nonneg hC P _) (hA r).2) ha }
   have hqmem : ∀ a : c.A, a ∈ q ↔ P.seminorm (a : K) < 1 := fun a => Iff.rfl
@@ -265,7 +265,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       rw [hqmem, Subalgebra.coe_mul, seminorm_mul hC P (hA a).1 (hA b).1] at hab
       rw [hqmem, hqmem]
       by_contra h
-      push_neg at h
+      push Not at h
       have := mul_le_mul h.1 h.2 zero_le_one (seminorm_nonneg hC P _)
       linarith
   have hunit : ∀ b : c.A, b ∉ q → IsUnitIn P.R (b : K) ∧ P.seminorm (b : K) = 1 := by

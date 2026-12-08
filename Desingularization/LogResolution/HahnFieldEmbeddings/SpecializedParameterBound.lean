@@ -21,7 +21,7 @@ theorem nnnorm_specializedParameter_le_radius (hB : IsLargeHahnField k Ω) (Z : 
   have h1 : ‖specializedParameter Z j c Q i‖ ≤ 1 / Y.ru := by
     rw [← norm_gaussVariable]; exact norm_specializedParameter_le hB.triv Z hj c Q h0 hb i
   have h3 : (1 : ℝ) / Y.ru ≤ X.ρ := by rw [div_le_iff₀ hru]; linarith
-  have : (‖specializedParameter Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnnorm]; exact h1.trans h3
+  have : (‖specializedParameter Z j c Q i‖₊ : ℝ) ≤ X.ρ := by rw [coe_nnNorm]; exact h1.trans h3
   exact_mod_cast this
 
 theorem isLiftedPoint_thetaMap [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.LogResolution.IsPerfectPrimeField k] (hB : IsLargeHahnField k Ω) (Z : GaussExtension Y)

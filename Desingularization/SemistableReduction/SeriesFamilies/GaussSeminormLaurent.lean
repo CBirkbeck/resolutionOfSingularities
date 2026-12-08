@@ -83,7 +83,7 @@ theorem gaussSeminorm_eq_div_of_mul_prod_pow (hv : AlgebraicIndependent i.fieldR
   have hL : MemLaurentRing i w v x := ⟨M, p, h⟩
   have inj := algebraicIndependent_iff_injective_aeval.1 (algebraicIndependent_subalgebra_of_fieldRange i _ (mem_fieldRange_of_mem_map i w.R) v hv)
   unfold gaussSeminorm
-  rw [dif_pos hL]
+  rw [dite_eq_left hL]
   have h0 := Classical.choose_spec (Classical.choose_spec hL)
   set M0 := Classical.choose hL
   set p0 := Classical.choose (Classical.choose_spec hL)

@@ -75,7 +75,7 @@ theorem coeff_truncatedPolynomial {K : Type*} [CommRing K] (N : Finset (Fin e �
   rw [Finset.sum_eq_single ⟨a, ha⟩]
   · simp
   · intro b _ hb
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hb (Subtype.ext h)
   · simp

@@ -101,14 +101,14 @@ theorem equalisationAtEveryLevel_of_hasStableExtension (hFN : FiniteNormalizatio
     fun l => if h : (Wl l).Nonempty then Vst 0 ∩ Vst (e ⟨l, h⟩).succ else ∅,
     ⟨⟨h01, h02, h03, rfl⟩, fun R hR => h05 R (h04 ▸ hR)⟩, fun l => ?_, fun l => ?_⟩
   · by_cases h : (Wl l).Nonempty
-    · simp only [dif_pos h]
+    · simp only [dite_eq_left h]
       obtain ⟨a1, a2, a3, a4, a5⟩ := hmmF (e ⟨l, h⟩).succ
       rw [(hsucc l h).1] at a1 a2 a3 a4
       exact ⟨⟨a1, a2, a3, rfl⟩, fun R hR => a5 R (a4 ▸ hR)⟩
-    · simp only [dif_neg h]
+    · simp only [dite_eq_right h]
       exact Classical.choose_spec (hone (Wl l) (hWl l))
   · by_cases h : (Wl l).Nonempty
-    · simp only [dif_pos h]
+    · simp only [dite_eq_left h]
       obtain ⟨-, -, -, a4, -⟩ := hmmF (e ⟨l, h⟩).succ
       rw [(hsucc l h).1] at a4
       obtain ⟨c1, c2, c3⟩ := hcom (e ⟨l, h⟩).succ
@@ -122,7 +122,7 @@ theorem equalisationAtEveryLevel_of_hasStableExtension (hFN : FiniteNormalizatio
         rw [(hsucc l h).1]; exact Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.TorsorLogResolution.TorusFrameDescent.mem_tube_of_mem_normSphere hwL hRl hcl
       exact hcen (e ⟨l, h⟩).succ w₂ hwL ht0 htl (by rw [hIs0, (hsucc l h).2]; exact p1)
         (by rw [hIs0, (hsucc l h).2]; exact p2)
-    · simp only [dif_neg h]
+    · simp only [dite_eq_right h]
       refine ⟨⟨Set.empty_subset _, fun _ h => h.elim⟩, ⟨Set.empty_subset _, fun _ h => h.elim⟩,
         fun _ h => h.elim, fun w₂ hw => ?_⟩
       obtain ⟨R, hR, -⟩ := (hS l w₂ hw).2.2.1

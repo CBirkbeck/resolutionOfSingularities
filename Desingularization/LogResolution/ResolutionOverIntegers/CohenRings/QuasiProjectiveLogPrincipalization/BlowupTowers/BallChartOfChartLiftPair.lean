@@ -31,7 +31,7 @@ theorem chartDistance_le_of_laurentCoords {n n'' : ℕ} {S S'' : Type u} [CommRi
     exact pos_iff_ne_zero.2 (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.UntiltChartLift.v_ne_zero_of_isLift V hj i hi)
   have hcl : ∀ i ∈ C.xs, IsRelativelyClose V ξ d (j (C.coord i)) (j' (C.coord i)) := fun i hi => by
     have t := term i
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t; rw [if_pos hi] at t
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t; rw [ite_eq_left hi] at t
     unfold IsRelativelyClose
     exact (div_le_iff₀ (hposx i hi)).1 t
   have h1one : untiltNorm V ξ 1 = 1 := (ChartDistanceProperties.untiltNormIsValuation V ξ hξ).2.2.2.2.2.2.2.2.2.1 1 isUnit_one
@@ -46,16 +46,16 @@ theorem chartDistance_le_of_laurentCoords {n n'' : ℕ} {S S'' : Type u} [CommRi
         (fun i hai => hposx i (by by_contra hn; exact hai (ha i hn))) e1 e2
     unfold IsRelativelyClose at hc
     by_cases hl : l ∈ C''.xs
-    · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [if_pos hl]
+    · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [ite_eq_left hl]
       rcases eq_zero_or_pos (untiltNorm V ξ (j'' (C''.coord l))) with h0 | hp
       · rw [h0, div_zero]; positivity
       · exact (div_le_iff₀ hp).2 hc
-    · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [if_neg hl, map_one, h1one, div_one]
+    · unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor; rw [ite_eq_right hl, map_one, h1one, div_one]
       calc untiltNorm V ξ (j''' (C''.coord l) - j'' (C''.coord l)) ≤ d * untiltNorm V ξ (j'' (C''.coord l)) := hc
         _ ≤ d * 1 := by gcongr; exact Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SchwarzLemma.untiltNorm_le_one V ξ _
         _ = d := mul_one d
   · have t := term m
-    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t ⊢; rw [if_neg hm, map_one] at t; rw [if_neg hl, e1, e2, map_one]; exact t
+    unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor at t ⊢; rw [ite_eq_right hm, map_one] at t; rw [ite_eq_right hl, e1, e2, map_one]; exact t
 end
 end RelativeCloseness
 

@@ -138,7 +138,7 @@ theorem injOn_of_trdeg_le_trdeg_adjoin {A : Subring Ω} {s : Ω → Ω} {k k' : 
     by_contra htr
     exact hnot (AlgebraicIndependent.option_iff.2 ⟨ha'ind, htr⟩)
   have hd'0 : d' ≠ 0 := fun h => hd0 (congrArg Subtype.val h)
-  obtain ⟨q, hq0, hq⟩ := halgd.exists_nonzero_coeff_and_aeval_eq_zero (mem_nonZeroDivisors_of_ne_zero hd'0)
+  obtain ⟨q, hq0, hq⟩ := halgd.exists_coeff_ne_zero_and_aeval_eq_zero (mem_nonZeroDivisors_of_ne_zero hd'0)
   have hR0 : ∀ r : Algebra.adjoin k (Set.range a'),
       ((r : L) : Ω) ∈ A ∧ ((r : L) ≠ 0 → s ((r : L) : Ω) ≠ 0) := by
     intro r
@@ -210,7 +210,7 @@ theorem twistInjective_of_trdegLeOfFold (hL : TrdegLeOfFold.{u} p) : TwistInject
     rw [Nat.cast_succ] at f3; exact Cardinal.add_one_inj.1 f3
   have hζ : rc.ζ ^ p ^ rc.j1 = rc.sig1 rc.a1 := eq_of_valuationHasSum r16 (r13 _ r5)
   have hk' : ∀ x ∈ rc.κ1, rc.sig1 x ∈ nextGround σ.toUniformizationState rc := fun x hx => by
-    rw [nextGround, if_pos hf]; exact Subfield.subset_closure ⟨x, hx, rfl⟩
+    rw [nextGround, ite_eq_left hf]; exact Subfield.subset_closure ⟨x, hx, rfl⟩
   have hAL : ∀ x ∈ S1p'.ambientSubring, x ∈ rc.l1 := fun x hx => by
     obtain ⟨y, -, rfl⟩ := (show x ∈ S1p'.S.map rc.l1.val from hx)
     exact y.2
@@ -218,7 +218,7 @@ theorem twistInjective_of_trdegLeOfFold (hL : TrdegLeOfFold.{u} p) : TwistInject
       (IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (rc.sig1 '' (S1p'.ambientSubring : Set Ω) ∪ {rc.ζ}) : Set Ω) := by
     show ((IntermediateField.adjoin (nextGround σ.toUniformizationState rc) (nextFieldGenerators σ.toUniformizationState rc) : IntermediateField _ Ω) :
       Set Ω) = _
-    rw [nextFieldGenerators, if_pos hf, hS1p']
+    rw [nextFieldGenerators, ite_eq_left hf, hS1p']
     rfl
   exact InjectivityOnChart.injOn_of_trdeg_le_trdeg_adjoin (A := S1p'.ambientSubring) hmul hs1 (fun g hg => ground_mem_ambientSubring S1p' ⟨g, hg⟩) hAL hk'
     (pow_pos (Fact.out : p.Prime).pos _) r5 hζ hE htrE htrL

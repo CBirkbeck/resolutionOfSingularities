@@ -30,7 +30,7 @@ theorem succ_le_totalDegree_of_not_le_boxIndex {n D : ℕ} (I : Fin n →₀ ℕ
 
 theorem finite_setOf_totalDegree_lt (n N : ℕ) : {I : Fin n →₀ ℕ | totalDegree I < N}.Finite :=
   (Set.finite_Iic (boxIndex n N)).subset fun I hI => by
-    simp only [Set.mem_setOf_eq] at hI
+    simp only [Set.mem_ofPred_eq] at hI
     rw [Set.mem_Iic, le_boxIndex_iff]
     exact fun i => (le_totalDegree I i).trans hI.le
 

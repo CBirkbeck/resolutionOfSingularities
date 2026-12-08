@@ -32,7 +32,7 @@ noncomputable def zeroVarsRingHom : MvPowerSeries σ R →+* MvPowerSeries σ R 
         have := h i hi; rw [← hq, Finsupp.add_apply] at this; omega
       have h2 : ∀ i, P i → q.2 i = 0 := fun i hi => by
         have := h i hi; rw [← hq, Finsupp.add_apply] at this; omega
-      rw [coeff_zeroVars, coeff_zeroVars, if_pos h1, if_pos h2]
+      rw [coeff_zeroVars, coeff_zeroVars, ite_eq_left h1, ite_eq_left h2]
     · symm
       refine Finset.sum_eq_zero fun q hq => ?_
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hq
@@ -40,8 +40,8 @@ noncomputable def zeroVarsRingHom : MvPowerSeries σ R →+* MvPowerSeries σ R 
       by_cases h1 : ∀ i, P i → q.1 i = 0
       · have h2 : ¬ ∀ i, P i → q.2 i = 0 := by
           intro h2; apply h; intro i hi; rw [← hq, Finsupp.add_apply, h1 i hi, h2 i hi]
-        rw [if_neg h2, mul_zero]
-      · rw [if_neg h1, zero_mul]
+        rw [ite_eq_right h2, mul_zero]
+      · rw [ite_eq_right h1, zero_mul]
   map_zero' := by
     ext N; rw [coeff_zeroVars]; simp
   map_add' F G := by
@@ -63,17 +63,17 @@ theorem zeroVarsRingHom_X (i : σ) : zeroVarsRingHom P (X i : MvPowerSeries σ R
   ext N
   rw [coeff_zeroVarsRingHom, coeff_X]
   by_cases hi : P i
-  · rw [if_pos hi, map_zero]
+  · rw [ite_eq_left hi, map_zero]
     by_cases hN : N = Finsupp.single i 1
-    · rw [if_neg]
+    · rw [ite_eq_right]
       intro h; have := h i hi; rw [hN, Finsupp.single_eq_same] at this; exact one_ne_zero this
     · simp [hN]
-  · rw [if_neg hi, coeff_X]
+  · rw [ite_eq_right hi, coeff_X]
     by_cases hN : N = Finsupp.single i 1
     · have hc : ∀ j, P j → N j = 0 := by
-        intro j hj; rw [hN, Finsupp.single_apply, if_neg]; rintro rfl; exact hi hj
-      rw [if_pos hc]
-    · simp only [if_neg hN, ite_self]
+        intro j hj; rw [hN, Finsupp.single_apply, ite_eq_right]; rintro rfl; exact hi hj
+      rw [ite_eq_left hc]
+    · simp only [ite_eq_right hN, ite_self]
 
 end
 
@@ -86,7 +86,7 @@ theorem map_zeroVarsRingHom_oneAddXUnit_of_not {i : σ} (hi : ¬ P i) : Units.ma
   apply Units.ext
   rw [Units.coe_map, coe_oneAddXUnit]
   show zeroVarsRingHom P (1 + X i) = 1 + X i
-  rw [map_add, map_one, zeroVarsRingHom_X, if_neg hi]
+  rw [map_add, map_one, zeroVarsRingHom_X, ite_eq_right hi]
 
 theorem zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (p : σ → ℤ) (hp : ∀ i, P i → p i = 0) :
     zeroVarsRingHom P ((prodOneAddXZPow p : (MvPowerSeries σ k)ˣ) : MvPowerSeries σ k) = ((prodOneAddXZPow p : (MvPowerSeries σ k)ˣ) : MvPowerSeries σ k) := by
@@ -121,7 +121,7 @@ end
 
 theorem coeff_prodOneAddXZPow_eq_zero (p : σ → ℤ) (j : σ) (hpj : p j = 0) (N : σ →₀ ℕ) (hN : N j ≠ 0) :
     coeff N ((prodOneAddXZPow p : (MvPowerSeries σ k)ˣ) : MvPowerSeries σ k) = 0 := by
-  rw [← zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (fun i => i = j) p (fun i hi => hi ▸ hpj), coeff_zeroVarsRingHom, if_neg]
+  rw [← zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (fun i => i = j) p (fun i hi => hi ▸ hpj), coeff_zeroVarsRingHom, ite_eq_right]
   intro h; exact hN (h j rfl)
 
 theorem coeff_prod_one_add_X_pow (n : σ → ℕ) :
@@ -142,14 +142,14 @@ theorem coeff_prod_one_add_X_pow (n : σ → ℕ) :
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [this, MvPolynomial.coeff_monomial, if_pos rfl]
+    rw [this, MvPolynomial.coeff_monomial, ite_eq_left rfl]
   · intro x _ hx
     have : (∏ i, MvPolynomial.C ((n i).choose (x i) : k) * MvPolynomial.X i ^ x i : MvPolynomial σ k) =
         MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm x) (∏ i, ((n i).choose (x i) : k)) := by
       rw [Finset.prod_mul_distrib, ← map_prod, MvPolynomial.monomial_eq, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [this, MvPolynomial.coeff_monomial, if_neg]
+    rw [this, MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
     apply hx
     funext i
@@ -170,7 +170,7 @@ theorem coeff_prodOneAddXZPow_yPart_eq_one (isY : σ → Bool) (p : σ → ℤ) 
   have hsplit : p = p1 + p2 := by rw [hp2]; abel
   have hp2Y : ∀ i, isY i = true → p2 i = 0 := by
     intro i hi
-    simp only [hp2, hp1, hn, Pi.sub_apply, hi, if_true]
+    simp only [hp2, hp1, hn, Pi.sub_apply, hi, ite_true]
     rw [Int.toNat_of_nonneg (hp i hi)]; ring
   rw [hsplit, prodOneAddXZPow_add, Units.val_mul, hp1, coe_prodOneAddXZPow_natCast, coeff_mul]
   rw [Finset.sum_eq_single (N, 0)]
@@ -182,12 +182,12 @@ theorem coeff_prodOneAddXZPow_yPart_eq_one (isY : σ → Bool) (p : σ → ℤ) 
       · rw [← hq, h0, add_zero]
       · exact h0
     obtain ⟨i, hi⟩ : ∃ i, q.2 i ≠ 0 := by
-      by_contra h; push_neg at h; exact hq2 (Finsupp.ext h)
+      by_contra h; push Not at h; exact hq2 (Finsupp.ext h)
     have hNi : N i ≠ 0 := by
       intro h0; have := congrArg (fun f : σ →₀ ℕ => f i) hq; simp only [Finsupp.add_apply] at this; omega
     have hYi : isY i = true := by
       by_contra h; apply hNi; simp [hN, hn, h]
-    rw [← zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (fun i => isY i = true) p2 hp2Y, coeff_zeroVarsRingHom, if_neg, mul_zero]
+    rw [← zeroVarsRingHom_prodOneAddXZPow_of_forall_eq_zero (fun i => isY i = true) p2 hp2Y, coeff_zeroVarsRingHom, ite_eq_right, mul_zero]
     intro h; exact hi (h i hYi)
   · intro h; exfalso; exact h (by simp)
 

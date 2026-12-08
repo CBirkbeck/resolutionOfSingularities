@@ -66,7 +66,7 @@ theorem ne_zero_of_isPIndependent {R : Type*} [CommRing R] [Nontrivial R] {ι : 
     simp [I0, h0, hp.out.ne_one]
   have := ht (fun I => if I = I0 then 1 else 0) (by
     simp only [ite_pow, one_pow, zero_pow hp.out.ne_zero, mul_ite, mul_one, mul_zero,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true, hm]) I0
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true, hm]) I0
   simp at this
 
 section

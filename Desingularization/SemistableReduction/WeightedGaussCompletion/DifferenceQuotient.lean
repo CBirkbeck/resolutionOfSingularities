@@ -68,7 +68,7 @@ theorem orthogonalPBasis_thetaDiffQuotient (hz : Desingularization.Nonarchimedea
     have h1 : ‖b m‖ ^ p ≤ 1 := by
       rw [← norm_pow, hb, norm_div, norm_neg, hz1, div_one]; exact hzn m
     by_contra h
-    push_neg at h
+    push Not at h
     have h3 : 1 < ‖b m‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
     linarith
   have key := orthonormalPBasis_pow_mul_add_pow hw (fun m => constMap T G G' (a m)) (fun m => constMap T G G' (b m))

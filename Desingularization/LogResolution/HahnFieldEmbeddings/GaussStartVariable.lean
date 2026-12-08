@@ -11,7 +11,7 @@ theorem existsGaussStartVariable : PushedBall.ExistsGaussStartVariable.{u} := by
   obtain ⟨hB, hc⟩ := hahnFieldIsLargeComplete k κ p hκ
   obtain ⟨q, _, _, hk⟩ := LocalUniformizationCharts.exists_prime_charP_and_algebraMap_mem_bot k (Desingularization.AbsorbingWords.RealHahnSeries κ)
   haveI := hP.perfect
-  have hr : ∀ i, 0 < ‖T i‖₊ := fun i => nnnorm_pos.2 (hT0 i)
+  have hr : ∀ i, 0 < ‖T i‖₊ := fun i => nnNorm_pos.2 (hT0 i)
   have hF₀ : IsFull (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K₀ := (isFull_iff_isFull_adjoinTuple hK₀.1 hr hT).2 hF
   have hE₀ : HasLocalMonomialization g (normValuation (Desingularization.AbsorbingWords.RealHahnSeries κ)) K₀ := by
     have h := hEa K₀.val (by rw [IntermediateField.fieldRange_val]; exact hF₀)

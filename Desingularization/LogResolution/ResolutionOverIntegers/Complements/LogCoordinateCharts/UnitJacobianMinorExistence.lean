@@ -9,7 +9,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     ∃ μ : Fin c → κ, μ ≠ 0 ∧ ∀ i, ∑ k, M i k * μ k = 0 := by
   classical
   by_contra H
-  push_neg at H
+  push Not at H
   have hspan : Submodule.span κ (Set.range M) = ⊤ := by
     by_contra hne
     obtain ⟨φ, hφ0, hφ⟩ :=
@@ -47,7 +47,7 @@ theorem exists_ne_zero_mulVec_eq_zero_of_minors_eq_zero {κ : Type u} [Field κ]
     rw [he]
     exact hbli.comp e e.injective
   have hu :=
-    (Matrix.linearIndependent_rows_iff_isUnit (A := Matrix.of fun a k => M (idx a) k)).1 hli
+    (Matrix.linearIndependent_row_iff_isUnit (A := Matrix.of fun a k => M (idx a) k)).1 hli
   exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero (h idx)
 
 end MinorsAndDehomogenization

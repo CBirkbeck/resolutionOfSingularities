@@ -19,7 +19,7 @@ lemma coeff_eq_zero_of_mem_powIdeal {q : ℕ} {f : MvPowerSeries σ E} (hf : f �
   obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun).1 hf
   rw [map_sum]
   refine Finset.sum_eq_zero fun m _ => ?_
-  rw [X_pow_eq, coeff_mul_monomial, if_neg]
+  rw [X_pow_eq, coeff_mul_monomial, ite_eq_right]
   rw [Finsupp.single_le_iff]; exact not_le.2 (hJ m)
 
 lemma coeff_eq_of_mk_eq {q : ℕ} {f g : MvPowerSeries σ E}

@@ -94,7 +94,7 @@ theorem not_algebraicIndependent_residue_of_not_algebraicIndependent {K : Type u
   · intro h
     have h' := congrArg (MvPolynomial.coeff m0) h
     simp only [Qb, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, MvPolynomial.coeff_zero_apply,
-      Finset.sum_ite_eq', hm0, if_true] at h'
+      Finset.sum_ite_eq', hm0, ite_true] at h'
     have h'' : residue (c m0) = 0 := congrArg Subtype.val h'
     simp only [c, ← ht_def, inv_mul_cancel₀ ht0, residue_one] at h''
     exact one_ne_zero h''

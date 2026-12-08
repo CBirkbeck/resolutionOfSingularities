@@ -50,7 +50,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hR, -, -, hspan, hη⟩ := h
   obtain ⟨h1, -, -, -, -, h6, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist
   unfold UntiltPoint.seminorm
-  rw [dif_pos (hR x), hη x s hs, h6, h1, untiltNorm_congr_span V hspan]
+  rw [dite_eq_left (hR x), hη x s hs, h6, h1, untiltNorm_congr_span V hspan]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.seminorm_uniformizer_of_isChartLift (V : PerfectCompleteValuation p O) (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (P : UntiltPoint V Λ K t)
     (j : D.S →+* WittVector p O)

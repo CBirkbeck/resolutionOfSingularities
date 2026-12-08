@@ -61,7 +61,7 @@ theorem isInvertibleIdeal_of_map_eq_span_nonZeroDivisor (φ : O →+* O') [IsLoc
     exact (sub_eq_zero.mp this).symm
   have hex : ∃ i, IsUnit (d i) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have : ∑ i, c i * d i ∈ maximalIdeal O' :=
       Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ ((mem_maximalIdeal _).mpr (hno i))
     rw [h1] at this
@@ -130,7 +130,7 @@ theorem ne_zero_of_isRegularParameterSystem {R : Type u} [CommRing R] [IsLocalRi
     rw [← hz.1]
     change (Submodule.span R (Set.range z)).spanFinrank ≤ _
     rw [← Submodule.span_sdiff_singleton_zero]
-    exact Submodule.spanFinrank_span_le_ncard_of_finite (hfin.diff)
+    exact Submodule.spanFinrank_span_le_ncard_of_finite (hfin.sdiff)
   have h3 : ((maximalIdeal R).spanFinrank : WithBot ℕ∞) = (n : WithBot ℕ∞) := by
     rw [(isRegularLocalRing_iff R).mp inferInstance, hz.2]
   have h4 : (maximalIdeal R).spanFinrank = n := by exact_mod_cast h3

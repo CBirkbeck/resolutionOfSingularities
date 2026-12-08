@@ -69,7 +69,7 @@ theorem exists_sub_C_mem_span_of_derivative_mem (c0 : L) {G : L[X]} (hG : deriva
     ext n
     rcases n with _ | m
     · simp
-    · rw [coeff_C, if_neg (Nat.succ_ne_zero m)]
+    · rw [coeff_C, ite_eq_right (Nat.succ_ne_zero m)]
       by_cases hm : m + 1 < p
       · have h1 := congrArg (fun f => f.coeff m) hr0
         simp only [coeff_derivative, coeff_zero] at h1
@@ -709,9 +709,9 @@ theorem U_mem_pPowerSpanLocalized {κ₀ : Subfield Ω} {K₀ : Set Ω} {n₀ r�
           rw [hDwS]; split_ifs <;> simp [hx]
         rw [hsD] at hsh
         cases hwl : wlog
-        · simp only [hwl, if_false, mul_one, Bool.false_eq_true] at hsh ⊢
+        · simp only [hwl, ite_false, mul_one, Bool.false_eq_true] at hsh ⊢
           rw [← hsh, one_mul, ← mul_pow, inv_mul_cancel₀ hsh0, one_pow]
-        · simp only [hwl, if_true] at hsh ⊢
+        · simp only [hwl, ite_true] at hsh ⊢
           have hx0' := hx0 hwl
           have e : (Polynomial.derivative Q).eval₂ L.subtype x = sig hl / x := by
             rw [hsh]; field_simp

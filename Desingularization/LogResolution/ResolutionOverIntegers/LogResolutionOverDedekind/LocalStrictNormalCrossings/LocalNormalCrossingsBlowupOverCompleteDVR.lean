@@ -49,7 +49,7 @@ theorem interior_preimage_eq_empty_of_isNormalizationFamily (Y : Scheme.{u}) (ι
     have h1 : ((q ⁻¹ᵁ V).ι ≫ q).base s = q.base ((q ⁻¹ᵁ V).ι.base s) := rfl
     rw [h1, ← hx]
     have h2 : q.base ((Sigma.ι X i).base x) = (Sigma.ι X i ≫ q).base x := rfl
-    rw [h2, hq, Sigma.ι_desc]
+    rw [h2, hq, Sigma.ι_comp_desc]
     exact hall x
   have hmem : ((q ⁻¹ᵁ V).ι ≫ q).base s0 ∈ interior (Z : Set Y) :=
     interior_maximal hsub hopen ⟨s0, show (q ⁻¹ᵁ V).ι s0 ∈ S from hs0 ▸ hzS, rfl⟩

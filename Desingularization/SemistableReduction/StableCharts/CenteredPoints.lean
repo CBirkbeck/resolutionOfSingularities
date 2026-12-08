@@ -71,7 +71,7 @@ theorem norm_eq_of_norm_sub_lt [IsUltrametricDist F] {x y : F} (h : ‖x - y‖ 
   rw [this, max_eq_left h.le]
 
 theorem nnnorm_eq_one_of_norm_eq_one {x : F} (h : ‖x‖ = 1) : ‖x‖₊ = 1 := by
-  rw [← NNReal.coe_eq_one, coe_nnnorm]; exact h
+  rw [← NNReal.coe_eq_one, coe_nnNorm]; exact h
 
 theorem norm_apply_eq_one_of_valuation_eq_one {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {u : K} (hu : u ∈ 𝒜.R j)
     (hv : v u = 1) : ‖π ⟨u, hu⟩‖ = 1 := by
@@ -91,7 +91,7 @@ theorem exists_nnnorm_prod_pow_eq_valuation {j : 𝒜.ι} {π : 𝒜.R j →+* F
     ∃ h : (∏ y ∈ s, y ^ n y) ∈ 𝒜.R j, ‖π ⟨_, h⟩‖₊ = v (∏ y ∈ s, y ^ n y) := by
   classical
   induction s using Finset.induction_on with
-  | empty => exact ⟨by simp, by simp only [Finset.prod_empty]; rw [show (⟨1, _⟩ : 𝒜.R j) = 1 from rfl, map_one, nnnorm_one, map_one]⟩
+  | empty => exact ⟨by simp, by simp only [Finset.prod_empty]; rw [show (⟨1, _⟩ : 𝒜.R j) = 1 from rfl, map_one, nnNorm_one, map_one]⟩
   | insert y s hy ih =>
     obtain ⟨h1, h2⟩ := ih fun z hz => hs z (Finset.mem_insert_of_mem hz)
     have hyX := hs y (Finset.mem_insert_self y s)
@@ -100,7 +100,7 @@ theorem exists_nnnorm_prod_pow_eq_valuation {j : 𝒜.ι} {π : 𝒜.R j →+* F
     refine ⟨(𝒜.R j).mul_mem ((𝒜.R j).pow_mem hyR _) h1, ?_⟩
     have e : (⟨y ^ n y * ∏ z ∈ s, z ^ n z, (𝒜.R j).mul_mem ((𝒜.R j).pow_mem hyR _) h1⟩ : 𝒜.R j)
         = ⟨y, hyR⟩ ^ n y * ⟨_, h1⟩ := Subtype.ext (by simp)
-    rw [e, map_mul, map_pow, nnnorm_mul, nnnorm_pow, h2, hπ.2.2 y hyX, map_mul, map_pow]
+    rw [e, map_mul, map_pow, nnNorm_mul, nnNorm_pow, h2, hπ.2.2 y hyX, map_mul, map_pow]
 
 theorem nnnorm_apply_eq_valuation_of_eq_unit_mul_monomial {j : 𝒜.ι} {π : 𝒜.R j →+* F} (hπ : π ∈ 𝒜.centredPoints F j) {f : K} (hf : f ∈ 𝒜.R j) {u : K}
     (hu : u ∈ 𝒜.R j) (hv : v u = 1) (a : K → ℤ) (hfa : f = u * ∏ y ∈ 𝒜.X j, y ^ a y) :
@@ -123,7 +123,7 @@ theorem nnnorm_apply_eq_valuation_of_eq_unit_mul_monomial {j : 𝒜.ι} {π : �
   have e1 : π ⟨f, hf⟩ * π ⟨_, hq⟩ = π ⟨u, hu⟩ * π ⟨_, hp⟩ := by
     rw [← map_mul, ← map_mul]; congr 1; exact Subtype.ext key
   have e2 := congrArg (fun x : F => ‖x‖₊) e1
-  rw [nnnorm_mul, nnnorm_mul, hqn, hpn, hu1, one_mul] at e2
+  rw [nnNorm_mul, nnNorm_mul, hqn, hpn, hu1, one_mul] at e2
   have e3 : v f * v (∏ y ∈ 𝒜.X j, y ^ (-a y).toNat) = v u * v (∏ y ∈ 𝒜.X j, y ^ (a y).toNat) := by
     rw [← map_mul, ← map_mul, key]
   rw [hv, one_mul] at e3
@@ -211,7 +211,7 @@ theorem eq_of_mem_centredPoints_of_comp_inclusion_eq {i j : 𝒜.ι} (h : 𝒜.l
     exact mul_ne_zero (by rintro rfl; simp at hv)
       (Finset.prod_ne_zero_iff.2 fun y hy => zpow_ne_zero _ (𝒜.X_mem j y hy).2)
   have hπb : π ⟨b, hbj⟩ ≠ 0 := by
-    intro h0; rw [h0, nnnorm_zero] at hn; exact hb0 ((v.zero_iff).1 hn.symm)
+    intro h0; rw [h0, nnNorm_zero] at hn; exact hb0 ((v.zero_iff).1 hn.symm)
   have e1 := congrArg (fun g => g ⟨(f : K) * b, hfb⟩) he
   have e2 := congrArg (fun g => g ⟨b, hb⟩) he
   simp only [RingHom.comp_apply] at e1 e2
@@ -228,7 +228,7 @@ theorem isPointOverValuation_act [IsUltrametricDist F] [CompleteSpace F] [IsAlgC
   by_cases hf : f = 0
   · subst hf; simp
   obtain ⟨c, hc, g, hg, hact⟩ := ℓ.hf f hf
-  rw [hact P s hP hs, nnnorm_mul, hP f]
+  rw [hact P s hP hs, nnNorm_mul, hP f]
   have hR := Desingularization.HenselianFunctions.henselian_function_axioms.2.1 (MvPolynomial (Fin e) v.integer) F (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer e)
   have hadm := Desingularization.HenselianFunctions.Overconvergence.isAdmissible_evalPoint v v.integer le_rfl (restrictPoint P v.integer) (fun r => hP r) s hs
   have hn := (hR.2.2.2.2.1 g _ hg _ hadm).1

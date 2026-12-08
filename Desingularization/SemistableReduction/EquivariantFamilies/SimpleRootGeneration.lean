@@ -42,7 +42,7 @@ theorem familyOfIsometric_isGeneratedBySimpleRoots (E : IntermediateField k (Des
   have hθ₀F : θ₀ ∈ adjoinTuple K a := hAF hθ₀A
   have hG'1 : ‖(derivative G).eval θ‖ = 1 := by
     change ‖(derivative G).eval θ‖₊ = 1 at hG'
-    rw [← coe_nnnorm, hG']; simp
+    rw [← coe_nnNorm, hG']; simp
   have hθθ₀' : ‖θ - θ₀‖ < 1 := by
     change ‖θ - θ₀‖₊ < 1 at hθθ₀
     exact_mod_cast hθθ₀

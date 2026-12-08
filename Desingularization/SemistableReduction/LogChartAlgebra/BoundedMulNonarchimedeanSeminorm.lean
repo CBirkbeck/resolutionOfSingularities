@@ -47,7 +47,7 @@ noncomputable def extendToField (v : A → ℝ) (x : K) : ℝ := by
 theorem extendToField_div (hv : IsBoundedMulNonarchimedean v) (a b : A) (hb : v b ≠ 0) : extendToField v ((a : K) / b) = v a / v b := by
   have h : ∃ a' b' : A, v b' ≠ 0 ∧ (a : K) / b = a' / b' := ⟨a, b, hb, rfl⟩
   unfold extendToField
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨hb', e⟩ := h.choose_spec.choose_spec
   rw [div_eq_div_iff (coe_ne_zero_of_ne_zero hv hb) (coe_ne_zero_of_ne_zero hv hb')] at e
   have e' : a * h.choose_spec.choose = h.choose * b := Subtype.ext (by push_cast; exact e)
@@ -133,7 +133,7 @@ noncomputable def toPoint (hv : IsBoundedMulNonarchimedean v) : Desingularizatio
   R := Desingularization.LogRegularModels.localizationAt A (ker hv)
   v := extendToField v
   junk := fun x hx => by
-    unfold extendToField; rw [dif_neg]; exact fun h => hx ((mem_localization_ker_iff hv).2 h)
+    unfold extendToField; rw [dite_eq_right]; exact fun h => hx ((mem_localization_ker_iff hv).2 h)
   nonneg := extendToField_nonneg hv
   one := extendToField_one hv
   mul := extendToField_mul hv

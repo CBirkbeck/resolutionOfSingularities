@@ -103,8 +103,8 @@ theorem isAlgebraic_residue_of_algebraicIndependent [Fact p.Prime] [CharP P p] (
     rw [h, norm_zero] at hI₁; exact zero_ne_one hI₁
   have hcoef : MvPolynomial.coeff I₁ Fb = ⟨residue T.toUltrametricSetting E (cK I₁), hmemc I₁⟩ := by
     rw [hFb, MvPolynomial.coeff_sum, Finset.sum_eq_single I₁
-      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
-      (fun h => absurd hI₁s h), MvPolynomial.coeff_monomial, if_pos rfl]
+      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right hb])
+      (fun h => absurd hI₁s h), MvPolynomial.coeff_monomial, ite_eq_left rfl]
   have hFbne : Fb ≠ 0 := by
     intro h
     rw [h, MvPolynomial.coeff_zero_apply] at hcoef

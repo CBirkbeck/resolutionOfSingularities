@@ -238,7 +238,7 @@ theorem reexpansionReductionOrderOfLink_false : ReexpansionReductionOrderOfLink.
     rw [Valuation.zero_iff] at h0
     rw [h0] at htr
     exact htr isAlgebraic_zero
-  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, if_neg (by simp [hf])]; ring
+  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, ite_eq_right (by simp [hf])]; ring
   refine exists_taylorShift_isStrassmannIndex w hΩ ch.ambientSubring Ψζ (fun t => ClosedBallIdeal.adicCompletion_mono w hle (hmem t))
     (fun N => (hpk N).imp fun t₀ h t ht => isAdicLimitInPow_mono w hle (h t ht)) hζ hc2 (ExchangeNextChart.valuation_le_one_of_mem_ambientSubring ch hc2) hz hU0
     (valuation_nextCoord_lt_one σ j a rc hHy.2.2) hsum hψ fun t => ?_

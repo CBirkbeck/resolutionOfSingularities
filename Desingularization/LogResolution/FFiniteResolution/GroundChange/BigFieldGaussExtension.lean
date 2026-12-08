@@ -13,7 +13,7 @@ noncomputable abbrev normValuationSubring (P : Type u) [NormedField P] [IsUltram
   (NormedField.valuation (K := P)).valuationSubring
 
 lemma mem_normValuationSubring {x : P} : x ∈ (normValuationSubring P) ↔ ‖x‖ ≤ 1 := by
-  rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnnorm,
+  rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnNorm,
     NNReal.coe_one]
 
 lemma isUnit_normValuationSubring_iff (x : (normValuationSubring P)) : IsUnit x ↔ ‖(x : P)‖ = 1 := by
@@ -40,7 +40,7 @@ noncomputable def residue (x : P) : Desingularization.NonarchimedeanAnalysis.Nor
 
 lemma residue_coe (x : (normValuationSubring P)) : residue (x : P) = IsLocalRing.residue (normValuationSubring P) x := by
   have h : ‖(x : P)‖ ≤ 1 := mem_normValuationSubring.1 x.2
-  simp only [residue, h, dif_pos]
+  simp only [residue, h, dite_eq_left]
 
 lemma residue_eq_zero_iff {x : P} (hx : ‖x‖ ≤ 1) : residue x = 0 ↔ ‖x‖ < 1 := by
   have e := residue_coe (⟨x, mem_normValuationSubring.2 hx⟩ : (normValuationSubring P))
@@ -71,11 +71,11 @@ lemma residuePolynomial_ne_zero {m : ℕ} (h : Fin m → P) (i0 : Fin m) (h1 : h
   have := congrArg (fun q => Polynomial.coeff q (i0 : ℕ)) h0
   simp only [residuePolynomial, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
   rw [Finset.sum_eq_single i0] at this
-  · rw [if_pos rfl, h1] at this
+  · rw [ite_eq_left rfl, h1] at this
     have h11 : residue (1 : P) = 1 := by
       have := residue_coe (1 : (normValuationSubring P)); rw [map_one] at this; exact this
     rw [h11] at this; exact one_ne_zero this
-  · intro b _ hb; rw [if_neg]; intro e; exact hb (Fin.ext e.symm)
+  · intro b _ hb; rw [ite_eq_right]; intro e; exact hb (Fin.ext e.symm)
   · intro h; exact absurd (Finset.mem_univ _) h
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.ResiduePolynomial
@@ -286,15 +286,15 @@ lemma eval₂_eq_sum_monomialEval (f : κ →+* P) (x : Fin j → P) (Q : MvPoly
 lemma nnnorm_eval₂_sub_le (f g : κ →+* P) (x : Fin j → P) (r : ℝ≥0) (h : ∀ c, ‖f c - g c‖₊ ≤ r)
     (Q : MvPolynomial (Fin j) κ) : ‖MvPolynomial.eval₂ f x Q - MvPolynomial.eval₂ g x Q‖₊ ≤ r * supSupportMonomialNorm x Q := by
   rw [eval₂_eq_sum_monomialEval, eval₂_eq_sum_monomialEval, ← Finset.sum_sub_distrib]
-  refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I hI => ?_
-  rw [← sub_mul, nnnorm_mul]
+  refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I hI => ?_
+  rw [← sub_mul, nnNorm_mul]
   exact mul_le_mul' (h _) (Finset.le_sup (f := fun I => ‖monomialEval x I‖₊) hI)
 
 lemma nnnorm_eval₂_le_supSupportMonomialNorm (f : κ →+* P) (x : Fin j → P) (h : ∀ c, ‖f c‖₊ ≤ 1) (Q : MvPolynomial (Fin j) κ) :
     ‖MvPolynomial.eval₂ f x Q‖₊ ≤ supSupportMonomialNorm x Q := by
   rw [eval₂_eq_sum_monomialEval]
-  refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun I hI => ?_
-  rw [nnnorm_mul]
+  refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun I hI => ?_
+  rw [nnNorm_mul]
   exact (mul_le_of_le_one_left zero_le (h _)).trans (Finset.le_sup (f := fun I => ‖monomialEval x I‖₊) hI)
 
 lemma eval₂_mem (K' : Subfield P) (f : κ →+* P) (x : Fin j → P) (hf : ∀ c, f c ∈ K') (hx : ∀ a, x a ∈ K')
@@ -306,11 +306,11 @@ lemma eval₂_mem (K' : Subfield P) (f : κ →+* P) (x : Fin j → P) (hf : ∀
 lemma nnnorm_eq_of_nnnorm_sub_lt {a b : P} (h : ‖a - b‖₊ < ‖b‖₊) : ‖a‖₊ = ‖b‖₊ := by
   have e : a = b + (a - b) := by ring
   have hne : ‖b‖ ≠ ‖a - b‖ := by
-    intro h'; rw [← coe_nnnorm, ← coe_nnnorm] at h'; exact (ne_of_lt h) (NNReal.coe_injective h'.symm)
+    intro h'; rw [← coe_nnNorm, ← coe_nnNorm] at h'; exact (ne_of_lt h) (NNReal.coe_injective h'.symm)
   have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm hne
   rw [← e, max_eq_left] at this
   · exact NNReal.coe_injective (by simpa using this)
-  · rw [← coe_nnnorm, ← coe_nnnorm]; exact_mod_cast h.le
+  · rw [← coe_nnNorm, ← coe_nnNorm]; exact_mod_cast h.le
 
 theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp : κ →+* P) (x : Fin j → P) (vp : P) (R0 : Set (Fin j))
     (ρ' ρ0 : ℝ≥0) (hρ' : ρ' < 1) (hρ0 : ρ0 < 1)
@@ -333,8 +333,8 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
     rw [this]
     refine congrArg (fun w => MvPolynomial.eval₂Hom f w Q) (funext fun a => ?_)
     by_cases h : a ∈ R0
-    · simp only [g, dif_pos h, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact hf a h
-    · simp only [g, dif_neg h, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
+    · simp only [g, dite_eq_left h, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; exact hf a h
+    · simp only [g, dite_eq_right h, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
   have hred_alp := hred_eval alp fun a h => (Classical.choose_spec (hR0 a h)).1
   have hred_al := hred_eval al fun a h => (Classical.choose_spec (hR0 a h)).2
   have hred_red : ∀ Q, ∀ I ∈ (red Q).support, ∀ a ∈ R0, I a = 0 := by
@@ -343,8 +343,8 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
     have hv : a ∈ (red Q).vars := (MvPolynomial.mem_vars_iff_mem_support a).2 ⟨I, hI, Finsupp.mem_support_iff.2 hIa⟩
     obtain ⟨i, -, hi⟩ := MvPolynomial.mem_vars_bind₁ g Q hv
     by_cases h : i ∈ R0
-    · simp only [g, dif_pos h, MvPolynomial.vars_C] at hi; exact absurd hi (Finset.notMem_empty a)
-    · simp only [g, dif_neg h, MvPolynomial.vars_X, Finset.mem_singleton] at hi
+    · simp only [g, dite_eq_left h, MvPolynomial.vars_C] at hi; exact absurd hi (Finset.notMem_empty a)
+    · simp only [g, dite_eq_right h, MvPolynomial.vars_X, Finset.mem_singleton] at hi
       exact h (hi ▸ ha)
   have hB : ∀ Q, ‖MvPolynomial.eval₂ η0 x (red Q)‖₊ = supSupportMonomialNorm x (red Q) := by
     intro Q
@@ -373,22 +373,22 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
     K'.sum_mem fun k _ => K'.mul_mem (eval₂_mem K' al x hal hx _) (K'.pow_mem hvpK _)
   have hyy' : ‖Φ alp Pol - y'‖₊ ≤ ρ' * Mz := by
     rw [hyN, hy', ← Finset.sum_sub_distrib]
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun k hk => ?_
-    rw [← sub_mul, nnnorm_mul, nnnorm_pow]
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun k hk => ?_
+    rw [← sub_mul, nnNorm_mul, nnNorm_pow]
     calc ‖MvPolynomial.eval₂ alp x (Q' k) - MvPolynomial.eval₂ al x (Q' k)‖₊ * ‖vp‖₊ ^ k
         ≤ ρ' * supSupportMonomialNorm x (Q' k) * ‖vp‖₊ ^ k := mul_le_mul_left (nnnorm_eval₂_sub_le alp al x ρ' h1 _) _
       _ = ρ' * (‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k)) := by ring
       _ ≤ ρ' * Mz := mul_le_mul_right (Finset.le_sup (f := fun k => ‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k)) hk) _
   have hy'z : ‖y' - z‖₊ ≤ ρ0 * Mz := by
     rw [hy', hz, ← Finset.sum_sub_distrib]
-    refine IsUltrametricDist.nnnorm_sum_le_of_forall_le fun k hk => ?_
-    rw [← sub_mul, nnnorm_mul, nnnorm_pow]
+    refine IsUltrametricDist.nnNorm_sum_le_of_forall_le fun k hk => ?_
+    rw [← sub_mul, nnNorm_mul, nnNorm_pow]
     calc ‖MvPolynomial.eval₂ al x (Q' k) - MvPolynomial.eval₂ η0 x (Q' k)‖₊ * ‖vp‖₊ ^ k
         ≤ ρ0 * supSupportMonomialNorm x (Q' k) * ‖vp‖₊ ^ k := mul_le_mul_left (nnnorm_eval₂_sub_le al η0 x ρ0 h2 _) _
       _ = ρ0 * (‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k)) := by ring
       _ ≤ ρ0 * Mz := mul_le_mul_right (Finset.le_sup (f := fun k => ‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k)) hk) _
   have hterm : ∀ k, ‖MvPolynomial.eval₂ η0 x (Q' k) * vp ^ k‖₊ = ‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k) := by
-    intro k; rw [nnnorm_mul, nnnorm_pow, hB, mul_comm]
+    intro k; rw [nnNorm_mul, nnNorm_pow, hB, mul_comm]
   have hzMz : ‖z‖₊ = Mz := by
     set s' := (Finset.range N).filter fun k => MvPolynomial.eval₂ η0 x (Q' k) * vp ^ k ≠ 0
     have hzs : z = ∑ k ∈ s', MvPolynomial.eval₂ η0 x (Q' k) * vp ^ k := by
@@ -399,20 +399,20 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
           ‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k) ≠ ‖vp‖₊ ^ k' * supSupportMonomialNorm x (Q' k') := by
         intro k k' hlt hne heq
         have hMk : supSupportMonomialNorm x (Q' k) ≠ 0 := by
-          intro h0; apply hne; rw [← nnnorm_eq_zero, hterm, h0, mul_zero]
+          intro h0; apply hne; rw [← nnNorm_eq_zero, hterm, h0, mul_zero]
         have hsn : (Q' k).support.Nonempty := by
           by_contra hc; rw [Finset.not_nonempty_iff_eq_empty] at hc; apply hMk; simp [supSupportMonomialNorm, hc]
         have hsn' : (Q' k').support.Nonempty := by
           by_contra hc; rw [Finset.not_nonempty_iff_eq_empty] at hc
           have : supSupportMonomialNorm x (Q' k') = 0 := by simp [supSupportMonomialNorm, hc]
           rw [this, mul_zero] at heq
-          exact hMk ((mul_eq_zero.1 heq).resolve_left (pow_ne_zero _ (nnnorm_ne_zero_iff.2 hvp0)))
+          exact hMk ((mul_eq_zero.1 heq).resolve_left (pow_ne_zero _ (nnNorm_ne_zero_iff.2 hvp0)))
         obtain ⟨I, -, hI⟩ := Finset.exists_mem_eq_sup _ hsn fun I => ‖monomialEval x I‖₊
         obtain ⟨I', -, hI'⟩ := Finset.exists_mem_eq_sup _ hsn' fun I => ‖monomialEval x I‖₊
         have hI0 : supSupportMonomialNorm x (Q' k) = ‖monomialEval x I‖₊ := hI
         have hI0' : supSupportMonomialNorm x (Q' k') = ‖monomialEval x I'‖₊ := hI'
         have e : ‖vp‖₊ ^ (k' - k) * ‖monomialEval x I'‖₊ = ‖monomialEval x I‖₊ := by
-          have hpk : ‖vp‖₊ ^ k ≠ 0 := pow_ne_zero _ (nnnorm_ne_zero_iff.2 hvp0)
+          have hpk : ‖vp‖₊ ^ k ≠ 0 := pow_ne_zero _ (nnNorm_ne_zero_iff.2 hvp0)
           apply mul_left_cancel₀ hpk
           rw [← mul_assoc, ← pow_add, Nat.add_sub_cancel' hlt.le, ← hI0, ← hI0']; exact heq.symm
         exact hMk (hI0.trans (hvp (k' - k) (Nat.sub_pos_of_lt hlt) I' I e))
@@ -423,14 +423,14 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
       rcases lt_or_gt_of_ne hkk' with h | h
       · exact key k k' h hk1
       · exact fun e => key k' k h hk1' e.symm
-    rw [hzs, IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne hpw]
+    rw [hzs, IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne hpw]
     apply le_antisymm
     · refine Finset.sup_le fun k hk => ?_
       rw [hterm]
       exact Finset.le_sup (f := fun k => ‖vp‖₊ ^ k * supSupportMonomialNorm x (Q' k)) (Finset.mem_filter.1 hk).1
     · refine Finset.sup_le fun k hk => ?_
       by_cases h0 : MvPolynomial.eval₂ η0 x (Q' k) * vp ^ k = 0
-      · rw [← hterm, h0, nnnorm_zero]; exact zero_le
+      · rw [← hterm, h0, nnNorm_zero]; exact zero_le
       · rw [← hterm]
         exact Finset.le_sup (f := fun k => ‖MvPolynomial.eval₂ η0 x (Q' k) * vp ^ k‖₊)
           (Finset.mem_filter.2 ⟨hk, h0⟩)
@@ -441,8 +441,8 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
     have a1 : ‖Φ alp Pol - y'‖₊ = 0 := le_antisymm (by simpa [h0] using hyy') zero_le
     have a2 : ‖y' - z‖₊ = 0 := le_antisymm (by simpa [h0] using hy'z) zero_le
     have a3 : ‖z‖₊ = 0 := by rw [hzMz, h0]
-    rw [nnnorm_eq_zero, sub_eq_zero] at a1 a2
-    rw [nnnorm_eq_zero] at a3
+    rw [nnNorm_eq_zero, sub_eq_zero] at a1 a2
+    rw [nnNorm_eq_zero] at a3
     rw [a1, a2, a3]
   have hMzpos : 0 < Mz := pos_iff_ne_zero.2 hMz0
   have hy'n : ‖y'‖₊ = Mz := by
@@ -453,7 +453,7 @@ theorem exists_norm_sub_lt_of_mem_subringClosure (K' : Subfield P) (η0 al alp :
   have hlt : ‖Φ alp Pol - y'‖₊ < ‖y'‖₊ := by
     rw [hy'n]; exact lt_of_le_of_lt hyy' (mul_lt_of_lt_one_left hMzpos hρ')
   have hyn : ‖Φ alp Pol‖₊ = ‖y'‖₊ := nnnorm_eq_of_nnnorm_sub_lt hlt
-  rw [← coe_nnnorm, ← coe_nnnorm]
+  rw [← coe_nnNorm, ← coe_nnNorm]
   exact_mod_cast (hyn ▸ hlt)
 
 end
@@ -530,10 +530,10 @@ theorem exists_norm_lt_one_avoiding_monomialEval_ratios {j : ℕ} (K' : Subfield
     apply hθB
     have he' : θ ^ d * ‖monomialEval x I‖ = ‖monomialEval x I'‖ := by
       have := congrArg NNReal.toReal he
-      rw [NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm, coe_nnnorm, coe_nnnorm, hvpn] at this
+      rw [NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm, coe_nnNorm, coe_nnNorm, hvpn] at this
       exact this
     have hne' : ‖monomialEval x I'‖ ≠ 0 := by
-      intro h; apply hne; exact NNReal.coe_injective (by rw [coe_nnnorm, h]; rfl)
+      intro h; apply hne; exact NNReal.coe_injective (by rw [coe_nnNorm, h]; rfl)
     exact Set.mem_iUnion.2 ⟨d, Set.mem_iUnion.2 ⟨I, Set.mem_iUnion.2 ⟨I', ⟨hθ.1, hd, he', hne'⟩⟩⟩⟩
 
 end
@@ -569,7 +569,7 @@ private lemma norm_eq_of_norm_sum_mul_pow_eq_iSup {P : Type u} [NormedField P] (
     ‖Y‖ = ‖a‖ := by
   have := h 2 fun i => if (i : ℕ) = 1 then 1 else 0
   rw [Fin.sum_univ_two] at this
-  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, if_false, if_true, OneMemClass.coe_one,
+  simp only [Fin.val_zero, Fin.val_one, zero_ne_one, ite_false, ite_true, OneMemClass.coe_one,
     ZeroMemClass.coe_zero, zero_mul, one_mul, pow_one, zero_add] at this
   rw [this]
   have hbdd : BddAbove (Set.range fun i : Fin 2 =>
@@ -604,10 +604,10 @@ theorem existsGaussExtensionInBigField_of_charPBigField (hC : CharPBigField k p)
   have htriv : ∀ c, c ≠ 0 → ‖alK c‖ = 1 := by
     intro c hc
     have hlt : ‖alK c - η (c : K)‖₊ < ‖η (c : K)‖₊ := by
-      rw [← NNReal.coe_lt_coe, coe_nnnorm, coe_nnnorm, hη1 c hc]
+      rw [← NNReal.coe_lt_coe, coe_nnNorm, coe_nnNorm, hη1 c hc]
       exact lt_of_le_of_lt (hlnk c) Y.T.an.ρ0_lt
     have := congrArg NNReal.toReal (nnnorm_eq_of_nnnorm_sub_lt hlt)
-    rw [coe_nnnorm, coe_nnnorm] at this
+    rw [coe_nnNorm, coe_nnNorm] at this
     rw [this, hη1 c hc]
   obtain ⟨alp, halp_ss, halp_s0, halp_le⟩ := exists_ringHom_add_on_pBasis_of_norm_le p Δ.Fr.s0 Δ.Fr.ss Δ.Fr.pbst alK htriv
     (fun _ => Y₁) ρ' hρ0.le hρ1 (fun _ => hY₁n.le)
@@ -636,14 +636,14 @@ theorem existsGaussExtensionInBigField_of_charPBigField (hC : CharPBigField k p)
     (Real.toNNReal_lt_one.2 hρ1) (Real.toNNReal_lt_one.2 Y.T.an.ρ0_lt)
     (fun c => (Δ.Fr.al c).2) hxK hvpK hvp0 ?_ ?_ ?_ ?_ ?_ hvp
   · intro c
-    rw [← NNReal.coe_le_coe, coe_nnnorm]; exact (halp_le c).trans (Real.le_coe_toNNReal _)
+    rw [← NNReal.coe_le_coe, coe_nnNorm]; exact (halp_le c).trans (Real.le_coe_toNNReal _)
   · intro c
-    rw [← NNReal.coe_le_coe, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm]
     exact (hlnk c).trans (Real.le_coe_toNNReal _)
   · intro c
     by_cases hc : c = 0
-    · rw [hc, map_zero, nnnorm_zero]; exact zero_le_one
-    · rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+    · rw [hc, map_zero, nnNorm_zero]; exact zero_le_one
+    · rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
       exact le_of_eq (hη1 c hc)
   · rintro a ⟨i, hi⟩
     refine ⟨Y.T.an.s0 i, ?_, ?_⟩
@@ -655,7 +655,7 @@ theorem existsGaussExtensionInBigField_of_charPBigField (hC : CharPBigField k p)
     · change ((Δ.Fr.al (Y.T.an.s0 i) : Y.T.K') : P) = η (Y.T.tb (Fin.cast Y.T.l_eqj.symm a))
       rw [Δ.al_eq, Y.T.an.al_s0 i, ← hi]; rfl
   · intro Q hQ I hI
-    rw [← NNReal.coe_le_coe, coe_nnnorm, coe_nnnorm]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, coe_nnNorm]
     exact hG K P v G η n t s e' j hj hv hF hsj Y he' hjs hjn Q hQ I hI
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis

@@ -65,13 +65,13 @@ theorem exists_add_nsmul_sum_mem_of_nonneg {Q : AddSubmonoid (Fin r → ℤ)} (h
   · intro h hh
     rcases Finset.mem_insert.1 hh with rfl | hh
     · simp [ht]
-    · rw [if_neg (fun e : h = g₀ => hg₀Z (e ▸ hh))]; exact hN h hh
-  · rw [Finset.sum_insert hg₀Z, if_pos rfl, castToRat_add, castToRat_nsmul, castToRat_sum]
+    · rw [ite_eq_right (fun e : h = g₀ => hg₀Z (e ▸ hh))]; exact hN h hh
+  · rw [Finset.sum_insert hg₀Z, ite_eq_left rfl, castToRat_add, castToRat_nsmul, castToRat_sum]
     have : ∑ h ∈ Z, (if h = g₀ then t else f (castToRat h) + N) • castToRat h =
         ∑ h ∈ Z, f (castToRat h) • castToRat h + (N : ℚ) • ∑ h ∈ Z, castToRat h := by
       rw [Finset.smul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun h hh => ?_
-      rw [if_neg (fun e : h = g₀ => hg₀Z (e ▸ hh)), add_smul]
+      rw [ite_eq_right (fun e : h = g₀ => hg₀Z (e ▸ hh)), add_smul]
     rw [this, hf, hydef]
     abel
 

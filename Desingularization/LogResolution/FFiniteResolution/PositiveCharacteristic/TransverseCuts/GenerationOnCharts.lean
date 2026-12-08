@@ -91,7 +91,7 @@ theorem mulIdeal_eq_spanIn_mul (I J : IdealSheaf k K) (R : Subalgebra k K) : mul
   unfold mulIdeal
   congr 1
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor <;> rintro ⟨a, ha, b, hb, e⟩ <;> exact ⟨a, ha, b, hb, e.symm⟩
 
 theorem powIdeal_eq_spanIn_pow (I : IdealSheaf k K) (n : ℕ) (R : Subalgebra k K) : powIdeal I n R = spanIn R (I R ^ n) := by

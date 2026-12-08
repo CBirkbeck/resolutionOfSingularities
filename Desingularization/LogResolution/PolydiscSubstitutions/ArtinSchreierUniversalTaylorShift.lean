@@ -101,8 +101,8 @@ theorem isArtinSchreierUniversal_taylorShift {π c β ρ γ κ : P} {H g q e y :
   have hcs3 : PowerSeries.constantCoeff (PowerSeries.subst q' L') = 0 := by
     have := constantCoeff_subst hq'0' L'; rw [hL'0] at this; exact this
   have hCoeffOne := congrArg (PowerSeries.coeff 1) h3
-  rw [map_add, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C, if_neg one_ne_zero, if_neg one_ne_zero,
-    zero_add, add_zero, PowerSeries.coeff_X, if_pos rfl, coeff_one_subst hq'0 hL'0] at hCoeffOne
+  rw [map_add, map_add, PowerSeries.coeff_C, PowerSeries.coeff_C, ite_eq_right one_ne_zero, ite_eq_right one_ne_zero,
+    zero_add, add_zero, PowerSeries.coeff_X, ite_eq_left rfl, coeff_one_subst hq'0 hL'0] at hCoeffOne
   have hq'1 : ‖PowerSeries.coeff 1 q'‖ = 1 := by
     refine le_antisymm ((coeffNormLeOne_powerSeries_iff q').1 hq'i 1) ?_
     have h4 := congrArg norm hCoeffOne

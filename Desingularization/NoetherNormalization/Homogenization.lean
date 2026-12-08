@@ -121,7 +121,7 @@ lemma isWeightedIntegral_of_isIntegral {N : ℕ} {a : L}
     have hi' : i ≤ s := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
     change ((p.coeff i : L[X]) * _).coeff _ = _
     rw [← hP i, mul_pow, ← Polynomial.C_pow, ← pow_mul, ← mul_assoc, Polynomial.coeff_mul_X_pow',
-      if_pos (by rw [mul_comm N i]; exact Nat.mul_le_mul_right N hi'), Polynomial.coeff_mul_C, homogenizationRingHom_apply,
+      ite_eq_left (by rw [mul_comm N i]; exact Nat.mul_le_mul_right N hi'), Polynomial.coeff_mul_C, homogenizationRingHom_apply,
       Polynomial.coeff_map, mul_comm N i, ← Nat.sub_mul]
   rw [Finset.sum_congr rfl hterm, Finset.sum_range_succ] at hc
   have hs : algebraMap _ L ((homogenization (P s)).coeff ((s - s) * N)) = 1 := by

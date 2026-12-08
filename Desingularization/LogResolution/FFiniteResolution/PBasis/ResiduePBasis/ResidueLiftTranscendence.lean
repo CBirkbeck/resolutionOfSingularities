@@ -85,7 +85,7 @@ theorem exists_lift_coeff_sub_lt_one (hsurj : Function.Surjective ι₀) (hmove 
     · exact A.zero_mem
   · obtain ⟨m, hm⟩ := MvPolynomial.ne_zero_iff.1 hQ
     refine ⟨m, ?_⟩
-    rw [coeff_sum_monomial_support, if_pos (MvPolynomial.mem_support_iff.2 hm)]
+    rw [coeff_sum_monomial_support, ite_eq_left (MvPolynomial.mem_support_iff.2 hm)]
     have h1 := hκ' _ hm
     rw [← h1]
     exact Valuation.map_eq_of_sub_lt w (by rw [h1]; exact hg _)
@@ -100,14 +100,14 @@ theorem exists_ne_zero_coeff_sub_lt_one (hmove : ∀ y, w (((ι₀ y : κ') : Ω
   classical
   let g : Ω → κ' := fun x => if h : x ∈ A then ι₀ ⟨x, h⟩ else 0
   have hg : ∀ x ∈ A, w (x - (g x : Ω)) < 1 := fun x hx => by
-    simp only [g, dif_pos hx]
+    simp only [g, dite_eq_left hx]
     rw [Valuation.map_sub_swap]; exact hmove _
   refine ⟨∑ n ∈ P.support, MvPolynomial.monomial n (g (P.coeff n)), ?_, fun m => ?_⟩
   · obtain ⟨m, hm⟩ := hP1
     intro h0
     have hc := congrArg (MvPolynomial.coeff m) h0
     have hne : P.coeff m ≠ 0 := fun h => by rw [h, map_zero] at hm; exact zero_ne_one hm
-    rw [coeff_sum_monomial_support, if_pos (MvPolynomial.mem_support_iff.2 hne), MvPolynomial.coeff_zero_apply] at hc
+    rw [coeff_sum_monomial_support, ite_eq_left (MvPolynomial.mem_support_iff.2 hne), MvPolynomial.coeff_zero_apply] at hc
     have := hg _ (hPA m)
     rw [hc, ZeroMemClass.coe_zero, sub_zero, hm] at this
     exact lt_irrefl _ this

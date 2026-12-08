@@ -41,7 +41,7 @@ theorem isUnitIn_pow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℕ) 
 
 theorem isUnitIn_zpow {R : Subalgebra k K} {a : K} (ha : IsUnitIn R a) (n : ℤ) : IsUnitIn R (a ^ n) := by
   rcases n with n | n
-  · rw [Int.ofNat_eq_coe, zpow_natCast]; exact isUnitIn_pow ha n
+  · rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isUnitIn_pow ha n
   · rw [zpow_negSucc]; exact isUnitIn_inv (isUnitIn_pow ha _)
 
 theorem isUnitIn_prod {R : Subalgebra k K} {ι : Type*} (s : Finset ι) (f : ι → K)

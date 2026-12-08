@@ -136,17 +136,17 @@ theorem mem_maximalIdeal_pow_of_coeff_eq_zero {k : ℕ} {g : MvPowerSeries (Fin 
             if E d = e then MvPowerSeries.coeff d g else 0 := by
         intro e _
         by_cases h1 : e ≤ d
-        · rw [if_pos h1]
+        · rw [ite_eq_left h1]
           change (if E (d - e + e) = e then MvPowerSeries.coeff (d - e + e) g else 0) = _
           rw [tsub_add_cancel_of_le h1]
-        · rw [if_neg h1, if_neg]
+        · rw [ite_eq_right h1, ite_eq_right]
           rintro rfl; exact h1 (hE d hk).1
-      rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, if_pos]
+      rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, ite_eq_left]
       rw [mem_finsuppAntidiag_univ_iff]; exact (hE d hk).2
     · rw [hg d (by omega)]
       refine (Finset.sum_eq_zero fun e he => ?_).symm
       rw [mem_finsuppAntidiag_univ_iff] at he
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h1
       have := Finsupp.degree_mono h1
       omega
@@ -179,7 +179,7 @@ theorem weightedPowIdeal_le_maximalIdeal_pow (k : ℕ) :
     refine mem_maximalIdeal_pow_of_coeff_eq_zero fun d hd => ?_
     rw [map_sub, sub_eq_zero, map_sum]
     simp only [MvPowerSeries.coeff_monomial]
-    rw [Finset.sum_ite_eq, if_pos ((hS d).2 hd)]
+    rw [Finset.sum_ite_eq, ite_eq_left ((hS d).2 hd)]
   have := Ideal.add_mem _ hh ht
   rwa [add_sub_cancel] at this
 

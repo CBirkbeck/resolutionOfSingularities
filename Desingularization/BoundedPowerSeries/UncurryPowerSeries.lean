@@ -80,8 +80,8 @@ noncomputable def uncurryRingHom : MvPowerSeries σ (MvPowerSeries σ R) →+* M
     · have : ¬ (inlPart M = 0 ∧ inrPart M = 0) := by
         rintro ⟨h1, h2⟩; apply h; rw [← sumElim_inlPart_inrPart M, h1, h2]; ext (s | s) <;> simp
       by_cases h2 : inrPart M = 0
-      · rw [if_pos h2, coeff_one, if_neg (fun h1 => this ⟨h1, h2⟩), if_neg h]
-      · rw [if_neg h2, map_zero, if_neg h]
+      · rw [ite_eq_left h2, coeff_one, ite_eq_right (fun h1 => this ⟨h1, h2⟩), ite_eq_right h]
+      · rw [ite_eq_right h2, map_zero, ite_eq_right h]
   map_mul' := uncurry_mul
   map_zero' := by ext M; simp [coeff_uncurry]
   map_add' F1 F2 := by ext M; simp [coeff_uncurry]

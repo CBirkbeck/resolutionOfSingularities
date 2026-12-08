@@ -102,14 +102,14 @@ theorem mem_cube_iff (K : Set (G.L 0)) (B : LogBox) : ∀ i (u : G.L i), u ∈ c
   | 0, u => by simp [cube, projToBase]
   | i+1, u => by
     rw [Fin.forall_fin_succ']
-    simp only [cube, mem_setOf_eq, mem_cube_iff K B i, projToBase, G.crd_last, G.crd_cast, G.lg_pull,
+    simp only [cube, mem_ofPred_eq, mem_cube_iff K B i, projToBase, G.crd_last, G.crd_cast, G.lg_pull,
       Fin.val_castSucc, Fin.val_last, and_assoc]
 theorem mem_cubeBoundary_iff (K : Set (G.L 0)) (B : LogBox) : ∀ i (u : G.L i), u ∈ cubeBoundary K B i ↔
     u ∈ cube K B i ∧ ∃ l : Fin i, G.lg (G.crd i l) u = B.lo l ∨ G.lg (G.crd i l) u = B.hi l
   | 0, u => by simp [cubeBoundary]
   | i+1, u => by
     rw [Fin.exists_fin_succ']
-    simp only [cubeBoundary, mem_setOf_eq, mem_cubeBoundary_iff K B i, G.crd_last, G.crd_cast, G.lg_pull,
+    simp only [cubeBoundary, mem_ofPred_eq, mem_cubeBoundary_iff K B i, G.crd_last, G.crd_cast, G.lg_pull,
       Fin.val_castSucc, Fin.val_last]
     refine and_congr_right fun h => or_congr_left ?_
     exact and_iff_right h.1

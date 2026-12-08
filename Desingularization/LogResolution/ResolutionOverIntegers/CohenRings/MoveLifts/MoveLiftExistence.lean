@@ -173,7 +173,7 @@ theorem moveLiftExists {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP
     simp only [tgt]
     rw [hW]
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   have hD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V nB SB CB η τ hlift
   obtain ⟨hTm, hmul, -, -, -, -, -, -, -, hunit, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V _ hD

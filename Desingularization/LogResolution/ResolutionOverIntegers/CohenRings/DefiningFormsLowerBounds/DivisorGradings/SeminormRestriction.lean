@@ -39,10 +39,10 @@ theorem restrict_seminorm (ι : K →ₐ[Λ] K') (P' : UntiltPoint Vp Λ K' t) (
   unfold UntiltPoint.seminorm
   by_cases h : f ∈ (restrict ι P').R
   · have h' : ι f ∈ P'.R := h
-    rw [dif_pos h, dif_pos h']
+    rw [dite_eq_left h, dite_eq_left h']
     rfl
   · have h' : ι f ∉ P'.R := h
-    rw [dif_neg h, dif_neg h']
+    rw [dite_eq_right h, dite_eq_right h']
 
 end
 

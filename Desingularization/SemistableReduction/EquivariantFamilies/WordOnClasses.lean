@@ -69,12 +69,12 @@ noncomputable def applyAtPoint (Q : K →ₐ[k] Desingularization.AbsorbingWords
   if h : IsAdmissible v St.liftedDenominator Q c then St.B.transportedPoint h else Q
 
 theorem applyAtPoint_eq_transportedPoint {Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ} {c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ} (h : IsAdmissible v St.liftedDenominator Q c) :
-    St.applyAtPoint Q c = St.B.transportedPoint h := dif_pos h
+    St.applyAtPoint Q c = St.B.transportedPoint h := dite_eq_left h
 
 theorem sameGraded_applyAtPoint (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) (c : Fin (M * N + 1) → Desingularization.AbsorbingWords.RealHahnSeries κ) : Desingularization.AbsorbingWords.SameGraded Q (St.applyAtPoint Q c) := by
   by_cases h : IsAdmissible v St.liftedDenominator Q c
   · rw [St.applyAtPoint_eq_transportedPoint h]; exact St.B.sameGraded_transportedPoint h
-  · rw [applyAtPoint, dif_neg h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
+  · rw [applyAtPoint, dite_eq_right h]; exact Desingularization.AbsorbingWords.SameGraded.refl Q
 
 noncomputable def wordAtPoint (Λ : List (ParameterLetter ι (M * N))) (x : ι → κ) (Q : K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ) :
     K →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ :=

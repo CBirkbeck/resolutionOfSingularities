@@ -66,21 +66,21 @@ lemma coeff_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalys
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (restrictExponent hj I)]
-    · rw [if_pos (mapDomain_restrictExponent hj hI)]
+    · rw [ite_eq_left (mapDomain_restrictExponent hj hI)]
     · intro d hd
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       apply hd
       rw [← h, restrictExponent_mapDomain]
   · rw [finsum_eq_zero_of_forall_eq_zero]
     intro d
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     exact hI (isBaseExponent_mapDomain hj d)
 
 lemma coeff_mapDomain_baseToAll (hj : j ≤ n) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) (d : Fin j →₀ ℕ) :
     coeff (Finsupp.mapDomain (Fin.castLE hj) d) (baseToAll hj f) = coeff d f := by
-  rw [coeff_baseToAll, if_pos (isBaseExponent_mapDomain hj d), restrictExponent_mapDomain]
+  rw [coeff_baseToAll, ite_eq_left (isBaseExponent_mapDomain hj d), restrictExponent_mapDomain]
 
 noncomputable def extendVariablesAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := substAlgHom (hasSubst_X_castLE (P := P) hj)
 

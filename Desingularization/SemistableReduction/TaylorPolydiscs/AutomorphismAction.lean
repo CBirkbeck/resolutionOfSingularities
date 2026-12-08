@@ -215,7 +215,7 @@ noncomputable def automorphismAction (Ψ : L →ₐ[k] MvPowerSeries (Fin m) P) 
 lemma automorphismAction_value_eq_twistedValue (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) (ρ : FiniteRepresentation L P) :
     automorphismAction Ψ g (ρ.value Ψ) = ρ.twistedValue Ψ g := by
   have hx : ∃ ρ' : FiniteRepresentation L P, ρ'.value Ψ = ρ.value Ψ := ⟨ρ, rfl⟩
-  rw [automorphismAction, dif_pos hx]
+  rw [automorphismAction, dite_eq_left hx]
   exact twistedValue_eq_of_value_eq hb hg (Classical.choose_spec hx)
 
 lemma automorphismAction_sum_smul (hb : ∀ h, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (Ψ h)) {g : P ≃ₐ[k] P} (hg : PreservesSupNorm Ψ g) {ι : Type}

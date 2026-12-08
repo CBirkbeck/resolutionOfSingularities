@@ -10,12 +10,12 @@ lemma coeff_mul_char_pow_char (g : PowerSeries R) (m : ℕ) :
   have hp0 : 0 < p := hp.out.pos
   set n := m * p with hn
   have e1 := congrArg (fun F : Polynomial R => F.coeff n) (PowerSeries.trunc_trunc_pow g (n + 1) p)
-  simp only [PowerSeries.coeff_trunc, Nat.lt_succ_self, if_true] at e1
+  simp only [PowerSeries.coeff_trunc, Nat.lt_succ_self, ite_true] at e1
   rw [← e1, ← Polynomial.coe_pow, Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand p,
     Polynomial.coeff_map, hn, Polynomial.coeff_expand_mul hp0, frobenius_def,
     PowerSeries.coeff_trunc]
   have : m < m * p + 1 := Nat.lt_succ_of_le (Nat.le_mul_of_pos_right m hp0)
-  rw [if_pos this]
+  rw [ite_eq_left this]
 
 lemma coeff_mul_char_pow_pow_char_pow (g : PowerSeries R) (N m : ℕ) :
     PowerSeries.coeff (m * p ^ N) (g ^ p ^ N) = PowerSeries.coeff m g ^ p ^ N := by

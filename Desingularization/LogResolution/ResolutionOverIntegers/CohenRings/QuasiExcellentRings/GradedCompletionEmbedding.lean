@@ -35,7 +35,7 @@ theorem homogeneousComponentPoly_mul_of_isHomogeneous (k : ℕ) (Z : MvPowerSeri
         have := hq h0; rwa [Finsupp.degree_eq_weight_one]
       have hd : x.1.degree + x.2.degree = e.degree := by
         rw [← map_add, Finset.HasAntidiagonal.mem_antidiagonal.1 hx]
-      rw [if_pos (by omega)]
+      rw [ite_eq_left (by omega)]
   · refine Finset.sum_eq_zero fun x hx => ?_
     rw [MvPolynomial.coeff_coe]
     by_cases h0 : MvPolynomial.coeff x.2 q = 0
@@ -55,7 +55,7 @@ theorem homogeneousComponentPoly_mul_of_isHomogeneous (k : ℕ) (Z : MvPowerSeri
         have := hq h0; rwa [Finsupp.degree_eq_weight_one]
       have hd : x.1.degree + x.2.degree = e.degree := by
         rw [← map_add, Finset.HasAntidiagonal.mem_antidiagonal.1 hx]
-      rw [if_neg (by omega), zero_mul]
+      rw [ite_eq_right (by omega), zero_mul]
   · simp
 
 theorem exists_ne_zero_mem_conductor_of_finite_integralClosure {R : Type u} [CommRing R] [IsDomain R]
@@ -181,7 +181,7 @@ theorem integralClosureFiniteOfGradedCompletion_of_homogeneousFractions (hHomoge
       rw [map_mul, map_mul, map_mul, map_mul, ← e1, ← mul_assoc, hw]
     rw [← sub_eq_zero, ← map_sub, Ideal.Quotient.eq_zero_iff_mem] at heq
     have h1 := homogeneousComponentPoly_mem_of_mem_map _ hhom heq (γ + m)
-    rw [homogeneousComponentPoly_sub, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hp, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hq, if_pos (by omega),
+    rw [homogeneousComponentPoly_sub, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hp, homogeneousComponentPoly_mul_of_isHomogeneous _ _ hq, ite_eq_left (by omega),
       Nat.add_sub_cancel] at h1
     have h2 : (if n ≤ γ + m then homogeneousComponentPoly (γ + m - n) Z * q else 0) =
         (if n ≤ γ + m then homogeneousComponentPoly (γ + m - n) Z else 0) * q := by

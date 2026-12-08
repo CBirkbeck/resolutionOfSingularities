@@ -30,7 +30,7 @@ theorem autPoint_symm_mem_of_mem_autPoint [CompleteSpace Ω] [IsAlgClosed Ω] (Z
     rw [AlgEquiv.symm_apply_eq]; exact (hjs i).symm
   have hnorm : ∀ z, ‖j.symm z‖ = ‖z‖ := fun z => by
     rw [← hj (j.symm z), AlgEquiv.apply_symm_apply]
-  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_setOf_eq] at hD ⊢
+  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_ofPred_eq] at hD ⊢
   obtain ⟨Q, hQ, rfl⟩ := hD
   have hQ6 : Q ∈ D.Lev 6 := D.b1_lev _ Q (hE ▸ hE1) (hb ▸ hQ)
   rw [hL] at hQ6

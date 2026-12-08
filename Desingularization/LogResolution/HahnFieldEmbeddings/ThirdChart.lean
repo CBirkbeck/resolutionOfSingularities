@@ -17,7 +17,7 @@ open Classical in
 def extendedPointFun (Z : GaussExtension Y) (γ : Ω) : Ω := if h : γ ∈ adjoinTuple (adjoinTuple K ![Y.u]) Z.b then Z.Qb ⟨γ, h⟩ else 0
 
 theorem extendedPointFun_eq_extendedPoint (Z : GaussExtension Y) (f : adjoinTuple (adjoinTuple K ![Y.u]) Z.b) : extendedPointFun Z f = Z.Qb f := by
-  rw [extendedPointFun, dif_pos f.2]
+  rw [extendedPointFun, dite_eq_left f.2]
 
 theorem variables_mem_centerRing (Z : GaussExtension Y) (hIF : ∀ i, Z.R₁.IsMultipleOfFullMonomial (allGaussVars Z i)) (i : Fin (Z.m + 1)) : allGaussVars Z i ∈ Z.R₁.R :=
   PushedChart.PushedChartHenselizationContains.isMultipleOfFullMonomial_mem_centerRing Z.R₁ (hIF i)

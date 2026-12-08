@@ -45,15 +45,15 @@ theorem existsComponentSncBlowupData (hEF : NormalizedBlowupProperties.SncOnNorm
   have hIfam : ∀ O, IsCoherentIdeal (normalizedBlowup c.F.X Ja) (Ifam O) := by
     intro O
     by_cases hO : O ∈ c.D 0
-    · have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dif_pos hO
+    · have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dite_eq_left hO
       rw [e]
       exact hPJ c.K (H O hO) (d O hO).MM (d O hO).s2.2.2.2.2.1
-    · have e : Ifam O = unitIdeal := dif_neg hO
+    · have e : Ifam O = unitIdeal := dite_eq_right hO
       rw [e]; exact hone
   have hDfam : ∀ O, IsCoherentIdeal (normalizedBlowup c.F.X Ja) (Dfam O) := by
     intro O
     by_cases hO : O ∈ c.D 0
-    · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+    · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
       rw [e]
       obtain ⟨hOX, hdvr, hO1⟩ := (c.dd.1 0).2 O hO
       have hOW : O ∈ normalizedBlowup c.F.X Ja := (((hM.var hWam).2.2.2.2.2 O).2 ⟨hOX, hO1⟩).1
@@ -61,25 +61,25 @@ theorem existsComponentSncBlowupData (hEF : NormalizedBlowupProperties.SncOnNorm
         obtain ⟨x, hx⟩ := hdvr.2.2
         intro ht; exact hx (ht ▸ Algebra.mem_top)
       exact SeparatingIdeal.isCoherentIdeal_divisorIdeal_singleton hI hWav hOW hOt
-    · have e : Dfam O = unitIdeal := if_neg hO
+    · have e : Dfam O = unitIdeal := ite_eq_right hO
       rw [e]; exact hone
   have ha_I : ∀ R O, ¬ R ≤ O → Ifam O R = (R : Set c.K) := by
     intro R O hRO
     by_cases hO : O ∈ c.D 0
-    · have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dif_pos hO
+    · have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dite_eq_left hO
       rw [e]; ext x
       exact ⟨fun ⟨hx, _⟩ => hx, fun hx => ⟨hx, fun h => absurd h hRO⟩⟩
-    · have e : Ifam O = unitIdeal := dif_neg hO
+    · have e : Ifam O = unitIdeal := dite_eq_right hO
       rw [e]; rfl
   have ha_D : ∀ R O, ¬ R ≤ O → Dfam O R = (R : Set c.K) := by
     intro R O hRO
     by_cases hO : O ∈ c.D 0
-    · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+    · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
       rw [e]; ext x
       refine ⟨fun hx => hx.1, fun hx => ⟨hx, fun O' hO' h => ?_⟩⟩
       obtain rfl := Set.mem_singleton_iff.1 hO'
       exact absurd h hRO
-    · have e : Dfam O = unitIdeal := if_neg hO
+    · have e : Dfam O = unitIdeal := ite_eq_right hO
       rw [e]; rfl
   have hsepL : ∀ R ∈ normalizedBlowup c.F.X Ja, ∀ O ∈ L, ∀ O' ∈ L, O ≠ O' → ¬ (R ≤ O ∧ R ≤ O') :=
     fun R hR O hO O' hO' hne => hsep R hR O ((hL O).1 hO) O' ((hL O').1 hO') hne
@@ -95,12 +95,12 @@ theorem existsComponentSncBlowupData (hEF : NormalizedBlowupProperties.SncOnNorm
     · rintro ⟨hx, hall⟩
       refine ⟨hx, fun O hO hRO => ?_⟩
       have h1 := hall O ((hL O).2 hO)
-      have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+      have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
       rw [e] at h1
       exact h1.2 O rfl hRO
     · rintro ⟨hx, hall⟩
       refine ⟨hx, fun O hO => ?_⟩
-      have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos ((hL O).1 hO)
+      have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left ((hL O).1 hO)
       rw [e]
       refine ⟨hx, fun O' hO' hRO' => ?_⟩
       obtain rfl := Set.mem_singleton_iff.1 hO'
@@ -111,7 +111,7 @@ theorem existsComponentSncBlowupData (hEF : NormalizedBlowupProperties.SncOnNorm
   have hagree : ∀ O (hO : O ∈ c.D 0), ∀ R ∈ normalizedBlowup c.F.X Ja, (H O hO).OffOtherComponents R →
       JJ R = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) R := by
     intro O hO R hR hoff
-    have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dif_pos hO
+    have e : Ifam O = componentPreimage O (d O hO).ρ ((H O hO).blowupCenterIdeal (d O hO).MM) := dite_eq_left hO
     rw [hJJeq R hR]
     ext x
     constructor
@@ -144,7 +144,7 @@ theorem existsComponentSncBlowupData (hEF : NormalizedBlowupProperties.SncOnNorm
     obtain ⟨e, he⟩ := (hfin.image (fun O => if hO : O ∈ c.D 0 then E O hO else 0)).bddAbove
     refine ⟨e, fun O hO => ?_⟩
     have h1 := he ⟨O, hO, rfl⟩
-    simp only [dif_pos hO] at h1
+    simp only [dite_eq_left hO] at h1
     exact h1
   have hJidl : IsCoherentIdeal (normalizedBlowup c.F.X Ja) (idealMul JJ (powAddDivisorIdeal JJ (c.D 0) e)) :=
     (hI.ops hJJidl (hI.ops ((hI.ops hJJidl hJJidl).2.2.1 e) hIDidl).2.1).1

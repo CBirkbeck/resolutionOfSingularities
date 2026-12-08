@@ -73,7 +73,7 @@ lemma det_map_ne_zero_of_isSeparableTriangularFrame {k : Type u} [Field k] [Alge
   have hdet : (M.map T).det = T M.det := (RingHom.map_det T M).symm
   rw [hdet, map_ne_zero]
   have hlt : M.BlockTriangular OrderDual.toDual := fun a l hal => hF.1 a l hal
-  rw [Matrix.det_of_lowerTriangular M hlt, Finset.prod_ne_zero_iff]
+  rw [Matrix.det_of_isLowerTriangular M hlt, Finset.prod_ne_zero_iff]
   intro a _
   obtain ⟨c, hc, hMc⟩ := hF.2.1 a
   rw [hMc]

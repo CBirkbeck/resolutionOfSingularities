@@ -60,7 +60,7 @@ noncomputable def toAlgHomOrDefault (h : SameElements R B) (π : R →+* F) (Q :
 
 theorem pointRingHom_toAlgHomOrDefault (h : SameElements R B) {π : R →+* F} (hk : IsScalarCompatible π) (Q : B →ₐ[k] F) : pointRingHom h (toAlgHomOrDefault h π Q) = π := by
   classical
-  simp only [toAlgHomOrDefault, dif_pos hk]; exact pointRingHom_toAlgHom h π hk
+  simp only [toAlgHomOrDefault, dite_eq_left hk]; exact pointRingHom_toAlgHom h π hk
 
 end
 end Desingularization.SemistableReduction.FormalFlows.TowerOverChart

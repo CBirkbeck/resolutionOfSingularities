@@ -75,7 +75,7 @@ theorem monomialCoords_dvd_or_dvd_of_dvd_mul (p : ℕ) [Fact p.Prime] [CharP Ω 
     refine le_antisymm (Ideal.span_le.2 ?_) fun s hs => hd.max s ((mem_normLtOneIdeal_iff hd.loc.le s).1 hs)
     rintro _ ⟨j, rfl⟩; exact (mem_normLtOneIdeal_iff hd.loc.le _).2 (normValuation_lt_one_iff.1 (C.params_mem_and_valuation_lt_one _).2)) (fun j => j = finSumFinEquiv (.inl i))).1
   have e : (coordInClosure C ∘ (paramToIdx C ∘ finSumFinEquiv.symm)) '' {j | j = finSumFinEquiv (.inl i)} = {coordInClosure C (.inl i)} := by
-    rw [Set.setOf_eq_eq_singleton, Set.image_singleton]; simp [paramToIdx]
+    rw [Set.ofPred_eq_eq_singleton, Set.image_singleton]; simp [paramToIdx]
   rw [e] at h
   rintro a ha b hb ⟨y, hy, e⟩
   have := h.mem_or_mem (x := ⟨a, ha⟩) (y := ⟨b, hb⟩) (Ideal.mem_span_singleton'.2 ⟨⟨y, hy⟩, Subtype.ext (by
@@ -106,7 +106,7 @@ theorem eq_zero_of_sum_pMonomial_eq_zero_of_mem_closure (hk : ∀ c : k, algebra
     rw [e, Equiv.apply_symm_apply] at h2
     exact_mod_cast h2
   have := closure_minimal hsub hcl (by rw [closure_pi_set]; exact fun J _ => ha J)
-  rw [Set.mem_setOf_eq, h, norm_zero] at this
+  rw [Set.mem_ofPred_eq, h, norm_zero] at this
   have hc' : (0 : ℝ) < c := hc
   have : ‖a I‖ ^ p ≤ 0 := by nlinarith [pow_nonneg (norm_nonneg (a I)) p]
   exact norm_eq_zero.1 (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.1 (le_antisymm this (by positivity)))

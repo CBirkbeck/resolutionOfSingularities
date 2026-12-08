@@ -21,7 +21,7 @@ noncomputable def mapAlgHom (g : P ≃ₐ[k] P) : Desingularization.Nonarchimede
   { MvPowerSeries.map (g : P →+* P) with
     commutes' := fun c => by
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe, MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C]
+        MonoidHom.coe_ofClass, MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C]
       simp }
 
 lemma mapAlgHom_apply (g : P ≃ₐ[k] P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : mapAlgHom g f = map (g : P →+* P) f := rfl
@@ -76,7 +76,7 @@ lemma jacobian_C_add {m : ℕ} {P : Type u} [NormedField P] (c : Fin m → P) (F
   unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
   refine congrArg Matrix.det (Matrix.ext fun a b => ?_)
   ext I; show ((I b + 1 : ℕ) : P) * coeff _ (C (c a) + F a) = ((I b + 1 : ℕ) : P) * coeff _ (F a)
-  rw [map_add, coeff_C, if_neg (by simp), zero_add]
+  rw [map_add, coeff_C, ite_eq_right (by simp), zero_add]
 
 theorem isometriesTransitiveOnFibers_of_fiberPointHomogeneity [Desingularization.PerfectBaseField k] [hp : Fact p.Prime] [CharP k p] (hT : StatesDifferByTriangularAut k p) (hP : FibersPermutedByIsometries k p)
     {K P : Type u} [Field K] [Algebra k K] [NormedField P] [IsUltrametricDist P] [Algebra k P]

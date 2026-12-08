@@ -14,7 +14,7 @@ theorem isGaussPoint_of_isGaussTuple {k' : Type u} [Field k'] [Algebra k' Ω] {L
   refine ⟨fun i => ?_, fun F d => ?_⟩
   · have := hg.1 i
     simp only [NormedField.valuation_apply, Pi.one_apply] at this
-    rw [← coe_nnnorm, this, NNReal.coe_one]
+    rw [← coe_nnNorm, this, NNReal.coe_one]
   · let PL : K →+* L := RingHom.codRestrict Q L hL
     have := hg.2 (MvPolynomial.map PL F) d
     rw [MvPolynomial.eval₂_map, MvPolynomial.coeff_map] at this
@@ -122,15 +122,15 @@ theorem satisfiesGroupLawOfRepresents : SatisfiesGroupLawOfRepresents k := by
   let c : Fin N → overPrimeSubfield L := fun i => if ∃ j, e j = i ∧ p.ε j = true then ⟨P p.T, hPL _⟩ else 0
   have hce : ∀ j, (c (e j) : Ω) = if p.ε j then P p.T else 0 := fun j => by
     by_cases h : p.ε j = true
-    · simp only [c]; rw [if_pos ⟨j, rfl, h⟩, if_pos h]
+    · simp only [c]; rw [ite_eq_left ⟨j, rfl, h⟩, ite_eq_left h]
     · simp only [c]
-      rw [if_neg (by rintro ⟨j', h1, h2⟩; exact h (e.injective h1 ▸ h2)), if_neg h]; rfl
+      rw [ite_eq_right (by rintro ⟨j', h1, h2⟩; exact h (e.injective h1 ▸ h2)), ite_eq_right h]; rfl
   refine ⟨c, fun i => ?_, ?_⟩
   · simp only [c]; split_ifs
     · exact hT
     · simp
   rintro a' a'' hg' Q₁ Q₂ Q₃ ⟨j₁, i₁, k₁, l₁, m₁⟩ ⟨j₂, i₂, k₂, l₂, m₂⟩ ⟨j₃, i₃, k₃, l₃, m₃⟩
-  simp only [if_true] at m₁ m₂ m₃
+  simp only [ite_true] at m₁ m₂ m₃
   have gb : IsGaussPoint (P : K →+* Ω) (Sum.elim (fun i => a' (e i)) fun i => a'' (e i)) := by
     have := (isGaussPoint_of_isGaussTuple (P : K →+* Ω) hPL hg').comp_embedding ((e.sumMap e).trans finSumFinEquiv.toEmbedding)
     convert this using 1

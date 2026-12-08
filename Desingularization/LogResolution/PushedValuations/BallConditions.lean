@@ -80,11 +80,11 @@ theorem ballConditions_of_flowTranslateTransfer (hT : FlowTranslateTransfer k Ω
       have hs := AlmostInvariance.norm_embedding_sub_lt_one_of_mem_thirdChart Y ⟨f, h3⟩ (inclusion le_sup_left f) rfl
       have hn1 : ‖(f : Ω)‖ = 1 := by
         have : ‖(f : Ω)‖₊ = 1 := h1
-        rw [← coe_nnnorm, this, NNReal.coe_one]
+        rw [← coe_nnNorm, this, NNReal.coe_one]
       have hn : ‖Y.Q (inclusion le_sup_left f)‖ = ‖(f : Ω)‖ :=
         AlmostInvariance.norm_eq_of_norm_sub_lt (by rw [hn1]; exact hs)
       have : ‖Y.Q (inclusion le_sup_left f)‖₊ = 1 := by
-        rw [← NNReal.coe_inj, coe_nnnorm, hn, hn1, NNReal.coe_one]
+        rw [← NNReal.coe_inj, coe_nnNorm, hn, hn1, NNReal.coe_one]
       exact this
     obtain ⟨B, hBa, hBe⟩ := Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.GaussTupleMonomialization.exists_isAffineModel_movedGround_centerLocalization hKL (Y.Q.comp (inclusion le_sup_left)) Z.Qb
       (fun f => Z.Qb_Q (inclusion le_sup_left f) (inclusion hKL f) rfl) hSL hfix hS1 hBig.normValuation_algebraMap_eq_one

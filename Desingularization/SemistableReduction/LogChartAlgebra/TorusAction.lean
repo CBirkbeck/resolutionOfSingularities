@@ -39,19 +39,19 @@ noncomputable def scaleFun (χ : (Fin j → ℤ) → k) (x : K) : K :=
 
 lemma scaleFun_of_mem_homogeneous (χ : (Fin j → ℤ) → k) {l : Fin j → ℤ} {x : K} (hx : x ∈ G.pc l) :
     scaleFun G χ x = algebraMap k K (χ l) * x := by
-  rw [scaleFun, dif_pos (mem_range_gradedSum G hx), scaleOnRange_of_mem G χ hx, Algebra.smul_def]
+  rw [scaleFun, dite_eq_left (mem_range_gradedSum G hx), scaleOnRange_of_mem G χ hx, Algebra.smul_def]
 
 lemma scaleFun_add (χ : (Fin j → ℤ) → k) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l) :
     scaleFun G χ (x + y) = scaleFun G χ x + scaleFun G χ y := by
   rw [← range_gradedSum] at hx hy
   have hxy := add_mem hx hy
-  rw [scaleFun, scaleFun, scaleFun, dif_pos hx, dif_pos hy, dif_pos hxy, ← map_add]; rfl
+  rw [scaleFun, scaleFun, scaleFun, dite_eq_left hx, dite_eq_left hy, dite_eq_left hxy, ← map_add]; rfl
 
 lemma scaleFun_smul (χ : (Fin j → ℤ) → k) (c : k) {x : K} (hx : x ∈ ⨆ l, G.pc l) :
     scaleFun G χ (c • x) = c • scaleFun G χ x := by
   rw [← range_gradedSum] at hx
   have hcx := Submodule.smul_mem _ c hx
-  rw [scaleFun, scaleFun, dif_pos hx, dif_pos hcx, ← map_smul]; rfl
+  rw [scaleFun, scaleFun, dite_eq_left hx, dite_eq_left hcx, ← map_smul]; rfl
 
 lemma scaleFun_zero (χ : (Fin j → ℤ) → k) : scaleFun G χ 0 = 0 := by
   simpa using scaleFun_of_mem_homogeneous G χ (l := 0) (Submodule.zero_mem _)

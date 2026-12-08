@@ -43,7 +43,7 @@ theorem closedMoveIsPolydiscPoint_of_formalExpansionMap {k : Type u} [CommRing k
   have hsep : Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.IsSeparatedSpace F₀.X := F₀.var.2
   obtain ⟨j', τ', hj', hnear, hd⟩ := hB K K' p O V hac hCy F₀.π F₀.X hsep _ S.c P Q S.j S.τ _ false S.lift
     hr1.le (fun _ => hr1) hball
-  rw [if_neg Bool.false_ne_true] at hd
+  rw [ite_eq_right Bool.false_ne_true] at hd
   have hd1 : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V S.c.C S.j j' < 1 := hd.trans_lt hr1
   obtain ⟨ε, ψ, hε, hspan, hdiff⟩ :=
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.ballPointSurjective V S.c.n S.c.S hac S.c.C S.j j' S.τ τ' S.J S.lift.2.1 hj'.2.1 S.isFormalExpansionMap hnear hd1
@@ -57,7 +57,7 @@ theorem closedMoveIsPolydiscPoint_of_formalExpansionMap {k : Type u} [CommRing k
   have hγ : ∀ i, ∃ g : Oˣ, IsTiltAt Q (X'.v i) (S.vb i * (g : O)) := by
     intro i
     obtain ⟨vb', c, h1P, h1Q, hc1⟩ := htilt i
-    rw [if_neg Bool.false_ne_true] at hc1
+    rw [ite_eq_right Bool.false_ne_true] at hc1
     obtain ⟨u, hu, hu1⟩ := ClosedOpenMoves.exists_eq_mul_valuation_eq_one_of_valuation_eq V (ClosedOpenMoves.valuationEqOfIsTiltAt k K' p O V hCy P (X'.v i) _ _ (S.tilt i) h1P)
     have hv : V.v (u * c) = 1 := by rw [map_mul, hu1, hc1, one_mul]
     refine ⟨((UntiltLocalRing.isUnit_iff_v_eq_one V _).2 hv).unit, ?_⟩

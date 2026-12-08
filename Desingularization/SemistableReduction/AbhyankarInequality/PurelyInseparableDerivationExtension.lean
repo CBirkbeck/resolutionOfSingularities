@@ -74,7 +74,7 @@ lemma X_pow_sub_C_eq_minpoly (hz : z ∉ K) (hzp : z ^ p ∈ K) :
     (X ^ p - C (⟨z ^ p, hzp⟩ : K) : K[X]) = minpoly K z := by
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   apply minpoly.eq_of_irreducible_of_monic
-  · apply X_pow_sub_C_irreducible_of_prime hp.out
+  · apply irreducible_X_pow_sub_C_of_prime hp.out
     intro b hb
     apply hz
     have h1 : ((b : Ω) - z) ^ p = 0 := by

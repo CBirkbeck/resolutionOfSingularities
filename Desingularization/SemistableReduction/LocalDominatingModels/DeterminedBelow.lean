@@ -50,7 +50,7 @@ theorem spanIn_mul_spanIn (R : Subalgebra k K) (S T : Set K) :
   rw [← Submodule.span_mul_span, Submodule.mul_eq_span_mul_set]
   congr 2
   ext f
-  simp only [Set.mem_setOf_eq, Set.mem_mul]
+  simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
@@ -66,7 +66,7 @@ theorem spanIn_union_spanIn (R : Subalgebra k K) (S T : Set K) :
   rw [Submodule.span_union, Submodule.span_union, Submodule.span_eq, Submodule.span_eq]
 
 theorem setOf_exists_mul_eq_mul (S T : Set K) : {f | ∃ a ∈ S, ∃ b ∈ T, f = a * b} = S * T := by
-  ext f; simp only [Set.mem_setOf_eq, Set.mem_mul]
+  ext f; simp only [Set.mem_ofPred_eq, Set.mem_mul]
   constructor
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩
   · rintro ⟨a, ha, b, hb, rfl⟩; exact ⟨a, ha, b, hb, rfl⟩

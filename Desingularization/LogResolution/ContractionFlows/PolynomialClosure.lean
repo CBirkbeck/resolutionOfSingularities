@@ -69,7 +69,7 @@ lemma gaussNorm_le_gaussNorm_add_mul_of_monic {G Q' W : P[X]} (hQm : Q'.Monic) {
     rcases eq_or_lt_of_le (gaussNorm_nonneg G) with h0 | hpos
     · rw [← h0]; exact gaussNorm_nonneg _
     have hid : i < d := by
-      by_contra hc; push_neg at hc
+      by_contra hc; push Not at hc
       rw [coeff_eq_zero_of_natDegree_lt (hG.trans_le hc), norm_zero] at hi; linarith
     have hsmall : ‖(Q' * W).coeff i‖ ≤ θ * gaussNorm G := by
       rw [coeff_mul]

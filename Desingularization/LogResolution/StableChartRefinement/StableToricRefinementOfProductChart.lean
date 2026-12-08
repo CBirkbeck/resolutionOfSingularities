@@ -26,7 +26,7 @@ theorem isGenericAtIdentity : IsGenericAtIdentity (X := X) (Y := Y) := by
   have hu : ‖Y.u‖₊ = Y.ru := by simpa using hA.1 (Fin.castAdd (X.e + X.e) 0)
   have hs : ∀ i, ‖Y.s' i‖₊ = 1 := fun i => by simpa using hA.1 (Fin.natAdd 1 (Fin.castAdd X.e i))
   have hu0 : Y.u ≠ 0 := by
-    intro h; rw [h, nnnorm_zero] at hu; exact (ne_of_lt Y.ru_pos) hu
+    intro h; rw [h, nnNorm_zero] at hu; exact (ne_of_lt Y.ru_pos) hu
   have h2 : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K a) ![Y.u]).val (Fin.append Y.s' Y.c) 1 :=
     Desingularization.LogResolution.AdditiveWords.GaussTupleAppend.isGaussTuple_of_append hA
   have h3 : IsGaussTuple (normValuation Ω) (adjoinTuple (adjoinTuple K a) ![Y.u]).val Y.s' 1 := MonomialElements.isGaussTuple_of_append_left h2
@@ -64,7 +64,7 @@ theorem isGenericAtIdentity : IsGenericAtIdentity (X := X) (Y := Y) := by
   refine ⟨rfl, fun i => ?_, fun q d => ?_⟩
   · have : ((Y.s' / fun _ => Y.u : Fin X.e → Ω) i) * (ChartDynamics.identityPoint Z).2 0 = Y.s' i := by
       show Y.s' i / Y.u * Y.u = Y.s' i; field_simp
-    rw [this, ← coe_nnnorm, hs i]; simp
+    rw [this, ← coe_nnNorm, hs i]; simp
   · have hsx : (fun i => ((Y.s' / fun _ => Y.u : Fin X.e → Ω) i) * (ChartDynamics.identityPoint Z).2 0) = Y.s' := by
       funext i; show Y.s' i / Y.u * Y.u = Y.s' i; field_simp
     rw [hsx]

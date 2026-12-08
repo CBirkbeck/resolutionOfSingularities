@@ -104,7 +104,7 @@ theorem strictTransform_isPrincipalTransform : StrictTransformIsPrincipalTransfo
       have hnle : ¬ Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal H (f.base x') ≤ Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal C (f.base x') := by
         rw [hHx, top_le_iff]
         exact hCne
-      rw [if_neg (mt hcond.mp hnle), Ideal.top_mul,
+      rw [ite_eq_right (mt hcond.mp hnle), Ideal.top_mul,
         StalkIdealRestriction.stalkIdeal_eq_top_of_restrictIdeal_eq_top _ B.domain x' hx'B (B.restrictIdeal_comap_top H hDtop),
         StalkIdealRestriction.stalkIdeal_eq_top_of_restrictIdeal_eq_top _ B.domain x' hx'B (B.restrictIdeal_strictTransform_of_eq_top C H hDtop)]
     | some t =>
@@ -116,7 +116,7 @@ theorem strictTransform_isPrincipalTransform : StrictTransformIsPrincipalTransfo
           refine StalkIdealRestriction.stalkIdeal_le_of_restrictIdeal_le H C U _ hxU ?_
           rw [hDU, hZU]
           exact c.coordIdeal_mono (Finset.singleton_subset_iff.mpr htS)
-        rw [if_pos (hcond.mpr hle)]
+        rw [ite_eq_left (hcond.mpr hle)]
         refine StalkIdealRestriction.stalkIdeal_eq_mul_of_restrictIdeal_eq_mul _ _ _ B.domain x' hx'B ?_
         by_cases hts : t = s
         · rw [hts] at hDU
@@ -138,7 +138,7 @@ theorem strictTransform_isPrincipalTransform : StrictTransformIsPrincipalTransfo
             (c.restrict hWU) C H S t htS hZW hDW (f.base x') hxW hx ?_
           intro w hw
           exact hsubV ⟨hw.1, SetLike.coe_subset_coe.mpr hWV hw.2⟩
-        rw [if_neg (mt hcond.mp hnle), Ideal.top_mul]
+        rw [ite_eq_right (mt hcond.mp hnle), Ideal.top_mul]
         refine StalkIdealRestriction.stalkIdeal_eq_of_restrictIdeal_eq _ _ B.domain x' hx'B ?_
         rw [B.restrictIdeal_comap_coordIdeal_of_not_mem H t htS hDU,
           B.restrictIdeal_strictTransform_coordIdeal_of_notMem C H hs hZU t htS hDU]
@@ -148,7 +148,7 @@ theorem strictTransform_isPrincipalTransform : StrictTransformIsPrincipalTransfo
     have hle : Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal H (f.base x') ≤ Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal C (f.base x') := by
       rw [hCx]
       exact le_top
-    rw [if_pos (hcond.mpr hle), Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal_comap f C, hCx, Ideal.map_top, Ideal.top_mul]
+    rw [ite_eq_left (hcond.mpr hle), Desingularization.LogResolution.CharZeroEmbeddedResolution.stalkIdeal_comap f C, hCx, Ideal.map_top, Ideal.top_mul]
     refine (StalkIdealRestriction.stalkIdeal_eq_of_restrictIdeal_eq _ _ (f ⁻¹ᵁ C.support.compl) x' hx ?_).symm
     exact Desingularization.LogResolution.CharZeroEmbeddedResolution.restrictIdeal_strictTransform_eq_comap_of_le_compl f C H _ le_rfl
 

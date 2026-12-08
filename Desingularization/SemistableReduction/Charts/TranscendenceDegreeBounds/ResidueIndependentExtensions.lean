@@ -42,7 +42,7 @@ theorem exists_residueIndependent_extension (hw : ∀ c : k, c ≠ 0 → w (alge
   have memB : ∀ x : Ω, w x ≤ 1 → x ∈ B := fun x h => h
   
   let res : Ω → κ := fun x => if h : w x ≤ 1 then ρ ⟨x, memB x h⟩ else 0
-  have res_eq : ∀ (x : Ω) (h : w x ≤ 1), res x = ρ ⟨x, memB x h⟩ := fun x h => dif_pos h
+  have res_eq : ∀ (x : Ω) (h : w x ≤ 1), res x = ρ ⟨x, memB x h⟩ := fun x h => dite_eq_left h
   have res_of_mem : ∀ y : B, res (y : Ω) = ρ y := fun y => res_eq _ y.2
   have res_mul : ∀ x y : Ω, w x ≤ 1 → w y ≤ 1 → res (x * y) = res x * res y := by
     intro x y hx hy

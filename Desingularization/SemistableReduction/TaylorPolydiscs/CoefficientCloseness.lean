@@ -227,7 +227,7 @@ lemma jacobian_artinSchreierSubst [Fact p.Prime] [CharP P p] (a : Fin j) (π : P
     rw [Matrix.of_apply, pderiv_artinSchreierSubst, Matrix.diagonal_apply]
     by_cases h : m = b
     · subst h; simp
-    · rw [if_neg (Ne.symm h), if_neg h]
+    · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
   rw [hM, Matrix.det_diagonal]
   simp [Finset.prod_ite_eq']
 

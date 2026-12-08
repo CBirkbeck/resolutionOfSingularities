@@ -63,7 +63,7 @@ theorem exists_separating_of_isFiberPointData (hB : ∃ c : B, c ≠ 0 ∧ ‖c�
     rw [hεdef, hj1]
     by_cases h : P.eval₂ Lsub.subtype (ρ j) = 0
     · simp [f, h]
-    · simp only [f, h, if_false]; exact norm_pos_iff.2 h
+    · simp only [f, h, ite_false]; exact norm_pos_iff.2 h
   have hεle : ∀ j, P.eval₂ Lsub.subtype (ρ j) ≠ 0 → ε ≤ ‖P.eval₂ Lsub.subtype (ρ j)‖ := by
     intro j hj
     have := inf'_le f (mem_univ j)

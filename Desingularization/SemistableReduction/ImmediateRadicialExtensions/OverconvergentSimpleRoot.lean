@@ -105,7 +105,7 @@ theorem isOverconvergent_of_simple_root [Fintype σ] (ψ : K →+* MvPowerSeries
   by_cases hn : N < n.degree
   · exact le_max_of_le_right (key n hn)
   · have := weightedCoeffsBounded_of_radius_le h3 hΛ'3 n
-    rw [hxdef, coeff_truncate, if_pos (by omega)] at this
+    rw [hxdef, coeff_truncate, ite_eq_left (by omega)] at this
     exact le_max_of_le_left this
 
 end Desingularization.SemistableReduction.AlgClosedValuedFields.OverconvergentSeries

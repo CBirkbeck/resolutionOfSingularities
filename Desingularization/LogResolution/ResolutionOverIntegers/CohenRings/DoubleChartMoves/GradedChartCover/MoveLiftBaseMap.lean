@@ -66,7 +66,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       hw.mul (Desingularization.LogResolution.ExistenceOfResolution.MixedChartAtlas.ExistsMoveLift.isUnit_one_add_teichmuller_mul V _ hlt _), ?_⟩
     rw [hmt i, hW]
     unfold StrictLogChart.logFactor
-    rw [if_pos hi, he]
+    rw [ite_eq_left hi, he]
     ring
   have hD := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.liftEquationIsDistinguished V nB SB CB (J.comp G.ψ) τB hlift
   have hprops := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.MoveMonomialValuation.isLift_and_chartDistance_of_isMoveLift V CB N hN hB hmv hD

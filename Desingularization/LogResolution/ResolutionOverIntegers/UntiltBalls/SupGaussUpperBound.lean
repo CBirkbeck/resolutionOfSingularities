@@ -111,14 +111,14 @@ theorem untiltNorm_le_of_rescale_eq_teichmuller_mul_add (V : PerfectCompleteValu
         (ψ (f - (MvPowerSeries.trunc' (WittVector p O) (boxIndex n (2 * D)) f :
           MvPowerSeries (Fin n) (WittVector p O)))) ≤ L ^ m := by
       refine (untiltNorm_apply_le_pow_of_coeff_eq_zero_on_box V hN hE hU _ hξ ε ψ hψ ρ₁ hεσ (2 * D) _
-        (fun I hI => by rw [coeff_sub_trunc, if_pos hI])).trans ?_
+        (fun I hI => by rw [coeff_sub_trunc, ite_eq_left hI])).trans ?_
       exact (pow_le_pow_of_le_one zero_le hρ₁1 (by omega)).trans
         (pow_le_pow_left₀ zero_le (le_max_left _ _) m)
     have htΦ : untiltNorm V (ψ (distinguishedPowerSeries π₀ h))
         (ψ (distinguishedPowerSeries π₀ h - (MvPowerSeries.trunc' (WittVector p O) (boxIndex n D) (distinguishedPowerSeries π₀ h) :
           MvPowerSeries (Fin n) (WittVector p O)))) ≤ L ^ m := by
       refine (untiltNorm_apply_le_pow_of_coeff_eq_zero_on_box V hN hE hU _ hξ ε ψ hψ ρ₁ hεσ D _
-        (fun I hI => by rw [coeff_sub_trunc, if_pos hI])).trans ?_
+        (fun I hI => by rw [coeff_sub_trunc, ite_eq_left hI])).trans ?_
       exact (pow_le_pow_of_le_one zero_le hρ₁1 (by omega)).trans
         (pow_le_pow_left₀ zero_le (le_max_left _ _) m)
     have hΔv : untiltNorm V (ψ (distinguishedPowerSeries π₀ h))

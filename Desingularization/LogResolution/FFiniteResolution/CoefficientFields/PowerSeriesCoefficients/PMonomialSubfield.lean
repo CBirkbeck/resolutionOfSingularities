@@ -531,9 +531,9 @@ theorem existsDerivationBound_of_purelyInseparableShiftBound (hstep : PurelyInse
     rw [htop]; trivial
   refine ⟨KaehlerDifferentialPBasis.dualDerivation hzB (Fin.last n), ?_, fun i => ?_⟩
   · have : a = z (Fin.last n) + y ^ p := by rw [hzy]; ring
-    rw [this, map_add, KaehlerDifferentialPBasis.dualDerivation_apply_basis, if_pos rfl, PMonomialSubfield.derivation_pow_char_eq_zero, add_zero]
+    rw [this, map_add, KaehlerDifferentialPBasis.dualDerivation_apply_basis, ite_eq_left rfl, PMonomialSubfield.derivation_pow_char_eq_zero, add_zero]
   · rw [← hcn]
-    exact hzD _ (by rw [KaehlerDifferentialPBasis.dualDerivation_apply_basis, if_pos rfl]) (fun j hj => by rw [KaehlerDifferentialPBasis.dualDerivation_apply_basis, if_neg hj]) i
+    exact hzD _ (by rw [KaehlerDifferentialPBasis.dualDerivation_apply_basis, ite_eq_left rfl]) (fun j hj => by rw [KaehlerDifferentialPBasis.dualDerivation_apply_basis, ite_eq_right hj]) i
 
 end
 

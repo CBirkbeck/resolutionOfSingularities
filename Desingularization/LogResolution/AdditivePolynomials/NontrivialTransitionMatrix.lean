@@ -65,7 +65,7 @@ lemma transitionMatrix_ne_one : Θ ≠ 1 := by
     rw [map_pow, SubmonoidClass.coe_pow, ← sub_pow_char_pow, norm_pow]
     exact pow_lt_one₀ (norm_nonneg _) hG₀ hq0.ne'
   have h2 := coeffwiseCoeff_mem_of_mem_map U.I (p ^ N) (hCb _ hmem)
-  rw [map_sub, coeffwiseCoeff_map_C, if_neg hq0.ne', sub_zero, ← map_residue_coeffwiseCoeff_linearSubst, map_residue_mem_residueIdeal_iff] at h2
+  rw [map_sub, coeffwiseCoeff_map_C, ite_eq_right hq0.ne', sub_zero, ← map_residue_coeffwiseCoeff_linearSubst, map_residue_mem_residueIdeal_iff] at h2
   have h3 := norm_coeff_flow_evalFrame_sub_lt_one B (G₀ ^ p ^ N) (p ^ N)
   have h4 : PowerSeries.coeff (p ^ N) (B.ψ (evalFrame U (G₀ ^ p ^ N))) =
       (PowerSeries.coeff 1 (B.ψ (evalFrame U G₀))) ^ p ^ N := by

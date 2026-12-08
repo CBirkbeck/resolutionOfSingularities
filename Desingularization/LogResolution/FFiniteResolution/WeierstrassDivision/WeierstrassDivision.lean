@@ -295,18 +295,18 @@ lemma mem_span_X_of_constantCoeff_eq_zero {σ R : Type*} [CommRing R] [Fintype �
     have hX : ∀ i, (X i : MvPowerSeries σ R) = monomial (Finsupp.single i 1) 1 := fun i => rfl
     simp_rw [hX, coeff_monomial_mul, one_mul]
     by_cases hp : p.support.Nonempty
-    · have hpick : pick p = some hp.choose := by simp only [pick, dif_pos hp]
+    · have hpick : pick p = some hp.choose := by simp only [pick, dite_eq_left hp]
       have hj : hp.choose ∈ p.support := hp.choose_spec
       rw [Finset.sum_eq_single hp.choose]
       · have hle : Finsupp.single hp.choose 1 ≤ p := by
           rw [Finsupp.single_le_iff]; exact Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hj)
-        rw [if_pos hle, coeff_apply, coeff_apply]
-        simp only [z, tsub_add_cancel_of_le hle, hpick, if_true, coeff_apply]
+        rw [ite_eq_left hle, coeff_apply, coeff_apply]
+        simp only [z, tsub_add_cancel_of_le hle, hpick, ite_true, coeff_apply]
       · intro i _ hi
         split_ifs with hle
         · rw [coeff_apply]
           simp only [z, tsub_add_cancel_of_le hle, hpick]
-          rw [if_neg (by simpa using Ne.symm hi)]
+          rw [ite_eq_right (by simpa using Ne.symm hi)]
         · rfl
       · simp
     · have hp0 : p = 0 := by simpa [Finset.not_nonempty_iff_eq_empty] using hp
@@ -314,7 +314,7 @@ lemma mem_span_X_of_constantCoeff_eq_zero {σ R : Type*} [CommRing R] [Fintype �
       rw [Finset.sum_eq_zero]
       · exact h
       · intro i _
-        rw [if_neg]
+        rw [ite_eq_right]
         simp [Finsupp.single_le_iff]
   rw [hx]
   exact Ideal.sum_mem _ (fun i _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩))
@@ -488,14 +488,14 @@ lemma totalDegreeExceptLast_add {a : ℕ} (m m' : Fin (a + 1) →₀ ℕ) : tota
 
 lemma totalDegreeExceptLast_single_last {a : ℕ} (l : ℕ) : totalDegreeExceptLast (Finsupp.single (Fin.last a) l) = 0 :=
   Finset.sum_eq_zero (fun i _ => by
-    rw [Finsupp.single_apply, if_neg (Fin.castSucc_lt_last i).ne'])
+    rw [Finsupp.single_apply, ite_eq_right (Fin.castSucc_lt_last i).ne'])
 
 lemma eq_single_last_of_totalDegreeExceptLast_eq_zero {a : ℕ} (v : Fin (a + 1) →₀ ℕ) (h : totalDegreeExceptLast v = 0) :
     v = Finsupp.single (Fin.last a) (v (Fin.last a)) := by
   ext t
   refine Fin.lastCases ?_ (fun i => ?_) t
   · simp
-  · rw [Finsupp.single_apply, if_neg (Fin.castSucc_lt_last i).ne']
+  · rw [Finsupp.single_apply, ite_eq_right (Fin.castSucc_lt_last i).ne']
     exact Finset.sum_eq_zero_iff.mp h i (Finset.mem_univ _)
 
 lemma norm_coeff_le_of_norm_coeff_mul_add_le (hF : IsCoefficientField F₁) {a D : ℕ} (Q r : MvPowerSeries (Fin (a + 1)) Ω)

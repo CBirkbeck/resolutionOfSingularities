@@ -32,7 +32,7 @@ theorem parameter_mem_fieldRange_embedding (Y : PushedEmbedding X) : Y.u ∈ Y.Q
 
 theorem parameter_ne_zero (Y : PushedEmbedding X) : Y.u ≠ 0 := fun h => by
   have := (ProductChartPushforward.nnnorm_pushedEmbedding_variables Y).1
-  rw [h, nnnorm_zero] at this
+  rw [h, nnNorm_zero] at this
   exact Y.ru_pos.ne this
 
 end Desingularization.SemistableReduction.FormalFlows.DerivationExtensionClosure

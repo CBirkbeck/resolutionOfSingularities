@@ -18,7 +18,7 @@ def shear {n : ℕ} (i j : Fin n) (γ : κ) (e : ℕ) : (Fin n → κ) →+ (Fin
     ext k; split_ifs <;> simp [zero_pow this]
   map_add' x y := by
     ext k; by_cases h : k = j
-    · simp only [h, if_true, Pi.add_apply, add_pow_char_pow]; ring
+    · simp only [h, ite_true, Pi.add_apply, add_pow_char_pow]; ring
     · simp [h]
 
 noncomputable def shearInvPolynomials {n : ℕ} (i j : Fin n) (γ : κ) (e : ℕ) :
@@ -53,7 +53,7 @@ lemma evalTuple_shearInvPolynomials_add {n : ℕ} (i j : Fin n) (γ : κ) (e : �
     evalTuple (shearInvPolynomials p i j γ e) (y + z) = evalTuple (shearInvPolynomials p i j γ e) y + evalTuple (shearInvPolynomials p i j γ e) z := by
   simp only [evalTuple_shearInvPolynomials]; ext k
   by_cases h : k = j
-  · simp only [h, if_true, Pi.add_apply, add_pow_char_pow]; ring
+  · simp only [h, ite_true, Pi.add_apply, add_pow_char_pow]; ring
   · simp [h]
 
 end

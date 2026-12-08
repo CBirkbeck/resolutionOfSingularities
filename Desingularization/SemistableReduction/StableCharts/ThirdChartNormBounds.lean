@@ -113,7 +113,7 @@ theorem embedding_apply_mem_of_mem_thirdChart (hT : HenselianFunctionsAreRestric
       have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
       exact absurd (lt_of_lt_of_le h2 (this.trans h1)) (lt_irrefl _)
     have : ‖σ i‖₊ ≤ 1 := by
-      simp only [σ, nnnorm_mul, nnnorm_div, hu, hs' i, one_div]
+      simp only [σ, nnNorm_mul, nnNorm_div, hu, hs' i, one_div]
       rw [← div_eq_mul_inv]
       exact (div_le_one (Y.ru_pos)).2 hν.le
     exact_mod_cast this

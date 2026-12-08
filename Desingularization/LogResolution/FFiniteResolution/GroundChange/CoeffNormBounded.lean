@@ -148,7 +148,7 @@ lemma exists_bound_of_weightedCoeffTendstoZero {w : σ → ℝ} (hw : ∀ i, 0 �
   · have := Finset.single_le_sum (fun J _ => hnn J) hI
     linarith
   · rw [Set.Finite.mem_toFinset] at hI
-    simp only [Set.mem_setOf_eq, not_le] at hI
+    simp only [Set.mem_ofPred_eq, not_le] at hI
     linarith
 
 lemma finite_setOf_le_mul_weighted_norm_coeff {w : σ → ℝ} (hw : ∀ i, 0 ≤ w i) {A B : MvPowerSeries σ H} (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B)
@@ -158,7 +158,7 @@ lemma finite_setOf_le_mul_weighted_norm_coeff {w : σ → ℝ} (hw : ∀ i, 0 �
   obtain ⟨MB, hMB, hMB'⟩ := exists_bound_of_weightedCoeffTendstoZero hw hB
   refine ((hA (δ / MB) (div_pos hδ hMB)).prod (hB (δ / MA) (div_pos hδ hMA))).subset ?_
   rintro ⟨x, y⟩ h
-  simp only [Set.mem_setOf_eq, Set.mem_prod] at h ⊢
+  simp only [Set.mem_ofPred_eq, Set.mem_prod] at h ⊢
   have ha := mul_nonneg (norm_nonneg (coeff x A)) (monomialWeight_nonneg hw x)
   have hb := mul_nonneg (norm_nonneg (coeff y B)) (monomialWeight_nonneg hw y)
   constructor
@@ -171,14 +171,14 @@ lemma weightedCoeffTendstoZero_mul {w : σ → ℝ} (hw : ∀ i, 0 ≤ w i) {A B
   intro δ hδ
   refine ((finite_setOf_le_mul_weighted_norm_coeff hw hA hB δ hδ).image (fun q => q.1 + q.2)).subset ?_
   intro I hI
-  simp only [Set.mem_setOf_eq] at hI
+  simp only [Set.mem_ofPred_eq] at hI
   rw [coeff_mul] at hI
   obtain ⟨q, hq, hle⟩ := IsUltrametricDist.exists_norm_finsetSum_le (Finset.HasAntidiagonal.antidiagonal I)
     (fun q => coeff q.1 A * coeff q.2 B)
   have hq' : q ∈ Finset.HasAntidiagonal.antidiagonal I := hq ⟨(0, I), by simp⟩
   have hqI : q.1 + q.2 = I := Finset.HasAntidiagonal.mem_antidiagonal.mp hq'
   refine ⟨q, ?_, hqI⟩
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   calc δ ≤ _ := hI
     _ ≤ ‖coeff q.1 A * coeff q.2 B‖ * monomialWeight w I := mul_le_mul_of_nonneg_right hle (monomialWeight_nonneg hw I)
     _ = _ := by rw [← hqI, monomialWeight_add, norm_mul]; ring
@@ -188,7 +188,7 @@ lemma weightedCoeffTendstoZero_add {w : σ → ℝ} (hw : ∀ i, 0 ≤ w i) {A B
   intro δ hδ
   refine ((hA δ hδ).union (hB δ hδ)).subset ?_
   intro I hI
-  simp only [Set.mem_setOf_eq, Set.mem_union] at hI ⊢
+  simp only [Set.mem_ofPred_eq, Set.mem_union] at hI ⊢
   rw [map_add] at hI
   have h1 := mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max (coeff I A) (coeff I B))
     (monomialWeight_nonneg hw I)
@@ -209,7 +209,7 @@ lemma weightedCoeffTendstoZero_C {w : σ → ℝ} (c : H) : WeightedCoeffTendsto
   intro I hI
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  rw [Set.mem_setOf_eq, coeff_C, if_neg h, norm_zero, zero_mul] at hI
+  rw [Set.mem_ofPred_eq, coeff_C, ite_eq_right h, norm_zero, zero_mul] at hI
   linarith
 
 lemma weightedCoeffTendstoZero_X {w : σ → ℝ} (i : σ) : WeightedCoeffTendstoZero w (X i : MvPowerSeries σ H) := by
@@ -218,7 +218,7 @@ lemma weightedCoeffTendstoZero_X {w : σ → ℝ} (i : σ) : WeightedCoeffTendst
   intro I hI
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  rw [Set.mem_setOf_eq, coeff_X, if_neg h, norm_zero, zero_mul] at hI
+  rw [Set.mem_ofPred_eq, coeff_X, ite_eq_right h, norm_zero, zero_mul] at hI
   linarith
 
 def weightedNullSubring {w : σ → ℝ} (hw : ∀ i, 0 ≤ w i) : Subring (MvPowerSeries σ H) where
@@ -244,7 +244,7 @@ lemma summable_of_finite_setOf_le_norm {ι : Type*} {f : ι → H} (h : ∀ δ :
   rw [Filter.eventually_cofinite]
   refine (h δ hδ).subset ?_
   intro i hi
-  simp only [Set.mem_setOf_eq, dist_zero_right, not_lt] at hi ⊢
+  simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt] at hi ⊢
   exact hi
 
 lemma coeff_evalSubst (G : MvPowerSeries σ H) (z : σ → MvPowerSeries τ H) (J : τ →₀ ℕ) :
@@ -286,14 +286,14 @@ lemma evalSubst_add (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSer
 lemma evalSubst_C (c : H) : evalSubst (C c : MvPowerSeries σ H) z = C c := by
   ext J
   rw [coeff_evalSubst, tsum_eq_single 0]
-  · rw [monomialPow_zero, coeff_C, if_pos rfl, coeff_C, coeff_one]; split_ifs <;> simp
-  · intro I hI; rw [coeff_C, if_neg hI, zero_mul]
+  · rw [monomialPow_zero, coeff_C, ite_eq_left rfl, coeff_C, coeff_one]; split_ifs <;> simp
+  · intro I hI; rw [coeff_C, ite_eq_right hI, zero_mul]
 
 lemma evalSubst_X (i : σ) : evalSubst (X i : MvPowerSeries σ H) z = z i := by
   ext J
   rw [coeff_evalSubst, tsum_eq_single (Finsupp.single i 1)]
-  · rw [coeff_X, if_pos rfl, one_mul, monomialPow_single]
-  · intro I hI; rw [coeff_X, if_neg hI, zero_mul]
+  · rw [coeff_X, ite_eq_left rfl, one_mul, monomialPow_single]
+  · intro I hI; rw [coeff_X, ite_eq_right hI, zero_mul]
 
 lemma evalSubst_mul (hw : ∀ i, 0 ≤ w i) (hz : ∀ i, CoeffNormBounded (z i) (w i)) {A B : MvPowerSeries σ H}
     (hA : WeightedCoeffTendstoZero w A) (hB : WeightedCoeffTendstoZero w B) : evalSubst (A * B) z = evalSubst A z * evalSubst B z := by
@@ -355,7 +355,7 @@ lemma isRestricted_evalSubst [Finite τ] (hz : ∀ i, CoeffNormBounded (z i) (w 
   obtain ⟨D, hD⟩ := (hfin.image Finsupp.degree).bddAbove
   refine (Finsupp.finite_of_degree_le D).subset ?_
   intro J hJ
-  simp only [Set.mem_setOf_eq] at hJ ⊢
+  simp only [Set.mem_ofPred_eq] at hJ ⊢
   by_contra hlt
   rw [not_le] at hlt
   have hle : ‖coeff J (evalSubst A z)‖ ≤ δ / 2 := by
@@ -434,7 +434,7 @@ lemma matrix_map_inv {H : Type u} [NormedField H] (T : E →+* H) : (F.M.map T)�
 lemma inv_matrix_zeroIndex_apply (l : Fin F.m) : F.M⁻¹ (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   have h := congrFun (congrFun (Matrix.mul_nonsing_inv F.M (isUnit_det_matrix F)) (zeroIndex F)) l
   rw [Matrix.mul_apply, Matrix.one_apply] at h
-  simp only [matrix_zeroIndex_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h
+  simp only [matrix_zeroIndex_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h
   rw [h]; simp only [eq_comm]
 
 variable {H : Type u} [NormedField H] [IsUltrametricDist H]
@@ -443,7 +443,7 @@ lemma mul_inv_map_matrix_zeroIndex_apply (T₁ T₂ : E →+* H) (l : Fin F.m) :
     ((F.M.map T₁) * (F.M.map T₂)⁻¹) (zeroIndex F) l = if l = zeroIndex F then 1 else 0 := by
   rw [matrix_map_inv, Matrix.mul_apply]
   simp only [Matrix.map_apply, matrix_zeroIndex_apply, inv_matrix_zeroIndex_apply, apply_ite T₁, apply_ite T₂, map_one, map_zero, ite_mul,
-    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 lemma frameCoord_zeroIndex : (frameCoord (zeroIndex F) : MvPowerSeries (Fin F.m) H) = 1 := by simp [frameCoord, zeroIndex]
 
@@ -484,8 +484,8 @@ noncomputable def frameChangeY (T₁ T₂ : E →+* H) : Fin F.M1 → MvPowerSer
 lemma frameChangeX_zeroIndex (T₁ T₂ : E →+* H) : frameChangeX F T₁ T₂ (zeroIndex F) = 1 := by
   unfold frameChangeX
   rw [Finset.sum_eq_single (zeroIndex F)]
-  · rw [mul_inv_map_matrix_zeroIndex_apply, if_pos rfl, map_one, one_mul, frameCoord_zeroIndex]
-  · intro l _ hl; rw [mul_inv_map_matrix_zeroIndex_apply, if_neg hl, map_zero, zero_mul]
+  · rw [mul_inv_map_matrix_zeroIndex_apply, ite_eq_left rfl, map_one, one_mul, frameCoord_zeroIndex]
+  · intro l _ hl; rw [mul_inv_map_matrix_zeroIndex_apply, ite_eq_right hl, map_zero, zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
 
 lemma frameChangeY_eq (T₁ T₂ : E →+* H) (r : Fin F.M1) : frameChangeY F T₁ T₂ r =
@@ -539,14 +539,14 @@ lemma weightedCoeffTendstoZero_of_isWeightedRestricted {a b : ℝ} {f : MvPowerS
     WeightedCoeffTendstoZero (Sum.elim (fun _ : Fin F.m => a) (fun _ : Fin F.M1 => b)) f := by
   intro δ hδ
   refine (h δ hδ).subset fun I hI => ?_
-  rw [Set.mem_setOf_eq, monomialWeight_sumElim, ← mul_assoc] at hI
+  rw [Set.mem_ofPred_eq, monomialWeight_sumElim, ← mul_assoc] at hI
   exact hI
 
 lemma weightedCoeffTendstoZero_map {w : Fin F.m ⊕ Fin F.M1 → ℝ} (T : E →+* H) (hT : ∀ y, ‖T y‖ = ‖y‖)
     {f : MvPowerSeries (Fin F.m ⊕ Fin F.M1) E} (h : WeightedCoeffTendstoZero w f) : WeightedCoeffTendstoZero w (MvPowerSeries.map T f) := by
   intro δ hδ
   refine (h δ hδ).subset fun I hI => ?_
-  rw [Set.mem_setOf_eq, coeff_map, hT] at hI
+  rw [Set.mem_ofPred_eq, coeff_map, hT] at hI
   exact hI
 
 end
@@ -695,7 +695,7 @@ theorem residueNormSubstEqZeroXZeroEqOne (p : ℕ) : ResidueNormSubstEqZeroXZero
   have hY' : ∀ r l', ‖∑ l, (T₂ (F.a r l) - T₁ (F.a r l)) * (F.M.map T₂)⁻¹ l l'‖ ≤ ε := hY
   have hR1 : 1 ≤ R' := by
     have h := hN' (zeroIndex F) (zeroIndex F)
-    rwa [mul_inv_map_matrix_zeroIndex_apply, if_pos rfl, norm_one] at h
+    rwa [mul_inv_map_matrix_zeroIndex_apply, ite_eq_left rfl, norm_one] at h
   have hε0 : ∀ _ : Fin F.M1, 0 ≤ ε := fun r => (norm_nonneg _).trans (hY' r (zeroIndex F))
   let w : Fin F.m ⊕ Fin F.M1 → ℝ := Sum.elim (fun _ => R') (fun _ => ε)
   have hw : ∀ i, 0 ≤ w i := by

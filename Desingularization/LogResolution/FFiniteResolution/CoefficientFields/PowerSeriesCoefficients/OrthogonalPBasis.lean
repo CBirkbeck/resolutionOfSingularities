@@ -104,7 +104,7 @@ theorem existsOrthogonalPBasis_of_polyTermBoundByInfDist (hC : PolyTermBoundByIn
   obtain ⟨d, Cd, hd1, hdC⟩ := Desingularization.LogResolution.ThickLocalUniformization.existsBoundedDualDerivationsOfThick p H v n a ((isPBasis_iff_isPBasis p a).2 ha) hthick
   let F : Subfield H := frobeniusFieldRange p H
   let σ' : ℕ → H := fun j => if h : j < n then a ⟨j, h⟩ else 0
-  have hσ' : ∀ j (h : j < n), σ' j = a ⟨j, h⟩ := fun j h => dif_pos h
+  have hσ' : ∀ j (h : j < n), σ' j = a ⟨j, h⟩ := fun j h => dite_eq_left h
   let EK : ℕ → IntermediateField (frobeniusFieldRange p H) H := fun i => adjoin (frobeniusFieldRange p H) (σ' '' Set.Iio i)
   have hσmem : ∀ i j, j < i → σ' j ∈ EK i := fun i j hj =>
     subset_adjoin (frobeniusFieldRange p H) _ ⟨j, hj, rfl⟩
@@ -117,13 +117,13 @@ theorem existsOrthogonalPBasis_of_polyTermBoundByInfDist (hC : PolyTermBoundByIn
       rintro x ⟨j, hj, rfl⟩
       have hjn : j < n := lt_trans hj hi
       show d ⟨i, hi⟩ (σ' j) = 0
-      rw [hσ' j hjn, hd1, if_neg]
+      rw [hσ' j hjn, hd1, ite_eq_right]
       intro h; rw [Fin.mk.injEq] at h; exact (ne_of_lt (Set.mem_Iio.mp hj)) h.symm
     exact hle hx
   have hpos : ∀ i (hi : i < n), 0 < distToIntermediateField v (EK i) (σ' i) := by
     intro i hi
     refine distToIntermediateField_pos_of_derivation v (EK i) (σ' i) _ Cd (hdC ⟨i, hi⟩) (hker i hi) ?_
-    rw [hσ' i hi, hd1, if_pos rfl]
+    rw [hσ' i hi, hd1, ite_eq_left rfl]
   obtain ⟨c', hc'1, hc'c⟩ := exists_one_lt_pow_le (n * (p - 1)) c hc
   have hchoose : ∀ i, ∃ h ∈ EK i, i < n → v (σ' i - h) < c' * distToIntermediateField v (EK i) (σ' i) := by
     intro i
@@ -256,7 +256,7 @@ theorem polyTermBoundByInfDist_of_existsCompleteAlgClosedIsometricExtension (hA 
   have hcoefj : P.coeff j = ι (b j) := by
     rw [hcoef, Finset.sum_eq_single j]
     · simp
-    · intro l _ hl; rw [if_neg]; intro h; exact hl (Fin.ext h.symm)
+    · intro l _ hl; rw [ite_eq_right]; intro h; exact hl (Fin.ext h.symm)
     · intro h; exact absurd (Finset.mem_univ j) h
   have hcoefE : ∀ m, P.coeff m ∈ E' := by
     intro m; rw [hcoef]

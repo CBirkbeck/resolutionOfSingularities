@@ -18,7 +18,7 @@ include H
 
 theorem IsApproxLift.scalarOfNorm_mem_and_norm_eq (y : P) : scalarOfNorm P₀ y ∈ P₀ ∧ ‖scalarOfNorm P₀ y‖ = ‖y‖ := by
   have h : ∃ c ∈ P₀, ‖c‖ = ‖y‖ := H.scal.2 ‖y‖ (norm_nonneg y)
-  unfold scalarOfNorm; rw [dif_pos h]; exact h.choose_spec
+  unfold scalarOfNorm; rw [dite_eq_left h]; exact h.choose_spec
 
 theorem IsApproxLift.exists_scalar_norm_le (y : P) : ∃ c ∈ P₀, c ≠ 0 ∧ ‖y‖ ≤ ‖c‖ := by
   obtain ⟨c, hc, hn⟩ := H.scal.2 (max ‖y‖ 1) (le_max_of_le_right zero_le_one)

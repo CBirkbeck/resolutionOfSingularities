@@ -487,9 +487,9 @@ theorem orderAlong_transform_on_exceptional_general (hGeom : MonomialGeomInputs.
         simp [hi]
     have hεval : ε = (if i ∈ chosenIndices T.ideal T.mult T.boundary then 1 else 0) := by
       by_cases hi : i ∈ chosenIndices T.ideal T.mult T.boundary
-      · rw [if_pos hi]
+      · rw [ite_eq_left hi]
         exact hεiff.2 ⟨⊤, trivial, fun y hy => hZD i hi hy.1⟩
-      · rw [if_neg hi]
+      · rw [ite_eq_right hi]
         rcases hε01 with h0 | h1
         · exact h0
         · exfalso

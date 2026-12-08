@@ -85,7 +85,7 @@ theorem isGaussTuple_swap {L : IntermediateField k F} {n m : ℕ} {x : Fin n →
       ‖D‖ * ‖eval₂ (Ly.val : Ly →+* F) x p‖ := by
     intro e
     have h1 := (norm_eq_and_le_of_isGaussTuple hx).2 (∑ d ∈ p.support, monomial d ((q d).coeff e)) d₀
-    rw [hQc, if_pos hd₀, ← hPc] at h1
+    rw [hQc, ite_eq_left hd₀, ← hPc] at h1
     have h2 := (norm_eq_and_le_of_isGaussTuple hy).2 P e
     rw [hPev, ← hkey, norm_mul] at h2
     calc _ = (‖L.val ((q d₀).coeff e)‖ * ‖∏ i, x i ^ d₀ i‖) * ‖∏ i, y i ^ e i‖ := by ring
@@ -186,7 +186,7 @@ theorem isGaussTuple_of_append {L : IntermediateField k F} {n m : ℕ} {x : Fin 
       · rfl
       · exact (notMem_support_iff.1 hd).symm
     · intro e _ he
-      exact Finset.sum_eq_zero fun d' _ => if_neg fun h' => he h'.2
+      exact Finset.sum_eq_zero fun d' _ => ite_eq_right fun h' => he h'.2
     · intro h'; exact absurd he₀ h'
   have hbound : ∀ d, ‖L.val ((q e₀).coeff d)‖ * ‖∏ i, x i ^ d i‖ * ‖∏ j, y j ^ e₀ j‖ ≤
       ‖D‖ * ‖eval₂ (Lx.val : Lx →+* F) y p‖ := by

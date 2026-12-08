@@ -62,11 +62,11 @@ theorem exists_mvPolynomial_lift (r : MvPolynomial (Fin n) (Desingularization.Ab
   · rw [hp]
     by_cases h : r.coeff m = 0
     · simp [F', h]
-    · simp only [F', if_neg h]; exact hF1 _
+    · simp only [F', ite_eq_right h]; exact hF1 _
   · rw [hp]
     by_cases h : r.coeff m = 0
     · simp [F', h]
-    · simp only [F', if_neg h]; exact (hF2 _).symm
+    · simp only [F', ite_eq_right h]; exact (hF2 _).symm
 
 theorem coeff_zero_evalAtPoint_rename_eq_aeval (hP : ∀ f, ‖P₀ f‖ = v f) {p : MvPolynomial (Fin n) K} {r : MvPolynomial (Fin n) (Desingularization.AbsorbingWords.GaussPointIsometries.residueIntermediateField P₀)}
     (hp1 : ∀ m, ‖P₀ (p.coeff m)‖ ≤ 1) (hp2 : ∀ m, (P₀ (p.coeff m)).coeff 0 = r.coeff m) :

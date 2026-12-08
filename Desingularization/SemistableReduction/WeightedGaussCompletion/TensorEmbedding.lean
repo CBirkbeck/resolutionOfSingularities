@@ -32,7 +32,7 @@ theorem exists_norm_sub_rightEmbedding_lt_one (y : Desingularization.PowerSeries
   obtain ⟨l, a, w, hl, ha, hw, hn'⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_eq_smul_one_tmul_add_of_ne_zero b hR.triv hR.res n hn
   obtain ⟨l', a', w', hl', ha', hw', hd'⟩ := Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.exists_eq_smul_one_tmul_add_of_ne_zero b hR.triv hR.res d hd
   have hl'0 : l' ≠ 0 := by
-    intro h; rw [h, nnnorm_zero] at hl'; exact hd ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_eq_zero b).mp hl'.symm)
+    intro h; rw [h, nnNorm_zero] at hl'; exact hd ((Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_eq_zero b).mp hl'.symm)
   have hnorm : ‖y‖ = ‖l‖ / ‖l'‖ := by
     have h1 : ‖y‖ * ‖Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.tensorToGaussField hR d‖ = ‖Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.tensorToGaussField hR n‖ := by rw [← norm_mul, hyd]
     rw [Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField, ← hl, ← hl'] at h1
@@ -40,7 +40,7 @@ theorem exists_norm_sub_rightEmbedding_lt_one (y : Desingularization.PowerSeries
     rw [eq_div_iff this.ne']; exact_mod_cast h1
   set q := l / l'
   have hq : ‖q‖₊ ≤ 1 := by
-    rw [← NNReal.coe_le_coe, coe_nnnorm, norm_div, ← hnorm]; exact hy
+    rw [← NNReal.coe_le_coe, coe_nnNorm, norm_div, ← hnorm]; exact hy
   obtain ⟨c, hc⟩ := hR.res q hq
   refine ⟨algebraMap κ A c * (a / a'), ?_⟩
   set r := algebraMap κ A c * (a / a')
@@ -76,7 +76,7 @@ theorem exists_norm_sub_rightEmbedding_lt_one (y : Desingularization.PowerSeries
     rw [eq_div_iff hjd, sub_mul, hyd, map_sub, map_mul (Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.tensorToGaussField (A := A) hR) ((1 : M) ⊗ₜ[κ] r) d]; rfl
   rw [hy', norm_div, hz, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.norm_tensorToGaussField, Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_smul, hd', Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_smul,
     Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm_one_tmul_add_of_lt_one b hR.triv ha' hw', mul_one]
-  have hpos : (0 : ℝ) < ‖l'‖₊ := by rw [coe_nnnorm]; exact norm_pos_iff.mpr hl'0
+  have hpos : (0 : ℝ) < ‖l'‖₊ := by rw [coe_nnNorm]; exact norm_pos_iff.mpr hl'0
   have e : ((‖l'‖₊ * Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm b z : NNReal) : ℝ) / ‖l'‖₊ = Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.gaussNorm b z := by
     rw [NNReal.coe_mul]; field_simp
   rw [e]

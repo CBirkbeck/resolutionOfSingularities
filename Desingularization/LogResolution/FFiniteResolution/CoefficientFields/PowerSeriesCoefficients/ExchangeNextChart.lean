@@ -238,7 +238,7 @@ theorem substitution_mem_twistedGeneratedAlgebra (σ : UniformizationState p w �
     rw [Finset.mem_coe, twistedGenerators]
     apply Finset.mem_union_left
     rw [Finset.mem_image]
-    exact ⟨y, Finset.mem_coe.1 hy, dif_pos h⟩
+    exact ⟨y, Finset.mem_coe.1 hy, dite_eq_left h⟩
   | algebraMap r =>
     intro h
     have hm : rc.sig ⟨algebraMap σ.κ Ω r, h⟩ ∈ groundImage σ rc := (mem_groundImage_iff σ rc _).2 ⟨⟨_, h⟩, r.2, rfl⟩
@@ -317,10 +317,10 @@ theorem twistedGeneratedAlgebra_subset_closure (σ : UniformizationState p w κ�
     rw [Finset.mem_coe, twistedGenerators, Finset.mem_union, Finset.mem_image, Finset.mem_singleton] at hx
     rcases hx with ⟨y, hy, rfl⟩ | rfl
     · by_cases h : ((y : Ω)) ∈ rc.Sp.ambientSubring
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         have hyB : y ∈ rc.Sp.B := hs ▸ Algebra.subset_adjoin (Finset.mem_coe.2 hy)
         exact Subring.subset_closure (Or.inl ⟨⟨y, h⟩, Subalgebra.mem_map.2 ⟨y, hyB, rfl⟩, rfl⟩)
-      · rw [dif_neg h]; exact zero_mem _
+      · rw [dite_eq_right h]; exact zero_mem _
     · exact Subring.subset_closure (Or.inr rfl)
   | algebraMap r =>
     obtain ⟨g, hg, hgr⟩ := (mem_groundImage_iff σ rc r).1 r.2
@@ -365,10 +365,10 @@ theorem valuation_nextCoord_lt_one (σ : ThickUniformizationState p w κ₀ K₀
   have h10 : (1 + rc.δ₀) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1
   unfold nextCoord
   cases hl : rc.wlog
-  · simp only [hl, Bool.false_eq_true, if_false] at hsw ⊢
+  · simp only [hl, Bool.false_eq_true, ite_false] at hsw ⊢
     rw [hsw, show (rc.wc : Ω) - ((rc.wc : Ω) + 1 * rc.δ₀) = -rc.δ₀ by ring, Valuation.map_neg]
     exact hδ
-  · simp only [hl, if_true] at hsw ⊢
+  · simp only [hl, ite_true] at hsw ⊢
     have hw0 : (rc.wc : Ω) ≠ 0 := by
       rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
       · rw [hi]; exact fun h => rc.Sp.chart.2.1.1 i (Subtype.ext h)
@@ -418,9 +418,9 @@ theorem existsChart_of_chartParametersNeZero (hN : ExistsChartOverAlgebraWithMon
     rw [Finset.mem_coe, twistedGenerators, Finset.mem_union, Finset.mem_image, Finset.mem_singleton] at hx
     rcases hx with ⟨y, -, rfl⟩ | rfl
     · by_cases h : ((y : Ω)) ∈ rc.Sp.ambientSubring
-      · rw [dif_pos h]
+      · rw [dite_eq_left h]
         exact ⟨rng _, valuation_substitution_le_one σ.toUniformizationState rc hE hδ _⟩
-      · rw [dif_neg h]; exact SV.zero_mem
+      · rw [dite_eq_right h]; exact SV.zero_mem
     · exact ⟨hT1l, hT1⟩
   have hAl : ∀ x ∈ twistedGeneratedAlgebra σ.toUniformizationState rc s, x ∈ imageAdjoinField σ.toUniformizationState rc ∧ w x ≤ 1 := fun x hx => by
     have h : x ∈ SV := (Algebra.adjoin_le (S := SV) hgl) hx

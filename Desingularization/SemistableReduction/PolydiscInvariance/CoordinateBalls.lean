@@ -161,9 +161,9 @@ theorem exists_isCoordinateBall {σ : Type} [Fintype σ] (x : σ → K) (ε : σ
   obtain ⟨q, hq, hqx⟩ := exists_isDeformation_apply_eq x hx hs w (by intro i; by_cases h : ε i <;> simp [w, h]) (by
     intro i
     by_cases h : ε i
-    · simp only [w, h, if_true, mul_add, mul_one, add_sub_cancel_left]
+    · simp only [w, h, ite_true, mul_add, mul_one, add_sub_cancel_left]
       exact Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ (hX i))
-    · simp only [w, h, if_false, Bool.false_eq_true, add_sub_cancel_left]
+    · simp only [w, h, ite_false, Bool.false_eq_true, add_sub_cancel_left]
       exact Ideal.mul_mem_left _ _ (hX i))
   exact ⟨q, hq, hs, ht, hqx, hε⟩
 

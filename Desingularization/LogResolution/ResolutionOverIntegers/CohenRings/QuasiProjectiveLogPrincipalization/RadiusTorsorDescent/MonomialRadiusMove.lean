@@ -71,8 +71,8 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := π) (U := U) (AlgHom.id k D.K₂) P Q r false := by
   obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := h
   refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-  simp only [if_true] at h4
-  simp only [Bool.false_eq_true, if_false]
+  simp only [ite_true] at h4
+  simp only [Bool.false_eq_true, ite_false]
   exact le_of_lt h4
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.WittVectorInstances.CubeTowers.StableIdealPrincipalization.CubeTorsorLogResolution.CenteredRestriction.exists_isCenter_seminorm_eq_of_isMonomialRadiusMove [FaithfulSMul k D.K₂] (hk : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.FrobeniusLiftBase k p κ red sb tt φb) (hCM : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.MonomialEqProdChartCoordMulUnit k p κ red sb tt φb) (hAC : MonicPolynomialsHaveRoots V)

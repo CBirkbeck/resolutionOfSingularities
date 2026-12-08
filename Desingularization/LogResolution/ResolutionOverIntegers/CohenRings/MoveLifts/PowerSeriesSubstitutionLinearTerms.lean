@@ -69,7 +69,7 @@ theorem coeff_single_one_subst {σ τ : Type} [Fintype σ] (c : σ → MvPowerSe
     exact lt_of_lt_of_le (by norm_num) h6
   conv_lhs => rw [hF]
   rw [subst_add ha, subst_add ha, subst_C, map_add, map_add, hsG, add_zero, coeff_C,
-    if_neg (by simp), zero_add, ← coe_substAlgHom ha, map_sum, map_sum]
+    ite_eq_right (by simp), zero_add, ← coe_substAlgHom ha, map_sum, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [coe_substAlgHom, subst_mul ha, subst_C, subst_X ha, coeff_C_mul]
 

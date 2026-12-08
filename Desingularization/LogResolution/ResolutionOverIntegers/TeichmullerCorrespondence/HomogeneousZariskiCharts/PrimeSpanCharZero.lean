@@ -28,7 +28,7 @@ theorem isPrime_span_algebraMap_of_isSurjectiveOnLocalRings {A : Subalgebra Λ K
   have hmemdiv : ∀ b : B, (b : K₃) / Y ∈ B → b ∈ Ideal.span {y} := fun b h =>
     Ideal.mem_span_singleton'.2 ⟨⟨_, h⟩, Subtype.ext (by push_cast; rw [hy]; field_simp)⟩
   have hnot : ∀ b : B, b ∉ Ideal.span {y} → ∃ R ∈ spec B, (b : K₃) / Y ∉ R := by
-    intro b hb; by_contra h; push_neg at h; exact hb (hmemdiv b (mem_of_forall_mem_spec h))
+    intro b hb; by_contra h; push Not at h; exact hb (hmemdiv b (mem_of_forall_mem_spec h))
   refine ⟨?_, ?_⟩
   · intro htop
     have h1 : (1 : B) ∈ (Ideal.span {y} : Ideal B) := by rw [htop]; exact Submodule.mem_top
@@ -45,7 +45,7 @@ theorem isPrime_span_algebraMap_of_isSurjectiveOnLocalRings {A : Subalgebra Λ K
     exact hBR R' hR' c.2
   · intro a b hab
     by_contra h
-    push_neg at h
+    push Not at h
     obtain ⟨R₁, hR₁, ha1⟩ := hnot a h.1
     obtain ⟨R₂, hR₂, hb2⟩ := hnot b h.2
     obtain ⟨D₁, e₁, e₂, z₁, -, -, hD₁, hz₁, -, hR₁C, hC₁⟩ := hloc R₁ hR₁

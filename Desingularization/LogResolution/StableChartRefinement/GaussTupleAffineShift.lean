@@ -32,7 +32,7 @@ theorem nnnorm_coeff_le_eval_add_add_mul {K : IntermediateField k Ω} {N : ℕ} 
       have h := congrArg Fin.val hj
       simp at h
       omega
-    rw [killCompl, aeval_X, dif_neg hn]
+    rw [killCompl, aeval_X, dite_eq_right hn]
   have hcast : ∀ i : Fin N,
       killCompl hinj (X (Fin.castAdd N i) : MvPolynomial (Fin (N + N)) K) = X i := by
     intro i

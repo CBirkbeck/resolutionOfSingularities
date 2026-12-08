@@ -17,12 +17,12 @@ variable {K : IntermediateField k Ω} {p N n nA : ℕ} {a : Fin N → Ω} {FF : 
 
 theorem norm_gaussVars_eq (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) : ‖Z.b j‖ = ‖Y.u‖ := by
   have h1 : ‖Z.b j‖₊ = Y.ru := (Z.gauss.1 j).trans hj
-  rw [← coe_nnnorm, ← coe_nnnorm Y.u, h1, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]
+  rw [← coe_nnNorm, ← coe_nnNorm Y.u, h1, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]
 
 theorem norm_gaussVars_div_eq_one (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru) : ‖Z.b j / Y.u‖ = 1 := by
   have hru : 0 < Y.ru := hj ▸ (Z.r_mem j).1
   have hu : ‖Y.u‖ ≠ 0 := by
-    rw [← coe_nnnorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]; exact_mod_cast hru.ne'
+    rw [← coe_nnNorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]; exact_mod_cast hru.ne'
   rw [norm_div, norm_gaussVars_eq Z hj, div_self hu]
 
 theorem norm_constantsAtRatio_le_one (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1) (Z : GaussExtension Y) {j : Fin Z.m} (hj : Z.r j = Y.ru)
@@ -57,7 +57,7 @@ theorem nnnorm_specializedParameter_sub_mul_lt_one (hk : ∀ c : k, c ≠ 0 → 
     ‖BallPoints.specializedParameter Z j c Q i - BallPoints.specializedParameter Z j c P i‖₊ * Y.ru < 1 := by
   have hru : 0 < Y.ru := hj ▸ (Z.r_mem j).1
   set r := ‖Y.u‖ with hr_def
-  have hr : 0 < r := by rw [hr_def, ← coe_nnnorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]; exact_mod_cast hru
+  have hr : 0 < r := by rw [hr_def, ← coe_nnNorm, (MonomialElements.nnnorm_gaussVariable_and_scaledParams Y).1]; exact_mod_cast hru
   have hbj : ‖Z.b j‖ = r := norm_gaussVars_eq Z hj
   have add_lt : ∀ x y : Ω, ∀ t : ℝ, ‖x‖ < t → ‖y‖ < t → ‖x + y‖ < t := fun x y t hx hy =>
     lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max x y) (max_lt hx hy)

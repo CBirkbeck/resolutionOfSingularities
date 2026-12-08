@@ -191,7 +191,7 @@ theorem isPrimeElementIn_adjoinVars_mvPolyEval (D : Subalgebra k K) {l : ℕ} (v
 theorem isPrimeElementIn_adjoinVars_var (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) (j : Fin l) :
     IsPrimeElementIn (adjoinVars D v) (v j) := by
   have := isPrimeElementIn_adjoinVars_mvPolyEval D v hv (MvPolynomial.X j) (MvPolynomial.X_ne_zero j)
-    (fun A B h => (MvPolynomial.X_prime : Prime (MvPolynomial.X j : MvPolynomial (Fin l) D)).dvd_or_dvd h)
+    (fun A B h => (MvPolynomial.prime_X : Prime (MvPolynomial.X j : MvPolynomial (Fin l) D)).dvd_or_dvd h)
   simpa [mvPolyEval] using this
 
 theorem isPrimeElementIn_adjoinVars_algebraMap (D : Subalgebra k K) {l : ℕ} (v : Fin l → K') (hv : AlgebraicIndependent K v) (y : K)

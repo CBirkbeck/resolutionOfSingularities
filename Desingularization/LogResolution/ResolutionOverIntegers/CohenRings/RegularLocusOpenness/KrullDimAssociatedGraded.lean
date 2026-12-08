@@ -86,7 +86,7 @@ theorem ringKrullDim_le_add_one_of_T_neg_one_mem [IsNoetherianRing A] (B : Subal
   classical
   refine iSup_le fun l => ?_
   have hx : ∀ i : Fin l.length, ∃ x : B, x ∈ (l i.succ).asIdeal ∧ x ∉ (l i.castSucc).asIdeal := fun i =>
-    SetLike.exists_of_lt (l.step i)
+    IsConcreteLE.exists_of_lt (l.step i)
   choose x hx1 hx2 using hx
   let s : Finset A[T;T⁻¹] := insert (T (-1)) (Finset.univ.image fun i => (x i : A[T;T⁻¹]))
   let B' : Subalgebra A A[T;T⁻¹] := Algebra.adjoin A (s : Set A[T;T⁻¹])
@@ -144,7 +144,7 @@ theorem laurentMapQuotient_coeff_one_eq_zero (I : Ideal A) (hI : F.F 1 ≤ I) {r
     by_cases hk : k = 1
     · subst hk
       rw [Ideal.Quotient.eq_zero_iff_mem.2 (hI ha)]; simp
-    · rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg hk]
+    · rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right hk]
   · intro x y _ _ h1 h2
     simp [h1, h2]
 
@@ -173,7 +173,7 @@ theorem comapLaurentExtendedPrime_strictMono : StrictMono (comapLaurentExtendedP
     have hx' : laurentMapQuotient P.asIdeal x = 0 := hx
     show laurentMapQuotient Q.asIdeal x = 0
     rw [hf, RingHom.comp_apply, hx', map_zero]
-  · obtain ⟨a, ha1, ha2⟩ := SetLike.exists_of_lt (show P.asIdeal < Q.asIdeal from h)
+  · obtain ⟨a, ha1, ha2⟩ := IsConcreteLE.exists_of_lt (show P.asIdeal < Q.asIdeal from h)
     exact ha2 ((hc P a).1 (he ▸ (hc Q a).2 ha1))
 
 end ExtendedReesAlgebraDimension

@@ -41,7 +41,7 @@ theorem basisNorm_baseChangeMap (z : M ⊗[κ] A) : Desingularization.PowerSerie
     by_cases hi : i ∈ c.support
     · rw [hz']
       exact Desingularization.PowerSeriesHomomorphisms.GaussNormExtension.nnnorm_le_gaussNorm_sum_tmul _ hR.triv hR.res (fun j : c.support => σ (b j)) hind (fun j => c j) ⟨i, hi⟩
-    · rw [Finsupp.notMem_support_iff.mp hi, nnnorm_zero]; exact zero_le
+    · rw [Finsupp.notMem_support_iff.mp hi, nnNorm_zero]; exact zero_le
 
 include hR in
 theorem baseChangeMap_injective : Function.Injective (baseChangeMap (M := M) σ) := by

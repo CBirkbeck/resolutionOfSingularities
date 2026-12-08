@@ -84,16 +84,16 @@ theorem coordinates_compatible (CD : TiltChart TD ek) :
       have hμ : CD.P.μ ⟨i.1, i.2⟩ = ⟨m, hm⟩ := by simp [i]
       have hθ : torsorRadiusCoord p CD.zc.C CD.P.J CD.P.numUnmatched m =
           torsorVar p CD.zc.C CD.P.J CD.P.numUnmatched (Sum.inl (CD.P.μ ⟨i.1, i.2⟩)) := by
-        rw [hμ]; simp only [torsorRadiusCoord, dif_pos hm]
+        rw [hμ]; simp only [torsorRadiusCoord, dite_eq_left hm]
       have hI : CD.radiusCoordIndex m = CD.P.σ.symm (Sum.inr (Sum.inr (Sum.inl ⟨i.1, i.2⟩))) := by
-        simp only [TiltChart.radiusCoordIndex, dif_pos hm, i]
+        simp only [TiltChart.radiusCoordIndex, dite_eq_left hm, i]
       obtain ⟨y2, hy2⟩ := exists_correspondModUniformizer CD.g_ne CD.hR CD.hb_ne CD.hRb (CD.P.lam i.1)
       rw [hθ, CD.q_lam i.1 i.2 y2 hy2, hI]
       exact key _ (CD.P.lam i.1) y2 (CD.P.hσlam _ ⟨i.1, i.2⟩ (by simp)) hy2
     · have hθ : torsorRadiusCoord p CD.zc.C CD.P.J CD.P.numUnmatched m = ofChartRing p CD.zc.C CD.P.J CD.P.numUnmatched (CD.zc.C.coord m) := by
-        simp only [torsorRadiusCoord, dif_neg hm]
+        simp only [torsorRadiusCoord, dite_eq_right hm]
       have hI : CD.radiusCoordIndex m = CD.P.σ.symm (Sum.inr (Sum.inl ⟨m, hm⟩)) := by
-        simp only [TiltChart.radiusCoordIndex, dif_neg hm]
+        simp only [TiltChart.radiusCoordIndex, dite_eq_right hm]
       let y : CD.D.R := ⟨TD.ι ((CD.zc.xA m : CD.zc.A) : KV), embedding_mem_affineRing CD _⟩
       obtain ⟨y2, hy2⟩ := exists_correspondModUniformizer CD.g_ne CD.hR CD.hb_ne CD.hRb y
       rw [hθ, ← ofChartAlgebra_coordinate, CD.q_S _ y2 hy2, hI]

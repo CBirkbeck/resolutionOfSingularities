@@ -86,7 +86,7 @@ theorem isTrueForGenericSpecialization_monomialCoordinates (Z : LaterGaussExtens
   have hfx : fx j = f := by
     have h : ∃ f, Z.Qb f = Z.R₁.x j := ⟨f, hf⟩
     apply inj
-    simp only [fx, dif_pos h]
+    simp only [fx, dite_eq_left h]
     rw [h.choose_spec, hf]
   have hn' : ‖ϑ f‖ = ‖Z.R₁.x j‖ := by
     rw [← hf, ← hfx]; exact hn _ (Finset.mem_image_of_mem _ (Finset.mem_univ _))

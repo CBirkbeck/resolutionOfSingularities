@@ -77,7 +77,7 @@ theorem notMemCoordinateIdealAddSqOfGrowthOne (Λ : Type u) [CommRing Λ] [IsLoc
     apply Real.sSup_le _ (by positivity)
     rintro y ⟨Q, hQ, rfl⟩
     obtain ⟨c, jj, jQ, τ, τQ, hL, hLQ, hHasSameCenter, hdV⟩ := hQ
-    simp only [if_true] at hdV
+    simp only [ite_true] at hdV
     have hdVr : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance Vp c.C jj jQ : ℝ) ≤ r := by
       have h' := NNReal.coe_lt_coe.2 hdV
       rw [Real.coe_toNNReal _ hr0.le] at h'

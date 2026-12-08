@@ -118,8 +118,8 @@ theorem isUniversalLeafOnDisc_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prim
   have K1 : ∀ n, subst uu (artinSchreierSubst p a π n : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = subst (fun _ : Unit => e) (subst u' (d n)) := fun n => by
     rw [subst_artinSchreierSubst hu0]
     split_ifs with h
-    · subst h; simp only [huu, if_pos rfl]; exact hyeq
-    · simp only [huu, if_neg h]; rfl
+    · subst h; simp only [huu, ite_eq_left rfl]; exact hyeq
+    · simp only [huu, ite_eq_right h]; rfl
   have K2 : ∀ m, subst uu (artinSchreierLevelMap p v a π m) = subst (fun _ : Unit => e) (u' m) := fun m => by
     unfold artinSchreierLevelMap
     rw [subst_subst (constantCoeff_artinSchreierSubst hp a π) hu0, funext K1, ← subst_subst hut0 he0', ← subst_subst hd0 hu'0, hdv m, subst_X hu'0]
@@ -178,8 +178,8 @@ theorem isUniversalLeafOnDisc_subst_artinSchreierLevelMap {p : ℕ} [Fact p.Prim
   · rw [(taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 hA'I).2]
   · funext m
     by_cases h : m = a
-    · simp only [huu, if_pos h]
-    · simp only [huu, if_neg h]
+    · simp only [huu, ite_eq_left h]
+    · simp only [huu, ite_eq_right h]
       rw [(taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 (coeffsNormLeOne_subst hu'0 hu'I (hdI m))).1, (taylorSubValue_mvSubst_and_valueAt_mvSubst hT hu' (hdI m)).1]
   · exact (taylorSubValue_powerSeriesSubst_and_valueAt hS heI he0 hA'I).1
 

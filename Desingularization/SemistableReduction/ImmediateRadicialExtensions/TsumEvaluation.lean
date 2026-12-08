@@ -52,12 +52,12 @@ theorem tsumEval_sub [CompleteSpace P] {Λ : ℝ} (hΛ : 0 ≤ Λ) {f g : PowerS
 theorem tsumEval_C (a : P) (b : P) : tsumEval (PowerSeries.C a) b = a := by
   rw [tsumEval, tsum_eq_single 0]
   · simp
-  · intro m hm; rw [PowerSeries.coeff_C, if_neg hm, zero_mul]
+  · intro m hm; rw [PowerSeries.coeff_C, ite_eq_right hm, zero_mul]
 
 theorem weightedCoeffTendstoZero_C {Λ : ℝ} (a : P) : WeightedCoeffTendstoZero Λ (PowerSeries.C a) := by
   intro ε hε
   refine ⟨1, fun m hm => ?_⟩
-  rw [PowerSeries.coeff_C, if_neg (by omega)]; simp [hε.le]
+  rw [PowerSeries.coeff_C, ite_eq_right (by omega)]; simp [hε.le]
 
 end
 end Desingularization.SemistableReduction.AlgClosedValuedFields.ConvergentArcs

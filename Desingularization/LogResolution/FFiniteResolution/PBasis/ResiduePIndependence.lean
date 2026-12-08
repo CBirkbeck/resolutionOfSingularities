@@ -389,10 +389,10 @@ theorem exists_sub_sum_pMonomial_sum_elim_mem_span_pow {p : ℕ} (d : ℕ) : ∀
             (if i = k then b' else b i) J ^ p =
             ∑ i ∈ Finset.range k, x ^ i * ∑ J, pMonomial p t J * b i J ^ p +
               x ^ k * ∑ J, pMonomial p t J * b' J ^ p := by
-          rw [Finset.sum_range_succ, if_pos rfl]
+          rw [Finset.sum_range_succ, ite_eq_left rfl]
           congr 1
           refine Finset.sum_congr rfl (fun i hi => ?_)
-          rw [if_neg (Finset.mem_range.mp hi).ne]
+          rw [ite_eq_right (Finset.mem_range.mp hi).ne]
         rw [hs]
         linear_combination hf + x ^ k * hr
     have hO : ∀ f : R, ∃ a : (Option (Fin d ⊕ κ) → Fin p) → R,

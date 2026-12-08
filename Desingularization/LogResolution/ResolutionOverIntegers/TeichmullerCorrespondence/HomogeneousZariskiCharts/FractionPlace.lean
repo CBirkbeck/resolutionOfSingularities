@@ -33,7 +33,7 @@ theorem fractionValue_div (a b : L) (hb : φ b ≠ 0) : fractionValue L φ ((a :
     rw [div_eq_div_iff hb' hb]
     linear_combination -e3
   unfold fractionValue
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   exact key _ _ hx.choose_spec.choose_spec.1 hx.choose_spec.choose_spec.2
 
 noncomputable def fractionPlace : RetractingPlace (algebraMap K K') where

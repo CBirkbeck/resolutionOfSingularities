@@ -158,10 +158,10 @@ theorem Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.twis
     rw [hs, Finset.sup_lt_iff (by norm_num)]
     intro b _
     have := hσ b
-    rw [← coe_nnnorm] at this
+    rw [← coe_nnNorm] at this
     exact_mod_cast this
   have hr : ∀ b, ‖σ b‖ ≤ (s : ℝ) := fun b => by
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast Finset.le_sup (f := fun b => ‖σ b‖₊) (Finset.mem_univ b)
   have hr0 : (0 : ℝ) ≤ s := s.2
   have hr1 : (s : ℝ) < 1 := by exact_mod_cast hs1

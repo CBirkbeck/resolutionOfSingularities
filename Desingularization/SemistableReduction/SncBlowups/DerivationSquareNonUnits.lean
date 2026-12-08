@@ -64,7 +64,7 @@ theorem coeffs_mem_nonUnits_of_sum_mem_sq (hGC : Desingularization.SemistableRed
     rw [hsum, map_sum] at h1
     have h2 : ∑ m, D l (κ m * coordinates C m) = κ l + ∑ m, coordinates C m * D l (κ m) := by
       simp only [Derivation.leibniz, smul_eq_mul, hDt, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero,
-        Finset.sum_ite_eq, Finset.mem_univ, if_true]
+        Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       try ring
     have h3 : ∑ m, coordinates C m * D l (κ m) ∈ Desingularization.LogRegularModels.nonUnits R := by
       rw [← hN']

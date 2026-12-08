@@ -54,7 +54,7 @@ theorem exists_normalized_characterEval_system {e : ℕ} (B : IntermediateField 
     rw [iterateFrobenius_def, ← pow_mul, ← pow_add, Nat.add_sub_cancel' (hD l)]
   have hlead1 : ∀ l j, (ψ1 l (Sum.inl j)).coeff D = a₁ l j ^ p ^ D ∧
       (ψ1 l (Sum.inr j)).coeff D = a₂ l j ^ p ^ D := fun l j => by
-    rw [hc1, hc1, if_pos (Nat.sub_le _ _), if_pos (Nat.sub_le _ _),
+    rw [hc1, hc1, ite_eq_left (Nat.sub_le _ _), ite_eq_left (Nat.sub_le _ _),
       Nat.sub_sub_self (hD l), (hlead l j).1, (hlead l j).2, hpow, hpow]
     exact ⟨rfl, rfl⟩
   have hFinj : ∀ m, Function.Injective (F m) := fun m => (F m).injective

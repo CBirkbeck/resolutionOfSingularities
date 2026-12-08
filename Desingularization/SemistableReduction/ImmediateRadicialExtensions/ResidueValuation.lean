@@ -15,11 +15,11 @@ theorem residueSeminorm_zero : residueSeminorm v θ ρ A W 0 = 0 := by
 def residueZeroIdeal (h : DivisionHypotheses v θ ρ A W) : Ideal A where
   carrier := {g | residueSeminorm v θ ρ A W (g : K) = 0}
   add_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, Subalgebra.coe_add] at *
+    simp only [Set.mem_ofPred_eq, Subalgebra.coe_add] at *
     exact le_antisymm ((residueSeminorm_add_le_max h a.2 b.2).trans (by rw [ha, hb, max_self])) zero_le
-  zero_mem' := by simp only [Set.mem_setOf_eq, ZeroMemClass.coe_zero]; exact residueSeminorm_zero
+  zero_mem' := by simp only [Set.mem_ofPred_eq, ZeroMemClass.coe_zero]; exact residueSeminorm_zero
   smul_mem' c g hg := by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, Subalgebra.coe_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul] at *
     rw [mul_comm]; exact le_antisymm ((residueSeminorm_mul_le h g.2 c.2).trans (by rw [hg, zero_mul])) zero_le
 
 theorem residueZeroIdeal_isMaximal (h : DivisionHypotheses v θ ρ A W) : (residueZeroIdeal h).IsMaximal := by

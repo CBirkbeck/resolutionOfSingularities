@@ -91,7 +91,7 @@ lemma jacobianAtOrigin_sub_C [Fintype (Fin j)] (f : Fin j → Desingularization.
   congr 1
   ext a b
   simp only [Matrix.of_apply, map_sub, coeff_C]
-  rw [if_neg (fun h => by simpa using (Finsupp.single_eq_zero.1 h)), sub_zero]
+  rw [ite_eq_right (fun h => by simpa using (Finsupp.single_eq_zero.1 h)), sub_zero]
 
 lemma comp_C_add [IsUltrametricDist H] {Z : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H} (h0 : ∀ m, constantCoeff (Z m) = 0) (c : H) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j H) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.comp Z (C c + g) = C c + Desingularization.NonarchimedeanAnalysis.Polydisc.comp Z g := by

@@ -64,12 +64,12 @@ noncomputable def faceRetractionChar (hF : IsFace Q F) (e : F ≃+ F') : Multipl
             simp only [toAdd_mul, AddSubmonoid.coe_add]
             by_cases ha : ((Multiplicative.toAdd a : Q) : Fin r → ℤ) ∈ F
             · by_cases hb : ((Multiplicative.toAdd b : Q) : Fin r → ℤ) ∈ F
-              · rw [dif_pos (F.add_mem ha hb), dif_pos ha, dif_pos hb, AddMonoidAlgebra.single_mul_single,
+              · rw [dite_eq_left (F.add_mem ha hb), dite_eq_left ha, dite_eq_left hb, AddMonoidAlgebra.single_mul_single,
                   one_mul, ← map_add]
                 rfl
-              · rw [dif_neg, dif_neg hb, mul_zero]
+              · rw [dite_eq_right, dite_eq_right hb, mul_zero]
                 exact fun h => hb (IsFace.right_mem_of_add_mem Q hF (Multiplicative.toAdd a).2 (Multiplicative.toAdd b).2 h)
-            · rw [dif_neg, dif_neg ha, zero_mul]
+            · rw [dite_eq_right, dite_eq_right ha, zero_mul]
               exact fun h => ha (hF.2 _ (Multiplicative.toAdd a).2 _ (Multiplicative.toAdd b).2 h) }
 
 noncomputable def faceRetraction (hF : IsFace Q F) (e : F ≃+ F') : AddMonoidAlgebra k Q →+* AddMonoidAlgebra k F' :=
@@ -123,7 +123,7 @@ theorem ker_faceRetraction (hF : IsFace Q F) (e : F ≃+ F') : RingHom.ker (face
       exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨q, hq, rfl⟩)
   · rw [monoidAlgebraFaceComplementIdeal, Ideal.span_le]
     rintro _ ⟨q, hq, rfl⟩
-    rw [SetLike.mem_coe, RingHom.mem_ker, faceRetraction_single, dif_neg hq]
+    rw [SetLike.mem_coe, RingHom.mem_ker, faceRetraction_single, dite_eq_right hq]
 
 end
 

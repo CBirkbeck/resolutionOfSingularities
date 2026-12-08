@@ -164,7 +164,7 @@ theorem not_artinSchreierSplitsOn_of_linear_dominant {π : P} (hπ : π ≠ 0) {
   · simpa [coeff_C] using h1
   · intro i hi
     have : p ^ i ≠ 0 := pow_ne_zero _ hp.out.ne_zero
-    rw [map_add, coeff_C, if_neg this, zero_add]
+    rw [map_add, coeff_C, ite_eq_right this, zero_add]
     exact hpi i hi
 
 end

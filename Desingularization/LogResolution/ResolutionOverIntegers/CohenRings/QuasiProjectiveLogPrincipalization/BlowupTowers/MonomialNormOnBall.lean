@@ -85,7 +85,7 @@ theorem monomialNormLeSupOnBall_of_existsChartWithBallPoints (Λ : Type u) [Comm
   have hfS : ∀ b ∈ ms, fS (fiberSum e b) = fl b := by
     intro b hb
     have h : ∃ b' ∈ ms, fiberSum e b' = fiberSum e b := ⟨b, hb, rfl⟩
-    simp only [fS, dif_pos h]
+    simp only [fS, dite_eq_left h]
     rw [fiberSum_injective he_inj h.choose_spec.2]
   have hinj : Set.InjOn (fiberSum e) (ms : Set (Fin C.r → ℕ)) := fun x _ y _ h => fiberSum_injective he_inj h
   have heq : 1 * s1 = (∑ β ∈ E, (∏ i, c.C.coord i ^ β i) * fS β) + c.C.definingEquation p * u := by

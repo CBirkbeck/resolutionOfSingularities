@@ -111,7 +111,7 @@ include hker
 
 lemma pushforwardValue_eq (w : LocalSeminorm Λ L) (hR : w.R ≤ η) (a : η) (ha : (a : L) ∈ w.R) : pushforwardValue w ρ (ρ a) = w.v a := by
   have h : ∃ b : η, (b : L) ∈ w.R ∧ ρ b = ρ a := ⟨a, ha, rfl⟩
-  rw [pushforwardValue, dif_pos h]
+  rw [pushforwardValue, dite_eq_left h]
   exact apply_eq_of_map_eq hker w hR h.choose_spec.1 ha h.choose_spec.2
 
 noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : LocalSeminorm Λ L' where
@@ -119,7 +119,7 @@ noncomputable def pushforward (w : LocalSeminorm Λ L) (hR : w.R ≤ η) : Local
   v := pushforwardValue w ρ
   junk := by
     intro x hx
-    rw [pushforwardValue, dif_neg]
+    rw [pushforwardValue, dite_eq_right]
     exact fun h => hx ((mem_imagePoint η ρ).mpr h)
   nonneg := by
     intro x

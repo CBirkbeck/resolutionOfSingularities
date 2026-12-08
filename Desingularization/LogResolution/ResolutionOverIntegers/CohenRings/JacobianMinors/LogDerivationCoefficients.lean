@@ -60,7 +60,7 @@ theorem coeff_single_one_eq_logDerivation (C : StrictLogChart p n S) (j : S →+
     intro i
     rw [hδ, hJ.2 i, StrictLogChart.logDerivation_coord]
     have hne : Finsupp.single k 1 ≠ (0 : Fin n →₀ ℕ) := Finsupp.single_ne_zero.2 one_ne_zero
-    rw [← MvPowerSeries.c_eq_algebraMap, map_add, MvPowerSeries.coeff_C, if_neg hne, zero_add,
+    rw [← MvPowerSeries.c_eq_algebraMap, map_add, MvPowerSeries.coeff_C, ite_eq_right hne, zero_add,
       MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
     by_cases hik : i = k
     · subst hik; simp

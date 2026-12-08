@@ -136,7 +136,7 @@ lemma eq_single_of_degree_eq_one (J : σ →₀ ℕ) (h : J.degree = 1) :
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp [hJi]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]
     exact hrest j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)
 
 variable (E : σ → MvPowerSeries σ R) (A B : Matrix σ σ R)
@@ -175,7 +175,7 @@ lemma coeff_nonlinearPart_eq_zero_of_degree_lt_two (m : σ) (J : σ →₀ ℕ) 
   rw [Finset.sum_eq_single l]
   · simp
   · intro b _ hb
-    rw [if_neg]; · simp
+    rw [ite_eq_right]; · simp
     intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
   · simp
 

@@ -96,7 +96,7 @@ theorem isUnitBoundedAtRadius_one (_hσ : σ ≤ 1) : IsUnitBoundedAtRadius v ρ
     · subst h; simp
     · simp
   · intro n hn
-    rw [coeff_one, if_neg (by omega)]
+    rw [coeff_one, ite_eq_right (by omega)]
     simp
 
 theorem isUnitBoundedAtRadius_mul {f g : PowerSeries K} (hσ : σ ≤ 1) (hf : IsUnitBoundedAtRadius v ρ σ f) (hg : IsUnitBoundedAtRadius v ρ σ g) :
@@ -178,7 +178,7 @@ theorem powerSeriesCoeff_mul_pow_le_of_pSpans (θ : K →+* PowerSeries K) (hc :
   rcases Nat.eq_zero_or_pos x.2 with h2 | h2
   · have h1 : 0 < x.1 := by omega
     have hb : v (coeff x.2 (θ (a I) ^ p)) * ρ ^ x.2 ≤ 1 := by
-      rw [h2, coeff_pow_charP, if_pos (dvd_zero p), Nat.zero_div, pow_zero, mul_one, map_pow]
+      rw [h2, coeff_pow_charP, ite_eq_left (dvd_zero p), Nat.zero_div, pow_zero, mul_one, map_pow]
       have := hc (a I)
       unfold powerSeriesCoeff at this
       rw [this]
@@ -200,8 +200,8 @@ theorem powerSeriesCoeff_mul_pow_le_of_pSpans (θ : K →+* PowerSeries K) (hc :
       have hih := ih q hqm hq0 (a I) (haS I)
       unfold powerSeriesCoeff at hih
       rw [hqd, map_pow, hq, pow_mul', ← mul_pow]
-      have hσp : σ ^ p ≤ σ := pow_le_of_le_one zero_le' hσ (Fact.out : p.Prime).ne_zero
-      have : (v (coeff q (θ (a I))) * ρ ^ q) ^ p ≤ σ := (pow_le_pow_left₀ zero_le' hih p).trans hσp
+      have hσp : σ ^ p ≤ σ := pow_le_of_le_one zero_le hσ (Fact.out : p.Prime).ne_zero
+      have : (v (coeff q (θ (a I))) * ρ ^ q) ^ p ≤ σ := (pow_le_pow_left₀ zero_le hih p).trans hσp
       calc _ ≤ 1 * σ := mul_le_mul' ((hmon I).1 _) this
         _ = σ := one_mul σ
     · simp
@@ -239,22 +239,22 @@ theorem exists_larger_radius_uniform_margin {ι : Type*} [Fintype ι] (f : ι �
     ∃ Λ'' σ : ℝ≥0, Λ < Λ'' ∧ Λ'' ≤ Λ' ∧ σ < 1 ∧ ∀ k m, 0 < m → f k m * Λ'' ^ m ≤ σ := by
   obtain ⟨q, hq1, hq⟩ := exists_lt_one_uniform_bound f Λ h1 h0
   have ht : Tendsto (fun n : ℕ => q ^ n * C) atTop (nhds 0) := by
-    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one zero_le' hq1).mul_const C
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one zero_le hq1).mul_const C
   obtain ⟨n, hn⟩ := eventually_atTop.1 (ht.eventually (gt_mem_nhds (by norm_num : (0 : ℝ≥0) < 1)))
   have hn1 : (n + 1 : ℕ) ≠ 0 := by omega
   set r : ℝ := ((n + 1 : ℕ) : ℝ)⁻¹
   refine ⟨(Λ ^ n * Λ') ^ r, (q ^ n * C) ^ r, ?_, ?_, ?_, ?_⟩
-  · rw [← pow_lt_pow_iff_left₀ zero_le' zero_le' hn1, NNReal.rpow_inv_natCast_pow _ hn1, pow_succ]
+  · rw [← pow_lt_pow_iff_left₀ zero_le zero_le hn1, NNReal.rpow_inv_natCast_pow _ hn1, pow_succ]
     exact mul_lt_mul_of_pos_left hΛ (pow_pos hΛ0 n)
-  · rw [← pow_le_pow_iff_left₀ zero_le' zero_le' hn1, NNReal.rpow_inv_natCast_pow _ hn1, pow_succ]
-    exact mul_le_mul' (pow_le_pow_left₀ zero_le' hΛ.le n) le_rfl
-  · rw [← pow_lt_pow_iff_left₀ zero_le' zero_le' hn1, NNReal.rpow_inv_natCast_pow _ hn1, one_pow]
+  · rw [← pow_le_pow_iff_left₀ zero_le zero_le hn1, NNReal.rpow_inv_natCast_pow _ hn1, pow_succ]
+    exact mul_le_mul' (pow_le_pow_left₀ zero_le hΛ.le n) le_rfl
+  · rw [← pow_lt_pow_iff_left₀ zero_le zero_le hn1, NNReal.rpow_inv_natCast_pow _ hn1, one_pow]
     exact hn n le_rfl
   · intro k m hm
-    rw [← pow_le_pow_iff_left₀ zero_le' zero_le' hn1, NNReal.rpow_inv_natCast_pow _ hn1, mul_pow,
+    rw [← pow_le_pow_iff_left₀ zero_le zero_le hn1, NNReal.rpow_inv_natCast_pow _ hn1, mul_pow,
       ← pow_mul, mul_comm m, pow_mul, NNReal.rpow_inv_natCast_pow _ hn1]
     calc f k m ^ (n + 1) * (Λ ^ n * Λ') ^ m = (f k m * Λ ^ m) ^ n * (f k m * Λ' ^ m) := by ring
-      _ ≤ q ^ n * C := mul_le_mul' (pow_le_pow_left₀ zero_le' (hq k m hm) n) (hC k m)
+      _ ≤ q ^ n * C := mul_le_mul' (pow_le_pow_left₀ zero_le (hq k m hm) n) (hC k m)
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.UniformRadiusMargin
 
@@ -410,7 +410,7 @@ theorem existsStableConvergentModel_of_iteratedTaylorSeriesBounded (hIteratedTay
     intro c
     by_cases h : c = 0
     · rw [h, map_zero, map_zero]
-      exact zero_le'
+      exact zero_le
     · exact (hL.2.1 c h).le
   obtain ⟨Λ'', σ, h1', h2', hσ, hmarg⟩ := UniformRadiusMargin.exists_larger_radius_uniform_margin (ι := Fin e)
     (fun k m => Desingularization.restrict w L (powerSeriesCoeff θ m (x k))) Λ Λ' (Finset.univ.sup C) hfam.pos hΛ'
@@ -444,7 +444,7 @@ theorem existsStableConvergentModel_of_iteratedTaylorSeriesBounded (hIteratedTay
       exact ⟨a, ha, by simpa [PBasisAndFrobeniusFiniteness.pMonomial] using hga⟩) m g hg
   · intro g hg
     obtain ⟨Cg, hCg⟩ := hB g hg
-    exact ⟨Cg, fun l m => le_trans (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le' h2' _)) (hCg l m)⟩
+    exact ⟨Cg, fun l m => le_trans (mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le h2' _)) (hCg l m)⟩
   · intro a _ m hm
     exact hmargS m hm _ ⟨a, rfl⟩
 

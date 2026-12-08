@@ -33,8 +33,8 @@ lemma partialDeriv_comp_translate {x : Fin j → P} (hx : Desingularization.Nona
     Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) F) = Desingularization.NonarchimedeanAnalysis.Polydisc.comp (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst x) (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   obtain ⟨ρ, h0, h1, hA, -⟩ := exists_admissible_translate hx
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.formalPartialDeriv_comp hA h0 h1 hF b, Finset.sum_eq_single b]
-  · rw [partialDeriv_translate, if_pos rfl, mul_one]
-  · intro a _ hab; rw [partialDeriv_translate, if_neg hab, mul_zero]
+  · rw [partialDeriv_translate, ite_eq_left rfl, mul_one]
+  · intro a _ hab; rw [partialDeriv_translate, ite_eq_right hab, mul_zero]
   · intro h; exact absurd (Finset.mem_univ b) h
 
 lemma coeff_single_one_eq_constantCoeff_partialDeriv (b : Fin j) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
@@ -45,7 +45,7 @@ theorem coeff_single_one_mvTaylorSubValue {x : Fin j → P} (hx : Desingularizat
     coeff (Finsupp.single b 1) (mvTaylorSubValue x F) = Desingularization.NonarchimedeanAnalysis.evalTsum x (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b F) := by
   classical
   have hne : (Finsupp.single b 1 : Fin j →₀ ℕ) ≠ 0 := by simp
-  rw [mvTaylorSubValue, map_sub, coeff_C, if_neg hne, sub_zero, coeff_single_one_eq_constantCoeff_partialDeriv,
+  rw [mvTaylorSubValue, map_sub, coeff_C, ite_eq_right hne, sub_zero, coeff_single_one_eq_constantCoeff_partialDeriv,
     partialDeriv_comp_translate hx (isBdd_of_coeffsNormLeOne hF), constantCoeff_comp_translate hx (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (isBdd_of_coeffsNormLeOne hF) b)]
 
 end

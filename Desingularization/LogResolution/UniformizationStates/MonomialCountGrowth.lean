@@ -8,7 +8,7 @@ namespace ClosureOfAdjoinRange
 theorem le_of_polynomial_growth (n f c e : ℕ) (N : ℕ → ℕ) (h0 : 1 ≤ N 0) (hN : ∀ m, N m ≤ (m + 1) ^ e)
     (h : ∀ m, n * N m ≤ f * N (m + c)) : n ≤ f := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hk : ∀ k, n ^ k ≤ f ^ k * N (k * c) := by
     intro k
     induction k with

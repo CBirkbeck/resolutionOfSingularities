@@ -75,7 +75,7 @@ def IsLeadingUnitIndex (f : MvPowerSeries σ Q) (K : σ →₀ ℕ) : Prop :=
 
 lemma isLeadingUnitIndex_one : IsLeadingUnitIndex mo (1 : MvPowerSeries σ Q) 0 := by
   classical
-  refine ⟨fun I => ?_, by rw [coeff_one, if_pos rfl, norm_one], fun I hI => ?_⟩
+  refine ⟨fun I => ?_, by rw [coeff_one, ite_eq_left rfl, norm_one], fun I hI => ?_⟩
   · rw [coeff_one]; split_ifs <;> simp
   · exfalso
     rw [map_zero, ← MonomialOrder.bot_eq_zero] at hI
@@ -203,7 +203,7 @@ theorem norm_coeff_lt_one_of_norm_coeff_subst_lt_one [LinearOrder σ] [WellFound
     rw [smul_eq_mul, norm_mul]
     rcases Nat.lt_or_gt_of_ne hdn with h | h
     · rcases Nat.eq_zero_or_pos d with h0 | h0
-      · rw [h0, pow_zero, coeff_one, if_neg hM0, norm_zero, mul_zero]; exact zero_lt_one
+      · rw [h0, pow_zero, coeff_one, ite_eq_right hM0, norm_zero, mul_zero]; exact zero_lt_one
       · exact mul_lt_one_of_nonneg_of_lt_one_of_le_one (norm_nonneg _) (hmin d h0 h) (norm_coeff_pow_le_one hAint d M)
     · have hlt : mo.toSyn M < mo.toSyn (d • K) := by
         have e : d • K = n1 • K + (d - n1) • K := by

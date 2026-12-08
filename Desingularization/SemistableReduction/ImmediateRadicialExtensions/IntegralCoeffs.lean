@@ -52,7 +52,7 @@ noncomputable def residueOrZero (x : K') : residueField K' :=
 
 lemma residueOrZero_coe (x : valuationSubring K') : residueOrZero K' (x : K') = IsLocalRing.residue _ x := by
   have h : ‖((x : K') : M)‖ ≤ 1 := (mem_valuationSubring_iff K' x).1 x.2
-  simp only [residueOrZero, h, dif_pos]
+  simp only [residueOrZero, h, dite_eq_left]
 
 lemma residueOrZero_zero : residueOrZero K' 0 = 0 := by
   have := residueOrZero_coe K' 0; simpa using this

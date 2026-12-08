@@ -81,7 +81,7 @@ theorem prod_zero_pow_eq_ite (y : σ →₀ ℕ) :
     y.prod (fun _ n => (0 : MvPowerSeries σ R) ^ n) = if y = 0 then 1 else 0 := by
   by_cases hy : y = 0
   · subst hy; simp
-  · rw [if_neg hy]
+  · rw [ite_eq_right hy]
     obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.2 hy
     exact Finset.prod_eq_zero hi (zero_pow (Finsupp.mem_support_iff.1 hi))
 
@@ -103,7 +103,7 @@ theorem coeff_subst_setSecondBlockZero [Finite σ] (G : MvPowerSeries (σ ⊕ σ
     simp only [Function.comp_def, setSecondBlockZero, Sum.elim_inl, Sum.elim_inr]
     rw [prod_X_pow_eq_monomial, prod_zero_pow_eq_ite]
   rw [coeff_subst hasSubst_setSecondBlockZero, finsum_eq_single _ (Finsupp.sumFinsuppEquivProdFinsupp.symm (e, 0))]
-  · rw [hp, splitSum_sumFinsuppEquivProdFinsupp_symm, if_pos rfl, mul_one, coeff_monomial_same, smul_eq_mul, mul_one]
+  · rw [hp, splitSum_sumFinsuppEquivProdFinsupp_symm, ite_eq_left rfl, mul_one, coeff_monomial_same, smul_eq_mul, mul_one]
   · intro d hd
     rw [hp]
     by_cases h2 : (splitSum d).2 = 0
@@ -112,8 +112,8 @@ theorem coeff_subst_setSecondBlockZero [Finite σ] (G : MvPowerSeries (σ ⊕ σ
         rw [← Finsupp.sumFinsuppEquivProdFinsupp.symm_apply_apply d]
         show Finsupp.sumFinsuppEquivProdFinsupp.symm (splitSum d) = _
         rw [← h1, ← h2]
-      rw [if_pos h2, mul_one, coeff_monomial, if_neg (Ne.symm h1), smul_zero]
-    · rw [if_neg h2, mul_zero, map_zero, smul_zero]
+      rw [ite_eq_left h2, mul_one, coeff_monomial, ite_eq_right (Ne.symm h1), smul_zero]
+    · rw [ite_eq_right h2, mul_zero, map_zero, smul_zero]
 
 end
 end Desingularization.SemistableReduction.CubeTranslations.SmallFiberBallsInvariant

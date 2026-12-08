@@ -25,7 +25,7 @@ theorem mul_mem_nonUnitsIn {O : Subalgebra k K} (hO : IsValuationSubalgebra O) {
 theorem exists_away_forall_not_le_of_not_le {A R O : Subalgebra k K} (hA : Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A) (hRA : R ∈ spec A) (h : ¬ R ≤ O) :
     ∃ c ∈ A, IsUnitIn R c ∧ ∀ R' ∈ spec (away A c), ¬ R' ≤ O := by
   have hB := chartAxioms_of_isNoetherianRing k
-  obtain ⟨x, hxR, hxO⟩ := SetLike.not_le_iff_exists.1 h
+  obtain ⟨x, hxR, hxO⟩ := IsConcreteLE.not_le_iff_exists.1 h
   obtain ⟨a, haA, c, hcA, hcu, rfl⟩ := (hB.spec_iff.1 hRA).2.2 x hxR
   refine ⟨c, hcA, hcu, fun R' hR' hle => hxO ?_⟩
   rw [(hB.away_chart hA hcA hcu.2.1).2] at hR'
@@ -55,7 +55,7 @@ theorem exists_finite_center_generators {A R O : Subalgebra k K} (hA : Desingula
     have e : a / b = b⁻¹ * a := by rw [div_eq_mul_inv, mul_comm]
     rw [e]
     exact mul_mem_spanIn_of_mem hbu.2.2 (hmem R' hR' a haA haO)
-  · obtain ⟨x, hxR, hxO⟩ := SetLike.not_le_iff_exists.1 hle
+  · obtain ⟨x, hxR, hxO⟩ := IsConcreteLE.not_le_iff_exists.1 hle
     obtain ⟨a, haA, c, hcA, hcu, rfl⟩ := (hB.spec_iff.1 hR').2.2 x hxR
     have hc0 := hcu.2.1
     have hcinv : c⁻¹ ∉ O := fun h => hxO (by rw [div_eq_mul_inv]; exact O.mul_mem (hAO haA) h)

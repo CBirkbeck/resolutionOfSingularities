@@ -82,7 +82,7 @@ theorem coeffsIn_C {f : K} (hf : f ∈ S) : CoeffsIn S (MvPolynomial.C f : MvPol
 
 theorem coeffsIn_X (a : ι) : CoeffsIn S (MvPolynomial.X a : MvPolynomial ι K) := fun d => by
   classical
-  rw [MvPolynomial.coeff_X']; split_ifs
+  rw [MvPolynomial.coeff_X]; split_ifs
   · exact S.one_mem
   · exact S.zero_mem
 

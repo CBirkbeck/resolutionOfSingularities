@@ -38,9 +38,9 @@ theorem coeff_toUnivariate (F : MvPolynomial (Fin j) K₀) (χ : Fin j → K) (i
   classical
   unfold toUnivariate
   rw [MvPolynomial.coeff_sum, Finset.sum_eq_single n]
-  · rw [MvPolynomial.coeff_monomial, if_pos rfl]
+  · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl]
   · intro b _ hb
-    rw [MvPolynomial.coeff_monomial, if_neg]
+    rw [MvPolynomial.coeff_monomial, ite_eq_right]
     intro h
     exact hb (Finsupp.single_injective () h)
   · intro h

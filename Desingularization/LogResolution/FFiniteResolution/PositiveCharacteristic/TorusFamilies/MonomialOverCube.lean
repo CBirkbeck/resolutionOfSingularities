@@ -69,9 +69,9 @@ theorem of_coeff_eq_pow_degree_mul_ringHom {R₀ R₁ : Subalgebra k K} {R' : Su
       have hd : Finsupp.equivMapDomain e.symm (Finsupp.equivMapDomain e d) = d := by
         rw [← Finsupp.equivMapDomain_trans, Equiv.self_trans_symm, Finsupp.equivMapDomain_refl]
       rw [MvPolynomial.coeff_sum, Finset.sum_eq_single (Finsupp.equivMapDomain e d)]
-      · rw [MvPolynomial.coeff_monomial, if_pos hd, hd]
+      · rw [MvPolynomial.coeff_monomial, ite_eq_left hd, hd]
       · intro x _ hx
-        rw [MvPolynomial.coeff_monomial, if_neg]
+        rw [MvPolynomial.coeff_monomial, ite_eq_right]
         rintro rfl
         exact hx (by rw [← Finsupp.equivMapDomain_trans, Equiv.symm_trans_self, Finsupp.equivMapDomain_refl])
       · intro hx
@@ -119,7 +119,7 @@ theorem isRationalAt_of_isTaylorMap {R : Subalgebra k K} {π : IdealSheaf k K} {
     refine ScalesRational.prod_zpow τ hτ.1 (fun i => ⟨(e i).ne_zero, ?_⟩) a
     rw [hτ.2.1, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (e i).ne_zero, map_one, one_mul, one_mul]
     exact add one (x_isRationalModulo _)
-  refine ⟨IsPGenerating.of_subset_powExpCharClosure h (fun x hx => hx.1) fun x hx => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (h.2.1 hx) ?_)),
+  refine ⟨IsPGenerating.of_subset_powExpCharClosure h (fun x hx => hx.1) fun x hx => mem_powExpCharClosure_of_mem (Set.mem_ofPred.2 (And.intro (h.2.1 hx) ?_)),
     fun m hmm => ?_⟩
   · have hxR := h.2.1 hx
     rcases hx with (⟨a, -, rfl⟩ | ⟨i, rfl⟩) | ⟨i, rfl⟩
@@ -137,7 +137,7 @@ theorem isRationalAt_of_monomialOverCube (i : K →ₐ[k] K') {ι : Type} [Finty
   have hp : 1 < ringExpChar K' := by
     rw [Desingularization.LogResolution.ringExpChar_eq_of_algebra k K', ← Desingularization.LogResolution.ringExpChar_eq_of_algebra k K]; exact h.1.1
   have h1 : ∀ x ∈ R, i x ∈ powExpCharClosure R' {f | f ∈ R' ∧ IsRationalModulo (R' : Set K') 0 (τ' f)} := fun x hx =>
-    map_mem_powExpCharClosure i hi (fun z (hz : z ∈ {f : K | f ∈ R ∧ IsRationalModulo R 0 (τ f)}) => mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro (hi z hz.1) (of_coeff_eq_pow_degree_mul_algHom i hi e ht hz.2 (hτ z)))))
+    map_mem_powExpCharClosure i hi (fun z (hz : z ∈ {f : K | f ∈ R ∧ IsRationalModulo R 0 (τ f)}) => mem_powExpCharClosure_of_mem (Set.mem_ofPred.2 (And.intro (hi z hz.1) (of_coeff_eq_pow_degree_mul_algHom i hi e ht hz.2 (hτ z)))))
       (h.1.2.2 x hx)
   have hu : ∀ {a}, IsUnitIn R a → IsUnitIn R' (i a) := fun ha =>
     ⟨hi _ ha.1, (map_ne_zero i).2 ha.2.1, by rw [← map_inv₀]; exact hi _ ha.2.2⟩
@@ -162,7 +162,7 @@ theorem isRationalAt_of_monomialOverCube (i : K →ₐ[k] K') {ι : Type} [Finty
       have hm' : m' ∈ R' := by
         have := mul_mem (hu hu').2.2 hxR
         rwa [← mul_assoc, inv_mul_cancel₀ (hu hu').2.1, one_mul] at this
-      exact mul_mem (h1 _ hu'.1) (mem_powExpCharClosure_of_mem (Set.mem_setOf.2 (And.intro hm' (hs.isRationalModulo_of_mem hm'))))
+      exact mul_mem (h1 _ hu'.1) (mem_powExpCharClosure_of_mem (Set.mem_ofPred.2 (And.intro hm' (hs.isRationalModulo_of_mem hm'))))
   · obtain ⟨n, hn, n', hn', l, hx⟩ := hM.2 m hm
     obtain ⟨u, m', hu', hs, e'⟩ := key n hn n' hn' l
     refine ⟨m', ?_, hs.2⟩

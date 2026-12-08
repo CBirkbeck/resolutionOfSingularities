@@ -21,7 +21,7 @@ lemma ord_eq_of_isU_div_zpow {π : Desingularization.LogRegularModels.IdealSheaf
   have h : ∃ n : ℤ, ∃ g ∈ Desingularization.LogRegularModels.monomials π ξ, ¬ Desingularization.LogRegularModels.IsUnitIn ξ g ∧ (∀ m ∈ Desingularization.LogRegularModels.monomials π ξ, ∃ n : ℕ, Desingularization.LogRegularModels.IsUnitIn ξ (m / g ^ n)) ∧
       Desingularization.LogRegularModels.IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, hx⟩
   unfold ord
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨g', hg', hg'U, hall', hxg'⟩ := h.choose_spec
   have hg0 : g ≠ 0 := hg.2.1
   have hg'0 : g' ≠ 0 := hg'.2.1

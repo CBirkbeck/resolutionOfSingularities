@@ -126,9 +126,9 @@ theorem existsChartWithBallPoints_of_kunzRegularity (hFN : FiniteNormalization �
       simp_all
     obtain ⟨i, -, hi⟩ := ((hXp l).dvd_finsetProd_iff _).1 ((hXp l).dvd_of_dvd_pow
       (((dvd_pow_self _ hl).trans (Finset.dvd_prod_of_mem (fun l => X l ^ (a₀ l).toNat) (Finset.mem_univ l))).trans hN))
-    have hα : c.C.α i ≠ 0 := fun h => (hXp l).not_unit (isUnit_of_dvd_one (by simpa [h] using hi))
+    have hα : c.C.α i ≠ 0 := fun h => (hXp l).not_isUnit (isUnit_of_dvd_one (by simpa [h] using hi))
     have hd := (hXp l).dvd_of_dvd_pow hi
-    have hu : ¬ IsUnit (Y i) := fun h => (hXp l).not_unit (isUnit_of_dvd_unit hd h)
+    have hu : ¬ IsUnit (Y i) := fun h => (hXp l).not_isUnit (isUnit_of_dvd_unit hd h)
     exact ⟨i, ⟨hα, hu⟩, (hXp l).associated_of_dvd (hYp i hα hu) hd⟩
   choose ee hee hass using hex
   refine ⟨c, jj, τ, ee, hRA, hL, fun l l' h => ?_, fun l => (hsm _).2 (hee l), fun i hi => ?_, fun l => ?_,

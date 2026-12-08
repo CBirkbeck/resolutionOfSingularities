@@ -85,7 +85,7 @@ noncomputable def evaluationExtendVars (g : Desingularization.NonarchimedeanAnal
 lemma seriesEvaluation_eq_evaluationExtendVars (f : Y.O) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) (h : (f : MvPowerSeries (Fin n) Y.P₀) = extendVars hj g) :
     Y.ξ f = evaluationExtendVars Y g := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (extendVars hj g) := h ▸ (Y.O_eq _).1 f.2
-  rw [evaluationExtendVars, dif_pos hb]
+  rw [evaluationExtendVars, dite_eq_left hb]
   congr 1
   exact Subtype.ext h
 

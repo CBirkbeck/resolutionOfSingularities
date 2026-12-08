@@ -416,11 +416,11 @@ theorem existsSeparableSubfieldPairCondition_of_restrictedPairs (hK1 : ExistsClo
     · obtain ⟨e0, d0, r, he0, -, -, hGs, -⟩ := hF.lay
       have ha0 : (a : ℕ) < e0 := by omega
       have hGi := hGs ⟨a, by omega⟩
-      rw [if_pos ha0] at hGi
+      rw [ite_eq_left ha0] at hGi
       refine Or.inl ⟨_, (G.s ⟨a, by omega⟩).2, ?_⟩
       rw [htK a, hGi]
       simp only [extendByZero]
-      rw [dif_pos (show (a : ℕ) < n by omega)]
+      rw [dite_eq_left (show (a : ℕ) < n by omega)]
       rfl
   · intro Ω _ _ ι₁ ι₂ hiso hag
     let kK : k →+* Y.T.K' := (algebraMap k P).codRestrict Y.T.K' fun c => Y.T.le₁ (Y.T.P₀_k c)

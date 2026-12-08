@@ -56,9 +56,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro a
     unfold UntiltPoint.seminorm
     by_cases h : ι a ∈ P.R
-    · rw [dif_pos h, dif_pos (show a ∈ PB.R from h)]
+    · rw [dite_eq_left h, dite_eq_left (show a ∈ PB.R from h)]
       rfl
-    · rw [dif_neg h, dif_neg (show a ∉ PB.R from h)]
+    · rw [dite_eq_right h, dite_eq_right (show a ∉ PB.R from h)]
   refine ⟨PB, ?_⟩
   intro π U c j τ ⟨h1, h2, h3⟩
   refine ⟨fun a ha => ⟨(h1 a ha).1, ?_⟩, h2, fun a s hs => ?_⟩

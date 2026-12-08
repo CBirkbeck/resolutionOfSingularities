@@ -26,11 +26,11 @@ theorem mem_varIdealPowerSeries_pow_iff (n : ℕ) (f : FormalPowerSeriesRing κ 
   rw [← map_varIdealPowerSeries_powerSeriesEquivAdicCompletion, ← Ideal.map_pow, Ideal.apply_mem_of_equiv_iff]
 
 theorem exists_sub_coeToPowerSeriesHom_mem_pow (n : ℕ) (f : FormalPowerSeriesRing κ m) : ∃ r, f - coeToPowerSeriesHom κ m r ∈ varIdealPowerSeries κ m ^ n := by
-  obtain ⟨r, hr⟩ := exists_sub_algebraMap_mem_map_pow _ (idealOfVars_fg (Fin m) κ) n (powerSeriesEquivAdicCompletion κ m f)
+  obtain ⟨r, hr⟩ := exists_sub_algebraMap_mem_map_pow _ (fg_idealOfVars (Fin m) κ) n (powerSeriesEquivAdicCompletion κ m f)
   exact ⟨r, (mem_varIdealPowerSeries_pow_iff n _).2 (by rwa [map_sub, powerSeriesEquivAdicCompletion_coeToPowerSeriesHom])⟩
 
 theorem mem_pow_of_coeToPowerSeriesHom_mem_pow (n : ℕ) (r : MvPolynomial (Fin m) κ) (h : coeToPowerSeriesHom κ m r ∈ varIdealPowerSeries κ m ^ n) : r ∈ idealOfVars (Fin m) κ ^ n :=
-  mem_pow_of_algebraMap_mem_map_pow _ (idealOfVars_fg (Fin m) κ) n r (by rw [← powerSeriesEquivAdicCompletion_coeToPowerSeriesHom]; exact (mem_varIdealPowerSeries_pow_iff n _).1 h)
+  mem_pow_of_algebraMap_mem_map_pow _ (fg_idealOfVars (Fin m) κ) n r (by rw [← powerSeriesEquivAdicCompletion_coeToPowerSeriesHom]; exact (mem_varIdealPowerSeries_pow_iff n _).1 h)
 
 noncomputable abbrev tIdealOverPowerSeries (κ : Type u) [Field κ] (m N : ℕ) : Ideal (MvPolynomialOverPowerSeries κ m N) := Ideal.span (Set.range (tVarOverPowerSeries κ N))
 noncomputable def tVarOverPolynomial (κ : Type u) [Field κ] {m : ℕ} (N : ℕ) (i : Fin m) : MvPolynomialOverPolynomial κ m N := C (X i)

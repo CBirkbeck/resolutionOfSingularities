@@ -41,9 +41,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     intro a
     unfold UntiltPoint.seminorm
     by_cases h : ι a ∈ Q.R
-    · rw [dif_pos h, dif_pos (show a ∈ Qr.R from h)]
+    · rw [dite_eq_left h, dite_eq_left (show a ∈ Qr.R from h)]
       rfl
-    · rw [dif_neg h, dif_neg (show a ∉ Qr.R from h)]
+    · rw [dite_eq_right h, dite_eq_right (show a ∉ Qr.R from h)]
   refine ⟨Qr, ?_⟩
   intro π U c j τ
   constructor

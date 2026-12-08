@@ -71,7 +71,7 @@ lemma nonneg_of_nonneg_faceConstraints (y : Fin n → ℤ) (hy : ∀ i, 0 ≤ do
   have hg : ∀ i, 0 ≤ dotProductHom y (g i) := fun i => by simpa [faceConstraints] using hy (Fin.castAdd m i)
   have hgF : ∀ i, g i ∈ F → dotProductHom y (g i) = 0 := fun i hi => by
     have := hy (Fin.natAdd m i)
-    rw [faceConstraints, Fin.append_right, if_pos hi, map_neg] at this
+    rw [faceConstraints, Fin.append_right, ite_eq_left hi, map_neg] at this
     linarith [hg i]
   refine ⟨hg, fun q hq => ?_, fun q hq => ?_⟩
   · obtain ⟨a, rfl⟩ := (mem_closure_range_iff g).1 hq

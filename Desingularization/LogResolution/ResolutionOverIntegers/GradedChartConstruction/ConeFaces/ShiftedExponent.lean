@@ -60,12 +60,12 @@ theorem gaussValuationExtension_sum_mul_prod_pow (D : Finset (Fin l → ℤ)) (c
     rw [hcoeff, Finset.sum_eq_single b]
     · simp
     · intro b' hb' hne
-      rw [if_neg (fun h => hne (hinj b' hb' b hb h))]
+      rw [ite_eq_right (fun h => hne (hinj b' hb' b hb h))]
     · intro h; exact absurd hb h
   have hc0 : ∀ m, (∀ b ∈ D, shiftedExponent N b ≠ m) → P.coeff m = 0 := by
     intro m hm
     rw [hcoeff]
-    exact Finset.sum_eq_zero (fun b hb => if_neg (hm b hb))
+    exact Finset.sum_eq_zero (fun b hb => ite_eq_right (hm b hb))
   set T : (Fin l → ℤ) → WithTop ℤ := fun b => w (c b) + (((∑ j, u j * b j : ℤ)) : WithTop ℤ) with hT
   set s : ℤ := N * ∑ j, u j with hs
   have h2 : gaussValue w u P = D.inf T + (s : WithTop ℤ) := by

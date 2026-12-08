@@ -30,8 +30,8 @@ theorem exists_norm_eq_one_norm_sub_eq_one [Desingularization.PerfectBaseField k
     have h := hG.2 (MvPolynomial.X i - MvPolynomial.X j) (Finsupp.single i 1)
     have hc : (MvPolynomial.X i - MvPolynomial.X j : MvPolynomial (Fin (S.card + 1)) (⊥ : IntermediateField k Ω)).coeff
         (Finsupp.single i 1) = 1 := by
-      rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_X, if_pos rfl,
-        if_neg (fun h => hij (Finsupp.single_left_injective one_ne_zero h).symm), sub_zero]
+      rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_X, MvPolynomial.coeff_X, ite_eq_left rfl,
+        ite_eq_right (fun h => hij (Finsupp.single_left_injective one_ne_zero h).symm), sub_zero]
     rw [hc] at h
     rw [MvPolynomial.eval₂_sub, MvPolynomial.eval₂_X, MvPolynomial.eval₂_X] at h
     simp only [map_one, one_pow, Finset.prod_const_one, mul_one] at h

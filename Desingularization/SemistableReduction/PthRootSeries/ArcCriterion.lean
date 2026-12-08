@@ -79,7 +79,7 @@ theorem arcCriterion_of_infinite_perfect {k : Type u} [Field k] [Desingularizati
     rcases Nat.eq_zero_or_pos d with rfl | hd
     · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_sub, hψ0, PowerSeries.constantCoeff_C]
       simp [coeffFieldToClosure, hc₁0]
-    · rw [map_sub, PowerSeries.coeff_C, if_neg hd.ne', sub_zero]
+    · rw [map_sub, PowerSeries.coeff_C, ite_eq_right hd.ne', sub_zero]
       refine (hψK _ (coeffEmbedding_mem_coeffField hT _) d hd).trans ?_
       have hu : ‖(Z.κ (Y.T.u m))‖ ≤ 1 := by
         rw [Z.κ_iso]; exact (Y.T.opb.2 0 (fun _ => ⟨0, (Fact.out : p.Prime).pos⟩)).2 m

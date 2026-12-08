@@ -63,7 +63,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨s, hs⟩ : ∃ s : c.A, s = ⟨_, hn⟩ := ⟨_, rfl⟩
   let a : Fin c.n → ℤ := fun i => if i ∈ c.C.xs then -(n : ℤ) else 0
   refine ⟨s, (∏ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i) * ∏ j, X'.v j ^ d j,
-    ⟨a, d, fun i hi => if_neg hi, rfl⟩, ?_⟩
+    ⟨a, d, fun i hi => ite_eq_right hi, rfl⟩, ?_⟩
   have hy0 : algebraMap K K' (coordinateProduct c) ≠ 0 := (map_ne_zero_iff _ (algebraMap K K').injective).2 (invertedElement_ne_zero hB c)
   have e1 : (∏ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i) = (algebraMap K K' (coordinateProduct c)) ^ (-(n : ℤ)) := by
     have : ∀ i, (algebraMap K K' ((c.xA i : c.A) : K)) ^ a i =

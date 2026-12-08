@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   rw [e, untiltFieldNorm_one hC hξ, LaurentExpansion.untiltFieldNorm_neg hC (ChartDistanceProperties.untiltNormIsValuation V) hξ] at h2
   refine le_antisymm (h1.trans (max_le (hz.trans hδ.le) le_rfl)) ?_
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   rcases le_max_iff.1 h2 with h | h
   · exact absurd h (not_le.2 hlt)
   · exact absurd (h.trans hz) (not_le.2 hδ)

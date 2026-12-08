@@ -82,12 +82,12 @@ theorem reduceMod_eq_C_of_congrMod {E : Type u} [CommRing E] (tl : E →+* R ⧸
   split_ifs with hd
   · rw [← hxe, Ideal.Quotient.eq]
     refine Ideal.mem_span_singleton'.2 ⟨r, Subtype.ext ?_⟩
-    rw [if_pos hd] at hr
+    rw [ite_eq_left hd] at hr
     simp only [MulMemClass.coe_mul, AddSubgroupClass.coe_sub]
     exact hr
   · rw [Ideal.Quotient.eq_zero_iff_mem]
     refine Ideal.mem_span_singleton'.2 ⟨r, Subtype.ext ?_⟩
-    rw [if_neg hd, sub_zero] at hr
+    rw [ite_eq_right hd, sub_zero] at hr
     simp only [MulMemClass.coe_mul]
     exact hr
 

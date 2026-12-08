@@ -119,7 +119,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hballQ := hQ.2.2.1
     obtain ⟨j', τ', hlQ, hsc, hd⟩ := hBR K K' p O V hAC hCy F₀.π F₀.X
       (Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.SeparatedSpaceBall.isSeparatedSpace_of_isNormalVariety F₀.var) _ c P Q j τ _ false hl hr1.le (fun _ => hr1) hballQ
-    rw [if_neg Bool.false_ne_true, hrad] at hd
+    rw [ite_eq_right Bool.false_ne_true, hrad] at hd
     rw [key Q hQ j' τ' hlQ hsc hd]
     refine Finset.sup'_le _ _ fun i _ => le_trans ?_ (Finset.le_sup' _ (Finset.mem_univ i))
     rw [mul_comm]

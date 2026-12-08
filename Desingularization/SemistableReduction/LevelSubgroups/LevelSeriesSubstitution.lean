@@ -18,7 +18,7 @@ lemma hasSubst_levelSeries : HasSubst Y.w := hasSubst_of_constantCoeff_zero (con
 
 lemma constantCoeff_extendVars (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : constantCoeff (extendVars hj f) = constantCoeff f := by
   have h0 : SupportInBase j (0 : Fin n →₀ ℕ) := fun m hm => by simp at hm
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_extendVars, if_pos h0,
+  rw [← coeff_zero_eq_constantCoeff_apply, coeff_extendVars, ite_eq_left h0,
     ← coeff_zero_eq_constantCoeff_apply]
   congr 1; ext m; simp [restrictBase]
 

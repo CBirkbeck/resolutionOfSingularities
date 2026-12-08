@@ -112,14 +112,14 @@ private theorem excVar_of_mem (hU : IsAffineOpen U) (Z : X.IdealSheafData)
     (cc : EtaleChart p U m) (SS : Finset (Fin m)) (ss : Fin m) (j : Fin m)
     (h : j ∈ SS.erase ss) :
     excVar hU Z cc SS ss j = MvPolynomial.X ⟨j, h⟩ :=
-  dif_pos h
+  dite_eq_left h
 
 private theorem excVar_of_not_mem (hU : IsAffineOpen U) (Z : X.IdealSheafData)
     (cc : EtaleChart p U m) (SS : Finset (Fin m)) (ss : Fin m) (j : Fin m)
     (h : j ∉ SS.erase ss) :
     excVar hU Z cc SS ss j =
       MvPolynomial.C ((Ideal.Quotient.mk (Z.ideal ⟨U, hU⟩)) (cc.coord j)) :=
-  dif_neg h
+  dite_eq_right h
 
 private def excEval (hU : IsAffineOpen U) (Z : X.IdealSheafData)
     (cc : EtaleChart p U m) (SS : Finset (Fin m)) (ss : Fin m) :
@@ -153,13 +153,13 @@ private theorem excEval_presRel (hU : IsAffineOpen U) (Z : X.IdealSheafData)
   have hsnot : s ∉ S.erase s := fun hc => (Finset.mem_erase.mp hc).1 rfl
   rw [hpr]
   by_cases h : i ∈ S ∧ i ≠ s
-  · rw [if_pos h, map_sub, map_mul, excEval_X, excEval_X, excEval_C,
+  · rw [ite_eq_left h, map_sub, map_mul, excEval_X, excEval_X, excEval_C,
       excVar_of_not_mem hU Z c S s s hsnot,
       coord_class_eq_zero hU Z hZ s hs, coord_class_eq_zero hU Z hZ i h.1, map_zero,
       mul_zero, sub_zero]
   · have hnot : i ∉ S.erase s := fun hc =>
       h ⟨(Finset.mem_erase.mp hc).2, (Finset.mem_erase.mp hc).1⟩
-    rw [if_neg h, map_sub, excEval_X, excEval_C,
+    rw [ite_eq_right h, map_sub, excEval_X, excEval_C,
       excVar_of_not_mem hU Z c S s i hnot, sub_self]
 
 private theorem excEval_eq_zero_of_mem_span (hU : IsAffineOpen U) (Z : X.IdealSheafData)

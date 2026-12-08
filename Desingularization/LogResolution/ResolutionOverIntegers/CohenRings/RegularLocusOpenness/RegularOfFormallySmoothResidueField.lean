@@ -14,7 +14,7 @@ theorem spanFinrank_le_height_maximalIdeal_of_formallySmooth (F : Type*) [Field 
   classical
   have hx : ∀ i, x i ∈ maximalIdeal C := fun i => hxs.le (Ideal.subset_span ⟨i, rfl⟩)
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨s, hsmin, hscard⟩ := Ideal.exists_finset_card_eq_height_of_isNoetherianRing (maximalIdeal C)
   have hrad : maximalIdeal C ≤ (Ideal.span (s : Set C)).radical := by
     rw [Ideal.radical_eq_sInf]

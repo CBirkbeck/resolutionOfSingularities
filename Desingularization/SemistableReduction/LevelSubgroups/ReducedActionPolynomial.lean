@@ -17,7 +17,7 @@ lemma residue_mem_residueSubfield_of_mem {P : Type u} [NormedField P] [IsUltrame
     (ha : a ∈ A) : residue a ∈ residueSubfield A := by
   by_cases h : ‖a‖ ≤ 1
   · exact residue_mem_residueSubfield ha h
-  · rw [residue, dif_neg h]; exact (residueSubfield A).zero_mem
+  · rw [residue, dite_eq_right h]; exact (residueSubfield A).zero_mem
 
 section
 variable {κ : Type u} [Field κ] {m : ℕ} {F : Subfield κ}

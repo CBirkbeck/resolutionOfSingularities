@@ -99,7 +99,7 @@ theorem PartialCohenSubring.exists_ge_residueMap_eq_of_isIntegral [Fact p.Prime]
     simp only [coeff_map, coeff_zero] at this
     exact congrArg Subtype.val this
   let ι' : Ω → κ := fun x => if h : x ∈ A then ψ ⟨x, h⟩ else 0
-  have hι' : ∀ x (h : x ∈ A), ι' x = ψ ⟨x, h⟩ := fun x h => dif_pos h
+  have hι' : ∀ x (h : x ∈ A), ι' x = ψ ⟨x, h⟩ := fun x h => dite_eq_left h
   have hι'ev : ∀ g : a.S[X], ι' (aeval β g) = aeval α g := fun g => by rw [hι' _ (hmemA g), hψev]
   have haA : ∀ x ∈ a.S, x ∈ A := fun x hx => A.algebraMap_mem (⟨x, hx⟩ : a.S)
   have hι'a : ∀ x ∈ a.S, ι' x = a.ι x := by

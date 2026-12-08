@@ -30,9 +30,9 @@ theorem seminorm_eq_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint Vp
   unfold UntiltPoint.seminorm
   by_cases hf : f ∈ P.R
   · have hf' : ι f ∈ P'.R := by rw [hR] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hη f hf hf', untiltFieldNorm_cast hξ]
+    rw [dite_eq_left hf, dite_eq_left hf', hη f hf hf', untiltFieldNorm_cast hξ]
   · have hf' : ι f ∉ P'.R := fun h' => hf (by rw [hR]; exact h')
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 theorem isCenter_of_isRestriction {ι : K →ₐ[Λ] K'} {P' : UntiltPoint Vp Λ K' t} {P : UntiltPoint Vp Λ K t} (h : UntiltPointRestriction.IsRestriction ι P' P)
     {R' : Subalgebra Λ K'} {R₀ : Subalgebra Λ K} (hc : IsCenter P' R') (h1 : ∀ x ∈ R₀, ι x ∈ R')
@@ -65,7 +65,7 @@ theorem monomialNormEqLiftValue : MonomialNormEqLiftValue.{u} := by
   obtain ⟨hR, -, -, -, hη⟩ := hj
   have hle1 : ∀ f ∈ D.R, w'.v f ≤ 1 := by
     intro f hf
-    rw [hw'.2]; unfold UntiltPoint.seminorm; rw [dif_pos (hR ⟨f, hf⟩)]
+    rw [hw'.2]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hR ⟨f, hf⟩)]
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨f, hf⟩)
     rw [hη ⟨f, hf⟩ s hs]
     exact_mod_cast (cy.2.2.2.2.2.2 _).2 ⟨_, rfl⟩

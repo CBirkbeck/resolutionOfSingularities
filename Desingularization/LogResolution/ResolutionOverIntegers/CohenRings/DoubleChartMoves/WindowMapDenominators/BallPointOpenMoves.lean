@@ -61,7 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hψ : IsOpenUnitBallPoint Vp ε ψ) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift Vp C (ψ.toRingHom.comp J) τ := by
   refine ⟨fun i hi => ?_, hj.2⟩
   obtain ⟨w, hw, e⟩ := hj.1 i hi
-  have hν : C.logFactor i = C.coord i := if_pos hi
+  have hν : C.logFactor i = C.coord i := ite_eq_left hi
   have hlt : Vp.v (ρ * ε (Fin.castAdd l i)) < 1 := by
     rw [Vp.v.map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le (Vp.le_one _)) (hψ.1 _)
@@ -176,7 +176,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       refine ⟨hs, ?_⟩
       show Q.seminorm (algebraMap K K' a) ≤ 1
       obtain ⟨-, -, -, -, -, h6, -⟩ := hCy Q.ξ Q.dist
-      unfold UntiltPoint.seminorm; rw [dif_pos hs, hη, h6]
+      unfold UntiltPoint.seminorm; rw [dite_eq_left hs, hη, h6]
       exact_mod_cast hnO _ _
     · obtain ⟨hs, hη⟩ := hQB a y hy
       exact ⟨hs, hη.symm⟩
@@ -189,9 +189,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hIn : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom Λ K K') P₁ Q
       (Real.toNNReal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P₁ ^ N)) true := by
     refine ⟨D.cB, j₁.comp D.B.L.Φ, ψ.toRingHom.comp ιB, τB, τB, hLOP, hLOQ, hSame, ?_⟩
-    rw [if_pos rfl, hr]; exact hdV
+    rw [ite_eq_left rfl, hr]; exact hdV
   refine ⟨Q, hQξ, ⟨hP₁X, hQTilt, hIn, fun i => ?_⟩, hQB, hQv⟩
   obtain ⟨vb, c, h1, h2, h3⟩ := hT i
-  exact ⟨vb, c, h1, h2, by rw [if_pos rfl]; exact h3⟩
+  exact ⟨vb, c, h1, h2, by rw [ite_eq_left rfl]; exact h3⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BallPointReading

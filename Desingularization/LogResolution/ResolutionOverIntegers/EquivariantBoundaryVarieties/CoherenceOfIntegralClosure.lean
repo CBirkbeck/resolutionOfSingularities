@@ -51,7 +51,7 @@ theorem idealIntegralClosure_eq_spanIn_of_isLocalizationOf (hB : ChartAxioms k) 
           refine Finset.sum_congr rfl fun i hi => ?_
           have hi' := Finset.mem_range.1 hi
           dsimp only
-          rw [if_pos ⟨by omega, by omega⟩, mul_pow]
+          rw [ite_eq_left ⟨by omega, by omega⟩, mul_pow]
           rw [show B ^ n = B ^ (n - i) * B ^ i by rw [← pow_add, Nat.sub_add_cancel hi'.le]]
           ring
         rw [hs, mul_pow, ← mul_add, he, mul_zero]

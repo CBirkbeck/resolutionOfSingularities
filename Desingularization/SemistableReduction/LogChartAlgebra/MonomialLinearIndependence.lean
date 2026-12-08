@@ -73,7 +73,7 @@ theorem monomialsLinearIndependent_of_algebraicIndependent {r c d : ℕ} (e : Fi
   rw [Finset.sum_eq_single t0] at hc
   · simpa using hc
   · intro t ht hne
-    rw [if_neg]
+    rw [ite_eq_right]
     exact fun h' => hne (hinj t ht t0 ht0 h')
   · intro h'; exact absurd ht0 h'
 

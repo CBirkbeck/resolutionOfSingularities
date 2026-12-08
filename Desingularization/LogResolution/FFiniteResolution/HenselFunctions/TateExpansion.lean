@@ -165,7 +165,7 @@ theorem exists_solution_withResidue_of_differentialAt_surjective (I : Ideal A) {
   have hS : ∀ π : A →+* F, IsAdmissible I π → ∃! y, P.IsSolutionAt π y := fun π hπ => UniqueSolutionOnBall.existsUnique_isSolutionAt_of_isAdmissible P π hπ
   let sol : (A →+* F) → Fin P.m → F := fun π => if h : IsAdmissible I π then (hS π h).exists.choose else 0
   have hsol : ∀ π, IsAdmissible I π → P.IsSolutionAt π (sol π) := fun π h => by
-    simp only [sol, h, dif_pos]
+    simp only [sol, h, dite_eq_left]
     exact (hS π h).exists.choose_spec
   refine ⟨fun π => sol π ∘ em, fun Q => ⟨P, rename f Q, ?_, fun π hπ y hy => ?_⟩,
     fun π hπ => ⟨fun j => ?_, fun a => ?_, fun y' h1 h2 => ?_⟩⟩

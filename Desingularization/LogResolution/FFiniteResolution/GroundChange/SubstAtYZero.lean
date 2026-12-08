@@ -127,12 +127,12 @@ lemma restrictYZero_rename_inl {m M1 : ℕ} (G : MvPowerSeries (Fin m) E) :
     restrictYZero (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) = G := by
   ext J
   change coeff (Finsupp.mapDomain Sum.inl J) (rename _ G) = _
-  rw [coeff_rename_of_embedding, if_pos]
+  rw [coeff_rename_of_embedding, ite_eq_left]
   · congr 2
     ext l
     simp [Finsupp.comapDomain_apply, Finsupp.mapDomain_apply_of_injective Sum.inl_injective]
   · intro t ht
-    exact Finsupp.mapDomain_notin_range _ _ ht
+    exact Finsupp.mapDomain_of_notMem_range _ _ ht
 
 lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E} (hG : Desingularization.NonarchimedeanAnalysis.IsRestricted G) {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) :
     IsWeightedRestricted 1 ε (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G) := by
@@ -140,7 +140,7 @@ lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E}
   intro δ hδ
   apply ((hG δ hδ).image (Finsupp.mapDomain Sum.inl)).subset
   intro K hK
-  simp only [Set.mem_setOf_eq, one_pow, mul_one] at hK
+  simp only [Set.mem_ofPred_eq, one_pow, mul_one] at hK
   have hle : δ ≤ ‖coeff K (rename (⟨Sum.inl, Sum.inl_injective⟩ : Fin m ↪ Fin m ⊕ Fin M1) G)‖ :=
     hK.trans (mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ h0 h1))
   rw [coeff_rename_of_embedding] at hle
@@ -149,7 +149,7 @@ lemma isWeightedRestricted_rename_inl {m M1 : ℕ} {G : MvPowerSeries (Fin m) E}
     ext t
     rcases t with l | r
     · simp [Finsupp.mapDomain_apply_of_injective Sum.inl_injective, Finsupp.comapDomain_apply]
-    · rw [Finsupp.mapDomain_notin_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
+    · rw [Finsupp.mapDomain_of_notMem_range _ _ (by rintro ⟨l, hl⟩; cases hl)]
       exact (h _ (by rintro ⟨l, hl⟩; cases hl)).symm
   · simp at hle; linarith
 

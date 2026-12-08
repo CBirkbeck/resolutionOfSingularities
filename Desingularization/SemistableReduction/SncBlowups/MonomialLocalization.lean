@@ -24,11 +24,11 @@ theorem hasCoeffsIn_mul {σ : Type} {Z : Subalgebra k K} {a b : MvPowerSeries σ
 def seriesCoeffSubalgebra {σ : Type} (Z : Subalgebra k K) (τ : SeriesAlgHom k K σ) : Subalgebra k K where
   carrier := {f | HasCoeffsIn (Z : Set K) (τ f)}
   mul_mem' := by
-    intro a b ha hb; simp only [Set.mem_setOf_eq, map_mul]; exact hasCoeffsIn_mul ha hb
+    intro a b ha hb; simp only [Set.mem_ofPred_eq, map_mul]; exact hasCoeffsIn_mul ha hb
   add_mem' := by
-    intro a b ha hb d; simp only [Set.mem_setOf_eq, map_add]; exact Z.add_mem (ha d) (hb d)
+    intro a b ha hb d; simp only [Set.mem_ofPred_eq, map_add]; exact Z.add_mem (ha d) (hb d)
   algebraMap_mem' := by
-    intro c; simp only [Set.mem_setOf_eq, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
+    intro c; simp only [Set.mem_ofPred_eq, AlgHom.commutes, MvPowerSeries.algebraMap_apply]
     exact hasCoeffsIn_C (Z.algebraMap_mem c)
 
 theorem mem_seriesCoeffSubalgebra {σ : Type} {Z : Subalgebra k K} {τ : SeriesAlgHom k K σ} {f : K} : f ∈ seriesCoeffSubalgebra Z τ ↔ HasCoeffsIn (Z : Set K) (τ f) :=

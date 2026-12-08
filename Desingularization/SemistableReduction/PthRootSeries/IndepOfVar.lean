@@ -30,7 +30,7 @@ theorem IndepOfVar.mul {i : Fin m} {F G : MvPowerSeries (Fin m) S} (hF : IndepOf
 
 theorem indepOfVar_one (i : Fin m) : IndepOfVar i (1 : MvPowerSeries (Fin m) S) := by
   classical
-  intro J hJ; rw [coeff_one, if_neg]; rintro rfl; exact hJ rfl
+  intro J hJ; rw [coeff_one, ite_eq_right]; rintro rfl; exact hJ rfl
 
 theorem IndepOfVar.pow {i : Fin m} {F : MvPowerSeries (Fin m) S} (hF : IndepOfVar i F) (e : ℕ) :
     IndepOfVar i (F ^ e) := by
@@ -50,7 +50,7 @@ theorem IndepOfVar.prod {ι : Type*} (s : Finset ι) {i : Fin m} (F : ι → MvP
 theorem indepOfVar_C_add_X (a : S) {k i : Fin m} (hk : k ≠ i) : IndepOfVar i (C a + X k) := by
   classical
   intro J hJ
-  rw [map_add, coeff_C, coeff_X, if_neg, if_neg, add_zero]
+  rw [map_add, coeff_C, coeff_X, ite_eq_right, ite_eq_right, add_zero]
   · rintro rfl; exact hJ (by simp [hk])
   · rintro rfl; exact hJ (by simp)
 
@@ -90,7 +90,7 @@ theorem coeff_single_C_add_X_pow (a : S) (i : Fin m) (e n : ℕ) :
     rw [this, coeff_C_mul, coeff_X_pow]
     by_cases h : t = n
     · subst h; simp
-    · rw [if_neg, if_neg h, mul_zero]
+    · rw [ite_eq_right, ite_eq_right h, mul_zero]
       intro h'; exact h (Finsupp.single_injective i h').symm
   simp only [ht]
   rw [Finset.sum_ite_eq']
@@ -273,11 +273,11 @@ theorem exists_expand_subst_of_isKilledByHasseDerivs {β : Fin m → Desingulari
       simp only [scaleAddIndex_mod]
       by_cases hrr : r = r₀
       · subst hrr
-        rw [if_pos, if_pos rfl, Nat.choose_self, Nat.cast_one, one_mul]
+        rw [ite_eq_left, ite_eq_left rfl, Nat.choose_self, Nat.cast_one, one_mul]
         intro k; by_cases hk : k = i
         · subst hk; simp [s]
         · simp [s, Function.update_of_ne hk]
-      · rw [if_neg hrr]
+      · rw [ite_eq_right hrr]
         split_ifs with hc
         · have hk' : ∀ k, k ≠ i → r k = r₀ k := by
             intro k hk; have := hc k

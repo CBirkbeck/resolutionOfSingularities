@@ -638,18 +638,18 @@ lemma coeff_aevalLastVar {K : Type*} [Field K] {a : ℕ} (p : MvPolynomial (Fin 
       rw [Fintype.prod_eq_single (Fin.last a) (fun k hk => by rw [hu k hk, pow_zero])]
       simp only [↓reduceIte, Polynomial.algebraMap_eq, Polynomial.coeff_C_mul_X_pow]
       by_cases hj : j = u (Fin.last a)
-      · rw [if_pos hj, if_pos]
+      · rw [ite_eq_left hj, ite_eq_left]
         rw [hj]
         exact hu'
-      · rw [if_neg hj, if_neg]
+      · rw [ite_eq_right hj, ite_eq_right]
         intro h
         apply hj
         rw [h]
         simp
     · push Not at hu
       obtain ⟨k, hk, huk⟩ := hu
-      rw [Finset.prod_eq_zero (Finset.mem_univ k) (by rw [if_neg hk, zero_pow huk]), mul_zero,
-        Polynomial.coeff_zero, if_neg]
+      rw [Finset.prod_eq_zero (Finset.mem_univ k) (by rw [ite_eq_right hk, zero_pow huk]), mul_zero,
+        Polynomial.coeff_zero, ite_eq_right]
       intro h
       apply huk
       rw [h]
@@ -705,7 +705,7 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
     have h1 : MvPolynomial.coeff m₀ P = coeff m₀ H := by
       simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
       rw [Finset.sum_ite_eq']
-      rw [if_pos]
+      rw [ite_eq_left]
       rw [hS, Finset.mem_filter, mem_degreeLE]
       exact ⟨le_of_eq hm₀d, hm₀d⟩
     rw [h0, MvPolynomial.coeff_zero_apply] at h1
@@ -745,8 +745,8 @@ lemma exists_isRegularInLastVar_linearChangeSeries {K : Type u} [Field K] [Infin
       refine Finset.sum_congr rfl (fun d _ => ?_)
       rw [Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
       by_cases h : d.degree = D₀
-      · rw [if_pos h, if_pos h.symm]
-      · rw [if_neg h, if_neg (Ne.symm h), mul_zero]
+      · rw [ite_eq_left h, ite_eq_left h.symm]
+      · rw [ite_eq_right h, ite_eq_right (Ne.symm h), mul_zero]
     constructor
     · rw [hcoef, ← hevalP]
       exact hvP

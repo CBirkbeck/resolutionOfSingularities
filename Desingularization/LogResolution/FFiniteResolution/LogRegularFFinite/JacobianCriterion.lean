@@ -194,7 +194,7 @@ theorem det_extendRowByZero_mem_span_minors (A : Subalgebra k K) {n : ℕ} (w : 
   · obtain ⟨j, hj⟩ := hc
     rw [Matrix.det_eq_zero_of_column_eq_zero j (fun r => by rw [Matrix.of_apply, hj, ← hvw r]; rfl)]
     exact Submodule.zero_mem _
-  · push_neg at hc
+  · push Not at hc
     have hex : ∀ j, ∃ c, sumMapSome c = C j := by
       intro j
       have hcj := hc j
@@ -292,7 +292,7 @@ theorem span_jacobianMinors {q : ℕ} (θ : Fin q → K) (D : ℕ) (A : Subalgeb
       rw [Matrix.of_apply, Matrix.submatrix_apply, jacobianAt_apply, hgw]
       rfl
     · simp only [Function.Injective] at hC
-      push_neg at hC
+      push Not at hC
       obtain ⟨i, j, hij, hne⟩ := hC
       rw [Matrix.det_zero_of_column_eq hne (fun r => by rw [Matrix.of_apply, Matrix.of_apply, hij])]
       exact Submodule.zero_mem _
@@ -321,7 +321,7 @@ theorem jacobianRowInRing_mul {σ : Type} (θ : σ → B) (f g : MvPolynomial σ
 
 theorem coeffDeriv_X {σ : Type} (m : Fin e) (i : σ) : coeffDeriv (δ m) (X i : MvPolynomial σ k) = 0 := by
   classical
-  ext d; rw [coeff_coeffDeriv, coeff_X', MvPolynomial.coeff_zero_apply]; split_ifs <;> simp
+  ext d; rw [coeff_coeffDeriv, coeff_X, MvPolynomial.coeff_zero_apply]; split_ifs <;> simp
 
 theorem sum_jacobianRowInRing_X_smul {σ : Type} [Fintype σ] {M : Type u} [AddCommGroup M] [Module B M] (θ : σ → B) (i : σ)
     (v : σ ⊕ Fin e → M) : ∑ c, jacobianRowInRing δ θ (X i) c • v c = v (Sum.inl i) := by
@@ -372,8 +372,8 @@ theorem derivation_algebraMap_eq_sum_pBasis (p : ℕ) (hpB : (p : B) = 0) (hpk :
     rw [Derivation.leibniz_pow, smul_eq_mul, nsmul_eq_mul, hpk, zero_mul, map_zero, zero_smul]
   have Es : ∀ m', E (s m') = 0 := by
     intro m'
-    rw [hE, sub_eq_zero, Finset.sum_eq_single m' (fun m _ hm => by rw [hδ, if_neg hm, map_zero, zero_smul])
-      (fun h => absurd (Finset.mem_univ _) h), hδ, if_pos rfl, map_one, one_smul]
+    rw [hE, sub_eq_zero, Finset.sum_eq_single m' (fun m _ hm => by rw [hδ, ite_eq_right hm, map_zero, zero_smul])
+      (fun h => absurd (Finset.mem_univ _) h), hδ, ite_eq_left rfl, map_one, one_smul]
   have Eone : E 1 = 0 := by
     have h := Emul 1 1
     rw [mul_one, RingHom.map_one, one_smul] at h
@@ -472,7 +472,7 @@ theorem det_smul_mem_span_letterDifferentials (p : ℕ) (hpB : (p : B) = 0) (hpk
         simp only [Finset.smul_sum, smul_smul]
         rw [Finset.sum_comm]
         simp only [← Finset.sum_smul, ← Matrix.mul_apply, Matrix.adjugate_mul, Matrix.smul_apply, Matrix.one_apply,
-          smul_eq_mul, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+          smul_eq_mul, mul_ite, mul_one, mul_zero, ite_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
       rw [key]
       exact Submodule.sum_mem _ (fun r _ => T.smul_mem _ (hu r))
     · exact T.smul_mem _ (Submodule.subset_span ⟨c, hc, rfl⟩)
@@ -491,7 +491,7 @@ theorem exists_fin_range_of_card_le {α M : Type*} [Zero M] (F : Finset α) (f :
   obtain ⟨emb⟩ := Function.Embedding.nonempty_of_card_le hc
   refine ⟨fun j => if h : ∃ c : F, emb c = j then f h.choose else 0, fun c hcF => ⟨emb ⟨c, hcF⟩, ?_⟩⟩
   have h : ∃ c' : F, emb c' = emb ⟨c, hcF⟩ := ⟨_, rfl⟩
-  simp only [dif_pos h]
+  simp only [dite_eq_left h]
   rw [emb.injective h.choose_spec]
 end
 
@@ -530,7 +530,7 @@ theorem exists_det_ne_zero_of_linearIndependent {l : ℕ} (w : Fin l → ι → 
       rw [← hC j]
     rw [this]
     exact hb'li.comp eb eb.injective
-  have hu := Matrix.linearIndependent_cols_iff_isUnit.1 hli
+  have hu := Matrix.linearIndependent_col_iff_isUnit.1 hli
   exact (Matrix.isUnit_iff_isUnit_det _).1 hu |>.ne_zero
 
 theorem exists_injective_minor_det_ne_zero (S : Set (ι → κ)) (V : Submodule κ (ι → κ)) (D : ℕ) (hV : Module.finrank κ V ≤ D)
@@ -630,8 +630,8 @@ theorem derivationValue_pBasis (s : Fin e → k) (hδ : ∀ m m', δ m (s m') = 
   rw [← aeval_C (σ := σ) θ (s m), derivationValue_aeval δ θ hsurj a ha, Fintype.sum_sum_type]
   have h1 : ∑ j : σ, jacobianRowInRing δ θ (C (s m)) (Sum.inl j) • a (Sum.inl j) = 0 :=
     Finset.sum_eq_zero (fun j _ => by rw [jacobianRowInRing_C_inl]; exact zero_smul _ _)
-  rw [h1, zero_add, Finset.sum_eq_single m (fun m' _ hm' => by rw [jacobianRowInRing_C_inr, hδ, if_neg hm', map_zero, zero_smul])
-    (fun h => absurd (Finset.mem_univ m) h), jacobianRowInRing_C_inr, hδ, if_pos rfl, map_one, one_smul]
+  rw [h1, zero_add, Finset.sum_eq_single m (fun m' _ hm' => by rw [jacobianRowInRing_C_inr, hδ, ite_eq_right hm', map_zero, zero_smul])
+    (fun h => absurd (Finset.mem_univ m) h), jacobianRowInRing_C_inr, hδ, ite_eq_left rfl, map_one, one_smul]
 end
 
 section

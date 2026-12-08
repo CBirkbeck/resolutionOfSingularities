@@ -120,7 +120,7 @@ theorem coordinateNormAtCenter_eq_of_chartDistance_lt_one (V : PerfectCompleteVa
     coordinateNormAtCenter V C τ₀' i = coordinateNormAtCenter V C τ₀ i := by
   by_cases hi : i ∈ C.xs
   · rw [← untiltNorm_logFactor_eq_coordinateNormAtCenter V hN hy' hj' i, ← untiltNorm_logFactor_eq_coordinateNormAtCenter V hN hy' hj i]
-    have hν : C.logFactor i = C.coord i := if_pos hi
+    have hν : C.logFactor i = C.coord i := ite_eq_left hi
     have h1 := untiltNorm_coord_sub_le_chartDistance_mul V hN hy' hj i
     have h2 := untiltNorm_logFactor_eq_coordinateNormAtCenter V hN hy' hj i
     rw [hν] at h2 ⊢

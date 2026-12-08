@@ -34,7 +34,7 @@ lemma hasseDeriv_C (I : Fin j →₀ ℕ) (c : P) : hasseDeriv I (C c : Desingul
   split_ifs with h
   · subst h; exact hasseDeriv_zero_apply _
   · ext J
-    rw [coeff_hasseDeriv, coeff_C, if_neg (fun h' => h (eq_zero_of_add_eq_zero_right h')), mul_zero, map_zero]
+    rw [coeff_hasseDeriv, coeff_C, ite_eq_right (fun h' => h (eq_zero_of_add_eq_zero_right h')), mul_zero, map_zero]
 
 lemma prod_eq_add_of_eq_add_at (F G H : Fin j → P) (b : Fin j) (hs : ∀ s, s ≠ b → G s = F s ∧ H s = F s)
     (hb : F b = G b + H b) : ∏ s, F s = ∏ s, G s + ∏ s, H s := by
@@ -70,7 +70,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     obtain ⟨J', rfl⟩ := le_iff_exists_add.1 hJ
     have h1 : Finsupp.single b 1 ≤ Finsupp.single b 1 + J' + (Finsupp.single b 1 + K') :=
       Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_pos hK, coeff_X_mul_eq_ite, if_pos hJ, coeff_hasseDeriv, coeff_hasseDeriv, add_tsub_cancel_left,
+    rw [ite_eq_left h1, ite_eq_left hK, coeff_X_mul_eq_ite, ite_eq_left hJ, coeff_hasseDeriv, coeff_hasseDeriv, add_tsub_cancel_left,
       add_tsub_cancel_left, show Finsupp.single b 1 + J' + (Finsupp.single b 1 + K') - Finsupp.single b 1 =
         J' + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) by rw [add_assoc, add_tsub_cancel_left],
       show Finsupp.single b 1 + J' + K' = J' + (Finsupp.single b 1 + K' : Fin j →₀ ℕ) by abel]
@@ -91,7 +91,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
     have hJb : J b = 0 := by
       by_contra h; exact hJ (Finsupp.single_le_iff.2 (by omega))
     have h1 : Finsupp.single b 1 ≤ J + (Finsupp.single b 1 + K') := Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_pos hK, coeff_X_mul_eq_ite, if_neg hJ, coeff_hasseDeriv, add_tsub_cancel_left,
+    rw [ite_eq_left h1, ite_eq_left hK, coeff_X_mul_eq_ite, ite_eq_right hJ, coeff_hasseDeriv, add_tsub_cancel_left,
       show J + (Finsupp.single b 1 + K') - Finsupp.single b 1 = J + K' by
         rw [add_left_comm, add_tsub_cancel_left]]
     rw [zero_add]
@@ -104,7 +104,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
       by_contra h; exact hK (Finsupp.single_le_iff.2 (by omega))
     obtain ⟨J', rfl⟩ := le_iff_exists_add.1 hJ
     have h1 : Finsupp.single b 1 ≤ Finsupp.single b 1 + J' + K := Finsupp.single_le_iff.2 (by simp; omega)
-    rw [if_pos h1, if_neg hK, coeff_X_mul_eq_ite, if_pos hJ, coeff_hasseDeriv, add_tsub_cancel_left, map_zero,
+    rw [ite_eq_left h1, ite_eq_right hK, coeff_X_mul_eq_ite, ite_eq_left hJ, coeff_hasseDeriv, add_tsub_cancel_left, map_zero,
       add_zero, show Finsupp.single b 1 + J' + K - Finsupp.single b 1 = J' + K by
         rw [add_assoc, add_tsub_cancel_left]]
     congr 1
@@ -118,7 +118,7 @@ lemma hasseDeriv_X_mul (K : Fin j →₀ ℕ) (b : Fin j) (f : Desingularization
       by_contra h; exact hJ (Finsupp.single_le_iff.2 (by omega))
     have h1 : ¬ Finsupp.single b 1 ≤ J + K := fun h => by
       have := Finsupp.single_le_iff.1 h; simp [hJb, hKb] at this
-    rw [if_neg h1, if_neg hK, coeff_X_mul_eq_ite, if_neg hJ]; simp
+    rw [ite_eq_right h1, ite_eq_right hK, coeff_X_mul_eq_ite, ite_eq_right hJ]; simp
 
 end
 

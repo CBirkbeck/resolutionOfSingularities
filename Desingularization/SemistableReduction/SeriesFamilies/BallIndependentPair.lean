@@ -109,7 +109,7 @@ theorem ballAddsIndependentPair_of_taylorBall (hb : BirationalAlgebra.Subalgebra
       have hYu : HasUnitCoeff z (Y - constantPartInAddedVars Y) := by
         refine ⟨inrMultiIndex e, ?_⟩
         rw [map_sub, coeff_inrMultiIndex_constantPartInAddedVars he, sub_zero, hYdef, map_add, ← hde, coeff_inrMultiIndex_compExpand hmw, coeff_one,
-          if_neg (inrMultiIndex_ne_zero he), add_zero]
+          ite_eq_right (inrMultiIndex_ne_zero he), add_zero]
         exact hue
       refine ⟨PairScaling.hasCoeffsIn_mul hG hY, hG, ⟨0, hbG0⟩, ?_⟩
       rw [mul_mul_constantPart_sub_eq]

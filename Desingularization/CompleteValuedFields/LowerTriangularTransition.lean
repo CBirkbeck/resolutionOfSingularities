@@ -136,7 +136,7 @@ lemma isLowerTriangular_map_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r
     (T : G.E →+* H) : IsLowerTriangular (M.map T) := fun a c h => by simp [hF.1 a c h]
 
 lemma det_ne_zero_of_isSeparableTriangularFrame {r' : ℕ} {b' : Fin r' → G.E} (hF : IsSeparableTriangularFrame G β k M b') : M.det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular M (blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
+  rw [Matrix.det_of_isLowerTriangular M (blockTriangular_of_isLowerTriangular (fun a c h => hF.1 a c h))]
   refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
   obtain ⟨c, hc, hM⟩ := hF.2.1 a
   rw [hM]; exact (map_ne_zero (G.ψ.comp (algebraMap P G.O))).mpr hc

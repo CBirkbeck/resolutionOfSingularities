@@ -9,17 +9,17 @@ namespace ToricPointFractions
 variable {k : Type u} [Field k] {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω] [Algebra k Ω]
 
 theorem normValuation_lt_iff {z z' : Ω} : normValuation Ω z < normValuation Ω z' ↔ ‖z‖ < ‖z'‖ := by
-  rw [NormedField.valuation_apply, NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm,
-    coe_nnnorm]
+  rw [NormedField.valuation_apply, NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm,
+    coe_nnNorm]
 
 theorem normValuation_lt_one_iff {z : Ω} : normValuation Ω z < 1 ↔ ‖z‖ < 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_lt_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem normValuation_le_one_iff {z : Ω} : normValuation Ω z ≤ 1 ↔ ‖z‖ ≤ 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem normValuation_eq_one_iff {z : Ω} : normValuation Ω z = 1 ↔ ‖z‖ = 1 := by
-  rw [NormedField.valuation_apply, ← NNReal.coe_inj, coe_nnnorm, NNReal.coe_one]
+  rw [NormedField.valuation_apply, ← NNReal.coe_inj, coe_nnNorm, NNReal.coe_one]
 
 theorem norm_add_lt_of_lt {a b : Ω} {c : ℝ} (ha : ‖a‖ < c) (hb : ‖b‖ < c) : ‖a + b‖ < c :=
   lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max a b) (max_lt ha hb)
@@ -85,7 +85,7 @@ theorem coe_ne_zero_of_map_ne_zero {b : R} (hb : π b ≠ 0) : (b : Ω) ≠ 0 :=
 theorem evalFraction_eq_div {s : Ω} {a b : R} (hb : π b ≠ 0) (hs : s = (a : Ω) / b) :
     evalFraction π s = π a / π b := by
   have hg : IsRegularFraction π s := ⟨a, b, hb, hs⟩
-  rw [evalFraction, dif_pos hg]
+  rw [evalFraction, dite_eq_left hg]
   obtain ⟨hb', hs'⟩ := hg.choose_spec.choose_spec
   set a' := hg.choose
   set b' := hg.choose_spec.choose

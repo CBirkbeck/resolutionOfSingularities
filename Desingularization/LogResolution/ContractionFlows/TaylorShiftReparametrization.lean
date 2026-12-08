@@ -105,7 +105,7 @@ theorem exists_reparam_taylorShiftSubConst_of_symmetry {F B : Fin j → Desingul
   have hsUB : ∀ m, CoeffNormLeOne (subst U (B m) : PowerSeries P) := fun m => coeffNormLeOne_subst_of_constantCoeff_eq_zero hU0 hUCoeffsNormLeOne (hB m)
   have hμ1 : ‖μ‖ ≤ 1 := by
     have : ‖PowerSeries.coeff 1 (subst U (B i) : PowerSeries P)‖ ≤ 1 := hsUB i _
-    rw [hline i, if_pos rfl] at this
+    rw [hline i, ite_eq_left rfl] at this
     simpa using this
   have hlin : ∀ S : P, ‖S‖ < 1 → ∀ m, taylorShiftSubConst S (subst U (B m) : PowerSeries P) =
       PowerSeries.C (if m = i then μ else 0) * PowerSeries.X := fun S hS m => by

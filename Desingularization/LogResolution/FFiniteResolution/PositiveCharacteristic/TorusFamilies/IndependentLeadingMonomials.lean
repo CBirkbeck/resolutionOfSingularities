@@ -20,9 +20,9 @@ theorem hasUnitCoeff_of_ratiosAlgIndependent {σ : Type} {w : SeminormPoint k K}
     split_ifs
     exacts [z.one_mem, z.zero_mem]
   have hu : ∃ α, IsUnitIn z (q.coeff α) :=
-    ⟨Finsupp.single i 1, by simp only [q, MvPolynomial.coeff_monomial, if_pos rfl]; exact isUnitIn_one z⟩
+    ⟨Finsupp.single i 1, by simp only [q, MvPolynomial.coeff_monomial, ite_eq_left rfl]; exact isUnitIn_one z⟩
   have hsupp : q.support = {Finsupp.single i 1} := by
-    simp only [q, MvPolynomial.support_monomial, if_neg one_ne_zero]
+    simp only [q, MvPolynomial.support_monomial, ite_eq_right one_ne_zero]
   have hd : ∀ j, q.degreeOf j ≤ 1 := fun j => MvPolynomial.degreeOf_le_iff.2 fun α hα => by
     rw [hsupp, Finset.mem_singleton] at hα
     subst hα
@@ -33,7 +33,7 @@ theorem hasUnitCoeff_of_ratiosAlgIndependent {σ : Type} {w : SeminormPoint k K}
       (F j ^ (Finsupp.single i 1 : Fin ρ →₀ ℕ) j * G j ^ (1 - (Finsupp.single i 1 : Fin ρ →₀ ℕ) j)) := by
     unfold homogenizedSum
     rw [hsupp, Finset.sum_singleton]
-    simp only [q, MvPolynomial.coeff_monomial, if_pos rfl, map_one, one_mul]
+    simp only [q, MvPolynomial.coeff_monomial, ite_eq_left rfl, map_one, one_mul]
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
     simp
   rw [e] at h2

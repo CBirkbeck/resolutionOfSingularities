@@ -86,12 +86,12 @@ theorem exists_mem_eq_mul_of_mul_eq_sum_pMonomial {t : ι → K} (hI : Desingula
     rw [e1 (sh J), e1 J, e2, hs0]
     rcases (Nat.succ_le_of_lt (J i₀).2).lt_or_eq with h | h
     · have h' : (J i₀ : ℕ) + 1 < p := h
-      rw [Nat.mod_eq_of_lt h', if_neg (Nat.succ_ne_zero _), pow_succ]; ring
+      rw [Nat.mod_eq_of_lt h', ite_eq_right (Nat.succ_ne_zero _), pow_succ]; ring
     · have h' : (J i₀ : ℕ) + 1 = p := h
-      rw [h', Nat.mod_self, if_pos rfl, mul_pow]
+      rw [h', Nat.mod_self, ite_eq_left rfl, mul_pow]
       have : t i₀ ^ p = t i₀ * t i₀ ^ (J i₀ : ℕ) := by rw [← pow_succ', h']
       rw [this]; ring
   have := congrFun (eq_of_sum_pMonomial_mul_pow_eq_of_isPIndependent hI b b' (hb.symm.trans key)) I
-  exact ⟨a (sh.symm I), ha _, by rw [this]; simp only [b', h0, if_true]⟩
+  exact ⟨a (sh.symm I), ha _, by rw [this]; simp only [b', h0, ite_true]⟩
 
 end Desingularization.LogResolution.ThickLocalUniformization.GaussTupleExponents

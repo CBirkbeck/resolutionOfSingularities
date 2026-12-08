@@ -63,11 +63,11 @@ theorem seriesCommute_ball_of_isScalingMove (hA : CoeffSpanProperties k) (hCB : 
   · intro a
     have hm := hL.mem (e a)
     split_ifs with h
-    · rw [if_pos h] at hm
+    · rw [ite_eq_left h] at hm
       obtain ⟨m, hm1, m', hm2, hx⟩ := hm
       rw [hx, map_div₀]
       exact mapsToUnitMultiple_div hA τ (hG.2.1 m hm1) (hG.2.1 m' hm2) ((map_ne_zero i).2 hm2.2.1)
-    · rw [if_neg h] at hm
+    · rw [ite_eq_right h] at hm
       exact hG.1 _ hm
 end
 end Desingularization.SemistableReduction.BallFamilies.ScalingMoves

@@ -22,7 +22,7 @@ theorem inv_smul_self {R : Subalgebra k K} {b : K} (hb0 : b ≠ 0) (hbi : b⁻¹
 theorem exists_mem_nonUnitsIn_isUnitIn_of_not_le (hb : ChartAxioms k) {A R O : Subalgebra k K} (hR : R ∈ spec A) (hAO : A ≤ O)
     (hno : ¬ R ≤ O) : ∃ b ∈ A, b ∈ nonUnitsIn O ∧ IsUnitIn R b := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hno
   intro x hx
   obtain ⟨a, ha, d, hd, hdU, rfl⟩ := (hb.spec_iff.1 hR).2.2 x hx

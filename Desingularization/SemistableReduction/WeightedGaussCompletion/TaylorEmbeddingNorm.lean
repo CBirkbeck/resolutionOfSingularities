@@ -20,7 +20,7 @@ lemma norm_le_norm_sum_mul_of_approx {r : ℕ} (w : Fin r → F) (hw : ∀ b, �
     (happ : ∀ x ∈ S, ∀ (ε : ℝ), 0 < ε → ∃ d ∈ D, ‖x - d‖ < ε) (s : Fin r) :
     ‖c s‖ ≤ ‖∑ b, c b * w b‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hpos : 0 < ‖c s‖ := lt_of_le_of_lt (norm_nonneg _) hlt
   choose d hdD hd using fun b => happ (c b) (hc b) (‖c s‖ / 2) (by positivity)
   have h1 : ‖c s‖ ≤ ‖d s‖ := norm_le_of_norm_sub_lt (by linarith [hd s])

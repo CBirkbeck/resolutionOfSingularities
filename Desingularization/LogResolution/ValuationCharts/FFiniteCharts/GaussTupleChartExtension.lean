@@ -129,7 +129,7 @@ theorem exists_chart_extension_of_isGaussTuple (hw : ∀ c : k, c ≠ 0 → w (a
       · rw [MvPolynomial.aeval_C]; rfl
       · rintro a (⟨i, rfl⟩ | ha)
         · refine ⟨hzR i, z i, ⟨MvPolynomial.X i, fun d => ?_, by simp⟩, by rw [sub_self]; exact MemIdealSpan.zero⟩
-          rw [MvPolynomial.coeff_X']; split_ifs; exacts [one_mem _, zero_mem _]
+          rw [MvPolynomial.coeff_X]; split_ifs; exacts [one_mem _, zero_mem _]
         · exact ⟨hTR a (Or.inr ha), 0, zero_mem _, by rw [sub_zero]; exact hsI a ha⟩
     obtain ⟨-, _, ⟨P, hP, rfl⟩, h⟩ := this hg
     exact ⟨P, hP, h⟩

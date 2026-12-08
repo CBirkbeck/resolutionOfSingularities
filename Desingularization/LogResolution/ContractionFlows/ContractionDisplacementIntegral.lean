@@ -131,11 +131,11 @@ theorem contractionDisplacementIntegral_of_tangentSystemIsFiberSystem {k : Type 
       hcc m]
     by_cases hm : m = Fin.last j
     · subst hm
-      rw [if_pos rfl, hsm]
+      rw [ite_eq_left rfl, hsm]
       conv_lhs => rw [hΨs]
       rw [← coe_substAlgHom hlin, map_add, map_mul, coe_substAlgHom, subst_C, subst_C]
       rfl
-    · rw [if_neg hm, add_zero]
+    · rw [ite_eq_right hm, add_zero]
       have hmj : (m : ℕ) < j := lt_of_le_of_ne (Nat.lt_succ_iff.1 m.2) (fun h => hm (Fin.ext h))
       have hmem : (⟨t (Fin.castLE hj m), Y.S.base_mem ⟨Fin.castLE hj m, m.2⟩⟩ : Y.S.M) ∈
           (baseSubfield k t j).comap Y.S.M.val :=

@@ -59,12 +59,12 @@ theorem exists_homogeneous_params_of_minimalPrimes_isHomogeneous {A Rl σ : Type
   let x' : Fin m → A := fun i => if h : α i ≠ 0 then hh i h else pre ⟨i, h⟩
   have hx'q : ∀ i, x' i ∈ q := by
     intro i; by_cases h : α i ≠ 0
-    · simp only [x', dif_pos h]; exact hhq i h
-    · simp only [x', dif_neg h]; exact hpreq _
+    · simp only [x', dite_eq_left h]; exact hhq i h
+    · simp only [x', dite_eq_right h]; exact hpreq _
   have hx'h : ∀ i, SetLike.IsHomogeneousElem 𝒜 (x' i) := by
     intro i; by_cases h : α i ≠ 0
-    · simp only [x', dif_pos h]; exact ⟨dd i h, hhd i h⟩
-    · simp only [x', dif_neg h]; exact hpreh _
+    · simp only [x', dite_eq_left h]; exact ⟨dd i h, hhd i h⟩
+    · simp only [x', dite_eq_right h]; exact hpreh _
   choose dx hdx using hx'h
   let UU : Fin m → Rlˣ := fun i => if h : α i ≠ 0 then (ua i h)⁻¹ else 1
   let U : Rlˣ := ∏ i, UU i ^ α i
@@ -75,15 +75,15 @@ theorem exists_homogeneous_params_of_minimalPrimes_isHomogeneous {A Rl σ : Type
     rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
     · apply Submodule.subset_span
       refine ⟨algebraMap A Rl (x' i.1), ⟨i.1, rfl⟩, ?_⟩
-      simp only [x', dif_pos i.2]
+      simp only [x', dite_eq_left i.2]
       rfl
     · apply Submodule.subset_span
       refine ⟨algebraMap A Rl (x' i.1), ⟨i.1, rfl⟩, ?_⟩
-      simp only [x', dif_neg i.2]
+      simp only [x', dite_eq_right i.2]
       exact hprev i
   · have hfac : ∀ i, algebraMap A Rl (x' i) ^ α i = (↑(UU i) * x i) ^ α i := by
       intro i; by_cases h : α i ≠ 0
-      · simp only [x', UU, dif_pos h]; rw [e1 i h]
+      · simp only [x', UU, dite_eq_left h]; rw [e1 i h]
       · rw [not_not.1 h, pow_zero, pow_zero]
     rw [map_prod]
     simp only [map_pow]

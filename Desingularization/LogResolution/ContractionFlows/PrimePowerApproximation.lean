@@ -16,15 +16,15 @@ lemma mvPolynomial_coeff_pow_prime_pow_eq_zero (Q : MvPolynomial σ R) (N : ℕ)
   conv_lhs => rw [MvPolynomial.as_sum Q, sum_pow_char_pow]
   simp only [MvPolynomial.monomial_pow, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
   refine Finset.sum_eq_zero fun K _ => ?_
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro rfl
   exact hI fun m => by simp
 
 lemma coeff_pow_prime_pow_eq_zero [DecidableEq σ] (F : MvPowerSeries σ R) (N : ℕ) (I : σ →₀ ℕ)
     (hI : ¬ ∀ m, p ^ N ∣ I m) : coeff I (F ^ p ^ N) = 0 := by
   have h1 : coeff I (F ^ p ^ N) = MvPolynomial.coeff I (trunc' R I (F ^ p ^ N)) := by
-    rw [coeff_trunc', if_pos le_rfl]
-  rw [h1, ← trunc'_trunc'_pow F, coeff_trunc', if_pos le_rfl]
+    rw [coeff_trunc', ite_eq_left le_rfl]
+  rw [h1, ← trunc'_trunc'_pow F, coeff_trunc', ite_eq_left le_rfl]
   rw [← MvPolynomial.coe_pow, MvPolynomial.coeff_coe]
   exact mvPolynomial_coeff_pow_prime_pow_eq_zero (p := p) (trunc' R I F) N I hI
 end

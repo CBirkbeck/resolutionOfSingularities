@@ -122,7 +122,7 @@ theorem exists_isOrthonormalOver_extend_of_finrank (hF : Desingularization.Absor
       have h1 := Submodule.finrank_mono hle
       rw [finrank_span_eq_card (linearIndependent_of_isOrthonormalOver F hw), Fintype.card_fin, hR] at h1
       omega
-    obtain ⟨x, hxV, hx⟩ := SetLike.not_le_iff_exists.mp hnot
+    obtain ⟨x, hxV, hx⟩ := IsConcreteLE.not_le_iff_exists.mp hnot
     obtain ⟨u, huV, hu1, hon⟩ := exists_isOrthonormalOver_snoc F hF hv hw V hwV hxV hx
     have hwV' : ∀ i, (Fin.snoc w u : Fin (m + 1) → Q) i ∈ V := by
       intro i

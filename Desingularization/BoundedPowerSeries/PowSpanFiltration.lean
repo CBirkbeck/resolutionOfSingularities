@@ -97,7 +97,7 @@ theorem finrank_sup_spanFrobeniusImage_add_finrank_le (W' V' : Submodule E Rg) [
   by_cases hBV : B = V'
   · subst hBV
     exact le_refl _
-  obtain ⟨v, hvV, hvB⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hB hBV)
+  obtain ⟨v, hvV, hvB⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hB hBV)
   have hv0 : v ≠ 0 := fun h => hvB (h ▸ zero_mem _)
   have hB'V : B ⊔ span E {v} ≤ V' := sup_le hB (span_le.2 (Set.singleton_subset_iff.2 hvV))
   have : FiniteDimensional E (B ⊔ span E {v} : Submodule E Rg) :=

@@ -94,11 +94,11 @@ theorem compExpand_eq_subst_groupLaw (hA : CoeffSpanProperties k) (hB : Deformat
       have ht := hb.2.2.2.1 i
       simp only [map_one, one_mul] at ht
       by_cases he : ε i = true
-      · rw [if_pos he] at ht
+      · rw [ite_eq_left he] at ht
         rw [compExpand_of_eq_C_mul_one_add_X q (x i) i ht, ht, subst_mul (hasSubst_groupLaw ε), subst_C, subst_add (hasSubst_groupLaw ε),
           subst_X (hasSubst_groupLaw ε), ← map_one (C (σ := σ) (R := K)), subst_C]
         simp [groupLaw, he]
-      · rw [if_neg he] at ht
+      · rw [ite_eq_right he] at ht
         rw [compExpand_of_eq_C_add_X q (x i) i ht, ht, subst_add (hasSubst_groupLaw ε), subst_C, subst_X (hasSubst_groupLaw ε)]
         simp [groupLaw, he]
   rw [← hφ f, key, hψ]

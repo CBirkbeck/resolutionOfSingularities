@@ -11,7 +11,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.ToricExtension Desing
 theorem mem_of_isDVRSubalgebra_le_of_not_le {k K : Type u} [CommRing k] [Field K] [Algebra k K] {O O' : Subalgebra k K}
     (hO : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.IsDVRSubalgebra O) (hle : O ≤ O') (hne : ¬ O' ≤ O) (w : K) : w ∈ O' := by
   obtain ⟨hv, hn, -⟩ := hO
-  obtain ⟨z, hz', hz⟩ := SetLike.not_le_iff_exists.1 hne
+  obtain ⟨z, hz', hz⟩ := IsConcreteLE.not_le_iff_exists.1 hne
   have hzi : z⁻¹ ∈ O := (hv z).resolve_left hz
   have hz0 : z ≠ 0 := by rintro rfl; exact hz O.zero_mem
   by_contra hw

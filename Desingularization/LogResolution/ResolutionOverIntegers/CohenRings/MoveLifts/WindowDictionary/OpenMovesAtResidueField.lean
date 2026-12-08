@@ -23,7 +23,7 @@ def AgreeOn (R : Subalgebra kb K) (a b : TiltPoint Vp kb K) : Prop :=
 theorem AgreeOn.seminorm_eq {R : Subalgebra kb K} {a b : TiltPoint Vp kb K} (h : AgreeOn R a b) {f : K} (hf : f ∈ R) :
     a.seminorm f = b.seminorm f := by
   unfold TiltPoint.seminorm
-  rw [dif_pos (h.1 hf), dif_pos (h.2.1 hf), h.2.2 f hf (h.1 hf) (h.2.1 hf)]
+  rw [dite_eq_left (h.1 hf), dite_eq_left (h.2.1 hf), h.2.2 f hf (h.1 hf) (h.2.1 hf)]
 
 theorem AgreeOn.refl_of_le {R : Subalgebra kb K} {a : TiltPoint Vp kb K} (h : R ≤ a.R) : AgreeOn R a a :=
   ⟨h, h, fun _ _ _ _ => rfl⟩
@@ -62,7 +62,7 @@ theorem isIntegralOn_of_center {R : Subalgebra kb K} {z : TiltPoint Vp kb K} {w 
   have h1 := (hc.2 x x.2).1
   rw [hzw.2] at h1
   unfold TiltPoint.seminorm at h1
-  rw [dif_pos (hR x.2)] at h1
+  rw [dite_eq_left (hR x.2)] at h1
   obtain ⟨c, hc'⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_algebraMap_eq_of_norm_le_one Vp (z.η ⟨x, hR x.2⟩) (by exact_mod_cast h1)
   exact ⟨c, hc'.symm⟩
 

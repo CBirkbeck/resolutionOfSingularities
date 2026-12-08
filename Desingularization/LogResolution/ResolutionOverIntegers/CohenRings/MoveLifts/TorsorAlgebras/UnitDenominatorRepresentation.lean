@@ -173,7 +173,7 @@ theorem exists_isUnit_coeff_of_isUnit_eval (H : TwoChartsAtPoint C₁ C₂ R T) 
     (hle : C.D.R ≤ commonLocalization C₁ C₂) (P : MvPolynomial (ChartVariables C) C.zc.A) (hu : IsUnit (awayProductToQuotient H (evalChartVariables C hle P))) :
     ∃ m, IsUnit (awayProductToQuotient H (chartSubalgebraEmbedding C hle (P.coeff m))) := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   apply (IsLocalRing.mem_maximalIdeal _).1 ?_ hu
   have e : awayProductToQuotient H (evalChartVariables C hle P) = MvPolynomial.eval₂Hom ((awayProductToQuotient H).comp (chartSubalgebraEmbedding C hle))
       (fun v => awayProductToQuotient H ⟨chartVariableValue C v, hle (chartValue_mem_affineRing C v)⟩) P := by

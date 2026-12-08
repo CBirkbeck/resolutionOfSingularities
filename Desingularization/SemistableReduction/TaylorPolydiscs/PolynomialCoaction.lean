@@ -78,7 +78,7 @@ theorem exists_coeff_coaction_ne_zero (hb : LinearIndependent κ b)
     (hgb : ∀ i, γA (b i) = ∑ j, C (b j) * (γ i j).map (algebraMap κ A))
     (hγ0 : γ.map (eval 0) = 1) (hγ1 : γ ≠ 1) : ∃ f m, 0 < m ∧ (γA f).coeff m ≠ 0 := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   apply hγ1
   have hc : ∀ i j m, 0 < m → (γ i j).coeff m = 0 := by
     intro i j m hm

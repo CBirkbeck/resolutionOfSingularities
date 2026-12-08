@@ -21,16 +21,16 @@ lemma occurringDegreeSum_reduced_lt (d : Fin s → ℕ) (α : Fin s → ℕ → 
     by_cases h : l = l₀
     · subst h
       have ha : VariableOccurs d α l := by by_contra hc; exact hxl₀ (hx0 _ hc)
-      rw [if_pos ha]
+      rw [ite_eq_left ha]
       split_ifs <;> simp [reducedDegrees] <;> omega
     · have e1 : VariableOccurs (reducedDegrees d l₀) (reducedCoeffs p d α x l₀) l ↔ VariableOccurs d α l := by simp [VariableOccurs, reducedDegrees, reducedCoeffs, h]
-      simp only [e1, reducedDegrees, if_neg h, le_refl]
+      simp only [e1, reducedDegrees, ite_eq_right h, le_refl]
   · refine ⟨l₀, Finset.mem_univ _, ?_⟩
     have ha : VariableOccurs d α l₀ := by by_contra hc; exact hxl₀ (hx0 _ hc)
-    rw [if_pos ha]
+    rw [ite_eq_left ha]
     split_ifs with h2
     · obtain ⟨i, hi, hne⟩ := h2
-      simp only [reducedDegrees, reducedCoeffs, if_true] at hi hne ⊢
+      simp only [reducedDegrees, reducedCoeffs, ite_true] at hi hne ⊢
       rcases Nat.eq_zero_or_pos (d l₀) with h0 | h0
       · exfalso; apply hne; rw [show i = d l₀ by omega]; exact hb
       · omega
@@ -51,9 +51,9 @@ lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ →
   unfold evalAdditivePolynomial
   simp only [algebraMap_eq, X_pow_eq_monomial, C_mul_monomial, coeff_sum, coeff_monomial, mul_one]
   rw [Finset.sum_eq_single l, Finset.sum_eq_single i]
-  · rw [if_pos rfl]
+  · rw [ite_eq_left rfl]
   · intro j _ hj
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     rw [Finsupp.single_eq_single_iff] at h
     rcases h with ⟨-, h⟩ | ⟨h, -⟩
@@ -62,7 +62,7 @@ lemma coeff_evalAdditivePolynomial_X (d : Fin s → ℕ) (α : Fin s → ℕ →
   · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hi)) h
   · intro l' _ hl'
     refine Finset.sum_eq_zero fun j _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     rw [Finsupp.single_eq_single_iff] at h
     rcases h with ⟨h, -⟩ | ⟨h, -⟩

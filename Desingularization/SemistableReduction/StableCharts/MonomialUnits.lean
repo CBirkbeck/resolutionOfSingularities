@@ -19,7 +19,7 @@ theorem exists_eq_div_of_mem_localRing (C : MonomialChart (normValuation Ω) L) 
 
 theorem nnnorm_le_one_of_mem_localRing (C : MonomialChart (normValuation Ω) L) {f : Ω} (hf : f ∈ C.R) : ‖f‖₊ ≤ 1 := by
   obtain ⟨B, hB, g, hg, h, hh, h1, rfl⟩ := exists_eq_div_of_mem_localRing C hf
-  rw [nnnorm_div, h1, div_one]
+  rw [nnNorm_div, h1, div_one]
   exact hB.2.1 g hg
 
 theorem inv_mem_localRing_of_nnnorm_eq_one (C : MonomialChart (normValuation Ω) L) {e : Ω} (he : e ∈ C.R) (h1 : ‖e‖₊ = 1) : e⁻¹ ∈ C.R := by
@@ -27,7 +27,7 @@ theorem inv_mem_localRing_of_nnnorm_eq_one (C : MonomialChart (normValuation Ω)
   have hc : e ∈ localizationSetAtCenter (normValuation Ω) B := by rw [← hR]; exact he
   obtain ⟨g, hg, h, hh, hh1, rfl⟩ := hc
   have hg1 : ‖g‖₊ = 1 := by
-    rw [nnnorm_div] at h1
+    rw [nnNorm_div] at h1
     rw [normValuation_eq_nnnorm] at hh1
     rwa [hh1, div_one] at h1
   show (g / h)⁻¹ ∈ (C.R : Set Ω)

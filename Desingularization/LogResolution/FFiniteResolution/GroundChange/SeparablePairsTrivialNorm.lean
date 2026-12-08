@@ -556,11 +556,11 @@ theorem existsClosedSeparableSimpleExtensionPairs_of_pairAgreement (hCh : CharPB
     · obtain ⟨e0, d0, r, he0, -, -, hGs, -⟩ := hF.lay
       have ha0 : (a : ℕ) < e0 := by omega
       have hGi := hGs ⟨a, by omega⟩
-      rw [if_pos ha0] at hGi
+      rw [ite_eq_left ha0] at hGi
       refine Or.inl ⟨_, (G.s ⟨a, by omega⟩).2, ?_⟩
       rw [hy, hGi]
       simp only [extendByZero]
-      rw [dif_pos (show (a : ℕ) < n by omega)]
+      rw [dite_eq_left (show (a : ℕ) < n by omega)]
       rfl
   have htE : ∀ a, ((tt a : Y.T.K') : P) ∈ Ep := fun a =>
     ⟨tt a, htB _ (Fin.cast Δ.ej a) (by rw [htt, Y.tb_eq]), rfl⟩
@@ -757,11 +757,11 @@ theorem existsSeparablePairsOfTrivialNorm_of_separablePairAgreement (hCh : CharP
     · obtain ⟨e0, d0, r, he0, -, -, hGs, -⟩ := hF.lay
       have ha0 : (a : ℕ) < e0 := by omega
       have hGi := hGs ⟨a, by omega⟩
-      rw [if_pos ha0] at hGi
+      rw [ite_eq_left ha0] at hGi
       refine Or.inl ⟨_, (G.s ⟨a, by omega⟩).2, ?_⟩
       rw [hy, hGi]
       simp only [extendByZero]
-      rw [dif_pos (show (a : ℕ) < n by omega)]
+      rw [dite_eq_left (show (a : ℕ) < n by omega)]
       rfl
   have htE : ∀ a, ((tt a : Y.T.K') : P) ∈ Ep := fun a =>
     ⟨tt a, htB _ (Fin.cast Δ.ej a) (by rw [htt, Y.tb_eq]), rfl⟩

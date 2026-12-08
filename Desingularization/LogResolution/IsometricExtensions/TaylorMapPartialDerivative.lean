@@ -28,7 +28,7 @@ lemma isTaylorMap_apply_algebraMap (p : ℕ) [Fact p.Prime] [CharP E p] [IsAlgCl
       by_contra h; push Not at h; exact hK (Finsupp.ext h)
     obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq c (pow_pos hp.pos (K i))
     have h1 : algebraMap P O c = (algebraMap P O r) ^ p ^ (K i) := by rw [← map_pow, hr]
-    rw [coeff_C, if_neg hK, h1, map_pow, map_pow,
+    rw [coeff_C, ite_eq_right hK, h1, map_pow, map_pow,
       coeff_pow_expChar_pow_eq_zero_of_not_dvd p _ (K i) (i := i) (not_pow_dvd_self hp.two_le hi)]
 
 lemma varsSubset_range_inl_isTaylorMap (p : ℕ) [Fact p.Prime] [CharP P p] [CharP E p] [IsAlgClosed P]
@@ -120,14 +120,14 @@ theorem coeff_single_inl_isTaylorMap_eq_pderivAddHom (p : ℕ) [Fact p.Prime] [C
   have h1 : D 1 = D₂ 1 := by
     rw [hD, hD₂, map_one, map_one]
     have : pderivAddHom hO b 1 = 0 := Subtype.ext (formalPartialDeriv_one b)
-    rw [this, map_zero, coeff_one, if_neg]
+    rw [this, map_zero, coeff_one, ite_eq_right]
     exact Finsupp.single_ne_zero.2 one_ne_zero
   have hx : ∀ l, D ⟨X l, hX l⟩ = D₂ ⟨X l, hX l⟩ := by
     intro l
     rw [hD, hD₂]
     have hg := hT.gen (Sum.inl l)
     simp only [Sum.elim_inl] at hg
-    rw [hg, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_X]
+    rw [hg, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_X]
     have : pderivAddHom hO b ⟨X l, hX l⟩ = if l = b then 1 else 0 := by
       apply Subtype.ext
       rw [coe_pderivAddHom, formalPartialDeriv_X]
@@ -135,7 +135,7 @@ theorem coeff_single_inl_isTaylorMap_eq_pderivAddHom (p : ℕ) [Fact p.Prime] [C
     rw [this]
     by_cases hlb : l = b
     · subst hlb; simp
-    · rw [if_neg hlb, if_neg, map_zero]
+    · rw [ite_eq_right hlb, ite_eq_right, map_zero]
       intro h
       exact hlb (Sum.inl_injective (Finsupp.single_left_injective one_ne_zero h)).symm
   have hpow1 : ∀ g : O, D (g ^ p) = 0 := by

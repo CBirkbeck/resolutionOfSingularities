@@ -120,7 +120,7 @@ theorem groupAlgebraLift_single_mk (M : ℕ) (l : G) (s : S) :
     groupAlgebraLift C G M (single l (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ s))) =
       Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (single l (Ideal.Quotient.mk _ s)) := by
   simp only [groupAlgebraLift, liftNCRingHom_single, quotientToGroupAlgebra_mk, character, MonoidHom.comp_apply, RingHom.toMonoidHom_eq_coe,
-    MonoidHom.coe_coe, AddMonoidAlgebra.of_apply, toAdd_ofAdd, ← map_mul]
+    MonoidHom.coe_ofClass, AddMonoidAlgebra.of_apply, toAdd_ofAdd, ← map_mul]
   congr 1
   rw [AddMonoidAlgebra.coe_algebraMap, Function.comp_apply, single_mul_single, zero_add, mul_one]
   rfl

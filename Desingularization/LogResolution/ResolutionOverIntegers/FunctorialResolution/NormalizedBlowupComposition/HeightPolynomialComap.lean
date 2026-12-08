@@ -158,7 +158,7 @@ theorem height_le_of_adjoin_one {A : Type u_1} {B : Type u_2} [CommRing A] [IsNo
     intro h
     have h1 := h 1
     simp only [coeff_sub, coeff_C_mul, coeff_X_one, mul_one, coeff_C] at h1
-    simp only [one_ne_zero, if_false, sub_zero] at h1
+    simp only [one_ne_zero, ite_false, sub_zero] at h1
     rw [hp, RingHom.mem_ker] at h1
     exact hc h1
   have hlt : J < RingHom.ker g := lt_of_le_of_ne hJle (fun h => hnot (h ▸ hmem))

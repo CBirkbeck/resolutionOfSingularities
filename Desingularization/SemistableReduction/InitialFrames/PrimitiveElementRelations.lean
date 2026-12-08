@@ -28,7 +28,7 @@ theorem eq_zero_of_sum_mul_pow_lt_minpoly_natDegree (F : Type*) [Field F] [Algeb
     rw [Finset.sum_eq_single r]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       exact fun h => hb (Fin.ext h.symm)
     · simp
   rw [hf0, coeff_zero] at h3

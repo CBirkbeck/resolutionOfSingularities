@@ -82,7 +82,7 @@ theorem intPolynomialOfCoeffs_coeff {J : ℕ} (d : Fin J → ℤ) (k : Fin J) : 
   rw [finsetSum_coeff, Finset.sum_eq_single k]
   · simp
   · intro k' _ hk
-    rw [coeff_C_mul_X_pow, if_neg]
+    rw [coeff_C_mul_X_pow, ite_eq_right]
     intro h; exact hk (Fin.ext h.symm)
   · simp
 
@@ -139,7 +139,7 @@ theorem exists_unit_lt_sum_zpow_mul_of_injOn (hval : ∀ ρ : ℝ≥0, 0 < ρ �
     rw [finsetSum_coeff, Finset.sum_eq_single l]
     · simp
     · intro l' hl' hne
-      rw [coeff_C_mul_X_pow, if_neg]
+      rw [coeff_C_mul_X_pow, ite_eq_right]
       intro h
       apply hne
       apply hg hl' hl

@@ -40,6 +40,6 @@ theorem numMonomialCoords_pos_of_norm_lt_one {L : IntermediateField k Ω} (C : V
   refine Nat.pos_of_ne_zero fun hr => ?_
   haveI : IsEmpty (Fin C.r) := by rw [hr]; infer_instance
   rw [laurentMonomial, Fintype.prod_empty, map_one] at h
-  exact absurd h (pow_lt_one₀ zero_le' (show normValuation Ω f < 1 from NNReal.coe_lt_one.1 h1) hn.ne').ne
+  exact absurd h (pow_lt_one₀ zero_le (show normValuation Ω f < 1 from NNReal.coe_lt_one.1 h1) hn.ne').ne
 
 end Desingularization.LogResolution.PushedBall

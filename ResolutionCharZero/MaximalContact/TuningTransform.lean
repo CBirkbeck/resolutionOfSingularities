@@ -35,7 +35,7 @@ theorem comap_prod_map_range {X Y : Scheme.{u}} (π : Y ⟶ X) (f : ℕ → X.Id
 private theorem prod_map_range_le {X : Scheme.{u}} (f g : ℕ → X.IdealSheafData) :
     ∀ m : ℕ, (∀ j, j < m → f j ≤ g j) →
       ((List.range m).map f).prod ≤ ((List.range m).map g).prod := fun _ h =>
-  List.prod_le_prod' fun j hj => h j (List.mem_range.mp hj)
+  List.prod_le_prod fun j hj => h j (List.mem_range.mp hj)
 
 private theorem prod_map_range_congr {X : Scheme.{u}} (f g : ℕ → X.IdealSheafData) :
     ∀ m : ℕ, (∀ j, j < m → f j = g j) →

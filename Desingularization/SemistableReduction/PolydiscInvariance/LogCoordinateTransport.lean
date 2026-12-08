@@ -55,7 +55,7 @@ noncomputable def transportLogCoord {R : Subalgebra k K} {πR : Set K} (C : Desi
     congr 1
     rw [Set.image_union, ← Set.range_comp]
     congr 1
-    ext y; simp only [Set.mem_image, Set.mem_setOf_eq]
+    ext y; simp only [Set.mem_image, Set.mem_ofPred_eq]
     constructor
     · rintro ⟨x, ⟨a, ha, ha0, rfl⟩, rfl⟩; exact ⟨a, ha, ha0, (coe_prod_units_map_zpow κ C.e a).symm⟩
     · rintro ⟨a, ha, ha0, rfl⟩; exact ⟨_, ⟨a, ha, ha0, rfl⟩, (coe_prod_units_map_zpow κ C.e a).symm⟩

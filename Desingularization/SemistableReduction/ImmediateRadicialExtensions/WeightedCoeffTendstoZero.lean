@@ -43,7 +43,7 @@ theorem weightedCoeffTendstoZero_mul {Λ : ℝ} (hΛ : 0 < Λ) {f g : PowerSerie
 theorem weightedCoeffTendstoZero_one {Λ : ℝ} : WeightedCoeffTendstoZero Λ (1 : PowerSeries P) := by
   intro ε hε
   refine ⟨1, fun m hm => ?_⟩
-  rw [PowerSeries.coeff_one, if_neg (by omega)]
+  rw [PowerSeries.coeff_one, ite_eq_right (by omega)]
   simp [hε.le]
 
 theorem weightedCoeffTendstoZero_pow {Λ : ℝ} (hΛ : 0 < Λ) {f : PowerSeries P} {A : ℝ} (hA : 0 ≤ A) (hf : GaussBound Λ f A)

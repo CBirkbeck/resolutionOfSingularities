@@ -41,7 +41,7 @@ theorem algHom_ext_of_isPBasis {p : ℕ} [Fact p.Prime] [CharP k p] {n : ℕ} (�
     intro f; rw [hmem]; simpa using MvPowerSeries.one_le_order_iff_constCoeff_eq_zero
   have key := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHom_eq_of_filtration (p := p) hτpb J hJp haus ψ₁.toRingHom ψ₂.toRingHom
     (fun i => hτ1 i) (fun x => by rw [hJ0, map_sub]; exact sub_eq_zero.mpr (h0 x))
-  exact AlgHom.coe_ringHom_injective key
+  exact AlgHom.toRingHom_injective key
 
 end
 

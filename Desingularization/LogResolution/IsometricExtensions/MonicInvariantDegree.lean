@@ -40,7 +40,7 @@ theorem apply_coeff_eq_C_of_natDegree_le (h0 : ∀ f, (γ f).coeff 0 = f)
   ext j
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · rw [h0, coeff_C_zero]
-  · rw [hH, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, if_neg (by omega)]
+  · rw [hH, coeff_eq_zero_of_natDegree_lt (by omega), mul_zero, coeff_C, ite_eq_right (by omega)]
 
 end
 

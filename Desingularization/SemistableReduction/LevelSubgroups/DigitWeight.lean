@@ -49,7 +49,7 @@ def digitAt (k : Fin r → Fin p) (e : ℕ) : ℕ := ∑ j, if ex j = e then (k 
 theorem digitAt_apply_eq (hinj : Function.Injective ex) (k : Fin r → Fin p) (j : Fin r) : digitAt p ex k (ex j) = k j := by
   classical
   simp only [digitAt]
-  rw [Finset.sum_eq_single j (fun b _ hb => by rw [if_neg (fun h => hb (hinj h))]) (by simp)]
+  rw [Finset.sum_eq_single j (fun b _ hb => by rw [ite_eq_right (fun h => hb (hinj h))]) (by simp)]
   simp
 
 theorem digitAt_lt (hinj : Function.Injective ex) (k : Fin r → Fin p) (e : ℕ) : digitAt p ex k e < p := by
@@ -59,7 +59,7 @@ theorem digitAt_lt (hinj : Function.Injective ex) (k : Fin r → Fin p) (e : ℕ
     rw [digitAt_apply_eq p ex hinj]; exact (k j).2
   · push Not at h
     simp only [digitAt]
-    rw [Finset.sum_eq_zero (fun j _ => if_neg (h j))]
+    rw [Finset.sum_eq_zero (fun j _ => ite_eq_right (h j))]
     exact (Fact.out : p.Prime).pos
 
 theorem weight_eq_sum_digitAt {M : ℕ} (hexM : ∀ j, ex j < M) (k : Fin r → Fin p) :
@@ -69,7 +69,7 @@ theorem weight_eq_sum_digitAt {M : ℕ} (hexM : ∀ j, ex j < M) (k : Fin r → 
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [ite_mul, zero_mul]
-  rw [Finset.sum_ite_eq (Finset.range M) (ex j), if_pos (Finset.mem_range.2 (hexM j))]
+  rw [Finset.sum_ite_eq (Finset.range M) (ex j), ite_eq_left (Finset.mem_range.2 (hexM j))]
 
 theorem weight_lt_pow (hinj : Function.Injective ex) {M : ℕ} (hexM : ∀ j, ex j < M) (k : Fin r → Fin p) :
     weight p ex k < p ^ M := by

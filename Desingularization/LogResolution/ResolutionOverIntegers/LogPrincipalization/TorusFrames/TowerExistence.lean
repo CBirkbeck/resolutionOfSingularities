@@ -17,7 +17,7 @@ noncomputable def choiceOrDefault {α β : Type u} {P : α → Prop} {Q : α →
 theorem choiceOrDefault_spec {α β : Type u} {P : α → Prop} {Q : α → β → Prop} (h : ∀ a, P a → ∃ b, Q a b) (d : β)
     {a : α} (ha : P a) : Q a (choiceOrDefault h d a) := by
   unfold choiceOrDefault
-  rw [dif_pos ha]
+  rw [dite_eq_left ha]
   exact Classical.choose_spec (h a ha)
 
 section

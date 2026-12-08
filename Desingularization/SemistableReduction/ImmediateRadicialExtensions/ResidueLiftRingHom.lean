@@ -120,7 +120,7 @@ theorem exists_ringHom_isResidueLift [Desingularization.PerfectBaseField k] {p :
           σ d := by
       rw [hσd, TeichmullerLimitData.teichmullerLiftHom_apply]; ring
     rw [e1]
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le h1 (h2.trans ?_))
     rw [mul_assoc]; exact mul_le_mul' le_rfl (le_mul_of_one_le_left zero_le hc1')
   refine ⟨h, ρ', J.teichmullerLiftHom, ⟨J.nnnorm_teichmullerLift, fun s hs => ?_, fun y δ hδ => ?_, hρ'le, hρ'0, hWlt'⟩, fun a => ?_,
     n, u, hsep, fun i => ⟨residueLift h (u i), (mk_residueLift_and_isIndexZero h _).1, ?_⟩⟩
@@ -131,7 +131,7 @@ theorem exists_ringHom_isResidueLift [Desingularization.PerfectBaseField k] {p :
   · obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (J.tendsto_teichmullerApprox y) δ (by exact_mod_cast hδ)
     refine ⟨(teichmullerApprox (residueLift h) p u e N y : A), proj_teichmullerApprox _ T.hπ T.he N y, ?_, ?_⟩
     · have := hN N le_rfl
-      rw [dist_comm, dist_eq_norm, ← coe_nnnorm] at this
+      rw [dist_comm, dist_eq_norm, ← coe_nnNorm] at this
       exact le_of_lt (by exact_mod_cast this)
     · have := T.teichmullerApprox_sub_apply_le N y
       have h3 : Desingularization.SemistableReduction.AlgClosedValuedFields.gaussNorm v θ ρ' ((teichmullerApprox (residueLift h) p u e N y : A) : K) ≤
@@ -155,12 +155,12 @@ theorem exists_ringHom_isResidueLift [Desingularization.PerfectBaseField k] {p :
       calc ‖J.teichmullerLiftHom (algebraMap k (A ⧸ residueZeroIdeal h) a) - σ0 (algebraMap k K a)‖₊
           = ‖(J.teichmullerLiftHom (algebraMap k (A ⧸ residueZeroIdeal h) d) - σ0 (algebraMap k K d)) ^ (p ^ m)‖₊ := by
             rw [sub_pow_char_pow, ← map_pow, ← map_pow, ← map_pow, ← map_pow, hd]
-        _ = ‖J.teichmullerLiftHom (algebraMap k (A ⧸ residueZeroIdeal h) d) - σ0 (algebraMap k K d)‖₊ ^ (p ^ m) := nnnorm_pow _ _
+        _ = ‖J.teichmullerLiftHom (algebraMap k (A ⧸ residueZeroIdeal h) d) - σ0 (algebraMap k K d)‖₊ ^ (p ^ m) := nnNorm_pow _ _
         _ ≤ (ϑ * c) ^ (p ^ m) := pow_le_pow_left₀ zero_le h1 _
     have ht : Tendsto (fun m : ℕ => (ϑ * c) ^ (p ^ m)) atTop (𝓝 0) :=
       (tendsto_pow_atTop_nhds_zero_of_lt_one zero_le hϑc).comp
         (tendsto_atTop_mono (fun m => (m.lt_pow_self (Fact.out : p.Prime).one_lt).le) tendsto_id)
-    exact eq_of_sub_eq_zero (nnnorm_eq_zero.1 (le_antisymm (ge_of_tendsto' ht hb) zero_le))
+    exact eq_of_sub_eq_zero (nnNorm_eq_zero.1 (le_antisymm (ge_of_tendsto' ht hb) zero_le))
   · have := J.teichmullerLift_basisMonomial (Pi.single i ⟨1, (Fact.out : p.Prime).one_lt⟩)
     rwa [basisMonomial_single, monomialProd_single] at this
 

@@ -131,8 +131,8 @@ lemma memSpanRestrictedMultipliers_generator (i : Fin n) : MemSpanRestrictedMult
   classical
   refine ⟨fun j => if j = i then 1 else 0, fun j => ?_, ?_⟩
   · by_cases hj : j = i
-    · simp only [hj, if_true]; exact isRestricted_one
-    · simp only [hj, if_false]; exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_zero
+    · simp only [hj, ite_true]; exact isRestricted_one
+    · simp only [hj, ite_false]; exact Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.isRestricted_zero
   · simp
 
 lemma isRestricted_of_memSpanRestrictedMultipliers (hg : ∀ i, Desingularization.NonarchimedeanAnalysis.IsRestricted (g i)) {A : MvPowerSeries (Fin r) E} (hA : MemSpanRestrictedMultipliers g A) : Desingularization.NonarchimedeanAnalysis.IsRestricted A := by

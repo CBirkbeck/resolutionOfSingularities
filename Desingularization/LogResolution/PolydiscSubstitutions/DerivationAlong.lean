@@ -151,14 +151,14 @@ theorem eq_C_constantCoeff_of_forall_exists_pow_eq (p : ℕ) [Fact p.Prime] {A R
   ext I
   by_cases hI : I = 0
   · subst hI; simp [coeff_zero_eq_constantCoeff_apply]
-  rw [coeff_C, if_neg hI]
+  rw [coeff_C, ite_eq_right hI]
   obtain ⟨N, hN⟩ : ∃ N, I.degree < p ^ N := ⟨I.degree, Nat.lt_pow_self (Fact.out : p.Prime).one_lt⟩
   obtain ⟨y, rfl⟩ := hx N
   set g := φ y - C (constantCoeff (φ y)) with hgdef
   have hg : constantCoeff g = 0 := by simp [g]
   have : φ (y ^ p ^ N) = C (constantCoeff (φ y) ^ p ^ N) + g ^ p ^ N := by
     rw [map_pow, map_pow, ← add_pow_char_pow]; congr 1; simp [g]
-  rw [this, map_add, coeff_C, if_neg hI, zero_add]
+  rw [this, map_add, coeff_C, ite_eq_right hI, zero_add]
   apply coeff_of_lt_order
   refine lt_of_lt_of_le ?_ (le_order_pow_of_constantCoeff_eq_zero _ hg)
   exact_mod_cast hN

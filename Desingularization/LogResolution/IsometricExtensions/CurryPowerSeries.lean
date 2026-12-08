@@ -49,7 +49,7 @@ theorem eq_of_isTaylorExpansionInCoords {j : ℕ} {P : Type u} [NormedField P] (
     T₁.toRingHom T₂.toRingHom (fun f => by
       show constantCoeff (T₁ f) = constantCoeff (T₂ f); rw [h₁.1, h₂.1])
     (fun m => by show T₁ (β m) = T₂ (β m); rw [h₁.2, h₂.2]) hu
-  exact AlgHom.coe_ringHom_injective this
+  exact AlgHom.toRingHom_injective this
 
 section
 variable {j : ℕ} {P : Type*} [CommRing P]
@@ -109,11 +109,11 @@ noncomputable def curryRingHom : MvPowerSeries (Fin j ⊕ Fin j) P →+* MvPower
     ext K I
     rw [coeff_coeff_curry, coeff_one, coeff_one]
     by_cases hK : K = 0
-    · subst hK; rw [if_pos rfl, coeff_one]
+    · subst hK; rw [ite_eq_left rfl, coeff_one]
       by_cases hI : I = 0
       · subst hI; simp
-      · rw [if_neg (fun h => hI (sumElim_eq_zero_iff.1 h).1), if_neg hI]
-    · rw [if_neg (fun h => hK (sumElim_eq_zero_iff.1 h).2), if_neg hK, map_zero]
+      · rw [ite_eq_right (fun h => hI (sumElim_eq_zero_iff.1 h).1), ite_eq_right hI]
+    · rw [ite_eq_right (fun h => hK (sumElim_eq_zero_iff.1 h).2), ite_eq_right hK, map_zero]
   map_mul' a b := by
     ext K I
     rw [coeff_coeff_curry, coeff_sumElim_mul, coeff_mul, map_sum]

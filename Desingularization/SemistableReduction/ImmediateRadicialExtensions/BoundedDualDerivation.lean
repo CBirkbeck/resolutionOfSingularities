@@ -58,8 +58,8 @@ theorem exists_bounded_dual_derivation_of_infDist_pos [IsAlgClosed Ω] (hHIso : 
     have : (⟨(y : Ω), hLN y.2⟩ : N) = ⟨((⟨(y : Ω), hyK⟩ : K0) : Ω), hK0N hyK⟩ := rfl
     rw [this, hD', restrictDerivation_apply]
     by_cases hyx : y = x
-    · rw [if_pos hyx]; exact hD1 _ (by simp [hyx])
-    · rw [if_neg hyx]; exact hD0 _ (hMC y hy hyx)
+    · rw [ite_eq_left hyx]; exact hD1 _ (by simp [hyx])
+    · rw [ite_eq_right hyx]; exact hD0 _ (hMC y hy hyx)
   · rw [restrictDerivation_apply]
     exact hB a ((le_sup_right : adjoin k (G : Set Ω) ≤ E ⊔ _) (hLG a.2)) _
 

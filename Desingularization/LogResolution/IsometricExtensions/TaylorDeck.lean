@@ -52,7 +52,7 @@ lemma isAdmissibleSubst_taylorDeck (δ : Fin j → G.O) {ρ : ℝ} (hρ1 : ρ �
   refine ⟨fun I => ?_, hc⟩
   by_cases hI : I = 0
   · subst hI; rw [coeff_zero_eq_constantCoeff_apply]; exact hc.trans hρ1
-  · rw [taylorDeck, map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [taylorDeck, map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact (G.norm_coeff_taylor_le _ I).trans (by rw [G.iso]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le zero_le_one (hδ m))
 
 noncomputable def substTaylorRingHom (T : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j G.E) {ρ : ℝ} (hT : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ T) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) :

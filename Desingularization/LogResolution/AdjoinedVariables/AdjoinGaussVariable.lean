@@ -37,9 +37,9 @@ theorem refl_hasGroupLaw (K : IntermediateField k Ω) {N : ℕ} (a : Fin N → �
   obtain ⟨j₁, -, hj₁, -, e₁⟩ := h₁
   obtain ⟨j₂, -, hj₂, -, e₂⟩ := h₂
   obtain ⟨j₃, -, hj₃, -, e₃⟩ := h₃
-  have q₁ : Q₁ f = K.val f := by rw [e₁ f, if_pos rfl, refl_toAlgEquiv_apply]; exact hj₁ f
-  have q₂ : Q₂ f = K.val f := by rw [e₂ f, if_pos rfl, refl_toAlgEquiv_apply, hj₂ f, q₁]
-  have q₃ : Q₃ f = K.val f := by rw [e₃ f, if_pos rfl, refl_toAlgEquiv_apply]; exact hj₃ f
+  have q₁ : Q₁ f = K.val f := by rw [e₁ f, ite_eq_left rfl, refl_toAlgEquiv_apply]; exact hj₁ f
+  have q₂ : Q₂ f = K.val f := by rw [e₂ f, ite_eq_left rfl, refl_toAlgEquiv_apply, hj₂ f, q₁]
+  have q₃ : Q₃ f = K.val f := by rw [e₃ f, ite_eq_left rfl, refl_toAlgEquiv_apply]; exact hj₃ f
   rw [q₂, q₃, sub_self, norm_zero, zero_mul]
 
 set_option maxHeartbeats 1600000 in
@@ -112,14 +112,14 @@ theorem exists_flowConfiguration_append_of_automorphismFamily (hFamExt : Familie
           simp only [Fin.castAdd_inj]
         · obtain rfl : i' = 0 := Subsingleton.elim _ _
           simp only [Fin.append_right]
-          rw [if_neg (hne i)]
+          rw [ite_eq_right (hne i)]
           simpa using hfixu t
     · obtain rfl : i = 0 := Subsingleton.elim _ _
       refine ⟨Fin.natAdd n 1, lτ, fun f hf => ?_, fun i' => ?_⟩
       · rw [hFF_τ, familyOfEq_toAlgEquiv]; exact hKτ f (hK₀L hf)
       · rw [hFF_τ, familyOfEq_toAlgEquiv]
         refine Fin.addCases (fun i' => ?_) (fun i' => ?_) i'
-        · rw [Fin.append_left, hKτ _ (hTL i'), if_neg (hne i').symm]
+        · rw [Fin.append_left, hKτ _ (hTL i'), ite_eq_right (hne i').symm]
         · obtain rfl : i' = 0 := Subsingleton.elim _ _
           simp only [Fin.append_right]
           simpa using hτu0

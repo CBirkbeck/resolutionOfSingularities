@@ -103,7 +103,7 @@ noncomputable def specializeAt (H : RadiusHypotheses A z') (P : L →ₐ[k] Ω) 
 
 theorem specializeAt_eq_extensionAlgHom (H : RadiusHypotheses A z') {P : L →ₐ[k] Ω} (hP : PreservesValuation (normValuation Ω) P) {s : Fin 1 → Ω} (hs : ‖s 0‖ ≤ 1) :
     specializeAt H P s = extensionAlgHom H P hP (P z' * s 0) (norm_apply_mul_le_norm hP hs) := by
-  rw [specializeAt, dif_pos ⟨hP, hs⟩]
+  rw [specializeAt, dite_eq_left ⟨hP, hs⟩]
 
 end SpecializationExtension
 end Desingularization.LogResolution.FormalFlows.TranslationAutomorphism

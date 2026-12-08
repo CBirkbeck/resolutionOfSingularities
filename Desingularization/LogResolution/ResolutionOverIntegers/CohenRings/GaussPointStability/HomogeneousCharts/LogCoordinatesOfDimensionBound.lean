@@ -73,7 +73,7 @@ theorem exists_isGradedMaximal_logCoordinates [IsLocalRing k] (hB : Desingulariz
   have hdim2 := hdim.trans hdimM
   have : ((C.r + C.c + 1 : ℕ) : WithBot ℕ∞) ≤ ((n + 1 + m : ℕ) : WithBot ℕ∞) := by exact_mod_cast hdim2
   have := WithBot.coe_le_coe.1 this
-  have := ENat.coe_le_coe.1 this
+  have := ENat.natCast_le_natCast.1 this
   omega
 
 end

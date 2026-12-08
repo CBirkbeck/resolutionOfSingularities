@@ -110,7 +110,7 @@ theorem adjoinedPairTranscendental_of_ballProperties (hb : BirationalSubalgebras
       have hYu : HasUnitCoeff z (Y - inrDegreeZeroPart Y) := by
         refine ⟨sumInrFinsupp e, ?_⟩
         rw [map_sub, coeff_sumInrFinsupp_inrDegreeZeroPart he, sub_zero, hYdef, map_add, ← hde, coeff_sumInrFinsupp_compExpansion hmw, coeff_one,
-          if_neg (sumInrFinsupp_ne_zero he), add_zero]
+          ite_eq_right (sumInrFinsupp_ne_zero he), add_zero]
         exact hue
       refine ⟨RescaledCoefficients.hasCoeffsIn_mul hG hY, hG, ⟨0, hbG0⟩, ?_⟩
       rw [mul_inrDegreeZeroPart_sub_eq_mul_sub]

@@ -54,7 +54,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨w0, hw0⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.exists_liesOver_of_seminorm_le_one Vp ζ fun c => by
     show ζ.seminorm ((algebraMap kb A c : A) : KY) ≤ 1
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hA (algebraMap kb A c).2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hA (algebraMap kb A c).2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
     exact_mod_cast Vp.le_one _
   let w : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint kb KY :=
     ⟨w0.R, w0.v, w0.junk, w0.nonneg, w0.one, w0.mul, w0.add, w0.triv, w0.supp⟩
@@ -64,7 +64,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hwA : ∀ x : A, w.v x = (Vp.v (e x) : ℝ) := by
     intro x
     rw [hwv]; unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hA x.2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
+    rw [dite_eq_left (hA x.2), ← hespec, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.norm_algebraMap]
   have hXeq : Y.FY.X = ⋃ a, Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.spec (Y.A a) := Y.FY_X
   have hζX : ζ.R ∈ Y.FY.X := by rw [hXeq]; exact Set.mem_iUnion.2 ⟨a, hs⟩
   have hwX : w.R ∈ Y.FY.X := by rw [hwR]; exact hζX

@@ -127,7 +127,7 @@ def coeffsBoundedSubring (hJ : J ∈ O) (hrJ : r * J = lam) (n : ℕ) : Subring 
   one_mem' := by
     classical
     refine ⟨by simpa using O.one_mem, fun β hβ0 _ => ?_⟩
-    rw [coeff_one, if_neg hβ0]; exact memDegreeBound_zero _
+    rw [coeff_one, ite_eq_right hβ0]; exact memDegreeBound_zero _
   add_mem' {u v} hu hv := ⟨by rw [map_add]; exact O.add_mem hu.1 hv.1,
     fun β h h' => by rw [map_add]; exact memDegreeBound_add (hu.2 β h h') (hv.2 β h h')⟩
   zero_mem' := ⟨by simpa using O.zero_mem, fun β _ _ => by simpa using memDegreeBound_zero (O := O) (lam := lam) (r := r) _⟩
@@ -136,7 +136,7 @@ def coeffsBoundedSubring (hJ : J ∈ O) (hrJ : r * J = lam) (n : ℕ) : Subring 
 theorem coeffsBounded_C (n : ℕ) {x : L} (hx : x ∈ O) : CoeffsBounded O lam r n (C x : MvPowerSeries (Fin D) L) := by
   classical
   refine ⟨by simpa using hx, fun β hβ0 _ => ?_⟩
-  rw [coeff_C, if_neg hβ0]
+  rw [coeff_C, ite_eq_right hβ0]
   exact memDegreeBound_zero _
 
 theorem coeffsBounded_succ {n : ℕ} {w : MvPowerSeries (Fin D) L} (hw : CoeffsBounded O lam r n w)
@@ -358,7 +358,7 @@ theorem polynomialLinearTerm_mul_X (h : MvPolynomial (Fin q) k) (i : Fin q) : po
     MvPowerSeries.C (algebraMap K L (aeval θ h)) * thetaIncrement tay θ i + MvPowerSeries.C (algebraMap K L (θ i)) * polynomialLinearTerm tay s δ θ h := by
   simp only [polynomialLinearTerm, aeval_pderiv_mul_X, coeffDeriv_mul_X, map_mul, aeval_X, map_add, add_mul, Finset.sum_add_distrib,
     apply_ite (algebraMap K L), apply_ite (MvPowerSeries.C (σ := Fin D) (R := L)), map_zero, ite_mul, zero_mul,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, mul_add, Finset.mul_sum]
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true, mul_add, Finset.mul_sum]
   have e1 : ∀ x, MvPowerSeries.C (algebraMap K L (aeval θ (pderiv x h))) * MvPowerSeries.C (algebraMap K L (θ i)) * thetaIncrement tay θ x =
       MvPowerSeries.C (algebraMap K L (θ i)) * (MvPowerSeries.C (algebraMap K L (aeval θ (pderiv x h))) * thetaIncrement tay θ x) := fun x => by ring
   have e2 : ∀ x, MvPowerSeries.C (algebraMap K L (aeval θ (coeffDeriv (δ x) h))) * MvPowerSeries.C (algebraMap K L (θ i)) * groundIncrement tay s x =
@@ -574,19 +574,19 @@ theorem derivation_algebraMap_eq_sum_pBasis (p : ℕ) [Fact p.Prime] [CharP k p]
     { carrier := {c | Dc (algebraMap k K c) = ∑ m, algebraMap k K (δ m c) * Dc (algebraMap k K (s m))}
       mul_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_mul, Derivation.leibniz, smul_eq_mul, smul_eq_mul, ha, hb]
         simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, add_mul, Finset.sum_add_distrib,
           Finset.mul_sum, mul_assoc, add_comm]
       one_mem' := by simp
       add_mem' := by
         intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq] at ha hb ⊢
         rw [map_add, map_add, ha, hb]; simp only [map_add, add_mul, Finset.sum_add_distrib]
       zero_mem' := by simp
       neg_mem' := by
         intro a ha
-        simp only [Set.mem_setOf_eq] at ha ⊢
+        simp only [Set.mem_ofPred_eq] at ha ⊢
         rw [map_neg, map_neg, ha]; simp only [map_neg, neg_mul, Finset.sum_neg_distrib] }
   have hsS : ∀ m, s m ∈ S := by
     intro m
@@ -618,7 +618,7 @@ theorem derivation_aeval_eq_sum (p : ℕ) [Fact p.Prime] [CharP k p] [CharP K p]
     have e1 : ∑ i', aeval θ (pderiv i' (a * MvPolynomial.X i)) * Dc (θ i') =
         θ i * ∑ i', aeval θ (pderiv i' a) * Dc (θ i') + aeval θ a * Dc (θ i) := by
       simp only [aeval_pderiv_mul_X, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-        Finset.mem_univ, if_true, Finset.mul_sum]
+        Finset.mem_univ, ite_true, Finset.mul_sum]
       congr 1; exact Finset.sum_congr rfl fun x _ => by ring
     have e2 : ∑ m, aeval θ (coeffDeriv (δ m) (a * MvPolynomial.X i)) * Dc (algebraMap k K (s m)) =
         θ i * ∑ m, aeval θ (coeffDeriv (δ m) a) * Dc (algebraMap k K (s m)) := by

@@ -115,7 +115,7 @@ theorem existsGaussExtensionLiftOfRadiusPow {k : Type u} [Field k] [Desingulariz
   have hgrp : (ExistsGaussExtensionLift.scaledBallPresentation ψτ hψm u hψu).IsGroupLaw :=
     hDeformationExtension.grp (ExistsGaussExtensionLift.scaledBallPresentation ψτ hψm u hψu) (fun l => i (x l)) ![u] (ExistsGaussExtensionLift.isSeparablyGenerated_sumElim_vars i ![u] x hV hP.ball.2.1)
       (fun l => by
-        simp only [ExistsGaussExtensionLift.scaledBallPresentation, Bool.false_eq_true, if_false]
+        simp only [ExistsGaussExtensionLift.scaledBallPresentation, Bool.false_eq_true, ite_false]
         exact ExistsGaussExtensionLift.apply_coord_eq_add_C_mul_X_of_translatesCoords i u B x ψτ hP.ball.2.2.2.1 hScl l)
       (fun b => by
         rw [Fin.fin_one_eq_zero b]

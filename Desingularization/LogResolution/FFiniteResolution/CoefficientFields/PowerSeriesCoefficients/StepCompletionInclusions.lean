@@ -421,7 +421,7 @@ theorem boundary_ne_residueCoord (C : CoordinateChart p w κ l) (i : Fin (Desing
   have hres := C.resInd a ⟨I0, by simp [a]⟩
   have hsum : (∑ I, (∏ k, ((C.W k : C.S) : l) ^ (I k : ℕ)) * ((a I : C.S) : l) ^ p) = ((C.W j : C.S) : l) := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_pos rfl]
+    · simp only [a, ite_eq_left rfl]
       rw [Finset.prod_eq_single j]
       · simp [I0]
       · intro k _ hk; simp [I0, hk]

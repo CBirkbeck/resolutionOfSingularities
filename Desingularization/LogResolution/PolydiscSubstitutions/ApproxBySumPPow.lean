@@ -73,7 +73,7 @@ theorem isApproxBySumPPow_of_isGradedPBasis [CharP K p] (hp : p.Prime) (hgr : De
       have hb1 := hbd x.1 x.2
       calc v (mon x.1 * (b x.1 x.2 * c x.1 x.2 ^ p ^ N) ^ p)
           = v (mon x.1) * v (b x.1 x.2 * c x.1 x.2 ^ p ^ N) ^ p := by rw [map_mul, map_pow]
-        _ ≤ v (mon x.1) * v (a x.1) ^ p := mul_le_mul_of_nonneg_left (pow_le_pow_left' hb1 _) zero_le'
+        _ ≤ v (mon x.1) * v (a x.1) ^ p := mul_le_mul_of_nonneg_left (pow_le_pow_left' hb1 _) zero_le
         _ = _ := by rw [map_mul, map_pow]
     · have key : ∀ I, mon I * a I ^ p - ∑ x : ι I, mon I * b I x ^ p * c I x ^ p ^ (N + 1) =
           mon I * (a I - ∑ x, b I x * c I x ^ p ^ N) ^ p := by

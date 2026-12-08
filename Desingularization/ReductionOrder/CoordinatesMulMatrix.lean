@@ -118,7 +118,7 @@ lemma mulMatrix_subst {g : PolydiscSeries j P} (hg : HasBoundedCoeffs g) : mulMa
   simp only [Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
   by_cases h : s = t
   · subst h; simp
-  · rw [Pi.single_eq_of_ne h, if_neg h]
+  · rw [Pi.single_eq_of_ne h, ite_eq_right h]
 
 lemma mulMatrix_sub {f h : PolydiscSeries j P} (hf : HasBoundedCoeffs f) (hh : HasBoundedCoeffs h) : mulMatrix w bas (f - h) = mulMatrix w bas f - mulMatrix w bas h := by
   refine Matrix.ext fun s t => ?_

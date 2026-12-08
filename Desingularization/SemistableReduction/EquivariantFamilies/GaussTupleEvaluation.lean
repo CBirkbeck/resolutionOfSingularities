@@ -66,7 +66,7 @@ theorem norm_eq_and_norm_coeff_le_of_isGaussTuple {L : IntermediateField k F} {Q
   refine ⟨hb, fun p d => ?_⟩
   have := h.2 p d
   have := NNReal.coe_le_coe.2 this
-  simp only [normValuation_apply, NNReal.coe_mul, coe_nnnorm, NNReal.coe_prod, NNReal.coe_pow] at this
+  simp only [normValuation_apply, NNReal.coe_mul, coe_nnNorm, NNReal.coe_prod, NNReal.coe_pow] at this
   rw [norm_prod]
   simpa [norm_pow, hb] using this
 
@@ -79,7 +79,7 @@ theorem isGaussTuple_of_norm {L : IntermediateField k F} {Q : L →ₐ[k] F} {b 
   · have := h p d
     rw [norm_prod] at this
     rw [← NNReal.coe_le_coe]
-    simp only [normValuation_apply, NNReal.coe_mul, coe_nnnorm, NNReal.coe_prod, NNReal.coe_pow]
+    simp only [normValuation_apply, NNReal.coe_mul, coe_nnNorm, NNReal.coe_prod, NNReal.coe_pow]
     simpa [norm_pow, hb] using this
 
 end

@@ -39,8 +39,8 @@ lemma coeff_mapDomain_rename (he : Function.Injective e) (f : MvPowerSeries σ P
   rw [coeff_subst (hasSubst_X_comp e)]
   simp_rw [smul_coeff_prod_X_pow_eq_ite]
   rw [finsum_eq_single _ d]
-  · rw [if_pos rfl]
-  · intro d' hd; rw [if_neg]; intro h; exact hd (Finsupp.mapDomain_injective he h)
+  · rw [ite_eq_left rfl]
+  · intro d' hd; rw [ite_eq_right]; intro h; exact hd (Finsupp.mapDomain_injective he h)
 
 lemma coeff_rename_eq_zero_of_forall_ne (f : MvPowerSeries σ P) (J : τ →₀ ℕ) (hJ : ∀ d, Finsupp.mapDomain e d ≠ J) :
     coeff J (rename e f) = 0 := by
@@ -49,7 +49,7 @@ lemma coeff_rename_eq_zero_of_forall_ne (f : MvPowerSeries σ P) (J : τ →₀ 
   rw [coeff_subst (hasSubst_X_comp e)]
   simp_rw [smul_coeff_prod_X_pow_eq_ite]
   rw [finsum_eq_zero_of_forall_eq_zero]
-  intro d; rw [if_neg (hJ d)]
+  intro d; rw [ite_eq_right (hJ d)]
 
 lemma norm_coeff_rename_le (he : Function.Injective e) {f : MvPowerSeries σ P} (J : τ →₀ ℕ) {C : ℝ}
     (hC : 0 ≤ C) (hf : ∀ d, ‖coeff d f‖ ≤ C) : ‖coeff J (rename e f)‖ ≤ C := by

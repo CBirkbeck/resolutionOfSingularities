@@ -37,7 +37,7 @@ lemma evalTsum_baseToAll (hj : j ≤ n) (A : Fin n → P) (f : Desingularization
     · exact ⟨restrictBase hj I, mapDomain_castLE_restrictBase hj hr⟩
     · exfalso
       apply hI
-      rw [coeff_baseToAll, if_neg hr, zero_mul]
+      rw [coeff_baseToAll, ite_eq_right hr, zero_mul]
 
 lemma evalTsum_zero {σ : Type} (f : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum (0 : σ → P) f = constantCoeff f := by
   classical

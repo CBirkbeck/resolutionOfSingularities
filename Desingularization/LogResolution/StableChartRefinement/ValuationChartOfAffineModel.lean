@@ -39,7 +39,7 @@ theorem gaussVariable_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   simp only [Matrix.cons_val_zero] at h
   have : ‖Y.u‖₊ = Y.ru := h
   intro h0
-  rw [h0, nnnorm_zero] at this
+  rw [h0, nnNorm_zero] at this
   exact Y.ru_pos.ne this
 
 theorem nnnorm_imageOnBase_eq_one (Y : PushedValuation X) (hY : PushedHasSmallerCorank Y) {e : Ω} (he : e ∈ X.C₃.R) (heK : e ∈ K) (he1 : ‖e‖ = 1) :
@@ -98,7 +98,7 @@ theorem exists_valuationChart_of_isAffineModel [Desingularization.LogResolution.
     hBR z (by rw [← hs]; exact Algebra.subset_adjoin (Or.inr hz))
   have hsK : ∀ z ∈ s, z ∈ K := fun z hz => mem_of_mem_centerRing X.C₃ (hsR3 z hz)
   let gq : Ω → Ω := fun z => if h : z ∈ K then imageOnBase Y ⟨z, h⟩ else 0
-  have hgq : ∀ z (h : z ∈ K), gq z = imageOnBase Y ⟨z, h⟩ := fun z h => dif_pos h
+  have hgq : ∀ z (h : z ∈ K), gq z = imageOnBase Y ⟨z, h⟩ := fun z h => dite_eq_left h
   have hxK : ∀ l, X.C₃.x l ∈ K := fun l => mem_of_mem_centerRing X.C₃ (X.C₃.x_mem l).1
   let Ψ : Finset Ω :=
     ((s.image gq ∪ Finset.univ.image (fun l => gq (X.C₃.x l))) ∪ {Y.u}).filter (· ≠ 0)

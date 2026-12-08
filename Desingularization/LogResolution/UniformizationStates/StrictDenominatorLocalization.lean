@@ -137,7 +137,7 @@ theorem exists_ne_zero_not_isIndexZero (hfrac : ∀ g : K, ∃ a ∈ A, ∃ h �
 theorem tendsto_of_weightedCoeffTendsToZero {f : PowerSeries K} (hf : WeightedCoeffTendsToZero v ρ f) :
     Tendsto (fun m => v (coeff m f) * ρ ^ m) atTop (𝓝 0) := by
   rw [tendsto_order]
-  refine ⟨fun a ha => absurd ha (not_lt_zero' ), fun a ha => ?_⟩
+  refine ⟨fun a ha => absurd ha (not_lt_zero ), fun a ha => ?_⟩
   obtain ⟨N, hN⟩ := hf a ha
   exact eventually_atTop.2 ⟨N, fun m hm => hN m hm⟩
 

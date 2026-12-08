@@ -46,7 +46,7 @@ theorem exists_taylor_comp_eq_subst_mapCoeffs (hSA : PowerSeriesMapProperties k)
   have hcR : ∀ l, HasCoeffsIn (R' : Set K') (c l) := by
     rintro (j | j | j)
     · have hm := hL.mem (Sum.inl j)
-      simp only [logCoordFlags, logCoords, Sum.elim_inl, if_true] at hm
+      simp only [logCoordFlags, logCoords, Sum.elim_inl, ite_true] at hm
       obtain ⟨m, hm, m', hm', hem⟩ := hm
       obtain ⟨u, hu, hu1, hum⟩ := hL'.scales (i m) (apply_mem_monomials i hd.1 hπ hπ' hm)
       obtain ⟨u', hu', hu'1, hum'⟩ := hL'.scales (i m') (apply_mem_monomials i hd.1 hπ hπ' hm')

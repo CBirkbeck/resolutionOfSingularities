@@ -68,8 +68,8 @@ theorem exists_eval_eq_zero_of_mem_firstVarsField (x : E.Q) (hx : x ∈ L.Kj) : 
   · intro h0
     have := congrArg (fun f => Polynomial.coeff f (k0 : ℕ)) h0
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
-    rw [Finset.sum_eq_single k0 (fun k _ hk => if_neg (fun h => hk (Fin.ext h.symm)))
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
+    rw [Finset.sum_eq_single k0 (fun k _ hk => ite_eq_right (fun h => hk (Fin.ext h.symm)))
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl] at this
     exact hk0 (Subtype.ext this)
   · intro i
     simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]

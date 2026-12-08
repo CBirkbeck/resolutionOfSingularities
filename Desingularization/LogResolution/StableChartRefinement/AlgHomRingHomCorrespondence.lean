@@ -60,7 +60,7 @@ noncomputable def algHomOfRingHomOrDefault (h : HasSameElements R B) (π : R →
 
 theorem ringHomOfAlgHom_algHomOfRingHomWithDefault (h : HasSameElements R B) {π : R →+* F} (hk : RespectsScalars π) (Q : B →ₐ[k] F) : ringHomOfAlgHom h (algHomOfRingHomOrDefault h π Q) = π := by
   classical
-  simp only [algHomOfRingHomOrDefault, dif_pos hk]; exact ringHomOfAlgHom_algHomOfRingHom h π hk
+  simp only [algHomOfRingHomOrDefault, dite_eq_left hk]; exact ringHomOfAlgHom_algHomOfRingHom h π hk
 
 end
 end Desingularization.LogResolution.PushedBall.ChartPointTower

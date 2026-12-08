@@ -75,7 +75,7 @@ lemma summable_coeff_mul_coeff_monomialSubst {τ : Fin j → Desingularization.N
   apply summable_of_hasFiniteSupport
   apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) J.degree).subset
   intro I hI
-  simp only [Function.mem_support, Set.mem_setOf_eq] at hI ⊢
+  simp only [Function.mem_support, Set.mem_ofPred_eq] at hI ⊢
   by_contra hlt
   exact hI (by rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasOrderAtLeast_monomialSubst h0 I J (by omega), mul_zero])
 

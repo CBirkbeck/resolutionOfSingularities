@@ -31,7 +31,7 @@ lemma norm_coeff_pow_prime_pow_le (f : PowerSeries P) {r : ℝ} (hr : 0 ≤ r)
     (hf : ∀ m, 0 < m → ‖PowerSeries.coeff m f‖ ≤ r) (N m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (f ^ p ^ N)‖ ≤ r ^ p ^ N := by
   rw [PowerSeries.eq_X_mul_shift_add_const f, add_pow_char_pow, mul_pow, map_add,
-    PowerSeries.coeff_X_pow_mul', ← map_pow PowerSeries.C, PowerSeries.coeff_C, if_neg hm.ne',
+    PowerSeries.coeff_X_pow_mul', ← map_pow PowerSeries.C, PowerSeries.coeff_C, ite_eq_right hm.ne',
     add_zero]
   split_ifs
   · exact norm_coeff_pow_le hr (fun n => by rw [PowerSeries.coeff_mk]; exact hf _ n.succ_pos) _ _

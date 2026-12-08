@@ -36,7 +36,7 @@ theorem coeff_mapDomain_rename_map {σ σ' : Type} (i : K →ₐ[k] K') (e : σ 
   have hex : ∃ d₀ : σ →₀ ℕ, Finsupp.mapDomain e d₀ = Finsupp.mapDomain e d := ⟨d, rfl⟩
   unfold Desingularization.SemistableReduction.BallFamilies.rename
   rw [show ∀ g : (σ' →₀ ℕ) → K', coeff (Finsupp.mapDomain e d) (g : MvPowerSeries σ' K') =
-    g (Finsupp.mapDomain e d) from fun g => rfl, dif_pos hex, MvPowerSeries.coeff_map]
+    g (Finsupp.mapDomain e d) from fun g => rfl, dite_eq_left hex, MvPowerSeries.coeff_map]
   rw [Finsupp.mapDomain_injective he hex.choose_spec]
   rfl
 

@@ -118,9 +118,9 @@ theorem torusMapsToTorus : TorusMapsToTorus k := by
     simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr f (MvPolynomial.C f) (by rw [h1 f hf, MvPolynomial.coe_C])
   · split_ifs with h
     · have := apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i') * (1 + MvPolynomial.X l))
-        (by rw [h2, if_pos h]; simp)
+        (by rw [h2, ite_eq_left h]; simp)
       rw [MvPolynomial.eval₂_mul, MvPolynomial.eval₂_add, MvPolynomial.eval₂_C, MvPolynomial.eval₂_one,
         MvPolynomial.eval₂_X] at this
       exact this
-    · simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i')) (by rw [h2, if_neg h, MvPolynomial.coe_C])
+    · simpa using apply_eq_eval₂_of_approxRepresents hP ha' e hr (χ i') (MvPolynomial.C (χ i')) (by rw [h2, ite_eq_right h, MvPolynomial.coe_C])
 end Desingularization.LogResolution.FFiniteRings.PDegree.LocalCubeCharts.GaussExtensionTransfer

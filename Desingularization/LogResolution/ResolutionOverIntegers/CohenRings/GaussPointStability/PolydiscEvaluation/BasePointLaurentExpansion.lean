@@ -18,7 +18,7 @@ theorem varTilt_ne_zero (hCy : UntiltFieldIsValued V) (S : PolydiscData V F₀ N
   obtain ⟨hm, he⟩ := S.tilt i
   apply S.vne i
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
+  rw [dite_eq_left hm, he, h0, WittVector.teichmuller_zero, map_zero, map_zero]
   exact_mod_cast ((hCy _ P.dist).2.2.2.2.1 0).2 rfl
 
 theorem laurentSubalgebra_le_support (hCy : UntiltFieldIsValued V) (S : PolydiscData V F₀ N X' P) (Q : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint V k K' t) (q : PolydiscPoint p O S.c.n l)

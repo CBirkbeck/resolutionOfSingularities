@@ -95,7 +95,7 @@ theorem henselStep_spec {H : Subfield K} {g μ₀ ν₀ a b : K[X]} {q : ℝ} (h
   have hed : e.degree < (μ * ν).degree := by
     rcases eq_or_ne e 0 with h0 | h0
     · rw [h0, degree_zero]; exact bot_lt_iff_ne_bot.2 (by rw [Ne, degree_eq_bot]; exact hmn.ne_zero)
-    · have := degree_sub_lt (p := g) (q := μ * ν)
+    · have := degree_sub_lt_left (p := g) (q := μ * ν)
         (by rw [degree_eq_natDegree hg.ne_zero, degree_eq_natDegree hmn.ne_zero, hmnd])
         hg.ne_zero (by rw [hg.leadingCoeff, hmn.leadingCoeff])
       rwa [← he, degree_eq_natDegree hg.ne_zero, ← hmnd, ← degree_eq_natDegree hmn.ne_zero] at this

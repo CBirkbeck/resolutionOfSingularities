@@ -85,9 +85,9 @@ variable {F : IntermediateField k Ω} {N : ℕ}
 
 theorem nnnorm_sum_natCast_mul_le (l : Fin N → Ω) (M : ℝ≥0) (hl : ∀ i, ‖l i‖₊ ≤ M) (d : Fin N →₀ ℕ) :
     ‖∑ i, (d i : Ω) * l i‖₊ ≤ M := by
-  apply IsUltrametricDist.nnnorm_sum_le_of_forall_le
+  apply IsUltrametricDist.nnNorm_sum_le_of_forall_le
   intro i _
-  rw [nnnorm_mul]
+  rw [nnNorm_mul]
   have h1 : ‖(d i : Ω)‖₊ ≤ 1 := by
     have := IsUltrametricDist.norm_natCast_le_one Ω (d i)
     exact_mod_cast this
@@ -99,13 +99,13 @@ theorem nnnorm_dualNumberEval_snd_le (D : Derivation k F Ω) (x l : Fin N → Ω
     (hB : ∀ d, ‖((p.coeff d : F) : Ω)‖₊ * ∏ i, ‖x i‖₊ ^ d i ≤ B) :
     ‖(dualNumberEval D x l p).snd‖₊ ≤ M * B := by
   rw [dualNumberEval_snd]
-  apply IsUltrametricDist.nnnorm_sum_le_of_forall_le
+  apply IsUltrametricDist.nnNorm_sum_le_of_forall_le
   intro d _
-  rw [nnnorm_mul, nnnorm_prod]
-  simp only [nnnorm_pow]
+  rw [nnNorm_mul, nnNorm_prod]
+  simp only [nnNorm_pow]
   have h1 : ‖D (p.coeff d) + ((p.coeff d : F) : Ω) * ∑ i, (d i : Ω) * l i‖₊ ≤ M * ‖((p.coeff d : F) : Ω)‖₊ := by
-    refine (IsUltrametricDist.nnnorm_add_le_max _ _).trans (max_le (hD _) ?_)
-    rw [nnnorm_mul, mul_comm]
+    refine (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le (hD _) ?_)
+    rw [nnNorm_mul, mul_comm]
     exact mul_le_mul_of_nonneg_right (nnnorm_sum_natCast_mul_le l M hl d) bot_le
   calc _ ≤ M * ‖((p.coeff d : F) : Ω)‖₊ * ∏ i, ‖x i‖₊ ^ d i := mul_le_mul_of_nonneg_right h1 bot_le
     _ = M * (‖((p.coeff d : F) : Ω)‖₊ * ∏ i, ‖x i‖₊ ^ d i) := mul_assoc _ _ _

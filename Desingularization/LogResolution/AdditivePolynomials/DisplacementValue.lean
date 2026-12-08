@@ -16,7 +16,7 @@ noncomputable def displacementValue (δ₀ : Fin j → Desingularization.Nonarch
 lemma isDeckDisplacementValue_displacementValue {δ₀ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₀) : IsDeckDisplacementValue Y δ₀ (displacementValue Y δ₀) := by
   intro m f hf
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj (δ₀ m - X m)) := hasBoundedCoeffs_baseToAll hj (hasBoundedCoeffs_sub_X_of_isPolydiscAutomorphism hδ m)
-  simp only [displacementValue, dif_pos hb]
+  simp only [displacementValue, dite_eq_left hb]
   congr 1; exact Subtype.ext hf.symm
 
 lemma eq_of_displacementValue_eq {δ₀ δ₀' : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀} (hδ : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₀) (hδ' : Desingularization.NonarchimedeanAnalysis.Polydisc.IsPolydiscAutomorphism δ₀')
@@ -25,7 +25,7 @@ lemma eq_of_displacementValue_eq {δ₀ δ₀' : Fin j → Desingularization.Non
   have hb := hasBoundedCoeffs_baseToAll hj (hasBoundedCoeffs_sub_X_of_isPolydiscAutomorphism hδ m)
   have hb' := hasBoundedCoeffs_baseToAll hj (hasBoundedCoeffs_sub_X_of_isPolydiscAutomorphism hδ' m)
   have h1 := congrFun h m
-  simp only [displacementValue, dif_pos hb, dif_pos hb'] at h1
+  simp only [displacementValue, dite_eq_left hb, dite_eq_left hb'] at h1
   have h2 : ‖Y.ξ (⟨_, (Y.O_eq _).2 hb⟩ - ⟨_, (Y.O_eq _).2 hb'⟩)‖ = 0 := by
     rw [map_sub, h1, sub_self, norm_zero]
   rw [Y.ξ_iso] at h2
@@ -63,7 +63,7 @@ theorem exists_isDeckTransformation_isDeckDisplacementValue (hUU : FiberSystems.
     if h : IsDeckTransformation Y.S₀ hj δ₀ then Classical.choose (hR δ₀ h) else 0
   have hRs : ∀ δ₀ (h : IsDeckTransformation Y.S₀ hj δ₀), IsDeckTransformation Y.S hj (R δ₀) ∧
       displacementValue Y δ₀ = (fun m => Desingularization.NonarchimedeanAnalysis.evalTsum 0 (R δ₀ m)) ∧ displacement (R δ₀) ≤ displacement δ₀ := fun δ₀ h => by
-    simp only [R, dif_pos h]; exact Classical.choose_spec (hR δ₀ h)
+    simp only [R, dite_eq_left h]; exact Classical.choose_spec (hR δ₀ h)
   obtain ⟨E, i₀', hiso, hpt⟩ := exists_isometric_embedding_baseField hBE hUE Y
   haveI : CompleteSpace E.Q := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.completeSpace_of_sphericallyComplete E.big.sph
   let E₀ : BigIsometricExtension k Y.P₀ := { Q := E.Q, big := E.big, i := i₀', iso := hiso }
@@ -91,7 +91,7 @@ theorem exists_isDeckTransformation_isDeckDisplacementValue (hUU : FiberSystems.
   have hΨs : ∀ δ (h : IsDeckTransformation Y.S hj δ), IsDeckTransformation Y.S₀ hj (Ψ δ) ∧
       (fun m => map (i₀' : Y.P₀ →+* E.Q) (Ψ δ m)) = F (fun m => map (E.i : P →+* E.Q) (δ m)) :=
     fun δ h => by
-      simp only [Ψ, dif_pos h]; exact Classical.choose_spec (hchain δ h)
+      simp only [Ψ, dite_eq_left h]; exact Classical.choose_spec (hchain δ h)
   have hcount : ∀ ρ : ℝ, ρ < 1 → R '' {δ₀ | IsDeckTransformation Y.S₀ hj δ₀ ∧ displacement δ₀ ≤ ρ} =
       {δ | IsDeckTransformation Y.S hj δ ∧ displacement δ ≤ ρ} := by
     intro ρ hρ

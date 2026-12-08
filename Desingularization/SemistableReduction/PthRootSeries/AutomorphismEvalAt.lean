@@ -115,7 +115,7 @@ theorem exists_lt_one_norm_le_of_evalAt_eq_sub {k : Type u} [Field k] [Desingula
   refine hr b y (by rw [hnb]; exact hF) hy fun m => ?_
   rw [hyeq m]
   by_cases hm : m = Fin.last j
-  · rw [if_pos hm, if_pos hm, hb, mul_div_cancel₀ _ hlam0, sub_eq_add_neg]
-  · rw [if_neg hm, if_neg hm, map_zero, sub_zero, add_zero]
+  · rw [ite_eq_left hm, ite_eq_left hm, hb, mul_div_cancel₀ _ hlam0, sub_eq_add_neg]
+  · rw [ite_eq_right hm, ite_eq_right hm, map_zero, sub_zero, add_zero]
 
 end Desingularization.SemistableReduction.ArtinSchreierDiscs.ArcTaylorSubstitution

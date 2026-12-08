@@ -306,13 +306,13 @@ theorem concatIdx_of_lt (s : BlowupData X) (t : BlowupData (s.obj s.length))
     (s' : BlowupData X') (t' : BlowupData (s'.obj s'.length))
     (c : PullbackComparison φ s'.toSeq s.toSeq)
     (e : PullbackComparison c.topMap t'.toSeq t.toSeq) (j : ℕ) (h : j < s'.length) :
-    concatIdx s t s' t' c e j = c.idx j := if_pos h
+    concatIdx s t s' t' c e j = c.idx j := ite_eq_left h
 
 theorem concatIdx_of_ge (s : BlowupData X) (t : BlowupData (s.obj s.length))
     (s' : BlowupData X') (t' : BlowupData (s'.obj s'.length))
     (c : PullbackComparison φ s'.toSeq s.toSeq)
     (e : PullbackComparison c.topMap t'.toSeq t.toSeq) (j : ℕ) (h : s'.length ≤ j) :
-    concatIdx s t s' t' c e j = s.length + e.idx (j - s'.length) := if_neg (not_lt.2 h)
+    concatIdx s t s' t' c e j = s.length + e.idx (j - s'.length) := ite_eq_right (not_lt.2 h)
 
 private theorem concatObj_idx_lt (s : BlowupData X) (t : BlowupData (s.obj s.length))
     (s' : BlowupData X') (t' : BlowupData (s'.obj s'.length))
@@ -505,7 +505,7 @@ private theorem concat_isPullback (s : BlowupData X) (t : BlowupData (s.obj s.le
     IsPullback (concatMap s t s' t' c e j hj) ((s'.concat t').toSeq.structMap j)
       ((s.concat t).toSeq.structMap (concatIdx s t s' t' c e j)) φ := by
   by_cases h : j < s'.length
-  · have hmap : concatMap s t s' t' c e j hj = concatMapLt s t s' t' c e j h := dif_pos h
+  · have hmap : concatMap s t s' t' c e j hj = concatMapLt s t s' t' c e j h := dite_eq_left h
     have hidx : concatIdx s t s' t' c e j = c.idx j := concatIdx_of_lt s t s' t' c e j h
     have hobj : s.obj (c.idx j) = (s.concat t).obj (concatIdx s t s' t' c e j) :=
       concatObj_idx_lt s t s' t' c e j h
@@ -522,7 +522,7 @@ private theorem concat_isPullback (s : BlowupData X) (t : BlowupData (s.obj s.le
     have hmap : concatMap s t s' t' c e j hj =
         eqToHom (concatObj_shift_dom s' t' j hge) ≫
           concatMapGe s t s' t' c e (j - s'.length) (concatMap_bound s' t' j hj) ≫
-          eqToHom (concatObj_idx_ge s t s' t' c e j hge) := dif_neg h
+          eqToHom (concatObj_idx_ge s t s' t' c e j hge) := dite_eq_right h
     refine PullbackComparison.isPullback_transport
       (eqToIso (concatObj_shift_dom s' t' j hge) ≪≫
         BlowupData.concatIso s' t' (j - s'.length))
@@ -748,7 +748,7 @@ private theorem concatMap_eq_lowerMap (s : BlowupData X) (t : BlowupData (s.obj 
     (A : (s'.concat t').obj j = s'.obj j)
     (B : s.obj (c.idx j) = (s.concat t).obj (concatIdx s t s' t' c e j)) :
     concatMap s t s' t' c e j hj = eqToHom A ≫ lowerMap c j (le_of_lt h) ≫ eqToHom B :=
-  dif_pos h
+  dite_eq_left h
 
 private theorem concatMap_eq_upperConcatMap (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (s' : BlowupData X')
@@ -765,7 +765,7 @@ private theorem concatMap_eq_upperConcatMap (s : BlowupData X)
   have h0 : concatMap s t s' t' c e j hj =
       eqToHom (concatObj_shift_dom s' t' j hge) ≫
         upperConcatMap s t s' t' c e (j - s'.length) (concatMap_bound s' t' j hj) ≫
-        eqToHom (concatObj_idx_ge s t s' t' c e j hge) := dif_neg (not_lt.2 hge)
+        eqToHom (concatObj_idx_ge s t s' t' c e j hge) := dite_eq_right (not_lt.2 hge)
   exact h0.trans (upperConcatMap_congr s t s' t' c e hjq (concatMap_bound s' t' j hj) hq
     (concatObj_shift_dom s' t' j hge) (concatObj_idx_ge s t s' t' c e j hge) E1 E2)
 
@@ -938,7 +938,7 @@ private theorem concatMap_of_lt (s : BlowupData X) (t : BlowupData (s.obj s.leng
     (hj : j ≤ s'.length + t'.length) (h : j < s'.length) :
     concatMap s t s' t' c e j hj =
       eqToHom (BlowupData.concat_obj_le s' t' (le_of_lt h)) ≫ c.map j (le_of_lt h) ≫
-        eqToHom (concatObj_idx_lt s t s' t' c e j h) := dif_pos h
+        eqToHom (concatObj_idx_lt s t s' t' c e j h) := dite_eq_left h
 
 private theorem concat_center_comap (s : BlowupData X) (t : BlowupData (s.obj s.length))
     (s' : BlowupData X') (t' : BlowupData (s'.obj s'.length))
@@ -981,7 +981,7 @@ private theorem concat_center_comap (s : BlowupData X) (t : BlowupData (s.obj s.
           concatMapGe s t s' t' c e (s'.length + i - s'.length)
             (concatMap_bound s' t' (s'.length + i) (le_of_lt hj)) ≫
           eqToHom (concatObj_idx_ge s t s' t' c e (s'.length + i) hge) :=
-      dif_neg (not_lt.2 hge)
+      dite_eq_right (not_lt.2 hge)
     have hshift := concatMapGe_congr s t s' t' c e hsub
       (concatMap_bound s' t' (s'.length + i) (le_of_lt hj)) hile
       (concatObj_shift_dom s' t' (s'.length + i) hge)

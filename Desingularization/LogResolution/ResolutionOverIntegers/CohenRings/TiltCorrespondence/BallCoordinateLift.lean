@@ -72,7 +72,7 @@ theorem lift_shift_sub_mem_span {jτ : S →+* WittVector p O} {jτ1 : completed
 theorem monomialValue_extendedChart (hk : ∀ s, τ1 (baseToCompletion C γ s) = τ s) : boundaryMonomialAt (completionChart hCN C γ) τ1 = boundaryMonomialAt C τ := by
   unfold boundaryMonomialAt
   have h := prod_extendedChart_pow_exponent hCN C γ (τ1 : completedBallRing C γ →* O)
-  simp only [MonoidHom.coe_coe] at h
+  simp only [MonoidHom.coe_ofClass] at h
   rw [h]
   simp only [hk]
 

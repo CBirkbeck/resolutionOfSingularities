@@ -88,7 +88,7 @@ lemma IsGaussNormPoint.reduceFraction_eq_div (H : IsGaussNormPoint K' s) {x : M}
     (hh : ‖aeval s h‖ = 1) (hx : x = aeval s a / aeval s h) :
     reduceFraction K' s x = toResidueFunctionField K' e (reduceCoeffs K' a) / toResidueFunctionField K' e (reduceCoeffs K' h) := by
   have hin : IsIntegralUnitDenominatorFraction K' s x := ⟨a, h, ha, hh, hx⟩
-  rw [reduceFraction, dif_pos hin]
+  rw [reduceFraction, dite_eq_left hin]
   obtain ⟨h1, h2, h3⟩ := hin.choose_spec.choose_spec
   exact H.div_toResidueFunctionField_eq_of_div_aeval_eq h1 ha h2 hh (h3.symm.trans hx)
 

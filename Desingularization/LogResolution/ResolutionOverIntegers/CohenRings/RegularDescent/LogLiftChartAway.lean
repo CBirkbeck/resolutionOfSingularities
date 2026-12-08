@@ -126,7 +126,7 @@ theorem exists_logLift_chartOfAffine_away {p : ℕ} [hp : Fact p.Prime] (hCN : A
         · exact hũ2 i
         · exact isUnit_one
       hx := fun i hi => by
-        simp only [hi, if_true, ht]
+        simp only [hi, ite_true, ht]
         exact hΦ2t i hi
       v := 1
       v_unit := isUnit_one

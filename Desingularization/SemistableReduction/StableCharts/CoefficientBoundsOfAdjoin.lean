@@ -58,7 +58,7 @@ theorem exists_common_gt_of_antitone (s : Finset Ω) (P : ℝ≥0 → Ω → Pro
 
 theorem exists_radius_lt_coeffBounded_of_mem_localSubalgebra (A : FormalFlow L) {n : L} (hn : (n : Ω) ∈ A.Sg) (hn0 : (n : Ω) ≠ 0) (hth1 : A.radius < 1)
     (hnt : ¬ A.IsTight A.radius) : ∃ t₁, A.radius < t₁ ∧ CoeffBounded A t₁ ‖(n : Ω)‖₊ n := by
-  have hnpos : 0 < ‖(n : Ω)‖₊ := nnnorm_pos.mpr hn0
+  have hnpos : 0 < ‖(n : Ω)‖₊ := nnNorm_pos.mpr hn0
   have hstrict : ∀ e, 1 ≤ e → ‖A.coeff e n‖₊ * A.radius ^ e < ‖(n : Ω)‖₊ := by
     intro e he
     refine lt_of_le_of_ne (isNormNonincreasingOnDisc_radius A n e) fun heq => hnt ⟨n, e, he, hn0, heq⟩

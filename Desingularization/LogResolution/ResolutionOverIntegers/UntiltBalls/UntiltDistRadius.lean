@@ -38,7 +38,7 @@ theorem truncVarsBelow_eq_C_constantCoeff {n : ℕ} {R : Type*} [CommRing R] (h 
   · have : ¬ ∀ j : Fin n, (j : ℕ) < n → m j = 0 := by
       intro H
       exact hm (Finsupp.ext fun j => by simpa using H j j.isLt)
-    rw [if_neg this, if_neg hm]
+    rw [ite_eq_right this, ite_eq_right hm]
 
 theorem X_dvd_truncVarsBelow_sub_succ {n : ℕ} {R : Type*} [CommRing R] (h : MvPowerSeries (Fin n) R) (i : ℕ)
     (hi : i < n) : (MvPowerSeries.X (⟨i, hi⟩ : Fin n)) ∣ truncVarsBelow h i - truncVarsBelow h (i + 1) := by
@@ -56,8 +56,8 @@ theorem X_dvd_truncVarsBelow_sub_succ {n : ℕ} {R : Type*} [CommRing R] (h : Mv
     · intro H j hj
       exact H j (Nat.lt_succ_of_lt hj)
   by_cases H : ∀ j : Fin n, (j : ℕ) < i → m j = 0
-  · rw [if_pos H, if_pos (hiff.mp H), sub_self]
-  · rw [if_neg H, if_neg (fun H' => H (hiff.mpr H')), sub_self]
+  · rw [ite_eq_left H, ite_eq_left (hiff.mp H), sub_self]
+  · rw [ite_eq_right H, ite_eq_right (fun H' => H (hiff.mpr H')), sub_self]
 
 end VariableTruncation
 

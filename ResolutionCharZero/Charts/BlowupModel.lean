@@ -195,9 +195,9 @@ private theorem specMap_substAlgHom_comp_specIso_inv (k : Type u) [Field k] (m :
     rw [comp_appTop_apply, comp_appTop_apply, specIso_inv_appTop_coord,
       appTop_specMap_ΓSpecIso_inv, substMap_appTop_coord]
     by_cases hc : i.down ∈ S ∧ i.down ≠ s
-    · rw [if_pos hc, map_mul, specIso_inv_appTop_coord, specIso_inv_appTop_coord]
+    · rw [ite_eq_left hc, map_mul, specIso_inv_appTop_coord, specIso_inv_appTop_coord]
       simp [substAlgHom, ULift.ext_iff, hc.1, hc.2]
-    · rw [if_neg hc, specIso_inv_appTop_coord]
+    · rw [ite_eq_right hc, specIso_inv_appTop_coord]
       simp [substAlgHom, ULift.ext_iff, hc]
 
 theorem modelBlowupChart_comp_modelBlowupMap (k : Type u) [Field k] (m : ℕ)

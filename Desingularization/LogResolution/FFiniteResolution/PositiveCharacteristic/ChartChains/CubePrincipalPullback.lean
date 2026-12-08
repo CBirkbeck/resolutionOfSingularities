@@ -69,7 +69,7 @@ noncomputable def rescaleCompAlgHom {K : Type u} [Field K] [Algebra k K] {σ : T
     commutes' := fun c => by
       classical
       ext d
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe,
+      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_ofClass,
         RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes,
         MvPowerSeries.algebraMap_apply, coeff_rescale, coeff_C]
       split_ifs with h

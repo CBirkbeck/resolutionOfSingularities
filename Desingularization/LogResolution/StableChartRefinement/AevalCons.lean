@@ -12,7 +12,7 @@ theorem norm_algebraMap_le_one (hw : Henselization.IsTrivialOn k Ω (normValuati
   · simp [hc]
   · have h1 := hw c hc
     have h2 : ‖algebraMap k Ω c‖₊ = 1 := h1
-    rw [← coe_nnnorm, h2]
+    rw [← coe_nnNorm, h2]
     simp
 
 theorem norm_aeval_sub_lt_one_of_isTrivialOn (hw : Henselization.IsTrivialOn k Ω (normValuation Ω)) {m : ℕ} {x x' : Fin m → Ω} (hx : ∀ i, ‖x i‖ ≤ 1)

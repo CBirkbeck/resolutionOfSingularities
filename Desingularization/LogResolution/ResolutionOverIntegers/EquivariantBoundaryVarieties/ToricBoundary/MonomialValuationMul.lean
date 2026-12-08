@@ -14,7 +14,7 @@ theorem monomialValuation_eq_top_iff (hyp : FlatToricBoundaryHypotheses k Q p S 
   by_cases hf : f = 0
   · rw [hf, monomialValuation_zero]; simp
   · unfold monomialValuation
-    rw [if_neg hf]
+    rw [ite_eq_right hf]
     obtain ⟨h, hsQ, hsa, hh, hfe⟩ := Classical.choose_spec (exists_isAntichainModFace_monomial_expansion hyp f)
     obtain ⟨q, hq⟩ := nonempty_of_eq_sum_monomialOrZero_of_ne_zero hf hfe
     refine ⟨fun htop => ?_, fun h0 => absurd h0 hf⟩

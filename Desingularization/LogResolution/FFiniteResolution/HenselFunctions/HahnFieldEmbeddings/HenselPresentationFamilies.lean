@@ -40,7 +40,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   have ha1 : ∀ i, ‖a i‖ ≤ 1 := fun i => by
     have := hG.1 i
     change ‖a i‖₊ = 1 at this
-    rw [← coe_nnnorm, this]; simp
+    rw [← coe_nnNorm, this]; simp
   have hGa : ∀ (P : MvPolynomial (Fin N) K) d,
       ‖((P.coeff d : K) : Desingularization.AbsorbingWords.RealHahnSeries κ)‖ ≤ ‖eval₂ (K.val : K →+* Desingularization.AbsorbingWords.RealHahnSeries κ) a P‖ := fun P d => by
     have h1 := hG.2 P d
@@ -99,7 +99,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
   let lift : Desingularization.AbsorbingWords.RealHahnSeries κ → MvPolynomial (Option (Fin N)) V := fun b => if h : ∃ p, ψ0 p = b then h.choose else 0
   have hlift : ∀ b ∈ presentationCoeffs P w, ψ0 (lift b) = b := fun b hb => by
     have h : ∃ p, ψ0 p = b := hUl b hb
-    simp only [lift, dif_pos h]; exact h.choose_spec
+    simp only [lift, dite_eq_left h]; exact h.choose_spec
   have hγV : (groundComapSubfield κg K).toSubring ≤ V := fun c hc => by
     change ‖(c : Desingularization.AbsorbingWords.RealHahnSeries κ)‖₊ ≤ 1
     exact_mod_cast hn _ hc

@@ -8,7 +8,7 @@ namespace Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModifi
 
 def natMonoid : AddSubmonoid (Fin 1 → ℤ) where
   carrier := {a | 0 ≤ a 0}
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, Pi.add_apply] at *; omega
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, Pi.add_apply] at *; omega
   zero_mem' := by simp
 
 theorem mem_natMonoid_iff {a : Fin 1 → ℤ} : a ∈ natMonoid ↔ 0 ≤ a 0 := Iff.rfl

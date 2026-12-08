@@ -79,7 +79,7 @@ theorem infinite_center_of_preservesFlag (hb : LinearIndependent κ b) (hgen : A
   have hmaps : ∀ x ∈ depthFiltration hb Γ l, f x ∈ T := fun x hx β _ => commutator_mem_depthFiltration_succ hΓ hx (hcΓ β)
   have hpig : ∃ y ∈ T, (depthFiltration hb Γ l ∩ f ⁻¹' {y}).Infinite := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply hinfl
     refine (hT.biUnion fun y hy => hcon y hy).subset ?_
     intro x hx

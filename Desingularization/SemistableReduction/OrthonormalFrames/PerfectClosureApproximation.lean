@@ -143,7 +143,7 @@ lemma exists_mem_perfectClosureIn_norm_sub_pow_mul_le (K : Subfield F) (g : F[X]
     obtain ⟨ρ, hρ, rfl⟩ := Multiset.mem_map.1 hδ
     exact hroot ρ hρ
   have := norm_prod_sub_sub_pow_mul_le β hr hrt _ hs
-  rwa [Multiset.card_map, hcard] at this ⊢
+  rw [Multiset.card_map, hcard] at this ⊢ <;> assumption
 
 lemma exists_near_perfectClosureIn_of_natDegree_eq_prime_pow (K : Subfield F) (g : F[X]) (s : ℕ) (hg : g.Monic) (hdeg : g.natDegree = p ^ s)
     (hK : ∀ n, g.coeff n ∈ perfectClosureIn p K) (α : F) {r r' : ℝ} (hr : 0 ≤ r) (hrr : r < r')
@@ -208,7 +208,7 @@ lemma cast_choose_prime_pow_mul (s m : ℕ) : (((p ^ s * m).choose (p ^ s) : ℕ
   have h1 : ((X + 1 : F[X]) ^ (p ^ s * m)) = expand F (p ^ s) ((X + 1) ^ m) := by
     rw [pow_mul, add_pow_char_pow, one_pow, map_pow, map_add, expand_X, map_one]
   have h2 := congrArg (fun q : F[X] => q.coeff (p ^ s)) h1
-  simp only [coeff_X_add_one_pow, coeff_expand hq, dvd_refl, if_true, Nat.div_self hq,
+  simp only [coeff_X_add_one_pow, coeff_expand hq, dvd_refl, ite_true, Nat.div_self hq,
     Nat.choose_one_right] at h2
   exact h2
 

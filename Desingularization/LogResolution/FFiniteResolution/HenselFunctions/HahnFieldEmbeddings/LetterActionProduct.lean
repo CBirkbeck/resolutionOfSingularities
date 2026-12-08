@@ -52,7 +52,7 @@ theorem exists_act_act_eq_mul_isPresentedFunctionWithResidue {a b n : ℕ} (ℓA
   let χ : (MvPolynomial (Fin n) v.integer →+* F) → (ℓA.gr →+* F) := fun π =>
     if hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) π then (hexu π hπ).exists.choose else π.comp ι
   have hχ : ∀ π (hπ : Desingularization.HenselianFunctions.IsAdmissible (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) π), IsTwist t (π.comp ι) (fun b' => σt b' π) (χ π) :=
-    fun π hπ => by simp only [χ, dif_pos hπ]; exact (hexu π hπ).exists.choose_spec
+    fun π hπ => by simp only [χ, dite_eq_left hπ]; exact (hexu π hπ).exists.choose_spec
   have hσH : ∀ b', HenselianFunctions.IsPresentedFunctionWithResidue ℓA.gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (σt b') 0 := fun b' =>
     (IsPresentedFunction.groundPolynomial_iff_overField hγ hle ha).1 (hσt b')
   have hχc : ∀ c : ℓA.gr, HenselianFunctions.IsPresentedFunctionWithResidue ℓA.gr (Desingularization.HenselianFunctions.maximalIdealMvPolynomial v v.integer n) (fun π => χ π c)

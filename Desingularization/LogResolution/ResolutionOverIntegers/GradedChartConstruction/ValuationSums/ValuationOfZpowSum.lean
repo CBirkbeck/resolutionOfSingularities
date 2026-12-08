@@ -35,7 +35,7 @@ theorem exists_mem_lt_valuation_sum_zpow_mul_of_injOn (S : Set Kˣ) (ρ₀ : ℝ
     rw [finsetSum_coeff, Finset.sum_eq_single l]
     · simp
     · intro l' hl' hne
-      rw [coeff_C_mul_X_pow, if_neg]
+      rw [coeff_C_mul_X_pow, ite_eq_right]
       intro h
       apply hne
       apply hg hl' hl

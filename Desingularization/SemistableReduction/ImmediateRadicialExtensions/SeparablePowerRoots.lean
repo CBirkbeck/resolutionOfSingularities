@@ -43,7 +43,7 @@ theorem exists_pos_le_norm_sub_algebraMap_of_not_mem_range {C N : Type u} [Norme
     (hiso.isUniformInducing.isComplete_range).isClosed
   have : a ∉ closure (Set.range (algebraMap C N)) := by rwa [hcl.closure_eq]
   rw [Metric.mem_closure_iff] at this
-  push_neg at this
+  push Not at this
   obtain ⟨δ, hδ, h⟩ := this
   exact ⟨δ, hδ, fun c => by rw [← dist_eq_norm]; exact h _ ⟨c, rfl⟩⟩
 

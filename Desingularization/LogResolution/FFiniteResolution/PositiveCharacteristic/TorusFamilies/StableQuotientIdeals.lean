@@ -58,7 +58,7 @@ lemma isOpenIn_quotientOpen (hI : IdealSheafProperties k) (hV : VarietyPropertie
   have := hV.inter o1 o2
   convert this using 1
   ext R
-  simp only [quotientOpen, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_setOf_eq]
+  simp only [quotientOpen, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_ofPred_eq]
   tauto
 
 end Desingularization.LogResolution.FFiniteRings.PDegree.BallFamilies.QuotientOpens

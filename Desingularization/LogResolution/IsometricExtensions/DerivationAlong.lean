@@ -38,7 +38,7 @@ variable {k : Type u} [Field k] {p : ℕ}
 lemma coeff_single_one_C {σ R : Type*} [CommRing R] (b : σ) (c : R) :
     coeff (Finsupp.single b 1) (C c : MvPowerSeries σ R) = 0 := by
   classical
-  rw [coeff_C, if_neg]
+  rw [coeff_C, ite_eq_right]
   intro h
   have := congrArg (fun J => J b) h
   simp at this
@@ -107,7 +107,7 @@ theorem det_linear_base_block_ne_zero [Fact p.Prime] [CharP k p] (hT : TaylorMap
       rw [hT1, map_add, coeff_single_one_C, zero_add, coeff_X]
       by_cases hm : m = m0
       · subst hm; simp
-      · rw [if_neg hm, if_neg]
+      · rw [ite_eq_right hm, ite_eq_right]
         intro h
         exact hm (Fin.castLE_injective hj (Finsupp.single_left_injective one_ne_zero h)).symm
     simp only [hδ]

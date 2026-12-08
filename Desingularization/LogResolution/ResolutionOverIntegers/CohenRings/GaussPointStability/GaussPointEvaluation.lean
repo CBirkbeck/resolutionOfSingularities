@@ -34,20 +34,20 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have rep_mem : ∀ f, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.IsRegularOnClosedMoves V N X' P f → rep f ∈ Ra := by
     intro f hf
     by_cases hm : f ∈ Ra
-    · simp only [rep, if_pos hm]; exact hm
-    · simp only [rep, if_neg hm, dif_pos hf]; exact (hden f hf).choose_spec.1
+    · simp only [rep, ite_eq_left hm]; exact hm
+    · simp only [rep, ite_eq_right hm, dite_eq_left hf]; exact (hden f hf).choose_spec.1
   have rep_ne : ∀ f, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.IsRegularOnClosedMoves V N X' P f → f ≠ 0 → rep f ≠ 0 := by
     intro f hf hf0
     by_cases hm : f ∈ Ra
-    · simp only [rep, if_pos hm]; exact hf0
-    · simp only [rep, if_neg hm, dif_pos hf]
+    · simp only [rep, ite_eq_left hm]; exact hf0
+    · simp only [rep, ite_eq_right hm, dite_eq_left hf]
       obtain ⟨-, s, -, hs0, hfs, -⟩ := (hden f hf).choose_spec
       rw [← hfs]; exact mul_ne_zero hf0 hs0
   have rep_v : ∀ f, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.GaussPointExistence.IsRegularOnClosedMoves V N X' P f → ∀ Q, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' P Q false → Q.seminorm f = Q.seminorm (rep f) := by
     intro f hf Q hQ
     by_cases hm : f ∈ Ra
-    · simp only [rep, if_pos hm]
-    · simp only [rep, if_neg hm, dif_pos hf]
+    · simp only [rep, ite_eq_left hm]
+    · simp only [rep, ite_eq_right hm, dite_eq_left hf]
       obtain ⟨-, s, hsR, -, hfs, hs1⟩ := (hden f hf).choose_spec
       obtain ⟨R, hR, hc⟩ := hQ.2.1.2.2.1
       have hfQ : f ∈ Q.R := hc.1 (hf Q hQ R hR hc)
@@ -61,7 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     have hq3' : ∀ a ∈ Ra, a ≠ 0 → Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.LaurentGaussNorm.laurentNormAt V π₀ h (E a) q ≠ 0 := by
       intro a ha ha0
       have := hq3 a (hRa a ha) ha0
-      simpa only [rep, if_pos ha] using this
+      simpa only [rep, ite_eq_left ha] using this
     obtain ⟨Q, hQ, hQR, hv⟩ := hii q hq1 hq2 hq3'
     exact ⟨Q, hQ, hQR, fun f hf => by rw [rep_v f hf Q hQ]; exact hv _ (rep_mem f hf)⟩
   · intro q hq1 hq2 hq3

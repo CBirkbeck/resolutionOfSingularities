@@ -22,7 +22,7 @@ theorem isAlgebraic_algebraAdjoin_of_isAlgebraic_adjoin (S : Set E) {z : E}
     refine ⟨Polynomial.C ⟨s, hs⟩ * Polynomial.X - Polynomial.C ⟨r, hr⟩, ?_, ?_⟩
     · intro h0
       have := congrArg (Polynomial.coeff · 1) h0
-      simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C, if_pos,
+      simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C, ite_eq_left,
         Polynomial.coeff_zero] at this
       simp at this
       exact hs0 (by simpa using congrArg Subtype.val this)

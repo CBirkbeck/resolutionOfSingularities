@@ -125,7 +125,7 @@ theorem existsStableChartAdaptedToAxes_of_charP [Desingularization.PerfectBaseFi
           HasUnitScaledCoeff A3 C1 (Fin.append (Fin.append T b) u' (z l)) := fun h => by
         rw [hA3, hC1, hasUnitScaledCoeff_cast_iff]; exact hRB h
       have hτ : A3.τ = τ' := by
-        refine AlgHom.coe_ringHom_injective (LawPowerSeries.adjoinTuple_ringHom_ext (fun f => ?_) (fun i => ?_))
+        refine AlgHom.toRingHom_injective (LawPowerSeries.adjoinTuple_ringHom_ext (fun f => ?_) (fun i => ?_))
         · ext e
           have h1 := coeff_castCoordinate hL A2 ⟨(f : Ω), hKK'.trans le_sup_left f.2⟩ (LawPowerSeries.baseInclusion (Fin.append b u') f) (LawPowerSeries.coe_baseInclusion (L := adjoinTuple K₀ T) (Fin.append b u') f).symm e
           rw [← hA3] at h1

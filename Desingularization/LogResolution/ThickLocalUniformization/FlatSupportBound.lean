@@ -67,7 +67,7 @@ theorem flatSupportBoundOfFibers : FlatSupportBoundOfCountableFibers.{u, v, w, x
       obtain ⟨γ, h1, h2⟩ := Desingularization.AbsorbingWords.FixingPairSubgroups.exists_grTrivialAut_map_eq_of_coeff_not_mem_closure k h
       let b' : Desingularization.AbsorbingWords.RealHahnSeries κ := Desingularization.AbsorbingWords.RealHahnSeries.mk (fun δ => if δ ≤ γ then (Q a).coeff δ else 0)
         ((Q a).isWF_support_coeff.mono fun δ hδ e => hδ (by simp [e]))
-      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => if_pos hδ
+      obtain ⟨ρ, hρ, h3, h4⟩ := h2 b' fun δ hδ => ite_eq_left hδ
       have hsub : (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid κ₀ κ).closure S ⊆ (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid κ₀ κ).closure (insert ((Q a).coeff γ) S) :=
         (Desingularization.AbsorbingWords.AlgebraicClosureMatroid.algebraicMatroid κ₀ κ).closure_subset_closure (subset_insert _ _)
       refine ⟨(ρ : Desingularization.AbsorbingWords.RealHahnSeries κ →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ).comp Q, insert ((Q a).coeff γ) S, ?_, ?_, fun t h' δ => ?_⟩

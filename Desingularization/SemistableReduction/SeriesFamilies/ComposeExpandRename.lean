@@ -13,14 +13,14 @@ lemma coeff_mapDomain_rename {σ σ' : Type} {e : σ → σ'} (he : Function.Inj
   classical
   have h : ∃ d₁ : σ →₀ ℕ, Finsupp.mapDomain e d₁ = Finsupp.mapDomain e d₀ := ⟨d₀, rfl⟩
   show (if h : _ then _ else _) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact congrArg (fun d => coeff d F) (Finsupp.mapDomain_injective he h.choose_spec)
 
 lemma coeff_rename_eq_zero_of_not_mem_range {σ σ' : Type} (e : σ → σ') (F : MvPowerSeries σ K)
     (d : σ' →₀ ℕ) (hd : d ∉ Set.range (Finsupp.mapDomain e)) : coeff d (rename e F) = 0 := by
   classical
   show (if h : _ then _ else _) = _
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨d₀, h⟩
   exact hd ⟨d₀, h⟩
 
@@ -81,7 +81,7 @@ lemma compExpand_eq_rename_inl_of_eq_C {σ₁ σ₂ : Type} (t₁ : K → MvPowe
     simp
   · rw [coeff_rename_eq_zero_of_not_mem_range _ _ _ hd]
     show coeff (Finsupp.sumFinsuppEquivProdFinsupp d).1 (t₁ (coeff (Finsupp.sumFinsuppEquivProdFinsupp d).2 (t₂ y))) = 0
-    rw [h₂, coeff_C, if_neg, z₁, map_zero]
+    rw [h₂, coeff_C, ite_eq_right, z₁, map_zero]
     intro h0
     apply hd
     refine ⟨(Finsupp.sumFinsuppEquivProdFinsupp d).1, ?_⟩

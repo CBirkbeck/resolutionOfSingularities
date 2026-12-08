@@ -69,7 +69,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, if_pos rfl, smul_eq_mul, mul_one] at h6
+    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, ite_eq_left rfl, smul_eq_mul, mul_one] at h6
     exact h6
   · intro p hp hne
     have hm : (∏ i, (MvPolynomial.X i : MvPolynomial ι k) ^ q p i) =
@@ -77,7 +77,7 @@ theorem eq_zero_of_sum_smul_prodOneAddXZPow_eq_zero (F : Finset (ι → ℤ)) (c
       rw [MvPolynomial.monomial_eq, map_one, one_mul, Finsupp.prod_fintype]
       · simp
       · intro i; simp
-    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, if_neg, smul_zero]
+    rw [MvPolynomial.coeff_smul, hm, MvPolynomial.coeff_monomial, ite_eq_right, smul_zero]
     intro heq
     apply hne
     have : q p = q p0 := by
@@ -107,7 +107,7 @@ theorem exists_finsupp_sum_coeff_prodOneAddXZPow_eq_ite (F : Finset (ι → ℤ)
       intro w
       rw [LinearMap.pi_apply_eq_sum_univ f w]
       refine Finset.sum_congr rfl fun p _ => ?_
-      simp only [cc, p.2, dif_pos, smul_eq_mul]
+      simp only [cc, p.2, dite_eq_left, smul_eq_mul]
     have hz : ∑ p ∈ F, cc p • ((prodOneAddXZPow p : (MvPowerSeries ι k)ˣ) : MvPowerSeries ι k) = 0 := by
       ext N
       have h1 : f (v N) = 0 := hker (Submodule.subset_span ⟨N, rfl⟩)

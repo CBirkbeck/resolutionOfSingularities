@@ -47,7 +47,7 @@ theorem exists_formalExpansion_monomial_eq (C : Desingularization.LogResolution.
       obtain ⟨w, hwu, hjw⟩ := hL.1 i hi
       refine ⟨w, hwu, ?_⟩
       congr 1
-      rw [hG.2 i, show C.logFactor i = C.coord i from if_pos hi, hjw, MvPowerSeries.algebraMap_apply,
+      rw [hG.2 i, show C.logFactor i = C.coord i from ite_eq_left hi, hjw, MvPowerSeries.algebraMap_apply,
         Algebra.algebraMap_self, RingHom.id_apply, mul_add, mul_one]
   choose w hwu hwe using hw
   refine ⟨∏ i, w i ^ b i, ⟨∏ i, (hwu i).unit ^ b i, by simp [Units.coe_prod]⟩, ?_⟩

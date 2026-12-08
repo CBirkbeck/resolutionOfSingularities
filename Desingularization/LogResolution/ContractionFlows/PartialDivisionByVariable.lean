@@ -23,15 +23,15 @@ lemma eq_C_add_sum_X_mul_partDivX (x : Desingularization.NonarchimedeanAnalysis.
   simp only [X_def, coeff_monomial_mul, one_mul, coeff_partDivX]
   by_cases hK : K = 0
   · subst hK
-    rw [if_pos rfl, coeff_zero_eq_constantCoeff_apply]
+    rw [ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply]
     symm
     rw [add_eq_left]
     refine Finset.sum_eq_zero fun m _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     have := h m
     simp at this
-  · rw [if_neg hK, zero_add]
+  · rw [ite_eq_right hK, zero_add]
     have hne : K.support.Nonempty := Finsupp.support_nonempty_iff.2 hK
     set m0 := K.support.min' hne with hm0
     have hK0 : K m0 ≠ 0 := Finsupp.mem_support_iff.1 (K.support.min'_mem hne)
@@ -41,9 +41,9 @@ lemma eq_C_add_sum_X_mul_partDivX (x : Desingularization.NonarchimedeanAnalysis.
     have hle : ∀ m, Finsupp.single m 1 ≤ K ↔ K m ≠ 0 := fun m => by
       rw [Finsupp.single_le_iff]; omega
     rw [Finset.sum_eq_single m0]
-    · rw [if_pos ((hle m0).2 hK0), if_pos, tsub_add_cancel_of_le ((hle m0).2 hK0)]
+    · rw [ite_eq_left ((hle m0).2 hK0), ite_eq_left, tsub_add_cancel_of_le ((hle m0).2 hK0)]
       intro m' hm'
-      rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_lt hm').symm, hlt m' hm']; rfl
+      rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_lt hm').symm, hlt m' hm']; rfl
     · intro m _ hm
       split_ifs with h1 h2
       · exfalso
@@ -51,7 +51,7 @@ lemma eq_C_add_sum_X_mul_partDivX (x : Desingularization.NonarchimedeanAnalysis.
         · have := hlt m h
           exact ((hle m).1 h1) this
         · have := h2 m0 h
-          rw [Finsupp.tsub_apply, Finsupp.single_apply, if_neg (ne_of_gt h)] at this
+          rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (ne_of_gt h)] at this
           exact hK0 (by omega)
       · rfl
       · rfl

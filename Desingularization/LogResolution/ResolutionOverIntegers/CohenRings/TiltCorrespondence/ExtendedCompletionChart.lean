@@ -76,7 +76,7 @@ theorem shift_coordinate_pow (C : StrictLogChart p n S) (γ : Fin n → ℕ) (i 
     shiftMap hCN C γ (C.coord i) ^ C.α i =
       baseToCompletion C γ (C.coord i) ^ C.α i * (1 + baseToCompletion C γ (logMonomial C γ) * ballCoordinate C γ i) ^ C.α i := by
   by_cases hi : i ∈ C.xs
-  · rw [shift_apply_coordinate, StrictLogChart.logFactor, if_pos hi, ← mul_pow, map_mul]
+  · rw [shift_apply_coordinate, StrictLogChart.logFactor, ite_eq_left hi, ← mul_pow, map_mul]
     congr 1; ring
   · rw [C.α_zero i hi]; simp
 

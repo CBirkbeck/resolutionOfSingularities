@@ -82,7 +82,7 @@ theorem mem_finiteSubgroup_of_residueRingMap_reduction_eq [Infinite (Desingulari
       Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this
     · simpa using this
-    · intro b _ hb; rw [if_neg]; exact fun h => hb (Fin.ext h.symm)
+    · intro b _ hb; rw [ite_eq_right]; exact fun h => hb (Fin.ext h.symm)
     · simp
   have hρ : residueFrameMatrix U A θ = residueFrameMatrix U A ε₀ := by
     apply eq_of_evalResidueFrame_linearSubst_X_eq U

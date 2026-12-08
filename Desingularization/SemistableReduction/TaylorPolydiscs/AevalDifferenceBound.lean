@@ -39,18 +39,18 @@ theorem false_of_norm_mul_aeval_sub_aeval_lt {P E : Type u} [NormedField P] [IsU
     · simp
   have hb₁0 : b₁ ≠ 0 := fun h => by
     have := hc1 K
-    rw [h, MvPolynomial.coeff_zero_apply, if_pos hK] at this
+    rw [h, MvPolynomial.coeff_zero_apply, ite_eq_left hK] at this
     rw [← this, norm_zero] at hK; exact zero_ne_one hK
   have hμb : ‖b.coeff (mo.degree b₁)‖ = 1 := by
     by_contra h
     apply mo.coeff_degree_ne_zero_iff.2 hb₁0
-    rw [hc1, if_neg h]
+    rw [hc1, ite_eq_right h]
   have hl : ‖mo.leadingCoeff b₁‖ = 1 := by
     show ‖b₁.coeff (mo.degree b₁)‖ = 1
-    rw [hc1, if_pos hμb]; exact hμb
+    rw [hc1, ite_eq_left hμb]; exact hμb
   have hμmax : ∀ J, ‖b.coeff J‖ = 1 → mo.toSyn J ≤ mo.toSyn (mo.degree b₁) := fun J hJ =>
     mo.le_degree (mem_support_iff.2 (by
-      rw [hc1, if_pos hJ]; intro h0; rw [h0, norm_zero] at hJ; exact zero_ne_one hJ))
+      rw [hc1, ite_eq_left hJ]; intro h0; rw [h0, norm_zero] at hJ; exact zero_ne_one hJ))
   have hNb : ‖aeval y b‖ = 1 :=
     le_antisymm (norm_aeval_le_of_norm_coeff_le hy b hb) (hK ▸ hG b K)
   have hNa : 0 < ‖aeval y a‖ + 1 := by positivity

@@ -436,12 +436,12 @@ lemma monomial_mul_eq_monomial_update_mul_pow (hp2 : 2 ≤ p) (z : Fin n → F) 
   rw [hv]
   have hlt := (I i).isLt
   by_cases h : (I i : ℕ) + 1 = p
-  · rw [if_pos h, h, Nat.mod_self, pow_zero, one_mul]
+  · rw [ite_eq_left h, h, Nat.mod_self, pow_zero, one_mul]
     obtain ⟨k, hk⟩ : ∃ k, (I i : ℕ) = k := ⟨_, rfl⟩
     rw [hk] at h ⊢
     have hz : z i ^ p = z i ^ k * z i := by rw [← h, pow_succ]
     rw [hz]; ring
-  · rw [if_neg h, one_pow, mul_one, Nat.mod_eq_of_lt (by omega), pow_succ]; ring
+  · rw [ite_eq_right h, one_pow, mul_one, Nat.mod_eq_of_lt (by omega), pow_succ]; ring
 
 def updateAddOneEquiv (i : Fin n) : (Fin n → Fin p) ≃ (Fin n → Fin p) where
   toFun I := Function.update I i (I i + 1)
@@ -575,12 +575,12 @@ lemma pow_orthogonal_normalizedCoord_of_mem_sup_closure (hπ : ∀ a, ‖((π a 
   let h' : (Fin n → Fin p) → ℝ →₀ N := fun I => if evalAlongSection π N (h I) = 0 then Finsupp.single 0 1 else h I
   have hh'0 : ∀ I, evalAlongSection π N (h' I) ≠ 0 := by
     intro I; by_cases hc : evalAlongSection π N (h I) = 0
-    · simp only [h', if_pos hc, evalAlongSection_single_zero_one]; exact one_ne_zero
-    · simp only [h', if_neg hc]; exact hc
+    · simp only [h', ite_eq_left hc, evalAlongSection_single_zero_one]; exact one_ne_zero
+    · simp only [h', ite_eq_right hc]; exact hc
   have hagh' : ∀ I, a I = evalAlongSection π N (g' I) / evalAlongSection π N (h' I) := by
     intro I; by_cases hc : evalAlongSection π N (h I) = 0
-    · simp only [g', h', if_pos hc, map_zero, zero_div]; rw [hgh I, hc, div_zero]
-    · simp only [g', h', if_neg hc]; exact hgh I
+    · simp only [g', h', ite_eq_left hc, map_zero, zero_div]; rw [hgh I, hc, div_zero]
+    · simp only [g', h', ite_eq_right hc]; exact hgh I
   set s := ∏ I, evalAlongSection π N (h' I) with hs
   have hs0 : s ≠ 0 := Finset.prod_ne_zero_iff.mpr fun I _ => hh'0 I
   have hb : ∀ I, s * a I ∈ Subring.closure ((N : Set NT) ∪ Set.range fun a => ((π a : NTˣ) : NT)) := by

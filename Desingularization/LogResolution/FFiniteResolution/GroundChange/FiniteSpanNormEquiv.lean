@@ -20,7 +20,7 @@ private theorem exists_norm_coeff_le_mul_norm_sum {𝕜 V : Type*} [Nontrivially
     rw [Module.Basis.equivFun_symm_apply, Submodule.coe_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Submodule.coe_smul, Module.Basis.span_apply]
-  calc ‖a i‖₊ ≤ ‖a‖₊ := nnnorm_le_pi_nnnorm a i
+  calc ‖a i‖₊ ≤ ‖a‖₊ := nnNorm_le_pi_nnNorm a i
     _ = ‖f (B.equivFun.symm a)‖₊ := by rw [h1]
     _ ≤ ‖f‖₊ * ‖B.equivFun.symm a‖₊ := f.le_opNNNorm _
     _ = ‖f‖₊ * ‖∑ j, a j • b j‖₊ := by rw [← h2]; rfl
@@ -82,7 +82,7 @@ theorem finiteSpanNormEquivClosed : FiniteSpanNormEquivClosed.{u} := by
   · haveI : FiniteDimensional E (Submodule.span E (Set.range b)) :=
       FiniteDimensional.span_of_finite E (Set.finite_range b)
     have hcl : IsClosed ((Submodule.span E (Set.range b) : Submodule E Ω) : Set Ω) :=
-      Submodule.closed_of_finiteDimensional _
+      Submodule.isClosed_of_finiteDimensional _
     refine hcl.closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
     refine (hx ε.toNNReal (Real.toNNReal_pos.2 hε)).elim fun y hy => ⟨y, hy.1, ?_⟩
     rw [hd]

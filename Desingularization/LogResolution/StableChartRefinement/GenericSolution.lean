@@ -16,7 +16,7 @@ theorem solutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.Prime] 
   intro t s hs hsR
   have : CharP Ω p := charP_of_injective_algebraMap (algebraMap k Ω).injective p
   have hsR' : ∀ i, ‖s i‖ ≤ ((Y.ru⁻¹ : ℝ≥0) : ℝ) := fun i => by
-    rw [← coe_nnnorm]; exact_mod_cast hsR i
+    rw [← coe_nnNorm]; exact_mod_cast hsR i
   set E := DerivationExtension.topologicalClosure (adjoinTuple K a) with hE
   set ι : E →+* Ω := (E.val : E →+* Ω) with hι
   set R : ℝ := ((Y.ru⁻¹ : ℝ≥0) : ℝ) with hRdef
@@ -28,7 +28,7 @@ theorem solutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.Prime] 
   have hq0 : p ^ X.D ≠ 0 := pow_ne_zero _ (by omega)
   have hGy := gaussBound_pow_of_gaussBound ι hq0 (gaussBound_normalizedParameter_topologicalClosure Y)
   have hyn : ∀ i, ‖normalizedParameter Y i ^ p ^ X.D‖ = R ^ p ^ X.D := fun i => by
-    rw [norm_pow, ← coe_nnnorm, nnnorm_normalizedParameter_eq]
+    rw [norm_pow, ← coe_nnNorm, nnnorm_normalizedParameter_eq]
   have hmem : ∀ l j, (X.ψ t l (Sum.inl j)).coeff X.D ∈ E := fun l j =>
     subset_closure (coeff_additiveSystem_mem_adjoinTuple X t l _ X.D)
   let A : Matrix (Fin X.e) (Fin X.e) E := fun l j => ⟨_, hmem l j⟩
@@ -52,7 +52,7 @@ theorem solutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.Prime] 
     have h2 : ∑ j, id ((X.ψ t l (Sum.inr j)).coeff X.D) * normalizedParameter Y j ^ p ^ X.D
         = normalizedParameter Y l ^ p ^ X.D := by
       simp only [id, (X.ψ_lead t).1, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ, if_true]
+        Finset.mem_univ, ite_true]
     rw [h2] at h
     simp only [Matrix.neg_apply, map_neg, hA, neg_mul, Finset.sum_neg_distrib, id] at h ⊢
     linear_combination -h
@@ -62,7 +62,7 @@ theorem solutionIsGeneric_of_isLargeHahnField [CompleteSpace Ω] [Fact p.Prime] 
       (fun j => by
         cases j with
         | inl j => exact hsR' j
-        | inr j => rw [Sum.elim_inr, ← coe_nnnorm, nnnorm_normalizedParameter_eq])
+        | inr j => rw [Sum.elim_inr, ← coe_nnNorm, nnnorm_normalizedParameter_eq])
   have hGz := gaussBound_of_matrix_mul_eq_add ι (y := fun i => normalizedParameter Y i ^ p ^ X.D) (z := fun j => s j ^ p ^ X.D)
     (δ := fun l => ∑ j, ∑ i ∈ Finset.range X.D,
       id ((X.ψ t l j).coeff i) * Sum.elim s (normalizedParameter Y) j ^ p ^ i)

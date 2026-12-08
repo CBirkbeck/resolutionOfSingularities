@@ -71,21 +71,21 @@ open Classical in
 noncomputable def restrictToLocalization : LocalSeminorm k K where
   R := localizationAt A (supportIdeal w A hA)
   v := fun x => if x ∈ localizationAt A (supportIdeal w A hA) then w.v x else 0
-  junk := fun x hx => if_neg hx
+  junk := fun x hx => ite_eq_right hx
   nonneg := fun x => by split_ifs <;> simp [w.nonneg]
-  one := by rw [if_pos (one_mem _)]; exact w.one
+  one := by rw [ite_eq_left (one_mem _)]; exact w.one
   mul := fun x hx y hy => by
-    rw [if_pos (mul_mem hx hy), if_pos hx, if_pos hy]
+    rw [ite_eq_left (mul_mem hx hy), ite_eq_left hx, ite_eq_left hy]
     exact w.mul x (localizationAt_supportIdeal_le_point w A hA hx) y (localizationAt_supportIdeal_le_point w A hA hy)
   add := fun x hx y hy => by
-    rw [if_pos (add_mem hx hy), if_pos hx, if_pos hy]
+    rw [ite_eq_left (add_mem hx hy), ite_eq_left hx, ite_eq_left hy]
     exact w.add x (localizationAt_supportIdeal_le_point w A hA hx) y (localizationAt_supportIdeal_le_point w A hA hy)
   triv := fun c => by
     split_ifs
     · exact w.triv c
     · exact zero_le_one
   supp := fun x hx => by
-    rw [if_pos hx]
+    rw [ite_eq_left hx]
     constructor
     · rintro h0 ⟨-, hx0, hxi⟩
       have h1 := w.mul x (localizationAt_supportIdeal_le_point w A hA hx) x⁻¹ (localizationAt_supportIdeal_le_point w A hA hxi)
@@ -99,7 +99,7 @@ noncomputable def restrictToLocalization : LocalSeminorm k K where
 
 theorem restrictToLocalization_point : (restrictToLocalization w A hA).R = localizationAt A (supportIdeal w A hA) := rfl
 
-theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := if_pos hx
+theorem restrictToLocalization_toFun {x : K} (hx : x ∈ localizationAt A (supportIdeal w A hA)) : (restrictToLocalization w A hA).v x = w.v x := ite_eq_left hx
 
 theorem restrictToLocalization_isCentredAt {R : Subalgebra k K} (hRL : R ≤ localizationAt A (supportIdeal w A hA)) (c : w.IsCentredAt R) :
     (restrictToLocalization w A hA).IsCentredAt R :=

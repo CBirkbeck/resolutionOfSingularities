@@ -23,7 +23,7 @@ theorem FramesCorrespond.symm {j j' : ℕ} {F : TorusVarietyWithBoundary k K j} 
 
 theorem pullback_congr {W : BirationalSpace k K} {J J' : IdealSheaf k K} (h : ∀ R ∈ W, J R = J' R) : pullback W J = pullback W J' := by
   funext S; unfold pullback; congr 1; ext f
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨R, hR, hd, hf⟩; exact ⟨R, hR, hd, by rw [← h R hR]; exact hf⟩
   · rintro ⟨R, hR, hd, hf⟩; exact ⟨R, hR, hd, by rw [h R hR]; exact hf⟩
@@ -97,7 +97,7 @@ theorem hasCenter_mapSubalgebra_iff (h : IsRestriction (κ : K →ₐ[k] K') ζ'
 theorem idealNorm_mapSpace (h : IsRestriction (κ : K →ₐ[k] K') ζ' ζ) (W : BirationalSpace k K) (J : IdealSheaf k K) :
     idealNorm (mapSpace κ W) (mapIdeal κ J) ζ' = idealNorm W J ζ := by
   unfold idealNorm; congr 1; ext t
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · rintro ⟨R', hR', hc, f, hf, rfl⟩
     rw [← mapSubalgebra_mapSubalgebra_symm κ R'] at hc hf

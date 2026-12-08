@@ -56,7 +56,7 @@ theorem exists_eq_teichmuller_mul_of_p_mul_eq (V : PerfectCompleteValuation p O)
   obtain ⟨m', hm'⟩ :=
     Ideal.mem_span_singleton.1 ((WittVector.mem_span_p_iff_coeff_zero_eq_zero m).2 hm0)
   refine ⟨m', ?_⟩
-  have hp : (p : WittVector p O) ≠ 0 := WittVector.p_nonzero p O
+  have hp : (p : WittVector p O) ≠ 0 := WittVector.p_ne_zero p O
   apply mul_left_cancel₀ hp
   rw [h, hm']
   ring

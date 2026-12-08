@@ -41,7 +41,7 @@ theorem extendAct_spec (hG : IsGaussTuple (normValuation Ω) K.val a 1) {e : ℕ
         ℓ.act (P.comp (inclusion (le_sup_left : K ≤ adjoinTuple K a))) s x) ∧
       (∀ i, extendAct hG ℓ hℓ P s ⟨a i, apply_mem_adjoinTuple K a i⟩ = P ⟨a i, apply_mem_adjoinTuple K a i⟩) ∧
       ∀ x, ‖extendAct hG ℓ hℓ P s x‖ = ‖(x : Ω)‖ := by
-  rw [extendAct, dif_pos h]
+  rw [extendAct, dite_eq_left h]
   exact Classical.choose_spec (exists_isometric_algHom_extending_act_of_isClose hG ℓ hℓ P s h)
 
 end Desingularization.SemistableReduction.EquivariantActions.ActionExtension

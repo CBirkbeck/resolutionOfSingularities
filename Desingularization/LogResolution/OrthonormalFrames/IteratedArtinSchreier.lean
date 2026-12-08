@@ -21,7 +21,7 @@ lemma coeff_liftCoeffs {F : IteratedSeries j P} {I : Fin j →₀ ℕ} (h : coef
     coeff I (liftCoeffs O F) = ⟨coeff I F, h⟩ := by
   classical
   show (if h : coeff I F ∈ O then (⟨coeff I F, h⟩ : O) else 0) = _
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 lemma map_inclusionHom_liftCoeffs {F : IteratedSeries j P} (h : CoeffsMem O F) : map (inclusionHom O) (liftCoeffs O F) = F := by
   ext I : 1

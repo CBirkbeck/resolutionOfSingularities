@@ -71,16 +71,16 @@ theorem exists_isOpenMove_torusPres_mul_coords (hM2 : ExistsOpenMoveOfRadiusValu
       rw [hw a']
       refine if_congr ?_ rfl rfl
       by_cases hl : l ∈ I.J i
-      · simp only [o, dif_pos hl, Option.some.injEq, Equiv.symm_apply_eq]
+      · simp only [o, dite_eq_left hl, Option.some.injEq, Equiv.symm_apply_eq]
         exact ⟨fun ⟨_, h2⟩ => h2.symm, fun h2 => ⟨hl, h2.symm⟩⟩
-      · simp only [o, dif_neg hl]
+      · simp only [o, dite_eq_right hl]
         exact ⟨fun ⟨h1, _⟩ => absurd h1 hl, fun h2 => by cases h2⟩
     obtain ⟨h1, h2⟩ := prod_one_add_torusMoveParam_pow_cast I u w o hw' h'
     have := htv w ⟨_, I.θAmem i (I.σA i l)⟩ hwm
     rw [h1, h2, mul_one] at this
     rw [hg, this]
     by_cases hl : l ∈ I.J i
-    · simp only [o, dif_pos hl, Option.elim_some]
-    · simp only [o, dif_neg hl, Option.elim_none]
+    · simp only [o, dite_eq_left hl, Option.elim_some]
+    · simp only [o, dite_eq_right hl, Option.elim_none]
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.FiberTorusMoves

@@ -95,7 +95,7 @@ theorem taylor_coeff_of_natDegree_le {F : Type u} [CommRing F] (f : Polynomial F
     rw [Polynomial.hasseDeriv_coeff, Polynomial.coeff_C]
     rcases Nat.eq_zero_or_pos n with h | h
     · subst h; simp
-    · rw [if_neg (by omega), Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
+    · rw [ite_eq_right (by omega), Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
   rw [hC, Polynomial.eval_C]
 
 end Desingularization.SemistableReduction.AnalyticFrames.BoundedLevelCurve

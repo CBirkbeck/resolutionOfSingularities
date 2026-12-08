@@ -86,7 +86,7 @@ theorem span_pair_pow_le_span_pow {S : Type*} [CommRing S] (F a : S) : ∀ m : �
   | m + 1 => by
     rw [pow_succ]
     refine (Ideal.mul_mono_left (span_pair_pow_le_span_pow F a m)).trans ?_
-    rw [Ideal.span_mul_span', Ideal.span_le]
+    rw [Ideal.span_mul_span, Ideal.span_le]
     rintro _ ⟨x, hx, y, hy, rfl⟩
     have hF : F ∈ Ideal.span {F, a ^ (m + 1)} := Ideal.subset_span (Set.mem_insert _ _)
     have ha : a ^ (m + 1) ∈ Ideal.span {F, a ^ (m + 1)} :=

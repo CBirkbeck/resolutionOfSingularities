@@ -71,7 +71,7 @@ lemma substHasDiagonalLeadingTerm_mul {g : Matrix (Fin M) (Fin M) R} {N : ℕ} {
   have e : f * h - C (diagPowProd g (β + β')) * monomial (β + β') 1 =
       f * (h - C (diagPowProd g β') * monomial β' 1) + (f - C (diagPowProd g β) * monomial β 1) *
         (C (diagPowProd g β') * monomial β' 1) := by
-    rw [diagPowProd_add, ← mul_one (1 : R), ← monomial_mul, C_mul]; ring
+    rw [diagPowProd_add, ← mul_one (1 : R), ← monomial_mul_monomial, C_mul]; ring
   rw [e] at hγ
   have hd : (β + β').degree = β.degree + β'.degree := map_add _ _ _
   rw [hd, monomialWeight_add]
@@ -113,14 +113,14 @@ lemma linearSubst_X_hasDiagonalLeadingTerm {g : Matrix (Fin M) (Fin M) R} (hg : 
   rw [linearSubst_X_sub_diagonal_eq_sum_lt hg] at hγ
   obtain ⟨l, -, hl⟩ := Finset.mem_biUnion.mp (support_sum hγ)
   by_cases hla : l < a
-  · rw [if_pos hla] at hl
+  · rw [ite_eq_left hla] at hl
     have := eq_of_mem_support_C_mul_monomial (Finsupp.single l 1) (g a l) γ hl
     subst this
     refine ⟨by simp, fun hN => ?_⟩
     simp only [Finsupp.degree_single] at hN
     rw [monomialWeight_single, monomialWeight_single, one_mul, one_mul]
     exact Nat.pow_lt_pow_right (by omega) hla
-  · rw [if_neg hla] at hl; simp at hl
+  · rw [ite_eq_right hla] at hl; simp at hl
 
 lemma linearSubst_X_pow_hasDiagonalLeadingTerm {g : Matrix (Fin M) (Fin M) R} (hg : IsLowerTriangular g) (N : ℕ) (a : Fin M) (k : ℕ) :
     SubstHasDiagonalLeadingTerm g N (Finsupp.single a k) (linearSubst g (X a) ^ k) := by
@@ -136,7 +136,7 @@ lemma linearSubst_monomial_hasDiagonalLeadingTerm {g : Matrix (Fin M) (Fin M) R}
   induction β using Finsupp.induction with
   | zero => simpa using substHasDiagonalLeadingTerm_one g N
   | single_add a b f _ _ ih =>
-    rw [← mul_one (1 : R), ← monomial_mul, map_mul, ← X_pow_eq_monomial, map_pow]
+    rw [← mul_one (1 : R), ← monomial_mul_monomial, map_mul, ← X_pow_eq_monomial, map_pow]
     exact substHasDiagonalLeadingTerm_mul (linearSubst_X_pow_hasDiagonalLeadingTerm hg N a b) ih
 
 lemma exists_mem_support_of_mem_support_linearSubst (g : Matrix (Fin M) (Fin M) R) (G : MvPolynomial (Fin M) R) :

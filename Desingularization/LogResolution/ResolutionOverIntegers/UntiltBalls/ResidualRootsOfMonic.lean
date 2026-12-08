@@ -34,11 +34,11 @@ theorem exists_isUnit_root_mod_of_norm_coeff_eq_one (V : PerfectCompleteValuatio
   have hnd : G.natDegree = d := by
     rw [hG, natDegree_add_eq_left_of_degree_lt (by rwa [degree_X_pow]), natDegree_X_pow]
   have hcj : G.coeff j = t j := by
-    rw [hG, coeff_add, coeff_X_pow, if_neg (by omega), zero_add, finsetSum_coeff,
+    rw [hG, coeff_add, coeff_X_pow, ite_eq_right (by omega), zero_add, finsetSum_coeff,
       Finset.sum_eq_single (⟨j, hj⟩ : Fin d)]
     · simp
     · intro b _ hb
-      rw [coeff_C_mul_X_pow, if_neg]
+      rw [coeff_C_mul_X_pow, ite_eq_right]
       intro h; exact hb (Fin.ext h.symm)
     · simp
   have hvt : V.v (t j) = 1 := by

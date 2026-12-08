@@ -21,7 +21,7 @@ theorem one_mem_spanIn_iff_exists_isUnitIn (hC : UntiltFieldIsValued Vp) (P : Un
   constructor
   · intro h1
     by_contra hn
-    push_neg at hn
+    push Not at hn
     have := (LiftSpecialization.not_isUnitIn_of_mem_spanIn le_rfl (fun t ht => ⟨hS ht, hn t ht⟩)) 1 h1
     exact this.2 (LiftSpecialization.isUnitIn_one _)
   · rintro ⟨s, hs, hU⟩

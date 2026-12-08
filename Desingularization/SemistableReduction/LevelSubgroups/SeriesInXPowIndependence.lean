@@ -32,7 +32,7 @@ theorem eq_zero_of_sum_mul_mem_subalgebraSeriesInXPow (M : ℕ) {m : ℕ} (χ : 
     rw [Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial, order_prod]
     simp only [order_pow, hordβ, weight, Nat.cast_sum, Nat.cast_mul, nsmul_eq_mul]
   have hon : ∀ f : E⟦X⟧, f ≠ 0 → order f = ((order f).toNat : ℕ∞) :=
-    fun f hf => (ENat.coe_toNat (fun h => hf (order_eq_top.1 h))).symm
+    fun f hf => (ENat.natCast_toNat (fun h => hf (order_eq_top.1 h))).symm
   have hdivx : ∀ k, x k ≠ 0 → p ^ M ∣ (order (x k)).toNat := fun k hk => hxV k _ (coeff_order hk)
   let o : (Fin r → Fin p) → ℕ := fun k => (order (x k)).toNat + weight p ex k
   have hot : ∀ k, x k ≠ 0 → order (x k * Desingularization.PolydiscAutomorphisms.FrobeniusFiltration.truncMonomial p β k) = ((o k : ℕ) : ℕ∞) := by

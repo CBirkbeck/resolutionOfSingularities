@@ -61,7 +61,7 @@ theorem hasZeroConstantCoeffIn_substitutionOfHom (hA : CoeffSpanProperties k) (h
 theorem apply_logCoordFamily_eq_substitutionOfHom {R : Subalgebra k K} {πR : Set K} (c : Desingularization.LogRegularModels.LogCoordinates R πR) (τ : SeriesAlgHom k K σ) (i) :
     τ (logCoordFamily c i) = if unitCoordIndicator c i then C (logCoordFamily c i) * (1 + C 1 * substitutionOfHom c τ i) else C (logCoordFamily c i) + C 1 * substitutionOfHom c τ i := by
   rcases i with i | i | i
-  · simp only [logCoordFamily, unitCoordIndicator, substitutionOfHom, Sum.elim_inl, if_true, map_one, one_mul, add_sub_cancel]
+  · simp only [logCoordFamily, unitCoordIndicator, substitutionOfHom, Sum.elim_inl, ite_true, map_one, one_mul, add_sub_cancel]
     rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ (Units.ne_zero _), map_one, one_mul]
   · simp [logCoordFamily, unitCoordIndicator, substitutionOfHom]
   · simp [logCoordFamily, unitCoordIndicator, substitutionOfHom]

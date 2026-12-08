@@ -148,7 +148,7 @@ noncomputable def representedFunction (c : AdicCompletion (maximalIdeal R) R) (�
 omit hy hG in
 theorem represents_representedFunction (c : AdicCompletion (maximalIdeal R) R) : Represents (maximalIdeal R) (representedFunction (F := F) c) c :=
   fun π hπ π' h => by
-    rw [representedFunction, dif_pos hπ, ExtensionToCompletion.eq_extendToCompletion_of_isCompletionExtension (maximalIdeal R) π hπ (IsNoetherian.noetherian _) π' h]
+    rw [representedFunction, dite_eq_left hπ, ExtensionToCompletion.eq_extendToCompletion_of_isCompletionExtension (maximalIdeal R) π hπ (IsNoetherian.noetherian _) π' h]
 
 theorem exists_isCompletionExtension_of_isSolutionAt (hS : ExistsUniqueSolution κ (maximalIdeal R) (F := F)) {π : R →+* F} (hπ : IsAdmissible (maximalIdeal R) π)
     {Y : Fin P.m → F} (hY : P.IsSolutionAt π Y) :

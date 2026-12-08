@@ -43,7 +43,7 @@ theorem exists_corresponding_deckGroupAction (hU : FiberSystems.RingHomUniqueAnd
   let Φ : (Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) → (U.AA ≃+* U.AA) := fun δ₀ =>
     if h : IsDeckTransformation Y.S₀ hj δ₀ then (hg δ₀ h).choose else 1
   have hΦ : ∀ δ₀ (h : IsDeckTransformation Y.S₀ hj δ₀), IsAdmissibleAut Y U (Φ δ₀) ∧ IsInducedByDeck Y U δ₀ (Φ δ₀) := fun δ₀ h => by
-    simp only [Φ, dif_pos h]; exact (hg δ₀ h).choose_spec
+    simp only [Φ, dite_eq_left h]; exact (hg δ₀ h).choose_spec
   let Γ := admissibleAutSubgroup hD0 hK (Y := Y) (U := U)
   have hmem : ∀ δ, δ ∈ Γ ↔ IsAdmissibleAut Y U δ := fun δ => Iff.rfl
   refine ⟨⟨Γ, displacement U, fun δ hδ => ((hmem δ).1 hδ).iso, fun δ hδ => ((hmem δ).1 hδ).fixes_range,

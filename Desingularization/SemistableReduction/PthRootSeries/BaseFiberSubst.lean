@@ -47,7 +47,7 @@ theorem mapDomain_subtypeVal_apply_val (e : Desingularization.NonarchimedeanAnal
 
 theorem mapDomain_subtypeVal_castLE (hj : j ≤ n) (e : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (m : Fin j) :
     Finsupp.mapDomain Subtype.val e (Fin.castLE hj m) = 0 := by
-  rw [mapDomain_subtypeVal_apply, dif_neg]; exact not_le.2 m.2
+  rw [mapDomain_subtypeVal_apply, dite_eq_right]; exact not_le.2 m.2
 
 theorem joinExponent_apply (hj : j ≤ n) (a : Fin j →₀ ℕ) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) (x : Fin n) :
     joinExponent hj a b x = if h : (x : ℕ) < j then a ⟨x, h⟩ else b ⟨x, by omega⟩ := by
@@ -55,10 +55,10 @@ theorem joinExponent_apply (hj : j ≤ n) (a : Fin j →₀ ℕ) (b : Desingular
   split_ifs <;> omega
 
 theorem basePart_joinExponent (hj : j ≤ n) (a : Fin j →₀ ℕ) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : basePart hj (joinExponent hj a b) = a := by
-  ext m; rw [basePart_apply, joinExponent_apply, dif_pos (show ((Fin.castLE hj m : Fin n) : ℕ) < j from m.2)]; rfl
+  ext m; rw [basePart_apply, joinExponent_apply, dite_eq_left (show ((Fin.castLE hj m : Fin n) : ℕ) < j from m.2)]; rfl
 
 theorem fiberPart_joinExponent (hj : j ≤ n) (a : Fin j →₀ ℕ) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) : fiberPart (joinExponent hj a b) = b := by
-  ext y; rw [fiberPart_apply, joinExponent_apply, dif_neg (by have := y.2; omega)]
+  ext y; rw [fiberPart_apply, joinExponent_apply, dite_eq_right (by have := y.2; omega)]
 
 theorem joinExponent_basePart_fiberPart (hj : j ≤ n) (I : Fin n →₀ ℕ) : joinExponent hj (basePart hj I) (fiberPart I) = I := by
   ext x; rw [joinExponent_apply]; split_ifs <;> rfl
@@ -101,11 +101,11 @@ theorem coeff_extendVars (hj : j ≤ n) (f : Desingularization.NonarchimedeanAna
   simp_rw [hterm]
   split_ifs with hI
   · rw [finsum_eq_single _ (basePart hj I)]
-    · rw [if_pos]; conv_rhs => rw [← joinExponent_basePart_fiberPart hj I]
+    · rw [ite_eq_left]; conv_rhs => rw [← joinExponent_basePart_fiberPart hj I]
       rw [hI]
-    · intro d hd; rw [if_neg]; intro h; apply hd; rw [← h, basePart_joinExponent]
+    · intro d hd; rw [ite_eq_right]; intro h; apply hd; rw [← h, basePart_joinExponent]
   · rw [finsum_eq_zero_of_forall_eq_zero]
-    intro d; rw [if_neg]; intro h; apply hI; rw [← h, fiberPart_joinExponent]
+    intro d; rw [ite_eq_right]; intro h; apply hI; rw [← h, fiberPart_joinExponent]
 
 noncomputable def extendVarsAlgHom (hj : j ≤ n) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →ₐ[P] Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := MvPowerSeries.substAlgHom (hasSubst_X_castLE (P := P) hj)
 
@@ -135,9 +135,9 @@ theorem coeff_extendVars_mul_monomial (hj : j ≤ n) (h : Desingularization.Nona
   have hb : basePart hj (K - E) = basePart hj K := by
     ext m; simp only [basePart_apply, Finsupp.tsub_apply, hE, mapDomain_subtypeVal_castLE, tsub_zero]
   by_cases hK : fiberPart (j := j) K = e
-  · rw [if_pos (hle.2 hK.ge), coeff_extendVars, if_pos (by rw [hv, hK, tsub_self]), hb, if_pos hK]
-  · rw [if_neg hK]; split_ifs with h1
-    · rw [coeff_extendVars, if_neg]; rw [hv]; intro h0
+  · rw [ite_eq_left (hle.2 hK.ge), coeff_extendVars, ite_eq_left (by rw [hv, hK, tsub_self]), hb, ite_eq_left hK]
+  · rw [ite_eq_right hK]; split_ifs with h1
+    · rw [coeff_extendVars, ite_eq_right]; rw [hv]; intro h0
       exact hK (le_antisymm (tsub_eq_zero_iff_le.1 h0) (hle.1 h1))
     · rfl
 end
@@ -155,11 +155,11 @@ noncomputable def baseFiberSubst {P : Type u} [NormedField P] {n j : ℕ} (hj : 
 
 theorem baseFiberSubst_castLE (hj : j + 1 ≤ n) (c : Fin (j + 1) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (j + 1) P) (q : ℕ) (m : Fin (j + 1)) :
     baseFiberSubst hj c q (Fin.castLE hj m) = AffinoidFrames.extendVars hj (c m) := by
-  rw [baseFiberSubst, dif_pos (show ((Fin.castLE hj m : Fin n) : ℕ) < j + 1 from m.2)]; rfl
+  rw [baseFiberSubst, dite_eq_left (show ((Fin.castLE hj m : Fin n) : ℕ) < j + 1 from m.2)]; rfl
 
 theorem baseFiberSubst_fiberVar (hj : j + 1 ≤ n) (c : Fin (j + 1) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (j + 1) P) (q : ℕ) (y : Desingularization.NonarchimedeanAnalysis.FrameIndex n (j + 1)) :
     baseFiberSubst hj c q y.1 = X y.1 ^ q := by
-  rw [baseFiberSubst, dif_neg (not_lt.2 y.2)]
+  rw [baseFiberSubst, dite_eq_right (not_lt.2 y.2)]
 
 theorem prod_fiberVar_pow_eq_monomial (q : ℕ) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j →₀ ℕ) :
     (b.prod fun y e => ((X y.1 : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) ^ q) ^ e) = monomial (Finsupp.mapDomain Subtype.val (q • b)) 1 := by
@@ -214,7 +214,7 @@ theorem coeff_joinExponent_smul_subst_baseFiberSubst (hj : j + 1 ≤ n) (c : Fin
     rw [Function.mem_support] at hd
     refine ⟨basePart hj d, ?_⟩
     have h1 : q • J = q • fiberPart (j := j + 1) d := by
-      by_contra h; exact hd (by rw [if_neg h, smul_zero])
+      by_contra h; exact hd (by rw [ite_eq_right h, smul_zero])
     have hJ : fiberPart (j := j + 1) d = J := by
       ext y; have h2 := DFunLike.congr_fun h1 y
       simp only [Finsupp.smul_apply, smul_eq_mul] at h2
@@ -222,14 +222,14 @@ theorem coeff_joinExponent_smul_subst_baseFiberSubst (hj : j + 1 ≤ n) (c : Fin
     simp only; rw [← hJ, joinExponent_basePart_fiberPart]
   rw [finsum_eq_finsum_comp_of_support_subset_range hinj hsupp]
   refine finsum_congr fun r => ?_
-  simp only [fiberPart_joinExponent, basePart_joinExponent, if_true]
+  simp only [fiberPart_joinExponent, basePart_joinExponent, ite_true]
   rfl
 
 theorem coeff_subst_baseFiberSubst_eq_zero (hj : j + 1 ≤ n) (c : Fin (j + 1) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries (j + 1) P) (q : ℕ) (hq : 0 < q)
     (hc0 : ∀ m, constantCoeff (c m) = 0) (G : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (K : Fin n →₀ ℕ)
     (hK : ∀ J, fiberPart (j := j + 1) K ≠ q • J) : coeff K (subst (baseFiberSubst hj c q) G) = 0 := by
   rw [coeff_subst_baseFiberSubst hj c q hq hc0]
-  exact finsum_eq_zero_of_forall_eq_zero fun d => by rw [if_neg (hK _), smul_zero]
+  exact finsum_eq_zero_of_forall_eq_zero fun d => by rw [ite_eq_right (hK _), smul_zero]
 end
 
 section
@@ -283,7 +283,7 @@ theorem fiberCoeff_expand (q : ℕ) (hq : q ≠ 0) (hj : j ≤ n) (F : Desingula
   · push Not at hI
     obtain ⟨m, hm⟩ := hI
     rw [coeff_expand_of_not_dvd q hq _ (i := m) hm, coeff_expand_of_not_dvd q hq _ (i := Fin.castLE hj m)]
-    rwa [joinExponent_apply, dif_pos (show ((Fin.castLE hj m : Fin n) : ℕ) < j from m.2)]
+    rwa [joinExponent_apply, dite_eq_left (show ((Fin.castLE hj m : Fin n) : ℕ) < j from m.2)]
 end
 
 section

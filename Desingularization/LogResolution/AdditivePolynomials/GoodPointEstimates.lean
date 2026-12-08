@@ -24,7 +24,7 @@ lemma hasSum_map_of_norm_le (ψ : CC →+ P) (hψ : ∀ z, ‖ψ z‖ ≤ ‖(z 
 lemma summable_coeff_mul_prod_pow {cs : MvPowerSeries (Fin r) P} (hcs : Desingularization.NonarchimedeanAnalysis.IsRestricted cs) {w : Fin r → P}
     (hw : ∀ ν, ‖w ν‖ ≤ 1) : Summable (fun I => coeff I cs * I.prod fun m e => w m ^ e) := by
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.summable_of_finite_setOf_le_norm fun ε hε => (hcs ε hε).subset fun I hI => ?_
-  simp only [Set.mem_setOf_eq, norm_mul] at hI ⊢
+  simp only [Set.mem_ofPred_eq, norm_mul] at hI ⊢
   exact hI.trans (mul_le_of_le_one_right (norm_nonneg _) (norm_finsuppProd_pow_le_one hw I))
 
 lemma norm_sub_evalTsum_le (haff : IsAffinoidGenerated K' CC a) (x : CC →+* P) (hb : ∀ y : CC, ‖x y‖ ≤ ‖(y : P)‖)

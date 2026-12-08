@@ -64,11 +64,11 @@ theorem isSncIdealFamily_eq_top_or_span_prime {O : Type u} [CommRing O] [IsLocal
       have hI := Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.OpennessOfStrictNormalCrossingsLocus.linearIndependentCotangent_of_isRegularParameterSystem z hz
       have hsum : ∑ i, ((if i = k' then (1 : O) else 0) - (if i = k then c else 0)) * z i = 0 := by
         simp only [sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-          Finset.mem_univ, if_true]
+          Finset.mem_univ, ite_true]
         rw [hc, mul_comm, sub_self]
       have h5 := hI.2 (fun i => (if i = k' then (1 : O) else 0) - (if i = k then c else 0))
         (by rw [hsum]; exact zero_mem _) k'
-      rw [if_pos rfl, if_neg (fun h => hne h.symm), sub_zero] at h5
+      rw [ite_eq_left rfl, ite_eq_right (fun h => hne h.symm), sub_zero] at h5
       exact (mem_maximalIdeal _).mp h5 isUnit_one
     subst hkk
     exact h3 j j' k (hb k) hk hk'

@@ -33,7 +33,7 @@ theorem exists_isAlmostOrthogonalPBasis_isSeparatingBasis (K : Type u) [Field K]
   obtain ⟨T, hT0, hT1⟩ := exists_taylor_algHom σ hσind hσsep
   choose Cd hCd using fun l => hthick (taylorDerivation T hT0 l)
   let σ' : ℕ → K := fun j => if h : j < n then σ ⟨j, h⟩ else 0
-  have hσ' : ∀ j (h : j < n), σ' j = σ ⟨j, h⟩ := fun j h => dif_pos h
+  have hσ' : ∀ j (h : j < n), σ' j = σ ⟨j, h⟩ := fun j h => dite_eq_left h
   let EK : ℕ → IntermediateField k K := fun i =>
     adjoin k ((pthPowers (k := k) (K := K) p : Set K) ∪ σ' '' Set.Iio i)
   have hKp : ∀ i, pthPowers (k := k) (K := K) p ≤ EK i := fun i x hx =>
@@ -48,12 +48,12 @@ theorem exists_isAlmostOrthogonalPBasis_isSeparatingBasis (K : Type u) [Field K]
       exact (mem_derivationKernel_iff _ _).2 (derivation_pow_char_eq_zero _ y)
     · have hjn : j < n := lt_trans hj hi
       show taylorDerivation T hT0 ⟨i, hi⟩ (σ' j) = 0
-      rw [hσ' j hjn, taylorDerivation_apply_coord T hT0 σ hT1, if_neg]
+      rw [hσ' j hjn, taylorDerivation_apply_coord T hT0 σ hT1, ite_eq_right]
       intro h; rw [Fin.mk.injEq] at h; exact (ne_of_lt (Set.mem_Iio.mp hj)) h
   have hpos : ∀ i (hi : i < n), 0 < infDist v (EK i) (σ' i) := by
     intro i hi
     refine infDist_pos_of_derivation_eq_one v (EK i) (σ' i) _ (Cd ⟨i, hi⟩) (hCd ⟨i, hi⟩) (hker i hi) ?_
-    rw [hσ' i hi, taylorDerivation_apply_coord T hT0 σ hT1, if_pos rfl]
+    rw [hσ' i hi, taylorDerivation_apply_coord T hT0 σ hT1, ite_eq_left rfl]
   obtain ⟨c', hc'1, hc'c⟩ := exists_one_lt_pow_le (n * (p - 1)) c hc
   have hchoose : ∀ i, ∃ h ∈ EK i, i < n → v (σ' i - h) < c' * infDist v (EK i) (σ' i) := by
     intro i

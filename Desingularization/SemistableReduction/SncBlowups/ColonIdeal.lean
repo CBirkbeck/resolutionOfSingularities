@@ -12,7 +12,7 @@ theorem exists_isUnitIn_inclusion_mem_of_forall_prime (hB : SubalgebraSpectrumPr
     (hI : ∀ Q : Ideal N, Q.IsPrime → Desingularization.LogRegularModels.Dominates (Desingularization.LogRegularModels.localizationAt N Q) C → ¬ I ≤ Q) :
     ∃ m : A, Desingularization.LogRegularModels.IsUnitIn C (m : L) ∧ Subalgebra.inclusion hAN m ∈ I := by
   by_contra H
-  push_neg at H
+  push Not at H
   have hAC := Desingularization.SemistableReduction.BirationalAlgebra.Localizations.le_of_mem_spec hC
   obtain ⟨p, hp, hpu, -, -⟩ := hB.atPrime hAC hC
   letI : Algebra A N := (Subalgebra.inclusion hAN).toRingHom.toAlgebra
@@ -87,7 +87,7 @@ theorem preimageIdeal_of_not_le {X : Desingularization.LogRegularModels.Model k 
 theorem exists_isUnitIn_not_isUnitIn_of_not_le {O R : Subalgebra k K} (hOξ : O ≤ ξ) (hl : IsLocalizationOf O R) (hR : ¬ R ≤ ξ) :
     ∃ b ∈ O, Desingularization.LogRegularModels.IsUnitIn R b ∧ ¬ Desingularization.LogRegularModels.IsUnitIn ξ b := by
   by_contra H
-  push_neg at H
+  push Not at H
   apply hR
   intro x hx
   obtain ⟨a, ha, b, hb, hbu, rfl⟩ := hl.2 x hx

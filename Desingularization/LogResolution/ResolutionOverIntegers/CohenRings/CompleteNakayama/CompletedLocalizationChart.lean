@@ -33,7 +33,7 @@ theorem span_pair_pow_le_span_pair_pow {R : Type*} [CommRing R] (a b : R) (m : �
   | succ m ih =>
     rw [pow_succ]
     refine (Ideal.mul_mono_left ih).trans ?_
-    rw [Ideal.span_mul_span']
+    rw [Ideal.span_mul_span]
     refine Ideal.span_le.mpr ?_
     intro z hz
     obtain ⟨x, hx, y, hy, rfl⟩ := Set.mem_mul.mp hz

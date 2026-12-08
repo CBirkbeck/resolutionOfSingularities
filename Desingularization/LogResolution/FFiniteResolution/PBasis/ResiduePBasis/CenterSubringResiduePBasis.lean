@@ -103,7 +103,7 @@ theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateFi
       · exact (A i).2
       · exact Subring.zero_mem _
   · rw [hcoeff, Finset.sum_eq_single n]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       refine (centerResidueMap_ne_zero_iff w L D hD (A n)).1 ?_
       rw [hA]
       intro h0
@@ -111,7 +111,7 @@ theorem exists_mvPolynomial_valuation_lt_one_of_isAlgebraic (k1 : IntermediateFi
       have : q.leadingCoeff = 0 := Subtype.ext h0
       exact Polynomial.leadingCoeff_eq_zero.1 this
     · intro i _ hi
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; apply hi
       have := congrArg (fun f => f none) h
       simpa using this

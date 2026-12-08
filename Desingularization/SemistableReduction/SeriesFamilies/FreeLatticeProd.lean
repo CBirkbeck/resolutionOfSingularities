@@ -20,7 +20,7 @@ def equivFreeLatticeProd (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, b
     show projection wt g q hM x + ∑ j ∈ zeroExponentDirections g, extendByZero g (fun j => (x : ExponentLattice r c).2.1 j) j • basisVectorSubShifted wt g q hM j = x
     have : ∑ j ∈ zeroExponentDirections g, extendByZero g (fun j => (x : ExponentLattice r c).2.1 j) j • basisVectorSubShifted wt g q hM j =
         ∑ j ∈ zeroExponentDirections g, (x : ExponentLattice r c).2.1 j • basisVectorSubShifted wt g q hM j :=
-      Finset.sum_congr rfl fun j hj => by rw [extendByZero, dif_pos hj]
+      Finset.sum_congr rfl fun j hj => by rw [extendByZero, dite_eq_left hj]
     rw [this, projection_add_sum]
   right_inv p := by
     have hc : ∀ i ∈ zeroExponentDirections g, ((p.1 : ExponentLattice r c) + ∑ j ∈ zeroExponentDirections g, extendByZero g p.2 j • basisVectorSubShifted wt g q hM j).2.1 i = extendByZero g p.2 i := by
@@ -34,7 +34,7 @@ def equivFreeLatticeProd (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, b
         Finset.sum_congr rfl fun j hj => by rw [hc j hj]
       rw [projection_apply, this, add_sub_cancel_right]
     · show ((p.1 : ExponentLattice r c) + ∑ j ∈ zeroExponentDirections g, extendByZero g p.2 j • basisVectorSubShifted wt g q hM j).2.1 j = p.2 j
-      rw [hc j j.2, extendByZero, dif_pos j.2]
+      rw [hc j j.2, extendByZero, dite_eq_left j.2]
   map_add' x y := Prod.ext (Subtype.ext (map_add _ _ _)) (funext fun _ => rfl)
 
 theorem equivFreeLatticeProd_fst (K : AddSubgroup (ExponentLattice r c)) (hyK : ∀ j, basisVectorSubShifted wt g q hM j ∈ K) (x : K) :

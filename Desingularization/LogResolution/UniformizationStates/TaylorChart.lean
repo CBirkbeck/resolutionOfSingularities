@@ -52,7 +52,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
     have := hxlow c m
     rw [show (∑ j, c j • x j) = 0 from hc, (Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.isUltrametricSeminorm_linearPartSeminorm hX hp2).map_zero] at this
     exact norm_le_zero_iff.1 this
-  have hAu : IsUnit A := Matrix.linearIndependent_rows_iff_isUnit.1 hli
+  have hAu : IsUnit A := Matrix.linearIndependent_row_iff_isUnit.1 hli
   set B := A⁻¹
   have hAB : A * B = 1 := Matrix.mul_nonsing_inv A ((Matrix.isUnit_iff_isUnit_det A).1 hAu)
   have hBA : B * A = 1 := mul_eq_one_comm.1 hAB
@@ -115,7 +115,7 @@ theorem exists_isVirtualCoordinates (hP : Desingularization.AbsorbingWords.Spher
         simp only [mul_assoc, ← Finset.mul_sum]
         have : ∀ j', ∑ m, B j' m * x m j = (B * A) j' j := fun j' => (Matrix.mul_apply).symm
         simp only [this, hBA, Matrix.one_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-          Finset.mem_univ, if_true]
+          Finset.mem_univ, ite_true]
       have := hxlow y l
       rw [hzy] at this
       rw [hDF, coeff_single_subst_of_constantCoeff_eq_zero hG0 hF0 l]

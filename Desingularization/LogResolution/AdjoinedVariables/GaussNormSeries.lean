@@ -34,7 +34,7 @@ theorem norm_coeff_mul_le_norm_eval_of_mem_closure {L : IntermediateField k Ω} 
   let q' : MvPolynomial (Fin m) L := ∑ e ∈ q.support, monomial e (⟨c e, hcL e⟩ : L)
   have hq'd : ((q'.coeff d : L) : Ω) = c d := by
     simp only [q', coeff_sum, coeff_monomial]
-    rw [Finset.sum_ite_eq' q.support d, if_pos hd]
+    rw [Finset.sum_ite_eq' q.support d, ite_eq_left hd]
   have hev' : eval₂ (L.val : L →+* Ω) b q' = ∑ e ∈ q.support, c e * ∏ i, b i ^ e i := by
     simp only [q', eval₂_sum, eval₂_monomial, Finsupp.prod_pow]
     rfl
@@ -94,13 +94,13 @@ theorem norm_term_le_norm_sum_of_hasSum {L : IntermediateField k Ω} {M : ℕ} {
   have htail : ∀ a, ‖s a - ∑ g ∈ F a, T a g‖ ≤ Mv / 2 := fun a => by
     have h1 : HasSum (fun g => if g ∈ F a then T a g else 0) (∑ g ∈ F a, T a g) := by
       convert hasSum_sum_of_ne_finset_zero (s := F a) (f := fun g => if g ∈ F a then T a g else 0)
-        (fun g hg => if_neg hg) using 1 <;>
-        first | exact (Finset.sum_congr rfl fun g hg => if_pos hg).symm | infer_instance
+        (fun g hg => ite_eq_right hg) using 1 <;>
+        first | exact (Finset.sum_congr rfl fun g hg => ite_eq_left hg).symm | infer_instance
     have h2 := (hs a).sub h1
     have hle : ∀ g, ‖T a g - (if g ∈ F a then T a g else 0)‖ ≤ Mv / 2 := fun g => by
       by_cases hg : g ∈ F a
-      · rw [if_pos hg, sub_self, norm_zero]; linarith
-      · rw [if_neg hg, sub_zero]; exact (not_not.1 (fun h => hg ((hF a g).2 h))).le
+      · rw [ite_eq_left hg, sub_self, norm_zero]; linarith
+      · rw [ite_eq_right hg, sub_zero]; exact (not_not.1 (fun h => hg ((hF a g).2 h))).le
     have := Metric.isClosed_closedBall.mem_of_tendsto h2 (Eventually.of_forall fun S =>
       mem_closedBall_zero_iff.2 (IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by linarith)
         fun g _ => hle g))
@@ -153,7 +153,7 @@ theorem norm_term_le_norm_sum_of_hasSum {L : IntermediateField k Ω} {M : ℕ} {
   have hq0 : q.coeff (ex a₀ g₀) = c a₀ g₀ := by
     simp only [q, coeff_sum, coeff_monomial]
     rw [Finset.sum_eq_single a₀]
-    · rw [Finset.sum_eq_single g₀ _ (fun h => absurd hg₀ h), if_pos rfl]
+    · rw [Finset.sum_eq_single g₀ _ (fun h => absurd hg₀ h), ite_eq_left rfl]
       intro g hg hne
       split_ifs with h
       · exact hu a₀ g (hexinj a₀ g hg a₀ g₀ hg₀ h) (fun h' => hne (Prod.ext_iff.1 h').2)

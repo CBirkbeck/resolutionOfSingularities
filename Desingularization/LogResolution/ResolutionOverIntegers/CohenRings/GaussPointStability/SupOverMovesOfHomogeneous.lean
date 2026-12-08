@@ -218,7 +218,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [← hG] at hi
     have hsbe : e ^ (K₀ + M) ≤ sb i := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have := mul_lt_mul_of_pos_left hlt (hlam i)
       linarith [hlm i]
     have hmax : max (sb i) (e ^ (K₀ + M)) = sb i := max_eq_left hsbe

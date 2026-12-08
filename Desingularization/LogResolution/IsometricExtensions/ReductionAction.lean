@@ -105,7 +105,7 @@ lemma reductionAction_reduction (hb : ∀ h, Desingularization.NonarchimedeanAna
     {x : MvPowerSeries (Fin m) P} (hx : x ∈ spanRange Ψ) (hxi : CoeffNormLeOne x) :
     reductionAction Ψ g (reduction x) = reduction (spanAction Ψ g x) := by
   have h : ∃ x', x' ∈ spanRange Ψ ∧ CoeffNormLeOne x' ∧ reduction x' = reduction x := ⟨x, hx, hxi, rfl⟩
-  rw [reductionAction, dif_pos h]
+  rw [reductionAction, dite_eq_left h]
   obtain ⟨h1, h2, h3⟩ := Classical.choose_spec h
   exact reduction_spanAction_eq_of_reduction_eq hb hAtt hg h1 h2 hx hxi h3
 

@@ -35,14 +35,14 @@ theorem existsOpenMoveOfRadiusValue (Vp : PerfectCompleteValuation p O) : Exists
       have h1 := coeff_expansionIn (D.A i) q hco f d
       rw [hf, coeff_C] at h1
       split_ifs with hd
-      · rw [show coeff d (expansionIn (D.A i) q hco f) = f from Subtype.ext (by rw [h1, if_pos hd])]
-      · rw [show coeff d (expansionIn (D.A i) q hco f) = 0 from Subtype.ext (by rw [h1, if_neg hd]; rfl), map_zero]
+      · rw [show coeff d (expansionIn (D.A i) q hco f) = f from Subtype.ext (by rw [h1, ite_eq_left hd])]
+      · rw [show coeff d (expansionIn (D.A i) q hco f) = 0 from Subtype.ext (by rw [h1, ite_eq_right hd]; rfl), map_zero]
     show ψ (MvPowerSeries.map e (expansionIn (D.A i) q hco f)) = e f
     rw [he]; exact hψ.2.1 _
   have hv : ∀ x : D.A i, ζ'.seminorm x = (Vp.v (φ x) : ℝ) := by
     intro x
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
+    rw [dite_eq_left (hAR x.2), hη x (hAR x.2), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
   have hkb : ∀ c : kb, ζ'.seminorm (algebraMap kb A.K c) ≤ 1 := fun c => by
     have h := hv (algebraMap kb (D.A i) c)
     rw [show ((algebraMap kb (D.A i) c : D.A i) : A.K) = algebraMap kb A.K c from rfl] at h

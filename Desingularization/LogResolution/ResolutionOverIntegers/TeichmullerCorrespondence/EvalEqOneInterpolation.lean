@@ -83,7 +83,7 @@ theorem exists_forall_eval_eq_one_mvPolynomial (hna : IsNonarchimedean v) (hres 
     have hlead1 : ∀ P ∈ Ps, ∃ γ, v ((lead P).coeff γ) = 1 := by
       intro P hP
       refine ⟨Finsupp.tail (β P hP), ?_⟩
-      simp only [lead, kP, dif_pos hP]
+      simp only [lead, kP, dite_eq_left hP]
       rw [MvPolynomial.finSuccEquiv_coeff_coeff, Finsupp.cons_tail]
       exact hβ P hP
     obtain ⟨t', ht'1, ht'⟩ := ih (Ps.image lead)

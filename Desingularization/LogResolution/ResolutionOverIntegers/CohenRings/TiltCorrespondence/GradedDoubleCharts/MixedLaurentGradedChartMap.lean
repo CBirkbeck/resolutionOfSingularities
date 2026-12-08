@@ -95,7 +95,7 @@ theorem coeff_mem_piece_of_evalHom_mem_piece (G : TorusGrading Λ K j) (G' : Tor
   intro μ
   by_cases hμ : μ ∈ y.support
   · have hc := congrArg (MvPolynomial.coeff μ) hQ0
-    simp only [Q, coeff_sum, coeff_monomial, Finset.sum_ite_eq', if_pos hμ, MvPolynomial.coeff_zero_apply] at hc
+    simp only [Q, coeff_sum, coeff_monomial, Finset.sum_ite_eq', ite_eq_left hμ, MvPolynomial.coeff_zero_apply] at hc
     rw [hsplit μ, hc, add_zero]; exact hf μ (c μ)
   · rw [MvPolynomial.notMem_support_iff.mp hμ]; simpa using zero_mem _
 

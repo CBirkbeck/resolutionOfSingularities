@@ -15,7 +15,7 @@ theorem nnnorm_sum_lt_of_forall_lt {ι : Type*} (s : Finset ι) (x : ι → Ω) 
   | empty => simpa using hM
   | insert b s hb ih =>
     rw [Finset.sum_insert hb]
-    exact (IsUltrametricDist.nnnorm_add_le_max _ _).trans_lt
+    exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans_lt
       (max_lt (h b (Finset.mem_insert_self _ _)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
 noncomputable def truncatedSeriesPoly (A : FormalFlow L) {N : ℕ} (z' : L) (j : Fin N) (p : MvPolynomial (Fin N) L) (E : ℕ) :
@@ -91,7 +91,7 @@ theorem nnnorm_coeff_le_eval₂_translateAlgHom (p : MvPolynomial (Fin N) L) (hp
     · rw [MvPolynomial.notMem_support_iff] at hd; simp [hc, hd]
   obtain ⟨m₁, hm₁, hm₁M⟩ := Finset.exists_mem_eq_sup' hne c
   have hMpos : 0 < M := by
-    rw [hM, hm₁M]; exact nnnorm_pos.mpr (by simpa using (MvPolynomial.mem_support_iff.mp hm₁))
+    rw [hM, hm₁M]; exact nnNorm_pos.mpr (by simpa using (MvPolynomial.mem_support_iff.mp hm₁))
   have hSne : (p.support.filter fun m => c m = M).Nonempty := ⟨m₁, Finset.mem_filter.mpr ⟨hm₁, hm₁M.symm⟩⟩
   obtain ⟨m₀, hm₀, hmin⟩ := Finset.exists_min_image _ (fun m : Fin N →₀ ℕ => m j) hSne
   obtain ⟨hm₀s, hm₀M⟩ := Finset.mem_filter.mp hm₀
@@ -106,7 +106,7 @@ theorem nnnorm_coeff_le_eval₂_translateAlgHom (p : MvPolynomial (Fin N) L) (hp
     have hmem : ((m₀, 0) : (Fin N →₀ ℕ) × ℕ) ∈ p.support ×ˢ Finset.range E :=
       Finset.mem_product.mpr ⟨hm₀s, Finset.mem_range.mpr hE⟩
     rw [← Finset.add_sum_erase _ _ hmem]
-    simp only [Finsupp.single_zero, add_zero, if_true, pow_zero, mul_one, coeff_zero_eq_self]
+    simp only [Finsupp.single_zero, add_zero, ite_true, pow_zero, mul_one, coeff_zero_eq_self]
     set R := ∑ x ∈ (p.support ×ˢ Finset.range E).erase (m₀, 0),
       (if x.1 + Finsupp.single j x.2 = m₀ then A.coeff x.2 (p.coeff x.1) * (z' : Ω) ^ x.2 else 0) with hR
     have hRlt : ‖R‖₊ < M := by
@@ -123,12 +123,12 @@ theorem nnnorm_coeff_le_eval₂_translateAlgHom (p : MvPolynomial (Fin N) L) (hp
           have : x.1 = m₀ := by simpa [h0] using hxe
           ext1 <;> simp [this, h0]
         have hcm := hlt x.1 hxs (by omega)
-        rw [nnnorm_mul, nnnorm_pow]
+        rw [nnNorm_mul, nnNorm_pow]
         exact (hfixz _ _).trans_lt hcm
       · simpa using hMpos
     have h1 : M ≤ max ‖((p.coeff m₀ : L) : Ω) + R‖₊ ‖R‖₊ := by
-      have := IsUltrametricDist.nnnorm_add_le_max (((p.coeff m₀ : L) : Ω) + R) (-R)
-      rw [add_neg_cancel_right, nnnorm_neg] at this
+      have := IsUltrametricDist.nnNorm_add_le_max (((p.coeff m₀ : L) : Ω) + R) (-R)
+      rw [add_neg_cancel_right, nnNorm_neg] at this
       rw [← hm₀M]; exact this
     rcases le_max_iff.mp h1 with h | h
     · exact h
@@ -140,7 +140,7 @@ theorem nnnorm_coeff_le_eval₂_translateAlgHom (p : MvPolynomial (Fin N) L) (hp
     rw [translateAlgHom_of_mem_localSubalgebra A hG z' j hz (hp m)]
     exact (hasSum_axisSeries A (coeffBounded_of_mem_localSubalgebra A (hp m)) (nnnorm_mul_le_one_mul A hG z' j hz) (nnnorm_lt_one A z' hz)).tendsto_sum_nat
   have hM2 : M ≤ ‖eval₂ (translateAlgHom A hG z' j hz : L →+* Ω) a p‖₊ := by
-    refine ge_of_tendsto ((continuous_nnnorm.tendsto _).comp hlim) ?_
+    refine ge_of_tendsto ((continuous_nnNorm.tendsto _).comp hlim) ?_
     filter_upwards [Filter.eventually_ge_atTop 1] with E hE
     have h := hG.2 (truncatedSeriesPoly A z' j p E) m₀
     simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one] at h
@@ -183,8 +183,8 @@ theorem isGaussTuple_translateAlgHom : IsGaussTuple (normValuation Ω) (translat
   rw [MvPolynomial.coeff_C_mul, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C] at key
   simp only [RingHom.coe_coe] at key
   push_cast at key
-  rw [nnnorm_mul, nnnorm_mul, nnnorm_translateAlgHom] at key
-  have hpos : 0 < ‖(h : Ω)‖₊ := nnnorm_pos.mpr hh0
+  rw [nnNorm_mul, nnNorm_mul, nnnorm_translateAlgHom] at key
+  have hpos : 0 < ‖(h : Ω)‖₊ := nnNorm_pos.mpr hh0
   have := le_of_mul_le_mul_left key hpos
   simp only [Pi.one_apply, one_pow, Finset.prod_const_one, mul_one]
   show ‖translateAlgHom A hG z' j hz (q.coeff d)‖₊ ≤ ‖MvPolynomial.eval₂ (translateAlgHom A hG z' j hz : L →+* Ω) a q‖₊

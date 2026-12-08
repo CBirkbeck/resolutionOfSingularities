@@ -31,7 +31,7 @@ theorem exists_isOpenUnitBallPoint_correspondsToBallPoint_of_isMove (hac : Monic
   haveI := (hC Q.ξ Q.dist).2.1
   obtain ⟨-, -, ⟨hspan, hK⟩, htilt⟩ := hQ
   choose vb c hvbP hvbQ hc using htilt
-  simp only [if_true] at hc
+  simp only [ite_true] at hc
   have hSO := ChartDistanceProperties.sharpSurjectiveOfAlgClosed V hac
   choose ε hε using fun i => hSO P.ξ P.dist (WittVector.teichmuller p (c i) - 1)
   have hεv : ∀ i, V.v (ε i) < 1 := by

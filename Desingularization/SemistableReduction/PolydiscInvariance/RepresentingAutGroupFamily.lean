@@ -23,15 +23,15 @@ theorem representingAutIsGroupFamily_of_isometricEvaluationExists (hEv : Isometr
     intro i
     by_cases hε : p.ε i = true
     · have : ∃ i', e i' = e i ∧ p.ε i' = true := ⟨i, rfl, hε⟩
-      simp only [c, dif_pos this, if_pos hε]
+      simp only [c, dite_eq_left this, ite_eq_left hε]
     · have : ¬ ∃ i', e i' = e i ∧ p.ε i' = true := by
         rintro ⟨i', h1, h2⟩; rw [e.injective h1] at h2; exact hε h2
-      simp only [c, dif_neg this, if_neg hε, ZeroMemClass.coe_zero]
+      simp only [c, dite_eq_right this, ite_eq_right hε, ZeroMemClass.coe_zero]
   have hc : ∀ j, ‖(c j : Ω)‖ ≤ 1 := by
     intro j
     by_cases h : ∃ i, e i = j ∧ p.ε i = true
-    · simp only [c, dif_pos h]; rw [hP.2]; exact hT
-    · simp only [c, dif_neg h, ZeroMemClass.coe_zero, norm_zero]; exact zero_le_one
+    · simp only [c, dite_eq_left h]; rw [hP.2]; exact hT
+    · simp only [c, dite_eq_right h, ZeroMemClass.coe_zero, norm_zero]; exact zero_le_one
   refine ⟨c, hc, ?_⟩
   rintro a' a'' hGa Q₁ Q₂ Q₃ ⟨j1, hj1n, hj1L, hj1a, hQ1⟩ ⟨j2, hj2n, hj2L, hj2a, hQ2⟩ ⟨j3, hj3n, hj3L, hj3a, hQ3⟩
   let b : Fin (p.N + p.N) → Ω := Fin.append (fun i => a' (e i)) (fun i => a'' (e i))

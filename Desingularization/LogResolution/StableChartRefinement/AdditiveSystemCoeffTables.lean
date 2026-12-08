@@ -41,7 +41,7 @@ noncomputable def extendByZero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : Ω 
 
 theorem extendByZero_coe {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) (f : S) : extendByZero π f = π f := by
   classical
-  unfold extendByZero; rw [dif_pos f.2]
+  unfold extendByZero; rw [dite_eq_left f.2]
 
 theorem extendByZero_zero {S : Subalgebra k Ω} (π : S →ₐ[k] Ω) : extendByZero π 0 = 0 := by
   have := extendByZero_coe π 0; rw [map_zero] at this; exact this
@@ -76,7 +76,7 @@ theorem nnnorm_mul_gaussRadius_lt_one (δ : Ω) (h : ‖δ‖ < (Y.ru : ℝ)⁻�
   have h2 : ‖δ‖ * Y.ru < 1 := by
     calc ‖δ‖ * Y.ru < (Y.ru : ℝ)⁻¹ * Y.ru := mul_lt_mul_of_pos_right h hr
       _ = 1 := inv_mul_cancel₀ hr.ne'
-  rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, NNReal.coe_one]
+  rw [← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, NNReal.coe_one]
   exact h2
 
 theorem mapByAut_symm_mapByAut (Z : GaussExtension Y) (g : Ω ≃ₐ[k] Ω) (P : ChartDynamics.Point Z) : mapByAut Z g.symm (mapByAut Z g P) = P :=

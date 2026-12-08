@@ -84,7 +84,7 @@ theorem mem_span_monomialQuotientResidue_of_sum_pow_eq {N c r t m'' d p : ℕ} (
     simp only [Finset.sum_apply, Pi.smul_apply]
     apply Finset.sum_congr rfl; intro i _
     rw [Finset.sum_congr rfl (fun I hI => by
-      rw [monomialQuotientResidue, if_pos (hJ i I hI).1, (hJ i I hI).2])]
+      rw [monomialQuotientResidue, ite_eq_left (hJ i I hI).1, (hJ i I hI).2])]
     conv_lhs => rw [← support_sum_monomial_coeff (f i)]
     rw [map_sum, Finset.sum_mul, Finset.sum_div]
     apply Finset.sum_congr rfl; intro I _

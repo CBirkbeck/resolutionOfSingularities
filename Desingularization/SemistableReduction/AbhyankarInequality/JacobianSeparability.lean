@@ -19,7 +19,7 @@ theorem derivation_aeval {E K M : Type*} [Field E] [Field K] [Algebra E K] [AddC
       · simp [h, Pi.single_apply, mul_comm]
     rw [map_mul, aeval_X, Derivation.leibniz, hp]
     simp only [e, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul, Finset.sum_ite_eq',
-      Finset.sum_ite_eq, Finset.mem_univ, if_true, mul_smul, ← Finset.smul_sum]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true, mul_smul, ← Finset.smul_sum]
     abel
 
 theorem isSeparable_of_det_jacobian_ne_zero {E L : Type*} [Field E] [Field L] [Algebra E L] {n : ℕ}

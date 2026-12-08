@@ -108,7 +108,7 @@ theorem thickComapOfBoundedDerivations : ThickComapOfBoundedDerivations.{u, v} :
       have h2 := mul_apply_prod_of_isDerivationOn hd Finset.univ (Q (t i)) (fun l => Q (t l) ^ (I l : ℕ))
         (fun l => ((I l : ℕ) : Ω) * if i = l then 1 else 0) (fun l => E.pow_mem (htE l) _) fun l =>
           mul_apply_pow_of_isDerivationOn (c := if i = l then 1 else 0) hd (htE l) (by rw [hdt l]; by_cases h : i = l <;> simp [h]) _
-      simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true] at h2
+      simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h2
       rw [hd.2 _ (hmE I) _ (haE I), h1]
       linear_combination -(Q (a I) ^ p) * h2
     rw [e, map_mul, mul_assoc]

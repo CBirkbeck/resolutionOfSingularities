@@ -255,9 +255,9 @@ theorem divisorialPreimage : DivisorialPreimage.{u} := by
   have hF : ∀ j, Desingularization.Blowup.IsLocallyGeneratedByNonZeroDivisor (F j) := by
     intro j
     by_cases hj : (V j : Set X) ⊆ N
-    · simp only [F, if_pos hj]
+    · simp only [F, ite_eq_left hj]
       exact Desingularization.Blowup.isLocallyGeneratedByNonZeroDivisor_top X
-    · simp only [F, if_neg hj]
+    · simp only [F, ite_eq_right hj]
       exact vanishingIdeal_isLocallyGeneratedByNonZeroDivisor_of_not_subset p Bd N hN hs V hV j hj
   let I : X.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨N, hN⟩
   have hI : (I.support : Set X) = N := Scheme.IdealSheafData.coe_support_vanishingIdeal _
@@ -279,8 +279,8 @@ theorem divisorialPreimage : DivisorialPreimage.{u} := by
       · exact e.elim
       · rw [← hV.2.1]
         by_cases hj : (V j : Set X) ⊆ N
-        · simp [F, if_pos hj] at hx
-        · simp only [Sum.elim_inr, F, if_neg hj, Scheme.IdealSheafData.coe_support_vanishingIdeal] at hx
+        · simp [F, ite_eq_left hj] at hx
+        · simp only [Sum.elim_inr, F, ite_eq_right hj, Scheme.IdealSheafData.coe_support_vanishingIdeal] at hx
           exact Set.mem_iUnion.2 ⟨j, hx⟩
       · simp at hD
       · exact hNB hx
@@ -290,7 +290,7 @@ theorem divisorialPreimage : DivisorialPreimage.{u} := by
       by_cases hjN : (V j : Set X) ⊆ N
       · exact Or.inr (hjN hj)
       · refine Or.inl (Or.inl ⟨Sum.inr j, ?_⟩)
-        simp only [Sum.elim_inr, F, if_neg hjN, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+        simp only [Sum.elim_inr, F, ite_eq_right hjN, Scheme.IdealSheafData.coe_support_vanishingIdeal]
         exact hj
   have h1 := boundarySupport_union_preimage_eq_of_isReachable p N (boundarySupport (Sum.elim (fun e : PEmpty.{1} => PEmpty.elim e) F) []) _ t
     (by simp only [BlowupSequenceState.initial, Scheme.Hom.id_base]; rfl) ht

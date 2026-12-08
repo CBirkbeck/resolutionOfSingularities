@@ -22,9 +22,9 @@ theorem eq_C_add_sum_X_mul_divXOfFirstVar (g : MvPowerSeries (Fin j) R) : g = C 
   · subst hK
     have hs : ∀ m : Fin j, ¬ (Finsupp.single m 1 ≤ (0 : Fin j →₀ ℕ)) := fun m h => by
       have := Finsupp.single_le_iff.1 h; simp at this
-    simp only [hs, if_false, Finset.sum_const_zero, add_zero,
-      coeff_zero_eq_constantCoeff_apply, if_true]
-  · rw [if_neg hK, zero_add]
+    simp only [hs, ite_false, Finset.sum_const_zero, add_zero,
+      coeff_zero_eq_constantCoeff_apply, ite_true]
+  · rw [ite_eq_right hK, zero_add]
     have hne : K.support.Nonempty := Finsupp.support_nonempty_iff.2 hK
     set m0 := K.support.min' hne with hm0
     have hm0mem : m0 ∈ K.support := Finset.min'_mem _ _
@@ -34,7 +34,7 @@ theorem eq_C_add_sum_X_mul_divXOfFirstVar (g : MvPowerSeries (Fin j) R) : g = C 
       exact absurd (Finset.min'_le K.support l (Finsupp.mem_support_iff.2 hc)) (not_le.2 hl)
     rw [Finset.sum_eq_single m0]
     · have hle : Finsupp.single m0 1 ≤ K := Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 hKm0)
-      rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+      rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
       intro l hl
       rw [Finsupp.tsub_apply, Finsupp.single_eq_of_ne (ne_of_lt hl), hbelow l hl, Nat.sub_zero]
     · intro m _ hm

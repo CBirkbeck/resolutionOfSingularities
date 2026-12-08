@@ -93,7 +93,7 @@ theorem exists_isIntegralOverIdeal_pow_eq_pow_mul_of_isIntegral (res : P →+* C
   have hvc : ∀ i < n, (α ^ E) ^ (n - i) * cc (n - i) = res (algebraMap A P (v (n - i))) := by
     intro i hi
     have hk : 1 ≤ n - i ∧ n - i ≤ n := by omega
-    simp only [hv, if_pos hk, hcc, Nat.sub_sub_self hi.le, map_mul, map_pow]
+    simp only [hv, ite_eq_left hk, hcc, Nat.sub_sub_self hi.le, map_mul, map_pow]
     have h1 := hex i
     have h2 : α ^ E * (p.coeff i : C) = res (algebraMap A P a) ^ (E - e i) * res (algebraMap A P (x i)) := by
       rw [← h1, ← mul_assoc, ← pow_add, Nat.sub_add_cancel (heE i hi)]

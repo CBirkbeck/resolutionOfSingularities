@@ -16,7 +16,7 @@ variable {V : PerfectCompleteValuation p O} {Λ K : Type u} [CommRing Λ] [Field
 theorem seminorm_mul (P : UntiltPoint V Λ K t) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) : P.seminorm (x * y) = P.seminorm x * P.seminorm y := by
   have hxy : x * y ∈ P.R := mul_mem hx hy
   unfold UntiltPoint.seminorm
-  rw [dif_pos hxy, dif_pos hx, dif_pos hy]
+  rw [dite_eq_left hxy, dite_eq_left hx, dite_eq_left hy]
   have e : (⟨x * y, hxy⟩ : P.R) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
   rw [e, map_mul, (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.1]
   push_cast; rfl
@@ -24,7 +24,7 @@ theorem seminorm_mul (P : UntiltPoint V Λ K t) {x y : K} (hx : x ∈ P.R) (hy :
 theorem seminorm_add_le_max (P : UntiltPoint V Λ K t) {x y : K} (hx : x ∈ P.R) (hy : y ∈ P.R) : P.seminorm (x + y) ≤ max (P.seminorm x) (P.seminorm y) := by
   have hxy : x + y ∈ P.R := add_mem hx hy
   unfold UntiltPoint.seminorm
-  rw [dif_pos hxy, dif_pos hx, dif_pos hy]
+  rw [dite_eq_left hxy, dite_eq_left hx, dite_eq_left hy]
   have e : (⟨x + y, hxy⟩ : P.R) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
   rw [e, map_add]
   have := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.2.1 (P.η ⟨x, hx⟩) (P.η ⟨y, hy⟩)
@@ -32,7 +32,7 @@ theorem seminorm_add_le_max (P : UntiltPoint V Λ K t) {x y : K} (hx : x ∈ P.R
 
 theorem seminorm_zero (P : UntiltPoint V Λ K t) : P.seminorm 0 = 0 := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (zero_mem P.R)]
+  rw [dite_eq_left (zero_mem P.R)]
   have e : (⟨0, zero_mem P.R⟩ : P.R) = 0 := rfl
   rw [e, map_zero]
   have := ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.2.2.1 0).2 rfl
@@ -47,7 +47,7 @@ theorem seminorm_neg (P : UntiltPoint V Λ K t) {x : K} (hx : x ∈ P.R) : P.sem
     have hne : P.seminorm 1 ≠ 0 := by
       intro h0
       unfold UntiltPoint.seminorm at h0
-      rw [dif_pos (one_mem P.R)] at h0
+      rw [dite_eq_left (one_mem P.R)] at h0
       have e : (⟨1, one_mem P.R⟩ : P.R) = 1 := rfl
       rw [e, map_one] at h0
       have : IsDomain (UntiltRing V P.ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.1
@@ -91,7 +91,7 @@ theorem seminorm_pow (P : UntiltPoint V Λ K t) {x : K} (hx : x ∈ P.R) (k : �
     have hne : P.seminorm 1 ≠ 0 := by
       intro h0
       unfold UntiltPoint.seminorm at h0
-      rw [dif_pos (one_mem P.R)] at h0
+      rw [dite_eq_left (one_mem P.R)] at h0
       have e : (⟨1, one_mem P.R⟩ : P.R) = 1 := rfl
       rw [e, map_one] at h0
       have : IsDomain (UntiltRing V P.ξ) := (Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.1

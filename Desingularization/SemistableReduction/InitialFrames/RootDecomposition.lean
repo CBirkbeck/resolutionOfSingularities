@@ -27,7 +27,7 @@ lemma cast_choose_eq_choose_mod_pow (N a b : ℕ) (hb : b < p ^ N) :
     rw [← hR]; ring
   have e := congrArg (fun F => Polynomial.coeff F b) h1
   rw [h2, mul_add, mul_one, Polynomial.coeff_add, mul_left_comm, Polynomial.coeff_X_pow_mul',
-    if_neg (not_le.2 hb), add_zero, Polynomial.coeff_X_add_one_pow,
+    ite_eq_right (not_le.2 hb), add_zero, Polynomial.coeff_X_add_one_pow,
     Polynomial.coeff_X_add_one_pow] at e
   exact e
 
@@ -79,12 +79,12 @@ theorem eq_sum_monomial_mul_rootDecompositionComponent_pow (rt : P → P) (N : �
   have hL' : L - exponentOfFin I₀ = p ^ N • Ld := by
     rw [← hL, add_tsub_cancel_left]
   rw [Finset.sum_eq_single I₀]
-  · rw [coeff_monomial_mul, if_pos hle, one_mul, hL', coeff_rootDecompositionComponent_pow rt N hrt, hL]
+  · rw [coeff_monomial_mul, ite_eq_left hle, one_mul, hL', coeff_rootDecompositionComponent_pow rt N hrt, hL]
   · intro I _ hI
     rw [coeff_monomial_mul]
     split_ifs with hle'
     · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I₀ m := by
-        by_contra h; push_neg at h; exact hI (funext h)
+        by_contra h; push Not at h; exact hI (funext h)
       refine mul_eq_zero_of_right _ (coeff_rootDecompositionComponent_pow_eq_zero rt N f I (m := m) ?_)
       rw [Finsupp.tsub_apply, exponentOfFin_apply]
       refine not_dvd_sub_of_ne_mod (I m).2 (by simpa using hle' m) fun h => hm (Fin.ext ?_)
@@ -133,9 +133,9 @@ theorem hasseDeriv_eq_sum_rootDecomposition (rt : P → P) (N : ℕ) (hrt : ∀ 
         simp only [Finsupp.tsub_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul,
           exponentOfFin_apply] at e1 this ⊢
         omega
-      rw [coeff_monomial_mul, if_pos hle, one_mul, hL', coeff_rootDecompositionComponent_pow rt N hrt, hL]
+      rw [coeff_monomial_mul, ite_eq_left hle, one_mul, hL', coeff_rootDecompositionComponent_pow rt N hrt, hL]
     · obtain ⟨m, hm⟩ : ∃ m, ¬ K m ≤ exponentOfFin I₀ m := by
-        by_contra h; push_neg at h; exact hKI h
+        by_contra h; push Not at h; exact hKI h
       rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt (by simpa using not_le.1 hm)]; simp),
         zero_mul, zero_mul]
   · intro I _ hI
@@ -144,7 +144,7 @@ theorem hasseDeriv_eq_sum_rootDecomposition (rt : P → P) (N : ℕ) (hrt : ∀ 
     · rw [coeff_monomial_mul]
       split_ifs with hle
       · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I₀ m := by
-          by_contra h; push_neg at h; exact hI (funext h)
+          by_contra h; push Not at h; exact hI (funext h)
         rw [one_mul, coeff_rootDecompositionComponent_pow_eq_zero rt N f I (m := m), mul_zero]
         have h1 := hKI m
         have h2 := hle m
@@ -155,7 +155,7 @@ theorem hasseDeriv_eq_sum_rootDecomposition (rt : P → P) (N : ℕ) (hrt : ∀ 
         simpa [I₀] using h
       · rw [mul_zero]
     · obtain ⟨m, hm⟩ : ∃ m, ¬ K m ≤ exponentOfFin I m := by
-        by_contra h; push_neg at h; exact hKI h
+        by_contra h; push Not at h; exact hKI h
       rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt (by simpa using not_le.1 hm)]; simp),
         zero_mul]
   · intro h; exact absurd (Finset.mem_univ _) h
@@ -194,20 +194,20 @@ lemma coeff_prod_C_add_X_pow (a : σ → R) (e : σ → ℕ) (K : σ →₀ ℕ)
       simp [h]
   by_cases hK : ∀ m, K m ≤ e m
   · rw [Finset.sum_eq_single (fun m => K m)]
-    · rw [if_pos ((hsum _).2 fun m => rfl)]
+    · rw [ite_eq_left ((hsum _).2 fun m => rfl)]
     · intro x _ hx
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hx (funext ((hsum x).1 h))
     · intro h
       exfalso; apply h
       rw [Fintype.mem_piFinset]
       intro m; rw [Finset.mem_range]; exact Nat.lt_succ_of_le (hK m)
-  · push_neg at hK
+  · push Not at hK
     obtain ⟨m, hm⟩ := hK
     rw [Finset.prod_eq_zero (Finset.mem_univ m) (by rw [Nat.choose_eq_zero_of_lt hm]; simp)]
     refine Finset.sum_eq_zero fun x hx => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     have := (hsum x).1 h m
     rw [Fintype.mem_piFinset] at hx

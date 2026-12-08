@@ -40,7 +40,7 @@ theorem exists_norm_one_multiplier_mem_adjoinTuple {K K' : IntermediateField k �
       have := hGa.2 (MvPolynomial.C 1 + MvPolynomial.X l) 0
       simpa [MvPolynomial.coeff_X] using this
     change ‖1 + a l‖₊ = 1 at h1
-    rw [← coe_nnnorm, h1, NNReal.coe_one]
+    rw [← coe_nnNorm, h1, NNReal.coe_one]
 
 end NormOneMultiplier
 

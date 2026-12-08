@@ -20,10 +20,10 @@ theorem isRegularLocalRing_of_isPBasis_span_eq_maximalIdeal {R : Type u} [CommRi
   let I : Fin (d + 1) → Ideal R := fun j => Ideal.span ((t ∘ e) '' {i | i.val < j.val})
   have hI : ∀ j, (I j).IsPrime := fun j => (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem t ht e he hm fun i => i.val < j.val).1
   have hs : ∀ j : Fin d, I j.castSucc < I j.succ := fun j => by
-    rw [SetLike.lt_iff_le_and_exists]
+    rw [IsConcreteLE.lt_iff_le_and_exists]
     refine ⟨Ideal.span_mono (Set.image_mono fun i hi => ?_), t (e j), Ideal.subset_span ⟨j, by simp, rfl⟩,
       (Desingularization.LogResolution.ThickLocalUniformization.ChartPrimeIdeals.isPrime_span_image_and_not_mem t ht e he hm fun i => i.val < j.castSucc.val).2 j (by simp)⟩
-    simp only [Set.mem_setOf_eq, Fin.val_castSucc, Fin.val_succ] at hi ⊢
+    simp only [Set.mem_ofPred_eq, Fin.val_castSucc, Fin.val_succ] at hi ⊢
     omega
   let l : LTSeries (PrimeSpectrum R) := { length := d, toFun := fun j => ⟨I j, hI j⟩, step := fun j => hs j }
   have hge : (d : WithBot ℕ∞) ≤ ringKrullDim R := Order.LTSeries.length_le_krullDim l

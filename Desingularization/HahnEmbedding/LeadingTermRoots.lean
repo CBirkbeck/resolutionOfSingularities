@@ -34,7 +34,7 @@ lemma exists_root_eval₂_sameLeadingTerm_sub [IsAlgClosed F] (hP : ∀ x, SameL
   push Not at hc
   choose! k hk using hc
   have hfin : {y | g.eval₂ ψ y = 0}.Finite := by
-    have := (g.map ψ).finite_setOf_isRoot (hg.map ψ).ne_zero
+    have := (g.map ψ).finite_setOfPred_isRoot (hg.map ψ).ne_zero
     simpa [IsRoot, eval_map] using this
   have hne : {y | g.eval₂ ψ y = 0}.Nonempty := ⟨_, (h1 0).choose_spec.1⟩
   obtain ⟨t, -, ht⟩ := Set.exists_min_image _ (fun t => ‖b - φ (k t)‖) hfin hne

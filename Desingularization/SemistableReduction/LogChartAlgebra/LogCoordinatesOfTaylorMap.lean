@@ -52,12 +52,12 @@ theorem existsLogCoordinatesAtPrime_of_logChartTrdegEq (hB : Desingularization.S
   let q : Ideal (MvPolynomial (Fin s ⊕ Fin c ⊕ Fin d) k) :=
     { carrier := {G | ψ G ∈ Desingularization.LogRegularModels.nonUnits (Desingularization.LogRegularModels.localizationAt A p)}
       add_mem' := fun {x y} hx hy => by
-        simp only [Set.mem_setOf_eq, map_add] at hx hy ⊢; exact hnadd _ _ hx hy
+        simp only [Set.mem_ofPred_eq, map_add] at hx hy ⊢; exact hnadd _ _ hx hy
       zero_mem' := by
-        simp only [Set.mem_setOf_eq, map_zero]
+        simp only [Set.mem_ofPred_eq, map_zero]
         exact ⟨Subalgebra.zero_mem _, fun h => h.2.1 rfl⟩
       smul_mem' := fun x y hy => by
-        simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul] at hy ⊢; exact hnmul _ _ (hψR x) hy }
+        simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at hy ⊢; exact hnmul _ _ (hψR x) hy }
   have hqmem : ∀ G, G ∈ q ↔ ψ G ∈ Desingularization.LogRegularModels.nonUnits (Desingularization.LogRegularModels.localizationAt A p) := fun G => Iff.rfl
   have hunitq : ∀ G, G ∉ q → Desingularization.LogRegularModels.IsUnitIn (Desingularization.LogRegularModels.localizationAt A p) (ψ G) := fun G hG => by
     by_contra hu; exact hG ((hqmem G).2 ⟨hψR G, hu⟩)
@@ -66,7 +66,7 @@ theorem existsLogCoordinatesAtPrime_of_logChartTrdegEq (hB : Desingularization.S
     · rw [Ideal.ne_top_iff_one, hqmem, map_one]; exact fun h => h.2 (isUnitIn_one _)
     · intro G H hGH
       by_contra hne
-      push_neg at hne
+      push Not at hne
       have := isUnitIn_mul (hunitq G hne.1) (hunitq H hne.2)
       rw [← map_mul] at this
       exact ((hqmem _).1 hGH).2 this

@@ -33,7 +33,7 @@ lemma coeff_pow_char_eq (f : PowerSeries A) (n : ℕ) :
     Polynomial.coeff_coe, ← Polynomial.map_frobenius_expand p, Polynomial.coeff_map,
     Polynomial.coeff_expand hp.out.pos]
   split_ifs with h
-  · rw [frobenius_def, coeff_trunc, if_pos]
+  · rw [frobenius_def, coeff_trunc, ite_eq_left]
     exact lt_of_le_of_lt (Nat.div_le_self n p) h1
   · rw [frobenius_def, zero_pow hp.out.ne_zero]
 
@@ -72,7 +72,7 @@ lemma coeff_sum_seriesMonomial_mul_pow (z : σ → A) (c : (σ ⊕ Fin 1 → Fin
   refine Finset.sum_congr rfl fun I₁ _ => ?_
   rw [Finset.sum_eq_single (⟨n % p, Nat.mod_lt _ hp.out.pos⟩ : Fin p)]
   · simp only [seriesMonomial, extendIndex, Sum.elim_inl, Sum.elim_inr]
-    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', if_pos (Nat.mod_le n p), coeff_pow_char_eq, if_pos]
+    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', ite_eq_left (Nat.mod_le n p), coeff_pow_char_eq, ite_eq_left]
     · have h2 : n - n % p = p * (n / p) := by have := Nat.div_add_mod n p; omega
       rw [h2, Nat.mul_div_cancel_left _ hp.out.pos]
     · exact ⟨n / p, by have := Nat.div_add_mod n p; omega⟩
@@ -80,7 +80,7 @@ lemma coeff_sum_seriesMonomial_mul_pow (z : σ → A) (c : (σ ⊕ Fin 1 → Fin
     simp only [seriesMonomial, extendIndex, Sum.elim_inl, Sum.elim_inr]
     rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul']
     split_ifs with hle
-    · rw [coeff_pow_char_eq, if_neg (not_dvd_sub_of_ne_mod e.2 hle (fun h => hne (Fin.ext h))), mul_zero]
+    · rw [coeff_pow_char_eq, ite_eq_right (not_dvd_sub_of_ne_mod e.2 hle (fun h => hne (Fin.ext h))), mul_zero]
     · rw [mul_zero]
   · intro h
     exact absurd (Finset.mem_univ _) h
@@ -131,7 +131,7 @@ theorem exists_eq_sum_seriesMonomial_mul_pow (z : σ → A) (hz : Desingularizat
     intro n I
     by_cases h1 : ‖a n I‖ ≤ 1
     · exact le_max_of_le_left h1
-    push_neg at h1
+    push Not at h1
     have h2 := (hz.2 (a n) I).1
     rw [← ha n] at h2
     exact le_max_of_le_right ((le_self_pow₀ h1.le hp.out.ne_zero).trans (h2.trans (_root_.Desingularization.SemistableReduction.ArtinSchreierDiscs.BoundedFractionRing.norm_coeff_le_supNorm hh n)))

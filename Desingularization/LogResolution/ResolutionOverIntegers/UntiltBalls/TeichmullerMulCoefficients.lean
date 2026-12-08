@@ -86,7 +86,7 @@ lemma memSpanTeichmullerAdd_of_teichmuller_mul_eq {Φ' x u w : MvPowerSeries (Fi
       (WittVector.teichmuller p e) ≠ 0 := by
     intro h0
     have := congrArg (MvPowerSeries.coeff (0 : Fin n →₀ ℕ)) h0
-    rw [algebraMap_eq_C, MvPowerSeries.coeff_C, if_pos rfl, map_zero] at this
+    rw [algebraMap_eq_C, MvPowerSeries.coeff_C, ite_eq_left rfl, map_zero] at this
     exact teichmuller_ne_zero he this
   apply mul_left_cancel₀ hne
   rw [heq, hwW]

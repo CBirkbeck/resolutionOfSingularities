@@ -52,7 +52,7 @@ theorem nnnorm_shiftedParameter_le_radius (hB : IsLargeHahnField k Ω) (Z : Gaus
 variable {A : Subalgebra k Ω}
 
 theorem gaussVariable_ne_zero (Y : PushedValuationWithFamilies X) : Y.u ≠ 0 := by
-  intro h; have hn := nnnorm_gaussVariable Y; rw [h, nnnorm_zero] at hn; exact Y.ru_pos.ne hn
+  intro h; have hn := nnnorm_gaussVariable Y; rw [h, nnNorm_zero] at hn; exact Y.ru_pos.ne hn
 
 theorem apply_letterVarValue_eq_secondScale_mul_shiftedParameter (Z : GaussExtension Y) {j : Fin Z.m} (hA : ContainsChartGenerators Y A) (c : Fin X.e → Polynomial k)
     (ϑ : adjoinTuple (adjoinTuple K ![Y.u]) Z.b →ₐ[k] Ω) (hTh : IsSpecialisationAt Z j c ϑ) (ψ : A →ₐ[k] Ω) (huA : Y.u ∈ A)

@@ -94,7 +94,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     P.seminorm (f : K) = (untiltNorm V (j (D.C.definingEquation p)) (j s) : ℝ) := by
   obtain ⟨h, -, -, hspan, hη⟩ := hP
   unfold UntiltPoint.seminorm
-  rw [dif_pos (h f), hη f s hs, UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist,
+  rw [dite_eq_left (h f), hη f s hs, UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN P.dist,
     UntiltFieldNorm.untiltRingNorm_mk V P.ξ hN P.dist, untiltNorm_congr_of_span_eq V hspan.symm]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.seminorm_eq_v_of_isChartForm (V : PerfectCompleteValuation p O) (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (τP : TiltPoint V kb Kb) (τ : D.S →+* O)
@@ -102,7 +102,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     τP.seminorm (x : Kb) = (V.v (τ s) : ℝ) := by
   obtain ⟨h, -, hη⟩ := hτ
   unfold TiltPoint.seminorm
-  rw [dif_pos (h x), hη x s hs, fractionNorm_algebraMap]
+  rw [dite_eq_left (h x), hη x s hs, fractionNorm_algebraMap]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.RationalIdealNormTransferInChart.isTeichmullerLift_apply_prod_pow_exponent (D : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (τ : D.S →+* O) (jτ : D.S →+* WittVector p O)
     (hT : IsTeichmullerLift D.C τ jτ) :

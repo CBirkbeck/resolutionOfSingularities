@@ -104,14 +104,14 @@ theorem concatUpperIso_splice {X : Scheme.{u}} (s : BlowupData X)
     (s.concatUpperIso t 0 s.length (Nat.add_zero s.length).symm).hom ≫ t.isoZero.hom =
       eqToHom (concat_obj_eq_splice s t rfl) := by
   unfold concatUpperIso
-  rw [dif_neg (Nat.lt_irrefl 0)]
+  rw [dite_eq_right (Nat.lt_irrefl 0)]
   simp
 
 private theorem concatUpperIso_hom_of_pos {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (i j : ℕ) (hi : 0 < i) (h : j = s.length + i) :
     (s.concatUpperIso t i j h).hom = eqToHom (concat_obj_eq_upper s t hi h) := by
   unfold concatUpperIso
-  rw [dif_pos hi, eqToIso.hom]
+  rw [dite_eq_left hi, eqToIso.hom]
 
 private theorem concatUpperIso_hom_succ {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (i j : ℕ) (h : j + 1 = s.length + (i + 1)) :
@@ -124,7 +124,7 @@ private theorem concatUpperIso_hom_zero {X : Scheme.{u}} (s : BlowupData X)
     (s.concatUpperIso t 0 j h).hom =
       eqToHom (concat_obj_eq_splice s t (show j = s.length by omega)) ≫ t.isoZero.inv := by
   unfold concatUpperIso
-  rw [dif_neg (Nat.lt_irrefl 0)]
+  rw [dite_eq_right (Nat.lt_irrefl 0)]
   simp
 
 private theorem map_congr_eqToHom {Y : Scheme.{u}} (d : BlowupData Y) {a b : ℕ}
@@ -175,14 +175,14 @@ theorem concatUpperIso_center {X : Scheme.{u}} (s : BlowupData X)
     have hiso : (s.concatUpperIso t 0 s.length h).hom =
         eqToHom (concat_obj_eq_splice s t rfl) ≫ t.isoZero.inv := by
       unfold concatUpperIso
-      rw [dif_neg (Nat.lt_irrefl 0)]
+      rw [dite_eq_right (Nat.lt_irrefl 0)]
       simp
     rw [concat_center_junction, hiso]
     exact comap_eqToHom_comap _ _ _ _
   · have hj : s.length < j := by omega
     have hiso : s.concatUpperIso t i j h = eqToIso (concat_obj_eq_upper s t hi h) := by
       unfold concatUpperIso
-      exact dif_pos hi
+      exact dite_eq_left hi
     rw [concat_center_gt s t hj, hiso]
     exact center_comap_eqToHom_congr t (show j - s.length = i by omega) _ _
 
@@ -472,7 +472,7 @@ private theorem concatUpperIso_inv_of_pos {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (i j : ℕ) (hi : 0 < i) (h : j = s.length + i) :
     (s.concatUpperIso t i j h).inv = eqToHom (concat_obj_eq_upper s t hi h).symm := by
   unfold concatUpperIso
-  rw [dif_pos hi, eqToIso.inv]
+  rw [dite_eq_left hi, eqToIso.inv]
 
 private theorem concat_map_eq_junction {X : Scheme.{u}} (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (j : ℕ) (hj : j = s.length)
@@ -507,7 +507,7 @@ private theorem concatComp_of_le {X' X : Scheme.{u}} (g : X' ⟶ X) (s : BlowupD
       eqToHom (concat_obj_le s' t' h) ≫ eqToHom (toSeq_obj s' i).symm ≫
         D.comp i h3 ≫ eqToHom (toSeq_obj s i) ≫ eqToHom (concat_obj_le s t h2).symm := by
   unfold concatComp
-  exact dif_pos h
+  exact dite_eq_left h
 
 private theorem concatComp_of_not_le {X' X : Scheme.{u}} (g : X' ⟶ X) (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (s' : BlowupData X')
@@ -522,7 +522,7 @@ private theorem concatComp_of_not_le {X' X : Scheme.{u}} (g : X' ⟶ X) (s : Blo
         D'.comp a pf2 ≫ eqToHom (toSeq_obj t a) ≫ (s.concatUpperIso t a i pf3).inv := by
   subst ha
   unfold concatComp
-  exact dif_neg h
+  exact dite_eq_right h
 
 private theorem concatComp_isPullback {X' X : Scheme.{u}} (g : X' ⟶ X) (s : BlowupData X)
     (t : BlowupData (s.obj s.length)) (s' : BlowupData X')
@@ -732,7 +732,7 @@ private theorem concatComp_center {X' X : Scheme.{u}} (g : X' ⟶ X) (s : Blowup
   have hilt : i < s'.length + t'.length := hi
   rw [concatComp_eq_dite g s t s' t' D D' i hi.le hlen hilt.le]
   by_cases h : i ≤ s'.length
-  · rw [dif_pos h]
+  · rw [dite_eq_left h]
     rcases h.lt_or_eq with hlt | heq
     · have hs : i < s.length := hlt.trans_eq hlen
       have hlt' : i < s'.toSeq.length := hlt.trans_eq (toSeq_length s').symm
@@ -775,7 +775,7 @@ private theorem concatComp_center {X' X : Scheme.{u}} (g : X' ⟶ X) (s : Blowup
         (concat_obj_eq_splice s t hlen) D.topMap _ ?_ _ _ hJ
       rw [StrictPullbackSeq.topMap_eq]
       exact eqToHom_sandwich_split _ _ _ _ _ _ _ _
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     have hk1 : i = s'.length + (i - s'.length) := by omega
     have hk2 : i = s.length + (i - s'.length) := by omega
     have hk : i - s'.length < t'.toSeq.length := by

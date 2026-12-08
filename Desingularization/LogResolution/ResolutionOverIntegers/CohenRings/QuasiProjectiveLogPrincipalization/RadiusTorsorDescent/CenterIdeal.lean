@@ -47,11 +47,11 @@ variable {p : ℕ} [Fact p.Prime] {O : Type u} [CommRing O] [CharP O p] [Perfect
 def centerIdeal (Vp : PerfectCompleteValuation p O) {S : Type u} [CommRing S] (j : S →+* WittVector p O) : Ideal S where
   carrier := {s | Vp.v (WittVector.constantCoeff (j s)) < 1}
   add_mem' ha hb := by
-    simp only [Set.mem_setOf_eq, map_add] at *
+    simp only [Set.mem_ofPred_eq, map_add] at *
     exact lt_of_le_of_lt (Vp.v.map_add _ _) (max_lt ha hb)
   zero_mem' := by simp
   smul_mem' c x hx := by
-    simp only [Set.mem_setOf_eq, smul_eq_mul, map_mul] at *
+    simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at *
     exact lt_of_le_of_lt (mul_le_of_le_one_left' (Vp.le_one _)) hx
 
 theorem centerIdeal_isPrime (Vp : PerfectCompleteValuation p O) {S : Type u} [CommRing S] (j : S →+* WittVector p O) : (centerIdeal Vp j).IsPrime := by

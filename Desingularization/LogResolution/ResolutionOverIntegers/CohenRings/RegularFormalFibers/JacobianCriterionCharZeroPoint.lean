@@ -28,7 +28,7 @@ theorem exists_det_submatrix_ne_zero_of_linearIndependent {K : Type*} [Field K] 
     have heq : (Matrix.of fun k j => N j ((a ∘ e) k)).row = (N.col ∘ a) ∘ e := by
       ext k j; rfl
     rw [heq]; exact hli.comp e e.injective
-  have hu := Matrix.linearIndependent_rows_iff_isUnit.mp hli2
+  have hu := Matrix.linearIndependent_row_iff_isUnit.mp hli2
   exact ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero
 
 theorem D_algebraMap_eq_sum_pderiv (O P : Type*) [CommRing O] [CommRing P] [Algebra O P] {n : ℕ}
@@ -48,7 +48,7 @@ theorem D_algebraMap_eq_sum_pderiv (O P : Type*) [CommRing O] [CommRing P] [Alge
       Finset.sum_add_distrib, Pi.single_apply, mul_ite, mul_one, mul_zero, mul_smul, ← Finset.smul_sum]
     congr 1
     simp only [apply_ite (algebraMap (MvPolynomial (Fin n) O) P), map_zero, ite_smul, zero_smul,
-      Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 theorem formallySmooth_residueField_of_charZero (p : ℕ) [Fact p.Prime] (O : Type u) [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] [CharP (ResidueField O) p] {n : ℕ}

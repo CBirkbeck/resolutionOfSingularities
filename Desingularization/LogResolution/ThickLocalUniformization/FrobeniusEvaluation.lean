@@ -26,9 +26,9 @@ theorem exists_frobeniusEval_eq_ofComponents_and_pderiv (t : Fin D → K) (g : M
       refine Finset.prod_congr rfl fun l _ => ?_
       rw [← pow_add, mul_comm, Nat.mod_add_div]
     refine ⟨fun I => if I = J then b else 0, ?_, fun i => ?_⟩
-    · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => if_neg hI), if_pos rfl, e]
+    · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => ite_eq_right hI), ite_eq_left rfl, e]
     · rw [ofComponents_eq_of_eq_zero_of_ne t J _ (fun I hI => by simp [hI])]
-      simp only [if_true]
+      simp only [ite_true]
       rw [mul_pow, natCast_pow_char]
       have h1 : frobeniusEval p t (X i * pderiv i (monomial n c)) = t i * frobeniusEval p t (pderiv i (monomial n c)) := by
         rw [map_mul]; simp [frobeniusEval]

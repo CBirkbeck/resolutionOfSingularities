@@ -122,7 +122,7 @@ theorem sum_single_equivFunOnFinite_apply {l : ℕ} (s : Finset (Fin l → ℤ))
   classical
   rw [Finsupp.finsetSum_apply, Finset.sum_eq_single d₀]
   · simp
-  · intro b _ hb; rw [Finsupp.single_apply, if_neg]; exact fun h => hb (Finsupp.equivFunOnFinite.symm.injective h)
+  · intro b _ hb; rw [Finsupp.single_apply, ite_eq_right]; exact fun h => hb (Finsupp.equivFunOnFinite.symm.injective h)
   · intro h; exact absurd hd₀ h
 
 theorem untiltFieldNorm_coeff_le_of_twisted_sum_le (V : PerfectCompleteValuation p O) {ξ : WittVector p O} (hξ : IsDistinguished V ξ) [IsDomain (UntiltRing V ξ)] {l : ℕ}
@@ -230,7 +230,7 @@ theorem summand_le_sup_over_moves_of_homogeneous {k : Type u} [CommRing k] [IsLo
   haveI := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued V Q.ξ Q.dist).2.1
   let y : (Fin l → ℤ) → UntiltField V Q.ξ := fun d => if h : f d ∈ Q.R then Q.η ⟨f d, h⟩ else 0
   have hfQ : ∀ d ∈ s, f d ∈ Q.R := fun d hd => (hval Q q hq hγq hQL _ (hf d hd).1).1
-  have hy : ∀ d (hd : d ∈ s), y d = Q.η ⟨f d, hfQ d hd⟩ := fun d hd => dif_pos (hfQ d hd)
+  have hy : ∀ d (hd : d ∈ s), y d = Q.η ⟨f d, hfQ d hd⟩ := fun d hd => dite_eq_left (hfQ d hd)
   rw [ChartLiftSeminorm.seminorm_def Q (hfQ d₀ hd₀), ← hy d₀ hd₀]
   refine untiltFieldNorm_coeff_le_of_twisted_sum_le V Q.dist s y hd₀ _ hT0 fun γ hγ => ?_
   set q' : PolydiscPoint p O S.c.n l := (q.1, q.2.1, fun i => q.2.2 i * γ i) with hq'

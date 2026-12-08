@@ -43,15 +43,15 @@ lemma linearIndependent_mkQ_weightEchelonBasis {I : Ideal (MvPolynomial (Fin M) 
   let t : Fin F.m → MvPolynomial (Fin M) κ := fun j =>
     ((g i₀)⁻¹ * g j) • F.y j - if j = i₀ then monomial (F.α i₀) 1 else 0
   have hsum : ∑ j, t j = (g i₀)⁻¹ • ∑ j, g j • F.y j - monomial (F.α i₀) 1 := by
-    simp only [t, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    simp only [t, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
       Finset.smul_sum, smul_smul]
   have ht : ∀ j, t j ∈ restrictSupport κ (weightLtSet (M := M) F.N (weight F.N (F.α i₀))) := by
     intro j
     by_cases hj : j = i₀
     · subst hj
-      simp only [t, if_true, inv_mul_cancel₀ hi₀, one_smul]
+      simp only [t, ite_true, inv_mul_cancel₀ hi₀, one_smul]
       exact weightLt_iff_mem_restrictSupport.mp (F.lead _)
-    · simp only [t, hj, if_false, sub_zero]
+    · simp only [t, hj, ite_false, sub_zero]
       rcases lt_or_gt_of_ne hj with h | h
       · exact Submodule.smul_mem _ _ (basis_mem_restrictSupport_weightLtSet F (F.mono h))
       · rw [hgt j h, mul_zero, zero_smul]; exact zero_mem _
@@ -97,7 +97,7 @@ lemma exists_coeffFunctional_eq_of_totalDegree_le (N : ℕ) (f : MvPolynomial (F
     rw [notMem_support_iff.mp hβ, monomial_zero])]
   rw [map_sum]
   refine Finset.sum_congr rfl fun β hβ => ?_
-  rw [if_pos hβ, ← mul_one (coeff β G), ← smul_eq_mul (coeff β G), ← smul_monomial, map_smul,
+  rw [ite_eq_left hβ, ← mul_one (coeff β G), ← smul_eq_mul (coeff β G), ← smul_monomial, map_smul,
     smul_eq_mul, mul_comm, mul_one]
   exact (smul_eq_mul _ _).symm
 

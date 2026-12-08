@@ -87,7 +87,7 @@ theorem isPolydiscAutomorphism_of_supNorm_sub_X_le {δ : Fin j → Desingulariza
       rw [Matrix.one_apply]
       by_cases hab : a = b
       · subst hab; simp
-      · rw [if_neg hab, if_neg]
+      · rw [ite_eq_right hab, ite_eq_right]
         intro h'
         exact hab (Finsupp.single_left_injective one_ne_zero h').symm
     rw [e]; exact lt_of_le_of_lt h hρ1

@@ -85,7 +85,7 @@ theorem coeff_coeAddMonoidHom_coactionComponent (hC : ∀ c, ψ (algebraMap kb S
     rw [DirectSum.coeAddMonoidHom_of, (mem_coactionComponent_iff hC i x).1 x.2, coeff_single]
     by_cases h : i = m
     · subst h; simp
-    · rw [Finsupp.single_apply, if_neg h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
+    · rw [Finsupp.single_apply, ite_eq_right h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]; rfl
   | add y z hy hz =>
     rw [map_add, map_add, coeff_add, Finsupp.add_apply, hy, hz, DirectSum.add_apply, Submodule.coe_add]
 

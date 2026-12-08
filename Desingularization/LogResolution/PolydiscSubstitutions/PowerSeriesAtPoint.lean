@@ -93,8 +93,8 @@ lemma coeff_single_toMvPowerSeriesAt (z b : Fin N) (g : PowerSeries R) :
     PowerSeries.subst (X z : MvPowerSeries (Fin N) R) g from rfl, this]
   by_cases hb : b = z
   · subst hb; simp
-  · rw [if_neg hb, if_neg]
-    rw [Finsupp.single_apply, if_neg hb, Finsupp.single_zero]
+  · rw [ite_eq_right hb, ite_eq_right]
+    rw [Finsupp.single_apply, ite_eq_right hb, Finsupp.single_zero]
     exact Finsupp.single_ne_zero.2 one_ne_zero
 
 end

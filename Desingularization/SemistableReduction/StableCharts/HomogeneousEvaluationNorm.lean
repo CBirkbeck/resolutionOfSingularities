@@ -46,8 +46,8 @@ theorem norm_eval_mul_pow_homogeneous_eq_one [CompleteSpace Ω] (hG : Restricted
       constructor
       · intro h; exact Nat.eq_of_mul_eq_mul_left hN (Nat.eq_of_mul_eq_mul_left hm₀ h)
       · rintro rfl; rfl
-    rw [Finset.sum_eq_single J (fun j _ hj => if_neg (fun h => hj ((hiff j).1 h.symm))) (fun h => absurd hJs h),
-      if_pos rfl]
+    rw [Finset.sum_eq_single J (fun j _ hj => ite_eq_right (fun h => hj ((hiff j).1 h.symm))) (fun h => absurd hJs h),
+      ite_eq_left rfl]
   have hce : ‖eval s' (homogeneousComponent (m₀ * (Nn * J)) Φ)‖ = 1 := by
     rw [hcomp, eval_mul, eval_C, eval_pow, norm_mul, norm_mul, norm_pow, norm_pow, hF1 J hJ, hκn, hHn]; simp
   have hc0 : homogeneousComponent (m₀ * (Nn * J)) Φ ≠ 0 := fun h0 => by

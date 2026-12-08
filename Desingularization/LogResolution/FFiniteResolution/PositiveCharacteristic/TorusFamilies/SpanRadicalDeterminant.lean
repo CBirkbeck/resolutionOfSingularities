@@ -23,7 +23,7 @@ theorem exists_submatrix_det_ne_zero_of_mul_eq_one {F : Type*} [Field F] {S σ :
     have : (M.submatrix id (a ∘ e)).col = (M.col ∘ a) ∘ e := by
       funext i j; rfl
     rw [this]; exact hli.comp e e.injective
-  have := Matrix.linearIndependent_cols_iff_isUnit.mp hli'
+  have := Matrix.linearIndependent_col_iff_isUnit.mp hli'
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero] at this
   exact this
 

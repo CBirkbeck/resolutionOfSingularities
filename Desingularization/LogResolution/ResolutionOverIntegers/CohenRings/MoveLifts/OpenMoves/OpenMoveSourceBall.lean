@@ -60,13 +60,13 @@ theorem hasValue_of_isOpenMove_of_expansion_eq_C {kb K : Type u} [Field kb] [Fie
     rw [← hc1 d hd]
     by_cases h0d : d = 0
     · subst h0d
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       obtain ⟨hm, hm'⟩ := h0
       rw [← hm']
       apply residueMap_congr
-      rw [hfix, coeff_C, if_pos rfl]
-    · rw [if_neg h0d, map_zero]
-      have e : coeff d (q.τ f) = 0 := by rw [hfix, coeff_C, if_neg h0d]
+      rw [hfix, coeff_C, ite_eq_left rfl]
+    · rw [ite_eq_right h0d, map_zero]
+      have e : coeff d (q.τ f) = 0 := by rw [hfix, coeff_C, ite_eq_right h0d]
       rw [residueMap_congr ζ hd ζ.R.zero_mem e]
       have h00 : (⟨0, ζ.R.zero_mem⟩ : ζ.R) = 0 := rfl
       rw [h00, map_zero]
@@ -156,7 +156,7 @@ theorem ballStepsOfOpenMoveSource (Vp : PerfectCompleteValuation p O) (Λ kb : T
   apply Relation.ReflTransGen.single
   left
   refine ⟨restrictedZariskiChart I i, j₁, j₂, τ₁, τ₂, isChartLift_restrictedZariskiChart I i hL, isChartLift_restrictedZariskiChart I i hL', hsc, ?_⟩
-  rw [if_pos rfl, ← hwu, Real.toNNReal_coe]
+  rw [ite_eq_left rfl, ← hwu, Real.toNNReal_coe]
   exact lt_of_le_of_lt hdv hmw
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence

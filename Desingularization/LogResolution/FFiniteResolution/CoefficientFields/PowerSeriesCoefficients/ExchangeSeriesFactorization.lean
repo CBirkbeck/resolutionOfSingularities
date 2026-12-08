@@ -18,7 +18,7 @@ theorem isLastDominantIndex_one {r : ℝ≥0} : IsLastDominantIndex w r (1 : Pow
     split_ifs with h
     · subst h; simp
     · simp
-  · rw [PowerSeries.coeff_one, if_neg (by omega)]
+  · rw [PowerSeries.coeff_one, ite_eq_right (by omega)]
     simp
 
 theorem isLastDominantIndex_pow_of_index_one {r s : ℝ≥0} (hr : 0 < r) {G : PowerSeries Ω} (hG : IsLastDominantIndex w r G 1 s) (k : ℕ) :
@@ -219,9 +219,9 @@ theorem valuation_nextCoord_eq_exchangeIncrement (σ : ThickUniformizationState 
     rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hδ), map_one]
   unfold nextCoord
   cases hl : rc.wlog
-  · simp only [hl, Bool.false_eq_true, if_false] at hsw ⊢
+  · simp only [hl, Bool.false_eq_true, ite_false] at hsw ⊢
     rw [hsw, show (rc.wc : Ω) - ((rc.wc : Ω) + 1 * rc.δ₀) = -rc.δ₀ by ring, Valuation.map_neg]
-  · simp only [hl, if_true] at hsw ⊢
+  · simp only [hl, ite_true] at hsw ⊢
     have hw0 : (rc.wc : Ω) ≠ 0 := by
       rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf, _⟩
       · rw [hi]; exact fun h => rc.Sp.chart.2.1.1 i (Subtype.ext h)
@@ -277,17 +277,17 @@ theorem exchangeSeries_coeffsIn_and_isLastDominantIndex_one (σ : ThickUniformiz
       PowerSeries.mk (fun i => rc.sig (e i)))) * r ^ i <
       w (((σ.U - rc.c) / rc.b) ^ p ^ rc.j - (rc.a - rc.c ^ p ^ rc.j) / rc.b ^ p ^ rc.j) := by
     intro i hi
-    rw [hcoef, if_neg (by omega), zero_sub, Valuation.map_neg, ← hval]
+    rw [hcoef, ite_eq_right (by omega), zero_sub, Valuation.map_neg, ← hval]
     have hle : w (rc.sig (e i)) ≤ 1 := valuation_le_one_of_mem_ambientSubring ch (hsig_mem _)
     calc w (rc.sig (e i)) * r ^ i ≤ 1 * r ^ 2 := mul_le_mul' hle (pow_le_pow_of_le_one zero_le hr1 hi)
       _ = r * r := by ring
       _ < w rc.h * r := mul_lt_mul_of_pos_right hrh hr0
   refine ⟨?_, fun i => ?_, fun i hi => hbig i hi⟩
-  · rw [hcoef, if_neg one_ne_zero, zero_sub, Valuation.map_neg, hw1, pow_one, hval]
+  · rw [hcoef, ite_eq_right one_ne_zero, zero_sub, Valuation.map_neg, hw1, pow_one, hval]
   · rcases Nat.lt_or_ge i 2 with h | h
     · interval_cases i
-      · rw [hcoef, if_pos rfl, hs0, sub_self, map_zero, zero_mul]; exact zero_le
-      · rw [hcoef, if_neg one_ne_zero, zero_sub, Valuation.map_neg, hw1, pow_one, hval]
+      · rw [hcoef, ite_eq_left rfl, hs0, sub_self, map_zero, zero_mul]; exact zero_le
+      · rw [hcoef, ite_eq_right one_ne_zero, zero_sub, Valuation.map_neg, hw1, pow_one, hval]
     · exact (hbig i h).le
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ExchangeSeries

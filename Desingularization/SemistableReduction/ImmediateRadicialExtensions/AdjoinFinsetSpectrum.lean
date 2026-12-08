@@ -22,16 +22,16 @@ theorem continuous_extendFromAdjoinFinset (s : Finset N) : Continuous (extendFro
   classical
   refine continuous_pi fun t => ?_
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     exact ENNReal.continuous_ofReal.comp ((continuous_apply _).comp continuous_fst)
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
     exact (continuous_apply t).comp continuous_snd
 
 omit [IsUltrametricDist N] [IsUltrametricDist N'] in
 theorem extendFromAdjoinFinset_adjoinFinsetTensorInclusion (s : Finset N) (p : (adjoinFinset C s ⊗[C] N' → ℝ) × (N ⊗[C] N' → ℝ≥0∞)) (u : adjoinFinset C s ⊗[C] N') :
     extendFromAdjoinFinset C N' s p (adjoinFinsetTensorInclusion C N' s u) = ENNReal.ofReal (p.1 u) := by
   have h : ∃ u', adjoinFinsetTensorInclusion C N' s u' = adjoinFinsetTensorInclusion C N' s u := ⟨u, rfl⟩
-  simp only [extendFromAdjoinFinset, dif_pos h]
+  simp only [extendFromAdjoinFinset, dite_eq_left h]
   rw [adjoinFinsetTensorInclusion_injective s h.choose_spec]
 
 variable (C N') in
@@ -59,9 +59,9 @@ theorem ofReal_mem_adjoinFinsetSpectrumSet {x : N ⊗[C] N' → ℝ} (hx : x ∈
     (fun a => rfl) hx, Set.mem_univ _⟩, ?_⟩
   funext t
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     rw [h.choose_spec]
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
 theorem adjoinFinsetSpectrumSet_subset_of_subset {s s' : Finset N} (hss : s ⊆ s') : adjoinFinsetSpectrumSet C N' s' ⊆ adjoinFinsetSpectrumSet C N' s := by
   classical
@@ -78,11 +78,11 @@ theorem adjoinFinsetSpectrumSet_subset_of_subset {s s' : Finset N} (hss : s ⊆ 
     Set.mem_univ _⟩, ?_⟩
   funext t
   by_cases h : ∃ u, adjoinFinsetTensorInclusion C N' s u = t
-  · simp only [extendFromAdjoinFinset, dif_pos h]
+  · simp only [extendFromAdjoinFinset, dite_eq_left h]
     have := hzw (j h.choose)
     rw [hj, h.choose_spec] at this
     exact this.symm
-  · simp only [extendFromAdjoinFinset, dif_neg h]
+  · simp only [extendFromAdjoinFinset, dite_eq_right h]
 
 theorem isConnected_tensorSpectrum_of_adjoinFinset (h : ∀ s : Finset N, IsConnectedTensorSpectrum C (adjoinFinset C s)) :
     ∀ (N' : Type u) [NormedField N'] [IsUltrametricDist N'] [NormedAlgebra C N'],

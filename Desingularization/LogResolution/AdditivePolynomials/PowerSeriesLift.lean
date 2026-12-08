@@ -76,7 +76,7 @@ theorem existsPowerSeriesLift_of_existsTeichmullerLift {p : ℕ} [Fact p.Prime] 
           PowerSeries.coeff m (φ (Subring.inclusion hCA y) - extendToLocalization C φ₁ f E y)
           + PowerSeries.coeff m (extendToLocalization C φ₁ f E y - φ₁ y)
           + PowerSeries.coeff m (φ₁ y - PowerSeries.C (y : P)) := by
-        simp only [map_sub, PowerSeries.coeff_C, if_neg hm.ne']
+        simp only [map_sub, PowerSeries.coeff_C, ite_eq_right hm.ne']
         change _ = _ - _ + (_ - _) + (_ - 0); ring
       rw [hs]
       exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le

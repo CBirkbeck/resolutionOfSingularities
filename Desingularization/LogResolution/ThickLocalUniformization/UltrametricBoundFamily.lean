@@ -47,7 +47,7 @@ theorem coeffBound_C (h : IsUltrametricBoundFamily N) {τ : Type*} {r x} (hx : N
 
 theorem coeffBound_X (h : IsUltrametricBoundFamily N) {τ : Type*} (i : τ) : coeffBound N τ 1 (X i) := fun d => by
   classical
-  rw [coeff_X']
+  rw [coeff_X]
   split_ifs
   · exact h.one
   · exact h.zero 1

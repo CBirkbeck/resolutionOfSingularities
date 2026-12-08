@@ -152,7 +152,7 @@ theorem weightedFiltrationIdeal_le_pow (q : S) (n : ℕ) : weightedFiltrationIde
       refine Ideal.mul_mem_mul (Ideal.pow_mem_pow (Ideal.subset_span (Set.mem_insert _ _)) _)
         (Ideal.pow_right_mono hsub _ (mem_idealOfVars_pow_of_coeff_eq_zero fun e he => ?_))
       classical
-      rw [coeff_monomial, if_neg]
+      rw [coeff_monomial, ite_eq_right]
       rintro rfl
       exact lt_irrefl _ he
     rw [hmono]

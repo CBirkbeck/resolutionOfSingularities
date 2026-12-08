@@ -106,7 +106,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hPl : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsChartLift c ι P j τ) (x : c.A) (s : c.S) (hs : Ideal.Quotient.mk _ s = c.fch.ι x) (a : O) (hja : j s = WittVector.teichmuller p a) :
     P.seminorm (ι (x : K)) = Vp.v a := by
   obtain ⟨h, he⟩ := hPl.2.2 x s hs
-  rw [UntiltPoint.seminorm, dif_pos h, ← he, hja, untiltFieldNorm_algebraMap_mk Vp P.dist, untiltNorm_teichmuller Vp P.dist]
+  rw [UntiltPoint.seminorm, dite_eq_left h, ← he, hja, untiltFieldNorm_algebraMap_mk Vp P.dist, untiltNorm_teichmuller Vp P.dist]
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses.ChartValuation

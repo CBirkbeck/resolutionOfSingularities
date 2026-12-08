@@ -24,16 +24,16 @@ lemma exists_norm_sub_pow_char_le (hz : Desingularization.NonarchimedeanAnalysis
   have hd : ∀ I, d I ^ p = (if I = I₀ then x ^ p else 0) - (c I : N) ^ p := by
     intro I
     by_cases h : I = I₀
-    · rw [h, hdI₀, sub_pow_char, if_pos rfl]
-    · simp only [hdd, if_neg h, zero_sub]; exact neg_pow_char _
+    · rw [h, hdI₀, sub_pow_char, ite_eq_left rfl]
+    · simp only [hdd, ite_eq_right h, zero_sub]; exact neg_pow_char _
   have hκ : (κ : N) = ∑ I, (∏ m, ((z m : K) : N) ^ (I m : ℕ)) * (c I : N) ^ p := by
     rw [hc]; push_cast; rfl
   have e : ∑ I, (∏ m, (z m : N) ^ (I m : ℕ)) * d I ^ p = x ^ p - κ := by
     simp_rw [hd, mul_sub, Finset.sum_sub_distrib]
     rw [hκ]
     congr 1
-    rw [Finset.sum_eq_single I₀ (fun I _ h => by rw [if_neg h, mul_zero])
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl]
+    rw [Finset.sum_eq_single I₀ (fun I _ h => by rw [ite_eq_right h, mul_zero])
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl]
     simp [hI₀]
   rw [e, hdI₀] at key
   exact key

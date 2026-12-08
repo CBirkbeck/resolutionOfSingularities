@@ -44,7 +44,7 @@ lemma eq_sum_monomial_mul_pow (P : MvPolynomial (Fin b) k) :
     intro I
     rw [pthRootPart, sum_pow_char, Finset.mul_sum]
     refine Finset.sum_congr rfl fun e he => ?_
-    rw [monomial_pow, root_pow, monomial_mul, one_mul]
+    rw [monomial_pow, root_pow, monomial_mul_monomial, one_mul]
     congr 1
     rw [(Finset.mem_filter.1 he).2.symm, add_comm, smul_divExponent_add_exponentVector_modExponent]
   simp_rw [h1]

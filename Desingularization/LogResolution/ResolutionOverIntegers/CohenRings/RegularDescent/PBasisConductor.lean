@@ -61,12 +61,12 @@ def pBasisKernel : Submodule C ((Fin D → Fin p) → C) where
   carrier := {c | pBasisSum p t c = 0}
   add_mem' := by
     intro a b ha hb
-    simp only [Set.mem_setOf_eq] at *
+    simp only [Set.mem_ofPred_eq] at *
     rw [pBasisSum_add, ha, hb, add_zero]
   zero_mem' := pBasisSum_zero p t
   smul_mem' := by
     intro r c hc
-    simp only [Set.mem_setOf_eq] at *
+    simp only [Set.mem_ofPred_eq] at *
     rw [pBasisSum_smul, hc, mul_zero]
 
 theorem pBasisSum_injective_of_mem_annihilator (g : C) (hg : g ∈ (pBasisKernel p t).annihilator) {B : Type*} [CommRing B] [Algebra C B]

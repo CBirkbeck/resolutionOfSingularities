@@ -26,7 +26,7 @@ noncomputable def secondChartPolyEval (X : ChartTowerData p K a FF ℓA) (S : Su
 
 theorem norm_chartSubring_le_one (X : ChartTowerData p K a FF ℓA) (b : chartSubring X.C₂) : ‖((b : K) : Ω)‖ ≤ 1 := by
   have h := MonomialElements.nnnorm_le_one_of_mem_localRing X.C₂ b.2
-  rw [← coe_nnnorm]
+  rw [← coe_nnNorm]
   exact_mod_cast h
 
 theorem coe_secondChartPolyEval_apply (X : ChartTowerData p K a FF ℓA) (S : Subalgebra k Ω) (hC2S : X.C₂.R ≤ S) (t : Fin X.e → S)

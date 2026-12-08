@@ -17,7 +17,7 @@ noncomputable def residueOrZero (x : E) : Desingularization.NonarchimedeanAnalys
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) ⟨x, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 h⟩ else 0
 
 lemma residueOrZero_coe (x : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) : residueOrZero (x : E) = IsLocalRing.residue (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E) x := by
-  rw [residueOrZero, dif_pos (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.1 x.2)]
+  rw [residueOrZero, dite_eq_left (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.1 x.2)]
 
 lemma residueOrZero_add {x y : E} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : residueOrZero (x + y) = residueOrZero x + residueOrZero y := by
   have := residueOrZero_coe (⟨x, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 hx⟩ + ⟨y, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.mem_ringOfIntegers.2 hy⟩ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.ringOfIntegers E)
@@ -115,10 +115,10 @@ lemma X_mem_integralRestrictedSubring (l : σ) : (X l : MvPowerSeries σ E) ∈ 
   · intro δ hδ
     apply (Set.finite_singleton (Finsupp.single l 1)).subset
     intro I hI
-    simp only [Set.mem_setOf_eq, coeff_X] at hI
+    simp only [Set.mem_ofPred_eq, coeff_X] at hI
     by_contra h
     rw [Set.mem_singleton_iff] at h
-    rw [if_neg h, norm_zero] at hI; linarith
+    rw [ite_eq_right h, norm_zero] at hI; linarith
 
 lemma smul_mem_integralRestrictedSubring {c : E} (hc : ‖c‖ ≤ 1) {f : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSubring σ E) :
     c • f ∈ integralRestrictedSubring σ E := by
@@ -141,7 +141,7 @@ noncomputable def reduction (f : MvPowerSeries σ E) : MvPolynomial σ (Desingul
 lemma coeff_reduction {f : MvPowerSeries σ E} (hf : Desingularization.NonarchimedeanAnalysis.IsRestricted f) (I : σ →₀ ℕ) :
     (reduction f).coeff I = residueOrZero (coeff I f) := by
   classical
-  rw [reduction, dif_pos hf]; rfl
+  rw [reduction, dite_eq_left hf]; rfl
 
 lemma reduction_add {f g : MvPowerSeries σ E} (hf : f ∈ integralRestrictedSubring σ E) (hg : g ∈ integralRestrictedSubring σ E) :
     reduction (f + g) = reduction f + reduction g := by
@@ -172,7 +172,7 @@ lemma reduction_C {c : E} (hc : ‖c‖ ≤ 1) : reduction (C c : MvPowerSeries 
   rw [coeff_reduction (Desingularization.SemistableReduction.AnalyticFrames.LiftCoefficientApproximation.isRestricted_C c), MvPolynomial.coeff_C, coeff_C]
   by_cases h : I = 0
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h), residueOrZero_zero]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), residueOrZero_zero]
 
 lemma reduction_one : reduction (1 : MvPowerSeries σ E) = 1 := by
   have := reduction_C (σ := σ) (c := (1 : E)) (by simp); rwa [map_one, residueOrZero_one, map_one] at this
@@ -246,7 +246,7 @@ lemma isRestricted_coe (G : MvPolynomial σ E) : Desingularization.Nonarchimedea
   intro δ hδ
   apply (G.support.finite_toSet).subset
   intro I hI
-  simp only [Set.mem_setOf_eq, MvPolynomial.coeff_coe] at hI
+  simp only [Set.mem_ofPred_eq, MvPolynomial.coeff_coe] at hI
   rw [Finset.mem_coe, MvPolynomial.mem_support_iff]
   intro h0; rw [h0, norm_zero] at hI; linarith
 
@@ -306,7 +306,7 @@ noncomputable def residueFieldMap : Desingularization.NonarchimedeanAnalysis.Nor
 
 lemma residueFieldMap_residueOrZero (x : E) : residueFieldMap i hi (residueOrZero x) = residueOrZero (i x) := by
   by_cases hx : ‖x‖ ≤ 1
-  · rw [residueOrZero, dif_pos hx]
+  · rw [residueOrZero, dite_eq_left hx]
     exact Ideal.Quotient.lift_mk _ _ _
   · rw [residueOrZero_of_not_norm_le_one hx, map_zero, residueOrZero_of_not_norm_le_one (by rwa [hi])]
 

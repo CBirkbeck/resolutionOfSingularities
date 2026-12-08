@@ -82,7 +82,7 @@ theorem exists_mvPolynomial_approx_on_fiber {g : Subring v.integer} (hg : IsGrou
       ‖f (Desingularization.HenselianFunctions.evalPoint (P.comp v.integer.subtype) s) - Desingularization.HenselianFunctions.evalPoint (P.comp v.integer.subtype) s q‖ ≤ ε := by
   classical
   obtain ⟨b₀, hf⟩ := hf
-  have hn : ∀ r, ‖P r‖ = (v r : ℝ) := fun r => by rw [← coe_nnnorm, hP]
+  have hn : ∀ r, ‖P r‖ = (v r : ℝ) := fun r => by rw [← coe_nnNorm, hP]
   obtain ⟨c, hc, hc1, ht, hsum⟩ := exists_hasSum_expansion_on_fiber hg hf (P.comp v.integer.subtype)
     (fun r => by show ‖P r‖ ≤ 1; rw [hn]; exact_mod_cast r.2)
     (fun r hr => by show ‖P r‖ < 1; rw [hn]; exact_mod_cast hr) P.fieldRange (fun x => ⟨x, rfl⟩)
@@ -109,17 +109,17 @@ theorem exists_mvPolynomial_approx_on_fiber {g : Subring v.integer} (hg : IsGrou
     have : Desingularization.HenselianFunctions.evalPoint (P.comp v.integer.subtype) s (∑ d ∈ hfin.toFinset, monomial d (r d)) =
         ∑ d ∈ hfin.toFinset, c' d * ∏ i, s i ^ d i := by
       rw [map_sum]; refine Finset.sum_congr rfl fun d hd => ?_
-      simp only [c', if_pos hd, Desingularization.HenselianFunctions.evalPoint, coe_eval₂Hom, eval₂_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero (s i))]
+      simp only [c', ite_eq_left hd, Desingularization.HenselianFunctions.evalPoint, coe_eval₂Hom, eval₂_monomial, Finsupp.prod_fintype _ _ (fun i => pow_zero (s i))]
       rfl
-    rw [this]; exact hasSum_sum_of_ne_finset_zero fun d hd => by simp only [c', if_neg hd, zero_mul]
+    rw [this]; exact hasSum_sum_of_ne_finset_zero fun d hd => by simp only [c', ite_eq_right hd, zero_mul]
   have h3 := (hsum s hs).sub h2
   rw [← h3.tsum_eq]
   refine IsUltrametricDist.norm_tsum_le_of_forall_le_of_nonneg hε.le fun d => ?_
   rw [← sub_mul, norm_mul]
   refine (mul_le_of_le_one_right (norm_nonneg _) (hm d)).trans ?_
   by_cases hd : d ∈ hfin.toFinset
-  · simp only [c', if_pos hd]; exact hr d
-  · simp only [c', if_neg hd, sub_zero]
+  · simp only [c', ite_eq_left hd]; exact hr d
+  · simp only [c', ite_eq_right hd, sub_zero]
     have : ‖c d‖ < ε := by by_contra hn; exact hd (hfin.mem_toFinset.2 hn)
     exact this.le
 

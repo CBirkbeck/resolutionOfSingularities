@@ -34,7 +34,7 @@ theorem exists_untiltPoint_inBall_of_isOpenUnitBallPoint (hCy : UntiltFieldIsVal
   have hSameCenter := hasSameCenter_of_near hN hd₂
   obtain ⟨Q, -, hLQ, -, hv, -⟩ := exists_untiltPoint_isChartLift_of_lift hCy c hL₂' hd₂ (untiltFieldNorm_residueOfChart_lt_one_of_hasSameCenter hCy hL hSameCenter hd₂)
   refine ⟨Q, ⟨_, _, hLQ⟩, ⟨c, jj, _, τ, τ, hL, hLQ, hN, ?_⟩, fun a s hs => hv a s hs⟩
-  simp only [if_true]
+  simp only [ite_true]
   rw [hrad]
   exact Real.lt_toNNReal_iff_coe_lt.2 hr
 

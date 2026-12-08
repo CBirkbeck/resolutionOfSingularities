@@ -49,7 +49,7 @@ theorem exists_norm_sum_sub_one_lt_one_of_forall_eval_ne {A : Subfield P} (hA : 
         ((δ ⟨(σ i).value, (σ i).value_mem_ambientRing⟩ : P) - (σ i).value) = ∑ i, x i * (w i).value := by
       refine Finset.sum_congr rfl fun i _ => ?_
       simp only [w]
-      rw [BaseCombination.mul_value, BaseCombination.sub_value, BaseCombination.map_value, applyOrZero, dif_pos (σ i).value_mem_ambientRing]; ring
+      rw [BaseCombination.mul_value, BaseCombination.sub_value, BaseCombination.map_value, applyOrZero, dite_eq_left (σ i).value_mem_ambientRing]; ring
     rw [hsum]
     have hle : ‖∑ i, x i * (w i).value‖ ≤ 1 :=
       IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one fun i _ => by

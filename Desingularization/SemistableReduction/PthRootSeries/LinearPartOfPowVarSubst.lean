@@ -41,16 +41,16 @@ lemma linearPartMatrix_substPowVar (hp : 2 ≤ p) (i : Fin n) (j m : Fin n) :
   simp only [linearPartMatrix, of_apply, substPowVar]
   by_cases hj : j = i
   · subst hj
-    rw [if_pos rfl, if_pos rfl, X_pow_eq, coeff_monomial, if_neg]
+    rw [ite_eq_left rfl, ite_eq_left rfl, X_pow_eq, coeff_monomial, ite_eq_right]
     intro h
     have := congrArg (fun J => J j) h
     simp only [Finsupp.single_eq_same, Finsupp.single_apply] at this
     split_ifs at this <;> omega
-  · rw [if_neg hj, if_neg hj, coeff_X]
+  · rw [ite_eq_right hj, ite_eq_right hj, coeff_X]
     by_cases hm : m = j
     · subst hm
       simp
-    · rw [if_neg hm, if_neg]
+    · rw [ite_eq_right hm, ite_eq_right]
       intro h
       exact hm (Finsupp.single_left_injective one_ne_zero h)
 
@@ -72,8 +72,8 @@ lemma eq_zero_of_linearPartMatrix_mulVec_eq_zero (hp : 2 ≤ p) (i : Fin n) {c0 
     rw [← this, hu, mulVec_zero]
   intro l hl
   have := congrFun h2 l
-  simp only [mulVec, dotProduct, linearPartMatrix_substPowVar hp, if_neg hl, Pi.zero_apply] at this
-  rw [Finset.sum_eq_single l (fun b _ hb => by rw [if_neg hb, zero_mul]) (by simp)] at this
+  simp only [mulVec, dotProduct, linearPartMatrix_substPowVar hp, ite_eq_right hl, Pi.zero_apply] at this
+  rw [Finset.sum_eq_single l (fun b _ hb => by rw [ite_eq_right hb, zero_mul]) (by simp)] at this
   simpa using this
 
 end

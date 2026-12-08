@@ -226,7 +226,7 @@ def FirstVarsExponentZero {a : ℕ} (j : ℕ) (m : Fin a →₀ ℕ) : Prop := �
 
 lemma reindexCoeff_firstVarsExponentZero_zero {a : ℕ} (g : MvPowerSeries (Fin a) Ω) : reindexCoeff (FirstVarsExponentZero 0) id g = g := by
   ext m
-  rw [coeff_reindexCoeff, if_pos (show FirstVarsExponentZero 0 m from fun i hi => absurd hi (Nat.not_lt_zero _))]
+  rw [coeff_reindexCoeff, ite_eq_left (show FirstVarsExponentZero 0 m from fun i hi => absurd hi (Nat.not_lt_zero _))]
   rfl
 
 lemma reindexCoeff_firstVarsExponentZero_all_eq_C {a : ℕ} (g : MvPowerSeries (Fin a) Ω) : reindexCoeff (FirstVarsExponentZero a) id g = C (constantCoeff g) := by
@@ -235,9 +235,9 @@ lemma reindexCoeff_firstVarsExponentZero_all_eq_C {a : ℕ} (g : MvPowerSeries (
   rw [coeff_reindexCoeff, coeff_C]
   by_cases hm : m = 0
   · subst hm
-    rw [if_pos (show FirstVarsExponentZero a (0 : Fin a →₀ ℕ) from fun i _ => rfl), if_pos rfl, id, coeff_zero_eq_constantCoeff_apply]
+    rw [ite_eq_left (show FirstVarsExponentZero a (0 : Fin a →₀ ℕ) from fun i _ => rfl), ite_eq_left rfl, id, coeff_zero_eq_constantCoeff_apply]
   · have hP : ¬ FirstVarsExponentZero a m := fun hP => hm (Finsupp.ext fun i => hP i i.2)
-    rw [if_neg hP, if_neg hm]
+    rw [ite_eq_right hP, ite_eq_right hm]
 
 lemma reindexCoeff_firstVarsExponentZero_eq_add_X_mul {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (j : ℕ) (hj : j < a) :
     reindexCoeff (FirstVarsExponentZero j) id g = reindexCoeff (FirstVarsExponentZero (j + 1)) id g + X ⟨j, hj⟩ *
@@ -245,7 +245,7 @@ lemma reindexCoeff_firstVarsExponentZero_eq_add_X_mul {a : ℕ} (g : MvPowerSeri
   classical
   ext m
   rw [map_add, X_def, coeff_monomial_mul]
-  simp only [coeff_reindexCoeff, id, one_mul, if_true]
+  simp only [coeff_reindexCoeff, id, one_mul, ite_true]
   by_cases hm : m ⟨j, hj⟩ = 0
   · have hle : ¬ Finsupp.single (⟨j, hj⟩ : Fin a) 1 ≤ m := by
       rw [Finsupp.single_le_iff, hm]; omega
@@ -257,14 +257,14 @@ lemma reindexCoeff_firstVarsExponentZero_eq_add_X_mul {a : ℕ} (g : MvPowerSeri
         · exact hP i hi
         · have : i = ⟨j, hj⟩ := Fin.ext hi
           rw [this]; exact hm
-    rw [if_neg hle, add_zero]
+    rw [ite_eq_right hle, add_zero]
     by_cases hPj : FirstVarsExponentZero j m
-    · rw [if_pos hPj, if_pos (hP.2 hPj)]
-    · rw [if_neg hPj, if_neg (fun h => hPj (hP.1 h))]
+    · rw [ite_eq_left hPj, ite_eq_left (hP.2 hPj)]
+    · rw [ite_eq_right hPj, ite_eq_right (fun h => hPj (hP.1 h))]
   · have hle : Finsupp.single (⟨j, hj⟩ : Fin a) 1 ≤ m := by
       rw [Finsupp.single_le_iff]; omega
     have hP : ¬ FirstVarsExponentZero (j + 1) m := fun hP => hm (hP ⟨j, hj⟩ (by simp))
-    rw [if_pos hle, if_neg hP, zero_add, tsub_add_cancel_of_le hle]
+    rw [ite_eq_left hle, ite_eq_right hP, zero_add, tsub_add_cancel_of_le hle]
 
 lemma exists_point_mem_iff_eval_eq_zero_of_isMaximal [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS : SubstSeriesIsSubring F₁) (hB : SubstSeriesBaseProperties F₁)
     (hFO : PrimeHasDimensionExists hS) {a : ℕ} (m : Ideal (substSeries F₁ hS a)) (hm : m.IsMaximal) :
@@ -302,7 +302,7 @@ lemma exists_point_mem_iff_eval_eq_zero_of_isMaximal [IsAlgClosed Ω] (hF : IsCo
   have hz : ∀ k, ‖z k‖ < 1 := by
     intro k
     by_contra hk
-    push_neg at hk
+    push Not at hk
     have hz0 : z k ≠ 0 := by intro h0; rw [h0, norm_zero] at hk; linarith
     refine key (Xs k) ((hC a).2.2 k) (z k)⁻¹ ?_ ?_ (inv_mul_cancel₀ hz0)
     · rw [norm_inv]; exact inv_le_one_of_one_le₀ hk
@@ -311,7 +311,7 @@ lemma exists_point_mem_iff_eval_eq_zero_of_isMaximal [IsAlgClosed Ω] (hF : IsCo
   have hψb : ∀ h : substSeries F₁ hS a, MemIntegralSubstSeries F₁ (h : MvPowerSeries (Fin a) Ω) → ‖ψ h‖ ≤ 1 := by
     intro h hh
     by_contra hc
-    push_neg at hc
+    push Not at hc
     have hc0 : ψ h ≠ 0 := by intro h0; rw [h0, norm_zero] at hc; linarith
     refine key h hh (ψ h)⁻¹ ?_ ?_ (inv_mul_cancel₀ hc0)
     · rw [norm_inv]; exact inv_le_one_of_one_le₀ hc.le
@@ -471,7 +471,7 @@ theorem integralOfBoundedByOneOfBase_of_isCoefficientField {Ω : Type u} [Nontri
     have hH : H ≠ 0 := fun h => hreg.1 (by rw [h]; simp)
     have hc1 : 1 ≤ ‖c‖ := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       obtain ⟨z, hz, hz1⟩ := hSup (n + 1) _ H hg hred hH (1 - ‖c‖) (by linarith)
       have hAz : (fun i => ∑ j, ((A i j : F₁) : Ω) * z j) ∈ OpenUnitPolydisc (n + 1) := by
         intro i
@@ -587,7 +587,7 @@ lemma coeff_castSuccRename {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (m : Fin (a 
   · have hm : m = Finsupp.embDomain Fin.castSuccEmb (restrictCastSucc m) := by
       ext i
       refine Fin.lastCases ?_ (fun i => ?_) i
-      · rw [h, Finsupp.embDomain_notin_range]
+      · rw [h, Finsupp.embDomain_of_notMem_range]
         rintro ⟨j, hj⟩
         exact (Fin.castSucc_lt_last j).ne (by simpa using hj)
       · rw [show (Fin.castSucc i) = Fin.castSuccEmb i from rfl, Finsupp.embDomain_apply_self, restrictCastSucc_apply]
@@ -597,7 +597,7 @@ lemma coeff_castSuccRename {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (m : Fin (a 
   · apply coeff_rename_eq_zero
     rintro ⟨x, hx⟩
     apply h
-    rw [← hx, Finsupp.mapDomain_notin_range]
+    rw [← hx, Finsupp.mapDomain_of_notMem_range]
     rintro ⟨j, hj⟩
     exact (Fin.castSucc_lt_last j).ne (by simpa using hj)
 
@@ -614,7 +614,7 @@ noncomputable def coeffLastPow {a : ℕ} (j : ℕ) (u : MvPowerSeries (Fin (a + 
 
 lemma coeff_coeffLastPow {a : ℕ} (j : ℕ) (u : MvPowerSeries (Fin (a + 1)) Ω) (m : Fin a →₀ ℕ) :
     coeff m (coeffLastPow j u) = coeff (finsuppSnoc m j) u := by
-  rw [coeffLastPow, coeff_reindexCoeffs, if_pos trivial]
+  rw [coeffLastPow, coeff_reindexCoeffs, ite_eq_left trivial]
 
 lemma memSubstSeries_coeffLastPow {a : ℕ} (j : ℕ) {u : MvPowerSeries (Fin (a + 1)) Ω} (hu : MemSubstSeries F₁ u) : MemSubstSeries F₁ (coeffLastPow j u) :=
   memSubstSeries_reindexCoeffs _ _ hu
@@ -624,12 +624,12 @@ lemma coeff_castSuccRename_mul_X_last_pow {a : ℕ} (g : MvPowerSeries (Fin a) �
   classical
   rw [X_pow_eq, coeff_mul_monomial, mul_one]
   by_cases hj : j ≤ m (Fin.last a)
-  · rw [if_pos (Finsupp.single_le_iff.mpr hj), coeff_castSuccRename, restrictCastSucc_sub_single_last]
+  · rw [ite_eq_left (Finsupp.single_le_iff.mpr hj), coeff_castSuccRename, restrictCastSucc_sub_single_last]
     rw [Finsupp.tsub_apply, Finsupp.single_eq_same]
     by_cases h : m (Fin.last a) = j
-    · rw [if_pos (by omega), if_pos h]
-    · rw [if_neg (by omega), if_neg h]
-  · rw [if_neg (fun h => hj (Finsupp.single_le_iff.mp h)), if_neg (by omega)]
+    · rw [ite_eq_left (by omega), ite_eq_left h]
+    · rw [ite_eq_right (by omega), ite_eq_right h]
+  · rw [ite_eq_right (fun h => hj (Finsupp.single_le_iff.mp h)), ite_eq_right (by omega)]
 
 lemma eq_sum_castSuccRename_coeffLastPow_mul_X_pow {a D : ℕ} (R : MvPowerSeries (Fin (a + 1)) Ω) (hR : DegreeLtInLastVar R D) :
     R = ∑ j : Fin D, castSuccRename a (coeffLastPow j R) * X (Fin.last a) ^ (j : ℕ) := by
@@ -639,16 +639,16 @@ lemma eq_sum_castSuccRename_coeffLastPow_mul_X_pow {a D : ℕ} (R : MvPowerSerie
   simp_rw [coeff_castSuccRename_mul_X_last_pow, coeff_coeffLastPow]
   by_cases hm : m (Fin.last a) < D
   · rw [Finset.sum_eq_single ⟨m (Fin.last a), hm⟩]
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       exact (congrArg (fun x => coeff x R) (finsuppSnoc_restrictCastSucc m)).symm
     · intro j _ hj
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; apply hj; ext; exact h.symm
     · simp
   · rw [hR m (by omega)]
     symm
     refine Finset.sum_eq_zero (fun j _ => ?_)
-    rw [if_neg]
+    rw [ite_eq_right]
     have := j.2; omega
 
 lemma eval_castSuccRename_snoc_zero {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (t : Ω) :
@@ -657,7 +657,7 @@ lemma eval_castSuccRename_snoc_zero {a : ℕ} (g : MvPowerSeries (Fin a) Ω) (t 
   unfold eval
   rw [tsum_eq_single 0]
   · have h0 : restrictCastSucc (0 : Fin (a + 1) →₀ ℕ) = 0 := by ext i; simp
-    rw [coeff_castSuccRename, if_pos (by simp), h0]
+    rw [coeff_castSuccRename, ite_eq_left (by simp), h0]
     simp [coeff_zero_eq_constantCoeff_apply]
   · intro m hm
     rw [coeff_castSuccRename]
@@ -902,7 +902,7 @@ lemma coeff_single_last_X_last_pow {a : ℕ} (D j : ℕ) :
   rw [X_pow_eq, coeff_monomial]
   by_cases h : j = D
   · subst h; simp
-  · rw [if_neg, if_neg h]
+  · rw [ite_eq_right, ite_eq_right h]
     intro h'
     exact h (by simpa using congrArg (fun m => m (Fin.last a)) h')
 
@@ -940,13 +940,13 @@ lemma exists_X_last_pow_eq_mul_add_of_isRegularInLastVar (hF : IsCoefficientFiel
   have hr_small : ∀ j < D, ‖coeff (Finsupp.single (Fin.last a) j) r‖ < 1 := by
     intro j hj
     have := congrArg (coeff (Finsupp.single (Fin.last a) j)) heq
-    rw [coeff_single_last_X_last_pow, if_neg hj.ne, map_add] at this
+    rw [coeff_single_last_X_last_pow, ite_eq_right hj.ne, map_add] at this
     rw [show coeff (Finsupp.single (Fin.last a) j) r = -coeff (Finsupp.single (Fin.last a) j) (q * g) by
       linear_combination -this, norm_neg]
     exact hqg j hj
   have hD1 : coeff (Finsupp.single (Fin.last a) D) (q * g) = 1 := by
     have := congrArg (coeff (Finsupp.single (Fin.last a) D)) heq
-    rw [coeff_single_last_X_last_pow, if_pos rfl, map_add,
+    rw [coeff_single_last_X_last_pow, ite_eq_left rfl, map_add,
       hdeg _ (by simp)] at this
     rw [this, add_zero]
   have hmem : ((0 : Fin (a + 1) →₀ ℕ), Finsupp.single (Fin.last a) D) ∈
@@ -1058,9 +1058,9 @@ lemma prime_of_irreducible [IsAlgClosed Ω] (hF : IsCoefficientField F₁) (hS :
   have hreg' : IsRegularInLastVar H' D := by
     refine ⟨fun h0 => ?_, fun j hj => ?_⟩
     · have := (hH' _).mp h0
-      rw [hPv, map_sub, coeff_single_last_X_last_pow, if_pos rfl, hdeg _ (by simp), sub_zero, norm_one] at this
+      rw [hPv, map_sub, coeff_single_last_X_last_pow, ite_eq_left rfl, hdeg _ (by simp), sub_zero, norm_one] at this
       exact lt_irrefl _ this
-    · rw [hH', hPv, map_sub, coeff_single_last_X_last_pow, if_neg hj.ne, zero_sub, norm_neg]
+    · rw [hH', hPv, map_sub, coeff_single_last_X_last_pow, ite_eq_right hj.ne, zero_sub, norm_neg]
       exact hrs j hj
   have hd : IsDistinguished hS hC a D Pt := ⟨hmon, hnat, hPo, H', hred', hreg'⟩
   let qS : substSeries F₁ hS (a + 1) := ⟨q, memSubstSeries_of_memIntegralSubstSeries hq⟩

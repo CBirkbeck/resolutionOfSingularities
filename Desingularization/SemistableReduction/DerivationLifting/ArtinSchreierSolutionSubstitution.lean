@@ -34,7 +34,7 @@ theorem exists_norm_coeff_eq_one_and_coeff_one_ne_zero {q e : PowerSeries P} {γ
       rw [he₁, ← zero_add 1, PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply]
     rw [← hR0, he1, PowerSeries.coeff_zero_eq_constantCoeff_apply, ← map_mul, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
       ← PowerSeries.coeff_succ_X_mul, zero_add, ← mul_assoc, ← he₁, this, map_sub, PowerSeries.coeff_X_pow,
-      PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg (Ne.symm hp1)]
+      PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right (Ne.symm hp1)]
     simp
   refine ⟨?_, fun h0 => ?_⟩
   · by_contra hne
@@ -42,7 +42,7 @@ theorem exists_norm_coeff_eq_one_and_coeff_one_ne_zero {q e : PowerSeries P} {γ
     have hlt : ∀ n, ‖PowerSeries.coeff n e‖ < 1 := fun n =>
       lt_of_le_of_ne ((coeffsNormLeOne_powerSeries_iff e).1 he n) (hne n)
     have hcp := congrArg (PowerSeries.coeff p) hu
-    rw [map_sub, PowerSeries.coeff_X_pow_self, PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg hp1, mul_zero, sub_zero,
+    rw [map_sub, PowerSeries.coeff_X_pow_self, PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right hp1, mul_zero, sub_zero,
       PowerSeries.coeff_mul] at hcp
     obtain ⟨x, -, hx⟩ := IsUltrametricDist.exists_norm_finsetSum_le_of_nonempty
       (⟨(0, p), by simp⟩ : (Finset.HasAntidiagonal.antidiagonal p : Finset (ℕ × ℕ)).Nonempty)

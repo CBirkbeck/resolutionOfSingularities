@@ -160,7 +160,7 @@ theorem exists_isUnitIn_weightedOrderSum_pos_of_not_le (hL : LocalToricStructure
   obtain ⟨⟨m, hm, hmu, hmc⟩, -⟩ := hL.gen K X π₀ V hGS hτ R hRV ρ₁ hρ₁V hRρ₁
   have hclaim : ∃ ξ₀ ∈ components V (pullback X π₀) η, ¬ ρ₁ ≤ ξ₀ := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     obtain ⟨⟨mη, hmη, -, hmηc⟩, -⟩ := hL.gen K X π₀ V hGS hτ R hRV η hηV hRη
     have hmηρ : mη ∈ boundaryMonoid (pullback X π₀) ρ₁ := boundaryMonoid_pullback_subset_of_le hI hGS hRV hρ₁V hRρ₁ hmη
     obtain ⟨η'', hη''V, hρη'', hη''S, -, hη''c⟩ := hL.face K X π₀ V hGS hτ ρ₁ hρ₁V mη hmηρ

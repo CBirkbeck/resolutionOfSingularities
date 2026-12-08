@@ -45,7 +45,7 @@ theorem exists_taylor_apply_map_eq_subst_mapCoeffs (hSA : CoeffSpanProperties k)
   have hcR : ∀ l, HasCoeffsIn (R' : Set K') (c l) := by
     rintro (j | j | j)
     · have hm := hL.mem (Sum.inl j)
-      simp only [logChartFlags, logChartCoords, Sum.elim_inl, if_true] at hm
+      simp only [logChartFlags, logChartCoords, Sum.elim_inl, ite_true] at hm
       obtain ⟨m, hm, m', hm', hem⟩ := hm
       obtain ⟨u, hu, hu1, hum⟩ := hL'.scales (i m) (apply_mem_mono_of_map_le i hd.1 hπ hπ' hm)
       obtain ⟨u', hu', hu'1, hum'⟩ := hL'.scales (i m') (apply_mem_mono_of_map_le i hd.1 hπ hπ' hm')

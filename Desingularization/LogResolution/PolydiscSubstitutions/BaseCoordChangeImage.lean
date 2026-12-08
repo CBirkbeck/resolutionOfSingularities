@@ -85,7 +85,7 @@ noncomputable def boundedEvalBaseToAll (g : Desingularization.NonarchimedeanAnal
 lemma boundedEval_eq_boundedEvalBaseToAll (f : Y.O) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Y.P₀) (h : (f : MvPowerSeries (Fin n) Y.P₀) = baseToAll hj g) :
     Y.ξ f = boundedEvalBaseToAll Y g := by
   have hb : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (baseToAll hj g) := h ▸ (Y.O_eq _).1 f.2
-  rw [boundedEvalBaseToAll, dif_pos hb]
+  rw [boundedEvalBaseToAll, dite_eq_left hb]
   congr 1
   exact Subtype.ext h
 

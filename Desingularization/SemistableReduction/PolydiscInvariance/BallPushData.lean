@@ -15,7 +15,7 @@ lemma gaussNorm_one {w : Desingularization.LogRegularModels.SeminormPoint k K} {
   refine le_antisymm (ciSup_le fun d => ?_) ?_
   · rw [hc]; split_ifs <;> norm_num
   · have := le_ciSup (f := gaussNormTerm w ρ 1) ⟨1, by rintro _ ⟨d, rfl⟩; rw [hc]; split_ifs <;> norm_num⟩ 0
-    rw [hc, if_pos rfl] at this; exact this
+    rw [hc, ite_eq_left rfl] at this; exact this
 
 structure BallPushData (η : Desingularization.LogRegularModels.SeminormPoint k K) (τ : SeriesAlgHom k K σ) {m e : ℕ} (q : Fin m → K) (v : Fin e → K) (B : SeriesAlgHom k K (Fin m ⊕ Fin e))
     (A S : Subalgebra k K) (h : K) (r : ℝ) : Prop where

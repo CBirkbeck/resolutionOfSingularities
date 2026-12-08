@@ -34,7 +34,7 @@ theorem isUnitIn_unitMonomial : ∀ q ∈ Q, IsUnitIn R (unitMonomial e q) := by
 
 theorem eq_zero_of_mem_monomialSpanOfSet_empty {E : Set (Fin r → ℤ)} (hE : ∀ a, a ∉ E) {x : K} (hx : x ∈ monomialSpanOfSet R e E) : x = 0 := by
   have h : {f | ∃ q ∈ E, f = unitMonomial e q} = (∅ : Set K) := by
-    ext f; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    ext f; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨q, hq, -⟩; exact hE q hq
   unfold monomialSpanOfSet spanIn at hx
   rw [h, Submodule.span_empty] at hx
@@ -52,7 +52,7 @@ theorem mem_monomialSpanOfSet_iff {E : Set (Fin r → ℤ)} (hE : E ⊆ Q) (x : 
       exact y.2
     by_cases h : ∃ a, a ∈ E
     · exact Or.inr h
-    · push_neg at h; exact Or.inl (eq_zero_of_mem_monomialSpanOfSet_empty R e h hx)
+    · push Not at h; exact Or.inl (eq_zero_of_mem_monomialSpanOfSet_empty R e h hx)
   · rintro ⟨hxR, h | ⟨a, ha⟩⟩
     · rw [h]; exact zero_mem (Submodule.span R _)
     · have hua := isUnitIn_unitMonomial R e hQR hα hu a (hE ha)
@@ -65,7 +65,7 @@ theorem mem_monomialSpanOfSet_iff {E : Set (Fin r → ℤ)} (hE : E ⊆ Q) (x : 
 include hQR hα hu in
 theorem eq_zero_of_mem_nonunitMonomialIdeal {x : K} (hx : x ∈ nonunitMonomialIdeal R e Q) : x = 0 := by
   have h : {f | ∃ q ∈ Q, f = unitMonomial e q ∧ f ∈ nonUnitsIn R} = (∅ : Set K) := by
-    ext f; simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    ext f; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨q, hq, rfl, hN⟩; exact hN.2 (isUnitIn_unitMonomial R e hQR hα hu q hq)
   unfold nonunitMonomialIdeal spanIn at hx
   rw [h, Submodule.span_empty] at hx
@@ -121,14 +121,14 @@ theorem exists_valuation_of_isUnitIn : ∀ lam : (Fin r → ℤ) →+ ℤ, (∀ 
       · simp [hf]
       by_cases hg : g = 0
       · simp [hg]
-      rw [if_neg (mul_ne_zero hf hg), if_neg hf, if_neg hg, add_zero]
+      rw [ite_eq_right (mul_ne_zero hf hg), ite_eq_right hf, ite_eq_right hg, add_zero]
     · by_cases hfg : f + g = 0
-      · rw [if_pos hfg]; exact le_top
-      rw [if_neg hfg]
+      · rw [ite_eq_left hfg]; exact le_top
+      rw [ite_eq_right hfg]
       by_cases hf : f = 0
       · have hg : g ≠ 0 := by rintro rfl; exact hfg (by rw [hf, add_zero])
-        rw [if_neg hg]; exact min_le_right _ _
-      · rw [if_neg hf]; exact min_le_left _ _
+        rw [ite_eq_right hg]; exact min_le_right _ _
+      · rw [ite_eq_right hf]; exact min_le_left _ _
   · intro f _
     dsimp only
     by_cases hf : f = 0
@@ -140,7 +140,7 @@ theorem exists_valuation_of_isUnitIn : ∀ lam : (Fin r → ℤ) →+ ℤ, (∀ 
     · subst hs; simp
     · have hq0 : h q ≠ 0 := fun h0 => (hEx.2.2 q hq).2 (by rw [h0]; exact zero_mem (Submodule.span R _))
       have hne : unitMonomial e q * h q ≠ 0 := mul_ne_zero (unitMonomial_ne_zero e q) hq0
-      rw [Finset.sum_singleton, Finset.inf_singleton, if_neg hne,
+      rw [Finset.sum_singleton, Finset.inf_singleton, ite_eq_right hne,
         hU q (hEx.1 hq) (isUnitIn_unitMonomial R e hQR hα hu q (hEx.1 hq))]
       rfl
 
@@ -189,7 +189,7 @@ theorem monomialSpanOfSet_inter_and_colon_of_isUnitIn : ∀ E E', IsMonoidIdeal 
   · intro q hq
     ext f
     have hB : {b | b ∈ Q ∧ q + b ∈ E} ⊆ (Q : Set (Fin r → ℤ)) := fun b hb => hb.1
-    rw [Set.mem_setOf_eq, mem_monomialSpanOfSet_iff R e hQR hα hu hE.1, mem_monomialSpanOfSet_iff R e hQR hα hu hB]
+    rw [Set.mem_ofPred_eq, mem_monomialSpanOfSet_iff R e hQR hα hu hE.1, mem_monomialSpanOfSet_iff R e hQR hα hu hB]
     constructor
     · rintro ⟨hfR, -, h | ⟨a, ha⟩⟩
       · exact ⟨hfR, Or.inl ((mul_eq_zero.1 h).resolve_left (unitMonomial_ne_zero e q))⟩

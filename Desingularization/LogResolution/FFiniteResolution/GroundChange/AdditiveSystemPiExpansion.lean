@@ -238,7 +238,7 @@ lemma eval_eq_sum_piCoeff (a : S.MonomialAlgebra) (T : Finset ℝ) (hT : ∀ s �
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun s hs => ?_
   rw [Finset.sum_ite_eq T s.2]
-  rw [if_pos (hT s hs), monomial, mul_assoc]
+  rw [ite_eq_left (hT s hs), monomial, mul_assoc]
 
 lemma exists_piCoeff_eq_sum_zpowMonomial (a : S.MonomialAlgebra) (γ : ℝ) :
     ∃ B : Finset (ι → ℤ), (∀ β ∈ B, ((β, γ) : Exponent ι) ∈ a.coeff.support) ∧
@@ -425,13 +425,13 @@ lemma exists_norm_piSum_sub_eval_add_lt (hlead : S.HasLeadingMonomial) (GG : Fin
     refine norm_sum_lt _ _ hpos fun γ hγ => ?_
     rw [hcf, norm_mul, S.norm_piValue]
     by_cases hγT : γ ∈ T
-    · rw [if_pos hγT]
+    · rw [ite_eq_left hγT]
       have h1 := hfβ γ (heT γ hγT)
       have h3 : m γ - (S.piCoeff y γ + (f γ : M') * zpowMonomial S.x (β γ)) = e γ - (f γ : M') * zpowMonomial S.x (β γ) := by
         simp only [he]; ring
       rw [h3, ← (Finset.mem_filter.mp hγT).2]
       exact mul_lt_mul_of_pos_right h1 (Real.exp_pos _)
-    · rw [if_neg hγT, add_zero]
+    · rw [ite_eq_right hγT, add_zero]
       have hne : ‖e γ‖ * Real.exp γ ≠ R := fun h => hγT (Finset.mem_filter.mpr ⟨hγ, h⟩)
       exact lt_of_le_of_ne (hge γ hγ) hne
 
@@ -698,7 +698,7 @@ theorem false_of_one_lt_norm_piSum_sub_eval (hlead : S.HasLeadingMonomial) {N c 
         Finset.mem_biUnion.mpr ⟨l, Finset.mem_univ _, Finset.mem_biUnion.mpr ⟨i,
           Finset.mem_range.mpr (by have := hdD l; omega), Finset.mem_image.mpr ⟨u, hu, rfl⟩⟩⟩⟩
       refine ⟨k', hk', (⟨u.1, huU⟩, l, ⟨i, by have := hdD l; omega⟩, ⟨ω, hωΩ⟩), ?_⟩
-      simp only [aa, bb, qq, if_pos hi]
+      simp only [aa, bb, qq, ite_eq_left hi]
       funext r
       have h1 : (sk k).1 r = u.1 r + (p ^ i : ℕ) * t.1 r := by
         rw [he]; simp [nsmul_eq_mul]
@@ -1008,9 +1008,9 @@ lemma exists_subringAdjoinPi_div_approx_of_dense (hlead : S.HasLeadingMonomial)
     refine norm_sum_lt _ _ hR0 fun γ hγ => ?_
     rw [norm_mul, S.norm_piValue]
     by_cases hγa : γ ∈ Ta
-    · rw [if_pos hγa, ← (Finset.mem_filter.mp hγa).2]
+    · rw [ite_eq_left hγa, ← (Finset.mem_filter.mp hγa).2]
       exact mul_lt_mul_of_pos_right (hfβ γ (hcT γ hγa)) (Real.exp_pos _)
-    · rw [if_neg hγa, sub_zero]
+    · rw [ite_eq_right hγa, sub_zero]
       exact lt_of_le_of_ne (hge γ hγ) fun h => hγa (Finset.mem_filter.mpr ⟨hγ, h⟩)
   have hv₀n : ‖S.eval h₀‖ = R := norm_eq_of_norm_sub_lt hdiff
   have hv₀0 : S.eval h₀ ≠ 0 := by intro h; rw [h, norm_zero] at hv₀n; exact hR0.ne hv₀n
@@ -1185,11 +1185,11 @@ theorem distLtOneOfAdditiveSystem_of_hasLeadingMonomial (hlead : S.HasLeadingMon
   have ha1 : ∀ l i b, ∀ s ∈ (a l i b).coeff.support, S.weight s = 1 := by
     intro l i b s hs
     by_cases hi : i ≤ D
-    · simp only [a, dif_pos hi] at hs; exact ha'1 _ _ _ s hs
-    · simp [a, dif_neg hi] at hs
+    · simp only [a, dite_eq_left hi] at hs; exact ha'1 _ _ _ s hs
+    · simp [a, dite_eq_right hi] at hs
   have haq : ∀ l i b, i ≤ D → ‖S.eval (h b) * α l i b - S.eval (a l i b)‖ ≤ q := by
     intro l i b hi
-    simp only [a, dif_pos hi]
+    simp only [a, dite_eq_left hi]
     exact (hq0 l ⟨i, Nat.lt_succ_of_le hi⟩ b).trans (le_max_left _ _)
   have hale : ∀ l i b, ‖S.eval (a l i b)‖ ≤ 1 := fun l i b =>
     S.norm_eval_le _ zero_le_one fun s hs => (ha1 l i b s hs).le
@@ -1396,7 +1396,7 @@ lemma extendByZero_injective : Function.Injective (extendByZero x'') := by
   intro b b' h
   funext i
   have := congrFun h i.1
-  simpa [extendByZero, dif_pos i.2] using this
+  simpa [extendByZero, dite_eq_left i.2] using this
 
 lemma intMonomial_extendByZero (b : {l : Fin r // x'' l ≠ 0} → ℤ) :
     Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.intMonomial x'' (extendByZero x'' b) = zpowMonomial (fun i : {l : Fin r // x'' l ≠ 0} => x'' i.1) b := by
@@ -1404,9 +1404,9 @@ lemma intMonomial_extendByZero (b : {l : Fin r // x'' l ≠ 0} → ℤ) :
   unfold Desingularization.LogResolution.FFiniteRings.GroundFieldChange.AnchorMovingBasis.intMonomial zpowMonomial
   rw [← Fintype.prod_subtype_mul_prod_subtype (fun l => x'' l ≠ 0)]
   have h2 : ∏ l : {l : Fin r // ¬ x'' l ≠ 0}, x'' l.1 ^ extendByZero x'' b l.1 = 1 :=
-    Finset.prod_eq_one fun l _ => by simp [extendByZero, dif_neg l.2]
+    Finset.prod_eq_one fun l _ => by simp [extendByZero, dite_eq_right l.2]
   rw [h2, mul_one]
-  exact Finset.prod_congr rfl fun l _ => by simp [extendByZero, dif_pos l.2]
+  exact Finset.prod_congr rfl fun l _ => by simp [extendByZero, dite_eq_left l.2]
 
 end Desingularization.LogResolution.FFiniteRings.GroundFieldChange.IntegerPowerMonomial
 

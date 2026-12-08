@@ -81,7 +81,7 @@ theorem exists_X_eq_sum_smul_prod_pow_of_near {p N : ℕ} (hp : 1 ≤ p) (Y : Fi
       rw [← Desingularization.NonarchimedeanAnalysis.LinearPartSeminorm.monomial_one_eq_prod_X_pow, coeff_monomial, Matrix.one_apply]
       by_cases h : K = J
       · subst h; simp
-      · rw [if_neg h, if_neg (fun h' => h (Subtype.ext h'))]
+      · rw [ite_eq_right h, ite_eq_right (fun h' => h (Subtype.ext h'))]
     rw [h1]
     show ‖coeff K.1 (∏ i, Y i ^ J.1 i) - coeff K.1 (∏ i, (X i : MvPowerSeries (Fin n) P) ^ J.1 i)‖ ≤ δ
     rw [← map_sub]

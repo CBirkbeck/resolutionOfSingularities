@@ -26,7 +26,7 @@ theorem ne_zero_of_isDistinguished (V : PerfectCompleteValuation p O) {ξ : Witt
     zero_mul, add_zero, WittVector.teichmuller_coeff_zero, WittVector.zero_coeff] at h1
   subst h1
   rw [WittVector.teichmuller_zero, zero_add] at h0
-  exact WittVector.p_nonzero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
+  exact WittVector.p_ne_zero p O ((IsUnit.mul_left_eq_zero hw).1 h0)
 
 theorem map_distinguishedPowerSeries {n : ℕ} (ψ : MvPowerSeries (Fin n) (WittVector p O) →ₐ[WittVector p O] WittVector p O)
     (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) :
@@ -75,7 +75,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
     · subst hm
       rw [coeff_zero_eq_constantCoeff_apply, hg]
       refine (Finset.sum_eq_zero fun i _ => ?_).symm
-      rw [if_neg]
+      rw [ite_eq_right]
       rw [Finsupp.single_le_iff]; simp
     · have hne : m.support.Nonempty := Finsupp.support_nonempty_iff.2 hm
       have hi0 : m (m.support.min' hne) ≠ 0 :=
@@ -86,7 +86,7 @@ theorem exists_eq_sum_X_mul_of_constantCoeff_eq_zero {R : Type*} [CommRing R] {n
       rw [Finset.sum_eq_single (m.support.min' hne)]
       · have hle : Finsupp.single (m.support.min' hne) 1 ≤ m := by
           rw [Finsupp.single_le_iff]; omega
-        rw [if_pos hle, if_pos, tsub_add_cancel_of_le hle]
+        rw [ite_eq_left hle, ite_eq_left, tsub_add_cancel_of_le hle]
         intro j hj
         simp [(ne_of_lt hj).symm, hlt j hj]
       · intro i _ hi

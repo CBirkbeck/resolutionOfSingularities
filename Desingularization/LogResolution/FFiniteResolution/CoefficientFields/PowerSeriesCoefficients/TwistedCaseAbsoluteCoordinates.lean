@@ -42,7 +42,7 @@ theorem exists_mem_valuation_eq_valuation_sub {κ : Subfield Ω} (L : Intermedia
     (hn : ¬ ∃ c ∈ L, w (U - c) = infDist w U L ∧ ∀ g ∈ L, w (U - c) ≠ w g) {c : Ω} (hc : c ∈ L) :
     ∃ g ∈ L, w g = w (U - c) := by
   by_contra hg
-  push_neg at hg
+  push Not at hg
   have hne : w (U - c) ≠ infDist w U L := fun h => hn ⟨c, hc, h, fun g hgL => (hg g hgL).symm⟩
   have hlt : (⨅ c' : (L : Set Ω), w (U - c')) < w (U - c) := lt_of_le_of_ne (infDist_le_of_mem w _ hc) (Ne.symm hne)
   haveI : Nonempty (L : Set Ω) := ⟨⟨0, L.zero_mem⟩⟩
@@ -84,7 +84,7 @@ theorem exists_mem_sub_lt_valuation_and_pow_mul_lt_of_infDist {κ : Subfield Ω}
   by_cases hcu : w (U - c) < w c
   · exact ⟨c, hc, fun _ => hcu, hlt⟩
   · refine ⟨0, L.zero_mem, fun h0 => absurd rfl h0, lt_of_le_of_lt ?_ hlt⟩
-    push_neg at hcu
+    push Not at hcu
     have hU : w U ≤ w (U - c) := by
       have e : U = (U - c) + c := by ring
       calc w U = w ((U - c) + c) := by rw [← e]
@@ -289,8 +289,8 @@ theorem existsHasseCoordinateDistLeDeriv_of_distToPthPowersLeSupDerivation (hK1 
     rw [hDg i (tl j) (absoluteCoords_mem_ambientSubring w S j)]
     obtain ⟨-, -, -, -, hkill, h1, -⟩ := hDD i
     by_cases hij : i = j
-    · subst hij; rw [if_pos rfl, h1]; split_ifs <;> rfl
-    · rw [if_neg hij]
+    · subst hij; rw [ite_eq_left rfl, h1]; split_ifs <;> rfl
+    · rw [ite_eq_right hij]
       exact hkill 1 le_rfl _ (absoluteCoords_ne_of_ne w S hB (Ne.symm hij)) (absoluteCoords_eq_boundary_or_param_or_residueCoord w S j)
   have hlog : ∀ i, isLog i = true → Desingularization.restrict w l (tl i) < 1 ∧ tl i ≠ 0 := by
     intro i hi

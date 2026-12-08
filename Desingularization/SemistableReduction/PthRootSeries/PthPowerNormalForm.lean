@@ -54,15 +54,15 @@ theorem exists_subst_eq_smul_X_add_pow {k : Type u} [Field k] [Algebra k P] [Cha
     ext K
     by_cases hall : ∀ l, p ∣ K l
     · obtain ⟨J, rfl⟩ := exists_smul_eq_of_dvd hp0 K hall
-      rw [coeff_smul_index_pow, hG0c, nthRoot_pow, hQc, if_pos (hall i)]
+      rw [coeff_smul_index_pow, hG0c, nthRoot_pow, hQc, ite_eq_left (hall i)]
     · push Not at hall
       obtain ⟨l, hl⟩ := hall
       rw [coeff_pow_eq_zero_of_not_dvd p G0 hl, hQc]
       by_cases hKi : p ∣ K i
-      · rw [if_pos hKi]
+      · rw [ite_eq_left hKi]
         have hli : l ≠ i := by rintro rfl; exact hl hKi
         exact (coeff_subst_eq_zero_of_not_dvd_of_pow_eq hg K l hli hl).symm
-      · rw [if_neg hKi]
+      · rw [ite_eq_right hKi]
   have hG0b : ∀ J, ‖coeff J G0‖ ≤ max 1 S := fun J => norm_nthRoot_le_max hp0 _ (hS _)
   set R := F0 - Q with hR
   have hRc : ∀ J, coeff J R = if p ∣ J i then 0 else coeff J F0 := by
@@ -77,26 +77,26 @@ theorem exists_subst_eq_smul_X_add_pow {k : Type u} [Field k] [Algebra k P] [Cha
       calc ‖κ‖⁻¹ * ‖coeff J F0‖ ≤ ‖κ‖⁻¹ * ‖κ‖ := mul_le_mul_of_nonneg_left (hE J hJ) (by positivity)
         _ = 1 := inv_mul_cancel₀ (norm_ne_zero_iff.2 hκ0)
   have hφ0 : constantCoeff φ = 0 := by
-    rw [← coeff_zero_eq_constantCoeff_apply, hφc, hRc, if_pos (by simp), mul_zero]
+    rw [← coeff_zero_eq_constantCoeff_apply, hφc, hRc, ite_eq_left (by simp), mul_zero]
   have hφlin : ∀ l, coeff (Finsupp.single l 1) φ = if l = i then 1 else 0 := by
     intro l; rw [hφc, hRc]
     by_cases hl : l = i
-    · subst hl; rw [if_neg (by simpa using hnot1), if_pos rfl, ← hκdef, inv_mul_cancel₀ hκ0]
-    · rw [if_pos (by simp [Finsupp.single_apply, hl]), if_neg hl, mul_zero]
+    · subst hl; rw [ite_eq_right (by simpa using hnot1), ite_eq_left rfl, ← hκdef, inv_mul_cancel₀ hκ0]
+    · rw [ite_eq_left (by simp [Finsupp.single_apply, hl]), ite_eq_right hl, mul_zero]
   let χ0 : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := fun l => if l = i then φ else X l
   have hχ0 : ∀ l, CoeffsNormLeOne (χ0 l) ∧ constantCoeff (χ0 l) = 0 := by
     intro l; by_cases hl : l = i
-    · simp only [χ0, if_pos hl]; exact ⟨hφint, hφ0⟩
-    · simp only [χ0, if_neg hl]; exact ⟨coeffsNormLeOne_X l, constantCoeff_X l⟩
+    · simp only [χ0, ite_eq_left hl]; exact ⟨hφint, hφ0⟩
+    · simp only [χ0, ite_eq_right hl]; exact ⟨coeffsNormLeOne_X l, constantCoeff_X l⟩
   have hlinχ0 : linearPartMatrix χ0 = 1 := by
     ext l m
     simp only [linearPartMatrix, Matrix.of_apply, Matrix.one_apply, χ0]
     by_cases hl : l = i
-    · subst hl; rw [if_pos rfl, hφlin]; simp only [eq_comm]
-    · rw [if_neg hl, coeff_X]
+    · subst hl; rw [ite_eq_left rfl, hφlin]; simp only [eq_comm]
+    · rw [ite_eq_right hl, coeff_X]
       by_cases hm : l = m
       · subst hm; simp
-      · rw [if_neg hm, if_neg]; intro h; exact hm (Finsupp.single_left_injective one_ne_zero h).symm
+      · rw [ite_eq_right hm, ite_eq_right]; intro h; exact hm (Finsupp.single_left_injective one_ne_zero h).symm
   obtain ⟨χ, hχ, hχχ0, -, hLL⟩ := exists_subst_inverse_coeffsNormLeOne χ0 hχ0 (by rw [hlinχ0, Matrix.det_one, norm_one])
   have hlinχ : linearPartMatrix χ = 1 := by rwa [hlinχ0, one_mul] at hLL
   have hχφ : subst χ φ = X i := by have := hχχ0 i; simpa [χ0] using this

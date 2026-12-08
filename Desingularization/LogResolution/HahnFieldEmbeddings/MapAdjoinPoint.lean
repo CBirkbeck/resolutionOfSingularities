@@ -250,7 +250,7 @@ theorem exists_isInUnitBall_centeredPoint_of_near [CompleteSpace Ω] [IsAlgClose
     · exact (ht h _ hκ).trans (le_max_left _ _)
     · refine le_max_of_le_right ?_
       have := Finset.le_sup (f := nf) hH
-      simp only [nf, dif_pos (hT h hh)] at this
+      simp only [nf, dite_eq_left (hT h hh)] at this
       exact_mod_cast this
   have hcl : ∀ f : S, ‖π' f - f‖ ≤ θ := fun f =>
     (hLH.2.1 S.val hSpt π' hπ'pt).2 θ (fun g => by rw [hR']; exact hθ g) f

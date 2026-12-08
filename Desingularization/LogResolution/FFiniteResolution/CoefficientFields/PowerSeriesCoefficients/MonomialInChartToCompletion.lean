@@ -32,7 +32,7 @@ theorem isMonomialInCompletion_pow {m : Ω} (hm : IsMonomialInCompletion w R x m
 include hw hx0 in
 theorem isMonomialInCompletion_zpow {m : Ω} (hm : IsMonomialInCompletion w R x m) (z : ℤ) : IsMonomialInCompletion w R x (m ^ z) := by
   cases z with
-  | ofNat k => rw [Int.ofNat_eq_coe, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
+  | ofNat k => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact isMonomialInCompletion_pow w R hw x hx0 hm k
   | negSucc k => rw [zpow_negSucc]; exact isMonomialInCompletion_inv w R x (isMonomialInCompletion_pow w R hw x hx0 hm _)
 
 include hw hx0 in
@@ -552,7 +552,7 @@ theorem boundary_ne_residueCoord {κ : Subfield Ω} {l : IntermediateField κ Ω
   have hres := C.resInd a ⟨I0, by simp [a]⟩
   have hsum : (∑ I, (∏ k, ((C.W k : C.S) : l) ^ (I k : ℕ)) * ((a I : C.S) : l) ^ p) = ((C.W j : C.S) : l) := by
     rw [Finset.sum_eq_single I0]
-    · simp only [a, if_pos rfl]
+    · simp only [a, ite_eq_left rfl]
       rw [Finset.prod_eq_single j]
       · simp [I0]
       · intro k _ hk; simp [I0, hk]
@@ -792,7 +792,7 @@ theorem map_mem_monomialFractionClosure_of_isHasseDerivationAlong {κ' : Subfiel
         · rw [hwl] at h; exact absurd h (by decide)
       have hwc0 : wc ≠ 0 := by rw [hi]; exact boundary_ne_zero C i
       rw [hU2 hwl, hsigwc, hD1, hwl]
-      simp only [if_true]
+      simp only [ite_true]
       field_simp
       ring
     · left; refine ⟨hwl, ?_⟩
@@ -876,12 +876,12 @@ theorem map_mem_monomialFractionClosure_of_isHasseDerivationAlong {κ' : Subfiel
     rcases Nat.lt_or_ge i 2 with hi | hi
     · interval_cases i
       · simp [e]
-      · simp only [e, hXdef, if_true, one_ne_zero, if_false]
+      · simp only [e, hXdef, ite_true, one_ne_zero, ite_false]
         rw [← hhdef]
         field_simp
     · obtain ⟨m, rfl⟩ : ∃ m, i = m + 2 := ⟨i - 2, by omega⟩
       have h1 : e (m + 2) = DD (m + 2) a' * hl ^ m := by simp [e]
-      rw [h1, if_neg (by omega), hXdef, div_pow, show hl ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
+      rw [h1, ite_eq_right (by omega), hXdef, div_pow, show hl ^ (m + 2) = hl ^ m * hl ^ 2 from pow_add _ m 2]
       field_simp
   set Γ := (T ^ q - a') / hl ^ 2 with hΓdef
   have hl2 : hl ^ 2 ≠ 0 := pow_ne_zero _ hh0

@@ -21,7 +21,7 @@ theorem pointLevel_subset_of_le (X : ChartTower p K a FF ℓA) {m l : ℕ} (h : 
 
 theorem nnnorm_normalizedParameter_eq (Y : PushedValuation X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ = Y.ru⁻¹ := by
   obtain ⟨hu, hs, -⟩ := nnnorm_gaussVariable_scaledParams_familyParams Y
-  simp [normalizedParameter, nnnorm_div, hu, hs i]
+  simp [normalizedParameter, nnNorm_div, hu, hs i]
 
 theorem nnnorm_normalizedParameter_le_radius (Y : PushedValuation X) (i : Fin X.e) : ‖normalizedParameter Y i‖₊ ≤ X.ρ := by
   rw [nnnorm_normalizedParameter_eq]
@@ -34,7 +34,7 @@ theorem nnnorm_normalizedParameter_le_radius (Y : PushedValuation X) (i : Fin X.
 theorem norm_secondScale_mul_normalizedParameter_le_one (Y : PushedValuation X) (i : Fin X.e) : ‖((X.ν₂ : K) : Ω) * normalizedParameter Y i‖ ≤ 1 := by
   have h1 := X.ν_le.1
   have h2 : ‖((X.ν₂ : K) : Ω) * normalizedParameter Y i‖₊ ≤ 1 := by
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     calc ‖((X.ν₂ : K) : Ω)‖₊ * ‖normalizedParameter Y i‖₊ ≤ ‖((X.ν₂ : K) : Ω)‖₊ * X.ρ :=
           mul_le_mul_of_nonneg_left (nnnorm_normalizedParameter_le_radius Y i) zero_le
       _ = X.ρ * ‖((X.ν₂ : K) : Ω)‖₊ := mul_comm _ _

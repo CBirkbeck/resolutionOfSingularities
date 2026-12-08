@@ -26,7 +26,7 @@ theorem setOf_sameBetaValues_finite [CharP k p] (hT : TowerProperties.{u} p) (hb
       {a | InOpenUnitPolydisc a ∧ ∀ m, Desingularization.NonarchimedeanAnalysis.evalTsum a (map (RingHom.id P) (w m)) = (z : Fin j → P) m} := by
     intro a ha
     obtain ⟨-, ha1, ha2⟩ := ha
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, exists_prop]
+    simp only [Set.mem_iUnion, Set.mem_ofPred_eq, exists_prop]
     refine ⟨mapPoint w a, ⟨inOpenUnitPolydisc_mapPoint (ArtinSchreierTowerFiber.isIntegralConstantCoeffLtOne_of_hasIntegralCoeffs hw) ha1, fun m => ?_⟩, ha1, fun m => by simp [mapPoint]⟩
     have h1 := ha2 m
     rw [(hst.fac m).2, ArtinSchreierTowerFiber.evalTsum_subst hw inOpenUnitPolydisc_zero (hst.fac m).1,

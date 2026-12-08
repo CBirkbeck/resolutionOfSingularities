@@ -11,12 +11,12 @@ variable {L : IntermediateField k Ω} {m : ℕ} {b : Fin m → Ω} {r : Fin m �
 theorem isNormNonincreasingOnDisc_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsNormNonincreasingOnDisc t ↔ ∀ f e, ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e ≤ ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsNormNonincreasingOnDisc PowerSeriesFlow.coeff
-  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_le_coe, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
 theorem isTightAt_iff {K : IntermediateField k Ω} (A : PowerSeriesFlow K) (t : ℝ≥0) :
     A.IsTightAt t ↔ ∃ (f : K) (e : ℕ), 0 < e ∧ (f : Ω) ≠ 0 ∧ ‖expansionCoeff A.τ e f‖ * (t : ℝ) ^ e = ‖(f : Ω)‖ := by
   unfold PowerSeriesFlow.IsTightAt PowerSeriesFlow.coeff
-  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnnorm]
+  simp only [← NNReal.coe_inj, NNReal.coe_mul, NNReal.coe_pow, coe_nnNorm]
 
 section
 variable (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r i) (hG : IsGaussPoint (normValuation Ω) L.val b r)
@@ -91,7 +91,7 @@ theorem extendedTranslation_isNormNonincreasingOnDisc_iff (t : ℝ≥0) : (exten
 theorem extendedTranslation_radius : (extendedTranslation A hr hG hr1).radius = A.radius := by
   unfold PowerSeriesFlow.radius
   have : {t | t ≤ 1 ∧ (extendedTranslation A hr hG hr1).IsNormNonincreasingOnDisc t} = {t | t ≤ 1 ∧ A.IsNormNonincreasingOnDisc t} := by
-    ext t; simp only [Set.mem_setOf_eq, extendedTranslation_isNormNonincreasingOnDisc_iff]
+    ext t; simp only [Set.mem_ofPred_eq, extendedTranslation_isNormNonincreasingOnDisc_iff]
   rw [this]; rfl
 
 theorem extendedTranslation_isTightAt_iff (t : ℝ≥0) (hfix : A.IsNormNonincreasingOnDisc t) : (extendedTranslation A hr hG hr1).IsTightAt t ↔ A.IsTightAt t := by

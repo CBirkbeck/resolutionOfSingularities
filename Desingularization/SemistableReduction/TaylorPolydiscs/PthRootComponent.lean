@@ -83,7 +83,7 @@ lemma eq_sum_monomial_mul_pthRootComponent_pow (f : MvPowerSeries (Fin j) P) :
     omega
   have hI : expVectorOfFin K0 + p • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char_eq_frobenius_expand, hIq, coeff_expand_smul, coeff_pthRootComponent, hI]
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char_eq_frobenius_expand, hIq, coeff_expand_smul, coeff_pthRootComponent, hI]
     simp
   · intro K _ hK
     rw [coeff_monomial_mul]

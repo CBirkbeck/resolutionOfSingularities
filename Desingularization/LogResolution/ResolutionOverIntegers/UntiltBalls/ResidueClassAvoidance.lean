@@ -77,7 +77,7 @@ theorem card_resClasses_le (V : PerfectCompleteValuation p O) : #(ResClasses V) 
   apply Subtype.ext
   rw [h1, h2]
   ext y
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   constructor
   · intro hy
     have := V.v.map_add (y - s.2.choose) (s.2.choose - t.2.choose)

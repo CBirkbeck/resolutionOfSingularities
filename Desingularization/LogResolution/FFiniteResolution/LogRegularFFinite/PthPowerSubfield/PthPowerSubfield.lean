@@ -280,7 +280,7 @@ theorem coeff_map_prod_zpow_mem {r : ℕ} (A : Subring K) (e : Fin r → Kˣ) (a
   let φ : Kˣ →* (MvPowerSeries σ K)ˣ := Units.map τ.toMonoidHom
   have hφ : ∀ i, φ (e i) = Units.map (C : K →+* MvPowerSeries σ K).toMonoidHom (e i) * w i := fun i => by
     ext1
-    simp only [φ, Units.coe_map, Units.val_mul, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe]
+    simp only [φ, Units.coe_map, Units.val_mul, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
     rw [he i, hw i]
   have hτ : τ ((∏ i, e i ^ a i : Kˣ) : K) =
       C ((∏ i, e i ^ a i : Kˣ) : K) * ((∏ i, w i ^ a i : (MvPowerSeries σ K)ˣ) : MvPowerSeries σ K) := by

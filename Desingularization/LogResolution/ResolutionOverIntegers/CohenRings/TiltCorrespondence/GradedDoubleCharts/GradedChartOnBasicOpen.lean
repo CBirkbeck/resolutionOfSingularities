@@ -322,8 +322,8 @@ theorem existsBaseDoubleChartFromZariskiChart_of_existsGradedChartOnBasicOpen (�
     have h : ∃ i', e' i' = e' i := ⟨i, rfl⟩
     have hc : h.choose = i := e'.injective h.choose_spec
     show (if h : ∃ i', e' i' = e' i then (⟨_, mB (Xb h.choose)⟩ : adjoinInverse AAb (hb : Kb)) else bL (e' i)) = _
-    rw [dif_pos h]; apply Subtype.ext; show ((Xb h.choose : AAb) : Kb) = _; rw [hc]
-  have hxbn : ∀ j, (¬ ∃ i, e' i = j) → xb j = bL j := fun j h => dif_neg h
+    rw [dite_eq_left h]; apply Subtype.ext; show ((Xb h.choose : AAb) : Kb) = _; rw [hc]
+  have hxbn : ∀ j, (¬ ∃ i, e' i = j) → xb j = bL j := fun j h => dite_eq_right h
   have hπxb : πRb = ∏ l, xb l ^ C.α l := by
     rw [hreidx xb]; simp only [hxbe]; apply Subtype.ext; rw [hπRb]; push_cast; rfl
   have hcompat : ∀ l, ∃ a : adjoinInverse AA (g : K₃), e1 a = Ideal.Quotient.mk _ (xb l) ∧

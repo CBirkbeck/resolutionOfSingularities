@@ -50,7 +50,7 @@ noncomputable def evalSeriesRingHom [CompleteSpace Ω] : axisSubalgebra A →+* 
   toFun := evalSeries A C hS π₂ ζ
   map_one' := by
     unfold evalSeries
-    rw [tsum_eq_single 0 (fun _ he => by rw [coeffInChartRing_one, if_neg he, map_zero, zero_mul])]
+    rw [tsum_eq_single 0 (fun _ he => by rw [coeffInChartRing_one, ite_eq_right he, map_zero, zero_mul])]
     simp [coeffInChartRing_one]
   map_zero' := by
     unfold evalSeries

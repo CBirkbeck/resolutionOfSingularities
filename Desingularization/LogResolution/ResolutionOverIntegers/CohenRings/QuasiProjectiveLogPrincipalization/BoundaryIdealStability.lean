@@ -37,12 +37,12 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     | some N =>
       obtain ⟨c, j, j', τ, τ', a, b, s, hd⟩ := h3
       refine ⟨c, j, j', τ, τ', a, b, s, ?_⟩
-      simp only [if_true, Bool.false_eq_true, if_false] at hd ⊢
+      simp only [ite_true, Bool.false_eq_true, ite_false] at hd ⊢
       exact le_of_lt hd
   · intro i
     obtain ⟨vb, c, a, b, hc⟩ := h4 i
     refine ⟨vb, c, a, b, ?_⟩
-    simp only [if_true, Bool.false_eq_true, if_false] at hc ⊢
+    simp only [ite_true, Bool.false_eq_true, ite_false] at hc ⊢
     exact v_eq_one_of_v_sub_one_lt_one c hc
 end
 

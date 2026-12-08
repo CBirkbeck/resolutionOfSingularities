@@ -48,7 +48,7 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
     have hDfam : ∀ O, IsCoherentIdeal Wa (Dfam O) := by
       intro O
       by_cases hO : O ∈ c.D 0
-      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e]
         obtain ⟨hOX, hdvr, hO1⟩ := (c.dd.1 0).2 O hO
         have hOW : O ∈ Wa := (((hM.var hWam).2.2.2.2.2 O).2 ⟨hOX, hO1⟩).1
@@ -56,17 +56,17 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
           obtain ⟨x, hx⟩ := hdvr.2.2
           intro ht; exact hx (ht ▸ Algebra.mem_top)
         exact SeparatingIdeal.isCoherentIdeal_divisorIdeal_singleton hI hWav hOW hOt
-      · have e : Dfam O = unitIdeal := if_neg hO
+      · have e : Dfam O = unitIdeal := ite_eq_right hO
         rw [e]; exact hone
     have ha_D : ∀ R O, ¬ R ≤ O → Dfam O R = (R : Set c.K) := by
       intro R O hRO
       by_cases hO : O ∈ c.D 0
-      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+      · have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e]; ext x
         refine ⟨fun hx => hx.1, fun hx => ⟨hx, fun O' hO' h => ?_⟩⟩
         obtain rfl := Set.mem_singleton_iff.1 hO'
         exact absurd h hRO
-      · have e : Dfam O = unitIdeal := if_neg hO
+      · have e : Dfam O = unitIdeal := ite_eq_right hO
         rw [e]; rfl
     have hsepL : ∀ R ∈ Wa, ∀ O ∈ L, ∀ O' ∈ L, O ≠ O' → ¬ (R ≤ O ∧ R ≤ O') :=
       fun R hR O hO O' hO' hne => hsep R hR O ((hL O).1 hO) O' ((hL O').1 hO') hne
@@ -79,12 +79,12 @@ theorem existsQuotientLevelData (hV4 : NormalizedBlowupProperties.ExistsLogBlowu
       · rintro ⟨hx, hall⟩
         refine ⟨hx, fun O hO hRO => ?_⟩
         have h1 := hall O ((hL O).2 hO)
-        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos hO
+        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left hO
         rw [e] at h1
         exact h1.2 O rfl hRO
       · rintro ⟨hx, hall⟩
         refine ⟨hx, fun O hO => ?_⟩
-        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := if_pos ((hL O).1 hO)
+        have e : Dfam O = Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.divisorIdeal {O} := ite_eq_left ((hL O).1 hO)
         rw [e]
         refine ⟨hx, fun O' hO' hRO' => ?_⟩
         obtain rfl := Set.mem_singleton_iff.1 hO'

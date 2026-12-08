@@ -149,7 +149,7 @@ noncomputable def _root_.Desingularization.LogResolution.ExistenceOfResolution.C
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.gaussValue_eq_div (H : GaussPointData G w A) {f : K} {a s : A} (h : IsFractionRep H f a s) :
     gaussValue H f = ((torusGaussValue G w (a : K) / torusGaussValue G w (s : K) : ℝ≥0) : ℝ) := by
   have hex : ∃ a s : A, IsFractionRep H f a s := ⟨a, s, h⟩
-  unfold gaussValue; rw [dif_pos hex, div_eq_of_isFractionRep H hex.choose_spec.choose_spec h]
+  unfold gaussValue; rw [dite_eq_left hex, div_eq_of_isFractionRep H hex.choose_spec.choose_spec h]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltIdealTransfer.TorusGaussPoint.TorusGaussPoint.exists_isFractionRep_of_mem (H : GaussPointData G w A) {f : K} (hf : f ∈ localizationAt A (gaussKernel H)) : ∃ a s : A, IsFractionRep H f a s := by
   obtain ⟨a, s, hs, e⟩ := exists_mul_eq_of_mem_localizationAt A (gaussKernel H) (gaussKernel_isPrime H) hf

@@ -252,8 +252,8 @@ lemma coeff_subst_add_sub_subst_eq_sum {k : ℕ} (hk : 1 ≤ k) {Z : σ → Powe
   have hT := orderAtLeast_firstOrderRemainder hX0 hZ0 hZ G
   have hL := coeff_linearTerm_of_le hX0 hZ G
   refine ⟨fun j hj => ?_, ?_⟩
-  · rw [e, map_add, hL j hj.le, if_neg hj.ne, hT j (by omega), add_zero]
-  · rw [e, map_add, hL k le_rfl, if_pos rfl, hT k (by omega), add_zero]
+  · rw [e, map_add, hL j hj.le, ite_eq_right hj.ne, hT j (by omega), add_zero]
+  · rw [e, map_add, hL k le_rfl, ite_eq_left rfl, hT k (by omega), add_zero]
 
 theorem eq_of_subst_eq_of_det_ne_zero {β : σ → MvPowerSeries σ P}
     (hdet : (Matrix.of fun m l => coeff (Finsupp.single l 1) (β m)).det ≠ 0) {X' : σ → PowerSeries P}

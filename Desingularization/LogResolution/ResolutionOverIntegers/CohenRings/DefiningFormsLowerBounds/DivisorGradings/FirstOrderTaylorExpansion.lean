@@ -23,7 +23,7 @@ theorem constantCoeff_divLeadingVariable (f : MvPowerSeries (Fin d) A) (i : Fin 
     constantCoeff (divLeadingVariable f i) = coeff (Finsupp.single i 1) f := by
   rw [← coeff_zero_eq_constantCoeff_apply]
   change (if ∀ k, k < i → (0 : Fin d →₀ ℕ) k = 0 then coeff ((0 : Fin d →₀ ℕ) + Finsupp.single i 1) f else 0) = _
-  rw [if_pos (by intro k _; rfl), zero_add]
+  rw [ite_eq_left (by intro k _; rfl), zero_add]
 
 theorem coeff_X_mul (g : MvPowerSeries (Fin d) A) (i : Fin d) (α : Fin d →₀ ℕ) :
     coeff α (X i * g) = if Finsupp.single i 1 ≤ α then coeff (α - Finsupp.single i 1) g else 0 := by
@@ -38,11 +38,11 @@ theorem eq_C_constantCoeff_add_sum_X_mul_divLeadingVariable (f : MvPowerSeries (
   simp only [coeff_X_mul]
   by_cases hα : α = 0
   · subst hα
-    rw [if_pos rfl, coeff_zero_eq_constantCoeff_apply]
+    rw [ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply]
     have : ∀ i : Fin d, ¬ Finsupp.single i 1 ≤ (0 : Fin d →₀ ℕ) := fun i h => by
       have := h i; simp at this
     simp [this]
-  · rw [if_neg hα, zero_add]
+  · rw [ite_eq_right hα, zero_add]
     have hne : (Finset.univ.filter fun k => α k ≠ 0).Nonempty := by
       by_contra h
       apply hα; ext k
@@ -61,10 +61,10 @@ theorem eq_C_constantCoeff_add_sum_X_mul_divLeadingVariable (f : MvPowerSeries (
         · subst hk; simp; omega
         · simp [Ne.symm hk]
     rw [Finset.sum_eq_single i₀]
-    · rw [if_pos ((hle i₀).2 hi₀m)]
+    · rw [ite_eq_left ((hle i₀).2 hi₀m)]
       change _ = (if ∀ k, k < i₀ → (α - Finsupp.single i₀ 1 : Fin d →₀ ℕ) k = 0 then
         coeff (α - Finsupp.single i₀ 1 + Finsupp.single i₀ 1) f else 0)
-      rw [if_pos, tsub_add_cancel_of_le ((hle i₀).2 hi₀m)]
+      rw [ite_eq_left, tsub_add_cancel_of_le ((hle i₀).2 hi₀m)]
       intro k hk
       have hk' : α k = 0 := by
         by_contra h; exact absurd (hmin k h) (not_le.2 hk)
@@ -73,7 +73,7 @@ theorem eq_C_constantCoeff_add_sum_X_mul_divLeadingVariable (f : MvPowerSeries (
       split_ifs with h1
       · change (if ∀ k, k < i → (α - Finsupp.single i 1 : Fin d →₀ ℕ) k = 0 then
           coeff (α - Finsupp.single i 1 + Finsupp.single i 1) f else 0) = 0
-        rw [if_neg]
+        rw [ite_eq_right]
         intro h2
         have h3 : i₀ ≤ i := hmin i ((hle i).1 h1)
         have h4 : i₀ < i := lt_of_le_of_ne h3 (Ne.symm hi)
@@ -128,7 +128,7 @@ theorem coeff_single_one_eq_derivation_of_isPolydiscMap (hF : IsPBasisPair p (Fi
     intro i
     rw [hδ, hG.2 i, hD k i]
     have hne : Finsupp.single k 1 ≠ (0 : Fin (e + m) →₀ ℕ) := Finsupp.single_ne_zero.2 one_ne_zero
-    rw [map_add, coeff_C, if_neg hne, zero_add, coeff_X]
+    rw [map_add, coeff_C, ite_eq_right hne, zero_add, coeff_X]
     by_cases hik : i = k
     · subst hik; simp
     · have : Finsupp.single k 1 ≠ Finsupp.single i 1 := fun h => hik ((Finsupp.single_left_inj one_ne_zero).1 h).symm
@@ -240,7 +240,7 @@ theorem taylor_first_order_mem_span_C_sup_sq (hF : IsPBasisPair p (Fin.append s 
     · simp only [hR0, map_sub, map_sum, map_mul, hG.1, constantCoeff_C, constantCoeff_X, mul_zero,
         Finset.sum_const_zero, sub_self, sub_zero]
     · have hne : Finsupp.single k 1 ≠ (0 : Fin (e + m) →₀ ℕ) := Finsupp.single_ne_zero.2 one_ne_zero
-      rw [hR0, map_sub, map_sub, map_sum, coeff_single_one_eq_derivation_of_isPolydiscMap s t D hF hD jT G hG k a, coeff_C, if_neg hne, sub_zero]
+      rw [hR0, map_sub, map_sub, map_sum, coeff_single_one_eq_derivation_of_isPolydiscMap s t D hF hD jT G hG k a, coeff_C, ite_eq_right hne, sub_zero]
       simp only [coeff_C_mul, coeff_X]
       rw [Finset.sum_eq_single k]
       · simp

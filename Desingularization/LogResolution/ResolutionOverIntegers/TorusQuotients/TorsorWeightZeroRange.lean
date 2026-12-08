@@ -25,12 +25,12 @@ theorem exists_eq_algebraMap_of_weight_zero_of_sum_mul_eq {j : ℕ} (G : TorusGr
   let b : ℕ → (Fin j → ℤ) → K := fun i l => if l ∈ sB i then cB i l else 0
   have ha : ∀ i l, a i l ∈ G.pc l := fun i l => by
     by_cases h : l ∈ sA i
-    · simp only [a, h, if_true]; exact hcA i l
-    · simp only [a, h, if_false]; exact zero_mem _
+    · simp only [a, h, ite_true]; exact hcA i l
+    · simp only [a, h, ite_false]; exact zero_mem _
   have hb : ∀ i l, b i l ∈ G.pc l := fun i l => by
     by_cases h : l ∈ sB i
-    · simp only [b, h, if_true]; exact hcB i l
-    · simp only [b, h, if_false]; exact zero_mem _
+    · simp only [b, h, ite_true]; exact hcB i l
+    · simp only [b, h, ite_false]; exact zero_mem _
   have hAU : ∀ i ∈ Finset.range N, A i = ∑ l ∈ U, a i l := by
     intro i hi
     simp only [a]

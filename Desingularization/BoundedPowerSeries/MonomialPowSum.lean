@@ -15,8 +15,8 @@ lemma coeff_sum_monomialProd_mul_X_pow_mul_pow {s : ℕ} (w : Fin s → R) (P : 
   rw [finsetSum_coeff, Finset.sum_eq_single l0]
   · rw [finsetSum_coeff]
     refine Finset.sum_congr rfl fun J _ => ?_
-    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', if_pos (by omega), coeff_pow_char,
-      show (l0 : ℕ) + p * m - l0 = p * m by omega, if_pos (dvd_mul_right p m),
+    rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul', ite_eq_left (by omega), coeff_pow_char,
+      show (l0 : ℕ) + p * m - l0 = p * m by omega, ite_eq_left (dvd_mul_right p m),
       Nat.mul_div_cancel_left _ hp.out.pos]
   · intro l _ hl
     rw [finsetSum_coeff]

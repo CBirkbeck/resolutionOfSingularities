@@ -174,12 +174,12 @@ theorem nnnorm_le_div_of_gap {K : IntermediateField k Ω} {a b : ℝ≥0} (hab :
     exact not_lt.1 this
   rw [hm'] at hnb
   have ha : a < ‖r ^ (m + 1)‖₊ := by
-    rw [nnnorm_pow, pow_succ]
+    rw [nnNorm_pow, pow_succ]
     calc a = b * (a / b) := (mul_div_cancel₀ a hb0.ne').symm
       _ < b * ‖r‖₊ := mul_lt_mul_of_pos_left hlt hb0
       _ ≤ ‖r‖₊ ^ m * ‖r‖₊ := mul_le_mul_of_nonneg_right hm zero_le
   have := h _ (pow_mem hr _) ha
-  rw [nnnorm_pow] at this
+  rw [nnNorm_pow] at this
   exact absurd hnb (not_lt.2 this)
 
 end DerivationValuationBounds
@@ -241,8 +241,8 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
     intro i f hf
     rw [hP₀f, hf, hT]
     by_cases hi : i = i₀
-    · subst hi; simp only [if_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_lt_one
+    · subst hi; simp only [ite_true, zero_sub, Valuation.map_neg]; rw [hty]; exact hy1
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_lt_one
   obtain ⟨Q, ⟨hQt, hQ1⟩, -⟩ := hPt K C Ω (normValuation Ω) hcv P₀ hcent T hTn
   have hnear : IsNear (normValuation Ω) C P₀ Q ‖C.y j‖₊ := by
     refine ⟨hQ1, fun i f n hf hn => ?_⟩
@@ -250,9 +250,9 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
     by_cases hi : i = i₀
     · subst hi
       have hn1 : (n : Ω) = 1 := hn
-      simp only [if_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
+      simp only [ite_true, zero_sub, Valuation.map_neg, hn1, map_one, mul_one]
       rw [hty]; exact le_rfl
-    · simp only [hi, if_false, sub_self, map_zero]; exact zero_le
+    · simp only [hi, ite_false, sub_self, map_zero]; exact zero_le
   have hlt : ‖C.y j‖₊ < C.infLogJacobianNorm ^ 2 := by
     calc ‖C.y j‖₊ ≤ γ := hyγ
       _ = NNReal.sqrt γ ^ 2 := (NNReal.sq_sqrt γ).symm
@@ -267,7 +267,7 @@ theorem denseValueGroupOfParamCoords_of_perfectBaseField [Desingularization.Perf
   have h4 : ‖C.y j‖₊ * C.infLogJacobianNorm ≤ ‖C.y j‖₊ * ‖C.y j‖₊ := by
     have h3' : ‖(0 : Ω) - C.y j‖₊ * C.infLogJacobianNorm ≤ ‖C.y j‖₊ * ‖C.y j‖₊ := h3
     simpa using h3'
-  have hpos : 0 < ‖C.y j‖₊ := nnnorm_pos.2 hy0
+  have hpos : 0 < ‖C.y j‖₊ := nnNorm_pos.2 hy0
   have h5 : C.infLogJacobianNorm ≤ ‖C.y j‖₊ := le_of_mul_le_mul_left h4 hpos
   have h6 : C.infLogJacobianNorm ^ 2 ≤ C.infLogJacobianNorm := pow_le_of_le_one zero_le he1 two_ne_zero
   exact absurd (hlt.trans_le (h6.trans h5)) (lt_irrefl _)

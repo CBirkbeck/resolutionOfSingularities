@@ -57,7 +57,7 @@ lemma approximatesLiftCoeffs_one : ApproximatesLiftCoeffs D 1 1 := by
   refine ⟨by simp, coeffNormLeOne_one, fun m => ?_⟩
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · rw [hD.zero]; simp
-  · rw [Polynomial.coeff_one, if_neg hm.ne', zero_sub, norm_neg]
+  · rw [Polynomial.coeff_one, ite_eq_right hm.ne', zero_sub, norm_neg]
     exact hD.base m 1 hm (by simpa using K'.one_mem) (by simp)
 
 lemma approximatesLiftCoeffs_mul {x y : C} {p p' : Polynomial P} (h : ApproximatesLiftCoeffs D x p) (h' : ApproximatesLiftCoeffs D y p') :

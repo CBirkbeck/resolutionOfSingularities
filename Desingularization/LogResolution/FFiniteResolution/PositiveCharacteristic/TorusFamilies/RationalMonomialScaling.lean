@@ -25,7 +25,7 @@ theorem CoeffsMem.c_of_mem {R : Subalgebra k K} {r : K} (hr : r ∈ R) : CoeffsM
 theorem CoeffsMem.one {R : Subalgebra k K} : CoeffsMem R (1 : MvPolynomial σ K) := CoeffsMem.c_of_mem (one_mem R)
 theorem CoeffsMem.x_mem {R : Subalgebra k K} (i : σ) : CoeffsMem R (MvPolynomial.X i : MvPolynomial σ K) := by
   classical
-  intro d; rw [MvPolynomial.coeff_X']; split_ifs; exacts [one_mem _, zero_mem _]
+  intro d; rw [MvPolynomial.coeff_X]; split_ifs; exacts [one_mem _, zero_mem _]
 
 theorem isRationalModulo_zero_iff {R : Subalgebra k K} {F : MvPowerSeries σ K} : IsRationalModulo (R : Set K) 0 F ↔
     ∃ h P : MvPolynomial σ K, CoeffsMem R h ∧ CoeffsMem R P ∧ h.coeff 0 = 1 ∧ (h : MvPowerSeries σ K) * F = P := by

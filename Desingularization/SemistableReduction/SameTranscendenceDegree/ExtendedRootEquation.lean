@@ -63,7 +63,7 @@ theorem approxByTruncation_θElem (hw : ImmediateExtensions.IsTrivialOnBase k Ω
     rw [map_zero, eval_zero, zero_add] at hr
     obtain ⟨r1, hr1⟩ := approxByTruncation_polynomial 1 u (PowerSeries.trunc (n + 1) F)
     rw [trunc_eval_eq_sum 1 u, Finset.sum_range_one, pow_zero, mul_one, Polynomial.coeff_coe,
-      PowerSeries.coeff_trunc, if_pos (Nat.succ_pos n), pow_one] at hr1
+      PowerSeries.coeff_trunc, ite_eq_left (Nat.succ_pos n), pow_one] at hr1
     have hAθ : w ((A : Ω) - θ) < 1 := by
       rw [hA, hr1, Subalgebra.coe_add, Subalgebra.coe_mul, hF, h.coeff_zero_mapToExtended_rootSeries hw]
       have : θ₀ + (u : Ω) * r1 - θ = -(θ - θ₀) + U' * r1 := by rw [hu]; simp [uPrimeElem]; ring

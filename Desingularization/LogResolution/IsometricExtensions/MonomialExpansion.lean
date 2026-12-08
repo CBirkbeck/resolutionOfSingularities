@@ -93,7 +93,7 @@ theorem exists_eq_sum_monomialX_mul_pow {f : Desingularization.NonarchimedeanAna
     · have hle : toFinsuppExponent I₀ ≤ J := by
         rw [← hJ]
         exact le_self_add
-      rw [if_pos hle, one_mul]
+      rw [ite_eq_left hle, one_mul]
       have hsub : J - toFinsuppExponent I₀ = p • K₀ := by rw [← hJ, add_tsub_cancel_left]
       rw [hsub, coeff_expand_smul, hh, hJ]
     · intro I _ hI

@@ -15,7 +15,7 @@ lemma coeff_sum_monomial_fin {n : ℕ} (f : Fin n → P) (i : Fin n) :
   rw [Polynomial.finsetSum_coeff, Finset.sum_eq_single i]
   · simp
   · intro j _ hj
-    rw [Polynomial.coeff_monomial_apply, if_neg (fun h => hj (Fin.ext h))]
+    rw [Polynomial.coeff_monomial_apply, ite_eq_right (fun h => hj (Fin.ext h))]
   · intro h
     exact absurd (Finset.mem_univ i) h
 

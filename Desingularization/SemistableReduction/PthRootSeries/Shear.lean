@@ -69,7 +69,7 @@ lemma subst_setVarZero_subst_shear (G : Desingularization.NonarchimedeanAnalysis
   by_cases h : m = m₀
   · subst h
     rw [shear_self, subst_X (hasSubst_setVarZero _)]
-  · simp only [shear, if_neg h]
+  · simp only [shear, ite_eq_right h]
     rw [subst_add (hasSubst_setVarZero m₀), subst_mul (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀), subst_X (hasSubst_setVarZero m₀)]
     simp [setVarZero, h]
 
@@ -89,15 +89,15 @@ lemma coeff_subst_setVarZero_of_eq_zero (H : Desingularization.NonarchimedeanAna
       rw [h1, ← MvPowerSeries.monomial_one_eq, coeff_monomial]
       by_cases h : d = I
       · subst h; simp
-      · rw [if_neg (Ne.symm h), if_neg h]
+      · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
     · have hz : (d.prod fun s e => (setVarZero (P := P) m₀ s) ^ e) = 0 := by
         unfold Finsupp.prod
         apply Finset.prod_eq_zero (Finsupp.mem_support_iff.2 hd)
         simp [setVarZero, zero_pow hd]
       have hne : d ≠ I := by rintro rfl; exact hd hI
-      rw [hz, map_zero, if_neg hne]
+      rw [hz, map_zero, ite_eq_right hne]
   simp_rw [key, smul_eq_mul, mul_ite, mul_one, mul_zero]
-  rw [finsum_eq_single _ I (fun d hd => if_neg hd), if_pos rfl]
+  rw [finsum_eq_single _ I (fun d hd => ite_eq_right hd), ite_eq_left rfl]
 
 lemma X_dvd_sub_subst_setVarZero (H : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : (X m₀ : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) ∣ H - subst (setVarZero m₀) H := by
   rw [X_dvd_iff]
@@ -149,7 +149,7 @@ lemma exists_subst_shear_eq (hτ : ∀ m, CoeffsNormLeOne (τ m)) (F : Desingula
       if h : CoeffsNormLeOne H then Classical.choose (exists_eq_subst_shear_add_X_mul m₀ τ hτ H h) else 0
     have hφ : ∀ H, CoeffsNormLeOne H → CoeffsNormLeOne (φ H) ∧ H = subst (shear m₀ τ) H + X m₀ * φ H := by
       intro H hH
-      simp only [φ, dif_pos hH]
+      simp only [φ, dite_eq_left hH]
       exact Classical.choose_spec (exists_eq_subst_shear_add_X_mul m₀ τ hτ H hH)
     have hint : ∀ n, CoeffsNormLeOne (φ^[n] F) := by
       intro n

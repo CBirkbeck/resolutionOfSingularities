@@ -54,7 +54,7 @@ theorem exists_isRpow_idealNorm_eq_rpow (w : SeminormPoint k K) (t : ℝ) (ht : 
       unfold idealNorm
       have : {s | ∃ R ∈ W, w₀.HasCenterOn R ∧ ∃ f ∈ J R, s = w₀.v f} = ∅ := by
         ext s
-        simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+        simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
         rintro ⟨R, hR, c, -⟩
         exact h ⟨R, hR, hw₀ R c⟩
       rw [this, Real.sSup_empty]

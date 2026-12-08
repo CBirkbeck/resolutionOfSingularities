@@ -141,7 +141,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
       rw [mul_assoc]; apply Ideal.mul_mem_right
       apply pMonomial_mem_span_range_of_exists_ne_zero
       obtain ⟨i, hi⟩ : ∃ i, A i ≠ zeroIndex i := by
-        by_contra h; push_neg at h; exact (Finset.mem_erase.1 hA).1 (funext h)
+        by_contra h; push Not at h; exact (Finset.mem_erase.1 hA).1 (funext h)
       exact ⟨i, fun h => hi (Fin.ext h)⟩
     have hsplit : x = g zeroIndex + ∑ A ∈ Finset.univ.erase zeroIndex, g A := by
       rw [hx2, Finset.add_sum_erase _ _ (Finset.mem_univ zeroIndex)]
@@ -230,7 +230,7 @@ theorem exists_le_isRegularLocalRing_localization_maximalIdeal_iff {p : ℕ} [hp
         have hxy : x * (y : F) = 1 := by simpa using congrArg Subtype.val hy
         exact hi (eq_inv_of_mul_eq_one_right hxy ▸ y.2)
     · intro hnu
-      by_contra h; push_neg at h
+      by_contra h; push Not at h
       exact hnu (IsUnit.of_mul_eq_one (a := (⟨x, hx⟩ : R)) ⟨x⁻¹, h.2⟩ (Subtype.ext (by simp [mul_inv_cancel₀ h.1])))
   rw [hmemM, hmeq, Ideal.span, Submodule.mem_span_range_iff_exists_fun]
   constructor

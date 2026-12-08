@@ -26,7 +26,7 @@ theorem exists_pos_degree_notMem_asHomogeneousIdeal (x : Proj (homogeneousIntegr
   rw [HomogeneousIdeal.irrelevant_le] at h
   push Not at h
   obtain ⟨i, hi, hle⟩ := h
-  rw [SetLike.not_le_iff_exists] at hle
+  rw [IsConcreteLE.not_le_iff_exists] at hle
   obtain ⟨f, hf, hfx⟩ := hle
   exact ⟨i, hi, f, hf, hfx⟩
 

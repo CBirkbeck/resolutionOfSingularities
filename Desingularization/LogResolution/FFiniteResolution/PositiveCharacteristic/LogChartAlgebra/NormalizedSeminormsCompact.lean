@@ -9,7 +9,7 @@ noncomputable def extendByZero (v : A → ℝ) (t : K) : ℝ := by
   exact if h : t ∈ A then v ⟨t, h⟩ else 0
 
 theorem extendByZero_of_mem (v : A → ℝ) {t : K} (ht : t ∈ A) : extendByZero v t = v ⟨t, ht⟩ := by
-  unfold extendByZero; rw [dif_pos ht]
+  unfold extendByZero; rw [dite_eq_left ht]
 
 theorem continuous_extendByZero (t : K) : Continuous fun v : A → ℝ => extendByZero v t := by
   unfold extendByZero; split_ifs

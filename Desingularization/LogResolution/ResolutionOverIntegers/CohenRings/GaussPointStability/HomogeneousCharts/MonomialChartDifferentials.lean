@@ -72,12 +72,12 @@ theorem mk_mul_mem_subring {k K : Type u} [CommRing k] [Field K] [Algebra k K] {
 def differentialMemSubring {A : Type u} [CommRing A] (I : Ideal A) (N : Submodule (A ⧸ I) (Ω[(A ⧸ I)⁄ℤ])) : Subring A where
   carrier := {a | KaehlerDifferential.D ℤ (A ⧸ I) (Ideal.Quotient.mk I a) ∈ N}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, map_mul, Derivation.leibniz] at *
+    simp only [Set.mem_ofPred_eq, map_mul, Derivation.leibniz] at *
     exact N.add_mem (N.smul_mem _ hb) (N.smul_mem _ ha)
   one_mem' := by simp
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq, map_add] at *; exact N.add_mem ha hb
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq, map_add] at *; exact N.add_mem ha hb
   zero_mem' := by simp
-  neg_mem' {a} ha := by simp only [Set.mem_setOf_eq, map_neg] at *; exact N.neg_mem ha
+  neg_mem' {a} ha := by simp only [Set.mem_ofPred_eq, map_neg] at *; exact N.neg_mem ha
 
 theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : InvariantChartSetting p T E r c f) (hmem : TorificMonoidEqProdNat H ψ Q'' g) (x : K'') (hxA : x ∈ monomialChart H g)
     (hfx : algebraMap K' K'' f / x ∈ monomialChart H g) (hx0 : x ≠ 0)
@@ -119,7 +119,7 @@ theorem kaehlerDifferential_quotient_mem_span_D_generators {c : K'} (hT : Invari
     intro a ha
     rw [← RingHom.mem_ker]
     revert a
-    rw [← SetLike.le_def, hJdef, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
+    rw [← IsConcreteLE.le_iff, hJdef, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
     have e2 : ι ⟨algebraMap K' K'' f, hfE0⟩ = ⟨algebraMap K' K'' f / x, hfx⟩ * ⟨x, hxA⟩ := by
       apply Subtype.ext; rw [hι, MulMemClass.coe_mul]; field_simp
     rw [RingHom.comp_apply, e2, Ideal.Quotient.eq_zero_iff_mem]

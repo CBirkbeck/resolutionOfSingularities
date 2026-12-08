@@ -85,13 +85,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     fun i hi => ⟨?_, hαm i hi, ?_⟩, ?_, ?_, ?_, σ, Φ, fun l i h => by rw [hco, h]; rfl, hΦ,
     fun l i h => ⟨zc₂.xA l, (hco l).trans (by rw [h]; rfl), zc₂.hx l⟩, hΦι, hxs, hαs⟩
   · have h0 := hx0 i
-    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation, dif_pos hi] at h0
-    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dif_pos hi]
+    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation, dite_eq_left hi] at h0
+    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dite_eq_left hi]
     exact div_mul_cancel₀ _ ((map_ne_zero _).2 h0)
   · obtain ⟨l, hl⟩ := (hloc.2.2.2.1 i).2.2
-    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation, dif_pos hi] at hl
+    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation, dite_eq_left hi] at hl
     refine ⟨l, hl, ?_⟩
-    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dif_pos hi]
+    simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate, dite_eq_left hi]
     rw [div_eq_mul_inv, sub_eq_add_neg]
     exact F₂.G.mul _ _ _ _ (hg2 i) (F₂.G.inv _ _ (hg1 l _ hl))
   · have e : (fun i : Fin r => if i ∈ I then Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate zc₁ μ lam i else lam i) = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.fiberCoordinate zc₁ μ lam := by

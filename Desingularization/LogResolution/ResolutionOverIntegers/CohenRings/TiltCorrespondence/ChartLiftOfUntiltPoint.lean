@@ -144,14 +144,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hrange : ∀ x, f₀ x ∈ (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)).range := by
     intro x
     have h1 := hle x
-    rw [UntiltPoint.seminorm, dif_pos (hsub x)] at h1
+    rw [UntiltPoint.seminorm, dite_eq_left (hsub x)] at h1
     obtain ⟨y, hy⟩ := (UntiltFieldNorm.untiltFieldNorm_le_one_iff V P.ξ hN hξ (f₀ x)).1 (by rw [hf₀]; exact_mod_cast h1)
     exact ⟨y, hy⟩
   have hinj : Function.Injective (algebraMap (UntiltRing V P.ξ) (UntiltField V P.ξ)) := IsFractionRing.injective _ _
   obtain ⟨η', hη'⟩ := exists_ringHom_comp_eq_of_forall_mem_range _ hinj f₀ hrange
   have hnorm : ∀ x : D.R, P.seminorm (x : K) = untiltRingNorm V P.ξ (η' x) := by
     intro x
-    rw [UntiltPoint.seminorm, dif_pos (hsub x), ← hf₀, ← hη', UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN hξ]
+    rw [UntiltPoint.seminorm, dite_eq_left (hsub x), ← hf₀, ← hη', UntiltFieldNorm.untiltFieldNorm_algebraMap V P.ξ hN hξ]
   have h0 : 0 < untiltRingNorm V P.ξ (η' D.πR) := by have := hpos; rw [hnorm] at this; exact_mod_cast this
   have h1 : untiltRingNorm V P.ξ (η' D.πR) < 1 := by have := hlt; rw [hnorm] at this; exact_mod_cast this
   have hπ0 : η' D.πR ≠ 0 := by

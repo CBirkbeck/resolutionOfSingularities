@@ -21,10 +21,10 @@ lemma coeff_C_add_X_pow (i : Fin j) (s : P) (n : ℕ) (J : Fin j →₀ ℕ) :
       coeff_X_pow]
     by_cases hk : J = Finsupp.single i k
     · have hJi : J i = k := by rw [hk]; simp
-      rw [if_pos hk, if_pos ⟨hJi.symm, hJi ▸ hk⟩, hJi]
+      rw [ite_eq_left hk, ite_eq_left ⟨hJi.symm, hJi ▸ hk⟩, hJi]
       ring
-    · rw [if_neg hk,
-        if_neg (fun (h : k = J i ∧ J = Finsupp.single i (J i)) => hk (h.1 ▸ h.2))]
+    · rw [ite_eq_right hk,
+        ite_eq_right (fun (h : k = J i ∧ J = Finsupp.single i (J i)) => hk (h.1 ▸ h.2))]
       ring
   rw [Finset.sum_congr rfl hterm]
   by_cases hJ : J = Finsupp.single i (J i)

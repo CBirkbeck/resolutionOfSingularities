@@ -53,14 +53,14 @@ theorem fixesBaseModSet_compExpansion (hSA : PowerSeriesMapProperties k) {σ₁ 
   · have h1 := h₁ c d₁
     rw [coeff_C] at h1
     have hdd : (d = 0) = (d₁ = 0) := by rw [hd0]; simp [h2]
-    simp only [h2, if_true]
+    simp only [h2, ite_true]
     rw [show (if d = 0 then x else 0) = (if d₁ = 0 then x else 0) by simp only [hdd]]
     have : coeff d₁ (τ₁ x) + coeff d₁ (τ₁ j) - (if d₁ = 0 then x else 0) =
         (coeff d₁ (τ₁ x) - (if d₁ = 0 then x else 0)) + coeff d₁ (τ₁ j) := by ring
     rw [this]
     exact (Submodule.span z S).add_mem h1 hspan
   · have hdn : ¬ d = 0 := fun h => h2 (hd0.1 h).2
-    simp only [h2, hdn, if_false, map_zero, coeff_zero, zero_add, sub_zero]
+    simp only [h2, hdn, ite_false, map_zero, coeff_zero, zero_add, sub_zero]
     exact hspan
 
 theorem fixesBaseModSet_wordExpansion (hSA : PowerSeriesMapProperties k) {S : Set K} :

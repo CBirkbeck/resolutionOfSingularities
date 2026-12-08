@@ -46,7 +46,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     · rw [← e, hd.2, Finset.mul_sum, Finset.sum_image (fun x _ y _ h => add_left_cancel h)]
       simp
   have hu := isHomogeneousDecomposition_unique G hc hD (m + l0)
-  rw [if_pos (Finset.mem_image_of_mem _ hl0), add_sub_cancel_left] at hu
+  rw [ite_eq_left (Finset.mem_image_of_mem _ hl0), add_sub_cancel_left] at hu
   have hmem : g * d l0 ∈ A := by
     rw [← hu]; split_ifs
     · exact hcA _
@@ -93,14 +93,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   classical
   intro l hl
   have hD : IsHomogeneousDecomposition G (∑ l' ∈ L, fl l') L (fun l' => if l' ∈ L then fl l' else 0) := by
-    refine ⟨fun l' => ?_, Finset.sum_congr rfl fun l' hl' => by simp only [if_pos hl']⟩
+    refine ⟨fun l' => ?_, Finset.sum_congr rfl fun l' hl' => by simp only [ite_eq_left hl']⟩
     show (if l' ∈ L then fl l' else 0) ∈ G.pc l'
     split_ifs with h
     · exact (hfl l' h).2
     · exact zero_mem _
   rw [torusGaussPoint_toFun_of_mem H (Subalgebra.sum_mem _ fun l' hl' => (hfl l' hl').1), torusGaussValue_eq_sup G w hD]
   have := Finset.le_sup (f := fun l' => nnValue w (if l' ∈ L then fl l' else 0)) hl
-  simp only [if_pos hl] at this
+  simp only [ite_eq_left hl] at this
   exact_mod_cast this
 
 end TorusGaussPoint

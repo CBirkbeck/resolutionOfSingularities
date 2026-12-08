@@ -50,7 +50,7 @@ lemma monomial_mul_pow_mem_frobeniusSpanSet (e : Fin j → ℕ) (L' : Fin m → 
   let q' : MvPolynomial σ F := MvPolynomial.C (∏ i, u i ^ (e i / p)) * (∏ l, yt l ^ (L' l / p)) * q
   refine ⟨fun I L => if I = I0 ∧ L = L0 then q' else 0, ?_⟩
   rw [Finset.sum_eq_single I0, Finset.sum_eq_single L0]
-  · simp only [and_self, if_true, q', MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C,
+  · simp only [and_self, ite_true, q', MvPolynomial.eval₂_mul, MvPolynomial.eval₂_C,
       MvPolynomial.eval₂_prod, MvPolynomial.eval₂_pow, mul_pow]
     rw [prod_pow_eq_prod_pow_mod_mul_prod_pow_div_pow (p := p) (fun i => u i) e, prod_pow_eq_prod_pow_mod_mul_prod_pow_div_pow (p := p) _ L']
     simp only [map_mul, map_pow, basisMonomial, I0, L0]

@@ -34,7 +34,7 @@ lemma isRestricted_monomial (ν : Fin r →₀ ℕ) (a : E) : IsRestricted (mono
   simp only [Set.mem_ofPred_eq, coeff_monomial] at hI
   by_contra h
   rw [Set.mem_singleton_iff] at h
-  rw [if_neg h, norm_zero] at hI; linarith
+  rw [ite_eq_right h, norm_zero] at hI; linarith
 
 lemma coeffAt_monomial_smul (ν : Fin r →₀ ℕ) (a : E) (y : Fin s → MvPowerSeries (Fin r) E) (ρ) :
     coeffAt (monomial ν a • y) ρ = if ν ≤ ρ.2 then a * coeffAt y (ρ.1, ρ.2 - ν) else 0 := by
@@ -95,7 +95,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
   have hCoeffAtEqZero : coeffAt x' π = 0 := by
     rw [hx', coeffAt_sub, hm, coeffAt_monomial_smul]
     have hν : ν ≤ π.2 := by rw [hπβ]; exact le_add_self
-    rw [if_pos hν]
+    rw [ite_eq_left hν]
     have : (π.1, π.2 - ν) = β := by rw [hπβ]; simp
     rw [this, hg1 β hβ, mul_one, ha, sub_self]
   have hx'N : ∀ ρ, ‖coeffAt x' ρ‖ ≤ N := fun ρ => by
@@ -121,7 +121,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
   let c : Fin s × (Fin r →₀ ℕ) → MvPowerSeries (Fin r) E := fun γ => c' γ + if γ = β then m else 0
   have hsum : ∑ γ ∈ B, c γ • g γ = ∑ γ ∈ B, c' γ • g γ + m • g β := by
     simp only [c, add_smul, Finset.sum_add_distrib, ite_smul, zero_smul, Finset.sum_ite_eq',
-      if_pos hβ]
+      ite_eq_left hβ]
   have heq : x - ∑ γ ∈ B, c γ • g γ = x' - ∑ γ ∈ B, c' γ • g γ := by
     rw [hsum, hx']; abel
   refine ⟨c, ?_, ?_, by rw [heq]; exact hc'M, by rw [heq]; exact hc'ε⟩
@@ -141,7 +141,7 @@ lemma exists_division_norm_le_mul (N : ℝ) (hN : 0 < N) (x : Fin s → MvPowerS
     apply hμ
     rw [hno.1, zero_add]
     split_ifs
-    · rw [hm, coeff_monomial, if_neg hno.2]
+    · rw [hm, coeff_monomial, ite_eq_right hno.2]
     · simp
 
 end

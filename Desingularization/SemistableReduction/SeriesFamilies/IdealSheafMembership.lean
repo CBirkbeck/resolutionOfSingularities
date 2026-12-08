@@ -94,7 +94,7 @@ theorem exists_pow_mul_residue_div_mem (hB : SubalgebraSpectrumProperties k) (hV
   rw [hRes.π_eq _ hR'X] at h1π
   have hgen : ∃ R₁, ∃ f : ξ, LiesOverPoint A.space ρ (Desingularization.LogRegularModels.localizationAt z' P) R₁ ∧ (f : A.K) ∈ φ R₁ ∧ Desingularization.LogRegularModels.IsUnitIn (Desingularization.LogRegularModels.localizationAt z' P) (ρ f) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hsub : {w | ∃ R, LiesOverPoint A.space ρ (Desingularization.LogRegularModels.localizationAt z' P) R ∧ w ∈ residueImageSet ρ (φ R)} ⊆ Desingularization.LogRegularModels.nonUnits (Desingularization.LogRegularModels.localizationAt z' P) := by
       rintro w ⟨R, hbR, f, hf, rfl⟩
       refine ⟨hbR.2.2.1 ?_, hno R f hbR hf⟩

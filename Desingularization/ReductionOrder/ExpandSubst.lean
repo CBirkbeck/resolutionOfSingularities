@@ -56,14 +56,14 @@ lemma coeff_expandExponent_subst_expandSubst (g : MvPowerSeries σ R) (d : σ �
   rw [finsum_eq_single _ d]
   · simp
   · intro d' hd'
-    rw [if_neg (fun h => hd' (expandExponent_injective p i h).symm), smul_zero]
+    rw [ite_eq_right (fun h => hd' (expandExponent_injective p i h).symm), smul_zero]
 
 lemma coeff_subst_expandSubst_of_ne (g : MvPowerSeries σ R) (e : σ →₀ ℕ) (he : ∀ d, expandExponent p i d ≠ e) :
     coeff e (subst (expandSubst (R := R) p i) g) = 0 := by
   rw [coeff_subst (hasSubst_expandSubst (R := R) p i)]
   simp only [finsuppProd_expandSubst_pow, coeff_monomial]
   refine finsum_eq_zero_of_forall_eq_zero fun d => ?_
-  rw [if_neg (fun h => he d h.symm), smul_zero]
+  rw [ite_eq_right (fun h => he d h.symm), smul_zero]
 
 lemma eq_zero_of_subst_expandSubst_eq_zero (g : MvPowerSeries σ R) (hg : subst (expandSubst (R := R) p i) g = 0) : g = 0 := by
   ext d; rw [← coeff_expandExponent_subst_expandSubst p i, hg]; simp
@@ -127,7 +127,7 @@ lemma pderiv_subst_expandSubst (g : MvPowerSeries σ R) : MvPowerSeries.pderiv (
     simp only [expandSubst, Derivation.leibniz_pow]
     by_cases hk : k = i
     · subst hk
-      simp only [expandWeight, if_true]
+      simp only [expandWeight, ite_true]
       rw [← Nat.cast_smul_eq_nsmul R, CharP.cast_eq_zero R p, zero_smul]
     · rw [pderiv_X_of_ne hk, smul_zero, smul_zero]
   have hΦ : ∀ k, HasOrderGE 1 (Φ (X k)) := fun k => by

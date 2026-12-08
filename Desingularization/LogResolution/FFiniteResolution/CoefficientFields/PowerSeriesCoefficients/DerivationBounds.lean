@@ -343,11 +343,11 @@ theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivati
     have h0 := DerivationPBasis.apply_eq_zero_of_isPBasis hB (D - ∑ i, coef i • d i) (fun j => by
       rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply]
       simp only [Derivation.smul_apply, smul_eq_mul, hd]
-      simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true, coef]
+      simp only [mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true, coef]
       by_cases hj : isLog j = true
-      · simp only [hj, if_true]
+      · simp only [hj, ite_true]
         rw [div_mul_cancel₀ _ (hlog j hj).2, sub_self]
-      · simp only [hj, if_false, Bool.false_eq_true, mul_one, sub_self])
+      · simp only [hj, ite_false, Bool.false_eq_true, mul_one, sub_self])
       f
     rw [Derivation.sub_apply, DerivationPBasis.derivation_sum_apply, sub_eq_zero] at h0
     simpa only [Derivation.smul_apply, smul_eq_mul] using h0
@@ -356,10 +356,10 @@ theorem distToPthPowersLeSupDerivation_of_existsDerivationBound (hExistsDerivati
     rw [le_div_iff₀ hδpos]
     by_cases hi : isLog i = true
     · have ht0 : v (t i) ≠ 0 := (Valuation.ne_zero_iff v).2 (hlog i hi).2
-      simp only [coef, hi, if_true, map_div₀]
+      simp only [coef, hi, ite_true, map_div₀]
       rw [div_mul_eq_mul_div, div_le_iff₀ (pos_iff_ne_zero.2 ht0)]
       exact hDt i
-    · simp only [coef, hi, if_false, Bool.false_eq_true]
+    · simp only [coef, hi, ite_false, Bool.false_eq_true]
       exact (hDt i).trans (mul_le_of_le_one_right zero_le (hle i))
   have h1 : (1 : ℝ≥0) ≤ c⁻¹ / δ * S := by
     have := hDeq a

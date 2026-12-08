@@ -170,7 +170,7 @@ theorem sub_mem_span_untiltGenerator_of_readsThroughBallPoint (hCy : UntiltField
   have hx1 : untiltNorm Vp X.ξ (j c.C.monomial) < 1 := by
     obtain ⟨hm, e2⟩ := hL.2.2 _ _ hxι
     unfold UntiltPoint.seminorm at hlt
-    rw [dif_pos (show ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ X.R from hm)] at hlt
+    rw [dite_eq_left (show ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ X.R from hm)] at hlt
     have e3 : untiltFieldNorm Vp X.ξ (X.η ⟨_, hm⟩) = untiltNorm Vp X.ξ (j c.C.monomial) := by rw [← e2, h6, h1]
     rw [← e3]; exact_mod_cast hlt
   have hDefiningEqZero : G (c.C.definingEquation p) = 0 := by simp only [G, RingHom.comp_apply, hF, map_zero]
@@ -380,7 +380,7 @@ theorem blowupBallContainsScaledBall_of_frobeniusLiftBase {Λ K : Type u} [CommR
     by_cases h0 : untiltNorm Vp (jQ (c'.C.definingEquation p)) (jP (c'.C.logFactor i)) = 0
     · rw [h0, zero_mul, zero_div]; positivity
     · rw [mul_div_cancel_left₀ _ h0]; exact hle
-  exact ⟨c', jP, jQ, τP, τQ, hChartLiftP, hLQ, hIsNear, by simp only [if_true]; exact lt_of_le_of_lt hdV hrad1⟩
+  exact ⟨c', jP, jQ, τP, τQ, hChartLiftP, hLQ, hIsNear, by simp only [ite_true]; exact lt_of_le_of_lt hdV hrad1⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.TeichmullerApproximation
 

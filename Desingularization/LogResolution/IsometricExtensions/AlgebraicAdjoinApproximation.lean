@@ -24,7 +24,7 @@ lemma isAlgebraic_algebraAdjoin_of_isAlgebraic_adjoin {S : Set E} (h : ∀ x : E
       · intro hp
         have := congrArg (fun q => Polynomial.coeff q 1) hp
         simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
-          if_pos, Polynomial.coeff_zero] at this
+          ite_eq_left, Polynomial.coeff_zero] at this
         simp at this
         exact h0 (congrArg Subtype.val this)
       · rw [map_sub, map_mul, Polynomial.aeval_C, Polynomial.aeval_X, Polynomial.aeval_C,

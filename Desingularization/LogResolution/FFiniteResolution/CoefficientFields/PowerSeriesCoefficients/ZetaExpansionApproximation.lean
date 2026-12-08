@@ -73,24 +73,24 @@ theorem exists_zetaExpansion_approx_of_valuationHasSum (hc : ThickLocalUniformiz
     · exact zero_mem_adicCompletionOrderGe w _
   have hAs : ∀ i, i ≤ J → ValuationHasSum w (fun k => A i k * ζ ^ k) (Ee i + Q i) := fun i hi => by
     have h1 := StepCompletionInclusions.valuationHasSum_sum_range_of_eventually_zero (w := w) (a := fun k => (if k = 0 then (a i : Ω) else 0) * ζ ^ k) 1
-      (fun k hk => by rw [if_neg (by omega), zero_mul])
+      (fun k hk => by rw [ite_eq_right (by omega), zero_mul])
     have h2 := WeierstrassPreparation.valuationHasSum_add w h1 (hΓ i hi).2
     have e : ∑ k ∈ Finset.range 1, (if k = 0 then (a i : Ω) else 0) * ζ ^ k + (((Ee i - a i : Rs) : Ω) + Q i) =
         Ee i + Q i := by
-      rw [Finset.sum_range_one, if_pos rfl, pow_zero]; push_cast; ring
+      rw [Finset.sum_range_one, ite_eq_left rfl, pow_zero]; push_cast; ring
     rw [e] at h2
     exact AdicExpansion.valuationHasSum_congr w (fun k => by simp only [A]; ring) h2
   have hJ : ∀ {i}, i ∈ Finset.range (J + 1) → i ≤ J := fun hi => Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
   have hψe : ψ = ∑ i ∈ Finset.range (J + 1), (mm i : Ω) * ζ ^ B i * (Ee i + Q i) := by
     have h1 := StepCompletionInclusions.valuationHasSum_sum_range_of_eventually_zero (w := w) (a := fun j => if j < J + 1 then psc j * U0 ^ j else 0) (J + 1)
-      (fun k hk => if_neg (by omega))
+      (fun k hk => ite_eq_right (by omega))
     have h2 := WeierstrassPreparation.valuationHasSum_shift w (WeierstrassPreparation.valuationHasSum_finsetSum w (Finset.range (J + 1)) _ _ fun i hi =>
       AdicExpansion.valuationHasSum_mul_left w ((mm i : Ω) * ζ ^ B i) (hQ i (hJ hi))) (J + 1)
     have h3 := WeierstrassPreparation.valuationHasSum_add w h1 h2
     refine (WeierstrassPreparation.valuationHasSum_unique w hψ (AdicExpansion.valuationHasSum_congr w (fun j => ?_) h3)).trans ?_
     · by_cases hj : j < J + 1
-      · rw [if_pos hj, if_neg (by omega), add_zero]
-      · rw [if_neg hj, if_pos (by omega), zero_add, hg j (by omega), Finset.sum_mul]
+      · rw [ite_eq_left hj, ite_eq_right (by omega), add_zero]
+      · rw [ite_eq_right hj, ite_eq_left (by omega), zero_add, hg j (by omega), Finset.sum_mul]
         refine Finset.sum_congr rfl fun i hi => ?_
         have hi' := hJ hi
         have e1 : J + 1 + (j - (J + 1)) = j := by omega
@@ -100,7 +100,7 @@ theorem exists_zetaExpansion_approx_of_valuationHasSum (hc : ThickLocalUniformiz
         linear_combination (-(g j i : Ω) * U0 ^ (j - i)) * hterm i hi'
     · rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i hi => ?_
-      rw [if_pos (Finset.mem_range.1 hi), hterm i (hJ hi)]; ring
+      rw [ite_eq_left (Finset.mem_range.1 hi), hterm i (hJ hi)]; ring
   let T : ℕ → ℕ → Ω := fun i t => (mm i : Ω) * if B i ≤ t then A i (t - B i) else 0
   have hTH : ∀ n t, (∀ i, i ≤ J → B i ≤ t → n ≤ (t - B i) / b) → ∑ i ∈ Finset.range (J + 1), T i t ∈ adicCompletionOrderGe w R Z n :=
     fun n t h => sum_mem_adicCompletionOrderGe w _ fun i hi => mul_mem_adicCompletionOrderGe w hR _ (by
@@ -141,16 +141,16 @@ theorem exists_zetaExpansion_approx_of_valuationHasSum (hc : ThickLocalUniformiz
       rw [map_mul, map_mul, map_pow, hζ, one_pow, mul_one, ← hm]
       exact (mul_le_of_le_one_right zero_le this).trans_lt hlt
     · by_cases hBt : B i = t
-      · rw [if_pos ((hP i hi' heq t).2 hBt), hterm i hi']
+      · rw [ite_eq_left ((hP i hi' heq t).2 hBt), hterm i hi']
         have e : T i t * ζ ^ t - Ee i * mm i * ζ ^ B i = (mm i : Ω) * (Γ i 0 - ((Ee i - a i : Rs) : Ω)) * ζ ^ t := by
-          simp only [T, A, hBt, le_refl, if_true, Nat.sub_self]; push_cast; ring
+          simp only [T, A, hBt, le_refl, ite_true, Nat.sub_self]; push_cast; ring
         rw [e]
         refine key _ (w.map_sub_lt (hΓ1 0) ?_)
         exact (valuation_le_pow_of_mem_span_pow w hRs zs hzs 1 (by rw [pow_one]; exact ha i)).trans_lt (by rw [pow_one]; exact hδ)
-      · rw [if_neg (fun h => hBt ((hP i hi' heq t).1 h)), sub_zero]
+      · rw [ite_eq_right (fun h => hBt ((hP i hi' heq t).1 h)), sub_zero]
         refine key _ ?_
         split_ifs with hB
-        · simp only [A]; rw [if_neg (by omega), zero_add]; exact hΓ1 _
+        · simp only [A]; rw [ite_eq_right (by omega), zero_add]; exact hΓ1 _
         · simp
 
 end Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.ChartRefinement.ZetaExpansion

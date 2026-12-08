@@ -38,7 +38,7 @@ noncomputable def normValuation : Valuation (UnitBall L) ℝ≥0 where
   map_mul' x y := by simp
   map_add_le_max' x y := by
     show ‖((x : Desingularization.AbsorbingWords.RealHahnSeries L) + (y : Desingularization.AbsorbingWords.RealHahnSeries L))‖₊ ≤ max ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ ‖(y : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊
-    exact IsUltrametricDist.nnnorm_add_le_max _ _
+    exact IsUltrametricDist.nnNorm_add_le_max _ _
 
 theorem normValuation_apply (x : UnitBall L) : normValuation x = ‖(x : Desingularization.AbsorbingWords.RealHahnSeries L)‖₊ := rfl
 

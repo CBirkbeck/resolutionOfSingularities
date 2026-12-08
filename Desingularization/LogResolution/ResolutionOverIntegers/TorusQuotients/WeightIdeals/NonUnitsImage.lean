@@ -7,7 +7,7 @@ variable {k K : Type u} [CommRing k] [Field K] [Algebra k K] [FaithfulSMul k K]
 
 theorem coe_mem_nonUnitsIn_iff (R : Subalgebra k K) [IsLocalRing R] (x : R) :
     (x : K) ∈ nonUnitsIn R ↔ x ∈ maximalIdeal R := by
-  simp only [nonUnitsIn, Set.mem_setOf_eq, NormalAffineChart.isUnitIn_iff_isUnit, SetLike.coe_mem, true_and, mem_maximalIdeal,
+  simp only [nonUnitsIn, Set.mem_ofPred_eq, NormalAffineChart.isUnitIn_iff_isUnit, SetLike.coe_mem, true_and, mem_maximalIdeal,
     mem_nonunits_iff]
 
 theorem nonUnitsIn_eq_image_maximalIdeal (R : Subalgebra k K) [IsLocalRing R] :

@@ -65,7 +65,7 @@ theorem closedMoveIdealNormLe_of_chartAxioms [IsLocalRing k] (hB : Desingulariza
   subst hN
   obtain ⟨hP, hQ, hball, -⟩ := hmove
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hSameChart, hdV⟩ := hball
-  simp only [Bool.false_eq_true, if_false] at hdV
+  simp only [Bool.false_eq_true, ite_false] at hdV
   obtain ⟨S₀, -, hS₀A, -, hgen⟩ := hJ c.A c.chart c.sub
   have hr0 := untiltIdealNorm_nonneg X'.F.X X'.F.π P
   have hr1 : untiltIdealNorm X'.F.X X'.F.π P < 1 := hP.2.2.2
@@ -99,7 +99,7 @@ theorem closedMoveSymm_of_chartAxioms [IsLocalRing k] (hB : Desingularization.Lo
   subst hN
   obtain ⟨hP, hQ, hball, hv⟩ := hmove
   obtain ⟨c, j, j', τ, τ', hChartLiftP, hLQ, hSameChart, hdV⟩ := hball
-  simp only [Bool.false_eq_true, if_false] at hdV
+  simp only [Bool.false_eq_true, ite_false] at hdV
   have hr0 := untiltIdealNorm_nonneg X'.F.X X'.F.π P
   have hr1 : untiltIdealNorm X'.F.X X'.F.π P < 1 := hP.2.2.2
   have hN1 : 1 ≤ N := hBase.1
@@ -115,17 +115,17 @@ theorem closedMoveSymm_of_chartAxioms [IsLocalRing k] (hB : Desingularization.Lo
     (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.distIsSymmetricUltrametric V c.n c.S (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.existsUniqueFormalExpansionMap c.n c.S) hAC c.C j j' j' τ τ' τ' hChartLiftP.2.1 hLQ.2.1 hLQ.2.1
       hSameChart hSameChart hd1 hd1).1
   refine ⟨hQ, hP, ⟨c, j', j, τ', τ, hLQ, hChartLiftP, ClosedMoveSupremum.isNear_symm_of_isLift hChartLiftP.2.1 hLQ.2.1 hSameChart, ?_⟩, ?_⟩
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [hsym, hπ]
     exact hdV
   · intro i
     obtain ⟨vb, cc, h1, h2, h3⟩ := hv i
-    simp only [Bool.false_eq_true, if_false] at h3
+    simp only [Bool.false_eq_true, ite_false] at h3
     obtain ⟨w, hw, hw1⟩ := ClosedOpenMoves.exists_mul_eq_one_of_valuation_eq_one V h3
     refine ⟨vb * cc, w, h2, ?_, ?_⟩
     · rw [mul_assoc, hw, mul_one]
       exact h1
-    · simp only [Bool.false_eq_true, if_false]
+    · simp only [Bool.false_eq_true, ite_false]
       exact hw1
 
 end

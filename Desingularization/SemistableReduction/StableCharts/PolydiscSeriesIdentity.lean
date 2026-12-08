@@ -15,7 +15,7 @@ namespace MonomialActionSeries
 theorem norm_fourthNormalizer_mul_normalizedParameter_le_one (Y : PushedEmbedding X) (i : Fin X.e) : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖ ≤ 1 := by
   have h1 := X.ν_le.2.2
   have h2 : ‖((X.ν₄ : K) : Ω) * normalizedParameter Y i‖₊ ≤ 1 := by
-    rw [nnnorm_mul]
+    rw [nnNorm_mul]
     calc ‖((X.ν₄ : K) : Ω)‖₊ * ‖normalizedParameter Y i‖₊ ≤ ‖((X.ν₄ : K) : Ω)‖₊ * X.ρ :=
           mul_le_mul_of_nonneg_left (nnnorm_normalizedParameter_le_radius Y i) zero_le
       _ = X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_comm _ _

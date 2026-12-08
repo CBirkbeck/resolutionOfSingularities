@@ -22,11 +22,11 @@ theorem norm_scaledParams (Y : PushedValuation X) (j : Fin X.e) : ‖Y.s' j‖ =
     have := Y.gauss.1 (Fin.natAdd 1 (Fin.castAdd X.e j))
     rw [Fin.append_right, Fin.append_right, Fin.append_left] at this
     exact this.trans (Pi.one_apply _)
-  rw [← coe_nnnorm, h1]; rfl
+  rw [← coe_nnNorm, h1]; rfl
 
 theorem nnnorm_div_gaussVariable_le_radius (Y : PushedValuation X) {c : Fin X.e → Ω} (hcn : ∀ i, ‖c i‖ ≤ 1) (i : Fin X.e) : ‖c i / Y.u‖₊ ≤ X.ρ := by
   have hc : ‖c i‖₊ ≤ 1 := by exact_mod_cast hcn i
-  rw [nnnorm_div, nnnorm_gaussVariable]
+  rw [nnNorm_div, nnnorm_gaussVariable]
   have hρ : 0 < X.ρ := lt_trans zero_lt_one X.ρ_gt
   calc ‖c i‖₊ / Y.ru ≤ 1 / Y.ru := by gcongr
     _ ≤ X.ρ := by

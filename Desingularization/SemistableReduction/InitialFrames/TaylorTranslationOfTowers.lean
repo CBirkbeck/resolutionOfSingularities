@@ -44,7 +44,7 @@ theorem isAutFixingOrigin_taylorAtSubSubst (hO : ∀ f, f ∈ O ↔ Desingulariz
     congr 1
     apply Subtype.ext
     show coeff _ (taylorAtSubSubst hB0 (v a)) = _
-    rw [coeff_taylorAtSubSubst, if_neg (by simp), sub_zero, hasseDeriv_single_one]
+    rw [coeff_taylorAtSubSubst, ite_eq_right (by simp), sub_zero, hasseDeriv_single_one]
   have hdet : ((Matrix.det (Matrix.of fun a b => (⟨subst B (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (v a)), hM a b⟩ : O)) : O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) =
       subst B (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian v) := by
     rw [← subringValHom_apply, RingHom.map_det, Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian, ← substHom_apply hB0, RingHom.map_det]

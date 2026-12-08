@@ -96,8 +96,8 @@ theorem isAlgebraic_residue_of_isIntegral (hv : ∀ r : ℝ, 0 < r → ∃ c ∈
     intro h0
     have := congrArg (fun f => Polynomial.coeff f (i0 : ℕ)) h0
     simp only [Pa, finsetSum_coeff, coeff_C_mul_X_pow, coeff_zero] at this
-    rw [Finset.sum_eq_single i0 (fun k _ hk => if_neg (fun h => hk (Fin.ext h.symm)))
-      (fun h => absurd (Finset.mem_univ _) h), if_pos rfl] at this
+    rw [Finset.sum_eq_single i0 (fun k _ hk => ite_eq_right (fun h => hk (Fin.ext h.symm)))
+      (fun h => absurd (Finset.mem_univ _) h), ite_eq_left rfl] at this
     have h2 : residue (u i0) = 0 := congrArg Subtype.val this
     rw [residue_eq_zero_iff_norm_lt_one (hu1 i0), hu0] at h2
     exact lt_irrefl _ h2

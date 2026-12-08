@@ -28,7 +28,7 @@ theorem v_eq_one_of_v_sub_one_lt_one {c : O} (hc : Vp.v (c - 1) < 1) : Vp.v c = 
   · rw [e]
     exact (Vp.v.map_add _ _).trans (max_le (le_of_lt hc) (by rw [map_one]))
   · by_contra h
-    push_neg at h
+    push Not at h
     have e1 : (1 : O) = c - (c - 1) := by ring
     have key := Vp.v.map_sub c (c - 1)
     rw [← e1, map_one] at key

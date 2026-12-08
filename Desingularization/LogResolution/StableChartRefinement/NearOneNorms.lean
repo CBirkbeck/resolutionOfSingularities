@@ -13,9 +13,9 @@ theorem norm_add_le_max (x y : Ω) : ‖x + y‖ ≤ max ‖x‖ ‖y‖ := by
   have := IsUltrametricDist.isNonarchimedean_norm (R := Ω) x y; simp only at this; exact this
 
 theorem norm_eq_one_of_norm_sub_one_lt_one {b : Ω} (h : ‖b - 1‖ < 1) : ‖b‖ = 1 := by
-  have h' : normValuation Ω (b - 1) < normValuation Ω 1 := by change ‖b - 1‖₊ < ‖(1 : Ω)‖₊; rw [nnnorm_one]; exact_mod_cast h
+  have h' : normValuation Ω (b - 1) < normValuation Ω 1 := by change ‖b - 1‖₊ < ‖(1 : Ω)‖₊; rw [nnNorm_one]; exact_mod_cast h
   have := Valuation.map_eq_of_sub_lt (normValuation Ω) h'
-  change ‖b‖₊ = ‖(1 : Ω)‖₊ at this; rw [nnnorm_one] at this
+  change ‖b‖₊ = ‖(1 : Ω)‖₊ at this; rw [nnNorm_one] at this
   have h2 := congrArg (fun x : ℝ≥0 => (x : ℝ)) this; simpa using h2
 
 theorem norm_mul_sub_one_lt_one {a b : Ω} (ha : ‖a - 1‖ < 1) (hb : ‖b - 1‖ < 1) : ‖a * b - 1‖ < 1 := by

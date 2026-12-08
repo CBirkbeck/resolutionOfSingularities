@@ -99,7 +99,7 @@ theorem linearIndependent_finCases_sub_smul {K V : Type*} [Field K] [AddCommGrou
   set g' : Fin (k + 1) → K := fun i => g i - (if i = j0.succ then g 0 * c else 0) with hg'
   have hsum : ∑ i, g' i • v i = 0 := by
     simp only [hg', sub_smul, Finset.sum_sub_distrib, ite_smul, zero_smul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
     rw [Fin.sum_univ_succ] at hg ⊢
     simp only [Fin.cases_zero, Fin.cases_succ, smul_sub, smul_smul] at hg
     rw [← hg]

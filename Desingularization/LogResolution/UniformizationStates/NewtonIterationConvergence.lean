@@ -14,11 +14,11 @@ theorem coeff_substSum (f : PowerSeries K) (e : Option Unit →₀ ℕ) :
   classical
   set N := e none + e (some ())
   rw [substSum, coeff_subst hasSubst_sumVariables, finsum_eq_single _ (Finsupp.single () N)]
-  · rw [Finsupp.prod_single_index (by simp), coeff_sumVariables_pow, if_pos rfl, smul_eq_mul, coeff_unit_eq_powerSeries_coeff]
+  · rw [Finsupp.prod_single_index (by simp), coeff_sumVariables_pow, ite_eq_left rfl, smul_eq_mul, coeff_unit_eq_powerSeries_coeff]
     simp [mul_comm, N]
   · intro D hD
     have : D = Finsupp.single () (D ()) := by ext; simp
-    rw [this, Finsupp.prod_single_index (by simp), coeff_sumVariables_pow, if_neg, smul_zero]
+    rw [this, Finsupp.prod_single_index (by simp), coeff_sumVariables_pow, ite_eq_right, smul_zero]
     intro h; apply hD; rw [this, ← h]
 
 theorem shiftedTaylorSubst_zero_eq_substSum (θ : K →ₐ[k] PowerSeries K) (T : K →ₐ[k] MvPowerSeries (Fin n) K)

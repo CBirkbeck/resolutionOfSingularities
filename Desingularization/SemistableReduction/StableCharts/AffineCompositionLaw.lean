@@ -38,8 +38,8 @@ theorem groupLawCoeff_zero (c : Ω) (n e2 : ℕ) : groupLawCoeff c 0 n e2 = if n
   have : (0 : Fin 2 →₀ ℕ) = Finsupp.single 0 0 + Finsupp.single 1 0 := by simp
   rw [this]
   by_cases h : n = 0 ∧ e2 = 0
-  · rw [if_pos ((single_zero_add_single_one_eq_iff _ _ _ _).2 ⟨h.1.symm, h.2.symm⟩), if_pos h]
-  · rw [if_neg (fun h' => h (by have := (single_zero_add_single_one_eq_iff _ _ _ _).1 h'; omega)), if_neg h]
+  · rw [ite_eq_left ((single_zero_add_single_one_eq_iff _ _ _ _).2 ⟨h.1.symm, h.2.symm⟩), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h (by have := (single_zero_add_single_one_eq_iff _ _ _ _).1 h'; omega)), ite_eq_right h]
 
 theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     (if n = 1 ∧ e2 = 0 then 1 else 0) + (if n = 0 ∧ e2 = 1 then 1 else 0) + c * (if n = 1 ∧ e2 = 1 then 1 else 0) := by
@@ -49,21 +49,21 @@ theorem groupLawCoeff_one (c : Ω) (n e2 : ℕ) : groupLawCoeff c 1 n e2 =
     simp [MvPolynomial.X]
   have hX01 : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) Ω) =
       MvPolynomial.monomial (Finsupp.single 0 1 + Finsupp.single 1 1) 1 := by
-    simp [MvPolynomial.X, MvPolynomial.monomial_mul]
+    simp [MvPolynomial.X, MvPolynomial.monomial_mul_monomial]
   simp only [groupLawCoeff, pow_one, mul_assoc, MvPolynomial.coeff_add_apply, MvPolynomial.coeff_C_mul]
   rw [hX01, hX0, hX1]
   simp only [MvPolynomial.coeff_monomial, single_zero_add_single_one_eq_iff]
   congr 1
   · congr 1
     · by_cases h : n = 1 ∧ e2 = 0
-      · rw [if_pos ⟨h.1.symm, h.2.symm⟩, if_pos h]
-      · rw [if_neg (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), if_neg h]
+      · rw [ite_eq_left ⟨h.1.symm, h.2.symm⟩, ite_eq_left h]
+      · rw [ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), ite_eq_right h]
     · by_cases h : n = 0 ∧ e2 = 1
-      · rw [if_pos ⟨h.1.symm, h.2.symm⟩, if_pos h]
-      · rw [if_neg (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), if_neg h]
+      · rw [ite_eq_left ⟨h.1.symm, h.2.symm⟩, ite_eq_left h]
+      · rw [ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), ite_eq_right h]
   · by_cases h : n = 1 ∧ e2 = 1
-    · rw [if_pos ⟨h.1.symm, h.2.symm⟩, if_pos h]
-    · rw [if_neg (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), if_neg h]
+    · rw [ite_eq_left ⟨h.1.symm, h.2.symm⟩, ite_eq_left h]
+    · rw [ite_eq_right (fun h' => h ⟨h'.1.symm, h'.2.symm⟩), ite_eq_right h]
 
 theorem coeff_C_add_C_mul_X (f ν : K) (n : ℕ) :
     PowerSeries.coeff n (PowerSeries.C f + PowerSeries.C ν * PowerSeries.X) =
@@ -79,17 +79,17 @@ theorem compositionLawAt_of_apply_eq_C_add_C_mul_X (τ : K →ₐ[k] PowerSeries
     intro e; simp only [powerSeriesCoeff, hν, coeff_C_add_C_mul_X]; split_ifs <;> simp
   intro n e2
   rw [Finset.sum_eq_add 0 1 zero_ne_one]
-  · rw [cf, cf, if_pos rfl, if_neg one_ne_zero, if_pos rfl, groupLawCoeff_zero, groupLawCoeff_one, hf, coeff_C_add_C_mul_X]
+  · rw [cf, cf, ite_eq_left rfl, ite_eq_right one_ne_zero, ite_eq_left rfl, groupLawCoeff_zero, groupLawCoeff_one, hf, coeff_C_add_C_mul_X]
     rcases n with _ | _ | n
-    · rw [if_pos rfl, cf]
+    · rw [ite_eq_left rfl, cf]
       rcases e2 with _ | _ | e2 <;> simp
     · have h1 : (if (0:ℕ) + 1 = 0 then f else if 0 + 1 = 1 then ν else 0) = ν := by simp
       rw [h1, cν]
       rcases e2 with _ | _ | e2 <;> simp [mul_comm]
-    · rw [if_neg (by omega), if_neg (by omega)]
+    · rw [ite_eq_right (by omega), ite_eq_right (by omega)]
       simp [powerSeriesCoeff]
   · intro e _ he
-    rw [cf, if_neg he.1, if_neg he.2, zero_mul]
+    rw [cf, ite_eq_right he.1, ite_eq_right he.2, zero_mul]
   · intro h; exact absurd (Finset.mem_range.2 (by omega)) h
   · intro h
     have : n = 0 ∧ e2 = 0 := by rw [Finset.mem_range] at h; omega

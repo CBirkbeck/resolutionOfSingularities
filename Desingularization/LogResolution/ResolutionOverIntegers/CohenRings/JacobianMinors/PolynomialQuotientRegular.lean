@@ -54,10 +54,10 @@ theorem mem_span_of_eval₂_eq_zero (hι : Function.Injective ι) (hxy : ι x * 
       intro N hN
       rw [hf', hg, coeff_sub, coeff_sub, coeff_C_mul_X_pow, coeff_C_mul_X_pow]
       rcases Nat.lt_or_ge d N with hN' | hN'
-      · rw [coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hd hN'), if_neg (by omega), if_neg (by omega)]; ring
+      · rw [coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hd hN'), ite_eq_right (by omega), ite_eq_right (by omega)]; ring
       · have : N = d := by omega
         subst this
-        rw [if_pos rfl, if_neg (by omega), ← hc']; ring
+        rw [ite_eq_left rfl, ite_eq_right (by omega), ← hc']; ring
     have hf'e : f'.eval₂ ι y = 0 := by
       simp only [hf', eval₂_sub, hf, eval₂_mul, eval₂_C, eval₂_X, eval₂_X_pow, hxy]
       ring

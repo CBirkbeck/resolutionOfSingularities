@@ -31,7 +31,7 @@ theorem inrDegreeZeroPart_mul (F G : MvPowerSeries (σ ⊕ β) R) : inrDegreeZer
       have e := congrArg (fun x => x (Sum.inr b)) hp
       simp only [Finsupp.add_apply] at e
       have := h b; omega
-    rw [coeff_inrDegreeZeroPart, coeff_inrDegreeZeroPart, if_pos h1, if_pos h2]
+    rw [coeff_inrDegreeZeroPart, coeff_inrDegreeZeroPart, ite_eq_left h1, ite_eq_left h2]
   · symm
     refine Finset.sum_eq_zero fun p hp => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
@@ -39,8 +39,8 @@ theorem inrDegreeZeroPart_mul (F G : MvPowerSeries (σ ⊕ β) R) : inrDegreeZer
     by_cases h1 : ∀ b, p.1 (Sum.inr b) = 0
     · by_cases h2 : ∀ b, p.2 (Sum.inr b) = 0
       · exfalso; apply h; intro b; rw [← hp, Finsupp.add_apply, h1, h2]
-      · rw [if_neg h2, mul_zero]
-    · rw [if_neg h1, zero_mul]
+      · rw [ite_eq_right h2, mul_zero]
+    · rw [ite_eq_right h1, zero_mul]
 
 theorem inrDegreeZeroPart_add (F G : MvPowerSeries (σ ⊕ β) R) : inrDegreeZeroPart (F + G) = inrDegreeZeroPart F + inrDegreeZeroPart G := by
   classical

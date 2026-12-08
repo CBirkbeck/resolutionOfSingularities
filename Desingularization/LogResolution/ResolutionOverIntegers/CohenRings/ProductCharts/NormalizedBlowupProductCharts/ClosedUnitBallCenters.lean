@@ -50,9 +50,9 @@ theorem point_eq_comap_and_toFun_eq_of_isRestriction {p : ℕ} [Fact p.Prime] {O
   unfold TiltPoint.seminorm
   by_cases hf : f ∈ τ.R
   · have hf' : ib f ∈ z.R := by rw [hτ.1] at hf; exact hf
-    rw [dif_pos hf, dif_pos hf', hτ.2 f hf hf']
+    rw [dite_eq_left hf, dite_eq_left hf', hτ.2 f hf hf']
   · have hf' : ib f ∉ z.R := by rw [hτ.1] at hf; exact hf
-    rw [dif_neg hf, dif_neg hf']
+    rw [dite_eq_right hf, dite_eq_right hf']
 
 def closedUnitBall {k K : Type u} [Field k] [Field K] [Algebra k K] (ζ : Desingularization.LogResolution.FFiniteRings.PDegree.GlobalPresentations.SeminormPoint k K) : Subalgebra k K where
   carrier := {x | x ∈ ζ.R ∧ ζ.v x ≤ 1}

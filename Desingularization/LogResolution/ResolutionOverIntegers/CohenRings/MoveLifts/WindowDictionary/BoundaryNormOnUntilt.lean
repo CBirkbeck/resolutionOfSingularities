@@ -25,7 +25,7 @@ theorem boundaryNormEqMonomialOnUntilt : BoundaryNormEqMonomialOnUntilt.{u} := b
   obtain ⟨hR, -, -, -, hη⟩ := hj
   have hle1 : ∀ f ∈ D.R, w'.v f ≤ 1 := by
     intro f hf
-    rw [hw'.2]; unfold UntiltPoint.seminorm; rw [dif_pos (hR ⟨f, hf⟩)]
+    rw [hw'.2]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hR ⟨f, hf⟩)]
     obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (D.ι ⟨f, hf⟩)
     rw [hη ⟨f, hf⟩ s hs]
     exact_mod_cast (cy.2.2.2.2.2.2 _).2 ⟨_, rfl⟩

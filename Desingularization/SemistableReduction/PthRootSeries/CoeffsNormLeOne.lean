@@ -11,7 +11,7 @@ variable {P : Type u} [NormedField P] [IsUltrametricDist P]
 def closedUnitBall (P : Type u) [NormedField P] [IsUltrametricDist P] : Subring P where
   carrier := {x | ‖x‖ ≤ 1}
   mul_mem' {a b} ha hb := by
-    simp only [Set.mem_setOf_eq, norm_mul] at *
+    simp only [Set.mem_ofPred_eq, norm_mul] at *
     exact mul_le_one₀ ha (norm_nonneg _) hb
   one_mem' := by simp
   add_mem' {a b} ha hb := (IsUltrametricDist.norm_add_le_max a b).trans (max_le ha hb)
@@ -120,7 +120,7 @@ lemma exists_eq_single_of_degree_eq_one (J : σ →₀ ℕ) (h : J.degree = 1) :
   refine ⟨i, Finsupp.ext fun j => ?_⟩
   by_cases hj : j = i
   · subst hj; simp [hJi]
-  · rw [Finsupp.single_apply, if_neg (Ne.symm hj)]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hj)]
     exact hrest j (Finset.mem_erase.2 ⟨hj, Finset.mem_univ _⟩)
 
 lemma coeff_single_one_prod_pow {a : σ → MvPowerSeries τ R} (ha : ∀ l, constantCoeff (a l) = 0)
@@ -130,15 +130,15 @@ lemma coeff_single_one_prod_pow {a : σ → MvPowerSeries τ R} (ha : ∀ l, con
       else 0 := by
   classical
   by_cases h1 : d.degree = 1
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     obtain ⟨l, rfl⟩ := exists_eq_single_of_degree_eq_one d h1
     rw [Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
+    · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     by_cases h0 : d = 0
-    · subst h0; simp only [Finsupp.prod_zero_index]; rw [coeff_one, if_neg]
+    · subst h0; simp only [Finsupp.prod_zero_index]; rw [coeff_one, ite_eq_right]
       intro h; have := congrArg (fun x => x m) h; simp at this
     · have hd2 : 2 ≤ d.degree := by
         have : d.degree ≠ 0 := fun h => h0 ((Finsupp.degree_eq_zero_iff d).1 h)
@@ -163,16 +163,16 @@ theorem coeff_single_one_subst {a : σ → MvPowerSeries τ R} (ha : ∀ l, cons
   rw [finsum_eq_sum_of_support_subset (s := Finset.univ.image fun l => Finsupp.single l 1)]
   · rw [Finset.sum_image (fun x _ y _ h => Finsupp.single_left_injective one_ne_zero h)]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [if_pos (by simp), Finset.sum_eq_single l]
+    rw [ite_eq_left (by simp), Finset.sum_eq_single l]
     · simp
-    · intro b _ hb; rw [if_neg]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
+    · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
     · simp
   · intro d hd
     simp only [Function.mem_support, ne_eq] at hd
     by_cases h1 : d.degree = 1
     · obtain ⟨l, rfl⟩ := exists_eq_single_of_degree_eq_one d h1
       simp
-    · rw [if_neg h1, mul_zero] at hd; exact absurd rfl hd
+    · rw [ite_eq_right h1, mul_zero] at hd; exact absurd rfl hd
 
 end
 

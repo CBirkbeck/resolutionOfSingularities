@@ -151,7 +151,7 @@ theorem countableNearbyFiberOfFinite : CountableNearbyFiberOfEssFiniteType.{u, v
     intro m
     have := finiteNearbyPointsAgreeingOnPBasis p g K Ω hg D t ht (Q : K →+* Ω) (1 - 1 / ((m : ℝ) + 1)) (sub_lt_self _ (by positivity)) hQ
     exact Set.Finite.of_finite_image (f := fun Q' : K →ₐ[k] Ω => (Q' : K →+* Ω))
-      (this.subset (by rintro _ ⟨Q', hQ', rfl⟩; exact hQ')) (AlgHom.coe_ringHom_injective.injOn)
+      (this.subset (by rintro _ ⟨Q', hQ', rfl⟩; exact hQ')) (AlgHom.toRingHom_injective.injOn)
   refine (Set.countable_iUnion fun m => (hfin m).countable).mono ?_
   rintro Q' ⟨hN, hQt⟩
   obtain ⟨θ, hθ, hb⟩ := id hN

@@ -32,12 +32,12 @@ private theorem shiftIndex_injective {f : ℕ → ℕ} (hf : Function.Injective 
   by_cases h1 : i = 0
   · by_cases h2 : i' = 0
     · omega
-    · rw [if_pos h1, if_neg h2] at hii
+    · rw [ite_eq_left h1, ite_eq_right h2] at hii
       omega
   · by_cases h2 : i' = 0
-    · rw [if_neg h1, if_pos h2] at hii
+    · rw [ite_eq_right h1, ite_eq_left h2] at hii
       omega
-    · rw [if_neg h1, if_neg h2] at hii
+    · rw [ite_eq_right h1, ite_eq_right h2] at hii
       have h3 : f (i - 1) = f (i' - 1) := by omega
       have h4 := hf h3
       omega
@@ -59,7 +59,7 @@ private theorem exists_injective_reindex_of_perm {α : Type*} {l l' : List α} (
       by_cases h1 : i = 0
       · subst h1
         simp
-      · rw [if_neg h1]
+      · rw [ite_eq_right h1]
         obtain ⟨j, rfl⟩ : ∃ j : ℕ, i = j + 1 := ⟨i - 1, by omega⟩
         simpa using hfget j
   | swap _u _v _t =>
@@ -72,7 +72,7 @@ private theorem exists_injective_reindex_of_perm {α : Type*} {l l' : List α} (
       · by_cases h2 : i = 1
         · subst h2
           simp
-        · rw [if_neg h1, if_neg h2]
+        · rw [ite_eq_right h1, ite_eq_right h2]
           obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = n + 2 := ⟨i - 2, by omega⟩
           simp
   | trans _hq₁ _hq₂ ih₁ ih₂ =>
@@ -781,9 +781,9 @@ theorem hasSNCWith_ker_cons_of_localCoordCondition [CharZero k] (p : P ⟶ Spec 
           exact Ideal.mem_span_singleton_self _
         exact hproper (hA.trans (span_coord_eq_top_of_mem_span hV (c'.restrict hVU') hne hmem))
   obtain ⟨a, ha0, has⟩ : ∃ a : ℕ → Option (Fin n), a 0 = some j₀ ∧ ∀ i, a (i + 1) = lab i :=
-    ⟨fun i => if i = 0 then some j₀ else lab (i - 1), if_pos rfl, fun i => by
+    ⟨fun i => if i = 0 then some j₀ else lab (i - 1), ite_eq_left rfl, fun i => by
       show (if i + 1 = 0 then some j₀ else lab (i + 1 - 1)) = lab i
-      rw [if_neg (by omega : ¬ (i + 1 = 0)), Nat.add_sub_cancel]⟩
+      rw [ite_eq_right (by omega : ¬ (i + 1 = 0)), Nat.add_sub_cancel]⟩
   refine ⟨U, hxU, n, c, a, insert j₀ S, ?_, ?_, ?_, ?_⟩
   · intro i hi j hj t hti htj
     cases i with

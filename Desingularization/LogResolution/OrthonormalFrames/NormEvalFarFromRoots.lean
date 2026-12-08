@@ -100,7 +100,7 @@ theorem one_le_norm_eval_of_forall_root_far (hiso : ∀ f, ‖ζ f‖ = Desingul
     exact hF i
   have h2 := norm_eval_sub_eval_le _ hFq hy1 hw
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have : (F.map Kj.subtype).eval (z a / z b) =
       (F.map Kj.subtype).eval y - ((F.map Kj.subtype).eval y - (F.map Kj.subtype).eval (z a / z b)) := by
     ring

@@ -89,7 +89,7 @@ noncomputable def mapCoeffs {Q : Type u} [NormedField Q] [Algebra k Q] (i : P �
   { (MvPowerSeries.map (i : P →+* Q)).comp ex.toRingHom with
     commutes' := fun c => by
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
+        MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe,
         RingHom.coe_coe, AlgHom.commutes, MvPowerSeries.algebraMap_apply, map_C] }
 
 lemma mapCoeffs_apply {Q : Type u} [NormedField Q] [Algebra k Q] (i : P →ₐ[k] Q) {σ : Type}

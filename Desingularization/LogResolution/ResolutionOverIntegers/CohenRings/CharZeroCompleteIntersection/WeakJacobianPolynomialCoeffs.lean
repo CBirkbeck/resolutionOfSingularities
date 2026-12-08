@@ -19,13 +19,13 @@ theorem sum_fin_C_coeff_mul_X_pow_eq (p : R[X]) (N : ℕ) (hN : ∀ n, N ≤ n �
   · rw [Finset.sum_eq_single ⟨n, hn⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hb (Fin.ext h.symm)
     · simp
   · rw [hN n (not_lt.1 hn)]
     refine Finset.sum_eq_zero fun i _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro h
     exact hn (h ▸ i.2)
 

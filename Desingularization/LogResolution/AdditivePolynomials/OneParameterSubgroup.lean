@@ -57,7 +57,7 @@ theorem map_comp_X_add_C_eq_mul_map_eval {p : ℕ} {κ : Type u} [Field κ] {J :
     · rw [Polynomial.coeff_sub, Polynomial.coeff_sub, hτf, taylor_coeff_of_natDegree_le _ _ hf]
       have : (ε (c a l)).coeff S.d = 0 := by
         simp only [ε, RingHom.comp_apply, Polynomial.coeff_C]
-        rw [if_neg (by have := S.hd; omega)]
+        rw [ite_eq_right (by have := S.hd; omega)]
       rw [this]; ring
   have he1 := S.G2 F T hT _ hst h0 hl hdeg
   have h1 : X' * Y⁻¹ = c := by

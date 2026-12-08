@@ -189,7 +189,7 @@ theorem stalkSubalgebra_normalizationModel_mem_spec (x' : Desingularization.Semi
     rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
     exact hg c
   unfold _root_.Desingularization.LogRegularModels.spec
-  rw [Set.mem_setOf_eq]
+  rw [Set.mem_ofPred_eq]
   refine ⟨Ideal.comap g (IsLocalRing.maximalIdeal _), inferInstance, le_antisymm ?_ ?_⟩
   · refine stalkSubalgebra_le _ _ _ (fun a => ?_)
     obtain ⟨b, t, ht, hbt⟩ := Desingularization.SemistableReduction.SchemeModels.Normalization.exists_mul_germ_eq_germ (hU'.preimage _) hx'W a

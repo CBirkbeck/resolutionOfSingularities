@@ -53,7 +53,7 @@ lemma coeff_sum_subst_substPowVar_mul_X_pow (hp : 1 ≤ p) (G : Fin p → MvPowe
   classical
   rw [map_sum]
   simp_rw [coeff_subst_substPowVar_mul_X_pow hp _ K (Fin.isLt _) a0.isLt, Fin.val_inj]
-  rw [Finset.sum_ite_eq' Finset.univ a0, if_pos (Finset.mem_univ _)]
+  rw [Finset.sum_ite_eq' Finset.univ a0, ite_eq_left (Finset.mem_univ _)]
 
 end
 

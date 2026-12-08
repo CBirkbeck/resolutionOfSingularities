@@ -42,7 +42,7 @@ theorem algebraicIndependent_of_ratiosAlgIndependent {ρ : ℕ} {F G : Fin ρ �
     intro c
     by_cases hc : c = 0
     · simp [lf, hc]
-    · simp only [lf, if_neg hc]; exact (IsLocalRing.residue_surjective c).choose_spec
+    · simp only [lf, ite_eq_right hc]; exact (IsLocalRing.residue_surjective c).choose_spec
   have hlf0 : ∀ c, ((lf c : z) : K) = 0 ↔ c = 0 := by
     intro c
     constructor

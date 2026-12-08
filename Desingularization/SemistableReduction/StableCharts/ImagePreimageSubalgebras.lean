@@ -79,7 +79,7 @@ theorem nnnorm_det_derivation_eq_mul_logJacobian [Desingularization.PerfectBaseF
     ext j j'
     simp [A]
   rw [← Matrix.det_transpose, hP, hAB, hB, hA, Matrix.det_mul, Matrix.det_transpose, Matrix.det_transpose,
-    nnnorm_mul, nnnorm_det_submatrix]
+    nnNorm_mul, nnnorm_det_submatrix]
 
 end
 end FieldRangeMonomialization

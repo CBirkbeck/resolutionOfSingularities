@@ -70,7 +70,7 @@ theorem exists_liesOver_mem_boundaryTube_idealNorm_eq (hB : ChartAxioms Λ) (hVa
       by_contra hU
       have h0 := (P.ker ⟨b, hbP⟩).2 hU
       have : wP.v (b : K) = 0 := by
-        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dif_pos hbP, h0]
+        rw [hwP.2]; unfold UntiltPoint.seminorm; rw [dite_eq_left hbP, h0]
         exact_mod_cast ((Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltFieldIsValued V P.ξ P.dist).2.2.2.2.1 0).2 rfl
       rw [hP1] at this; exact one_ne_zero this
     exact ⟨hbP, hU.2.1, hU.2.2, hP1, hw1⟩

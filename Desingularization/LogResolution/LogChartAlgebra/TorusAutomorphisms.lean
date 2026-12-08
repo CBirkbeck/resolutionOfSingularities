@@ -39,19 +39,19 @@ noncomputable def scale (χ : (Fin j → ℤ) → k) (x : K) : K :=
 
 lemma scale_of_mem_component (χ : (Fin j → ℤ) → k) {l : Fin j → ℤ} {x : K} (hx : x ∈ G.pc l) :
     scale G χ x = algebraMap k K (χ l) * x := by
-  rw [scale, dif_pos (mem_range_sumLinear G hx), scaleRange_of_mem_component G χ hx, Algebra.smul_def]
+  rw [scale, dite_eq_left (mem_range_sumLinear G hx), scaleRange_of_mem_component G χ hx, Algebra.smul_def]
 
 lemma scale_add (χ : (Fin j → ℤ) → k) {x y : K} (hx : x ∈ ⨆ l, G.pc l) (hy : y ∈ ⨆ l, G.pc l) :
     scale G χ (x + y) = scale G χ x + scale G χ y := by
   rw [← range_sumLinear] at hx hy
   have hxy := add_mem hx hy
-  rw [scale, scale, scale, dif_pos hx, dif_pos hy, dif_pos hxy, ← map_add]; rfl
+  rw [scale, scale, scale, dite_eq_left hx, dite_eq_left hy, dite_eq_left hxy, ← map_add]; rfl
 
 lemma scale_smul (χ : (Fin j → ℤ) → k) (c : k) {x : K} (hx : x ∈ ⨆ l, G.pc l) :
     scale G χ (c • x) = c • scale G χ x := by
   rw [← range_sumLinear] at hx
   have hcx := Submodule.smul_mem _ c hx
-  rw [scale, scale, dif_pos hx, dif_pos hcx, ← map_smul]; rfl
+  rw [scale, scale, dite_eq_left hx, dite_eq_left hcx, ← map_smul]; rfl
 
 lemma scale_zero (χ : (Fin j → ℤ) → k) : scale G χ 0 = 0 := by
   simpa using scale_of_mem_component G χ (l := 0) (Submodule.zero_mem _)

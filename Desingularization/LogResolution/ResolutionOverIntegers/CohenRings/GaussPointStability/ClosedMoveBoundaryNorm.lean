@@ -38,7 +38,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsMove (some N) X' P Q false) : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π Q = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P := by
   obtain ⟨hP, hQt, hball, -⟩ := hQ
   obtain ⟨c, j, j', τ, τ', hl, hl', hsc, hd⟩ := hball
-  rw [if_neg Bool.false_ne_true] at hd
+  rw [ite_eq_right Bool.false_ne_true] at hd
   have hd1 : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.chartDistance V c.C j j' : ℝ) < 1 := by
     exact_mod_cast hd.trans_lt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.ClosedMoveCenterChart.untiltIdealNorm_boundaryIdeal_pow_lt_one hN hP)
   rw [OpenMoveReflexivity.untiltIdealNorm_boundaryIdeal_eq_seminorm_monomial hB hPt hT hIP hOL hCy X' c hQt hl',

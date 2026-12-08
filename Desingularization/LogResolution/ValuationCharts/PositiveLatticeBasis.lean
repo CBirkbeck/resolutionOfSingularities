@@ -70,7 +70,7 @@ theorem existsPositiveLatticeBasis_of_perronPositiveBasis (h : Desingularization
     φ'.prod (LinearMap.codRestrict (LinearMap.ker φ) (LinearMap.id - sec ∘ₗ φ') hker)
   have hφk : ∀ x : LinearMap.ker φ, φ' x = 0 := fun x => Subtype.ext (by
     rw [hφ']; exact x.2)
-  let E : (Q × LinearMap.ker φ) ≃ₗ[ℤ] (Fin m → ℤ) := LinearEquiv.ofLinear f g'
+  let E : (Q × LinearMap.ker φ) ≃ₗ[ℤ] (Fin m → ℤ) := LinearEquiv.ofLinearMap f g'
     (by ext a : 1; simp [f, g'])
     (by
       apply LinearMap.ext

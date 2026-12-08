@@ -28,7 +28,7 @@ lemma norm_frobeniusEquiv_symm_le (x : P) {C : ℝ} (h : ‖x‖ ≤ C) :
   have hy : y ^ p = x := frobeniusEquiv_symm_pow_p (R := P) (p := p) (x := x)
   by_cases h1 : ‖y‖ ≤ 1
   · exact le_max_of_le_left h1
-  · push_neg at h1
+  · push Not at h1
     refine le_max_of_le_right (le_trans ?_ h)
     rw [← hy, norm_pow]
     calc ‖y‖ = ‖y‖ ^ 1 := (pow_one _).symm
@@ -56,7 +56,7 @@ theorem exists_eq_sum_X_pow_mul_pow_char (f : Desingularization.NonarchimedeanAn
   rw [Finset.sum_eq_single I₀]
   · have hle : Finsupp.equivFunOnFinite.symm (fun m => ((I₀ m : Fin p) : ℕ)) ≤ M := fun m => by
       simp [I₀]; exact Nat.mod_le _ _
-    rw [if_pos hle]
+    rw [ite_eq_left hle]
     let K₀ : Fin j →₀ ℕ := Finsupp.equivFunOnFinite.symm fun m => M m / p
     have hK : M - Finsupp.equivFunOnFinite.symm (fun m => ((I₀ m : Fin p) : ℕ)) = p • K₀ := by
       ext m; simp [K₀, I₀]; have := Nat.div_add_mod (M m) p; omega
@@ -98,7 +98,7 @@ lemma hasOrderAtLeast_one_of_constantCoeff_eq_zero {σ : Type} {R : Type u} [Nor
 
 lemma coeff_single_one_C {R : Type u} [CommRing R] (b : Fin j) (c : R) :
     coeff (Finsupp.single b 1) (C c : MvPowerSeries (Fin j) R) = 0 := by
-  rw [coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero)]
+  rw [coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero)]
 
 lemma degree_single_one (b : Fin j) : (Finsupp.single b 1 : Fin j →₀ ℕ).degree = 1 := by
   simp [Finsupp.degree_single]
@@ -181,7 +181,7 @@ lemma derivativeDefect_coordinate (b m : Fin j) : derivativeDefect G b (G.u m) =
   simp only [derivativeDefect, G.taylor_coordinate, partialDeriv_coordinate, map_add, coeff_single_one_C, zero_add, coeff_X]
   by_cases h : b = m
   · subst h; simp
-  · rw [if_neg, if_neg h, map_zero, sub_zero]
+  · rw [ite_eq_right, ite_eq_right h, map_zero, sub_zero]
     intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
 
 lemma derivativeDefect_prod_coordinate_pow (b : Fin j) (e : Fin j → ℕ) : derivativeDefect G b (∏ m, G.u m ^ e m) = 0 := by

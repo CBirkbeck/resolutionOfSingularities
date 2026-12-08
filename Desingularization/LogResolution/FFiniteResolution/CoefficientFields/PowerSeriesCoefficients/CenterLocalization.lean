@@ -128,7 +128,7 @@ theorem centerLocalization_isUnit_iff (hU : w U ≤ 1) (f : centerLocalization p
     have hb := valuation_le_one_of_mem_centerLocalization C hU ((u⁻¹ : (centerLocalization p w C U)ˣ) : centerLocalization p w C U)
     by_contra hne
     have hlt : w ((u : centerLocalization p w C U) : Ω) < 1 := lt_of_le_of_ne ha hne
-    have := mul_lt_one_of_nonneg_of_lt_one_left zero_le' hlt hb
+    have := mul_lt_one_of_nonneg_of_lt_one_left zero_le hlt hb
     rw [h2] at this
     exact lt_irrefl _ this
   · intro hw1

@@ -144,7 +144,7 @@ noncomputable def chainUpperBound (a0 : PartialCohenSubring p Ω κ B) (ha0 : a0
   have key : ∀ a ∈ c, ∀ x ∈ a.S, ι x = a.ι x := by
     intro a ha x hx
     have h : ∃ a ∈ c, x ∈ a.S := ⟨a, ha, hx⟩
-    simp only [ι, dif_pos h]
+    simp only [ι, dite_eq_left h]
     obtain ⟨h1, h2⟩ := Classical.choose_spec h
     rcases hc.total h1 ha with h3 | h3
     · exact (h3.2 x h2).symm
@@ -186,7 +186,7 @@ theorem le_chainUpperBound (a0 : PartialCohenSubring p Ω κ B) (ha0 : a0 ∈ c)
   refine ⟨fun x hx => ⟨a, ha, hx⟩, fun x hx => ?_⟩
   have h : ∃ a ∈ c, x ∈ a.S := ⟨a, ha, hx⟩
   show (if h : ∃ a ∈ c, x ∈ a.S then (Classical.choose h).ι x else 0) = a.ι x
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   obtain ⟨h1, h2⟩ := Classical.choose_spec h
   rcases hc.total h1 ha with h3 | h3
   · exact (h3.2 x h2).symm

@@ -23,7 +23,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have key := linearIndependent_iff'.1 hli {l, i}
     (fun x => if x = l then 1 else - algebraMap A (ResidueField A) c) (by
       rw [Finset.sum_pair hil]
-      simp [if_neg (Ne.symm hil), e2])
+      simp [ite_eq_right (Ne.symm hil), e2])
     l (Finset.mem_insert_self _ _)
   simp at key
 

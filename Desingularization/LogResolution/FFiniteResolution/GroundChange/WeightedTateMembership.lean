@@ -68,7 +68,7 @@ lemma summable_of_setOf_le_norm_finite {α : Type*} {t : α → H} (h : ∀ δ :
   rw [Filter.eventually_cofinite]
   refine (h δ hδ).subset ?_
   intro I hI
-  simp only [Set.mem_setOf_eq, dist_zero_right, not_lt] at hI ⊢
+  simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt] at hI ⊢
   exact hI
 
 lemma evalAtRing_add (a : σ → H) {f g : MvPowerSeries σ H} (hf : Summable (evalTerm a f))
@@ -253,7 +253,7 @@ lemma MemWeightedTate.of_C {R ε : ℝ} (c : E) : MemWeightedTate R ε (MvPowerS
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton 0).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_C]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_C]; exact ite_eq_right h)
 
 lemma MemWeightedTate.one {R ε : ℝ} : MemWeightedTate R ε (1 : MvPowerSeries (Fin m ⊕ Fin M1) E) := by
   simpa using (MemWeightedTate.of_C (R := R) (ε := ε) (m := m) (M1 := M1) (1 : E))
@@ -262,7 +262,7 @@ lemma MemWeightedTate.of_X {R ε : ℝ} (i : Fin m ⊕ Fin M1) : MemWeightedTate
   classical
   refine MemWeightedTate.of_finite ((Set.finite_singleton (Finsupp.single i 1)).subset fun I hI => ?_)
   by_contra h
-  exact hI (by rw [MvPowerSeries.coeff_X]; exact if_neg h)
+  exact hI (by rw [MvPowerSeries.coeff_X]; exact ite_eq_right h)
 
 lemma MemWeightedTate.sum {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 ≤ ε) {ι : Type*} (s : Finset ι)
     (f : ι → MvPowerSeries (Fin m ⊕ Fin M1) E) (h : ∀ i ∈ s, MemWeightedTate R ε (f i)) : MemWeightedTate R ε (∑ i ∈ s, f i) := by
@@ -285,7 +285,7 @@ noncomputable def restrictX (I : Fin m ⊕ Fin M1 →₀ ℕ) : Fin m →₀ ℕ
 lemma inlMultiIndex_apply_inl (J : Fin m →₀ ℕ) (l : Fin m) : inlMultiIndex (M1 := M1) J (Sum.inl l) = J l :=
   Finsupp.mapDomain_apply_of_injective Sum.inl_injective _ _
 lemma inlMultiIndex_apply_inr (J : Fin m →₀ ℕ) (r : Fin M1) : inlMultiIndex (M1 := M1) J (Sum.inr r) = 0 :=
-  Finsupp.mapDomain_notin_range _ _ (by simp)
+  Finsupp.mapDomain_of_notMem_range _ _ (by simp)
 lemma restrictX_apply (I : Fin m ⊕ Fin M1 →₀ ℕ) (l : Fin m) : restrictX I l = I (Sum.inl l) := rfl
 lemma restrictX_inlMultiIndex (J : Fin m →₀ ℕ) : restrictX (inlMultiIndex (M1 := M1) J) = J := by
   ext l; rw [restrictX_apply, inlMultiIndex_apply_inl]
@@ -322,7 +322,7 @@ lemma restrictYZero_one : restrictYZero (1 : MvPowerSeries (Fin m ⊕ Fin M1) E)
   by_cases hJ : J = 0
   · subst hJ; simp [inlMultiIndex]
   · have : inlMultiIndex (M1 := M1) J ≠ 0 := fun h => hJ (inlMultiIndex_injective (h.trans (by simp [inlMultiIndex])))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma restrictYZero_X_inl (l : Fin m) : restrictYZero (X (Sum.inl l) : MvPowerSeries (Fin m ⊕ Fin M1) E) = X l := by
   classical
@@ -330,9 +330,9 @@ lemma restrictYZero_X_inl (l : Fin m) : restrictYZero (X (Sum.inl l) : MvPowerSe
   rw [coeff_restrictYZero, MvPowerSeries.coeff_X, MvPowerSeries.coeff_X]
   have hs : inlMultiIndex (M1 := M1) (Finsupp.single l 1) = Finsupp.single (Sum.inl l) 1 := Finsupp.mapDomain_single
   by_cases hJ : J = Finsupp.single l 1
-  · subst hJ; rw [if_pos hs, if_pos rfl]
+  · subst hJ; rw [ite_eq_left hs, ite_eq_left rfl]
   · have : inlMultiIndex (M1 := M1) J ≠ Finsupp.single (Sum.inl l) 1 := fun h => hJ (inlMultiIndex_injective (h.trans hs.symm))
-    rw [if_neg hJ, if_neg this]
+    rw [ite_eq_right hJ, ite_eq_right this]
 
 lemma restrictYZero_mul (f g : MvPowerSeries (Fin m ⊕ Fin M1) E) : restrictYZero (f * g) = restrictYZero f * restrictYZero g := by
   classical
@@ -371,7 +371,7 @@ lemma restrictYZero_ofXSeries (g : MvPowerSeries (Fin m) E) : restrictYZero (ofX
   ext J
   rw [coeff_restrictYZero]
   show (if ∀ r, inlMultiIndex (M1 := M1) J (Sum.inr r) = 0 then coeff (restrictX (inlMultiIndex J)) g else 0) = _
-  rw [if_pos (fun r => inlMultiIndex_apply_inr J r), restrictX_inlMultiIndex]
+  rw [ite_eq_left (fun r => inlMultiIndex_apply_inr J r), restrictX_inlMultiIndex]
 
 lemma finite_coeff_ne_zero_ofXSeries (g : MvPowerSeries (Fin m) E) (h : {J | coeff J g ≠ 0}.Finite) :
     {I | coeff I (ofXSeries (M1 := M1) g) ≠ 0}.Finite := by
@@ -379,9 +379,9 @@ lemma finite_coeff_ne_zero_ofXSeries (g : MvPowerSeries (Fin m) E) (h : {J | coe
   refine (h.image inlMultiIndex).subset fun I hI => ?_
   have hI' : (if ∀ r, I (Sum.inr r) = 0 then coeff (restrictX I) g else 0) ≠ 0 := hI
   by_cases hc : ∀ r, I (Sum.inr r) = 0
-  · rw [if_pos hc] at hI'
+  · rw [ite_eq_left hc] at hI'
     exact ⟨restrictX I, hI', inlMultiIndex_restrictX_of_inr_eq_zero I hc⟩
-  · rw [if_neg hc] at hI'; exact absurd rfl hI'
+  · rw [ite_eq_right hc] at hI'; exact absurd rfl hI'
 
 end
 
@@ -406,7 +406,7 @@ lemma isRestricted_one {σ : Type} : Desingularization.NonarchimedeanAnalysis.Is
   refine (Set.finite_singleton 0).subset fun J hJ => ?_
   have hJ' : δ ≤ ‖coeff J (1 : MvPowerSeries σ E)‖ := hJ
   by_contra h
-  rw [MvPowerSeries.coeff_one, if_neg (by simpa using h), norm_zero] at hJ'
+  rw [MvPowerSeries.coeff_one, ite_eq_right (by simpa using h), norm_zero] at hJ'
   linarith
 
 lemma norm_coeff_X_sub_one_le {σ : Type} (s : σ) (J : σ →₀ ℕ) : ‖coeff J (X s - 1 : MvPowerSeries σ E)‖ ≤ 1 := by
@@ -432,7 +432,7 @@ lemma finite_setOf_coeff_truncNormGE_ne_zero {σ : Type} {g : MvPowerSeries σ E
   refine (hg η hη).subset fun J hJ => ?_
   have hJ' : (if η ≤ ‖coeff J g‖ then coeff J g else 0) ≠ 0 := hJ
   by_contra h
-  exact hJ' (if_neg h)
+  exact hJ' (ite_eq_right h)
 
 lemma norm_coeff_sub_truncNormGE_le {σ : Type} (g : MvPowerSeries σ E) {η : ℝ} (hη : 0 ≤ η) (J : σ →₀ ℕ) :
     ‖coeff J (g - truncNormGE g η)‖ ≤ η := by

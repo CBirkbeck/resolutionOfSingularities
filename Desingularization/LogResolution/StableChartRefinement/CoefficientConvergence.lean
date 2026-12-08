@@ -12,12 +12,12 @@ theorem exists_span_le_closedBallIdeal (I : Ideal A) (s : Finset A) (hs : ∀ g 
   refine ⟨((s.sup fun g => ‖π g‖₊ : NNReal) : ℝ), NNReal.coe_nonneg _, ?_, Ideal.span_le.2 fun g hg => ?_⟩
   · have : s.sup (fun g => ‖π g‖₊) < 1 := (Finset.sup_lt_iff (by norm_num)).2 fun g hg => by
       have := hπ.2 g (hs g hg)
-      rw [← NNReal.coe_lt_coe, coe_nnnorm]
+      rw [← NNReal.coe_lt_coe, coe_nnNorm]
       simpa using this
     exact_mod_cast this
   · show ‖π g‖ ≤ _
     have := Finset.le_sup (f := fun g => ‖π g‖₊) (Finset.mem_coe.1 hg)
-    rw [← coe_nnnorm]
+    rw [← coe_nnNorm]
     exact_mod_cast this
 
 theorem norm_coeff_le_pow_of_mem_map_pow (π : A →+* F) (hπ1 : ∀ a, ‖π a‖ ≤ 1) (I₀ : Ideal A) (θ : ℝ) (h0 : 0 ≤ θ)

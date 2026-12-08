@@ -42,7 +42,7 @@ theorem exists_isTaylorExpansionInCoords (β : Fin j → Desingularization.Nonar
   have hAv : ∀ m l, boundedInclusion j P (AO m l) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv l (β m) := by
     intro m l
     show ((coeff (Finsupp.single l 1) (EO m) : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.boundedSeries (Fin j) P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) = _
-    rw [hEO, coeff_liftToBounded, map_sub, coeff_single_one_taylorRingHom, coeff_C, if_neg, sub_zero]
+    rw [hEO, coeff_liftToBounded, map_sub, coeff_single_one_taylorRingHom, coeff_C, ite_eq_right, sub_zero]
     exact Finsupp.single_ne_zero.2 one_ne_zero
   have hdetv : boundedInclusion j P AO.det = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β := by
     rw [RingHom.map_det]

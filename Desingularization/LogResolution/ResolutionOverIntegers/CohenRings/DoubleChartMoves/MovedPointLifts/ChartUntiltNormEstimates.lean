@@ -130,14 +130,14 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨hTm, hmul, -, -, -, -, -, -, -, hunit, -⟩ := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation V _ hξ
   by_cases hl : l ∈ C.xs
   · obtain ⟨w, hw, he⟩ := hj.1 l hl
-    simp only [StrictLogChart.logFactor, if_pos hl]
+    simp only [StrictLogChart.logFactor, ite_eq_left hl]
     rw [he, hmul, hTm, hunit _ hw, mul_one]
     intro h0
     apply hj.2.1
     refine Finset.prod_eq_zero (Finset.mem_univ l) ?_
     rw [V.eq_zero _ h0]
     exact zero_pow (by have := C.α_pos l hl; omega)
-  · simp only [StrictLogChart.logFactor, if_neg hl, map_one]
+  · simp only [StrictLogChart.logFactor, ite_eq_right hl, map_one]
     rw [hunit _ isUnit_one]
     exact one_ne_zero
 
@@ -158,9 +158,9 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       j'' (C''.logFactor l) * j'' (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.refinementCoordFactor (C₁ := C₁) (C'' := C'') ι e l) := by
     by_cases hl : l ∈ C''.xs
     · have h2 : e l ∈ C₁.xs := hR.2 l hl
-      simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.refinementCoordFactor, if_pos hl, StrictLogChart.logFactor, if_pos h2, map_one, mul_one]
+      simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.refinementCoordFactor, ite_eq_left hl, StrictLogChart.logFactor, ite_eq_left h2, map_one, mul_one]
       rw [hR.1 l]
-    · simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.refinementCoordFactor, if_neg hl, StrictLogChart.logFactor, map_one, one_mul]
+    · simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.refinementCoordFactor, ite_eq_right hl, StrictLogChart.logFactor, map_one, one_mul]
   rw [hν]; ring
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.ChartDistanceEstimates.teichmuller_sub_mem_span_of_isOpenUnitBallPoint (V : PerfectCompleteValuation p O) (C'' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n'' S'') (j'' jbb : S'' →+* WittVector p O)

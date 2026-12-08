@@ -59,7 +59,7 @@ theorem thetaPushOnChart_close_at_basePoint (hB : LargeField k Ω) [CompleteSpac
     rw [hV1, hV2 b g hg, norm_sub_rev] at this
     exact this
   · have := hc2 i ⟨((b : K) : Ω), localRing_le_productChartRing X.C₁ b.2⟩ hb
-    rw [hV1, hV2 b g hg, ← nnnorm_neg, neg_sub] at this
+    rw [hV1, hV2 b g hg, ← nnNorm_neg, neg_sub] at this
     exact this
 
 theorem exists_algHom_eq_thetaPushOnChart [CompleteSpace Ω] (Y : PushedEmbedding X) (hF : PushedEmbeddingSpec Y) (hga : IsGaussTuple (normValuation Ω) K.val a 1) (c₀ : Fin X.e → Ω)

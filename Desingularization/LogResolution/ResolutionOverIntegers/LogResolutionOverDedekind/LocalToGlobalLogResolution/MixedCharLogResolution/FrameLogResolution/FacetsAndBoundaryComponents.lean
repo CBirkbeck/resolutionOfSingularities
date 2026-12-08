@@ -143,9 +143,9 @@ theorem exists_isFacetFunctional_of_mem_components (hB : ChartAxioms k) (hVar : 
   have hex : ∃ φ : (Fin r → ℤ) →+ ℤ, IsFacetFunctional (Q : Set (Fin r → ℤ)) φ ∧ ∀ u ∈ Q, u ∈ Uξ → φ u = 0 := by
     by_contra hno
     obtain ⟨a₁, ha₁, a₂, ha₂, hU₂, heq⟩ := convexDualityForFaces r Q Uξ T.toric
-      (by simp only [Uξ, Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one ξ)
+      (by simp only [Uξ, Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_zero]; exact isUnitIn_one ξ)
       (fun a ha b hb => by
-        simp only [Uξ, Set.mem_setOf_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQξ a ha) (hQξ b hb))
+        simp only [Uξ, Set.mem_ofPred_eq, Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.BoundedMonomialCoordinates.ToricChartComponents.unitMonomial_add]; exact isUnitIn_mul_iff (hQξ a ha) (hQξ b hb))
       (-β) (fun φ hφ hφU => absurd ⟨φ, hφ, hφU⟩ hno)
     have ha₂' : a₂ = a₁ + β := by
       rw [← sub_eq_zero, show a₂ - (a₁ + β) = -(a₁ - a₂) - β by abel, ← heq]; abel

@@ -106,12 +106,12 @@ theorem monoidAlgebraLift_ne_zero_of_isUnitIn_evalMonomials (f : AddMonoidAlgebr
         simp only [Y, AddSubmonoidClass.coe_finsetSum, Finset.mul_sum]
         apply Finset.sum_congr rfl; intro q _
         by_cases hq : (q : Fin r → ℤ) ∈ unitFaceOfLocalization A' P' e Q' ∧ faceLatticeMap κ (q : Fin r → ℤ) = v
-        · rw [if_pos hq, if_pos hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
+        · rw [ite_eq_left hq, ite_eq_left hq, Subalgebra.coe_mul, Subalgebra.coe_inclusion,
             coe_sectionShiftedMonomial_of_mem_unitFace hA' hP' hAQ hQQ' κ sec hker hκs hq.1, hq.2]
           have : unitMonomial e (sec v : Fin r → ℤ) * unitMonomial e ((q : Fin r → ℤ) - (sec v : Fin r → ℤ)) = unitMonomial e q := by
             rw [← unitMonomial_add]; congr 1; abel
           rw [mul_left_comm, this]
-        · rw [if_neg hq, if_neg hq]; simp
+        · rw [ite_eq_right hq, ite_eq_right hq]; simp
       rw [heq]
       exact mul_mem_spanIn (unitMonomial_mem_localizationAt_of_mem_span hA' hP' (sec v).2) (nonunitMonomialIdeal_contractIdeal_subset hA' hP' hAQ hQQ' (hY v))
     · apply sum_mem_spanIn; intro q hq

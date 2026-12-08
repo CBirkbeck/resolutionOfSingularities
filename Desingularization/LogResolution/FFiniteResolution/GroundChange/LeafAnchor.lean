@@ -78,7 +78,7 @@ theorem anchorFlowCoeff_of_anchorStart_of_movingCoordMem (hA : FlowMovesApproxHo
   have h1 := hbd (Y.T.an.s0 i) 1 one_pos
   rw [hmv] at h1
   simp only [map_add, PowerSeries.coeff_C, PowerSeries.coeff_C_mul, PowerSeries.coeff_one_X, mul_one,
-    one_ne_zero, if_false, zero_add] at h1
+    one_ne_zero, ite_false, zero_add] at h1
   exact lt_of_le_of_lt h1 hρ₃
 
 theorem leafStep_of_leaf_of_anchorStart_of_movingCoordMem (hH : FiberSystemCloseToConstantAtFlowStart k p) (hA : FlowMovesApproxHomBounded k p) (hLay : LastCoordMemExactBasis k p) : FiberSystemCloseToConstantAtFlowStartOfWound k p :=
@@ -216,7 +216,7 @@ theorem leafAnchor_of_anchorStart_of_orthonormalFlat (hA : FlowMovesApproxHomBou
     · exfalso; apply hnp
       show (A.s0 (σ0 i).1 : K) = Desingularization.LogResolution.ArtinSchreierFlows.lastCoord t hj
       have hlt' := (Fin.cast Y.l_eq i').isLt
-      have hce : ((Fin.cast Y.l_eq i' : Fin (j + 1)) : ℕ) = (i' : ℕ) := Fin.coe_cast Y.l_eq i'
+      have hce : ((Fin.cast Y.l_eq i' : Fin (j + 1)) : ℕ) = (i' : ℕ) := Fin.val_cast Y.l_eq i'
       rw [hi']; unfold Desingularization.LogResolution.ArtinSchreierFlows.lastCoord; congr 1; ext; simp; omega
   have has0 : ∀ i, ((al' (s0' i) : Z.κ.fieldRange) : Z.E.Q) = (Z.E.i.comp η).toRingHom (s0' i) := by
     intro i
@@ -252,11 +252,11 @@ theorem movingCoord_mem_anchorBasis [CharP k p] : LastCoordMemExactBasis k p := 
     have hi := i.2
     rw [hGs i]
     by_cases h : (i : ℕ) < e0g
-    · rw [if_pos h, seqOfFin, dif_pos (by omega)]
+    · rw [ite_eq_left h, seqOfFin, dite_eq_left (by omega)]
       congr 1
       ext
       simp [g, h]
-    · rw [if_neg h, seqOfFin, dif_pos (by omega)]
+    · rw [ite_eq_right h, seqOfFin, dite_eq_left (by omega)]
       congr 1
       ext
       simp [g, h]

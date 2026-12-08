@@ -68,7 +68,7 @@ theorem exists_polynomial_approx_of_norm_coeff_le_one {g : PowerSeries P} (hg0 :
       · linarith
       · simp))
   have hFe : ‖F.coeff e‖ = 1 := by
-    rw [hFc, if_pos (Nat.lt_succ_self e)]
+    rw [hFc, ite_eq_left (Nat.lt_succ_self e)]
     have hlt : ‖(if e = 1 then π' else 0)‖ < ‖PowerSeries.coeff e g‖ := by
       rw [hge1]; split_ifs
       · linarith
@@ -78,14 +78,14 @@ theorem exists_polynomial_approx_of_norm_coeff_le_one {g : PowerSeries P} (hg0 :
     apply natDegree_eq_of_le_of_coeff_ne_zero
     · rw [natDegree_le_iff_coeff_eq_zero]; intro n hn
       have hn' : e < n := by exact_mod_cast hn
-      rw [hFc, if_neg (by omega), if_neg (by omega), add_zero]
+      rw [hFc, ite_eq_right (by omega), ite_eq_right (by omega), add_zero]
     · intro h; rw [h, norm_zero] at hFe; norm_num at hFe
   refine ⟨F, e - 1, by omega, by rw [leadingCoeff, hdeg, hFe], fun j => by rw [hFc]; exact hnorm_add j,
-    by rw [hFc, if_pos (by omega), if_neg (by omega), add_zero, PowerSeries.coeff_zero_eq_constantCoeff_apply, hg0],
+    by rw [hFc, ite_eq_left (by omega), ite_eq_right (by omega), add_zero, PowerSeries.coeff_zero_eq_constantCoeff_apply, hg0],
     fun h => ?_, ϑ, by positivity, hϑ1, fun n => ?_⟩
   · have h0 : (derivative F).coeff 0 = 0 := by rw [h, Polynomial.coeff_zero]
     simp only [coeff_derivative, Nat.cast_zero, zero_add, mul_one] at h0
-    rw [hFc, if_pos (by omega), if_pos rfl] at h0
+    rw [hFc, ite_eq_left (by omega), ite_eq_left rfl] at h0
     exact hπ'ne h0
   · rw [map_sub, Polynomial.coeff_coe, hFc]
     split_ifs with h1 h2

@@ -94,7 +94,7 @@ lemma norm_coeff_inv_le {f : PolydiscSeries j P} (hf : HasConstantNorm f) (K : F
     | zero =>
       intro K hK
       have : K = 0 := (Finsupp.degree_eq_zero_iff K).1 (by omega)
-      rw [this, coeff_inv, if_pos rfl, norm_inv]
+      rw [this, coeff_inv, ite_eq_left rfl, norm_inv]
     | succ N ih =>
       intro K hK
       rw [coeff_inv]

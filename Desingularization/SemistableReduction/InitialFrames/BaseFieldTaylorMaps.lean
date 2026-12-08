@@ -33,7 +33,7 @@ lemma coeffsNormLeOne_sub_C {σ : Type} {F : Type u} [NormedField F] (f : MvPowe
   · subst hI
     rw [coeff_zero_eq_constantCoeff_apply, map_sub, h0, constantCoeff_C, sub_self, norm_zero]
     exact zero_le_one
-  · rw [map_sub, coeff_C, if_neg hI, sub_zero]
+  · rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact h I
 
 theorem taylorMap_eq_subst_taylorCoordSubCoord [Fact p.Prime] [CharP k p] (L : FieldTower S₀ hj w₀ E)

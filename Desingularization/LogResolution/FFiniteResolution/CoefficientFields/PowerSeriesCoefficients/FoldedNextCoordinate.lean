@@ -147,9 +147,9 @@ theorem ringHom_apply_coord_mem_of_pow_mem {κ : Subfield Ω} {l : IntermediateF
         rw [hDwS]; split_ifs <;> simp [hx]
       rw [hsD] at hsh
       cases hwl : wlog
-      · simp only [hwl, if_false, mul_one, Bool.false_eq_true] at hsh ⊢
+      · simp only [hwl, ite_false, mul_one, Bool.false_eq_true] at hsh ⊢
         rw [← hsh, one_mul, ← mul_pow, inv_mul_cancel₀ hsh0, one_pow]
-      · simp only [hwl, if_true] at hsh ⊢
+      · simp only [hwl, ite_true] at hsh ⊢
         have hx0' := hx0 hwl
         have e : (Polynomial.derivative Q).eval₂ L.subtype x = sig hl / x := by
           rw [hsh]; field_simp

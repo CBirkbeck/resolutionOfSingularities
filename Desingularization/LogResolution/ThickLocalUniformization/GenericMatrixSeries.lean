@@ -115,7 +115,7 @@ theorem matrixEntrySeries_single (φ : MvPowerSeries (Fin s) κ) (J L : Fin n) (
   have h1 : ∑ q', (Finsupp.single q 1 : Fin k →₀ ℕ) q' = 1 := by simp [Finsupp.single_apply]
   rw [h1, finsuppAntidiag_univ_one, Finset.sum_image (fun a _ b _ h => Finsupp.single_left_injective one_ne_zero h)]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [genericMonomial, genericMonomialOfList_single e i _ (List.nodup_finRange s) (List.mem_finRange i), genericMatrix, coeff_X']
+  rw [genericMonomial, genericMonomialOfList_single e i _ (List.nodup_finRange s) (List.mem_finRange i), genericMatrix, coeff_X]
   simp only [Finsupp.single_left_inj (one_ne_zero : (1 : ℕ) ≠ 0)]
   split_ifs <;> simp
 
@@ -169,7 +169,7 @@ theorem hasSum_eval_genericMonomial_matrixEntrySeries (α : κ →+* F) (hα : �
     obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one hε hθ1
     rw [Filter.eventually_cofinite]
     refine ((hfin s N).prod (hfin k N)).subset fun x hx => ?_
-    simp only [Set.mem_setOf_eq, dist_zero_right, not_lt] at hx
+    simp only [Set.mem_ofPred_eq, dist_zero_right, not_lt] at hx
     have h2 : ∑ q, x.2 q ≤ N := by
       by_contra hc
       exact absurd (hx.trans ((hb x).trans (pow_le_pow_of_le_one hθ0 hθ1.le (by omega)))) (not_le.2 hN)

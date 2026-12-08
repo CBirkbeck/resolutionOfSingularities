@@ -39,10 +39,10 @@ theorem exists_local_generators_prod_pow_orderAlong (hm0 : MonomialIdealIntersec
   have hyg : ∀ i, P i ≤ p → y i ∈ homogeneousElements G (P i) ∧ y i ≠ 0 ∧
       spanIn (localizationAt A p) (idealSet (P i)) = spanIn (localizationAt A p) {y i} := by
     intro i hi
-    have hyi : y i = (hg i hi).choose := dif_pos hi
+    have hyi : y i = (hg i hi).choose := dite_eq_left hi
     rw [hyi]
     exact (hg i hi).choose_spec
-  have hy1 : ∀ i, ¬ P i ≤ p → y i = 1 := fun i hi => dif_neg hi
+  have hy1 : ∀ i, ¬ P i ≤ p → y i = 1 := fun i hi => dite_eq_right hi
   obtain ⟨β, hβ⟩ := exists_spanIn_eq_prod_pow d.sub hp hx hJ P d.surj y fun i hi => (hyg i hi).2.2
   refine ⟨y, hyg, hy1, ?_⟩
   rw [hβ]

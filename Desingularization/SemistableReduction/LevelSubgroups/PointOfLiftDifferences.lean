@@ -19,7 +19,7 @@ lemma exists_le_lt_of_tendsto_zero {f : ℕ → ℝ} (hf : Tendsto f atTop (𝓝
   refine ⟨max δ (R / 2), le_max_of_le_left hδ0, max_lt hδR (by linarith), fun m hm => ?_⟩
   rcases lt_or_ge m M with hmM | hmM
   · have := hδ ⟨m, hmM⟩
-    simp only [hm.ne', if_false] at this
+    simp only [hm.ne', ite_false] at this
     exact this.trans (le_max_left _ _)
   · have := hM m hmM
     rw [Real.dist_eq, sub_zero] at this
@@ -46,7 +46,7 @@ lemma norm_coeff_le_norm_pointOfLift_sub (y : CC) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ ≤ ‖pointOfLift hφ u hu.1.le y - y‖ := by
   rw [pointOfLift_sub_eq_evalAt hφ hu.1.le]
   have := norm_coeff_le_norm_evalAt hu (isRestricted_sub (isRestricted_of_isRestrictedSeriesLift hφ y) (isRestricted_C (y : P))) (fun j => ?_) m
-  · rwa [coeff_sub_C hφ hu.1.le, if_neg hm.ne'] at this
+  · rwa [coeff_sub_C hφ hu.1.le, ite_eq_right hm.ne'] at this
   · rw [coeff_sub_C hφ hu.1.le]
     split_ifs
     · exact zero_mem _

@@ -38,11 +38,11 @@ theorem exists_chart_logLift_of_monomial_associated {p n n' : ℕ} [Fact p.Prime
     (fun i => if i ∈ C.xs then (∏ l, C1.coord l ^ a i l) * u i else lift (E1.ι (jA (x i)))) (fun i => by
       rw [hφ0 _ _ (hx i).symm]
       split_ifs with hi
-      · simp only [u, if_pos hi]; rw [map_mul, hlift, ← hmono, ← map_mul, hxw i hi]
+      · simp only [u, ite_eq_left hi]; rw [map_mul, hlift, ← hmono, ← map_mul, hxw i hi]
       · exact hlift _)
   have hl : ∀ a s, Ideal.Quotient.mk _ s = E.ι a → Ideal.Quotient.mk _ (Φ s) = E1.ι (jA a) := fun a s hs =>
     (RingHom.congr_fun hΦ s).trans (hφ0 a s hs)
-  have hΦx : ∀ i ∈ C.xs, Φ (C.coord i) = (∏ l, C1.coord l ^ a i l) * u i := fun i hi => by rw [hΦt, if_pos hi]
+  have hΦx : ∀ i ∈ C.xs, Φ (C.coord i) = (∏ l, C1.coord l ^ a i l) * u i := fun i hi => by rw [hΦt, ite_eq_left hi]
   have hΦπ : Φ (∏ i, C.coord i ^ C.α i) = (∏ l, C1.coord l ^ β l) * ∏ i ∈ C.xs, u i ^ C.α i := by
     rw [map_prod]; simp_rw [map_pow, hβ]
     exact Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.AdjoinInverseChart.prod_pow_eq_monomial_mul_prod C.xs C.α C.α_zero a C1.coord u (fun i => Φ (C.coord i)) hΦx
@@ -91,7 +91,7 @@ theorem exists_chart_logLift_of_monomial_associated {p n n' : ℕ} [Fact p.Prime
         · exact hβ0 i hi l (by rw [hxs] at hl; simpa using hl)
         · rfl
       u := u, u_unit := hu
-      hx := fun i hi => by simp only [hi, if_true, ht]; exact hΦx i hi
+      hx := fun i hi => by simp only [hi, ite_true, ht]; exact hΦx i hi
       v := 1, v_unit := isUnit_one
       map_equation_eq_unit_mul := by rw [one_mul, ← hv, ← hFF, StrictLogChart.definingEquation, StrictLogChart.monomial, hg]; simp only [ht, hα]
       wπ := ∏ i ∈ C.xs, u i ^ C.α i, wπ_unit := IsUnit.prod_iff.2 fun i _ => (hu i).pow _

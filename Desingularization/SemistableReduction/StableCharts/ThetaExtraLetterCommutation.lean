@@ -49,14 +49,14 @@ theorem exists_norm_thetaLetter_extraLetter_comm_le (hB : LargeField k Ω) (hK :
   have hM2 := moves_letterOfFamily_act hB hK hG hlet _ hQs (fun i => thetaLetter_act_tuple Lt true isIsometric_val hs i) hL2 hc0
   rw [val_comp_inclusionAdjoin] at hM1
   rw [thetaLetter_act_val_comp_inclusionAdjoin Lt true hs] at hM2
-  simp only [if_true] at hM2
+  simp only [ite_true] at hM2
   have hN := TH.comm t hlet.1 K.val _ s _ _ isOverValuation_val hs hM1 hM2
   refine exists_norm_sub_le_of_isNear hG hY (fun i => ?_) ?_
   · rw [extraLetter_act_tuple Lt l hQs hc, thetaLetter_act_tuple Lt true isIsometric_val hs, thetaLetter_act_tuple Lt true hAc hs, extraLetter_act_tuple Lt l isIsometric_val hc]
   · have e1 : ((Lt.Θ' true).act ((Lt.A' l).act (adjoinTuple K a).val c) s).comp (inclusionAdjoin K a) =
         Θ.act ((ℓA l).act K.val ![c ⟨0, Lt.he⟩]) s := by
       rw [thetaLetter_act_comp_inclusionAdjoin Lt true hAc hs]
-      simp only [if_true]
+      simp only [ite_true]
       congr 1
       ext f
       rw [AlgHom.comp_apply, extraLetter_act_inclusionAdjoin Lt l isIsometric_val hc, val_comp_inclusionAdjoin]

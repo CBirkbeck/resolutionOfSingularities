@@ -31,7 +31,7 @@ theorem gaussNorm_monomial (c : ι → ℝ) (hc : ∀ a, 0 ≤ c a) (w : Desingu
     · rw [h]
     · rw [toFun_zero, zero_mul]; exact mul_nonneg (w.nonneg g) (radiusPow_nonneg c hc D)
   · have := le_gaussNorm c w (MvPolynomial.monomial D g : MvPolynomial ι K) D
-    rwa [MvPolynomial.coeff_monomial, if_pos rfl] at this
+    rwa [MvPolynomial.coeff_monomial, ite_eq_left rfl] at this
 
 theorem gaussNorm_eq_mul_of_radiusRatio_eq (c c' : ι → ℝ) (hc' : ∀ a, 0 < c' a) (w : Desingularization.LogRegularModels.SeminormPoint k K) (P : MvPolynomial ι K) {r : ℝ} (hr : 0 < r)
     (hρ : ∀ d ∈ P.support, radiusRatio c c' d = r) : gaussNorm c w P = r * gaussNorm c' w P := by
@@ -85,7 +85,7 @@ theorem hasConstantRatioMulMonomial_mul {c c' : ι → ℝ} {x y : K'} (hx : Has
   refine ⟨P * Q, D + D', coeffsIn_mul hP hQ, ?_, fun d hd => ?_⟩
   · have : evalAtVars i v (MvPolynomial.monomial (D + D') 1) =
         evalAtVars i v (MvPolynomial.monomial D 1) * evalAtVars i v (MvPolynomial.monomial D' 1) := by
-      simp only [evalAtVars]; rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul, one_mul]
+      simp only [evalAtVars]; rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul_monomial, one_mul]
     simp only [evalAtVars] at hE hE' this ⊢
     rw [MvPolynomial.eval₂_mul, hE, hE', this]; ring
   · obtain ⟨d₁, h₁, d₂, h₂, rfl⟩ := exists_support_add_of_mem_support_mul hd
@@ -99,7 +99,7 @@ theorem hasConstantRatioMulMonomial_add {c c' : ι → ℝ} {x y : K'} (hx : Has
     coeffsIn_add (coeffsIn_mul hP (coeffsIn_monomial D' η.R.one_mem)) (coeffsIn_mul hQ (coeffsIn_monomial D η.R.one_mem)), ?_, fun d hd => ?_⟩
   · have : evalAtVars i v (MvPolynomial.monomial (D + D') 1) =
         evalAtVars i v (MvPolynomial.monomial D 1) * evalAtVars i v (MvPolynomial.monomial D' 1) := by
-      simp only [evalAtVars]; rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul, one_mul]
+      simp only [evalAtVars]; rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul_monomial, one_mul]
     simp only [evalAtVars] at hE hE' this ⊢
     rw [MvPolynomial.eval₂_add, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_mul, hE, hE', this]; ring
   · rcases Finset.mem_union.1 (MvPolynomial.support_add hd) with h | h

@@ -39,10 +39,10 @@ theorem coeff_mul_radiusPow_le_eval₂_of_vars_subset (hG : GaussExtensionProper
         by_cases hai : a = i₀
         · rw [hai]; exact hm0
         · have := hF _ hm1 a (by simp [hai, ha])
-          rwa [Finsupp.update_apply, if_neg hai] at this
+          rwa [Finsupp.update_apply, ite_eq_right hai] at this
       have h1 := ih (sliceOfDegree F i₀ (d i₀)) hGS (Finsupp.erase i₀ d)
       have hc : (sliceOfDegree F i₀ (d i₀)).coeff (Finsupp.erase i₀ d) = F.coeff d := by
-        rw [coeff_sliceOfDegree, if_pos Finsupp.erase_same, ← eq_update_of_apply_of_erase rfl rfl]
+        rw [coeff_sliceOfDegree, ite_eq_left Finsupp.erase_same, ← eq_update_of_apply_of_erase rfl rfl]
       rw [hc] at h1
       have h2 := coeff_mul_pow_le_eval₂_adjoinOthers hG hWeightedBoundProperties hV η hv i₀ (hT i₀) (toUnivariate F χ i₀) (d i₀)
       rw [coeff_toUnivariate F χ i₀ (d i₀) (le_degreeInVar_of_coeff_ne_zero hd), eval₂_toUnivariate] at h2

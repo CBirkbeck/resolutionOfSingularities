@@ -28,8 +28,8 @@ theorem valuation_constantCoeff_sub_lt_one_of_isNear {n : ℕ} {S : Type*} [Comm
   rw [e, hξ, map_sub, map_mul, map_mul, map_add, map_mul, PowerSeriesReductionMap.constantCoeff_teichmuller, PowerSeriesReductionMap.constantCoeff_teichmuller, map_natCast,
     CharP.cast_eq_zero, zero_mul, add_zero]
   refine lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt ?_ ?_)
-  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le' (V.le_one _)) hϖ
-  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le' (V.le_one _)) ha
+  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le (V.le_one _)) hϖ
+  · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left zero_le (V.le_one _)) ha
 
 include hCy in
 theorem seminorm_eq_one_of_isNear (c : ZariskiChart p π U) (ι : K →ₐ[k] K') (P Q : UntiltPoint V k K' t) {j j' : c.S →+* WittVector p O}

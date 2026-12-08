@@ -40,7 +40,7 @@ theorem existsLettersChartAndPushedTower_of_existsTower (hrk : Cardinal.aleph0 <
     rw [← hn] at hlt
     exact hAxisLetter κg hBig (adjoinTuple K₀ T) (St.Ax (lA i)) N a ⟨T (St.var (lA i)), mem_adjoinTuple_self K₀ T _⟩ (St.par (lA i))
       (St.family (St.fam (lA i))) (St.axG _) hRankOneFunctionFieldVal hGa (St.isAx _) (by rw [hn]; exact hth)
-      (by rw [← coe_nnnorm]; exact_mod_cast hlt) (by rw [hn]; exact hlA i)
+      (by rw [← coe_nnNorm]; exact_mod_cast hlt) (by rw [hn]; exact hlA i)
   choose ℓA hℓA using hlet
   choose B hB using fun l => St.axG l
   obtain ⟨A', P, hA', -, -, hP, hden⟩ := exists_isAffineModel_hasMonomialDenominators_of_monomials hA B (fun l => (hB l).1)
@@ -51,7 +51,7 @@ theorem existsLettersChartAndPushedTower_of_existsTower (hrk : Cardinal.aleph0 <
     have hn : ‖T (St.var (lA i))‖₊ = (St.Ax (lA i)).radius := St.var_norm _
     have hth : 0 < (St.Ax (lA i)).radius := (hAxisFacts κg hBig (adjoinTuple K₀ T) (St.Ax (lA i)) (St.axG _) hSm).2.1 hFull hHasLocalMonomialization
     refine ⟨mem_adjoinTuple_self K₀ T _, fun h0 => ?_, ?_⟩
-    · rw [h0, nnnorm_zero] at hn
+    · rw [h0, nnNorm_zero] at hn
       exact hth.ne hn
     · rw [hn]
       exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)) (hρ (lA i))

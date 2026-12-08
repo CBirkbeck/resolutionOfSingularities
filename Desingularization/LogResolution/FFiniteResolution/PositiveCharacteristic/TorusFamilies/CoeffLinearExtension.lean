@@ -26,7 +26,7 @@ theorem coeff_evalCoeffsHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ K) (
   have hs2 : HasSum f (∑ e ∈ (Finset.HasAntidiagonal.antidiagonal d).image Prod.snd, f e) := by
     apply hasSum_sum_of_ne_finset_zero
     intro e he
-    rw [hfe, if_neg]
+    rw [hfe, ite_eq_right]
     intro hle
     apply he
     rw [Finset.mem_image]
@@ -35,7 +35,7 @@ theorem coeff_evalCoeffsHom [DecidableEq σ] (τ : K →+* MvPowerSeries σ K) (
   rw [this, Finset.sum_image]
   · refine Finset.sum_congr rfl fun p hp => ?_
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
-    rw [hfe, if_pos (by rw [← hp]; exact le_add_self)]
+    rw [hfe, ite_eq_left (by rw [← hp]; exact le_add_self)]
     congr 2
     rw [← hp, add_tsub_cancel_right]
   · intro p hp q hq hpq

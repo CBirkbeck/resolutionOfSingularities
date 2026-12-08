@@ -14,7 +14,7 @@ theorem isUnitIn_or_of_isUnitIn_add (hB : Desingularization.SemistableReduction.
     (h : Desingularization.LogRegularModels.IsUnitIn R ((a + b : A) : K)) : Desingularization.LogRegularModels.IsUnitIn R (a : K) ∨ Desingularization.LogRegularModels.IsUnitIn R (b : K) := by
   obtain ⟨p, -, hmem, -, -⟩ := hB.atPrime (hB.spec_iff.1 hR).2.1 hR
   by_contra hc
-  push_neg at hc
+  push Not at hc
   exact (hmem (a + b)).1 (p.add_mem ((hmem a).2 hc.1) ((hmem b).2 hc.2)) h
 
 theorem isUnitIn_of_isUnitIn_mul (hB : Desingularization.SemistableReduction.BirationalAlgebra.SubalgebraSpectrumProperties k) {A R : Subalgebra k K} (hR : R ∈ Desingularization.LogRegularModels.spec A) (c a : A)

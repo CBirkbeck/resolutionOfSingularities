@@ -91,7 +91,7 @@ theorem thetaPush_sub_small_of_isAdmissiblePoint [CompleteSpace Ω] (Y : PushedV
     rw [hVA, hVB, norm_sub_rev] at h
     exact h
   · have h := h2 i ⟨((b : K) : Ω), centerRing_le_centerSubalgebraAdjoin X.C₁ b.2⟩ hb
-    rw [hVA, hVB, ← nnnorm_neg, neg_sub] at h
+    rw [hVA, hVB, ← nnNorm_neg, neg_sub] at h
     exact h
 
 end

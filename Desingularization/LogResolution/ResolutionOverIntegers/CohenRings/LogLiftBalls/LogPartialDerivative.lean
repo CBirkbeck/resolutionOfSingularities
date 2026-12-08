@@ -51,7 +51,7 @@ theorem logFactor_mul_partialDeriv_coord_pow (C : StrictLogChart p n S) (l m : F
   rw [partialDeriv_pow, partialDeriv_coord]
   by_cases hml : m = l
   · subst hml
-    simp only [if_true, mul_one]
+    simp only [ite_true, mul_one]
     unfold StrictLogChart.logFactor
     split_ifs with hx
     · rcases k with _ | k
@@ -74,10 +74,10 @@ theorem logFactor_mul_partialDeriv_finset_prod (C : StrictLogChart p n S) (l : F
     rw [Finset.prod_insert hm, partialDeriv_mul]
     by_cases hml : m = l
     · subst hml
-      simp only [hm, if_false, zero_mul, if_true] at ih e2
-      simp only [Finset.mem_insert_self, if_true]
+      simp only [hm, ite_false, zero_mul, ite_true] at ih e2
+      simp only [Finset.mem_insert_self, ite_true]
       linear_combination (C.coord m ^ a m) * ih + (∏ x ∈ s, C.coord x ^ a x) * e2
-    · simp only [hml, if_false, zero_mul] at e2
+    · simp only [hml, ite_false, zero_mul] at e2
       have hl : (l ∈ insert m s) ↔ l ∈ s := by
         simp [Finset.mem_insert, Ne.symm hml]
       simp only [hl]

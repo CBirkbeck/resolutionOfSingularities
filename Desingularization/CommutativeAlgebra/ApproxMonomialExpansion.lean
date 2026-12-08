@@ -98,7 +98,7 @@ theorem maximalIdeal_pow_le_span_monomial (i : ℕ) :
           Ideal.span {x | ∃ p, S.Valid p ∧ p ≠ 0 ∧ x = S.mon p} := by
           rw [← S.m_span]; exact Ideal.mul_mono_left ih
       _ ≤ _ := by
-          rw [Ideal.span_mul_span', Ideal.span_le]
+          rw [Ideal.span_mul_span, Ideal.span_le]
           rintro x ⟨a, ⟨p, hp, hpm, rfl⟩, b, ⟨q, hq, hq0, rfl⟩, rfl⟩
           refine Ideal.subset_span ⟨p + q, S.valid_add _ _ hp hq, ?_, (S.mon_add _ _ hp hq).symm⟩
           rw [S.mon_add _ _ hp hq]

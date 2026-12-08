@@ -24,8 +24,8 @@ lemma coeff_substXZeroAlgHom {κ : Type u} [Field κ] (f : PowerSeries κ) (e : 
     · intro h; rw [h]; simp
     · intro h; ext i; fin_cases i <;> simp [h]
   by_cases h : e 1 = 0
-  · rw [if_pos (this.mpr h), if_pos h]
-  · rw [if_neg (fun h' => h (this.mp h')), if_neg h]
+  · rw [ite_eq_left (this.mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h (this.mp h')), ite_eq_right h]
 
 lemma coeff_substXOneAlgHom {κ : Type u} [Field κ] (f : PowerSeries κ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (substXOneAlgHom κ f) = if e 0 = 0 then PowerSeries.coeff (e 1) f else 0 := by
@@ -35,8 +35,8 @@ lemma coeff_substXOneAlgHom {κ : Type u} [Field κ] (f : PowerSeries κ) (e : F
     · intro h; rw [h]; simp
     · intro h; ext i; fin_cases i <;> simp [h]
   by_cases h : e 0 = 0
-  · rw [if_pos (this.mpr h), if_pos h]
-  · rw [if_neg (fun h' => h (this.mp h')), if_neg h]
+  · rw [ite_eq_left (this.mpr h), ite_eq_left h]
+  · rw [ite_eq_right (fun h' => h (this.mp h')), ite_eq_right h]
 
 lemma coeff_substXAddAlgHom {κ : Type u} [Field κ] (f : PowerSeries κ) (e : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff e (substXAddAlgHom κ f) = ((e 0 + e 1).choose (e 0) : κ) * PowerSeries.coeff (e 0 + e 1) f := by
@@ -52,8 +52,8 @@ lemma coeff_substXZeroAlgHom_mul_substXOneAlgHom {κ : Type u} [Field κ] (f g :
     rcases ne_zero_and_ne_zero_of_mul hmul_ne_zero with ⟨h0, h1⟩
     rw [coeff_substXZeroAlgHom] at h0
     rw [coeff_substXOneAlgHom] at h1
-    have h0' : b.1 1 = 0 := by by_contra hc; exact h0 (if_neg hc)
-    have h1' : b.2 0 = 0 := by by_contra hc; exact h1 (if_neg hc)
+    have h0' : b.1 1 = 0 := by by_contra hc; exact h0 (ite_eq_right hc)
+    have h1' : b.2 0 = 0 := by by_contra hc; exact h1 (ite_eq_right hc)
     apply hb'
     have hs := mem_antidiagonal.mp hb
     have e0 : e 0 = b.1 0 := by rw [← hs]; simp [h1']
@@ -81,7 +81,7 @@ lemma coeff_eq_zero_of_substXAddAlgHom_eq_add {κ : Type u} [Field κ] (f : Powe
   · have h0 := congrArg (MvPowerSeries.coeff (R := κ) (0 : Fin 2 →₀ ℕ)) h
     rw [map_add, coeff_substXAddAlgHom, coeff_substXZeroAlgHom, coeff_substXOneAlgHom] at h0
     simp only [Finsupp.coe_zero, Pi.zero_apply, add_zero, Nat.choose_self, Nat.cast_one,
-      one_mul, if_true] at h0
+      one_mul, ite_true] at h0
     have : PowerSeries.coeff 0 f + PowerSeries.coeff 0 f - PowerSeries.coeff 0 f = 0 := by
       rw [← h0]; ring
     simpa using this
@@ -93,7 +93,7 @@ lemma coeff_eq_zero_of_substXAddAlgHom_eq_add {κ : Type u} [Field κ] (f : Powe
     have hni : n - i ≠ 0 := by omega
     have hi' : i ≠ 0 := by omega
     have hsum : i + (n - i) = n := by omega
-    rw [e0, e1, if_neg hni, if_neg hi', hsum, add_zero] at h0
+    rw [e0, e1, ite_eq_right hni, ite_eq_right hi', hsum, add_zero] at h0
     exact h0
 
 end Desingularization.PolydiscAutomorphisms.AdditiveSubstitution

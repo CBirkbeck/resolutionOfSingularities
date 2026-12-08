@@ -18,7 +18,7 @@ theorem nnnorm_parameter (Y : PushedValuation X) : ‖Y.u‖₊ = Y.ru := by
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   intro h
   have hn := nnnorm_parameter Y
-  rw [h, nnnorm_zero] at hn
+  rw [h, nnNorm_zero] at hn
   exact (ne_of_lt Y.ru_pos) hn
 
 theorem nnnorm_pushVariables (Y : PushedValuation X) (i : Fin X.e) : ‖Y.s' i‖₊ = 1 := by
@@ -30,7 +30,7 @@ theorem nnnorm_div_le_radius (Y : PushedValuation X) (x q : Ω) (hx : ‖x‖ �
     have h := Y.ru_gt
     rw [← nnnorm_parameter Y] at h
     exact_mod_cast h
-  rw [← NNReal.coe_le_coe, coe_nnnorm, norm_div, hq, div_le_iff₀ hu]
+  rw [← NNReal.coe_le_coe, coe_nnNorm, norm_div, hq, div_le_iff₀ hu]
   nlinarith [norm_nonneg x]
 
 theorem nnnorm_div_sub_div_parameter_mul_lt_one (Y : PushedValuation X) (x q : Ω) (hx : ‖x‖ ≤ 1) (hq : ‖q - Y.u‖ < ‖Y.u‖) :
@@ -49,7 +49,7 @@ theorem nnnorm_div_sub_div_parameter_mul_lt_one (Y : PushedValuation X) (x q : �
     rw [h, norm_zero] at hqn
     exact (ne_of_lt hu) hqn
   have e : x / q - x / Y.u = x * (Y.u - q) / (q * Y.u) := by field_simp
-  rw [← nnnorm_parameter Y, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, coe_nnnorm, e, norm_div, norm_mul,
+  rw [← nnnorm_parameter Y, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, coe_nnNorm, e, norm_div, norm_mul,
     norm_mul, hqn, NNReal.coe_one]
   rw [norm_sub_rev] at hq
   have h1 : ‖x‖ * ‖Y.u - q‖ < ‖Y.u‖ := by nlinarith [norm_nonneg x, norm_nonneg (Y.u - q)]

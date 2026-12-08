@@ -272,7 +272,7 @@ theorem generatorPowerSpan_le_characterSpan_sup_succ (hstep : ∀ l f, f ∈ wei
       apply Submodule.subset_span
       refine ⟨α + Pi.single ⟨x, hx⟩ 1, ?_, b', ?_, ?_⟩
       · simp only [Pi.add_apply]
-        rw [Finset.sum_add_distrib, Finset.sum_pi_single', if_pos (Finset.mem_univ _)]; omega
+        rw [Finset.sum_add_distrib, Finset.sum_pi_single', ite_eq_left (Finset.mem_univ _)]; omega
       · convert hb' using 2; rw [generatorProdWeight_add, generatorProdWeight_single]; push_cast; ring
       · rw [generatorProd_add, generatorProd_single]; ring
     | zero => rw [mul_zero]; exact Submodule.zero_mem _

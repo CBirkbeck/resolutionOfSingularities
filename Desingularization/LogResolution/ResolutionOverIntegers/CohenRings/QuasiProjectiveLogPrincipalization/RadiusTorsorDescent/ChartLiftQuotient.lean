@@ -157,7 +157,7 @@ theorem exists_subalgebra_quotientHom_of_isChartLift {Λ K : Type u} [CommRing �
     have hdV' := (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ballPointIsLiftWithDistEqRadius Vp c.n c.S c.C j τ J _ _ hChartLiftP.2.1 hGG hb').2
     have hin : InBall (p := p) (π := frameBoundaryIdeal F) (U := V) (AlgHom.id Λ K) P Q1 rr.toNNReal true :=
       ⟨c, j, _, τ, τ, hChartLiftP, hLQ1, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.ballPointIsNear Vp c.n c.S c.C j J _ _ hGG hb', by
-        simp only [if_true]; rw [hdV', ← hr]; exact hrad'⟩
+        simp only [ite_true]; rw [hdV', ← hr]; exact hrad'⟩
     have hc1 := hball Q1 hin
     have hv1 := valuation_eq_untiltNorm_of_mk_eq hCy (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.LogPrincipalizationOfFrames.OrderReductionOnBalls.DistinguishedQuotient.readsThroughBallPoint_localizationToDistinguishedQuotient c hJ hLQ1 hCy mP hmPp hu (f i)) (hg i)
     rw [Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.untiltNorm_congr_of_span_eq Vp (hspX hLQ1)] at hv1

@@ -17,7 +17,7 @@ lemma residue_mem_residueSubfieldOfUnitBall {P : Type u} [NormedField P] [IsUltr
     (ha : a ∈ A) : residue a ∈ residueSubfieldOfUnitBall A := by
   by_cases h : ‖a‖ ≤ 1
   · exact residue_mem_residueSubfieldOfUnitBall_of_norm_le_one ha h
-  · rw [residue, dif_neg h]; exact (residueSubfieldOfUnitBall A).zero_mem
+  · rw [residue, dite_eq_right h]; exact (residueSubfieldOfUnitBall A).zero_mem
 
 section
 variable {κ : Type u} [Field κ] {m : ℕ} {F : Subfield κ}

@@ -185,7 +185,7 @@ lemma isU_of_ord_eq_zero {π : Desingularization.LogRegularModels.IdealSheaf k K
   have h : ∃ n : ℤ, ∃ g ∈ Desingularization.LogRegularModels.monomials π ξ, ¬ Desingularization.LogRegularModels.IsUnitIn ξ g ∧ (∀ m ∈ Desingularization.LogRegularModels.monomials π ξ, ∃ n : ℕ, Desingularization.LogRegularModels.IsUnitIn ξ (m / g ^ n)) ∧
       Desingularization.LogRegularModels.IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg, hgU, hall, by rw [zpow_natCast]; exact hn⟩
   unfold ord at h0
-  rw [dif_pos h] at h0
+  rw [dite_eq_left h] at h0
   obtain ⟨g', -, -, -, hxg⟩ := h.choose_spec
   rw [h0, zpow_zero, div_one] at hxg
   exact hxg

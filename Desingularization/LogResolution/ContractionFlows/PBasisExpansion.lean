@@ -43,7 +43,7 @@ theorem hasPBasisExpansion_one : HasPBasisExpansion (p := p) tb B 1 := by
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = zeroExponent then (1 : L) else 0) ^ p =
       if I = zeroExponent then basisMonomial tb I else 0 := fun I => by
     split_ifs <;> simp [zero_pow hp.out.ne_zero]
-  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, basisMonomial_zeroExponent]
+  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, basisMonomial_zeroExponent]
 
 def unitExponent (i : Fin l) : Fin l → Fin p := fun j => if j = i then ⟨1, hp.out.one_lt⟩ else ⟨0, hp.out.pos⟩
 
@@ -58,7 +58,7 @@ theorem hasPBasisExpansion_generator (htb : ∀ i, tb i ∈ B) (i : Fin l) : Has
   have : ∀ I : Fin l → Fin p, basisMonomial tb I * (if I = unitExponent i then (1 : L) else 0) ^ p =
       if I = unitExponent i then basisMonomial tb I else 0 := fun I => by
     split_ifs <;> simp [zero_pow hp.out.ne_zero]
-  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, if_true, basisMonomial_unitExponent]
+  simp_rw [this, Finset.sum_ite_eq', Finset.mem_univ, ite_true, basisMonomial_unitExponent]
 
 def digitSum (I J : Fin l → Fin p) : Fin l → Fin p := fun i => ⟨((I i : ℕ) + J i) % p, Nat.mod_lt _ hp.out.pos⟩
 

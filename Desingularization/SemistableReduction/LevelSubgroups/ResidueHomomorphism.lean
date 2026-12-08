@@ -42,7 +42,7 @@ noncomputable def residue (x : F) : Desingularization.NonarchimedeanAnalysis.Nor
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ else 0
 
 lemma residue_eq_isLocalRing_residue {x : F} (h : ‖x‖ ≤ 1) : residue x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff.2 h⟩ := by
-  rw [residue, dif_pos h]
+  rw [residue, dite_eq_left h]
 
 lemma residue_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residue (a : F) = IsLocalRing.residue _ a := residue_eq_isLocalRing_residue (mem_valuationSubring_iff.1 a.2)

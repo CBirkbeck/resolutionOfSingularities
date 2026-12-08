@@ -33,7 +33,7 @@ theorem ringKrullDim_eq_of_isIntegral (B A : Type*) [CommRing B] [CommRing A] [A
   apply le_antisymm
   · refine Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap B A)) ?_
     intro I J h
-    have := Ideal.IsIntegral.comap_lt_comap (R := B) h
+    have := Ideal.IsIntegral.under_lt_under (R := B) h
     exact this
   · refine iSup_le fun l => ?_
     obtain ⟨⟨P, hP, hPl⟩⟩ := (inferInstance : Nonempty (l.head.asIdeal.primesOver A))

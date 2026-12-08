@@ -15,8 +15,8 @@ theorem truncationWeight_antitone (n : ℕ) : Antitone (truncationWeight n) := b
   intro a b hab
   unfold truncationWeight
   by_cases hb : b ≤ n
-  · rw [if_pos hb, if_pos (hab.trans hb)]
-  · rw [if_neg hb]
+  · rw [ite_eq_left hb, ite_eq_left (hab.trans hb)]
+  · rw [ite_eq_right hb]
     split_ifs <;> norm_num
 
 theorem truncationWeight_nonneg (n e : ℕ) : 0 ≤ truncationWeight n e := by
@@ -35,13 +35,13 @@ theorem mem_upperBounds_truncatedTaylorCoeffs_iff (F : TorusVarietyWithBoundary 
   constructor
   · intro hub R hR L τ h0 h1 f hf d
     by_cases hd : Finsupp.degree d ≤ n
-    · rw [truncationWeight, if_pos hd, mul_one]
+    · rw [truncationWeight, ite_eq_left hd, mul_one]
       exact hub ⟨R, hR, L, τ, h0, h1, f, hf, d, hd, rfl⟩
-    · rw [truncationWeight, if_neg hd, mul_zero]
+    · rw [truncationWeight, ite_eq_right hd, mul_zero]
       exact hM
   · rintro hB t ⟨R, hR, L, τ, h0, h1, f, hf, d, hd, rfl⟩
     have h := hB R hR L τ h0 h1 f hf d
-    rwa [truncationWeight, if_pos hd, mul_one] at h
+    rwa [truncationWeight, ite_eq_left hd, mul_one] at h
 
 theorem mem_upperBounds_powWeightedTaylorCoeffs_iff (F : TorusVarietyWithBoundary k K j) (s J : IdealSheaf k K) (r : ℝ) (w : GlobalPresentations.SeminormPoint k K) (M : ℝ) :
     M ∈ upperBounds {t | ∃ R, IsCenterOnBlowup F s w R ∧ HasTaylorFamily (pullback F.X F.π) R fun _ τ =>

@@ -56,7 +56,7 @@ theorem v_varTilt_ne_zero (hC : UntiltFieldIsValued V) (hN : UntiltNormIsValuati
   obtain ⟨h, hn⟩ := exists_untiltFieldNorm_eval_var hC hN S j
   have := S.vne j
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm at this
-  rw [dif_pos h, hn] at this
+  rw [dite_eq_left h, hn] at this
   exact fun h0 => this (by rw [h0]; rfl)
 
 theorem ne_zero_of_untiltFieldNorm_ne_zero (hC : UntiltFieldIsValued V) {x : K'} (h : x ∈ P.R) (hn : untiltFieldNorm V P.ξ (P.η ⟨x, h⟩) ≠ 0) : x ≠ 0 := by

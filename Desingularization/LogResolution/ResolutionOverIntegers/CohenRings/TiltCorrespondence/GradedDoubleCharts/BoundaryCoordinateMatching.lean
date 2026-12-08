@@ -86,13 +86,13 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     let v : Fin r → K₁ := fun i => if hi : i ∈ I then (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.coordinateValue zc₁ (μ ⟨i, hi⟩).1 / x c i)⁻¹ else x c i
     have hv : ∀ i, x c i = v i * Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation zc₁ μ i := fun i => by
       by_cases hi : i ∈ I
-      · simp only [v, dif_pos hi]; rw [hEq i hi, ← mul_assoc, inv_mul_cancel₀ (hratio i hi).2.1, one_mul]
-      · simp only [v, dif_neg hi]; rw [hEn i hi, mul_one]
+      · simp only [v, dite_eq_left hi]; rw [hEq i hi, ← mul_assoc, inv_mul_cancel₀ (hratio i hi).2.1, one_mul]
+      · simp only [v, dite_eq_right hi]; rw [hEn i hi, mul_one]
     have hvU : ∀ i, IsUnitIn R (v i) := fun i => by
       by_cases hi : i ∈ I
-      · simp only [v, dif_pos hi]
+      · simp only [v, dite_eq_left hi]
         exact ⟨hLR (L4 ⟨i, hi⟩), inv_ne_zero (hratio i hi).2.1, by rw [inv_inv]; exact hLR (L3 ⟨i, hi⟩)⟩
-      · simp only [v, dif_neg hi]
+      · simp only [v, dite_eq_right hi]
         exact ⟨hLR (hxL i), hx0 i, hLR (L5 ⟨i, hi⟩)⟩
     have hprod : ∏ i, x c i ^ α i = (∏ i, v i ^ α i) * ∏ i, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.localEquation zc₁ μ i ^ α i := by
       rw [← Finset.prod_mul_distrib]

@@ -35,7 +35,7 @@ theorem automorphismAct_apply (L : IntermediateField k Ω) (g : Ω ≃ₐ[k] Ω)
   have h : ∃ j : Ω ≃ₐ[k] Ω, (∀ z, ‖j z‖ = ‖z‖) ∧ ∀ f : L, j f = P f := ⟨j, hj, hjP⟩
   have hs := Classical.choose_spec h
   have e : automorphismAct L g P f = (Classical.choose h) (g f) := by
-    rw [automorphismAct, dif_pos h]; rfl
+    rw [automorphismAct, dite_eq_left h]; rfl
   rw [e]
   exact apply_eq_of_mem_henselization L ((Classical.choose h : Ω ≃ₐ[k] Ω) : Ω →ₐ[k] Ω) (j : Ω →ₐ[k] Ω) hs.1 hj
     (fun z hz => by

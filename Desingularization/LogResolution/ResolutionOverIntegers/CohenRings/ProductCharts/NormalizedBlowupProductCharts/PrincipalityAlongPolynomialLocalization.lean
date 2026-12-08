@@ -39,7 +39,7 @@ theorem exists_span_eq_singleton_of_span_image_eq_singleton (ι : K →ₐ[Λ] K
     rw [e2]; rfl
   obtain ⟨m, hm, hu⟩ : ∃ m ∈ c.support, c m * b m ∉ IsLocalRing.maximalIdeal R' := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have := Ideal.sum_mem (IsLocalRing.maximalIdeal R') hno
     rw [h2] at this
     exact (IsLocalRing.maximalIdeal.isMaximal R').ne_top ((Ideal.eq_top_iff_one _).2 this)

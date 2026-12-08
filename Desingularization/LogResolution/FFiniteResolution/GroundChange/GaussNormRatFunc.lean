@@ -50,19 +50,19 @@ theorem coeff_sum_C_mul_X_pow_fin (m : ℕ) (g : Fin m → Ω) (j : ℕ) :
   · rw [Finset.sum_eq_single ⟨j, h⟩]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       intro e
       exact hb (Fin.ext e.symm)
     · simp
   · refine Finset.sum_eq_zero fun i _ => ?_
-    rw [if_neg]
+    rw [ite_eq_right]
     intro e
     exact h (e ▸ i.2)
 
 theorem gaussNormPoly_sum_C_mul_X_pow {r : ℝ} (hr : 0 < r) (m : ℕ) (g : Fin m → Ω) :
     gaussNormPoly r (∑ i : Fin m, C (g i) * X ^ (i : ℕ)) = ⨆ i : Fin m, ‖g i‖ * r ^ (i : ℕ) := by
-  rw [gaussNormPoly_eq_iSup_coeff hr _ m (fun j hj => by rw [coeff_sum_C_mul_X_pow_fin, dif_neg (by omega)])]
-  exact iSup_congr fun i => by rw [coeff_sum_C_mul_X_pow_fin, dif_pos i.2]
+  rw [gaussNormPoly_eq_iSup_coeff hr _ m (fun j hj => by rw [coeff_sum_C_mul_X_pow_fin, dite_eq_right (by omega)])]
+  exact iSup_congr fun i => by rw [coeff_sum_C_mul_X_pow_fin, dite_eq_left i.2]
 
 noncomputable def gaussNormRatFunc (r : ℝ) (f : RatFunc Ω) : ℝ := gaussNormPoly r f.num / gaussNormPoly r f.denom
 

@@ -42,7 +42,7 @@ theorem exists_mul_eq_of_mulByParameterField (E : IntermediateField k (Desingula
   obtain ⟨j, hj1, hj2, hj3, hj4⟩ := hm
   have hex : ∃ j : E →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ, ∀ i, j (aE i) = a' i := ⟨j, hj3⟩
   show Q' f = Q f * (if h : ∃ j : E →ₐ[k] Desingularization.AbsorbingWords.RealHahnSeries κ, ∀ i, j (aE i) = a' i then h.choose cE else 0)
-  rw [dif_pos hex, hj4]
+  rw [dite_eq_left hex, hj4]
   have e1 : ((if true then (familyOfIsometric E hE hKE hd hG Φ).Φ else (familyOfIsometric E hE hKE hd hG Φ).Φ.symm)
       ((familyOfIsometric E hE hKE hd hG Φ).ι f)) = (familyOfIsometric E hE hKE hd hG Φ).ι f * cE :=
     Subtype.ext hgc

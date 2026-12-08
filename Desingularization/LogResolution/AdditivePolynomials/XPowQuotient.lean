@@ -46,7 +46,7 @@ theorem linearIndependent_xPowQuotientMk_X_pow (n : ℕ) :
   have := (xPowQuotientMk_eq_zero_iff n _).1 h m m.2
   rw [map_sum] at this
   simp only [map_smul, coeff_X_pow, smul_eq_mul, mul_ite, mul_one, mul_zero] at this
-  rw [Finset.sum_eq_single m (fun b _ hb => by rw [if_neg (fun h => hb (Fin.ext h.symm))])
+  rw [Finset.sum_eq_single m (fun b _ hb => by rw [ite_eq_right (fun h => hb (Fin.ext h.symm))])
     (by simp)] at this
   simpa using this
 
@@ -114,7 +114,7 @@ theorem linearIndependent_truncMonomial_of_isAdditiveSeries {s : ℕ} (α : Fin 
       have h0 : xPowQuotientMk (E := E) (p ^ K) (X ^ p ^ K) = 0 := by
         rw [xPowQuotientMk_eq_zero_iff]
         intro m hm
-        rw [coeff_X_pow, if_neg (by omega)]
+        rw [coeff_X_pow, ite_eq_right (by omega)]
       rw [h0]; exact zero_mem _
   have hgen : Algebra.adjoin E (V : Set (E⟦X⟧ ⧸ xPowIdeal (E := E) (p ^ K))) = ⊤ := by
     rw [eq_top_iff]

@@ -61,7 +61,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     ⟨q.D₂.cB, q.j'', q.jQ₂.comp q.D₂.B.L.Φ, q.τ'', τQ₂B, q.hb₂, (hQr _ _ _ _ _).mp hQ₂B, h2.1, by
       simpa using h2.2⟩
   obtain ⟨jX, τX, hX, hscX, hdX⟩ := hBR hAC q.D₁.cB q.Qb Qr q.jb₁ q.τb _ false q.hb₁ hR1.le (fun _ => hR1) hIn
-  simp only [Bool.false_eq_true, if_false] at hdX
+  simp only [Bool.false_eq_true, ite_false] at hdX
   obtain ⟨τA, hA1, -⟩ := hA q.D₁.c q.D₁.cB q.D₁.B q.D₁.hΦ q.Q₁ q.jQ₁ q.τQ₁ q.hjQ₁
   obtain ⟨τD, hD1, -⟩ := hA q.D₁.c q.D₁.cB q.D₁.B q.D₁.hΦ q.Q₂ j' τ' hj'
   have hD1' := (hQr _ _ _ _ _).mp hD1

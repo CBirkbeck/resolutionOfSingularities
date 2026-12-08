@@ -15,17 +15,17 @@ def joinPoint (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.Fr
 
 lemma joinPoint_castLE (hj : j ≤ n) (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (m : Fin j) :
     joinPoint a b (Fin.castLE hj m) = a m := by
-  simp only [joinPoint, Fin.coe_castLE, m.2, dif_pos]
+  simp only [joinPoint, Fin.val_castLE, m.2, dite_eq_left]
 
 lemma joinPoint_vertical (a : Fin j → Q) (b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q) (l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j) : joinPoint a b l.1 = b l := by
-  simp only [joinPoint, dif_neg (not_lt.2 l.2)]
+  simp only [joinPoint, dite_eq_right (not_lt.2 l.2)]
 
 lemma eq_joinPoint_restrict (hj : j ≤ n) (x : Fin n → Q) :
     x = joinPoint (fun m => x (Fin.castLE hj m)) (fun l : Desingularization.NonarchimedeanAnalysis.FrameIndex n j => x l.1) := by
   funext m
   by_cases h : (m : ℕ) < j
-  · simp only [joinPoint, dif_pos h]; rfl
-  · simp only [joinPoint, dif_neg h]
+  · simp only [joinPoint, dite_eq_left h]; rfl
+  · simp only [joinPoint, dite_eq_right h]
 
 lemma norm_joinPoint_lt_one {a : Fin j → Q} {b : Desingularization.NonarchimedeanAnalysis.FrameIndex n j → Q} (ha : ∀ m, ‖a m‖ < 1) (hb : ∀ l, ‖b l‖ < 1) (m : Fin n) :
     ‖joinPoint a b m‖ < 1 := by

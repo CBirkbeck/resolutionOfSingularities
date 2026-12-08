@@ -30,7 +30,7 @@ theorem torusAct_mem_disc (hP1 : ExistsProductChart k Ω) (hLF : ChartHenselizat
     (hb : D.b1 = ChartDynamics.SameChartBall Z) (w : Fin (Z.m + 1) → centerSubalgebraSupAdjoin X.C₁ a) (g₁ : Ω ≃ₐ[k] Ω) (hg : IsTorusAction Z w g₁)
     (s : Fin X.e → Ω) (hs : ∀ i, ‖s i‖₊ ≤ X.ρ) (P₀ P : ChartDynamics.Point Z) (hP₀ : P₀.1 ∈ X.Lev 1)
     (hE1 : ChartDynamics.IsConjugateOverChartPoint Z (ChartDynamics.thetaMap Z true s P₀)) (hP : P ∈ D.disc P₀ s) : torusAct Z w P ∈ D.disc (torusAct Z w P₀) s := by
-  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_setOf_eq] at hP ⊢
+  simp only [Desingularization.HenselianFunctions.TranslationDynamics.disc, hT, hTi, hb, Set.mem_image, Set.mem_ofPred_eq] at hP ⊢
   obtain ⟨Q, hQ, rfl⟩ := hP
   have hQ6 : Q ∈ D.Lev 6 := D.b1_lev _ Q (hE ▸ hE1) (hb ▸ hQ)
   rw [hL] at hQ6

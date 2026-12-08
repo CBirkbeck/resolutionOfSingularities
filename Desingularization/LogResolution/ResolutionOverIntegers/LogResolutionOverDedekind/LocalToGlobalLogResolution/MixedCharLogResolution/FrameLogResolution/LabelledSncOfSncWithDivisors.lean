@@ -51,17 +51,17 @@ theorem exists_isLabelledSncCoordinates_of_isSncWithDivisors (T : Subalgebra k K
     intro l hl
     by_contra hn
     have h := hex l hn
-    simp only [τ, if_neg hn, dif_pos h] at hl
+    simp only [τ, ite_eq_right hn, dite_eq_left h] at hl
     exact Option.some_ne_none _ hl
   have hτsome : ∀ l i, τ l = some i → ¬ e l ∣ πT ∧ Cen l i := by
     intro l i hl
     by_cases h1 : e l ∣ πT
-    · simp only [τ, if_pos h1] at hl
+    · simp only [τ, ite_eq_left h1] at hl
       exact absurd hl (Option.some_ne_none _).symm
     · by_cases h2 : ∃ i, Cen l i
-      · simp only [τ, if_neg h1, dif_pos h2] at hl
+      · simp only [τ, ite_eq_right h1, dite_eq_left h2] at hl
         exact ⟨h1, Option.some_injective _ hl ▸ h2.choose_spec⟩
-      · simp only [τ, if_neg h1, dif_neg h2] at hl
+      · simp only [τ, ite_eq_right h1, dite_eq_right h2] at hl
         exact absurd hl (Option.some_ne_none _).symm
   have hBπ : Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors πI tr T ⊆ radicalIn T {(πT : KH)} := by
     unfold Desingularization.LogResolution.ExistenceOfResolution.AdmissibleModification.LogRegularity.boundaryIdealWithDivisors idealMul

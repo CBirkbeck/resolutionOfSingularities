@@ -126,7 +126,7 @@ theorem exists_isPrimitiveRoot_mem [IsAlgClosed Ω] (E : IntermediateField k Ω)
     {ℓ : ℕ} (hℓ0 : ℓ ≠ 0) (hwℓ : w (ℓ : Ω) = 1) : ∃ ζ ∈ E, IsPrimitiveRoot ζ ℓ := by
   have hℓΩ : (ℓ : Ω) ≠ 0 := by intro h; rw [h, map_zero] at hwℓ; exact zero_ne_one hwℓ
   have : NeZero (ℓ : Ω) := ⟨hℓΩ⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω ℓ
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot Ω ℓ
   have hwζ : w ζ = 1 :=
     (pow_eq_one_iff_of_nonneg zero_le hℓ0).mp (by rw [← map_pow, hζ.pow_eq_one, map_one])
   obtain ⟨c, hcE, hc⟩ := hres (X ^ ℓ - C 1) (monic_X_pow_sub_C _ hℓ0)

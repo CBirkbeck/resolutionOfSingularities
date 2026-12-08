@@ -72,7 +72,7 @@ lemma comp_shiftSubst_of_varsSubset (j : ℕ) (x : Fin n → Q) {F : Desingulari
     rw [Finsupp.prod, Finsupp.prod, map_prod]
     refine Finset.prod_congr rfl fun m hm => ?_
     have hm' : (m : ℕ) < j := hF I hI m hm
-    simp only [shiftSubst, if_neg (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
+    simp only [shiftSubst, ite_eq_right (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
   ext J
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, coeff_C]
   have hterm : ∀ I, coeff I F * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (shiftSubst j x) I) =

@@ -116,7 +116,7 @@ theorem hasPDegree_residue_of_closureIdeal_eq [Desingularization.LogResolution.F
       (nonUnitsIn ξ ∩ Set.range fun i => (C.e i : K)) := by
     ext x
     simp only [Finset.coe_empty, Set.image_empty, Set.union_empty, Set.mem_image, Finset.coe_filter,
-      Finset.mem_univ, true_and, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_range, A]
+      Finset.mem_univ, true_and, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_range, A]
     constructor
     · rintro ⟨i, hi, rfl⟩
       exact ⟨⟨hRξ (hmem i).1, hi⟩, i, rfl⟩

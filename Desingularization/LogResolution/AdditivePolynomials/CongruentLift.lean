@@ -218,7 +218,7 @@ theorem exists_norm_evalIntegral_sub_evalTsum_lt_one [CompleteSpace P] (hx : ∀
   refine lt_of_le_of_lt (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (by norm_num : (0 : ℝ) ≤ 1 / 2) fun I => ?_) (by norm_num)
   have hI : (I : Fin M →₀ ℕ) ∉ (S : Set _) := I.2
   have hI' : (I : Fin M →₀ ℕ) ∉ {I | (1 / 2 : ℝ) ≤ ‖MvPowerSeries.coeff I c‖} := hS ▸ hI
-  simp only [Set.mem_setOf_eq] at hI'
+  simp only [Set.mem_ofPred_eq] at hI'
   exact (htle I).trans (le_of_lt (not_le.1 hI'))
 end
 section

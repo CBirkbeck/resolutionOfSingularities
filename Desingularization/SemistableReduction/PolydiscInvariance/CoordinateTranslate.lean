@@ -74,7 +74,7 @@ def unitSumFinEquiv (n : ℕ) : Unit ⊕ Fin n ≃ Fin (n + 1) where
     intro j
     by_cases h : (j : ℕ) < n
     · simp [h]
-    · simp only [h, dif_neg, not_false_eq_true, Sum.elim_inl]
+    · simp only [h, dite_eq_right, not_false_eq_true, Sum.elim_inl]
       ext; simp; omega
 
 theorem unitSumFinEquiv_inl (n : ℕ) : unitSumFinEquiv n (Sum.inl ()) = Fin.last n := rfl

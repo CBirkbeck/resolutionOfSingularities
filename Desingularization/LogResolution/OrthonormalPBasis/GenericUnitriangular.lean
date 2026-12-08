@@ -128,13 +128,13 @@ noncomputable def belowDiagCoords {R : Type u} (M : Matrix (Fin m) (Fin m) R) : 
   fun i => M ((belowDiagEquiv m) i).1.1 ((belowDiagEquiv m) i).1.2
 
 theorem genericUnitriangular_eq_X_of_gt {a l : Fin m} (h : l < a) : genericUnitriangular κ m a l = X ((belowDiagEquiv m).symm (BelowDiagPlace.ofLt a l h)) :=
-  dif_pos h
+  dite_eq_left h
 
 theorem genericUnitriangular_diag (a : Fin m) : genericUnitriangular κ m a a = 1 := by
-  unfold genericUnitriangular; rw [dif_neg (lt_irrefl a), if_pos rfl]
+  unfold genericUnitriangular; rw [dite_eq_right (lt_irrefl a), ite_eq_left rfl]
 
 theorem genericUnitriangular_eq_zero_of_lt {a l : Fin m} (h : a < l) : genericUnitriangular κ m a l = 0 := by
-  unfold genericUnitriangular; rw [dif_neg (not_lt.mpr h.le), if_neg (ne_of_lt h)]
+  unfold genericUnitriangular; rw [dite_eq_right (not_lt.mpr h.le), ite_eq_right (ne_of_lt h)]
 
 theorem genericUnitriangular_belowDiagEquiv (i : Fin (numBelowDiag m)) : genericUnitriangular κ m ((belowDiagEquiv m) i).1.1 ((belowDiagEquiv m) i).1.2 = X i := by
   rw [genericUnitriangular_eq_X_of_gt ((belowDiagEquiv m) i).2]

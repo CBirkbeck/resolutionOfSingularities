@@ -19,10 +19,10 @@ theorem apply_mem_of_isClosed_subfield {A : Type u} [CommRing A] {gA : Subring A
     (E : Subfield Ω) (hE : IsClosed (E : Set Ω)) (π : A →+* Ω) (hπ : Desingularization.HenselianFunctions.IsAdmissible I π) (hπE : ∀ z, π z ∈ E) :
     f π ∈ E := by
   by_cases hg : IsGround gA
-  · rw [IsPresentedFunctionWithResidue, dif_pos hg] at hf
+  · rw [IsPresentedFunctionWithResidue, dite_eq_left hg] at hf
     letI : Field gA := hg.1.toField
     exact PushedHenselization.ClosedSubsets.apply_mem_of_isClosed_of_isAdmissible hf E hE π ⟨hπ.1, hπ.2⟩ hπE
-  rw [IsPresentedFunctionWithResidue, dif_neg hg] at hf
+  rw [IsPresentedFunctionWithResidue, dite_eq_right hg] at hf
   have : CompleteSpace E := hE.completeSpace_coe
   obtain ⟨p, z, -, hfz⟩ := hf
   let π' : A →+* E := π.codRestrict E hπE
@@ -120,7 +120,7 @@ theorem embedding_mem_of_mem_centerSubring (hT : PresentedFunctionTateExpansion.
       have : X.ρ * Y.ru ≤ X.ρ * ‖((X.ν₄ : K) : Ω)‖₊ := mul_le_mul_of_nonneg_left hcon X.ρ.2
       exact absurd (lt_of_lt_of_le h2 (this.trans h1)) (lt_irrefl _)
     have : ‖σ i‖₊ ≤ 1 := by
-      simp only [σ, nnnorm_mul, nnnorm_div, hu, hs' i, one_div]
+      simp only [σ, nnNorm_mul, nnNorm_div, hu, hs' i, one_div]
       rw [← div_eq_mul_inv]
       exact (div_le_one (Y.ru_pos)).2 hν.le
     exact_mod_cast this

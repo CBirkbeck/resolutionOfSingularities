@@ -33,7 +33,7 @@ theorem eq_of_spanIn_pow_eq {E : Subalgebra Λ K} {t : K} (ht0 : t ≠ 0) (htE :
 theorem orderAlong_eq {J : IdealSheaf Λ K} {E : Subalgebra Λ K} {t : K} {m : ℕ} (ht0 : t ≠ 0)
     (ht : spanIn E {t} = nonUnitsIn E) (hJ : J E = spanIn E {t ^ m}) : orderAlong J E = m := by
   have hex : ∃ n t, t ≠ 0 ∧ spanIn E {t} = nonUnitsIn E ∧ J E = spanIn E {t ^ n} := ⟨m, t, ht0, ht, hJ⟩
-  unfold orderAlong; rw [dif_pos hex]
+  unfold orderAlong; rw [dite_eq_left hex]
   obtain ⟨t', ht'0, ht', hJ'⟩ := hex.choose_spec
   have htN : t ∈ nonUnitsIn E := ht ▸ mem_spanIn_of_mem rfl
   have has : AssociatedIn E t' t := associatedIn_of_spanIn_eq ht'0 (ht'.trans ht.symm)

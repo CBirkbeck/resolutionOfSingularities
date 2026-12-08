@@ -47,11 +47,11 @@ theorem exists_mem_trace_nonUnitsIn_iff_dvd {T : Subalgebra k KH} [IsLocalRing T
     have his : i ∈ s := Finset.mem_filter.2 ⟨Finset.mem_univ _, O, hOi, hTO⟩
     have hOeq : O = Sf i := hsub i ⟨hOi, hTO⟩ ⟨(hSf i his).1, (hSf i his).2⟩
     have h1 := (Finset.inf_le his : s.inf g ≤ g i) ht
-    simp only [g, dif_pos his] at h1
+    simp only [g, dite_eq_left his] at h1
     rw [hOeq]
     exact h1
   obtain ⟨i, his, hgi⟩ := (Ideal.IsPrime.inf_le' hxpr).1 hinf
-  simp only [g, dif_pos his] at hgi
+  simp only [g, dite_eq_left his] at hgi
   obtain ⟨t0, ht0, ht0I⟩ := hI0
   have hg0 : centerIdeal T (Sf i) (hdvr i _ (hSf i his).1).1 (hSf i his).2 ≠ ⊥ := by
     intro h

@@ -33,7 +33,7 @@ theorem v_coeff_le_of_untiltNorm_le (V : PerfectCompleteValuation p O) {n : ℕ}
   set g := (MvPowerSeries.trunc' (WittVector p O) (boxIndex n K) f).map
     WittVector.constantCoeff with hg
   have hgm : g.coeff m = (coeff m f).coeff 0 := by
-    rw [hg, MvPolynomial.coeff_map, MvPowerSeries.coeff_trunc', if_pos hmK]
+    rw [hg, MvPolynomial.coeff_map, MvPowerSeries.coeff_trunc', ite_eq_left hmK]
     rfl
   have key := hP g a ρ ?_ m
   · rw [hgm, hρ] at key

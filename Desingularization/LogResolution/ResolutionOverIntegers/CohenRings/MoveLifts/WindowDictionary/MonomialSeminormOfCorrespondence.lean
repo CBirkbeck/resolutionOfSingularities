@@ -30,10 +30,10 @@ theorem monomialSeminormEqOfCorrespondence : MonomialSeminormEqOfCorrespondence.
   have cy := hcy P'.ξ P'.dist
   have UN := Desingularization.LogResolution.ExistenceOfResolution.UntiltLogChart.ChartDistanceProperties.untiltNormIsValuation Vp P'.ξ P'.dist
   have hv1 : P'.seminorm (∏ i, TD.coord i ^ TD.α i) = (untiltNorm Vp P'.ξ (jl (∏ i, D.C.coord (e i) ^ TD.α i)) : ℝ) := by
-    rw [← hm]; unfold UntiltPoint.seminorm; rw [dif_pos (hR _), hη _ _ hιm.symm, cy.2.2.2.2.2.1, cy.1]
+    rw [← hm]; unfold UntiltPoint.seminorm; rw [dite_eq_left (hR _), hη _ _ hιm.symm, cy.2.2.2.2.2.1, cy.1]
   have hv2 : τP.seminorm (∏ i, TD.tiltCoord i ^ TD.α i) = (Vp.v (τ (∏ i, D.C.coord (e i) ^ TD.α i)) : ℝ) := by
     rw [← hmb]; unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm
-    rw [dif_pos (hRb _), hηb _ _ hιbm.symm, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
+    rw [dite_eq_left (hRb _), hηb _ _ hιbm.symm, Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.NormFunctionTransfer.fractionNorm_algebraMap]
   rw [hv1, hv2]
   congr 1
   rw [map_prod, map_prod, Desingularization.LogResolution.ExistenceOfResolution.TorsorDescent.ChartSchwarzLemma.untiltNorm_prod Vp P'.dist, map_prod]

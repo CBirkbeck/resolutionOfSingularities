@@ -19,7 +19,7 @@ lemma exponentFinsupp_apply (I : Fin j → Fin p) (m : Fin j) : exponentFinsupp 
 lemma exponentFinsupp_eq_sum (I : Fin j → Fin p) : exponentFinsupp I = ∑ m, Finsupp.single m (I m : ℕ) := by
   ext m
   rw [Finsupp.finsetSum_apply, Finset.sum_eq_single m (fun b _ hb => by
-    rw [Finsupp.single_apply, if_neg hb]) (by simp), Finsupp.single_eq_same, exponentFinsupp_apply]
+    rw [Finsupp.single_apply, ite_eq_right hb]) (by simp), Finsupp.single_eq_same, exponentFinsupp_apply]
 
 noncomputable def monomialX (I : Fin j → Fin p) : Polydisc.PolydiscSeries j P := ∏ m, X m ^ (I m : ℕ)
 
@@ -49,7 +49,7 @@ lemma exponentFinsupp_sub_ne_smul_of_ne {I J : Fin j → Fin p} (h : I ≠ J) (L
 lemma coeff_seriesPBasisSum (a : (Fin j → Fin p) → Polydisc.PolydiscSeries j P) (J : Fin j → Fin p) (L : Fin j →₀ ℕ) :
     coeff (exponentFinsupp J + p • L) (seriesPBasisSum a) = coeff L (a J) ^ p := by
   rw [seriesPBasisSum, map_sum, Finset.sum_eq_single J]
-  · rw [monomialX_eq, coeff_monomial_mul, if_pos le_self_add, one_mul, add_tsub_cancel_left,
+  · rw [monomialX_eq, coeff_monomial_mul, ite_eq_left le_self_add, one_mul, add_tsub_cancel_left,
       coeff_pow_smul]
   · intro I _ hNe
     rw [monomialX_eq, coeff_monomial_mul]

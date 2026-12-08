@@ -31,7 +31,7 @@ theorem extendedEmbedding_parameter (Z : LaterGaussExtension Y) : Z.Qb ⟨Y.u, p
 theorem extendedEmbedding_base_eq_embedding (Z : LaterGaussExtension Y) (f : K) : Z.Qb ⟨(f : Ω), base_le_adjoinTuple_gaussVariables Z f.2⟩ =
     Y.Q ⟨(f : Ω), (le_sup_left : K ≤ adjoinTuple K ![Y.u]) f.2⟩ := Z.Qb_Q _ _ rfl
 
-theorem norm_parameter (Y : PushedValuation X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnnorm, (MonomialElements.nnnorm_parameter_and_nnnorm_pushVariables Y).1]
+theorem norm_parameter (Y : PushedValuation X) : ‖Y.u‖ = Y.ru := by rw [← coe_nnNorm, (MonomialElements.nnnorm_parameter_and_nnnorm_pushVariables Y).1]
 
 theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
   intro h
@@ -94,7 +94,7 @@ theorem exists_nonneg_exponents_norm_secondNormalizer_div_parameter [CompleteSpa
     exact MonomialElements.norm_embedding_eq_of_isMonomial Y ⟨(X.ν₂ : K), h23⟩ hm2 _ rfl
   have hε1' : ‖ε‖ = 1 := by
     have h : ‖ε‖₊ = 1 := hε1
-    rw [← coe_nnnorm, h]
+    rw [← coe_nnNorm, h]
     rfl
   have e1 : ‖Z.Qb (n2 / uu)‖ = ‖ν2 / Y.u‖ := by
     rw [map_div₀, norm_div, norm_div, hq2, huu, extendedEmbedding_parameter]

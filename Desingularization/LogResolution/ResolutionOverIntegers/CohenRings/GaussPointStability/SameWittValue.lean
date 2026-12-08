@@ -23,7 +23,7 @@ variable {V : PerfectCompleteValuation p O} {mt : ℕ} {tB : Fin mt → k}
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue.seminorm_mul (hCy : UntiltFieldIsValued V) (Q : UntiltPoint V k K tB) {x y : K} (hx : x ∈ Q.R) (hy : y ∈ Q.R) :
     Q.seminorm (x * y) = Q.seminorm x * Q.seminorm y := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos (Q.R.mul_mem hx hy), dif_pos hx, dif_pos hy]
+  rw [dite_eq_left (Q.R.mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
   have e : Q.η ⟨x * y, Q.R.mul_mem hx hy⟩ = Q.η ⟨x, hx⟩ * Q.η ⟨y, hy⟩ := by
     rw [← map_mul]; rfl
   rw [e, (hCy Q.ξ Q.dist).2.2.1]
@@ -32,7 +32,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue.seminorm_ne_zero_of_isUnitIn (hCy : UntiltFieldIsValued V) (Q : UntiltPoint V k K tB) {x : K} (hx : x ∈ Q.R) (hU : IsUnitIn Q.R x) : Q.seminorm x ≠ 0 := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   intro h0
   have h1 : untiltFieldNorm V Q.ξ (Q.η ⟨x, hx⟩) = 0 := by exact_mod_cast h0
   exact (Q.ker ⟨x, hx⟩).1 (((hCy Q.ξ Q.dist).2.2.2.2.1 _).1 h1) hU
@@ -41,7 +41,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   by_contra hn
   apply h
   unfold UntiltPoint.seminorm
-  rw [dif_pos hx, (Q.ker ⟨x, hx⟩).2 hn]
+  rw [dite_eq_left hx, (Q.ker ⟨x, hx⟩).2 hn]
   have := ((hCy Q.ξ Q.dist).2.2.2.2.1 (0 : UntiltField V Q.ξ)).2 rfl
   exact_mod_cast this
 
@@ -68,7 +68,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     Q1.seminorm a = Q2.seminorm a := by
   obtain ⟨w, h1, h2, e1, e2⟩ := h
   unfold UntiltPoint.seminorm
-  rw [dif_pos h1, dif_pos h2, e1, e2, untiltFieldNorm_congr hξ]
+  rw [dite_eq_left h1, dite_eq_left h2, e1, e2, untiltFieldNorm_congr hξ]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue.isUnitIn_of_sameWittValueAt {Q1 Q2 : UntiltPoint V k K tB} (hξ : Q1.ξ = Q2.ξ) {a : K} (h : SameWittValueAt Q1 Q2 a) :
     IsUnitIn Q1.R a → IsUnitIn Q2.R a := by
@@ -112,7 +112,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   · exact v1 f hf
   · have hf2 : f ∉ Q2.R := fun h => hf (l2 h)
     unfold UntiltPoint.seminorm
-    rw [dif_neg hf, dif_neg hf2]
+    rw [dite_eq_right hf, dite_eq_right hf2]
 end
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.SameWittValue

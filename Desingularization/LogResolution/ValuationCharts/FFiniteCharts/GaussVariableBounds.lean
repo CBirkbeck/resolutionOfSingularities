@@ -22,7 +22,7 @@ theorem valuation_mul_pow_le_sum_of_isGaussVariable {K : IntermediateField k Ω}
     rw [hcoef, Finset.sum_eq_single i]
     · simp
     · intro j hj hji
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h
       exact hji (hf j (by simp at hj; omega) i hi h.symm)
     · intro h; simp at h; omega

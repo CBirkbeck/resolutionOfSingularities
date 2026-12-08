@@ -74,10 +74,10 @@ theorem represents_toFinOne {Ω : Type u} [NormedField Ω] [IsUltrametricDist Ω
     · have e : (⟨toFinOne τ' (v b'), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (v b'), hCm _⟩ * (1 + ⟨X 0, hXm⟩) := by
         apply Subtype.ext
         show toFinOne τ' (v b') = C (v b') * (1 + X 0)
-        rw [toFinOne_var hi hv, if_pos hb]
+        rw [toFinOne_var hi hv, ite_eq_left hb]
       rw [e, map_mul, map_add, map_one, hι.1, hι.2.1]
     · have e : (⟨toFinOne τ' (v b'), hmem _⟩ : boundedAlgebraicSeriesAlgebra η' (Fin 1)) = ⟨C (v b'), hCm _⟩ :=
-        Subtype.ext (show toFinOne τ' (v b') = C (v b') by rw [toFinOne_var hi hv, if_neg hb])
+        Subtype.ext (show toFinOne τ' (v b') = C (v b') by rw [toFinOne_var hi hv, ite_eq_right hb])
       rw [e, hι.1]
 
 end

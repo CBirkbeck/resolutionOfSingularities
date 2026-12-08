@@ -117,7 +117,7 @@ theorem orthonormalPBasis_thetaCoeffField_baseCoords (htu : ∀ m, tay' (T.u m) 
   have hb1 : ∀ i, ‖b i‖ ≤ 1 := fun i => by
     have h1 := norm_baseCoords_le_one T i
     rw [← hb i, norm_pow] at h1
-    by_contra h; push_neg at h
+    by_contra h; push Not at h
     have : 1 < ‖b i‖ ^ p := one_lt_pow₀ h hp.out.ne_zero
     linarith
   have hw := orthonormalPBasis_pow_mul_add_pow (p := p) G'.opb (fun _ => 1) (fun i => G'.ψ (algebraMap P G'.O (b i)))

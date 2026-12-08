@@ -140,8 +140,8 @@ theorem hasBoundedDerivations_of_dual_basis (hDerExt : DerivationExtendsToSepara
     rintro _ hx ⟨y, hy, rfl⟩
     have : (⟨(y : Ω), hx⟩ : L) = y := rfl
     rw [this, hD', hE, Finset.sum_eq_single y]
-    · rw [hdd y hy y hy, if_pos rfl, mul_one]
-    · intro z hz hzy; rw [hdd z hz y hy, if_neg (Ne.symm hzy), mul_zero]
+    · rw [hdd y hy y hy, ite_eq_left rfl, mul_one]
+    · intro z hz hzy; rw [hdd z hz y hy, ite_eq_right (Ne.symm hzy), mul_zero]
     · intro h; exact absurd hy h
   refine ⟨∑ x ∈ T, w (D x : Ω) * C x, fun g => ?_⟩
   rw [restrict_apply, restrict_apply, ← hD', heq, hE]

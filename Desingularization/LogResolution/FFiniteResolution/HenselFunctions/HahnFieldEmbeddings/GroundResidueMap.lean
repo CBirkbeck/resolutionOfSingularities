@@ -186,7 +186,7 @@ theorem exists_lt_one_norm_aut_sub_le (hG : IsGaussTuple (normValuation (Desingu
   obtain ⟨ρ, hρ, hl⟩ := Φ.linked
   refine ⟨ρ, hρ, fun c => ?_⟩
   have e := familyOnHenselization_aut_embedding_apply (RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) coe_henselianField_eq RelativeHenselization.le_sharpClosureIntermediateField exists_mem_adjoin_norm_sub_lt hG Φ true (algebraMap κg K c)
-  simp only [if_true] at e
+  simp only [ite_true] at e
   change ‖((((familyOnHenselization (RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) coe_henselianField_eq RelativeHenselization.le_sharpClosureIntermediateField exists_mem_adjoin_norm_sub_lt hG Φ).Φ
       ((familyOnHenselization (RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) coe_henselianField_eq RelativeHenselization.le_sharpClosureIntermediateField exists_mem_adjoin_norm_sub_lt hG Φ).ι (algebraMap κg K c)) : _) : Desingularization.AbsorbingWords.RealHahnSeries κ) -
       ((algebraMap κg K c : K) : Desingularization.AbsorbingWords.RealHahnSeries κ))‖ ≤ ρ

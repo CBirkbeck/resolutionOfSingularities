@@ -17,12 +17,12 @@ theorem composedTaylorRingHom_algebraMap (θ : K →ₐ[k] PowerSeries K) (T : K
   ext x
   rw [coeff_composedTaylorRingHom, apply_algebraMap_eq_C, PowerSeries.coeff_C, coeff_C]
   by_cases h0 : x none = 0
-  · rw [if_pos h0, AlgHom.commutes, MvPowerSeries.algebraMap_apply, coeff_C]
+  · rw [ite_eq_left h0, AlgHom.commutes, MvPowerSeries.algebraMap_apply, coeff_C]
     by_cases h1 : x.some = 0
-    · rw [if_pos h1, if_pos]
+    · rw [ite_eq_left h1, ite_eq_left]
       rw [← optionElim_none_some_eq_self x, h0, h1]; ext o; cases o <;> simp
-    · rw [if_neg h1, if_neg]; rintro rfl; exact h1 (by simp)
-  · rw [if_neg h0, if_neg, map_zero]
+    · rw [ite_eq_right h1, ite_eq_right]; rintro rfl; exact h1 (by simp)
+  · rw [ite_eq_right h0, ite_eq_right, map_zero]
     · simp
     · rintro rfl; exact h0 (by simp)
 

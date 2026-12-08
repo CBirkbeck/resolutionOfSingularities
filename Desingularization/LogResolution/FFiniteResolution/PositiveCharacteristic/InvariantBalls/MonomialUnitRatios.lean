@@ -26,7 +26,7 @@ theorem prod_pow_ite_eq_self {n : ℕ} (x : Fin n → K) (i : Fin n) :
   rw [Finset.prod_eq_single i]
   · simp
   · intro j _ hj
-    rw [if_neg (Ne.symm hj), pow_zero]
+    rw [ite_eq_right (Ne.symm hj), pow_zero]
   · intro h
     exact absurd (Finset.mem_univ i) h
 

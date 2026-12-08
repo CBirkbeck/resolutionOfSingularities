@@ -22,18 +22,18 @@ theorem isUnitIn_det_jacobian_of_isTranslationBall {σ : Type} [Fintype σ] [Dec
     have ht := hb.2.2.2.1 i
     simp only [Matrix.of_apply, id, Matrix.one_apply]
     by_cases he : ε i = true
-    · rw [if_pos he, ht, if_pos he, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (hb.2.2.2.2 i he), map_one, one_mul,
+    · rw [ite_eq_left he, ht, ite_eq_left he, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (hb.2.2.2.2 i he), map_one, one_mul,
         one_mul, map_add, coeff_one, coeff_X]
       by_cases hil : i = l
       · subst hil; simp
-      · rw [if_neg hil, if_neg (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
-          if_neg (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
+      · rw [ite_eq_right hil, ite_eq_right (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
+          ite_eq_right (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
         simp
-    · rw [if_neg he, ht, if_neg he, map_one, one_mul, map_add, coeff_C, coeff_X]
+    · rw [ite_eq_right he, ht, ite_eq_right he, map_one, one_mul, map_add, coeff_C, coeff_X]
       by_cases hil : i = l
       · subst hil; simp
-      · rw [if_neg hil, if_neg (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
-          if_neg (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
+      · rw [ite_eq_right hil, ite_eq_right (by intro h; exact (Finsupp.single_ne_zero.2 one_ne_zero) h),
+          ite_eq_right (by intro h; exact hil ((Finsupp.single_left_inj one_ne_zero).1 h).symm)]
         simp
   rw [hm, Matrix.det_one]
   exact ⟨R.one_mem, one_ne_zero, by rw [inv_one]; exact R.one_mem⟩

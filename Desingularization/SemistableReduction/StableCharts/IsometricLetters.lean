@@ -57,7 +57,7 @@ theorem isIsometric_extraLetter_act (hG : IsGaussTuple (normValuation Ω) K.val 
 
 theorem norm_toAlgEquiv_or_symm_apply (Φ : IsometricFamily K a) (b : Bool) (z : Ω) : ‖(if b then Φ.g else Φ.g.symm) z‖ = ‖z‖ := by
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     have h := Φ.iso (Φ.g.symm z)
     rw [AlgEquiv.apply_symm_apply] at h
     exact h.symm
@@ -65,7 +65,7 @@ theorem norm_toAlgEquiv_or_symm_apply (Φ : IsometricFamily K a) (b : Bool) (z :
 
 theorem toAlgEquiv_or_symm_apply_tuple (Φ : IsometricFamily K a) (b : Bool) (i : Fin N) : (if b then Φ.g else Φ.g.symm) (a i) = a i := by
   cases b
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [AlgEquiv.symm_apply_eq]
     exact (Φ.apply_param i).symm
   · simpa using Φ.apply_param i

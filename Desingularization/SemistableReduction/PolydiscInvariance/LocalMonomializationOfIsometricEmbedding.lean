@@ -30,7 +30,7 @@ theorem image_hasLocalMonomialization_of_isIsometricEmbedding [Desingularization
   rw [IntermediateField.fieldRange_val] at hall
   have hG := GaussTupleEmbedding.isGaussTuple_map_of_isIsometricEmbedding K₀ χ hP (h7 K₀ χ η A R₀ Ps hS)
   have hne : ∀ i, P (χ i) ≠ 0 := fun i => (map_ne_zero P).2 (hS.vars.1.ne_zero i)
-  have hind := GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnnorm_ne_zero_iff.2 (hne i))
+  have hind := GaussTupleEmbedding.algebraicIndependent_of_isGaussTuple hG (fun i => nnNorm_ne_zero_iff.2 (hne i))
   exact ⟨GaussTupleEmbedding.isImageField_adjoinTuple_map K₀ χ hS.vars, hG, h6 (K₀.map P) (fun i => P (χ i)) htr hK₀' hind hne hG hall⟩
 
 theorem chartsSeeingFunctionsExist_of_existsHahnEmbedding [Desingularization.PerfectBaseField k] (n : ℕ) (hE : Desingularization.AbsorbingWords.ExistsHahnEmbedding.{u}) (hMonomialChartUniformization : Desingularization.SemistableReduction.HasMonomialChartUniformizationOfTrdegLE k n) (h1 : PointIsValuation k)

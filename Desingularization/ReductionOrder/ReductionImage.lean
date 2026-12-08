@@ -70,8 +70,8 @@ theorem isAlgebraic_reduction_of_norm_polynomial_lt_one (hR1 : ∀ (a : N) I, �
   · intro h
     have := congrArg (fun P => Polynomial.coeff P n₀) h
     simp only [P, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Polynomial.coeff_zero] at this
-    rw [Finset.sum_eq_single n₀ (fun b _ hb => if_neg hb)
-      (fun h' => absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hn₀)) h'), if_pos rfl] at this
+    rw [Finset.sum_eq_single n₀ (fun b _ hb => ite_eq_right hb)
+      (fun h' => absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hn₀)) h'), ite_eq_left rfl] at this
     exact reduction_apply_ne_zero_of_norm_eq_one R hR1 hR2 (qN n₀) hq1 (congrArg Subtype.val this)
   · have hint : ∀ n ∈ Finset.range (d + 1), HasIntegralCoeffs (R (qN n) * R e ^ n) := fun n _ =>
       hasIntegralCoeffs_mul (hasIntegralCoeffs_apply_of_norm_le_one R hR1 _ (hq n).2) (hasIntegralCoeffs_pow_and_reduction_pow _ (hasIntegralCoeffs_apply_of_norm_le_one R hR1 e he) n).1

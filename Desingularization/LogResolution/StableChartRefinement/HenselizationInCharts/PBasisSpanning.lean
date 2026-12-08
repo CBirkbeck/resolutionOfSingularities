@@ -124,7 +124,7 @@ noncomputable def extendedTranslation (A : PowerSeriesFlow L) (hr : ∀ i, 0 < r
       rw [this, expansionCoeff_extendedTaylorAlgHom_inclusion]; exact hd e he
     · refine ⟨0, fun e he => ?_⟩
       have : extendedCoordinates A b (Fin.natAdd A.D i) = familyElem b i := by simp [extendedCoordinates]
-      rw [this, expansionCoeff_extendedTaylorAlgHom_familyElem, if_neg (Nat.pos_iff_ne_zero.1 he)]
+      rw [this, expansionCoeff_extendedTaylorAlgHom_familyElem, ite_eq_right (Nat.pos_iff_ne_zero.1 he)]
   lawc := inclusion b A.lawc
   law_le := A.law_le
   map_lawConst_eq_C := by rw [extendedTaylorAlgHom_inclusion, A.map_lawConst_eq_C, PowerSeries.map_C]

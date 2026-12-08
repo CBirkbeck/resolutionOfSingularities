@@ -30,7 +30,7 @@ lemma flagMatrixCoeffField_map_subtype : (flagMatrixCoeffField F).map (T.K'.subt
   ext a l; rfl
 
 lemma det_flagMatrixCoeffField_ne_zero : (flagMatrixCoeffField F).det ≠ 0 := by
-  rw [Matrix.det_of_lowerTriangular (flagMatrixCoeffField F) (fun i l h => ?_)]
+  rw [Matrix.det_of_isLowerTriangular (flagMatrixCoeffField F) (fun i l h => ?_)]
   · refine Finset.prod_ne_zero_iff.mpr fun a _ => ?_
     intro h0
     exact (F.diag a).2 (congrArg Subtype.val h0)
@@ -108,17 +108,17 @@ lemma relationCoeff_tGeneratorIndex (i : Fin T.l) (l : Fin F.M) :
     · exact T.K'.zero_mem
   have hsum : ∑ l, c l * η (F.h l) = 0 := by
     simp only [hc, sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true, generators_zero F, map_one, mul_one]
+      ite_true, generators_zero F, map_one, mul_one]
     rw [← F.a_eq, dependentGenerators_tGeneratorIndex F i, sub_self]
   have := congrFun (eq_zero_of_sum_mul_map_generators_eq_zero F hcm hsum) l
   simp only [hc, Pi.zero_apply] at this
   exact sub_eq_zero.mp this
 
 lemma relationCoeff_tGeneratorIndex_of_ne_zero (i : Fin T.l) (l : Fin F.M) (hl : (l : ℕ) ≠ 0) : F.a (tGeneratorIndex F i) l = 0 := by
-  rw [relationCoeff_tGeneratorIndex F i l, if_neg fun h => hl (by rw [h])]
+  rw [relationCoeff_tGeneratorIndex F i l, ite_eq_right fun h => hl (by rw [h])]
 
 lemma relationCoeff_tGeneratorIndex_zero (i : Fin T.l) : F.a (tGeneratorIndex F i) ⟨0, numGenerators_pos F⟩ = η (T.tb i) := by
-  rw [relationCoeff_tGeneratorIndex F i, if_pos rfl]
+  rw [relationCoeff_tGeneratorIndex F i, ite_eq_left rfl]
 
 lemma exists_approxHom_exactBasis_eq_relationCoeff (i : Fin T.an.e0) : ∃ i', (T.an.al (T.an.s0 i) : P) = F.a (tGeneratorIndex F i') ⟨0, numGenerators_pos F⟩ := by
   obtain ⟨i', hi'⟩ := T.s0_mem i
@@ -182,7 +182,7 @@ lemma sum_varPBasisCoords_mul_basis (b : Fin T.an.e'') : ∑ a, varPBasisCoords 
   change _ = ∑ a, varPBasisCoords F b a * F.x a at h
   rw [← h]
   simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_mul, Finset.sum_sub_distrib, sum_varPBasisRow_mul_map_generators F b,
-    Pi.single_apply, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true,
+    Pi.single_apply, mul_ite, mul_one, mul_zero, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
     generators_zero F, map_one]
 
 lemma norm_varPBasisCoords_le (b : Fin T.an.e'') (a : Fin F.M) : ‖varPBasisCoords F b a‖ ≤ T.an.ρ := by

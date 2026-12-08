@@ -33,7 +33,7 @@ theorem exists_fg_isFractionRing_subalgebra_le_one {k K : Type u} [Field k] [Fie
     intro a
     by_cases h : v a ≤ 1
     · simp [g, h]
-    · simp only [g, h, if_false, map_inv₀]
+    · simp only [g, h, ite_false, map_inv₀]
       exact inv_le_one_of_one_le₀ (not_le.mp h).le
   have htop : IntermediateField.adjoin k ((s.image g : Finset K) : Set K) = ⊤ := by
     rw [eq_top_iff, ← hs, IntermediateField.adjoin_le_iff]

@@ -59,7 +59,7 @@ theorem existsOrderFunctionOfUnitCoeffArc_of_charP {k : Type u} [Field k] [Desin
     rw [htop, ENat.mul_top (by exact_mod_cast hq0)] at hrel
     have e2 : (d : ℕ∞) * m = ((d * m : ℕ) : ℕ∞) := by push_cast; rfl
     rw [e2] at hrel
-    exact ENat.coe_ne_top _ hrel.symm
+    exact ENat.natCast_ne_top _ hrel.symm
   obtain ⟨m', hm'⟩ := ENat.ne_top_iff_exists.1 hfin
   rw [← hm'] at hrel
   have hnat : p ^ (e + d) * m' = d * m := by exact_mod_cast hrel

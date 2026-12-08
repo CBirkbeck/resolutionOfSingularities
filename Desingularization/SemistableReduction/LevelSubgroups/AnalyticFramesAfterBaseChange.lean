@@ -50,7 +50,7 @@ theorem hasAnalyticFramesAfterBaseChange_of_fiberHomogeneity {k : Type u} [Field
       have := sum_sum_ite_smul_eq_sum_smul (R := P) (V := P) σ (fun a l' => (frameCoeffMatrix a l' : P)) (fun b => if b = a then 1 else 0)
         (fun l' => η (hS l'))
       simp only [smul_eq_mul, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        if_true] at this
+        ite_true] at this
       rw [this]; rfl
     simp only [hup, hΦ']
     rw [hΦt l, key]

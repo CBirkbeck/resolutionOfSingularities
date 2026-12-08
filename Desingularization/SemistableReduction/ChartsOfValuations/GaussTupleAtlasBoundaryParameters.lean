@@ -24,7 +24,7 @@ theorem monomialCoordinates_injective (C : MonomialChart w K) : Function.Injecti
   have h1 : ∏ l, w (C.x l) ^ b l = 1 := by
     rw [Finset.prod_congr rfl (fun l _ => hb l), Finset.prod_div_distrib, Finset.prod_ite_eq',
       Finset.prod_ite_eq']
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
     rw [hij, div_self (hv j)]
   have h2 := congrFun (C.valIndep.2 b h1) i
   simp [b, hne] at h2
@@ -53,7 +53,7 @@ theorem exists_prod_boundaryParameters_zpow_eq_laurentMonomial (C : MonomialChar
   have : ∀ l, (if h : ∃ l', xL l' = xL l then m h.choose else 0) = m l := by
     intro l
     have h : ∃ l', xL l' = xL l := ⟨l, rfl⟩
-    rw [dif_pos h, hinj h.choose_spec]
+    rw [dite_eq_left h, hinj h.choose_spec]
   simp only [this]
   rw [laurentMonomial]
   change (supAdjoinRange K a).val _ = _

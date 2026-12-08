@@ -55,10 +55,10 @@ theorem map_residue_liftCoeffs_constantPartInAddedVars {σ β : Type} (F : MvPow
     congr 1
     apply Subtype.ext
     show coeff d (constantPartInAddedVars F) = coeff d F
-    rw [constantPartInAddedVars_eq_inrDegreeZeroPart, coeff_inrDegreeZeroPart, if_pos h]
+    rw [constantPartInAddedVars_eq_inrDegreeZeroPart, coeff_inrDegreeZeroPart, ite_eq_left h]
   · have e : (⟨coeff d (constantPartInAddedVars F), h1 d⟩ : z) = 0 := Subtype.ext (by
       show coeff d (constantPartInAddedVars F) = 0
-      rw [constantPartInAddedVars_eq_inrDegreeZeroPart, coeff_inrDegreeZeroPart, if_neg h])
+      rw [constantPartInAddedVars_eq_inrDegreeZeroPart, coeff_inrDegreeZeroPart, ite_eq_right h])
     rw [e, map_zero]
 
 end

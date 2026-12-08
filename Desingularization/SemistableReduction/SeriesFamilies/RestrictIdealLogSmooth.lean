@@ -192,18 +192,18 @@ theorem logSmooth_restrictIdeal_inducedWord_of_isUnit (hBase : SubalgebraSpectru
       add_assoc]
   · rintro (⟨j, hj⟩ | j | j)
     · have hε : restrictedIsBoundary ξ C (Sum.inl ⟨j, hj⟩) = true := rfl
-      rw [if_pos hε]
+      rw [ite_eq_left hε]
       have hx : restrictedCoords ρ C (Sum.inl ⟨j, hj⟩) = ρ ⟨C.e j, hRξ (hmemR.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       refine ⟨restrictedCoords ρ C (Sum.inl ⟨j, hj⟩), ?_, 1, hone, (div_one _).symm⟩
       rw [hx]
       exact apply_mem_monomials_restrictIdeal hBase hVar hCoherentIdealProperties hCB hRB hX A.F.π φ hπ hφI hξ hρ hcut hR' ⟨hRX, hRξ, hdom⟩ (hφ.2 R hRX)
         ⟨C.e j, hRξ (hmemR.1 j)⟩ (hMono j) (apply_ne_zero_of_isUnitIn hρ hj)
     · have hε : restrictedIsBoundary ξ C (Sum.inr (Sum.inl j)) = false := rfl
-      rw [if_neg (by rw [hε]; exact Bool.false_ne_true)]
+      rw [ite_eq_right (by rw [hε]; exact Bool.false_ne_true)]
       have hx : restrictedCoords ρ C (Sum.inr (Sum.inl j)) = ρ ⟨C.y j, hRξ (hmemR.2.1 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       rw [hx]; exact apply_mem_residueImage ρ _ (hmemR.2.1 j)
     · have hε : restrictedIsBoundary ξ C (Sum.inr (Sum.inr j)) = false := rfl
-      rw [if_neg (by rw [hε]; exact Bool.false_ne_true)]
+      rw [ite_eq_right (by rw [hε]; exact Bool.false_ne_true)]
       have hx : restrictedCoords ρ C (Sum.inr (Sum.inr j)) = ρ ⟨C.W j, hRξ (hmemR.2.2 j)⟩ := extendByZero_coe ρ ⟨_, _⟩
       rw [hx]; exact apply_mem_residueImage ρ _ (hmemR.2.2 j)
   · simpa only [hτ'] using hdd

@@ -29,7 +29,7 @@ theorem nnnorm_baseParam_le_radius : ∀ i, ‖baseParam Y i‖₊ ≤ X.ρ := b
     rw [Fin.append_left, Fin.append_left] at this
     exact this
   show ‖Y.s' j / Y.u‖₊ ≤ X.ρ
-  rw [nnnorm_div, h1, hu, div_le_iff₀ Y.ru_pos]
+  rw [nnNorm_div, h1, hu, div_le_iff₀ Y.ru_pos]
   exact Y.ru_gt.le
 
 theorem exists_extend_localHenselization_inUnitBall (hB : LargeField k Ω) [CompleteSpace Ω] [IsAlgClosed Ω] [Desingularization.PerfectBaseField k] (hPointsExtend : PointsExtendToHenselization k Ω)

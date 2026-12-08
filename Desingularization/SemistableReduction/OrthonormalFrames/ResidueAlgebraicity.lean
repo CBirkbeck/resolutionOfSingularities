@@ -108,8 +108,8 @@ theorem isAlgebraic_residue_of_algebraicIndependent (T : HullSetting p η n n' j
   have hI₁F' : I₁ ∈ F'.support := MvPolynomial.mem_support_iff.2 (by rw [hF'I]; exact one_ne_zero)
   have hcoef : MvPolynomial.coeff I₁ Fb = ⟨residue T.toTangentSetting E (cK I₁), hmemc I₁⟩ := by
     rw [MvPolynomial.coeff_sum, Finset.sum_eq_single I₁
-      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
-      (fun h => absurd hI₁F' h), MvPolynomial.coeff_monomial, if_pos rfl]
+      (fun b _ hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right hb])
+      (fun h => absurd hI₁F' h), MvPolynomial.coeff_monomial, ite_eq_left rfl]
   have hcK1 : cK I₁ = 1 := Subtype.ext (by simp [cK, hF'I])
   have hFbne : Fb ≠ 0 := by
     intro h

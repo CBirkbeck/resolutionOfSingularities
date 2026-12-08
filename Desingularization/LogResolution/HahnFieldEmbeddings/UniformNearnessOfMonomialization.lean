@@ -46,7 +46,7 @@ theorem uniformlyNearOfClose_of_hasLocalMonomialization [Desingularization.LogRe
   have hPnn : ∀ f : R₁.R, ‖P f‖₊ = ‖(f : Ω)‖₊ := fun f => nnnorm_pointThroughImage Y Q' hQ' (Subalgebra.inclusion hK f)
   have hP : IsCentredPoint R₁.R R₁.x P := by
     refine ⟨fun f => ⟨?_, fun h => by rw [hPn]; exact h⟩, fun i f hf => by rw [hPn, hf]⟩
-    rw [hPn, ← coe_nnnorm]; exact_mod_cast MonomialElements.nnnorm_le_one_of_mem_centerRing R₁ f.2
+    rw [hPn, ← coe_nnNorm]; exact_mod_cast MonomialElements.nnnorm_le_one_of_mem_centerRing R₁ f.2
   let J : R₁.R := ⟨Jv, hJmem⟩
   have hPJ : ‖P J‖₊ = ‖Jv‖₊ := hPnn J
   have hPJpos : 0 < ‖P J‖₊ := by rw [hPJ]; exact hεpos.trans_le hE
@@ -77,7 +77,7 @@ theorem uniformlyNearOfClose_of_hasLocalMonomialization [Desingularization.LogRe
     have hq := DerivationExtension.norm_embedding_eq_of_isMonomial Y ⟨⟨X.C₁.logNormalizer i, hnK⟩, MonomialElements.firstChart_centerRing_le_thirdChart X hnm⟩ (MonomialElements.isMonomial_thirdChart_of_firstChart X (MonomialElements.isMonomial_logNormalizer _ i))
       (IntermediateField.inclusion (adjoinTuple_empty_le K Y.u) g') ((coe_inclusion_adjoinTuple_empty Y g').trans (hg'.trans hn))
     have h2 : ‖P G'‖₊ = ‖X.C₁.logNormalizer i‖₊ := by
-      rw [hPnn, hG', imageOnEmptyAdjoin_apply, ← NNReal.coe_inj, coe_nnnorm, coe_nnnorm]; exact hq
+      rw [hPnn, hG', imageOnEmptyAdjoin_apply, ← NNReal.coe_inj, coe_nnNorm, coe_nnNorm]; exact hq
     rw [hPG g G hG, h2]
     exact hπ2 i f _ hf ((coe_inclusion_adjoinTuple_empty Y g).trans hg)
   let ζ : Fin (0 + 1) → Ω := fun j =>
@@ -88,8 +88,8 @@ theorem uniformlyNearOfClose_of_hasLocalMonomialization [Desingularization.LogRe
     have hmem : (Fin.cons Y.u ![] : Fin (0 + 1) → Ω) j ∈ R₁.R := hG ▸ G.2
     have e' : ζ j = P G := by
       show (if h : (Fin.cons Y.u ![] : Fin (0 + 1) → Ω) j ∈ R₁.R then P ⟨_, h⟩ else 0) = P G
-      rw [dif_pos hmem]; exact congrArg P (Subtype.ext hG.symm)
-    rw [e', sub_self, nnnorm_zero]; exact zero_le
+      rw [dite_eq_left hmem]; exact congrArg P (Subtype.ext hG.symm)
+    rw [e', sub_self, nnNorm_zero]; exact zero_le
   have huR : Y.u ∈ R₁.R := by
     have h1 : Y.u ∈ adjoinTuple K ![Y.u] := (le_sup_right : adjoin k _ ≤ adjoinTuple K ![Y.u]) (subset_adjoin k _ ⟨0, rfl⟩)
     refine hDen.1 ⟨⟨Y.u, (le_sup_left : adjoinTuple K ![Y.u] ≤ _) h1⟩,
@@ -129,7 +129,7 @@ theorem uniformlyNearOfClose_of_hasLocalMonomialization [Desingularization.LogRe
       rw [div_mul_eq_mul_div, le_div_iff₀ hR₁pos]; exact h2
     have h5 : ((‖π f - Q' g‖₊ : ℝ≥0) : ℝ) ≤ ((δ' / R₁.infLogJacobianNorm * ‖Q' g‖₊ : ℝ≥0) : ℝ) := by
       exact_mod_cast h4
-    rw [NNReal.coe_mul, coe_nnnorm, coe_nnnorm] at h5
+    rw [NNReal.coe_mul, coe_nnNorm, coe_nnNorm] at h5
     exact h5
 
 end

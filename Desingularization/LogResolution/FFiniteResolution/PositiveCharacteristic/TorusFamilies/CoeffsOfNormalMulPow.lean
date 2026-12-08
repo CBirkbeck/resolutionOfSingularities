@@ -43,7 +43,7 @@ theorem exists_mul_pow_mem_not_mem [Finite σ] (O : Subring K) {D F : MvPowerSer
     fun P d => Subring.mem_top _
   have hF'low : ∀ e', toLex e' < toLex e → coeff e' F' ∈ (⊥ : AddSubmonoid K) := by
     intro e' he'
-    rw [AddSubmonoid.mem_bot, hF'd, if_pos]
+    rw [AddSubmonoid.mem_bot, hF'd, ite_eq_left]
     by_contra hc; exact hmin e' hc he'
   have hDlow : ∀ a', toLex a' < toLex a → coeff a' D ∈ (⊥ : AddSubmonoid K) := by
     intro a' ha'
@@ -54,7 +54,7 @@ theorem exists_mul_pow_mem_not_mem [Finite σ] (O : Subring K) {D F : MvPowerSer
   obtain ⟨m', hm', hm'eq⟩ := p2
   rw [AddSubmonoid.mem_bot] at hm hm'
   have := hDF' n (a + n • e)
-  rw [hmeq, hm'eq, hm, hm', hF'd, if_neg he] at this
+  rw [hmeq, hm'eq, hm, hm', hF'd, ite_eq_right he] at this
   simpa using this
 
 theorem mem_of_forall_mul_pow_mem {k : Type u} [Field k] [Algebra k K] {N : Subalgebra k K} (hN : IsNoetherianRing N)

@@ -37,9 +37,9 @@ private theorem mem_closure_of_mem (R : Subalgebra k K) (I : Set K) {f : K} (hf 
   refine ⟨1, fun n => if n = 1 then -f else 0, one_pos, fun n => ?_, by simp⟩
   by_cases h : n = 1
   · subst h
-    simp only [if_true, pow_one]
+    simp only [ite_true, pow_one]
     exact Submodule.neg_mem _ (Submodule.subset_span hf)
-  · simp only [h, if_false]
+  · simp only [h, ite_false]
     exact Submodule.zero_mem _
 
 private theorem stable_of_strictStable {V : BirationalSpace k K} (m : PresentationFamily V) (W : BirationalSpace k K) (J : IdealSheaf k K)

@@ -69,7 +69,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hV0 : towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) 0 = (d L).W0 := rfl
   have hV1 : towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) (0 : Fin (n + 1)).succ = (d 0).W0 := rfl
   have hVl : ∀ l, ((d L).W l).Nonempty → towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) l.succ.succ = (d L).W l :=
-    fun l h => by rw [family_succ_succ, if_pos h]
+    fun l h => by rw [family_succ_succ, ite_eq_left h]
   generalize towerLeafFamily D (d L).W0 (d 0).W0 (fun l => (d L).W l) = Vs at hLev hV0 hV1 hVl
   choose Vb hLOK hLne hLpr using hLev
   have hId : ∀ j, ∃ J, D.X2.F.IsAdmissibleIdeal D.X2.F.X J ∧ IsOpenSubspace (Vs j) (normalizedBlowup D.X2.F.X J) := fun j => by

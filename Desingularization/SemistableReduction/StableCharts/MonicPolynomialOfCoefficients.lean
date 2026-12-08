@@ -28,13 +28,13 @@ theorem monicPolyOfCoeffs_coeff (N : ℕ) (a : Fin N → F) (j : ℕ) :
   rw [coeff_add, coeff_X_pow, finsetSum_coeff]
   simp only [coeff_C_mul_X_pow]
   by_cases h : j < N
-  · rw [dif_pos h, if_neg (by omega), zero_add]
+  · rw [dite_eq_left h, ite_eq_right (by omega), zero_add]
     rw [Finset.sum_eq_single ⟨j, h⟩
-      (fun b _ hb => if_neg (fun e => hb (Fin.ext e.symm))) (by simp)]
+      (fun b _ hb => ite_eq_right (fun e => hb (Fin.ext e.symm))) (by simp)]
     simp
-  · rw [dif_neg h]
+  · rw [dite_eq_right h]
     have hz : ∑ i : Fin N, (if j = (i : ℕ) then a i else 0) = 0 :=
-      Finset.sum_eq_zero fun i _ => if_neg (by omega)
+      Finset.sum_eq_zero fun i _ => ite_eq_right (by omega)
     rw [hz, add_zero]
 
 open Polynomial in
@@ -51,7 +51,7 @@ theorem nnnorm_roots_le_iff_nnnorm_coeff_le (N : ℕ) (a : Fin N → F) (θ : �
   constructor
   · intro H j
     have hj := H (N - j) (by omega)
-    rw [monicPolyOfCoeffs_coeff, dif_pos (by omega)] at hj
+    rw [monicPolyOfCoeffs_coeff, dite_eq_left (by omega)] at hj
     have e : (⟨N - (N - (j : ℕ)), by omega⟩ : Fin N) = j := Fin.ext (by simp; omega)
     rwa [e] at hj
   · intro H i hi
@@ -59,7 +59,7 @@ theorem nnnorm_roots_le_iff_nnnorm_coeff_le (N : ℕ) (a : Fin N → F) (θ : �
     by_cases hi0 : i = 0
     · subst hi0
       simp
-    · rw [dif_pos (by omega)]
+    · rw [dite_eq_left (by omega)]
       have hh := H ⟨N - i, by omega⟩
       simpa [show N - (N - i) = i by omega] using hh
 

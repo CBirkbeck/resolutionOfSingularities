@@ -34,7 +34,7 @@ theorem of_chartClosed_of_forall (k : Type u) [CommRing k]
   have hcov : ∀ R ∈ V, ∃ A : Subalgebra k K, Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.IsNormalAffineChart A ∧ R ∈ spec A ∧ spec A ⊆ V :=
     hVW.2
   obtain ⟨c, jP, jQ, τ, τ', hPl, hQl, hsc, hd⟩ := hQ
-  simp only [Bool.false_eq_true, if_false] at hd
+  simp only [Bool.false_eq_true, ite_false] at hd
   obtain ⟨hr0, hr1⟩ := hT K t Vp F eqv V T r₀ c P jP τ (huniq P) hW hPl
   have hr0' : (0 : ℝ≥0) < (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V T P).toNNReal := Real.toNNReal_pos.2 hr0
   have hr1' : (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V T P).toNNReal < 1 := Real.toNNReal_lt_one.2 hr1
@@ -57,7 +57,7 @@ theorem of_chartClosed_of_forall (k : Type u) [CommRing k]
   have hin : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := pullback F.X F.π) (U := V) (AlgHom.id k K) P Q₂
       (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm V T P).toNNReal true := by
     refine ⟨c, jP, ψ.toRingHom.comp J, τ, τ, hPl, hQ₂, hN, ?_⟩
-    simp only [if_true, hL.2]
+    simp only [ite_true, hL.2]
     exact hrad
   rw [Real.le_toNNReal_iff_coe_le hB0]
   exact (hD K t Vp (pullback F.X F.π) V J₁ c Q₂ _ τ hcov hJ₁ hQ₂ a s hs ha).trans (hopen Q₂ hin)

@@ -121,8 +121,8 @@ theorem injective_of_isPBasis {κ : Type*} [Field κ] [CharP κ p] {D : ℕ} {b 
     · intro h'; exact absurd (Finset.mem_univ k) h'
   have h1 := hb.1.injective (a₁ := sg i) (a₂ := sg i') (by simp only [hm, hii])
   have h2 := congrFun h1 i
-  simp only [sg, if_pos rfl] at h2
-  rw [if_neg hne] at h2
+  simp only [sg, ite_eq_left rfl] at h2
+  rw [ite_eq_right hne] at h2
   exact one_ne_zero (congrArg Fin.val h2)
 
 theorem exists_isPBasis_residue_homogeneous (hFF : QuasiExcellentResolution.IsFiniteOverPthPowers p (ResidueField L)) (hmm : mm.IsHomogeneous 𝒜) (hp0 : (p : A) ∈ mm)
@@ -136,7 +136,7 @@ theorem exists_isPBasis_residue_homogeneous (hFF : QuasiExcellentResolution.IsFi
   obtain ⟨D, b, hb, hbH⟩ := exists_isPBasis_mem_of_closure_eq p hFF _ (mem_closure_frobenius_residue_homogeneous p 𝒜 mm L d hdiv hν hνi hνν hνd)
   have hex : ∃ iν, b iν = residue L (algebraMap A L ν) := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hH : ∀ i, ∃ (l : Fin (j + 1) → ℤ) (a : A), a ∈ 𝒜 l ∧ l (Fin.last j) = 0 ∧
         b i = residue L (algebraMap A L a) := by
       intro i

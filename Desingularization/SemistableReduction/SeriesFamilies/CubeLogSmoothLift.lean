@@ -86,7 +86,7 @@ theorem cubeLogSmoothLifts (k : Type u) [Field k] [Desingularization.PerfectBase
     · simpa [ε, x] using heM l
     · simpa [ε, x] using hle ⟨_, hyR l, rfl⟩
     · simpa [ε, x] using hle ⟨_, hWR l, rfl⟩
-    · simp only [ε, x, Sum.elim_inr, if_true]
+    · simp only [ε, x, Sum.elim_inr, ite_true]
       exact ⟨v b, hvM b, 1, h1M, by rw [div_one]⟩
   have ha'1 : ∀ l, a' (Sum.inl l) = wordVarMap σ h h' hq (a l) := fun _ => rfl
   have ha'2 : ∀ b, a' (Sum.inr b) = cubeTorusVar (M' := q'.N) σ h' b := fun _ => rfl

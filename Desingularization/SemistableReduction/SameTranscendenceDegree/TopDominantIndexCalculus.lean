@@ -185,7 +185,7 @@ theorem isTopDominantIndex_trunc {r : ℝ≥0} {F : PowerSeries Ω} {n N : ℕ} 
       if i < N then PowerSeries.coeff i F else 0 := by
     intro i
     rw [Polynomial.coeff_coe, PowerSeries.coeff_trunc]
-  refine ⟨by rw [hc, if_pos hn]; exact h.1, ?_, ?_⟩
+  refine ⟨by rw [hc, ite_eq_left hn]; exact h.1, ?_, ?_⟩
   · intro i
     rw [hc]
     split_ifs

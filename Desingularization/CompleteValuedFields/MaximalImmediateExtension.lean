@@ -31,7 +31,7 @@ theorem sphericallyComplete_of_maximal (hN : NestedClosedBallsIntersect Ω) (K :
     refine ⟨a.1, Set.mem_iInter₂.2 fun b hb => ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm_coe_sub]
     exact (meet a ha b hb).trans (max_le (hab b hb) le_rfl)
-  push_neg at hmin
+  push Not at hmin
   set Rs := Prod.snd '' S with hRs
   have hRne : Rs.Nonempty := hS.image _
   have hRbdd : BddBelow Rs := ⟨0, by rintro _ ⟨a, ha, rfl⟩; exact hnn a ha⟩
@@ -55,7 +55,7 @@ theorem sphericallyComplete_of_maximal (hN : NestedClosedBallsIntersect Ω) (K :
   by_contra hne
   apply false_of_maximal_of_dist_not_attained K hK hmax x (sInf Rs)
   · intro m hm
-    by_contra hc; push_neg at hc
+    by_contra hc; push Not at hc
     apply hne
     refine ⟨⟨m, hm⟩, Set.mem_iInter₂.2 fun b hb => ?_⟩
     rw [Metric.mem_closedBall, dist_eq_norm_coe_sub]

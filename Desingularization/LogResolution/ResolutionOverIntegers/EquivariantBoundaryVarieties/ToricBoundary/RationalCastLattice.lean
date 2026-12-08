@@ -56,7 +56,7 @@ theorem exists_nsmul_add_mem_faceSubmonoid_of_nonneg {r : ℕ} (Q : AddSubmonoid
     have h2 : ∀ x ∈ s, x ∈ U → dotProductHom y x = 0 := fun x hx hxU => by
       have a1 := h1 x hx
       have a2 := hy (false, ⟨x, hx⟩)
-      simp only [φ, hxU, if_true, Bool.false_eq_true, if_false, AddMonoidHom.neg_apply] at a2
+      simp only [φ, hxU, ite_true, Bool.false_eq_true, ite_false, AddMonoidHom.neg_apply] at a2
       rw [dotProductHom_comm] at a2; omega
     have := hne (dotProductHom y) h1 h2
     simp only [u, AddMonoidHom.comp_apply, Int.coe_castAddHom]
@@ -80,7 +80,7 @@ theorem exists_nsmul_add_mem_faceSubmonoid_of_nonneg {r : ℕ} (Q : AddSubmonoid
   have hw : d • a + N = P := by
     funext l
     have h := hid (Pi.single l 1)
-    simp only [Fintype.sum_prod_type, Fintype.sum_bool, φ, if_true, Bool.false_eq_true, if_false] at h
+    simp only [Fintype.sum_prod_type, Fintype.sum_bool, φ, ite_true, Bool.false_eq_true, ite_false] at h
     simp only [P, N, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
     simp only [dotProductHom_single] at h
     have h3 : ∀ x : s, zz (false, x) * ((if (x : Fin r → ℤ) ∈ U then -dotProductHom (x : Fin r → ℤ) else 0 :

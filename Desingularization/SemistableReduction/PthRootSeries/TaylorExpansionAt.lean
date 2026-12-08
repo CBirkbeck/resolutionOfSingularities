@@ -79,7 +79,7 @@ theorem taylorExpansionAt_zero (f : PowerSeries P) : taylorExpansionAt 0 f = f :
 theorem taylorExpansionAt_C (c a : P) : taylorExpansionAt c (C a) = C a := by
   ext m
   rw [taylorExpansionAt, coeff_mk, tsum_eq_single 0 (fun l hl => by
-    rw [coeff_C, if_neg (by omega), mul_zero, zero_mul])]
+    rw [coeff_C, ite_eq_right (by omega), mul_zero, zero_mul])]
   simp [coeff_C]
 
 theorem taylorExpansionAt_C_mul (c a : P) (f : PowerSeries P) : taylorExpansionAt c (C a * f) = C a * taylorExpansionAt c f := by
@@ -134,12 +134,12 @@ theorem taylorExpansionAt_pow_char {c : P} (hc : ‖c‖ < 1) {f : PowerSeries P
     rw [← hinj.tsum_eq]
     · refine tsum_congr fun l => ?_
       simp only [t]
-      rw [← mul_add, if_pos (dvd_mul_right p _), Nat.mul_div_cancel_left _ hp0, natCast_choose_mul_prime p,
+      rw [← mul_add, ite_eq_left (dvd_mul_right p _), Nat.mul_div_cancel_left _ hp0, natCast_choose_mul_prime p,
         mul_pow, mul_pow, natCast_pow_char p, ← pow_mul, mul_comm l p]
     · intro l hl
       simp only [Function.mem_support] at hl
       have : p ∣ l + p * n' := by
-        by_contra h; rw [if_neg h] at hl; simp at hl
+        by_contra h; rw [ite_eq_right h] at hl; simp at hl
       obtain ⟨q, hq⟩ := (Nat.dvd_add_left (dvd_mul_right p n')).1 this
       exact ⟨q, hq.symm⟩
   · have : ∀ l, (((l + n).choose n : ℕ) : P) * (if p ∣ l + n then coeff ((l + n) / p) f ^ p else 0) *

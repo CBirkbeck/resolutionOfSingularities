@@ -17,11 +17,11 @@ theorem doubleExpansionRingHom_algebraMap (θ : K →ₐ[k] PowerSeries K) (c : 
   ext x
   rw [coeff_doubleExpansionRingHom, apply_algebraMap_eq_C, MvPowerSeries.algebraMap_apply, coeff_C, PowerSeries.coeff_C]
   by_cases h0 : x none = 0
-  · rw [if_pos h0, apply_algebraMap_eq_C, PowerSeries.coeff_C]
+  · rw [ite_eq_left h0, apply_algebraMap_eq_C, PowerSeries.coeff_C]
     by_cases h1 : x (some ()) = 0
-    · rw [if_pos h1, if_pos]; ext o; rcases o with _ | ⟨⟨⟩⟩ <;> simp [h0, h1]
-    · rw [if_neg h1, if_neg]; intro hx; apply h1; rw [hx]; rfl
-  · rw [if_neg h0, if_neg]
+    · rw [ite_eq_left h1, ite_eq_left]; ext o; rcases o with _ | ⟨⟨⟩⟩ <;> simp [h0, h1]
+    · rw [ite_eq_right h1, ite_eq_right]; intro hx; apply h1; rw [hx]; rfl
+  · rw [ite_eq_right h0, ite_eq_right]
     · simp
     · intro hx; apply h0; rw [hx]; rfl
 
@@ -33,12 +33,12 @@ theorem taylorExpansionRingHom_algebraMap (θ : K →ₐ[k] PowerSeries K) (T : 
   ext x
   rw [coeff_taylorExpansionRingHom, apply_algebraMap_eq_C, PowerSeries.coeff_C, coeff_C]
   by_cases h0 : x none = 0
-  · rw [if_pos h0, AlgHom.commutes, MvPowerSeries.algebraMap_apply, coeff_C]
+  · rw [ite_eq_left h0, AlgHom.commutes, MvPowerSeries.algebraMap_apply, coeff_C]
     by_cases h1 : x.some = 0
-    · rw [if_pos h1, if_pos]
+    · rw [ite_eq_left h1, ite_eq_left]
       rw [← optionElim_apply_none_some x, h0, h1]; ext o; cases o <;> simp
-    · rw [if_neg h1, if_neg]; rintro rfl; exact h1 (by simp)
-  · rw [if_neg h0, if_neg, map_zero]
+    · rw [ite_eq_right h1, ite_eq_right]; rintro rfl; exact h1 (by simp)
+  · rw [ite_eq_right h0, ite_eq_right, map_zero]
     · simp
     · rintro rfl; exact h0 (by simp)
 

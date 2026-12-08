@@ -83,7 +83,7 @@ theorem exists_radius_pow_ne_nnnorm [Desingularization.LogResolution.IsPerfectPr
   have hlt : (ρ : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast hρ)
   obtain ⟨t, ⟨ht1, ht2⟩, htS⟩ : ∃ t ∈ Set.Ioo ((ρ : ℝ)⁻¹) 1, t ∉ S := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have hc : (Set.Ioo ((ρ : ℝ)⁻¹) 1).Countable := hS.mono hcon
     have : Countable (Set.Ioo ((ρ : ℝ)⁻¹) 1) := hc.to_subtype
     have h1 := Cardinal.mk_le_aleph0 (α := Set.Ioo ((ρ : ℝ)⁻¹) 1)

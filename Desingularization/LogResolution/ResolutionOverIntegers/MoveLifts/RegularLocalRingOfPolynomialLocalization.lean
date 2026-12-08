@@ -60,7 +60,7 @@ theorem isRegularLocalRing_of_localization_polynomial (R : Type*) [CommRing R] [
     have hU'sub : U \ {F} ⊆ algebraMap R R' '' (s : Set R) := fun x hx =>
       (hUT hx.1).resolve_right hx.2
     obtain ⟨G, hGs, hGU, hGc⟩ := exists_subset_image_eq_ncard_eq (algebraMap R R') (s : Set R) _ hU'sub
-    have hc : (U \ {F}).ncard = U.ncard - 1 := Set.ncard_diff_singleton_of_mem hFU
+    have hc : (U \ {F}).ncard = U.ncard - 1 := Set.ncard_sdiff_singleton_of_mem hFU
     have : Module.Free R (AdjoinRoot f) :=
       Module.Free.of_basis (AdjoinRoot.powerBasis' hf).basis
     have hfp : f ∈ p := by

@@ -50,7 +50,7 @@ theorem seminorm_sum_monomial_eq_untiltNorm (hCy : UntiltFieldIsValued V) (Q : U
   refine ⟨hG ▸ G.2, ?_⟩
   rw [← hG]
   have : Q.seminorm (G : K') = (untiltFieldNorm V Q.ξ (Q.η G) : ℝ) := by
-    simp only [UntiltPoint.seminorm, dif_pos G.2]
+    simp only [UntiltPoint.seminorm, dite_eq_left G.2]
   rw [this, hηG, h6, h1]
 end
 

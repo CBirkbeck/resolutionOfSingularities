@@ -52,7 +52,7 @@ theorem close_and_close_of_isCloseOnChart (Q Q' : centerSubalgebraSupAdjoin D.ba
       have e2 : ‖D.baseChart.logNormalizer (Sum.inr i)‖₊ = 1 := by simp [ValuationChart.logNormalizer]
       rw [e2, mul_one]; exact this
   refine ⟨⟨⟨θu, hθu, c1⟩, c2, ha⟩, ⟨⟨θu, hθu, fun f => by rw [norm_sub_rev]; exact c1 f⟩,
-    fun i f hf => by rw [← nnnorm_neg, neg_sub]; exact c2 i f hf,
+    fun i f hf => by rw [← nnNorm_neg, neg_sub]; exact c2 i f hf,
     fun i f hf => (ha i f hf).symm⟩⟩
 
 theorem lowerTermsPoly_eq_zero {r : Fin (1 + n + n + nA)} (h : nearLowerTerms TH r = fun _ => 0) (l : Fin e) : D.Lo' r l = 0 :=

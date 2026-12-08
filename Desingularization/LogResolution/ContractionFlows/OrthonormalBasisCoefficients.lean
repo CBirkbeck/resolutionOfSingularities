@@ -132,7 +132,7 @@ lemma hasBoundedCoeffs_basisCoeffs (f : Desingularization.NonarchimedeanAnalysis
   · exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero
 
 lemma eq_sum_subst_basisCoeffs_mul {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) : f = ∑ i, subst w (basisCoeffs hB f i) * bas i := by
-  unfold basisCoeffs; rw [dif_pos hf]; exact (hB.span f hf).choose_spec.2
+  unfold basisCoeffs; rw [dite_eq_left hf]; exact (hB.span f hf).choose_spec.2
 
 variable [CompleteSpace P]
 
@@ -160,8 +160,8 @@ lemma basisCoeffs_subst_mul {g f : Desingularization.NonarchimedeanAnalysis.Poly
 
 lemma basisCoeffs_basis (l : Fin d) : basisCoeffs hB (bas l) = fun i => if i = l then 1 else 0 := by
   refine hB.basisCoeffs_eq_of_eq_sum (fun i => by split_ifs; exacts [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_one, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_zero]) ?_
-  rw [Finset.sum_eq_single l (fun i _ hi => by rw [if_neg hi, hB.subst_zero, zero_mul])
-    (fun h => absurd (Finset.mem_univ l) h), if_pos rfl, hB.subst_one, one_mul]
+  rw [Finset.sum_eq_single l (fun i _ hi => by rw [ite_eq_right hi, hB.subst_zero, zero_mul])
+    (fun h => absurd (Finset.mem_univ l) h), ite_eq_left rfl, hB.subst_one, one_mul]
 
 end IsOrthonormalBasis
 end

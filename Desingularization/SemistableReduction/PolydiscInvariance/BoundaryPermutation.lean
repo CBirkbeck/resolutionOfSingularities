@@ -43,7 +43,7 @@ theorem exists_injective_row_eq_single_of_mul_eq_id {n m : ℕ} (a : Fin n → F
   have hex : ∀ i, ∃ l, a i l * b l i ≠ 0 := by
     intro i
     have h := hab i i
-    rw [if_pos rfl] at h
+    rw [ite_eq_left rfl] at h
     obtain ⟨l, -, hl⟩ := Finset.exists_ne_zero_of_sum_ne_zero (by rw [h]; exact one_ne_zero)
     exact ⟨l, hl⟩
   choose f hf using hex
@@ -54,11 +54,11 @@ theorem exists_injective_row_eq_single_of_mul_eq_id {n m : ℕ} (a : Fin n → F
     · subst hij
       have hle : a i (f i) * b (f i) i ≤ ∑ l, a i l * b l i :=
         Finset.single_le_sum (f := fun l => a i l * b l i) (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
-      rw [hab i i, if_pos rfl] at hle
+      rw [hab i i, ite_eq_left rfl] at hle
       have : a i (f i) * b (f i) i = 1 := by have := hf i; omega
       exact Nat.eq_one_of_mul_eq_one_left this
     · have h0 := hab i j
-      rw [if_neg hij] at h0
+      rw [ite_eq_right hij] at h0
       have := (Finset.sum_eq_zero_iff.1 h0) (f i) (Finset.mem_univ _)
       rcases Nat.mul_eq_zero.1 this with h | h
       · exact absurd h ha0
@@ -66,9 +66,9 @@ theorem exists_injective_row_eq_single_of_mul_eq_id {n m : ℕ} (a : Fin n → F
   refine ⟨f, fun i i' he => ?_, hb⟩
   have h1 := hb i i
   have h2 := hb i' i
-  rw [he, h2, if_pos rfl] at h1
+  rw [he, h2, ite_eq_left rfl] at h1
   by_contra hne
-  rw [if_neg (Ne.symm hne)] at h1
+  rw [ite_eq_right (Ne.symm hne)] at h1
   exact zero_ne_one h1
 
 def permuteBoundary {η : Desingularization.LogRegularModels.SeminormPoint k K} (C : LogCoordinateSystem η) (e : Fin C.r ≃ Fin C.r) : LogCoordinateSystem η where

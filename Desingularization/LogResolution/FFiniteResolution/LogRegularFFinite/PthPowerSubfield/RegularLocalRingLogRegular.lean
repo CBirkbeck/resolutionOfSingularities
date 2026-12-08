@@ -299,7 +299,7 @@ theorem isLogRegularFFinite_of_isRegularLocalRing_of_one_mem (p : ℕ) [Fact p.P
         f = ((∏ i, (fun i : Fin 0 => (i.elim0 : Kˣ)) i ^ a i : Kˣ) : K)} ∪ Set.range (fun i => (z i : K))) =
         (fun x : R => (x : K)) '' Set.range z := by
       ext f
-      simp only [Set.mem_union, Set.mem_setOf_eq, Set.mem_image, Set.mem_range]
+      simp only [Set.mem_union, Set.mem_ofPred_eq, Set.mem_image, Set.mem_range]
       constructor
       · rintro (⟨a, -, ha, -⟩ | ⟨i, rfl⟩)
         · exact absurd (Subsingleton.elim a 0) ha
@@ -349,7 +349,7 @@ theorem mem_nonnegOrthant_of_nsmul_mem (r : ℕ) : ∀ a, ∀ n : ℕ, 0 < n →
   have := ha i
   simp only [Pi.smul_apply, nsmul_eq_mul] at this
   by_contra h
-  push_neg at h
+  push Not at h
   have : (n : ℤ) * a i < 0 := mul_neg_of_pos_of_neg (by exact_mod_cast hn) h
   omega
 
@@ -369,10 +369,10 @@ theorem ne_zero_of_span_eq_maximalIdeal_of_ringKrullDim_eq (R : Type u) [CommRin
     rw [hd] at this; exact_mod_cast this
   have h2 : Submodule.span R (Set.range z \ {0}) = maximalIdeal R := by
     rw [Submodule.span_sdiff_singleton_zero]; exact hz
-  have h3 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R) ((Set.finite_range z).diff (s := Set.range z) (t := {0}))
+  have h3 := Submodule.spanFinrank_span_le_ncard_of_finite (R := R) ((Set.finite_range z).sdiff (s := Set.range z) (t := {0}))
   rw [h2, h1] at h3
   have h4 : (Set.range z \ {0}).ncard = (Set.range z).ncard - 1 :=
-    Set.ncard_diff_singleton_of_mem ⟨j, h0⟩
+    Set.ncard_sdiff_singleton_of_mem ⟨j, h0⟩
   have h5 : (Set.range z).ncard ≤ m := by
     rw [← Set.image_univ]
     refine (Set.ncard_image_le).trans ?_
@@ -443,7 +443,7 @@ theorem isStrictNormalCrossingsFFinite_of_isRegularLocalRing (p : ℕ) [Fact p.P
     · rw [Submodule.span_le]
       rintro f (⟨a, ha, ha0, rfl⟩ | ⟨i, rfl⟩)
       · obtain ⟨i, hi⟩ : ∃ i, a i ≠ 0 := by
-          by_contra h; push_neg at h; exact ha0 (funext h)
+          by_contra h; push Not at h; exact ha0 (funext h)
         have hpos : 0 < a i := lt_of_le_of_ne (ha i) (Ne.symm hi)
         set b : Fin S.card → ℤ := a - Pi.single i 1 with hb
         have hb0 : ∀ l, 0 ≤ b l := by

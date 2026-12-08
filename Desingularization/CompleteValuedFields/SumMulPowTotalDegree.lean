@@ -47,7 +47,7 @@ lemma exists_monomial_eq_sum_mul_pow {ι : Type} [Fintype ι] (w : ι → κ)
       · rw [zero_pow hp.ne_zero, mul_zero]
     simp_rw [hterm]
     rw [Fintype.sum_prod_type]
-    simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     rw [hmono, hCa, hprod, Finset.sum_mul]
     refine Finset.sum_congr rfl fun I _ => ?_
     ring

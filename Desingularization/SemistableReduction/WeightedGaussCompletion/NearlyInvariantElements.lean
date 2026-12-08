@@ -82,7 +82,7 @@ theorem exists_mvPolynomial_eval_eq_of_mem_closure {e : ℕ} (s : Fin e → F) (
     · exact ⟨MvPolynomial.C x, fun I => by rw [MvPolynomial.coeff_C]; split_ifs; exacts [hx, P'.zero_mem],
         by simp⟩
     · exact ⟨MvPolynomial.X i, fun I => by
-        rw [MvPolynomial.coeff_X']; split_ifs; exacts [P'.one_mem, P'.zero_mem], by simp⟩
+        rw [MvPolynomial.coeff_X]; split_ifs; exacts [P'.one_mem, P'.zero_mem], by simp⟩
   | zero => exact ⟨0, fun I => by simp [P'.zero_mem], by simp⟩
   | one => exact ⟨1, fun I => by rw [MvPolynomial.coeff_one]; split_ifs; exacts [P'.one_mem, P'.zero_mem],
       by simp⟩

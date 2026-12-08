@@ -68,7 +68,7 @@ theorem exists_isPrime_comap_eq [hQ : Q.IsPrime] (hh : h ∉ Q)
       rw [MvPolynomial.eval₂_sub, MvPolynomial.eval₂_C, ← e1, map_mul, map_pow, sub_self]
     have e3 := sub_eq_zero.1 (hind _ e2)
     have := (MvPolynomial.mem_map_C_iff.1 hq) 0
-    rw [e3, MvPolynomial.coeff_C, if_pos rfl] at this
+    rw [e3, MvPolynomial.coeff_C, ite_eq_left rfl] at this
     rcases hQ.mem_or_mem this with h1 | h1
     · exact absurd (hQ.mem_of_pow_mem _ h1) hh
     · exact h1

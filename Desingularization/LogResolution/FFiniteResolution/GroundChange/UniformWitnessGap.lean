@@ -38,7 +38,7 @@ noncomputable def tensorLift (R : GaussRealization D l z) : G.E ⊗[Kh] G.E →+
     intro r a b
     have hr : R.ι₁ (D.emb (r : G.E)) = R.ι₂ (D.emb (r : G.E)) := R.agree _ (emb_mem_extendedField D r.2)
     simp only [mulBilinear, AddMonoidHom.mk'_apply, AddMonoidHom.coe_comp, Function.comp_apply,
-      AddMonoidHom.coe_mulLeft, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, RingHom.coe_comp,
+      AddMonoidHom.coe_mulLeft, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, RingHom.coe_comp,
       Subfield.smul_def, smul_eq_mul, map_mul, hr]
     ring)
 

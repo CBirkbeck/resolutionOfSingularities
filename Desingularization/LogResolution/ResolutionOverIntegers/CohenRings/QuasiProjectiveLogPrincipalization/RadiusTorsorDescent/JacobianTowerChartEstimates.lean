@@ -81,7 +81,7 @@ theorem seminorm_prod_coordinate_pow_lt_one_of_isChartLift {π : IdealSheaf Λ K
   have hP' : ((∏ i, c.xA i ^ c.C.α i : c.A) : K) ∈ P.R := hP
   have hv : P.seminorm ((∏ i, c.xA i ^ c.C.α i : c.A) : K) = (untiltFieldNorm Vp P.ξ (P.η ⟨_, hP⟩) : ℝ) := by
     unfold UntiltPoint.seminorm
-    rw [dif_pos hP']
+    rw [dite_eq_left hP']
     rfl
   rw [hv]
   have : untiltFieldNorm Vp P.ξ (P.η ⟨_, hP⟩) < 1 := by

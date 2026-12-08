@@ -86,7 +86,7 @@ theorem norm_le_norm_sum_mul_coordMonomialAffine {ι : Type*} [Fintype ι] (e : 
     ∀ i, ‖(c i : P)‖ ≤ ‖∑ i, (c i : P) * (coordMonomialAffine U (e i) : P)‖ := by
   classical
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   obtain ⟨i₀, hi₀⟩ := hcon
   haveI : Nonempty ι := ⟨i₀⟩
   obtain ⟨i₁, hi₁⟩ := Finite.exists_max fun i => ‖(c i : P)‖

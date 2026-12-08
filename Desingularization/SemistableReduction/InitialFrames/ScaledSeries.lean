@@ -31,9 +31,9 @@ lemma isRestricted_scale {π : Q} (hπ : ‖π‖ < 1) {g : Desingularization.No
     exact ⟨D, by rwa [lt_div_iff₀' h] at hD⟩
   apply (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.finite_setOf_degree_le (σ := Fin j) D).subset
   intro I hI
-  simp only [Set.mem_setOf_eq, coeff_scale, norm_mul, norm_pow] at hI ⊢
+  simp only [Set.mem_ofPred_eq, coeff_scale, norm_mul, norm_pow] at hI ⊢
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have h1 : ‖π‖ ^ I.degree ≤ ‖π‖ ^ D := pow_le_pow_of_le_one (norm_nonneg _) hπ.le hlt.le
   have : ‖π‖ ^ I.degree * ‖coeff I g‖ ≤ C * ‖π‖ ^ D := by
     rw [mul_comm]; exact mul_le_mul (hC I) h1 (by positivity) hC0
@@ -50,7 +50,7 @@ lemma evalAt_C_mul (π : Q) (S : Desingularization.NonarchimedeanAnalysis.Polydi
 
 lemma pderiv_sub_C (m : Fin j) (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j Q) (c : Q) : Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m (g - C c) = Desingularization.NonarchimedeanAnalysis.formalPartialDeriv m g := by
   ext I
-  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, if_neg, sub_zero]
+  rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_formalPartialDeriv, map_sub, coeff_C, ite_eq_right, sub_zero]
   intro h
   have := congrArg (fun J : Fin j →₀ ℕ => J m) h
   simp at this

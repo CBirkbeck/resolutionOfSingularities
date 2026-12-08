@@ -99,9 +99,9 @@ theorem exists_one_lt_radius_of_subst_eq_polynomial [IsAlgClosed P] [DecidableEq
   obtain ⟨r, ρ', hr, hρ', hb⟩ := exists_overconvergence_of_coeff_subst_eq_zero hC hβ hD hLz hθ0 hθ1
     (fun m n => by rw [← hUL]; exact hU0b m n) (fun m => by rw [← hUL]; exact hU0r m)
     (fun m d hd => by
-      rw [subst_lineSeries_of_isFlow hF m, map_add, PowerSeries.coeff_C, if_neg (by omega), zero_add]
+      rw [subst_lineSeries_of_isFlow hF m, map_add, PowerSeries.coeff_C, ite_eq_right (by omega), zero_add]
       split_ifs
-      · rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X, if_neg (by omega), mul_zero]
+      · rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_X, ite_eq_right (by omega), mul_zero]
       · simp)
   exact ⟨r, ρ', hr, hρ', fun m e => by rw [← coeff_lineSeries]; exact hb m e⟩
 

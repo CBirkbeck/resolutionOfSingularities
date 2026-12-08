@@ -94,7 +94,7 @@ theorem mem_spanIn_singleton_iff {R : Subalgebra k K} {x g : K} : x ∈ spanIn R
 theorem mem_radicalIn_singleton_iff {R : Subalgebra k K} {f g : K} :
     f ∈ radicalIn R {g} ↔ f ∈ R ∧ ∃ (n : ℕ) (r : K), r ∈ R ∧ f ^ n = r * g := by
   unfold radicalIn
-  simp only [Set.mem_setOf_eq, mem_spanIn_singleton_iff]
+  simp only [Set.mem_ofPred_eq, mem_spanIn_singleton_iff]
 
 theorem mem_radicalIn_singleton_trans {R : Subalgebra k K} {p q m : K} (h1 : p ∈ radicalIn R {q}) (h2 : q ∈ radicalIn R {m}) :
     p ∈ radicalIn R {m} := by
@@ -123,7 +123,7 @@ theorem radicalIn_spanIn (R : Subalgebra k K) (S : Set K) : radicalIn R (spanIn 
 theorem mem_monomials_principalIdeal_iff {R : Subalgebra k K} {p m : K} (hp : p ∈ R) :
     m ∈ monomials (principalIdeal p) R ↔ m ∈ R ∧ m ≠ 0 ∧ p ∈ radicalIn R {m} := by
   unfold monomials principalIdeal
-  simp only [Set.mem_setOf_eq]
+  simp only [Set.mem_ofPred_eq]
   rw [spanIn_singleton_subset_radicalIn_iff hp]
 
 theorem mem_monomials_principalIdeal_congr {R : Subalgebra k K} {p q m : K} (hp : p ∈ R) (hq : q ∈ R) (hpq : p ∈ radicalIn R {q})

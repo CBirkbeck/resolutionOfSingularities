@@ -70,7 +70,7 @@ theorem reesToAssociatedGraded_reesMonomial_eq_zero_iff (s : ℕ) (f : O) (hf : 
       simp only [reesMonomial, invT, Subalgebra.coe_mul, mul_assoc, ← T_add] at this
       simpa [add_comm] using this
     have := coeff_mem_ideal_of_mem_extendedReesAlgebra _ y.2 (s + 1)
-    rwa [hy', coeff_C_mul_T, if_pos rfl] at this
+    rwa [hy', coeff_C_mul_T, ite_eq_left rfl] at this
   · intro h
     have : reesMonomial χ lam s f hf = reesMonomial χ lam (s + 1) f h * invT _ := by
       apply Subtype.ext
@@ -219,10 +219,10 @@ theorem sum_mem_weightFiltration_inf_and_notMem_succ (hinj : Function.Injective 
   have h2 := congrArg (fun x => x.coeff q0) h1
   simp only [coeff_sum, Finset.sum_apply', coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h2
   rw [Finset.sum_eq_single q0] at h2
-  · rw [if_pos hm0.symm, coeff_single, Finsupp.single_eq_same] at h2
+  · rw [ite_eq_left hm0.symm, coeff_single, Finsupp.single_eq_same] at h2
     exact hh q0 hq0 (Ideal.Quotient.eq_zero_iff_mem.1 h2)
   · intro q _ hq; split_ifs
-    · rw [coeff_single, Finsupp.single_apply, if_neg hq]
+    · rw [coeff_single, Finsupp.single_apply, ite_eq_right hq]
     · simp
   · intro h'; exact absurd hq0 h'
 

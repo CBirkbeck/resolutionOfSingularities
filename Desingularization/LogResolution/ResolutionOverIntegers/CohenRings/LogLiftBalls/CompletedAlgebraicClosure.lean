@@ -131,19 +131,19 @@ theorem exists_complete_valuationDomain_extension (p : ℕ) [Fact p.Prime] {R0 :
   · intro x y; simp
   · intro x y
     show ‖((x : CompletedAlgClosure w hw) + (y : CompletedAlgClosure w hw))‖₊ ≤ max ‖(x : CompletedAlgClosure w hw)‖₊ ‖(y : CompletedAlgClosure w hw)‖₊
-    exact IsUltrametricDist.nnnorm_add_le_max _ _
+    exact IsUltrametricDist.nnNorm_add_le_max _ _
   · intro a
-    rw [← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+    rw [← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
     exact a.2
   · intro g
     refine NNReal.coe_injective ?_
-    rw [coe_nnnorm]
+    rw [coe_nnNorm]
     show ‖coeCompletion w hw (toAlgClosure w hw g)‖ = _
     rw [norm_coeCompletion, norm_toAlgClosure]
   · intro a b hab hb
     have hab' : ‖(a : CompletedAlgClosure w hw)‖₊ ≤ ‖(b : CompletedAlgClosure w hw)‖₊ := hab
     have hab'' : ‖(a : CompletedAlgClosure w hw)‖ ≤ ‖(b : CompletedAlgClosure w hw)‖ := by
-      have := NNReal.coe_le_coe.2 hab'; rwa [coe_nnnorm, coe_nnnorm] at this
+      have := NNReal.coe_le_coe.2 hab'; rwa [coe_nnNorm, coe_nnNorm] at this
     have hb' : (b : CompletedAlgClosure w hw) ≠ 0 := fun e => hb (Subtype.ext e)
     have hc : (a : CompletedAlgClosure w hw) / (b : CompletedAlgClosure w hw) ∈ closedUnitBall (CompletedAlgClosure w hw) := by
       rw [mem_closedUnitBall, norm_div]
@@ -153,12 +153,12 @@ theorem exists_complete_valuationDomain_extension (p : ℕ) [Fact p.Prime] {R0 :
     field_simp
   · intro a ha
     have h2 : ‖(a : CompletedAlgClosure w hw)‖₊ = 0 := ha
-    rw [nnnorm_eq_zero] at h2
+    rw [nnNorm_eq_zero] at h2
     exact Subtype.ext h2
   · intro ϖ h0 h1
     have h1' : ‖(ϖ : CompletedAlgClosure w hw)‖₊ < 1 := h1
     exact isAdicComplete_closedUnitBall ϖ h0 (by
-      have := NNReal.coe_lt_coe.2 h1'; rwa [coe_nnnorm, NNReal.coe_one] at this)
+      have := NNReal.coe_lt_coe.2 h1'; rwa [coe_nnNorm, NNReal.coe_one] at this)
   · intro g
     obtain ⟨s, hs0, hsp, hs1⟩ := exists_compatible_pow_roots_norm_le_one p hp (toAlgClosure w hw g) (by rw [norm_toAlgClosure]; exact_mod_cast hle g)
     refine ⟨fun k => ⟨coeCompletion w hw (s k), by rw [mem_closedUnitBall, norm_coeCompletion]; exact hs1 k⟩, ?_, fun k => ?_⟩

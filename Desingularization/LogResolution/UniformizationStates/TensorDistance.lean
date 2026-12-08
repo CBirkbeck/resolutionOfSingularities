@@ -9,7 +9,7 @@ lemma exists_le_norm_of_le_norm_sum {P : Type u} [NormedField P] [IsUltrametricD
     (s : Finset ι) (f : ι → P) (c : ℝ) (h : c ≤ ‖∑ i ∈ s, f i‖) (hc : 0 < c) :
     ∃ i ∈ s, c ≤ ‖f i‖ := by
   by_contra hne
-  push_neg at hne
+  push Not at hne
   have : ‖∑ i ∈ s, f i‖ < c := by
     refine Finset.sum_induction f (fun x => ‖x‖ < c) (fun x y hx hy => ?_) (by simpa) hne
     exact (IsUltrametricDist.norm_add_le_max x y).trans_lt (max_lt hx hy)
@@ -68,13 +68,13 @@ theorem tensorDistEq {p : ℕ} : TensorDistEq p := by
   · refine ⟨0, L.zero_mem, ?_⟩
     rw [sub_zero]
     exact hfin _ (norm_nonneg _) (by rw [← norm_pow]; linarith)
-  push_neg at hbig
+  push Not at hbig
   have h30 := h3 0
   simp only [x, yv, Fin.cons_zero] at h30
   have hcpos : 0 < ‖c ^ p ^ e‖ :=
     lt_of_le_of_lt (mul_nonneg (by linarith) (pow_nonneg (norm_nonneg _) _)) hbig
   have h1S : ‖1 - ∑ s', A 0 s' * y' s'‖ < 1 := by
-    by_contra hh; push_neg at hh
+    by_contra hh; push Not at hh
     nlinarith
   have hS : 1 ≤ ‖∑ s', A 0 s' * y' s'‖ := by
     have := IsUltrametricDist.norm_add_le_max (1 - ∑ s', A 0 s' * y' s') (∑ s', A 0 s' * y' s')

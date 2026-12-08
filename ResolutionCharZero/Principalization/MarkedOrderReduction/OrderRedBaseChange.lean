@@ -83,7 +83,7 @@ private theorem remarkSeq_ne_none {k : Type u} [Field k] {X : Scheme.{u}}
   have he : remarkSeq s J μ σ = some ((MarkedBlowupData.ofMarkedSeq σ).toMarkedData
       (s.proj s.length ≫ p) (s.ideal s.length) m (s.boundary s.length) hm) := by
     unfold remarkSeq
-    exact dif_pos hm
+    exact dite_eq_left hm
   rw [he]
   exact Option.some_ne_none _
 

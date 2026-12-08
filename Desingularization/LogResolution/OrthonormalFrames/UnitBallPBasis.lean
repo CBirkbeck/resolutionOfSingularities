@@ -177,23 +177,23 @@ theorem exists_isOrthonormalFlagBasis_apply_zero_zero_eq_one (T : UltrametricSet
     intro a
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun l _ => ?_
-    by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false] <;> ring
+    by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false] <;> ring
   have hcn : ∀ a, ‖(if (a : ℕ) = 0 then d⁻¹ else (1 : P))‖ = 1 := by
     intro a; by_cases ha : (a : ℕ) = 0 <;> simp [ha, hdi]
   have hcK : ∀ a, (if (a : ℕ) = 0 then d⁻¹ else (1 : P)) ∈ T.K' := by
     intro a; by_cases ha : (a : ℕ) = 0 <;> simp [ha, hdK, T.K'.one_mem]
   refine ⟨A', ⟨fun a l => ?_, fun a => ?_, fun a l hal => ?_, fun a => ?_, fun c hc a => ?_⟩, fun a ha => ?_⟩
-  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false]
+  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false]
     · exact T.K'.mul_mem (hFlagBasis.mem a l) hdK
     · exact hFlagBasis.mem a l
   · by_cases ha : (a : ℕ) = 0
     · have hao : a = o := Fin.ext ha
       subst hao
-      simp only [A', ha, if_true]
+      simp only [A', ha, ite_true]
       rw [mul_inv_cancel₀ hd0]
       exact ⟨T.P₀.one_mem, one_ne_zero⟩
-    · simp only [A', ha, if_false]; exact hFlagBasis.diag a
-  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, if_true, if_false, hFlagBasis.tri a l hal, zero_mul]
+    · simp only [A', ha, ite_false]; exact hFlagBasis.diag a
+  · by_cases ha : (a : ℕ) = 0 <;> simp only [A', ha, ite_true, ite_false, hFlagBasis.tri a l hal, zero_mul]
   · rw [hrow, norm_mul, hcn, one_mul]; exact hFlagBasis.le a
   · have e1 : ∑ b, c b * ∑ l, A' b l * η (h l) =
         ∑ b, (c b * (if (b : ℕ) = 0 then d⁻¹ else 1)) * ∑ l, A b l * η (h l) := by
@@ -205,7 +205,7 @@ theorem exists_isOrthonormalFlagBasis_apply_zero_zero_eq_one (T : UltrametricSet
     rwa [norm_mul, hcn, mul_one] at this
   · have hao : a = o := Fin.ext ha
     subst hao
-    simp only [A', ha, if_true]
+    simp only [A', ha, ite_true]
     exact mul_inv_cancel₀ hd0
 
 end

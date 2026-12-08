@@ -51,7 +51,7 @@ lemma IsGaussGenerators.norm_coeff_le_norm_sum_smul (H : IsGaussGenerators K' s)
     (hind : LinearIndependent (residueField K') W) (a : Fin T → K') (q : Fin T) :
     ‖(a q : M)‖ ≤ ‖∑ q, (a q : M) • w q‖ := by
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   set S := ‖∑ q, (a q : M) • w q‖
   obtain ⟨q₁, -, hq₁⟩ := Finset.exists_max_image Finset.univ (fun q => ‖(a q : M)‖) ⟨q, Finset.mem_univ _⟩
   set A := ‖(a q₁ : M)‖

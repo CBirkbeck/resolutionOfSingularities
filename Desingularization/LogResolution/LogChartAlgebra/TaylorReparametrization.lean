@@ -44,7 +44,7 @@ theorem eq_of_eqOn_of_derivation_eq_zero {σ : Type} (S : Set K) (ψ τ : K →�
             by_cases ha : a = 0
             · subst ha
               simp only [zero_add] at hp; subst hp
-              simp only [if_pos, if_neg hdd, coeff_zero_eq_constantCoeff_apply, hψ, hτ]
+              simp only [ite_eq_left, ite_eq_right hdd, coeff_zero_eq_constantCoeff_apply, hψ, hτ]
               simp; ring
             by_cases hb : b = 0
             · subst hb
@@ -54,7 +54,7 @@ theorem eq_of_eqOn_of_derivation_eq_zero {σ : Type} (S : Set K) (ψ τ : K →�
             have e2 := hlow b a (by rw [add_comm]; exact hp) ha g
             have n1 : (a, b) ≠ ((0 : σ →₀ ℕ), d) := fun h => ha (congrArg Prod.fst h)
             have n2 : (a, b) ≠ (d, (0 : σ →₀ ℕ)) := fun h => hb (congrArg Prod.snd h)
-            rw [if_neg n1, if_neg n2, e1, e2]; ring }
+            rw [ite_eq_right n1, ite_eq_right n2, e1, e2]; ring }
     have hD0 := hD D (fun s hs => by
       show coeff d (ψ s) - coeff d (τ s) = 0
       rw [hS s hs, sub_self])

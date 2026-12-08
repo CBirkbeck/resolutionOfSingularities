@@ -79,7 +79,7 @@ theorem eq_of_isGenericTranslate_C (hB : SubalgebraSpectrumProperties k) {z ξ :
       obtain ⟨d, hd⟩ := (h.2 b hb).1 hbu
       by_cases h0 : d = 0
       · rw [h0, coeff_zero_C] at hd; exact hd
-      · rw [coeff_C, if_neg h0] at hd; exact absurd rfl hd.2.1
+      · rw [coeff_C, ite_eq_right h0] at hd; exact absurd rfl hd.2.1
     rw [div_eq_mul_inv]; exact z.mul_mem ha hz.2.2
   · exact hsp.1
 

@@ -96,7 +96,7 @@ theorem isChartPoint_and_isLocalToricForm_of_mem_spec_radiusTorsorChart {k : Typ
   · obtain ⟨q₁, hq₁, q₂, hq₂, hq⟩ := exists_eq_sub_of_closure_eq_top C.gen (Pi.single i 1)
     have he : ((cubeMonomials C.e Tu (Fin.castAdd 1 i) : K'ˣ) : K') =
         (IsScalarTower.toAlgHom k K K') (unitMonomial C.e q₁) / (IsScalarTower.toAlgHom k K K') (unitMonomial C.e q₂) := by
-      simp only [cubeMonomials, Fin.append_left, Units.coe_map, MonoidHom.coe_coe, IsScalarTower.coe_toAlgHom']
+      simp only [cubeMonomials, Fin.append_left, Units.coe_map, MonoidHom.coe_ofClass, IsScalarTower.coe_toAlgHom']
       rw [← map_div₀, ← Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.UnitDenominatorFractions.unitMonomial_sub, ← hq, Desingularization.LogResolution.ExistenceOfResolution.LogPrincipalization.InterpolatingIdeals.RadiusTorsorConstruction.UnitDenominatorFractions.unitMonomial_single]
     show ((cubeMonomials C.e Tu (Fin.castAdd 1 i) : K'ˣ) : K') ∈ _
     rw [he]

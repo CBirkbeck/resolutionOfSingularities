@@ -434,7 +434,7 @@ theorem one_notMem_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial (Fin
   let β := Module.Basis.ofVectorSpace (FractionRing (MvPolynomial (Fin e) k0)) F
   have hr : β.repr 1 ≠ 0 := fun h => one_ne_zero (β.repr.injective (h.trans β.repr.map_zero.symm))
   obtain ⟨l, hl⟩ : ∃ l, β.repr 1 l ≠ 0 := by
-    by_contra hcon; push_neg at hcon; exact hr (Finsupp.ext hcon)
+    by_contra hcon; push Not at hcon; exact hr (Finsupp.ext hcon)
   have hK : ∑ i, basisCoordPoly β l (c i) * polySubVarFractionRing P0 i = C (β.coord l 1) := by
     have h2 : ∑ i, c i * map (algebraMap (FractionRing (MvPolynomial (Fin e) k0)) F) (polySubVarFractionRing P0 i) = 1 := by
       simp only [hg]; exact hc
@@ -504,7 +504,7 @@ theorem finite_quotient_fiberIdeal (k0 : Subfield F) (P : Fin e → MvPolynomial
     · intro h0
       have hd := congrArg (fun r => Polynomial.coeff r p.natDegree) h0
       simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
-        Finset.mem_range, Nat.lt_succ_self, if_true, Polynomial.coeff_zero] at hd
+        Finset.mem_range, Nat.lt_succ_self, ite_true, Polynomial.coeff_zero] at hd
       have h1 : cc p.natDegree = 0 := hι (by rw [hd, map_zero])
       have h2 : (p.coeff p.natDegree : MvPolynomial (Fin e) k0) = 0 := by rw [← hcc, h1, map_zero]
       exact hp0 (Polynomial.leadingCoeff_eq_zero.mp (Subtype.ext h2))
@@ -1052,7 +1052,7 @@ lemma CoeffTendsToZero.smul (c : Ω) {f : MvPowerSeries (Fin e) Ω} (hf : CoeffT
 lemma CoeffTendsToZero.coe (p : MvPolynomial (Fin e) Ω) : CoeffTendsToZero (p : MvPowerSeries (Fin e) Ω) := by
   refine tendsto_const_nhds.congr' ?_
   refine eventually_cofinite.mpr ((p.support.finite_toSet).subset fun m hm => ?_)
-  simp only [Set.mem_setOf_eq, MvPolynomial.coeff_coe] at hm
+  simp only [Set.mem_ofPred_eq, MvPolynomial.coeff_coe] at hm
   simp only [Finset.mem_coe, mem_support_iff]
   intro h0; exact hm (by simp [h0])
 lemma CoeffTendsToZero.sum {ι : Type*} (t : Finset ι) {f : ι → MvPowerSeries (Fin e) Ω} (h : ∀ k ∈ t, CoeffTendsToZero (f k)) :
@@ -1084,13 +1084,13 @@ lemma exists_mvPolynomial_coeffBoundedSeries_sub {f : MvPowerSeries (Fin e) Ω} 
   refine ⟨∑ m ∈ hS.toFinset, monomial m (MvPowerSeries.coeff m f), ?_, ?_⟩
   · intro m
     rw [map_sub, MvPolynomial.coeff_coe, coeff_sum]
-    simp only [coeff_monomial, Finset.sum_ite_eq', Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [coeff_monomial, Finset.sum_ite_eq', Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     by_cases hm : ‖MvPowerSeries.coeff m f‖ < δ
     · simp [hm, hm.le]
     · simp [hm, hδ.le]
   · intro m
     rw [coeff_sum]
-    simp only [coeff_monomial, Finset.sum_ite_eq', Set.Finite.mem_toFinset, Set.mem_setOf_eq]
+    simp only [coeff_monomial, Finset.sum_ite_eq', Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     split_ifs <;> simp
 
 lemma exists_lt_one_coeffBoundedSeries_of_norm_coeff_lt_one {f : MvPowerSeries (Fin e) Ω} (hf : CoeffTendsToZero f) (h1 : ∀ m, ‖MvPowerSeries.coeff m f‖ < 1) :
@@ -1288,14 +1288,14 @@ theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfi
         MvPolynomial.coeff_sub, MvPowerSeries.coeff_C, MvPolynomial.coeff_C, MvPolynomial.map_C,
         Subfield.coe_subtype]
       by_cases hm : m = 0
-      · subst hm; simp only [eq_self_iff_true, if_true, ↓reduceIte]; ring
+      · subst hm; simp only [eq_self_iff_true, ite_true, ↓reduceIte]; ring
       · simp [hm, Ne.symm hm]
     rw [key]
     by_cases hm : m = 0
-    · simp only [hm, eq_self_iff_true, if_true, ↓reduceIte]
+    · simp only [hm, eq_self_iff_true, ite_true, ↓reduceIte]
       rw [sub_eq_add_neg]
       exact lt_of_le_of_lt (norm_add_le_max _ _) (max_lt (hred i 0) (by rw [norm_neg]; exact hy i))
-    · simp only [hm, if_false, ↓reduceIte, sub_zero]
+    · simp only [hm, ite_false, ↓reduceIte, sub_zero]
       exact hred i m
   have hRsG : ∀ i, CoeffTendsToZero (G i) := fun i => by
     have : MvPowerSeries.C (y i) = ((MvPolynomial.C (y i) : MvPolynomial (Fin e) Ω) : MvPowerSeries (Fin e) Ω) :=
@@ -1324,7 +1324,7 @@ theorem exists_finite_complement_and_ne_top_of_reducesToPolynomial (F₁ : Subfi
   rintro ⟨q, hq, hsum⟩
   have hu : ∃ j0, (s0 1).2 j0 ≠ 0 := by
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     apply hone
     have h1 := hL 1
     rw [linearCombinationMap_apply, show (s0 1).2 = 0 from funext hcon] at h1
@@ -1544,7 +1544,7 @@ theorem evalRestricted_X (b : Fin e) (Y : Fin e → Ω) : evalRestricted (MvPowe
   classical
   unfold evalRestricted
   rw [tsum_eq_single (Finsupp.single b 1)]
-  · simp only [MvPowerSeries.coeff_X, if_pos rfl, one_mul]
+  · simp only [MvPowerSeries.coeff_X, ite_eq_left rfl, one_mul]
     rw [Finset.prod_eq_single b]
     · simp
     · intro i _ hi; simp [Finsupp.single_apply, Ne.symm hi]
@@ -1559,7 +1559,7 @@ theorem coeffTendsToZero_X (b : Fin e) : CoeffTendsToZero (MvPowerSeries.X b : M
   intro m hm
   simp only [Set.mem_ofPred_eq, MvPowerSeries.coeff_X] at hm
   simp only [Set.mem_singleton_iff]
-  by_contra h; exact hm (if_neg h)
+  by_contra h; exact hm (ite_eq_right h)
 
 noncomputable def tateX (b : Fin e) : tateAlgebra Ω e := ⟨MvPowerSeries.X b, coeffTendsToZero_X b⟩
 

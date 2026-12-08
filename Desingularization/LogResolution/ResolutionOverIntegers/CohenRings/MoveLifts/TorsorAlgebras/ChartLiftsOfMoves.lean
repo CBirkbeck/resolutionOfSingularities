@@ -25,9 +25,9 @@ theorem weight_natAdd (i i' : Fin TD.r) : torusWeight j TD.r i (Fin.natAdd j i')
   by_cases h : i = i'
   · subst h; simp [torusWeight]
   · have h' : ¬ (j + (i' : ℕ) = j + (i : ℕ)) := fun e => h (Fin.ext (by omega))
-    rw [if_neg h]
+    rw [ite_eq_right h]
     simp only [torusWeight, Fin.val_natAdd]
-    rw [if_neg h']
+    rw [ite_eq_right h']
 
 section
 variable {K₀ : Type u} [Field K₀] [Algebra Λ K₀] [Algebra K₀ KV] [IsScalarTower Λ K₀ KV] {F₀ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.InvertibleBoundaryVariety Λ K₀ 0 p t} {N : ℕ}

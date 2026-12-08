@@ -607,7 +607,7 @@ theorem isUnit_iff_valuation_eq_one {a : valuationSubring v} : IsUnit a ↔ v (a
     by_contra hne
     have hlt : v ((b : valuationSubring v) : L) < 1 := lt_of_le_of_ne ha hne
     have : v ((b : valuationSubring v) : L) * v (((b⁻¹ : (valuationSubring v)ˣ) : valuationSubring v) : L) < 1 :=
-      lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left hb (zero_le' (a := v ((b : valuationSubring v) : L)))) hlt
+      lt_of_le_of_lt (by simpa using mul_le_mul_of_nonneg_left hb (zero_le (a := v ((b : valuationSubring v) : L)))) hlt
     rw [h1] at this; exact lt_irrefl _ this
   · intro h
     have ha0 : (a : L) ≠ 0 := fun h0 => by simp [h0] at h
@@ -916,7 +916,7 @@ theorem exists_valuation_one_residue_pIndependent (p : ℕ) [Fact p.Prime] [Char
     let I : Fin (e + s) → Fin p := fun i => if i = j then ⟨1, hp1⟩ else ⟨0, (Fact.out : p.Prime).pos⟩
     have := hind (fun J => if J = I then 1 else 0) (by
       rw [Finset.sum_eq_single I (fun J _ hJ => by simp [hJ, (Fact.out : p.Prime).ne_zero]) (by simp)]
-      simp only [if_true, one_pow, mul_one, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial]
+      simp only [ite_true, one_pow, mul_one, Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.pMonomial]
       rw [Finset.prod_eq_zero (Finset.mem_univ j) (by simp [I, hj])]) I
     simp at this
   have hs : ∀ j, ∃ o : valuationSubring v, IsLocalRing.residue (valuationSubring v) o = sb j := fun j => IsLocalRing.residue_surjective (sb j)

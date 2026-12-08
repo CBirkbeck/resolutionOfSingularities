@@ -193,8 +193,8 @@ theorem isKilledByHasseDerivs_subst_norm {p : ℕ} {w : Fin j → Desingularizat
     intro n hn
     rw [coeff_axisRestriction, PowerSeries.coeff_C]
     rcases Nat.eq_zero_or_pos n with rfl | hn0
-    · rw [if_pos rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
-    · rw [if_neg hn0.ne', hk n hn0 hn]
+    · rw [ite_eq_left rfl, Finsupp.single_zero, coeff_zero_eq_constantCoeff_apply, hT0]
+    · rw [ite_eq_right hn0.ne', hk n hn0 hn]
   have hβ : ∀ t, π (axisRestriction i (T (bas t))) = ∑ s, ω (B s t) * γ s := fun t => by
     rw [axisRestriction_eq_sum_taylorBasisCoordMatrix hQ hTb t, map_sum]
     simp only [map_mul]
@@ -252,7 +252,7 @@ theorem isKilledByHasseDerivs_subst_norm {p : ℕ} {w : Fin j → Desingularizat
     exact hu.mul_right_cancel hdet
   rw [mk_xPowIdeal_eq_iff] at hN
   intro n hn0 hnq
-  rw [← coeff_axisRestriction, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, if_neg hn0.ne',
+  rw [← coeff_axisRestriction, hcomp', PowerSeries.coeff_map, ← hN n hnq, PowerSeries.coeff_C, ite_eq_right hn0.ne',
     map_zero]
 
 end

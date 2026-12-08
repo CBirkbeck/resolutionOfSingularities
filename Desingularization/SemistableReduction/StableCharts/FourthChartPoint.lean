@@ -38,7 +38,7 @@ theorem parameter_ne_zero (Y : PushedValuation X) : Y.u ≠ 0 := by
 theorem norm_parameter (Y : PushedValuation X) : ‖Y.u‖ = Y.ru := by
   have h := normValuation_parameter Y
   rw [normValuation_apply] at h
-  rw [← coe_nnnorm, h]
+  rw [← coe_nnNorm, h]
 
 theorem parameterNorm_inv_le_radius (Y : PushedValuation X) : (Y.ru : ℝ)⁻¹ ≤ X.ρ := by
   have h := Y.ru_gt

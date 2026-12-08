@@ -47,7 +47,7 @@ theorem adjoin_range_fg_of_productChartRing {K : IntermediateField k Ω} (C : Mo
   have hCa : C.R ≤ productChartRing C a := le_sup_left.trans hCRa
   have haa : Algebra.adjoin k (Set.range a) ≤ productChartRing C a := le_sup_right.trans hCRa
   let f : Ω → Ω := fun z => if h : z ∈ productChartRing C a then ψ ⟨z, h⟩ else 0
-  have hf : ∀ z (h : z ∈ productChartRing C a), f z = ψ ⟨z, h⟩ := fun z h => dif_pos h
+  have hf : ∀ z (h : z ∈ productChartRing C a), f z = ψ ⟨z, h⟩ := fun z h => dite_eq_left h
   set M : IntermediateField k Ω := adjoin k (f '' ((G : Set Ω) ∪ Set.range a)) with hM
   have hfin : (f '' ((G : Set Ω) ∪ Set.range a)).Finite :=
     ((G.finite_toSet).union (Set.finite_range a)).image f

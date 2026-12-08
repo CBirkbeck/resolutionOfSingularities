@@ -183,7 +183,7 @@ theorem exists_hasSum_secondPointMapAtIdentity [CompleteSpace Ω] [IsAlgClosed �
   have key := norm_term_le_norm_sum_of_hasSum (Desingularization.LogResolution.PushedBall.ChartDynamics.isGaussTuple_variables Z) (cons_gaussRadius_gaussRadii_pos Z) cc ee hc ht (fun _ => 0) hs () g₀ hu
   simp only [Finset.sum_const_zero, norm_zero] at key
   have h2 : cc () g₀ * Desingularization.LogResolution.AdditiveActions.GaussSeries.laurentMonomial (allGaussVars Z) (ee () g₀) = 0 := norm_le_zero_iff.1 key
-  simp only [cc, ee, hmono, if_pos (And.intro hg₀0 hg₀1)] at h2
+  simp only [cc, ee, hmono, ite_eq_left (And.intro hg₀0 hg₀1)] at h2
   exact (mul_eq_zero.1 h2).resolve_right (pow_ne_zero _ (by rw [← norm_ne_zero_iff, hω]; exact one_ne_zero))
 
 theorem sum_secondPointMapAtIdentity_mul_monomial_ne_zero [CompleteSpace Ω] [IsAlgClosed Ω] (hL : HenselianFunctionValuesMemHenselization k Ω) (hk : ∀ c : k, c ≠ 0 → ‖algebraMap k Ω c‖ = 1)

@@ -25,7 +25,7 @@ noncomputable def movedPointAlgHom (hπ : IsInUnitBall (normValuation Ω) C.R C.
   map_one' := by
     have h1 := movedPoint_eq_of_scaledFlowCoeff_eq_zero A C z hα (π := π) (c := c) 1 (fun e he => by
       have := scaledFlowCoeff_algebraMap A C z hα e 1
-      rw [map_one, if_neg he] at this; exact this)
+      rw [map_one, ite_eq_right he] at this; exact this)
     rw [h1, map_one]
   map_mul' := fun f g => by
     simp only [movedPoint]
@@ -41,7 +41,7 @@ noncomputable def movedPointAlgHom (hπ : IsInUnitBall (normValuation Ω) C.R C.
   commutes' := fun r => by
     have h1 := movedPoint_eq_of_scaledFlowCoeff_eq_zero A C z hα (π := π) (c := c) (algebraMap k C.R r) (fun e he => by
       have := scaledFlowCoeff_algebraMap A C z hα e r
-      rw [if_neg he] at this; exact this)
+      rw [ite_eq_right he] at this; exact this)
     show movedPoint A C z hα (π := π) (c := c) (algebraMap k C.R r) = _
     rw [h1, AlgHom.commutes]
 

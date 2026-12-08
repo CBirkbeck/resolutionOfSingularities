@@ -43,7 +43,7 @@ lemma eq_sum_monomial_mul_pthRootSeries_pow [Fact p.Prime] [CharP R p] (r : R �
       generalize p * (K m / p) = c at *
       omega
     have hK' : finsuppOfFin I0 + p • J0 = K := by rw [← hK]; exact add_tsub_cancel_of_le hle
-    rw [if_pos hle, hK, coeff_expand_smul, one_mul, coeff_pthRootSeries, hK', frobenius_def, hr]
+    rw [ite_eq_left hle, hK, coeff_expand_smul, one_mul, coeff_pthRootSeries, hK', frobenius_def, hr]
   · intro I _ hI
     split_ifs with hle
     · obtain ⟨m, hm⟩ : ∃ m, I m ≠ I0 m := by

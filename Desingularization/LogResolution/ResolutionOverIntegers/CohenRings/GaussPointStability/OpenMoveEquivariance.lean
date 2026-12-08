@@ -23,14 +23,14 @@ theorem isMove_closed_of_isMove_open {F₀ : EquivariantBoundaryVariety k K 0} {
   refine ⟨hP, hQ, ?_, ?_⟩
   · obtain ⟨c, j, j', τ, τ', h1, h2, h3, h4⟩ := hmid
     refine ⟨c, j, j', τ, τ', h1, h2, h3, ?_⟩
-    simp only [Bool.false_eq_true, if_false]
-    simp only [if_true] at h4
+    simp only [Bool.false_eq_true, ite_false]
+    simp only [ite_true] at h4
     exact le_of_lt h4
   · intro i
     obtain ⟨vb, c, h1, h2, h3⟩ := hv i
     refine ⟨vb, c, h1, h2, ?_⟩
-    simp only [Bool.false_eq_true, if_false]
-    simp only [if_true] at h3
+    simp only [Bool.false_eq_true, ite_false]
+    simp only [ite_true] at h3
     exact v_eq_one_of_v_sub_one_lt_one h3
 
 theorem untiltIdealNorm_nonneg (W : PointSpace k K') (J : IdealSheaf k K') (P : UntiltPoint V k K' t) : 0 ≤ untiltIdealNorm W J P := by

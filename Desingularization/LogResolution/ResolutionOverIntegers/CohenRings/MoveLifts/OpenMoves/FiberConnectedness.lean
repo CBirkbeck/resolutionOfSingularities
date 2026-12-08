@@ -49,13 +49,13 @@ theorem fiberConnectedByOpenMoves_of_chartNormEq (Vp : PerfectCompleteValuation 
   have hO : ∀ x : I.D.A i, ∃ c : O, ζ.1.η ⟨x, hR x x.2⟩ = algebraMap O (FractionRing O) c := fun x => by
     have h1 := (hS x x.2).1
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm at h1
-    rw [dif_pos (hR x x.2)] at h1
+    rw [dite_eq_left (hR x x.2)] at h1
     obtain ⟨c, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_algebraMap_eq_of_norm_le_one Vp _ (by exact_mod_cast h1)
     exact ⟨c, hc.symm⟩
   have hO' : ∀ x : I.D.A i, ∃ c : O, ζ'.1.η ⟨x, hR' x x.2⟩ = algebraMap O (FractionRing O) c := fun x => by
     have h1 := (hS x x.2).2.1
     unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TiltPoint.seminorm at h1
-    rw [dif_pos (hR' x x.2)] at h1
+    rw [dite_eq_left (hR' x x.2)] at h1
     obtain ⟨c, hc⟩ := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.ExistsChartFormOfTiltPoint.exists_algebraMap_eq_of_norm_le_one Vp _ (by exact_mod_cast h1)
     exact ⟨c, hc.symm⟩
   let e := integralResidueMap Vp (I.D.A i) ζ.1 (fun x hx => hR x hx) hO
@@ -114,7 +114,7 @@ theorem fiberConnectedByOpenMoves_of_chartNormEq (Vp : PerfectCompleteValuation 
     obtain ⟨L', hL1', hL2'⟩ := hRE'.2.1 ⟨l, hl⟩
     obtain ⟨m, hm⟩ := Ideal.mem_span_singleton'.mp (hRq.2 l hxs)
     have hθE : torsorRadiusCoord p (I.zc i).C (I.J i) (I.r' i) l = torsorVar p (I.zc i).C (I.J i) (I.r' i) (Sum.inl ⟨l, hl⟩) := by
-      unfold torsorRadiusCoord; rw [dif_pos hl]
+      unfold torsorRadiusCoord; rw [dite_eq_left hl]
     obtain ⟨w, hw, hjw⟩ := hL.2.1.1 l hxs
     have hxe : WittVector.constantCoeff (j1 ((I.zc i).C.coord l)) = τ₀ l * WittVector.constantCoeff w := by
       have hjw' : j1 ((I.zc i).C.coord l) = WittVector.teichmuller p (τ₀ l) * w := hjw
@@ -175,16 +175,16 @@ theorem fiberConnectedByOpenMoves_of_chartNormEq (Vp : PerfectCompleteValuation 
     rw [e1, hgθ, hvT]
     set l := (I.σA i).symm m
     by_cases hl : l ∈ I.J i
-    · rw [dif_pos hl]
+    · rw [dite_eq_left hl]
       obtain ⟨x, x', L, L', m', hx0, hvL, hLx, hLx', hxx, hc, hc'⟩ := hJd l hl
       have hua := (hu ((I.lab i).symm (Sum.inl ⟨l, hl⟩))).1
       simp only [Equiv.apply_symm_apply, Sum.elim_inl] at hua
       rw [← hLx, ← hLx'] at hua
       refine lt_of_le_of_lt (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.FiberTorusMoves.v_sub_mul_le_max hx0 hxx hua hc hc') ?_
       rw [hvar', max_self]; exact hϖt
-    · rw [dif_neg hl, mul_one]
+    · rw [dite_eq_right hl, mul_one]
       have hθE : torsorRadiusCoord p (I.zc i).C (I.J i) (I.r' i) l = Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.TiltChartAtlas.ofChartRing p (I.zc i).C (I.J i) (I.r' i) ((I.zc i).C.coord l) := by
-        unfold torsorRadiusCoord; rw [dif_neg hl]
+        unfold torsorRadiusCoord; rw [dite_eq_right hl]
       have h1 : Vp.v (e ⟨_, I.θAmem i (I.σA i l)⟩ - WittVector.constantCoeff (j1 ((I.zc i).C.coord l))) ≤
           Vp.v (admissibleMonomial (I.zc i).C ξ) := by
         apply Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.MoveBallCorrespondence.FiberTorusMoves.v_sub_le_of_mk_eq_mk; rw [← hθρ l, hθE, hRE.1]

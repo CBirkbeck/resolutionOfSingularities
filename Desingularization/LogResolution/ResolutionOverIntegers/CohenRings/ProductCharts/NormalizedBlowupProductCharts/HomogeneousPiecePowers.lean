@@ -118,7 +118,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     simpa [fL, wL] using this)
   rw [← hL] at hDL
   have hu := TorusGaussPoint.isHomogeneousDecomposition_unique Ga hDL hDR (ρ l0 + ρ m)
-  rw [if_pos (Finset.mem_image_of_mem wL hl0)] at hu
+  rw [ite_eq_left (Finset.mem_image_of_mem wL hl0)] at hu
   have hfL : tb.filter (fun l => wL l = ρ l0 + ρ m) = {l0} := by
     ext l
     simp only [Finset.mem_filter, Finset.mem_singleton, wL]

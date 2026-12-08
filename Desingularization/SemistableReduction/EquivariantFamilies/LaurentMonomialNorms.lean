@@ -48,7 +48,7 @@ theorem norm_coeff_mul_laurentMonomial_le_norm_sum {K₀ : IntermediateField k (
     simp only [p, coeff_sum, coeff_monomial]
     rw [Finset.sum_eq_single m₀]
     · simp
-    · intro m hm hne; rw [if_neg]; exact fun h => hne (hd hm hm₀ h)
+    · intro m hm hne; rw [ite_eq_right]; exact fun h => hne (hd hm hm₀ h)
     · intro h; exact absurd hm₀ h
   have hmon : ∀ m ∈ M, ∏ i, T i ^ (d m) i = laurentMonomial T (β m) * laurentMonomial T γ := fun m hm => by
     rw [← laurentMonomial_add hT0]

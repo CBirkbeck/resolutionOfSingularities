@@ -49,7 +49,7 @@ theorem exists_monomialChart_forall_exists_chartTowerData [Desingularization.Per
     hTK p hB K hV hE ⟨C0, hC0⟩ hPC N a ha n FF nA ℓA hℓA e Θ Θi ⟨hT⟩ A hA (S₁ ∪ Sc) hSc θ₀ hθ₀
   have hdense := hDV hB K hV hE ⟨C0, hC0⟩ hPC
   obtain ⟨r, hrK, hr1, hr2⟩ := hdense θ₀ (min X₀.θ 1) (lt_min hθ₀X hθ₀) (min_le_right _ _)
-  have hϖ0 : r ≠ 0 := nnnorm_pos.1 (lt_of_le_of_lt zero_le hr1)
+  have hϖ0 : r ≠ 0 := nnNorm_pos.1 (lt_of_le_of_lt zero_le hr1)
   have hϖ : ∀ t, max (G t).θ 0 ≤ ‖((⟨r, hrK⟩ : K) : Ω)‖ := fun t => by
     rw [← Real.coe_toNNReal']
     have h1 : Real.toNNReal (G t).θ ≤ θ₀ := Finset.le_sup (f := fun t => Real.toNNReal (G t).θ) (Finset.mem_univ t)
@@ -71,8 +71,8 @@ theorem exists_monomialChart_forall_exists_chartTowerData [Desingularization.Per
   have hm : max (Finset.univ.sup ρl) (max ρ₀⁻¹ X₀.ρ⁻¹) < 1 :=
     max_lt hρm (max_lt (inv_lt_one_of_one_lt₀ hρ₀) (inv_lt_one_of_one_lt₀ X₀.ρ_gt))
   obtain ⟨rA, hrAK, hrA1, hrA2⟩ := hdense _ 1 hm le_rfl
-  have hνA0 : rA ≠ 0 := nnnorm_pos.1 (lt_of_le_of_lt zero_le hrA1)
-  have hnA : ‖rA‖₊ ≠ 0 := nnnorm_ne_zero_iff.2 hνA0
+  have hνA0 : rA ≠ 0 := nnNorm_pos.1 (lt_of_le_of_lt zero_le hrA1)
+  have hnA : ‖rA‖₊ ≠ 0 := nnNorm_ne_zero_iff.2 hνA0
   have hnA' : 0 < ‖rA‖₊ := pos_iff_ne_zero.2 hnA
   have hsup : Finset.univ.sup ρl < ‖rA‖₊ := lt_of_le_of_lt (le_max_left _ _) hrA1
   have hle₀ : ‖rA‖₊⁻¹ ≤ ρ₀ :=

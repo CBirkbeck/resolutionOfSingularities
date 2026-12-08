@@ -109,7 +109,7 @@ theorem isTriangularAt_monomial {g : Matrix (Fin m) (Fin m) R} (hg : IsUnitriang
       | zero => simpa using isTriangularAt_one (mo := mo) g
       | succ k ihk =>
         rw [pow_succ, Finsupp.single_add, map_add]; exact isTriangularAt_mul ihk (isTriangularAt_X hg hmo a)
-    rw [← mul_one (1 : R), ← monomial_mul, X_pow_eq_monomial.symm, map_add]
+    rw [← mul_one (1 : R), ← monomial_mul_monomial, X_pow_eq_monomial.symm, map_add]
     exact isTriangularAt_mul (hp b) ih
 
 theorem linearSubst_sub_self_mem_supportedLT {g : Matrix (Fin m) (Fin m) R} (hg : IsUnitriangular g) (hmo : IsIncreasingOnVariables mo) {δ : mo.syn}

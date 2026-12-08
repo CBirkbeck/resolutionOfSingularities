@@ -184,7 +184,7 @@ theorem map_companionMatrix_mulVec_pow_eq_smul {S : Type*} [CommRing S] [Nontriv
   by_cases hj : (j : ℕ) + 1 = n
   · have h1 : ∀ k : Fin n, ¬ ((j : ℕ) + 1 = k) := fun k h => by have := k.2; omega
     have he : ∀ k : Fin n, φ (if (j : ℕ) + 1 = k then 1 else if (j : ℕ) + 1 = n then -G.coeff k else 0)
-        * t ^ (k : ℕ) = φ (-G.coeff k) * t ^ (k : ℕ) := fun k => by rw [if_neg (h1 k), if_pos hj]
+        * t ^ (k : ℕ) = φ (-G.coeff k) * t ^ (k : ℕ) := fun k => by rw [ite_eq_right (h1 k), ite_eq_left hj]
     rw [Finset.sum_congr rfl fun k _ => he k]
     have hev : (G.map φ).eval t = t ^ n + ∑ k ∈ Finset.range n, φ (G.coeff k) * t ^ k := by
       rw [eval_eq_sum_range, hG.natDegree_map φ, hn, Finset.sum_range_succ, add_comm]

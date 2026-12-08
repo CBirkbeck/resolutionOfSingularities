@@ -32,11 +32,11 @@ theorem moveToLast_injective (j : Fin N) : Function.Injective (moveToLast j) := 
   unfold moveToLast at h
   by_cases hx : x = j <;> by_cases hy : y = j
   · rw [hx, hy]
-  · rw [if_pos hx, if_neg hy] at h
+  · rw [ite_eq_left hx, ite_eq_right hy] at h
     have := congrArg Fin.val h; simp at this; omega
-  · rw [if_neg hx, if_pos hy] at h
+  · rw [ite_eq_right hx, ite_eq_left hy] at h
     have := congrArg Fin.val h; simp at this; omega
-  · rw [if_neg hx, if_neg hy] at h
+  · rw [ite_eq_right hx, ite_eq_right hy] at h
     exact Fin.castAdd_injective _ _ h
 
 theorem append_comp_moveToLast (j : Fin N) (c₀ : Ω) : Fin.append a ![c₀] ∘ moveToLast j = Function.update a j c₀ := by
@@ -44,7 +44,7 @@ theorem append_comp_moveToLast (j : Fin N) (c₀ : Ω) : Fin.append a ![c₀] �
   simp only [Function.comp_apply, moveToLast, Function.update]
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg h, dif_neg h, Fin.append_left]
+  · rw [ite_eq_right h, dite_eq_right h, Fin.append_left]
 
 theorem one_append_comp_moveToLast (j : Fin N) : Fin.append (1 : Fin N → ℝ≥0) (1 : Fin 1 → ℝ≥0) ∘ moveToLast j = 1 := by
   funext i

@@ -68,7 +68,7 @@ lemma norm_evalTsum_sub_constantCoeff_le {b : σ → Q} {r : ℝ} (hr0 : 0 ≤ r
       · rw [h, coeff_zero_eq_constantCoeff_apply, sub_self, norm_zero]; exact hB
       · rw [sub_zero]; exact hf I) (fun I hI => by
       have : I = 0 := (Finsupp.degree_eq_zero_iff I).1 (by omega)
-      rw [this, map_sub, coeff_C, if_pos rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
+      rw [this, map_sub, coeff_C, ite_eq_left rfl, coeff_zero_eq_constantCoeff_apply, sub_self])
   simpa using this
 
 end

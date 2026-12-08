@@ -48,7 +48,7 @@ theorem pow_add_eval₂_lowerTerms_eq_psiVal (TH : ShiftLetterData k Ω p K a FF
     exact Polynomial.sum_over_range' q (fun n => by simp) _ (Nat.lt_succ_of_le hq)
   simp only [hr _ _ (TH.ψ_deg _ _ _)]
   rw [sum_sum_range_eq_sum_ite_add TH.D l (fun j i => (TH.ψ t l (Sum.inr j)).coeff i * z' j ^ p ^ i)]
-  rw [(TH.ψ_lead t).1 l l, if_pos rfl, one_mul]
+  rw [(TH.ψ_lead t).1 l l, ite_eq_left rfl, one_mul]
   simp only [Finset.sum_add_distrib]
   ring
 
@@ -90,7 +90,7 @@ theorem norm_le_one_of_familyLowerTerms_eq_zero (hp : 2 ≤ p) (TH : ShiftLetter
                 omega
         · subst heq
           have hjl : j ≠ l := fun hj => h ⟨hj, rfl⟩
-          rw [(TH.ψ_lead t).1 l j, if_neg (Ne.symm hjl)]
+          rw [(TH.ψ_lead t).1 l j, ite_eq_right (Ne.symm hjl)]
           simp; exact le_trans zero_le_one hT1
   have hsum := IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (le_trans zero_le_one hT1)
     fun j (_ : j ∈ Finset.univ) => IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg

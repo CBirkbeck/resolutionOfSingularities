@@ -82,7 +82,7 @@ theorem seminorm_eq_untiltNorm_of_isChartLift (hCy : UntiltFieldIsValued V) {π 
     P.seminorm (ι (a : K)) = (untiltNorm V P.ξ (j s) : ℝ) := by
   obtain ⟨h, hη⟩ := hl.2.2 a s hs
   unfold UntiltPoint.seminorm
-  rw [dif_pos h, ← hη, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1]
+  rw [dite_eq_left h, ← hη, (hCy P.ξ P.dist).2.2.2.2.2.1, (hCy P.ξ P.dist).1]
 
 theorem v_coeff_zero_monomial_lt_one_of_isLift {n : ℕ} {S : Type u} [CommRing S] {C : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart p n S} {j' : S →+* WittVector p O}
     {τ' : Fin n → O} (hQ : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.IsLift V C j' τ') : V.v ((j' C.monomial).coeff 0) < 1 := by
@@ -92,7 +92,7 @@ theorem v_coeff_zero_monomial_lt_one_of_isLift {n : ℕ} {S : Type u} [CommRing 
     simp only [Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.StrictLogChart.monomial, map_prod, map_pow, WittVector.constantCoeff_apply]
   rw [e, map_prod]
   refine lt_of_le_of_lt ?_ (by rw [map_prod] at hlt; exact hlt)
-  refine Finset.prod_le_prod' (fun i _ => ?_)
+  refine Finset.prod_le_prod (fun i _ => ?_)
   rw [map_pow, map_pow]
   by_cases hi : i ∈ C.xs
   · obtain ⟨w, -, hw⟩ := ht i hi

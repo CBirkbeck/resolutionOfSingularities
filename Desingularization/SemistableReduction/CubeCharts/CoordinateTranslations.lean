@@ -24,12 +24,12 @@ theorem exists_isCoordinateTranslation_extendsFixing (hGE : GaussExtensionProper
   · rw [(hem a).1, apply_eq_map_of_extendsFixing hext, hax.2 a, (hem a).2]
     by_cases h : a = l
     · subst h
-      simp only [if_true]
+      simp only [ite_true]
       split_ifs <;> simp [map_mul, map_add]
-    · rw [if_neg h, if_neg (fun h' => h (em.injective h'))]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (em.injective h'))]
       simp
   · obtain ⟨a, ha⟩ := hww b
-    rw [hnv b, ha, hext.2 a, if_neg (fun h' => hdis l b h'.symm)]
+    rw [hnv b, ha, hext.2 a, ite_eq_right (fun h' => hdis l b h'.symm)]
 
 theorem exists_isCoordinateTranslation_one_add_X (hB : DeformationExtensionProperties k) {ζ : Desingularization.LogRegularModels.SeminormPoint k Kc} {η₁ : Desingularization.LogRegularModels.SeminormPoint k K'} (Cr : LogCoordinateSystem ζ) (C' : LogCoordinateSystem η₁) (em : Cr.CoordinateIndex ↪ C'.CoordinateIndex)
     {s : ℕ} (nv : Fin s → C'.CoordinateIndex) (κ : Kc →ₐ[k] K') (w : Fin s → K') (hV : IsPureTranscendentalExtension κ w)
@@ -47,10 +47,10 @@ theorem exists_isCoordinateTranslation_one_add_X (hB : DeformationExtensionPrope
   have h1 : ∀ f, τ (κ f) = C (κ f) := fun f => by rw [hτ1, hψ]
   refine ⟨τ, hmove, h1, hτ2, hmove, fun i => ?_⟩
   rcases hcov i with ⟨a, rfl⟩ | ⟨b', rfl⟩
-  · rw [hem a, h1, if_neg (hdis a b)]
+  · rw [hem a, h1, ite_eq_right (hdis a b)]
   · rw [(hnv b').1, hτ2, (hnv b').2]
     by_cases h : b' = b
     · subst h
       simp
-    · rw [if_neg h, if_neg (fun h' => h (hnvinj h'))]
+    · rw [ite_eq_right h, ite_eq_right (fun h' => h (hnvinj h'))]
 end Desingularization.SemistableReduction.CubeTranslations.ExistsCubeTranslationData

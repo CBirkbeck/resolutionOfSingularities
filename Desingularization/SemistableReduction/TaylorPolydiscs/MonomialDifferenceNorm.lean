@@ -83,14 +83,14 @@ theorem eq_of_evalAt_eq_of_norm_lt {j : ℕ} [CompleteSpace P] (f : Fin j → Mv
     refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (mul_nonneg hρ0 hδ0) fun I => ?_
     by_cases h1 : ∃ l, I = Finsupp.single l 1
     · obtain ⟨l, rfl⟩ := h1
-      rw [Finset.sum_eq_single l, if_pos rfl, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_single, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_single, pow_one, pow_one, hdi]
+      rw [Finset.sum_eq_single l, ite_eq_left rfl, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_single, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval_single, pow_one, pow_one, hdi]
       · have : coeff (Finsupp.single l 1) (f m) * (z l - z' l) - A m l * (z l - z' l) = 0 := by
           exact sub_self _
         rw [this, norm_zero]; positivity
-      · intro b _ hb; rw [if_neg]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
+      · intro b _ hb; rw [ite_eq_right]; intro h; exact hb (Finsupp.single_left_injective one_ne_zero h).symm
       · simp
     · push Not at h1
-      rw [Finset.sum_eq_zero fun l _ => if_neg (h1 l), sub_zero, norm_mul]
+      rw [Finset.sum_eq_zero fun l _ => ite_eq_right (h1 l), sub_zero, norm_mul]
       by_cases h0' : I = 0
       · subst h0'; rw [coeff_zero_eq_constantCoeff_apply, h0, norm_zero, zero_mul]; positivity
       have hdeg : 2 ≤ I.degree := by

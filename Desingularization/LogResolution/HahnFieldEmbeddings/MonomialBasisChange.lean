@@ -85,7 +85,7 @@ theorem coord_eq_prod_mul_prod (i : Fin r₀) :
 
 theorem norm_unitMonomial (l) : ‖D.unitMonomial l‖ = 1 := by
   have := congrArg (fun z : ℝ≥0 => (z : ℝ)) (D.heq1 l)
-  simp only [normValuation_apply, coe_nnnorm, NNReal.coe_one] at this
+  simp only [normValuation_apply, coe_nnNorm, NNReal.coe_one] at this
   exact this
 
 theorem norm_prod_unitMonomial : ‖∏ l, D.unitMonomial l‖ = 1 := by
@@ -98,7 +98,7 @@ theorem norm_shiftedSmallMonomial_lt_one (j) : ‖D.shiftedSmallMonomial j‖ < 
   rw [D.norm_shiftedSmallMonomial hu]
   have := D.hlt j
   rw [normValuation_apply, ← NNReal.coe_lt_coe] at this
-  simp only [coe_nnnorm, NNReal.coe_one] at this
+  simp only [coe_nnNorm, NNReal.coe_one] at this
   exact this
 
 theorem one_le_sum_exponentSmall (hx : ∀ i, ‖x i‖ < 1) (i : Fin r₀) : 1 ≤ ∑ j, D.exponentSmall i j := by
@@ -132,7 +132,7 @@ theorem multiplicativelyIndependentValues_shiftedSmallMonomial : Desingularizati
   refine ⟨D.shiftedSmallMonomial_ne_zero hu, fun a ha => D.valIndep_smallMonomials.2 a ?_⟩
   have e : ∀ j, normValuation (Ω) (D.shiftedSmallMonomial j) = normValuation (Ω) (laurentMonomial (Sum.elim x T) (D.b (Sum.inl j))) :=
     fun j => by
-      ext; simp only [normValuation_apply, coe_nnnorm]; exact D.norm_shiftedSmallMonomial hu j
+      ext; simp only [normValuation_apply, coe_nnNorm]; exact D.norm_shiftedSmallMonomial hu j
   simpa only [e] using ha
 
 end MonomialBasisChange

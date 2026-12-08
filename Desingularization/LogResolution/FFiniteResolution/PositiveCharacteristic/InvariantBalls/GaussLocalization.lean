@@ -64,7 +64,7 @@ theorem gaussValue_div_evalAt (hGaussBoundRules : GaussBoundRules k) [Finite ι]
     gaussValue i v c η (evalAt i v P / evalAt i v Q) = gaussNorm c η P / gaussNorm c η Q := by
   have hx : evalAt i v P / evalAt i v Q ∈ gaussLocalizationSet i v c η := ⟨P, Q, hP, hQ, h, rfl⟩
   unfold gaussValue
-  rw [dif_pos hx]
+  rw [dite_eq_left hx]
   obtain ⟨h1, h2, h3, h4⟩ := hx.choose_spec.choose_spec
   exact gaussNorm_div_eq_of_evalAt_div_eq hGaussBoundRules hV hc h1 h2 hP hQ h3 h h4.symm
 
@@ -79,7 +79,7 @@ theorem gaussNorm_pos {P : MvPolynomial ι K} (h : gaussNorm c η P ≠ 0) : 0 <
 noncomputable def gaussPoint (hGaussBoundRules : GaussBoundRules k) [Finite ι] (hV : IsPureTranscendentalBy i v) (hc : ∀ a, 0 ≤ c a) : SeminormPoint k K' where
   R := gaussLocalization (η := η) hGaussBoundRules hV hc
   v := gaussValue i v c η
-  junk := fun x hx => by unfold gaussValue; rw [dif_neg (show x ∉ gaussLocalizationSet i v c η from hx)]
+  junk := fun x hx => by unfold gaussValue; rw [dite_eq_right (show x ∉ gaussLocalizationSet i v c η from hx)]
   nonneg := fun x => by
     unfold gaussValue; split_ifs
     · exact div_nonneg (gaussNorm_nonneg _ _ _) (gaussNorm_nonneg _ _ _)
@@ -161,7 +161,7 @@ theorem isGaussExtension_gaussPoint (hGaussBoundRules : GaussBoundRules k) [Fini
     · show η.v f = gaussValue i v c η (i f)
       have : i f = evalAt i v (MvPolynomial.C f) := by simp
       rw [this, gaussValue_evalAt hGaussBoundRules hV hc (coeffsIn_C hf), gaussNorm_C]
-    · rw [η.junk f hf]; show 0 = gaussValue i v c η (i f); unfold gaussValue; rw [dif_neg (fun h => hf ((hR f).2 h))]
+    · rw [η.junk f hf]; show 0 = gaussValue i v c η (i f); unfold gaussValue; rw [dite_eq_right (fun h => hf ((hR f).2 h))]
   · refine Algebra.adjoin_le ?_
     rintro _ (⟨f, hf, rfl⟩ | ⟨a, rfl⟩)
     · exact (hR f).1 hf

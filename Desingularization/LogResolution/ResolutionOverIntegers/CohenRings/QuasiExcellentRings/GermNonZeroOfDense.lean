@@ -12,7 +12,7 @@ theorem exists_mem_ideal_germ_ne_zero_of_dense {Y : Scheme.{u}} [IsNoetherian Y]
     ∃ t₀ ∈ cc.ideal U, Y.presheaf.germ U.1 y hy t₀ ≠ 0 := by
   classical
   by_contra hall
-  push_neg at hall
+  push Not at hall
   have : IsNoetherianRing Γ(Y, U.1) := IsLocallyNoetherian.component_noetherian U
   let _ := TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨y, hy⟩ : U.1)
   have hlocY := U.2.isLocalization_stalk ⟨y, hy⟩

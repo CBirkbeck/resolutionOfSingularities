@@ -54,13 +54,13 @@ theorem coeff_mul_pow_degree_le_of_eval_eq_zero {ρ ε M R δ : ℝ≥0} (hρ : 
     rw [← hΔdef, constantCoeff_eval, constantCoeff_eval, constantCoeff_truncate (by omega),
       constantCoeff_truncate (by omega)]
   have h1 := coeff_eval_add_of_hasOrderGE P (truncate d f) (f - truncate d f) (by omega) (hasOrderGE_sub_truncate d f) n hnd
-  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, if_neg (by omega), sub_zero, map_zero] at h1
+  rw [add_sub_cancel, hf, hcc, map_sub, coeff_truncate, ite_eq_right (by omega), sub_zero, map_zero] at h1
   have hsplit : P.eval (truncate d f) = (P.eval x + (P.derivative.eval x - MvPowerSeries.C Δ) * s +
       (P.eval (x + s) - P.eval x - P.derivative.eval x * s)) + MvPowerSeries.C Δ * s := by
     rw [hsdef, add_sub_cancel]; ring
   have hCs : MvPowerSeries.coeff n (MvPowerSeries.C Δ * s) = 0 := by
-    rw [MvPowerSeries.coeff_C_mul, hsdef, hx, map_sub, coeff_truncate, coeff_truncate, if_neg (by omega),
-      if_neg (by omega), sub_zero, mul_zero]
+    rw [MvPowerSeries.coeff_C_mul, hsdef, hx, map_sub, coeff_truncate, coeff_truncate, ite_eq_right (by omega),
+      ite_eq_right (by omega), sub_zero, mul_zero]
   have hB : WeightedCoeffsBounded v ρ (v Δ * δ) (P.eval x + (P.derivative.eval x - MvPowerSeries.C Δ) * s +
       (P.eval (x + s) - P.eval x - P.derivative.eval x * s)) := by
     refine weightedCoeffsBounded_add (weightedCoeffsBounded_add (weightedCoeffsBounded_mono hε hεδ) (weightedCoeffsBounded_mul hρ hη hs)) ?_

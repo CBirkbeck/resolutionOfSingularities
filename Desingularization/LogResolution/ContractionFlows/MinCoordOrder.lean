@@ -288,7 +288,7 @@ theorem norm_normalizingConst_succ_eq_pow (H : TaylorMapHypotheses β T p) (hord
     · have := (hc2 ⟨1, hp.one_lt⟩).1 0
       rwa [coeff_zero_eq_constantCoeff_apply] at this
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have hbig : ((p * n + 1 : ℕ) : ℕ∞) ≤
         ord (∑ a, c a * (lev (N + 1)).e (lev (N + 1)).m₀ ^ (a : ℕ)) := by
       refine le_order_sum hord _ _ _ fun a _ => ⟨coeffNormLeOne_mul (hc2 a).1 (coeffNormLeOne_pow hH1S.1 _), ?_⟩

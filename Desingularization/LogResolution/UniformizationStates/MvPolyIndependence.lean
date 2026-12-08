@@ -88,7 +88,7 @@ theorem exists_mul_mem_span_monomialExponentsLE_mul (p : ℕ) (hInt : Coordinate
       hmax ⟨Fin.snoc (α := fun _ => Λ) b (x : Λ), fun i => Fin.lastCases (by simp [x.2])
         (fun i => by simp [hbL i]) i, h⟩
     unfold IsMvPolyIndependent at hnot
-    push_neg at hnot
+    push Not at hnot
     obtain ⟨P, hP, i, hi⟩ := hnot
     rw [Fin.sum_univ_castSucc] at hP
     simp only [Fin.snoc_castSucc, Fin.snoc_last] at hP

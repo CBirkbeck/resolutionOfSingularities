@@ -63,7 +63,7 @@ theorem nnnorm_extraVariables_div_parameter_le_radius (Y : PushedEmbedding X) (h
     rw [Fin.append_left, Fin.append_left, normValuation_apply] at h
     simpa using h
   have hc : ‖Y.c i‖₊ = 1 := by ext; simpa using hcn i
-  rw [nnnorm_div, hu, hc]
+  rw [nnNorm_div, hu, hc]
   have h2 := Y.ru_gt
   rw [one_div_le Y.ru_pos (lt_trans zero_lt_one X.ρ_gt)]
   · exact (div_le_iff₀ (lt_trans zero_lt_one X.ρ_gt)).2 (by rw [mul_comm]; exact h2.le)

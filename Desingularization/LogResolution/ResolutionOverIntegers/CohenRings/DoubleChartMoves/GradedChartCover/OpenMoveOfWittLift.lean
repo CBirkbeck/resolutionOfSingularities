@@ -44,7 +44,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
       have e1 := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.UntiltChartLift.seminorm_eq_untiltNorm_lift hC hLPB _ sB hsB
       have e2 : P.seminorm (algebraMap Λ K' (t i)) < 1 := by
         unfold UntiltPoint.seminorm
-        rw [dif_pos (P.R.algebraMap_mem (t i))]
+        rw [dite_eq_left (P.R.algebraMap_mem (t i))]
         exact_mod_cast P.adm i
       rw [hΛ] at e2
       exact_mod_cast e1.symm.trans_lt e2
@@ -79,7 +79,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   have hball : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.InBall (p := p) (π := F₀.π) (U := F₀.X) (IsScalarTower.toAlgHom Λ K K') P Q
       (Real.toNNReal (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.untiltIdealNorm X'.F.X X'.F.π P ^ N)) true := by
     refine ⟨D.cB, _, _, _, _, hLPB, hLQB, hmv.1, ?_⟩
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     exact lt_of_lt_of_le hd hrad
   have htilt : ∀ a, ∃ (vb c : O), Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt P (X'.v a) vb ∧ Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.IsTiltAt Q (X'.v a) (vb * c) ∧
       Vp.v (c - 1) < 1 := by
@@ -151,6 +151,6 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   obtain ⟨-, -, R', hR', hcR'⟩ := hwQ
   refine ⟨hPX, ⟨top_mem_of_isNormalVariety X'.F.var, one_mem_top_of_isCoherentIdeal X'.F.var X'.F.idl, ⟨R', hR', hcR'⟩, hQlt⟩, hball, fun a => ?_⟩
   obtain ⟨vb, c, h1, h2, h3⟩ := htilt a
-  exact ⟨vb, c, h1, h2, by rw [if_pos rfl]; exact h3⟩
+  exact ⟨vb, c, h1, h2, by rw [ite_eq_left rfl]; exact h3⟩
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.MixedChartAdditivity.GradedChartHypotheses

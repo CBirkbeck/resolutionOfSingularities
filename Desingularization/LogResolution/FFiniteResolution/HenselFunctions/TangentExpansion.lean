@@ -41,7 +41,7 @@ theorem expansionCoeffSeries_zero (φ : MvPowerSeries (Fin n) κ) (d' : Fin e �
   rw [coeff_one]
   by_cases h : d' = 0
   · subst h; simp
-  · rw [if_neg (Ne.symm h), if_neg h]; simp
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]; simp
 
 theorem coeff_sum_monomial_X_eq_dite {V R : Type*} [CommRing R] (v : V) (b : Fin e →₀ ℕ) :
     coeff b (∑ t : Finset.Iic d, monomial (t : Fin e →₀ ℕ) (X (v, t) : MvPolynomial (V × Finset.Iic d) R)) =
@@ -53,11 +53,11 @@ theorem coeff_sum_monomial_X_eq_dite {V R : Type*} [CommRing R] (v : V) (b : Fin
   · rw [Finset.sum_eq_single ⟨b, hb⟩]
     · simp
     · intro t _ ht
-      rw [if_neg]
+      rw [ite_eq_right]
       intro h; apply ht; exact Subtype.ext h
     · simp
   · refine Finset.sum_eq_zero fun t _ => ?_
-    rw [if_neg]; intro h; exact hb (h ▸ t.2)
+    rw [ite_eq_right]; intro h; exact hb (h ▸ t.2)
 
 theorem expansionMonomial_single (i : Fin n) (R : Type*) [CommRing R] :
     expansionMonomial d R (Finsupp.single i 1) = ∑ t : Finset.Iic d, monomial (t : Fin e →₀ ℕ) (X (i, t)) := by
@@ -74,14 +74,14 @@ theorem expansionCoeffSeries_single (φ : MvPowerSeries (Fin n) κ) (d' : Fin e 
   simp only [expansionCoeffSeries, hp, expansionIntCoeff, expansionMonomial_single, coeff_sum_monomial_X_eq_dite]
   by_cases h : (t : Fin e →₀ ℕ) = d'
   · have hb : d' ∈ Finset.Iic d := h ▸ t.2
-    rw [dif_pos hb, if_pos h, coeff_X']
+    rw [dite_eq_left hb, ite_eq_left h, coeff_X]
     have : (⟨d', hb⟩ : Finset.Iic d) = t := Subtype.ext h.symm
     simp [this]
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     split_ifs with hb
-    · rw [coeff_X']
+    · rw [coeff_X]
       have : (⟨d', hb⟩ : Finset.Iic d) ≠ t := fun h' => h (by rw [← h'])
-      rw [if_neg]
+      rw [ite_eq_right]
       · simp
       · intro h2
         have h3 := congrArg (fun x => x (i, t)) h2
@@ -136,10 +136,10 @@ theorem isWeightedHomogeneousCoeffs_sum_monomial_X (i i' : Fin n) :
   intro d'
   rw [coeff_sum_monomial_X_eq_dite]
   by_cases hb : d' ∈ Finset.Iic d
-  · rw [dif_pos hb]
+  · rw [dite_eq_left hb]
     have := isWeightedHomogeneous_X ℤ (argumentWeight i) (i', (⟨d', hb⟩ : Finset.Iic d))
     simpa [argumentWeight] using this
-  · rw [dif_neg hb]; exact isWeightedHomogeneous_zero ℤ _ _
+  · rw [dite_eq_right hb]; exact isWeightedHomogeneous_zero ℤ _ _
 
 theorem isWeightedHomogeneousCoeffs_expansionMonomial (i : Fin n) (k : Fin n →₀ ℕ) : IsWeightedHomogeneousCoeffs d (argumentWeight i) (expansionMonomial d ℤ k) (k i) := by
   classical
@@ -200,7 +200,7 @@ theorem coeffCompletion_eval₂_eq_expansionHom {V : Type*} (Q : MvPolynomial V 
     rw [eval₂_mul, hp q.1 hq1]
     congr 1
     simp only [expansionHom, eval₂Hom_X']
-    rw [coeff_sum_monomial_X_eq_dite d v q.2, dif_pos hq2, eval₂_X]
+    rw [coeff_sum_monomial_X_eq_dite d v q.2, dite_eq_left hq2, eval₂_X]
 
 end
 
@@ -466,7 +466,7 @@ theorem coeff_eval₂_eq_eval₂_coeff_expansionHom {V : Type*} {B : Type*} [Com
     rw [eval₂_mul, hp q.1 hq1]
     congr 1
     simp only [expansionHom, eval₂Hom_X']
-    rw [coeff_sum_monomial_X_eq_dite d v q.2, dif_pos hq2, eval₂_X]
+    rw [coeff_sum_monomial_X_eq_dite d v q.2, dite_eq_left hq2, eval₂_X]
 
 theorem coeff_aeval_eq_aeval_coeff_expansionHom {V : Type*} (Q : MvPolynomial V (MvPolynomial (Fin e) A)) (x : V → MvPolynomial (Fin e) A)
     (d' : Fin e →₀ ℕ) (hd' : d' ∈ Finset.Iic d) :
@@ -500,8 +500,8 @@ theorem truncatedResiduePoint_comp_sumProdDistrib : truncatedResiduePoint d I₀
     simp only [mapDomainTruncatedUnknown, Finsupp.equivMapDomain_zero]
     rw [expansionCoeffSeries_zero, MvPolynomial.algebraMap_apply, coeff_C]
     by_cases ht : (t : Fin e →₀ ℕ) = 0
-    · rw [if_pos ht, if_pos ht.symm]
-    · rw [if_neg ht, if_neg (Ne.symm ht), map_zero]
+    · rw [ite_eq_left ht, ite_eq_left ht.symm]
+    · rw [ite_eq_right ht, ite_eq_right (Ne.symm ht), map_zero]
 
 theorem aeval_truncatedResiduePoint_truncatedSystemEquation (Q : MvPolynomial (Fin P.m ⊕ Fin P.r) (MvPolynomial (Fin e) A)) (d' : Fin e →₀ ℕ)
     (hd' : d' ∈ Finset.Iic d) :
@@ -556,7 +556,7 @@ theorem coeff_sum_monomial_of_mem (g : Finset.Iic d → A) (t : Finset.Iic d) :
   simp only [coeff_monomial]
   rw [Finset.sum_eq_single t]
   · simp
-  · intro t' _ ht; rw [if_neg]; intro h; exact ht (Subtype.ext h)
+  · intro t' _ ht; rw [ite_eq_right]; intro h; exact ht (Subtype.ext h)
   · simp
 
 noncomputable def truncatedLinearPart (v : TruncatedUnknownIndex d I₀ P → A) : TruncatedSeriesIndex d I₀ P → A := fun q =>
@@ -579,9 +579,9 @@ theorem coeff_tangentExpansion_eq_sum_elim (v : TruncatedUnknownIndex d I₀ P �
     rw [Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.sum_eq_single t]
-    · rw [expansionCoeffSeries_single, if_pos rfl]
+    · rw [expansionCoeffSeries_single, ite_eq_left rfl]
     · intro t' _ ht
-      rw [expansionCoeffSeries_single, if_neg (fun h => ht (Subtype.ext h)), map_zero, zero_mul]
+      rw [expansionCoeffSeries_single, ite_eq_right (fun h => ht (Subtype.ext h)), map_zero, zero_mul]
     · simp
 
 theorem differentialAt_truncatedSystemEquation (v : TruncatedUnknownIndex d I₀ P → A) (j : Fin P.m) (d' : Fin e →₀ ℕ) (hd' : d' ∈ Finset.Iic d) :
@@ -630,7 +630,7 @@ theorem coeff_sum_monomial_of_not_mem (g : Finset.Iic d → A) (q : Fin e →₀
   classical
   rw [coeff_sum]
   refine Finset.sum_eq_zero fun t _ => ?_
-  rw [coeff_monomial, if_neg]; intro h; exact hq (h ▸ t.2)
+  rw [coeff_monomial, ite_eq_right]; intro h; exact hq (h ▸ t.2)
 
 theorem coeff_tangentExpansion_of_mem (v : TruncatedUnknownIndex d I₀ P → A) (x : Fin P.m ⊕ Fin P.r) (q : Finset.Iic d) :
     (tangentExpansion d I₀ P v x).coeff q = tangentDirectionDegreeZero I₀ P (fun a => v (a, q)) x := by
@@ -727,7 +727,7 @@ theorem exists_tangent_truncatedSystemEquation_sub_mem_ideal (t : TruncatedUnkno
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.sum_ite_eq]
-    simp only [Finset.mem_univ, if_true]
+    simp only [Finset.mem_univ, ite_true]
     rw [← mul_assoc]
     rfl
   obtain ⟨vv, hvv⟩ := CoeffCompletion.exists_triangular_sub_mem_of_diagonal I₀ (fun k : Finset.Iic d => ∑ i, (k : Fin e →₀ ℕ) i) L D hD hL
@@ -779,7 +779,7 @@ theorem hasRestrictedPowerSeriesExpansion (κ : Type u) [Field κ] : HenselianFu
     · rw [show (Sum.elim (fun q => (P.y₀ q.1).coeff q.2) fun l => algebraMap κ A (truncatedSeries d I₀ P l 0)) = truncatedResiduePoint d I₀ P from rfl,
         aeval_truncatedResiduePoint_truncatedSystemEquation d I₀ P z d hd, ← AddMonoidAlgebra.coeff_sub_apply]
       exact mem_map_C_iff.1 hres d
-    · simp only [c, dif_pos (hadm π hπ)]
+    · simp only [c, dite_eq_left (hadm π hπ)]
       obtain ⟨-, -, huniq⟩ := hy π hπ
       have hyeq : (fun q : TruncatedUnknownIndex d I₀ P => ExtensionToCompletion.extendToCompletion I₀ π (hadm π hπ) hfg₀ (CoeffCompletion.coeffCompletion I₀ (Y q.1) q.2)) = y π := by
         refine huniq _ (fun q => ?_) (fun q => ?_)
@@ -794,7 +794,7 @@ theorem hasRestrictedPowerSeriesExpansion (κ : Type u) [Field κ] : HenselianFu
           rw [h1, ← CoeffCompletion.coeffCompletion_sub]
           exact CoeffCompletion.norm_extendToCompletion_coeffCompletion_lt_one I₀ hfg₀ π (hadm π hπ) _ (hY q.1) q.2
       rw [extendToCompletion_coeffCompletion_eval₂ d I₀ P hfg₀ Y hY π (hadm π hπ) z d hd, hyeq]
-  · simp only [c, dif_pos (hadm π hπ)]
+  · simp only [c, dite_eq_left (hadm π hπ)]
     exact hc π (hadm π hπ) hπ
 
 end Desingularization.LogResolution.FFiniteRings.SharpClosureProperties.RestrictedPowerSeriesExpansion

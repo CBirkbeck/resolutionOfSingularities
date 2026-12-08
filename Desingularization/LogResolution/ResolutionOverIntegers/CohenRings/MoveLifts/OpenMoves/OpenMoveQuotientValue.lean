@@ -107,7 +107,7 @@ theorem valuation_sub_le_sup_of_isOpenMove {kb K : Type u} [Field kb] [Field K] 
       simp only [Finsupp.coe_zero, Pi.zero_apply]
       omega
     subst hd0
-    rw [map_sub, coeff_C, if_pos rfl, sub_self])
+    rw [map_sub, coeff_C, ite_eq_left rfl, sub_self])
   rw [map_sub, hψ.2.1, pow_one, e0, ← e1] at hb
   exact hb
 

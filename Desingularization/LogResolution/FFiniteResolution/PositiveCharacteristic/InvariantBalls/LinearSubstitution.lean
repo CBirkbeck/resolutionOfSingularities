@@ -72,14 +72,14 @@ theorem exists_ne_zero_toFun_pow_mul_le_one (s0 A : ℝ) (hs0 : 0 < s0) (hs1 : s
       _ = (η.v y * s0 ^ m) / A := by ring
       _ ≤ A / A := by gcongr
       _ = 1 := div_self hA0.ne'
-  · push_neg at hnt
+  · push Not at hnt
     refine ⟨1, one_ne_zero, by rw [η.one], ?_⟩
     intro y m _ _
     rw [η.one, one_pow, one_mul]
     by_cases hy0 : y = 0
     · rw [hy0, toFun_zero η hR]; exact zero_le_one
     · by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have h := hnt y⁻¹ (inv_ne_zero hy0)
       rw [toFun_inv η hR y hy0] at h
       exact absurd h (not_le.2 (inv_lt_one_of_one_lt₀ hlt))

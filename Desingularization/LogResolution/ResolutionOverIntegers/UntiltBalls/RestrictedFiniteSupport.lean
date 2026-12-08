@@ -24,7 +24,7 @@ theorem coeff_mul_notMem_subset_add_of_notMem_of_ne_zero {n : ℕ} (J : Ideal (W
       Set.image2 (· + ·) {I | coeff I f ∉ J} {I | coeff I g ≠ 0} := by
   classical
   intro I hI
-  simp only [Set.mem_setOf_eq] at hI
+  simp only [Set.mem_ofPred_eq] at hI
   rw [coeff_mul] at hI
   by_contra hcon
   apply hI
@@ -40,7 +40,7 @@ theorem hasFiniteSupport_add {n : ℕ} {f g : MvPowerSeries (Fin n) (WittVector 
     HasFiniteSupport (f + g) := by
   refine (hf.union hg).subset fun I hI => ?_
   by_contra hc
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hc
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
   exact hI (by rw [map_add, hc.1, hc.2, add_zero])
 
 theorem hasFiniteSupport_algebraMap_mul {n : ℕ} (x : WittVector p O) {g : MvPowerSeries (Fin n) (WittVector p O)}
@@ -74,7 +74,7 @@ theorem isRestricted_add (V : PerfectCompleteValuation p O) {n : ℕ} {f g : MvP
   intro ϖ h0 h1 m
   refine ((hf ϖ h0 h1 m).union (hg ϖ h0 h1 m)).subset fun I hI => ?_
   by_contra hc
-  simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at hc
+  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
   exact hI (by rw [map_add]; exact Ideal.add_mem _ hc.1 hc.2)
 
 theorem isRestricted_algebraMap_mul (V : PerfectCompleteValuation p O) {n : ℕ} (x : WittVector p O)

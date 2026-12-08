@@ -102,7 +102,7 @@ theorem ord_eq_of_isUnitIn_div_zpow {π : IdealSheaf k K} {ξ : Subalgebra k K} 
   have hex : ∃ n : ℤ, ∃ g ∈ boundaryMonoid π ξ, ¬ IsUnitIn ξ g ∧ (∀ m ∈ boundaryMonoid π ξ, ∃ n : ℕ, IsUnitIn ξ (m / g ^ n)) ∧
       IsUnitIn ξ (x / g ^ n) := ⟨n, g, hg.1, hg.2.1, hg.2.2, h⟩
   unfold ord
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨g', hg'1, hg'2, hg'3, hx⟩ := hex.choose_spec
   exact (eq_of_isUnitIn_div_zpow hg ⟨hg'1, hg'2, hg'3⟩ h hx).symm
 
@@ -117,7 +117,7 @@ theorem ord_mul_of_isUnitIn {π : IdealSheaf k K} {ξ : Subalgebra k K} {u : K} 
         IsUnitIn ξ (u * x / g ^ n) := by
       rintro ⟨n, g, h1, h2, h3, hx⟩
       exact hex ⟨n, g, h1, h2, h3, isUnitIn_of_isUnitIn_mul_of_isUnitIn hu (by rw [← mul_div_assoc]; exact hx)⟩
-    unfold ord; rw [dif_neg hex, dif_neg hex']
+    unfold ord; rw [dite_eq_right hex, dite_eq_right hex']
 
 theorem exists_ord_eq_of_mem_boundaryMonoid {π : IdealSheaf k K} {ξ : Subalgebra k K} {g m : K} (hg : IsMonomialGenerator π ξ g) (hm : m ∈ boundaryMonoid π ξ) :
     ∃ n : ℕ, IsUnitIn ξ (m / g ^ n) ∧ ord π ξ m = n := by

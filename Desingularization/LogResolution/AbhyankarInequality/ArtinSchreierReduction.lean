@@ -7,7 +7,7 @@ namespace Desingularization.LogResolution.Henselization.ArtinSchreierReducedForm
 variable {C : Type u} [Field C] [IsAlgClosed C] {p : ℕ} [hp : Fact p.Prime] [CharP C p]
 
 theorem coeff_one_pow_eq_zero (S : C[X]) : (S ^ p).coeff 1 = 0 := by
-  rw [← map_frobenius_expand p, coeff_map, coeff_expand hp.out.pos, if_neg hp.out.not_dvd_one, map_zero]
+  rw [← map_frobenius_expand p, coeff_map, coeff_expand hp.out.pos, ite_eq_right hp.out.not_dvd_one, map_zero]
 
 theorem coeff_pow_char_pow_succ (S : C[X]) (j : ℕ) : (S ^ p).coeff (p ^ (j + 1)) = S.coeff (p ^ j) ^ p := by
   rw [← map_frobenius_expand p, coeff_map, pow_succ, coeff_expand_mul hp.out.pos, frobenius_def]
@@ -77,7 +77,7 @@ theorem artinSchreierReduction_of_prime (p : ℕ) [hp : Fact p.Prime] : ArtinSch
       conv_rhs => rw [← e]
       rw [← pow_mul, ← pow_add, Nat.add_sub_cancel' hjN]
   · intro i c h
-    simp only [reducedCoeff, if_pos h]
+    simp only [reducedCoeff, ite_eq_left h]
   · intro c
     exact exists_eq_sum_reducedCoeff_add_pow_sub_self N P hPN c
   · intro c c'
@@ -98,7 +98,7 @@ theorem artinSchreierReduction_of_prime (p : ℕ) [hp : Fact p.Prime] : ArtinSch
       conv_lhs => rw [hR]
       rw [map_sub, map_add, taylor_pow]
     have hb : reducedCoeff p N 1 (taylor c' P) = rootSumCoeff p N 1 (taylor c' P) := by
-      simp only [reducedCoeff]; rw [if_neg (by rw [not_or, not_lt]; exact ⟨hp.out.not_dvd_one, by omega⟩)]
+      simp only [reducedCoeff]; rw [ite_eq_right (by rw [not_or, not_lt]; exact ⟨hp.out.not_dvd_one, by omega⟩)]
     show reducedCoeff p N 1 (taylor c' P) = _
     rw [hb, htay, rootSumCoeff_sub, rootSumCoeff_add, rootSumCoeff_one_pow_char N _ hcoeff, add_sub_cancel_right]
     simp only [rootSumCoeff, one_mul]

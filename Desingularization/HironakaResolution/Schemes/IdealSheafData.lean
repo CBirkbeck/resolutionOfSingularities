@@ -341,7 +341,7 @@ theorem mem_support_iff_ideal_le_primeIdealOf {X : Scheme.{u}} (I : X.IdealSheaf
     Scheme.mem_zeroLocus_iff]
   constructor
   · intro h
-    rw [SetLike.le_def]
+    rw [IsConcreteLE.le_iff]
     intro f hf
     have hb := h f hf
     rw [mem_basicOpen_iff_notMem_primeIdealOf hU hx f] at hb

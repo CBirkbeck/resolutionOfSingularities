@@ -43,7 +43,7 @@ lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈
   ext m
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simpa using (hφ.1 y).2
-  · rw [PowerSeries.coeff_C, if_neg hm.ne']
+  · rw [PowerSeries.coeff_C, ite_eq_right hm.ne']
     exact norm_le_zero_iff.1 (ge_of_tendsto' ht (key m hm))
 
 lemma norm_coeff_lt_of_norm_pow_sub_lt {y : CC} (hy : (y : P) ≠ 0) (e : ℕ) (c : P) (hc : c ∈ K')

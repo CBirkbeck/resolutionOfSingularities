@@ -67,7 +67,7 @@ lemma isRestricted_algebraMap (x : WittVector p O) :
   by_contra hc
   apply hI
   rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-    MvPowerSeries.coeff_C, if_neg hc]
+    MvPowerSeries.coeff_C, ite_eq_right hc]
   exact zero_mem _
 
 lemma isRestricted_zero : IsRestricted V (0 : MvPowerSeries (Fin n) (WittVector p O)) := by
@@ -86,7 +86,7 @@ lemma span_pow_le_idealPPowTeichmuller (ϖ : O) (m : ℕ) :
   | succ m ih =>
     rw [pow_succ]
     refine le_trans (Ideal.mul_mono_left ih) ?_
-    rw [idealPPowTeichmuller, Ideal.span_mul_span']
+    rw [idealPPowTeichmuller, Ideal.span_mul_span]
     apply Ideal.span_le.2
     have hT : WittVector.teichmuller p ϖ ∈ idealPPowTeichmuller ϖ (m + 1) := Ideal.subset_span (by simp)
     have hP : (p : WittVector p O) ^ (m + 1) ∈ idealPPowTeichmuller ϖ (m + 1) := Ideal.subset_span (by simp)

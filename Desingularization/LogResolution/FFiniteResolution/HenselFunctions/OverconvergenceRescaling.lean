@@ -177,7 +177,7 @@ theorem hasOverconvergenceRescaling_of_hasCaptureDecomposition (hC : HasCaptureD
         rw [map_one, one_mul]; exact hs₀.1 i
     have hb1 := (hring.2.2.2.2.1 f'' b hf'' _ hadm).2
     intro d
-    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnnorm, coe_nnnorm]
+    rw [← hP₀, ← hP₀, ← NNReal.coe_le_coe, NNReal.coe_max, coe_nnNorm, coe_nnNorm]
     refine (hs₀.2 g d).trans ?_
     rw [← sub_eq_iff_eq_add.2 h, sub_eq_add_neg]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le_max ?_ ?_)

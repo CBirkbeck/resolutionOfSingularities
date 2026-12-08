@@ -59,7 +59,7 @@ theorem sum_substSum_coeffwiseDerivative_mul_newtonMap (hτ0 : ∀ i, τ i ≠ 0
   simp only [h3, hrow]
   rw [Finset.sum_eq_single i]
   · simp [substSum_one, y]
-  · intro l _ hl; rw [if_neg (Ne.symm hl), substSum_zero, zero_mul]
+  · intro l _ hl; rw [ite_eq_right (Ne.symm hl), substSum_zero, zero_mul]
   · simp
 
 end

@@ -74,7 +74,7 @@ theorem rootOfPoint_eq {Gp : Polynomial A} {y₀ : A} {h1 h2} (hS : Desingulariz
     (isHenselSolution_singleEquationPresentation_iff π _).2 ⟨hz, hz'⟩
   have hex : ∃ y, (singleEquationPresentation (I := I) Gp y₀ h1 h2).IsHenselSolution π y := ⟨_, hs⟩
   unfold rootOfPoint
-  rw [dif_pos hex]
+  rw [dite_eq_left hex]
   obtain ⟨y, -, hy⟩ := hS (singleEquationPresentation (I := I) Gp y₀ h1 h2) π hπ
   have e := (hy _ (Classical.choose_spec hex)).trans (hy _ hs).symm
   rw [e]

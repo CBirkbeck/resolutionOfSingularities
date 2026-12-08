@@ -16,7 +16,7 @@ theorem exists_gradedTwist_ringHom {S B : Type*} [CommRing S] [CommRing B] {J : 
     DirectSum.toSemiring g (by simp [g, h0]) (by
       intro i j ai aj
       simp only [g, AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, AddSubgroup.coe_subtype,
-        RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, SetLike.coe_gMul, map_mul, hmul]
+        RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, SetLike.coe_gMul, map_mul, hmul]
       ring)
   refine ⟨F.comp (DirectSum.decomposeRingEquiv 𝒮).toRingHom, fun u s hs => ?_⟩
   change F (DirectSum.decompose 𝒮 s) = _

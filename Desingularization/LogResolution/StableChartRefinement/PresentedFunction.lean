@@ -23,7 +23,7 @@ theorem isPoint_apply_eq_presentedFunction_of_isChartRing {κ : Subfield Ω} {R 
   have hptS : IsPoint S S.subtype := fun z => ⟨hS1 z, id⟩
   let ext : (R →+* Ω) → (S →+* Ω) := fun ρ => if h : IsPoint R ρ then (existsUnique_isPoint_extension hC ρ h).choose else S.subtype
   have hext : ∀ ρ, IsPoint R ρ → IsPoint S (ext ρ) ∧ (ext ρ).comp inc = ρ := fun ρ h => by
-    simp only [ext, dif_pos h]; exact (existsUnique_isPoint_extension hC ρ h).choose_spec.1
+    simp only [ext, dite_eq_left h]; exact (existsUnique_isPoint_extension hC ρ h).choose_spec.1
   have huniq : ∀ τ : S →+* Ω, IsPoint S τ → ext (τ.comp inc) = τ := fun τ hτ => by
     have h0 : IsPoint R (τ.comp inc) := fun r => hτ (inc r)
     exact (existsUnique_isPoint_extension hC _ h0).unique (hext _ h0) ⟨hτ, rfl⟩

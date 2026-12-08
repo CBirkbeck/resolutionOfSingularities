@@ -42,13 +42,13 @@ theorem nonempty_gradedRing_familyAlongExtendWeight {S : Type*} [CommRing S] {jj
       have e := congrArg (fun y => y.coeff (extendWeight jj r l)) hs'
       simp only [hcoeff, coeff_single, Finsupp.single_eq_same] at e
       exact e ▸ (DirectSum.decompose 𝒜 s l).2
-    · rw [familyAlongExtendWeight, if_neg hm, AddSubgroup.mem_bot]
+    · rw [familyAlongExtendWeight, ite_eq_right hm, AddSubgroup.mem_bot]
       refine ⟨fun hs' => ?_, by rintro rfl; simp⟩
       have e := congrArg (fun y => y.coeff m) hs'
       have e0 : (ρW s).coeff m = 0 := by
         have e1 : (ρW s).coeff = Finsupp.mapDomain (extendWeight jj r) (ExistsZariskiChartOnPolynomialExtension.gradedCoaction 𝒜 s).coeff := rfl
         rw [e1]
-        exact Finsupp.mapDomain_notin_range _ _ (fun ⟨l, hl⟩ => hm (hl ▸ tailVanishes_extendWeight l))
+        exact Finsupp.mapDomain_of_notMem_range _ _ (fun ⟨l, hl⟩ => hm (hl ▸ tailVanishes_extendWeight l))
       simp only [coeff_single, Finsupp.single_eq_same] at e
       rw [e0] at e; exact e.symm
   exact ⟨E ▸ ExistsZariskiChartOnPolynomialExtension.coactionGradedRing hcnt hco⟩
@@ -66,7 +66,7 @@ theorem isHomogeneousZariskiChart_boundaryVarietyExtendByZero (F : EquivariantBo
     by rw [← extendWeight_zero (jj := jj) (r := r), familyAlongExtendWeight_extendWeight]; exact 𝒢.equation_mem_zero⟩, fun i hi => ?_, fun m a ha => ?_, fun m s hs M => ?_⟩
   · rcases exists_eq_extendWeight_or_not_tailVanishes m with ⟨l, rfl⟩ | hm
     · rw [familyAlongExtendWeight_extendWeight] at hs ⊢; exact 𝒢.closed l s hs
-    · rw [familyAlongExtendWeight, if_neg hm] at hs ⊢
+    · rw [familyAlongExtendWeight, ite_eq_right hm] at hs ⊢
       haveI : IsAdicComplete zc.C.completionIdeal zc.S := zc.C.complete
       refine IsHausdorff.haus (inferInstance : IsHausdorff zc.C.completionIdeal zc.S) s fun M => ?_
       obtain ⟨s', h0, h⟩ := hs M
@@ -83,6 +83,6 @@ theorem isHomogeneousZariskiChart_boundaryVarietyExtendByZero (F : EquivariantBo
     · rw [familyAlongExtendWeight_extendWeight] at hs
       obtain ⟨a, ha, h⟩ := h2 l s hs M
       exact ⟨a, by show _ ∈ extendedPiece r F.G _; rw [extendedPiece_extendWeight]; exact ha, h⟩
-    · rw [familyAlongExtendWeight, if_neg hm, AddSubgroup.mem_bot] at hs
+    · rw [familyAlongExtendWeight, ite_eq_right hm, AddSubgroup.mem_bot] at hs
       exact ⟨0, zero_mem _, 0, by simp [hs]⟩
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.TorsorProductForm

@@ -73,8 +73,8 @@ theorem torusPreservesCoeffsStableModel_of_hasTorusPresentations (hN : Birationa
     have := key _ _ hmem
     simp only [hj0, Sum.elim_inr] at this
     by_cases hb : b = a
-    · subst hb; simp at this; rw [if_pos rfl]; exact this
-    · rw [if_neg hb]; simp [Ne.symm hb] at this; exact this
+    · subst hb; simp at this; rw [ite_eq_left rfl]; exact this
+    · rw [ite_eq_right hb]; simp [Ne.symm hb] at this; exact this
   have hS : IntermediateField.adjoin k (i '' {f | ∃ l, f ∈ A.F.G.pc l} ∪ Set.range v) = ⊤ := by
     rw [eq_top_iff, ← hc.gen, IntermediateField.adjoin_le_iff]
     rintro _ (⟨f, rfl⟩ | ⟨b, rfl⟩)

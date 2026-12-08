@@ -82,7 +82,7 @@ theorem coeff_mem_of_hasMonicTriangularBasisOver_map_linearSubst {R : Type u} [F
   have hfV : f ∈ (spanMap φ J).map (linearSubst g).toLinearMap := Submodule.mem_map_of_mem hyE
   have hfl : f ∈ supportedLE mo R (mo.toSyn (π s0)) := linearSubst_mem_supportedLE hg hmo hy
   have hf1 : f.coeff (π s0) = 1 := by
-    rw [hf0, coeff_linearSubst_of_mem_supportedLE hg hmo hy, coeff_pivot_map_eq_ite h, if_pos rfl]
+    rw [hf0, coeff_linearSubst_of_mem_supportedLE hg hmo hy, coeff_pivot_map_eq_ite h, ite_eq_left rfl]
   rw [← hsp] at hfV
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun R).1 hfV
   have hne : (Finset.univ.filter fun t => a t ≠ 0).Nonempty := by

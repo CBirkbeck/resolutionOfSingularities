@@ -51,7 +51,7 @@ theorem exists_mvPolynomial_norm_sub_lt_of_isHenselianFunction (hB : Desingulari
   have hθ : 0 < θ := norm_pos_iff.2 h0
   obtain ⟨ϖ, hϖ0, hϖθ, hϖ1⟩ := hsmall θ hθ
   obtain ⟨q, hq⟩ := exists_norm_sub_evalPoint_le_of_isHenselianFunction v hB f hf ϖ hϖ0 hϖ1
-  have hnϖ : ‖P₀ ϖ‖ = (v (ϖ : K) : ℝ) := by rw [← coe_nnnorm, hP₀]
+  have hnϖ : ‖P₀ ϖ‖ = (v (ϖ : K) : ℝ) := by rw [← coe_nnNorm, hP₀]
   have happ : ∀ s : Fin e → F, (∀ i, ‖s i‖ ≤ 1) → ‖f (Desingularization.HenselianFunctions.evalPoint P₀ s) - Desingularization.HenselianFunctions.evalPoint P₀ s q‖ < θ := fun s hs =>
     (hq P₀ s hP₀ hs).trans_lt (hnϖ ▸ hϖθ)
   have hq0 : ‖Desingularization.HenselianFunctions.evalPoint P₀ s₀ q‖ = θ := norm_eq_of_norm_sub_lt (happ s₀ hs₀.1)

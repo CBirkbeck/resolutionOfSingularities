@@ -36,7 +36,7 @@ theorem gaussNorm_monomial (c : ι → ℝ) (hc : ∀ a, 0 ≤ c a) (w : Seminor
     · rw [toFun_zero, zero_mul]
       exact mul_nonneg (w.nonneg g) (radiusPow_nonneg c hc D)
   · have := le_gaussNorm c w (MvPolynomial.monomial D g : MvPolynomial ι K) D
-    rwa [MvPolynomial.coeff_monomial, if_pos rfl] at this
+    rwa [MvPolynomial.coeff_monomial, ite_eq_left rfl] at this
 
 theorem gaussNorm_eq_mul_of_radiusRatio_eq (c c' : ι → ℝ) (hc' : ∀ a, 0 < c' a) (w : SeminormPoint k K) (P : MvPolynomial ι K) {r : ℝ} (hr : 0 < r)
     (hρ : ∀ d ∈ P.support, radiusRatio c c' d = r) : gaussNorm c w P = r * gaussNorm c' w P := by
@@ -96,7 +96,7 @@ theorem isRatioHomogeneous_mul {c c' : ι → ℝ} {x y : K'} (hx : IsRatioHomog
   · have : evalVars i v (MvPolynomial.monomial (D + D') 1) =
         evalVars i v (MvPolynomial.monomial D 1) * evalVars i v (MvPolynomial.monomial D' 1) := by
       simp only [evalVars]
-      rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul, one_mul]
+      rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul_monomial, one_mul]
     simp only [evalVars] at hE hE' this ⊢
     rw [MvPolynomial.eval₂_mul, hE, hE', this]
     ring
@@ -112,7 +112,7 @@ theorem isRatioHomogeneous_add {c c' : ι → ℝ} {x y : K'} (hx : IsRatioHomog
   · have : evalVars i v (MvPolynomial.monomial (D + D') 1) =
         evalVars i v (MvPolynomial.monomial D 1) * evalVars i v (MvPolynomial.monomial D' 1) := by
       simp only [evalVars]
-      rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul, one_mul]
+      rw [← MvPolynomial.eval₂_mul, MvPolynomial.monomial_mul_monomial, one_mul]
     simp only [evalVars] at hE hE' this ⊢
     rw [MvPolynomial.eval₂_add, MvPolynomial.eval₂_mul, MvPolynomial.eval₂_mul, hE, hE', this]
     ring

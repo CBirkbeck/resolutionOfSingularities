@@ -23,10 +23,10 @@ lemma norm_evalAt_map_taylor_sub_le (hc : ∀ x, constantCoeff (T x) = x) {a : F
   refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le (mul_nonneg hρ0 (norm_nonneg _)) fun K => ?_
   by_cases hK : K = 0
   · subst hK
-    rw [map_sub, coeff_map, coeff_zero_eq_constantCoeff_apply, hc, coeff_C, if_pos rfl, sub_self,
+    rw [map_sub, coeff_map, coeff_zero_eq_constantCoeff_apply, hc, coeff_C, ite_eq_left rfl, sub_self,
       zero_mul, norm_zero]
     exact mul_nonneg hρ0 (norm_nonneg _)
-  · rw [map_sub, coeff_map, coeff_C, if_neg hK, sub_zero, norm_mul, hι]
+  · rw [map_sub, coeff_map, coeff_C, ite_eq_right hK, sub_zero, norm_mul, hι]
     have hm : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval a K‖ ≤ ρ := by
       refine (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 ha K).trans ?_
       have hd : 1 ≤ K.degree := by

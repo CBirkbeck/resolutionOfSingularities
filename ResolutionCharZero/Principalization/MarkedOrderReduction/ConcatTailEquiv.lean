@@ -60,7 +60,7 @@ private theorem tailIso_le_hom {X : Scheme.{u}} (s : BlowupData X)
     (tailIso s t₁ t₂ e i hi).hom =
       eqToHom ((concat_obj_le s t₁ h).trans (concat_obj_le s t₂ h).symm) := by
   unfold tailIso
-  simp only [dif_pos h, eqToIso.hom]
+  simp only [dite_eq_left h, eqToIso.hom]
 
 private theorem tailIso_gt {X : Scheme.{u}} (s : BlowupData X)
     (t₁ t₂ : BlowupData (s.obj s.length))
@@ -70,7 +70,7 @@ private theorem tailIso_gt {X : Scheme.{u}} (s : BlowupData X)
     tailIso s t₁ t₂ e i hi = tailIsoUpper s t₁ t₂ e j i hij hj hjl := by
   have hne : ¬ i ≤ s.length := by omega
   unfold tailIso
-  rw [dif_neg hne]
+  rw [dite_eq_right hne]
   exact tailIsoUpper_congr s t₁ t₂ e (i - s.length) j i (by omega) (by omega) (by omega)
     (by omega) hij hj hjl
 

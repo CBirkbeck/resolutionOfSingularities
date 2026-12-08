@@ -64,7 +64,7 @@ variable {L : IntermediateField k Ω}
 
 theorem norm_eq_one_of_isGaussTuple {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1) (i : Fin N) : ‖a i‖ = 1 := by
   have h : ‖a i‖₊ = 1 := hG.1 i
-  rw [← coe_nnnorm, h]; rfl
+  rw [← coe_nnNorm, h]; rfl
 
 theorem norm_le_one_of_mem_sup_adjoin (C : ValuationChart (normValuation Ω) L) {N : ℕ} {a : Fin N → Ω} (hG : IsGaussTuple (normValuation Ω) L.val a 1) {g : Ω}
     (hg : g ∈ C.R ⊔ Algebra.adjoin k (Set.range a)) : ‖g‖ ≤ 1 := by
@@ -74,7 +74,7 @@ theorem norm_le_one_of_mem_sup_adjoin (C : ValuationChart (normValuation Ω) L) 
   rw [norm_mul, norm_prod]
   have hc : ‖((Q.coeff d : C.R) : Ω)‖ ≤ 1 := by
     have := MonomialElements.nnnorm_le_one_of_mem_centerRing C (Q.coeff d).2
-    rw [← coe_nnnorm]; exact_mod_cast this
+    rw [← coe_nnNorm]; exact_mod_cast this
   refine mul_le_one₀ hc (Finset.prod_nonneg fun _ _ => norm_nonneg _)
     (Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) fun i _ => ?_)
   rw [norm_pow, norm_eq_one_of_isGaussTuple hG i, one_pow]
@@ -91,7 +91,7 @@ theorem exists_algHom_centerSubalgebraAdjoin_extend (C : ValuationChart (normVal
   have hv1 : ∀ i, ‖v i‖ ≤ 1 := fun i => norm_le_one_of_norm_sub_lt_one (norm_eq_one_of_isGaussTuple hG i).le (hv i)
   have hc1 : ∀ c : C.R, ‖(c : Ω)‖ ≤ 1 := fun c => by
     have := MonomialElements.nnnorm_le_one_of_mem_centerRing C c.2
-    rw [← coe_nnnorm]; exact_mod_cast this
+    rw [← coe_nnNorm]; exact_mod_cast this
   let φ := MonomialElements.pointOnAdjoin C.R hRL hG P v
   have hdiff : ∀ Q : MvPolynomial (Fin N) C.R,
       ‖eval₂ (P : C.R →+* Ω) v Q - eval₂ (C.R.val : C.R →+* Ω) a Q‖ < 1 := by
@@ -122,7 +122,7 @@ theorem exists_algHom_centerSubalgebraAdjoin_extend (C : ValuationChart (normVal
   have hφ0 : ∀ h : B, ‖(h : Ω)‖₊ = 1 → φ h ≠ 0 := by
     intro h h1 e
     have h2 := hφB h
-    have h1' : ‖(h : Ω)‖ = 1 := by rw [← coe_nnnorm, h1]; rfl
+    have h1' : ‖(h : Ω)‖ = 1 := by rw [← coe_nnNorm, h1]; rfl
     rw [e, zero_sub, norm_neg, h1'] at h2
     exact lt_irrefl _ h2
   obtain ⟨φ', hφ'⟩ := MonomialElements.exists_extend_to_centerSubalgebra B φ hφ0
@@ -143,7 +143,7 @@ theorem exists_algHom_centerSubalgebraAdjoin_extend (C : ValuationChart (normVal
       rw [hf, div_mul_cancel₀ _ h0])
     have hn1 : ‖h‖ = 1 := by
       have : ‖h‖₊ = 1 := h1
-      rw [← coe_nnnorm, this]; rfl
+      rw [← coe_nnNorm, this]; rfl
     have hφh : ‖φ hB‖ = 1 := by
       rw [← hn1]; exact norm_eq_of_norm_sub_lt (by rw [hn1]; exact hφB hB)
     have e1 : φ' f * φ hB = φ gB := by rw [← hφ', ← hφ', ← map_mul]; exact congrArg φ' hfe

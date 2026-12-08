@@ -38,15 +38,15 @@ theorem exists_near_of_simple_root_of_leading_terms [IsAlgClosed Ω] (hκ₀ : �
     · rw [h0, map_zero]; exact zero_le
     · rw [valuation_eq_one_of_mem_separableClosureRestrictScalars hκ₀ _ hm' h0]
   have hm₀ : G₀.Monic := (PGroupGalois.monic_and_natDegree_eq_of_coeff G₀ n (by rw [hc]; simp [cf'])
-    (fun i hi => by rw [hc, if_neg (by omega)])).1
+    (fun i hi => by rw [hc, ite_eq_right (by omega)])).1
   have hdiff : ∀ i, w ((G - G₀).coeff i) < 1 := by
     intro i
     rw [coeff_sub, hc]
     split_ifs with h1
     · by_cases h2 : i = n
-      · subst h2; simp only [cf', if_true]; rw [hm.coeff_natDegree, sub_self, map_zero]
+      · subst h2; simp only [cf', ite_true]; rw [hm.coeff_natDegree, sub_self, map_zero]
         exact zero_lt_one
-      · simp only [cf', if_neg h2]; exact hcfw i
+      · simp only [cf', ite_eq_right h2]; exact hcfw i
     · rw [coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, map_zero]; exact zero_lt_one
   have hθ1 : w θ ≤ 1 := SeparableClosureField.valuation_root_le_one_of_monic hm (fun i => (hG i).2) hθ
   have hev : w (G₀.eval θ) < 1 := by

@@ -72,7 +72,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
   intro i hi
   obtain ⟨w, hw, hw'⟩ := hL1 (e ⟨i, hi⟩).1 (e ⟨i, hi⟩).2
   refine ⟨w, hw, ?_⟩
-  rw [RingHom.comp_apply, (he ⟨i, hi⟩).1, hw']; simp only [dif_pos hi]
+  rw [RingHom.comp_apply, (he ⟨i, hi⟩).1, hw']; simp only [dite_eq_left hi]
 
 theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TiltCorrespondence.DoubleChartLocalization.isChartForm_comp_of_le (V : PerfectCompleteValuation p O) (D D' : Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.DoubleChart p Λ K kb Kb) (loc : D.S →+* D'.S) (hleb : D.Rb ≤ D'.Rb)
     (e : D.C.xs ≃ D'.C.xs)

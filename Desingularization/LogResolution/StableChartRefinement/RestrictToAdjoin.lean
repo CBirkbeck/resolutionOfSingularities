@@ -28,7 +28,7 @@ theorem exists_isPoint_restrictToAdjoin_eq_comp [CompleteSpace Ω] [IsAlgClosed 
     (fun f => (IntermediateField.mem_map _).2 ⟨f, hRL _ f.2, rfl⟩) (isGaussTuple_append_mul_of_liesOver j hj hja P hP s hs)
   have hw : ∀ c : k, c ≠ 0 → normValuation Ω (algebraMap k Ω c) = 1 := fun c hc => by
     show ‖algebraMap k Ω c‖₊ = 1
-    rw [← NNReal.coe_eq_one, coe_nnnorm]; exact hB.triv c hc
+    rw [← NNReal.coe_eq_one, coe_nnNorm]; exact hB.triv c hc
   have hCS : E.C.R ≤ E.S := E.hC.le.trans E.TS
   have hS' : (E.S : Set Ω) = localHenselization Y.pushedGround (normValuation Ω) E.C.R := by rw [E.hS, E.hC]
   let π0 : E.C.R →ₐ[k] Ω := π.comp (Subalgebra.inclusion E.hC.le)

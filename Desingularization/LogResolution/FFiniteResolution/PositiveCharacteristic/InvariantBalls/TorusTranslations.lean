@@ -73,13 +73,13 @@ lemma compTranslations_eq_ite_of_translate_single (y : K) (b : Fin r) (hy : ∀ 
     rw [compTranslations_succ θ m h, ih (by omega)]
     by_cases hb : b.val < m
     · have hne : (⟨m, h⟩ : Fin r) ≠ b := by intro e; rw [← e] at hb; simp at hb
-      rw [if_pos hb, if_pos (by omega), map_mul, map_add, map_one, hX, hy, if_neg hne]
-    · rw [if_neg hb]
+      rw [ite_eq_left hb, ite_eq_left (by omega), map_mul, map_add, map_one, hX, hy, ite_eq_right hne]
+    · rw [ite_eq_right hb]
       by_cases hb' : b.val = m
       · have he : (⟨m, h⟩ : Fin r) = b := Fin.ext hb'.symm
-        rw [hy, if_pos he, if_pos (by omega)]
+        rw [hy, ite_eq_left he, ite_eq_left (by omega)]
       · have hne : (⟨m, h⟩ : Fin r) ≠ b := by intro e; rw [← e] at hb'; simp at hb'
-        rw [hy, if_neg hne, if_neg (by omega)]
+        rw [hy, ite_eq_right hne, ite_eq_right (by omega)]
 
 lemma isUnitMultiple_compTranslations (R : Subalgebra k K) (t' : Fin r → PowerSeriesHom k K (Fin r))
     (hC : ∀ a f, θ a (C f) = t' a f) (hθ : ∀ a F, HasCoeffsIn (R : Set K) F → HasCoeffsIn (R : Set K) (θ a F))
@@ -222,9 +222,9 @@ theorem exists_expansion_eq_compSubst_of_isTorusPresentation (hA : PowerSeriesMa
     simp only [t']; rw [LocalRingAtCenter.compSubst_apply, (ht a).2 b]
     by_cases hab : a = b
     · subst hab
-      rw [if_pos rfl, if_pos rfl, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one _ (hca a)]
+      rw [ite_eq_left rfl, ite_eq_left rfl, subst_mul ha, subst_C, subst_add ha, subst_X ha, LocalRingAtCenter.subst_one _ (hca a)]
       simp [ca]
-    · rw [if_neg (Ne.symm hab), if_neg hab, subst_C]
+    · rw [ite_eq_right (Ne.symm hab), ite_eq_right hab, subst_C]
   have ht'move : ∀ a, IsConstantCoeffSection (t' a) := fun a => LocalRingAtCenter.isConstantCoeffSection_compSubst _ _ _ (hmove a)
   have ht'keep : ∀ (R : Subalgebra k K) (I : Set K) a, Preserves (t a) (spanIn R I) → Preserves (t' a) (spanIn R I) := by
     intro R I a hk f hf
@@ -237,7 +237,7 @@ theorem exists_expansion_eq_compSubst_of_isTorusPresentation (hA : PowerSeriesMa
   have hEχ : ∀ b, E (χ b) = C (χ b) * (1 + X b) := by
     intro b
     have := compTranslations_eq_ite_of_translate_single θ (χ b) b (fun a => by rw [(hθ a).2.2.1, ht'χ]) (fun a i => (hθ a).2.1 i) r le_rfl
-    rw [if_pos b.2] at this; exact this
+    rw [ite_eq_left b.2] at this; exact this
   choose wt hwt using hχ
   obtain ⟨hN, htor⟩ := expansion_eq_C_mul_prod_oneAddX_zpow G tor hT
   let c : Fin r → MvPowerSeries (Fin tor.N) K := fun b =>

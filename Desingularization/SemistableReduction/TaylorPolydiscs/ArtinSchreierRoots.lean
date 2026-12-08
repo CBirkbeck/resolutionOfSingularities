@@ -160,7 +160,7 @@ lemma encard_preimage_artinSchreierMap_le {p : ℕ} (hp : 2 ≤ p) (a : Fin j) (
     by_cases hm : m = a
     · rw [hm, e]
     · have h1 := congrFun hy m; have h2 := congrFun hy' m
-      simp only [artinSchreierMap, if_neg hm] at h1 h2
+      simp only [artinSchreierMap, ite_eq_right hm] at h1 h2
       rw [h1, h2]
   refine (Set.encard_le_encard_of_injOn hmaps hinj).trans ?_
   rw [Set.encard_coe_eq_coe_finsetCard]
@@ -178,7 +178,7 @@ lemma encard_preimage_artinSchreierMap_eq_of_isAlgClosed {p : ℕ} [Fact p.Prime
     by_cases hm : m = a
     · rw [hm, e]
     · have h1 := congrFun hy m; have h2 := congrFun hy' m
-      simp only [artinSchreierMap, if_neg hm] at h1 h2
+      simp only [artinSchreierMap, ite_eq_right hm] at h1 h2
       rw [h1, h2]
   have himg : (fun y : Fin j → H => y a) '' {y | Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc y ∧ artinSchreierMap p a π y = t} =
       ((artinSchreierPoly p π (t a)).roots.toFinset : Set H) := by

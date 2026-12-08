@@ -167,11 +167,11 @@ theorem valuation_sum_residue_value_monomials_eq_sup (htr : ∀ c ∈ kap, c ≠
     obtain ⟨ab0, hab0, rfl⟩ := Finset.mem_image.1 hβ
     have h1 := congrArg (MvPolynomial.coeff ab0.1) h0
     rw [MvPolynomial.coeff_zero_apply, MvPolynomial.coeff_sum, Finset.sum_eq_single ab0] at h1
-    · rw [MvPolynomial.coeff_monomial, if_pos rfl] at h1
+    · rw [MvPolynomial.coeff_monomial, ite_eq_left rfl] at h1
       have h2 : c ab0 = 0 := congrArg Subtype.val h1
       exact (Finsupp.mem_support_iff.1 hab0) h2
     · intro ab hab hne'
-      rw [MvPolynomial.coeff_monomial, if_neg]
+      rw [MvPolynomial.coeff_monomial, ite_eq_right]
       intro h
       exact hne' (Prod.ext h (Finset.mem_filter.1 hab).2)
     · intro h

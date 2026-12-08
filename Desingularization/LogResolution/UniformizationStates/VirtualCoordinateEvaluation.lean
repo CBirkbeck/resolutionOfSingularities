@@ -64,7 +64,7 @@ lemma distLE_evalFamily {p : ℕ} {η : K →ₐ[k] P} {Φ : K →ₐ[k] MvPower
     · have h0 : 1 - J.degree = 0 := by
         have := (Finsupp.degree_eq_zero_iff J).not.2 hJ
         omega
-      rw [h0, pow_zero, mul_one, map_sub, coeff_C, if_neg hJ, sub_zero]
+      rw [h0, pow_zero, mul_one, map_sub, coeff_C, ite_eq_right hJ, sub_zero]
       exact hΦ.contr h J
   have hn := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_evalTsum_le_of_isCoeffBoundedPow hρ0 hρ1 hρ (norm_nonneg _) hfil
   rw [pow_one] at hn

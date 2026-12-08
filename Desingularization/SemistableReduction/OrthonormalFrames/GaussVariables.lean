@@ -46,7 +46,7 @@ lemma norm_coeff_le_norm_evalAt_of_isGaussVariables (hG : IsGaussVariables K' w)
     exact this.trans (max_le ((norm_sub_rev _ _).le.trans hdiff) h1.le)
   have hI : I ∈ S := (hS I).2 h2.le
   have := hG.2 Pl hPK I
-  rw [hcP, if_pos hI] at this
+  rw [hcP, ite_eq_left hI] at this
   linarith
 
 lemma memTateAlgebra_norm_self_of_isGaussVariables (hG : IsGaussVariables K' w) {ρ : ℝ} {y : E} (h : MemTateAlgebra K' w ρ y) : MemTateAlgebra K' w ‖y‖ y := by

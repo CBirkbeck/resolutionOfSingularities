@@ -32,7 +32,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.normalizedLogJacobian
   by_cases hi : i ∈ C₂.xs
   · have hν2 : C₂.logFactor i = C₂.coord i := by simp [StrictLogChart.logFactor, hi]
-    rw [if_pos hi, hν2, Ψ.hx i hi, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+    rw [ite_eq_left hi, hν2, Ψ.hx i hi, Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     have hP : C''.logFactor l * D l (∏ m, C''.coord m ^ Ψ.a i m) = (Ψ.a i l : S'') * ∏ m, C''.coord m ^ Ψ.a i m :=
       mul_derivation_prod_pow_eq (D l) C''.coord (Ψ.a i) l (C''.logFactor l) (fun m => hD l m) (by
         by_cases hl : l ∈ C''.xs
@@ -41,7 +41,7 @@ lemma _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBas
     have hu : Ψ.u i * (((Ψ.u_unit i).unit⁻¹ : S''ˣ) : S'') = 1 := (Ψ.u_unit i).mul_val_inv
     linear_combination (Ψ.u i) * hP - ((∏ m, C''.coord m ^ Ψ.a i m) * C''.logFactor l * D l (Ψ.u i)) * hu
   · have hν2 : C₂.logFactor i = 1 := by simp [StrictLogChart.logFactor, hi]
-    rw [if_neg hi, hν2, map_one]
+    rw [ite_eq_right hi, hν2, map_one]
     ring
 
 end
@@ -86,7 +86,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     rw [Finset.sum_eq_single l]
     · simp [hc]
     · intro b _ hb
-      rw [if_neg (fun h => hb (Finsupp.single_left_injective one_ne_zero h).symm), mul_zero]
+      rw [ite_eq_right (fun h => hb (Finsupp.single_left_injective one_ne_zero h).symm), mul_zero]
     · simp
   have hψH : ψ (E i) = ∑ l, c l * WittVector.teichmuller p (ε l) + ψ H := by
     have : E i = ∑ l, MvPowerSeries.C (c l) * X l + H := by rw [hH]; ring
@@ -101,7 +101,7 @@ theorem _root_.Desingularization.LogResolution.ExistenceOfResolution.CohenRingPB
     classical
     have h := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.formalExpansionLinearCoeffEq p O n'' S'' C'' D hD j J hJ (Ψ.Φ (C₂.coord i)) l
     rw [hEt i, map_add, ← MvPowerSeries.c_eq_algebraMap, coeff_C,
-      if_neg (Finsupp.single_ne_zero.mpr one_ne_zero), zero_add, coeff_C_mul] at h
+      ite_eq_right (Finsupp.single_ne_zero.mpr one_ne_zero), zero_add, coeff_C_mul] at h
     rw [← map_mul, ← Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.LogJacobianEstimate.derivation_mul_logFactor_eq_mul_normalizedLogJacobian C₂ C'' Ψ D hD i l, map_mul, ← h]
   have hQ : ψ (J (Ψ.Φ (C₂.coord i))) - j (Ψ.Φ (C₂.coord i)) -
       j (Ψ.Φ (C₂.logFactor i)) * ∑ l, j (Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.BaseChartTransition.normalizedLogJacobian Ψ D i l) * WittVector.teichmuller p (ε l) =

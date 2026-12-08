@@ -88,7 +88,7 @@ theorem norm_evalAt_sub_constantCoeff_le {a : σ → P} {ρ : ℝ} (hρ0 : 0 ≤
       · exact absurd ((Finsupp.degree_eq_zero_iff I).1 h) hI
       · exact h
     have h1 : ‖coeff I (f - C (constantCoeff f))‖ ≤ B := by
-      rw [map_sub, coeff_C, if_neg hI, sub_zero]
+      rw [map_sub, coeff_C, ite_eq_right hI, sub_zero]
       exact hf I
     rw [norm_mul, mul_comm ρ B]
     refine mul_le_mul h1 ((Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_monomialEval_le_pow_degree hρ0 ha I).trans ?_) (norm_nonneg _) hB

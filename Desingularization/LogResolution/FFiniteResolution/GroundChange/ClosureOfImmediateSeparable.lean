@@ -69,16 +69,16 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
     intro k
     rw [hg', coeff_X_pow_add_sum_C_mul_X_pow]
     by_cases hk : k < n
-    · rw [if_neg hk.ne, zero_add, dif_pos hk]
+    · rw [ite_eq_right hk.ne, zero_add, dite_eq_left hk]
       have := hevd ⟨k, hk⟩
       rw [← norm_neg, neg_sub]
       exact this.le
-    · rw [dif_neg hk, add_zero]
+    · rw [dite_eq_right hk, add_zero]
       by_cases hkn : k = n
       · have hmc : g.coeff n = 1 := (minpoly.monic hint).coeff_natDegree
-        rw [if_pos hkn, hkn, hmc, sub_self, norm_zero]
+        rw [ite_eq_left hkn, hkn, hmc, sub_self, norm_zero]
         exact hδ.le
-      · rw [if_neg hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
+      · rw [ite_eq_right hkn, coeff_eq_zero_of_natDegree_lt (by omega), sub_zero, norm_zero]
         exact hδ.le
   obtain ⟨θ', hθ', hmem⟩ := hK g' hg'm hg'n hcl
   obtain ⟨hadj, hdeg⟩ := adjoin_simple_eq_of_mem hint g' hg'm hg'n.le hθ' hmem
@@ -110,7 +110,7 @@ private theorem mem_topologicalClosure_adjoin_of_isSeparable {S : Type u} [Norme
   have hg0sep : g0.Separable := (Polynomial.separable_map φ).1 (hmap ▸ hg'sep)
   have hsepL : IsSeparable L0 θ' := hg0sep.of_dvd (minpoly.dvd L0 θ' hg0θ)
   set w : Valuation S ℝ≥0 := NormedField.valuation with hw
-  have hwn : ∀ a : S, (w a : ℝ) = ‖a‖ := fun a => by rw [hw, NormedField.valuation_apply, coe_nnnorm]
+  have hwn : ∀ a : S, (w a : ℝ) = ‖a‖ := fun a => by rw [hw, NormedField.valuation_apply, coe_nnNorm]
   have hc : ThickLocalUniformization.IsCompleteValuation w := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.SeparableApproximation.isCompleteValuation_of_completeSpace
   have htv' : Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.IsTriviallyValued w κ' := by
     intro a ha

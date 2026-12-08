@@ -219,14 +219,14 @@ theorem exists_blowup_logCoordinateSystem_preservesChart (hB : SubalgebraSpectru
           exact hkept01 _ (torusPresentationOfVar hDeformationExtensionProperties hV b'.succ).id0
             (preservesChart_of_eq_rename C0 finOneEquivUnit.symm (fun f => (rename_symm_rename finOneEquivUnit _).symm) h0)
       · by_cases hbb : b' = b
-        · refine ⟨1 + X 0, fun d => ?_, by simp, by rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, if_pos hbb]⟩
+        · refine ⟨1 + X 0, fun d => ?_, by simp, by rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, ite_eq_left hbb]⟩
           rw [map_add, coeff_one, coeff_X]
           split_ifs with h1 h2 h2
           · subst h1; exact absurd h2.symm (Finsupp.single_ne_zero.2 one_ne_zero)
           · simp
           · simp
           · simp
-        · exact mapsToUnitMultiple_bot_of_eq_C _ _ (by rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, if_neg hbb])
+        · exact mapsToUnitMultiple_bot_of_eq_C _ _ (by rw [torusPresentationOfVar_expand_var hDeformationExtensionProperties hV, ite_eq_right hbb])
   obtain ⟨T, sB, z, jj, C, hTf, hTR', hjT, hj0, hpn, hkT, hs, hz, hCR, hC1z, hgen, hkC, hdenC, ⟨hr, hxu⟩, hsat,
     hmono⟩ := hChartFromInvariantBlowup η' η₁' R' (extendedPresentationList hGE hDeformationExtensionProperties hV P φ'P) φ'P C1 p' hR'pt hcen' hp'u (exists_isUnitIn_mul_mem_of_isGaussExtension hB hG' hloc hiR hvR)
     (List.mem_cons_self ..) hL hη₁'top (fun f hf => hgauss f hf) hDen1 hp'R' hp'see.1 hp'x

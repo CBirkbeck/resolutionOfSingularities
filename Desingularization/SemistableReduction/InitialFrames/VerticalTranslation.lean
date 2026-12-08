@@ -72,7 +72,7 @@ lemma comp_translateVertical_eq_C_of_onlyIn (j : ℕ) (x : Fin n → Q) {F : Des
     rw [Finsupp.prod, Finsupp.prod, map_prod]
     refine Finset.prod_congr rfl fun m hm => ?_
     have hm' : (m : ℕ) < j := hF I hI m hm
-    simp only [translateVertical, if_neg (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
+    simp only [translateVertical, ite_eq_right (by omega : ¬ j ≤ (m : ℕ)), add_zero, map_pow]
   ext J
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp, coeff_C]
   have hterm : ∀ I, coeff I F * coeff J (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst (translateVertical j x) I) =

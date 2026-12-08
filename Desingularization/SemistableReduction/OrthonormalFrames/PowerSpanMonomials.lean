@@ -55,10 +55,10 @@ lemma memPowSpanMonomials_prod_pow_mul_pow (e : Fin n → ℕ) (f : K) : MemPowS
   refine ⟨fun J => if J = I then (∏ m, y m ^ (e m / p ^ D)) * f else 0, ?_⟩
   rw [Finset.sum_eq_single I]
   · dsimp only
-    rw [if_pos rfl, hy, mul_pow, mul_assoc]
+    rw [ite_eq_left rfl, hy, mul_pow, mul_assoc]
   · intro J _ hJ
     dsimp only
-    rw [if_neg hJ, zero_pow (pow_ne_zero D hp.out.ne_zero), mul_zero]
+    rw [ite_eq_right hJ, zero_pow (pow_ne_zero D hp.out.ne_zero), mul_zero]
   · intro h
     exact absurd (Finset.mem_univ I) h
 

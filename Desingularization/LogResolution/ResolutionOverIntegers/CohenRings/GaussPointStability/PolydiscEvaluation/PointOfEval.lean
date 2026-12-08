@@ -86,7 +86,7 @@ theorem isChartLift_pointOfEval (hCy : UntiltFieldIsValued V) {q : PolydiscPoint
   refine ⟨hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩), ?_⟩
   show (pointOfEval S hRL ξ hξ e hadm hbdd).seminorm (toExtensionField S.c ⟨a, ha⟩) ≤ 1
   unfold Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.UntiltPoint.seminorm
-  rw [dif_pos (hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩)), pointOfEval_eval_toExtensionField S hRL ξ hξ e hadm hbdd he ⟨a, ha⟩ s hs]
+  rw [dite_eq_left (hRaQ (toExtensionField_mem_chartRing S ⟨a, ha⟩)), pointOfEval_eval_toExtensionField S hRL ξ hξ e hadm hbdd he ⟨a, ha⟩ s hs]
   exact_mod_cast (hle1 _).2 ⟨_, rfl⟩
 end
 

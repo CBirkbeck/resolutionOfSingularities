@@ -91,7 +91,7 @@ theorem eval₂Hom_injective_of_isPBasis {K : Type u} [Field K] [CharP K p] {e :
     rw [Finset.sum_eq_single m]
     · simp
     · intro m' hm' hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hq
       apply hne
       ext i

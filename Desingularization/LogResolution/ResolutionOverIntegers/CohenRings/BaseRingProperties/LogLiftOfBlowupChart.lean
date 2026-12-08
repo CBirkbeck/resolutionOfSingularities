@@ -13,7 +13,7 @@ noncomputable def DoubleChartSide.liftToChartRing (sd : DoubleChartSide p C κ k
 
 omit [FaithfulSMul k K] in
 theorem DoubleChartSide.mk_σ_eq_toQuotient (sd : DoubleChartSide p C κ k K) {f : K} (h : f ∈ sd.R) : Ideal.Quotient.mk _ (sd.liftToChartRing f) = sd.fch.ι ⟨f, h⟩ := by
-  rw [DoubleChartSide.liftToChartRing, dif_pos h]; exact (Ideal.Quotient.mk_surjective _).choose_spec
+  rw [DoubleChartSide.liftToChartRing, dite_eq_left h]; exact (Ideal.Quotient.mk_surjective _).choose_spec
 
 variable {sd : DoubleChartSide p C κ k K}
 

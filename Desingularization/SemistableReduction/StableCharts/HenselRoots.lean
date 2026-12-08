@@ -26,7 +26,7 @@ theorem exists_isHenselianFunctionWithResidue_henselRoot [CompleteSpace Ω] {A :
   have key : ∀ π, Desingularization.HenselianFunctions.IsAdmissible I π → ∀ y, q.IsHenselSolution π y → yf π = y (e ()) := by
     intro π hπ y hy
     have hs : ∃ y, q.IsHenselSolution π y := ⟨y, hy⟩
-    simp only [yf, dif_pos hs]
+    simp only [yf, dite_eq_left hs]
     obtain ⟨y', -, hu⟩ := Desingularization.HenselianFunctions.IsHenselianFunction.existsUnique_isHenselSolution q π hπ
     rw [hu _ (Classical.choose_spec hs), hu _ hy]
   refine ⟨yf, ⟨q, MvPolynomial.X (e ()), ?_, fun π hπ y hy => ?_⟩, fun π hπ x hx hxn => ?_⟩

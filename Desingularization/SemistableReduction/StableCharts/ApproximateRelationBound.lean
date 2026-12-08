@@ -46,7 +46,7 @@ theorem nnnorm_approxRelation_sub_le_of_solution (hT : TowerLevelSpec 𝒜 W j �
   have key := nnnorm_chain_sub_le_on_integral_solutions 𝒜 hS₁ hS₂ hμn hμρ W.P₀ W.P₀_iso W.z₀ W.gauss W.q_pos (W.Lo r)
     (fun l d hd => (W.Lo_deg r l d hd).1) ⟨x, hx⟩ N c hSolutionBound (hT.hle D (by omega)) hνS hν0 hμ5 ϖb hϖb f' hf'0 hf'e
     Lo5 hLo5 (fun l => (hdegs l).1) (fun l => (hdegs l).2) ρ hρ hρν π hπ z z' hz hz' hrel h
-  rw [← nnnorm_neg, neg_sub]
+  rw [← nnNorm_neg, neg_sub]
   exact key
 
 end

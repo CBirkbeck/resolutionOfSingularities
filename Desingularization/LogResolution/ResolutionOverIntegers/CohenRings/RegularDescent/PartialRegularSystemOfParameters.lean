@@ -52,7 +52,7 @@ theorem isPartRegularSystemOfParameters_X (z : Ideal (MvPolynomial σ κ)) [z.Is
     · have : ι j ≠ ι i := fun h => hij (hι h).symm
       simp [this, hij]; ring
   simp only [hterm, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true] at hd
+    Finset.mem_univ, ite_true] at hd
   have h1 : w * ∑ i, pderiv (ι j) (b i) * X (ι i) ∈ z :=
     z.mul_mem_left _ (z.sum_mem fun i _ => z.mul_mem_left _ (hz i))
   have h2 : (∑ i, b i * X (ι i)) * pderiv (ι j) w ∈ z :=

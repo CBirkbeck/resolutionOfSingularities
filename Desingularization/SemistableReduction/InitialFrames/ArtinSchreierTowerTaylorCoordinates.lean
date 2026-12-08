@@ -37,7 +37,7 @@ theorem exists_artinSchreierTower_taylorCoord [Fact p.Prime] [CharP k p] (hTT : 
   have hTcoef : ∀ i (I : Fin n →₀ ℕ), I ≠ 0 → (g : L.O) → (g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) = hasseDeriv I (extendVars hj (w₀ i)) →
       coeff I (T i) = L.ξ g := by
     intro i I hI g hg
-    simp only [T, map_sub, coeff_C, if_neg hI, sub_zero]
+    simp only [T, map_sub, coeff_C, ite_eq_right hI, sub_zero]
     exact hgen (fu i) g I hg
   have honly : ∀ i, Desingularization.NonarchimedeanAnalysis.VarsSubset {m : Fin n | (m : ℕ) < j} (T i) := by
     intro i I hI m hm

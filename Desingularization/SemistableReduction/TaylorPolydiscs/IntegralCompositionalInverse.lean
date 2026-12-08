@@ -34,7 +34,7 @@ lemma norm_coeff_nonlinearPart_le_one (hE : ∀ m I, ‖coeff I (E m)‖ ≤ 1) 
   by_cases hI : I.degree < 2
   · rw [vanishesBelowDegree_two_nonlinearPart hE0 hE1 m I hI, norm_zero]; exact zero_le_one
   · have hX : ∀ l, coeff I (X l : MvPowerSeries σ K) = 0 := fun l => by
-      rw [coeff_X, if_neg]
+      rw [coeff_X, ite_eq_right]
       rintro rfl; rw [Finsupp.degree_single] at hI; omega
     simp only [nonlinearPart, map_sub, map_sum, coeff_smul, hX, mul_zero, Finset.sum_const_zero, sub_zero]
     exact hE m I

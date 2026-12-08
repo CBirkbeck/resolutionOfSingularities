@@ -175,7 +175,7 @@ theorem hasResidueMap_of_isTransformedEmbedding {N : ℕ} {E : Type*} [NormedFie
     cases b
     · have e := T.norm_Φ (T.Φ.symm (T.ι (algebraMap g K c)) - T.ι (algebraMap g K c))
       rw [map_sub, AlgEquiv.apply_symm_apply] at e
-      simp only [Bool.false_eq_true, if_false]
+      simp only [Bool.false_eq_true, ite_false]
       rw [← e, norm_sub_rev]
       exact hlink c
     · simpa using hlink c

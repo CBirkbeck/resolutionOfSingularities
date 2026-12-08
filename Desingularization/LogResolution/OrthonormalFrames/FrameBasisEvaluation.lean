@@ -115,7 +115,7 @@ lemma evalMap_setYZero_groundTaylorHom_frameBasis (c : T.an.kst) :
       rw [hψdef, groundEvalHom_apply, (fFiniteGroundFrame F).alT_ss, evalMap_setYZero_generatorSeries_frameBasis F]
       exact congrArg η (sum_elim_varPBasisIndex F b).symm
   have key := Desingularization.LogResolution.FFiniteRings.PBasisAndFrobeniusFiniteness.PBasisComponents.ringHomEqOfUltrametricNormCloseOnPBasis p T.an.kst P (Sum.elim (fFiniteGroundFrame F).s0 (fFiniteGroundFrame F).ss) (fFiniteGroundFrame F).pbst
-    (fun y => ‖y‖₊) hadd (fun a b => (nnnorm_mul a b).le) (fun a => (nnnorm_pow a p).le) (fun a h => nnnorm_eq_zero.1 h)
+    (fun y => ‖y‖₊) hadd (fun a b => (nnNorm_mul a b).le) (fun a => (nnNorm_pow a p).le) (fun a h => nnNorm_eq_zero.1 h)
     φ ψ ρ hρ hφ hψ hd hag
   exact (RingHom.congr_fun key c).symm
 

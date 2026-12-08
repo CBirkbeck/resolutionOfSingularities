@@ -119,8 +119,8 @@ lemma coeff_mapCoeffsRetraction (F : MvPolynomial σ κ) (I : σ →₀ ℕ) : (
   classical
   simp only [mapCoeffsRetraction, coeff_sum, coeff_monomial]
   by_cases hI : I ∈ F.support
-  · rw [Finset.sum_eq_single I (fun b _ hb => if_neg hb) (fun h => absurd hI h), if_pos rfl]
-  · rw [Finset.sum_eq_zero (fun b hb => if_neg (by intro h; subst h; exact hI hb)),
+  · rw [Finset.sum_eq_single I (fun b _ hb => ite_eq_right hb) (fun h => absurd hI h), ite_eq_left rfl]
+  · rw [Finset.sum_eq_zero (fun b hb => ite_eq_right (by intro h; subst h; exact hI hb)),
       notMem_support_iff.1 hI, retraction_zero ρ hadd]
 
 include hadd in
@@ -196,14 +196,14 @@ theorem isIntegral_adjoin_of_isIntegral_map {M : ℕ} (x : Fin M → MvPolynomia
     intro n
     simp only [p', Polynomial.finsetSum_coeff, Polynomial.coeff_monomial_apply]
     split_ifs with hn
-    · rw [Finset.sum_eq_single n (fun b _ hb => if_neg hb) (fun h => absurd (Finset.mem_range.2 hn) h),
-        if_pos rfl]
-    · exact Finset.sum_eq_zero fun b hb => if_neg (by intro h; subst h; exact hn (Finset.mem_range.1 hb))
+    · rw [Finset.sum_eq_single n (fun b _ hb => ite_eq_right hb) (fun h => absurd (Finset.mem_range.2 hn) h),
+        ite_eq_left rfl]
+    · exact Finset.sum_eq_zero fun b hb => ite_eq_right (by intro h; subst h; exact hn (Finset.mem_range.1 hb))
   refine ⟨p', ?_, ?_⟩
   · apply Polynomial.monic_of_natDegree_le_of_coeff_eq_one d
     · refine Polynomial.natDegree_le_iff_coeff_eq_zero.2 fun n hn => ?_
-      rw [hcoeff, if_neg (by omega)]
-    · rw [hcoeff, if_pos (by omega)]; exact Subtype.ext hd
+      rw [hcoeff, ite_eq_right (by omega)]
+    · rw [hcoeff, ite_eq_left (by omega)]; exact Subtype.ext hd
   · rw [Polynomial.eval₂_finsetSum, ← hR']
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Polynomial.eval₂_monomial]; rfl

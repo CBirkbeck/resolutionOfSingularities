@@ -54,7 +54,7 @@ def linearTimesPowMonomial {N d : ℕ} (hd : 0 < d) (i b : Fin (N + 1)) : Monomi
 theorem evalMonomial_linearTimesPowMonomial {N d : ℕ} (hd : 0 < d) (s : Fin (N + 1) → K) (i b : Fin (N + 1)) :
     evalMonomial s (linearTimesPowMonomial hd i b) = s i * s b ^ (d - 1) := by
   simp only [linearTimesPowMonomial, evalMonomial_mk, pow_add, Finset.prod_mul_distrib, pow_ite, pow_one, pow_zero, Finset.prod_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
 
 theorem evalMonomial_linearTimesPowMonomial_div {N d : ℕ} (hd : 0 < d) {s : Fin (N + 1) → K} (hs : ∀ a, s a ≠ 0) (i b : Fin (N + 1)) :
     evalMonomial s (linearTimesPowMonomial hd i b) / evalMonomial s (linearTimesPowMonomial hd b b) = s i / s b := by

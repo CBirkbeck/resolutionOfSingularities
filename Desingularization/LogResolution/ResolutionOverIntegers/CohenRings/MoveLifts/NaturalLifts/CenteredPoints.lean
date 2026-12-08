@@ -25,14 +25,14 @@ theorem isCenter_iff_isCenteredAt (P : UntiltPoint Vp k K' tt) (R : Subalgebra k
     refine ⟨hR, fun f hf hfR => ?_⟩
     have := h f hfR
     unfold UntiltPoint.seminorm at this
-    rw [dif_pos hf] at this
+    rw [dite_eq_left hf] at this
     exact ⟨NNReal.coe_le_one.1 this.1, NNReal.coe_lt_one.symm.trans this.2⟩
   · rintro ⟨hR, h⟩
     refine ⟨hR, fun f hfR => ?_⟩
     have hf := hR hfR
     have := h f hf hfR
     unfold UntiltPoint.seminorm
-    rw [dif_pos hf]
+    rw [dite_eq_left hf]
     exact ⟨NNReal.coe_le_one.2 this.1, NNReal.coe_lt_one.trans this.2⟩
 
 theorem isCentredAt_of_norm_sub_lt_one (hC : UntiltFieldIsValued Vp) {ξ : WittVector p O} (hξ : IsDistinguished Vp ξ) {R₁ R₂ : Subalgebra k K'}

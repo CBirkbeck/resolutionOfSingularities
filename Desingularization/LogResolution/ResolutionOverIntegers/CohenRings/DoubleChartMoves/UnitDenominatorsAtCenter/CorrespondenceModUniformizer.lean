@@ -15,7 +15,7 @@ theorem v_eq_norm_of_algebraMap_eq (P : UntiltPoint Vp Λ K t) {y : K} (hy : y �
     (h : algebraMap (UntiltRing Vp P.ξ) (UntiltField Vp P.ξ) (Ideal.Quotient.mk _ w) = P.η ⟨y, hy⟩) :
     P.seminorm y = (untiltNorm Vp P.ξ w : ℝ) := by
   unfold UntiltPoint.seminorm
-  rw [dif_pos hy, ← h]
+  rw [dite_eq_left hy, ← h]
   have hC := Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartDistance.GaussNormBallPoints.untiltFieldIsValued Vp P.ξ P.dist
   rw [hC.2.2.2.2.2.1, hC.1]
 theorem mem_span_of_algebraMap_eq_zero (P : UntiltPoint Vp Λ K t) (a : WittVector p O)

@@ -94,7 +94,7 @@ theorem isMonomialInCompletion_refinedChart_boundary (σ : ThickUniformizationSt
     | false =>
       obtain ⟨hc2, -, -, hbd1, -, -⟩ := hCh.1 hf S1 hS1
       refine ⟨?_, fun k => ?_⟩
-      · have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, if_neg (by simp [hf])]; ring
+      · have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, ite_eq_right (by simp [hf])]; ring
         rw [hz] at hζ1 ⊢
         exact isMonomialInCompletion_of_valuation_eq_one σ.toUniformizationState rc ch hU ((chartSupAdjoin _ _ _).add_mem (mem_chartSupAdjoin_of_mem_ambientSubring _ _ _ hc2) (nextCoord_mem_chartSupAdjoin _ _ _)) hζ1
       · obtain ⟨i, hi⟩ : rc.xn k ∈ Set.range (S1.boundary p w) := hrange.1 ▸ ⟨k, rfl⟩
@@ -111,7 +111,7 @@ theorem isMonomialInCompletion_refinedChart_boundary (σ : ThickUniformizationSt
         · rcases hHa.2.2.2.1 with ⟨hlog, -⟩ | ⟨-, ⟨k, hk⟩ | ⟨k, hk⟩⟩
           · rw [ht] at hm ⊢
             have hs0 : rc.sig1 rc.w1 ≠ 0 := AdicCompletionMembership.ne_zero_of_isMonomialInCompletion w _ (ch.boundary p w) hx0 hm
-            have hU' : nextCoord σ.toUniformizationState rc = rc.w1 / rc.sig1 rc.w1 - 1 := by rw [nextCoord, if_pos hf, if_pos hlog]
+            have hU' : nextCoord σ.toUniformizationState rc = rc.w1 / rc.sig1 rc.w1 - 1 := by rw [nextCoord, ite_eq_left hf, ite_eq_left hlog]
             have h1U : w (1 + nextCoord σ.toUniformizationState rc) = 1 := by
               rw [add_comm, Valuation.map_add_eq_of_lt_right w (by rw [map_one]; exact hU1), map_one]
             have heq : rc.w1 = rc.sig1 rc.w1 * (1 + nextCoord σ.toUniformizationState rc) := by
@@ -189,7 +189,7 @@ theorem refinedChart_subset_adicCompletion_of_not_folded (hChartSubsetCompletion
   have hadj : ∀ g ∈ Algebra.adjoin rc.κS (Set.range rc.xn ∪ Set.range (fun i => ((rc.Sp.y i : rc.Sp.S) : Ω))),
       g ∈ nextRing σ.toUniformizationState rc ch := fun g hg =>
     hS1R g ((hring g).2 ⟨g, hg, 1, Subalgebra.one_mem _, map_one w, (div_one g).symm⟩)
-  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, if_neg (by simp [hf])]; ring
+  have hz : rc.ζ = rc.c2 + nextCoord σ.toUniformizationState rc := by rw [nextCoord, ite_eq_right (by simp [hf])]; ring
   have hζD : rc.ζ ∈ chartSupAdjoin σ.toUniformizationState rc ch := hz ▸ (chartSupAdjoin _ _ _).add_mem (mem_chartSupAdjoin_of_mem_ambientSubring _ _ _ hc2) (nextCoord_mem_chartSupAdjoin _ _ _)
   have hzp : ∀ B : ℤ, rc.ζ ^ B ∈ nextRing σ.toUniformizationState rc ch :=
     zpow_mem_of_inv_mem _ (mem_nextRing_of_mem_chartSupAdjoin _ _ _ hζD) (inv_mem_nextRing_of_valuation_eq_one _ _ _ hζD hζ1)

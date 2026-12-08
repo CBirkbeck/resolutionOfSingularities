@@ -145,8 +145,8 @@ theorem norm_apply_le_supN_sum_smul_expansion (hT : OrthonormalTaylorExpansion.{
     intro b b'
     have h1 := congrArg (fun x : L.Kj => (x : E.Q)) (hBC b b')
     by_cases hbb : b' = b
-    · simp only [hbb, if_true] at h1 ⊢; push_cast at h1; exact h1
-    · simp only [hbb, if_false] at h1 ⊢; push_cast at h1; exact h1
+    · simp only [hbb, ite_true] at h1 ⊢; push_cast at h1; exact h1
+    · simp only [hbb, ite_false] at h1 ⊢; push_cast at h1; exact h1
   let cc : Fin r → E.Q := fun i => ∑ b, y b * (B b i : E.Q)
   have hδ : ∀ b', ∑ i, cc i * (zv i b' : E.Q) = y b' := by
     intro b'

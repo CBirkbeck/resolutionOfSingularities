@@ -140,7 +140,7 @@ lemma isInBox_single {N : ℕ} (hN : 1 ≤ N) (l : Fin n) : IsInBox p N (Finsupp
 lemma coeff_X_of_two_le_degree {K : Fin n →₀ ℕ} (hK : 2 ≤ K.degree) (m : Fin n) :
     coeff K (X m : MvPowerSeries (Fin n) P) = 0 := by
   classical
-  rw [coeff_X, if_neg]
+  rw [coeff_X, ite_eq_right]
   rintro rfl; simp at hK
 
 theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F D : Fin n → MvPowerSeries (Fin n) P)
@@ -169,7 +169,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
     rw [← this]
     by_cases h : m = l
     · subst h; simp
-    · rw [if_neg, if_neg h]
+    · rw [ite_eq_right, ite_eq_right h]
       intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
   have hLM : L * M = 1 := mul_eq_one_comm.1 hML
   have hnlb : ∀ m J, ‖coeff J (nonlinearPart F M m)‖ ≤ if J.degree < 2 then 0 else β ^ J.degree := by
@@ -238,7 +238,7 @@ theorem norm_coeff_inverse_le_of_coeffEqOnBox_subst {N : ℕ} (hN : 1 ≤ N) (F 
       simp only [← Finset.sum_mul]
       have : ∀ j, ∑ m, L i m * M m j = (L * M) i j := fun j => (Matrix.mul_apply).symm
       simp only [this, hLM, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-        Finset.mem_univ, if_true]
+        Finset.mem_univ, ite_true]
     rw [this]
     simp only [hkey, mul_neg, Finset.sum_neg_distrib]
   rw [hDi, norm_neg]

@@ -18,7 +18,7 @@ noncomputable def seriesLimit {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin 
 
 lemma truncatedSum_sub_seriesLimit_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → C) (x : Fin k → C) (h : ∀ i, x i ∈ J) (N : ℕ) :
     truncatedSum c x N - seriesLimit J c x ∈ J ^ N := by
-  unfold seriesLimit; rw [dif_pos h]
+  unfold seriesLimit; rw [dite_eq_left h]
   exact Classical.choose_spec (exists_limit_of_sub_mem_pow J (fun N => truncatedSum c x N) (truncatedSum_sub_mem_pow J c x h)) N
 
 omit [IsPrecomplete J C] in
@@ -51,7 +51,7 @@ lemma truncatedSum_sub_sub_linear_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → 
     simp only [ℓ, Finset.mul_sum, mul_ite, mul_zero]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_ite_eq', if_pos]
+    rw [Finset.sum_ite_eq', ite_eq_left]
     rw [mem_Iic_boxExponent_iff]; intro j; simp only [Finsupp.single_apply]; split_ifs <;> omega
   rw [hs]
   unfold truncatedSum
@@ -70,13 +70,13 @@ lemma truncatedSum_sub_sub_linear_mem_pow {k : ℕ} (c : (Fin k →₀ ℕ) → 
       simp only [ℓ, zero_add]
       rw [Finset.sum_eq_single i]
       · simp
-      · intro j _ hj; rw [if_neg]; intro h
+      · intro j _ hj; rw [ite_eq_right]; intro h
         exact hj ((Finsupp.single_left_inj one_ne_zero).mp h).symm
       · simp
     rw [hl, monomialValue_add_single, monomialValue_add_single, monomialValue_zero, monomialValue_zero, one_mul, one_mul, sub_self]
     exact Ideal.zero_mem _
   · have hl : ℓ d = 0 := by
-      refine Finset.sum_eq_zero fun i _ => if_neg fun h => ?_
+      refine Finset.sum_eq_zero fun i _ => ite_eq_right fun h => ?_
       have := totalDegree_single_one i; rw [← h] at this; omega
     rw [hl, sub_zero]
     exact Ideal.pow_le_pow_right (by omega) (monomialValue_sub_mem_pow J x x' hx hx' n hd (s + 1) d hdeg)

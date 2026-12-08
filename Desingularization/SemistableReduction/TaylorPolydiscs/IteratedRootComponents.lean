@@ -49,7 +49,7 @@ lemma eq_sum_monomial_mul_iterateRootComponent_pow (f : MvPowerSeries (Fin m) P)
     omega
   have hI : expVectorOfFin N K0 + p ^ N • Jq = I := by rw [← hIq]; exact add_tsub_cancel_of_le hK0
   rw [Finset.sum_eq_single K0]
-  · rw [coeff_monomial_mul, if_pos hK0, one_mul, coeff_pow_char_pow_eq_coeff_expand, hIq, coeff_expand_smul, coeff_iterateRootComponent, hI,
+  · rw [coeff_monomial_mul, ite_eq_left hK0, one_mul, coeff_pow_char_pow_eq_coeff_expand, hIq, coeff_expand_smul, coeff_iterateRootComponent, hI,
       iterateFrobeniusEquiv_symm_pow]
   · intro K _ hK
     rw [coeff_monomial_mul]
@@ -215,11 +215,11 @@ theorem constantCoeff_taylorCoeff (N : ℕ) (f : O) (J : Fin m →₀ ℕ) (hJ :
   set KJ : Fin m → Fin (p ^ N) := fun l => ⟨J l, hJ l⟩ with hKJdef
   have hKJ : expVectorOfFin N KJ = J := by ext l; simp [expVectorOfFin, KJ]
   rw [Finset.sum_eq_single KJ]
-  · rw [if_pos hKJ.symm, one_mul]
+  · rw [ite_eq_left hKJ.symm, one_mul]
     show (constantCoeff (iterateRootComponent N (f : MvPowerSeries (Fin m) P) KJ)) ^ p ^ N = _
     rw [← coeff_zero_eq_constantCoeff_apply, coeff_iterateRootComponent, smul_zero, add_zero, iterateFrobeniusEquiv_symm_pow, hKJ]
   · intro K _ hK
-    rw [if_neg, zero_mul]
+    rw [ite_eq_right, zero_mul]
     intro h; apply hK
     funext l; apply Fin.ext
     have := congrArg (fun F => F l) h

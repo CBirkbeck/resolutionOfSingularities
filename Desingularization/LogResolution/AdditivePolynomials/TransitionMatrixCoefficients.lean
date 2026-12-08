@@ -11,8 +11,8 @@ lemma coeff_pow_prime_pow_eq_coeff_one_pow (f : PowerSeries P) (N : ℕ) :
     PowerSeries.coeff (p ^ N) (f ^ p ^ N) = (PowerSeries.coeff 1 f) ^ p ^ N := by
   have hq : p ^ N ≠ 0 := (pow_pos (Fact.out : p.Prime).pos N).ne'
   conv_lhs => rw [PowerSeries.eq_X_mul_shift_add_const f]
-  rw [add_pow_char_pow, mul_pow, map_add, PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self,
-    ← map_pow PowerSeries.C, PowerSeries.coeff_C, if_neg hq, add_zero,
+  rw [add_pow_char_pow, mul_pow, map_add, PowerSeries.coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self,
+    ← map_pow PowerSeries.C, PowerSeries.coeff_C, ite_eq_right hq, add_zero,
     PowerSeries.coeff_zero_eq_constantCoeff_apply, map_pow, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
     PowerSeries.coeff_mk]
 

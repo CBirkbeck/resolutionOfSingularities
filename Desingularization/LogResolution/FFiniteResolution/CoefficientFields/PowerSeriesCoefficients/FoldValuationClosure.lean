@@ -88,8 +88,8 @@ theorem generators_mem_valuationClosure_of_folded (σ : ThickUniformizationState
     (IntermediateField.mem_adjoin_simple_self _ _)
   have hgen : ∀ x ∈ nextFieldGenerators σ.toUniformizationState rc, x ∈ T := fun x hx => hl33 _ (IntermediateField.subset_adjoin _ _ hx)
   have hsT : ∀ g ∈ S1p.ambientSubring, rc.sig1 g ∈ T := fun g hg => hgen _ (by
-    rw [nextFieldGenerators, if_pos hf, hS1p]; exact Or.inl ⟨g, hg, rfl⟩)
-  have hζT : rc.ζ ∈ T := hgen _ (by rw [nextFieldGenerators, if_pos hf]; exact Or.inr rfl)
+    rw [nextFieldGenerators, ite_eq_left hf, hS1p]; exact Or.inl ⟨g, hg, rfl⟩)
+  have hζT : rc.ζ ∈ T := hgen _ (by rw [nextFieldGenerators, ite_eq_left hf]; exact Or.inr rfl)
   have hw1R : rc.w1 ∈ adicCompletion w S1p.ambientSubring := ExchangeNextChart.mem_adicCompletion_of_mem _ hw1
   have hsw : rc.sig1 rc.w1 = rc.w1 + (if rc.w1log then rc.w1 else 1) * rc.δ1 := by
     have h := ExchangeNextChart.eq_sum_range_of_valuationHasSum 2 (fun i hi => by rw [hHa.2.2.2.2.2.2 i hi, zero_mul]) (hsigS _ hw1)
@@ -101,12 +101,12 @@ theorem generators_mem_valuationClosure_of_folded (σ : ThickUniformizationState
     have h10 : (1 + rc.δ1) ≠ 0 := by intro h; rw [h, map_zero] at h1; exact zero_ne_one h1
     have hU := hU'
     unfold nextCoord at hU
-    rw [if_pos hf] at hU
+    rw [ite_eq_left hf] at hU
     cases hl : rc.w1log
-    · simp only [hl, Bool.false_eq_true, if_false] at hsw hU
+    · simp only [hl, Bool.false_eq_true, ite_false] at hsw hU
       rw [hsw, show rc.w1 - (rc.w1 + 1 * rc.δ1) = -rc.δ1 by ring] at hU
       simpa using neg_mem hU
-    · simp only [hl, if_true] at hsw hU
+    · simp only [hl, ite_true] at hsw hU
       have hw0 : rc.w1 ≠ 0 := by
         rcases hHa.2.2.2.1 with ⟨_, i, hi⟩ | ⟨hf', _⟩
         · rw [hi]; exact fun h => S1p.chart.2.1.1 i (Subtype.ext h)

@@ -230,7 +230,7 @@ theorem maxContactControlledChain_of_step (h : MaxContactControlledStep.{u}) :
         @idealSheafQuotient (u.obj (i + 1)) (hN (i + 1) hi')
           ((chainIdeal u hN i).comap (u.blowupMap i))
           (Desingularization.Blowup.exceptionalIdeal (u.blowupMap i) (u.center i)) := by
-      rw [chainIdeal_succ, dif_pos hi']
+      rw [chainIdeal_succ, dite_eq_left hi']
     rw [hc]
     exact (Hironaka.IsEffectiveCartier.mul_idealSheafQuotient (hF := (hcart i hi))) hI
   have main : ∀ i : ℕ, (hi : i ≤ u.length) → chainIdeal u hN i ≤ contactAt u i hi := by

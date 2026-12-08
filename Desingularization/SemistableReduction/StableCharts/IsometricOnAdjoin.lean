@@ -37,7 +37,7 @@ theorem isIsometricOnAdjoinAndInverse_of_standingHypotheses (Y : PushedEmbedding
   have ha : ∀ i, ‖a i‖ ≤ 1 := fun i => by
     have h := H.ga.1 i
     have : ‖a i‖₊ = 1 := h
-    rw [← coe_nnnorm, this]; rfl
+    rw [← coe_nnNorm, this]; rfl
   exact GaussSolutions.isIsometricOnAdjoinAndInverse_of_exists_solutions hBig htr ha Y (GaussSolutions.transportAgreesAtBase_of_largeField hBig henselianFunctionsAreRestrictedPowerSeries restrictedPowerSeriesGaussNorm Y)
     (GaussSolutions.closeExtensionProperty_of_hasLocalMonomialization hBig hEK H.ga)
     (GaussSolutions.existsGenericSolution_of_existsSmallSolution Y (GaussSolutions.existsSmallSolution hBig H.ga Y) (GaussSolutions.solutionsGaussOverImage hBig H.ga Y))

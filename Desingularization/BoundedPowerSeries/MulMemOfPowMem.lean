@@ -30,7 +30,7 @@ lemma exists_ne_zero_mul_mem_of_pow_mem (M : Subring R) (g : R) (hgp : g ^ p ∈
     simp only [P, finsetSum_coeff, coeff_C_mul_X_pow]
     rw [Finset.sum_eq_single j0]
     · simp
-    · intro j _ hj; rw [if_neg]; exact fun h => hj (Fin.ext h.symm)
+    · intro j _ hj; rw [ite_eq_right]; exact fun h => hj (Fin.ext h.symm)
     · simp
   have hP0 : P ≠ 0 := by
     intro h

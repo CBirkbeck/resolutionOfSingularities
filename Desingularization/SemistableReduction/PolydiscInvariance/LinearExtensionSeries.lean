@@ -57,7 +57,7 @@ theorem linearExtension_of_hasCoeffsIn_bot (τ : SeriesAlgHom k K σ) (u : MvPow
       have := (hs e).1 he1
       rw [h0, zero_add] at this
       exact Prod.ext h0 this
-    rw [seriesAlgHom_apply_of_mem_bot τ (hu _), coeff_C, if_neg h1]
+    rw [seriesAlgHom_apply_of_mem_bot τ (hu _), coeff_C, ite_eq_right h1]
   · intro h; exact absurd ((hs _).2 (zero_add d)) h
 
 theorem isBoundedOnPolydisc_linearExtension (w : Desingularization.LogRegularModels.SeminormPoint k K) {τ : SeriesAlgHom k K σ} (hτ : IsInvariantUnderUnitPolydisc w τ) {F : MvPowerSeries σ K} {t : ℝ} (ht : 0 ≤ t)

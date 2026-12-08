@@ -53,7 +53,7 @@ theorem exists_aeval_eq_sum_digitMonomial_powerProduct (hu : Desingularization.N
       refine Finset.sum_congr rfl fun D _ => ?_
       rw [Finset.sum_eq_single Nm]
       · show _ = digitMonomial u D * powerProduct w Nm * (if Nm = Nm then d D * W else 0) ^ p ^ a
-        rw [if_pos rfl, mul_pow]; ring
+        rw [ite_eq_left rfl, mul_pow]; ring
       · intro J _ hJ; simp [hJ, zero_pow (zero_lt_pow_char a).ne']
       · simp
   | add P Q hP hQ =>

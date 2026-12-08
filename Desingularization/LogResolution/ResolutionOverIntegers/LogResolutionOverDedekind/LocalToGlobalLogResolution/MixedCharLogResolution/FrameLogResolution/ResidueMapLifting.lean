@@ -84,30 +84,30 @@ noncomputable def liftAlongResidueMap (hρ : IsResidueMap O ρ) {Rw : Subalgebra
     · exact w'.nonneg _
     · exact le_rfl
   one := by
-    rw [dif_pos (one_mem Rw)]
+    rw [dite_eq_left (one_mem Rw)]
     show w'.v (ρ 1) = 1
     rw [map_one]; exact w'.one
   mul x hx y hy := by
-    rw [dif_pos (mul_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (mul_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     show w'.v (ρ (⟨x, hRO hx⟩ * ⟨y, hRO hy⟩)) = _
     rw [map_mul]; exact w'.mul _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx) _ (map_mem_point_of_residueSubalgebra_eq hRO hres hy)
   add x hx y hy := by
-    rw [dif_pos (add_mem hx hy), dif_pos hx, dif_pos hy]
+    rw [dite_eq_left (add_mem hx hy), dite_eq_left hx, dite_eq_left hy]
     show w'.v (ρ (⟨x, hRO hx⟩ + ⟨y, hRO hy⟩)) ≤ _
     rw [map_add]; exact w'.add _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx) _ (map_mem_point_of_residueSubalgebra_eq hRO hres hy)
   triv c := by
-    rw [dif_pos (Subalgebra.algebraMap_mem Rw c)]
+    rw [dite_eq_left (Subalgebra.algebraMap_mem Rw c)]
     show w'.v (ρ (algebraMap k O c)) ≤ 1
     rw [AlgHom.commutes]; exact w'.triv c
   supp x hx := by
-    rw [dif_pos hx, w'.supp _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx), ← isUnitIn_residueSubalgebra_iff hρ hRO hl hx, hres]
+    rw [dite_eq_left hx, w'.supp _ (map_mem_point_of_residueSubalgebra_eq hRO hres hx), ← isUnitIn_residueSubalgebra_iff hρ hRO hl hx, hres]
 
 theorem liftAlongResidueMap_point (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) : (liftAlongResidueMap hρ hRO hl w' hres).R = Rw := rfl
 
 theorem liftAlongResidueMap_apply (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) {x : K} (hx : x ∈ Rw) : (liftAlongResidueMap hρ hRO hl w' hres).v x = w'.v (ρ ⟨x, hRO hx⟩) :=
-  dif_pos hx
+  dite_eq_left hx
 
 theorem liftAlongResidueMap_pointOverResidue (hρ : IsResidueMap O ρ) {Rw : Subalgebra k K} (hRO : Rw ≤ O) (hl : IsLocalSubalgebra Rw) (w' : LocalSeminorm k KH)
     (hres : residueSubalgebra O ρ Rw = w'.R) : PointOverResidue O ρ (liftAlongResidueMap hρ hRO hl w' hres) w' :=

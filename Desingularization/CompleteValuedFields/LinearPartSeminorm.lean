@@ -26,7 +26,7 @@ lemma linearPartCosts_nonempty (y : Fin n → P) : (linearPartCosts v Θ p y).No
     rw [Finset.sum_eq_single l]
     · simp
     · intro b _ hb
-      rw [if_neg]
+      rw [ite_eq_right]
       · simp
       intro h
       exact hb (Finsupp.single_left_injective one_ne_zero h).symm

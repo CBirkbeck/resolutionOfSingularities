@@ -53,7 +53,7 @@ theorem extensionValuation_apply (Z : GaussExtension Y) (x : extensionField Z) :
   simp [extensionValuation, Desingularization.restrict, NormedField.valuation_apply]
 
 theorem mem_integer_extensionValuation_iff (Z : GaussExtension Y) (x : extensionField Z) : x ∈ (extensionValuation Z).integer ↔ ‖(x : Ω)‖ ≤ 1 := by
-  rw [Valuation.mem_integer_iff, extensionValuation_apply, ← NNReal.coe_le_coe, coe_nnnorm, NNReal.coe_one]
+  rw [Valuation.mem_integer_iff, extensionValuation_apply, ← NNReal.coe_le_coe, coe_nnNorm, NNReal.coe_one]
 
 theorem norm_le_one_of_mem_centerRing {L : IntermediateField k Ω} (Ch : ValuationChart (normValuation Ω) L) {x : Ω} (hx : x ∈ Ch.R) :
     ‖x‖ ≤ 1 := by

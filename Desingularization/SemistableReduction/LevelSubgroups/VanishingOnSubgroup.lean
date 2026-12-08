@@ -118,7 +118,7 @@ theorem exists_ne_zero_mem_vanishingOnSubgroup (hG : (G : Set (Fin N → E)).Inf
     have := congrArg (fun P => Polynomial.coeff P (p ^ (n : ℕ))) hQ
     simp only [Qp, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single n (fun b _ hb => by
-      rw [if_neg]; intro h; exact hb (Fin.ext (Nat.pow_right_injective (Fact.out : p.Prime).two_le h).symm))
+      rw [ite_eq_right]; intro h; exact hb (Fin.ext (Nat.pow_right_injective (Fact.out : p.Prime).two_le h).symm))
       (by simp)] at this
     simpa using this
   let S := Submodule.span E (Set.range w)

@@ -31,11 +31,11 @@ theorem torusActsOnCube_of_finiteCharPos (k : Type u) [Field k] [Desingularizati
       by_cases hb : b = s a
       · subst hb
         simp [s]
-      · rw [Pi.single_apply, if_neg hb]
+      · rw [Pi.single_apply, ite_eq_right hb]
         rcases h : σ (Fin.cast hB b) with a' | a'
         · rfl
         · simp only [Sum.elim_inr, Pi.single_apply]
-          rw [if_neg]
+          rw [ite_eq_right]
           rintro rfl
           apply hb
           simp only [s]

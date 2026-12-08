@@ -43,7 +43,7 @@ theorem mk_residueLift_and_isIndexZero (h : WeierstrassDivisionData v θ ρ A W)
   · simp [hy]
   by_cases h1 : y = 1
   · subst h1; simp [quotient_one_ne_zero h, isIndexZero_one]
-  simp only [hy, h1, dif_neg, if_false, not_false_eq_true]
+  simp only [hy, h1, dite_eq_right, ite_false, not_false_eq_true]
   exact ⟨(exists_isIndexZero_mk_eq h y hy).choose_spec.2, fun _ => (exists_isIndexZero_mk_eq h y hy).choose_spec.1⟩
 
 theorem valuation_residueLift (h : WeierstrassDivisionData v θ ρ A W) (y : A ⧸ residueZeroIdeal h) : v (residueLift h y : K) = residueValuation h y := by

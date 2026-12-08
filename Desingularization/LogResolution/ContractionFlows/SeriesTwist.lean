@@ -32,9 +32,9 @@ lemma coeff_twist_eq_coeff_eval₂_trunc {f : PowerSeries A} {n N : ℕ} (hn : n
   have hsub : Finset.range (n + 1) ⊆ Finset.range N := Finset.range_subset_range.2 hn
   rw [← Finset.sum_subset hsub]
   · refine Finset.sum_congr rfl fun i hi => ?_
-    rw [coeff_mul_X_pow', if_pos (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))]
+    rw [coeff_mul_X_pow', ite_eq_left (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))]
   · intro i _ hi
-    rw [coeff_mul_X_pow', if_neg]
+    rw [coeff_mul_X_pow', ite_eq_right]
     simp only [Finset.mem_range, not_lt] at hi
     omega
 

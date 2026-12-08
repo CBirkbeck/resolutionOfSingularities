@@ -380,14 +380,14 @@ theorem nonarchimedeanRouche : RootCount.NonarchimedeanRouche.{u} := by
     simp [Finset.mem_range]
   have hPdeg : P.natDegree < J + 1 := by
     refine Nat.lt_succ_of_le (natDegree_le_iff_coeff_eq_zero.2 (fun k hk => ?_))
-    rw [hPc, if_neg]
+    rw [hPc, ite_eq_right]
     have : J < k := by exact_mod_cast hk
     omega
   set G := taylor u P with hG
   have hGc : ∀ k, G.coeff k = ∑ j ∈ Finset.range (J + 1), (j.choose k : Ω) * psc j * u ^ (j - k) := fun k => by
     rw [hG, taylor_coeff_eq_sum_range P u (J + 1) hPdeg k]
     refine Finset.sum_congr rfl (fun j hj => ?_)
-    rw [hPc, if_pos (Finset.mem_range.1 hj)]
+    rw [hPc, ite_eq_left (Finset.mem_range.1 hj)]
   obtain ⟨i1, hi1, hi1max⟩ := Finset.exists_max_image (Finset.range (J + 1)) (fun i => w (psc i))
     ⟨0, Finset.mem_range.2 (Nat.succ_pos J)⟩
   set Mx := w (psc i1) with hMx
@@ -424,7 +424,7 @@ theorem nonarchimedeanRouche : RootCount.NonarchimedeanRouche.{u} := by
     rw [hG, taylor_taylor, neg_add_cancel, taylor_zero]
   have hbig : Mx * w u ^ i1 ≤ av n := by
     have := taylor_coeff_mul_pow_le (w := w) G (-u) hu0 (by rw [Valuation.map_neg]) hnle i1
-    rw [← hPG, hPc, if_pos (Finset.mem_range.1 hi1)] at this
+    rw [← hPG, hPc, ite_eq_left (Finset.mem_range.1 hi1)] at this
     exact this
   have hsmall : Mx * w u ^ (J + 1) < av n := by
     refine lt_of_lt_of_le ?_ hbig

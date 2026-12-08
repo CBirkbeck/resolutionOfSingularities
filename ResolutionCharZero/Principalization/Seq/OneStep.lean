@@ -22,7 +22,7 @@ noncomputable def twist {Y : Scheme.{u}} (A F : Y.IdealSheafData) (m : ℕ) : Y.
 
 theorem pow_mul_twist {Y : Scheme.{u}} (A F : Y.IdealSheafData) (m : ℕ)
     (h : ∃ B : Y.IdealSheafData, F ^ m * B = A) : F ^ m * twist A F m = A := by
-  have hx : twist A F m = h.choose := dif_pos h
+  have hx : twist A F m = h.choose := dite_eq_left h
   rw [hx]
   exact h.choose_spec
 

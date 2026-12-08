@@ -68,7 +68,7 @@ lemma linearTaylorCoeffSubPDeriv_pow_char [hp : Fact p.Prime] [CharP P p] (b : F
 
 lemma linearTaylorCoeffSubPDeriv_coordinate (b m : Fin j) : linearTaylorCoeffSubPDeriv G b (G.u m) = 0 := by
   classical
-  rw [linearTaylorCoeffSubPDeriv_apply, G.taylor_coordinate, map_add, coeff_C, if_neg (by simp [Finsupp.single_eq_zero]), zero_add, coeff_X]
+  rw [linearTaylorCoeffSubPDeriv_apply, G.taylor_coordinate, map_add, coeff_C, ite_eq_right (by simp [Finsupp.single_eq_zero]), zero_add, coeff_X]
   have : (⟨Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b ((G.u m : G.O) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P), mem_of_isBounded G (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv (isBounded_coe G (G.u m)) b)⟩ : G.O) =
       if b = m then 1 else 0 := by
     apply Subtype.ext
@@ -77,7 +77,7 @@ lemma linearTaylorCoeffSubPDeriv_coordinate (b m : Fin j) : linearTaylorCoeffSub
   rw [this]
   by_cases h : b = m
   · subst h; simp
-  · rw [if_neg h, if_neg (by rw [Finsupp.single_left_inj one_ne_zero]; exact h)]; simp
+  · rw [ite_eq_right h, ite_eq_right (by rw [Finsupp.single_left_inj one_ne_zero]; exact h)]; simp
 
 theorem coeff_single_taylor_toGaussField [hp : Fact p.Prime] [CharP P p] [PerfectRing P p] {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f)
     (b : Fin j) : coeff (Finsupp.single b 1) (G.taylor (toGaussField G f hf)) = toGaussField G (Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b f) (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_formalPartialDeriv hf b) := by

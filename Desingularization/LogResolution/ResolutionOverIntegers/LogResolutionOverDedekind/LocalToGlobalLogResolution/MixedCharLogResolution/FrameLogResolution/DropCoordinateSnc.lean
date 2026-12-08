@@ -60,8 +60,8 @@ theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalg
   have hiff : ∀ i, dropCoordinate C.boundaryEquation j i ∈ nonUnitsIn R ↔ i ≠ j := by
     intro i; unfold dropCoordinate
     by_cases h : i = j
-    · simp only [if_pos h]; exact ⟨fun h' => absurd h' h1, fun h' => absurd h h'⟩
-    · simp only [if_neg h]; exact ⟨fun _ => h, fun _ => hnu i⟩
+    · simp only [ite_eq_left h]; exact ⟨fun h' => absurd h' h1, fun h' => absurd h h'⟩
+    · simp only [ite_eq_right h]; exact ⟨fun _ => h, fun _ => hnu i⟩
   let y' : Fin (C.c + 1) → K := Fin.cons (C.boundaryEquation j) C.y
   have hy'R : ∀ l, y' l ∈ R := by
     intro l
@@ -78,14 +78,14 @@ theorem isSncAt_of_radicalIn_eq_dropCoordinate {π : IdealSheaf k K} {R : Subalg
     ext z; constructor
     · rintro (⟨i, hi, rfl⟩ | ⟨l, rfl⟩)
       · have hij := (hiff i).1 hi
-        left; exact ⟨i, by unfold dropCoordinate; rw [if_neg hij]⟩
+        left; exact ⟨i, by unfold dropCoordinate; rw [ite_eq_right hij]⟩
       · cases l using Fin.cases with
         | zero => left; exact ⟨j, by simp [y']⟩
         | succ l => right; exact ⟨l, by simp [y']⟩
     · rintro (⟨i, rfl⟩ | ⟨l, rfl⟩)
       · by_cases hij : i = j
         · subst hij; right; exact ⟨0, by simp [y']⟩
-        · left; exact ⟨i, (hiff i).2 hij, by unfold dropCoordinate; rw [if_neg hij]⟩
+        · left; exact ⟨i, (hiff i).2 hij, by unfold dropCoordinate; rw [ite_eq_right hij]⟩
       · right; exact ⟨l.succ, by simp [y']⟩
   have hcard : Nat.card {i // dropCoordinate C.boundaryEquation j i ∈ nonUnitsIn R} = C.r - 1 := by
     rw [Nat.card_congr (Equiv.subtypeEquivRight hiff), Nat.card_eq_fintype_card,

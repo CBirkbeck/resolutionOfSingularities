@@ -51,10 +51,10 @@ theorem fiberGroupElement_zpow_apply {y₀ : Desingularization.AbsorbingWords.Po
     (((St.fiberGroupElement hc hsh hinf hn y₀ α s) ^ n).1 y).1 =
       (St.classMap hc α (if n < 0 then -s else s))^[n.natAbs] y.1 := by
   rcases n with k' | k'
-  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.fiberGroupElement_pow_apply hc hsh hinf hn hα, if_neg (by omega)]
+  · rw [Int.ofNat_eq_natCast, zpow_natCast, St.fiberGroupElement_pow_apply hc hsh hinf hn hα, ite_eq_right (by omega)]
     rfl
   · rw [zpow_negSucc, ← inv_pow, St.fiberGroupElement_inv_pow_apply hc hsh hinf hn hα,
-      if_pos (Int.negSucc_lt_zero k')]
+      ite_eq_left (Int.negSucc_lt_zero k')]
     rfl
 
 variable {m : ℕ} (ε : Fin m → ℤ)

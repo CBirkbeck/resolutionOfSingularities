@@ -72,7 +72,7 @@ theorem exists_extension_isGoodPoint {M D : ℕ} (x : Fin M → P) (hxA : ∀ a,
       · rw [Polynomial.degree_lt_iff_coeff_zero]
         intro m hm
         simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow]
-        exact Finset.sum_eq_zero fun i hi => if_neg (by have := Finset.mem_range.1 hi; omega)
+        exact Finset.sum_eq_zero fun i hi => ite_eq_right (by have := Finset.mem_range.1 hi; omega)
       · simp only [Polynomial.eval₂_add, Polynomial.eval₂_X_pow, Polynomial.eval₂_finsetSum,
           Polynomial.eval₂_mul, Polynomial.eval₂_C]
         exact heqA a

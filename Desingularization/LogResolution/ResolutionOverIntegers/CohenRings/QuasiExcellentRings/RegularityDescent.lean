@@ -41,13 +41,13 @@ theorem hasProjectiveDimensionLT_of_baseChange [IsLocalRing A] [IsNoetherianRing
     have : Module.Finite A (LinearMap.ker f) := inferInstance
     refine hasProjectiveDimensionLT_of_baseChange n (LinearMap.ker f) ?_
     have hinj : Function.Injective ((LinearMap.ker f).subtype.baseChange B) := by
-      rw [LinearMap.baseChange_eq_ltensor]
+      rw [LinearMap.baseChange_eq_lTensor]
       exact Module.Flat.lTensor_preserves_injective_linearMap _ (LinearMap.ker f).injective_subtype
     have hsurj : Function.Surjective (f.baseChange B) := by
-      rw [LinearMap.baseChange_eq_ltensor]
+      rw [LinearMap.baseChange_eq_lTensor]
       exact LinearMap.lTensor_surjective _ hf
     have hex : Function.Exact ((LinearMap.ker f).subtype.baseChange B) (f.baseChange B) := by
-      rw [LinearMap.baseChange_eq_ltensor, LinearMap.baseChange_eq_ltensor]
+      rw [LinearMap.baseChange_eq_lTensor, LinearMap.baseChange_eq_lTensor]
       exact lTensor_exact B (LinearMap.exact_subtype_ker_map f) hf
     have hS' := shortExact_shortComplexOfCompEqZero _ _ hinj hsurj hex
     have hBp : Projective (ModuleCat.of B (B ⊗[A] P)) :=

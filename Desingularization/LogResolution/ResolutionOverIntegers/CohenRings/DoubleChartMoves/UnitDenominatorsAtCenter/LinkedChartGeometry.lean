@@ -24,22 +24,22 @@ theorem exists_linkedChartGeometry : Desingularization.LogResolution.ExistenceOf
     have hM : IsUnit (Mι a).det := by
       refine isUnit_det_of_rows_single_of_block_scalar (Mι a) (fun i => i.1 = a) (x a) (hxu a) ?_ ?_
       · intro i hi j
-        simp only [Mι, dif_neg hi]
+        simp only [Mι, dite_eq_right hi]
       · rintro ⟨a1, c⟩ ⟨a2, k⟩ hi hj
         simp only at hi hj
         subst hi; subst hj
-        simp only [Mι, dif_pos rfl, hxr, Fin.cast_eq_self, Matrix.smul_apply, one_apply]
+        simp only [Mι, dite_eq_left rfl, hxr, Fin.cast_eq_self, Matrix.smul_apply, one_apply]
         by_cases h : c = k
         · subst h; simp
         · have h' : ¬ (⟨a2, c⟩ : Σ a, Fin (n a)) = ⟨a2, k⟩ :=
             fun e => h (eq_of_heq (Sigma.mk.inj_iff.mp e).2)
-          simp only [h, h', if_false, Matrix.one_apply_ne h, smul_zero]
+          simp only [h, h', ite_false, Matrix.one_apply_ne h, smul_zero]
     rcases Int.units_eq_one_or (Equiv.Perm.sign (swapBlocks n hn a0 a)) with h | h
     · rw [h]; simpa using hM
     · rw [h]; simpa using hM
   · intro c b'
     simp only [submatrix_apply, id, Equiv.symm_apply_apply, swapBlocks_apply_mk_left]
-    simp only [Mι, dif_pos rfl]
+    simp only [Mι, dite_eq_left rfl]
     rfl
   · intro b hb
     have hi : (swapBlocks n hn a0 a (eβ.symm b)).1 ≠ a := by
@@ -55,9 +55,9 @@ theorem exists_linkedChartGeometry : Desingularization.LogResolution.ExistenceOf
       rw [← hj, Equiv.apply_symm_apply]
     refine ⟨eβ (swapBlocks n hn a0 a (eβ.symm b)), fun b' => ?_⟩
     simp only [submatrix_apply, id]
-    simp only [Mι, dif_neg hi]
+    simp only [Mι, dite_eq_right hi]
     by_cases h : b' = eβ (swapBlocks n hn a0 a (eβ.symm b))
-    · rw [if_pos h, if_pos (by rw [h, Equiv.symm_apply_apply])]
-    · rw [if_neg h, if_neg (fun e => h (by rw [← e, Equiv.apply_symm_apply]))]
+    · rw [ite_eq_left h, ite_eq_left (by rw [h, Equiv.symm_apply_apply])]
+    · rw [ite_eq_right h, ite_eq_right (fun e => h (by rw [← e, Equiv.apply_symm_apply]))]
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.ChartFractions.ChartCompatibility.LinkedChartGeometry

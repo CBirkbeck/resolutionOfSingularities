@@ -88,7 +88,7 @@ theorem almostInvariantNearPerfectClosure_of_isometryExtension {k : Type u} [Fie
     have h4 := pow_le_pow_left₀ zero_le h3 (p ^ j)
     rw [h2] at h4
     exact absurd h1 (not_lt.2 h4)
-  · push_neg at key
+  · push Not at key
     obtain ⟨c', hc', hdc'⟩ := key
     obtain ⟨h, hh, hhc⟩ := exists_isIsometryFixing_apply_eq_of_minpoly hU hBig E hG c c' hcI hc'
     have h1 := hyp h ⟨hh.1, fun x hx => hh.2 x (hME hx)⟩

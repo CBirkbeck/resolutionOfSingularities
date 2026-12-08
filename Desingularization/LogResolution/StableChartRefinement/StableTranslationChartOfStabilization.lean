@@ -141,7 +141,7 @@ theorem existsStableTranslationChart_of_stabilizingChartTheorem [Desingularizati
           ExistsScaledCoeffUnit A3 C1 (Fin.append (Fin.append T b) u' (z l)) := fun h => by
         rw [hA3, hC1, ringBeta_castFlow_castChart_iff]; exact hRB h
       have hτ : A3.τ = τ' := by
-        refine AlgHom.coe_ringHom_injective (CenterSubalgebra.ringHom_ext_adjoinTuple (fun f => ?_) (fun i => ?_))
+        refine AlgHom.toRingHom_injective (CenterSubalgebra.ringHom_ext_adjoinTuple (fun f => ?_) (fun i => ?_))
         · ext e
           have h1 := castFlow_coeff hL A2 ⟨(f : Ω), hKK'.trans le_sup_left f.2⟩ (CenterSubalgebra.inclusionAdjoin (Fin.append b u') f) (CenterSubalgebra.coe_inclusionAdjoin (L := adjoinTuple K₀ T) (Fin.append b u') f).symm e
           rw [← hA3] at h1

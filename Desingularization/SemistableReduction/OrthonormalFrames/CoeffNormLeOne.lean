@@ -73,7 +73,7 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
     · rw [norm_div]; exact div_le_one_of_le₀ (hle J) (norm_nonneg _)
     · simp
   have hQI : ‖Qp.coeff I₁‖ = 1 := by
-    rw [hcQ, if_pos hI₁S, div_self ha1, norm_one]
+    rw [hcQ, ite_eq_left hI₁S, div_self ha1, norm_one]
   obtain ⟨u, hu1, hu⟩ := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.exists_norm_eval_eq_one Qp hQ1 hQI
   have hz : ∀ m, ‖t * u m‖ < 1 := fun m => by
     rw [norm_mul, ht]
@@ -88,12 +88,12 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
   have heval : Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => t * u m) f = ∑' I, T I := by
     rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_eq]; simp only [hterm]
   have hpoly : a I₁ * MvPolynomial.eval u Qp = ∑' I, if I ∈ S then T I else 0 := by
-    rw [tsum_eq_sum (s := S) (fun b hb => if_neg hb), Finset.sum_ite_of_true (fun _ h => h)]
+    rw [tsum_eq_sum (s := S) (fun b hb => ite_eq_right hb), Finset.sum_ite_of_true (fun _ h => h)]
     simp only [hQp, map_sum, MvPolynomial.eval_monomial, Finset.mul_sum, hT, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval]
     refine Finset.sum_congr rfl fun I _ => ?_
     field_simp
   have hs2 : Summable fun I => if I ∈ S then T I else 0 :=
-    summable_of_ne_finset_zero (s := S) fun b hb => if_neg hb
+    summable_of_ne_finset_zero (s := S) fun b hb => ite_eq_right hb
   have hdiff : Desingularization.NonarchimedeanAnalysis.evalTsum (fun m => t * u m) f =
       a I₁ * MvPolynomial.eval u Qp + ∑' I, (T I - if I ∈ S then T I else 0) := by
     rw [heval, hpoly, hsumm.tsum_sub hs2]; ring
@@ -103,7 +103,7 @@ lemma exists_norm_evalAt_gt_of_pos_of_lt_supN [Infinite (IsLocalRing.ResidueFiel
   · refine Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_tsum_le_of_forall_norm_le hρ0.le fun I => ?_
     by_cases h : I ∈ S
     · simp [h, hρ0.le]
-    · rw [if_neg h, sub_zero, hT, norm_mul]
+    · rw [ite_eq_right h, sub_zero, hT, norm_mul]
       have h1 : ‖a I‖ < ρ := by
         have := (not_congr (hmemS I)).1 h; push Not at this; exact this
       have h2 : ‖Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval u I‖ ≤ 1 := by

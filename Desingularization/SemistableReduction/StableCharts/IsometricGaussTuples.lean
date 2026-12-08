@@ -116,7 +116,7 @@ theorem isGaussTuple_of_forall_norm_coeff_le {A : Type u} [CommRing A] (ev : A �
   classical
   refine ⟨fun i => ?_, fun p d => ?_⟩
   · have h1 := hG (X i) (Finsupp.single i 1)
-    rw [coeff_X, eval₂_X, if_pos rfl, map_one, norm_one] at h1
+    rw [coeff_X, eval₂_X, ite_eq_left rfl, map_one, norm_one] at h1
     have h2 : ‖x i‖ = 1 := le_antisymm (hx i) h1
     show ‖x i‖₊ = 1
     exact NNReal.eq (by simpa using h2)

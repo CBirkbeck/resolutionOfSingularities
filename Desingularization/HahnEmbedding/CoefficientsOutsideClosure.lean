@@ -30,7 +30,7 @@ theorem finite_algHom_values_of_isAlgebraic {k K F : Type*} [Field k] [Field K] 
     (Q : K →+* F).comp (algebraMap (Algebra.adjoin k s) K)
   have hq : p.map (ψ P) ≠ 0 := (Polynomial.map_ne_zero_iff
     (fun _ _ h => Subtype.ext ((P : K →+* F).injective h))).2 hp
-  refine (Polynomial.finite_setOf_isRoot hq).subset ?_
+  refine (Polynomial.finite_setOfPred_isRoot hq).subset ?_
   rintro _ ⟨Q, hQ, rfl⟩
   have e : ψ P = ψ Q := RingHom.ext fun x =>
     (Algebra.adjoin_le (S := AlgHom.equalizer Q P) (fun t ht => hQ t ht) x.2 : Q x = P x).symm

@@ -20,13 +20,13 @@ theorem coeff_single_one_subst {R : Type*} [CommRing R] {n n' : ℕ} (h : n = n'
 theorem coeff_single_one_algebraMap_add_mul {R : Type*} [CommRing R] {n : ℕ} (a b : R) (F : MvPowerSeries (Fin n) R) (l : Fin n) :
     coeff (Finsupp.single l 1) (algebraMap R _ a + algebraMap R _ b * F) = b * coeff (Finsupp.single l 1) F := by
   classical
-  rw [← c_eq_algebraMap, map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul]
+  rw [← c_eq_algebraMap, map_add, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_add, coeff_C_mul]
 
 theorem coeff_single_one_Phi {n : ℕ} (π₀ : O) (h : MvPowerSeries (Fin n) (WittVector p O)) (m : Fin n) :
     coeff (Finsupp.single m 1) (distinguishedPowerSeries π₀ h) = -(WittVector.teichmuller p π₀ * coeff (Finsupp.single m 1) h) := by
   classical
   unfold distinguishedPowerSeries
-  rw [← c_eq_algebraMap, map_sub, coeff_C, if_neg (Finsupp.single_ne_zero.2 one_ne_zero), zero_sub, coeff_C_mul]
+  rw [← c_eq_algebraMap, map_sub, coeff_C, ite_eq_right (Finsupp.single_ne_zero.2 one_ne_zero), zero_sub, coeff_C_mul]
 
 theorem untiltNorm_jacobianDet_eq_of_linear_congr {n n'' : ℕ} (h : n = n'') {ξ : WittVector p O} (hξ : IsDistinguished V ξ)
     (E E' : Fin n → MvPowerSeries (Fin n'') (WittVector p O)) (N N' k z H : Fin n → WittVector p O)

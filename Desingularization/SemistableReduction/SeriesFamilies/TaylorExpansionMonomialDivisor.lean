@@ -49,13 +49,13 @@ theorem exists_preservesCoeffs_isLogCoordSystem_of_taylor_monomialDivisor (hLogC
       field_simp
     rwa [hm0] at h1
   · rintro (i | i | i)
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inl, if_true]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inl, ite_true]
       obtain ⟨a, ha, b, hb', hab⟩ := exists_eq_sub_of_closure_eq_top hgen (Pi.single i 1)
       refine ⟨_, hMono a ha, _, hMono b hb', ?_⟩
       rw [← laurentMonomial_sub, ← hab, laurentMonomial_single]
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, if_false]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Sum.elim_inl, Bool.false_eq_true, ite_false]
       exact hPR _ (Algebra.subset_adjoin (Or.inl (Or.inr ⟨i, rfl⟩)))
-    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Bool.false_eq_true, if_false]
+    · simp only [logChartFlags, logChartCoords, Sum.elim_inr, Bool.false_eq_true, ite_false]
       exact hPR _ (Algebra.subset_adjoin (Or.inr ⟨i, rfl⟩))
 
 end Desingularization.SemistableReduction.BallFamilies.LogCoordinateSystems

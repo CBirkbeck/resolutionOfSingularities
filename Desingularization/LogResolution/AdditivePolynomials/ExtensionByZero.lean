@@ -36,11 +36,11 @@ lemma baseToAll_C (hj : j ≤ n) (c : P) : baseToAll hj (C c : Desingularization
   ext I
   rw [coeff_baseToAll, coeff_C]
   by_cases hI : IsSupportedBelow j I
-  · rw [if_pos hI, coeff_C]
+  · rw [ite_eq_left hI, coeff_C]
     by_cases h0 : I = 0
-    · subst h0; rw [if_pos rfl, if_pos]; ext m; simp [restrictBase_apply]
-    · rw [if_neg h0, if_neg]; intro h; apply h0; rw [← mapDomain_castLE_restrictBase hj hI, h, Finsupp.mapDomain_zero]
-  · rw [if_neg hI, coeff_C, if_neg]; rintro rfl; exact hI (fun m hm => by simp at hm)
+    · subst h0; rw [ite_eq_left rfl, ite_eq_left]; ext m; simp [restrictBase_apply]
+    · rw [ite_eq_right h0, ite_eq_right]; intro h; apply h0; rw [← mapDomain_castLE_restrictBase hj hI, h, Finsupp.mapDomain_zero]
+  · rw [ite_eq_right hI, coeff_C, ite_eq_right]; rintro rfl; exact hI (fun m hm => by simp at hm)
 
 lemma monomialSubst_single {k : ℕ} (τ : Fin k → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries k P) (s : Fin k) (e : ℕ) :
     Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst τ (Finsupp.single s e) = τ s ^ e := by
@@ -75,13 +75,13 @@ lemma compose_baseToAll (hj : j ≤ n) {A : Fin n → Desingularization.Nonarchi
   · simp only [coeff_mapDomain_castLE_baseToAll, monomialSubst_mapDomain_castLE hj A B hA]
     split_ifs with hJ
     · rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.coeff_comp]
-      congr 1; funext d; rw [coeff_baseToAll, if_pos hJ]
+      congr 1; funext d; rw [coeff_baseToAll, ite_eq_left hJ]
     · simp [coeff_baseToAll, hJ]
   · intro I hI
     rw [Function.mem_support] at hI
     by_cases h : IsSupportedBelow j I
     · exact ⟨restrictBase hj I, mapDomain_castLE_restrictBase hj h⟩
-    · exact absurd (by rw [coeff_baseToAll, if_neg h, zero_mul]) hI
+    · exact absurd (by rw [coeff_baseToAll, ite_eq_right h, zero_mul]) hI
 
 lemma compose_C_add_X {ρ : ℝ} {τ : Fin n → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hτ : Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.IsAdmissibleSubst ρ τ) (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
     (c : P) (m : Fin n) : Desingularization.NonarchimedeanAnalysis.Polydisc.comp τ (C c + X m) = C c + τ m := by
@@ -132,7 +132,7 @@ lemma evalTsum_baseToAll_extendByZero (hj : j ≤ n) (c : Fin j → P) (f : Desi
     rw [Function.mem_support] at hI
     by_cases h : IsSupportedBelow j I
     · exact ⟨restrictBase hj I, mapDomain_castLE_restrictBase hj h⟩
-    · exact absurd (by rw [coeff_baseToAll, if_neg h, zero_mul]) hI
+    · exact absurd (by rw [coeff_baseToAll, ite_eq_right h, zero_mul]) hI
 
 end
 

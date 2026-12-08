@@ -115,7 +115,7 @@ theorem exists_act_eq_mul_isPresentedFunctionWithResidue_one (p e' : ℕ) [hp : 
         (le_of_eq (by simp))
     have d2 : coeffBound (gaussBound v e) (α ⊕ ρ) (v μ) (∑ i, Zp i ^ (M' + 1) * X (.inr (⟨c, hc⟩, i))) :=
       B2.sum _ _ fun i _ => B2.mono (B2.mul (B2.pow (bZp i) _) (coeffBound_X B1 _)) (by simpa using hM1)
-    simp only [cst, dif_pos hc]
+    simp only [cst, dite_eq_left hc]
     refine ⟨B2.add d1.1 (B2.mono d2 hm1.le), d1.2.1, ?_⟩
     rw [add_sub_right_comm]; exact B2.add d1.2.2 (by simpa using d2)
   have dQ : ∀ G' : MvPolynomial (Fin M) κ, G'.coeffs ⊆ Cs → G'.totalDegree ≤ nn →
@@ -167,7 +167,7 @@ theorem exists_act_eq_mul_isPresentedFunctionWithResidue_one (p e' : ℕ) [hp : 
     have h2 := tsum_eq_sum_box_add_tailSeries θ.2 (by exact_mod_cast hθlt) (fun d => P (algebraMap κ K (t₀.T c d))) (fun d => hPκ P s g _) _
       (hZ P s g) M'
     refine Eq.trans ?_ (h1.trans h2).symm
-    simp only [cst, dif_pos hc, map_add, map_sum, map_mul, map_prod, map_pow, eZ, eC, eval₂_C]
+    simp only [cst, dite_eq_left hc, map_add, map_sum, map_mul, map_prod, map_pow, eZ, eC, eval₂_C]
     congr 1
     refine Finset.sum_congr rfl fun i _ => ?_
     congr 1

@@ -82,7 +82,7 @@ theorem mem_exhaustion_of_residueRingMap_reduction_eq [Infinite (Desingularizati
       Polynomial.coeff_zero] at this
     rw [Finset.sum_eq_single a] at this
     · simpa using this
-    · intro b _ hb; rw [if_neg]; exact fun h => hb (Fin.ext h.symm)
+    · intro b _ hb; rw [ite_eq_right]; exact fun h => hb (Fin.ext h.symm)
     · simp
   have hρ : reducedFrameMatrix U A θ = reducedFrameMatrix U A ε₀ := by
     apply eq_of_evalReducedFrame_linearSubst_X_eq U

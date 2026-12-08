@@ -44,16 +44,16 @@ lemma norm_eval₂_eq_of_distinct_norm_terms {K : Type*} [CommRing K] (φ : K �
     ‖p.eval₂ φ b‖ = ‖p.eval₂ ψ y‖ := by
   have e : ∀ i, ‖φ (p.coeff i) * b ^ i‖₊ = ‖ψ (p.coeff i) * y ^ i‖₊ := fun i => by
     rw [← NNReal.coe_inj]; simp [h, hby]
-  rw [eval₂_eq_sum, eval₂_eq_sum, Polynomial.sum_def, Polynomial.sum_def, ← coe_nnnorm,
-    ← coe_nnnorm, IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne,
-    IsUltrametricDist.nnnorm_sum_eq_sup_of_pairwise_ne]
+  rw [eval₂_eq_sum, eval₂_eq_sum, Polynomial.sum_def, Polynomial.sum_def, ← coe_nnNorm,
+    ← coe_nnNorm, IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne,
+    IsUltrametricDist.nnNorm_sum_eq_sup_of_pairwise_ne]
   · simp only [e]
   · intro i hi j hj hij
     rw [← e, ← e]
     intro hh
-    exact hd i hi j hj hij (by rw [← coe_nnnorm, hh, coe_nnnorm])
+    exact hd i hi j hj hij (by rw [← coe_nnNorm, hh, coe_nnNorm])
   · intro i hi j hj hij hh
-    exact hd i hi j hj hij (by rw [← coe_nnnorm, hh, coe_nnnorm])
+    exact hd i hi j hj hij (by rw [← coe_nnNorm, hh, coe_nnNorm])
 
 lemma exists_pow_norm_eq_norm_fstHom_of_maximal {A : Subfield E₁} {G : Subring (E₁ × E₂)} (hG : Maximal (IsIsometricGraph A) G) (b : E₁)
     (hbA : b ∈ A) (hb : b ≠ 0) (y : E₂) (hy : ‖y‖ = ‖b‖) :

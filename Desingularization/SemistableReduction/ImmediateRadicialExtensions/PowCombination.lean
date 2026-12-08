@@ -117,7 +117,7 @@ lemma coeff_eq_zero_of_sum_mul_pow_eq_zero {E : Subfield L} {g : L} (hg : g ∉ 
     simp only [Q, map_sum, map_mul, Polynomial.aeval_C, map_pow, Polynomial.aeval_X]
     exact h0
   have hirr : Irreducible (Polynomial.X ^ p - Polynomial.C (⟨g ^ p, hgp⟩ : E)) := by
-    refine X_pow_sub_C_irreducible_of_prime hp.out fun e he => hg ?_
+    refine irreducible_X_pow_sub_C_of_prime hp.out fun e he => hg ?_
     have h1 : ((e : L) - g) ^ p = 0 := by
       rw [sub_pow_char, sub_eq_zero]
       exact congrArg Subtype.val he
@@ -138,9 +138,9 @@ lemma coeff_eq_zero_of_sum_mul_pow_eq_zero {E : Subfield L} {g : L} (hg : g ∉ 
   intro j
   have := congrArg (fun q : Polynomial E => q.coeff j) hQ0
   simp only [Q, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_zero] at this
-  rw [Finset.sum_eq_single j (fun j' _ hj' => if_neg (fun h => hj' (Fin.ext h).symm))
+  rw [Finset.sum_eq_single j (fun j' _ hj' => ite_eq_right (fun h => hj' (Fin.ext h).symm))
     (by simp)] at this
-  simp only [if_true] at this
+  simp only [ite_true] at this
   exact congrArg Subtype.val this
 
 lemma isOrthogonal_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] {w : Valuation L ℝ≥0} {S : Subfield L}

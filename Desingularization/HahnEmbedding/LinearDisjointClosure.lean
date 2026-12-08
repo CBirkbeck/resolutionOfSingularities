@@ -19,7 +19,7 @@ theorem injective_of_indep_image (ψ : P →ₐ[K] κ) {z : Set P} (hz : ∀ x, 
   rw [injective_iff_map_eq_zero]
   intro t ht
   by_contra h0
-  have := Ideal.comap_ne_bot_of_algebraic_mem (I := RingHom.ker ψ.toRingHom) h0 ht
+  have := Ideal.under_ne_bot_of_algebraic_mem (I := RingHom.ker ψ.toRingHom) h0 ht
     (mem_closure_iff_isAlgebraic_adjoin.mp (hz t))
   obtain ⟨⟨d, hd⟩, hd1, hd2⟩ := Submodule.exists_mem_ne_zero_of_ne_bot this
   have hd' : d ∈ adjoin K (range ((↑) : z → P)) := by rwa [Subtype.range_coe]

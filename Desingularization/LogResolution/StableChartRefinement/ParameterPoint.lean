@@ -63,7 +63,7 @@ theorem norm_constantsAtRatio_le_one (hB : IsLargeHahnField k Ω) (Z : GaussExte
   have hb : ‖Z.b j‖₊ = Z.r j := Z.gauss.1 j
   have hu : ‖Y.u‖ = Y.ru := norm_gaussVariable Y
   have hr : (0 : ℝ) < Y.ru := by exact_mod_cast Y.ru_pos
-  rw [norm_div, hu, ← coe_nnnorm, hb, hj, div_self hr.ne']
+  rw [norm_div, hu, ← coe_nnNorm, hb, hj, div_self hr.ne']
 
 theorem apply_ofBaseField_eq_fourthPointMap (hB : IsLargeHahnField k Ω) (hc : CompleteSpace Ω) (hΩ : IsAlgClosed Ω) (hk : Desingularization.LogResolution.IsPerfectPrimeField k)
     {Z : GaussExtension Y} {j : Fin Z.m} (hj : Z.r j = Y.ru) {c : Fin X.e → Polynomial k}

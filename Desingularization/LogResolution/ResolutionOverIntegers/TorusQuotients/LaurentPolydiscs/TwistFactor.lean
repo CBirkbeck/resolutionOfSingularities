@@ -149,8 +149,8 @@ theorem apply_eq_mul_twistFactor_of_mem_piece (A : Subalgebra k K) (πB : A) {l 
     have h0 := LaurentSubalgebraEvaluation.evalToField_injective_of_algebraicIndependent A hv (hoff.trans (map_zero _).symm)
     have := congrArg (MvPolynomial.coeff d) h0
     rw [MvPolynomial.coeff_sum, MvPolynomial.coeff_zero_apply] at this
-    rw [Finset.sum_eq_single d (fun b _ hb => by rw [MvPolynomial.coeff_monomial, if_neg hb])
-      (fun h => absurd (Finset.mem_filter.2 ⟨hd, hne⟩) h), MvPolynomial.coeff_monomial, if_pos rfl] at this
+    rw [Finset.sum_eq_single d (fun b _ hb => by rw [MvPolynomial.coeff_monomial, ite_eq_right hb])
+      (fun h => absurd (Finset.mem_filter.2 ⟨hd, hne⟩) h), MvPolynomial.coeff_monomial, ite_eq_left rfl] at this
     exact this
   have hF' : e' (ι F) = e (ι F) * twistFactor t m' := by
     conv_lhs => rw [F.as_sum]

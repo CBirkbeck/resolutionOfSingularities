@@ -66,7 +66,7 @@ theorem coeff_liftCoeffs (F : MvPowerSeries σ K) (d : σ →₀ ℕ) (h : coeff
   classical
   show (liftCoeffs z F) d = _
   unfold liftCoeffs
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 theorem coe_coeff_eq_coeff_map (P : MvPowerSeries σ z) (d : σ →₀ ℕ) :
     ((coeff d P : z) : K) = coeff d (map z.val.toRingHom P) := by

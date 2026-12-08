@@ -38,10 +38,10 @@ theorem existsTiltPointOverBoundaryTube (p : ℕ) [Fact p.Prime] (Λ kb : Type u
   refine ⟨⟨w.R, toFractionRingHom Vp (TiltLocalSeminorm.toLocalSeminorm w) b τ hτ hrep hb, toFractionRingHom_eq_zero_iff Vp (TiltLocalSeminorm.toLocalSeminorm w) b τ hτ hrep hb⟩, rfl, fun f => ?_⟩
   by_cases h : f ∈ w.R
   · simp only [TiltPoint.seminorm]
-    rw [dif_pos h]
+    rw [dite_eq_left h]
     exact (fractionNorm_toFractionRingHom Vp (TiltLocalSeminorm.toLocalSeminorm w) b τ hτ hrep hb ⟨f, h⟩).symm
   · simp only [TiltPoint.seminorm]
-    rw [dif_neg h]
+    rw [dite_eq_right h]
     exact w.junk f h
 
 end TiltIdealCorrespondence

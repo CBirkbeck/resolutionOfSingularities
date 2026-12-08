@@ -30,9 +30,9 @@ theorem const_baseChangeChartRing (a : k) : const k Q' (baseChangeChartRing T hQ
 
 def colonIdeal {R : Type u} [CommRing R] (I : Ideal R) (y : R) : Ideal R where
   carrier := {a | a * y ∈ I}
-  add_mem' {a b} ha hb := by simp only [Set.mem_setOf_eq] at *; rw [add_mul]; exact I.add_mem ha hb
+  add_mem' {a b} ha hb := by simp only [Set.mem_ofPred_eq] at *; rw [add_mul]; exact I.add_mem ha hb
   zero_mem' := by simp
-  smul_mem' c a ha := by simp only [Set.mem_setOf_eq, smul_eq_mul] at *; rw [mul_assoc]; exact I.mul_mem_left c ha
+  smul_mem' c a ha := by simp only [Set.mem_ofPred_eq, smul_eq_mul] at *; rw [mul_assoc]; exact I.mul_mem_left c ha
 
 end
 end Desingularization.LogResolution.ExistenceOfResolution.ToricExtension.ToricChart.LaurentLocalization

@@ -93,7 +93,7 @@ theorem termsTendstoZero_algebraMap (c : k) : TermsTendstoZero A P x (algebraMap
   refine ⟨?_, ?_⟩
   · unfold TermsTendstoZero; rw [e1]
     refine tendsto_atTop_of_eventually_const (i₀ := 1) fun e he => ?_
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
   · unfold series; rw [e1, tsum_ite_eq]
 
 end SpecializationExtension

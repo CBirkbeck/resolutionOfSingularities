@@ -24,7 +24,7 @@ theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [
   classical
   let lam' : Fin r → D.R := fun i => if hi : i ∈ I then ⟨lam i, hZD (hlam i hi).1⟩ else 1
   have hlam' : ∀ i (hi : i ∈ I), ((lam' i : D.R) : Kh) = lam i := by
-    intro i hi; simp only [lam', dif_pos hi]
+    intro i hi; simp only [lam', dite_eq_left hi]
   let phi' : Fin e → D.R := fun k => ⟨phi k, hZD (hphi k).1⟩
   have hind' : (Sum.elim (fun i : {i // i ∈ I} => ((lam' i.1 : D.R) : Kh))
       (Sum.elim (fun i : {i // i ∉ I} => X i.1) (fun k => ((phi' k : D.R) : Kh)))) =
@@ -50,7 +50,7 @@ theorem productDoubleChartOfProductZariskiChart (Λ κ : Type u) [CommRing Λ] [
   · intro i hi
     obtain ⟨hA, h0, hiA, heq, l, hl1, hl2⟩ := hlam i hi
     refine ⟨?_, ?_, l, hl1, ?_⟩
-    · simp only [lam', dif_pos hi]; exact isUnit_mk_of_inv_mem _ (hZD hiA) h0
+    · simp only [lam', dite_eq_left hi]; exact isUnit_mk_of_inv_mem _ (hZD hiA) h0
     · rw [hlam' i hi]; exact heq
     · rw [hlam' i hi]; exact hl2
   · intro i hi

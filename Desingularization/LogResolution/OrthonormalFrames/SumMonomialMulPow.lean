@@ -30,7 +30,7 @@ theorem elim (R : Subring Q) {κ : Type} [Fintype κ] : ∀ (d : ℕ) (A : Fin d
       · subst h; simp [R.one_mem]
       · simp [h, R.zero_mem]) 0
     simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ,
-      if_true] at hK0
+      ite_true] at hK0
     set α := A 0 K0 with hα
     have hα1 : ‖α‖ = 1 := le_antisymm (h1 0 K0) (by simpa using hK0)
     let A' : Fin d → κ → Q := fun i K => α * A i.succ K - A i.succ K0 * A 0 K
@@ -112,7 +112,7 @@ lemma coeff_pow_char_pow_eq_zero_of_forall_ne (e : ℕ) (g : Desingularization.N
     · obtain ⟨L', rfl⟩ := h
       rw [Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.coeff_pow_smul, ih L' (fun L hL => hK L (by rw [hL, pow_succ', mul_smul])),
         zero_pow (Fact.out : p.Prime).ne_zero]
-    · push_neg at h
+    · push Not at h
       exact Desingularization.NonarchimedeanAnalysis.BoundedSeriesField.coeff_pow_of_not_dvd _ _ h
 
 noncomputable def exponentOfFin {q : ℕ} (I : Fin n → Fin q) : Fin n →₀ ℕ :=
@@ -129,7 +129,7 @@ lemma monomialOfFin_eq_monomial {q : ℕ} (I : Fin n → Fin q) : (monomialOfFin
   have : (∑ i, Finsupp.single i (I i : ℕ)) = exponentOfFin I := by
     ext m
     rw [Finsupp.finsetSum_apply, Finset.sum_eq_single m (fun b _ hb => by
-      rw [Finsupp.single_apply, if_neg hb]) (by simp), Finsupp.single_eq_same, exponentOfFin_apply]
+      rw [Finsupp.single_apply, ite_eq_right hb]) (by simp), Finsupp.single_eq_same, exponentOfFin_apply]
   rw [this]
 
 noncomputable def sumMonomialMulPow (q : ℕ) (h : (Fin n → Fin q) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P := ∑ I, monomialOfFin I * h I ^ q
@@ -153,7 +153,7 @@ lemma exponentOfFin_add_smul_sub_ne_smul_of_ne {q : ℕ} {I J : Fin n → Fin q}
 lemma coeff_sumMonomialMulPow_exponentOfFin_add (e : ℕ) (h : (Fin n → Fin (p ^ e)) → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P) (J : Fin n → Fin (p ^ e))
     (L : Fin n →₀ ℕ) : coeff (exponentOfFin J + p ^ e • L) (sumMonomialMulPow (p ^ e) h) = coeff L (h J) ^ p ^ e := by
   rw [sumMonomialMulPow, map_sum, Finset.sum_eq_single J]
-  · rw [monomialOfFin_eq_monomial, coeff_monomial_mul, if_pos le_self_add, one_mul, add_tsub_cancel_left,
+  · rw [monomialOfFin_eq_monomial, coeff_monomial_mul, ite_eq_left le_self_add, one_mul, add_tsub_cancel_left,
       coeff_nsmul_pow_char_pow]
   · intro I _ hNe
     rw [monomialOfFin_eq_monomial, coeff_monomial_mul]
@@ -183,7 +183,7 @@ theorem supNorm_pow_le_supNorm_sumMonomialMulPow (e : ℕ) {h : (Fin n → Fin (
   · obtain ⟨L, rfl⟩ := hK
     rw [coeff_nsmul_pow_char_pow, ← coeff_sumMonomialMulPow_exponentOfFin_add e h J L]
     exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.norm_coeff_le_supNorm (hasBoundedCoeffs_sumMonomialMulPow hh) _
-  · push_neg at hK
+  · push Not at hK
     rw [coeff_pow_char_pow_eq_zero_of_forall_ne _ _ _ hK, norm_zero]; exact Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_nonneg _
 
 theorem exists_eq_sumMonomialMulPow [IsAlgClosed P] (e : ℕ) {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries n P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) :
@@ -194,7 +194,7 @@ theorem exists_eq_sumMonomialMulPow [IsAlgClosed P] (e : ℕ) {f : Desingulariza
   have hbd : ∀ I, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (h I) := fun I => ⟨max 1 (Desingularization.NonarchimedeanAnalysis.supNorm f), fun L => by
     show ‖rt _‖ ≤ _
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h1 : 1 < ‖rt (coeff (exponentOfFin I + p ^ e • L) f)‖ := (le_max_left _ _).trans_lt hlt
     have h2 : ‖rt (coeff (exponentOfFin I + p ^ e • L) f)‖ ≤ ‖rt (coeff (exponentOfFin I + p ^ e • L) f)‖ ^ p ^ e :=
       le_self_pow₀ h1.le hq.ne'

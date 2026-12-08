@@ -74,7 +74,7 @@ theorem exists_isometry_comp_translateSubst_eq_map [CharP Q p] [IsAlgClosed Q] (
       · have hd : 1 - J.degree = 0 := by
           have : J.degree ≠ 0 := fun h => hJ ((Finsupp.degree_eq_zero_iff J).1 h)
           omega
-        rw [hd, pow_zero, mul_one, map_sub, coeff_map, coeff_C, if_neg hJ, sub_zero, hi]
+        rw [hd, pow_zero, mul_one, map_sub, coeff_map, coeff_C, ite_eq_right hJ, sub_zero, hi]
         exact hle x J
     refine (norm_evalTsum_le_of_isCoeffBoundedPow h0 h1.le hra (norm_nonneg _) hF).trans_lt ?_
     rw [pow_one]

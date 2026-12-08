@@ -17,7 +17,7 @@ theorem eq_of_le_of_eq_on_isIntegral {A D : Type*} [CommRing A] [CommRing D] [Is
     rwa [map_zero] at this
   letI := f.toAlgebra
   have hint : IsIntegral A h := hf h
-  have hne := Ideal.comap_ne_bot_of_integral_mem (I := Ideal.span {h}) h0
+  have hne := Ideal.under_ne_bot_of_integral_mem (I := Ideal.span {h}) h0
     (Ideal.subset_span rfl) hint
   obtain ⟨a, ha, ha0⟩ := (Submodule.ne_bot_iff _).1 hne
   rw [Ideal.mem_comap, Ideal.mem_span_singleton'] at ha

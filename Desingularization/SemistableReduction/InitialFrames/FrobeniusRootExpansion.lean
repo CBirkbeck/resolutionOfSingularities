@@ -60,7 +60,7 @@ noncomputable def frobeniusRootExpansion [CharP K p] {m : ℕ} (A : ℕ) (hA : �
   toRingHom := (map ((iterateFrobeniusEquiv Q p A).symm : Q →+* Q)).comp (Ψ.toRingHom.comp (iterateFrobeniusInto A hA))
   commutes' c := by
     simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-      MonoidHom.coe_coe, RingHom.coe_comp, Function.comp_apply]
+      MonoidHom.coe_ofClass, RingHom.coe_comp, Function.comp_apply]
     have e : iterateFrobeniusInto (M := M) A hA (algebraMap k K c) = algebraMap k M (c ^ p ^ A) :=
       Subtype.ext (by show (algebraMap k K c) ^ p ^ A = _; rw [map_pow]; rfl)
     rw [e, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Ψ.commutes, MvPowerSeries.algebraMap_apply,
@@ -96,7 +96,7 @@ lemma evalAt_map_iterateFrobeniusEquiv_symm [CompleteSpace Q] {m : ℕ} (A : ℕ
     rw [coeff_map]
     by_cases h1 : ‖φ (coeff I F)‖ ≤ 1
     · exact h1.trans (le_max_left _ _)
-    · push_neg at h1
+    · push Not at h1
       have hq : 1 ≤ p ^ A := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
       calc ‖φ (coeff I F)‖ ≤ ‖φ (coeff I F)‖ ^ p ^ A := le_self_pow₀ h1.le (by omega)
         _ = ‖coeff I F‖ := norm_iterateFrobeniusEquiv_symm_pow A _
@@ -110,7 +110,7 @@ lemma evalAt_map_iterateFrobeniusEquiv_symm [CompleteSpace Q] {m : ℕ} (A : ℕ
   have e : ((iterateFrobenius Q p A).toAddMonoidHom ∘ fun I => coeff I (map (φ : Q →+* Q) F) *
       Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval (fun l => φ (z l)) I) = fun I => coeff I F * Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialEval z I := by
     funext I
-    simp only [Function.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_coe, map_mul,
+    simp only [Function.comp_apply, RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass, map_mul,
       coeff_map]
     have h3 : ∀ y : Q, iterateFrobenius Q p A (φ y) = y := fun y => iterateFrobenius_iterateFrobeniusEquiv_symm A y
     show iterateFrobenius Q p A (φ (coeff I F)) * _ = _

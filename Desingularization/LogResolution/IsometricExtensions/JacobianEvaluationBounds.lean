@@ -33,7 +33,7 @@ lemma formalPartialDeriv_C_add {σ : Type} (b : σ) (c : P) (f : MvPowerSeries �
   classical
   ext I
   rw [coeff_formalPartialDeriv, coeff_formalPartialDeriv, map_add, coeff_C]
-  rw [if_neg (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
+  rw [ite_eq_right (by intro h; have := congrArg (fun J => J b) h; simp at this), zero_add]
 
 lemma jacobian_C_add {j : ℕ} (a : Fin j → P) (τ : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) :
     Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian (fun l => C (a l) + τ l) = Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian τ := by

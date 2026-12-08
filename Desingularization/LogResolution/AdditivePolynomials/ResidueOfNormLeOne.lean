@@ -31,7 +31,7 @@ private lemma nlo_pow {x : F} (hx : ‖x‖ ≤ 1) (n : ℕ) : ‖x ^ n‖ ≤ 1
 
 lemma mem_valuationSubring_iff_norm_le_one {x : F} : x ∈ (NormedField.valuation (K := F)).valuationSubring ↔ ‖x‖ ≤ 1 := by
   rw [Valuation.mem_valuationSubring_iff, NormedField.valuation_apply, ← NNReal.coe_le_coe,
-    coe_nnnorm, NNReal.coe_one]
+    coe_nnNorm, NNReal.coe_one]
 
 lemma isUnit_iff_norm_eq_one (a : (NormedField.valuation (K := F)).valuationSubring) :
     IsUnit a ↔ ‖(a : F)‖ = 1 := by
@@ -68,7 +68,7 @@ noncomputable def residueOfNormLeOne (x : F) : Desingularization.NonarchimedeanA
   if h : ‖x‖ ≤ 1 then IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ else 0
 
 lemma residueOfNormLeOne_eq_residue {x : F} (h : ‖x‖ ≤ 1) : residueOfNormLeOne x = IsLocalRing.residue _ ⟨x, mem_valuationSubring_iff_norm_le_one.2 h⟩ := by
-  rw [residueOfNormLeOne, dif_pos h]
+  rw [residueOfNormLeOne, dite_eq_left h]
 
 lemma residueOfNormLeOne_coe (a : (NormedField.valuation (K := F)).valuationSubring) :
     residueOfNormLeOne (a : F) = IsLocalRing.residue _ a := by

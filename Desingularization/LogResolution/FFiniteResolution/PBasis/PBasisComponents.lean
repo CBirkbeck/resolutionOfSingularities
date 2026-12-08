@@ -43,7 +43,7 @@ theorem hasPBasisComponentsIn_prod_pow (ht : ∀ i, t i ∈ B) (e : ι → ℕ) 
   let c : F := ∏ i, t i ^ (e i / p)
   have hc : c ∈ B := Subalgebra.prod_mem _ fun i _ => B.pow_mem (ht i) _
   refine ⟨fun I => if I = r then c else 0, fun I => by dsimp only; split_ifs <;> simp [hc], ?_⟩
-  simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [ite_pow, zero_pow hp.out.ne_zero, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   unfold pMonomial
   rw [← Finset.prod_pow, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun i _ => ?_

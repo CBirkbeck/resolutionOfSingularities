@@ -24,10 +24,10 @@ theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.CoeffFi
   set ρ : Fin d → S.CoeffFieldCombination := fun i => CoeffFieldCombination.linearCombination (Pi.single i 1) (single_mem_baseField hA i) z
   have hy : ∀ i, (ρ i).value = (z i).value := fun i => by
     simp only [ρ, CoeffFieldCombination.linearCombination_value, Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   have he : ∀ i, (ρ i).expansion = (z i).expansion := fun i => by
     simp only [ρ, CoeffFieldCombination.linearCombination_expansion, Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq',
-      Finset.mem_univ, if_true]
+      Finset.mem_univ, ite_true]
   set hh := (CoeffFieldCombination.linearCombination (fun _ => (0 : P)) (fun _ => S.K'.zero_mem) z).h
   have key : ∀ (q : Fin d → P) i, ‖q i‖ ≤ Desingularization.NonarchimedeanAnalysis.supNorm (∑ i, q i • (z i).expansion) := by
     intro q i

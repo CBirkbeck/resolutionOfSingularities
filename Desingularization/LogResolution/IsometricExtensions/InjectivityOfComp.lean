@@ -21,9 +21,9 @@ lemma coeff_comp_sub_coeff_comp_of_degree_eq_succ (h0 : ∀ m, constantCoeff (ε
     by_cases h1 : I.degree = 1
     · obtain ⟨b0, rfl⟩ := exists_eq_single_of_degree_eq_one h1
       rw [Finset.sum_eq_single b0]
-      · rw [if_pos rfl, monomialSubst_single, monomialSubst_single, pow_one, pow_one, map_sub, mul_sub]
+      · rw [ite_eq_left rfl, monomialSubst_single, monomialSubst_single, pow_one, pow_one, map_sub, mul_sub]
       · intro b _ hb
-        rw [if_neg]
+        rw [ite_eq_right]
         intro he
         exact hb (Finsupp.single_left_injective one_ne_zero he)
       · intro h; exact absurd (Finset.mem_univ b0) h
@@ -34,13 +34,13 @@ lemma coeff_comp_sub_coeff_comp_of_degree_eq_succ (h0 : ∀ m, constantCoeff (ε
           rw [h2, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.monomialSubst_zero, sub_self, map_zero, mul_zero]
         · rw [(hasOrderAtLeast_monomialSubst_sub h0 h0' hd I).2.2 J (by omega), mul_zero]
       · intro b _
-        rw [if_neg]
+        rw [ite_eq_right]
         rintro rfl
         exact h1 (Finsupp.degree_single b 1)
   rw [Finset.sum_congr rfl hterm, Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.sum_ite_eq, if_pos]
-  rw [Set.Finite.mem_toFinset, Set.mem_setOf_eq, Finsupp.degree_single, hJ]
+  rw [Finset.sum_ite_eq, ite_eq_left]
+  rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq, Finsupp.degree_single, hJ]
   omega
 
 lemma eq_of_forall_hasOrderAtLeast_sub (h0 : ∀ m, constantCoeff (ε m) = 0) (h0' : ∀ m, constantCoeff (ε' m) = 0)

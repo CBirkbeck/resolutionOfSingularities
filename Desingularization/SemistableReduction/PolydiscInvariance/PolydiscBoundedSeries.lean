@@ -159,7 +159,7 @@ theorem toFun_component_le_toFun_sum {k : Type u} [Field k] (hWeightedBoundPrope
     rw [Finset.sum_eq_single l0]
     · simp
     · intro l hl hne
-      rw [if_neg]
+      rw [ite_eq_right]
       intro hE
       apply hne
       funext x

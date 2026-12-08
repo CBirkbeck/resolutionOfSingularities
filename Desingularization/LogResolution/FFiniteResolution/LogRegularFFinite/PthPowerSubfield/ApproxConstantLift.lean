@@ -53,7 +53,7 @@ theorem taylorKillW_residueFieldPBasisLift (j : Fin Q.L.d) : Q.taylorKillW (Q.L.
 
 theorem coeff_zero_taylorKillW (f : K) : coeff 0 (Q.taylorKillW f) = f := by
   have h : ∀ i, Q.isWVar i = true → (0 : Q.TaylorVar →₀ ℕ) i = 0 := fun _ _ => rfl
-  rw [coeff_taylorKillW, if_pos h, coeff_zero_eq_constantCoeff_apply, Q.h0]
+  rw [coeff_taylorKillW, ite_eq_left h, coeff_zero_eq_constantCoeff_apply, Q.h0]
 
 def IsApproxConstant (p s : ℕ) (l : K) : Prop := HasOrderAtLeast (p ^ s) (Q.taylorKillW l - C l)
 
@@ -117,7 +117,7 @@ theorem residueFieldPBasisLift_mem (j : Fin Q.L.d) : Q.L.W j ∈ Q.R := Q.L.res.
 variable [IsLocalRing Q.R]
 
 theorem mem_maximalIdeal_iff (x : Q.R) : x ∈ maximalIdeal Q.R ↔ (x : K) ∈ Desingularization.LogRegularModels.nonUnits Q.R := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, Desingularization.LogRegularModels.nonUnits, Set.mem_setOf_eq, Q.isU_iff]
+  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, Desingularization.LogRegularModels.nonUnits, Set.mem_ofPred_eq, Q.isU_iff]
   exact ⟨fun h => ⟨x.2, h⟩, fun h => h.2⟩
 
 theorem exists_isApproxConstant_lift (p : ℕ) [Fact p.Prime] [CharP K p] (hp : ringExpChar K = p) :

@@ -141,13 +141,13 @@ theorem coeff_flowMap_coeff_flowMap_eq_choose_mul (T : E →+* MvPowerSeries (Fi
     have hCC : C κ⁻¹ * C κ = (1 : MvPowerSeries (Unit ⊕ Unit) E) := by
       rw [← map_mul, inv_mul_cancel₀ hκ, map_one]
     by_cases hk : k = i₀
-    · rw [if_pos hk] at hψb
-      rw [hψb, axisLine, if_pos hk, taylorShift_C_mul_X]
+    · rw [ite_eq_left hk] at hψb
+      rw [hψb, axisLine, ite_eq_left hk, taylorShift_C_mul_X]
       simp only [map_add, map_mul, PowerSeries.map_C, PowerSeries.map_X, hψb, hψl, curry_symm_C_C, curry_symm_C_X, curry_symm_X]
       rw [← hκc, map_mul]
       linear_combination (C c * (X (Sum.inl ()) + X (Sum.inr ())) : MvPowerSeries (Unit ⊕ Unit) E) * hCC
-    · rw [if_neg hk, add_zero] at hψb
-      rw [hψb, axisLine, if_neg hk, PowerSeries.map_C, hψb, curry_symm_C_C, sub_self, mul_zero, map_zero]
+    · rw [ite_eq_right hk, add_zero] at hψb
+      rw [hψb, axisLine, ite_eq_right hk, PowerSeries.map_C, hψb, curry_symm_C_C, sub_self, mul_zero, map_zero]
   have hH : H1 = H2 := by
     ext y : 1
     rw [hB, hA, RingHom.comp_apply]

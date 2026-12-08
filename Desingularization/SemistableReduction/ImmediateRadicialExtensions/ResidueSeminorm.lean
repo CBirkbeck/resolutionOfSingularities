@@ -40,7 +40,7 @@ theorem residueSeminorm_neg (a : K) : residueSeminorm v θ ρ A W (-a) = residue
 
 theorem familyCoeff_algebraMap_of_pos (c : k) {m : ℕ} (hm : 0 < m) : familyCoeff θ m (algebraMap k K c) = 0 := by
   rw [Algebra.algebraMap_eq_smul_one, familyCoeff, map_smul, map_one, PowerSeries.coeff_smul,
-    PowerSeries.coeff_one, if_neg hm.ne', smul_zero]
+    PowerSeries.coeff_one, ite_eq_right hm.ne', smul_zero]
 
 theorem isIndexZero_algebraMap {c : k} (hc : v (algebraMap k K c) = 1) : IsIndexZero v θ ρ (algebraMap k K c) := by
   refine ⟨fun h0 => by rw [h0, map_zero] at hc; exact zero_ne_one hc, fun m hm => ?_⟩

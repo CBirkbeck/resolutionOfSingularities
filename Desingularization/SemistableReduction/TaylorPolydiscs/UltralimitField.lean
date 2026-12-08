@@ -70,7 +70,7 @@ lemma norm_sub_finset_sum_le_of_hasSum {κ : Type*} {E : Type u} [NormedField E]
   have h1 : HasSum (fun i => if i ∈ n then t i else 0) (∑ i ∈ n, t i) := by
     have : HasSum (fun i => if i ∈ n then t i else 0) (∑ i ∈ n, if i ∈ n then t i else 0) :=
       hasSum_sum_of_ne_finset_zero (fun i hi => by simp [hi])
-    rwa [Finset.sum_congr rfl (fun i hi => if_pos hi)] at this
+    rwa [Finset.sum_congr rfl (fun i hi => ite_eq_left hi)] at this
   refine norm_le_of_hasSum hC (hs.sub h1) fun i => ?_
   by_cases hi : i ∈ n
   · simp [hi, hC]

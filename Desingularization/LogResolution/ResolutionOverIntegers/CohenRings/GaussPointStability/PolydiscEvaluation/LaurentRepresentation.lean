@@ -16,7 +16,7 @@ theorem existsLaurentRepresentation {k : Type u} [CommRing k] [IsLocalRing k] (h
   classical
   refine ⟨fun a => if ha : a ∈ S.chartRing then G a ha else 0, ?_⟩
   intro a ha hL q hq ξ hξ hΦ e he
-  simp only [dif_pos ha]
+  simp only [dite_eq_left ha]
   exact hG a ha hL q hq ξ hξ hΦ e he
 
 end Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.TorusQuotientLogRegularity.PolydiscEvaluation
