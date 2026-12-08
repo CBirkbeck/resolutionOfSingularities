@@ -44,7 +44,7 @@ theorem apply_coeffFieldToClosure_eq_taylorSubstHom [Fact p.Prime] [CharP Z.E.Q 
         simp only [coeffFieldToSubring, RingHom.codRestrict_apply, htl, coeffEmbedding_lastInitialCoord]
         simp
       simp only [RingHom.comp_apply]
-      rw [hA, hN, map_sub, map_mul, map_sub, map_mul, apply_slope_eq_C hT hψ0 hτ, taylorSubstHom_slope hT hψ0 hτ, hrep,
+      rw [hA, hN, map_sub, map_mul, map_sub, map_mul, apply_slope_eq_C hT hψ0, taylorSubstHom_slope hT hψ0 hτ, hrep,
         taylorSubstHom_apply, subst_sumArc_taylor_eta hT hψ0 hτ, taylorSubstHom_apply, subst_sumArc_taylor_variableValue hT hψ0 hτ]
     · have hmj : (m : ℕ) < j := lt_of_le_of_ne (Nat.lt_succ_iff.1 m.2) (fun h => hm (Fin.ext h))
       have hmem : t (Fin.castLE hj m) ∈ adjoinInitial k t j :=

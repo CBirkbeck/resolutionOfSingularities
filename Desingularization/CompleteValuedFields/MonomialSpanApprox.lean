@@ -78,6 +78,7 @@ lemma coeff_sum_smul_X_of_ne_single (x : Fin n → P) (J : Fin n →₀ ℕ) (hJ
     coeff J (∑ l, x l • X l : MvPowerSeries (Fin n) P) = 0 := by
   rw [coeff_sum_smul_X]; exact Finset.sum_eq_zero fun l _ => ite_eq_right (hJ l)
 
+omit [IsUltrametricDist P] in
 lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx : linearPartSeminorm v Θ p x ≤ 1) :
     ∃ g : MvPowerSeries (Fin n) P, constantCoeff g = 0 ∧ (∀ l, coeff (Finsupp.single l 1) g = x l) ∧
       (∀ J, ¬ IsInBox p 1 J → coeff J g = 0) ∧ truncTensorSeminorm v Θ p 1 g ≤ 1 := by
@@ -122,6 +123,7 @@ lemma exists_lift_level_one_of_linearPartSeminorm_le_one (x : Fin n → P) (hx :
       _ = truncTensorSeminorm v Θ p 1 f := by rw [sub_sub_cancel]; exact truncTensorSeminorm_congr (coeffEqOnBox_truncBox p 1 f)
       _ ≤ c := truncTensorSeminorm_le hc0 hf
 
+omit [IsUltrametricDist P] in
 lemma exists_succ_level_extension_of_truncTensorSeminorm_le (N : ℕ) (g : MvPowerSeries (Fin n) P) (hsupp : ∀ J, ¬ IsInBox p N J → coeff J g = 0)
     (hnu : truncTensorSeminorm v Θ p N g ≤ 1) :
     ∃ g' : MvPowerSeries (Fin n) P, CoeffEqOnBox p N g' g ∧ (∀ J, ¬ IsInBox p (N + 1) J → coeff J g' = 0) ∧

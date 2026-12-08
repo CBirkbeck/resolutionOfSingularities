@@ -35,7 +35,7 @@ theorem coe_contractionBounded (ω : SeriesAlgHom k K σ) (hfix : IsInvariantUnd
 omit [Finite σ] in
 theorem gaussNorm_apply_of_isDeformation (ω : SeriesAlgHom k K σ) (hω : IsDeformation ω) (hfix : IsInvariantUnderUnitPolydisc η ω) (f : K) : Desingularization.SemistableReduction.BallPresentations.gaussNorm η (ω f) = η.v f := by
   apply le_antisymm
-  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (hfix f (by simp [hR]))
+  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η (hfix f (by simp [hR]))
   · have := le_gaussNorm hWeightedBoundProperties η hR (⟨_, hfix f (by simp [hR])⟩ : ω f ∈ boundedSeries hWeightedBoundProperties η hR σ) 0
     rwa [coeff_zero_eq_constantCoeff_apply, hω f] at this
 

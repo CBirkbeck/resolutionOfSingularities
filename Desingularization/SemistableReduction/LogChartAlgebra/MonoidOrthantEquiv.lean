@@ -17,6 +17,7 @@ theorem eq_of_isUnit_div_laurentMonomial (D : Desingularization.LogRegularModels
 
 include hMonomialDivisorUnit hMonoidMonomialsAreMonomial hT
 
+omit hMonomialUnitExponentZero in
 theorem exists_isUnit_div_laurentMonomial (C C' : Desingularization.LogRegularModels.LogCoordinates R T) (c : Fin C.r → ℤ) : ∃ b, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial C.e c / laurentMonomial C'.e b) := by
   have hc : c ∈ AddSubgroup.closure (C.Q : Set (Fin C.r → ℤ)) := C.gen ▸ AddSubgroup.mem_top c
   induction hc using AddSubgroup.closure_induction with
@@ -35,7 +36,7 @@ theorem exists_isUnit_div_laurentMonomial (C C' : Desingularization.LogRegularMo
 
 theorem exists_addMonoidHom_isUnit_div_laurentMonomial (C C' : Desingularization.LogRegularModels.LogCoordinates R T) :
     ∃ g : (Fin C.r → ℤ) →+ (Fin C'.r → ℤ), ∀ c, Desingularization.LogRegularModels.IsUnitIn R (laurentMonomial C.e c / laurentMonomial C'.e (g c)) := by
-  choose g hg using exists_isUnit_div_laurentMonomial hMonomialDivisorUnit hMonoidMonomialsAreMonomial hMonomialUnitExponentZero hR hT C C'
+  choose g hg using exists_isUnit_div_laurentMonomial hMonomialDivisorUnit hMonoidMonomialsAreMonomial hR hT C C'
   refine ⟨AddMonoidHom.mk' g fun c1 c2 => ?_, fun c => hg c⟩
   apply eq_of_isUnit_div_laurentMonomial hMonomialUnitExponentZero hR C'
   have h1 := isUnit_div_swap (hg (c1 + c2))

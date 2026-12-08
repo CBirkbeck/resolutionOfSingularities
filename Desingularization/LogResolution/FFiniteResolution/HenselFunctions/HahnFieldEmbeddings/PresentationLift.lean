@@ -127,6 +127,7 @@ theorem isAdmissible_evalPointInvDenominator : IsAdmissible (Desingularization.L
     rw [smul_eq_mul, map_mul, norm_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_left (norm_nonneg _) (norm_evalPointInvDenominator_le_one hQ hc hu a)) hx
 
+omit [IsUltrametricDist F] hc in
 theorem mem_residueIdealAway_of_norm_lt_one (hG : ∀ (Q : MvPolynomial (Fin N) v'.integer) d, ‖Q₀ (Q.coeff d)‖ ≤ ‖eval₂ Q₀ c Q‖)
     (p : MvPolynomial (Option (Fin N)) v'.integer) (hp : ‖evalPointInvDenominator v' Q₀ c U p‖ < 1) : p ∈ Desingularization.LogResolution.AdditiveWords.residueIdealAway v' U := by
   have hu0 : eval₂ Q₀ c U ≠ 0 := fun h => by rw [h, norm_zero] at hu; exact zero_ne_one hu

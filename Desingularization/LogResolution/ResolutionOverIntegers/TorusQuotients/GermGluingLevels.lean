@@ -69,8 +69,8 @@ theorem sectionCondition_glue {s : StableModel F} {α β : IdealSheaf Λ K} {w :
 include hP hM in
 theorem idealNorm_level {A : IdealSheaf Λ K} (hA : F.IsAdmissibleIdeal F.X A) (n m : ℕ) (w : NormSphere F) :
     idealNorm F.X (levelIdeal F A n m) w.1 = idealNorm F.X A w.1 ^ n * Real.exp (-1) ^ m := by
-  rw [levelIdeal, idealNorm_idealMul hP ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hM hA,
-    idealNorm_idealPow hP hM (isAdmissibleIdeal_boundaryIdeal hM), w.2.2]
+  rw [levelIdeal, idealNorm_idealMul hP ((isAdmissibleIdeal_mul_add_pow hM hA hA).2.2 n) ((isAdmissibleIdeal_mul_add_pow hM (isAdmissibleIdeal_boundaryIdeal hM) (isAdmissibleIdeal_boundaryIdeal hM)).2.2 m), idealNorm_idealPow hP hA,
+    idealNorm_idealPow hP (isAdmissibleIdeal_boundaryIdeal hM), w.2.2]
 
 include hM in
 theorem idealNorm_eq_exp_mul (a : RationalIdeal F) (w : NormSphere F) : idealNorm F.X a.J w.1 = Real.exp (a.D * logNorm a w) := by

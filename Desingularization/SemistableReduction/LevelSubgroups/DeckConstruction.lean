@@ -31,6 +31,7 @@ lemma evalAt_deck {a₀ : Fin j → P} (ha : Desingularization.NonarchimedeanAna
     Desingularization.NonarchimedeanAnalysis.evalTsum a₀ (deck hj ι T a'H m) = a₀ m + Desingularization.NonarchimedeanAnalysis.evalTsum (extendBasePoint hj a₀) (map ι (T (a'H m))) := by
   rw [deck, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_add ha (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_X m) (hasBoundedCoeffs_fiberCoeff_zero_map_taylor hj ι hι T hle (a'H m)), Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_X, evalAt_extendBasePoint]
 
+omit hι hle in
 include hc in
 omit [IsUltrametricDist P] [CompleteSpace P] [IsUltrametricDist H] [CompleteSpace H] in
 lemma constantCoeff_deck (m : Fin j) : constantCoeff (deck hj ι T a'H m) = ι (a'H m) := by
@@ -57,7 +58,7 @@ lemma isAut_deck (ha : ∀ m, ‖a'H m‖ < 1) : Desingularization.Nonarchimedea
   · rw [deck, map_add]
     refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ((hco m I).trans (ha m).le))
     rw [coeff_X]; split_ifs <;> simp
-  · rw [constantCoeff_deck hj ι hι T hle hc, hι]; exact ha m
+  · rw [constantCoeff_deck hj ι T hc, hι]; exact ha m
   · unfold Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian
     rw [RingHom.map_det]
     have e : (constantCoeff : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P →+* P).mapMatrix (Matrix.of fun a b => Desingularization.NonarchimedeanAnalysis.formalPartialDeriv b (deck hj ι T a'H a)) =

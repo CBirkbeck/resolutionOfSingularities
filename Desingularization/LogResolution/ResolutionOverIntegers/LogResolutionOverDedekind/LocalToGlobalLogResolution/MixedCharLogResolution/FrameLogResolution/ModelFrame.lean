@@ -83,6 +83,7 @@ theorem modelFrame_normSphere (hP : ValuativePointProperties k) : (modelFrame hI
       rw [← hn]
       exact hP.norm_pull F.var (hM.var hW).1 (hM.var hW).2.2.1.1 F.idl ⟨R, hR, hc⟩
 
+omit hI in
 theorem exists_isCentredAt_of_mem_normSphere {w : LocalSeminorm k K} (hw : w ∈ F.normSphere) : ∃ R ∈ W, w.IsCentredAt R := by
   obtain ⟨R, ⟨hR, hc⟩, -⟩ := hM.centre hW hw.1
   exact ⟨R, hR, hc⟩

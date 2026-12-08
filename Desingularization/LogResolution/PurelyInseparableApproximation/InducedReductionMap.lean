@@ -179,7 +179,7 @@ lemma evalTsum_sum_smul {z : Fin m → Q} (hz : ∀ l, ‖z l‖ ≤ 1) {r : ℕ
     | insert a T ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha,
         Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add hz (isRestricted_smul _ (hr _)) (isRestricted_sum _ _ fun s _ => isRestricted_smul _ (hr _)),
-        evalTsum_smul hz, ih]
+        evalTsum_smul, ih]
   exact this Finset.univ
 
 include hr in

@@ -59,6 +59,7 @@ instance instIsPrimeNormLtOneIdeal : (normLtOneIdeal hCy hd R e0).IsPrime where
 
 variable [IsDomain (UntiltRing V ξ)] (hΛ : ∀ a : Λ, e0 (algebraMap Λ R a) = algebraMap Λ (UntiltRing V ξ) a)
 
+omit hCy in
 theorem untiltPointOfRingHom_support : (untiltPointOfRingHom R e0 hd hΛ).R = localizationAt R (untiltKernel R e0) := rfl
 
 end

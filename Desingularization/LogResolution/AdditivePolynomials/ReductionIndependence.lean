@@ -52,7 +52,7 @@ theorem linearIndependent_reduction_expansion {d : ℕ} (z : Fin d → S.BaseCom
     rw [← hg]
     exact Finset.sum_congr rfl fun j _ => by
       rw [reduction_smul (hq1 j) (z j).isRestricted_expansion ((z j).hasIntegralCoeffs_expansion hA (hz1 j)), hq, MvPolynomial.C_mul']
-  have hlt := supNorm_lt_one hA hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
+  have hlt := supNorm_lt_one hfr ((reduction_eq_zero_iff hfr hfi).1 hred)
   have hqi : ‖q i‖ = 1 := (residue_ne_zero_iff (hq1 i)).1 (by rw [hq]; exact hgi)
   have := key q i
   rw [hqi] at this

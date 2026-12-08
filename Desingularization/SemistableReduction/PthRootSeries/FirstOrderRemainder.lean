@@ -80,7 +80,7 @@ omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma linearTerm_one (hX : ConstantCoeffsZero X) : linearTerm X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [linearTerm, partialDeriv_one, subst_zero_of_constantCoeffsZero hX]
 
-omit [IsUltrametricDist P] in
+omit [IsUltrametricDist P] [DecidableEq σ] in
 lemma firstOrderRemainder_one (hX : ConstantCoeffsZero X) (hY : ConstantCoeffsZero Y) : firstOrderRemainder X Y (1 : MvPowerSeries σ P) = 0 := by
   simp [firstOrderRemainder, linearTerm_one hX, subst_one_of_constantCoeffsZero hX, subst_one_of_constantCoeffsZero (hX.add hY)]
 

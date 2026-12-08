@@ -325,6 +325,7 @@ variable (hV : VarietyProperties k) (i : K →ₐ[k] L) {XB : BirationalSpace k 
   (hxd : Dominates (R.comap i) x)
 include hV hXB hXC hOv hRF hR hxX hxd
 
+omit hXC hOv hRF in
 theorem eq_of_dominates_map {R'' : Subalgebra k L} (hR'' : Dominates R R'') {y : Subalgebra k K} (hy : y ∈ XB)
     (hdy : Dominates R'' (y.map i)) : y = x :=
   hV.dom_eq hXB hy hxX (isLocalSubalgebra_comap i hR) (dominates_comap_of_dominates_map i (dominates_trans hdy hR'')) hxd
@@ -335,13 +336,13 @@ theorem pullback_pullbackIdeal_eq_spanIn_image (I : IdealSheaf k K) : pullback X
     rintro g ⟨R'', hR''C, hdom, hg⟩
     refine spanIn_subset_of_le hdom.1 ?_ hg
     rintro _ ⟨y, hy, hdy, h, hh, rfl⟩
-    have := eq_of_dominates_map hV i hXB hXC hOv hRF hR hxX hxd hdom hy hdy
+    have := eq_of_dominates_map hV i hXB hR hxX hxd hdom hy hdy
     subst this
     exact Submodule.subset_span ⟨h, hh, rfl⟩
   · intro g hg
     obtain ⟨R'', hR''C, hdom⟩ := hOv R hRF
     obtain ⟨y, hy, hdy⟩ := hXC R'' hR''C
-    have := eq_of_dominates_map hV i hXB hXC hOv hRF hR hxX hxd hdom hy hdy
+    have := eq_of_dominates_map hV i hXB hR hxX hxd hdom hy hdy
     subst this
     refine spanIn_subset_of_le le_rfl ?_ hg
     rintro _ ⟨h, hh, rfl⟩

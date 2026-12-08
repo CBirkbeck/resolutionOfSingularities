@@ -52,6 +52,7 @@ lemma restriction_eval₂Hom (w : Fin m → T.KK) (q : MvPolynomial (Fin m) T.K'
     rw [restrictionHom_apply, restriction_eq_C_of_mem_coeffField hR r.2]; rfl
   · simp [restrictionHom_apply]
 
+omit hR in
 lemma coe_eval₂Hom_inclusion (w : Fin m → T.KK) (q : MvPolynomial (Fin m) T.K') :
     ((MvPolynomial.eval₂Hom ((Subring.inclusion (show T.K'.toSubring ≤ T.KK.toSubring from T.le₂))) w q :
       T.KK) : P) = MvPolynomial.eval (fun l => (w l : P)) (MvPolynomial.map T.K'.subtype q) := by
@@ -97,7 +98,7 @@ lemma restriction_evalAt_eq_subst [CompleteSpace P] (w : Fin m → T.KK) (hw : �
   have hRq : Desingularization.NonarchimedeanAnalysis.IsRestricted (D - (q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) := isRestricted_sub hD (isRestricted_coe q)
   have hs : Desingularization.NonarchimedeanAnalysis.supNorm (D - (q : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P)) ≤ ε := Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.supNorm_le hε.le hsm
   set z : T.KK := MvPolynomial.eval₂Hom ((Subring.inclusion (show T.K'.toSubring ≤ T.KK.toSubring from T.le₂))) w qK
-  have hz : (z : P) = MvPolynomial.eval (fun l => (w l : P)) q := coe_eval₂Hom_inclusion hR w qK
+  have hz : (z : P) = MvPolynomial.eval (fun l => (w l : P)) q := coe_eval₂Hom_inclusion w qK
   set y : T.KK := ⟨_, hy⟩
   have hsplit : (y : P) = z + Desingularization.NonarchimedeanAnalysis.evalTsum (fun l => (w l : P)) (D - q) := by
     rw [hz, ← evalAt_coe, ← evalAt_add hw' (isRestricted_coe q) hRq]; simp [y]

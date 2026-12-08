@@ -126,7 +126,7 @@ theorem isBoundedOnPolydisc_taylorShiftRingHom (F : boundedSeries hWeightedBound
     IsBoundedOnPolydisc A.w (fun _ => 1) (taylorShiftRingHom hWeightedBoundProperties η hR A F) (Desingularization.SemistableReduction.BallPresentations.gaussNorm η (F : MvPowerSeries σ K)) := by
   refine (isBoundedOnPolydisc_iff_of_ring_eq_top A.w A.top).2 fun m => ?_
   rw [radiusPow_one, mul_one, coeff_taylorShiftRingHom, valuation_boundedToExtension]
-  exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (isBoundedOnPolydisc_coeffInSecondBlock hWeightedBoundProperties η hR (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR F.2) m)
+  exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η (isBoundedOnPolydisc_coeffInSecondBlock hWeightedBoundProperties η hR (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR F.2) m)
 
 end
 end Desingularization.SemistableReduction.CubeTranslations.SmallFiberBallsInvariant

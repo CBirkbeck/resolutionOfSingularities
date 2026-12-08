@@ -18,6 +18,7 @@ open Desingularization.LogResolution.ExistenceOfResolution.CohenRingPBasis.Chart
 variable (V : PerfectCompleteValuation p O) (hN : UntiltNormIsValuation V)
 include hN
 
+omit hN in
 theorem v_eq_one_of_isUnit {u : O} (hu : IsUnit u) : V.v u = 1 := by
   obtain ⟨u', hu'⟩ := hu.exists_right_inv
   apply le_antisymm (V.le_one u)
@@ -70,7 +71,7 @@ theorem sameLeadingTerm_of_untiltNorm_sub_lt {ξ ξ' : WittVector p O} (hξ : Is
     SameLeadingTerm V ξ ξ' (WittVector.teichmuller p τ * w) x' := by
   have hτv : 0 < V.v τ := pos_iff_ne_zero.2 (fun h0 => hτ (V.eq_zero _ h0))
   have hw0 : V.v (w.coeff 0) = 1 :=
-    v_eq_one_of_isUnit V hN (by rw [← WittVector.constantCoeff_apply]; exact hw.map _)
+    v_eq_one_of_isUnit V (by rw [← WittVector.constantCoeff_apply]; exact hw.map _)
   have hvb : V.v (τ * w.coeff 0) = V.v τ := by rw [map_mul, hw0, mul_one]
   have hd : WittVector.teichmuller p τ * w - WittVector.teichmuller p (τ * w.coeff 0) =
       WittVector.teichmuller p τ * (w - WittVector.teichmuller p (w.coeff 0)) := by

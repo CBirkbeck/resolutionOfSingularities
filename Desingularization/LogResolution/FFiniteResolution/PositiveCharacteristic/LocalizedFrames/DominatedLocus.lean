@@ -45,7 +45,7 @@ section
 variable (L : CommutativeAlgebraHypotheses k) (C : OrderCalculus k)
 include L C
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] C in
 theorem logNorm_nonpos (J : StableRationalIdeal A) (w : NormalizedTube A) : logNorm J w ≤ 0 :=
   div_nonpos_iff.2 (Or.inr ⟨Real.log_nonpos (idealNorm_pos L (isAdmissibleIdeal_stableRationalIdeal J) w.2.1).le (idealNorm_le_one L (isAdmissibleIdeal_stableRationalIdeal J).1 w.2.1),
     Nat.cast_nonneg _⟩)
@@ -123,15 +123,15 @@ theorem dominatedLocus_subset_one (s : StableIdeal A) (J : StableRationalIdeal A
 omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem isLogRegularAtCenter_of_mem_dominatedLocus_one {s : StableIdeal A} {w : NormalizedTube A} (h : w ∈ dominatedLocus s (rationalIdealOne C)) : IsLogRegularAtCenter A.F s.1 w.1 := isLogRegularAtCenter_of_mem_dominatedLocus C h
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_one_subset_toRationalIdeal (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (toRationalIdeal s) := fun w h =>
   ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one C h)).1
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_one_subset_boundary (s : StableIdeal A) : dominatedLocus s (rationalIdealOne C) ⊆ dominatedLocus s (rationalIdealBoundary C) := fun w h =>
   ((C.see.ops A s.1 A.oneIdeal A.oneIdeal (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) (isAdmissibleIdeal_stableRationalIdeal (rationalIdealOne C)) w.1 w.2.1).2.2.2.2.2 (isLogRegularAtCenter_of_mem_dominatedLocus_one C h)).2
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] L in
 theorem dominatedLocus_trans (t s : StableIdeal A) (J : StableRationalIdeal A) : dominatedLocus t (toRationalIdeal s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 

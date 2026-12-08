@@ -173,6 +173,7 @@ theorem toGroupAlgebraQuotient_eq_coactionQuotient (M : ℕ) (r : R) (s : S) (hs
     rw [RingEquiv.symm_apply_eq]; rfl
   rw [this, Ideal.Quotient.lift_mk]
 
+omit hp in
 theorem toGroupAlgebraQuotient_of_homogeneous (M : ℕ) {l : G} {a : R} (ha : a ∈ 𝒜 l) {s : S} (hs : Ideal.Quotient.mk _ s = E.ι a) :
     toGroupAlgebraQuotient E G 𝒜 hπ M s = Ideal.Quotient.mk (definingIdealGroupAlgebra C G M) (single l (Ideal.Quotient.mk _ s)) := by
   rw [toGroupAlgebraQuotient_eq_coactionQuotient E G 𝒜 hπ M a s (by simp only [toQuotientMonomialPow, RingHom.comp_apply, hs])]

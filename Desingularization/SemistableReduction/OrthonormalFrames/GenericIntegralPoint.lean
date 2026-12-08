@@ -134,7 +134,7 @@ theorem norm_evalAt_eq_supNorm_of_isGenericIntegralPoint {f : MvPowerSeries (Fin
   have h2 : Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f') = i c⁻¹ * Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f) := by
     have : map i f' = i c⁻¹ • map i f := by
       ext I; simp [f', coeff_map]
-    rw [this, evalAt_smul_eq_mul hz.1]
+    rw [this, evalAt_smul_eq_mul]
   rw [h2, norm_mul, hi, norm_inv] at h1
   rw [hsup]
   have hc : 0 < ‖c‖ := norm_pos_iff.2 hI₀

@@ -96,7 +96,7 @@ theorem pow_degree_mul_norm_pow_le_norm_sum (hr0 : 0 < r) (hr1 : r ≤ 1) (hO : 
       = r ^ (Desingularization.PowerSeriesHomomorphisms.WeightedSupNorm.reducedExponent K).degree * (‖ψ D‖ ^ p * ‖b K‖ ^ p) := by ring
     _ ≤ _ := h1
 
-omit [IsUltrametricDist H] [CharP H p] in
+omit [IsUltrametricDist H] [CharP H p] [IsUltrametricDist Ω] in
 theorem exists_eq_sum_prod_X_pow_mul_pow (hO : ∀ f, f ∈ O ↔ Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (rt : Ω → Ω) (hrt : ∀ c, rt c ^ p = c)
     (hfrac : ∀ x : H, ∃ f d : O, ψ d ≠ 0 ∧ x = ψ f / ψ d) (x : H) :
     ∃ c : (Fin n → Fin p) → H, x = ∑ J, (∏ s, ψ ⟨X s, X_mem hO s⟩ ^ (J s : ℕ)) * c J ^ p := by

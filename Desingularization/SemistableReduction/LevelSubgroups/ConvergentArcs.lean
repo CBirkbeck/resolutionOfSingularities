@@ -37,7 +37,7 @@ lemma norm_coeff_lift_embedding_lt (g : K) (hg : g ≠ 0) (m : ℕ) (hm : 0 < m)
     ‖PowerSeries.coeff m (φ₀ (codRestrictEmbedding S g))‖ < ‖S.η g‖ := by
   obtain ⟨u, hu⟩ := exists_isGaussPointOver_universalField S
   obtain ⟨e, c, hc, h⟩ := S.const g hg
-  exact norm_coeff_lt_of_norm_pow_sub_lt hφ S.le₂ (constantField_le_coordRing S) hu (y := codRestrictEmbedding S g) (embedding_ne_zero g hg) e c hc h m hm
+  exact norm_coeff_lt_of_norm_pow_sub_lt hφ (constantField_le_coordRing S) hu (y := codRestrictEmbedding S g) (embedding_ne_zero g hg) e c hc h m hm
 
 lemma norm_pointOfLift_codRestrictEmbedding {t : S.P} (ht : ‖t‖ ≤ 1) (g : K) : ‖pointOfLift hφ t ht (codRestrictEmbedding S g)‖ = ‖S.η g‖ := by
   by_cases hg : g = 0

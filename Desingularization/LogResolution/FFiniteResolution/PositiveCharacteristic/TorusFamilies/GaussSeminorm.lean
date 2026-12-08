@@ -166,6 +166,7 @@ theorem gaussSeminorm_add_le_max {x y : L} (hx : MemLaurentRing i w v x) (hy : M
       · rw [mul_comm ((∏ a, r a) ^ M)]
         field_simp
 
+omit hv in
 theorem gaussSeminorm_nonneg (x : L) : 0 ≤ gaussSeminorm i w v r x := by
   have hρ : 0 < ∏ a, r a := Finset.prod_pos fun a _ => hr a
   unfold gaussSeminorm

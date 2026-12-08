@@ -134,7 +134,7 @@ theorem norm_evalTsum_map_eq_supNorm {f : MvPowerSeries (Fin m) E} (hf : Desingu
   have h2 : Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f') = i c⁻¹ * Desingularization.NonarchimedeanAnalysis.evalTsum z (map i f) := by
     have : map i f' = i c⁻¹ • map i f := by
       ext I; simp [f', coeff_map]
-    rw [this, evalTsum_smul hz.1]
+    rw [this, evalTsum_smul]
   rw [h2, norm_mul, hi, norm_inv] at h1
   rw [hsup]
   have hc : 0 < ‖c‖ := norm_pos_iff.2 hI₀

@@ -34,7 +34,7 @@ variable {j : ℕ} {F F' : Type u} [NormedField F] [IsUltrametricDist F] [Comple
   [NormedField F'] [IsUltrametricDist F'] [CompleteSpace F'] (i : F →+* F') (hi : ∀ x, ‖i x‖ = ‖x‖)
 include hi
 
-omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] in
+omit [IsUltrametricDist F] [CompleteSpace F] [IsUltrametricDist F'] [CompleteSpace F'] hi in
 lemma map_translateSubst (c : Fin j → F) (m : Fin j) : map i (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst c m) = Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst (fun l => i (c l)) m := by
   simp [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.translateSubst]
 
@@ -46,7 +46,7 @@ omit [CompleteSpace F'] in
 lemma map_recenterSubConstantCoeff {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) {c : Fin j → F} (hc : Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc c) (m : Fin j) :
     map i (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff β c m) = Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff (fun l => map i (β l)) (fun l => i (c l)) m := by
   rw [Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.recenterSubConstantCoeff, map_sub, Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.map_comp i hi (Desingularization.NonarchimedeanAnalysis.PolydiscRecentering.isIntegralConstantCoeffLtOne_translateSubst hc) (hβ m), map_C, constantCoeff_map]
-  congr 2; funext l; exact map_translateSubst i hi c l
+  congr 2; funext l; exact map_translateSubst i c l
 
 theorem exists_map_eq_of_comp_map_eq_self (hN : Desingularization.LogResolution.FiberSystems.UltrametricInverseFunction.{u}) (hon : ∀ r : ℝ, 0 ≤ r → ∃ a : F, ‖a‖ = r)
     {β : Fin j → Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j F} (hβ : ∀ m, Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs (β m)) (hJ : Desingularization.NonarchimedeanAnalysis.Polydisc.HasConstantNorm (Desingularization.NonarchimedeanAnalysis.Polydisc.jacobian β))

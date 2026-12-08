@@ -32,7 +32,7 @@ lemma exists_norm_substPowerSeriesCoeff_le_mul_of_evalAt_eq_zero (hD : IsLiftOfG
     calc s⁻¹ * ‖coeff I H‖ ≤ s⁻¹ * s := mul_le_mul_of_nonneg_left (hHs I) (inv_nonneg.2 hs)
       _ = 1 := inv_mul_cancel₀ hspos.ne'
   have h0' : (((0 : C)) : P) = Desingularization.NonarchimedeanAnalysis.evalTsum (fun ν => (aC ν : P)) H' := by
-    rw [evalAt_smul_eq_mul ha, h0]; simp
+    rw [evalAt_smul_eq_mul, h0]; simp
   have hlt : ∀ m, ‖substPowerSeriesCoeff q H' m‖ < 1 := fun m => by
     have h1 := norm_substPowerSeriesCoeff_sub_lt_one hD hKC hq hH' hH'K 0 h0' m
     have h2 := (hD.le m 0 (by simp)).2 (by simp)

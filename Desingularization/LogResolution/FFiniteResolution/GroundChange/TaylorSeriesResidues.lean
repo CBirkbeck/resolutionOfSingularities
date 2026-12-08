@@ -776,7 +776,7 @@ lemma taylorEval_movingBasis (b : Fin D.e'') : taylorEval D (D.ss b) = D.emb (D.
   have hX : Desingularization.NonarchimedeanAnalysis.IsRestricted (D.emb D.π' • (X b : MvPowerSeries (Fin D.e'') D.KbP)) :=
     isRestricted_of_finite_support {Finsupp.single b 1} fun I hI => by simp at hI; simp [coeff_X, hI]
   rw [taylorEval_eq_evalTsum, hT, Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_add (norm_gaussVar_le_one D) (hC _) hX, Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.evalTsum_C,
-    Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul (norm_gaussVar_le_one D), evalTsum_X, gaussVar, mul_div_cancel₀ _ (emb_pseudoUniformizer_ne_zero D)]
+    Desingularization.LogResolution.AnalyticFrames.CoefficientLiftOfAction.evalTsum_smul, evalTsum_X, gaussVar, mul_div_cancel₀ _ (emb_pseudoUniformizer_ne_zero D)]
 
 lemma norm_taylorEval_sub_anchor_le (c : D.kst) : ‖taylorEval D c - D.emb (D.al c)‖ ≤ D.ρ' := by
   classical

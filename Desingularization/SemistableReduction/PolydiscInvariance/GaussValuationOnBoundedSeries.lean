@@ -48,6 +48,7 @@ theorem le_gaussNorm {F : MvPowerSeries σ K} (hF : F ∈ boundedSeries hWeighte
 theorem isBoundedOnPolydisc_gaussNorm {F : MvPowerSeries σ K} (hF : F ∈ boundedSeries hWeightedBoundProperties η hR σ) : IsBoundedOnPolydisc η (fun _ => 1) F (Desingularization.SemistableReduction.BallPresentations.gaussNorm η F) :=
   (isBoundedOnPolydisc_one_iff η hR).2 (le_gaussNorm hWeightedBoundProperties η hR hF)
 
+omit hR in
 theorem gaussNorm_le_of_isBoundedOnPolydisc {F : MvPowerSeries σ K} {t : ℝ} (h : IsBoundedOnPolydisc η (fun _ => 1) F t) : Desingularization.SemistableReduction.BallPresentations.gaussNorm η F ≤ t :=
   (hWeightedBoundProperties.gauss_iff h).2 h
 
@@ -55,7 +56,7 @@ theorem gaussNorm_mul [Finite σ] {F G : MvPowerSeries σ K} (hF : F ∈ bounded
     Desingularization.SemistableReduction.BallPresentations.gaussNorm η (F * G) = Desingularization.SemistableReduction.BallPresentations.gaussNorm η F * Desingularization.SemistableReduction.BallPresentations.gaussNorm η G := by
   have hFG : F * G ∈ boundedSeries hWeightedBoundProperties η hR σ := (boundedSeries hWeightedBoundProperties η hR σ).mul_mem hF hG
   apply le_antisymm
-  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (hWeightedBoundProperties.mul (fun _ => zero_le_one) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hF) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hG))
+  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η (hWeightedBoundProperties.mul (fun _ => zero_le_one) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hF) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hG))
   · have hc := hWeightedBoundProperties.cancel (fun _ => zero_le_one) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hF) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hG) (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hFG)
     simp only [radiusPow_one, mul_one] at hc
     unfold Desingularization.SemistableReduction.BallPresentations.gaussNorm
@@ -66,13 +67,13 @@ theorem gaussNorm_mul [Finite σ] {F G : MvPowerSeries σ K} (hF : F ∈ bounded
 
 theorem gaussNorm_add_le_max {F G : MvPowerSeries σ K} (hF : F ∈ boundedSeries hWeightedBoundProperties η hR σ) (hG : G ∈ boundedSeries hWeightedBoundProperties η hR σ) :
     Desingularization.SemistableReduction.BallPresentations.gaussNorm η (F + G) ≤ max (Desingularization.SemistableReduction.BallPresentations.gaussNorm η F) (Desingularization.SemistableReduction.BallPresentations.gaussNorm η G) :=
-  gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR (hWeightedBoundProperties.add (fun _ => zero_le_one)
+  gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η (hWeightedBoundProperties.add (fun _ => zero_le_one)
     (hWeightedBoundProperties.mono (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hF) (fun _ => ⟨zero_le_one, le_rfl⟩) (le_max_left _ _))
     (hWeightedBoundProperties.mono (isBoundedOnPolydisc_gaussNorm hWeightedBoundProperties η hR hG) (fun _ => ⟨zero_le_one, le_rfl⟩) (le_max_right _ _))).1
 
 theorem gaussNorm_C (f : K) : Desingularization.SemistableReduction.BallPresentations.gaussNorm η (C f : MvPowerSeries σ K) = η.v f := by
   apply le_antisymm
-  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η hR ((hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).1 f (by simp [hR]))
+  · exact gaussNorm_le_of_isBoundedOnPolydisc hWeightedBoundProperties η ((hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).1 f (by simp [hR]))
   · have hb : (C f : MvPowerSeries σ K) ∈ boundedSeries hWeightedBoundProperties η hR σ :=
       ⟨_, (hWeightedBoundProperties.const (w := η) (ρ := fun _ : σ => (1 : ℝ)) (fun _ => zero_le_one)).1 f (by simp [hR])⟩
     simpa using le_gaussNorm hWeightedBoundProperties η hR hb 0

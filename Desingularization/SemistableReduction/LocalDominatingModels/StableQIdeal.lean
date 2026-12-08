@@ -44,7 +44,7 @@ section
 variable (L : LocalAlgebraInputs k) (C : NormCalculus k)
 include L C
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] C in
 theorem logNorm_nonpos (J : StableQIdeal A) (w : LocusPoint A) : logNorm J w ≤ 0 :=
   div_nonpos_iff.2 (Or.inr ⟨Real.log_nonpos (idealNorm_pos L (isAdmissibleIdeal_stableQIdeal J) w.2.1).le (idealNorm_le_one L (isAdmissibleIdeal_stableQIdeal J).1 w.2.1),
     Nat.cast_nonneg _⟩)
@@ -122,15 +122,15 @@ theorem dominatedLocus_subset_oneQIdeal (s : StableModel A) (J : StableQIdeal A)
 omit [Desingularization.PerfectBaseField k] L in
 theorem isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal {s : StableModel A} {w : LocusPoint A} (h : w ∈ dominatedLocus s (oneQIdeal C)) : IsLogRegularAtCenterOnBlowup A.F s.1 w.1 := isGoodAtCenter_of_mem_dominatedLocus C h
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] L in
 theorem dominatedLocus_oneQIdeal_subset_qIdealOfModel (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (qIdealOfModel s) := fun w h =>
   ((C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.2.2 (isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal C h)).1
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] L in
 theorem dominatedLocus_oneQIdeal_subset_uniformizerQIdeal (s : StableModel A) : dominatedLocus s (oneQIdeal C) ⊆ dominatedLocus s (uniformizerQIdeal C) := fun w h =>
   ((C.see.ops A s.1 A.unitIdeal A.unitIdeal (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) (isAdmissibleIdeal_stableQIdeal (oneQIdeal C)) w.1 w.2.1).2.2.2.2.2 (isGoodAtCenter_of_mem_dominatedLocus_oneQIdeal C h)).2
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] L in
 theorem dominatedLocus_trans (t s : StableModel A) (J : StableQIdeal A) : dominatedLocus t (qIdealOfModel s) ∩ dominatedLocus s J ⊆ dominatedLocus t J := fun w h =>
   C.see.trans A t.1 s.1 J.1.1 t.2 s.2 J.2.1 w.1 w.2.1 h.1 h.2
 

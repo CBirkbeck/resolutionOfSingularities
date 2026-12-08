@@ -248,7 +248,7 @@ theorem isMonomialInCompletion_zpow (R : Subring Ω) (hw : ∀ y : R, w (y : Ω)
 theorem isMonomialInCompletion_prod (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω)
     (hx0 : ∀ i, x i ≠ 0) {ι : Type*} (s : Finset ι) (g : ι → Ω) (h : ∀ i ∈ s, IsMonomialInCompletion w R x (g i)) :
     IsMonomialInCompletion w R x (∏ i ∈ s, g i) :=
-  Finset.prod_induction _ _ (fun _ _ => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_mul R hw x hx0) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_one R hw x) h
+  Finset.prod_induction _ _ (fun _ _ => Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_mul R hw x hx0) (Desingularization.LogResolution.FFiniteRings.ApproximatingSubalgebraRegularModel.MonomialFractions.isMonomialInCompletion_one R x) h
 
 theorem isMonomialInCompletion_coord (R : Subring Ω) (_ : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (k : Fin r) :
     IsMonomialInCompletion w R x (x k) := by

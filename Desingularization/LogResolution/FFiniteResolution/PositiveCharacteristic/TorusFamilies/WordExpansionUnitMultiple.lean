@@ -47,7 +47,7 @@ theorem inv_mul_coeff_wordExpansion_mem_nonUnitsIn (hb : BirationalSubalgebras.S
       rw [map_mul, map_mul, hWn, hCoverSubset, map_mul MvPowerSeries.C]; ring
     rw [e, coeff_C_mul, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hne, one_mul]
     have hc : coeff d₁ (Un * UT * W a) ∈ z :=
-      hasCoeffsIn_mul hb hzl (hasCoeffsIn_mul hb hzl hUn hUT) hWa d₁
+      hasCoeffsIn_mul (hasCoeffsIn_mul hUn hUT) hWa d₁
     rw [mul_comm]
     exact mul_mem_nonUnitsIn hb hzl hc ⟨hTz, hT⟩
   · have hpT : p.T = T := hp.1.choose_spec.2.1

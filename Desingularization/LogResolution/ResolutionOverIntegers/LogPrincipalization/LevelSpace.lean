@@ -45,7 +45,7 @@ theorem continuous_logIdealNorm : ∀ {i} (J : LevelIdeal F i), @Continuous _ _ 
   | _+1, _ => continuous_bot
 include hP hM in
 theorem logIdealNorm_nonpos : ∀ {i} (J : LevelIdeal F i) w, levelLogNorm J w ≤ 0
-  | 0, J, w => logNorm_nonpos hP hM J w
+  | 0, J, w => logNorm_nonpos hP J w
   | _+1, _, w => (w : PEmpty).elim
 def levelIdealOne : ∀ i, LevelIdeal F i
   | 0 => rationalIdealOne hM

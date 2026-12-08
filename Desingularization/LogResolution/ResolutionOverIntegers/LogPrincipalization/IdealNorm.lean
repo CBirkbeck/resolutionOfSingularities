@@ -99,6 +99,7 @@ theorem idealNorm_idealAdd {I J : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X
     idealNorm F.X (idealAdd I J) w.1 = max (idealNorm F.X I w.1) (idealNorm F.X J w.1) :=
   (hP.norm_ops F.var hI.1 hJ.1 (exists_isCentredAt w)).2.1
 
+omit hM in
 theorem idealNorm_idealPow {I : IdealSheaf Λ K} (hI : F.IsAdmissibleIdeal F.X I) (n : ℕ) (w : NormSphere F) :
     idealNorm F.X (idealPow I n) w.1 = idealNorm F.X I w.1 ^ n :=
   (hP.norm_ops F.var hI.1 hI.1 (exists_isCentredAt w)).2.2.1 n

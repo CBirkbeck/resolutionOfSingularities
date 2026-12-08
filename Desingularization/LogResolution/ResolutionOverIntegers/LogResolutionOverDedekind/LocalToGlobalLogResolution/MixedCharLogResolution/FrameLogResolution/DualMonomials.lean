@@ -39,17 +39,18 @@ variable (hI : IdealSheafProperties k) (hVr : VarietyProperties k) {V : PointSpa
   {R R' : Subalgebra k K} (hR : R ∈ V) (hR' : R' ∈ V) (hle : R ≤ R')
 include hI hVr hV hπ hR hR' hle
 
+omit hVr hR' in
 theorem mem_boundaryMonoid_of_mem_components {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') {m : K} (hm : m ∈ boundaryMonoid π R) : m ∈ boundaryMonoid π ξ :=
   mem_boundaryMonoid_of_le hI hV hπ hR hξ.1 (hle.trans hξ.2.1) hm
 
 theorem ord_mul_of_mem_boundaryMonoid {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') {a b : K} (ha : a ∈ boundaryMonoid π R) (hb : b ∈ boundaryMonoid π R) :
     ord π ξ (a * b) = ord π ξ a + ord π ξ b :=
-  ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 a (mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ ha) b
-    (mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ hb)).1
+  ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 a (mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ ha) b
+    (mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ hb)).1
 
 theorem ord_one_of_mem_components {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') : ord π ξ 1 = 0 := by
   have hπR : π R ⊆ R := (hI.at_pt (isOpenSubspace_self hVr hV) hπ hR).1
-  have h1 := mem_boundaryMonoid_of_mem_components hI hVr hV hπ hR hR' hle hξ (one_mem_boundaryMonoid hπR)
+  have h1 := mem_boundaryMonoid_of_mem_components hI hV hπ hR hle hξ (one_mem_boundaryMonoid hπR)
   exact ((ord_mul_div_on_boundaryMonoid K π ξ (isChartPoint_of_mem hVr hV hξ.1) hξ.2.2).1 1 h1 1 h1).2.2.2.2 (isUnitIn_one ξ)
 
 theorem exists_mem_boundaryMonoid_ord_eq_single (hδ : HasDualMonomialsAt π V R R') {ξ : Subalgebra k K} (hξ : ξ ∈ components V π R') (n : ℕ) :

@@ -98,7 +98,7 @@ theorem exists_deck_of_isometry_extending_taylor (hρ : ∀ a₀ : Fin j → P, 
       (∀ m, constantCoeff (δ m) = ι (a'H m) ∧ Desingularization.NonarchimedeanAnalysis.supNorm (δ m - X m) ≤ ‖fun m => ι (a'H m)‖) ∧
       (∀ m, Desingularization.NonarchimedeanAnalysis.Polydisc.comp δ (baseMap S hj m) = baseMap S hj m) ∧
       ∀ a, Desingularization.NonarchimedeanAnalysis.Polydisc.InOpenUnitPolydisc a → HasSameFiberSupNorms S hj a fun m => Desingularization.NonarchimedeanAnalysis.evalTsum a (δ m) := by
-  refine ⟨deck hj ι T a'H, isAut_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι hι T hle hc a'H m,
+  refine ⟨deck hj ι T a'H, isAut_deck hj ι hι T hle hc a'H ha, fun m => ⟨constantCoeff_deck hj ι T hc a'H m,
     ?_⟩, cmp_deck_baseMap S hj ι hι T hle hc hiter hΦ a'H ha hsb honto,
     fun a ha₀ => sameFiberNorm_evalTsum_deck S hj ι hι T hle hc hiter hΦ a'H ha hsb hρ ha₀⟩
   refine (supN_deck_sub_X_le hj ι hι T hle a'H m).trans ?_

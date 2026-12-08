@@ -227,6 +227,7 @@ section
 variable (R : Subring Ω) (hw : ∀ y : R, w (y : Ω) ≤ 1) {r : ℕ} (x : Fin r → Ω) (hx0 : ∀ i, x i ≠ 0)
 include hw
 
+omit hw in
 theorem isMonomialInCompletion_one : IsMonomialInCompletion w R x 1 :=
   ⟨1, mem_adicCompletion_of_mem w R R.one_mem, one_ne_zero, by rw [inv_one]; exact mem_adicCompletion_of_mem w R R.one_mem, 0, by simp⟩
 
@@ -249,8 +250,8 @@ variable (A : Subring Ω)
 
 def monomialFractions : Subring Ω where
   carrier := {f | ∃ a ∈ A, ∃ m ∈ A, IsMonomialInCompletion w R x m ∧ f = a / m}
-  zero_mem' := ⟨0, A.zero_mem, 1, A.one_mem, isMonomialInCompletion_one R hw x, by simp⟩
-  one_mem' := ⟨1, A.one_mem, 1, A.one_mem, isMonomialInCompletion_one R hw x, by simp⟩
+  zero_mem' := ⟨0, A.zero_mem, 1, A.one_mem, isMonomialInCompletion_one R x, by simp⟩
+  one_mem' := ⟨1, A.one_mem, 1, A.one_mem, isMonomialInCompletion_one R x, by simp⟩
   add_mem' := by
     rintro _ _ ⟨a, ha, m, hm, hmm, rfl⟩ ⟨a', ha', m', hm', hmm', rfl⟩
     exact ⟨a * m' + m * a', A.add_mem (A.mul_mem ha hm') (A.mul_mem hm ha'), m * m', A.mul_mem hm hm',
@@ -265,7 +266,7 @@ def monomialFractions : Subring Ω where
     exact ⟨-a, A.neg_mem ha, m, hm, hmm, (neg_div _ _).symm⟩
 
 theorem mem_monomialFractions_of_mem {a : Ω} (ha : a ∈ A) : a ∈ monomialFractions R hw x hx0 A :=
-  ⟨a, ha, 1, A.one_mem, isMonomialInCompletion_one R hw x, (div_one a).symm⟩
+  ⟨a, ha, 1, A.one_mem, isMonomialInCompletion_one R x, (div_one a).symm⟩
 
 theorem div_mem_monomialFractions {a m : Ω} (ha : a ∈ A) (hm : m ∈ A) (hmm : IsMonomialInCompletion w R x m) : a / m ∈ monomialFractions R hw x hx0 A :=
   ⟨a, ha, m, hm, hmm, rfl⟩
@@ -282,7 +283,7 @@ theorem inv_mem_monomialFractions {y : Ω} (hy : y ∈ monomialFractions R hw x 
 include hx0 in
 theorem isMonomialInCompletion_pow {f : Ω} (hf : IsMonomialInCompletion w R x f) (N : ℕ) : IsMonomialInCompletion w R x (f ^ N) := by
   induction N with
-  | zero => rw [pow_zero]; exact isMonomialInCompletion_one R hw x
+  | zero => rw [pow_zero]; exact isMonomialInCompletion_one R x
   | succ N ih => rw [pow_succ]; exact isMonomialInCompletion_mul R hw x hx0 ih hf
 
 end

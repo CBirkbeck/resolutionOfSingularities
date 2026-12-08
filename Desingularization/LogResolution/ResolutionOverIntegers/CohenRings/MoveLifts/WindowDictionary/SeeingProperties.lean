@@ -31,6 +31,7 @@ theorem idealNorm_pos {s : IdealSheaf kb A.K} (hs : A.IsStable s) {w : A.Point} 
   obtain ⟨f, hf, hpos⟩ := (localResolutionHypotheses hin).np _ _ A.F s hs.1 w hw R hR hc
   exact hpos.trans_le (toFun_le_idealNorm A.F.var hs.1.1 w hR hc hf)
 
+omit [Desingularization.LogResolution.FFiniteCharPos kb] hin in
 theorem isLogRegular_of_isSimpleNormalCrossingsAt {K : Type u} [Field K] [Algebra kb K] {π : IdealSheaf kb K} {R : Subalgebra kb K}
     (h : IsSimpleNormalCrossingsAt π R) : IsLogRegular π R := by
   obtain ⟨C, -⟩ := h
@@ -48,7 +49,7 @@ theorem isDominatedAt_of_isSimpleNormalCrossingsAt {s J a b : IdealSheaf kb A.K}
     (haX : ∀ R ∈ A.space, IsPrincipalAt (pullback A.space a) R) (hbX : ∀ R ∈ A.space, IsPrincipalAt (pullback A.space b) R)
     {w : A.Point} (hw : w ∈ A.F.tube A.space) {R : Subalgebra kb A.K} (hR : IsCenterOnBlowup A.F s w R) (hsnc : IsSimpleNormalCrossingsAt A.boundaryIdeal R)
     (hpr : IsPrincipalAt (pullback A.space J) R) : A.IsDominatedAt s J w ∧ A.IsDominatedAt s a w ∧ A.IsDominatedAt s b w := by
-  have hg : IsLogRegularAtCenter A.F s w := ⟨R, hR, isLogRegular_of_isSimpleNormalCrossingsAt hin hsnc⟩
+  have hg : IsLogRegularAtCenter A.F s w := ⟨R, hR, isLogRegular_of_isSimpleNormalCrossingsAt hsnc⟩
   exact ⟨(centerProperties hin).pr_see A.pp hs.1 hJ.1 hw hg ⟨R, hR, hpr⟩,
     (centerProperties hin).pr_see A.pp hs.1 ha.1 hw hg ⟨R, hR, isPrincipalAt_of_mem_normalizedBlowup hin A hs haX hR.1⟩,
     (centerProperties hin).pr_see A.pp hs.1 hb.1 hw hg ⟨R, hR, isPrincipalAt_of_mem_normalizedBlowup hin A hs hbX hR.1⟩⟩

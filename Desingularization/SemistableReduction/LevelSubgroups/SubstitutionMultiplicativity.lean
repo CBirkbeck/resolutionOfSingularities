@@ -114,7 +114,7 @@ lemma evalAt_sub_of_isRestricted {G H : MvPowerSeries σ P} (hG : Desingularizat
   rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff,
     substPowerSeriesCoeff_sub (fun ν => coeffNormLeOne_C (ha ν)) hG hH]
 
-omit [CompleteSpace P] in
+omit [CompleteSpace P] ha in
 lemma evalAt_smul_eq_mul (c : P) (G : MvPowerSeries σ P) : Desingularization.NonarchimedeanAnalysis.evalTsum a (c • G) = c * Desingularization.NonarchimedeanAnalysis.evalTsum a G := by
   rw [evalAt_eq_substPowerSeriesCoeff, evalAt_eq_substPowerSeriesCoeff, substPowerSeriesCoeff_smul]
 

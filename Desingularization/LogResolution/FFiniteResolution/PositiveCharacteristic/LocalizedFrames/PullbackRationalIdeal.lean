@@ -72,7 +72,7 @@ theorem preimage_dominatedLocus_subset_pullback {S T : Finset Variable} (h : S â
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableIdeal s) (isAdmissibleIdeal_stableRationalIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
     (isRestriction_restrictPoint Fm Y h u) (isLogRegularAtCenter_of_mem_dominatedLocus C hu)).2 hu
 
-omit [Desingularization.LogResolution.FFiniteCharPos k] in
+omit [Desingularization.LogResolution.FFiniteCharPos k] Fm C in
 theorem continuous_logNorm {S : Finset Variable} (J : StableRationalIdeal (Y.A S)) : Continuous (logNorm J) :=
   ((continuous_idealNorm J.1.1 (isCoherentIdeal_and_isCosupportedIn_of_isAdmissibleIdeal (isAdmissibleIdeal_stableRationalIdeal J))).log fun u => (idealNorm_pos L (isAdmissibleIdeal_stableRationalIdeal J) u.2.1).ne').div_const _
 
@@ -88,8 +88,8 @@ noncomputable def toPointwiseCalculus (L : CommutativeAlgebraHypotheses k) (Fm :
   pr_pr h h' z := restrictPoint_restrictPoint Fm Y h h' z
   LogFunctionIndex S := StableRationalIdeal (Y.A S)
   lg := logNorm
-  lg_cont J := continuous_logNorm L Fm C Y J
-  lg_nonpos := logNorm_nonpos L C
+  lg_cont J := continuous_logNorm L Y J
+  lg_nonpos := logNorm_nonpos L
   one _ := rationalIdealOne C
   pi _ := rationalIdealBoundary C
   mul := rationalIdealMul C
@@ -109,10 +109,10 @@ noncomputable def toPointwiseCalculus (L : CommutativeAlgebraHypotheses k) (Fm :
   idl := toRationalIdeal
   PS := dominatedLocus
   ps_sub := dominatedLocus_subset_one C
-  ps_idl := dominatedLocus_one_subset_toRationalIdeal L C
-  ps_pi := dominatedLocus_one_subset_boundary L C
+  ps_idl := dominatedLocus_one_subset_toRationalIdeal C
+  ps_pi := dominatedLocus_one_subset_boundary C
   ps_mu s v hv := dominatedLocus_one_subset_variable L Fm C Y s v hv
-  ps_trans := dominatedLocus_trans L C
+  ps_trans := dominatedLocus_trans C
   ps_mul := dominatedLocus_rationalIdealMul C
   ps_sup := inter_dominatedLocus_subset_sup C
   ps_pow := dominatedLocus_rationalIdealPow C

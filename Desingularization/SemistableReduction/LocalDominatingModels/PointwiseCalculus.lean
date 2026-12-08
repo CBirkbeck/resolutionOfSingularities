@@ -68,7 +68,7 @@ theorem preimage_restrictPoint_dominatedLocus_subset {S T : Finset Desingulariza
   (C.see.up _ _ _ _ _ _ (Y.cube h) s.1 J.1.1 (isAdmissibleIdeal_stableModel s) (isAdmissibleIdeal_stableQIdeal J) u.1 u.2.1 (restrictPoint Fm Y h u).1
     (isRestriction_restrictPoint Fm Y h u) (isGoodAtCenter_of_mem_dominatedLocus C hu)).2 hu
 
-omit [Desingularization.PerfectBaseField k] in
+omit [Desingularization.PerfectBaseField k] Fm C in
 theorem continuous_logNorm {S : Finset Desingularization.Patching.Variable} (J : StableQIdeal (Y.A S)) : Continuous (logNorm J) :=
   ((continuous_idealNorm J.1.1 (isCoherentIdeal_and_isCosupportedIn (isAdmissibleIdeal_stableQIdeal J))).log fun u => (idealNorm_pos L (isAdmissibleIdeal_stableQIdeal J) u.2.1).ne').div_const _
 
@@ -84,8 +84,8 @@ noncomputable def pointwiseCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBa
   pr_pr h h' z := restrictPoint_restrictPoint Fm Y h h' z
   LogFunctionIndex S := StableQIdeal (Y.A S)
   lg := logNorm
-  lg_cont J := continuous_logNorm L Fm C Y J
-  lg_nonpos := logNorm_nonpos L C
+  lg_cont J := continuous_logNorm L Y J
+  lg_nonpos := logNorm_nonpos L
   one _ := oneQIdeal C
   pi _ := uniformizerQIdeal C
   mul := mulQIdeal C
@@ -105,10 +105,10 @@ noncomputable def pointwiseCalculus (L : LocalAlgebraInputs k) (Fm : CubeTorusBa
   idl := qIdealOfModel
   PS := dominatedLocus
   ps_sub := dominatedLocus_subset_oneQIdeal C
-  ps_idl := dominatedLocus_oneQIdeal_subset_qIdealOfModel L C
-  ps_pi := dominatedLocus_oneQIdeal_subset_uniformizerQIdeal L C
+  ps_idl := dominatedLocus_oneQIdeal_subset_qIdealOfModel C
+  ps_pi := dominatedLocus_oneQIdeal_subset_uniformizerQIdeal C
   ps_mu s v hv := dominatedLocus_oneQIdeal_subset_muQIdeal L Fm C Y s v hv
-  ps_trans := dominatedLocus_trans L C
+  ps_trans := dominatedLocus_trans C
   ps_mul := dominatedLocus_mulQIdeal C
   ps_sup := inter_dominatedLocus_subset_supQIdeal C
   ps_pow := dominatedLocus_ratPowQIdeal C

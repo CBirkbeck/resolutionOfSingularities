@@ -68,7 +68,7 @@ lemma constantCoeff_substInverseLimit : constantCoeff (substInverseLimit i u) = 
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_substInverseLimit]
   simp [substInverseIterate]
 
-omit [Fintype σ] [DecidableEq σ] in
+omit [Fintype σ] [DecidableEq σ] hu0 in
 lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   by_contra h
   have h2 := hu _ h (by simp)
@@ -78,7 +78,7 @@ omit [Fintype σ] in
 lemma coeff_single_one_substInverseLimit : coeff (Finsupp.single i 1) (substInverseLimit i u) = 1 := by
   rw [coeff_substInverseLimit, Finsupp.degree_single]
   simp only [substInverseIterate]
-  rw [map_sub, updateVariable_X, subst_self, id, coeff_single_one_eq_zero hu0 hu]
+  rw [map_sub, updateVariable_X, subst_self, id, coeff_single_one_eq_zero hu]
   simp
 
 lemma subst_updateVariable_substInverseLimit : subst (updateVariable i (substInverseLimit i u)) (X i + u) = X i := by

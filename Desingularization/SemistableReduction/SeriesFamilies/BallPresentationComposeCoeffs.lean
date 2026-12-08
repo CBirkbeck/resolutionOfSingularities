@@ -47,7 +47,7 @@ theorem coeff_composeList_ballPresentation_mem_nonunits (hb : BirationalAlgebra.
       rw [map_mul, map_mul, hWn, hWPresentation, map_mul MvPowerSeries.C]; ring
     rw [e, coeff_C_mul, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hne, one_mul]
     have hc : coeff d₁ (Un * UT * W a) ∈ z :=
-      hasCoeffsIn_mul hb hzl (hasCoeffsIn_mul hb hzl hUn hUT) hWa d₁
+      hasCoeffsIn_mul (hasCoeffsIn_mul hUn hUT) hWa d₁
     rw [mul_comm]
     exact nonunit_mul hb hzl hc ⟨hTz, hT⟩
   · have hpT : p.T = T := hp.1.choose_spec.2.1

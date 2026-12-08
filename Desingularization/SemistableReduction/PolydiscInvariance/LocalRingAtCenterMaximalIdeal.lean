@@ -30,6 +30,7 @@ lemma neg_mem_nonUnits {y : K} (hy : y ∈ Desingularization.LogRegularModels.no
 lemma sub_mem_nonUnits {x y : K} (hx : x ∈ Desingularization.LogRegularModels.nonUnits R) (hy : y ∈ Desingularization.LogRegularModels.nonUnits R) : x - y ∈ Desingularization.LogRegularModels.nonUnits R := by
   rw [sub_eq_add_neg]; exact add_mem_nonUnits hB hL hx (neg_mem_nonUnits hB hL hy)
 
+omit hB hL in
 lemma zero_mem_nonUnits : (0 : K) ∈ Desingularization.LogRegularModels.nonUnits R := ⟨R.zero_mem, fun h => h.2.1 rfl⟩
 
 lemma isUnitIn_add_of_mem_nonUnits {u n : K} (hu : Desingularization.LogRegularModels.IsUnitIn R u) (hn : n ∈ Desingularization.LogRegularModels.nonUnits R) : Desingularization.LogRegularModels.IsUnitIn R (u + n) := by
@@ -51,7 +52,7 @@ lemma aeval_sub_aeval_mem_nonUnits {σ : Type} (q : MvPolynomial σ k) (g₁ g�
     MvPolynomial.aeval g₁ q ∈ R ∧ MvPolynomial.aeval g₂ q ∈ R ∧
       MvPolynomial.aeval g₁ q - MvPolynomial.aeval g₂ q ∈ Desingularization.LogRegularModels.nonUnits R := by
   induction q using MvPolynomial.induction_on with
-  | C a => simp [R.algebraMap_mem, zero_mem_nonUnits hB hL]
+  | C a => simp [R.algebraMap_mem, zero_mem_nonUnits]
   | add p q hp hq =>
     refine ⟨by simpa using R.add_mem hp.1 hq.1, by simpa using R.add_mem hp.2.1 hq.2.1, ?_⟩
     have : MvPolynomial.aeval g₁ (p + q) - MvPolynomial.aeval g₂ (p + q) =
@@ -269,7 +270,7 @@ lemma isResidueTranscendenceBasis_localRingAtCenter : Desingularization.LogRegul
       (fun o => i (Option.elim o r C.W))
       (fun o => by cases o <;> simp [hf, algHom_mem_localRingAtCenter C hres hv (residueCoord_mem_ring C _)])
       (fun o => by cases o <;> simp [algHom_mem_localRingAtCenter C hres hv hr, algHom_mem_localRingAtCenter C hres hv (residueCoord_mem_ring C _)])
-      (fun o => by cases o <;> simp [hfr, zero_mem_nonUnits hB hL])
+      (fun o => by cases o <;> simp [hfr, zero_mem_nonUnits])
     rw [aeval_comp_algHom] at hc
     have : MvPolynomial.aeval (fun o => Option.elim o f fun l => i (C.W l)) q =
       (MvPolynomial.aeval (fun o => Option.elim o f fun l => i (C.W l)) q -
@@ -289,7 +290,7 @@ lemma exists_simple_root_over_residueCoord : ∀ f ∈ localRingAtCenter C hres 
   have h2 : ∀ o, (fun o => i (Option.elim o r C.W)) o ∈ localRingAtCenter C hres hv :=
     fun o => by cases o <;> simp [algHom_mem_localRingAtCenter C hres hv hr, algHom_mem_localRingAtCenter C hres hv (residueCoord_mem_ring C _)]
   have h3 : ∀ o, (fun o => Option.elim o f fun l => i (C.W l)) o - (fun o => i (Option.elim o r C.W)) o ∈
-      Desingularization.LogRegularModels.nonUnits (localRingAtCenter C hres hv) := fun o => by cases o <;> simp [hfr, zero_mem_nonUnits hB hL]
+      Desingularization.LogRegularModels.nonUnits (localRingAtCenter C hres hv) := fun o => by cases o <;> simp [hfr, zero_mem_nonUnits]
   refine ⟨q, ?_, ?_⟩
   · have hc := aeval_sub_aeval_mem_nonUnits hB hL q _ _ h1 h2 h3
     rw [aeval_comp_algHom] at hc

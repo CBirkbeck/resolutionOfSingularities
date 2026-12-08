@@ -66,7 +66,7 @@ theorem nearSet_modelFrame_of_nearSet (hI : IdealSheafProperties k) (hV : Variet
   obtain ⟨hCL, O, hO, hCO, hOL⟩ := h
   have key : ∀ w0 ∈ C, ∃ U' : Set (LocalSeminorm k K), @IsOpen _ (modelFrame hI hM F W hW).topology U' ∧ w0 ∈ U' ∧
       ∀ w ∈ U', (∃ R ∈ W, w.IsCentredAt R) → w ∈ O := fun w0 hw0 =>
-    exists_isOpen_modelFrame_subset_of_isCentredAt hI hV hM hP F hW hO (hCO hw0) (exists_isCentredAt_of_mem_normSphere hI hM F W hW (hCL hw0))
+    exists_isOpen_modelFrame_subset_of_isCentredAt hI hV hM hP F hW hO (hCO hw0) (exists_isCentredAt_of_mem_normSphere hM F W hW (hCL hw0))
   choose U' hU'o hwU' hU'O using key
   let _ := (modelFrame hI hM F W hW).topology
   refine ⟨by rw [modelFrame_normSphere hI hM F W hW hP]; exact hCL, ⋃ (w0) (h : w0 ∈ C), U' w0 h,
@@ -76,7 +76,7 @@ theorem nearSet_modelFrame_of_nearSet (hI : IdealSheafProperties k) (hV : Variet
   obtain ⟨w0, hw0, hwU⟩ := Set.mem_iUnion₂.1 hw
   have hwL' : w ∈ F.normSphere := by rw [← modelFrame_normSphere hI hM F W hW hP]; exact hwL
   rw [modelFrame_tube]
-  exact hOL ⟨hU'O w0 hw0 w hwU (exists_isCentredAt_of_mem_normSphere hI hM F W hW hwL'), hwL'⟩
+  exact hOL ⟨hU'O w0 hw0 w hwU (exists_isCentredAt_of_mem_normSphere hM F W hW hwL'), hwL'⟩
 
 omit [FaithfulSMul k K] in
 theorem continuous_idealNorm (F : EquivariantBoundaryVariety k K 0) {J : IdealSheaf k K} (hJ : IsCoherentIdeal F.X J) (hJc : IsCosupportedIn F.X J F.π) :

@@ -115,7 +115,7 @@ theorem familiesHaveHenselPresentation : Desingularization.LogResolution.FFinite
     show ψ0 (C (rc c)) = c
     simp only [hψ0, evalPointInvDenominator, coe_eval₂Hom, eval₂_C]; rfl
   have hL : IsPresentationLift P w (Desingularization.LogResolution.AdditiveWords.residueIdealAway v' U) ψ0 lift θ :=
-    ⟨hlift, hθ, mem_residueIdealAway_of_norm_lt_one hQ₀ ha1 hU1 hGV, hB1, fun _ => rfl⟩
+    ⟨hlift, hθ, mem_residueIdealAway_of_norm_lt_one hQ₀ hU1 hGV, hB1, fun _ => rfl⟩
   have hU1' : ‖eval₂ (restrictPoint T.ι V) T.a U‖ = 1 := by
     have e1 : ((eval₂ (restrictPoint T.ι V) T.a U : RelativeHenselization.sharpClosureIntermediateField κg (adjoinTuple K a)) : Desingularization.AbsorbingWords.RealHahnSeries κ) = eval₂ Q₀ a U := by
       rw [← IntermediateField.coe_val, ← AlgHom.coe_toRingHom, eval₂_comp_left]; rfl

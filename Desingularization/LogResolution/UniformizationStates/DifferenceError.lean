@@ -46,7 +46,7 @@ lemma norm_coeff_differenceError_monomialSubst_le (I J : Fin j →₀ ℕ) :
   rw [this, coeff_C_mul, norm_mul]
   exact le_trans (mul_le_mul_of_nonneg_left (hR J) (norm_nonneg _)) (by rw [mul_one])
 
-omit hd in
+omit hd hπ0 hπ1 in
 lemma differenceQuotient_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceQuotient τ π (f + g) = differenceQuotient τ π f + differenceQuotient τ π g := by
   unfold differenceQuotient; rw [Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.comp_add hτ hρ0 hρ1 hf hg]; ring
@@ -54,7 +54,7 @@ lemma differenceQuotient_add {f g : Desingularization.NonarchimedeanAnalysis.Pol
 omit hd in
 lemma differenceError_add {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceError τ π (f + g) = differenceError τ π f + differenceError τ π g := by
-  unfold differenceError; rw [differenceQuotient_add τ π hτ hρ0 hρ1 hπ0 hπ1 hf hg, map_add]; ring
+  unfold differenceError; rw [differenceQuotient_add τ π hτ hρ0 hρ1 hf hg, map_add]; ring
 
 omit hτ hρ0 hρ1 hπ0 hπ1 hd [CompleteSpace P] in
 lemma differenceError_C_mul (a : P) (f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P) : differenceError τ π (C a * f) = C a * differenceError τ π f := by

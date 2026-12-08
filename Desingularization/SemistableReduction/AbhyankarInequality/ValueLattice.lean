@@ -21,6 +21,7 @@ theorem monomialValue_add (γ δ : Fin R → ℤ) : monomialValue w x (γ + δ) 
   refine Finset.prod_congr rfl fun l _ => ?_
   rw [Pi.add_apply, zpow_add₀ (by simpa using hx.1 l)]
 
+omit hx in
 theorem monomialValue_zero : monomialValue w x 0 = 1 := by simp [monomialValue]
 
 omit hx in
@@ -34,7 +35,7 @@ theorem monomialValue_sum {ι : Type*} (s : Finset ι) (f : ι → Fin R → ℤ
     monomialValue w x (∑ j ∈ s, f j) = ∏ j ∈ s, monomialValue w x (f j) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [monomialValue_zero hx]
+  | empty => simp [monomialValue_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, monomialValue_add hx, ih]
 
 theorem eq_zero_of_monomialValue_eq_one {γ : Fin R → ℤ} (h : monomialValue w x γ = 1) : γ = 0 := hx.2 γ h
@@ -49,7 +50,7 @@ def powValueLattice {R : ℕ} (w : Valuation Ω ℝ≥0) (x : Fin R → Ω) (hx 
   add_mem' := by
     rintro γ δ ⟨a, ha, ha0, hA⟩ ⟨b, hb, hb0, hB⟩
     exact ⟨a * b, mul_mem ha hb, mul_ne_zero ha0 hb0, by rw [map_mul, mul_pow, hA, hB, monomialValue_add hx]⟩
-  zero_mem' := ⟨1, one_mem _, one_ne_zero, by simp [monomialValue_zero hx]⟩
+  zero_mem' := ⟨1, one_mem _, one_ne_zero, by simp [monomialValue_zero]⟩
   smul_mem' := by
     rintro n γ ⟨a, ha, ha0, hA⟩
     refine ⟨a ^ n, zpow_mem ha n, zpow_ne_zero n ha0, ?_⟩

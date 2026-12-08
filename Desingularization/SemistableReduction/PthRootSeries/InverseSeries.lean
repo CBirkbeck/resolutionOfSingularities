@@ -68,7 +68,7 @@ lemma constantCoeff_inverseSeries : constantCoeff (inverseSeries i u) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_inverseSeries]
   simp [inverseIterate]
 
-omit [Fintype σ] [DecidableEq σ] in
+omit [Fintype σ] [DecidableEq σ] hu0 in
 lemma coeff_single_one_eq_zero : coeff (Finsupp.single i 1) u = 0 := by
   by_contra h
   have h2 := hu _ h (by simp)
@@ -78,7 +78,7 @@ omit [Fintype σ] in
 lemma coeff_single_one_inverseSeries : coeff (Finsupp.single i 1) (inverseSeries i u) = 1 := by
   rw [coeff_inverseSeries, Finsupp.degree_single]
   simp only [inverseIterate]
-  rw [map_sub, replaceVariable_X, subst_self, id, coeff_single_one_eq_zero hu0 hu]
+  rw [map_sub, replaceVariable_X, subst_self, id, coeff_single_one_eq_zero hu]
   simp
 
 lemma subst_inverseSeries_X_add : subst (replaceVariable i (inverseSeries i u)) (X i + u) = X i := by

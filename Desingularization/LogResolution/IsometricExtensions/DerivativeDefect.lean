@@ -171,7 +171,7 @@ omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_add (b : Fin j) (f g : G.O) : derivativeDefect G b (f + g) = derivativeDefect G b f + derivativeDefect G b g := by
   simp only [derivativeDefect, map_add, partialDeriv_add]; ring
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_mul (b : Fin j) (f g : G.O) :
     derivativeDefect G b (f * g) = G.ψ f * derivativeDefect G b g + G.ψ g * derivativeDefect G b f := by
   unfold derivativeDefect; rw [map_mul G.ψ f g, coeff_single_taylor_mul, partialDeriv_mul, map_add, map_mul, map_mul]; ring
@@ -184,13 +184,13 @@ omit [PerfectRing P p] in
 lemma derivativeDefect_one (b : Fin j) : derivativeDefect G b 1 = 0 := by
   simpa using derivativeDefect_pow_char G b 1
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_zero (b : Fin j) : derivativeDefect G b 0 = 0 := by
   have := derivativeDefect_add G b 0 0
   rw [add_zero] at this
   linear_combination -this
 
-omit [CharP P p] [PerfectRing P p] in
+omit [CharP P p] [PerfectRing P p] hp in
 lemma derivativeDefect_coordinate (b m : Fin j) : derivativeDefect G b (G.u m) = 0 := by
   classical
   simp only [derivativeDefect, G.taylor_coordinate, partialDeriv_coordinate, map_add, coeff_single_one_C, zero_add, coeff_X]

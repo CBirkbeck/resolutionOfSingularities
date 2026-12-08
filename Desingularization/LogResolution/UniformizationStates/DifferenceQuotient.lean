@@ -54,7 +54,7 @@ lemma hasIntegralCoeffs_differenceQuotient {f : Desingularization.Nonarchimedean
 omit hd in
 lemma differenceQuotient_sub {f g : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs f) (hg : Desingularization.NonarchimedeanAnalysis.HasBoundedCoeffs g) :
     differenceQuotient τ π (f - g) = differenceQuotient τ π f - differenceQuotient τ π g := by
-  have := differenceQuotient_add τ π hτ hρ0 hρ1 hπ0 hπ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg
+  have := differenceQuotient_add τ π hτ hρ0 hρ1 (Desingularization.NonarchimedeanAnalysis.PolydiscSeriesComposition.hasBoundedCoeffs_sub hf hg) hg
   rw [sub_add_cancel] at this; rw [this]; ring
 
 lemma norm_coeff_iterate_differenceQuotient_sub_derivation_le {f : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries j P} (hf : Desingularization.NonarchimedeanAnalysis.Polydisc.HasIntegralCoeffs f) (k : ℕ) :

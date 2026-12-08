@@ -75,7 +75,7 @@ lemma IsCombinationOfImages.smul (a : Q) {f : MvPowerSeries (Fin m) Q} (hf : IsC
 omit [IsUltrametricDist Q] in
 lemma isCombinationOfImages_image (h : L) : IsCombinationOfImages ex (ex h) := ⟨1, fun _ => 1, fun _ => h, by simp⟩
 
-omit [IsUltrametricDist Q] in
+omit [IsUltrametricDist Q] hr in
 lemma sum_smul_mul_sum_smul {r r' : ℕ} (c : Fin r → Q) (h : Fin r → L) (c' : Fin r' → Q) (h' : Fin r' → L) :
     (∑ s, c s • ex (h s)) * (∑ t, c' t • ex (h' t)) =
       ∑ k : Fin (r * r'), (c (finProdFinEquiv.symm k).1 * c' (finProdFinEquiv.symm k).2) •
@@ -89,7 +89,7 @@ omit [IsUltrametricDist Q] in
 lemma IsCombinationOfImages.mul {f f' : MvPowerSeries (Fin m) Q} (hf : IsCombinationOfImages ex f) (hf' : IsCombinationOfImages ex f') : IsCombinationOfImages ex (f * f') := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
-  exact ⟨_, _, _, sum_smul_mul_sum_smul hr c h c' h'⟩
+  exact ⟨_, _, _, sum_smul_mul_sum_smul c h c' h'⟩
 
 variable {g : Q ≃+* Q} (hg : PreservesSupNormOfCombinations ex g)
 include hg
@@ -119,7 +119,7 @@ lemma actOnCombination_mul {f f' : MvPowerSeries (Fin m) Q} (hf : IsCombinationO
     actOnCombination ex g (f * f') = actOnCombination ex g f * actOnCombination ex g f' := by
   obtain ⟨r, c, h, rfl⟩ := hf
   obtain ⟨r', c', h', rfl⟩ := hf'
-  rw [actOnCombination_eq_sum hr hg rfl, actOnCombination_eq_sum hr hg rfl, actOnCombination_eq_sum hr hg (sum_smul_mul_sum_smul hr c h c' h'), sum_smul_mul_sum_smul hr]
+  rw [actOnCombination_eq_sum hr hg rfl, actOnCombination_eq_sum hr hg rfl, actOnCombination_eq_sum hr hg (sum_smul_mul_sum_smul c h c' h'), sum_smul_mul_sum_smul]
   simp [map_mul]
 
 lemma supNorm_actOnCombination {f : MvPowerSeries (Fin m) Q} (hf : IsCombinationOfImages ex f) : Desingularization.NonarchimedeanAnalysis.supNorm (actOnCombination ex g f) = Desingularization.NonarchimedeanAnalysis.supNorm f := by

@@ -179,7 +179,7 @@ lemma evalAt_sum_smul {z : Fin m → Q} (hz : ∀ l, ‖z l‖ ≤ 1) {r : ℕ} 
     | insert a T ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha,
         evalAt_add_of_isRestricted hz (isRestricted_smul _ (hr _)) (isRestr_sum _ _ fun s _ => isRestricted_smul _ (hr _)),
-        evalAt_smul_eq_mul hz, ih]
+        evalAt_smul_eq_mul, ih]
   exact this Finset.univ
 
 include hr in

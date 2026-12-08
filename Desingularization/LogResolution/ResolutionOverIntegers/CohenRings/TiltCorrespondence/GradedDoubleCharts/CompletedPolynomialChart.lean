@@ -80,6 +80,7 @@ theorem eq_zero_of_p_mul_eq_zero (hC : IsCompletedPolynomialRing C e T ι) [IsNo
   have := mem_of_forall_mem_sup_adicIdeal_pow hC ⊥ c (fun m => Submodule.mem_sup_right (key m))
   exact (Submodule.mem_bot T).mp this
 
+omit hp in
 theorem isSMulRegular_p (hC : IsCompletedPolynomialRing C e T ι) [IsNoetherianRing T] : IsSMulRegular T (p : T) := by
   intro a b hab
   change (p : T) * a = (p : T) * b at hab

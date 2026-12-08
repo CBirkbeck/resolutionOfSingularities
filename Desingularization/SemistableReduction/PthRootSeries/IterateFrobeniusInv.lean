@@ -115,6 +115,7 @@ theorem pointDeriv_pow (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : D
     · simp
     · simp only [Nat.add_sub_cancel]; push_cast; ring
 
+omit hp [PerfectRing P p] in
 theorem pointDeriv_pow_char (hT0 : ∀ f, constantCoeff (T f) = f) (l : Fin m) (h : Desingularization.NonarchimedeanAnalysis.Polydisc.PolydiscSeries m P) :
     pointDeriv T l (h ^ p) = 0 := by
   rw [pointDeriv_pow hT0, CharP.cast_eq_zero, zero_mul, zero_mul]

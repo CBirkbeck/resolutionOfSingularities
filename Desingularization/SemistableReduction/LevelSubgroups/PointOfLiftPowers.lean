@@ -48,6 +48,7 @@ lemma eq_C_of_mem_of_forall_exists_pow_eq {P₀ : Subfield P} (hP₀ : ∀ x ∈
   · rw [PowerSeries.coeff_C, ite_eq_right hm.ne']
     exact norm_le_zero_iff.1 (ge_of_tendsto' ht (key m hm))
 
+omit hCN in
 lemma norm_coeff_lt_of_norm_pow_sub_lt {y : CC} (hy : (y : P) ≠ 0) (e : ℕ) (c : P) (hc : c ∈ K')
     (h : ‖(y : P) ^ p ^ e - c‖ < ‖(y : P)‖ ^ p ^ e) (m : ℕ) (hm : 0 < m) :
     ‖PowerSeries.coeff m (φ₀ y)‖ < ‖(y : P)‖ := by
