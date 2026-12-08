@@ -211,7 +211,7 @@ lemma vanishesBelowDegree_one_newtonStep (G : σ → MvPowerSeries σ R) (hG : �
   exact vanishesBelowDegree_one_iff.2 (constantCoeff_subst_eq_zero (hasSubst_of_vanishesBelowDegree_one hG)
     (fun i => vanishesBelowDegree_one_iff.1 (hG i)) (constantCoeff_nonlinearPart hE0 _))
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma vanishesBelowDegree_one_newtonIterate : ∀ k m, VanishesBelowDegree 1 (newtonIterate E A B k m)
   | 0, m => by simpa [newtonIterate] using vanishesBelowDegree_zero 1
   | k + 1, m => vanishesBelowDegree_one_newtonStep hE0 _ (vanishesBelowDegree_one_newtonIterate k) m
@@ -228,8 +228,8 @@ lemma vanishesBelowDegree_newtonStep_sub {d : ℕ} (G G' : σ → MvPowerSeries 
   rw [h]; exact (this.of_le (by omega)).neg
 
 lemma vanishesBelowDegree_newtonIterate_sub_succ : ∀ k m, VanishesBelowDegree (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (vanishesBelowDegree_one_newtonIterate hE0 hE1 1 m).sub (vanishesBelowDegree_one_newtonIterate hE0 hE1 2 m)
-  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE1 _ _ (vanishesBelowDegree_one_newtonIterate hE0 hE1 _) (vanishesBelowDegree_one_newtonIterate hE0 hE1 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
+  | 0, m => (vanishesBelowDegree_one_newtonIterate hE0 1 m).sub (vanishesBelowDegree_one_newtonIterate hE0 2 m)
+  | k + 1, m => vanishesBelowDegree_newtonStep_sub hE1 _ _ (vanishesBelowDegree_one_newtonIterate hE0 _) (vanishesBelowDegree_one_newtonIterate hE0 _) (vanishesBelowDegree_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_eq_of_le (K : σ →₀ ℕ) (m : σ) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by

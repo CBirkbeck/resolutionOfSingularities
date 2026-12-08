@@ -37,13 +37,13 @@ theorem formalInverse_spec {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R
     rw [map_sub, hGc, coeff_newtonIterate_eq_of_le hE0 hE1 K m (j + 1) (by omega), sub_self]
   have hG0 : ∀ m, VanishesBelowDegree 1 (formalInverse E A B m) := fun m => by
     intro K hK
-    rw [hGc]; exact vanishesBelowDegree_one_newtonIterate hE0 hE1 _ m K hK
+    rw [hGc]; exact vanishesBelowDegree_one_newtonIterate hE0 _ m K hK
   refine ⟨hG0, fun m l => ?_, fun m => ?_⟩
   · rw [hGc, Finsupp.degree_single]
     show coeff _ (newtonStep E A B (newtonIterate E A B 1) m) = _
     simp only [newtonStep, map_sum, coeff_smul, map_sub, coeff_X]
     have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-      vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (vanishesBelowDegree_one_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+      vanishesBelowDegree_two_subst_nonlinearPart hE0 hE1 l' _ (vanishesBelowDegree_one_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
     simp only [h2, sub_zero]
     rw [Finset.sum_eq_single l]
     · simp
@@ -52,13 +52,13 @@ theorem formalInverse_spec {E : σ → MvPowerSeries σ R} {A B : Matrix σ σ R
     · simp
   · ext K
     set j := K.degree
-    have h1 := vanishesBelowDegree_subst_sub (k := j + 1) (m := 1) hG0 (vanishesBelowDegree_one_newtonIterate hE0 hE1 (j + 1)) le_rfl
+    have h1 := vanishesBelowDegree_subst_sub (k := j + 1) (m := 1) hG0 (vanishesBelowDegree_one_newtonIterate hE0 (j + 1)) le_rfl
       (fun i => hGj j i) (E m)
       (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ) K (by omega)
     rw [map_sub, sub_eq_zero] at h1
     rw [h1]
     have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-    rw [hE, subst_linear_add (vanishesBelowDegree_one_newtonIterate hE0 hE1 (j + 1))]
+    rw [hE, subst_linear_add (vanishesBelowDegree_one_newtonIterate hE0 (j + 1))]
     have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
       show X m = ∑ l, A m l • newtonStep E A B (newtonIterate E A B (j + 1)) l + _
       simp only [newtonStep]
@@ -163,7 +163,7 @@ lemma coeffsNormLeOne_newtonIterate {E : σ → MvPowerSeries σ K} {A B : Matri
   | k + 1, m => by
     have hA : ∀ m l, ‖A m l‖ ≤ 1 := fun m l => by rw [← hE1]; exact hE m _
     refine coeffsNormLeOne_sum _ _ fun l _ => coeffsNormLeOne_smul (hB m l) (coeffsNormLeOne_sub (coeffsNormLeOne_X l) ?_)
-    exact coeffsNormLeOne_subst (vanishesBelowDegree_one_newtonIterate hE0 hE1 k) (coeffsNormLeOne_newtonIterate hE0 hE1 hE hB k) (coeffsNormLeOne_nonlinearPart hE hA l)
+    exact coeffsNormLeOne_subst (vanishesBelowDegree_one_newtonIterate hE0 k) (coeffsNormLeOne_newtonIterate hE0 hE1 hE hB k) (coeffsNormLeOne_nonlinearPart hE hA l)
 
 omit [DecidableEq σ] in
 lemma coeffsNormLeOne_formalInverse {E : σ → MvPowerSeries σ K} {A B : Matrix σ σ K}

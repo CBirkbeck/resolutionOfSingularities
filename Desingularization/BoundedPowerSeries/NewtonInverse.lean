@@ -200,7 +200,7 @@ lemma constantCoeff_newtonStep (G : σ → MvPowerSeries σ R) (hG : ∀ i, cons
   rw [smul_eq_C_mul, map_mul, map_sub, constantCoeff_X,
     constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_eq_zero hG) hG (constantCoeff_nonlinearPart hE0 _), sub_zero, mul_zero]
 
-omit [DecidableEq σ] in
+omit [DecidableEq σ] hE1 in
 lemma constantCoeff_newtonIterate : ∀ k m, constantCoeff (newtonIterate E A B k m) = 0
   | 0, m => by simp [newtonIterate]
   | k + 1, m => constantCoeff_newtonStep hE0 _ (constantCoeff_newtonIterate k) m
@@ -217,8 +217,8 @@ lemma orderGE_newtonStep_sub {d : ℕ} (G G' : σ → MvPowerSeries σ R) (hG : 
   rw [h]; intro K hK; rw [map_neg, this K hK, neg_zero]
 
 lemma orderGE_newtonIterate_sub_succ : ∀ k m, OrderGE (k + 1) (newtonIterate E A B (k + 1) m - newtonIterate E A B (k + 2) m)
-  | 0, m => (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 hE1 1 m)).sub (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 hE1 2 m))
-  | k + 1, m => orderGE_newtonStep_sub hE1 _ _ (constantCoeff_newtonIterate hE0 hE1 _) (constantCoeff_newtonIterate hE0 hE1 _) (orderGE_newtonIterate_sub_succ k) m
+  | 0, m => (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 1 m)).sub (orderGE_one_of_constantCoeff_eq_zero (constantCoeff_newtonIterate hE0 2 m))
+  | k + 1, m => orderGE_newtonStep_sub hE1 _ _ (constantCoeff_newtonIterate hE0 _) (constantCoeff_newtonIterate hE0 _) (orderGE_newtonIterate_sub_succ k) m
 
 lemma coeff_newtonIterate_eq_of_degree_lt (K : σ →₀ ℕ) (m : σ) :
     ∀ j, K.degree + 1 ≤ j → coeff K (newtonIterate E A B j m) = coeff K (newtonIterate E A B (K.degree + 1) m) := by
@@ -279,10 +279,10 @@ theorem exists_subst_eq_X_of_mul_eq_one (E : σ → MvPowerSeries σ R) (A B : M
     have := hGj 0 m 0 (by simp)
     rw [map_sub, sub_eq_zero, coeff_zero_eq_constantCoeff_apply,
       coeff_zero_eq_constantCoeff_apply] at this
-    rw [this, constantCoeff_newtonIterate hE0 hE1]
+    rw [this, constantCoeff_newtonIterate hE0]
   refine ⟨newtonInverse E A B, hG0, fun m l => ?_, fun m => ?_⟩
   · have h2 : ∀ l', coeff (Finsupp.single l 1) (subst (newtonIterate E A B 1) (nonlinearPart E A l')) = 0 := fun l' =>
-      orderGE_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 hE1 1) _ (by rw [Finsupp.degree_single]; norm_num)
+      orderGE_two_subst_nonlinearPart hE0 hE1 l' _ (constantCoeff_newtonIterate hE0 1) _ (by rw [Finsupp.degree_single]; norm_num)
     have := hGj 1 m (Finsupp.single l 1) (by rw [Finsupp.degree_single]; norm_num)
     rw [map_sub, sub_eq_zero] at this
     rw [this, newtonIterate_succ]
@@ -294,13 +294,13 @@ theorem exists_subst_eq_X_of_mul_eq_one (E : σ → MvPowerSeries σ R) (A B : M
     · simp
   · ext K
     set j := K.degree
-    have h1 := orderGE_subst_sub_subst (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 hE1 (j + 1))
+    have h1 := orderGE_subst_sub_subst (d := j) (m := 1) le_rfl hG0 (constantCoeff_newtonIterate hE0 (j + 1))
       (fun i => hGj j i) (E m) (fun J hJ hJ1 => absurd ((Finsupp.degree_eq_zero_iff J).1 (by omega)) hJ)
       K (by omega)
     rw [map_sub, sub_eq_zero] at h1
     rw [h1]
     have hE : E m = ∑ l, A m l • X l + nonlinearPart E A m := by simp [nonlinearPart]
-    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 hE1 (j + 1))]
+    rw [hE, subst_sum_smul_X_add (constantCoeff_newtonIterate hE0 (j + 1))]
     have hX : X m = ∑ l, A m l • newtonIterate E A B (j + 2) l + subst (newtonIterate E A B (j + 1)) (nonlinearPart E A m) := by
       rw [newtonIterate_succ]
       simp only [newtonStep]
